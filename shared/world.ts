@@ -73,8 +73,23 @@ export const PLAZA = OSM_PLAZA;
 // Nature du sol en un point : terre-plein, ancien fossé, trottoir du pourtour ou refuge (« walk »), demi-place piétonne
 // (« plaza » : on peut y rouler en roue libre, mais aucune voiture automatique n'y passe), ou chaussée.
 // Lue à chaque image : boucles par indice, une boucle « for of » alloue un itérateur tant que V8 n'a pas optimisé (B234).
+// T501 : les deux sorties est, percées au bout du mur des Tuileries : rue de Rivoli au nord, quai au sud. `dehors` : bordure côté palais
+// ou promenade ; `dedans` : bordure côté jardin ; chacune part de la place et finit au bord du monde, entre les deux pieds des barrières.
+// Au nord, les rives suivent l'axe relevé de la place vers la rue de Rivoli (104,3 ; 164,1) → (108,4 ; 166,9). Au sud, la voie relevée
+// (Georges-Pompidou, axe à y = -165 au bord du monde) sort de terre : on la rejoint depuis la demi-place (tracé supposé).
+type Rive = [number, number][];
+export const SORTIES_EST: readonly { dehors: Rive; dedans: Rive }[] = [
+  { dehors: [[92, 164], [95.5, 164.6], [98.6, 165.9], [101.4, 167.8], [104, 169.9], [106.5, 171.5]], dedans: [[EDGE.east, 152], [101.5, 154], [102.4, 155.9], [103.9, 157.6], [106.5, 158.9]] },
+  { dehors: [[92.3, EDGE.south], [93.3, -144.7], [93.7, -146], [93.7, -153], [94.4, -157.5], [96.2, -161.8], [99.2, -165.6], [102.8, -169], [106.5, -171.5]], dedans: [[EDGE.east, EDGE.south], [EDGE.east, -150], [101.6, -153], [102.7, -155.6], [104.2, -157.5], [106.5, -158.9]] },
+];
+/** Contour de la chaussée de chaque sortie est (nord, sud). */
+export const CHAUSSEES_EST: readonly Rive[] = SORTIES_EST.map(s => [...s.dehors, ...[...s.dedans].reverse()]);
+const surSortieEst = (x: number, y: number) => x > 92 && x <= WORLD.halfW && Math.abs(y) >= -EDGE.south && inPoly(CHAUSSEES_EST[y > 0 ? 0 : 1], x, y);
 export type Surface = 'island' | 'block' | 'walk' | 'plaza' | 'road';
-export function surfaceAt(x: number, y: number): Surface {
+export const surfaceAt = (x: number, y: number): Surface => (surSortieEst(x, y) ? 'road' : surfaceSansSorties(x, y));
+/** La même sans les sorties est : ce que lisent les tirages du sol peint (sol-texture.ts, sol-vie.ts, sol-depots.ts, densite.ts, marks.ts),
+ *  pour qu'aucune tache, plaque ou touffe d'ailleurs ne change de place. */
+export function surfaceSansSorties(x: number, y: number): Surface {
   // T190 : hors de la place, une zone ouverte répond de son sol (trottoirs surélevés, chaussée ailleurs)
   if (AIRES.length !== 0 && !inWorld(x, y) && dansZone(x, y)) return trottoirZone(x, y) ? 'walk' : 'road';
   if (Math.abs(x) < 17 && Math.abs(y) < 80 && inPoly(OSM_ISLAND, x, y)) return 'island';
@@ -467,6 +482,7 @@ export const VAUBAN_HALF = 1.1, VAUBAN_R = 0.2;
 //    (x = ±1,6 et ±4,8) passent sous deux barrières levantes, de part et d'autre d'un îlot ;
 //  - pont (sud) : séparateurs de voie rouges et blancs, sens interdit, chantier derrière ; au milieu, deux barrières (T121) ;
 //  - grille des Tuileries (est) : la grille, fermée ;
+//  - T501, angles est : deux barrières levantes chacun, sans circulation automatique ;
 //  - avenue (ouest) : un autocar et une camionnette sans marque garés en travers, séparateurs autour, deux barrières entre eux.
 // Mêmes règles pour tous : marcheur, promeneur, voiture d'un joueur ou voiture libre s'y arrêtent comme sur tout décor fixe.
 // Seules les voitures automatiques en circulation (sur rails, sans collision avec le décor) font lever une barrière.
@@ -476,6 +492,7 @@ export const isClosure = (tag: string) => tag in CLOSURE_Z;
 export const BUS = { x: -105.1, y: 7.6, hw: 1.3, hh: 6.05 }, VAN = { x: -105.2, y: -10.45, hw: 1.05, hh: 2.75 };
 export const SEP_W = -104.35;   // axe des séparateurs de l'avenue
 export const SEP_END = EDGE.avenueHalf + 0.5;   // les lignes de séparateurs dépassent l'avenue de 0,5 m, bouchon compris
+export const SORTIE_X = 105, SORTIE_Y = 165.2;   // T501 : milieu des barrières des sorties est (y et -y)
 // [x, y, demi-largeur, demi-hauteur, étiquette]
 export const CLOSURE_BOXES: [number, number, number, number, string][] = [
   [-8.95, 170.8, 2.45, 0.9, 'ouv-chantier'], [8.95, 170.8, 2.45, 0.9, 'ouv-chantier'], [0, 170.3, 0.3, 0.55, 'ouv-ilot'],
@@ -492,6 +509,8 @@ export const CLOSURE_BOXES: [number, number, number, number, string][] = [
   // bouchons aux deux bouts, du séparateur au bord du monde : personne ne se glisse derrière la ligne depuis le trottoir
   [(SEP_W - 0.35 - WORLD.halfW) / 2, EDGE.avenueHalf + 0.25, (WORLD.halfW + SEP_W - 0.35) / 2, 0.25, 'ouv-separateur'],
   [(SEP_W - 0.35 - WORLD.halfW) / 2, -EDGE.avenueHalf - 0.25, (WORLD.halfW + SEP_W - 0.35) / 2, 0.25, 'ouv-separateur'],
+  // T501, sorties est : îlot entre les deux lisses, et les armoires au pied de chacune (jusqu'au bord du monde : aucun jour au bout)
+  ...[1, -1].flatMap((s): [number, number, number, number, string][] => [[SORTIE_X, s * SORTIE_Y, 0.55, 0.3, 'ouv-ilot'], [SORTIE_X, s * 158.7, 0.25, 0.22, 'ouv-ilot'], [SORTIE_X, s * 171.73, 0.25, 0.27, 'ouv-ilot']]),
 ];
 for (const [x, y, hw, hh, tag] of CLOSURE_BOXES) STATICS.push({ kind: 'box', x, y, hw, hh, tag });
 // T280 : bornes amovibles en travers du portail des Tuileries, côté place (supposées : aucune sur les photos de la vraie grille) :
@@ -511,6 +530,8 @@ export const GATES = [
   { x: 0, y: GATE.y, nx: 0, ny: 1, x1: GATE.x1, pivot: 6.7, reach: GATE.x1 },
   { x: 0, y: -GATE.y, nx: 0, ny: -1, x1: GATE.x1, pivot: 6.7, reach: GATE.x1 },
   { x: -106, y: -3.3, nx: -1, ny: 0, x1: 3.85, pivot: 4, reach: 10 },
+  // T501 : rue de Rivoli (rang 3) et quai (rang 4). Aucune file automatique n'y passe : fermées tant qu'aucun lieu ne porte leur rang
+  { x: SORTIE_X, y: SORTIE_Y, nx: 1, ny: 0, x1: 6.3, pivot: 6.5, reach: 6.3 }, { x: SORTIE_X, y: -SORTIE_Y, nx: 1, ny: 0, x1: 6.3, pivot: 6.5, reach: 6.3 },
 ];
 export interface GateCar { gone: number; st: { x: number; y: number } }
 export function gateTarget(arm: number, cars: readonly GateCar[]): number {

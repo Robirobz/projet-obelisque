@@ -24,6 +24,7 @@ import { DEFAULT_WALKER, makeWalker, stepWalker, WALKER_R } from '@shared/walker
 import { staticGap, STATICS, stepClosures } from '@shared/world';
 import { AIRES_V, LIEE, NIVEAU, PARENT, porteEnVue, PORTES, porteVers, rangEn, versAire, VUE_M, ZONES } from '@shared/zones';
 import { brancherZones, etatZones, imageZones, pasZones, viesOuvertes } from '../src/zones/zones';
+import { approche } from '../src/zones/cycle';
 import { arbreCache } from '../src/zones/masque';
 import { zoneOccupee } from '../src/jeu/zones-mobiles';
 
@@ -191,6 +192,15 @@ describe('ce qui bouge', () => {
     await parcours(s, [[5, 180], [5, 120]], V, marche); const o = { x: 5, y: -120, vx: 0, vy: 0 }; await rester(o, 3); o.x = 98; o.y = 0; await rester(o, 3);
     const pres = [P, R, J].map(chargee); o.x = 5; o.y = 120; await rester(o, 0.1); const nord = vues(); o.y = -120; await rester(o, 0.1);
     expect([pres, nord, vues()]).toEqual([[true, true, true], ['rue', 'jardin'], ['pont', 'jardin']]);
+  });
+  it('deux sorties de la place voulues dans le même pas : une seule charge, celle vers où je vais, et elle n\'est pas abandonnée ensuite (T501, B844)', async () => {
+    for (const [x, y, cap, vise] of [[20, 60, 28, 'jardin'], [5, -60, 90, 'rue']]) {
+      const s = { x, y, h: 0, vx: MOTO * Math.cos(cap * Math.PI / 180), vy: MOTO * Math.sin(cap * Math.PI / 180) };
+      for (const z of [RUE, JARDIN]) expect(approche(z, { x, y, vx: s.vx, vy: s.vy })).toBe(true);
+      permis = false; pas(s); expect(NOMS.filter((_, k) => chargee(k))).toEqual([]);
+      permis = true; for (let i = 0; i < 20; i++) { pas(s); expect(NOMS.filter((_, k) => chargee(k))).toEqual([vise]); s.x += s.vx * DT; s.y += s.vy * DT; }
+      expect(demandes).toEqual([vise]); force = true; pas(s); force = false; demandes.length = 0;
+    }
   });
   it('une pièce de la place que deux zones remplacent ne revient pas quand l\'une des deux s\'en va', async () => {
     M.net.online = true; const s = { x: 98, y: 0, vx: 0, vy: 0 }; M.remotes.push({ x: 200, y: 0 }); await rester(s, 3); s.x = 5; s.y = 120; await rester(s, 3);

@@ -148,9 +148,11 @@ async function run(seed: number, seconds: number): Promise<string[]> {
 // T194 : les trois graines relevées exprès, après T410, deux lancers identiques : la circulation tourne au carrefour Saint-Honoré, ses voitures
 // n'arrivent plus aux mêmes instants sur la place.
 // T420 : relevées de nouveau (deux lancers identiques) : les voitures freinent pour une personne jusqu'à 1,8 m de leur voie.
+// T501 : deux dernières empreintes de la graine 1 relevées exprès, deux lancers identiques. Sonde pas à pas : à 86,4 s le promeneur 15, projeté dans
+// l'angle sud-est, touche en (104,4, -171) le coffret de la nouvelle barrière ; tous les autres suivent le même chemin jusque-là.
 const S = 100, GOLD: Record<number, string[]> = {
   0: ['1548e3af', '7ad85c06', 'c7b1a1dc', '00d94bd3', '7f175644', 'eb0defa6', 'cfd5e56c', 'c778d167', '9008e70d', '15224ebf'],
-  1: ['f143b57d', '23221155', 'cce64fb1', '1b00ee64', '08fdc15a', '22bbc1ea', '16440344', '7db49e9d', 'f8bd9b00', '4f1a8fa3'],
+  1: ['f143b57d', '23221155', 'cce64fb1', '1b00ee64', '08fdc15a', '22bbc1ea', '16440344', '7db49e9d', '342898eb', '0cbeef97'],
   2: ['4a0a401f', '6f19af38', 'f6fb43a1', '01666137', '0276df28', '5f2d03dc', 'e05e9a94', '07a4cda7', '595dd3bf', '715399fb'],
 };
 
