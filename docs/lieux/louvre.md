@@ -38,6 +38,16 @@ Lecture retenue : les vraies œuvres (pyramide, arc, chevaux, cavalier, statues)
 
 T494 : fait (`t494.test.mjs`). Le serveur en ligne est à redéployer pour ouvrir les lieux du Louvre ; `augustin` est au rang 7, proto 7 (`ZONES_PROTO` 7 à son raccord).
 
+## État de `louvre` (T497, étape 1 : volumes, sol, pyramide)
+
+Construit par `tools/lieux/commun/louvre.py` (plan, sol, aires, pose), `palais_louvre.py` (travées, ailes, pavillons, guichets : l'étape 2 l'enrichit) et `pyramide_louvre.py` (verre, bassins, jets). Repère (u, v) : pyramide au centre, tourné de 5°. Essai : `client/test/louvre.test.mjs`.
+
+- Paquet v1 : 1 051 544 octets, 35 953 triangles au pire, 21 appels, textures 14,0 Mio.
+- Cap de la cour Napoléon mesuré sur le contour OSM : 5,06° (quatre façades longues, pondérées ; de 4,60 à 5,48) : 5° gardé. Le pavillon de l'Horloge et son passage suivent l'axe de `carree` (6,76°), la barrière `porte-carree` est à sa porte (1320,06 ; 36,03).
+- À faire au raccord (T499) : `carree` doit remplacer `zone-louvre-louvre-horloge` et `zone-louvre-louvre-horloge-dos` (copie du dôme, aux mêmes cotes, et jour peint au bout du passage : sinon le dôme est double et le passage bouché), retirer sa propre exception `raccord` ; `carrousel` ôte sa lisse à x = 1000,4.
+- Place gardée pour les œuvres : socle vide de Louis XIV en (-62,5 ; -16,8), dés de la terrasse à 8,2 m, frontons lisses.
+- Faux face aux photos : pas de statues ni de reliefs aux frontons et lucarnes, dômes sans ornement, souches trop simples, bancs et lanternes de la cour simplifiés, pyramide sans intérieur vrai (hall et escalier), pyramide inversée réduite à sa dalle vue d'en haut, dehors des guichets peint.
+
 ## Étude du moteur (T493, lue dans le code, rien mesuré)
 
 - Rien ne casse au-delà de 1 400 m sauf `LOIN` (1 500) : grille, ciel et panorama suivent la caméra ; plan lointain 1 600 m.
