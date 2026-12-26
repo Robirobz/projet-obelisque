@@ -76,8 +76,8 @@ Read in full before editing the paths that the table of `CLAUDE.md` sends here. 
 - **Players near me** (`ecarter`): moved to the edge of my arrow, in their true direction, their name on the far side.
 - **Touches:** the map lies above the joystick and look zones, which receive nothing. A thumb already on the joystick keeps it and frees it when lifted, even over the map; closing forgets the fingers on the map.
 - **Data:** city limit, Luxembourg and Jardin des Plantes from OpenStreetMap; streets, water, parks and blocks from the City of Paris (ODbL); credit written on the map and in `README.md`. Raw downloads stay in `tools/map/data/` (ignored).
-- **Limits:** never on an iPhone; the river stops at the city limit; a player's name can cover the name of a place; the columns of the city scale have been seen with eight names.
-- Check: `carte.test.ts` (streets of the game against the City's blocks at three places, names at four screen sizes, a place added to the catalogue, nothing secret, sides stable, badges clear of my arrow from 680 points of the square on five screens, columns, near players, turned screen, reduced motion, fingers, one frame loop, closed map asks no frame).
+- **Limits:** never on an iPhone; the river stops at the city limit; a player's name can cover the name of a place; the columns of the city scale have been seen with nine names.
+- Check: `carte.test.ts` (streets of the game against the City's blocks at three places, names at four screen sizes, a place added to the catalogue, nothing secret, sides stable, badges clear of my arrow from 714 points of the square on five screens, columns, near players, turned screen, reduced motion, fingers, one frame loop, closed map asks no frame).
 
 ## Sitting on benches and chairs (T301; `shared/siege.ts`, `jeu/siege.ts`, `jeu/actions/siege.ts`)
 
