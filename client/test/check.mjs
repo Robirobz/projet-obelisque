@@ -121,7 +121,7 @@ if (argLieu > 0 && !lieu) { console.error('--lieu attend le nom d\'un lieu (tool
 const ESSAIS_LIEU = { royale: ['t260', 't271', 't282', 't284', 't302'], tuileries: ['t285', 't287'] };
 if (lieu) STEPS.push(
   { name: 'lieu', cmd: ['node', ['test/lieu.mjs', lieu]], lieu: true },
-  { name: 'zones', cmd: ['npx', ['vitest', 'run', 'zones', 'place-loin', 'camera-mur', 'vie-zones', 'assis', 'lieux', 't286', 'relais', `${lieu}.`, ...(ESSAIS_LIEU[lieu] ?? [])]], lieu: true },
+  { name: 'zones', cmd: ['npx', ['vitest', 'run', 'zones', 'place-loin', 'camera-mur', 'vie-zones', 'assis', 'lieux', 'notables', 't286', 'relais', `${lieu}.`, ...(ESSAIS_LIEU[lieu] ?? [])]], lieu: true },
 );
 let steps = STEPS.filter(s => s.rapide);   // défaut : passe rapide
 // T86 : `multi` n'est pas dans la passe profonde tant qu'aucun serveur n'est déployé (impact.mjs, MULTI)

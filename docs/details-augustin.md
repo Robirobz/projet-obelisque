@@ -64,8 +64,8 @@ Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, bud
 | **Sud (x -15,8)** | | | | | | | | |
 | s 22–32 | 10 | opticien | Vision Prime | Optique Beauvisage | bandeau noir, capitales blanches et rouges | lunettes | T | photo 02/25 |
 | s 32–42 | 10 | envois | FedEx | Fastex | noir | aucune | T | photo 02/25, OSM 11/26 |
-| s 60–71 | 11 | mode | Damart | Damarte | panneaux beiges `#7b7264`, porte rouge sombre `#2e0e11`, capitales noires | robes, fond rosé | E | photo 02/25, OSM 09/26 |
-| s 73–79 | 6 | beauté | Payot | Payotte | blanc, capitales grises espacées | pots | T | photo 02/25 |
+| s 60–71 | 11 | mode | Damart | Damarine | panneaux beiges `#7b7264`, porte rouge sombre `#2e0e11`, capitales noires | robes, fond rosé | E | photo 02/25, OSM 09/26 |
+| s 73–79 | 6 | beauté | Payot | Payolette | blanc, capitales grises espacées | pots | T | photo 02/25 |
 | s 88–101 | 13 | opticien | GrandOptical | Grand'Optique | noir, minuscules blanches, un rond vert | lunettes | E | photo 02/25, OSM 01/26 |
 | s 111–128 | 17 | banque | ICBC | Banque | pierre blonde, lettres sombres | stores | T | photo 02/25, OSM 10/26 |
 | s 137–153 | 16 | huiles et soins | Aroma-Zone | Aroma-Sphère | boiserie bleu nuit `#151728`, capitales blanches espacées | alvéoles, flacons | P | photo 02/25 |
@@ -79,7 +79,7 @@ Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, bud
 | **Nord (x 14,2)** | | | | | | | | |
 | s 31–52 | 21 | brasserie | Triadou Haussmann | Le Grand Triolet | deux étages de stores lie-de-vin `#7b413f`, lettres dorées, fleurs rouges | terrasse large | E | photo 02/25, OSM 07/26 |
 | s 52–60 | 8 | vins | Nicolas | Nicodème | boiserie lie-de-vin `#260b0f` à l'ombre, écriture jaune | bouteilles, affiches | P | photo 02/25, OSM 09/26 |
-| s 61–71 | 10 | chaussures | Clarks | Clerke | noir, écriture blanche | souliers | T | photo 02/25, OSM 08/25 |
+| s 61–71 | 10 | chaussures | Clarks | Clarkelin | noir, écriture blanche | souliers | T | photo 02/25, OSM 08/25 |
 | s 71–80, 88–92 | 13 | opticien | Afflelou | Affleury | pierre beige, capitales blanches penchées, serrées | lunettes | E | photo 02/25, OSM 08/26 |
 | s 92–108 | 16 | café | L'Arcade | L'Arche Rousse | stores noirs à bord blanc, angle | terrasse | E | photo 02/25, OSM 08/25 |
 | s 112–158 | 46 | en travaux | — | — | échafaudage en 02/25 : dessiner la façade | aucune | T | photo 02/25 |
@@ -90,10 +90,10 @@ Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, bud
 | s 322–336 | 14 | restaurant japonais | Kokuban | Ardoise et Nori | bois noir, signe blanc | tables | T | photo 02/25 |
 | s 367–385 | 18 | voitures | Renault | Renaudot | noir, jaune vif, minuscules grasses | une petite voiture jaune | P | photo 02/25, OSM 08/26 |
 | s 385–395 | 10 | costumes | Les Nouveaux Ateliers | Maison Dormois | noir, lettres blanches | costumes | T | photo 02/25 |
-| s 399–408 | 9 | chocolat | Voisin | Voisine | store orange `#a25437`, grande écriture blanche | torréfacteur, papillotes | E | photo 02/25, OSM 07/26 |
+| s 399–408 | 9 | chocolat | Voisin | Voisinage | store orange `#a25437`, grande écriture blanche | torréfacteur, papillotes | E | photo 02/25, OSM 07/26 |
 | **Place Saint-Augustin** | | | | | | | | |
 | (35, 452) | 14 | café | La Pépinière | Café de la Caserne | store vert sombre, parasols écrus, chaises rouges | terrasse | E | photo 02/25, OSM 04/24 |
-| (-41, 468) | 20 | supermarché | Monoprix | Monoprime | pierre blanche, grandes capitales rouges `#a15150` | mannequins | E | photo 04/25, OSM 12/26 |
+| (-41, 468) | 20 | supermarché | Monoprix | Monoprune | pierre blanche, grandes capitales rouges `#a15150` | mannequins | E | photo 04/25, OSM 12/26 |
 | (-49, 499) | 10 | banque | CCF | Banque | blanc, lettres noires | aucune | T | photo 04/25 |
 | (-20, 522) | 10 | sandwichs | Pret A Manger | Prêt à Grignoter | noir, prune | comptoir | T | photo 02/25, OSM 12/26 |
 | s 506–522 nord | 16 | literie | Maison de la Literie | Maison de la Couette | angle brun olive `#8c7f64`, capitales blanches | lits | E | photo 02/25, OSM 09/26 |
