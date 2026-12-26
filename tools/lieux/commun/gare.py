@@ -82,9 +82,9 @@ def autocar(R, c=(226, 224, 214)):
     R.solide(0, 0, 6, 1.25, 'zone-pavillon', 3.0)
 
 
-def barriere(R, L, c=(58, 66, 62)):
+def barriere(R, L, c=(58, 66, 62), pas=1.9):
     """Barrière basse de ville le long de x, 1 m de haut : poteaux, deux lisses, une diagonale par travée, alternée."""
-    k = max(1, round(L / 1.9)); p = L / k
+    k = max(1, round(L / pas)); p = L / k
     for i in range(k + 1): x = i * p; R.bloc(x - 0.05, -0.05, x + 0.05, 0.05, 0, 1.05, c, 'hsnoe')
     for z in (0.22, 0.92): R.bloc(0, -0.03, L, 0.03, z, z + 0.07, c, 'hsn')
     for i in range(k):
