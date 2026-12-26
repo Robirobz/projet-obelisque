@@ -126,11 +126,15 @@ class Ifs:
 
 
 def _coeur(G, g):
-    """Cœur d'un grand massif : des rangs de fleurs en travers, tous les 1,6 m, plus hauts vers le milieu."""
+    """Cœur d'un grand massif : des rangs de fleurs en travers, tous les 1,6 m, en dents de scie pour qu'aucune vue ne file entre eux."""
     droit = np.ptp([p[0] for p in g]) >= np.ptp([p[1] for p in g]); q = g if droit else [(y, x) for x, y in g]; x0, x1 = min(p[0] for p in q) + 1.4, max(p[0] for p in q) - 1.2
     for i, (xm, a, b) in enumerate(bandes(q, 1.6, x0, x1) if x1 > x0 else ()):
         if b - a < 2.2: continue
-        P = [(xm + 0.2 * (-1) ** i, a + 0.9), (xm - 0.2 * (-1) ** i, b - 0.8)]; P = P if droit else [(y, x) for x, y in P]; k = 0.94 + 0.08 * (i % 3); G.bande(*P, 0, 1.02 + 0.12 * (i % 2), 'fleurs', [1.12 * k, 1.08 * k, 0.98 * k], u0=i * 3.7 + a, dos=[1.0 * k, 0.95 * k, 0.86 * k])
+        P = [(xm + 0.75 * (-1) ** i, a), (xm - 0.75 * (-1) ** i, b)]
+        for j, v in ((0, 0.15), (1, -0.15)):                                              # chaque bout rentre jusqu'à 0,8 m du bord, quel que soit le biais du massif
+            while a < P[j][1] + v < b and not all(dedans(q, P[j][0] + e, P[j][1] + f) for e, f in ((0, 0), (0.8, 0), (-0.8, 0), (0, 0.8), (0, -0.8))): P[j] = (P[j][0], P[j][1] + v)
+        if P[1][1] - P[0][1] < 0.8: continue
+        P = P if droit else [(y, x) for x, y in P]; k = 0.94 + 0.08 * (i % 3); G.bande(*P, 0, 1.02 + 0.12 * (i % 2), 'fleurs', [1.12 * k, 1.08 * k, 0.98 * k], u0=i * 3.7 + a, dos=[1.0 * k, 0.95 * k, 0.86 * k])
 
 
 def _perron(T, sol, uv, solide, s):

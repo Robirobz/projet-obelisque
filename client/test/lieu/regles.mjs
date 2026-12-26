@@ -111,11 +111,11 @@ function triangles(k) {
 function appels(k) {
   const { G, g, paquet } = k, etages = i => (i.niveaux.length && i.niveaux[i.niveaux.length - 1][0] === '' ? i.niveaux.length - 1 : i.niveaux.length);
   const arbres = paquet.inst.some(i => MODELES_PLACE.includes(i.modele));
-  // un lot qui a une portée ne se dessine qu'à sa portée (`count` 0 : aucun appel) : compté au pire endroit, un point tous les 10 m
+  // un lot qui a une portée ne se dessine qu'à sa portée (`count` 0 : aucun appel) : compté au pire endroit, un point tous les 2 m
   const portee = i => etages(i) < i.niveaux.length ? i.niveaux[i.niveaux.length - 1][1] : Infinity, lots = paquet.inst.filter(i => portee(i) < Infinity);
   const la = (i, x, y) => { for (let q = 0; q < i.poses.length; q += 5) if (Math.hypot(i.poses[q] - x, -i.poses[q + 2] - y) < portee(i)) return 1 + etages(i); return 0; };
   let pire = [0, k.cat.x, k.cat.y];
-  for (let j = 20; j < G.H; j += 40) for (let c = j * G.L + 20, i = 20; i < G.L; i += 40, c += 40) if (g[c] === 2) { const t = lots.reduce((n, l) => n + la(l, G.x(c), G.y(c)), 0); if (t > pire[0]) pire = [t, G.x(c), G.y(c)]; }
+  if (lots.length) for (let j = 4; j < G.H; j += 8) for (let c = j * G.L + 4, i = 4; i < G.L; i += 8, c += 8) if (g[c] === 2) { const t = lots.reduce((n, l) => n + la(l, G.x(c), G.y(c)), 0); if (t > pire[0]) pire = [t, G.x(c), G.y(c)]; }
   const n = paquet.mailles.filter(m => !m.modele).length + paquet.inst.reduce((t, i) => t + (portee(i) < Infinity ? 0 : 1 + etages(i)), 0) + pire[0] + (arbres ? 5 : 0);
   return { valeur: n, taux: n / PLAFONDS.appels, ok: n <= PLAFONDS.appels, mesure: `${n} appels de dessin sur ${PLAFONDS.appels} (${part(n, PLAFONDS.appels)})`, points: lots.length ? [pt(pire[1], pire[2], 'le plus de copies à portée')] : [], aide: 'fusionner des maillages de même matériau, ou des lots d\'instances' };
 }

@@ -34,7 +34,7 @@ A zone with a `parent` opens from inside it (a tree); two loaded and two drawn a
 |---|---|
 | Start-up, page | unchanged; no request before the approach |
 | Pack, per place, no map total (owner, 26 Dec: loaded on approach) | file 2,097,152 bytes (`octetsMax`), 1,600,000 downloaded (gzip) |
-| Draw calls of the zone, worst spot (a lot with a `portee` counts only within it) | 40 |
+| Draw calls of the zone, worst spot (`portee` lots: only in reach) | 40 |
 | Draw calls of any view, look back at the square included | 150 (owner, 25 Dec) |
 | Triangles of the zone, each copy at its level | 60,000 (the garden's test asks 58,500); whole view 350,000 |
 | Textures in graphics memory | 24 MB |
@@ -68,7 +68,7 @@ A zone with a `parent` opens from inside it (a tree); two loaded and two drawn a
 - Bark took three tries: hard-edged plates and long unbroken fissures; random tones per vertex smear, stacked courses read as scales.
 
 **Buildings, sculpture, furniture**
-- Bright dotted line under a dissolved wall (`DEVANT.ras` keeps the lowest 8 mm): start walls at 1.6 cm.
+- Bright dots at the foot of a dissolved wall (`DEVANT.ras`, 8 mm): start walls 1.6 cm up.
 - Flat dark shop fronts and boxy pavilions: real recesses (0.3 to 0.45 m), frames in relief (9 cm), cut-out bays with glazing on a second panel.
 - Statues like chess pieces, flowers like cones: about 1,000 triangles, smooth normals, a baked core inside for far off (`statues_carrousel.py`); flowers as cut-out cards.
 
@@ -86,7 +86,7 @@ A zone with a `parent` opens from inside it (a tree); two loaded and two drawn a
 - Paint on a folded ground sheet read the wear at the wrong place: shift its reading with `aP.w` (T302).
 
 **Process**
-- A fresh worktree has no survey: `python3 tools/map/zones.py <nom> --fetch` first.
+- No survey in a fresh worktree: `python3 tools/map/zones.py <nom> --fetch` first.
 - The pack's base64 can spell a forbidden name by chance (`docs.mjs` red): change the material's salt `SEL`.
 
 ## How to add a zone
@@ -104,10 +104,10 @@ The place is a file, not code (`docs/lieux/fiche.md`; control: `controle.md`).
 
 ## Limits true for any zone
 
-- Software captures only: no frame time, no iPhone.
+- Software captures: no frame time or iPhone.
 - At night the pack keeps its day textures (B570) and takes no photo pack. No reflection pass, no climbing onto terraces, nothing knocked over.
 - Each phone draws its own zones, crowd and fade: another player in an unloaded zone shows in the far scenery.
-- Never measured: opening at high speed; pack textures alternating with photo packs (B549).
+- Never measured: opening at high speed; pack textures alternating with photos (B549).
 
 ## Files
 
