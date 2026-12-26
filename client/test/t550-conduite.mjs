@@ -14,7 +14,7 @@ export const DT = 1 / 60;
 export const H = { t: 100, images: 75, prix: 0.1, cout: 0, reseau: 0.5, ips: 30, enVol: 0, frein: true, demandes: [] };
 export const zone = nom => etatZones().find(z => z.nom === nom);
 /** Étapes du chantier de chaque paquet (le compte de ses `yield`, à peu près) : le prix de chacune fait durer le chantier `H.images` images. */
-const ETAPES = { royale: 2490, tuileries: 5230, tronchet: 1510, haussmann: 770, havre: 2380, augustin: 1240 };
+const ETAPES = { royale: 2170, madeleine: 2190, tuileries: 5230, tronchet: 1510, haussmann: 770, havre: 2380, augustin: 1240 };
 const prix = () => { const z = etatZones().find(q => q.etat === 'chantier'); return z ? 4 * H.images / ETAPES[z.nom] : 0.1; };
 const souffler = async () => { for (let i = 0; i < 3; i++) await new Promise(r => setImmediate(r)); };
 /** À appeler dans beforeAll, `vi` de l'essai. */
@@ -46,17 +46,18 @@ export async function poser(x, y, h, v, noms) {
   Object.assign(s, makeCar(x, y, h), { vx: Math.cos(h) * v, vy: Math.sin(h) * v, vf: v }); H.demandes.length = 0;
   return s;
 }
-/** Suit `points` à la vitesse v ; relève les chocs qui comptent, la vitesse la plus basse à moins de 25 m de la porte et le nombre de lieux
+/** Suit `points` à la vitesse v ; relève les chocs qui comptent, la vitesse la plus basse à moins de 25 m de la porte, le plus fort frein
+ *  d'une barrière fermée (1 : aucun) et le nombre de lieux
  *  chargés à la fois. Les deux lignes de `H.frein` sont celles de jeu/pas.ts. */
 export async function rouler(s, points, v, { porte, config = DEFAULT_CAR, apres = () => {} }) {
-  const r = { chocs: [], vmin: Infinity, lieux: 0 }; let i = 0;
-  for (let p = 0; p < 60 * 60 && i < points.length; p++) {
+  const r = { chocs: [], vmin: Infinity, lieux: 0, frein: 1 }; let i = 0;
+  for (let p = 0; p < 60 * 120 && i < points.length; p++) {
     const [tx, ty] = points[i], dx = tx - s.x, dy = ty - s.y, d = Math.hypot(dx, dy);
     if (d < Math.max(4, v * 0.25)) { i++; continue; }
     let e = Math.atan2(dy, dx) - s.h; e = Math.atan2(Math.sin(e), Math.cos(e));
     // en virage serré, on lève le pied
     const veut = Math.min(v, Math.abs(e) > 0.35 ? 9 : v), k = Math.max(-1, Math.min(1, (veut - s.vf) * 0.8));
-    if (H.frein) { const f = partPermise(s.x, s.y, s.vx, s.vy, ecartV(s) + rayonV(s), portesFermees(), DT); s.vx *= f; s.vy *= f; }
+    if (H.frein) { const f = partPermise(s.x, s.y, s.vx, s.vy, ecartV(s) + rayonV(s), portesFermees(), DT); r.frein = Math.min(r.frein, f); s.vx *= f; s.vy *= f; }
     stepCar(s, { steer: Math.max(-1, Math.min(1, e * 2.5)), throttle: Math.max(0, k), brake: Math.max(0, -k), handbrake: false }, config, DT);
     if (s.hit > 0 && !(H.frein && surBarriere(heurt.x, heurt.y, portesFermees()))) r.chocs.push({ v: +s.hit.toFixed(1), x: +heurt.x.toFixed(1), y: +heurt.y.toFixed(1) });
     const p = Math.hypot(s.x - porte[0], s.y - porte[1]); if (p < 25) r.vmin = Math.min(r.vmin, Math.hypot(s.vx, s.vy));

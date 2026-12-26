@@ -27,6 +27,8 @@ def _js(v):
 
 def verifier_chaine(tous):
     """T381 : une fiche dont `catalogue.parent` nomme un autre lieu s'ouvre derrière lui (docs/domaines/zones.md, « Chained zones »)."""
+    rangs = [f['rang'] for f in tous.values()]
+    if len(set(rangs)) < len(rangs): raise SystemExit('deux lieux ont le même `rang` : %s' % ', '.join('%s %d' % (n, f['rang']) for n, f in tous.items() if rangs.count(f['rang']) > 1))
     for nom, f in tous.items():
         c = f['catalogue']; p = c.get('parent')
         for b in c['aire']:

@@ -8,7 +8,7 @@ import { dansBoite } from './camera-mur';
 import * as THREE from 'three';
 import { inscrire } from '../decor/devant';
 import { fermerZone, GRILLE, ouvrirZone, PORTE_MIN } from '@shared/world';
-import { CACHE_ZONES, LIEE, LOIN_M, nomPaquet, NIVEAU, PARENT, porteEntre, porteEnVue, PORTES, porteVers, rangEn, VUE_M, ZONES, type ZoneCat, type ZoneSim } from '@shared/zones';
+import { CACHE_ZONES, LIEE, LOIN_M, nomPaquet, NIVEAU, PARENT, porteEntre, porteEnVue, PORTES, porteVers, rangEn, sansMurs as estSansMurs, VUE_M, ZONES, type ZoneCat, type ZoneSim } from '@shared/zones';
 import type { BoxShape, SolidShape } from '@shared/world';
 import { garer, peuplerPas, type Garee, type Peuple } from '@shared/comportements/vie-zones';
 import { asseoir, type Assis } from '@shared/comportements/assis';
@@ -290,7 +290,7 @@ function horizonDici(): string[] {
   for (let k = ici; k >= 0; k = PARENT[k]) if (ZONES[k].sansPlace !== undefined) return (sansMurs(k) && ZONES[k].horizon) || RIEN;
   return RIEN;
 }
-const sansMurs = (k: number) => PARENT[k] >= 0 && (ZONES[k].sansPlace ?? 0) >= LOIN_M;
+const SANS_MURS = ZONES.map(estSansMurs), sansMurs = (k: number) => SANS_MURS[k];
 /** L'œil est-il assez loin derrière une porte de la chaîne pour que les murs lui cachent toute la place ? T500 : sans murs, le `repli` de la
  *  zone peint la place et la zone parente ensemble : la place part et revient avec celle-ci, dans la même image, sans seuil à elle. */
 function auFond(x: number, y: number): boolean {
@@ -425,7 +425,7 @@ function montrer(a: Active, on: boolean): void {
   // T283 : une pièce remplacée qui dit `garde` (maillage d'instances) n'est pas cachée : ses `garde` premières copies restent
   // (les images d'arbres des terrasses, que le paquet ne redessine pas : rien ne change au-dessus du mur quand le jardin ouvre)
   for (let k = 0; k < a.voiles.length; k++) { voiler(a, k, false); a.voiles[k].length = 0; }
-  // T500 : une pièce que deux zones montrées remplacent ou voilent toutes deux ne revient pas quand l'une s'en va
+  // T500, T556 (rue Royale et Madeleine) : une pièce que deux zones montrées remplacent ou voilent toutes deux ne revient pas quand l'une s'en va
   for (const z of zones) if (z !== a) z.voiles.forEach((v, k) => { if (z.voile[k]) for (const o of v) couche(o, 1, true); });
   const cachees = new Set(zones.flatMap(z => ((z === a ? on : z.montree) ? z.cat.remplace : [])));
   hote!.scene.traverse(o => {
