@@ -25,7 +25,7 @@ Cotes, choix de la porte et sources : `docs/details-augustin.md`. Dans le jeu de
 
 Paquets `augustin` v2, `haussmann` v8, `tronchet` v8, à bâtir dans l'ordre `haussmann`, `augustin`, `haussmann`, `tronchet` ; `royale` se rebâtit aux mêmes octets (v22). `ZONES_PROTO` 6 : **un serveur pas redéployé laisse ce lieu fermé en ligne** ; hors ligne il s'ouvre.
 
-- **La porte** (-78,8 ; 1001,4), barrière basse d'un trottoir à l'autre, comme rue du Havre (propriétaire). Le sol change de paquet 7 m après elle. Le boulevard est le premier lieu à deux enfants.
+- **La porte** (-78,8 ; 1001,4), barrière basse d'un trottoir à l'autre, comme rue du Havre (propriétaire). Le sol change de paquet 7 m après elle. Le chargement part vers 40 m, quand la rue Tronchet n'est plus en vue et que celui de la rue du Havre, plus proche du carrefour, ne passe pas avant. En acier gris fin, la barrière ne se détache du bitume qu'à une quinzaine de mètres (captures à une densité de 1).
 - **L'angle nord-ouest du carrefour reste fermé** : ouvert, on verrait la porte de la rue du Havre depuis celle de la rue Tronchet, à 112 m, et aucun des deux lieux ne céderait la place (`defautsChaine`). La boîte du carrefour s'arrête donc à x -5 ; à -5,8 la règle casse déjà.
 - **Une voiture bute sur une jointure de boîtes trop courte** : son rond (rayon 1 m) doit tenir entier dans une boîte, et la jointure n'avait que 1,5 m. À pied rien ne se voyait. Règle : 3 m de recouvrement ; l'essai fait passer une voiture d'un bout à l'autre.
 - **Vues lointaines** : triangles et sol de l'autre paquet, sommet pour sommet. Le retour a des textures de moitié (`demi`).
