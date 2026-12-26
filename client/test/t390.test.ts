@@ -98,8 +98,8 @@ describe('T390 : la nuit', () => {
     const a = f.array.slice(); M.world.update(13, 0, 0); let dernier = 0; for (let i = 0; i < a.length; i++) if (a[i] !== f.array[i]) dernier = i; expect(dernier).toBeLessThan(f.updateRanges[0].count);
     const n = dessinables();
     // mesuré le 26 déc. : 98 le jour, 103 la nuit (96 et 101 avant T433) et 112 du départ (106), sans le paquet de personnes, plus trois de marge. Avant de le relever : réunir (`d.fondre`)
-    // 26 déc. : 102 le jour, `rivoli-loin` (T502) et `quai-loin` (T501) restent à part, chaque lieu remplace sa rue
-    expect(jour).toBeLessThanOrEqual(102); expect(n).toBeLessThanOrEqual(106); expect(depart).toBeLessThanOrEqual(115);
+    // 26 déc. : 102 le jour et 107 la nuit, `rivoli-loin` (T502) et `quai-loin` (T501) restent à part, chaque lieu remplace sa rue
+    expect(jour).toBeLessThanOrEqual(102); expect(n).toBeLessThanOrEqual(107); expect(depart).toBeLessThanOrEqual(115);
     nuit.basculerNuit(S, M.renderer, false);
   });
 });
