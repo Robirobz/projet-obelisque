@@ -149,19 +149,22 @@ describe('T531 : visite suivante sur un vrai iPhone', () => {
   it('débit inconnu et bien plus lent que supposé : la rallonge est dite une fois, et le reste redevient vrai', () => {
     const { l, fin } = jouer(x.memoire!, parReseau(0), 2 * UN + 1200); expect(l.filter(y => y[3])).toHaveLength(1); const y = aPart(l, fin, 0.66); expect(deuxTiers(y), `${y}`).toBe(true);
   });
+  it('l\'étape s\'arrête à 15 s : jamais plus que ce qui reste d\'elles', () => {
+    const { l } = jouer(x.memoire!, () => [[{ arrive: false, recu: 0, ouverte: false }], 10], 15000), k = derniere(l, t0 + 13000)!; expect(k[2]).toBeLessThanOrEqual(3);
+  });
   it('les zones à rouvrir : aucune sur la place, la mienne et sa parente si sa porte se voit ; 15 s au plus', () => {
     expect(zonesDuLieu(27.8, -58)).toEqual([]); expect(zonesDuLieu(0, 400)).toHaveLength(1); expect(zonesDuLieu(0, 720)).toHaveLength(2);
     const l = [{ arrive: false, recu: 0, ouverte: false }, { arrive: false, recu: 0, ouverte: false }]; expect(attenteLieu(l, 10).fixe).toBe(15000); expect(attenteLieu(l.map(z => ({ ...z, ouverte: true })), 10)).toEqual({ fixe: 0, fil: 0 });
   });
   it('le vrai chargement lit le lieu retenu et regarde si ses paquets sont là, avant toute annonce', async () => {
-    const annonce = async (lieu: string | null, la: boolean): Promise<number> => {
+    const annonce = async (lieu: string | null, la: boolean, basse = false): Promise<number> => {
       const dits: (number | null)[] = []; vi.resetModules(); vi.doMock('../src/jeu/ecran-charge', () => ({ avancer: (_: number, __: string, s: number | null) => { dits.push(s); }, finir: () => {} }));
       vi.stubGlobal('location', { hash: '', search: '' }); vi.stubGlobal('document', { hidden: false, getElementById: () => ({ dataset: {}, classList: { add: () => {} } }) });
       vi.stubGlobal('localStorage', { getItem: (k: string) => (k === 'obelisque.lieu' ? lieu : null), setItem: () => {} }); vi.stubGlobal('caches', { has: async () => la }); vi.stubGlobal('requestAnimationFrame', (f: () => void) => setTimeout(f, 0));
-      const c = await import('../src/jeu/chargement'); try { await c.etape('sols'); await c.etape('essai-carte'); c.aCote('paquets', true); c.graphique({ programmes: 6, poids: 190, filMs: 38, carteMs: 8, lienMs: 38 }); await c.souffle(); return dits[dits.length - 1]!; } finally { c.termine(); vi.doUnmock('../src/jeu/ecran-charge'); vi.unstubAllGlobals(); }
+      const c = await import('../src/jeu/chargement'); try { await c.etape('sols'); await c.etape('essai-carte'); if (basse) c.ecarterPaquets(true); c.graphique({ programmes: 6, poids: 190, filMs: 38, carteMs: 8, lienMs: 38 }); await c.souffle(); return dits[dits.length - 1]!; } finally { c.termine(); vi.doUnmock('../src/jeu/ecran-charge'); vi.unstubAllGlobals(); }
     };
     const lieu = JSON.stringify({ v: 1, x: 0, y: 720, h: 0 }), sans = await annonce(null, true), garde = await annonce(lieu, true), reseau = await annonce(lieu, false);
-    expect(garde - sans).toBeGreaterThanOrEqual(1); expect(garde - sans).toBeLessThanOrEqual(2); expect(reseau - garde).toBeGreaterThanOrEqual(3); expect(reseau - garde).toBeLessThanOrEqual(4);
+    expect(await annonce(null, true, true)).toBeLessThan(sans); expect(garde - sans).toBeGreaterThanOrEqual(1); expect(garde - sans).toBeLessThanOrEqual(2); expect(reseau - garde).toBeGreaterThanOrEqual(3); expect(reseau - garde).toBeLessThanOrEqual(4);
   });
 });
 

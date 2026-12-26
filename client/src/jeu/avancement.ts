@@ -11,7 +11,7 @@
  *  poids des programmes dessinés pour la première fois ; horloge : durée fixe ; reseau : à côté des autres, et ne retient la fin que de `plafond` ms au plus. */
 export type Genre = 'calcul' | 'programmes' | 'graphique' | 'horloge' | 'reseau';
 /** `poids` (graphique) : texte des programmes dessinés pour la première fois, en milliers de caractères ; `max` : ce que
- *  la carte peut y ajouter au plus (ms).
+ *  la carte peut y ajouter au plus (ms) ; `max` (horloge) : l'unité s'arrête d'elle-même après tant de ms.
  *  `themes` : clés d'étape montrées tour à tour pendant une unité qui peut durer (`lots`, sur une carte lente). */
 export interface Unite { nom: string; etape: string; genre: Genre; ms: number; poids?: number; max?: number; themes?: readonly string[];
   /** Visite suivante : l'unité est attendue de la durée retenue, `retenue` ms au plus (T531). */ retenue?: number }
@@ -83,7 +83,7 @@ export class Avancement {
   /** Temps qui reste à une unité (ms), les vitesses étant données. */
   private resteDe(x: Suivi, t: number, v: number, vb: number, prix: number): number {
     if (x.duree >= 0) return 0;
-    if (x.genre === 'horloge') return Math.max(0, x.ms + (x.fil ?? 0) * vb - (x.debut < 0 ? 0 : t - Math.max(x.debut, x.des ?? 0)));
+    if (x.genre === 'horloge') return Math.max(0, Math.min((x.max ?? Infinity) - (x.debut < 0 ? 0 : t - x.debut), x.ms + (x.fil ?? 0) * vb - (x.debut < 0 ? 0 : t - Math.max(x.debut, x.des ?? 0))));
     const fil = x.genre === 'calcul' ? x.ms * v : x.genre === 'programmes' ? x.ms * (PART_FIL * vb + (1 - PART_FIL) * this.liaison) : x.ms * vb;
     let r = fil * (1 - x.fraction) + Math.min(x.max ?? Infinity, (x.poids ?? 0) * (1 - x.dessines) * prix * (x.dessines > 0 ? SUITE : 1));
     if (x.debut < 0) return r;

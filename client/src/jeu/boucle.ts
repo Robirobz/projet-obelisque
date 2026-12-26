@@ -9,7 +9,7 @@ import { prochesAvance, prochesPartie } from '../people';
 import { AMB_N } from '@shared/ambiance';
 import type * as THREE from 'three';
 import { aPreparer, chaufferEnLots, envoyerTextures, graphiqueFini, lierProgrammes, type Chauffe } from '../prechauffe';
-import { aCote, attendre, etape, fait, faitGraphique, montrer, PLAFOND_RESEAU_MS, prevoirLieu, souffle, termine } from './chargement';
+import { aCote, attendre, ecarterPaquets, etape, fait, faitGraphique, montrer, PLAFOND_RESEAU_MS, prevoirLieu, souffle, termine } from './chargement';
 import { avecTrame, inscrire } from '../decor/devant';
 import { calibImage, calibrage, FOULE_REDUITE, garde, parier, placesFoule, placesSeconde, seconde, type Calib, type Remontee } from '../finesse';
 import { depart, IMAGES_DEPART } from './rapport-lignes';
@@ -148,7 +148,7 @@ async function preparer(suffixe: '' | '-2'): Promise<void> {
 /** Les paquets (photos, ciel, personnes) : demandés dès le jeu monté, posés d'un coup derrière l'écran. */
 function demanderPaquets(): void {
   if (hdDemande) return;
-  hdDemande = true; aCote('paquets');
+  hdDemande = true; ecarterPaquets(false); aCote('paquets');
   hdAccueil(true); hdRetenirPose(origine);
   prochesAvance(renderer);
   void hdDemarrer(renderer, scene, camera, () => started && !hdSansGarde && pixelRatio <= PR_MIN).catch(e => console.error(e));
@@ -167,7 +167,7 @@ export async function chauffer(): Promise<void> {
   if (pret) return;
   // finesse tenue au minimum à la dernière visite : ce téléphone est réglé d'abord, et ne prend les paquets que s'il en sort
   const basse = PR_MAX > PR_MIN && pixelRatio <= PR_MIN;
-  if (!basse) demanderPaquets();
+  if (basse) ecarterPaquets(true); else demanderPaquets();
   await etape('differes');
   await essaie(async () => { for (let f = 0; f < 1;) { f = FIGE ? 0 : world.avancer(); fait(f); await (FIGE ? new Promise(() => {}) : souffle()); } });
   await etape('visages'); await essaie(() => people.ready);

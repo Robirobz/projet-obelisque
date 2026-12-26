@@ -6928,7 +6928,7 @@ Au tiers (±30 %) et aux deux tiers (±25 % ou 2 s), les douze chargements « ap
 
 **Réenregistrer `client/test/charge-traces.json`** quand les étapes changent : construire une page dont les méthodes d'`Avancement` notent `[instant, méthode, arguments]`, la charger une fois par cas, garder les appels jusqu'à la marque `obelisque:pret` sous la forme `{cas, fin, appels}`.
 
-**Limites.** Rien n'est vérifié sur iPhone. `KHR_parallel_shader_compile` manque ici, la durée de liaison n'est donc pas éprouvée. Une puce dont le coût serait constant par programme, quelle que soit sa longueur, sort du critère aux deux tiers (30 annoncées pour 19,9, moteur d'avant T474). La zone rouverte au chargement (T481, étape `lieu`, visites suivantes seulement) pèse 0 ms : son attente n'est pas annoncée (B819).
+**Limites.** Rien n'est vérifié sur iPhone. `KHR_parallel_shader_compile` manque ici, la durée de liaison n'est donc pas éprouvée. Une puce dont le coût serait constant par programme, quelle que soit sa longueur, sort du critère aux deux tiers (30 annoncées pour 19,9, moteur d'avant T474). La zone rouverte au chargement (T481, étape `lieu`, visites suivantes seulement) pèse 0 ms : son attente n'est pas annoncée (B819 ; corrigé par T531).
 ## T481 : en solo, reprendre au dernier lieu joué (26 déc.)
 
 - Fichiers : `client/src/jeu/lieu-memoire.ts` (pur), `client/src/jeu/souvenir.ts` (stockage, départ), `chargerZonesDe` (`jeu/zones.ts`), `viserZones` et `Entree.vise` (`zones/`). Règles : `docs/domaines/jeu.md`.
@@ -6958,5 +6958,9 @@ Au tiers (±30 %) et aux deux tiers (±25 % ou 2 s), les douze chargements « ap
 **Où passent les 2,1 s de `lieu`** (lu dans le code et le rapport) : 435 ms par zone, puis 1,2 s (`LIEN_S`) pendant lesquelles la barrière entre les deux zones s'enfonce, derrière l'écran, avant que la parente s'inscrive. À gagner sans rien changer à l'image : B839.
 
 **À-coup du départ.** Détail et hypothèses : `performance.md`, « Measured on a real iPhone ». Mesures (Chrome, rendu logiciel, dessins neutralisés, 667 × 311, dpr 2, lieu (0 ; 720)) : cinq premiers intervalles depuis le toucher 149, 170, 162 ms avant ; avec une répétition de la vue sous l'écran 139, 165 et 325 ms (ce dernier sur une machine chargée) : rien de prouvé, retirée. Le rapport dit maintenant `départ : …`.
+
+**Trouvé en essayant la page dans WebKit.** Finesse retenue au minimum : les paquets n'étaient pas demandés mais leur arrivée restait attendue, 20 s dites pour 3,5 ; corrigé (`ecarterPaquets`). L'attente de `lieu` est bornée à ce qui reste de ses 15 s.
+
+**Page construite, visite suivante, lieu (0 ; 720)** (667 × 311, « animations réduites », `?zones=1`, vrais dessins en rendu logiciel, machine partagée, une passe ; dit / vrai) : Chrome 51 s, 31 / 35,1 à 16 s, 19 / 17,3 à 34 s, 5 / 8,8 à 42 s ; WebKit 38 s, 17 / 21,1 à 17 s, 11 / 14,6 à 23 s, 7 / 7,3 à 30 s. JOUER, marche (12 à 18 m), deux zones ouvertes, aucune erreur de page, première visite comprise. Page + 1,8 ko.
 
 **Essais.** `avancement.test.ts`, bloc T531 : avec et sans lieu, réseau à 400 octets par ms, débit connu ou non, lecture du souvenir au vrai chargement ; `zones-chaine.test.mjs` : ce que l'étape dit d'elle-même. Vus rouges sans `prevoir`, sans la durée retenue, sans la lecture du lieu.

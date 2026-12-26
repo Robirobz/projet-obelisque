@@ -79,7 +79,7 @@ export async function chargerZonesDe(x: number, y: number, paquets: () => boolea
       imageDesZones(paquets(), finesseMin(), false, TRANCHE_ECRAN_MS);
       stepZones(ou, performance.now() / 1000, () => 0);
       if (!branchees || !droitsJeu().peutCharger) return;
-      const l = rangs.map(j => etatZones()[j]), vu = l.find(z => z.etat === 'charge' && z.recu > 1e5);
+      const l = rangs.map(j => etatZones()[j]), vu = l.find(z => z.etat === 'charge' && z.recu > 3e5);
       await image(l.map((z, i) => ({ arrive: z.etat !== 'repos' && z.etat !== 'charge', recu: z.recu, ouverte: zoneOuverte(ZONES[rangs[i]].nom) })), vu ? vu.recu / Math.max(1, performance.now() - vu.debut) : 0);
     }
   } finally { viserZones(-1, -1); }
