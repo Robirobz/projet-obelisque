@@ -7,15 +7,15 @@ import { driving, mode } from './voiture';
 import { hypot } from '@shared/maths';
 import { setCamH, setFootYaw } from './etat';
 import { chargerZonesDe } from './zones';
+import { CLE_LIEU as CLE, type ZoneAttendue } from './attente-lieu';
 
-const CLE = 'obelisque.lieu';
 const coupe = TEST || (typeof location !== 'undefined' && /[?&]bench\b/.test(location.search));
 let carnet: Carnet | null = null;
 function lire(): Lieu | null { if (coupe) return null; try { return decoderLieu(localStorage.getItem(CLE)); } catch { return null; } }
 function ecrire(t: string | null): void { if (t) try { localStorage.setItem(CLE, t); } catch { /* stockage bloqué */ } }
 
 /** Derrière l'écran de chargement : ouvre la zone du lieu retenu, puis le dit sur le bouton JOUER. */
-export async function preparerLieu(paquets: () => boolean, finesseMin: () => boolean, image: () => Promise<void>): Promise<void> {
+export async function preparerLieu(paquets: () => boolean, finesseMin: () => boolean, image: (l: readonly ZoneAttendue[], debit: number) => Promise<void>): Promise<void> {
   const l = lire(); if (!l) return;
   await chargerZonesDe(l.x, l.y, paquets, finesseMin, image);
   const p = placeLibre(l, allCarStates), note = el('go').querySelector('small');

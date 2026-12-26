@@ -4,7 +4,8 @@ import * as THREE from 'three';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { Avancement, type Unite } from '../src/jeu/avancement';
 import PAGE from '../index.html?raw';
-import { borner, lignesLots, RAPPORT_MAX } from '../src/jeu/rapport-lignes';
+import { attenteLieu, PAQUET_ZONE, zonesDuLieu } from '../src/jeu/attente-lieu';
+import { borner, ligneDepart, lignesLots, RAPPORT_MAX } from '../src/jeu/rapport-lignes';
 import SCENE from '../src/scene.ts?raw';
 import MONDE from '../src/jeu/monde.ts?raw';
 import TRACES from './charge-traces.json?raw';
@@ -83,7 +84,7 @@ describe('T444, T472 : avancement et temps restant', () => {
     const v1 = charger(lent), v2 = charger(lent, v1.memoire), ecart = (v: typeof v1) => { const [d, k] = aPart(v.l, v.fin, 0.25); return Math.abs(d! - k); };
     expect(v1.memoire.rapport).toBeCloseTo(1 / 0.7, 1); expect(ecart(v2)).toBeLessThan(ecart(v1));
   });
-  // premier retour d'iPhone (26 déc.) : 90 % de l'attente sur une seule phrase, celle des lots
+  // une carte très lente (pas l'iPhone d'essai : 0,9 s de lots en visite suivante, T531)
   for (const carte of [6, 9, 12]) it(`les lots prennent presque toute l'attente (carte ${carte}) : barre, thèmes et temps avancent du début à la fin`, () => {
     const lots = UNITES.find(u => u.nom === 'lots')!, { l, fin } = charger({ page: 300, calcul: 0.3, programmes: 0.3, carte, reseau: 500, essai: 0.65 }), dureeLots = lots.poids! * carte;
     expect(fin).toBeGreaterThan(30000); expect(fin).toBeLessThan(70000); expect(dureeLots / fin).toBeGreaterThan(0.7);
@@ -100,9 +101,9 @@ describe('T444, T472 : avancement et temps restant', () => {
 });
 
 /** Chargements enregistrés dans la vraie page (T472, cas a à e, PROGRESS.md) : les appels faits à l'estimateur, à leurs instants. */
-type Trace = { cas: string; fin: number; appels: [number, string, ...(string | number)[]][] };
+type Trace = { cas: string; fin: number; memoire?: Record<string, number>; appels: [number, string, ...(string | number)[]][] };
 describe('T472 : chargements enregistrés, rejoués', () => {
-  const traces = JSON.parse(TRACES) as Trace[];
+  const traces = (JSON.parse(TRACES) as Trace[]).filter(x => x.cas !== 'iphone');
   const rejouer = (x: Trace, sans: string[] = []) => { const a = new Avancement(UNITES, null, 15000), l: Lu[] = [];
     for (const [t, quoi, ...v] of x.appels) { if (sans.includes(quoi)) continue;
       if (quoi === 'lire') { const r = a.lire(t); l.push([t, r.part, r.resteS, r.plusLong, r.etape]); } else (a as unknown as Record<string, (...v: unknown[]) => void>)[quoi](...v, ...(['commence', 'finit', 'fraction', 'lots'].includes(quoi) ? [t] : [])); }
@@ -118,7 +119,54 @@ describe('T472 : chargements enregistrés, rejoués', () => {
   });
 });
 
+/** Première mesure sur un vrai iPhone (26 déc., visite suivante, deux zones à rouvrir), reconstituée des durées de son rapport : les étapes
+ *  de moins de 50 ms y sont estimées au barème. Sa mémoire n'est pas dans le rapport : on suppose une visite semblable, ou un calibrage court. */
+describe('T531 : visite suivante sur un vrai iPhone', () => {
+  const x = (JSON.parse(TRACES) as Trace[]).find(y => y.cas === 'iphone')!, debut = x.appels.findIndex(a => a[1] === 'commence' && a[2] === 'lieu'), t0 = x.appels[debut][0];
+  /** `lieu` : ce que le jeu sait des zones à l'instant t de l'étape (null : rien à rouvrir) et la durée vraie de l'étape. */
+  const jouer = (memoire: Record<string, number> | null, zones: ((ms: number) => [Parameters<typeof attenteLieu>[0], number]) | null, duree: number) => {
+    const a = new Avancement(UNITES, memoire, 15000), l: Lu[] = [], lire = (t: number) => { const r = a.lire(t); l.push([t, r.part, r.resteS, r.plusLong, r.etape]); };
+    const dire = (ms: number, t: number) => { if (zones) { const p = attenteLieu(...zones(ms)); a.prevoir('lieu', p.fixe, p.fil, t); } };
+    dire(-1, 0);
+    for (const [t, quoi, ...v] of x.appels.slice(0, debut)) if (quoi === 'lire') lire(t); else (a as unknown as Record<string, (...v: unknown[]) => void>)[quoi](...v, ...(['commence', 'finit', 'fraction', 'lots'].includes(quoi) ? [t] : []));
+    a.commence('lieu', t0); for (let ms = 0; ms < duree; ms += 100) { dire(ms, t0 + ms); lire(t0 + ms); }
+    return { l, fin: t0 + duree };
+  };
+  const juste = (v: ReturnType<typeof jouer>) => { for (const q of [0.33, 0.5]) { const y = aPart(v.l, v.fin, q); expect(tiers(y), `à ${q} : ${y}`).toBe(true); } for (const q of [0.66, 0.8]) { const y = aPart(v.l, v.fin, q); expect(deuxTiers(y), `à ${q} : ${y}`).toBe(true); } };
+  // les deux zones sont dans le téléphone : 435 ms chacune, puis la barrière
+  const gardees = (ms: number): [Parameters<typeof attenteLieu>[0], number] => [[{ arrive: true, recu: 0, ouverte: ms > 435 }, { arrive: true, recu: 0, ouverte: false }], 0], court = { ...x.memoire!, reglage: 230 };
+  it('deux zones gardées par le téléphone : juste du tiers aux quatre cinquièmes ; sans compter le lieu ni le calibrage retenu, faux de moitié (l\'annonce d\'avant)', () => {
+    juste(jouer(x.memoire!, gardees, x.fin - t0)); juste(jouer(court, gardees, x.fin - t0));
+    const au = (m: Record<string, number>) => aPart(jouer(m, gardees, x.fin - t0).l, x.fin, 0.4)[0]!; expect(au(x.memoire!) - au(court)).toBeGreaterThanOrEqual(1); expect(au(x.memoire!) - au(court)).toBeLessThanOrEqual(2);
+    const { l, fin } = jouer({ ...x.memoire!, reglage: -1 }, null, x.fin - t0); for (const q of [0.33, 0.5]) { const y = aPart(l, fin, q); expect(tiers(y), `à ${q} : ${y}`).toBe(false); expect(y[0]).toBeLessThan(0.6 * y[1]); }
+  });
+  it('sans lieu à rouvrir : juste aussi, rien n\'est ajouté', () => {
+    juste(jouer(x.memoire!, null, 50)); const { l } = jouer(x.memoire!, null, 50); expect(l[l.length - 1][2]).toBe(1);
+  });
+  // deux paquets par un réseau à 400 octets par ms, l'un après l'autre : 4,5 s chacun
+  const V = 400, UN = PAQUET_ZONE / V + 435, parReseau = (su: number) => (ms: number): [Parameters<typeof attenteLieu>[0], number] => { const z = (d: number) => ({ arrive: ms >= d + PAQUET_ZONE / V, recu: Math.max(0, Math.min(PAQUET_ZONE, (ms - d) * V)), ouverte: ms >= d + UN }); return [[z(0), { ...z(UN), ouverte: false }], ms > 300 ? V : su]; };
+  it('une zone longue vient du réseau, débit connu par la page : juste du début à la fin', () => { juste(jouer(x.memoire!, parReseau(V), 2 * UN + 1200)); });
+  it('débit inconnu et bien plus lent que supposé : la rallonge est dite une fois, et le reste redevient vrai', () => {
+    const { l, fin } = jouer(x.memoire!, parReseau(0), 2 * UN + 1200); expect(l.filter(y => y[3])).toHaveLength(1); const y = aPart(l, fin, 0.66); expect(deuxTiers(y), `${y}`).toBe(true);
+  });
+  it('les zones à rouvrir : aucune sur la place, la mienne et sa parente si sa porte se voit ; 15 s au plus', () => {
+    expect(zonesDuLieu(27.8, -58)).toEqual([]); expect(zonesDuLieu(0, 400)).toHaveLength(1); expect(zonesDuLieu(0, 720)).toHaveLength(2);
+    const l = [{ arrive: false, recu: 0, ouverte: false }, { arrive: false, recu: 0, ouverte: false }]; expect(attenteLieu(l, 10).fixe).toBe(15000); expect(attenteLieu(l.map(z => ({ ...z, ouverte: true })), 10)).toEqual({ fixe: 0, fil: 0 });
+  });
+  it('le vrai chargement lit le lieu retenu et regarde si ses paquets sont là, avant toute annonce', async () => {
+    const annonce = async (lieu: string | null, la: boolean): Promise<number> => {
+      const dits: (number | null)[] = []; vi.resetModules(); vi.doMock('../src/jeu/ecran-charge', () => ({ avancer: (_: number, __: string, s: number | null) => { dits.push(s); }, finir: () => {} }));
+      vi.stubGlobal('location', { hash: '', search: '' }); vi.stubGlobal('document', { hidden: false, getElementById: () => ({ dataset: {}, classList: { add: () => {} } }) });
+      vi.stubGlobal('localStorage', { getItem: (k: string) => (k === 'obelisque.lieu' ? lieu : null), setItem: () => {} }); vi.stubGlobal('caches', { has: async () => la }); vi.stubGlobal('requestAnimationFrame', (f: () => void) => setTimeout(f, 0));
+      const c = await import('../src/jeu/chargement'); try { await c.etape('sols'); await c.etape('essai-carte'); c.aCote('paquets', true); c.graphique({ programmes: 6, poids: 190, filMs: 38, carteMs: 8, lienMs: 38 }); await c.souffle(); return dits[dits.length - 1]!; } finally { c.termine(); vi.doUnmock('../src/jeu/ecran-charge'); vi.unstubAllGlobals(); }
+    };
+    const lieu = JSON.stringify({ v: 1, x: 0, y: 720, h: 0 }), sans = await annonce(null, true), garde = await annonce(lieu, true), reseau = await annonce(lieu, false);
+    expect(garde - sans).toBeGreaterThanOrEqual(1); expect(garde - sans).toBeLessThanOrEqual(2); expect(reseau - garde).toBeGreaterThanOrEqual(3); expect(reseau - garde).toBeLessThanOrEqual(4);
+  });
+});
+
 describe('T472 : rapport iPhone', () => {
+  it('T531 : le départ, son et premières images', () => { expect(ligneDepart({ a: 12210, son: 41.6, images: [[8.2, 20], [30, 12.4]] })).toBe('départ : JOUER à 12.2 s, ouverture du son 42 ms ; premières images (ms : pas+dessin) 8+20 30+12'); });
   it('les lots : une ligne, puis les dix plus lents, chacun court', () => {
     const lent = (k: number) => ({ ms: 900 - k, filMs: 20.4, carteMs: 880 - k, etats: 3, matieres: k ? ['MeshLambertMaterial de sol', 'MeshLambertMaterial de sol', 'MeshLambertMaterial de sans nom', ''] : Array.from({ length: 12 }, (_, i) => `matiere-${i}`) });
     const l = lignesLots({ lots: 108, etats: 148, dessins: 160, omis: 400, ms: 32000.4, filMs: 1200, carteMs: 30000, questionsMs: 300, lents: Array.from({ length: 10 }, (_, k) => lent(k)) });
