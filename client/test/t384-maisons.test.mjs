@@ -8,7 +8,7 @@ let P; beforeAll(async () => { P = (await charger('tronchet')).paquet; });
 /** Faces des murs tournées vers la rue du côté `s`, entre y0 et y1 : [recul depuis le plan du front (m), hauteur, y]. */
 function faces(s, y0, y1, nom = 'tronchet-murs') {
   const r = [];
-  for (const m of P.mailles) { if (!m.nom.startsWith(nom)) continue; const A = m.att.position.a, N = m.att.normal.a;
+  for (const m of P.mailles) { if (!m.nom.startsWith(nom) || !m.att.normal) continue; const A = m.att.position.a, N = m.att.normal.a;
     for (let i = 0; i < A.length; i += 3) { const x = A[i] * s, y = -A[i + 2]; if (y > y0 && y < y1 && N[i] * s < -0.95 && x < 16) r.push([x, A[i + 1], y]); } }
   return r;
 }
