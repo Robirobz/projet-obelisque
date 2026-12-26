@@ -37,6 +37,7 @@ Champs de `style` propres à un brouillon tenu à la main (T382, `tronchet`) : `
 ```
 python3 tools/lieux/lieu.py <nom> [--releve]     # paquet, shared/lieux/, compte rendu (--releve : retélécharge)
 python3 tools/lieux/lieu.py <nom> --nouveau --style rue|boulevard|jardin --cadre=x0,x1,y0,y1 --releve [--porte=x,y,nx,ny] [--hauteur 20]
+python3 tools/lieux/lieu.py <nom> --notables      # édifices notables du relevé (notables.md) ; ne bâtit rien
 python3 tools/lieux/lieu.py --catalogue          # fiche changée hors paquet : sans relevé
 ```
 
