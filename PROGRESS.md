@@ -7199,6 +7199,23 @@ Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à 
 - **Sculptures.** Modelées par code (corps MakeHuman CC0) : quatre figures de Petitot, Flore, la France, deux hommes couchés, le génie à cheval, un lion. Un trône à arêtes vives a remplacé un bloc arrondi qui faisait des coussins.
 - **Contrôles.** `lieu.mjs` vert pour les deux ; `t503.test.mjs`. Vues de jour en rendu logiciel ; temps d'image, nuit et iPhone non vérifiés.
 - **Sources.** OpenStreetMap et Ville de Paris (ODbL). Deux photos regardées, non reprises (CC BY 2.0, CC BY-SA 3.0) ; Commons a refusé cinq appels (429) : pas d'autres photos, donc les reliefs de Carpeaux sont faits de mémoire, pas d'après photo.
+## T503 : quais du Louvre, étape 2 (26 déc., builder-visual)
+
+- **Photos.** Commons a répondu 429 aux quatre premiers appels : arrêté, pas réessayé. Panoramax, sans compte : une vingtaine de vues à 360° (licence ouverte et CC BY-SA 4.0, 2024 et 2025), recadrées vers l'édifice ; aucun pixel repris. Pas de vue proche du relief de Carpeaux, ni de péniche.
+- **Ce qui rendait le côté Seine faux** : une eau turquoise sans reflet de berge, 2,6 m sous la rue. Avec le vrai niveau (-6,5 m), les arches des ponts retrouvent leur hauteur. La pente (3,9 m en 220 m) évite un saut à l'ouverture du lieu ; le fleuve de la place la porte aussi.
+- **Orsay du lointain** : une autre session redessine le sud de la place, `lointain.ts` n'est donc pas modifié. `rive-loin.ts` replie dans la liste d'indices les triangles du rectangle au changement d'état, une fois, sans appel de dessin.
+- **Bouquinistes** : l'ancien modèle (deux niveaux, couleurs unies) devient des faces dans le mur du lieu, avec huit images dessinées (bois passé, dos de livres, estampes sans texte) : un appel de moins.
+- **Ponts.** Chaussée au niveau du quai, montée de 1,1 m (Royal) et 0,8 m (Carrousel) au milieu ; arches de naissance -6,25 et -5,6 à clef -0,6 ; becs sous le parapet. Parapets et trottoirs dans la pierre de l'atlas. Les vraies pentes ne sont pas relevées.
+- **Flore** : l'étape 1 réemployait la travée du Louvre ; nouvelle case `flore` (5,5 sur 23,8 m), pilastres et corniches en vraie saillie, comble de 23,8 à 33,4 m, souches à 39,7 et 42,7 m.
+- **Mesures** (`node test/lieu.mjs quai galerie --json`, plafonds 60 000 triangles, 40 appels, 2 097 152 octets) :
+
+| Lieu | Octets | Téléchargés | Triangles au pire | Appels | Textures |
+|---|---|---|---|---|---|
+| `quai` v2 | 838 396 | 620 953 | 16 676 | 28 | 17,9 Mio |
+| `galerie` v2 | 1 357 228 | 1 011 668 | 44 446 | 33 | 17,9 Mio |
+
+- **Non mesuré** : temps d'image (aucune suite de rendu), dont le shader de la Seine, qui a un varying `vec4` de plus, aussi sur le fleuve de la place.
+
 ## T554 — Le Cercle national des armées, place Saint-Augustin (26 déc., builder-visual, branche locale `t554-cercle`)
 
 - Dessin, pièges, budgets : `docs/lieux/augustin.md`, T554 ; traits, cotes, sources, reste des notables : `docs/details-augustin.md`, « Édifices notables ».

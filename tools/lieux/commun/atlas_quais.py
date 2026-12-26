@@ -17,9 +17,9 @@ BAS = ((1.72, 3.08, 2.9, 4.55), (6.52, 7.88, 2.9, 4.55))
 HAUT = ((1.5, 3.3, 0.75, 5.2), (6.35, 8.05, 0.75, 4.35))
 MOUSSE = np.array([118, 122, 92.0])
 VERS = {'nu': (3.6, 3.6, 40), 'sombre': (0.8, 1.0, 20)}
-MORCEAUX = {'quai': dict(VERS, mur=(8.0, 4.4, 92), mur2=(8.0, 4.4, 92), porte_mur=(8.0, 4.4, 60), orangerie=(6.0, 9.0, 40)),
-            'galerie': dict(VERS, mur=(8.0, 4.4, 56), gbas=(U, Z_NOBLE, 60), ghaut=(U, Z_CORNICHE - Z_NOBLE, 64), tympan=(4.8, 2.0, 62), tympan2=(4.8, 2.0, 62), louvre=(6.0, 17.2, 50), louvre2=(6.0, 2.0, 50), ardoise=(5, 4, 30), porte=(4.0, 6.0, 24),
-                            lucarne=(1.7, 2.3, 50), lions=(6.4, 9.2, 56), ventaux=(4.2, 6.4, 50), genie=(9.0, 5.0, 40), arche=(4.0, 1.0, 40), dehors=(6, 6, 20))}
+MORCEAUX = {'quai': dict(VERS, parapet=(6.0, 1.0, 84), mur=(8.0, 4.4, 92), mur2=(8.0, 4.4, 92), porte_mur=(8.0, 4.4, 60), orangerie=(6.0, 9.0, 40)),
+            'galerie': dict(VERS, parapet=(6.0, 1.0, 84), mur=(8.0, 4.4, 56), gbas=(U, Z_NOBLE, 60), ghaut=(U, Z_CORNICHE - Z_NOBLE, 64), tympan=(4.8, 2.0, 62), tympan2=(4.8, 2.0, 62), louvre=(6.0, 17.2, 50), louvre2=(6.0, 2.0, 50), ardoise=(5, 4, 30), porte=(4.0, 6.0, 24),
+                            lucarne=(1.7, 2.3, 50), flore=(5.5, 23.8, 40), flore_angle=(1.9, 23.8, 40), lions=(6.4, 9.2, 56), ventaux=(4.2, 6.4, 50), genie=(9.0, 5.0, 40), arche=(4.0, 1.0, 40), dehors=(6, 6, 20), b_devant=(2.0, 0.46, 74), b_couvercle=(2.0, 0.95, 60), **{'b_%s%d' % (n, k): (2.0, h, p) for n, h, p in (('livres', 0.7, 96), ('estampes', 0.95, 86)) for k in (1, 2, 3)})}
 
 
 def vermicule(c, m, g):
@@ -85,6 +85,28 @@ def tympan(nom, g, courbe):
     c.pan(0, 0, 4.8, 0.12, 9, CLAIR); c.t[c.z > 2] = CLAIR; return c.fin()
 
 
+FL = ((1.8, 3.7, 1.5, 5.6), (1.75, 3.75, 8.3, 12.5), (1.8, 3.7, 16.2, 20.1))      # baies d'une travée de Flore : x0, x1, bas, haut
+
+
+def flore():
+    """Travée du pavillon de Flore (photo) : rez-de-chaussée à refends et baie cintrée, deux étages d'ordres superposés à pilastres jumelés, frises, corniche à consoles."""
+    c = Champ('flore', 86, PIERRE * 0.97); c.mur(0.46, 1.2, 1.0, 0.3); m = 2.75; j = (c.y / 0.55).astype(int); b = c.y < 6.5; c.met(b, 6, PIERRE * 0.96); c.met(b & ((c.y / 0.55) % 1 < 0.13), -2, PIERRE * 0.62); c.pan(0, 0, 5.5, 1.0, 10, PIERRE * 0.84)
+    x0, x1, y0, y1 = FL[0]; w = (x1 - x0) / 2; r = c.dist(m, y1 - w); h = c.y >= y1 - w; c.met((np.abs(c.x - m) < w + 0.42) & (c.y > y0 - 0.1) & ~h | h & (r < w + 0.42), 9, CLAIR); c.met((np.abs(c.x - m) < w) & (c.y > y0) & (c.y < y1), 2, CLAIR * 0.92); q = (np.abs(c.x - m) < w) & (c.y > y0) & ~h | h & (r < w); c.croisee(x0, y0, x1, y1, 2, 4, q); c.pan(m - 0.24, y1 - 0.15, m + 0.24, y1 + 0.75, 14, CLAIR); c.tete(m, y1 + 0.35, 0.2, 9); c.pan(x0 - 0.6, y0 - 0.3, x1 + 0.6, y0, 13, CLAIR)
+    c.moulures(((6.5, 6.7, 8), (6.7, 7.2, 4), (7.2, 7.6, 14)))
+    for k, (x0, x1, y0, y1) in enumerate(FL[1:]):
+        c.cadre(x0, y0, x1, y1, 0.24, 8, CLAIR); c.croisee(x0, y0, x1, y1, 2, 4 - k); c.pan(x0 - 0.45, y0 - 0.26, x1 + 0.45, y0, 12, CLAIR); c.pan(x0 - 0.45, y1 + 0.34, x1 + 0.45, y1 + 0.52, 14, CLAIR); z0, z1 = ((7.7, 13.9), (15.5, 21.0))[k]
+        if k: c.guirlande((x0 - 0.1, y1 + 0.3), (x1 + 0.1, y1 + 0.3), 0.05, 0.12, 6)
+        else: [c.gars(m + s * 0.62, y1 + 0.54, 0.62, -s, 'couchee', 9) for s in (-1, 1)]; c.tete(m, y1 + 0.86, 0.2, 10)
+        for x in (0.32, 1.02, 4.48, 5.18): c.pan(x - 0.25, z0, x + 0.25, z1, 9, CLAIR); [c.pan(x - 0.17 + 0.085 * i - 0.018, z0 + 0.7, x - 0.17 + 0.085 * i + 0.018, z1 - 0.8, 4, PIERRE * 0.86) for i in range(5)]; c.pan(x - 0.31, z0, x + 0.31, z0 + 0.45, 13, CLAIR); [c.acanthe(x + 0.12 * i, z1 - 0.62, 0.42, math.pi / 2, 9) for i in (-1, 0, 1)]; c.pan(x - 0.32, z1 - 0.18, x + 0.32, z1, 14, CLAIR); c.pan(x - 0.25, z0 + (z1 - z0) * 0.36, x + 0.25, z0 + (z1 - z0) * 0.36 + 0.3, 13, CLAIR)
+    c.moulures(((13.9, 14.2, 8), (14.2, 14.8, 5), (14.8, 15.4, 15), (21.0, 21.3, 8), (21.3, 22.1, 4), (22.9, 23.8, 18))); [c.rinceau(0.34 + 0.69 * i, 14.5, 0.22, 1 if i % 2 else -1, 5) for i in range(8)]; [c.rinceau(0.34 + 0.69 * i, 21.7, 0.28, 1 if i % 2 else -1, 6) for i in range(8)]; c.pan(0, 22.1, 5.5, 22.9, -3, PIERRE * 0.6); [c.pan(0.1 + 0.55 * k, 22.15, 0.36 + 0.55 * k, 22.9, 12, CLAIR) for k in range(10)]
+    c.usure(0.16); c.coulures(6.5, 14, 0.18); c.coulures(14.8, 14, 0.16); c.coulures(22.1, 16, 0.18); c.t *= (0.8 + 0.2 * np.clip(c.y / 1.1, 0, 1))[..., None]; return c.fin()
+
+
+def flore_angle():
+    """Chaîne d'angle du pavillon : tambours à bossages, un sur deux vermiculé, aux mêmes cordons que les travées."""
+    c = Champ('flore_angle', 87, CLAIR * 0.98); j = (c.y / 0.62).astype(int); c.met(j % 2 == 0, 9, CLAIR); vermicule(c, (j % 2 == 0) & ((c.y / 0.62) % 1 > 0.2) & (c.y > 1.0), 11); c.met((c.y / 0.62) % 1 < 0.12, -3, PIERRE * 0.58); c.moulures(((0, 1.0, 11), (6.5, 6.7, 8), (6.7, 7.2, 4), (7.2, 7.6, 14), (13.9, 14.2, 8), (14.2, 14.8, 5), (14.8, 15.4, 15), (21.0, 21.3, 8), (21.3, 22.9, 5), (22.9, 23.8, 18))); c.usure(0.18); c.coulures(6.5, 6, 0.18); c.coulures(14.8, 6, 0.16); c.coulures(22.1, 8, 0.2); return c.fin()
+
+
 def lions():
     """Porte des Lions : bas de l'avant-corps, grande arche à bossages vermiculés entre deux tables, entresol au-dessus."""
     c = Champ('lions', 77); e = 0.51; j = (c.y / e).astype(int); bas = c.y < 6.05; m = 3.2; c.mur(0.46, 1.2, 1.0, 0.3); c.met(bas, 5, PIERRE); c.met(bas & ((c.y / e) % 1 < 0.11), -2, PIERRE * 0.66); vermicule(c, bas & (j % 2 == 0) & (c.y > 0.6) & ((c.y / e) % 1 > 0.2), 9)
@@ -111,8 +133,60 @@ def arche():
     c = Champ('arche', 80, CLAIR); k = (c.x / 0.5).astype(int) % 2 == 0; c.met(k, 9, CLAIR); vermicule(c, k & (c.y > 0.12) & (c.y < 0.88), 3); c.met((c.x / 0.5) % 1 < 0.08, -2, PIERRE * 0.6); return c.fin()
 
 
-AR.FAB.update(mur=lambda: mur('mur', 61, ()), mur2=lambda: mur('mur2', 62, ((2.2, 1.5, 2.3), (5.9, 2.2, 1.5))), porte_mur=porte_mur, orangerie=orangerie, gbas=gbas, ghaut=ghaut, tympan=lambda: tympan('tympan', 75, False), tympan2=lambda: tympan('tympan2', 76, True), lions=lions, ventaux=ventaux, genie=genie, arche=arche)
-AR.MATS.update(ventaux=Toile.MAT)
+def parapet():
+    """Bahut du quai, côté rue : deux assises de grands blocs inégaux, joints creux, pierre grise de pluie et de fumée, mousse au pied."""
+    c = Champ('parapet', 89, PIERRE * 0.86); r = c.r; e = 0.52; j = (c.y / e).astype(int); B = [np.cumsum(np.r_[0, 0.9 + 0.8 * r.rand(6)]) for _ in (0, 1)]; B = [b[:-1] * 6 / b[-2] if b[-2] else b for b in B]; k = np.where(j == 0, np.searchsorted(B[0], c.x), np.searchsorted(B[1], c.x)); c.t = c.t * (0.94 + 0.1 * r.rand(2, 16))[np.clip(j, 0, 1), k % 16][..., None]
+    for i in (0, 1): [c.met((j == i) & (np.abs(c.x - x) < 0.009), -2, PIERRE * 0.66) for x in B[i]]
+    c.met(np.abs(c.y - e) < 0.009, -2, PIERRE * 0.66); g = np.array([122, 118, 106.0]); t = np.zeros_like(c.x)
+    for _ in range(34): x, y, w = 6 * r.rand(), r.rand(), 0.15 + 0.5 * r.rand(); t = np.maximum(t, np.exp(-(((c.x - x) / w) ** 2 + ((c.y - y) / (w * 0.5)) ** 2)) * (0.25 + 0.5 * r.rand()))
+    c.t = c.t * (1 - t[..., None] * 0.6) + g * t[..., None] * 0.6; m = np.clip(1 - c.y / 0.3, 0, 1)[..., None] * (0.35 + 0.3 * np.sin(c.x * 2.1 + 2 * np.sin(c.x * 1.05)))[..., None].clip(0, 1); c.t = c.t * (1 - m * 0.7) + MOUSSE * m * 0.7; c.usure(0.3); c.coulures(1.0, 20, 0.3); return c.fin()
+
+
+BOITE = np.array([44, 74, 58.0])
+
+
+def boite(nom, g, h, lames):
+    """Bois des boîtes de bouquiniste : vert bouteille passé, planches, ferrures, coins usés, coulures."""
+    c = Champ(nom, g, BOITE); r = c.r; k = (c.y / lames).astype(int); c.t = c.t * (0.86 + 0.26 * r.rand(16))[k % 16][..., None]; c.met((c.y / lames) % 1 < 0.07, -2, BOITE * 0.55); c.t = c.t * (0.93 + 0.14 * np.sin(c.x * 41 + 5 * np.sin(c.y * 7 + k)))[..., None] ** 0.5
+    [c.pan(x - 0.025, 0, x + 0.025, h, 3, BOITE * 0.7) for x in (0.32, 1.0, 1.68)]; [c.pan(x, 0, x + 0.05, h, 3, BOITE * 0.78) for x in (0, 1.95)]; c.pan(0.94, h * 0.55, 1.06, h * 0.78, 6, np.array([122, 112, 92.0]))
+    for _ in range(26): x, y = r.rand() * 2, r.rand() * h; c.met(((c.x - x) / (0.02 + 0.07 * r.rand())) ** 2 + ((c.y - y) / 0.012) ** 2 < 1, 0, np.array([112, 128, 104.0]) * (0.8 + 0.4 * r.rand()))
+    c.usure(0.25); c.coulures(h, 14, 0.25); return c.fin(ao=(3,))
+
+
+REL = [np.array(v, float) for v in ((150, 44, 36), (38, 62, 104), (214, 198, 158), (96, 70, 48), (228, 220, 200), (58, 92, 70), (186, 140, 58), (70, 66, 74), (176, 92, 60), (240, 236, 224), (120, 138, 152))]
+
+
+def livres(nom, g):
+    """Trois rangs de livres d'occasion serrés, dos et tranches de hauteurs inégales, quelques revues à plat."""
+    c = Champ(nom, g, BOITE * 0.35); r = c.r
+    for j in range(3):
+        y0 = 0.02 + 0.23 * j; x = 0.03
+        while x < 1.95:
+            e = 0.018 + 0.034 * r.rand(); h = 0.15 + 0.07 * r.rand(); t = REL[r.randint(len(REL))] * (0.75 + 0.35 * r.rand())
+            if r.rand() < 0.09: e = 0.16 + 0.08 * r.rand(); c.pan(x, y0, x + e, y0 + 0.21, 6, t); c.pan(x + 0.02, y0 + 0.12, x + e - 0.02, y0 + 0.18, 7, t * 0.5 + 118)
+            else: c.pan(x, y0, x + e, y0 + h, 4 + 3 * r.rand(), t); c.pan(x + 0.004, y0 + h * 0.62, x + e - 0.004, y0 + h * 0.74, 5, t * 0.45 + 120)
+            x += e + 0.003
+    return c.fin(ao=(3,))
+
+
+def estampes(nom, g):
+    """Dedans du couvercle relevé : estampes, cartes et affiches épinglées, dessinées ici (vues, plantes, silhouettes, aplats), sans aucun texte."""
+    c = Champ(nom, g, BOITE * 0.62); r = c.r; x = 0.05
+    while x < 1.86:
+        w = 0.2 + 0.14 * r.rand()
+        for y0, y1 in (((0.08, 0.86),) if r.rand() < 0.4 else ((0.07, 0.42), (0.5, 0.88))):
+            p = np.array([232, 222, 196.0]) * (0.86 + 0.14 * r.rand()); c.pan(x, y0, x + w, y1, 4, p); q = (c.x > x + 0.02) & (c.x < x + w - 0.02) & (c.y > y0 + 0.03) & (c.y < y1 - 0.02); u, v = (c.x - x) / w, (c.y - y0) / (y1 - y0); a, b = REL[r.randint(len(REL))], REL[r.randint(len(REL))]; k = r.randint(4)
+            if k == 0: c.met(q, 4, a * 0.4 + 140); c.met(q & (v < 0.42 + 0.12 * np.sin(u * 9 + x * 7)), 4, b * 0.7); c.met(q & (np.abs(u - 0.55) < 0.05) & (v < 0.75), 4, p * 0.3)
+            elif k == 1: c.met(q & (np.abs(u - 0.5 - 0.06 * np.sin(v * 8)) < 0.025), 4, REL[5]); c.met(q & (np.hypot((u - 0.5) * 1.1, v - 0.72) < 0.2), 4, a); [c.met(q & (np.hypot((u - 0.5 - s * 0.16) * 1.2, (v - 0.35 - 0.05 * s) * 2.4) < 0.15), 4, REL[5]) for s in (-1, 1)]
+            elif k == 2: c.met(q, 4, a * 0.8); c.met(q & (np.hypot(u - 0.5, (v - 0.7) * 1.2) < 0.13), 4, p); c.met(q & (np.abs(u - 0.5) < 0.12 + 0.3 * (0.6 - v)) & (v < 0.58), 4, b * 0.6)
+            else: c.met(q & ((c.y % 0.05) < 0.012 + 0.012 * np.sin(u * 14 + x)), 4, p * 0.4); c.met(q & (v > 0.4) & (np.abs(u - 0.5) < 0.3) & (v < 0.8 - 0.5 * np.abs(u - 0.5)), 4, p * 0.55)
+        x += w + 0.025
+    return c.fin(ao=(3,))
+
+
+AR.FAB.update(parapet=parapet, b_devant=lambda: boite('b_devant', 90, 0.46, 0.23), b_couvercle=lambda: boite('b_couvercle', 91, 0.95, 0.19), **{'b_livres%d' % k: lambda k=k: livres('b_livres%d' % k, 91 + k) for k in (1, 2, 3)}, **{'b_estampes%d' % k: lambda k=k: estampes('b_estampes%d' % k, 95 + k) for k in (1, 2, 3)})
+AR.FAB.update(mur=lambda: mur('mur', 61, ()), mur2=lambda: mur('mur2', 62, ((2.2, 1.5, 2.3), (5.9, 2.2, 1.5))), porte_mur=porte_mur, orangerie=orangerie, gbas=gbas, ghaut=ghaut, tympan=lambda: tympan('tympan', 75, False), tympan2=lambda: tympan('tympan2', 76, True), flore=flore, flore_angle=flore_angle, lions=lions, ventaux=ventaux, genie=genie, arche=arche)
+AR.MATS.update(ventaux=Toile.MAT, **{n: Toile.MAT for n in MORCEAUX['galerie'] if n.startswith('b_')})
 
 
 def preparer(lieu): return AR.preparer(lieu, {**MORCEAUX[lieu], **RG.MORCEAUX})
