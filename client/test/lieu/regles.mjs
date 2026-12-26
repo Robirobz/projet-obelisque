@@ -13,7 +13,7 @@ import { BAS, baseDe, CORPS, dessiner, EAUX, GENOU, grille, HORS_JEU, marcher, m
 
 // `coupe` et `masse` (pour mille des poses de caméra) : la caméra à pied n'a pas de collision (B712), aucun lieu avec un mur n'est à 0 ;
 // les plafonds sont ceux des deux zones acceptées (37 ; 19 et 11), arrondis au-dessus
-export const PLAFONDS = { triangles: 60_000, appels: 40, textures: 24 * 1024 * 1024, coupe: 40, masse: 20 };
+export const PLAFONDS = { octets: 2_097_152, gzip: 1_600_000, triangles: 60_000, appels: 40, textures: 24 * 1024 * 1024, coupe: 40, masse: 20 };
 /** Attributs de sommet des géométries de la place par matériau de base : un maillage qui diffère lie un programme de plus. */
 const ATTRIBUTS = { sol: 'normal:3 position:3 uv:2', bordure: 'aK:2 normal:3 position:3', peinture: 'aP:4 aQ:4 color:4 normal:3 position:3', 't38-vitres': 'aFen:4 normal:3 position:3 uv:2',
   vcFlat: 'color:3 normal:3 position:3', vcFlatP: 'color:3 normal:3 position:3', 'vcFlat-efface': 'color:3 normal:3 position:3', 'bois-arbre': 'color:3 normal:3 position:3', ajoure: 'color:3 normal:3 position:3 uv:2',
@@ -82,9 +82,10 @@ function eau(k) {
 
 // ---------------------------------------------------------------- budgets
 const part = (v, max) => `${Math.round(100 * v / max)} %, reste ${Math.round(100 - 100 * v / max)} %`;
+/** Une limite par lieu, aucune pour toute la carte (propriétaire, 26 déc. : les lieux se chargent à l'approche) : le fichier, et ce qui se télécharge en gzip. */
 function poids(k) {
-  const { cat, paquet } = k;
-  return { valeur: paquet.octets, taux: paquet.octets / cat.octetsMax, ok: paquet.octets <= cat.octetsMax, mesure: `${paquet.octets} octets sur ${cat.octetsMax} (${part(paquet.octets, cat.octetsMax)})`, points: [], aide: 'réduire les textures ou les maillages du paquet' };
+  const { cat, paquet } = k, max = Math.min(cat.octetsMax, PLAFONDS.octets), taux = Math.max(paquet.octets / max, paquet.gzip / PLAFONDS.gzip);
+  return { valeur: paquet.octets, gzip: paquet.gzip, taux, ok: taux <= 1, mesure: `${paquet.octets} octets sur ${max} (${part(paquet.octets, max)}) ; ${paquet.gzip} téléchargés sur ${PLAFONDS.gzip} (${part(paquet.gzip, PLAFONDS.gzip)})`, points: [], aide: 'réduire les textures ou les maillages du paquet' };
 }
 /** Triangles et appels dessinés au pire endroit : maillages simples, plus les copies à leur niveau de détail vues de là. Les arbres
  *  de la place (`arbre`) ne sont pas comptés dans les triangles ; ils le sont dans les appels (cinq maillages partagés). */
@@ -108,10 +109,15 @@ function triangles(k) {
     points: [pt(pire[1], pire[2], 'le plus chargé')], aide: 'baisser le niveau de détail de la sorte la plus lourde' };
 }
 function appels(k) {
-  const { paquet } = k, etages = i => (i.niveaux.length && i.niveaux[i.niveaux.length - 1][0] === '' ? i.niveaux.length - 1 : i.niveaux.length);
+  const { G, g, paquet } = k, etages = i => (i.niveaux.length && i.niveaux[i.niveaux.length - 1][0] === '' ? i.niveaux.length - 1 : i.niveaux.length);
   const arbres = paquet.inst.some(i => MODELES_PLACE.includes(i.modele));
-  const n = paquet.mailles.filter(m => !m.modele).length + paquet.inst.reduce((t, i) => t + 1 + etages(i), 0) + (arbres ? 5 : 0);
-  return { valeur: n, taux: n / PLAFONDS.appels, ok: n <= PLAFONDS.appels, mesure: `${n} appels de dessin sur ${PLAFONDS.appels} (${part(n, PLAFONDS.appels)})`, points: [], aide: 'fusionner des maillages de même matériau, ou des lots d\'instances' };
+  // un lot qui a une portée ne se dessine qu'à sa portée (`count` 0 : aucun appel) : compté au pire endroit, un point tous les 2 m
+  const portee = i => etages(i) < i.niveaux.length ? i.niveaux[i.niveaux.length - 1][1] : Infinity, lots = paquet.inst.filter(i => portee(i) < Infinity);
+  const la = (i, x, y) => { for (let q = 0; q < i.poses.length; q += 5) if (Math.hypot(i.poses[q] - x, -i.poses[q + 2] - y) < portee(i)) return 1 + etages(i); return 0; };
+  let pire = [0, k.cat.x, k.cat.y];
+  if (lots.length) for (let j = 4; j < G.H; j += 8) for (let c = j * G.L + 4, i = 4; i < G.L; i += 8, c += 8) if (g[c] === 2) { const t = lots.reduce((n, l) => n + la(l, G.x(c), G.y(c)), 0); if (t > pire[0]) pire = [t, G.x(c), G.y(c)]; }
+  const n = paquet.mailles.filter(m => !m.modele).length + paquet.inst.reduce((t, i) => t + (portee(i) < Infinity ? 0 : 1 + etages(i)), 0) + pire[0] + (arbres ? 5 : 0);
+  return { valeur: n, taux: n / PLAFONDS.appels, ok: n <= PLAFONDS.appels, mesure: `${n} appels de dessin sur ${PLAFONDS.appels} (${part(n, PLAFONDS.appels)})`, points: lots.length ? [pt(pire[1], pire[2], 'le plus de copies à portée')] : [], aide: 'fusionner des maillages de même matériau, ou des lots d\'instances' };
 }
 function textures(k) {
   const { gpu } = k.paquet;

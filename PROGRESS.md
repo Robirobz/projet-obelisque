@@ -6899,10 +6899,44 @@ Quatre documents `docs/details-louvre*.md`. Sources : API OpenStreetMap et miroi
 
 Photos : planches et `sources.md` dans `planches/louvre-ref/` du bac à sable de session (hors dépôt, perdu avec la session). Wikimedia répond vite 429 (API, pages et vignettes) : espacer, regrouper les titres dans une seule requête.
 
+## T498, la cour Carrée du Louvre, étape 2 (26 déc.)
+
+**Lumière.** Trois causes au gris : couleur des mailles à l'ombre trop faible (`COULEURS`), ombre du sol à 0,62 (`OMBRE` 0,5), teintes du pavé. Médianes à la caméra de jeu, avant puis après : façade ouest à l'ombre 89, 80, 73 → 119, 104, 87 ; dalles à l'ombre 94, 86, 87 → 152, 139, 130 ; dalles au soleil 160, 149, 139 → 165, 151, 142 ; pavés à l'ombre 75, 67, 65 → 113, 102, 95.
+
+**Vestibules (`vestibule`).** Les baies latérales donnent sur un volume réel et praticable : colonnes, murs et porte solides, aire élargie de quatre boîtes. Le mur de façade a un dos, sinon on voit à travers depuis l'intérieur. Les feuilles du sol se recouvrent de 6 cm : bord à bord, le fond perçait en pointillé.
+
+**Vitres.** Le bleu venait du métal du masque, le même partout : chaque carreau a maintenant sa part de reflet (`Champ.q`), et le verre est brun, ce qui rend le reflet du ciel neutre.
+
+**Figures (`figures_carree.py`).** Un corps par articulations (en têtes, huit de haut), volumes fondus par maximum lisse, étoffes le long d'une courbe à plis, ailes, attributs. Les attitudes viennent des photos ; la Renommée et la Gloire, la Guerre et la Paix, l'Histoire et la Victoire sont attribuées de mémoire à chaque avant-corps, non vérifiées sur photo.
+
+**Coût.** 1 074 448 → 1 269 648 octets, 44 653 → 48 755 triangles, 17 appels inchangés, 17,1 → 19,9 Mio (atlas 2048 × 1280). Vues : 19 à 89 appels, 45 000 à 198 000 triangles avec les passants. Temps d'image : non mesuré.
+
+**Limites.** Cariatides et reliefs hauts lisibles seulement de près, donc peu à la caméra de jeu ; gravures des frontons identiques sur trois fronts ; pas de pigeons ; nuit non regardée ; jamais vu sur iPhone. Essais ajoutés à `t498.test.mjs` : baies ouvertes, vestibule atteint, colonnes et fond qui arrêtent, place du repli.
+
+## T498, la cour Carrée du Louvre, étape 1 (26 déc.)
 ## T497 : le lieu `louvre`, étape 1 (26 déc., builder-visual)
 
 **Construction.** Trois modules neufs dans `tools/lieux/commun/` : `louvre.py`, `palais_louvre.py`, `pyramide_louvre.py`. Le palais tient dans un atlas de 1 024 × 1 280 (cases de 5 m) ; chaque travée est en vrais plans (galerie de 5 m derrière les arcades, terrasse à 8,2 m, étages en retrait), et se range d'après le soleil dans trois maillages : au soleil, dos au soleil, dans l'ombre portée. Un quadrilatère à cheval sur une ombre est coupé en quatre une seule fois : deux coupes donnaient 43 976 triangles au pire, une seule 35 638.
 
+- **Arc.** `arc_relief.py` projette le scan (CC BY 4.0) sur ses quatre façades : hauteur de chaque pixel, d'où relief, creux, soleil et ombres portées, en gris dans `scans/arc-relief.webp` (110 Ko, versionné ; le scan ne l'est pas). `arc_carrousel.py` teinte cette image (pierre, frise rouge, marbre rose, bronze) dans une planche de 1024² et bâtit piles, quatre baies, croisées d'arêtes, caissons, impostes, entablement à ressauts, huit colonnes. Deux matériaux sur la même planche, un par lumière (faces au soleil, faces à l'ombre). 2 524 triangles.
+- **Quadrige et soldats** : un seul modèle, une pose, 9 594 triangles, 2 175 au-delà de 46 m. `scans.verser` a servi tel quel.
+- **Sol** : `FeuilleJardin` posée de x 586 à 1119, même échelle que le jardin (le grain du shader en dépend) ; masque au quart de la définition. Clarté par paliers de 5 et ombre par paliers de 16 sur 255. Jusqu'à x = 591 la feuille reprend celle du paquet `tuileries` livré, fondue à x = 600 (`_raccorder`) : à rebâtir après chaque version du jardin ; essai `t496-raccord.test.mjs`.
+- **Lointain** : `remplace` nomme `louvre-loin` et `louvre-massifs` (T495) ; sans cela l'arc du lointain se dessinait dans les baies du vrai (règles `marche-*`).
+- **Rouge** : `paquets-poids.test.mjs` compte 15750271 octets en gzip pour 15 000 000 permis (limite du propriétaire) ; limite non touchée, décision attendue.
+- **Vu et non corrigé** : un pointillé clair d'un pixel sur les dalles sous l'arc, selon l'angle ; cause trouvée à l'étape 2 (B838, ci-dessous) : le fondu devant la caméra, pas le sol.
+- Le cœur des massifs est peint au sol ; les arbres libres sont ceux de la place, sans essence propre.
+- Essai : `t496-carrousel.test.mjs` (baies et rampe libres, piles et marches solides, témoin sans l'arc, niveaux des œuvres).
+## T496, étape 2 : œuvres, massifs, ifs, relief, limite par lieu (26 déc.)
+
+- **Figures modelées** (`figures.py`) : maillage MakeHuman (CC0, dépôt `mpfb2`, dossier donné par `MPFB_DATA`), poses par direction d'os, déformation par quaternions duaux (pas de coude ni de genou pincé), chevelures, draperies, félins, centaure et roches en capsules fondues puis surface par cases traversées ; les triangles que rien ne voit sont ôtés avant réduction. 806 à 1 487 triangles, puis 130 à 289.
+- **Deux niveaux** : le noyau est le niveau léger, chaque sommet ramené sous la surface fine, cuit dans la pierre ou le mobilier (aucun appel) ; la figure fine a une portée de 30 m et rétrécit de 24 à 30 m. Un seul modèle par œuvre : cinq au plus à portée à la fois, vers (920 ; 49), points inaccessibles compris.
+- **Règle `budget-appels`** : elle comptait un lot à portée comme toujours dessiné (62 appels) ; three.js n'émet aucun appel pour zéro copie. Un lot à portée ne compte plus que là où une copie est à portée, au pire endroit, cherché tous les 2 m (27 appels, comme tous les 10 m).
+- **Poids** : 2 095 884 octets au premier jet ; ramené à 1 765 836 par l'ordre des triangles (`scans.suite`), des pas plus larges sur les figures (4 mm, normales au 1/32), et une clarté du sol tenue le long des lignes (`_tenir`, écart au plus 6 sur 255).
+- **B838, cause** : le fondu qui ouvre un mur devant la caméra garde tout ce qui est à moins de 8 mm du sol (`DEVANT.ras`, T423, `client/src/decor/devant.ts`) ; le pied du mur effacé restait, d'où un pointillé d'un pixel à x = 956,6, plan de la face de l'arc, et non dans le shader du sol. Corrigé ici en posant les murs de l'arc et les socles à 1,6 cm du sol (à 1 cm il en restait quelques points). Le même trait peut se voir sous toute façade d'un autre lieu : la correction générale est dans `devant.ts` (garder seulement les faces tournées vers le haut), B846, non faite.
+- Les visiteurs devant les œuvres (`vie.gens`) ne se posent pas sur les pelouses, où sont presque tous les Maillol : 9 passants sur 150 dans le quatrième cinquième.
+- Sièges : inchangés, 210 (règle `vie-sieges`), aucun entre x 834 et 916, où OpenStreetMap n'en montre pas.
+
+## T495 : le Louvre lointain, à part et au relevé (26 déc.)
 **Pyramide.** Trois couches triées : charpente derrière, verre, montants devant ; une texture à niveaux porte 2 × 2 losanges, donc aucune ligne en géométrie et le trait s'éteint au loin. Le verre et l'eau dérivent de `t38-vitres` et `eau-bassin` : reflet du ciel par la carte d'environnement, aucun nouveau programme (10 matériaux dérivés, 0 écart à la règle `budget-materiaux`). Vitres du palais moins métalliques (105 au lieu de 185) : elles viraient au bleu vif.
 
 **Pièges.** Une aire est rétrécie du rayon du marcheur boîte par boîte : deux boîtes qui se touchent laissent une fente, il faut qu'elles se recouvrent. Dans une feuille de sol à 0,3 m par point, des joints foncés de 0,3 m deviennent un grillage flou : laissés à la texture de près. `sansPlace` n'agit que dans une chaîne.

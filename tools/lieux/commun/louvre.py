@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw, ImageFilter
 import palais_louvre as PA
 import pyramide_louvre as PY
 import raccord as RA
+import scans as SC
 import sol_lieu as SL
 import sol_rue as SR
 from brouillon import DONNEES, GARE, VOILE
@@ -20,11 +21,26 @@ from zones_outils import SH, Maille, ReliefRenvoi, trancher
 CADRE = [-197.0, 134.0, -150.0, 152.0]
 OX, OY = SH[0] * SH[2], SH[1] * SH[2]                                        # ombre au sol d'un mètre de haut
 ANNEAU, ILOT, CENTRE = 39.0, 27.6, (-137.3, 0.0)
-PAVE_COUR, BANDE, DALLAGE, HERBE = (182, 181, 168), (216, 213, 200), (198, 192, 177), (104, 118, 66)
+PAVE_COUR, BANDE, DALLAGE, HERBE = (188, 187, 174), (206, 203, 189), (194, 189, 174), (104, 118, 66)
 GRANIT, GRANIT_C, FONTE, PIERRE = (128, 126, 122), (164, 161, 154), (44, 50, 50), (206, 196, 172)
 # passages : centre u, demi-largeur roulable, ouverture (demi-largeur)
 SUD, NORD = [(-149.8, 3.9, 4.3), (-137.7, 3.8, 4.2), (-125.8, 3.8, 4.2)], [(-117.3, 1.65, 1.95), (-109.1, 1.6, 1.85), (-99.2, 1.95, 2.25)]
 V_SUD, V_NORD, FIN_S, FIN_N = -128.0, 126.6, -142.6, 146.4                    # nus des porches et bouts praticables des passages
+
+
+CAVALIER, HAUT_SOCLE = (-62.5, -16.8), 3.25
+PLOMB_L, STATUE = (0.105, 0.112, 0.118), (0.80, 0.74, 0.62)                 # teintes linéaires : plomb du cavalier, pierre des statues
+# silhouettes des hommes illustres : (vrai scan, tourné vers le soleil ou à l'ombre)
+FIGURES = (('montaigne', 0), ('rude', 0), ('goethe', 0), ('schiller', 1), ('montaigne', 1))
+
+
+def statue(nom, k, ombre, cap):
+    """Modèle d'une statue de la terrasse ; à l'ombre, chaque sommet garde ce que la cour lui renvoie (`cap` : celui de sa façade)."""
+    def fab(m):
+        SC.verser(nom, m, k, STATUE, 0.3); N, C = np.array(m.a['normal']).reshape(-1, 3), np.array(m.a['color']).reshape(-1, 3); c, s = math.cos(math.radians(cap)), math.sin(math.radians(cap))
+        nl = (N[:, 0] * c + N[:, 2] * s) * PA.VERS_SOLEIL[0] + (N[:, 0] * s - N[:, 2] * c) * PA.VERS_SOLEIL[1] + N[:, 1] * PA.VERS_SOLEIL[2]
+        G = np.array([[r * (o if ombre and v > 0.02 else 1.0) for o, r in zip(PA.ombre_mur(max(v, 0.02)), PA.RENVOI)] if ombre or v <= 0.02 else (1.0, 1.0, 1.0) for v in nl]); m.a['color'] = (C * G).reshape(-1).tolist()
+    return fab
 
 
 def construire(nom, fiche):
@@ -71,7 +87,7 @@ class Louvre:
         # ombres portées : murs reculés de 60 cm, pour qu'une baie en retrait ne soit pas dans son propre immeuble
         for s, v0, v1 in ((1, 68.9, 84), (-1, -69.1, -84)): M(-87, v0, 125, v1, 21.0); M(-87.4, v1 - 20.4 * s, 125, v0, 8.6, 7.4, False); M(-87.4, s * 64.0, 125, v1, 8.0)
         for s in (1, -1): M(-82.4, s * 84, -66, s * 127, 21.0)
-        M(134.2, 10, 147, 62, 21.0); M(137.2, -10, 147, -64, 21.0); M(-13.4, 60.6, 13.4, 78, 26.0); M(-13.4, -62.6, 13.4, -80, 26.0); M(-8, 62, 8, 76, 33.0); M(-8, -64, 8, -78, 33.0); M(126, -10, 148, 10, 34.0)
+        M(134.2, 10, 147, 62, 21.0); M(137.2, -10, 147, -64, 21.0); M(-12.8, 60.6, 12.8, 78, 26.0); M(-12.8, -62.6, 12.8, -80, 26.0); M(-8, 62, 8, 76, 33.0); M(-8, -64, 8, -78, 33.0); M(126, -10, 148, 10, 34.0)
         for x0, y0, x1, y1 in ((-87.4, 63.6, -67, 84), (-87.4, -65, -67, -85), (97, 59.2, 112, 74), (105, -59.6, 118, -74)): M(x0, y0, x1, y1, 24.0); M(x0 + 4, y0 + (4 if y0 > 0 else -4), x1 - 4, y1 - (4 if y0 > 0 else -4), 31.0)
         M(-197, V_SUD - 0.6, -88, -145, 21.0); M(-168, -127.2, -155.5, -144, 23.0); M(-119.5, -127.2, -108.6, -144, 23.0); M(-197, 131, -128, 150, 21.0); M(-128, V_NORD + 0.6, -88, 150, 21.0)
         # aile Richelieu (au nord) et aile Denon (au sud), leurs grands pavillons au milieu
@@ -95,11 +111,11 @@ class Louvre:
         P.aile_nue(W, 0, W.L); P.porche(T, 0, Y(-88), [(Y(c), r, True) for c, _, r in NORD] + [(Y(-125.2), 1.9, False), (Y(-91.4), 1.9, False)], 20.0, 4.6, 8.4, 8.0); self.dessus_porche(T, 0, Y(-88), 8.4)
 
     def dessus_porche(self, F, s0, s1, z):
-        P = self.P; P.corniche(F, s0, s1, z, z + 0.6, 0.35); n = round((s1 - s0) / 5.0); w = (s1 - s0) / n; [P.etages(F, s0 + i * w, w, 0.0, 'etage_nu', zb=z + 0.6) for i in range(n)]; P.dessus(F, s0, s1, 0.0, False)
+        P = self.P; P.corniche(F, s0, s1, z, z + 0.6, 0.35); n = round((s1 - s0) / 5.0); w = (s1 - s0) / n; [P.etages(F, s0 + i * w, w, 0.0, 'etage_nu', zb=z + 0.6) for i in range(n)]; P.dessus(F, s0, s1, 0.0, False); [(P.pan(F, a, PA.CORNICHE + 0.6, b, PA.CORNICHE + 5.2, -0.85, 'verriere', (0, 0, 1, 1), d1=-6.0), P.pan(F, a, PA.CORNICHE + 5.2, b, PA.CORNICHE + 5.7, -5.95, 'crete')) for i in range(n) for a, b in ((s0 + i * w, s0 + (i + 1) * w),)]
 
     def pavillon_guichet(self, F, prof):
         """Pavillon de Lesdiguières ou de La Trémoille : passage de piétons fermé, deux étages, fronton à œil-de-bœuf, toit carré à lanternon."""
-        P = self.P; L = F.L; P.porche(F, 0, L, [(L / 2, 1.6, False)], prof, 3.9, SOL := PA.SOL_ARC, None); P.corniche(F, 0, L, SOL, PA.TERRASSE, 0.3); P.etages(F, 0, L / 2, 0, 'etage_nu', True); P.etages(F, L / 2, L / 2, 0, 'etage_nu', True); P.flancs(F, 0, L, -1.7, 0); P.corniche(F, 0, L, 19.5, 20.2, 0.5)
+        P = self.P; L = F.L; P.porche(F, 0, L, [(L / 2, 1.9, True)], 14.0, 4.3, SOL := PA.SOL_ARC, 10.0); P.corniche(F, 0, L, SOL, PA.TERRASSE, 0.3); P.etages(F, 0, L / 2, 0, 'etage_nu', True); P.etages(F, L / 2, L / 2, 0, 'etage_nu', True); P.flancs(F, 0, L, -1.7, 0); P.corniche(F, 0, L, 19.5, 20.2, 0.5)
         c = L / 2; P.pan(F, c - 2.6, 20.2, c + 2.6, 24.4, -0.1, 'lucarne'); P.face([F.P(c - 3, 24.4, 0.1), F.P(c + 3, 24.4, 0.1), F.P(c, 26.0, 0.1)], F.v(0, 1), [PA._uv('fronton', x, y) for x, y in ((1, 0), (0, 0), (0.1, 1))]); [P.flanc(F, c + 2.6 * k, -0.1, -3, 20.2, 24.4, k) for k in (-1, 1)]; P.plat(F, 0, L, -L, 0, 20.2); P.lanterne(F, c, -L / 2, 20.2, 13.0)
 
     def horloge(self, F):
@@ -154,10 +170,10 @@ class Louvre:
         d = np.hypot(x - CENTRE[0], y); SR.roues(Fe, ch & (d < ANNEAU) & (d > ILOT), d, [31.2, 35.4]); SR.caniveaux(Fe, self.aretes)
         herbe = (d < ILOT - 1.6) | D(self.gazons); Fe.rgb[herbe] = np.array(HERBE) * (1 + 0.05 * np.sign(np.sin((x + y)[herbe] * 0.9)))[:, None]; Fe.masque[herbe] = (0, 0, 255, 0)
         Fe.rgb *= (1 + 0.09 * nap(9, 1) + 0.07 * nap(2.6, 2) + 0.05 * nap(28, 3))[..., None]; Fe.rgb[cour] *= np.array([1.0, 0.99, 0.965])
-        Fe.rgb *= 1.12
+        Fe.rgb *= np.array([1.19, 1.195, 1.115])                                  # la lumière du ciel bleuit le sol gris : ce gain rend le gris-beige des photos
         for a, b_, n in self.pieds: SR.pied(Fe, *a, *b_, *n, 2.0, 0.7)
         # sous la pyramide, le hall : fond sombre aux bandes de lumière ; galeries et passages à l'ombre
-        som = (np.abs(x) < 17.6) & (np.abs(y) < 17.6); Fe.rgb[som] = (62, 66, 72); Fe.rgb[som & ((x % 6) < 0.9)] = (112, 112, 108); Fe.masque[som] = (0, 255, 0, 0)
+        som = (np.abs(x) < 17.6) & (np.abs(y) < 17.6); Fe.rgb[som] = (128, 122, 110); Fe.rgb[som & (((x % 3.0) < 0.35) | ((y % 3.0) < 0.35))] *= 0.8; Fe.rgb[som] *= (0.72 + 0.28 * np.clip((x + 17.6) / 35.2, 0, 1))[som][:, None]; Fe.rgb[som & (np.maximum(np.abs(x), np.abs(y)) > 16.6)] = (196, 188, 170); Fe.masque[som] = (0, 255, 0, 0)
         im = Image.new('L', (Fe.W * 2, Fe.H * 2), 0); dr = ImageDraw.Draw(im)
         for c_, h in self.P.masses:
             bout = [(a + OX * h, b + OY * h) for a, b in c_]
@@ -203,10 +219,11 @@ class Louvre:
         PY.grande(V, F, self.solide)
         for x, y in ((0.0, 45.6), (0.0, -45.6), (45.8, 0.0)): PY.petite(V, F, self.solide, x, y); self.ombres.append(('b', x, y, 1.6, 1.6, 3.0, 0.3))
         for p in ([(1.6, 38), (37.8, 37.8), (37.8, 2.4)], [(1.6, -37.8), (37.8, -37.8), (37.8, -2.4)], [(-38, 38), (-1.6, 38), (-20.2, 20.2)], [(-38, -37.8), (-1.6, -37.8), (-20.2, -20.2)], [(-18.4, 18.4), (18, 18.4), (-0.2, 36.0)], [(-18.4, -18.4), (18, -18.4), (-0.2, -36.0)], [(18.4, 18), (18.4, -18), (36.2, 0)]): self.bassin(p)
-        # socle du cavalier (la statue, T492, viendra dessus)
-        x, y = -62.5, -16.8
-        for a, b, z0, z1, c in ((2.6, 1.7, 0, 0.45, GRANIT_C), (2.2, 1.3, 0.45, 0.8, PIERRE), (1.9, 1.05, 0.8, 2.5, PIERRE), (2.15, 1.28, 2.5, 2.8, PIERRE)): F.bloc(x - a, y - b, x + a, y + b, z0, z1, c)
-        self.solide(x, y, 2.6, 1.7, 'zone-socle', 2.8); self.ombres.append(('b', x, y, 1.9, 1.1, 2.8, 0.6))
+        # socle du cavalier ; Louis XIV (vrai scan) est une copie à deux niveaux
+        x, y = CAVALIER
+        for a, b, z0, z1, c in ((2.75, 1.75, 0, 0.4, GRANIT_C), (2.4, 1.4, 0.4, 0.62, PIERRE), (2.25, 1.25, 0.62, 0.95, PIERRE), (2.05, 1.05, 0.95, 2.75, PIERRE), (2.2, 1.2, 2.75, 2.9, PIERRE), (2.38, 1.38, 2.9, 3.12, PIERRE), (2.1, 1.1, 3.12, HAUT_SOCLE, PIERRE)): F.bloc(x - a, y - b, x + a, y + b, z0, z1, c)
+        for k in (-1, 1): F.bloc(x - 1.6, y + k * 1.06 - 0.02, x + 1.6, y + k * 1.06 + 0.02, 1.25, 2.45, (190, 178, 152), 'sn')
+        self.solide(x, y, 2.75, 1.75, 'zone-socle', 3.2); self.ombres.append(('b', x, y, 2.0, 1.1, 5.2, 0.6))
         # rond-point : haie en couronne, pyramide inversée sous sa verrière
         k = arc(CENTRE, ILOT - 1.3, 0, 360, 18); [self.haie(a, b) for a, b in zip(k, k[1:])]; PY.inversee(V, F, *CENTRE)
         # bords ouest : haies et pelouses vers le jardin du Carrousel
@@ -216,6 +233,7 @@ class Louvre:
         for x, y in L:
             if -181 < x < 124 and -125 < y < 125.5 and not self.dans_route(x, y) and all(math.dist((x, y), q) > 2 for q in self.lampes): self.lampes.append((x, y)); self.solide(x, y, 0.28, 0.28, 'zone-reverbere', 5.3); self.ombres.append(('b', x, y, 0.09, 0.09, 5.0, 0.5))
         self.bornes = [(-92.6, v) for v in np.arange(-61.6, 62, 1.95) if all(math.dist((-92.6, v), q) > 0.9 for q in self.lampes)]
+        self.bornes += [(u + e, V_SUD + 1.7 + 0.45) for u in (-161.2, -114.3) for e in (-0.95, 0.95)]                     # au seuil des deux petites arches
         for x, y in self.bornes: self.solide(x, y, 0.3, 0.3, 'zone-borne', 0.55); self.ombres.append(('b', x, y, 0.3, 0.3, 0.55, 0.6))
         # barrières : au bout extérieur des guichets, et au passage de l'Horloge (nommée à part : `carree` s'ouvrira derrière)
         for c, r, _ in SUD: RA.barriere(F, c - r - 0.3, c + r + 0.3, FIN_S - 0.45)
@@ -240,7 +258,27 @@ class Louvre:
         [self.haie(a, b, solide=False) for a, b in H]
         self.gazons = [[(-197, -118), (-160.2, -118), (-160.2, -59.2), (-180.2, -59.2), (-180.2, y - g - 1.2), (-197, y - g - 1.2)], [(-197, 122), (-150.2, 122), (-150.2, 63.2), (-180.2, 63.2), (-180.2, y + g + 1.2), (-197, y + g + 1.2)]]
 
+    def oeuvres(self):
+        """Le cavalier et les hommes illustres : chacun au dé libre le plus proche de sa place au plan du musée, cinq silhouettes en deux niveaux."""
+        d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hommes_illustres.json'), encoding='utf-8')); S = [(self.rl.lieu(x, y), n) for n, _, x, y, _ in d['statues']]; D = self.P.des
+        L = sorted((math.dist(p, q[:2]), i, j) for i, (p, _) in enumerate(S) for j, q in enumerate(D)); pris, fait, lots = set(), set(), {k: [] for k in FIGURES}
+        for e, i, j in L:
+            if i in fait or j in pris or e > 14: continue
+            fait.add(i); pris.add(j); x, y, z, cap = D[j]; o = int(bool(self.O.a_l_ombre(x, y, z + 2.0))); n = S[i][1]
+            q = [f for f in FIGURES if f[1] == o]; f = q[n % len(q)]; lots[f] += [x, z, -y, math.radians(cap + ((n * 37) % 41 - 20)), round(SC.echelle(f[0]) * (0.97 + 0.02 * (n % 4)), 3)]
+        self.statues = (len(fait), len(D)); M, K = [], []
+        for (nom, o), poses in lots.items():
+            n = 'homme-%s%s' % (nom, '-o' if o else ''); caps = 90 if o else -90; M += [modele(n, 'vcFlat', statue(nom, 0, o, caps)), modele(n + '-loin', 'vcFlat', statue(nom, 1, o, caps))]; K.append(dict(nom='i-' + n, modele=n, mat='vcFlat', niveaux=[[n + '-loin', 17]], poses=poses))
+        M += [modele('cavalier' + s, 'vcFlat', lambda m, k=k: SC.verser('louis-xiv', m, k, PLOMB_L, 0.35)) for k, s in ((0, ''), (1, '-loin'))]; K.append(dict(nom='i-cavalier', modele='cavalier', mat='vcFlat', niveaux=[['cavalier-loin', 40]], poses=[CAVALIER[0], HAUT_SOCLE, -CAVALIER[1], math.pi, SC.echelle('louis-xiv')])); return M, K
+
     # --------------------------------------------------------------- écriture
+    def gens(self):
+        """Visiteurs arrêtés : la file devant l'entrée, ceux du bord des bassins, des groupes autour du cavalier et dans toute la profondeur de la cour."""
+        r = np.random.RandomState(497); G = [(-21.6 - 1.05 * i, 0.55 * math.sin(i * 1.7) + 2.2, 0.3 * r.randn()) for i in range(16)]
+        for x, y, n in ((-30, -6, 3), (-44, 8, 4), (-52, -9, 3), (-56, -21, 2), (-72, 6, 4), (-80, -30, 3), (-60, 34, 3), (-26, 42, 3), (20, 43, 2), (24, -43, 3), (46, 12, 3), (48, -14, 2), (66, 22, 4), (74, -20, 3), (92, 4, 3), (104, 34, 3), (100, -36, 2), (-30, -44, 3), (-70, 48, 3), (-72, -48, 3), (-110, 48, 2), (-112, -50, 3)):
+            for k in range(n): a = 2 * math.pi * k / n + r.rand(); d = 0.62 + 0.12 * n; G.append((x + d * math.cos(a), y + d * math.sin(a), a + math.pi + 0.4 * r.randn()))
+        return [[*(round(v, 2) for v in self.rl.jeu(x, y)), round(h + self.rl.a, 3)] for x, y, h in G]
+
     def garees(self):
         """Voitures arrêtées le long des deux rues, chacune avec de quoi repartir."""
         r = []; q = [(-147.4, v, -math.pi / 2) for v in (-60, -71, -82)] + [(-126.6, v, math.pi / 2) for v in (-88, -77, -66)]
@@ -257,7 +295,8 @@ class Louvre:
         M, T, K = V.rendre(nom); mailles += M; textures += T; mats += K
         rond = lambda v: [round(q, 3) for q in v]; pose = lambda L, e=1.0: [v for x, y in L for v in (x, 0.1, -y, 0.0, e)]
         mailles += [modele('lampadaire', 'vcFlat-efface', lampadaire), modele('lampadaire-loin', 'vcFlat-efface', lambda m: lampadaire(m, True)), modele('borne', 'vcFlat', borne)]
-        copies = [dict(nom='i-lampadaire', modele='lampadaire', mat='vcFlat-efface', niveaux=[['lampadaire-loin', 32]], poses=pose(self.lampes)), dict(nom='i-borne', modele='borne', mat='vcFlat', niveaux=[['', 160]], poses=pose(self.bornes))]
+        copies = [dict(nom='i-lampadaire', modele='lampadaire', mat='vcFlat-efface', niveaux=[['lampadaire-loin', 20]], poses=pose(self.lampes)), dict(nom='i-borne', modele='borne', mat='vcFlat', niveaux=[['', 160]], poses=pose(self.bornes))]
+        M, K = self.oeuvres(); mailles += M; copies += K
         for e in mailles:
             if not e.get('modele'): rl.maille(e['m'])
             if e['mat'] in ('z-chassis', 'z-ossature', 'nappe-eau'): e['m'].a.pop('normal', None); e['m'].attrs.pop('normal', None)
@@ -270,8 +309,8 @@ class Louvre:
             for n, v in e['m'].a.items():
                 if n in pas: e['m'].a[n] = (np.round(np.asarray(v) * pas[n]) / pas[n]).tolist()
         aire = [rl.boite([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2, (b[3] - b[1]) / 2, *b[4:]]) for b in aire]; j = rl.jeu
-        trottoirs = [[[round(v, 2) for v in j(*p)] for p in d] for d in self.dalles]; vie = {'gens': [], 'garees': [[*rond(j(x, y)), round(h + rl.a, 4), *r] for x, y, h, *r in self.garees()], 'mobilier': [], 'pelouses': [[[round(v, 1) for v in j(*p)] for p in self.ilot]]}
-        self.catalogue(aire); return {'aire': aire, 'solides': [rl.solide(s) for s in self.solides], 'trottoirs': trottoirs}, vie, mailles, textures, mats, {'lampadaires': len(self.lampes), 'solides': len(self.solides)}, copies
+        trottoirs = [[[round(v, 2) for v in j(*p)] for p in d] for d in self.dalles]; vie = {'gens': self.gens(), 'garees': [[*rond(j(x, y)), round(h + rl.a, 4), *r] for x, y, h, *r in self.garees()], 'mobilier': [], 'pelouses': [[[round(v, 1) for v in j(*p)] for p in self.ilot]]}
+        self.catalogue(aire); return {'aire': aire, 'solides': [rl.solide(s) for s in self.solides], 'trottoirs': trottoirs}, vie, mailles, textures, mats, {'lampadaires': len(self.lampes), 'statues': self.statues[0], 'dés': self.statues[1], 'solides': len(self.solides)}, copies
 
     def barriere(self, x, y, nx, ny, a, b): B = ReliefRenvoi(self.O, (1, 1, 1), (2.0, 1.75, 1.45), 0.4); RA.barriere(Repere(B, x, y, math.atan2(ny, nx) - math.pi / 2), a, b, 0.0); return B
 

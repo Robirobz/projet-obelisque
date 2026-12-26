@@ -89,7 +89,7 @@ class Verre:
     def rendre(self, nom):
         T = lambda t: {'map': t}; g = lambda c: [round(v, 4) for v in lin(c)]
         return ([dict(nom=nom + '-eau', mat='z-eau', m=self.eau), dict(nom=nom + '-ossature', mat='z-ossature', m=self.ossature, ordre=1), dict(nom=nom + '-verre', mat='z-verre', m=self.verre, ordre=2), dict(nom=nom + '-chassis', mat='z-chassis', m=self.chassis, ordre=3), dict(nom=nom + '-jets', mat='nappe-eau', m=self.jets, ordre=4)], textures(),
-                [dict(nom='z-eau', base='eau-bassin', tex={}, coul=g((58, 72, 74)), opac=0.86), dict(nom='z-verre', base='eau-bassin', tex={'normalMap': 'houle-verre'}, coul=g((78, 93, 108)), opac=0.76), dict(nom='z-ossature', base='nappe-eau', tex=T('ossature'), coul=[1, 1, 1]), dict(nom='z-chassis', base='nappe-eau', tex=T('chassis'), coul=[1, 1, 1])])
+                [dict(nom='z-eau', base='eau-bassin', tex={}, coul=g((58, 72, 74)), opac=0.86), dict(nom='z-verre', base='eau-bassin', tex={'normalMap': 'houle-verre'}, coul=g((92, 108, 122)), opac=0.5), dict(nom='z-ossature', base='nappe-eau', tex=T('ossature'), coul=[1, 1, 1]), dict(nom='z-chassis', base='nappe-eau', tex=T('chassis'), coul=[1, 1, 1])])
 
 
 def _barre(F, a, b, w, c):
@@ -116,7 +116,18 @@ def grande(V, F, solide):
     F.bloc(x0 + 0.02, -w, x0 + 0.1, w, 2.25, 2.35, CADRE_F, 'hbo'); F.plan([(x1 + 0.2, -w, 0), (x1 + 0.2, w, 0), (x1 + 0.2, w, h), (x1 + 0.2, -w, h)], (74, 80, 86), (-1, 0, 0))
     for y in np.arange(-w + 0.75, w, 1.5): F.bloc(x1 + 0.05, y - 0.05, x1 + 0.2, y + 0.05, 0, h - 0.2, (120, 128, 134), 'sno')
     for y, k in ((-w, -1), (w, 1)): V.pan([(x0 + 0.05, y, z), (x1 + 0.2, y, z), (x1 + 0.2, y, h - 0.2), (x0 + 0.05, y, h - 0.2)], (0, k, 0), [(0.2, 0.2), (0.8, 0.2), (0.8, 0.8), (0.2, 0.8)])
+    hall(F)
     solide(0, 0, DEMI + 0.3, DEMI + 0.3, 'zone-pyramide', 3.0)
+
+
+def hall(F):
+    """Ce qu'on voit du hall à travers le verre : palier de pierre de l'entrée, garde-corps clair, escalier en vis autour de son ascenseur. Le vide du hall est peint au sol."""
+    P, B, A = (206, 198, 180), (232, 236, 238), (176, 184, 190); F.bloc(-15.6, -8.2, -8.4, 8.2, 0.0, 0.32, P, 'hsnoe')
+    for a, b in (((-8.4, -8.2), (-8.4, -1.6)), ((-8.4, 1.6), (-8.4, 8.2)), ((-15.0, -8.2), (-8.4, -8.2)), ((-15.0, 8.2), (-8.4, 8.2))): F.bloc(min(a[0], b[0]) - 0.05, min(a[1], b[1]) - 0.05, max(a[0], b[0]) + 0.05, max(a[1], b[1]) + 0.05, 1.28, 1.4, B, 'hsnoe'); F.bloc(min(a[0], b[0]) - 0.03, min(a[1], b[1]) - 0.03, max(a[0], b[0]) + 0.03, max(a[1], b[1]) + 0.03, 0.32, 0.9, A, 'snoe')
+    F.prisme(-4.6, 0, 1.15, 1.15, 0, 2.3, 12, A, True); n = 14; R = lambda r, a, z: (-4.6 + r * math.cos(a), r * math.sin(a), z)
+    for i in range(n):
+        a, b = math.pi + 5.4 * i / n, math.pi + 5.4 * (i + 1) / n; z, q = 0.5 - 0.45 * i / n, 0.5 - 0.45 * (i + 1) / n; F.plan([R(1.3, a, z), R(3.3, a, z), R(3.3, b, q), R(1.3, b, q)], P, (0, 0, 1)); m = (a + b) / 2
+        for k in (-1, 1): F.plan([R(3.3 + 0.03 * k, a, z - 0.1), R(3.3 + 0.03 * k, b, q - 0.1), R(3.3 + 0.03 * k, b, q + 1.0), R(3.3 + 0.03 * k, a, z + 1.0)], B, (k * math.cos(m), k * math.sin(m), 0))
 
 
 def petite(V, F, solide, x, y, demi=3.95, haut=4.9):
@@ -126,5 +137,10 @@ def petite(V, F, solide, x, y, demi=3.95, haut=4.9):
 
 
 def inversee(V, F, x, y, demi=6.65):
-    """La pyramide inversée, sous sa verrière plate au milieu du rond-point : la pointe plonge sous le sol, on n'en voit que la dalle de verre."""
-    _pied(F, x, y, demi, 0, 0.5, 0.45, GRANIT, GRANIT_C); P = [(-1, -1), (1, -1), (1, 1), (-1, 1)]; V.pan([(x + a * demi, y + b * demi, 0.46) for a, b in P], (0, 0, 1), [(0, 0), (8, 0), (8, 8), (0, 8)])
+    """La pyramide inversée, sous sa verrière plate au milieu du rond-point : la pointe plonge sous le sol. On voit ses quatre pans descendre
+    sous la dalle de verre : une cuvette peu profonde, plus claire d'un côté que de l'autre, puisque le sol du jeu n'a pas de trou."""
+    _pied(F, x, y, demi, 0, 0.5, 0.45, GRANIT, GRANIT_C); e = demi - 0.15
+    for k, c in enumerate(((150, 170, 186), (92, 110, 126), (66, 82, 98), (120, 140, 156))):
+        a = k * math.pi / 2; R = lambda t, d, z: (x + d * math.cos(a) - t * math.sin(a), y + d * math.sin(a) + t * math.cos(a), z); F.plan([R(-e, e, 0.42), R(e, e, 0.42), R(0, 0, 0.03)], c, (-math.cos(a), -math.sin(a), 3.0))
+        for j in (1, 2, 3): t = 1 - j / 4; F.plan([R(-e * t, e * t, 0.05 + 0.39 * t), R(e * t, e * t, 0.05 + 0.39 * t), R(e * t - 0.09, e * t - 0.09, 0.05 + 0.39 * t), R(-e * t + 0.09, e * t - 0.09, 0.05 + 0.39 * t)], (190, 200, 206), (0, 0, 1))
+    P = [(-1, -1), (1, -1), (1, 1), (-1, 1)]; V.pan([(x + a * demi, y + b * demi, 0.46) for a, b in P], (0, 0, 1), [(0, 0), (8, 0), (8, 8), (0, 8)])

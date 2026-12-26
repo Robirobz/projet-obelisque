@@ -22,6 +22,14 @@
 - Nord, est et sud ont un troisième ordre et une balustrade, sans comble visible ; seul l'ouest a l'attique et l'ardoise [P]. Le passage est a un linteau droit, le nord un arc [P] ; le sud est supposé comme le nord [A].
 - Photos regardées (aucun pixel repris), Wikimedia Commons : P1080373 et P1080353 (CC BY-SA 2.0), 27672542343 (CC0), 2 April 2009, Louvre 17, Western Passageway (CC BY-SA 3.0), Palais du Louvre 2 (CC BY-SA 2.0), 30246011643 (CC BY 2.0).
 
+## Étape 2 (T498, 26 déc.) [P]
+- **Porches** : trois baies ouvertes par pavillon ; derrière, vestibule de ~5,6 m : nef du passage entre deux rangs de colonnes jumelées, bas-côtés à plafond, grande porte au fond [profondeur A], réverbères sur pied contre les piles. La lanterne pendue est ajoutée [A].
+- **Avant-corps** (35293742255) : porte à deux vantaux brun-gris, treillis de losanges en haut ; bandeau de marbre rouge sous le fronton ; œil-de-bœuf cerné d'un large anneau, deux figures cambrées aux étoffes emportées ; niches à conque, table de marbre rouge et H couronné au-dessus ; table de marbre noir dans les entablements ; médaillons blancs au premier étage.
+- **Fenêtres** : deux vantaux d'un seul carreau de large, traverse, stores vert pâle ou crème plus ou moins baissés. **Attique** (231) : trophées pendus de part et d'autre des croisées, trois figures dans le fronton courbe, grands masques ronds au chéneau.
+- **Fontaine** : le jour, jet vertical bas (57780) ; le soir, gerbe de filets (2 April 2009) ; les deux sont réunis. Bancs : dalle sombre épaisse sur deux consoles (16148321172).
+- Teintes médianes : façade ouest à l'ombre 140, 119, 90 (28006726830) ; nord au soleil 198, 181, 149 (P1080353) ; dalles 178, 173, 165 et pavés 179, 166, 147 (27672542343).
+- Photos ajoutées, regardées, aucun pixel repris : 231 (CC BY-SA 4.0), 35293742255, 30372419683, 57780 (CC BY 2.0), 16148321172 (CC BY-SA 2.0), 62178697 (CC BY 3.0), 27672558973, 28006726830, 39411824171, (14).
+
 ## Colonnade (est)
 Face à u ~+297 (x ≈ 1485–1490) [O], hors de l'aire proposée : **colonnes corinthiennes jumelées** au premier étage sur un soubassement lisse à fenêtres cintrées, pavillon central à fronton triangulaire, balustrade plate sans comble [A, photos non vérifiées]. À ne dessiner qu'en décor si vue par le passage est.
 

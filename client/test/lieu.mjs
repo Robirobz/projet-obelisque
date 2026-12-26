@@ -48,6 +48,12 @@ try {
       if (p.erreurs.length) { code = 1; console.log(`  FAIL erreurs de page : ${p.erreurs.slice(0, 3).join(' | ')}`); }
     }
   }
+  // le total de la carte est montré, jamais jugé (propriétaire, 26 déc.) : chaque lieu se charge à l'approche
+  if (!json && !noms.length) {
+    let octets = 0, gzip = 0; const tous = [...L.ZONES, ...L.HORS_JEU];
+    for (const z of tous) { const { paquet } = await L.charger(z.nom); octets += paquet.octets; gzip += paquet.gzip; }
+    console.log(`total de la carte, non jugé : ${tous.length} lieux (${L.HORS_JEU.length} hors jeu), ${octets} octets, ${gzip} téléchargés`);
+  }
   if (json) console.log(JSON.stringify(sortie));
 } catch (e) { console.error(e.message ?? e); code = 2; } finally { await vite.close(); }
 process.exit(code);
