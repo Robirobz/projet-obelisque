@@ -14,6 +14,11 @@ SOLEIL = (0.86, 0.83, 0.77)                                                  # l
 RENVOI = (3.2, 3.0, 2.65)
 ARC = dict(r=AT.R_ARC, zi=AT.Z_ARC)                                          # arcade d'une travée de 5 m
 FENETRE = (1.72, 3.28, 1.5, 5.6)                                             # baie de l'étage noble : x0, x1, z0, z1 dans la case ; celles de l'attique sont peintes
+# pavillon de l'Horloge, commun à `cour_carree.py` : dôme carré [(hauteur au-dessus de 31 m, part de la demi-largeur)] relevé sur la photo de face (presque droit
+# jusqu'aux deux tiers, terrasse large de 58 %) ; faîtage de plomb [(s0, s1, d0, d1 en parts de la terrasse, hauteur)] : garde-corps, angles et milieux plus hauts
+DOME_HORLOGE = [(0.0, 1.0), (3.0, 0.985), (5.0, 0.955), (6.6, 0.90), (7.9, 0.82), (8.9, 0.72), (9.6, 0.58)]
+FAITE_HORLOGE = [(-1, 1, 0.9, 1.0, 1.3), (-1, 1, -1.0, -0.9, 1.3), (-1, -0.92, -0.9, 0.9, 1.3), (0.92, 1, -0.9, 0.9, 1.3)] + [(a - 0.13, a + 0.13, b - 0.14, b + 0.14, 2.5) for a in (-0.94, 0.94) for b in (-0.93, 0.93)] + [(-0.22, 0.22, b - 0.08, b + 0.08, 2.1) for b in (-0.97, 0.97)]
+PC_CARREE = -6.5                                                             # le milieu du dôme dans la profondeur des fronts de la cour Carrée
 _uv, textures = AT.uv, AT.textures
 
 
@@ -59,7 +64,10 @@ class Palais:
                 for i in range(4): self.face([pts[i], M(pts, i, (i + 1) % 4), C(pts), M(pts, i - 1, i)], n, [uv[i], M(uv, i, (i + 1) % 4), C(uv), M(uv, i - 1, i)], None, k - 1)
                 return
             lum = 'ombre' if s[-1] else 'soleil'
-        getattr(self, lum).face(pts, n, uv=uv)
+        m = getattr(self, lum); i = m.n(); m.face(pts, n, uv=uv)
+        # T505 : un mur mis d'office à l'ombre (voûte d'un guichet, fond d'une galerie) mais tourné vers le soleil le recevait en plein, en plus du renvoi de la cour : sa normale en est détournée
+        if lum == 'dos' and nl > -0.02:
+            n = [a - (nl + 0.02) * b for a, b in zip(n, VERS_SOLEIL)]; k = math.sqrt(sum(a * a for a in n)) or 1.0; m.a['normal'][i * 3:] = [n[0] / k, n[2] / k, -n[1] / k] * (m.n() - i)
 
     def pan(self, F, s0, z0, s1, z1, d, case, q=(0, 0, 1, 1), lum=None, d1=None):
         """Rectangle de face (`d1` : saillie du haut, pour un pan incliné) ; `q` : part de la case."""
@@ -174,6 +182,16 @@ class Palais:
             for a, b in ((z0, 5.0), (5.0, 10.0), (10.0, 15.0), (15.0, z1)):
                 if b > a: self.flanc(F, s, d1, d0, a, b, k, 'nu', (0, 0, min(1, abs(d1 - d0) / 5), 1))
 
+    def flancs_ornes(self, F, s0, s1, d0, zb=TERRASSE):
+        """T505 : les deux retours d'un pavillon au-dessus de la terrasse des ailes : une travée à fenêtres entre deux chaînes d'angle en relief, et les deux corniches qui tournent ;
+        au rez-de-chaussée, caché par les arcades sauf le premier mètre, le mur nu."""
+        for s, k in ((s0, -1), (s1, 1)):
+            a, b = F.P(s, 0, d0)[:2], F.P(s, 0, 0)[:2]; o = F.P(s + k * 5, 0, d0)[:2]; G = Front(a, b, (o[0], o[1])); L = G.L; w = min(L - 1.6, 5.4); e = (L - w) / 2; self.pan(G, 0, 0, L, SOL_ARC, 0, 'nu', (0, 0, min(1, L / 5), 1))
+            for u in (0, L - e): self.pan(G, u, zb, u + e, CORNICHE, 0, 'nu', (0, 0, min(1, e / 5), 1))
+            self.etages(G, e, w, 0.0, 'etage', True, zb)
+            for u in (0.0, L - 0.85): [self.bloc(G, u, u + 0.85, 0, 0.16, za + 0.03, za + 1.17, 'nu', (0, 0, 0.17, 0.23), dessous=True) for za in np.arange(zb, CORNICHE - 1.9, 2.4)]
+            self.corniche(G, 0, L, SOL_ARC, TERRASSE, 0.35); self.corniche(G, 0, L, CORNICHE - 0.7, CORNICHE, 0.55); self.corniche(G, 0, L, zb + 7.0, zb + 7.4, 0.2)
+
     def boite(self, F, s0, s1, d0, d1, z0, z1, case, w=5.0, faces='adg', q=(0, 0, 1, 1)):
         """Quatre murs peints d'une même travée répétée : a devant, d droite, g gauche, r derrière."""
         def rang(P, v, L):
@@ -199,7 +217,7 @@ class Palais:
     def pavillon_dome(self, F, s0, s1, avance, prof, haut=0.0, baies=3, perce=None, attique=0.0):
         """Grand pavillon (Richelieu, Denon, Horloge) : façade à deux ordres, dernier étage à trois baies, fronton sculpté, dôme carré bombé, crête, souches.
         `attique` : étage bas de toute la largeur sous le dernier ; le dôme est alors à part (`dome_horloge`)."""
-        self.corps(F, s0, s1, baies, perce=perce); self.flancs(F, s0, s1, -avance, 0); c, w = (s0 + s1) / 2, 9.3 if attique else baies * 5.0 / 2 + 1.2; z, h = CORNICHE + attique, 5.0 + haut; b = z + h
+        self.corps(F, s0, s1, baies, perce=perce); self.flancs_ornes(F, s0, s1, -avance); c, w = (s0 + s1) / 2, 9.3 if attique else baies * 5.0 / 2 + 1.2; z, h = CORNICHE + attique, 5.0 + haut; b = z + h
         self.plat(F, s0, s1, -prof, 0, z); e = w - baies * 2.5
         if attique: self.attique(F, s0, s1, CORNICHE, z, prof)
         for i in range(baies): self.baie(F, c - baies * 2.5 + 5 * i, 5.0, 'haut', z, b, 1.55, 3.45, 0.62 * h / 4.6, 2.7 * h / 4.6, True, 0.45, n=6)
@@ -249,9 +267,15 @@ class Palais:
         """Souche, dôme carré (31 à 40,6 m), terrasse à crête et cheminées du pavillon de l'Horloge, aux cotes de `cour_carree.py` : la même
         silhouette, tant que le paquet `carree` n'est pas dessiné. `cd` : profondeur du milieu du dôme derrière le front."""
         hs, hd = 9.2, 8.4; N = 6; self.boite(F, c - 9.3, c + 9.3, cd - hd, cd + hd + 0.3, CORNICHE, 31.0, 'nu', faces='dgr'); self.corniche(F, c - 9.3, c + 9.3, 30.4, 31.0, 0.45)
-        k = lambda i: 0.42 + 0.58 * math.cos(math.pi / 2 * i / N) ** 0.9; D = [(9.6 * math.sin(math.pi / 2 * i / N), k(i)) for i in range(N + 1)]; self.toit(F, c, cd, hs, hd, 31.0, D); self.garnir(F, c, cd, hs, hd, 31.0, D, 2.6)
-        a, b = hs * 0.42 + 0.3, hd * 0.42 + 0.3; self.boite(F, c - a, c + a, cd - b, cd + b, 40.5, 42.1, 'crete', 3.0, 'adgr'); self.plat(F, c - a, c + a, cd - b, cd + b, 41.2, 1, 'plomb')
-        for s in (c - 8.2, c + 8.2): self.bloc(F, s - 0.8, s + 0.8, cd - 1.6, cd + 1.6, 30.0, 39.6, 'souche', dos=True)
+        D = DOME_HORLOGE; k, z = D[-1][1], 31.0 + D[-1][0]; self.toit(F, c, cd, hs, hd, 31.0, D); self.garnir(F, c, cd, hs, hd, 31.0, D, 2.6); a, b = hs * k, hd * k
+        self.bloc(F, c - a - 0.35, c + a + 0.35, cd - b - 0.35, cd + b + 0.35, z - 0.1, z + 0.45, 'plomb', dos=True, dessous=True)
+        for s0, s1, p0, p1, h in FAITE_HORLOGE: self.bloc(F, c + s0 * a, c + s1 * a, cd + p0 * b, cd + p1 * b, z + 0.45, z + 0.45 + h, 'crete', dos=True)
+        for s in (c - 8.8, c + 8.8): self.bloc(F, s - 0.8, s + 0.8, cd - 1.7, cd + 1.7, 30.0, 42.0, 'souche', dos=True); self.bloc(F, s - 0.95, s + 0.95, cd - 1.85, cd + 1.85, 41.0, 41.5, 'corniche', (0, 0, 0.3, 1), dos=True, dessous=True)
+        # le comble de l'aile de la cour Carrée, qui dépasse d'un mètre celui d'ici (`comble`, `cour_carree.py`) : à l'ouverture de cette cour rien ne pousse
+        d0 = cd + PC_CARREE + 5.6
+        for q in (-1, 1):
+            for i in range(3): s0, s1 = sorted(c + q * (9.3 + 17.5 * j) for j in (i, i + 1)); self.pan(F, s0, 23.7, s1, 27.9, d0 + 3.9, 'ardoise', d1=d0); self.pan(F, s0, 27.8, s1, 28.45, d0 - 0.08, 'plomb')
+            for x in (31.5, 48.0): self.bloc(F, c + q * x - 0.9, c + q * x + 0.9, d0 - 0.8, d0 + 1.0, 26.2, 30.1, 'souche', dos=True)
 
     def pavillon_angle(self, x0, y0, x1, y1, faces, haut=11.5, colonnes=True, lucarnes=True):
         """Pavillon carré à comble tronqué (Turgot, Mollien, Colbert, Daru). `faces` : 's', 'n', 'o', 'e' visibles, celles à façade ordonnée en majuscule."""

@@ -252,7 +252,7 @@ function raccord(k) {
   const med = q => ecarts.map(e => e[q]).sort((a, b) => a - b)[ecarts.length >> 1];
   const faux = ecarts.filter(e => e.plan > 0.75 || e.faite > 4).sort((a, b) => b.plan + b.faite / 4 - a.plan - a.faite / 4);
   const v = Math.round(1000 * faux.length / ecarts.length) / 10;
-  return { valeur: v, ok: v <= 10, mesure: `murs remplacés : écart médian ${med('plan').toFixed(2)} m en plan, ${med('faite').toFixed(1)} m au faîte ; ${faux.length} tronçons sur ${ecarts.length} au-delà de 0,75 m ou 4 m (${v} %, ≤ 10)`,
+  return { valeur: v, ok: v <= 10, troncons: ecarts.map(e => [e.n * 8, faux.includes(e)]), mesure: `murs remplacés : écart médian ${med('plan').toFixed(2)} m en plan, ${med('faite').toFixed(1)} m au faîte ; ${faux.length} tronçons sur ${ecarts.length} au-delà de 0,75 m ou 4 m (${v} %, ≤ 10)`,
     points: faux.slice(0, 5).map(e => { const p = e.n * 8 + 4; return pt(cat.x + cat.nx * p, cat.y + cat.ny * p, `côté ${e.cote} : ${e.plan.toFixed(2)} m, faîte ${e.h[0].toFixed(1)} / ${e.h[1].toFixed(1)}`); }),
     aide: 'reprendre les cotes du lointain (shared/zones.ts, decor/palais.ts, lointain.ts) ou les corriger des deux côtés' };
 }
@@ -298,12 +298,15 @@ export function controler(k, ids) {
   if (veut('vie')) Object.assign(r, vie(k));
   return r;
 }
-/** Applique les exceptions connues : une règle en échec dont la valeur ne dépasse pas le plafond noté devient « connue ». */
+/** T505 : part (%) des tronçons faux à moins de `d` m de la porte. */
+const avant = (r, d) => { const q = r.troncons.filter(t => t[0] < d); return q.length ? Math.round(1000 * q.filter(t => t[1]).length / q.length) / 10 : Infinity; };
+/** Applique les exceptions connues : une règle en échec dont la valeur ne dépasse pas le plafond noté devient « connue ». `des`, `maxAvant` (T505) : en deçà de
+ *  `des` m de la porte, le plafond est `maxAvant`. */
 export function juger(nom, resultats, exceptions) {
   for (const [id, r] of Object.entries(resultats)) {
     const e = exceptions.find(q => q.zone === nom && q.regle === id);
-    if (!r.ok && e && r.valeur <= e.max) { r.ok = true; r.connu = e; }
-    else if (!r.ok && e) r.mesure += ` ; PIRE que l'exception connue (max ${e.max})`;
+    if (!r.ok && e && r.valeur <= e.max && (e.des === undefined || avant(r, e.des) <= e.maxAvant)) { r.ok = true; r.connu = e; }
+    else if (!r.ok && e) r.mesure += ` ; PIRE que l'exception connue (max ${e.max}${e.des === undefined ? '' : `, ${e.maxAvant} avant ${e.des} m, mesuré ${avant(r, e.des)}`})`;
   }
   return resultats;
 }
