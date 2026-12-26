@@ -377,8 +377,8 @@ describe('jardin des Tuileries, troisième passe (T271)', () => {
   it('la chaussée de la rue de Rivoli ne couvre pas le jardin ouvert (bande sombre au pied de la haie des Feuillants)', () => {
     // mesuré sur la ville lointaine (T495) : aucun de ses sols de rue ou de mail au sud de y = 157,5, là où le jardin est ouvert
     const g = new THREE.Scene(), avant = globalThis.location; globalThis.location = { search: '' }; buildLointain(g, SH, 0xc4d4e4, -260, -400); globalThis.location = avant;
-    const P = g.getObjectByName('lointain-ville').geometry.attributes.position.array, ys = [];
-    for (let i = 0; i < P.length; i += 3) if (P[i] >= 107 && P[i] <= JARDIN_ZONE && P[i + 1] > 0.05 && P[i + 1] < 0.2 && -P[i + 2] > -130) ys.push(-P[i + 2]);
+    const ys = [];
+    for (const P of ['lointain-ville', 'rivoli-loin'].map(n => g.getObjectByName(n).geometry.attributes.position.array)) for (let i = 0; i < P.length; i += 3) if (P[i] >= 107 && P[i] <= JARDIN_ZONE && P[i + 1] > 0.05 && P[i + 1] < 0.2 && -P[i + 2] > -130) ys.push(-P[i + 2]);
     expect(ys.length).toBeGreaterThan(8); expect(Math.min(...ys)).toBeGreaterThanOrEqual(157.5);
   });
 });
