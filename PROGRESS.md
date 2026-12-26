@@ -7020,3 +7020,10 @@ Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à 
 - `tools/lieux/commun/enseignes_rue.py` : alphabet au trait et 32 enseignes. Aucun paquet reconstruit, aucun code du jeu changé.
 - Essai jetable de trois devantures rue Tronchet, à la caméra du jeu, rendu logiciel : 835 triangles posés, 1 227 ôtés, 3 maillages.
 - Non vérifié : noms à l'INPI, temps d'image, façades marquées « non vue », tout sur un vrai iPhone.
+
+## T553 : commerces de la rue Tronchet (26 déc.)
+
+- Nouveaux : `boutiques.py`, `pieces_vitrine.py` (65 objets, 16 fonds, 33 métiers), `client/test/t553-commerces.test.mjs` (cinq essais ; ils ont trouvé une enseigne en double rue Vignon et un drapeau devant un nom). `enseignes_rue.py` refait. 48 noms changés dans `docs/`.
+- Mesures : 47 759 → 50 837 triangles, 37 → 39 appels, 1 541 168 → 1 776 560 octets, 20,0 → 23,6 Mio. Feuille 1024 × 624, 139 024 octets. Paquet identique en deux constructions ; `haussmann`, `havre`, `augustin` rebâtis avec le code partagé modifié : identiques à ceux de Git.
+- Façade ordinaire comptée avant les tirages : le rez-de-chaussée d'une maison à commerce est tiré dans des maillages jetés, pour garder les étages au même hasard.
+- Non vérifié : temps d'image, `regression`, noms à l'INPI, vrai iPhone.

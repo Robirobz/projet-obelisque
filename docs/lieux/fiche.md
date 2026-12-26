@@ -65,7 +65,8 @@ Ensuite : `cd client && node test/lieu.mjs <nom> --images` (`controle.md`).
 | Façades à relief, boutiques, bannes, combles | `facades.py` `Facades(O, F, rebond, ordre, comble).rangee(x0, y0, x1, y1, nx, ny, 'S' ordonnée / 'N' / 'P', relief 0-2, graine, coupes, maisons, toit)` |
 | Atlas des immeubles : pierre, ferronnerie, vitres, devantures sculptées en hauteurs et éclairées une fois (T451) | `facade_relief.py` `pieces(T, …)`, `garde_corps`, `ardoises` ; `FEN` : place des croisées de chaque dessin, `BALCON` : ses balcons filants |
 | Fronts de maisons distinctes, baies percées, consoles, balcons, corniche à modillons | `maisons.py` `Maisons(O, F, rebond).front(x0, y0, x1, y1, nx, ny, maisons, toit, graine, coupes, fixe)` ; `rangee(…, 'N', 2, …)` y mène |
-| Terrasse, étal de fleurs, touffe, gerbe | `commerces.py` `Commerces(F, solide, mobilier)` : `terrasse(px, s, y0, y1, toile)`, `hutte` |
+| Terrasse, étal de fleurs, touffe, gerbe | `commerces.py` `Commerces(F, solide, mobilier)` : `terrasse(px, s, y0, y1, toile, rangs)`, `hutte` |
+| Commerces d'une rue | `style.commerces` : `[[côté -1 ou 1, début, fin, clef de BOUTIQUES], …]`, dans les mètres de l'axe ; `terrasses` 0 ôte celles du hasard ; `blocs` : en combien couper le mobilier |
 | Métro, édicule, rampe, chaînes | `voirie.py` |
 | Rives, caniveaux, roues, pied de mur, enrobé | `sol_rue.py` |
 | Feuille de sol, dalles, bordures, peinture | `sol_lieu.py` `FeuilleLieu(cadre, fond)`, `rendre_sol(nom, Fe, sol, aretes, traits, plaques)` |
