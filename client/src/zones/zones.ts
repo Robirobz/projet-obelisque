@@ -245,7 +245,16 @@ function releverFixes(): void {
 function retirerPlace(on: boolean): void {
   placeHors = on;
   for (let k = 0; k < fixes.length; k++) couche(fixes[k].o, 4, on);
-  for (let k = 0; k < autres.length; k++) couche(autres[k], 4, on);
+  for (let k = 0; k < autres.length; k++) couche(autres[k], 4, on && !horizon.includes(autres[k].name));
+}
+/** T499 : ce qui reste de la ville lointaine derrière une chaîne sans murs (`horizon`) : dit par la première zone, de la mienne vers la place, qui a un `sansPlace`. */
+const RIEN: string[] = [];
+/** T499 : la zone k est à ciel ouvert, sa porte et la suivante se voient de loin : la première d'une chaîne sans murs, et ses suites jusqu'à celle qui a son propre `sansPlace`. */
+const ouvert = (k: number): boolean => ZONES[k].sansPlace === undefined ? PARENT[k] >= 0 && ouvert(PARENT[k]) : sansMurs(k);
+let horizon = RIEN;
+function horizonDici(): string[] {
+  for (let k = ici; k >= 0; k = PARENT[k]) if (ZONES[k].sansPlace !== undefined) return (sansMurs(k) && ZONES[k].horizon) || RIEN;
+  return RIEN;
 }
 const sansMurs = (k: number) => PARENT[k] >= 0 && (ZONES[k].sansPlace ?? 0) >= LOIN_M;
 /** L'œil est-il assez loin derrière une porte de la chaîne pour que les murs lui cachent toute la place ? T500 : sans murs, le `repli` de la
@@ -264,7 +273,7 @@ let peinte = false, masque: BoxShape[] = [];
 function masquer(): void { cacherArbres(peinte ? PARTOUT : masque); }
 /** Une pièce de la place qui se met à bouger pendant ce temps est rendue, et n'est plus suivie. */
 function suivrePlace(): void {
-  const c = hote!.camera.position, on = auFond(c.x, -c.z); if (on !== placeHors) retirerPlace(on);
+  const c = hote!.camera.position, on = auFond(c.x, -c.z), h = on ? horizonDici() : RIEN; if (on !== placeHors || h !== horizon) { horizon = h; retirerPlace(on); }
   let p = false; if (on) for (let k = ici; k >= 0; k = PARENT[k]) p ||= sansMurs(k);
   if (p !== peinte) { peinte = p; masquer(); }
   if (on) for (let k = fixes.length - 1; k >= 0; k--) {
@@ -338,8 +347,8 @@ const enChaine = (k: number) => CHAINE && (NIVEAU[k] > 1 || (ici >= 0 && (NIVEAU
 const touche = (k: number) => k !== ici && porteEntre(k, ici) >= 0;
 /** Remplit ce que l'entrée du cycle dit de la chaîne, pour la zone k. */
 function situer(k: number): void {
-  if (!enChaine(k)) { E.lien = E.ici = undefined; E.hors = E.retour = false; return; }
-  E.lien = PORTES[porteVers(k, ici)]; E.ici = k === ici; E.retour = ici >= 0 && (PARENT[ici] === k || venue === k); E.hors = !E.ici && !touche(k);
+  if (!enChaine(k)) { E.lien = E.ici = undefined; E.hors = E.retour = E.large = false; return; }
+  E.lien = PORTES[porteVers(k, ici)]; E.ici = k === ici; E.retour = ici >= 0 && (PARENT[ici] === k || venue === k); E.hors = !E.ici && !touche(k); E.large = sansMurs(k) || (ici >= 0 && ouvert(ici));
 }
 const loinLien = (k: number) => distancePorte(PORTES[porteVers(k, ici)], joueurX, joueurY);
 /** La zone k peut être retirée sans que mon joueur le voie. */

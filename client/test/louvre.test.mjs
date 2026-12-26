@@ -1,7 +1,8 @@
 // T497 : le lieu `louvre` (docs/lieux/louvre.md) : cotes de la pyramide, bassins et verre qu'on ne traverse pas, axe de l'arc à
 // l'Horloge libre, guichets praticables jusqu'à leur barrière.
 import { describe, expect, it } from 'vitest';
-import { charger, HORS_JEU, marcher, preparer } from './lieu/index.mjs';
+import { ZONES } from '@shared/zones';
+import { charger, marcher, preparer } from './lieu/index.mjs';
 
 const { cat, paquet } = await charger('louvre'), k = preparer(cat, paquet);
 const A = 5 * Math.PI / 180;
@@ -41,7 +42,7 @@ describe('louvre', () => {
   it('on va de la porte au passage de l\'Horloge, et au fond des guichets', () => {
     for (const [u, v] of [[-60, 0], [90, 0], [128, 1.1], [-137.7, -139], [-109.1, 143]]) expect(atteint(k.g, u, v), `${u}, ${v}`).toBe(true);
     // la barrière de l'Horloge est à la porte même de `carree`
-    const c = HORS_JEU.find(z => z.nom === 'carree'), V = sommets('porte-carree'), m = [0, 1].map(i => (Math.min(...V.map(p => p[i])) + Math.max(...V.map(p => p[i]))) / 2), [x, y] = jeu(...m);
+    const c = ZONES.find(z => z.nom === 'carree'), V = sommets('porte-carree'), m = [0, 1].map(i => (Math.min(...V.map(p => p[i])) + Math.max(...V.map(p => p[i]))) / 2), [x, y] = jeu(...m);
     expect(Math.hypot(x - c.x, y - c.y)).toBeLessThan(0.6);
     // au-delà des barrières
     for (const [u, v] of [[133, 1.2], [-137.7, -146], [-109.1, 150]]) expect(atteint(k.g, u, v), `${u}, ${v}`).toBe(false);

@@ -43,6 +43,10 @@ export interface ZoneCat {
    *  T500 : à LOIN_M ou plus, aucun mur ne cache la place : elle et la zone parente, vues d'ici, sont peintes dans `repli`, et la place sort
    *  du dessin dans l'image même où la zone parente en sort. */
   sansPlace?: number;
+  /** T499 : dans une chaîne sans murs, les pièces du lointain de la place (noms de maillages) qui restent dans l'image une fois la place et la
+   *  zone parente retirées : la ville au loin, et le jardin de loin qu'elle remplaçait. Déjà en mémoire, elles ne coûtent rien au paquet. Vaut
+   *  pour les zones suivantes, jusqu'à la première qui dit son propre `sansPlace`. */
+  horizon?: string[];
   /** T381 : maillages de ce paquet montrés seulement quand la zone parente ne l'est pas (sa vue lointaine, qui ferme la rue). */
   repli?: string[];
   /** Pièces du lointain de la place cachées tant que la zone est montrée (noms de maillages). T381 : ou du paquet de la zone parente
