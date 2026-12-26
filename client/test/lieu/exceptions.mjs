@@ -6,4 +6,7 @@ export const EXCEPTIONS = [
   { zone: 'royale', regle: 'camera-masse', max: 24.2, raison: 'dos à l\'église, la caméra est dedans ; elle s\'ouvre jusqu\'au plan du joueur, mais au-delà ses murs vus de dos ne se dessinent pas : dessous de corniche et bandeaux flottent en haut à gauche (B778)' },
   // T454 : hors du jeu ; à retirer au raccord, quand l'aire du boulevard ira jusqu'à cette porte
   { zone: 'augustin', regle: 'catalogue', max: 1, raison: 'sa porte est 67 m à l\'ouest du carrefour de la rue Tronchet, où l\'aire de `haussmann` ne va pas encore' },
+  { zone: 'louvre', regle: 'vie-autos', max: 4, raison: 'la cour Napoléon est à pied : voitures garées sur la place du Carrousel seulement, les deux premiers cinquièmes' },
+  // T497 : hors du jeu ; ligne à retirer quand `carrousel` (T496) est au catalogue et que la fiche reprend `parent`
+  { zone: 'louvre', regle: 'catalogue', max: 1, raison: 'son parent `carrousel` n\'est pas encore écrit' },
 ];

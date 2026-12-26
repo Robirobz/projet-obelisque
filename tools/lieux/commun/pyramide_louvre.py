@@ -12,7 +12,7 @@ from zones_outils import Maille, lin, webp
 COTE, HAUT, RANGS = 35.4, 21.6, 18
 DEMI = COTE / 2
 TUILE, PX = 2, 256                                                          # la texture porte 2 x 2 losanges
-ALU, ACIER = (158, 166, 172), (52, 59, 66)
+ALU, ACIER = (146, 154, 161), (52, 59, 66)
 CADRE_F, GRANIT, GRANIT_C = (150, 157, 162), (120, 119, 116), (160, 157, 150)
 EPAIS = 0.9                                                                  # du verre à l'ossature
 
@@ -29,7 +29,7 @@ def _resille(trait, fond, graine):
 
 def textures():
     r = []
-    for nom, c, im in (('chassis', ALU, _resille(((0.062, 150), (0.036, 255)), 14, 4)), ('ossature', ACIER, _resille(((0.075, 225),), 0, 5))):
+    for nom, c, im in (('chassis', ALU, _resille(((0.05, 140), (0.028, 255)), 14, 4)), ('ossature', ACIER, _resille(((0.075, 225),), 0, 5))):
         a = np.zeros((PX, PX, 4), np.uint8); a[..., :3] = c; a[..., 3] = np.asarray(im)
         if nom == 'ossature':                                                # nœuds et câbles croisés de la poutraison
             q = Image.fromarray(a[..., 3]); d = ImageDraw.Draw(q); e = PX / TUILE
@@ -89,7 +89,7 @@ class Verre:
     def rendre(self, nom):
         T = lambda t: {'map': t}; g = lambda c: [round(v, 4) for v in lin(c)]
         return ([dict(nom=nom + '-eau', mat='z-eau', m=self.eau), dict(nom=nom + '-ossature', mat='z-ossature', m=self.ossature, ordre=1), dict(nom=nom + '-verre', mat='z-verre', m=self.verre, ordre=2), dict(nom=nom + '-chassis', mat='z-chassis', m=self.chassis, ordre=3), dict(nom=nom + '-jets', mat='nappe-eau', m=self.jets, ordre=4)], textures(),
-                [dict(nom='z-eau', base='eau-bassin', tex={}, coul=g((58, 72, 74)), opac=0.86), dict(nom='z-verre', base='eau-bassin', tex={'normalMap': 'houle-verre'}, coul=g((92, 108, 124)), opac=0.68), dict(nom='z-ossature', base='nappe-eau', tex=T('ossature'), coul=[1, 1, 1]), dict(nom='z-chassis', base='nappe-eau', tex=T('chassis'), coul=[1, 1, 1])])
+                [dict(nom='z-eau', base='eau-bassin', tex={}, coul=g((58, 72, 74)), opac=0.86), dict(nom='z-verre', base='eau-bassin', tex={'normalMap': 'houle-verre'}, coul=g((78, 93, 108)), opac=0.76), dict(nom='z-ossature', base='nappe-eau', tex=T('ossature'), coul=[1, 1, 1]), dict(nom='z-chassis', base='nappe-eau', tex=T('chassis'), coul=[1, 1, 1])])
 
 
 def _barre(F, a, b, w, c):

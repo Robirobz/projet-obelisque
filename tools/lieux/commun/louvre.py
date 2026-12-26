@@ -20,7 +20,7 @@ from zones_outils import SH, Maille, ReliefRenvoi, trancher
 CADRE = [-197.0, 134.0, -150.0, 152.0]
 OX, OY = SH[0] * SH[2], SH[1] * SH[2]                                        # ombre au sol d'un mètre de haut
 ANNEAU, ILOT, CENTRE = 39.0, 27.6, (-137.3, 0.0)
-PAVE_COUR, BANDE, DALLAGE, HERBE = (196, 188, 170), (222, 216, 200), (198, 192, 177), (104, 118, 66)
+PAVE_COUR, BANDE, DALLAGE, HERBE = (182, 181, 168), (216, 213, 200), (198, 192, 177), (104, 118, 66)
 GRANIT, GRANIT_C, FONTE, PIERRE = (128, 126, 122), (164, 161, 154), (44, 50, 50), (206, 196, 172)
 # passages : centre u, demi-largeur roulable, ouverture (demi-largeur)
 SUD, NORD = [(-149.8, 3.9, 4.3), (-137.7, 3.8, 4.2), (-125.8, 3.8, 4.2)], [(-117.3, 1.65, 1.95), (-109.1, 1.6, 1.85), (-99.2, 1.95, 2.25)]
@@ -136,7 +136,6 @@ class Louvre:
         Fe.masque[:] = (0, 255, 0, 0); cour = (x > -92.5) & dalle; pav = cour | (dalle & (np.hypot(x - CENTRE[0], y - CENTRE[1]) < 58) & (x < -92.5))
         # la cour : pavés en carrés d'un mètre, larges bandes claires en grands losanges qui prolongent les allées des bassins
         Fe.rgb[pav] = PAVE_COUR; Fe.masque[pav] = (0, 255, 0, 255); c = np.floor(x / 1.15) * 7.13 + np.floor(y / 1.15) * 3.71; Fe.rgb *= 1 + (((np.sin(c * 12.9898) * 43758.5453) % 1 - 0.5) * 0.075 * pav)[..., None]
-        joint = ((x % 4.6) < 0.3) | ((y % 4.6) < 0.3); Fe.rgb[pav & joint] *= 0.88
         p, q = (x + y + 38.7) % 38.7, (x - y + 38.7) % 38.7; demi = 0.95; los = cour & ((np.minimum(p, 38.7 - p) < demi) | (np.minimum(q, 38.7 - q) < demi)); bord = cour & ((np.abs(np.abs(y + 0.6) - 54.2) < 0.7) | (np.abs(x + 74) < 0.7) | (np.abs(x - 118) < 0.7)); b = los | bord
         Fe.rgb[b] = BANDE; Fe.masque[b] = (0, 255, 0, 0)
         # axe de la perspective : l'allée de dalles de l'arc à la pyramide et à l'Horloge
@@ -214,17 +213,20 @@ class Louvre:
 
     def aires(self):
         """Boîtes [x0, y0, x1, y1(, degrés)] : le bord de chacune est un mur, une haie ou une barrière dessinés. Les haies de l'ouest en viennent."""
-        g = self.st['gorge']; e, m = -89.5, 58.0
-        # la place, ses fonds au nord et au sud ; la cour, puis chaque creux d'aile entre deux pavillons (les colonnes avancent de 1,24 m)
-        B = [[-179.0, -58, e, 61.6], [-159.0, -125.0, e, -55], [-149.0, 59, e, V_NORD - 0.4], [-155.0, V_SUD + 0.35, -120.0, -121], [-108.8, V_SUD + 0.6, -88.8, -121], [-95, -58.4, 124.2, m], [-95, V_SUD + 0.6, -88.8, -86.4], [-95, 85.9, -88.8, V_NORD - 0.4]]
-        B += [[-92, 52, -66.8, 61.6], [-66.7, 52, -13.6, 62.7], [13.6, 52, 96.7, 62.7], [112.5, 50, 124.2, 62.7], [-92, -62.6, -66.8, -52], [-66.7, -63.7, -13.6, -52], [13.6, -63.7, 104.7, -52], [118.7, -63.7, 127, -50], [-13.5, -60.6, 13.5, -52]]
+        g = self.st['gorge']; e = -89.4
+        # la place et ses fonds au nord et au sud, jusqu'au pied de chaque front ; la cour
+        B = [[-179.0, -58, e, 61.6], [-159.0, -125.9, e, -55], [-149.0, 59, e, V_NORD - 0.4], [-149.0, 116, -138, 129.2], [-143, 116, -128.9, 128.4], [-155.0, V_SUD + 0.35, -120.0, -121], [-108.8, V_SUD + 0.6, -88.65, -121], [-95, -58.4, 124.2, 58.0], [-95, V_SUD + 0.6, -88.65, -86.4], [-95, 85.9, -88.65, V_NORD - 0.4]]
+        # chaque creux d'aile entre deux pavillons, chaque retrait d'un pavillon entre ses colonnes (elles avancent de 1,24 m)
+        for u0, u1, n, s in ((-92, -60, 61.6, -62.6), (-90.0, -81.8, 62.7, -63.95), (-73.2, -60, 62.6, -63.6), (-66.7, -13.6, 62.7, -63.7), (-20, -8.9, 59.8, -61.6), (8.9, 20, 59.8, -61.6), (-13.5, 13.5, 58.8, -60.6)): B += [[u0, 50, u1, n], [u0, s, u1, -50]]
+        B += [[13.6, 50, 96.7, 62.7], [112.7, 48, 120.0, 62.8], [119, 48, 122.8, 62.4], [13.6, -63.7, 104.7, -50], [118.7, -63.4, 128.4, -48], [127, -63.8, 130.4, -50], [96, 48, 113.4, 58.25], [104, -58.8, 119.4, -48], [112, 8.8, 125.2, 14.5], [112, -14.5, 125.2, -8.8]] + [[-98, a, -88.2, b] for a, b in ((56, 69.4), (78.0, 90), (-69.6, -56), (-90, -79.0))]
         for a, b in (((125.2, 63.3), (128.4, 12.5)), ((128.4, -12.5), (131.4, -64.3))):
-            L = math.dist(a, b); r = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])) + 90; m = ((a[0] + b[0]) / 2 - 3.4, (a[1] + b[1]) / 2 - 0.2); B.append([m[0] - 3, m[1] - L / 2 + 0.6, m[0] + 3, m[1] + L / 2 - 0.6, r])
+            L = math.dist(a, b); r = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])) + 90; m = ((a[0] + b[0]) / 2 - 6.6, (a[1] + b[1]) / 2 - 0.2); B.append([m[0] - 6, m[1] - L / 2 + (0.8 if b[1] < 0 else 0.1), m[0] + 6, m[1] + L / 2 - (0.6 if a[1] > 0 else 0.1), r])
         B += [[c - r, FIN_S, c + r, V_SUD + 4] for c, r, _ in SUD] + [[c - r, V_NORD - 4, c + r, FIN_N] for c, r, _ in NORD] + [[118.0, -1.25, 127.9, 1.25]]
-        x, y = self.rl.lieu(self.fiche['catalogue']['x'], self.fiche['catalogue']['y']); self.porte = (x, y); B.append([x - 3.0, y - g, -174.0, y + g]); return B
+        # la porte est droite dans le repère du jeu
+        c = self.fiche['catalogue']; self.porte = self.rl.lieu(c['x'], c['y']); x, y = self.rl.lieu(c['x'] + 8.0, c['y']); B.append([x - 11, y - g, x + 11, y + g, -math.degrees(self.rl.a)]); return B
 
     def bords(self):
-        g, (x, y) = self.st['gorge'], self.porte; H = [((-179.6, -58.6), (-179.6, y - g - 0.6)), ((-179.6, y + g + 0.6), (-179.6, 62.6)), ((-179.0, -58.6), (-159.6, -58.6)), ((-159.6, -58.0), (-159.6, -126.4)), ((-179.0, 62.6), (-149.6, 62.6)), ((-149.6, 63.2), (-149.6, 126.6)), ((-179.6, y - g - 0.6), (x - 3, y - g - 0.6)), ((-179.6, y + g + 0.6), (x - 3, y + g + 0.6))]
+        g, (x, y) = self.st['gorge'], self.porte; c = self.fiche['catalogue']; P = lambda a, b: self.rl.lieu(c['x'] + a, c['y'] + b); H = [((-179.6, -58.6), (-179.6, y - g - 0.6)), ((-179.6, y + g + 0.6), (-179.6, 62.6)), ((-179.0, -58.6), (-159.6, -58.6)), ((-159.6, -58.0), (-159.6, -126.4)), ((-179.0, 62.6), (-149.6, 62.6)), ((-149.6, 63.2), (-149.6, 129.4)), *((P(-3.2, k * (g + 0.55)), P(10.2 - 1.2 * k, k * (g + 0.55))) for k in (-1, 1))]
         [self.haie(a, b, solide=False) for a, b in H]
         self.gazons = [[(-197, -118), (-160.2, -118), (-160.2, -59.2), (-180.2, -59.2), (-180.2, y - g - 1.2), (-197, y - g - 1.2)], [(-197, 122), (-150.2, 122), (-150.2, 63.2), (-180.2, 63.2), (-180.2, y + g + 1.2), (-197, y + g + 1.2)]]
 
