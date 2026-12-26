@@ -1,7 +1,7 @@
 // T190 : zones au-delà de la place, côté simulation (docs/domaines/zones.md). Le vrai paquet de la rue Royale est lu sur le
 // disque et décodé par le code de la page ; la zone est ouverte et refermée par les fonctions que le jeu appelle. Chaque essai
 // de passage a son témoin zone fermée (ou solide retiré). En .mjs : besoin de node:fs.
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { AIRES, admettre, enVue, horsPlaceEnZone, VUE_M, borner, bornerCorps, horsAire, margeAire, nomPaquet, PLACE, ROYALE_MURS, zoneEn, ZONES } from '@shared/zones';
@@ -140,9 +140,12 @@ describe('zone ouverte puis refermée', () => {
     expect(roule(3.2, 150, Math.PI / 2, 16, 4).c.y).toBeLessThan(171);
   });
   it('toute la rue à pied : de la porte à la place de la Madeleine sans un pas de plus de 0,25 m, puis arrêt au pied des marches de l\'église', () => {
-    ouvrir();
+    ouvrir(); const place = paquetDe('madeleine'), P = ZONES.find(z => z.nom === 'madeleine').porte;
+    // T556 : témoin, la barrière de la Madeleine fermée arrête au bout de la rue
+    const bout = marche(3, 400, 0, 1, 20).w.y; expect(bout).toBeGreaterThan(441); expect(bout).toBeLessThan(443);
+    ouvrirZone(place.sim, P); onTestFinished(() => fermerZone('madeleine', P));
     const a = marche(3, 168, 0, 1, 80); expect(a.saut).toBeLessThan(0.25); expect(a.w.y).toBeGreaterThan(460);
-    const egl = paquet.sim.solides.find(s => s.tag === 'zone-marches'), face = egl.y - egl.hh, mur = paquet.sim.solides.find(s => s.tag === 'zone-eglise');
+    const egl = place.sim.solides.find(s => s.tag === 'zone-marches'), face = egl.y - egl.hh, mur = place.sim.solides.find(s => s.tag === 'zone-eglise');
     const b = marche(0, 470, 0, 1, 12); expect(b.w.y).toBeLessThan(face - WALKER_R + 0.02); expect(b.w.y).toBeGreaterThan(face - WALKER_R - 0.1);
     // témoin : sans le solide des marches, le même marcheur les traverse et s'arrête au mur de l'église
     const i = STATICS.indexOf(egl); STATICS.splice(i, 1);

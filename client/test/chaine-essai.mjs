@@ -8,7 +8,10 @@ export const ESSAI_B = { nom: 'essai-b', ...COMMUN, parent: 'essai-a', proto: 4,
   aire: [[0, 984.75, 14, 27.25], [205, 1075, 227, 14.7, 14.2], [-28.8, 1042.4, 25, 10, 124.7]], repli: ['loin'], remplace: ['zone-essai-a-loin-essai-b'] };
 export const ESSAI_C = { nom: 'essai-c', ...COMMUN, parent: 'essai-b', proto: 5, x: -43.03, y: 1062.95, nx: -0.56928, ny: 0.82214,
   aire: [[-83, 1120, 83, 10, 124.7], [-215, 1128, 117, 17, 37.9]], repli: ['loin'], remplace: ['zone-essai-b-loin-essai-c'] };
-export const ESSAIS = [ESSAI_A, ESSAI_B, ESSAI_C];
+const ESSAIS = [ESSAI_A, ESSAI_B, ESSAI_C];
+/** Le catalogue d'essai : les vrais lieux de la place, sans leurs enfants, puis la chaîne. `royale` va jusqu'à y = 662, place de la Madeleine
+ *  comprise, comme avant que T556 en fasse un lieu : la chaîne d'essai pend à ce bout-là. */
+export const avecEssais = lieux => [...lieux.filter(z => !z.parent).map(z => (z.nom === 'royale' ? { ...z, aire: [...z.aire, ...lieux.find(q => q.nom === 'madeleine').aire] } : z)), ...ESSAIS];
 /** Le trajet, de la place au fond de la troisième ; et un bout du boulevard de la deuxième. */
 export const TRAJET = [[5, 120], [5, 620], [0, 645], [0, 950], [0, 1022], [-14, 1024], [-43, 1063], [-125, 1181], [-290, 1070]], BOULEVARD = [400, 1124.3];
 

@@ -18,7 +18,7 @@ import { humeur } from '@shared/foule-humeur';
 import { nomPaquet, ZONES } from '@shared/zones';
 import { APPARAIT_D, DORT_M, imageVieZone, MONTRES, pasVieZone } from '../src/jeu/vie-zones';
 
-const DT = 1 / 60, RUE = {}, NOMS = ['royale', 'tronchet', 'haussmann', 'havre'];
+const DT = 1 / 60, RUE = {}, NOMS = ['royale', 'madeleine', 'tronchet', 'haussmann', 'havre'];
 for (const nom of NOMS) {
   const cat = ZONES.find(z => z.nom === nom), p = lirePaquet(await decompresser(deBase64(readFileSync(new URL(`../public/zones/${nomPaquet(cat)}`, import.meta.url), 'utf8'))), cat);
   const assis = asseoir(p.sim, p.vie, p.inst); garer(p.sim, p.vie, cat);
@@ -31,7 +31,7 @@ const presents = () => { const c = M.crowd, l = []; for (let i = c.amb.fin; i < 
 const pres = (x, y, r, rue) => presents().filter(i => tenue(M.crowd).de[i - M.crowd.amb.fin] === rue.p && Math.hypot(M.crowd.hx[i] - x, M.crowd.hy[i] - y) < r).length;
 const image = () => { pasVieZone(); if (M.vies.length) stepAmbient(M.crowd, DT, [], false); imageVieZone(cam, DT); };
 
-describe.each([['royale', 'tronchet'], ['tronchet', 'haussmann'], ['haussmann', 'havre']])('de %s à %s', (de, vers) => {
+describe.each([['royale', 'madeleine'], ['madeleine', 'tronchet'], ['tronchet', 'haussmann'], ['haussmann', 'havre']])('de %s à %s', (de, vers) => {
   const { cat } = RUE[vers], cap = Math.atan2(cat.ny, cat.nx), pt = d => [cat.x + cat.nx * d, cat.y + cat.ny * d];
   it('la rue suivante est peuplée quand on arrive à sa porte, et les deux ne montrent pas plus de monde qu\'une', () => {
     neuve(); M.vies = [RUE[de].p]; viser(...pt(-45), cap); for (let i = 0; i < 120; i++) image();

@@ -42,24 +42,25 @@ def deux(m, ouest=PORTE_Y, est=PORTE_Y):
     return r
 
 
-def vus(murs, lots, vues):
-    """Par maillage de `lots`, les triangles vus d'au moins une des `vues` (x, y, z, cap en degrés, 90 vers la Madeleine) ; `murs` cache."""
+def vus(murs, lots, vues, seuils):
+    """Par maillage de `lots`, les triangles vus d'au moins une des `vues` (x, y, z, cap en degrés, 90 vers la Madeleine) ; `murs` cache.
+    `seuils` : les pixels qu'il y faut, par maillage ; un seul suffit à l'église, dont on voit le fond des galeries de la Concorde."""
     T = [coins(m) for m in [*murs, *lots]]; n0 = sum(len(t) for t in T[:len(murs)]); G = np.concatenate(T); n = np.zeros(len(G), int)
     for x, y, z, cap in vues:
         a = math.radians(90 - cap); c, s = math.cos(a), math.sin(a); q = G - (x, y, z); n += _voir(np.stack([q[..., 0] * c - q[..., 1] * s, q[..., 0] * s + q[..., 1] * c, q[..., 2]], 2), [(0.0, 0.0, 0.0)], n0)
     r, o = [], n0
-    for t in T[len(murs):]: r.append(n[o:o + len(t)] >= PIXELS); o += len(t)
+    for t in T[len(murs):]: r.append(n[o:o + len(t)] >= seuils[len(r)]); o += len(t)
     return r
 
 
 # d'où l'on regarde l'autre lieu : de la rue (et de la place de la Concorde) vers l'église ; de la place vers la rue
-VERS_PLACE = [(x, y, z, 90 + c) for y, z, X, C in ((60, 2.6, (-8, 8), (0,)), (180, 2.6, (-9, 0, 9), (0,)), (290, 2.4, (-12, 0, 12), (0,)), (372, 2.4, (-18, 0, 18), (0,)), (412, 2.4, (-19, -7, 7, 19), (0,)), (436, 2.4, (-20, -8, 8, 20), (-38, 0, 38)), (441, 3.4, (-19, 0, 19), (-30, 30))) for x in X for c in C]
+VERS_PLACE = [(x, y, z, 90 + c) for y, z, X, C in ((15, 2.9, (0,), (0,)), (60, 2.6, (-8, 8), (0,)), (104, 2.9, (3,), (0,)), (180, 2.6, (-9, 0, 9), (0,)), (290, 2.4, (-12, 0, 12), (0,)), (372, 2.4, (-18, 0, 18), (0,)), (412, 2.4, (-19, -7, 7, 19), (0,)), (436, 2.4, (-20, -8, 8, 20), (-38, 0, 38)), (441, 3.4, (-19, 0, 19), (-30, 30))) for x in X for c in C]
 VERS_RUE = [(x, y, z, -90 + c) for y, z, X, C in ((442, 3.4, (-19, 0, 19), (-30, 30)), (447, 2.4, (-20, -8, 8, 20), (-35, 0, 35)), (463, 2.4, (-45, -18, 0, 18, 45), (0,)), (490, 2.8, (-26, -9, 9, 26), (0,)), (560, 2.6, (-40, -26, 26, 40), (0,)), (640, 2.6, (-44, -30, 30, 44), (0,))) for x in X for c in C]
 
 
 def lointain(brut, nom, moi, autre, vues, pre, poses):
     """Les maillages `pre-*` : ce qu'on voit de `autre` (ses maillages) depuis ici, `moi` (les miens) cachant le reste."""
-    lots = [e for e in autre if e['mat'] not in ('z-sol', 'z-bordure', 'z-peinture')]; gardes = vus([e['m'] for e in moi if e['mat'] not in ('z-sol', 'z-bordure', 'z-peinture', 'z-feuilles')], [e['m'] for e in lots], vues)
+    lots = [e for e in autre if e['mat'] not in ('z-sol', 'z-bordure', 'z-peinture')]; gardes = vus([e['m'] for e in moi if e['mat'] not in ('z-sol', 'z-bordure', 'z-peinture', 'z-feuilles')], [e['m'] for e in lots], vues, [1 if 'eglise' in e['mat'] else PIXELS for e in lots])
     V, L = ReliefRenvoi(brut['O'], (1, 1, 1), RENVOI, 0.4), {}
     fondre = {} if nom == 'royale' else {'z-mur-ombre': 'z-mur-dos', 'z-mur-b': 'z-mur'}     # quarante-sept triangles à 60 m et plus ne valent pas deux appels
     for e, g in zip(lots, gardes):

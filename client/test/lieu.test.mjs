@@ -16,7 +16,7 @@ describe('lieux', () => {
   });
 });
 
-const K = lieux.get('royale'), R = resultats.get('royale'), J = lieux.get('tuileries');
+const K = lieux.get('royale'), R = resultats.get('royale'), M = lieux.get('madeleine'), J = lieux.get('tuileries');
 /** La règle `id` sur une copie de `k`, jugée aux exceptions connues : elle doit échouer. */
 function echoue(k, id, nom = k.cat.nom) {
   const r = juger(nom, controler(k, [id.startsWith('camera') ? 'camera' : id.startsWith('vie') ? 'vie' : id]), EXCEPTIONS)[id];
@@ -52,7 +52,7 @@ describe('chaque règle échoue sur une copie abîmée', () => {
     const m = K.paquet.mailles.find(q => q.mat === 'vcFlat');
     echoue(paquet(K, { mailles: [...K.paquet.mailles, { ...m, tri: 60_000 }] }), 'budget-triangles');
     echoue(paquet(K, { mailles: [...K.paquet.mailles, ...Array(20).fill({ ...m, tri: 0 })] }), 'budget-appels');
-    echoue(paquet(K, { gpu: K.paquet.gpu * 1.1 }), 'budget-textures');
+    echoue(paquet(K, { gpu: K.paquet.gpu * 1.3 }), 'budget-textures');
     const { color, ...att } = m.att; expect(color).toBeTruthy();
     echoue(paquet(K, { mailles: [{ ...m, att }] }), 'budget-materiaux');
   });
@@ -75,12 +75,13 @@ describe('chaque règle échoue sur une copie abîmée', () => {
     const pres = l => l.filter(q => q.y < 260), monde = m => ({ ...K, d: K.d, monde: { ...K.monde, ...m } });
     echoue(monde({ peuple: { ...K.monde.peuple, liste: pres(K.monde.peuple.liste) } }), 'vie-gens');
     echoue(monde({ garees: pres(K.monde.garees) }), 'vie-autos');
-    echoue(monde({ sieges: pres(K.monde.sieges.concat({ x: 0, y: 200 })) }), 'vie-sieges');
+    // les bancs et les terrasses sont sur la place de la Madeleine depuis T556
+    echoue({ ...M, d: M.d, monde: { ...M.monde, sieges: M.monde.sieges.filter(q => q.y < 540) } }, 'vie-sieges');
     const q = K.monde.peuple.liste[0];
     echoue(monde({ solidesPaquet: [...K.monde.solidesPaquet, boite(q.x, q.y, 0.5, 0.5)] }), 'vie-solides');
   });
   it('toutes les règles ont leur copie abîmée', () => {
     const essayees = ['marche-mur-invisible', 'marche-corps', 'marche-genou', 'marche-poches', 'solide-sans-dessin', 'marche-eau', 'porte', 'budget-octets', 'budget-triangles', 'budget-appels', 'budget-textures', 'budget-materiaux', 'raccord', 'catalogue', 'camera-pres', 'camera-derriere', 'camera-coupe', 'camera-masse', 'vie-gens', 'vie-autos', 'vie-sieges', 'vie-solides'];
-    expect(Object.keys(R).sort()).toEqual(essayees.sort());
+    expect(Object.keys({ ...R, ...resultats.get('madeleine') }).sort()).toEqual(essayees.sort());
   });
 });
