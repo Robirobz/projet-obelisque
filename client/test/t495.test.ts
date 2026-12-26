@@ -13,7 +13,7 @@ const scene = new THREE.Scene(); buildLointain(scene, { dx: 0.8, dy: 0.3, k: 1.2
 const maille = (n: string) => scene.getObjectByName(n) as THREE.Mesh;
 /** Sommets [x, y, hauteur] (simulation) d'un maillage. */
 const sommets = (n: string): number[][] => { const P = maille(n).geometry.attributes.position.array, out: number[][] = []; for (let i = 0; i < P.length; i += 3) out.push([P[i], -P[i + 2], P[i + 1]]); return out; };
-const louvre = sommets('louvre-loin'), ville = sommets('lointain-ville');
+const louvre = sommets('louvre-loin'), ville = sommets('lointain-ville'), rue = sommets('rivoli-loin');
 /** Hauteur du premier obstacle au-dessus du point (x, y), à la verticale. */
 const rayon = new THREE.Raycaster();
 const haut = (x: number, y: number): number => { rayon.set(new THREE.Vector3(x, 200, -y), new THREE.Vector3(0, -1, 0)); return rayon.intersectObject(maille('louvre-loin'))[0]?.point.y ?? -1; };
@@ -42,11 +42,16 @@ describe('T495 : la perspective du Louvre', () => {
     for (const s of [LOUVRE_PRES.x, LOUVRE_PRES.x - LOUVRE_PRES.marge]) for (const de of [100, 585]) { lu(de); let e = lu(s), n = 0; for (let k = 0; k < 20; k++) { const v = lu(s + (k % 2 ? 0.2 : -0.2)); if (v !== e) n++; e = v; } expect(n, `${s} m depuis ${de}`).toBeLessThanOrEqual(1); }
     lu(585);
   });
-  it('la rue de Rivoli suit le relevé : façades à y = 188, chaussée autour de l\'axe d\'OpenStreetMap (185)', () => {
-    const murs = ville.filter(([x, y, h]) => x > 140 && x < 1000 && y > 150 && y < 250 && h > 15 && h < 24.5); expect(Math.min(...murs.map(v => v[1]))).toBeCloseTo(RIVOLI.facade, 1);
+  it('la rue de Rivoli suit le relevé : façades au nu des arcades (T502), chaussée autour de l\'axe d\'OpenStreetMap (185)', () => {
+    const murs = rue.filter(([x, y, h]) => x > 140 && x < 1000 && y > 150 && y < 250 && h > 15 && h < 18.5); const front = murs.map(([x, y]) => y - (187.89 - (x - 584.2) * 0.00527)).filter(d => d < 40);
+    expect(front.length).toBeGreaterThan(20); expect(Math.max(...front.map(Math.abs))).toBeLessThan(0.1);
     expect(RIVOLI.sud).toBeLessThan(181.4); expect(RIVOLI.nord).toBeGreaterThan(185);
-    // le sol va sans trou du jardin aux façades : un rayon tombé entre les deux touche toujours la ville ou la rue (T501 : `sorties-est-loin`)
-    for (const x of [130, 300, 590, 700, 950]) for (let y = x < JARDIN_ZONE ? 158.5 : RIVOLI.grille + 0.5; y < 188; y += 1.5) { rayon.set(new THREE.Vector3(x, 60, -y), new THREE.Vector3(0, -1, 0)); expect([x, y, rayon.intersectObjects([maille('lointain-ville'), maille('sorties-est-loin')]).length > 0]).toEqual([x, y, true]); }
+    // le sol va sans trou du jardin aux façades : un rayon tombé entre les deux touche toujours la ville
+    for (const x of [130, 300, 590, 700, 950]) for (let y = x < JARDIN_ZONE ? 158.5 : RIVOLI.grille + 0.5; y < 188; y += 1.5) { rayon.set(new THREE.Vector3(x, 60, -y), new THREE.Vector3(0, -1, 0)); expect([x, y, rayon.intersectObject(maille('rivoli-loin')).length > 0]).toEqual([x, y, true]); }
+  });
+  it('la rue de Rivoli n\'est dessinée que dans le champ : pas dos à elle, entière de l\'angle de la place (T502)', () => {
+    const g = maille('rivoli-loin').geometry, cam = new THREE.PerspectiveCamera(60, 2, 0.5, 1500), vers = (x: number, y: number, dx: number, dy: number): number => { cam.position.set(x, 2.9, -y); cam.lookAt(x + dx, 2.9, -(y + dy)); cam.updateMatrixWorld(); (scene.onBeforeRender as (...a: unknown[]) => void)(null, scene, cam); return g.drawRange.count; };
+    expect(vers(52, 162, 0, -1)).toBe(3); expect(vers(60, 165, 1, 0.1)).toBe(g.index!.count); expect(g.index!.count).toBeGreaterThan(1500);
   });
   it('les bornes des images d\'arbres contiennent chaque image entière (le drapeau des matrices fausse celles de Three.js)', () => {
     const b = bornesMassifs(MASSIFS_LOUVRE), large = Math.max(...CADRES_MASSIF.flatMap(c => c.filter((_v, i) => i % 2 === 0).map(Math.abs))), cime = Math.max(...CADRES_MASSIF.flatMap(c => c.filter((_v, i) => i % 2 === 1)));

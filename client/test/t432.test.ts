@@ -49,8 +49,8 @@ describe('T432 : ce que le décor envoie', () => {
     beforeAll(async () => { const nuit = await import('../src/decor/nuit'); nuit.basculerNuit(S, M.renderer, true); }, 120000);
     // mesuré le 26 déc. sur cette branche sans les corps des gens (210 099, 218 713, 204 694, 227 263), plus 1 % ; sans les fenêtres : au-dessus
     // T433 : 206 429 et 217 159 pour les deux premières, les trois voitures du départ garées ailleurs (Noël : 206 895 et 209 439)
-    // T501 : 202 220 pour la troisième (deux barrières de plus, bordures, rue de Rivoli et quai derrière elles) ; 225 271 pour la dernière ; plus 1 %
-    const PLAFOND = [208500, 219300, 204200, 227500];
+    // T501 : 202 220 pour la troisième (deux barrières de plus, bordures, rue de Rivoli et quai derrière elles) ; 225 271 pour la dernière ; 208 632 pour la première et 231 817 à Noël, avec la rue de T502 ; plus 1 %
+    const PLAFOND = [210700, 219300, 204200, 227500];
     it('plafond du décor des vues les plus lourdes', () => {
       const avec: number[] = [], sans: number[] = [];
       for (const [x, y, d] of VUES) { FENETRE.active = false; viser(x, y, d); sans.push(compter()); FENETRE.active = true; viser(x, y, d); avec.push(compter()); }
@@ -88,7 +88,7 @@ describe('T432 : ce que le décor envoie', () => {
   it('Noël : plafond, et une plaque du stand posée en jeu est dessinée', async () => {
     const noel = await import('../src/decor/noel'), nuit = await import('../src/decor/nuit'); nuit.basculerNuit(S, M.renderer, false); noel.basculerNoel(S, M.renderer, true);
     // patinoire (cannes, sapins, statues, bonshommes, rennes, animaux de loin cachés) : 229 289 et 232 673 mesurés, plus 1 %
-    const avec: number[] = [], sans: number[] = [], PLAFOND = [231600, 235000];
+    const avec: number[] = [], sans: number[] = [], PLAFOND = [234100, 235000];
     for (const [x, y, d] of VUES.slice(0, 2)) { FENETRE.active = false; viser(x, y, d); sans.push(compter()); FENETRE.active = true; viser(x, y, d); avec.push(compter()); }
     dire('Noël', sans.join(' '), '→', avec.join(' ')); avec.forEach((n, k) => { expect(n).toBeLessThanOrEqual(PLAFOND[k]); expect(sans[k]).toBeGreaterThan(PLAFOND[k]); });
     const l = S.getObjectByName('noel-stade-cibles') as THREE.Mesh, p = l.geometry.attributes.position, bouge: number[] = [], y0 = Array.from({ length: p.count }, (_, i) => p.getY(i)); noel.cacher(2, true);

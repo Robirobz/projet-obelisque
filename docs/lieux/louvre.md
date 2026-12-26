@@ -32,8 +32,9 @@ Lecture retenue : les vraies œuvres (pyramide, arc, chevaux, cavalier, statues)
 | T499, à savoir | Remettre dans la fiche de `carree` : `parent` "louvre", `sansPlace` 0, `fermeture` "barriere", `porte` -2 (ôtés tant que `louvre` n'a pas de fiche). Le dôme de l'Horloge (40,6 m) est dessiné côté cour : ne pas le doubler dans `louvre`. Le passage ouest n'a pas de vue peinte derrière sa porte. `carree` remplace déjà `louvre-loin` et `louvre-massifs`, qui traversaient ce passage : exception `raccord` à retirer d'`exceptions.mjs` quand `louvre` sera bâti |
 | T499 | Raccords : `carree` → `louvre` → `carrousel` → `tuileries` v20, `auFond`, **livraison 1** |
 | T500 | **Fait.** Moteur : portes en graphe (`liens`), chaîne sans murs (`sansPlace` ≥ 180), boucle d'essai. À déclarer et à dessiner par `louvre`, `rivoli`, `quai` et `carrousel` : `moteur.md`, « Gates as a graph » et « A chain without walls ». Limites : aucune vue de rendu, aucun vrai lieu n'a encore de lien |
-| T501 | **Fait, à relire.** `GATES` rangs 3 (105 ; 165,2) et 4 (105 ; -165,2), fermées tant qu'aucun lieu ne les déclare ; mur percé, chaussées, passages, barrières, rues derrière (`sorties-est-loin`) ; B844 corrigé. `rivoli` et `quai` : `porte: 3` et `porte: 4` ; couper ce maillage en deux pour que chacun ne remplace que sa rue. Limites : chaussée sud-est et passages supposés ; temps d'image et iPhone non vérifiés |
-| T502, T503 | `rivoli`, `quai` |
+| T501 | **Fait, à relire.** `GATES` rangs 3 (105 ; 165,2) et 4 (105 ; -165,2), fermées tant qu'aucun lieu ne les déclare ; mur percé, chaussées, passages, barrières, rues derrière (Rivoli dans `rivoli-loin`, quai dans `quai-loin`) ; B844 corrigé. `rivoli` et `quai` : `porte: 3` et `porte: 4` ; `quai` remplace `quai-loin`. Limites : chaussée sud-est et passages supposés ; temps d'image et iPhone non vérifiés |
+| T502 | **Étape 1 à relire.** `rivoli` (de la place à la rue d'Alger) et `rohan` (jusqu'aux guichets), hors jeu, volumes, lumière, sol et façades : « État de la rue de Rivoli » |
+| T503 | `quai` |
 | T504 | Raccords de la boucle, mesures, **livraison 2** |
 
 T494 : fait (`t494.test.mjs`). Le serveur en ligne est à redéployer pour ouvrir les lieux du Louvre ; `augustin` est au rang 7, proto 7 (`ZONES_PROTO` 7 à son raccord).
@@ -48,6 +49,16 @@ Construit par `tools/lieux/commun/louvre.py` (plan, sol, aires, pose, statues, v
 - À faire au raccord (T499) : `carree` doit remplacer `zone-louvre-louvre-horloge` et `zone-louvre-louvre-horloge-dos` (copie du dôme, aux mêmes cotes, et jour peint au bout du passage : sinon le dôme est double et le passage bouché), retirer sa propre exception `raccord` ; `carrousel` ôte sa lisse à x = 1000,4.
 - Frontons des croisées tous triangulaires, comme sur les photos de la cour (et non alternés).
 - Reste : reliefs des frontons et cariatides dessinés, pas copiés des vrais ; candélabres un peu simples ; ailes de la place sans statues ni reliefs ; dehors des guichets peint ; pyramide inversée en cuvette de 40 cm (le sol du jeu n'a pas de trou) ; foule limitée à 150 passants par le moteur, loin de celle des photos ; nuit et temps d'image non regardés.
+
+## État de la rue de Rivoli (T502, étape 1 ; hors jeu)
+
+`tools/lieux/commun/rivoli.py` (plan, sol, mobilier, aires : les deux lieux), `rue_arcades.py` (îlot à arcades, hôtel d'angle, aile du palais, guichets), `atlas_rivoli.py`, `jeanne.py`. Repère commun : (584,2 ; 187,89), cap -0,302° ; y vers l'est, x vers le jardin, 0 au nu des arcades. Essai : `t502.test.mjs`.
+
+- `rivoli` v1 : 982 328 octets, 33 684 triangles au pire, 30 appels, 17,9 Mio. `rohan` v1 : 1 170 856 octets, 44 681, 34 appels, 17,9 Mio (visés : 42 000 triangles et 26 appels : dépassés, sous les plafonds du contrôle).
+- `rivoli-e…` serait pris pour une pièce de `rivoli` (préfixe `zone-rivoli-`) : le second lieu s'appelle `rohan`.
+- La rue du lointain est sortie de `lointain-ville` dans `rivoli-loin` (`lointain.ts`), au même plan et à la même corniche que les deux lieux, qui la remplacent.
+- Au raccord (T501, T504) : porte de `rivoli` au rang 3 de `GATES` ; `louvre` doit remplacer `zone-rohan-loin-louvre` et dessiner `porte-rohan` et `loin-rohan` au bout de ses guichets de Rohan ; exception `raccord` de `rohan` (dômes du Louvre lointain) ; `sansPlace` 0 à régler.
+- Supposés : hauteurs des façades, dessin des vitrines, tympans et frontons du palais. Simplifiés : bouche du souterrain Lemonnier peinte, rues de traverse fermées à 6 m, suite de la rue à plat au-delà de 20 m de la porte. Reste : terrasses et étals, kiosques, station, arrêts de bus, bas-reliefs et statues du palais, nuit.
 
 ## Étude du moteur (T493, lue dans le code, rien mesuré)
 

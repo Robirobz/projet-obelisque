@@ -1,5 +1,5 @@
-// T501 : ce qu'on voit derrière les barrières des deux sorties est, dans un maillage à part (`sorties-est-loin`, matériau de la ville
-// lointaine) que les lieux `rivoli` et `quai` pourront nommer dans `remplace` : chaussées et trottoirs, marquages, mur de la terrasse du
+// T501 : ce qu'on voit derrière les barrières des deux sorties est, matériau de la ville lointaine, dans
+// les maillages que les lieux nomment dans `remplace` (`rivoli-loin` pour `rivoli`, `quai-loin` pour `quai`) : chaussées et trottoirs, marquages, mur de la terrasse du
 // jardin qui borde chaque rue, grille basse, lampadaires, parapet du quai et ses boîtes de bouquinistes. Tracés : relevé de T491
 // (docs/details-louvre-rues.md) ; hauteurs du mur : celles de `mur.ts`, qu'il prolonge.
 import { BLANC, boite, RIVOLI, sol, type Maille } from '../lointain';
@@ -53,7 +53,7 @@ function tirets(m: Maille, axe: readonly P[], o: number, fin: number, h: number,
 }
 const lampadaire = (m: Maille, x: number, y: number): void => { boite(m, x, y, 0.5, 0.5, 0, 0, 0.9, FER); boite(m, x, y, 0.16, 0.16, 0, 0.9, 4.3, FER); boite(m, x, y, 0.42, 0.42, Math.PI / 4, 4.3, 5, HAUT, FER); };
 
-export function sortiesEst(m: Maille): void {
+export function rueRivoli(m: Maille): void {
   // --- Rue de Rivoli : la chaussée part de la barrière en suivant le mur, puis file droit ; le trottoir du jardin la borde ---
   sol(m, 106.5, 158, 160, RIVOLI.sud, CHAUSSEE); sol(m, 106.5, RIVOLI.sud, 1370, RIVOLI.nord, CHAUSSEE);
   sol(m, 160, RIVOLI.grille, 1370, RIVOLI.sud, TROTTOIR, 0.12);
@@ -64,6 +64,8 @@ export function sortiesEst(m: Maille): void {
   { const p: P[] = [[270, 168.5], [1000, 168.5]]; m.objet(635, 168.5); bande(m, p, 1, 0, 0.9, PIERRE, 0.1); dessus(m, p, 1, 0.9, HAUT, 0, 0.1); bande(m, p, 1, 0.9, 2.6, HAIE); }
   tirets(m, AXE_RIVOLI, 0, 560, 0.09); tirets(m, [[160, 172.9], [560, 172.9]], 0, 560, 0.09, true); tirets(m, [[160, 178.4], [560, 178.4]], 0, 560, 0.09, true);
   for (let x = 134; x < 270; x += 26) lampadaire(m, x, 170.2);
+}
+export function quaiLoin(m: Maille): void {
   // --- Quai : chaussée, trottoir au pied de la terrasse, promenade et parapet côté Seine, boîtes vertes des bouquinistes ---
   sol(m, 106.5, QUAI.sud, 1000, QUAI.nord, CHAUSSEE); sol(m, 106.5, QUAI.nord, 795, -158, TROTTOIR, 0.12); sol(m, 106.5, QUAI.parapet, 1000, QUAI.sud, TROTTOIR, 0.12);
   mur(m, MUR_QUAI, -1);
