@@ -22,7 +22,7 @@ Lecture retenue : les vraies œuvres (pyramide, arc, chevaux, cavalier, statues)
 | ID | Étape |
 |---|---|
 | T491 | Relevé d'architecture (à relire) : `docs/details-louvre-ouest.md`, `-louvre.md`, `-louvre-carree.md`, `-louvre-rues.md`. Restent supposées : hauteurs des façades et dômes |
-| T492 | Sculptures : emplacements, scans et licences, `docs/details-louvre-sculptures.md` ; outil `tools/lieux/commun/scans.py`, 18 modèles réduits |
+| T492 | Sculptures (à relire) : emplacements, scans et licences, `docs/details-louvre-sculptures.md` ; outil `tools/lieux/commun/scans.py`, 18 modèles réduits. Ligne du plan (déplacée, `PLAN.md` plein) : recensement, 11 scans CC BY 4.0 réduits en 18 modèles (Louis XIV, quadrige et huit soldats de l'arc, quatre Maillol, Thésée…), `scans.py`, 86 hommes illustres placés. Rien dans le jeu encore. Reste : poser les modèles (T494 et suite), crédits au README et à l'écran de départ. **À décider par le propriétaire :** une douzaine d'autres vraies œuvres existent en CC BY-NC-SA |
 | T493 | Étude du moteur : distance, boucle, voitures |
 | T494 | Moteur, distance : `LOIN` 2 000, `admettre` accepte si une zone non piétonne contient le point, `ZONES_PROTO` 6 (`augustin` renuméroté), lieu à voitures permis derrière un lieu à pied s'il a des voitures garées ou une autre porte carrossable |
 | T495 | **Fait.** Lointain de la place : fin du jardin et Louvre (x > 600) sortis de `lointain-ville`, redessinés sur le relevé ; Rivoli réalignée (façades 188,4, chaussée 171 à 187,4). `carrousel` déclare `remplace: ["louvre-loin", "louvre-massifs"]` : il cache alors aussi le palais entier, à porter dans son paquet jusqu'à ce que `louvre` ouvre. Détail : `decor.md` |
@@ -31,12 +31,22 @@ Lecture retenue : les vraies œuvres (pyramide, arc, chevaux, cavalier, statues)
 | T498, à trancher | Le plafond du propriétaire (15 Mo téléchargés, `paquets-poids.test.mjs`) est dépassé et l'essai reste rouge : 16 544 656 octets avec `carree` et `carrousel`, comptés bien qu'encore hors jeu. Ne pas relever la limite sans son accord |
 | T499, à savoir | Remettre dans la fiche de `carree` : `parent` "louvre", `sansPlace` 0, `fermeture` "barriere", `porte` -2 (ôtés tant que `louvre` n'a pas de fiche). Le dôme de l'Horloge (40,6 m) est dessiné côté cour : ne pas le doubler dans `louvre`. Le passage ouest n'a pas de vue peinte derrière sa porte. `carree` remplace déjà `louvre-loin` et `louvre-massifs`, qui traversaient ce passage : exception `raccord` à retirer d'`exceptions.mjs` quand `louvre` sera bâti |
 | T499 | Raccords : `carree` → `louvre` → `carrousel` → `tuileries` v20, `auFond`, **livraison 1** |
-| T500 | Moteur : portes en graphe (`liens`), boucle d'essai |
+| T500 | **Fait.** Moteur : portes en graphe (`liens`), chaîne sans murs (`sansPlace` ≥ 180), boucle d'essai. À déclarer et à dessiner par `louvre`, `rivoli`, `quai` et `carrousel` : `moteur.md`, « Gates as a graph » et « A chain without walls ». Limites : aucune vue de rendu, aucun vrai lieu n'a encore de lien |
 | T501 | Angles de la place : `GATES` rangs 3 (105 ; 165,5) et 4 (105 ; -165), mur percé, chaussée |
 | T502, T503 | `rivoli`, `quai` |
 | T504 | Raccords de la boucle, mesures, **livraison 2** |
 
-T494 : fait (`t494.test.mjs`). Le serveur en ligne est à redéployer pour ouvrir les lieux du Louvre ; `augustin` est au rang 7, proto 7 (`ZONES_PROTO` 7 à son raccord). T500 devra compter `liens` comme « autre porte carrossable » dans `lieu/chaine.mjs`.
+T494 : fait (`t494.test.mjs`). Le serveur en ligne est à redéployer pour ouvrir les lieux du Louvre ; `augustin` est au rang 7, proto 7 (`ZONES_PROTO` 7 à son raccord).
+
+## État de `louvre` (T497, étape 1 : volumes, sol, pyramide)
+
+Construit par `tools/lieux/commun/louvre.py` (plan, sol, aires, pose), `palais_louvre.py` (travées, ailes, pavillons, guichets : l'étape 2 l'enrichit) et `pyramide_louvre.py` (verre, bassins, jets). Repère (u, v) : pyramide au centre, tourné de 5°. Essai : `client/test/louvre.test.mjs`.
+
+- Paquet v1 : 1 051 544 octets, 35 953 triangles au pire, 21 appels, textures 14,0 Mio.
+- Cap de la cour Napoléon mesuré sur le contour OSM : 5,06° (quatre façades longues, pondérées ; de 4,60 à 5,48) : 5° gardé. Le pavillon de l'Horloge et son passage suivent l'axe de `carree` (6,76°), la barrière `porte-carree` est à sa porte (1320,06 ; 36,03).
+- À faire au raccord (T499) : `carree` doit remplacer `zone-louvre-louvre-horloge` et `zone-louvre-louvre-horloge-dos` (copie du dôme, aux mêmes cotes, et jour peint au bout du passage : sinon le dôme est double et le passage bouché), retirer sa propre exception `raccord` ; `carrousel` ôte sa lisse à x = 1000,4.
+- Place gardée pour les œuvres : socle vide de Louis XIV en (-62,5 ; -16,8), dés de la terrasse à 8,2 m, frontons lisses.
+- Faux face aux photos : pas de statues ni de reliefs aux frontons et lucarnes, dômes sans ornement, souches trop simples, bancs et lanternes de la cour simplifiés, pyramide sans intérieur vrai (hall et escalier), pyramide inversée réduite à sa dalle vue d'en haut, dehors des guichets peint.
 
 ## Étude du moteur (T493, lue dans le code, rien mesuré)
 

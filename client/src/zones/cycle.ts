@@ -1,7 +1,7 @@
 // Cycle de vie d'une zone (T190, docs/domaines/zones.md) : machine à états pure, sans rendu ni réseau, testée dans vitest.
 // Le jeu lui donne à chaque pas où est mon joueur et ce qui est arrivé (paquet reçu, chantier fini, lisses baissées) ; elle
 // répond par un ordre, que client/src/zones/zones.ts exécute.
-import { PLACE, type ZoneCat } from '@shared/zones';
+import { PLACE, type Passage, type ZoneCat } from '@shared/zones';
 import { hypot } from '@shared/maths';
 
 export type Etat = 'repos' | 'charge' | 'chantier' | 'ouverte' | 'dedans' | 'echec';
@@ -20,9 +20,10 @@ export interface Entree {
    *  autre joueur) : la zone ne se ferme pas d'elle-même sous lui (T195 : rien ne saute au bord de la place). */ occupee: boolean;
   /** T192 : une autre zone est voulue (sa règle d'approche joue) : celle-ci, vide et hors d'approche, se ferme sans attendre. T441 : son chargement aussi s'arrête. */ ceder?: boolean;
   // T381, chaîne de zones ; absents, les règles d'une zone qui ne tient qu'à la place :
-  /** La porte par où mon joueur entrerait dans la zone d'où il est (la sienne, ou celle de sa voisine s'il est au-delà). */ lien?: ZoneCat;
+  /** La porte par où mon joueur entrerait dans la zone d'où il est (la sienne, ou celle de sa voisine s'il est au-delà, ou un lien). */ lien?: Passage;
   /** Mon joueur est dans cette zone, ou n'y est pas (la profondeur derrière la porte ne le dit plus : il peut être dans la suivante). */ ici?: boolean;
   /** Zone qui ne touche pas celle où est mon joueur : elle ne s'approche pas d'ici. */ hors?: boolean;
+  /** T481 : voulue d'emblée (le joueur va y être posé) : la règle d'approche joue où qu'il soit. */ vise?: boolean;
   /** Le chemin du retour : la zone s'ouvre quel que soit le nombre d'échecs, sans attendre REPRISE. */ retour?: boolean;
 }
 /** Règles (m, s). Chaque seuil d'entrée a son seuil de sortie : rien ne clignote autour d'une distance. */
@@ -54,10 +55,11 @@ export const REGLES = {
    *  arrière-plan ne compte pas. */ ARRET: 20, LONG: 120,
 };
 /** Distance à la porte, et profondeur au-delà d'elle le long de la sortie (négative : côté place). */
-export const distancePorte = (z: ZoneCat, x: number, y: number) => hypot(x - z.x, y - z.y);
+export const distancePorte = (z: Passage, x: number, y: number) => hypot(x - z.x, y - z.y);
 export const profondeur = (z: ZoneCat, x: number, y: number) => (x - z.x) * z.nx + (y - z.y) * z.ny;
 /** La règle d'approche : près de la porte, ou en route vers elle. */
 export function approche(zone: ZoneCat, e: Entree): boolean {
+  if (e.vise) return true;
   if (e.hors) return false;
   const z = e.lien ?? zone;
   const d = distancePorte(z, e.x, e.y); if (d < REGLES.PRES) return true;

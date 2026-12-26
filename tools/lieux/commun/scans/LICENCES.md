@@ -1,6 +1,6 @@
 # Scans réduits : auteurs et licences
 
-Chaque fichier `.json` est une version réduite (1 200 à 4 000 triangles, puis 160 à 900), recadrée, redressée et mise à l'échelle par `../scans.py` (T492) d'un scan publié sous **Creative Commons Attribution 4.0** (https://creativecommons.org/licenses/by/4.0/). Ces versions modifiées restent sous la même licence. Fichiers obtenus sans compte par les copies publiques d'Objaverse 1.0 (Zenodo, Hugging Face) ; licence lue sur Zenodo, et sur la page d'origine pour ceux marqués *.
+Chaque fichier `.json` est une version réduite (1 200 à 4 000 triangles, puis 80 à 900), recadrée, redressée et mise à l'échelle par `../scans.py` (T492) d'un scan publié sous **Creative Commons Attribution 4.0** (https://creativecommons.org/licenses/by/4.0/). Ces versions modifiées restent sous la même licence. Fichiers obtenus sans compte par les copies publiques d'Objaverse 1.0 (Zenodo, Hugging Face) ; licence lue sur Zenodo, et sur la page d'origine pour ceux marqués *.
 
 | Fichier | Titre du scan | Auteur du scan | Page d'origine (sketchfab.com/3d-models/) | Copie |
 |---|---|---|---|---|
@@ -15,6 +15,8 @@ Chaque fichier `.json` est une version réduite (1 200 à 4 000 triangles, puis 
 | `france-victorieuse` | La France Victorieuse, Paris * | 3Dystopia (Dystopia) | 6256270725434fcbacc5766894de05ac | huggingface.co/datasets/allenai/objaverse |
 | `retour-de-chasse` | Retour De Chasse * | crlnvl | b999bc263d8b4250b52a427eadc4e6b2 | huggingface.co/datasets/allenai/objaverse |
 | `montaigne` | Michel Eyquem de Montaigne * | pattarrian | 6ddb7b6f98b946bb97ab3b4619405460 | huggingface.co/datasets/allenai/objaverse |
+| `goethe`, `schiller` | Goethe-Schiller Statue / Denkmal Weimar 3D-Scan * (les deux figures séparées) | Pholution | d1e70b8c43444395b6649f8d73664396 | huggingface.co/datasets/allenai/objaverse |
+| `rude` | Statue François Rude * | B.CHAMPIER (champier_bastien) | 08730ac7f3404a96839593c92dc8ba39 | huggingface.co/datasets/allenai/objaverse |
 
 `arc-relief.webp` : les quatre façades du même scan de l'arc (HoangHiepVu, CC BY 4.0), vues de face, relief et ombres cuits en gris par `../arc_relief.py`.
 

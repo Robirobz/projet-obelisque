@@ -32,6 +32,15 @@ def verifier_chaine(tous):
         for b in c['aire']:
             if len(b) not in (4, 5): raise SystemExit('%s : une boîte de `aire` a 4 nombres, ou 5 avec son angle en degrés : %s' % (nom, b))
         if not (c.get('carte') or {}).get('noms'): raise SystemExit('%s : `catalogue.carte.noms` manque : le vrai nom du lieu et son point, écrits sur la carte du joueur' % nom)
+        # T500 : les liens, portes de plus vers d'autres lieux ; une seule par paire, déclarée d'un seul côté
+        for l in c.get('liens', []):
+            a = l.get('avec')
+            if set(l) != {'avec', 'x', 'y', 'nx', 'ny'}: raise SystemExit('%s : un lien a les champs avec, x, y, nx, ny : %s' % (nom, l))
+            if a not in tous or a == nom: raise SystemExit('%s : lien vers un lieu inconnu : %s' % (nom, a))
+            if a == p or tous[a]['catalogue'].get('parent') == nom or any(e['avec'] == nom for e in tous[a]['catalogue'].get('liens', [])) or sum(e.get('avec') == a for e in c['liens']) > 1:
+                raise SystemExit("%s : plus d'une porte avec %s" % (nom, a))
+            if abs(l['nx'] ** 2 + l['ny'] ** 2 - 1) > 1e-4: raise SystemExit('%s : lien vers %s : direction non normée' % (nom, a))
+            if not f.get('horsJeu') and tous[a].get('horsJeu'): raise SystemExit('%s : lien vers %s, qui est hors du jeu' % (nom, a))
         if p is None: continue
         if p not in tous: raise SystemExit('%s : parent inconnu : %s' % (nom, p))
         if f['rang'] <= tous[p]['rang']: raise SystemExit('%s : `rang` doit suivre celui de son parent %s (%d)' % (nom, p, tous[p]['rang']))
