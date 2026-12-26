@@ -7058,3 +7058,9 @@ Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à 
 - **Hors paquet** : `lointain-ville` et le décor de la place sont dans la page ; les limites y sont 150 appels et 350 000 triangles par vue, et le poids de la page.
 - **Traits non vus sur une photo libre** (Commons limitait les requêtes, 429) : lions, Albert Ier, Déroulède, caserne, troisième magasin, Beauharnais, fauves, arbre de bronze, façade de Saint-Florentin, intérieur seul pour Mollard. À regarder avant de dessiner.
 - **Pas vérifié** : aucune suite de rendu, aucun iPhone ; sept des huit statues de villes tenues pour faites d'après le code (une seule recapturée).
+## T552 — Relevé des commerces et enseignes approchantes (26 déc. 2026)
+
+- Relevé de six rues ou places et de ce qu'on voit de la Concorde : tableaux dans `docs/details-*.md`, synthèse dans `docs/lieux/commerces.md`. Sources : OpenStreetMap et Panoramax ; Commons refusait (429).
+- `tools/lieux/commun/enseignes_rue.py` : alphabet au trait et 32 enseignes. Aucun paquet reconstruit, aucun code du jeu changé.
+- Essai jetable de trois devantures rue Tronchet, à la caméra du jeu, rendu logiciel : 835 triangles posés, 1 227 ôtés, 3 maillages.
+- Non vérifié : noms à l'INPI, temps d'image, façades marquées « non vue », tout sur un vrai iPhone.
