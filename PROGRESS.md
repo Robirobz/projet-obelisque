@@ -7139,6 +7139,6 @@ Non faits : soleil bas à 14° (les ombres du sol sont cuites pour la direction 
 - Triangles : Orsay 1 034, ambassade 896 (première version : 1 181 et 1 051, elle dépassait de 979 le plafond de nuit de `t391.test.ts`, qui n'a pas été relevé). Page 4 218 721 → 4229874 octets ; gzip 2 210 039 → 2215174.
 - `t256.test.ts` ne compte plus que les deux grilles du bord de la place (celle de l'ambassade regarde l'avenue Gabriel).
 - Vérifiés et laissés : palais Bourbon (douze colonnes, fronton), Madeleine. La tour Eiffel n'a changé que de place apparente.
-- Le maillage d'Orsay est à part (`orsay-loin`) pour que le lieu `quai` (PR #252) le remplace.
+- Le maillage d'Orsay est à part (`orsay-loin`) pour que le lieu `quai` (PR #252) le remplace. Un objet dessinable de plus : 99, 106 et 113 (jour, nuit, départ) → 100, 107 et 114 dans `t390.test.ts` ; `main` était déjà au plafond de nuit, relevé de 106 à 107.
 - Captures seulement, en rendu logiciel : place, avenue, jardin, berge, de jour, de nuit et à Noël. Suites de rendu non lancées ; temps d'image non mesuré.
 
