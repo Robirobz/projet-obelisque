@@ -12,6 +12,7 @@ Reference, not to be read in full: find the passage with `grep -n` and read that
 - The Tuileries garden: the perimeter walked by script, the two pavilions (T287, 25 Dec)
 - The Tuileries garden: sculpted statues, seats recorded (T320, 25 Dec)
 - Bark from a photo on every trunk (T302, 25 Dec)
+- The bronze tree lying in the grass (T568, 26 Dec)
 - The next zone: the Tuileries garden (T192), checked against this design
 - Limits of the Tuileries garden
 - Checks of the Tuileries garden
@@ -184,6 +185,20 @@ Owner, after playing the garden on his iPhone ("hyper fluide et assez réaliste"
 ## Bark from a photo on every trunk (T302, 25 Dec)
 
 The trunks of both packs are models on the square's wood material (`bois-arbre`), so the bark tile T302 gave that material (`docs/domaines/decor.md`, "Wood"; a CC0 photo, no pack change, no version bump) shows on them: in the garden's groves the near and middle trunks read as furrowed bark at the game camera where they were planks with seven soft bands (before and after at (345, 68) and (300, -40), software renderer, 844 × 390 at x2). Draw calls on those two views 37 and 42 before and after, 133 programs, one texture more. Limits: the planes of the rue Royale take the same furrows over their pale plates, which is not a plane's bark (B636: a second tile from Poly Haven "Bark Platanus", CC0, on a material derived by the pack); frame time under the groves not measured; never seen on a phone. Other credited sources surveyed and why they were not used: `docs/details-royale-tuileries.md` § 3.
+
+## The bronze tree lying in the grass (T568, 26 Dec)
+
+Pack version 21. « L'Arbre des voyelles », Giuseppe Penone, 1999, in the southern grove, where a made-up statue on a pedestal stood until now.
+
+- **A work still under copyright, shown on the owner's decision** (26 Dec: yes, with the artist's name in the credits), under the same rule as the station's two works (T453, `havre.md`). The agreement covers this work only. **To review if the game ever earns money.** Credited in `README.md` and on the start screen. **To remove it:** `ARBRE_VOYELLES = None` in `tools/map/zones_tuileries.py`, raise the version, rebuild: one of our own statues takes the place back; then take out the two credits, `t568-arbre.test.mjs` and the `notables.json` line.
+- **Redrawn by code** (`tools/lieux/commun/arbre_voyelles.py`): tubes along curves we placed by eye. No scan, no third-party file. Plan from OpenStreetMap (way 96156151): foot at (442 ; -93.5), fork near (450.4 ; -94.2), three branch ends at (463.8 ; -92.8), (461 ; -97.7), (450.4 ; -98.7). Everything else is estimated from photos: root plate 3.6 m high and about 4.2 m wide, trunk 0.94 to 0.72 m thick, its underside a metre above the grass. Published lengths disagree (14 to 30 m); the outline gives 22 m.
+- **Photos looked at, none kept or committed:** visites-guidees.net (« Jardin des Tuileries L'Arbre des Voyelles »), eutouring.com (Paris statues, page 809), archeologue.over-blog.com (articles 15203882 and 34523958). Wikimedia Commons answered 429 and its one picture was not seen; the only Panoramax picture nearby was downloaded but not looked at.
+- **What makes it recognisable:** 23 roots from two upper lobes (two horns, a loop, long side roots, legs that carry the tree), a level trunk with ridged bark, bare branches, two sawn ends that are paler, thin upright twigs. The real trees of the survey already stand by the branch ends.
+- **Material:** `z-bronze`, derived from the square's wood (`bois-arbre`), so no new program and it dissolves in front of the camera. The wood shader reads its bark tile with furrows along the vertical: across a lying trunk. The pack brings its own 256 × 256 tile with furrows along the horizontal; on the upright roots they run across, so the tile is kept faint and the trunk's ridges are also in the shape. In shade the normals lean to the ground, otherwise the bronze turned navy.
+- **Two levels:** 1,730 triangles within 30 m, 626 beyond, gone at 140 m. More than the 600 to 900 planned, and nothing had to be taken elsewhere: the busiest place, (293 ; 63), is out of reach of the tree, and the statue it replaces had 900 to 1,150. Worst place 59,563 → 59,505 triangles; calls 32 → 34 as counted, one drawn at a time; pack 1,968,380 → 2,024,004 bytes; textures 15.1 → 15.2 MiB.
+- **Solid and climbable.** The trunk carries the tag `bloc`, the square's stone blocks, which `shared/escalade.ts` already lets one climb: no page code. Top at 1.92 m, the drawn bark within 8 cm. Roots and branches stop the walker (`zone-bronze`), except where one passes under with 1.85 m of headroom. One can walk all round without leaving the lawn; between the roots and the low hoops on the west side there is just enough room.
+- **Limits.** The undergrowth of the photos (ferns, shrubs) is not drawn: ferns were tried, cost 432 triangles and read as potted plants (B896). Matte bronze, no highlight. The five trees of the photos are the ordinary trees of the garden. Never seen on a phone.
+- Checks: `client/test/t568-arbre.test.mjs`.
 
 ## The next zone: the Tuileries garden (T192), checked against this design
 

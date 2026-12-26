@@ -7333,3 +7333,13 @@ Paquets `carree`, `louvre`, `carrousel` en v4. Au pire, avant puis après : `car
 - **Bancs.** `lignesDe` accepte `banc-pierre` : 12 bancs, sans dossier. Ceux du Carrousel donnaient déjà leurs places ; l'essai aborde chacun des 52 de devant.
 - **Non corrigé : l'arbre (990 ; -60).** C'est l'ouverture commune à tout le jeu (`devant.ts`) : elle troue le tronc entre la caméra et le joueur, pas la couronne. Déplacer cet arbre n'aurait rien réglé pour les autres (B874).
 - Les nouveaux essais de `louvre.test.mjs` et de `siege.test.ts` ont été vus en échec sur l'ancien paquet et l'ancien `siege.ts`.
+
+## T568 : « L'Arbre des voyelles », l'arbre de bronze couché des Tuileries (26 déc., builder-visual, branche `t568-arbre`)
+
+Paquet `tuileries` v21 ; décision, sources, mesures et limites : `docs/lieux/tuileries.md`, T568.
+
+- **Mesure d'abord.** Le pire endroit du jardin (293 ; 63) est à 225 m : il ne voit pas l'arbre. À moins de 30 m de lui, le pire était de 57 473 triangles, une statue de 1 100 triangles comprise. Rien à reprendre ailleurs ; pire du lieu 59 563 → 59 505.
+- **Repère du bois.** `boisSousImage` étire ce qui dépasse 3 m dans le repère du modèle : l'arbre, haut de 3,6 m, est modelé à 1/1,3 et posé à l'échelle 1,3.
+- **Raccord du tronc et de la maîtresse branche.** Deux tubes bout à bout laissaient une marche ; le dernier anneau du tronc rentre maintenant dans la branche.
+- **Le compte des statues ne bouge pas** : la place de l'œuvre garde son rang dans la distribution des figures, donc les autres statues sont les mêmes.
+- **Essayé, retiré** : fougères en couronne autour de la souche (432 triangles, l'air de plantes en pot).
