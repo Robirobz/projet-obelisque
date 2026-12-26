@@ -975,6 +975,7 @@
         37.7
       ]
     ],
+    "carte": {"noms": [["Place Saint-Augustin", -588, 930]]},
     "remplace": [
       "zone-haussmann-loin-augustin-sol",
       "zone-haussmann-loin-augustin-volumes",
