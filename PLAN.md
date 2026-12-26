@@ -31,7 +31,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T551 | **Boulevard finishing**: visible barrier, ghost building, leaf shreds, cut signs, dresses | doing | builder-visual | Review of 26 Dec |
 | T556 | Split `royale` at the Madeleine | doing | builder | Before its shops |
 | T557 | Real shops: Havre, then the other places | doing | builder-visual | |
-| T558 | **Notables around the square**: Orsay, embassy, Invalides done | todo | builder-visual | Left: Rivoli front, Saint-Florentin |
+| T558 | **Notables around the square**: Rivoli front, Saint-Florentin left | todo | builder-visual | |
 | T559 | **Split `haussmann`**, then Société générale seat, Lafayette Maison | todo | builder | After T556 |
 | T566 | Real shops: rue Royale and Madeleine (`docs/lieux/commerces.md`) | doing | builder-visual | |
 | T559 | **Split `haussmann`**, then Société générale seat, Lafayette Maison | doing | builder |  |
