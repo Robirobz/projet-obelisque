@@ -6799,3 +6799,10 @@ Les temps viennent de passages alternés sous le verrou, avant la fusion de `mai
 
 ## T444 (fin) : fusion et départs essayés (26 déc.)
 Essais courts dans Chrome (rendu logiciel, 844 × 390, page construite, `#boucle` pour les crochets) : SE CONNECTER à deux pages sur le serveur local (chacune voit l'autre), sans serveur (message puis solo), JOUER dès son apparition puis marche et MONTER, `tex/` et `zones/` refusés, `tex/` sans réponse (abandon par fichier à 15 s), page cachée 8 s pendant le chargement : aucune erreur de page. JOUER apparaît entre 26 et 63 s selon l'essai (deux pages chargées à la suite pour les plus longs). Limite : B817. `zones/` n'est pas demandé au départ.
+
+## T481 — Grands magasins d'après photos récentes : relevé et conception (26 déc., builder-visual, branche locale `t481-magasins`)
+
+- Première étape seulement : aucun paquet ni code du jeu touché. Relevé et sources : `docs/details-haussmann.md`, section 6 ; écarts, vitrines, enseignes, budget, places des enfants : `docs/lieux/haussmann.md`, T481.
+- **Méthode du relevé** : photos de Panoramax interrogées par boîtes de 44 m (une seule grande boîte est coupée à 1 000 images), vues à 360° redressées sur le plan du front (`y = 1038.1 + 0.2515 (x - 1.7)`), 26 à 52 pixels par mètre. Écart des positions GPS : environ 2 m, d'où ± 15 % sur hauteurs et profondeurs.
+- **Essai** : cinq vitrines, devanture et auvent posés dans la page par un script de sonde, avec les matériaux de la scène. 2 096 triangles de volumes, 874 de silhouettes, 18 de verre et de reflet. À la caméra du jeu : 45 à 83 appels, 68 304 à 130 408 triangles.
+- **Non lancé** : toute suite de rendu ; aucune mesure de temps d'image.

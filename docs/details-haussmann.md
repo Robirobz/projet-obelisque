@@ -1,6 +1,6 @@
 # Inventory: rue Tronchet, boulevard Haussmann, rue du Havre, gare Saint-Lazare (T380, 25 Dec 2026)
 
-Input for the fiche of the next place. Game frame, metres (origin obelisk, y towards the Madeleine). Every figure is marked: **[S]** surveyed (OpenStreetMap or City of Paris, read 25 Dec 2026), **[I]** IGN BD TOPO height (±2.5 m), **[P]** published, **[M]** measured or read on a photo, **[E]** estimated. Names only locate buildings: **none may appear in the game**.
+Input for the fiche of the next place. Game frame, metres (origin obelisk, y towards the Madeleine). Every figure is marked: **[S]** surveyed (OpenStreetMap or City of Paris, read 25 Dec 2026), **[I]** IGN BD TOPO height (±2.5 m), **[P]** published, **[M]** measured or read on a photo, **[E]** estimated. Names only locate buildings: **no real name, logo or sign may appear in the game**; since 26 Dec the owner wants invented look-alike signs on the department stores (section 6).
 
 ## 1. Geometry
 
@@ -69,7 +69,7 @@ All [S], cut every 18 to 24 m.
 **Boulevard, the two larger stores** (x 179..272 and 262..415)
 1. A cliff: 30.7 and about 34 m, over 110 m long for the domed one.
 2. The **dome** is inside the block, centre (330, 1162), 31.5 m across [S], top 43 m [P], some 40 m behind the front: **barely visible from the pavement** [E].
-3. The 1932–34 scheme: white marble slabs on concrete, slightly darker stone base, blind upper walls, tall ribbed bow windows of moulded glass, upper floors stepped back with stone balustrades. By 1934 built **on the rue de la Chaussée d'Antin only** [P] (review of 1934, scan of the Cité de l'architecture).
+3. (Wrong for the boulevard, see section 6.) The 1932–34 scheme: white marble slabs on concrete, slightly darker stone base, blind upper walls, tall ribbed bow windows of moulded glass, upper floors stepped back with stone balustrades. By 1934 built **on the rue de la Chaussée d'Antin only** [P] (review of 1934, scan of the Cité de l'architecture).
 4. **Skybridge** over the rue de Mogador from (261, 1143) to (277, 1150), 17 m [S]: about 40 m back from the boulevard.
 
 **Rue du Havre**
@@ -150,8 +150,64 @@ Build order: 1, 3, then 2.
 
 ## 5. Not established
 
-- Today's boulevard fronts of the two larger stores (canopy, bays, colours, ground floor): the owner's photos are needed.
+- Today's boulevard fronts of the stores: **now established, section 6 (T481)**.
 - Heights of towers, domes and lanterns; exact position of the rue de Caumartin skybridge; any bridge over the rue de Provence.
 - Façade bays and balconies of rue Tronchet and rue du Havre.
 - Whether sculptures and shelters are still as mapped; court paving (pale slabs on one photo [M]).
 - Kiosk types, tree tubs in the courts (one on the 2018 photo), other road paint.
+
+## 6. The department stores today (T481, 26 Dec 2026)
+
+Read on recent free street photos, straightened onto the plane of the front by a throwaway script. Positions are game x on the north front; heights and depths [M] are **±15 %** (GPS of the photos ±2 m). This section replaces points 2 to 4 of "the two older stores" and all of "the two larger stores" above wherever they differ.
+
+### Front by front, west to east
+
+| x | What stands there | Ground floor | Above |
+|---|---|---|---|
+| 3 to 66 | **Older store, west** (1882, Paul Sédille; façades and roofs listed 15 Jan 1975 [S]) | Black lacquered panels with thin pale mouldings, pale stone uprights. Windows centred on x 5.5, 10, 13.5, 18.5, then 56 and 62.5; doors under a green fascia, x 28 to 41 | Bays of iron and glass between pilasters, dark mauve-grey glass, gilt rosettes on the spandrels; modern set-back glazed floors behind the roof line |
+| 66 to 96 | Round corner towers and the mouth of the rue de Caumartin | Plain stone, tall wooden doors, gilt oval medallions in a row at about 4.5 m on the east tower | Mosaic band on each tower: large white capitals on blue-green with gold and coloured cabochons; balustrade; slate dome with gilt ribs and round windows |
+| 96 to 162 | **Older store, east** | Same black panels, darker; windows x 98, 107, 122 to 126, 132, 148, 156 to 160; doors x 111 to 118 and 140 | Same bays; both ends of the canopy finish in a **curved glazed iron marquee** |
+| 164 to 178 | East tower | **Pairs of round stone columns** in front of tall glass, stone entablature with engraved capitals | Balustrade, large curved poster |
+| 179 to 209 | An **ordinary stone apartment house** of three window bays per unit, not a store front | Shops, one carved door | Six floors, iron balconies, bossed keystones |
+| 209 to 217 | Plain pale stone portal, two glazed doors, thin glass canopy | same | Stone, light railings |
+| 217 to 283 | **Men's store** ("stepped" above) | **Canopy** on square red-brown granite pillars about 0.9 m wide; black shop front, blue-lit windows; under it the ramp of a car park behind balusters | Pale stone, regular windows 2.5 to 3 m apart, six floors then set-backs. **No marble, no bow window** |
+| 293 to 414 | **Domed store** | **Canopy with a red valance**; red-brown granite and black openings with cut upper corners outlined by a thin light; gilt letters above the doors. Doors x 293 to 301 (cut corner), 319, 340 to 346, 364, 377, 390, 405; small windows between | Ordinary Haussmann front: paired windows 2.5 m apart, balcony on consoles, iron rails, carved masks, slate mansard. **No marble, no bow window** |
+
+### Canopies, awnings, signs
+
+- **Two larger stores**: one continuous canopy about 5 m deep, outer edge 5 to 6 m up, its underside rising towards the street (about 4.3 to 4.8 m), made of pale square panels with small round lamps; fascia of **four cream ribs**, about 1 m in all. The domed store hangs a **red valance** of about 1 m under it, cream capitals about 0.4 m high every 12 m or so; plain banners hang below. Tree trunks stand just clear of the edge.
+- **Two older stores**: iron marquee with a pierced crest, then a **dark grey-brown cloth awning** sloping to about 3 m, white capitals about 0.35 m high every 10 m or so. Underside covered with tiny lights, hearts or leaves cut out in green in summer.
+- **Vertical banners**: red (larger stores, about 1 × 3.5 m, white brush lettering) and leaf green (older stores, white capitals).
+- **Giant paper flowers** over the glass bays of the older stores in July 2024, February and July 2025: cream and mauve blooms 1.5 to 3 m wide, green stems and leaves. Nothing else says "that shop" as fast.
+- Large brush lettering in white on the roof of both larger stores, at the corner of the rue de Mogador.
+
+### Shop windows
+
+- Older stores: glass 3.1 to 3.6 m wide, 1.9 m high, sill 0.6 m, black frame about 0.35 m all round. Smaller ones, 1.5 m, near the doors. **Warm light inside, black outside**: that contrast makes them.
+- Backs are closed: a painted or printed backdrop at about 1 to 1.5 m [E], a few mannequins or objects in front, letters stuck on the glass, a soft reflection of the trees and of the opposite façades.
+- Domed store: smaller openings, many dark or covered by lit pictures on the dates seen.
+- Scenes seen on free photos (Christmas 2007 to 2014 only): plush animals at a tea table around a chandelier, bears with cameras, birds on a giant keyboard, string puppets playing guitars on several levels under a starry sky, monsters in a theatre with red drapes, glass balls. Always **several depths, a floor that comes forward, a drape or frame at the top, one strong colour per window**. In print for Christmas 2026: cats, mice and a ball of red wool, about 160 embroidered characters (sortiraparis.com); 122 string puppets (press). Facts and principles only: no character may be copied.
+- **Children**: no platform, walkway or rail in front of any window on the street photos of 2024 and 2025, none described in the articles read. The tops of viewers' heads show at the foot of the windows in December 2014, nothing more. The temporary Christmas walkways are therefore **not established**.
+- **What does stand on the pavement**: a planted hedge about 1 m high along the kerb of the east older store (x 100 to 157), low crossed iron rails along the kerb at the crossings, tree grates, bus shelters, metro mouths.
+
+### Colours (medians of zones of the photos, tinted by their light)
+
+| Part | Sun | Shade or overcast |
+|---|---|---|
+| Red valance and banners | `#bb3d4e` (Aug 2025), `#6b2922` (low sun) | `#6a2124` |
+| Cream ribs of the canopies | `#e8d8c4` | `#ab9178` |
+| Red-brown granite, ground floor | `#624f47` | `#392621` |
+| Cloth awning of the older stores | `#a79487` | `#3b2e28` |
+| Leaf green of banners and cut-out leaves | `#a4b990` | `#69d398` |
+| Stone of the west older store | `#f5ebd5`, `#e0d5c0` | `#bdb29c` |
+| Mosaic ground | `#577688` and `#637d68` | |
+| Gilt; slate of the domes | `#cfb06f`; | `#947a47`; `#898c86` |
+
+### Sources, all looked at, none copied nor in Git
+
+- **Panoramax** (api.panoramax.xyz, 1,469 pictures along the boulevard). immergis, Licence Ouverte 2.0: 25 June and 17 July 2024, 3 Dec 2024, 22 and 23 July 2025 (among them `96f25e67`, `29042d16`, `2b925c2a`, `5a63a7d6`, `3b6e155a`). CC BY-SA 4.0: amicklew, 360°, 19 Feb 2025 (83 pictures, the straightened front); Nzau, 25 July 2024. Dam_ned, 31 July 2026. nassigny, 15 Oct 2026: Licence Ouverte 2.0.
+- **Wikimedia Commons** (`File:`): `Paris, Galeries Lafayette Haussmann.jpg` (Dr. Thomas Liptak, 15 Aug 2025), `Magasin Printemps Haussmann - Paris IX (FR75) - 2025-02-21 - 1` and `3`, `Immeuble 64-70 Boulevard Haussmann - Paris IX (FR75) - 2026-04-12 - 1` and `3`, `Magasin Printemps 64-70 boulevard Haussmann Paris 16` (Chabe01), `2023-06-07 Printemps Haussmann 01` (Thomas1313), `Printemps Haussmann Frise` (Arthur Weidmann, 2022), `Noël à Paris 051`, `053`, `054` (Arnaud 25, 2014), all CC BY-SA 4.0; `CF7740 Paris 9e rue de Mogador galeries Lafayette rwk` (Mbzt, 27 July 2026, CC BY 4.0); `Galeries Lafayette (51723271767)` (Miguel Mendez, 2021, CC BY 2.0); `Le Printemps (49223202453)` (Alain Chevolleau, 2019, CC0); `Vitrine de Noël, Boulevard Haussmann (17063529538)`, `(17251308665)`, `(17225336546)`, `(16631073323)` (Diego Tirira, 2007, CC BY-SA 2.0); `Galerie Lafayette - Christmas decoration 2014 001`, `003` (Theud-bald, CC BY 2.0); `Galeries Lafayette sidewalk` (Tangopaso, 2009, CC BY-SA 3.0).
+- **OpenStreetMap** (26 Dec 2026): levels 9 and 6 (west store and its rear part), 5 + 2 (east), 11 (men's), 8 (domed); copper dome; no window, canopy or material tag on the fronts.
+- **Not used**: Google Maps and Street View (their terms forbid automated collection, and so does `CLAUDE.md`); Mapillary (its API answered an error without a key).
+
+**Still missing**: windows seen from under 3 m in daylight, the inside of a window outside Christmas, the walkway for children, exact depth and height of the canopies. Twenty photos taken by the owner at 2 m from the glass would settle all four.

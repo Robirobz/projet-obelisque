@@ -87,3 +87,65 @@ Vaut pour `tronchet`, `haussmann`, `havre` et tout lieu à `maisons`. Paquet v7.
 - **Mesuré** (`lieu.mjs`, avant T451 et ses voisines → fin) : `tronchet` 50 306 → 47 689 triangles, 39 → 38 appels ; `haussmann` 58 068 → 57 308, 40 → 38 ; `havre` 55 071 → 56 934, 30 → 34 (la gare de T453 en prenait 56 969). Vues, personnes détaillées non comprises : (11 ; 885) cap 91, 72 910 → 72 914 triangles, 46 → 45 appels ; (-47 ; 1065) cap -48, 179 607 → 173 300 à 175 100 selon les passants, 74 → 71.
 - **Limites** : le verre est très sombre à l'ombre ; au-dessus du 2e étage le relief est peint ; trois dessins d'immeuble se répètent, seuls le ton, la hauteur et les devantures changent.
 - Essai : `t451-relief.test.mjs` (échoue sur les anciens paquets).
+
+## T481, les grands magasins d'après photos récentes : relevé et conception (26 déc.)
+
+Rien n'est encore bâti. Relevé, couleurs, sources : `docs/details-haussmann.md`, section 6. Essai jetable, hors de Git, posé dans le jeu devant le magasin à coupole avec les matériaux du jeu.
+
+**Écarts, du plus gros au plus petit, à hauteur de piéton**
+
+1. **Rez-de-chaussée** : il est noir, avec des vitrines chaudes ; le nôtre est clair, en pierre, plein de vantaux dorés. Gain très fort, c'est tout ce que voit la caméra sur le trottoir.
+2. **Auvents** : 5 m de profondeur, quatre nervures crème et lambrequin rouge (magasins de l'est), store de toile sombre (magasins anciens) ; les nôtres sont des dalles minces de 2,3 m. Gain très fort, de la chaussée aussi.
+3. **Magasins récents** : façades haussmanniennes ordinaires, pas de falaise de marbre à verres en saillie, qui n'existe pas sur le boulevard. De x 179 à 209, c'est même un immeuble d'habitation. Gain fort, et de la place rendue.
+4. **Enseignes, bannières, fleurs géantes** : absentes. C'est ce qui fait reconnaître le lieu. Gain fort.
+5. **Vitrines** : trois fois quatre décors plats qui se répètent. Gain fort de près.
+6. Rotonde est à colonnes et médaillons d'or, mosaïque à grandes lettres, haie basse au bord du trottoir (x 100 à 157), marquises courbes aux deux bouts. Gain moyen.
+
+**Vitrines : les trois techniques essayées** (vitrine de 3,6 × 2,3 m, profonde de 1,5 m)
+
+| | Coût d'une vitrine | Jugement |
+|---|---|---|
+| Volumes réels | 779 triangles (manège, chevaux épais, un ours) | Belle ; l'épaisseur des chevaux ne se voit qu'à moins de 2 m |
+| Pièce peinte dans le shader | 2 triangles, un calcul par pixel, **un programme de plus** | Murs justes, mais le décor reste collé au fond et glisse à peine : c'est un poster. Celle de T438 ne sert pas telle quelle : plafond à 14,3 m, repère des palais écrit en dur, aucune image dans la pièce |
+| **Mélange, conseillé** | 363 (train), 500 (manège), 886 (mannequins tournés, à ramener vers 500) | Presque aussi belle que les volumes ; tout glisse quand on marche |
+
+- **Le mélange** est un théâtre de papier : boîte réelle (sol, joues, plafond, lampes), fond peint, puis des silhouettes à 0,3, 0,7 et 1,2 m, découpées en polygones de 23 à 48 triangles **opaques** : ni transparence, ni `alphaTest`, ni tri. Quelques volumes simples devant (plateau, toit du manège, mannequins).
+- **Vitre** : une couche fondue pour toutes les vitrines, sur `nappe-eau` (comme T453) : traits de lumière sur le verre, et l'image pâle de la rue 0,75 m derrière lui, qui glisse sur le décor quand on marche. Les objets de devant la cachent : le reflet se lit donc sur les fonds, comme en vrai.
+- **Aucun programme nouveau** : `t38-vitres` pour les silhouettes, `vcFlat` pour les volumes, `nappe-eau` pour le verre. À prouver au chantier : l'essai, lui, en liait cinq de plus (faces doubles et matériau de la pièce peinte).
+- **Rangs** : 8 belles vitrines (400 triangles en moyenne), environ 24 simples (fond, joues, une ou deux silhouettes, 60 à 90 triangles).
+- **Décors d'été** : le manège ; le train des ours et les ballons ; robes et fleurs géantes ; le bain de mer (cabines, poissons volants) ; l'orchestre des chats ; l'atelier des jouets. Tout est inventé.
+- **Monde de Noël, plus tard** : mêmes boîtes, un second jeu de silhouettes et de fonds, par simple échange de texture. Aujourd'hui aucune zone ne s'ouvre dans ce monde.
+
+**Enseignes inventées** (décision du propriétaire, 26 déc. ; `CLAUDE.md` §3)
+
+- **« Galeries Fayolette »** : capitales fines crème sur lambrequin rouge, or sur fond noir au-dessus des portes, bannières rouges ; emblème : une coupole à côtes. Sur le toit, une écriture au pinceau dessinée par nous, sans suivre le tracé réel.
+- **« Le Printanier »** : capitales blanches larges sur toile sombre, vert foncé sur bandeau vert, « Au Printanier » en mosaïque ; emblème : une pousse à deux feuilles, jamais la lettre en forme de feuille du vrai.
+- Lettres tracées au trait par notre code, sans police. Valeurs de peinture de l'essai : rouge `#b22c30`, crème `#f6ead2`, or `#e0ba68`, toile `#2e292e`, vert `#68d096`.
+- **Recherche des noms** : aucun commerce trouvé sous « Fayolette » ni « Le Printanier » par moteur de recherche. **Registre des marques non consulté** : data.inpi.fr refuse les robots. À vérifier à la main avant publication.
+- **Risque qui reste** : un nom et des couleurs faits pour rappeler une marque renommée peuvent être contestés, même sans le nom exact. Notre distance : nom, lettres et emblème différents, aucune vente, et la mention « Enseignes inventées, sans lien avec des marques existantes » au `README.md` et à l'écran de départ, dans le même commit que les enseignes.
+
+**Place** (v7 mesurée : 57 308 triangles, 38 appels, 23,7 Mio, 1 866 740 octets)
+
+- **Triangles** : à rendre, environ 8 900 (les deux magasins récents, 7 300 ; vitrines et marquises des anciens, 1 600), comptés en rejouant `grand_magasin` sur des contours simplifiés. À dépenser, environ 8 300 : vitrines 5 200, devantures 1 900, auvents et enseignes 450, fleurs 770. Plus 300 à 600 pour les façades ordinaires. **Bilan à peu près nul.**
+- **Textures** : l'atlas `magasins` rend 344 000 texels (anciennes vitrines, verre nervuré, marbre, retraits). Six décors à 72 texels par mètre et les enseignes demandent environ 200 lignes de plus, 1 Mio. **`facade-m` au quart au lieu de la moitié rend 2,0 Mio** ; à regarder de près (reflet au bord des croisées).
+- **Appels** : + 1 (verre) ; silhouettes et volumes entrent dans les maillages `magasins` et `volumes` existants.
+- **Octets** : 230 ko libres ; atlas et sommets au même ordre que ce qui part.
+- **Paquet à part : déconseillé, à garder en secours.** Le moteur ne sait pas donner deux paquets à un lieu ; `completerZone` n'ajoute que du code de page. Il faudrait un champ `annexe` (chargement, chantier, fermeture, contrôle). Et le plafond protège la mémoire du téléphone : deux lieux ouverts font déjà 48 Mio au plus, une annexe de 12 Mio en ferait 60. Couper le boulevard en deux lieux serait pire : une couture et deux doubles au milieu d'une ligne droite. Les vues, elles, ont de la marge (45 à 83 appels avec l'essai, 150 permis).
+
+**Places devant les vitrines, pour T482** (à 1,1 m du bord de l'aire, cap 104°, tourné de ± 15° au besoin ; rien de solide à moins de 4,7 m)
+
+| | x, y | | x, y |
+|---|---|---|---|
+| O1 | 12.7, 1039.5 | E3 | 157.6, 1076.2 |
+| O2 | 18.4, 1040.9 | C1 | 307.7, 1114.9 |
+| O3 | 55.8, 1050.4 | C2 | 326.1, 1119.6 |
+| E1 | 106.7, 1063.3 | C3 | 354.2, 1126.7 |
+| E2 | 123.7, 1067.6 | C4 | 370.7, 1130.9 |
+
+Les belles vitrines seront centrées sur ces places. Groupes : O1 et O2, E1 et E2, C3 et C4. **Pas de rail devant les vitrines** : aucun sur les photos, et les enfants peuvent maintenant être atteints comme tout le monde. Seule reste la haie basse du bord du trottoir, x 100 à 157, un solide ordinaire.
+
+**Chantier, après T455** : 1. façades ordinaires à la place des falaises, `facade-m` au quart ; 2. devantures noires, auvents et leur ombre au sol ; 3. vitrines et verre ; 4. enseignes, fleurs, mosaïque, mention ; 5. `haussmann`, puis `havre` et `tronchet`, qui montrent des morceaux de ce paquet.
+
+**Pièges vus** : les platanes sont à 5 ou 6 m du front, l'auvent s'arrête donc à 4,6 m ; l'ombre portée du joueur reste au soleil sous l'auvent ; lettres d'or lisibles seulement au-dessus de 0,5 m de haut environ.
+
+**Non vérifié** : temps d'image, iPhone, passage de la caméra sous l'auvent sur toute sa longueur, programmes liés par la version à bâtir.
