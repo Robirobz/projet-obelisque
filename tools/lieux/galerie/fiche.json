@@ -572,14 +572,9 @@
     "carte": {
       "noms": [
         [
-          "Pavillon de Flore",
-          839,
-          -150
-        ],
-        [
           "Quai François-Mitterrand",
-          960,
-          -165
+          900,
+          -172
         ]
       ],
       "reperes": [],

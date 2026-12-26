@@ -168,7 +168,7 @@ export function sud(d: Decor): void {
   // T503 : au-delà de la porte du quai, la berge est un maillage à part, que le lieu `quai` remplace (`remplace`) : son dessus est dans le plan de la chaussée
   const est = berge(QUAI_EST, BW + 340), cx = (QUAI_EST + BW + 340) / 2, cz = (BANK + WORLD.halfH) / 2; est.name = 'quai-est';
   // la passerelle lointaine, d'une rive à l'autre (jusqu'ici dans `lointain-ville`)
-  { const g = est.geometry, p = colored([[box(9, 0.8, FAR - BANK + 8, 408 - cx, 0, (BANK + FAR) / 2 - cz), 0x8f8d88]]); est.geometry = mergeGeometries([g, p])!; }
+  { const g = est.geometry, p = colored([[box(9, 0.8, FAR - BANK + 8, 408 - cx, 0, (BANK + FAR) / 2 - cz), PONT.chaussee]]); est.geometry = mergeGeometries([g, p])!; }
   d.maj.push(t => { river.uniforms.uT.value = t % 1000; });
 }
 
