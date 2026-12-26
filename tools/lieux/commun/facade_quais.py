@@ -73,7 +73,7 @@ class Palais(RU.Rue):
 
     def porte_lions(self, F):
         """Avant-corps de la porte des Lions : arche profonde, vantaux de bronze, étage à colonnes et grand fronton."""
-        L, m, r, zi, D = F.L, F.L / 2, 1.9, 3.4, 1.5; k = L / 6.4; X = lambda s: 0.5 + (s - m) / 6.4; Q = lambda a, za, b, zb: self.lame(F, a, b, za, 0, zb, 0, 'lions', (X(a), za / ZN, X(b), zb / ZN))
+        L, m, r, zi, D = F.L, F.L / 2, 1.9, 3.4, 0.55; k = L / 6.4; X = lambda s: 0.5 + (s - m) / 6.4; Q = lambda a, za, b, zb: self.lame(F, a, b, za, 0, zb, 0, 'lions', (X(a), za / ZN, X(b), zb / ZN))
         if L > 6.45: [self.lame(F, a, b, 0, 0, ZN, 0, 'gbas', q) for a, b, q in ((0, m - 3.2, (0, 0, (m - 3.2) / U, 1)), (m + 3.2, L, (0, 0, (m - 3.2) / U, 1)))]
         Q(m - 3.2, 0, m - r, ZN); Q(m + r, 0, m + 3.2, ZN); A = [(m - r * math.cos(math.pi * i / 12), zi + r * math.sin(math.pi * i / 12)) for i in range(13)]
         for (a, za), (b, zb) in zip(A, A[1:]):
