@@ -156,9 +156,9 @@ export function borner(s: { x: number; y: number; vx: number; vy: number }, r: n
     return;
   }
   if (!versAire(s.x, s.y, r, P)) return;
-  if (P.x < s.x) s.vx = Math.min(0, s.vx); else if (P.x > s.x) s.vx = Math.max(0, s.vx);
-  if (P.y < s.y) s.vy = Math.min(0, s.vy); else if (P.y > s.y) s.vy = Math.max(0, s.vy);
-  s.x = P.x; s.y = P.y;
+  // T499 : seule la part de la vitesse qui sort est ôtée : le long d'un bord de biais (passage de l'Horloge, 6,8°), l'annuler axe par axe arrêtait le joueur
+  const ex = P.x - s.x, ey = P.y - s.y, e = ex * ex + ey * ey, sort = e > 0 ? Math.min(0, s.vx * ex + s.vy * ey) / e : 0;
+  s.vx -= sort * ex; s.vy -= sort * ey; s.x = P.x; s.y = P.y;
 }
 /** Même bornage pour un corps au sol (renversé, poussé couché), sans toucher à sa vitesse. */
 export function bornerCorps(s: { x: number; y: number }, r: number): void {

@@ -236,6 +236,7 @@ Asked for the street from the Madeleine to the department stores and the station
 - **Stand-ins cut from the neighbour's pack** (`tools/lieux/commun/vue_lointaine.py`): `poser` keeps the triangles seen from a list of eye positions (12 px at least, walls and `porche` as blockers), its sheets reduced by 4, trees as cards; `vus` alone filters a mesh; `entiers` keeps whole the meshes that share a plane (glass and its frame: one hid the other, the pyramid was lost). Seen through a passage, a stand-in costs a few hundred triangles.
 - **A passage through a building:** the camera opens its walls, so the mass beside it is filled (dark section planes every 2 m, facing both ends) and has ground, or the player sees through the palace.
 - **A gate wider than its opening:** the low border of the garden stops only outside the throat (|y| ≤ 13.5); the garden's ground ends at the gate (x = 590) and what lies beyond is in meshes `loin-carrousel-*` that `carrousel` replaces.
+- **Same width on both sides of a gate:** a wider box behind the gate leaves a ledge that stops who hugs the wall. Along an oblique edge `borner` removes only the outgoing part of the speed, so the player slides.
 - Build order: tuileries, carrousel, louvre, carree (each reads the others' packs).
 
 How it works:
