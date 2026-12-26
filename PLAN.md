@@ -30,9 +30,11 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T490 | **Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | `claude/adoring-faraday-yehoyk` |
 | T490 | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
 | T550 | **Gates open before a car reaches them** (west, Tronchet, Havre): load earlier, no crash on a closed barrier | doing | builder-gameplay | Review of 26 Dec: hit at 50 km/h |
+| T550 | **Gates open before a car reaches them**, no crash on a closed barrier | doing | builder-gameplay | Review of 26 Dec: hit at 50 km/h |
 | T551 | **Boulevard finishing**: visible barrier, ghost building, leaf shreds, cut signs, dresses | doing | builder-visual | Review of 26 Dec |
-| T552 | **Real shops under look-alike signs, whole map** (owner, 26 Dec; `docs/lieux/enseignes.md`): survey and names | doing | builder-visual | Then T553 |
-| T553 | Build T552, by street | todo | builder-visual | After T551 |
+| T553 | **Real shops, rue Tronchet** (`docs/lieux/commerces.md`) | doing | builder-visual | Then T557 |
+| T556 | Split `royale` at the Madeleine | todo | builder | After T550 |
+| T557 | Real shops: the other places | todo | builder-visual | After T553 |
 | T554 | **Cercle national des armées**, place Saint-Augustin, from photos (owner, 26 Dec) | doing | builder-visual | `augustin` |
 | T555 | **Notable buildings: list, check, missing ones** (owner, 26 Dec; `docs/lieux/notables.md`) | doing | builder | All places |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Adjust, no rewrite, stay on WebGL2. Owner's limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Done: T73–T89, light, stone, trees (T91–T141), far people (T250–T262), nothing hides the player (T263, T290), hero stance, ground, groups (T272, T291–T297). Now: T295 (daylight), an independent look at the people |
