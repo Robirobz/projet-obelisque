@@ -3,6 +3,7 @@ import type { ZoneCat } from '../zones';
 import { lieu as augustin } from './augustin';
 import { lieu as haussmann } from './haussmann';
 import { lieu as havre } from './havre';
+import { lieu as louvre } from './louvre';
 import { lieu as royale } from './royale';
 import { lieu as tronchet } from './tronchet';
 import { lieu as tuileries } from './tuileries';
@@ -17,4 +18,5 @@ export const LIEUX: ZoneCat[] = [
 
 export const HORS_JEU: ZoneCat[] = [
   augustin,
+  louvre,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);
