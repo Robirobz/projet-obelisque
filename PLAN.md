@@ -27,10 +27,11 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
-| T550 | **Gates open before a car reaches them** (west, Tronchet, Havre): load earlier, no crash on a closed barrier | doing | builder-gameplay | Review of 26 Dec: hit at 50 km/h |
+| T550 | **Gates open before a car reaches them**, no crash on a closed barrier | doing | builder-gameplay | Review of 26 Dec: hit at 50 km/h |
 | T551 | **Boulevard finishing**: visible barrier, ghost building, leaf shreds, cut signs, dresses | doing | builder-visual | Review of 26 Dec |
-| T552 | **Real shops under look-alike signs, whole map** (owner, 26 Dec; `docs/lieux/enseignes.md`): survey and names | doing | builder-visual | Then T553 |
-| T553 | Build T552, by street | todo | builder-visual | After T551 |
+| T553 | **Real shops, rue Tronchet** (`docs/lieux/commerces.md`) | doing | builder-visual | Then T557 |
+| T556 | Split `royale` at the Madeleine | todo | builder | After T550 |
+| T557 | Real shops: the other places | todo | builder-visual | After T553 |
 | T554 | **Cercle national des armées**, place Saint-Augustin, from photos (owner, 26 Dec) | doing | builder-visual | `augustin` |
 | T555 | **Notable buildings: list, check, missing ones** (owner, 26 Dec; `docs/lieux/notables.md`) | doing | builder | All places |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Adjust, no rewrite, stay on WebGL2. Owner's limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Done: people (T73–T78, T83, T89), trees and sky (T80, T88), ground (T81), façades (T84). Since: light, stone, far trees (T91–T95, T141), night city, far people (T250–T262), nothing hides the player (T263, T290), hero stance, ground, groups (T272, T291–T297). Now: T295 (daylight), an independent look at the people |

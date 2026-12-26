@@ -7013,3 +7013,10 @@ Inventaire du plateau. Solides ajoutés (`SUR_SCENE`, `shared/concert.ts`, repri
 `scene-solide.test.ts` : trajet depuis l'est, sommets du maillage, marches de partout en huit directions, aucune poche, chutes et titubements, montée par les côtés et le devant. Limite : on ne monte plus droit à travers un retour (on monte à côté).
 
 Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à la moitié avant du plateau (sur les 400 départs de `la-haut.test.ts`, toit et cube compris : 45 prises possibles avant, 12 après). Empreintes : seule la graine 0 de `grimpe.test.ts` bouge ('33322506' → '557c32c8'), l'ancienne revient sans les solides ; `comportements.test.ts` inchangée. Vu dans le jeu (Chrome logiciel) : depuis l'est, on monte puis on bute sur l'ampli en (74,72 ; -77,0).
+
+## T552 — Relevé des commerces et enseignes approchantes (26 déc. 2026)
+
+- Relevé de six rues ou places et de ce qu'on voit de la Concorde : tableaux dans `docs/details-*.md`, synthèse dans `docs/lieux/commerces.md`. Sources : OpenStreetMap et Panoramax ; Commons refusait (429).
+- `tools/lieux/commun/enseignes_rue.py` : alphabet au trait et 32 enseignes. Aucun paquet reconstruit, aucun code du jeu changé.
+- Essai jetable de trois devantures rue Tronchet, à la caméra du jeu, rendu logiciel : 835 triangles posés, 1 227 ôtés, 3 maillages.
+- Non vérifié : noms à l'INPI, temps d'image, façades marquées « non vue », tout sur un vrai iPhone.
