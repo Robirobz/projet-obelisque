@@ -41,5 +41,5 @@ D'après des photos Panoramax (liens dans `notables.json`), regardées et non ga
 - **Piège** : la verrière tournée contre le soleil ne reçoit que le ciel et vire au bleu ; `_verre` (`palais.py`) l'éclaircit.
 - **Place prise** : colonnes à 7 pans et travées des flancs tous les 7 m (au lieu de 5,5) pour tenir sous 60 000 triangles.
 
-**Mesures v2** : 2 002 212 octets sur 2 097 152 (95 %), 59 601 triangles sur 60 000 au pire (reste 399), 38 appels sur 40, textures 17,0 Mio sur 24, 12 matériaux.
+**Mesures v2** : 1 998 124 octets sur 2 097 152 (95 %), 59 601 triangles sur 60 000 au pire (reste 399), 38 appels sur 40, textures 17,0 Mio sur 24, 12 matériaux.
 **Limites** : à la caméra du jeu, la haie cache le bas de Marigny, on n'en voit que le haut et la coupole ; sculptures en silhouettes ; fronton et entrée de Marigny, canne de Clemenceau, figures des bassins de mémoire. Restent (B865) les quatre pavillons, Jean Moulin, et deux œuvres d'artistes vivants à décider.
