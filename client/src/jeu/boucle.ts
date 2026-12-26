@@ -9,9 +9,10 @@ import { prochesAvance, prochesPartie } from '../people';
 import { AMB_N } from '@shared/ambiance';
 import type * as THREE from 'three';
 import { aPreparer, chaufferEnLots, envoyerTextures, graphiqueFini, lierProgrammes, type Chauffe } from '../prechauffe';
-import { aCote, attendre, etape, fait, faitGraphique, montrer, PLAFOND_RESEAU_MS, souffle, termine } from './chargement';
+import { aCote, attendre, ecarterPaquets, etape, fait, faitGraphique, montrer, PLAFOND_RESEAU_MS, prevoirLieu, souffle, termine } from './chargement';
 import { avecTrame, inscrire } from '../decor/devant';
 import { calibImage, calibrage, FOULE_REDUITE, garde, parier, placesFoule, placesSeconde, seconde, type Calib, type Remontee } from '../finesse';
+import { depart, IMAGES_DEPART } from './rapport-lignes';
 import { brancherRapport, noterFinesseChange, noterImage, rapportOuvert } from './rapport';
 import { net } from '../net';
 import { readCarInput } from '../input';
@@ -102,10 +103,10 @@ export function frame(now: number): void {
   if (calib) calibrer(now);
   noterImage(now, started);
   const dt = Math.min(0.1, Math.max(0, (now - last) / 1000) || 0); last = now;   // jamais négatif (départ donné dans cette image)
-  hdTick();
+  hdTick(); const t0 = performance.now(); let t1 = t0;
   if (started) {
     // le rapport iPhone couvre tout l'écran : en solo la partie attend derrière lui
-    if (!rapportOuvert() || net.online) { advance(now, dt); noterLieu(dt); } else setNowMs(now);
+    if (!rapportOuvert() || net.online) { advance(now, dt); noterLieu(dt); t1 = performance.now(); } else setNowMs(now);
     if (mode === 'car') { const s = cars[driving].s, pt = cars[driving].patine.k; updateAudio(s.vf + 8.4 * pt, readCarInput().throttle, Math.abs(s.slip) + 6 * pt, true, driving === F1_SLOT ? 1 : driving === MOTO_SLOT ? 2 : 0); } else { const g = regimeMonture(); updateAudio(g[1], g[2], 0, g[0] > 0, g[0]); }
     const fs = mode === 'car' ? cars[driving].s : walker; updateAmbience(Math.min(hypot(fs.x, fs.y - 52), hypot(fs.x, fs.y + 52)));
     imageCube(fs.x, fs.y);   // T64d : techno de la nuit, et la part qu'elle laisse au concert
@@ -115,7 +116,7 @@ export function frame(now: number): void {
   // T34 : rien n'est dessiné ici avant la fin de la préparation (l'écran de chargement couvre tout), sauf les images du calibrage
   if (started) imageDesZones(hdFini(), pixelRatio <= PR_MIN || hdAttendFinesse(), hdEnvoie());   // T190 : une tranche du chantier d'une zone, s'il y en a un
   if (pret || calib) render(started ? acc / DT : 1, dt);
-  if (started) sonner(now);
+  if (started) { sonner(now); if (depart.images.length < IMAGES_DEPART) depart.images.push([t1 - t0, performance.now() - t1]); }
   if (calib && calib.saut > 0) renderer.getContext().finish();   // calibrage : la file du GPU est vidée avant les images comptées
   perf(now);
 }
@@ -147,7 +148,7 @@ async function preparer(suffixe: '' | '-2'): Promise<void> {
 /** Les paquets (photos, ciel, personnes) : demandés dès le jeu monté, posés d'un coup derrière l'écran. */
 function demanderPaquets(): void {
   if (hdDemande) return;
-  hdDemande = true; aCote('paquets');
+  hdDemande = true; ecarterPaquets(false); aCote('paquets');
   hdAccueil(true); hdRetenirPose(origine);
   prochesAvance(renderer);
   void hdDemarrer(renderer, scene, camera, () => started && !hdSansGarde && pixelRatio <= PR_MIN).catch(e => console.error(e));
@@ -166,7 +167,7 @@ export async function chauffer(): Promise<void> {
   if (pret) return;
   // finesse tenue au minimum à la dernière visite : ce téléphone est réglé d'abord, et ne prend les paquets que s'il en sort
   const basse = PR_MAX > PR_MIN && pixelRatio <= PR_MIN;
-  if (!basse) demanderPaquets();
+  if (basse) ecarterPaquets(true); else demanderPaquets();
   await etape('differes');
   await essaie(async () => { for (let f = 0; f < 1;) { f = FIGE ? 0 : world.avancer(); fait(f); await (FIGE ? new Promise(() => {}) : souffle()); } });
   await etape('visages'); await essaie(() => people.ready);
@@ -182,7 +183,7 @@ export async function chauffer(): Promise<void> {
   await calibrerTout('reglage');
   // T481 : la zone du lieu retenu s'ouvre derrière l'écran, après le calibrage (fait sur la vue du départ)
   await etape('lieu');
-  await essaie(() => preparerLieu(hdFini, () => pixelRatio <= PR_MIN || hdAttendFinesse(), async () => { render(1, 0); fait(0); await attendre(16); }));
+  await essaie(() => preparerLieu(hdFini, () => pixelRatio <= PR_MIN || hdAttendFinesse(), async (l, debit) => { prevoirLieu(l, debit); render(1, 0); fait(0); await attendre(16); }));
   partir();
 }
 // Calibrage du garde-fou (finesse.ts) : derrière l'écran de chargement, la vraie vue du départ est rendue et la finesse
