@@ -11,7 +11,7 @@ from zones_outils import Maille, Murs, ReliefRenvoi, SLAB_H, trancher
 from facades import RENVOI, Facades
 import zones_royale_platanes as PL
 
-METAL, PIED = (188, 192, 194), (120, 124, 128)
+METAL, PIED, ROUGE, BLANC = (188, 192, 194), (120, 124, 128), (190, 42, 36), (236, 234, 226)
 PIERRE, TOIT, OMBRE, VITRE = (206, 197, 178), (126, 146, 160), (158, 150, 134), (52, 62, 74)
 VOLETS = (('murs', 'z-mur', 'soleil'), ('murs-dos', 'z-mur-dos', 'dos'), ('murs-b', 'z-mur-b', 'soleil_b'), ('murs-dos-b', 'z-mur-dos-b', 'dos_b'))
 
@@ -35,15 +35,19 @@ def avant(nom):
 
 
 def barriere(F, x0, x1, y):
-    """Barrières de ville grises, en travers de la rue, de x0 à x1 : pas de couleur ni d'inscription ; elles s'enfoncent à l'ouverture."""
+    """Barrières de ville en travers de la rue, de x0 à x1, sans inscription ; elles s'enfoncent à l'ouverture. T551 : une planche rouge et blanche en haut
+    à la place de la lisse et de deux barreaux (grises, elles se perdaient à 35 m sur un passage piéton) ; autant de triangles qu'avant."""
     n = max(1, round((x1 - x0) / 2.8)); l = (x1 - x0) / n
     for i in range(n):
-        a, b = x0 + i * l + 0.06, x0 + (i + 1) * l - 0.06
-        for z0, z1 in ((0.22, 0.27), (1.0, 1.06)): F.bloc(a, y - 0.025, b, y + 0.025, z0, z1, METAL, 'hsn')
+        a, b = x0 + i * l + 0.06, x0 + (i + 1) * l - 0.06; F.bloc(a, y - 0.025, b, y + 0.025, 0.22, 0.27, METAL, 'hsn')
         for x in (a, b): F.bloc(x - 0.025, y - 0.03, x + 0.025, y + 0.03, 0, 1.06, METAL, 'sn')
-        for k in range(1, 7):
-            x = a + (b - a) * k / 7
-            for s in (-1, 1): F.plan([(x - 0.012, y, 0.27), (x + 0.012, y, 0.27), (x + 0.012, y, 1.0), (x - 0.012, y, 1.0)], METAL, (0, s, 0))
+        for k in range(1, 5):
+            x = a + (b - a) * k / 5
+            for s in (-1, 1): F.plan([(x - 0.012, y, 0.27), (x + 0.012, y, 0.27), (x + 0.012, y, 0.7), (x - 0.012, y, 0.7)], METAL, (0, s, 0))
+        u = lambda k, haut: a + (b - a) * k / 4 + (0.09 if haut else -0.09) * (0 < k < 4)
+        for k in range(4):
+            for s in (-1, 1): F.plan([(u(k, 0), y + 0.035 * s, 0.68), (u(k + 1, 0), y + 0.035 * s, 0.68), (u(k + 1, 1), y + 0.035 * s, 1.03), (u(k, 1), y + 0.035 * s, 1.03)], (BLANC, ROUGE)[(k + i) % 2], (0, s, 0))
+        F.plan([(a, y - 0.035, 1.03), (b, y - 0.035, 1.03), (b, y + 0.035, 1.03), (a, y + 0.035, 1.03)], BLANC, (0, 0, 1))
         for x in (a + 0.3, b - 0.3): F.bloc(x - 0.03, y - 0.3, x + 0.03, y + 0.3, 0, 0.05, PIED, 'h')
 
 
