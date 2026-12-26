@@ -3,7 +3,7 @@ import type { ZoneCat } from '../zones';
 
 export const lieu: { rang: number; zone: ZoneCat } = { rang: 1, zone: {
   nom: "madeleine",
-  version: 1,
+  version: 2,
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
@@ -19,4 +19,5 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 1, zone: {
   remplace: ["royale-chaussee", "royale-murs", "royale-murs-dos", "royale-murs-ombre", "lointain-royale", "t210-massifs", "zone-royale-loin-madeleine-sol", "zone-royale-loin-madeleine-bordure", "zone-royale-loin-madeleine-peinture", "zone-royale-loin-madeleine-mur", "zone-royale-loin-madeleine-mur-dos", "zone-royale-loin-madeleine-mur-b", "zone-royale-loin-madeleine-mur-dos-b", "zone-royale-loin-madeleine-mur-ombre-b", "zone-royale-loin-madeleine-eglise", "zone-royale-loin-madeleine-eglise-dos", "zone-royale-loin-madeleine-feuilles", "zone-royale-loin-madeleine-volumes"],
   repli: ["repli-royale-sol", "repli-royale-peinture", "repli-royale-mur", "repli-royale-mur-dos", "repli-royale-mur-dos-b", "repli-royale-feuilles", "repli-royale-volumes"],
   ecran: {"haut": 17, "baies": [[-270.5, 11.4], [-248.7, 11.4], [-96, 14.4], [11.5, 21.4]]},
+  velos: [[-40.3, 627.3, 0.0], [-40.5, 629.3, 0.0], [-40.35, 631.3, 0.0]],
 } };
