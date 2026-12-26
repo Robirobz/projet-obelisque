@@ -7101,3 +7101,11 @@ Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à 
 - Vu en jeu : 31 vues de `lieu.mjs champs --vue` (rendu logiciel) ; en vrai : Panoramax, vues à 360° recadrées vers l'édifice. Détail et écarts : `docs/lieux/champs.md`.
 - Place du paquet v1, mesurée : 1 920 360 octets sur 2 097 152 (reste 8 %), 54 379 triangles sur 60 000 au pire (9 %), 36 appels sur 40, textures 17,0 Mio sur 24. Les coûts de la liste sont des estimations.
 - Aucun dessin, aucun paquet rebâti. Suites de rendu non lancées.
+## Playa plus réaliste (26 déc., demande du propriétaire du compte contributeur)
+
+Liste reçue (bruit, cartes de relief, rugosité, occlusion d'écran, soleil bas, voitures détaillées, vernis, reflets plans, flou de mouvement, brume volumétrique, ACES, halo des flammes). Faits ici, sans programme, texture ni appel de dessin de plus :
+- **Bruit** (`contact.ts`, `BRUIT_U`) : la nuit du festival, les couleurs unies de tout ce qui passe par `aoSol` sont cassées par deux octaves de bruit de valeur 3D (~3,5 m et ~0,9 m) et un grain de 3,5 cm effacé au loin ; rien le jour ni à Noël. Reprise à la fusion : les corps réécrits à chaque image (bras, éléphants, cyclistes) n'en ont pas (`vcVif`), il y aurait glissé.
+- **Flammes** : cœur plus clair que le blanc en salve (`feu.ts`, vaut aussi pour la trompe des éléphants) ; halo de chaque jet de la pieuvre, disque de 8 secteurs tourné vers la caméra dans le maillage du feu (+72 triangles ; 12 secteurs dépassaient de 32 indices le plafond de nuit de `t432.test.ts`, seuil non touché).
+Déjà là, non refaits : relief du sol par la pente du détail et rugosité par matière (T370), pierre mouillée et reflets des lampes la nuit (T395), vernis des voitures (T38, T439 ; le `clearcoat` de Three.js mesuré à 5–7 % et écarté).
+Non faits : soleil bas à 14° (les ombres du sol sont cuites pour la direction de `SH`, et la lune de nuit la reprend exprès) ; occlusion d'écran, reflets plans, flou de mouvement, brume volumétrique et vrai « bloom » (passes plein écran, hors budget iPhone) ; ACES (la courbe de tons maison vaut aussi pour le jour).
+
