@@ -2,7 +2,7 @@
 
 ## T454, le relevé et le brouillon (26 déc.)
 
-Cotes, choix de la porte et sources : `docs/details-augustin.md`. Hors du jeu (`horsJeu`) jusqu'au raccord.
+Cotes, choix de la porte et sources : `docs/details-augustin.md`. Dans le jeu depuis T455.
 
 - **Constructeur** `augustin` (`tools/lieux/commun/augustin.py`), une croisée de rues avec en plus : `pieces` `eglise`, `chapelle`, `cavaliere` (dessin : T470) et `grille` { `haut`, `pts` } ; `sable` (contours en sable, hors pelouses) ; les rues fermées par la barrière basse de la rue du Havre d'un bout à l'autre (11 000 triangles de moins que barrières et potelets de T386).
 - **Origine du repère à la porte** : le balayage des fronts part de (0, 0) ; hors du cadre, aucun front n'est trouvé et le lieu n'a que des murs nus.
@@ -21,17 +21,22 @@ Cotes, choix de la porte et sources : `docs/details-augustin.md`. Hors du jeu (`
 - **Budgets** : 1 685 940 octets (80 %), 51 718 triangles au pire (86 %), 28 appels (70 %), textures 21,2 Mio (88 %). Vues du jeu, lieu seul, avant puis après : place 31 appels et 66 760 triangles, 32 et 74 548 ; cour 44 et 70 566, 43 et 88 155 ; boulevard Malesherbes 37 et 80 542, 39 et 86 667.
 - **À l'estime** : décor du fond du porche, apôtres et saints (figures génériques), grilles des galeries, rosiers, pierres tombales, intérieurs noirs. Le bas des deux tourelles du chevet n'est pas dessiné : on ne le voit de nulle part dans l'aire. Six bancs sur les 38 du relevé, où personne ne s'assied : les passants assis de `assis.ts` ne connaissent en rue que le long banc double.
 
-## Pour le raccord à `haussmann`
+## T455, le raccord au boulevard (26 déc.)
 
-- **Ce qui ferme aujourd'hui** : l'aire du boulevard s'arrête à la rue Tronchet (y 0) ; à l'ouest, barrières et potelets, les deux fronts dessinés sur 70 m, puis une façade nue. `tronchet` s'arrête à sa porte (0, 960). Aucune aire jouable ne touche ce côté.
-- **Deux enfants ouverts** : l'arbre et le cycle les admettent, deux lieux chargés, trois si l'un est occupé. **Aucune pièce de moteur nécessaire**, à une condition, essayée sur la règle seule (`defautsChaine`, aire de `haussmann` prolongée) : entre y -4 et 20, l'aire ne doit pas dépasser x 5 (essayé : 5 passe, 8 non). Au-delà, on voit la porte de la rue du Havre depuis celle de la rue Tronchet, à 112 m, et aucune des deux zones ne céderait la place. L'angle nord-ouest du carrefour (trottoir et refuge) reste donc derrière une barrière.
-- **Place à trouver dans `haussmann`** : 40 appels sur 40, 58 068 triangles. Il lui faut une barrière, une vue lointaine du boulevard et 67 m d'aire. Les fronts y sont déjà. C'est le vrai obstacle.
-- **Ici**, gardés pour la vue du retour : 3 000 triangles et 11 appels au moins (reste 8 282 et 12, dont 3 000 triangles pour les façades de T451).
-- `proto` 6 : `ZONES_PROTO` à monter, serveur à redéployer à la main.
+Paquets `augustin` v2, `haussmann` v8, `tronchet` v8, à bâtir dans l'ordre `haussmann`, `augustin`, `haussmann`, `tronchet` ; `royale` se rebâtit aux mêmes octets (v22). `ZONES_PROTO` 6 : **un serveur pas redéployé laisse ce lieu fermé en ligne** ; hors ligne il s'ouvre.
+
+- **La porte** (-78,8 ; 1001,4), barrière basse d'un trottoir à l'autre, comme rue du Havre (propriétaire). Le sol change de paquet 7 m après elle. Le boulevard est le premier lieu à deux enfants.
+- **L'angle nord-ouest du carrefour reste fermé** : ouvert, on verrait la porte de la rue du Havre depuis celle de la rue Tronchet, à 112 m, et aucun des deux lieux ne céderait la place (`defautsChaine`). La boîte du carrefour s'arrête donc à x -5 ; à -5,8 la règle casse déjà.
+- **Une voiture bute sur une jointure de boîtes trop courte** : son rond (rayon 1 m) doit tenir entier dans une boîte, et la jointure n'avait que 1,5 m. À pied rien ne se voyait. Règle : 3 m de recouvrement ; l'essai fait passer une voiture d'un bout à l'autre.
+- **Vues lointaines** : triangles et sol de l'autre paquet, sommet pour sommet. Le retour a des textures de moitié (`demi`).
+- **Façades** : immeuble militaire sans boutique (`sans_boutique` : fenêtres dans le refend, une porte), son pan coupé et les angles nus de la rue de Rome habillés (`pans`) ; relief 2 sur les 34 premiers mètres côté sud et sur l'immeuble militaire.
+- **Square** : houppiers et teintes par genre d'arbre du relevé (`essences`) ; on s'assied à deux par banc simple, 8 personnes assises dans le lieu dont 6 au square.
+- **Mesuré** (`lieu.mjs`, v1 puis v2) : 48 162 → 57 420 triangles, 28 → 34 appels, textures 21,2 → 22,5 Mio, 2 074 212 octets (99 % : le paquet est plein). `haussmann` : `haussmann.md`.
+- **Traversée** jouée au clavier, rendu logiciel, de la rue Tronchet à l'église et retour, sans être posé en route : à pied 80 appels et 176 660 triangles au pire, en voiture 80 et 127 505 ; les deux pires sont près de la porte.
 
 ## Limites
 
-Caserne et cercle en façades ordinaires, avec boutiques ; platanes partout, le square a seize genres ; lampadaires à lanternes remplacés par des mâts simples ; sol plat. Le dos de la chapelle n'a pas été regardé. Temps d'image non mesuré, rien sur iPhone, jamais vu enchaîné, jamais de nuit.
+Façade de l'immeuble militaire à l'estime (rythme des fenêtres, porte), comme les teintes et formes d'arbres par genre ; lampadaires à lanternes remplacés par des mâts simples ; sol plat. Le dos de la chapelle n'a pas été regardé. Temps d'image non mesuré, rien sur iPhone, jamais de nuit ni à plusieurs.
 
 ## T451 (26 déc.)
 

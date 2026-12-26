@@ -6799,3 +6799,13 @@ Les temps viennent de passages alternés sous le verrou, avant la fusion de `mai
 
 ## T444 (fin) : fusion et départs essayés (26 déc.)
 Essais courts dans Chrome (rendu logiciel, 844 × 390, page construite, `#boucle` pour les crochets) : SE CONNECTER à deux pages sur le serveur local (chacune voit l'autre), sans serveur (message puis solo), JOUER dès son apparition puis marche et MONTER, `tex/` et `zones/` refusés, `tex/` sans réponse (abandon par fichier à 15 s), page cachée 8 s pendant le chargement : aucune erreur de page. JOUER apparaît entre 26 et 63 s selon l'essai (deux pages chargées à la suite pour les plus longs). Limite : B817. `zones/` n'est pas demandé au départ.
+
+## T455 — Le boulevard Haussmann s'ouvre vers l'ouest (26 déc., builder-visual, branche locale `t455-raccord`)
+
+Décisions, chiffres et limites : `docs/lieux/augustin.md` et `docs/lieux/haussmann.md`, T455 ; champs de fiche : `docs/lieux/fiche.md`.
+
+- **Trouvé en conduisant vraiment** : la voiture s'arrêtait net à (-38 ; 1015), puis explosait à force de chocs. Rien de dessiné, rien dans les solides, et la marche passait. Cause : deux boîtes de l'aire recouvertes de 1,5 m pour un rond de voiture de 2 m. Même défaut, 1,8 m, au bout est du boulevard. Boîtes allongées dans leur voisine : même emprise. Les règles de `lieu.mjs` ne marchent qu'à pied, d'où l'essai voiture de `t455-raccord.test.mjs`.
+- **Numéros de façades** : les fronts ajoutés décalaient les tirages de tous les suivants ; `t389` et `t402` l'ont vu (0,50 et 0,65 des sommets communs au lieu de 0,99). `graines` (`brouillon.py`) reprend ceux de la construction d'avant.
+- **`rangees`** (`plan_lieu.py`) fondait un long front en un immeuble quand son plus long mur n'était pas le premier : `fronts_par_immeuble`, par fiche, pour ne pas redessiner les autres lieux.
+- **Fusion** de T444, T456, T458 et T480 dans la branche : `augustin` se charge avec le nouvel écran, sans erreur de page.
+- Pas lancés, sans accord du propriétaire : `regression`, `multi`, `ab`, `perf`, `--impact`, `--profond`.

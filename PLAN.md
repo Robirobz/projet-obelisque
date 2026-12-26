@@ -27,7 +27,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
-| T455 | **Join `augustin` to the boulevard**, then its façades, church and life | doing | builder-visual | After T451, T452 and T454 |
+| T455 | **Join `augustin` to the boulevard**, then its façades, church and life | review | builder-visual | Playable on foot and by car through a low barrier; NW corner of the crossing stays shut. `haussmann` v8 (59,889 triangles, 40 calls: full), `augustin` v2 (57,420, 34; bytes 99 %), `tronchet` v8. `ZONES_PROTO` 6: closed online until the server is redeployed. Not verified: iPhone, frame time, night, multiplayer. Estimated: army building's façade, tree tints. `docs/lieux/augustin.md` |
 | T471 | **City map** (owner, 26 Dec): an icon beside the emote button opens a map of every playable place, the rest of Paris greyed, to find one's way | todo | builder-visual | After T444 is on `main` |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians, for instance, look really bad. Even the main character looks pretty bad"; cars, fluidity and gameplay are what he likes) | doing | orchestrator | Adjust, no rewrite, stay on WebGL2. Owner's limits: judged on a recent iPhone; same start, at most 15 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Done: people (T73–T78, T83, T89), trees and sky (T80, T88), ground (T81), façades (T84). Since: light, stone, buttons, far trees (T91–T95, T141, judged smooth), garden edge, night city, far people (T250–T262), nothing hides the player (T263, T290), hero stance, ground, groups, truck, fir (T272, T291–T297). Now: T295 (daylight), an independent look at the people |
 
@@ -186,6 +186,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B798 | T436: at Christmas the chequered lap start line (`casesDepart`) shows through the ice by the fir like a paving fault: frost it over | todo |
 | B802 | (T438) Far gables: one shared painting | todo |
 | B803 | (T438) Lit palace doors dim at night (`fenetres-nuit.ts`) | todo |
+| B810 | (T455) Rebuild `havre`: 1.2 % of its look-back is the old SW corner; `t402-raccord` back to 0.99 | todo |
 | B740 | T384 : Tronchet, bossages du n° 7 peu lisibles à l'ombre, branches hautes encore claires | todo |
 | B785 | T402 : aux portes des rues en chaîne, voitures garées, passants et passages peints de la rue voisine n'apparaissent qu'à l'ouverture (sauf le passage de la porte du Havre) | todo |
 | B788 | T442 : troncs à quatre pans dans la vue lointaine de `royale` et les vues de retour (`troncs_proches`) | todo |
