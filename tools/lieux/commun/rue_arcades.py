@@ -47,7 +47,7 @@ def mats():
 
 
 class Rue(PA.Palais):
-    def __init__(self, ombres): super().__init__(ombres); self.lanternes, self.piles, self.balcons, self.fronts = [], [], [], []; self.galerie = None
+    def __init__(self, ombres): super().__init__(ombres); self.lanternes, self.piles, self.balcons, self.fronts = [], [], [], []; self.commerces = None
 
     def lame(self, F, s0, s1, za, da, zb, db, case, q=(0, 0, 1, 1), lum=None, vers=None, S=None):
         """Quadrilatère entre deux lignes du front, (za, da) et (zb, db), coupé en onglet aux angles."""
@@ -121,9 +121,9 @@ class Rue(PA.Palais):
             else: self.lame(F, s, t, 0, 0, ZC, 0, q)
             if F.arc and r:                                                 # la galerie : boutiques, plafond
                 a, b = max(s, ga), min(t, gb)
-                k = F.rangs[i] if F.rangs and self.galerie and r > 1 else None
-                if k and len(k) > 1: self.galerie.bache(F, c, k[1])
-                if k and b - a > w - 0.05: self.galerie.travee(F, s, t, k[0]); self.galerie.garnir(F, i, s, t, k)
+                k = F.rangs[i] if F.rangs and self.commerces and r > 1 else None
+                if k and len(k) > 1: self.commerces.bache(F, c, k[1])
+                if k and b - a > w - 0.05: self.commerces.travee(F, s, t, k[0]); self.commerces.garnir(F, i, s, t, k)
                 elif b - a > w - 0.05: (self.boutique(F, s, t, q) if r > 1 else self.pan(F, s, 0, t, ZC, -FOND, q, lum='ombre'))
                 elif b - a > 0.05: self.pan(F, a, 0, b, ZC, -FOND, 'nu', (0, 0, (b - a) / w, 1), 'ombre')
                 if r > 1 and ga + 0.3 < s < gb - 0.3: self.pilastre(F, s)
@@ -245,7 +245,7 @@ class Rue(PA.Palais):
 
     def guichets(self, F, passages, fond, zi=4.2, zh=6.3, za_=None, case='louvre'):
         """Bas des guichets : grandes arches ouvertes aux abscisses (s, r), hautes comme les baies de l'aile ; la voûte descend à celle de la cour (`za_`) ; `fond(s, sens)` : le point du bout de chaque piédroit, le passage part de biais."""
-        bords = [0.0] + [v for s, r in passages for v in (s - r, s + r)] + [F.L]
+        za_ = zi if za_ is None else za_; bords = [0.0] + [v for s, r in passages for v in (s - r, s + r)] + [F.L]
         for a, b in zip(bords[::2], bords[1::2]):
             g = 7.1 if case == 'rohan' else 5.2; n = max(1, round((b - a) / g)); p = (b - a) / n; q = (case, (0, 0, 1, zh / 17.2)) if p > (4.6 if case == 'rohan' else 3.6) else (case, (0, 0, p / 7.1, zh / 17.2)) if case == 'rohan' else ('nu', (0, 0, min(1, p / 3.6), 1)); [self.lame(F, a + p * i, a + p * (i + 1), 0, 0, zh, 0, *q) for i in range(n)]
         for s, r in passages:

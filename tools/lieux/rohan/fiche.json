@@ -3,7 +3,7 @@
   "rang": 12,
   "horsJeu": "volumes, lumière, sol et façades (T502, étape 1) : raccords de la boucle à venir (T504)",
   "paquet": {
-    "version": 2,
+    "version": 3,
     "constructeur": "rivoli",
     "releve": {
       "bbox": [

@@ -49,6 +49,14 @@ VERT_BOITE, VERT_DOS = (40, 66, 50), (30, 50, 40)
 interp = lambda L, X: np.interp(X, [p[0] for p in L], [p[1] for p in L])
 
 
+def candelabre(m, loin=False):
+    """Lampadaire des quais, à une lanterne : haut socle à huit pans mouluré, fût cannelé à bague de feuilles, lanterne à couronne ; 5,6 m."""
+    v = (236, 230, 206); p = lambda r0, r1, z0, z1, n=6, c=RI.FONTE: m.prisme(0, 0, r0, r1, z0, z1, n, c)
+    if loin: p(0.2, 0.17, 0, 1.4, 4); p(0.1, 0.05, 1.4, 4.4, 3); p(0.13, 0.27, 4.4, 5.05, 4, v); p(0.33, 0.0, 5.05, 5.6, 4); return
+    for r0, r1, z0, z1, n in ((0.31, 0.31, 0, 0.16, 8), (0.27, 0.23, 0.16, 0.34, 8), (0.2, 0.18, 0.34, 1.15, 8), (0.25, 0.25, 1.15, 1.26, 8), (0.2, 0.1, 1.26, 1.5, 8), (0.1, 0.17, 1.5, 1.72, 8), (0.17, 0.08, 1.72, 1.95, 8), (0.075, 0.055, 1.95, 4.05, 6), (0.1, 0.1, 2.9, 2.98, 6), (0.055, 0.15, 4.05, 4.3, 6)): p(r0, r1, z0, z1, n)
+    p(0.14, 0.27, 4.4, 5.02, 6, v); p(0.16, 0.16, 4.3, 4.4); p(0.33, 0.28, 5.02, 5.12); p(0.28, 0.12, 5.12, 5.34); p(0.14, 0.14, 5.34, 5.42); p(0.1, 0.0, 5.42, 5.64, 4)
+
+
 def construire(nom, fiche):
     f = os.path.join(DONNEES, nom + '.json')
     if not os.path.exists(f): raise SystemExit('relevé absent : python3 tools/lieux/lieu.py %s --releve' % nom)
@@ -414,7 +422,7 @@ class Quais:
             for q, e in (('', m),): mailles.append(dict(nom='%s-%s%s' % (nom, base, q), mat=mat, m=e))
         mailles += [dict(nom=l, mat='z-rue', m=L.soleil), dict(nom=l + '-dos', mat='z-rue-dos', m=RI.souder(L.dos, L.ombre)), dict(nom=l + '-sol', mat='vcFlat', m=self.LF)] + ([dict(nom=l + '-fer', mat='z-ajoure', m=self.LG)] if self.quai else [])
         mailles += [dict(nom=nom + '-verdure', mat='z-ajoure', m=self.G), dict(nom=nom + '-pierre', mat='vcFlat', m=F), dict(nom=nom + '-parapet', mat='t111-quai', m=self.Q), dict(nom=nom + '-seine', mat='t38-seine', m=self.eau())]
-        textures += AR.textures() + [dict(nom='atlas', l=1024, h=RI.H_AT, c=0, data=RI.atlas(), rep=1, aniso=4, srgb=1, type='image/webp')]; mats += RU.mats() + [dict(nom='z-ajoure', base='ajoure', tex={'map': 'atlas'})]; mailles += [modele('candelabre', 'vcFlat-efface', RI.candelabre), modele('candelabre-loin', 'vcFlat-efface', lambda m: RI.candelabre(m, True))]
+        textures += AR.textures() + [dict(nom='atlas', l=1024, h=RI.H_AT, c=0, data=RI.atlas(), rep=1, aniso=4, srgb=1, type='image/webp')]; mats += RU.mats() + [dict(nom='z-ajoure', base='ajoure', tex={'map': 'atlas'})]; mailles += [modele('candelabre', 'vcFlat-efface', candelabre), modele('candelabre-loin', 'vcFlat-efface', lambda m: candelabre(m, True))]
         copies = [dict(nom='i-candelabre', modele='candelabre', mat='vcFlat-efface', niveaux=[['candelabre-loin', 22]], poses=[v for x, y in self.lampes for v in (x, SLAB_H, -y, 0.0, 1.0)]), dict(nom='arbres-pres', modele='arbre', poses=self.arbres), dict(nom='arbres-fond', modele='arbre-loin', poses=self.arbres_loin)]
         for n, fab, (x, y), d in self.oeuvres: mailles += [modele(n, 'vcFlat', fab(0)), modele(n + '-loin', 'vcFlat', fab(1))]; copies.append(dict(nom='i-' + n, modele=n, mat='vcFlat', niveaux=[[n + '-loin', d]], poses=[x, 0.0, -y, 0.0, 1.0]))
         mailles += portes
