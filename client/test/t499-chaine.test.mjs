@@ -31,7 +31,7 @@ function leger(nom, sans) {
   let j = Buffer.from(JSON.stringify(doc)); while (j.length % 4) j = Buffer.concat([j, Buffer.from(' ')]);
   const t = Buffer.alloc(8); t.write('ZON1'); t.writeUInt32LE(j.length, 4); const brut = Buffer.concat([t, j, o]), l = Buffer.alloc(4); l.writeUInt32LE(brut.length); return Buffer.concat([l, deflateSync(brut, { level: 1 })]).toString('base64');
 }
-const camera = new THREE.PerspectiveCamera(), PLACE = ['lointain-ville', 'tuileries-loin', 'tuileries-massifs', 'louvre-loin', 'louvre-massifs', 'banc-de-la-place'];
+const camera = new THREE.PerspectiveCamera(), PLACE = ['lointain-ville', 'rivoli-loin', 'quai-loin', 'tuileries-loin', 'tuileries-massifs', 'louvre-loin', 'louvre-massifs', 'banc-de-la-place'];
 let scene, t = 0, ici = -1, heure = 0, retard = 0.3, force = false, bloque = '', sans = '', voir = null, avant = [], retraits = [];
 beforeAll(() => {
   scene = new THREE.Scene(); const mat = new THREE.MeshBasicMaterial(); mat.name = 'vcFlatP'; scene.add(new THREE.Mesh(new THREE.BufferGeometry(), mat));
@@ -98,6 +98,10 @@ describe('du jardin à la cour Carrée', () => {
     }
   }, 60000);
   it('à chaque image, une seule vue de chaque chose : la vraie zone, ou son image, jamais les deux ni aucune', async () => { expect([...await doublons(await jardin())]).toEqual([]); }, 60000);
+  it('les deux rues tirées de la ville lointaine paraissent et partent avec elle, du jardin au Louvre (T501, T502)', async () => {
+    const s = await jardin(), f = new Set(), vu = new Set(); voir = () => { const v = dessine('lointain-ville'); vu.add(v); for (const n of ['rivoli-loin', 'quai-loin']) if (dessine(n) !== v) f.add(`${n} à x = ${Math.round(s.x)}`); };
+    await aller(s, TRAJET, 12); voir = null; expect([...f].slice(0, 3)).toEqual([]); expect(vu.size).toBe(2);
+  }, 60000);
   it('témoin : sans `horizon`, la ville et le jardin de loin manquent derrière la place du Carrousel', async () => {
     const z = ZONES[C], h = z.horizon; delete z.horizon;
     try { const f = [...await doublons(await jardin())].join(); expect(f).toContain('jardin de loin'); expect(f).toContain('ville'); expect(f).not.toContain('arc'); } finally { z.horizon = h; }
