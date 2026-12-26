@@ -624,6 +624,7 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 
 ## Backlog clos
 
+- B204 (26 déc.) : réglé par T156. Le message `null` ne fait plus tomber le serveur (`server/prises.ts`, analyse du message).
 - B641, B670 (25 déc.) : devenues T350. B643 : devenue T351. B680 : devenue T352 (demande du propriétaire : « implémente-les tous »).
 - B552, B556 (25 déc.) : devenues T310, attitudes de la foule (demande du propriétaire).
 - B43 (25 déc.) : devenue T311, passants et public du concert mêlés.
@@ -1457,3 +1458,9 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T510 | Merge Straussette's PRs #224 (biathlon) and #232 (speed skating, Christmas rink) | done | builder | Both merged, then review fixes (borrowed skaters, sleigh momentum, coins on the rink lane (a vehicle left there still blocks it: intended), records, penalty ring, music, race HUD). `--fast` green. Browser suites (`stade`, `noel`, `multi`, `regression`, frame time) not run. Left: B818, B819. |
+
+## Tâches archivées : T560 abandonnée (26 déc.)
+
+| ID | Tâche | Statut | Qui | Branche |
+|---|---|---|---|---|
+| T560 | **Flou de route à grande vitesse** : sol étiré dans le sens du mouvement, sans passe plein écran | abandonnée par le propriétaire (26 déc., « Blur is useless. Let's not add it ») après images, clip et copie d'essai | builder-visual | code dans la PR #250, fermée sans fusion (bb9ea1c9) ; temps d'image jamais mesuré |
