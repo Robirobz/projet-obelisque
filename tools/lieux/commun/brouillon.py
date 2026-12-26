@@ -875,8 +875,12 @@ class Brouillon:
         if 'parent' in self.fiche['catalogue']: VS.elaguer(nom, mailles); mailles = [e for e in mailles if e['m'].tri()]
         for e in mailles:
             e['plans'] = 1; f = e['mat'] in ('z-ajoure', 'z-feuilles'); pas = {'position': 64 if f else 512, 'normal': 128, 'uv': 2048 if f else 8192, 'color': 64 if f else 256}
+            if not e['nom'].startswith('repli-'): pas = {k: min(v, self.st.get('pas', {}).get(k, v)) for k, v in pas.items()}      # T455 : ce qui vient du voisin garde ses sommets, comparés aux siens
             for k, v in e['m'].a.items():
                 if k in pas: e['m'].a[k] = (np.round(np.asarray(v) * pas[k]) / pas[k]).tolist()
+        for t in textures if 'pas_sol' in self.st else []:                         # T455 : clarté du sol par paliers plus larges, le grain du shader les couvre
+            if t['c'] == 2 and (t['nom'] in ('sol', 'repli-sol') or t['nom'].startswith('route-') and t['nom'].count('-') == 1):
+                q = self.st['pas_sol']; v = np.frombuffer(bytes(t['data']), np.uint8).reshape(-1, 2).copy(); v[:, 0] = np.minimum(255, v[:, 0].astype(int) // q * q + q // 2); t['data'] = v.tobytes()
         aire = [[round((a + c) / 2, 3), round((b + e) / 2, 3), round((c - a) / 2, 3), round((e - b) / 2, 3), *t] for a, b, c, e, *t in self.aire]
         trottoirs = [[[round(x, 2), round(y, 2)] for x, y in PLN.ponter(a, b)] for a, b in self.dalle]
         vie = {'gens': [], 'garees': self.garees(), 'mobilier': self.mobilier, 'pelouses': [[[round(x, 1), round(y, 1)] for x, y in q] for q in self.vertes]}

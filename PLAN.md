@@ -27,7 +27,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
-| T455 | **Join `augustin` to the boulevard**, then its façades, church and life | review | builder-visual | On foot and by car. `haussmann` v8 is full. `ZONES_PROTO` 6: closed online until redeployed. Unverified: iPhone, frame time, night (`docs/lieux/augustin.md`) |
+| T455 | **Join `augustin` to the boulevard**, then its façades, church and life | review | builder-visual | `haussmann` v8 full; closed online until redeploy; unseen on iPhone |
 | T481 | **Department stores from recent photos**: survey, then façades, look-alike signs and lit windows one can look into (owner, 26 Dec) | doing | builder-visual | Survey now, build after T455 (`haussmann` is full) |
 | T482 | **Children looking at the windows** (owner, 26 Dec); hits and cars reach them like anyone, they get back up | doing | builder-visual | Placed with T481 |
 | T471 | **City map** (owner, 26 Dec): an icon beside the emote button opens a map of every playable place, the rest of Paris greyed, to find one's way | todo | builder-visual | After T444 is on `main` |

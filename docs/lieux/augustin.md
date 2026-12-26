@@ -31,7 +31,7 @@ Paquets `augustin` v2, `haussmann` v8, `tronchet` v8, à bâtir dans l'ordre `ha
 - **Vues lointaines** : triangles et sol de l'autre paquet, sommet pour sommet. Le retour a des textures de moitié (`demi`).
 - **Façades** : immeuble militaire sans boutique (`sans_boutique` : fenêtres dans le refend, une porte), son pan coupé et les angles nus de la rue de Rome habillés (`pans`) ; relief 2 sur les 34 premiers mètres côté sud et sur l'immeuble militaire.
 - **Square** : houppiers et teintes par genre d'arbre du relevé (`essences`) ; on s'assied à deux par banc simple, 8 personnes assises dans le lieu dont 6 au square.
-- **Mesuré** (`lieu.mjs`, v1 puis v2) : 48 162 → 57 420 triangles, 28 → 34 appels, textures 21,2 → 22,5 Mio, 2 074 212 octets (99 % : le paquet est plein). `haussmann` : `haussmann.md`.
+- **Mesuré** (`lieu.mjs`, v1 puis v2) : 48 162 → 57 420 triangles, 28 → 34 appels, textures 21,2 → 22,5 Mio, 1 943 868 octets. Sommets au 1/128 m (4 mm au plus) et clarté du sol par pas de 4 (`pas`, `pas_sol`) : 130 Ko de moins, sans quoi l'ensemble des paquets passait les 15 Mo téléchargés du propriétaire (`paquets-poids.test.mjs`). `haussmann` : `haussmann.md`.
 - **Traversée** jouée au clavier, rendu logiciel, de la rue Tronchet à l'église et retour, sans être posé en route : à pied 80 appels et 176 660 triangles au pire, en voiture 80 et 127 505 ; les deux pires sont près de la porte.
 
 ## Limites

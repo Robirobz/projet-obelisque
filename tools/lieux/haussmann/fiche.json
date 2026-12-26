@@ -655,7 +655,8 @@
           "haussmann-magasins2"
         ]
       ],
-      "terrasses": 3
+      "terrasses": 3,
+      "pas_sol": 4
     }
   },
   "catalogue": {

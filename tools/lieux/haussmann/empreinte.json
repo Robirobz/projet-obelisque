@@ -653,8 +653,9 @@
      "haussmann-magasins2"
     ]
    ],
-   "terrasses": 3
+   "terrasses": 3,
+   "pas_sol": 4
   }
  },
- "sha256": "a6054805f1b91af0db730c528a9d09dbde83654a712e97842df33b3112c4aebc"
+ "sha256": "1dd6cb518f1391b98c40940bef21c0311c4d8a7e42ec7bcd414a84fc5d12748b"
 }

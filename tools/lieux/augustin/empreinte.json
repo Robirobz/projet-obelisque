@@ -805,8 +805,15 @@
      487
     ]
    ],
-   "terrasses": 4
+   "terrasses": 4,
+   "pas": {
+    "position": 128,
+    "normal": 64,
+    "uv": 1024,
+    "color": 64
+   },
+   "pas_sol": 4
   }
  },
- "sha256": "c75148be29388184c91c1777e7f1ee4ed227a28dd9e0e0829e20c23154a7c0b1"
+ "sha256": "13e89b9c2aa8b4be6f4c00a5cf5a04263bb58c4cc05e30e82521a70a25cd546f"
 }
