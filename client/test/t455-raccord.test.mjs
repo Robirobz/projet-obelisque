@@ -2,8 +2,9 @@
 // triangles et son sol, s'arrête 7 m après la porte ; l'angle nord-ouest du carrefour reste fermé, et des gens s'asseyent au square.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { asseoir } from '@shared/comportements/assis';
+import { CAR_CIRCLE_R } from '@shared/car';
 import { niveauZones, ZONES_PROTO } from '@shared/proto';
-import { ZONES } from '@shared/zones';
+import { boiteAire, dansZone, ZONES } from '@shared/zones';
 import { defautsChaine } from './lieu/chaine.mjs';
 import { charger, lignee, preparer } from './lieu/index.mjs';
 import { sol } from './lieu/raccord.mjs';
@@ -50,6 +51,14 @@ describe('T455 : le boulevard et sa suite vers l’ouest', () => {
     const court = { ...B.cat, aire: B.cat.aire.filter(q => local(q[0], q[1])[1] > -40 ? false : true) };
     expect(court.aire.length).toBeLessThan(B.cat.aire.length);
     expect(defautsChaine(ZONES.map(z => z.nom === 'haussmann' ? court : z))).toEqual([expect.stringMatching(/^augustin : porte hors/)]);
+  });
+  it('une voiture va du bout est du boulevard à l’église sans buter sur la jointure de deux boîtes, où il lui faut deux rayons de recouvrement (témoin : 1,5 m, elle bute)', () => {
+    const aires = [B, A].flatMap(z => z.cat.aire), bute = L => { const boites = L.map(boiteAire), r = []; for (let s = -500; s <= 500; s += 0.25) if (!dansZone(...jeu(0, s), CAR_CIRCLE_R, boites)) r.push(s); return r; };
+    expect(bute(aires)).toEqual([]);
+    // la boîte du carrefour (demi-longueur 15,5 m, centrée 53,5 m avant la porte), raccourcie de 3 m côté porte
+    const k = aires.findIndex(b => Math.abs(local(b[0], b[1])[1] + 53.5) < 0.5 && Math.abs(b[2] - 15.5) < 0.1); expect(k).toBeGreaterThan(-1);
+    const court = aires.map((b, i) => i === k ? [b[0] - n[0] * 1.5, b[1] - n[1] * 1.5, b[2] - 1.5, b[3], b[4]] : b);
+    expect(bute(court).length).toBeGreaterThan(0);
   });
   it('les portes du boulevard se cachent l’une à l’autre (témoin : l’angle nord-ouest ouvert, celle du Havre se voit)', () => {
     expect(defautsChaine(ZONES)).toEqual([]);
