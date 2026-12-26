@@ -240,7 +240,7 @@ export const LOIN_M = VUE_M + 30;
 /** T500 : première zone d'une chaîne sans murs : `sansPlace` d'au moins LOIN_M, atteint dans son aire. T556 : au-delà de son aire (`madeleine`),
  *  il dit que la place se voit de partout : elle reste dessinée jusqu'à la porte suivante. */
 export const sansMurs = (z: ZoneCat): boolean => z.parent !== undefined && (z.sansPlace ?? 0) >= LOIN_M && z.sansPlace! < Math.max(...z.aire.map(b => {
-  const a = (b[4] ?? 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  const a = (b[4] ?? 0) * Math.PI / 180, c = det.cos(a), s = det.sin(a);
   return (b[0] - z.x) * z.nx + (b[1] - z.y) * z.ny + b[2] * Math.abs(c * z.nx + s * z.ny) + b[3] * Math.abs(c * z.ny - s * z.nx);
 }));
 /** Vrai si un joueur en (px, py) peut voir le point (x, y) : à moins de VUE_M, et la ligne droite entre eux ne sort pas de la place
