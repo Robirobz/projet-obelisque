@@ -33,7 +33,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T557 | Real shops: Havre, then the other places | doing | builder-visual | |
 | T566 | Real shops: rue Royale and Madeleine (`docs/lieux/commerces.md`) | doing | builder-visual | |
 | T558 | **Notables around the square** (T555): US embassy, Rivoli front, Saint-Florentin, Orsay, Invalides | doing | builder-visual | East corners after PR #252 |
-| T559 | **Split `haussmann`**, then Société générale seat, Lafayette Maison | doing | builder |  |
+| T559 | **Split `haussmann`**, then Société générale seat, Lafayette Maison | doing | builder | |
 | T562 | **`champs`: Grand Palais porch, bridge, Marigny, statues** (B864) | doing | builder-visual | |
 | T563 | **All bikes ridable, wherever they are** (owner, 26 Dec) | todo | builder-gameplay | As the garden's 6 (`G_VELO`, `montures.ts`): those drawn in every street pack (`velo`: take them out of the pack's mesh and solids, pack version up) and new ones in the square's empty `RACKS`; a new place's bikes too |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Adjust, no rewrite, stay on WebGL2. Owner's limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Done: people (T73–T78, T83, T89), trees and sky (T80, T88), ground (T81), façades (T84). Since: light, stone, far trees (T91–T95, T141), night city, far people (T250–T262), nothing hides the player (T263, T290), hero stance, ground, groups (T272, T291–T297). Now: T295 (daylight), an independent look at the people |
@@ -213,8 +213,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B864 | (T561) `champs`, first: Grand Palais porch, gilded bridge, Coq gate, Marigny (false block there), Clemenceau, de Gaulle | todo |
 | B865 | (T561) `champs`, then: four garden pavilions, three basins, Jean Moulin; tulips and `Salon` only if the owner agrees | todo |
 | B870 | (T490) Louvre notables marked B870 in `tools/lieux/*/notables.json`: Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
-| B878 | (T503) quay: the two sphinxes | todo |
-| B879 | (T503) Tessé, Beaux-Arts fronts | todo |
+| B878 | T503 rest | todo |
 | B818 | (T481) Les bassins des Tuileries sont remplis de bandes de solides qui se chevauchent : un corps posé dedans (atterrissage au ballon, à vérifier) y reste, debout sur l'eau, le repoussement ayant un point fixe entre deux bandes | todo |
 
 ## For later: multiplayer and server deployment

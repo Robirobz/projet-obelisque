@@ -80,7 +80,7 @@ Construit par `tools/lieux/commun/louvre.py` (plan, sol, aires, pose, statues, v
 - **Pavillon de Flore** repris d'après photo : deux étages d'ordres, chaînes d'angle à bossages, comble et cinq hautes souches. Le relief de Carpeaux garde nos figures : aucune photo proche obtenue.
 - Au raccord (T504) : porte de `quai` au rang 4 de `GATES` ; `louvre` doit remplacer `zone-galerie-loin-louvre` et dessiner `porte-galerie` et `loin-galerie` au bout de ses guichets du sud ; `galerie` a `sansPlace` 180 et garde la ville lointaine (`horizon`).
 - Lointain accordé au relevé : mur du quai sur sa vraie ligne, aile sud du Louvre lointain à 6,1° et 17,2 m de corniche ; berge, passerelle et pied du mur d'en face dans `quai-est`.
-- Supposés : hauteurs, péniches, maisons des quais Voltaire et Malaquais (emprises et étages vrais, façades de trois modèles). Simplifiés : promeneurs des quais bas immobiles ; ponts, avenue Lemonnier et suite vers l'est fermés par une barrière. Reste : nuit, arrêts de bus, terrasses, B878, B879.
+- Supposés : hauteurs, péniches, maisons des quais Voltaire et Malaquais (emprises et étages vrais, façades de trois modèles). Simplifiés : promeneurs des quais bas immobiles ; ponts, avenue Lemonnier et suite vers l'est fermés par une barrière. Reste : nuit, arrêts de bus, terrasses, B878 (deux sphinx de la terrasse ; façades propres de l'hôtel de Tessé et des Beaux-Arts).
 
 ## Étude du moteur (T493, lue dans le code, rien mesuré)
 
