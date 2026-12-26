@@ -4,12 +4,13 @@ import math
 
 import atlas_monuments as AT
 import cavaliere as CV
+import cercle as CR
 import croisee as C
 import monuments as MO
 import zones_tuileries_statues as ST
 from copies import modele
 from mobilier_jardin import banc
-from repere import Repere
+from repere import Repere, bandes, dedans
 from sol_jardin import GRAIN_SABLE
 
 FER = (44, 52, 48)
@@ -31,6 +32,17 @@ class Augustin(C.Croisee):
         """Le solide d'un corps de bâtiment et son ombre au sol (`ombre` : une autre hauteur, 0 pour aucune)."""
         R.solide((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, 'zone-pavillon', h); h = h if ombre is None else ombre
         if h: self.ombre_poly([R.p(x0, y0), R.p(x1, y0), R.p(x1, y1), R.p(x0, y1)], h)
+
+    def _edifice(self, v, dessin):
+        """T554 : un édifice notable à l'emprise du relevé (`dans` : un point de son immeuble), sa masse pour les ombres, ses pieds de mur."""
+        p = self.p; c = [tuple(q) for q in p.immeubles[next(i for i in p.exclus if dedans(p.immeubles[i][0], *v['dans'][0]))][0]]
+        for xm, a, b in bandes(c, 1.5, min(q[0] for q in c), max(q[0] for q in c)): self.O.boite(xm - 0.75, a + 0.9, xm + 0.75, b - 0.9, 0, v['haut'])
+        self.ombre_poly(c, v['haut'])
+        for x0, y0, x1, y1 in dessin(self.TM, v, c): l = math.dist((x0, y0), (x1, y1)); self.murs_sol.append((x0, y0, x1, y1, (y1 - y0) / l, (x0 - x1) / l))
+
+    def v_cercle(self, v): self._edifice(v, CR.cercle)
+
+    def v_caserne(self, v): self._edifice(v, CR.caserne)
 
     def p_eglise(self, q):
         R = self.TM.R = self._place(q); MO.eglise(self.TM)

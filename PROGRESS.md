@@ -7013,3 +7013,11 @@ Inventaire du plateau. Solides ajoutés (`SUR_SCENE`, `shared/concert.ts`, repri
 `scene-solide.test.ts` : trajet depuis l'est, sommets du maillage, marches de partout en huit directions, aucune poche, chutes et titubements, montée par les côtés et le devant. Limite : on ne monte plus droit à travers un retour (on monte à côté).
 
 Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à la moitié avant du plateau (sur les 400 départs de `la-haut.test.ts`, toit et cube compris : 45 prises possibles avant, 12 après). Empreintes : seule la graine 0 de `grimpe.test.ts` bouge ('33322506' → '557c32c8'), l'ancienne revient sans les solides ; `comportements.test.ts` inchangée. Vu dans le jeu (Chrome logiciel) : depuis l'est, on monte puis on bute sur l'ampli en (74,72 ; -77,0).
+
+## T554 — Le Cercle national des armées, place Saint-Augustin (26 déc., builder-visual, branche locale `t554-cercle`)
+
+- Dessin, pièges, budgets : `docs/lieux/augustin.md`, T554 ; traits, cotes, sources, reste des notables : `docs/details-augustin.md`, « Édifices notables ».
+- Emprises lues dans le relevé : `way/67725906` est le Cercle (toute la face de la place et la rue de la Pépinière), `relation/1069978` la caserne (rue de Laborde seulement). L'ancien « immeuble militaire » couvrait les deux.
+- **Témoin** : les cinq essais de `t554-cercle.test.mjs` échouent sur le paquet v3 présenté sous le numéro 4.
+- `haussmann` rebâti contre `augustin` v4, puis remis : 1 896 128 octets et 58 048 triangles (1 897 928 et 58 181 avant), rien ne dépasse. À la fusion, rebâtir `augustin`, puis `haussmann`.
+- Aucune suite de rendu lancée (temps d'image non mesuré), rien sur iPhone.
