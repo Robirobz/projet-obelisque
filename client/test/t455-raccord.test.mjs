@@ -52,6 +52,15 @@ describe('T455 : le boulevard et sa suite vers l’ouest', () => {
     expect(court.aire.length).toBeLessThan(B.cat.aire.length);
     expect(defautsChaine(ZONES.map(z => z.nom === 'haussmann' ? court : z))).toEqual([expect.stringMatching(/^augustin : porte hors/)]);
   });
+  it('ce qu’un lieu dessine à la place de son voisin se cache quand le voisin est là : chaque pièce est nommée au catalogue', async () => {
+    const L = await Promise.all(ZONES.filter(z => z.parent && ZONES.some(p => p.nom === z.parent && p.parent)).map(z => charger(z.nom))), oublis = (z, repli) => z.paquet.mailles.map(m => m.nom).filter(m => m.startsWith('repli-') && !repli.includes(m));
+    expect(L.map(z => z.cat.nom)).toEqual(expect.arrayContaining(['augustin', 'havre', 'haussmann']));
+    for (const z of L) {
+      expect(oublis(z, z.cat.repli), z.cat.nom).toEqual([]); expect(oublis(z, z.cat.repli.slice(1)).length).toBe(1);
+      const p = await charger(z.cat.parent), loin = p.paquet.mailles.map(m => m.nom).filter(m => m.startsWith(`loin-${z.cat.nom}-`)).map(m => `zone-${p.cat.nom}-${m}`);
+      expect(loin.length).toBeGreaterThan(2); expect(loin.filter(m => !z.cat.remplace.includes(m)), z.cat.nom).toEqual([]);
+    }
+  });
   it('une voiture va du bout est du boulevard à l’église sans buter sur la jointure de deux boîtes, où il lui faut deux rayons de recouvrement (témoin : 1,5 m, elle bute)', () => {
     const aires = [B, A].flatMap(z => z.cat.aire), bute = L => { const boites = L.map(boiteAire), r = []; for (let s = -500; s <= 500; s += 0.25) if (!dansZone(...jeu(0, s), CAR_CIRCLE_R, boites)) r.push(s); return r; };
     expect(bute(aires)).toEqual([]);
