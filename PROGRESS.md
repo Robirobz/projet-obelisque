@@ -7034,8 +7034,9 @@ Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à 
 
 - Dessin, pièges, budgets : `docs/lieux/augustin.md`, T554 ; traits, cotes, sources, reste des notables : `docs/details-augustin.md`, « Édifices notables ».
 - Emprises lues dans le relevé : `way/67725906` est le Cercle (toute la face de la place et la rue de la Pépinière), `relation/1069978` la caserne (rue de Laborde seulement). L'ancien « immeuble militaire » couvrait les deux.
+- Caserne redessinée d'après quatre photos Panoramax de la rue de Laborde : la première version, à l'estime, avait un niveau de trop et une corniche 3,5 m trop haute. Cercle et caserne passés à `fait` dans `notables.json` ; B854 et B855 non pris (la statue de Déroulède est dans B857).
 - **Témoin** : les cinq essais de `t554-cercle.test.mjs` échouent sur le paquet v3 présenté sous le numéro 4.
-- `haussmann` rebâti contre `augustin` v4, puis remis : 1 896 128 octets et 58 048 triangles (1 897 928 et 58 181 avant), rien ne dépasse. À la fusion, rebâtir `augustin`, puis `haussmann`.
+- `haussmann` rebâti contre `augustin` v4, puis remis : 1 896 128 octets et 58 048 triangles (1 897 928 et 58 181 avant), rien ne dépasse (essai d'avant le dernier dessin de la caserne). À la fusion, rebâtir `augustin`, puis `haussmann`.
 - Aucune suite de rendu lancée (temps d'image non mesuré), rien sur iPhone.
 ## T555 — Les édifices notables : outil, contrôle, inventaire (26 déc., builder, branche `t555-notables`)
 

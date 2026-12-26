@@ -28,14 +28,10 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 |---|---|---|---|---|
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T551 | **Boulevard finishing**: visible barrier, ghost building, leaf shreds, cut signs, dresses | doing | builder-visual | Review of 26 Dec |
-| T552 | **Real shops under look-alike signs, whole map** (owner, 26 Dec; `docs/lieux/enseignes.md`): survey and names | doing | builder-visual | Then T553 |
-| T553 | Build T552, by street | todo | builder-visual | After T551 |
-| T554 | **Cercle national des armées**, place Saint-Augustin, from photos (owner, 26 Dec) | review | builder-visual | `augustin` v4 (`docs/lieux/augustin.md`) |
-| T555 | **Notable buildings: list, check, missing ones** (owner, 26 Dec; `docs/lieux/notables.md`) | doing | builder | All places |
 | T553 | **Real shops, rue Tronchet** (`docs/lieux/commerces.md`) | doing | builder-visual | Then T557 |
 | T556 | Split `royale` at the Madeleine | doing | builder | Before its shops |
 | T557 | Real shops: the other places | todo | builder-visual | After T553 |
-| T554 | **Cercle national des armées**, place Saint-Augustin, from photos (owner, 26 Dec) | doing | builder-visual | `augustin` |
+| T554 | **Cercle national des armées**, place Saint-Augustin, from photos (owner, 26 Dec) | review | builder-visual | `augustin` v4 (`docs/lieux/augustin.md`) |
 | T558 | **Notables around the square** (T555): US embassy, Rivoli front, Saint-Florentin, Orsay, Invalides | todo | builder-visual | `tools/lieux/concorde/notables.json` |
 | T559 | **Split `haussmann`**, then Société générale seat, Lafayette Maison | todo | builder | After T551 |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Adjust, no rewrite, stay on WebGL2. Owner's limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Done: people (T73–T78, T83, T89), trees and sky (T80, T88), ground (T81), façades (T84). Since: light, stone, far trees (T91–T95, T141), night city, far people (T250–T262), nothing hides the player (T263, T290), hero stance, ground, groups (T272, T291–T297). Now: T295 (daylight), an independent look at the people |
@@ -210,7 +206,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B825 | (T474) Original materials of the photos: 17 programs, 10 %, only if photos are withdrawn | todo |
 | B839 | (T531) `lieu`: 1.2 s waits for a barrier nobody sees | todo |
 | B840 | (T531) Open the sound before JOUER's tap | todo |
-| B856 | (T555) Notables to draw first: Saint-Augustin's dome down bd Malesherbes, Assumption (`royale`), bank seat, third store (`haussmann`, full), Rivoli, Saint-Florentin, US embassy (hub), barracks (`augustin`) | todo |
+| B856 | (T555) Notables to draw first: Saint-Augustin's dome down bd Malesherbes, Assumption (`royale`), bank seat, third store (`haussmann`, full), Rivoli, Saint-Florentin, US embassy (hub) | todo |
 | B857 | (T555) Then the rank 2 ones marked B857 in `tools/lieux/*/notables.json`: belfry, theatres, statues, Orsay, Invalides | todo |
 | B818 | (T481) Les bassins des Tuileries sont remplis de bandes de solides qui se chevauchent : un corps posé dedans (atterrissage au ballon, à vérifier) y reste, debout sur l'eau, le repoussement ayant un point fixe entre deux bandes | todo |
 
@@ -270,11 +266,10 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B380 | After T159: the pediments' tympana are flat triangles with a baked shadow; the real ones carry sculpted groups. At the game camera a tympanum is about ten pixels high, so try a relief painted in a small texture or in vertex colours on a finer mesh, judged at 30 m and from the square; no new draw call. |
 | B381 | After T159: the greenery drapes on the Tuileries wall (`verdureMur`) and the garden masses right behind it keep polygonal outlines at 25 m. A leaf fringe on their outline as for the first tree rows (T88) would soften them; alpha-tested, so to be timed on the wall view (`t111-mur`) first. |
 | B386 | `check --fast` under 1 min: still about 52 s on the Mac, 2m20 to 4m40 on GitHub. Left: computation (`alloc-nuit`, `noel-foule`, `sosies`, `chute-avant`, `alloc-noel`) and imports (8 %). `--isolate=false` on the whole suite hangs (T223); options: pure files only, fewer frames in `jauge-alloc` once the profiler's own objects are filtered out, shards in CI. | |
-| B541 | `camion-porte.test.ts` (T240) takes about 40 s alone for a 60 s limit, so `--fast` fails when two or three agents run checks at once (green alone). Shorten or split the runs; do not raise the limit first |
+| B541 | Found at the merge of T244 and T251: `camion-porte.test.ts` (T240) takes about 40 s alone and its longest case has a 60 s limit, so it fails in `--fast` when two or three agents run checks at the same time (24 Dec: red here at a load of 16, green alone and on GitHub, same commit). Make the simulated runs shorter or split them; do not raise the limit first |
 | B512 | After T241: phone in hand for the player (pose and box exist, `Pose.tel`); only the button and when it is put away are missing |
 | B522 | Found in T243: `test/lien.test.mjs` failed twice in three `--fast` runs on a loaded Mac, on two different tests (`/health` answered « not found », SIGTERM closed with 1006); 19 of 19 twice alone and green on the next run | later |
 | B574 | Found in T260: the rue Royale zone was judged on single software captures. Frame time on the views it fills most (street at y 230, flower market, back from mid-street; 80 tree copies, 206 solids) and a night look are not done: ask the owner |
 | B575 | Found in T260, tree part done by T271 (narrow copies): windows in relief north of the crossing (after B580) |
 | B595 | Zones: rue Royale railing at x 27.4 (y 560–600) and lamp at (−60.2, 596) said to cross the hero; not reproduced (T290, captures) | later |
-| B854 | Statue of Paul Déroulède, square Marcel-Pagnol (`augustin`, (119; 494)): not drawn (T554) | todo |
 | B819 | (T510) Christmas with the people pack not measured (400k triangles); hatched rink snow bank; grey stadium side walls; biathlon knock-down while aiming not handled | todo |

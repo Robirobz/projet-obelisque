@@ -221,9 +221,12 @@ def cercle(T, v, contour):
 
 
 def caserne(T, v, contour):
-    """La caserne de la Pépinière le long de la rue de Laborde : quatre niveaux réguliers, corniche, brisis d'ardoise à lucarnes."""
-    T.R = Repere(None, 0.0, 0.0, 0.0); C = Chemin([tuple(q) for q in v['pied']], [0.5] * (len(v['pied']) - 2)); R = Ruban(T, C); n = round(C.L / 3.5); l = C.L / n; Z = (0.0, 4.5, 9.0, 13.2, 16.9)
+    """La caserne de la Pépinière le long de la rue de Laborde : refends et arcs surbaissés, deux étages, corniche, une lucarne de pierre par
+    travée ; `v.portes` : première travée du pavillon aux trois grandes portes."""
+    T.R = Repere(None, 0.0, 0.0, 0.0); C = Chemin([tuple(q) for q in v['pied']], [0.5] * (len(v['pied']) - 2)); R = Ruban(T, C); n = round(C.L / 4.6); l = C.L / n; p = v['portes']
     for k in range(n):
-        for z0, z1 in zip(Z, Z[1:]): R.bande(k * l, (k + 1) * l, z0, z1, 'c-caserne')
-        if k % 2: R.bande((k + 0.26) * l, (k + 0.74) * l, 17.9, 20.0, 'c-simple', -0.55); R.bande((k + 0.2) * l, (k + 0.8) * l, 20.0, 20.5, 'plomb', -0.45, -1.6, b=(0.1, 0.3))
-    R.corniche(0, C.L, 16.9, 17.6, 0.55, pas=3.5, bouts=False); R.corniche(0, C.L, 4.4, 4.65, 0.16, 'marche', 7.0, bouts=False); R.suite(0, C.L, 17.6, 21.6, 'c-ardoise', 3.5, -0.3, -2.6); pieds = [(*a, *b) for a, b in zip(C.P, C.P[1:])]; _bouts(T, contour, pieds, 16.8); return pieds
+        a, b = k * l, (k + 1) * l
+        for z0, z1, nom in ((0, 5.2, 'c-cas-porte' if p <= k < p + 3 else 'c-cas-bas'), (5.2, 9.7, 'c-cas-noble'), (9.7, 13.5, 'c-cas-haut')): R.bande(a, b, z0, z1, nom)
+        R.bande(a + 0.32 * l, b - 0.32 * l, 14.3, 16.3, 'c-simple', -0.25); R.bande(a + 0.28 * l, b - 0.28 * l, 16.3, 16.75, 'corniche', -0.15); R.plat(a + 0.28 * l, b - 0.28 * l, -1.5, -0.15, 16.75)
+        for s, g in ((a + 0.32 * l, -1), (b - 0.32 * l, 1)): R.joue(s, g, 14.3, 16.4, -1.5, -0.25)
+    R.corniche(0, C.L, 13.5, 14.1, 0.6, pas=3.5, bouts=False); R.suite(0, C.L, 14.1, 17.8, 'c-ardoise', 3.5, -0.3, -2.0); pieds = [(*a, *b) for a, b in zip(C.P, C.P[1:])]; _bouts(T, contour, pieds, 13.5); return pieds

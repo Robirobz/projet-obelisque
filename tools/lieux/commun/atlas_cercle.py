@@ -6,11 +6,11 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-L, HAUT = 1024, 384
+L, HAUT = 1024, 416
 # nom : (pixels de large, de haut, mètres de large, de haut)
 TAILLES = {'c-travee': (128, 300, 3.9, 9.3), 'c-porte': (112, 200, 3.1, 5.9), 'c-marin': (68, 160, 1.7, 4.0), 'c-soldat': (68, 160, 1.7, 4.0), 'c-cour': (96, 224, 3.6, 8.6), 'c-noble-a': (148, 168, 4.6, 5.2),
            'c-noble-b': (122, 168, 3.8, 5.2), 'c-arche': (148, 110, 4.6, 3.4), 'c-oculus': (122, 110, 3.8, 3.4), 'c-attique': (144, 152, 4.7, 4.9), 'c-paire': (136, 72, 4.2, 2.2), 'c-etage': (136, 96, 4.2, 3.0),
-           'c-bas': (136, 98, 4.2, 3.0), 'c-cafe': (136, 88, 4.2, 3.0), 'c-nom': (376, 44, 13.4, 1.56), 'c-armes': (100, 108, 3.2, 3.4), 'c-caserne': (92, 116, 3.4, 4.3), 'c-trophee': (48, 88, 1.4, 2.6),
+           'c-bas': (136, 98, 4.2, 3.0), 'c-cafe': (136, 88, 4.2, 3.0), 'c-nom': (376, 44, 13.4, 1.56), 'c-armes': (100, 108, 3.2, 3.4), 'c-cas-bas': (108, 124, 4.5, 5.2), 'c-cas-porte': (96, 110, 4.5, 5.2), 'c-cas-noble': (108, 108, 4.5, 4.5), 'c-cas-haut': (108, 92, 4.5, 3.8), 'c-trophee': (48, 88, 1.4, 2.6),
            'c-lucarne': (112, 64, 3.5, 2.0), 'c-simple': (56, 68, 1.7, 2.1), 'c-plafond': (56, 56, 1.8, 1.8), 'c-balustre': (72, 36, 2.2, 1.1), 'c-fut': (48, 64, 1.0, 1.4), 'c-store': (56, 44, 2.0, 1.6),
            'c-lambrequin': (72, 24, 1.8, 0.6), 'c-drapeau': (48, 28, 2.4, 1.4), 'c-fanal': (24, 40, 0.3, 0.8), 'c-enseigne': (128, 26, 2.4, 0.46), 'c-ardoise': (72, 48, 3.0, 2.0), 'c-boutique': (136, 88, 4.2, 3.6)}
 PIERRE = np.array([234, 224, 204.0])
@@ -255,10 +255,22 @@ def _cour():
     return c.fin(ao=(5, 12), suie=0.2)
 
 
-def _caserne():
-    """Un étage de la caserne de la Pépinière (3,4 × 4,3 m) : fenêtre à petits bois dans son chambranle, fronton plat, bandeau."""
-    c = _champ('c-caserne', 82, PIERRE * np.array([0.97, 0.96, 0.95])); c.assises(0.45, 1.1, ton=0.03); m = 1.7; c.moulures(((0, 0.3, 7), (0.3, 0.42, 3))); c.pan(m - 0.82, 0.75, m + 0.82, 3.3, 5); c.pan(m - 1.0, 3.3, m + 1.0, 3.55, 11); c.pan(m - 0.95, 0.62, m + 0.95, 0.8, 9)
-    _fenetre(c, (np.abs(c.x - m) < 0.6) & (c.y > 0.85) & (c.y < 3.1), m - 0.6, m + 0.6, 0.85, 3.1, 2, 2.3, 0.4); return c.fin(ao=(5, 12), suie=0.22)
+def _caserne(nom):
+    """Travée de 4,5 m de la caserne de la Pépinière. `c-cas-bas` : refends et baie en arc surbaissé à clé ; `c-cas-porte` : grande porte sombre
+    du pavillon ; `c-cas-noble` : bandeau, fenêtre à petits bois sous sa corniche ; `c-cas-haut` : fenêtre simple."""
+    c = _champ(nom, 82, PIERRE * np.array([1.0, 0.985, 0.95])); m = 2.25; h = TAILLES[nom][3]; d = np.abs(c.x - m); arc = lambda l, y0, ys: (d < l) & (c.y > y0) & (c.y < ys + 0.2 * l * (1 - (d / l) ** 2))
+    if nom in ('c-cas-bas', 'c-cas-porte'):
+        l, ys, y0 = (0.72, 3.45, 1.05) if nom == 'c-cas-bas' else (1.5, 3.7, 0.0); c.pan(0, 0, 4.5, 0.5, 4)
+        for k in range(1, 10): c.pan(0, 0.5 + 0.45 * k - 0.03, 4.5, 0.5 + 0.45 * k + 0.03, -5)
+        c.met(arc(l + 0.32, y0 - 0.12, ys + 0.3), 4); [c.boudin((m * c.mx, (ys + 0.2 * l) * c.mz), ((m + g * 0.3) * c.mx, (ys + 0.95) * c.mz), 3, 3, 3, 0, 0.5, 0.3) for g in (-1, 0, 1)]; c.pan(m - 0.17, ys + 0.12 * l, m + 0.17, ys + 0.95, 9)
+        if nom == 'c-cas-bas': _fenetre(c, arc(l, y0, ys), m - l, m + l, y0, ys + 0.14, 2, 2.75, 0.3); c.pan(m - 0.9, 0.9, m + 0.9, y0, 8)
+        else: c.met(arc(l, 0, ys), -12, np.array([26, 30, 38.0])); [c.pan(m + a - 0.03, 0.05, m + a + 0.03, 3.6, -7, np.array([44, 49, 58.0])) for a in (-1.44, -0.72, 0, 0.72, 1.44)]; c.pan(m - 1.5, 2.75, m + 1.5, 2.9, -6, np.array([44, 49, 58.0]))
+        c.moulures(((h - 0.36, h - 0.24, 5), (h - 0.24, h, 11)))
+    else:
+        c.assises(0.55, 1.7, ton=0.02); haut = nom == 'c-cas-haut'; y0, y1 = (0.95, 3.4) if haut else (0.4, 3.15); c.pan(m - 0.86, y0 - 0.02, m + 0.86, y1 + 0.24, 5); c.pan(m - 0.95, y0 - 0.16, m + 0.95, y0, 8)
+        if not haut: c.pan(m - 0.95, y1 + 0.24, m + 0.95, y1 + 0.48, 3); c.pan(m - 1.12, y1 + 0.48, m + 1.12, y1 + 0.7, 14)
+        _fenetre(c, (d < 0.62) & (c.y > y0) & (c.y < y1), m - 0.62, m + 0.62, y0, y1, 2, y1 - 0.75, 0.35); q = (d < 0.62) & (c.y > y0) & (c.y < y1 - 0.8) & (np.abs((c.y - y0) % 0.62) < 0.05); c.met(q, -5, MENUISERIE * 0.9); _garde(c, m - 0.66, m + 0.66, y0, y0 + 0.42)
+    return c.fin(ao=(4, 10), suie=0.08)
 
 
 def _plafond():
@@ -291,6 +303,6 @@ def _drapeau():
 def coller(im, y0):
     """Dessine tous les morceaux dans l'image `im`, sous la ligne `y0`."""
     fab = {'c-travee': _travee, 'c-porte': _porte, 'c-marin': lambda: _statue('c-marin', 0), 'c-soldat': lambda: _statue('c-soldat', 1), 'c-cour': _cour, 'c-noble-a': lambda: _noble('c-noble-a', 1), 'c-noble-b': lambda: _noble('c-noble-b', 0), 'c-arche': _arche, 'c-oculus': _oculus,
-           'c-attique': _attique, 'c-paire': _paire, 'c-etage': _etage, 'c-bas': _bas, 'c-cafe': _cafe, 'c-nom': _nom, 'c-armes': _armes, 'c-caserne': _caserne, 'c-trophee': _trophee, 'c-lucarne': lambda: _lucarne('c-lucarne', 2), 'c-simple': lambda: _lucarne('c-simple', 1),
+           'c-attique': _attique, 'c-paire': _paire, 'c-etage': _etage, 'c-bas': _bas, 'c-cafe': _cafe, 'c-nom': _nom, 'c-armes': _armes, **{n: lambda n=n: _caserne(n) for n in ('c-cas-bas', 'c-cas-porte', 'c-cas-noble', 'c-cas-haut')}, 'c-trophee': _trophee, 'c-lucarne': lambda: _lucarne('c-lucarne', 2), 'c-simple': lambda: _lucarne('c-simple', 1),
            'c-plafond': _plafond, 'c-balustre': _balustre, 'c-fut': _fut, 'c-store': _store, 'c-lambrequin': _lambrequin, 'c-drapeau': _drapeau, 'c-ardoise': _ardoise, 'c-fanal': _fanal, 'c-enseigne': _enseigne, 'c-boutique': _boutique}
     for n, (x, y, w, h) in ranger().items(): i = fab[n](); assert i.size == (w, h), n; im.paste(i, (x, y + y0))

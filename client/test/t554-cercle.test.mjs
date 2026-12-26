@@ -47,8 +47,8 @@ describe('le Cercle national des armées', () => {
     const murs = sommets(paquet.mailles.filter(m => /^augustin-(murs|pierre)/.test(m.nom)).map(m => m.nom));
     expect(murs.filter(p => Math.abs(p[0]) < 28 && p[1] > -3 && p[1] < 6)).toEqual([]);
   });
-  it('la caserne de la Pépinière : corniche à 17,6 m rue de Laborde, plus basse que le Cercle', () => {
+  it('la caserne de la Pépinière : trois niveaux et un brisis rue de Laborde, neuf mètres sous le faîte du Cercle', () => {
     const h = M.reduce((m, p) => Math.hypot(p[3] - 111, p[4] - 432) < 6 ? Math.max(m, p[2]) : m, 0);
-    expect(h).toBeGreaterThan(20); expect(h).toBeLessThan(22);
+    expect(h).toBeGreaterThan(17.3); expect(h).toBeLessThan(18.3);
   });
 });
