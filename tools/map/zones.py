@@ -119,7 +119,7 @@ def royale(src, P):
     S = dict(y1=y1, t0=t0, t1=t1, fin=fin, sw=-front(w, t0 - 2), se=front(e, t0 - 2), nw=-front(w, fin - 2), ne=front(e, fin - 2))
     solides, trott, mailles, textures, mats, mobilier, inst = R.construire(S)
     sim = {'aire': boites, 'solides': solides, 'trottoirs': trott}
-    vie = {'gens': [], 'garees': [], 'mobilier': mobilier}
+    vie = {'gens': [], 'garees': [], 'mobilier': mobilier, 'velos': R.VELOS}
     return sim, vie, mailles, textures, mats, {'ouest': w, 'est': e, 'carrefour': [t0, t1], 'fin': fin}, inst
 
 

@@ -50,6 +50,7 @@ FOND_MUR = (18.0, 405.0)                           # T284 : point du sol dont le
 PLATANES_Y = 470.0                                 # T284 : au sud, les houppiers de la rue ; au nord, ceux de la place, par côté
 # grain de sel (comme zones_tuileries.py) : un champ que la page ne lit pas ; le changer quand le base64 du paquet contient par hasard un nom que docs.mjs interdit
 SEL = 1
+VELOS = [[-40.3, 627.3, 0.0], [-40.5, 629.3, 0.0], [-40.35, 631.3, 0.0]]   # T563 : vélos garés entre les arceaux, [x, y, cap] : le jeu les pose (`vie.velos`)
 COUPE_Y = 536.0                                    # T282 : plan qui sépare les blocs de mobilier et d'église (au nord de la caméra des vues de retour)
 # T302 (B651), relevé d'OpenStreetMap au nord de l'église : piste cyclable en travers de la dalle (axe, demi-largeur), arrêtée au
 # bord droit de la dalle du paquet ; voie de service du parc souterrain (x ouest, x est, fond de la trémie, bouche, dalle de couverture) :
@@ -279,11 +280,11 @@ def construire(S):
     # feux, la traversée cyclable (4,1), six arceaux à vélos (-40,4 ; 629,3 ; T383 : l'autre groupe barrait la rue Tronchet), la bouche de métro
     # (60,8 ; 622,7) et son ascenseur (60,2 ; 630,4) sur le trottoir est. Le relevé n'y donne ni arbre, ni banc, ni kiosque.
     mobilier_nord(MR)
-    D2 = deux_roues(F); arceau, velo, scooter = D2.arceau, D2.velo, D2.scooter
+    D2 = deux_roues(F); arceau, scooter = D2.arceau, D2.scooter
     for k in range(6): arceau(-40.4, 626.8 + k, False)
-    velo(-40.3, 626.92, False, (176, 48, 44)); velo(-40.5, 628.7, False, (60, 84, 120)); velo(-40.35, 630.92, False, (206, 200, 188))
     for k, c in enumerate(((54, 58, 64), (150, 40, 40), (212, 208, 198))): scooter(-40.6, 633.4 + 0.85 * k, False, c)
-    solide(-40.4, 629.3, 1.0, 3.0, 'zone-borne', 1.0); solide(-40.6, 634.25, 0.9, 1.3, 'zone-borne', 1.0)
+    for k in range(6): solide(-40.4, 626.8 + k, 0.4, 0.06, 'zone-borne', 0.9)      # T563 : un par arceau, on passe entre eux jusqu'aux vélos (VELOS)
+    solide(-40.6, 634.25, 0.9, 1.3, 'zone-borne', 1.0)
     # bouche de métro et son ascenseur ; voie de service du parc souterrain (T302, B651)
     V.bouche_metro(F, solide, 61.3, 622.7); V.edicule(F, solide, 60.3, 630.4)
     V.rampe(F, solide, *RAMPE)
