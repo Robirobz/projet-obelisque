@@ -3,6 +3,7 @@
 import { foot } from '../../src/tuning';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import * as THREE from 'three';
 import { nomPaquet, ZONES } from '@shared/zones';
 import * as Lieux from '@shared/lieux';
@@ -30,7 +31,8 @@ export async function charger(nom) {
   const fichier = path.join(DOSSIER, nomPaquet(cat));
   const texte = fs.readFileSync(fichier, 'utf8');
   const brut = await decompresser(deBase64(texte));
-  return { cat, paquet: lirePaquet(brut.slice(), cat, texte.length), relire: () => lirePaquet(brut.slice(), cat, texte.length) };
+  // `gzip` : ce que le téléphone télécharge, le site servant ces fichiers de texte compressés (niveau 6, celui d'un serveur ordinaire)
+  return { cat, paquet: Object.assign(lirePaquet(brut.slice(), cat, texte.length), { gzip: zlib.gzipSync(texte, { level: 6 }).length }), relire: () => lirePaquet(brut.slice(), cat, texte.length) };
 }
 
 // faux canevas : le lointain et les palais de la place se construisent sans navigateur (leurs textures ne sont pas lues ici)
@@ -63,8 +65,8 @@ export function place() {
     noms = new Set();
     for (const s of [scene, d.scene]) { s.updateMatrixWorld(true); s.traverse(o => {
       noms.add(o.name);
-      // le panorama peint n'est pas une pièce posée au sol
-      if (!o.isMesh || o.isInstancedMesh || o.name === 'lointain-panorama') return;
+      // le panorama peint n'est pas une pièce posée au sol ; `lieux-loin` redit les pièces remplaçables, déjà là sous leur nom
+      if (!o.isMesh || o.isInstancedMesh || o.name === 'lointain-panorama' || o.name === 'lieux-loin') return;
       pieces.push({ nom: o.name, geo: o.matrixWorld.equals(new THREE.Matrix4()) ? o.geometry : o.geometry.clone().applyMatrix4(o.matrixWorld) });
     }); }
   } finally { Object.assign(globalThis, avant); }
