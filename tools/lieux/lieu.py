@@ -4,6 +4,7 @@
   python3 tools/lieux/lieu.py <nom> [--releve]          # reconstruit le paquet et shared/lieux/ (--releve : retélécharge d'abord)
   python3 tools/lieux/lieu.py <nom> --nouveau --style rue|boulevard|jardin --cadre x0,x1,y0,y1 [--porte x,y,nx,ny] [--releve]
   python3 tools/lieux/lieu.py --catalogue               # ne refait que shared/lieux/ (aucun relevé)
+  python3 tools/lieux/lieu.py <nom>|concorde --notables # édifices notables du relevé brut (docs/lieux/notables.md) ; ne bâtit rien
 
 Repère du jeu : origine = obélisque, x vers le jardin, y vers la Madeleine, mètres. Il faut numpy et pillow (avec WebP).
 LIEUX_RACINE=<dossier> : la fiche, le catalogue et le paquet sont écrits là, hors du jeu (essai)."""
@@ -70,12 +71,16 @@ def lancer(*args):
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument('nom', nargs='?'); a.add_argument('--releve', action='store_true'); a.add_argument('--nouveau', action='store_true'); a.add_argument('--catalogue', action='store_true')
+    a.add_argument('nom', nargs='?'); a.add_argument('--releve', action='store_true'); a.add_argument('--nouveau', action='store_true'); a.add_argument('--catalogue', action='store_true'); a.add_argument('--notables', action='store_true')
     liste = lambda s: [float(v) for v in s.split(',')]
     a.add_argument('--cadre', type=liste); a.add_argument('--porte', type=liste); a.add_argument('--hauteur', type=float, default=20.0); a.add_argument('--style', choices=('rue', 'boulevard', 'jardin'), default='rue')
     o = a.parse_args()
     if o.catalogue: F.generer(); return
     if not o.nom: a.error('nom du lieu attendu')
+    if o.notables:
+        import notables as N
+        if o.releve and o.nom == 'concorde': N.releve(o.nom)
+        N.lancer(o.nom); return
     if o.nouveau:
         if not o.cadre: a.error('--nouveau demande --cadre')
         nouveau(o.nom, o.cadre, o.porte, o.style, o.hauteur)
