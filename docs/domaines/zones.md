@@ -1,6 +1,6 @@
 # Domain: zones beyond the square
 
-To ADD a place: the orchestrator follows the skill `.claude/skills/ajouter-un-lieu/SKILL.md`. Rules in force, under 16,000 bytes (`docs.mjs`): one place's passes, figures and limits go to `docs/lieux/`, searched with `grep`, never read in full: `moteur.md` (engine, life cycle, gate, far scenery, server), `royale.md`, `tuileries.md`, one per place. A new rule: one line here, its story there, same commit.
+To ADD a place: the orchestrator follows the skill `.claude/skills/ajouter-un-lieu/SKILL.md`. Rules in force, under 16,000 bytes (`docs.mjs`): one place's passes, figures and limits go to `docs/lieux/`, by `grep` only: `moteur.md` (engine, life cycle, gate, far scenery, server), `royale.md`, `tuileries.md`, one per place. A new rule: one line here, its story there, same commit.
 
 ## What a zone is
 
@@ -92,13 +92,13 @@ A zone with a `parent` opens from inside it; `liens` adds gates to other zones (
 
 ## How to add a zone
 
-The place is a file, not code (`docs/lieux/fiche.md`; control: `controle.md`).
+The place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). Notable buildings: `notables.md`; shop signs: `enseignes.md`.
 
-0. Facts first: a details document like `docs/details-royale-tuileries.md`; raw downloads are never committed. Keep the OpenStreetMap credit. Licences and credits: `CLAUDE.md` §3. No name, sign or poster.
-1. New place: `python3 tools/lieux/lieu.py <nom> --nouveau --cadre x0,x1,y0,y1 --porte x,y,nx,ny --releve` writes a draft `tools/lieux/<nom>/fiche.json` (survey, ground, buildings, street furniture). Then edit the fiche (door, area, height, `vie.pelouses`).
+0. Facts first: a details document like `docs/details-royale-tuileries.md`; raw downloads never committed. Licences, credits: `CLAUDE.md` §3. No name, sign or poster.
+1. New place: `python3 tools/lieux/lieu.py <nom> --nouveau --cadre x0,x1,y0,y1 --porte x,y,nx,ny --releve` writes a draft `tools/lieux/<nom>/fiche.json` (survey, ground, buildings, furniture). Then edit it (door, area, height, `vie.pelouses`).
 2. Build: `python3 tools/lieux/lieu.py <nom>` writes the pack `client/public/zones/<nom>-v<n>.txt`, the generated `shared/lieux/<nom>.ts` and the report. After a fiche change outside the pack: `python3 tools/lieux/lieu.py --catalogue` (no survey). Bump `paquet.version` at each pack change.
 3. Never edit `shared/zones.ts` or `shared/lieux/` by hand: `shared/zones.ts` only gathers the generated entries (`ZONES`, `ROYALE_MURS`).
-4. Control from the first pack, before any detail pass: `node test/lieu.mjs <nom>` (from `client/`; no name means every zone). Its failing rules name the fix; a true accepted defect goes in `client/test/lieu/exceptions.mjs`.
+4. Control from the first pack, before any detail pass: `node test/lieu.mjs <nom>` (from `client/`; no name means every zone). Failing rules name the fix; an accepted defect goes in `client/test/lieu/exceptions.mjs`.
 5. `lieux.test.mjs` (in `--fast`) fails if the generated catalogue or a pack does not follow its fiche. `lieu.test.mjs` runs the same control in vitest.
 6. Looking at your own work is free (`CLAUDE.md` §7), test suites are not: `node test/lieu.mjs <nom> --court` (5 views, under 1 min) or `--vue x,y,cap` (yours, repeatable); `--images` is all 12 (over 2 min). `npm run check -- --lieu <nom>` is the loop (under 1 min). `deploy/publication.mjs` lists the packs itself.
 7. Its history goes in `docs/lieux/<nom>.md`, not here.
