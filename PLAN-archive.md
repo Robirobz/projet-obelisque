@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 26 Dec: T561, list of notables of `champs`, checked against photos; the wrong or missing ones are B864 (T562) and B865.
 - 26 Dec: T555, list of notable buildings for six places and the square (`tools/lieux/<nom>/notables.json`), tool `--notables`, a test refuses a place without its list; the missing ones become T554, T558, T559, B856, B857.
 - 26 Dec: T550, places load earlier by time left and heading; a barrier still shut brakes a car without damage. Two late turns still stop the car (Tronchet to the west gate at 50 km/h; third open place refused, memory). iPhone and frame time not verified.
 - 26 Dec: T552, survey of the real shops of six places, look-alike names, 32 signs, cost and order (`docs/lieux/commerces.md`).
