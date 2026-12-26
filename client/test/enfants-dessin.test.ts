@@ -89,6 +89,15 @@ describe('le vêtement suit le corps', () => {
       } } }
     console.log('étirement', pire.toFixed(3), ou, vues); expect(vues).toBeGreaterThan(3000); expect([...ponts]).toEqual([]); expect(pire, ou).toBeLessThan(0.17);
   });
+  it('T551 : le dos de la jupe pend sous les hanches dans toutes les poses, penchée comprise : l\'ourlet ne file pas en pointe sous les cuisses', () => {
+    let pire = 0, ou = '', penchees = 0;
+    for (let v = 0; v < VITRINES.length; v++) for (const d of [2, 9]) { devant(v, d);
+      for (let k = 0; k < 30; k++) { image(600 + k * 0.41); for (const p of GENS) if (p.v === v) for (const { rang, geo, os } of vue.enfants.pieces(p.n)) { if (rang !== 13 && rang !== 14) continue;
+        const A = geo.getAttribute('position').array, O = geo.getAttribute('aOs').array, W = geo.getAttribute('aPoids').array, N = A.length / 9 - 1; if (p.role === PENCHE) penchees++;
+        const S = (q: number) => { const s = [0, 0, 0]; for (let a = 0; a < 3; a++) for (let m = 0; m < 2; m++) { const u = O[q * 2 + m] * 12 + a * 4, w = m ? 1 - W[q] / 255 : W[q] / 255; s[a] += w * (os[u] * A[q * 3] + os[u + 1] * A[q * 3 + 1] + os[u + 2] * A[q * 3 + 2] + os[u + 3]); } return s; };
+        for (let i = 0; i < N; i++) { if (Math.cos(i / N * 2 * Math.PI) > -0.7) continue; const h = S(i * 3 + 1), b = S(i * 3 + 2), e = Math.hypot(b[0] - h[0], b[2] - h[2]); if (e > pire) { pire = e; ou = `personne ${p.n}, rôle ${p.role}`; } } } } }
+    expect(penchees).toBeGreaterThan(20); expect(pire, `écart de l'ourlet aux hanches, ${ou}`).toBeLessThan(0.06);
+  });
 });
 
 describe('le regard', () => {

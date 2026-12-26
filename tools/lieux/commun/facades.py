@@ -49,6 +49,7 @@ class Facades:
     du comble de l'ordonnance 'S' ; `comble` : recul et hauteur du comble des immeubles 'N' ; `porte` : place de la première porte cochère."""
     def __init__(self, O, F, rebond=0.4, ordre=(16.0, 19.5, 2.3), comble=(2.0, 3.3), porte=30.9):
         self.O, self.F, self.ordre, self.comble, self.porte = O, F, ordre, comble, porte
+        self.isole = False                                                         # T551 : façade seule, sans immeuble du relevé derrière elle
         self.pignon = lambda a, b: True                                           # T402 : ce pignon, de `a` à `b`, est-il à dessiner ?
         self.P = ReliefRenvoi(O, PIERRE_SOLEIL, RENVOI, rebond)
         self.M = M = Murs(O, A.AL, A.AH)
@@ -142,13 +143,14 @@ class Facades:
             for s_, v in ((sa, (-tx, -ty, 0)), (sb, (tx, ty, 0))): F.plan([p(s_, 0, 0), p(s_, pr, 0), p(s_, pr, z1), p(s_, 0, z1)], c, v, 0.8)
         def comble(sa, sb, h, f, rec, c0, c1, ardoise, ua, ub):
             """Brisis (ardoise à lucarnes ou zinc), terrasson et pignons d'un immeuble."""
+            bas = h if relief else 0.0 if self.isole else 12.0                          # T551 : sous le pignon d'une façade nue, un mur jusqu'aux voisins, jusqu'au sol si elle est seule (il flottait, l'horizon peint dessous)
             zb, hb = (A.Z_ARDOISE, A.H_ARDOISE) if ardoise else (A.Z_ZINC, A.H_ZINC)
             M.soleil.face([p(sa, -0.3, h + 0.02), p(sb, -0.3, h + 0.02), p(sb - c1 * rec, -rec, f), p(sa + c0 * rec, -rec, f)], (nx * 0.87, ny * 0.87, 0.5),
                           uv=[(ua / AL, zb / AH), (ub / AL, zb / AH), (ub / AL, (zb + hb) / AH), (ua / AL, (zb + hb) / AH)])
             MUR_SOLEIL.face([p(sa + c0 * rec, -rec, f), p(sb - c1 * rec, -rec, f), p(sb - c1 * rec, -toit, f), p(sa + c0 * rec, -toit, f)], (0, 0, 1),
                           uv=[(0, A.Z_ZINC / AH), ((sb - sa) / AL, A.Z_ZINC / AH), ((sb - sa) / AL, (A.Z_ZINC + A.H_ZINC) / AH), (0, (A.Z_ZINC + A.H_ZINC) / AH)])
             for bout, coupe, v in ((sa, c0, (-tx, -ty, 0)), (sb, c1, (tx, ty, 0))):   # pignon de pierre là où le comble ne tourne pas
-                if not coupe: P.plan([p(bout, -0.3, h), p(bout, -rec, f), p(bout, -toit, f), p(bout, -toit, h)], PIERRE, v, 0.92)
+                if not coupe: P.plan([p(bout, -0.3, bas), p(bout, -0.3, h), p(bout, -rec, f), p(bout, -toit, f), p(bout, -toit, bas)] if bas < h and (self.isole or self.pignon(p(bout, 0, 0), p(bout, -toit, 0))) else [p(bout, -0.3, h), p(bout, -rec, f), p(bout, -toit, f), p(bout, -toit, h)], PIERRE, v, 0.92)
         def souches(sa, sb, f, rec, pas, dec):
             k = 0; sc = sa + dec
             while sc < sb - 1.0:                                                 # souches de brique et de pierre en travers du toit, aux mitoyens

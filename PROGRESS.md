@@ -6829,7 +6829,6 @@ Décisions, chiffres et limites : `docs/lieux/augustin.md` et `docs/lieux/haussm
 - **Numéros de façades** : les fronts ajoutés décalaient les tirages de tous les suivants ; `t389` et `t402` l'ont vu (0,50 et 0,65 des sommets communs au lieu de 0,99). `graines` (`brouillon.py`) reprend ceux de la construction d'avant.
 - **`rangees`** (`plan_lieu.py`) fondait un long front en un immeuble quand son plus long mur n'était pas le premier : `fronts_par_immeuble`, par fiche, pour ne pas redessiner les autres lieux.
 - **Fusion** de T444, T456, T458 et T480 dans la branche : `augustin` se charge avec le nouvel écran, sans erreur de page.
-- **Poids total** : 15 083 269 octets téléchargés à la première passe, limite 15 000 000. Champs `pas` et `pas_sol`. **14 951 888 octets à la fin : la marge est mince pour le prochain lieu.**
 - **Poids total** : 15 083 269 octets téléchargés à la première passe, limite 15 000 000. Champs `pas` et `pas_sol`. **14 952 032 octets à la fin : la marge est mince pour le prochain lieu.**
 - **`t426`** : le plafond du boulevard passe de 0,13 à 0,15. Les 14 poses sont tirées à intervalles réguliers dans l'aire ; agrandie, elle en met une à (70 ; 1054), où le paquet v7 donnait déjà 0,1495, contre 0,1301 ici. La façade y change donc un peu vite, avant comme après T455 ; pas corrigé.
 - Pas lancés, sans accord du propriétaire : `regression`, `multi`, `ab`, `perf`, `--impact`, `--profond`.
@@ -6974,3 +6973,12 @@ Au tiers (±30 %) et aux deux tiers (±25 % ou 2 s), les douze chargements « ap
 - Lieu en zone enchaînée, porte parente en vue : la parente (rang plus bas) chargeait d'abord, puis `libre` la comptait et la zone du joueur ne chargeait jamais (15 s, départ sur la place). Et `E.vise` faisait passer la porte suivante pour voulue : `depassee` abandonnait la parente à chaque pas. Correctifs dans `zones.ts` : la parente n'est voulue qu'une fois la zone du joueur inscrite ; rien ne cède tant que `vise >= 0`.
 - Trouvé par la sonde sans `?zones=1` : l'unité `lieu` durait 15,0 s (plafond) aux trois lieux, à une tranche de 4 ms par image rendue en logiciel, et (-121 ; 1171) retombait sur la place. Tranches de 50 ms derrière l'écran : 10,3 s en (0 ; 720), 9,2 s en (-121 ; 1171), 7,5 s en (-10 ; 1030), les trois reposés au lieu retenu (11,3, 9,4 et 7,9 s après fusion de T472 et T474 ; Chrome, rendu logiciel, 844 × 390, images datées à 60 i/s jusqu'à « prêt » pour que le calibrage ne tombe pas au minimum, une passe). Sans ce leurre : finesse au minimum, départ sur la place, souvenir intact.
 - Tests : `zones-chaine.test.mjs`, « reprise au dernier lieu » (5) ; sur le code de la PR #236, 3 échouent ; chaque correctif retiré seul en fait échouer au moins un.
+
+## T551 — Finitions du boulevard, d'après la relecture (26 déc., builder-visual, branche locale `t532-finitions`)
+
+Décisions et causes : `docs/lieux/haussmann.md`, T551. Paquets `haussmann` v10, `augustin` v4, `havre` v8, `tronchet` v10, `royale` v23.
+
+- **Fantôme, cause trouvée par lancer de rayon dans le paquet** : rien au cap 160 sous 23 m, un pignon de comble au-dessus. Coupes horizontales à 8, 14 et 23,5 m depuis une grille de l'aire (496 poses à Saint-Augustin) : 328 vues d'un toit flottant vers (-444 ; 1068), 198 vers (-408 ; 816), 102 vers (-672 ; 768) avant ; après la première passe, 0, 66 et 0 ; les 66 (un demi-degré de large) venaient des façades nues adossées à un immeuble, traitées ensuite (pignon depuis 12 m), pas recomptées.
+- **Clôtures, essayé puis refusé** : joindre aussi les bouts qui forment un angle. Les clôtures pivotaient, `marche-mur-invisible` rouge dans trois lieux (83 cases en un point).
+- **Jupe** : l'essai de 17 cm mesurait l'allongement des arêtes, pas la forme. Penchée, l'enfant garde le bassin droit et avance les cuisses ; l'ourlet, porté à 65 % par les cuisses, passait dessous. Il tient au bassin derrière, aux cuisses devant. L'écart de l'ourlet aux hanches, vu de dessus, était de 11,4 cm ; l'essai le borne à 6 cm et échoue sur l'ancien code.
+- **Durée** : un tour de paquets a pris 5 à 12 min, la machine étant partagée (charge 12 à 20 sur 4 cœurs).
