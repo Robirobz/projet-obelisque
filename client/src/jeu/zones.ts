@@ -2,7 +2,7 @@
 // (finesse au minimum, banc, nuit ; T196 : plus les paquets photo et personnes) et ce qui oblige à fermer (passage, autre
 // monde, banc, serveur en ligne qui ne connaît pas les zones). `?zones=0` les coupe ; `?zones=1` charge sans attendre la finesse (tests). Peu d'imports, et aucun
 // accès au monde avant la première image : des essais chargent le pas avec un monde factice.
-import { AIRES, NIVEAU, PARENT, porteEnVue, rangEn, zoneOuverte, ZONES } from '@shared/zones';
+import { AIRES, porteEnVue, PORTES, rangEn, zoneOuverte, ZONES } from '@shared/zones';
 import { GRILLE } from '@shared/world';
 import type { Object3D } from 'three';
 import { animerGrille } from '../decor/portail';
@@ -64,12 +64,13 @@ export function imageDesZones(paquets: boolean, finesseMin: boolean, envoi: bool
   if (voute) voute.position.set(decalageCiel(camera.position.x), 0, decalageCiel(camera.position.z));
   imagePlaceLoin(camera);   // T193 : le petit mobilier de la place s'efface par la distance, vu d'une zone
 }
-/** T481, avant le départ : ouvre la zone où est (x, y), et sa parente si sa porte se voit de là. Rend la main quand elles sont
+/** T481, avant le départ : ouvre la zone où est (x, y), et sa parente (ou une zone liée) si leur porte se voit de là. Rend la main quand elles sont
  *  ouvertes, quand la sienne a échoué ou n'a pas le droit de charger, ou au bout d'ATTENTE_MS ; sans effet sur la place. */
 const ATTENTE_MS = 15000;
 export async function chargerZonesDe(x: number, y: number, paquets: () => boolean, finesseMin: () => boolean, image: () => Promise<void>): Promise<void> {
   const k = rangEn(x, y, -1); if (k < 0) return;
-  const p = NIVEAU[k] > 1 && porteEnVue(x, y, ZONES[k]) ? PARENT[k] : -1, ou = { x, y, vx: 0, vy: 0 }, fin = performance.now() + ATTENTE_MS;
+  // T500 : la première de ses portes (celle de la parente d'abord, puis les liens) que l'on voit de là
+  const d = PORTES.find((q, i) => q.a >= 0 && (i === k || (i >= ZONES.length && (q.a === k || q.b === k))) && porteEnVue(x, y, q)), p = !d ? -1 : d.a === k ? d.b : d.a, ou = { x, y, vx: 0, vy: 0 }, fin = performance.now() + ATTENTE_MS;
   const attendue = (j: number) => j >= 0 && !zoneOuverte(ZONES[j].nom) && etatZones()[j].etat !== 'echec';
   viserZones(k, p);
   try {

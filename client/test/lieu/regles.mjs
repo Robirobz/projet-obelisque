@@ -3,7 +3,7 @@
 // exceptions connues (`exceptions.mjs`), plus grand étant pire.
 import { staticGap } from '@shared/world';
 import { boiteAire, ZONES } from '@shared/zones';
-import { defautsChaine } from './chaine.mjs';
+import { defautsChaine, liens } from './chaine.mjs';
 import { garer } from '@shared/comportements/vie-zones';
 import { glisseMur, dansBoite, PRES_MIN } from '../../src/zones/camera-mur';
 import { niveauModele } from '../../src/zones/inst';
@@ -248,6 +248,8 @@ function raccord(k) {
     points: faux.slice(0, 5).map(e => { const p = e.n * 8 + 4; return pt(cat.x + cat.nx * p, cat.y + cat.ny * p, `côté ${e.cote} : ${e.plan.toFixed(2)} m, faîte ${e.h[0].toFixed(1)} / ${e.h[1].toFixed(1)}`); }),
     aide: 'reprendre les cotes du lointain (shared/zones.ts, decor/palais.ts, lointain.ts) ou les corriger des deux côtés' };
 }
+/** Ordre du catalogue : un parent avant ses enfants. */
+const RANG = z => { const n = HORS_JEU.indexOf(z); return n < 0 ? HORS_JEU.length : n; };
 function catalogue(k) {
   const { cat, paquet } = k, faux = [];
   if (paquet.nom !== cat.nom || paquet.version !== cat.version) faux.push(`paquet ${paquet.nom} v${paquet.version}, catalogue ${cat.nom} v${cat.version}`);
@@ -256,12 +258,16 @@ function catalogue(k) {
   const noms = nomsPlace();
   // T381 : une zone d'une chaîne (les pièces du paquet parent, `zone-<parent>-…`, se voient dans le jeu), ses maillages convenus
   // T387 : un lieu hors du jeu se juge avec ceux de ses parents qui le sont aussi
-  const suite = [cat]; for (let p; (p = HORS_JEU.find(z => z.nom === suite[0].parent));) suite.unshift(p);
+  // T500 : et avec ceux que ses liens nomment, leurs parents compris
+  const suite = []; for (const file = [cat.nom]; file.length;) { const z = [cat, ...HORS_JEU].find(q => q.nom === file[0]); file.shift(); if (!z || suite.includes(z)) continue; suite.push(z); file.push(z.parent, ...(z.liens ?? []).map(l => l.avec)); }
+  const tous = [...ZONES.filter(z => !suite.includes(z)), ...suite.sort((a, b) => RANG(a) - RANG(b))];
   // T494 : les voitures garées de ce paquet-ci (une copie des solides : `garer` y ajoute les leurs)
   const garees = nom => nom === cat.nom && garer({ ...paquet.sim, solides: [...paquet.sim.solides] }, paquet.vie, cat).length > 0;
-  faux.push(...defautsChaine(ZONES.some(z => z.nom === cat.nom) ? ZONES : [...ZONES, ...suite], garees).filter(t => t.startsWith(`${cat.nom} :`)));
+  faux.push(...defautsChaine(ZONES.some(z => z.nom === cat.nom) ? ZONES : tous, garees).filter(t => t.startsWith(`${cat.nom} :`)));
   if (cat.parent) for (const n of ['porte', ...cat.repli ?? []]) if (!paquet.mailles.some(m => m.nom === n)) faux.push(`maillage ${n} absent du paquet`);
   for (const e of ZONES) if (e.parent === cat.nom && !paquet.mailles.some(m => m.nom === `porte-${e.nom}`)) faux.push(`barrière porte-${e.nom} absente du paquet`);
+  // T500 : à la porte d'un lien, chacun des deux paquets dessine sa barrière au nom de l'autre
+  for (const { a, b } of liens(tous)) if (a && (a.nom === cat.nom || b.nom === cat.nom)) { const n = `porte-${(a.nom === cat.nom ? b : a).nom}`; if (!paquet.mailles.some(m => m.nom === n)) faux.push(`barrière ${n} absente du paquet`); }
   for (const n of cat.remplace) if (!n.startsWith('zone-') && !noms.has(n)) faux.push(`pièce remplacée ${n} introuvable sur la place`);
   return { valeur: faux.length, ok: !faux.length, mesure: faux.join(' ; ') || `${cat.nom} v${cat.version}, aire identique (${cat.aire.length} boîtes), ${cat.remplace.length} pièces remplacées vues`, points: [], aide: 'recopier l\'aire et la version affichées par tools/map/zones.py dans ZONES' };
 }

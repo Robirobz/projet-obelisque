@@ -24,9 +24,9 @@ More ground in the square's own frame (origin = obelisk), behind one exit of the
 - **The square seen from a zone** fades by distance on its own (people, small furniture, coins, `recul.ts`). A walled zone declares `ecran` (wall height, openings); nothing checks the pack's walls against it. `voile` lists low hub pieces dropped from deep in a zone.
 - **Beyond the square** the sky and painted horizon follow the camera (`decalageCiel`, `decalagePanorama`); the walkers' grid follows the open areas; no baked shadow of the square applies.
 
-## Chained zones (T381 to T402)
+## Chained zones (T381 to T500)
 
-A zone with a `parent` opens from inside it (a tree); two loaded and two drawn at most. What it declares: `moteur.md`, "Chained zones", checked by `lieu.mjs` (rule `catalogue`). Stand-ins reuse the neighbour's façades and trees (`raccord.py`), or triangles cut from its own pack (`voisin.py`): **build the child, then the parent**.
+A zone with a `parent` opens from inside it; `liens` adds gates to other zones (a loop); `PORTES` lists every gate. Two loaded, two drawn at most. What it declares: `moteur.md`, "Chained zones", checked by `lieu.mjs` (rule `catalogue`). Stand-ins reuse the neighbour's façades and trees (`raccord.py`), or triangles cut from its own pack (`voisin.py`): **build the child, then the parent**.
 
 ## Budgets
 
@@ -45,9 +45,9 @@ A zone with a `parent` opens from inside it (a tree); two loaded and two drawn a
 ## Traps (each came back on a real place; symptom: rule)
 
 **Draw calls and pack room**
-- Looking back at the square read 148 calls, found late: measure it from the far end and from mid-zone on the first build; declare `ecran` if walled; limit 150.
-- A 280 m mesh behind the camera was still drawn: cut baked meshes and lots into blocks (`trancher`, `couper`); each block in view is a call.
-- Later passes found the pack full (59,260 of 60,000 triangles; 2,008,316 bytes): leave room at the first build. Cheap savings: ground luminance and tint in steps of 3 (290 and 120 kB), foliage vertices at 1/64 m, `plans` storage.
+- Looking back at the square read 148 calls: measure it from the far end and mid-zone on the first build; declare `ecran` if walled.
+- A 280 m mesh behind the camera was drawn: cut baked meshes and lots into blocks (`trancher`, `couper`), one call each.
+- Later passes found the pack full (59,260 triangles; 2,008,316 bytes): leave room at the first build. Cheap savings: ground luminance and tint in steps of 3 (290 and 120 kB), foliage vertices at 1/64 m, `plans` storage.
 
 **Hand-over at the gate**
 - Far street and temple changed shape and colour at opening: far (hub) and near share one plan and one baked light; compare screen colours closed against open at the same pose.
@@ -61,7 +61,7 @@ A zone with a `parent` opens from inside it (a tree); two loaded and two drawn a
 **Solids and what is drawn**
 - Water walked on (4,076 cells), hedges crossed: turned boxes follow the drawn outline, every segment has one, short ones too.
 - 340 invisible stops: walk the whole perimeter by script (flood fill): something drawn within 1.2 m of every stop, nothing drawn at 0.5 or 1 m height in a walkable cell.
-- "Invisible wall": a reviewer teleported into a solid: walk.
+- "Invisible wall": a reviewer had teleported: walk.
 
 **Trees and trunks**
 - Six-sided prisms filled the screen; tree pictures seen from below made a black ceiling: pack trunks on `bois-arbre`, smooth normals, clipped leaf curtains.
@@ -104,7 +104,7 @@ The place is a file, not code (`docs/lieux/fiche.md`; control: `controle.md`).
 
 ## Limits true for any zone
 
-- Software captures only: no frame time, no iPhone.
+- Software captures only: no frame time or iPhone.
 - At night the pack keeps its day textures (B570) and takes no photo pack. No reflection pass, no climbing onto terraces, nothing knocked over.
 - Each phone draws its own zones, crowd and fade: another player in an unloaded zone shows in the far scenery.
 - Never measured: opening at high speed; pack textures alternating with photo packs (B549).
@@ -123,6 +123,6 @@ The place is a file, not code (`docs/lieux/fiche.md`; control: `controle.md`).
 Most are vitest (`client/test/`); what each proves: `docs/lieux/` (grep its name).
 
 - Places, all of them: `lieu.test.mjs` (the control, `docs/lieux/controle.md`), `lieu/` (its rules and inputs), `lieux.test.mjs` (fiche, generated catalogue and packs agree), `lieu.mjs` (the same, command line; `--court`, `--vue`, `--images` for the probe; `--neuf` warns above 75 % of a budget, on by itself for a v1 pack).
-- Engine: `zones.test.mjs` (pack against catalogue and budgets, open and close with controls, hub names), `zones-moteur.test.mjs` (gate leaves, on foot, levels, two zones), `zones-cycle.test.ts`, `zones-mobiles.test.mjs`, `t494.test.mjs`, `zones-chaine.test.mjs` (tree of test zones), `t383-raccord`, `t389-`, `t402-raccord` (joins), `t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans` (`.test.mjs`), `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-porte`, `t441-rues` (walkers at a gate) (`.test.mjs`), `relais.test.mjs`.
+- Engine: `zones.test.mjs` (pack against catalogue and budgets, open and close with controls, hub names), `zones-moteur.test.mjs` (gate leaves, on foot, levels, two zones), `zones-cycle.test.ts`, `zones-mobiles.test.mjs`, `t494.test.mjs`, `zones-chaine`, `zones-boucle` (`.test.mjs`; tree and loop of test zones), `t383-raccord`, `t389-`, `t402-raccord` (joins), `t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans` (`.test.mjs`), `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-porte`, `t441-rues` (walkers at a gate) (`.test.mjs`), `relais.test.mjs`.
 - Places, older checks: `havre`, `tuileries.test.mjs`, `t285`, `t287` (garden); `t260`, `t271`, `t282`, `t284`, `t302` (rue Royale) (`.test.mjs`).
 - `client/test/zones.mjs` (browser probe, not in `npm run check`, owner's yes only).
