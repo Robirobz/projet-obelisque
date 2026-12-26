@@ -1,0 +1,22 @@
+{
+ "paquet": {
+  "version": 1,
+  "constructeur": "zones_madeleine",
+  "releve_de": "royale",
+  "releve": {
+   "bbox": [
+    2.3215,
+    48.8685,
+    2.328,
+    48.8722
+   ],
+   "cadre": [
+    -115,
+    115,
+    440,
+    665
+   ]
+  }
+ },
+ "sha256": "6bf8c0c25adb82f13760c7988f3c2b53e641d78dc2e4c8bac26591fc188c0523"
+}

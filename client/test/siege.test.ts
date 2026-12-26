@@ -26,7 +26,7 @@ const sur = (s: Siege, o: SolidShape) => o.kind === 'box' && Math.abs(s.x - o.x)
 const front = (s: Siege, d: number) => [s.x + det.cos(s.h) * d, s.y + det.sin(s.h) * d] as const;
 
 describe('places assises des paquets', () => {
-  it.each([['tuileries', 60], ['royale', 40]] as const)('%s : sur un banc ou une chaise, debout devant sur un sol libre', async (nom, mini) => {
+  it.each([['tuileries', 60], ['madeleine', 40]] as const)('%s : sur un banc ou une chaise, debout devant sur un sol libre', async (nom, mini) => {
     await dans(nom, (s, solides) => {
       expect(s.length).toBeGreaterThan(mini);
       expect(s.filter(q => solides.some(o => banc(o) && sur(q, o))).length).toBeGreaterThan(20);
@@ -48,7 +48,7 @@ describe('places assises des paquets', () => {
     expect(pierre).toBeGreaterThan(20); expect(l.filter(q => !q.dossier).length).toBe(pierre);
   });
   it('un banc long a des places des deux côtés', async () => {
-    await dans('royale', s => {
+    await dans('madeleine', s => {
       expect(s.filter(q => Math.cos(q.h) > 0.9).length).toBeGreaterThan(10); expect(s.filter(q => Math.cos(q.h) < -0.9).length).toBeGreaterThan(10);
     });
   });
@@ -85,7 +85,7 @@ describe('s’asseoir', () => {
     for (let u = 0; u <= 1.0001; u += 0.01) expect(0.75 * (1 - reculAssis(u)) + 0.42 * poidsAssis(u), `u=${u}`).toBeGreaterThanOrEqual(0.4);
     expect(reculAssis(1)).toBe(1); expect(poidsAssis(1)).toBe(1);
   });
-  it.each(['tuileries', 'royale'] as const)('%s : on marche devant le siège, on se tourne, on s’assoit ; le stick fait se lever', async nom => {
+  it.each(['tuileries', 'madeleine'] as const)('%s : on marche devant le siège, on se tourne, on s’assoit ; le stick fait se lever', async nom => {
     await dans(nom, s => {
       const q = libre(s), [x, y] = front(q, 2.2), p = makeBody(makeWalker(x + 0.4, y + 0.3, q.h + Math.PI)), a = makeSit();
       asseoirSur(a, q);
@@ -156,7 +156,7 @@ describe('monter sur un banc', () => {
     return { p, zMax, saut };
   };
   const corps = (x: number, y: number, h: number) => makeBody(makeWalker(x, y, h));
-  it.each(['tuileries', 'royale'] as const)('%s : de face on monte sur l’assise, puis on en redescend', async nom => {
+  it.each(['tuileries', 'madeleine'] as const)('%s : de face on monte sur l’assise, puis on en redescend', async nom => {
     await dans(nom, (s, solides) => {
       const q = s.find(o => solides.some(b => banc(b) && sur(o, b)) && libreAuSol(...front(o, 1.6), vide) && voieLibre(o, ...front(o, 1.6)))!;
       const r = essaie(corps(...front(q, 1.6), q.h + Math.PI), -det.cos(q.h), -det.sin(q.h));

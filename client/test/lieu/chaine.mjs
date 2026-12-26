@@ -1,6 +1,6 @@
 // T381 : ce qu'un lieu doit déclarer pour s'ouvrir derrière un autre (docs/domaines/zones.md, « Chained zones »). Lu par la règle
 // `catalogue` du contrôle des lieux et par zones-chaine.test.mjs.
-import { boiteAire, LOIN_M } from '@shared/zones';
+import { boiteAire, LOIN_M, sansMurs } from '@shared/zones';
 
 /** Distance entre deux portes d'une même zone au-delà de laquelle l'une part sans qu'on le voie quand l'autre charge (VUE_M +
  *  REGLES.PRES). Plus près, elles doivent se cacher l'une à l'autre, à SEPAREES m au moins (sinon aucune des deux zones ne cède). */
@@ -32,7 +32,7 @@ export function defautsChaine(zones, garees = () => false) {
   const ecart = (z, d, q, nom) => { const e = Math.hypot(q.x - d.x, q.y - d.y);
     if (e < SEPAREES || (e < ENTRE_PORTES && (enVue(zones, d, q) || enVue(zones, q, d)))) dire(z, `porte à ${Math.round(e)} m de celle de ${nom} : ${ENTRE_PORTES} m, ou ${SEPAREES} m et cachées l'une à l'autre`); };
   zones.forEach((z, k) => {
-    if ((z.sansPlace ?? 0) >= LOIN_M && z.parent !== undefined && !z.repli?.length) dire(z, `sansPlace ${z.sansPlace} (${LOIN_M} ou plus : aucun mur) sans repli : la place et ${z.parent} partiraient sans rien à leur place`);
+    if (sansMurs(z) && !z.repli?.length) dire(z, `sansPlace ${z.sansPlace} (${LOIN_M} ou plus : aucun mur) sans repli : la place et ${z.parent} partiraient sans rien à leur place`);
     if (z.parent === undefined) { if (z.fermeture === 'barriere') dire(z, 'fermeture barriere sans parent'); return; }
     const p = parente(z);
     if (!p || zones.indexOf(p) >= k) { dire(z, `parent ${z.parent} absent ou rangé après elle (rang)`); return; }
