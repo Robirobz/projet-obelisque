@@ -23,4 +23,4 @@ Décision du propriétaire (26 déc.), après les grands magasins du boulevard :
 - Vitrines profondes (1,3 m) pour 3 à 10 commerces par lieu, les autres à 0,9 ou 0,6 m. Deux voisines jamais pareilles.
 - Les vitrines blanchissent côté soleil : fond soutenu derrière des objets clairs. Un commerce à drapeau garde 55 cm libres de chaque côté du nom.
 - Se lire à 8 m à la caméra du jeu, jamais à l'envers ni coupée par un store ou une porte.
-- Budgets inchangés : par paquet, par vue et 25 Mo téléchargés en tout (propriétaire, 26 déc.) (`paquets-poids.test.mjs`). Ce qui s'ajoute se reprend ailleurs.
+- Budgets inchangés : par paquet (téléchargement compris) et par vue, sans total pour la carte (propriétaire, 26 déc. ; `zones.md`, Budgets). Ce qui s'ajoute se reprend ailleurs.

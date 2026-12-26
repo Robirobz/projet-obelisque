@@ -1,0 +1,73 @@
+// T497 : le lieu `louvre` (docs/lieux/louvre.md) : cotes de la pyramide, bassins et verre qu'on ne traverse pas, axe de l'arc à
+// l'Horloge libre, guichets praticables jusqu'à leur barrière.
+import { describe, expect, it } from 'vitest';
+import { ZONES } from '@shared/zones';
+import { charger, marcher, preparer } from './lieu/index.mjs';
+
+const { cat, paquet } = await charger('louvre'), k = preparer(cat, paquet);
+const A = 5 * Math.PI / 180;
+/** Repère du palais (u vers l'est, v vers le nord, pyramide au centre) vers le jeu. */
+const jeu = (u, v) => [1189.2 + u * Math.cos(A) - v * Math.sin(A), 23.4 + u * Math.sin(A) + v * Math.cos(A)];
+const atteint = (g, u, v) => g[k.G.c(...jeu(u, v))] === 2;
+/** Sommets d'un maillage dans le repère du palais, [u, v, hauteur]. */
+function sommets(nom) {
+  const m = paquet.mailles.find(q => q.nom === nom); expect(m, nom).toBeTruthy();
+  const p = m.att.position.a, r = [];
+  for (let i = 0; i < p.length; i += 3) { const x = p[i] - 1189.2, y = -p[i + 2] - 23.4; r.push([x * Math.cos(A) + y * Math.sin(A), y * Math.cos(A) - x * Math.sin(A), p[i + 1]]); }
+  return r;
+}
+
+describe('louvre', () => {
+  it('pyramide : 35,4 m de côté, 21,6 m de haut, trois pyramidions', () => {
+    const V = sommets('louvre-verre'), G = V.filter(([u, v]) => Math.abs(u) < 18.5 && Math.abs(v) < 18.5);
+    // en largeur (v) : à l'ouest, les joues de verre de l'entrée dépassent du pied
+    const large = Math.max(...G.map(p => p[1])) - Math.min(...G.map(p => p[1]));
+    expect(Math.abs(large - 35.4)).toBeLessThan(0.3);
+    const haut = Math.max(...G.map(p => p[2]));
+    expect(Math.abs(haut - 21.6)).toBeLessThan(0.3);
+    for (const [u, v] of [[0, 45.6], [0, -45.6], [45.8, 0]]) expect(V.some(p => Math.hypot(p[0] - u, p[1] - v) < 0.3 && p[2] > 3), `pyramidion ${u}, ${v}`).toBe(true);
+  });
+  it('dôme de l\'Horloge à la cote de `carree`, seul dans ses maillages', () => {
+    const h = n => Math.max(...sommets(n).map(p => p[2]));
+    expect(Math.abs(Math.max(h('louvre-horloge'), h('louvre-horloge-dos')) - 42.1)).toBeLessThan(0.1);
+    // rien au-dessus du faîte du fronton de ce pavillon dans les murs, qui restent quand `carree` est dessiné
+    for (const n of ['louvre-mur-cour', 'louvre-mur-dos-cour']) expect(Math.max(...sommets(n).filter(p => p[0] > 125).map(p => p[2])), n).toBeLessThan(35.5);
+  });
+  it('verre et bassins arrêtent, et ce sont leurs solides qui arrêtent', () => {
+    const points = [[0, 0], [12, 12], [0, 45.6], [25, 30], [25, -30], [-20.2, 30], [-20.2, -30], [0, 25], [0, -25], [27, 0]];
+    for (const [u, v] of points) expect(atteint(k.g, u, v), `${u}, ${v}`).toBe(false);
+    const sans = marcher(k.G, k.cat, k.monde.sim, k.monde.statics.filter(s => { const x = s.x - 1189.2, y = s.y - 23.4; return Math.hypot(x, y) > 52; }));
+    for (const [u, v] of points) expect(atteint(sans, u, v), `sans solides : ${u}, ${v}`).toBe(true);
+  });
+  it('on va de la porte au passage de l\'Horloge, et au fond des guichets', () => {
+    for (const [u, v] of [[-60, 0], [90, 0], [128, 1.1], [-137.7, -139], [-109.1, 143]]) expect(atteint(k.g, u, v), `${u}, ${v}`).toBe(true);
+    // la barrière de l'Horloge est à la porte même de `carree`
+    const c = ZONES.find(z => z.nom === 'carree'), V = sommets('porte-carree'), m = [0, 1].map(i => (Math.min(...V.map(p => p[i])) + Math.max(...V.map(p => p[i]))) / 2), [x, y] = jeu(...m);
+    expect(Math.hypot(x - c.x, y - c.y)).toBeLessThan(0.6);
+    // au-delà des barrières
+    for (const [u, v] of [[133, 1.2], [-137.7, -146], [-109.1, 150]]) expect(atteint(k.g, u, v), `${u}, ${v}`).toBe(false);
+  });
+  it('hommes illustres : posés sur les dés de la terrasse, tournés vers la cour ; le cavalier sur son socle', () => {
+    const lots = paquet.inst.filter(l => l.nom.startsWith('i-homme-')), S = [];
+    // une pose : x, hauteur, -y, tour, échelle
+    for (const l of lots) for (let i = 0; i < l.poses.length; i += 5) { const x = l.poses[i] - 1189.2, y = -l.poses[i + 2] - 23.4; S.push([x * Math.cos(A) + y * Math.sin(A), y * Math.cos(A) - x * Math.sin(A), l.poses[i + 1], l.poses[i + 3] - A]); }
+    expect(lots.length).toBe(5); expect(S.length).toBe(76);
+    // l'image des dés : un dessus de mur à 9,05 m juste sous chaque statue
+    const dessus = ['louvre-mur-place', 'louvre-mur-cour', 'louvre-mur-dos-cour', 'louvre-mur-dos-place', 'louvre-mur-ombre'].flatMap(sommets).filter(p => Math.abs(p[2] - 9.05) < 0.02);
+    for (const [u, v, z] of S) { expect(z).toBeCloseTo(9.05, 2); expect(dessus.filter(p => Math.hypot(p[0] - u, p[1] - v) < 0.75).length, `dé sous ${u.toFixed(1)}, ${v.toFixed(1)}`).toBeGreaterThanOrEqual(4); }
+    for (let i = 0; i < S.length; i++) for (let j = 0; j < i; j++) expect(Math.hypot(S[i][0] - S[j][0], S[i][1] - S[j][1])).toBeGreaterThan(2);
+    // regard vers la cour, à 20 degrés près
+    const nord = S.filter(p => Math.abs(p[1] - 63.3) < 0.6), sud = S.filter(p => Math.abs(p[1] + 64.3) < 0.6);
+    expect(nord.length).toBeGreaterThan(15); expect(sud.length).toBeGreaterThan(15);
+    for (const p of nord) expect(Math.sin(p[3])).toBeLessThan(-0.9);
+    for (const p of sud) expect(Math.sin(p[3])).toBeGreaterThan(0.9);
+    const c = paquet.inst.find(l => l.nom === 'i-cavalier').poses, haut = Math.max(...sommets('louvre-pierre').filter(p => Math.hypot(p[0] + 62.5, p[1] + 16.8) < 2.5).map(p => p[2]));
+    expect(Math.abs(c[1] - haut)).toBeLessThan(0.02);
+  });
+  it('la file et les visiteurs sont debout hors des solides, dans toute la profondeur', () => {
+    const g = paquet.vie.gens.map(([x, y]) => { const a = x - 1189.2, b = y - 23.4; return [a * Math.cos(A) + b * Math.sin(A), b * Math.cos(A) - a * Math.sin(A)]; });
+    expect(g.filter(([u, v]) => u > -39 && u < -21 && Math.abs(v - 2.2) < 0.8).length).toBe(16);
+    for (const [u, v] of g) expect(atteint(k.g, u, v), `${u.toFixed(1)}, ${v.toFixed(1)}`).toBe(true);
+    expect(g.some(p => p[0] < -100) && g.some(p => p[0] > 95)).toBe(true);
+  });
+});

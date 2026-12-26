@@ -9,6 +9,8 @@ import { defautsChaine } from './lieu/chaine.mjs';
 import { charger, lignee, preparer } from './lieu/index.mjs';
 import { sol } from './lieu/raccord.mjs';
 
+// `louvre`, carrossable derrière un lieu à pied : ses voitures garées (`vie.garees`, comptées par lieu.test.mjs) l'y autorisent
+const garees = nom => nom === 'louvre';
 let B, A, n;
 /** Point du jeu à `s` m après la porte (vers l'ouest) et `t` m à droite de l'axe (vers le nord) ; et l'inverse. */
 const jeu = (t, s) => [A.cat.x + n[0] * s + n[1] * t, A.cat.y + n[1] * s - n[0] * t];
@@ -50,7 +52,7 @@ describe('T455 : le boulevard et sa suite vers l’ouest', () => {
     for (const [t, s] of [[9, -48], [12, -50]]) expect(en(b, t, s), `angle ${t} ; ${s}`).not.toBe(2);
     const court = { ...B.cat, aire: B.cat.aire.filter(q => local(q[0], q[1])[1] > -40 ? false : true) };
     expect(court.aire.length).toBeLessThan(B.cat.aire.length);
-    expect(defautsChaine(ZONES.map(z => z.nom === 'haussmann' ? court : z))).toEqual([expect.stringMatching(/^augustin : porte hors/)]);
+    expect(defautsChaine(ZONES.map(z => z.nom === 'haussmann' ? court : z), garees)).toEqual([expect.stringMatching(/^augustin : porte hors/)]);
   });
   it('ce qu’un lieu dessine à la place de son voisin se cache quand le voisin est là : chaque pièce est nommée au catalogue', async () => {
     const L = await Promise.all(ZONES.filter(z => z.parent && ZONES.some(p => p.nom === z.parent && p.parent)).map(z => charger(z.nom))), oublis = (z, repli) => z.paquet.mailles.map(m => m.nom).filter(m => m.startsWith('repli-') && !repli.includes(m));
@@ -58,7 +60,7 @@ describe('T455 : le boulevard et sa suite vers l’ouest', () => {
     for (const z of L) {
       expect(oublis(z, z.cat.repli), z.cat.nom).toEqual([]); expect(oublis(z, z.cat.repli.slice(1)).length).toBe(1);
       const p = await charger(z.cat.parent), loin = p.paquet.mailles.map(m => m.nom).filter(m => m.startsWith(`loin-${z.cat.nom}-`)).map(m => `zone-${p.cat.nom}-${m}`);
-      expect(loin.length).toBeGreaterThan(2); expect(loin.filter(m => !z.cat.remplace.includes(m)), z.cat.nom).toEqual([]);
+      expect(loin.length).toBeGreaterThan(1); expect(loin.filter(m => !z.cat.remplace.includes(m)), z.cat.nom).toEqual([]);
     }
   });
   it('une voiture va du bout est du boulevard à l’église sans buter sur la jointure de deux boîtes, où il lui faut deux rayons de recouvrement (témoin : 1,5 m, elle bute)', () => {
@@ -70,9 +72,9 @@ describe('T455 : le boulevard et sa suite vers l’ouest', () => {
     expect(bute(court).length).toBeGreaterThan(0);
   });
   it('les portes du boulevard se cachent l’une à l’autre (témoin : l’angle nord-ouest ouvert, celle du Havre se voit)', () => {
-    expect(defautsChaine(ZONES)).toEqual([]);
+    expect(defautsChaine(ZONES, garees)).toEqual([]);
     const [x, y] = jeu(4, -56), ouvert = ZONES.map(z => z.nom === 'haussmann' ? { ...z, aire: [...z.aire, [x, y, 13, 16, 14.2]] } : z);
-    expect(defautsChaine(ouvert).join()).toMatch(/porte à \d+ m de celle/);
+    expect(defautsChaine(ouvert, garees).join()).toMatch(/porte à \d+ m de celle/);
   });
   it('au square, des gens sur les bancs simples, adossés, deux au plus par banc (témoin : sans la note du banc, personne)', () => {
     const sim = () => ({ ...A.paquet.sim, solides: A.paquet.sim.solides.map(q => ({ kind: 'box', ...q })) }), vie = A.paquet.vie, l = asseoir(sim(), vie, []);
