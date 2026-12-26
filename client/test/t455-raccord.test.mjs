@@ -83,6 +83,6 @@ describe('T455 : le boulevard et sa suite vers l’ouest', () => {
   it('un serveur du niveau d’avant (5) laisse la suite fermée, et le contrôle l’ouvre par ses parents', () => {
     const permis = z => ZONES.filter(c => niveauZones({ z }) >= c.proto).map(c => c.nom);
     expect(permis(5)).not.toContain('augustin'); expect(permis(5)).toContain('havre'); expect(permis(ZONES_PROTO)).toContain('augustin');
-    expect(lignee(A.cat).map(z => z.nom)).toEqual(['royale', 'tronchet', 'haussmann', 'augustin']);
+    expect(lignee(A.cat).map(z => z.nom)).toEqual(['royale', 'madeleine', 'tronchet', 'haussmann', 'augustin']);
   });
 });

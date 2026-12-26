@@ -31,6 +31,7 @@ import { setPedVus, ai, BOUCLE, camera, cars, carStates, concertView, crepes, cr
 import { driving, mode } from './voiture';
 import { RK } from './calins';
 import { tels } from './telephone';
+import { partSprint } from './sprint';
 import { acts, K_ME, pedAct } from './coups';
 import { netSend, step } from './pas';
 import { hud, setHudTick } from './hud';
@@ -95,6 +96,7 @@ if (TEST || BOUCLE) {
     peds,
     world,
     meBody,
+    sprint: () => ({ k: partSprint() }),
     closures: CLOSURE_BOXES,
     // niveaux de détail du décor choisis autour de la caméra, comme pour un joueur qui s'y tiendrait (revue T7) ; niveau de détail
     // et tri hors champ des personnes refaits pour cette caméra (sinon elles restent triées pour la caméra du jeu)

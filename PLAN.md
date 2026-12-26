@@ -35,6 +35,12 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T559 | **Split `haussmann`**, then Société générale seat, Lafayette Maison | todo | builder | After T551 |
 | T562 | **`champs`: Grand Palais porch, bridge, Marigny, statues** (B864) | review | builder-visual | Pack v2: all of B864, plus the three basins of B865. Left: B865. Limits: sculptures are silhouettes, frame time and iPhone not checked. Detail: `docs/lieux/champs.md` |
 | T563 | **Ridable bikes** (owner, 26 Dec) | todo | builder-gameplay | The garden's 6 already ride (`G_VELO`, `montures.ts`). Missing: bikes in the square's empty racks (`RACKS`); those drawn in street packs (`velo`, rue Royale and drafts) are scenery |
+| T557 | Real shops: Havre, then the other places | doing | builder-visual | |
+| T566 | Real shops: rue Royale and Madeleine (`docs/lieux/commerces.md`) | doing | builder-visual | |
+| T558 | **Notables around the square** (T555): US embassy, Rivoli front, Saint-Florentin, Orsay, Invalides | doing | builder-visual | East corners after PR #252 |
+| T559 | **Split `haussmann`**, then Société générale seat, Lafayette Maison | doing | builder |  |
+| T562 | **`champs`: Grand Palais porch, bridge, Marigny, statues** (B864) | doing | builder-visual | |
+| T563 | **All bikes ridable, wherever they are** (owner, 26 Dec) | todo | builder-gameplay | As the garden's 6 (`G_VELO`, `montures.ts`): those drawn in every street pack (`velo`: take them out of the pack's mesh and solids, pack version up) and new ones in the square's empty `RACKS`; a new place's bikes too |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Adjust, no rewrite, stay on WebGL2. Owner's limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Done: people (T73–T78, T83, T89), trees and sky (T80, T88), ground (T81), façades (T84). Since: light, stone, far trees (T91–T95, T141), night city, far people (T250–T262), nothing hides the player (T263, T290), hero stance, ground, groups (T272, T291–T297). Now: T295 (daylight), an independent look at the people |
 
 ## Backlog (not ordered, not started)
@@ -207,7 +213,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B825 | (T474) Original materials of the photos: 17 programs, 10 %, only if photos are withdrawn | todo |
 | B839 | (T531) `lieu`: 1.2 s waits for a barrier nobody sees | todo |
 | B840 | (T531) Open the sound before JOUER's tap | todo |
-| B856 | (T555) Notables to draw first: Saint-Augustin's dome down bd Malesherbes, Assumption (`royale`), bank seat, third store (`haussmann`, full), Rivoli, Saint-Florentin, US embassy (hub), barracks (`augustin`) | todo |
+| B856 | (T555) Notables to draw first: Saint-Augustin's dome down bd Malesherbes, Assumption (`royale`), bank seat, third store (`haussmann`, full), Rivoli, Saint-Florentin, US embassy (hub) | todo |
 | B857 | (T555) Then the rank 2 ones marked B857 in `tools/lieux/*/notables.json`: belfry, theatres, statues, Orsay, Invalides | todo |
 | B865 | (T561) `champs`, then: four garden pavilions, Jean Moulin (pack nearly full: 399 triangles left); tulips and `Salon` only if the owner agrees | todo |
 | B818 | (T481) Les bassins des Tuileries sont remplis de bandes de solides qui se chevauchent : un corps posé dedans (atterrissage au ballon, à vérifier) y reste, debout sur l'eau, le repoussement ayant un point fixe entre deux bandes | todo |

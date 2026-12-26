@@ -22,12 +22,12 @@ beforeAll(() => brancher(vi)); afterAll(() => { vi.unstubAllGlobals(); vi.restor
 /** Limite connue : la place est prise par un autre lieu jusqu'au virage (la rue qu'on quitte se voit encore, ou la porte ouest, dans l'axe du
  *  boulevard, s'est ouverte d'abord). La voiture y est retenue, sans choc. */
 const VIRAGE = ['ouest, par Tronchet', 'Havre, par le boulevard'];
-describe('aux portes ouest, Tronchet et Havre, dans les deux sens', () => {
+describe('aux portes ouest, Madeleine, Tronchet et Havre, dans les deux sens', () => {
   for (const v of [8, 14, 34]) it(`à ${v} m/s : aucun choc${v === 8 ? ', porte toujours ouverte' : v === 14 ? ', porte ouverte sauf après deux virages' : ''}`, async () => {
     for (const T of TRAJETS) {
       const s = await poser(...T.depart, v, T.chaine), r = await rouler(s, T.points, v, { porte: T.porte });
       expect([T.nom, r.chocs, r.arrive]).toEqual([T.nom, [], true]); expect(r.lieux).toBeLessThanOrEqual(2);
-      if (v === 8 || (v === 14 && !VIRAGE.includes(T.nom))) expect(r.vmin, T.nom).toBeGreaterThan(v * 0.9);
+      if (v === 8 || (v === 14 && !VIRAGE.includes(T.nom))) { expect([T.nom, r.frein]).toEqual([T.nom, 1]); if (!T.coude) expect(r.vmin, T.nom).toBeGreaterThan(v * 0.9); }
       // un paquet n'est demandé qu'une fois
       expect(new Set(H.demandes).size, `${T.nom} : ${H.demandes}`).toBeGreaterThanOrEqual(H.demandes.length - 1);
     }

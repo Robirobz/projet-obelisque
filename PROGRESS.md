@@ -6829,7 +6829,6 @@ Décisions, chiffres et limites : `docs/lieux/augustin.md` et `docs/lieux/haussm
 - **Numéros de façades** : les fronts ajoutés décalaient les tirages de tous les suivants ; `t389` et `t402` l'ont vu (0,50 et 0,65 des sommets communs au lieu de 0,99). `graines` (`brouillon.py`) reprend ceux de la construction d'avant.
 - **`rangees`** (`plan_lieu.py`) fondait un long front en un immeuble quand son plus long mur n'était pas le premier : `fronts_par_immeuble`, par fiche, pour ne pas redessiner les autres lieux.
 - **Fusion** de T444, T456, T458 et T480 dans la branche : `augustin` se charge avec le nouvel écran, sans erreur de page.
-- **Poids total** : 15 083 269 octets téléchargés à la première passe, limite 15 000 000. Champs `pas` et `pas_sol`. **14 951 888 octets à la fin : la marge est mince pour le prochain lieu.**
 - **Poids total** : 15 083 269 octets téléchargés à la première passe, limite 15 000 000. Champs `pas` et `pas_sol`. **14 952 032 octets à la fin : la marge est mince pour le prochain lieu.**
 - **`t426`** : le plafond du boulevard passe de 0,13 à 0,15. Les 14 poses sont tirées à intervalles réguliers dans l'aire ; agrandie, elle en met une à (70 ; 1054), où le paquet v7 donnait déjà 0,1495, contre 0,1301 ici. La façade y change donc un peu vite, avant comme après T455 ; pas corrigé.
 - Pas lancés, sans accord du propriétaire : `regression`, `multi`, `ab`, `perf`, `--impact`, `--profond`.
@@ -6983,6 +6982,15 @@ Au tiers (±30 %) et aux deux tiers (±25 % ou 2 s), les douze chargements « ap
 - Trouvé par la sonde sans `?zones=1` : l'unité `lieu` durait 15,0 s (plafond) aux trois lieux, à une tranche de 4 ms par image rendue en logiciel, et (-121 ; 1171) retombait sur la place. Tranches de 50 ms derrière l'écran : 10,3 s en (0 ; 720), 9,2 s en (-121 ; 1171), 7,5 s en (-10 ; 1030), les trois reposés au lieu retenu (11,3, 9,4 et 7,9 s après fusion de T472 et T474 ; Chrome, rendu logiciel, 844 × 390, images datées à 60 i/s jusqu'à « prêt » pour que le calibrage ne tombe pas au minimum, une passe). Sans ce leurre : finesse au minimum, départ sur la place, souvenir intact.
 - Tests : `zones-chaine.test.mjs`, « reprise au dernier lieu » (5) ; sur le code de la PR #236, 3 échouent ; chaque correctif retiré seul en fait échouer au moins un.
 
+## T551 — Finitions du boulevard, d'après la relecture (26 déc., builder-visual, branche locale `t532-finitions`)
+
+Décisions et causes : `docs/lieux/haussmann.md`, T551. Paquets `haussmann` v10, `augustin` v5, `havre` v8, `tronchet` v11, `royale` v23.
+
+- **Fantôme, cause trouvée par lancer de rayon dans le paquet** : rien au cap 160 sous 23 m, un pignon de comble au-dessus. Coupes horizontales à 8, 14 et 23,5 m depuis une grille de l'aire (496 poses à Saint-Augustin) : 328 vues d'un toit flottant vers (-444 ; 1068), 198 vers (-408 ; 816), 102 vers (-672 ; 768) avant ; après la première passe, 0, 66 et 0 ; les 66 venaient des façades nues adossées à un immeuble (pignon depuis 12 m, puis 16 m de profondeur) : 20 au dernier comptage, avant la fusion de T553 et T554, les autres points à 5 ou moins. `haussmann` garde 105 et 96 vues vers (-180 ; 1224), à plus de 250 m rue du Havre : regardées à la caméra du jeu, aucun toit ne flotte à l'œil. À `tronchet`, 66 vues par point le long de x -12 sont des poses à 1 m d'une façade, sous sa corniche.
+- **Clôtures, essayé puis refusé** : joindre aussi les bouts qui forment un angle. Les clôtures pivotaient, `marche-mur-invisible` rouge dans trois lieux (83 cases en un point).
+- **Jupe** : l'essai de 17 cm mesurait l'allongement des arêtes, pas la forme. Penchée, l'enfant garde le bassin droit et avance les cuisses ; l'ourlet, porté à 65 % par les cuisses, passait dessous. Il tient au bassin derrière, aux cuisses devant. L'écart de l'ourlet aux hanches, vu de dessus, était de 11,4 cm ; l'essai le borne à 6 cm et échoue sur l'ancien code.
+- **Témoin** : les trois essais de `t551-finitions` échouent sur les paquets d'avant. `lieu.test.mjs` ne fixait pas son dépassement de textures (paquet × 1,1) : il le fixe à 24 Mio plus un octet, car `royale` allégé ne dépassait plus.
+- **Durée** : un tour de paquets a pris 5 à 12 min, la machine étant partagée (charge 12 à 20 sur 4 cœurs).
 ## T550 : la porte du lieu suivant s'ouvre avant la voiture (26 déc.)
 
 - Règles : `docs/lieux/moteur.md`, « Gates reached by car ». Fichiers : `shared/portes.ts` (nouveau), `zones/cycle.ts`, `zones/zones.ts`, `jeu/zones.ts`, `jeu/pas.ts`, `jeu/trottinette.ts`, `comportements/vie-zones.ts` (`peuplerPas`).
@@ -7038,6 +7046,14 @@ Inventaire du plateau. Solides ajoutés (`SUR_SCENE`, `shared/concert.ts`, repri
 
 Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à la moitié avant du plateau (sur les 400 départs de `la-haut.test.ts`, toit et cube compris : 45 prises possibles avant, 12 après). Empreintes : seule la graine 0 de `grimpe.test.ts` bouge ('33322506' → '557c32c8'), l'ancienne revient sans les solides ; `comportements.test.ts` inchangée. Vu dans le jeu (Chrome logiciel) : depuis l'est, on monte puis on bute sur l'ampli en (74,72 ; -77,0).
 
+## T554 — Le Cercle national des armées, place Saint-Augustin (26 déc., builder-visual, branche locale `t554-cercle`)
+
+- Dessin, pièges, budgets : `docs/lieux/augustin.md`, T554 ; traits, cotes, sources, reste des notables : `docs/details-augustin.md`, « Édifices notables ».
+- Emprises lues dans le relevé : `way/67725906` est le Cercle (toute la face de la place et la rue de la Pépinière), `relation/1069978` la caserne (rue de Laborde seulement). L'ancien « immeuble militaire » couvrait les deux.
+- Caserne redessinée d'après quatre photos Panoramax de la rue de Laborde : la première version, à l'estime, avait un niveau de trop et une corniche 3,5 m trop haute. Cercle et caserne passés à `fait` dans `notables.json` ; B854 et B855 non pris (la statue de Déroulède est dans B857).
+- **Témoin** : les cinq essais de `t554-cercle.test.mjs` échouent sur le paquet v3 présenté sous le numéro 4.
+- `haussmann` rebâti contre `augustin` v4, puis remis : 1 896 128 octets et 58 048 triangles (1 897 928 et 58 181 avant), rien ne dépasse (essai d'avant le dernier dessin de la caserne). À la fusion, rebâtir `augustin`, puis `haussmann`.
+- Aucune suite de rendu lancée (temps d'image non mesuré), rien sur iPhone.
 ## T555 — Les édifices notables : outil, contrôle, inventaire (26 déc., builder, branche `t555-notables`)
 
 - **Outil** `tools/lieux/commun/notables.py`, par `lieu.py <nom> --notables` (`concorde --releve --notables` retélécharge les quatre tuiles autour de la place). Une ligne par édifice : même immeuble, même fiche Wikidata ou même nom à moins de 150 m ne comptent qu'une fois. Un candidat vu de deux lieux va au plus proche. Écartés : rues, arrêts, vélos, plaques, ports sans édifice, banques et boutiques à plus de 35 m. Vue : points de façade tous les 5 m contre postes tous les 9 m de l'aire, murs de toutes les emprises ; 8 m de façade au moins.
@@ -7089,6 +7105,12 @@ Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à 
 - Essai jetable de trois devantures rue Tronchet, à la caméra du jeu, rendu logiciel : 835 triangles posés, 1 227 ôtés, 3 maillages.
 - Non vérifié : noms à l'INPI, temps d'image, façades marquées « non vue », tout sur un vrai iPhone.
 
+## 2026-12-26 — T556 : `royale` coupé à la Madeleine
+
+- Deux paquets tirés d'une seule construction (`tools/map/zones_madeleine.py`, `partager`), porte à y 443 (raisons, chiffres, marges et limites : `docs/lieux/madeleine.md`). `royale` v23, `madeleine` v1 ; `tronchet` v9 n'est pas rebâti, seuls son parent et `remplace` changent.
+- Défauts trouvés en route. Rangs serrés de l'atlas mal comptés (l'atlas part du pied des murs) : les étages de la place changeaient de dessin, vu à l'image, rangs corrigés (1064 à 1784). Fond des galeries de l'église ouvert sur le ciel depuis la Concorde, trouvé par le lancer de rayons de `t556-raccord` : seuil d'un pixel pour l'église et deux points de vue de plus.
+- Moteur : les pièces de la place remplacées par deux lieux ne reviennent qu'avec le départ du dernier (`montrer`) ; l'essai de `zones-moteur` échoue sans ce changement.
+- Notables (T555) : 12 entrées dans `royale`, 7 dans `madeleine`, aucune des 17 perdue ; l'église et le Village Royal sont dans les deux listes.
 ## T553 : commerces de la rue Tronchet (26 déc.)
 
 - Nouveaux : `boutiques.py`, `pieces_vitrine.py` (65 objets, 16 fonds, 33 métiers), `client/test/t553-commerces.test.mjs` (cinq essais ; ils ont trouvé une enseigne en double rue Vignon et un drapeau devant un nom). `enseignes_rue.py` refait. 48 noms changés dans `docs/`.
