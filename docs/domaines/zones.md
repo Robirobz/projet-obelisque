@@ -33,7 +33,7 @@ A zone with a `parent` opens from inside it; `liens` adds gates to other zones (
 | Per zone | Limit |
 |---|---|
 | Start-up, page | unchanged; no request before the approach |
-| Pack, per place, no map total (owner, 26 Dec: loaded on approach) | file 2,097,152 bytes (`octetsMax`), 1,600,000 downloaded (gzip) |
+| Pack, per place, no map total (owner, 26 Dec) | file 2,097,152 bytes (`octetsMax`), 1,600,000 downloaded (gzip) |
 | Draw calls of the zone, worst spot (`portee` lots: only in reach) | 40 |
 | Draw calls of any view, look back at the square included | 150 (owner, 25 Dec) |
 | Triangles of the zone, each copy at its level | 60,000 (the garden's test asks 58,500); whole view 350,000 |
@@ -115,7 +115,7 @@ The place is a file, not code (`docs/lieux/fiche.md`; control: `controle.md`).
 - `shared/`: `zones.ts` (gathers `ZONES`, area registry and queries; `ROYALE_MURS`), `lieux/` (generated per place: `<nom>.ts`, `index.ts`; never by hand), `world.ts` (`ouvrirZone`, `fermerZone`, gate), `walker.ts` (grid), `proto.ts` (`ZONES_PROTO`); `comportements/vie-zones.ts` (life), `comportements/assis.ts` (seated).
 - `client/src/zones/`: `zones.ts` (fetch, sliced build, orders, gate cue), `cycle.ts` (life cycle), `paquet.ts` (reader), `inst.ts` (copies and levels), `masque.ts` (hub trees hidden), `recul.ts` (distance), `ecran.ts` (walls), `camera-mur.ts`.
 - `client/src/jeu/`: `zones.ts`, `zones-mobiles.ts`, `vie-zones.ts`, `place-loin.ts`, `camera-mur.ts`. Elsewhere: `personnages/assis.ts` and `foule-assis.ts`, `decor/portail.ts`, `lointain.ts` (hub far scenery).
-- `tools/lieux/`: `lieu.py` (entry), `<nom>/fiche.json` and `empreinte.json`, `commun/` (shared: `volumes.py`, `maisons.py`, `facade_relief.py`, `croisee.py`, `gare.py`, `facade_gare.py`, `opera.py`, `vitrage.py`, `oeuvres.py`, `scans.py` (real sculptures) and `figures.py` (posed ones: `docs/details-louvre-sculptures.md`), `mobilier_rue.py`, `mobilier_jardin.py`, `brouillon.py`, `raccord.py`, `voisin.py`, `fiches.py`).
+- `tools/lieux/`: `lieu.py` (entry), `<nom>/fiche.json` and `empreinte.json`, `commun/` (shared: `volumes.py`, `maisons.py`, `facade_relief.py`, `croisee.py`, `gare.py`, `facade_gare.py`, `opera.py`, `vitrage.py`, `oeuvres.py`, `scans.py`, `figures.py` (sculptures: `docs/details-louvre-sculptures.md`), `mobilier_rue.py`, `mobilier_jardin.py`, `brouillon.py`, `raccord.py`, `voisin.py`, `fiches.py`).
 - `tools/map/`: `zones.py` (survey, area, pack writer), `zones_outils.py` (every zone: light, walls, ground, atlas), `zones_royale*.py` (`_facades`, `_eglise`, `_sculpture`, `_platanes`), `zones_tuileries*.py` (`_feuil`, `_statues`), `releves.py`; needs numpy and pillow.
 - `client/public/zones/` (generated packs), `server/index.ts` (`lieu`, `rappelerVoitures`), `deploy/publication.mjs`.
 
