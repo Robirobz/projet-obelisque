@@ -7088,3 +7088,10 @@ Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à 
 - `tools/lieux/commun/enseignes_rue.py` : alphabet au trait et 32 enseignes. Aucun paquet reconstruit, aucun code du jeu changé.
 - Essai jetable de trois devantures rue Tronchet, à la caméra du jeu, rendu logiciel : 835 triangles posés, 1 227 ôtés, 3 maillages.
 - Non vérifié : noms à l'INPI, temps d'image, façades marquées « non vue », tout sur un vrai iPhone.
+
+## T561 — Champs-Élysées : liste des édifices notables (26 déc., builder, branche `t561-champs`)
+
+- `notables.json` : les 39 candidats, plus l'Arc de triomphe, le dôme des Invalides et la statue de Churchill (au sud de la berge du jeu) à la main. Rangs corrigés : pavillons des jardins et statues au rang 2, jardins, ports et hôtels cachés au rang 3.
+- Vu en jeu : 31 vues de `lieu.mjs champs --vue` (rendu logiciel) ; en vrai : Panoramax, vues à 360° recadrées vers l'édifice. Détail et écarts : `docs/lieux/champs.md`.
+- Place du paquet v1, mesurée : 1 920 360 octets sur 2 097 152 (reste 8 %), 54 379 triangles sur 60 000 au pire (9 %), 36 appels sur 40, textures 17,0 Mio sur 24. Les coûts de la liste sont des estimations.
+- Aucun dessin, aucun paquet rebâti. Suites de rendu non lancées.

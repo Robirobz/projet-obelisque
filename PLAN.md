@@ -34,6 +34,8 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T554 | **Cercle national des armées**, place Saint-Augustin, from photos (owner, 26 Dec) | doing | builder-visual | `augustin` |
 | T561 | **Champs-Élysées: list of notables**, palaces checked against photos | doing | builder | Blocks PR #251 |
 | T558 | **Notables around the square** (T555): US embassy, Rivoli front, Saint-Florentin, Orsay, Invalides | todo | builder-visual | East corners after PR #252 |
+| T561 | **Champs-Élysées: list of notables** against photos | review | builder | 42 rows; drawn: Petit Palais, Marly, Arc; rest B864, B865. Protected works: owner decides |
+| T558 | **Notables around the square** (T555): US embassy, Rivoli front, Saint-Florentin, Orsay, Invalides | todo | builder-visual | `tools/lieux/concorde/notables.json` |
 | T559 | **Split `haussmann`**, then Société générale seat, Lafayette Maison | todo | builder | After T551 |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Adjust, no rewrite, stay on WebGL2. Owner's limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Done: people (T73–T78, T83, T89), trees and sky (T80, T88), ground (T81), façades (T84). Since: light, stone, far trees (T91–T95, T141), night city, far people (T250–T262), nothing hides the player (T263, T290), hero stance, ground, groups (T272, T291–T297). Now: T295 (daylight), an independent look at the people |
 
@@ -168,15 +170,15 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B634 | T301: no sitting on the square's bus shelter benches nor the garden's low armchairs (baked, no position in the pack): add rows to `SIEGES_PLACE`, pack positions for the armchairs |
 | B635 | T301: the pack does not say which garden bench is stone (no backrest): the rule treats all as backed (no climbing from behind); record it at the next pack rebuild |
 | B662 | T303: h4's sleeves, f3's top hem: one tint too few (`pack.py`) |
-| B671 | T325, what remains close up after the second pass: spoked wheels and brake discs, cables and levers, a see-through screen (needs a transparent draw call), lamps lit at night, far boxes closer to the near outline; erase the baked shadow of a knocked-over one; a few more on the north and west pavements if the strolling zones leave room |
+| B671 | T325, close up: spoked wheels, brake discs, cables, levers, see-through screen (a transparent draw call), lamps at night, far boxes closer to the near outline; erase a knocked-over one's baked shadow; a few more on the north and west pavements |
 | B653 | T320: the garden's low armchairs are in the pack (`fauteuil` rows) but not offered: the upright sitting pose hovers above their tilted seat; they need a reclined pose |
-| B654 | T320: the garden's sculpted figures have blank faces and mitten hands, a marble grain too faint to see; the switch at 34 m from baked core to figure was not sampled frame by frame |
+| B654 | T320: garden figures: blank faces, mitten hands, marble grain too faint; the 34 m switch was not sampled frame by frame |
 | B655 | T320: far lawn beds east of x = 600 are our own rectangles, not the surveyed outlines; the look changes at x = 612 where the pack's flowers stop |
 | B667 | T321: bins, racks, camera masts, gate posts untouched |
 | B668 | T321: stairwell: nobody walks down; snow to the bottom. Red night walls and dotted lid fixed 25 Dec, not reviewed |
 
-- B648 (T298) Second visit: the player's own model files are read from the Cache API copy within 0.4 s (`ATTENTE_MS`) and fell back to the network in a loaded emulated run (1.2 MB again); give them the patient read or start that read earlier, without ever holding the start.
-- B649 (T298) A tap before the game is ready starts with two people models; posing all five before the start would add about 0.3 s (computed from 95 ms measured per model): left as is (orchestrator, 25 Dec), the start must not get longer. Also not looked at: the first seconds at night, at Christmas and on return from another world.
+- B648 (T298) Second visit: the player's model files, read from the Cache API within 0.4 s (`ATTENTE_MS`), fell back to the network in a loaded emulated run (1.2 MB again): patient or earlier read, never holding the start.
+- B649 (T298) A tap before the game is ready starts with two people models; all five would add about 0.3 s (95 ms measured per model): left as is (orchestrator, 25 Dec). Not looked at: the first seconds at night, at Christmas and on return from another world.
 | B672 | T326: the relay should hold the scooters' places (late joiners, two phones disagreeing) and take a rider's hit on another player | later |
 | B673 | T326: selfie camera and emote gestures while riding (the camera can turn round a stopped rider with no phone); pedestrians do not ride | later |
 | B676 | T325: parked scooters and motorbikes in the rue Royale (placed by the zone's pack; `DEUX_ROUES` and `decor/deux-roues.ts` are square only) |
@@ -209,6 +211,8 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B840 | (T531) Open the sound before JOUER's tap | todo |
 | B856 | (T555) Notables to draw first: Saint-Augustin's dome down bd Malesherbes, Assumption (`royale`), bank seat, third store (`haussmann`, full), Rivoli, Saint-Florentin, US embassy (hub), barracks (`augustin`) | todo |
 | B857 | (T555) Then the rank 2 ones marked B857 in `tools/lieux/*/notables.json`: belfry, theatres, statues, Orsay, Invalides | todo |
+| B864 | (T561) `champs`, first: Grand Palais porch, gilded bridge, Coq gate, Marigny (false block there), Clemenceau, de Gaulle | todo |
+| B865 | (T561) `champs`, then: four garden pavilions, three basins, Jean Moulin; tulips and `Salon` only if the owner agrees | todo |
 | B818 | (T481) Les bassins des Tuileries sont remplis de bandes de solides qui se chevauchent : un corps posé dedans (atterrissage au ballon, à vérifier) y reste, debout sur l'eau, le repoussement ayant un point fixe entre deux bandes | todo |
 
 ## For later: multiplayer and server deployment
