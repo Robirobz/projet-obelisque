@@ -12,6 +12,8 @@ import { WORLD } from '@shared/world';
  *  (3,5 cm), le grain s'effaçant au loin avant de scintiller. En repère de l'objet : rien ne glisse sur ce qui se déplace en bloc.
  *  Même programme le jour (test d'uniforme). */
 export const BRUIT_U = { value: 0 };
+/** Pour `aoSol` : jamais de bruit, sur un maillage dont les sommets sont réécrits à chaque image (le bruit y glisserait). */
+export const SANS_BRUIT = { value: 0 };
 const BRUIT_GLSL = `uniform float uBruit;
 varying vec3 vBrP;
 float brH( vec3 p ) { p = fract( p * 0.3183099 + 0.1 ); p *= 17.0; return fract( p.x * p.y * p.z * ( p.x + p.y + p.z ) ); }
@@ -28,10 +30,10 @@ const AO_H = 1.1, AO_K = 0.5;
  * `h` : hauteur de l'assombrissement (plus basse pour les bordures, dont la face entière aurait sinon foncé de 40 %).
  * À appeler après les autres retouches `onBeforeCompile` du matériau.
  */
-export function aoSol<T extends THREE.Material>(m: T, h = AO_H): T {
+export function aoSol<T extends THREE.Material>(m: T, h = AO_H, bruit = BRUIT_U): T {
   const avant = m.onBeforeCompile, cle = m.customProgramCacheKey();
   m.onBeforeCompile = (sh, r) => { avant.call(m, sh, r); pierreAuSoleil(sh, false);
-    sh.uniforms.uBruit = BRUIT_U;
+    sh.uniforms.uBruit = bruit;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vAo;\nvarying vec3 vBrP;')
       .replace('#include <project_vertex>', `#include <project_vertex>
 	{ vec4 aoP = vec4( transformed, 1.0 );

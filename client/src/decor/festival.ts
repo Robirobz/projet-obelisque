@@ -12,6 +12,7 @@ import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometr
 import { groundAt } from '@shared/world';
 import { ALLUMEURS, ARCHES, CABINE_DJ, chaises, flamme, flammeBouche, FLEUR, FLEURS, MANEGE, ondule, PANNEAUX, PIEUVRE, abscisseAllumeur, abscisseVelo, posVelo, surRoute, ROBOT, SONO, VELOS, type Piece } from '@shared/festival';
 import { colored, vcSmooth, type Part } from './outils';
+import { aoSol, SANS_BRUIT } from '../contact';
 import { biseau, moulure } from './volumes';
 import { drones, DRONES } from '@shared/drones';
 import { teinteFeu } from './feu';
@@ -751,7 +752,9 @@ const CAM_DEFAUT = new THREE.Vector3(0, 60, 0);
 
 // vcSmooth n'est préchauffé qu'en instances (mobilier) : un maillage simple lui ferait lier un programme de plus au passage.
 // Les corps sont donc des maillages instanciés à un seul exemplaire (matrice identité), qui reprennent ce programme-là.
-const seul = (g: THREE.BufferGeometry) => { const m = new THREE.InstancedMesh(g, vcSmooth, 1); m.setMatrixAt(0, new THREE.Matrix4()); return m; };
+/** `vcSmooth` sans le bruit de la playa, pour les corps réécrits à chaque image ; même clé, donc même programme. */
+export const vcVif = aoSol(new THREE.MeshLambertMaterial({ vertexColors: true }), undefined, SANS_BRUIT);
+const seul = (g: THREE.BufferGeometry, mat: THREE.Material = vcSmooth) => { const m = new THREE.InstancedMesh(g, mat, 1); m.setMatrixAt(0, new THREE.Matrix4()); return m; };
 const matLum = () => new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, fog: false });
 
 // T432 : ces deux maillages font le tour de la place. Leurs pièces (un bras, un éléphant, un trio, un allumeur, un jet, une fusée) sont testées une par une
@@ -830,7 +833,7 @@ export function* construireFestival(lanternesGeo?: THREE.BufferGeometry, debutDr
   // bras, corps des éléphants et des cyclistes, puis allumeurs (ajouterAllumeurs rend une géométrie dynamique)
   O_CYCLISTES = O_CORPS + N_ELEPHANTS.corps; const tg = ajouterAllumeurs(mergeGeometries([tentaculesGeo(), vide(N_ELEPHANTS.corps, 3, bi.corps), cyclistesGeo()])!); yield;
   poserTentacules(tg, 0, 0); yield;
-  const tentacules = seul(tg); tentacules.name = 'festival-tentacules'; tentacules.frustumCulled = false; tentacules.matrixAutoUpdate = false; tentacules.matrix.copy(REPERE); fenetrerMobiles(tentacules, piecesBras());
+  const tentacules = seul(tg, vcVif); tentacules.name = 'festival-tentacules'; tentacules.frustumCulled = false; tentacules.matrixAutoUpdate = false; tentacules.matrix.copy(REPERE); fenetrerMobiles(tentacules, piecesBras());
   // T390 : les lumières du manège (elles tournent avec lui) et les lasers de la nuit sont au bout de ce maillage
   const m = manege(), g0 = groundAt(0, 0), manegeLum = mergeVertices(lumieres(m.lum)).translate(0, g0, 0), manegePos = manegeLum.attributes.position.array; yield;
   // feu de la pieuvre, éléphants, feu d'artifice, scène (faisceaux, plastron, bâtons) et vélos lumineux : un seul maillage, réécrit à chaque image
