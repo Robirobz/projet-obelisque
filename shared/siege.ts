@@ -59,7 +59,8 @@ export function lignesDe(sim: ZoneSim, vie: { mobilier: (string | number)[][] },
   for (const m of vie.mobilier) {
     // T320 (B634) : les lignes « fauteuil » du paquet (fauteuils bas du jardin) ne donnent pas de place : la pose assise est droite,
     // à hauteur de chaise, et flottait au-dessus de leur assise renversée (vu en jeu) ; il leur faut une pose à elles (B653)
-    if (m[0] !== 'banc') continue;
+    // T505 : « banc-pierre », le bloc de 72 cm de la cour Carrée : ni dossier, ni devant sous le milieu des cuisses
+    const bloc = m[0] === 'banc-pierre'; if (m[0] !== 'banc' && !bloc) continue;
     const x = +m[1], y = +m[2], h = +m[3];
     const b = sim.solides.find(o => o.tag === 'zone-banc' && o.x === x && o.y === y) as (SolidShape & { assise?: Assise }) | undefined;
     if (!b || b.kind !== 'box') continue;
@@ -72,7 +73,8 @@ export function lignesDe(sim: ZoneSim, vie: { mobilier: (string | number)[][] },
       const c = det.cos(h), s = det.sin(h);
       b.assise = { double: false, avant: [c, s] };
       // T320 (B635) : un banc de pierre est noté « pierre » par le paquet, il n'a pas de dossier
-      out.push({ x: x - c * 0.05, y: y - s * 0.05, h, z: ASSISE_Z, dossier: m[4] !== 'pierre', places: 3, ecart: 0.55 });
+      const e = bloc ? 0.02 : -0.05;
+      out.push({ x: x + c * e, y: y + s * e, h, z: ASSISE_Z, dossier: !bloc && m[4] !== 'pierre', places: 3, ecart: 0.55 });
     }
   }
   return out;

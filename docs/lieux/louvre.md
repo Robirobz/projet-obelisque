@@ -34,21 +34,22 @@ Lecture retenue : les vraies œuvres (pyramide, arc, chevaux, cavalier, statues)
 | T500 | **Fait.** Moteur : portes en graphe (`liens`), chaîne sans murs (`sansPlace` ≥ 180), boucle d'essai. À déclarer et à dessiner par `louvre`, `rivoli`, `quai` et `carrousel` : `moteur.md`, « Gates as a graph » et « A chain without walls ». Limites : aucune vue de rendu, aucun vrai lieu n'a encore de lien |
 | T501 | **Fait, à relire.** `GATES` rangs 3 (105 ; 165,2) et 4 (105 ; -165,2), fermées tant qu'aucun lieu ne les déclare ; mur percé, chaussées, passages, barrières, rues derrière (Rivoli dans `rivoli-loin`, quai dans `quai-loin`) ; B844 corrigé. `rivoli` et `quai` : `porte: 3` et `porte: 4` ; `quai` remplace `quai-loin`. Limites : chaussée sud-est et passages supposés ; temps d'image et iPhone non vérifiés |
 | T502 | **Étape 1 à relire.** `rivoli` (de la place à la rue d'Alger) et `rohan` (jusqu'aux guichets), hors jeu, volumes, lumière, sol et façades : « État de la rue de Rivoli » |
-| T503 | **Étape 1 à relire.** `quai` (de la place à mi-terrasse du Bord de l'Eau) et `galerie` (jusqu'aux guichets du Carrousel), hors jeu, volumes, lumière, sol et façades : « État des quais » |
+| T503 | **Étape 2 à relire.** `quai` (de la place à mi-terrasse du Bord de l'Eau) et `galerie` (jusqu'aux guichets du Carrousel), hors jeu, volumes, lumière, sol et façades : « État des quais » |
 | T504 | Raccords de la boucle, mesures, **livraison 2** |
 
 T494 : fait (`t494.test.mjs`). Le serveur en ligne est à redéployer pour ouvrir les lieux du Louvre ; ils sont au niveau 8 (`ZONES_PROTO`), `champs` au 7, `augustin` au 6.
 
 ## Livraison 1, la chaîne ouverte (T499)
 
-`tuileries` v20 → `carrousel` v3 → `louvre` v3 → `carree` v3, sorties de `horsJeu` ; les guichets de Rohan et du Carrousel restent fermés. Proto 8 (7 est aux Champs-Élysées) : en ligne, fermé jusqu'au redéploiement du serveur. Règles : `moteur.md`, « What the first such chain needed ».
+`tuileries` v20 → `carrousel` v4 → `louvre` v4 → `carree` v4, sorties de `horsJeu` ; les guichets de Rohan et du Carrousel restent fermés. Proto 8 (7 est aux Champs-Élysées) : en ligne, fermé jusqu'au redéploiement du serveur. Règles : `moteur.md`, « What the first such chain needed ».
 
-- Paquets : `tuileries` 1 968 380 octets, 59 563 triangles au pire sur 60 000, 32 appels ; `carrousel` 2 027 520, 55 528, 38 ; `louvre` 1 657 976, 52 555, 40 sur 40, textures 23,2 Mio sur 24 ; `carree` 1 410 284, 48 921, 21. **Il ne reste de place ni dans `tuileries`, ni en appels dans `louvre`.**
+- Paquets : `tuileries` 1 968 380 octets, 59 563 triangles au pire sur 60 000, 32 appels ; `carrousel` 2 086 736, 59 825, 40 ; `louvre` 1 703 240, 59 451, 40, textures 23,3 Mio sur 24 ; `carree` 1 411 352, 49 085, 22 (T505). **Il ne reste de place, en triangles ou en appels, que dans `carree`.**
 - Parcouru dans le jeu au clavier (flèches), du jardin à la cour Carrée et retour, un tour de huit caps à chaque porte : après les fusions de T501 et T550, 115 appels et 323 000 triangles au plus en marchant (x = 624), 114 et 288 000 à l'arrêt, vers l'ouest, jardin et place encore dessinés (150 et 350 000 permis) ; au-delà de x = 778, 63 appels et 130 000 au plus. Jamais arrêté ni déplacé ; aucune erreur de page.
 - Essai de la vraie chaîne : `client/test/t499-chaine.test.mjs` (paquets réels, maillages réduits à un triangle) : marche et sprint, demi-tours, une seule vue de chaque chose à chaque image, frontière des 180 m, paquet manquant, voitures ; deux témoins.
 - Voitures : six garées sur la place du Carrousel ; elles restent entre x = 999 et x = 1108, y = -128 et y = 2 (six fois 90 s de conduite au hasard), arrêtées par les bornes de la cour et la porte du jardin.
-- Passage de l'Horloge : la caméra ouvre ses murs ; le pavillon est rempli de coupes sombres tous les 2 m (`passage`, `cour_carree.py`) et le sol passe dessous, sinon on voyait à travers le palais.
-- Limites : à 180 m de sa porte le jardin détaillé cède d'un coup à celui du lointain de la place (moins de bosquets au bord de l'axe) ; le palais passe de son image au vrai à 140 m ; par le passage de l'Horloge on ne voit de la cour Carrée que son image jusqu'à 60 m ; nuit non regardée ; rien vu sur un iPhone.
+- Passage de l'Horloge (T505) : la caméra ouvre ses murs ; derrière eux, 55 cm plus loin, un mur de pierre qui ne s'ouvre jamais (`-fond`, matériau `plein`), et à l'ouest le dos de la façade autour de sa baie (`passage`, `cour_carree.py`).
+- Vers l'ouest (T505) : à 180 m de sa porte le jardin détaillé cède à ses propres bosquets taillés, à ses arbres de l'est et à une image de la grande roue et du grand huit (`repli-*`, `jardin` et `foire` de `vue_lointaine.py`) ; la foire suit `shared/foire*.ts` par `foire_loin.json`, que `t505-foire-loin.test.mjs` surveille.
+- Limites : la roue lointaine ne tourne pas ; le palais passe de son image au vrai à 140 m ; par le passage de l'Horloge on ne voit de la cour Carrée que son image jusqu'à 60 m ; nuit non regardée ; rien vu sur un iPhone.
 
 ## État de `louvre` (T497, étape 2 : façades, sculptures, guichets, hall, vie ; hors jeu)
 
@@ -70,14 +71,17 @@ Construit par `tools/lieux/commun/louvre.py` (plan, sol, aires, pose, statues, v
 - Au raccord (T501, T504) : porte de `rivoli` au rang 3 de `GATES` ; `louvre` doit remplacer `zone-rohan-loin-louvre` et dessiner `porte-rohan` et `loin-rohan` au bout de ses guichets de Rohan ; exception `raccord` de `rohan` (dômes du Louvre lointain) ; `sansPlace` 0 à régler.
 - Supposés : hauteurs des façades, dessin des vitrines, tympans et frontons du palais. Simplifiés : bouche du souterrain Lemonnier peinte, rues de traverse fermées à 6 m, suite de la rue à plat au-delà de 20 m de la porte. Reste : terrasses et étals, kiosques, station, arrêts de bus, bas-reliefs et statues du palais, nuit.
 
-## État des quais (T503, étape 1 ; hors jeu)
+## État des quais (T503, étape 2, à relire ; hors jeu)
 
-`tools/lieux/commun/quais.py` (plan, sol, parapet, aires : les deux lieux), `facade_quais.py` (terrasse, Grande Galerie, Flore, guichets, ponts, péniches), `atlas_quais.py`, `figures_quais.py` (dix sculptures modelées). Plan écrit dans le repère du jeu. Essai : `t503.test.mjs`.
+`tools/lieux/commun/quais.py` (plan, sol, parapet, bouquinistes, aires : les deux lieux), `facade_quais.py` (terrasse, Grande Galerie, Flore, guichets, ponts, péniches), `rive_gauche.py` (Légion d'honneur, Orsay, Caisse des dépôts, quais Voltaire et Malaquais, Institut), `atlas_quais.py`, `figures_quais.py`. Plan écrit dans le repère du jeu. Essai : `t503.test.mjs`. Mesures : `PROGRESS.md`, T503 étape 2.
 
-- `quai` v1 : 644 156 octets, 6 300 triangles au pire, 26 appels. `galerie` v1 : 1 097 060 octets, 30 705, 34 appels comptés (30 visés). 17,9 Mio chacun.
+- **Seine.** Même maillage et même programme que devant la place. À l'est de x = 110 elle passe, en 220 m, du turquoise de la place (demandé le 19 déc.) au vert-brun des photos, et son niveau de -2,6 à -6,5 m (`SEINE_EST` dans `decor/sud.ts` ; `niveau` dans `facade_quais.py` : les changer ensemble). Le shader y reflète la berge (mur, arbres, façades) sous un ciel voilé. La nuit et à Noël, `uEst` à 0 : teinte de la place.
+- **Rive gauche.** Dans les paquets, sans appel de plus : ouest (x < 527) à `quai`, Orsay et la suite à `galerie`, chacun dans le lointain de l'autre. `rive-loin` (`decor/rive-loin.ts`), pièce sans triangle citée par `remplace`, replie les îlots de `lointain-ville` compris dans x 236 à 830, y -428 à -350,5 ; la place garde son lointain tel quel, `lointain.ts` n'est pas touché.
+- **Orsay, à accorder avec le lointain de la place** (relevé et photos ; hauteurs au-dessus de la rue, en mètres) : façade à y = -343,5, de x = 543 à 717. Pavillons des horloges x 575 à 595 et 697 à 717, 1,7 en avant ; horloges au centre à 23, rayon 4,3 ; arc à 30,9 ; dôme d'ardoise à 35,2 ; figure à 40,6. Entre eux, sept baies de 14,57 : corniche à 17, attique à 23. Nef de verre de 25 à 33,6, faîte à 30 en retrait. Hôtel x 543 à 575, corniche à 25, comble à 30,9. Teintes (avant lumière) : pierre `#e9d8b8`, clair `#f2e7d0`, ardoise `#5c6068`, verre de la nef `#7a8892`, zinc `#929aa0`, baies `#687a76`. Légion d'honneur x 432 à 492, y -353,5, corniche à 11,5, coupole `#709c86` (centre 462,5 ; -354) à 18,7. Institut : coupole (1444,4 ; -315,3), 36,6, croix à 46.
+- **Pavillon de Flore** repris d'après photo : deux étages d'ordres, chaînes d'angle à bossages, comble et cinq hautes souches. Le relief de Carpeaux garde nos figures : aucune photo proche obtenue.
 - Au raccord (T504) : porte de `quai` au rang 4 de `GATES` ; `louvre` doit remplacer `zone-galerie-loin-louvre` et dessiner `porte-galerie` et `loin-galerie` au bout de ses guichets du sud ; `galerie` a `sansPlace` 180 et garde la ville lointaine (`horizon`).
-- Lointain accordé au relevé : mur du quai sur sa vraie ligne, aile sud du Louvre lointain à 6,1° et 17,2 m de corniche ; berge et passerelle dans `quai-est` (un appel de plus sur la place).
-- Supposés : hauteurs, reliefs, péniche du port des Tuileries, immeubles de la rive gauche après x 1 090. Simplifiés : la Seine est à 2,6 m sous la rue comme sur la place, donc les arches des ponts sont basses ; ponts, avenue Lemonnier et suite vers l'est fermés par une barrière. Reste : nuit, arrêts de bus, terrasses, reliefs plus fidèles.
+- Lointain accordé au relevé : mur du quai sur sa vraie ligne, aile sud du Louvre lointain à 6,1° et 17,2 m de corniche ; berge, passerelle et pied du mur d'en face dans `quai-est`.
+- Supposés : hauteurs, péniches, maisons des quais Voltaire et Malaquais (emprises et étages vrais, façades de trois modèles). Simplifiés : promeneurs des quais bas immobiles ; ponts, avenue Lemonnier et suite vers l'est fermés par une barrière. Reste : nuit, arrêts de bus, terrasses, B878 (deux sphinx de la terrasse ; façades propres de l'hôtel de Tessé et des Beaux-Arts).
 
 ## Étude du moteur (T493, lue dans le code, rien mesuré)
 

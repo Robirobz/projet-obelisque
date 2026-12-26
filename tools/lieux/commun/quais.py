@@ -11,6 +11,7 @@ import atlas_quais as AQ
 import atlas_rivoli as AR
 import facade_quais as FQ
 import raccord as RA
+import rive_gauche as RG
 import rivoli as RI
 import rue_arcades as RU
 import scans
@@ -19,7 +20,7 @@ import sol_rue as SR
 import zones_tuileries_feuil as FE
 from brouillon import DONNEES, GARE, VOILE
 from copies import modele
-from facade_quais import BAS_QUAI, EAU, PALE, PIERRE, SOMBRE
+from facade_quais import EAU, PALE, PIERRE, SOMBRE, berge, niveau
 from repere import Repere, RepereLieu, oreilles
 from zones_outils import SH, SLAB_H, Maille, ReliefRenvoi, trancher
 
@@ -37,6 +38,11 @@ FLORE_N = [(824.3, -168.1), (855.8, -168.1), (874.6, -166.5), (910.9, -161.5), (
 FRONT = [(852.5, -153.3), (923.8, -145.5)], [(937.7, -143.9), (1008, -136.8), (1034.0, -133.9)], [(1048.2, -133.3), (1081.3, -129.6)]
 TREMIE = dict(x0=640.0, x1=727.3, n=(-164.9, -166.0), s=(-170.2, -171.7), fond=-4.4)
 CADRES = {'quai': [-18.0, 14.6, -485.0, 1.0], 'galerie': [-44.0, 19.0, -2.6, 548.0]}
+# parapet de la rive gauche : il part de celui de la ville lointaine, prend sa vraie ligne devant Orsay, puis tourne avec le fleuve
+# promeneurs assis ou debout sur les quais bas : X, retrait vers le fleuve, cap, tenue
+GENS = [(442, 5.6, -0.5, 2), (443.4, 5.8, -0.8, 5), (468, 3.2, 1.3, 0), (520, 5.0, 0.2, 3), (546, 3.6, 2.4, 1), (560, 4.4, -1.2, 4), (690, 3.0, 0.4, 0), (691.2, 3.2, 3.4, 4), (742, 6.2, -1.4, 2), (770, 4.0, 1.2, 1), (892, 5.6, -0.6, 2), (893.6, 5.7, -0.9, 5), (918, 3.4, 2.0, 1), (930, 5.4, 0.2, 3), (957, 4.6, 0.9, 0), (985, 4.2, -2.2, 5), (1004, 5.2, 0.3, 2), (1018, 3.0, 1.7, 4)]
+RIVE = [(110, -338.0), (250, -337.0), (330, -330.0), (420, -322.0), (560, -318.0), (826, -317.5), (1000, -308.0), (1100, -299.0), (1265, -288.0), (1364, -262.0), (1560, -205.0)]
+OUEST = 527.0                                                                # Orsay et la suite sont à `galerie`, l'ouest à `quai`
 FIN_EST = 1106.0                                                             # barrière de l'est
 CROIX = {'quai': (405.3, 421.1), 'galerie': (801.6, 867.6)}
 VERT_BOITE, VERT_DOS = (40, 66, 50), (30, 50, 40)
@@ -50,17 +56,19 @@ def construire(nom, fiche):
 
 
 # ------------------------------------------------------------------ modèles
-def bouquiniste(m, loin=False):
-    """Boîtes vertes d'un bouquiniste, posées sur le parapet : quatre boîtes de 2 m, deux ouvertes sur leurs livres ; ni marque ni titre."""
-    r = np.random.RandomState(9); z0, z1 = 1.14, 1.72
+def bouquiniste(P, F, s, z=1.14, graine=0):
+    """Huit mètres de boîtes d'un bouquiniste sur le parapet du front `F` (dehors vers la rue), à partir de `s` : quatre caisses vert bouteille, une ou deux closes sous
+    leur couvercle, les autres ouvertes sur leurs livres rangés dos en l'air, estampes et affiches épinglées dans le couvercle relevé. Aucun titre, aucune marque."""
+    r = np.random.RandomState(graine); clos = set(r.permutation(4)[:1 + graine % 2].tolist())
     for i in range(4):
-        a, b = -4.3 + 2.15 * i + 0.05, -4.3 + 2.15 * (i + 1) - 0.05; ouvert = i in (1, 2); m.bloc(-0.12, a, 0.62, b, z0, z1, VERT_BOITE, 'sneo')
-        if not ouvert: m.plan([(-0.18, a - 0.03, z1), (-0.18, b + 0.03, z1), (0.66, b + 0.03, z1 + 0.2), (0.66, a - 0.03, z1 + 0.2)], VERT_BOITE, (-0.2, 0, 1)); m.plan([(-0.18, a - 0.03, z1 - 0.1), (-0.18, b + 0.03, z1 - 0.1), (-0.18, b + 0.03, z1), (-0.18, a - 0.03, z1)], VERT_DOS, (-1, 0, 0)); continue
-        m.plan([(0.5, a, z1), (0.5, b, z1), (0.74, b, z1 + 0.86), (0.74, a, z1 + 0.86)], VERT_DOS, (-1, 0, 0.2)); m.plan([(0.52, a, z1), (0.52, b, z1), (0.76, b, z1 + 0.86), (0.76, a, z1 + 0.86)], VERT_BOITE, (1, 0, -0.2))
-        if loin: m.plan([(-0.1, a, z1 + 0.05), (-0.1, b, z1 + 0.05), (0.5, b, z1 + 0.3), (0.5, a, z1 + 0.3)], (150, 126, 98), (-0.5, 0, 1)); continue
-        for k, (x, z) in enumerate(((-0.08, z1 - 0.02), (0.14, z1 + 0.1), (0.34, z1 + 0.22))):
-            y = a + 0.06
-            while y < b - 0.12: e = 0.05 + 0.12 * r.rand(); h = 0.16 + 0.08 * r.rand(); c = ((164, 58, 44), (52, 78, 112), (206, 190, 150), (92, 74, 56), (222, 214, 196), (70, 96, 72))[r.randint(6)]; m.bloc(x, y, x + 0.15, min(y + e, b - 0.04), z - 0.05, z + h, c, 'oh'); y += e + 0.012
+        a, b = s + 2.08 * i + 0.03, s + 2.08 * i + 2.03; h, av, ar = 0.46, 0.3, -0.62; P.pan(F, a, z, b, z + h, av, 'b_devant'); [P.flanc(F, v, av, ar, z, z + h, k, 'b_devant', (0.02, 0.1, 0.3, 0.9)) for v, k in ((a, -1), (b, 1))]; P.face([F.P(a, z, ar), F.P(b, z, ar), F.P(b, z + h, ar), F.P(a, z + h, ar)], F.v(0, -1), [AR.uv('b_devant', *v) for v in ((0, 0), (1, 0), (1, 1), (0, 1))])
+        if i in clos: P.pan(F, a - 0.03, z + h, b + 0.03, z + h + 0.24, av + 0.06, 'b_couvercle', d1=ar - 0.05); P.pan(F, a - 0.03, z + h - 0.07, b + 0.03, z + h, av + 0.06, 'b_devant', (0, 0.8, 1, 0.98)); [P.face([F.P(v, z + h, av), F.P(v, z + h, ar), F.P(v, z + h + 0.24, ar)], F.v(k, 0), [AR.uv('b_devant', *q) for q in ((0.05, 0.3), (0.3, 0.3), (0.3, 0.7))]) for v, k in ((a, -1), (b, 1))]; continue
+        k = 1 + (i + graine) % 3; P.pan(F, a, z + h - 0.04, b, z + h + 0.34, av - 0.05, 'b_livres%d' % k, d1=ar + 0.12); P.pan(F, a, z + h + 0.1, b, z + h + 1.02, ar + 0.1, 'b_estampes%d' % k, d1=ar - 0.12); P.face([F.P(a, z + h, ar), F.P(b, z + h, ar), F.P(b, z + h + 1.02, ar - 0.18), F.P(a, z + h + 1.02, ar - 0.18)], F.v(0, -1, -0.15), [AR.uv('b_couvercle', *v) for v in ((0, 0), (1, 0), (1, 1), (0, 1))]); P.plat(F, a, b, ar - 0.18, ar - 0.12, z + h + 1.02, 1, 'b_couvercle', (0, 0, 1, 0.1))
+        [P.face([F.P(v, z + h, av - 0.05), F.P(v, z + h, ar), F.P(v, z + h + 0.34, ar)], F.v(q, 0), [AR.uv('b_devant', *w) for w in ((0.05, 0.3), (0.3, 0.3), (0.3, 0.7))]) for v, q in ((a, -1), (b, 1))]
+
+
+# promeneurs des quais bas : figures déjà modelées (corps CC0, `figures.py`), vêtues par la couleur ; (figure, cap ajouté, haut du vêtement, teintes : jambes, buste, cheveux)
+HABITS = (('ete', 0, (0.05, 0.07, 0.14), (0.62, 0.6, 0.55), (0.06, 0.04, 0.03)), ('nymphe', 0, (0.5, 0.42, 0.3), (0.42, 0.07, 0.06), (0.22, 0.12, 0.05)), ('mediterranee', 0, (0.07, 0.09, 0.16), (0.1, 0.22, 0.34), (0.05, 0.03, 0.02)), ('jeune-fille', 0, (0.12, 0.13, 0.14), (0.66, 0.5, 0.16), (0.3, 0.18, 0.07)), ('ete', 1, (0.13, 0.12, 0.1), (0.09, 0.2, 0.12), (0.03, 0.02, 0.02)), ('nymphe', 1, (0.06, 0.06, 0.07), (0.55, 0.56, 0.6), (0.12, 0.07, 0.03)))
 
 
 class Quais:
@@ -75,13 +83,14 @@ class Quais:
     def cloison(self, a, b, e, tag, z): self.solide((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, math.dist(a, b) / 2, e, tag, z, math.atan2(b[1] - a[1], b[0] - a[0]))
 
     # --------------------------------------------------------------- pierre des quais
-    def parapet(self, L, M=None, solide=True, bas=BAS_QUAI, pas=24.0, detail=True):
+    def parapet(self, L, M=None, solide=True, pas=24.0, detail=True):
         """Mur de quai et parapet le long de `L` (face à la rue sur la ligne) : bahut de 42 cm, tablette en saillie, mur jusqu'à l'eau."""
         M = M or self.Q
         for a, b in zip(L, L[1:]):
             D = math.dist(a, b); n = max(1, math.ceil(D / pas)); t = ((b[0] - a[0]) / D, (b[1] - a[1]) / D); s = (t[1], -t[0]); P = lambda u, d, z: (*J(a[0] + t[0] * u + s[0] * d, a[1] + t[1] * u + s[1] * d), z); v = lambda k: (*(p - q for p, q in zip(J(*s), J(0, 0))),); N = tuple(k for k in v(0)); I = tuple(-k for k in N)
+            g = RU.Pan(J(*b), J(*a))
             for i in range(n):
-                p, q = D * i / n, D * (i + 1) / n; f = lambda d, z0, z1, c, w: M.plan([P(p, d, z0), P(q, d, z0), P(q, d, z1), P(p, d, z1)], c, (*w, 0)); f(0, 0, 1.0, PIERRE, I); f(0.42, bas, 1.0, PIERRE, N)
+                p, q = D * i / n, D * (i + 1) / n; f = lambda d, z0, z1, c, w: M.plan([P(p, d, z0), P(q, d, z0), P(q, d, z1), P(p, d, z1)], c, (*w, 0)); f(0, 0, 1.0, PIERRE, I) if not detail else [self.P.pan(g, D - q + (q - p) * k / m, 0.0, D - q + (q - p) * (k + 1) / m, 1.0, 0.0, 'parapet') for m in (max(1, round((q - p) / 6)),) for k in range(m)]; Z = [niveau(a[0] + t[0] * v) - 0.3 for v in (p, q)]; M.plan([P(p, 0.42, Z[0]), P(q, 0.42, Z[1]), P(q, 0.42, 1.0), P(p, 0.42, 1.0)], PIERRE, (*N, 0))
                 if detail: f(-0.05, 1.0, 1.14, PALE, I); f(0.47, 1.0, 1.14, PALE, N); f(0.5, -0.16, 0.06, PALE, N); M.plan([P(p, 0.42, 0.06), P(q, 0.42, 0.06), P(q, 0.5, 0.06), P(p, 0.5, 0.06)], PALE, (0, 0, 1)); M.plan([P(p, 0, 1.0), P(q, 0, 1.0), P(q, -0.05, 1.0), P(p, -0.05, 1.0)], SOMBRE, (0, 0, -1))
                 M.plan([P(p, -0.05, 1.14), P(q, -0.05, 1.14), P(q, 0.47, 1.14), P(p, 0.47, 1.14)], PALE, (0, 0, 1))
             for u, k in ((0.0, -1), (D, 1)): M.plan([P(u, -0.05, 0), P(u, 0.47, 0), P(u, 0.47, 1.14), P(u, -0.05, 1.14)], PALE, (*(k * (p - q) for p, q in zip(J(*t), J(0, 0))), 0))
@@ -90,10 +99,11 @@ class Quais:
     def quai_bas(self, haut, bord, M=None, arbres=()):
         """Berge pavée au niveau de l'eau, entre le pied du mur et sa bordure de pierre."""
         M = M or self.Q; X = sorted({p[0] for p in haut + bord}); X = [x for x in X if max(haut[0][0], bord[0][0]) <= x <= min(haut[-1][0], bord[-1][0])]
+        X = sorted({*X, *[x for x in (110.0, 330.0) if X[0] < x < X[-1]]})
         for a, b in zip(X, X[1:]):
-            p = lambda L, x, z, d=0.0: (*J(x, float(interp(L, x)) + d), z); M.plan([p(haut, a, BAS_QUAI), p(haut, b, BAS_QUAI), p(bord, b, BAS_QUAI, 0.7), p(bord, a, BAS_QUAI, 0.7)], (168, 160, 142), (0, 0, 1)); M.plan([p(bord, a, BAS_QUAI, 0.7), p(bord, b, BAS_QUAI, 0.7), p(bord, b, BAS_QUAI), p(bord, a, BAS_QUAI)], PALE, (0, 0, 1)); M.plan([p(bord, a, EAU - 0.3), p(bord, b, EAU - 0.3), p(bord, b, BAS_QUAI), p(bord, a, BAS_QUAI)], PIERRE, (1, 0, 0))
-        for x in (bord[0][0], bord[-1][0]): s = -1 if x == bord[0][0] else 1; M.plan([(*J(x, float(interp(haut, x))), EAU - 0.3), (*J(x, float(interp(bord, x))), EAU - 0.3), (*J(x, float(interp(bord, x))), BAS_QUAI), (*J(x, float(interp(haut, x))), BAS_QUAI)], PIERRE, (0, s, 0))
-        for x, y in arbres: h = self.hasard(x, y); self.arbres_loin += [J(x, y)[0], BAS_QUAI, -J(x, y)[1], h * 6.283, 0.86 + 0.22 * h]
+            p = lambda L, x, z, d=0.0: (*J(x, float(interp(L, x)) + d), z); u, v, e, g = berge(a), berge(b), niveau(a) - 0.3, niveau(b) - 0.3; M.plan([p(haut, a, u), p(haut, b, v), p(bord, b, v, 0.7), p(bord, a, u, 0.7)], (150, 143, 128), (0, 0, 1)); M.plan([p(bord, a, u, 0.7), p(bord, b, v, 0.7), p(bord, b, v), p(bord, a, u)], PALE, (0, 0, 1)); M.plan([p(bord, a, e), p(bord, b, g), p(bord, b, v), p(bord, a, u)], PIERRE, (1, 0, 0))
+        for x in (bord[0][0], bord[-1][0]): s = -1 if x == bord[0][0] else 1; M.plan([(*J(x, float(interp(haut, x))), niveau(x) - 0.3), (*J(x, float(interp(bord, x))), niveau(x) - 0.3), (*J(x, float(interp(bord, x))), berge(x)), (*J(x, float(interp(haut, x))), berge(x))], PIERRE, (0, s, 0))
+        for x, y in arbres: h = self.hasard(x, y); self.arbres_loin += [J(x, y)[0], berge(x), -J(x, y)[1], h * 6.283, 0.86 + 0.22 * h]
 
     hasard = staticmethod(lambda x, y: (math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1)
 
@@ -101,17 +111,35 @@ class Quais:
     def pont_royal(self, M, F, leger=False):
         axe = lambda t, u: J(840.0 - u, -189.3 - t); A, x = [], 4.6
         for l in (20.9, 22.4, 23.4, 22.4, 20.9): A.append((x, x + l, EAU + 0.25, -0.62)); x += l + 2.1
-        q, c = FQ.pont(M, axe, 0.0, 133.0, 17.4, A, 1.05, leger=leger); F.plan(q, c, (0, 0, 1)); self.tablier(F, axe, 133.0, 8.34, leger)
+        self.tablier(F, axe, 133.0, 8.34, leger, FQ.pont(M, axe, 0.0, 133.0, 17.4, A, 1.05, leger=leger, bosse=1.1, mur=None if leger else self.mur_pont))
 
-    def tablier(self, F, axe, l, w, leger):
-        for s in (-1, 1): F.plan([(*axe(0, w * s), 0.1), (*axe(l, w * s), 0.1), (*axe(l, (w - 2.6) * s), 0.1), (*axe(0, (w - 2.6) * s), 0.1)], RI.TROTTOIR, (0, 0, 1)); o, p = axe(0, 0), axe(0, -s); F.plan([(*axe(0, (w - 2.6) * s), 0), (*axe(l, (w - 2.6) * s), 0), (*axe(l, (w - 2.6) * s), 0.1), (*axe(0, (w - 2.6) * s), 0.1)], RI.GRANIT, (p[0] - o[0], p[1] - o[1], 0))
-        if not leger:
-            for i in range(int(l / 9)): F.plan([(*axe(4 + 9 * i, -0.08), 0.012), (*axe(7 + 9 * i, -0.08), 0.012), (*axe(7 + 9 * i, 0.08), 0.012), (*axe(4 + 9 * i, 0.08), 0.012)], (214, 212, 204), (0, 0, 1))
+    def mur_pont(self, q, n):
+        """Une face de six mètres de la pierre du quai : parapet ou dalles d'un pont."""
+        self.P.face(q, n, [AR.uv('parapet', *v) for v in ((0, 0), (1, 0), (1, 1), (0, 1))])
+
+    def tablier(self, F, axe, l, w, leger, dz):
+        """Chaussée pavée, trottoirs et axe d'un pont, posés sur sa montée `dz`."""
+        n = 8; o = axe(0, 0); Q = lambda a, b, u0, u1, z0, z1, c, N: F.plan([(*axe(a, u0), z0 + dz(a)), (*axe(b, u0), z0 + dz(b)), (*axe(b, u1), z1 + dz(b)), (*axe(a, u1), z1 + dz(a))], c, N)
+        for i in range(n):
+            a, b = l * i / n, l * (i + 1) / n; Q(a, b, -w + 2.6, w - 2.6, 0, 0, (140, 131, 112), (0, 0, 1))
+            for s in (-1, 1): p = axe(0, -s); self.trottoir_pont(axe, a, b, w * s, s, dz) if not leger else Q(a, b, w * s, (w - 2.6) * s, 0.1, 0.1, RI.TROTTOIR, (0, 0, 1)); Q(a, b, (w - 2.6) * s, (w - 2.6) * s, 0, 0.1, RI.GRANIT, (p[0] - o[0], p[1] - o[1], 0))
+        if not leger: [Q(4 + 9 * i, 7 + 9 * i, -0.08, 0.08, 0.02, 0.02, (214, 212, 204), (0, 0, 1)) for i in range(int(l / 9))]
+
+    def trottoir_pont(self, axe, a, b, w, s, dz):
+        """Trottoir d'un pont en grandes dalles : deux files de 1,3 m, dans la pierre du parapet."""
+        n = max(1, round((b - a) / 6)); L = [a + (b - a) * i / n for i in range(n + 1)]
+        for p, q in zip(L, L[1:]):
+            for j in (0, 1): u, v = w - 1.3 * s * j, w - 1.3 * s * (j + 1); self.mur_pont([(*axe(p, u), 0.1 + dz(p)), (*axe(q, u), 0.1 + dz(q)), (*axe(q, v), 0.1 + dz(q)), (*axe(p, v), 0.1 + dz(p))], (0, 0, 1))
+
+    def pylone(self, F, x, y):
+        """Un des quatre grands candélabres du pont du Carrousel : base de pierre, fût de bronze vert effilé, lanterne."""
+        F.prisme(x, y, 1.1, 1.0, 0.1, 1.5, 4, PALE, True); [F.prisme(x, y, ra, rb, za, zb, 6, c) for ra, rb, za, zb, c in ((0.62, 0.5, 1.5, 3.0, (62, 80, 70)), (0.44, 0.3, 3.0, 11.4, (72, 92, 80)), (0.42, 0.42, 11.4, 11.8, (62, 80, 70)), (0.24, 0.34, 11.8, 13.0, (232, 224, 198)), (0.42, 0.0, 13.0, 13.9, (62, 80, 70)))]
 
     def pont_carrousel(self, M, F):
         """Trois arches longues et basses, et les quatre figures de Petitot sur leurs hauts socles aux têtes du pont."""
         d = (12.0, -123.5); n = math.hypot(*d); d = (d[0] / n, d[1] / n); axe = lambda t, u: J(1070.0 + d[0] * t + d[1] * u, -176.0 + d[1] * t - d[0] * u)
-        q, c = FQ.pont(M, axe, 0.0, 128.0, 32.6, [(5.0, 41.0, EAU + 0.2, -0.55), (43.6, 81.0, EAU + 0.2, -0.45), (83.6, 119.6, EAU + 0.2, -0.55)], 1.3); F.plan(q, c, (0, 0, 1)); self.tablier(F, axe, 128.0, 15.94, False)
+        self.tablier(F, axe, 128.0, 15.94, False, FQ.pont(M, axe, 0.0, 128.0, 32.6, [(5.0, 41.0, EAU + 0.9, -0.55), (43.6, 81.0, EAU + 0.9, -0.45), (83.6, 119.6, EAU + 0.9, -0.55)], 1.3, bosse=0.8, mur=self.mur_pont))
+        for t, u in ((3.5, -14.6), (3.5, 14.6), (116.0, -14.6), (116.0, 14.6)): self.pylone(F, *axe(t, u))
 
     def socle(self, M, X, Y, z=0.0):
         x, y = J(X, Y)
@@ -289,7 +317,9 @@ class Quais:
         return self.couloir(T) + [LOUVRE.boite([u, BOUT - 3.1, r - 0.02, 5.9]) for u, r in PASSAGES]
 
     # --------------------------------------------------------------- les deux lieux
-    def eau(self): m = Maille({'position': 3, 'normal': 3, 'uv': 2}); X = np.linspace(-700, 1640, 7); [m.face([(*J(a, -150.0), EAU), (*J(b, -150.0), EAU), (*J(b, -346.0), EAU), (*J(a, -346.0), EAU)], (0, 0, 1), uv=[(0, 0), (1, 0), (1, 1), (0, 1)]) for a, b in zip(X, X[1:])]; return m
+    def eau(self):
+        """Le fleuve d'un horizon à l'autre ; ses colonnes sont aux coudes de la pente et des berges que le shader du fleuve suit (`decor/sud.ts`)."""
+        m = Maille({'position': 3, 'normal': 3, 'uv': 2}); X = [-700, 110, 250, 330, 560, 860, 900, 1265, 1640]; n = lambda x: float(np.interp(x, [1100, 1265, 1420, 1640], [-150, -138, -115, -85])); [m.face([(*J(a, n(a)), niveau(a)), (*J(b, n(b)), niveau(b)), (*J(b, -346.0), niveau(b)), (*J(a, -346.0), niveau(a))], (0, 0, 1), uv=[(0, 0), (1, 0), (1, 1), (0, 1)]) for a, b in zip(X, X[1:])]; return m
 
     def lointain(self, a, b):
         """L'autre lieu vu de la porte, sans relief : terrasse, chaussée, trottoirs, parapet, arbres."""
@@ -304,15 +334,16 @@ class Quais:
         P, Q, F = self.P, self.Q, self.F; self.pieds = [(*J(a[0], a[1]), *J(b[0], b[1])) for a, b in zip(MUR, MUR[1:])]; self.terrasse(P, 105.6, 590.0, True, self.G); self.parapet(self.ligne(PAR, 105.6, 408.6)); self.parapet(self.ligne(PAR, 418.4, 590.0))
         # l'Orangerie sur la terrasse
         W = RU.Pan(J(132, -131), J(237, -131)); [P.pan(W, i * 5.83, 0.0, (i + 1) * 5.83, 9.0 + 3.0, 0, 'orangerie') for i in range(18)]; P.pan(W, 0, 12.0, W.L, 15.0, 0, 'nu', (0, 0, 1, 0.4), d1=-6.0)
-        self.quai_bas([(105.6, -182.5), (359, -183.6), (408, -184.3), (420, -185.4), (590.0, -185.86)], [(105.6, -189.0), (300, -190.0), (408, -191.6), (590.0, -193.4)], arbres=[(x, -187.4) for x in range(436, 590, 8)])
-        axe = lambda t, u: J(413.5 - u, -184.0 - t); FQ.passerelle(F, axe, 0.0, 150.0); self.cloison((408.2, -184.0), (419.0, -184.2), 0.34, 'zone-barriere', 1.06); RA.barriere(Repere(F, *J(413.5, -183.75), 0 + math.pi / 2), -4.9, 4.9, 0.0); FQ.peniche(F, lambda t, u: J(253.0 + t, -331.0 + u), 46.0, 5.6, (44, 52, 62), (196, 84, 60)); FQ.peniche(F, lambda t, u: J(500.0 + t, -330.4 + u), 38.0, 5.2, (52, 70, 62), (222, 214, 196)); FQ.peniche(F, lambda t, u: J(511.0 - t, -197.2 - u), 38.5, 5.1, (38, 46, 60), (206, 196, 170), True)
-        self.pont_royal(self.LF, self.LF, True); self.planter(PAR, 128, 588, (405.3, 413.5, 421.1)); self.lointain(590.0, 795.0); B = self.neuf(); RA.barriere(Repere(B, 0, 0.45, 0), *(J(590, float(interp(L, 590)))[0] + d for L, d in ((MUR, 0.45), (PAR, -0.3))), 0.0); return [dict(nom='porte-galerie', mat='vcFlat', m=B)], 'loin-galerie'
+        self.quai_bas([(105.6, -182.5), (359, -183.6), (408, -184.3), (420, -185.4), (590.0, -185.86)], [(105.6, -189.0), (300, -190.0), (408, -191.6), (590.0, -193.4)], arbres=[(x, -187.4) for x in (438, 446, 455, 478, 486)])
+        axe = lambda t, u: J(413.5 - u, -184.0 - t); FQ.passerelle(F, axe, 0.0, 139.0); self.cloison((408.2, -184.0), (419.0, -184.2), 0.34, 'zone-barriere', 1.06); RA.barriere(Repere(F, *J(413.5, -183.75), 0 + math.pi / 2), -4.9, 4.9, 0.0); FQ.peniche(F, lambda t, u: J(253.0 + t, -331.0 + u), 46.0, 5.6, (44, 52, 62), (196, 84, 60), eau=niveau(253.0)); FQ.peniche(F, lambda t, u: J(500.0 + t, -330.4 + u), 38.0, 5.2, (52, 70, 62), (222, 214, 196)); FQ.peniche(F, lambda t, u: J(511.0 - t, -197.2 - u), 38.5, 5.1, (38, 46, 60), (206, 196, 170), True)
+        self.gens(F, PAR, [p for p in GENS if p[0] < 590]); self.pont_royal(self.LF, self.LF, True); RG.ouest(P, F); RG.est(self.L, self.LF, self.ville(self.LF)); self.rive(F, 110.0, OUEST); self.rive(self.LF, OUEST, 1560.0); self.planter(PAR, 128, 588, (405.3, 413.5, 421.1)); self.lointain(590.0, 795.0); B = self.neuf(); RA.barriere(Repere(B, 0, 0.45, 0), *(J(590, float(interp(L, 590)))[0] + d for L, d in ((MUR, 0.45), (PAR, -0.3))), 0.0); return [dict(nom='porte-galerie', mat='vcFlat', m=B)], 'loin-galerie'
 
     def lieu_galerie(self):
         P, Q, F, G = self.P, self.Q, self.F, self.G; j = lambda L: [J(*p) for p in L]; self.pieds = [(*J(*a), *J(*b)) for a, b in zip(MUR[-2:], MUR[-1:])]; self.terrasse(P, 590.0, 795.0, True, G); c = RU.chaine(j([(795.0, -160.0), (795.0, -134.0)])); [P.terrasse(f, True) for f in c]; G.bande(J(830, -138.0), J(794, -138.0), -1.2, 9.5, 'lisiere', [0.55, 0.58, 0.46], (1, 0, 0))
         for X, Y in ((797.6, -145.0), (798.2, -140.5), (808.0, -140.0), (814.0, -141.0), (820.5, -140.0), (825.2, -144.5)): h = self.hasard(X, Y); p = J(X, Y); self.arbres_loin += [p[0], 0.0, -p[1], h * 6.283, 0.78 + 0.2 * h]
         self.parapet(self.ligne(PAR, 590.0, 821.4) + [(829.2, -189.3)]); self.parapet([(850.6, -189.8), (858.5, -189.2)] + PAR_G[1:]); self.parapet([(1038.6, -168.6), (1040.0, -178.0), (1054.0, -178.0)]); self.parapet([(1087.2, -175.2), (1097.0, -173.5), (1098.0, -163.0), (1140.0, -158.2)]); self.parapet([(1140.0, -158.2), (1265, -144.0), (1420, -121.0)], solide=False, pas=60, detail=False)
-        self.quai_bas([(590.0, -185.86), (793, -186.4), (821.0, -188.4)], [(590.0, -193.4), (700, -194.0), (821.0, -194.6)], arbres=[(x, -188.3) for x in range(596, 760, 8)]); self.quai_bas([(861.0, -189.4), (901, -185.8), (950, -179.6), (994.8, -174.2), (1031.0, -170.0)], [(861.0, -196.2), (901, -193.6), (950, -188.4), (994.8, -182.6), (1031.0, -177.6)], arbres=[(880, -192.6), (897, -190.6), (920, -188.0), (948, -184.6), (962, -183.0)])
+        self.quai_bas([(590.0, -185.86), (793, -186.4), (821.0, -188.4)], [(590.0, -193.4), (700, -194.0), (821.0, -194.6)], arbres=[(x, -188.3) for x in range(704, 792, 8)]); self.quai_bas([(861.0, -189.4), (901, -185.8), (950, -179.6), (994.8, -174.2), (1031.0, -170.0)], [(861.0, -196.2), (901, -193.6), (950, -188.4), (994.8, -182.6), (1031.0, -177.6)], arbres=[(880, -192.6), (897, -190.6), (920, -188.0), (948, -184.6), (962, -183.0)])
+        self.gens(F, PAR, [p for p in GENS if 590 < p[0] < 822]); self.gens(F, PAR_G, [p for p in GENS if p[0] > 860])
         self.tremie(); self.pont_royal(Q, F); self.pont_carrousel(Q, F)
         # palais, d'ouest en est
         P.masse(*J(827.4, -161), *J(851.6, -128), 24.0, sol=False); q = RU.chaine(j([(826.6, -124.0), (826.6, -162.0), (852.5, -162.0), (852.5, -152.8)])); Fl, m, D = P.flore(q); P.galerie(RU.Pan(*j(FRONT[0]))); E = RU.Pan(*j([(923.8, -147.0), (937.7, -145.4)])); P.porte_lions(E); f = RU.chaine(j(FRONT[1])); [P.galerie(v, graine=i) for i, v in enumerate(f)]
@@ -339,20 +370,13 @@ class Quais:
         C = [(852.5, -162.3), (859.8, -163.2), (914.3, -157.4), (914.7, -146.8)]
         for a, b in zip(C, C[1:]): R = Repere(F, *J(*a), math.atan2(J(*b)[1] - J(*a)[1], J(*b)[0] - J(*a)[0])); l = math.dist(a, b); R.bloc(0, -0.2, l, 0.2, 0, 0.5, PIERRE, 'sn'); R.bloc(0, -0.24, l, 0.24, 0.5, 0.6, PALE, 'hsn'); G.bande(J(*a), J(*b), 0.6, 1.7, 'grille', [0.95, 0.97, 0.95], dos=[0.78] * 3); self.cloison(a, b, 0.22, 'zone-grille', 1.7)
         # bouquinistes sur le parapet, devant la Grande Galerie
-        self.boites = []
-        for X in np.arange(872.0, 1034.0, 9.6): Y = float(interp(PAR_G, X)); a = math.atan2(float(interp(PAR_G, X + 4) - interp(PAR_G, X - 4)), 8.0); x, y = J(float(X), Y); self.boites += [x, 0.0, -y, a, 1.0]
-        # rive gauche : le quai rejoint celui de la ville lointaine, puis tourne avec le fleuve
-        R = [(700, -338.0), (770, -326.0), (826, -318.0), (1000, -308.0), (1100, -299.0), (1265, -288.0), (1364, -262.0), (1560, -205.0)]
-        for a, b in zip(R, R[1:]):
-            p, q = J(*a), J(*b); Q.plan([(*p, EAU - 0.3), (*q, EAU - 0.3), (*q, 1.0), (*p, 1.0)], PIERRE, (-1, 0, 0)); Q.plan([(*p, 1.0), (*q, 1.0), (q[0] + 0.5, q[1], 1.0), (p[0] + 0.5, p[1], 1.0)], PALE, (0, 0, 1)); F.plan([(p[0] + 0.5, p[1], 0.02), (q[0] + 0.5, q[1], 0.02), (q[0] + 90, q[1], 0.02), (p[0] + 90, p[1], 0.02)], (138, 134, 126), (0, 0, 1))
-        for X in np.arange(712, 1540, 9.0): Y = float(interp(R, X)) - 5.0; h = self.hasard(X, Y); p = J(float(X), Y); self.arbres_loin += [p[0], 0.0, -p[1], h * 6.283, 0.85 + 0.25 * h]
-        r = np.random.RandomState(4)
-        for a, b in zip(R[4:], R[5:]):                                        # immeubles du quai au-delà de la ville lointaine de la place
-            l = math.dist(a, b); n = max(1, round(l / 22)); t = ((b[0] - a[0]) / l, (b[1] - a[1]) / l); f = RU.Pan(J(b[0] + t[1] * 24, b[1] - t[0] * 24), J(a[0] + t[1] * 24, a[1] - t[0] * 24))
+        for a, b in zip(PAR_G, PAR_G[1:]):
+            g = RU.Pan(J(*b), J(*a)); g.n = (-g.n[0], -g.n[1]) if g.n[0] > 0 else g.n; n = int((g.L - 3) // 9.8)
             for i in range(n):
-                s0, s1, h = l * i / n, l * (i + 1) / n, 17.5 + 4 * r.rand(); [P.pan(f, s0 + (s1 - s0) * v / 3, h * u / 3, s0 + (s1 - s0) * (v + 1) / 3, h * (u + 1) / 3, 0, 'dehors', (0, 0.0, 1, 0.52), 'ombre') for v in range(3) for u in range(3)]; P.pan(f, s0, h, s1, h + 4.5, 0, 'ardoise', (0, 0, 1, 1), 'ombre', -3.0); [P.flanc(f, v, 0, -9, 0, h + 3, w, 'nu', (0, 0, 1, 1), 'ombre') for v, w in ((s0, -1), (s1, 1))]
-        self.coupole(1392.0, -300.0)
-        self.planter(PAR, 592, 818); self.planter(PAR_G, 862, 1034); self.lointain(105.0, 590.0); FQ.passerelle(self.LF, lambda t, u: J(413.5 - u, -184.0 - t), 0.0, 150.0, True)
+                if a[0] >= 862 and (i + int(a[0])) % 5 != 4: bouquiniste(P, g, 2.0 + 9.8 * i, graine=i * 7 + int(a[0])); self.boites.append((a[0], i))
+        for X in [v for v in np.arange(846, 1540, 8.0) if self.hasard(round(v / 40), 7) > 0.3 and not 1372 < v < 1500]: Y = float(interp(RIVE, X)) - 5.0; h = self.hasard(X, Y); p = J(float(X), Y); self.arbres_loin += [p[0], 0.0, -p[1], h * 6.283, 0.85 + 0.25 * h]
+        RG.est(P, F, self.ville(F)); RG.ouest(self.L, self.LF); self.rive(F, OUEST, 1560.0); self.rive(self.LF, 110.0, OUEST)
+        self.planter(PAR, 592, 818); self.planter(PAR_G, 862, 1034); self.lointain(105.0, 590.0); FQ.passerelle(self.LF, lambda t, u: J(413.5 - u, -184.0 - t), 0.0, 139.0, True)
         B, V = self.neuf(), FQ.Palais(self.O)
         for u, r_ in PASSAGES:
             x, y = LOUVRE.jeu(u, BOUT - 0.0 + 3.15); RA.barriere(Repere(B, *J(x, y), LOUVRE.a + math.pi / 2), -r_, r_, 0.0)
@@ -363,10 +387,24 @@ class Quais:
         b((795.4, -157.0), (826.4, -157.0)); b((829.0, -188.7), (850.9, -188.9)); b((1053.6, -178.0), (1087.0, -175.4)); b((FIN_EST, -127.6), (FIN_EST, -162.0)); self.solide(FIN_EST + 1.9, -145.0, 2.0, 18.5, 'zone-barriere', 1.06)
         return [dict(nom='porte', mat='vcFlat', m=D_), dict(nom='porte-louvre', mat='vcFlat', m=B), dict(nom='loin-louvre', mat='z-rue-ombre', m=V.ombre)], 'loin-quai'
 
-    def coupole(self, X, Y):
-        """L'Institut, au bout de la rive gauche : corps à colonnes, tambour, dôme nervuré à lanternon."""
-        F = self.F; x, y = J(X, Y); p = lambda r0, r1, z0, z1, n=12, c=PIERRE: F.prisme(x, y, r0, r1, z0, z1, n, c); F.bloc(x - 11, y - 13, x + 11, y + 13, 0, 15.5, PIERRE); F.bloc(x - 12.2, y - 8, x - 11, y + 8, 12.5, 15.5, PALE); [F.prisme(x - 11.8, y + v, 0.7, 0.6, 0, 12.5, 6, PALE) for v in (-7, -2.4, 2.4, 7)]
-        F.plan([(x - 12.2, y - 8, 15.5), (x - 12.2, y + 8, 15.5), (x - 12.2, y, 19.0)], PALE, (-1, 0, 0)); p(9.2, 9.2, 15.5, 24.5); p(9.9, 9.9, 24.5, 25.4, c=PALE); D = [(25.4, 9.0), (30.0, 8.3), (34.0, 6.6), (37.0, 4.0), (38.4, 1.9)]; [p(ra, rb, za, zb, c=(98, 108, 118)) for (za, ra), (zb, rb) in zip(D, D[1:])]; p(1.7, 1.6, 38.4, 41.6, 8); p(1.9, 0.0, 41.6, 44.6, 8, (98, 108, 118))
+    def gens(self, F, L, places):
+        """Promeneurs du quai bas : `places` : (X, retrait vers le fleuve depuis le mur, cap, rang de `HABITS`)."""
+        for X, d, cap, k in places:
+            nom, _, bas, haut, tete = HABITS[k]; H = scans.charger(nom, 0)[0][:, 2].max(); peau = (0.52, 0.33, 0.23)
+            def teinte(V, H=H, bas=bas, haut=haut, tete=tete): z = V[:, 2:3] / H; couche = H < 1.0; return np.where(z > 0.93, tete, np.where(z > 0.84, peau, np.where(z > (0.35 if couche else 0.52), haut, np.where(z > 0.05, bas, (0.05, 0.05, 0.05)))))
+            x, y = J(X, float(interp(L, X)) - d); self.statue(F, nom, x, y, berge(X) + 0.01, cap, 0, teinte, ech=1.0 if H < 2.2 else 1.7 / H)
+
+    def ville(self, F):
+        """Pose les trois villes assises de l'attique d'Orsay."""
+        return lambda x, y, z: self.statue(F, 'ville-de-paris', x, y, z, math.pi, 1, ech=1.25)
+
+    def rive(self, F, a, b):
+        """Rive gauche de X = a à b : mur dans l'eau, parapet, chaussée jusqu'aux façades, quai bas devant la gare."""
+        L = self.ligne(RIVE, a, b); f = lambda p, d, z: (*J(p[0], p[1] + d), z)
+        for p, q in zip(L, L[1:]): F.plan([f(p, 0, niveau(p[0]) - 0.3), f(q, 0, niveau(q[0]) - 0.3), f(q, 0, 0.98), f(p, 0, 0.98)], (176, 168, 148), (-1, 0, 0)); F.plan([f(p, 0.06, 0.98), f(q, 0.06, 0.98), f(q, 0.06, 1.14), f(p, 0.06, 1.14)], PALE, (-1, 0, 0)); F.plan([f(p, 0.06, 1.14), f(q, 0.06, 1.14), f(q, -0.45, 1.14), f(p, -0.45, 1.14)], PALE, (0, 0, 1)); F.plan([f(p, -0.45, 0.02), f(q, -0.45, 0.02), (*J(q[0], min(-345.0, q[1] - 60) if q[0] > 1100 else -346.0), 0.02), (*J(p[0], min(-345.0, p[1] - 60) if p[0] > 1100 else -346.0), 0.02)], (138, 134, 126), (0, 0, 1))
+        X = [x for x in (max(a, 436.0), 560.0, min(b, 818.0)) if a <= x <= b]
+        for p, q in zip(X, X[1:]):
+            if q > p: u, v = (p, float(interp(RIVE, p))), (q, float(interp(RIVE, q))); z, w = berge(p), berge(q); F.plan([f(u, 0, z), f(v, 0, w), f(v, 8.5, w), f(u, 8.5, z)], (158, 150, 134), (0, 0, 1)); F.plan([f(u, 8.5, z), f(v, 8.5, w), f(v, 8.5, w - 1.7), f(u, 8.5, z - 1.7)], PIERRE, (-1, 0, 0))
 
     # --------------------------------------------------------------- écriture
     def rendre(self):
@@ -378,7 +416,6 @@ class Quais:
         mailles += [dict(nom=nom + '-verdure', mat='z-ajoure', m=self.G), dict(nom=nom + '-pierre', mat='vcFlat', m=F), dict(nom=nom + '-parapet', mat='t111-quai', m=self.Q), dict(nom=nom + '-seine', mat='t38-seine', m=self.eau())]
         textures += AR.textures() + [dict(nom='atlas', l=1024, h=RI.H_AT, c=0, data=RI.atlas(), rep=1, aniso=4, srgb=1, type='image/webp')]; mats += RU.mats() + [dict(nom='z-ajoure', base='ajoure', tex={'map': 'atlas'})]; mailles += [modele('candelabre', 'vcFlat-efface', RI.candelabre), modele('candelabre-loin', 'vcFlat-efface', lambda m: RI.candelabre(m, True))]
         copies = [dict(nom='i-candelabre', modele='candelabre', mat='vcFlat-efface', niveaux=[['candelabre-loin', 22]], poses=[v for x, y in self.lampes for v in (x, SLAB_H, -y, 0.0, 1.0)]), dict(nom='arbres-pres', modele='arbre', poses=self.arbres), dict(nom='arbres-fond', modele='arbre-loin', poses=self.arbres_loin)]
-        if self.boites: mailles += [modele('bouquins', 'vcFlat', bouquiniste), modele('bouquins-loin', 'vcFlat', lambda m: bouquiniste(m, True))]; copies.append(dict(nom='i-bouquins', modele='bouquins', mat='vcFlat', niveaux=[['bouquins-loin', 26]], poses=self.boites))
         for n, fab, (x, y), d in self.oeuvres: mailles += [modele(n, 'vcFlat', fab(0)), modele(n + '-loin', 'vcFlat', fab(1))]; copies.append(dict(nom='i-' + n, modele=n, mat='vcFlat', niveaux=[[n + '-loin', d]], poses=[x, 0.0, -y, 0.0, 1.0]))
         mailles += portes
         for e in mailles:
@@ -390,7 +427,7 @@ class Quais:
             for k, v in e['m'].a.items():
                 if k in pas: e['m'].a[k] = (np.round(np.asarray(v) * pas[k]) / pas[k]).tolist()
         tr = [[[round(v, 2) for v in rl.jeu(*p)] for p in d] for d in self.dalles]; vie = {'gens': [], 'garees': [[round(v, 3) for v in q[:2]] + [round(q[2], 4), *q[3:]] for q in self.garees()], 'mobilier': [], 'pelouses': []}; self.catalogue(aire)
-        return {'aire': aire, 'solides': [rl.solide(s) for s in self.solides], 'trottoirs': tr}, vie, mailles, textures, mats, {'platanes': len(self.troncs), 'lampadaires': len(self.lampes), 'boites': len(self.boites) // 5 * 4, 'solides': len(self.solides)}, copies
+        return {'aire': aire, 'solides': [rl.solide(s) for s in self.solides], 'trottoirs': tr}, vie, mailles, textures, mats, {'platanes': len(self.troncs), 'lampadaires': len(self.lampes), 'boites': len(self.boites) * 4, 'solides': len(self.solides)}, copies
 
     def catalogue(self, aire):
         import fiches

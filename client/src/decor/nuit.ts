@@ -336,7 +336,7 @@ export function eclairer(scene: THREE.Scene, renderer: THREE.WebGLRenderer, L: L
     // T257 : teinte propre d'une matière sans éclairage, la nuit du festival seulement (pelouses des jardins ouest)
     if (L === NUIT && m.userData.teinteNuit) m.color.multiply(couleur.fromArray(m.userData.teinteNuit as number[])); }
   if (v.pano) { if (L) v.pano.color.set(L.pano); else v.pano.color.copy(v.panoJour); }
-  if (v.seine) { const u = v.seine.uniforms; u.tDome.value = L ? dome : v.domeJour;
+  if (v.seine) { const u = v.seine.uniforms; u.uEst.value = L ? 0 : 1; u.tDome.value = L ? dome : v.domeJour;
     if (L) { u.uDeep.value.set(L.seine.profond); u.uShallow.value.set(L.seine.clair); u.uQuay.value.set(L.seine.quai); }
     else { u.uDeep.value.copy(v.seineJour[0]); u.uShallow.value.copy(v.seineJour[1]); u.uQuay.value.copy(v.seineJour[2]); } }
 }
