@@ -807,7 +807,14 @@
           487
         ]
       ],
-      "terrasses": 4
+      "terrasses": 4,
+      "pas": {
+        "position": 128,
+        "normal": 64,
+        "uv": 1024,
+        "color": 64
+      },
+      "pas_sol": 4
     }
   },
   "catalogue": {
