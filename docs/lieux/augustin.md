@@ -34,7 +34,7 @@ Paquets `augustin` v2, `haussmann` v8, `tronchet` v8, à bâtir dans l'ordre `ha
 - **Carte (T471)** : le nom est posé au flanc de l'église (-605 ; 990). Au milieu de la place, à l'extrême ouest de la carte, il passait sous un bouton sur les petits écrans (`carte.test.ts`).
 - **Pièces du retour** : chaque `repli-*` et chaque `loin-<enfant>-*` doit être nommé au catalogue, sinon il se dessine en double ; deux devantures l'étaient (`t455-raccord.test.mjs`).
 - **Mesuré** (`lieu.mjs`, v1 puis v2) : 48 162 → 57 420 triangles, 28 → 34 appels, textures 21,2 → 22,5 Mio, 1 943 868 octets. Sommets au 1/128 m (4 mm au plus) et clarté du sol par pas de 4 (`pas`, `pas_sol`) : 130 Ko de moins, sans quoi l'ensemble des paquets passait les 15 Mo téléchargés du propriétaire (`paquets-poids.test.mjs`). `haussmann` : `haussmann.md`.
-- **Traversée** jouée au clavier, rendu logiciel, de la rue Tronchet à l'église et retour, sans être posé en route : à pied 80 appels et 176 660 triangles au pire, en voiture 80 et 127 505 ; les deux pires sont près de la porte.
+- **Traversée** jouée au clavier, rendu logiciel, de la rue Tronchet à l'église et retour, sans être posé en route : à pied 80 appels et 176 660 triangles au pire, en voiture 83 et 142 194 (sur les paquets finaux).
 
 ## Limites
 
