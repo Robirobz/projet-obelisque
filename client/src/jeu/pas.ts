@@ -12,6 +12,7 @@ import { charge, stepPatine, stepRoule } from '@shared/drift';
 import { guide } from '@shared/looping';
 import { enLAir, entreLooping, looping } from './looping';
 import { COINS, HUG_RANGE } from '@shared/proto';
+import { piecesCachees } from './partage';
 import { annoncerGrimpe, escalader, grimpeurs, majEntour, niveauDistant } from './escalade';
 import { memeNiveau } from '@shared/punch';
 import { VOIES } from '@shared/proto';
@@ -43,7 +44,7 @@ import { FIXE, MOBILIER } from '@shared/dommages';
 import { propNearest } from '@shared/world';
 import { setNearPlayer, setNearSpec, setNearCar, setNearBal, nowMs, setShake, shake, footYaw } from './etat';
 import { remotes, simulated } from './reseau';
-import { specSkip, stepConcert } from './foule';
+import { specSkipEnf, stepConcert } from './foule';
 import { pasVieZone, vieLa } from './vie-zones';
 import { placeProche, stepGarees } from './garees';
 import { touchesActions, pasActions } from './actions';
@@ -54,6 +55,7 @@ import { enNoel } from '../decor/noel';
 import { placerElephants, stepElephants } from './elephants';
 import { garerCirculation, gelee, marche, pasGlisse, patiner, retenir } from './noel';
 import { enTir, stepBiathlon } from './biathlon';
+import { guider, pasStade } from './stade';
 
 export let coinCount = 0;
 export let coinT0 = 0;
@@ -188,7 +190,7 @@ export function step(): void {
     if (lap.justFinished && lap.last !== null) sendLap(lap.last);
   } else {
     wPrev.x = walker.x; wPrev.y = walker.y; wPrev.h = walker.h;
-    const st = readStick(), slow = (enTir() || enManege() >= 0 ? 0 : lulled() ? 0.12 : 1) * (meBody.tilt > 0.28 ? 0 : 1);   // pas de déplacement avant d'être presque debout (relevé, B15)
+    const manege = enManege() >= 0, st = readStick(), slow = (enTir() || manege ? 0 : lulled() ? 0.12 : 1) * (meBody.tilt > 0.28 ? 0 : 1);   // pas de déplacement avant d'être presque debout (relevé, B15)
     const fx = Math.cos(footYaw), fy = Math.sin(footYaw);
     if (meBody.safe > 0) meBody.safe = Math.max(0, meBody.safe - DT);
     tickActor(meBody, DT);
@@ -198,14 +200,15 @@ export function step(): void {
     // B247 : câliné ou engourdi là-haut, j'y reste (le stick freiné par slow ne fait ni grimper ni descendre)
     if (etreint) st.x = st.y = 0;
     // T301 : vers un siège ou assis, c'est la règle du siège qui conduit (le stick la fait seulement se lever)
-    const siege = pasMonSiege(hypot(st.x, st.y), !!conduit || etreint || enTir() || enManege() >= 0);
+    const siege = pasMonSiege(hypot(st.x, st.y), !!conduit || etreint || enTir() || manege);
     const mx = siege.actif ? siege.mx : (fx * st.y + fy * st.x) * slow, my = siege.actif ? siege.my : (fy * st.y - fx * st.x) * slow;
     // T326 : sur une trottinette, c'est elle qui conduit ; les gens et la circulation agissent comme à pied
-    const roule = pasMaTrott(mx, my, !!conduit || etreint || siege.actif || enManege() >= 0);
+    const roule = pasMaTrott(mx, my, !!conduit || etreint || siege.actif || manege);
     const evite = !conduit && !siege.actif && !roule && !etreint && meBody.sur <= 0 && !flying(meBody.fly) && !enNoel() && contourner(walker.x, walker.y, mx, my, hypot(walker.vx, walker.vy), detour);
-    const dx = evite ? detour.x : mx, dy = evite ? detour.y : my;   // un réverbère, un tronc : on passe à côté
-    const grimpe = escalader(mx, my, !!conduit || enTir() || enManege() >= 0 || siege.actif || roule, lulled() || etreint);
-    pied.conduit = !!conduit || siege.tient || roule || enManege() >= 0; pied.gele = etreint;
+    const guide = !conduit && !siege.actif && !roule && guider(detour);
+    const dx = evite || guide ? detour.x : mx, dy = evite || guide ? detour.y : my;   // un réverbère, un tronc : on passe à côté
+    const grimpe = escalader(mx, my, !!conduit || enTir() || manege || siege.actif || roule, lulled() || etreint);
+    pied.conduit = !!conduit || siege.tient || roule || manege; pied.gele = etreint;
     stepPied(meBody, grimpe, dx, dy, courir(marche(), dx, dy, !conduit && !siege.actif && !roule && !grimpe && slow === 1 && !enNoel() && !flying(meBody.fly)), allCarStates, world.props, pied, DT);
     if (siege.tient || roule) pied.percute();
     if (roule && maTrott.e !== M_MONTE && !(maTrott.genre && maTrott.e === M_DESCEND)) pied.repousse();
@@ -213,7 +216,7 @@ export function step(): void {
     for (let k = 0; k < remotes.length; k++) { const r = remotes[k]; if (r.m !== 0 || r.fy > BAL_REACH_Z || !niveauDistant(meBody, r)) continue; const d = hypot(r.x - walker.x, r.y - walker.y); if (d < bestP) { bestP = d; setNearPlayer(r.id); } }   // en l'air au ballon : pas de câlin
     for (let i = 0; i < PED_N; i++) { if (!shown(i)) continue; const q = pedSt[i], d = hypot(q.x - walker.x, q.y - walker.y); if (d < bestP && huggable(i) && memeNiveau(meBody, peds[i])) { bestP = d; setNearPlayer(PEDK(i)); } }   // les promeneurs aussi
     setNearSpec(-1);                                                                // et les spectateurs du concert (sortis de la foule au câlin)
-    if (meBody.sur <= 0 && nearCrowd(crowd, walker.x, walker.y, bestP)) for (let i = 0; i < crowd.n; i++) { if (specSkip(i) || Math.abs(specPos[i].x - walker.x) > bestP) continue; const d = hypot(specPos[i].x - walker.x, specPos[i].y - walker.y); if (d < bestP) { bestP = d; setNearSpec(i); setNearPlayer(SPEC_HUG); } }
+    if (meBody.sur <= 0 && nearCrowd(crowd, walker.x, walker.y, bestP)) for (let i = 0; i < crowd.n; i++) { if (specSkipEnf(i) || Math.abs(specPos[i].x - walker.x) > bestP) continue; const d = hypot(specPos[i].x - walker.x, specPos[i].y - walker.y); if (d < bestP) { bestP = d; setNearSpec(i); setNearPlayer(SPEC_HUG); } }
     setNearCar(-1); let best = 3.8;
     for (let i = 0; i < cars.length; i++) {
       if (!carFree(i) || horsService(i) || gelee(i)) continue;
@@ -228,15 +231,15 @@ export function step(): void {
     if (grimpe) { setNearCar(-1); if (meBody.sur <= 0) { setNearPlayer(-1); setNearSpec(-1); } }
   }
   annoncerGrimpe();
-  stepElephants(); retenir(); pasGlisse(); stepBiathlon();
+  stepElephants(); retenir(); pasGlisse(); stepBiathlon(); pasStade();
   stepContacts();
   stepHugs();                                                                     // câlin face à face de tout corps local (moi, promeneurs), T33b
   pasVieZone();
   const dort = fouleDort(); if (!dort || vieLa()) stepConcert(!dort);   // T193 : au fond d'une zone, personne de la place n'est plus à portée de vue
   // Pièces d'or
-  if (coinDoneAt) { if (nowMs > coinDoneAt + 6000) { coinDoneAt = 0; coinCount = 0; coinGot.fill(false); COINS.forEach((_, i) => coins.show(i, true)); } }
+  if (coinDoneAt) { if (nowMs > coinDoneAt + 6000) { coinDoneAt = 0; coinCount = 0; coinGot.fill(false); COINS.forEach((_, i) => coins.show(i, !piecesCachees.has(i))); } }
   else if (mode === 'car' || !aloft(meBody.fly)) { const me3 = mode === 'car' ? cars[driving].s : walker, reach = mode === 'car' ? 2.4 : 1.3;
-    for (let i = 0; i < COINS.length; i++) { if (coinGot[i] || Math.abs(COINS[i][0] - me3.x) > reach || Math.abs(COINS[i][1] - me3.y) > reach) continue;
+    for (let i = 0; i < COINS.length; i++) { if (coinGot[i] || piecesCachees.has(i) || Math.abs(COINS[i][0] - me3.x) > reach || Math.abs(COINS[i][1] - me3.y) > reach) continue;
       coinGot[i] = true; coins.show(i, false); if (!coinCount++) coinT0 = nowMs;
       if (coinCount === COINS.length) { coinDoneAt = nowMs; const t = (nowMs - coinT0) / 1000; if (coinBest === null || t < coinBest) { coinBest = t; try { localStorage.setItem('obelisque.coins', String(t)); } catch { /* ignoré */ } } ding(true); } else ding(); } }
   // pas propre à chaque action, puis ses touches (jeu/actions/)

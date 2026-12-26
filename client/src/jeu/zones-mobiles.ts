@@ -5,7 +5,7 @@
 // départ de mon joueur de la zone, sa place libre, et seulement quand ni la voiture ni sa place ne sont en vue (`enVue`).
 // Fermeture forcée (passage, nuit, banc : le joueur ne regarde plus la place de jour) : les voitures libres rentrent dans le pas.
 import { CAR_SLOTS } from '@shared/proto';
-import { enVue, horsPlaceEnZone, zoneEn, ZONES, type ZoneCat } from '@shared/zones';
+import { enVue, horsPlaceEnZone, LIEE, zoneEn, ZONES, type ZoneCat } from '@shared/zones';
 import { net } from '../net';
 import { aSaPlace, placeLibre } from './explosions';
 import { cars, PED_N, pedSt } from './monde';
@@ -16,8 +16,10 @@ export const RAPPEL_S = 60;
 const depuis: number[] = CAR_SLOTS.map(() => -1);
 /** Bit de la zone du catalogue qui contient (x, y), au-delà de la place et ouverte ici ; 0 sinon. */
 const bit = (x: number, y: number, voiture = false): number => { if (!horsPlaceEnZone(x, y)) return 0; const z = zoneEn(x, y, voiture); return z ? 1 << ZONES.indexOf(z) : 0; };
+/** T500 : une zone qui ne tient qu'à la place, sans porte vers une autre. */
+const derriere = (z: ZoneCat | null): boolean => !z || (!z.parent && !LIEE[ZONES.indexOf(z)]);
 /** Mon joueur retient-il une voiture libre de la zone z ? Dans la même zone, oui ; dans une chaîne, une autre zone ne la retient pas (T381). */
-const retient = (moi: ZoneCat | null, z: ZoneCat | null): boolean => moi !== null && (moi === z || (!moi.parent && !z?.parent));
+const retient = (moi: ZoneCat | null, z: ZoneCat | null): boolean => moi !== null && (moi === z || (derriere(moi) && derriere(z)));
 /** Un pas, avant le cycle des zones : `s` mon joueur (ou la voiture qu'il conduit), `t` l'horloge du jeu (s), `force` vrai si la
  *  zone doit fermer tout de suite. Renvoie les zones où il reste quelque chose de mobile au-delà de la place (un bit par rang dans
  *  `ZONES` ; T280 : une zone occupée ne retient plus l'autre). */

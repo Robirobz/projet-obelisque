@@ -1,6 +1,7 @@
 // T425 : ce que la caméra à pied montre vraiment, sur toutes les poses d'un lieu. La géométrie dessinée (paquets, pièces de la place, sols)
 // est lue par des rayons, à travers la vraie règle du décor ouvert (`partDevant`) : un rayon s'arrête sur la première face vue de face que la
 // règle n'efface pas. Pas de personnes, de voitures ni d'arbres.
+import { liens } from './chaine.mjs';
 import * as THREE from 'three';
 import { SOLIDS, WORLD } from '@shared/world';
 import { dansAire, desinscrire, inscrire, ZONES } from '@shared/zones';
@@ -67,6 +68,8 @@ function rayon(arbres, ox, oy, oz, dx, dy, dz, tmax, garde) {
 const pousse = (T, S, pos, idx, suit) => { const n = idx ? idx.length : pos.length / 3; for (let k = 0; k < n; k++) { const i = (idx ? idx[k] : k) * 3; T.push(pos[i], -pos[i + 2], pos[i + 1]); if (k % 3 === 2) S.push(suit); } };
 const arbreDe = f => { const T = [], S = []; f(T, S); return new Arbre(new Float32Array(T), new Uint8Array(S)); };
 const FEUILLES = new Set(['ajoure', 'bois-arbre', 'peinture', 'bordure', 'nappe-eau']);
+/** T500 : les lieux du jeu qu'un lien joint à celui-ci. */
+const porteLiens = nom => liens(ZONES).filter(l => l.a && (l.a.nom === nom || l.b.nom === nom)).map(l => (l.a.nom === nom ? l.b : l.a).nom);
 let lieux = null, sols = null; const pieces = new Map();
 /** Charge les paquets et range la géométrie : celle de chaque lieu, ses vues lointaines (`loin-`) et ses replis à part. */
 export async function chargerLieux() {
@@ -77,7 +80,9 @@ export async function chargerLieux() {
       let h = hauts.get(m); if (h === undefined) { let lo = 1e9, hi = -1e9; const p = m.att.position.a; for (let i = 1; i < p.length; i += 3) { lo = Math.min(lo, p[i]); hi = Math.max(hi, p[i]); } hauts.set(m, h = hi - lo); }
       pousse(T, S, m.att.position.a, base === 'sol' && !cat.pietons ? solPlat(m.att.position.a, m.idx) : m.idx, h <= 0.5 || base === 'sol' ? 0 : 1); } });
     const repli = n => !!cat.repli?.includes(n);
-    lieux.set(z.nom, { nom: z.nom, cat, paquet, sim: paquet.sim, propre: arbre(n => !repli(n) && !n.startsWith('loin-') && !n.startsWith('porte')), repli: arbre(repli), loin: arbre(n => n.startsWith('loin-')) });
+    // T500 : la vue lointaine d'une zone liée (les `loin-` que celle-ci dit remplacer) se cache avec elle seule, pas avec un enfant
+    const liees = new Map(porteLiens(z.nom).map(q => [q, new Set(ZONES.find(v => v.nom === q).remplace.filter(n => n.startsWith(`zone-${z.nom}-`)).map(n => n.slice(z.nom.length + 6)))])), lie = n => [...liees.values()].some(s => s.has(n));
+    lieux.set(z.nom, { nom: z.nom, cat, paquet, sim: paquet.sim, propre: arbre(n => !repli(n) && !n.startsWith('loin-') && !n.startsWith('porte')), repli: arbre(repli), loin: arbre(n => n.startsWith('loin-') && !lie(n)), liees: [...liees].map(([q, s]) => [q, arbre(n => n.startsWith('loin-') && s.has(n))]) });
   }
   sols = arbreDe((T, S) => {
     const g = new THREE.ShapeGeometry(contoursLointains()), p = g.attributes.position; for (let k = 0; k < g.index.count; k++) { const i = g.index.getX(k); T.push(p.getX(i), p.getY(i), -0.06); if (k % 3 === 2) S.push(1); }
@@ -95,7 +100,7 @@ function scene(z, voisin) {
   const l = lieux.get(z), v = voisin && lieux.get(voisin), cachees = [l, v].filter(Boolean).flatMap(q => q.cat?.remplace ?? []), cle = cachees.sort().join();
   if (!pieces.has(cle)) pieces.set(cle, arbreDe((T, S) => { for (const { nom, geo } of place()) if (!cachees.includes(nom)) pousse(T, S, geo.attributes.position.array, geo.index?.array, 1); }));
   const r = [pieces.get(cle), sols, l.propre, lieux.get('place').propre]; if (v) r.push(v.propre);
-  for (const q of [l, v]) if (q?.cat) { if (q.cat.parent && ![z, voisin].includes(q.cat.parent)) r.push(q.repli); if (![z, voisin].some(n => n && lieux.get(n).cat?.parent === q.nom)) r.push(q.loin); }
+  for (const q of [l, v]) if (q?.cat) { if (q.cat.parent && ![z, voisin].includes(q.cat.parent)) r.push(q.repli); if (![z, voisin].some(n => n && lieux.get(n).cat?.parent === q.nom)) r.push(q.loin); for (const [n, a] of q.liees) if (![z, voisin].includes(n)) r.push(a); }
   return r;
 }
 /** Le segment entre-t-il dans l'aire de plus de 0,3 m ? */
@@ -179,6 +184,6 @@ export function points(z, serre, large) {
 /** Le voisin dessiné avec `z` autour de (x, y) : la porte la plus proche. */
 export function voisinDe(z, x, y) {
   const l = lieux.get(z); if (!l.cat) return null; let v = null, d = 250;
-  for (const q of lieux.values()) { if (!q.cat || HORS_JEU.includes(q.cat)) continue; const porte = q.cat.parent === z ? q.cat : l.cat.parent === q.nom ? l.cat : null; if (!porte) continue; const e = Math.hypot(x - porte.x, y - porte.y); if (e < d) { d = e; v = q.nom; } }
+  for (const q of lieux.values()) { if (!q.cat || HORS_JEU.includes(q.cat)) continue; const porte = q.cat.parent === z ? q.cat : l.cat.parent === q.nom ? l.cat : liens(ZONES).find(k => k.a && [[k.a.nom, k.b.nom], [k.b.nom, k.a.nom]].some(([a, b]) => a === z && b === q.nom)) ?? null; if (!porte) continue; const e = Math.hypot(x - porte.x, y - porte.y); if (e < d) { d = e; v = q.nom; } }
   return v;
 }

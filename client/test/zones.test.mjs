@@ -220,7 +220,7 @@ describe('T195 : rien de mobile ne saute à la fermeture, ballon, grille des mar
     for (const z of ZONES) { expect(z.remplace.length).toBeGreaterThanOrEqual(z.porte < 0 ? 0 : 1); for (const n of z.remplace) if (!n.startsWith('zone-')) expect([n, nommes.has(n)]).toEqual([n, true]); }
     // T383 : une zone en chaîne remplace la vue lointaine que le paquet de sa parente donne d'elle ; témoin : un maillage qui n'y est pas
     const duPaquet = (p, n) => paquetDe(p).mailles.some(m => `zone-${p}-${m.nom}` === n);
-    for (const z of ZONES) for (const n of z.remplace) if (n.startsWith('zone-')) expect([n, duPaquet(z.parent, n)]).toEqual([n, true]);
+    for (const z of ZONES) for (const n of z.remplace) if (n.startsWith('zone-')) { const p = [z.parent, ...(z.liens ?? []).map(l => l.avec), ...ZONES.filter(q => q.liens?.some(l => l.avec === z.nom)).map(q => q.nom)].find(q => q && n.startsWith(`zone-${q}-`)) ?? z.parent; expect([n, duPaquet(p, n)]).toEqual([n, true]); }
     expect(duPaquet('royale', 'zone-royale-loin-ailleurs')).toBe(false);
     // T191 : un matériau dérivé (`mats`) se ramène à sa base, nommée dans le code de la place (sol, bordures, peinture, façades vitrées)
     const bases = new Map(paquet.mats.map(d => [d.nom, d.base]));
