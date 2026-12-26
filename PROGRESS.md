@@ -7338,7 +7338,7 @@ Paquets `carree`, `louvre`, `carrousel` en v4. Au pire, avant puis après : `car
 
 Paquet `tuileries` v21 ; décision, sources, mesures et limites : `docs/lieux/tuileries.md`, T568.
 
-- **Mesure d'abord.** Le pire endroit du jardin (293 ; 63) est à 225 m : il ne voit pas l'arbre. À moins de 30 m de lui, le pire était de 57 473 triangles, une statue de 1 100 triangles comprise. Rien à reprendre ailleurs ; pire du lieu 59 563 → 59 505.
+- **Mesure d'abord.** Le pire endroit du jardin (293 ; 63) est à 225 m : il ne voit pas l'arbre. À moins de 30 m de lui, le pire était de 57 473 triangles, une statue de 1 100 triangles comprise. Rien à reprendre ailleurs ; pire du lieu 59 563 → 59 505. Rebâti avec `ARBRE_VOYELLES = None` : 1 968 380 octets, comme v20, et quatre des cinq essais échouent (le cinquième lit les crédits).
 - **Repère du bois.** `boisSousImage` étire ce qui dépasse 3 m dans le repère du modèle : l'arbre, haut de 3,6 m, est modelé à 1/1,3 et posé à l'échelle 1,3.
 - **Raccord du tronc et de la maîtresse branche.** Deux tubes bout à bout laissaient une marche ; le dernier anneau du tronc rentre maintenant dans la branche.
 - **Le compte des statues ne bouge pas** : la place de l'œuvre garde son rang dans la distribution des figures, donc les autres statues sont les mêmes.
