@@ -41,7 +41,7 @@ export interface ZoneCat {
   /** T381, zone d'une chaîne : profondeur (m) derrière la porte d'où les murs de la zone parente cachent toute la place : au-delà, rien
    *  de fixe de la place n'est dessiné (restent le ciel, l'horizon peint, les gens et les voitures). Vaut aussi pour les zones suivantes.
    *  T500 : à LOIN_M ou plus, aucun mur ne cache la place : elle et la zone parente, vues d'ici, sont peintes dans `repli`, et la place sort
-   *  du dessin dans l'image même où la zone parente en sort. */
+   *  du dessin dans l'image même où la zone parente en sort. Plus grand que la profondeur de l'aire : la place se voit de partout (`sansMurs`). */
   sansPlace?: number;
   /** T499 : dans une chaîne sans murs, les pièces du lointain de la place (noms de maillages) qui restent dans l'image une fois la place et la
    *  zone parente retirées : la ville au loin, et le jardin de loin qu'elle remplaçait. Déjà en mémoire, elles ne coûtent rien au paquet. Vaut
@@ -237,6 +237,12 @@ export const voituresPres = (x: number, y: number, e: number): boolean => ZONES.
 export const VUE_M = 150;
 /** Une voisine dessinée ne l'est plus à plus de LOIN_M de la porte commune (elle revient à VUE_M). */
 export const LOIN_M = VUE_M + 30;
+/** T500 : première zone d'une chaîne sans murs : `sansPlace` d'au moins LOIN_M, atteint dans son aire. T556 : au-delà de son aire (`madeleine`),
+ *  il dit que la place se voit de partout : elle reste dessinée jusqu'à la porte suivante. */
+export const sansMurs = (z: ZoneCat): boolean => z.parent !== undefined && (z.sansPlace ?? 0) >= LOIN_M && z.sansPlace! < Math.max(...z.aire.map(b => {
+  const a = (b[4] ?? 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  return (b[0] - z.x) * z.nx + (b[1] - z.y) * z.ny + b[2] * Math.abs(c * z.nx + s * z.ny) + b[3] * Math.abs(c * z.ny - s * z.nx);
+}));
 /** Vrai si un joueur en (px, py) peut voir le point (x, y) : à moins de VUE_M, et la ligne droite entre eux ne sort pas de la place
  *  ni des aires du catalogue (les bords d'une aire SONT les murs des immeubles : ce qui est derrière un coin de rue n'est pas vu).
  *  Lu par le serveur (rappel d'une voiture) et par la page hors ligne : sur le catalogue, zone ouverte ou non. */

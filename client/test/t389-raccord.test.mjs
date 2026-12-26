@@ -56,6 +56,6 @@ describe('T389 : la rue Tronchet et le boulevard', () => {
   it('un serveur du niveau d’avant (3) laisse le boulevard fermé, et le contrôle l’ouvre par ses parents', () => {
     const permis = z => ZONES.filter(c => niveauZones({ z }) >= c.proto).map(c => c.nom);
     expect(permis(3)).not.toContain('haussmann'); expect(permis(3)).toContain('tronchet'); expect(permis(ZONES_PROTO)).toContain('haussmann');
-    expect(lignee(H.cat).map(z => z.nom)).toEqual(['royale', 'tronchet', 'haussmann']);
+    expect(lignee(H.cat).map(z => z.nom)).toEqual(['royale', 'madeleine', 'tronchet', 'haussmann']);
   });
 });
