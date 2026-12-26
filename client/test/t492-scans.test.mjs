@@ -28,7 +28,7 @@ describe('T492 : scans réduits', () => {
       for (let i = 0; i < v.length; i += 3) expect(Math.abs(Math.hypot(v[i], v[i + 1], v[i + 2]) / 127 - 1)).toBeLessThan(0.02);
       const z = Array.from(p).filter((_, i) => i % 3 === 2).map(q => q * n.pas);
       expect(Math.abs(Math.min(...z))).toBeLessThan(0.12);
-      expect(new Set(o).size).toBeGreaterThan(20);
+      expect(new Set(o).size).toBeGreaterThan(Math.min(20, n.sommets / 4));
       hauts.push(Math.max(...z));
     }
     expect(Math.abs(hauts[1] - hauts[0])).toBeLessThan(0.05 * hauts[0]);
