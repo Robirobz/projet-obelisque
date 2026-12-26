@@ -10,7 +10,8 @@ from zones_outils import PIERRE_SOLEIL, VERS_SOLEIL, Maille, ombre_mur
 
 SOL_ARC, TERRASSE, CORNICHE = 7.6, 8.2, 20.2                                 # haut des arcades, terrasse des statues, dessus de la corniche
 GALERIE = 5.0                                                                # profondeur de la galerie, donc retrait des étages
-RENVOI = (2.75, 2.72, 2.6)
+SOLEIL = (0.86, 0.83, 0.77)                                                  # la pierre claire de l'atlas brûlait en plein soleil
+RENVOI = (3.2, 3.0, 2.65)
 ARC = dict(r=AT.R_ARC, zi=AT.Z_ARC)                                          # arcade d'une travée de 5 m
 FENETRE = (1.72, 3.28, 1.5, 5.6)                                             # baie de l'étage noble : x0, x1, z0, z1 dans la case ; celles de l'attique sont peintes
 _uv, textures = AT.uv, AT.textures
@@ -18,8 +19,8 @@ _uv, textures = AT.uv, AT.textures
 
 def mats():
     """Trois lumières du mur vitré de la place (aucun programme) : le dos au soleil reçoit le renvoi de la cour, l'ombre portée le ciel et un peu de lui."""
-    o = [round(v * r, 4) for v, r in zip(ombre_mur(0.75, PIERRE_SOLEIL), RENVOI)]; t = {'map': 'palais', 'roughnessMap': 'palais-m', 'metalnessMap': 'palais-m'}
-    return [dict(nom='z-palais', base='t38-vitres', tex=t, coul=[1, 1, 1]), dict(nom='z-palais-dos', base='t38-vitres', tex=t, coul=list(RENVOI)), dict(nom='z-palais-ombre', base='t38-vitres', tex=t, coul=o)]
+    o = [round(0.85 * v * r * s, 4) for v, r, s in zip(ombre_mur(0.75, PIERRE_SOLEIL), RENVOI, SOLEIL)]; t = {'map': 'palais', 'roughnessMap': 'palais-m', 'metalnessMap': 'palais-m'}
+    return [dict(nom='z-palais', base='t38-vitres', tex=t, coul=list(SOLEIL)), dict(nom='z-palais-dos', base='t38-vitres', tex=t, coul=[round(s * r, 4) for s, r in zip(SOLEIL, RENVOI)]), dict(nom='z-palais-ombre', base='t38-vitres', tex=t, coul=o)]
 
 
 # ------------------------------------------------------------------ volumes

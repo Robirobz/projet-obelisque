@@ -6918,6 +6918,25 @@ Photos : planches et `sources.md` dans `planches/louvre-ref/` du bac à sable de
 
 **Construction.** Trois modules neufs dans `tools/lieux/commun/` : `louvre.py`, `palais_louvre.py`, `pyramide_louvre.py`. Le palais tient dans un atlas de 1 024 × 1 280 (cases de 5 m) ; chaque travée est en vrais plans (galerie de 5 m derrière les arcades, terrasse à 8,2 m, étages en retrait), et se range d'après le soleil dans trois maillages : au soleil, dos au soleil, dans l'ombre portée. Un quadrilatère à cheval sur une ombre est coupé en quatre une seule fois : deux coupes donnaient 43 976 triangles au pire, une seule 35 638.
 
+- **Arc.** `arc_relief.py` projette le scan (CC BY 4.0) sur ses quatre façades : hauteur de chaque pixel, d'où relief, creux, soleil et ombres portées, en gris dans `scans/arc-relief.webp` (110 Ko, versionné ; le scan ne l'est pas). `arc_carrousel.py` teinte cette image (pierre, frise rouge, marbre rose, bronze) dans une planche de 1024² et bâtit piles, quatre baies, croisées d'arêtes, caissons, impostes, entablement à ressauts, huit colonnes. Deux matériaux sur la même planche, un par lumière (faces au soleil, faces à l'ombre). 2 524 triangles.
+- **Quadrige et soldats** : un seul modèle, une pose, 9 594 triangles, 2 175 au-delà de 46 m. `scans.verser` a servi tel quel.
+- **Sol** : `FeuilleJardin` posée de x 586 à 1119, même échelle que le jardin (le grain du shader en dépend) ; masque au quart de la définition. Clarté par paliers de 5 et ombre par paliers de 16 sur 255. Jusqu'à x = 591 la feuille reprend celle du paquet `tuileries` livré, fondue à x = 600 (`_raccorder`) : à rebâtir après chaque version du jardin ; essai `t496-raccord.test.mjs`.
+- **Lointain** : `remplace` nomme `louvre-loin` et `louvre-massifs` (T495) ; sans cela l'arc du lointain se dessinait dans les baies du vrai (règles `marche-*`).
+- **Rouge** : `paquets-poids.test.mjs` compte 15750271 octets en gzip pour 15 000 000 permis (limite du propriétaire) ; limite non touchée, décision attendue.
+- **Vu et non corrigé** : un pointillé clair d'un pixel sur les dalles sous l'arc, selon l'angle ; cause trouvée à l'étape 2 (B838, ci-dessous) : le fondu devant la caméra, pas le sol.
+- Le cœur des massifs est peint au sol ; les arbres libres sont ceux de la place, sans essence propre.
+- Essai : `t496-carrousel.test.mjs` (baies et rampe libres, piles et marches solides, témoin sans l'arc, niveaux des œuvres).
+## T496, étape 2 : œuvres, massifs, ifs, relief, limite par lieu (26 déc.)
+
+- **Figures modelées** (`figures.py`) : maillage MakeHuman (CC0, dépôt `mpfb2`, dossier donné par `MPFB_DATA`), poses par direction d'os, déformation par quaternions duaux (pas de coude ni de genou pincé), chevelures, draperies, félins, centaure et roches en capsules fondues puis surface par cases traversées ; les triangles que rien ne voit sont ôtés avant réduction. 806 à 1 487 triangles, puis 130 à 289.
+- **Deux niveaux** : le noyau est le niveau léger, chaque sommet ramené sous la surface fine, cuit dans la pierre ou le mobilier (aucun appel) ; la figure fine a une portée de 30 m et rétrécit de 24 à 30 m. Un seul modèle par œuvre : cinq au plus à portée à la fois, vers (920 ; 49), points inaccessibles compris.
+- **Règle `budget-appels`** : elle comptait un lot à portée comme toujours dessiné (62 appels) ; three.js n'émet aucun appel pour zéro copie. Un lot à portée ne compte plus que là où une copie est à portée, au pire endroit, cherché tous les 2 m (27 appels, comme tous les 10 m).
+- **Poids** : 2 095 884 octets au premier jet ; ramené à 1 765 836 par l'ordre des triangles (`scans.suite`), des pas plus larges sur les figures (4 mm, normales au 1/32), et une clarté du sol tenue le long des lignes (`_tenir`, écart au plus 6 sur 255).
+- **B838, cause** : le fondu qui ouvre un mur devant la caméra garde tout ce qui est à moins de 8 mm du sol (`DEVANT.ras`, T423, `client/src/decor/devant.ts`) ; le pied du mur effacé restait, d'où un pointillé d'un pixel à x = 956,6, plan de la face de l'arc, et non dans le shader du sol. Corrigé ici en posant les murs de l'arc et les socles à 1,6 cm du sol (à 1 cm il en restait quelques points). Le même trait peut se voir sous toute façade d'un autre lieu : la correction générale est dans `devant.ts` (garder seulement les faces tournées vers le haut), B846, non faite.
+- Les visiteurs devant les œuvres (`vie.gens`) ne se posent pas sur les pelouses, où sont presque tous les Maillol : 9 passants sur 150 dans le quatrième cinquième.
+- Sièges : inchangés, 210 (règle `vie-sieges`), aucun entre x 834 et 916, où OpenStreetMap n'en montre pas.
+
+## T495 : le Louvre lointain, à part et au relevé (26 déc.)
 **Pyramide.** Trois couches triées : charpente derrière, verre, montants devant ; une texture à niveaux porte 2 × 2 losanges, donc aucune ligne en géométrie et le trait s'éteint au loin. Le verre et l'eau dérivent de `t38-vitres` et `eau-bassin` : reflet du ciel par la carte d'environnement, aucun nouveau programme (10 matériaux dérivés, 0 écart à la règle `budget-materiaux`). Vitres du palais moins métalliques (105 au lieu de 185) : elles viraient au bleu vif.
 
 **Pièges.** Une aire est rétrécie du rayon du marcheur boîte par boîte : deux boîtes qui se touchent laissent une fente, il faut qu'elles se recouvrent. Dans une feuille de sol à 0,3 m par point, des joints foncés de 0,3 m deviennent un grillage flou : laissés à la texture de près. `sansPlace` n'agit que dans une chaîne.
@@ -6927,6 +6946,19 @@ Photos : planches et `sources.md` dans `planches/louvre-ref/` du bac à sable de
 **Pièges.** L'uv de pierre est bornée à 4 m : recaler le cadre à la naissance de l'arc, sinon le haut des arcades sort noir. Une vue peinte derrière une grille prend l'éclairage du mur qui la porte : lui donner le soleil comme normale. Le passage ouest a besoin de solides jusqu'à sa porte, sinon on traverse ses murs.
 
 **Limites.** Jet en cloche au lieu de plusieurs gerbes ; porches latéraux des pavillons fermés de portes alors qu'ils sont ouverts à l'ouest et au nord ; vitres plus bleues que sur les photos ; vues des trois grilles peintes, simplifiées ; front sud supposé. Jamais vu sur iPhone, ni de nuit.
+
+## T497 : le lieu `louvre`, étape 2 (26 déc., builder-visual)
+
+**Images.** L'atlas peint à plat est remplacé par `atlas_louvre.py` : 25 morceaux en champs de hauteur (`atlas_carree.Champ` : figures, guirlandes, rinceaux), éclairés d'en haut à gauche et noircis dans leurs creux, 2 048 × 1 280 en WebP. L'aile suit la photo de la terrasse : colonnes cannelées engagées, claveaux, clef à mascaron, écoinçons, caissons sous l'arcade, croisée à fronton triangulaire sur consoles, attique, corniche à modillons, balustrade à amortissements.
+
+**Volumes.** Baies de l'attique peintes et non plus creusées : la place gagnée paie cariatides en demi-rond, côtes de plomb et œils-de-bœuf des dômes, groupes d'angle, verrière des guichets, petites arches ouvertes.
+
+**Lumière.** Les flancs ouest des pavillons étaient dans leur propre ombre (boîte d'ombre 10 cm trop large) : murs bruns en plein soleil. Pierre de l'atlas éclaircie, soleil ramené à (0,86 ; 0,83 ; 0,77), renvoi de l'ombre porté de 1,92 à 3,2. Sol : gain (1,17 ; 1,185 ; 1,135) contre le bleu du ciel, qui le rendait lilas.
+
+**Statues.** `scans.py` : `goethe`, `schiller` (monument de Weimar coupé en deux), `rude`, et `montaigne` refait ; 1 200 triangles à moins de 17 m, 84 à 150 au-delà ; la hauteur du second niveau est maintenant celle du premier. Cinq lots, dont deux pour l'ombre, où chaque sommet porte ce que la cour lui renvoie. Louis XIV : 3 600 triangles, 700 au-delà de 40 m, socle de 3,25 m.
+
+**Mesures.** 1356012 octets, 49 778 triangles au pire, 33 appels, textures 20,9 Mio (étape 1 : 1 051 544 ; 35 953 ; 21 ; 14,0). Mêmes six vues, étape 1 puis 2 : 24 à 82 appels puis 29 à 85 ; 55 109 à 181 493 triangles puis 68 022 à 195 424 (le personnage, tiré au sort, change d'une prise à l'autre). Les deux essais ajoutés échouent quand on lève les statues de 60 cm et qu'on met la file dans le bassin. Temps d'image, nuit, iPhone : non vérifiés. Commons répondait 429 : aucune photo de plus, travail sur celles de l'étape 1.
+
 ## T496 : jardin du Carrousel et son arc, étape 1 (26 déc.)
 
 Paquet `carrousel-v1.txt` : 1 304 028 octets (62 % de 2 Mo), 24 appels de dessin et environ 30 000 triangles au pire (règles `budget-*` de `lieu.mjs`, hors arbres de la place), textures 17,6 Mio (73 % de 24 : au-dessus des 62 % visés).
