@@ -3,7 +3,7 @@
   "rang": 13,
   "horsJeu": "volumes, lumière, sol et façades (T503) : raccords de la boucle à venir (T504)",
   "paquet": {
-    "version": 1,
+    "version": 2,
     "constructeur": "quais",
     "releve": {
       "bbox": [
@@ -212,7 +212,8 @@
     "remplace": [
       "quai-loin",
       "quai-est",
-      "t38-seine"
+      "t38-seine",
+      "rive-loin"
     ],
     "voile": [
       {
