@@ -64,7 +64,7 @@ Construit par `tools/lieux/commun/louvre.py` (plan, sol, aires, pose, statues, v
 
 `tools/lieux/commun/rivoli.py` (plan, sol, mobilier, aires : les deux lieux), `rue_arcades.py` (îlot à arcades, hôtel d'angle, aile du palais, guichets), `atlas_rivoli.py`, `jeanne.py`. Repère commun : (584,2 ; 187,89), cap -0,302° ; y vers l'est, x vers le jardin, 0 au nu des arcades. Essai : `t502.test.mjs`.
 
-- MESURES
+- `rivoli` v2 : 1 040 488 octets (766 061 compressés), 41 126 triangles au pire, 32 appels, 21,3 Mio. `rohan` v2 : 1 247 800 (920 491), 55 727, 35 appels, 21,5 Mio. Il reste à T504, dans `rohan`, 5 appels et 4 273 triangles. Étape 1 : 33 684 et 44 681 triangles, 30 et 34 appels, 17,9 Mio. Temps d'image non mesuré.
 - **Étape 2** : `galerie_rivoli.py` (commerces, portes, baies d'hôtel, bâches, travée par travée : `RANGS`), `mobilier_rivoli.py` (lampadaires à deux lanternes, métro, arrêts, vélos, trémie, drapeaux). Tableau : `../details-rivoli-commerces.md`. Essai : `t502-commerces.test.mjs`. Changer un commerce : sa ligne dans `C`, puis son tableau.
 - La devanture passe par `boutiques.py`, dont la feuille reçoit d'autres images (`plus`). Tout est à l'ombre de la galerie : une seule matière opaque et le verre, deux appels par lieu. L'enseigne est au fond ; de la rue c'est la **bâche en demi-lune** qui porte le nom.
 - L'aile du palais (`aile_rivoli`) est au relevé des photos : travées de 7,1 m, sans fronton. L'ancienne `aile` sert encore aux quais (T503).

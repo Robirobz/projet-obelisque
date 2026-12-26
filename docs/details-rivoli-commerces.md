@@ -9,7 +9,7 @@ Relevé du 26 décembre 2026. **Qui est là** : OpenStreetMap. **À quoi ça res
 | 3. Rivoli 1, 5 | lunettes | House of Eyewear | MAISON DES LUNETTES | pierre |
 | 4. Rivoli 1, 6 | mode | — | DAPHNIS | pierre, cadre noir |
 | 5. Rivoli 1, 8-9, 14-16 | librairie | Smith & Son | SMYTHE & FILS | marbre vert, bâches bleu marine en arc |
-| 6. Rivoli 1, 10-11 | café | — | CAFÉ BÉGONIA | bâches et chaises rouges |
+| 6. Rivoli 1, 10-11 | café | Café Sanseveria | CAFÉ BÉGONIA | bâches et chaises rouges |
 | 7. Rivoli 1, 13 | souvenirs | — | SOUVENIRS | étal sur la galerie |
 | 8. Rivoli 2, 0-3 | mode | Zadig & Voltaire | CANDIDE & ROUSSEAU | acier noir |
 | 9. Rivoli 2, 4 | mode | 51 Montaigne | QUAI MARIGNY | pierre |
