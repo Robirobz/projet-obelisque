@@ -129,13 +129,13 @@ def _dresser(m, tronc, anneaux, racine, sections):
         n = sections(len(P)); Q = [[X + x, Y + y, z] for x, y, z in _courbe(P, n)]
         if fin:                                                               # noueuses : l'axe tremble un peu, sauf aux deux bouts
             for i in range(1, n - 1): Q[i] = [q + 0.3 * (r0 + r1) * (b.alea.rand() - 0.5) for q in Q[i]]
-        b.tube(Q, [r0 + (r1 - r0) * t ** 0.62 for t in np.linspace(0, 1, n)], (racine if r0 > 0.19 else 4) if fin else racine, bout=('emousse' if coupe else 'pointe') if fin else None, cannele=0.14 if fin else 0.0, sombre=0.95)
+        b.tube(Q, [r0 + (r1 - r0) * t ** 0.62 for t in np.linspace(0, 1, n)], (racine if r0 > 0.19 else 4) if fin else racine, bout=('emousse' if coupe else 'pointe') if fin else None, cannele=0.14 if fin else 0.0, sombre=0.95 if fin else 0.84)
     if fin:
         for k, t, d, L in EPERONS:
             r0, r1, _, P = RACINES[k]; Q = _courbe(P, 21); p = Q[round(t * 20)]; d = _unite(d); r = 0.75 * (r0 + (r1 - r0) * t ** 0.62); p = [X + p[0], Y + p[1], p[2]]
             b.tube([p, [p[q] + d[q] * L * 0.6 for q in range(3)]], [r, r * 0.55], 3)
     for r0, r1, P, cotes, scie in BRANCHES:
-        n = sections(len(P)); b.tube(_courbe(P, n), [r0 + (r1 - r0) * t ** 0.8 for t in np.linspace(0, 1, n)], cotes if fin else 3 + (r0 > 0.2), bout='scie' if scie else 'pointe' if fin else None, cannele=0.08 if fin else 0.0, sombre=1.05)
+        n = sections(len(P)); b.tube(_courbe(P, n), [r0 + (r1 - r0) * t ** 0.8 for t in np.linspace(0, 1, n)], cotes if fin else 3 + (r0 > 0.2), bout='scie' if scie else 'pointe' if fin else None, cannele=0.08 if fin else 0.0, sombre=0.93 if fin else 0.86)
     b.verser(m)
 
 
