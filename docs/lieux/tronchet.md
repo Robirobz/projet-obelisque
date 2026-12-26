@@ -65,7 +65,7 @@ Paquet v8 : sa vue du boulevard montre l'ouverture vers l'ouest (`augustin.md`).
 
 ## T553, les vrais commerces (26 déc.)
 
-Paquet v10. 50 des 52 façades du relevé (`details-tronchet.md`) ; les deux autres, au-delà de y 960, sont sur un mur du paquet `haussmann` (B860).
+Paquet v10. 50 des 52 façades du relevé (`details-tronchet.md`) ; les deux autres, au-delà de y 960, sont sur un mur du paquet `haussmann` (T557).
 - **Où** : `style.commerces` de la fiche ; **quoi** : une ligne par commerce dans `BOUTIQUES` (`boutiques.py`). `Maisons.front` laisse le rez-de-chaussée libre là où il y a un commerce, mais tire au sort comme avant : les étages n'ont pas bougé d'un sommet.
 - **Trois rangs** : vitrine profonde 1,3 m et deux rangées d'objets (six commerces), 0,9 m, 0,62 m. Fond peint, sol, joues, rampe de plafond, silhouettes découpées, glace, puis bandeau. Le plafond de la vitrine touche le dessous du bandeau : plus de jour.
 - **Lettres** : 60 % du bandeau au moins, traits de 0,16 à 0,24 ; largeur du panneau calculée sur le texte, donc jamais étiré ni coupé. Long bandeau (plus de 15 m) : le nom deux fois.
