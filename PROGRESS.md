@@ -7089,6 +7089,12 @@ Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à 
 - Essai jetable de trois devantures rue Tronchet, à la caméra du jeu, rendu logiciel : 835 triangles posés, 1 227 ôtés, 3 maillages.
 - Non vérifié : noms à l'INPI, temps d'image, façades marquées « non vue », tout sur un vrai iPhone.
 
+## T553 : commerces de la rue Tronchet (26 déc.)
+
+- Nouveaux : `boutiques.py`, `pieces_vitrine.py` (65 objets, 16 fonds, 33 métiers), `client/test/t553-commerces.test.mjs` (cinq essais ; ils ont trouvé une enseigne en double rue Vignon et un drapeau devant un nom). `enseignes_rue.py` refait. 48 noms changés dans `docs/`.
+- Mesures : 47 759 → 50 837 triangles, 37 → 39 appels, 1 541 168 → 1 776 560 octets, 20,0 → 23,6 Mio. Feuille 1024 × 624, 139 024 octets. Paquet identique en deux constructions ; `haussmann`, `havre`, `augustin` rebâtis avec le code partagé modifié : identiques à ceux de Git.
+- Façade ordinaire comptée avant les tirages : le rez-de-chaussée d'une maison à commerce est tiré dans des maillages jetés, pour garder les étages au même hasard.
+- Non vérifié : temps d'image, `regression`, noms à l'INPI, vrai iPhone.
 ## T561 — Champs-Élysées : liste des édifices notables (26 déc., builder, branche `t561-champs`)
 
 - `notables.json` : les 39 candidats, plus l'Arc de triomphe, le dôme des Invalides et la statue de Churchill (au sud de la berge du jeu) à la main. Rangs corrigés : pavillons des jardins et statues au rang 2, jardins, ports et hôtels cachés au rang 3.
@@ -7104,3 +7110,11 @@ Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à 
 - Essai `client/test/champs.test.mjs` : ses cinq nouveaux cas échouent sur l'ancien paquet et l'ancien `lointain.ts`, passent sur le nouveau.
 - Corrigé en route : coin de culée dans l'aire de jeu (contrôle `marche-corps`), rocher plus large que son solide, triangles au-dessus du plafond (60 227).
 - Suites de rendu non lancées, aucun iPhone.
+## Playa plus réaliste (26 déc., demande du propriétaire du compte contributeur)
+
+Liste reçue (bruit, cartes de relief, rugosité, occlusion d'écran, soleil bas, voitures détaillées, vernis, reflets plans, flou de mouvement, brume volumétrique, ACES, halo des flammes). Faits ici, sans programme, texture ni appel de dessin de plus :
+- **Bruit** (`contact.ts`, `BRUIT_U`) : la nuit du festival, les couleurs unies de tout ce qui passe par `aoSol` sont cassées par deux octaves de bruit de valeur 3D (~3,5 m et ~0,9 m) et un grain de 3,5 cm effacé au loin ; rien le jour ni à Noël. Reprise à la fusion : les corps réécrits à chaque image (bras, éléphants, cyclistes) n'en ont pas (`vcVif`), il y aurait glissé.
+- **Flammes** : cœur plus clair que le blanc en salve (`feu.ts`, vaut aussi pour la trompe des éléphants) ; halo de chaque jet de la pieuvre, disque de 8 secteurs tourné vers la caméra dans le maillage du feu (+72 triangles ; 12 secteurs dépassaient de 32 indices le plafond de nuit de `t432.test.ts`, seuil non touché).
+Déjà là, non refaits : relief du sol par la pente du détail et rugosité par matière (T370), pierre mouillée et reflets des lampes la nuit (T395), vernis des voitures (T38, T439 ; le `clearcoat` de Three.js mesuré à 5–7 % et écarté).
+Non faits : soleil bas à 14° (les ombres du sol sont cuites pour la direction de `SH`, et la lune de nuit la reprend exprès) ; occlusion d'écran, reflets plans, flou de mouvement, brume volumétrique et vrai « bloom » (passes plein écran, hors budget iPhone) ; ACES (la courbe de tons maison vaut aussi pour le jour).
+
