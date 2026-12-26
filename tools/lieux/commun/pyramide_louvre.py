@@ -13,7 +13,7 @@ COTE, HAUT, RANGS = 35.4, 21.6, 18
 DEMI = COTE / 2
 TUILE, PX = 2, 256                                                          # la texture porte 2 x 2 losanges
 ALU, ACIER = (146, 154, 161), (52, 59, 66)
-CADRE_F, GRANIT, GRANIT_C = (150, 157, 162), (120, 119, 116), (160, 157, 150)
+CADRE_F, GRANIT, GRANIT_C = (150, 157, 162), (134, 128, 114), (176, 168, 150)
 EPAIS = 0.9                                                                  # du verre à l'ossature
 
 
@@ -113,7 +113,7 @@ def grande(V, F, solide):
     x0 = -DEMI - 0.35; x1 = -DEMI * (1 - q / (HAUT - z)); h = q + z
     F.bloc(x0 - 0.1, -w - 0.12, x1 + 0.3, w + 0.12, h - 0.22, h + 0.04, CADRE_F, 'hbsno')
     for y in (-w, -w / 3, w / 3, w): F.bloc(x0, y - 0.07, x0 + 0.14, y + 0.07, 0, h - 0.2, CADRE_F, 'snoe')
-    F.bloc(x0 + 0.02, -w, x0 + 0.1, w, 2.25, 2.35, CADRE_F, 'hbo'); F.plan([(x1 + 0.2, -w, 0), (x1 + 0.2, w, 0), (x1 + 0.2, w, h), (x1 + 0.2, -w, h)], (74, 80, 86), (-1, 0, 0))
+    F.bloc(x0 + 0.02, -w, x0 + 0.1, w, 2.25, 2.35, CADRE_F, 'hbo'); F.plan([(x1 + 0.2, -w, 0), (x1 + 0.2, w, 0), (x1 + 0.2, w, h), (x1 + 0.2, -w, h)], (112, 120, 124), (-1, 0, 0))
     for y in np.arange(-w + 0.75, w, 1.5): F.bloc(x1 + 0.05, y - 0.05, x1 + 0.2, y + 0.05, 0, h - 0.2, (120, 128, 134), 'sno')
     for y, k in ((-w, -1), (w, 1)): V.pan([(x0 + 0.05, y, z), (x1 + 0.2, y, z), (x1 + 0.2, y, h - 0.2), (x0 + 0.05, y, h - 0.2)], (0, k, 0), [(0.2, 0.2), (0.8, 0.2), (0.8, 0.8), (0.2, 0.8)])
     hall(F)

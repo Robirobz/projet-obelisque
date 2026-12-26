@@ -77,7 +77,7 @@ class Champ(AC.Champ):
         a = self.arche(cx, w, y0, ys); self.croisee(cx - w, y0, cx + w, ys, cols, rangs, a & (self.y < ys)); e = a & (self.y >= ys); r = self.dist(cx, ys); t = np.arctan2(self.y - ys, self.x - cx); self.met(e, -7, VERRE * 1.15); self.v |= e
         b = e & ((np.abs((t / math.pi * 6 + 0.5) % 1 - 0.5) * math.pi / 6 * r < 0.03) | (np.abs(r - w * 0.45) < 0.03) | (r > w - 0.09) | (self.y < ys + 0.09)); self.met(b, -4, BOIS); self.v &= ~b
 
-    def fin(self, **k): return super().fin(**{'ao': (5, 16), 'suie': 0.10, **k})
+    def fin(self, **k): return super().fin(**{'ao': (5, 12, 26), 'suie': 0.10, 'force': 1.35, **k})
 
 
 def arc():

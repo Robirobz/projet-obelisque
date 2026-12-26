@@ -6912,6 +6912,19 @@ Photos : planches et `sources.md` dans `planches/louvre-ref/` du bac à sable de
 **Pièges.** L'uv de pierre est bornée à 4 m : recaler le cadre à la naissance de l'arc, sinon le haut des arcades sort noir. Une vue peinte derrière une grille prend l'éclairage du mur qui la porte : lui donner le soleil comme normale. Le passage ouest a besoin de solides jusqu'à sa porte, sinon on traverse ses murs.
 
 **Limites.** Jet en cloche au lieu de plusieurs gerbes ; porches latéraux des pavillons fermés de portes alors qu'ils sont ouverts à l'ouest et au nord ; vitres plus bleues que sur les photos ; vues des trois grilles peintes, simplifiées ; front sud supposé. Jamais vu sur iPhone, ni de nuit.
+
+## T497 : le lieu `louvre`, étape 2 (26 déc., builder-visual)
+
+**Images.** L'atlas peint à plat est remplacé par `atlas_louvre.py` : 25 morceaux en champs de hauteur (`atlas_carree.Champ` : figures, guirlandes, rinceaux), éclairés d'en haut à gauche et noircis dans leurs creux, 2 048 × 1 280 en WebP. L'aile suit la photo de la terrasse : colonnes cannelées engagées, claveaux, clef à mascaron, écoinçons, caissons sous l'arcade, croisée à fronton triangulaire sur consoles, attique, corniche à modillons, balustrade à amortissements.
+
+**Volumes.** Baies de l'attique peintes et non plus creusées : la place gagnée paie cariatides en demi-rond, côtes de plomb et œils-de-bœuf des dômes, groupes d'angle, verrière des guichets, petites arches ouvertes.
+
+**Lumière.** Les flancs ouest des pavillons étaient dans leur propre ombre (boîte d'ombre 10 cm trop large) : murs bruns en plein soleil. Pierre de l'atlas éclaircie, soleil ramené à (0,86 ; 0,83 ; 0,77), renvoi de l'ombre porté de 1,92 à 3,2. Sol : gain (1,17 ; 1,185 ; 1,135) contre le bleu du ciel, qui le rendait lilas.
+
+**Statues.** `scans.py` : `goethe`, `schiller` (monument de Weimar coupé en deux), `rude`, et `montaigne` refait ; 1 200 triangles à moins de 17 m, 84 à 150 au-delà ; la hauteur du second niveau est maintenant celle du premier. Cinq lots, dont deux pour l'ombre, où chaque sommet porte ce que la cour lui renvoie. Louis XIV : 3 600 triangles, 700 au-delà de 40 m, socle de 3,25 m.
+
+**Mesures.** 1356012 octets, 49 778 triangles au pire, 33 appels, textures 20,9 Mio (étape 1 : 1 051 544 ; 35 953 ; 21 ; 14,0). Mêmes six vues, étape 1 puis 2 : 24 à 82 appels puis 29 à 85 ; 55 109 à 181 493 triangles puis 68 022 à 195 424 (le personnage, tiré au sort, change d'une prise à l'autre). Les deux essais ajoutés échouent quand on lève les statues de 60 cm et qu'on met la file dans le bassin. Temps d'image, nuit, iPhone : non vérifiés. Commons répondait 429 : aucune photo de plus, travail sur celles de l'étape 1.
+
 ## T496 : jardin du Carrousel et son arc, étape 1 (26 déc.)
 
 Paquet `carrousel-v1.txt` : 1 304 028 octets (62 % de 2 Mo), 24 appels de dessin et environ 30 000 triangles au pire (règles `budget-*` de `lieu.mjs`, hors arbres de la place), textures 17,6 Mio (73 % de 24 : au-dessus des 62 % visés).

@@ -38,15 +38,16 @@ Lecture retenue : les vraies œuvres (pyramide, arc, chevaux, cavalier, statues)
 
 T494 : fait (`t494.test.mjs`). Le serveur en ligne est à redéployer pour ouvrir les lieux du Louvre ; `augustin` est au rang 7, proto 7 (`ZONES_PROTO` 7 à son raccord).
 
-## État de `louvre` (T497, étape 1 : volumes, sol, pyramide)
+## État de `louvre` (T497, étape 2 : façades, sculptures, guichets, hall, vie ; hors jeu)
 
-Construit par `tools/lieux/commun/louvre.py` (plan, sol, aires, pose), `palais_louvre.py` (travées, ailes, pavillons, guichets : l'étape 2 l'enrichit) et `pyramide_louvre.py` (verre, bassins, jets). Repère (u, v) : pyramide au centre, tourné de 5°. Essai : `client/test/louvre.test.mjs`.
+Construit par `tools/lieux/commun/louvre.py` (plan, sol, aires, pose, statues, visiteurs), `palais_louvre.py` (travées, ailes, pavillons, guichets), `atlas_louvre.py` (images en relief, 25 morceaux) et `pyramide_louvre.py` (verre, hall, bassins, jets). Repère (u, v) : pyramide au centre, tourné de 5°. Essai : `client/test/louvre.test.mjs`.
 
-- Paquet v1 : 1 051 544 octets, 35 953 triangles au pire, 21 appels, textures 14,0 Mio.
+- Paquet v2 : 1356012 octets, 49 778 triangles au pire, 33 appels, textures 20,9 Mio. Plafonds de l'étape 2 : 52 000 triangles, 33 appels, 22 Mio ; le reste est pour les vues lointaines des voisins (T499). **Plus un appel de libre.**
+- Statues de la terrasse : 76 des 86 hommes illustres (les 10 autres n'ont pas de dé libre à moins de 14 m : les pavillons d'angle n'en ont pas). Quatre silhouettes, de vrais scans CC BY d'autres hommes en costume : ce ne sont pas les 86 vraies statues, dont aucun scan n'existe.
 - Cap de la cour Napoléon mesuré sur le contour OSM : 5,06° (quatre façades longues, pondérées ; de 4,60 à 5,48) : 5° gardé. Le pavillon de l'Horloge et son passage suivent l'axe de `carree` (6,76°), la barrière `porte-carree` est à sa porte (1320,06 ; 36,03).
 - À faire au raccord (T499) : `carree` doit remplacer `zone-louvre-louvre-horloge` et `zone-louvre-louvre-horloge-dos` (copie du dôme, aux mêmes cotes, et jour peint au bout du passage : sinon le dôme est double et le passage bouché), retirer sa propre exception `raccord` ; `carrousel` ôte sa lisse à x = 1000,4.
-- Place gardée pour les œuvres : socle vide de Louis XIV en (-62,5 ; -16,8), dés de la terrasse à 8,2 m, frontons lisses.
-- Faux face aux photos : pas de statues ni de reliefs aux frontons et lucarnes, dômes sans ornement, souches trop simples, bancs et lanternes de la cour simplifiés, pyramide sans intérieur vrai (hall et escalier), pyramide inversée réduite à sa dalle vue d'en haut, dehors des guichets peint.
+- Frontons des croisées tous triangulaires, comme sur les photos de la cour (et non alternés).
+- Reste : reliefs des frontons et cariatides dessinés, pas copiés des vrais ; candélabres un peu simples ; ailes de la place sans statues ni reliefs ; dehors des guichets peint ; pyramide inversée en cuvette de 40 cm (le sol du jeu n'a pas de trou) ; foule limitée à 150 passants par le moteur, loin de celle des photos ; nuit et temps d'image non regardés.
 
 ## Étude du moteur (T493, lue dans le code, rien mesuré)
 
