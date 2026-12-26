@@ -152,9 +152,9 @@ class Devanture(GM.Front):
 
 
 class Boutiques:
-    """Tous les commerces d'un lieu : la feuille qu'ils partagent, puis chacun posé sur le front qui le porte."""
-    def __init__(self, V, O, liste):
-        self.liste = [tuple(q) for q in liste]; self.E = {g: GM.Etal(V, O) for g in (-1, 1)}; self.E[1].verre = self.E[-1].verre; T = {}; toutes = PV.pieces()
+    """Tous les commerces d'un lieu : la feuille qu'ils partagent, puis chacun posé sur le front qui le porte. `plus` : {nom: (image, 1, 1, None)}, d'autres images de la feuille."""
+    def __init__(self, V, O, liste, plus=None):
+        self.liste = [tuple(q) for q in liste]; self.E = {g: GM.Etal(V, O) for g in (-1, 1)}; self.E[1].verre = self.E[-1].verre; T = dict(plus or {}); toutes = PV.pieces()
         for _, a, b, cle in self.liste:
             q = BOUTIQUES[cle]; fond, _, _, P = garnir(q)
             for n in [fond, *P]: T[n] = toutes[n]

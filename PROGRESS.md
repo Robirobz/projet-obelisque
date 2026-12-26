@@ -7332,3 +7332,14 @@ Paquets `carree`, `louvre`, `carrousel` en v4. Au pire, avant puis après : `car
 - **Bancs.** `lignesDe` accepte `banc-pierre` : 12 bancs, sans dossier. Ceux du Carrousel donnaient déjà leurs places ; l'essai aborde chacun des 52 de devant.
 - **Non corrigé : l'arbre (990 ; -60).** C'est l'ouverture commune à tout le jeu (`devant.ts`) : elle troue le tronc entre la caméra et le joueur, pas la couronne. Déplacer cet arbre n'aurait rien réglé pour les autres (B874).
 - Les nouveaux essais de `louvre.test.mjs` et de `siege.test.ts` ont été vus en échec sur l'ancien paquet et l'ancien `siege.ts`.
+## T502 : rue de Rivoli, étape 2 (26 déc.)
+
+- **Relevé** : commerces d'OpenStreetMap et 3 715 images Panoramax triées par place et par date ; 206 travées d'arcades décrites une à une (métier, porte, bâche, teintes). Tableau : `docs/details-rivoli-commerces.md`.
+- **Travée** (`Galerie.travee`) : piles et entresol de pierre de l'ancienne image, puis au milieu, de 0,42 à 3,18 m, une `Devanture`, une porte à 30 cm de creux ou une croisée d'hôtel à 24 cm. Tout creux a besoin de son dessous de linteau : sans lui, on voyait le ciel au-dessus des portes et des baies du palais (vu sur la première planche, corrigé).
+- **Bâche** : onze sommets, recto à l'image, verso qui relit un coin uni de la même image. L'image est assombrie de l'inverse du gain de la matière (`RENVOI` × `GAIN`).
+- **Verre sans normale** : `RepereLieu.maille` en demande une ; on lui en prête une nulle le temps de tourner le maillage.
+- **Palais** : les dessins `aile`, `rohan`, `niche`, `niche2` (hommes de guerre debout, figures originales de `figures_carree.py`) et `niche0` vide. Statues à l'est de y = 370 seulement, comme sur les photos.
+- **Guichets** : arches de 6,6 m à la naissance côté rue ; la voûte descend à 4,2 m, celle que le paquet `louvre` dessine de l'autre côté.
+- **Asphalte** : le flou venait du bruit au texel (16 cm) étiré, de ± 5 %, et des plaques de 2,6 m ; ramenés à ± 1,8 % et retirées.
+- **Appels** : `mur-dos` de `rohan` n'est plus coupé en deux, pour payer un des deux appels des boutiques.
+- **Une caméra collée au pignon** d'un îlot passe au travers et montre l'intérieur d'une devanture : déjà vrai à l'étape 1 (`camera-coupe`, sous 40 pour mille).

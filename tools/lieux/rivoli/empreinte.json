@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 1,
+  "version": 2,
   "constructeur": "rivoli",
   "releve": {
    "bbox": [
@@ -28,5 +28,5 @@
    ]
   }
  },
- "sha256": "437357f714808afec678de924883400972658050ea8c06a139c0540d7ee00d63"
+ "sha256": "df2d3ae422de8dc4b2301409aace5a28739cf201bf3c063b2376995206366cb7"
 }

@@ -214,6 +214,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B864 | (T561) `champs`, first: Grand Palais porch, gilded bridge, Coq gate, Marigny (false block there), Clemenceau, de Gaulle | todo |
 | B865 | (T561) `champs`, then: four garden pavilions, three basins, Jean Moulin; tulips and `Salon` only if the owner agrees | todo |
 | B874 | (T505) Un arbre devant la caméra : son tronc s'ouvre, sa couronne reste en l'air (`devant.ts`, tout le jeu) | todo |
+| B876 | `louvre.md` | todo |
 | B870 | (T490) Louvre notables marked B870 in `tools/lieux/*/notables.json`: Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
 | B878 | T503 rest | todo |
 | B818 | (T481) Bassins des Tuileries, bandes de solides qui se chevauchent : un corps posé dedans (ballon, à vérifier) reste debout sur l'eau | todo |
