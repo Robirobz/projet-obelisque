@@ -1,7 +1,7 @@
 // Cycle de vie d'une zone (T190, docs/domaines/zones.md) : machine à états pure, sans rendu ni réseau, testée dans vitest.
 // Le jeu lui donne à chaque pas où est mon joueur et ce qui est arrivé (paquet reçu, chantier fini, lisses baissées) ; elle
 // répond par un ordre, que client/src/zones/zones.ts exécute.
-import { PLACE, type ZoneCat } from '@shared/zones';
+import { PLACE, type Passage, type ZoneCat } from '@shared/zones';
 import { hypot } from '@shared/maths';
 
 export type Etat = 'repos' | 'charge' | 'chantier' | 'ouverte' | 'dedans' | 'echec';
@@ -20,10 +20,11 @@ export interface Entree {
    *  autre joueur) : la zone ne se ferme pas d'elle-même sous lui (T195 : rien ne saute au bord de la place). */ occupee: boolean;
   /** T192 : une autre zone est voulue (sa règle d'approche joue) : celle-ci, vide et hors d'approche, se ferme sans attendre. T441 : son chargement aussi s'arrête. */ ceder?: boolean;
   // T381, chaîne de zones ; absents, les règles d'une zone qui ne tient qu'à la place :
-  /** La porte par où mon joueur entrerait dans la zone d'où il est (la sienne, ou celle de sa voisine s'il est au-delà). */ lien?: ZoneCat;
+  /** La porte par où mon joueur entrerait dans la zone d'où il est (la sienne, ou celle de sa voisine s'il est au-delà, ou un lien). */ lien?: Passage;
   /** Mon joueur est dans cette zone, ou n'y est pas (la profondeur derrière la porte ne le dit plus : il peut être dans la suivante). */ ici?: boolean;
   /** Zone qui ne touche pas celle où est mon joueur : elle ne s'approche pas d'ici. */ hors?: boolean;
   /** T481 : voulue d'emblée (le joueur va y être posé) : la règle d'approche joue où qu'il soit. */ vise?: boolean;
+  /** T499 : rien ne cache la porte (chaîne sans murs) : la voisine prend la place de son image de loin (LARGE m), pas à PRES m, en pleine vue. */ large?: boolean;
   /** Le chemin du retour : la zone s'ouvre quel que soit le nombre d'échecs, sans attendre REPRISE. */ retour?: boolean;
 }
 /** Règles (m, s). Chaque seuil d'entrée a son seuil de sortie : rien ne clignote autour d'une distance. */
@@ -42,7 +43,7 @@ export function droits(o: { enLigne: boolean; serveurZones: boolean; ailleurs: b
 /** Distance de la porte au bord de la place, le long de la sortie (1,7 m rue Royale). */
 export const bordPlace = (z: ZoneCat): number => (z.nx ? PLACE.halfW : PLACE.halfH) - Math.abs(z.x * z.nx + z.y * z.ny);
 export const REGLES = {
-  /** Charge à moins de PRES m de la porte… */ PRES: 60,
+  /** Charge à moins de PRES m de la porte… */ PRES: 60, /** T499 : …de LARGE dans une chaîne sans murs (10 m sous FERME_D : rien ne clignote). */ LARGE: 140,
   /** …ou si le joueur l'atteindrait en moins de TEMPS s à la vitesse dont il s'en approche, à moins de PORTEE m. */ TEMPS: 6, PORTEE: 260,
   /** T550 : …ou, au-dessus de VITE m/s, si son chemin (`chemin`) y mène en moins de TEMPS_V s : le paquet, le chantier et la barrière en prennent 4 à 7. */ TEMPS_V: 9, VITE: 6,
   /** Ferme après FERME_S s passées à plus de FERME_D m de la porte sans que la règle d'approche ne joue et sans rien de mobile dans la zone.
@@ -56,12 +57,12 @@ export const REGLES = {
    *  arrière-plan ne compte pas. */ ARRET: 20, LONG: 120,
 };
 /** Distance à la porte, et profondeur au-delà d'elle le long de la sortie (négative : côté place). */
-export const distancePorte = (z: ZoneCat, x: number, y: number) => hypot(x - z.x, y - z.y);
+export const distancePorte = (z: Passage, x: number, y: number) => hypot(x - z.x, y - z.y);
 export const profondeur = (z: ZoneCat, x: number, y: number) => (x - z.x) * z.nx + (y - z.y) * z.ny;
 /** T550 : ce qui reste à faire (m) pour passer la porte, au cap où l'on va : elle peut être la plus proche sans être sur la route (trois
  *  portes tiennent en 110 m devant les grands magasins). À pied, la distance ; de VITE à deux fois VITE, on passe au chemin : l'écart de
  *  côté compte triple au-delà de la demi-largeur d'une rue, et reculer quatre fois. */
-export function chemin(z: ZoneCat, x: number, y: number, vx: number, vy: number): number {
+export function chemin(z: Passage, x: number, y: number, vx: number, vy: number): number {
   const dx = z.x - x, dy = z.y - y, d = hypot(dx, dy), v = hypot(vx, vy), part = Math.min(1, (v - REGLES.VITE) / REGLES.VITE); if (part <= 0) return d;
   const long = (dx * vx + dy * vy) / v, cote = Math.abs(dx * vy - dy * vx) / v;
   return d + part * ((long < 0 ? -4 * long : long) + 3 * Math.max(0, cote - 10) - d);
@@ -71,12 +72,12 @@ export function approche(zone: ZoneCat, e: Entree): boolean {
   if (e.vise) return true;
   if (e.hors) return false;
   const z = e.lien ?? zone;
-  const d = distancePorte(z, e.x, e.y); if (d < REGLES.PRES) return true;
+  const d = distancePorte(z, e.x, e.y); if (d < (e.large ? REGLES.LARGE : REGLES.PRES)) return true;
   if (d >= REGLES.PORTEE) return false;
   const v = ((z.x - e.x) * e.vx + (z.y - e.y) * e.vy) / d;   // vitesse de rapprochement
   if (v > 0 && d < v * REGLES.TEMPS) return true;
   const vite = hypot(e.vx, e.vy);   // pas vers un jardin où l'on n'entre pas en voiture
-  return vite > REGLES.VITE && !z.pietons && chemin(z, e.x, e.y, e.vx, e.vy) < vite * REGLES.TEMPS_V;
+  return vite > REGLES.VITE && !zone.pietons && chemin(z, e.x, e.y, e.vx, e.vy) < vite * REGLES.TEMPS_V;
 }
 
 /** T196 : la zone est voulue (la règle d'approche joue) mais retenue par une garde qui peut se lever d'elle-même (finesse au

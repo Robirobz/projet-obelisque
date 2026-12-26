@@ -20,7 +20,9 @@
 
 **Moteur** (`client/src/zones/zones.ts`, `montrer`) : deux lieux remplacent maintenant les mêmes pièces de la place. Elles ne reviennent que quand le dernier des deux part ; avant, libérer la rue depuis le nord de la place y ramenait le vieux lointain.
 
-**Téléchargement** : 17,24 Mo pour tous les paquets, Champs-Élysées et boutiques de Tronchet compris (plafond 25) ; la coupe en ajoute 0,79.
+**Téléchargement** : 17,24 Mo pour tous les paquets, Champs-Élysées et boutiques de Tronchet compris ; la coupe en ajoute 0,79. Plus de plafond pour toute la carte, un par lieu (`louvre.md`, « Poids »).
+
+**La place reste dessinée** : `sansPlace` 225 est au-delà de l'aire (219 m), donc `sansMurs` (`shared/zones.ts`) n'en fait pas une chaîne sans murs malgré LOIN_M (180) ; sinon la place serait partie avec la rue à y 623, en pleine vue.
 
 **En ligne** : `proto` 1, comme `royale` ; `ZONES_PROTO` ne bouge pas pour ce lieu. Le relais en place connaît déjà ces positions (son aire de `royale` va jusqu'à y 662).
 

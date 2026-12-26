@@ -3,7 +3,7 @@
     "murs": "les flancs des palais sont à |x| = 10,69 jusqu'à y = 194,8, puis le mur à 11,4 : sans eux le corps entrait de 0,5 à 0,9 m",
     "ecran": "baies, chacune juste avant que l'aire ne s'élargisse : bord de la place et fin des flancs des palais (y = 172,5 et 194,3), carrefour Saint-Honoré (347). Les façades font 19 m et plus."
   },
-  "rang": 1,
+  "rang": 0,
   "paquet": {
     "version": 24,
     "constructeur": "zones_royale",
