@@ -17,6 +17,7 @@ import vue_lointaine as VL
 import zones_outils as ZO
 from facades import RENVOI
 from jardin import Bassins
+from palais_louvre import DOME_HORLOGE, FAITE_HORLOGE
 from repere import RepereLieu, Repere, oreilles
 from sol_jardin import PAS_TEINTE, FeuilleJardin, sol_perce
 from zones_outils import Maille, ReliefRenvoi, lin
@@ -124,12 +125,13 @@ class Front:
     def dessus(self, s0, s1, p0, p1, z, nom='plinthe', bas=False, ou=None): self.brut([(s0, p0, z), (s1, p0, z), (s1, p1, z), (s0, p1, z)], (0, 0, -1 if bas else 1), nom, [(0, 0.3), (min(1, (s1 - s0) / 4), 0.3), (min(1, (s1 - s0) / 4), 0.5), (0, 0.5)], ou)
 
     def bloc(self, s0, s1, p0, p1, z0, z1, nom='pierre', faces='sgdhb', cadre=None):
-        """Saillie droite : s face, g et d retours, h dessus, b dessous."""
+        """Saillie droite : s face, g et d retours, h dessus, b dessous, r derrière (ce qui dépasse des toits se voit aussi de la cour Napoléon)."""
         if 's' in faces: self.rect(s0, s1, z0, z1, p1, nom, cadre or (s0, z0, s0 + max(s1 - s0, A.PIECES[nom][0] if nom == 'pierre' else s1 - s0), z0 + max(z1 - z0, 4 if nom == 'pierre' else 0)))
         if 'g' in faces: self.cote(s0, p0, p1, z0, z1, -1)
         if 'd' in faces: self.cote(s1, p0, p1, z0, z1, 1)
         if 'h' in faces: self.dessus(s0, s1, p0, p1, z1)
         if 'b' in faces: self.dessus(s0, s1, p0, p1, z0, bas=True)
+        if 'r' in faces: self.brut([(s1, p0, z0), (s0, p0, z0), (s0, p0, z1), (s1, p0, z1)], (0, -1, 0), nom, [(0, 0), (1, 0), (1, 1), (0, 1)])
 
     def ronde(self, s, p, prof, n, nom, a=(0.0, math.pi), rep=1.0, v=(0.0, 1.0), aplati=1.0):
         """Fût ou chapiteau engagé, de révolution : `prof` [(rayon, z)], la part de tour `a` tournée vers la cour, normales lisses."""
@@ -341,14 +343,14 @@ def horloge(f, p):
     for l, z, h, e in ((5.4, 31.05, 1.95, 0.32), (2.6, 31.05, 1.0, 0.5)):
         for d in (-1, 1): L = math.hypot(l, h); f.brut([(d * l, r + 0.42 + e, z), (0, r + 0.42 + e, z + h), (0, r + 0.42 + e, z + h + 0.26), (d * (l + 0.3), r + 0.42 + e, z)], (0, 1, 0), 'archivolte', [(0, 0), (1, 0), (1, 1), (0, 1)], None if f.clair else '-dos'); f.brut([(d * (l + 0.3), r + 0.42, z), (0, r + 0.42, z + h + 0.26), (0, r + 0.42 + e, z + h + 0.26), (d * (l + 0.3), r + 0.42 + e, z)], (d * h / L, 0, l / L), 'plomb', [(0, 0), (1, 0), (1, 1), (0, 1)])
     # dôme carré : quatre pans bombés jusqu'à la terrasse, arêtes de plomb, crête
-    pc = r + 0.4 - prof / 2; N = 6; hx, hp, tx, tp, zb, zh = G - 0.1, prof / 2 - 0.1, 3.9, 3.2, 31.0, 40.6; Q = [(tx + (hx - tx) * math.cos(math.pi / 2 * k / N) ** 0.9, tp + (hp - tp) * math.cos(math.pi / 2 * k / N) ** 0.9, zb + (zh - zb) * math.sin(math.pi / 2 * k / N)) for k in range(N + 1)]
+    pc = r + 0.4 - prof / 2; hx, hp = G - 0.1, prof / 2 - 0.1; tx, tp = hx * DOME_HORLOGE[-1][1], hp * DOME_HORLOGE[-1][1]; Q = [(hx * k, hp * k, 31.0 + h) for h, k in DOME_HORLOGE]; zh = Q[-1][2]
     for (x0, y0, a), (x1, y1, b) in zip(Q, Q[1:]):
         t = math.hypot(b - a, x0 - x1); n0, nz = (b - a) / t, (x0 - x1) / t
         for d in (-1, 1): f.brut([(-x0, pc + d * y0, a), (x0, pc + d * y0, a), (x1, pc + d * y1, b), (-x1, pc + d * y1, b)], (0, d * n0, nz), 'ardoise', [(0, 0), (1, 0), (0.5 + x1 / x0 / 2, 0.6), (0.5 - x1 / x0 / 2, 0.6)]); f.brut([(d * x0, pc - y0, a), (d * x0, pc + y0, a), (d * x1, pc + y1, b), (d * x1, pc - y1, b)], (d * n0, 0, nz), 'ardoise', [(0, 0), (1, 0), (0.5 + y1 / y0 / 2, 0.6), (0.5 - y1 / y0 / 2, 0.6)])
         for d in (-1, 1): v = 0.32; f.brut([(d * (x0 - v), pc + y0 + 0.05, a), (d * (x0 + 0.05), pc + y0 + 0.05, a), (d * (x1 + 0.05), pc + y1 + 0.05, b), (d * (x1 - v), pc + y1 + 0.05, b)], (0, n0, nz), 'plomb', [(0, 0), (1, 0), (1, 1), (0, 1)])
-    f.bloc(-tx - 0.35, tx + 0.35, pc - tp - 0.35, pc + tp + 0.35, zh - 0.1, zh + 0.45, 'plomb', 'sgdhb')
-    for i in range(3): f.rect(-tx + 2 * tx * i / 3, -tx + 2 * tx * (i + 1) / 3, zh + 0.45, zh + 1.5, pc + tp + 0.2, 'crete', (-tx + 2 * tx * i / 3, zh + 0.45, -tx + 2 * tx * (i + 1) / 3, zh + 1.5))
-    for d in (-1, 1): f.cote(d * (tx + 0.2), pc - tp, pc + tp, zh + 0.45, zh + 1.5, d, 'crete', ab=(0, 1, 0, 1)); [f.bloc(x - 0.8, x + 0.8, pc - 1.6, pc + 1.6, 30.0, 39.6, 'cheminee', 'sgdh') for x in (d * (G - 1.1),)]
+    f.bloc(-tx - 0.35, tx + 0.35, pc - tp - 0.35, pc + tp + 0.35, zh - 0.1, zh + 0.45, 'plomb', 'sgdhbr')
+    for s0, s1, p0, p1, h in FAITE_HORLOGE: f.bloc(s0 * tx, s1 * tx, pc + p0 * tp, pc + p1 * tp, zh + 0.45, zh + 0.45 + h, 'crete', 'sgdhr', (s0 * tx, zh + 0.45, s1 * tx, zh + 0.45 + h))
+    for x in (-G + 0.5, G - 0.5): f.bloc(x - 0.8, x + 0.8, pc - 1.7, pc + 1.7, 30.0, 42.0, 'cheminee', 'sgdhr'); f.bloc(x - 0.95, x + 0.95, pc - 1.85, pc + 1.85, 41.0, 41.5, 'plinthe', 'sgdhbr')
     f.mat = (0.0, pc, zh + 0.45)
 
 
@@ -369,8 +371,9 @@ def comble(f):
         for (p0, z0), (p1, z1) in zip(P, P[1:]):
             t = math.hypot(z1 - z0, p0 - p1); nb = 11; L = [9.3 + (61.8 - 9.3) * i / nb for i in range(nb + 1)]
             for u, v in zip(L, L[1:]): f.brut([(d * u, p0, z0), (d * v, p0, z0), (d * v, p1, z1), (d * u, p1, z1)], (0, (z1 - z0) / t, (p0 - p1) / t), 'ardoise', [(0, 0), (1, 0), (1, t / 4), (0, t / 4)])
+        f.brut([(d * 9.3, -5.6, z + 6.2), (d * 61.8, -5.6, z + 6.2), (d * 61.8, -9.5, z + 2.0), (d * 9.3, -9.5, z + 2.0)], (0, -0.73, 0.68), 'ardoise', [(0, 0), (1, 0), (1, 1), (0, 1)]); f.brut([(d * 9.3, -5.52, z + 6.1), (d * 61.8, -5.52, z + 6.1), (d * 61.8, -5.52, z + 6.75), (d * 9.3, -5.52, z + 6.75)], (0, -1, 0), 'plomb', [(0, 0), (1, 0), (1, 1), (0, 1)])      # le versant de la cour Napoléon
         for i in range(17): u = [9.3 + 3.09 * i, 9.3 + 3.09 * i + 3.09]; u = sorted(d * v for v in u); f.rect(*u, z + 6.1, z + 6.75, -5.5, 'crete', (u[0], z + 6.1, u[1], z + 6.9))
-        for x in (31.5, 48.0): f.bloc(d * x - 0.9, d * x + 0.9, -6.6, -4.8, z + 4.5, z + 8.4, 'cheminee', 'sgdh', (d * x - 0.9, z + 2.4, d * x + 0.9, z + 8.4))
+        for x in (31.5, 48.0): f.bloc(d * x - 0.9, d * x + 0.9, -6.6, -4.8, z + 4.5, z + 8.4, 'cheminee', 'sgdhr', (d * x - 0.9, z + 2.4, d * x + 0.9, z + 8.4))
 
 
 def vestibule(f, G):
@@ -416,10 +419,17 @@ def passage(f, G, vue):
     for d in (-1, 1): f.rect(*sorted((d * r, d * 2.6)), 0, CHAP, p0, 'pierre', (-4, 0, 4, CHAP), '-dos')
     for a, b in zip(V, V[1:]): f.plan([b, a, (a[0], CHAP), (b[0], CHAP)], p0, 'pierre', (-2, CHAP - 4, 2, CHAP), '-dos')      # le mur d'où part la voûte
     if not vue:
-        # T499 : le plein du pavillon, en coupes tous les 2 m tournées vers les deux bouts : la caméra ouvre les murs du passage, on verrait sinon à travers le palais ; les ailes de la cour Napoléon sont en retrait du pavillon
-        for i in range(int((FOND - 0.6 - fin) / 2) + 1):
-            for n in (-1, 1):
-                for d in (-1, 1): z, w = fin + 0.3 + 2 * i, 7 if i < 2 else 15; f.brut([(d * 2.6, z, 0), (d * w, z, 0), (d * w, z, 10), (d * 2.6, z, 10)], (0, n, 0), 'sombre', [(0.5, 0.5)] * 4, '-creux')
+        # T505 : la caméra ouvre les murs du passage ; derrière eux, un mur de pierre qui ne s'ouvre jamais (`-fond`, matériau `plein`), 55 cm plus loin comme aux façades des rues, et des refends qui ferment le palais
+        w, L = r + 0.55, [FOND + 0.02 + (fin - 2.9 - FOND) * i / 5 for i in range(6)]
+        for d in (-1, 1):
+            for a, b in zip(L, L[1:]):
+                for z0, z1 in ((0, 4.0), (4.0, CHAP)): f.cote(d * w, b, a, z0, z1, -d, ou='-fond', ab=(0, 1, 0, (z1 - z0) / 4 if z0 == 0 else 1))
+            for p in L[::2] + [fin + 4]:
+                for n in (-1, 1): f.brut([(d * w, p, 0), (d * 7, p, 0), (d * 7, p, CHAP), (d * w, p, CHAP)], (0, n, 0), 'pierre', [(0, 0), (1, 0), (1, 1), (0, 1)], '-fond')
+        # et le dos de la façade de la cour Napoléon autour de sa baie : vu du passage, le ciel passait par-dessus et à côté de l'arche
+        ra, zi = 1.5, 4.3; V = [(ra * math.cos(math.pi * k / 8), zi + (5.6 - zi) * math.sin(math.pi * k / 8)) for k in range(9)]      # baie du rez-de-chaussée, `Palais.corps`
+        for d in (-1, 1): f.rect(*sorted((d * ra, d * 2.6)), 0, CHAP, fin, 'pierre', (-4, 0, 4, CHAP), '-dos')
+        for a, b in zip(V, V[1:]): f.plan([b, a, (a[0], CHAP), (b[0], CHAP)], fin, 'pierre', (-2, CHAP - 4, 2, CHAP), '-dos')
         return
     q = fin + 0.9; f.plan([(-5.5, -0.4), (5.5, -0.4), (5.5, 10.6), (-5.5, 10.6)], fin - 7.0, vue, (-5.5, -0.4, 5.5, 10.6), 'jour'); P = f.monde
     def barre(s0, s1, z0, z1, c): G.plan([P(s0, q, z0), P(s1, q, z0), P(s1, q, z1), P(s0, q, z1)], c, f.vec((0, 1, 0)))

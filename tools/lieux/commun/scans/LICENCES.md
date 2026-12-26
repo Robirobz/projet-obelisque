@@ -5,7 +5,7 @@ Chaque fichier `.json` est une version réduite (1 200 à 4 000 triangles, puis 
 | Fichier | Titre du scan | Auteur du scan | Page d'origine (sketchfab.com/3d-models/) | Copie |
 |---|---|---|---|---|
 | `louis-xiv` | Louis XIV de France, Louvre, Paris | HoangHiepVu | a0cc0e7eee384c99838dff2857b8158c | zenodo.org/records/10381844 |
-| `quadrige`, `soldat-*` | Arc De Triomphe Du Carrousel, Paris-Textureless | HoangHiepVu | 77f843b837b2470e80f5c949481e47cb | zenodo.org/records/10298208 |
+| `soldat-*`, `arc-relief.webp` | Arc De Triomphe Du Carrousel, Paris-Textureless | HoangHiepVu | 77f843b837b2470e80f5c949481e47cb | zenodo.org/records/10298208 |
 | `trois-nymphes` | The Tree Graces - Les Trois Grâces, A.Maillol * | percapto | f77e605c5446483e982aacab0a1dd88b | zenodo.org/records/10358396 |
 | `montagne` | The Mount - La Montagne - Maillol 1925 | percapto | 8f128020eefb42beb2c1c1c996e3ce2d | zenodo.org/records/10313264 |
 | `action-enchainee` | Action Enchainee by A. Maillol | percapto | 34ee9fc705024c02a69f8977af35af86 | zenodo.org/records/10368836 |
