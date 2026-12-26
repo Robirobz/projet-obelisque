@@ -18,6 +18,7 @@ import { cuireHiver, peindreHiver } from './decor/hiver-loin';
 import { QUAI } from './pierre';
 import { sansFeuilles } from './decor/feuillage';
 import { CARTE_N } from './decor/arbres-loin';
+import { poserPont } from './decor/pont-or';
 import { arbresCarrousel, louvreLoin } from './decor/louvre-loin';
 import { quaiLoin, rueRivoli } from './decor/sorties-est';
 import { reunirLieux } from './decor/ville-lieux';
@@ -226,7 +227,7 @@ const coins = (hw: number, hd: number): [number, number][] => [[-hw, -hd], [hw, 
 // T172 (B282) : pierre claire des monuments lointains (temple, pavillons, piles) dans la famille gris pâle de la place (T95) ;
 // elle était sable (0,78 / 0,68 / 0,5)
 export const CLAIR: V3 = [0.76, 0.72, 0.63], MUR_OMBRE: V3 = [0.42, 0.38, 0.3], PIGNON: V3 = [0.66, 0.6, 0.5], SOUCHE: V3 = [0.62, 0.52, 0.4], POT: V3 = [0.6, 0.24, 0.12];
-const TOIT_GRIS: V3 = [0.36, 0.42, 0.44], ARDOISE: V3 = [0.56, 0.6, 0.7], VERRE: V3 = [0.42, 0.56, 0.6], OR: V3 = [1.5, 1.0, 0.28], FEUILLE: V3 = [0.62, 0.62, 0.56];
+const TOIT_GRIS: V3 = [0.36, 0.42, 0.44], ARDOISE: V3 = [0.56, 0.6, 0.7], VERRE: V3 = [0.42, 0.56, 0.6], FEUILLE: V3 = [0.62, 0.62, 0.56];
 const PIERRES: V3[] = [[1, 1, 1], [0.95, 0.94, 0.92], [1.04, 1, 0.93], [0.9, 0.9, 0.92], [1, 0.97, 0.9]];
 
 export function boite(m: Maille, cx: number, cy: number, w: number, d: number, rot: number, h0: number, h1: number, t: V3, dessus: V3 = t, kb = 1): void {
@@ -388,8 +389,6 @@ export const MASSIFS_LOUVRE: number[] = [];
 export const LOUVRE_PRES = { x: 200, marge: 6 } as const;
 /** T495 : la rue de Rivoli au relevé (y) : trottoir du jardin, chaussée (piste cyclable, séparateur, voies), galerie, façades du nord. */
 export const RIVOLI = { grille: 168.5, sud: 171, separe: 181.2, nord: 187.4, facade: 188.4 } as const;
-/** T490 : axe (x) du pont à pylônes dorés : celui de l'avenue Winston-Churchill où elle atteint la berge du jeu (il était à −420, dans le petit palais). */
-export const PONT_OR = -509;
 /** T490 : bord ouest (x) de la zone des Champs-Élysées ; les images des massifs qu'elle remplace (`champs-massifs`). */
 export const CHAMPS_ZONE = -606, MASSIFS_CHAMPS: number[] = [];
 /** T283 : les premières images de `MASSIFS_JARDIN` sont celles des terrasses (rangs le long de la place, terrasses de l'ouest, Bord
@@ -840,8 +839,6 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   for (const [x0, x1] of [[-760, -545], [-250, -70], [-58, 58], [70, 232], [242, 420], [430, 610], [620, 800]]) for (const [y0, y1] of [[-166, -88], [-256, -176], [-346, -266]])
     if (Math.hypot(x0, q0 + y0) < 880) fond(x0, q0 + y0, x1, q0 + y1, 21);
   sol(V, -495, q0 - 340, -297, q0 - 12, PELOUSE, 0.09); arbres(-532, q0 - 340, -503, q0 - 10); arbres(-290, q0 - 340, -261, q0 - 10);
-  boite(V, PONT_OR, (bank + far) / 2, 40, bank - far + 8, 0, -2.6, 0.5, lin(0xb9b2a4), ASPHALTE);                                           // pont à pylônes
-  for (const sx of [-1, 1]) for (const y of [bank + 3, far - 3]) { boite(V, PONT_OR + sx * 22, y, 4.4, 4.4, 0, 0, 17, CLAIR, CLAIR, 0.85); boite(V, PONT_OR + sx * 22, y, 2.6, 3.4, 0, 17, 21, OR); }
   // T503 : la passerelle est dans `quai-est` (decor/sud.ts), que le lieu `quai` remplace par la sienne
 
   // --- Ouest : avenue plantée puis bordée d'immeubles, qui monte vers l'arc ; palais à verrière, petit palais à dôme, quai planté ---
@@ -853,9 +850,11 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   for (const s of [-1, 1]) { for (const [m, x0, x1] of [[V, -706, CHAMPS_ZONE], [O, CHAMPS_ZONE, -107]] as const) sol(m, x0, s > 0 ? 13.2 : -30, x1, s > 0 ? 30 : -13.2, TROTTOIR, 0.05); sol(V, -905, s > 0 ? 13.2 : -36, -706, s > 0 ? 36 : -13.2, TROTTOIR, 0.05, MONTEE);
     for (const [x0, x1] of [[-250, -168], [-340, -260], [-430, -350]]) { arbresO(x0, s > 0 ? 17 : -84, x1, s > 0 ? 84 : -17, 16); if (s < 0 || x0 !== -340) arbresO(x0, s > 0 ? 96 : -160, x1, s > 0 ? 160 : -96); }
     arbresO(-900, s > 0 ? 17 : -30, -446, s > 0 ? 30 : -17, 18);                        // alignements le long des immeubles
-    sans(-540, s > 0 ? 36 : -100, -446, s > 0 ? 100 : -36, 23); sans(-640, s > 0 ? 36 : -100, -548, s > 0 ? 100 : -36, 23); (s > 0 ? fond : sans)(-770, s > 0 ? 36 : -100, -652, s > 0 ? 100 : -36, 23); fond(-900, s > 0 ? 36 : -100, -782, s > 0 ? 100 : -36, 23); }
+    sans(-540, s > 0 ? 36 : -100, -446, s > 0 ? 100 : -36, 23); sans(-640, s > 0 ? 36 : -100, -548, s > 0 ? 100 : -36, 23); sans(-770, s > 0 ? 36 : -100, -652, s > 0 ? 100 : -36, 23); fond(-900, s > 0 ? 36 : -100, -782, s > 0 ? 100 : -36, 23); }
   for (const s of [-1, 1]) for (const [m, liste, x0, x1] of [[O, cartesO, -512, -446], [O, cartesO, -600, -526], [V, cartes, -690, -620]] as const) if (m === O || s < 0) massif(m, rj, x0, s > 0 ? 36 : -84, x1, s > 0 ? 100 : -36, 15, liste);
-  sans(-640, 110, -446, 176, 22); fond(-900, 110, -652, 190, 22); fond(-900, 200, -652, 290, 22); fond(-900, -190, -700, -110, 22); fond(-900, -290, -700, -200, 22);
+  // T562 : pas d'immeubles autour du théâtre Marigny (dessiné par le lieu), rotonde seule dans son jardin : des arbres derrière lui
+  massif(V, rj, -770, 40, -684, 100, 14, cartes); massif(V, rj, -770, 116, -690, 160, 14, cartes);
+  sans(-640, 110, -446, 176, 22); sans(-900, 110, -652, 190, 22); fond(-900, 200, -652, 290, 22); fond(-900, -190, -700, -110, 22); fond(-900, -290, -700, -200, 22);
   boite(O, -311, 128, 34, 22, 0, 0, 9, CLAIR, TOIT_GRIS); coupole(O, -311, 128, 8, 9, 6, TOIT_GRIS);                                     // pavillon dans les jardins
   fondO(-520, -250, -442, -130, 15, { souches: 0, toit: ARDOISE, comble: 3 }); coupole(O, -448, -190, 13, 18, 14, ARDOISE);              // petit palais
   fondO(-680, -310, -562, -108, 19, { souches: 0, toit: VERRE, comble: 3 }); voute(O, -621, -209, 190, 24, Math.PI / 2, 22, 21, VERRE); voute(O, -621, -209, 100, 20, 0, 22, 19, VERRE);
@@ -877,11 +876,13 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   // multiplication par sommet, rien par pixel.
   { const brume = mat.onBeforeCompile; mat.onBeforeCompile = (s, r) => { brume.call(mat, s, r); s.uniforms.uFeuNuit = FEUILLAGE_LOIN; s.uniforms.uSolNuit = SOL_LOIN; s.uniforms.uMurNuit = MUR_LOIN; s.uniforms.uTemple = TEMPLE_LOIN;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform vec3 uFeuNuit, uSolNuit, uMurNuit, uTemple;').replace('#include <color_vertex>', `#include <color_vertex>\n if ( uv.y > ${((V_ZINC[1] + V_FEU[0]) / 2).toFixed(3)} && uv.y < ${(V_FEU[1] + 0.005).toFixed(3)} ) vColor.rgb *= uFeuNuit; else if ( uv.y > ${V_SOL_SEUIL.toFixed(3)} ) vColor.rgb *= uSolNuit; else vColor.rgb *= -position.z > ${TEMPLE_Y.toFixed(1)} && -position.z < ${(2 * MADELEINE.y - TEMPLE_Y).toFixed(1)} && abs(position.x) < 23.0 ? uTemple : uMurNuit;`); }; }
+  const pont = poserPont(V, new Maille(lum), bank, far, mat);   // pont à pylônes (T562)
   const gv = V.geo(true), ville = new THREE.Mesh(gv.geo, mat);
   ville.name = 'lointain-ville'; ville.matrixAutoUpdate = false; ville.frustumCulled = false; scene.add(ville);
   // T192 : le jardin que sa zone remplace, même matériau (aucun programme de plus) ; écarté par le champ comme tout maillage
   const jardin = new THREE.Mesh(J.geo().geo, mat);
   jardin.name = 'tuileries-loin'; jardin.matrixAutoUpdate = false; scene.add(jardin);
+  scene.add(pont.detail);
   // T495 : vus de la place (plus de 400 m), les baies et les plates-bandes du Louvre ne se lisent plus : en fin d'indices, dessinées de près seulement
   const gl = E.geo(), louvre = new THREE.Mesh(gl.geo, mat), rue = new THREE.Mesh(R.geo().geo, mat), quai = new THREE.Mesh(S.geo().geo, mat); let pres = true;
   louvre.name = 'louvre-loin'; louvre.matrixAutoUpdate = false; scene.add(louvre);
@@ -909,7 +910,7 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   // programme, la texture et les tampons, quelle que soit sa caméra.
   const champ = new THREE.Frustum(), pm = new THREE.Matrix4(), sph = new THREE.Sphere(), vu = new Array<boolean>(CASES).fill(false), prev = scene.onBeforeRender;
   scene.onBeforeRender = (rd, sc, camera, ...rest) => {
-    prev.call(scene, rd, sc, camera, ...rest);
+    prev.call(scene, rd, sc, camera, ...rest); pont.suivre(camera);
     champ.setFromProjectionMatrix(pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     pres = camera.matrixWorld.elements[12] > LOUVRE_PRES.x - (pres ? LOUVRE_PRES.marge : 0);
     for (let k = 0; k < CASES; k++) { const s = gv.spheres[k]; vu[k] = false;

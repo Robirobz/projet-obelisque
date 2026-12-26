@@ -7309,6 +7309,15 @@ Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à 
 - Vu en jeu : 31 vues de `lieu.mjs champs --vue` (rendu logiciel) ; en vrai : Panoramax, vues à 360° recadrées vers l'édifice. Détail et écarts : `docs/lieux/champs.md`.
 - Place du paquet v1, mesurée : 1 920 360 octets sur 2 097 152 (reste 8 %), 54 379 triangles sur 60 000 au pire (9 %), 36 appels sur 40, textures 17,0 Mio sur 24. Les coûts de la liste sont des estimations.
 - Aucun dessin, aucun paquet rebâti. Suites de rendu non lancées.
+
+## T562 — Champs-Élysées : les notables dessinés (26 déc., builder-visual, branche `t562-champs`)
+
+- Fait : porche, massifs et quadriges du Grand Palais, pont à pylônes dorés, théâtre Marigny, grille du Coq, Clemenceau, de Gaulle, trois bassins de B865. Détail, pièges et retrait de la statue de de Gaulle : `docs/lieux/champs.md`.
+- Paquet v2 : 1 998 124 octets sur 2 097 152 (95 %), 59 601 triangles sur 60 000 au pire (reste 399), 35 appels sur 40, textures 17,0 Mio sur 24, 12 matériaux ; 1 491 838 octets téléchargés sur 1 600 000. Deux tours de construction identiques. Page : 4 222 980 octets, soit 4 267 de plus que `main` bâti le même jour (4 218 713).
+- Caméra libre et caméra du jeu, rendu logiciel, avant et après, mêmes places : 12 vues, 0 à 2 appels et 2 600 à 9 100 triangles de plus par vue, passants et corps du joueur (tiré au hasard) compris (avenue : 63 240 puis 69 790 ; place Clemenceau : 189 809 puis 193 361). Temps d'image non mesuré.
+- Essai `client/test/champs.test.mjs` : ses cinq premiers nouveaux cas échouent sur l'ancien paquet et l'ancien `lointain.ts`, passent sur le nouveau.
+- Corrigé en route : coin de culée dans l'aire de jeu (contrôle `marche-corps`), rocher plus large que son solide, triangles au-dessus du plafond (60 227) ; pont trop lourd dans les vues de la place (`t391`, `t432` : 206 117 triangles pour 204 100), puis un maillage de trop (`t390` : 102 pour 101) : silhouette dans la ville, détail à part, caché de la place. Vu des deux côtés du seuil, en champ étroit ; pas image par image.
+- Suites de rendu non lancées, aucun iPhone.
 ## Playa plus réaliste (26 déc., demande du propriétaire du compte contributeur)
 
 Liste reçue (bruit, cartes de relief, rugosité, occlusion d'écran, soleil bas, voitures détaillées, vernis, reflets plans, flou de mouvement, brume volumétrique, ACES, halo des flammes). Faits ici, sans programme, texture ni appel de dessin de plus :
