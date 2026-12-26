@@ -144,7 +144,7 @@ class Dessin:
 
     def corniche(self, x0, x1, z, h, e, d=0.0, dents=False):
         """Bandeau saillant, son ombre peinte dessous, ses denticules."""
-        self.R.bloc(x0 - e * 0.5, d - e, x1 + e * 0.5, d + 0.05, z, z + h, CLAIR, 'hbsoe'); self.pan(x0, x1, z - 0.35, z, self.sombre, d - 0.03)
+        self.R.bloc(x0 - e * 0.5, d - e, x1 + e * 0.5, d + 0.05, z, z + h, CLAIR, 'hbsoe' if z < 5 else 'bsoe'); self.pan(x0, x1, z - 0.35, z, self.sombre, d - 0.03)
         if dents: self.suite(x0, x1, z - 0.8, z, DENTS, d - 0.12, (1.2, 2.0))
 
     def pilastre(self, x, l, z0, z1, d=0.0, e=0.24):
@@ -224,10 +224,10 @@ def gare(FA, R, v):
 def hotel(FA, R, L, H_, k0, prof):
     """Un côté de l'hôtel en îlot : arcades vitrées, entresol, étages à croisées, deux balcons filants, comble d'ardoise à lucarnes."""
     D = Dessin(FA, R, 0); nb = max(3, round(L / 4.6)); p = L / nb; r = 6.0; e = (H_ - 0.8 - r) / 4
-    D.trame(0, L, nb, 0, 5.5, l=3.0, seuil=0.0, haut=4.9, q=VT.FERMEE, creux=0.45, cadre=0.2, n=5); D.corniche(0, L, 5.5, 0.5, 0.35)
+    D.trame(0, L, nb, 0, 5.5, l=3.0, seuil=0.0, haut=4.9, q=VT.FERMEE, creux=0.45, cadre=0.0 if k0 % 2 else 0.2, n=5, cle=not k0 % 2); D.corniche(0, L, 5.5, 0.5, 0.35)      # T557 : les deux flancs, sur des rues étroites, sans archivolte
     for k in range(4):
         z = r + k * e; q, v = croisee((k * 7 + k0) % 16, k == 1)
-        D.trame(0, L, nb, z, z + e, l=1.7 - 0.1 * k, seuil=z + (0.15 if k in (0, 3) else 0.55), haut=z + e - 0.75, q=q, creux=0.38 if k < 1 else 0, rond=False, v=v, cadre=0.18 if k < 1 else 0)
+        D.trame(0, L, nb, z, z + e, l=1.7 - 0.1 * k, seuil=z + (0.15 if k in (0, 3) else 0.55), haut=z + e - 0.75, q=q, creux=0 if k or k0 % 2 else 0.38, rond=False, v=v, cadre=0 if k or k0 % 2 else 0.18)
         if k in (0, 3):                                                          # balcon filant : dalle, consoles, garde-corps de fonte
             R.bloc(0.1, -0.75, L - 0.1, 0, z - 0.14, z + 0.04, CLAIR, 'hbsoe'); D.face([(0.1, z), (L - 0.1, z), (L - 0.1, z + 1.0), (0.1, z + 1.0)], [(0, A.Z_FER + 0.02), (L, A.Z_FER + 0.02), (L, A.Z_FER + 0.97), (0, A.Z_FER + 0.97)], -0.7)
     for x in (0.45, L - 0.45): D.pilastre(x, 0.9, r, H_ - 0.8)
@@ -243,7 +243,7 @@ def front_bas(FA, R, L, H_, prof=12.0):
     D = Dessin(FA, R); nb = max(3, round(L / 4.1)) | 1; p = L / nb; c = nb // 2; m = L / 2; z1 = 6.3
     for i in range(nb):
         a, b = i * p, (i + 1) * p; x = (a + b) / 2; pr = i == c; l, q = (2.5, None) if pr else (1.9, BAIE); u, w = croisee((i * 5 + 1) % 16)
-        D.pan(a, x - l / 2, 0, z1, D.refend); D.pan(x + l / 2, b, 0, z1, D.refend); D.baie(x, l, 0.0 if pr else 2.3, 4.4 if pr else 5.3, q, 0.35, not pr, z0=0, z1=z1, mur=D.refend, cadre=0.0 if pr else 0.34, n=8)
+        D.pan(a, x - l / 2, 0, z1, D.refend); D.pan(x + l / 2, b, 0, z1, D.refend); D.baie(x, l, 0.0 if pr else 2.3, 4.4 if pr else 5.3, q, 0.35, not pr, z0=0, z1=z1, mur=D.refend, cadre=0.0 if pr else 0.34, n=6)
         D.pan(a, x - 0.8, z1 + 0.5, H_ - 0.7); D.pan(x + 0.8, b, z1 + 0.5, H_ - 0.7); D.baie(x, 1.6, z1 + 1.5, H_ - 2.0, u, 0.36, False, z0=z1 + 0.5, z1=H_ - 0.7, v=w, cadre=0.24)
         if not pr: [R.plan([(x + s, 0.06, 2.4), (x + s + 0.04, 0.06, 2.4), (x + s + 0.04, 0.06, 5.2 - abs(s) * 0.7), (x + s, 0.06, 5.2 - abs(s) * 0.7)], GA.FER, (0, -1, 0)) for s in (-0.72, -0.4, -0.08, 0.24, 0.56)]; R.bloc(x - 0.95, -0.02, x + 0.95, 0.08, 3.9, 3.98, GA.FER, 'h')
         if i: buste(R, a, z1 + 3.5, 0.62)

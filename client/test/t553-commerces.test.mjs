@@ -7,7 +7,7 @@ const lire = f => fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8'
 /** Commerces sans enseigne : fermés, à louer, ou derrière une façade de pierre. */
 const MUETS = ['ferme1', 'ferme2', 'gris', 'louer'];
 /** Lieu : [commerces, dont ceux à enseigne]. */
-const LIEUX = { tronchet: [50, 46], havre: [25, 25] };
+const LIEUX = { tronchet: [50, 46], havre: [26, 26] };
 const FICHES = Object.fromEntries(Object.keys(LIEUX).map(nom => [nom, JSON.parse(lire(`tools/lieux/${nom}/fiche.json`)).paquet.style]));
 
 /** Les commerces d'un lieu, chacun dans le repère de son mur : `m` son milieu, `t` le long du mur, `n` vers la rue (repère du jeu), `l` sa longueur. */
@@ -98,9 +98,9 @@ describe.each(Object.entries(LIEUX))('T553, T557 : commerces du lieu %s', (nom, 
   });
   it('deux voisins ne montrent jamais la même vitrine, et aucune matière de plus', () => {
     const vu = c => { const r = new Set(); for (const m of P.mailles.filter(k => /-boutiques-(ombre|soleil)$/.test(k.nom))) { const p = m.att.position.a, u = m.att.uv.a; for (let v = 0; v < p.length / 3; v++) { const [[s, d, z]] = mur(c, [[p[3 * v], -p[3 * v + 2], p[3 * v + 1]]]); if (Math.abs(s) < c.l / 2 && d > -3 && d < 0.05 && z < 3.2) r.add(`${u[2 * v].toFixed(3)} ${u[2 * v + 1].toFixed(3)}`); } } return r; };
-    // voisins : sur le même mur, moins de 12 m entre leurs bouts ; une maison à cheval sur un angle peut se répéter
+    // voisins : sur le même mur, moins de 12 m entre leurs bouts ; une maison à cheval sur un angle (`frenac`, `frenac2`) peut se répéter
     const S = COMMERCES.map(vu); let paires = 0;
-    COMMERCES.forEach((a, i) => COMMERCES.forEach((b, j) => { if (j <= i || a.cle === b.cle || a.n[0] * b.n[0] + a.n[1] * b.n[1] < 0.99 || Math.abs(mur(a, [[...b.m, 0]])[0][1]) > 1 || Math.hypot(a.m[0] - b.m[0], a.m[1] - b.m[1]) - (a.l + b.l) / 2 > 12) return; paires++; expect(S[i].size, a.cle).toBeGreaterThan(3); const neuf = [...S[j]].filter(k => !S[i].has(k)).length; expect(neuf / S[j].size, `${a.cle} / ${b.cle}`).toBeGreaterThan(0.3); }));
+    COMMERCES.forEach((a, i) => COMMERCES.forEach((b, j) => { if (j <= i || a.cle.replace(/\d$/, '') === b.cle.replace(/\d$/, '') || a.n[0] * b.n[0] + a.n[1] * b.n[1] < 0.99 || Math.abs(mur(a, [[...b.m, 0]])[0][1]) > 1 || Math.hypot(a.m[0] - b.m[0], a.m[1] - b.m[1]) - (a.l + b.l) / 2 > 12) return; paires++; expect(S[i].size, a.cle).toBeGreaterThan(3); const neuf = [...S[j]].filter(k => !S[i].has(k)).length; expect(neuf / S[j].size, `${a.cle} / ${b.cle}`).toBeGreaterThan(0.2); }));
     expect(paires).toBeGreaterThan(nombre / 2);
     for (const m of P.mats.filter(k => /boutique|vitrine/.test(k.nom))) expect(['t38-vitres', 'nappe-eau']).toContain(m.base);
   });

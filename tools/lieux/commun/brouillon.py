@@ -251,13 +251,13 @@ class Brouillon:
         for i, (x0, y0, x1, y1, nx, ny, genre, relief, M) in enumerate(G):
             if au_voisin(G[i]): continue
             FA.vitrines = self.BO.sur(*G[i][:6]) if self.BO else []                # T553 : les commerces de la fiche sur ce front
-            toit = max(3.4, self.p.epaisseur(x0, y0, x1, y1, nx, ny)) if M else 12.0; L = math.dist((x0, y0), (x1, y1)); coupe = lambda pt: int(any(j != i and k[6] != 'N' and genre != 'N' and k[4] * nx + k[5] * ny < 0.9 and min(math.dist(pt, k[:2]), math.dist(pt, k[2:4])) < 1.2 for j, k in enumerate(G)))
+            toit = max(3.4, self.p.epaisseur(x0, y0, x1, y1, nx, ny)) if M else 16.0; L = math.dist((x0, y0), (x1, y1)); coupe = lambda pt: int(any(j != i and k[6] != 'N' and genre != 'N' and k[4] * nx + k[5] * ny < 0.9 and min(math.dist(pt, k[:2]), math.dist(pt, k[2:4])) < 1.2 for j, k in enumerate(G)))
             if i in self.fronts:
                 m = self.fronts[i]; D = FA.front(x0, y0, x1, y1, nx, ny, m, toit, graine[i]); self.rangees.append((x0, y0, x1, y1, nx, ny, graine[i], [(a, b, q, D[im]) for im, (a, b, q, *_) in enumerate(m)], toit))
             elif genre != 'N': FA.rangee(x0, y0, x1, y1, nx, ny, 'S', relief, graine[i], (coupe((x0, y0)), coupe((x1, y1))), toit=toit)
             else:
                 m = N[i]; K = (onglet(i, 0), onglet(i, 1)); K = K if sum(K) * FA.comble[0] < L - 0.5 else (0, 0)
-                tenu = FA.perces; FA.perces = min(tenu, self.st.get('perces', 2))       # T557 : étages percés des rangées ; au-dessus, le dessin sculpté de l'atlas
+                FA.isole = not M; tenu = FA.perces; FA.perces = min(tenu, self.st.get('perces', 2))       # T557 : étages percés des rangées ; au-dessus, le dessin sculpté de l'atlas
                 if FA.vitrines and (relief < 2 or toit <= 7): relief, FA.perces = 2, 0            # T557 : le rez-de-chaussée d'un front à commerces est en volume, ses étages restent à plat
                 FA.rangee(x0, y0, x1, y1, nx, ny, 'N', relief if toit > 7 or FA.vitrines else 0, graine[i], K, maisons=m or None, toit=toit)
                 FA.perces = tenu
@@ -739,7 +739,9 @@ class Brouillon:
         """Ce qui arrête le joueur est dessiné : jardinières en travers des rues, haies et murs à balustres d'un parc, haies à l'entrée."""
         p, s = self.p, self.s
         if self.jeu == 'pierre':
+            self.a_fermer = []
             for b in self.aire: self._barrer(b)
+            for u, w in self.jointes(self.a_fermer): self.fermer_rue(u, w)
             if self.rl:                                                           # T386 : un passage que la fermeture couperait n'est pas peint, ni ses feux : personne ne le traverse
                 self.traits = [t for t in self.traits if not (t[3] and any(dist(q, t[0], t[1]) < 0.6 for q in self.barres))]
             return
@@ -782,6 +784,18 @@ class Brouillon:
         for i in range(k):
             t = (i + 0.5) / k; F, s, m = self.boite(rot)(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t); rue(F, s, m).jardiniere(0.0, 0.0)
 
+    def jointes(self, F):
+        """T551 : deux clôtures bout à bout, coupées sur moins de 1,3 m au bord de deux boîtes de l'aire, se rejoignent : ce trou ne se franchissait pas.
+        Dans le même alignement seulement : à un angle, la clôture pivotait et laissait des arrêts sans rien de dessiné."""
+        F = [list(f) for f in F]
+        for i, f in enumerate(F):
+            for a, g in ((a, g) for a in (0, 1) for g in F[:i] + F[i + 1:]):
+                o, e, L = f[a], f[1 - a], math.dist(*f)
+                for q in g:
+                    x, y = q[0] - o[0], q[1] - o[1]; tx, ty = (o[0] - e[0]) / max(L, 0.1), (o[1] - e[1]) / max(L, 0.1)
+                    if 0.15 < x * tx + y * ty < 1.3 and abs(x * ty - y * tx) < 0.15 and not any(PLN.dans_boite(b, o[0] + x / 2, o[1] + y / 2) for b in self.aire): f[a] = q
+        return F
+
     def fermer_rue(self, u, w):
         """T386 : barrières basses et potelets de u à w, pas de haies en bacs."""
         if self.st.get('barrieres_basses'): GA.barriere(Repere(self.F, *u, math.atan2(w[1] - u[1], w[0] - u[0]), self.solide), math.dist(u, w), pas=2.6); return      # T455 : quatre fois moins de triangles, et la même fermeture que rue du Havre
@@ -803,7 +817,7 @@ class Brouillon:
                 if not v and deb is not None:
                     if math.dist(deb, der) > 0.4:
                         u, w = (deb[0] + n[0] * 0.55, deb[1] + n[1] * 0.55), (der[0] + n[0] * 0.55, der[1] + n[1] * 0.55)
-                        if self.rl: self.fermer_rue(u, w)
+                        if self.rl: self.a_fermer.append((u, w))
                         else: self._bacs(u, w, n)
                         self.barres += [(deb[0] + (der[0] - deb[0]) * k / 40 + n[0] * 0.5, deb[1] + (der[1] - deb[1]) * k / 40 + n[1] * 0.5) for k in range(41)]
                     deb = None
