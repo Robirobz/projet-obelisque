@@ -45,6 +45,9 @@ export const net = {
   /** Geste d'escalade d'un autre joueur (T56b, shared/escalade.ts). */
   onGrimpe: (_from: number, _m: Record<string, unknown>) => { /* remplacé par le jeu */ },
   onBatte: (_from: number, _i: number, _haut: boolean) => { /* remplacé par le jeu */ },
+  /** Records absolus reçus du serveur, et ce que je lui rends à la connexion (jeu/records.ts). */
+  onRecords: (_l: unknown) => { /* remplacé par le jeu */ },
+  mesRecords: (): unknown[] => [],
   onEmote: (_from: number, _e: number) => { /* remplacé par le jeu */ },
   onNpc: (_from: number, _i: number, _k: number, _c: number, _r: number, _x: number, _y: number, _h: number) => { /* remplacé par le jeu */ },
   onRixe: (_from: number, _i: number, _j: number, _s: number, _x: number, _y: number, _u: number, _v: number) => { /* remplacé par le jeu */ },
@@ -111,12 +114,14 @@ function open(): void {
         net.zones = serveurSaitZones(msg); net.niveauZones = niveauZones(msg); net.voies = Number(msg.vo) || 0;
         net.id = msg.id; net.online = true; everConnected = true; attempts = 0; limite = 0; onFail = null; net.onChange();
         if (revenu) net.onAvis('retrouve');
+        { const l = net.mesRecords(); if (l.length) sendRecords(l); }
         break;
       }
       // 'muet' n'est qu'une coupure : la page revenue rappelle
       case 'non': if (msg.why !== 'muet') refuser(msg.why === 'version' ? (msg.v > PROTO ? 'recharge' : 'ancien') : msg.why === 'absent' || msg.why === 'quota' ? msg.why : 'complet'); break;
       case 'roster': net.roster.clear(); for (const [id, name, color, pf = 0] of msg.l) net.roster.set(id, { name, color, pf }); net.onChange(); break;
       case 'board': net.board = msg.l; net.onChange(); break;
+      case 'rec': net.onRecords(msg.l); break;
       case 'hug': net.onHug(msg.from, msg.to, msg); break;
       case 'hit': net.onHit(msg.vx, msg.vy); break;
       case 'punch': net.onPunch(msg.from, msg.to, msg.k ?? 0, msg.dx ?? 0, msg.dy ?? 0, msg.c ?? 0); break;
@@ -281,6 +286,7 @@ export const sendBatte = (i: number, haut: boolean) => tx({ t: 'batte', i, h: ha
 /** La batte porte sur la voiture i, au point (x, y) de sa carrosserie. */
 export const sendCoup = (i: number, x: number, y: number) => tx({ t: 'coup', i, x, y });
 export const sendEmote = (e: number) => tx({ t: 'emote', e });
+export const sendRecords = (l: unknown[]) => tx({ t: 'rec', l });
 export const sendLap = (time: number) => tx({ t: 'lap', time });
 export function claim(i: number, re = false): Promise<boolean> {
   if (!net.online) return Promise.resolve(true);

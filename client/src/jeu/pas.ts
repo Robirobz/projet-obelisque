@@ -12,7 +12,8 @@ import { stepContacts } from './contacts';
 import { charge, stepPatine, stepRoule } from '@shared/drift';
 import { guide } from '@shared/looping';
 import { enLAir, entreLooping, looping } from './looping';
-import { COINS, HUG_RANGE } from '@shared/proto';
+import { COINS, HUG_RANGE, MIN_LAP_S } from '@shared/proto';
+import { neuf, noter, poserMien } from './records';
 import { piecesCachees } from './partage';
 import { annoncerGrimpe, escalader, grimpeurs, majEntour, niveauDistant } from './escalade';
 import { memeNiveau } from '@shared/punch';
@@ -35,7 +36,7 @@ import { readCarInput, readStick } from '../input';
 import { car as carCfg, carOf } from '../tuning';
 import { ding, honk, thud } from '../audio';
 import { net, sendHit, sendLap, sendState } from '../net';
-import { ai, AI_N, allCarStates, avoid, balloons, cars, coinGot, coins, crowd, DT, folk, honkAt, lap, meBody, minds, obstacles, PED_N, pedCars, pedFlyIn, pedGo, peds, pedSt, shown, specPos, TOUCH_MS, walker, world, wPrev, pedVus } from './monde';
+import { ai, AI_N, allCarStates, avoid, balloons, cars, coinGot, coins, crowd, DT, folk, honkAt, lap, meBody, minds, obstacles, PED_N, pedCars, pedFlyIn, pedGo, peds, pedSt, shown, specPos, TOUCH_MS, TOUR_CLE, walker, world, wPrev, pedVus } from './monde';
 import { carFree, driving, knockPropBy, mode, myState } from './voiture';
 import { hitAt, hugPair, lulled, PEDK, pedTakeBalloon, posing, RK, sepFromPeople, sepVolBas, SPEC_HUG, stepHugs } from './calins';
 import { acts, stepImpacts } from './coups';
@@ -64,7 +65,7 @@ export let coinDoneAt = 0;
 export let coinBest: number | null = null;
 export let camLift = 0;
 export let camBal = 0;
-try { const b = parseFloat(localStorage.getItem('obelisque.coins') ?? ''); if (b > 0) coinBest = b; } catch { /* ignoré */ }
+try { const b = parseFloat(localStorage.getItem('obelisque.coins') ?? ''); if (b > 0) { coinBest = b; poserMien('etoiles', b); } if (lap.best !== null) poserMien('tour', lap.best); } catch { /* ignoré */ }
 // B421 : les personnes à éviter de chaque pas, un objet par rang gardé d'un pas à l'autre (stepPeds les lit sans les garder)
 const aEviter: Autre[] = [];
 function eviter(x: number, y: number, fast: boolean, gisant: boolean, vx: number, vy: number): void {
@@ -190,7 +191,7 @@ export function step(): void {
     }
     if (c.s.hit > 3) setShake(Math.min(1, c.s.hit / 14));
     stepLap(lap, c.px, c.py, c.s.x, c.s.y, DT);
-    if (lap.justFinished && lap.last !== null) sendLap(lap.last);
+    if (lap.justFinished && lap.last !== null) { sendLap(lap.last); neuf.tour = noter('tour', lap.last); if (lap.last === lap.best && lap.best >= MIN_LAP_S) try { localStorage.setItem(TOUR_CLE, String(lap.best)); } catch { /* ignoré */ } }
   } else {
     wPrev.x = walker.x; wPrev.y = walker.y; wPrev.h = walker.h;
     const manege = enManege() >= 0, st = readStick(), slow = (enTir() || manege ? 0 : lulled() ? 0.12 : 1) * (meBody.tilt > 0.28 ? 0 : 1);   // pas de déplacement avant d'être presque debout (relevé, B15)
@@ -244,7 +245,7 @@ export function step(): void {
   else if (mode === 'car' || !aloft(meBody.fly)) { const me3 = mode === 'car' ? cars[driving].s : walker, reach = mode === 'car' ? 2.4 : 1.3;
     for (let i = 0; i < COINS.length; i++) { if (coinGot[i] || piecesCachees.has(i) || Math.abs(COINS[i][0] - me3.x) > reach || Math.abs(COINS[i][1] - me3.y) > reach) continue;
       coinGot[i] = true; coins.show(i, false); if (!coinCount++) coinT0 = nowMs;
-      if (coinCount === COINS.length) { coinDoneAt = nowMs; const t = (nowMs - coinT0) / 1000; if (coinBest === null || t < coinBest) { coinBest = t; try { localStorage.setItem('obelisque.coins', String(t)); } catch { /* ignoré */ } } ding(true); } else ding(); } }
+      if (coinCount === COINS.length) { coinDoneAt = nowMs; const t = (nowMs - coinT0) / 1000; noter('etoiles', t); if (coinBest === null || t < coinBest) { coinBest = t; try { localStorage.setItem('obelisque.coins', String(t)); } catch { /* ignoré */ } } ding(true); } else ding(); } }
   // pas propre à chaque action, puis ses touches (jeu/actions/)
   pasActions(); touchesActions();
   stepImpacts(); stepDuos(); duoCamStep();

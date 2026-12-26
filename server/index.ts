@@ -9,6 +9,7 @@ import { AUCUN, H_PIEDS_MAX, lireGrimpe, makeGrimpe, msgGrimpe } from '../shared
 import { histoire, tourDiffusion, type Histoire, type Suivi } from './diffusion';
 import { AI_CARS, CAR_SLOTS, CAR_SPAWNS, HUG_MS, MAX_PLAYERS, MIN_LAP_S, pickSpare, PROTO, SEND_HZ, ST_FRAIS_MS, VOIES, ZONES_PROTO } from '../shared/proto';
 import { randomBytes } from 'node:crypto';
+import { lignes, rangerTout, tableau } from '../shared/records';
 import { ACTES, BOUGE_M, cadence, envoyer, LIMITES } from './garde';
 import { serveurHttp } from './page';
 import { ouvrirPrises } from './prises';
@@ -75,6 +76,8 @@ function relayer(room: Room, auteur: Player, o: Record<string, unknown>, concern
     envoyer(q.ws, texte ??= JSON.stringify(o), q.compact);
   }
 }
+/** Records absolus de toutes les épreuves (shared/records.ts), en mémoire ; les téléphones les rendent après un redémarrage. */
+const absolus = tableau();
 const roster = (room: Room) => ({ t: 'roster', l: [...room.players.values()].filter(p => p.ready).map(p => [p.id, p.name, p.color, p.pf]) });
 const board = (room: Room) => ({ t: 'board', l: [...room.players.values()].filter(p => p.best !== null).sort((a, b) => a.best! - b.best!).slice(0, 5).map(p => [p.name, r2(p.best!)]) });
 
@@ -113,7 +116,7 @@ function onMessage(room: Room, p: Player, msg: Record<string, unknown>): void {
       p.ready = true;
       p.compact = msg.c === 1; p.rythme = p.compact && msg.r === 1; p.gestes = p.rythme && msg.g === 1; p.file.length = 0; p.entier = true; p.avant = !(msg.vo >= 2);
       send(p, { t: 'welcome', v: PROTO, id: p.id, jeton: p.jeton, z: ZONES_PROTO, vo: VOIES });
-      broadcast(room, roster(room)); send(p, board(room)); send(p, { t: 'tag', it: room.it });
+      broadcast(room, roster(room)); send(p, board(room)); send(p, { t: 'rec', l: lignes(absolus) }); send(p, { t: 'tag', it: room.it });
       for (const [i, [dx, dy]] of room.down) send(p, { t: 'prop', i, dx, dy });
       send(p, { t: 'deg', l: [...room.deg.keys()].map(i => etat(room, i)), tout: 1 });   // voitures abîmées et épaves
       send(p, balState(room, Date.now()));                                         // poteaux vides ou garnis, pour qui arrive en cours de partie
@@ -427,6 +430,12 @@ function onMessage(room: Room, p: Player, msg: Record<string, unknown>): void {
       if (a) { a.v = 0; a.hold = Math.max(a.hold, 1.5); }
       if (batte(room.deg, i, num(msg.x, -CAISSE_L, CAISSE_L), num(msg.y, -CAISSE_l, CAISSE_l), t)) ejecte(room, i);
       broadcast(room, { t: 'deg', l: [etat(room, i)] });
+      break;
+    }
+    case 'rec': {
+      // Records que ce téléphone connaît, les siens et ceux des autres : bornés et rangés, puis montrés à tous s'ils changent le tableau
+      if (!p.ready || !cadence(p.cd, 'records', Date.now(), 3, 5000)) return;
+      if (rangerTout(absolus, msg.l)) broadcast(room, { t: 'rec', l: lignes(absolus) });
       break;
     }
     case 'lap': {
