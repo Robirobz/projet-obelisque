@@ -90,7 +90,7 @@ beforeEach(() => { saut = dansScene = 0; });
 const sol = (p: Ped) => libreAuSol(p.st.x, p.st.y, { voitures: [], cars: voitures, props: [], gens: [] } as Entour);
 /** Il reste où il est, sans quoi un promeneur calme marche vers le bord et redescend. */
 const reste = (i: number) => Object.assign(M.minds[i], { mode: M_HOLD, t: 99, n: 0 });
-const SX = STAGE.x - 2.5, SY = STAGE.y - 0.8, Z = STAGE.z;
+const SX = STAGE.x - 2.5, SY = STAGE.y, Z = STAGE.z;
 
 /** Les gestes sur un dessus (la-haut.test.ts). */
 export function surUnDessus(): void {
@@ -118,7 +118,7 @@ describe('sur la scène, comme au sol', () => {
   });
   it('plaquage, par moi et par lui : la prise se joue là-haut et chacun s’y relève', () => {
     for (const parMoi of [true, false]) {
-      pose(me, STAGE.x - 4.4, STAGE.y + 0.5, Z); pose(peds[0], STAGE.x - 3.4, STAGE.y + 0.5, Z, Math.PI); if (!parMoi) { const q = { ...me.st }; Object.assign(me.st, peds[0].st); Object.assign(peds[0].st, q); } me.safe = peds[0].safe = me.tcd = peds[0].tcd = 0;
+      pose(me, STAGE.x - 4.4, STAGE.y + 1.3, Z); pose(peds[0], STAGE.x - 3.4, STAGE.y + 1.3, Z, Math.PI); if (!parMoi) { const q = { ...me.st }; Object.assign(me.st, peds[0].st); Object.assign(peds[0].st, q); } me.safe = peds[0].safe = me.tcd = peds[0].tcd = 0;
       if (parMoi) takedown(); else expect(npcDuo(0, K_ME)).toBe(true);
       expect(duos.length).toBe(1); const tenu = parMoi ? peds[0] : me;
       let t = 0; while (duos.length && t < 12) { un(); t += 1 / 60; expect(me.fly.alt).toBe(Z); expect(peds[0].fly.alt).toBe(Z); }
@@ -145,14 +145,18 @@ describe('au bord, il tombe dehors et se relève', () => {
     expect(sol(peds[0])).toBe(true); expect(me.fly.alt).toBe(Z); expect(saut).toBeLessThan(0.2); expect(dansScene).toBe(0);
   });
   it('projeté dans toutes les directions, de partout sur la scène : jamais dedans, debout en moins de 9 s', () => {
+    let partis = 0;
     for (let i = 0; i < 48; i++) {
       const a = i * 2.4, v = 2 + (i % 4) * 2; pose(peds[0], STAGE.x + (i % 2 ? 1 : -1) * (0.9 + (i * 0.37) % 4), STAGE.y - 1.2 + (i * 0.29) % 3.6, Z, i);   // à côté de la chanteuse et de la toile de fond
-      Object.assign(peds[0], { z: 0, vz: 0, stag: 0, tilt: 0, down: 0 }); knockPed(peds[0], Math.cos(a) * v, Math.sin(a) * v);
+      Object.assign(peds[0], { z: 0, vz: 0, stag: 0, tilt: 0, down: 0 });
+      // (un départ dans la batterie ou un autre objet du plateau n'existe pas)
+      if (!tientLaHaut(peds[0], { voitures: [], cars: voitures, props: [], gens: [] })) continue;
+      partis++; knockPed(peds[0], Math.cos(a) * v, Math.sin(a) * v);
       let n = 0; do { un(); n++; } while ((peds[0].down > 0 || peds[0].tilt > 0 || peds[0].z > 0) && n < 540);
       expect(n, `essai ${i}`).toBeLessThan(540); expect(peds[0].fly.alt === Z || sol(peds[0]), `essai ${i}`).toBe(true);
     }
     // à 8 m/s il glisse déjà de 0,14 m par pas ; le décor en corrige 0,1 au plus (gisant.ts)
-    expect(dansScene).toBe(0); expect(saut).toBeLessThan(0.25);
+    expect(partis).toBeGreaterThan(20); expect(dansScene).toBe(0); expect(saut).toBeLessThan(0.25);
   });
 });
 
@@ -213,7 +217,8 @@ describe('PLAQUER : le bouton dit vrai (T221)', () => {
         const lui = npcDuo(0, K_ME); duos.length = 0; for (const p of [me, peds[0]]) Object.assign(p, { duo: 0, lock: 0, tcd: 0 });
         pose(me, x + Math.cos(a) * d, y + Math.sin(a) * d, z, a + Math.PI); pose(peds[0], x, y, z); expect(lui, `lui, essai ${i}`).toBe(peutPlaquer());
       }
-      expect(n.oui).toBeGreaterThan(20); expect(n.non).toBeGreaterThan(100);
+      // T532 : les instruments, les retours et les barres prennent de la place au plateau (45 départs possibles avant, 12 après, sur ces 400)
+      expect(n.oui).toBeGreaterThan(8); expect(n.non).toBeGreaterThan(100);
     } finally { poserCube(false, cube); }
   });
   it('au sol aussi : contre un mur sans place, éteint ; en terrain libre, visible', () => {
@@ -231,7 +236,7 @@ describe('ce qui tient ces règles, une à une (T221)', () => {
   });
   it('voiture de la circulation : elle ne casse pas une prise jouée sur la scène ; au sol, si', () => {
     for (const z of [Z, 0]) {
-      const x = z ? STAGE.x - 4.4 : 40, y = z ? STAGE.y + 0.5 : 30; duos.length = 0; Object.assign(peds[0], { tcd: 0, safe: 0, duo: 0, lock: 0 }); peds[1].duo = 0; pose(peds[0], x, y, z); pose(peds[1], x + 1, y, z, Math.PI); peds[1].safe = 0;
+      const x = z ? STAGE.x - 4.4 : 40, y = z ? STAGE.y + 1.3 : 30; duos.length = 0; Object.assign(peds[0], { tcd: 0, safe: 0, duo: 0, lock: 0 }); peds[1].duo = 0; pose(peds[0], x, y, z); pose(peds[1], x + 1, y, z, Math.PI); peds[1].safe = 0;
       expect(npcDuo(0, 1)).toBe(true); un(); auto(x + 1, y, 6); M.ai[0].st.vx = 6; stepDuos(); expect(duos.length, `hauteur ${z}`).toBe(z ? 1 : 0); M.AI_N = 0; M.ai = [];
     }
   });
