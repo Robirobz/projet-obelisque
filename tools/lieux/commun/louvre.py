@@ -20,6 +20,7 @@ from copies import modele
 from croisee import FeuilleCroisee
 from repere import Repere, RepereLieu, aire_s, bandes, oreilles
 from zones_outils import SH, Maille, ReliefRenvoi, trancher
+from zones_tuileries_statues import grain
 
 CADRE = [-197.0, 134.0, -150.0, 152.0]
 OX, OY = SH[0] * SH[2], SH[1] * SH[2]                                        # ombre au sol d'un mètre de haut
@@ -280,8 +281,8 @@ class Louvre:
             q = [f for f in FIGURES if f[1] == o]; f = q[n % len(q)]; lots[f] += [x, z, -y, math.radians(cap + ((n * 37) % 41 - 20)), round(SC.echelle(f[0]) * (0.97 + 0.02 * (n % 4)), 3)]
         self.statues = (len(fait), len(D)); M, K = [], []
         for (nom, o), poses in lots.items():
-            n = 'homme-%s%s' % (nom, '-o' if o else ''); caps = 90 if o else -90; M += [modele(n, 'vcFlat', statue(nom, 0, o, caps)), modele(n + '-loin', 'vcFlat', statue(nom, 1, o, caps))]; K.append(dict(nom='i-' + n, modele=n, mat='vcFlat', niveaux=[[n + '-loin', 17]], poses=poses))
-        M += [modele('cavalier' + s, 'vcFlat', lambda m, k=k: SC.verser('louis-xiv', m, k, PLOMB_L, 0.55)) for k, s in ((0, ''), (1, '-loin'))]; K.append(dict(nom='i-cavalier', modele='cavalier', mat='vcFlat', niveaux=[['cavalier-loin', 40]], poses=[CAVALIER[0], HAUT_SOCLE, -CAVALIER[1], math.pi, SC.echelle('louis-xiv')])); return M, K
+            n = 'homme-%s%s' % (nom, '-o' if o else ''); caps = 90 if o else -90; M += [modele(n, 'z-statue', statue(nom, 0, o, caps)), modele(n + '-loin', 'z-statue', statue(nom, 1, o, caps))]; K.append(dict(nom='i-' + n, modele=n, mat='z-statue', niveaux=[[n + '-loin', 17]], poses=poses))
+        M += [modele('cavalier' + s, 'z-statue', lambda m, k=k: SC.verser('louis-xiv', m, k, PLOMB_L, 0.55)) for k, s in ((0, ''), (1, '-loin'))]; K.append(dict(nom='i-cavalier', modele='cavalier', mat='z-statue', niveaux=[['cavalier-loin', 40]], poses=[CAVALIER[0], HAUT_SOCLE, -CAVALIER[1], math.pi, SC.echelle('louis-xiv')])); return M, K
 
     # --------------------------------------------------------------- écriture
     def gens(self):
@@ -303,7 +304,9 @@ class Louvre:
         for base, mat, m, coupe in (('mur', 'z-palais', P.soleil, -86.0), ('mur-dos', 'z-palais-dos', P.dos, -86.0), ('mur-ombre', 'z-palais-ombre', P.ombre, None)):
             for q, e in zip(('-place', '-cour'), trancher(m, 'x', coupe)) if coupe else (('', m),): mailles.append(dict(nom='%s-%s%s' % (nom, base, q), mat=mat, m=e))
         textures += PA.textures(); mats += PA.mats(); L = self.L; mailles += [dict(nom=nom + '-horloge', mat='z-palais', m=L.soleil), dict(nom=nom + '-horloge-dos', mat='z-palais-dos', m=L.dos)]
-        mailles += [dict(nom=nom + '-pierre', mat='vcFlat', m=F), dict(nom=nom + '-haies', mat='z-haie', m=self.G)]; textures.append(PY.feuilles()); mats.append(dict(nom='z-haie', base='ajoure', tex={'map': 'haie'}))
+        mailles += [dict(nom=nom + '-pierre', mat='vcFlat', m=F), dict(nom=nom + '-haies', mat='z-haie', m=self.G)]; textures.append(PY.feuilles())
+        # T505 : le matériau lisse des statues du jardin ; `vcFlat` taillait les hommes illustres en facettes à toute distance
+        mats.append(dict(nom='z-statue', base='bois-arbre', tex={'uEcorce': 'grain'})); textures.append(dict(nom='grain', l=256, h=256, c=1, data=grain(), rep=1, aniso=2)); mats.append(dict(nom='z-haie', base='ajoure', tex={'map': 'haie'}))
         M, T, K = V.rendre(nom); mailles += M; textures += T; mats += K
         rond = lambda v: [round(q, 3) for q in v]; pose = lambda L, e=1.0: [v for x, y in L for v in (x, 0.1, -y, 0.0, e)]
         mailles += [modele('lampadaire', 'vcFlat-efface', lampadaire), modele('lampadaire-loin', 'vcFlat-efface', lambda m: lampadaire(m, True)), modele('borne', 'vcFlat', borne)]

@@ -241,10 +241,11 @@ COLLIER = (1.65, 2.04)                                                       # m
 VERT, OR, MARBRE = np.array([0.15, 0.31, 0.29]), np.array([1.0, 0.63, 0.14]), (0.60, 0.56, 0.48)
 
 
-def _bronze(V):
+def _bronze(V, collier=True):
     """Quadrige : chevaux, char et Paix de bronze verdi, pâli où il regarde le ciel ; dorés, les deux Victoires des bouts et le collier des chevaux."""
     x, y, z = V.T; d = np.clip((np.abs(y) - 2.54) / 0.06, 0, 1); k = (np.abs(y) < 2.56) & (np.abs(y) > 0.3) & (np.abs((x - COLLIER[0]) * 0.75 + (z - COLLIER[1]) * 0.66) < 0.085)
-    d = np.maximum(d, k)[:, None]; return VERT * (0.8 + 0.5 * np.clip(z[:, None] / 3.9, 0, 1)) * (1 - d) + OR * d
+    d = (np.maximum(d, k) if collier else d)[:, None]                         # au loin, trop peu de sommets : l'or coulait sur les poitrails
+    return VERT * (0.8 + 0.5 * np.clip(z[:, None] / 3.9, 0, 1)) * (1 - d) + OR * d
 
 
 def oeuvres(niveau):
@@ -257,6 +258,6 @@ def oeuvres(niveau):
             if n == 'position': w += np.array([x, z - Z_BAS, -y]) / ECH
             m.a[n] += w.reshape(-1).tolist()
         m.a['color'] += q.a['color']; m.idx += [k + i for i in q.idx]
-    poser('quadrige', _bronze, 0.0, 0.0, Z_SOCLE, 0.0)
+    poser('quadrige', lambda V: _bronze(V, not niveau), 0.0, 0.0, Z_SOCLE, 0.0)
     for nom, sx, y in SOLDATS: poser('soldat-' + nom, MARBRE, sx * 4.05, y, Z_SOLDAT, 0.0 if sx > 0 else math.pi)
     return m

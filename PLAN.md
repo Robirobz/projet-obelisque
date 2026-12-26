@@ -28,6 +28,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 |---|---|---|---|---|
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
+| T505 | **Louvre: fixes of review 1**: `louvre.md`; left: the tree (B874) | review | builder-visual | |
 | T551 | **Boulevard finishing**: visible barrier, ghost building, leaf shreds, cut signs, dresses | doing | builder-visual | Review of 26 Dec |
 | T556 | Split `royale` at the Madeleine | doing | builder | Before its shops |
 | T557 | Real shops: Havre, then the other places | doing | builder-visual | |
@@ -154,7 +155,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B624 | T296: time the Christmas fir on a phone (alpha-tested palms fill the screen at 5 m); add the view to `test/ab.mjs`. |
 | B619 | T297: digger cab panes are dark mirrors (seat seen from the front only); coach and van glazing shows nothing inside |
 | B640 | T340: at the game camera only the speaker's moving arm reads; lever left: a closer or lower camera by a group |
-| B500 | T231, seen in the Christmas world before and after it: the greenery drapes over the Tuileries wall (`verdureMur`, `lointain.ts`) read as teal faceted crystals beside the white trees (east side at the game camera); give them the frost tone of the far masses |
+| B500 | T231, seen in the Christmas world before and after it: the greenery drapes over the Tuileries wall (`verdureMur`, `lointain.ts`) read as teal faceted crystals beside the white trees (east side at the game camera); use the frost tone |
 | B504 | After T233, T250: the tree atlas holds 3.9 cm per texel and the pictures stay whole at any distance from the ground (T250's bowl only covers their foot, with the leaf tile at 2.7 cm), so the enlarged soft leaves remain within about 11 m; a 1024 px atlas (about +200 KB in the page, or in the optional pack, B352) or a fine leaf grain multiplied near the camera (one more texture read on crown pixels: measure it) |
 | B537 | Found in T253: Christmas world, game camera at (36, 14) facing north: a flat dark green triangle fills mid-frame, before and after T253 (`planches/T253/4-nuit-noel-avant-apres.jpg`, last row). | todo | builder-visual | |
 | B554 | Left from T263 (was in T256): the plain grey strip behind the Tuileries wall when the camera is in the garden (gravel or planted border, nearly free), and the wall's top floating like a slab seen from a balloon at (118, 45), 12 m up | later |
@@ -211,8 +212,9 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B857 | (T555) Then the rank 2 ones marked B857 in `tools/lieux/*/notables.json`: belfry, theatres, statues, Orsay, Invalides | todo |
 | B864 | (T561) `champs`, first: Grand Palais porch, gilded bridge, Coq gate, Marigny (false block there), Clemenceau, de Gaulle | todo |
 | B865 | (T561) `champs`, then: four garden pavilions, three basins, Jean Moulin; tulips and `Salon` only if the owner agrees | todo |
+| B874 | (T505) Un arbre devant la caméra : son tronc s'ouvre, sa couronne reste en l'air (`devant.ts`, tout le jeu) | todo |
 | B870 | (T490) Louvre notables marked B870 in `tools/lieux/*/notables.json`: Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
-| B818 | (T481) Les bassins des Tuileries sont remplis de bandes de solides qui se chevauchent : un corps posé dedans (atterrissage au ballon, à vérifier) y reste, debout sur l'eau, le repoussement ayant un point fixe entre deux bandes | todo |
+| B818 | (T481) Bassins des Tuileries, bandes de solides qui se chevauchent : un corps posé dedans (ballon, à vérifier) reste debout sur l'eau | todo |
 
 ## For later: multiplayer and server deployment
 

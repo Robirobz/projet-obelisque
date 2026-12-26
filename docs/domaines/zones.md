@@ -77,7 +77,7 @@ A zone with a `parent` opens from inside it; `liens` adds gates to other zones (
 - Stone in shade read slate blue: warm gain on a separate mesh (`RENVOI`); the wall material has no vertex colour. It must go out at night (`renvoyer`).
 - Asphalt in shade read navy (34, 35, 52): return light (`ROYALE_REBOND` 0.4). Flat colour reads lilac: add patches and grain.
 - Sand looked like soft pebbles or a blur: mask B = 176 (`GRAIN_SABLE`). A hard grey shade band: blur it 2.4 m and tint it warm.
-- A mesh of the ground with height needs `userData.devant = false`, or two more programs link.
+- A mesh of the ground with height needs `userData.devant = false`, or two more programs link; `plein: 1`: same.
 - A hub road or grass showed over or under the zone: pierce or stop everything the hub lays there (a hole crossing the dodecagon's edge is silently lost).
 - Constants shared by a builder and `lointain.ts` (`ROYALE_REBOND`, `GARDE_PLACE`, `GARDE_QUAI`) change together.
 

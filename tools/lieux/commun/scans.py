@@ -28,10 +28,10 @@ HAUT_MAX, NIVEAUX = 2.85, (1200, 250)
 _B = lambda z: (0, 1, 0, 1, z, 1)
 OEUVRES = {
     'louis-xiv': dict(cap=0, taille=3.6, coupe=_B(0.29), soin=(0.72, 12), niveaux=(3600, 700)),
-    'montaigne': dict(cap=180, taille=3.15, coupe=_B(0.42), soin=(0.84, 25), niveaux=(1200, 160), lisse=True),
-    'goethe': dict(cap=180, taille=3.15, coupe=(0, 0.74, 0, 0.47, 0.03, 1), soin=(0.84, 40), niveaux=(1200, 220), lisse=True),
-    'schiller': dict(cap=180, taille=3.15, coupe=(0, 1, 0.475, 1, 0.03, 1), soin=(0.84, 40), niveaux=(1200, 220), lisse=True),
-    'rude': dict(cap=0, taille=3.15, coupe=(0.3, 1, 0, 1, 0.18, 1), soin=(0.84, 30), niveaux=(1200, 160), lisse=True),
+    'montaigne': dict(cap=180, taille=3.15, coupe=_B(0.42), soin=(0.84, 25), niveaux=(1200, 160)),
+    'goethe': dict(cap=180, taille=3.15, coupe=(0, 0.74, 0, 0.47, 0.03, 1), soin=(0.84, 40), niveaux=(1200, 220)),
+    'schiller': dict(cap=180, taille=3.15, coupe=(0, 1, 0.475, 1, 0.03, 1), soin=(0.84, 40), niveaux=(1200, 220)),
+    'rude': dict(cap=0, taille=3.15, coupe=(0.3, 1, 0, 1, 0.18, 1), soin=(0.84, 30), niveaux=(1200, 160)),
     'france-victorieuse': dict(cap=90, taille=2.8, coupe=_B(0.59), soin=(0.78, 12), niveaux=(2000, 400)),
     'thesee': dict(cap=90, taille=2.8, soin=(0.82, 6), niveaux=(1800, 350)),
     'trois-nymphes': dict(cap=90, taille=1.6, coupe=_B(0.3), soin=(0.83, 10), niveaux=(2400, 450)),
@@ -226,15 +226,6 @@ def habiller(V, T, S, NS):
     return N, occlusion(V, N, S)
 
 
-def lisser(N, T, tours=2):
-    """T505 : normales adoucies par celles des sommets voisins. À moins de 250 triangles, celles du scan sautent d'un sommet à l'autre : la statue se lisait en papier froissé."""
-    for _ in range(tours):
-        M = N.copy()
-        for a, b in ((0, 1), (1, 2), (2, 0)): np.add.at(M, T[:, a], N[T[:, b]] * 0.5); np.add.at(M, T[:, b], N[T[:, a]] * 0.5)
-        N = M / np.maximum(np.linalg.norm(M, axis=1), 1e-9)[:, None]
-    return N
-
-
 # ---------------------------------------------------------------------------------------------- donnée rangée
 def fabriquer(nom, chemin): V, T = dresser(*lire(chemin), OEUVRES[nom]); return ranger(nom, V, T, OEUVRES[nom])
 
@@ -244,7 +235,7 @@ def ranger(nom, V, T, o, dossier=ICI):
     brut = len(T); S, NS = semer(V, T, 160000, normales(V, T)); NS /= np.maximum(np.linalg.norm(NS, axis=1), 1e-9)[:, None]
     W = grille(V, T, 14000); d = dict(nom=nom, brut=brut, niveaux=[])
     for vise in o.get('niveaux', NIVEAUX):
-        W = reduire(*W, vise, o.get('soin', (2.0, 1.0))); v, t = W; v = v * [1, 1, V[:, 2].max() / v[:, 2].max()]; n, a = habiller(v, t, S, NS); n = lisser(n, t) if o.get('lisse') and vise == o['niveaux'][-1] else n; ech = float(np.abs(v).max() / 32767)
+        W = reduire(*W, vise, o.get('soin', (2.0, 1.0))); v, t = W; v = v * [1, 1, V[:, 2].max() / v[:, 2].max()]; n, a = habiller(v, t, S, NS); ech = float(np.abs(v).max() / 32767)
         code = lambda x, ty: base64.b64encode(zlib.compress(x.astype(ty).tobytes(), 9)).decode()
         d['niveaux'].append(dict(sommets=len(v), triangles=len(t), pas=ech, p=code(np.round(v / ech), '<i2'), n=code(np.round(n * 127), 'i1'), o=code(np.round(np.clip(a, 0, 1) * 255), 'u1'), i=code(t, '<u2')))
     json.dump(d, open(os.path.join(dossier, nom + '.json'), 'w'), separators=(',', ':')); return (V, T), d
