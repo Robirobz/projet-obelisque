@@ -5,9 +5,10 @@
 - `raccorder` (T402) : la même chose à une porte en biais, dans les deux sens (le parent vu de l'enfant sort lui aussi du paquet du parent),
   sol compris : un morceau de la feuille du voisin.
 - `rue_derriere` : dans le paquet de l'enfant, la rue du parent (façades de son `rangees.json`, sans relief) et le chevet de l'église au fond."""
-import base64, json, math, os, struct, zlib
+import base64, io, json, math, os, struct, zlib
 
 import numpy as np
+from PIL import Image
 
 import fiches
 import raccord as RA
@@ -113,8 +114,9 @@ def copies(nom, lot):
 def trottoirs(nom): return Paquet(nom).doc['sim']['trottoirs']
 
 
-def joindre(q, m):
-    n = q.n(); q.idx += [i + n for i in m.idx]; [q.a[k].extend(v) for k, v in m.a.items()]
+def joindre(q, m, dos=False):
+    """Verse `m` dans `q`. `dos` (T455) : un mur à l'ombre portée passe au ton des murs dos au soleil ; il en prend la normale, sinon le soleil l'éclairerait."""
+    n = q.n(); q.idx += [i + n for i in m.idx]; nor = q.a['normal'][:3] if dos else None; k_ = m.n(); [q.a[k].extend(nor * k_ if nor and k == 'normal' else v) for k, v in m.a.items()]
 
 
 def chevet(F):
@@ -187,10 +189,18 @@ def _feuille(P, q, zone, fond, pre):
     m = next(m for m in P.doc['mats'] if m['nom'] == 'z-sol'); q.maille(sol); return sol, tex, {**m, 'nom': 'z-' + pre + 'sol', 'tex': {k: pre + v for k, v in m['tex'].items()}}
 
 
+def _demi(P, t):
+    """Une texture du voisin à demi-taille : de sa rue, on ne la voit qu'à plus de 60 m."""
+    r = {**{k: v for k, v in t.items() if k != 'o'}, 'l': t['l'] // 2, 'h': t['h'] // 2}
+    if t['c']: v = P.image(t).astype(float); r['data'] = np.round((v[::2, ::2] + v[1::2, ::2] + v[::2, 1::2] + v[1::2, 1::2]) / 4).astype(np.uint8).tobytes(); return r
+    s = io.BytesIO(); Image.open(io.BytesIO(P.octets(t))).resize((r['l'], r['h']), Image.BOX).save(s, 'WEBP', quality=88, method=6); r['data'] = s.getvalue(); return r
+
+
 def raccorder(B, mailles, textures, mats, nom, porte, pre, sens, r):
     """Dans le lieu `B` (déjà dans le repère du jeu), son voisin `nom` vu à travers la porte de `porte`, tiré du paquet du voisin. `sens` 1 : l'enfant
     vu du parent. `r` : { zone, sol [x0, y0, x1, y1] dans le repère de la porte, y vers le voisin ; `pixels` ; `yeux` [près, loin, écart] : le
-    joueur est partout dans l'aire, à cette distance de la porte et à moins de `écart` m de l'axe ; `fin` (`au_loin`) ; `facades` : prendre son atlas }."""
+    joueur est partout dans l'aire, à cette distance de la porte et à moins de `écart` m de l'axe ; `fin` (`au_loin`) ; `facades` : prendre son atlas ;
+    `fondre` { matériau : matériau } : les verser dans un autre lot, un appel de moins ; `demi` : ses textures absentes d'ici à demi-taille (T455) }."""
     q, P = Porte(porte, sens), Paquet(nom); j = B.rl.jeu; V = lambda x, y: q.lieu(*j(x, y)); N = {n['nom']: n for n in P.doc['mats']}; T = {t['nom']: t for t in P.doc['tex']}
     murs = [(*V(*m[:2]), *V(*m[2:4]), 22.0) for m in B.murs_sol]; murs = [m for m in murs if (m[1] + m[3]) / 2 < 0.5]
     pres, loin, ecart = r['yeux']; X = [b[k] for b in B.aire for k in (0, 2)]; Y = [b[k] for b in B.aire for k in (1, 3)]; pts = [(x, y) for x in np.arange(min(X) - 9, max(X) + 9, 6.0) for y in np.arange(min(Y) - 9, max(Y) + 9, 6.0) if any(dans_boite(b, x, y) for b in B.aire)]
@@ -198,7 +208,7 @@ def raccorder(B, mailles, textures, mats, nom, porte, pre, sens, r):
     F = ReliefRenvoi(B.O, (1, 1, 1), RENVOI, 0.4); lots = {}
     for n, mat, m in au_loin(nom, r['zone'], yeux, murs, r['pixels'], r['zone'][1], q, r.get('fin'), sens < 0):
         if mat in ('vcFlat', 'vcFlatP'): joindre(F, m)
-        else: joindre(lots.setdefault(mat, Maille(m.attrs)), m)
+        else: vers = r.get('fondre', {}).get(mat, mat); joindre(lots.setdefault(vers, Maille(m.attrs)), m, 'ombre' in mat and vers.endswith('-dos') and lots[vers].n() > 0)
     for i in P.doc.get('inst', []):                                               # troncs des arbres du voisin, sans leur modèle
         for a, b, _, ech in copies(nom, i['nom']):
             x, y = q.lieu(a, b)
@@ -212,7 +222,7 @@ def raccorder(B, mailles, textures, mats, nom, porte, pre, sens, r):
         mailles.append(dict(nom='%s-%s' % (pre, n[2:]), mat=n, m=m))
         if all(k['nom'] != n for k in mats): mats.append(N[n])
         for t in N[n]['tex'].values():
-            if t not in la: la.add(t); textures.append({**{k: v for k, v in T[t].items() if k != 'o'}, 'data': P.octets(T[t])})
+            if t not in la: la.add(t); textures.append(_demi(P, T[t]) if r.get('demi') else {**{k: v for k, v in T[t].items() if k != 'o'}, 'data': P.octets(T[t])})
 
 
 def couper(mailles, y, garder, noms):
