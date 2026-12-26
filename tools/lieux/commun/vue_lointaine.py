@@ -10,7 +10,7 @@ from PIL import Image
 
 import voisin as V
 from zones_tuileries_feuil import BANDES
-from zones_outils import Maille, trancher
+from zones_outils import VERS_SOLEIL, Maille, trancher
 
 
 FE_BANDES = dict(BANDES)                                                             # celles du jardin : `carrousel` pose les siennes dans le module
@@ -66,6 +66,7 @@ def poser(mailles, textures, mats, nom, pre, poses, k=4, murs=(), sans=(), zone=
         teinte = uni.get(m['mat']) if isinstance(uni, dict) else uni if m['mat'] in ('vcFlat', 'vcFlatP') else None
         if teinte: n = len(A['position']); A, m = {'position': A['position'], 'normal': A['normal'] if 'normal' in A else np.tile(np.array([[0, 1, 0]], 'f4'), (n, 1)), 'uv': np.full((n, 2), teinte, 'f4'), 'aFen': np.zeros((n, 4), 'f4')}, {**m, 'mat': en}
         g = idx if m['nom'] in entiers else idx[v[o:o + len(idx)] >= 1]; o += len(idx); total += len(g)
+        if en and m['mat'].endswith('-ombre') and not en.endswith(('-dos', '-ombre')): A = {**A, 'normal': np.tile(np.array([[-VERS_SOLEIL[0], 0, VERS_SOLEIL[1]]], 'f4'), (len(A['position']), 1))}     # à l'ombre dans un matériau au soleil : dos au soleil
         if len(g): verser('vcFlat' if m['mat'] == 'vcFlatP' else en if en and ici.get(m['mat'], {}).get('tex') == ici[en]['tex'] else m['mat'], A, g, m['ordre'])
     if sol:
         A, idx = P.maille(nom + '-sol'); m = Maille({a: b.shape[1] for a, b in A.items()}); m.a = {a: b.reshape(-1).tolist() for a, b in A.items()}; m.idx = idx.tolist()

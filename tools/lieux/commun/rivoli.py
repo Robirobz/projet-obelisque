@@ -373,7 +373,7 @@ class Rivoli:
             e['plans'] = 1; pas = {'position': 256, 'normal': 64, 'uv': 4096, 'color': 256} if e['mat'] != 'vcMetal' else {'position': 256, 'normal': 64, 'color': 256}
             for k, v in e['m'].a.items():
                 if k in pas: e['m'].a[k] = (np.round(np.asarray(v) * pas[k]) / pas[k]).tolist()
-        if not self.ouest: VL.par_les_guichets(mailles, textures, mats, 'louvre', 'loin-louvre', q, 8.0, 6.6, (-26, -0.2, 26, 70), 'z-palais', {'vcFlat': (196, 186, 164)}, 5, 30, sans=('louvre-eau', 'louvre-verre', 'louvre-chassis', 'louvre-ossature', 'louvre-jets', 'louvre-haies'), fond=300.0)
+        if not self.ouest: VL.par_les_guichets(mailles, textures, mats, 'louvre', 'loin-louvre', q, 8.0, 6.6, (-26, -0.2, 26, 70), 'z-palais-dos', {'vcFlat': (196, 186, 164)}, 5, 30, sans=('louvre-eau', 'louvre-verre', 'louvre-chassis', 'louvre-ossature', 'louvre-jets', 'louvre-haies'), fond=300.0)
         aire = [rl.boite([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2, (b[3] - b[1]) / 2, *b[4:]]) for b in aire] + ([] if self.ouest else self.louvre); j = rl.jeu; tr = [[[round(v, 2) for v in j(*p)] for p in d] for d in self.dalles]
         vie = {'gens': [], 'garees': [[round(v, 3) for v in j(x, y)] + [round((h + rl.a + math.pi) % (2 * math.pi) - math.pi, 4), *r] for x, y, h, *r in self.garees()], 'mobilier': [], 'pelouses': []}; self.catalogue(aire)
         return {'aire': aire, 'solides': [rl.solide(s) for s in self.solides], 'trottoirs': tr}, vie, mailles, textures, mats, {'arcades': len(P.lanternes), 'lampadaires': len(self.lampes), 'arbres': len(self.troncs), 'solides': len(self.solides)}, copies

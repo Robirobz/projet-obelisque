@@ -231,7 +231,7 @@ describe('moteur', () => {
     await jouer(140, 100); await jouer(425, 100); expect(etats()).toEqual(['dedans', 'ouverte']); expect(mur()).toBe(false);
     // au nord de la place, la rue est libérée : la Madeleine, elle, est toujours là, et la rue lointaine de la place reste cachée
     // `sansPlace` y est au-delà de l'aire : la place ne part pas avec la rue, comme elle le ferait dans une chaîne sans murs (T500)
-    expect(ZONES.filter(sansMurs).map(z => z.nom)).toEqual(['carrousel']);
+    expect(ZONES.filter(sansMurs).map(z => z.nom)).toEqual(['carrousel', 'galerie']);
     const socle = new THREE.Mesh(new THREE.BoxGeometry(4, 4, 4), new THREE.MeshBasicMaterial()); socle.name = 'socle-essai'; scene.add(socle); scene.updateMatrixWorld(true);
     vus.clear(); await jouer(600, 60); expect(socle.layers.isEnabled(0)).toBe(true); await jouer(660, 100); expect(socle.layers.isEnabled(0)).toBe(true); expect(etats()).toEqual(['repos', 'dedans']); expect([...vus]).toEqual([false]);
     pasZones(t += DT, 0, 0, 0, 0, false, true, 0); expect(mur()).toBe(true);
