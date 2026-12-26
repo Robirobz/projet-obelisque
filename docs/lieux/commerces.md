@@ -84,7 +84,7 @@ Compté avec les pièces de l'essai (P 380 triangles, E 135, T 12), une enseigne
 | `royale` | 8 / 11 / 15 | 4 705 | 480 | 2.5 | 208 ko | 34 035, 13, 4.2, 790 396 (T556) |
 | `madeleine` | 4 / 10 / 11 | 3 002 | 416 | 2.2 | 148 ko | 15 565, 4, 5.2, 444 076 (T556 ; un appel réservé au dôme de Saint-Augustin) |
 | `tronchet` (fait) | 6 / 22 / 24 | voir `tronchet.md` | 624 | 3.3 | 139 ko | 9 163, 1, 0.4, 320 592 |
-| `haussmann` | 3 / 6 / 10 | 2 070 | 160 | 0.8 | 84 ko | 223, 0, 0.3, 199 224 |
+| `haussmann` et `opera` | 3 / 6 / 10 | 2 070 | 160 | 0.8 | 84 ko | ouest 10 773, 2, 2.4, 384 408 ; est 30 138, 18, 4.0, 607 852 (T559) |
 | `havre` | 5 / 11 / 13 | 3 541 | 448 | 2.3 | 169 ko | 3 739, 8, 2.4, 446 120 |
 | `augustin` | 5 / 16 / 17 | 4 264 | 512 | 2.7 | 199 ko | 2 873, 7, 3.2, 142 960 |
 | **Total** | | **23 120** | | | **1 059 ko** | |
