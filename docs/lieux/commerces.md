@@ -85,7 +85,7 @@ Compté avec les pièces de l'essai (P 380 triangles, E 135, T 12), une enseigne
 | `madeleine` | 4 / 10 / 11 | 3 002 | 416 | 2.2 | 148 ko | 15 565, 4, 5.2, 444 076 (T556 ; un appel réservé au dôme de Saint-Augustin) |
 | `tronchet` (fait) | 6 / 22 / 24 | voir `tronchet.md` | 624 | 3.3 | 139 ko | 9 163, 1, 0.4, 320 592 |
 | `haussmann` | 3 / 6 / 10 | 2 070 | 160 | 0.8 | 84 ko | 223, 0, 0.3, 199 224 |
-| `havre` (fait) | 5 / 11 / 13 | voir `havre.md` | 416 | 2,3 | 107 ko | 238, 4, 4,1, 307 428 |
+| `havre` (fait) | 5 / 11 / 13 | voir `havre.md` | 416 | 2,3 | 107 ko | 279, 4, 4,1, 307 428 |
 | `augustin` | 5 / 16 / 17 | 4 264 | 512 | 2.7 | 199 ko | 2 873, 7, 3.2, 142 960 |
 | **Total** | | **23 120** | | | **1 059 ko** | |
 

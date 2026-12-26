@@ -87,6 +87,6 @@ Paquet v9. Les 29 façades du relevé (`details-havre.md`) : 26 devantures dans 
 | | Octets | Triangles au pire | Appels | Mio de textures |
 |---|---|---|---|---|
 | v8 | 1 650 172 | 56 379 | 32 | 21,6 |
-| v9 | 1 789 724 | 59 762 | 36 | 19,9 |
+| v9 | 1 789 724 | 59 721 | 36 | 19,9 |
 
-**Limites.** 238 triangles libres : le prochain ajout doit en ôter. `haussmann` passe à v11 pour montrer le nouveau lycée porte fermée. Porte fermée, les rez-de-chaussée y restent les anciennes façades peintes : `havre` les garde dans les modèles `du-voisin-*` (des octets, jamais dessinés chez lui) et `voisin.py` saute les maillages `-boutiques-`. Vitrines de pharmacie, Okili et Verres & Co d'après la charte seulement.
+**Limites.** 279 triangles libres : le prochain ajout doit en ôter. `haussmann` passe à v11 pour montrer le nouveau lycée porte fermée. Porte fermée, les rez-de-chaussée y restent les anciennes façades peintes : `havre` les garde dans les modèles `du-voisin-*` (des octets, jamais dessinés chez lui) et `voisin.py` saute les maillages `-boutiques-`. Vitrines de pharmacie, Okili et Verres & Co d'après la charte seulement.

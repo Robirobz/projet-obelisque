@@ -28,7 +28,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 |---|---|---|---|---|
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T556 | Split `royale` at the Madeleine | doing | builder | Before its shops |
-| T557 | Real shops: Havre, then the other places | doing | builder-visual | Havre built 26 Dec (`docs/lieux/havre.md`, pack v9): 29 fronts, brasserie, passage entrance, lycée. Left: Royale, Madeleine, Augustin, Haussmann (order: `commerces.md`). `havre` has 238 triangles left. `haussmann` v11 shows the new lycée from afar; closed-door shopfronts there stay painted. Not verified: frame time, `regression`, real iPhone. |
+| T557 | Real shops: Havre, then the other places | doing | builder-visual | Havre built 26 Dec (`docs/lieux/havre.md`, pack v9): 29 fronts, brasserie, passage entrance, lycée. Left: Royale, Madeleine, Augustin, Haussmann (order: `commerces.md`). `havre` has 279 triangles left. `haussmann` v11 shows the new lycée from afar; closed-door shopfronts there stay painted. Not verified: frame time, `regression`, real iPhone. |
 | T557 | Real shops: Havre, then the other places | doing | builder-visual | |
 | T566 | Real shops: rue Royale and Madeleine (`docs/lieux/commerces.md`) | doing | builder-visual | |
 | T558 | **Notables around the square** (T555): US embassy, Rivoli front, Saint-Florentin, Orsay, Invalides | doing | builder-visual | East corners after PR #252 |
