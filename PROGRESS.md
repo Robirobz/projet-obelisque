@@ -7199,6 +7199,14 @@ Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à 
 - **Sculptures.** Modelées par code (corps MakeHuman CC0) : quatre figures de Petitot, Flore, la France, deux hommes couchés, le génie à cheval, un lion. Un trône à arêtes vives a remplacé un bloc arrondi qui faisait des coussins.
 - **Contrôles.** `lieu.mjs` vert pour les deux ; `t503.test.mjs`. Vues de jour en rendu logiciel ; temps d'image, nuit et iPhone non vérifiés.
 - **Sources.** OpenStreetMap et Ville de Paris (ODbL). Deux photos regardées, non reprises (CC BY 2.0, CC BY-SA 3.0) ; Commons a refusé cinq appels (429) : pas d'autres photos, donc les reliefs de Carpeaux sont faits de mémoire, pas d'après photo.
+## T554 — Le Cercle national des armées, place Saint-Augustin (26 déc., builder-visual, branche locale `t554-cercle`)
+
+- Dessin, pièges, budgets : `docs/lieux/augustin.md`, T554 ; traits, cotes, sources, reste des notables : `docs/details-augustin.md`, « Édifices notables ».
+- Emprises lues dans le relevé : `way/67725906` est le Cercle (toute la face de la place et la rue de la Pépinière), `relation/1069978` la caserne (rue de Laborde seulement). L'ancien « immeuble militaire » couvrait les deux.
+- Caserne redessinée d'après quatre photos Panoramax de la rue de Laborde : la première version, à l'estime, avait un niveau de trop et une corniche 3,5 m trop haute. Cercle et caserne passés à `fait` dans `notables.json` ; B854 et B855 non pris (la statue de Déroulède est dans B857).
+- **Témoin** : les cinq essais de `t554-cercle.test.mjs` échouent sur le paquet v3 présenté sous le numéro 4.
+- `haussmann` rebâti contre `augustin` v4, puis remis : 1 896 128 octets et 58 048 triangles (1 897 928 et 58 181 avant), rien ne dépasse (essai d'avant le dernier dessin de la caserne). À la fusion, rebâtir `augustin`, puis `haussmann`.
+- Aucune suite de rendu lancée (temps d'image non mesuré), rien sur iPhone.
 ## T555 — Les édifices notables : outil, contrôle, inventaire (26 déc., builder, branche `t555-notables`)
 
 - **Outil** `tools/lieux/commun/notables.py`, par `lieu.py <nom> --notables` (`concorde --releve --notables` retélécharge les quatre tuiles autour de la place). Une ligne par édifice : même immeuble, même fiche Wikidata ou même nom à moins de 150 m ne comptent qu'une fois. Un candidat vu de deux lieux va au plus proche. Écartés : rues, arrêts, vélos, plaques, ports sans édifice, banques et boutiques à plus de 35 m. Vue : points de façade tous les 5 m contre postes tous les 9 m de l'aire, murs de toutes les emprises ; 8 m de façade au moins.

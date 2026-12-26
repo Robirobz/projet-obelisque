@@ -29,16 +29,28 @@ Paquets `augustin` v2, `haussmann` v8, `tronchet` v8, à bâtir dans l'ordre `ha
 - **L'angle nord-ouest du carrefour reste fermé** : ouvert, on verrait la porte de la rue du Havre depuis celle de la rue Tronchet, à 112 m, et aucun des deux lieux ne céderait la place (`defautsChaine`). La boîte du carrefour s'arrête donc à x -5 ; à -5,8 la règle casse déjà.
 - **Une voiture bute sur une jointure de boîtes trop courte** : son rond (rayon 1 m) doit tenir entier dans une boîte, et la jointure n'avait que 1,5 m. À pied rien ne se voyait. Règle : 3 m de recouvrement ; l'essai fait passer une voiture d'un bout à l'autre.
 - **Vues lointaines** : triangles et sol de l'autre paquet, sommet pour sommet. Le retour a des textures de moitié (`demi`).
-- **Façades** : immeuble militaire sans boutique (`sans_boutique` : fenêtres dans le refend, une porte), son pan coupé et les angles nus de la rue de Rome habillés (`pans`) ; relief 2 sur les 34 premiers mètres côté sud et sur l'immeuble militaire.
+- **Façades** : angles nus de la rue de Rome habillés (`pans`) ; relief 2 sur les 34 premiers mètres côté sud.
 - **Square** : houppiers et teintes par genre d'arbre du relevé (`essences`) ; on s'assied à deux par banc simple, 8 personnes assises dans le lieu dont 6 au square.
 - **Carte (T471)** : le nom est posé au flanc de l'église (-605 ; 990). Au milieu de la place, à l'extrême ouest de la carte, il passait sous un bouton sur les petits écrans (`carte.test.ts`).
 - **Pièces du retour** : chaque `repli-*` et chaque `loin-<enfant>-*` doit être nommé au catalogue, sinon il se dessine en double ; deux devantures l'étaient (`t455-raccord.test.mjs`).
 - **Mesuré** (`lieu.mjs`, v1 puis v2) : 48 162 → 57 420 triangles, 28 → 34 appels, textures 21,2 → 22,5 Mio, 1 943 868 octets. Sommets au 1/128 m (4 mm au plus) et clarté du sol par pas de 4 (`pas`, `pas_sol`) : 130 Ko de moins, sans quoi l'ensemble des paquets passait les 15 Mo téléchargés du propriétaire (`paquets-poids.test.mjs`). `haussmann` : `haussmann.md`.
 - **Traversée** jouée au clavier, rendu logiciel, de la rue Tronchet à l'église et retour, sans être posé en route : à pied 80 appels et 176 660 triangles au pire, en voiture 83 et 142 194 (sur les paquets finaux).
 
+## T554, le Cercle national des armées et la caserne (26 déc.)
+
+Premier cas de la règle `notables.md`. Rendu jusque-là en « immeuble militaire » courant, l'angle nord-est de la place nu et brun. Traits, cotes, sources : `docs/details-augustin.md`, « Édifices notables ».
+
+- **Fichiers** : `cercle.py` (volumes), `atlas_cercle.py` (33 morceaux, 1024 × 416, rangés sous ceux des monuments dans la même image) : **aucun appel de dessin ni programme en plus**. Dans la fiche, deux `volumes` : genre `cercle` { `pied` : bout rue de Laborde, angle, départ et fin de l'avant-corps, angle, bout rue de la Pépinière ; `rayons` } et `caserne` { `pied`, `portes` : première travée des trois grandes portes }.
+- **`Chemin` et `Ruban`** : une façade se déroule le long d'une ligne brisée aux angles arrondis (`bande`, `suite`, `corniche`, `relief`, `lucarne` à une position `s` en mètres et une saillie `e`). À reprendre pour toute rotonde ou tout pan courbe.
+- **Pièges** : un mur mitoyen tiré de l'emprise passait devant l'avant-corps, qui dépasse des ailes (`_bouts` compte maintenant tous les pieds) ; des portes renfoncées de plus de 0,5 m sont un « mur invisible » pour le contrôle ; les boîtes d'ombre d'un immeuble en biais sont des bandes de 1,5 m rentrées de 0,9 m, sinon elles noircissent sa propre façade.
+- **Repris aux immeubles ordinaires** : une souche par immeuble au lieu de deux (`souches_une` 1,5, dans la fiche), trois terrasses de café au lieu de quatre, atlas des monuments en qualité 82. Le long front vu de (-603 ; 997) cap 100 n'est qu'un fond plat de 60 triangles : rien à y gagner.
+- **Mesuré** (`lieu.mjs`, v3 puis v4) : 1 954 192 puis 2 046 164 octets (98 %) ; 57 127 puis 58 878 triangles au pire (98 %) ; 33 appels, inchangé ; 20,8 puis 23,0 Mio de textures (96 %) ; 25 matériaux, aucun neuf. Il reste 1 122 triangles, 50 988 octets et 1,0 Mio.
+- **Vu à la caméra du jeu** : de face à 30 m, les platanes en feuilles cachent le dôme, comme sur les photos de mai ; il se voit du carrefour et du parvis.
+- **Essai** : `client/test/t554-cercle.test.mjs`, dont les cinq cas échouent sur le paquet v3.
+
 ## Limites
 
-Façade de l'immeuble militaire à l'estime (rythme des fenêtres, porte), comme les teintes et formes d'arbres par genre ; lampadaires à lanternes remplacés par des mâts simples ; sol plat. Le dos de la chapelle n'a pas été regardé. Temps d'image non mesuré, rien sur iPhone, jamais de nuit ni à plusieurs.
+Teintes et formes d'arbres par genre à l'estime ; lampadaires à lanternes remplacés par des mâts simples ; sol plat. Le dos de la chapelle n'a pas été regardé. Temps d'image non mesuré, rien sur iPhone, jamais de nuit ni à plusieurs.
 
 ## T451 (26 déc.)
 
