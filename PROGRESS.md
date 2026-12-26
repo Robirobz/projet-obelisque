@@ -7001,6 +7001,7 @@ Au tiers (±30 %) et aux deux tiers (±25 % ou 2 s), les douze chargements « ap
 - `zones-chaine.test.mjs` : inchangé, ses vingt cas passent. `zones-boucle.test.mjs` : 16 cas, environ 5 s.
 - Témoins : chaque changement du moteur retiré à son tour fait échouer au moins un cas de `zones-boucle` (17 essayés) : plus court chemin ; plan des liens ; zone d'où l'on vient ; seuil de profondeur au lieu de l'image commune ; arbres gardés ; aire ouverte avant la barrière ; retrait en vue ; trois sorties dessinées ; pièce commune rendue ; voile commun rendu ; voitures retenues ; passants par la parente seule ; barrière à 3 s (62 m/s retenu) ; reprise à 60 s ; fermeture au plus près ; trois zones dessinées ; pas de signe.
 - Trouvé, laissé tel quel (déjà le cas avant, sans `liens`) : deux sorties de la place dont la règle d'approche se met à jouer dans le même pas chargent toutes deux, `prise` n'étant relevé qu'une fois par pas ; vu en posant une moto à 62 m/s en (5 ; -60). À régler avant d'ouvrir les angles de la place (T501).
+- Page, mêmes sources avec et sans T500 : 4 185 734 → 4 187 256 octets (+1 522). `--fast` après fusion : 3 274 essais verts, un rouge qui n'est pas d'ici (`paquets-poids`, 16 544 656 octets pour 15 000 000 : les paquets des lieux du Louvre).
 - Non essayé : `chargerZonesDe` (départ dans une zone liée) et `cadre.mjs` avec un vrai lien, faute de lieu qui en ait un. Aucun test de rendu, rien vu à l'écran ni sur iPhone.
 ## T481 : correctif des zones enchaînées (relecture de la PR #236)
 
