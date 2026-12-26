@@ -6852,7 +6852,7 @@ Décisions, chiffres et limites : `docs/lieux/augustin.md` et `docs/lieux/haussm
 **Lu, pas mesuré sur iPhone.** ANGLE, moteur Metal, branche `main` : `ContextMtl::setupDrawImpl` appelle `ProgramExecutableMtl::setupDraw`, qui demande l'état à `PipelineCache::getRenderPipeline` ; absent, il est fabriqué sur place par `newRenderPipelineStateWithDescriptor`, sans tâche de fond. La clé est `RenderPipelineDesc` (`mtl_state_cache.h`) : fonctions des deux nuanceurs, format, pas et cadence des sommets, mélange, masque, formats de la cible, échantillons, couverture, sorte de primitive. La liaison, elle, ne prépare que les bibliothèques Metal (`ProgramMtl::link`). Le cache est rogné aux 64 plus récents dès 96 états (`mtl_pipeline_cache.h`, `TrimCache` ; mêmes valeurs dans la branche Safari 7623 de WebKit). Dans WebKit, `drawElements` part sans attendre, `clientWaitSync` et `getProgrami` attendent la réponse, et tous les contextes WebGL passent par une seule file (`RemoteGraphicsContextGL.cpp`) : laisser plusieurs lots en vol ne ferait donc rien compiler en parallèle.
 Sources : https://github.com/google/angle/tree/main/src/libANGLE/renderer/metal ; https://github.com/WebKit/WebKit/tree/main/Source/WebKit (`GPUProcess/graphics/RemoteGraphicsContextGL.cpp`, `WebProcess/GPU/graphics/`). Un témoignage de développeur (https://dev.to/furic/unity-webgl-safari-hang-the-first-draw-shader-stall-43f2) décrit le même arrêt au premier dessin sur Safari ; non vérifié.
 
-**Supposé.** Que les 30 à 60 s du propriétaire viennent de là ; que Metal garde lui-même les états rognés par ANGLE. Le relevé des lots sur son iPhone tranchera la première.
+**Supposé.** Que les 30 à 60 s du propriétaire viennent de là ; que Metal garde lui-même les états rognés par ANGLE. Le relevé des lots sur son iPhone tranchera la première. (T531 : non en visite suivante, `lots` y prend 0,9 s ; première visite jamais mesurée.)
 
 **Mesuré en émulation (rendu logiciel ; ce ne sont pas des temps d'iPhone).**
 
@@ -6883,7 +6883,7 @@ Conclusion : à un triangle par état, la durée des lots ne bouge pas de façon
 ## T473 — Écran de chargement : une phrase toutes les 2 s, de la vie en continu (26 déc., builder-visual, branche `t473-ecran-rythme`)
 Règles : `docs/domaines/performance.md`, « A loading screen worth watching ». Demande : 90 % du temps sur « On accroche le soleil… », phrase à changer toutes les 2 s, animations plus rapprochées.
 
-**Cause.** Ancienne page rejouée 42 s dans Chrome et WebKit 27.2, dernière étape longue. Animations normales : la phrase tournait (13 différentes, 4 s au plus chacune) puis la liste s'épuisait, parce que `dire` n'était appelé qu'une fois par étape, et les six mêmes textes revenaient. « Animations réduites » : la feuille de style arrêtait le défilé et la phrase restait 33 à 34 s, soit le cas décrit. Donc prouvé en émulation pour ce réglage ; pas prouvé que son téléphone l'ait. Autre cause possible, non reproduite : la puce graphique saturée, qui retient aussi le compositeur.
+**Cause.** Ancienne page rejouée 42 s dans Chrome et WebKit 27.2, dernière étape longue. Animations normales : la phrase tournait (13 différentes, 4 s au plus chacune) puis la liste s'épuisait, parce que `dire` n'était appelé qu'une fois par étape, et les six mêmes textes revenaient. « Animations réduites » : la feuille de style arrêtait le défilé et la phrase restait 33 à 34 s, soit le cas décrit. Donc prouvé en émulation pour ce réglage ; pas prouvé que son téléphone l'ait (T531 : il l'a, d'après son rapport du 26 déc.). Autre cause possible, non reproduite : la puce graphique saturée, qui retient aussi le compositeur.
 
 **Après.** Étape unique, 92 s, dans les deux moteurs, animations normales et réduites : 42 phrases vues, 42 différentes, 1,95 à 3,24 s chacune. 55 phrases et 8 astuces. Fil bloqué par tranches de 3 s (Chrome) : 45 images au moins par blocage, plus long trou 267 ms ; bloqué 8 s d'un coup (WebKit, vidéo) : l'image change à chaque demi-seconde.
 
@@ -6960,7 +6960,7 @@ Au tiers (±30 %) et aux deux tiers (±25 % ou 2 s), les douze chargements « ap
 
 **Réenregistrer `client/test/charge-traces.json`** quand les étapes changent : construire une page dont les méthodes d'`Avancement` notent `[instant, méthode, arguments]`, la charger une fois par cas, garder les appels jusqu'à la marque `obelisque:pret` sous la forme `{cas, fin, appels}`.
 
-**Limites.** Rien n'est vérifié sur iPhone. `KHR_parallel_shader_compile` manque ici, la durée de liaison n'est donc pas éprouvée. Une puce dont le coût serait constant par programme, quelle que soit sa longueur, sort du critère aux deux tiers (30 annoncées pour 19,9, moteur d'avant T474). La zone rouverte au chargement (T481, étape `lieu`, visites suivantes seulement) pèse 0 ms : son attente n'est pas annoncée (B819).
+**Limites.** Rien n'est vérifié sur iPhone. `KHR_parallel_shader_compile` manque ici, la durée de liaison n'est donc pas éprouvée. Une puce dont le coût serait constant par programme, quelle que soit sa longueur, sort du critère aux deux tiers (30 annoncées pour 19,9, moteur d'avant T474). La zone rouverte au chargement (T481, étape `lieu`, visites suivantes seulement) pèse 0 ms : son attente n'est pas annoncée (B819 ; corrigé par T531).
 ## T481 : en solo, reprendre au dernier lieu joué (26 déc.)
 
 - Fichiers : `client/src/jeu/lieu-memoire.ts` (pur), `client/src/jeu/souvenir.ts` (stockage, départ), `chargerZonesDe` (`jeu/zones.ts`), `viserZones` et `Entree.vise` (`zones/`). Règles : `docs/domaines/jeu.md`.
@@ -6982,3 +6982,64 @@ Décisions et causes : `docs/lieux/haussmann.md`, T551. Paquets `haussmann` v10,
 - **Clôtures, essayé puis refusé** : joindre aussi les bouts qui forment un angle. Les clôtures pivotaient, `marche-mur-invisible` rouge dans trois lieux (83 cases en un point).
 - **Jupe** : l'essai de 17 cm mesurait l'allongement des arêtes, pas la forme. Penchée, l'enfant garde le bassin droit et avance les cuisses ; l'ourlet, porté à 65 % par les cuisses, passait dessous. Il tient au bassin derrière, aux cuisses devant. L'écart de l'ourlet aux hanches, vu de dessus, était de 11,4 cm ; l'essai le borne à 6 cm et échoue sur l'ancien code.
 - **Durée** : un tour de paquets a pris 5 à 12 min, la machine étant partagée (charge 12 à 20 sur 4 cœurs).
+## T550 : la porte du lieu suivant s'ouvre avant la voiture (26 déc.)
+
+- Règles : `docs/lieux/moteur.md`, « Gates reached by car ». Fichiers : `shared/portes.ts` (nouveau), `zones/cycle.ts`, `zones/zones.ts`, `jeu/zones.ts`, `jeu/pas.ts`, `jeu/trottinette.ts`, `comportements/vie-zones.ts` (`peuplerPas`).
+- Mesure simulée (vitest : vrais paquets, vrai moteur, vrai `stepCar`, 30 images/s, réseau 0,5 s) sur 7 trajets. La durée du chantier est une hypothèse, imposée égale avant et après ; le gain de `peuplerPas` n'y compte donc pas. « Pleine vitesse » : plus de 90 % de la vitesse voulue à moins de 25 m de la porte.
+
+| Chantier | Vitesse | Chocs avant | Chocs après | Pleine vitesse avant | Pleine vitesse après |
+|---|---|---|---|---|---|
+| 45 images | 8 / 14 / 34 | 1 / 2 / 4 | 0 / 0 / 0 | 6 / 5 / 2 | 7 / 5 / 3 |
+| 75 images | 8 / 14 / 34 | 1 / 2 / 4 | 0 / 0 / 0 | 6 / 5 / 2 | 7 / 5 / 3 |
+| 140 images | 8 / 14 / 34 | 2 / 4 / 6 | 0 / 0 / 0 | 5 / 3 / 0 | 6 / 4 / 1 |
+
+- À chantier égal, le nombre de portes ouvertes à 14 m/s ne bouge donc pas à 45 et 75 images : le gain est au boulevard vers l'ouest, perdu ailleurs après un virage. **Deux trajets sont moins bons qu'avant** à 75 images : boulevard vers Havre à 14 m/s (13,9 → 8,8 m/s) et retour vers Tronchet à 34 m/s (27,3 → arrêt) ; la porte ouest, dans l'axe, y prend la place d'abord.
+- L'essai garde ces 75 images et nomme les deux trajets exclus à 14 m/s (`VIRAGE`). Sur l'ancien moteur, ses trois essais de trajet échouent.
+- Une prise dans la page construite (Chrome, rendu logiciel, boulevard vers l'ouest, accélérateur à fond, une seule fois chacune) : avant, choc à 34 m/s et dégât 3 ; après, porte ouverte avant x = 28, passée à 34 m/s, dégât 0. Images du chantier de haussmann : 77 → 19 ; royale 29 → 18, tronchet 17 → 13 ; augustin au moins 22 (prise finie avant lui) → 21. Le rendu logiciel est lent : ces comptes ne valent pas pour un iPhone.
+- `zones-chaine.test.mjs`, « la porte reste fermée tant que… » : retard réseau d'essai passé de 7 à 11 s, le paquet étant demandé plus tôt ; les attentes n'ont pas changé.
+- Non lancés : tous les tests de rendu ; temps par image non mesuré.
+## T531 — Annonce juste en visite suivante, d'après le premier rapport d'iPhone (26 déc., builder, branche `t531-annonce-retour`)
+
+**Rejeu.** `charge-traces.json`, cas `iphone` : appels à l'estimateur reconstitués des durées du rapport (331 ms d'étapes non dites réparties au barème, lots et programmes avancés régulièrement, mémoire supposée d'une visite semblable). Avec l'ancien code, il rend ce que l'iPhone a affiché, à 1 s près : 4, 3, 1, 1, 1, 1, 1.
+
+| Instant | vrai | iPhone, avant | rejeu, après | rejeu, après, calibrage court la fois d'avant |
+|---|---|---|---|---|
+| 3,5 s | 6,8 | 3 | 7 | 6 |
+| 4,5 s | 5,8 | 3 | 7 | 6 |
+| 5,6 s | 4,7 | 1 | 5 | 3 |
+| 6,7 s | 3,6 | 1 | 4 | 2 |
+| 7,7 s | 2,6 | 1 | 3 | 2 |
+| 8,8 s | 1,5 | 1 | 1 | 1 |
+
+**Où passent les 2,1 s de `lieu`** (lu dans le code et le rapport) : 435 ms par zone, puis 1,2 s (`LIEN_S`) pendant lesquelles la barrière entre les deux zones s'enfonce, derrière l'écran, avant que la parente s'inscrive. À gagner sans rien changer à l'image : B839.
+
+**À-coup du départ.** Détail et hypothèses : `performance.md`, « Measured on a real iPhone ». Mesures (Chrome, rendu logiciel, dessins neutralisés, 667 × 311, dpr 2, lieu (0 ; 720)) : cinq premiers intervalles depuis le toucher 149, 170, 162 ms avant ; avec une répétition de la vue sous l'écran 139, 165 et 325 ms (ce dernier sur une machine chargée) : rien de prouvé, retirée. Le rapport dit maintenant `départ : …`.
+
+**Trouvé en essayant la page dans WebKit.** Finesse retenue au minimum : les paquets n'étaient pas demandés mais leur arrivée restait attendue, 20 s dites pour 3,5 ; corrigé (`ecarterPaquets`). L'attente de `lieu` est bornée à ce qui reste de ses 15 s.
+
+**Page construite, visite suivante, lieu (0 ; 720)** (667 × 311, « animations réduites », `?zones=1`, vrais dessins en rendu logiciel, machine partagée, une passe ; dit / vrai) : Chrome 51 s, 31 / 35,1 à 16 s, 19 / 17,3 à 34 s, 5 / 8,8 à 42 s ; WebKit 38 s, 17 / 21,1 à 17 s, 11 / 14,6 à 23 s, 7 / 7,3 à 30 s. JOUER, marche (12 à 18 m), deux zones ouvertes, aucune erreur de page, première visite comprise. Page + 1,8 ko.
+
+**Essais.** `avancement.test.ts`, bloc T531 : avec et sans lieu, réseau à 400 octets par ms, débit connu ou non, lecture du souvenir au vrai chargement ; `zones-chaine.test.mjs` : ce que l'étape dit d'elle-même. Vus rouges sans `prevoir`, sans la durée retenue, sans la lecture du lieu.
+## T533 — La carte, suite de la relecture (26 déc., builder-visual, branche `t533-carte-suite`)
+
+- **Repères** : `placer` pose d'abord les noms des lieux, puis tous les ronds, puis leurs noms. Un rond dont le point est pris essaie 80 places (16 directions, 26 à 62 px), garde la sienne tant qu'elle va, revient sur son point avec 3 px de marge, et évite de croiser un autre trait. Obstacles : ma flèche (14 px), les joueurs (6 px), leur étiquette (un rond de 18 px), les autres ronds et les noms des lieux. À 667 × 311, départ habituel : les quatre ronds et leurs quatre noms.
+- **Tout Paris** : les neuf lieux (place Saint-Augustin comprise) gardent leur nom, en deux colonnes. Des candidats plus éloignés autour de chaque point avaient été essayés d'abord : traits croisés, deux noms encore perdus à 667 × 311.
+- **Joueurs proches** : écartés à 21 px de ma flèche dans leur vraie direction ; deux au même endroit, à 0,9 rad l'un de l'autre.
+- **Écran tourné** : `pres` et `tout` changent sur place ; une vue touchée au doigt est une copie, donc gardée (0,430 avant et après le portrait à 667 × 311, 0,639 à 932 × 430).
+- **« Réduire les animations »** : le vol naît déjà fini, l'échelle de la ville est là à la première mesure (50 ms). **Une seule boucle** : `cancelAnimationFrame` à l'ouverture.
+- **Sabotages** : sept (écran tourné, réglage, boucle, places autour du point, colonnes, marge du seuil, écart des joueurs), chacun fait échouer son essai.
+- **Coût** : page 4 207 416 → 4 209 444 octets (+ 2 028, contre `main` 14d55e5f). Script d'une image, carte ouverte, SwiftShader, 667 × 311, deux passes alternées, médianes : immobile 0 et 0 ms ; redessinée 3,2 et 3,3 avant, 3,1 et 3,0 après. Nouveau : un dessin tous les 4 px parcourus à l'écran (environ 26 m à l'ouverture sur cet écran).
+## T532 — Sur la scène, on ne traverse plus la batterie (26 déc., builder, branche `t532-scene-solide`)
+
+Inventaire du plateau. Solides ajoutés (`SUR_SCENE`, `shared/concert.ts`, repris dans `STATICS_UP`) : batterie et son estrade (un bloc, non montable), clavier, ampli, deux paires de barres lumineuses, deux retours. Déjà solides : chanteuse, micro, enceintes au sol, bande du fond (portique, toile, rideaux, armoires). Non solides : câbles (à plat), enceintes suspendues et projecteurs (au-dessus des têtes), caisses sous le plateau (dans l'emprise). Détail : `docs/domaines/jeu.md`.
+
+`scene-solide.test.ts` : trajet depuis l'est, sommets du maillage, marches de partout en huit directions, aucune poche, chutes et titubements, montée par les côtés et le devant. Limite : on ne monte plus droit à travers un retour (on monte à côté).
+
+Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à la moitié avant du plateau (sur les 400 départs de `la-haut.test.ts`, toit et cube compris : 45 prises possibles avant, 12 après). Empreintes : seule la graine 0 de `grimpe.test.ts` bouge ('33322506' → '557c32c8'), l'ancienne revient sans les solides ; `comportements.test.ts` inchangée. Vu dans le jeu (Chrome logiciel) : depuis l'est, on monte puis on bute sur l'ampli en (74,72 ; -77,0).
+
+## T552 — Relevé des commerces et enseignes approchantes (26 déc. 2026)
+
+- Relevé de six rues ou places et de ce qu'on voit de la Concorde : tableaux dans `docs/details-*.md`, synthèse dans `docs/lieux/commerces.md`. Sources : OpenStreetMap et Panoramax ; Commons refusait (429).
+- `tools/lieux/commun/enseignes_rue.py` : alphabet au trait et 32 enseignes. Aucun paquet reconstruit, aucun code du jeu changé.
+- Essai jetable de trois devantures rue Tronchet, à la caméra du jeu, rendu logiciel : 835 triangles posés, 1 227 ôtés, 3 maillages.
+- Non vérifié : noms à l'INPI, temps d'image, façades marquées « non vue », tout sur un vrai iPhone.

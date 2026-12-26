@@ -166,7 +166,7 @@ describe('à pied', () => {
     expect(demandes.length).toBe(7);   // royale, a, b, c, puis au retour a, royale : une demande chacune, et b restée ouverte
   });
   it('la porte reste fermée tant que la suivante n\'est pas prête : la barrière fait signe, puis s\'enfonce, et alors seulement l\'aire s\'ouvre', async () => {
-    const s = makeWalker(5, 150, 0); await aller(s, 5, 300, 12, marche); retard = 7; await aller(s, 0, 610, 12, marche);
+    const s = makeWalker(5, 150, 0); await aller(s, 5, 300, 12, marche); retard = 11; await aller(s, 0, 610, 12, marche);
     const mur = 662 - WALKER_R, porte = () => objet('zone-royale-porte-essai-a'), hauteur = () => porte().matrix.elements[13], h = [];
     for (let i = 0; i < 60 * 5; i++) { marche(s, 0, 1, 12); pas(s); h.push(hauteur()); if (i % 4 === 0) await souffler(); }
     expect(s.y).toBeLessThanOrEqual(mur + 1e-6); expect(s.y).toBeGreaterThan(mur - 0.1);
@@ -265,7 +265,8 @@ describe('ce qui bouge', () => {
 
 describe('reprise au dernier lieu (T481)', () => {
   // place → royale → essai-a → essai-b : (0, 720) est dans essai-a, porte de royale vers elle à 59 m et en vue ; essai-b la prolonge
-  const image = async () => { t += DT; camera.position.set(27.8, 2.9, 58); scene.updateMatrixWorld(); await souffler(); };
+  const suivi = [];
+  const image = async (l, debit) => { suivi.push([l, debit]); t += DT; camera.position.set(27.8, 2.9, 58); scene.updateMatrixWorld(); await souffler(); };
   async function reprendre(x, y) {
     vi.stubGlobal('localStorage', { getItem: () => JSON.stringify({ v: 1, x, y, h: 0.5 }), setItem() {} });
     M.note.textContent = ''; Object.assign(M.walker, { x: 27.8, y: -58, h: 1.8 });
@@ -278,6 +279,9 @@ describe('reprise au dernier lieu (T481)', () => {
     expect([etat(A), etat(R), etat(B)]).toEqual(['dedans', 'ouverte', 'repos']);
     expect(demandees()).toEqual(['essai-a', 'royale']);
     expect(demandes[0]).toContain('essai-a');
+    // T531 : ce qui est dit de l'attente, à chaque image : la zone du joueur, puis sa parente
+    expect(suivi[0][0].map(z => z.ouverte)).toEqual([false, false]); expect(suivi[0][0][1].arrive).toBe(false);
+    expect(suivi.at(-1)[0].map(z => z.ouverte)).toEqual([true, true]); expect(suivi.some(([l]) => l[0].ouverte && !l[1].ouverte)).toBe(true); expect(suivi.some(([l]) => !l[0].ouverte && l[1].ouverte)).toBe(false); expect(suivi.at(-1)[0].map(z => z.arrive)).toEqual([true, true]); expect(suivi.at(-1)[0][0].recu).toBeGreaterThan(1000);
     expect(t - t0).toBeLessThan(5);
     expect([M.walker.x, M.walker.y, M.note.textContent]).toEqual([0, 720, 'seul, là où tu étais']);
   });

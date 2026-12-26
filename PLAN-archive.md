@@ -12,9 +12,12 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 26 Dec: T550, places load earlier by time left and heading; a barrier still shut brakes a car without damage. Two late turns still stop the car (Tronchet to the west gate at 50 km/h; third open place refused, memory). iPhone and frame time not verified.
+- 26 Dec: T552, survey of the real shops of six places, look-alike names, 32 signs, cost and order (`docs/lieux/commerces.md`).
 - T481 (26 déc.) : en solo, la partie reprend au dernier lieu joué (zones enchaînées comprises, correctif de suite) ; non vérifié : iPhone, reprise en voiture dans le navigateur, tests de rendu
 - T510 (26 déc.) : biathlon des Tuileries (#224) et patinage de vitesse (#232) réunis et corrigés après relecture ; suites navigateur non lancées.
 - T481 (26 déc., PR #236) : en solo, on reprend au dernier lieu joué.
+- T531, T532, T533 (26 déc.) : temps annoncé juste aux visites suivantes (lieu rouvert compté), à-coup au toucher de JOUER situé mais pas corrigé (B840) ; instruments, retours et barres solides sur la scène ; carte : repères visibles dès l'ouverture, « Réduire les animations » respecté, zoom gardé ; iPhone et tests de rendu non faits
 - T472, T474 (26 déc.) : temps annoncé recalé pour une puce graphique lente ; un triangle par état de rendu au chargement (durée inchangée, blocages plus courts, deux états en jeu supprimés) ; rapport iPhone avec les lots les plus lents ; B817 close ; iPhone et tests de rendu non faits
 - T473 (26 déc.) : écran de chargement : une phrase toutes les 2 s quelle que soit l'étape, 100 petites pièces, plus de vie ; dessins en tas dans WebKit corrigés ; iPhone et tests de rendu non faits
 - T471 (26 déc.) : carte de la ville par une icône près des émoticônes : lieux jouables en couleur lus dans le catalogue, reste de Paris en gris, deux échelles, ma flèche et les autres joueurs ; iPhone et tests de rendu non faits
@@ -443,6 +446,9 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 | T361 | Contrôle d'un lieu | done | t351 | `node test/lieu.mjs <nom>` (PROGRESS) |
 | T443 | **Concert stage and festival props that hold up close** (look of 26 Dec, n° 7 and 10) | done | builder-visual | Built stage back, curtains, hung speakers; pale mosaic back; festival audience with crowd bodies, solid cyclists, soft elephant shadows. +1 call at most beside the robot stage; page +4.9 kB. Frame time, `regression`, iPhone: not verified. |
 | T481 | **Solo resumes where it stopped** (owner, 26 Dec) | done | builder-gameplay | PR #236 and follow-up (chained zones: player's zone first, then parent). Seen in software Chrome only. Not verified: iPhone, `pagehide` on iOS, resume from a car in the browser, frame time, rendering tests. An online player also waits for the remembered zone |
+| T533 | City map: badges, columns, turned screen | done | builder-visual | iPhone to see |
+| T532 | Scène : instruments solides | done | builder | `PROGRESS.md` T532. |
+| T531 | **Later visit: true time left** | done | builder | Tap hitch: cause to confirm on iPhone |
 | T474 | **First draws** (T444): one triangle per render state | done | builder | Compiling is the cost: no measurable gain. |
 | T472 | **Honest time left on a slow graphics chip** (B817) ; lots in the iPhone report | done | builder | iPhone not verified; table in `PROGRESS.md` |
 | T473 | **Loading screen rhythm** (owner, 26 Dec) | done | builder-visual | Phrase every 2 s, 100 pieces, denser life; WebKit symbol heap fixed. iPhone not verified |

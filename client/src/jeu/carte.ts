@@ -9,16 +9,19 @@ import { cars, el, walker } from './monde';
 import { driving, mode } from './voiture';
 import { remotes } from './reseau';
 import { REPERES } from './carte-data';
-import { BORDS, cadrer, coins, corps, decoder, entre, lieux, placer, ROND, SIGNES, surLieu, versAngle, versNord, type Lieu, type Nom, type Pose, type Pt, type Vue } from './carte-plan';
+import { BORDS, cadrer, coins, corps, decoder, ecarter, entre, FLECHE, lieux, PASTILLE, placer, ROND, serrer, SIGNES, surLieu, versAngle, versNord, type Choix, type Lieu, type Nom, type Pose, type Pt, type Vue } from './carte-plan';
 
 const boite = el('carte'), toile = boite.querySelector('canvas')!, pions = el('pions'), bouton = el('plan'), ville = el('carteVille');
 const ENCRE = '#2a2233', PAPIER = '#fff6e2', DUREE = 480;
 interface Fond { contour: Path2D; eau: Path2D; verts: Path2D; avenues: Path2D; ilots: Path2D; place: Path2D; signes: Record<string, Path2D>; bord: Pt[]; police: string }
 let fond: Fond | null = null, ouverte = false, sale = false;
 let L: Lieu[] = [], noms: Nom[] = [], points: Pt[] = [];
+// `pres` (l'ouverture) et `tout` (Paris) suivent la taille de l'écran ; `vue` est l'un des deux objets tant qu'aucun doigt n'a touché la carte
+const pres = {} as Vue, tout = {} as Vue;
+let boucle = 0, serre = false;
 let g: CanvasRenderingContext2D, w = 0, h = 0, dpr = 1;
-let vue: Vue = { e: 0, n: 0, k: 1 }, pres = vue, tout = vue, vol: { a: Vue; b: Vue; t: number } | null = null;
-const largeurs = new Map<Nom, number>(), cotes = new Map<Nom, number>(), doigts = new Map<number, Pt>();
+let vue = pres, vol: { a: Vue; b: Vue; t: number } | null = null;
+const largeurs = new Map<Nom, number>(), cotes: Choix = new Map(), doigts = new Map<number, Pt>();
 
 /** Formes (est, nord) → un tracé en mètres, le nord vers le haut de l'écran. */
 function trace(formes: readonly (readonly Pt[])[], fermer = true, p = new Path2D()): Path2D {
@@ -40,7 +43,7 @@ function mesurer(): void {
   const s = getComputedStyle(pions), marge = [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft].map(parseFloat);
   w = boite.clientWidth; h = boite.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2);
   toile.width = Math.round(w * dpr); toile.height = Math.round(h * dpr);
-  pres = cadrer(points, w, h, BORDS.map((b, i) => b + marge[i])); tout = cadrer(fond!.bord, w, h, [12, 12, 12, 12]); sale = true;
+  Object.assign(pres, cadrer(points, w, h, BORDS.map((b, i) => b + marge[i]))); Object.assign(tout, cadrer(fond!.bord, w, h, [12, 12, 12, 12])); sale = true;
 }
 
 // Le passage secret, un autre monde et un manège n'ont pas de carte (leur bouton est caché par index.html et actions/foire.ts)
@@ -53,41 +56,46 @@ export function ouvrirCarte(): void {
   noms = [...des((n, i) => !n.signe && i === 0), ...des((n, i) => !n.signe && i > 0), ...des(n => !!n.signe), ...REPERES.map(([t, e, n]): Nom => ({ t, p: [e, n], demi: 0, gris: true }))];
   largeurs.clear(); cotes.clear(); doigts.clear(); vol = null;
   for (const n of noms) { g.font = plume(n); largeurs.set(n, g.measureText(n.t).width); }
-  boite.classList.add('on'); bouton.classList.add('on'); mesurer(); vue = pres; dire();
-  requestAnimationFrame(image);
+  boite.classList.add('on'); bouton.classList.add('on'); mesurer(); vue = pres; serre = false; dire();
+  // rouverte dans la même image, l'ancienne boucle attend encore
+  cancelAnimationFrame(boucle); boucle = requestAnimationFrame(image);
 }
 export function fermerCarte(): void {
   if (!ouverte) return;
   ouverte = false; doigts.clear(); vol = null; boite.classList.remove('on'); bouton.classList.remove('on');
   toile.width = toile.height = 1; pions.replaceChildren(); autres.clear(); moi = null;
 }
-addEventListener('resize', () => { if (ouverte) { mesurer(); vue = pres; vol = null; dire(); } });
+// un écran tourné garde le centre et l'échelle choisis au doigt ; sinon il recadre la même échelle
+addEventListener('resize', () => { if (ouverte) { mesurer(); vue = vol?.b ?? vue; vol = null; dire(); } });
 export const basculerCarte = (): void => { if (ouverte) fermerCarte(); else ouvrirCarte(); };
-/** Crochet de test : la vue, et le point d'écran d'un point du jeu. */
-export const etatCarte = () => ({ ouverte, vue: { ...vue }, noms: poses.map(p => p.nom.t + (p.c < 0 ? '*' : '')), ecran: (x: number, y: number) => ecran(versNord(x, y)), pions: pions.childElementCount });
+/** Crochet de test : la vue, les noms posés, et le point d'écran d'un point du jeu. */
+export const etatCarte = () => ({ ouverte, vue: { ...vue }, poses, ecran: (x: number, y: number) => ecran(versNord(x, y)) });
 
-const loin = () => (vol ? vol.b === tout : vue.k < Math.sqrt(pres.k * tout.k));
+const loin = () => (vol ? vol.b === tout : serrer(vue.k, pres.k, tout.k, serre));
 function dire(): void { const t = loin() ? 'LES LIEUX' : 'TOUT PARIS'; if (ville.textContent !== t) ville.textContent = t; }
-const ecran = ([e, n]: Pt): Pt => [w / 2 + (e - vue.e) * vue.k, h / 2 - (n - vue.n) * vue.k];
+// l'obélisque à l'écran, à la dernière image
+let ox = 0, oy = 0;
+const ecran = ([e, n]: Pt): Pt => [ox + e * vue.k, oy - n * vue.k];
 
 function image(t: number): void {
   if (!ouverte) return;
   if (interdite()) { fermerCarte(); return; }
-  requestAnimationFrame(image);
+  boucle = requestAnimationFrame(image);
   if (vol) {
     vol.t ||= t; const s = Math.min(1, (t - vol.t) / DUREE); vue = entre(vol.a, vol.b, s * s * (3 - 2 * s)); sale = true;
-    if (s === 1) { vol = null; dire(); }
+    if (s === 1) { vue = vol.b; vol = null; dire(); }
   }
-  if (sale) { sale = false; dessiner(); }
   placerPions();
+  // ma flèche ou un joueur a bougé de 4 px : les repères et les noms lui refont de la place
+  if (sale || gens.some(([x, y], i) => !vus[i] || hypot(x - vus[i][0], y - vus[i][1]) > 4)) { sale = false; dessiner(); }
 }
 
-let poses: Pose[] = [];
+let poses: Pose[] = [], gens: number[][] = [], vus = gens;
 function dessiner(): void {
   const f = fond!, k = vue.k, m = 1 / k, champ = (c: string, p: Path2D, r?: CanvasFillRule) => { g.fillStyle = c; g.fill(p, r ?? 'nonzero'); };
   const trait = (c: string, l: number, p: Path2D) => { g.strokeStyle = c; g.lineWidth = l; g.stroke(p); };
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#a59fa3'; g.fillRect(0, 0, toile.width, toile.height);
-  g.setTransform(k * dpr, 0, 0, k * dpr, (w / 2 - vue.e * k) * dpr, (h / 2 + vue.n * k) * dpr); g.lineJoin = g.lineCap = 'round';
+  g.setTransform(k * dpr, 0, 0, k * dpr, ox * dpr, oy * dpr); g.lineJoin = g.lineCap = 'round';
   // Paris, en gris
   champ('#d8d4d2', f.contour); champ('#c2c8bd', f.verts);
   trait('#eceae7', Math.max(1.3 * m, 16), f.avenues);
@@ -109,15 +117,19 @@ function dessiner(): void {
   for (const [x, y, r] of OSM_FOUNTAINS) { const [e, n] = versNord(x, y); g.beginPath(); g.arc(e, -n, r, 0, 7); g.fillStyle = '#5fb0d3'; g.fill(); }
   g.beginPath(); g.arc(0, 0, Math.max(3, 1.6 * m), 0, 7); g.fillStyle = ENCRE; g.fill();
   // noms et repères, en pixels
-  g.setTransform(dpr, 0, 0, dpr, (w / 2 - vue.e * k) * dpr, (h / 2 + vue.n * k) * dpr); g.textBaseline = 'middle';
-  const s = moiMeme(), [me, mn] = versNord(s.x, s.y);
-  poses = placer(noms, vue, n => largeurs.get(n)!, cotes, (e, n) => hypot(e - me, n - mn) * k < 16 || surLieu(L, e, n));
+  g.setTransform(dpr, 0, 0, dpr, ox * dpr, oy * dpr); g.textBaseline = 'middle';
+  serre = serrer(k, pres.k, tout.k, serre); vus = gens;
+  poses = placer(noms, vue, n => largeurs.get(n)!, cotes, (e, n) => surLieu(L, e, n), gens, serre);
+  g.beginPath(); for (const p of poses) if (p.r || (serre && !p.nom.gris)) {
+    const x = p.nom.p[0] * k, y = -p.nom.p[1] * k, [X, Y] = p.r ?? [p.x > x ? p.x - 3 : p.x + p.w + 3, p.y];
+    g.moveTo(x, y); g.arc(x, y, 1.2, 0, 7); g.lineTo(X, Y);
+  }
+  g.lineWidth = 3.6; g.strokeStyle = PAPIER; g.stroke(); g.lineWidth = 1.4; g.strokeStyle = ENCRE; g.stroke();
   for (const p of poses) {
-    const s = p.nom.signe;
-    if (s) {
-      const x = p.nom.p[0] * k, y = -p.nom.p[1] * k;
+    if (p.r) {
+      const [x, y] = p.r;
       g.beginPath(); g.arc(x, y, ROND, 0, 7); g.fillStyle = ENCRE; g.fill(); g.lineWidth = 1.5; g.strokeStyle = PAPIER; g.stroke();
-      g.save(); g.translate(x - 7, y - 7); g.scale(14 / 24, 14 / 24); g.lineWidth = 2.2; g.stroke(f.signes[s]); g.restore();
+      g.save(); g.translate(x - 7, y - 7); g.scale(14 / 24, 14 / 24); g.lineWidth = 2.2; g.stroke(f.signes[p.nom.signe!]); g.restore();
     }
     if (p.c < 0) continue;
     g.font = plume(p.nom); g.lineWidth = p.nom.gris ? 2.5 : 4; g.strokeStyle = p.nom.gris ? 'rgba(222,218,215,.85)' : PAPIER; g.strokeText(p.nom.t, p.x, p.y);
@@ -126,31 +138,39 @@ function dessiner(): void {
 }
 
 // Ma flèche et les autres joueurs : des éléments, déplacés sans rien repeindre
-interface Pion { e: HTMLElement; t: string; vu: boolean }
+interface Pion { e: HTMLElement; t: string }
 const moiMeme = () => (mode === 'car' ? cars[driving].s : walker);
 let moi: Pion | null = null; const autres = new Map<number, Pion>();
-function pion(html: string): Pion { const e = document.createElement('i'); e.innerHTML = html; pions.append(e); return { e, t: '', vu: true }; }
-function poser(p: Pion, x: number, y: number, a = ''): void {
-  const [sx, sy] = ecran(versNord(x, y)), t = `translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px)${a}`;
+function pion(html: string): Pion { const e = document.createElement('i'); e.innerHTML = html; pions.append(e); return { e, t: '' }; }
+function poser(p: Pion, [sx, sy]: Pt, a = ''): void {
+  const t = `translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px)${a}`;
   if (t !== p.t) p.e.style.transform = p.t = t;
 }
 function placerPions(): void {
-  for (const p of autres.values()) p.vu = false;
-  for (const r of remotes) {
+  ox = w / 2 - vue.e * vue.k; oy = h / 2 + vue.n * vue.k;
+  const s = moiMeme(), m = ecran(versNord(s.x, s.y)), eux = ecarter(m, remotes.map(r => ecran(versNord(r.x, r.y))));
+  // les mêmes en pixels depuis l'origine de la carte, comme `placer`
+  gens = [m, ...eux].map(([x, y], i) => [x - ox, y - oy, i ? PASTILLE : FLECHE]);
+  for (const [i, r] of remotes.entries()) {
     let p = autres.get(r.id); const info = net.roster.get(r.id);
     if (!p) { p = pion('<b></b><span></span>'); pions.prepend(p.e); autres.set(r.id, p); }
-    p.vu = true; const n = p.e.lastElementChild!, c = `#${(info?.color ?? 0xffffff).toString(16).padStart(6, '0')}`;
-    if (n.textContent !== (info?.name ?? '')) { n.textContent = info?.name ?? ''; (p.e.firstElementChild as HTMLElement).style.background = c; }
-    poser(p, r.x, r.y);
+    const n = p.e.lastElementChild!, nom = info?.name ?? '', c = `#${(info?.color ?? 0xffffff).toString(16).padStart(6, '0')}`;
+    if (n.textContent !== nom) { n.textContent = nom; (p.e.firstElementChild as HTMLElement).style.background = c; }
+    // tout près de ma flèche, son nom s'écrit du côté opposé
+    const cote = p.e.className, dx = eux[i][0] - m[0], pres = hypot(dx, eux[i][1] - m[1]) < (cote ? 44 : 38), va = pres ? dx < (cote === 'g' ? 3 : -3) ? 'g' : 'd' : '';
+    if (va !== cote) p.e.className = va;
+    // son nom, pris pour un rond : aucun repère dessous
+    gens.push([eux[i][0] - ox + (va ? va < 'g' ? 30 : -30 : 0), eux[i][1] - oy + (va ? 0 : 16), 18]);
+    poser(p, eux[i]);
   }
-  for (const [id, p] of autres) if (!p.vu) { p.e.remove(); autres.delete(id); }
+  for (const [id, p] of autres) if (!remotes.some(r => r.id === id)) { p.e.remove(); autres.delete(id); }
   moi ??= pion('<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="15"/><path d="M17 4.5 26 26l-9-4.5L8 26z"/></svg>');
-  const s = moiMeme(); poser(moi, s.x, s.y, ` rotate(${versAngle(s.h).toFixed(0)}deg)`);
+  poser(moi, m, ` rotate(${versAngle(s.h).toFixed(0)}deg)`);
 }
 
 // Gestes : un doigt déplace, deux doigts pincent. La carte est au-dessus des zones du joystick et du regard, qui ne reçoivent rien.
 function borner(): void {
-  vue.k = Math.max(tout.k * 0.9, Math.min(2.4, vue.k)); vue.e = Math.max(-7200, Math.min(10800, vue.e)); vue.n = Math.max(-5500, Math.min(4200, vue.n)); sale = true; dire();
+  vue.e = Math.max(-7200, Math.min(10800, vue.e)); vue.n = Math.max(-5500, Math.min(4200, vue.n)); sale = true; dire();
 }
 const milieu = (): [number, number, number] => { const [a, b = a] = doigts.values(); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, hypot(a[0] - b[0], a[1] - b[1])]; };
 boite.addEventListener('pointerdown', ev => {
@@ -172,4 +192,7 @@ const touche = (e: HTMLElement, f: () => void) => {
   e.addEventListener('touchend', ev => ev.preventDefault(), { passive: false });
 };
 touche(bouton, basculerCarte); touche(el('carteFin'), fermerCarte);
-touche(ville, () => { vol = { a: { ...vue }, b: loin() ? pres : tout, t: 0 }; dire(); });
+touche(ville, () => {
+  // « Réduire les animations » : le vol est déjà fini à l'image suivante
+  vol = { a: { ...vue }, b: loin() ? pres : tout, t: matchMedia('(prefers-reduced-motion:reduce)').matches ? -1e9 : 0 }; dire();
+});
