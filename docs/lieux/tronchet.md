@@ -62,3 +62,16 @@ Paquet v7 : fronts redessinés (`haussmann.md`, T451). Vue lointaine du boulevar
 ## T455 (26 déc.)
 
 Paquet v8 : sa vue du boulevard montre l'ouverture vers l'ouest (`augustin.md`). 47 766 triangles, 38 appels.
+
+## T553, les vrais commerces (26 déc.)
+
+Paquet v10. 50 des 52 façades du relevé (`details-tronchet.md`) ; les deux autres, au-delà de y 960, sont sur un mur du paquet `haussmann` (T557).
+- **Où** : `style.commerces` de la fiche ; **quoi** : une ligne par commerce dans `BOUTIQUES` (`boutiques.py`). `Maisons.front` laisse le rez-de-chaussée libre là où il y a un commerce, mais tire au sort comme avant : les étages n'ont pas bougé d'un sommet.
+- **Trois rangs** : vitrine profonde 1,3 m et deux rangées d'objets (six commerces), 0,9 m, 0,62 m. Fond peint, sol, joues, rampe de plafond, silhouettes découpées, glace, puis bandeau. Le plafond de la vitrine touche le dessous du bandeau : plus de jour.
+- **Lettres** : 60 % du bandeau au moins, traits de 0,16 à 0,24 ; largeur du panneau calculée sur le texte, donc jamais étiré ni coupé. Long bandeau (plus de 15 m) : le nom deux fois.
+- **Arbre devant l'enseigne** : drapeau à pictogramme à un bout (bas à 2,95 m), ou nom sur le lambrequin du store (bas à 2,75 m).
+- **Terrasses** : les quatre du relevé seulement (Café de la Colonnade et Hôtel du Maréchal, un rang de tables ; Le Dimanche et Le Village du Temple, deux). Les trois terrasses tirées au hasard sont ôtées.
+- **Le côté au soleil** reçoit deux fois la lumière de l'autre : sa matière est à 0,6, sinon les vitrines claires blanchissaient.
+- **Pièges** : sans retour en bois entre la pile et le mur, un filet noir en pointillé longe la devanture ; le fond d'une enseigne se tire depuis son dernier texel, plus loin on attrape la première lettre ; un front d'une rue de côté peut prendre les commerces de la rue (filtrer par côté de l'axe).
+- **Coût** (`lieu.mjs`, avant → après) : 47 759 → 50 837 triangles au pire, 37 → 39 appels sur 40 (le mobilier passe de trois blocs à deux), 1 541 168 → 1 776 560 octets, 20,0 → 23,6 Mio sur 24. Aucun programme de plus. **Les textures sont au plafond.**
+- **Limites** : la rue vue du boulevard ou de la Madeleine, quand le paquet n'est pas chargé, garde ses façades peintes ordinaires. Rue Vignon, les cinq commerces se voient par-dessus la haie. Temps d'image non mesuré, rien vu sur un vrai iPhone.

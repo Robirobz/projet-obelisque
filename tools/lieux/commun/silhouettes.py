@@ -205,8 +205,8 @@ def colline():
     t.poly([(0, 0), *((x, z(x)) for x in X), (3.5, 0)], c); t.ligne([(x, z(x) - 0.02) for x in X], teinte(c, 1.2), 0.03); return t
 
 
-def fond(haut, bas, motif):
-    t = Toile(L_FOND, H_FOND, PX_FOND); W, H = t.im.size
+def fond(haut, bas, motif, px=PX_FOND):
+    t = Toile(L_FOND, H_FOND, px); W, H = t.im.size
     for j in range(H): k = (j / H) ** 0.9; t.d.line([(0, j), (W, j)], fill=(*[int(a + (b - a) * k) for a, b in zip(haut, bas)], 255))
     motif(t); return t
 
@@ -296,15 +296,18 @@ def etaler(a):
     return c.clip(0, 255).astype(np.uint8)
 
 
-@functools.lru_cache(None)
-def pieces():
+def decoupees(P, fonds, px=PX_FOND):
     """{nom: (image RGB, largeur m, hauteur m, contour en parts 0..1 depuis le pied)} ; les fonds sont des rectangles, sans contour."""
     r = {}
-    for n, f in PIECES.items():
+    for n, f in P.items():
         t = f(); im = np.asarray(t.modele(0.4 if n.startswith('fleur') else 0.28)); al = Image.fromarray(im[..., 3]).filter(ImageFilter.MaxFilter(3)); h, l = im.shape[:2]
         r[n] = etaler(im), t.l, t.h, [(min(1.0, max(0.0, x / l)), min(1.0, max(0.0, 1 - y / h))) for x, y in contour(np.asarray(al), 2.2)]
-    for n, q in FONDS.items(): t = fond(*q); r[n] = np.asarray(t.reduire().convert('RGB')), t.l, t.h, None
+    for n, q in fonds.items(): t = fond(*q, px); r[n] = np.asarray(t.reduire().convert('RGB')), t.l, t.h, None
     return r
+
+
+@functools.lru_cache(None)
+def pieces(): return decoupees(PIECES, FONDS)
 
 
 if __name__ == '__main__':                                                       # planche de travail : python3 silhouettes.py sortie.png

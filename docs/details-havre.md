@@ -12,7 +12,7 @@ Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, bud
 | s 18–31 | 13 | bazar | HEMA | Helmia | pierre jaune, bandeau noir à lettres rouge vif au-dessus de la porte, drapeau rouge | piles de couleur | P | photo 10/26 |
 | s 31–40 | 9 | chaussures | Eden | Souliers Marceau | gris `#59554e`, bandeau écru, capitales fines espacées | souliers serrés sur tablettes | T | photo 10/26 |
 | s 42–50 | 8 | boulangerie | Paul | Paulino | boiserie noire, store noir | pains | E | photo 10/26 |
-| s 72–89 | 17 | mode | Caroll | Carolle | long bandeau noir `#1b1b1a`, capitales blanches | mannequins | E | photo 10/26 |
+| s 72–89 | 17 | mode | Caroll | Carolombe | long bandeau noir `#1b1b1a`, capitales blanches | mannequins | E | photo 10/26 |
 | s 92–99 | 7 | mode | nina kendosa | lina calendule | blanc cassé `#969186`, minuscules noires | robes | T | photo 10/26 |
 | s 107–121 | 14 | mode | Morgan | Morganelle | gris chaud `#777469`, capitales blanches, une lettre rouge | mannequins | E | photo 10/26 |
 | **Rue du Havre, est (x 9,6)** | | | | | | | | |
@@ -20,11 +20,11 @@ Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, bud
 | s 42–80 | 38 | lycée | Lycée | (aucun nom) | mur de pierre à grilles | aucune | — | photo 10/26 |
 | s 82–100 | 18 | bazar, entrée du passage | Flying Tiger Copenhagen | Le Lynx Volant | menuiserie noire et blanche, minuscules noires | décor en papier, piles colorées | P | photo 10/26 |
 | s 100–108 | 8 | beignets | Krispy Kreme | Krispy Crumb | pierre, grande glace vert sombre, beignets géants | beignets roses et chocolat | P | photo 10/26 |
-| s 108–124 | 16 | angle | Fnac | Fnoc | pierre, bandeau noir à minuscules blanches | livres, casques | P | photo 07/25, 10/26 |
+| s 108–124 | 16 | angle | Fnac | Frénac | pierre, bandeau noir à minuscules blanches | livres, casques | P | photo 07/25, 10/26 |
 | **Rue Saint-Lazare, sud** | | | | | | | | |
-| x 24–45 | 21 | culture | Fnac | Fnoc | même enseigne, marquises de verre | livres, casques | E | photo 07/25 |
+| x 24–45 | 21 | culture | Fnac | Frénac | même enseigne, marquises de verre | livres, casques | E | photo 07/25 |
 | x 33–42 | 9 | chaussures | Geox | Géodix | gris, alvéoles | souliers | T | photo 07/25, OSM 08/26 |
-| x 45–53 | 8 | chaussures | Dr. Martens | Dr Marlens | noir, lettres jaunes | bottines | T | OSM 07/26 |
+| x 45–53 | 8 | chaussures | Dr. Martens | Dr Marteau | noir, lettres jaunes | bottines | T | OSM 07/26 |
 | x 100–109 | 9 | tartes flambées | Flam's | Flambelle | brun noir | tables | T | photo 07/25, OSM 07/26 |
 | **Rue Saint-Lazare, nord, et rue d'Amsterdam** | | | | | | | | |
 | x 26–39 | 13 | restauration | Burger King | Burger Marquis | pierre, panneau brun `#393434`, capitales écrues grasses, affiches rouges `#c96463` | hamburger géant | P | photo 10/26 |
@@ -39,5 +39,5 @@ Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, bud
 | x -95 à -104 | 9 | pharmacie | Grande Pharmacie Bailly | Grande Pharmacie | croix verte lumineuse | présentoirs | E | OSM 10/26 |
 | x -104 à -110 | 6 | boulangerie, café | Le Pain Quotidien | Le Pain du Jour | bois clair, ardoise | grande table | T | OSM 10/26 |
 | x -46 à -52 | 6 | poulet frit | KFC | Crousti-Bec | stores rouges `#601d17`, lettres blanches | comptoir | T | photo 08/25 |
-| x -50 à -58 | 8 | brasserie | Brasserie Mollard | Brasserie Morlard | non vue, mosaïques 1900 | écailler | E | OSM 10/26 |
+| x -50 à -58 | 8 | brasserie | Brasserie Mollard | Brasserie Morillard | non vue, mosaïques 1900 | écailler | E | OSM 10/26 |
 | x -205 à -225 | 20 | café | Starbucks | Starbrick Coffee | stores à lames écrues, grandes capitales vertes | fauteuils | E | photo 07/25, OSM 06/25 |
