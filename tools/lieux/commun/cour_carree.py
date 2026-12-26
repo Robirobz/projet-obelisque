@@ -13,6 +13,7 @@ from PIL import Image, ImageDraw, ImageFilter
 import atlas_carree as A
 import raccord as RA
 import sol_rue as SR
+import vue_lointaine as VL
 import zones_outils as ZO
 from facades import RENVOI
 from jardin import Bassins
@@ -578,6 +579,9 @@ def construire(nom, fiche):
         rl.maille(e['m']) if 'normal' in e['m'].a else tourner(rl, e['m']); e['plans'] = 1; pas = {'position': 256, 'normal': 64, 'uv': 4096, 'color': 128}
         for k_, v in e['m'].a.items():
             if k_ in pas: e['m'].a[k_] = (np.round(np.asarray(v) * pas[k_]) / pas[k_]).tolist()
+    # T499 : la cour Napoléon par le passage, le temps que `louvre` arrive (reprise au dernier lieu)
+    a = math.degrees(math.atan2(cat['ny'], cat['nx'])); P = lambda d, l: (cat['x'] + cat['nx'] * d - cat['ny'] * l, cat['y'] + cat['ny'] * d + cat['nx'] * l)
+    VL.poser(mailles, textures, mats, 'louvre', 'repli', [(*P(d, l), 180 + a + s, 12) for d, l, s in ((3, 0, 0), (3, 0, 25), (3, 0, -25), (18, 0, 0), (50, 7, 8), (50, -7, -8), (110, 0, 0))], murs=VL.porche(cat['x'], cat['y'], cat['nx'], cat['ny'], 2.45, 5.6) + VL.porche(*P(-6, 0), cat['nx'], cat['ny'], 2.45, 5.6), en='z-palais-dos', sans=('louvre-jets', 'louvre-ossature', 'louvre-eau', 'louvre-horloge', 'louvre-haies', 'louvre-chassis'), zone=(960, -160, 1311, 180), sol=(1100, 1316.5))
     for b, w in zip(cat['aire'], aire()): assert max(abs(i - j) for i, j in zip(b, rl.boite(w))) < 0.02, ('aire de la fiche', rl.boite(w))
     tr = [[round(v, 2) for v in rl.jeu(*q)] for q in ((-AIRE, -AIRE), (AIRE, -AIRE), (AIRE, AIRE), (-AIRE, AIRE))]
     vie = {'gens': [], 'garees': [], 'mobilier': [[g, *(round(v, 2) for v in rl.jeu(x, y)), round(h + rl.a, 2)] for g, x, y, h in mobilier], 'pelouses': []}

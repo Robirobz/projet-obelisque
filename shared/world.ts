@@ -12,7 +12,7 @@ import { BUS_POLES, BUS_SHELTERS, MORRIS, OSM_BIKE_RACKS, OSM_BINS, OSM_CAMERAS,
 import { CAR_SPAWNS_AVANT, COINS } from './proto';
 import { LOOP_PANNEAUX, LOOP_PIED_R, LOOP_PIEDS, LOOP_RAMPES, surAcces } from './looping';
 import { TRUCK_BOXES, VENDOR_AREA } from './camion';
-import { STAGE, STAGE_BOXES } from './concert';
+import { STAGE, STAGE_BOXES, SUR_SCENE } from './concert';
 import { CABINE_R, CABINES } from './passage';
 import { HAUTEUR as MOSAIQUE_H, MUR_CERCLES, MUR_R } from './mosaique';
 import { DEUX_ROUES, DR_FREIN, DR_LONG, DR_R } from './deux-roues';
@@ -663,6 +663,8 @@ export const STATICS_UP: SolidShape[] = [
   ]),
   // Concert (T24) : portique au fond du plateau (deux tours et la poutre des projecteurs, client/src/concert.ts)
   { kind: 'box', x: STAGE.x, y: STAGE.y - STAGE.hh + 0.35, hw: STAGE.hw, hh: 0.35, tag: 'scene', z: 6.6 },
+  // T532 : instruments, retours et barres lumineuses (l'escalade les lit : on ne les traverse pas là-haut)
+  ...Object.values(SUR_SCENE).map(({ h, ...b }): SolidShape => ({ kind: 'box', ...b, tag: 'scene', z: STAGE.z + h })),
 ];
 // Tout le décor solide en vol : pieds (avec leur hauteur) et parties hautes
 export const SOLIDS: SolidShape[] = [...STATICS.map(s => ({ ...s, z: staticZ(s) })), ...STATICS_UP];

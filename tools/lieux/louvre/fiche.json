@@ -1,9 +1,8 @@
 {
   "//": "Place du Carrousel et cour Napoléon (T497, docs/details-louvre.md). Dessiné dans le repère du palais, tourné de 5 degrés : origine au centre de la grande pyramide, x vers le pavillon de l'Horloge, y vers la rue de Rivoli (constructeur `louvre`).",
   "rang": 9,
-  "horsJeu": "façades, œuvres et vie faites (étape 2) ; restent les raccords de la chaîne (T499)",
   "paquet": {
-    "version": 2,
+    "version": 3,
     "constructeur": "louvre",
     "releve": {
       "bbox": [
@@ -36,7 +35,7 @@
     "octetsMax": 2097152,
     "fermeture": "barriere",
     "porte": -2,
-    "proto": 6,
+    "proto": 7,
     "x": 1000.0,
     "y": 3.0,
     "nx": 1.0,
@@ -388,22 +387,31 @@
     "carte": {
       "noms": [
         [
-          "Musée du Louvre",
-          1203,
-          22
-        ],
-        [
-          "Place du Carrousel",
-          1062,
-          -60
+          "Cour Napoléon",
+          1262,
+          30
         ]
       ],
-      "reperes": [],
+      "reperes": [
+        [
+          "pyramide",
+          "Pyramide",
+          1189,
+          23
+        ]
+      ],
       "dessin": []
     },
     "remplace": [
-      "louvre-loin",
-      "louvre-massifs"
+      "zone-carrousel-loin-louvre-palais",
+      "zone-carrousel-loin-louvre-palais-dos",
+      "zone-carrousel-loin-louvre-palais-ombre",
+      "zone-carrousel-loin-louvre-volumes",
+      "zone-carrousel-loin-louvre-haie",
+      "zone-carrousel-loin-louvre-eau",
+      "zone-carrousel-loin-louvre-verre",
+      "zone-carrousel-loin-louvre-chassis",
+      "zone-carrousel-loin-louvre-sol"
     ],
     "voile": [
       {
@@ -433,7 +441,13 @@
         ]
       }
     ],
-    "sansPlace": 0,
-    "parent": "carrousel"
+    "parent": "carrousel",
+    "repli": [
+      "repli-volumes",
+      "repli-ajoure",
+      "repli-arc-dos",
+      "repli-sol",
+      "repli-arbres"
+    ]
   }
 }

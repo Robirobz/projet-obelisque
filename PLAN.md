@@ -26,11 +26,15 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T490 | **The Louvre** (owner, 26 Dec), steps T490–T509: `docs/lieux/louvre.md` | doing | orchestrator | `claude/adoring-faraday-yehoyk` |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
-| T455 | **Join `augustin` to the boulevard**, then its façades, church and life | doing | builder-visual | After T451, T452 and T454 |
-| T530 | **Department stores from recent photos**: façades, look-alike signs, lit windows one can look into (owner, 26 Dec) | doing | builder-visual | Was T481 in the commits; survey done |
-| T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians, for instance, look really bad. Even the main character looks pretty bad"; cars, fluidity and gameplay are what he likes) | doing | orchestrator | Adjust, no rewrite, stay on WebGL2. Owner's limits: judged on a recent iPhone; same start, limit per place, no total (26 Dec); crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Done: people (T73–T78, T83, T89), trees and sky (T80, T88), ground (T81), façades (T84). Since: light, stone, buttons, far trees (T91–T95, T141, judged smooth), garden edge, night city, far people (T250–T262), nothing hides the player (T263, T290), hero stance, ground, groups, truck, fir (T272, T291–T297). Now: T295 (daylight), an independent look at the people |
+| T490 | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | `claude/adoring-faraday-yehoyk` |
+| T550 | **Gates open before a car reaches them** (west, Tronchet, Havre): load earlier, no crash on a closed barrier | doing | builder-gameplay | Review of 26 Dec: hit at 50 km/h |
+| T551 | **Boulevard finishing**: visible barrier, ghost building, leaf shreds, cut signs, dresses | doing | builder-visual | Review of 26 Dec |
+| T552 | **Real shops under look-alike signs, whole map** (owner, 26 Dec; `docs/lieux/enseignes.md`): survey and names | doing | builder-visual | Then T553 |
+| T553 | Build T552, by street | todo | builder-visual | After T551 |
+| T554 | **Cercle national des armées**, place Saint-Augustin, from photos (owner, 26 Dec) | doing | builder-visual | `augustin` |
+| T555 | **Notable buildings: list, check, missing ones** (owner, 26 Dec; `docs/lieux/notables.md`) | doing | builder | All places |
+| T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Adjust, no rewrite, stay on WebGL2. Owner's limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Done: T73–T89, light, stone, trees (T91–T141), far people (T250–T262), nothing hides the player (T263, T290), hero stance, ground, groups (T272, T291–T297). Now: T295 (daylight), an independent look at the people |
 
 ## Backlog (not ordered, not started)
 
@@ -99,8 +103,8 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B423 | T183: measure the paint's shimmer in motion, which nobody has: a short sequence at the game camera walking and driving over a crossing, each frame compared with the next after shifting it by the camera's motion, before and after (`t81.mjs` does it for the far ground band). A rendering test: needs the owner's yes |
 | B444 | (T193) 28 draw calls of the square's scenery draw 355 triangles in all (palace, quay and far-ground pieces of under 40 triangles each, seen in the look-back view from the rue Royale): merge them by material; saves the same calls on the square itself |
 | B445 | (T193) From a zone the palaces hide most of the square, yet everything in the camera's field is drawn (104 to 115 draw calls looking back): cull the square outside the sight corridor of the gate; also by distance what T193 left (pigeons, scooters, balloons, truck, cabins, shadow patches of posts that are gone), and pause the pedestrians' step if the server agrees |
-| B442 | (T191) Opening a zone with textures: in the software renderer the upload and mipmaps of the 1,024 × 2,048 façade atlas of the rue Royale make one build step of 182 to 270 ms (limit 30 ms; frames stay at 17 ms on a desktop graphics chip; iPhone unknown). Ways: mipmap levels made off the frame (resized `createImageBitmap`, checked by size) and sent one level per slice, or a narrower atlas. Measure on the owner's iPhone first |
-| B443 | (T191) Rue Royale, look still to do: several façade atlases so that buildings differ (heights, shop fronts, corner buildings), recessed windows near the camera, fluted columns and sculpted pediment for the church, trees, kiosks and benches on the place de la Madeleine, climbable church steps, a visible range for the church's detail (6,424 triangles drawn from the obelisk, 546 m away, with a fade), cast shade on façades closer to the façades' own shade, night sheet for the zone |
+| B442 | (T191) Opening a zone: upload and mipmaps of rue Royale's 1,024 × 2,048 façade atlas are one build step of 182 to 270 ms in the software renderer (limit 30 ms; iPhone unknown). Ways: mipmaps made off the frame, one level per slice, or a narrower atlas. iPhone first |
+| B443 | (T191) Rue Royale, look still to do: façades that differ (heights, shop fronts, corners), recessed windows near the camera, fluted columns and sculpted pediment for the church, trees, kiosks and benches on the place de la Madeleine, climbable church steps, a visible range for the church's detail (6,424 triangles from the obelisk), cast shade closer to the façades' own, night sheet for the zone |
 | B549 | (T191, T196) The finished street's five textures are uploaded one per build step; since T192 each waits for a frame without `envoi`, 120 frames at most: never timed on the default page with the 0.99 MB pack. Measure `zones.mjs --parts=defaut` (owner's yes needed), then maybe upload in bands like the packs (also B442) |
 | B570 | (T192) At night a zone keeps the day sheets and textures of its own pack (only the square's materials darken): seen nowhere yet, look at both zones at night |
 | B572 | (T192) The painted horizon now follows the camera outside the square (`decalagePanorama`, `lointain.ts`): looked at from the east end of the garden only; look at it from the rue Royale and the Madeleine, and from the balloon drifting past the edge |
@@ -200,7 +204,8 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B816 | (T444) `hd.mjs` décrit encore l'ancien départ ; finesse au minimum, les photos lient 19 programmes en jeu | todo |
 | B824 | (T474) Eight programs differ only by one instance: share them (−5 % of shader code) | todo |
 | B825 | (T474) Original materials of the photos: 17 programs, 10 %, only if photos are withdrawn | todo |
-| B819 | (T472) Zone reopened while loading (T481, step `lieu`): weighs 0 ms, its wait is not announced | todo |
+| B839 | (T531) `lieu`: 1.2 s waits for a barrier nobody sees | todo |
+| B840 | (T531) Open the sound before JOUER's tap | todo |
 | B818 | (T481) Les bassins des Tuileries sont remplis de bandes de solides qui se chevauchent : un corps posé dedans (atterrissage au ballon, à vérifier) y reste, debout sur l'eau, le repoussement ayant un point fixe entre deux bandes | todo |
 
 ## For later: multiplayer and server deployment

@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 7,
+  "version": 9,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -17,6 +17,12 @@
    ]
   },
   "style": {
+   "pas": {
+    "position": 128,
+    "normal": 64,
+    "color": 64
+   },
+   "pas_sol": 4,
    "genre": "rue",
    "gorge": 14.0,
    "hauteur": 22.0,
@@ -612,5 +618,5 @@
    }
   }
  },
- "sha256": "3a74b94aa60837919c9713c0cdfba868434504662349df931856395c6c0bfd98"
+ "sha256": "fa414dd52aaef85baf41e34f72c60eaaf9ee2ad2be7c9dce7082abe6996f0c5d"
 }

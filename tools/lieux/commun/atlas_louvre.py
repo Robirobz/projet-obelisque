@@ -43,7 +43,7 @@ class Champ(AC.Champ):
     def __init__(self, nom, graine, teinte=PIERRE):
         l, h, _ = PIECES[nom]; _, _, w, k = ZONES[nom]; self.nom = nom; self.l, self.h = w * SUR, k * SUR; self.r = np.random.RandomState(graine); self.mx, self.mz = self.l / l, self.h / h; self.L, self.HT = l, h
         self.X, self.Y = np.meshgrid(np.arange(self.l) + 0.5, self.h - np.arange(self.h) - 0.5); self.z = np.zeros((self.h, self.l)); self.x, self.y = self.X / self.mx, self.Y / self.mz
-        self.t = np.ones((self.h, self.l, 1)) * np.asarray(teinte, float); self.v = np.zeros((self.h, self.l), bool)
+        self.t = np.ones((self.h, self.l, 1)) * np.asarray(teinte, float); self.v = np.zeros((self.h, self.l), bool); self.q = np.ones((self.h, self.l))
 
     def mur(self, h=0.48, bloc=1.15, joint=1.3, blond=0.22):
         """Pierre de taille : quelques blocs plus blonds, comme sur les murs lavés de la cour."""

@@ -6,12 +6,15 @@ import json, math, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
+import atlas_carree as AC
+import fiches
 import palais_louvre as PA
 import pyramide_louvre as PY
 import raccord as RA
 import scans as SC
 import sol_lieu as SL
 import sol_rue as SR
+import vue_lointaine as VL
 from brouillon import DONNEES, GARE, VOILE
 from copies import modele
 from croisee import FeuilleCroisee
@@ -127,7 +130,7 @@ class Louvre:
         for x, z in ((0.45, 0.2), (-0.1, 0.72)): e = math.hypot(x, z) / 0.05; self.F.plan([F.P(c + z / e, 22.2 - x / e, 0.12), F.P(c - z / e, 22.2 + x / e, 0.12), F.P(c + x - z / e, 22.2 + z + x / e, 0.12), F.P(c + x + z / e, 22.2 + z - x / e, 0.12)], (40, 40, 40), F.v(0, 1))
         # la baie du milieu est à jour ; ce qui la suit (voûte, jour au bout) et le dôme sont dans un maillage à part, que `carree` remplace
         for k in (-1, 1): P.flanc(F, c + 2.42 * k, -0.7, -2.9, 0, 5.6, -k, 'nu', (0, 0, 0.44, 1), 'dos'); [L.flanc(F, c + 2.42 * k, -2.9 - 5.7 * i, -2.9 - 5.7 * (i + 1), 0, 5.6, -k, 'nu', (0, 0, 1, 1), 'dos') for i in range(3)]
-        P.plat(F, c - 2.42, c + 2.42, -2.9, -0.7, 5.6, -1, 'sombre', lum='dos'); L.plat(F, c - 2.42, c + 2.42, -20, -2.9, 5.6, -1, 'sombre', lum='dos'); L.pan(F, c - 2.42, 0, c + 2.42, 5.6, -19.9, 'dehors', (0.25, 0.02, 0.6, 0.72), 'dos')
+        P.plat(F, c - 2.42, c + 2.42, -2.9, -0.7, 5.6, -1, 'sombre', lum='dos'); L.plat(F, c - 2.42, c + 2.42, -20, -2.9, 5.6, -1, 'sombre', lum='dos')
         L.dome_horloge(F, c, -16.76)
 
     # --------------------------------------------------------------- plan du sol
@@ -254,7 +257,7 @@ class Louvre:
         c = self.fiche['catalogue']; self.porte = self.rl.lieu(c['x'], c['y']); x, y = self.rl.lieu(c['x'] + 8.0, c['y']); B.append([x - 11, y - g, x + 11, y + g, -math.degrees(self.rl.a)]); return B
 
     def bords(self):
-        g, (x, y) = self.st['gorge'], self.porte; c = self.fiche['catalogue']; P = lambda a, b: self.rl.lieu(c['x'] + a, c['y'] + b); H = [((-179.6, -58.6), (-179.6, y - g - 0.6)), ((-179.6, y + g + 0.6), (-179.6, 62.6)), ((-179.0, -58.6), (-159.6, -58.6)), ((-159.6, -58.0), (-159.6, -126.4)), ((-179.0, 62.6), (-149.6, 62.6)), ((-149.6, 63.2), (-149.6, 129.4)), *((P(-3.2, k * (g + 0.55)), P(10.2 - 1.2 * k, k * (g + 0.55))) for k in (-1, 1))]
+        g, (x, y) = self.st['gorge'], self.porte; c = self.fiche['catalogue']; P = lambda a, b: self.rl.lieu(c['x'] + a, c['y'] + b); H = [((-179.6, -58.6), (-179.6, y - g - 0.6)), ((-179.6, y + g + 0.6), (-179.6, 62.6)), ((-179.0, -58.6), (-159.6, -58.6)), ((-159.6, -58.0), (-159.6, -126.4)), ((-179.0, 62.6), (-149.6, 62.6)), ((-149.6, 63.2), (-149.6, 129.4)), *((P(0.5, k * (g + 0.55)), P(10.2 - 1.2 * k, k * (g + 0.55))) for k in (-1, 1))]
         [self.haie(a, b, solide=False) for a, b in H]
         self.gazons = [[(-197, -118), (-160.2, -118), (-160.2, -59.2), (-180.2, -59.2), (-180.2, y - g - 1.2), (-197, y - g - 1.2)], [(-197, 122), (-150.2, 122), (-150.2, 63.2), (-180.2, 63.2), (-180.2, y + g + 1.2), (-197, y + g + 1.2)]]
 
@@ -308,12 +311,19 @@ class Louvre:
             e['plans'] = 1; pas = {'position': 256, 'normal': 64, 'uv': 4096, 'color': 256}
             for n, v in e['m'].a.items():
                 if n in pas: e['m'].a[n] = (np.round(np.asarray(v) * pas[n]) / pas[n]).tolist()
+        self.voisins(mailles, textures, mats, copies)
         aire = [rl.boite([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2, (b[3] - b[1]) / 2, *b[4:]]) for b in aire]; j = rl.jeu
         trottoirs = [[[round(v, 2) for v in j(*p)] for p in d] for d in self.dalles]; vie = {'gens': self.gens(), 'garees': [[*rond(j(x, y)), round(h + rl.a, 4), *r] for x, y, h, *r in self.garees()], 'mobilier': [], 'pelouses': [[[round(v, 1) for v in j(*p)] for p in self.ilot]]}
         self.catalogue(aire); return {'aire': aire, 'solides': [rl.solide(s) for s in self.solides], 'trottoirs': trottoirs}, vie, mailles, textures, mats, {'lampadaires': len(self.lampes), 'statues': self.statues[0], 'dés': self.statues[1], 'solides': len(self.solides)}, copies
 
+    def voisins(self, mailles, textures, mats, copies):
+        """T499 : l'arc et le jardin quand on en est à plus de 180 m (`repli`), la cour Carrée au bout du passage tant qu'elle n'est pas là."""
+        c = fiches.fiches(); 
+        VL.poser(mailles, textures, mats, 'carrousel', 'repli', [(x, y, 180 + a, 10) for x in (1168, 1230, 1300) for y in (-25, 8, 40, 75) for a in (-22, 0, 22)], sans=('carrousel-jet', 'carrousel-eau', 'carrousel-arc-soleil'), sol=(560, 979.06), modeles=[('oeuvres-arc-loin', 'i-oeuvres-arc')], plus=VL.obelisque(), en='z-arc-dos')
+        copies.append(VL.arbres_loin('carrousel', 'arbres-pres', 'repli-arbres')); q = c['carree']['catalogue']; x, y, nx, ny = (q[k] for k in ('x', 'y', 'nx', 'ny')); a = math.degrees(math.atan2(ny, nx))
+        VL.poser(mailles, textures, mats, 'carree', 'loin-carree', [(x - nx * d - ny * l, y - ny * d + nx * l, a - s, 12) for d, l, s in ((4, 0, 0), (4, 0, 25), (4, 0, -25), (20, 0, 0), (45, 6, 7), (45, -6, -7), (90, 0, 0))], murs=VL.porche(x, y, nx, ny, 2.45, 5.6) + VL.porche(x + nx * 18, y + ny * 18, nx, ny, 2.45, 5.6), sans=('carree-jet', 'carree-eau'), en='z-carree', uni=AC.uv('pierre', 0.5, 0.5), zone=(1346, -60, 1500, 140), sol=(1335, 1500))
+
     def barriere(self, x, y, nx, ny, a, b): B = ReliefRenvoi(self.O, (1, 1, 1), (2.0, 1.75, 1.45), 0.4); RA.barriere(Repere(B, x, y, math.atan2(ny, nx) - math.pi / 2), a, b, 0.0); return B
 
     def catalogue(self, aire):
-        import fiches
         f = os.path.join(fiches.LIEUX, self.nom, 'fiche.json'); d = json.load(open(f, encoding='utf-8')); d['catalogue'].update(aire=aire, voile=VOILE); open(f, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
