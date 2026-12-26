@@ -1,16 +1,24 @@
-"""Bas des Champs-Élysées et avenue Winston-Churchill (T490) : le plan et le mobilier du brouillon, plus les deux palais (`palais.py`) à l'emprise du relevé.
-Cotes : docs/details-champs.md. Constructeur `champs`."""
+"""Bas des Champs-Élysées et avenue Winston-Churchill (T490, T562) : le plan et le mobilier du brouillon, plus les deux palais (`palais.py`,
+`grand_palais.py`) à l'emprise du relevé, et les notables de la liste `style.pieces`. Cotes : docs/details-champs.md. Constructeur `champs`."""
 import json
 import math
 import os
 
 import brouillon as B
+import grand_palais as GP
+import jardins_champs as JC
+import marcheur as MA
 import palais as PA
+import sculptures as SC
+import zones_tuileries_feuil as FE
+import zones_tuileries_statues as ST
+from copies import modele
 from repere import Repere, bandes, dedans, oreilles
+from zones_outils import VERS_SOLEIL
 from zones_tuileries_feuil import _simplifier
 
 # façades du relevé : point de départ, point d'arrivée (l'avenue est à gauche en allant de l'un à l'autre), pièce, point intérieur du bâtiment
-PALAIS = [((-450.2, -214.1), (-494.3, -101.9), PA.petit, (-430.0, -150.0), 14.9), ((-591.1, -92.7), (-516.8, -282.7), PA.grand, (-610.0, -200.0), 19.0)]
+PALAIS = [((-450.2, -214.1), (-494.3, -101.9), PA.petit, (-430.0, -150.0), 14.9), ((-591.1, -92.7), (-516.8, -282.7), GP.grand, (-610.0, -200.0), 19.0)]
 
 
 def construire(nom, fiche):
@@ -20,7 +28,40 @@ def construire(nom, fiche):
 
 
 class Champs(B.Brouillon):
+    def place(self, q, T=None): return Repere(T or self.T, q['x'], q['y'], math.radians(q.get('cap', 0)), self.solide)
+
+    def statue(self, nom, fab, q, z, ech, ray):
+        """Un bronze en copie (matière des statues du jardin), posé à `z` m ; il se retire à 110 m."""
+        self.bronzes = {**getattr(self, 'bronzes', {}), nom: fab}; self.poses['b-' + nom] = [q['x'], z, -q['y'], math.radians(q['cap']), ech]; self.prendre(q['x'], q['y'], ray)
+        self.mobilier.append(['statue', q['x'], q['y'], round(math.radians(q['cap']), 2), nom]); self.ombre(q['x'], q['y'], 0.5, 0.5, z + 1.7 * ech, 0.8)
+
+    def p_marcheur(self, q): MA.poser(self, q)
+
+    def p_clemenceau(self, q): z = JC.rocher(self.place(q), self.place(q).solide); self.statue('clemenceau', SC.clemenceau, q, z, SC.ECH_CLEMENCEAU, 3.6); self.ombre(q['x'], q['y'], 2.0, 2.0, 1.2, 0.85); self._parterre(self.place(q))
+
+    def _parterre(self, R):
+        """Le massif de fleurs rouges au pied du rocher, côté place : trois rangs serrés, bas, qui arrêtent."""
+        for i in range(5):
+            u = 3.5 + 0.36 * i; h = 0.34 + 0.08 * (i % 2)
+            for s in (-1, 1):
+                n = R.v(s, 0); q = 0.75 + 0.3 * max(0.0, n[0] * VERS_SOLEIL[0] + n[1] * VERS_SOLEIL[1]); P = [(*R.p(u + s * 0.3, -4.0), 0), (*R.p(u + s * 0.3, 4.0), 0), (*R.p(u, 4.0), h), (*R.p(u, -4.0), h)]
+                self.G.face(P, (*n, 0.8), uv=[FE.uv('fleurs', a + i * 1.7, t) for a, t in ((0, 0), (8, 0), (8, 1), (0, 1))], color=[[1.6 * q, 0.62 * q, 0.5 * q]] * 4)
+        for v in (-1, 1): a, b = R.p(3.2, v * 4.0), R.p(5.2, v * 4.0); self.G.bande(a, b, 0, 0.36, 'fleurs', [1.4, 0.55, 0.45], (*R.v(0, v), 0))
+        R.solide(4.2, 0, 1.0, 4.0, 'zone-borne', 0.5); self.prendre(*R.p(4.2, 2.2), 2.4); self.prendre(*R.p(4.2, -2.2), 2.4)
+
+    def p_coq(self, q):
+        """La grille du Coq et la haie du jardin de l'Élysée, derrière elle, qui ferme jusqu'au bord de la carte."""
+        R = self.place(q, self.F); c = q['cote']; JC.grille_du_coq(R, R.solide, c); y1 = self.p.y1 - q['y']; self.prendre(q['x'], q['y'] + 3, 6.0)
+        for s in (-1, 1):
+            a, b = R.p(s * 3.4, 1.3), R.p(s * c, 1.3); B.buis(self.G, a, b, 0.7, 3.1, 'ab'); B.buis(self.G, R.p(s * (c + 0.1), 0.2), R.p(s * (c + 0.1), y1), 0.5, 3.1, 'a'); R.solide(s * (c + 0.1), y1 / 2, 0.55, y1 / 2, 'zone-borne', 3.0)
+        R.solide(0, y1 / 2, c, y1 / 2, 'zone-borne', 3.0)
+
+    def p_marigny(self, q): JC.marigny(self.place(q))
+
+    def p_vasque(self, q): R = self.place(q); JC.vasque(R); SC.verser_dans(R, SC.assise(1), 0, 0, 2.75, 0, 0.95, SC.VERDET); R.solide(0, 0, 0.9, 0.9, 'zone-pavillon', 3.0)
+
     def immeubles_parc(self):
+        for q in self.st.get('pieces', []): getattr(self, 'p_' + q['piece'])(q)
         tous = self.p.immeubles; palais = [next(i for i, (c, _) in enumerate(tous) if dedans(c, *q[3])) for q in PALAIS]
         # sans la tourelle de l'angle nord-est du Grand Palais (3 m) : ses redents gardaient une poche où l'on butait sur rien
         for (a, b, piece, _, h), i in zip(PALAIS, palais):
@@ -64,12 +105,14 @@ class Champs(B.Brouillon):
         for p, q in zip(c, c[1:] + c[:1]):
             L = math.dist(p, q); m = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
             if L < 0.5 or self._avance(m, a, b) > -2.5: continue
-            R = Repere(self.T, *q, math.atan2(p[1] - q[1], p[0] - q[0]), self.solide); n = int(L / 5.5)          # contour direct : le dehors est à gauche de q vers p
-            if any(self.p.ici(*v, -60) for v in (p, q)): PA.mur(R, 0, L, 0, h - 1.4, 0.0, [((i + 0.5) * L / n, 2.2, 3.4, h - 5.0, True) for i in range(n)], 0.4, nb=4); R.bloc(-0.3, -0.5, L + 0.3, 0.5, h - 1.4, h, PA.CLAIRE, 'hbnoe')
+            R = Repere(self.T, *q, math.atan2(p[1] - q[1], p[0] - q[0]), self.solide); n = int(L / 7.0)          # contour direct : le dehors est à gauche de q vers p
+            if any(self.p.ici(*v, -40) for v in (p, q)): PA.mur(R, 0, L, 0, h - 1.4, 0.0, [((i + 0.5) * L / n, 2.2, 3.4, h - 5.0, True) for i in range(n)], 0.4, nb=4); R.bloc(-0.3, -0.5, L + 0.3, 0.5, h - 1.4, h, PA.CLAIRE, 'hbnoe')
             R.solide(L / 2, -0.4, L / 2, 0.45, 'zone-pavillon', h)
         for t in oreilles(c): self.T.plan([(*c[i], h - 0.4) for i in t], (142, 148, 150), (0, 0, 1))
 
     def _matieres(self, mailles, textures, mats, copies):
         super()._matieres(mailles, textures, mats, copies)
+        if not any(m['nom'] == 'z-statue' for m in mats): mats.append(dict(nom='z-statue', base='bois-arbre', tex={'uEcorce': 'grain'})); textures.append(dict(nom='grain', l=256, h=256, c=1, data=ST.grain(), rep=1, aniso=2))
+        for k, fab in getattr(self, 'bronzes', {}).items(): mailles.append(modele('b-' + k, 'z-statue', lambda m, fab=fab: SC.bronze(m, fab))); copies.append(dict(nom='i-b-' + k, modele='b-' + k, mat='z-statue', niveaux=[['', 110.0]], poses=self.poses['b-' + k]))
         for t in textures:                                                       # la feuille du sol au pas de 4 niveaux sur 256 : son grain le cache, et elle pèse un dixième de moins
             if t['nom'] == 'sol': t['data'] = t['data'].translate(bytes(min(255, (v + 2) // 4 * 4) for v in range(256)))

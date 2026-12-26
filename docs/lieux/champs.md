@@ -26,6 +26,20 @@ Cotes et sources : `docs/details-champs.md`. Première sortie à l'ouest de la p
 Liste : `tools/lieux/champs/notables.json`. **Reconnus en jeu** : Petit Palais, chevaux de Marly, Arc de triomphe au bout de l'axe.
 - **Grand Palais** : colonnade, mosaïque et nef de verre y sont ; le porche est faux (trois arches, alors que le vrai est droit, à colonnes, entre deux massifs à groupes sculptés).
 - **Pont doré** : pylônes nus à bloc jaune, sans figures ni candélabres ; ramenés à x -509, ils se dressent devant les porches vus d'en face.
-- **Absents** : théâtre Marigny (un front d'immeubles inexistant à sa place), grille du Coq, Clemenceau, de Gaulle, mémorial Jean Moulin. **Méconnaissables** : les quatre pavillons des jardins, les trois bassins sans vasque. Ordre : B864, puis B865.
+- **Absents** : théâtre Marigny (un front d'immeubles inexistant à sa place), grille du Coq, Clemenceau, de Gaulle, mémorial Jean Moulin. **Méconnaissables** : les quatre pavillons des jardins, les trois bassins sans vasque. Ordre : B864 (fait, T562), puis B865.
 - **Œuvres encore protégées, au propriétaire de décider** : Bouquet of Tulips (-326 ; -161) et `Salon` (-170 ; -83), artistes vivants ; de Gaulle et le mémorial Jean Moulin, sculpteurs morts en 2020 et 2013.
 - **Photos** : Panoramax, liens dans la liste. Wikimedia a refusé presque toutes les demandes (429) ; les traits donnés de mémoire portent une `note`.
+
+## T562, les notables dessinés (26 déc.)
+
+D'après des photos Panoramax (liens dans `notables.json`), regardées et non gardées. Pièces posées par `style.pieces` de la fiche.
+- **Grand Palais** (`commun/grand_palais.py`) : porche droit de trois baies à colonnes jumelées, deux massifs à niche sculptée et groupe au faîte, quadriges de bronze aux deux angles, pignon à arc de fer. Volumes calés sur l'emprise relevée.
+- **Pont** (`client/src/decor/pont-or.ts`, dans la page) : quatre pylônes à colonnes et chevaux ailés dorés, candélabres, arche d'acier, culée de 75 m (`docs/details-champs.md`, écarts). Reste local : aucun autre objet de `lointain.ts` n'a bougé, sauf les deux faux fronts d'immeubles à la place de Marigny, devenus des arbres.
+- **Marigny, grille du Coq, bassins** (`commun/jardins_champs.py`) : la grille est fermée, on ne la passe pas. Les trois bassins (B865) ont la même vasque.
+- **Statues** (`commun/sculptures.py`, `commun/marcheur.py`) : copies d'un modèle, fondues à 110 m ; elles arrêtent, comme le massif de fleurs.
+- **Retirer de Gaulle** : ôter la ligne `marcheur` de `style.pieces` dans `tools/lieux/champs/fiche.json`, puis son édifice de `notables.json`, son essai dans `client/test/champs.test.mjs` et `marcheur.py`, et rebâtir le paquet, version montée.
+- **Piège** : la verrière tournée contre le soleil ne reçoit que le ciel et vire au bleu ; `_verre` (`palais.py`) l'éclaircit.
+- **Place prise** : colonnes à 7 pans et travées des flancs tous les 7 m (au lieu de 5,5) pour tenir sous 60 000 triangles.
+
+**Mesures v2** : @MES@
+**Limites** : sculptures en silhouettes ; fronton et entrée de Marigny, canne de Clemenceau, figures des bassins de mémoire. Restent (B865) les quatre pavillons, Jean Moulin, et deux œuvres d'artistes vivants à décider.
