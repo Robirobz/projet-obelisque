@@ -2,10 +2,11 @@
 // l'eau et la pierre sont celles de la place, ce que le lointain dessinait au même endroit est remplacé.
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { SEINE_EST } from '../src/decor/sud';
+import { SEINE_EST, sud } from '../src/decor/sud';
+import { Decor } from '../src/decor/contexte';
 import { RIVE_LOIN, riveLoin, trianglesRive } from '../src/decor/rive-loin';
 import { charger, marcher, preparer } from './lieu/index.mjs';
-import { place } from './lieu/monde.mjs';
+import { faussePage, place } from './lieu/monde.mjs';
 
 const lieux = {}; const lire = async nom => lieux[nom] ??= await (async () => { const { cat, paquet } = await charger(nom); return { cat, paquet, k: preparer(cat, paquet) }; })();
 const pris = (k, g, x, y) => g[k.G.c(x, y)] === 2;
@@ -61,10 +62,19 @@ it('le front lointain de la rive gauche s\'efface avec son interrupteur, et lui 
   // deux carrés : l'un dans le rectangle, l'autre devant (arbres et parapet de la rive)
   const g = new THREE.BufferGeometry(), y0 = RIVE_LOIN.y[1], carre = y => [500, 0, -y, 510, 0, -y, 510, 9, -y]; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([...carre(y0 - 5), ...carre(y0 + 5)]), 3)); g.setIndex([0, 1, 2, 3, 4, 5]);
   const scene = new THREE.Scene(), ville = new THREE.Mesh(g, new THREE.MeshBasicMaterial()); ville.name = 'lointain-ville'; let appele = 0; ville.onBeforeRender = () => { appele++; }; scene.add(ville); riveLoin(scene);
+  // un maillage vide au matériau simple compte un appel de dessin : liste de matériaux, aucun groupe
+  { const m = scene.getObjectByName('rive-loin'); expect(Array.isArray(m.material)).toBe(true); expect(m.geometry.groups.length).toBe(0); }
   const rive = scene.getObjectByName('rive-loin'), image = () => { ville.onBeforeRender(); return [...g.index.array]; };
   expect(image()).toEqual([0, 1, 2, 3, 4, 5]); rive.visible = false; expect(image()).toEqual([0, 0, 0, 3, 4, 5]); rive.visible = true; expect(image()).toEqual([0, 1, 2, 3, 4, 5]); rive.userData.zc = 1; expect(image()).toEqual([0, 0, 0, 3, 4, 5]); expect(appele).toBe(4);
 });
 it('la ville lointaine a bien un front à effacer derrière celui des lieux', () => { const v = place().find(p => p.nom === 'lointain-ville'); expect(trianglesRive(v.geo).length).toBeGreaterThan(100); });
+
+it('sur la place, le mur d\'en face descend sous l\'eau jusqu\'au bout du fleuve', () => {
+  const avant = { document: globalThis.document, location: globalThis.location }, scene = new THREE.Scene(), d = new Decor(scene, null); globalThis.document = faussePage(); globalThis.location = { search: '' };
+  try { d.skyTex = new THREE.CanvasTexture(document.createElement('canvas')); d.sunDir = new THREE.Vector3(-0.6, 0.5, 0.6).normalize(); sud(d); } finally { Object.assign(globalThis, avant); }
+  scene.updateMatrixWorld(true); const bornes = n => new THREE.Box3().setFromObject(scene.getObjectByName(n) ?? new THREE.Object3D()), eau = bornes('t38-seine'), quai = bornes('quai-est');
+  expect(eau.isEmpty() || quai.isEmpty()).toBe(false); expect(quai.max.x).toBeCloseTo(eau.max.x, 0); expect(quai.min.y).toBeLessThan(eau.min.y);
+});
 
 describe('la rive gauche', () => {
   /** Point le plus haut de ce que le lieu dessine dans un rectangle du jeu. */

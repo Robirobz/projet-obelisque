@@ -37,7 +37,7 @@ export async function charger(nom) {
 }
 
 // faux canevas : le lointain et les palais de la place se construisent sans navigateur (leurs textures ne sont pas lues ici)
-function faussePage() {
+export function faussePage() {
   const g = new Proxy({}, { get: (_t, k) => k === 'getImageData' || k === 'createImageData' ? (_x, _y, w = 1, h = 1) => ({ data: new Uint8ClampedArray(Math.max(4, w * h * 4)) })
     : k === 'createLinearGradient' || k === 'createRadialGradient' || k === 'createPattern' ? () => ({ addColorStop() {} }) : k === 'measureText' ? () => ({ width: 1 }) : () => {}, set: () => true });
   return { createElement: () => ({ width: 0, height: 0, style: {}, getContext: () => g, addEventListener() {} }) };
