@@ -26,8 +26,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T490 | **The Louvre** (owner, 26 Dec): from the garden, rue de Rivoli and the quays; courts, real sculptures. Steps T490–T509: `docs/lieux/louvre.md` | doing | orchestrator | Branch `claude/adoring-faraday-yehoyk` |
-| T492 | **Sculptures du Louvre** (« utilise aussi les vraies sculptures ») | review | builder | Reste et décision du propriétaire : `docs/lieux/louvre.md` |
+| T490 | **The Louvre** (owner, 26 Dec), steps T490–T509: `docs/lieux/louvre.md` | doing | orchestrator | `claude/adoring-faraday-yehoyk` |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T455 | **Join `augustin` to the boulevard**, then its façades, church and life | doing | builder-visual | After T451, T452 and T454 |
 | T530 | **Department stores from recent photos**: façades, look-alike signs, lit windows one can look into (owner, 26 Dec) | doing | builder-visual | Was T481 in the commits; survey done |
