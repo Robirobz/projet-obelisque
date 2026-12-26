@@ -30,10 +30,8 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T551 | **Boulevard finishing**: visible barrier, ghost building, leaf shreds, cut signs, dresses | doing | builder-visual | Review of 26 Dec |
 | T556 | Split `royale` at the Madeleine | doing | builder | Before its shops |
 | T557 | Real shops: Havre, then the other places | todo | builder-visual | |
-| T554 | **Cercle national des armées**, place Saint-Augustin, from photos (owner, 26 Dec) | doing | builder-visual | `augustin` |
 | T558 | **Notables around the square** (T555): US embassy, Rivoli front, Saint-Florentin, Orsay, Invalides | todo | builder-visual | East corners after PR #252 |
 | T557 | Real shops: the other places | todo | builder-visual | After T553 |
-| T554 | **Cercle national des armées**, place Saint-Augustin, from photos (owner, 26 Dec) | review | builder-visual | `augustin` v4 (`docs/lieux/augustin.md`) |
 | T558 | **Notables around the square** (T555): US embassy, Rivoli front, Saint-Florentin, Orsay, Invalides | todo | builder-visual | `tools/lieux/concorde/notables.json` |
 | T559 | **Split `haussmann`**, then Société générale seat, Lafayette Maison | todo | builder | After T551 |
 | T562 | **`champs`: Grand Palais porch, bridge, Marigny, statues** (B864) | doing | builder-visual | |
