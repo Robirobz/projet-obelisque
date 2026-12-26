@@ -9,7 +9,7 @@ import numpy as np
 import facade_relief as FR
 import facades as FC
 import zones_royale_facades as A
-from zones_outils import VERS_SOLEIL, trancher
+from zones_outils import VERS_SOLEIL, Maille, ReliefRenvoi, trancher
 
 AL, AH = A.AL, A.AH
 Z_TON, H_TON, H_CLAIR = A.Z_SUD, 1.5, 1.22                                       # cinq tons de pierre : 1,5 m d'atlas pour un étage, le haut à l'ombre
@@ -31,7 +31,7 @@ def bande_maisons(T):
 
 
 class Maisons(FC.Facades):
-    def __init__(self, *a, **k): super().__init__(*a, **k); self.fronts = 0; self.perces = 2; self.second_ton = self.souche_fine = False; self.balcons = ((1, 4),); self.civils = set()
+    def __init__(self, *a, **k): super().__init__(*a, **k); self.fronts = 0; self.perces = 2; self.second_ton = self.souche_fine = False; self.balcons = ((1, 4),); self.civils = set(); self.vitrines, self.vides = [], []
 
     def mats(self):
         # le second ton reste au catalogue des matières : le repli d'un lieu voisin (raccord.py) le lit
@@ -124,7 +124,7 @@ class Maisons(FC.Facades):
             f = lambda a, b, za, zb, pr: face([(a, za), (b, za), (b, zb), (a, zb)], [(u0 + (a - q0) / fx, Z_VITRINE + za / fz), (u0 + (b - q0) / fx, Z_VITRINE + za / fz), (u0 + (b - q0) / fx, Z_VITRINE + zb / fz), (u0 + (a - q0) / fx, Z_VITRINE + zb / fz)], pr)
             f(q0, q1, ba, z1, av); f(q0, q1, 0, so, av); f(q0, q0 + m, so, ba, av); f(q1 - m, q1, so, ba, av); f(q0 + m, q1 - m, so, ba, -rec)
             tableaux(F, q0 + m, q1 - m, so, ba, rec, c, av); F.plan([p(q0 + m, -rec, so), p(q1 - m, -rec, so), p(q1 - m, av, so), p(q0 + m, av, so)], c, (0, 0, 1))
-        avant = -1; dessins = []; tenus = P.o, F.o
+        avant = -1; dessins = []; tenus = P.o, F.o; hauts = []
         if fixe: P.o = F.o = None
         for im, (sa, sb, h, ne, genre, ton) in enumerate(maisons):
             r = np.random.RandomState(graine * 101 + im * 17 + 5); l = sb - sa; ordre = {'h': (0, 2, 1), 'a': (0, 1, 2), 'l': (1, 0, 2), 'r': (2, 0, 1), 't': (2, 0, 1), 'c': (0, 2, 1), 'm': (0, 2, 1)}[genre]; d = int(ton) if fixe else next(q for q in ordre if q != avant); avant = d; dessins.append(d)
@@ -144,7 +144,17 @@ class Maisons(FC.Facades):
                 if b - a < 0.02: return
                 for za in np.arange(0, haut, 1.3): zb = min(haut, za + 1.3); pan(a, b, za, zb, a % 11, a % 11 + b - a, Z_REFEND + 0.01, Z_REFEND + (zb - za) - 0.01)
                 boite(P, a, b, 0, 0.5, 0.06, tuple(int(v * 0.88) for v in pi), 'h')
-            b, deb = (n, sb) if genre == 'm' else (0, sa)
+            b, deb = (n, sb) if genre == 'm' else (0, sa); prises = [v for v in self.vitrines if v[0] < sb - 0.3 and v[1] > sa + 0.3]
+            if prises: tenu, P, F, M.soleil, M.ombre = (P, F, M.soleil, M.ombre), ReliefRenvoi(None), ReliefRenvoi(None), Maille(M.soleil.attrs, M.soleil.fixes), Maille(M.soleil.attrs, M.soleil.fixes)      # T553 : le rez-de-chaussée d'avant est tiré au sort, donc les étages ne changent pas, mais pas dessiné
+            def entre(u, v, bois):
+                """T553 : entre deux boutiques de la fiche, la porte de l'immeuble s'il y a la place, une devanture ordinaire au-delà, sinon le mur."""
+                l = v - u; sc = u + min(l / 2, 1.5); dp, zp = 0.95, min(3.4, haut - 0.36)
+                if l < 2.4: return pile(u, v)
+                pile(u, sc - dp); pan(sc - dp, sc + dp, zp, haut, 0.0, 2 * dp, Z_REFEND + 0.9, Z_REFEND + 1.28); q = (6 + (im + graine) % 2) * L_VITRINE; boite(P, sc - 1.15, sc + 1.15, 0, 0.17, 0.14, (176, 170, 158), 'h')
+                face([(sc - dp, 0), (sc + dp, 0), (sc + dp, zp), (sc - dp, zp)], [(q + 0.02, Z_VITRINE), (q + L_VITRINE - 0.02, Z_VITRINE), (q + L_VITRINE - 0.02, Z_VITRINE + H_VITRINE - 0.02), (q + 0.02, Z_VITRINE + H_VITRINE - 0.02)], -0.24); tableaux(P, sc - dp, sc + dp, 0, zp, 0.24, pc, 0.1); boite(P, sc - dp - 0.32, sc + dp + 0.32, zp + 0.2, zp + 0.32, 0.34, pc, 'bj')
+                u = sc + dp; k = int((v - u - 0.5) / 3.0); w_ = (v - u) / k - 0.5 if k else 0.0
+                for j in range(k): a = u + 0.5 * (j + 1) + w_ * j; pile(a - 0.5, a); devanture(a, a + w_, min(3.7, haut - 0.08), bois); pan(a, a + w_, min(3.7, haut - 0.08), haut, 0.0, w_, Z_REFEND + 0.9, Z_REFEND + 1.28)
+                if not k: pile(u, v)
             while b < n:
                 k = 2 if not arcs and genre != 'c' and b + 1 < n and porte not in (b, b + 1) and r.rand() < 0.5 else 1; a0, a1 = sa + b * w, sa + (b + k) * w; sc = (a0 + a1) / 2; bois = (bois + r.randint(1, 4)) % 6 if r.rand() < 0.45 else bois
                 if b == porte: boite(P, sc - 1.15, sc + 1.15, 0, 0.17, 0.14, (176, 170, 158), 'h')   # marche de pierre : à 1,2 m du bord de l'aire, un vantail en creux ne suffit pas à expliquer l'arrêt
@@ -168,6 +178,9 @@ class Maisons(FC.Facades):
                     deb = sc + ds
                 b += k
             pile(deb, sb)
+            if prises:
+                P, F, M.soleil, M.ombre = tenu; hauts.append((sa, sb, haut)); e = sa
+                for u, v in [(max(sa, u), min(sb, v)) for u, v, _ in prises] + [(sb, sb)]: entre(e, u, bois); e = v
             # --- étages percés, jusqu'au deuxième
             lu = lambda k, dz: A.RDC + lus[k] * A.ETAGE + dz; filants = [k for k in range(ne) if lus[k] in FR.BALCON[d]]
             for k in range(bas):
@@ -217,4 +230,7 @@ class Maisons(FC.Facades):
                 hs = f + 1.4 + 1.3 * r.rand(); ql = [p(s - 0.4, -rec - 0.3, 0), p(s + 0.4, -rec - 0.3, 0), p(s + 0.4, -rec - 3.0, 0), p(s - 0.4, -rec - 3.0, 0)]; teinte = FC.BRIQUE if r.rand() < 0.6 else pi
                 for i, v in enumerate((N, G, (-nx, -ny, 0), D)): F.plan([(*ql[i][:2], f - 0.6), (*ql[(i + 1) % 4][:2], f - 0.6), (*ql[(i + 1) % 4][:2], hs), (*ql[i][:2], hs)], teinte, v)
                 c = p(s, -rec - 1.1, 0); F.prisme(c[0], c[1], 0.2, 0.15, hs, hs + 0.6, 3, (172, 124, 100))
+        self.vides = [(u, v, min(h for a, b, h in hauts if a < v - 0.3 and b > u + 0.3), cle) for u, v, cle in self.vitrines]      # T553 : une boutique à cheval sur deux maisons s'arrête sous l'entablement le plus bas, le mur de chacune monte au-dessus
+        for u, v, h, _ in self.vides: [pan(max(a, u), min(b, v), h, k, 0.0, min(b, v) - max(a, u), Z_REFEND + 0.01, Z_REFEND + 0.01 + min(1.28, k - h)) for a, b, k in hauts if a < v - 0.3 and b > u + 0.3 and k - h > 0.03]
+        self.mur_nu = lambda a, b, z0, z1: [pan(a, b, z, min(z1, z + 1.3), a % 9, a % 9 + b - a, Z_REFEND + 0.01, Z_REFEND - 0.01 + min(1.3, z1 - z)) for z in np.arange(z0, z1 - 0.02, 1.3)]
         P.o, F.o = tenus; return dessins

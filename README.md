@@ -93,7 +93,7 @@ Règles communes : `CLAUDE.md` ; tâches ouvertes : `PLAN.md` ; tâches finies e
 Le code et les visuels faits dans ce dépôt sont sous licence MIT (`LICENSE`). Ce qui vient de tiers garde sa propre licence, détaillée dans « Crédits » : le plan et le mobilier tirés d'OpenStreetMap (ODbL, dont `shared/map-data.ts` et `tools/map/concorde.json`), les données de la Ville de Paris (ODbL elles aussi, dont `shared/marks-data.ts`, `shared/furniture-data.ts` et `tools/map/data-details/`), les modèles Microsoft Rocketbox (MIT, © Microsoft), les corps, animations et photos en CC0.
 
 ## Crédits
-**Enseignes** — les noms et emblèmes des grands magasins du boulevard Haussmann sont inventés et dessinés pour ce jeu (`tools/lieux/commun/enseignes.py`) : enseignes inventées, sans lien avec des marques existantes.
+**Enseignes** — les noms et emblèmes des grands magasins du boulevard Haussmann et des commerces des rues sont inventés et dessinés pour ce jeu (`tools/lieux/commun/enseignes.py`, `enseignes_rue.py`) : enseignes inventées, sans lien avec des marques existantes.
 
 **Plan de la place** — dimensions et positions (terre-plein, anciens fossés, fontaines, pavillons, balustrades, colonnes rostrales, candélabres, feux, arbres, façades, quai et pont) : © les contributeurs d'OpenStreetMap, données sous licence ODbL (https://www.openstreetmap.org/copyright). Extraction : `tools/map/extract.py` ; le fichier dérivé `shared/map-data.ts` et `tools/map/concorde.json` restent sous ODbL. Le téléchargement brut n'est ni versionné ni embarqué.
 
@@ -102,6 +102,8 @@ Le code et les visuels faits dans ce dépôt sont sous licence MIT (`LICENSE`). 
 **Fond de la carte du joueur (T471)** — contour de Paris, jardin du Luxembourg et jardin des Plantes : © les contributeurs d'OpenStreetMap (ODbL) ; voies, voies d'eau, espaces verts et îlots : © Ville de Paris, opendata.paris.fr, jeux `voie`, `plan-de-voirie-voies-deau`, `espaces_verts`, `plan-de-voirie-emprises-ilots-prives` (ODbL). Simplifiés par `tools/map/carte.py` dans `client/src/jeu/carte-data.ts` ; les relevés bruts ne sont pas versionnés.
 
 **Arbres de la rue Tronchet (T382) et du boulevard Haussmann jusqu'à la place Saint-Augustin (T454)** — positions et hauteurs : © Ville de Paris, opendata.paris.fr, jeu `les-arbres`, licence ODbL ; le relevé brut n'est pas versionné.
+
+**Bas des Champs-Élysées et avenue Winston-Churchill (T490)** — plan, bâtiments, voies et mobilier : © les contributeurs d'OpenStreetMap (ODbL) et © Ville de Paris, opendata.paris.fr (ODbL) ; le relevé brut n'est pas versionné.
 
 **Boulevard Haussmann vers l'ouest et place Saint-Augustin (T454, T470)** — hauteurs des immeubles et des monuments : © IGN, BD TOPO®, Licence Ouverte 2.0 (https://geoservices.ign.fr/bdtopo) ; le relevé brut n'est pas versionné.
 

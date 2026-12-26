@@ -180,7 +180,7 @@ Treize petites familles debout devant dix vitrines du front nord, celles que le 
 
 ## T551, finitions d'après la relecture du 26 déc.
 
-Paquets `haussmann` v10, `augustin` v4, `havre` v8, `tronchet` v10, `royale` v23, à bâtir dans l'ordre `augustin` et `havre`, `haussmann`, `tronchet`, deux tours.
+Paquets `haussmann` v10, `augustin` v5, `havre` v8, `tronchet` v11, `royale` v23.
 
 - **Barrières de porte** (`raccord.py`, `barriere`, toutes les portes de zone à zone) : une planche rouge et blanche de 35 cm à la place de la lisse haute et de deux barreaux. Grises, elles se confondaient à 35 m avec un passage piéton. Autant de triangles qu'avant.
 - **Immeuble fantôme** : ni brume ni matière, une face manquante. Une façade nue qui ferme une rue au bord du cadre (`bouts`) n'a pas d'immeuble derrière elle ; son pignon ne commençait qu'à la corniche, et l'horizon peint, bleu, se voyait dessous. Il descend au sol si la façade est seule (`isole`), à 12 m sinon, comme les autres. Cherché par script depuis toute l'aire (coupes à 8, 14 et 23,5 m, un rayon par demi-degré) : place Saint-Augustin, 328 vues d'un toit flottant vers (-444 ; 1068) et 102 vers (-672 ; 768) ont disparu ; `t551-finitions.test.mjs` garde la vue signalée.
@@ -190,4 +190,4 @@ Paquets `haussmann` v10, `augustin` v4, `havre` v8, `tronchet` v10, `royale` v23
 - **Clôtures** (`jointes`) : deux barrières bout à bout, coupées sur moins de 1,3 m au bord de deux boîtes de l'aire, se rejoignent ; devant l'Opéra ce trou de 80 cm ne se franchissait pas. Dans le même alignement seulement : à un angle, une clôture étirée pivotait et laissait des arrêts sans rien de dessiné (`marche-mur-invisible`).
 - **Vue lointaine** : `voisin.zone` de `augustin` va jusqu'à x 163 ; à 160, `au_loin` laissait tomber un triangle du pignon et le toit flottait encore, porte fermée.
 - **Façades seules** : 16 m de profondeur au lieu de 12, sinon une fente d'horizon restait à droite du pignon.
-- **Mesures** : `haussmann` 1 900 760 octets, 59 930 triangles au pire, 40 appels, 23,7 Mio de textures ; `augustin` 1 953 540, 57 307, 33, 20,8 ; `havre` 1 650 172, 56 379, 32, 21,6 ; `tronchet` 1 537 184, 47 898, 37, 20,0 ; `royale` 1 882 332, 57 589, 31, 21,8 (rebâti, il prend le masque de façade au quart de T530).
+- **Mesures**, avec les commerces de T553 et le Cercle de T554 (octets, triangles au pire, appels, Mio de textures) : `haussmann` 1 897 992, 59 797, 40, 23,7 ; `augustin` 2 046 040, 59 058, 33, 23,0 ; `havre` 1 650 172, 56 379, 32, 21,6 ; `tronchet` 1 773 868, 50 976, 39, 23,6 ; `royale` 1 882 332, 57 589, 31, 21,8 (23,8 avant : il prend le masque de façade au quart de T530). Téléchargement de tous les paquets : 16 507 758 octets.
