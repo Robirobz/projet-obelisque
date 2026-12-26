@@ -33,7 +33,7 @@ Lecture retenue : les vraies œuvres (pyramide, arc, chevaux, cavalier, statues)
 | T499 | Raccords : `carree` → `louvre` → `carrousel` → `tuileries` v20, `auFond`, **livraison 1** |
 | T500 | **Fait.** Moteur : portes en graphe (`liens`), chaîne sans murs (`sansPlace` ≥ 180), boucle d'essai. À déclarer et à dessiner par `louvre`, `rivoli`, `quai` et `carrousel` : `moteur.md`, « Gates as a graph » et « A chain without walls ». Limites : aucune vue de rendu, aucun vrai lieu n'a encore de lien |
 | T501 | **Fait, à relire.** `GATES` rangs 3 (105 ; 165,2) et 4 (105 ; -165,2), fermées tant qu'aucun lieu ne les déclare ; mur percé, chaussées, passages, barrières, rues derrière (Rivoli dans `rivoli-loin`, quai dans `quai-loin`) ; B844 corrigé. `rivoli` et `quai` : `porte: 3` et `porte: 4` ; `quai` remplace `quai-loin`. Limites : chaussée sud-est et passages supposés ; temps d'image et iPhone non vérifiés |
-| T502 | **Étape 1 à relire.** `rivoli` (de la place à la rue d'Alger) et `rohan` (jusqu'aux guichets), hors jeu, volumes, lumière, sol et façades : « État de la rue de Rivoli » |
+| T502 | **Étapes 1 et 2 à relire** (`review`). `rivoli` (de la place à la rue d'Alger) et `rohan` (jusqu'aux guichets), hors jeu : volumes, commerces, palais, rue : « État de la rue de Rivoli ». Reste B876 |
 | T503 | **Étape 1 à relire.** `quai` (de la place à mi-terrasse du Bord de l'Eau) et `galerie` (jusqu'aux guichets du Carrousel), hors jeu, volumes, lumière, sol et façades : « État des quais » |
 | T504 | Raccords de la boucle, mesures, **livraison 2** |
 
@@ -60,15 +60,20 @@ Construit par `tools/lieux/commun/louvre.py` (plan, sol, aires, pose, statues, v
 - Frontons des croisées tous triangulaires, comme sur les photos de la cour (et non alternés).
 - Reste : reliefs des frontons et cariatides dessinés, pas copiés des vrais ; candélabres un peu simples ; ailes de la place sans statues ni reliefs ; dehors des guichets peint ; pyramide inversée en cuvette de 40 cm (le sol du jeu n'a pas de trou) ; foule limitée à 150 passants par le moteur, loin de celle des photos ; nuit et temps d'image non regardés.
 
-## État de la rue de Rivoli (T502, étape 1 ; hors jeu)
+## État de la rue de Rivoli (T502, étape 2 ; hors jeu)
 
 `tools/lieux/commun/rivoli.py` (plan, sol, mobilier, aires : les deux lieux), `rue_arcades.py` (îlot à arcades, hôtel d'angle, aile du palais, guichets), `atlas_rivoli.py`, `jeanne.py`. Repère commun : (584,2 ; 187,89), cap -0,302° ; y vers l'est, x vers le jardin, 0 au nu des arcades. Essai : `t502.test.mjs`.
 
-- `rivoli` v1 : 982 328 octets, 33 684 triangles au pire, 30 appels, 17,9 Mio. `rohan` v1 : 1 170 856 octets, 44 681, 34 appels, 17,9 Mio (visés : 42 000 triangles et 26 appels : dépassés, sous les plafonds du contrôle).
+- MESURES
+- **Étape 2** : `galerie_rivoli.py` (commerces, portes, baies d'hôtel, bâches, travée par travée : `RANGS`), `mobilier_rivoli.py` (lampadaires à deux lanternes, métro, arrêts, vélos, trémie, colonne, drapeaux). Tableau : `../details-rivoli-commerces.md`. Essai : `t502-commerces.test.mjs`. Changer un commerce : sa ligne dans `C`, puis son tableau.
+- La devanture passe par `boutiques.py`, dont la feuille reçoit d'autres images (`plus`). Tout est à l'ombre de la galerie : une seule matière opaque et le verre, deux appels par lieu. L'enseigne est au fond ; de la rue c'est la **bâche en demi-lune** qui porte le nom.
+- L'aile du palais (`aile_rivoli`) est au relevé des photos : travées de 7,1 m, sans fronton. L'ancienne `aile` sert encore aux quais (T503).
+- La trémie de l'avenue est un vrai trou du sol (`sol_perce`) avec une rampe jusqu'à -5,7 m, derrière la barrière.
 - `rivoli-e…` serait pris pour une pièce de `rivoli` (préfixe `zone-rivoli-`) : le second lieu s'appelle `rohan`.
 - La rue du lointain est sortie de `lointain-ville` dans `rivoli-loin` (`lointain.ts`), au même plan et à la même corniche que les deux lieux, qui la remplacent.
 - Au raccord (T501, T504) : porte de `rivoli` au rang 3 de `GATES` ; `louvre` doit remplacer `zone-rohan-loin-louvre` et dessiner `porte-rohan` et `loin-rohan` au bout de ses guichets de Rohan ; exception `raccord` de `rohan` (dômes du Louvre lointain) ; `sansPlace` 0 à régler.
-- Supposés : hauteurs des façades, dessin des vitrines, tympans et frontons du palais. Simplifiés : bouche du souterrain Lemonnier peinte, rues de traverse fermées à 6 m, suite de la rue à plat au-delà de 20 m de la porte. Reste : terrasses et étals, kiosques, station, arrêts de bus, bas-reliefs et statues du palais, nuit.
+- Supposés : hauteurs des façades, dessins des vitrines, nom de quelques boutiques illisibles. Simplifiés : l'escalier du métro est peint (pas de creux), rues de traverse fermées à 6 m, suite de la rue à plat au-delà de 20 m de la porte.
+- **Reste (B876)** : hôtel Saint-Florentin au relevé (soubassement grillé, balustrade sur consoles), vraie place de la façade de Saint-Roch (posée en avant, vue de biais), nuit des vitrines à regarder. Pas de kiosque : aucun vu sur les photos. Pas d'abri de bus au nord : le trottoir n'a qu'un mètre.
 
 ## État des quais (T503, étape 1 ; hors jeu)
 

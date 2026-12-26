@@ -194,16 +194,16 @@ class Rue(PA.Palais):
             else:
                 e = 0.65; trous = [Q[c] for c in ('cave', 'rez', 'haut') if Q[c][2] >= bas]; q(e, bas, 2.3, H); q(4.8, bas, L - e, H); z = bas
                 for x0, x1, y0, y1 in trous:
-                    q(2.3, z, 4.8, y0); [q(a, y0, b, y1) for a, b in ((2.3, x0), (x1, 4.8)) if b - a > 0.05]; q(x0, y0, x1, y1, 0.42); z = y1; [self.flanc(F, s + x * k, 0, -0.42, y0, y1 - (1.25 if y0 == 3.55 else 0), g, 'nu', (0, 0, 0.12, 0.9)) for x, g in ((x0, 1), (x1, -1))]; self.plat(F, s + x0 * k, s + x1 * k, -0.42, 0, y0, 1, 'nu', (0, 0, 0.6, 0.12))
+                    q(2.3, z, 4.8, y0); [q(a, y0, b, y1) for a, b in ((2.3, x0), (x1, 4.8)) if b - a > 0.05]; q(x0, y0, x1, y1, 0.42); z = y1; self.plat(F, s + x0 * k, s + x1 * k, -0.42, 0, y1, -1, 'nu', (0, 0, 0.6, 0.12)); [self.flanc(F, s + x * k, 0, -0.42, y0, y1, g, 'nu', (0, 0, 0.12, 0.9)) for x, g in ((x0, 1), (x1, -1))]; self.plat(F, s + x0 * k, s + x1 * k, -0.42, 0, y0, 1, 'nu', (0, 0, 0.6, 0.12))
                 q(2.3, z, 4.8, H)
                 # niches, à cheval sur deux travées : une moitié de chaque côté
-                bons = [Q[c] for c in ('niche', 'niche2') if Q[c][2] >= bas]; plein = garnies(p); im = 'niche2' if i % 2 else 'niche'
-                for a, b, g in ((0.0, e, 1), (L - e, L, 0)):
+                bons = [Q[c] for c in ('niche', 'niche2') if Q[c][2] >= bas]; plein = garnies(p)
+                for a, b in ((0.0, e), (L - e, L)):
                     z = bas
-                    for _, _, y0, y1 in bons: q(a, z, b, y0); q(a, y0, b, y1, 0.0 if g else 0.0) if not (plein and 0 < i < n) else None; z = y1
+                    for _, _, y0, y1 in bons: q(a, z, b, y0); q(a, y0, b, y1) if not 0 < i < n else None; z = y1
                     q(a, z, b, H)
-                if plein and 0 < i < n:
-                    for j, (_, _, y0, y1) in enumerate(bons): c = 'niche2' if (i + j) % 2 else 'niche'; self.lame(F, s - e * k, s + e * k, y0, 0.02, y1, 0.02, c)
+                if 0 < i < n:
+                    for j, (_, _, y0, y1) in enumerate(bons): c = 'niche0' if not plein else 'niche2' if (i + j) % 2 else 'niche'; self.lame(F, s - e * k, s + e * k, y0, 0.02, y1, 0.02, c)
             for za, zb, d in ((3.12, 3.42, 0.16), (10.45, 10.8, 0.22), (16.4, 16.95, 0.62)):
                 if za > bas and r: self.lame(F, s, s + w, za - 0.3, 0.02, za, d - 0.04, case, (0, V(za - 0.3), 1, V(za))); self.lame(F, s, s + w, za, d, zb, d, case, (0, V(za), 1, V(zb))); self.lame(F, s, s + w, zb, d, zb + 0.001, 0, case, (0, V(zb) - 0.004, 1, V(zb)), vers=(0, 0, 1))
             if not comble: continue

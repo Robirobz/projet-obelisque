@@ -73,13 +73,13 @@ RANGS = {
     ('rivoli', 3): 'valmont valmont valmont valmont cavejardin p-bleu ladorinette.ladorinette h.mauricet H.mauricet h.mauricet h.mauricet h.mauricet H.mauricet H.mauricet h.mauricet h.mauricet h.mauricet h.mauricet h.mauricet p-fer angelotta.angelotta angelotta.angelotta angelotta.angelotta galiviani.galiviani galiviani.galiviani galiviani.galiviani p-bois senteurs p-vert melisandre.melisandre melisandre.melisandre p-vert B h h B cristaux.cristaux p-bois cristaux.cristaux cristaux.cristaux leparc',
     ('rohan', 0): 'paname paname bimbeloterie p-bois gentil.creme clartine clartine parfums p-vert virgule augustine p-bois feuillants.creme feuillants.creme feuillants.creme',
     ('rohan', 1): 'goupil change p-fer cadeaux lutece.creme lutece lutecienne.rose self.self tour.jaune tour.jaune p-bois albion.albion albion.albion H.albion albion.albion ourson ourson p-bleu tabac chic mabelle.mabelle p-rouge westerly p-noir gourmande.gourmande',
-    ('rohan', 2): 'bimbeloterie.rouge bimbeloterie.rouge auxfeuillants auxfeuillants p-bois manege.manege manege.manege manege.manege manege.manege',
+    ('rohan', 2): 'bimbeloterie.cadeaux bimbeloterie.cadeaux auxfeuillants auxfeuillants p-bois manege.manege manege.manege manege.manege manege.manege',
     ('rohan', 3): 'h h h p-verre H.regalia p-verre p-verre ocre ocre p-vert change palaissouvenirs palaissouvenirs bimbeloterie p-noir p-noir palaissouvenirs p-vert douceurs sucrerie louvreadeux galerie galerie clartine p-bois macadams macadams macadams macadams',
     ('rohan', 4): 'caniche caniche delutece delutece p-bois monpaname arcade p-bois ditelle ditelle bimbeloterie bimbeloterie p-noir oulala oulala arcades arcades p-noir popart.popart popart.popart sovanne p-bois dupalais belluxor belluxor belluxor belluxor'}
 # bâches : (toile, texte, couleur, genre, second texte)
 BACHES = {'dorette': ((44, 40, 38), 'Dorette', (250, 214, 60), 'main'), 'rouge': ((196, 44, 52), 'CAFÉ', CREME, 'baton'), 'smythe': (MARINE, 'SMYTHE & FILS', BLANC, 'baton'), 'theobrome': ((44, 43, 46), 'THÉOBROME', (232, 92, 62), 'plume'), 'rose': ((214, 60, 126), 'PARIS', BLANC, 'main'), 'opaline': ((232, 226, 212), 'OPALINE', (130, 104, 66), 'plume'),
           'souverain': ((240, 238, 232), 'LE SOUVERAIN', (40, 44, 64), 'plume'), 'ponant': ((92, 66, 50), 'LE PONANT', (236, 206, 140), 'plume'), 'senteurs': ((240, 238, 232), 'SENTEURS', NOIR, 'baton'), 'ladorinette': ((186, 208, 168), 'LADORINETTE', (150, 112, 52), 'plume'), 'mauricet': ((92, 148, 118), 'Le Mauricet', (232, 206, 130), 'plume'), 'angelotta': ((244, 240, 230), 'ANGELOTTA', (110, 84, 62), 'plume'),
-          'galiviani': ((242, 239, 230), 'GALIVIANI', (52, 66, 58), 'plume'), 'melisandre': ((112, 48, 38), 'MÉLISANDRE', (240, 206, 120), 'plume'), 'cristaux': ((238, 214, 130), 'CRISTAL', (110, 80, 40), 'plume'), 'creme': ((240, 234, 218), '', NOIR, 'plume'), 'self': ((48, 46, 48), 'SELF DU JARDIN', BLANC, 'baton'), 'jaune': ((238, 208, 112), 'CADEAUX', (110, 74, 40), 'plume'),
+          'galiviani': ((242, 239, 230), 'GALIVIANI', (52, 66, 58), 'plume'), 'melisandre': ((112, 48, 38), 'MÉLISANDRE', (240, 206, 120), 'plume'), 'cristaux': ((238, 214, 130), 'CRISTAL', (110, 80, 40), 'plume'), 'creme': ((240, 234, 218), '', NOIR, 'plume'), 'self': ((48, 46, 48), 'SELF DU JARDIN', BLANC, 'baton'), 'cadeaux': ((176, 40, 44), 'CADEAUX', CREME, 'baton'), 'jaune': ((238, 208, 112), 'CADEAUX', (110, 74, 40), 'plume'),
           'albion': ((40, 44, 50), 'SAINT-JOHN ALBION', (226, 226, 222), 'plume'), 'mabelle': ((44, 52, 116), 'PANAME', BLANC, 'baton'), 'gourmande': ((40, 92, 104), 'GOURMANDE', (250, 226, 160), 'plume'), 'manege': ((242, 238, 226), 'LE MANÈGE', (110, 82, 50), 'plume'), 'regalia': ((112, 30, 36), 'HÔTEL REGALIA', (240, 206, 130), 'plume'), 'popart': ((236, 234, 226), 'POP ART CAFÉ', (206, 66, 54), 'baton')}
 ER.RUE['brighthelm'] = E('HOTEL BRIGHTHELM', PIERRE, (176, 130, 50), 'plume', 0.18, 0.2)
 ER.RUE['rohan'] = E('PAVILLON DE ROHAN', PIERRE, (96, 86, 70), 'plume', 0.18, 0.5)
@@ -91,7 +91,7 @@ TERRASSES = {'begonia': (170, 34, 40), 'souverain': (226, 222, 210), 'gentil': (
 def _toile(l, h, c, px=PX, k=4): im = Image.new('RGB', (round(l * px) * k, round(h * px) * k), tuple(int(v) for v in c)); d = ImageDraw.Draw(im); s = px * k; return im, lambda x0, z0, x1, z1, q: d.rectangle([x0 * s, (h - z1) * s, x1 * s, (h - z0) * s], fill=tuple(int(min(255, v)) for v in q)), d, s
 
 
-def _fin(im, k=4, bruit=0.05, g=1):
+def _fin(im, k=4, bruit=0.02, g=1):
     a = np.asarray(im.resize((im.width // k, im.height // k), Image.LANCZOS), float); r = np.random.RandomState(g).normal(size=a.shape[:2] + (1,)); h = np.linspace(1.04, 0.86, a.shape[0])[:, None, None]
     return np.clip(a * (1 + bruit * r) * h, 0, 255).astype(np.uint8)
 
@@ -202,9 +202,9 @@ class Galerie:
         Q(0, 0, X0, H); Q(X1, 0, W, H); Q(0, H, W, AR.Z_CONSOLE, 'vitrine')
         if cle in C: D.boutique(a, b, H, cle, lambda x, y, z0, z1: P.pan(F, x, z0, y, z1, -FOND + 0.02, 'nu', (0, 0, min(1, (y - x) / W), min(1, (z1 - z0) / W)), 'ombre')); return
         if cle == 'h':
-            u, v, z0, z1 = X(0.94), X(2.66), 0.85, 3.3; Q(X0, 0, X1, z0); Q(X0, z0, 0.94, H); Q(2.66, z0, X1, H); Q(0.94, z1, 2.66, H); D.mur(u, v, z0, z1, -0.24, 'baie'); [P.flanc(F, x, -FOND, -FOND - 0.24, z0, z1, k, 'nu', (0, 0, 0.07, 0.7), 'ombre') for x, k in ((u, 1), (v, -1))]; P.plat(F, u - 0.1, v + 0.1, -FOND - 0.24, -FOND + 0.12, z0, 1, 'nu', (0, 0, 0.5, 0.1), 'ombre'); P.pan(F, u - 0.1, z0 - 0.14, v + 0.1, z0, -FOND + 0.12, 'nu', (0, 0, 0.5, 0.04), 'ombre'); return
+            u, v, z0, z1 = X(0.94), X(2.66), 0.85, 3.3; Q(X0, 0, X1, z0); Q(X0, z0, 0.94, H); Q(2.66, z0, X1, H); Q(0.94, z1, 2.66, H); D.mur(u, v, z0, z1, -0.24, 'baie'); P.plat(F, u, v, -FOND - 0.24, -FOND, z1, -1, 'nu', (0, 0, 0.5, 0.1), 'ombre'); [P.flanc(F, x, -FOND, -FOND - 0.24, z0, z1, k, 'nu', (0, 0, 0.07, 0.7), 'ombre') for x, k in ((u, 1), (v, -1))]; P.plat(F, u - 0.1, v + 0.1, -FOND - 0.24, -FOND + 0.12, z0, 1, 'nu', (0, 0, 0.5, 0.1), 'ombre'); P.pan(F, u - 0.1, z0 - 0.14, v + 0.1, z0, -FOND + 0.12, 'nu', (0, 0, 0.5, 0.04), 'ombre'); return
         nom = 'H' if cle == 'B' else cle; z = 2.72 if cle == 'B' else H
-        D.mur(a, b, 0.03, z, -0.3, nom); [P.flanc(F, x, -FOND, -FOND - 0.3, 0, z, k, 'nu', (0, 0, 0.09, 0.9), 'ombre') for x, k in ((a, 1), (b, -1))]
+        D.mur(a, b, 0.03, z, -0.3, nom); P.plat(F, a, b, -FOND - 0.3, -FOND, z, -1, 'nu', (0, 0, 0.5, 0.1), 'ombre'); [P.flanc(F, x, -FOND, -FOND - 0.3, 0, z, k, 'nu', (0, 0, 0.09, 0.9), 'ombre') for x, k in ((a, 1), (b, -1))]
         if cle == 'B': D.mur(a, b, z, H, 0.04, 'ens-brighthelm')
         if cle in 'HB': [self.applique(D, x) for x in (X(0.2), X(W - 0.2))]
 

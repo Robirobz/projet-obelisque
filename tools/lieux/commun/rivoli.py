@@ -252,7 +252,7 @@ class Rivoli:
         Fe.rgb[ter] = TERRE; Fe.masque[ter] = (0, 176, 0, 0)
         # files : bus au nord, larges traces de roues ; pistes plus claires et plus lisses
         droit = ch & (x > BORD_N) & (x < BORD_S) & (y > -418); SR.roues(Fe, droit & (x < 7), x, [4.1]); Fe.rgb[droit & (x > 7.3)] *= 1.045; SR.caniveaux(Fe, self.aretes)
-        Fe.rgb *= (1 + 0.03 * nap(9, 1) + 0.014 * nap(2.6, 2) + 0.06 * nap(28, 3))[..., None]
+        Fe.rgb *= (1 + 0.02 * nap(9, 1) + 0.05 * nap(28, 3))[..., None]
         im = Image.new('L', (Fe.W, Fe.H), 0); dr = ImageDraw.Draw(im)
         for c, h in self.P.masses + self.L.masses:
             bout = [(a + OX * h, b + OY * h) for a, b in c]
@@ -263,7 +263,7 @@ class Rivoli:
             for _ in range(46): a, q = 2 * math.pi * r.rand(), 3.6 * e * math.sqrt(r.rand()); h = (4.5 + 5.0 * r.rand()) * e; u, v = Fe.px(X + q * math.cos(a) + OX * h, Y + q * math.sin(a) + OY * h); s = 0.35 + 0.75 * r.rand(); dr.ellipse([u - s * kx, v - s * ky, u + s * kx, v + s * ky], fill=255)
         Fe.ombre = np.maximum(Fe.ombre, np.asarray(im.filter(ImageFilter.GaussianBlur(1.2)), float) / 255 * 0.6)
         l = np.asarray(Image.fromarray((self.lum * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8)), float) / 255; Fe.ombre = np.where(gal, 0.66 * (1 - l), Fe.ombre)
-        Fe.rgb *= np.array([1.10, 1.09, 1.03]); Fe.ombre = np.round(np.clip(Fe.ombre, 0, 1) * 24) / 24; SR.enrobe_grenu_ici(Fe, ch, force=(0.1, 0.05))
+        Fe.rgb *= np.array([1.10, 1.09, 1.03]); Fe.ombre = np.round(np.clip(Fe.ombre, 0, 1) * 24) / 24; SR.enrobe_grenu_ici(Fe, ch, force=(0.04, 0.018))
 
     def sol(self):
         m = Maille({'position': 3, 'normal': 3, 'uv': 2}); Fe = self.Fe; x0, x1, y0, y1 = self.cadre; Y = [y0, *[v for v in np.linspace(y0, y1, 5)[1:-1] if abs(v - Fe.pli) > 5], Fe.pli, y1]; Y = sorted(Y)
@@ -311,7 +311,7 @@ class Rivoli:
             self.solide(x, y, 2.3, 1.45, 'zone-socle', 5.0); self.ombres.append(('b', x, y, 1.7, 0.7, 5.4, 0.6)); self.ombres.append(('b', x, y, 2.0, 1.1, 3.0, 0.62))
             b(24.95, 203.4, 241.9); b(24.96, 215.0, 235.0); MO.tremie(self); MO.chaines(self, *JEANNE); a, c = self.regalia; MO.drapeaux(self, a, (3.5, 7.2, 10.8, 14.4, 18.0)); MO.fleurs(self, a, [2.4 + 3.6 * k for k in range(6)]); MO.fleurs(self, c, [2.4 + 3.57 * k for k in range(7)])
             for y0, y1 in ((203.6, 217.0), (231.6, 242.0)): F.bloc(38.0, y0, 40.5, y1, 0, 3.4, PIERRE, 'ohsn')
-            [(F.bloc(37.8, u, 38.6, v, 3.4, 3.7, (214, 207, 188), 'ohbsn'), F.bloc(38.0, u, 38.5, v, 3.7, 4.5, PIERRE, 'ohsn')) for u, v in ((203.4, 217.0), (231.6, 242.2))]; self.G.bande((43.5, 200.0), (43.5, 246.0), 1.5, 9.5, 'lisiere', [0.55, 0.58, 0.46], (-1, 0, 0))
+            [(F.bloc(37.8, u, 38.6, v, 3.4, 3.7, (214, 207, 188), 'ohbsn'), F.bloc(38.0, u, 38.5, v, 3.7, 4.5, PIERRE, 'ohsn')) for u, v in ((203.4, 217.0), (231.6, 242.2))]; self.G.bande((43.5, 168.0), (43.5, 262.0), 0.0, 9.5, 'lisiere', [0.55, 0.58, 0.46], (-1, 0, 0))
             for k in range(6): self.arbres_loin += [40.8 + (k % 2), 0.0, -(205.5 + 6.8 * k), k * 2.1, 0.9 + 0.06 * (k % 3)]
 
     # --------------------------------------------------------------- aire

@@ -7293,3 +7293,15 @@ Déjà là, non refaits : relief du sol par la pente du détail et rugosité par
 Non faits : soleil bas à 14° (les ombres du sol sont cuites pour la direction de `SH`, et la lune de nuit la reprend exprès) ; occlusion d'écran, reflets plans, flou de mouvement, brume volumétrique et vrai « bloom » (passes plein écran, hors budget iPhone) ; ACES (la courbe de tons maison vaut aussi pour le jour).
 - **Édifices notables** (PR 251) : listes de `carrousel`, `louvre` et `carree` remplies d'après la documentation du dépôt, sans nouvelle photo. À faire (B870) : vasque olympique, Mort de Laïs, cariatides, frontons, et deux œuvres d'artistes protégés. Une trentaine de statues du Carrousel sont des figures originales, dites telles. `rivoli`, `rohan`, `quai`, `galerie` (hors jeu) : liste à faire avant leur ouverture.
 - **Carte du joueur** : avec les Champs-Élysées et le Louvre, « Grand Palais » n'avait plus de place à l'ouverture sur deux petits écrans : son nom est posé au nord du palais (-575 ; -75). « Cour Napoléon » passe au sud de la pyramide (1189 ; -20), hors des boutons. Un nom sans place n'était pas noté : il revenait sans marge et faisait clignoter les repères voisins sous un doigt qui tremble (`carte-plan.ts`) ; il l'est, et la marge passe de 2 à 3 px.
+
+## T502 : rue de Rivoli, étape 2 (26 déc.)
+
+- **Relevé** : commerces d'OpenStreetMap et 3 715 images Panoramax triées par place et par date ; 206 travées d'arcades décrites une à une (métier, porte, bâche, teintes). Tableau : `docs/details-rivoli-commerces.md`.
+- **Travée** (`Galerie.travee`) : piles et entresol de pierre de l'ancienne image, puis au milieu, de 0,42 à 3,18 m, une `Devanture`, une porte à 30 cm de creux ou une croisée d'hôtel à 24 cm. Tout creux a besoin de son dessous de linteau : sans lui, on voyait le ciel au-dessus des portes et des baies du palais (vu sur la première planche, corrigé).
+- **Bâche** : onze sommets, recto à l'image, verso qui relit un coin uni de la même image. L'image est assombrie de l'inverse du gain de la matière (`RENVOI` × `GAIN`).
+- **Verre sans normale** : `RepereLieu.maille` en demande une ; on lui en prête une nulle le temps de tourner le maillage.
+- **Palais** : les dessins `aile`, `rohan`, `niche`, `niche2` (hommes de guerre debout, figures originales de `figures_carree.py`) et `niche0` vide. Statues à l'est de y = 370 seulement, comme sur les photos.
+- **Guichets** : arches de 6,6 m à la naissance côté rue ; la voûte descend à 4,2 m, celle que le paquet `louvre` dessine de l'autre côté.
+- **Asphalte** : le flou venait du bruit au texel (16 cm) étiré, de ± 5 %, et des plaques de 2,6 m ; ramenés à ± 1,8 % et retirées.
+- **Appels** : `mur-dos` de `rohan` n'est plus coupé en deux, pour payer un des deux appels des boutiques.
+- **Une caméra collée au pignon** d'un îlot passe au travers et montre l'intérieur d'une devanture : déjà vrai à l'étape 1 (`camera-coupe`, sous 40 pour mille).

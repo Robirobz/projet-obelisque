@@ -18,7 +18,7 @@ R_ARC, Z_ARC, Z_CONSOLE, Z_ETAGE, Z_CORNICHE = 1.27, 3.5, 5.3, 6.05, 17.6    # d
 FEN = ((1.16, 2.44, 0.1, 3.05), (1.16, 2.44, 4.45, 6.95), (1.2, 2.4, 8.3, 10.55))
 COMMUN = dict(arc=(W, 5.3, 78), etage=(W, 11.55, 74), etage2=(W, 11.55, 74), console=(W, 0.75, 84), vitrine=(W, 5.3, 70), vitrine2=(W, 5.3, 70), vitrine3=(W, 5.3, 70), nu=(3.6, 3.6, 40), zinc=(2.4, 6.0, 44), lucarne=(1.7, 2.3, 84),
               lucarne2=(1.3, 1.5, 70), souche=(2.2, 3.0, 44), plafond=(3.6, 3.7, 30), sombre=(0.8, 1.0, 20), dehors=(6, 6, 22))
-PLUS = {'rivoli': dict(hotel=(4.3, 17.6, 50)), 'rohan': dict(aile=(7.1, 17.2, 50), niche=(1.3, 3.5, 60), niche2=(1.3, 3.5, 60), rohan=(7.1, 17.2, 30), ardoise=(5, 4, 30), porte=(4.0, 6.0, 26))}
+PLUS = {'rivoli': dict(hotel=(4.3, 17.6, 50)), 'rohan': dict(aile=(7.1, 17.2, 50), niche=(1.3, 3.5, 60), niche2=(1.3, 3.5, 60), niche0=(1.3, 3.5, 36), rohan=(7.1, 17.2, 30), ardoise=(5, 4, 30), porte=(4.0, 6.0, 26))}
 PIERRE, CLAIR, OCRE = np.array([230, 216, 190.0]), np.array([242, 231, 208.0]), np.array([226, 202, 162.0])
 VERRE, BLANC, ZINC, ARDOISE = np.array([66, 72, 78.0]), np.array([226, 224, 214.0]), np.array([146, 154, 160.0]), np.array([92, 96, 104.0])
 PIECES, ZONES = {}, {}
@@ -161,7 +161,7 @@ def aile(nom='aile', noir=0.0):
     """Aile de Rivoli, sans ordre ni fronton : soubassement à soupiraux grillés, rez-de-chaussée à refends, mur à petits bossages au-dessus des arcs, étage lisse
     dont les croisées sont prises entre deux gaines à console, entablement à modillons serrés. `noir` : la pierre sombre et vermiculée du pavillon de Rohan."""
     c = Champ(nom, 40, PIERRE * (1 - noir)); clair = CLAIR * (1 - noir); w = 7.1; m = w / 2; Q = BAIES_LOUVRE; c.mur(0.52, 1.4, 1.0, 0.2); z = c.y
-    c.assises(0.62, 1.7, 3.4, 4, 0.03, ou=(z < 3.1)); c.assises(0.55, 1.8, 4.0, 4, 0.035, ou=(z > 3.4) & (z < 8.0)); c.assises(0.32, 0.62, 3.0, 5, 0.03, ou=(z > 8.0) & (z < 10.0)); c.pan(0, 0, w, 0.7, 5, PIERRE * 0.84 * (1 - noir))
+    c.assises(0.62, 1.7, 2.0, 2.2, 0.03, ou=(z < 3.1)); c.assises(0.55, 1.8, 2.0, 2.2, 0.035, ou=(z > 3.4) & (z < 8.0)); c.assises(0.32, 0.62, 1.6, 2.6, 0.03, ou=(z > 8.0) & (z < 10.0)); c.pan(0, 0, w, 0.7, 5, PIERRE * 0.84 * (1 - noir))
     c.moulures(((3.1, 3.2, 6), (3.2, 3.42, 12), (7.2, 7.45, 9), (10.0, 10.15, 7), (10.15, 10.5, 4), (10.5, 10.8, 13)))
     x0, x1, y0, y1 = Q['cave']; c.cadre(x0, y0, x1, y1, 0.12, 5, clair); c.pan(x0, y0, x1, y1, -9, np.array([44, 42, 40.0])); [c.pan(x0 + 0.17 * k - 0.02, y0, x0 + 0.17 * k + 0.02, y1, -3, np.array([66, 64, 60.0])) for k in range(1, 10)]
     r = 1.25; ys = y1 = Q['rez'][3] - r; d = c.dist(m, ys); h = z >= ys; c.met(h & (d >= r) & (d < r + 0.42), 7, clair); c.met(h & (d >= r + 0.34) & (d < r + 0.46), 12, clair); c.cintre(m, r, Q['rez'][2], ys, 4, 5); c.pan(m - r - 0.2, 3.35, m + r + 0.2, 3.55, 11, clair)
@@ -169,13 +169,14 @@ def aile(nom='aile', noir=0.0):
     for x in (x0 - 0.42, x1 + 0.06): c.pan(x, y0 - 0.2, x + 0.36, y1 + 0.1, 8, clair); c.pan(x + 0.09, y0 + 0.2, x + 0.27, y1 - 0.9, 5, clair); c.bosse(x + 0.18, y1 - 0.45, 0.17, 0.4, 9); c.pan(x - 0.05, y1 + 0.02, x + 0.41, y1 + 0.2, 13, clair)
     c.pan(x0 - 0.5, y0 - 0.35, x1 + 0.5, y0 - 0.12, 10, clair); c.moulures(((15.55, 15.7, 6), (15.7, 15.9, 4))); c.pan(0, 15.9, w, 16.45, -4, PIERRE * 0.62 * (1 - noir)); [c.pan(0.05 + 0.444 * k, 15.94, 0.27 + 0.444 * k, 16.45, 9, clair) for k in range(16)]; c.moulures(((16.45, 16.65, 10), (16.65, 16.95, 15), (16.95, 17.2, 7)))
     if noir:                                                                 # gaines à bossages vermiculés entre les travées
-        q = ((c.x < 0.75) | (c.x > w - 0.75)) & (z < 15.5) & (z > 0.7); g = np.asarray(Image.fromarray((np.random.RandomState(3).rand(int(c.h / c.mz / 0.085), int(c.l / c.mx / 0.12)) * 255).astype(np.uint8)).resize((c.l, c.h), Image.BICUBIC), float) / 255; c.z[q] = (8 + 9 * (g > 0.5))[q]; c.t[q] = (PIERRE * (1 - noir) * 0.86) * (0.72 + 0.4 * (g > 0.5))[q][:, None]; c.met(q & ((z % 0.78) < 0.06), 1)
-    c.usure(0.12); c.coulures(3.1, 6, 0.10); c.coulures(10.0, 8, 0.10); c.coulures(15.5, 10, 0.12); return c.fin()
+        q = ((c.x < 0.75) | (c.x > w - 0.75)) & (z < 15.5) & (z > 0.7); g = np.asarray(Image.fromarray((np.random.RandomState(3).rand(int(c.h / c.mz / 0.085), int(c.l / c.mx / 0.12)) * 255).astype(np.uint8)).resize((c.l, c.h), Image.BICUBIC), float) / 255; c.z[q] = (8 + 4 * (g > 0.5))[q]; c.t[q] = (PIERRE * (1 - noir) * 0.86) * (0.86 + 0.16 * (g > 0.5))[q][:, None]; c.met(q & ((z % 0.78) < 0.06), 1)
+    c.usure(0.12); c.coulures(3.1, 6, 0.10); c.coulures(10.0, 8, 0.10); c.coulures(15.5, 10, 0.12); return c.fin(force=1.0)
 
 
 def niche(nom, garni):
     """Niche cintrée creusée dans l'ombre ; `garni` : un homme de guerre en pied, manteau au dos, épée ou bâton (figures originales)."""
     c = Champ(nom, 44, PIERRE * 0.66); m = 0.65; r = c.dist(m, 2.85); fond = (np.abs(c.x - m) < 0.65) & (c.y < 2.85) | (r < 0.65); c.t *= (0.72 + 0.5 * np.clip(c.x / 1.3, 0, 1))[..., None]; c.met(~fond, 9, CLAIR)
+    if not garni: c.usure(0.1); return c.fin()
     c.pan(0.1, 0, 1.2, 0.3, 8, CLAIR * 0.96); a = {**(FI.CROISE if garni == 1 else FI.LEVE)}; objet = (lambda cap: cap((-1.25, 5.0), (-1.5, 0.4), 0.09, 0.07, 0.5, 0.03)) if garni == 1 else (lambda cap: cap((1.0, 7.7), (1.1, 6.6), 0.1, 0.1, 0.5, 0.03))
     s = c.z.copy(); FI.figure(c, m, 0.3, 2.72, a, 1 if garni == 1 else -1, 9, homme=True, robe=(((0.0, 4.95), (0.05, 3.6), (0.02, 2.5)), (0.5, 0.66, 0.8), 6), voiles=[FI.VOILE_DOS, (((0.7, 6.0), (1.2, 3.8), (0.9, 0.9)), (0.2, 0.32, 0.4), 4)], objet=objet); c.t[c.z > s + 0.5] = CLAIR; c.usure(0.1); return c.fin()
 
@@ -195,7 +196,7 @@ def dehors():
 
 
 FAB = dict(arc=arc, etage=lambda: etage('etage', 3, (0, 0.35, 0)), etage2=lambda: etage('etage2', 6, (0.3, 0, 0.6)), console=console, vitrine=lambda: vitrine('vitrine', 51, (46, 58, 52), (238, 206, 150)), vitrine2=lambda: vitrine('vitrine2', 52, (92, 40, 36), (232, 214, 184)), vitrine3=lambda: vitrine('vitrine3', 53, (40, 44, 54), (214, 220, 226)),
-           nu=nu, zinc=zinc, lucarne=lucarne, lucarne2=lucarne2, souche=souche, plafond=plafond, hotel=hotel, louvre=louvre, louvre2=louvre2, aile=aile, rohan=lambda: aile('rohan', 0.3), niche=lambda: niche('niche', 1), niche2=lambda: niche('niche2', 2), ardoise=ardoise, porte=porte, sombre=sombre, dehors=dehors)
+           nu=nu, zinc=zinc, lucarne=lucarne, lucarne2=lucarne2, souche=souche, plafond=plafond, hotel=hotel, louvre=louvre, louvre2=louvre2, aile=aile, rohan=lambda: aile('rohan', 0.3), niche=lambda: niche('niche', 1), niche2=lambda: niche('niche2', 2), niche0=lambda: niche('niche0', 0), ardoise=ardoise, porte=porte, sombre=sombre, dehors=dehors)
 MATS = dict(ardoise=Toile.MAT, dehors=Toile.MAT, sombre=Toile.MAT, zinc=Toile.ZINC, lucarne=Toile.MAT, lucarne2=Toile.MAT)
 
 
