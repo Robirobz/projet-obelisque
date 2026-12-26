@@ -5,7 +5,7 @@ import type { ZoneCat } from '../zones';
 export const ROYALE_MURS: [number, number, number, number][] = [[199.5, 347.5, 13.9, 14.4], [365.5, 455.5, 21.4, 21.4]];
 export const lieu: { rang: number; zone: ZoneCat } = { rang: 1, zone: {
   nom: "royale",
-  version: 23,
+  version: 24,
   octetsMax: 2097152,
   fermeture: "lisses",
   porte: 0,
@@ -19,4 +19,5 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 1, zone: {
   carte: {"noms": [["Rue Royale", 0, 275], ["Place de la Madeleine", 0, 558]], "dessin": [["bati", 0, 561.7, 21.84, 51.5]]},
   remplace: ["royale-chaussee", "royale-murs", "royale-murs-dos", "royale-murs-ombre", "lointain-royale", "t210-massifs"],
   ecran: {"haut": 17, "baies": [[2.2, 11.4], [24, 11.4], [176.7, 14.4], [284.2, 21.4]]},
+  velos: [[-40.3, 627.3, 0.0], [-40.5, 629.3, 0.0], [-40.35, 631.3, 0.0]],
 } };

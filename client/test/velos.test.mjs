@@ -6,11 +6,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { G_VELO } from '@shared/montures';
 import { descendre, M_RIEN, makeMonture, makeTrotts, makeVelos, monter, PORTEE_TROTT, pasTrott, rendre, trottProche, veillerZone } from '@shared/trottinette';
 import { makeWalker } from '@shared/walker';
-import { fermerZone, GRILLE, makeProps, ouvrirZone, PORTE_MIN, RACKS, SCOOTERS, STATICS, VELOS_PLACE } from '@shared/world';
+import { fermerZone, GRILLE, makeProps, ouvrirZone, PORTE_MIN, poserRonds, RACKS, SCOOTERS, STATICS, VELOS_PLACE } from '@shared/world';
 import { ZONES } from '@shared/zones';
-import { garer } from '@shared/comportements/vie-zones';
 import { buildTrottinettes, FONDU_M, PORTEE } from '../src/jeu/trottinettes';
-import { charger, grille, HORS_JEU, marcher, PAS } from './lieu/monde.mjs';
+import { charger, grille, HORS_JEU, marcher, monter as monterZone, PAS } from './lieu/monde.mjs';
 
 const DT = 1 / 60, AVEC = [...ZONES, ...HORS_JEU].filter(z => z.velos?.length);
 const source = f => readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8');
@@ -57,15 +56,15 @@ describe('vélos des lieux (T563)', () => {
   });
   for (const z of AVEC) it(`${z.nom} : chaque vélo se prend depuis la rue et roule`, async () => {
     const { cat, paquet } = await charger(z.nom), sim = paquet.sim;
-    garer(sim, paquet.vie, cat);
+    // tout ce qui arrête un marcheur, zone ouverte et lisses levées (voitures garées comprises)
+    const fixes = monterZone(cat, paquet).statics;
     const velos = makeVelos(), siens = velos.map((t, k) => k).filter(k => cat.velos.some(([x, y]) => velos[k].x0 === x && velos[k].y0 === y));
     // une zone du catalogue absente du jeu : ses vélos ne sont pas dans la liste, on les y met
     expect(siens.length, 'dans la liste du jeu').toBe(HORS_JEU.includes(z) ? 0 : cat.velos.length);
     ouvrirZone(sim, cat.porte);
     try {
       for (const t of velos) veillerZone(t);
-      const statics = STATICS.map(s => ({ ...s })), G = grille(cat, sim), g = marcher(G, cat, sim, statics);
-      expect(PAS).toBeLessThan(0.3);
+      const G = grille(cat, sim), g = marcher(G, cat, sim, [...fixes, ...velos.filter(t => !t.absente).map(t => ({ ...t.rond }))]);
       for (const k of siens) {
         const ou = doù(G, g, velos, k), nom = `vélo (${velos[k].x0} ; ${velos[k].y0})`;
         expect(ou, `${nom} : MONTER depuis un endroit atteint`).not.toBeNull();
@@ -76,11 +75,11 @@ describe('vélos des lieux (T563)', () => {
       fermerZone(cat.nom, cat.porte);
       for (const t of velos) veillerZone(t);
     }
-    // zone refermée : ni solide ni à prendre ; rouverte : revenus
+    // zone refermée : ni solide ni à prendre ; rouverte : revenus ; puis les ronds des vélos de la place s'en vont avec la liste
     for (const k of siens) expect([velos[k].absente, STATICS.includes(velos[k].rond)]).toEqual([true, false]);
     ouvrirZone(sim, cat.porte);
     try { for (const k of siens) { veillerZone(velos[k]); expect([velos[k].absente, STATICS.includes(velos[k].rond)]).toEqual([false, true]); } }
-    finally { fermerZone(cat.nom, cat.porte); for (const t of velos) veillerZone(t); }
+    finally { fermerZone(cat.nom, cat.porte); for (const t of velos) veillerZone(t); poserRonds(velos.map(t => t.rond), false); }
   });
 });
 

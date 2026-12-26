@@ -3,7 +3,7 @@ import type { ZoneCat } from '../zones';
 
 export const lieu: { rang: number; zone: ZoneCat } = { rang: 7, zone: {
   nom: "champs",
-  version: 1,
+  version: 2,
   octetsMax: 2097152,
   fermeture: "lisses",
   porte: 2,
@@ -17,4 +17,5 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 7, zone: {
   remplace: ["champs-loin", "champs-massifs", "champs-chaussee"],
   voile: [{"recul": 120, "noms": ["t163-peinture", "t244-traces", "ombres-mobilier", "bordure", "eau-bassin"]}, {"recul": 200, "noms": ["t64-mosaique", "t64-cabines", "t64-porte", "noel-porte-cabine", "d5-balpierre", "d5-balustres", "d5-drapeaux", "ouv-lisses", "moto-bequille"]}],
   coiffes: [{"sur": "zone-table", "demi": 1.2, "z": 2.55}],
+  velos: [[-504.84, -154.37, 4.44], [-507.73, -153.57, 4.44], [-416.5, -42.6, 3.14], [-522.7, -15.22, 4.71], [-523.7, -15.21, 4.71], [-525.7, -15.18, 4.71]],
 } };

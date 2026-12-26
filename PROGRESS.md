@@ -7125,3 +7125,12 @@ Liste reçue (bruit, cartes de relief, rugosité, occlusion d'écran, soleil bas
 Déjà là, non refaits : relief du sol par la pente du détail et rugosité par matière (T370), pierre mouillée et reflets des lampes la nuit (T395), vernis des voitures (T38, T439 ; le `clearcoat` de Three.js mesuré à 5–7 % et écarté).
 Non faits : soleil bas à 14° (les ombres du sol sont cuites pour la direction de `SH`, et la lune de nuit la reprend exprès) ; occlusion d'écran, reflets plans, flou de mouvement, brume volumétrique et vrai « bloom » (passes plein écran, hors budget iPhone) ; ACES (la courbe de tons maison vaut aussi pour le jour).
 
+
+## T563 : tous les vélos se conduisent (26 déc.)
+
+- Données : `vie.velos` `[x, y, cap]` dans le paquet, repris par `lieu.py` dans `shared/lieux/`, posés par `makeVelos` ; trois par rangée d'arceaux sur la place. Règles et limites : `docs/domaines/jeu.md`, « Street bikes ».
+- Paquets reconstruits depuis `origin/main` après la fusion de la PR #258, avec le relevé du jour (avant la fusion, tronchet, havre, augustin et champs se reconstruisaient à l'octet près) : augustin v6, champs v2, haussmann v11, havre v9, royale v24, tronchet v12 (de 4,2 à 8,5 ko de moins chacun). Seuls changent les vélos et leurs solides (rue Royale : six boîtes d'arceau au lieu d'une de 2 × 6 m).
+- Un paquet lit celui de son parent et de ses enfants : après un numéro monté, copier l'ancien fichier sous le nouveau nom, construire jusqu'à ce que les empreintes ne bougent plus (havre a demandé un deuxième tour).
+- Exception `camera-masse` de la rue Royale : 24,2 à 24,3 pour mille (16 poses de plus entre les arceaux, mesuré avec et sans).
+- Mesures (sonde SwiftShader, vrais touchers MONTER et DESCENDRE rue Royale et sur la place, aucune erreur de page) : page 4 218 168 à 4 218 994 o ; devant les arceaux rue Royale 36 à 37 appels et 54 327 à 59 301 triangles, sur la place 73 à 74 appels et 107 219 à 111 893.
+- Pas faits : tests de rendu, temps d'image, iPhone, multijoueur en navigateur (la reconnaissance par genre et place n'a pas changé).
