@@ -58,3 +58,7 @@ Paquet v6.
 ## T451 (26 déc.)
 
 Paquet v7 : fronts redessinés (`haussmann.md`, T451). Vue lointaine du boulevard à 32 pixels au lieu de 20 (`voisin.pixels`). `royale` v22 : même mobilier allégé (rebâti), et sa vue de la rue.
+
+## T455 (26 déc.)
+
+Paquet v8 : sa vue du boulevard montre l'ouverture vers l'ouest (`augustin.md`). 47 766 triangles, 38 appels.

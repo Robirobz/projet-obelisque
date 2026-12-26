@@ -2,7 +2,7 @@
   "//": "Boulevard Haussmann (T385, docs/details-haussmann.md). Dessiné dans son repère : y le long du boulevard vers l'est (cap 14,2°), x vers le sud ; toutes les cotes de `style` y sont, sauf `passerelles` et `silhouettes`, en mètres du jeu.",
   "rang": 4,
   "paquet": {
-    "version": 7,
+    "version": 8,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -28,7 +28,7 @@
       "cadre": [
         -64,
         67,
-        -70,
+        -80,
         522
       ],
       "gorge": 14.0,
@@ -71,11 +71,11 @@
           -15.3,
           396,
           12.2,
-          415
+          417.5
         ],
         [
           -15.3,
-          412,
+          413.2,
           13.3,
           440
         ],
@@ -99,6 +99,25 @@
           -16.6,
           17.16,
           110.5
+        ],
+        [
+          -14.2,
+          -66.4,
+          14.9,
+          -23.5
+        ],
+        [
+          -5,
+          -28,
+          14.9,
+          3
+        ],
+        [
+          13.29,
+          -14.35,
+          52.29,
+          2.35,
+          3.86
         ]
       ],
       "bordures_depuis": [
@@ -108,7 +127,7 @@
       "arbres_releve": [
         -14.4,
         66,
-        -20,
+        -66,
         450
       ],
       "etages": [
@@ -267,6 +286,10 @@
         [
           7.1,
           446.0
+        ],
+        [
+          -8.1,
+          -23.3
         ]
       ],
       "bancs": [],
@@ -416,13 +439,17 @@
         [
           -64,
           -22
+        ],
+        [
+          0,
+          -80
         ]
       ],
       "main": [
         "ecran",
         "voile"
       ],
-      "pas_bornes": 23,
+      "pas_bornes": 32,
       "grain_route": [
         0.06,
         0.03
@@ -501,45 +528,135 @@
           1088.6,
           343.2,
           1085.3
+        ],
+        [
+          -86.57,
+          1025.07,
+          -87.53,
+          1021.52
+        ],
+        [
+          -87.53,
+          1021.52,
+          -86.16,
+          1018.15
+        ],
+        [
+          -86.16,
+          1018.15,
+          -83.49,
+          1016.15
         ]
       ],
       "paves": [
         950,
         976
       ],
-      "voisin": {
-        "nom": "havre",
-        "zone": [
-          -80,
+      "voisin": [
+        {
+          "nom": "havre",
+          "zone": [
+            -80,
+            0,
+            80,
+            250
+          ],
+          "sol": [
+            -32,
+            7,
+            32,
+            216
+          ],
+          "pixels": 800,
+          "yeux": [
+            5,
+            150,
+            60
+          ],
+          "facades": true,
+          "barriere": [
+            -11.5,
+            10.9,
+            0.95
+          ],
+          "fin": [
+            0.5,
+            213,
+            28.5,
+            3.2
+          ]
+        },
+        {
+          "nom": "augustin",
+          "zone": [
+            -45,
+            -12,
+            160,
+            640
+          ],
+          "sol": [
+            -16,
+            7,
+            16,
+            320
+          ],
+          "pixels": 400,
+          "yeux": [
+            4,
+            110,
+            40
+          ],
+          "fondre": {
+            "z-mur-b": "z-mur",
+            "z-mur-dos-b": "z-mur-dos",
+            "z-mur-ombre-b": "z-mur-dos",
+            "z-mur-ombre": "z-mur-dos"
+          },
+          "barriere": [
+            -15.6,
+            15.01,
+            0.95
+          ],
+          "front_ici": true
+        }
+      ],
+      "barrieres_basses": true,
+      "fronts_net": [
+        [
+          -28,
+          -72,
           0,
-          80,
-          250
+          600
         ],
-        "sol": [
-          -32,
-          7,
-          32,
-          216
+        [
+          -200,
+          -59.1,
+          -27.9,
+          600
         ],
-        "pixels": 280,
-        "yeux": [
-          5,
-          150,
-          60
-        ],
-        "facades": true,
-        "barriere": [
-          -11.5,
-          10.9,
-          0.95
-        ],
-        "fin": [
-          0.5,
-          213,
-          28.5,
-          3.2
+        [
+          0,
+          -58.2,
+          200,
+          600
         ]
-      }
+      ],
+      "fondre": [
+        [
+          "repli-murs-b",
+          "repli-murs"
+        ],
+        [
+          "haussmann-murs-ombre",
+          "haussmann-murs-dos"
+        ],
+        [
+          "haussmann-magasins3",
+          "haussmann-magasins2"
+        ]
+      ],
+      "terrasses": 3,
+      "pas_sol": 4
     }
   },
   "catalogue": {
@@ -581,16 +698,16 @@
         14.2
       ],
       [
-        377.63,
-        1119.575,
-        9.5,
+        378.842,
+        1119.881,
+        10.75,
         13.75,
         14.2
       ],
       [
-        397.638,
-        1124.07,
-        14.0,
+        398.22,
+        1124.218,
+        13.4,
         14.3,
         14.2
       ],
@@ -613,6 +730,27 @@
         6.0,
         13.5,
         34.7
+      ],
+      [
+        -58.591,
+        1007.234,
+        21.45,
+        14.55,
+        14.2
+      ],
+      [
+        -26.004,
+        1010.735,
+        15.5,
+        9.95,
+        14.2
+      ],
+      [
+        -12.873,
+        985.34,
+        8.35,
+        19.5,
+        18.06
       ]
     ],
     "carte": {"noms": [["Boulevard Haussmann", 404, 1126]]},
@@ -632,7 +770,6 @@
     "repli": [
       "repli-murs",
       "repli-murs-dos",
-      "repli-murs-b",
       "repli-arbres",
       "repli-eglise",
       "repli-sol"

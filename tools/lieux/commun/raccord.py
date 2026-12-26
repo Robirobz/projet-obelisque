@@ -29,6 +29,11 @@ def noter(nom, rangees, arbres):
 def lire(nom): return json.load(open(fichier(nom), encoding='utf-8'))
 
 
+def avant(nom):
+    """Façades et arbres de la construction d'avant (T455), vides pour un lieu neuf."""
+    return lire(nom) if os.path.exists(fichier(nom)) else {'rangees': [], 'arbres': []}
+
+
 def barriere(F, x0, x1, y):
     """Barrières de ville grises, en travers de la rue, de x0 à x1 : pas de couleur ni d'inscription ; elles s'enfoncent à l'ouverture."""
     n = max(1, round((x1 - x0) / 2.8)); l = (x1 - x0) / n
