@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { charger } from './lieu/index.mjs';
 
 const Z = {};
-beforeAll(async () => { for (const n of ['haussmann', 'augustin', 'havre', 'tronchet', 'royale']) Z[n] = (await charger(n)).paquet; });
+beforeAll(async () => { for (const n of ['haussmann', 'augustin', 'havre', 'tronchet', 'madeleine', 'royale']) Z[n] = (await charger(n)).paquet; });
 const mailles = (p, f) => p.mailles.filter(m => f.test(m.nom));
 /** Segments où les triangles tournés vers `o` coupent le plan z = `h` : [x0, y0, x1, y1, nx, ny] dans le repère du jeu. */
 function coupe(p, h) {
@@ -28,7 +28,7 @@ const premier = (S, x, y, a) => { const dx = Math.cos(a), dy = Math.sin(a); let 
 
 describe('T551', () => {
   it('toute barrière de porte porte une planche rouge et blanche, à mi-hauteur d’homme, des deux côtés', () => {
-    for (const [n, nom] of [['haussmann', 'porte'], ['haussmann', 'porte-augustin'], ['haussmann', 'porte-havre'], ['augustin', 'porte'], ['havre', 'porte'], ['tronchet', 'porte'], ['tronchet', 'porte-haussmann'], ['royale', 'porte-tronchet']]) {
+    for (const [n, nom] of [['haussmann', 'porte'], ['haussmann', 'porte-augustin'], ['haussmann', 'porte-havre'], ['augustin', 'porte'], ['havre', 'porte'], ['tronchet', 'porte'], ['tronchet', 'porte-haussmann'], ['madeleine', 'porte'], ['madeleine', 'porte-tronchet'], ['royale', 'porte-madeleine']]) {
       const m = Z[n].mailles.find(q => q.nom === nom); expect(m, `${n} ${nom}`).toBeTruthy(); const P = m.att.position.a, C = m.att.color.a, c = m.att.color.c ?? 3; let rouge = 0, blanc = 0;
       for (let i = 0; i < P.length / 3; i++) { if (P[i * 3 + 1] < 0.6) continue; const [r, v, b] = [C[i * c], C[i * c + 1], C[i * c + 2]]; if (r > 4 * v && r > 4 * b) rouge++; else if (v > 0.8 * r && b > 0.6 * r) blanc++; }
       expect(rouge, `${n} ${nom}, rouge`).toBeGreaterThan(20); expect(blanc, `${n} ${nom}, blanc`).toBeGreaterThan(20);
