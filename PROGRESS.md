@@ -6806,3 +6806,12 @@ Essais courts dans Chrome (rendu logiciel, 844 × 390, page construite, `#boucle
 - **Méthode du relevé** : photos de Panoramax interrogées par boîtes de 44 m (une seule grande boîte est coupée à 1 000 images), vues à 360° redressées sur le plan du front (`y = 1038.1 + 0.2515 (x - 1.7)`), 26 à 52 pixels par mètre. Écart des positions GPS : environ 2 m, d'où ± 15 % sur hauteurs et profondeurs.
 - **Essai** : cinq vitrines, devanture et auvent posés dans la page par un script de sonde, avec les matériaux de la scène. 2 096 triangles de volumes, 874 de silhouettes, 18 de verre et de reflet. À la caméra du jeu : 45 à 83 appels, 68 304 à 130 408 triangles.
 - **Non lancé** : toute suite de rendu ; aucune mesure de temps d'image.
+## T455 — Le boulevard Haussmann s'ouvre vers l'ouest (26 déc., builder-visual, branche locale `t455-raccord`)
+
+Décisions, chiffres et limites : `docs/lieux/augustin.md` et `docs/lieux/haussmann.md`, T455 ; champs de fiche : `docs/lieux/fiche.md`.
+
+- **Trouvé en conduisant vraiment** : la voiture s'arrêtait net à (-38 ; 1015), puis explosait à force de chocs. Rien de dessiné, rien dans les solides, et la marche passait. Cause : deux boîtes de l'aire recouvertes de 1,5 m pour un rond de voiture de 2 m. Même défaut, 1,8 m, au bout est du boulevard. Boîtes allongées dans leur voisine : même emprise. Les règles de `lieu.mjs` ne marchent qu'à pied, d'où l'essai voiture de `t455-raccord.test.mjs`.
+- **Numéros de façades** : les fronts ajoutés décalaient les tirages de tous les suivants ; `t389` et `t402` l'ont vu (0,50 et 0,65 des sommets communs au lieu de 0,99). `graines` (`brouillon.py`) reprend ceux de la construction d'avant.
+- **`rangees`** (`plan_lieu.py`) fondait un long front en un immeuble quand son plus long mur n'était pas le premier : `fronts_par_immeuble`, par fiche, pour ne pas redessiner les autres lieux.
+- **Fusion** de T444, T456, T458 et T480 dans la branche : `augustin` se charge avec le nouvel écran, sans erreur de page.
+- Pas lancés, sans accord du propriétaire : `regression`, `multi`, `ab`, `perf`, `--impact`, `--profond`.

@@ -222,6 +222,7 @@ class Brouillon:
         for q in self.st.get('pans', []) if self.rl else []:                       # T389 : angle arrondi que le relevé laisse sans façade, [x0, y0, x1, y1] du jeu, la rue à droite
             u, w = self.rl.lieu(*q[:2]), self.rl.lieu(*q[2:]); l = math.dist(u, w); n = (w[1] - u[1]) / l, (u[0] - w[0]) / l
             k = next((k for k, (c, _) in enumerate(p.immeubles) if dedans(c, (u[0] + w[0]) / 2 - n[0] * 1.5, (u[1] + w[1]) / 2 - n[1] * 1.5)), None); G.append([*u, *w, *n, 'N', 2, [] if k is None else [(0.0, l, k)]])   # T442 : à la hauteur de son immeuble
+            if any(math.dist(q_, ((u[0] + w[0]) / 2, (u[1] + w[1]) / 2)) < 4 for q_ in self.st.get('sans_boutique', [])): self.civils.add(len(G) - 1)
         graine, dessins = self.graines(G); FA.civils = {graine[i] for i in self.civils}
         def maisons_de(i):
             """[(début, fin, corniche, dessin)] d'un front ordinaire, à la hauteur de ses immeubles."""

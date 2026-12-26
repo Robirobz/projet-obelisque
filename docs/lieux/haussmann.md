@@ -75,6 +75,15 @@ Paquet v6. Cotes, sources et licences : `docs/details-haussmann.md`, « Opera, r
 - **Limites** : à la caméra de jeu, qui ne se lève pas à pied, le faîte sort du cadre à moins de 110 m environ de la scène ; de près (moins de 45 m) les textures sont sous un texel par pixel. `havre` montre encore 7 triangles du repli dans l'ancien ton jusqu'à sa prochaine construction. Pas de nuit, pas de temps d'image, rien sur iPhone.
 - Essai : `t452.test.mjs` (creux de la cour, portail percé, pente du pignon).
 
+## T455, le boulevard s'ouvre vers l'ouest (26 déc.)
+
+Paquet v8 ; le raccord est raconté dans `augustin.md`. L'aire gagne 66 m à l'ouest du carrefour, une seconde barrière basse et la vue lointaine de l'autre boulevard (3 415 triangles).
+
+- **Payé par** : barrières à travées plus larges, trois terrasses au lieu de cinq, bornes tous les 32 m, un anneau de moins aux mannequins, seuils des vues lointaines relevés, petits maillages fondus dans leurs voisins (`fondre`). Opéra et relief des façades inchangés.
+- **Une façade garde son dessin** quand l'aire s'agrandit : numéros et tirages repris de `rangees.json`. Sans cela la vue que `havre` et `tronchet` ont du boulevard ne correspondait plus.
+- **`havre` v6 n'est pas rebâti** : 1,2 % des sommets de sa vue de retour (front sud-ouest du carrefour) sont ceux d'avant (B810).
+- **Mesuré** : 57 308 → 59 889 triangles, 38 → 40 appels, textures 23,7 → 23,9 Mio, 1 866 740 → 1 959 984 octets. **Plein en triangles, appels et textures.**
+
 ## T451, le relief des immeubles ordinaires (26 déc.)
 
 Vaut pour `tronchet`, `haussmann`, `havre` et tout lieu à `maisons`. Paquet v7.

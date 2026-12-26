@@ -27,7 +27,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
-| T455 | **Join `augustin` to the boulevard**, then its façades, church and life | doing | builder-visual | After T451, T452 and T454 |
+| T455 | **Join `augustin` to the boulevard**, then its façades, church and life | review | builder-visual | On foot and by car. `haussmann` v8 is full. `ZONES_PROTO` 6: closed online until redeployed. Unverified: iPhone, frame time, night (`docs/lieux/augustin.md`) |
 | T481 | **Department stores from recent photos**: survey, then façades, look-alike signs and lit windows one can look into (owner, 26 Dec) | doing | builder-visual | Survey now, build after T455 (`haussmann` is full) |
 | T482 | **Children looking at the windows** (owner, 26 Dec); hits and cars reach them like anyone, they get back up | doing | builder-visual | Placed with T481 |
 | T471 | **City map** (owner, 26 Dec): an icon beside the emote button opens a map of every playable place, the rest of Paris greyed, to find one's way | todo | builder-visual | After T444 is on `main` |
@@ -188,6 +188,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B798 | T436: at Christmas the chequered lap start line (`casesDepart`) shows through the ice by the fir like a paving fault: frost it over | todo |
 | B802 | (T438) Far gables: one shared painting | todo |
 | B803 | (T438) Lit palace doors dim at night (`fenetres-nuit.ts`) | todo |
+| B810 | (T455) Rebuild `havre` (old corner in its look-back) | todo |
 | B740 | T384 : Tronchet, bossages du n° 7 peu lisibles à l'ombre, branches hautes encore claires | todo |
 | B785 | T402 : aux portes des rues en chaîne, voitures garées, passants et passages peints de la rue voisine n'apparaissent qu'à l'ouverture (sauf le passage de la porte du Havre) | todo |
 | B788 | T442 : troncs à quatre pans dans la vue lointaine de `royale` et les vues de retour (`troncs_proches`) | todo |
