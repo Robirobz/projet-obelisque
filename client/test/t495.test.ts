@@ -49,6 +49,10 @@ describe('T495 : la perspective du Louvre', () => {
     // le sol va sans trou du jardin aux façades : un rayon tombé entre les deux touche toujours la ville
     for (const x of [130, 300, 590, 700, 950]) for (let y = x < JARDIN_ZONE ? 158.5 : RIVOLI.grille + 0.5; y < 188; y += 1.5) { rayon.set(new THREE.Vector3(x, 60, -y), new THREE.Vector3(0, -1, 0)); expect([x, y, rayon.intersectObject(maille('rivoli-loin')).length > 0]).toEqual([x, y, true]); }
   });
+  it('la rue de Rivoli n\'est dessinée que dans le champ : pas dos à elle, entière de l\'angle de la place (T502)', () => {
+    const g = maille('rivoli-loin').geometry, cam = new THREE.PerspectiveCamera(60, 2, 0.5, 1500), vers = (x: number, y: number, dx: number, dy: number): number => { cam.position.set(x, 2.9, -y); cam.lookAt(x + dx, 2.9, -(y + dy)); cam.updateMatrixWorld(); (scene.onBeforeRender as (...a: unknown[]) => void)(null, scene, cam); return g.drawRange.count; };
+    expect(vers(52, 162, 0, -1)).toBe(3); expect(vers(60, 165, 1, 0.1)).toBe(g.index!.count); expect(g.index!.count).toBeGreaterThan(1500);
+  });
   it('les bornes des images d\'arbres contiennent chaque image entière (le drapeau des matrices fausse celles de Three.js)', () => {
     const b = bornesMassifs(MASSIFS_LOUVRE), large = Math.max(...CADRES_MASSIF.flatMap(c => c.filter((_v, i) => i % 2 === 0).map(Math.abs))), cime = Math.max(...CADRES_MASSIF.flatMap(c => c.filter((_v, i) => i % 2 === 1)));
     for (let k = 0; k < MASSIFS_LOUVRE.length; k += CARTE_N) { const [x, y, hs, hx] = MASSIFS_LOUVRE.slice(k, k + 4); expect(b.containsPoint(new THREE.Vector3(x - large * hx, 0, -y - large * hx)) && b.containsPoint(new THREE.Vector3(x + large * hx, cime * hs, -y + large * hx))).toBe(true); }

@@ -872,7 +872,7 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   // vus de la place (plus de 400 m), les baies et les plates-bandes ne se lisent plus : elles sont en fin d'indices et n'y sont pas dessinées
   louvre.onBeforeRender = (_r, _s, cam) => { pres = cam.position.x > LOUVRE_PRES.x - (pres ? LOUVRE_PRES.marge : 0); gl.geo.setDrawRange(0, pres ? gl.geo.index!.count : gl.net); };
   louvre.name = 'louvre-loin'; louvre.matrixAutoUpdate = false; scene.add(louvre);
-  const rue = new THREE.Mesh(R.geo().geo, mat);
+  const rue = new THREE.Mesh(R.geo().geo, mat); rue.geometry.computeBoundingBox();
   rue.name = 'rivoli-loin'; rue.matrixAutoUpdate = false; scene.add(rue);
   const toits = new THREE.Mesh(royale.geo().geo, new THREE.MeshBasicMaterial({ map: tex, vertexColors: true }));   // brouillard de la scène, comme les façades qu'il coiffe
   toits.name = 'lointain-royale'; toits.matrixAutoUpdate = false; scene.add(toits);
@@ -896,6 +896,8 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   scene.onBeforeRender = (rd, sc, camera, ...rest) => {
     prev.call(scene, rd, sc, camera, ...rest);
     champ.setFromProjectionMatrix(pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+    // T502 : la rue de Rivoli, longue de 1 260 m, a une sphère qui contient la place : c'est sa boîte qui dit si elle est dans le champ
+    rue.geometry.setDrawRange(0, champ.intersectsBox(rue.geometry.boundingBox!) ? rue.geometry.index!.count : 3);
     for (let k = 0; k < CASES; k++) { const s = gv.spheres[k]; vu[k] = false;
       for (let q = 0; q < s.length && !vu[k]; q += 4) { sph.center.set(s[q], s[q + 1], s[q + 2]); sph.radius = s[q + 3]; vu[k] = champ.intersectsSphere(sph); } }
     let vide = 0, finVide = -1, suite = 0;
