@@ -6847,3 +6847,13 @@ Page construite, vrai chargement en Chrome logiciel (100 s) : 42 phrases passée
 Quatre documents `docs/details-louvre*.md`. Sources : API OpenStreetMap et miroir Overpass (repli ajouté à `releves.py` pour `rivoli` et `quai`, plus de 50 000 nœuds), opendata.paris.fr, vignettes Wikimedia Commons. Mesuré sur les relevés : palais tourné de +5° par rapport au repère ; pyramide centrée en (1189,2 ; 23,4) ; travée des arcades de Rivoli 3,6 m (lanternes, x 203–694) ; deux rangées de candélabres à v = ±56 dans la cour Napoléon ; fontaine de la cour Carrée en (1398 ; 44). Les `h_et_max` des volumes de la Ville sont des nombres de niveaux, pas des mètres. Teintes : médianes de petites zones lues sur les vignettes, à recouper.
 
 Photos : planches et `sources.md` dans `planches/louvre-ref/` du bac à sable de session (hors dépôt, perdu avec la session). Wikimedia répond vite 429 (API, pages et vignettes) : espacer, regrouper les titres dans une seule requête.
+
+## T497 : le lieu `louvre`, étape 1 (26 déc., builder-visual)
+
+**Construction.** Trois modules neufs dans `tools/lieux/commun/` : `louvre.py`, `palais_louvre.py`, `pyramide_louvre.py`. Le palais tient dans un atlas de 1 024 × 1 280 (cases de 5 m) ; chaque travée est en vrais plans (galerie de 5 m derrière les arcades, terrasse à 8,2 m, étages en retrait), et se range d'après le soleil dans trois maillages : au soleil, dos au soleil, dans l'ombre portée. Un quadrilatère à cheval sur une ombre est coupé en quatre une seule fois : deux coupes donnaient 43 976 triangles au pire, une seule 35 638.
+
+**Pyramide.** Trois couches triées : charpente derrière, verre, montants devant ; une texture à niveaux porte 2 × 2 losanges, donc aucune ligne en géométrie et le trait s'éteint au loin. Le verre et l'eau dérivent de `t38-vitres` et `eau-bassin` : reflet du ciel par la carte d'environnement, aucun nouveau programme (10 matériaux dérivés, 0 écart à la règle `budget-materiaux`). Vitres du palais moins métalliques (105 au lieu de 185) : elles viraient au bleu vif.
+
+**Pièges.** Une aire est rétrécie du rayon du marcheur boîte par boîte : deux boîtes qui se touchent laissent une fente, il faut qu'elles se recouvrent. Dans une feuille de sol à 0,3 m par point, des joints foncés de 0,3 m deviennent un grillage flou : laissés à la texture de près. `sansPlace` n'agit que dans une chaîne.
+
+**Mesures.** 1 046 696 octets, 30 766 triangles fixes et 35 638 au pire, 19 appels, textures 14,0 Mio. Vue entière à la caméra de jeu : 22 à 41 appels, 50 000 à 78 000 triangles ; 82 appels et 191 560 triangles vers l'ouest depuis le bassin, tant que le lieu n'a pas de parent (la place reste dessinée). Temps d'image : non mesuré. iPhone : non vérifié.

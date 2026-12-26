@@ -35,6 +35,15 @@ Lecture retenue : les vraies œuvres (pyramide, arc, chevaux, cavalier, statues)
 
 T494 : fait (`t494.test.mjs`). Le serveur en ligne est à redéployer pour ouvrir les lieux du Louvre ; `augustin` est au rang 7, proto 7 (`ZONES_PROTO` 7 à son raccord). T500 devra compter `liens` comme « autre porte carrossable » dans `lieu/chaine.mjs`.
 
+## État de `louvre` (T497, étape 1 : volumes, sol, pyramide)
+
+Construit par `tools/lieux/commun/louvre.py` (plan, sol, aires, pose), `palais_louvre.py` (travées, ailes, pavillons, guichets : l'étape 2 l'enrichit) et `pyramide_louvre.py` (verre, bassins, jets). Repère (u, v) : pyramide au centre, tourné de 5°. Essai : `client/test/louvre.test.mjs`.
+
+- Paquet v1 : 1 046 696 octets, 35 638 triangles au pire, 19 appels, textures 14,0 Mio. Reste pour les étapes 2 à 4 : 24 000 triangles, 21 appels, 10 Mio.
+- `parent` manque à la fiche tant que `carrousel` n'est pas au catalogue : remettre `"parent": "carrousel"`, relancer `lieu.py louvre`, retirer la ligne `catalogue` de `client/test/lieu/exceptions.mjs`. Sans parent, `sansPlace` n'agit pas : le regard vers l'ouest dessine encore la place (82 appels, 191 560 triangles mesurés à la sonde), à remesurer au raccord.
+- Place gardée pour les œuvres : socle vide de Louis XIV en (-62,5 ; -16,8), dés de la terrasse à 8,2 m, frontons lisses.
+- Faux face aux photos : pas de statues ni de reliefs aux frontons et lucarnes, dômes sans crête ni ornement, souches trop simples, bancs et lanternes de la cour simplifiés, pyramide sans intérieur vrai (hall et escalier), pyramide inversée réduite à sa dalle vue d'en haut, dehors des guichets peint.
+
 ## Étude du moteur (T493, lue dans le code, rien mesuré)
 
 - Rien ne casse au-delà de 1 400 m sauf `LOIN` (1 500) : grille, ciel et panorama suivent la caméra ; plan lointain 1 600 m.
