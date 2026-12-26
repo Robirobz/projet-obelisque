@@ -448,7 +448,7 @@ describe('jardin des Tuileries, revue 3 (T283)', () => {
     for (let k = 0; k < F.length; k += 3) if (!pavillon(Fm, k / 3) && garde(F[k], -F[k + 2]) && F[k + 1] > 6) haut++;
     expect(haut).toBe(0);
     // le moteur : `garde` du maillage, lu par montrer() ; la zone ne le cache pas, elle ramène son compte
-    const src = fs.readFileSync(path.resolve(import.meta.dirname, '../src/zones/zones.ts'), 'utf8'); expect(src).toContain('w.count = on ? garde : o.userData.plein as number');
+    const src = fs.readFileSync(path.resolve(import.meta.dirname, '../src/zones/zones.ts'), 'utf8'); expect(src).toContain('w.count = cache ? garde : o.userData.plein as number');
     expect(fs.readFileSync(path.resolve(import.meta.dirname, '../src/scene.ts'), 'utf8')).toContain('massifsJardin(d.scene, MASSIFS_JARDIN, MASSIFS_TERRASSES.n)');
   });
   it('étape 2 : portée du mobilier cuit ; voile de la place au fond du jardin, avec sa marge et des noms que la place porte', () => {
