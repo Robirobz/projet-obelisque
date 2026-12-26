@@ -12,6 +12,8 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 26 Dec: T553, 50 shop fronts of rue Tronchet from the survey, windows by trade, shared pieces for the next streets (`boutiques.py`, `pieces_vitrine.py`); pack v10, 39 calls, 23.6 MiB; frame time and iPhone not verified.
+- 26 Dec: T561, list of notables of `champs`, checked against photos; the wrong or missing ones are B864 (T562) and B865.
 - 26 Dec: T555, list of notable buildings for six places and the square (`tools/lieux/<nom>/notables.json`), tool `--notables`, a test refuses a place without its list; the missing ones become T554, T558, T559, B856, B857.
 - 26 Dec: T550, places load earlier by time left and heading; a barrier still shut brakes a car without damage. Two late turns still stop the car (Tronchet to the west gate at 50 km/h; third open place refused, memory). iPhone and frame time not verified.
 - 26 Dec: T552, survey of the real shops of six places, look-alike names, 32 signs, cost and order (`docs/lieux/commerces.md`).
@@ -24,6 +26,7 @@ Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la 
 - T471 (26 déc.) : carte de la ville par une icône près des émoticônes : lieux jouables en couleur lus dans le catalogue, reste de Paris en gris, deux échelles, ma flèche et les autres joueurs ; iPhone et tests de rendu non faits
 - T444, T456, T458 (26 déc.) : chargement : écran vivant et honnête, nourri par le vrai avancement ; programmes de rendu allégés à image égale ; iPhone et `hd.mjs` non faits (B816)
 - T438 (palais, façades ouvertes au rapprochement) et T443 (scène de concert et festival) : fusionnées le 26 Dec, en revue ; mesure de fluidité et iPhone non faits.
+- T564 (26 déc.) : « trottinettes inutilisables de jour » (signalé dans la PR #246) : non reproduit, les 7 se prennent et roulent (doigt, clavier, retour de nuit et de Noël) ; mais MONTER montrait une voiture devant une trottinette : l'icône suit maintenant l'engin
 - T439 (26 déc.) : peinture des voitures : vernis net sous 30 m (horizon, contour sombre de la place, traînées de ciel qui glissent en virage, réverbères la nuit et à Noël), couleurs vives plus profondes ; reflet mat sur les bosses
 - T433 (26 déc.) : première minute : départ face à l'obélisque, voiture à côté du chemin, voie libre ; arrivées de nuit et de Noël tournées vers la place ; image du jeu derrière l'accueil
 - T432 (26 déc.) : vues les plus lourdes allégées à image égale : les grands maillages n'envoient que les blocs vus et tournés vers la caméra ; de 37 vues au-dessus de 350 000 triangles à 2 la nuit
@@ -625,6 +628,7 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 
 ## Backlog clos
 
+- B204 (26 déc.) : réglé par T156. Le message `null` ne fait plus tomber le serveur (`server/prises.ts`, analyse du message).
 - B641, B670 (25 déc.) : devenues T350. B643 : devenue T351. B680 : devenue T352 (demande du propriétaire : « implémente-les tous »).
 - B552, B556 (25 déc.) : devenues T310, attitudes de la foule (demande du propriétaire).
 - B43 (25 déc.) : devenue T311, passants et public du concert mêlés.
@@ -1458,3 +1462,9 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T510 | Merge Straussette's PRs #224 (biathlon) and #232 (speed skating, Christmas rink) | done | builder | Both merged, then review fixes (borrowed skaters, sleigh momentum, coins on the rink lane (a vehicle left there still blocks it: intended), records, penalty ring, music, race HUD). `--fast` green. Browser suites (`stade`, `noel`, `multi`, `regression`, frame time) not run. Left: B818, B819. |
+
+## Tâches archivées : T560 abandonnée (26 déc.)
+
+| ID | Tâche | Statut | Qui | Branche |
+|---|---|---|---|---|
+| T560 | **Flou de route à grande vitesse** : sol étiré dans le sens du mouvement, sans passe plein écran | abandonnée par le propriétaire (26 déc., « Blur is useless. Let's not add it ») après images, clip et copie d'essai | builder-visual | code dans la PR #250, fermée sans fusion (bb9ea1c9) ; temps d'image jamais mesuré |

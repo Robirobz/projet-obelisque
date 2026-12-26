@@ -12,6 +12,8 @@ const cat = ZONES[0];
 const textes = import.meta.glob<string>('../public/zones/*.txt', { query: '?raw', import: 'default', eager: true });
 const brut = await decompresser(deBase64(textes[`../public/zones/${nomPaquet(cat)}`]));
 const sim = lirePaquet(brut.slice(), cat).sim;
+// T556 : terrasses, étals et grilles sont dans le lieu de la place de la Madeleine
+const catPlace = ZONES.find(z => z.nom === 'madeleine')!, place = lirePaquet(await decompresser(deBase64(textes[`../public/zones/${nomPaquet(catPlace)}`])), catPlace).sim;
 const lieu = { aire: sim.aire, cat };
 const dedans = (x: number, y: number) => sim.aire.some(b => dansBoite(b, x, y)) && !cat.murs!.some(b => dansBoite(b, x, y));
 const glisse = (x: number, y: number, yaw: number) => glisseMur(lieu, x, y, Math.cos(yaw), Math.sin(yaw), [0, 0]);
@@ -45,16 +47,16 @@ describe('caméra contre une façade', () => {
 describe('murs, terrasses, étals et grilles sont solides', () => {
   const bloque = (x: number, y: number) => { const b = { x, y, vx: 0, vy: 0, h: 0 }; collideStatics(b); return Math.hypot(b.x - x, b.y - y) > 0.05; };
   it('un corps posé dessus est repoussé, et pas sans la zone (témoin)', () => {
-    const choses = sim.solides.filter(s => s.kind === 'box' && ['zone-terrasse', 'zone-kiosque', 'zone-grille'].includes(s.tag as string));
+    const choses = place.solides.filter(s => s.kind === 'box' && ['zone-terrasse', 'zone-kiosque', 'zone-grille'].includes(s.tag as string));
     expect(new Set(choses.map(s => s.tag)).size).toBe(3);
     expect(choses.filter(s => bloque(s.x, s.y))).toEqual([]);
-    ouvrirZone(sim, cat.porte);
+    ouvrirZone(sim, cat.porte); ouvrirZone(place, catPlace.porte);
     try {
       expect(choses.filter(s => !bloque(s.x, s.y))).toEqual([]);
       // les flancs des palais : on s'arrête devant leur face (10,69 m), des deux côtés
       for (const s of [-1, 1]) { const b = { x: s * 10.9, y: 184, vx: 0, vy: 0, h: 0 }; collideStatics(b); expect(Math.abs(b.x)).toBeLessThan(10.69 - 0.4); }
     }
-    finally { fermerZone(cat.nom, cat.porte); }
+    finally { fermerZone(catPlace.nom, catPlace.porte); fermerZone(cat.nom, cat.porte); }
   });
 });
 

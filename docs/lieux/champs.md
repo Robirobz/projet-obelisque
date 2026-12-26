@@ -20,3 +20,12 @@ Cotes et sources : `docs/details-champs.md`. Première sortie à l'ouest de la p
 **Poids** : avec ce paquet (1,43 Mo en gzip), l'ensemble des paquets passe de 14,84 à 16,27 Mo téléchargeables, sous le plafond de 25 Mo (propriétaire, 26 déc.). Aucun joueur ne télécharge tout d'un coup : une zone ne se charge qu'à son approche. `augustin`, compté lui aussi, pèse 1,31 Mo.
 
 **Non vérifié** : iPhone, temps d'image. **À l'estime** : tout le décor des palais. **Reste** : sculptures des porches et quadriges, théâtre et restaurant d'après photos, l'avenue au-delà de x -606.
+
+## T561, édifices notables (26 déc.)
+
+Liste : `tools/lieux/champs/notables.json`. **Reconnus en jeu** : Petit Palais, chevaux de Marly, Arc de triomphe au bout de l'axe.
+- **Grand Palais** : colonnade, mosaïque et nef de verre y sont ; le porche est faux (trois arches, alors que le vrai est droit, à colonnes, entre deux massifs à groupes sculptés).
+- **Pont doré** : pylônes nus à bloc jaune, sans figures ni candélabres ; ramenés à x -509, ils se dressent devant les porches vus d'en face.
+- **Absents** : théâtre Marigny (un front d'immeubles inexistant à sa place), grille du Coq, Clemenceau, de Gaulle, mémorial Jean Moulin. **Méconnaissables** : les quatre pavillons des jardins, les trois bassins sans vasque. Ordre : B864, puis B865.
+- **Œuvres encore protégées, au propriétaire de décider** : Bouquet of Tulips (-326 ; -161) et `Salon` (-170 ; -83), artistes vivants ; de Gaulle et le mémorial Jean Moulin, sculpteurs morts en 2020 et 2013.
+- **Photos** : Panoramax, liens dans la liste. Wikimedia a refusé presque toutes les demandes (429) ; les traits donnés de mémoire portent une `note`.
