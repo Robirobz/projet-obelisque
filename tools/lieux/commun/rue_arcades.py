@@ -234,11 +234,11 @@ class Rue(PA.Palais):
             elif fronton: self.pan(F, s + 2.1 * k, 17.6, s + 3.9 * k, 20.0, -0.85, 'lucarne'); [self.flanc(F, s + x * k, -0.85, -3.0, 17.6, 20.0, q, 'nu', (0, 0, 0.6, 0.6)) for x, q in ((2.1, -1), (3.9, 1))]; self.plat(F, s + 2.0 * k, s + 4.0 * k, -3.1, -0.75, 20.0, 1, 'nu')
             if fronton and i % 6 == 3: self.bloc(F, s - 1.2, s + 1.2, -5.4, -3.9, 19.0, 25.2, 'porte', dos=True)
 
-    def marsan(self, F, z=17.2):
+    def marsan(self, F, z=17.2, case='louvre'):
         """Haut d'un pavillon : étage d'attique à grandes baies, corniche, haut comble d'ardoise à pans raides."""
         n = max(1, round(F.L / 6.0)); w = F.L / n; V = lambda v: v / 17.2; h = z + 6.6
         for i in range(n):
-            s = i * w; self.lame(F, s, s + w, z, 0, h, 0, 'louvre', (0, V(8.9), 1, V(15.5))); self.lame(F, s, s + w, h - 0.5, 0.02, h, 0.6, 'louvre', (0, V(15.4), 1, V(15.86))); self.lame(F, s, s + w, h, 0.6, h + 0.4, 0.6, 'louvre', (0, V(15.86), 1, V(16.2)))
+            s = i * w; self.lame(F, s, s + w, z, 0, h, 0, case, (0, V(8.9), 1, V(15.5))); self.lame(F, s, s + w, h - 0.5, 0.02, h, 0.6, case, (0, V(15.4), 1, V(15.86))); self.lame(F, s, s + w, h, 0.6, h + 0.4, 0.6, case, (0, V(15.86), 1, V(16.2)))
             for za, da, zb, db in ((h + 0.3, -0.5, h + 4.5, -1.5), (h + 4.5, -1.5, h + 9.0, -3.1), (h + 9.0, -3.1, h + 9.6, -3.0)): self.lame(F, s, s + w, za, da, zb, db, 'ardoise', (0, 0, 1, min(1, (zb - za) / 4.6)))
             if 0 < i < n - 1 or n < 3: c = s + w / 2; self.pan(F, c - 1.2, h + 0.4, c + 1.2, h + 4.0, -0.2, 'lucarne'); [self.flanc(F, c + 1.2 * q, -0.2, -1.6, h + 0.4, h + 4.0, q, 'nu', (0, 0, 0.4, 1)) for q in (-1, 1)]; self.plat(F, c - 1.35, c + 1.35, -1.7, -0.1, h + 4.0, 1, 'nu')
         self.lame(F, 0, F.L, h + 9.6, -3.0, h + 9.601, -9.0, 'ardoise', vers=(0, 0, 1))
