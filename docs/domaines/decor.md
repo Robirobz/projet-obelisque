@@ -286,7 +286,7 @@ Read in full before editing the paths that the table of `CLAUDE.md` sends here. 
   - *Invalides dome*: repainted gold with little haze (a real 1.3 km haze made it grey).
   - *Dome and Eiffel tower are true from everywhere*: they were cards fixed 900 m from the obelisk, about 15° and 11° off from avenue Winston-Churchill. `poserVrais` puts their four corners back 890 m from the camera, in the real direction and at the real apparent size, when the camera has moved 0.15 m (12 vertices sent). Any new far landmark goes in `VRAIS`, not as a fixed card.
   - What they replace is still drawn at random in a lost mesh (`tire`), so the rest of the city does not move; the lost blocks leave no night windows.
-  - Cost: no draw call (`reunirLieux` draws `orsay-loin` with the other far pieces in `lieux-loin`), no program or texture, no ceiling raised; page + 11,155 bytes, + 4,765 in gzip. Sizes, places and colours: end of `docs/details-concorde.md`.
+  - Cost: no draw call (`reunirLieux` draws `orsay-loin` with the other far pieces in `lieux-loin`), no program or texture, no ceiling raised; page + 11,285 bytes, + 4,728 in gzip. Sizes, places and colours: end of `docs/details-concorde.md`.
 
 ## Known limits
 

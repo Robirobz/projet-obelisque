@@ -4,7 +4,9 @@ import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { OSM_REF } from '@shared/map-data';
 import { ambassade, AMBASSADE, ORSAY, peindreDome, VRAIS } from '../src/decor/notables-loin';
+import { HORS_JEU, LIEUX } from '@shared/lieux';
 import { suitesDe } from '../src/decor/fenetre';
+import { trianglesRive } from '../src/decor/rive-loin';
 import { SH } from '../src/soleil';
 
 const muet = () => new Proxy({ createImageData: (w: number, h: number) => ({ width: w, height: h, data: new Uint8ClampedArray(w * h * 4) }), getImageData: (_x: number, _y: number, w: number, h: number) => ({ width: w, height: h, data: new Uint8ClampedArray(w * h * 4) }),
@@ -42,6 +44,14 @@ describe('T558 : musée d\'Orsay', () => {
     const rive = new THREE.Object3D(); rive.name = 'rive-loin'; scene.add(rive); expect(envoyes()).toEqual(tout);
     rive.visible = false; expect(envoyes()).toEqual([0, tout[1]]); rive.visible = true; expect(envoyes()).toEqual(tout);
     rive.userData.zc = 1; expect(envoyes()).toEqual([0, tout[1]]); rive.userData.zc = 0; expect(envoyes()).toEqual(tout); scene.remove(rive);
+  });
+  it('jamais deux musées : tout lieu qui remplace le quai lointain cite `rive-loin`, et la ville ne garde rien d\'Orsay ni de ses voisins', () => {
+    const quais = [...LIEUX, ...HORS_JEU].filter(z => z.remplace?.includes('quai-loin')); expect(quais.map(z => z.nom).sort()).toEqual(['galerie', 'quai']);
+    for (const z of quais) expect(z.remplace, z.nom).toContain('rive-loin');
+    const g = ville.geometry, i = g.index!, p = g.attributes.position, plies = new Set(trianglesRive(g)); let murs = 0;
+    for (let q = 0; q < i.count; q += 3) { let h = 0, n = 0; for (let c = 0; c < 3; c++) { const v = i.getX(q + c); h = Math.max(h, p.getY(v)); if (p.getX(v) > 425 && p.getX(v) < 805 && -p.getZ(v) > Q0 - 76 && -p.getZ(v) < Q0 + 6) n++; }
+      if (n === 3 && h > 6) { murs++; expect(plies.has(q)).toBe(true); } }
+    expect(murs).toBeGreaterThan(50);
   });
   it('deux grands cadrans sombres cerclés de clair, aux places relevées, face à la Seine', () => {
     for (const x of ORSAY.horloges) { const F = dans(x - 6, x + 6, Q0 + 3.5, Q0 + 5, ORSAY.cadran - 6, ORSAY.cadran + 6, 1), d = (t: Tri) => Math.hypot(t.c.x - x, t.c.y - ORSAY.cadran), R = ORSAY.rayon;

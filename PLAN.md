@@ -32,11 +32,8 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T551 | **Boulevard finishing**: visible barrier, ghost building, leaf shreds, cut signs, dresses | doing | builder-visual | Review of 26 Dec |
 | T556 | Split `royale` at the Madeleine | doing | builder | Before its shops |
 | T557 | Real shops: Havre, then the other places | doing | builder-visual | |
-| T558 | **Notables around the square**: Rivoli front, Saint-Florentin left | todo | builder-visual | |
-| T559 | **Split `haussmann`**, then Société générale seat, Lafayette Maison | todo | builder | After T556 |
 | T566 | Real shops: rue Royale and Madeleine (`docs/lieux/commerces.md`) | doing | builder-visual | |
-| T559 | **Split `haussmann`**, then Société générale seat, Lafayette Maison | doing | builder |  |
-| T558 | **Notables around the square** (T555): US embassy, Rivoli front, Saint-Florentin, Orsay, Invalides | doing | builder-visual | East corners after PR #252 |
+| T558 | **Notables around the square**: Rivoli front, Saint-Florentin left | todo | builder-visual | |
 | T559 | **Split `haussmann`**, then Société générale seat, Lafayette Maison | doing | builder | |
 | T562 | **`champs`: Grand Palais porch, bridge, Marigny, statues** (B864) | doing | builder-visual | |
 | T563 | **All bikes ridable, wherever they are** (owner, 26 Dec) | todo | builder-gameplay | As the garden's 6 (`G_VELO`, `montures.ts`): those drawn in every street pack (`velo`: take them out of the pack's mesh and solids, pack version up) and new ones in the square's empty `RACKS`; a new place's bikes too |
