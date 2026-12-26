@@ -393,8 +393,9 @@ function montrer(a: Active, on: boolean): void {
     const nom = o.name || ((o as THREE.Mesh).isMesh && !Array.isArray((o as THREE.Mesh).material) ? ((o as THREE.Mesh).material as THREE.Material).name : '');
     if (on && nom && !o.name.startsWith('zone-')) for (let k = 0; k < a.voiles.length; k++) if (a.cat.voile![k].noms.includes(nom)) a.voiles[k].push(o);
     if (!a.cat.remplace.includes(o.name) || o.name.startsWith('zone-')) return;
-    const w = o as THREE.InstancedMesh, garde = o.userData.garde as number | undefined;
-    if (w.isInstancedMesh && garde) { o.userData.plein ??= w.count; w.count = on ? garde : o.userData.plein as number; } else o.visible = !on;
+    // T556 : la rue Royale et la place de la Madeleine remplacent les mêmes pièces : elles reviennent quand la dernière des deux part
+    const w = o as THREE.InstancedMesh, garde = o.userData.garde as number | undefined, cache = on || zones.some(z => z !== a && z.montree && z.cat.remplace.includes(o.name));
+    if (w.isInstancedMesh && garde) { o.userData.plein ??= w.count; w.count = cache ? garde : o.userData.plein as number; } else o.visible = !cache;
   });
   // les arbres de la place restent cachés dans toutes les zones montrées (T280 : elles peuvent être deux)
   a.montree = on && a.paquet !== null; PLUS.get(a.cat.nom)?.montrer(a.montree);

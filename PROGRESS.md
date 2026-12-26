@@ -7105,6 +7105,12 @@ Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à 
 - Essai jetable de trois devantures rue Tronchet, à la caméra du jeu, rendu logiciel : 835 triangles posés, 1 227 ôtés, 3 maillages.
 - Non vérifié : noms à l'INPI, temps d'image, façades marquées « non vue », tout sur un vrai iPhone.
 
+## 2026-12-26 — T556 : `royale` coupé à la Madeleine
+
+- Deux paquets tirés d'une seule construction (`tools/map/zones_madeleine.py`, `partager`), porte à y 443 (raisons, chiffres, marges et limites : `docs/lieux/madeleine.md`). `royale` v23, `madeleine` v1 ; `tronchet` v9 n'est pas rebâti, seuls son parent et `remplace` changent.
+- Défauts trouvés en route. Rangs serrés de l'atlas mal comptés (l'atlas part du pied des murs) : les étages de la place changeaient de dessin, vu à l'image, rangs corrigés (1064 à 1784). Fond des galeries de l'église ouvert sur le ciel depuis la Concorde, trouvé par le lancer de rayons de `t556-raccord` : seuil d'un pixel pour l'église et deux points de vue de plus.
+- Moteur : les pièces de la place remplacées par deux lieux ne reviennent qu'avec le départ du dernier (`montrer`) ; l'essai de `zones-moteur` échoue sans ce changement.
+- Notables (T555) : 12 entrées dans `royale`, 7 dans `madeleine`, aucune des 17 perdue ; l'église et le Village Royal sont dans les deux listes.
 ## T553 : commerces de la rue Tronchet (26 déc.)
 
 - Nouveaux : `boutiques.py`, `pieces_vitrine.py` (65 objets, 16 fonds, 33 métiers), `client/test/t553-commerces.test.mjs` (cinq essais ; ils ont trouvé une enseigne en double rue Vignon et un drapeau devant un nom). `enseignes_rue.py` refait. 48 noms changés dans `docs/`.
@@ -7129,7 +7135,7 @@ Non faits : soleil bas à 14° (les ombres du sol sont cuites pour la direction 
 ## T563 : tous les vélos se conduisent (26 déc.)
 
 - Données : `vie.velos` `[x, y, cap]` dans le paquet, repris par `lieu.py` dans `shared/lieux/`, posés par `makeVelos` ; trois par rangée d'arceaux sur la place. Règles et limites : `docs/domaines/jeu.md`, « Street bikes ».
-- Paquets reconstruits depuis `origin/main` après la fusion de la PR #258, avec le relevé du jour (avant la fusion, tronchet, havre, augustin et champs se reconstruisaient à l'octet près) : augustin v6, champs v2, haussmann v11, havre v9, royale v24, tronchet v12 (de 4,2 à 8,5 ko de moins chacun). Seuls changent les vélos et leurs solides (rue Royale : six boîtes d'arceau au lieu d'une de 2 × 6 m).
+- Paquets reconstruits depuis `origin/main`, avec le relevé du jour (avant la fusion, tronchet, havre, augustin et champs se reconstruisaient à l'octet près) : augustin v6, champs v2, haussmann v11, havre v9, madeleine v2, tronchet v13 (puis fusion de la PR #259, qui coupe la rue Royale en deux lieux : les trois vélos sont à la Madeleine et le paquet royale v24 se reconstruit à l’octet près). Seuls changent les vélos et leurs solides (rue Royale : six boîtes d'arceau au lieu d'une de 2 × 6 m).
 - Un paquet lit celui de son parent et de ses enfants : après un numéro monté, copier l'ancien fichier sous le nouveau nom, construire jusqu'à ce que les empreintes ne bougent plus (havre a demandé un deuxième tour).
 - Exception `camera-masse` de la rue Royale : 24,2 à 24,3 pour mille (16 poses de plus entre les arceaux, mesuré avec et sans).
 - Mesures (sonde SwiftShader, vrais touchers MONTER et DESCENDRE rue Royale et sur la place, aucune erreur de page) : page 4 218 168 à 4 218 994 o ; devant les arceaux rue Royale 36 à 37 appels et 54 327 à 59 301 triangles, sur la place 73 à 74 appels et 107 219 à 111 893.

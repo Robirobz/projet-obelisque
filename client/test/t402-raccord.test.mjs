@@ -62,6 +62,6 @@ describe('T402 : le boulevard et la rue du Havre', () => {
   it('un serveur du niveau d’avant (4) laisse la rue fermée, et le contrôle l’ouvre par ses parents', () => {
     const permis = z => ZONES.filter(c => niveauZones({ z }) >= c.proto).map(c => c.nom);
     expect(permis(4)).not.toContain('havre'); expect(permis(4)).toContain('haussmann'); expect(permis(ZONES_PROTO)).toContain('havre');
-    expect(lignee(H.cat).map(z => z.nom)).toEqual(['royale', 'tronchet', 'haussmann', 'havre']);
+    expect(lignee(H.cat).map(z => z.nom)).toEqual(['royale', 'madeleine', 'tronchet', 'haussmann', 'havre']);
   });
 });

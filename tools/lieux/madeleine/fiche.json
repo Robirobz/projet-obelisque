@@ -1,0 +1,32 @@
+{
+  "//": {
+    "porte": "y 443 : entre deux platanes, à la limite de deux maisons, à plus de 210 m des deux autres portes (docs/lieux/madeleine.md)",
+    "proto": "1, comme la rue : le serveur en place admet déjà ce sol, qui était dans l'aire de `royale`",
+    "ecran": "les baies de la rue Royale, comptées depuis cette porte, et le bout de la rue (454,5)",
+    "sansPlace": "au-delà de l'aire : la place de la Concorde se voit de partout ici, sauf derrière l'église"
+  },
+  "rang": 2,
+  "paquet": {
+    "version": 2,
+    "constructeur": "zones_madeleine",
+    "releve_de": "royale",
+    "releve": {"bbox": [2.3215, 48.8685, 2.328, 48.8722], "cadre": [-115, 115, 440, 665]}
+  },
+  "catalogue": {
+    "octetsMax": 2097152,
+    "fermeture": "barriere",
+    "porte": -2,
+    "proto": 1,
+    "x": 0,
+    "y": 443,
+    "nx": 0,
+    "ny": 1,
+    "parent": "royale",
+    "sansPlace": 225,
+    "aire": [[0, 449, 21.4, 9], [-0.15, 558.5, 64.65, 103.5]],
+    "carte": {"noms": [["Place de la Madeleine", 0, 558]], "dessin": [["bati", 0, 561.7, 21.84, 51.5]]},
+    "remplace": ["royale-chaussee", "royale-murs", "royale-murs-dos", "royale-murs-ombre", "lointain-royale", "t210-massifs", "zone-royale-loin-madeleine-sol", "zone-royale-loin-madeleine-bordure", "zone-royale-loin-madeleine-peinture", "zone-royale-loin-madeleine-mur", "zone-royale-loin-madeleine-mur-dos", "zone-royale-loin-madeleine-mur-b", "zone-royale-loin-madeleine-mur-dos-b", "zone-royale-loin-madeleine-mur-ombre-b", "zone-royale-loin-madeleine-eglise", "zone-royale-loin-madeleine-eglise-dos", "zone-royale-loin-madeleine-feuilles", "zone-royale-loin-madeleine-volumes"],
+    "repli": ["repli-royale-sol", "repli-royale-peinture", "repli-royale-mur", "repli-royale-mur-dos", "repli-royale-mur-dos-b", "repli-royale-feuilles", "repli-royale-volumes"],
+    "ecran": {"haut": 17, "baies": [[-270.5, 11.4], [-248.7, 11.4], [-96, 14.4], [11.5, 21.4]]}
+  }
+}

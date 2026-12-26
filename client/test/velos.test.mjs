@@ -43,7 +43,7 @@ function rouler(l, k, [x, y], props) {
 describe('vélos des lieux (T563)', () => {
   it('le catalogue donne les places des paquets, et les rues en ont', async () => {
     for (const z of [...ZONES, ...HORS_JEU]) expect(z.velos ?? [], z.nom).toEqual((await charger(z.nom)).paquet.vie.velos ?? []);
-    expect(AVEC.map(z => z.nom)).toEqual(expect.arrayContaining(['royale', 'tronchet', 'haussmann', 'havre', 'augustin']));
+    expect(AVEC.map(z => z.nom)).toEqual(expect.arrayContaining(['madeleine', 'tronchet', 'haussmann', 'havre', 'augustin']));
   });
   it('plus un vélo cuit dans un paquet ni dans un outil qui dessine', async () => {
     expect(source('tools/lieux/commun/mobilier_rue.py')).not.toMatch(/def velo\b/);

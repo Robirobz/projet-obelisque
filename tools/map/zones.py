@@ -11,6 +11,7 @@ textures, matériaux dérivés de ceux de la place et maillages cuits (zones_out
 page ne fait que décoder (client/src/zones/). Format : docs/domaines/zones.md.
 
 Données : © les contributeurs d'OpenStreetMap, licence ODbL. Seuls des nombres et l'étiquette « building » sont lus.
+La place de la Madeleine lit l'extrait de la rue Royale (`releve_de`, T556).
 Les murs de la rue lus ici sont aussi ceux du lointain de la place (ROYALE_MURS, fiche de la rue Royale) : la commande
 les affiche, à recopier si le relevé change. La place de la Madeleine et l'église suivent les volumes que le
 lointain dessine déjà (client/src/lointain.ts), pas le relevé.
@@ -87,9 +88,10 @@ def murs_rue(bats, y0, y1):
     return res
 
 
-def royale(src, P):
-    """Relevé de la rue (murs, carrefour, fin du bâti) → aire de jeu ; l'aspect est cuit par zones_royale.py (T191)."""
-    import zones_royale as R
+def royale(src, P, nom='royale'):
+    """Relevé de la rue (murs, carrefour, fin du bâti) → aire de jeu ; l'aspect est cuit par zones_royale.py (T191), partagé entre la rue et
+    la place de la Madeleine par zones_madeleine.py (T556)."""
+    import zones_madeleine as M, zones_royale as R
     bats = batiments(src, P)
     murs = murs_rue(bats, 176, 462)
     w, e = murs[-1], murs[1]
@@ -114,13 +116,18 @@ def royale(src, P):
         if i == 0: aire[i][1] -= RECOUVRE                           # vers la place, plus large
         if i > 0 and brut[i - 1][0] <= b[0] and b[2] <= brut[i - 1][2]: aire[i][1] -= RECOUVRE
         if i + 1 < len(brut) and brut[i + 1][0] <= b[0] and b[2] <= brut[i + 1][2]: aire[i][3] += RECOUVRE
+    y = M.PORTE_Y; aire = [[a, b, c, min(d, y)] for a, b, c, d in aire if b < y] if nom == 'royale' else [[a, max(b, y - M.RECOUVRE), c, d] for a, b, c, d in aire if d > y]
     boites = [[round((a + c) / 2, 2), round((b + d) / 2, 2), round((c - a) / 2, 2), round((d - b) / 2, 2)] for a, b, c, d in aire]
     y1 = coupes[1]
     S = dict(y1=y1, t0=t0, t1=t1, fin=fin, sw=-front(w, t0 - 2), se=front(e, t0 - 2), nw=-front(w, fin - 2), ne=front(e, fin - 2))
-    solides, trott, mailles, textures, mats, mobilier, inst = R.construire(S)
+    solides, trott, mailles, textures, mats, mobilier, inst = M.partager(nom, R.construire(S))
     sim = {'aire': boites, 'solides': solides, 'trottoirs': trott}
-    vie = {'gens': [], 'garees': [], 'mobilier': mobilier, 'velos': R.VELOS}
+    vie = {'gens': [], 'garees': [], 'mobilier': mobilier}
+    if velos := [v for v in R.VELOS if (v[1] < M.PORTE_Y) == (nom == 'royale')]: vie['velos'] = velos
     return sim, vie, mailles, textures, mats, {'ouest': w, 'est': e, 'carrefour': [t0, t1], 'fin': fin}, inst
+
+
+def madeleine(src, P): return royale(src, P, 'madeleine')
 
 
 def tuileries(src, P):
@@ -177,7 +184,7 @@ def main():
     nom = next((a for a in sys.argv[1:] if not a.startswith('-')), None)
     zones = F.fiches()
     if nom not in zones: sys.exit('usage : zones.py <%s> [--fetch]' % '|'.join(zones))
-    z = zones[nom]['paquet']; src = os.path.join(HERE, 'data', nom + '.osm')
+    z = zones[nom]['paquet']; src = os.path.join(HERE, 'data', z.get('releve_de', nom) + '.osm')
     if '--fetch' in sys.argv and 'osm_bbox' not in z: sys.exit('relevé de cette zone : python3 tools/map/releves.py %s --dossier tools/map/data --fetch' % nom)
     if '--fetch' in sys.argv:
         os.makedirs(os.path.dirname(src), exist_ok=True)
