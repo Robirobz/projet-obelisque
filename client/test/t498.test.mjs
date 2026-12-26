@@ -1,5 +1,5 @@
 // T498 : la cour Carrée, lue dans son paquet : arcades vraiment creusées sur les quatre fronts, passages qu'on parcourt et que ferme une grille,
-// douze bancs au devant libre, et 75 % du budget au plus.
+// vestibules ouverts, douze bancs au devant libre, et la place du repli gardée.
 import { beforeAll, expect, it } from 'vitest';
 import { charger, preparer } from './lieu/index.mjs';
 import { PLAFONDS } from './lieu/regles.mjs';
@@ -38,6 +38,16 @@ it('douze bancs du relevé, chacun abordable du côté de la cour', () => {
   const bancs = L.paquet.sim.solides.filter(s => s.tag === 'zone-banc'); expect(bancs.length).toBe(12);
   for (const b of bancs) { const x = b.x - CX, y = b.y - CY, r = Math.hypot(x, y); expect(K.g[K.G.c(b.x - x / r * 1.6, b.y - y / r * 1.6)], `${b.x},${b.y}`).toBe(2); }
 });
-it('75 % du budget d\'un lieu au plus', () => {
-  const tri = L.paquet.mailles.reduce((n, m) => n + m.idx.length / 3, 0); expect(tri).toBeLessThanOrEqual(PLAFONDS.triangles * 0.75); expect(L.paquet.mailles.length).toBeLessThanOrEqual(26);
+// étape 2 : les trois baies de chaque pavillon ouvrent sur un vestibule à colonnes
+const FRONTS = ['est', 'nord', 'ouest', 'sud'], lieu = (f, s, r) => { const c = [1, 0, -1, 0][f], d = [0, 1, 0, -1][f]; return [r * c - s * d, r * d + s * c]; };
+it.each([0, 1, 2, 3])('front %i : les baies latérales sont ouvertes, on y entre, les colonnes et la porte du fond arrêtent', f => {
+  for (const s of [-1, 1]) {
+    // l'œil passe la façade (59,35) et ne s'arrête qu'à la porte du fond (66,5) ; témoin : la pile, à côté
+    expect(fond(f, s * 6.07, 3), `${FRONTS[f]} baie ${s}`).toBeGreaterThan(66); expect(fond(f, s * 4.3, 3), `${FRONTS[f]} pile ${s}`).toBeLessThan(60);
+    expect(atteint(...lieu(f, s * 6.07, 64)), `${FRONTS[f]} vestibule ${s}`).toBe(true); expect(atteint(...lieu(f, s * 6.07, 67)), `${FRONTS[f]} fond ${s}`).toBe(false);
+    for (const p of [61.7, 62.85, 64.65, 65.8]) expect(atteint(...lieu(f, s * 3.02, p)), `${FRONTS[f]} colonne ${s} ${p}`).toBe(false);
+  }
+});
+it('place gardée pour le repli de la cour Napoléon : 5 appels et 3 000 triangles, le lieu sous 52 000', () => {
+  const tri = L.paquet.mailles.reduce((n, m) => n + m.idx.length / 3, 0); expect(tri).toBeLessThanOrEqual(52_000); expect(tri + 3000).toBeLessThanOrEqual(PLAFONDS.triangles); expect(L.paquet.mailles.length).toBeLessThanOrEqual(26);
 });

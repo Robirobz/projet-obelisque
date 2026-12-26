@@ -6848,6 +6848,20 @@ Quatre documents `docs/details-louvre*.md`. Sources : API OpenStreetMap et miroi
 
 Photos : planches et `sources.md` dans `planches/louvre-ref/` du bac à sable de session (hors dépôt, perdu avec la session). Wikimedia répond vite 429 (API, pages et vignettes) : espacer, regrouper les titres dans une seule requête.
 
+## T498, la cour Carrée du Louvre, étape 2 (26 déc.)
+
+**Lumière.** Trois causes au gris : couleur des mailles à l'ombre trop faible (`COULEURS`), ombre du sol à 0,62 (`OMBRE` 0,5), teintes du pavé. Médianes à la caméra de jeu, avant puis après : façade ouest à l'ombre 89, 80, 73 → 119, 104, 87 ; dalles à l'ombre 94, 86, 87 → 152, 139, 130 ; dalles au soleil 160, 149, 139 → 165, 151, 142 ; pavés à l'ombre 75, 67, 65 → 113, 102, 95.
+
+**Vestibules (`vestibule`).** Les baies latérales donnent sur un volume réel et praticable : colonnes, murs et porte solides, aire élargie de quatre boîtes. Le mur de façade a un dos, sinon on voit à travers depuis l'intérieur. Les feuilles du sol se recouvrent de 6 cm : bord à bord, le fond perçait en pointillé.
+
+**Vitres.** Le bleu venait du métal du masque, le même partout : chaque carreau a maintenant sa part de reflet (`Champ.q`), et le verre est brun, ce qui rend le reflet du ciel neutre.
+
+**Figures (`figures_carree.py`).** Un corps par articulations (en têtes, huit de haut), volumes fondus par maximum lisse, étoffes le long d'une courbe à plis, ailes, attributs. Les attitudes viennent des photos ; la Renommée et la Gloire, la Guerre et la Paix, l'Histoire et la Victoire sont attribuées de mémoire à chaque avant-corps, non vérifiées sur photo.
+
+**Coût.** 1 074 448 → 1 269 648 octets, 44 653 → 48 755 triangles, 17 appels inchangés, 17,1 → 19,9 Mio (atlas 2048 × 1280). Vues : 19 à 89 appels, 45 000 à 198 000 triangles avec les passants. Temps d'image : non mesuré.
+
+**Limites.** Cariatides et reliefs hauts lisibles seulement de près, donc peu à la caméra de jeu ; gravures des frontons identiques sur trois fronts ; pas de pigeons ; nuit non regardée ; jamais vu sur iPhone. Essais ajoutés à `t498.test.mjs` : baies ouvertes, vestibule atteint, colonnes et fond qui arrêtent, place du repli.
+
 ## T498, la cour Carrée du Louvre, étape 1 (26 déc.)
 
 **Relevé.** Contour intérieur du palais (OpenStreetMap, 691 points) : le repère est tourné de 6,76°, pas de 5°. Rythme et hauteurs lus sur une vue de face du front nord (32 px/m) ; détail dans `docs/details-louvre-carree.md`.
