@@ -416,10 +416,10 @@ def passage(f, G, vue):
     for d in (-1, 1): f.rect(*sorted((d * r, d * 2.6)), 0, CHAP, p0, 'pierre', (-4, 0, 4, CHAP), '-dos')
     for a, b in zip(V, V[1:]): f.plan([b, a, (a[0], CHAP), (b[0], CHAP)], p0, 'pierre', (-2, CHAP - 4, 2, CHAP), '-dos')      # le mur d'où part la voûte
     if not vue:
-        # T499 : le plein du pavillon, en coupes tous les 2 m tournées vers les deux bouts : la caméra ouvre les murs du passage, on verrait sinon à travers le palais
+        # T499 : le plein du pavillon, en coupes tous les 2 m tournées vers les deux bouts : la caméra ouvre les murs du passage, on verrait sinon à travers le palais ; les ailes de la cour Napoléon sont en retrait du pavillon
         for i in range(int((FOND - 0.6 - fin) / 2) + 1):
             for n in (-1, 1):
-                for d in (-1, 1): z = fin + 0.3 + 2 * i; f.brut([(d * 2.6, z, 0), (d * 15, z, 0), (d * 15, z, 10), (d * 2.6, z, 10)], (0, n, 0), 'sombre', [(0.5, 0.5)] * 4, '-creux')
+                for d in (-1, 1): z, w = fin + 0.3 + 2 * i, 7 if i < 2 else 15; f.brut([(d * 2.6, z, 0), (d * w, z, 0), (d * w, z, 10), (d * 2.6, z, 10)], (0, n, 0), 'sombre', [(0.5, 0.5)] * 4, '-creux')
         return
     q = fin + 0.9; f.plan([(-5.5, -0.4), (5.5, -0.4), (5.5, 10.6), (-5.5, 10.6)], fin - 7.0, vue, (-5.5, -0.4, 5.5, 10.6), 'jour'); P = f.monde
     def barre(s0, s1, z0, z1, c): G.plan([P(s0, q, z0), P(s1, q, z0), P(s1, q, z1), P(s0, q, z1)], c, f.vec((0, 1, 0)))
