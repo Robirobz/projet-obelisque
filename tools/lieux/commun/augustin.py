@@ -46,7 +46,7 @@ class Augustin(C.Croisee):
             for k in range(13):                                                    # rosiers blancs le long de l'allée
                 x, y = R.p(s * 2.6, 10.25 + 1.5 * k); d = R.v(-s, 0); self.CO.touffe(x, y, 0.0, 1.62, 0.86, k + (s > 0), d, 2, True); self.CO.bouquets += [(x, y, 0.3, 0.95, 0.5, cap + e + 0.2 * (k % 3), 2, ROSIER, d, e > 0, True) for e in (-0.6, 0.6)]
         self._corps(R, -4.4, 32.0, 4.4, 36.4, 1.8, 0); self._corps(R, -4.4, 36.4, 4.4, 57, 13, None); self._corps(R, -6.8, 45, 6.8, 57.4, 14); self._corps(R, -4.6, 57, 4.6, 62.6, 9); self.prendre(*R.p(0, -4), 3.0); self.prendre(*R.p(0, 20), 13.0)
-        for x, y, d in ((21.4, 5.2, 0), (21.4, 16.3, 0), (21.4, 25.0, 0), (10.2, -5.0, -90), (15.8, -5.0, -90), (-10.2, -5.0, -90)): self.cuit('banc', banc, *R.p(x, y), math.radians(q['cap'] + d), 1.0, 0.9, (0.3, 0.9), (0.5, 0.5, 0.8, 0.7))      # bancs du relevé, au pied des galeries
+        for x, y, d in ((21.4, 5.2, 0), (21.4, 16.3, 0), (21.4, 25.0, 0), (10.2, -5.0, -90), (15.8, -5.0, -90), (-10.2, -5.0, -90)): self.cuit('banc', banc, *R.p(x, y), math.radians(q['cap'] + d), 1.0, 0.9, (0.3, 0.9), (0.5, 0.5, 0.8, 0.7), 'banc')      # bancs du relevé, au pied des galeries
         self.gazons = [[R.p(s * x, y) for x, y in ((1.75, 9.0), (9.6, 9.0), (9.6, 29.6), (1.75, 29.6))] for s in (-1, 1)]
 
     def p_cavaliere(self, q):
@@ -87,7 +87,7 @@ class Augustin(C.Croisee):
 
     def fermer_rue(self, u, w):
         """La barrière basse de la rue du Havre d'un bout à l'autre, trottoirs compris : quatre fois moins de triangles que des potelets."""
-        C.GA.barriere(Repere(self.F, *u, math.atan2(w[1] - u[1], w[0] - u[0]), self.solide), math.dist(u, w))
+        C.GA.barriere(Repere(self.F, *u, math.atan2(w[1] - u[1], w[0] - u[0]), self.solide), math.dist(u, w), pas=2.6)
 
     def peindre_sol(self):
         self.p.herbe |= self.p.masque(self.gazons); super().peindre_sol(); Fe, p = self.Fe, self.p; s = Fe.lire(p, p.masque(self.st.get('sable', [])) & ~p.herbe)

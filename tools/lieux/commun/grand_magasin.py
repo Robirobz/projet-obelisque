@@ -108,7 +108,7 @@ def travees(L, pas, bord=0.6):
 def mannequin(F, s, d, z, robe, i):
     """Mannequin de vitrine sans visage, vu de la rue seulement."""
     large = 0.3 if i % 2 else 0.19; peau = (214, 186, 160)
-    F.E.tourne(F.repere(s, d, z), [(0.42, large, robe), (1.02, 0.13, robe), (1.32, 0.19, robe), (1.45, 0.17, peau), (1.5, 0.05, peau), (1.58, 0.06, peau), (1.7, 0.095, peau), (1.84, 0.0, peau)], 6, robe, F.n, 0.75, 1.0)
+    F.E.tourne(F.repere(s, d, z), [(0.42, large, robe), (1.02, 0.13, robe), (1.32, 0.19, robe), (1.46, 0.16, peau), (1.56, 0.055, peau), (1.7, 0.095, peau), (1.84, 0.0, peau)], 6, robe, F.n, 0.75, 1.0)
     F.pan(s - 0.02, s + 0.02, z, z + 0.45, d, BRONZE)
 
 
