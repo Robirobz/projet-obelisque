@@ -6848,9 +6848,9 @@ Quatre documents `docs/details-louvre*.md`. Sources : API OpenStreetMap et miroi
 
 Photos : planches et `sources.md` dans `planches/louvre-ref/` du bac à sable de session (hors dépôt, perdu avec la session). Wikimedia répond vite 429 (API, pages et vignettes) : espacer, regrouper les titres dans une seule requête.
 
-## T496 : jardin du Carrousel et son arc, étape 1 (26 déc.)
+## T497 : le lieu `louvre`, étape 1 (26 déc., builder-visual)
 
-Paquet `carrousel-v1.txt` : 1 304 028 octets (62 % de 2 Mo), 24 appels de dessin et environ 30 000 triangles au pire (règles `budget-*` de `lieu.mjs`, hors arbres de la place), textures 17,6 Mio (73 % de 24 : au-dessus des 62 % visés).
+**Construction.** Trois modules neufs dans `tools/lieux/commun/` : `louvre.py`, `palais_louvre.py`, `pyramide_louvre.py`. Le palais tient dans un atlas de 1 024 × 1 280 (cases de 5 m) ; chaque travée est en vrais plans (galerie de 5 m derrière les arcades, terrasse à 8,2 m, étages en retrait), et se range d'après le soleil dans trois maillages : au soleil, dos au soleil, dans l'ombre portée. Un quadrilatère à cheval sur une ombre est coupé en quatre une seule fois : deux coupes donnaient 43 976 triangles au pire, une seule 35 638.
 
 - **Arc.** `arc_relief.py` projette le scan (CC BY 4.0) sur ses quatre façades : hauteur de chaque pixel, d'où relief, creux, soleil et ombres portées, en gris dans `scans/arc-relief.webp` (110 Ko, versionné ; le scan ne l'est pas). `arc_carrousel.py` teinte cette image (pierre, frise rouge, marbre rose, bronze) dans une planche de 1024² et bâtit piles, quatre baies, croisées d'arêtes, caissons, impostes, entablement à ressauts, huit colonnes. Deux matériaux sur la même planche, un par lumière (faces au soleil, faces à l'ombre). 2 524 triangles.
 - **Quadrige et soldats** : un seul modèle, une pose, 9 594 triangles, 2 175 au-delà de 46 m. `scans.verser` a servi tel quel.
@@ -6871,13 +6871,10 @@ Paquet `carrousel-v1.txt` : 1 304 028 octets (62 % de 2 Mo), 24 appels de dessin
 - Sièges : inchangés, 210 (règle `vie-sieges`), aucun entre x 834 et 916, où OpenStreetMap n'en montre pas.
 
 ## T495 : le Louvre lointain, à part et au relevé (26 déc.)
+**Pyramide.** Trois couches triées : charpente derrière, verre, montants devant ; une texture à niveaux porte 2 × 2 losanges, donc aucune ligne en géométrie et le trait s'éteint au loin. Le verre et l'eau dérivent de `t38-vitres` et `eau-bassin` : reflet du ciel par la carte d'environnement, aucun nouveau programme (10 matériaux dérivés, 0 écart à la règle `budget-materiaux`). Vitres du palais moins métalliques (105 au lieu de 185) : elles viraient au bleu vif.
 
-- `lointain-ville` 8 490 → 6 080 triangles ; `louvre-loin` 6 082, `louvre-massifs` 65 images (25 anciennes, 40 des carrés du Carrousel) ; `tuileries-loin` et `lointain-royale` inchangés.
-- Reste de la ville comparé triangle à triangle (position et couleur) à la version d'avant : aucun écart hors de l'est du jardin et de la rue de Rivoli ; les images d'arbres de la ville et du jardin sont les mêmes, à l'identique. Les 28 tirages par côté des anciennes ailes sont consommés ; les îlots de Rivoli sont glissés de 12,4 m sans changer de dimensions (`ilot` tire selon ses longueurs).
-- Emprises lues dans le relevé brut du palais : aile de Marsan y 134–164 (x 827–951), Rohan y 142–164 (x 951–1091), Grande Galerie inclinée de 5°, cour u −91 à +121.
-- Captures à la caméra de jeu, avant et après : 68 → 70 appels à l'obélisque vers l'est, 41 → 43 à la grille, 50 → 52 (400 ; 0), 36 → 38 (585 ; 0), 31 → 33 (585 ; 140) ; 77 et 94 inchangés vers l'ouest et le sud. Triangles, mêmes caméras fixes : +3 780 (arc) à +5 040 (Marsan).
-- Trouvé en route : au pied du mur du jardin (x < 160) et derrière la clôture (y 158 à 168,5), l'ancienne chaussée cachait un sol manquant ; comblé. Deux pavillons dans le plan du pignon de leur aile scintillaient : décalés de 1 m.
-- Test périmé remplacé : « la chaussée ne couvre pas le jardin ouvert » lisait le texte du source, il mesure maintenant le maillage.
-- Premier `--fast` rouge : la vue de nuit (-70 ; -30) dépassait le plafond de T432 (204 608 pour 201 600). Plafond gardé : baies et plates-bandes ne sont dessinées qu'à partir de x = 200 (marge 6 m) ; quatre vues de nuit 207 009, 217 689, 200 260, 223 564, sous leurs plafonds.
-- Page : 4 113 345 → 4 119 995 octets (+6 650). Aucune texture, aucun programme : le matériau de la ville et celui des images d'arbres.
-- Non lancés : `lointain`, `tuileries` en navigateur, `nuit`, `regression`, `perf`, `ab`. La nuit a été regardée en deux captures ; Noël seulement par `t435.test.ts` (couleurs recuites).
+**Pièges.** Une aire est rétrécie du rayon du marcheur boîte par boîte : deux boîtes qui se touchent laissent une fente, il faut qu'elles se recouvrent. Dans une feuille de sol à 0,3 m par point, des joints foncés de 0,3 m deviennent un grillage flou : laissés à la texture de près. `sansPlace` n'agit que dans une chaîne.
+
+**Horloge.** Face ouest aux cotes de `cour_carree.py` : attique à cadran (20,2 à 24,4 m), étage à trois baies jusqu'à 31 m, fronton ; dôme (31 à 40,6 m, crête 42,1) et fond du passage dans deux maillages à part que `carree` remplacera.
+
+**Mesures.** 1 051 544 octets, 35 953 triangles au pire, 21 appels, textures 14,0 Mio. Vue entière à la caméra de jeu : 22 à 44 appels, 50 000 à 78 000 triangles. Avant que `parent` soit dans la fiche, le regard vers l'ouest dessinait aussi la place (82 appels, 191 560 triangles) ; à remesurer au raccord, où `sansPlace` agit. Temps d'image : non mesuré. iPhone : non vérifié.
