@@ -7006,3 +7006,10 @@ Au tiers (±30 %) et aux deux tiers (±25 % ou 2 s), les douze chargements « ap
 - **« Réduire les animations »** : le vol naît déjà fini, l'échelle de la ville est là à la première mesure (50 ms). **Une seule boucle** : `cancelAnimationFrame` à l'ouverture.
 - **Sabotages** : sept (écran tourné, réglage, boucle, places autour du point, colonnes, marge du seuil, écart des joueurs), chacun fait échouer son essai.
 - **Coût** : page 4 207 416 → 4 209 444 octets (+ 2 028, contre `main` 14d55e5f). Script d'une image, carte ouverte, SwiftShader, 667 × 311, deux passes alternées, médianes : immobile 0 et 0 ms ; redessinée 3,2 et 3,3 avant, 3,1 et 3,0 après. Nouveau : un dessin tous les 4 px parcourus à l'écran (environ 26 m à l'ouverture sur cet écran).
+## T532 — Sur la scène, on ne traverse plus la batterie (26 déc., builder, branche `t532-scene-solide`)
+
+Inventaire du plateau. Solides ajoutés (`SUR_SCENE`, `shared/concert.ts`, repris dans `STATICS_UP`) : batterie et son estrade (un bloc, non montable), clavier, ampli, deux paires de barres lumineuses, deux retours. Déjà solides : chanteuse, micro, enceintes au sol, bande du fond (portique, toile, rideaux, armoires). Non solides : câbles (à plat), enceintes suspendues et projecteurs (au-dessus des têtes), caisses sous le plateau (dans l'emprise). Détail : `docs/domaines/jeu.md`.
+
+`scene-solide.test.ts` : trajet depuis l'est, sommets du maillage, marches de partout en huit directions, aucune poche, chutes et titubements, montée par les côtés et le devant. Limite : on ne monte plus droit à travers un retour (on monte à côté).
+
+Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à la moitié avant du plateau (sur les 400 départs de `la-haut.test.ts`, toit et cube compris : 45 prises possibles avant, 12 après). Empreintes : seule la graine 0 de `grimpe.test.ts` bouge ('33322506' → '557c32c8'), l'ancienne revient sans les solides ; `comportements.test.ts` inchangée. Vu dans le jeu (Chrome logiciel) : depuis l'est, on monte puis on bute sur l'ampli en (74,72 ; -77,0).
