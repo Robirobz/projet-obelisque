@@ -16,7 +16,7 @@ VITRINES = ('vitrine', 'vitrine2', 'vitrine3')
 
 class Pan(PA.Front):
     """Front de a à b, le dehors à droite de la marche ; `avant`, `apres` : les fronts voisins de la chaîne."""
-    def __init__(self, a, b): self.a, self.L = a, math.dist(a, b); self.b = b; self.t = ((b[0] - a[0]) / self.L, (b[1] - a[1]) / self.L); self.n = (self.t[1], -self.t[0]); self.avant = self.apres = None; self.arc = False
+    def __init__(self, a, b): self.a, self.L = a, math.dist(a, b); self.b = b; self.t = ((b[0] - a[0]) / self.L, (b[1] - a[1]) / self.L); self.n = (self.t[1], -self.t[0]); self.avant = self.apres = None; self.arc = False; self.rangs = None
 
     def bout(self, d, fin):
         """Abscisse où la ligne menée à `d` devant ce front rencontre celle de son voisin."""
@@ -47,7 +47,7 @@ def mats():
 
 
 class Rue(PA.Palais):
-    def __init__(self, ombres): super().__init__(ombres); self.lanternes, self.piles, self.balcons, self.fronts = [], [], [], []
+    def __init__(self, ombres): super().__init__(ombres); self.lanternes, self.piles, self.balcons, self.fronts = [], [], [], []; self.galerie = None
 
     def lame(self, F, s0, s1, za, da, zb, db, case, q=(0, 0, 1, 1), lum=None, vers=None, S=None):
         """Quadrilatère entre deux lignes du front, (za, da) et (zb, db), coupé en onglet aux angles."""
@@ -121,7 +121,10 @@ class Rue(PA.Palais):
             else: self.lame(F, s, t, 0, 0, ZC, 0, q)
             if F.arc and r:                                                 # la galerie : boutiques, plafond
                 a, b = max(s, ga), min(t, gb)
-                if b - a > w - 0.05: (self.boutique(F, s, t, q) if r > 1 else self.pan(F, s, 0, t, ZC, -FOND, q, lum='ombre'))
+                k = F.rangs[i] if F.rangs and self.galerie and r > 1 else None
+                if k and len(k) > 1: self.galerie.bache(F, c, k[1])
+                if k and b - a > w - 0.05: self.galerie.travee(F, s, t, k[0]); self.galerie.garnir(F, i, s, t, k)
+                elif b - a > w - 0.05: (self.boutique(F, s, t, q) if r > 1 else self.pan(F, s, 0, t, ZC, -FOND, q, lum='ombre'))
                 elif b - a > 0.05: self.pan(F, a, 0, b, ZC, -FOND, 'nu', (0, 0, (b - a) / w, 1), 'ombre')
                 if r > 1 and ga + 0.3 < s < gb - 0.3: self.pilastre(F, s)
                 self.lame(F, s, t, ZC, -FOND, ZC + 0.001, -PILE, 'plafond', (0, 0, 1, 1), 'dos', (0, 0, -1), F.g)
@@ -156,6 +159,17 @@ class Rue(PA.Palais):
         n = max(1, round(F.L / W)); w = F.L / n
         for i in range(n): s = i * w; self.pan(F, s, 0, s + w, ZC, 0, VITRINES[i % 3]); self.croisees(F, s, s + w, ('etage', 'etage2')[i % 2], ()); self.saillies(F, s, s + w, 'etage'); self.comble(F, s, s + w, simple=True)
 
+    def rue_profonde(self, y0, y1, pente, x0, x1, fin=None):
+        """Une rue de traverse dont l'enfilade se voit (Castiglione, Saint-Roch) : ses deux rangs d'immeubles à plat, de x0 à x1, qui partent de biais (`pente`)."""
+        d = lambda x: (x0 - x) * pente; A = Pan((x0, y0), (x1, y0 + d(x1))); B = Pan((x1, y1 + d(x1)), (x0, y1))
+        for F in (A, B):
+            n = max(1, round(F.L / (2 * W))); w = F.L / n
+            for i in range(n):
+                s = i * w
+                for h in (s, s + w / 2): self.lame(F, h, h + w / 2, 0, 0, ZC, 0, 'arc'); self.lame(F, h, h + w / 2, ZC, 0, ZH, 0, 'etage')
+                self.lame(F, s, s + w, 17.4, 0.3, 21.9, -2.1, 'zinc'); self.lame(F, s, s + w, 21.9, -2.1, 23.0, -6.0, 'zinc')
+        return A, B
+
     # --------------------------------------------------------------- hôtel d'angle, aile du Louvre
     def hotel(self, F, relief=True):
         """Hôtel de Saint-Florentin : travées de 4,3 m, deux étages de baies en creux, corniche forte et balustrade."""
@@ -169,6 +183,33 @@ class Rue(PA.Palais):
                 Q(1.37, z, 2.93, H)
             for za, zb, d in ((5.5, 5.82, 0.22), (15.0, 15.6, 0.55)): self.lame(F, s, s + w, za, 0.02, zb - 0.2, d, 'hotel', (0, V(za), 1, V(zb - 0.2))); self.lame(F, s, s + w, zb - 0.2, d, zb, d, 'hotel', (0, V(zb - 0.2), 1, V(zb)))
             self.lame(F, s, s + w, 17.3, -2.2, 20.4, -6.0, 'zinc', (0, 0, 1, 0.6))
+
+    def aile_rivoli(self, F, relief=lambda p: True, case='aile', bas=0.0, garnies=lambda p: False, comble=True):
+        """Aile de Rivoli, au relevé des photos : travées de 7,1 m, grande baie cintrée et niche au rez-de-chaussée, croisée et niche à l'étage, soupirail au
+        pied, tous en creux ; corniche, comble d'ardoise bas à lucarnes. `garnies(point)` : les niches portent-elles leur statue ?"""
+        L = 7.1; n = max(1, round(F.L / L)); w = F.L / n; k = w / L; H = 17.2; V = lambda z: z / H; Q = AR.BAIES_LOUVRE
+        for i in range(n):
+            s = i * w; p = F.P(s, 0)[:2]; r = relief(F.P(s + w / 2, 0)[:2]); q = lambda a, za, b, zb, d=0.0, c=case, u=None: self.lame(F, s + a * k, s + b * k, za, -d, zb, -d, c, u or (a / L, V(za), b / L, V(zb)))
+            if not r: q(0, bas, L, H)
+            else:
+                e = 0.65; trous = [Q[c] for c in ('cave', 'rez', 'haut') if Q[c][2] >= bas]; q(e, bas, 2.3, H); q(4.8, bas, L - e, H); z = bas
+                for x0, x1, y0, y1 in trous:
+                    q(2.3, z, 4.8, y0); [q(a, y0, b, y1) for a, b in ((2.3, x0), (x1, 4.8)) if b - a > 0.05]; q(x0, y0, x1, y1, 0.42); z = y1; [self.flanc(F, s + x * k, 0, -0.42, y0, y1 - (1.25 if y0 == 3.55 else 0), g, 'nu', (0, 0, 0.12, 0.9)) for x, g in ((x0, 1), (x1, -1))]; self.plat(F, s + x0 * k, s + x1 * k, -0.42, 0, y0, 1, 'nu', (0, 0, 0.6, 0.12))
+                q(2.3, z, 4.8, H)
+                # niches, à cheval sur deux travées : une moitié de chaque côté
+                bons = [Q[c] for c in ('niche', 'niche2') if Q[c][2] >= bas]; plein = garnies(p); im = 'niche2' if i % 2 else 'niche'
+                for a, b, g in ((0.0, e, 1), (L - e, L, 0)):
+                    z = bas
+                    for _, _, y0, y1 in bons: q(a, z, b, y0); q(a, y0, b, y1, 0.0 if g else 0.0) if not (plein and 0 < i < n) else None; z = y1
+                    q(a, z, b, H)
+                if plein and 0 < i < n:
+                    for j, (_, _, y0, y1) in enumerate(bons): c = 'niche2' if (i + j) % 2 else 'niche'; self.lame(F, s - e * k, s + e * k, y0, 0.02, y1, 0.02, c)
+            for za, zb, d in ((3.12, 3.42, 0.16), (10.45, 10.8, 0.22), (16.4, 16.95, 0.62)):
+                if za > bas and r: self.lame(F, s, s + w, za - 0.3, 0.02, za, d - 0.04, case, (0, V(za - 0.3), 1, V(za))); self.lame(F, s, s + w, za, d, zb, d, case, (0, V(za), 1, V(zb))); self.lame(F, s, s + w, zb, d, zb + 0.001, 0, case, (0, V(zb) - 0.004, 1, V(zb)), vers=(0, 0, 1))
+            if not comble: continue
+            self.lame(F, s, s + w, 17.0, -0.5, 21.0, -3.6, 'ardoise')
+            c = s + w / 2; self.pan(F, c - 0.8, 17.6, c + 0.8, 19.9, -0.75, 'lucarne'); [self.flanc(F, c + 0.8 * g, -0.75, -2.7, 17.6, 19.9, g, 'zinc', (0, 0, 0.5, 0.3)) for g in (-1, 1)]; self.plat(F, c - 0.95, c + 0.95, -2.8, -0.6, 19.9, 1, 'zinc', (0, 0, 0.7, 0.3))
+            if i % 4 == 2: self.bloc(F, s - 1.1, s + 1.1, -5.0, -3.6, 18.6, 23.8, 'porte', dos=True)
 
     def aile(self, F, relief=lambda p: True, fronton=1, bas=0.0):
         """Aile du palais : ordre colossal de pilastres jumeaux, une croisée sur deux coiffée d'un fronton, comble d'ardoise."""
@@ -202,15 +243,15 @@ class Rue(PA.Palais):
             if 0 < i < n - 1 or n < 3: c = s + w / 2; self.pan(F, c - 1.2, h + 0.4, c + 1.2, h + 4.0, -0.2, 'lucarne'); [self.flanc(F, c + 1.2 * q, -0.2, -1.6, h + 0.4, h + 4.0, q, 'nu', (0, 0, 0.4, 1)) for q in (-1, 1)]; self.plat(F, c - 1.35, c + 1.35, -1.7, -0.1, h + 4.0, 1, 'nu')
         self.lame(F, 0, F.L, h + 9.6, -3.0, h + 9.601, -9.0, 'ardoise', vers=(0, 0, 1))
 
-    def guichets(self, F, passages, fond, zi=4.2, zh=6.3):
-        """Bas des guichets : grandes arches ouvertes aux abscisses (s, r) ; `fond(s, sens)` : le point du bout de chaque piédroit, le passage part de biais."""
+    def guichets(self, F, passages, fond, zi=4.2, zh=6.3, za_=None, case='louvre'):
+        """Bas des guichets : grandes arches ouvertes aux abscisses (s, r), hautes comme les baies de l'aile ; la voûte descend à celle de la cour (`za_`) ; `fond(s, sens)` : le point du bout de chaque piédroit, le passage part de biais."""
         bords = [0.0] + [v for s, r in passages for v in (s - r, s + r)] + [F.L]
         for a, b in zip(bords[::2], bords[1::2]):
-            n = max(1, round((b - a) / 5.2)); p = (b - a) / n; q = ('louvre', (0, 0, 1, zh / 17.2)) if p > 3.6 else ('nu', (0, 0, min(1, p / 3.6), 1)); [self.lame(F, a + p * i, a + p * (i + 1), 0, 0, zh, 0, *q) for i in range(n)]
+            g = 7.1 if case == 'rohan' else 5.2; n = max(1, round((b - a) / g)); p = (b - a) / n; q = (case, (0, 0, 1, zh / 17.2)) if p > (4.6 if case == 'rohan' else 3.6) else (case, (0, 0, p / 7.1, zh / 17.2)) if case == 'rohan' else ('nu', (0, 0, min(1, p / 3.6), 1)); [self.lame(F, a + p * i, a + p * (i + 1), 0, 0, zh, 0, *q) for i in range(n)]
         for s, r in passages:
             A = [(s - r * math.cos(math.pi * i / 10), zi + r * math.sin(math.pi * i / 10)) for i in range(11)]; g, h = fond(s - r), fond(s + r); B = lambda a: tuple(g[i] + (h[i] - g[i]) * (a - s + r) / (2 * r) for i in (0, 1))
             for (a, za), (b, zb) in zip(A, A[1:]):
-                self.face([F.P(a, za), F.P(b, zb), F.P(b, zh), F.P(a, zh)], F.v(0, 1), [AR.uv('nu', (x - s + r) / (2 * r), y / zh) for x, y in ((a, za), (b, zb), (b, zh), (a, zh))])
-                self.face([F.P(a, za), F.P(b, zb), (*B(b), zb), (*B(a), za)], F.v(s - (a + b) / 2, 0, zi - (za + zb) / 2 - 1e-3), [AR.uv('nu', *q) for q in ((0, 0), (0.2, 0), (0.2, 1), (0, 1))], 'ombre')
+                self.face([F.P(a, za), F.P(b, zb), F.P(b, zh), F.P(a, zh)], F.v(0, 1), [AR.uv('rohan', 0.12 + 0.2 * (x - s + r) / (2 * r), y / 17.2) if case == 'rohan' else AR.uv('nu', (x - s + r) / (2 * r), y / zh) for x, y in ((a, za), (b, zb), (b, zh), (a, zh))])
+                self.face([F.P(a, za), F.P(b, zb), (*B(b), zb - zi + za_), (*B(a), za - zi + za_)], F.v(s - (a + b) / 2, 0, zi - (za + zb) / 2 - 1e-3), [AR.uv('nu', *q) for q in ((0, 0), (0.2, 0), (0.2, 1), (0, 1))], 'ombre')
                 O = lambda x, z, q: F.P(s + (x - s) * q, zi + (z - zi) * q, 0.1); self.face([O(a, za, 1), O(b, zb, 1), O(b, zb, 1.22), O(a, za, 1.22)], F.v(0, 1), [AR.uv('nu', *q) for q in ((0.1, 0.1), (0.25, 0.1), (0.25, 0.22), (0.1, 0.22))])
-            for v, q, k in ((s - r, g, 1), (s + r, h, -1)): self.face([F.P(v, 0), (*q, 0), (*q, zi), F.P(v, zi)], F.v(k, 0), [AR.uv('nu', *u) for u in ((0, 0), (1, 0), (1, 1), (0, 1))], 'ombre')
+            for v, q, k in ((s - r, g, 1), (s + r, h, -1)): self.face([F.P(v, 0), (*q, 0), (*q, za_), F.P(v, zi)], F.v(k, 0), [AR.uv('nu', *u) for u in ((0, 0), (1, 0), (1, 1), (0, 1))], 'ombre')

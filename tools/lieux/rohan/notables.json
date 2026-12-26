@@ -1,0 +1,15 @@
+{
+ "//": "Tenu à la main (docs/lieux/notables.md)",
+ "liste": [
+  {"osm": "r3300400", "nom": "Palais Royal", "x": 1159, "y": 275, "rang": 1, "etat": "", "traits": [], "sources": []},
+  {"osm": "w42722202", "nom": "Église Saint-Roch", "x": 765, "y": 352, "rang": 1, "etat": "", "traits": [], "sources": []},
+  {"osm": "n3980224339", "nom": "Benlux", "x": 1044, "y": 188, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w96156233", "nom": "Jeanne d'Arc", "x": 808, "y": 193, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "r20364699", "nom": "Hôtel du Louvre", "x": 1122, "y": 199, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "n3037439623", "nom": "Le Canard Enchainé", "x": 906, "y": 247, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w54111268", "nom": "Autorité de la concurrence", "x": 920, "y": 325, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "r541582", "nom": "Cercle républicain", "x": 919, "y": 348, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "n679398752", "nom": "Hôtel Regina", "x": 837, "y": 188, "rang": 3, "etat": "", "traits": [], "sources": []},
+  {"osm": "n1298907948", "nom": "Hôtel Saint-James & Albany", "x": 699, "y": 191, "rang": 3, "etat": "", "traits": [], "sources": []}
+ ]
+}
