@@ -16,7 +16,7 @@ Fichiers lus : bark_platanus_diff_1k.jpg et bark_platanus_disp_1k.jpg (1,5 m × 
 """
 import io, math, os, sys, urllib.request
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 from zones_outils import Maille, VERS_SOLEIL
 from zones_tuileries_feuil import _feuilles, bruit
 
@@ -103,6 +103,10 @@ def atlas(qualite=60):
     a[plein, :3] = a[plein, :3] * (a[plein, 3:] / 255) + np.array([20, 31, 13]) * (1 - a[plein, 3:] / 255); a[plein, 3] = 255
     a[..., :3] *= (0.72 + 0.5 * bruit(L_AT, H_AT, 10, 5, 8))[..., None]
     vide = a[..., 3] < 8; a[vide, :3] = a[~vide][:, :3].mean(0)          # sous le vide, la couleur moyenne : pas de liseré sombre dans les mipmaps
+    # T551 : rien au bord d'une touffe, sinon la carte se termine par une ligne droite de feuilles, détachée dans le ciel (les feuilles du bord, et celles
+    # de la touffe voisine que les mipmaps y mêlent) ; la limite est dentelée, elle ne coupe pas droit
+    y, x = np.mgrid[0:H_AT, 0:L_AT]; u = x % CASE; bord = np.minimum(np.minimum(u, CASE - 1 - u), np.minimum(y, H_AT - 1 - y)); a[bord < 9 + 14 * bruit(L_AT, H_AT, 60, 30, 11), 3] = 0
+    a[..., 3] = np.where(bord < 26, np.asarray(Image.fromarray(np.clip(a[..., 3], 0, 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(5))), a[..., 3])      # ni feuille d'un seul texel
     touffes = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA').resize((2 * CASE_U, H_AT), Image.LANCZOS)
     im = Image.new('RGBA', (L_AT, H_AT)); im.paste(touffes, (0, 0)); im.paste(_tetes(), (2 * CASE_U, 0)); s = io.BytesIO(); im.save(s, 'WEBP', quality=qualite, alpha_quality=60, method=6, exact=True)
     return s.getvalue(), im
