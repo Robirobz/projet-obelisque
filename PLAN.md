@@ -27,7 +27,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T490 | **The Louvre** (owner, 26 Dec): from the garden, rue de Rivoli and the quays; courts, real sculptures. Steps T490–T509: `docs/lieux/louvre.md` | doing | orchestrator | Branch `claude/adoring-faraday-yehoyk` |
-| T492 | **Sculptures du Louvre** (« utilise aussi les vraies sculptures ») : recensement, 11 scans CC BY 4.0 réduits en 18 modèles (Louis XIV, quadrige et huit soldats de l'arc, quatre Maillol, Thésée…), `scans.py`, 86 hommes illustres placés | review | builder | Rien dans le jeu encore. Reste : poser les modèles (T494 et suite), crédits au README et à l'écran de départ. **À décider par le propriétaire :** une douzaine d'autres vraies œuvres existent en CC BY-NC-SA |
+| T492 | **Sculptures du Louvre** (« utilise aussi les vraies sculptures ») | review | builder | Reste et décision du propriétaire : `docs/lieux/louvre.md` |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T455 | **Join `augustin` to the boulevard**, then its façades, church and life | doing | builder-visual | After T451, T452 and T454 |
 | T530 | **Department stores from recent photos**: façades, look-alike signs, lit windows one can look into (owner, 26 Dec) | doing | builder-visual | Was T481 in the commits; survey done |
