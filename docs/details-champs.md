@@ -1,6 +1,6 @@
 # Relevé : bas des Champs-Élysées et avenue Winston-Churchill (T490, 26 déc. 2026)
 
-Entrée de la fiche `champs`. Repère du jeu : mètres, origine à l'obélisque, x vers les Tuileries, y vers la Madeleine. **[R]** relevé (OpenStreetMap, Ville de Paris) ; **[E]** à l'estime, de mémoire des bâtiments : aucune photo n'a servi. À corriger d'après photos.
+Entrée de la fiche `champs`. Repère du jeu : mètres, origine à l'obélisque, x vers les Tuileries, y vers la Madeleine. **[R]** relevé (OpenStreetMap, Ville de Paris) ; **[P]** mesuré sur photos (section des palais) ; **[E]** à l'estime, de mémoire : ce qui n'est pas [R] ni [P].
 
 ## Le terrain [R]
 
@@ -13,16 +13,24 @@ Entrée de la fiche `champs`. Repère du jeu : mètres, origine à l'obélisque,
 
 | Quoi | Où [R] | Dessin |
 |---|---|---|
-| **Petit Palais** (1900) | façade de (-450,2 ; -214,1) à (-494,3 ; -101,9), 120,6 m | porche en arc, grille dorée, 14 marches, deux ailes de 7 travées, deux pavillons d'angle [E] |
-| **Grand Palais** (1900) | façade de (-591,1 ; -92,7) à (-516,8 ; -282,7), 204 m ; 87 m en face | porche à trois arches, deux ailes de 10 travées, frise de mosaïque, nef de verre, dôme [E] |
+| **Petit Palais** (1900) | façade de (-450,2 ; -214,1) à (-494,3 ; -101,9), 120,6 m | grand arc, grille dorée, marches en éventail, deux ailes de 10 colonnes, deux pavillons d'angle [P] |
+| **Grand Palais** (1900) | façade de (-591,1 ; -92,7) à (-516,8 ; -282,7), 204 m ; 87 m en face | porche droit entre deux massifs, deux ailes de 14 colonnes, frise de mosaïque, nef de verre [P] |
 | Théâtre dans les jardins | x -380 à -314, y 98 à 125 | pavillon de la bibliothèque |
 | Salle au bord de la place | x -285 à -222, y 101 à 126 | pavillon de la bibliothèque |
 | Pavillon de 1896 | x -518 à -492, y 52 à 70 | volume percé de baies |
 | Restaurant de 1779 | x -352 à -315, y -106 à -71 | volume percé de baies |
 
-**Hauteurs.** Grand Palais [R] : murs 19 à 20 m, verrière 25 à 42, dôme jusqu'à 50. Dessiné : corniche à 19, verrière de 22 à 37, dôme de 38,5 à 50, lanterne à 55,4 [E]. Petit Palais [E] : corniche à 14,9, attique du porche à 19,3, dôme jusqu'à 32,7, lanterne à 37,2.
+## Les deux palais d'après photos [P]
 
-**Colonnes** [E] : ordre ionique, 9,8 m au Petit Palais, 12,2 m au Grand ; socles de 2,8 et 4 m.
+Mesures en mètres sur deux vues à 360° redressées sur le plan de la façade, calées sur l'emprise du relevé ; à 0,3 m près sur la façade, à 1 m près pour ce qui est en retrait. Distances le long de la façade comptées depuis son milieu.
+
+**Petit Palais.** Soubassement à refends 4,4 ; colonnes jusqu'à 13,5 ; corniche 15,8 ; balustrade 17,3 ; un pot à feu au-dessus de chaque colonne, 19,5. Ailes : 10 colonnes tous les 3,52. Pavillons d'angle de 11 de large : baie cintrée entre colonnes doubles, fronton bas, toit d'ardoise bombé à 27,3, deux épis à 30,4. Porche : piles de ±5,6 à ±11,1 ; grand arc de 16,4 à 25,5 en trois ressauts ; porte cintrée de 6 de large, grille dorée ; groupes sculptés sur les piles. Dôme en retrait de 12,5, 35 ; lanterne 44.
+
+**Grand Palais.** Ailes : socle 7, colonnes jusqu'à 15,4 tous les 3,6 (14 par aile), corniche 17,9, parapet 19,6, pots par deux. Massifs de ±18,3 à ±32,5, en avant de 6,4 : corniche 25,2, attique à cartouche ovale 31, groupe 39. Porche droit : colonnes de 7 à 21,2 à ±4,05, ±6,95 et ±14,9, entablement 25, parapet 27,2, trois portes. Arc vert du transept de 44 de large, de 25 à 42, en retrait de 10,8. Nef à 42 [R], lanterne 53,4. Quadriges de bronze aux deux bouts.
+
+**À l'estime [E]** : dessin des figures, des bas-reliefs et de la mosaïque (silhouettes et taches de couleur), dos et flancs. Les bannières du jour des photos sont gardées en couleur, sans texte.
+
+Photos : Panoramax (instance OpenStreetMap France), 8 juillet 2025, CC-BY-SA 4.0, vues `c56189ec-f233-4a21-980c-7cb87ba31306` et `6b7c4c8a-7f9f-4f2d-bd17-dcd15ace1275`. Regardées et mesurées, aucune n'est dans le dépôt.
 
 ## Écarts voulus avec Paris
 

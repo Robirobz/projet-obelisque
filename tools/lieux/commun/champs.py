@@ -6,6 +6,7 @@ import os
 
 import brouillon as B
 import palais as PA
+from jardin import Volumes
 from repere import Repere, bandes, dedans, oreilles
 from zones_tuileries_feuil import _simplifier
 
@@ -21,10 +22,11 @@ def construire(nom, fiche):
 
 class Champs(B.Brouillon):
     def immeubles_parc(self):
+        self.PF = Volumes()                                                      # détails des palais : leur propre maillage, à portée
         tous = self.p.immeubles; palais = [next(i for i, (c, _) in enumerate(tous) if dedans(c, *q[3])) for q in PALAIS]
         # sans la tourelle de l'angle nord-est du Grand Palais (3 m) : ses redents gardaient une poche où l'on butait sur rien
         for (a, b, piece, _, h), i in zip(PALAIS, palais):
-            c = [v for v in tous[i][0] if not (-606 < v[0] < -596 and v[1] > -97)]; R = Repere(self.T, *a, math.atan2(b[1] - a[1], b[0] - a[0]), self.solide); piece(R, R.solide, math.dist(a, b)); self._emplir(self._derriere(self._net(c), a, b)); self.ombre_poly(c, 18.0); self.dessines.append(c); self._flancs(c, a, b, h)
+            c = [v for v in tous[i][0] if not (-606 < v[0] < -596 and v[1] > -97)]; rot = math.atan2(b[1] - a[1], b[0] - a[0]); R = Repere(self.T, *a, rot, self.solide); R.fin = Repere(self.PF, *a, rot); piece(R, R.solide, math.dist(a, b)); self._emplir(self._derriere(self._net(c), a, b)); self.ombre_poly(c, 18.0); self.dessines.append(c); self._flancs(c, a, b, h)
         for x0, y0, x1, y1 in ((-500, -222, -374, -182.2), (-722, -330, -508, -182.2)): self.T.bloc(x0, y0, x1, y1, -4.0, -0.03, PA.SOCLE, 'hsoe')      # la berge du jeu est droite : un quai de pierre sous ce qui la passe
         self.p.immeubles = [q for i, q in enumerate(tous) if i not in palais]
         super().immeubles_parc(); self.p.immeubles = tous
@@ -63,13 +65,13 @@ class Champs(B.Brouillon):
         c = self._net(c)
         for p, q in zip(c, c[1:] + c[:1]):
             L = math.dist(p, q); m = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
-            if L < 0.5 or self._avance(m, a, b) > -2.5: continue
+            if L < 0.5 or self._avance(m, a, b) > -3.2: continue                     # la façade se dessine elle-même (ses ailes sont en retrait de 2,7 m au Petit Palais)
             R = Repere(self.T, *q, math.atan2(p[1] - q[1], p[0] - q[0]), self.solide); n = int(L / 5.5)          # contour direct : le dehors est à gauche de q vers p
             if any(self.p.ici(*v, -60) for v in (p, q)): PA.mur(R, 0, L, 0, h - 1.4, 0.0, [((i + 0.5) * L / n, 2.2, 3.4, h - 5.0, True) for i in range(n)], 0.4, nb=4); R.bloc(-0.3, -0.5, L + 0.3, 0.5, h - 1.4, h, PA.CLAIRE, 'hbnoe')
             R.solide(L / 2, -0.4, L / 2, 0.45, 'zone-pavillon', h)
         for t in oreilles(c): self.T.plan([(*c[i], h - 0.4) for i in t], (142, 148, 150), (0, 0, 1))
 
     def _matieres(self, mailles, textures, mats, copies):
-        super()._matieres(mailles, textures, mats, copies)
+        super()._matieres(mailles, textures, mats, copies); mailles.append(dict(nom='champs-palais-fin', mat='vcFlatP', m=self.PF, portee=230))
         for t in textures:                                                       # la feuille du sol au pas de 4 niveaux sur 256 : son grain le cache, et elle pèse un dixième de moins
             if t['nom'] == 'sol': t['data'] = t['data'].translate(bytes(min(255, (v + 2) // 4 * 4) for v in range(256)))

@@ -37,8 +37,15 @@ describe('bas des Champs-Élysées', () => {
     for (const [x, y] of [[-300, 60], [-250, -60], [-520, -130], [-560, 20], [-480, -40]]) expect([x, y, atteint(x, y)]).toEqual([x, y, true]);
     for (const [x, y] of [[-440, -140], [-590, -150]]) expect([x, y, atteint(x, y)]).toEqual([x, y, false]);
   });
-  it('silhouettes : dôme du Petit Palais vers 37 m, dôme de verre du Grand Palais vers 55 m', () => {
-    expect(Math.abs(sommet(-468.5, -156.5, 6) - 37.2)).toBeLessThan(1); expect(Math.abs(sommet(-600.5, -205.9, 6) - 55.4)).toBeLessThan(1);
+  it('silhouettes : lanterne du Petit Palais vers 44 m, lanterne du Grand Palais vers 53 m, grand arc et groupes des porches', () => {
+    // s m le long de la façade du relevé, d m vers l'avenue : hauteurs mesurées sur photos (docs/details-champs.md)
+    const de = ([ax, ay], [bx, by]) => (s, d) => { const L = Math.hypot(bx - ax, by - ay), tx = (bx - ax) / L, ty = (by - ay) / L; return [ax + tx * s - ty * d, ay + ty * s + tx * d]; };
+    const petit = de([-450.2, -214.1], [-494.3, -101.9]), grand = de([-591.1, -92.7], [-516.8, -282.7]);
+    const lu = [[petit(60.3, -12.5), 4], [petit(60.3, 1), 2.5], [grand(102, -50), 4], [grand(76.6, 3), 3], [grand(127.4, 3), 3], [grand(102, 0), 4]].map(([p, r]) => Math.round(sommet(...p, r)));
+    expect(lu).toEqual([44, 26, 53, 40, 40, 27]);
+  });
+  it('les détails des palais sont un maillage à portée : la place ne les dessine pas', () => {
+    const m = paquet.mailles.filter(q => q.nom === 'champs-palais-fin'); expect(m.length).toBe(1); expect(m[0].portee).toBe(230); expect(m[0].tri).toBeGreaterThan(3000);
   });
   it('le pont à pylônes dorés est dans l\'axe de l\'avenue Winston-Churchill, entre les deux façades', () => {
     expect(PONT_OR).toBeGreaterThan(-520); expect(PONT_OR).toBeLessThan(-500); expect(CHAMPS_ZONE).toBe(-606);

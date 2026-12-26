@@ -1,13 +1,16 @@
-"""Les deux palais de l'avenue Winston-Churchill (T490), en volumes à couleurs de sommet : pièces droites (mur percé, colonnade, balustrade, voûte et
-dôme), puis leurs deux façades. Repère de chaque façade : x le long du mur, y vers l'avenue, 0 au nu de la colonnade. Cotes : docs/details-champs.md."""
+"""Les deux palais de l'avenue Winston-Churchill (T490, refaits d'après photos), en volumes à couleurs de sommet : pièces droites (mur percé, colonnade,
+balustrade, voûte, dôme, figures), puis leurs deux façades. Repère de chaque façade : x le long du mur, y vers l'avenue, 0 au nu du relevé. Cotes et
+mesures sur photos : docs/details-champs.md."""
 import math
 
-PIERRE, CLAIRE, SOCLE, OMBRE = (217, 207, 186), (229, 221, 203), (188, 178, 158), (172, 160, 138)
-VITRE, VERRE, FER, ARDOISE, OR = (58, 70, 80), (150, 178, 184), (112, 138, 126), (92, 102, 114), (196, 158, 76)
-MOSAIQUE = ((150, 84, 58), (176, 132, 70), (92, 104, 96), (160, 110, 66))
+PIERRE, CLAIRE, SOCLE, OMBRE = (208, 201, 184), (224, 218, 202), (190, 183, 166), (166, 157, 138)            # pierre un peu grise du Petit Palais
+BLONDE, CREME, PIED, CREUX = (214, 197, 162), (229, 214, 182), (196, 180, 148), (168, 149, 116)               # pierre blonde du Grand
+VITRE, VERRE, FER, ARDOISE, OR = (50, 58, 64), (138, 160, 160), (158, 176, 134), (98, 104, 112), (206, 162, 66)
+SOMBRE, BRONZE, VERRE_AILE, FONTE = (74, 66, 54), (98, 158, 138), (128, 152, 164), (44, 46, 44)
+MOSAIQUE = ((178, 120, 62), (120, 62, 46), (74, 98, 110), (196, 160, 92), (92, 104, 72))
 
 
-def mur(R, x0, x1, z0, z1, y=0.0, baies=(), prof=0.6, c=PIERRE, fond=VITRE, croisee=True, nb=8):
+def mur(R, x0, x1, z0, z1, y=0.0, baies=(), prof=0.6, c=PIERRE, fond=VITRE, croisee=True, nb=8, fer=FONTE):
     """Mur au nu `y`, percé de `baies` [(milieu, largeur, bas, haut des piédroits, cintrée)] : embrasures de `prof` m, vitrage au fond."""
     n = (0, 1, 0); P = lambda a, b, u, v, k=1.0: R.plan([(a, y, u), (b, y, u), (b, y, v), (a, y, v)], c, n, k); x = x0
     for m, l, b, h, rond in sorted(baies):
@@ -24,10 +27,15 @@ def mur(R, x0, x1, z0, z1, y=0.0, baies=(), prof=0.6, c=PIERRE, fond=VITRE, croi
             for (xa, za), (xb, zb) in zip(arc, arc[1:]): R.plan([(m, y - prof, h), (xb, y - prof, zb), (xa, y - prof, za)], fond, n)
         if croisee:
             f = y - prof + 0.05; t = 0.09
-            for u in ((m,) if l < 3 else (m - l / 4, m, m + l / 4)): R.plan([(u - t, f, b), (u + t, f, b), (u + t, f, haut - 0.3 - abs(u - m) * 0.5), (u - t, f, haut - 0.3 - abs(u - m) * 0.5)], FER, n)
-            R.plan([(a, f, h - t), (e, f, h - t), (e, f, h + t), (a, f, h + t)], FER, n)
+            for u in ((m,) if l < 3 else (m - l / 4, m, m + l / 4)): R.plan([(u - t, f, b), (u + t, f, b), (u + t, f, haut - 0.3 - abs(u - m) * 0.5), (u - t, f, haut - 0.3 - abs(u - m) * 0.5)], fer, n, 1.5)
+            R.plan([(a, f, h - t), (e, f, h - t), (e, f, h + t), (a, f, h + t)], fer, n, 1.5)
         x = e
     if x1 > x + 1e-3: P(x, x1, z0, z1)
+
+
+def fin(R):
+    """Où vont les détails qu'on ne voit pas de loin (chapiteaux, joints, denticules) : `R.fin`, un second relief à portée, s'il y en a un."""
+    return getattr(R, 'fin', None) or R
 
 
 def cotes(R, x0, x1, y0, y1, z0, z1, c=PIERRE):
@@ -35,41 +43,128 @@ def cotes(R, x0, x1, y0, y1, z0, z1, c=PIERRE):
     for x, s in ((x0, -1), (x1, 1)): R.plan([(x, y0, z0), (x, y1, z0), (x, y1, z1), (x, y0, z1)], c, (s, 0, 0))
 
 
-def colonne(R, x, y, z0, z1, r=0.62, n=8):
-    """Base, fût un peu galbé, chapiteau ionique (corbeille et tailloir)."""
-    R.bloc(x - r * 1.35, y - r * 1.35, x + r * 1.35, y + r * 1.35, z0, z0 + 0.35, CLAIRE, 'hsnoe'); R.prisme(x, y, r, r * 0.86, z0 + 0.35, z1 - 0.85, n, CLAIRE)
-    R.prisme(x, y, r * 0.9, r * 1.2, z1 - 0.85, z1 - 0.3, n, PIERRE); R.bloc(x - r * 1.5, y - r * 1.2, x + r * 1.5, y + r * 1.2, z1 - 0.45, z1, CLAIRE, 'bsnoe')
+def refends(R, x0, x1, y, z0, z1, c=SOCLE, pas=0.62):
+    """Mur à refends : un nu, et le joint creux de chaque assise."""
+    n = max(1, round((z1 - z0) / pas)); h = (z1 - z0) / n; R.plan([(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)], c, (0, 1, 0)); F = fin(R)
+    for i in range(1, n): z = z0 + i * h; F.plan([(x0, y + 0.03, z - 0.05), (x1, y + 0.03, z - 0.05), (x1, y + 0.03, z + 0.05), (x0, y + 0.03, z + 0.05)], c, (0, 1, 0), 0.6)
 
 
-def entablement(R, x0, x1, y0, y1, z, h=2.2, saillie=0.7):
-    """Architrave, frise et corniche débordante, jusqu'à z + h."""
-    R.bloc(x0, y0, x1, y1, z, z + h * 0.62, PIERRE, 'bsnoe'); R.bloc(x0 - 0.12, y0, x1 + 0.12, y1 + 0.12, z + h * 0.28, z + h * 0.34, CLAIRE, 'hbnoe')
-    R.bloc(x0 - saillie * 0.5, y0, x1 + saillie * 0.5, y1 + saillie * 0.5, z + h * 0.62, z + h * 0.8, OMBRE, 'bnoe'); R.bloc(x0 - saillie, y0, x1 + saillie, y1 + saillie, z + h * 0.8, z + h, CLAIRE, 'hbnoe')
+def colonne(R, x, y, z0, z1, r=0.5, n=8, c=CLAIRE, de=0.0):
+    """Dé (haut de `de`), base, fût un peu galbé, chapiteau ionique (volutes, tailloir)."""
+    F = fin(R); q = [2 * math.pi * (i + 0.5) / n for i in range(-1, n)]
+    for a, b in zip(q, q[1:]):                                                   # le dos, contre le mur, n'est pas dessiné
+        if math.sin((a + b) / 2) > -0.5: R.plan([(x + r * math.cos(a), y + r * math.sin(a), z0), (x + r * math.cos(b), y + r * math.sin(b), z0), (x + r * 0.84 * math.cos(b), y + r * 0.84 * math.sin(b), z1), (x + r * 0.84 * math.cos(a), y + r * 0.84 * math.sin(a), z1)], c, (math.cos((a + b) / 2), math.sin((a + b) / 2), 0))
+    if de: F.bloc(x - r * 1.5, y - r * 1.5, x + r * 1.5, y + r * 1.5, z0, z0 + de, c, 'hnoe'); z0 += de
+    F.bloc(x - r * 1.22, y - r * 1.22, x + r * 1.22, y + r * 1.22, z0, z0 + r * 0.5, c, 'hn', 0.94); F.bloc(x - r * 1.45, y - r * 0.9, x + r * 1.45, y + r * 1.05, z1 - r * 1.5, z1 - r * 0.45, c, 'noe', 0.86); F.bloc(x - r * 1.3, y - r * 1.2, x + r * 1.3, y + r * 1.3, z1 - r * 0.45, z1, c, 'bnoe')
 
 
-def balustrade(R, x0, x1, y, z, h=1.1, pas=5.5):
-    """Balustrade de couronnement : lisses, vides sombres entre les balustres, dés à intervalles."""
-    R.bloc(x0, y - 0.3, x1, y, z, z + 0.25, CLAIRE, 'hn'); R.bloc(x0, y - 0.35, x1, y + 0.05, z + h - 0.22, z + h, CLAIRE, 'hbsn')
-    n = max(1, round((x1 - x0) / pas)); l = (x1 - x0) / n
-    for i in range(n + 1): u = x0 + i * l; R.bloc(u - 0.4, y - 0.4, u + 0.4, y + 0.1, z, z + h + 0.12, CLAIRE, 'hsnoe')
+def entablement(R, x0, x1, y0, y1, z, h=2.2, saillie=0.7, c=PIERRE, clair=CLAIRE, ombre=OMBRE, dents=0.0, f='noe'):
+    """Architrave, frise et corniche débordante sur ses denticules, jusqu'à z + h."""
+    R.bloc(x0, y0, x1, y1, z, z + h * 0.62, c, 'b' + f); R.bloc(x0 - 0.12, y0, x1 + 0.12, y1 + 0.12, z + h * 0.28, z + h * 0.34, clair, 'hb' + f)
+    R.bloc(x0 - saillie * 0.4, y0, x1 + saillie * 0.4, y1 + saillie * 0.4, z + h * 0.62, z + h * 0.8, ombre, f)
+    if dents:
+        n = int((x1 - x0) / dents)
+        for i in range(n): u = x0 + (i + 0.5) * (x1 - x0) / n; fin(R).bloc(u - dents * 0.24, y1, u + dents * 0.24, y1 + saillie * 0.8, z + h * 0.64, z + h * 0.8, clair, 'n')
+    R.bloc(x0 - saillie, y0, x1 + saillie, y1 + saillie, z + h * 0.8, z + h, clair, 'hb' + f)
+
+
+def balustrade(R, x0, x1, y, z, h=1.5, n=1, c=CLAIRE, vides=5):
+    """Balustrade de couronnement : lisses, balustres sur un fond d'ombre, dés à intervalles."""
+    R.bloc(x0, y - 0.3, x1, y, z, z + h * 0.2, c, 'hn'); R.bloc(x0, y - 0.35, x1, y + 0.06, z + h * 0.8, z + h, c, 'hbn'); R.plan([(x0, y - 0.32, z), (x1, y - 0.32, z), (x1, y - 0.32, z + h * 0.8), (x0, y - 0.32, z + h * 0.8)], c, (0, 1, 0), 0.42); l = (x1 - x0) / n
+    for i in range(n + 1): u = x0 + i * l; R.bloc(u - 0.45, y - 0.45, u + 0.45, y + 0.12, z, z + h + 0.1, c, 'hnoe')
     for i in range(n):
-        for k in range(4): u = x0 + (i + (k + 1) / 5) * l; R.bloc(u - 0.2, y - 0.22, u + 0.2, y - 0.06, z + 0.25, z + h - 0.22, PIERRE, 'nsoe')
+        for k in range(vides): u = x0 + i * l + 0.45 + (k + 0.5) * (l - 0.9) / vides; fin(R).bloc(u - 0.13, y - 0.2, u + 0.13, y - 0.1, z + h * 0.2, z + h * 0.8, c, 'n', 0.92)
 
 
-def pot(R, x, y, z, k=1.0):
-    """Pot à feu de couronnement."""
-    R.bloc(x - 0.6 * k, y - 0.6 * k, x + 0.6 * k, y + 0.6 * k, z, z + 1.0 * k, CLAIRE, 'hsnoe'); R.prisme(x, y, 0.25 * k, 0.75 * k, z + 1.0 * k, z + 2.0 * k, 6, PIERRE); R.prisme(x, y, 0.55 * k, 0, z + 2.0 * k, z + 3.1 * k, 6, PIERRE)
+def pot(R, x, y, z, k=1.0, c=PIERRE):
+    """Pot à feu de couronnement : pied évasé, panse, flamme."""
+    for r0, r1, a, b in ((0.22, 0.58, 0, 0.9), (0.58, 0.3, 0.9, 1.3), (0.48, 0.0, 1.3, 2.1)): R.prisme(x, y, r0 * k, r1 * k, z + a * k, z + b * k, 5, c, rot=0.3)
 
 
-def perron(R, x0, x1, y0, h, nb, giron=0.42):
-    """Volée de marches qui descend vers l'avenue ; rend sa profondeur."""
+def os(R, a, b, ra, rb, c, n=4, k=1.0, bout=False):
+    """Fuseau à `n` pans du point `a` au point `b` : la brique de toutes les figures."""
+    d = [q - p for p, q in zip(a, b)]; L = math.sqrt(sum(v * v for v in d)) or 1; d = [v / L for v in d]; h = (0, 0, 1) if abs(d[2]) < 0.8 else (0, 1, 0)
+    u = (d[1] * h[2] - d[2] * h[1], d[2] * h[0] - d[0] * h[2], d[0] * h[1] - d[1] * h[0]); l = math.sqrt(sum(v * v for v in u)); u = [v / l for v in u]; w = (d[1] * u[2] - d[2] * u[1], d[2] * u[0] - d[0] * u[2], d[0] * u[1] - d[1] * u[0])
+    P = lambda o, r, i: tuple(o[j] + r * (math.cos(2 * math.pi * (i + 0.5) / n) * u[j] + math.sin(2 * math.pi * (i + 0.5) / n) * w[j]) for j in range(3))
+    for i in range(n):
+        q = [P(a, ra, i), P(a, ra, i + 1), P(b, rb, i + 1), P(b, rb, i)] if rb > 1e-3 else [P(a, ra, i), P(a, ra, i + 1), b]; m = [sum(p[j] for p in q) / len(q) - (a[j] + b[j]) / 2 for j in range(3)]; R.plan(q, c, tuple(m), k)
+    if bout: R.plan([P(b, rb, i) for i in range(n)], c, tuple(d), k)
+
+
+def figure(R, x, y, z, h, c, pose='debout', s=1, bras=True):
+    """Figure drapée de `h` m, sans visage : robe évasée, buste, tête, un bras levé ; `assise` ou `ailee` au besoin. `s` : côté du geste."""
+    b = 0.34 if pose == 'assise' else 0.56; T = lambda u, v, w: (x + s * u * h, y + v * h, z + w * h); H = b + 0.3
+    if pose == 'assise': os(R, T(0, -0.05, 0), T(0, -0.02, 0.34), 0.24 * h, 0.2 * h, c, 5); os(R, T(0, 0, 0.3), T(0.06, 0.24, 0.27), 0.15 * h, 0.1 * h, c, 4); os(R, T(0.06, 0.24, 0.3), T(0.07, 0.27, 0.0), 0.1 * h, 0.13 * h, c, 4, 0.94)
+    else: os(R, T(0, 0, 0), T(0.03, 0, b), 0.24 * h, 0.12 * h, c, 5); os(R, T(-0.09, 0.05, 0), T(-0.02, 0.04, b * 0.9), 0.1 * h, 0.05 * h, c, 4, 0.9)
+    os(R, T(0.03, 0, b - 0.02), T(0, 0, H), 0.12 * h, 0.145 * h, c, 5); os(R, T(0, 0, H), T(0, 0, H + 0.03), 0.145 * h, 0.05 * h, c, 5); os(R, T(0, 0.01, H + 0.03), T(0.01, 0.02, H + 0.15), 0.072 * h, 0.066 * h, c, 5, 1.04, True)
+    if bras: os(R, T(0.11, 0, H - 0.02), T(0.24, 0.05, H + 0.12), 0.045 * h, 0.035 * h, c, 3); os(R, T(0.24, 0.05, H + 0.12), T(0.2, 0.06, H + 0.3), 0.035 * h, 0.025 * h, c, 3)
+    os(R, T(-0.11, 0, H - 0.02), T(-0.2, 0.08, b), 0.05 * h, 0.035 * h, c, 3)
+    if pose == 'ailee':
+        for q in (-1, 1): R.plan([T(0.05 * q, -0.06, H - 0.12), T(0.2 * q, -0.12, H - 0.18), T(0.42 * q, -0.2, H + 0.18), T(0.3 * q, -0.16, H + 0.3), T(0.08 * q, -0.08, H + 0.02)], c, (0, 1, 0), 0.95); R.plan([T(0.05 * q, -0.07, H - 0.12), T(0.2 * q, -0.13, H - 0.18), T(0.42 * q, -0.21, H + 0.18), T(0.3 * q, -0.17, H + 0.3), T(0.08 * q, -0.09, H + 0.02)], c, (0, -1, 0), 0.8)
+
+
+def groupe(R, x, y, z, h, c, s=1, tete='debout'):
+    """Groupe sculpté : rocher, une grande figure, deux assises à ses pieds. `h` : hauteur totale."""
+    R.prisme(x, y, h * 0.36, h * 0.24, z, z + h * 0.2, 7, c, True, 0.3); figure(R, x + s * 0.02 * h, y - 0.05 * h, z + h * 0.17, h * 0.72, c, tete, s)
+    figure(R, x - s * 0.21 * h, y + 0.13 * h, z + h * 0.1, h * 0.62, c, 'assise', -s, False); figure(R, x + s * 0.22 * h, y + 0.1 * h, z + h * 0.06, h * 0.55, c, 'assise', s, False)
+
+
+def cheval(R, x, y, z, k, c, dx, dy):
+    """Cheval lancé au galop vers (dx, dy), 2,6 m au garrot pour `k` = 1."""
+    T = lambda u, v, w: (x + (u * dx - v * dy) * k, y + (u * dy + v * dx) * k, z + w * k)
+    os(R, T(-1.3, 0, 1.7), T(1.1, 0, 2.3), 0.62 * k, 0.6 * k, c, 4, 1, True); os(R, T(1.0, 0, 2.4), T(1.9, 0, 3.7), 0.5 * k, 0.26 * k, c, 4); os(R, T(1.8, 0, 3.8), T(2.6, 0, 3.3), 0.28 * k, 0.14 * k, c, 4, 1, True)
+    for v, q in ((0.35, 0.0), (-0.35, 0.5)): os(R, T(1.0, v, 2.0), T(2.2, v, 2.1 - q), 0.24 * k, 0.13 * k, c, 3); os(R, T(2.2, v, 2.1 - q), T(2.1, v, 1.1 - q), 0.13 * k, 0.09 * k, c, 3); os(R, T(-1.1, v, 1.6), T(-1.9 + q, v, 0.0), 0.3 * k, 0.1 * k, c, 3)
+    os(R, T(-1.3, 0, 2.0), T(-2.5, 0, 1.7), 0.18 * k, 0.05 * k, c, 3)
+
+
+def quadrige(R, x, y, z, k, dx, dy):
+    """Quadrige de bronze vert : quatre chevaux qui s'écartent en bondissant, char, figure au bras levé."""
+    a = math.atan2(dy, dx)
+    for i, e in enumerate((-0.42, -0.14, 0.14, 0.42)): u, v = math.cos(a + e), math.sin(a + e); w = (-dy, dx); d = (i - 1.5) * 1.25 * k; cheval(R, x + w[0] * d + dx * 1.6 * k, y + w[1] * d + dy * 1.6 * k, z + (0.5 if i % 3 else 0.0) * k, k, BRONZE, u, v)
+    os(R, (x - dx * 2.2 * k, y - dy * 2.2 * k, z), (x - dx * 2.2 * k, y - dy * 2.2 * k, z + 1.7 * k), 1.1 * k, 1.3 * k, BRONZE, 6, 0.85); figure(R, x - dx * 2.0 * k, y - dy * 2.0 * k, z + 1.2 * k, 3.6 * k, BRONZE, 'debout')
+
+
+def anneau(R, m, y, z, r0, r1, c, n=14, fond=None, b0=None, b1=None):
+    """Demi-anneau vertical au nu `y` (rayons `r0` < `r1`, ou ellipse par `b0`, `b1`), avec son intrados jusqu'à `fond`."""
+    b0, b1 = b0 or r0, b1 or r1; P = lambda r, b, i, v: (m - r * math.cos(math.pi * i / n), v, z + b * math.sin(math.pi * i / n))
+    for i in range(n):
+        R.plan([P(r0, b0, i, y), P(r0, b0, i + 1, y), P(r1, b1, i + 1, y), P(r1, b1, i, y)], c, (0, 1, 0)); t = math.pi * (i + 0.5) / n
+        if fond is not None: R.plan([P(r0, b0, i, y), P(r0, b0, i + 1, y), P(r0, b0, i + 1, fond), P(r0, b0, i, fond)], c, (math.cos(t), 0, -math.sin(t)), 0.86)
+
+
+def voute(R, m, z, r, b, y0, y1, c, n=14, k=1.0):
+    """Extrados : le dessus d'une voûte de `y0` à `y1`."""
+    P = lambda i, v: (m - r * math.cos(math.pi * i / n), v, z + b * math.sin(math.pi * i / n))
+    for i in range(n): t = math.pi * (i + 0.5) / n; R.plan([P(i, y0), P(i + 1, y0), P(i + 1, y1), P(i, y1)], c, (-math.cos(t), 0, math.sin(t)), k)
+
+
+def comble(R, x0, x1, y0, y1, z, h, c, retrait, m=4):
+    """Comble bombé à quatre pans, coupé d'une terrasse étroite : rendu par `m` rangs."""
+    def rang(j): t = math.pi / 2 * j / m; e = retrait * (1 - math.cos(t)); return x0 + e, x1 - e, y0 + e * 1.35, y1 - e * 1.35, z + h * math.sin(t)
+    for j in range(m):
+        a, b = rang(j), rang(j + 1); k = 0.92 + 0.05 * j
+        R.plan([(a[0], a[3], a[4]), (a[1], a[3], a[4]), (b[1], b[3], b[4]), (b[0], b[3], b[4])], c, (0, 1, 0.3), k); R.plan([(a[0], a[2], a[4]), (a[1], a[2], a[4]), (b[1], b[2], b[4]), (b[0], b[2], b[4])], c, (0, -1, 0.3), k)
+        for i, s in ((0, -1), (1, 1)): R.plan([(a[i], a[2], a[4]), (a[i], a[3], a[4]), (b[i], b[3], b[4]), (b[i], b[2], b[4])], c, (s, 0, 0.3), k)
+        for i in (0, 1): os(R, (a[i], a[3], a[4]), (b[i], b[3], b[4]), 0.16, 0.16, c, 3, 0.75)
+    a = rang(m); R.bloc(a[0] - 0.2, a[2] - 0.2, a[1] + 0.2, a[3] + 0.2, a[4] - 0.1, a[4] + 0.45, FONTE, 'hsnoe', 1.5); return a
+
+
+def epi(R, x, y, z, h, c=FONTE):
+    """Épi de faîtage."""
+    R.prisme(x, y, 0.5, 0.16, z, z + h * 0.3, 5, c); R.prisme(x, y, 0.42, 0.42, z + h * 0.32, z + h * 0.42, 5, c); R.prisme(x, y, 0.14, 0.0, z + h * 0.42, z + h, 4, c)
+
+
+def perron_rond(R, m, y0, y1, l0, l1, h, nb=11, n=6):
+    """Perron en éventail : marches bombées de plus en plus larges, du palier (z = h, y0) au sol (y1)."""
+    def bord(i):
+        t = i / nb; l = l0 + (l1 - l0) * t; y = y0 + (y1 - y0) * t; f = 0.16 * l * (0.35 + 0.65 * t); return [(m - l + 2 * l * k / n, y - f * (2 * k / n - 1) ** 2 * 1.6) for k in range(n + 1)]
     for i in range(nb):
-        z = h * (nb - i) / nb; y = y0 + (i + 1) * giron
-        R.bloc(x0, y - giron if i else y0, x1, y, 0, z, CLAIRE if i % 2 else PIERRE, 'hnoe')
-    return nb * giron
+        a, b, z = bord(i), bord(i + 1), h * (nb - i) / nb; zb = h * (nb - i - 1) / nb; c = CLAIRE if i % 2 else PIERRE
+        for k in range(n): R.plan([(*a[k], z), (*a[k + 1], z), (*b[k + 1], z), (*b[k], z)], c, (0, 0, 1)); R.plan([(*b[k], zb), (*b[k + 1], zb), (*b[k + 1], z), (*b[k], z)], c, (0, 1, 0), 0.82)
+        for q, s in ((0, -1), (n, 1)): R.plan([(*a[q], 0), (*b[q], 0), (*b[q], z), (*a[q], z)], c, (s, 0, 0), 0.9)
 
 
-def dome(R, x, y, r, z0, h, c, n=16, m=6, cotes_=FER, cran=0.12, aplat=1.0):
+def dome(R, x, y, r, z0, h, c, n=16, m=6, cotes_=FONTE, cran=0.12, aplat=1.0):
     """Coupole : `m` rangs de `n` pans, côtes saillantes ; `aplat` : profondeur sur largeur. Chaque carreau varie un peu de ton."""
     P = lambda i, j, e=0.0: (x + (r + e) * math.cos(2 * math.pi * i / n) * math.cos(math.pi / 2 * j / m), y + (r + e) * aplat * math.sin(2 * math.pi * i / n) * math.cos(math.pi / 2 * j / m), z0 + (h + e) * math.sin(math.pi / 2 * j / m))
     for i in range(n):
@@ -80,82 +175,148 @@ def dome(R, x, y, r, z0, h, c, n=16, m=6, cotes_=FER, cran=0.12, aplat=1.0):
             if cotes_: d = 0.5 * 2 * math.pi / n * cran; A = lambda s, k: P(i + s * cran * 0.5, k, 0.12); R.plan([A(-1, j), A(1, j), A(1, j + 1), A(-1, j + 1)] if j < m - 1 else [A(-1, j), A(1, j), A(0, j + 1)], cotes_, (math.cos(2 * math.pi * i / n), math.sin(2 * math.pi * i / n), 0.2 + j / m * 3))
 
 
-def verriere(R, x0, x1, y, l, z0, h, pas=8.0, m=8, selon='x', pignons=''):
-    """Berceau de verre et de fer : axe le long de x (ou de y), carreaux d'un ton un peu différent, une ferme à chaque travée."""
-    n = max(1, round((x1 - x0) / pas)); p = (x1 - x0) / n
-    Q = lambda s, k, e=0.0: ((lambda t: (s, y - (l / 2 + e) * math.cos(t), z0 + (h + e) * math.sin(t)) if selon == 'x' else (y - (l / 2 + e) * math.cos(t), s, z0 + (h + e) * math.sin(t)))(math.pi * k / m))
+def nef(R, x0, x1, y, l, z0, h, pas=8.0, m=8, c=VERRE_AILE, bout=4):
+    """Nef de verre et de fer, axe le long de x : berceau, une ferme par travée, bouts arrondis en quart de dôme."""
+    n = max(1, round((x1 - x0) / pas)); p = (x1 - x0) / n; A = lambda s, k, e=0.0: (s, y - (l / 2 + e) * math.cos(math.pi * k / m), z0 + (h + e) * math.sin(math.pi * k / m))
     for i in range(n):
         a, b = x0 + i * p, x0 + (i + 1) * p
-        for k in range(m):
-            t = math.pi * (k + 0.5) / m; v = (0, -math.cos(t), math.sin(t)) if selon == 'x' else (-math.cos(t), 0, math.sin(t))
-            R.plan([Q(a, k), Q(b, k), Q(b, k + 1), Q(a, k + 1)], VERRE, v, 0.9 + 0.14 * ((i * 3 + k * 5) % 4) / 3); R.plan([Q(a, k, 0.15), Q(a + 0.55, k, 0.15), Q(a + 0.55, k + 1, 0.15), Q(a, k + 1, 0.15)], FER, v)
-    for s, g in ((x0, 'a'), (x1, 'b')):                                          # verrières des bouts, en éventail
-        if g not in pignons: continue
-        v = (-1 if g == 'a' else 1, 0, 0) if selon == 'x' else (0, -1 if g == 'a' else 1, 0); c = (s, y, z0) if selon == 'x' else (y, s, z0)
-        for k in range(m): R.plan([c, Q(s, k), Q(s, k + 1)], VERRE, v, 0.72 + 0.2 * (k % 2))
+        for k in range(m // 2 - 1, m):                                           # le versant du fond ne se voit de nulle part
+            t = math.pi * (k + 0.5) / m; v = (0, -math.cos(t), math.sin(t)); R.plan([A(a, k), A(b, k), A(b, k + 1), A(a, k + 1)], c, v, 0.9 + 0.14 * ((i * 3 + k * 5) % 4) / 3); R.plan([A(a, k, 0.15), A(a + 0.5, k, 0.15), A(a + 0.5, k + 1, 0.15), A(a, k + 1, 0.15)], FER, v)
+    for x, s in ((x0, -1), (x1, 1)):
+        P = lambda i, j, e=0.0: (x + s * (l / 2 + e) * math.sin(math.pi * i / m) * math.cos(math.pi / 2 * j / bout), y - (l / 2 + e) * math.cos(math.pi * i / m) * math.cos(math.pi / 2 * j / bout), z0 + (h + e) * math.sin(math.pi / 2 * j / bout))
+        for i in range(m // 2 - 1, m):
+            for j in range(bout):
+                t = math.pi * (i + 0.5) / m; v = (s * math.sin(t), -math.cos(t), 0.2 + j); q = [P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)]; R.plan(q if j < bout - 1 else q[:3], c, v, 0.92 + 0.12 * ((i + j) % 2))
 
 
-def aile(R, x0, x1, nb, zs, zc, zt, retrait, frise, solide, corniche=2.3):
-    """Aile à colonnade : socle, galerie de `retrait` m derrière les colonnes, mur du fond à hautes baies sous sa frise, entablement, balustrade."""
-    l = (x1 - x0) / nb
-    mur(R, x0, x1, 0, zs, 0.9, [(x0 + (i + 0.5) * l, 1.5, 0.9, zs - 1.0, False) for i in range(nb)], 0.45, SOCLE); R.bloc(x0, -retrait, x1, 1.05, zs - 0.35, zs, CLAIRE, 'hbn')
-    mur(R, x0, x1, zs, zt, -retrait, [(x0 + (i + 0.5) * l, l * 0.42, zs + 0.8, zs + (zc - zs) * 0.62, True) for i in range(nb)], 0.5, PIERRE)
-    if frise:
-        for i in range(nb): a = x0 + i * l; R.plan([(a, -retrait + 0.05, zc - 2.2), (a + l, -retrait + 0.05, zc - 2.2), (a + l, -retrait + 0.05, zc - 0.3), (a, -retrait + 0.05, zc - 0.3)], MOSAIQUE[i % 4], (0, 1, 0))
-    for i in range(nb + 1): colonne(R, x0 + i * l, 0.0, zs, zc)
-    entablement(R, x0, x1, -retrait, 0.75, zc, corniche); balustrade(R, x0, x1, 1.2, zt, 1.1, l * 2)
-    solide((x0 + x1) / 2, (1.05 - retrait) / 2, (x1 - x0) / 2, (1.05 + retrait) / 2, 'zone-pavillon', zt)
+def aile(R, X, x0, x1, y, zs, zc, zt, h, solide, C, r=0.5, retrait=2.3, arc=False, pots=(), k=0.62, dents=0.9, bannieres=()):
+    """Aile à colonnade, colonnes aux abscisses `X` au nu `y` : soubassement à refends percé de jours carrés, hautes baies au fond de la galerie,
+    entablement jusqu'à `zt`, balustrade de `h`. `arc` : baies cintrées basses sous une frise de mosaïque (Grand Palais)."""
+    F = fin(R); c, clair, pied, ombre = C; y1 = y + 0.9; f = y - retrait; T = [(a + b) / 2 for a, b in zip(X, X[1:])]; l = X[1] - X[0]
+    refends(R, x0, x1, y1, 0, zs - 0.5, pied); R.bloc(x0, f, x1, y1 + 0.18, zs - 0.5, zs, clair, 'hbn')
+    for u in T: R.plan([(u - 0.6, y1 + 0.06, zs * 0.3), (u + 0.6, y1 + 0.06, zs * 0.3), (u + 0.6, y1 + 0.06, zs * 0.3 + 1.2), (u - 0.6, y1 + 0.06, zs * 0.3 + 1.2)], VITRE, (0, 1, 0)); F.bloc(u - 0.32, y1, u + 0.32, y1 + 0.16, zs * 0.3 + 1.2, zs * 0.3 + 1.75, clair, 'nb')
+    H = zc - zs; mur(R, x0, x1, zs, zc, f, [(u, l * 0.5, zs + 0.5, zs + H * 0.36, True) for u in T] if arc else [(u, l * k, zs + 0.25, zs + H * 0.76, False) for u in T], 0.35, c, nb=4, croisee=not arc)
+    for i, u in enumerate(T):
+        if arc:                                                                   # frise de mosaïque : fond d'or sourd, figures debout
+            a, b, za, zb = u - l / 2, u + l / 2, zs + H * 0.6, zc - 0.5; R.plan([(a, f + 0.05, za), (b, f + 0.05, za), (b, f + 0.05, zb), (a, f + 0.05, zb)], MOSAIQUE[3 * (i % 2)], (0, 1, 0))
+            for q in range(4): v = a + (q + 0.5) * l / 4; e = 0.26 + 0.07 * ((i + q) % 3); F.plan([(v - e, f + 0.09, za + 0.15), (v + e, f + 0.09, za + 0.15), (v + e * 0.45, f + 0.09, za + (zb - za) * (0.7 + 0.08 * ((i * 2 + q) % 3))), (v - e * 0.45, f + 0.09, za + (zb - za) * (0.7 + 0.08 * ((i * 2 + q) % 3)))], MOSAIQUE[(i * 3 + q * 2) % 5], (0, 1, 0), 1.0 + 0.25 * (q % 2))
+        else: F.bloc(u - l / 2 + 0.2, f, u + l / 2 - 0.2, f + 0.16, zs + H * 0.8, zs + H * 0.83, clair, 'hbn'); F.plan([(u - 0.9, f + 0.05, zs + H * 0.86), (u + 0.9, f + 0.05, zs + H * 0.86), (u + 0.5, f + 0.05, zs + H * 0.96), (u - 0.5, f + 0.05, zs + H * 0.96)], ombre, (0, 1, 0))
+        R.bloc(u - l / 2 + r * 1.5, y1 - 0.2, u + l / 2 - r * 1.5, y1 - 0.12, zs + 0.05, zs + 0.85, FONTE, 'n')
+        if i in bannieres: R.plan([(u - l * 0.32, y - 0.1, zs + 0.9), (u + l * 0.32, y - 0.1, zs + 0.9), (u + l * 0.32, y - 0.1, zc - 0.7), (u - l * 0.32, y - 0.1, zc - 0.7)], bannieres[i], (0, 1, 0))
+    for u in X: colonne(R, u, y, zs, zc, r, 8, clair, 0.8)
+    entablement(R, x0, x1, f, y + 0.55, zc, zt - zc, 0.6, c, clair, ombre, dents, 'n'); balustrade(R, x0, x1, y + 0.7, zt, h, len(X) + 1 if not arc else 7, clair, 4 if not arc else 2)
+    for u in pots: pot(R, X[u], y + 0.5, zt + h + 0.1, 1.15 if not arc else 1.5, c)
+    solide((x0 + x1) / 2, (y1 + f) / 2, (x1 - x0) / 2, (y1 - f) / 2, 'zone-pavillon', zt)
 
 
-def pavillon_bout(R, x0, x1, zs, zc, zt, avance, solide, toit, grand=4.2, nb=1):
-    """Pavillon d'angle en avant-corps : grande baie cintrée entre colonnes jumelées, attique, toit bombé."""
-    y = avance; m = (x0 + x1) / 2; L = x1 - x0; g = L / nb
-    mur(R, x0, x1, 0, zs, y + 0.15, [], c=SOCLE); mur(R, x0, x1, zs, zc, y, [(x0 + (i + 0.5) * g, grand, zs + 0.5, zc - grand / 2 - 1.8, True) for i in range(nb)], 0.8); cotes(R, x0, x1, -6, y, 0, zc)
-    for i in range(nb):
-        for s in (-1, 1):
-            for e in (0.0, 1.7): colonne(R, x0 + (i + 0.5) * g + s * (grand / 2 + 1.25 + e), y + 0.75, zs, zc, 0.55)
-    R.bloc(x0, y, x1, y + 1.5, 0, zs, SOCLE, 'hnoe'); entablement(R, x0, x1, -6, y + 1.5, zc, 2.3); zh = zc + 2.3; R.bloc(x0 + 0.6, -6, x1 - 0.6, y + 0.4, zh, zt, PIERRE, 'hsnoe'); R.bloc(x0 + 0.3, -6, x1 - 0.3, y + 0.7, zt, zt + 0.5, CLAIRE, 'hbnoe')
-    for x in (x0 + 1.4, x1 - 1.4): pot(R, x, y + 1.2, zh)
-    if toit: dome(R, m, (y - 6) / 2, L * 0.42, zt + 0.5, toit, ARDOISE, 12, 4, CLAIRE, 0.1, (y + 6) / L * 1.1); pot(R, m, (y - 6) / 2, zt + toit + 0.2, 0.9)
-    solide(m, (y + 1.5 - 6) / 2, L / 2, (y + 1.5 + 6) / 2, 'zone-pavillon', zt)
+GRIS, BLOND = (PIERRE, CLAIRE, SOCLE, OMBRE), (BLONDE, CREME, PIED, CREUX)
 
 
 def petit(R, solide, L=120.6):
-    """Petit Palais : porche cintré sous son dôme au milieu, deux ailes à colonnade ionique, deux pavillons d'angle à dôme d'ardoise."""
-    m, zs, zc = L / 2, 2.8, 12.6; zt = zc + 2.3
-    for x0, x1 in ((15.0, m - 13.0), (m + 13.0, L - 15.0)): aile(R, x0, x1, 7, zs, zc, zt, 4.2, False, solide)
-    for x0, x1 in ((0.0, 15.0), (L - 15.0, L)): pavillon_bout(R, x0, x1, zs, zc, zt + 2.6, 2.4, solide, 6.0)
-    # porche : arc monumental entre quatre colonnes, porte dorée au fond, attique, dôme
-    y, H = 5.0, 17.4; mur(R, m - 13, m + 13, zs, H, y, [(m, 9.6, zs, 9.2, True)], 3.2, PIERRE, (96, 82, 58), False, 12); cotes(R, m - 13, m + 13, -6, y, 0, H); R.bloc(m - 13, y - 0.5, m + 13, y + 1.5, 0, zs, SOCLE, 'hnoe')
-    for k in range(12):                                                          # archivolte
-        P = lambda r, t: (m - r * math.cos(t), y + 0.25, 9.2 + r * math.sin(t)); a, b = math.pi * k / 12, math.pi * (k + 1) / 12; R.plan([P(4.8, a), P(4.8, b), P(5.7, b), P(5.7, a)], CLAIRE, (0, 1, 0)); q = lambda r, t: (m - r * math.cos(t), y, 9.2 + r * math.sin(t)); R.plan([P(4.8, a), P(4.8, b), q(4.8, b), q(4.8, a)], OMBRE, (math.cos((a + b) / 2), 0, -math.sin((a + b) / 2)))
-    f = y - 3.2 + 0.08; e = 0.16
-    for u in (-3.6, -1.8, 0.0, 1.8, 3.6): t = 9.2 + math.sqrt(4.8 ** 2 - u * u) - 0.3; R.plan([(m + u - e, f, zs), (m + u + e, f, zs), (m + u + e, f, t), (m + u - e, f, t)], OR, (0, 1, 0))
-    for z in (5.0, 7.2, 9.2): R.plan([(m - 4.8, f, z - e), (m + 4.8, f, z - e), (m + 4.8, f, z + e), (m - 4.8, f, z + e)], OR, (0, 1, 0))
+    """Petit Palais : grande arche ronde entre deux massifs à colonnes, porte dorée en haut d'un perron en éventail, dôme d'ardoise à lanterne
+    derrière elle ; deux ailes de dix colonnes ; deux pavillons à fronton sous un comble bombé."""
+    m, zs, zc, zt = L / 2, 4.4, 13.5, 15.8
     for s in (-1, 1):
-        for u in (7.2, 9.4): colonne(R, m + s * u, y + 0.85, zs, 13.4, 0.6)
-        R.bloc(m + s * 8.3 - 2.2, y, m + s * 8.3 + 2.2, y + 1.7, 13.4, 14.6, CLAIRE, 'hbnoe'); pot(R, m + s * 8.3, y + 0.9, 14.6, 1.1)
-    entablement(R, m - 13, m + 13, -6, y + 0.3, H, 1.9, 0.8); R.bloc(m - 9.5, -10, m + 9.5, y - 1, H + 1.9, H + 4.2, PIERRE, 'hsnoe')
-    R.prisme(m, -4.0, 8.4, 8.2, H + 4.2, H + 6.4, 16, CLAIRE); dome(R, m, -4.0, 8.2, H + 6.4, 9.0, ARDOISE, 16, 6, OR, 0.14); R.prisme(m, -4.0, 1.3, 1.2, H + 15.2, H + 17.6, 8, CLAIRE); R.prisme(m, -4.0, 1.5, 0.1, H + 17.6, H + 19.8, 8, OR)
-    p = perron(R, m - 7.6, m + 7.6, y + 1.5, zs, 14); solide(m, y / 2 - 2.6, 13, y / 2 + 4.1, 'zone-pavillon', H); solide(m, y + 1.5 + p / 2, 7.6, p / 2, 'zone-pavillon', 1.0)
-    for s in (-1, 1): R.bloc(m + s * 8.6 - 1.0, y + 1.5, m + s * 8.6 + 1.0, y + 1.5 + p, 0, 1.9, CLAIRE, 'hnoe'); solide(m + s * 8.6, y + 1.5 + p / 2, 1.0, p / 2, 'zone-pavillon', 1.9)
-    return p + y + 1.5
+        U = lambda u: m + s * (u - m); X = sorted(U(14.6 + 3.52 * i) for i in range(10)); aile(R, X, min(U(12.7), U(48.6)), max(U(12.7), U(48.6)), -3.5, zs, zc, zt, 1.5, solide, GRIS, 0.5, 1.9, pots=range(10), k=0.6, bannieres={(8 if s < 0 else 0): (46, 96, 104), (7 if s < 0 else 1): (150, 148, 142)})
+        # pavillon : soubassement, baie cintrée entre deux paires de colonnes, fronton, comble
+        a, b = min(U(0), U(11)), max(U(0), U(11)); c = (a + b) / 2; refends(R, a, b, 0.0, 0, zs - 0.4); R.bloc(a - 0.15, -1, b + 0.15, 0.25, zs - 0.4, zs, CLAIRE, 'hbnoe'); cotes(R, a, b, -6, 0, 0, zt)
+        mur(R, a, b, zs, zc, -0.9, [(c, 3.1, zs + 0.6, 10.9, True)], 0.5, nb=8); anneau(R, c, -0.75, 10.9, 1.55, 2.0, CLAIRE, 8); R.bloc(c - 0.35, -0.9, c + 0.35, -0.3, 12.3, 13.5, CLAIRE, 'nboe')
+        for q in (-4.4, -2.75, 2.75, 4.4): colonne(R, c + q, -0.45, zs, zc, 0.44, 8, CLAIRE, 0.7)
+        entablement(R, a, b, -6, 0.0, zc, zt - zc, 0.7, dents=0.9); e = 0.65
+        for q in (-1, 1): R.plan([(c + q * 6.1, e, zt), (c, e, 18.5), (c, e, 17.9), (c + q * 4.4, e, zt)], CLAIRE, (0, 1, 0)); R.plan([(c + q * 6.1, e, zt), (c, e, 18.5), (c, -2.4, 18.5), (c + q * 6.1, -2.4, zt)], CLAIRE, (q * 0.4, 0, 1)); R.plan([(c + q * 4.4, e, zt), (c, e, 17.9), (c, 0.0, 17.9), (c + q * 4.4, 0.0, zt)], OMBRE, (0, 0, -1))
+        R.plan([(c - 4.4, 0.05, zt), (c + 4.4, 0.05, zt), (c, 0.05, 17.9)], PIERRE, (0, 1, 0), 0.9); R.prisme(c, 0.1, 0.75, 0.75, zt - 1.3, zt - 0.1, 6, CLAIRE); figure(fin(R), c - 1.2, 0.2, zt, 1.8, CLAIRE, 'assise', -1, False); figure(fin(R), c + 1.2, 0.2, zt, 1.8, CLAIRE, 'assise', 1, False)
+        r0, r1 = min(U(11), U(12.7)), max(U(11), U(12.7)); refends(R, r0, r1, -0.9, 0, zc, PIERRE); cotes(R, r0, r1, -6, -0.9, 0, zt); entablement(R, r0, r1, -6, -0.9, zc, zt - zc, 0.6); balustrade(R, r0, r1, -0.9, zt, 1.5, 1, vides=2)
+        for u in (0.7, 10.6, 12.4): pot(R, U(u), -1.4, zt + (1.6 if u > 1 else 0.4), 1.15)
+        f = comble(R, min(U(0.7), U(12.3)), max(U(0.7), U(12.3)), -21.0, -2.2, zt + 0.2, 11.2, ARDOISE, 4.0); R.bloc(a, -21, b, -2.2, zt - 1.6, zt + 0.25, PIERRE, 'hsoe')
+        for v in (-6.6, -14.6): epi(R, (f[0] + f[1]) / 2, v, f[4] + 0.4, 3.0)
+        R.prisme(c, -3.2, 0.95, 0.95, zt + 3.2, zt + 5.0, 8, FONTE, True); solide(c, -2.6, 5.5, 2.6, 'zone-pavillon', zt); solide((r0 + r1) / 2, -2.9, 0.85, 2.0, 'zone-pavillon', zt)
+    # porche : deux massifs, l'arche à trois ressauts, le tympan sculpté, la porte dorée
+    Z, zi = 16.4, 13.2
+    for s in (-1, 1):
+        X = lambda u, v: (min(m + s * u, m + s * v), max(m + s * u, m + s * v)); a, b = X(7.1, 11.1); refends(R, a, b, 3.6, 0, zs, SOCLE); cotes(R, a, b, -4, 3.6, 0, zs, SOCLE); q0, q1 = X(11.1, 11.8); refends(R, q0, q1, -0.9, 0, Z, PIERRE); cotes(R, q0, q1, -6, -0.9, 0, Z); solide((q0 + q1) / 2, -2.7, 0.45, 1.8, 'zone-pavillon', Z); R.bloc(a - 0.1, 1, b + 0.1, 3.75, zs - 0.35, zs, CLAIRE, 'hbnoe')
+        mur(R, a, b, zs, Z, 2.0); cotes(R, a, b, -5, 2.0, zs, Z)
+        for u in (10.2, 7.95): colonne(R, m + s * u, 2.9, zs, zi + 0.8, 0.56, 10, CLAIRE, 0.7)
+        R.plan([(m + s * 9.08 - 0.3, 2.06, zs + 1), (m + s * 9.08 + 0.3, 2.06, zs + 1), (m + s * 9.08 + 0.3, 2.06, zi), (m + s * 9.08 - 0.3, 2.06, zi)], OMBRE, (0, 1, 0)); entablement(R, a, b, 1.0, 3.6, zi + 0.8, Z - zi - 0.8, 0.55, dents=0.8)
+        a, b = X(5.5, 7.1); R.bloc(a, -0.5, b, 1.6, 0, zs, SOCLE, 'hnoe'); mur(R, a, b, zs, Z, 0.6); cotes(R, a, b, -0.6, 0.6, zs, Z); colonne(R, m + s * 6.3, 1.1, zs, zi + 0.8, 0.5, 8, CLAIRE, 0.7); entablement(R, a, b, 0.2, 1.7, zi + 0.8, Z - zi - 0.8, 0.3)
+        groupe(R, m + s * 9.9, 2.0, Z, 6.4, CLAIRE, s, 'ailee'); q = m + s * 9.7; R.bloc(q - 1.5, 5.2, q + 1.5, 8.4, 0, 0.9, SOCLE, 'hsnoe'); R.bloc(q - 1.2, 5.5, q + 1.2, 8.1, 0.9, 2.2, CLAIRE, 'hsnoe'); groupe(fin(R), q, 6.8, 2.2, 3.6, CLAIRE, -s, 'assise'); solide(q, 6.8, 1.5, 1.6, 'zone-pavillon', 2.2)
+        solide(m + s * 9.1, -0.4, 2.0, 4.1, 'zone-pavillon', Z)
+    anneau(R, m, 3.0, Z, 8.5, 9.2, CLAIRE, 18, 2.4); anneau(R, m, 2.4, Z, 7.1, 8.5, PIERRE, 18, 0.8); anneau(R, m, 0.8, Z, 5.5, 7.1, CLAIRE, 18, -0.6); voute(R, m, Z, 9.2, 9.2, 3.0, -9.0, ARDOISE, 18, 1.15); anneau(R, m, 3.12, Z, 8.85, 9.35, OMBRE, 18)
+    for i in range(27): t = math.pi * (i + 0.5) / 27; os(fin(R), (m - 8.55 * math.cos(t), 2.75, Z + 8.55 * math.sin(t)), (m - 8.85 * math.cos(t), 2.9, Z + 8.85 * math.sin(t)), 0.24, 0.24, OMBRE, 3, 0.9, True)
+    # mur du fond et son tympan
+    y, n, r = -0.6, 14, 2.95; P = lambda a, b, i, v=y: (m - a * math.cos(math.pi * i / n), v, b + a * math.sin(math.pi * i / n))
+    for s in (-1, 1): R.plan([(m + s * r, y, zs), (m + s * 5.5, y, zs), (m + s * 5.5, y, Z), (m + s * r, y, Z)], PIERRE, (0, 1, 0), 0.97)
+    for i in range(n): R.plan([P(r, zi, i), P(r, zi, i + 1), P(5.5, Z, i + 1), P(5.5, Z, i)], PIERRE, (0, 1, 0), 0.93)
+    anneau(R, m, y + 0.2, zi, r, 3.5, CLAIRE, n, y - 1.2)
+    for s in (-1, 1): R.bloc(m + s * 3.22 - 0.28, y, m + s * 3.22 + 0.28, y + 0.2, zs, zi, CLAIRE, 'noe'); R.plan([(m + s * r, y, zs), (m + s * r, y - 1.2, zs), (m + s * r, y - 1.2, zi), (m + s * r, y, zi)], OMBRE, (-s, 0, 0))
+    figure(fin(R), m, y + 0.45, 16.6, 4.2, CLAIRE, 'assise', 1); figure(fin(R), m - 2.0, y + 0.4, 16.2, 3.4, CLAIRE, 'assise', -1, False); figure(fin(R), m + 2.0, y + 0.4, 16.2, 3.4, CLAIRE, 'assise', 1, False)
+    for s in (-1, 1): figure(fin(R), m + s * 4.0, y + 0.35, 14.0, 2.9, CLAIRE, 'ailee', s, False)
+    g = y - 1.2; R.plan([(m - r, g, zs), (m + r, g, zs), *[P(r, zi, i, g) for i in range(n, -1, -1)]][:4], VITRE, (0, 1, 0)); R.plan([(m - r, g, zs), (m + r, g, zs), (m + r, g, zi), (m - r, g, zi)], VITRE, (0, 1, 0))
+    for i in range(n): R.plan([(m, g, zi), P(r, zi, i, g), P(r, zi, i + 1, g)], VITRE, (0, 1, 0), 1.5)
+    porte_doree(R, m, g + 0.12, zs - 0.6, r)
+    for s in (-1, 1): R.bloc(*sorted((m + s * (r - 0.02), m + s * 5.6))[:1], g, max(m + s * (r - 0.02), m + s * 5.6), y + 0.04, zs - 0.62, zs + 0.02, CLAIRE, 'hnoe')
+    R.plan([(m - r, g, zs - 0.6), (m + r, g, zs - 0.6), (m + r, g, zs), (m - r, g, zs)], VITRE, (0, 1, 0))
+    R.bloc(m - 5.6, -2.4, m + 5.6, 1.6, 0, zs - 0.6, SOCLE, 'hn'); perron_rond(R, m, 1.6, 9.9, 5.4, 8.0, zs - 0.6); solide(m, -1.6, 7.1, 2.8, 'zone-pavillon', Z); solide(m, 4.4, 7.4, 3.4, 'zone-pavillon', 1.0); solide(m, 8.5, 4.6, 0.8, 'zone-pavillon', 0.8)
+    # dôme : tambour de pierre, ardoise à côtes et lucarnes rondes, lanterne ajourée
+    v = -12.5; R.prisme(m, v, 10.6, 10.6, 13.0, 20.6, 20, PIERRE); R.prisme(m, v, 11.0, 11.0, 20.0, 20.8, 20, CLAIRE, True); dome(R, m, v, 10.3, 20.8, 14.4, ARDOISE, 16, 5, FONTE, 0.08)
+    for i in range(10): t = 2 * math.pi * (i + 0.5) / 10; q = (m + 9.3 * math.cos(t), v + 9.3 * math.sin(t), 27.8); os(R, q, (q[0] + 0.9 * math.cos(t), q[1] + 0.9 * math.sin(t), 28.0), 0.75, 0.65, ARDOISE, 6, 1.35, True)
+    R.prisme(m, v, 3.0, 2.8, 34.7, 35.5, 10, FONTE, True); R.prisme(m, v, 1.1, 1.1, 35.5, 38.6, 6, VITRE)
+    for i in range(8): t = 2 * math.pi * i / 8; q = (m + 2.0 * math.cos(t), v + 2.0 * math.sin(t)); os(R, (*q, 35.5), (*q, 38.6), 0.24, 0.2, FONTE, 4, 1.6)
+    R.prisme(m, v, 2.7, 2.5, 38.5, 39.0, 10, FONTE, True); R.prisme(m, v, 2.0, 0.7, 39.0, 40.6, 8, ARDOISE); epi(R, m, v, 40.6, 3.4); return 9.9
+
+
+def porte_doree(R, m, y, z, r, k=1.18):
+    """Grille dorée : deux vantaux à barreaux et rinceaux, montants, couronnement cintré, tiges qui montent dans l'arc."""
+    n = (0, 1, 0); B = lambda a, b, u, v, t=1.0, e=0.0: R.plan([(m + a, y + e, u), (m + b, y + e, u), (m + b, y + e, v), (m + a, y + e, v)], OR, n, t)
+    for s in (-1, 1):
+        q = lambda a, b: sorted((s * a, s * b)); B(*q(2.45, 2.75), z, z + k * 7.2); B(*q(1.75, 2.0), z, z + k * 6.4, 1.1, 0.05); B(*q(0.0, 0.13), z, z + k * 6.2, 1.15, 0.05); B(*q(2.0, 2.45), z, z + k * 1.4, 0.7); B(*q(0.13, 1.75), z, z + k * 1.3, 0.75); B(*q(1.95, 2.05), z + k * 7.0, z + 11.6, 0.9)
+        for u in (0.5, 0.9, 1.3): B(*q(u, u + 0.09), z + k * 1.3, z + k * 6.3 - u * 0.6, 0.95)
+        for i in range(3): h = z + k * (2.0 + 1.6 * i); p = m + s * 0.92; R.plan([(p - 0.62, y + 0.03, h), (p, y + 0.03, h - 0.3), (p + 0.62, y + 0.03, h), (p, y + 0.03, h + 0.3)], OR, n, 0.85); p = m + s * 2.22; R.plan([(p - 0.22, y + 0.03, h), (p, y + 0.03, h - 0.6), (p + 0.22, y + 0.03, h), (p, y + 0.03, h + 0.6)], OR, n, 0.9)
+        R.plan([(m + s * 2.75, y, z + k * 7.2), (m + s * 1.9, y, z + k * 7.6), (m + s * 0.8, y, z + k * 8.3), (m, y, z + k * 8.5), (m, y, z + k * 7.2)], OR, n, 0.92); R.prisme(m + s * 2.6, y + 0.1, 0.2, 0.0, z + k * 7.2, z + k * 8.6, 4, OR)
+    anneau(R, m, y + 0.08, z + k * 6.1, 1.6, 2.0, OR, 8); R.prisme(m, y + 0.1, 0.55, 0.3, z + k * 8.4, z + k * 9.3, 6, OR)
 
 
 def grand(R, solide, L=204.0):
-    """Grand Palais, côté avenue : longue colonnade ionique devant sa frise de mosaïque, porche à trois arches, nef de verre et dôme."""
-    m, zs, zc = L / 2, 4.0, 16.2; zt = zc + 2.8
-    for x0, x1 in ((17.0, m - 27.0), (m + 27.0, L - 17.0)): aile(R, x0, x1, 10, zs, zc, zt, 5.0, True, solide, 2.8)
-    for x0, x1 in ((0.0, 17.0), (L - 17.0, L)): pavillon_bout(R, x0, x1, zs, zc - 0.5, zt + 3.4, 3.0, solide, 0, 5.2)
-    # porche : trois arches entre des colonnes jumelées, attique à pots à feu
-    y, H = 9.0, 17.6; X = (-14.0, 0.0, 14.0); mur(R, m - 27, m + 27, zs, H, y, [(m + u, 8.0, zs, 10.6, True) for u in X], 3.4, PIERRE, (66, 74, 76), True, 10); cotes(R, m - 27, m + 27, -6, y, 0, H); R.bloc(m - 27, y - 0.5, m + 27, y + 2.0, 0, zs, SOCLE, 'hnoe')
-    for u in (-21.0, -7.0, 7.0, 21.0):
-        for e in (-1.3, 1.3): colonne(R, m + u + e, y + 1.0, zs, 15.6, 0.72)
-        R.bloc(m + u - 2.6, y, m + u + 2.6, y + 2.1, 15.6, H, PIERRE, 'bnoe'); pot(R, m + u, y + 0.9, H + 2.2, 1.5)
-    entablement(R, m - 27, m + 27, -6, y + 0.9, H, 2.2, 0.9); R.bloc(m - 21, -6, m + 21, y - 1.5, H + 2.2, H + 5.0, PIERRE, 'hsnoe'); R.bloc(m - 21.5, -6, m + 21.5, y - 1.0, H + 5.0, H + 5.5, CLAIRE, 'hbnoe')
-    p = perron(R, m - 21, m + 21, y + 2.0, zs, 18); solide(m, y / 2 - 2.0, 27, y / 2 + 4.0, 'zone-pavillon', H); solide(m, y + 2.0 + p / 2, 21, p / 2, 'zone-pavillon', 1.4)
-    # derrière : murs hauts, nef de verre parallèle à l'avenue, transept vers le porche, dôme à la croisée
-    yn = -50.0; R.bloc(2, yn - 26, L - 2, yn + 26, zt, zt + 3, FER, 'noes')
-    verriere(R, 2, L - 2, yn, 50, zt + 3, 15.0, 9.5, 8, 'x', 'ab'); verriere(R, yn + 8, -8.0, m, 42, zt + 3, 16.0, 9.0, 8, 'y', 'b')
-    R.prisme(m, yn, 21, 20, zt + 13, zt + 19.5, 16, FER); dome(R, m, yn, 20.5, zt + 19.5, 11.5, VERRE, 16, 5, FER, 0.14); R.prisme(m, yn, 2.6, 2.4, zt + 30.6, zt + 33.4, 8, FER); R.prisme(m, yn, 2.8, 0.1, zt + 33.4, zt + 36.4, 8, FER)
-    return p + y + 2.0
+    """Grand Palais, côté avenue : portique droit de trois travées à colonnes jumelées entre deux massifs à groupes sculptés, longues ailes à colonnade
+    devant leur frise de mosaïque, quadriges de bronze aux deux bouts, pignon vert du transept et nefs de verre."""
+    m, zs, zc, zt = L / 2, 7.0, 15.4, 17.9
+    for s in (-1, 1):
+        U = lambda u: m + s * (u - m); X = sorted(U(19.8 + 3.6 * i) for i in range(14)); aile(R, X, min(U(17.5), U(69.6)), max(U(17.5), U(69.6)), -0.9, zs, zc, zt, 1.7, solide, BLOND, 0.52, 3.6, True, (1, 2, 6, 7, 11, 12) if s < 0 else (1, 2, 6, 7, 11, 12), dents=1.2)
+        a, b = min(U(0), U(17.5)), max(U(0), U(17.5)); c = (a + b) / 2                    # pavillon du bout, plus plein, attique et quadrige
+        refends(R, a, b, 1.2, 0, zs - 0.5, PIED); R.bloc(a, -4, b, 1.4, zs - 0.5, zs, CREME, 'hbnoe'); mur(R, a, b, zs, zc, 0.0, [(c + q, 2.0, zs + 0.8, zs + 4.6, True) for q in (-4.6, 0, 4.6)], 0.5, BLONDE, nb=6); cotes(R, a, b, -4, 0.0, 0, zt, BLONDE)
+        for q in (-7.4, -2.3, 2.3, 7.4): colonne(R, c + q, 0.55, zs, zc, 0.52, 8, CREME, 0.8)
+        entablement(R, a, b, -4, 1.1, zc, zt - zc, 0.7, BLONDE, CREME, CREUX, 1.2); R.bloc(a + 0.4, -4, b - 0.4, 0.8, zt, zt + 2.6, BLONDE, 'hsnoe'); R.bloc(a + 0.1, -4, b - 0.1, 1.1, zt + 2.6, zt + 3.0, CREME, 'hbnoe'); solide(c, -1.4, b - c, 2.8, 'zone-pavillon', zt)
+        R.bloc(U(3) - 3.4, -14, U(3) + 3.4, -5, 16, 20.6, BLONDE, 'hsnoe'); quadrige(R, U(3), -9.5, 20.6, 1.15, -s * -0.55 if s > 0 else -0.55, 0.835)
+        # massif : colonnes engagées, fenêtre, groupe au pied, corniche, attique à cartouche, groupe du haut
+        c = m + s * 25.4; a, b = c - 7.1, c + 7.1; y = 6.4; H = 21.2; refends(R, a, b, y + 0.6, 0, 4.4, PIED, 0.88); cotes(R, a, b, -4, y + 0.6, 0, 4.4, PIED); R.bloc(a - 0.1, 0, b + 0.1, y + 0.75, 4.4, 4.8, CREME, 'hbnoe')
+        mur(R, a, b, 4.8, H, y, [(c, 2.7, 13.2, 18.4, False)], 0.7, BLONDE); cotes(R, a, b, -9, y, 4.4, H, BLONDE)
+        for q in (-5.9, 5.9): colonne(R, c + q, y + 0.35, 4.8, H, 0.82, 10, CREME, 1.6)
+        for q in (-3.4, 3.4): R.bloc(c + q - 0.75, y, c + q + 0.75, y + 0.35, 4.8, H - 1.6, CREME, 'noe'); R.bloc(c + q - 0.95, y, c + q + 0.95, y + 0.55, H - 1.6, H, CREME, 'bnoe', 0.86)
+        R.bloc(c - 1.9, y, c + 1.9, y + 0.5, 18.5, 18.9, CREME, 'hbnoe'); R.prisme(c, y + 0.1, 0.8, 0.6, 19.2, 20.9, 6, CREME)
+        R.bloc(c - 2.0, y, c + 2.0, y + 2.4, 4.8, 6.6, CREME, 'hnoe'); R.bloc(c - 0.7, y + 0.6, c + 0.7, y + 0.66, 0.4, 3.2, SOMBRE, 'n'); groupe(R, c, y + 1.4, 6.6, 6.6, CREME, s, 'debout')
+        entablement(R, a, b, -8, y + 1.0, H, 4.0, 1.3, BLONDE, CREME, CREUX, 1.3); z = H + 4.0; e = 4.5
+        R.bloc(c - 6.6, -6, c + 6.6, y + 0.6, z, z + 1.0, BLONDE, 'hsnoe'); R.bloc(c - e, -4, c + e, y + 0.3, z + 1.0, z + 5.0, BLONDE, 'hsnoe'); R.bloc(c - e - 0.4, -4.4, c + e + 0.4, y + 0.7, z + 5.0, z + 5.6, CREME, 'hbsnoe'); anneau(R, c, y + 0.7, z + 5.6, 1.9, 3.1, CREME, 8, y - 1, 0.7, 1.7); R.plan([(c - 1.9, y + 0.4, z + 5.6), (c + 1.9, y + 0.4, z + 5.6), (c + 1.2, y + 0.4, z + 6.5), (c - 1.2, y + 0.4, z + 6.5)], BLONDE, (0, 1, 0))
+        O = lambda r, h, i: (c + r * math.cos(2 * math.pi * i / 12), y + 0.55, z + 3.4 + h * math.sin(2 * math.pi * i / 12))
+        for i in range(12): R.plan([O(1.35, 1.9, i), O(1.35, 1.9, i + 1), O(1.75, 2.35, i + 1), O(1.75, 2.35, i)], CREUX, (0, 1, 0)); R.plan([(c, y + 0.6, z + 3.4), O(1.35, 1.9, i), O(1.35, 1.9, i + 1)], CREME, (0, 1, 0))
+        R.bloc(c - 2.6, -2.4, c + 2.6, y - 0.6, z + 5.6, z + 7.4, BLONDE, 'hsnoe'); groupe(R, c, y - 2.6, z + 7.4, 7.4, CREME, s, 'ailee' if s < 0 else 'debout')
+        for q in (-5.7, 5.7): figure(R, c + q, y - 0.2, z + 1.0, 3.7, CREME, 'debout', 1 if q > 0 else -1)
+        solide(c, 1.6, 7.1, 5.6, 'zone-pavillon', H)
+    # portique : colonnes jumelées sur leurs dés, trois portes au fond, bannières sans texte
+    w, y, H, zi, f = 18.3, 0.6, 21.2, 2.2, -8.6
+    for u in (-14.9, -6.95, -4.05, 4.05, 6.95, 14.9): colonne(R, m + u, y, zi, H, 0.82, 10, CREME, 3.6)
+    for u in (-5.5, 5.5): R.bloc(m + u - 0.5, y - 0.9, m + u + 0.5, y + 0.9, zi, zi + 3.2, CREME, 'hn', 0.94)
+    mur(R, m - w, m + w, zi, H, f, [(m + u, 3.0, 13.0, 18.0, False) for u in (-10.9, 0, 10.9)], 0.5, BLONDE); R.plan([(m - w, f, H), (m + w, f, H), (m + w, y, H), (m - w, y, H)], CREUX, (0, 0, -1), 0.6)
+    for u, c in ((-10.9, (196, 88, 84)), (0, (58, 84, 158)), (10.9, (222, 214, 200))):
+        R.bloc(m + u - 2.0, f, m + u + 2.0, f + 0.3, zi, 8.6, CREME, 'hnoe'); R.bloc(m + u - 1.4, f + 0.3, m + u + 1.4, f + 0.34, zi, 7.6, (52, 62, 54), 'n'); R.bloc(m + u - 2.5, f, m + u + 2.5, f + 0.9, 8.6, 9.1, CREME, 'hbnoe')
+        R.plan([(m + u - 2.4, y - 0.8, 11.6), (m + u + 2.4, y - 0.8, 11.6), (m + u + 2.4, y - 0.8, 18.8), (m + u - 2.4, y - 0.8, 18.8)], c, (0, 1, 0)); R.plan([(m + u - 1.7, y - 0.76, 13.2), (m + u + 1.7, y - 0.76, 13.2), (m + u + 1.7, y - 0.76, 13.9), (m + u - 1.7, y - 0.76, 13.9)], c, (0, 1, 0), 0.55)
+    entablement(R, m - w, m + w, y - 1.2, y + 0.9, H, 3.8, 1.0, BLONDE, CREME, CREUX, 1.3, 'n'); balustrade(R, m - w, m + w, y + 0.9, H + 3.8, 2.2, 6, CREME, 3); R.plan([(m - w, f, H + 3.8), (m + w, f, H + 3.8), (m + w, y, H + 3.8), (m - w, y, H + 3.8)], BLONDE, (0, 0, 1))
+    R.bloc(m - w, f, m + w, y + 1.4, 0, zi, PIED, 'hn'); n = 9; g = 0.5
+    for i in range(n): z = zi * (n - i) / (n + 1); R.bloc(m - w, y + 1.4 + i * g, m + w, y + 1.4 + (i + 1) * g, 0, z, CREME if i % 2 else BLONDE, 'hn')
+    solide(m, (y + 1.0 + f) / 2, w, (y + 1.0 - f) / 2, 'zone-pavillon', H); solide(m, y + 1.4 + n * g / 2, w, n * g / 2 + 0.2, 'zone-pavillon', 1.0)
+    # pignon du transept : arc de fer vert, claire-voie, éventail de verre ; nef parallèle à l'avenue, dôme à la croisée
+    y, z = -10.8, 25.0; a, h = 22.0, 17.0; anneau(R, m, y, z, a - 1.7, a, FER, 20, y - 0.8, h - 1.6, h); anneau(R, m, y - 0.8, z, a - 4.6, a - 1.7, FONTE, 20, None, h - 4.4, h - 1.6); anneau(R, m, y - 0.3, z, a - 5.5, a - 4.6, FER, 20, y - 1.2, h - 5.3, h - 4.4)
+    E = lambda q, t, v: (m - (a - q) * math.cos(t), v, z + (h - q * 0.95) * math.sin(t))
+    for i in range(21): t = math.pi * (i + 0.5) / 21; os(R, E(1.7, t, y - 0.4), E(4.7, t, y - 0.4), 0.3, 0.3, FER, 4)
+    for i in range(20): R.plan([(m, y - 1.0, z), E(5.4, math.pi * i / 20, y - 1.0), E(5.4, math.pi * (i + 1) / 20, y - 1.0)], VERRE, (0, 1, 0), 0.78 + 0.16 * (i % 2))
+    for t in (0.24, 0.38, 0.5, 0.62, 0.76): os(R, (m, y - 0.9, z), E(5.4, math.pi * t, y - 0.9), 0.24, 0.24, FER, 4)
+    R.bloc(m - a, y - 1, m + a, y, 17, z, BLONDE, 'n'); voute(R, m, z, a, h, y, -34.0, VERRE_AILE, 14); nef(R, 24, L - 24, -50.0, 48.0, z - 3, 19.0, 13.0)
+    v = -50.0; R.prisme(m, v, 25.0, 24.0, 38.0, 41.0, 20, FER); dome(R, m, v, 24.0, 41.0, 8.0, VERRE_AILE, 20, 4, FER, 0.1); R.prisme(m, v, 2.4, 2.2, 48.6, 51.0, 8, FER); R.prisme(m, v, 2.6, 0.0, 51.0, 53.4, 8, FER); return y + 20

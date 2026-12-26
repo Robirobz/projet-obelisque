@@ -7117,3 +7117,9 @@ Liste reçue (bruit, cartes de relief, rugosité, occlusion d'écran, soleil bas
 Déjà là, non refaits : relief du sol par la pente du détail et rugosité par matière (T370), pierre mouillée et reflets des lampes la nuit (T395), vernis des voitures (T38, T439 ; le `clearcoat` de Three.js mesuré à 5–7 % et écarté).
 Non faits : soleil bas à 14° (les ombres du sol sont cuites pour la direction de `SH`, et la lune de nuit la reprend exprès) ; occlusion d'écran, reflets plans, flou de mouvement, brume volumétrique et vrai « bloom » (passes plein écran, hors budget iPhone) ; ACES (la courbe de tons maison vaut aussi pour le jour).
 
+## Champs-Élysées : les deux palais refaits d'après photos (26 déc., demande de Paul)
+
+- `palais.py` réécrit d'après deux vues Panoramax redressées et mesurées ; paquet `champs` v2. Cotes : `docs/details-champs.md` ; choix et mesures : `docs/lieux/champs.md`.
+- Trouvé en route : le mur percé du tour (`_flancs`) passait devant les ailes du Petit Palais, en retrait de 2,7 m, et cachait colonnes et fenêtres.
+- Recoupe T562 pour le porche du Grand Palais, fait ici ; pont, Marigny et statues non touchés.
+- Non vérifié : vrai iPhone, temps d'image.
