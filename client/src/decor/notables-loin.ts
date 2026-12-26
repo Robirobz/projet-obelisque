@@ -45,6 +45,12 @@ function facade(m: Maille, ox: number, oy: number, s: 1 | -1) {
 /** Musée d'Orsay (OSM 63178753), façade de la Seine : pavillons d'horloge et baies relevés en x ; hauteurs mesurées sur photo (sol, corniche
  *  17,5 m, centre des cadrans 24 m, toits 35 m). La façade est à `av` m devant l'alignement du quai du jeu. */
 export const ORSAY = { x0: 528, x1: 716, av: 1, prof: 64, horloges: [582, 705], baies: [599.5, 614, 628.5, 644.6, 657.6, 672.2, 686.7], cadran: 24, rayon: 4.2, corniche: 17.5, faite: 30 } as const;
+/** Le musée se replie quand un lieu redessine la rive gauche : il suit `rive-loin`, la pièce que `quai` et `galerie` remplacent (T503,
+ *  `decor/rive-loin.ts`) et que les zones cachent (`visible`) ou retirent (`zc`). Sans elle, il est toujours montré. */
+export function riveMontree(scene: THREE.Scene): () => boolean {
+  let rive: THREE.Object3D | undefined; const elle = (o: THREE.Object3D): boolean => o.name === 'rive-loin';
+  return () => { rive ??= scene.children.find(elle); return !rive || rive.visible && !rive.userData.zc; };
+}
 export function orsay(m: Maille, q0: number): void {
   const O = ORSAY, D = O.prof, X = (x: number) => O.x1 - x, F = facade(m, O.x1, q0 + O.av, -1), C = O.corniche, ap = m.appoint;
   const MUR: V3 = [0.8, 0.73, 0.6], VITRE: V3 = [0.25, 0.42, 0.46], ZINC: V3 = [0.42, 0.47, 0.52], TOILE: V3 = [0.62, 0.62, 0.6];

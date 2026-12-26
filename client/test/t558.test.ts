@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { OSM_REF } from '@shared/map-data';
 import { ambassade, AMBASSADE, ORSAY, peindreDome, VRAIS } from '../src/decor/notables-loin';
+import { suitesDe } from '../src/decor/fenetre';
 import { SH } from '../src/soleil';
 
 const muet = () => new Proxy({ createImageData: (w: number, h: number) => ({ width: w, height: h, data: new Uint8ClampedArray(w * h * 4) }), getImageData: (_x: number, _y: number, w: number, h: number) => ({ width: w, height: h, data: new Uint8ClampedArray(w * h * 4) }),
@@ -29,6 +30,18 @@ describe('T558 : musée d\'Orsay', () => {
     // dessiné avec les autres pièces lointaines : pas d'appel à lui (`reunirLieux`)
     const buf = (o: THREE.Object3D | undefined) => (o as THREE.Mesh).geometry.attributes.position.array.buffer; expect(buf(musee)).toBe(buf(scene.getObjectByName('lieux-loin'))); expect(musee.layers.mask).toBe(0);
     const m = new Maille(() => [1, 1, 1]); ambassade(m, []); expect(musee.geometry.index!.count / 3 + m.i.length / 3).toBeLessThan(2000);
+  });
+  it('il se replie et revient avec le front de la rive gauche (`rive-loin`), pas ses voisins de `lieux-loin`', () => {
+    const lieux = scene.getObjectByName('lieux-loin') as THREE.Mesh, p = lieux.geometry.attributes.position, ix = lieux.geometry.index!, premier = p.count - musee.geometry.attributes.position.count;
+    const cam = new THREE.PerspectiveCamera(60, 2, 0.5, 1600); cam.position.set(640, 6, 190); cam.lookAt(640, 10, 350); cam.updateMatrixWorld();
+    const muette = { getContext: () => ({ drawElementsInstanced() {} }), extensions: { has: () => false }, info: { update() {} } } as unknown as THREE.WebGLRenderer;
+    /** Triangles envoyés : ceux du musée, les autres. */
+    const envoyes = (): [number, number] => { const vide = null as never; lieux.onBeforeRender(vide, scene, cam, lieux.geometry, lieux.material as THREE.Material, vide); const n: [number, number] = [0, 0];
+      for (const [d, k] of suitesDe(lieux)) for (let i = d; i < Math.min(ix.count, d + k); i += 3) n[ix.getX(i) >= premier ? 0 : 1]++; lieux.onAfterRender(muette, scene, cam, lieux.geometry, lieux.material as THREE.Material, vide); return n; };
+    const tout = envoyes(); expect(tout[0]).toBeGreaterThan(500);
+    const rive = new THREE.Object3D(); rive.name = 'rive-loin'; scene.add(rive); expect(envoyes()).toEqual(tout);
+    rive.visible = false; expect(envoyes()).toEqual([0, tout[1]]); rive.visible = true; expect(envoyes()).toEqual(tout);
+    rive.userData.zc = 1; expect(envoyes()).toEqual([0, tout[1]]); rive.userData.zc = 0; expect(envoyes()).toEqual(tout); scene.remove(rive);
   });
   it('deux grands cadrans sombres cerclés de clair, aux places relevées, face à la Seine', () => {
     for (const x of ORSAY.horloges) { const F = dans(x - 6, x + 6, Q0 + 3.5, Q0 + 5, ORSAY.cadran - 6, ORSAY.cadran + 6, 1), d = (t: Tri) => Math.hypot(t.c.x - x, t.c.y - ORSAY.cadran), R = ORSAY.rayon;

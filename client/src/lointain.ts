@@ -18,7 +18,7 @@ import { cuireHiver, peindreHiver } from './decor/hiver-loin';
 import { QUAI } from './pierre';
 import { sansFeuilles } from './decor/feuillage';
 import { CARTE_N } from './decor/arbres-loin';
-import { ambassade, orsay, peindreDome, poserVrais, VRAIS } from './decor/notables-loin';
+import { ambassade, orsay, peindreDome, poserVrais, riveMontree, VRAIS } from './decor/notables-loin';
 import { arbresCarrousel, louvreLoin } from './decor/louvre-loin';
 import { quaiLoin, rueRivoli } from './decor/sorties-est';
 import { reunirLieux } from './decor/ville-lieux';
@@ -889,7 +889,7 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   quai.name = 'quai-loin'; quai.matrixAutoUpdate = false; scene.add(quai);
   const champs = new THREE.Mesh(O.geo().geo, mat); champs.name = 'champs-loin'; champs.matrixAutoUpdate = false; scene.add(champs);
   const musee = new THREE.Mesh(D.geo().geo, mat); musee.name = 'orsay-loin'; musee.matrixAutoUpdate = false; scene.add(musee);   // T558
-  reunirLieux(scene, [{ m: jardin }, { m: louvre, coupe: gl.net, pres: () => pres }, { m: rue }, { m: quai }, { m: champs }, { m: musee }]);
+  reunirLieux(scene, [{ m: jardin }, { m: louvre, coupe: gl.net, pres: () => pres }, { m: rue }, { m: quai }, { m: champs }, { m: musee, si: riveMontree(scene) }]);
   const toits = new THREE.Mesh(royale.geo().geo, new THREE.MeshBasicMaterial({ map: tex, vertexColors: true }));   // brouillard de la scène, comme les façades qu'il coiffe
   toits.name = 'lointain-royale'; toits.matrixAutoUpdate = false; scene.add(toits);
   const pano = new THREE.Mesh(panoramaGeo(L[0], L[2], haze, bank, far), new THREE.MeshBasicMaterial({ map: panoramaTexture(haze), vertexColors: true, transparent: true, alphaTest: 0.05, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, fog: false, toneMapped: false }));

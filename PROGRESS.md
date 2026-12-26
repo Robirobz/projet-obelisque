@@ -7307,7 +7307,7 @@ Non faits : soleil bas à 14° (les ombres du sol sont cuites pour la direction 
 - Triangles : Orsay 1 034, ambassade 896 (première version : 1 181 et 1 051). Page, contre la branche mère f3d1efa1 (avec PR #252) : 4 248 617 → 4 259 772 octets ; gzip 2 221 211 → 2 225 976. Aucun plafond relevé.
 - `t256.test.ts` ne compte plus que les deux grilles du bord de la place (celle de l'ambassade regarde l'avenue Gabriel).
 - Vérifiés et laissés : palais Bourbon (douze colonnes, fronton), Madeleine. La tour Eiffel n'a changé que de place apparente.
-- Le maillage d'Orsay est à part (`orsay-loin`) pour que le lieu `quai` puisse le remplacer (à ajouter à son `remplace` ce jour-là) ; `reunirLieux` le dessine avec les autres pièces lointaines, sans appel de plus.
+- Le maillage d'Orsay est à part (`orsay-loin`) et suit `rive-loin` (PR #260), l'interrupteur que `quai` et `galerie` remplacent : `riveMontree` lit son état à chaque image. Ses voisins du quai (x 430 à 527 et 717 à 800), dans `lointain-ville`, tiennent dans `RIVE_LOIN` et se replient avec le front ; `reunirLieux` le dessine avec les autres pièces lointaines, sans appel de plus.
 - Captures seulement, en rendu logiciel : place, avenue, jardin, berge, de jour, de nuit et à Noël. Suites de rendu non lancées ; temps d'image non mesuré.
 
 - **Édifices notables** (PR 251) : listes de `carrousel`, `louvre` et `carree` remplies d'après la documentation du dépôt, sans nouvelle photo. À faire (B870) : vasque olympique, Mort de Laïs, cariatides, frontons, et deux œuvres d'artistes protégés. Une trentaine de statues du Carrousel sont des figures originales, dites telles. `rivoli`, `rohan`, `quai`, `galerie` (hors jeu) : liste à faire avant leur ouverture.
