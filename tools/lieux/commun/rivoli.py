@@ -253,7 +253,7 @@ class Rivoli:
         Fe.rgb[ter] = TERRE; Fe.masque[ter] = (0, 176, 0, 0)
         # files : bus au nord, larges traces de roues ; pistes plus claires et plus lisses
         droit = ch & (x > BORD_N) & (x < BORD_S) & (y > -418); SR.roues(Fe, droit & (x < 7), x, [4.1]); Fe.rgb[droit & (x > 7.3)] *= 1.045; SR.caniveaux(Fe, self.aretes)
-        Fe.rgb *= (1 + 0.04 * nap(9, 1) + 0.03 * nap(2.6, 2) + 0.06 * nap(28, 3))[..., None]
+        Fe.rgb *= (1 + 0.03 * nap(9, 1) + 0.014 * nap(2.6, 2) + 0.06 * nap(28, 3))[..., None]
         im = Image.new('L', (Fe.W, Fe.H), 0); dr = ImageDraw.Draw(im)
         for c, h in self.P.masses + self.L.masses:
             bout = [(a + OX * h, b + OY * h) for a, b in c]
