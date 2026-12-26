@@ -1195,8 +1195,11 @@
           "Rue du Havre",
           -72,
           1105
-        ],
+        ]
+      ],
+      "reperes": [
         [
+          "gare",
           "Gare Saint-Lazare",
           -262,
           1130

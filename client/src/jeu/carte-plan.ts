@@ -42,6 +42,9 @@ export const SIGNES: Record<string, string> = {
   concert: 'M9 17V6l9-2v11M9 9l9-2M4.5 17a2.25 2.25 0 1 0 4.5 0 2.25 2.25 0 1 0-4.5 0M13.5 15a2.25 2.25 0 1 0 4.5 0 2.25 2.25 0 1 0-4.5 0',
   crepes: 'M3 9h12v8H3zM15 11.5h3.5l2.5 3V17h-6M3 9l1-3h10l1 3M5 17a2 2 0 1 0 4 0M14.5 17a2 2 0 1 0 4 0',
   roue: 'M5 11a7 7 0 1 0 14 0 7 7 0 1 0-14 0M12 4v14M5 11h14M7 6l10 10M17 6 7 16M12 11l-4 10M12 11l4 10',
+  arc: 'M3.5 20V7h17v13M3.5 10h17M9 20v-5a3 3 0 0 1 6 0v5M3.5 20H9M15 20h5.5M9.5 7V4.5h5V7',
+  pyramide: 'M12 4 2.5 19.5h19zM7.25 11.75 12 19.5l4.75-7.75zM12 4v7.75',
+  gare: 'M7 3.5h10a2 2 0 0 1 2 2v9a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 14.5v-9a2 2 0 0 1 2-2zM5 11h14M8.5 14h.1M15.5 14h.1M8.5 17 6 21M15.5 17l2.5 4',
   boucle: 'M2.5 19h19M12 19a7 7 0 1 1 5-2.2M12 19c4 0 6.5-.5 9-3',
 };
 export interface Lieu { boites: BoiteCat[]; jardin: boolean; ouvert: boolean; noms: Nom[]; dessin: [string, ...number[]][] }
@@ -69,7 +72,7 @@ export function surLieu(L: readonly Lieu[], e: number, n: number): boolean {
 /** Vue : centre (est, nord) et échelle k (pixels par mètre). */
 export interface Vue { e: number; n: number; k: number }
 /** Ce que les boutons et la légende couvrent en haut, à droite, en bas et à gauche du cadre d'ouverture (px, encoches en plus). */
-export const BORDS = [26, 60, 40, 60];
+export const BORDS = [22, 60, 54, 60];
 /** La vue la plus proche qui montre tous ces points dans l'écran, `bords` [haut, droite, bas, gauche] (px) gardés libres. */
 export function cadrer(pts: readonly Pt[], w: number, h: number, [ht, dr, ba, ga]: readonly number[]): Vue {
   let e0 = Infinity, e1 = -Infinity, n0 = Infinity, n1 = -Infinity;
@@ -105,14 +108,15 @@ export function placer(noms: readonly Nom[], v: Vue, large: (n: Nom) => number, 
   const nommer = (nom: Nom, s = 0, r?: Pt): void => {
     const [x, y] = r ?? [nom.p[0] * k, -nom.p[1] * k], w = large(nom), h = corps(nom) * 0.62, a = avant.get(nom)?.c, d = r ? ROND + 4 : nom.demi * k + 6;
     const boite = (c: number): number[] => { const X = c === 1 ? x + d : c === 2 ? x - d - w : x - w / 2, Y = c === 3 ? y + d : c === 4 ? y - d - 2 * h : y - h; return [X, Y, X + w, Y + 2 * h]; };
-    // 2 px de plus pour prendre une place que pour la garder
-    const va = ([X, Y, Z, T]: number[], q: number, m = a === undefined || q === a ? 0 : 2) => libre([X - m, Y - m / 2, Z + m, T + m / 2], 5);
+    // 3 px de plus pour prendre une place que pour la garder
+    const va = ([X, Y, Z, T]: number[], q: number, m = a === undefined || q === a ? 0 : 3) => libre([X - m, Y - m / 2, Z + m, T + m / 2], 5);
     let c = -1, mieux = Infinity;
     for (const q of nom.gris || (!r && nom.demi * k > w * (a === 0 ? 0.2 : 0.22) && va(boite(0), 0)) ? [0] : [1, 2, 3, 4]) {
       const b = boite(q), m = va(b, q) ? cache(b) - (q === a ? 9 : 0) : Infinity; if (m < mieux) { mieux = m; c = q; }
     }
-    if (c < 0 && !r) return;
-    avant.set(nom, { c, s }); const b = c < 0 ? [x, y, x, y] : boite(c); if (c >= 0) pris.push(b);
+    // un nom sans place le note aussi : sans cela il revenait sans marge, et clignotait avec ses voisins sous un doigt qui tremble
+    avant.set(nom, { c, s }); if (c < 0 && !r) return;
+    const b = c < 0 ? [x, y, x, y] : boite(c); if (c >= 0) pris.push(b);
     out.push({ nom, x: b[0], y: (b[1] + b[3]) / 2, w: b[2] - b[0], c, r });
   };
   if (gens[0]) prendre(gens[0][0], gens[0][1], FLECHE - 3);

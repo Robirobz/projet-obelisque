@@ -451,7 +451,7 @@ export function chantiers(): { mesh: THREE.Mesh; gabarit: THREE.InstancedMesh; u
   CHANTIERS.forEach((c, i) => herasRect(c, 40 + i * 11, parts));
   HERAS_LINES.forEach(([x0, y0, x1, y1], i) => herasLine(x1, y1, x0, y0, 90 + i * 7, i === 0 ? 4 : 0, i === 0 ? 0.15 : 0, parts));   // parcourues à l'envers : pictogrammes vers la place
   contents(parts);   // la tranchée est construite dans contents, une seule fois
-  closureNorth(parts); closureSouth(parts); closureEast(parts); closureWest(parts);   // ouvertures fermées (T33a)
+  closureNorth(parts); closureSouth(parts); closureEast(parts); closureWest(parts); for (const g of GATES.slice(3)) barriere(g.x, g.y, -Math.PI / 2, g.pivot, parts);   // ouvertures fermées (T33a)
   parts.forEach(bakeLight);
   const lisse = lisseGeo(), fixes = parts.length; for (const _ of GATE_LIFT) parts.push(lisse);
   const mesh = new THREE.Mesh(mergeGeometries(parts)!, material()), geo = mesh.geometry; mesh.name = 'chantiers'; mesh.matrixAutoUpdate = false;

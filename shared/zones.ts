@@ -10,6 +10,8 @@ import * as det from './maths';
 /** La place : limites jouables de toujours (world.ts : `WORLD` est ce même objet). */
 export const PLACE = { halfW: 106.5, halfH: 172 };
 
+/** Un passage sur le plan : son milieu et sa direction (normée). */
+export interface Passage { x: number; y: number; nx: number; ny: number }
 export type BoiteCat = [number, number, number, number] | [number, number, number, number, number];
 /** Entrée de catalogue : ce que la page et le serveur savent d'une zone avant tout chargement. */
 export interface ZoneCat {
@@ -20,6 +22,10 @@ export interface ZoneCat {
   octetsMax: number;
   /** T381 : zone derrière laquelle celle-ci s'ouvre (nom) ; absent : la place. Sa porte est sur le bord de l'aire de cette zone. */
   parent?: string;
+  /** T500 : portes de plus, vers d'autres zones (`avec` : leur nom) que la parente : les zones forment alors un graphe. Même convention que
+   *  `x, y, nx, ny` : la direction va de `avec` vers celle-ci. Une seule porte par paire de zones, déclarée d'un seul côté, toujours fermée par
+   *  une barrière. Une zone peut tenir à la place (`porte` ≥ -1) et porter des liens. */
+  liens?: ({ avec: string } & Passage)[];
   /** Fermeture de la sortie : lisses levantes (`porte` : rang dans `GATES`, world.ts), grille dont le portail s'ouvre (T192, `porte` = -1),
    *  ou, entre deux zones (T381, `porte` = -2), une barrière dessinée par les deux paquets, qui s'enfonce dans le sol. */
   fermeture: 'lisses' | 'grille' | 'barriere'; porte: number;
@@ -35,8 +41,14 @@ export interface ZoneCat {
   /** T281 : murs de la page de base que l'aire dépasse (flancs des palais à la porte) : solides tant que la zone est ouverte. */
   murs?: { x: number; y: number; hw: number; hh: number }[];
   /** T381, zone d'une chaîne : profondeur (m) derrière la porte d'où les murs de la zone parente cachent toute la place : au-delà, rien
-   *  de fixe de la place n'est dessiné (restent le ciel, l'horizon peint, les gens et les voitures). Vaut aussi pour les zones suivantes. */
+   *  de fixe de la place n'est dessiné (restent le ciel, l'horizon peint, les gens et les voitures). Vaut aussi pour les zones suivantes.
+   *  T500 : à LOIN_M ou plus, aucun mur ne cache la place : elle et la zone parente, vues d'ici, sont peintes dans `repli`, et la place sort
+   *  du dessin dans l'image même où la zone parente en sort. Plus grand que la profondeur de l'aire : la place se voit de partout (`sansMurs`). */
   sansPlace?: number;
+  /** T499 : dans une chaîne sans murs, les pièces du lointain de la place (noms de maillages) qui restent dans l'image une fois la place et la
+   *  zone parente retirées : la ville au loin, et le jardin de loin qu'elle remplaçait. Déjà en mémoire, elles ne coûtent rien au paquet. Vaut
+   *  pour les zones suivantes, jusqu'à la première qui dit son propre `sansPlace`. */
+  horizon?: string[];
   /** T381 : maillages de ce paquet montrés seulement quand la zone parente ne l'est pas (sa vue lointaine, qui ferme la rue). */
   repli?: string[];
   /** Pièces du lointain de la place cachées tant que la zone est montrée (noms de maillages). T381 : ou du paquet de la zone parente
@@ -146,9 +158,9 @@ export function borner(s: { x: number; y: number; vx: number; vy: number }, r: n
     return;
   }
   if (!versAire(s.x, s.y, r, P)) return;
-  if (P.x < s.x) s.vx = Math.min(0, s.vx); else if (P.x > s.x) s.vx = Math.max(0, s.vx);
-  if (P.y < s.y) s.vy = Math.min(0, s.vy); else if (P.y > s.y) s.vy = Math.max(0, s.vy);
-  s.x = P.x; s.y = P.y;
+  // T499 : seule la part de la vitesse qui sort est ôtée : le long d'un bord de biais (passage de l'Horloge, 6,8°), l'annuler axe par axe arrêtait le joueur
+  const ex = P.x - s.x, ey = P.y - s.y, e = ex * ex + ey * ey, sort = e > 0 ? Math.min(0, s.vx * ex + s.vy * ey) / e : 0;
+  s.vx -= sort * ex; s.vy -= sort * ey; s.x = P.x; s.y = P.y;
 }
 /** Même bornage pour un corps au sol (renversé, poussé couché), sans toucher à sa vitesse. */
 export function bornerCorps(s: { x: number; y: number }, r: number): void {
@@ -179,31 +191,60 @@ const BOITES: BoxShape[][] = ZONES.map(z => z.aire.map(boiteAire));
 /** T381, l'arbre des zones : rang dans `ZONES` de la zone parente (-1 : la place), et niveau (1 : derrière une sortie de la place). */
 export const PARENT: number[] = ZONES.map(z => (z.parent === undefined ? -1 : ZONES.findIndex(p => p.nom === z.parent)));
 export const NIVEAU: number[] = ZONES.map((_, k) => { let n = 1; for (let p = PARENT[k]; p >= 0 && n < ZONES.length; p = PARENT[p]) n++; return n; });
+/** T500, la table unique des portes : celle qui mène à chaque zone depuis sa parente (même rang que la zone dans `ZONES`), puis les liens. On va
+ *  de `a` (-1 : la place) vers `b` dans le sens de (nx, ny). Un lien vers une zone absente du catalogue n'existe pas. */
+export interface Porte extends Passage { a: number; b: number }
+export const PORTES: Porte[] = ZONES.map((z, k) => ({ a: PARENT[k], b: k, x: z.x, y: z.y, nx: z.nx, ny: z.ny }));
+ZONES.forEach((z, b) => { for (const l of z.liens ?? []) { const a = ZONES.findIndex(q => q.nom === l.avec); if (a >= 0) PORTES.push({ a, b, x: l.x, y: l.y, nx: l.nx, ny: l.ny }); } });
+/** Vrai si un lien touche la zone. */
+export const LIEE: boolean[] = ZONES.map((_, k) => PORTES.some((p, i) => i >= ZONES.length && (p.a === k || p.b === k)));
+/** Rang dans `PORTES` de la porte commune à deux zones (-1 : la place), ou -1. */
+export const porteEntre = (i: number, j: number): number => PORTES.findIndex(p => (p.a === i && p.b === j) || (p.a === j && p.b === i));
+/** Pour chaque départ (la place d'abord), la porte par où le plus court chemin entre dans chaque zone (parcours en largeur, le rang départage). */
+const VERS: number[][] = [-1, ...ZONES.keys()].map(ici => {
+  const v = ZONES.map((_, k) => k), vus = new Set([ici]), file = [ici];
+  for (const n of file) PORTES.forEach((p, i) => { const m = p.a === n ? p.b : p.b === n ? p.a : n; if (!vus.has(m)) { vus.add(m); file.push(m); if (m >= 0) v[m] = i; } });
+  return v;
+});
+/** La porte (rang dans `PORTES`) par où l'on entre dans la zone k depuis la zone `ici` par le plus court chemin ; la sienne si l'on y est. */
+export const porteVers = (k: number, ici: number): number => VERS[ici + 1][k];
+/** La zone k, qui contient (x, y), le partage-t-elle avec une voisine dont la porte dit que l'on est de l'autre côté ? */
+function delaPorte(k: number, x: number, y: number, avant: number): boolean {
+  for (let i = 0; i < PORTES.length; i++) {
+    const p = PORTES[i], autre = p.a === k ? p.b : p.b === k ? p.a : -1; if (autre < 0) continue;
+    if (((x - p.x) * p.nx + (y - p.y) * p.ny > (avant === p.b ? -1 : 0)) !== (k === p.b) && dansZone(x, y, 0, BOITES[autre])) return true;
+  }
+  return false;
+}
 /** Rang de la zone où est (x, y), -1 sur la place ; `avant` : la réponse précédente, gardée hors de toute aire et sur le dernier mètre
- *  en deçà d'une porte (deux aires s'y recouvrent). */
+ *  en deçà d'une porte (deux aires s'y recouvrent : le plan de leur porte commune décide). */
 export function rangEn(x: number, y: number, avant: number): number {
   if (dansPlace(x, y, 0)) return -1;
   let r = -2;
-  for (let k = 0; k < ZONES.length; k++) {
-    if ((r >= 0 && NIVEAU[k] <= NIVEAU[r]) || !dansZone(x, y, 0, BOITES[k])) continue;
-    const z = ZONES[k], p = PARENT[k];
-    if (p >= 0 && (x - z.x) * z.nx + (y - z.y) * z.ny <= (avant === k ? -1 : 0) && dansZone(x, y, 0, BOITES[p])) continue;
-    r = k;
-  }
+  for (let k = 0; k < ZONES.length; k++) if ((r < 0 || NIVEAU[k] > NIVEAU[r]) && dansZone(x, y, 0, BOITES[k]) && !delaPorte(k, x, y, avant)) r = k;
   return r === -2 ? avant : r;
 }
-/** La porte (rang de sa zone) par où l'on entre dans la zone k depuis la zone `ici` : la sienne, ou, si `ici` est plus loin dans la
- *  chaîne, celle de sa voisine sur le chemin. */
-export function porteVers(k: number, ici: number): number { for (let c = ici; c >= 0; c = PARENT[c]) if (PARENT[c] === k) return c; return k; }
-/** Zone du catalogue dont l'aire contient (x, y), ouverte ou non ; null sur la place ou nulle part. */
-export function zoneEn(x: number, y: number): ZoneCat | null {
+/** Zone du catalogue dont l'aire contient (x, y), ouverte ou non ; null sur la place ou nulle part. `voiture` (T494) : un lieu à
+ *  voitures passe devant un lieu à pied qui le recouvre (le recouvrement de 3 m à leur porte), quel que soit leur rang. */
+export function zoneEn(x: number, y: number, voiture = false): ZoneCat | null {
   if (dansPlace(x, y, 0)) return null;
-  for (let k = 0; k < ZONES.length; k++) if (dansZone(x, y, 0, BOITES[k])) return ZONES[k];
-  return null;
+  let pied: ZoneCat | null = null;
+  for (let k = 0; k < ZONES.length; k++) if (dansZone(x, y, 0, BOITES[k])) { if (!voiture || !ZONES[k].pietons) return ZONES[k]; pied ??= ZONES[k]; }
+  return pied;
 }
+/** Vrai si un lieu à voitures du catalogue arrive à moins de e mètres de (x, y) : un solide d'un lieu à pied y arrête les voitures. */
+export const voituresPres = (x: number, y: number, e: number): boolean => ZONES.some((z, k) => !z.pietons && dansZone(x, y, -e, BOITES[k]));
 /** Portée de vue (m) retenue pour « personne ne le voit » (T195). À 150 m une voiture de 4,5 m tient dans 1,7° : c'est aussi la
  *  distance au-delà de laquelle docs/domaines/zones.md propose d'estomper piétons et petit mobilier (B441). */
 export const VUE_M = 150;
+/** Une voisine dessinée ne l'est plus à plus de LOIN_M de la porte commune (elle revient à VUE_M). */
+export const LOIN_M = VUE_M + 30;
+/** T500 : première zone d'une chaîne sans murs : `sansPlace` d'au moins LOIN_M, atteint dans son aire. T556 : au-delà de son aire (`madeleine`),
+ *  il dit que la place se voit de partout : elle reste dessinée jusqu'à la porte suivante. */
+export const sansMurs = (z: ZoneCat): boolean => z.parent !== undefined && (z.sansPlace ?? 0) >= LOIN_M && z.sansPlace! < Math.max(...z.aire.map(b => {
+  const a = (b[4] ?? 0) * Math.PI / 180, c = det.cos(a), s = det.sin(a);
+  return (b[0] - z.x) * z.nx + (b[1] - z.y) * z.ny + b[2] * Math.abs(c * z.nx + s * z.ny) + b[3] * Math.abs(c * z.ny - s * z.nx);
+}));
 /** Vrai si un joueur en (px, py) peut voir le point (x, y) : à moins de VUE_M, et la ligne droite entre eux ne sort pas de la place
  *  ni des aires du catalogue (les bords d'une aire SONT les murs des immeubles : ce qui est derrière un coin de rue n'est pas vu).
  *  Lu par le serveur (rappel d'une voiture) et par la page hors ligne : sur le catalogue, zone ouverte ou non. */
@@ -214,10 +255,10 @@ export function enVue(px: number, py: number, x: number, y: number): boolean {
   return true;
 }
 /** Vrai si la porte de z, sur 8 m de part et d'autre de son milieu, peut être vue de (px, py). */
-export const porteEnVue = (px: number, py: number, z: ZoneCat): boolean => enVue(px, py, z.x, z.y) || enVue(px, py, z.x - z.ny * 8, z.y + z.nx * 8) || enVue(px, py, z.x + z.ny * 8, z.y - z.nx * 8);
+export const porteEnVue = (px: number, py: number, z: Passage): boolean => enVue(px, py, z.x, z.y) || enVue(px, py, z.x - z.ny * 8, z.y + z.nx * 8) || enVue(px, py, z.x + z.ny * 8, z.y - z.nx * 8);
 /** Position admise par le relais : telle quelle sur la place ou dans une zone du catalogue, sinon ramenée sur la place. */
 export function admettre(x: number, y: number, out: { x: number; y: number }, voiture = false): void {
-  const z = zoneEn(x, y);
+  const z = zoneEn(x, y, voiture);
   if (z && !(voiture && z.pietons)) { out.x = x; out.y = y; return; }
   out.x = Math.max(-PLACE.halfW, Math.min(PLACE.halfW, x)); out.y = Math.max(-PLACE.halfH, Math.min(PLACE.halfH, y));
 }
