@@ -6910,6 +6910,14 @@ Page construite, vrai chargement en Chrome logiciel (100 s) : 42 phrases passée
 
 **Vu** à 568 × 320, 667 × 375 et 932 × 430 : à pied, en voiture, rue Royale, boulevard Haussmann, en ligne à deux, aux deux échelles ; nuit, Noël et retour : bouton caché puis rendu. **Non vérifié** : iPhone (netteté à 2 px par point, encoches réelles, fluidité pendant un pincement), suites de rendu (`hud`, `regression`, `multi`…).
 
+## T490 — Le bas des Champs-Élysées (26 déc., builder-visual, branche `claude/champs-elysees`)
+**Lieu.** `champs` v1 : l'avenue de la place à la place Clemenceau, les jardins des deux côtés, l'avenue Winston-Churchill entre le Petit et le Grand Palais, posés à l'emprise du relevé (`palais.py`). Détail : `docs/lieux/champs.md`.
+
+**Lointain.** L'ouest est découpé en trois pièces remplaçables sans changer un tirage ; les faux îlots de l'avenue deviennent des massifs ; le pont à pylônes passe de x -420 à -509.
+
+**Essais.** `lieu.mjs champs` : 21 règles tenues. `champs.test.mjs` : aller et retour en voiture. **Non vérifié** : iPhone, temps d'image, photos des palais.
+
+**Après la fusion de `main` (T455, `augustin` ouvert).** `augustin` garde le niveau 6 ; `champs` prend `proto` 7, `ZONES_PROTO` 7. Paquets : 14,84 → 16,27 Mo téléchargeables, plafond de 15 Mo dépassé, à décider par le propriétaire.
 ## T510 — intégration des PR #224 et #232 (26 déc.)
 
 - #224 fusionnée sans conflit, puis #232 : cinq conflits (CLAUDE.md, decor/noel.ts, jeu-domaines.test.ts, stade.test.ts, tuileries-stade.md), tous résolus sur la version de #232. La fusion automatique avait défini `auSol` deux fois dans decor/stade.ts : une seule gardée. Arbre obtenu identique à celui de #232, qui contient donc les corrections de #224.
