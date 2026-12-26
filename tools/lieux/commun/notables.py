@@ -54,7 +54,7 @@ def genre(t):
 
 
 def sources(nom):
-    return sorted(glob.glob(os.path.join(DATA, 'concorde-*.osm'))) + [os.path.join(DATA, n + '.osm') for n in VOISINS['concorde']] if nom == 'concorde' else [os.path.join(DATA, nom + '.osm')]
+    return sorted(glob.glob(os.path.join(DATA, 'concorde-*.osm'))) + [os.path.join(DATA, n + '.osm') for n in VOISINS['concorde']] if nom == 'concorde' else [os.path.join(DATA, F.fiches()[nom]['paquet'].get('releve_de', nom) + '.osm')]
 
 
 def releve(nom):

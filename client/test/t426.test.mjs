@@ -10,7 +10,7 @@ beforeAll(chargerLieux, 60000);
 afterAll(() => { for (const z of [...zonesOuvertes()]) desinscrire(z.nom); });
 /** Plus grand changement d'une image à la suivante, plafond par lieu. Un fondu plein cadre en prend 0,076 par image ; avant T426 : 0,27 à 0,56.
  *  T455 : 0,15 au boulevard. L'aire agrandie déplace les 14 poses, et l'une tombe à (70 ; 1054), où le paquet d'avant faisait déjà 0,1495 (0,1301 ici). */
-const PLAFONDS = { royale: 0.13, tronchet: 0.13, haussmann: 0.15, havre: 0.13, place: 0.1 };
+const PLAFONDS = { royale: 0.13, madeleine: 0.13, tronchet: 0.13, haussmann: 0.15, havre: 0.13, place: 0.1 };
 describe('T426 : la façade suit en fondu', () => {
   for (const z in PLAFONDS) it(`un tour à 120°/s, dans les deux sens : ${z}`, () => {
     const P = points(z, 3, 0), pires = []; let ouvertures = 0;

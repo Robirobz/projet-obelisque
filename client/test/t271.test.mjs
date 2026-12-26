@@ -1,16 +1,11 @@
 // T271 : rue Royale et Madeleine, troisième passe d'après photos. Ce que le paquet doit porter pour que la pierre à l'ombre reste
 // de la pierre, que les fenêtres aient une épaisseur, et que le lointain de la place dise les mêmes teintes.
 import { describe, expect, it } from 'vitest';
-import fs from 'node:fs';
-import path from 'node:path';
-import { nomPaquet, ZONES } from '@shared/zones';
-import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
-import { reunir } from './blocs-zone.mjs';
+import { reunir, rueEtPlace } from './blocs-zone.mjs';
 import { ROYALE_RENVOI } from '../src/lointain';
 import { basculerRenvois, renvoyer } from '../src/soleil';
 
-const CAT = ZONES.find(z => z.nom === 'royale'), texte = fs.readFileSync(path.resolve(import.meta.dirname, '../public/zones', nomPaquet(CAT)), 'utf8');
-const paquet = lirePaquet(await decompresser(deBase64(texte)), CAT, texte.length);
+const { CAT, paquet } = await rueEtPlace();
 const maille = nom => reunir(paquet, nom);
 /** Triangles d'un maillage dans le repère de la simulation : { p: [[x, y, h] × 3], n: [nx, ny, nh] }. */
 const triangles = m => { const { position: { a: p }, normal: { a: n } } = m.att, r = [];
