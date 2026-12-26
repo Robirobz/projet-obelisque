@@ -1,0 +1,15 @@
+{
+ "//": "Tenu à la main (docs/lieux/notables.md)",
+ "liste": [
+  {"osm": "w63564188", "nom": "Hôtel de Seignelay", "x": 260, "y": -412, "rang": 1, "etat": "", "traits": [], "sources": []},
+  {"osm": "w200164069", "nom": "Port des Tuileries", "x": 357, "y": -189, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w176396897", "nom": "Passerelle Léopold-Sédar-Senghor", "x": 413, "y": -255, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w203344195", "nom": "Port de Solférino", "x": 456, "y": -315, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "n4896853295", "nom": "Thomas Jefferson", "x": 407, "y": -329, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "r1002192", "nom": "Palais de la Légion d'Honneur", "x": 489, "y": -404, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w63564092", "nom": "Fondation Charles de Gaulle", "x": 437, "y": -466, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "r1020065", "nom": "Hôtel de Rochechouart", "x": 403, "y": -859, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w96156251", "nom": "Lion au serpent", "x": 245, "y": -149, "rang": 3, "etat": "", "traits": [], "sources": []},
+  {"osm": "w63564054", "nom": "Galerie J. Kugel", "x": 207, "y": -376, "rang": 3, "etat": "", "traits": [], "sources": []}
+ ]
+}

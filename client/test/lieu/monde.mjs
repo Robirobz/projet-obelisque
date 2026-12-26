@@ -15,6 +15,7 @@ import { siegesDe } from '@shared/siege';
 import { OSM_REF } from '@shared/map-data';
 import { deBase64, decompresser, lirePaquet, MODELES_PLACE } from '../../src/zones/paquet';
 import { buildLointain } from '../../src/lointain';
+import { riveLoin } from '../../src/decor/rive-loin';
 import { Decor } from '../../src/decor/contexte';
 import { materiauxPalais, palais } from '../../src/decor/palais';
 import { SH } from '../../src/soleil';
@@ -57,7 +58,7 @@ export function place() {
   globalThis.document = faussePage(); globalThis.location = { search: '' };
   try {
     const scene = new THREE.Scene();
-    buildLointain(scene, SH, 0xc4d4e4, OSM_REF.south.bankY, OSM_REF.south.farBankY);
+    buildLointain(scene, SH, 0xc4d4e4, OSM_REF.south.bankY, OSM_REF.south.farBankY); riveLoin(scene);
     const d = new Decor(new THREE.Scene(), null);
     d.skyTex = new THREE.CanvasTexture(document.createElement('canvas')); d.sunDir = new THREE.Vector3(-0.6, 0.5, 0.6).normalize();
     materiauxPalais(d); palais(d);

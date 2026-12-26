@@ -22,6 +22,9 @@ import { TEINTE_T36 } from './ciel';
 // - reflet du mur de quai quand le rayon réfléchi arrive sous son arête (sans division) ; Fresnel plafonné et éclat du soleil par
 //   carrés successifs (aucun `pow`) ; brouillard de la scène.
 const SEINE_Y = -2.6;
+/** T503 : à l'est de la place le fleuve descend en pente douce jusqu'à son vrai niveau sous les quais du Louvre (même pente dans
+ *  `tools/lieux/commun/facade_quais.py`, `niveau`) : de [x, hauteur] à [x, hauteur]. */
+export const SEINE_EST = [[110, SEINE_Y], [330, -6.5]] as const;
 // Pentes des vaguelettes (R, V = pente en x et en y) : seize ondes de directions et de longueurs tirées au sort, à vecteurs d'onde
 // entiers pour que la texture se répète sans couture ; sans la trame régulière de la houle des fontaines (quatre sinus).
 function riverNormals(): THREE.CanvasTexture {
@@ -74,18 +77,23 @@ function riverMaterial(sky: THREE.Texture, sun: THREE.Vector3, bank: number, far
   return new THREE.ShaderMaterial({
     name: 't38-seine', fog: true,
     uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), tN: { value: riverNormals() }, tDome: { value: (domeJour = skyDome(sky, VILLE)) }, uT: { value: 0 }, uSun: { value: sun.clone() },
-      uBank: { value: new THREE.Vector2(bank, far) }, uTop: { value: new THREE.Vector2(1.1 - SEINE_Y, -SEINE_Y) },   // hauteur du parapet de la place et du quai opposé au-dessus de l'eau
-      uDeep: { value: new THREE.Color(0x0b6d7c) }, uShallow: { value: new THREE.Color(0x2aa5a4) }, uQuay: { value: new THREE.Color(0xc9b68e) } },   // uQuay : pierre du quai de la place (au soleil) ; le mur d'en face, à l'ombre, en garde 55 %
-    vertexShader: `uniform float uT; varying vec3 vToCam; varying vec4 vUv; varying float vZ;
+      uBank: { value: new THREE.Vector2(bank, far) },
+      uDeep: { value: new THREE.Color(0x0b6d7c) }, uShallow: { value: new THREE.Color(0x2aa5a4) }, uQuay: { value: new THREE.Color(0xc9b68e) },
+      uEst: { value: 1 }, uEau: { value: new THREE.Color(0x4b503f) }, uRive: { value: new THREE.Color(0x676a52) } },   // uQuay : pierre du quai de la place (au soleil) ; le mur d'en face, à l'ombre, en garde 55 %
+    vertexShader: `uniform float uT; varying vec3 vToCam; varying vec4 vUv; varying float vZ; varying vec4 vEst;
+uniform float uEst; uniform vec2 uBank;
 #include <fog_pars_vertex>
 void main() { vec4 w = modelMatrix * vec4( position, 1.0 ); vToCam = cameraPosition - w.xyz; vZ = w.z;
+  // T503 : part des quais du Louvre (0 devant la place, 1 après 220 m vers l'est), hauteur de l'eau sous la rue, berges qui remontent
+  // vers le nord ; affine entre les colonnes de sommets du fleuve, donc exact
+  vEst = vec4( uEst * clamp( ( w.x - 110.0 ) / 220.0, 0.0, 1.0 ), - w.y, uBank.x - 0.11 * max( w.x - 900.0, 0.0 ), uBank.y - 20.0 * clamp( ( w.x - 250.0 ) / 310.0, 0.0, 1.0 ) - 0.07 * max( w.x - 860.0, 0.0 ) - 0.2 * max( w.x - 1265.0, 0.0 ) );
   // les deux lectures de pentes, étirées dans le sens du courant (x), la seconde tournée de 37° ; tout est linéaire : exact par sommet
   vUv = vec4( w.xz * vec2( 0.021, 0.052 ) + uT * vec2( 0.016, 0.006 ), mat2( 0.8, -0.6, 0.6, 0.8 ) * w.xz * vec2( 0.047, 0.13 ) + uT * vec2( -0.023, 0.031 ) );
   vec4 mvPosition = viewMatrix * w; gl_Position = projectionMatrix * mvPosition;
 #include <fog_vertex>
 }`,
-    fragmentShader: `uniform sampler2D tN; uniform sampler2D tDome; uniform vec3 uSun; uniform vec2 uBank; uniform vec2 uTop; uniform vec3 uDeep; uniform vec3 uShallow; uniform vec3 uQuay;
-varying vec3 vToCam; varying vec4 vUv; varying float vZ;
+    fragmentShader: `uniform sampler2D tN; uniform sampler2D tDome; uniform vec3 uSun; uniform vec3 uDeep; uniform vec3 uShallow; uniform vec3 uQuay; uniform vec3 uEau; uniform vec3 uRive;
+varying vec3 vToCam; varying vec4 vUv; varying float vZ; varying vec4 vEst;
 #include <common>
 #include <fog_pars_fragment>
 void main() {
@@ -97,13 +105,21 @@ void main() {
   vec3 refl = texture2D( tDome, R.xz * ( 0.5 / ( 1.0 + R.y ) ) + 0.5 ).rgb;
   // mur de quai : le rayon réfléchi atteint la berge sous son arête quand R.y × distance à la berge < hauteur × |R.z|
   bool south = R.z > 0.0;
-  float q = R.y * ( south ? uBank.y - vZ : vZ - uBank.x ) - ( south ? uTop.y : uTop.x ) * abs( R.z );
-  refl = mix( south ? uQuay * 0.55 : uQuay, refl, clamp( q * 2.0 + 0.5, 0.0, 1.0 ) );
-  float f = 1.0 - nv; f *= f; f = 0.03 + 0.62 * f * f;   // Fresnel plafonné : même en incidence rasante (caméra du jeu) l'eau garde sa teinte turquoise
-  vec3 col = mix( mix( uDeep, uShallow, clamp( 0.3 + ( sl.x + sl.y ) * 2.2, 0.0, 1.0 ) * ( 0.3 + 0.7 * nv ) ), refl, f );
+  // T503 : loin × R.y / |R.z| est la hauteur où le rayon touche la berge ; devant les quais du Louvre elle porte des arbres et des façades
+  float loin = south ? vEst.w - vZ : vZ - vEst.z, haut = vEst.y + ( south ? 0.0 : 1.1 ), rz = abs( R.z ), q = R.y * loin - haut * rz;
+  vec3 mur = south ? uQuay * 0.55 : uQuay;
+  float h = R.y * loin / ( rz + 0.02 ) - haut;
+  // le ciel se voile dans l'eau trouble : gris vert, à la même clarté
+  vec3 trouble = mix( refl, vec3( 0.95, 1.0, 0.9 ) * dot( refl, vec3( 0.3, 0.5, 0.2 ) ), 0.62 );
+  trouble = mix( mix( mur * 0.8, uRive, clamp( h * 0.4 + 0.6, 0.0, 1.0 ) ), trouble, smoothstep( 9.0, 26.0, h ) );
+  refl = mix( mix( mur, refl, clamp( q * 2.0 + 0.5, 0.0, 1.0 ) ), trouble, vEst.x );
+  float f = 1.0 - nv; f *= f; f = 0.03 + ( 0.62 + 0.1 * vEst.x ) * f * f;   // Fresnel plafonné : même en incidence rasante (caméra du jeu) l'eau garde sa teinte
+  float cl = clamp( 0.3 + ( sl.x + sl.y ) * 2.2, 0.0, 1.0 );
+  vec3 eau = mix( mix( uDeep, uShallow, cl * ( 0.3 + 0.7 * nv ) ), uEau * ( 0.8 + 0.5 * cl ), vEst.x );
+  vec3 col = mix( eau, refl, f );
   // éclat du soleil : puissances 32 (halo) et 256 (étincelles) par carrés successifs
   float sp = max( dot( R, uSun ), 0.0 ); sp *= sp; sp *= sp; sp *= sp; sp *= sp; sp *= sp; float sp32 = sp; sp *= sp; sp *= sp; sp *= sp;
-  col += vec3( 1.0, 0.93, 0.8 ) * ( sp * 5.0 + sp32 * 0.1 );
+  col += vec3( 1.0, 0.93, 0.8 ) * ( sp * 5.0 + sp32 * 0.1 ) * ( 1.0 - 0.45 * vEst.x );
   gl_FragColor = vec4( col, 1.0 );
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
@@ -156,19 +172,23 @@ export function sud(d: Decor): void {
   quaiM.onBeforeCompile = sh => stoneShader(sh, '0.75', 'box', 0, 'vColor.r > 0.3', { libre: true, echelle: 0.8, dessus: 0.45, local: true }); quaiM.customProgramCacheKey = () => 'quai'; quaiM.name = 't111-quai'; quaiM.userData.local = true;
   hdMonu(aoSol(quaiM));
   const river = riverMaterial(skyTex, sunDir, BANK, FAR);
-  const riverMesh = add(new THREE.PlaneGeometry(1400, FAR - BANK + 14).rotateX(-Math.PI / 2), river, 0, SEINE_Y, (BANK + FAR) / 2); riverMesh.name = 't38-seine';
+  const fleuve = new THREE.PlaneGeometry(1400, FAR - BANK + 14, 5, 1).rotateX(-Math.PI / 2), P = fleuve.attributes.position;
+  // T503 : colonnes de sommets aux coudes de la pente (`SEINE_EST`) et de la rive (`vEst`)
+  { const [[x0], [x1, bas]] = SEINE_EST, X = [-700, x0, 250, x1, 560, 700]; for (let i = 0; i < P.count; i++) { const x = X[i % 6]; P.setXYZ(i, x, (bas - SEINE_Y) * Math.min(1, Math.max(0, (x - x0) / (x1 - x0))), P.getZ(i)); } }
+  const riverMesh = add(fleuve, river, 0, SEINE_Y, (BANK + FAR) / 2); riverMesh.name = 't38-seine';
   const BL = PONT_L;
   // T146 (B302) : le dessus du tablier est à la hauteur de la chaussée (0), dans le plan du sol de la place qu'il prolonge et du dessus
   // des quais. Il était 10 cm plus haut : depuis T121 les voitures du trafic y roulaient les roues enfoncées de 10 cm, leur ombre
   // dessous, et une contremarche barrait la chaussée au bord de l'aire de jeu (`hauteur-sol.test.ts`).
   // T390 : le nom du groupe est celui de la matière, que les zones cherchent (`voile`)
   d.fondre('t111-quai', add(colored([...pont(BW, BL), [box(0.8, 1.1, BL, BW - 0.4, 0.55, 0), QUAI.parapet], [box(0.8, 1.1, BL, -BW + 0.4, 0.55, 0), QUAI.parapet]]), quaiM, 0, 0, WORLD.halfH + BL / 2));
-  const berge = (x0: number, x1: number): THREE.Mesh => add(colored([[box(x1 - x0, 5, BANK - WORLD.halfH + 1, 0, -2.5, 0), QUAI.mur], [box(x1 - x0, 1.1, 0.8, 0, 0.55, (BANK - WORLD.halfH) / 2), QUAI.parapet]]), quaiM, (x0 + x1) / 2, 0, (BANK + WORLD.halfH) / 2);
+  const berge = (x0: number, x1: number, pied = 5): THREE.Mesh => add(colored([[box(x1 - x0, pied, BANK - WORLD.halfH + 1, 0, -pied / 2, 0), QUAI.mur], [box(x1 - x0, 1.1, 0.8, 0, 0.55, (BANK - WORLD.halfH) / 2), QUAI.parapet]]), quaiM, (x0 + x1) / 2, 0, (BANK + WORLD.halfH) / 2);
   d.fondre('t111-quai', berge(-BW - 340, -BW)); d.fondre('t111-quai', berge(BW, QUAI_EST));
   // T503 : au-delà de la porte du quai, la berge est un maillage à part, que le lieu `quai` remplace (`remplace`) : son dessus est dans le plan de la chaussée
-  const est = berge(QUAI_EST, BW + 340), cx = (QUAI_EST + BW + 340) / 2, cz = (BANK + WORLD.halfH) / 2; est.name = 'quai-est';
+  const est = berge(QUAI_EST, BW + 340, 7), cx = (QUAI_EST + BW + 340) / 2, cz = (BANK + WORLD.halfH) / 2; est.name = 'quai-est';
   // la passerelle lointaine, d'une rive à l'autre (jusqu'ici dans `lointain-ville`)
-  { const g = est.geometry, p = colored([[box(9, 0.8, FAR - BANK + 8, 408 - cx, 0, (BANK + FAR) / 2 - cz), PONT.chaussee]]); est.geometry = mergeGeometries([g, p])!; }
+  // et le pied du mur de la rive opposée, sous son parapet : l'eau y descend plus bas que devant la place
+  { const g = est.geometry, p = colored([[box(9, 0.8, FAR - BANK + 8, 408 - cx, 0, (BANK + FAR) / 2 - cz), PONT.chaussee], [box(BW + 340 - QUAI_EST, 7, 0.4, 0, -3.5, FAR + 0.8 - cz), QUAI.mur]]); est.geometry = mergeGeometries([g, p])!; }
   d.maj.push(t => { river.uniforms.uT.value = t % 1000; });
 }
 

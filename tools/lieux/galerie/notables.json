@@ -1,0 +1,19 @@
+{
+ "//": "Tenu à la main (docs/lieux/notables.md)",
+ "liste": [
+  {"osm": "w63178753", "nom": "Musée d'Orsay", "x": 634, "y": -355, "rang": 1, "etat": "", "traits": [], "sources": []},
+  {"osm": "w200164071", "nom": "Port du Louvre", "x": 1214, "y": -146, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w200164069", "nom": "Port des Tuileries", "x": 357, "y": -189, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w176396894", "nom": "Pont Royal", "x": 840, "y": -254, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w96233354", "nom": "Sphinx", "x": 796, "y": -160, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "n4839163373", "nom": "L'Industrie", "x": 1088, "y": -173, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "n5341863354", "nom": "Les Fils de Caïn", "x": 722, "y": -148, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w200164068", "nom": "Port des Saints-Pères", "x": 1175, "y": -282, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "r977638", "nom": "Caisse des dépots", "x": 767, "y": -366, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w62671220", "nom": "Hôtel de Tessé", "x": 1132, "y": -360, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w62693293", "nom": "Hôtel d'Auterive", "x": 915, "y": -371, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w148485612", "nom": "École nationale supérieure des beaux-arts", "x": 1282, "y": -455, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w62298397", "nom": "Hôtel de Transylvanie", "x": 1308, "y": -349, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w62297666", "nom": "Hôtel de Garsaulan", "x": 1351, "y": -334, "rang": 2, "etat": "", "traits": [], "sources": []}
+ ]
+}

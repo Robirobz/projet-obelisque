@@ -9,9 +9,19 @@ import rue_arcades as RU
 from zones_outils import SLAB_H
 
 U, ZN, ZC = AQ.U, AQ.Z_NOBLE, AQ.Z_CORNICHE
-EAU, BAS_QUAI = -2.6, -1.9                                                   # niveau de la Seine de la place, du quai bas
+EAU, BAS_QUAI = -6.5, -5.15                                                  # niveau de la Seine, du quai bas, passé la pente de `SEINE_EST` (`decor/sud.ts`)
 PIERRE, PALE, SOMBRE, BOIS, ACIER = (206, 198, 178), (216, 208, 190), (150, 142, 124), (150, 124, 92), (92, 98, 98)
 TROUS = {'gbas': [(*b, 0.0, ZN) for b in AQ.BAS], 'ghaut': [(*b, ZN, ZC - ZN) for b in AQ.HAUT[:1]]}
+
+
+
+def pente(X): return min(1.0, max(0.0, (X - 110.0) / 220.0))
+
+
+def niveau(X): return -2.6 + (EAU + 2.6) * pente(X)
+
+
+def berge(X): return niveau(X) + 0.7 + 0.65 * pente(X)
 
 
 class Palais(RU.Rue):
@@ -167,9 +177,9 @@ def passerelle(F, axe, t0, t1, loin=False):
             if not loin and tab(a) - arc(a) > 0.35: F.plan([P(a, w, arc(a)), P(a + 0.16, w, arc(a)), P(a + 0.9, u(a) * 0.9, tab(a) - 0.3), P(a + 0.7, u(a) * 0.9, tab(a) - 0.3)], ACIER, N)
 
 
-def peniche(F, axe, l, large, coque, roof, terrasse=False):
+def peniche(F, axe, l, large, coque, roof, terrasse=False, eau=EAU):
     """Péniche amarrée : coque à étrave pincée, liston clair, roof à hublots, timonerie, parasols de pont ; aucun nom."""
-    P = lambda t, u, z: (*axe(t, u), z); W = large / 2; Z = EAU; C = [(-l / 2, 0.55), (-l / 2 + 2.2, 0.95), (l / 2 - 6, 1.0), (l / 2 - 2.2, 0.72), (l / 2, 0.06)]; o = axe(0, 0); ds = tuple(q - p for p, q in zip(o, axe(0, 1))); dt = tuple(q - p for p, q in zip(o, axe(1, 0)))
+    P = lambda t, u, z: (*axe(t, u), z); W = large / 2; Z = eau; C = [(-l / 2, 0.55), (-l / 2 + 2.2, 0.95), (l / 2 - 6, 1.0), (l / 2 - 2.2, 0.72), (l / 2, 0.06)]; o = axe(0, 0); ds = tuple(q - p for p, q in zip(o, axe(0, 1))); dt = tuple(q - p for p, q in zip(o, axe(1, 0)))
     for (a, ka), (b, kb) in zip(C, C[1:]):
         for s in (-1, 1):
             N = (ds[0] * s + dt[0] * (ka - kb), ds[1] * s + dt[1] * (ka - kb), 0)

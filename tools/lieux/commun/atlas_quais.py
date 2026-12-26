@@ -6,6 +6,7 @@ import math
 import numpy as np
 
 import atlas_rivoli as AR
+import rive_gauche as RG
 from atlas_rivoli import CLAIR, OCRE, PIERRE, Champ
 from zones_outils import Toile
 
@@ -114,7 +115,7 @@ AR.FAB.update(mur=lambda: mur('mur', 61, ()), mur2=lambda: mur('mur2', 62, ((2.2
 AR.MATS.update(ventaux=Toile.MAT)
 
 
-def preparer(lieu): return AR.preparer(lieu, MORCEAUX[lieu])
+def preparer(lieu): return AR.preparer(lieu, {**MORCEAUX[lieu], **RG.MORCEAUX})
 
 
 if __name__ == '__main__':
