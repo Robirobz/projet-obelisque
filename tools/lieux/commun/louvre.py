@@ -22,14 +22,14 @@ CADRE = [-197.0, 134.0, -150.0, 152.0]
 OX, OY = SH[0] * SH[2], SH[1] * SH[2]                                        # ombre au sol d'un mètre de haut
 ANNEAU, ILOT, CENTRE = 39.0, 27.6, (-137.3, 0.0)
 PAVE_COUR, BANDE, DALLAGE, HERBE = (188, 187, 174), (206, 203, 189), (194, 189, 174), (104, 118, 66)
-GRANIT, GRANIT_C, FONTE, PIERRE = (128, 126, 122), (164, 161, 154), (44, 50, 50), (206, 196, 172)
+GRANIT, GRANIT_C, FONTE, PIERRE = (138, 131, 116), (178, 170, 152), (44, 50, 50), (206, 196, 172)
 # passages : centre u, demi-largeur roulable, ouverture (demi-largeur)
 SUD, NORD = [(-149.8, 3.9, 4.3), (-137.7, 3.8, 4.2), (-125.8, 3.8, 4.2)], [(-117.3, 1.65, 1.95), (-109.1, 1.6, 1.85), (-99.2, 1.95, 2.25)]
 V_SUD, V_NORD, FIN_S, FIN_N = -128.0, 126.6, -142.6, 146.4                    # nus des porches et bouts praticables des passages
 
 
 CAVALIER, HAUT_SOCLE = (-62.5, -16.8), 3.25
-PLOMB_L, STATUE = (0.105, 0.112, 0.118), (0.80, 0.74, 0.62)                 # teintes linéaires : plomb du cavalier, pierre des statues
+PLOMB_L, STATUE = (0.105, 0.112, 0.118), (0.66, 0.60, 0.49)                 # teintes linéaires : plomb du cavalier, pierre des statues
 # silhouettes des hommes illustres : (vrai scan, tourné vers le soleil ou à l'ombre)
 FIGURES = (('montaigne', 0), ('rude', 0), ('goethe', 0), ('schiller', 1), ('montaigne', 1))
 
@@ -170,7 +170,7 @@ class Louvre:
         d = np.hypot(x - CENTRE[0], y); SR.roues(Fe, ch & (d < ANNEAU) & (d > ILOT), d, [31.2, 35.4]); SR.caniveaux(Fe, self.aretes)
         herbe = (d < ILOT - 1.6) | D(self.gazons); Fe.rgb[herbe] = np.array(HERBE) * (1 + 0.05 * np.sign(np.sin((x + y)[herbe] * 0.9)))[:, None]; Fe.masque[herbe] = (0, 0, 255, 0)
         Fe.rgb *= (1 + 0.09 * nap(9, 1) + 0.07 * nap(2.6, 2) + 0.05 * nap(28, 3))[..., None]; Fe.rgb[cour] *= np.array([1.0, 0.99, 0.965])
-        Fe.rgb *= np.array([1.19, 1.195, 1.115])                                  # la lumière du ciel bleuit le sol gris : ce gain rend le gris-beige des photos
+        Fe.rgb *= np.array([1.17, 1.185, 1.135])                                  # la lumière du ciel bleuit le sol gris : ce gain rend le gris-beige des photos
         for a, b_, n in self.pieds: SR.pied(Fe, *a, *b_, *n, 2.0, 0.7)
         # sous la pyramide, le hall : fond sombre aux bandes de lumière ; galeries et passages à l'ombre
         som = (np.abs(x) < 17.6) & (np.abs(y) < 17.6); Fe.rgb[som] = (128, 122, 110); Fe.rgb[som & (((x % 3.0) < 0.35) | ((y % 3.0) < 0.35))] *= 0.8; Fe.rgb[som] *= (0.72 + 0.28 * np.clip((x + 17.6) / 35.2, 0, 1))[som][:, None]; Fe.rgb[som & (np.maximum(np.abs(x), np.abs(y)) > 16.6)] = (196, 188, 170); Fe.masque[som] = (0, 255, 0, 0)
@@ -208,7 +208,7 @@ class Louvre:
         for (a, b), (c, d) in zip(zip(poly, poly[1:] + poly[:1]), zip(int_, int_[1:] + int_[:1])):
             n = (b[1] - a[1], a[0] - b[0], 0); F.plan([(*a, 0), (*b, 0), (*b, H), (*a, H)], GRANIT, n); F.plan([(*a, H), (*b, H), (*d, H), (*c, H)], GRANIT_C, (0, 0, 1)); F.plan([(*c, H), (*d, H), (*d, zw - 0.02), (*c, zw - 0.02)], (84, 86, 84), (-n[0], -n[1], 0))
             L = math.dist(a, b); t = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); e = 0.28; self.solide((a[0] + b[0]) / 2 - t[1] * e, (a[1] + b[1]) / 2 + t[0] * e, L / 2 - 0.3, e, 'zone-bassin', H, *t)
-        V.eau.face([(*p, zw) for p in int_], (0, 0, 1), uv=[(p[0] / 11, p[1] / 11) for p in int_])
+        V.eau.face([(*p, zw) for p in int_], (0, 0, 1), uv=[(p[0] / 17 + p[1] / 41, p[1] / 17 - p[0] / 41) for p in int_])
         ext = retrait(poly, 0.4)
         for xm, u, v in bandes(ext, 1.0, min(p[0] for p in poly), max(p[0] for p in poly)): self.solide(xm, (u + v) / 2, 0.5, (v - u) / 2 - 0.1, 'zone-bassin', H)
         for k, h in zip(range(3), (2.6, 1.7, 1.7)): p = (int_[k][0] * 0.42 + cx * 0.58, int_[k][1] * 0.42 + cy * 0.58); V.jet_fin(*p, zw, h)
@@ -269,7 +269,7 @@ class Louvre:
         self.statues = (len(fait), len(D)); M, K = [], []
         for (nom, o), poses in lots.items():
             n = 'homme-%s%s' % (nom, '-o' if o else ''); caps = 90 if o else -90; M += [modele(n, 'vcFlat', statue(nom, 0, o, caps)), modele(n + '-loin', 'vcFlat', statue(nom, 1, o, caps))]; K.append(dict(nom='i-' + n, modele=n, mat='vcFlat', niveaux=[[n + '-loin', 17]], poses=poses))
-        M += [modele('cavalier' + s, 'vcFlat', lambda m, k=k: SC.verser('louis-xiv', m, k, PLOMB_L, 0.35)) for k, s in ((0, ''), (1, '-loin'))]; K.append(dict(nom='i-cavalier', modele='cavalier', mat='vcFlat', niveaux=[['cavalier-loin', 40]], poses=[CAVALIER[0], HAUT_SOCLE, -CAVALIER[1], math.pi, SC.echelle('louis-xiv')])); return M, K
+        M += [modele('cavalier' + s, 'vcFlat', lambda m, k=k: SC.verser('louis-xiv', m, k, PLOMB_L, 0.55)) for k, s in ((0, ''), (1, '-loin'))]; K.append(dict(nom='i-cavalier', modele='cavalier', mat='vcFlat', niveaux=[['cavalier-loin', 40]], poses=[CAVALIER[0], HAUT_SOCLE, -CAVALIER[1], math.pi, SC.echelle('louis-xiv')])); return M, K
 
     # --------------------------------------------------------------- écriture
     def gens(self):

@@ -236,7 +236,7 @@ def ranger(nom, V, T, o, dossier=ICI):
     brut = len(T); S, NS = semer(V, T, 160000, normales(V, T)); NS /= np.maximum(np.linalg.norm(NS, axis=1), 1e-9)[:, None]
     W = grille(V, T, 14000); d = dict(nom=nom, brut=brut, niveaux=[])
     for vise in o.get('niveaux', NIVEAUX):
-        W = reduire(*W, vise, o.get('soin', (2.0, 1.0))); v, t = W; n, a = habiller(v, t, S, NS); ech = float(np.abs(v).max() / 32767)
+        W = reduire(*W, vise, o.get('soin', (2.0, 1.0))); v, t = W; v = v * [1, 1, V[:, 2].max() / v[:, 2].max()]; n, a = habiller(v, t, S, NS); ech = float(np.abs(v).max() / 32767)
         code = lambda x, ty: base64.b64encode(zlib.compress(x.astype(ty).tobytes(), 9)).decode()
         d['niveaux'].append(dict(sommets=len(v), triangles=len(t), pas=ech, p=code(np.round(v / ech), '<i2'), n=code(np.round(n * 127), 'i1'), o=code(np.round(np.clip(a, 0, 1) * 255), 'u1'), i=code(t, '<u2')))
     json.dump(d, open(os.path.join(dossier, nom + '.json'), 'w'), separators=(',', ':')); return (V, T), d
