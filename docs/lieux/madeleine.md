@@ -20,7 +20,7 @@
 
 **Moteur** (`client/src/zones/zones.ts`, `montrer`) : deux lieux remplacent maintenant les mêmes pièces de la place. Elles ne reviennent que quand le dernier des deux part ; avant, libérer la rue depuis le nord de la place y ramenait le vieux lointain.
 
-**Téléchargement** : 17,24 Mo pour tous les paquets, Champs-Élysées et boutiques de Tronchet compris (plafond 25) ; la coupe en ajoute environ 0,7.
+**Téléchargement** : 17,24 Mo pour tous les paquets, Champs-Élysées et boutiques de Tronchet compris (plafond 25) ; la coupe en ajoute 0,79.
 
 **En ligne** : `proto` 1, comme `royale` ; `ZONES_PROTO` ne bouge pas pour ce lieu. Le relais en place connaît déjà ces positions (son aire de `royale` va jusqu'à y 662).
 
