@@ -26,6 +26,7 @@ Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la 
 - T471 (26 déc.) : carte de la ville par une icône près des émoticônes : lieux jouables en couleur lus dans le catalogue, reste de Paris en gris, deux échelles, ma flèche et les autres joueurs ; iPhone et tests de rendu non faits
 - T444, T456, T458 (26 déc.) : chargement : écran vivant et honnête, nourri par le vrai avancement ; programmes de rendu allégés à image égale ; iPhone et `hd.mjs` non faits (B816)
 - T438 (palais, façades ouvertes au rapprochement) et T443 (scène de concert et festival) : fusionnées le 26 Dec, en revue ; mesure de fluidité et iPhone non faits.
+- T565 (26 déc., propriétaire) : bouton SPRINT ôté, le stick seul choisit : marche (1,5 m/s), course (6,2) et sprint (10) ont chacun leur plage ; le sprint supporte un pouce qui tremble. À sentir sur iPhone
 - T564 (26 déc.) : « trottinettes inutilisables de jour » (signalé dans la PR #246) : non reproduit, les 7 se prennent et roulent (doigt, clavier, retour de nuit et de Noël) ; mais MONTER montrait une voiture devant une trottinette : l'icône suit maintenant l'engin
 - T439 (26 déc.) : peinture des voitures : vernis net sous 30 m (horizon, contour sombre de la place, traînées de ciel qui glissent en virage, réverbères la nuit et à Noël), couleurs vives plus profondes ; reflet mat sur les bosses
 - T433 (26 déc.) : première minute : départ face à l'obélisque, voiture à côté du chemin, voie libre ; arrivées de nuit et de Noël tournées vers la place ; image du jeu derrière l'accueil
