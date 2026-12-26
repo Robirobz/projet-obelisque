@@ -7222,6 +7222,7 @@ Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à 
 | `quai` v2 | 838 396 | 620 953 | 16 676 | 28 | 17,9 Mio |
 | `galerie` v2 | 1 357 228 | 1 011 668 | 44 446 | 33 | 17,9 Mio |
 
+- **Vu de la place** (sonde, six postes vers le sud et le sud-est, jour et nuit, `f3d1efa1` contre `t503c`) : même nombre d'appels partout (34 à 92), 28 triangles de moins, même nombre de programmes. La PR 260 seule comptait un appel de plus (un maillage vide compte : `rive-loin` a désormais une liste de matériaux sans groupe) et montrait une bande blanche sous le quai d'en face, à l'est de x = 412 : le pied du mur s'arrêtait avant le fleuve. L'essai du mur échoue sur l'ancien code (412,5 contre 700).
 - **Non mesuré** : temps d'image (aucune suite de rendu), dont le shader de la Seine, qui a un varying `vec4` de plus, aussi sur le fleuve de la place.
 
 ## T554 — Le Cercle national des armées, place Saint-Augustin (26 déc., builder-visual, branche locale `t554-cercle`)

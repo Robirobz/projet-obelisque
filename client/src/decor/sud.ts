@@ -188,7 +188,7 @@ export function sud(d: Decor): void {
   const est = berge(QUAI_EST, BW + 340, 7), cx = (QUAI_EST + BW + 340) / 2, cz = (BANK + WORLD.halfH) / 2; est.name = 'quai-est';
   // la passerelle lointaine, d'une rive à l'autre (jusqu'ici dans `lointain-ville`)
   // et le pied du mur de la rive opposée, sous son parapet : l'eau y descend plus bas que devant la place
-  { const g = est.geometry, p = colored([[box(9, 0.8, FAR - BANK + 8, 408 - cx, 0, (BANK + FAR) / 2 - cz), PONT.chaussee], [box(BW + 340 - QUAI_EST, 7, 0.4, 0, -3.5, FAR + 0.8 - cz), QUAI.mur]]); est.geometry = mergeGeometries([g, p])!; }
+  { const g = est.geometry, p = colored([[box(9, 0.8, FAR - BANK + 8, 408 - cx, 0, (BANK + FAR) / 2 - cz), PONT.chaussee], [box(700 - QUAI_EST, 7, 0.4, (700 + QUAI_EST) / 2 - cx, -3.5, FAR + 0.8 - cz), QUAI.mur]]); est.geometry = mergeGeometries([g, p])!; }
   d.maj.push(t => { river.uniforms.uT.value = t % 1000; });
 }
 
