@@ -105,15 +105,17 @@ Relevé, couleurs, sources : `docs/details-haussmann.md`, section 6. Construit d
 
 - **Façades** : les deux magasins récents sont devenus des façades haussmanniennes ordinaires (`maisons.py`, genre `m` : rien sous 6,1 m, étages plats, balcons), comme sur les photos ; le genre `falaise` est supprimé, `recent` le remplace. Les anciens gardent tours, travées et combles, allégés : deux statues par magasin au lieu de quatre.
 - **Rez-de-chaussée** (`commun/devantures.py`) : laque noire à filets, ou granit brun ; vitrines de `Z_BAS` 0,6 à `Z_HAUT` 2,9 m, 1,45 m de fond. L'atlas est peint plus sombre et la matière remontée de 1,45 : les vitrines, peintes sans ce rabais, paraissent éclairées sans matière lumineuse. Portes en creux de 25 cm seulement : à 55 cm la règle `mur-invisible` comptait 57 cases.
-- **Dix belles vitrines**, centrées sur les places de T482 : bain de mer, mode, orchestre des chats, train, manège, atelier. Deux voisines ne répètent jamais un décor. Les autres sont simples (fond, joues, quelques silhouettes).
+- **Dix belles vitrines**, centrées à 5 cm près sur les places de T482 (`VITRINES`), sans y toucher ; dans l'ancien paquet, deux tombaient devant une porte ou un pilier : bain de mer, mode, orchestre des chats, train, manège, atelier. Deux voisines ne répètent jamais un décor. Les autres sont simples (fond, joues, quelques silhouettes).
 - **Glace** : un maillage `haussmann-verre` sur `nappe-eau`, traits de lumière et rue pâle derrière. Son nom finit par `-verre`, donc `au_loin` ne le recopie pas chez les voisins.
 - **Auvents** (`auvent`, 5 m vus, 4,6 m bâtis) et **stores** (`store`) ; leur ombre est peinte au sol (`couverts`).
 - **Enseignes** (`commun/enseignes.py`), bannières à emblème, fleurs géantes. Lettres au trait, sans police.
-- **Place trouvée** : `facade-m` au quart, l'atlas `magasins` à 1024 × 912 rangé par un petit calcul (`ranger`, marges recopiées autour des carreaux sombres), terrasses de café 3 → 2, mâts à cinq pans.
+- **Place trouvée** : `facade-m` au quart, l'atlas `magasins` à 1024 × 912 rangé par un petit calcul (`ranger`, marges recopiées autour des carreaux sombres), terrasses de café 3 → 2, mâts à cinq pans. `pas` et `pas_sol` (T455) posés aussi sur `haussmann`, `havre` et `tronchet` : sans eux les paquets passaient les 15 Mo téléchargés.
 
-**Mesures** : `haussmann` v9 @O@ octets, @T@ triangles au pire, 40 appels, 23,7 Mio de textures ; `havre` v7 1 815 300 octets, `augustin` v3 2 091 496, `tronchet` v9 1 629 464. À la caméra du jeu, neuf vues comparées à v8 : de 1 appel de moins à 2 de plus ; la pire, (110, 1049.5) vers l'ouest, passe de 66 appels et 114 341 triangles à 66 et 116 276. **128 programmes avant et après, aucun lié pendant les vues.** Le masque `facade-m` au quart, regardé à 5 m d'une façade ordinaire contre v8 : aucune différence vue.
+**Mesures** : `haussmann` v9 1 895 212 octets, 59 772 triangles au pire, 40 appels, 23,7 Mio de textures ; `havre` v7 1 689 928 octets, `augustin` v3 1 947 172, `tronchet` v9 1 552 680 ; tous les paquets, 14 961 020 octets téléchargés sur 15 000 000. À la caméra du jeu, neuf vues comparées à v8 : de 1 appel de moins à 2 de plus ; la pire, (110, 1049.5) vers l'ouest, passe de 66 appels et 114 341 triangles à 66 et 116 276, puis à 68 et 118 693 avec les enfants de T482. **128 programmes avant et après, aucun lié pendant les vues.** Le masque `facade-m` au quart, regardé à 5 m d'une façade ordinaire contre v8 : aucune différence vue.
 
 **Sous les auvents** : 97 m à pied devant chaque groupe sans un arrêt, caméra à 2,35 m et 4,7 m de recul constants ; @AUTO@
+
+Essai : `t530-magasins.test.mjs` (échoue sur v8).
 
 **Limites** : la haie du trottoir et les lettres de mosaïque ne sont pas faites ; aucune zone n'est ouverte la nuit ni au monde de Noël, l'éclairage nocturne des vitrines n'a donc pas été essayé ; les deux étages au-dessus du store restent le dessin de T386 ; l'ombre portée du joueur reste nette sous l'auvent. Temps d'image et iPhone : non vérifiés. Registre des marques : non consulté.
 

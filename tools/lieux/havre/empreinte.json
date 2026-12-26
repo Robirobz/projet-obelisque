@@ -17,6 +17,12 @@
    ]
   },
   "style": {
+   "pas": {
+    "position": 128,
+    "normal": 64,
+    "color": 64
+   },
+   "pas_sol": 4,
    "genre": "rue",
    "sel": 2,
    "repere": [
@@ -988,5 +994,5 @@
    ]
   }
  },
- "sha256": "af32cb4de910819114e5633376cadb0e00fd6985d75d49f4bef14954d8e76fdd"
+ "sha256": "79cff9a513b1b8a7d578d2f122f2ea73242c0c4d67703afc61bf8bf62b827b0c"
 }

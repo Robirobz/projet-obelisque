@@ -6813,8 +6813,9 @@ Essais courts dans Chrome (rendu logiciel, 844 × 390, page construite, `#boucle
 - **Ordre de construction** : `haussmann` d'abord, puis ses trois voisins, qui recopient des morceaux de lui ; l'inverse aussi quand `facades.py` change (`haussmann` prend `facade-m` dans le paquet de `havre`). Une version de fiche sans son paquet et la zone ne s'ouvre pas, ni celles d'après.
 - **`repli` de `havre`** : `repli-mur-b` et `repli-magasin-ombre` n'existent plus depuis que les magasins récents sont des façades ordinaires ; retirés de la fiche, la règle `catalogue` les réclamait.
 - **Triangles** : de 63 279 à moins de 60 000 par les tours et statues allégées, une terrasse de café de moins, des mâts à cinq pans, des contours de silhouettes simplifiés à 2,2 pixels.
+- **Poids téléchargé** : 15 350 988 octets à la première fusion avec `t455-raccord`, limite 15 000 000 ; `pas` { position 128, normal 64, color 64 } et `pas_sol` 4 sur `haussmann`, `havre`, `tronchet` : 14 961 020, avec les cartes des enseignes à 80 de qualité et les `uv` de `haussmann` au 1/4096. **Il reste 39 Ko : le prochain lieu devra d'abord en rendre**.
 - **Couleurs des carreaux sombres** : de loin, leurs voisins clairs de l'atlas déteignaient ; quatre texels de bord recopiés autour de chacun (`MARGE`). La toile du store, presque noire au premier essai, est passée au brun des photos.
-- **Essai** : `client/test/t530-magasins.test.mjs`, 4 cas ; les 4 échouent sur v8.
+- **Essai** : `client/test/t530-magasins.test.mjs`, 5 cas ; quatre joués sur v8 y échouent, le cinquième (une glace devant chaque enfant) est venu après et porte son témoin.
 - **Non lancé** : suites de rendu, temps d'image, iPhone.
 
 ## T455 — Le boulevard Haussmann s'ouvre vers l'ouest (26 déc., builder-visual, branche locale `t455-raccord`)

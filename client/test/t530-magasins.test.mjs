@@ -1,9 +1,10 @@
 // T530 : les vitrines des grands magasins sont de vraies boîtes garnies, vues à travers une glace ; lues dans le paquet du boulevard.
 import { beforeAll, describe, expect, it } from 'vitest';
+import { GENS, VITRINES } from '@shared/comportements/enfants';
 import { charger } from './lieu/index.mjs';
 
 /** Où se tiennent les enfants (T482) devant les dix belles vitrines, face au magasin. */
-const PLACES = [[12.7, 1039.5], [18.4, 1040.9], [55.8, 1050.4], [106.7, 1063.3], [123.7, 1067.6], [157.6, 1076.2], [307.7, 1114.9], [326.1, 1119.6], [354.2, 1126.7], [370.7, 1130.9]];
+const PLACES = VITRINES.map(v => [v.x, v.y]);
 const CAP = 14.2 * Math.PI / 180, LONG = [Math.cos(CAP), Math.sin(CAP)], DEDANS = [-Math.sin(CAP), Math.cos(CAP)];
 let P;
 beforeAll(async () => { P = (await charger('haussmann')).paquet; });
@@ -33,6 +34,12 @@ describe('T530 : vitrines des grands magasins', () => {
   it('une glace par vitrine, sur une matière de la place : aucun programme de plus', () => {
     const verre = P.mailles.filter(m => P.mats.find(k => k.nom === m.mat)?.base === 'nappe-eau'); expect(verre.length).toBe(1);
     for (const q of PLACES) expect(touche(pres(verre[0], q), 1, 0, 1.7)).toBeLessThan(1.8);
+  });
+  it('chaque groupe d’enfants a une glace devant lui, à moins de 2 m (témoin : 3 m plus loin le long du mur, un groupe au moins n’en a pas)', () => {
+    const verre = P.mailles.find(m => m.nom.endsWith('-verre')), devant = (g, ds) => { const [x, y] = [0, 1].map(k => (k ? g.y : g.x) + ds * LONG[k]); return touche(pres(verre, [x, y]), 1, 0, 1.2) < 2; };
+    const enfants = GENS.filter(g => g.genre < 2); expect(enfants.length).toBeGreaterThan(15);
+    for (const g of enfants) expect([0, 0.4, -0.4].some(d => devant(g, d)), `enfant ${g.n} de la vitrine ${g.v}`).toBe(true);
+    expect(enfants.every(g => devant(g, 3))).toBe(false);
   });
   it('derrière chaque glace, au moins quatre profondeurs jusqu’à 1,3 m et plus', () => {
     for (const q of PLACES) {

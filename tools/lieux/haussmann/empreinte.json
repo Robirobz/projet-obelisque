@@ -17,6 +17,12 @@
    ]
   },
   "style": {
+   "pas": {
+    "position": 128,
+    "uv": 4096,
+    "normal": 64,
+    "color": 64
+   },
    "genre": "rue",
    "repere": [
     -15.1,
@@ -880,8 +886,9 @@
      "haussmann-magasins2"
     ]
    ],
-   "terrasses": 2
+   "terrasses": 2,
+   "pas_sol": 4
   }
  },
- "sha256": "58007b87374ed55bfbe9c490320c309bd138ab23d3ef4ca88913d98f2e566f8c"
+ "sha256": "4796e4f6ac00c5cbeb6e5fe47310a70b92312178b15f29fd56bde480bf42fde4"
 }

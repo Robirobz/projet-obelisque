@@ -17,6 +17,12 @@
    ]
   },
   "style": {
+   "pas": {
+    "position": 128,
+    "normal": 64,
+    "color": 64
+   },
+   "pas_sol": 4,
    "genre": "rue",
    "gorge": 14.0,
    "hauteur": 22.0,
@@ -612,5 +618,5 @@
    }
   }
  },
- "sha256": "292708d36e41cb355aa315652c9b5b651c73a60b81294eb57994237bd5ba8bb7"
+ "sha256": "97ef8b3927d0eb8d4e844ad8799729938750126acb96d296f22774bf4f5b0d00"
 }
