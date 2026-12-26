@@ -45,8 +45,8 @@ describe('T455 : le boulevard et sa suite vers l’ouest', () => {
   it('on marche du carrefour à l’église et au square ; l’angle nord-ouest reste derrière la barrière (témoin : sans les boîtes de T455, la porte est hors d’atteinte)', () => {
     const b = preparer(B.cat, B.paquet), a = preparer(A.cat, A.paquet), en = (k, t, s) => k.g[k.G.c(...jeu(t, s))];
     for (const t of [-12, -5, 0, 5, 12]) { expect(en(b, t, -1.5), `boulevard ${t}`).toBe(2); expect(en(a, t, 1.5), `suite ${t}`).toBe(2); }
-    for (const [t, s] of [[0, 60], [0, 250], [0, 450], [-50, 200], [60, 480], [90, 520]]) expect(en(a, t, s), `${t} ; ${s}`).toBe(2);
-    for (const [t, s] of [[11, -53], [12, -58]]) expect(en(b, t, s), `angle ${t} ; ${s}`).not.toBe(2);
+    for (const [t, s] of [[0, 60], [0, 250], [0, 450], [-30, 200], [75, 495], [90, 520]]) expect(en(a, t, s), `${t} ; ${s}`).toBe(2);
+    for (const [t, s] of [[9, -48], [12, -50]]) expect(en(b, t, s), `angle ${t} ; ${s}`).not.toBe(2);
     const court = { ...B.cat, aire: B.cat.aire.filter(q => local(q[0], q[1])[1] > -40 ? false : true) };
     expect(court.aire.length).toBeLessThan(B.cat.aire.length);
     expect(defautsChaine(ZONES.map(z => z.nom === 'haussmann' ? court : z))).toEqual([expect.stringMatching(/^augustin : porte hors/)]);
@@ -54,7 +54,7 @@ describe('T455 : le boulevard et sa suite vers l’ouest', () => {
   it('les portes du boulevard se cachent l’une à l’autre (témoin : l’angle nord-ouest ouvert, celle du Havre se voit)', () => {
     expect(defautsChaine(ZONES)).toEqual([]);
     const [x, y] = jeu(4, -56), ouvert = ZONES.map(z => z.nom === 'haussmann' ? { ...z, aire: [...z.aire, [x, y, 13, 16, 14.2]] } : z);
-    expect(defautsChaine(ouvert).join()).toMatch(/augustin : porte à \d+ m/);
+    expect(defautsChaine(ouvert).join()).toMatch(/porte à \d+ m de celle/);
   });
   it('au square, des gens sur les bancs simples, adossés, deux au plus par banc (témoin : sans la note du banc, personne)', () => {
     const sim = () => ({ ...A.paquet.sim, solides: A.paquet.sim.solides.map(q => ({ kind: 'box', ...q })) }), vie = A.paquet.vie, l = asseoir(sim(), vie, []);

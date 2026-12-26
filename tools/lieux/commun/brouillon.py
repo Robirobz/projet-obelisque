@@ -186,7 +186,7 @@ class Brouillon:
                 if sum(any(ici_(x + r[4] * d, y + r[5] * d) for d in (1.5, 4, 8, 12, 16)) for x, y in P_) < 2: G[-1][7] = 1.5 if any(ici_(x + u, y + v) for x, y in P_ for u in (-12, 0, 12) for v in (-12, 0, 12)) else 1
             if G[-1][6] == 'N': G[-1][7] = min(G[-1][7], self.st.get('relief', 2))      # un lieu long et large met tout le relief dans l'atlas, balcons et corniches seuls en volume
             if G[-1][6] == 'N' and plein(mx, my): G[-1][7] = 2      # T455 : le plafond levé dans ces boîtes, là où l'on passe au pied
-            if any(math.dist(q, (mx, my)) < 8 for q in self.st.get('sans_boutique', [])): FA.civils.add(len(G) - 1)
+            if any(math.dist(q, (mx, my)) < 8 for q in self.st.get('sans_boutique', [])): self.civils.add(len(G) - 1)
             if G[-1][6] == 'N' and G[-1][7] and not p.se_voit(r): G[-1][7] = 0          # caché derrière d'autres immeubles : un mur et son toit
         for g in G if 'batis' in self.st else []:                                  # T383 : le balayage du relevé laisse 0,3 m de vide à l'angle de deux fronts
             for h in G:
@@ -221,15 +221,16 @@ class Brouillon:
         for q in self.st.get('pans', []) if self.rl else []:                       # T389 : angle arrondi que le relevé laisse sans façade, [x0, y0, x1, y1] du jeu, la rue à droite
             u, w = self.rl.lieu(*q[:2]), self.rl.lieu(*q[2:]); l = math.dist(u, w); n = (w[1] - u[1]) / l, (u[0] - w[0]) / l
             k = next((k for k, (c, _) in enumerate(p.immeubles) if dedans(c, (u[0] + w[0]) / 2 - n[0] * 1.5, (u[1] + w[1]) / 2 - n[1] * 1.5)), None); G.append([*u, *w, *n, 'N', 2, [] if k is None else [(0.0, l, k)]])   # T442 : à la hauteur de son immeuble
+        graine, dessins = self.graines(G); FA.civils = {graine[i] for i in self.civils}
         def maisons_de(i):
             """[(début, fin, corniche, dessin)] d'un front ordinaire, à la hauteur de ses immeubles."""
             x0, y0, x1, y1, *_, M = G[i]; L = math.dist((x0, y0), (x1, y1))
-            m = [] if M else [(0.0, L, FC.haut_maison(FC.etages_de(self.st.get('hauteur', 20.0))), i % 3)]; bas = self.st['etages_max'] if self.rl else self.st.get('etages_max') or 5 if any(k[6] != 'N' and min(math.dist(a, b) for a in ((x0, y0), (x1, y1)) for b in (k[:2], k[2:4], ((k[0] + k[2]) / 2, (k[1] + k[3]) / 2))) < 45 for k in G) else 7   # un pignon plus haut que l'ordonnance flotterait au-dessus d'elle
+            m = [] if M else [(0.0, L, FC.haut_maison(FC.etages_de(self.st.get('hauteur', 20.0))), graine[i] % 3)]; bas = self.st['etages_max'] if self.rl else self.st.get('etages_max') or 5 if any(k[6] != 'N' and min(math.dist(a, b) for a in ((x0, y0), (x1, y1)) for b in (k[:2], k[2:4], ((k[0] + k[2]) / 2, (k[1] + k[3]) / 2))) < 45 for k in G) else 7   # un pignon plus haut que l'ordonnance flotterait au-dessus d'elle
             while bas < 7 and bas > 2 and FC.haut_maison(bas) > 16.0: bas -= 1
             for sa, sb, q in M:
                 e = max(2, min(bas, self.etages(q))); n = max(1, round((sb - sa) / 24.0))
-                m += [(sa + (sb - sa) * k / n, sa + (sb - sa) * (k + 1) / n, FC.haut_maison(e), (q * 7 + k * 5 + i) % 3) for k in range(n)]
-            return m
+                m += [(sa + (sb - sa) * k / n, sa + (sb - sa) * (k + 1) / n, FC.haut_maison(e), (q * 7 + k * 5 + graine[i]) % 3) for k in range(n)]
+            a = dessins.get(i) or []; return [(*v[:3], int(w[3])) for v, w in zip(m, a)] if len(a) == len(m) and all(abs(p_ - q_) < 0.05 for v, w in zip(m, a) for p_, q_ in zip(v[:3], w[:3])) else m
         N = {i: maisons_de(i) for i, g in enumerate(G) if i not in self.fronts and g[6] == 'N' and not au_voisin(g)}
         def onglet(i, bout):
             """T442 : là où deux façades de même hauteur se touchent à un angle saillant, leurs combles se rejoignent sur la bissectrice, sans pignon."""
@@ -248,14 +249,25 @@ class Brouillon:
             if au_voisin(G[i]): continue
             toit = max(3.4, self.p.epaisseur(x0, y0, x1, y1, nx, ny)) if M else 12.0; L = math.dist((x0, y0), (x1, y1)); coupe = lambda pt: int(any(j != i and k[6] != 'N' and genre != 'N' and k[4] * nx + k[5] * ny < 0.9 and min(math.dist(pt, k[:2]), math.dist(pt, k[2:4])) < 1.2 for j, k in enumerate(G)))
             if i in self.fronts:
-                m = self.fronts[i]; D = FA.front(x0, y0, x1, y1, nx, ny, m, toit, i); self.rangees.append((x0, y0, x1, y1, nx, ny, i, [(a, b, q, D[im]) for im, (a, b, q, *_) in enumerate(m)], toit))
-            elif genre != 'N': FA.rangee(x0, y0, x1, y1, nx, ny, 'S', relief, i, (coupe((x0, y0)), coupe((x1, y1))), toit=toit)
+                m = self.fronts[i]; D = FA.front(x0, y0, x1, y1, nx, ny, m, toit, graine[i]); self.rangees.append((x0, y0, x1, y1, nx, ny, graine[i], [(a, b, q, D[im]) for im, (a, b, q, *_) in enumerate(m)], toit))
+            elif genre != 'N': FA.rangee(x0, y0, x1, y1, nx, ny, 'S', relief, graine[i], (coupe((x0, y0)), coupe((x1, y1))), toit=toit)
             else:
                 m = N[i]; K = (onglet(i, 0), onglet(i, 1)); K = K if sum(K) * FA.comble[0] < L - 0.5 else (0, 0)
-                FA.rangee(x0, y0, x1, y1, nx, ny, 'N', relief if toit > 7 else 0, i, K, maisons=m or None, toit=toit)
-                self.rangees.append((x0, y0, x1, y1, nx, ny, i, m, toit))
+                FA.rangee(x0, y0, x1, y1, nx, ny, 'N', relief if toit > 7 else 0, graine[i], K, maisons=m or None, toit=toit)
+                self.rangees.append((x0, y0, x1, y1, nx, ny, graine[i], m, toit))
             self.murs_sol.append((x0, y0, x1, y1, nx, ny))
         self.G_ = G
+
+    def graines(self, G):
+        """T455 : ([numéro de chaque rangée], {rangée: maisons d'avant}). Une rangée garde le numéro, donc le dessin, de la construction d'avant (`rangees.json`) :
+        agrandir l'aire d'un lieu ne redessine pas ses autres façades, que le paquet d'un voisin montre au loin."""
+        j = self.rl.jeu if self.rl else lambda x, y: (x, y); vieux = list(self.avant['rangees']); n = max([r[6] for r in vieux], default=-1); g, m = [], {}
+        for i, q in enumerate(G):
+            a, b = j(*q[:2]), j(*q[2:4]); r = next((r for r in vieux if math.dist(a, r[:2]) < 0.3 and math.dist(b, r[2:4]) < 0.3), None)
+            if r: vieux.remove(r); g.append(r[6]); m[i] = r[7]
+            elif self.avant['rangees']: n += 1; g.append(n)
+            else: g.append(i)
+        return g, m
 
     def couper_rangs(self, plein):
         """T455 : une longue rangée est coupée entre deux immeubles là où elle sort des boîtes de `relief_plein` : le relief entier ne vaut que pour ceux qu'on longe."""
@@ -388,7 +400,9 @@ class Brouillon:
         """T382 : les arbres du relevé de la Ville dans [x0, x1, y0, y1], tous, à leur place et à leur grandeur (platanes)."""
         self.troncs = []; jouable = self.p.elargir(self.p.jouable, 1.0)
         # T389 : dans un ordre fixe (la Ville rend ses arbres dans un ordre qui change, et les houppiers suivent les tirages)
-        for a in sorted(self.d.get('ville', {}).get('arbres', []), key=lambda a: a['p'][::-1]):
+        # T455 : ceux de la construction d'avant d'abord, qu'ils gardent leurs tirages quand le lieu s'agrandit
+        j = self.rl.jeu if self.rl else lambda x, y: (x, y); vieux = {(round(v[0]), round(v[1])) for v in self.avant['arbres']}; neuf = lambda p: not any((round(p[0]) + u, round(p[1]) + v) in vieux for u in (-1, 0, 1) for v in (-1, 0, 1))
+        for a in sorted(self.d.get('ville', {}).get('arbres', []), key=lambda a: (neuf(j(*a['p'])), *a['p'][::-1])):
             x, y = a['p']
             if not (x0 <= x <= x1 and y0 <= y <= y1): continue
             # T389 : un arbre de l'autre côté de la porte est au voisin ; ici, il ne fait que porter son ombre
@@ -581,7 +595,7 @@ class Brouillon:
             if self.ok(x, y, 0.25) and p.ici(x, y, 1): poser(x, y, rot, 0.3, 'reverbere', True, ici(x, y)); self.ombre(x, y, 0.08, 0.08, 5.2, 0.6)
         # terrasses de café avant le reste : contre un front, là où le trottoir garde 1,8 m de passage
         n_t = 0; cafes = [PLN.points(t)[0] for t in self.d.get('terrasses_cafe', []) if PLN.points(t)]
-        cafes.sort(key=lambda q: p.profondeur(*q)); murs = [g for i, g in enumerate(self.G_) if i not in self.FA.civils] if self.jeu == 'pierre' else []
+        cafes.sort(key=lambda q: p.profondeur(*q)); murs = [g for i, g in enumerate(self.G_) if i not in self.civils] if self.jeu == 'pierre' else []
         for g in sorted(murs, key=lambda g: min((math.dist(((g[0] + g[2]) / 2, (g[1] + g[3]) / 2), q) for q in cafes), default=0)):
             L = math.dist(g[:2], g[2:4])
             if n_t >= self.st.get('terrasses', 5) or g[7] < 1 or L < 9: continue
@@ -810,7 +824,7 @@ class Brouillon:
         self.aire = [[round(v, 2) for v in b] for b in B]
 
     def rendre(self):
-        nom = self.nom; self.OP = None; self.dessines = []; self.rangees = []; self.troncs_voisins = []; self.murs_sol, self.ombres_poly, self.barres, self.vertes, self.G_, self.socles = [], [], [], [], [], {}
+        nom = self.nom; self.avant = RA.avant(nom); self.civils = set(); self.OP = None; self.dessines = []; self.rangees = []; self.troncs_voisins = []; self.murs_sol, self.ombres_poly, self.barres, self.vertes, self.G_, self.socles = [], [], [], [], [], {}
         self.V = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); self.EM, self.profonds = GM.Etal(self.V, self.O), []
         self.EA = Bassins(self.T if self.jeu == 'parc' else self.F, self.solide)
         self.faire_aire(); self.voirie()
