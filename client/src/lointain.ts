@@ -20,6 +20,7 @@ import { sansFeuilles } from './decor/feuillage';
 import { CARTE_N } from './decor/arbres-loin';
 import { arbresCarrousel, louvreLoin } from './decor/louvre-loin';
 import { sortiesEst } from './decor/sorties-est';
+import { fenetrer } from './decor/fenetre';
 
 type G = CanvasRenderingContext2D;
 type V3 = [number, number, number];
@@ -870,7 +871,7 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   louvre.onBeforeRender = (_r, _s, cam) => { pres = cam.position.x > LOUVRE_PRES.x - (pres ? LOUVRE_PRES.marge : 0); gl.geo.setDrawRange(0, pres ? gl.geo.index!.count : gl.net); };
   louvre.name = 'louvre-loin'; louvre.matrixAutoUpdate = false; scene.add(louvre);
   const rues = new THREE.Mesh(S.geo().geo, mat);
-  rues.name = 'sorties-est-loin'; rues.matrixAutoUpdate = false; scene.add(rues);
+  rues.name = 'sorties-est-loin'; rues.matrixAutoUpdate = false; scene.add(rues); fenetrer(rues);
   const toits = new THREE.Mesh(royale.geo().geo, new THREE.MeshBasicMaterial({ map: tex, vertexColors: true }));   // brouillard de la scène, comme les façades qu'il coiffe
   toits.name = 'lointain-royale'; toits.matrixAutoUpdate = false; scene.add(toits);
   const pano = new THREE.Mesh(panoramaGeo(L[0], L[2], haze, bank, far), new THREE.MeshBasicMaterial({ map: panoramaTexture(haze), vertexColors: true, transparent: true, alphaTest: 0.05, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, fog: false, toneMapped: false }));

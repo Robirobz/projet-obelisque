@@ -741,9 +741,8 @@ export const PED_ZONES: [number, number, number, number][] = [
   [-ISLAND.hw + 3.5, ISLAND.hw - 3.5, -55, 55],
   [58, 83, 17, 80], [-83, -58, 17, 80], [58, 83, -62, -17], [-83, -58, -80, -17],   // fossé sud-est : au nord du concert (T24)
   [36, 58, 110, 120], [-58, -36, 110, 120], [36, 58, -120, -110], [-58, -36, -120, -110],
-  [39.5, 97, 165.5, 170], [-102, -39.5, 165.5, 170], [22, 98, -170, -165.5], [-102, -22, -170, -165.5],
+  [39.5, 102, 165.5, 170], [-102, -39.5, 165.5, 170], [22, 102, -170, -165.5], [-102, -22, -170, -165.5],
   [19, 48, -78, 78], [50, 99, -9, 9], [93.5, 99.5, -14, 98], [51.3, 98, 130, 137.5], [60.5, 98, -142, -131], [10, 18, 84, 118],
-  // T501 : les deux trottoirs s'arrêtent avant la chaussée des sorties est (97 et 98 au lieu de 102)
   // 19 à 22 (T16 D-3) : trottoir nord entre la rue Royale et les bouches de métro, et la demi-place de part et d'autre des
   // arceaux vélos (un promeneur ne vise jamais l'intérieur d'un objet fixe : il y resterait bloqué)
   [14, 30.5, 165.5, 170], [-30.5, -14, 165.5, 170], [12, 45.5, 130, 137.5], [22, 54.7, -142, -131],

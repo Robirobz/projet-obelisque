@@ -63,13 +63,13 @@ export function sortiesEst(m: Maille): void {
   // la clôture du jardin après la terrasse : mur bas, haie sombre derrière la grille
   { const p: P[] = [[270, 168.5], [1000, 168.5]]; m.objet(635, 168.5); bande(m, p, 1, 0, 0.9, PIERRE, 0.1); dessus(m, p, 1, 0.9, HAUT, 0, 0.1); bande(m, p, 1, 0.9, 2.6, HAIE); }
   tirets(m, AXE_RIVOLI, 0, 560, 0.09); tirets(m, [[160, 172.9], [560, 172.9]], 0, 560, 0.09, true); tirets(m, [[160, 178.4], [560, 178.4]], 0, 560, 0.09, true);
-  for (let x = 134; x < 420; x += 26) lampadaire(m, x, 170.2);
+  for (let x = 134; x < 270; x += 26) lampadaire(m, x, 170.2);
   // --- Quai : chaussée, trottoir au pied de la terrasse, promenade et parapet côté Seine, boîtes vertes des bouquinistes ---
   sol(m, 106.5, QUAI.sud, 1000, QUAI.nord, CHAUSSEE); sol(m, 106.5, QUAI.nord, 795, -158, TROTTOIR, 0.12); sol(m, 106.5, QUAI.parapet, 1000, QUAI.sud, TROTTOIR, 0.12);
   mur(m, MUR_QUAI, -1);
   { const p: P[] = [[257, -157], [795, -157]]; m.objet(520, -157); bande(m, p, -1, 0, 2.7, PIERRE); bande(m, p, -1, 2.7, 3, HAUT, 0.15); dessus(m, p, -1, 3, HAUT, -0.5, 0.15); }
   boite(m, 553, QUAI.parapet, 893, 0.45, 0, 0, 1, PIERRE, HAUT);
-  for (let x = 176; x < 520; x += 2.6) if (Math.floor((x - 176) / 2.6) % 6 < 4) boite(m, x, QUAI.parapet, 2, 0.75, 0, 1, 1.42, VERT);
+  for (let x = 180; x < 520; x += 15.6) boite(m, x, QUAI.parapet, 9.8, 0.75, 0, 1, 1.42, VERT);
   tirets(m, AXE_QUAI, 0, 560, 0.09); tirets(m, AXE_QUAI, -3.4, 560, 0.09);
-  for (let x = 134; x < 420; x += 26) lampadaire(m, x, QUAI.sud - 0.7);
+  for (let x = 134; x < 270; x += 26) lampadaire(m, x, QUAI.sud - 0.7);
 }

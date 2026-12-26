@@ -94,7 +94,7 @@ describe('chocs entre voitures', () => {
 
 import { makeTraffic, restoreAi, stepTraffic } from '@shared/traffic';
 import { abscisseApres } from '@shared/world';
-import { laneLength, LANES, surfaceAt, PED_ZONES, laneDist, ISLAND, BLOCKS, START_LINE } from '@shared/world';
+import { laneLength, LANES, surfaceSansSorties, surfaceAt, PED_ZONES, laneDist, ISLAND, BLOCKS, START_LINE } from '@shared/world';
 import { OSM_FOUNTAINS, OSM_PAVILIONS } from '@shared/map-data';
 import { CAR_SPAWNS, COINS, spawnPoint } from '@shared/proto';
 
@@ -227,8 +227,9 @@ describe('carte réelle (OpenStreetMap)', () => {
     expect(COINS.length).toBe(14);
     for (const [x, y] of COINS) { expect(clear(x, y, 1.2)).toBe(true); expect(Math.abs(x)).toBeLessThan(WORLD.halfW - 2); expect(Math.abs(y)).toBeLessThan(WORLD.halfH - 2); for (const l of LANES) expect(laneDist(l, x, y)).toBeGreaterThan(2.5); }
   });
+  // T501 : les bouts des trottoirs de l'est touchent la chaussée des sorties ; les zones restent celles d'avant pour que chaque promeneur garde ses buts
   it('zones de promenade hors chaussée ; mobilier fixe et feux hors des files ; ligne de départ sur la chaussée', () => {
-    for (const [x0, x1, y0, y1] of PED_ZONES) for (const [x, y] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1], [(x0 + x1) / 2, (y0 + y1) / 2]]) expect(surfaceAt(x, y)).not.toBe('road');
+    for (const [x0, x1, y0, y1] of PED_ZONES) for (const [x, y] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1], [(x0 + x1) / 2, (y0 + y1) / 2]]) expect(surfaceSansSorties(x, y)).not.toBe('road');
     // sauf l'îlot et les lisses des barrières levantes de la rue Royale (T33a), posés entre et sur les files par construction (ouvertures.test.ts)
     const sig = makeProps().filter(p => p.kind === 1); expect(sig.length).toBeGreaterThanOrEqual(6);
     for (const s of STATICS) if (s.tag !== 'ouv-ilot' && s.tag !== 'ouv-lisse') for (const l of LANES) expect(laneDist(l, s.x, s.y)).toBeGreaterThan(s.kind === 'circle' ? s.r + 1.6 : s.tag === 'ouv-separateur' ? 1.5 : 2);
