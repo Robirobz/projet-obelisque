@@ -53,6 +53,7 @@ class Facades:
         self.P = ReliefRenvoi(O, PIERRE_SOLEIL, RENVOI, rebond)
         self.M = M = Murs(O, A.AL, A.AH)
         self.balcons = BALCONS
+        self.souches_une = 0                                                      # T554 : une souche par immeuble au lieu de deux jusqu'à ce relief
         self.souche_fine = True                                                   # couronnement et mitron des souches
         self.second_ton = True                                                    # deux tons de pierre pour les genres 'N' (trois appels)
         neuf = lambda: Maille(M.soleil.attrs, M.soleil.fixes)
@@ -222,7 +223,7 @@ class Facades:
                     elif d == 0 and hz < 0.3: store(sc, 3.3, TOILES[(b * 5 + im + graine) % len(TOILES)], 1.2, 0.9)
             nd = max(1, int(round((sb - sa) / 3.7)))
             comble(sa, sb, h, h + self.comble[1], self.comble[0], coupes[0] if sa == 0 else 0, coupes[1] if sb == L else 0, d != 1, 0.0, nd * A.TRAVEE if d != 1 else sb - sa)
-            if relief: souches(sa, sb, h + self.comble[1], self.comble[0], max(6.0, (sb - sa) / 2), 0.6)
+            if relief: souches(sa, sb, h + self.comble[1], self.comble[0], max(6.0, (sb - sa) / (2 if relief > self.souches_une else 1)), 0.6)
 
     def fonds(self, sol, uv, x0, y0, x1, y1, nx, ny):
         """T284 : mur de fond derrière une façade. Quand le décor se trame entre la caméra et le joueur adossé à une devanture
