@@ -1,6 +1,6 @@
 # Les commerces de la carte : noms, tri, coût, ordre (T552)
 
-Relevé du 26 décembre 2026. Rue Tronchet bâtie (T553, `tronchet.md`), les autres à faire (T557). Règle : `enseignes.md`. Tableaux façade par façade : `details-royale-tuileries.md` (rue Royale, place de la Madeleine), `details-tronchet.md`, `details-haussmann.md` section 7, `details-havre.md`, `details-augustin.md`, `details-concorde.md`. Les deux grands magasins sont faits (T530).
+Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue Royale et place de la Madeleine (T566, `royale.md`, `madeleine.md`) ; les autres à faire (T557). Règle : `enseignes.md`. Tableaux façade par façade : `details-royale-tuileries.md` (rue Royale, place de la Madeleine), `details-tronchet.md`, `details-haussmann.md` section 7, `details-havre.md`, `details-augustin.md`, `details-concorde.md`. Les deux grands magasins sont faits (T530).
 
 ## Ce qui est sûr, ce qui ne l'est pas
 - **Qui est là** : OpenStreetMap, chargé les 25 et 26 décembre. La date de chaque ligne est celle du dernier passage noté sur le point ; plusieurs ont plus de deux ans.
@@ -52,6 +52,7 @@ En **gras** : cherché sur le web et au registre des sociétés, aucun commerce 
 | Le Chat Bleu | Le Chien Bleu | Nicolas | **Nicodème** | Clarks | Clarkelin |
 | Afflelou | Affleury | La Compagnie du Lit | **La Compagnie des Songes** | Renault | **Renaudot** |
 | Voisin | Voisinage | Monoprix | **Monoprune** | Maison de la Literie | Maison de la Couette |
+| Slowear | Le Temps Lent | Louis Pion | Pivoinet | Luca Faloni | Lucien Falaise |
 | Café Lapérouse | Café des Amiraux | Smith&Son | Smythe & Daughter | Galeries Lafayette Gourmet | Galeries Fayolette Gourmet |
 
 Même commerce, même nom partout (Paulino et Prêt à Grignoter servent deux fois). Les indépendants, et les maisons au nom d'une personne peu connue, ont un nom inventé, donné dans les tableaux et cherché au registre des sociétés seulement. Banques et pharmacies : « Banque », « Pharmacie ».
@@ -81,8 +82,8 @@ Compté avec les pièces de l'essai (P 380 triangles, E 135, T 12), une enseigne
 
 | Lieu | P / E / T | Triangles posés | Feuille 1024 × | Mio | Octets | Marge du paquet : triangles, appels, Mio, octets |
 |---|---|---|---|---|---|---|
-| `royale` | 8 / 11 / 15 | 4 705 | 480 | 2.5 | 208 ko | 34 035, 13, 4.2, 790 396 (T556) |
-| `madeleine` | 4 / 10 / 11 | 3 002 | 416 | 2.2 | 148 ko | 15 565, 4, 5.2, 444 076 (T556 ; un appel réservé au dôme de Saint-Augustin) |
+| `royale` (fait) | 8 / 11 / 15 | voir `royale.md` | 1024 | 2.7 | 314 ko | 23 504, 10, 1.5, 480 504 (T566) |
+| `madeleine` (fait) | 5 / 12 / 13 | voir `madeleine.md` | 1024 | 2.6 | 338 ko | 3 536, 1, 2.6, 105 628 (T566, boulevard et dôme compris) |
 | `tronchet` (fait) | 6 / 22 / 24 | voir `tronchet.md` | 624 | 3.3 | 139 ko | 9 163, 1, 0.4, 320 592 |
 | `haussmann` | 3 / 6 / 10 | 2 070 | 160 | 0.8 | 84 ko | 223, 0, 0.3, 199 224 |
 | `havre` | 5 / 11 / 13 | 3 541 | 448 | 2.3 | 169 ko | 3 739, 8, 2.4, 446 120 |
@@ -96,18 +97,7 @@ Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le bou
 - `haussmann` : ôter les façades peintes remplacées, sinon les 223 triangles libres ne suffisent pas ; agrandir la feuille `magasins` au lieu d'en ajouter une, et rendre 0,5 Mio ailleurs.
 - `augustin` : les octets manquent (199 ko pour 143 libres) ; ôter les façades remplacées, demi-feuille de silhouettes. Le Cercle (T554) passe avant.
 
-**Téléchargement** : 14,84 Mo avant T553, T556 et les Champs-Élysées (`paquets-poids.test.mjs`).
-- Plafond de 25 Mo (propriétaire, 26 déc.) : tout entre, environ 15,9 Mo, 16,2 avec le découpage ci-dessous.
-- Avec l'ancien plafond de 15 Mo, il ne restait que 162 ko : le boulevard seul, ou les enseignes sans vitrines.
-
-| Part des 25 Mo | Mo |
-|---|---|
-| Déjà là | 14,8 |
-| Commerces des six lieux (plafond par lieu : la colonne « Octets ») | 1,1 |
-| Découpage de `royale` : sol et murs en double | 0,3 |
-| Édifices notables des lieux faits (six lieux, 0,25 chacun) | 1,5 |
-| Lieux à venir : quatre paquets de 1,6 | 6,4 |
-| Réserve | 0,9 |
+**Téléchargement** : plus de plafond pour toute la carte (propriétaire, 26 déc., `louvre.md`, « Poids »), un par lieu : 2 097 152 octets, 1 600 000 téléchargés (`zones.md`, Budgets ; règle `budget-octets`). La colonne « Octets » est donc la seule contrainte ; le total n'est qu'affiché par `node test/lieu.mjs`. Estimations : 1,1 Mo pour les commerces des six lieux, 0,3 pour le découpage ci-dessous (sol et murs en double).
 
 ## Découper `royale` à la Madeleine
 **Fait (T556), à y 443 et non 457 : `madeleine.md`.** La proposition d'origine :
@@ -118,6 +108,6 @@ Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le bou
 ## Ordre conseillé (T557)
 1. **Tronchet** : fait (T553). Prêt à Grignoter et Venchetto, au-delà de y 960, sont sur un mur du paquet `haussmann` : à faire avec lui.
 2. **Havre** : photos récentes, de la place, enseignes très connues.
-3. **Découpage, puis Royale et Madeleine** : les plus vues en sortant de la place ; refaire d'abord des photos.
+3. **Royale et Madeleine** : faits (T566). Aucune photo plus récente trouvée.
 4. **Augustin**, après T554.
 5. **Haussmann**, après T551 : peu de boutiques, paquet plein.

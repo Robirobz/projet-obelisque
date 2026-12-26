@@ -10,9 +10,10 @@ les dessine), tout le reste est dans le paquet. Aucune statue n'est copiée d'un
 import json, math, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-from zones_outils import Ombres, Maille, SH, VERS_SOLEIL, lin
+from zones_outils import Ombres, Maille, SH, VERS_SOLEIL, lin, trancher
 from zones_tuileries_feuil import Feuillage, atlas, couper, H_AT
 import zones_tuileries_statues as ST
+import vue_lointaine as VL  # noqa: E402  (tools/lieux/commun)
 from jardin import FONTE, H_PAR, HERBE, PAVE, PIERRE, PIERRE_B, TERRE, GRAVIER, VERT_B, Bassins, Volumes, arceaux, buis, buvette, haie_basse, massif_solide, mur_balustre, pavillon  # noqa: E402  (tools/lieux/commun)
 from copies import Moules, chaise_loin, modele, socle_statue  # noqa: E402
 from troncs import tronc, tronc_loin, tronc_moyen  # noqa: E402
@@ -23,6 +24,7 @@ from mobilier_jardin import banc, banc_pierre, caisse, chaise, chaise_basse, cor
 HERE = os.path.dirname(os.path.abspath(__file__))
 X_PLACE = 106.5                      # WORLD.halfW : le sol de la place s'arrête là
 X_COUPE = 322.0                      # le jardin est dessiné en deux moitiés de part et d'autre
+GORGE = 13.5                         # demi-largeur de la porte de `carrousel`, au bout de la Grande Allée
 X_FIN, X_JEU = 600.0, 590.0          # fin de ce que le paquet dessine (le lointain de la place reprend), fin de l'aire de jeu
 H_TER = 3.4              # dessus des terrasses, parapet (4,3 m : le haut du mur de la place, `MUR_TUILERIES`)
 Y_SUD, Y_NORD = -130.0, 157.5        # pied du mur de la terrasse du Bord de l'Eau, muret des Feuillants
@@ -118,7 +120,8 @@ def construire(d):
     G.haie_haute((271.0, Y_NORD + 0.9), (X_FIN, Y_NORD + 0.9), 3.4)
     # bordure basse verte d'un mur à l'autre, une lisse et des piquets tous les 3 m : à 0,32 m, elle ne couvre que les semelles d'un
     # joueur qui lui tourne le dos (un treillage à deux lisses de 1,15 m lui barrait les jambes, une caisse le cachait : revue de T192)
-    for y0, y1 in ((Y_SUD, Y_NORD),):
+    # T499 : ouverte sur la Grande Allée, où une barrière à part (`porte-carrousel`) s'enfonce quand la suite du jardin est là
+    for y0, y1 in ((Y_SUD, -GORGE), (GORGE, Y_NORD)):
         F.bloc(X_JEU - 0.64, y0, X_JEU - 0.56, y1, 0.18, 0.26, VERT_B, 'hoe')
         for y in np.arange(y0, y1 + 0.1, 3.0): F.prisme(X_JEU - 0.6, float(y), 0.05, 0.05, 0, 0.32, 4, VERT_B)
         solide(X_JEU - 0.6, (y0 + y1) / 2, 0.05, (y1 - y0) / 2, 'zone-cloture', 0.32)
@@ -512,10 +515,21 @@ def construire(d):
     n0 = len(G.idx)
     for k, (p, c, zw) in enumerate(EA.plans): G.reflet(c, zw, 105.0 if k == 0 else 40.0, n0)
 
+    # T499 : ce qui dépasse x = 590 est la vue de la suite tant qu'elle n'est pas là : `carrousel` le remplace. Les troncs y sont des prismes.
+    sol, sol_l = trancher(sol, 'x', X_JEU); T, T_l = trancher(T, 'x', X_JEU); G, G_l = trancher(G, 'x', X_JEU); L_ = Volumes(); L_.a, L_.idx = T_l.a, T_l.idx
+    for i in inst:
+        if i['nom'] != 'i-tronc': continue
+        v = [i['poses'][k:k + 5] for k in range(0, len(i['poses']), 5)]; i['poses'] = [q for w in v if w[0] < X_JEU for q in w]
+        for x, z, y, _, e in v:
+            if x >= X_JEU: L_.prisme(x, -y, 0.22 * e, 0.15 * e, z, z + 4.4 * e, 5, (122, 108, 90))
+    # du feuillage, ce qu'on voit d'ici seulement, des deux faces
+    p = np.array(G_l.a['position']).reshape(-1, 3); t = np.array(G_l.idx).reshape(-1, 3); Q = np.stack([p[:, 0], -p[:, 2], p[:, 1]], 1)[t]; yeux = [(x, y, c, 6) for x in (520, 588) for y in (-90, 0, 120) for c in (-35, 0, 35)]; G_l.idx = t[np.maximum(VL.vus(Q, yeux), VL.vus(Q[:, ::-1], yeux)) >= 1].reshape(-1).tolist()
+    porte = Volumes(rv=F.rv); porte.bloc(X_JEU + 0.36, -GORGE, X_JEU + 0.44, GORGE, 0.18, 0.26, VERT_B, 'hoe')
+    for y in np.arange(-GORGE, GORGE + 0.1, 3.0): porte.prisme(X_JEU + 0.4, float(y), 0.05, 0.05, 0, 0.32, 4, VERT_B)
     # deux moitiés, coupées à l'est du bassin : en regardant la place depuis le bassin, tout l'est du jardin sort du champ (B571)
     deux = lambda nom, mat, m: [dict(nom=nom + c, mat=mat, m=k) for c, k in zip(('', '-est'), couper(m, X_COUPE))]
     mailles = [dict(nom='tuileries-sol', mat='z-sol', m=sol, ombre=1), *deux('tuileries-pierre', 'vcFlatP', T), *[dict(e, portee=P_MOBILIER) for e in deux('tuileries-mobilier', 'vcFlat', F)], dict(nom='tuileries-eau', mat='z-eau', m=EA.eau), *deux('tuileries-feuillage', 'z-ajoure', G),
-               dict(nom='tuileries-jet', mat=NAPPE, m=EA.jet, ordre=1)] + modeles
+               dict(nom='tuileries-jet', mat=NAPPE, m=EA.jet, ordre=1), dict(nom='loin-carrousel-sol', mat='z-sol', m=sol_l, ombre=1), dict(nom='loin-carrousel-pierre', mat='vcFlatP', m=L_), dict(nom='loin-carrousel-feuillage', mat='z-ajoure', m=G_l), dict(nom='porte-carrousel', mat='vcFlat', m=porte)] + modeles
     textures = [dict(nom='sol', l=Fe.W, h=Fe.H, c=2, data=plein.tobytes(), plans=1, rep=1, aniso=8), dict(nom='sol-c', l=Fe.W // 2, h=Fe.H // 2, c=2, data=demi.tobytes(), plans=1, rep=1, aniso=4),
                 dict(nom='sol-m', l=Fe.W // 2, h=Fe.H // 2, c=4, data=masq.tobytes(), plans=1, rep=1, aniso=1),
                 dict(nom='atlas', l=1024, h=H_AT, c=0, data=atlas()[0], rep=1, aniso=4, srgb=1, type='image/webp'),

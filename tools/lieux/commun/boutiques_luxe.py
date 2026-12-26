@@ -39,6 +39,7 @@ BO.BOUTIQUES.update({
     'castelmont': B('cafe', 'T', (92, 34, 34), 'castelmont', store=(110, 34, 36)), 'falaise': B('homme', 'T', (206, 196, 174), 'falaise', 2, fond='f-plis', pierre=True, cadre=ACIER), 'kenzaro': B('mode', 'T', (232, 228, 218), 'kenzaro', 1, fond='f-orange', pieces=('robe1', 'robe3', 'maille2'), pierre=True, cadre=(70, 72, 76), bas=0.14), 'heptathlon': B('sport', 'P', (196, 200, 204), 'heptathlon', bas=0.1, cadre=(70, 76, 84)),
     'mirandole': B('restaurant', 'E', (70, 40, 38), 'mirandole', store=(226, 62, 82), terrasse=(0.75, 2.05), cadre=(214, 180, 130), pieces=('tablee', 'comptoir')), 'londinium': B('cafe', 'E', (44, 112, 100), 'londinium', store=(52, 118, 102), terrasse=(0.75, 2.05), cadre=(214, 180, 100)), 'marellina': B('mode', 'T', (92, 96, 100), 'marellina', 4, fond='f-blanc', bas=0.14, pieces=('robe3', 'tweed')), 'figarolle': B('homme', 'E', (38, 74, 62), 'figarolle', store=(70, 108, 100), cadre=(176, 196, 184), pieces=('chemise1', 'chemise3', 'chemise2')),
     'banque': B('image', 'T', (26, 44, 98), 'banque', fond='f-gris', pieces=('ecrans2',), cadre=(214, 190, 80), bas=0.7), 'oyshana': B('lingerie', 'E', (126, 128, 116), 'oyshana', cadre=(70, 72, 74), fond='f-sable', bas=0.14, pieces=('soies', 'dessous3', 'bain3', 'dessous1'))})
+AEREES = {'gucielli': 1.9, 'chanterel': 2.4, 'diaurel': 2.4, 'laurier': 1.7, 'duetti': 1.6, 'apcoton': 1.5, 'irolie': 1.5}   # espace entre deux pièces d'une vitrine de couture
 PLEINES = {'maximin'}                                                                    # façades de bois d'un seul tenant devant l'ordonnance du sud
 
 
@@ -94,12 +95,12 @@ class Devanture(BO.Devanture):
         T = self.repere(s, d0 + 0.42, z); [self.pan(s - 0.02, s + 0.02, z + 0.62, z + 0.66, d0 + 0.42, BRONZE), self.joue(s, d0, d0 + 0.42, z + 0.6, z + 0.67, BRONZE, 1), self.joue(s, d0, d0 + 0.42, z + 0.6, z + 0.67, BRONZE, -1)]
         self.E.tourne(T, [(0.0, 0.09), (0.44, 0.17)], 6, (255, 214, 130), self.n, k=1.7, lampe=True); self.E.tourne(T, [(0.44, 0.22), (0.62, 0.05)], 6, BRONZE, self.n); self.E.tourne(T, [(-0.1, 0.03), (0.0, 0.12)], 6, BRONZE, self.n)
 
-    def bacs(self, L, d0, d1, solide):
-        """Haie de buis taillée dans ses bacs noirs, de part et d'autre de l'entrée ; une boule sur tige à chaque bout."""
+    def bacs(self, L, d0, d1, solide, boules=True):
+        """Haie de buis taillée dans ses bacs noirs, de part et d'autre de l'entrée ; une boule sur tige à chaque bout, sauf là où elle cacherait le joueur à la caméra (`boules`)."""
         for a, b in L:
             self.bloc(a, b, d0, d1, 0.02, 0.5, (30, 30, 32), 'fgdh'); self.E.rel([self.q(s, d0, z) for s, z in ((a, 0.02), (b, 0.02), (b, 1.16), (a, 1.16))], (-self.n[0], -self.n[1], 0), teinte(BUIS, 0.8)); n = max(1, round((b - a) / 0.8))
             for k in range(n): x, y = a + (b - a) * k / n + 0.02, a + (b - a) * (k + 1) / n - 0.02; self.bloc(x, y, d0 + 0.04, d1 - 0.04 - 0.04 * (k % 2), 0.5, 1.12 + 0.05 * (k * 7 % 3), teinte(BUIS, (1.0, 1.16, 0.9)[k % 3]), 'fgdh')
-            for s in (a + 0.3, b - 0.3): T = self.repere(s, (d0 + d1) / 2, 0); self.E.tourne(T, [(1.1, 0.03), (1.5, 0.03)], 4, (92, 70, 50)); self.E.tourne(T, [(1.4, 0.06), (1.52, 0.24), (1.74, 0.3), (1.94, 0.22), (2.04, 0.0)], 7, teinte(BUIS, 1.1))
+            for s in (a + 0.3, b - 0.3) if boules else (): T = self.repere(s, (d0 + d1) / 2, 0); self.E.tourne(T, [(1.1, 0.03), (1.5, 0.03)], 4, (92, 70, 50)); self.E.tourne(T, [(1.4, 0.06), (1.52, 0.24), (1.74, 0.3), (1.94, 0.22), (2.04, 0.0)], 7, teinte(BUIS, 1.1))
             x, y, _ = self.q((a + b) / 2, (d0 + d1) / 2, 0); solide(x, y, *((d1 - d0) / 2, (b - a) / 2)[::1 if abs(self.n[0]) > 0.7 else -1], 'zone-haie', 1.1)
 
     def sculptee(self, s0, s1, H, cle, solide, dp=0.3):
@@ -116,11 +117,11 @@ class Devanture(BO.Devanture):
         for g, x in ((-1, s0), (1, s1)): self.joue(x, 0.0, dp, 0.0, zh, c, g)
 
     def r_maximin(self, s0, s1, baies, solide):
-        """T566, d'après photo : grand store rouge orangé au nom écrit deux fois, demi-lunes des arcs au-dessus, haie taillée au bord du trottoir."""
-        self.sculptee(s0, s1, 3.4, 'maximin', solide); d1, z0, z1 = 2.35, 4.3, 3.2; q = self.q; c = ROUGE; a, b = s0 + 0.05, s1 - 0.05
+        """T566, d'après photo : grand store rouge orangé au nom écrit deux fois, demi-lunes des arcs au-dessus, haie taillée sous le store (plus loin, elle ôtait leur trottoir à sept passants)."""
+        self.sculptee(s0, s1, 3.4, 'maximin', solide); d1, z0, z1 = 2.0, 4.32, 3.32; q = self.q; c = ROUGE; a, b = s0 + 0.05, s1 - 0.05
         self.plat(a, b, 0.36, d1, z0, c, z1=z1); self.plat(a, b, 0.36, d1, z0 - 0.03, teinte(c, 0.9), False, 1.1, z1=z1 - 0.03); self.E.rel([q(a, d1 - 0.01, z1 - 0.46), q(b, d1 - 0.01, z1 - 0.46), q(b, d1 - 0.01, z1), q(a, d1 - 0.01, z1)], (-self.n[0], -self.n[1], 0), teinte(c, 0.8)); self.noms(a, b, z1 - 0.46, z1, d1, 'maximin', self.R.prop('maximin') * 0.46, 3)
         for s, g in ((a, -1), (b, 1)): self.E.rel([q(s, 0.36, z0), q(s, d1, z1), q(s, d1, z1 - 0.46)], (self.t[0] * g, self.t[1] * g, 0), c)
-        [self.lanterne(s, 2.1, 0.32) for s in (s0 + 0.15, s1 - 0.15)]; m = (s0 + s1) / 2; self.bacs(((s0 + 0.2, m - 1.5), (m + 1.5, s1 - 0.2)), 2.0, 2.55, solide); self.E.couverts.append([q(*v, 0)[:2] for v in ((a, 0), (a, d1), (b, d1), (b, 0))])
+        [self.lanterne(s, 2.1, 0.32) for s in (s0 + 0.15, s1 - 0.15)]; m = (s0 + s1) / 2; self.bacs(((s0 + 0.2, m - 1.5), (m + 1.5, s1 - 0.2)), 1.3, 1.8, solide, False); self.E.couverts.append([q(*v, 0)[:2] for v in ((a, 0), (a, d1), (b, d1), (b, 0))])
 
     def r_carafon(self, s0, s1, baies, solide):
         """T566 : restaurant Art nouveau de l'angle : bois verni clair, enseigne au bandeau, deux lanternes."""
@@ -202,7 +203,7 @@ class Rue:
         lg = math.dist((x0, y0), (x1, y1)); t = ((x1 - x0) / lg, (y1 - y0) / lg); envers = t[1] * nx - t[0] * ny < 0; a, b = ((x1, y1), (x0, y0)) if envers else ((x0, y0), (x1, y1)); r = lambda s: lg - s if envers else s
         fronts = {n: Devanture(q.E[1 if nx < -0.3 or ny < -0.3 else -1], a, b, q) for n, q in self.lieux.items()}
         for u, v, cle, n in L:
-            F = fronts[n]; s0, s1 = sorted((r(u), r(v))); self.poses.append((n, cle, F, s0, s1)); q = BO.BOUTIQUES[cle]
+            F = fronts[n]; F.aere = AEREES.get(cle, 1.0); s0, s1 = sorted((r(u), r(v))); self.poses.append((n, cle, F, s0, s1)); q = BO.BOUTIQUES[cle]
             if f := getattr(F, 'r_' + cle, None): f(s0, s1, baies, self.solide)
             elif sud:
                 M = sorted((r(sc), arc) for sc, arc, c in baies if c == cle and u <= sc <= v); k0 = q['rang0']; p = len(M) // 2 if q['porte'] is not None else -1

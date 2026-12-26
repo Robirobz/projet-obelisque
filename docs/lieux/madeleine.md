@@ -20,7 +20,9 @@
 
 **Moteur** (`client/src/zones/zones.ts`, `montrer`) : deux lieux remplacent maintenant les mêmes pièces de la place. Elles ne reviennent que quand le dernier des deux part ; avant, libérer la rue depuis le nord de la place y ramenait le vieux lointain.
 
-**Téléchargement** : 17,24 Mo pour tous les paquets, Champs-Élysées et boutiques de Tronchet compris (plafond 25) ; la coupe en ajoute 0,79.
+**Téléchargement** : 17,24 Mo pour tous les paquets, Champs-Élysées et boutiques de Tronchet compris ; la coupe en ajoute 0,79. Plus de plafond pour toute la carte, un par lieu (`louvre.md`, « Poids »).
+
+**La place reste dessinée** : `sansPlace` 225 est au-delà de l'aire (219 m), donc `sansMurs` (`shared/zones.ts`) n'en fait pas une chaîne sans murs malgré LOIN_M (180) ; sinon la place serait partie avec la rue à y 623, en pleine vue.
 
 **En ligne** : `proto` 1, comme `royale` ; `ZONES_PROTO` ne bouge pas pour ce lieu. Le relais en place connaît déjà ces positions (son aire de `royale` va jusqu'à y 662).
 
@@ -35,7 +37,7 @@
 | Reste, `royale`, boutiques posées | 582 ko | 29 330 | 10 | 1,7 Mio |
 | Reste, `madeleine`, boutiques posées | 296 ko | 12 563 | 1 | 3,0 Mio |
 
-- Le dernier appel libre de `madeleine` est **réservé au dôme de Saint-Augustin** au bout du boulevard Malesherbes, vu de (-65 ; 522) (B856 : 600 à 900 triangles, 0 à 1 appel). Le front à ouvrir est tout entier dans `madeleine` (`madeleine-murs*`) : le découpage n'y ajoute rien. Pour plus de place : fondre `mur-b` dans `mur`, comme le repli.
+- (Fait, T566 ci-dessous.) Le dernier appel libre de `madeleine` est **réservé au dôme de Saint-Augustin** au bout du boulevard Malesherbes, vu de (-65 ; 522) (B856 : 600 à 900 triangles, 0 à 1 appel). Le front à ouvrir est tout entier dans `madeleine` (`madeleine-murs*`) : le découpage n'y ajoute rien. Pour plus de place : fondre `mur-b` dans `mur`, comme le repli.
 - Rien de perdu : 267 solides, 86 arbres, 147 meubles, comme v22. Voitures garées 47 et 65 ; 150 passants dans le lieu où l'on est ; 122 sièges, tous sur la place.
 - Exceptions du contrôle (`exceptions.mjs`) : `camera-masse` 34,7 ‰ (les 576 poses qu'avait `royale` parmi les baraques, rapportées à une aire plus petite), `camera-coupe` 47 ‰ (même raison), `raccord` (il ne reste que 4 tronçons à comparer).
 - `t550-portes` : la porte neuve dans les deux sens, tout droit et en venant des côtés de la place, à 8 et 14 m/s : aucun coup de frein, deux lieux au plus. À 140 images de paquet au lieu de 75, seul Tronchet pris de la rue Royale attend, à 14 m/s.
@@ -43,3 +45,20 @@
 **Essais** : `client/test/t556-raccord.test.mjs` (triangles, silhouette de l'église par rayons depuis six points, sol, comptes, marges), `zones-moteur.test.mjs` (pièces de la place), `t550-portes`. Les essais d'avant (`t260`, `t271`, `t282`, `t284`, `t302`) lisent les deux paquets réunis (`blocs-zone.mjs`, `rueEtPlace`).
 
 **Limites** : la vue lointaine n'a ni passants ni voitures garées de l'autre côté de la barrière tant que le lieu n'est pas ouvert ; depuis la rue, 1 ou 2 rayons sur 496 passent encore au bord de l'église. Temps d'image non mesuré, rien vu sur iPhone.
+
+## T566, commerces et boulevard Malesherbes (26 déc.)
+
+Paquet v2. Trente emplacements, mêmes outils que la rue (`royale.md`, T566). Soignés : le restaurant Art nouveau de l'angle (`r_carafon`, bois verni, coups de fouet, lanternes), la grande enseigne de sport, les épiceries fines de l'ouest. Trois terrasses, devant les trois cafés du relevé ; les quatre d'avant étaient au hasard, l'une devant le magasin de sport.
+
+**Le boulevard est ouvert** (`tools/lieux/commun/malesherbes.py`) : le front ouest s'interrompt de y 493,4 à 563, l'angle sud est coupé, des chaînes ferment l'entrée. On n'y va pas.
+- **Bout de rue à sa vraie place à l'écran.** Passé 190 m, façades, sol et église glissent vers l'œil (-65 ; 522 ; 2,4) le long de leur ligne de visée (`rapprocher`) : les droites restent droites, l'image de ce point ne change pas, l'église tient à environ 310 m et la brume ne la mange pas. Vue d'ailleurs sur la place, elle se décale un peu. Premier jet, façades arrêtées à 200 m : horizon nu de part et d'autre d'une petite coupole.
+- **Saint-Augustin au loin** (`eglise`) : 896 triangles, d'après `details-augustin.md` ; les moitiés de tours tournées de l'autre côté ne sont pas dessinées. Fondue dans `madeleine-mobilier-no` : aucun appel de plus, l'appel réservé reste libre.
+- **`lointain.ts`** : trois îlots de la ville lointaine étaient dans l'axe et cachaient tout ; ils passent dans `lointain-royale`, que les deux lieux remplacent.
+- **Piège** : deux rangées qui se touchent à angle droit ont chacune un pignon dans le plan de la façade de l'autre ; il apparaissait en aplats beiges sur le mur. Décaler l'une de quelques centimètres.
+- Vu de l'autre lieu, un commerce tient en deux aplats (glace, bandeau).
+
+**Mesuré** (v1 puis v2) : 44 435 → 56 464 triangles (94 %), 36 → 39 appels, 18,8 → 21,4 Mio, 1 653 076 → 1 991 524 octets (95 % ; 1 450 568 téléchargés sur 1 600 000). **Le lieu est plein.** Solides 278 pour les deux lieux (267 avant).
+
+**Essais** : `t566-commerces.test.mjs` (noms lisibles et sans étirement, glace et profondeur, porche, coupole à sa vraie place par rayons, îlots lointains, bout de rue fermé), `t553-commerces.test.mjs` (aucun vrai nom dans les fichiers neufs), `t556-raccord.test.mjs`.
+
+**Limites** : ouest de la place vu en juin 2024 seulement, plusieurs façades jamais vues (tableau). Temps d'image non mesuré, rien vu sur iPhone.

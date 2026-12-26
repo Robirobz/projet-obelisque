@@ -71,12 +71,14 @@ class Devanture(GM.Front):
         for x, g in ((a, 1), (b, -1)): self.E.rel([q(x, -prof, z0), q(x, 0.06, z0), q(x, 0.06, z1), q(x, -prof, z1)], (self.t[0] * g, self.t[1] * g, 0), mur, (0.56, 0.92, 0.92, 0.56), lampe=True)
         self.plat(a + l * 0.06, b - l * 0.06, -prof * 0.4, -prof * 0.4 + 0.08, z1 - 0.015, DV.BLANC, False, 4.5, lampe=True)
 
+    aere = 1.0                                                                             # au-delà de 1, une vitrine de luxe : peu de pièces, un seul rang
+
     def etaler(self, a, b, z, prof, P, rang, k0):
         """Les pièces côte à côte, à leur largeur, sur deux profondeurs ; une vitrine de rang P en a un second rang, au fond."""
         if not P: return k0
-        rangs = [(-min(0.3, prof * 0.42), 1.0, 0.0)] + ([(-0.86, 0.94, 0.5)] if rang == 'P' and b - a > 2.0 else [])
+        rangs = [(-min(0.3, prof * 0.42), 1.0, 0.0)] + ([(-0.86, 0.94, 0.5)] if rang == 'P' and b - a > 2.0 and self.aere == 1.0 else [])
         for d, e, dec in rangs:
-            L, x = [], 0.0; serre = 1.12 if rang == 'T' else 0.98 if dec == 0.0 else 1.25
+            L, x = [], 0.0; serre = (1.12 if rang == 'T' else 0.98 if dec == 0.0 else 1.25) * self.aere
             while True:
                 n = P[(k0 + len(L)) % len(P)]; l = self.R.coins[n][2] * e
                 if x + l > b - a - 0.06: break

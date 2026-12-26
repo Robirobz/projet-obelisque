@@ -69,7 +69,7 @@ export function imageDesZones(paquets: boolean, finesseMin: boolean, envoi: bool
   if (voute) voute.position.set(decalageCiel(camera.position.x), 0, decalageCiel(camera.position.z));
   imagePlaceLoin(camera);   // T193 : le petit mobilier de la place s'efface par la distance, vu d'une zone
 }
-/** T481, avant le départ : ouvre la zone où est (x, y), et sa parente si sa porte se voit de là. Rend la main quand elles sont
+/** T481, avant le départ : ouvre la zone où est (x, y), et sa parente (ou une zone liée) si leur porte se voit de là. Rend la main quand elles sont
  *  ouvertes, quand la sienne a échoué ou n'a pas le droit de charger, ou au bout de LIEU_MAX_MS ; sans effet sur la place.
  *  `image` reçoit où en est chaque zone, et le débit de leurs paquets (T531 : le temps annoncé). */
 const TRANCHE_ECRAN_MS = 50;

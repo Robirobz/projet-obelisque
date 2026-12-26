@@ -3,7 +3,7 @@ import type { ZoneCat } from '../zones';
 
 /** Murs de la rue Royale relevés par la construction : [y0, y1, |x| ouest, x est]. Le lointain de la place (decor/palais.ts, lointain.ts) et le paquet les lisent tous deux. */
 export const ROYALE_MURS: [number, number, number, number][] = [[199.5, 347.5, 13.9, 14.4], [365.5, 455.5, 21.4, 21.4]];
-export const lieu: { rang: number; zone: ZoneCat } = { rang: 1, zone: {
+export const lieu: { rang: number; zone: ZoneCat } = { rang: 0, zone: {
   nom: "royale",
   version: 25,
   octetsMax: 2097152,

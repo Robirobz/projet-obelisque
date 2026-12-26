@@ -126,8 +126,11 @@ def partager(nom, brut):
     verser('platanes', (morceau(H[''], g), morceau(H[''], ~g)), 'z-feuilles', plans=1)
     for k in ('-no', '-ne'): verser('platanes' + k, (vide(H[k]), H[k]), 'z-feuilles', plans=1)
 
-    # T566 : les commerces, chacun déjà dans son lieu ; leur relief rejoint le mobilier, l'autre lieu n'en garde que des aplats
-    for i, n in enumerate(('royale', 'madeleine')): joindre(next(e['m'] for e in parts[i] if e['nom'] == n + '-mobilier'), brut['BQ'][n].V)
+    # T566 : les commerces, chacun déjà dans son lieu ; leur relief rejoint le mobilier, taillé aux mêmes plans, l'autre lieu n'en garde que des aplats
+    for i, n in enumerate(('royale', 'madeleine')):
+        sud, nord = trancher(brut['BQ'][n].V, 'y', COUPE_Y)
+        for k, m in zip(('', '-no', '-ne'), (sud, *trancher(nord, 'x', 0.0))):
+            if m.n(): joindre(next(e['m'] for e in parts[i] if e['nom'] == n + '-mobilier' + k), m)
     bq_mailles, bq_textures, bq_mats = brut['BQ'][nom].rendre(nom); autre = 'madeleine' if rue else 'royale'
     A = np.array(brut['poses']).reshape(-1, 5); y = -A[:, 2]; d = (y - PORTE_Y) * (-1 if rue else 1); poses = A[d > -PRES]      # les miens, et ceux du voisin tout près de la porte
     mailles = parts[moi] + bq_mailles + lointain(brut, nom, parts[moi], parts[lui] + [dict(nom=autre + '-commerces', mat='vcFlat', m=brut['BQ'][autre].loin)], VERS_PLACE if rue else VERS_RUE, 'loin-madeleine' if rue else 'repli-royale', [(a[0], -a[2], a[4]) for a in A[d <= -PRES]])
