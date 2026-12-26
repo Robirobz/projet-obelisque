@@ -197,7 +197,8 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B816 | (T444) `hd.mjs` décrit encore l'ancien départ ; finesse au minimum, les photos lient 19 programmes en jeu | todo |
 | B824 | (T474) Eight programs differ only by one instance: share them (−5 % of shader code) | todo |
 | B825 | (T474) Original materials of the photos: 17 programs, 10 %, only if photos are withdrawn | todo |
-| B819 | (T472) Zone reopened while loading (T481, step `lieu`): weighs 0 ms, its wait is not announced | todo |
+| B839 | (T531) `lieu`: 1.2 s waits for a barrier nobody sees | todo |
+| B840 | (T531) Open the sound before JOUER's tap | todo |
 | B818 | (T481) Les bassins des Tuileries sont remplis de bandes de solides qui se chevauchent : un corps posé dedans (atterrissage au ballon, à vérifier) y reste, debout sur l'eau, le repoussement ayant un point fixe entre deux bandes | todo |
 
 ## For later: multiplayer and server deployment

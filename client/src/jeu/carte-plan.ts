@@ -6,6 +6,7 @@ import { ROT_DEG } from '@shared/map-data';
 import { STAGE } from '@shared/concert';
 import { TRUCK } from '@shared/camion';
 import { LOOP } from '@shared/looping';
+import { hypot } from '@shared/maths';
 import { ALPHABET, FOND } from './carte-data';
 
 export type Pt = [number, number];
@@ -82,30 +83,75 @@ export function entre(a: Vue, b: Vue, s: number): Vue {
   return { e: a.e + (b.e - a.e) * q, n: a.n + (b.n - a.n) * q, k };
 }
 
-export interface Pose { nom: Nom; x: number; y: number; w: number; c: number }
-/** Taille (px) d'un texte de la carte et d'un repère. */
+/** x, y, w : le nom (bord gauche, milieu, largeur), c : son côté (-1 : pas écrit). r : le rond d'un repère. Un trait les relie au vrai point. */
+export interface Pose { nom: Nom; x: number; y: number; w: number; c: number; r?: Pt }
+/** Taille (px) d'un texte de la carte ; rayons d'un repère, de ma flèche et de la pastille d'un joueur (index.html). */
 export const corps = (n: Nom): number => n.gris || n.signe ? 11 : 13;
-export const ROND = 10;
+export const ROND = 10, FLECHE = 14, PASTILLE = 6;
+/** Les colonnes de `serre` : à mi-chemin des deux échelles, avec une marge pour qu'un doigt qui tremble n'y bascule pas. */
+export const serrer = (k: number, pres: number, tout: number, avant: boolean): boolean => k < Math.sqrt(pres * tout) * (avant ? 1.04 : 0.96);
+export type Choix = Map<Nom, { c: number; s: number }>;
 /** Place les noms sans qu'ils se touchent, dans l'ordre donné : au milieu s'il y a la place, sinon à droite, à gauche, dessous, dessus.
- *  Un repère garde son rond et perd son nom, puis disparaît, plutôt que de couvrir. x, y : pixels depuis le centre de la vue (donc
- *  inchangés quand on glisse) ; `gene(e, n)` : vrai là où un nom cacherait un lieu ou ma flèche : le côté qui y touche le moins est
- *  préféré, et celui de la dernière fois (`avant`) gardé tant qu'il en touche à peine plus (rien ne saute pendant un pincement). */
-export function placer(noms: readonly Nom[], v: Vue, large: (n: Nom) => number, avant: Map<Nom, number>, gene: (e: number, n: number) => boolean): Pose[] {
-  const pris: number[][] = [], out: Pose[] = [];
-  const libre = (b: number[]) => pris.every(p => b[2] < p[0] - 5 || b[0] > p[2] + 5 || b[3] < p[1] || b[1] > p[3]);
-  const cache = ([x0, y0, x1, y1]: number[]): number => { let c = 0; for (let i = 0; i < 24; i++) if (gene((x0 + (x1 - x0) * (i >> 1) / 11) / v.k, -(i & 1 ? y1 : y0) / v.k)) c++; return c; };
-  for (const nom of noms) {
-    const x = nom.p[0] * v.k, y = -nom.p[1] * v.k, w = large(nom), h = corps(nom) * 0.62;
-    const r = nom.signe ? ROND + 1 : 0;
-    if (r) { const b = [x - r, y - r, x + r, y + r]; if (!libre(b)) { avant.delete(nom); continue; } pris.push(b); }
-    const d = r ? r + 3 : nom.demi * v.k + 6;
-    const boite = (c: number): number[] => c === 0 ? [x - w / 2, y - h, x + w / 2, y + h] : c === 1 ? [x + d, y - h, x + d + w, y + h] : c === 2 ? [x - d - w, y - h, x - d, y + h]
-      : c === 3 ? [x - w / 2, y + d, x + w / 2, y + d + 2 * h] : [x - w / 2, y - d - 2 * h, x + w / 2, y - d];
-    const a = avant.get(nom), milieu = nom.gris || (!r && nom.demi * 2 * v.k > w * (a === 0 ? 0.4 : 0.44) && libre(boite(0)));
+ *  Un repère dont le point est pris va à côté, au bout d'un trait. `serre` (tout Paris) : les lieux se touchent, leurs noms se rangent
+ *  en deux colonnes, à l'ouest et à l'est, du nord au sud, chacun au bout d'un trait ; pas de repère. `gens` [x, y, rayon] : ma flèche, puis les
+ *  autres joueurs ; aucun rond dessous, aucun nom sous ma flèche. x, y : pixels depuis l'origine de la carte (donc inchangés quand on glisse) ; `gene(e, n)` : vrai là où un nom cacherait
+ *  un lieu : le côté qui y touche le moins est préféré, et la place d'avant gardée tant qu'elle va (rien ne saute en pinçant). */
+export function placer(noms: readonly Nom[], v: Vue, large: (n: Nom) => number, avant: Choix, gene: (e: number, n: number) => boolean, gens: readonly number[][] = [], serre = false): Pose[] {
+  const k = v.k, out: Pose[] = [], pris: number[][] = [], prendre = (x: number, y: number, r: number) => pris.push([x - r, y - r, x + r, y + r]), ronds = [...gens], traits: number[][] = [];
+  const libre = (b: number[], m = 0) => pris.every(p => b[2] < p[0] - m || b[0] > p[2] + m || b[3] < p[1] || b[1] > p[3]);
+  const loin = (x: number, y: number, r: number, R = ronds) => R.every(q => hypot(q[0] - x, q[1] - y) >= q[2] + r);
+  const cache = ([x0, y0, x1, y1]: number[]): number => { let c = 0; for (let i = 0; i < 24; i++) if (gene((x0 + (x1 - x0) * (i >> 1) / 11) / k, -(i & 1 ? y1 : y0) / k)) c++; return c; };
+  const signes = noms.filter(n => n.signe), villes = noms.filter(n => !n.signe && !n.gris);
+  const nommer = (nom: Nom, s = 0, r?: Pt): void => {
+    const [x, y] = r ?? [nom.p[0] * k, -nom.p[1] * k], w = large(nom), h = corps(nom) * 0.62, a = avant.get(nom)?.c, d = r ? ROND + 4 : nom.demi * k + 6;
+    const boite = (c: number): number[] => { const X = c === 1 ? x + d : c === 2 ? x - d - w : x - w / 2, Y = c === 3 ? y + d : c === 4 ? y - d - 2 * h : y - h; return [X, Y, X + w, Y + 2 * h]; };
+    // 2 px de plus pour prendre une place que pour la garder
+    const va = ([X, Y, Z, T]: number[], q: number, m = a === undefined || q === a ? 0 : 2) => libre([X - m, Y - m / 2, Z + m, T + m / 2], 5);
     let c = -1, mieux = Infinity;
-    for (const q of milieu ? [0] : [1, 2, 3, 4]) if (libre(boite(q))) { const m = cache(boite(q)) - (q === a ? 9 : 0); if (m < mieux) { mieux = m; c = q; } }
-    if (c < 0) { avant.delete(nom); if (r) out.push({ nom, x, y, w: 0, c: -1 }); continue; }
-    avant.set(nom, c); const b = boite(c); pris.push(b); out.push({ nom, x: b[0], y: (b[1] + b[3]) / 2, w, c });
+    for (const q of nom.gris || (!r && nom.demi * k > w * (a === 0 ? 0.2 : 0.22) && va(boite(0), 0)) ? [0] : [1, 2, 3, 4]) {
+      const b = boite(q), m = va(b, q) ? cache(b) - (q === a ? 9 : 0) : Infinity; if (m < mieux) { mieux = m; c = q; }
+    }
+    if (c < 0 && !r) return;
+    avant.set(nom, { c, s }); const b = c < 0 ? [x, y, x, y] : boite(c); if (c >= 0) pris.push(b);
+    out.push({ nom, x: b[0], y: (b[1] + b[3]) / 2, w: b[2] - b[0], c, r });
+  };
+  if (gens[0]) prendre(gens[0][0], gens[0][1], FLECHE - 3);
+  if (serre) {
+    const N = villes.sort((a, b) => a.p[0] - b.p[0]), demi = Math.ceil(N.length / 2);
+    for (const c of [-1, 1]) {
+      const col = (c < 0 ? N.slice(0, demi) : N.slice(demi)).sort((a, b) => b.p[1] - a.p[1]), bord = c * (Math.max(...N.map(n => c * n.p[0] + n.demi)) * k + 22);
+      col.forEach((nom, i) => {
+        const w = large(nom), x = c < 0 ? bord - w : bord, y = (i - (col.length - 1) / 2) * 17 - (col[0].p[1] + col[col.length - 1].p[1]) / 2 * k;
+        // la place prise va jusqu'au milieu : les traits y passent
+        pris.push([Math.min(x, 0), y - 8, Math.max(x + w, 0), y + 8]); out.push({ nom, x, y, w, c: 1 });
+      });
+    }
+  } else {
+    villes.forEach(n => nommer(n));
+    signes.map((nom): [Nom, number, Pt] => {
+      const x = nom.p[0] * k, y = -nom.p[1] * k, a = avant.get(nom)?.s; let s = 0, mieux = Infinity, X = 0, Y = 0;
+      // son point d'abord, la place d'avant ensuite ; sinon tout autour (seize directions), au plus près, sans croiser un autre trait
+      for (let i = 0; i < 81; i++) {
+        const r = i && 17 + 9 * Math.ceil(i / 16), dx = r * Math.cos(i * Math.PI / 8), dy = r * Math.sin(i * Math.PI / 8), u = x + dx, v = y + dy, R = ROND + (i === a ? 1 : 4);
+        if (!loin(u, v, R) || !libre([u - R, v - R, u + R, v + R])) continue;
+        const m = i && i !== a ? i + [0.4, 0.6, 0.8].filter(t => !loin(x + dx * t, y + dy * t, 0, traits)).length * 24 : i ? -1 : -2;
+        if (m < mieux) { mieux = m; s = i; X = dx; Y = dy; }
+      }
+      const r: Pt = [x + X, y + Y]; ronds.push([...r, ROND + 1]); prendre(...r, ROND - 2);
+      for (const t of [0, 0.2, 0.4, 0.6, 0.8, 1]) traits.push([x + X * t, y + Y * t, 6]);
+      return [nom, s, r];
+    }).forEach(q => nommer(...q));
   }
+  noms.forEach(n => { if (n.gris) nommer(n); });
   return out;
+}
+/** Les autres joueurs, écartés de ma flèche quand elle les cacherait : la même direction, juste au bord (deux au même endroit : côte à
+ *  côte). Points d'écran ; le résultat suit l'ordre reçu. */
+export function ecarter([mx, my]: Pt, pts: readonly Pt[]): Pt[] {
+  const R = FLECHE + PASTILLE + 1, pris: Pt[] = [];
+  return pts.map(p => {
+    const dx = p[0] - mx, dy = p[1] - my, a = Math.atan2(dy, dx); if (hypot(dx, dy) >= R) return p;
+    for (let t = a; t < a + 6; t += 0.9) { p = [mx + R * Math.cos(t), my + R * Math.sin(t)]; if (pris.every(o => hypot(o[0] - p[0], o[1] - p[1]) > 2 * PASTILLE)) break; }
+    pris.push(p); return p;
+  });
 }
