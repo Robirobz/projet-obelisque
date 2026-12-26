@@ -15,6 +15,7 @@ import { siegesDe } from '@shared/siege';
 import { OSM_REF } from '@shared/map-data';
 import { deBase64, decompresser, lirePaquet, MODELES_PLACE } from '../../src/zones/paquet';
 import { buildLointain } from '../../src/lointain';
+import { riveLoin } from '../../src/decor/rive-loin';
 import { Decor } from '../../src/decor/contexte';
 import { materiauxPalais, palais } from '../../src/decor/palais';
 import { SH } from '../../src/soleil';
@@ -36,7 +37,7 @@ export async function charger(nom) {
 }
 
 // faux canevas : le lointain et les palais de la place se construisent sans navigateur (leurs textures ne sont pas lues ici)
-function faussePage() {
+export function faussePage() {
   const g = new Proxy({}, { get: (_t, k) => k === 'getImageData' || k === 'createImageData' ? (_x, _y, w = 1, h = 1) => ({ data: new Uint8ClampedArray(Math.max(4, w * h * 4)) })
     : k === 'createLinearGradient' || k === 'createRadialGradient' || k === 'createPattern' ? () => ({ addColorStop() {} }) : k === 'measureText' ? () => ({ width: 1 }) : () => {}, set: () => true });
   return { createElement: () => ({ width: 0, height: 0, style: {}, getContext: () => g, addEventListener() {} }) };
@@ -57,7 +58,7 @@ export function place() {
   globalThis.document = faussePage(); globalThis.location = { search: '' };
   try {
     const scene = new THREE.Scene();
-    buildLointain(scene, SH, 0xc4d4e4, OSM_REF.south.bankY, OSM_REF.south.farBankY);
+    buildLointain(scene, SH, 0xc4d4e4, OSM_REF.south.bankY, OSM_REF.south.farBankY); riveLoin(scene);
     const d = new Decor(new THREE.Scene(), null);
     d.skyTex = new THREE.CanvasTexture(document.createElement('canvas')); d.sunDir = new THREE.Vector3(-0.6, 0.5, 0.6).normalize();
     materiauxPalais(d); palais(d);

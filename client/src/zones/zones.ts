@@ -46,7 +46,8 @@ export function variante(base: THREE.Material, d: MatZone, tex: Map<string, THRE
   if (ud.seuilZone) c.alphaTest = ud.seuilZone as number;   // T323 : les feuillages gardent une découpe nette (uniforme, même programme)
   if (d.coul) (c as THREE.MeshLambertMaterial).color.setRGB(d.coul[0], d.coul[1], d.coul[2]);
   // T271 : la feuille de sol monte sur les terrasses mais ne cache jamais le joueur : pas de jumeau tramé, donc aucun programme de plus
-  if (d.base === 'sol') c.userData.devant = false;
+  // T505 : `plein`, le mur qu'on voit derrière celui que la caméra ouvre
+  if (d.base === 'sol' || d.plein) c.userData.devant = false;
   if (d.opac !== undefined && c.transparent) c.opacity = d.opac;
   return c;
 }

@@ -20,6 +20,7 @@ from copies import modele
 from croisee import FeuilleCroisee
 from repere import Repere, RepereLieu, aire_s, bandes, oreilles
 from zones_outils import SH, Maille, ReliefRenvoi, trancher
+from zones_tuileries_statues import grain
 
 CADRE = [-197.0, 134.0, -150.0, 152.0]
 OX, OY = SH[0] * SH[2], SH[1] * SH[2]                                        # ombre au sol d'un mètre de haut
@@ -32,7 +33,7 @@ V_SUD, V_NORD, FIN_S, FIN_N = -128.0, 126.6, -142.6, 146.4                    # 
 
 
 CAVALIER, HAUT_SOCLE = (-62.5, -16.8), 3.25
-PLOMB_L, STATUE = (0.105, 0.112, 0.118), (0.66, 0.60, 0.49)                 # teintes linéaires : plomb du cavalier, pierre des statues
+PLOMB_L, STATUE = (0.105, 0.112, 0.118), (0.47, 0.405, 0.30)                # teintes linéaires : plomb du cavalier, pierre des statues
 # silhouettes des hommes illustres : (vrai scan, tourné vers le soleil ou à l'ombre)
 FIGURES = (('montaigne', 0), ('rude', 0), ('goethe', 0), ('schiller', 1), ('montaigne', 1))
 
@@ -106,7 +107,9 @@ class Louvre:
         # ailes de la place du Carrousel : arcades vers la cour, longues ailes au nord et au sud
         for a, b in (((-88, 84.5), (-88, V_NORD + 1)), ((-88, -85), (-88, V_SUD))): Q = F(a, b, (-140, 0)); P.aile(Q, 0, Q.L, debut=False, fin=False)
         # sud : guichets du Carrousel (trois arches) entre deux pavillons à lanternon
-        T = F((-197, V_SUD), (-88, V_SUD), (0, 0)); Y = lambda u: u + 197
+        # T505 : la galerie continue de l'aile de Flore, que `carrousel` mène jusqu'à x = 1000, puis son retour jusqu'au nu des guichets (contour OpenStreetMap)
+        A, B, C = self.rl.lieu(999.9, -104.2), (-187.0, -111.0), (-186.6, V_SUD - 0.4); Q = F(A, B, (-190, 0)); P.aile_nue(Q, 0, Q.L); Q = F(B, C, (0, -120)); P.aile_nue(Q, 0, Q.L); M(-198, -111.8, -187.2, -145, 21.0)
+        T = F((-186.8, V_SUD), (-88, V_SUD), (0, 0)); Y = lambda u: u + 186.8
         P.aile_nue(T, 0, Y(-167)); P.aile_nue(T, Y(-109), Y(-88)); P.porche(T, Y(-155.4), Y(-119.6), [(Y(c), r, True) for c, _, r in SUD], 15.0, 4.9, 9.4, 10.0); self.dessus_porche(T, Y(-155.4), Y(-119.6), 9.4)
         for a, b in ((-167, -155.4), (-119.6, -109)): self.pavillon_guichet(F((a, V_SUD + 1.7), (b, V_SUD + 1.7), (0, 0)), 6.0)
         # nord : guichets de Rohan (cinq arches)
@@ -228,8 +231,11 @@ class Louvre:
         for p in ([(1.6, 38), (37.8, 37.8), (37.8, 2.4)], [(1.6, -37.8), (37.8, -37.8), (37.8, -2.4)], [(-38, 38), (-1.6, 38), (-20.2, 20.2)], [(-38, -37.8), (-1.6, -37.8), (-20.2, -20.2)], [(-18.4, 18.4), (18, 18.4), (-0.2, 36.0)], [(-18.4, -18.4), (18, -18.4), (-0.2, -36.0)], [(18.4, 18), (18.4, -18), (36.2, 0)]): self.bassin(p)
         # socle du cavalier ; Louis XIV (vrai scan) est une copie à deux niveaux
         x, y = CAVALIER
-        for a, b, z0, z1, c in ((2.75, 1.75, 0, 0.4, GRANIT_C), (2.4, 1.4, 0.4, 0.62, PIERRE), (2.25, 1.25, 0.62, 0.95, PIERRE), (2.05, 1.05, 0.95, 2.75, PIERRE), (2.2, 1.2, 2.75, 2.9, PIERRE), (2.38, 1.38, 2.9, 3.12, PIERRE), (2.1, 1.1, 3.12, HAUT_SOCLE, PIERRE)): F.bloc(x - a, y - b, x + a, y + b, z0, z1, c)
-        for k in (-1, 1): F.bloc(x - 1.6, y + k * 1.06 - 0.02, x + 1.6, y + k * 1.06 + 0.02, 1.25, 2.45, (190, 178, 152), 'sn')
+        # T505 : en pierre de taille du palais (grain, joints), moulures fermées dessous ; le vcFlat uni laissait un jour sous chaque corniche
+        H = PA.Front((x - 1, y - 9), (x + 1, y - 9), (x, y - 20))
+        def dalle(a, b, z0, z1, case='nu', q=None): self.P.bloc(H, 1 - a, 1 + a, -9 - b, -9 + b, z0, z1, case, q or (0, 0, min(1, a / 2.5), min(1, (z1 - z0) / 5)), dessous=True, dos=True)
+        F.bloc(x - 2.75, y - 1.75, x + 2.75, y + 1.75, 0, 0.4, GRANIT_C); dalle(2.4, 1.4, 0.4, 0.62); dalle(2.25, 1.25, 0.62, 0.95); dalle(2.05, 1.05, 0.95, 2.75); dalle(2.2, 1.2, 2.75, 2.9); dalle(2.38, 1.38, 2.9, 3.12, 'corniche', (0, 0.42, 0.9, 1)); dalle(2.1, 1.1, 3.12, HAUT_SOCLE)
+        for k in (-1, 1): self.P.bloc(PA.Front((x - 1.6, y + k * 1.05), (x + 1.6, y + k * 1.05), (x, y + k * 9)), 0, 3.2, 0, 0.05, 1.25, 2.45, 'nu', (0, 0.3, 0.6, 0.52))
         self.solide(x, y, 2.75, 1.75, 'zone-socle', 3.2); self.ombres.append(('b', x, y, 2.0, 1.1, 5.2, 0.6))
         # rond-point : haie en couronne, pyramide inversée sous sa verrière
         k = arc(CENTRE, ILOT - 1.3, 0, 360, 18); [self.haie(a, b) for a, b in zip(k, k[1:])]; PY.inversee(V, F, *CENTRE)
@@ -275,8 +281,8 @@ class Louvre:
             q = [f for f in FIGURES if f[1] == o]; f = q[n % len(q)]; lots[f] += [x, z, -y, math.radians(cap + ((n * 37) % 41 - 20)), round(SC.echelle(f[0]) * (0.97 + 0.02 * (n % 4)), 3)]
         self.statues = (len(fait), len(D)); M, K = [], []
         for (nom, o), poses in lots.items():
-            n = 'homme-%s%s' % (nom, '-o' if o else ''); caps = 90 if o else -90; M += [modele(n, 'vcFlat', statue(nom, 0, o, caps)), modele(n + '-loin', 'vcFlat', statue(nom, 1, o, caps))]; K.append(dict(nom='i-' + n, modele=n, mat='vcFlat', niveaux=[[n + '-loin', 17]], poses=poses))
-        M += [modele('cavalier' + s, 'vcFlat', lambda m, k=k: SC.verser('louis-xiv', m, k, PLOMB_L, 0.55)) for k, s in ((0, ''), (1, '-loin'))]; K.append(dict(nom='i-cavalier', modele='cavalier', mat='vcFlat', niveaux=[['cavalier-loin', 40]], poses=[CAVALIER[0], HAUT_SOCLE, -CAVALIER[1], math.pi, SC.echelle('louis-xiv')])); return M, K
+            n = 'homme-%s%s' % (nom, '-o' if o else ''); caps = 90 if o else -90; M += [modele(n, 'z-statue', statue(nom, 0, o, caps)), modele(n + '-loin', 'z-statue', statue(nom, 1, o, caps))]; K.append(dict(nom='i-' + n, modele=n, mat='z-statue', niveaux=[[n + '-loin', 17]], poses=poses))
+        M += [modele('cavalier' + s, 'z-statue', lambda m, k=k: SC.verser('louis-xiv', m, k, PLOMB_L, 0.55)) for k, s in ((0, ''), (1, '-loin'))]; K.append(dict(nom='i-cavalier', modele='cavalier', mat='z-statue', niveaux=[['cavalier-loin', 40]], poses=[CAVALIER[0], HAUT_SOCLE, -CAVALIER[1], math.pi, SC.echelle('louis-xiv')])); return M, K
 
     # --------------------------------------------------------------- écriture
     def gens(self):
@@ -298,7 +304,9 @@ class Louvre:
         for base, mat, m, coupe in (('mur', 'z-palais', P.soleil, -86.0), ('mur-dos', 'z-palais-dos', P.dos, -86.0), ('mur-ombre', 'z-palais-ombre', P.ombre, None)):
             for q, e in zip(('-place', '-cour'), trancher(m, 'x', coupe)) if coupe else (('', m),): mailles.append(dict(nom='%s-%s%s' % (nom, base, q), mat=mat, m=e))
         textures += PA.textures(); mats += PA.mats(); L = self.L; mailles += [dict(nom=nom + '-horloge', mat='z-palais', m=L.soleil), dict(nom=nom + '-horloge-dos', mat='z-palais-dos', m=L.dos)]
-        mailles += [dict(nom=nom + '-pierre', mat='vcFlat', m=F), dict(nom=nom + '-haies', mat='z-haie', m=self.G)]; textures.append(PY.feuilles()); mats.append(dict(nom='z-haie', base='ajoure', tex={'map': 'haie'}))
+        mailles += [dict(nom=nom + '-pierre', mat='vcFlat', m=F), dict(nom=nom + '-haies', mat='z-haie', m=self.G)]; textures.append(PY.feuilles())
+        # T505 : le matériau lisse des statues du jardin ; `vcFlat` taillait les hommes illustres en facettes à toute distance
+        mats.append(dict(nom='z-statue', base='bois-arbre', tex={'uEcorce': 'grain'})); textures.append(dict(nom='grain', l=256, h=256, c=1, data=grain(), rep=1, aniso=2)); mats.append(dict(nom='z-haie', base='ajoure', tex={'map': 'haie'}))
         M, T, K = V.rendre(nom); mailles += M; textures += T; mats += K
         rond = lambda v: [round(q, 3) for q in v]; pose = lambda L, e=1.0: [v for x, y in L for v in (x, 0.1, -y, 0.0, e)]
         mailles += [modele('lampadaire', 'vcFlat-efface', lampadaire), modele('lampadaire-loin', 'vcFlat-efface', lambda m: lampadaire(m, True)), modele('borne', 'vcFlat', borne)]
