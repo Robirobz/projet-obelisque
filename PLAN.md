@@ -27,7 +27,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
-| T490 | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | `claude/adoring-faraday-yehoyk` |
+| T490 | **Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | `claude/adoring-faraday-yehoyk` |
 | T550 | **Gates open before a car reaches them** (west, Tronchet, Havre): load earlier, no crash on a closed barrier | doing | builder-gameplay | Review of 26 Dec: hit at 50 km/h |
 | T551 | **Boulevard finishing**: visible barrier, ghost building, leaf shreds, cut signs, dresses | doing | builder-visual | Review of 26 Dec |
 | T552 | **Real shops under look-alike signs, whole map** (owner, 26 Dec; `docs/lieux/enseignes.md`): survey and names | doing | builder-visual | Then T553 |
