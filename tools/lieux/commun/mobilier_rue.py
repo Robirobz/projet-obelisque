@@ -30,7 +30,7 @@ def rue(F, solide, mobilier):
     def mat(x, y, vers=1.0):
         """Mât moderne d'acier à huit pans, 7 m, tête plate à diodes tournée vers la chaussée (`vers` : signe en x)."""
         k = 1 if vers > 0 else -1
-        F.prisme(x, y, 0.16, 0.12, 0, 0.5, 7, (96, 102, 106)); F.prisme(x, y, 0.1, 0.06, 0.5, 6.9, 6, (112, 118, 122))
+        F.prisme(x, y, 0.16, 0.12, 0, 0.5, 5, (96, 102, 106)); F.prisme(x, y, 0.1, 0.06, 0.5, 6.9, 5, (112, 118, 122))
         F.bloc(min(x, x + k * 0.75), y - 0.14, max(x, x + k * 0.75), y + 0.14, 6.88, 7.0, (84, 88, 92), 'hbsnoe')
         F.bloc(min(x + k * 0.35, x + k * 0.72), y - 0.1, max(x + k * 0.35, x + k * 0.72), y + 0.1, 6.85, 6.88, (236, 228, 204), 'b')
         solide(x, y, 0.16, 0.16, 'zone-reverbere', 7.0); mobilier.append(['reverbere', round(x, 2), round(y, 2), 0])

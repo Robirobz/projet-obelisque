@@ -6800,6 +6800,27 @@ Les temps viennent de passages alternés sous le verrou, avant la fusion de `mai
 ## T444 (fin) : fusion et départs essayés (26 déc.)
 Essais courts dans Chrome (rendu logiciel, 844 × 390, page construite, `#boucle` pour les crochets) : SE CONNECTER à deux pages sur le serveur local (chacune voit l'autre), sans serveur (message puis solo), JOUER dès son apparition puis marche et MONTER, `tex/` et `zones/` refusés, `tex/` sans réponse (abandon par fichier à 15 s), page cachée 8 s pendant le chargement : aucune erreur de page. JOUER apparaît entre 26 et 63 s selon l'essai (deux pages chargées à la suite pour les plus longs). Limite : B817. `zones/` n'est pas demandé au départ.
 
+## T530 — Grands magasins d'après photos récentes : relevé, conception, construction (26 déc., builder-visual, branche locale `t481-magasins`)
+
+- Première étape seulement : aucun paquet ni code du jeu touché. Relevé et sources : `docs/details-haussmann.md`, section 6 ; écarts, vitrines, enseignes, budget, places des enfants : `docs/lieux/haussmann.md`, T530.
+- **Méthode du relevé** : photos de Panoramax interrogées par boîtes de 44 m (une seule grande boîte est coupée à 1 000 images), vues à 360° redressées sur le plan du front (`y = 1038.1 + 0.2515 (x - 1.7)`), 26 à 52 pixels par mètre. Écart des positions GPS : environ 2 m, d'où ± 15 % sur hauteurs et profondeurs.
+- **Essai** : cinq vitrines, devanture et auvent posés dans la page par un script de sonde, avec les matériaux de la scène. 2 096 triangles de volumes, 874 de silhouettes, 18 de verre et de reflet. À la caméra du jeu : 45 à 83 appels, 68 304 à 130 408 triangles.
+- **Non lancé** : toute suite de rendu ; aucune mesure de temps d'image.
+
+### T530, construction (26 déc.)
+
+- Tâche nommée T481 dans les messages de commit jusqu'à la fusion de `main` (une autre T481 y était déjà).
+- Ce qui est bâti, mesures, limites : `docs/lieux/haussmann.md`, T530. Paquets : `haussmann` v9, `havre` v7, `augustin` v3, `tronchet` v9.
+- **Ordre de construction** : `haussmann` d'abord, puis ses trois voisins, qui recopient des morceaux de lui ; l'inverse aussi quand `facades.py` change (`haussmann` prend `facade-m` dans le paquet de `havre`). Une version de fiche sans son paquet et la zone ne s'ouvre pas, ni celles d'après.
+- **`repli` de `havre`** : `repli-mur-b` et `repli-magasin-ombre` n'existent plus depuis que les magasins récents sont des façades ordinaires ; retirés de la fiche, la règle `catalogue` les réclamait.
+- **Sol hors de `pas`** : au 1/128 m, le trottoir de `tronchet` montait de 1,6 mm au-dessus de celui de la rue Royale (`t383` le refusait) ; les maillages `-sol` gardent leurs cotes au 1/512. Après un changement de `pas`, l'ordre est : les trois voisins, `haussmann`, les trois voisins.
+- **B810 fait** : `havre` v7 est rebâti sur `haussmann` v9, son coin d'angle est à jour.
+- **Triangles** : de 63 279 à moins de 60 000 par les tours et statues allégées, une terrasse de café de moins, des mâts à cinq pans, des contours de silhouettes simplifiés à 2,2 pixels.
+- **Poids téléchargé** : 15 350 988 octets à la première fusion avec `t455-raccord`, limite 15 000 000 ; `pas` { position 128, normal 64, color 64 } et `pas_sol` 4 sur `haussmann`, `havre`, `tronchet` : 14 930 580, avec les cartes des enseignes à 80 de qualité et les `uv` de `haussmann` au 1/4096. **Il reste 69 Ko : le prochain lieu devra d'abord en rendre**.
+- **Couleurs des carreaux sombres** : de loin, leurs voisins clairs de l'atlas déteignaient ; quatre texels de bord recopiés autour de chacun (`MARGE`). La toile du store, presque noire au premier essai, est passée au brun des photos.
+- **Essai** : `client/test/t530-magasins.test.mjs`, 5 cas ; quatre joués sur v8 y échouent, le cinquième (une glace devant chaque enfant) est venu après et porte son témoin.
+- **Non lancé** : suites de rendu, temps d'image, iPhone.
+
 ## T455 — Le boulevard Haussmann s'ouvre vers l'ouest (26 déc., builder-visual, branche locale `t455-raccord`)
 
 Décisions, chiffres et limites : `docs/lieux/augustin.md` et `docs/lieux/haussmann.md`, T455 ; champs de fiche : `docs/lieux/fiche.md`.
@@ -6808,6 +6829,7 @@ Décisions, chiffres et limites : `docs/lieux/augustin.md` et `docs/lieux/haussm
 - **Numéros de façades** : les fronts ajoutés décalaient les tirages de tous les suivants ; `t389` et `t402` l'ont vu (0,50 et 0,65 des sommets communs au lieu de 0,99). `graines` (`brouillon.py`) reprend ceux de la construction d'avant.
 - **`rangees`** (`plan_lieu.py`) fondait un long front en un immeuble quand son plus long mur n'était pas le premier : `fronts_par_immeuble`, par fiche, pour ne pas redessiner les autres lieux.
 - **Fusion** de T444, T456, T458 et T480 dans la branche : `augustin` se charge avec le nouvel écran, sans erreur de page.
+- **Poids total** : 15 083 269 octets téléchargés à la première passe, limite 15 000 000. Champs `pas` et `pas_sol`. **14 951 888 octets à la fin : la marge est mince pour le prochain lieu.**
 - **Poids total** : 15 083 269 octets téléchargés à la première passe, limite 15 000 000. Champs `pas` et `pas_sol`. **14 952 032 octets à la fin : la marge est mince pour le prochain lieu.**
 - **`t426`** : le plafond du boulevard passe de 0,13 à 0,15. Les 14 poses sont tirées à intervalles réguliers dans l'aire ; agrandie, elle en met une à (70 ; 1054), où le paquet v7 donnait déjà 0,1495, contre 0,1301 ici. La façade y change donc un peu vite, avant comme après T455 ; pas corrigé.
 - Pas lancés, sans accord du propriétaire : `regression`, `multi`, `ab`, `perf`, `--impact`, `--profond`.

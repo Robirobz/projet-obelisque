@@ -93,6 +93,8 @@ Règles communes : `CLAUDE.md` ; tâches ouvertes : `PLAN.md` ; tâches finies e
 Le code et les visuels faits dans ce dépôt sont sous licence MIT (`LICENSE`). Ce qui vient de tiers garde sa propre licence, détaillée dans « Crédits » : le plan et le mobilier tirés d'OpenStreetMap (ODbL, dont `shared/map-data.ts` et `tools/map/concorde.json`), les données de la Ville de Paris (ODbL elles aussi, dont `shared/marks-data.ts`, `shared/furniture-data.ts` et `tools/map/data-details/`), les modèles Microsoft Rocketbox (MIT, © Microsoft), les corps, animations et photos en CC0.
 
 ## Crédits
+**Enseignes** — les noms et emblèmes des grands magasins du boulevard Haussmann sont inventés et dessinés pour ce jeu (`tools/lieux/commun/enseignes.py`) : enseignes inventées, sans lien avec des marques existantes.
+
 **Plan de la place** — dimensions et positions (terre-plein, anciens fossés, fontaines, pavillons, balustrades, colonnes rostrales, candélabres, feux, arbres, façades, quai et pont) : © les contributeurs d'OpenStreetMap, données sous licence ODbL (https://www.openstreetmap.org/copyright). Extraction : `tools/map/extract.py` ; le fichier dérivé `shared/map-data.ts` et `tools/map/concorde.json` restent sous ODbL. Le téléchargement brut n'est ni versionné ni embarqué.
 
 **Personnages proches (paquet facultatif, T74) et corps des foules, inclus dans la page (T78)** — modèles Microsoft Rocketbox (https://github.com/microsoft/Microsoft-Rocketbox), Copyright (c) 2020 Microsoft, licence MIT : texte dans `tools/humans/proches/LICENCE-Rocketbox-MIT.md` et, à côté du paquet, `client/public/tex/LICENCE-Rocketbox-MIT.txt`. Les fichiers d'origine ne sont pas dans le dépôt ; `tools/humans/proches/pack.py` les ramène sur nos 22 os et efface les imprimés.

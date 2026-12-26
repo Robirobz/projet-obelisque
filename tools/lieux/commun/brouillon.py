@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 import facade_gare as FG
 import facades as FC
+import devantures as DV
 import maisons as MA
 import opera as OP
 import plan_lieu as PLN
@@ -288,7 +289,7 @@ class Brouillon:
         self.ombre_poly(c, v['haut']); voit = lambda x, y: p.lire(vue, x, y)
         for x, y, h in v.get('tours', []): self.O.boite(x - 3.2, y - 3.2, x + 3.2, y + 3.2, 0, h - 6)                 # pas de solide : le bord de l'aire passe devant le fût
         if v['genre'] == 'opera': self.OP = OP.Opera(Maille(self.FA.soleil.attrs, self.FA.soleil.fixes), *v['axe']); self.murs_sol += self.OP.batir(); return
-        P = GM.grand_magasin(self.EM, c, v, voit); self.murs_sol += P; self.profonds += P
+        P = GM.grand_magasin(self.EM, self.FA, c, v, voit); self.ombres_poly += [(q, 3.4) for q in self.EM.couverts]; self.EM.couverts = []; self.murs_sol += P; self.profonds += P
 
     def fronts_de(self, G):
         """T384 : `style.fronts` [[côté -1 ou 1, début, fin, corniche m, étages, genre, ton]] le long de l'axe de la porte : les maisons de
@@ -867,7 +868,7 @@ class Brouillon:
                 B = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); q = VS.Porte(v['nom']); RA.barriere(Repere(B, q.x, q.y, q.a), *v['barriere']); mailles.append(dict(nom='porte-' + v['nom'], mat='vcFlat', m=B))
                 self.solides = [s for s in self.solides if not self.passe(s['x'], s['y'])]; self.mobilier = [m for m in self.mobilier if not self.passe(m[1], m[2])]
             for a, b in self.st.get('fondre', []):                                # T455 : un petit maillage versé dans un voisin de ton (un appel de moins)
-                K = {e['nom']: e for e in mailles}; VS.joindre(K[b]['m'], K[a]['m'], 'ombre' in a and b.endswith('-dos')); mailles.remove(K[a])
+                K = {e['nom']: e for e in mailles}; VS.joindre(K[b]['m'], K[a]['m'], 'ombre' in a and b.endswith(('-dos', '-magasins2'))); mailles.remove(K[a])
             mailles = [e for e in mailles if e['m'].tri()]
             if 'parent' in self.fiche['catalogue']:                               # la barrière de la porte, 45 cm avant l'aire (docs/lieux/moteur.md)
                 q = self.fiche['catalogue']; B = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); g = self.s['gorge']
@@ -875,7 +876,7 @@ class Brouillon:
         if 'parent' in self.fiche['catalogue']: VS.elaguer(nom, mailles); mailles = [e for e in mailles if e['m'].tri()]
         for e in mailles:
             e['plans'] = 1; f = e['mat'] in ('z-ajoure', 'z-feuilles'); pas = {'position': 64 if f else 512, 'normal': 128, 'uv': 2048 if f else 8192, 'color': 64 if f else 256}
-            if not e['nom'].startswith('repli-'): pas = {k: min(v, self.st.get('pas', {}).get(k, v)) for k, v in pas.items()}      # T455 : ce qui vient du voisin garde ses sommets, comparés aux siens
+            if not e['nom'].startswith('repli-') and not e['nom'].endswith('-sol'): pas = {k: min(v, self.st.get('pas', {}).get(k, v)) for k, v in pas.items()}      # T455 : ce qui vient du voisin garde ses sommets, comparés aux siens ; le sol aussi, pour ne pas faire de marche à une porte
             for k, v in e['m'].a.items():
                 if k in pas: e['m'].a[k] = (np.round(np.asarray(v) * pas[k]) / pas[k]).tolist()
         for t in textures if 'pas_sol' in self.st else []:                         # T455 : clarté du sol par paliers plus larges, le grain du shader les couvre
@@ -895,6 +896,7 @@ class Brouillon:
         """T385 : maillages, copies et façades notées, du repère du lieu à celui du jeu. Les modèles restent dans le leur."""
         for e in mailles:
             if not e.get('modele'): self.rl.maille(e['m'])
+            if e['mat'] == 'z-vitrine': e['m'].a.pop('normal'); e['m'].attrs.pop('normal')      # les nappes de la place n'ont pas de normales
         for c in copies: c['poses'] = [round(v, 4) for v in self.rl.poses(c['poses'])]
 
     def garees(self):
@@ -941,7 +943,7 @@ class Brouillon:
             textures.append(dict(nom='atlas', l=1024, h=FE.H_AT, c=0, data=FE.atlas()[0], rep=1, aniso=4, srgb=1, type='image/webp')); mats.append(dict(nom='z-ajoure', base='ajoure', tex={'map': 'atlas'}))
         if self.EM.rasant.tri():                                                  # T386 : grands magasins ; leur relief et le mobilier dans les mêmes blocs, trois appels de moins
             n = self.F.n(); self.F.idx += [i + n for i in self.V.idx]; [v.extend(self.V.a[k]) for k, v in self.F.a.items()]; couper(self.F, 'volumes', 'vcFlat')
-            couper(self.EM.rasant, 'magasins', 'z-magasin'); mailles += [dict(nom=nom + k, mat='z' + k, m=m) for k, m in (('-magasin-soleil', self.EM.soleil), ('-magasin-ombre', self.EM.ombre)) if m.tri()]; textures += AM.textures(); mats += GM.mats()
+            couper(self.EM.rasant, 'magasins', 'z-magasin'); mailles += [dict(nom=nom + k, mat='z' + k, m=m) for k, m in (('-magasin-soleil', self.EM.soleil), ('-magasin-ombre', self.EM.ombre)) if m.tri()]; textures += [*AM.textures(), DV.texture()]; mats += [*GM.mats(), DV.MATIERE]; mailles.append(dict(nom=nom + '-verre', mat='z-vitrine', m=self.EM.verre, ordre=1))
         else: couper(self.F, 'mobilier', 'vcFlat', portee=200); couper(self.V, 'volumes', 'vcFlat')
         if self.OP: mailles.append(dict(nom=nom + '-opera', mat='z-mur-opera', m=self.OP.M)); textures += OP.textures(); mats += OP.MATS      # T452
         if self.EA.eau.tri():
