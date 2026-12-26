@@ -6910,6 +6910,14 @@ Page construite, vrai chargement en Chrome logiciel (100 s) : 42 phrases passée
 
 **Vu** à 568 × 320, 667 × 375 et 932 × 430 : à pied, en voiture, rue Royale, boulevard Haussmann, en ligne à deux, aux deux échelles ; nuit, Noël et retour : bouton caché puis rendu. **Non vérifié** : iPhone (netteté à 2 px par point, encoches réelles, fluidité pendant un pincement), suites de rendu (`hud`, `regression`, `multi`…).
 
+## T490 — Le bas des Champs-Élysées (26 déc., builder-visual, branche `claude/champs-elysees`)
+**Lieu.** `champs` v1 : l'avenue de la place à la place Clemenceau, les jardins des deux côtés, l'avenue Winston-Churchill entre le Petit et le Grand Palais, posés à l'emprise du relevé (`palais.py`). Détail : `docs/lieux/champs.md`.
+
+**Lointain.** L'ouest est découpé en trois pièces remplaçables sans changer un tirage ; les faux îlots de l'avenue deviennent des massifs ; le pont à pylônes passe de x -420 à -509.
+
+**Essais.** `lieu.mjs champs` : 21 règles tenues. `champs.test.mjs` : aller et retour en voiture. **Non vérifié** : iPhone, temps d'image, photos des palais.
+
+**Après la fusion de `main` (T455, `augustin` ouvert).** `augustin` garde le niveau 6 ; `champs` prend `proto` 7, `ZONES_PROTO` 7. Paquets : 14,84 → 16,27 Mo téléchargeables, plafond de 15 Mo dépassé, à décider par le propriétaire.
 ## T510 — intégration des PR #224 et #232 (26 déc.)
 
 - #224 fusionnée sans conflit, puis #232 : cinq conflits (CLAUDE.md, decor/noel.ts, jeu-domaines.test.ts, stade.test.ts, tuileries-stade.md), tous résolus sur la version de #232. La fusion automatique avait défini `auSol` deux fois dans decor/stade.ts : une seule gardée. Arbre obtenu identique à celui de #232, qui contient donc les corrections de #224.
@@ -7087,3 +7095,9 @@ Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à 
 - Mesures : 47 759 → 50 837 triangles, 37 → 39 appels, 1 541 168 → 1 776 560 octets, 20,0 → 23,6 Mio. Feuille 1024 × 624, 139 024 octets. Paquet identique en deux constructions ; `haussmann`, `havre`, `augustin` rebâtis avec le code partagé modifié : identiques à ceux de Git.
 - Façade ordinaire comptée avant les tirages : le rez-de-chaussée d'une maison à commerce est tiré dans des maillages jetés, pour garder les étages au même hasard.
 - Non vérifié : temps d'image, `regression`, noms à l'INPI, vrai iPhone.
+## T561 — Champs-Élysées : liste des édifices notables (26 déc., builder, branche `t561-champs`)
+
+- `notables.json` : les 39 candidats, plus l'Arc de triomphe, le dôme des Invalides et la statue de Churchill (au sud de la berge du jeu) à la main. Rangs corrigés : pavillons des jardins et statues au rang 2, jardins, ports et hôtels cachés au rang 3.
+- Vu en jeu : 31 vues de `lieu.mjs champs --vue` (rendu logiciel) ; en vrai : Panoramax, vues à 360° recadrées vers l'édifice. Détail et écarts : `docs/lieux/champs.md`.
+- Place du paquet v1, mesurée : 1 920 360 octets sur 2 097 152 (reste 8 %), 54 379 triangles sur 60 000 au pire (9 %), 36 appels sur 40, textures 17,0 Mio sur 24. Les coûts de la liste sont des estimations.
+- Aucun dessin, aucun paquet rebâti. Suites de rendu non lancées.
