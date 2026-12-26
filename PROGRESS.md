@@ -7090,6 +7090,19 @@ Au tiers (±30 %) et aux deux tiers (±25 % ou 2 s), les douze chargements « ap
 - Tests : `zones-chaine.test.mjs`, « reprise au dernier lieu » (5) ; sur le code de la PR #236, 3 échouent ; chaque correctif retiré seul en fait échouer au moins un.
 **Mesures.** 1 051 544 octets, 35 953 triangles au pire, 21 appels, textures 14,0 Mio. Vue entière à la caméra de jeu : 22 à 44 appels, 50 000 à 78 000 triangles. Avant que `parent` soit dans la fiche, le regard vers l'ouest dessinait aussi la place (82 appels, 191 560 triangles) ; à remesurer au raccord, où `sansPlace` agit. Temps d'image : non mesuré. iPhone : non vérifié.
 
+## T499 : du jardin des Tuileries à la cour Carrée, livraison 1 du Louvre (26 déc.)
+
+- **Images de voisins.** `tools/lieux/commun/vue_lointaine.py` découpe le paquet voisin : seuls les triangles vus d'une liste de poses (12 px au moins), feuilles d'images réduites par 4, arbres en cartes. `carrousel` montre ainsi le palais et la pyramide, `louvre` l'arc, ses arbres et, par le passage de l'Horloge, la cour Carrée (704 triangles une fois les deux porches opaques posés, 4 258 sans), `carree` la cour Napoléon.
+- **`horizon`.** Peindre le jardin et la ville dans le paquet de `carrousel` (97 % de ses octets) était impossible : la ville lointaine et le jardin de loin de la place restent dessinés derrière la chaîne quand la place part ; le paquet ne porte que l'obélisque.
+- **Chargement à 140 m** (`LARGE`, `cycle.ts`) dans la chaîne ouverte : à 60 m, le palais aurait remplacé son image en pleine vue, à taille triple.
+- **Porte du jardin.** Bordure ouverte sur la Grande Allée (|y| ≤ 13,5) ; sol coupé à x = 590, la suite en `loin-carrousel-*`, que `carrousel` remplace. Ses ifs et haies du bout y sont : dessinés une seule fois.
+- **Fusion avec main.** `ZONES_PROTO` 7 pour les trois lieux (6 est Saint-Augustin) ; `zonesDuLieu` (T531) lit les portes en graphe de T500.
+- **Carte du joueur.** « Jardin du Carrousel », « Cour Napoléon », « Cour Carrée » ; signes `arc`, `pyramide` et `gare` : la gare Saint-Lazare devient un repère, son nom n'avait plus de place à l'ouverture depuis que la carte va jusqu'à la cour Carrée. Marges du cadre 22 et 54 px (26 et 40 avant). À 568 × 320 et 667 × 311, un nom (place Saint-Augustin) passe sous un bouton à l'ouverture.
+- **Essai de la vraie chaîne** (`t499-chaine.test.mjs`, 9 cas) : vrais catalogue, aires, solides et noms de maillages ; témoins : sans `horizon`, ville et jardin de loin manquent ; bornes ôtées, une voiture entre dans la cour Napoléon.
+- **Parcours au clavier**, page construite, rendu logiciel : aller et retour sans arrêt ; appels et triangles relevés tous les douze pas et sur huit caps à chaque porte. Porte du jardin 105 et 257 000 ; x = 760, 105 et 274 000 ; x = 778, 50 et 81 000 ; porte de la place 63 et 112 000 ; porte de l'Horloge 60 et 117 000 ; cour Carrée 63 et 116 000. Dans ces sondes l'horloge du jeu va plus vite que la vraie : la porte y attend 1 à 3 s le chantier ; temps réel sur iPhone non vérifié.
+- `t492-scans` était déjà vert (24 sur 24) : rien à corriger dans `schiller`.
+- Non fait : temps d'image, nuit, multijoueur, iPhone.
+
 ## T502 : rue de Rivoli, étape 1 (26 déc.)
 
 - **Deux lieux, un module.** `rivoli` (rang 11) et `rohan` (rang 12, parent `rivoli`, lien avec `louvre` au passage du milieu des guichets), hors jeu. Un front d'immeuble est un `Pan` d'une chaîne : toute pièce en saillie (balcon, corniche, comble) ou en retrait (galerie) se coupe sur la bissectrice de l'angle, ce qui donne sans cas particulier l'angle de Castiglione, en biais, et la place des Pyramides, dont les arcades tournent quatre fois. Travées de 3,6 m, ajustées à l'îlot (3,755 m sur le plus court).
