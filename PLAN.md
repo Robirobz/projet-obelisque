@@ -28,7 +28,6 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 |---|---|---|---|---|
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T455 | **Join `augustin` to the boulevard**, then its façades, church and life | review | builder-visual | Playable on foot and by car through a low barrier; NW corner of the crossing stays shut. `haussmann` v8 (59,889 triangles, 40 calls: full), `augustin` v2 (57,420, 34; bytes 99 %), `tronchet` v8. `ZONES_PROTO` 6: closed online until the server is redeployed. Not verified: iPhone, frame time, night, multiplayer. Estimated: army building's façade, tree tints. `docs/lieux/augustin.md` |
-| T455 | **Join `augustin` to the boulevard**, then its façades, church and life | doing | builder-visual | After T451, T452 and T454 |
 | T481 | **Department stores from recent photos**: survey, then façades, look-alike signs and lit windows one can look into (owner, 26 Dec) | doing | builder-visual | Survey now, build after T455 (`haussmann` is full) |
 | T482 | **Children looking at the windows** (owner, 26 Dec); hits and cars reach them like anyone, they get back up | doing | builder-visual | Placed with T481 |
 | T471 | **City map** (owner, 26 Dec): an icon beside the emote button opens a map of every playable place, the rest of Paris greyed, to find one's way | todo | builder-visual | After T444 is on `main` |
