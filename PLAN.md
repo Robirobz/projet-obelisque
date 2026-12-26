@@ -30,7 +30,6 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T557 | Real shops: Havre done (`havre.md`); then other places | doing | builder-visual | |
 | T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
 | T505 | **Louvre: fixes of review 1**: `louvre.md`; left: the tree (B874) | review | builder-visual | |
-| T557 | Real shops: Havre, then the other places | doing | builder-visual | |
 | T566 | Real shops: rue Royale and Madeleine (`docs/lieux/commerces.md`) | doing | builder-visual | |
 | T558 | **Notables around the square** (T555): US embassy, Rivoli front, Saint-Florentin, Orsay, Invalides | doing | builder-visual | East corners after PR #252 |
 | T559 | **Split `haussmann`**, then Société générale seat, Lafayette Maison | doing | builder | |
