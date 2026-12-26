@@ -126,8 +126,11 @@ def partager(nom, brut):
     verser('platanes', (morceau(H[''], g), morceau(H[''], ~g)), 'z-feuilles', plans=1)
     for k in ('-no', '-ne'): verser('platanes' + k, (vide(H[k]), H[k]), 'z-feuilles', plans=1)
 
+    # T566 : les commerces, chacun déjà dans son lieu ; leur relief rejoint le mobilier, l'autre lieu n'en garde que des aplats
+    for i, n in enumerate(('royale', 'madeleine')): joindre(next(e['m'] for e in parts[i] if e['nom'] == n + '-mobilier'), brut['BQ'][n].V)
+    bq_mailles, bq_textures, bq_mats = brut['BQ'][nom].rendre(nom); autre = 'madeleine' if rue else 'royale'
     A = np.array(brut['poses']).reshape(-1, 5); y = -A[:, 2]; d = (y - PORTE_Y) * (-1 if rue else 1); poses = A[d > -PRES]      # les miens, et ceux du voisin tout près de la porte
-    mailles = parts[moi] + lointain(brut, nom, parts[moi], parts[lui], VERS_PLACE if rue else VERS_RUE, 'loin-madeleine' if rue else 'repli-royale', [(a[0], -a[2], a[4]) for a in A[d <= -PRES]])
+    mailles = parts[moi] + bq_mailles + lointain(brut, nom, parts[moi], parts[lui] + [dict(nom=autre + '-commerces', mat='vcFlat', m=brut['BQ'][autre].loin)], VERS_PLACE if rue else VERS_RUE, 'loin-madeleine' if rue else 'repli-royale', [(a[0], -a[2], a[4]) for a in A[d <= -PRES]])
     if not rue: mailles += brut['LOIN']
     mailles += [dict(nom=n, mat='z-platane', m=m, modele=True) for n, m in brut['BOIS']]
     textures, mats = facades(brut['FA'], not rue), brut['FA'].mats()
@@ -140,10 +143,10 @@ def partager(nom, brut):
                 dict(nom='pierre-m', l=2, h=2, c=4, data=bytes((0, 235, 0, 255)) * 4, rep=1, aniso=1),
                 dict(nom='feuilles', l=PL.L_AT, h=PL.H_AT, c=0, data=PL.atlas()[0], rep=0, aniso=4, srgb=1, type='image/webp'),
                 # T302 (B636) : écorce de platane tirée d'une photo CC0, lue par le bois de la place à la place de sa tuile de sillons
-                dict(nom='ecorce-platane', l=PL.COTE_EC, h=PL.COTE_EC, c=1, data=PL.ecorce(), rep=1, aniso=4)]
+                *bq_textures, dict(nom='ecorce-platane', l=PL.COTE_EC, h=PL.COTE_EC, c=1, data=PL.ecorce(), rep=1, aniso=4)]
     gris = {'map': 'eglise', 'roughnessMap': 'pierre-m', 'metalnessMap': 'pierre-m'}
     # `sel` : un champ que la page ne lit pas ; le changer quand le base64 du paquet contient par hasard un nom que docs.mjs interdit
-    mats = [dict(nom='z-sol', base='sol', tex={'map': 'sol', 'groundC': 'sol-c', 'matMask': 'sol-m'}, sel=F.fiches()[nom]['paquet'].get('sel', 1)),
+    mats = [dict(nom='z-sol', base='sol', tex={'map': 'sol', 'groundC': 'sol-c', 'matMask': 'sol-m'}, sel=F.fiches()[nom]['paquet'].get('sel', 1)), *bq_mats,
             dict(nom='z-bordure', base='bordure', tex={'solCarte': 'sol'}), dict(nom='z-peinture', base='peinture', tex={'solCarte': 'sol', 'matMask': 'sol-m'}), *mats,
             dict(nom='z-eglise', base='t38-vitres', tex=dict(gris), coul=[1.22, 1.19, 1.14]), dict(nom='z-eglise-dos', base='t38-vitres', tex=dict(gris), coul=list(RENVOI)),
             dict(nom='z-feuilles', base='ajoure', tex={'map': 'feuilles'}), dict(nom='z-platane', base='bois-arbre', tex={'uEcorce': 'ecorce-platane'}, uni={'uEcHaut': PL.HAUT_EC})]

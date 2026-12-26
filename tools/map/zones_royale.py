@@ -21,6 +21,9 @@ from facades import RENVOI, Facades, haut_maison, maisons_tirees  # noqa: E402  
 from sol_rue import DALLE, ENROBE, ENROBE_Z, PARVIS, PAVE  # noqa: E402
 from mobilier_rue import deux_roues, poseur, rue  # noqa: E402  (tools/lieux/commun)
 import raccord as RA  # noqa: E402  (tools/lieux/commun)
+import boutiques_luxe as BL  # noqa: E402  (tools/lieux/commun)
+import fiches as F_  # noqa: E402  (tools/lieux/commun)
+import malesherbes as MB  # noqa: E402  (tools/lieux/commun)
 
 RUE, Y_BORD, Y_BLOC = 11.4, 172.0, 194.84        # demi-largeur entre les palais, bord de la place, fin des palais (palais.ts)
 H_PAL = 24.0                                      # hauteur des palais
@@ -70,6 +73,15 @@ def arbres_place():
     return [(x, float(y)) for x in (-47.5, -38.0) for y in np.arange(510.0, 631.0, 9.5)] + [(x, float(y)) for x in (37.8, 46.7) for y in np.arange(506.0, 631.0, 9.5)]
 
 
+def commerces(FACADES, poser_solide, O):
+    """T566 : les commerces des fiches de `royale` et de `madeleine`, et le front de chacun : [(façade, ses commerces)]. Un porche ouvre son front."""
+    R = BL.Rue(O, {n: F_.fiches()[n]['paquet']['style']['commerces'] for n in ('royale', 'madeleine')}, REBOND, poser_solide, (199.0, 352.0)); r = []
+    for q in FACADES:
+        x0, y0, x1, y1, nx, ny = q[:6]; cote = 'm' if (x0, y0) == MB.DEPART else '' if max(abs(x0), abs(x1)) > 65 or q[6] == 'P' else 'e' if nx < -0.9 else 'o' if nx > 0.9 else 's' if ny > 0.9 and y0 > 400 else 'n' if ny < -0.9 and y0 > 600 else ''
+        r.append(R.sur(cote, x0, y0, x1, y1) if cote else [])
+    return R, r
+
+
 def port(x, y):
     """Rotation et échelle d'un platane, d'après sa place."""
     h = (int(x * 7.3) * 31 + int(y * 5.1) * 17) % 100 / 100; return round(h * 6.283, 3), round(0.92 + 0.34 * ((h * 7.3) % 1), 3)
@@ -100,8 +112,11 @@ def construire(S):
                     (s * xs, Y1, s * xs, T0, -s, 0, 'S', 2, g, (0, 1)), (s * xs, T0, s * (xs + FOND), T0, 0, 1, 'S', 1, 0, (1, 0)),   # rue au sud, flanc de la rue Saint-Honoré
                     (s * xn, T1, s * (xs + FOND), T1, 0, -1, 'N', 1, 0, (1, 0)), (s * (xs + FOND), T0 - 5, s * (xs + FOND), T1 + 5, -s, 0, 'N', 0, 0, (0, 0)),
                     (s * xn, T1, s * xn, FIN, -s, 0, 'N', 2, 2 + g, (1, 1)), (s * xn, FIN, s * px, FIN, 0, 1, 'N', 1, 0, (1, 0)),
-                    (s * px, FIN, s * px, PY, -s, 0, 'N', 2, 4 + g, (0, 0))]
+                    *([(s * px, FIN, s * px, PY, -s, 0, 'N', 2, 4 + g, (0, 0))] if s > 0 else [(-px, FIN, -px, MB.OUVERT[0], 1, 0, 'N', 2, 4, (0, 0)), (-px, MB.OUVERT[1], -px, PY, 1, 0, 'N', 2, 8, (0, 0))])]   # T566 : le boulevard Malesherbes débouche à l'ouest
     FACADES += [(-PLACE_X[0], PY, -FRONT_N[0], PY, 0, -1, 'N', 2, 6, (0, 0)), (FRONT_N[1], PY, PLACE_X[1], PY, 0, -1, 'N', 2, 7, (0, 0))]
+    BIAIS = [(*q[:6], 'N', q[6], q[7], (0, 0)) for q in MB.fronts()]
+    for q in BIAIS:
+        if math.dist(q[:2], q[2:4]) < 200: MB.occulter(O, *q[:6], 21.0)
     for x0, y0, x1, y1, nx, ny, genre, _, graine, _ in FACADES:
         L = math.hypot(x1 - x0, y1 - y0); tx, ty = (x1 - x0) / L, (y1 - y0) / L
         if genre == 'S': FA.occulter(x0, y0, x1, y1, nx, ny, H_S, F_S, REC_S)
@@ -113,9 +128,12 @@ def construire(S):
     # l'église a son maillage : dos à elle (regard vers la place, où chaque triangle compte), elle sort du champ et n'est pas dessinée
     E = G.Sculpte(O, FA.soleil.attrs, FA.soleil.fixes)
 
-    for q in FACADES: FA.rangee(*q, maisons=maisons(q[1], math.hypot(q[2] - q[0], q[3] - q[1]), q[6], q[8]) if q[6] != 'S' else None)
     solides, mobilier, PARTERRES = [], [], []
-    solide = poseur(solides)
+    solide = poseur(solides); FACADES += BIAIS; BQ, SUR = commerces(FACADES, solide, O); FA.bois = (BL.PLEINES, BL.Z_BOIS)
+    for q, L in zip(FACADES, SUR):
+        murs = [FA.soleil, FA.dos, FA.ombre, FA.soleil_b, FA.dos_b, FA.ombre_b, FA.P, FA.F]; n = [m.n() for m in murs]; FA.vitrines, FA.baies = L, []; FA.rangee(*q, maisons=maisons(q[1], math.hypot(q[2] - q[0], q[3] - q[1]), q[6], q[8]) if q[6] != 'S' else None)
+        if q in BIAIS: MB.tirer(murs, n)
+        if L: BQ.poser(*q[:6], L, FA.baies, q[6] == 'S')
     MR = rue(F, solide, mobilier)
     reverbere, borne, jardiniere, corbeille, kiosque, colonne, banc, feu, potelet, cone = (
         MR.reverbere, MR.borne, MR.jardiniere, MR.corbeille, MR.kiosque, MR.colonne, MR.banc, MR.feu, MR.potelet, MR.cone)
@@ -156,13 +174,17 @@ def construire(S):
     m = dans(rect(RAMPE[0], RAMPE[4], RAMPE[1], ESP_Y1)); Fe.rgb[m] = ENROBE; Fe.masque[m] = (0, 0, 255, 0)   # T302 : voie de service du parc souterrain
     SR.caniveaux(Fe, ARETES)
     pied = lambda *a: SR.pied(Fe, *a)                                            # pied des façades et du podium assombri (contact)
-    for x0, y0, x1, y1, nx, ny, *_ in FACADES: pied(x0, y0, x1, y1, nx, ny)
+    for x0, y0, x1, y1, nx, ny, *_ in FACADES:
+        if min(abs(nx), abs(ny)) < 1e-3: pied(x0, y0, x1, y1, nx, ny)
     for s in (-1, 1): pied(s * G.PODIUM_X, G.MARCHES_Y0, s * G.PODIUM_X, 2 * G.CY - G.MARCHES_Y0, s, 0)
     pied(-G.PODIUM_X, G.MARCHES_Y0, G.PODIUM_X, G.MARCHES_Y0, 0, -1, 1.0, 0.82); pied(-G.PODIUM_X, 2 * G.CY - G.MARCHES_Y0, G.PODIUM_X, 2 * G.CY - G.MARCHES_Y0, 0, 1, 1.0, 0.82)
     Fe.bruit(9.0, 0.04, 11); Fe.bruit(2.6, 0.022, 12)
     Fe.rgb *= (1 + (CLARTE - 1) * np.clip((Fe.y - CLARTE_Y[0]) / (CLARTE_Y[1] - CLARTE_Y[0]), 0, 1))[..., None]
     util = (Fe.y <= PY + 3) & (np.abs(Fe.x) < 82)
     Fe.ombre[util] = O.a_l_ombre(Fe.x[util], Fe.y[util], 0.0) * (1 - REBOND)
+    for q in BQ.lieux.values():                                                  # T566 : l'ombre des stores sur le trottoir
+        for e in q.E.values():
+            for c in e.couverts: m = dans(c); Fe.ombre[m] = np.maximum(Fe.ombre[m], 0.45)
     SR.enrobe_grenu(Fe, ENROBE, ENROBE_Z)
     plein, demi, masq = Fe.plans()
     # T284 : luminance par pas de 3, comme le jardin (le grain au texel de l'enrobé ne se comprime pas : 292 ko de moins)
@@ -170,8 +192,10 @@ def construire(S):
 
     sol = Maille({'position': 3, 'normal': 3, 'uv': 2})
     def nappe(poly, z, dx=0.0): sol.face([(x, y, z) for x, y in poly], (0, 0, 1), uv=[Fe.uv(x + dx, y) for x, y in poly])
-    for x0, y0, x1, y1, nx, ny, genre, *_ in FACADES:
-        if genre != 'P': FA.fonds(sol, Fe.uv(*FOND_MUR), x0, y0, x1, y1, nx, ny)
+    for (x0, y0, x1, y1, nx, ny, genre, *_), L in zip(FACADES, SUR):             # T566 : derrière les vitrines ; un porche le coupe
+        if genre == 'P' or min(abs(nx), abs(ny)) > 1e-3: continue
+        t = [q for q in L if q[2] == 'passage']; lg = math.dist((x0, y0), (x1, y1)); e = lambda s: (x0 + (x1 - x0) * s / lg, y0 + (y1 - y0) * s / lg)
+        for a, b in (((0, t[0][0] + 0.6), (t[0][1] - 0.6, lg)) if t else ((0, lg),)): FA.fonds(sol, Fe.uv(*FOND_MUR), *e(a), *e(b), nx, ny, *((1.75,) if L else ()))
     def dalle(x0, y0, x1, y1, z):
         """Rectangle de sol. Au-delà de `PLI_Y` la feuille repliée n'a pas |x| < `PLI_X` (c'est la rue, 344 m plus au sud) : sous
         l'église rien n'est posé, et derrière elle le sol lit la feuille décalée d'une demi-largeur vers le dehors."""
@@ -190,6 +214,7 @@ def construire(S):
         if g == 'c': lue(sol, poly, SLAB_H, lambda x, y: (x + math.copysign(PLI_X, x), NORD_Y + 0.6 + (y - NORD_Y) * 0.35))
         elif len(poly) == 4: dalle(poly[0][0], poly[0][1], poly[2][0], poly[2][1], SLAB_H)
         else: nappe(poly, SLAB_H)
+    MB.sol(lambda poly, uv: sol.face(poly, (0, 0, 1), uv=[Fe.uv(*q) for q in uv]))
     xsw, xse = SW + FOND, SE + FOND
     dalle(-RUE, Y_BORD, RUE, Y1, 0); dalle(-SW, Y1, SE, T0, 0); dalle(-xsw, T0, xse, T1, 0); dalle(-NW, T1, NE, FIN, 0); dalle(-PLACE_X[0], FIN, PLACE_X[1], NORD_Y - 4.0, 0)
     xb = BOUCHE + PAN
@@ -266,7 +291,7 @@ def construire(S):
     for y, lg in ((524.0, 10.0), (542.0, 10.0), (566.0, 6.0), (590.0, 6.0), (612.0, 6.0)): banc(-42.7, y, lg)
     for y in (512.0, 526.0): banc(42.4, y, 6.0)
     for (y0, y1), t in zip(((540, 546), (557, 571), (574, 581), (584, 599), (601, 616)), ((46, 104, 78), (176, 44, 44), (46, 104, 78), (212, 160, 60), (46, 104, 78))): CO.hutte(40.2, y0, 44.5, y1, t)
-    for s, y0, y1, t in ((1, 512.0, 528.0, (168, 36, 42)), (1, 584.0, 598.0, (30, 92, 72)), (-1, 526.0, 540.0, (30, 92, 72)), (-1, 590.0, 604.0, (168, 36, 42))): CO.terrasse(COTES[s]['px'], s, y0, y1, t)
+    for s, y0, y1, t in ((1, 563.0, 579.0, None), (1, 583.0, 599.0, None), (-1, 564.6, 575.0, None)): CO.terrasse(COTES[s]['px'], s, y0, y1, t)
     for x, y in ((-10.0, 226.0), (10.6, 281.0), (-10.0, 333.0), (-14.8, 386.0), (15.8, 430.0), (-49.1, 522.0), (49.1, 552.0), (49.1, 600.0), (-49.1, 604.0)): corbeille(x, y)
     kiosque(-44.0, 512.0); kiosque(44.0, 630.0); colonne(-30.0, 460.0); colonne(36.0, 460.0); colonne(-39.6, 641.5)
     # T302 : le nord de l'église, d'après OpenStreetMap (relevé du 25 déc., repère du jeu) : deux candélabres au bord de la dalle
@@ -300,6 +325,9 @@ def construire(S):
     for x, y, z, k, g in PARTERRES:                                              # parterres du palier de l'église : vus des deux côtés
         CO.touffe(x, y, z, 0.7, 0.36, k, (0, -1), 1, True); CO.gerbe(x, y, z + 0.02, 0.66, 0.44 + 0.1 * (k % 3), k, g, (0, -1), True)
     for q in BOUQ: HOUP['-no' if q[0] < 0 else '-ne'].fleur(*q)
+    for x, y in MB.arbres():                                                     # T566 : le boulevard ; ni solide ni bois : on n'y va pas
+        rot, ech = port(x, y); HOUP['-no'].arbre(x, y, rot, ech); F.prisme(x, y, 0.26 * ech, 0.16 * ech, 0, 5.6 * ech, 5, (158, 150, 130))
+    V.chaines(F, solide, cone, -PLACE_X[0] - 0.3, MB.OUVERT[0] + 0.6, MB.OUVERT[1], 3.6, 0.6); MB.eglise(F)
     BOIS = PL.bois()
 
     # T383 : la rue Tronchet vue de loin, tant que son paquet n'est pas dessiné, et la barrière de sa porte. Son sol relit la rue Royale au
@@ -309,4 +337,4 @@ def construire(S):
         lue(m, rect(x0, y0, x1, y1), z, lambda x, y: (u[0] if x == x0 else u[1], v0 + (y - y0)))
     LOIN = RA.rue_loin('tronchet', O, sol_tronchet, REBOND, 712.0, (-28.0, 28.0, 975.0))
 
-    return dict(solides=solides, dallages=[poly for poly, _ in DAL], mobilier=mobilier, poses=poses, sol=sol, bord=bord, peint=peint, FA=FA, F=F, E=E, HOUP=HOUP, RANGS=RANGS, BOIS=BOIS, LOIN=LOIN, sheet=(plein, demi, masq), Fe=Fe, O=O)
+    return dict(solides=solides, dallages=[poly for poly, _ in DAL], mobilier=mobilier, poses=poses, sol=sol, bord=bord, peint=peint, FA=FA, F=F, E=E, HOUP=HOUP, RANGS=RANGS, BOIS=BOIS, LOIN=LOIN, sheet=(plein, demi, masq), Fe=Fe, O=O, BQ=BQ.lieux)

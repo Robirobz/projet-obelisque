@@ -159,7 +159,7 @@ class Boutiques:
             q = BOUTIQUES[cle]; fond, _, _, P = garnir(q)
             for n in [fond, *P]: T[n] = toutes[n]
             if q['dr']: T[q['dr']] = np.asarray(ER.drapeau(q['dr'], COTE_DR)), 0.6, 0.6, None
-            if q['ens']: h = H_ENS if q['rang'] != 'T' else H_ENS_T; T['ens-' + q['ens']] = np.asarray(ER.peindre(q['ens'], h, round(h * min(self.prop(cle), (b - a - self.marge(cle)) / (0.44 if q['store'] else 0.62))))), 1, 1, None
+            if q['ens']: h = H_ENS if q['rang'] != 'T' else H_ENS_T; T['ens-' + q['ens']] = np.asarray(ER.peindre(q['ens'], h, round(h * self.rapport(cle, a, b)))), 1, 1, None
         # 2 texels de bord recopiés, 5 aux deux bouts d'une enseigne : de loin, un carreau prenait la couleur de son voisin, et le fond tiré jusqu'aux piles se rayait
         self.images = {n: (np.pad(q[0], ((2, 2), (b, b), (0, 0)), 'edge') if q[3] is None else q[0], (b, 2) if q[3] is None else (0, 0)) for n, q in T.items() for b in (5 if n[:4] == 'ens-' else 2,)}; self.coins = {n: (oreilles(q[3]), q[3], q[1], q[2]) for n, q in T.items() if q[3]}; self.h = 256
         while True:
@@ -168,6 +168,10 @@ class Boutiques:
 
     @staticmethod
     def prop(cle): return ER.prop(BOUTIQUES[cle]['ens'])
+
+    def rapport(self, cle, a, b):
+        """Largeur sur hauteur de l'enseigne peinte, pour un commerce long de `b - a`."""
+        return min(self.prop(cle), (b - a - self.marge(cle)) / (0.44 if BOUTIQUES[cle]['store'] else 0.62))
 
     def large(self, cle, L, hf): return min(self.prop(cle) * hf, L - self.marge(cle))
 

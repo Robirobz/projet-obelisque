@@ -734,7 +734,7 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   const lum = lumiereCuite(sh);
   const V = new Maille(lum), royale = new Maille(lum), r = rng(2026);
   const fondDe = (m: Maille) => (x0: number, y0: number, x1: number, y1: number, h: number, o: Parameters<typeof bloc>[8] = {}) => bloc(m, r, (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0, 0, h + (r() - 0.5) * 4, { souches: 2, ...o });
-  const fond = fondDe(V);
+  const fond = fondDe(V), fondR = fondDe(royale);   // T566 : trois îlots fermaient le boulevard Malesherbes et cachaient son église ; ils partent avec les toits de la rue Royale
   // T210 : les massifs sont des images d'arbres (liste `CARTES_MASSIFS`), sauf sous `?feuilles=0`
   const cartes: number[] | null = sansFeuilles() ? null : [];
   // massifs d'au plus 90 m de côté : chacun a son pas (selon sa distance) et son secteur
@@ -761,14 +761,14 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   bloc(royale, r, 0, 682, 132, 36, 0, 22 + (r() - 0.5) * 4, { souches: 2 });
   for (const s of [-1, 1]) {
     fond(s > 0 ? 46 : -122, 204, s > 0 ? 122 : -46, 330, 21, { souches: 4 });           // derrière chaque palais
-    fond(s > 0 ? 46 : -122, 340, s > 0 ? 122 : -46, 440, 22); fond(s > 0 ? 76 : -122, 450, s > 0 ? 122 : -76, 540, 22); fond(s > 0 ? 76 : -122, 550, s > 0 ? 122 : -76, 640, 22);
+    fond(s > 0 ? 46 : -122, 340, s > 0 ? 122 : -46, 440, 22); (s > 0 ? fond : fondR)(s > 0 ? 76 : -122, 450, s > 0 ? 122 : -76, 540, 22); (s > 0 ? fond : fondR)(s > 0 ? 76 : -122, 550, s > 0 ? 122 : -76, 640, 22);
   }
   ilot(V, r, 132, 176, 330, 254, 22); fond(340, 176, 432, 254, 22); fond(440, 176, 530, 254, 22);   // rue de Rivoli, côté nord
   fond(545, 176, 760, 254, 22); fond(772, 176, 1000, 254, 22);
   for (const [x0, x1] of [[132, 330], [340, 530], [545, 760], [772, 1000]]) for (const [y0, y1] of [[264, 340], [350, 440], [450, 540], [550, 640]]) if (Math.hypot(x0, y0) < 900) fond(x0, y0, x1, y1, 22);
   fond(-232, 180, -134, 262, 18, { souches: 3 });                                      // avenue Gabriel
   arbres(-600, 186, -430, 292); arbres(-420, 186, -245, 292);                          // jardins au nord de l'avenue Gabriel
-  for (const [x0, x1] of [[-330, -134], [-530, -340], [-760, -545]]) for (const [y0, y1] of [[302, 345], [355, 440], [450, 540], [550, 640]]) if (Math.hypot(x0, y0) < 900) fond(x0, y0, x1, y1, 21);
+  for (const [x0, x1] of [[-330, -134], [-530, -340], [-760, -545]]) for (const [y0, y1] of [[302, 345], [355, 440], [450, 540], [550, 640]]) if (Math.hypot(x0, y0) < 900) (x0 === -330 && y0 === 550 ? fondR : fond)(x0, y0, x1, y1, 21);
   sol(V, 107, 158, 1000, 175, ASPHALTE);   // T271 : à 152, la chaussée couvrait 5,5 m du jardin ouvert, bande sombre au pied des Feuillants
   sol(V, 107, 175, 1000, 178, TROTTOIR, 0.09);
 
