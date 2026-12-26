@@ -150,13 +150,13 @@ Build order: 1, 3, then 2.
 
 ## 5. Not established
 
-- Today's boulevard fronts of the stores: **now established, section 6 (T481)**.
+- Today's boulevard fronts of the stores: **now established, section 6 (T530)**.
 - Heights of towers, domes and lanterns; exact position of the rue de Caumartin skybridge; any bridge over the rue de Provence.
 - Façade bays and balconies of rue Tronchet and rue du Havre.
 - Whether sculptures and shelters are still as mapped; court paving (pale slabs on one photo [M]).
 - Kiosk types, tree tubs in the courts (one on the 2018 photo), other road paint.
 
-## 6. The department stores today (T481, 26 Dec 2026)
+## 6. The department stores today (T530, 26 Dec 2026)
 
 Read on recent free street photos, straightened onto the plane of the front by a throwaway script. Positions are game x on the north front; heights and depths [M] are **±15 %** (GPS of the photos ±2 m). This section replaces points 2 to 4 of "the two older stores" and all of "the two larger stores" above wherever they differ.
 

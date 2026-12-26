@@ -1,4 +1,4 @@
-"""Enseignes inventées des grands magasins (T481, décision du propriétaire du 26 déc.) : lettres et emblèmes tracés par nous, sans police ni décalque.
+"""Enseignes inventées des grands magasins (T530, décision du propriétaire du 26 déc.) : lettres et emblèmes tracés par nous, sans police ni décalque.
 « GALERIES FAYOLETTE » et « LE PRINTANIER » n'existent pas ; aucun lien avec des marques existantes (README, écran de départ)."""
 import math
 

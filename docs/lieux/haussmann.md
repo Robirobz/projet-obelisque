@@ -97,13 +97,31 @@ Vaut pour `tronchet`, `haussmann`, `havre` et tout lieu à `maisons`. Paquet v7.
 - **Limites** : le verre est très sombre à l'ombre ; au-dessus du 2e étage le relief est peint ; trois dessins d'immeuble se répètent, seuls le ton, la hauteur et les devantures changent.
 - Essai : `t451-relief.test.mjs` (échoue sur les anciens paquets).
 
-## T481, les grands magasins d'après photos récentes : relevé et conception (26 déc.)
+## T530, les grands magasins d'après photos récentes (26 déc.)
 
-Rien n'est encore bâti. Relevé, couleurs, sources : `docs/details-haussmann.md`, section 6. Essai jetable, hors de Git, posé dans le jeu devant le magasin à coupole avec les matériaux du jeu.
+Relevé, couleurs, sources : `docs/details-haussmann.md`, section 6. Construit dans `haussmann` v9 ; la conception suit.
+
+**Construit**
+
+- **Façades** : les deux magasins récents sont devenus des façades haussmanniennes ordinaires (`maisons.py`, genre `m` : rien sous 6,1 m, étages plats, balcons), comme sur les photos ; le genre `falaise` est supprimé, `recent` le remplace. Les anciens gardent tours, travées et combles, allégés : deux statues par magasin au lieu de quatre.
+- **Rez-de-chaussée** (`commun/devantures.py`) : laque noire à filets, ou granit brun ; vitrines de `Z_BAS` 0,6 à `Z_HAUT` 2,9 m, 1,45 m de fond. L'atlas est peint plus sombre et la matière remontée de 1,45 : les vitrines, peintes sans ce rabais, paraissent éclairées sans matière lumineuse. Portes en creux de 25 cm seulement : à 55 cm la règle `mur-invisible` comptait 57 cases.
+- **Dix belles vitrines**, centrées sur les places de T482 : bain de mer, mode, orchestre des chats, train, manège, atelier. Deux voisines ne répètent jamais un décor. Les autres sont simples (fond, joues, quelques silhouettes).
+- **Glace** : un maillage `haussmann-verre` sur `nappe-eau`, traits de lumière et rue pâle derrière. Son nom finit par `-verre`, donc `au_loin` ne le recopie pas chez les voisins.
+- **Auvents** (`auvent`, 5 m vus, 4,6 m bâtis) et **stores** (`store`) ; leur ombre est peinte au sol (`couverts`).
+- **Enseignes** (`commun/enseignes.py`), bannières à emblème, fleurs géantes. Lettres au trait, sans police.
+- **Place trouvée** : `facade-m` au quart, l'atlas `magasins` à 1024 × 912 rangé par un petit calcul (`ranger`, marges recopiées autour des carreaux sombres), terrasses de café 3 → 2, mâts à cinq pans.
+
+**Mesures** : `haussmann` v9 @O@ octets, @T@ triangles au pire, 40 appels, 23,7 Mio de textures ; `havre` v7 1 815 300 octets, `augustin` v3 2 091 496, `tronchet` v9 1 629 464. À la caméra du jeu, neuf vues comparées à v8 : de 1 appel de moins à 2 de plus ; la pire, (110, 1049.5) vers l'ouest, passe de 66 appels et 114 341 triangles à 66 et 116 276. **128 programmes avant et après, aucun lié pendant les vues.** Le masque `facade-m` au quart, regardé à 5 m d'une façade ordinaire contre v8 : aucune différence vue.
+
+**Sous les auvents** : 97 m à pied devant chaque groupe sans un arrêt, caméra à 2,35 m et 4,7 m de recul constants ; @AUTO@
+
+**Limites** : la haie du trottoir et les lettres de mosaïque ne sont pas faites ; aucune zone n'est ouverte la nuit ni au monde de Noël, l'éclairage nocturne des vitrines n'a donc pas été essayé ; les deux étages au-dessus du store restent le dessin de T386 ; l'ombre portée du joueur reste nette sous l'auvent. Temps d'image et iPhone : non vérifiés. Registre des marques : non consulté.
+
+### Conception
 
 **Écarts, du plus gros au plus petit, à hauteur de piéton**
 
-1. **Rez-de-chaussée** : il est noir, avec des vitrines chaudes ; le nôtre est clair, en pierre, plein de vantaux dorés. Gain très fort, c'est tout ce que voit la caméra sur le trottoir.
+1. **Rez-de-chaussée** : il est noir, avec des vitrines chaudes ; le nôtre était clair, en pierre, plein de vantaux dorés. Gain très fort, c'est tout ce que voit la caméra sur le trottoir.
 2. **Auvents** : 5 m de profondeur, quatre nervures crème et lambrequin rouge (magasins de l'est), store de toile sombre (magasins anciens) ; les nôtres sont des dalles minces de 2,3 m. Gain très fort, de la chaussée aussi.
 3. **Magasins récents** : façades haussmanniennes ordinaires, pas de falaise de marbre à verres en saillie, qui n'existe pas sur le boulevard. De x 179 à 209, c'est même un immeuble d'habitation. Gain fort, et de la place rendue.
 4. **Enseignes, bannières, fleurs géantes** : absentes. C'est ce qui fait reconnaître le lieu. Gain fort.
@@ -120,7 +138,7 @@ Rien n'est encore bâti. Relevé, couleurs, sources : `docs/details-haussmann.md
 
 - **Le mélange** est un théâtre de papier : boîte réelle (sol, joues, plafond, lampes), fond peint, puis des silhouettes à 0,3, 0,7 et 1,2 m, découpées en polygones de 23 à 48 triangles **opaques** : ni transparence, ni `alphaTest`, ni tri. Quelques volumes simples devant (plateau, toit du manège, mannequins).
 - **Vitre** : une couche fondue pour toutes les vitrines, sur `nappe-eau` (comme T453) : traits de lumière sur le verre, et l'image pâle de la rue 0,75 m derrière lui, qui glisse sur le décor quand on marche. Les objets de devant la cachent : le reflet se lit donc sur les fonds, comme en vrai.
-- **Aucun programme nouveau** : `t38-vitres` pour les silhouettes, `vcFlat` pour les volumes, `nappe-eau` pour le verre. À prouver au chantier : l'essai, lui, en liait cinq de plus (faces doubles et matériau de la pièce peinte).
+- **Aucun programme nouveau** : `t38-vitres` pour les silhouettes, `vcFlat` pour les volumes, `nappe-eau` pour le verre. Tenu à la construction : 128 programmes avant et après (l'essai en liait cinq de plus).
 - **Rangs** : 8 belles vitrines (400 triangles en moyenne), environ 24 simples (fond, joues, une ou deux silhouettes, 60 à 90 triangles).
 - **Décors d'été** : le manège ; le train des ours et les ballons ; robes et fleurs géantes ; le bain de mer (cabines, poissons volants) ; l'orchestre des chats ; l'atelier des jouets. Tout est inventé.
 - **Monde de Noël, plus tard** : mêmes boîtes, un second jeu de silhouettes et de fonds, par simple échange de texture. Aujourd'hui aucune zone ne s'ouvre dans ce monde.
@@ -153,8 +171,4 @@ Rien n'est encore bâti. Relevé, couleurs, sources : `docs/details-haussmann.md
 
 Les belles vitrines seront centrées sur ces places. Groupes : O1 et O2, E1 et E2, C3 et C4. **Pas de rail devant les vitrines** : aucun sur les photos, et les enfants peuvent maintenant être atteints comme tout le monde. Seule reste la haie basse du bord du trottoir, x 100 à 157, un solide ordinaire.
 
-**Chantier, après T455** : 1. façades ordinaires à la place des falaises, `facade-m` au quart ; 2. devantures noires, auvents et leur ombre au sol ; 3. vitrines et verre ; 4. enseignes, fleurs, mosaïque, mention ; 5. `haussmann`, puis `havre` et `tronchet`, qui montrent des morceaux de ce paquet.
-
 **Pièges vus** : les platanes sont à 5 ou 6 m du front, l'auvent s'arrête donc à 4,6 m ; l'ombre portée du joueur reste au soleil sous l'auvent ; lettres d'or lisibles seulement au-dessus de 0,5 m de haut environ.
-
-**Non vérifié** : temps d'image, iPhone, passage de la caméra sous l'auvent sur toute sa longueur, programmes liés par la version à bâtir.

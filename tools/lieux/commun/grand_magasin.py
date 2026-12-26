@@ -1,4 +1,4 @@
-"""Les grands magasins du boulevard Haussmann (T386, T481) : `ancien` (tours rondes à dôme bleuté, travées de fer et de verre entre pilastres,
+"""Les grands magasins du boulevard Haussmann (T386, T530) : `ancien` (tours rondes à dôme bleuté, travées de fer et de verre entre pilastres,
 bandeau de mosaïque, comble courbe à côtes, marquise de verre et store de toile) et `recent` (façades de pierre ordinaires de `maisons.py` au-dessus
 d'un auvent continu à lambrequin rouge). Relief à couleurs de sommet, façades sur `atlas_magasins.py`, rez-de-chaussée dans `devantures.py`.
 Le front du boulevard est `riche`, les rues de côté sont à plat. Champs de la fiche : docs/lieux/fiche.md, « volumes »."""
@@ -8,7 +8,7 @@ import atlas_magasins as AM
 import devantures as DV
 import silhouettes as SI
 from facades import RENVOI
-from repere import Repere, oreilles
+from repere import oreilles
 from volumes import retrait
 from zones_outils import VERS_SOLEIL, Maille, lin, ombre_mur
 
@@ -206,7 +206,7 @@ def tour(E, x, y, H, haut, dedans, porte):
 # ------------------------------------------------------------------ les deux magasins plus récents
 
 def recent(E, FA, c, v, vu):
-    """Magasin récent (T481, d'après photos) : au-dessus de l'auvent, des façades de pierre à fenêtres régulières et balcons (`maisons.py`, genre 'm') ;
+    """Magasin récent (T530, d'après photos) : au-dessus de l'auvent, des façades de pierre à fenêtres régulières et balcons (`maisons.py`, genre 'm') ;
     en bas, granit ou laque, vitrines et portes. `maisons` : le front du boulevard [[s0, s1, corniche, étages, genre, ton]] ; `auvent` : [s0, avancée, avancée des pans d'angle]."""
     f, pieds, L = v['front'], [], []; h, ne, ton = f['corniche'], f['etages'], f['ton']; angle = lambda F, G: min(1.0, math.tan(max(0.0, math.atan2(F.t[0] * G.t[1] - F.t[1] * G.t[0], F.t[0] * G.t[0] + F.t[1] * G.t[1])) / 2)); N = [Front(E, a, b) for a, b in zip(c, c[1:] + c[:1])]
     for i, F in enumerate(N):
@@ -238,7 +238,7 @@ def grand_magasin(E, FA, c, v, vu):
         else:
             corps_ancien(F, T, H)
             if F.riche:
-                s0, s1 = T[0][0], T[-1][1]; DV.rez(F, 0, F.L, [(s - a[1], l, g) for s, l, g in f['baies']], 'laque', 'ens-porte', i0=2 * i); F.pan(0, F.L, DV.Z_LAQUE, Z_ETAGE, 0.0, PIERRE); marquise(F, T); DV.store(F, s0, s1)
+                B = [(s - a[1], l, g) for s, l, g in f['baies']]; s0, s1 = min(T[0][0], B[0][0] - B[0][1] / 2 - 0.2), max(T[-1][1], B[-1][0] + B[-1][1] / 2 + 0.2); DV.rez(F, 0, F.L, B, 'laque', 'ens-porte', i0=2 * i); F.pan(0, F.L, DV.Z_LAQUE, Z_ETAGE, 0.0, PIERRE); marquise(F, T); DV.store(F, s0, s1)
                 for k, r in enumerate(v['statues']): statue(F, T[r][0], 7.4, k)
                 for r in f['fleurs']: DV.bouquet(F, sum(T[r]) / 2, 10.6, r)
                 for r in f['bannieres']: DV.banniere(F, T[r][0], 7.4, 'ban-verte')

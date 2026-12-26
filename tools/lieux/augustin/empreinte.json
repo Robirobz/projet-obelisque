@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 2,
+  "version": 3,
   "constructeur": "augustin",
   "releve": {
    "bbox": [
@@ -808,5 +808,5 @@
    "terrasses": 4
   }
  },
- "sha256": "c75148be29388184c91c1777e7f1ee4ed227a28dd9e0e0829e20c23154a7c0b1"
+ "sha256": "5481bb9b966cdc5d514a4ccdfa39485ed520896fe3b4d4292beb4540b6fd92f5"
 }

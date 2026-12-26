@@ -1,4 +1,4 @@
-"""Rez-de-chaussée des grands magasins (T481) : vitrines profondes en « théâtre de papier » (une vraie boîte, un fond peint, des silhouettes
+"""Rez-de-chaussée des grands magasins (T530) : vitrines profondes en « théâtre de papier » (une vraie boîte, un fond peint, des silhouettes
 opaques à trois profondeurs, quelques volumes, une glace), laque ou granit entre elles, portes, stores de toile, auvents, bannières, fleurs géantes.
 Tout se lit dans `atlas_magasins.py` et se verse dans un `Etal` (grand_magasin.py) : aucun programme de plus. Fiche : `volumes[].devanture`."""
 import math
@@ -6,11 +6,10 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-import silhouettes as SI
-from silhouettes import ENCRE, IVOIRE, OR, ROUGE, SARCELLE
+from silhouettes import IVOIRE, OR
 from zones_outils import webp
 
-Z_BAS, Z_HAUT, FOND, L_BELLE = 0.6, 2.9, 1.45, 3.6                               # appui, linteau, profondeur et largeur d'une belle vitrine
+Z_BAS, Z_HAUT, FOND = 0.6, 2.9, 1.45                                              # appui, linteau et profondeur d'une vitrine
 Z_LAQUE = 4.4                                                                    # haut de la devanture, sous la marquise ou l'auvent
 LAQUE, FILET, LAITON, GRANIT, TOILE = (30, 26, 28), (206, 194, 168), (196, 156, 88), (112, 84, 74), (98, 84, 76)
 CREME, SOUS_FACE, SILLON = (232, 220, 196), (214, 214, 214), (96, 86, 74)

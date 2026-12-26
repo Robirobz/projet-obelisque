@@ -60,13 +60,13 @@ class Maisons(FC.Facades):
         self.front(x0, y0, x1, y1, nx, ny, [(a, b, h, max(1, round((h - A.RDC) / A.ETAGE)), 'c' if graine in self.civils else 'hlr'[int(d)], int(d)) for a, b, h, d in M], toit, graine, coupes, True)
 
     def plate(self, x0, y0, x1, y1, nx, ny, h, ton, graine, coupes):
-        """T481 : le côté d'un grand magasin qu'on ne longe pas : le dessin de l'atlas à plat, sa corniche et son comble."""
+        """T530 : le côté d'un grand magasin qu'on ne longe pas : le dessin de l'atlas à plat, sa corniche et son comble."""
         self.second_ton, t = False, self.second_ton; tenu, self.comble = self.comble, (2.0, 3.3); FC.Facades.rangee(self, x0, y0, x1, y1, nx, ny, 'N', 1 if math.dist((x0, y0), (x1, y1)) > 7 else 0, graine, coupes, [(0.0, math.dist((x0, y0), (x1, y1)), h, ton)]); self.second_ton, self.comble = t, tenu
 
     def front(self, x0, y0, x1, y1, nx, ny, maisons, toit, graine, coupes=(0, 0), fixe=False):
         """Rangée de maisons : [(s0, s1, corniche m, étages au-dessus du rez-de-chaussée, genre, ton)]. Genres : 'h' haussmannien (balcons
         filants, frontons), 'l' 1840 (persiennes, un balcon), 'r' 1900 (refends, larges baies), 'a' haussmannien à arcades, 't' refends et arcades,
-        'c' (T455) immeuble public : ni boutique ni arcade, des croisées dans les refends et une seule porte ; 'm' (T481) grand magasin : rien sous
+        'c' (T455) immeuble public : ni boutique ni arcade, des croisées dans les refends et une seule porte ; 'm' (T530) grand magasin : rien sous
         6,1 m (devantures.py), des étages d'un seul panneau, balcons en plus.
         T451 : chaque étage lit celui d'un des trois immeubles sculptés de l'atlas (facade_relief.py) ; ceux du bas, jusqu'au deuxième, ont
         leurs baies percées, leurs consoles, appuis et corniches en vraie géométrie, ceux du haut sont un seul panneau, balcons en plus.

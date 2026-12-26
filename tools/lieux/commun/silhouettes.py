@@ -1,4 +1,4 @@
-"""Silhouettes des vitrines de magasin (T481) : « théâtre de papier ». Chaque pièce est peinte par le code sur un fond vide, puis découpée en
+"""Silhouettes des vitrines de magasin (T530) : « théâtre de papier ». Chaque pièce est peinte par le code sur un fond vide, puis découpée en
 polygone (contour suivi, simplifié) : elle se pose en opaque, sans transparence ni programme de plus. Sujets inventés ; ni marque, ni personnage connu."""
 import functools
 import math

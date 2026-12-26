@@ -6800,12 +6800,23 @@ Les temps viennent de passages alternés sous le verrou, avant la fusion de `mai
 ## T444 (fin) : fusion et départs essayés (26 déc.)
 Essais courts dans Chrome (rendu logiciel, 844 × 390, page construite, `#boucle` pour les crochets) : SE CONNECTER à deux pages sur le serveur local (chacune voit l'autre), sans serveur (message puis solo), JOUER dès son apparition puis marche et MONTER, `tex/` et `zones/` refusés, `tex/` sans réponse (abandon par fichier à 15 s), page cachée 8 s pendant le chargement : aucune erreur de page. JOUER apparaît entre 26 et 63 s selon l'essai (deux pages chargées à la suite pour les plus longs). Limite : B817. `zones/` n'est pas demandé au départ.
 
-## T481 — Grands magasins d'après photos récentes : relevé et conception (26 déc., builder-visual, branche locale `t481-magasins`)
+## T530 — Grands magasins d'après photos récentes : relevé, conception, construction (26 déc., builder-visual, branche locale `t481-magasins`)
 
-- Première étape seulement : aucun paquet ni code du jeu touché. Relevé et sources : `docs/details-haussmann.md`, section 6 ; écarts, vitrines, enseignes, budget, places des enfants : `docs/lieux/haussmann.md`, T481.
+- Première étape seulement : aucun paquet ni code du jeu touché. Relevé et sources : `docs/details-haussmann.md`, section 6 ; écarts, vitrines, enseignes, budget, places des enfants : `docs/lieux/haussmann.md`, T530.
 - **Méthode du relevé** : photos de Panoramax interrogées par boîtes de 44 m (une seule grande boîte est coupée à 1 000 images), vues à 360° redressées sur le plan du front (`y = 1038.1 + 0.2515 (x - 1.7)`), 26 à 52 pixels par mètre. Écart des positions GPS : environ 2 m, d'où ± 15 % sur hauteurs et profondeurs.
 - **Essai** : cinq vitrines, devanture et auvent posés dans la page par un script de sonde, avec les matériaux de la scène. 2 096 triangles de volumes, 874 de silhouettes, 18 de verre et de reflet. À la caméra du jeu : 45 à 83 appels, 68 304 à 130 408 triangles.
 - **Non lancé** : toute suite de rendu ; aucune mesure de temps d'image.
+
+### T530, construction (26 déc.)
+
+- Ce qui est bâti, mesures, limites : `docs/lieux/haussmann.md`, T530. Paquets : `haussmann` v9, `havre` v7, `augustin` v3, `tronchet` v9.
+- **Ordre de construction** : `haussmann` d'abord, puis ses trois voisins, qui recopient des morceaux de lui ; l'inverse aussi quand `facades.py` change (`haussmann` prend `facade-m` dans le paquet de `havre`). Une version de fiche sans son paquet et la zone ne s'ouvre pas, ni celles d'après.
+- **`repli` de `havre`** : `repli-mur-b` et `repli-magasin-ombre` n'existent plus depuis que les magasins récents sont des façades ordinaires ; retirés de la fiche, la règle `catalogue` les réclamait.
+- **Triangles** : de 63 279 à moins de 60 000 par les tours et statues allégées, une terrasse de café de moins, des mâts à cinq pans, des contours de silhouettes simplifiés à 2,2 pixels.
+- **Couleurs des carreaux sombres** : de loin, leurs voisins clairs de l'atlas déteignaient ; quatre texels de bord recopiés autour de chacun (`MARGE`). La toile du store, presque noire au premier essai, est passée au brun des photos.
+- **Essai** : `client/test/t530-magasins.test.mjs`, 4 cas ; les 4 échouent sur v8.
+- **Non lancé** : suites de rendu, temps d'image, iPhone.
+
 ## T455 — Le boulevard Haussmann s'ouvre vers l'ouest (26 déc., builder-visual, branche locale `t455-raccord`)
 
 Décisions, chiffres et limites : `docs/lieux/augustin.md` et `docs/lieux/haussmann.md`, T455 ; champs de fiche : `docs/lieux/fiche.md`.

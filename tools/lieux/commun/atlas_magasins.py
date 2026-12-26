@@ -1,4 +1,4 @@
-"""Atlas des grands magasins (T386, T481), peint par le code : travées de fer et de verre, mosaïque, toits et arcades ; laque et granit des
+"""Atlas des grands magasins (T386, T530), peint par le code : travées de fer et de verre, mosaïque, toits et arcades ; laque et granit des
 rez-de-chaussée ; silhouettes et fonds des vitrines (`silhouettes.py`) ; enseignes inventées (`enseignes.py`). `CARREAUX` : place et taille de chaque carreau."""
 import math
 
@@ -10,7 +10,7 @@ import silhouettes as SI
 from zones_outils import webp
 
 W, H, SUR = 1024, 912, 3
-GAIN = 1.45                                                                      # T481 : les murs sont peints plus sombres et leur lumière montée d'autant, pour que les vitrines, peintes en plein, rayonnent
+GAIN = 1.45                                                                      # T530 : les murs sont peints plus sombres et leur lumière montée d'autant, pour que les vitrines, peintes en plein, rayonnent
 # nom : (largeur, hauteur en texels, largeur, hauteur en mètres)
 MURS = {
     'porte': (128, 256, 1.75, 4.0), 'travee': (280, 160, 7.0, 4.0), 'rotonde': (156, 160, 3.9, 4.0), 'attique': (280, 160, 7.0, 4.0), 'pilastre': (60, 160, 1.5, 4.0), 'lucarne': (40, 160, 1.2, 4.0),
@@ -37,7 +37,7 @@ def ranger(T, l, h):
 CARREAUX = ranger({**MURS, **ENS, **{n: (q[0].shape[1], q[0].shape[0], q[1], q[2]) for n, q in SI.pieces().items()}}, W, H)
 STONE, OR, VERT, BLEU = (214, 203, 181), (196, 152, 62), (44, 112, 104), (58, 104, 128)
 MAT, VERRE, PEINT, METAL = (0, 235, 0), (0, 70, 140), (0, 170, 0), (0, 110, 60)
-BRONZE, FER, NOIR = (74, 60, 44), (52, 58, 60), (30, 34, 40)
+BRONZE, FER = (74, 60, 44), (52, 58, 60)
 
 
 def uv(nom, a, b, c, d):
