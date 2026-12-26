@@ -1,4 +1,5 @@
 // Écran d'accueil : JOUER, SE CONNECTER, pseudo, attente du serveur.
+import { depart } from './rapport-lignes';
 import { begin, calib, setLast } from './boucle';
 import { cleanName, nameFault, PSEUDO_MAX, PSEUDO_MIN, suggestName } from '@shared/names';
 import { initInput } from '../input';
@@ -58,6 +59,9 @@ function submitPseudo(): void {
   pseudoMsg.textContent = ''; pseudoEl.value = name; unlockAudio(); join(name);
 }
 
+/** Départ en solo ; ce que l'ouverture du son retient du toucher est noté pour le rapport (T531). */
+function seul(): void { const a = performance.now(); unlockAudio(); depart.a = a; depart.son = performance.now() - a; begin(null); }
+
 initInput();
 // Écran d'accueil (T35) : JOUER (solo, tout de suite) ou SE CONNECTER (pseudo tapé ; champ vide avec une suggestion en filigrane, ou le dernier
 // pseudo validé)
@@ -65,7 +69,7 @@ initInput();
   let saved: string | null = null; try { saved = cleanName(localStorage.getItem('obelisque.name')); } catch { /* ignoré */ }
   pseudoEl.value = saved ?? ''; suggest();
 }
-el('go').addEventListener('click', () => { unlockAudio(); begin(null); });
+el('go').addEventListener('click', seul);
 reveiller(location.hostname);                // T156 : le serveur public dort après 15 min sans personne
 // T131 : la page arrive avec le bouton désactivé ; il ne s'allume que là où un serveur peut répondre.
 const seConnecter = el('connect') as HTMLButtonElement;
@@ -77,7 +81,7 @@ el('reroll').addEventListener('click', () => { pseudoEl.value = ''; suggest(); p
 el('pseudoForm').addEventListener('submit', e => { e.preventDefault(); submitPseudo(); });
 // La limite se dit pendant la frappe : le champ ne bloque jamais une touche en silence (maxlength large, règle dans nameFault).
 pseudoEl.addEventListener('input', () => { pseudoMsg.textContent = nameFault(pseudoEl.value) === 'long' ? FAULT.long : ''; });
-el('solo').addEventListener('click', () => { joinStop(); disconnect(); unlockAudio(); begin(null); });
+el('solo').addEventListener('click', () => { joinStop(); disconnect(); seul(); });
 el('annuler').addEventListener('click', () => { joinStop(); disconnect(); setStep('pseudo'); });
 window.visualViewport?.addEventListener('resize', fitStart); window.visualViewport?.addEventListener('scroll', fitStart);
 document.addEventListener('visibilitychange', () => { if (document.hidden) muteAudio(); else { setLast(performance.now()); if (calib) { calib.saut = 2; calib.depuis = 0; } } });   // calibrage : l'essai en cours est repris

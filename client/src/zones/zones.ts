@@ -8,7 +8,7 @@ import { dansBoite } from './camera-mur';
 import * as THREE from 'three';
 import { inscrire } from '../decor/devant';
 import { fermerZone, GRILLE, ouvrirZone, PORTE_MIN } from '@shared/world';
-import { nomPaquet, NIVEAU, PARENT, porteEnVue, porteVers, rangEn, VUE_M, ZONES, type ZoneCat, type ZoneSim } from '@shared/zones';
+import { CACHE_ZONES, nomPaquet, NIVEAU, PARENT, porteEnVue, porteVers, rangEn, VUE_M, ZONES, type ZoneCat, type ZoneSim } from '@shared/zones';
 import type { BoxShape, SolidShape } from '@shared/world';
 import { garer, peuplerPas, type Garee, type Peuple } from '@shared/comportements/vie-zones';
 import { asseoir, type Assis } from '@shared/comportements/assis';
@@ -49,13 +49,13 @@ export function variante(base: THREE.Material, d: MatZone, tex: Map<string, THRE
   return c;
 }
 const FORMATS: Record<number, THREE.PixelFormat> = { 1: THREE.RedFormat, 2: THREE.RGFormat, 4: THREE.RGBAFormat };
-const CACHE = 'obelisque-zones-';
 const TRANCHE_MS = 4;
 
 export interface Hote { scene: THREE.Scene; renderer: THREE.WebGLRenderer; camera: THREE.Camera; veille: (on: boolean) => void }
 /** Mesures du dernier chargement (ms), pour le rapport iPhone et la sonde. */
 export interface MesuresZone { octets: number; cache: boolean; reseau: number; decodage: number; chantier: number; total: number; tranche: number; triangles: number; /** Mémoire graphique des textures (octets). */ textures: number }
 interface Active {
+  /** Octets du paquet reçus par cet essai (T531 : temps annoncé derrière l'écran de chargement). */ recu: number;
   cat: ZoneCat; cycle: Cycle; essai: number; /** T441 : temps de jeu (s) depuis le dernier progrès du chargement, et depuis son début ; la page est passée en arrière-plan pendant cet essai. */ arret: number; duree: number; absente: boolean; coupe: AbortController | null; paquet: PaquetZone | null; etatPaquet: Entree['paquet']; raison: string;
   retenue: number; mailles: THREE.Mesh[]; textures: THREE.Texture[]; materiaux: THREE.Material[]; bitmaps: Map<string, ImageBitmap>; geometries: THREE.BufferGeometry[]; copies: Copies | null; /** T283 : pièces de la place voilées au fond de la zone, et si elles le sont. */ voiles: THREE.Object3D[][]; voile: boolean[]; garees: Garee[]; assis: Assis[]; sieges: Siege[]; peuple: Peuple | null; montree: boolean; /** T381, chaîne de zones : solides et aire inscrits ; barrière de sa porte, de 0 (dressée) à 1 (enfoncée), signe pendant le chargement ; ses deux dessins (paquet parent, le sien) et leur hauteur. */ inscrite: boolean; lien: number; signe: number; barrieres: [THREE.Mesh | null, THREE.Mesh | null]; chantier: Generator<void, void, void> | null; fini: boolean; images: number; t0: number; tRecu: number; mes: MesuresZone | null;
 }
@@ -70,7 +70,7 @@ export const ATTENTE_MAX = 120;
 const signeDe = (t: number) => 0.14 + 0.08 * Math.sin(t * 5);
 /** Signe de la sortie pendant le chargement : les lisses ou les vantaux bougent un peu. */
 const signe = (a: Active, v: number) => { if (a.cat.porte === -1) GRILLE.min = v; else if (a.cat.porte >= 0) PORTE_MIN[a.cat.porte] = v; else a.signe = v; };
-const zones: Active[] = ZONES.map(cat => ({ cat, cycle: cycleNeuf(), essai: 0, arret: 0, duree: 0, absente: false, coupe: null, paquet: null, etatPaquet: 'attente', raison: '', retenue: -1, mailles: [], geometries: [], copies: null, voiles: (cat.voile ?? []).map(() => []), voile: (cat.voile ?? []).map(() => false), garees: [], assis: [], sieges: [], peuple: null, montree: false, inscrite: false, lien: 0, signe: 0, barrieres: [null, null], textures: [], materiaux: [], bitmaps: new Map(), chantier: null, fini: false, images: 0, t0: 0, tRecu: 0, mes: null }));
+const zones: Active[] = ZONES.map(cat => ({ cat, cycle: cycleNeuf(), essai: 0, arret: 0, duree: 0, recu: 0, absente: false, coupe: null, paquet: null, etatPaquet: 'attente', raison: '', retenue: -1, mailles: [], geometries: [], copies: null, voiles: (cat.voile ?? []).map(() => []), voile: (cat.voile ?? []).map(() => false), garees: [], assis: [], sieges: [], peuple: null, montree: false, inscrite: false, lien: 0, signe: 0, barrieres: [null, null], textures: [], materiaux: [], bitmaps: new Map(), chantier: null, fini: false, images: 0, t0: 0, tRecu: 0, mes: null }));
 export function brancherZones(h: Hote): void {
   hote = h;
   document.addEventListener?.('visibilitychange', () => { if (document.hidden) for (const a of zones) a.absente = true; });
@@ -87,7 +87,7 @@ async function lireCorps(a: Active, essai: number, r: Response, max: number): Pr
   const flux = r.body.getReader(), texte = new TextDecoder(); let t = '';
   for (;;) {
     const { done, value } = await flux.read(); if (done) return t + texte.decode();
-    t += texte.decode(value, { stream: true }); if (a.essai === essai) a.arret = 0;
+    t += texte.decode(value, { stream: true }); if (a.essai === essai) { a.arret = 0; a.recu = t.length; }
     if (t.length > max) { void flux.cancel(); throw new Error('paquet au-dessus du budget'); }
   }
 }
@@ -96,10 +96,10 @@ async function lireCorps(a: Active, essai: number, r: Response, max: number): Pr
 async function recuperer(a: Active, essai: number): Promise<void> {
   const { cat } = a, url = adresse(cat); a.t0 = performance.now();
   if (!url) throw new Error('pas de paquet ici');
-  const coupe = a.coupe = new AbortController(), nom = CACHE + nomPaquet(cat), perime = () => a.essai !== essai, avance = () => { if (!perime()) a.arret = 0; };
+  const coupe = a.coupe = new AbortController(), nom = CACHE_ZONES + nomPaquet(cat), perime = () => a.essai !== essai, avance = () => { if (!perime()) a.arret = 0; };
   let texte: string | null = null, duCache = false;
   try {
-    for (const k of await caches.keys()) if (k.startsWith(CACHE + cat.nom + '-') && k !== nom) await caches.delete(k);
+    for (const k of await caches.keys()) if (k.startsWith(CACHE_ZONES + cat.nom + '-') && k !== nom) await caches.delete(k);
     const r = await (await caches.open(nom)).match(url); if (r) { texte = await r.text(); duCache = true; }
   } catch { /* pas de cache ici (cadre isolé) */ }
   if (perime()) return;
@@ -376,7 +376,8 @@ function montrer(a: Active, on: boolean): void {
 const AUCUNE: BoxShape[] = [];
 const E: Entree = { ceder: false, t: 0, x: 0, y: 0, vx: 0, vy: 0, peutCharger: false, doitFermer: false, paquet: 'attente', chantierFini: false, occupee: false };
 /** T481 : les zones voulues d'emblée, avant le départ (rang `k` : celle où le joueur va être posé ; `p` : sa parente), sinon -1. Elles
- *  seules chargent alors, sans règle d'approche. */
+ *  seules chargent alors, sans règle d'approche, `k` d'abord et `p` une fois `k` ouverte (dans l'autre ordre `libre` retient `k`),
+ *  et rien ne cède sa place : aucune autre porte n'est en concurrence. */
 let vise = -1, viseAussi = -1;
 export function viserZones(k: number, p: number): void { vise = k; viseAussi = p; }
 /** `mobiles` : les zones ouvertes où quelque chose de mobile (hors mon joueur) se trouve au-delà du bord de la place, un bit par rang
@@ -402,14 +403,16 @@ export function pasZones(t: number, x: number, y: number, vx: number, vy: number
     situer(k);
     const retour = E.retour === true, sourd = !retour && niveau < cat.proto, permis = retour || (peutCharger && !sourd);
     E.doitFermer = !retour && (doitFermer || sourd); E.peutCharger = permis;
-    E.vise = vise >= 0 && (k === vise || k === viseAussi);
+    E.vise = vise >= 0 && (k === vise || (k === viseAussi && zones[vise].inscrite));
     // T196 : voulue mais retenue par une garde (jamais par une autre zone en cours) : signe à la porte, SIGNE_S s au plus
     if (retenue(cycle, cat, E)) { if (a.retenue < 0) a.retenue = t; } else a.retenue = -1;
     E.peutCharger = permis && (vise < 0 || E.vise) && (enChaine(k) ? !E.hors && libre(k, mobiles) : !prise || prise === a); E.paquet = a.etatPaquet; E.chantierFini = a.fini; E.occupee = (mobiles & (1 << k)) !== 0;
     // T192 : la zone ouverte cède sa place à celle vers laquelle je me dirige (jamais avec quelque chose de mobile dedans). T280 : à
     // deux zones, celle qui s'est vidée se ferme dès que sa porte est la plus lointaine et à plus de VUE_M (rien ne part en vue).
     E.ceder = false;
-    if (cycle.etat === 'ouverte' && enChaine(k)) { E.ceder = k !== ici && cacheeDici(k) && relayee(k, niveau, peutCharger); situer(k); }
+    // avant le départ (T481), la règle d'approche de `vise` vaudrait pour toutes les portes : on ne la consulte pas
+    if (vise >= 0) { /* rien ne cède */ }
+    else if (cycle.etat === 'ouverte' && enChaine(k)) { E.ceder = k !== ici && cacheeDici(k) && relayee(k, niveau, peutCharger); situer(k); }
     else if (cycle.etat === 'ouverte' && peutCharger) for (let j = 0; j < zones.length; j++) {
       const b = zones[j]; if (j === k || NIVEAU[j] > 1) continue;
       if (b.cycle.etat === 'repos') { if (b.cycle.echecs < REGLES.ECHECS && niveau >= b.cat.proto && approche(b.cat, E)) E.ceder = true; }
@@ -422,7 +425,7 @@ export function pasZones(t: number, x: number, y: number, vx: number, vy: number
       if (a.arret > REGLES.ARRET || a.duree > REGLES.LONG) { rater(a, `rien reçu ni décodé depuis ${a.arret.toFixed(0)} s, essai de ${a.duree.toFixed(0)} s`); E.paquet = a.etatPaquet; }
     }
     const o = avancer(cycle, cat, E);
-    if (o === 'charger') { a.etatPaquet = 'attente'; a.raison = ''; a.arret = a.duree = 0; a.absente = false; const essai = ++a.essai; recuperer(a, essai).catch(err => { if (a.essai === essai) rater(a, String((err as Error)?.message ?? err)); }); }
+    if (o === 'charger') { a.etatPaquet = 'attente'; a.raison = ''; a.arret = a.duree = a.recu = 0; a.absente = false; const essai = ++a.essai; recuperer(a, essai).catch(err => { if (a.essai === essai) rater(a, String((err as Error)?.message ?? err)); }); }
     else if (o === 'abandonner') { if (cycle.etat !== 'echec') a.raison = 'abandonné'; liberer(a); }
     else if (o === 'ouvrir') { if (!enChaine(k)) { montrer(a, true); ouvrirZone(a.paquet!.sim, cat.porte); a.inscrite = true; } if (a.mes) a.mes.total = performance.now() - a.t0; }
     else if (o === 'liberer') liberer(a);
@@ -467,8 +470,9 @@ function relayee(k: number, niveau: number, peutCharger: boolean): boolean {
  *  octets de texture dans cette image ; le chantier n'y fait alors qu'une étape (une texture ou un maillage) au lieu d'une
  *  tranche de 4 ms. (Passer son tour tant qu'un paquet envoie a été essayé : la zone n'ouvrait qu'une fois les paquets finis,
  *  7 à 20 s.) Depuis T191 le paquet d'une zone porte des textures, une étape chacune : elles n'attendent pas une image sans
- *  `envoi`, ce qui reste à mesurer puis à trancher (B549, docs/lieux/moteur.md). */
-export function imageZones(envoi = false): void {
+ *  `envoi`, ce qui reste à mesurer puis à trancher (B549, docs/lieux/moteur.md). `tranche` (ms) : plus longue derrière l'écran de
+ *  chargement (T481), où une image n'a rien à tenir. */
+export function imageZones(envoi = false, tranche = TRANCHE_MS): void {
   images++; envoiEnCours = envoi;
   if (hote && fixes.length) { ecran(); if (CHAINE) suivrePlace(); }
   for (const a of zones) {
@@ -483,7 +487,7 @@ export function imageZones(envoi = false): void {
     if (a.cycle.etat !== 'chantier' || a.fini || !a.paquet) continue;
     a.chantier ??= chantier(a);
     const t0 = performance.now();
-    try { do { if (a.chantier.next().done) { a.fini = true; if (a.mes) a.mes.chantier = performance.now() - a.tRecu; break; } } while (!envoi && performance.now() - t0 < TRANCHE_MS); }
+    try { do { if (a.chantier.next().done) { a.fini = true; if (a.mes) a.mes.chantier = performance.now() - a.tRecu; break; } } while (!envoi && performance.now() - t0 < tranche); }
     catch (err) { rater(a, String((err as Error)?.message ?? err)); a.cycle.etat = 'charge'; }
     if (a.mes) a.mes.tranche = Math.max(a.mes.tranche, performance.now() - t0);
   }
@@ -534,7 +538,7 @@ export function gareesOuvertes(): Garee[] | undefined {
   return deux;
 }
 /** État lisible de chaque zone (rapport iPhone, crochets de test). */
-export const etatZones = () => zones.map(a => ({ nom: a.cat.nom, etat: a.cycle.etat, echecs: a.cycle.echecs, raison: a.raison, mesures: a.mes, mailles: a.mailles.length, vue: a.montree }));
+export const etatZones = () => zones.map(a => ({ nom: a.cat.nom, etat: a.cycle.etat, echecs: a.cycle.echecs, raison: a.raison, mesures: a.mes, mailles: a.mailles.length, vue: a.montree, recu: a.recu, debut: a.t0 }));
 let jointes: ZoneSim['aire'] = [], jointesDe: ZoneSim['aire'] | null = null, jointesAvec: ZoneSim['aire'] | null = null;
 /** T381 : à une porte ouverte entre deux zones, l'aire de la voisine n'est pas un mur pour la caméra. */
 function airesJointes(a: ZoneSim['aire']): ZoneSim['aire'] {

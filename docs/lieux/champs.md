@@ -13,10 +13,10 @@ Cotes et sources : `docs/details-champs.md`. Première sortie à l'ouest de la p
 - **Budgets** (`lieu.mjs`) : voir la dernière ligne ci-dessous. Au-dessus des 75 % conseillés à un premier paquet : ce premier jet contient déjà les palais, il n'est pas suivi d'une passe de monuments.
 - **Écorce des platanes** : `zones_royale_platanes.py` reprend celle du paquet `royale` quand le site de la photo est injoignable.
 - **Essai** : `client/test/champs.test.mjs` (aller et retour en voiture par la place Clemenceau et entre les palais, silhouettes, pont dans l'axe).
-- `proto` 6, `ZONES_PROTO` 6 : **un serveur pas redéployé laisse la sortie fermée en ligne** ; hors ligne elle s'ouvre. `augustin`, écrit pour 6, devra prendre 7.
+- `proto` 7, `ZONES_PROTO` 7 : **un serveur pas redéployé laisse la sortie fermée en ligne** ; hors ligne elle s'ouvre. (6 est à `augustin`.)
 
 **Mesures v1** : 1 920 360 octets (92 %), 36 appels sur 40, textures 17,0 Mio sur 24, 150 passants, 44 voitures garées.
 
-**À décider (propriétaire)** : avec ce paquet (1,43 Mo en gzip), l'ensemble des paquets passe de 14,78 à 16,21 Mo téléchargeables, au-dessus du plafond de 15 Mo ; `paquets-poids.test.mjs` échoue, laissé tel quel. Aucun joueur ne télécharge tout d'un coup : une zone ne se charge qu'à son approche. `augustin`, compté lui aussi, pèse 1,31 Mo.
+**À décider (propriétaire)** : avec ce paquet (1,43 Mo en gzip), l'ensemble des paquets passe de 14,84 à 16,27 Mo téléchargeables, au-dessus du plafond de 15 Mo ; `paquets-poids.test.mjs` échoue, laissé tel quel. Aucun joueur ne télécharge tout d'un coup : une zone ne se charge qu'à son approche. `augustin`, compté lui aussi, pèse 1,31 Mo.
 
 **Non vérifié** : iPhone, temps d'image. **À l'estime** : tout le décor des palais. **Reste** : sculptures des porches et quadriges, théâtre et restaurant d'après photos, l'avenue au-delà de x -606.

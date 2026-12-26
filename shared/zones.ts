@@ -59,6 +59,8 @@ export interface CarteLieu { noms: [string, number, number][]; jardin?: boolean;
 /** Le catalogue vient des fiches des lieux (tools/lieux/<nom>/fiche.json → shared/lieux/<nom>.ts, généré : docs/lieux/fiche.md). */
 export const ZONES: ZoneCat[] = LIEUX;
 export { ROYALE_MURS } from './lieux/royale';
+/** Paquets gardés par le téléphone : une entrée de cache par fichier. */
+export const CACHE_ZONES = 'obelisque-zones-';
 export const nomPaquet = (z: ZoneCat) => `${z.nom}-v${z.version}.txt`;
 
 /** Ce qu'une zone ouverte inscrit dans la simulation (décodé de son paquet par le client). */

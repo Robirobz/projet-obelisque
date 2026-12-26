@@ -55,6 +55,24 @@ export function ombresScene(dx: number, dy: number, k: number): OmbreScene[] {
   for (const [sx, sy, hw, hh] of SPEAKERS) boite('enceinte', sx, sy, hw, hh, ENCEINTE_H);
   return out;
 }
+// T532 : ce qui est posé sur le plateau à hauteur de corps (concert.ts et concert-coulisses.ts le dessinent) : emprise et hauteur au-dessus
+// du plateau. Ni franchi ni monté (l'estrade de la batterie est couverte par les fûts). Les rideaux, les tours, les armoires et la toile
+// tiennent dans la bande du fond (world.ts) ; les enceintes suspendues et les projecteurs passent au-dessus des têtes ; les câbles sont à plat.
+const posee = (x0: number, x1: number, y0: number, y1: number, h: number) =>
+  ({ x: STAGE.x + (x0 + x1) / 2, y: STAGE.y - STAGE.hh + (y0 + y1) / 2, hw: (x1 - x0) / 2, hh: (y1 - y0) / 2, h });
+export const SUR_SCENE = {
+  // en x : depuis le milieu du plateau ; en y : depuis son fond
+  batterie: posee(0.72, 2.7, 0.45, 1.77, 1.6),
+  // clavier et ampli sont prolongés vers le fond : la fente qui les sépare des barres est plus étroite qu'un corps
+  clavier: posee(-3.6, -2.4, 0.7, 1.85, 1.0),
+  ampli: posee(2.6, 3.3, 0.7, 1.605, 0.55),
+  barresOuest: posee(-3.95, -3.05, 0.7, 1.05, 2.3),
+  barresEst: posee(3.05, 3.95, 0.7, 1.05, 2.3),
+  // les retours vont jusqu'au nez de scène : les 13 cm qui les en séparent ne laissent passer personne
+  retourOuest: posee(-1.95, -1.25, 4.33, 5, 0.42),
+  retourEst: posee(1.25, 1.95, 4.33, 5, 0.42),
+};
+
 // Chanteuse : au pied de micro, à 1,3 m du bord avant, face au public
 export const SINGER = { x: STAGE.x, y: STAGE_FRONT - 1.3, h: Math.PI / 2 };
 export const MIC = { x: SINGER.x, y: SINGER.y + 0.34 };  // pied de micro devant elle
@@ -81,6 +99,8 @@ export interface Crowd {
   loin?: [number, number, number, number];
   /** T270 : part sortie du sol (0 à 1) de chacun, pour les passants d'une zone qui paraissent en vue. */
   monte?: Float32Array;
+  /** T482 : première des places tenues par les gens des vitrines (comportements/enfants.ts), dessinés par personnages/enfants.ts. */
+  vitr?: number;
 }
 export interface Pusher { x: number; y: number; r: number }
 

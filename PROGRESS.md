@@ -6800,12 +6800,60 @@ Les temps viennent de passages alternés sous le verrou, avant la fusion de `mai
 ## T444 (fin) : fusion et départs essayés (26 déc.)
 Essais courts dans Chrome (rendu logiciel, 844 × 390, page construite, `#boucle` pour les crochets) : SE CONNECTER à deux pages sur le serveur local (chacune voit l'autre), sans serveur (message puis solo), JOUER dès son apparition puis marche et MONTER, `tex/` et `zones/` refusés, `tex/` sans réponse (abandon par fichier à 15 s), page cachée 8 s pendant le chargement : aucune erreur de page. JOUER apparaît entre 26 et 63 s selon l'essai (deux pages chargées à la suite pour les plus longs). Limite : B817. `zones/` n'est pas demandé au départ.
 
+## T530 — Grands magasins d'après photos récentes : relevé, conception, construction (26 déc., builder-visual, branche locale `t481-magasins`)
+
+- Première étape seulement : aucun paquet ni code du jeu touché. Relevé et sources : `docs/details-haussmann.md`, section 6 ; écarts, vitrines, enseignes, budget, places des enfants : `docs/lieux/haussmann.md`, T530.
+- **Méthode du relevé** : photos de Panoramax interrogées par boîtes de 44 m (une seule grande boîte est coupée à 1 000 images), vues à 360° redressées sur le plan du front (`y = 1038.1 + 0.2515 (x - 1.7)`), 26 à 52 pixels par mètre. Écart des positions GPS : environ 2 m, d'où ± 15 % sur hauteurs et profondeurs.
+- **Essai** : cinq vitrines, devanture et auvent posés dans la page par un script de sonde, avec les matériaux de la scène. 2 096 triangles de volumes, 874 de silhouettes, 18 de verre et de reflet. À la caméra du jeu : 45 à 83 appels, 68 304 à 130 408 triangles.
+- **Non lancé** : toute suite de rendu ; aucune mesure de temps d'image.
+
+### T530, construction (26 déc.)
+
+- Tâche nommée T481 dans les messages de commit jusqu'à la fusion de `main` (une autre T481 y était déjà).
+- Ce qui est bâti, mesures, limites : `docs/lieux/haussmann.md`, T530. Paquets : `haussmann` v9, `havre` v7, `augustin` v3, `tronchet` v9.
+- **Ordre de construction** : `haussmann` d'abord, puis ses trois voisins, qui recopient des morceaux de lui ; l'inverse aussi quand `facades.py` change (`haussmann` prend `facade-m` dans le paquet de `havre`). Une version de fiche sans son paquet et la zone ne s'ouvre pas, ni celles d'après.
+- **`repli` de `havre`** : `repli-mur-b` et `repli-magasin-ombre` n'existent plus depuis que les magasins récents sont des façades ordinaires ; retirés de la fiche, la règle `catalogue` les réclamait.
+- **Sol hors de `pas`** : au 1/128 m, le trottoir de `tronchet` montait de 1,6 mm au-dessus de celui de la rue Royale (`t383` le refusait) ; les maillages `-sol` gardent leurs cotes au 1/512. Après un changement de `pas`, l'ordre est : les trois voisins, `haussmann`, les trois voisins.
+- **B810 fait** : `havre` v7 est rebâti sur `haussmann` v9, son coin d'angle est à jour.
+- **Triangles** : de 63 279 à moins de 60 000 par les tours et statues allégées, une terrasse de café de moins, des mâts à cinq pans, des contours de silhouettes simplifiés à 2,2 pixels.
+- **Poids téléchargé** : 15 350 988 octets à la première fusion avec `t455-raccord`, limite 15 000 000 ; `pas` { position 128, normal 64, color 64 } et `pas_sol` 4 sur `haussmann`, `havre`, `tronchet` : 14 930 580, avec les cartes des enseignes à 80 de qualité et les `uv` de `haussmann` au 1/4096. **Il reste 69 Ko : le prochain lieu devra d'abord en rendre**.
+- **Couleurs des carreaux sombres** : de loin, leurs voisins clairs de l'atlas déteignaient ; quatre texels de bord recopiés autour de chacun (`MARGE`). La toile du store, presque noire au premier essai, est passée au brun des photos.
+- **Essai** : `client/test/t530-magasins.test.mjs`, 5 cas ; quatre joués sur v8 y échouent, le cinquième (une glace devant chaque enfant) est venu après et porte son témoin.
+- **Non lancé** : suites de rendu, temps d'image, iPhone.
+
+## T455 — Le boulevard Haussmann s'ouvre vers l'ouest (26 déc., builder-visual, branche locale `t455-raccord`)
+
+Décisions, chiffres et limites : `docs/lieux/augustin.md` et `docs/lieux/haussmann.md`, T455 ; champs de fiche : `docs/lieux/fiche.md`.
+
+- **Trouvé en conduisant vraiment** : la voiture s'arrêtait net à (-38 ; 1015), puis explosait à force de chocs. Rien de dessiné, rien dans les solides, et la marche passait. Cause : deux boîtes de l'aire recouvertes de 1,5 m pour un rond de voiture de 2 m. Même défaut, 1,8 m, au bout est du boulevard. Boîtes allongées dans leur voisine : même emprise. Les règles de `lieu.mjs` ne marchent qu'à pied, d'où l'essai voiture de `t455-raccord.test.mjs`.
+- **Numéros de façades** : les fronts ajoutés décalaient les tirages de tous les suivants ; `t389` et `t402` l'ont vu (0,50 et 0,65 des sommets communs au lieu de 0,99). `graines` (`brouillon.py`) reprend ceux de la construction d'avant.
+- **`rangees`** (`plan_lieu.py`) fondait un long front en un immeuble quand son plus long mur n'était pas le premier : `fronts_par_immeuble`, par fiche, pour ne pas redessiner les autres lieux.
+- **Fusion** de T444, T456, T458 et T480 dans la branche : `augustin` se charge avec le nouvel écran, sans erreur de page.
+- **Poids total** : 15 083 269 octets téléchargés à la première passe, limite 15 000 000. Champs `pas` et `pas_sol`. **14 951 888 octets à la fin : la marge est mince pour le prochain lieu.**
+- **Poids total** : 15 083 269 octets téléchargés à la première passe, limite 15 000 000. Champs `pas` et `pas_sol`. **14 952 032 octets à la fin : la marge est mince pour le prochain lieu.**
+- **`t426`** : le plafond du boulevard passe de 0,13 à 0,15. Les 14 poses sont tirées à intervalles réguliers dans l'aire ; agrandie, elle en met une à (70 ; 1054), où le paquet v7 donnait déjà 0,1495, contre 0,1301 ici. La façade y change donc un peu vite, avant comme après T455 ; pas corrigé.
+- Pas lancés, sans accord du propriétaire : `regression`, `multi`, `ab`, `perf`, `--impact`, `--profond`.
+
+## T482 — Des enfants devant les vitrines (26 déc., builder-visual, branche locale `t482-enfants`)
+**Fait.** Treize petites familles devant les dix vitrines relevées par T481 : `shared/comportements/enfants.ts` (places, gestes, regard), `personnages/enfants-corps.ts` (corps fait par le code à partir de h5 et f1), `personnages/enfants.ts` (deux lots). Ni rail ni estrade. Règles et décisions : `comportements.md`, `personnages.md`, `docs/lieux/haussmann.md`.
+
+**Première version, abandonnée.** Un rail bas solide à 1 m de la façade ; retiré quand les photos récentes n'en ont montré aucun. Les gens se tenaient les mains sur la main courante : ils se penchent, les mains au-dessus des genoux. Sans rail, une ligne de passants du boulevard passait à 11 cm d'un groupe : les lignes contournent maintenant leurs places (96 cm au plus près, 93 promeneurs).
+
+**Mesuré** (vitest, vrai rendu des personnages sans page) : pire vue le long du boulevard 5 136 triangles, 2 appels ; sauts par image, à 60 et 120 Hz, au plus 3,6 m/s pour une main, 1,0 pour un pied, 2,6 pour la tête ; en titubant, tombant et se relevant, au plus 6,9 m/s, os le plus bas à 2 cm du sol. Page : 4 080 258 octets avant, 4 108 255 après. Dans Chrome (rendu logiciel) : 46 et 43 appels en tout à deux vues de jeu, 128 programmes.
+
+**Essais qui savent échouer** (vus échouer) : sans fondu entre les gestes et la pose heurtée, sans contournement des passants, avec la frappe au sol permise sur un enfant, sans la vitesse bornée d'un enfant heurté. Le branchement sur l'ouverture du lieu (`pasVitrines`) n'a pas d'essai : vu en image seulement.
+
+**Pièges.** `jeu/foule.ts` est remplacé par un vide dans cinq essais : `specSkipEnf` y est ajouté. Une main qui vise le haut de la cuisse se referme entre les jambes : viser juste au-dessus du genou, vers le dehors.
+
+**Non vérifié.** iPhone, temps d'image, choc de voiture en image (seulement en essai), passage d'un niveau de détail image par image à la caméra de jeu.
+
+**Retouches (26 déc.).** « Grande pointe blanche » : ce n'était ni la jupe ni un os, mais les corps allégés de la foule, dont quelques triangles vont d'une jambe à l'autre sous l'entrejambe ; `decoudre` les rend à la bonne jambe (essai : aucun pont, étirement au plus 16 cm ; échoue sans lui, sur cinq pièces). Première version sans tenir compte de l'atlas : une bande verte en travers du pantalon. Visages : déformer celui du modèle ne suffisait pas (trois essais, toujours un adulte, sa texture porte sourcils, ombre du nez et barbe) ; tête neuve et son cou, 40 à 424 triangles selon le niveau, qui ne lit que la bouche et un point de joue.
 ## T474 — Le premier dessin de chaque état (26 déc., builder, branche `t474-premier-dessin`)
 
 **Lu, pas mesuré sur iPhone.** ANGLE, moteur Metal, branche `main` : `ContextMtl::setupDrawImpl` appelle `ProgramExecutableMtl::setupDraw`, qui demande l'état à `PipelineCache::getRenderPipeline` ; absent, il est fabriqué sur place par `newRenderPipelineStateWithDescriptor`, sans tâche de fond. La clé est `RenderPipelineDesc` (`mtl_state_cache.h`) : fonctions des deux nuanceurs, format, pas et cadence des sommets, mélange, masque, formats de la cible, échantillons, couverture, sorte de primitive. La liaison, elle, ne prépare que les bibliothèques Metal (`ProgramMtl::link`). Le cache est rogné aux 64 plus récents dès 96 états (`mtl_pipeline_cache.h`, `TrimCache` ; mêmes valeurs dans la branche Safari 7623 de WebKit). Dans WebKit, `drawElements` part sans attendre, `clientWaitSync` et `getProgrami` attendent la réponse, et tous les contextes WebGL passent par une seule file (`RemoteGraphicsContextGL.cpp`) : laisser plusieurs lots en vol ne ferait donc rien compiler en parallèle.
 Sources : https://github.com/google/angle/tree/main/src/libANGLE/renderer/metal ; https://github.com/WebKit/WebKit/tree/main/Source/WebKit (`GPUProcess/graphics/RemoteGraphicsContextGL.cpp`, `WebProcess/GPU/graphics/`). Un témoignage de développeur (https://dev.to/furic/unity-webgl-safari-hang-the-first-draw-shader-stall-43f2) décrit le même arrêt au premier dessin sur Safari ; non vérifié.
 
-**Supposé.** Que les 30 à 60 s du propriétaire viennent de là ; que Metal garde lui-même les états rognés par ANGLE. Le relevé des lots sur son iPhone tranchera la première.
+**Supposé.** Que les 30 à 60 s du propriétaire viennent de là ; que Metal garde lui-même les états rognés par ANGLE. Le relevé des lots sur son iPhone tranchera la première. (T531 : non en visite suivante, `lots` y prend 0,9 s ; première visite jamais mesurée.)
 
 **Mesuré en émulation (rendu logiciel ; ce ne sont pas des temps d'iPhone).**
 
@@ -6836,7 +6884,7 @@ Conclusion : à un triangle par état, la durée des lots ne bouge pas de façon
 ## T473 — Écran de chargement : une phrase toutes les 2 s, de la vie en continu (26 déc., builder-visual, branche `t473-ecran-rythme`)
 Règles : `docs/domaines/performance.md`, « A loading screen worth watching ». Demande : 90 % du temps sur « On accroche le soleil… », phrase à changer toutes les 2 s, animations plus rapprochées.
 
-**Cause.** Ancienne page rejouée 42 s dans Chrome et WebKit 27.2, dernière étape longue. Animations normales : la phrase tournait (13 différentes, 4 s au plus chacune) puis la liste s'épuisait, parce que `dire` n'était appelé qu'une fois par étape, et les six mêmes textes revenaient. « Animations réduites » : la feuille de style arrêtait le défilé et la phrase restait 33 à 34 s, soit le cas décrit. Donc prouvé en émulation pour ce réglage ; pas prouvé que son téléphone l'ait. Autre cause possible, non reproduite : la puce graphique saturée, qui retient aussi le compositeur.
+**Cause.** Ancienne page rejouée 42 s dans Chrome et WebKit 27.2, dernière étape longue. Animations normales : la phrase tournait (13 différentes, 4 s au plus chacune) puis la liste s'épuisait, parce que `dire` n'était appelé qu'une fois par étape, et les six mêmes textes revenaient. « Animations réduites » : la feuille de style arrêtait le défilé et la phrase restait 33 à 34 s, soit le cas décrit. Donc prouvé en émulation pour ce réglage ; pas prouvé que son téléphone l'ait (T531 : il l'a, d'après son rapport du 26 déc.). Autre cause possible, non reproduite : la puce graphique saturée, qui retient aussi le compositeur.
 
 **Après.** Étape unique, 92 s, dans les deux moteurs, animations normales et réduites : 42 phrases vues, 42 différentes, 1,95 à 3,24 s chacune. 55 phrases et 8 astuces. Fil bloqué par tranches de 3 s (Chrome) : 45 images au moins par blocage, plus long trou 267 ms ; bloqué 8 s d'un coup (WebKit, vidéo) : l'image change à chaque demi-seconde.
 
@@ -6868,6 +6916,8 @@ Page construite, vrai chargement en Chrome logiciel (100 s) : 42 phrases passée
 **Lointain.** L'ouest est découpé en trois pièces remplaçables sans changer un tirage ; les faux îlots de l'avenue deviennent des massifs ; le pont à pylônes passe de x -420 à -509.
 
 **Essais.** `lieu.mjs champs` : 21 règles tenues. `champs.test.mjs` : aller et retour en voiture. **Non vérifié** : iPhone, temps d'image, photos des palais.
+
+**Après la fusion de `main` (T455, `augustin` ouvert).** `augustin` garde le niveau 6 ; `champs` prend `proto` 7, `ZONES_PROTO` 7. Paquets : 14,84 → 16,27 Mo téléchargeables, plafond de 15 Mo dépassé, à décider par le propriétaire.
 ## T510 — intégration des PR #224 et #232 (26 déc.)
 
 - #224 fusionnée sans conflit, puis #232 : cinq conflits (CLAUDE.md, decor/noel.ts, jeu-domaines.test.ts, stade.test.ts, tuileries-stade.md), tous résolus sur la version de #232. La fusion automatique avait défini `auSol` deux fois dans decor/stade.ts : une seule gardée. Arbre obtenu identique à celui de #232, qui contient donc les corrections de #224.
@@ -6919,10 +6969,55 @@ Au tiers (±30 %) et aux deux tiers (±25 % ou 2 s), les douze chargements « ap
 
 **Réenregistrer `client/test/charge-traces.json`** quand les étapes changent : construire une page dont les méthodes d'`Avancement` notent `[instant, méthode, arguments]`, la charger une fois par cas, garder les appels jusqu'à la marque `obelisque:pret` sous la forme `{cas, fin, appels}`.
 
-**Limites.** Rien n'est vérifié sur iPhone. `KHR_parallel_shader_compile` manque ici, la durée de liaison n'est donc pas éprouvée. Une puce dont le coût serait constant par programme, quelle que soit sa longueur, sort du critère aux deux tiers (30 annoncées pour 19,9, moteur d'avant T474). La zone rouverte au chargement (T481, étape `lieu`, visites suivantes seulement) pèse 0 ms : son attente n'est pas annoncée (B819).
+**Limites.** Rien n'est vérifié sur iPhone. `KHR_parallel_shader_compile` manque ici, la durée de liaison n'est donc pas éprouvée. Une puce dont le coût serait constant par programme, quelle que soit sa longueur, sort du critère aux deux tiers (30 annoncées pour 19,9, moteur d'avant T474). La zone rouverte au chargement (T481, étape `lieu`, visites suivantes seulement) pèse 0 ms : son attente n'est pas annoncée (B819 ; corrigé par T531).
 ## T481 : en solo, reprendre au dernier lieu joué (26 déc.)
 
 - Fichiers : `client/src/jeu/lieu-memoire.ts` (pur), `client/src/jeu/souvenir.ts` (stockage, départ), `chargerZonesDe` (`jeu/zones.ts`), `viserZones` et `Entree.vise` (`zones/`). Règles : `docs/domaines/jeu.md`.
 - Sonde navigateur (Chrome, rendu logiciel, 844 × 390, `#boucle`, `?zones=1`, après fusion de `origin/main`) : Tuileries (330 ; 0 ; cap 0,4) reprise à l'identique après rechargement ; `?zones=0` : départ (27,8 ; -58) et souvenir intact ; valeur tronquée : départ. Prêt en 38,8 s avec reprise contre 36,8 sans : une passe, pas une mesure. Lieu posé dans le bassin : départ habituel.
 - Trouvé : un corps téléporté au milieu du grand bassin octogonal y reste (point fixe du repoussement, B818) ; d'où le test par distance aux solides.
 - Non lancés : tous les tests de rendu (`regression`, `multi`, `demarrage`, `accueil`, `zones`).
+
+## T481 : correctif des zones enchaînées (relecture de la PR #236)
+
+- Lieu en zone enchaînée, porte parente en vue : la parente (rang plus bas) chargeait d'abord, puis `libre` la comptait et la zone du joueur ne chargeait jamais (15 s, départ sur la place). Et `E.vise` faisait passer la porte suivante pour voulue : `depassee` abandonnait la parente à chaque pas. Correctifs dans `zones.ts` : la parente n'est voulue qu'une fois la zone du joueur inscrite ; rien ne cède tant que `vise >= 0`.
+- Trouvé par la sonde sans `?zones=1` : l'unité `lieu` durait 15,0 s (plafond) aux trois lieux, à une tranche de 4 ms par image rendue en logiciel, et (-121 ; 1171) retombait sur la place. Tranches de 50 ms derrière l'écran : 10,3 s en (0 ; 720), 9,2 s en (-121 ; 1171), 7,5 s en (-10 ; 1030), les trois reposés au lieu retenu (11,3, 9,4 et 7,9 s après fusion de T472 et T474 ; Chrome, rendu logiciel, 844 × 390, images datées à 60 i/s jusqu'à « prêt » pour que le calibrage ne tombe pas au minimum, une passe). Sans ce leurre : finesse au minimum, départ sur la place, souvenir intact.
+- Tests : `zones-chaine.test.mjs`, « reprise au dernier lieu » (5) ; sur le code de la PR #236, 3 échouent ; chaque correctif retiré seul en fait échouer au moins un.
+
+## T531 — Annonce juste en visite suivante, d'après le premier rapport d'iPhone (26 déc., builder, branche `t531-annonce-retour`)
+
+**Rejeu.** `charge-traces.json`, cas `iphone` : appels à l'estimateur reconstitués des durées du rapport (331 ms d'étapes non dites réparties au barème, lots et programmes avancés régulièrement, mémoire supposée d'une visite semblable). Avec l'ancien code, il rend ce que l'iPhone a affiché, à 1 s près : 4, 3, 1, 1, 1, 1, 1.
+
+| Instant | vrai | iPhone, avant | rejeu, après | rejeu, après, calibrage court la fois d'avant |
+|---|---|---|---|---|
+| 3,5 s | 6,8 | 3 | 7 | 6 |
+| 4,5 s | 5,8 | 3 | 7 | 6 |
+| 5,6 s | 4,7 | 1 | 5 | 3 |
+| 6,7 s | 3,6 | 1 | 4 | 2 |
+| 7,7 s | 2,6 | 1 | 3 | 2 |
+| 8,8 s | 1,5 | 1 | 1 | 1 |
+
+**Où passent les 2,1 s de `lieu`** (lu dans le code et le rapport) : 435 ms par zone, puis 1,2 s (`LIEN_S`) pendant lesquelles la barrière entre les deux zones s'enfonce, derrière l'écran, avant que la parente s'inscrive. À gagner sans rien changer à l'image : B839.
+
+**À-coup du départ.** Détail et hypothèses : `performance.md`, « Measured on a real iPhone ». Mesures (Chrome, rendu logiciel, dessins neutralisés, 667 × 311, dpr 2, lieu (0 ; 720)) : cinq premiers intervalles depuis le toucher 149, 170, 162 ms avant ; avec une répétition de la vue sous l'écran 139, 165 et 325 ms (ce dernier sur une machine chargée) : rien de prouvé, retirée. Le rapport dit maintenant `départ : …`.
+
+**Trouvé en essayant la page dans WebKit.** Finesse retenue au minimum : les paquets n'étaient pas demandés mais leur arrivée restait attendue, 20 s dites pour 3,5 ; corrigé (`ecarterPaquets`). L'attente de `lieu` est bornée à ce qui reste de ses 15 s.
+
+**Page construite, visite suivante, lieu (0 ; 720)** (667 × 311, « animations réduites », `?zones=1`, vrais dessins en rendu logiciel, machine partagée, une passe ; dit / vrai) : Chrome 51 s, 31 / 35,1 à 16 s, 19 / 17,3 à 34 s, 5 / 8,8 à 42 s ; WebKit 38 s, 17 / 21,1 à 17 s, 11 / 14,6 à 23 s, 7 / 7,3 à 30 s. JOUER, marche (12 à 18 m), deux zones ouvertes, aucune erreur de page, première visite comprise. Page + 1,8 ko.
+
+**Essais.** `avancement.test.ts`, bloc T531 : avec et sans lieu, réseau à 400 octets par ms, débit connu ou non, lecture du souvenir au vrai chargement ; `zones-chaine.test.mjs` : ce que l'étape dit d'elle-même. Vus rouges sans `prevoir`, sans la durée retenue, sans la lecture du lieu.
+## T533 — La carte, suite de la relecture (26 déc., builder-visual, branche `t533-carte-suite`)
+
+- **Repères** : `placer` pose d'abord les noms des lieux, puis tous les ronds, puis leurs noms. Un rond dont le point est pris essaie 80 places (16 directions, 26 à 62 px), garde la sienne tant qu'elle va, revient sur son point avec 3 px de marge, et évite de croiser un autre trait. Obstacles : ma flèche (14 px), les joueurs (6 px), leur étiquette (un rond de 18 px), les autres ronds et les noms des lieux. À 667 × 311, départ habituel : les quatre ronds et leurs quatre noms.
+- **Tout Paris** : les neuf lieux (place Saint-Augustin comprise) gardent leur nom, en deux colonnes. Des candidats plus éloignés autour de chaque point avaient été essayés d'abord : traits croisés, deux noms encore perdus à 667 × 311.
+- **Joueurs proches** : écartés à 21 px de ma flèche dans leur vraie direction ; deux au même endroit, à 0,9 rad l'un de l'autre.
+- **Écran tourné** : `pres` et `tout` changent sur place ; une vue touchée au doigt est une copie, donc gardée (0,430 avant et après le portrait à 667 × 311, 0,639 à 932 × 430).
+- **« Réduire les animations »** : le vol naît déjà fini, l'échelle de la ville est là à la première mesure (50 ms). **Une seule boucle** : `cancelAnimationFrame` à l'ouverture.
+- **Sabotages** : sept (écran tourné, réglage, boucle, places autour du point, colonnes, marge du seuil, écart des joueurs), chacun fait échouer son essai.
+- **Coût** : page 4 207 416 → 4 209 444 octets (+ 2 028, contre `main` 14d55e5f). Script d'une image, carte ouverte, SwiftShader, 667 × 311, deux passes alternées, médianes : immobile 0 et 0 ms ; redessinée 3,2 et 3,3 avant, 3,1 et 3,0 après. Nouveau : un dessin tous les 4 px parcourus à l'écran (environ 26 m à l'ouverture sur cet écran).
+## T532 — Sur la scène, on ne traverse plus la batterie (26 déc., builder, branche `t532-scene-solide`)
+
+Inventaire du plateau. Solides ajoutés (`SUR_SCENE`, `shared/concert.ts`, repris dans `STATICS_UP`) : batterie et son estrade (un bloc, non montable), clavier, ampli, deux paires de barres lumineuses, deux retours. Déjà solides : chanteuse, micro, enceintes au sol, bande du fond (portique, toile, rideaux, armoires). Non solides : câbles (à plat), enceintes suspendues et projecteurs (au-dessus des têtes), caisses sous le plateau (dans l'emprise). Détail : `docs/domaines/jeu.md`.
+
+`scene-solide.test.ts` : trajet depuis l'est, sommets du maillage, marches de partout en huit directions, aucune poche, chutes et titubements, montée par les côtés et le devant. Limite : on ne monte plus droit à travers un retour (on monte à côté).
+
+Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à la moitié avant du plateau (sur les 400 départs de `la-haut.test.ts`, toit et cube compris : 45 prises possibles avant, 12 après). Empreintes : seule la graine 0 de `grimpe.test.ts` bouge ('33322506' → '557c32c8'), l'ancienne revient sans les solides ; `comportements.test.ts` inchangée. Vu dans le jeu (Chrome logiciel) : depuis l'est, on monte puis on bute sur l'ampli en (74,72 ; -77,0).

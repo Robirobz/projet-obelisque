@@ -221,10 +221,11 @@ def bois():
 class Houppiers(Maille):
     """Cartes de feuilles découpées (position, normale, uv, couleur linéaire : lumière cuite). `ombres` : les occulteurs de la zone."""
     def __init__(self, ombres):
-        super().__init__({'position': 3, 'normal': 3, 'uv': 2, 'color': 3}); self.o = ombres; self.r = np.random.RandomState(2840)
+        super().__init__({'position': 3, 'normal': 3, 'uv': 2, 'color': 3}); self.o = ombres; self.r = np.random.RandomState(2840); self.essence = None
 
     def carte(self, c, u, v, l, h, deux=True, k=1.0):
         """Carte centrée en `c`, de demi-axes `u` (largeur `l`) et `v` (hauteur `h`), une touffe tirée au sort, retournée ou non."""
+        if self.essence: (_, (x, y), kl, kh), g = self.essence, c; c = (x + (g[0] - x) * kl, y + (g[1] - y) * kl, g[2] * kh); l, h = l * kl, h * kh
         r = self.r; n = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
         P = [tuple(c[k] + su * u[k] * l / 2 + sv * v[k] * h / 2 for k in range(3)) for su, sv in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
         case = int(r.rand() * 2); u0, u1 = (case * CASE_U + 1.5) / L_AT, ((case + 1) * CASE_U - 1.5) / L_AT
@@ -235,6 +236,7 @@ class Houppiers(Maille):
             nn = tuple(sens * q for q in n); nl = sum(nn[k] * VERS_SOLEIL[k] for k in range(3))
             # face au soleil : feuilles éclairées, un peu blanchies ; à contre-jour : le soleil traverse, jaune-vert ; à l'ombre des immeubles : froid
             t = (0.46, 0.52, 0.5) if ombre else (0.88 + 0.24 * nl, 0.9 + 0.22 * nl, 0.8 + 0.2 * nl) if nl > 0 else (0.8 - 0.16 * nl, 0.9 - 0.16 * nl, 0.62 - 0.04 * nl)
+            if self.essence: t = [q * w for q, w in zip(t, self.essence[0])]
             C = [[q * alea * (0.8 if k < 2 else 1.08) for q in t] for k in range(4)]
             self.face(P, nn, uv=U, color=C)
 
@@ -256,7 +258,11 @@ class Houppiers(Maille):
             C = [[q * e * (0.7 if k < 2 else 1.06) for q, e in zip(teinte, t)] for k in range(4)]
             self.face(P, nn, uv=[(u0, vb), (u1, vb), (u1, vh), (u0, vh)], color=C)
 
-    def arbre(self, x, y, rot, ech):
+    def arbre(self, x, y, rot, ech, essence=None):
+        """`essence` (T455) : (teinte des feuilles, largeur, hauteur du houppier) d'un autre arbre que le platane ; les tirages restent les mêmes."""
+        self.essence = essence and (essence[0], (x, y), *essence[1:]); self._houppier(x, y, rot, ech); self.essence = None
+
+    def _houppier(self, x, y, rot, ech):
         """Houppier d'un platane posé comme sa copie de bois : une touffe au bout de chaque charpentière, deux grandes cartes
         croisées en tête, une au coeur, deux nappes inclinées qu'on voit d'en dessous."""
         r = self.r; Z = (0.0, 0.0, 1.0)

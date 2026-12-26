@@ -1,11 +1,13 @@
 // Carte du joueur (T471) : positions justes, lieux du catalogue tous dessinés et nommés, rien de secret, et rien ne tourne une fois fermée.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ZONES, type ZoneCat } from '@shared/zones';
-import { HORS_JEU } from '@shared/lieux';
+import * as Lieux from '@shared/lieux';
 import { CABINES } from '@shared/passage';
-import { BORDS, cadrer, coins, corps, decoder, entre, lieux, placer, SIGNES, surLieu, versAngle, versNord, type Nom, type Pt, type Vue } from '../src/jeu/carte-plan';
+import { BORDS, cadrer, coins, corps, decoder, ecarter, entre, FLECHE, lieux, PASTILLE, placer, ROND, serrer, SIGNES, surLieu, versAngle, versNord, type Choix, type Nom, type Pt, type Vue } from '../src/jeu/carte-plan';
 import { REPERES } from '../src/jeu/carte-data';
 
+// T455 : le catalogue n'écrit cette liste que si un lieu attend encore ; aucun depuis l'ouverture d'`augustin`
+const HORS_JEU = (Lieux as { HORS_JEU?: ZoneCat[] }).HORS_JEU ?? [];
 const page = Object.values(import.meta.glob('../index.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>)[0];
 const passage = Object.values(import.meta.glob('../src/jeu/passage.ts', { query: '?raw', import: 'default', eager: true }) as Record<string, string>)[0];
 const dedans = (p: Pt[], [e, n]: Pt): boolean => {
@@ -18,7 +20,7 @@ const large = (n: Nom) => n.t.length * corps(n) * 0.58;
 const tri = (L: ReturnType<typeof lieux>) => [...L.flatMap(l => l.noms.filter((n, i) => !n.signe && i === 0)), ...L.flatMap(l => l.noms.filter((n, i) => !n.signe && i > 0)), ...L.flatMap(l => l.noms.filter(n => n.signe))];
 const ouverture = (zones: ZoneCat[], w: number, h: number) => { const L = lieux(zones); return { L, v: cadrer(L.flatMap(l => l.boites.flatMap(coins)), w, h, BORDS) }; };
 const boite = (p: { nom: Nom; x: number; y: number; w: number }) => [p.x, p.y - corps(p.nom) * 0.62, p.x + p.w, p.y + corps(p.nom) * 0.62];
-const ECRANS = [[568, 320], [667, 375], [844, 390], [932, 430]];
+const ECRANS = [[568, 320], [667, 311], [667, 375], [844, 390], [932, 430]];
 
 describe('le fond et le jeu se superposent', () => {
   // les îlots viennent de la Ville de Paris, le jeu d'OpenStreetMap : deux relevés indépendants, trois lieux connus
@@ -62,7 +64,7 @@ describe('les lieux viennent du catalogue', () => {
   });
   it('les lieux bâtis mais pas encore ouverts entreront sans retouche : tous nommés à l\'ouverture', () => {
     const { L, v } = ouverture([...ZONES, ...HORS_JEU], 667, 375), P = placer(tri(L), v, large, new Map(), (e, n) => surLieu(L, e, n)).map(p => p.nom.t);
-    for (const z of HORS_JEU) for (const n of z.carte.noms) expect(P).toContain(n[0]);
+    for (const z of [...HORS_JEU, ...ZONES.filter(q => q.nom === 'augustin')]) for (const n of z.carte.noms) expect(P).toContain(n[0]);
     expect(surLieu(lieux(ZONES), ...versNord(-588, 930))).toBe(ZONES.some(z => z.nom === 'augustin'));
   });
   it('une zone que le serveur ne connaît pas encore reste fermée', () => {
@@ -82,11 +84,43 @@ describe('vues et noms', () => {
     for (let i = 0; i < 100; i++) { const p = entre(a, b, i / 100), q = entre(a, b, (i + 1) / 100); expect(Math.hypot(q.e - p.e, q.n - p.n) * q.k).toBeLessThan(6); }
   });
   it('un doigt qui tremble (±0,5 %) ne fait changer aucun nom de côté', () => {
-    const { L } = ouverture(ZONES, 667, 375), noms = tri(L), cotes = new Map<Nom, number>(), gene = (e: number, n: number) => surLieu(L, e, n);
-    for (let k = 0.033; k < 2.4; k *= 1.03) {
-      placer(noms, { e: 0, n: 0, k }, large, cotes, gene); const avant = new Map(cotes);
-      for (const d of [1.005, 1, 0.995, 1]) for (const p of placer(noms, { e: 0, n: 0, k: k * d }, large, cotes, gene)) if (p.c >= 0 && avant.has(p.nom)) expect(p.c, `${p.nom.t} à ${k.toFixed(3)}`).toBe(avant.get(p.nom));
+    const { L } = ouverture(ZONES, 667, 375), noms = tri(L), cotes: Choix = new Map(), gene = (e: number, n: number) => surLieu(L, e, n);
+    // plus loin, ce sont les colonnes
+    const bas = Math.min(...ECRANS.map(([w, h]) => Math.sqrt(ouverture(ZONES, w, h).v.k * cadrer(decoder('contour')[0], w, h, [12, 12, 12, 12]).k)));
+    for (let k = bas * 0.96; k < 2.4; k *= 1.03) {
+      placer(noms, { e: 0, n: 0, k }, large, cotes, gene); const n = new Map<Nom, number>();
+      // un nom dont la place disparaît en change une fois, et n'y revient pas
+      for (const d of [1.005, 1, 0.995, 1, 1.005, 1, 0.995, 1]) { const avant = new Map(cotes); placer(noms, { e: 0, n: 0, k: k * d }, large, cotes, gene); for (const q of noms) { const [x, y] = [avant.get(q), cotes.get(q)]; if (x?.c !== y?.c || x?.s !== y?.s) n.set(q, (n.get(q) ?? 0) + 1); } }
+      for (const [q, c] of n) expect(c, `${q.t} à ${k.toFixed(3)}`).toBeLessThan(2);
     }
+  });
+  it('un doigt qui tremble au seuil des colonnes n\'y bascule qu\'une fois', () => {
+    for (let k = 0.05; k < 0.12; k *= 1.002) { let s = serrer(k, 0.2, 0.035, true), n = 0; for (const d of [1.005, 0.995, 1.01, 0.99, 1]) { const t = serrer(k * d, 0.2, 0.035, s); if (t !== s) n++; s = t; } expect(n, `${k}`).toBeLessThan(2); }
+  });
+  const place = lieux([])[0].noms.filter(n => n.signe).map(n => n.t).sort();
+  it.each(ECRANS)('à l\'ouverture (%i × %i), où que je sois sur la place : chaque repère a son rond, hors de ma flèche et des autres', (w, h) => {
+    const { L, v } = ouverture(ZONES, w, h), noms = tri(L), gene = (e: number, n: number) => surLieu(L, e, n), cotes: Choix = new Map();
+    expect(place.length).toBeGreaterThanOrEqual(3);
+    for (let x = -100; x <= 100; x += 10) for (let y = -165; y <= 165; y += 10) {
+      const px = (a: number, b: number): Pt => { const [e, n] = versNord(a, b); return [e * v.k, -n * v.k]; }, moi = px(x, y), [lui] = ecarter(moi, [px(x + 2, y)]);
+      const P = placer(noms, v, large, cotes, gene, [[...moi, FLECHE], [...lui, PASTILLE]]), R = P.filter(p => p.r), ici = `${x}, ${y}`;
+      expect(R.map(p => p.nom.t).sort(), ici).toEqual(L.flatMap(l => l.noms.filter(n => n.signe).map(n => n.t)).sort());
+      R.forEach((p, i) => {
+        const [a, b] = p.r!; expect(Math.hypot(a - moi[0], b - moi[1]), ici).toBeGreaterThanOrEqual(ROND + FLECHE); expect(Math.hypot(a - lui[0], b - lui[1]), ici).toBeGreaterThanOrEqual(ROND + PASTILLE);
+        for (const q of R.slice(i + 1)) expect(Math.hypot(a - q.r![0], b - q.r![1]), ici).toBeGreaterThanOrEqual(2 * ROND);
+      });
+    }
+  });
+  it('ma flèche ne cache aucun autre joueur, même au même endroit ; qui est loin ne bouge pas', () => {
+    const R = FLECHE + PASTILLE, Q = ecarter([100, 100], [[100, 100], [100, 100], [103, 98], [160, 100]]);
+    expect(Q[3]).toEqual([160, 100]);
+    Q.forEach((q, i) => { expect(Math.hypot(q[0] - 100, q[1] - 100)).toBeGreaterThanOrEqual(R); for (const o of Q.slice(i + 1)) expect(Math.hypot(q[0] - o[0], q[1] - o[1])).toBeGreaterThan(2 * PASTILLE); });
+  });
+  it.each([[667, 311], [932, 430]])('tout Paris (%i × %i) : chaque lieu ouvert garde son nom, sans en toucher un autre', (w, h) => {
+    const L = lieux(ZONES), v = cadrer(decoder('contour')[0], w, h, [12, 12, 12, 12]), noms = [...tri(L), ...REPERES.map(([t, x, y]): Nom => ({ t, p: [x, y], demi: 0, gris: true }))];
+    const [e, n] = versNord(27.8, -58), P = placer(noms, v, large, new Map(), (a, b) => surLieu(L, a, b), [[e * v.k, -n * v.k, FLECHE]], true).filter(p => p.c >= 0), B = P.map(boite);
+    for (const l of L) expect(P.map(p => p.nom.t)).toContain(l.noms[0].t);
+    B.forEach((b, i) => { for (const o of B.slice(i + 1)) expect(b[2] < o[0] || b[0] > o[2] || b[3] <= o[1] || b[1] >= o[3], P[i].nom.t).toBe(true); });
   });
 });
 
@@ -100,22 +134,24 @@ describe('page', () => {
 
 describe('ouverte et fermée (page factice)', () => {
   afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
-  const monter = async () => {
+  const monter = async (reduit = false) => {
     const classe = () => { const s = new Set<string>(); return { add: (c: string) => s.add(c), remove: (c: string) => s.delete(c), contains: (c: string) => s.has(c) }; };
     const elem = (): Record<string, unknown> => { const ec: Record<string, (e: unknown) => void> = {}; return { ec, classList: classe(), style: {}, clientWidth: 667, clientHeight: 375, textContent: '', childElementCount: 0,
       addEventListener: (n: string, f: (e: unknown) => void) => { ec[n] = f; }, append: () => {}, prepend: () => {}, replaceChildren: () => {}, setPointerCapture: () => {}, querySelector: () => toile }; };
     const g = new Proxy({}, { get: (_t, c) => (c === 'measureText' ? (t: string) => ({ width: t.length * 7 }) : () => {}), set: () => true });
     const toile = { width: 1, height: 1, getContext: () => g }, els: Record<string, ReturnType<typeof elem>> = {}, el = (id: string) => (els[id] ??= elem());
-    let images: ((t: number) => void)[] = []; const body = elem();
-    vi.stubGlobal('document', { body, createElement: elem }); vi.stubGlobal('addEventListener', () => {}); vi.stubGlobal('devicePixelRatio', 2);
+    let images: ((t: number) => void)[] = [], rang = 0; const body = elem();
+    vi.stubGlobal('document', { body, createElement: elem }); const fen: Record<string, () => void> = {}; vi.stubGlobal('addEventListener', (n: string, f: () => void) => { fen[n] = f; }); vi.stubGlobal('matchMedia', () => ({ matches: reduit })); vi.stubGlobal('devicePixelRatio', 2);
     vi.stubGlobal('getComputedStyle', () => ({ fontFamily: 'x', paddingTop: '0px', paddingRight: '0px', paddingBottom: '0px', paddingLeft: '0px' }));
-    vi.stubGlobal('Path2D', class { moveTo() {} lineTo() {} closePath() {} }); vi.stubGlobal('requestAnimationFrame', (f: (t: number) => void) => images.push(f));
+    vi.stubGlobal('Path2D', class { moveTo() {} lineTo() {} closePath() {} }); vi.stubGlobal('requestAnimationFrame', (f: (t: number) => void) => { images.push(f); return ++rang; }); vi.stubGlobal('cancelAnimationFrame', (n: number) => { if (n === rang) images.pop(); });
     vi.doMock('../src/jeu/monde', () => ({ el, walker: { x: 0, y: 0, h: 0 }, cars: [] })); vi.doMock('../src/jeu/voiture', () => ({ mode: 'foot', driving: -1 }));
     vi.doMock('../src/jeu/reseau', () => ({ remotes: [] })); vi.doMock('../src/net', () => ({ net: { online: false, roster: new Map(), niveauZones: 0 } }));
     const m = await import('../src/jeu/carte');
     const tourner = (t: number) => { const f = images; images = []; f.forEach(q => q(t)); return images.length; };
     const doigt = (type: string, id: number, x: number, y: number) => (el('carte').ec as Record<string, (e: unknown) => void>)[type]({ pointerId: id, clientX: x, clientY: y, preventDefault: () => {}, target: { closest: () => null } });
-    return { m, tourner, doigt, toile, body: body.classList as ReturnType<typeof classe>, enAttente: () => images.length };
+    const taille = (w: number, h: number) => { for (const e of [el('carte'), toile]) Object.assign(e, { clientWidth: w, clientHeight: h }); fen.resize(); };
+    const bouton = (id: string) => (el(id).ec as Record<string, (e: unknown) => void>).pointerdown({ preventDefault: () => {}, stopPropagation: () => {} });
+    return { m, taille, bouton, tourner, doigt, toile, body: body.classList as ReturnType<typeof classe>, enAttente: () => images.length };
   };
   it('fermée, elle ne demande aucune image et rend son canevas ; ouverte, une par image', async () => {
     const { m, tourner, toile, enAttente } = await monter();
@@ -128,6 +164,21 @@ describe('ouverte et fermée (page factice)', () => {
     doigt('pointerdown', 2, 440, 200); doigt('pointermove', 2, 540, 200); expect(m.etatCarte().vue.k / v.k).toBeCloseTo(2, 6);
     m.basculerCarte(); m.basculerCarte(); const n = m.etatCarte().vue; expect(n).toEqual(v);
     doigt('pointermove', 1, 100, 100); expect(m.etatCarte().vue).toEqual(n);
+  });
+  it('un écran tourné garde le centre et l\'échelle choisis au doigt', async () => {
+    const { m, doigt, taille } = await monter(); m.basculerCarte(); const k = m.etatCarte().vue.k;
+    doigt('pointerdown', 1, 300, 200); doigt('pointerdown', 2, 340, 200); doigt('pointermove', 2, 420, 200); doigt('pointerup', 1, 300, 200); doigt('pointerup', 2, 420, 200);
+    const v = m.etatCarte().vue; expect(v.k / k).toBeGreaterThan(1.5);
+    taille(375, 667); taille(667, 375); expect(m.etatCarte().vue).toEqual(v);
+  });
+  it.each([[true, 0], [false, 1]])('« Réduire les animations » (%s) : tout Paris d\'un coup, sinon en volant', async (reduit, vole) => {
+    const { m, bouton, tourner } = await monter(reduit); m.basculerCarte(); tourner(16); const k = m.etatCarte().vue.k;
+    bouton('carteVille'); tourner(32); const un = m.etatCarte().vue.k; for (let t = 48; t < 1200; t += 16) tourner(t); const fin = m.etatCarte().vue.k;
+    expect(fin).toBeLessThan(k * 0.6); expect(un === fin ? 0 : 1).toBe(vole);
+  });
+  it('fermée et rouverte dans la même image : une seule boucle', async () => {
+    const { m, tourner, enAttente } = await monter(); m.basculerCarte(); m.basculerCarte(); m.basculerCarte();
+    expect(enAttente()).toBe(1); expect(tourner(16)).toBe(1); expect(tourner(32)).toBe(1);
   });
   it('un autre monde ou le passage la ferme, et elle ne s\'y ouvre pas', async () => {
     const { m, tourner, body } = await monter();

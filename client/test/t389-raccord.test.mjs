@@ -31,7 +31,7 @@ describe('T389 : la rue Tronchet et le boulevard', () => {
   });
   it('la rue montre du boulevard les triangles de son paquet : tour, magasin et façades, sommet pour sommet (témoin : décalés de 10 cm, non)', () => {
     const cle = (x, y, z) => `${Math.round(x * 50)} ${Math.round(y * 50)} ${Math.round(z * 50)}`; let tours = 0;
-    for (const [mat, noms] of [['z-magasin', ['haussmann-magasins1']], ['z-magasin-soleil', ['haussmann-magasin-soleil']], ['z-mur', ['haussmann-murs', 'loin-havre-mur']], ['z-mur-dos', ['haussmann-murs-dos', 'loin-havre-mur-dos']]]) {
+    for (const [mat, noms] of [['z-magasin', ['haussmann-magasins1', 'haussmann-magasins2']], ['z-magasin-soleil', ['haussmann-magasin-soleil']], ['z-mur', ['haussmann-murs', 'loin-havre-mur', 'loin-augustin-mur']], ['z-mur-dos', ['haussmann-murs-dos', 'loin-havre-mur-dos', 'loin-augustin-mur-dos']]]) {
       const vrais = new Set(); for (const n of noms) { const P = maille(H.paquet, n).att.position.a; for (let i = 0; i < P.length; i += 3) vrais.add(cle(P[i], P[i + 1], P[i + 2])); }
       const P = maille(T.paquet, `loin-haussmann-${mat.slice(2)}`).att.position.a; let vus = 0, faux = 0;
       for (let i = 0; i < P.length; i += 3) { vus += vrais.has(cle(P[i], P[i + 1], P[i + 2])); faux += vrais.has(cle(P[i] + 0.1, P[i + 1], P[i + 2] + 0.1)); if (Math.hypot(P[i] + 0.1, -P[i + 2] - 1041.8) < 6 && P[i + 1] > 32) tours++; }
@@ -51,7 +51,7 @@ describe('T389 : la rue Tronchet et le boulevard', () => {
     const t = preparer(T.cat, T.paquet), h = preparer(H.cat, H.paquet), en = (k, x, y) => k.g[k.G.c(x, y)];
     for (const [x, y] of [[-10, 959], [0, 959], [11, 959]]) expect(en(t, x, y), `${x} ; ${y}`).toBe(2);
     for (const [x, y] of [[-10, 961], [0, 961], [0, 1000], [60, 1037], [172, 1066], [285, 1092], [405, 1124], [-20, 1040], [-41, 1060]]) expect(en(h, x, y), `${x} ; ${y}`).toBe(2);
-    for (const [x, y] of [[20, 970], [-45, 1066], [-60, 1010], [425, 1130]]) expect(en(h, x, y), `${x} ; ${y}`).not.toBe(2);
+    for (const [x, y] of [[20, 970], [-45, 1066], [-31.6, 1026.8], [425, 1130]]) expect(en(h, x, y), `${x} ; ${y}`).not.toBe(2);
   });
   it('un serveur du niveau d’avant (3) laisse le boulevard fermé, et le contrôle l’ouvre par ses parents', () => {
     const permis = z => ZONES.filter(c => niveauZones({ z }) >= c.proto).map(c => c.nom);

@@ -11,10 +11,11 @@
  *  poids des programmes dessinés pour la première fois ; horloge : durée fixe ; reseau : à côté des autres, et ne retient la fin que de `plafond` ms au plus. */
 export type Genre = 'calcul' | 'programmes' | 'graphique' | 'horloge' | 'reseau';
 /** `poids` (graphique) : texte des programmes dessinés pour la première fois, en milliers de caractères ; `max` : ce que
- *  la carte peut y ajouter au plus (ms).
- *  `themes` : clés d'étape montrées tour à tour pendant une unité qui peut durer (sur iPhone, `lots` prenait presque toute l'attente). */
-export interface Unite { nom: string; etape: string; genre: Genre; ms: number; poids?: number; max?: number; themes?: readonly string[] }
-interface Suivi extends Unite { bareme: number; debut: number; fraction: number; dessines: number; vu: number; duree: number }
+ *  la carte peut y ajouter au plus (ms) ; `max` (horloge) : l'unité s'arrête d'elle-même après tant de ms.
+ *  `themes` : clés d'étape montrées tour à tour pendant une unité qui peut durer (`lots`, sur une carte lente). */
+export interface Unite { nom: string; etape: string; genre: Genre; ms: number; poids?: number; max?: number; themes?: readonly string[];
+  /** Visite suivante : l'unité est attendue de la durée retenue, `retenue` ms au plus (T531). */ retenue?: number }
+interface Suivi extends Unite { fil?: number; des?: number; bareme: number; debut: number; fraction: number; dessines: number; vu: number; duree: number }
 export interface Lecture { part: number; etape: string; resteS: number | null; plusLong: boolean }
 /** Travail déjà mesuré à partir duquel la vitesse du processeur est jugée connue (ms, au barème). */
 const CONNU_MS = 700;
@@ -34,6 +35,8 @@ export class Avancement {
   /** `memoire` : durées de la dernière visite, par nom d'unité ; elles ne corrigent que les proportions du processeur (la vitesse est
    *  mesurée à chaque visite) et le rapport entre l'essai de la carte et ses lots (`rapport`). */
   constructor(unites: readonly Unite[], memoire: Record<string, number> | null, private readonly plafond: number) {
+    // T531 : une durée qui ne tient à aucune des trois vitesses (le calibrage compte des images) est celle de la dernière visite
+    unites = unites.map(x => (x.retenue && memoire && memoire[x.nom] >= 0 ? { ...x, genre: 'horloge', ms: borne(memoire[x.nom], x.ms, x.retenue), poids: 0 } : x));
     const lu = unites.filter(x => x.genre === 'calcul' && memoire && memoire[x.nom] >= 0);
     const k = lu.length > unites.length / 2 ? lu.reduce((s, x) => s + memoire![x.nom], 0) / Math.max(1, lu.reduce((s, x) => s + x.ms, 0)) : 0;
     this.u = unites.map(x => ({ ...x, bareme: x.ms, ms: k > 0 && x.genre === 'calcul' && memoire![x.nom] >= 0 ? borne(memoire![x.nom] / k, x.ms / 2, x.ms * 2) : x.ms, debut: -1, fraction: 0, dessines: 0, vu: -1, duree: -1 }));
@@ -55,6 +58,8 @@ export class Avancement {
   lots(nom: string, objets: number, programmes: number, poids: number, t: number): void { const x = this.de(nom); if (!x) return; x.poids = poids; x.dessines = programmes; this.fraction(nom, objets, t); }
   /** Ce que le réseau doit encore apporter arrivera à `fin` (ms depuis l'ouverture). */
   reseau(fin: number): void { this.reseauFin = fin; }
+  /** T531 : ce qui reste à une unité d'horloge, vu à l'instant `t` : `fixe` ms, et `fil` ms au barème, à la vitesse du processeur. */
+  prevoir(nom: string, fixe: number, fil: number, t: number): void { const x = this.de(nom); if (x) { x.ms = fixe; x.fil = fil; x.des = t; } }
   durees(): Record<string, number> { return Object.fromEntries(this.u.filter(x => x.duree >= 0).map(x => [x.nom, Math.round(x.duree)])); }
   /** Pour la prochaine visite : les durées, et le rapport entre le prix payé par les lots et celui qu'annonçait l'essai. */
   memoire(): Record<string, number> { const p = this.prix, q = this.prixPaye(false); return { ...this.durees(), rapport: p !== null && p > 0.15 && q !== null ? +borne(q / p, 0.5, 2).toFixed(2) : 1 }; }
@@ -78,7 +83,7 @@ export class Avancement {
   /** Temps qui reste à une unité (ms), les vitesses étant données. */
   private resteDe(x: Suivi, t: number, v: number, vb: number, prix: number): number {
     if (x.duree >= 0) return 0;
-    if (x.genre === 'horloge') return Math.max(0, x.ms - (x.debut < 0 ? 0 : t - x.debut));
+    if (x.genre === 'horloge') return Math.max(0, Math.min((x.max ?? Infinity) - (x.debut < 0 ? 0 : t - x.debut), x.ms + (x.fil ?? 0) * vb - (x.debut < 0 ? 0 : t - Math.max(x.debut, x.des ?? 0))));
     const fil = x.genre === 'calcul' ? x.ms * v : x.genre === 'programmes' ? x.ms * (PART_FIL * vb + (1 - PART_FIL) * this.liaison) : x.ms * vb;
     let r = fil * (1 - x.fraction) + Math.min(x.max ?? Infinity, (x.poids ?? 0) * (1 - x.dessines) * prix * (x.dessines > 0 ? SUITE : 1));
     if (x.debut < 0) return r;

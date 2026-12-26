@@ -10,7 +10,7 @@ import type * as THREE from 'three';
 import { hdEtat } from '../hd';
 import { prochesEtat } from '../people';
 import { programmesEnEchec, releveLots, type Chauffe } from '../prechauffe';
-import { borner, ligneCarte, lignesChargement, lignesLots } from './rapport-lignes';
+import { borner, ligneDepart, ligneCarte, lignesChargement, lignesLots } from './rapport-lignes';
 import { ambShown, crowdShown, pixelRatio, PR_MAX, renderer, scene, specShown, el } from './monde';
 
 declare const __BUILD__: string;
@@ -108,6 +108,7 @@ export function rapport(): string {
     ligneZones(),
     `chargement : page lue ${t(nav?.domContentLoadedEventEnd)}, jeu monté ${t(marque('obelisque:fin'))}, préchauffage ${t(chauffe?.ms)}, prêt ${t(marque('obelisque:pret'))}`,
     ...lignesChargement(durees(), annonces, marque('obelisque:pret'), rallonge),
+    ligneDepart(),
     ligneCarte(essai, prixCarte()),
     ...lignesLots(releveLots()),
     `programmes : ${i.programs?.length ?? '?'}, ${durees().programmes ?? '?'} ms avant le départ, liaison en parallèle (KHR_parallel_shader_compile) ${renderer.extensions.has('KHR_parallel_shader_compile') ? 'oui' : 'non'}`,
