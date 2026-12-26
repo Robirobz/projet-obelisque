@@ -46,7 +46,7 @@ A zone with a `parent` opens from inside it; `liens` adds gates to other zones (
 
 **Draw calls and pack room**
 - Looking back at the square read 148 calls: measure it from the far end and mid-zone on the first build; declare `ecran` if walled.
-- A 280 m mesh behind the camera was drawn: cut baked meshes and lots into blocks (`trancher`, `couper`), one call each.
+- A 280 m mesh behind the camera was drawn: cut baked meshes and lots into blocks (`trancher`, `couper`).
 - Later passes found the pack full (59,260 triangles; 2,008,316 bytes): leave room at the first build. Cheap savings: ground luminance and tint in steps of 3 (290 and 120 kB), foliage vertices at 1/64 m, `plans` storage.
 
 **Hand-over at the gate**
