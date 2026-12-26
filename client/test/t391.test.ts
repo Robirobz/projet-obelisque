@@ -31,7 +31,7 @@ describe('décor : la fenêtre des grands maillages', () => {
   const envoyes = (m: THREE.Mesh) => { const N = m.geometry.index?.count ?? m.geometry.attributes.position.count; return suitesDe(m).reduce((n, [d, k]) => n + Math.max(0, Math.min(N, d + k) - d) / 3, 0); };
   /** Triangles que three enverrait pour la vue courante (décor seul), et les maillages dessinés. */
   const compter = () => { let tri = 0; const l: THREE.Mesh[] = [];
-    S.traverseVisible(o => { const m = o as THREE.InstancedMesh; if (!m.isMesh || /^(foule|proche|accessoires|lot-)/.test(m.name) || m.frustumCulled && !champ.intersectsObject(m)) return;
+    S.traverseVisible(o => { const m = o as THREE.InstancedMesh; if (!m.isMesh || !(m.layers.mask & 1) || /^(foule|proche|accessoires|lot-)/.test(m.name) || m.frustumCulled && !champ.intersectsObject(m)) return;
       m.onBeforeRender(M.renderer, S, cam, m.geometry, m.material as THREE.Material, null as never);
       const n = envoyes(m) * (m.isInstancedMesh && suitesDe(m).length < 2 ? m.count : 1); if (n > 0) { tri += n; l.push(m); }
       m.onAfterRender(M.renderer, S, cam, m.geometry, m.material as THREE.Material, null as never); });

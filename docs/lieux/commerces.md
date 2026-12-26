@@ -97,18 +97,7 @@ Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le bou
 - `haussmann` : ôter les façades peintes remplacées, sinon les 223 triangles libres ne suffisent pas ; agrandir la feuille `magasins` au lieu d'en ajouter une, et rendre 0,5 Mio ailleurs.
 - `augustin` : les octets manquent (199 ko pour 143 libres) ; ôter les façades remplacées, demi-feuille de silhouettes. Le Cercle (T554) passe avant.
 
-**Téléchargement** : 14,84 Mo aujourd'hui (`paquets-poids.test.mjs`).
-- Plafond de 25 Mo (propriétaire, 26 déc.) : tout entre, environ 15,9 Mo, 16,2 avec le découpage ci-dessous.
-- Avec l'ancien plafond de 15 Mo, il ne restait que 162 ko : le boulevard seul, ou les enseignes sans vitrines.
-
-| Part des 25 Mo | Mo |
-|---|---|
-| Déjà là | 14,8 |
-| Commerces des six lieux (plafond par lieu : la colonne « Octets ») | 1,1 |
-| Découpage de `royale` : sol et murs en double | 0,3 |
-| Édifices notables des lieux faits (six lieux, 0,25 chacun) | 1,5 |
-| Lieux à venir : quatre paquets de 1,6 | 6,4 |
-| Réserve | 0,9 |
+**Téléchargement** : plus de plafond pour toute la carte (propriétaire, 26 déc., `louvre.md`, « Poids »), un par lieu : 2 097 152 octets, 1 600 000 téléchargés (`zones.md`, Budgets ; règle `budget-octets`). La colonne « Octets » est donc la seule contrainte ; le total n'est qu'affiché par `node test/lieu.mjs`. Estimations : 1,1 Mo pour les commerces des six lieux, 0,3 pour le découpage ci-dessous (sol et murs en double).
 
 ## Découper `royale` à la Madeleine
 Seul paquet à couper : il lui manque 5 200 triangles et 4,5 Mio pour ses 59 commerces.

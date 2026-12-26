@@ -33,9 +33,9 @@ const [JARDIN, QUAI] = M.ESSAIS;
 const sim = (z, solides = []) => ({ nom: z.nom, pietons: z.pietons, aire: z.aire.map(boiteAire), solides, trottoirs: [] });
 
 describe('T494, côté page', () => {
-  it('le numéro de zones passe à 7 : un serveur d\'avant n\'ouvre pas le Louvre', () => {
-    expect(ZONES_PROTO).toBe(7);
-    expect(niveauZones({ t: 'welcome', z: ZONES_PROTO })).toBeGreaterThanOrEqual(7);
+  it('le numéro de zones passe à 8 : un serveur d\'avant n\'ouvre pas le Louvre', () => {
+    expect(ZONES_PROTO).toBe(8);
+    expect(niveauZones({ t: 'welcome', z: ZONES_PROTO })).toBeGreaterThanOrEqual(8);
   });
 
   it('une voiture dans le recouvrement retient le lieu à voitures, pas le lieu à pied', () => {

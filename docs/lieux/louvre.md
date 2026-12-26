@@ -37,11 +37,11 @@ Lecture retenue : les vraies œuvres (pyramide, arc, chevaux, cavalier, statues)
 | T503 | `quai` |
 | T504 | Raccords de la boucle, mesures, **livraison 2** |
 
-T494 : fait (`t494.test.mjs`). Le serveur en ligne est à redéployer pour ouvrir les lieux du Louvre ; ils sont au niveau 7 (`ZONES_PROTO`, T499), `augustin` au 6.
+T494 : fait (`t494.test.mjs`). Le serveur en ligne est à redéployer pour ouvrir les lieux du Louvre ; ils sont au niveau 8 (`ZONES_PROTO`), `champs` au 7, `augustin` au 6.
 
 ## Livraison 1, la chaîne ouverte (T499)
 
-`tuileries` v20 → `carrousel` v3 → `louvre` v3 → `carree` v3, sorties de `horsJeu` ; les guichets de Rohan et du Carrousel restent fermés. Proto 7 : en ligne, fermé jusqu'au redéploiement du serveur. Règles : `moteur.md`, « What the first such chain needed ».
+`tuileries` v20 → `carrousel` v3 → `louvre` v3 → `carree` v3, sorties de `horsJeu` ; les guichets de Rohan et du Carrousel restent fermés. Proto 8 (7 est aux Champs-Élysées) : en ligne, fermé jusqu'au redéploiement du serveur. Règles : `moteur.md`, « What the first such chain needed ».
 
 - Paquets : `tuileries` 1 968 380 octets, 59 563 triangles au pire sur 60 000, 32 appels ; `carrousel` 2 027 520, 55 528, 38 ; `louvre` 1 657 976, 52 555, 40 sur 40, textures 23,2 Mio sur 24 ; `carree` 1 410 284, 48 921, 21. **Il ne reste de place ni dans `tuileries`, ni en appels dans `louvre`.**
 - Parcouru dans le jeu au clavier (flèches), du jardin à la cour Carrée et retour, un tour de huit caps à chaque porte : après les fusions de T501 et T550, 115 appels et 323 000 triangles au plus en marchant (x = 624), 114 et 288 000 à l'arrêt, vers l'ouest, jardin et place encore dessinés (150 et 350 000 permis) ; au-delà de x = 778, 63 appels et 130 000 au plus. Jamais arrêté ni déplacé ; aucune erreur de page.

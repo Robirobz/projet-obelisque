@@ -7015,6 +7015,14 @@ Paquet `carrousel-v1.txt` : 1 304 028 octets (62 % de 2 Mo), 24 appels de dessin
 - Premier `--fast` rouge : la vue de nuit (-70 ; -30) dépassait le plafond de T432 (204 608 pour 201 600). Plafond gardé : baies et plates-bandes ne sont dessinées qu'à partir de x = 200 (marge 6 m) ; quatre vues de nuit 207 009, 217 689, 200 260, 223 564, sous leurs plafonds.
 - Page : 4 113 345 → 4 119 995 octets (+6 650). Aucune texture, aucun programme : le matériau de la ville et celui des images d'arbres.
 - Non lancés : `lointain`, `tuileries` en navigateur, `nuit`, `regression`, `perf`, `ab`. La nuit a été regardée en deux captures ; Noël seulement par `t435.test.ts` (couleurs recuites).
+## T490 — Le bas des Champs-Élysées (26 déc., builder-visual, branche `claude/champs-elysees`)
+**Lieu.** `champs` v1 : l'avenue de la place à la place Clemenceau, les jardins des deux côtés, l'avenue Winston-Churchill entre le Petit et le Grand Palais, posés à l'emprise du relevé (`palais.py`). Détail : `docs/lieux/champs.md`.
+
+**Lointain.** L'ouest est découpé en trois pièces remplaçables sans changer un tirage ; les faux îlots de l'avenue deviennent des massifs ; le pont à pylônes passe de x -420 à -509.
+
+**Essais.** `lieu.mjs champs` : 21 règles tenues. `champs.test.mjs` : aller et retour en voiture. **Non vérifié** : iPhone, temps d'image, photos des palais.
+
+**Après la fusion de `main` (T455, `augustin` ouvert).** `augustin` garde le niveau 6 ; `champs` prend `proto` 7, `ZONES_PROTO` 7. Paquets : 14,84 → 16,27 Mo téléchargeables, plafond de 15 Mo dépassé, à décider par le propriétaire.
 ## T510 — intégration des PR #224 et #232 (26 déc.)
 
 - #224 fusionnée sans conflit, puis #232 : cinq conflits (CLAUDE.md, decor/noel.ts, jeu-domaines.test.ts, stade.test.ts, tuileries-stade.md), tous résolus sur la version de #232. La fusion automatique avait défini `auSol` deux fois dans decor/stade.ts : une seule gardée. Arbre obtenu identique à celui de #232, qui contient donc les corrections de #224.

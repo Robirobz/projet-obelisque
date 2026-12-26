@@ -21,4 +21,4 @@ Décision du propriétaire (26 déc.), après les grands magasins du boulevard :
 - `enseignes_rue.py` (enseignes des rues, bas de casse), `enseignes.py` (lettres, emblèmes), `devantures.py`, `silhouettes.py`, `store`, `auvent`. Aucun programme de shader nouveau ; toutes les enseignes d'un lieu dans une même feuille d'atlas ; une enseigne est un rectangle, pas des lettres en volume.
 - Vitrines profondes pour 3 à 10 commerces par lieu, les autres peintes. Deux voisines jamais pareilles.
 - Se lire à 8 m à la caméra du jeu, jamais à l'envers ni coupée par un store ou une porte.
-- Budgets inchangés : par paquet, par vue et 25 Mo téléchargés en tout (propriétaire, 26 déc.) (`paquets-poids.test.mjs`). Ce qui s'ajoute se reprend ailleurs.
+- Budgets inchangés : par paquet (téléchargement compris) et par vue, sans total pour la carte (propriétaire, 26 déc. ; `zones.md`, Budgets). Ce qui s'ajoute se reprend ailleurs.
