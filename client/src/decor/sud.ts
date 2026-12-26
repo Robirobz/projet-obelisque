@@ -139,6 +139,8 @@ function pont(bw: number, l: number): [THREE.BufferGeometry, number][] {
   const [t, pas] = PONT.tiret; for (let z = -l / 2; z < l / 2; z += pas) { const fin = Math.min(z + pas, l / 2), a = Math.min(z + t, fin); dessus(0.2, 0, z, a, QUAI.parapet); if (fin - a > 0.01) dessus(0.2, 0, a, fin, PONT.chaussee); }
   return M;
 }
+/** Abscisse où la berge de la place laisse la suite au lieu `quai` (T503). */
+const QUAI_EST = 106;
 /** Sud : quai, pont, Seine. */
 export function sud(d: Decor): void {
   const { add, sunDir, skyTex } = d;
@@ -160,7 +162,10 @@ export function sud(d: Decor): void {
   // dessous, et une contremarche barrait la chaussée au bord de l'aire de jeu (`hauteur-sol.test.ts`).
   // T390 : le nom du groupe est celui de la matière, que les zones cherchent (`voile`)
   d.fondre('t111-quai', add(colored([...pont(BW, BL), [box(0.8, 1.1, BL, BW - 0.4, 0.55, 0), QUAI.parapet], [box(0.8, 1.1, BL, -BW + 0.4, 0.55, 0), QUAI.parapet]]), quaiM, 0, 0, WORLD.halfH + BL / 2));
-  for (const sx of [-1, 1]) d.fondre('t111-quai', add(colored([[box(340, 5, BANK - WORLD.halfH + 1, 0, -2.5, 0), QUAI.mur], [box(340, 1.1, 0.8, 0, 0.55, (BANK - WORLD.halfH) / 2), QUAI.parapet]]), quaiM, sx * (BW + 170), 0, (BANK + WORLD.halfH) / 2));
+  const berge = (x0: number, x1: number): THREE.Mesh => add(colored([[box(x1 - x0, 5, BANK - WORLD.halfH + 1, 0, -2.5, 0), QUAI.mur], [box(x1 - x0, 1.1, 0.8, 0, 0.55, (BANK - WORLD.halfH) / 2), QUAI.parapet]]), quaiM, (x0 + x1) / 2, 0, (BANK + WORLD.halfH) / 2);
+  d.fondre('t111-quai', berge(-BW - 340, -BW)); d.fondre('t111-quai', berge(BW, QUAI_EST));
+  // T503 : au-delà de la porte du quai, la berge est un maillage à part, que le lieu `quai` remplace (`remplace`) : son dessus est dans le plan de la chaussée
+  berge(QUAI_EST, BW + 340).name = 'quai-est';
   d.maj.push(t => { river.uniforms.uT.value = t % 1000; });
 }
 

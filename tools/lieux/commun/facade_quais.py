@@ -20,7 +20,7 @@ class Palais(RU.Rue):
         """Mur de la terrasse, bahut de couronnement ; `portes` : abscisse du milieu des débouchés du jardin."""
         n = max(1, round(F.L / 8.0)); w = F.L / n; L = lambda s0, s1, za, da, zb, db, q=(0, 0.92, 1, 1), v=None: self.lame(F, s0, s1, za, da, zb, db, 'mur', q, vers=v)
         for i in range(n):
-            s, t = i * w, i * w + w; case = 'porte_mur' if any(s <= p < t for p in portes) else ('mur2' if i % 5 == 2 and relief and 'mur2' in AR.PIECES else 'mur'); self.lame(F, s, t, 0, 0, h, 0, case, (0, 0, 1, 1) if i % 2 or case != 'mur' else (1, 0, 0, 1))
+            s, t = i * w, i * w + w; case = 'porte_mur' if 'porte_mur' in AR.PIECES and any(s <= p < t for p in portes) else ('mur2' if i % 5 == 2 and relief and 'mur2' in AR.PIECES else 'mur'); self.lame(F, s, t, 0, 0, h, 0, case, (0, 0, 1, 1) if i % 2 or case != 'mur' else (1, 0, 0, 1))
             if relief: L(s, t, 0, 0.1, 0.66, 0.1, (0, 0, 1, 0.15)); L(s, t, 0.66, 0.1, 0.661, 0, (0, 0.14, 1, 0.16), (0, 0, 1)); L(s, t, h - 0.3, 0.14, h, 0.14); L(s, t, h - 0.301, 0, h - 0.3, 0.14, (0, 0.9, 1, 0.92), (0, 0, -1)); L(s, t, h, 0.14, h + 0.001, -0.5, (0, 0.94, 1, 1), (0, 0, 1))
             if relief and i % 2 == 0: self.bloc(F, max(0, s - 0.55), s + 0.55, -0.5, 0.06, h, h + 1.12, 'nu', (0, 0, 0.3, 0.3)); self.bloc(F, max(0, s - 0.63), s + 0.63, -0.56, 0.14, h + 1.12, h + 1.24, 'nu', (0, 0, 0.4, 0.05))
             L(s, t, h + 0.95, -0.02, h + 1.1, -0.02); L(s, t, h + 1.1, -0.02, h + 1.101, -0.42, (0, 0.94, 1, 1), (0, 0, 1))
@@ -80,7 +80,7 @@ class Palais(RU.Rue):
             self.face([F.P(a, za), F.P(b, zb), F.P(b, ZN), F.P(a, ZN)], F.v(0, 1), [AR.uv('lions', X(s), z / ZN) for s, z in ((a, za), (b, zb), (b, ZN), (a, ZN))]); self.face([F.P(a, za), F.P(b, zb), F.P(b, zb, -D), F.P(a, za, -D)], F.v(m - (a + b) / 2, 0, zi - (za + zb) / 2 - 1e-3), [AR.uv('nu', *q) for q in ((0, 0), (0.2, 0), (0.2, 0.4), (0, 0.4))])
         [self.flanc(F, m + q * r, 0, -D, 0, zi, -q, 'nu', (0, 0, 0.4, 0.95)) for q in (-1, 1)]; self.pan(F, m - 2.1, 0, m + 2.1, zi + 2.0, -D, 'ventaux', (0, 0, 1, 0.85), 'ombre')
         self.lame(F, 0, L, ZN, 0, ZC, 0, 'ghaut', (0.02, 0, 0.48, 1)); self.lame(F, 0, L, ZN, 0.001, ZN + 1.2, 0.001, 'nu', (0, 0, 1, 0.3))
-        for s in (m - 2.9, m - 2.0, m + 2.0, m + 2.9): self.colonne(F, s, 0.42, 0.3, ZN + 0.4, ZN + 6.3, 6, case='ghaut_col'); self.bloc(F, s - 0.42, s + 0.42, 0, 0.8, ZN, ZN + 0.4); self.bloc(F, s - 0.42, s + 0.42, 0, 0.82, ZN + 6.3, ZN + 6.6, dessous=True)
+        for s in (m - 2.9, m - 2.0, m + 2.0, m + 2.9): self.colonne(F, s, 0.42, 0.3, ZN + 0.4, ZN + 6.3, 6, case='nu'); self.bloc(F, s - 0.42, s + 0.42, 0, 0.8, ZN, ZN + 0.4); self.bloc(F, s - 0.42, s + 0.42, 0, 0.82, ZN + 6.3, ZN + 6.6, dessous=True)
         for za, zb, d in ((6.05, 6.45, 0.2), (8.78, ZN, 0.95), (15.8, 16.6, 0.85), (16.6, ZC, 1.15)): self.bloc(F, 0 if d < 0.5 else m - 3.4, L if d < 0.5 else m + 3.4, 0, d, za, zb, 'nu', (0, 0, 1, 0.12), dessous=True)
         self.fronton(F, m, 6.8, ZC, True, 1.1, 2.4); self.lame(F, 0, L, ZC + 0.1, -0.7, ZC + 5.0, -4.6, 'ardoise'); self.lame(F, 0, L, ZC + 5.0, -4.6, ZC + 5.35, -4.9, 'nu', (0, 0, 1, 0.1))
         [self.flanc(F, s, 0, -1.4, 0, ZC, q, 'nu', (0, 0, 0.3, 1)) for s, q in ((0, -1), (L, 1))]

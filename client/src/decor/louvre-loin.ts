@@ -43,7 +43,7 @@ function corps(m: Maille, x: number, y: number, w: number, d: number, rot: numbe
   m.objet(x, y, false, true); for (const q of murs) { const a = c[q], b = c[(q + 1) % 4]; facade(m, P, a[0], a[1], b[0], b[1], h, pas, rangs); }
   m.objet(x, y); return P;
 }
-const TOIT_AILE = [[3, 24.6], [5, 26]] as const, DOME = [[0.8, 31.5], [2.6, 35.8], [5.6, 38.8]] as const, DOME_BAS = [[1.2, 28.5], [3.2, 32], [5.6, 33.6]] as const;
+const TOIT_AILE = [[3, 24.6], [5, 26]] as const, TOIT_QUAI = [[4.6, 22.2], [5, 22.6]] as const, DOME = [[0.8, 31.5], [2.6, 35.8], [5.6, 38.8]] as const, DOME_BAS = [[1.2, 28.5], [3.2, 32], [5.6, 33.6]] as const;
 /** Grand pavillon d'angle (Marsan, Flore) : trois étages, un fronton sculpté sur les faces du jardin, un haut comble raide entre quatre souches. */
 function pavillon(m: Maille, x: number, y: number, w: number, d: number, murs: readonly number[]): void {
   const h = 27, P = corps(m, x, y, w, d, 0, h, [[2.2, 35], [4.4, 39.5]], murs, 5.2, RANGS_PAVILLON);
@@ -101,7 +101,9 @@ export function louvreLoin(m: Maille, sable: V3, herbe: V3, asphalte: V3): void 
   corps(m, 1065, 153, 34, 24, 0, 24, DOME_BAS, [0], 6, RANGS_LOIN); corps(m, 1191, 152, 200, 20, 0, 19.5, TOIT_AILE, [2], 7, RANGS_LOIN);
   // pavillon de Flore et Grande Galerie, le long du quai
   pavillon(m, 838, -147.5, 20, 29, [0, 2, 3]);
-  corps(m, 930, -132, 168, 28, rot, 19.5, TOIT_AILE, [0, 2], 5, RANGS_PRES); corps(m, 1065, -125.5, 106, 18, rot, 19.5, TOIT_AILE, [0, 2], 5, RANGS_PRES);
+  // T503 : au relevé du quai (6,1°, corniche à 17,2 m, faîte à 22,6 m), pour que le lieu `galerie` prenne la suite sans saut
+  const quai = rot + 0.0192;
+  corps(m, 930, -131, 168, 28, quai, 17.2, TOIT_QUAI, [0, 2], 5, RANGS_PRES); corps(m, 1065, -122.4, 106, 18, quai, 17.2, TOIT_QUAI, [0, 2], 5, RANGS_PRES);
   for (const x of [1041, 1087]) corps(m, x, -127 + (x - 1041) * 0.087, 15, 22, rot, 24, DOME_BAS, [2, 3], 6, RANGS_LOIN);
   // cour Napoléon : ailes Richelieu (nord) et Denon (sud), trois pavillons à dôme carré sur chacune, aile Sully et pavillon de l'Horloge
   const long = (u: number, v: number, w: number, d: number, h: number, toit: readonly (readonly [number, number])[], murs: readonly number[]): Repere => corps(m, ...uv(u, v), w, d, rot, h, toit, murs, 7, RANGS_LOIN);
