@@ -9,6 +9,9 @@ export function lignesChargement(d: Record<string, number>, a: readonly (readonl
   return [`étapes (ms) : ${Object.entries(d).filter(x => x[1] >= 50).map(([n, ms]) => `${n} ${ms}`).join(', ') || 'aucune'} (moins de 50 ms : non dites)`,
     `reste annoncé contre vrai : ${dits.filter((_, i) => i % pas === 0).map(x => `à ${s1(x[0])} ${x[2]} s, vrai ${s1(pretMs! - x[0])}`).join(' ; ') || 'rien d\'annoncé'}${muet ? ` (première annonce à ${s1(muet[0])}${rallonge ? `, rallongée à ${s1(rallonge)}` : ''})` : ''}`];
 }
+/** T531 : le toucher de JOUER et les premières images, ce qu'elles tiennent le fil principal (ms) : l'à-coup du départ s'y lit. */
+export const IMAGES_DEPART = 4, depart = { a: 0, son: 0, images: [] as [pas: number, dessin: number][] };
+export const ligneDepart = (d: typeof depart = depart): string => (d.a ? `départ : JOUER à ${s1(d.a)}, ouverture du son ${Math.round(d.son)} ms ; premières images (ms : pas+dessin) ${d.images.map(([p, i]) => `${Math.round(p)}+${Math.round(i)}`).join(' ')}` : 'départ : pas noté');
 /** T472 : la vitesse de la carte graphique, essayée au début du chargement, puis payée par la préparation (ms par millier de caractères de programme). */
 export const ligneCarte = (e: Essai | null, paye: number | null): string => `carte graphique : ${e ? `essai de ${e.programmes} programmes en ${Math.round(e.filMs + e.carteMs)} ms (liaison ${Math.round(e.lienMs)}, fil ${Math.round(e.filMs)}, carte ${Math.round(e.carteMs)}), soit ${((e.filMs + e.carteMs) / e.poids).toFixed(2)} ms par millier de caractères` : 'essai sans réponse'} ; lots ${paye === null ? '?' : paye.toFixed(2)}`;
 /** T474, T472 : ce que les lots ont coûté, et les plus lents avec leurs matières : c'est là qu'on voit si l'attente est la fabrication des états. */

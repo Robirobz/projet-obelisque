@@ -3,7 +3,7 @@
 // monde, banc, serveur en ligne qui ne connaît pas les zones). `?zones=0` les coupe ; `?zones=1` charge sans attendre la finesse (tests). Peu d'imports, et aucun
 // accès au monde avant la première image : des essais chargent le pas avec un monde factice.
 import type { PorteBarree } from '@shared/portes';
-import { AIRES, NIVEAU, PARENT, porteEnVue, rangEn, zoneOuverte, ZONES } from '@shared/zones';
+import { AIRES, zoneOuverte, ZONES } from '@shared/zones';
 import { GRILLE } from '@shared/world';
 import type { Object3D } from 'three';
 import { animerGrille } from '../decor/portail';
@@ -12,6 +12,7 @@ import { droits, GEL, type Droits } from '../zones/cycle';
 import { decalageCiel, placeHorsDePortee, reculDe, VUE } from '../zones/recul';
 import { brancherZones, etatZones, imageZones, pasZones, portesFermees, viserZones } from '../zones/zones';
 import { camera, renderer, scene } from './monde';
+import { LIEU_MAX_MS, zonesDuLieu, type ZoneAttendue } from './attente-lieu';
 import { imagePlaceLoin, inscrirePlaceLoin } from './place-loin';
 
 const choix = typeof location === 'undefined' ? '0' : new URLSearchParams(location.search).get('zones'), coupees = choix === '0', forcees = choix === '1';
@@ -69,11 +70,12 @@ export function imageDesZones(paquets: boolean, finesseMin: boolean, envoi: bool
   imagePlaceLoin(camera);   // T193 : le petit mobilier de la place s'efface par la distance, vu d'une zone
 }
 /** T481, avant le départ : ouvre la zone où est (x, y), et sa parente si sa porte se voit de là. Rend la main quand elles sont
- *  ouvertes, quand la sienne a échoué ou n'a pas le droit de charger, ou au bout d'ATTENTE_MS ; sans effet sur la place. */
-const ATTENTE_MS = 15000, TRANCHE_ECRAN_MS = 50;
-export async function chargerZonesDe(x: number, y: number, paquets: () => boolean, finesseMin: () => boolean, image: () => Promise<void>): Promise<void> {
-  const k = rangEn(x, y, -1); if (k < 0) return;
-  const p = NIVEAU[k] > 1 && porteEnVue(x, y, ZONES[k]) ? PARENT[k] : -1, ou = { x, y, vx: 0, vy: 0 }, fin = performance.now() + ATTENTE_MS;
+ *  ouvertes, quand la sienne a échoué ou n'a pas le droit de charger, ou au bout de LIEU_MAX_MS ; sans effet sur la place.
+ *  `image` reçoit où en est chaque zone, et le débit de leurs paquets (T531 : le temps annoncé). */
+const TRANCHE_ECRAN_MS = 50;
+export async function chargerZonesDe(x: number, y: number, paquets: () => boolean, finesseMin: () => boolean, image: (l: readonly ZoneAttendue[], debit: number) => Promise<void>): Promise<void> {
+  const rangs = zonesDuLieu(x, y), [k, p = -1] = rangs; if (!rangs.length) return;
+  const ou = { x, y, vx: 0, vy: 0 }, fin = performance.now() + LIEU_MAX_MS;
   const attendue = (j: number) => j >= 0 && !zoneOuverte(ZONES[j].nom) && etatZones()[j].etat !== 'echec';
   viserZones(k, p);
   try {
@@ -81,7 +83,8 @@ export async function chargerZonesDe(x: number, y: number, paquets: () => boolea
       imageDesZones(paquets(), finesseMin(), false, TRANCHE_ECRAN_MS);
       stepZones(ou, performance.now() / 1000, () => 0);
       if (!branchees || !droitsJeu().peutCharger) return;
-      await image();
+      const l = rangs.map(j => etatZones()[j]), vu = l.find(z => z.etat === 'charge' && z.recu > 3e5);
+      await image(l.map((z, i) => ({ arrive: z.etat !== 'repos' && z.etat !== 'charge', recu: z.recu, ouverte: zoneOuverte(ZONES[rangs[i]].nom) })), vu ? vu.recu / Math.max(1, performance.now() - vu.debut) : 0);
     }
   } finally { viserZones(-1, -1); }
 }

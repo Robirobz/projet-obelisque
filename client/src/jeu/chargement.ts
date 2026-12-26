@@ -4,6 +4,9 @@
 import { Avancement, type Unite } from './avancement';
 import { avancer, finir } from './ecran-charge';
 import type { Essai } from '../prechauffe';
+import { CACHE_ZONES, nomPaquet, ZONES } from '@shared/zones';
+import { attenteLieu, CLE_LIEU, LIEU_MAX_MS, zonesDuLieu, type ZoneAttendue } from './attente-lieu';
+import { decoderLieu } from './lieu-memoire';
 
 export const PLAFOND_RESEAU_MS = 15000;
 // Barème : temps de chaque unité, mesuré en émulation (Chrome, rendu logiciel, une machine, 26 déc.) ; seules les proportions comptent,
@@ -61,8 +64,8 @@ export const UNITES: readonly Unite[] = [
   { nom: 'programmes-2', etape: 'matieres', genre: 'programmes', ms: 140 },
   { nom: 'textures-2', etape: 'photos', genre: 'calcul', ms: 2 },
   { nom: 'lots-2', etape: 'photos', genre: 'graphique', ms: 140, poids: 700, themes: ['photos', 'personnes'] },
-  { nom: 'reglage', etape: 'reglage', genre: 'graphique', ms: 210, poids: 300, max: 1500 },
-  { nom: 'lieu', etape: 'reglage', genre: 'horloge', ms: 0 },
+  { nom: 'reglage', etape: 'reglage', genre: 'graphique', ms: 210, poids: 300, max: 1500, retenue: 4500 },
+  { nom: 'lieu', etape: 'reglage', genre: 'horloge', ms: 0, max: LIEU_MAX_MS },
 ];
 // photos, ciel et personnes, compressés en route (textures-hd.md, test/paquets-poids.test.mjs)
 const PAQUETS_OCTETS = 6.8e6;
@@ -77,6 +80,16 @@ export const annonces: [number, number, number | null][] = [];
 export let rallonge = 0;
 /** Une visite précédente a laissé ses durées : programmes et paquets sont peut-être encore gardés par le téléphone. */
 export const revenu = !!souvenir;
+// T531 : la zone du dernier lieu joué sera rouverte à la fin (T481) ; son attente est annoncée dès la première seconde, puis suivie
+let debit = 0, aRouvrir: ZoneAttendue[] = [];
+/** `vu` : débit mesuré sur ces paquets mêmes, dès qu'il en arrive. */
+export function prevoirLieu(l: readonly ZoneAttendue[], vu = 0): void { const a = attenteLieu(l.map((z, i) => ({ ...z, arrive: z.arrive || aRouvrir[i]?.arrive === true })), vu || debit); suivi.prevoir('lieu', a.fixe, a.fil, t()); }
+if (!BLOC && !/[?&](bench\b|zones=0)/.test(location.search)) try {
+  const l = decoderLieu(localStorage.getItem(CLE_LIEU)), rangs = l ? zonesDuLieu(l.x, l.y) : [];
+  // paquet gardé par le téléphone à la visite où la zone a été ouverte ; sinon (nouvelle version) il viendra du réseau
+  aRouvrir = rangs.map(() => ({ arrive: true, recu: 0, ouverte: false }));
+  if (rangs.length) { prevoirLieu(aRouvrir); rangs.forEach((k, i) => { void caches.has(CACHE_ZONES + nomPaquet(ZONES[k])).then(la => { aRouvrir[i].arrive = la; }, () => {}); }); }
+} catch { /* stockage bloqué : rien ne sera rouvert */ }
 let enCours = '', fini = false, dernierPas = t(), minuterie = 0;
 export const durees = (): Record<string, number> => suivi.durees();
 
@@ -90,10 +103,16 @@ export function finReseau(now: number, l: readonly { startTime: number; response
   // plus rien depuis longtemps à cette vitesse-là : elle est retombée
   return now - fin > 1000 + 1.5e6 / v ? now + reste * (now - debut) / o : Math.max(prevu, now + 200);
 }
+/** Finesse retenue au minimum : les paquets ne sont pas demandés, leur arrivée n'est pas attendue tant que le réglage n'en a pas décidé (T531). */
+let sansPaquets = false;
+export function ecarterPaquets(on: boolean): void { sansPaquets = on; }
 function regarderReseau(now: number): void {
   const page = nav && nav.transferSize > 3e5 && nav.responseEnd - nav.responseStart > 100 ? nav.transferSize / (nav.responseEnd - nav.responseStart) : 0;
   const f = finReseau(now, (performance.getEntriesByType?.('resource') ?? []).filter(x => x.name.includes('/tex/')) as PerformanceResourceTiming[], page, !!souvenir);
-  if (f >= 0) suivi.reseau(f);
+  if (sansPaquets) suivi.reseau(now); else if (f >= 0) suivi.reseau(f);
+  if (page) debit = page;
+  // une fois l'étape commencée, c'est elle qui dit où elle en est (souvenir.ts)
+  if (aRouvrir.length && enCours !== 'lieu') prevoirLieu(aRouvrir);
 }
 function peindre(): void {
   if (fini || BLOC) return;

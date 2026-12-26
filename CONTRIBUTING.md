@@ -52,7 +52,7 @@ Tu travailles sur le dépôt guillim/projet-obelisque. Avant d'ouvrir (ou de met
    Ne lance aucun test de rendu (npm run check seul, --impact, --profond, regression, multi) sans mon accord : si tu en juges un indispensable, dis-moi lequel, pourquoi et combien de temps il prend, puis attends ma réponse.
 5. Si une étape échoue, lis son journal et corrige la cause dans le code. Ne modifie jamais un test, un seuil ou un temps limite pour le faire passer, sauf si c'est le test qui est faux, et dis alors pourquoi. Puis relance seulement ce qui a échoué : npm run check -- --resume. Si une étape échoue puis passe sans aucun changement, signale-la comme instable.
 6. Si ma PR change ce qu'on voit, ouvre le jeu et regarde ton changement une fois (une capture suffit). Les images vont dans qa/, hors de Git : n'en ajoute aucune au commit, même avec git add -f.
-7. Respecte les règles des fichiers de domaine et celles de CLAUDE.md §3 (le dépôt est public : aucune clé, aucun jeton, aucune adresse e-mail ni donnée personnelle, nulle part ; aucune marque, aucun nom de jeu existant dans le code, les commits ou la PR).
+7. Respecte les règles des fichiers de domaine et celles de CLAUDE.md §3 (le dépôt est public : aucune clé, aucun jeton, aucune adresse e-mail ni donnée personnelle, nulle part ; aucune vraie marque (enseignes proches : `docs/lieux/enseignes.md`), aucun nom de jeu existant dans le code, les commits ou la PR).
 8. Ajoute à la description de la PR :
    - la dernière ligne du résumé (elle doit commencer par « OK : … étape(s) ») ;
    - le commit testé (git rev-parse --short HEAD) ;
