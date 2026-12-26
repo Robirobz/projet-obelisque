@@ -13,6 +13,7 @@ import { lieu as tronchet } from './tronchet';
 import { lieu as tuileries } from './tuileries';
 
 export const LIEUX: ZoneCat[] = [
+  augustin,
   carree,
   carrousel,
   haussmann,
@@ -24,7 +25,6 @@ export const LIEUX: ZoneCat[] = [
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);
 
 export const HORS_JEU: ZoneCat[] = [
-  augustin,
   rivoli,
   rohan,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);

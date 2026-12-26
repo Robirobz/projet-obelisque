@@ -37,7 +37,17 @@ Lecture retenue : les vraies œuvres (pyramide, arc, chevaux, cavalier, statues)
 | T503 | `quai` |
 | T504 | Raccords de la boucle, mesures, **livraison 2** |
 
-T494 : fait (`t494.test.mjs`). Le serveur en ligne est à redéployer pour ouvrir les lieux du Louvre ; `augustin` est au rang 7, proto 7 (`ZONES_PROTO` 7 à son raccord).
+T494 : fait (`t494.test.mjs`). Le serveur en ligne est à redéployer pour ouvrir les lieux du Louvre ; ils sont au niveau 7 (`ZONES_PROTO`, T499), `augustin` au 6.
+
+## Livraison 1, la chaîne ouverte (T499)
+
+`tuileries` v20 → `carrousel` v3 → `louvre` v3 → `carree` v3, sorties de `horsJeu` ; les guichets de Rohan et du Carrousel restent fermés. Proto 7 : en ligne, fermé jusqu'au redéploiement du serveur. Règles : `moteur.md`, « What the first such chain needed ».
+
+- Paquets : TAILLES
+- Parcouru dans le jeu au clavier (flèches), du jardin à la cour Carrée et retour, un tour de huit caps à chaque porte : MESURES
+- Essai de la vraie chaîne : `client/test/t499-chaine.test.mjs` (paquets réels, maillages réduits à un triangle) : marche et sprint, demi-tours, une seule vue de chaque chose à chaque image, frontière des 180 m, paquet manquant, voitures ; deux témoins.
+- Voitures : six garées sur la place du Carrousel ; elles restent entre x = 999 et x = 1108, y = -128 et y = 2 (six fois 90 s de conduite au hasard), arrêtées par les bornes de la cour et la porte du jardin.
+- Limites : à 180 m de sa porte le jardin détaillé cède d'un coup à celui du lointain de la place (moins de bosquets au bord de l'axe) ; le palais passe de son image au vrai à 140 m ; par le passage de l'Horloge on ne voit de la cour Carrée que son image jusqu'à 60 m ; nuit non regardée ; rien vu sur un iPhone.
 
 ## État de `louvre` (T497, étape 2 : façades, sculptures, guichets, hall, vie ; hors jeu)
 
@@ -46,7 +56,6 @@ Construit par `tools/lieux/commun/louvre.py` (plan, sol, aires, pose, statues, v
 - Paquet v2 : 1356012 octets, 49 778 triangles au pire, 33 appels, textures 20,9 Mio. Plafonds de l'étape 2 : 52 000 triangles, 33 appels, 22 Mio ; le reste est pour les vues lointaines des voisins (T499). **Plus un appel de libre.**
 - Statues de la terrasse : 76 des 86 hommes illustres (les 10 autres n'ont pas de dé libre à moins de 14 m : les pavillons d'angle n'en ont pas). Quatre silhouettes, de vrais scans CC BY d'autres hommes en costume : ce ne sont pas les 86 vraies statues, dont aucun scan n'existe.
 - Cap de la cour Napoléon mesuré sur le contour OSM : 5,06° (quatre façades longues, pondérées ; de 4,60 à 5,48) : 5° gardé. Le pavillon de l'Horloge et son passage suivent l'axe de `carree` (6,76°), la barrière `porte-carree` est à sa porte (1320,06 ; 36,03).
-- À faire au raccord (T499) : `carree` doit remplacer `zone-louvre-louvre-horloge` et `zone-louvre-louvre-horloge-dos` (copie du dôme, aux mêmes cotes, et jour peint au bout du passage : sinon le dôme est double et le passage bouché), retirer sa propre exception `raccord` ; `carrousel` ôte sa lisse à x = 1000,4.
 - Frontons des croisées tous triangulaires, comme sur les photos de la cour (et non alternés).
 - Reste : reliefs des frontons et cariatides dessinés, pas copiés des vrais ; candélabres un peu simples ; ailes de la place sans statues ni reliefs ; dehors des guichets peint ; pyramide inversée en cuvette de 40 cm (le sol du jeu n'a pas de trou) ; foule limitée à 150 passants par le moteur, loin de celle des photos ; nuit et temps d'image non regardés.
 

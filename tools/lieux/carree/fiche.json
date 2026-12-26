@@ -85,7 +85,7 @@
     "octetsMax": 2097152,
     "fermeture": "barriere",
     "porte": -2,
-    "proto": 6,
+    "proto": 7,
     "pietons": true,
     "x": 1320.06,
     "y": 36.03,
@@ -159,7 +159,7 @@
     "carte": {
       "noms": [
         [
-          "Cour Carrée du Louvre",
+          "Cour Carrée",
           1398,
           75
         ]

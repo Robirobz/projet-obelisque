@@ -26,7 +26,7 @@
     "octetsMax": 2097152,
     "fermeture": "barriere",
     "porte": -2,
-    "proto": 6,
+    "proto": 7,
     "pietons": true,
     "parent": "tuileries",
     "sansPlace": 180,
@@ -116,7 +116,14 @@
           12
         ]
       ],
-      "reperes": []
+      "reperes": [
+        [
+          "arc",
+          "Arc du Carrousel",
+          960,
+          1
+        ]
+      ]
     },
     "remplace": [
       "louvre-loin",

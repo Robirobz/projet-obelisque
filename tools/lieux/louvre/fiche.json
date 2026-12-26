@@ -35,7 +35,7 @@
     "octetsMax": 2097152,
     "fermeture": "barriere",
     "porte": -2,
-    "proto": 6,
+    "proto": 7,
     "x": 1000.0,
     "y": 3.0,
     "nx": 1.0,
@@ -387,17 +387,19 @@
     "carte": {
       "noms": [
         [
-          "Musée du Louvre",
-          1203,
-          22
-        ],
-        [
-          "Place du Carrousel",
-          1062,
-          -60
+          "Cour Napoléon",
+          1262,
+          30
         ]
       ],
-      "reperes": [],
+      "reperes": [
+        [
+          "pyramide",
+          "Pyramide",
+          1189,
+          23
+        ]
+      ],
       "dessin": []
     },
     "remplace": [
