@@ -7030,6 +7030,50 @@ Inventaire du plateau. Solides ajoutés (`SUR_SCENE`, `shared/concert.ts`, repri
 
 Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à la moitié avant du plateau (sur les 400 départs de `la-haut.test.ts`, toit et cube compris : 45 prises possibles avant, 12 après). Empreintes : seule la graine 0 de `grimpe.test.ts` bouge ('33322506' → '557c32c8'), l'ancienne revient sans les solides ; `comportements.test.ts` inchangée. Vu dans le jeu (Chrome logiciel) : depuis l'est, on monte puis on bute sur l'ampli en (74,72 ; -77,0).
 
+## T555 — Les édifices notables : outil, contrôle, inventaire (26 déc., builder, branche `t555-notables`)
+
+- **Outil** `tools/lieux/commun/notables.py`, par `lieu.py <nom> --notables` (`concorde --releve --notables` retélécharge les quatre tuiles autour de la place). Une ligne par édifice : même immeuble, même fiche Wikidata ou même nom à moins de 150 m ne comptent qu'une fois. Un candidat vu de deux lieux va au plus proche. Écartés : rues, arrêts, vélos, plaques, ports sans édifice, banques et boutiques à plus de 35 m. Vue : points de façade tous les 5 m contre postes tous les 9 m de l'aire, murs de toutes les emprises ; 8 m de façade au moins.
+- **Limites** : ni hauteurs, ni arbres, ni murs de terrasse (d'où des lignes `pas visible` tenues à la main, avec la raison) ; un lieu sans étiquette au relevé est manqué (Lucas-Carton, le front de Rivoli, les monuments de l'horizon, ajoutés à la main), comme le grand édifice d'un autre lieu qui ferme une rue de celui-ci (Saint-Augustin vu de la Madeleine). La restriction « déjà pris par un lieu plus proche » dépend des aires du jour : relancer le voisin quand un lieu s'ouvre.
+- **Contrôle** `notables.test.mjs`, sans relevé ni navigateur : huit oublis simulés font chacun échouer la liste d'`augustin`.
+
+**Rangs 1 et 2 absents ou méconnaissables**, par ordre (captures du 26 déc. à la caméra du jeu ; traits et coûts dans `notables.json` ; coûts à l'estime) :
+
+| Édifice | Position | Paquet | Coût estimé | Tâche |
+|---|---|---|---|---|
+| Cercle national des armées (1) | (-529, 955) | `augustin` | T554 | T554 |
+| Siège de la Société générale (1) | (382, 1098) | `haussmann` | 1 800 à 2 500 triangles, 0 à 1 appel, 60 à 100 ko, 0,7 Mio | B856 |
+| Front de la rue de Rivoli (1) | (470, 195) | hors paquet | 1 500 triangles, 0 appel | B856 |
+| Dôme de Saint-Augustin au bout du boulevard Malesherbes, vu de la place de la Madeleine (1) : vue libre depuis 257 postes (calcul), le jeu ferme ce débouché par un front continu | (-65, 522) | `royale` | 600 à 900 triangles, 0 à 1 appel, 0 à 0,1 Mio | B856 |
+| Hôtel Saint-Florentin (1) | (132, 214) | hors paquet | 1 000 triangles, 0 appel | B856 |
+| Ambassade des États-Unis (2) | (-145, 197) | hors paquet | 800 triangles, 0 appel | B856 |
+| Troisième magasin du boulevard (2) | (265, 1056) | `haussmann` | 800 à 1 200 triangles, 40 ko, 0 à 0,3 Mio | B856 |
+| Caserne de la Pépinière (2) | (-497, 981) | `augustin` | 600 à 900 triangles, 25 ko, 0 à 0,3 Mio | B856 |
+| Dôme de l'Assomption (2) | (200, 335) | `royale` | 300 triangles | B856 |
+| Musée d'Orsay (1), vu du quai | (634, -355) | hors paquet | 300 triangles | B857 |
+| Dôme des Invalides (1) : peint à l'horizon, ne se lit pas (3 captures) | (-62, -1325) | hors paquet | panorama à reprendre | B857 |
+| Lycée Condorcet : clocheton, bustes (2) | (-27, 1156) | `havre` | 500 triangles, 20 ko, 0 à 0,2 Mio | B857 |
+| Hôtel Sédille ; théâtres Michel et des Mathurins (2) | (-353, 787) ; (-94, 923), (-83, 927) | `augustin` | 500 et 2 × 250 triangles, 0,4 Mio en tout | B857 |
+| Déroulède (2) | (-588, 997) | `augustin` | 900 à 1 100 triangles, 0 à 1 appel, 25 ko | B857 |
+| Aux Tortues ; hôtel de Beauharnais (2) | (-29, 995) ; (-48, 965) | `haussmann` | 300 et 600 triangles, 0,1 Mio | B857 |
+| Village Royal, porche (2) | (-69, 426) | `royale` | 250 triangles, 0,1 Mio | B857 |
+| Quatre groupes de fleuves ; deux groupes de fauves ; arbre de bronze (2) | (204, ±33), (186, ±16) ; (424, 159), (401, 159) ; (453, -95) | `tuileries` | 700 à 900, 2 × 1 000 et 600 triangles de près, 1 à 4 appels | B857 |
+| Albert Ier ; deux lions (2) | (-145, -179) ; (107, -142), (111, 141) | hors paquet | 1 500 et 1 200 triangles, 0 à 2 appels | B857 |
+| Maxim's, Lucas-Carton, hôtel Fauchon ; Mollard (2) | `notables.json` | `royale` ; `havre` | 300 triangles chacun | T553 |
+
+**La place qui reste** (`lieu.mjs`, 26 déc. ; plafonds 60 000 triangles, 40 appels, 2 097 152 octets, 24 Mio) :
+
+| Paquet | Triangles | Appels | Octets | Textures (Mio) | Verdict |
+|---|---|---|---|---|---|
+| `haussmann` | 223 | 0 | 199 224 | 0,3 | **plein** : 3 500 à 4 600 triangles à reprendre ailleurs, ou couper le lieu |
+| `tuileries` | 222 | 11 | 140 448 | 8,9 | **plein en triangles** : chaque groupe se paie sur les arbres ou les chaises |
+| `royale` | 2 459 | 9 | 200 784 | 0,2 | **plein en textures** : volumes seuls, ou tuiles d'atlas reprises |
+| `augustin` | 2 873 | 7 | 142 960 | 3,2 | le Cercle d'abord ; le reste (2 500 à 3 000) ne tient pas avec lui |
+| `havre` | 3 739 | 8 | 446 120 | 2,4 | tient |
+| `tronchet` | 12 241 | 3 | 555 984 | 4,0 | tient, rien ne lui manque |
+
+- **Hors paquet** : `lointain-ville` et le décor de la place sont dans la page ; les limites y sont 150 appels et 350 000 triangles par vue, et le poids de la page.
+- **Traits non vus sur une photo libre** (Commons limitait les requêtes, 429) : lions, Albert Ier, Déroulède, caserne, troisième magasin, Beauharnais, fauves, arbre de bronze, façade de Saint-Florentin, intérieur seul pour Mollard. À regarder avant de dessiner.
+- **Pas vérifié** : aucune suite de rendu, aucun iPhone ; sept des huit statues de villes tenues pour faites d'après le code (une seule recapturée).
 ## T552 — Relevé des commerces et enseignes approchantes (26 déc. 2026)
 
 - Relevé de six rues ou places et de ce qu'on voit de la Concorde : tableaux dans `docs/details-*.md`, synthèse dans `docs/lieux/commerces.md`. Sources : OpenStreetMap et Panoramax ; Commons refusait (429).
