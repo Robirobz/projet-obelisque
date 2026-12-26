@@ -27,16 +27,8 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
-| T455 | **Join `augustin` to the boulevard**, then its façades, church and life | review | builder-visual | On foot and by car. `haussmann` v8 is full. `ZONES_PROTO` 6: closed online until redeployed. Unverified: iPhone, frame time, night (`docs/lieux/augustin.md`) |
 | T530 | **Department stores from recent photos** (owner, 26 Dec) | review | builder-visual | Built (`haussmann.md`). Left: hedge, night |
-| T482 | **Children looking at the windows** (owner, 26 Dec); hits and cars reach them like anyone, they get back up | doing | builder-visual | Placed with T530 |
 | T455 | **Join `augustin` to the boulevard**, then its façades, church and life | review | builder-visual | `haussmann` v8 full; closed online until redeploy; unseen on iPhone |
-| T481 | **Department stores from recent photos**: survey, then façades, look-alike signs and lit windows one can look into (owner, 26 Dec) | doing | builder-visual | Survey now, build after T455 (`haussmann` is full) |
-| T482 | **Children looking at the windows** (owner, 26 Dec); hits and cars reach them like anyone, they get back up | doing | builder-visual | Placed with T481 |
-| T471 | **City map** (owner, 26 Dec): an icon beside the emote button opens a map of every playable place, the rest of Paris greyed, to find one's way | todo | builder-visual | After T444 is on `main` |
-| T455 | **Join `augustin` to the boulevard**, then its façades, church and life | doing | builder-visual | After T451, T452 and T454 |
-| T455 | **Join `augustin` to the boulevard**, then its façades, church and life | review | builder-visual | `haussmann` v8 full; closed online until redeploy; unseen on iPhone |
-| T530 | **Department stores from recent photos**: façades, look-alike signs, lit windows one can look into (owner, 26 Dec) | doing | builder-visual | Was T481 in the commits; survey done |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians, for instance, look really bad. Even the main character looks pretty bad"; cars, fluidity and gameplay are what he likes) | doing | orchestrator | Adjust, no rewrite, stay on WebGL2. Owner's limits: judged on a recent iPhone; same start, at most 15 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Done: people (T73–T78, T83, T89), trees and sky (T80, T88), ground (T81), façades (T84). Since: light, stone, buttons, far trees (T91–T95, T141, judged smooth), garden edge, night city, far people (T250–T262), nothing hides the player (T263, T290), hero stance, ground, groups, truck, fir (T272, T291–T297). Now: T295 (daylight), an independent look at the people |
 
 ## Backlog (not ordered, not started)

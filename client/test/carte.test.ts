@@ -1,10 +1,12 @@
 // Carte du joueur (T471) : positions justes, lieux du catalogue tous dessinés et nommés, rien de secret, et rien ne tourne une fois fermée.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ZONES, type ZoneCat } from '@shared/zones';
-import { HORS_JEU } from '@shared/lieux';
+import * as Lieux from '@shared/lieux';
 import { CABINES } from '@shared/passage';
 import { BORDS, cadrer, coins, corps, decoder, entre, lieux, placer, SIGNES, surLieu, versAngle, versNord, type Nom, type Pt, type Vue } from '../src/jeu/carte-plan';
 import { REPERES } from '../src/jeu/carte-data';
+// `shared/lieux/index.ts` n'écrit cette liste que s'il y a un lieu hors du jeu
+const HORS_JEU = (Lieux as { HORS_JEU?: typeof Lieux.LIEUX }).HORS_JEU ?? [];
 
 const page = Object.values(import.meta.glob('../index.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>)[0];
 const passage = Object.values(import.meta.glob('../src/jeu/passage.ts', { query: '?raw', import: 'default', eager: true }) as Record<string, string>)[0];

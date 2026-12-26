@@ -6809,6 +6809,7 @@ Essais courts dans Chrome (rendu logiciel, 844 × 390, page construite, `#boucle
 
 ### T530, construction (26 déc.)
 
+- Tâche nommée T481 dans les messages de commit jusqu'à la fusion de `main` (une autre T481 y était déjà).
 - Ce qui est bâti, mesures, limites : `docs/lieux/haussmann.md`, T530. Paquets : `haussmann` v9, `havre` v7, `augustin` v3, `tronchet` v9.
 - **Ordre de construction** : `haussmann` d'abord, puis ses trois voisins, qui recopient des morceaux de lui ; l'inverse aussi quand `facades.py` change (`haussmann` prend `facade-m` dans le paquet de `havre`). Une version de fiche sans son paquet et la zone ne s'ouvre pas, ni celles d'après.
 - **`repli` de `havre`** : `repli-mur-b` et `repli-magasin-ombre` n'existent plus depuis que les magasins récents sont des façades ordinaires ; retirés de la fiche, la règle `catalogue` les réclamait.
