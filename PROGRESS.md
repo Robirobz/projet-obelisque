@@ -7038,6 +7038,14 @@ Inventaire du plateau. Solides ajoutés (`SUR_SCENE`, `shared/concert.ts`, repri
 
 Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à la moitié avant du plateau (sur les 400 départs de `la-haut.test.ts`, toit et cube compris : 45 prises possibles avant, 12 après). Empreintes : seule la graine 0 de `grimpe.test.ts` bouge ('33322506' → '557c32c8'), l'ancienne revient sans les solides ; `comportements.test.ts` inchangée. Vu dans le jeu (Chrome logiciel) : depuis l'est, on monte puis on bute sur l'ampli en (74,72 ; -77,0).
 
+## T554 — Le Cercle national des armées, place Saint-Augustin (26 déc., builder-visual, branche locale `t554-cercle`)
+
+- Dessin, pièges, budgets : `docs/lieux/augustin.md`, T554 ; traits, cotes, sources, reste des notables : `docs/details-augustin.md`, « Édifices notables ».
+- Emprises lues dans le relevé : `way/67725906` est le Cercle (toute la face de la place et la rue de la Pépinière), `relation/1069978` la caserne (rue de Laborde seulement). L'ancien « immeuble militaire » couvrait les deux.
+- Caserne redessinée d'après quatre photos Panoramax de la rue de Laborde : la première version, à l'estime, avait un niveau de trop et une corniche 3,5 m trop haute. Cercle et caserne passés à `fait` dans `notables.json` ; B854 et B855 non pris (la statue de Déroulède est dans B857).
+- **Témoin** : les cinq essais de `t554-cercle.test.mjs` échouent sur le paquet v3 présenté sous le numéro 4.
+- `haussmann` rebâti contre `augustin` v4, puis remis : 1 896 128 octets et 58 048 triangles (1 897 928 et 58 181 avant), rien ne dépasse (essai d'avant le dernier dessin de la caserne). À la fusion, rebâtir `augustin`, puis `haussmann`.
+- Aucune suite de rendu lancée (temps d'image non mesuré), rien sur iPhone.
 ## T555 — Les édifices notables : outil, contrôle, inventaire (26 déc., builder, branche `t555-notables`)
 
 - **Outil** `tools/lieux/commun/notables.py`, par `lieu.py <nom> --notables` (`concorde --releve --notables` retélécharge les quatre tuiles autour de la place). Une ligne par édifice : même immeuble, même fiche Wikidata ou même nom à moins de 150 m ne comptent qu'une fois. Un candidat vu de deux lieux va au plus proche. Écartés : rues, arrêts, vélos, plaques, ports sans édifice, banques et boutiques à plus de 35 m. Vue : points de façade tous les 5 m contre postes tous les 9 m de l'aire, murs de toutes les emprises ; 8 m de façade au moins.

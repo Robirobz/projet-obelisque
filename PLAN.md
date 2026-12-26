@@ -30,7 +30,6 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T551 | **Boulevard finishing**: visible barrier, ghost building, leaf shreds, cut signs, dresses | doing | builder-visual | Review of 26 Dec |
 | T556 | Split `royale` at the Madeleine | doing | builder | Before its shops |
 | T557 | Real shops: Havre, then the other places | todo | builder-visual | |
-| T554 | **Cercle national des armées**, place Saint-Augustin, from photos (owner, 26 Dec) | doing | builder-visual | `augustin` |
 | T558 | **Notables around the square** (T555): US embassy, Rivoli front, Saint-Florentin, Orsay, Invalides | todo | builder-visual | East corners after PR #252 |
 | T559 | **Split `haussmann`**, then Société générale seat, Lafayette Maison | todo | builder | After T551 |
 | T562 | **`champs`: Grand Palais porch, bridge, Marigny, statues** (B864) | doing | builder-visual | |
@@ -207,7 +206,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B825 | (T474) Original materials of the photos: 17 programs, 10 %, only if photos are withdrawn | todo |
 | B839 | (T531) `lieu`: 1.2 s waits for a barrier nobody sees | todo |
 | B840 | (T531) Open the sound before JOUER's tap | todo |
-| B856 | (T555) Notables to draw first: Saint-Augustin's dome down bd Malesherbes, Assumption (`royale`), bank seat, third store (`haussmann`, full), Rivoli, Saint-Florentin, US embassy (hub), barracks (`augustin`) | todo |
+| B856 | (T555) Notables to draw first: Saint-Augustin's dome down bd Malesherbes, Assumption (`royale`), bank seat, third store (`haussmann`, full), Rivoli, Saint-Florentin, US embassy (hub) | todo |
 | B857 | (T555) Then the rank 2 ones marked B857 in `tools/lieux/*/notables.json`: belfry, theatres, statues, Orsay, Invalides | todo |
 | B864 | (T561) `champs`, first: Grand Palais porch, gilded bridge, Coq gate, Marigny (false block there), Clemenceau, de Gaulle | todo |
 | B865 | (T561) `champs`, then: four garden pavilions, three basins, Jean Moulin; tulips and `Salon` only if the owner agrees | todo |

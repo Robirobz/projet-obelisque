@@ -16,7 +16,7 @@ Entrée de la fiche `augustin`. **Repère du lieu** : origine au carrefour de la
 | 530–575 | rue La Boétie, puis suite du boulevard | **place**, statue, église |
 
 - **Boulevard** : fronts à x -15,3 / 14,5 (y 20), -16,8 / 13,3 (y 460), soit 30 m ; bordures à -7,5 / 6,5 puis -8,6 / 5,3, chaussée de 14 m. Sens unique vers l'ouest, enrobé jusqu'à y 500 ; pavés sur la place et au-delà.
-- **Immeubles** : 5 à 9 niveaux, surtout 7 ; égout 21 à 28 m, le plus souvent 23 à 27 [I] ; 17 à 20 m autour de la place. Caserne et cercle de la place : façade de (31 ; 521) à (92 ; 552) [R].
+- **Immeubles** : 5 à 9 niveaux, surtout 7 ; égout 21 à 28 m, le plus souvent 23 à 27 [I] ; 17 à 20 m autour de la place. Cercle national des armées : façade de (31 ; 521) à (92 ; 552) [R].
 - **Platanes** : 67 au bord du boulevard (3 à 25 m, x -9 et 7) ; 140 sur la place et ses abords. Square : 43 arbres, 16 genres.
 - **Éclairage** : mâts tous les 25 à 30 m de chaque côté, x -9 et 7 . Bouches de métro : (7,6 ; 410), (7,4 ; 425), (-11,3 ; 420), (-11,4 ; 427).
 - **Sol réel** : 29 m au carrefour, 35 à 41 autour de l'église [I] ; le jeu est plat.
@@ -49,6 +49,26 @@ Centre (69,2 ; 579,5), sur un refuge en goutte de 28 × 15 m ; elle tourne le do
 - **Enclos de la chapelle** [R] : 36 × 57,6 m, tourné de 17,5° ; milieu de l'entrée (-57,5 ; 256,7), vers l'est. « 51 × 28,5 m » ailleurs [P].
 - **Pavillon d'entrée** à fronton, 12 m de haut [I]. **Galeries** : neuf travées à pignon par côté [M, compte à vérifier].
 - **Chapelle** : corps de 11 m de large à d 36, trois absides d'environ 9 m, coupole basse de cuivre vert (112, 150, 128) ; 18,6 m [I].
+
+## Édifices notables (T554, règle : `docs/lieux/notables.md`)
+
+Liste tenue et contrôlée : `tools/lieux/augustin/notables.json` (T555) ; ici, le détail des principaux. Tirés du relevé OpenStreetMap (`wikidata`, `heritage`, `historic`, `tourism`, `amenity`, `building`), des articles Wikipédia et des photos libres de la place. Position dans le repère du lieu, y depuis la porte (celui de la fiche).
+
+| Rang | Édifice | Position, façade visible | Trois traits | État |
+|---|---|---|---|---|
+| 1 | Église Saint-Augustin | (106 ; 541), front de 22 m | arches et frise sous la grande rose ; coupole côtelée ; lanterne rouge | T470 |
+| 1 | **Cercle national des armées**, 8 place Saint-Augustin (relevé `way/67725906`, Q21294289) | (52 à 99 ; 466 à 485) : 72 m sur la place d'un bout à l'autre, 96 m rue de la Pépinière, 7 m rue de Laborde | avant-corps à trois portes de fer et d'or, inscription et six colonnes corinthiennes ; dôme carré d'ardoise à balustrade, drapeau et quatre soldats de pierre ; angles arrondis, grandes baies et œils ronds en alternance | T554 |
+| 1 | Statue équestre | (69 ; 513) | cheval au trot, épée levée, socle dans sa grille | T470 |
+| 1 | Chapelle expiatoire et square | (-57 ; 191) | pavillon d'entrée, galeries à pignons, coupole basse | T470 |
+| 2 | Caserne de la Pépinière (relevé `relation/1069978`, Q60845929) | rue de Laborde, (99 ; 474) à (127 ; 374), 104 m | rez-de-chaussée à refends et arcs surbaissés à clé ; deux étages bas à petits bois, une lucarne de pierre par travée ; trois grandes portes sombres au milieu | T554 |
+| 2 | Statue de Paul Déroulède, square Marcel-Pagnol (Q23641908) | (119 ; 494), au bord de l'aire | bronze debout, socle, square | **absente : B857** |
+| 3 | Mémorial Marcel Proust, 102 boulevard Haussmann | (13 ; 299) | une plaque sur un immeuble courant, rien d'autre dehors | sans objet |
+| 2 | Théâtres Michel et des Mathurins ; hôtel Sédille | (-72 ; 34) et (-72 ; 22), rue des Mathurins ; boulevard Malesherbes | `tools/lieux/augustin/notables.json` | absents : B857 |
+| 3 | Autres hôtels ; ambassade du Cap-Vert | hors de l'aire ; (32 ; 544) | façades d'immeubles courants | sans objet |
+
+**Cotes du Cercle.** Emprise [R] : avant-corps de 20,2 m, en saillie de 1,8 m. Hauteurs [M], sur une photo de face redressée et une vue sphérique de Panoramax : seuil du balcon 6,6 m, grande corniche des ailes 17,4 à 18, corniche de l'avant-corps 20,4, attique 25,4, dôme 34,8, balustrade 36,3, drapeau 43,7 ; portes de 3 × 5,9 m à 4,87 m d'axe en axe ; colonnes de 1 m. Faîte des ailes à 26,7 [M]. L'IGN donne 30,4 m pour l'ensemble. Caserne, rue de Laborde, mesurée dans la perspective de deux photos : travées de 4,6 m, bandeau à 5,2, corniche vers 14 (à 1 m près) [M] ; l'IGN donne 22,7 m pour l'ensemble de la caserne.
+**Histoire** [P] : Charles Lemaresquier, première pierre 1926, ouvert en 1927, inauguré en 1928 ; statues d'Injalbert, Sicard, Boucher et Landowski (tirailleur, poilu, marin, cuirassier).
+**À l'estime** [E] : statues (deux figures à nous, le marin et le soldat, deux fois chacune), trophées et bas-reliefs, monogramme des portes (inventé), rythme exact des cent mètres de la rue de la Pépinière, boutiques (des brasseries à store bordeaux, sans nom), dos sur cour ; à la caserne, le nombre de travées (23) et la place exacte des trois portes.
 
 ## Décisions
 
@@ -117,3 +137,4 @@ Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, bud
 - Église : `Saint Augustin façade Paris.jpg`, `Rosace saint Augustin Paris.jpg`, `Frise Jésus douze apôtres Saint Augustin Paris.jpg`, `Saint-Augustin, Paris, from park.jpg` (CC0) ; `Saint-Augustin dome.jpg`, `Saint-Augustin apse.jpg` (domaine public) ; `Paris Boulevard Malesherbes 20160718 Saint-Augustin.jpg` (CC BY 2.0) ; `Lanternon, église Saint-Augustin de Paris.jpg` (CC BY-SA 4.0).
 - Statue : `Jeanne d'Arc Paul Dubois Paris 8e.jpg` (CC BY-SA 3.0), `Statue of Jeanne dArc, Place Saint-Augustin 23 October 2010.jpg` (CC BY 2.0).
 - Chapelle : `Chapelle expiatoire 1, Paris May 2014.jpg`, `Chapelle Expiatoire @ Square Louis XVI @ Paris (33517376164).jpg` (CC BY 2.0), `Chapelle expiatoire - Août 2024.jpg` (CC BY-SA 4.0).
+- Cercle national des armées (T554) : `Bâtiment Cercle National Armées - Paris VIII (FR75) - 2024-05-01 - 1.jpg`, `- 2.jpg`, `- 3.jpg`, même titre `- 2026-10-10 - 1.jpg` à `- 4.jpg` ; `Cercle national des armées, Paris December 2014.jpg` ; `Cercle national des armées (27424086273).jpg`, `(27960385571).jpg` ; `P1030097` et `P1030100 Paris VIII Place Saint-Augustin Cercle militaire interarmes rwk.JPG` ; `Paris 75008 Place Saint-Augustin 20161205 Ceercle national des armées.jpg` ; `Toit cercle militaire Paris.jpg`. Regardées pour les formes, licences non relevées une à une. Panoramax (`api.panoramax.xyz`) : photos `8409e949` (déc. 2025, de face, CC BY-SA 4.0), `7cc146e8`, `aa866946`, `bc68eba2`, `90b99f36` (sphère de 2018 ; Licence Ouverte 2.0) ; caserne, rue de Laborde, juillet et août 2025 : `7eb809ba`, `c0f4e9b1`, `bbc40918`, `aff23282` (Licence Ouverte 2.0).
