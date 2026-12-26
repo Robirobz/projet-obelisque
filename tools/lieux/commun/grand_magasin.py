@@ -1,27 +1,29 @@
-"""Les grands magasins du boulevard Haussmann (T386) : `ancien` (tours rondes à dôme bleuté, travées de fer et de verre entre pilastres,
-bandeau de mosaïque, comble courbe à côtes, marquise de verre) et `falaise` (marbre clair, travées vitrées en saillie, étages en retrait à
-balustrades). Relief à couleurs de sommet, façades sur `atlas_magasins.py`. Le front du boulevard est `riche`, les rues de côté sont à plat.
-Ni nom ni enseigne. Champs de la fiche : docs/lieux/fiche.md, « volumes »."""
+"""Les grands magasins du boulevard Haussmann (T386, T481) : `ancien` (tours rondes à dôme bleuté, travées de fer et de verre entre pilastres,
+bandeau de mosaïque, comble courbe à côtes, marquise de verre et store de toile) et `recent` (façades de pierre ordinaires de `maisons.py` au-dessus
+d'un auvent continu à lambrequin rouge). Relief à couleurs de sommet, façades sur `atlas_magasins.py`, rez-de-chaussée dans `devantures.py`.
+Le front du boulevard est `riche`, les rues de côté sont à plat. Champs de la fiche : docs/lieux/fiche.md, « volumes »."""
 import math
 
 import atlas_magasins as AM
+import devantures as DV
+import silhouettes as SI
 from facades import RENVOI
 from repere import Repere, oreilles
 from volumes import retrait
 from zones_outils import VERS_SOLEIL, Maille, lin, ombre_mur
 
-PIERRE, CLAIR, SOUBASSEMENT, GRANIT, MARBRE = (206, 196, 174), (226, 217, 197), (150, 141, 126), (62, 58, 56), (224, 220, 210)
-FER, BRONZE, VERRE_MARQUISE, PLOMB, OR, TOITURE = (44, 50, 54), (92, 72, 46), (40, 56, 64), (112, 134, 150), (196, 156, 70), (112, 126, 136)
-ROBES = [(168, 46, 44), (36, 52, 84), (46, 94, 82), (228, 216, 196), (206, 164, 82), (92, 56, 72)]
+PIERRE, CLAIR = (206, 196, 174), (226, 217, 197)
+FER, VERRE_MARQUISE, PLOMB, OR, TOITURE = (44, 50, 54), (40, 56, 64), (112, 134, 150), (196, 156, 70), (112, 126, 136)
 NOIR = (0.0, 0.0, 0.0, 0.0)
-Z_VIT, H_VIT, FOND_VIT, Z_ETAGE = 0.45, 4.3, 1.3, 5.3                               # vitrines : du dessus du socle au linteau, profondeur ; premier étage
+Z_ETAGE, FOND_VIT = 5.3, DV.FOND                                                    # premier étage d'un magasin ancien ; profondeur des vitrines
+COINS = {n: (oreilles(q[3]), q[3], q[1], q[2]) for n, q in SI.pieces().items() if q[3]}  # triangles, contour, taille de chaque silhouette
 
 
 class Etal:
-    """Où tout se verse : `V` relief (vcFlat), et trois maillages texturés selon la lumière (rasante, plein soleil, ombre portée)."""
+    """Où tout se verse : `V` relief (vcFlat), `verre` les glaces, `couverts` ce qui abrite le trottoir (son ombre y est peinte), et trois maillages texturés selon la lumière (rasante, plein soleil, ombre portée)."""
     def __init__(self, V, O):
         att, fixe = {'position': 3, 'normal': 3, 'uv': 2, 'aFen': 4}, {'aFen': NOIR}
-        self.V, self.O = V, O; self.rasant, self.soleil, self.ombre = (Maille(att, fixe) for _ in range(3))
+        self.V, self.O = V, O; self.rasant, self.soleil, self.ombre = (Maille(att, fixe) for _ in range(3)); self.verre = Maille({'position': 3, 'normal': 3, 'uv': 2}); self.couverts = []
 
     def eclat(self, n, m):
         """(part de soleil direct, à l'ombre portée ?) d'une face de normale n, au point m."""
@@ -37,18 +39,18 @@ class Etal:
         n0 = M.n(); M.face(P, n, **k)
         if lisse: M.a['normal'][n0 * 3:] = [v for q in lisse for v in (q[0], q[2], -q[1])]
 
-    def tex(self, P, vers, nom, u=(0, 1), v=(0, 1), lisse=None):
+    def tex(self, P, vers, nom, u=(0, 1), v=(0, 1), lisse=None, rasant=False):
         """Quadrilatère bas gauche, bas droit, haut droit, haut gauche, vu de dehors, sur un carreau de l'atlas."""
         n = self._normale(P, vers); nl, om = self.eclat(n, [sum(p[i] for p in P) / len(P) for i in range(3)]); a, b, c, d = AM.uv(nom, *u, *v)
-        self._verser(self.ombre if om else self.soleil if nl > 0.3 else self.rasant, P, n, lisse, uv=[(a, c), (b, c), (b, d), (a, d)])
+        self._verser(self.rasant if rasant else self.ombre if om else self.soleil if nl > 0.3 else self.rasant, P, n, lisse, uv=[(a, c), (b, c), (b, d), (a, d)])
 
     def rel(self, P, vers, c, k=1.0, lisse=None, lampe=False):
-        """Face de relief. `lampe` : éclairée par ses propres lampes, la même au soleil et à l'ombre."""
+        """Face de relief. `lampe` : éclairée par ses propres lampes, la même au soleil et à l'ombre ; `k` : force, une seule ou une par sommet."""
         n = self._normale(P, vers); nl, om = self.eclat(n, [sum(p[i] for p in P) / len(P) for i in range(3)]); w = 0.0 if om else min(1.0, max(0.0, nl / 0.45)); o = ombre_mur(nl) if om else (1, 1, 1)
         r = [1.0 + (g - 1.0) * 0.35 for g in RENVOI] if n[2] < -0.5 and not lampe else RENVOI
-        self._verser(self.V, P, n, lisse, color=[[x * k * q * g ** (1 - w) for x, q, g in zip(lin(c), o, r)]] * len(P))
+        self._verser(self.V, P, n, lisse, color=[[x * e * q * g ** (1 - w) for x, q, g in zip(lin(c), o, r)] for e in (k if isinstance(k, tuple) else [k] * len(P))])
 
-    def tourne(self, T, prof, n, c, dehors=None, rx=1.0, ry=1.0):
+    def tourne(self, T, prof, n, c, dehors=None, rx=1.0, ry=1.0, k=1.0, lampe=False, rayures=None):
         """Solide de révolution (ou à section ovale) à normales lisses : `prof` = [(z, rayon)] ou [(z, rayon, couleur)], `T(x, y, z)` son repère ; `dehors` : la seule
         direction d'où il se voit, l'autre moitié n'est pas dessinée."""
         dirn = lambda x, y: tuple(a - b for a, b in zip(T(x, y, 0), T(0, 0, 0)))
@@ -61,7 +63,7 @@ class Etal:
                 P, N = [q(a0, ra, za), q(a1, ra, za), q(a1, rb, zb), q(a0, rb, zb)], [no(a0), no(a1), no(a1), no(a0)]
                 if rb < 1e-3: P, N = P[:3], N[:3]
                 if ra < 1e-3: P, N = [P[0], P[2], P[3]], [N[0], N[2], N[3]]
-                self.rel(P, (m[0], m[1], pente), ca[0] if ca else c, lisse=N)
+                self.rel(P, (m[0], m[1], pente), rayures if rayures and i % 2 else ca[0] if ca else c, k, N, lampe)
 
 
 class Front:
@@ -89,13 +91,19 @@ class Front:
 
     def bandeau(self, s0, s1, z, h, d, c): self.bloc(s0, s1, 0, d, z, z + h, c, 'fhb')
 
+    def carte(self, nom, s, d, z, ech=1.0, sens=1):
+        """Une silhouette de papier face à la rue : son pied au milieu en (s, d, z), `sens` -1 retournée. Elle garde la lumière des vitrines partout."""
+        T, C, l, h = COINS[nom]; M = self.E.rasant; n0 = M.n(); u0, u1, v0, v1 = AM.uv(nom, 0, 1, 0, 1)
+        for a, b in C: x, y, w = self.q(s + (a - 0.5) * l * ech * sens, d, z + b * h * ech); M.a['position'] += [x, w, -y]; M.a['normal'] += [self.n[0], 0.0, -self.n[1]]; M.a['uv'] += [u0 + (u1 - u0) * a, v0 + (v1 - v0) * b]; M.a['aFen'] += NOIR
+        for t in T: M.idx += [n0 + i for i in (t if sens > 0 else t[::-1])]
+
     def repere(self, s, d, z=0.0, ech=1.0): o = self.q(s, d, z); return lambda x, y, h: (o[0] + (self.n[0] * x + self.t[0] * y) * ech, o[1] + (self.n[1] * x + self.t[1] * y) * ech, z + h * ech)
 
 
 def mats():
     """Trois lumières du même matériau de mur vitré : soleil rasant (le front du boulevard, avec le renvoi de la rue), plein soleil, ombre portée."""
-    t = {'map': 'magasins', 'roughnessMap': 'magasins-m', 'metalnessMap': 'magasins-m'}; o = [round(v * r, 4) for v, r in zip(ombre_mur(0.8), RENVOI)]
-    return [dict(nom=n, base='t38-vitres', tex=t, coul=k) for n, k in (('z-magasin', [1.8, 1.62, 1.42]), ('z-magasin-soleil', [1, 1, 1]), ('z-magasin-ombre', o))]
+    t = {'map': 'magasins', 'roughnessMap': 'magasins-m', 'metalnessMap': 'magasins-m'}; o = [v * r for v, r in zip(ombre_mur(0.8), RENVOI)]
+    return [dict(nom=n, base='t38-vitres', tex=t, coul=[round(v * AM.GAIN, 4) for v in k]) for n, k in (('z-magasin', [1.8, 1.62, 1.42]), ('z-magasin-soleil', [1, 1, 1]), ('z-magasin-ombre', o))]
 
 
 def travees(L, pas, bord=0.6):
@@ -103,58 +111,9 @@ def travees(L, pas, bord=0.6):
     n = int((L - 2 * bord + pas * 0.35) / pas); p = (L - 2 * bord) / n if n else 0; return [(bord + i * p, bord + (i + 1) * p) for i in range(n)]
 
 
-# ------------------------------------------------------------------ rez-de-chaussée
-
-def mannequin(F, s, d, z, robe, i):
-    """Mannequin de vitrine sans visage, vu de la rue seulement."""
-    large = 0.3 if i % 2 else 0.19; peau = (214, 186, 160)
-    F.E.tourne(F.repere(s, d, z), [(0.42, large, robe), (1.02, 0.13, robe), (1.32, 0.19, robe), (1.46, 0.16, peau), (1.56, 0.055, peau), (1.7, 0.095, peau), (1.84, 0.0, peau)], 6, robe, F.n, 0.75, 1.0)
-    F.pan(s - 0.02, s + 0.02, z, z + 0.45, d, BRONZE)
-
-
-def vitrine(F, s0, s1, i, riche):
-    """Vitrine profonde et garnie : fond éclairé, sol et plafond clairs, glace en trois à cadre de bronze, estrade, mannequin et paquets."""
-    z0, z1, m = Z_VIT, H_VIT, (s0 + s1) / 2; a, b = 'vit%d' % (i * 2 % 4), 'vit%d' % ((i * 2 + 1 + i // 2 % 2 * 2) % 4)
-    if not riche: F.mur(s0, m, z0, z1, -0.12, a); F.mur(m, s1, z0, z1, -0.12, b, (1, 0)); return
-    p = -FOND_VIT; sol, mur, toit = [((206, 178, 142), (222, 196, 160)), ((176, 178, 170), (166, 190, 186)), ((196, 160, 140), (224, 188, 176))][i % 3] + ((255, 246, 224),)
-    F.mur(s0, m, z0, z1, p, a); F.mur(m, s1, z0, z1, p, b, (1, 0) if i % 3 == 1 else (0, 1))
-    F.plat(s0, s1, p, 0, z0, sol, k=1.0, lampe=True); F.plat(s0, s1, p, 0, z1, toit, False, 1.25, lampe=True); F.joue(s0, p, 0, z0, z1, mur, 1, 0.95, True); F.joue(s1, p, 0, z0, z1, mur, -1, 0.95, True)
-    w = s1 - s0
-    for k in (1, 2): F.bloc(s0 + w * k / 3 - 0.035, s0 + w * k / 3 + 0.035, -0.09, 0.02, z0, z1, BRONZE, 'fgd')
-    F.bloc(s0, s1, -0.09, 0.03, z1 - 0.62, z1 - 0.55, BRONZE, 'fb'); F.pan(s0, s1, z0, z0 + 0.12, 0.02, BRONZE); F.pan(s0, s1, z1 - 0.1, z1, 0.02, BRONZE)
-    for k, x in enumerate((0.17, 0.62) if i % 2 else (0.38, 0.83)):
-        s = s0 + w * x; F.bloc(s - 0.5, s + 0.5, -1.0, -0.3, z0, z0 + 0.24 + 0.14 * k, (236, 226, 208), 'fgdh', lampe=True)
-        if k == i % 2: mannequin(F, s, -0.62, z0 + 0.24 + 0.14 * k, ROBES[(i * 2 + k) % 6], i + k)
-        else:
-            for j, (e, l, h) in enumerate(((-0.3, 0.2, 0.36), (0.02, 0.15, 0.24), (0.28, 0.13, 0.5))): F.bloc(s + e - l, s + e + l, -0.8, -0.45, z0 + 0.24 + 0.14 * k, z0 + 0.24 + 0.14 * k + h, ROBES[(i + j * 2 + 1) % 6], 'fgdh', lampe=True)
-
-
-def entree(F, s0, s1, riche):
-    """Entrée : quatre vantaux de bronze et de glace au fond d'un porche."""
-    p = -0.2 if riche else -0.12; w = (s1 - s0) / 4
-    for k in range(4): F.mur(s0 + w * k, s0 + w * (k + 1), 0.1, H_VIT, p, 'porte', (0, 1) if k % 2 else (1, 0))
-    if riche:
-        F.plat(s0, s1, p, 0.2, 0.1, (172, 164, 150)); F.pan(s0, s1, 0, 0.1, 0.2, GRANIT); F.plat(s0, s1, p, 0, H_VIT, (255, 244, 216), False, 1.2, lampe=True)
-        for s, g in ((s0, 1), (s1, -1)): F.joue(s, p, 0, 0, H_VIT, CLAIR, g)
-
-
-def rez(F, T, genre, entrees):
-    """Socle, piles, vitrines ou entrées de chaque travée ; `T` travées, `entrees` leurs rangs."""
-    larg = 7.0 if T and T[0][1] - T[0][0] > 8 else (T[0][1] - T[0][0]) * 0.82 if T else 0; e = 0.0; tuile = 'pierre' if genre == 'ancien' else 'socle'
-    for i, (s0, s1) in enumerate(T):
-        m = (s0 + s1) / 2; a, b = m - larg / 2, m + larg / 2; porte = i in entrees
-        F.mur(e, a, 0.4, Z_ETAGE, 0.0, tuile, (0, min(1.0, (a - e) / AM.CARREAUX[tuile][4]))); F.bloc(e, a, 0, 0.07, 0, 0.45, GRANIT, 'fh' if F.riche else 'f')
-        F.pan(a, b, H_VIT, Z_ETAGE, 0.0, SOUBASSEMENT if genre == 'falaise' else PIERRE)
-        if porte: entree(F, a, b, F.riche)
-        else: F.bloc(a, b, 0, 0.07, 0, Z_VIT, GRANIT, 'fh' if F.riche else 'f'); vitrine(F, a, b, i, F.riche)
-        e = b
-    F.mur(e, F.L, 0.4, Z_ETAGE, 0.0, tuile, (0, min(1.0, (F.L - e) / AM.CARREAUX[tuile][4]))); F.pan(e, F.L, 0, 0.45, 0.07, GRANIT)
-
-
-def marquise(F, T, genre):
-    """Marquise continue sur le trottoir du boulevard : verre sombre en pente sur consoles de fer, ou dalle mince à dessous lumineux."""
+def marquise(F, T):
+    """Marquise continue sur le trottoir du boulevard : verre sombre en pente sur consoles de fer."""
     s0, s1 = T[0][0], T[-1][1]
-    if genre == 'falaise': F.bloc(s0, s1, 0, 2.3, 4.72, 5.0, (196, 190, 178), 'fgdh'); F.plat(s0, s1, 0, 2.3, 4.72, (226, 216, 196), False, 1.1, lampe=True); F.pan(s0, s1, 4.8, 4.86, 2.32, BRONZE); return
     F.plat(s0, s1, 0.0, 2.3, 5.15, VERRE_MARQUISE, z1=4.75); F.plat(s0, s1, 0.0, 2.3, 5.1, (70, 92, 98), False, 1.0, z1=4.7, lampe=True); F.bloc(s0, s1, 2.22, 2.34, 4.55, 4.82, FER, 'fgdb'); F.pan(s0, s1, 4.6, 4.65, 2.35, OR)
     for a, b in T:
         for s in (a, (a + b) / 2):
@@ -166,7 +125,7 @@ def marquise(F, T, genre):
 def statue(F, s, z, i):
     """Femme drapée debout sur sa console, un bras levé qui porte une corbeille ou une gerbe : figure originale."""
     c = (232, 224, 206); T = F.repere(s, 0.62, z, 1.35); F.bloc(s - 0.55, s + 0.55, 0.3, 1.1, z - 0.7, z, CLAIR, 'fgdb')
-    F.E.tourne(T, [(0.0, 0.40), (0.18, 0.37), (0.8, 0.29), (1.12, 0.25), (1.32, 0.17), (1.52, 0.23), (1.68, 0.2), (1.74, 0.07), (1.8, 0.075), (1.9, 0.12), (2.02, 0.1), (2.08, 0.0)], 8, c, F.n, 0.8, 1.0)
+    F.E.tourne(T, [(0.0, 0.40), (0.8, 0.29), (1.32, 0.17), (1.52, 0.23), (1.68, 0.2), (1.76, 0.07), (1.92, 0.12), (2.08, 0.0)], 7, c, F.n, 0.8, 1.0)
     g = 1 if i % 2 else -1; P = lambda x, y, h: T(x, y * g, h)
     for a, b, r in (((0.0, 0.2, 1.6), (0.06, 0.42, 1.92), 0.07), ((0.06, 0.42, 1.92), (0.05, 0.22, 2.3), 0.055), ((0.05, -0.2, 1.6), (0.18, -0.34, 1.2), 0.07), ((0.18, -0.34, 1.2), (0.3, -0.06, 1.14), 0.055)):
         F.E.rel([P(a[0] + r, a[1] - r, a[2]), P(b[0] + r, b[1] - r, b[2]), P(b[0] + r, b[1] + r, b[2]), P(a[0] + r, a[1] + r, a[2])], (*F.n, 0.2), c)
@@ -179,17 +138,17 @@ def corps_ancien(F, T, H):
     for s0, s1 in [*T, (F.L, F.L)]:
         m = (s0 + s1) / 2; larg = min(7.0, (s1 - s0) * 0.82); a, b = (m - larg / 2, m + larg / 2) if s1 > s0 else (F.L, F.L)
         F.mur(e, a, Z_ETAGE, zt, 0.0, 'pierre', (0, min(1.0, (a - e) / 2.9)), (0, 1))
+        av = 0.32 if F.riche else 0.03
         if e > 0 or a > 1.2:
             p = (max(0.0, (e + a) / 2 - 0.62), min(F.L, (e + a) / 2 + 0.62)) if e > 0 and s1 > s0 else (max(e, a - 1.0), a - 0.05) if s1 > s0 else (e + 0.05, min(F.L, e + 1.0))
-            for k in range(n): F.mur(*p, Z_ETAGE + k * h, Z_ETAGE + (k + 1) * h, 0.32, 'pilastre')
-            for s, g in ((p[0], -1), (p[1], 1)): F.joue(s, 0, 0.32, Z_ETAGE, zt, PIERRE, g)
-            if F.riche: F.bloc(p[0] - 0.12, p[1] + 0.12, 0, 0.5, zt - 0.75, zt, CLAIR, 'fgdb')
+            for k in range(n): F.mur(*p, Z_ETAGE + k * h, Z_ETAGE + (k + 1) * h, av, 'pilastre')
+            if F.riche: [F.joue(s, 0, av, Z_ETAGE, zt, PIERRE, g) for s, g in ((p[0], -1), (p[1], 1))]; F.bloc(p[0] - 0.12, p[1] + 0.12, 0, 0.5, zt - 0.75, zt, CLAIR, 'fgdb')
         if s1 == s0: break
         for k in range(n): F.mur(a, b, Z_ETAGE + k * h, Z_ETAGE + (k + 1) * h, cr, 'travee')
         for s, g in ((a, 1), (b, -1)): F.joue(s, cr, 0, Z_ETAGE, zt, PIERRE, g)
         F.plat(a, b, cr, 0, zt, PIERRE, False)
         if F.riche:
-            for k in (1, 2): F.bloc(a + larg * k / 3 - 0.09, a + larg * k / 3 + 0.09, cr, -0.18, Z_ETAGE, zt, FER, 'fgd')
+            for k in (1, 2): F.pan(a + larg * k / 3 - 0.1, a + larg * k / 3 + 0.1, Z_ETAGE, zt, -0.18, FER)
         F.mur(s0, s1, zt + 0.45, zt + 2.0, 0.12, 'mosaique'); F.mur(s0, s1, zt + 2.2, H - 0.9, 0.0, 'attique'); F.mur(s0, s1, H - 0.9, H, 0.35, 'corniche'); e = b
     F.mur(0, T[0][0], zt, H, 0.0, 'pierre', (0, 0.2)); F.mur(T[-1][1], F.L, zt, H, 0.0, 'pierre', (0, 0.2))
     F.bandeau(0, F.L, zt, 0.45, 0.6, CLAIR); F.bandeau(0, F.L, zt + 2.0, 0.22, 0.4, CLAIR); F.bandeau(0, F.L, H - 0.2, 0.3, 0.95, CLAIR)
@@ -216,22 +175,22 @@ def tour(E, x, y, H, haut, dedans, porte):
         for i in range(S):
             if tout or vu(i):
                 a, b = cote(i), cote(i + 1); v = (math.cos((a + b) / 2), math.sin((a + b) / 2)); N = [(math.cos(k), math.sin(k), 0) for k in (a, b, b, a)]
-                E.rel([P(a, r1, z), P(b, r1, z), P(b, r1, z + h), P(a, r1, z + h)], (*v, 0), c, lisse=N); E.rel([P(a, r0, z), P(b, r0, z), P(b, r1, z), P(a, r1, z)], (0, 0, -1), c); E.rel([P(a, r0, z + h), P(b, r0, z + h), P(b, r1, z + h), P(a, r1, z + h)], (0, 0, 1), c)
+                E.rel([P(a, r1, z), P(b, r1, z), P(b, r1, z + h), P(a, r1, z + h)], (*v, 0), c, lisse=N); E.rel([P(a, r0, z), P(b, r0, z), P(b, r1, z), P(a, r1, z)], (0, 0, -1), c)
     zt = H - 6.6; n = max(2, round((zt - Z_ETAGE) / 4.0)); h = (zt - Z_ETAGE) / n; f = (haut - H) / 20.0
     for i in range(S):
         if not vu(i): continue
-        u = (0, 0.5) if i % 2 == 0 else (0.5, 1); mur(i, S, 4.6, 4.6, 0.1, 4.5, 'porte' if i // 2 % 2 == porte else 'pierre', (0, 1) if i % 2 else (1, 0)) if i // 2 % 2 == porte else mur(i, S, 4.6, 4.6, 0, 4.5, 'vit%d' % (i // 2 % 4), u)
+        u = (0, 0.5) if i % 2 == 0 else (0.5, 1); mur(i, S, 4.6, 4.6, 0.1, 4.5, 'porte' if i // 2 % 2 == porte else 'pierre', (0, 1) if i % 2 else (1, 0)) if i // 2 % 2 == porte else mur(i, S, 4.6, 4.6, 0, 4.5, 'pierre', u)
         a = cote(i) if i % 2 == 0 else cote(i + 1)
         for k in range(n): mur(i, S, R - 0.25, R - 0.25, Z_ETAGE + k * h, Z_ETAGE + (k + 1) * h, 'rotonde', u)
         mur(i, S, R - 0.1, R - 0.1, zt + 0.45, zt + 2.0, 'mosaique', (0.2 * (i % 4), 0.2 * (i % 4) + 0.2)); mur(i, S, R - 0.25, R - 0.25, zt + 2.2, H - 0.9, 'attique', (0.34, 0.66) if i % 2 else (0.02, 0.34)); mur(i, S, R + 0.15, R + 0.15, H - 0.9, H, 'corniche', (0, 0.3))
     for i in range(0, S, 2):                                                       # huit piles engagées, du trottoir à la corniche
-        if vu(i) or vu(i - 1): [E.tourne(lambda p, q, z, a=cote(i): (x + math.cos(a) * d + p, y + math.sin(a) * d + q, z), K, 5, CLAIR, (math.cos(cote(i)), math.sin(cote(i)))) for d, K in ((4.3, [(0, 0.36), (0.9, 0.36), (1.0, 0.3), (4.5, 0.28)]), (R - 0.25, [(Z_ETAGE, 0.42), (Z_ETAGE + 0.1, 0.26), (zt - 0.6, 0.24), (zt, 0.42)]))]
+        if vu(i) or vu(i - 1): [E.tourne(lambda p, q, z, a=cote(i): (x + math.cos(a) * d + p, y + math.sin(a) * d + q, z), K, 5, CLAIR, (math.cos(cote(i)), math.sin(cote(i)))) for d, K in ((4.3, [(0, 0.38), (0.9, 0.33), (4.5, 0.29)]), (R - 0.25, [(Z_ETAGE, 0.27), (zt - 0.6, 0.24), (zt, 0.42)]))]
     anneau(4.5, 0.8, 4.4, R + 0.35, CLAIR); anneau(zt, 0.45, R - 0.3, R + 0.5, CLAIR); anneau(zt + 2.0, 0.22, R - 0.3, R + 0.3, CLAIR); anneau(H - 0.05, 0.4, 3.6, R + 0.85, CLAIR, True)
     # terrasse, tambour à arcades, colonnes détachées
     z = H + 0.35; zd = z + 6.0 * f
     for i in range(S): mur(i, S, R + 0.4, R + 0.4, z, z + 1.05, 'balustre', (0, 0.46))
     for i in range(8): mur(i * 2, S, 3.75, 3.75, z, zd, 'arcade', (0, 0.5)); mur(i * 2 + 1, S, 3.75, 3.75, z, zd, 'arcade', (0.5, 1))
-    for i in range(8): E.tourne(lambda p, q, k, a=cote(i * 2): (x + math.cos(a) * 3.95 + p, y + math.sin(a) * 3.95 + q, k), [(z, 0.36), (z + 0.6, 0.23), (zd - 0.5, 0.2), (zd, 0.38)], 5, CLAIR, (math.cos(cote(i * 2)), math.sin(cote(i * 2))))
+    for i in range(8): E.tourne(lambda p, q, k, a=cote(i * 2): (x + math.cos(a) * 3.95 + p, y + math.sin(a) * 3.95 + q, k), [(z, 0.27), (zd - 0.5, 0.2), (zd, 0.38)], 5, CLAIR, (math.cos(cote(i * 2)), math.sin(cote(i * 2))))
     anneau(zd, 0.5, 3.6, 4.75, CLAIR, True)
     D = [(zd + 0.5, 4.25), (zd + 1.3 * f + 0.5, 4.2), (zd + 2.9 * f + 0.5, 3.85), (zd + 4.4 * f + 0.5, 3.05), (zd + 5.6 * f + 0.5, 1.95), (zd + 6.2 * f + 0.5, 1.15)]; zs = [(d[0] - D[0][0]) / (D[-1][0] - D[0][0]) for d in D]
     for (za, ra), (zb, rb), va, vb in zip(D, D[1:], zs, zs[1:]):
@@ -240,61 +199,54 @@ def tour(E, x, y, H, haut, dedans, porte):
             E.tex([P(a, ra, za), P(b, ra, za), P(b, rb, zb), P(a, rb, zb)], (math.cos((a + b) / 2) * c, math.sin((a + b) / 2) * c, s), 'dome', (0, 1), (va, vb), N)
     for i in range(8):                                                             # œils-de-bœuf dorés au pied du dôme
         a = cote(i, 8); t = (-math.sin(a), math.cos(a)); zc = D[1][0] + 0.55
-        for r, d, c in ((0.62, 4.36, OR), (0.42, 4.4, (46, 58, 68))): E.rel([(x + math.cos(a) * d + t[0] * r * math.cos(j * math.pi / 4), y + math.sin(a) * d + t[1] * r * math.cos(j * math.pi / 4), zc + r * math.sin(j * math.pi / 4)) for j in range(8)], (math.cos(a), math.sin(a), 0), c)
-    z = D[-1][0]; E.tourne(T, [(z, 1.45, OR), (z + 0.35, 1.45, OR), (z + 0.36, 1.0, FER), (z + 2.2 * f, 1.0, FER), (z + 2.21 * f, 1.35, CLAIR), (z + 2.5 * f, 1.35, PLOMB), (z + 3.1 * f, 1.05, PLOMB), (z + 3.8 * f, 0.4, OR), (z + 4.1 * f, 0.34, OR), (z + 4.4 * f, 0.12, FER), (haut, 0.0, FER)], 8, PLOMB)
-    for i in range(6): a = cote(i, 6); E.tourne(lambda p, q, k: (x + math.cos(a) * 1.16 + p, y + math.sin(a) * 1.16 + q, k), [(z + 0.35, 0.14), (z + 2.2 * f, 0.12)], 4, CLAIR, (math.cos(a), math.sin(a)))
+        for r, d, c in ((0.62, 4.36, OR), (0.42, 4.4, (46, 58, 68))): E.rel([(x + math.cos(a) * d + t[0] * r * math.cos(j * math.pi / 3), y + math.sin(a) * d + t[1] * r * math.cos(j * math.pi / 3), zc + r * math.sin(j * math.pi / 3)) for j in range(6)], (math.cos(a), math.sin(a), 0), c)
+    z = D[-1][0]; E.tourne(T, [(z, 1.45, OR), (z + 0.35, 1.45, OR), (z + 0.36, 1.0, FER), (z + 2.2 * f, 1.0, FER), (z + 2.21 * f, 1.35, CLAIR), (z + 2.5 * f, 1.35, PLOMB), (z + 3.1 * f, 1.05, PLOMB), (z + 3.8 * f, 0.4, OR), (z + 4.1 * f, 0.34, OR), (z + 4.4 * f, 0.12, FER), (haut, 0.0, FER)], 6, PLOMB)
 
 
 # ------------------------------------------------------------------ les deux magasins plus récents
 
-def marbre(F, s0, s1, z0, z1, d=0.0):
-    """Dalles de marbre, au vrai pas des joints."""
-    n = max(1, round((z1 - z0) / 4.2)); [F.mur(s0, s1, z0 + (z1 - z0) * k / n, z0 + (z1 - z0) * (k + 1) / n, d, 'marbre', (0, min(1.0, (s1 - s0) / 8.4))) for k in range(n) if s1 - s0 > 0.02]
+def recent(E, FA, c, v, vu):
+    """Magasin récent (T481, d'après photos) : au-dessus de l'auvent, des façades de pierre à fenêtres régulières et balcons (`maisons.py`, genre 'm') ;
+    en bas, granit ou laque, vitrines et portes. `maisons` : le front du boulevard [[s0, s1, corniche, étages, genre, ton]] ; `auvent` : [s0, avancée, avancée des pans d'angle]."""
+    f, pieds, L = v['front'], [], []; h, ne, ton = f['corniche'], f['etages'], f['ton']; angle = lambda F, G: min(1.0, math.tan(max(0.0, math.atan2(F.t[0] * G.t[1] - F.t[1] * G.t[0], F.t[0] * G.t[0] + F.t[1] * G.t[1])) / 2)); N = [Front(E, a, b) for a, b in zip(c, c[1:] + c[:1])]
+    for i, F in enumerate(N):
+        if not any(vu(*F.q(F.L * k, 2.0, 0)[:2]) for k in (0.1, 0.5, 0.9)): continue
+        b = F.q(F.L, 0, 0); pieds.append((*F.a, *b[:2], *F.n)); K = (angle(N[i - 1], F), angle(F, N[(i + 1) % len(N)])); devant = F.n[0] > 0.45 and F.L > 6; x = (*F.a, *b[:2], *F.n)
+        if not devant: FA.plate(*x, h, ton, 40 + i, K); continue
+        m = [(a, min(e, F.L), *q) for a, e, *q in f['maisons']] if F.riche else [(0.0, F.L, h, ne, 'm', ton)]; FA.perces = 1; FA.front(*x, m, 12.0, 40 + i, K, True); FA.perces = 2
+        s0 = f['auvent'][0] if F.riche else 0.0; L.append((F, s0, F.L, f['auvent'][1 if F.riche else 2])); DV.rez(F, s0, F.L, [(s - F.a[1], l, g) for s, l, g in f['baies'] if F.riche] or [(F.L / 2, 3.2, 'porte')], f['pied'], 'ens-or', 4.35, i)
+        for s in f.get('bannieres', []) if F.riche else []: DV.banniere(F, s - F.a[1], 7.6, 'ban-rouge')
+    DV.auvent(E, L, f['rouge']); R = retrait(c, 2.0)
+    for t in oreilles(R): E.rel([(*R[i], h + 3.2) for i in t], (0, 0, 1), TOITURE)
+    return pieds
 
 
-def corps_falaise(F, T, zc, double):
-    """Falaise : travées vitrées en saillie à pans coupés, sur toute la hauteur, entre des trumeaux de marbre aveugles ; `double` : deux par travée."""
-    z0, z1 = 6.4, zc - 2.6; n = max(2, round((z1 - z0) / 3.9)); h = (z1 - z0) / n; e = 0.0; B = []
-    for a, b in T: m = (a + b) / 2; B += [(m - 3.35, m - 0.55, 0.5, 0.35), (m + 0.55, m + 3.35, 0.5, 0.35)] if double else [(m - 2.8, m + 2.8, 1.0, 1.15)]
-    for a, b, d, c in B if F.riche else [(a + 1.4, b - 1.4, 0.0, 0.0) for a, b in T]:
-        marbre(F, e, a, Z_ETAGE, zc); marbre(F, a, b, z1 + 0.35, zc); marbre(F, a, b, Z_ETAGE, z0 - 0.3); e = b
-        if not d: [F.mur(a, b, z0 - 0.3 + k * (z1 - z0 + 0.65) / n, z0 - 0.3 + (k + 1) * (z1 - z0 + 0.65) / n, 0.0, 'nervure') for k in range(n)]; continue
-        Q = [(a, 0.0), (a + c, d), (b - c, d), (b, 0.0)]; u = [0.0, c / (b - a), 1 - c / (b - a), 1.0]; P = lambda q, z, k=0.0: F.q(q[0] + (k if q[0] > (a + b) / 2 else -k), q[1] + (k if q[1] else 0), z)
-        for (p, q), (ua, ub) in zip(zip(Q, Q[1:]), zip(u, u[1:])):
-            v = (F.n[0] * (q[0] - p[0]) - F.t[0] * (q[1] - p[1]), F.n[1] * (q[0] - p[0]) - F.t[1] * (q[1] - p[1]))
-            for k in range(n): F.E.tex([P(p, z0 + k * h), P(q, z0 + k * h), P(q, z0 + (k + 1) * h), P(p, z0 + (k + 1) * h)], (*v, 0), 'nervure', (ua, ub))
-            for za, zb in ((z0 - 0.3, z0), (z1, z1 + 0.35)): F.E.rel([P(p, za, 0.14), P(q, za, 0.14), P(q, zb, 0.14), P(p, zb, 0.14)], (*v, 0), MARBRE)
-        F.E.rel([P(q, z0 - 0.3, 0.14) for q in Q], (0, 0, -1), MARBRE); F.E.rel([P(q, z1 + 0.35, 0.14) for q in Q], (0, 0, 1), MARBRE)
-    marbre(F, e, F.L, Z_ETAGE, zc); F.bandeau(0, F.L, zc - 0.7, 0.7, 0.45, MARBRE)
-
-
-def grand_magasin(E, c, v, vu):
-    """Volume `v` = {genre: 'ancien' ou 'falaise', haut, tours, entrees, double} sur le contour `c`. `vu(x, y)` : ce point du sol se voit-il du lieu ?
+def grand_magasin(E, FA, c, v, vu):
+    """Volume `v` = {genre: 'ancien' ou 'recent', haut, tours, statues, front} sur le contour `c`. `vu(x, y)` : ce point du sol se voit-il du lieu ?
     Rend les pieds de murs [(x0, y0, x1, y1, nx, ny)]."""
-    H, genre, pieds = v['haut'], v['genre'], []; cotes = list(zip(c, c[1:] + c[:1])); D = [0.0, 1.0, 3.4, 7.5] if genre == 'ancien' else [0.0, 2.6, 6.0]; R = [retrait(c, d) for d in D]
-    pris = lambda q: any(math.dist(q, t[:2]) < 4.7 for t in v.get('tours', [])); murs = v['haut'] * 0.72
+    if v['genre'] == 'recent': return recent(E, FA, c, v, vu)
+    H, pieds, f = v['haut'], [], v['front']; cotes = list(zip(c, c[1:] + c[:1])); R = [retrait(c, d) for d in (0.0, 1.0, 3.4, 7.5)]; pris = lambda q: any(math.dist(q, t[:2]) < 4.7 for t in v['tours'])
     for i, (a, b) in enumerate(cotes):
         F = Front(E, a, b); j = (i + 1) % len(c)
         if not any(vu(*F.q(F.L * k, 2.0, 0)[:2]) for k in (0.1, 0.5, 0.9)): continue
         pieds.append((*a, *b, *F.n)); p = lambda k, s: tuple(u + (w - u) * s for u, w in zip(R[k][i], R[k][j]))
         if pris(a) and pris(b): continue                                           # pan coupé caché par sa tour
-        T = travees(F.L, 8.5, 4.0 if F.riche and genre == 'ancien' else 0.6); n = len(T); E_ = [n + k if k < 0 else k for k in v.get('entrees', [])] if F.riche else [n // 2] if n > 3 else []
+        T = travees(F.L, 8.5, 4.0 if F.riche else 0.6)
         if not T:
-            tuile = 'pierre' if genre == 'ancien' else 'marbre'; F.mur(0, F.L, 0, Z_ETAGE, 0, 'pierre' if genre == 'ancien' else 'socle', (0, min(1, F.L / 4.2)))
-            for z, w in ((Z_ETAGE, H / 2), (H / 2, H if genre == 'ancien' else murs)): F.mur(0, F.L, z, w, 0, tuile, (0, min(1, F.L / 8.4)))
-            if genre == 'ancien': F.bandeau(0, F.L, H - 0.2, 0.3, 0.95, CLAIR)
+            for z0, z1 in ((0, Z_ETAGE), (Z_ETAGE, H / 2), (H / 2, H)): F.mur(0, F.L, z0, z1, 0, 'pierre', (0, min(1, F.L / 8.4)))
+            F.bandeau(0, F.L, H - 0.2, 0.3, 0.95, CLAIR)
         else:
-            rez(F, T, genre, E_); corps_ancien(F, T, H) if genre == 'ancien' else corps_falaise(F, T, murs, v.get('double'))
+            corps_ancien(F, T, H)
             if F.riche:
-                marquise(F, T, genre)
-                for k, r in enumerate(v.get('statues', [])): statue(F, T[r][0], 7.4, k)
-        if genre == 'ancien': comble(F, p, H, F.riche and T); continue
-        for k, (za, zb) in enumerate(((murs, H * 0.86), (H * 0.86, H))):           # deux étages en retrait, chacun derrière sa balustrade
-            E.rel([(*p(k, 0), za), (*p(k, 1), za), (*p(k + 1, 1), za), (*p(k + 1, 0), za)], (0, 0, 1), CLAIR); m = max(1, round(F.L / 8.4))
-            for s in range(m): E.tex([(*p(k + 1, s / m), za), (*p(k + 1, (s + 1) / m), za), (*p(k + 1, (s + 1) / m), zb), (*p(k + 1, s / m), zb)], (*F.n, 0), 'retrait'); E.tex([(*p(k, s / m), za), (*p(k, (s + 1) / m), za), (*p(k, (s + 1) / m), za + 1.1), (*p(k, s / m), za + 1.1)], (*F.n, 0), 'balustre')
-    for t in oreilles(R[-1]): E.rel([(*R[-1][i], H + (6.4 if genre == 'ancien' else 0.0)) for i in t], (0, 0, 1), TOITURE)
+                s0, s1 = T[0][0], T[-1][1]; DV.rez(F, 0, F.L, [(s - a[1], l, g) for s, l, g in f['baies']], 'laque', 'ens-porte', i0=2 * i); F.pan(0, F.L, DV.Z_LAQUE, Z_ETAGE, 0.0, PIERRE); marquise(F, T); DV.store(F, s0, s1)
+                for k, r in enumerate(v['statues']): statue(F, T[r][0], 7.4, k)
+                for r in f['fleurs']: DV.bouquet(F, sum(T[r]) / 2, 10.6, r)
+                for r in f['bannieres']: DV.banniere(F, T[r][0], 7.4, 'ban-verte')
+            else: n = max(1, round(F.L / 3.8)); [F.mur(F.L * k / n, F.L * (k + 1) / n, 0, DV.Z_LAQUE, 0.0, 'laque' if k % 3 == 2 else 'flanc', (0, 1) if k % 3 else (1, 0)) for k in range(n)]; F.pan(0, F.L, DV.Z_LAQUE, Z_ETAGE, 0.0, PIERRE)
+        comble(F, p, H, F.riche and T)
+    for t in oreilles(R[-1]): E.rel([(*R[-1][i], H + 6.4) for i in t], (0, 0, 1), TOITURE)
     dans = lambda x, y: all((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]) > -0.2 for a, b in cotes)
-    for k, (x, y, h) in enumerate(v.get('tours', [])): tour(E, x, y, H, h, dans, k % 2)
+    for k, (x, y, h) in enumerate(v['tours']): tour(E, x, y, H, h, dans, k % 2)
     return pieds
 
 

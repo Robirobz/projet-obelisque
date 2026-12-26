@@ -31,7 +31,7 @@ def bande_maisons(T):
 
 
 class Maisons(FC.Facades):
-    def __init__(self, *a, **k): super().__init__(*a, **k); self.fronts = 0; self.second_ton = self.souche_fine = False; self.balcons = ((1, 4),); self.civils = set()
+    def __init__(self, *a, **k): super().__init__(*a, **k); self.fronts = 0; self.perces = 2; self.second_ton = self.souche_fine = False; self.balcons = ((1, 4),); self.civils = set()
 
     def mats(self):
         # le second ton reste au catalogue des matières : le repli d'un lieu voisin (raccord.py) le lit
@@ -59,10 +59,15 @@ class Maisons(FC.Facades):
         L = math.hypot(x1 - x0, y1 - y0); M = maisons or FC.maisons_tirees(L, graine)
         self.front(x0, y0, x1, y1, nx, ny, [(a, b, h, max(1, round((h - A.RDC) / A.ETAGE)), 'c' if graine in self.civils else 'hlr'[int(d)], int(d)) for a, b, h, d in M], toit, graine, coupes, True)
 
+    def plate(self, x0, y0, x1, y1, nx, ny, h, ton, graine, coupes):
+        """T481 : le côté d'un grand magasin qu'on ne longe pas : le dessin de l'atlas à plat, sa corniche et son comble."""
+        self.second_ton, t = False, self.second_ton; tenu, self.comble = self.comble, (2.0, 3.3); FC.Facades.rangee(self, x0, y0, x1, y1, nx, ny, 'N', 1 if math.dist((x0, y0), (x1, y1)) > 7 else 0, graine, coupes, [(0.0, math.dist((x0, y0), (x1, y1)), h, ton)]); self.second_ton, self.comble = t, tenu
+
     def front(self, x0, y0, x1, y1, nx, ny, maisons, toit, graine, coupes=(0, 0), fixe=False):
         """Rangée de maisons : [(s0, s1, corniche m, étages au-dessus du rez-de-chaussée, genre, ton)]. Genres : 'h' haussmannien (balcons
         filants, frontons), 'l' 1840 (persiennes, un balcon), 'r' 1900 (refends, larges baies), 'a' haussmannien à arcades, 't' refends et arcades,
-        'c' (T455) immeuble public : ni boutique ni arcade, des croisées dans les refends et une seule porte.
+        'c' (T455) immeuble public : ni boutique ni arcade, des croisées dans les refends et une seule porte ; 'm' (T481) grand magasin : rien sous
+        6,1 m (devantures.py), des étages d'un seul panneau, balcons en plus.
         T451 : chaque étage lit celui d'un des trois immeubles sculptés de l'atlas (facade_relief.py) ; ceux du bas, jusqu'au deuxième, ont
         leurs baies percées, leurs consoles, appuis et corniches en vraie géométrie, ceux du haut sont un seul panneau, balcons en plus.
         `coupes` : comme `rangee` ; `fixe` : garder le dessin du ton donné. Rend le dessin (0-2) de chaque maison."""
@@ -122,7 +127,7 @@ class Maisons(FC.Facades):
         avant = -1; dessins = []; tenus = P.o, F.o
         if fixe: P.o = F.o = None
         for im, (sa, sb, h, ne, genre, ton) in enumerate(maisons):
-            r = np.random.RandomState(graine * 101 + im * 17 + 5); l = sb - sa; ordre = {'h': (0, 2, 1), 'a': (0, 1, 2), 'l': (1, 0, 2), 'r': (2, 0, 1), 't': (2, 0, 1), 'c': (0, 2, 1)}[genre]; d = int(ton) if fixe else next(q for q in ordre if q != avant); avant = d; dessins.append(d)
+            r = np.random.RandomState(graine * 101 + im * 17 + 5); l = sb - sa; ordre = {'h': (0, 2, 1), 'a': (0, 1, 2), 'l': (1, 0, 2), 'r': (2, 0, 1), 't': (2, 0, 1), 'c': (0, 2, 1), 'm': (0, 2, 1)}[genre]; d = int(ton) if fixe else next(q for q in ordre if q != avant); avant = d; dessins.append(d)
             ux, nb, bay = A.DESSINS[d]; n = max(1, round(l / bay)); w = l / n; ech = w / bay; wf, fen = FR.FEN[d]; demi = wf * ech; arcs = genre in 'at' or (genre != 'c' and fixe and d == 0 and (im + graine) % 3 == 0); pi, pc = FR.TONS[d], tuple(min(255, v + 9) for v in FR.TONS[d])
             U = lambda s, g: ux + (s - sa) / ech - g * nb * bay; groupes = [(g, sa + g * nb * w, min(sb, sa + (g + 1) * nb * w)) for g in range((n + nb - 1) // nb)]
             def bande(z0, z1, va, vb):
@@ -130,15 +135,16 @@ class Maisons(FC.Facades):
                 for g, a, b in groupes: pan(a, b, z0, z1, U(a, g) + 0.005, U(b, g) - 0.005, va, vb)
             # l'étage de l'atlas que lit chaque étage : le noble en deuxième, l'attique en dernier, un étage courant répété s'il en faut sept
             lus = {1: [1], 2: [0, 5], 3: [0, 1, 5], 4: [0, 1, 2, 5], 5: [0, 1, 2, 4, 5], 6: [0, 1, 2, 3, 4, 5], 7: [0, 1, 2, 3, 3, 4, 5]}[max(1, min(7, ne))]; ne = len(lus)
-            rdc = 4.3 if fixe else {'t': 5.0, 'r': 4.4, 'h': 4.3, 'l': 4.0, 'a': 5.0}[genre] + 0.3 * r.rand(); haut_ = h - 0.95 - rdc; bas = min(2, ne); q = min(1.16, 1.0 + 0.05 * bas) if ne > 3 else 1.0; e = haut_ / (bas * q + ne - bas) if ne > bas else haut_ / bas
+            rdc = 6.1 if genre == 'm' else 4.3 if fixe else {'t': 5.0, 'r': 4.4, 'h': 4.3, 'l': 4.0, 'a': 5.0}[genre] + 0.3 * r.rand(); haut_ = h - 0.95 - rdc; bas = 0 if genre == 'm' else min(self.perces, ne); q = min(1.16, 1.0 + 0.05 * bas) if ne > 3 else 1.0; e = haut_ / (bas * q + ne - bas) if ne > bas else haut_ / bas
             Z = [rdc]; [Z.append(Z[-1] + e * (q if k < bas and ne > bas else 1.0)) for k in range(ne)]; porte = r.randint(n); toile = FC.TOILES[r.randint(len(FC.TOILES))] if r.rand() < 0.6 else None; bois = r.randint(6)
             # --- rez-de-chaussée : refends, devantures ou arcades, entablement
-            haut = rdc - 0.72; bande(haut, rdc, 3.56, A.RDC); boite(P, sa, sb, rdc - 0.2, rdc, 0.12, pc, 'bj')
+            haut = rdc - 0.72
+            if genre != 'm': bande(haut, rdc, 3.56, A.RDC); boite(P, sa, sb, rdc - 0.2, rdc, 0.12, pc, 'bj')
             def pile(a, b):
                 if b - a < 0.02: return
                 for za in np.arange(0, haut, 1.3): zb = min(haut, za + 1.3); pan(a, b, za, zb, a % 11, a % 11 + b - a, Z_REFEND + 0.01, Z_REFEND + (zb - za) - 0.01)
                 boite(P, a, b, 0, 0.5, 0.06, tuple(int(v * 0.88) for v in pi), 'h')
-            b, deb = 0, sa
+            b, deb = (n, sb) if genre == 'm' else (0, sa)
             while b < n:
                 k = 2 if not arcs and genre != 'c' and b + 1 < n and porte not in (b, b + 1) and r.rand() < 0.5 else 1; a0, a1 = sa + b * w, sa + (b + k) * w; sc = (a0 + a1) / 2; bois = (bois + r.randint(1, 4)) % 6 if r.rand() < 0.45 else bois
                 if b == porte: boite(P, sc - 1.15, sc + 1.15, 0, 0.17, 0.14, (176, 170, 158), 'h')   # marche de pierre : à 1,2 m du bord de l'aire, un vantail en creux ne suffit pas à expliquer l'arrêt

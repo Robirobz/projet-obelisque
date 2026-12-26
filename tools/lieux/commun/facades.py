@@ -241,7 +241,7 @@ class Facades:
     def atlas(self): return A.atlas_rue()
 
     def textures(self):
-        rgb, masque = self.atlas()
+        rgb, masque = self.atlas(); h, l, n = masque.shape; masque = np.ascontiguousarray(masque.reshape(h // 2, 2, l // 2, 2, n).mean((1, 3)).round().astype(np.uint8))      # T481 : rugosité et métal au quart de l'atlas (2 Mio de moins)
         return [dict(nom='facade', l=rgb.shape[1], h=rgb.shape[0], c=0, data=webp(rgb), rep=1, aniso=8, srgb=1, type='image/webp'),
                 dict(nom='facade-m', l=masque.shape[1], h=masque.shape[0], c=4, data=masque.tobytes(), rep=1, aniso=4)]
 

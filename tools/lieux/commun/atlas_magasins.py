@@ -1,19 +1,40 @@
-"""Atlas des grands magasins (T386), peint par le code : vitrines garnies, travées de fer et de verre, verre nervuré, marbre, mosaïque en
-ornement pur, toits et arcades. Ni nom, ni logo, ni enseigne. Chaque carreau a sa taille en mètres et sa place en texels (`CARREAUX`)."""
+"""Atlas des grands magasins (T386, T481), peint par le code : travées de fer et de verre, mosaïque, toits et arcades ; laque et granit des
+rez-de-chaussée ; silhouettes et fonds des vitrines (`silhouettes.py`) ; enseignes inventées (`enseignes.py`). `CARREAUX` : place et taille de chaque carreau."""
 import math
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
+import enseignes as EN
+import silhouettes as SI
 from zones_outils import webp
 
-W, H, SUR = 1024, 640, 3
-# nom : (x, y du haut, largeur, hauteur en texels, largeur, hauteur en mètres)
-CARREAUX = {
-    'vit0': (0, 0, 224, 256, 3.5, 4.0), 'vit1': (224, 0, 224, 256, 3.5, 4.0), 'vit2': (448, 0, 224, 256, 3.5, 4.0), 'vit3': (672, 0, 224, 256, 3.5, 4.0), 'porte': (896, 0, 128, 256, 1.75, 4.0),
-    'travee': (0, 256, 280, 160, 7.0, 4.0), 'rotonde': (280, 256, 156, 160, 3.9, 4.0), 'attique': (436, 256, 280, 160, 7.0, 4.0), 'nervure': (716, 256, 208, 160, 5.2, 4.0), 'pilastre': (924, 256, 60, 160, 1.5, 4.0), 'lucarne': (984, 256, 40, 160, 1.2, 4.0),
-    'marbre': (0, 416, 256, 128, 8.4, 4.2), 'socle': (256, 416, 128, 128, 4.2, 4.2), 'retrait': (384, 416, 256, 128, 8.4, 4.2), 'arcade': (640, 416, 72, 128, 3.1, 5.6), 'dome': (712, 416, 64, 128, 2.0, 6.0), 'toit': (776, 416, 160, 128, 8.5, 7.0), 'pierre': (936, 416, 88, 128, 2.9, 4.2),
-    'mosaique': (0, 544, 448, 96, 8.5, 1.8), 'corniche': (448, 544, 192, 96, 6.0, 1.5), 'balustre': (640, 544, 192, 96, 4.2, 1.2), 'pont': (832, 544, 192, 96, 6.0, 3.4)}
+W, H, SUR = 1024, 912, 3
+GAIN = 1.45                                                                      # T481 : les murs sont peints plus sombres et leur lumière montée d'autant, pour que les vitrines, peintes en plein, rayonnent
+# nom : (largeur, hauteur en texels, largeur, hauteur en mètres)
+MURS = {
+    'porte': (128, 256, 1.75, 4.0), 'travee': (280, 160, 7.0, 4.0), 'rotonde': (156, 160, 3.9, 4.0), 'attique': (280, 160, 7.0, 4.0), 'pilastre': (60, 160, 1.5, 4.0), 'lucarne': (40, 160, 1.2, 4.0),
+    'arcade': (72, 128, 3.1, 5.6), 'dome': (64, 128, 2.0, 6.0), 'toit': (160, 128, 8.5, 7.0), 'pierre': (88, 128, 2.9, 4.2), 'mosaique': (448, 96, 8.5, 1.8), 'corniche': (192, 96, 6.0, 1.5), 'balustre': (192, 96, 4.2, 1.2), 'pont': (192, 96, 6.0, 3.4),
+    'laque': (88, 192, 1.8, 4.4), 'granit': (96, 144, 2.4, 4.4), 'flanc': (152, 176, 3.8, 4.4)}
+ENS = {'ens-rouge': (448, 44, 9.0, 0.88), 'ens-or': (320, 40, 4.8, 0.6), 'ens-toile': (256, 32, 3.8, 0.475), 'ens-porte': (320, 40, 4.8, 0.6), 'ban-rouge': (64, 256, 1.1, 4.4), 'ban-verte': (64, 256, 1.1, 4.4)}
+
+
+MARGE = {n: 4 for n in ('laque', 'granit', 'flanc', 'porte', *ENS)}                    # texels du bord recopiés autour d'un carreau sombre ou uni : de loin, ses voisins y déteignaient
+
+
+def ranger(T, l, h):
+    """Place des rectangles {nom: (l, h, …)} dans une feuille de l × h : le plus haut d'abord, au plus près du haut (rectangles libres maximaux)."""
+    libres, r = [(0, 0, l, h)], {}
+    for n in sorted(T, key=lambda n: (-T[n][1], -T[n][0], n)):
+        g = MARGE.get(n, 0); a, b = T[n][0] + 2 * g, T[n][1] + 2 * g; x, y, *_ = min((q for q in libres if q[2] >= a and q[3] >= b), key=lambda q: (q[1], q[0])); r[n] = (x + g, y + g, *T[n]); L = []
+        for u, v, w, k in libres:
+            if x >= u + w or x + a <= u or y >= v + k or y + b <= v: L.append((u, v, w, k)); continue
+            L += [q for q in ((u, v, x - u, k), (x + a, v, u + w - x - a, k), (u, v, w, y - v), (u, y + b, w, v + k - y - b)) if q[2] > 0 and q[3] > 0]
+        libres = [q for i, q in enumerate(L) if not any(i != j and p[0] <= q[0] and p[1] <= q[1] and p[0] + p[2] >= q[0] + q[2] and p[1] + p[3] >= q[1] + q[3] and (p != q or j < i) for j, p in enumerate(L))]
+    return r
+
+
+CARREAUX = ranger({**MURS, **ENS, **{n: (q[0].shape[1], q[0].shape[0], q[1], q[2]) for n, q in SI.pieces().items()}}, W, H)
 STONE, OR, VERT, BLEU = (214, 203, 181), (196, 152, 62), (44, 112, 104), (58, 104, 128)
 MAT, VERRE, PEINT, METAL = (0, 235, 0), (0, 70, 140), (0, 170, 0), (0, 110, 60)
 BRONZE, FER, NOIR = (74, 60, 44), (52, 58, 60), (30, 34, 40)
@@ -70,47 +91,8 @@ def pierre(nom, fond, dx, dz, ton=0.03, joint=0.86, graine=1, m=MAT):
     c = Carreau(nom, fond, m); c.fond = fond; c.joints(dx, dz, tuple(int(v * joint) for v in fond), ton, np.random.RandomState(graine)); return c
 
 
-def mannequin(c, x, z, robe, peau=(206, 176, 150), s=1.0, bras=1, jupe=0.3):
-    q = lambda *P: [(x + a * s, z + b * s) for a, b in P]
-    c.r(x - 0.02 * s, z, x + 0.02 * s, z + 0.5 * s, (120, 110, 100)); c.rond(x, z + 0.02, 0.2 * s, 0.05, (90, 80, 72))
-    c.poly(q((-jupe, 0.45), (jupe, 0.45), (0.13, 1.08), (0.2, 1.45), (-0.2, 1.45), (-0.13, 1.08)), robe); c.poly(q((0.0, 0.45), (jupe, 0.45), (0.13, 1.08), (0.2, 1.45), (0.06, 1.45)), tuple(int(v * 0.8) for v in robe))
-    for k in range(5): e = -0.8 + 0.4 * k; c.d.line([*c.p(x + e * 0.13 * s, z + 1.08 * s), *c.p(x + e * jupe * s, z + 0.47 * s)], fill=tuple(int(min(255, v * (1.16 if k % 2 else 0.7))) for v in robe), width=SUR)
-    c.r(x - 0.14 * s, z + 1.06 * s, x + 0.14 * s, z + 1.1 * s, tuple(int(v * 0.6) for v in robe))
-    c.poly(q((-0.2, 1.43), (-0.27, 1.38), (-0.33 - 0.04 * bras, 0.95), (-0.27, 0.93), (-0.17, 1.25)), robe); c.poly(q((0.2, 1.43), (0.27, 1.38), (0.3 + 0.16 * bras, 1.08), (0.25 + 0.14 * bras, 1.02), (0.17, 1.25)), tuple(int(v * 0.85) for v in robe))
-    c.r(x - 0.045 * s, z + 1.42 * s, x + 0.045 * s, z + 1.56 * s, peau); c.rond(x, z + 1.66 * s, 0.09 * s, 0.12 * s, peau)
-
-
-def vitrine(i):
-    """Demi-vitrine : décor de fond éclairé d'en haut, mannequins, paquets, plantes ; un thème par carreau."""
-    fond, bas = [((232, 208, 176), (150, 112, 84)), ((150, 178, 176), (84, 104, 106)), ((226, 188, 178), (150, 96, 92)), ((214, 214, 204), (120, 116, 108))][i]; c = Carreau('vit%d' % i, fond, PEINT); r = np.random.RandomState(40 + i)
-    if i == 0:                                                                     # arches de papier
-        for k, x in enumerate((0.7, 1.9, 3.0)): c.arc(x, 0, 2.3 + 0.3 * (k % 2), 0.62, (246, 230, 202)); c.arc(x, 0, 2.25 + 0.3 * (k % 2), 0.5, (214, 168, 120))
-    if i == 1:                                                                     # disques suspendus
-        for x, z, a in ((0.6, 2.9, 0.42), (1.5, 3.3, 0.3), (2.5, 2.8, 0.52), (3.2, 3.4, 0.24), (1.9, 2.4, 0.2)): c.r(x - 0.012, z, x + 0.012, 4, (210, 204, 190)); c.rond(x, z, a, a, (236, 206, 130)); c.rond(x + 0.05, z - 0.04, a * 0.7, a * 0.7, (246, 226, 168))
-    if i == 2:                                                                     # feuillage stylisé
-        for x in (0.35, 1.3, 2.35, 3.2):
-            c.r(x - 0.015, 0.3, x + 0.015, 3.3, (120, 84, 70))
-            for k in range(9): z = 0.7 + k * 0.3; s = 1 if k % 2 else -1; c.rond(x + s * 0.2, z, 0.2, 0.09, (176, 92, 84) if k % 3 else (206, 132, 110))
-    if i == 3:                                                                     # étagères de sacs et de boîtes
-        for z in (1.0, 1.75, 2.5, 3.2):
-            c.r(0.15, z - 0.05, 3.35, z, (96, 78, 60)); x = 0.3
-            while x < 3.05:
-                w, hh = 0.2 + 0.18 * r.rand(), 0.2 + 0.26 * r.rand(); t = [(150, 54, 48), (40, 74, 84), (206, 164, 82), (228, 220, 206), (86, 60, 48), (60, 84, 62)][r.randint(6)]; c.r(x, z, x + w, z + hh, t); c.r(x + w * 0.62, z, x + w, z + hh, tuple(int(v * 0.8) for v in t))
-                if r.rand() < 0.5: c.d.arc([*c.p(x + w * 0.2, z + hh + 0.13), *c.p(x + w * 0.8, z + hh - 0.1)], 180, 360, fill=t, width=SUR)
-                x += w + 0.1 + 0.12 * r.rand()
-    c.r(0, 0, 3.5, 0.32, bas); omb = tuple(int(v * 0.72) for v in fond)
-    for k, (x, s) in enumerate(((0.95, 1.12), (2.45, 1.04)) if i != 3 else ()): mannequin(c, x + 0.2, 0.36, omb, omb, s * 1.22, k, 0.34 - 0.12 * k)   # leur ombre sur le fond
-    c.degrade(0, 0, 3.5, 4.0, 0.74, 1.12); c.flou(1.6 if i != 3 else 0.6)
-    if i != 3:
-        T = [[(142, 48, 46), (232, 224, 208)], [(38, 48, 70), (196, 162, 92)], [(52, 84, 74), (234, 222, 206)]][i]
-        for k, (x, s) in enumerate(((0.95, 1.12), (2.45, 1.04))): c.rond(x + 0.1, 0.28, 0.5, 0.09, tuple(int(v * 0.7) for v in bas)); mannequin(c, x, 0.3, T[k], s=s * 1.22, bras=k, jupe=0.34 - 0.12 * k)
-        for x, w, hh, t in ((1.62, 0.4, 0.34, T[1]), (1.7, 0.26, 0.56, T[0]), (3.05, 0.34, 0.42, T[0])): c.r(x, 0.3, x + w, 0.3 + hh, t); c.r(x + w * 0.45, 0.3, x + w * 0.55, 0.3 + hh, OR)
-    for x in (0.5, 1.4, 2.2, 3.0): c.rond(x, 3.9, 0.13, 0.06, (255, 250, 230))
-    c.degrade(0, 3.0, 3.5, 4.0, 1.0, 1.15); return c
-
-
 def atlas():
-    L = [vitrine(i) for i in range(4)]; r = np.random.RandomState(3)
+    L, r = [], np.random.RandomState(3)
     c = Carreau('porte', (228, 196, 140), VERRE)                                    # un vantail : hall éclairé derrière une glace et des fers dorés
     c.r(0, 0, 1.75, 4, (212, 176, 118), PEINT); c.r(0.1, 2.9, 1.65, 3.9, (236, 214, 164)); c.degrade(0, 0, 1.75, 2.9, 0.62, 1.1)
     for x, w, z in ((0.45, 0.3, 1.9), (1.2, 0.36, 2.2)): c.r(x, 0.1, x + w, z, (150, 112, 74)); c.r(x, 0.8, x + w, 0.9, (240, 214, 150))
@@ -143,21 +125,10 @@ def atlas():
         c.r(x - 0.16, 3.4, x + 0.16, 3.75, (238, 228, 208)); c.r(x - 1.0, 0.4, x + 1.0, 0.55, (238, 228, 208))
     for x in (0.0, 2.375, 4.625, 6.88): c.r(x - 0.09, 0.55, x + 0.09, 2.5, (236, 226, 206)); c.r(x + 0.09, 0.55, x + 0.14, 2.5, (150, 142, 124))
     c.degrade(0, 3.4, 7, 4, 1.0, 0.78); L.append(c)
-    c = Carreau('nervure', (128, 134, 130), METAL)                                 # verre moulé à nervures entre fines membrures
-    for k in range(26):
-        x = 0.05 + k * 0.196; f = 0.86 + 0.3 * math.sin(k * 1.9) ** 2; c.r(x, 0.85, x + 0.15, 3.86, (int(98 * f), int(122 * f), int(126 * f)), VERRE); c.r(x, 0.85, x + 0.05, 3.86, (int(150 * f), int(172 * f), int(172 * f)), VERRE)
-    c.r(0, 3.35, 5.2, 3.5, (226, 208, 164), PEINT); c.r(0, 0, 5.2, 0.8, (206, 202, 190)); c.r(0, 0.76, 5.2, 0.86, (120, 116, 106)); c.r(0, 0.1, 5.2, 0.14, (168, 162, 150)); c.r(0, 3.86, 5.2, 4, (110, 108, 100))
-    for k in range(13): c.r(0.14 + k * 0.4, 0.24, 0.4 + k * 0.4, 0.62, (186, 181, 168)); c.r(0.14 + k * 0.4, 0.56, 0.4 + k * 0.4, 0.62, (150, 145, 132))
-    for x in (0, 1.28, 2.58, 3.88, 5.12): c.r(x, 0, x + 0.09, 4, (196, 192, 180))
-    L.append(c)
     c = Carreau('pilastre', (222, 212, 190))
     for k in range(5): x = 0.22 + k * 0.22; c.r(x, 0, x + 0.11, 4, (190, 179, 156)); c.r(x, 0, x + 0.035, 4, (152, 142, 122))
     c.r(0, 0, 0.1, 4, (238, 229, 210)); c.r(1.4, 0, 1.5, 4, (168, 158, 138)); c.r(0, 0, 1.5, 0.3, (232, 223, 203)); c.r(0, 0.3, 1.5, 0.35, (160, 150, 130)); L.append(c)
     c = Carreau('lucarne', (120, 138, 150), METAL); c.arc(0.6, 0.3, 2.9, 0.5, (178, 186, 188)); c.arc(0.6, 0.4, 2.85, 0.38, (54, 66, 76), VERRE); c.r(0.57, 0.4, 0.63, 3.2, (170, 178, 180)); L.append(c)
-    L.append(pierre('marbre', (226, 222, 212), 1.4, 1.05, 0.022, 0.84, 6)); L.append(pierre('socle', (150, 141, 126), 1.05, 0.6, 0.05, 0.72, 7))
-    c = pierre('retrait', (222, 218, 207), 1.4, 1.05, 0.02, 0.88, 8)
-    for k in range(4): x = 0.35 + k * 2.1; c.r(x - 0.1, 0.3, x + 1.5, 3.5, (238, 234, 224)); c.r(x, 0.4, x + 1.4, 3.4, FER); glace(c, x + 0.05, 0.45, x + 0.68, 3.35, k); glace(c, x + 0.74, 0.45, x + 1.35, 3.35, k + 9)
-    c.degrade(0, 3.6, 8.4, 4.2, 1.0, 0.8); L.append(c)
     c = pierre('arcade', STONE, 0.8, 0.4, graine=9); c.arc(1.55, 0.9, 3.7, 1.12, (240, 231, 212)); c.arc(1.55, 0.9, 3.7, 0.95, (120, 112, 98)); c.arc(1.55, 0.9, 3.66, 0.84, (44, 52, 60), VERRE); c.arc(1.55, 0.9, 3.4, 0.5, (150, 118, 74), VERRE)   # tambour : grand arc ouvert, balustrade
     c.r(1.52, 0.9, 1.58, 4.5, FER); c.r(0.45, 0.95, 2.65, 1.05, (238, 228, 208)); [c.r(0.55 + k * 0.2, 0.3, 0.65 + k * 0.2, 0.95, (238, 228, 208) if k % 2 else (140, 130, 112)) for k in range(11)]; c.rond(1.55, 5.1, 0.24, 0.24, OR); c.rond(1.55, 5.1, 0.14, 0.14, (70, 96, 104)); L.append(c)
     c = Carreau('dome', (124, 148, 164), METAL)                                    # plomb bleuté : côtes et assises en écaille, bandeau doré au pied
@@ -186,8 +157,21 @@ def atlas():
     for k in range(5):
         x = 0.06 + k * 1.2; c.r(x, 0.3, x + 1.08, 3.1, (104, 140, 138), VERRE); c.poly([(x, 3.1), (x + 1.08, 3.1), (x + 1.08, 1.9), (x, 2.5)], (150, 180, 178)); c.r(x, 2.72, x + 1.08, 2.8, (240, 222, 176)); c.r(x, 0.3, x + 1.08, 0.62, (76, 98, 98)); c.r(x, 1.2, x + 1.08, 1.27, (70, 82, 84))
     c.r(0, 0, 6, 0.24, (120, 130, 134)); c.r(0, 3.18, 6, 3.4, (120, 130, 134)); L.append(c)
+    c = Carreau('laque', (30, 26, 28), (0, 90, 0))                                 # panneau de laque noire à filets pâles (rez-de-chaussée des magasins anciens)
+    for x0, z0, x1, z1 in ((0.14, 0.62, 1.66, 2.5), (0.14, 2.7, 1.66, 4.2)):
+        for e, t in ((0.0, (164, 152, 130)), (0.03, (30, 26, 28)), (0.12, (100, 92, 80)), (0.14, (36, 32, 34))): c.r(x0 + e, z0 + e, x1 - e, z1 - e, t)
+    c.r(0, 0, 1.8, 0.5, (52, 46, 46)); c.r(0, 0.5, 1.8, 0.55, (150, 138, 116)); c.poly([(0.3, 0.8), (0.75, 0.8), (1.5, 2.34), (1.2, 2.34)], (48, 44, 48)); c.r(0, 4.3, 1.8, 4.4, (120, 110, 94)); L.append(c)
+    c = pierre('granit', (112, 84, 74), 1.2, 1.1, 0.07, 0.62, 12, (0, 70, 0)); t = np.asarray(c.im, float); g = np.kron(r.randn(t.shape[0] // 3 + 1, t.shape[1] // 3 + 1), np.ones((3, 3)))[:t.shape[0], :t.shape[1]]; c.im = Image.fromarray(np.clip(t * (1 + 0.13 * g[..., None]), 0, 255).astype(np.uint8)); L.append(c)
+    c = Carreau('flanc', (30, 26, 28), (0, 90, 0)); c.r(0.2, 0.5, 3.6, 3.3, (150, 138, 116)); x, y = c.p(0.3, 3.2); w, h = c.p(3.5, 0.6); w, h = round(w - x), round(h - y); f = Image.fromarray(SI.pieces()['f-clair'][0]).resize((w, h), Image.LANCZOS)      # vitrine d'une rue de côté, vue de loin : le décor à plat
+    for n, u, e in (('fleur2', 0.16, 0.8), ('robe1', 0.4, 1.12), ('robe2', 0.68, 1.12), ('flacons', 0.9, 0.9)):
+        im, l, z, q = SI.pieces()[n]; e *= h / 2.35; p = Image.fromarray(im).resize((round(l * e), round(z * e)), Image.LANCZOS); m = Image.new('L', p.size); ImageDraw.Draw(m).polygon([(a * p.width, (1 - b) * p.height) for a, b in q], fill=255); f.paste(p, (round(u * w - p.width / 2), h - p.height), m)
+    c.im.paste(f, (round(x), round(y))); c.dm.rectangle([x, y, x + w, y + h], fill=PEINT); c.r(0, 3.5, 3.8, 4.4, (38, 33, 35)); c.r(0, 3.5, 3.8, 3.56, (150, 138, 116)); L.append(c)
     A, M = Image.new('RGB', (W, H), STONE), Image.new('RGB', (W, H), MAT)
-    for c in L: x, y, w, h = CARREAUX[c.nom][:4]; A.paste(c.im.resize((w, h), Image.LANCZOS), (x, y)); M.paste(c.ms.resize((w, h), Image.BOX), (x, y))
+    for c in L:
+        x, y, w, h = CARREAUX[c.nom][:4]; im = c.im.resize((w, h), Image.LANCZOS); A.paste(im if c.nom in ('porte', 'flanc') else im.point([v * GAIN ** (-1 / 2.2) for v in range(256)] * 3), (x, y)); M.paste(c.ms.resize((w, h), Image.BOX), (x, y))
+    for n in ENS: x, y, w, h = CARREAUX[n][:4]; A.paste(EN.peindre(n, w, h).point([v * GAIN ** (-1 / 2.2) for v in range(256)] * 3), (x, y))
+    for n, q in SI.pieces().items(): A.paste(Image.fromarray(q[0]), CARREAUX[n][:2])
+    for n, g in MARGE.items(): x, y, w, h = CARREAUX[n][:4]; [Q.paste(Image.fromarray(np.pad(np.asarray(Q.crop((x, y, x + w, y + h))), ((g, g), (g, g), (0, 0)), 'edge')), (x - g, y - g)) for Q in (A, M)]
     a = np.asarray(A, float); a = np.clip(a + r.randn(H, W, 1) * 1.8, 0, 255).astype(np.uint8); m = np.asarray(M.resize((W // 4, H // 4), Image.BOX)); m = np.dstack([m, np.full(m.shape[:2], 255, np.uint8)])
     return np.ascontiguousarray(a[::-1]), np.ascontiguousarray(m[::-1])
 
