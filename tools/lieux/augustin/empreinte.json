@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 1,
+  "version": 2,
   "constructeur": "augustin",
   "releve": {
    "bbox": [
@@ -34,7 +34,7 @@
    "maisons": true,
    "relief": 1.5,
    "etages_max": 7,
-   "portee": 38.0,
+   "portee": 75.0,
    "sol": [
     480,
     992
@@ -419,8 +419,8 @@
    ],
    "ouverts": [
     [
-     -1,
-     -16.0
+     0,
+     -16
     ]
    ],
    "retirer": [
@@ -672,9 +672,121 @@
      1009.7,
      -130.3,
      1013.3
+    ],
+    [
+     -111.66,
+     1027.59,
+     -107.56,
+     1027.7
     ]
-   ]
+   ],
+   "fronts_par_immeuble": true,
+   "fronts_net": [
+    [
+     -200,
+     -7.8,
+     0,
+     700
+    ],
+    [
+     27.9,
+     -6.9,
+     200,
+     700
+    ],
+    [
+     0,
+     6,
+     28,
+     700
+    ]
+   ],
+   "barriere": [
+    -15.6,
+    14.3
+   ],
+   "repli": {
+    "nom": "haussmann",
+    "zone": [
+     -45,
+     -10,
+     45,
+     520
+    ],
+    "sol": [
+     -20,
+     -7,
+     20,
+     260
+    ],
+    "pixels": 180,
+    "yeux": [
+     10,
+     330,
+     20
+    ],
+    "demi": true,
+    "fondre": {
+     "z-mur-b": "z-mur",
+     "z-mur-dos-b": "z-mur-dos",
+     "z-mur-ombre-b": "z-mur-dos",
+     "z-mur-ombre": "z-mur-dos"
+    }
+   },
+   "essences": true,
+   "bancs_releve": [
+    [
+     -96,
+     168,
+     -16,
+     249,
+     2
+    ],
+    [
+     -20,
+     0,
+     130,
+     167,
+     1
+    ],
+    [
+     -20,
+     250,
+     130,
+     600,
+     1
+    ]
+   ],
+   "sans_boutique": [
+    [
+     44.2,
+     461.3
+    ],
+    [
+     60.8,
+     472.0
+    ],
+    [
+     80.3,
+     480.2
+    ]
+   ],
+   "relief_plein": [
+    [
+     -17,
+     -10,
+     -14,
+     34
+    ],
+    [
+     34,
+     454,
+     92,
+     487
+    ]
+   ],
+   "terrasses": 4
   }
  },
- "sha256": "ad64ddd42fac092ef52969c4595940d895dc99f057e133d66a2429d6a9a09f93"
+ "sha256": "66b00e09296bed5a44c0165daa79440f2c57e1afc0160d62f24d9a576f21b320"
 }

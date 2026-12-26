@@ -52,11 +52,17 @@ export function asseoir(sim: ZoneSim, vie: { mobilier: (string | number)[][] }, 
     siege(x - cos * 0.05 - sin * cote, y - sin * 0.05 + cos * cote, h, Math.abs(y) < 45 ? 0 : 1);
   }
   const jardin = sieges.length > 0;
-  // rue : longs bancs doubles, dos à dos, le long de y (leur boîte solide donne la longueur)
+  // rue : bancs simples ; longs bancs doubles, dos à dos, le long de y (leur boîte solide donne la longueur)
   if (!jardin) for (const m of vie.mobilier) {
     if (m[0] !== 'banc') continue;
     const x = +m[1], y = +m[2], b = sim.solides.find(o => o.tag === 'zone-banc' && o.x === x && o.y === y);
     if (!b || b.kind !== 'box') continue;
+    // T455 : banc simple à dossier (1,8 m), tourné comme son paquet le dit ; deux places, le bassin un peu en arrière comme sur ceux du jardin
+    if (Math.min(b.hw, b.hh) < 0.5) {
+      const h = +m[3], cos = det.cos(h), sin = det.sin(h);
+      for (const cote of [-0.45, 0.45]) siege(x - cos * 0.05 - sin * cote, y - sin * 0.05 + cos * cote, h, 0);
+      continue;
+    }
     for (let d = -b.hh + 0.8; d <= b.hh - 0.8; d += 1.6) for (const cote of [-1, 1]) siege(x + cote * 0.36, y + d, cote > 0 ? 0 : det.atan2(0, -1), 0);
   }
   const max = jardin ? ASSIS_JARDIN : ASSIS_RUE, out: Assis[] = [], fixes = sim.solides.slice();

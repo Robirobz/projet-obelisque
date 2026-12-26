@@ -1,9 +1,8 @@
 {
   "//": "Boulevard Haussmann vers l'ouest et place Saint-Augustin (T454, docs/details-augustin.md). Dessiné dans son repère : y le long du boulevard vers l'ouest (cap 194,2°), x vers le nord ; toutes les cotes de `style` y sont.",
   "rang": 6,
-  "horsJeu": "brouillon : sa porte s'ouvre à l'étape de raccord, quand haussmann aura l'aire, la barrière et la vue lointaine de ce côté",
   "paquet": {
-    "version": 1,
+    "version": 2,
     "constructeur": "augustin",
     "releve": {
       "bbox": [
@@ -37,7 +36,7 @@
       "maisons": true,
       "relief": 1.5,
       "etages_max": 7,
-      "portee": 38.0,
+      "portee": 75.0,
       "sol": [
         480,
         992
@@ -422,8 +421,8 @@
       ],
       "ouverts": [
         [
-          -1,
-          -16.0
+          0,
+          -16
         ]
       ],
       "retirer": [
@@ -675,8 +674,120 @@
           1009.7,
           -130.3,
           1013.3
+        ],
+        [
+          -111.66,
+          1027.59,
+          -107.56,
+          1027.7
         ]
-      ]
+      ],
+      "fronts_par_immeuble": true,
+      "fronts_net": [
+        [
+          -200,
+          -7.8,
+          0,
+          700
+        ],
+        [
+          27.9,
+          -6.9,
+          200,
+          700
+        ],
+        [
+          0,
+          6,
+          28,
+          700
+        ]
+      ],
+      "barriere": [
+        -15.6,
+        14.3
+      ],
+      "repli": {
+        "nom": "haussmann",
+        "zone": [
+          -45,
+          -10,
+          45,
+          520
+        ],
+        "sol": [
+          -20,
+          -7,
+          20,
+          260
+        ],
+        "pixels": 180,
+        "yeux": [
+          10,
+          330,
+          20
+        ],
+        "demi": true,
+        "fondre": {
+          "z-mur-b": "z-mur",
+          "z-mur-dos-b": "z-mur-dos",
+          "z-mur-ombre-b": "z-mur-dos",
+          "z-mur-ombre": "z-mur-dos"
+        }
+      },
+      "essences": true,
+      "bancs_releve": [
+        [
+          -96,
+          168,
+          -16,
+          249,
+          2
+        ],
+        [
+          -20,
+          0,
+          130,
+          167,
+          1
+        ],
+        [
+          -20,
+          250,
+          130,
+          600,
+          1
+        ]
+      ],
+      "sans_boutique": [
+        [
+          44.2,
+          461.3
+        ],
+        [
+          60.8,
+          472.0
+        ],
+        [
+          80.3,
+          480.2
+        ]
+      ],
+      "relief_plein": [
+        [
+          -17,
+          -10,
+          -14,
+          34
+        ],
+        [
+          34,
+          454,
+          92,
+          487
+        ]
+      ],
+      "terrasses": 4
     }
   },
   "catalogue": {
@@ -844,8 +955,22 @@
         37.7
       ]
     ],
-    "remplace": [],
+    "remplace": [
+      "zone-haussmann-loin-augustin-sol",
+      "zone-haussmann-loin-augustin-volumes",
+      "zone-haussmann-loin-augustin-mur",
+      "zone-haussmann-loin-augustin-mur-dos",
+      "zone-haussmann-loin-augustin-feuilles"
+    ],
     "parent": "haussmann",
-    "sansPlace": 0
+    "sansPlace": 0,
+    "repli": [
+      "repli-sol",
+      "repli-volumes",
+      "repli-mur",
+      "repli-mur-dos",
+      "repli-magasin",
+      "repli-feuilles"
+    ]
   }
 }
