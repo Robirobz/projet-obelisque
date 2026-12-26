@@ -292,7 +292,8 @@ class Rivoli:
             if self.ouest and y < -424 and x < 21.4 + (-424 - y) * 0.3 + 3: continue
             h = H(x, y); e = 0.78 + 0.22 * h; self.arbres += [x, SLAB_H, -y, h * 6.283, e]; self.troncs.append((x, y, e))
         for y in np.arange(deb + 2, fin, 7.3): h = H(37, y); self.arbres_loin += [36.0 + 2.0 * h, 0.0, -float(y), h * 6.283, 0.85 + 0.25 * h]
-        for a in np.arange(deb - 13, fin, 60.0): b = min(fin, a + 60.0); G.bande((FOND_S - 0.2, float(a)), (FOND_S - 0.2, float(b)), 0, 9.5, 'lisiere', [0.55, 0.58, 0.46], (-1, 0, 0), u0=float(a) % 20); G.bande((33.6, float(a)), (33.6, float(b)), 0, 1.5, 'haie', [0.72, 0.74, 0.58], (-1, 0, 0), u0=float(a) % 12)
+        # T504 : les 60 premiers mètres restent sous le mur du jardin ; de la place, la toile de fond s'y voyait par la tranche
+        for a in np.arange(deb - 13, fin, 60.0): b = min(fin, a + 60.0); G.bande((FOND_S - 0.2, float(a)), (FOND_S - 0.2, float(b)), 0, 4.4 if self.ouest and a < deb else 9.5, 'lisiere', [0.55, 0.58, 0.46], (-1, 0, 0), u0=float(a) % 20); G.bande((33.6, float(a)), (33.6, float(b)), 0, 1.5, 'haie', [0.72, 0.74, 0.58], (-1, 0, 0), u0=float(a) % 12)
 
     def mobilier(self):
         F = self.F; P = [tuple(e['p']) for e in self.d['lampes'] if 'p' in e and 1.5 < e['p'][0] < 24 and self.y0 + 4 < e['p'][1] < self.y1 - 4]

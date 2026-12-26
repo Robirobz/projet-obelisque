@@ -170,7 +170,7 @@ class Quais:
         X = [a] + [p[0] for p in MUR if a + 1 < p[0] < b - 1] + [b]; L = [(x, float(interp(MUR, x))) for x in X]; bout = (X[-1] + 2.5 if b < 795 else b)
         for p, q in zip(L, L[1:]): F = RU.Pan(J(*p), J(*q)); P.terrasse(F, relief, portes=[x - p[0] for x in (412.0,) if p[0] < x < q[0]])
         if P is self.P: [self.cloison((p[0], p[1] + 0.12), (bout if q[0] == b else q[0], q[1] + 0.12), 0.3, 'zone-terrasse', 5.6) for p, q in zip(L, L[1:])]
-        G.bande(J(b, float(interp(MUR, b)) + 9.5), J(a, float(interp(MUR, a)) + 9.5), 4.3, 5.9, 'haie', [0.62, 0.66, 0.5], (1, 0, 0)); G.bande(J(b, float(interp(MUR, b)) + 26.0), J(a, float(interp(MUR, a)) + 26.0), 3.6, 12.0, 'lisiere', [0.55, 0.58, 0.46], (1, 0, 0))
+        G.bande(J(b, float(interp(MUR, b)) + 9.5), J(a, float(interp(MUR, a)) + 9.5), 4.3, 5.9, 'haie', [0.62, 0.66, 0.5], (1, 0, 0)); c = max(a, 165.0); G.bande(J(b, float(interp(MUR, b)) + 26.0), J(c, float(interp(MUR, c)) + 26.0), 3.6, 12.0, 'lisiere', [0.55, 0.58, 0.46], (1, 0, 0))     # de la place, ses 60 premiers mètres se voyaient par la tranche (T504)
         for k, x in enumerate(np.arange(a + 3, b, 7.5)):
             for dy, r in ((6.4, 0), (18.5, 1)):
                 if r and (k % 2 or 128 < x < 240): continue
