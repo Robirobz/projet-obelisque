@@ -1,11 +1,13 @@
 // Carte du joueur (T471) : positions justes, lieux du catalogue tous dessinés et nommés, rien de secret, et rien ne tourne une fois fermée.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ZONES, type ZoneCat } from '@shared/zones';
-import { HORS_JEU } from '@shared/lieux';
+import * as Lieux from '@shared/lieux';
 import { CABINES } from '@shared/passage';
 import { BORDS, cadrer, coins, corps, decoder, entre, lieux, placer, SIGNES, surLieu, versAngle, versNord, type Nom, type Pt, type Vue } from '../src/jeu/carte-plan';
 import { REPERES } from '../src/jeu/carte-data';
 
+// T455 : le catalogue n'écrit cette liste que si un lieu attend encore ; aucun depuis l'ouverture d'`augustin`
+const HORS_JEU = (Lieux as { HORS_JEU?: ZoneCat[] }).HORS_JEU ?? [];
 const page = Object.values(import.meta.glob('../index.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>)[0];
 const passage = Object.values(import.meta.glob('../src/jeu/passage.ts', { query: '?raw', import: 'default', eager: true }) as Record<string, string>)[0];
 const dedans = (p: Pt[], [e, n]: Pt): boolean => {
@@ -62,7 +64,7 @@ describe('les lieux viennent du catalogue', () => {
   });
   it('les lieux bâtis mais pas encore ouverts entreront sans retouche : tous nommés à l\'ouverture', () => {
     const { L, v } = ouverture([...ZONES, ...HORS_JEU], 667, 375), P = placer(tri(L), v, large, new Map(), (e, n) => surLieu(L, e, n)).map(p => p.nom.t);
-    for (const z of HORS_JEU) for (const n of z.carte.noms) expect(P).toContain(n[0]);
+    for (const z of [...HORS_JEU, ...ZONES.filter(q => q.nom === 'augustin')]) for (const n of z.carte.noms) expect(P).toContain(n[0]);
     expect(surLieu(lieux(ZONES), ...versNord(-588, 930))).toBe(ZONES.some(z => z.nom === 'augustin'));
   });
   it('une zone que le serveur ne connaît pas encore reste fermée', () => {
