@@ -25,12 +25,13 @@ vi.mock('../src/jeu/voiture', () => ({ mode: 'foot', driving: -1, carFree: () =>
 vi.mock('../src/jeu/looping', () => ({ enLAir: () => false, entreLooping: rien, looping: () => false }));
 vi.mock('../src/jeu/explosions', () => ({ crash: rien, derive: () => 0, enVrille: () => false, horsService: () => false, obstacle: rien, parkedHit: () => -1, reglages: () => M.cfg, stepEpaves: rien, tonneau: rien, vrille: rien, heurt: {}, FIXE: 0, MOBILIER: 1 }));
 vi.mock('../src/jeu/reseau', () => ({ get remotes() { return H.remotes; }, simulated: () => true }));
-vi.mock('../src/jeu/foule', () => ({ promote: () => -1, promoteFor: rien, promoGo: rien, specSkip: () => true, stepConcert: rien }));
+vi.mock('../src/jeu/foule', () => ({ promote: () => -1, promoteFor: rien, promoGo: rien, specSkip: () => true, specSkipEnf: () => true, stepConcert: rien }));
 vi.mock('../src/jeu/actions', () => ({ touchesActions: rien, pasActions: rien }));
 vi.mock('../src/jeu/passage', () => ({ stepPassage: () => false }));
 vi.mock('../src/jeu/elephants', () => ({ placerElephants: rien, stepElephants: rien }));
 vi.mock('../src/jeu/noel', async () => { const { foot } = await import('../src/tuning'); return { garerCirculation: rien, gelee: () => false, marche: () => foot, pasGlisse: rien, patiner: rien, retenir: rien }; });
 vi.mock('../src/jeu/biathlon', () => ({ enTir: () => false, stepBiathlon: rien }));
+vi.mock('../src/jeu/stade', () => ({ guider: () => false, pasStade: rien }));
 vi.mock('../src/jeu/emoticones', () => ({ npcReact: rien }));
 vi.mock('../src/decor/noel', () => ({ enNoel: () => true }));
 vi.mock('../src/personnages/sosies', () => ({ sosieFile: () => false, sosieGroupe: () => false }));

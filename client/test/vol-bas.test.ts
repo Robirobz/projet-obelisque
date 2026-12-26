@@ -8,7 +8,7 @@ import { makeWalker, WALKER_R } from '@shared/walker';
 import { makeLap } from '@shared/lap';
 
 const H = vi.hoisted(() => ({ mode: 'foot' as 'car' | 'foot', gaz: 0, volant: 0, sursauts: [] as number[] }));
-const M = vi.hoisted(() => ({}) as Record<string, any>);
+const M = vi.hoisted(() => ({ world: { props: [] } }) as Record<string, any>);
 const rien = vi.hoisted(() => () => {});
 vi.mock('../src/jeu/monde', () => new Proxy(M, { has: () => true, get: (o, k) => (k === 'then' ? undefined : o[k as string]) }));
 vi.mock('../src/jeu/pnj', () => ({ huggable: () => false, stepNpcs: rien }));
@@ -17,6 +17,7 @@ vi.mock('../src/jeu/looping', () => ({ enLAir: () => false, entreLooping: rien, 
 vi.mock('../src/jeu/elephants', () => ({ placerElephants: rien, stepElephants: rien }));
 vi.mock('../src/jeu/noel', async () => { const { foot } = await import('../src/tuning'); return { garerCirculation: rien, gelee: () => false, marche: () => foot, pasGlisse: rien, patiner: rien, retenir: rien }; });
 vi.mock('../src/jeu/biathlon', () => ({ enTir: () => false, stepBiathlon: rien }));
+vi.mock('../src/jeu/stade', () => ({ guider: () => false, pasStade: rien }));
 // l'escalade (T56) coupée : seul le vol est en jeu
 vi.mock('../src/jeu/escalade', () => ({ annoncerGrimpe: rien, escalader: () => false, grimpeurs: undefined, enChemin: () => false, majEntour: rien, garde: rien, niveauDistant: () => true, pasDe: () => undefined }));
 vi.mock('../src/jeu/emoticones', () => ({ npcReact: rien }));
@@ -27,7 +28,7 @@ vi.mock('../src/jeu/plaquage', async () => {
 });
 vi.mock('../src/jeu/explosions', () => ({ crash: rien, derive: () => 0, enVrille: () => false, horsService: () => false, obstacle: rien, parkedHit: () => -1, reglages: () => M.cfg, stepEpaves: rien, tonneau: rien, vrille: rien }));
 vi.mock('../src/jeu/reseau', () => ({ remotes: [], simulated: () => true }));
-vi.mock('../src/jeu/foule', () => ({ promote: rien, specSkip: () => true, stepConcert: rien }));
+vi.mock('../src/jeu/foule', () => ({ promote: rien, specSkip: () => true, specSkipEnf: () => true, stepConcert: rien }));
 vi.mock('../src/jeu/actions', () => ({ touchesActions: rien, pasActions: rien }));
 vi.mock('../src/jeu/passage', () => ({ stepPassage: () => false }));
 vi.mock('../src/people', () => ({ ACT_TAKE: 1 }));
