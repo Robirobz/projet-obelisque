@@ -7205,3 +7205,10 @@ Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à 
 - `tools/lieux/commun/enseignes_rue.py` : alphabet au trait et 32 enseignes. Aucun paquet reconstruit, aucun code du jeu changé.
 - Essai jetable de trois devantures rue Tronchet, à la caméra du jeu, rendu logiciel : 835 triangles posés, 1 227 ôtés, 3 maillages.
 - Non vérifié : noms à l'INPI, temps d'image, façades marquées « non vue », tout sur un vrai iPhone.
+
+## T490 (Louvre) — Fusion avec `main` : Champs-Élysées et Louvre ensemble (26 déc., builder-gameplay)
+
+- **Niveaux du serveur** : `augustin` 6, `champs` 7, lieux du Louvre et des quais 8 (`carrousel`, `louvre`, `carree`, et hors jeu `rivoli`, `rohan`, `quai`, `galerie`). `ZONES_PROTO` 8 : à redéployer.
+- **Plafond commun de 25 Mo de `main` non repris** (propriétaire, 26 déc.), une limite par lieu : `champs` 1 920 360 octets, 1 433 100 en gzip ; `augustin` 1 954 192 et 1 459 727 (limites 2 097 152 et 1 600 000).
+- **Appels de la place** : la réunion simple des deux branches et des quais coûtait jusqu'à 6 appels de plus que `main`. `lieux-loin` (`decor/ville-lieux.ts`) dessine en un appel les cinq pièces lointaines que des lieux remplacent ; `champs-massifs` est écarté par le champ. Compté sans navigateur dans 352 vues (11 places, 16 caps, jour et nuit), contre `main` : de -3 à +1 appel dans 348 vues, +2 dans quatre (coin sud-est, vers la porte du quai) ; au plus 98 des deux côtés ; au plus 271 178 triangles contre 273 452, aucune vue n'en gagne.
+- `fenetre.ts` : une suite de blocs n'enjambe plus une partie qui ne se dessine pas (sinon un petit trou bouché redessinait une pièce remplacée).

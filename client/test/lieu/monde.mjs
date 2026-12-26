@@ -65,8 +65,8 @@ export function place() {
     noms = new Set();
     for (const s of [scene, d.scene]) { s.updateMatrixWorld(true); s.traverse(o => {
       noms.add(o.name);
-      // le panorama peint n'est pas une pièce posée au sol
-      if (!o.isMesh || o.isInstancedMesh || o.name === 'lointain-panorama') return;
+      // le panorama peint n'est pas une pièce posée au sol ; `lieux-loin` redit les pièces remplaçables, déjà là sous leur nom
+      if (!o.isMesh || o.isInstancedMesh || o.name === 'lointain-panorama' || o.name === 'lieux-loin') return;
       pieces.push({ nom: o.name, geo: o.matrixWorld.equals(new THREE.Matrix4()) ? o.geometry : o.geometry.clone().applyMatrix4(o.matrixWorld) });
     }); }
   } finally { Object.assign(globalThis, avant); }
