@@ -7,6 +7,7 @@ export const EXCEPTIONS = [
   // T454 : hors du jeu ; à retirer au raccord, quand l'aire du boulevard ira jusqu'à cette porte
   { zone: 'augustin', regle: 'catalogue', max: 1, raison: 'sa porte est 67 m à l\'ouest du carrefour de la rue Tronchet, où l\'aire de `haussmann` ne va pas encore' },
   { zone: 'louvre', regle: 'vie-autos', max: 4, raison: 'la cour Napoléon est à pied : voitures garées sur la place du Carrousel seulement, les deux premiers cinquièmes' },
-  // T497 : hors du jeu ; ligne à retirer quand `carrousel` (T496) est au catalogue et que la fiche reprend `parent`
-  { zone: 'louvre', regle: 'catalogue', max: 1, raison: 'son parent `carrousel` n\'est pas encore écrit' },
+  { zone: 'louvre', regle: 'raccord', max: 100, raison: 'le Louvre lointain (T495) n\'a ni terrasse ni pyramides et suit l\'axe du jeu, pas celui du palais (5°) ; `carrousel`, d\'où l\'on vient, le cache déjà' },
+  // T498 : hors du jeu ; à retirer au raccord (T499), quand `louvre` dessinera le pavillon côté Napoléon
+  { zone: 'carree', regle: 'raccord', max: 100, raison: 'un seul tronçon comparé : le flanc du pavillon de l\'Horloge du Louvre lointain (T495) n\'a pas de pendant dans ce paquet, qui ne le bâtit que côté cour' },
 ];

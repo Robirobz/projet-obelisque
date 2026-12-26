@@ -6856,15 +6856,6 @@ Photos : planches et `sources.md` dans `planches/louvre-ref/` du bac à sable de
 
 **Pièges.** Une aire est rétrécie du rayon du marcheur boîte par boîte : deux boîtes qui se touchent laissent une fente, il faut qu'elles se recouvrent. Dans une feuille de sol à 0,3 m par point, des joints foncés de 0,3 m deviennent un grillage flou : laissés à la texture de près. `sansPlace` n'agit que dans une chaîne.
 
-**Mesures.** 1 046 696 octets, 30 766 triangles fixes et 35 638 au pire, 19 appels, textures 14,0 Mio. Vue entière à la caméra de jeu : 22 à 41 appels, 50 000 à 78 000 triangles ; 82 appels et 191 560 triangles vers l'ouest depuis le bassin, tant que le lieu n'a pas de parent (la place reste dessinée). Temps d'image : non mesuré. iPhone : non vérifié.
-## T495 : le Louvre lointain, à part et au relevé (26 déc.)
+**Horloge.** Face ouest aux cotes de `cour_carree.py` : attique à cadran (20,2 à 24,4 m), étage à trois baies jusqu'à 31 m, fronton ; dôme (31 à 40,6 m, crête 42,1) et fond du passage dans deux maillages à part que `carree` remplacera.
 
-- `lointain-ville` 8 490 → 6 080 triangles ; `louvre-loin` 6 082, `louvre-massifs` 65 images (25 anciennes, 40 des carrés du Carrousel) ; `tuileries-loin` et `lointain-royale` inchangés.
-- Reste de la ville comparé triangle à triangle (position et couleur) à la version d'avant : aucun écart hors de l'est du jardin et de la rue de Rivoli ; les images d'arbres de la ville et du jardin sont les mêmes, à l'identique. Les 28 tirages par côté des anciennes ailes sont consommés ; les îlots de Rivoli sont glissés de 12,4 m sans changer de dimensions (`ilot` tire selon ses longueurs).
-- Emprises lues dans le relevé brut du palais : aile de Marsan y 134–164 (x 827–951), Rohan y 142–164 (x 951–1091), Grande Galerie inclinée de 5°, cour u −91 à +121.
-- Captures à la caméra de jeu, avant et après : 68 → 70 appels à l'obélisque vers l'est, 41 → 43 à la grille, 50 → 52 (400 ; 0), 36 → 38 (585 ; 0), 31 → 33 (585 ; 140) ; 77 et 94 inchangés vers l'ouest et le sud. Triangles, mêmes caméras fixes : +3 780 (arc) à +5 040 (Marsan).
-- Trouvé en route : au pied du mur du jardin (x < 160) et derrière la clôture (y 158 à 168,5), l'ancienne chaussée cachait un sol manquant ; comblé. Deux pavillons dans le plan du pignon de leur aile scintillaient : décalés de 1 m.
-- Test périmé remplacé : « la chaussée ne couvre pas le jardin ouvert » lisait le texte du source, il mesure maintenant le maillage.
-- Premier `--fast` rouge : la vue de nuit (-70 ; -30) dépassait le plafond de T432 (204 608 pour 201 600). Plafond gardé : baies et plates-bandes ne sont dessinées qu'à partir de x = 200 (marge 6 m) ; quatre vues de nuit 207 009, 217 689, 200 260, 223 564, sous leurs plafonds.
-- Page : 4 113 345 → 4 119 995 octets (+6 650). Aucune texture, aucun programme : le matériau de la ville et celui des images d'arbres.
-- Non lancés : `lointain`, `tuileries` en navigateur, `nuit`, `regression`, `perf`, `ab`. La nuit a été regardée en deux captures ; Noël seulement par `t435.test.ts` (couleurs recuites).
+**Mesures.** 1 051 544 octets, 35 953 triangles au pire, 21 appels, textures 14,0 Mio. Vue entière à la caméra de jeu : 22 à 44 appels, 50 000 à 78 000 triangles. Avant que `parent` soit dans la fiche, le regard vers l'ouest dessinait aussi la place (82 appels, 191 560 triangles) ; à remesurer au raccord, où `sansPlace` agit. Temps d'image : non mesuré. iPhone : non vérifié.

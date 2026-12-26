@@ -33,6 +33,11 @@ def construire(nom, fiche):
     return Louvre(nom, fiche, json.load(open(f, encoding='utf-8'))).rendre()
 
 
+def axe(d, l=0.0):
+    """Point du pavillon de l'Horloge : `d` m derrière son front, `l` vers le nord, sur l'axe commun avec la cour Carrée (6,76°, soit 1,76 de plus que ce palais)."""
+    a = math.radians(1.76); return 125.6 + d * math.cos(a) - l * math.sin(a), 1.0 + d * math.sin(a) + l * math.cos(a)
+
+
 def arc(c, r, a0, a1, n): return [(c[0] + r * math.cos(math.radians(a0 + (a1 - a0) * k / n)), c[1] + r * math.sin(math.radians(a0 + (a1 - a0) * k / n))) for k in range(n + 1)]
 
 
@@ -55,7 +60,7 @@ def borne(m): m.bloc(-0.3, -0.3, 0.3, 0.3, 0, 0.55, GRANIT_C, 'snoe'); m.plan([(
 class Louvre:
     def __init__(self, nom, fiche, d):
         self.nom, self.fiche, self.st, self.d = nom, fiche, fiche['paquet']['style'], d; self.rl = RepereLieu(*self.st['repere'])
-        self.O = SL.Occulteurs(); self.P = PA.Palais(self.O); self.F = ReliefRenvoi(self.O, (1, 1, 1), (2.0, 1.75, 1.45), 0.4); self.V = PY.Verre(); self.G = Maille({'position': 3, 'normal': 3, 'color': 3, 'uv': 2})
+        self.O = SL.Occulteurs(); self.P, self.L = PA.Palais(self.O), PA.Palais(self.O); self.L.ombre = self.L.dos; self.F = ReliefRenvoi(self.O, (1, 1, 1), (2.0, 1.75, 1.45), 0.4); self.V = PY.Verre(); self.G = Maille({'position': 3, 'normal': 3, 'color': 3, 'uv': 2})
         self.solides, self.ombres, self.aretes, self.traits, self.dalles = [], [], [], [], []
 
     def solide(self, x, y, hw, hh, tag, z, ca=None, sa=None): self.solides.append(dict(x=x, y=y, hw=hw, hh=hh, tag=tag, z=z, **({} if ca is None else dict(ca=ca, sa=sa))))
@@ -77,8 +82,8 @@ class Louvre:
         P.pavillon_angle(-88, 63.0, -67, 84.5, 'SO'); P.pavillon_angle(-88, -85.0, -67, -64.0, 'NO'); [P.flancs(q, X(-67), X(-67), -5, 0) for q in (N, S)]
         P.pavillon_angle(97, 58.6, 112.2, 74, 'Soe', 8.5, False); P.pavillon_angle(105, -74.6, 118.4, -59.2, 'Noe', 8.5, False)
         # aile Sully, de part et d'autre du pavillon de l'Horloge ; elle est tournée de trois à quatre degrés
-        E1, E2 = F((125.2, 63.3), (128.4, 12.5), (0, 0)), F((128.4, -12.5), (131.4, -64.3), (0, 0)); P.aile(E1, 0.6, E1.L, debut=False, fin=False); P.aile(E2, 0, E2.L - 0.6, debut=False, fin=False)
-        H = F((125.6, 12.5), (125.6, -12.5), (0, 0)); self.horloge(H)
+        E1, E2 = F((125.2, 63.3), (128.4, 12.5), (0, 0)), F((128.33, -11.3), (131.4, -64.3), (0, 0)); P.aile(E1, 0.6, E1.L, debut=False, fin=False); P.aile(E2, 0, E2.L - 0.6, debut=False, fin=False)
+        H = F(axe(0, 12.5), axe(0, -12.5), (0, 0)); self.horloge(H)
         # ailes de la place du Carrousel : arcades vers la cour, longues ailes au nord et au sud
         for a, b in (((-88, 84.5), (-88, V_NORD + 1)), ((-88, -85), (-88, V_SUD))): Q = F(a, b, (-140, 0)); P.aile(Q, 0, Q.L, debut=False, fin=False)
         # sud : guichets du Carrousel (trois arches) entre deux pavillons à lanternon
@@ -99,10 +104,15 @@ class Louvre:
 
     def horloge(self, F):
         """Pavillon de l'Horloge côté cour Napoléon : le plus haut, ses trois passages voûtés ; celui du milieu mène à la cour Carrée."""
-        P = self.P; P.pavillon_dome(F, 0, F.L, 6.0, 20.0, 1.5, perce=1); c = F.L / 2
-        # le passage : sa voûte derrière la baie du milieu (à jour), le jour de la cour Carrée au bout
-        for k in (-1, 1): [P.flanc(F, c + 2.6 * k, -0.7 - 6.4 * i, -0.7 - 6.4 * (i + 1), 0, 5.6, -k, 'nu', (0, 0, 1, 1), 'dos') for i in range(3)]
-        P.plat(F, c - 2.6, c + 2.6, -20, -0.7, 5.6, -1, 'sombre', lum='dos'); P.pan(F, c - 2.6, 0, c + 2.6, 5.6, -19.9, 'dehors', (0.25, 0.02, 0.6, 0.72), 'dos')
+        P, L = self.P, self.L; c = F.L / 2; P.pavillon_dome(F, 0, F.L, 6.0, 9.6, 1.6, perce=1, attique=4.2)
+        # cadran de l'horloge au milieu de l'attique
+        for r, d, q in ((1.12, 0.06, (150, 120, 58)), (0.92, 0.09, (226, 220, 200))):
+            C = [F.P(c + r * math.cos(math.pi * k / 6), 22.2 + r * math.sin(math.pi * k / 6), d) for k in range(13)]; O = F.P(c, 22.2, d); [self.F.plan([O, C[k], C[k + 1], C[k + 2]], q, F.v(0, 1)) for k in range(0, 12, 2)]
+        for x, z in ((0.45, 0.2), (-0.1, 0.72)): e = math.hypot(x, z) / 0.05; self.F.plan([F.P(c + z / e, 22.2 - x / e, 0.12), F.P(c - z / e, 22.2 + x / e, 0.12), F.P(c + x - z / e, 22.2 + z + x / e, 0.12), F.P(c + x + z / e, 22.2 + z - x / e, 0.12)], (40, 40, 40), F.v(0, 1))
+        # la baie du milieu est à jour ; ce qui la suit (voûte, jour au bout) et le dôme sont dans un maillage à part, que `carree` remplace
+        for k in (-1, 1): P.flanc(F, c + 2.42 * k, -0.7, -2.9, 0, 5.6, -k, 'nu', (0, 0, 0.44, 1), 'dos'); [L.flanc(F, c + 2.42 * k, -2.9 - 5.7 * i, -2.9 - 5.7 * (i + 1), 0, 5.6, -k, 'nu', (0, 0, 1, 1), 'dos') for i in range(3)]
+        P.plat(F, c - 2.42, c + 2.42, -2.9, -0.7, 5.6, -1, 'sombre', lum='dos'); L.plat(F, c - 2.42, c + 2.42, -20, -2.9, 5.6, -1, 'sombre', lum='dos'); L.pan(F, c - 2.42, 0, c + 2.42, 5.6, -19.9, 'dehors', (0.25, 0.02, 0.6, 0.72), 'dos')
+        L.dome_horloge(F, c, -16.76)
 
     # --------------------------------------------------------------- plan du sol
     def plan(self):
@@ -218,10 +228,10 @@ class Louvre:
         B = [[-179.0, -58, e, 61.6], [-159.0, -125.9, e, -55], [-149.0, 59, e, V_NORD - 0.4], [-149.0, 116, -138, 129.2], [-143, 116, -128.9, 128.4], [-155.0, V_SUD + 0.35, -120.0, -121], [-108.8, V_SUD + 0.6, -88.65, -121], [-95, -58.4, 124.2, 58.0], [-95, V_SUD + 0.6, -88.65, -86.4], [-95, 85.9, -88.65, V_NORD - 0.4]]
         # chaque creux d'aile entre deux pavillons, chaque retrait d'un pavillon entre ses colonnes (elles avancent de 1,24 m)
         for u0, u1, n, s in ((-92, -60, 61.6, -62.6), (-90.0, -81.8, 62.7, -63.95), (-73.2, -60, 62.6, -63.6), (-66.7, -13.6, 62.7, -63.7), (-20, -8.9, 59.8, -61.6), (8.9, 20, 59.8, -61.6), (-13.5, 13.5, 58.8, -60.6)): B += [[u0, 50, u1, n], [u0, s, u1, -50]]
-        B += [[13.6, 50, 96.7, 62.7], [112.7, 48, 120.0, 62.8], [119, 48, 122.8, 62.4], [13.6, -63.7, 104.7, -50], [118.7, -63.4, 128.4, -48], [127, -63.8, 130.4, -50], [96, 48, 113.4, 58.25], [104, -58.8, 119.4, -48], [112, 8.8, 125.2, 14.5], [112, -14.5, 125.2, -8.8]] + [[-98, a, -88.2, b] for a, b in ((56, 69.4), (78.0, 90), (-69.6, -56), (-90, -79.0))]
-        for a, b in (((125.2, 63.3), (128.4, 12.5)), ((128.4, -12.5), (131.4, -64.3))):
-            L = math.dist(a, b); r = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])) + 90; m = ((a[0] + b[0]) / 2 - 6.6, (a[1] + b[1]) / 2 - 0.2); B.append([m[0] - 6, m[1] - L / 2 + (0.8 if b[1] < 0 else 0.1), m[0] + 6, m[1] + L / 2 - (0.6 if a[1] > 0 else 0.1), r])
-        B += [[c - r, FIN_S, c + r, V_SUD + 4] for c, r, _ in SUD] + [[c - r, V_NORD - 4, c + r, FIN_N] for c, r, _ in NORD] + [[118.0, -1.25, 127.9, 1.25]]
+        B += [[13.6, 50, 96.7, 62.7], [112.7, 48, 120.0, 62.8], [119, 48, 122.8, 62.4], [13.6, -63.7, 104.7, -50], [118.7, -63.4, 128.4, -48], [127, -63.8, 130.4, -50], [96, 48, 113.4, 58.25], [104, -58.8, 119.4, -48], [112, 8.8, 124.7, 14.6], [112, -13, 125.45, -8.2], [112, -9.4, 124.7, -2]] + [[-98, a, -88.2, b] for a, b in ((56, 69.4), (78.0, 90), (-69.6, -56), (-90, -79.0))]
+        for a, b in (((125.2, 63.3), (128.4, 12.5)), ((128.33, -11.3), (131.4, -64.3))):
+            L = math.dist(a, b); r = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])) + 90; m = ((a[0] + b[0]) / 2 - 6.6, (a[1] + b[1]) / 2 - 0.2); B.append([m[0] - 6, m[1] - L / 2 + (0.8 if b[1] < 0 else 1.1), m[0] + 6, m[1] + L / 2 - (0.6 if a[1] > 0 else 0.4), r])
+        B += [[c - r, FIN_S, c + r, V_SUD + 4] for c, r, _ in SUD] + [[c - r, V_NORD - 4, c + r, FIN_N] for c, r, _ in NORD] + [[118.02, -0.72, 131.48, 2.68, 1.76]]
         # la porte est droite dans le repère du jeu
         c = self.fiche['catalogue']; self.porte = self.rl.lieu(c['x'], c['y']); x, y = self.rl.lieu(c['x'] + 8.0, c['y']); B.append([x - 11, y - g, x + 11, y + g, -math.degrees(self.rl.a)]); return B
 
@@ -242,7 +252,7 @@ class Louvre:
         mailles, textures, mats = SL.rendre_sol(nom, self.Fe, sol, self.aretes, self.traits); mats[0]['sel'] = self.st.get('sel', 1)
         for base, mat, m, coupe in (('mur', 'z-palais', P.soleil, -86.0), ('mur-dos', 'z-palais-dos', P.dos, -86.0), ('mur-ombre', 'z-palais-ombre', P.ombre, None)):
             for q, e in zip(('-place', '-cour'), trancher(m, 'x', coupe)) if coupe else (('', m),): mailles.append(dict(nom='%s-%s%s' % (nom, base, q), mat=mat, m=e))
-        textures += PA.textures(); mats += PA.mats()
+        textures += PA.textures(); mats += PA.mats(); L = self.L; mailles += [dict(nom=nom + '-horloge', mat='z-palais', m=L.soleil), dict(nom=nom + '-horloge-dos', mat='z-palais-dos', m=L.dos)]
         mailles += [dict(nom=nom + '-pierre', mat='vcFlat', m=F), dict(nom=nom + '-haies', mat='z-haie', m=self.G)]; textures.append(PY.feuilles()); mats.append(dict(nom='z-haie', base='ajoure', tex={'map': 'haie'}))
         M, T, K = V.rendre(nom); mailles += M; textures += T; mats += K
         rond = lambda v: [round(q, 3) for q in v]; pose = lambda L, e=1.0: [v for x, y in L for v in (x, 0.1, -y, 0.0, e)]
@@ -253,7 +263,7 @@ class Louvre:
             if e['mat'] in ('z-chassis', 'z-ossature', 'nappe-eau'): e['m'].a.pop('normal', None); e['m'].attrs.pop('normal', None)
         for c in copies: c['poses'] = rond(rl.poses(c['poses']))
         c = self.fiche['catalogue']; q = lambda n, x, y, nx, ny, a, b: mailles.append(dict(nom=n, mat='vcFlat', m=self.barriere(x, y, nx, ny, a, b))); g = self.st['gorge']; k = (rl.c, rl.s)
-        q('porte', c['x'] - c['nx'] * 3.45, c['y'] - c['ny'] * 3.45, c['nx'], c['ny'], -g, g); x, y = rl.jeu(128.35, 0); q('porte-carree', x, y, *k, -2.5, 2.5)
+        q('porte', c['x'] - c['nx'] * 3.45, c['y'] - c['ny'] * 3.45, c['nx'], c['ny'], -g, g); x, y = rl.jeu(*axe(6.25)); a = math.radians(6.76); q('porte-carree', x, y, math.cos(a), math.sin(a), -2.4, 2.4)
         mailles = [e for e in mailles if e['m'].tri()]
         for e in mailles:
             e['plans'] = 1; pas = {'position': 256, 'normal': 64, 'uv': 4096, 'color': 256}

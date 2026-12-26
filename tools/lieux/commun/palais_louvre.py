@@ -342,10 +342,12 @@ class Palais:
 
     DOME = [(0.0, 1.0), (1.6, 0.995), (3.2, 0.96), (4.6, 0.9), (5.8, 0.81), (6.8, 0.7), (7.6, 0.56), (8.1, 0.42)]
 
-    def pavillon_dome(self, F, s0, s1, avance, prof, haut=0.0, baies=3, perce=None):
-        """Grand pavillon (Richelieu, Denon, Horloge) : façade à deux ordres, dernier étage à trois baies, fronton sculpté, dôme carré bombé, crête, souches."""
-        self.corps(F, s0, s1, baies, perce=perce); self.flancs(F, s0, s1, -avance, 0); c, w = (s0 + s1) / 2, baies * 5.0 / 2 + 1.2; z, h = CORNICHE, 5.0 + haut; b = z + h
-        self.plat(F, s0, s1, -prof, 0, z); e = 1.2
+    def pavillon_dome(self, F, s0, s1, avance, prof, haut=0.0, baies=3, perce=None, attique=0.0):
+        """Grand pavillon (Richelieu, Denon, Horloge) : façade à deux ordres, dernier étage à trois baies, fronton sculpté, dôme carré bombé, crête, souches.
+        `attique` : étage bas de toute la largeur sous le dernier ; le dôme est alors à part (`dome_horloge`)."""
+        self.corps(F, s0, s1, baies, perce=perce); self.flancs(F, s0, s1, -avance, 0); c, w = (s0 + s1) / 2, 9.3 if attique else baies * 5.0 / 2 + 1.2; z, h = CORNICHE + attique, 5.0 + haut; b = z + h
+        self.plat(F, s0, s1, -prof, 0, z); e = w - baies * 2.5
+        if attique: self.attique(F, s0, s1, CORNICHE, z, prof)
         for i in range(baies): self.baie(F, c - baies * 2.5 + 5 * i, 5.0, 'haut', z, b, 1.55, 3.45, 0.62 * h / 4.6, 2.7 * h / 4.6, True, 0.45, n=6)
         for s in (c - w, c + w - e): self.pan(F, s, z, s + e, b, 0, 'nu', (0, 0, 0.24, 1))
         self.boite(F, c - w, c + w, -prof + 1, 0, z, b, 'haut', faces='dg'); self.corniche(F, c - w, c + w, b - 0.6, b, 0.45)
@@ -355,10 +357,27 @@ class Palais:
         for k in (-1, 1):
             A, B, E = (c + k * (l + 0.45), b), (c, b + t + 0.15), 0.6; D = [(A, 0.0), (B, 0.0), (B, E), (A, E)]; self.face([F.P(q[0], q[1] + 0.5, d) for q, d in ((A, 0.55), (B, 0.55), (B, -2.5), (A, -2.5))], F.v(k * t, 0, l), [_uv('plomb', x, y) for x, y in ((0, 0), (1, 0), (1, 1), (0, 1))])
             self.face([F.P(A[0], A[1], 0.55), F.P(B[0], B[1], 0.55), F.P(B[0], B[1] + 0.5, 0.55), F.P(A[0], A[1] + 0.5, 0.55)], F.v(0, 1), [_uv('corniche', x, y) for x, y in ((0, 0), (1, 0), (1, 1), (0, 1))]); self.face([F.P(A[0], A[1], 0.55), F.P(B[0], B[1], 0.55), F.P(B[0], B[1], 0.05), F.P(A[0], A[1], 0.05)], F.v(-k * t, 0, -l), [_uv('corniche', x, y) for x, y in ((0, 0), (1, 0), (1, 0.2), (0, 0.2))])
+        if attique: return b
         cd, hd = -prof / 2 - 0.4, prof / 2 - 0.9; self.toit(F, c, cd, w - 0.3, hd, b, self.DOME); k = self.DOME[-1][1]; zt = b + self.DOME[-1][0]
         self.boite(F, c - (w - 0.3) * k, c + (w - 0.3) * k, cd - hd * k, cd + hd * k, zt, zt + 1.3, 'plomb', 2.3, 'adgr'); self.plat(F, c - (w - 0.3) * k, c + (w - 0.3) * k, cd - hd * k, cd + hd * k, zt + 1.3, 1, 'plomb')
         for s in (c - w + 0.4, c + w - 2.6): self.bloc(F, s, s + 2.2, cd - 0.9, cd + 0.9, b, b + 10.4, 'souche', dos=True); self.bloc(F, s - 0.25, s + 2.45, cd - 1.15, cd + 1.15, b + 9.6, b + 10.2, 'corniche', (0, 0, 0.5, 1), dos=True)
         return b
+
+    def attique(self, F, s0, s1, za, zb, prof):
+        """Étage bas du pavillon de l'Horloge : petites fenêtres de part et d'autre du cadran (posé par le lieu), corniche."""
+        n = round((s1 - s0) / 5); w = (s1 - s0) / n; m = (zb - za) / 4.6
+        for i in range(n):
+            if i == n // 2: self.pan(F, s0 + i * w, za, s0 + (i + 1) * w, zb, 0, 'nu', (0, 0, 1, m))
+            else: self.baie(F, s0 + i * w, w, 'haut', za, zb, 1.55, 3.45, 0.62 * m, 2.7 * m, True, 0.45, n=4)
+        self.flancs(F, s0, s1, -prof, 0, za, zb); self.corniche(F, s0, s1, zb - 0.5, zb, 0.35)
+
+    def dome_horloge(self, F, c, cd):
+        """Souche, dôme carré (31 à 40,6 m), terrasse à crête et cheminées du pavillon de l'Horloge, aux cotes de `cour_carree.py` : la même
+        silhouette, tant que le paquet `carree` n'est pas dessiné. `cd` : profondeur du milieu du dôme derrière le front."""
+        hs, hd = 9.2, 8.4; N = 6; self.boite(F, c - 9.3, c + 9.3, cd - hd, cd + hd + 0.3, CORNICHE, 31.0, 'nu', faces='dgr'); self.corniche(F, c - 9.3, c + 9.3, 30.4, 31.0, 0.45)
+        k = lambda i: 0.42 + 0.58 * math.cos(math.pi / 2 * i / N) ** 0.9; self.toit(F, c, cd, hs, hd, 31.0, [(9.6 * math.sin(math.pi / 2 * i / N), k(i)) for i in range(N + 1)])
+        a, b = hs * 0.42 + 0.3, hd * 0.42 + 0.3; self.boite(F, c - a, c + a, cd - b, cd + b, 40.5, 42.1, 'plomb', 2.3, 'adgr'); self.plat(F, c - a, c + a, cd - b, cd + b, 41.2, 1, 'plomb')
+        for s in (c - 8.2, c + 8.2): self.bloc(F, s - 0.8, s + 0.8, cd - 1.6, cd + 1.6, 30.0, 39.6, 'souche', dos=True)
 
     def pavillon_angle(self, x0, y0, x1, y1, faces, haut=11.5, colonnes=True, lucarnes=True):
         """Pavillon carré à comble tronqué (Turgot, Mollien, Colbert, Daru). `faces` : 's', 'n', 'o', 'e' visibles, celles à façade ordonnée en majuscule."""
