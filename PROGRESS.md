@@ -6860,6 +6860,16 @@ Paquet `carrousel-v1.txt` : 1 304 028 octets (62 % de 2 Mo), 24 appels de dessin
 - **Vu et non corrigé** : un pointillé clair d'un pixel sur les dalles sous l'arc, selon l'angle ; il vient du shader commun du sol (cause non trouvée, B838).
 - Le cœur des massifs est peint au sol ; les arbres libres sont ceux de la place, sans essence propre.
 - Essai : `t496-carrousel.test.mjs` (baies et rampe libres, piles et marches solides, témoin sans l'arc, niveaux des œuvres).
+## T496, étape 2 : œuvres, massifs, ifs, relief, limite par lieu (26 déc.)
+
+- **Figures modelées** (`figures.py`) : maillage MakeHuman (CC0, dépôt `mpfb2`, dossier donné par `MPFB_DATA`), poses par direction d'os, déformation par quaternions duaux (pas de coude ni de genou pincé), chevelures, draperies, félins, centaure et roches en capsules fondues puis surface par cases traversées ; les triangles que rien ne voit sont ôtés avant réduction. 850 à 1 500 triangles, puis 170 à 290.
+- **Deux niveaux** : le noyau est le niveau léger, chaque sommet ramené sous la surface fine, cuit dans la pierre ou le mobilier (aucun appel) ; la figure fine a une portée de 30 m et rétrécit de 24 à 30 m. Un seul modèle par œuvre : trois au plus sont à portée à la fois.
+- **Règle `budget-appels`** : elle comptait un lot à portée comme toujours dessiné (62 appels) ; three.js n'émet aucun appel pour zéro copie. Un lot à portée ne compte plus que là où une copie est à portée, au pire endroit.
+- **Poids** : 2 095 884 octets au premier jet ; ramené à 1 766 040 par l'ordre des triangles (`scans.suite`), des pas plus larges sur les figures (4 mm, normales au 1/32), et une clarté du sol tenue le long des lignes (`_tenir`, écart au plus 6 sur 255).
+- **B838, cause** : le fondu qui ouvre un mur devant la caméra garde tout ce qui est à moins de 8 mm du sol (`DEVANT.ras`, T423, `client/src/decor/devant.ts`) ; le pied du mur effacé restait, d'où un pointillé d'un pixel à x = 956,6, plan de la face de l'arc, et non dans le shader du sol. Corrigé ici en posant les murs de l'arc et les socles à 1,6 cm du sol (à 1 cm il en restait quelques points). Le même trait peut se voir sous toute façade d'un autre lieu : la correction générale est dans `devant.ts` (garder seulement les faces tournées vers le haut), B846, non faite.
+- Les visiteurs devant les œuvres (`vie.gens`) ne se posent pas sur les pelouses, où sont presque tous les Maillol : 9 passants sur 150 dans le quatrième cinquième.
+- Sièges : inchangés, 210 (règle `vie-sieges`), aucun entre x 834 et 916, où OpenStreetMap n'en montre pas.
+
 ## T495 : le Louvre lointain, à part et au relevé (26 déc.)
 
 - `lointain-ville` 8 490 → 6 080 triangles ; `louvre-loin` 6 082, `louvre-massifs` 65 images (25 anciennes, 40 des carrés du Carrousel) ; `tuileries-loin` et `lointain-royale` inchangés.

@@ -14,7 +14,7 @@ More ground in the square's own frame (origin = obelisk), behind one exit of the
 - Pack `ZON1`: base64 text (the host refuses binaries) of size + zlib(JSON + arrays), fields `sim { aire, solides, trottoirs }, vie, tex, mats, mailles, inst`. `lirePaquet` refuses a damaged pack or another zone's or version's. Meshes are baked offline in the render frame (shadows, sun).
 - **Materials are the square's, textures the pack's:** a mesh names a square material, or a `mats` entry derived from one (`base, tex, coul, opac, uni`), so that **a zone links no new program**. The mesh carries exactly the attributes (same component counts) of the square's geometry with that material. The base is the original material, never its photo-pack variant (`hdBase`). A material the square draws only as instances may only be named by a pack model. A new base gets a `name` in the hub first.
 - Meshes are named `zone-<nom>-<name>`. Hub meshes and materials a zone names must keep their names (`decor.md`; `zones.test.mjs` reads them).
-- Trees: the square's (`inst` with `arbre`, or `arbre-loin` for the picture only) or a pack model; trees have no solid of their own. Hub trees inside a shown area are left out. `inst` poses are x, y, z, turn, scale in the render frame; `niveaux` `[[model, metres], …]` switch with 2 m of margin, `['', m]` and a mesh's `portee` shrink to nothing over the last fifth.
+- Trees: the square's (`inst` with `arbre`, or `arbre-loin`, the picture only) or a pack model; they have no solid of their own. Hub trees inside a shown area are left out. `inst` poses are x, y, z, turn, scale in the render frame; `niveaux` `[[model, metres], …]` switch with 2 m of margin, `['', m]` and a mesh's `portee` shrink to nothing over the last fifth.
 - **One zone at a time off the square** (two in a chain, below), one more only beside one that holds something movable (car, pedestrian, player); the player always gets in; **nothing teleports or vanishes in view** (`enVue`, `VUE_M` 150 m, a rule on the map, not on the camera's direction).
 - Life cycle (`cycle.ts`): loads within 60 m of the gate, or under 6 s away within 260 m; frees after 20 s beyond 150 m (`FERME_D`), never with the player beyond the square's edge nor with something movable inside; **a load always ends open or failed, then asked again** (T441: 20 s of game time without progress; rarer after 3). No zone loads at minimum sharpness, during a passage, at night festival, Christmas world or bench. A shared car left in a zone goes home after 60 s, out of view only.
 - **Cars behind a `pietons` zone (T494):** parked cars or another car door required; in the overlap cars belong to the car zone.
@@ -33,8 +33,8 @@ A zone with a `parent` opens from inside it (a tree); two loaded and two drawn a
 | Per zone | Limit |
 |---|---|
 | Start-up, page | unchanged; no request before the approach |
-| Pack download | 2 MB (2,097,152 bytes, `octetsMax`) |
-| Draw calls of the zone | 40 |
+| Pack, per place, no map total (owner, 26 Dec: loaded on approach) | file 2,097,152 bytes (`octetsMax`), 1,600,000 downloaded (gzip) |
+| Draw calls of the zone, worst spot (a lot with a `portee` counts only within it) | 40 |
 | Draw calls of any view, look back at the square included | 150 (owner, 25 Dec) |
 | Triangles of the zone, each copy at its level | 60,000 (the garden's test asks 58,500); whole view 350,000 |
 | Textures in graphics memory | 24 MB |
@@ -61,7 +61,6 @@ A zone with a `parent` opens from inside it (a tree); two loaded and two drawn a
 **Solids and what is drawn**
 - Water walked on (4,076 cells), hedges crossed: turned boxes follow the drawn outline, every segment has one, short ones too.
 - 340 invisible stops: walk the whole perimeter by script (flood fill): something drawn within 1.2 m of every stop, nothing drawn at 0.5 or 1 m height in a walkable cell.
-- "Invisible wall": a reviewer teleported into a solid: walk.
 
 **Trees and trunks**
 - Six-sided prisms filled the screen; tree pictures seen from below made a black ceiling: pack trunks on `bois-arbre`, smooth normals, clipped leaf curtains.
@@ -69,8 +68,9 @@ A zone with a `parent` opens from inside it (a tree); two loaded and two drawn a
 - Bark took three tries: hard-edged plates and long unbroken fissures; random tones per vertex smear, stacked courses read as scales.
 
 **Buildings, sculpture, furniture**
+- Bright dotted line under a dissolved wall (`DEVANT.ras` keeps the lowest 8 mm): start walls at 1.6 cm.
 - Flat dark shop fronts and boxy pavilions: real recesses (0.3 to 0.45 m), frames in relief (9 cm), cut-out bays with glazing on a second panel.
-- Statues like chess pieces, flowers like cones: swept sections with averaged normals (about 1,000 triangles) with a baked core far off; flowers as cut-out cards.
+- Statues like chess pieces, flowers like cones: about 1,000 triangles, smooth normals, a baked core inside for far off (`statues_carrousel.py`); flowers as cut-out cards.
 
 **Ground, colour, shade**
 - Stone in shade read slate blue: warm gain on a separate mesh (`RENVOI`); the wall material has no vertex colour. It must go out at night (`renvoyer`).
@@ -93,8 +93,8 @@ A zone with a `parent` opens from inside it (a tree); two loaded and two drawn a
 
 The place is a file, not code (`docs/lieux/fiche.md`; control: `controle.md`).
 
-0. Facts first: a details document like `docs/details-royale-tuileries.md`; raw downloads are never committed. Keep the OpenStreetMap credit. CC0 textures are fine; CC BY files and City of Paris data (ODbL) need no permission but a credit in `README.md` and on the start screen; other share-alike or non-commercial files: ask the owner first. No name, sign or poster.
-1. New place: `python3 tools/lieux/lieu.py <nom> --nouveau --cadre x0,x1,y0,y1 --porte x,y,nx,ny --releve` writes a draft `tools/lieux/<nom>/fiche.json` (survey, ground, buildings, street furniture). Then edit the fiche by hand (door, area, height, `vie.pelouses`).
+0. Facts first: a details document like `docs/details-royale-tuileries.md`; raw downloads are never committed. Keep the OpenStreetMap credit. Licences and credits: `CLAUDE.md` §3. No name, sign or poster.
+1. New place: `python3 tools/lieux/lieu.py <nom> --nouveau --cadre x0,x1,y0,y1 --porte x,y,nx,ny --releve` writes a draft `tools/lieux/<nom>/fiche.json` (survey, ground, buildings, street furniture). Then edit the fiche (door, area, height, `vie.pelouses`).
 2. Build: `python3 tools/lieux/lieu.py <nom>` writes the pack `client/public/zones/<nom>-v<n>.txt`, the generated `shared/lieux/<nom>.ts` and the report. After a fiche change outside the pack: `python3 tools/lieux/lieu.py --catalogue` (no survey). Bump `paquet.version` at each pack change.
 3. Never edit `shared/zones.ts` or `shared/lieux/` by hand: `shared/zones.ts` only gathers the generated entries (`ZONES`, `ROYALE_MURS`).
 4. Control from the first pack, before any detail pass: `node test/lieu.mjs <nom>` (from `client/`; no name means every zone). Its failing rules name the fix; a true accepted defect goes in `client/test/lieu/exceptions.mjs`.
@@ -114,7 +114,7 @@ The place is a file, not code (`docs/lieux/fiche.md`; control: `controle.md`).
 - `shared/`: `zones.ts` (gathers `ZONES`, area registry and queries; `ROYALE_MURS`), `lieux/` (generated per place: `<nom>.ts`, `index.ts`; never by hand), `world.ts` (`ouvrirZone`, `fermerZone`, gate), `walker.ts` (grid), `proto.ts` (`ZONES_PROTO`); `comportements/vie-zones.ts` (life), `comportements/assis.ts` (seated).
 - `client/src/zones/`: `zones.ts` (fetch, sliced build, orders, gate cue), `cycle.ts` (life cycle), `paquet.ts` (reader), `inst.ts` (copies and levels), `masque.ts` (hub trees hidden), `recul.ts` (distance), `ecran.ts` (walls), `camera-mur.ts`.
 - `client/src/jeu/`: `zones.ts`, `zones-mobiles.ts`, `vie-zones.ts`, `place-loin.ts`, `camera-mur.ts`. Elsewhere: `personnages/assis.ts` and `foule-assis.ts`, `decor/portail.ts`, `lointain.ts` (hub far scenery).
-- `tools/lieux/`: `lieu.py` (entry), `<nom>/fiche.json` and `empreinte.json`, `commun/` (shared: `volumes.py`, `maisons.py`, `facade_relief.py`, `croisee.py`, `gare.py`, `facade_gare.py`, `opera.py`, `vitrage.py`, `oeuvres.py`, `scans.py` (real sculptures, `docs/details-louvre-sculptures.md`), `mobilier_rue.py`, `mobilier_jardin.py`, `brouillon.py`, `raccord.py`, `voisin.py`, `fiches.py`).
+- `tools/lieux/`: `lieu.py` (entry), `<nom>/fiche.json` and `empreinte.json`, `commun/` (shared: `volumes.py`, `maisons.py`, `facade_relief.py`, `croisee.py`, `gare.py`, `facade_gare.py`, `opera.py`, `vitrage.py`, `oeuvres.py`, `scans.py` (real sculptures) and `figures.py` (posed ones: `docs/details-louvre-sculptures.md`), `mobilier_rue.py`, `mobilier_jardin.py`, `brouillon.py`, `raccord.py`, `voisin.py`, `fiches.py`).
 - `tools/map/`: `zones.py` (survey, area, pack writer), `zones_outils.py` (every zone: light, walls, ground, atlas), `zones_royale*.py` (`_facades`, `_eglise`, `_sculpture`, `_platanes`), `zones_tuileries*.py` (`_feuil`, `_statues`), `releves.py`; needs numpy and pillow.
 - `client/public/zones/` (generated packs), `server/index.ts` (`lieu`, `rappelerVoitures`), `deploy/publication.mjs`.
 
