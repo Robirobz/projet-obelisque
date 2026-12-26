@@ -216,7 +216,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B874 | (T505) Un arbre devant la caméra : son tronc s'ouvre, sa couronne reste en l'air (`devant.ts`, tout le jeu) | todo |
 | B870 | (T490) Louvre notables marked B870 in `tools/lieux/*/notables.json`: Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
 | B878 | T503 rest | todo |
-| B818 | (T481) Les bassins des Tuileries sont remplis de bandes de solides qui se chevauchent : un corps posé dedans (atterrissage au ballon, à vérifier) y reste, debout sur l'eau, le repoussement ayant un point fixe entre deux bandes | todo |
 | B818 | (T481) Bassins des Tuileries, bandes de solides qui se chevauchent : un corps posé dedans (ballon, à vérifier) reste debout sur l'eau | todo |
 
 ## For later: multiplayer and server deployment
