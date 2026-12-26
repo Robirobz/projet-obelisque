@@ -23,9 +23,9 @@ VERRE, BLANC, ZINC, ARDOISE = np.array([66, 72, 78.0]), np.array([226, 224, 214.
 PIECES, ZONES = {}, {}
 
 
-def preparer(lieu):
-    """Étagères à la plus grande échelle qui tient (même méthode que `atlas_louvre.ranger`)."""
-    PIECES.clear(); PIECES.update({**COMMUN, **PLUS.get(lieu, {})})
+def preparer(lieu, pieces=None):
+    """Étagères à la plus grande échelle qui tient (même méthode que `atlas_louvre.ranger`). `pieces` : les morceaux d'un autre lieu (T503)."""
+    PIECES.clear(); PIECES.update(pieces or {**COMMUN, **PLUS.get(lieu, {})})
     for k in range(120):
         e = 1.3 * 0.985 ** k; T = {n: (round(l * p * e / 4) * 4, round(h * p * e / 4) * 4) for n, (l, h, p) in PIECES.items()}; trous, bas, Z = [], 0, {}
         for n in sorted(T, key=lambda n: (-T[n][1], -T[n][0])):

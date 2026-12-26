@@ -17,15 +17,15 @@ const sommets = (n: string): number[][] => { const P = maille(n).geometry.attrib
 const louvre = sommets('louvre-loin'), ville = sommets('lointain-ville'), rue = sommets('rivoli-loin');
 /** Hauteur du premier obstacle au-dessus du point (x, y), à la verticale. */
 const rayon = new THREE.Raycaster();
-/** Triangles que `est-loin` envoie depuis (x, y) vers (dx, dy), par pièce : jardin, Louvre, Rivoli, quai (reconnues à leurs sommets). */
+/** Triangles que `lieux-loin` envoie depuis (x, y) vers (dx, dy), par pièce : jardin, Louvre, Rivoli, quai, Champs (reconnues à leurs sommets). */
 function envoyes(x: number, h: number, y: number, dx: number, dy: number): number[] {
-  const m = maille('est-loin'), g = m.geometry, vide = null as never, cam = new THREE.PerspectiveCamera(60, 2, 0.5, 1600); cam.position.set(x, h, -y); cam.lookAt(x + dx, h, -(y + dy)); cam.updateMatrixWorld();
-  const fins: number[] = []; for (const n of ['tuileries-loin', 'louvre-loin', 'rivoli-loin', 'quai-loin']) fins.push((fins[fins.length - 1] ?? 0) + maille(n).geometry.attributes.position.count);
+  const m = maille('lieux-loin'), g = m.geometry, vide = null as never, cam = new THREE.PerspectiveCamera(60, 2, 0.5, 1600); cam.position.set(x, h, -y); cam.lookAt(x + dx, h, -(y + dy)); cam.updateMatrixWorld();
+  const fins: number[] = []; for (const n of ['tuileries-loin', 'louvre-loin', 'rivoli-loin', 'quai-loin', 'champs-loin']) fins.push((fins[fins.length - 1] ?? 0) + maille(n).geometry.attributes.position.count);
   (scene.onBeforeRender as (...a: unknown[]) => void)(null, scene, cam); m.onBeforeRender(vide, scene, cam, g, m.material as THREE.Material, vide);
-  const r = [0, 0, 0, 0]; for (const [d, n] of suitesDe(m)) for (let i = d; i < d + n; i += 3) r[fins.findIndex(f => g.index!.getX(i) < f)]++;
+  const r = [0, 0, 0, 0, 0]; for (const [d, n] of suitesDe(m)) for (let i = d; i < d + n; i += 3) r[fins.findIndex(f => g.index!.getX(i) < f)]++;
   g.setDrawRange(0, g.index!.count); return r;
 }
-/** Ce que `rayon` touche : ces maillages n'ont plus de couche (ville-est.ts), Three.js ne les sonderait pas. */
+/** Ce que `rayon` touche : ces maillages n'ont plus de couche (ville-lieux.ts), Three.js ne les sonderait pas. */
 const touches = (m: THREE.Mesh) => { const l: THREE.Intersection[] = []; m.raycast(rayon, l); return l.sort((a, b) => a.distance - b.distance); };
 const haut = (x: number, y: number): number => { rayon.set(new THREE.Vector3(x, 200, -y), new THREE.Vector3(0, -1, 0)); return touches(maille('louvre-loin'))[0]?.point.y ?? -1; };
 
@@ -63,8 +63,8 @@ describe('T495 : la perspective du Louvre', () => {
     const vers = (...a: [number, number, number, number]) => envoyes(a[0], 2.9, a[1], a[2], a[3])[2];
     expect(vers(52, 162, 0, -1)).toBe(0); expect(vers(60, 165, 1, 0.1)).toBeGreaterThan(300);
   });
-  it('les quatre pièces de l\'est partent en un appel ; un lieu qui en remplace une ne retire qu\'elle, sans rien enjamber', () => {
-    const noms = ['tuileries-loin', 'louvre-loin', 'rivoli-loin', 'quai-loin'], vue = () => envoyes(-60, 2.9, 0, 1, 0), avant = vue(); for (const n of avant) expect(n).toBeGreaterThan(20);
+  it('les cinq pièces que des lieux remplacent partent en un appel ; un lieu qui en remplace une ne retire qu\'elle, sans rien enjamber', () => {
+    const noms = ['tuileries-loin', 'louvre-loin', 'rivoli-loin', 'quai-loin', 'champs-loin'], vue = () => { const e = envoyes(-60, 2.9, 0, 1, 0), o = envoyes(60, 2.9, 0, -1, 0); return [...e.slice(0, 4), o[4]]; }, avant = vue(); for (const n of avant) expect(n).toBeGreaterThan(20);
     noms.forEach((nom, k) => { const o = maille(nom); expect(o.layers.mask, `${nom} n'est pas dessinée à part`).toBe(0);
       for (const [cacher, rendre] of [[() => { o.visible = false; }, () => { o.visible = true; }], [() => { o.userData.zc = 4; o.layers.set(31); }, () => { o.userData.zc = 0; o.layers.set(0); }]]) {
         cacher(); const v = vue(); expect(v[k], nom).toBe(0); v.forEach((n, q) => { if (q !== k) expect(n, `${noms[q]} sans ${nom}`).toBeGreaterThanOrEqual(avant[q] * 0.7); }); rendre(); expect(vue()).toEqual(avant); expect(o.layers.mask).toBe(0); } });

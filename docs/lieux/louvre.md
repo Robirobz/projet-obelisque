@@ -34,7 +34,7 @@ Lecture retenue : les vraies œuvres (pyramide, arc, chevaux, cavalier, statues)
 | T500 | **Fait.** Moteur : portes en graphe (`liens`), chaîne sans murs (`sansPlace` ≥ 180), boucle d'essai. À déclarer et à dessiner par `louvre`, `rivoli`, `quai` et `carrousel` : `moteur.md`, « Gates as a graph » et « A chain without walls ». Limites : aucune vue de rendu, aucun vrai lieu n'a encore de lien |
 | T501 | **Fait, à relire.** `GATES` rangs 3 (105 ; 165,2) et 4 (105 ; -165,2), fermées tant qu'aucun lieu ne les déclare ; mur percé, chaussées, passages, barrières, rues derrière (Rivoli dans `rivoli-loin`, quai dans `quai-loin`) ; B844 corrigé. `rivoli` et `quai` : `porte: 3` et `porte: 4` ; `quai` remplace `quai-loin`. Limites : chaussée sud-est et passages supposés ; temps d'image et iPhone non vérifiés |
 | T502 | **Étape 1 à relire.** `rivoli` (de la place à la rue d'Alger) et `rohan` (jusqu'aux guichets), hors jeu, volumes, lumière, sol et façades : « État de la rue de Rivoli » |
-| T503 | `quai` |
+| T503 | **Étape 1 à relire.** `quai` (de la place à mi-terrasse du Bord de l'Eau) et `galerie` (jusqu'aux guichets du Carrousel), hors jeu, volumes, lumière, sol et façades : « État des quais » |
 | T504 | Raccords de la boucle, mesures, **livraison 2** |
 
 T494 : fait (`t494.test.mjs`). Le serveur en ligne est à redéployer pour ouvrir les lieux du Louvre ; ils sont au niveau 8 (`ZONES_PROTO`), `champs` au 7, `augustin` au 6.
@@ -69,6 +69,15 @@ Construit par `tools/lieux/commun/louvre.py` (plan, sol, aires, pose, statues, v
 - La rue du lointain est sortie de `lointain-ville` dans `rivoli-loin` (`lointain.ts`), au même plan et à la même corniche que les deux lieux, qui la remplacent.
 - Au raccord (T501, T504) : porte de `rivoli` au rang 3 de `GATES` ; `louvre` doit remplacer `zone-rohan-loin-louvre` et dessiner `porte-rohan` et `loin-rohan` au bout de ses guichets de Rohan ; exception `raccord` de `rohan` (dômes du Louvre lointain) ; `sansPlace` 0 à régler.
 - Supposés : hauteurs des façades, dessin des vitrines, tympans et frontons du palais. Simplifiés : bouche du souterrain Lemonnier peinte, rues de traverse fermées à 6 m, suite de la rue à plat au-delà de 20 m de la porte. Reste : terrasses et étals, kiosques, station, arrêts de bus, bas-reliefs et statues du palais, nuit.
+
+## État des quais (T503, étape 1 ; hors jeu)
+
+`tools/lieux/commun/quais.py` (plan, sol, parapet, aires : les deux lieux), `facade_quais.py` (terrasse, Grande Galerie, Flore, guichets, ponts, péniches), `atlas_quais.py`, `figures_quais.py` (dix sculptures modelées). Plan écrit dans le repère du jeu. Essai : `t503.test.mjs`.
+
+- `quai` v1 : 644 156 octets, 6 300 triangles au pire, 26 appels. `galerie` v1 : 1 097 060 octets, 30 705, 34 appels comptés (30 visés). 17,9 Mio chacun.
+- Au raccord (T504) : porte de `quai` au rang 4 de `GATES` ; `louvre` doit remplacer `zone-galerie-loin-louvre` et dessiner `porte-galerie` et `loin-galerie` au bout de ses guichets du sud ; `galerie` a `sansPlace` 180 et garde la ville lointaine (`horizon`).
+- Lointain accordé au relevé : mur du quai sur sa vraie ligne, aile sud du Louvre lointain à 6,1° et 17,2 m de corniche ; berge et passerelle dans `quai-est` (un appel de plus sur la place).
+- Supposés : hauteurs, reliefs, péniche du port des Tuileries, immeubles de la rive gauche après x 1 090. Simplifiés : la Seine est à 2,6 m sous la rue comme sur la place, donc les arches des ponts sont basses ; ponts, avenue Lemonnier et suite vers l'est fermés par une barrière. Reste : nuit, arrêts de bus, terrasses, reliefs plus fidèles.
 
 ## Étude du moteur (T493, lue dans le code, rien mesuré)
 

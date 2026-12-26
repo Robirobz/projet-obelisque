@@ -17,6 +17,8 @@ export const PLAFONDS = { octets: 2_097_152, gzip: 1_600_000, triangles: 60_000,
 const ATTRIBUTS = { sol: 'normal:3 position:3 uv:2', bordure: 'aK:2 normal:3 position:3', peinture: 'aP:4 aQ:4 color:4 normal:3 position:3', 't38-vitres': 'aFen:4 normal:3 position:3 uv:2',
   vcFlat: 'color:3 normal:3 position:3', vcFlatP: 'color:3 normal:3 position:3', 'vcFlat-efface': 'color:3 normal:3 position:3', 'bois-arbre': 'color:3 normal:3 position:3', ajoure: 'color:3 normal:3 position:3 uv:2',
   'eau-bassin': 'normal:3 position:3 uv:2', 'nappe-eau': 'position:3 uv:2',
+  // T503 : pierre des quais et eau de la Seine, matières de la place
+  't111-quai': 'color:3 normal:3 position:3', 't38-seine': 'normal:3 position:3 uv:2',
   vcMetal: 'color:4 normal:3 position:3' };
 /** Part de chaque sorte, d'après les noms des maillages et des lots. */
 const SORTES = [['façades', /mur/], ['arbres', /platane|arbre|tronc|feuill/], ['monuments', /pierre|eglise|statue|^st-|monument|fontaine/], ['mobilier', /mobilier|lampe|chaise|banc/], ['sol', /sol|bordure|peinture|eau|jet/]];

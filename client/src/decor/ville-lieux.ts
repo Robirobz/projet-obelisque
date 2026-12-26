@@ -1,12 +1,12 @@
-// Les pièces de la ville lointaine de l'est (jardin, Louvre, rue de Rivoli, quai) partent en un seul appel de dessin. Les lieux les
-// remplacent une à une (`remplace`), elles gardent donc chacune leur maillage nommé, que zones.ts cache et montre comme avant ; mais ces maillages ne sont
-// plus dessinés (couche vide) : `est-loin`, leur réunion, lit leur état à chaque image et n'envoie que celles qui se voient (fenetre.ts).
+// Les pièces de la ville lointaine que des lieux remplacent (jardin, Louvre, rue de Rivoli, quai, bas des Champs-Élysées) partent en un seul appel de dessin. Les lieux les
+// cachent une à une (`remplace`), elles gardent donc chacune leur maillage nommé, que zones.ts cache et montre comme avant ; mais ces maillages ne sont
+// plus dessinés (couche vide) : `lieux-loin`, leur réunion, lit leur état à chaque image et n'envoie que celles qui se voient (fenetre.ts).
 import * as THREE from 'three';
 import { suivreRenvois } from '../soleil';
 import { fenetrer } from './fenetre';
 
 /** `coupe` : premier indice de la fin de la pièce, dessinée seulement quand `pres` le dit (baies du Louvre). */
-export interface PieceEst { m: THREE.Mesh; coupe?: number; pres?: () => boolean }
+export interface PieceLoin { m: THREE.Mesh; coupe?: number; pres?: () => boolean }
 
 const coller = (l: readonly THREE.BufferAttribute[]): THREE.BufferAttribute => {
   const out = new Float32Array(l.reduce((n, a) => n + a.array.length, 0)); let o = 0;
@@ -15,7 +15,7 @@ const coller = (l: readonly THREE.BufferAttribute[]): THREE.BufferAttribute => {
 };
 
 /** Réunit des maillages de même matériau, posés à l'origine. */
-export function reunirEst(scene: THREE.Scene, pieces: readonly PieceEst[]): THREE.Mesh {
+export function reunirLieux(scene: THREE.Scene, pieces: readonly PieceLoin[]): THREE.Mesh {
   const G = pieces.map(p => p.m.geometry), g = new THREE.BufferGeometry();
   for (const nom of ['position', 'uv']) {
     const a = coller(G.map(q => q.attributes[nom] as THREE.BufferAttribute)); g.setAttribute(nom, a);
@@ -25,7 +25,7 @@ export function reunirEst(scene: THREE.Scene, pieces: readonly PieceEst[]): THRE
   // T435 : les couleurs de Noël sont recuites pièce par pièce, à la première visite ; inscrit après elles, on colle ce qu'elles viennent de poser
   const couleurs = () => coller(G.map(q => q.attributes.color as THREE.BufferAttribute)), jour = couleurs(); let noel: THREE.BufferAttribute | null = null;
   g.setAttribute('color', jour); suivreRenvois(monde => { g.setAttribute('color', monde === 'noel' ? noel ??= couleurs() : jour); });
-  const idx: number[] = [], coupes: number[] = [], parts: [PieceEst, boolean][] = []; let s = 0;
+  const idx: number[] = [], coupes: number[] = [], parts: [PieceLoin, boolean][] = []; let s = 0;
   pieces.forEach((p, k) => {
     const ix = G[k].index!.array; if (k) coupes.push(idx.length); parts.push([p, false]);
     if (p.coupe !== undefined) { coupes.push(idx.length + p.coupe); parts.push([p, true]); }
@@ -33,10 +33,10 @@ export function reunirEst(scene: THREE.Scene, pieces: readonly PieceEst[]): THRE
     s += G[k].attributes.position.count;
   });
   g.setIndex(idx);
-  const est = new THREE.Mesh(g, pieces[0].m.material); est.name = 'est-loin'; est.matrixAutoUpdate = false; est.frustumCulled = false; scene.add(est);
+  const loin = new THREE.Mesh(g, pieces[0].m.material); loin.name = 'lieux-loin'; loin.matrixAutoUpdate = false; loin.frustumCulled = false; scene.add(loin);
   // `zc` : raisons pour lesquelles une zone la retire de la couche dessinée (`couche`, zones/zones.ts)
-  fenetrer(est, coupes, Infinity, k => { const [{ m, pres }, fin] = parts[k]; return m.visible && !m.userData.zc && (!fin || pres!()); });
+  fenetrer(loin, coupes, Infinity, k => { const [{ m, pres }, fin] = parts[k]; return m.visible && !m.userData.zc && (!fin || pres!()); });
   const taire = () => { for (const { m } of pieces) m.layers.mask = 0; }, prev = scene.onBeforeRender;
   scene.onBeforeRender = (...a) => { prev.apply(scene, a); taire(); }; taire();
-  return est;
+  return loin;
 }

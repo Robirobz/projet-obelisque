@@ -128,16 +128,17 @@ export function massifsJardin(scene: THREE.Scene, liste: readonly number[], gard
   if (wm) { wm.name = 'tuileries-massifs'; wm.userData.garde = garde; }
   return wm;
 }
-/** T490 : de même, ceux du bas des Champs-Élysées. */
-export function massifsChamps(scene: THREE.Scene, liste: readonly number[]): THREE.InstancedMesh | null { const wm = cartesMassifs(scene, liste); if (wm) wm.name = 'champs-massifs'; return wm; }
-
-/** T495 : les images de la fin du jardin et du Carrousel (`louvre-massifs`), que les lieux de l'est remplacent. Écartées par le champ ;
+/** Images d'arbres dans leur propre maillage nommé, que des lieux remplacent. Écartées par le champ ;
  *  leurs bornes sont posées ici : le drapeau `MASSIF_DRAPEAU` de leurs matrices fausserait celles que Three.js calcule. */
-export function massifsLouvre(scene: THREE.Scene, liste: readonly number[]): THREE.InstancedMesh | null {
+function massifsBornes(scene: THREE.Scene, liste: readonly number[], nom: string): THREE.InstancedMesh | null {
   const wm = cartesMassifs(scene, liste); if (!wm) return null;
   wm.boundingBox = bornesMassifs(liste); wm.boundingSphere = wm.boundingBox.getBoundingSphere(new THREE.Sphere());
-  wm.name = 'louvre-massifs'; wm.frustumCulled = true; return wm;
+  wm.name = nom; wm.frustumCulled = true; return wm;
 }
+/** T490 : ceux du bas des Champs-Élysées. */
+export const massifsChamps = (scene: THREE.Scene, liste: readonly number[]) => massifsBornes(scene, liste, 'champs-massifs');
+/** T495 : ceux de la fin du jardin et du Carrousel, que les lieux de l'est remplacent. */
+export const massifsLouvre = (scene: THREE.Scene, liste: readonly number[]) => massifsBornes(scene, liste, 'louvre-massifs');
 /** Boîte (repère de rendu) où tiennent toutes les images d'une liste, tournées comme on veut autour de leur axe. */
 export function bornesMassifs(liste: readonly number[]): THREE.Box3 {
   const b = new THREE.Box3(), p = new THREE.Vector3();
