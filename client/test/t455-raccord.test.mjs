@@ -11,13 +11,13 @@ import { sol } from './lieu/raccord.mjs';
 
 // `louvre`, carrossable derrière un lieu à pied : ses voitures garées (`vie.garees`, comptées par lieu.test.mjs) l'y autorisent
 const garees = nom => nom === 'louvre';
-let B, A, n;
+let B, A, E, n;
 /** Point du jeu à `s` m après la porte (vers l'ouest) et `t` m à droite de l'axe (vers le nord) ; et l'inverse. */
 const jeu = (t, s) => [A.cat.x + n[0] * s + n[1] * t, A.cat.y + n[1] * s - n[0] * t];
 const local = (x, y) => { const a = x - A.cat.x, b = y - A.cat.y; return [a * n[1] - b * n[0], a * n[0] + b * n[1]]; };
 const COUPE = 7;
 const lire = (p, noms, t, s, f) => sol(p, noms, ...jeu(t, s), f);
-beforeAll(async () => { [B, A] = await Promise.all(['haussmann', 'augustin'].map(charger)); n = [A.cat.nx, A.cat.ny]; });
+beforeAll(async () => { [B, A, E] = await Promise.all(['haussmann', 'augustin', 'opera'].map(charger)); n = [A.cat.nx, A.cat.ny]; });
 
 describe('T455 : le boulevard et sa suite vers l’ouest', () => {
   it('au changement de sol, chaussée et trottoirs ont la même hauteur et la même clarté en moyenne, porte ouverte ou fermée (témoin : chaussée contre trottoir)', () => {
@@ -35,11 +35,11 @@ describe('T455 : le boulevard et sa suite vers l’ouest', () => {
       expect(lire(B.paquet, ['haussmann-sol'], t, COUPE - 0.02), `${t}`).toBeTruthy(); expect(lire(A.paquet, ['augustin-sol'], t, COUPE + 0.02), `${t}`).toBeTruthy();
     }
   });
-  it('les deux vues lointaines sont faites des triangles de l’autre paquet, sommet pour sommet (témoin : décalés de 10 cm, non)', () => {
+  it('les deux vues lointaines sont faites des triangles de l’autre paquet, sommet pour sommet (témoin : décalés de 10 cm, non)', () => {   // T559 : le bout est du boulevard, lieu `opera`, est dans le parent en vue lointaine
     const cle = (x, y, z) => `${Math.round(x * 50)} ${Math.round(y * 50)} ${Math.round(z * 50)}`, plan = m => /^z-(mur|magasin)/.test(m.mat);
     for (const [ici, prefixe, la] of [[B.paquet, 'loin-augustin-', A.paquet], [A.paquet, 'repli-', B.paquet]]) {
       const vrais = new Set();
-      for (const m of la.mailles) if (!m.nom.startsWith('loin-')) { const P = m.att.position.a; for (let i = 0; i < P.length; i += 3) vrais.add(cle(P[i], P[i + 1], P[i + 2])); }
+      for (const m of la.mailles) if (!m.nom.startsWith('loin-') || m.nom.startsWith('loin-opera-')) { const P = m.att.position.a; for (let i = 0; i < P.length; i += 3) vrais.add(cle(P[i], P[i + 1], P[i + 2])); }
       let vus = 0, faux = 0, tous = 0;
       for (const m of ici.mailles) if (m.nom.startsWith(prefixe) && plan(m)) { const P = m.att.position.a; for (let i = 0; i < P.length; i += 3) { tous++; vus += vrais.has(cle(P[i], P[i + 1], P[i + 2])); faux += vrais.has(cle(P[i] + 0.1, P[i + 1], P[i + 2] + 0.1)); } }
       expect(tous, prefixe).toBeGreaterThan(300); expect(vus / tous, prefixe).toBeGreaterThan(0.99); expect(faux / tous, prefixe).toBeLessThan(0.1);
@@ -64,7 +64,7 @@ describe('T455 : le boulevard et sa suite vers l’ouest', () => {
     }
   });
   it('une voiture va du bout est du boulevard à l’église sans buter sur la jointure de deux boîtes, où il lui faut deux rayons de recouvrement (témoin : 1,5 m, elle bute)', () => {
-    const aires = [B, A].flatMap(z => z.cat.aire), bute = L => { const boites = L.map(boiteAire), r = []; for (let s = -500; s <= 500; s += 0.25) if (!dansZone(...jeu(0, s), CAR_CIRCLE_R, boites)) r.push(s); return r; };
+    const aires = [B, A, E].flatMap(z => z.cat.aire), bute = L => { const boites = L.map(boiteAire), r = []; for (let s = -500; s <= 500; s += 0.25) if (!dansZone(...jeu(0, s), CAR_CIRCLE_R, boites)) r.push(s); return r; };
     expect(bute(aires)).toEqual([]);
     // la boîte du carrefour (demi-longueur 15,5 m, centrée 53,5 m avant la porte), raccourcie de 3 m côté porte
     const k = aires.findIndex(b => Math.abs(local(b[0], b[1])[1] + 53.5) < 0.5 && Math.abs(b[2] - 15.5) < 0.1); expect(k).toBeGreaterThan(-1);

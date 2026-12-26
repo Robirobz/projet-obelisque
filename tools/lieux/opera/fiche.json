@@ -4,7 +4,7 @@
     "dessin": "bâti avec `haussmann`, dont la fiche dit tout le dessin (`style.partage`) : construire les deux",
     "proto": "4, comme `haussmann` : le serveur en place admet déjà ce sol"
   },
-  "rang": 8,
+  "rang": 15,
   "paquet": {
     "version": 1,
     "constructeur": "partage",

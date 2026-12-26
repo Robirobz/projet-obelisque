@@ -1,7 +1,7 @@
 // Fichier généré par `python3 tools/lieux/lieu.py` depuis tools/lieux/opera/fiche.json : ne pas modifier à la main.
 import type { ZoneCat } from '../zones';
 
-export const lieu: { rang: number; zone: ZoneCat } = { rang: 8, zone: {
+export const lieu: { rang: number; zone: ZoneCat } = { rang: 15, zone: {
   nom: "opera",
   version: 1,
   octetsMax: 2097152,
