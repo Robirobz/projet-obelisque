@@ -75,7 +75,12 @@ describe('louvre', () => {
   it('T505 : hommes illustres et cavalier dans le matériau lisse, le lointain à 160 triangles au moins', () => {
     const lots = paquet.inst.filter(l => l.nom.startsWith('i-homme-') || l.nom === 'i-cavalier'); expect(lots.length).toBe(6);
     // `vcFlat` rend chaque triangle plat : les statues s'y lisaient en papier froissé
-    for (const l of lots) { expect(l.mat, l.nom).toBe('z-statue'); expect(paquet.mailles.find(m => m.nom === l.niveaux[0][0]).idx.length / 3, l.nom).toBeGreaterThanOrEqual(159); }
+    for (const l of lots) { expect(l.mat, l.nom).toBe('z-statue'); expect(l.niveaux.length).toBe(1); expect(l.niveaux[0][0]).toBe(''); }
+    // T504 : le niveau léger des 76 statues et du cavalier est une seule copie, sous les figures fines
+    const loin = paquet.inst.filter(l => l.mat === 'z-statue-loin'), m = paquet.mailles.find(q => q.nom === 'statues-loin'); expect(loin.length).toBe(1); expect(m.idx.length / 3 / 77).toBeGreaterThan(160);
+    const [, , , , e] = loin[0].poses, P = m.att.position.a, bas = new Set(); expect(loin[0].poses.slice(0, 4).every((v, i) => i === 3 || Math.abs(v - [1189.2, 0, -23.4][i]) < 0.01)).toBe(true);
+    for (let i = 1; i < P.length; i += 3) { expect(P[i]).toBeLessThan(3); if (Math.abs(P[i] * e - 9.05) < 0.4) bas.add(i); } expect(bas.size).toBeGreaterThan(76);
+    expect(paquet.mats.find(q => q.nom === 'z-statue-loin').base).toBe('bois-arbre');
     expect(paquet.mats.find(m => m.nom === 'z-statue').base).toBe('bois-arbre');
   });
   it('T505 : aucun mur éclairé par le renvoi de la cour ne fait face au soleil (guichets)', () => {

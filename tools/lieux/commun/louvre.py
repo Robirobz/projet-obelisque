@@ -361,8 +361,9 @@ class Louvre:
         copies.append(VL.arbres_loin('carrousel', 'arbres-pres', 'repli-arbres')); q = c['carree']['catalogue']; x, y, nx, ny = (q[k] for k in ('x', 'y', 'nx', 'ny')); a = math.degrees(math.atan2(ny, nx))
         VL.poser(mailles, textures, mats, 'carree', 'loin-carree', [(x - nx * d - ny * l, y - ny * d + nx * l, a - s, 24) for d, l, s in ((4, 0, 0), (4, 0, 25), (4, 0, -25), (20, 0, 0), (45, 6, 7), (45, -6, -7), (90, 0, 0))], murs=VL.porche(x, y, nx, ny, 2.45, 5.6) + VL.porche(x + nx * 18, y + ny * 18, nx, ny, 2.45, 5.6), sans=('carree-jet', 'carree-eau'), en='z-carree', uni=AC.uv('pierre', 0.5, 0.5), zone=(1346, -60, 1500, 140), sol=(1335, 1500), k_sol=6)
         # T504 : la rue de Rivoli et le quai par les guichets, tant que ces lieux ne sont pas là
-        VL.par_les_guichets(mailles, textures, mats, 'rohan', 'loin-rohan', self.baies(1), 20.0, 5.4, (-26, 0, 26, 36), 'z-rue', {'vcFlat': (196, 186, 164)}, 5, 60, sans=('rohan-boutiques', 'rohan-grille'), nez=0.3)
-        VL.par_les_guichets(mailles, textures, mats, 'galerie', 'loin-galerie', self.baies(-1), 14.6, 8.4, (-30, 0, 30, 46), 'z-rue', {'vcFlat': (196, 186, 164), 't111-quai': (196, 186, 164)}, 5, 24, sans=('galerie-seine', 'galerie-verdure'))
+        VL.par_les_guichets(mailles, textures, mats, 'rohan', 'loin-rohan', self.baies(1), 20.0, 5.4, (-26, 0, 26, 36), 'z-rue', {'vcFlat': (196, 186, 164)}, 5, 36, sans=('rohan-boutiques', 'rohan-grille', 'rohan-pierre'), nez=0.3, fond=90.0)
+        VL.par_les_guichets(mailles, textures, mats, 'galerie', 'loin-galerie', self.baies(-1), 14.6, 8.4, (-30, 0, 30, 46), 'z-rue', {'vcFlat': (196, 186, 164), 't111-quai': (196, 186, 164), 't38-seine': (112, 120, 108)}, 5, 30, sans=('galerie-verdure',), fond=260.0)
+        q = VL.arbres_loin('galerie', 'arbres-fond', 'loin-galerie-arbres'); P = np.array(q['poses']).reshape(-1, 5); q['poses'] = P[(P[:, 0] > 960) & (P[:, 0] < 1190) & (P[:, 2] > 270)].reshape(-1).tolist(); copies.append(q)
 
     def baies(self, sens): return VL.Baies(self.rl, FIN_N if sens > 0 else FIN_S, [(u, r) for u, _, r in (NORD if sens > 0 else SUD)], sens)
 

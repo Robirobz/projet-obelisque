@@ -115,8 +115,8 @@ describe('du jardin à la cour Carrée', () => {
     }
   }, 60000);
   it('à chaque image, une seule vue de chaque chose : la vraie zone, ou son image, jamais les deux ni aucune', async () => { expect([...await doublons(await jardin())]).toEqual([]); }, 60000);
-  it('les deux rues tirées de la ville lointaine paraissent et partent avec elle, du jardin au Louvre (T501, T502)', async () => {
-    const s = await jardin(), f = new Set(), vu = new Set(); voir = () => { const v = dessine('lointain-ville'); vu.add(v); for (const n of ['rivoli-loin', 'quai-loin']) if (dessine(n) !== v) f.add(`${n} à x = ${Math.round(s.x)}`); };
+  it('les deux rues tirées de la ville lointaine paraissent et partent avec elle, du jardin au Louvre, sauf là où leur vrai lieu est dessiné (T501, T502, T504)', async () => {
+    const s = await jardin(), f = new Set(), vu = new Set(); voir = () => { const v = dessine('lointain-ville'); vu.add(v); for (const n of ['rivoli-loin', 'quai-loin']) if (dessine(n) !== (v && !vues().some(z => ZONES[rang(z)].remplace?.includes(n)))) f.add(`${n} à x = ${Math.round(s.x)}`); };
     await aller(s, TRAJET, 12); voir = null; expect([...f].slice(0, 3)).toEqual([]); expect(vu.size).toBe(2);
   }, 60000);
   it('témoin : sans `horizon`, la ville et le jardin de loin manquent derrière la place du Carrousel', async () => {

@@ -155,8 +155,9 @@ class Baies(V.Porte):
         return r + [[P(x - d, z), P(x + d, z), P(x + d, z + 3), P(x - d, z + 3)] for x, d in self.arches for z in np.arange(haut, haut + 21, 3)]
 
     def poses(self, prof, px):
-        """Où l'on se tient pour voir au travers : devant la barrière, au fond du passage, puis sur la place, dans l'axe et de biais."""
-        return [(*self.jeu(x + e, -d), self.cap - a, px) for x, _ in self.arches for d, e, A in ((3.5, 0, (-35, 0, 35)), (prof, 0, (0,)), (prof + 14, 0, (0,)), (prof + 16, 8, (20,)), (prof + 16, -8, (-20,)), (prof + 40, 0, (0,))) for a in A]
+        """Où l'on se tient pour voir au travers : devant la barrière, au fond du passage, puis sur la place, dans l'axe et de biais.
+        Contre la barrière, où l'on n'attend qu'un chantier en retard, seules les grandes pièces comptent."""
+        return [(*self.jeu(x + e, -d), self.cap - a, px * (4 if d < 4 else 1)) for x, _ in self.arches for d, e, A in ((3.5, 0, (-35, 0, 35)), (prof, 0, (0,)), (prof + 14, 0, (0,)), (prof + 16, 8, (20,)), (prof + 16, -8, (-20,)), (prof + 40, 0, (0,))) for a in A]
 
 
 def par_les_guichets(mailles, textures, mats, nom, pre, q, prof, haut, zone, en, uni, k, px, sans=(), nez=0.0, fond=0.0):
