@@ -26,6 +26,8 @@ const aire = (q: Tri[]) => q.reduce((s, t) => s + t.aire, 0);
 describe('T558 : musée d\'Orsay', () => {
   it('un maillage à lui, qu\'un lieu peut remplacer, sur le matériau de la ville, et moins de 2 000 triangles avec l\'ambassade', () => {
     expect(musee.material).toBe(ville.material); musee.geometry.computeBoundingBox(); const b = musee.geometry.boundingBox!; expect(b.min.x).toBeGreaterThan(ORSAY.x0 - 2); expect(b.max.x).toBeLessThan(ORSAY.x1 + 2);
+    // dessiné avec les autres pièces lointaines : pas d'appel à lui (`reunirLieux`)
+    const buf = (o: THREE.Object3D | undefined) => (o as THREE.Mesh).geometry.attributes.position.array.buffer; expect(buf(musee)).toBe(buf(scene.getObjectByName('lieux-loin'))); expect(musee.layers.mask).toBe(0);
     const m = new Maille(() => [1, 1, 1]); ambassade(m, []); expect(musee.geometry.index!.count / 3 + m.i.length / 3).toBeLessThan(2000);
   });
   it('deux grands cadrans sombres cerclés de clair, aux places relevées, face à la Seine', () => {

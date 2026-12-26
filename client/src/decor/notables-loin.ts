@@ -1,6 +1,6 @@
 // Édifices que l'on reconnaît autour de la place (T558), hors paquet, avec le matériau de la ville lointaine : ni texture ni programme
-// de plus. Ambassade des États-Unis au nord-ouest (dans le maillage de la ville) et musée d'Orsay sur l'autre rive (maillage `orsay-loin`, un
-// appel de plus quand il est dans le champ, pour qu'un lieu puisse le remplacer), d'après le relevé (OSM) et des photos libres ; dôme des Invalides et tour Eiffel, des cartes qui gardent leur vraie place d'où qu'on les regarde.
+// de plus. Ambassade des États-Unis au nord-ouest (dans le maillage de la ville) et musée d'Orsay sur l'autre rive (maillage `orsay-loin`,
+// qu'un lieu peut remplacer, dessiné avec les autres pièces dans `lieux-loin`), d'après le relevé (OSM) et des photos libres ; dôme des Invalides et tour Eiffel, des cartes qui gardent leur vraie place d'où qu'on les regarde.
 import * as THREE from 'three';
 import { BLANC, boite, CLAIR, massif, type Maille } from '../lointain';
 import { rng } from './outils';

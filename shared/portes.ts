@@ -1,7 +1,7 @@
 // Portes de chargement entre deux lieux (T550, docs/domaines/zones.md) : tant que la rue suivante n'est pas prête, sa barrière est fermée.
 // Une voiture lancée vers elle est freinée d'avance, comme par un conducteur qui la voit, et la touche au pas ; la barrière ouverte
 // avant, elle ne perd presque rien. Déterministe, sans rendu : le client donne les portes fermées (client/src/zones/zones.ts).
-import { boiteAire, PARENT, PLACE, ZONES, dansZone } from './zones';
+import { boiteAire, PLACE, PORTES, ZONES, dansZone, type Porte } from './zones';
 
 /** Une porte vue d'un côté : (nx, ny) va vers la barrière, qui est à `s` m au-delà du point de la porte. */
 export interface PorteBarree { x: number; y: number; nx: number; ny: number; s: number }
@@ -13,17 +13,17 @@ export const V_BARRIERE = 1.5;
 const LARGE = 15, JEU = 0.4;
 
 const BOITES = ZONES.map(z => z.aire.map(boiteAire));
-/** Le bord de l'aire du lieu `k` (-1 : la place) devant la porte de la zone `z`, en allant vers (nx, ny). */
-function bord(k: number, z: number, nx: number, ny: number): number {
-  const p = ZONES[z], dans = (s: number) => { const x = p.x + nx * s, y = p.y + ny * s; return k < 0 ? Math.abs(x) <= PLACE.halfW && Math.abs(y) <= PLACE.halfH : dansZone(x, y, 0, BOITES[k]); };
+/** Le bord de l'aire du lieu `k` (-1 : la place) devant la porte `p`, en allant vers (nx, ny). */
+function bord(k: number, p: Porte, nx: number, ny: number): number {
+  const dans = (s: number) => { const x = p.x + nx * s, y = p.y + ny * s; return k < 0 ? Math.abs(x) <= PLACE.halfW && Math.abs(y) <= PLACE.halfH : dansZone(x, y, 0, BOITES[k]); };
   let s = -12; while (s < 6 && dans(s + 0.05)) s += 0.05;
   return s;
 }
-/** Par zone : sa porte vue de la zone parente (0) et vue d'elle-même (1 ; aucune barrière du côté de la place). Les lisses levantes sont en
- *  deçà du bord de la place. */
-export const COTES: [PorteBarree, PorteBarree | null][] = ZONES.map((z, k) => [
-  { x: z.x, y: z.y, nx: z.nx, ny: z.ny, s: Math.min(z.porte >= 0 ? -0.15 : Infinity, bord(PARENT[k], k, z.nx, z.ny)) },
-  PARENT[k] < 0 ? null : { x: z.x, y: z.y, nx: -z.nx, ny: -z.ny, s: bord(k, k, -z.nx, -z.ny) }]);
+/** Par porte (même rang que `PORTES`) : vue de son lieu `a` (0) et de son lieu `b` (1 ; aucune barrière du côté de la place). Les lisses
+ *  levantes sont en deçà du bord de la place. */
+export const COTES: [PorteBarree, PorteBarree | null][] = PORTES.map((p, i) => [
+  { x: p.x, y: p.y, nx: p.nx, ny: p.ny, s: Math.min(i < ZONES.length && ZONES[i].porte >= 0 ? -0.15 : Infinity, bord(p.a, p, p.nx, p.ny)) },
+  p.a < 0 ? null : { x: p.x, y: p.y, nx: -p.nx, ny: -p.ny, s: bord(p.b, p, -p.nx, -p.ny) }]);
 
 /** Ce qui reste de la vitesse (vx, vy) d'une voiture en (x, y), dont l'avant est à `garde` m, devant les portes fermées : 1 si rien ne
  *  la retient. */

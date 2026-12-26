@@ -31,7 +31,7 @@ describe('décor : la fenêtre des grands maillages', () => {
   const envoyes = (m: THREE.Mesh) => { const N = m.geometry.index?.count ?? m.geometry.attributes.position.count; return suitesDe(m).reduce((n, [d, k]) => n + Math.max(0, Math.min(N, d + k) - d) / 3, 0); };
   /** Triangles que three enverrait pour la vue courante (décor seul), et les maillages dessinés. */
   const compter = () => { let tri = 0; const l: THREE.Mesh[] = [];
-    S.traverseVisible(o => { const m = o as THREE.InstancedMesh; if (!m.isMesh || /^(foule|proche|accessoires|lot-)/.test(m.name) || m.frustumCulled && !champ.intersectsObject(m)) return;
+    S.traverseVisible(o => { const m = o as THREE.InstancedMesh; if (!m.isMesh || !(m.layers.mask & 1) || /^(foule|proche|accessoires|lot-)/.test(m.name) || m.frustumCulled && !champ.intersectsObject(m)) return;
       m.onBeforeRender(M.renderer, S, cam, m.geometry, m.material as THREE.Material, null as never);
       const n = envoyes(m) * (m.isInstancedMesh && suitesDe(m).length < 2 ? m.count : 1); if (n > 0) { tri += n; l.push(m); }
       m.onAfterRender(M.renderer, S, cam, m.geometry, m.material as THREE.Material, null as never); });
@@ -88,8 +88,8 @@ describe('décor : la fenêtre des grands maillages', () => {
 // mesuré le 26 déc. sans les corps des gens, le même compte à chaque lancement : 255 706, 231 943 et 302 962 avant T432, 205 731, 168 373 et
 // 232 077 depuis (blocs vus de dos écartés, suites en un seul appel, fontaines et colonnes allégées au loin) ; plus 1 %
 // T433 : 202 061, 165 577 et 226 397, la voiture, la monoplace et la moto du départ garées ailleurs (remises à leur ancienne place, l'essai passe)
-// T558 : la troisième vue, au sud, est à 229 328 avec le musée d'Orsay (environ 1 060 de plus que `main`, qui avait usé presque toute la marge) : 228 500 → 229 600
-const PLAFOND = [204100, 167200, 229600];
+// T501 : 230 027 pour la dernière (deux barrières de plus, bordures, rue de Rivoli et quai derrière elles) ; 204 264 pour la première, avec la rue de T502 ; plus 1 %
+const PLAFOND = [206300, 167200, 232300];
 
 describe('gens : promeneurs éloignés, ombre portée, toile de fond', () => {
   const N = 6; let b: Banc; const cam = new THREE.PerspectiveCamera(60, 667 / 297, 0.5, 1500), noms = (re: RegExp) => b.S.children.filter((o): o is THREE.InstancedMesh => re.test(o.name));
