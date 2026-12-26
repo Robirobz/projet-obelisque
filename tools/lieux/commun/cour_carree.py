@@ -21,6 +21,7 @@ from sol_jardin import PAS_TEINTE, FeuilleJardin, sol_perce
 from zones_outils import Maille, ReliefRenvoi, lin
 
 MUR, AIRE = 61.35, 60.55
+SEUIL, FOND, COLONNES, LAMPE = 0.4, -5.2, (-0.35, -1.5, -3.3, -4.45), -2.4                           # vestibule des pavillons : dedans de la façade, mur du fond, colonnes
 SOCLE, NAIS, CHAP, E1, ET1, CHAP2, E2, ET2, CHAP3, E3, BAL = 1.8, 6.0, 8.1, 9.45, 10.75, 16.9, 18.4, 19.7, 24.75, 26.1, 27.5
 # le long d'un front, depuis son milieu (le même des deux côtés) : axes des travées, des avant-corps, des pilastres entre travées
 TRAVEES = [19.45, 24.25, 29.0, 41.15, 45.95, 50.75]
@@ -212,15 +213,18 @@ def fendre(P, k, v):
 
 
 # ------------------------------------------------------------------------------------------------ les travées
+VITRAUX, CROISEES, FIGURES = ('vitrail', 'vitrail3', 'vitrail2'), ('croisee', 'croisee2', 'croisee3'), ('oculus-b', 'oculus-a', 'oculus-c')       # stores par groupes, jamais deux travées de suite pareilles à l'étage
+
+
 def travee(f, s, k, lescot):
     """Travée courante, 4,1 m entre pilastres (ils sont posés à part)."""
     a, b = s - 2.08, s + 2.08; f.rect(a - 0.32, b + 0.32, 0, SOCLE, 0.06, 'plinthe'); f.dessus(a - 0.32, b + 0.32, 0, 0.06, SOCLE)
-    f.arcade(s, 1.45, SOCLE, NAIS, a - 0.32, b + 0.32, CHAP, 0, 0.75, 'pierre', (a - 0.32, SOCLE, b + 0.32, SOCLE + 4.2)); f.rond(s, 1.45, SOCLE, NAIS, CHAP, -0.75, ('vitrail', 'vitrail2')[k % 2], (s - 1.45, SOCLE, s + 1.45, NAIS + 1.45))
-    f.rect(a - 0.32, b + 0.32, E1, ET1, 0.04, 'plinthe'); f.baie(s, 0.9, ET1 + 0.06, ET1 + 4.4, a, b, ET1, CHAP2, 0, 0.42, 'baie2', ('croisee', 'croisee2')[(k // 2) % 2]); f.fronton(s, 1.62, ET1 + 4.95, 0.82, 0, 0.36, k % 2 == 1)
+    f.arcade(s, 1.45, SOCLE, NAIS, a - 0.32, b + 0.32, CHAP, 0, 0.75, 'pierre', (a - 0.32, SOCLE, b + 0.32, SOCLE + 4.2)); f.rond(s, 1.45, SOCLE, NAIS, CHAP, -0.75, VITRAUX[(len(f.nom) * 2 + (s > 0) + k // 3 * 2 + (k == 4)) % 3], (s - 1.45, SOCLE, s + 1.45, NAIS + 1.45))
+    f.rect(a - 0.32, b + 0.32, E1, ET1, 0.04, 'plinthe'); f.baie(s, 0.9, ET1 + 0.06, ET1 + 4.4, a, b, ET1, CHAP2, 0, 0.42, 'baie2', CROISEES[(len(f.nom) + (s > 0) * 2 + k * k) % 3]); f.fronton(s, 1.62, ET1 + 4.95, 0.82, 0, 0.36, k % 2 == 1)
     for d in (-1, 1): f.rect(s + d * 2.24 - 0.16, s + d * 2.24 + 0.16, ET1, CHAP2, 0, 'pierre', (s + d * 2.24 - 0.16, ET1, s + d * 2.24 + 3.84, ET1 + 6.15))
     if lescot:
         z = E2 + 3.3; n = ('attique-a', 'attique-b')[k % 2]; f.baie(s, 0.72, E2 + 0.42, E2 + 2.6, a - 0.32, b + 0.32, E2, z, 0, 0.3, n, n, (a - 0.32, E2, b + 0.32, z), (a - 0.32, E2, b + 0.32, z)); return
-    f.rect(a - 0.32, b + 0.32, E2, ET2, 0.04, 'plinthe'); f.baie(s, 0.9, ET2 + 0.05, ET2 + 3.6, a, b, ET2, CHAP3, 0, 0.38, 'baie3', ('croisee2', 'croisee')[(k // 3) % 2]); f.fronton(s, 1.55, ET2 + 4.1, 0.62, 0, 0.3, True)
+    f.rect(a - 0.32, b + 0.32, E2, ET2, 0.04, 'plinthe'); f.baie(s, 0.9, ET2 + 0.05, ET2 + 3.6, a, b, ET2, CHAP3, 0, 0.38, 'baie3', CROISEES[(len(f.nom) + (s > 0) + k * k * 2 + 1) % 3]); f.fronton(s, 1.55, ET2 + 4.1, 0.62, 0, 0.3, True)
     for d in (-1, 1): f.rect(s + d * 2.24 - 0.16, s + d * 2.24 + 0.16, ET2, CHAP3, 0, 'pierre', (s + d * 2.24 - 0.16, ET2, s + d * 2.24 + 3.84, ET2 + 5))
 
 
@@ -234,7 +238,7 @@ def avant_corps(f, s, k, lescot, coin=0):
         if z0: f.rect(s - 1.42, s + 1.42, z0, z1, p, 'plinthe', (s - 2, z0, s + 2, z1))
     for d in (-1, 1): f.cote(s + d * 1.42, p - 0.45, p, 0, SOCLE, -d)
     # rez-de-chaussée : porte ; les figures de l'œil-de-bœuf sont dans l'image
-    c = (s - 1.5, SOCLE, s + 1.5, CHAP); f.rect(s - 1.5, s - 0.85, SOCLE, CHAP, p, 'porte', c); f.rect(s + 0.85, s + 1.5, SOCLE, CHAP, p, 'porte', c); f.rect(s - 0.85, s + 0.85, SOCLE + 2.5, CHAP, p, 'porte', c)
+    c, y = (s - 1.5, SOCLE, s + 1.5, 5.7), 5.7; f.rect(s - 1.5, s - 0.85, SOCLE, y, p, 'porte', c); f.rect(s + 0.85, s + 1.5, SOCLE, y, p, 'porte', c); f.rect(s - 0.85, s + 0.85, SOCLE + 2.5, y, p, 'porte', c); f.rect(s - 1.5, s + 1.5, y, CHAP, p, FIGURES[k if lescot or s < 0 else (k + 1) % 3], (s - 1.5, y, s + 1.5, CHAP))
     for d in (-1, 1): f.rect(*sorted((s + d * 0.85, s + d * 1.42)), 0, SOCLE, p, 'pierre', (s - 2, 0, s + 2, 4)); f.cote(s + d * 0.85, p - 0.45, p, 0, SOCLE + 2.5, -d, 'pierre', None if f.clair and -d * f.S[0] > 0.05 else '-dos')
     f.dessus(s - 0.85, s + 0.85, p - 0.45, p, SOCLE + 2.5, bas=True); f.plan([(s - 0.85, 0.3), (s + 0.85, 0.3), (s + 0.85, 4.3), (s - 0.85, 4.3)], p - 0.45, 'bois', (s - 0.85, 0.3, s + 0.85, 4.3), None if f.clair else '-dos'); f.bloc(s - 1.1, s + 1.1, p - 0.45, p + 0.62, 0, 0.16, 'plinthe', 'sgdh'); f.bloc(s - 1.0, s + 1.0, p - 0.45, p + 0.25, 0.16, 0.32, 'plinthe', 'sgdh'); f.fronton(s, 1.3, SOCLE + 2.9, 0.66, p, 0.4)
     f.baie(s, 0.9, ET1 + 0.06, ET1 + 4.4, s - 1.5, s + 1.5, ET1, CHAP2, p, 0.42, 'baiea2', ('croisee', 'croisee2')[k % 2], (s - 1.55, ET1, s + 1.55, CHAP2))
@@ -246,9 +250,9 @@ def avant_corps(f, s, k, lescot, coin=0):
     bouts = ('g' if coin >= 0 else '') + ('d' if coin <= 0 else '')
     for d, k_ in ((-1, 'g'), (1, 'd')):
         if k_ in bouts: [f.cote(s + d * 4.15, 0, p, z0, z1, d) for z0, z1 in ((SOCLE, CHAP), (ET1, CHAP2))]
-    f.entablement(a, b, CHAP, E1, p + 0.36, 0.42, 'ent1', bouts); f.entablement(a, b, CHAP2, E2, p + 0.34, 0.5, 'ent2', bouts)
+    f.entablement(a, b, CHAP, E1, p + 0.36, 0.42, 'ent1', bouts); f.entablement(a, b, CHAP2, E2, p + 0.34, 0.5, 'ent2', bouts); [f.rect(s - 0.85, s + 0.85, z, z + 0.72, q, 'marbre', (s - 0.85, z, s + 0.85, z + 0.72)) for z, q in ((CHAP + 0.14, p + 0.40), (CHAP2 + 0.18, p + 0.38))]
     if lescot:                                                                       # attique, grand fronton courbe
-        z, c = E2 + 3.3, (s - 4.15, E2, s + 4.15, E2 + 3.3); f.baie(s, 0.79, E2 + 0.42, E2 + 2.6, a, b, E2, z, p + 0.3, 0.32, 'attique-c', 'attique-c', c, c); [f.cote(s + d * 4.15, 0, p + 0.3, E2, z, d) for d, k_ in ((-1, 'g'), (1, 'd')) if k_ in bouts]; arc_l(f, s, 4.35, z, 2.3, p + 0.3); return
+        z, c = E2 + 3.3, (s - 4.15, E2, s + 4.15, E2 + 3.3); f.baie(s, 0.79, E2 + 0.42, E2 + 2.6, a, b, E2, z, p + 0.3, 0.32, 'attique-c', 'attique-c', c, c); [f.cote(s + d * 4.15, 0, p + 0.3, E2, z, d) for d, k_ in ((-1, 'g'), (1, 'd')) if k_ in bouts]; arc_l(f, s, 4.35, z, 2.3, p + 0.3, 'fronton-l' if k == 1 else 'fronton-m'); return
     if k == 1:                                                                       # loge ouverte : colonnes dégagées devant un mur en retrait
         q = -0.95
         f.baie(s, 0.9, ET2 + 0.05, ET2 + 3.6, s - 1.55, s + 1.55, ET2, CHAP3, q, 0.3, 'baiea3', 'croisee2'); f.dessus(a, b, q, p + 0.5, ET2); f.dessus(a, b, q, p, CHAP3, bas=True)
@@ -292,8 +296,7 @@ def pavillon(f, lescot, plat):
             u, v = sorted((d * x0, d * x1)); f.bloc(u, v, 0 if x0 > 5 else p - 0.9, p + 0.55, 0, SOCLE, 'plinthe', 'sgdh', (u, 0, u + 4, SOCLE))
             for z0, z1 in ((E1, ET1), *(() if lescot else ((E2, ET2),))): f.bloc(u, v, p, p + 0.55, z0, z1, 'dé', 'sgdh')
         f.cote(d * g, 0, p, 0, H3, d); u, v = sorted((d * 4.2, d * 7.95)); w = d * 6.07
-        # arcade latérale : porche profond, porte sombre sous un œil-de-bœuf
-        f.arcade(w, 1.55, 0, NAIS, u, v, CHAP, p, 1.2, 'pierre', (u, 0, u + 8, 8), bas=False); f.rond(w, 1.55, 0, NAIS, CHAP, p - 1.2, 'porte', (w - 1.6, -1.2, w + 1.6, 7.9)); f.plan([(w - 1.1, 0), (w + 1.1, 0), (w + 1.1, 4.5), (w - 1.1, 4.5)], p - 1.15, 'bois', (w - 1.1, 0, w + 1.1, 4.5), '-creux')
+        f.arcade(w, 1.55, 0, NAIS, u, v, CHAP, p, p - SEUIL, 'pierre', (u, 0, u + 8, 8), bas=False)        # baie latérale, ouverte sur le vestibule
         f.rect(u, v, E1, ET1, p, 'plinthe', (u, E1, u + 4, ET1)); f.baie(w, 0.9, ET1 + 0.06, ET1 + 4.4, u, v, ET1, CHAP2, p, 0.42, 'baiea2', 'croisee', (w - 1.875, ET1, w + 1.875, CHAP2)); u2, v2 = sorted((d * 2.4, d * 4.2)); u3, v3 = sorted((d * 7.95, d * g))
         for a, b in ((u2, v2), (u3, v3)):
             for z0, z1 in ((SOCLE, CHAP), (ET1, CHAP2), *(() if lescot else ((ET2, CHAP3),))): f.rect(a, b, z0, z1, p, 'pierre', (a, z0, a + 4, z0 + 4 * (z1 - z0) / 4.0))
@@ -302,8 +305,8 @@ def pavillon(f, lescot, plat):
         f.colonne(x, p + 0.1, SOCLE, CHAP, 0.35); f.colonne(x, p + 0.1, ET1, CHAP2, 0.32, False)
         if not lescot: f.colonne(x, p + 0.08, ET2, CHAP3, 0.3, False)
     r = PASSE
-    if plat: f.dessus(-2.42, 2.42, 0.4, p, CHAP, bas=True); [f.cote(d * 2.42, 0.4, p, 0, CHAP, -d, ou='-creux') for d in (-1, 1)]
-    else: f.arcade(0, r, 0, CHAP - r - 0.4, -2.42, 2.42, CHAP, p, 1.6, 'pierre', (-4, 0, 4, 8), bas=False)
+    if plat: f.dessus(-2.42, 2.42, SEUIL, p, CHAP, bas=True); [f.cote(d * 2.42, SEUIL, p, 0, CHAP, -d, ou='-creux') for d in (-1, 1)]
+    else: f.arcade(0, r, 0, CHAP - r - 0.4, -2.42, 2.42, CHAP, p, p - SEUIL, 'pierre', (-4, 0, 4, 8), bas=False)
     f.entablement(-g, g, CHAP, E1, p + 0.42, 0.45, 'ent1', 'gd'); f.entablement(-g, g, CHAP2, E2, p + 0.4, 0.55, 'ent2', 'gd')
     c = (-1.65, E1 + 0.1, 1.65, 16.6); f.arcade(0, 1.5, E1, 14.95, -2.42, 2.42, CHAP2, p, 0.5, 'pierre', (-2.42, E1, 5.58, E1 + 8)); f.rond(0, 1.5, E1, 14.95, CHAP2, p - 0.5, 'cintree', c)
     if lescot: horloge(f, p); return
@@ -369,12 +372,41 @@ def comble(f):
         for x in (31.5, 48.0): f.bloc(d * x - 0.9, d * x + 0.9, -6.6, -4.8, z + 4.5, z + 8.4, 'cheminee', 'sgdh', (d * x - 0.9, z + 2.4, d * x + 0.9, z + 8.4))
 
 
+def vestibule(f, G):
+    """Derrière les trois baies : la nef du passage entre deux rangs de colonnes jumelées, deux bas-côtés à plafond de caissons, une grande porte au fond
+    de chacun, lanterne pendue au milieu (photo du passage de l'ouest)."""
+    r, zs, g, z1 = 2.42, 5.3, 7.9, 7.7; P = f.monde; X = 3.62
+    for d in (-1, 1):
+        R = lambda s: sorted((d * s[0], d * s[1])); l = (FOND - SEUIL) / -3; m = (X + g) / 2 * d
+        for p in COLONNES: f.colonne(d * 3.02, p, 0.0, zs, 0.36, False, haut=0.6, tour=(0.0, 2 * math.pi)); f.bloc(*R((2.52, 3.52)), p - 0.5, p + 0.5, 0, 0.14, 'plinthe', 'sgd')
+        for i in range(3):                                                           # architrave des colonnes, mur du dehors, caissons du plafond
+            a, b = SEUIL - l * i, SEUIL - l * i - l; f.dessus(*R((r, X)), b, a, zs, 'ent1', bas=True); f.cote(d * X, b, a, zs, z1, d, 'ent1', '-creux', (0, 0.42, 0, 1)); f.cote(d * g, b, a, 0, 3.85, -d, 'pierre', '-dos' if i == 0 else '-creux', (0, 0.5, 0, 0.96)); f.cote(d * g, b, a, 3.85, z1, -d, 'pierre', '-creux', (0, 0.5, 0, 0.96))
+            for u, v in ((X, (X + g) / 2), ((X + g) / 2, g)): s0, s1 = R((u, v)); f.brut([(s0, b, z1), (s1, b, z1), (s1, a, z1), (s0, a, z1)], (0, 0, -1), 'voute', [(0, 0), (1, 0), (1, 1), (0, 1)], '-creux')
+        # fond : mur, porte à deux vantaux dans son chambranle
+        s0, s1 = R((r, g)); f.rect(s0, s1, 0, 3.85, FOND, 'pierre', (s0, 0, s0 + 8, 4), '-creux'); f.rect(s0, s1, 3.85, z1, FOND, 'pierre', (s0, 3.85, s0 + 8, 7.85), '-creux'); f.plan([(m - 1.25, 0), (m + 1.25, 0), (m + 1.25, 4.8), (m - 1.25, 4.8)], FOND + 0.10, 'bois', (m - 1.25, 0, m + 1.25, 4.8), '-creux')
+        for a, b, c, e in ((-1.6, -1.25, 0, 5.15), (1.25, 1.6, 0, 5.15), (-1.25, 1.25, 4.8, 5.15), (-1.85, 1.85, 5.15, 5.5)): f.bloc(m + a, m + b, FOND, FOND + (0.42 if c > 5 else 0.22), c, e, 'plinthe', 'sgdb', None)
+        # le dedans du mur de façade, percé de la baie latérale
+        w, q, n = d * 6.07, 1.55, 8; A_ = [(w + q * math.cos(math.pi * k / n), NAIS + q * math.sin(math.pi * k / n)) for k in range(n + 1)]
+        def dos(Q): c = min(s for s, _ in Q); f.brut([(s, SEUIL, z) for s, z in Q], (0, -1, 0), 'pierre', [((s - s0) / 8, max(0.0, z % 3.9 / 4 if max(k for _, k in Q) - min(k for _, k in Q) < 3.9 else z / 8)) for s, z in Q], '-creux')
+        for a, b in ((s0, w - q), (w + q, s1)): dos([(a, 0), (b, 0), (b, NAIS), (a, NAIS)]); dos([(a, NAIS), (b, NAIS), (b, z1), (a, z1)])
+        for a, b in zip(A_, A_[1:]): dos([b, a, (a[0], z1), (b[0], z1)])
+    # lanterne : tige, chapeau, six vitres dans leur monture, culot
+    x, y, _ = P(0, (SEUIL + FOND) / 2, 0); lanterne(G, x, y, 5.15, 1.0); G.prisme(x, y, 0.02, 0.02, 6.0, 7.7, 4, FER)
+    for d in (-1, 1): x, y, _ = P(d * 3.02, LAMPE, 0); G.prisme(x, y, 0.17, 0.12, 0, 0.75, 6, FER, True); G.prisme(x, y, 0.055, 0.045, 0.75, 2.75, 5, FER); G.prisme(x, y, 0.05, 0.10, 2.75, 2.87, 5, FER); lanterne(G, x, y, 3.2, 0.8)       # et ses réverbères entre les colonnes
+
+
+def lanterne(G, x, y, z, k):
+    """Lanterne à six pans (milieu en `z`, `k` : taille) : verre clair, monture sombre, chapeau à boule."""
+    G.prisme(x, y, 0.20 * k, 0.29 * k, z - 0.42 * k, z + 0.30 * k, 6, (232, 220, 190)); G.prisme(x, y, 0.36 * k, 0.10 * k, z + 0.30 * k, z + 0.62 * k, 6, FER, True); G.prisme(x, y, 0.07 * k, 0.05 * k, z + 0.62 * k, z + 0.85 * k, 5, FER, True); G.prisme(x, y, 0.06 * k, 0.24 * k, z - 0.56 * k, z - 0.42 * k, 6, FER)
+    for i in range(6):
+        t = math.pi / 3 * i; c, s = math.cos(t), math.sin(t); u = 0.022 * k; Q = [(x + c * a - s * b, y + s * a + c * b, h) for a, b, h in ((0.215 * k, -u, z - 0.42 * k), (0.215 * k, u, z - 0.42 * k), (0.305 * k, u, z + 0.30 * k), (0.305 * k, -u, z + 0.30 * k))]; G.plan(Q, FER, (c, s, 0))
+
+
 def passage(f, G, vue):
-    """Passage voûté sous un pavillon : murs, caissons, grille dorée fermée et la vue derrière. À l'ouest (vue None) il traverse tout."""
-    r, zs, fin = 2.42, 5.3, -DEDANS if vue else -20.6; p0 = 0.4; n = max(2, round((p0 - fin) / 2.6)); e = (p0 - fin) / n
-    for i in range(n):
-        a, b = p0 - e * i, p0 - e * i - e
-        for d in (-1, 1):
+    """Passage voûté sous un pavillon : caissons, puis murs au-delà du vestibule, grille dorée fermée et la vue derrière. À l'ouest (vue None) il traverse tout."""
+    vestibule(f, G); r, zs, fin = 2.42, 5.3, -DEDANS if vue else -20.6; p0 = SEUIL; n = max(3, round((p0 - fin) / 2.6)); L = [p0 + (FOND - p0) * i / 2 for i in range(3)]; L += [FOND + (fin - FOND) * i / (n - 2) for i in range(1, n - 1)]
+    for i, (a, b) in enumerate(zip(L, L[1:])):
+        for d in (-1, 1) if a <= FOND else ():
             f.cote(d * r, b, a, 0, 0.9, -d, 'plinthe', '-dos', (0, 0.6, 0.5, 1)); f.cote(d * r, b, a, 0.9, zs, -d, 'pierre', '-dos' if i < 2 else '-creux', (0, 0.65, 0, 1)); f.bloc(*sorted((d * r, d * (r - 0.13))), b - 0.0, b + 0.55, 0, zs, 'pierre', 'sgd') if vue is None and i % 2 else None
             f.cote(d * (r - 0.1), b, a, zs - 0.3, zs, -d, 'ent1', '-dos', (0, 0.5, 0.64, 1))
         for k in range(6):
@@ -451,8 +483,9 @@ class FeuilleCour(FeuilleJardin):
         self.rgb = np.empty((self.H, self.W, 3)); self.rgb[:] = fond; self.masque = np.zeros((self.H, self.W, 4), np.uint8); self.masque[..., 0] = 255; self.ombre = np.zeros((self.H, self.W))
 
 
-FX, FY, FR = -0.2, -0.8, 9.1                                                         # fontaine : centre, rayon de la margelle (contour OpenStreetMap)
-PAVE, DALLE = (152, 139, 114), (172, 164, 146)
+FX, FY, FR, ML, MH = -0.2, -0.8, 8.5, 1.1, 0.4                                       # fontaine : centre, rayon de l'eau (la margelle au contour OpenStreetMap), largeur et hauteur de la margelle
+OMBRE = 0.5                                                                          # part de soleil retirée au sol à l'ombre : les quatre fronts clairs l'éclairent (0,62 le rendait presque noir)
+PAVE, DALLE = (170, 154, 124), (182, 172, 150)
 
 
 def peindre(clarte, taille, bancs):
@@ -476,12 +509,40 @@ def peindre(clarte, taille, bancs):
     M = MUR
     corps([(-M - 14, -M - 14), (-M, -M - 14), (-M, M + 14), (-M - 14, M + 14)], 22.6); corps([(-M - 8, -M - 14), (-M - 5.6, -M - 14), (-M - 5.6, M + 14), (-M - 8, M + 14)], 28.4); corps([(-M - 14, -M - 14), (M + 14, -M - 14), (M + 14, -M), (-M - 14, -M)], BAL)
     corps([(-M - 16, -PAV), (-M + PP, -PAV), (-M + PP, PAV), (-M - 16, PAV)], 31.0); [corps([(-M - 7.4 - 8.4 * c, -9.2 * c), (-M - 7.4 + 8.4 * c, -9.2 * c), (-M - 7.4 + 8.4 * c, 9.2 * c), (-M - 7.4 - 8.4 * c, 9.2 * c)], h) for c, h in ((0.96, 33.5), (0.87, 36), (0.72, 38.5), (0.45, 41.8))]; corps([(-PAV, -M - 6), (PAV, -M - 6), (PAV, -M + PP), (-PAV, -M + PP)], 26.5); corps([(-1.5, -M - 6), (1.5, -M - 6), (1.5, -M + PP + 1), (-1.5, -M + PP + 1)], 30.5)
-    [corps([(-M - 7, d * 8.2 - 0.8), (-M - 4, d * 8.2 - 0.8), (-M - 4, d * 8.2 + 0.8), (-M - 7, d * 8.2 + 0.8)], 39.6) for d in (-1, 1)]; im = im.filter(ImageFilter.GaussianBlur(1.2)); Fe.ombre = np.asarray(im.resize((W, H), Image.BOX), float) / 255 * 0.62
+    [corps([(-M - 7, d * 8.2 - 0.8), (-M - 4, d * 8.2 - 0.8), (-M - 4, d * 8.2 + 0.8), (-M - 7, d * 8.2 + 0.8)], 39.6) for d in (-1, 1)]; im = im.filter(ImageFilter.GaussianBlur(1.2)); Fe.ombre = np.asarray(im.resize((W, H), Image.BOX), float) / 255 * OMBRE
     # demi-ombre au pied des murs (le ciel y est caché), passages noircis, margelle, bancs
-    pied = np.clip((m - 57.5) / 3.6, 0, 1) ** 2; Fe.ombre = np.maximum(Fe.ombre, 0.62 * (np.maximum(np.abs(x), np.abs(y)) > 60.6)); Fe.rgb *= (1 - 0.3 * pied)[..., None]; Fe.rgb[dedans] *= 0.85
-    j = Image.new('L', (W * 3, H * 3), 0); d3 = ImageDraw.Draw(j); c = [(FX + (FR + 0.8) * math.cos(t), FY + (FR + 0.8) * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 48)]; d3.polygon([Fe.px(a + S[0] * 0.55, b + S[1] * 0.55, 3) for a, b in c], fill=170); d3.polygon([Fe.px(a, b, 3) for a, b in c], fill=170)
-    for bx, by, vert in bancs: u, v = (0.28, 1.65) if vert else (1.65, 0.28); d3.polygon([Fe.px(a, b, 3) for a, b in ((bx - u, by - v), (bx + u + 0.5, by - v), (bx + u + 0.5, by + v + 0.2), (bx - u, by + v + 0.2))], fill=140)
+    pied = np.clip((m - 57.5) / 3.6, 0, 1) ** 2; Fe.ombre = np.maximum(Fe.ombre, OMBRE * (np.maximum(np.abs(x), np.abs(y)) > 60.6)); Fe.rgb *= (1 - 0.3 * pied)[..., None]; Fe.rgb[dedans] *= 0.85
+    j = Image.new('L', (W * 3, H * 3), 0); d3 = ImageDraw.Draw(j); c = [(FX + (FR + ML) * math.cos(t), FY + (FR + ML) * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 48)]; d3.polygon([Fe.px(a + S[0] * 0.55, b + S[1] * 0.55, 3) for a, b in c], fill=170); d3.polygon([Fe.px(a, b, 3) for a, b in c], fill=170)
+    for bx, by, vert in bancs: u, v = (0.36, 1.1) if vert else (1.1, 0.36); d3.polygon([Fe.px(a, b, 3) for a, b in ((bx - u, by - v), (bx + u + 0.5, by - v), (bx + u + 0.5, by + v + 0.2), (bx - u, by + v + 0.2))], fill=140)
     Fe.ombre = np.maximum(Fe.ombre, np.asarray(j.resize((W, H), Image.BOX), float) / 255); Fe.ombre = np.round(Fe.ombre * 24) / 24; loin = (np.abs(y) > 68) | (x > 76); Fe.rgb[loin] = 128; Fe.ombre[loin] = 0; return Fe
+
+
+def margelle(EA, F, E):
+    """Margelle ronde, basse et large, au dos bombé (photos du soir et 57780), et le plan d'eau."""
+    P = [(ML + 0.08, 0.0), (ML + 0.04, MH * 0.62), (ML - 0.12, MH * 0.94), (ML * 0.45, MH), (0.05, MH * 0.90), (0.0, MH - 0.16)]; C = [(150, 136, 110), (196, 182, 152), (212, 198, 168), (204, 190, 160), (112, 106, 88)]; n = len(E)
+    ann = [[(FX + (FR + e) * math.cos(2 * math.pi * i / n), FY + (FR + e) * math.sin(2 * math.pi * i / n), z) for i in range(n + 1)] for e, z in P]; zw = MH - 0.15; uv = lambda p: (p[0] / 9.7, p[1] / 9.7)
+    for i in range(n):
+        t = 2 * math.pi * (i + 0.5) / n; k = 1 + 0.05 * math.sin(i * 2.7)
+        for (r0, z0), (r1, z1), a, b, c in zip(P, P[1:], ann, ann[1:], C): F.plan([a[i], a[i + 1], b[i + 1], b[i]], c, ((z1 - z0) * math.cos(t), (z1 - z0) * math.sin(t), max(0.0, r0 - r1)), k)
+        EA.eau.face([(FX, FY, zw), (*E[i], zw), (*E[(i + 1) % n], zw)], (0, 0, 1), uv=[uv((FX, FY)), uv(E[i]), uv(E[(i + 1) % n])])
+
+
+def gerbes(EA, F, zw):
+    """Fontaine : vasque basse sur son pied, jet vertical fin et douze filets qui montent en gerbe et retombent dans l'eau (photos de jour et du soir). Chaque filet
+    est deux rubans croisés du matériau des nappes : il se lit de partout sans remplir l'écran."""
+    F.prisme(FX, FY, 0.42, 0.30, zw - 0.1, zw + 0.42, 8, (150, 138, 116)); F.prisme(FX, FY, 0.34, 1.05, zw + 0.42, zw + 0.70, 12, (164, 152, 128)); F.prisme(FX, FY, 1.05, 1.0, zw + 0.70, zw + 0.78, 12, (176, 164, 140), True); J = EA.jet
+    def ruban(P, L, u, v0):
+        k = J.n(); d = 0.0
+        for i, p in enumerate(P):
+            d += math.dist(p, P[i - 1]) if i else 0.0
+            for s in (-1, 1): J.a['position'] += [p[0] + s * L[i][0], p[2] + s * L[i][2], -(p[1] + s * L[i][1])]; J.a['uv'] += [u + 0.05 * (s + 1) * 0.5, v0 + d / 2.6]
+        for i in range(len(P) - 1): J.idx += [k + 2 * i, k + 2 * i + 1, k + 2 * i + 3, k + 2 * i, k + 2 * i + 3, k + 2 * i + 2]
+    for i in range(12):
+        a = 2 * math.pi * i / 12; c, s = math.cos(a), math.sin(a); r0, r1, h = 0.30, 2.75, 2.35; b = zw + 0.75; T = [k / 8 for k in range(9)]; f = lambda t: (r0 + (r1 - r0) * t, b + 4 * h * t * (1 - t) - (b - zw) * t); P = [(FX + c * f(t)[0], FY + s * f(t)[0], f(t)[1]) for t in T]
+        for m in (0, 1): ruban(P, [(-s * w, c * w, 0.0) if m else (c * w * 0.6, s * w * 0.6, w * 0.8) for w in (0.022 + 0.060 * t for t in T)], 0.07 * i % 0.9, 0.13 * i)
+    for q in range(3): t = math.pi * q / 3; ruban([(FX, FY, zw + 0.7 + 3.1 * k / 4) for k in range(5)], [(math.cos(t) * w, math.sin(t) * w, 0.0) for w in (0.05, 0.07, 0.10, 0.15, 0.05)], 0.2 * q, 0.0)
+    n = 16; O = lambda r, z: [(FX + r * math.cos(2 * math.pi * k / n), FY + r * math.sin(2 * math.pi * k / n), z) for k in range(n + 1)]
+    for r, e in ((2.75, 0.42), (0.55, 0.30)): ruban(O(r, zw + 0.02 if r > 1 else zw + 0.80), [(e * math.cos(2 * math.pi * k / n), e * math.sin(2 * math.pi * k / n), 0.0) for k in range(n + 1)], 0.3, 0.0)
 
 
 # ------------------------------------------------------------------------------------------------ le lieu
@@ -501,17 +562,16 @@ def construire(nom, fiche):
     bancs, mobilier = [], []
     for u, v in (rl.lieu(*q) for q in st['bancs']):
         vert = abs(u) > abs(v); w = min(56.6, max(abs(u), abs(v))); u, v = (math.copysign(w, u), v) if vert else (u, math.copysign(w, v)); h = math.atan2(0 if vert else -v, -u if vert else 0); bancs.append((u, v, vert)); R = Repere(F, u, v, h - math.pi / 2)
-        R.bloc(-1.65, -0.24, 1.65, 0.24, 0.34, 0.46, (196, 186, 164), 'hbsnoe'); [R.bloc(a - 0.13, -0.18, a + 0.13, 0.18, 0, 0.34, (168, 158, 138), 'snoe') for a in (-1.2, 1.2)]; solide(u, v, *((0.28, 1.65) if vert else (1.65, 0.28)), 'zone-banc', 0.46); mobilier.append(['banc-pierre', u, v, h])
-    EA = Bassins(F, solide); E = [(FX + FR * math.cos(2 * math.pi * i / 32), FY + FR * math.sin(2 * math.pi * i / 32)) for i in range(32)]; ext, _ = EA.bassin(E, 0.55, 0.75, 0.22); EA.jet_eau(FX, FY, 0.34, 5.2); F.prisme(FX, FY, 0.9, 0.7, 0.1, 0.5, 10, (120, 116, 104), True)
-    for a, b in ((0, 1), (math.sqrt(0.5), math.sqrt(0.5)), (1, 0), (math.sqrt(0.5), -math.sqrt(0.5))): solide(FX, FY, FR + 0.75, (FR + 0.75) * math.tan(math.pi / 8), 'zone-bassin', 0.55, *((b, a) if (a, b) != (0, 1) else ()))
-    for a in range(4): t = math.pi / 8 + a * math.pi / 4; solide(FX, FY, FR + 0.75, (FR + 0.75) * math.tan(math.pi / 16), 'zone-bassin', 0.55, math.cos(t), math.sin(t))
+        R.bloc(-1.1, -0.36, 1.1, 0.36, 0.28, 0.46, (148, 140, 124), 'hsnoe'); [R.bloc(a - 0.24, -0.29, a + 0.24, 0.29, 0, 0.28, (122, 113, 96), 'snoe') for a in (-0.66, 0.66)]; solide(u, v, *((0.36, 1.1) if vert else (1.1, 0.36)), 'zone-banc', 0.46); mobilier.append(['banc-pierre', u, v, h])
+    EA = Bassins(F, solide); E = [(FX + FR * math.cos(2 * math.pi * i / 40), FY + FR * math.sin(2 * math.pi * i / 40)) for i in range(40)]; margelle(EA, F, E); gerbes(EA, F, MH - 0.15)
+    for a, b in ((0, 1), (math.sqrt(0.5), math.sqrt(0.5)), (1, 0), (math.sqrt(0.5), -math.sqrt(0.5))): solide(FX, FY, FR + ML, (FR + ML) * math.tan(math.pi / 8), 'zone-bassin', MH, *((b, a) if (a, b) != (0, 1) else ()))
+    for a in range(4): t = math.pi / 8 + a * math.pi / 4; solide(FX, FY, FR + ML, (FR + ML) * math.tan(math.pi / 16), 'zone-bassin', MH, math.cos(t), math.sin(t))
     for f in fr:
-        for d in (-1, 1):                                                            # les piles, et le fond des porches entre elles
-            for a, b, q in ((2.42, 4.5, PP + 0.6), (4.5, 7.64, PP - 1.1), (7.64, 9.85, PP + 0.6)): x, y, _ = f.monde(d * (a + b) / 2, (q - 3) / 2, 0); hw, hh = (q + 3) / 2, (b - a) / 2; solide(x, y, *((hw, hh) if f.nv[0] else (hh, hw)), 'zone-pavillon', 26)
-        if f.nom == 'ouest':                                                                 # les murs du passage ouest jusqu'à la porte
-            for d in (-1, 1): x, y, _ = f.monde(d * 2.92, -11.8, 0); solide(x, y, 8.8, 0.5, 'zone-pavillon', 26)
-    Fe = peindre(st.get('clarte', 1.15), st['sol'], bancs); sol = Maille({'position': 3, 'normal': 3, 'uv': 2}); a = MUR + 0.8; sol_perce(sol, Fe.uv, [-a, a], [(-a, a)], [E]); q = lambda x0, y0, x1, y1: sol.face([(x, y, 0) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))], (0, 0, 1), uv=[Fe.uv(x, y) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]); q(-83, -2.6, -a, 2.6); q(a, -2.6, a + 13, 2.6); q(-2.6, a, 2.6, a + 13); q(-2.6, -a - 13, 2.6, -a)
-    textures = A.textures() + cartes(Fe); mats += [dict(nom='z-sol', base='sol', tex={'map': 'sol', 'groundC': 'sol-c', 'matMask': 'sol-m'}, sel=st.get('sel', 1)), dict(nom='z-eau', base='eau-bassin', tex={}, coul=[round(v, 4) for v in lin((74, 100, 92))], opac=0.55)]
+        def massif(d, a, b, q0, q1): x, y, _ = f.monde(d * (a + b) / 2, (q0 + q1) / 2, 0); hw, hh = (q1 - q0) / 2, (b - a) / 2; solide(x, y, *((hw, hh) if f.nv[0] else (hh, hw)), 'zone-pavillon', 26)
+        for d in (-1, 1):                                                            # piles de la façade, colonnes, murs du vestibule (à l'ouest, jusqu'à la porte)
+            for q in ((2.3, 4.52, SEUIL, PP + 0.6), (7.62, 9.85, SEUIL, PP + 0.6), (7.9, 9.85, FOND, SEUIL), (2.42, 9.85, -20.6 if f.nom == 'ouest' else -DEDANS, FOND), *((2.62, 3.42, p - 0.4, p + 0.4) for p in COLONNES), (2.85, 3.19, LAMPE - 0.17, LAMPE + 0.17)): massif(d, *q)
+    Fe = peindre(st.get('clarte', 1.15), st['sol'], bancs); sol = Maille({'position': 3, 'normal': 3, 'uv': 2}); a = MUR + 0.8; sol_perce(sol, Fe.uv, [-a, a], [(-a, a)], [E]); q = lambda x0, y0, x1, y1: sol.face([(x, y, 0) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))], (0, 0, 1), uv=[Fe.uv(x, y) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]); c, v = MUR - FOND, 7.95; h = a - 0.06; w = c - 0.06; q(-c, -v, -h, v); q(h, -v, c, v); q(-v, h, v, c); q(-v, -c, v, -h); q(-83, -2.6, -w, 2.6); q(w, -2.6, a + 13, 2.6); q(-2.6, w, 2.6, a + 13); q(-2.6, -a - 13, 2.6, -w)      # 6 cm de recouvrement : bord à bord, le fond perçait en pointillé
+    textures = A.textures() + cartes(Fe); mats += [dict(nom='z-sol', base='sol', tex={'map': 'sol', 'groundC': 'sol-c', 'matMask': 'sol-m'}, sel=st.get('sel', 1)), dict(nom='z-eau', base='eau-bassin', tex={}, coul=[round(v, 4) for v in lin((104, 116, 96))], opac=0.5)]
     cat = fiche['catalogue']; B = ReliefRenvoi(None, (1, 1, 1), RENVOI, 0.4); px, py = rl.lieu(cat['x'], cat['y']); RA.barriere(Repere(B, px - 3.45, py, -math.pi / 2), -2.3, 2.3, 0.0)
     mailles += [dict(nom=nom + '-sol', mat='z-sol', m=sol, ombre=1), dict(nom=nom + '-volumes', mat='vcFlat', m=F), dict(nom=nom + '-eau', mat='z-eau', m=EA.eau), dict(nom=nom + '-jet', mat='nappe-eau', m=EA.jet, ordre=1), dict(nom='porte', mat='vcFlat', m=B)]
     for e in mailles:
@@ -524,7 +584,7 @@ def construire(nom, fiche):
     return {'aire': cat['aire'], 'solides': [rl.solide(s) for s in solides], 'trottoirs': [tr]}, vie, mailles, textures, mats, {'bancs': len(bancs), 'solides': len(solides)}, []
 
 
-def aire(): return [(0, 0, AIRE, AIRE), (-(MUR + 20.4) + 14, 0, 14.0, 2.1), (MUR + 1.2, 0, 4.6, 2.1), (0, MUR + 1.2, 2.1, 4.6), (0, -MUR - 1.2, 2.1, 4.6)]
+def aire(): return [(0, 0, AIRE, AIRE), (-(MUR + 20.4) + 14, 0, 14.0, 2.1), (MUR + 1.2, 0, 4.6, 2.1), (0, MUR + 1.2, 2.1, 4.6), (0, -MUR - 1.2, 2.1, 4.6)] + [(u * (MUR + 0.7), v * (MUR + 0.7), *((4.4, 7.4) if u else (7.4, 4.4))) for u, v in ((-1, 0), (1, 0), (0, 1), (0, -1))]
 
 
 def cartes(Fe):
