@@ -81,8 +81,8 @@ Compté avec les pièces de l'essai (P 380 triangles, E 135, T 12), une enseigne
 
 | Lieu | P / E / T | Triangles posés | Feuille 1024 × | Mio | Octets | Marge du paquet : triangles, appels, Mio, octets |
 |---|---|---|---|---|---|---|
-| `royale` | 8 / 11 / 15 | 4 705 | 480 | 2.5 | 208 ko | 2 459, 9, 0.2, 200 784 |
-| `madeleine` | 4 / 10 / 11 | 3 002 | 416 | 2.2 | 148 ko | dans le paquet `royale` |
+| `royale` | 8 / 11 / 15 | 4 705 | 480 | 2.5 | 208 ko | 34 035, 13, 4.2, 790 396 (T556) |
+| `madeleine` | 4 / 10 / 11 | 3 002 | 416 | 2.2 | 148 ko | 15 565, 4, 5.2, 444 076 (T556 ; un appel réservé au dôme de Saint-Augustin) |
 | `tronchet` (fait) | 6 / 22 / 24 | voir `tronchet.md` | 624 | 3.3 | 139 ko | 9 163, 1, 0.4, 320 592 |
 | `haussmann` | 3 / 6 / 10 | 2 070 | 160 | 0.8 | 84 ko | 223, 0, 0.3, 199 224 |
 | `havre` | 5 / 11 / 13 | 3 541 | 448 | 2.3 | 169 ko | 3 739, 8, 2.4, 446 120 |
@@ -92,11 +92,11 @@ Compté avec les pièces de l'essai (P 380 triangles, E 135, T 12), une enseigne
 Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le boulevard, où tout entre dans les maillages de T530. **Aucun programme nouveau.**
 
 **Où le reprendre**
-- `royale` : `facade-m` de 512 × 1024 à 256 × 512 rend 2,0 Mio, comme dans les quatre autres rues (jugé invisible à 5 m en T530) ; le sol pèse 12 Mio contre 3,6 à 6,3 dans les quatre autres rues : le réduire rend plusieurs Mio, mais il est sous les yeux, à juger à la caméra du jeu.
+- `royale` et `madeleine` : `facade-m` est déjà à 256 × 512 (T556) ; le sol pèse 12 Mio contre 3,6 à 6,3 dans les quatre autres rues : le réduire rend plusieurs Mio, mais il est sous les yeux, à juger à la caméra du jeu.
 - `haussmann` : ôter les façades peintes remplacées, sinon les 223 triangles libres ne suffisent pas ; agrandir la feuille `magasins` au lieu d'en ajouter une, et rendre 0,5 Mio ailleurs.
 - `augustin` : les octets manquent (199 ko pour 143 libres) ; ôter les façades remplacées, demi-feuille de silhouettes. Le Cercle (T554) passe avant.
 
-**Téléchargement** : 14,84 Mo aujourd'hui (`paquets-poids.test.mjs`).
+**Téléchargement** : 14,84 Mo avant T553, T556 et les Champs-Élysées (`paquets-poids.test.mjs`).
 - Plafond de 25 Mo (propriétaire, 26 déc.) : tout entre, environ 15,9 Mo, 16,2 avec le découpage ci-dessous.
 - Avec l'ancien plafond de 15 Mo, il ne restait que 162 ko : le boulevard seul, ou les enseignes sans vitrines.
 
@@ -110,7 +110,7 @@ Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le bou
 | Réserve | 0,9 |
 
 ## Découper `royale` à la Madeleine
-Seul paquet à couper : il lui manque 5 200 triangles et 4,5 Mio pour ses 59 commerces.
+**Fait (T556), à y 443 et non 457 : `madeleine.md`.** La proposition d'origine :
 - **`royale`** garde la rue, y 213 à 457 ; **`madeleine`** prend la place et l'église, y 457 à 662. Les maillages propres à la place et à l'église font déjà 27 467 triangles : deux paquets d'environ 30 000, moitié pleins, chacun avec sa feuille de façades.
 - `madeleine` devient l'enfant de `royale` et le parent de `tronchet` : deux lieux chargés au plus, comme aujourd'hui.
 - **Le prix** : l'église ferme la rue Royale, il faut sa façade sud en doublure dans `royale` (`voisin.py`), et la rue en doublure vue des marches. Place de la porte, règle `catalogue` et passage sans à-coup : à prouver avant de dessiner les boutiques. Tâche à part, avant les commerces de la rue.

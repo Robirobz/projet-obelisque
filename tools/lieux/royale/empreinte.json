@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 23,
+  "version": 24,
   "constructeur": "zones_royale",
   "releve": {
    "bbox": [
@@ -18,5 +18,5 @@
   },
   "osm_bbox": "2.3195,48.8668,2.3275,48.8716"
  },
- "sha256": "d8f40af9de2bd56b892353b0f7595bea096e05b433f2f2dc8a7e925126bc3501"
+ "sha256": "1dcdc0de1b6a29258f377abb0e215caa1e23f0aaa5c178c3e2ced198fa6ee3a9"
 }

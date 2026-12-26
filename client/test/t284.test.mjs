@@ -1,17 +1,14 @@
 // T284 (docs/domaines/zones.md) : platanes de la rue Royale et de la place de la Madeleine. Lu dans le paquet publié, sans navigateur.
 import { describe, expect, it } from 'vitest';
-import fs from 'node:fs';
-import path from 'node:path';
+import { rueEtPlace } from './blocs-zone.mjs';
 import * as THREE from 'three';
-import { ROYALE_MURS, ZONES, nomPaquet } from '../../shared/zones';
-import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
+import { ROYALE_MURS } from '../../shared/zones';
 import { derriere, MARGE_MODELE, niveauModele } from '../src/zones/inst';
 import { BAS, BOIS, boisSousImage } from '../src/decor/feuillage';
 import { Maille, MASSIF, PLATANES_LOIN, platanesLoin, relaisRoyale } from '../src/lointain';
 import { CARTE_N } from '../src/decor/arbres-loin';
 
-const CAT = ZONES.find(z => z.nom === 'royale'), texte = fs.readFileSync(path.resolve(import.meta.dirname, '../public/zones', nomPaquet(CAT)), 'utf8');
-const paquet = lirePaquet(await decompresser(deBase64(texte)), CAT, texte.length);
+const { CAT, paquet, rue, place } = await rueEtPlace();
 const maille = nom => paquet.mailles.find(m => m.nom === nom);
 const lot = paquet.inst.find(i => i.nom === 'platanes'), HOUPPIERS = ['royale-platanes', 'royale-platanes-no', 'royale-platanes-ne'];
 const boite = m => { const b = new THREE.Box3(), P = m.att.position.a, v = new THREE.Vector3(); for (let i = 0; i < P.length; i += 3) b.expandByPoint(v.set(P[i], P[i + 1], P[i + 2])); return b; };
@@ -122,7 +119,7 @@ describe('T284 : platanes de la rue Royale', () => {
   it('feuille de sol : luminance par pas de 3 (le grain de l\u2019enrobé ne se comprime pas autrement), paquet sous 2 Mo', () => {
     const t = paquet.tex.find(q => q.nom === 'sol'); expect(t.c).toBe(2);
     const vus = new Set(); for (let i = 0; i < t.data.length; i += 2) vus.add(t.data[i] % 3);
-    expect([...vus]).toEqual([1]); expect(texte.length).toBeLessThan(CAT.octetsMax);
+    expect([...vus]).toEqual([1]); for (const z of [rue, place]) expect(z.paquet.octets).toBeLessThan(z.cat.octetsMax);
   });
   it('relais à la porte : le lointain de la place porte les rangs de platanes là où le paquet les plante, dans un maillage que la zone remplace', () => {
     expect(CAT.remplace).toContain('lointain-royale');
