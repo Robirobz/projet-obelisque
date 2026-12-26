@@ -30,10 +30,11 @@ def vus(T, poses, murs=()):
     return part
 
 
-def poser(mailles, textures, mats, nom, pre, poses, k=4, murs=(), sans=(), zone=None, sol=None, k_sol=4, modeles=(), plus=None, en='', uni=None):
+def poser(mailles, textures, mats, nom, pre, poses, k=4, murs=(), sans=(), zone=None, sol=None, k_sol=4, modeles=(), plus=None, en='', uni=None, entiers=()):
     """Ajoute aux listes du paquet d'ici la vue du voisin `nom`, en maillages `<pre>-*`. `sans` : débuts des noms de maillages laissés ; `zone` :
     (x0, y0, x1, y1) à prendre ; `sol` : (x0, x1), le sol du voisin entre ces deux plans ; `modeles` : [(modèle, copies)] cuits à leur place, sans
-    leur matériau ; `en` : un matériau qui prend aussi les faces des siens de même image (un appel au lieu de trois), chacune à la clarté qui domine, et avec `uni` (u, v) les volumes, à la teinte de ce point ; `plus` : volumes joints. Rend le nombre de triangles."""
+    leur matériau ; `en` : un matériau qui prend aussi les faces des siens de même image (un appel au lieu de trois), chacune à la clarté qui domine, et avec `uni` (u, v) les volumes, à la teinte de ce point ; `plus` : volumes joints ;
+    `entiers` : maillages gardés tels quels (deux verres au même plan se cachent l'un l'autre). Rend le nombre de triangles."""
     P = V.Paquet(nom); L, T = [], []; ici = {m['nom']: m for m in P.doc['mats']}; tex = {t['nom']: t for t in P.doc['tex']}; lots = {}; total = 0
     for m in P.doc['mailles']:
         n = m['nom']
@@ -53,7 +54,7 @@ def poser(mailles, textures, mats, nom, pre, poses, k=4, murs=(), sans=(), zone=
         V.joindre(lots.setdefault(mat, [Maille(q.attrs), ordre])[0], q)
     for m, A, idx in L:
         if uni and m['mat'] in ('vcFlat', 'vcFlatP'): n = len(A['position']); A, m = {'position': A['position'], 'normal': A['normal'], 'uv': np.full((n, 2), uni, 'f4'), 'aFen': np.zeros((n, 4), 'f4')}, {**m, 'mat': en}
-        g = idx[v[o:o + len(idx)] >= 1]; o += len(idx); total += len(g)
+        g = idx if m['nom'] in entiers else idx[v[o:o + len(idx)] >= 1]; o += len(idx); total += len(g)
         if len(g): verser('vcFlat' if m['mat'] == 'vcFlatP' else en if en and ici.get(m['mat'], {}).get('tex') == ici[en]['tex'] else m['mat'], A, g, m['ordre'])
     if sol:
         A, idx = P.maille(nom + '-sol'); m = Maille({a: b.shape[1] for a, b in A.items()}); m.a = {a: b.reshape(-1).tolist() for a, b in A.items()}; m.idx = idx.tolist()

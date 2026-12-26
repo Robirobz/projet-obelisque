@@ -22,9 +22,13 @@ import { zoneOccupee } from '../src/jeu/zones-mobiles';
 const DT = 1 / 60, rang = n => ZONES.findIndex(z => z.nom === n), CHAINE = ['tuileries', 'carrousel', 'louvre', 'carree'], [T, C, L, K] = CHAINE.map(rang), NOMS = ZONES.map(z => z.nom);
 // l'axe : grande allée, tour du bassin rond, rampe de la terrasse, sous l’arc, tour du rond-point, au sud de la pyramide, passage de l'Horloge, cour
 const TRAJET = [[560, 0], [620, 0], [642, 26], [690, 26], [706, 0], [778, 0], [800, 0], [930, 0.8], [975, 0.8], [1008, 3], [1016, -20], [1072, -20], [1100, 0], [1140, -10], [1160, -31.6], [1205, -31], [1250, -8], [1296, 33.2], [1322, 36.3], [1345, 39], [1385, 58]];
+/** L'entête du vrai paquet d'un lieu. */
+function paquetDe(nom) {
+  const b = inflateSync(Buffer.from(readFileSync(new URL(`../public/zones/${nom}-v${ZONES[rang(nom)].version}.txt`, import.meta.url), 'utf8'), 'base64').subarray(4)); return JSON.parse(b.subarray(8, 8 + b.readUInt32LE(4)));
+}
 /** Le vrai paquet, ses maillages réduits à un triangle du matériau de la place ; `sans` : l'étiquette des solides oubliés (témoins). */
 function leger(nom, sans) {
-  const z = ZONES[rang(nom)], b = inflateSync(Buffer.from(readFileSync(new URL(`../public/zones/${nom}-v${z.version}.txt`, import.meta.url), 'utf8'), 'base64').subarray(4)), n = b.readUInt32LE(4), d = JSON.parse(b.subarray(8, 8 + n));
+  const d = paquetDe(nom);
   const o = Buffer.alloc(9 * 4 * 3 + 12); [0, 1, 2].forEach(i => o.writeUInt32LE(i, 108 + 4 * i));
   const noms = [...d.mailles.filter(m => !m.modele).map(m => m.nom), ...(d.inst ?? []).filter(i => i.nom.startsWith('repli')).map(i => i.nom)];
   const doc = { ...d, sim: { ...d.sim, solides: d.sim.solides.filter(q => q.tag !== sans) }, tex: [], mats: [], inst: [], mailles: noms.map(m => ({ nom: m, mat: 'vcFlatP', att: { position: [0, 9, 3], normal: [36, 9, 3], color: [72, 9, 3] }, idx: [108, 3], u32: true, tri: 1, ombre: 0, ordre: 0 })) };
@@ -134,6 +138,10 @@ async function rouler() {
   }
   return bornes;
 }
+
+it('la pyramide est entière dans son image, vue du jardin du Carrousel : verre et châssis au même plan, aucun ne cache l\'autre au tri', () => {
+  const tri = (nom, m) => paquetDe(nom).mailles.find(q => q.nom === m)?.tri; for (const m of ['verre', 'chassis']) { expect(tri('louvre', `louvre-${m}`)).toBeGreaterThan(20); expect(tri('carrousel', `loin-louvre-${m}`), m).toBe(tri('louvre', `louvre-${m}`)); }
+});
 
 describe('une voiture garée sur la place du Carrousel', () => {
   it('se prend, roule sur la place, n\'entre ni au jardin, ni dans la cour, ni sous les guichets, et repart toujours', async () => {
