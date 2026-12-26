@@ -81,7 +81,7 @@ Paquet v8 ; le raccord est raconté dans `augustin.md`. L'aire gagne 66 m à l'o
 
 - **Payé par** : barrières à travées plus larges, trois terrasses au lieu de cinq, bornes tous les 32 m, un anneau de moins aux mannequins, seuils des vues lointaines relevés, petits maillages fondus dans leurs voisins (`fondre`). Opéra et relief des façades inchangés.
 - **Une façade garde son dessin** quand l'aire s'agrandit : numéros et tirages repris de `rangees.json`. Sans cela la vue que `havre` et `tronchet` ont du boulevard ne correspondait plus.
-- **`havre` v6 n'est pas rebâti** : 1,2 % des sommets de sa vue de retour (front sud-ouest du carrefour) sont ceux d'avant (B810).
+- `havre` v7 (T530) montre l'angle sud-ouest du carrefour d'aujourd'hui.
 - **Mesuré** : 57 308 → 59 884 triangles, 38 → 40 appels, textures 23,7 → 23,9 Mio, 1 866 740 → 1 916 132 octets. **Plein en triangles, appels et textures.**
 
 ## T451, le relief des immeubles ordinaires (26 déc.)
@@ -111,7 +111,7 @@ Relevé, couleurs, sources : `docs/details-haussmann.md`, section 6. Construit d
 - **Enseignes** (`commun/enseignes.py`), bannières à emblème, fleurs géantes. Lettres au trait, sans police.
 - **Place trouvée** : `facade-m` au quart, l'atlas `magasins` à 1024 × 912 rangé par un petit calcul (`ranger`, marges recopiées autour des carreaux sombres), terrasses de café 3 → 2, mâts à cinq pans. `pas` et `pas_sol` (T455) posés aussi sur `haussmann`, `havre` et `tronchet` : sans eux les paquets passaient les 15 Mo téléchargés.
 
-**Mesures** : `haussmann` v9 1 895 212 octets, 59 772 triangles au pire, 40 appels, 23,7 Mio de textures ; `havre` v7 1 689 928 octets, `augustin` v3 1 947 172, `tronchet` v9 1 552 680 ; tous les paquets, 14 961 020 octets téléchargés sur 15 000 000. À la caméra du jeu, neuf vues comparées à v8 : de 1 appel de moins à 2 de plus ; la pire, (110, 1049.5) vers l'ouest, passe de 66 appels et 114 341 triangles à 66 et 116 276, puis à 68 et 118 693 avec les enfants de T482. **128 programmes avant et après, aucun lié pendant les vues.** Le masque `facade-m` au quart, regardé à 5 m d'une façade ordinaire contre v8 : aucune différence vue.
+**Mesures** : `haussmann` v9 1 897 928 octets, 59 777 triangles au pire, 40 appels, 23,7 Mio de textures ; `havre` v7 1 651 032 octets, `augustin` v3 1 954 192, `tronchet` v9 1 541 168 ; tous les paquets, 14 930 580 octets téléchargés sur 15 000 000. À la caméra du jeu, neuf vues comparées à v8 : de 1 appel de moins à 2 de plus ; la pire, (110, 1049.5) vers l'ouest, passe de 66 appels et 114 341 triangles à 66 et 116 276, puis à 68 et 118 693 avec les enfants de T482. **128 programmes avant et après, aucun lié pendant les vues.** Le masque `facade-m` au quart, regardé à 5 m d'une façade ordinaire contre v8 : aucune différence vue.
 
 **Sous les auvents** : 97 m à pied devant chaque groupe sans un arrêt, caméra à 2,35 m et 4,7 m de recul constants ; en voiture, 64 m sous l'auvent et 70 m sous le store, puis une entrée depuis la chaussée, sans un arrêt, caméra entre 2,89 et 3,01 m (l'auvent est à plus de 4,1 m, le bord du store à 3,03 : 2 cm de marge). Seuls un platane et un feu ont arrêté la voiture, tous deux dessinés.
 
