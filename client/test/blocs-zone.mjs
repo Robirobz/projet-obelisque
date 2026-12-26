@@ -30,3 +30,13 @@ export async function rueEtPlace() {
     sim: { ...P.sim, aire: [...P.sim.aire, ...Q.sim.aire], solides: union(P.sim.solides, Q.sim.solides), trottoirs: [...P.sim.trottoirs, ...Q.sim.trottoirs] }, vie: { ...P.vie, mobilier: [...P.vie.mobilier, ...Q.vie.mobilier] } };
   return { CAT: { ...rue.cat, aire: [...rue.cat.aire, ...place.cat.aire] }, paquet, rue, place };
 }
+/** T559 : le boulevard et l'Opéra, un lieu coupé en deux ; les essais d'avant les lisent réunis : { paquet, ouest, est }, sans les vues lointaines que
+ *  chacun a de l'autre. L'enfant a son propre rangement de l'atlas des grands magasins : ses UV ne se comparent pas à ceux du parent. */
+export async function boulevard() {
+  const ouest = await ouvrir('haussmann'), est = await ouvrir('opera'), noms = new Map(), P = ouest.paquet, Q = est.paquet, union = (a, b) => [...new Map([...a, ...b].map(q => [JSON.stringify(q), q])).values()];
+  for (const m of [...P.mailles.filter(q => !/^(loin-|porte-)opera/.test(q.nom)), ...Q.mailles.filter(q => !q.modele && !/^(repli-|porte$)/.test(q.nom)).map(q => ({ ...q, nom: q.nom.replace(/^opera-/, 'haussmann-') }))]) noms.set(m.nom, noms.has(m.nom) ? reunir({ mailles: [noms.get(m.nom), m] }, m.nom) : m);
+  const poses = new Map(); for (const p of [P.inst[0].poses, Q.inst[0].poses]) for (let i = 0; i < p.length; i += 5) poses.set(JSON.stringify([...p.slice(i, i + 5)]), [...p.slice(i, i + 5)]);
+  const deux = k => [...P.vie[k], ...Q.vie[k]], paquet = { ...P, mailles: [...noms.values()], mats: [...new Map([...P.mats, ...Q.mats].map(m => [m.nom, m])).values()], inst: [{ ...P.inst[0], poses: Float32Array.from([...poses.values()].flat()) }],
+    sim: { ...P.sim, aire: [...P.sim.aire, ...Q.sim.aire], solides: union(P.sim.solides, Q.sim.solides), trottoirs: [...P.sim.trottoirs, ...Q.sim.trottoirs] }, vie: { ...P.vie, garees: deux('garees'), mobilier: deux('mobilier') } };
+  return { paquet, ouest, est };
+}

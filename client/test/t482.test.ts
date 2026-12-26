@@ -23,7 +23,7 @@ import { reachable } from '@shared/cibles';
 import { canKick, canPunch, canTake } from '@shared/actor';
 import { setNowMs } from '../src/jeu/etat';
 // @ts-expect-error : module d'essai sans types
-import { charger } from './lieu/monde.mjs';
+import { boulevard } from './blocs-zone.mjs';
 
 const M = vi.hoisted(() => { const v = () => {}; return { allCarStates: [], world: { props: [] }, PED_N: 42, PED_AMB: 36, PROMO_N: 6, SLOT_REMOTE: 50, SLOT_MAX: 60, DT: 1 / 60, PARK: [-190, -190], el2: () => ({ classList: { add: v, remove: v, toggle: v } }) } as Record<string, any>; });
 const H = vi.hoisted(() => ({ x: 0, y: 0, dits: [] as [number, number][], leves: [] as unknown[][], net: { online: false, id: 1, roster: new Map() } as Record<string, unknown> }));
@@ -57,7 +57,7 @@ let horloge = 1e6, me: Ped, peds: Ped[], minds: Mind[], crowd: AmbCrowd;
 const world = { props: makeProps() }, BASE = addAmbient(makeCrowd(), world.props);
 // foule.ts lit l'emprise de la foule et le mobilier à son chargement
 Object.assign(M, { crowd: BASE, world });
-const { paquet, cat } = await charger('haussmann');
+const { paquet, ouest: { cat } } = await boulevard();
 ouvrirZone(paquet.sim as ZoneSim, -1);
 const { step } = await import('../src/jeu/pas');
 const { impacts, punch, kick } = await import('../src/jeu/coups');
@@ -70,7 +70,7 @@ const { temoins } = await import('../src/jeu/temoins');
 beforeEach(() => {
   peds = makePeds(TOUT); me = makeBody(makeWalker(-60, -100, 0)); minds = makeMinds(TOUT);
   peds.forEach((p, i) => { Object.assign(p.st, { x: -100 + 4 * i, y: -150, vx: 0, vy: 0 }); p.grp = p.lead = -1; p.wait = 1e6; });
-  crowd = reserver(addAmbient(makeCrowd(), world.props)); poserVitrines(crowd, 'haussmann', true); accorder(crowd, tenue(crowd));
+  crowd = reserver(addAmbient(makeCrowd(), world.props)); for (const z of ['haussmann', 'opera']) poserVitrines(crowd, z, true); accorder(crowd, tenue(crowd));
   temoins.auteurs.clear(); temoins.peds.clear(); temoins.foule.clear();
   H.x = H.y = 0; H.dits.length = 0; H.leves.length = 0; V.mode = 'foot'; V.driving = -1; impacts.length = duos.length = 0; hugged.clear(); posing.clear();
   horloge += 1e6; setNowMs(horloge); setNearPlayer(-1);
@@ -164,7 +164,7 @@ describe('les places', () => {
   it('sans personne autour ils ne bougent pas ; un corps qui passe les écarte, ils reviennent ; la zone fermée, ils sont absents', () => {
     pas(5); for (const p of GENS) expect(ecart(place(p))).toBe(0);
     const p = ENFANTS[0], i = place(p); moiA(p.x - Math.cos(p.h) * 0.45, p.y - Math.sin(p.h) * 0.45); pas(0.5); expect(ecart(i)).toBeGreaterThan(0.05); moiA(p.x - 9, p.y - 9); pas(6); expect(ecart(i)).toBeLessThan(0.03);
-    poserVitrines(crowd, 'haussmann', false); for (const q of GENS) { expect(crowd.out[place(q)]).toBe(1); expect(crowd.hx[place(q)]).toBeGreaterThan(3000); }
+    for (const z of ['haussmann', 'opera']) poserVitrines(crowd, z, false); for (const q of GENS) { expect(crowd.out[place(q)]).toBe(1); expect(crowd.hx[place(q)]).toBeGreaterThan(3000); }
   });
   it('la personne d\'une place : seulement au bout de la foule', () => { expect(genVitrine(crowd, crowd.vitr! - 1)).toBeUndefined(); expect(genVitrine(crowd, crowd.vitr!)).toBe(GENS[0]); expect(crowd.n).toBe(crowd.vitr! + GENS.length); });
 });

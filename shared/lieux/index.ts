@@ -5,6 +5,7 @@ import { lieu as champs } from './champs';
 import { lieu as haussmann } from './haussmann';
 import { lieu as havre } from './havre';
 import { lieu as madeleine } from './madeleine';
+import { lieu as opera } from './opera';
 import { lieu as royale } from './royale';
 import { lieu as tronchet } from './tronchet';
 import { lieu as tuileries } from './tuileries';
@@ -15,6 +16,7 @@ export const LIEUX: ZoneCat[] = [
   haussmann,
   havre,
   madeleine,
+  opera,
   royale,
   tronchet,
   tuileries,

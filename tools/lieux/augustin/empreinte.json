@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 5,
+  "version": 6,
   "constructeur": "augustin",
   "releve": {
    "bbox": [
@@ -851,5 +851,5 @@
    "souches_une": 1.5
   }
  },
- "sha256": "cc1cc1f89317741b45c1d909ee6c377f5c9054ee5c6ffee609984645bc58e75f"
+ "sha256": "ebc06909571ab61866e2922c30030c4075cbeb17b13b165121b15e7385b0f90a"
 }

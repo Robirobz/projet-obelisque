@@ -24,7 +24,7 @@ function bilan(z, serre) {
 /** Plafonds, en poses sur mille : plus de 45 % de l'image couverte (stores de terrasse au-dessus de la tête, mur longé), et plus de 15 % par
  *  un immeuble où est la caméra ; joueur caché, sol absent, écran dressé. Entre la mesure de ce code et celle d'avant T425. */
 // T556 : la rue seule a moitié moins de poses, sa pose à joueur caché compte double ; la place, contre ses façades de l'est et de l'ouest (9 poses quand elle est montée seule, 8 en v22)
-const PLAFONDS = { royale: { couvert: 6, dehors: 1, cache: 0.8 }, madeleine: { couvert: 20, dehors: 1, cache: 0.5 }, tronchet: { couvert: 24, dehors: 1, cache: 0.5 }, haussmann: { couvert: 11, dehors: 1, cache: 0.5 },
+const PLAFONDS = { royale: { couvert: 6, dehors: 1, cache: 0.8 }, madeleine: { couvert: 20, dehors: 1, cache: 0.5 }, tronchet: { couvert: 24, dehors: 1, cache: 0.5 }, haussmann: { couvert: 11, dehors: 1, cache: 0.5 }, opera: { couvert: 11, dehors: 1, cache: 0.5 },
   havre: { couvert: 5.5, dehors: 1, cache: 0.5 }, tuileries: { couvert: 0.5, dehors: 0, cache: 0.5 }, place: { couvert: 0.6, dehors: 5, cache: 0.5 } };
 describe('T425 : la caméra à pied sur toutes les poses', () => {
   for (const z in PLAFONDS) it(z, () => {
@@ -34,7 +34,7 @@ describe('T425 : la caméra à pied sur toutes les poses', () => {
   it('les cas de la relecture : [lieu, x, y, cap], couvert au plus 15 %, joueur visible, ni ciel ni écran', () => {
     const faux = [];
     for (const [z, x, y, cap] of [['havre', -199.6, 1213.3, -53], ['havre', -261, 1167.8, -13], ['havre', -314.9, 1127.5, 17], ['havre', -145.3, 1253.2, -73], ['havre', -84, 1202, -143], ['havre', -98.8, 1158.4, -174],
-      ['royale', -22.5, 364.3, -20], ['madeleine', 64, 661.5, 180], ['haussmann', 387.9, 1107.3, 14], ['havre', -51, 1057.5, 35], ['havre', -33.1, 1067, 166], ['royale', 25.5, 364, -135], ['royale', -25.5, 364, -45], ['haussmann', 387.9, 1107.3, 64],
+      ['royale', -22.5, 364.3, -20], ['madeleine', 64, 661.5, 180], ['opera', 387.9, 1107.3, 14], ['havre', -51, 1057.5, 35], ['havre', -33.1, 1067, 166], ['royale', 25.5, 364, -135], ['royale', -25.5, 364, -45], ['opera', 387.9, 1107.3, 64],
       ['place', 16, 170.8, -90], ['place', 28, 170.8, -90], ['madeleine', 2.32, 494, 135]]) {
       const o = ouvrir(z, voisinDe(z, x, y)); poser(o, x, y, cap * Math.PI / 180); const m = mesurer(o, x, y);
       if (m.couvert > (x === 2.32 ? 0.35 : 0.15) || m.cache > 0.4 || m.vide > 0.01 || m.ecran > 0.01) faux.push([z, x, y, cap, JSON.stringify(m)].join(' '));
