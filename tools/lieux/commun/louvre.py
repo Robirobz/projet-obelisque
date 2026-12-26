@@ -68,18 +68,23 @@ def oblong(x0, y0, x1, y1, dx=0.0, bas=True, haut=True):
     r = (x1 - x0) / 2; m = (x0 + x1) / 2; return (arc((m, y0 + r), r, 180, 360, 6) if bas else [(x0, y0), (x1, y0)]) + (arc((m + dx, y1 - r), r, 0, 180, 6) if haut else [(x1 + dx, y1), (x0 + dx, y1)])
 
 
+VOISINS = ('carrousel', 'carree', 'rohan', 'galerie')                          # d'où l'on voit encore ce lieu
 LOIN_K = 5.0                                                                 # le noyau des statues est au cinquième : le matériau étire ce qui dépasse 3 m
 
 
-def noyaux(lots):
+def noyaux(lots, aire):
     """T504 : le niveau léger de toutes les statues en une seule copie (un appel au lieu de six), chaque sommet rentré sous la figure fine, qui se pose dessus
-    de près et s'y résorbe. `lots` : [(œuvre, son modèle léger, poses)]."""
+    de près et s'y résorbe. `lots` : [(œuvre, son modèle léger, poses, caps des façades où elles s'adossent)] ; les faces tournées vers la façade, qu'on ne voit
+    d'aucun point de l'`aire` (boîtes) devant elle, n'y sont pas."""
+    yeux = np.array([(x, y, z) for x0, y0, x1, y1, *_ in aire for x in np.arange(x0 - 1, x1 + 3, 4) for y in np.arange(y0 - 1, y1 + 3, 4) for z in (0.3, 8.0)])
     def fab(m):
-        for nom, M, poses in lots:
-            W = SQ.noyau(nom)[0] / SC.echelle(nom); W = np.stack([W[:, 0], W[:, 2], -W[:, 1]], 1); N = np.array(M.a['normal']).reshape(-1, 3)
-            for x, y, z, r, e in np.array(poses, float).reshape(-1, 5):
-                c, s = math.cos(r), math.sin(r); R = np.array([[c, 0, -s], [0, 1, 0], [s, 0, c]]); k = m.n()
-                m.a['position'] += ((W @ R * e + (x, y, z)) / LOIN_K).reshape(-1).tolist(); m.a['normal'] += (N @ R).reshape(-1).tolist(); m.a['color'] += M.a['color']; m.idx += [k + i for i in M.idx]
+        for nom, M, poses, caps in lots:
+            W = SQ.noyau(nom)[0] / SC.echelle(nom); W = np.stack([W[:, 0], W[:, 2], -W[:, 1]], 1); N = np.array(M.a['normal']).reshape(-1, 3); C = np.array(M.a['color']).reshape(-1, 3); T = np.array(M.idx).reshape(-1, 3)
+            for i, (x, y, z, r, e) in enumerate(np.array(poses, float).reshape(-1, 5)):
+                c, s = math.cos(r), math.sin(r); R = np.array([[c, 0, -s], [0, 1, 0], [s, 0, c]]); P = W @ R * e + (x, y, z); t = T
+                if caps:
+                    f = math.radians(caps[i]); Y = yeux[(yeux[:, 0] - x) * math.cos(f) + (yeux[:, 1] + z) * math.sin(f) > 0.5]; Q = P[T]; Q = np.stack([Q[..., 0], -Q[..., 2], Q[..., 1]], 2); n = np.cross(Q[:, 1] - Q[:, 0], Q[:, 2] - Q[:, 0]); t = T[(n @ Y.T).max(1) > (n * Q[:, 0]).sum(1)]
+                g, inv = np.unique(t, return_inverse=True); k = m.n(); m.a['position'] += (P[g] / LOIN_K).reshape(-1).tolist(); m.a['normal'] += (N @ R)[g].reshape(-1).tolist(); m.a['color'] += C[g].reshape(-1).tolist(); m.idx += [k + int(j) for j in inv.reshape(-1)]
     return fab
 
 
@@ -290,16 +295,16 @@ class Louvre:
     def oeuvres(self):
         """Le cavalier et les hommes illustres : chacun au dé libre le plus proche de sa place au plan du musée, cinq silhouettes en deux niveaux."""
         d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hommes_illustres.json'), encoding='utf-8')); S = [(self.rl.lieu(x, y), n) for n, _, x, y, _ in d['statues']]; D = self.P.des
-        L = sorted((math.dist(p, q[:2]), i, j) for i, (p, _) in enumerate(S) for j, q in enumerate(D)); pris, fait, lots = set(), set(), {k: [] for k in FIGURES}
+        L = sorted((math.dist(p, q[:2]), i, j) for i, (p, _) in enumerate(S) for j, q in enumerate(D)); pris, fait, lots, dos = set(), set(), {k: [] for k in FIGURES}, {k: [] for k in FIGURES}
         for e, i, j in L:
             if i in fait or j in pris or e > 14: continue
             fait.add(i); pris.add(j); x, y, z, cap = D[j]; o = int(bool(self.O.a_l_ombre(x, y, z + 2.0))); n = S[i][1]
-            q = [f for f in FIGURES if f[1] == o]; f = q[n % len(q)]; lots[f] += [x, z, -y, math.radians(cap + ((n * 37) % 41 - 20)), round(SC.echelle(f[0]) * (0.97 + 0.02 * (n % 4)), 3)]
+            q = [f for f in FIGURES if f[1] == o]; f = q[n % len(q)]; dos[f].append(cap); lots[f] += [x, z, -y, math.radians(cap + ((n * 37) % 41 - 20)), round(SC.echelle(f[0]) * (0.97 + 0.02 * (n % 4)), 3)]
         self.statues = (len(fait), len(D)); M, K, S = [], [], []
         for (nom, o), poses in lots.items():
-            n = 'homme-%s%s' % (nom, '-o' if o else ''); caps = 90 if o else -90; M.append(modele(n, 'z-statue', statue(nom, 0, o, caps))); K.append(dict(nom='i-' + n, modele=n, mat='z-statue', niveaux=[['', 20]], poses=poses)); S.append((nom, modele(n, 'z-statue', statue(nom, 1, o, caps))['m'], poses))
-        fab = lambda k: modele('cavalier', 'z-statue', lambda m: SC.verser('louis-xiv', m, k, PLOMB_L, 0.55)); poses = [CAVALIER[0], HAUT_SOCLE, -CAVALIER[1], math.pi, SC.echelle('louis-xiv')]; M.append(fab(0)); K.append(dict(nom='i-cavalier', modele='cavalier', mat='z-statue', niveaux=[['', 44]], poses=poses)); S.append(('louis-xiv', fab(1)['m'], poses))
-        M.append(modele('statues-loin', 'z-statue-loin', noyaux(S))); K.append(dict(nom='i-statues-loin', modele='statues-loin', mat='z-statue-loin', poses=[0, 0, 0, 0, LOIN_K])); return M, K
+            n = 'homme-%s%s' % (nom, '-o' if o else ''); caps = 90 if o else -90; M.append(modele(n, 'z-statue', statue(nom, 0, o, caps))); K.append(dict(nom='i-' + n, modele=n, mat='z-statue', niveaux=[['', 16]], poses=poses)); S.append((nom, modele(n, 'z-statue', statue(nom, 1, o, caps))['m'], poses, dos[nom, o]))
+        fab = lambda k: modele('cavalier', 'z-statue', lambda m: SC.verser('louis-xiv', m, k, PLOMB_L, 0.55)); poses = [CAVALIER[0], HAUT_SOCLE, -CAVALIER[1], math.pi, SC.echelle('louis-xiv')]; M.append(fab(0)); K.append(dict(nom='i-cavalier', modele='cavalier', mat='z-statue', niveaux=[['', 38]], poses=poses)); S.append(('louis-xiv', fab(1)['m'], poses, None))
+        M.append(modele('statues-loin', 'z-statue-loin', noyaux(S, self.aires()))); K.append(dict(nom='i-statues-loin', modele='statues-loin', mat='z-statue-loin', poses=[0, 0, 0, 0, LOIN_K])); return M, K
 
     # --------------------------------------------------------------- écriture
     def gens(self):
@@ -344,7 +349,7 @@ class Louvre:
             e['plans'] = 1; pas = {'position': 1280 if e['nom'] == 'statues-loin' else 256, 'normal': 64, 'uv': 4096, 'color': 256}
             for n, v in e['m'].a.items():
                 if n in pas: e['m'].a[n] = (np.round(np.asarray(v) * pas[n]) / pas[n]).tolist()
-        VS.elaguer(nom, mailles, ('z-palais',), ('carrousel', 'carree', 'rohan', 'galerie')); self.voisins(mailles, textures, mats, copies)
+        VS.elaguer(nom, mailles, ('z-palais',), VOISINS); self.voisins(mailles, textures, mats, copies)
         aire = [rl.boite([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2, (b[3] - b[1]) / 2, *b[4:]]) for b in aire]; j = rl.jeu
         trottoirs = [[[round(v, 2) for v in j(*p)] for p in d] for d in self.dalles]; vie = {'gens': self.gens(), 'garees': [[*rond(j(x, y)), round(h + rl.a, 4), *r] for x, y, h, *r in self.garees()], 'mobilier': [], 'pelouses': [[[round(v, 1) for v in j(*p)] for p in self.ilot]]}
         self.catalogue(aire); return {'aire': aire, 'solides': [rl.solide(s) for s in self.solides], 'trottoirs': trottoirs}, vie, mailles, textures, mats, {'lampadaires': len(self.lampes), 'statues': self.statues[0], 'dés': self.statues[1], 'solides': len(self.solides)}, copies
@@ -352,12 +357,12 @@ class Louvre:
     def voisins(self, mailles, textures, mats, copies):
         """T499 : l'arc et le jardin quand on en est à plus de 180 m (`repli`), la cour Carrée au bout du passage tant qu'elle n'est pas là."""
         c = fiches.fiches(); 
-        VL.poser(mailles, textures, mats, 'carrousel', 'repli', [(x, y, 180 + a, 10) for x in (1168, 1230, 1300) for y in (-25, 8, 40, 75) for a in (-22, 0, 22)], sans=('carrousel-jet', 'carrousel-eau', 'carrousel-arc-soleil'), sol=(560, 979.06), modeles=[('oeuvres-arc-loin', 'i-oeuvres-arc')], plus=VL.obelisque(), en='z-arc-dos')
+        VL.poser(mailles, textures, mats, 'carrousel', 'repli', [(x, y, 180 + a, 17) for x in (1168, 1230, 1300) for y in (-25, 8, 40, 75) for a in (-22, 0, 22)], sans=('carrousel-jet', 'carrousel-eau', 'carrousel-arc-soleil'), sol=(560, 979.06), modeles=[('oeuvres-arc-loin', 'i-oeuvres-arc')], plus=VL.obelisque(), en='z-arc-dos')
         copies.append(VL.arbres_loin('carrousel', 'arbres-pres', 'repli-arbres')); q = c['carree']['catalogue']; x, y, nx, ny = (q[k] for k in ('x', 'y', 'nx', 'ny')); a = math.degrees(math.atan2(ny, nx))
-        VL.poser(mailles, textures, mats, 'carree', 'loin-carree', [(x - nx * d - ny * l, y - ny * d + nx * l, a - s, 12) for d, l, s in ((4, 0, 0), (4, 0, 25), (4, 0, -25), (20, 0, 0), (45, 6, 7), (45, -6, -7), (90, 0, 0))], murs=VL.porche(x, y, nx, ny, 2.45, 5.6) + VL.porche(x + nx * 18, y + ny * 18, nx, ny, 2.45, 5.6), sans=('carree-jet', 'carree-eau'), en='z-carree', uni=AC.uv('pierre', 0.5, 0.5), zone=(1346, -60, 1500, 140), sol=(1335, 1500))
+        VL.poser(mailles, textures, mats, 'carree', 'loin-carree', [(x - nx * d - ny * l, y - ny * d + nx * l, a - s, 24) for d, l, s in ((4, 0, 0), (4, 0, 25), (4, 0, -25), (20, 0, 0), (45, 6, 7), (45, -6, -7), (90, 0, 0))], murs=VL.porche(x, y, nx, ny, 2.45, 5.6) + VL.porche(x + nx * 18, y + ny * 18, nx, ny, 2.45, 5.6), sans=('carree-jet', 'carree-eau'), en='z-carree', uni=AC.uv('pierre', 0.5, 0.5), zone=(1346, -60, 1500, 140), sol=(1335, 1500), k_sol=6)
         # T504 : la rue de Rivoli et le quai par les guichets, tant que ces lieux ne sont pas là
-        VL.par_les_guichets(mailles, textures, mats, 'rohan', 'loin-rohan', self.baies(1), 20.0, 5.4, (-45, 0, 45, 60), 'z-rue', {'vcFlat': (196, 186, 164)}, 5, 12, sans=('rohan-boutiques', 'rohan-grille'), nez=0.3)
-        VL.par_les_guichets(mailles, textures, mats, 'galerie', 'loin-galerie', self.baies(-1), 14.6, 8.4, (-45, 0, 45, 60), 'z-rue', {'vcFlat': (196, 186, 164), 't111-quai': (196, 186, 164)}, 5, 12, sans=('galerie-seine', 'galerie-verdure'))
+        VL.par_les_guichets(mailles, textures, mats, 'rohan', 'loin-rohan', self.baies(1), 20.0, 5.4, (-26, 0, 26, 36), 'z-rue', {'vcFlat': (196, 186, 164)}, 5, 60, sans=('rohan-boutiques', 'rohan-grille'), nez=0.3)
+        VL.par_les_guichets(mailles, textures, mats, 'galerie', 'loin-galerie', self.baies(-1), 14.6, 8.4, (-30, 0, 30, 46), 'z-rue', {'vcFlat': (196, 186, 164), 't111-quai': (196, 186, 164)}, 5, 24, sans=('galerie-seine', 'galerie-verdure'))
 
     def baies(self, sens): return VL.Baies(self.rl, FIN_N if sens > 0 else FIN_S, [(u, r) for u, _, r in (NORD if sens > 0 else SUD)], sens)
 

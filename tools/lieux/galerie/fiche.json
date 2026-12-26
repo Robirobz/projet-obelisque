@@ -1,7 +1,6 @@
 {
   "//": "Quai du Louvre, du pavillon de Flore aux guichets du Carrousel (T503, docs/details-louvre-rues.md)",
   "rang": 14,
-  "horsJeu": "volumes, lumière, sol et façades (T503) : raccords de la boucle à venir (T504)",
   "paquet": {
     "version": 3,
     "constructeur": "quais",
@@ -623,7 +622,9 @@
       "zone-quai-loin-galerie-dos",
       "zone-quai-loin-galerie-fer",
       "zone-quai-loin-galerie-sol",
-      "zone-quai-quai-seine"
+      "zone-quai-quai-seine",
+      "zone-louvre-loin-galerie-rue",
+      "zone-louvre-loin-galerie-sol"
     ],
     "repli": [
       "loin-quai",

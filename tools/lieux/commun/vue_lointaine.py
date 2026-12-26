@@ -159,14 +159,17 @@ class Baies(V.Porte):
         return [(*self.jeu(x + e, -d), self.cap - a, px) for x, _ in self.arches for d, e, A in ((3.5, 0, (-35, 0, 35)), (prof, 0, (0,)), (prof + 14, 0, (0,)), (prof + 16, 8, (20,)), (prof + 16, -8, (-20,)), (prof + 40, 0, (0,))) for a in A]
 
 
-def par_les_guichets(mailles, textures, mats, nom, pre, q, prof, haut, zone, en, uni, k, px, sans=(), nez=0.0):
+def par_les_guichets(mailles, textures, mats, nom, pre, q, prof, haut, zone, en, uni, k, px, sans=(), nez=0.0, fond=0.0):
     """Le lieu `nom` vu au travers des guichets `q` (`Baies`) : façades et volumes d'un appel (`en`, `uni` { matériau : teinte }), sol d'un autre, sa feuille coupée à ce qu'on en voit.
-    `zone` [x0, y0, x1, y1] dans le repère des guichets ; `nez` : façades avancées d'autant vers nous, devant le même front du lointain de la place."""
-    C = [q.jeu(x, y) for x in zone[::2] for y in zone[1::2]]; X, Y = [c[0] for c in C], [c[1] for c in C]; n0 = len(mailles)
+    `zone` [x0, y0, x1, y1] dans le repère des guichets ; `fond` : les façades vues plus loin, jusqu'à ce y ; `nez` : façades avancées d'autant vers nous, devant le même front du lointain de la place."""
+    C = [q.jeu(x, y) for x in (zone[0] - fond / 6, zone[2] + fond / 6) for y in (zone[1], max(zone[3], fond))]; X, Y = [c[0] for c in C], [c[1] for c in C]; n0 = len(mailles)
     n = poser(mailles, textures, mats, nom, pre, q.poses(prof, px), k, q.ecran(0.0, haut) + q.ecran(-prof, haut + 1.0), (nom + '-peinture', *sans), (min(X), min(Y), max(X), max(Y)), en=en, uni={m: _point(V.Paquet(nom), en, c) for m, c in uni.items()})
     for e in mailles[n0:]:
         P = np.array(e['m'].a['position']).reshape(-1, 3); d = q.jeu(0, 0), q.jeu(0, 1); P += [(d[0][0] - d[1][0]) * nez, 0, -(d[0][1] - d[1][1]) * nez]; e['m'].a['position'] = P.reshape(-1).tolist()
-    sol, tex, mat = V._feuille(V.Paquet(nom), q, zone, [0, 0, 0, 0], pre + '-'); textures += tex; mats.append(mat); mailles.append(dict(nom=pre + '-sol', mat=mat['nom'], m=sol, plans=1, ombre=1)); return n + sol.tri()
+    sol, tex, mat = V._feuille(V.Paquet(nom), q, zone, [0, 0, 0, 0], pre + '-')
+    for t in tex:                                                                # à demi-finesse : de la place, ce sol est vu rasant à 20 m et plus
+        a = np.frombuffer(t['data'], np.uint8).reshape(t['h'], t['l'], -1); a = np.stack([np.asarray(Image.fromarray(a[..., i]).resize((t['l'] // 2, t['h'] // 2), Image.BOX)) for i in range(a.shape[2])], 2); t.update(l=a.shape[1], h=a.shape[0], data=a.tobytes())
+    textures += tex; mats.append(mat); mailles.append(dict(nom=pre + '-sol', mat=mat['nom'], m=sol, plans=1, ombre=1)); return n + sol.tri()
 
 
 def arbres_loin(nom, lot, pre):

@@ -17,7 +17,7 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 12, zone: {
   carte: {"noms": [["Place des Pyramides", 770, 185]], "reperes": [], "dessin": []},
   voile: [{"recul": 120, "noms": ["t163-peinture", "t244-traces", "ombres-mobilier", "bordure", "eau-bassin", "t111-quai", "t38-seine"]}, {"recul": 200, "noms": ["t64-mosaique", "t64-cabines", "t64-porte", "noel-porte-cabine", "d5-balpierre", "d5-balustres", "d5-drapeaux", "ouv-lisses", "moto-bequille"]}],
   sansPlace: 0,
-  remplace: ["rivoli-loin", "louvre-loin", "louvre-massifs", "zone-rivoli-loin-rohan", "zone-rivoli-loin-rohan-dos", "zone-rivoli-loin-rohan-fer", "zone-rivoli-loin-rohan-sol"],
+  remplace: ["rivoli-loin", "louvre-loin", "louvre-massifs", "zone-rivoli-loin-rohan", "zone-rivoli-loin-rohan-dos", "zone-rivoli-loin-rohan-fer", "zone-rivoli-loin-rohan-sol", "zone-louvre-loin-rohan-rue", "zone-louvre-loin-rohan-sol"],
   repli: ["loin-rivoli", "loin-rivoli-dos", "loin-rivoli-fer", "loin-rivoli-sol"],
   liens: [{"avec": "louvre", "x": 1067.76, "y": 159.73, "nx": -0.0872, "ny": 0.9962}],
 } };

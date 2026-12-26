@@ -1,7 +1,6 @@
 {
   "//": "Quai des Tuileries, de la place à mi-terrasse du Bord de l'Eau (T503, docs/details-louvre-rues.md)",
   "rang": 13,
-  "horsJeu": "volumes, lumière, sol et façades (T503) : raccords de la boucle à venir (T504)",
   "paquet": {
     "version": 3,
     "constructeur": "quais",

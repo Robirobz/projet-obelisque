@@ -14,6 +14,7 @@ import raccord as RA
 import rue_arcades as RU
 import sol_lieu as SL
 import sol_rue as SR
+import vue_lointaine as VL
 import zones_tuileries_feuil as FE
 from brouillon import DONNEES, GARE, VOILE
 from carrousel import _grille
@@ -363,15 +364,16 @@ class Rivoli:
             if nu: e['m'].a.pop('normal')
         for c in copies: c['poses'] = [round(v, 3) for v in rl.poses(c['poses'])]
         M = lambda: ReliefRenvoi(self.O, (1, 1, 1), (2.0, 1.75, 1.45), 0.4); B = M(); RA.barriere(Repere(B, 0, 0.45 if self.ouest else -3.65, 0), -5.6, 20.7, 0.0); rl.maille(B); mailles.append(dict(nom='porte-rohan' if self.ouest else 'porte', mat='vcFlat', m=B))
-        if not self.ouest:                                                     # porte du Louvre : une barrière au bout de chaque passage, et la cour devinée derrière
-            B = M(); V = RU.Rue(self.O)
+        if not self.ouest:                                                     # porte du Louvre : une barrière au bout de chaque passage ; le sol de la cour commence là (T504)
+            B = M()
             for u, r in PASSAGES: x, y = LOUVRE.jeu(u, BOUT_LOUVRE - 3.15); RA.barriere(Repere(B, x, y, LOUVRE.a), -r, r, 0.0)
-            G = RU.Pan(LOUVRE.jeu(-92, BOUT_LOUVRE - 9), LOUVRE.jeu(-124, BOUT_LOUVRE - 9)); G.n = (-math.sin(LOUVRE.a), math.cos(LOUVRE.a)); [V.pan(G, i * 8, 0, i * 8 + 8, 9, 0, 'dehors', lum='ombre') for i in range(4)]; mailles += [dict(nom='porte-louvre', mat='vcFlat', m=B), dict(nom='loin-louvre', mat='z-rue-ombre', m=V.ombre)]
+            q = VL.Baies(LOUVRE, BOUT_LOUVRE, [(u, r + 0.3) for u, r in PASSAGES], -1); mailles.append(dict(nom='porte-louvre', mat='vcFlat', m=B)); mailles[0]['m'] = q.percer(mailles[0]['m'], 16.0, -0.2)
         mailles = [e for e in mailles if e['m'].tri()]
         for e in mailles:
             e['plans'] = 1; pas = {'position': 256, 'normal': 64, 'uv': 4096, 'color': 256} if e['mat'] != 'vcMetal' else {'position': 256, 'normal': 64, 'color': 256}
             for k, v in e['m'].a.items():
                 if k in pas: e['m'].a[k] = (np.round(np.asarray(v) * pas[k]) / pas[k]).tolist()
+        if not self.ouest: VL.par_les_guichets(mailles, textures, mats, 'louvre', 'loin-louvre', q, 8.0, 6.6, (-26, -0.2, 26, 70), 'z-palais', {'vcFlat': (196, 186, 164)}, 5, 30, sans=('louvre-eau', 'louvre-verre', 'louvre-chassis', 'louvre-ossature', 'louvre-jets', 'louvre-haies'), fond=300.0)
         aire = [rl.boite([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2, (b[3] - b[1]) / 2, *b[4:]]) for b in aire] + ([] if self.ouest else self.louvre); j = rl.jeu; tr = [[[round(v, 2) for v in j(*p)] for p in d] for d in self.dalles]
         vie = {'gens': [], 'garees': [[round(v, 3) for v in j(x, y)] + [round((h + rl.a + math.pi) % (2 * math.pi) - math.pi, 4), *r] for x, y, h, *r in self.garees()], 'mobilier': [], 'pelouses': []}; self.catalogue(aire)
         return {'aire': aire, 'solides': [rl.solide(s) for s in self.solides], 'trottoirs': tr}, vie, mailles, textures, mats, {'arcades': len(P.lanternes), 'lampadaires': len(self.lampes), 'arbres': len(self.troncs), 'solides': len(self.solides)}, copies

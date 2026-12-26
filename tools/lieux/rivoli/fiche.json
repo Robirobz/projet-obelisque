@@ -1,7 +1,6 @@
 {
   "//": "Rue de Rivoli, de la place à la rue du 29-Juillet (T502, docs/details-louvre-rues.md)",
   "rang": 11,
-  "horsJeu": "volumes, lumière, sol et façades (T502, étape 1) : raccords de la boucle à venir (T504)",
   "paquet": {
     "version": 3,
     "constructeur": "rivoli",

@@ -17,6 +17,7 @@ import rue_arcades as RU
 import scans
 import sol_lieu as SL
 import sol_rue as SR
+import vue_lointaine as VL
 import zones_tuileries_feuil as FE
 from brouillon import DONNEES, GARE, VOILE
 from copies import modele
@@ -385,15 +386,12 @@ class Quais:
         for X in [v for v in np.arange(846, 1540, 8.0) if self.hasard(round(v / 40), 7) > 0.3 and not 1372 < v < 1500]: Y = float(interp(RIVE, X)) - 5.0; h = self.hasard(X, Y); p = J(float(X), Y); self.arbres_loin += [p[0], 0.0, -p[1], h * 6.283, 0.85 + 0.25 * h]
         RG.est(P, F, self.ville(F)); RG.ouest(self.L, self.LF); self.rive(F, OUEST, 1560.0); self.rive(self.LF, 110.0, OUEST)
         self.planter(PAR, 592, 818); self.planter(PAR_G, 862, 1034); self.lointain(105.0, 590.0); FQ.passerelle(self.LF, lambda t, u: J(413.5 - u, -184.0 - t), 0.0, 139.0, True)
-        B, V = self.neuf(), FQ.Palais(self.O)
+        B = self.neuf()
         for u, r_ in PASSAGES:
-            x, y = LOUVRE.jeu(u, BOUT - 0.0 + 3.15); RA.barriere(Repere(B, *J(x, y), LOUVRE.a + math.pi / 2), -r_, r_, 0.0)
-            for s, k_ in ((-r_, 1), (r_, -1)): a, b = J(*LOUVRE.jeu(u + s, BOUT)), J(*LOUVRE.jeu(u + s, BOUT + 9)); d = tuple(k_ * (p - q_) for p, q_ in zip(J(*LOUVRE.jeu(1, 0)), J(*LOUVRE.jeu(0, 0)))); V.face([(*a, 0), (*b, 0), (*b, 8.8), (*a, 8.8)], (*d, 0), [AR.uv('nu', *v) for v in ((0, 0), (1, 0), (1, 1), (0, 1))], 'ombre')
-            a, b, c_, d = (J(*LOUVRE.jeu(u + s, BOUT + v)) for s, v in ((-r_, 0), (r_, 0), (r_, 9), (-r_, 9))); V.face([(*p, 8.8) for p in (a, b, c_, d)], (0, 0, -1), [AR.uv('nu', *v) for v in ((0, 0), (1, 0), (1, 1), (0, 1))], 'ombre')
-        V.face([(*J(*LOUVRE.jeu(u, BOUT + v)), 0.0) for u, v in ((-156, 0.3), (-120, 0.3), (-120, 9), (-156, 9))], (0, 0, 1), [AR.uv('nu', *v) for v in ((0, 0), (1, 0), (1, 1), (0, 1))], 'ombre'); f = RU.Pan(J(*LOUVRE.jeu(-156, BOUT + 9)), J(*LOUVRE.jeu(-120, BOUT + 9))); [V.pan(f, i * 6, 0, i * 6 + 6, 9, 0, 'dehors', (0, 0, 1, 0.56), lum='ombre') for i in range(6)]
+            x, y = LOUVRE.jeu(u, BOUT + 3.15); RA.barriere(Repere(B, *J(x, y), LOUVRE.a + math.pi / 2), -r_, r_, 0.0)
         D_ = self.neuf(); RA.barriere(Repere(D_, 0, -3.05, 0), -14.4, 13.4, 0.0); b = lambda a, c_: (RA.barriere(Repere(F, *J(*a), math.atan2(J(*c_)[1] - J(*a)[1], J(*c_)[0] - J(*a)[0])), 0, math.dist(a, c_), 0.0), self.cloison(a, c_, 0.3, 'zone-barriere', 1.06))
         b((795.4, -157.0), (826.4, -157.0)); b((829.0, -188.7), (850.9, -188.9)); b((1053.6, -178.0), (1087.0, -175.4)); b((FIN_EST, -127.6), (FIN_EST, -162.0)); self.solide(FIN_EST + 1.9, -145.0, 2.0, 18.5, 'zone-barriere', 1.06)
-        return [dict(nom='porte', mat='vcFlat', m=D_), dict(nom='porte-louvre', mat='vcFlat', m=B), dict(nom='loin-louvre', mat='z-rue-ombre', m=V.ombre)], 'loin-quai'
+        return [dict(nom='porte', mat='vcFlat', m=D_), dict(nom='porte-louvre', mat='vcFlat', m=B)], 'loin-quai'
 
     def gens(self, F, L, places):
         """Promeneurs du quai bas : `places` : (X, retrait vers le fleuve depuis le mur, cap, rang de `HABITS`)."""
@@ -434,6 +432,9 @@ class Quais:
             e['plans'] = 1; pas = {'position': 256, 'normal': 64, 'uv': 4096, 'color': 256}
             for k, v in e['m'].a.items():
                 if k in pas: e['m'].a[k] = (np.round(np.asarray(v) * pas[k]) / pas[k]).tolist()
+        if not self.quai:                                                      # T504 : le Louvre par ses guichets du sud ; son sol commence au bout des passages
+            q = VL.Baies(LOUVRE, BOUT, [(u, r + 0.4) for u, r in PASSAGES], 1); mailles[0]['m'] = q.percer(mailles[0]['m'], 24.0, -0.1)
+            VL.par_les_guichets(mailles, textures, mats, 'louvre', 'loin-louvre', q, 5.0, 8.9, (-34, -0.1, 34, 75), 'z-palais', {'vcFlat': (196, 186, 164)}, 5, 30, sans=('louvre-eau', 'louvre-verre', 'louvre-chassis', 'louvre-ossature', 'louvre-jets', 'louvre-haies'), fond=300.0)
         tr = [[[round(v, 2) for v in rl.jeu(*p)] for p in d] for d in self.dalles]; vie = {'gens': [], 'garees': [[round(v, 3) for v in q[:2]] + [round(q[2], 4), *q[3:]] for q in self.garees()], 'mobilier': [], 'pelouses': []}; self.catalogue(aire)
         return {'aire': aire, 'solides': [rl.solide(s) for s in self.solides], 'trottoirs': tr}, vie, mailles, textures, mats, {'platanes': len(self.troncs), 'lampadaires': len(self.lampes), 'boites': len(self.boites) * 4, 'solides': len(self.solides)}, copies
 

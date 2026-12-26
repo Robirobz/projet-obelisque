@@ -18,7 +18,7 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 14, zone: {
   voile: [{"recul": 120, "noms": ["t163-peinture", "t244-traces", "ombres-mobilier", "bordure", "eau-bassin"]}, {"recul": 200, "noms": ["t64-mosaique", "t64-cabines", "t64-porte", "noel-porte-cabine", "d5-balpierre", "d5-balustres", "d5-drapeaux", "ouv-lisses", "moto-bequille"]}],
   sansPlace: 180,
   horizon: ["lointain-ville", "tuileries-loin", "tuileries-massifs"],
-  remplace: ["quai-loin", "quai-est", "t38-seine", "rive-loin", "louvre-loin", "louvre-massifs", "zone-quai-loin-galerie", "zone-quai-loin-galerie-dos", "zone-quai-loin-galerie-fer", "zone-quai-loin-galerie-sol", "zone-quai-quai-seine"],
+  remplace: ["quai-loin", "quai-est", "t38-seine", "rive-loin", "louvre-loin", "louvre-massifs", "zone-quai-loin-galerie", "zone-quai-loin-galerie-dos", "zone-quai-loin-galerie-fer", "zone-quai-loin-galerie-sol", "zone-quai-quai-seine", "zone-louvre-loin-galerie-rue", "zone-louvre-loin-galerie-sol"],
   repli: ["loin-quai", "loin-quai-sol"],
   liens: [{"avec": "louvre", "x": 1064.45, "y": -130.66, "nx": 0.0872, "ny": -0.9962}],
 } };
