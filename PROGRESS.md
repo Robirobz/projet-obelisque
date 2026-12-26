@@ -7125,3 +7125,12 @@ Liste reçue (bruit, cartes de relief, rugosité, occlusion d'écran, soleil bas
 Déjà là, non refaits : relief du sol par la pente du détail et rugosité par matière (T370), pierre mouillée et reflets des lampes la nuit (T395), vernis des voitures (T38, T439 ; le `clearcoat` de Three.js mesuré à 5–7 % et écarté).
 Non faits : soleil bas à 14° (les ombres du sol sont cuites pour la direction de `SH`, et la lune de nuit la reprend exprès) ; occlusion d'écran, reflets plans, flou de mouvement, brume volumétrique et vrai « bloom » (passes plein écran, hors budget iPhone) ; ACES (la courbe de tons maison vaut aussi pour le jour).
 
+## T557 : commerces de la rue du Havre et de la gare (26 déc.)
+
+Décisions, coûts et limites : `docs/lieux/havre.md`, T557. Paquet `havre` v9, branche `t557-havre`.
+- **Mesures** (v8 de T551 → v9) : 56 379 → 59 762 triangles au pire, 32 → 36 appels, 1 650 172 → 1 789 724 octets, 21,6 → 19,9 Mio. Feuille des boutiques 1024 × 416, 106 526 octets. Paquet identique en deux constructions.
+- **Première version à 63 556 triangles.** Compté par appelant de `Relief.plan` : consoles, cadres des arcades et tableaux de croisées en tête. Ôté : étages plats de l'hôtel, dessus d'appuis au-delà de 5 m, contour des tas d'objets (`SOBRES`, `silhouettes.py`), repli du boulevard de 3 291 à 2 330 triangles. Les commerces en comptent 5 991.
+- **Rue Saint-Lazare, côté nord** : son toit de moins de 7 m renvoyait tout le front à l'ancien mur peint, donc quatre commerces n'étaient pas bâtis, sans erreur. Trouvé en lisant les compteurs par front.
+- **Essai** : `t553-commerces.test.mjs` parcourt les deux lieux et lit les murs dans `rangees.json`, quelle que soit leur direction. Contre-épreuve sur le paquet v8 : les quatre essais du lieu échouent. Il a trouvé un mât devant Burger Marquis.
+- `tronchet` rebâti : seul écart, deux triangles de la vue lointaine de `haussmann` ; paquet de T551 gardé.
+- Non lancés : `regression`, `multi`, `ab`, `perf`. Non vérifié : temps d'image, vrai iPhone.

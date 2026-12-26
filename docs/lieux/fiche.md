@@ -67,7 +67,7 @@ Ensuite : `cd client && node test/lieu.mjs <nom> --images` (`controle.md`).
 | Atlas des immeubles : pierre, ferronnerie, vitres, devantures sculptées en hauteurs et éclairées une fois (T451) | `facade_relief.py` `pieces(T, …)`, `garde_corps`, `ardoises` ; `FEN` : place des croisées de chaque dessin, `BALCON` : ses balcons filants |
 | Fronts de maisons distinctes, baies percées, consoles, balcons, corniche à modillons | `maisons.py` `Maisons(O, F, rebond).front(x0, y0, x1, y1, nx, ny, maisons, toit, graine, coupes, fixe)` ; `rangee(…, 'N', 2, …)` y mène |
 | Terrasse, étal de fleurs, touffe, gerbe | `commerces.py` `Commerces(F, solide, mobilier)` : `terrasse(px, s, y0, y1, toile, rangs)`, `hutte` |
-| Commerces d'une rue | `style.commerces` : `[[côté -1 ou 1, début, fin, clef de BOUTIQUES], …]`, dans les mètres de l'axe ; `terrasses` 0 ôte celles du hasard ; `blocs` : en combien couper le mobilier |
+| Commerces d'une rue | `style.commerces` : `[[côté -1 ou 1, début, fin, clef de BOUTIQUES], …]`, dans les mètres de l'axe ; sur une rue qui croise l'axe, `[[x, y], longueur, clef]`, le milieu de la devanture à moins de 2 m de son mur (T557) ; sous les arcades de l'hôtel (volume `hotel`), `arcades` : `[[première, dernière, clef], …]` ; `relief_rdc` : boîtes où couper une longue rangée, ses immeubles à commerces seuls en volume ; `perces` : étages percés des rangées ; `terrasses` 0 ôte celles du hasard ; `blocs` : en combien couper le mobilier |
 | Métro, édicule, rampe, chaînes | `voirie.py` |
 | Rives, caniveaux, roues, pied de mur, enrobé | `sol_rue.py` |
 | Feuille de sol, dalles, bordures, peinture | `sol_lieu.py` `FeuilleLieu(cadre, fond)`, `rendre_sol(nom, Fe, sol, aretes, traits, plaques)` |
