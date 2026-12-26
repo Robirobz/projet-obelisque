@@ -21,6 +21,8 @@ describe('règle d\'approche', () => {
     expect(approche(Z, a(REGLES.PRES - 0.2))).toBe(true); expect(approche(Z, a(REGLES.PRES + 0.2))).toBe(false);
   });
   it('en route : charge si la porte est à moins de 6 s, jusqu\'à 260 m ; pas en s\'éloignant ni en la longeant', () => {
+    // T499 : à ciel ouvert, dès LARGE m, sous la distance où elle se ferme
+    expect(approche(Z, a(REGLES.LARGE - 0.2, { large: true }))).toBe(true); expect(approche(Z, a(REGLES.LARGE + 0.2, { large: true }))).toBe(false); expect(REGLES.LARGE).toBeLessThan(REGLES.FERME_D - 5);
     expect(approche(Z, a(200, { vy: 62 }))).toBe(true);           // la moto à fond depuis le sud de l'obélisque
     expect(approche(Z, a(200, { vy: 20 }))).toBe(false);          // 10 s
     expect(approche(Z, a(200, { vy: -62 }))).toBe(false); expect(approche(Z, a(200, { vx: 62 }))).toBe(false);

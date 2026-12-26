@@ -191,6 +191,10 @@ class Louvre:
     def sol(self):
         m = Maille({'position': 3, 'normal': 3, 'uv': 2}); x0, x1, y0, y1 = CADRE; uv = self.Fe.uv; X, Y = [-178.0, -90.0], [y0, -75.0, 0.0, 75.0, y1]
         for ya, yb in zip(Y, Y[1:]): m.face([(X[0], ya, 0), (X[1], ya, 0), (X[1], yb, 0), (X[0], yb, 0)], (0, 0, 1), uv=[uv(X[0], ya), uv(X[1], ya), uv(X[1], yb), uv(X[0], yb)])
+        # T499 : sous le mur de l'est, 4 m de sol en plus, 2 cm plus bas : la caméra ouvre ce mur quand le joueur lui tourne le dos (T423)
+        for ya, yb in zip(Y, Y[1:]): m.face([(x1 - 0.1, ya, -0.02), (x1 + 4, ya, -0.02), (x1 + 4, yb, -0.02), (x1 - 0.1, yb, -0.02)], (0, 0, 1), uv=[uv(x1 - 0.6, ya), uv(x1 - 0.2, ya), uv(x1 - 0.2, yb), uv(x1 - 0.6, yb)])
+        # et sous le pavillon de l'Horloge, de part et d'autre du passage
+        m.face([(x1 + 4, -40, -0.02), (x1 + 20, -40, -0.02), (x1 + 20, 40, -0.02), (x1 + 4, 40, -0.02)], (0, 0, 1), uv=[uv(x1 - 0.6, -4), uv(x1 - 0.2, -4), uv(x1 - 0.2, 4), uv(x1 - 0.6, 4)])
         SL.dalles(m, self.Fe, self.dalles, oreilles); return m
 
     # --------------------------------------------------------------- ce qui se pose

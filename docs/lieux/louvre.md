@@ -43,10 +43,11 @@ T494 : fait (`t494.test.mjs`). Le serveur en ligne est à redéployer pour ouvri
 
 `tuileries` v20 → `carrousel` v3 → `louvre` v3 → `carree` v3, sorties de `horsJeu` ; les guichets de Rohan et du Carrousel restent fermés. Proto 7 : en ligne, fermé jusqu'au redéploiement du serveur. Règles : `moteur.md`, « What the first such chain needed ».
 
-- Paquets : `tuileries` 1 968 380 octets, 59 563 triangles au pire sur 60 000, 32 appels ; `carrousel` 2 026 920, 55 483, 38 ; `louvre` 1 657 740, 52 545, 40 sur 40, textures 23,2 Mio sur 24 ; `carree` 1 410 140, 48 853, 21. **Il ne reste de place ni dans `tuileries`, ni en appels dans `louvre`.**
-- Parcouru dans le jeu au clavier (flèches), du jardin à la cour Carrée et retour, un tour de huit caps à chaque porte : 105 appels et 274 000 triangles au plus, à x = 760, vers l'ouest, jardin et place encore dessinés (150 et 350 000 permis) ; au-delà de x = 778, 63 appels et 130 000 au plus. Jamais arrêté ni déplacé ; aucune erreur de page.
+- Paquets : `tuileries` 1 968 380 octets, 59 563 triangles au pire sur 60 000, 32 appels ; `carrousel` 2 027 520, 55 528, 38 ; `louvre` 1 657 976, 52 555, 40 sur 40, textures 23,2 Mio sur 24 ; `carree` 1 410 280, 48 921, 21. **Il ne reste de place ni dans `tuileries`, ni en appels dans `louvre`.**
+- Parcouru dans le jeu au clavier (flèches), du jardin à la cour Carrée et retour, un tour de huit caps à chaque porte : 110 appels (x = 606) et 274 000 triangles (x = 760) au plus, vers l'ouest, jardin et place encore dessinés (150 et 350 000 permis) ; au-delà de x = 778, 63 appels et 130 000 au plus. Jamais arrêté ni déplacé ; aucune erreur de page.
 - Essai de la vraie chaîne : `client/test/t499-chaine.test.mjs` (paquets réels, maillages réduits à un triangle) : marche et sprint, demi-tours, une seule vue de chaque chose à chaque image, frontière des 180 m, paquet manquant, voitures ; deux témoins.
 - Voitures : six garées sur la place du Carrousel ; elles restent entre x = 999 et x = 1108, y = -128 et y = 2 (six fois 90 s de conduite au hasard), arrêtées par les bornes de la cour et la porte du jardin.
+- Passage de l'Horloge : la caméra ouvre ses murs ; le pavillon est rempli de coupes sombres tous les 2 m (`passage`, `cour_carree.py`) et le sol passe dessous, sinon on voyait à travers le palais.
 - Limites : à 180 m de sa porte le jardin détaillé cède d'un coup à celui du lointain de la place (moins de bosquets au bord de l'axe) ; le palais passe de son image au vrai à 140 m ; par le passage de l'Horloge on ne voit de la cour Carrée que son image jusqu'à 60 m ; nuit non regardée ; rien vu sur un iPhone.
 
 ## État de `louvre` (T497, étape 2 : façades, sculptures, guichets, hall, vie ; hors jeu)
