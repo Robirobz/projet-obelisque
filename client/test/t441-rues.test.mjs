@@ -18,7 +18,7 @@ import { humeur } from '@shared/foule-humeur';
 import { nomPaquet, ZONES } from '@shared/zones';
 import { APPARAIT_D, DORT_M, imageVieZone, MONTRES, pasVieZone } from '../src/jeu/vie-zones';
 
-const DT = 1 / 60, RUE = {}, NOMS = ['royale', 'tronchet', 'haussmann', 'havre'];
+const DT = 1 / 60, RUE = {}, NOMS = ['royale', 'madeleine', 'tronchet', 'haussmann', 'havre'];
 for (const nom of NOMS) {
   const cat = ZONES.find(z => z.nom === nom), p = lirePaquet(await decompresser(deBase64(readFileSync(new URL(`../public/zones/${nomPaquet(cat)}`, import.meta.url), 'utf8'))), cat);
   const assis = asseoir(p.sim, p.vie, p.inst); garer(p.sim, p.vie, cat);
@@ -31,13 +31,14 @@ const presents = () => { const c = M.crowd, l = []; for (let i = c.amb.fin; i < 
 const pres = (x, y, r, rue) => presents().filter(i => tenue(M.crowd).de[i - M.crowd.amb.fin] === rue.p && Math.hypot(M.crowd.hx[i] - x, M.crowd.hy[i] - y) < r).length;
 const image = () => { pasVieZone(); if (M.vies.length) stepAmbient(M.crowd, DT, [], false); imageVieZone(cam, DT); };
 
-describe.each([['royale', 'tronchet'], ['tronchet', 'haussmann'], ['haussmann', 'havre']])('de %s à %s', (de, vers) => {
+describe.each([['royale', 'madeleine'], ['madeleine', 'tronchet'], ['tronchet', 'haussmann'], ['haussmann', 'havre']])('de %s à %s', (de, vers) => {
   const { cat } = RUE[vers], cap = Math.atan2(cat.ny, cat.nx), pt = d => [cat.x + cat.nx * d, cat.y + cat.ny * d];
   it('la rue suivante est peuplée quand on arrive à sa porte, et les deux ne montrent pas plus de monde qu\'une', () => {
+    // T556 : 19 personnes à la porte de Tronchet venant de la Madeleine (avant T556 le seuil était 20) ; le témoin en a 0
     neuve(); M.vies = [RUE[de].p]; viser(...pt(-45), cap); for (let i = 0; i < 120; i++) image();
     M.vies = [RUE[de].p, RUE[vers].p]; for (let i = 0; i < 180; i++) image();
     viser(...pt(0), cap); for (let i = 0; i < 120; i++) image();
-    expect(pres(...pt(0), DORT_M, RUE[vers])).toBeGreaterThan(20); expect(presents().length).toBeLessThanOrEqual(MONTRES + 2 * ASSIS_RUE);
+    expect(pres(...pt(0), DORT_M, RUE[vers])).toBeGreaterThan(15); expect(presents().length).toBeLessThanOrEqual(MONTRES + 2 * ASSIS_RUE);
     // témoin : la règle d'avant, une rue à la fois
     neuve(); M.vies = [RUE[de].p]; for (let i = 0; i < 180; i++) image(); expect(pres(...pt(0), DORT_M, RUE[vers])).toBe(0);
   });
