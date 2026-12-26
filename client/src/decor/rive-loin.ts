@@ -17,7 +17,7 @@ export function trianglesRive(g: THREE.BufferGeometry): number[] {
 export function riveLoin(scene: THREE.Scene): void {
   const ville = scene.getObjectByName('lointain-ville') as THREE.Mesh | undefined; if (!ville) return;
   // matériau en liste et aucun groupe : three.js n'a rien à dessiner (un maillage vide compterait un appel)
-  const vide = new THREE.BufferGeometry(); vide.setAttribute('position', new THREE.BufferAttribute(new Float32Array(0), 3)); vide.setIndex([]);
+  const vide = new THREE.BufferGeometry(); vide.setAttribute('position', new THREE.BufferAttribute(new Float32Array(0), 3)); vide.setIndex([]); vide.setDrawRange(0, 0);
   const rive = new THREE.Mesh(vide, [ville.material as THREE.Material]); rive.name = 'rive-loin'; rive.matrixAutoUpdate = false; rive.frustumCulled = false; scene.add(rive);
   const index = ville.geometry.index!, a = index.array, T = trianglesRive(ville.geometry), garde = T.flatMap(i => [a[i], a[i + 1], a[i + 2]]); let montre = true;
   const avant = ville.onBeforeRender;
