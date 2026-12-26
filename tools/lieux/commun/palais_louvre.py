@@ -1,163 +1,19 @@
-"""Palais du Louvre côté cour Napoléon et place du Carrousel (T497, docs/details-louvre.md) : atlas peint et travées en vrais volumes, à réemployer.
+"""Palais du Louvre côté cour Napoléon et place du Carrousel (T497, docs/details-louvre.md) : travées en vrais volumes, images dans `atlas_louvre.py`.
 Une façade est un `Front` (s le long, z la hauteur, d vers le dehors) ; `Palais` y pose des travées de `w` m et range chaque face, coupée au bord des
 ombres, dans l'une de trois lumières du même matériau de mur vitré de la place : plein soleil, dos au soleil, ombre portée. Hauteurs lues sur les photos."""
 import math
 
 import numpy as np
-from PIL import Image, ImageFilter
 
-from zones_outils import PIERRE_SOLEIL, VERS_SOLEIL, Maille, Toile, ombre_mur, webp
+import atlas_louvre as AT
+from zones_outils import PIERRE_SOLEIL, VERS_SOLEIL, Maille, ombre_mur
 
-AL, AH, PW, PH = 20.0, 25.0, 1024, 1280                                     # l'atlas : 20 x 25 m
 SOL_ARC, TERRASSE, CORNICHE = 7.6, 8.2, 20.2                                 # haut des arcades, terrasse des statues, dessus de la corniche
 GALERIE = 5.0                                                                # profondeur de la galerie, donc retrait des étages
-RENVOI = (1.92, 1.79, 1.62)
-# cases de l'atlas : x, z (depuis le pied), largeur, hauteur
-CASES = dict(arc=(0, 0, 5, 7.6), galerie=(5, 0, 5, 7.6), pavillon=(10, 0, 5, 7.6), rez=(15, 0, 5, 7.6), etage=(0, 7.6, 5, 12), etage_pav=(5, 7.6, 5, 12), etage_nu=(10, 7.6, 5, 12),
-             ardoise=(15, 7.6, 5, 4), fronton=(15, 11.6, 5, 1.9), haut=(15, 13.5, 5, 4.6), corniche=(15, 18.1, 5, 0.8), socle=(15, 18.9, 5, 0.7), nu=(0, 20, 5, 5), colonne=(5.1, 20, 1.0, 5),
-             dehors=(6.3, 20, 5, 5), sombre=(11.5, 20, 0.8, 5), plomb=(12.5, 20, 2.3, 2.4), souche=(12.5, 22.5, 2.3, 2.5), lucarne=(15, 20, 5, 5))
-PIERRE, CLAIR, GRIS, CREUX = (206, 193, 163), (226, 214, 186), (158, 145, 119), (84, 75, 61)
-VITRE, BOIS = (62, 64, 64), (196, 190, 176)
-
-
-# ------------------------------------------------------------------ atlas
-
-class _Atlas(Toile):
-    """Peint deux fois plus fin, rendu en 1024 x 1280 ; les salissures ne touchent que la pierre."""
-    def __init__(self):
-        super().__init__(AL, AH, PW * 2, PH * 2, PIERRE, graine=497)
-
-    def cadre(self, nom):
-        """Repère d'une case : ses fonctions prennent x, z en mètres depuis son pied gauche."""
-        return _Case(self, *CASES[nom])
-
-    def rendre(self):
-        a = np.asarray(self.img, float); m = np.asarray(self.msk); a = np.where((m[..., 1] == 235)[..., None], a * self.sal[..., None], a)
-        a = np.asarray(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).resize((PW, PH), Image.BOX), float); a = np.clip(a + self.r.randn(PH, PW, 1) * 1.5, 0, 255).astype(np.uint8)
-        mm = np.asarray(Image.fromarray(m).resize((PW // 2, PH // 2), Image.BOX)); mm = np.dstack([mm, np.full(mm.shape[:2], 255, np.uint8)])
-        return np.ascontiguousarray(a[::-1]), np.ascontiguousarray(mm[::-1])
-
-
-class _Case:
-    def __init__(self, T, x, z, l, h): self.T, self.x, self.z, self.l, self.h = T, x, z, l, h
-
-    def R(self, x0, z0, x1, z1, c, m=None): self.T.R(self.x + x0, self.z + z0, self.x + x1, self.z + z1, c, m or T_PIERRE)
-
-    def voile(self, x0, z0, x1, z1, bas, haut): self.T.voile(self.x + x0, self.z + z0, self.x + x1, self.z + z1, bas, haut)
-
-    def P(self, pts, c, m=None): self.T.poly([(self.x + a, self.z + b) for a, b in pts], c, m or T_PIERRE)
-
-    def pierre(self, x0=0.0, z0=0.0, x1=None, z1=None, c=PIERRE, assise=0.45, joint=0.86): self.T.appareil(self.x + x0, self.z + z0, self.x + (self.l if x1 is None else x1), self.z + (self.h if z1 is None else z1), c, assise=assise, joint=joint, ecart=0.03)
-
-    def moulure(self, x0, z0, x1, z1, e=0.09):
-        """Bandeau : filet clair dessus, corps, ombre dessous."""
-        self.R(x0, z0, x1, z1, CLAIR); self.R(x0, z0, x1, z0 + e * 0.7, GRIS); self.R(x0, z0 - e * 1.6, x1, z0, (140, 127, 103))
-
-    def cadre(self, x0, z0, x1, z1, e=0.17):
-        """Chambranle mouluré autour d'une baie."""
-        self.R(x0 - e, z0, x1 + e, z1 + e, CLAIR); self.R(x0 - e, z0, x0 - e + 0.05, z1 + e, (236, 226, 201)); self.R(x1 + e - 0.05, z0, x1 + e, z1 + e, GRIS); self.R(x0 - 0.05, z0, x1 + 0.05, z1 + 0.05, (132, 120, 98))
-
-    def croisee(self, x0, z0, x1, z1, cols=2, rangs=4):
-        """Vitres sombres au reflet inégal, menuiserie claire à petits-bois."""
-        r = self.T.r; self.R(x0, z0, x1, z1, (106, 100, 88), Toile.PEINT); l, h = (x1 - x0) / cols, (z1 - z0) / rangs
-        for i in range(cols):
-            for j in range(rangs):
-                k = 0.72 + 0.5 * r.rand() + 0.25 * j / rangs; self.R(x0 + i * l + 0.045, z0 + j * h + 0.035, x0 + (i + 1) * l - 0.045, z0 + (j + 1) * h - 0.035, tuple(int(v * k) for v in VITRE), T_VITRE)
-        self.R((x0 + x1) / 2 - 0.05, z0, (x0 + x1) / 2 + 0.05, z1, BOIS, Toile.PEINT)
-
-    def arc(self, cx, zi, r, c, m=None): self.P([(cx + r * math.cos(math.pi * k / 24), zi + r * math.sin(math.pi * k / 24)) for k in range(25)], c, m)
-
-    def sculpture(self, x0, z0, x1, z1, n, graine, taille=0.16):
-        """Relief sculpté : masses éclairées d'en haut à gauche, leur creux dessous à droite."""
-        r = np.random.RandomState(graine); T = self.T
-        for _ in range(int(n * 1.8)):
-            x, z, a, b = x0 + (x1 - x0) * r.rand(), z0 + (z1 - z0) * r.rand(), taille * (0.35 + 0.6 * r.rand()), taille * (0.5 + 1.3 * r.rand())
-            for dx, dz, k, c in ((0.035, -0.04, 1.03, (136, 124, 100)), (0, 0, 1.0, (190, 177, 148)), (-0.02, 0.03, 0.6, (217, 205, 177))):
-                q = [T.X(self.x + max(x0, x + dx - a * k)), T.Z(self.z + min(z1, z + dz + b * k)), T.X(self.x + min(x1, x + dx + a * k)), T.Z(self.z + max(z0, z + dz - b * k))]
-                if q[2] > q[0] and q[3] > q[1]: T.d.ellipse(q, fill=c)
-
-    def fronton(self, cx, z, l, h):
-        """Fronton triangulaire : corniche rampante claire, tympan à l'ombre."""
-        self.P([(cx - l, z), (cx + l, z), (cx, z + h)], CLAIR); self.P([(cx - l * 0.72, z + 0.1), (cx + l * 0.72, z + 0.1), (cx, z + h * 0.78)], (150, 137, 112)); self.sculpture(cx - l * 0.3, z + 0.12, cx + l * 0.3, z + h * 0.5, 7, int(l * 100 + z * 10), 0.09); self.R(cx - l, z - 0.12, cx + l, z, GRIS)
-
-
-T_PIERRE, T_VITRE = Toile.PIERRE, (0, 60, 105)
-ARC = dict(r=1.62, zi=4.2)                                                  # arcade : demi-largeur, naissance (travée de 5 m)
-FENETRE, ATTIQUE = (1.72, 3.28, 1.5, 5.6), (1.92, 3.08, 8.35, 10.15)          # baies de l'étage noble et de l'attique : x0, x1, z0, z1 dans la case
-
-
-def _peindre():
-    T = _Atlas(); K = T.cadre
-    # arcade de la galerie : piliers, archivolte, clef et écoinçons sculptés
-    c = K('arc'); c.pierre(assise=0.52, joint=0.8); c.R(0, 0, 5, 0.75, (182, 170, 143)); c.moulure(0, 0.75, 5, 0.86)
-    c.moulure(0, ARC['zi'] - 0.32, 5, ARC['zi'] - 0.05)
-    for r, q in ((ARC['r'] + 0.42, GRIS), (ARC['r'] + 0.38, CLAIR), (ARC['r'] + 0.2, (190, 177, 148)), (ARC['r'] + 0.15, (232, 221, 195)), (ARC['r'] + 0.02, CREUX)): c.arc(2.5, ARC['zi'], r, q)
-    c.R(2.5 - ARC['r'] - 0.02, 0, 2.5 + ARC['r'] + 0.02, ARC['zi'], CREUX); c.sculpture(2.2, 5.75, 2.8, 6.75, 16, 3, 0.12)
-    for a, b in ((0.45, 1.35), (3.65, 4.55)): c.sculpture(a, 5.7, b, 6.75, 26, int(a * 10), 0.13)
-    c.moulure(0, 6.95, 5, 7.12); c.voile(0, 0, 5, 0.6, 0.78, 1.0)
-    # fond de la galerie : mur à l'ombre, haute baie vitrée, voûte sombre
-    c = K('galerie'); c.pierre(c=(116, 105, 86), joint=0.9); c.R(1.4, 0, 3.6, 5.2, (92, 83, 68)); c.arc(2.5, 4.1, 1.1, (92, 83, 68)); c.croisee(1.55, 0.35, 3.45, 4.1, 4, 5); c.R(0, 5.6, 5, 7.6, (66, 60, 50)); c.voile(0, 3.2, 5, 5.6, 1.0, 0.6)
-    # rez-de-chaussée d'un pavillon : porte cintrée entre des niches
-    c = K('pavillon'); c.pierre(assise=0.6, joint=0.72); c.moulure(0, 0.9, 5, 1.02)
-    for r, q in ((1.85, GRIS), (1.8, CLAIR), (1.6, (180, 167, 139)), (1.52, CREUX)): c.arc(2.5, 4.3, r, q)
-    c.R(1.0, 0, 4.0, 4.3, CREUX); c.croisee(1.05, 0.0, 3.95, 3.3, 4, 3); c.R(1.05, 3.3, 3.95, 3.55, (120, 108, 86)); c.croisee(1.35, 3.55, 3.65, 5.3, 4, 2); c.sculpture(2.1, 5.7, 2.9, 6.9, 22, 8, 0.15); c.sculpture(0.5, 5.9, 4.5, 6.8, 40, 9, 0.12); c.moulure(0, 7.0, 5, 7.2)
-    # rez-de-chaussée des longues ailes : refends et baie cintrée
-    c = K('rez'); c.pierre(assise=0.62, joint=0.62); c.R(0, 0, 5, 0.8, (180, 168, 141))
-    for r, q in ((1.62, GRIS), (1.56, CLAIR), (1.32, (150, 137, 112))): c.arc(2.5, 4.1, r, q)
-    c.R(1.2, 1.1, 3.8, 4.1, (150, 137, 112)); c.croisee(1.25, 1.2, 3.75, 4.1, 4, 4); c.arc(2.5, 4.1, 1.22, VITRE, T_VITRE)
-    for k in range(1, 6): c.P([(2.5, 4.1), (2.5 + 1.22 * math.cos(math.pi * k / 6 - 0.03), 4.1 + 1.22 * math.sin(math.pi * k / 6 - 0.03)), (2.5 + 1.22 * math.cos(math.pi * k / 6 + 0.03), 4.1 + 1.22 * math.sin(math.pi * k / 6 + 0.03))], BOIS, Toile.PEINT)
-    c.sculpture(2.25, 5.5, 2.75, 6.3, 10, 21, 0.1); c.moulure(0, 6.9, 5, 7.1)
-    # étages d'une aile : étage noble à frontons, attique, frise ; la case monte de la terrasse à la corniche
-    for nom, riche in (('etage', 1), ('etage_nu', 0)):
-        c = K(nom); c.pierre(joint=0.88); c.R(0, 0, 5, 0.5, (186, 173, 145)); x0, x1, z0, z1 = FENETRE
-        for a in (0.0, 4.72): c.R(a, 0.5, a + 0.28, 7.0, CLAIR); c.R(a + (0.24 if a < 1 else 0), 0.5, a + (0.28 if a < 1 else 0.04), 7.0, GRIS)
-        c.R(x0 - 0.5, 0.5, x1 + 0.5, 1.3, (192, 179, 150)); [c.R(x0 - 0.3 + 0.27 * k, 0.62, x0 - 0.16 + 0.27 * k, 1.2, (232, 221, 195)) for k in range(8)]; c.moulure(x0 - 0.55, 1.3, x1 + 0.55, 1.46)
-        c.cadre(x0, z0, x1, z1, 0.24); c.croisee(x0, z0, x1, z1, 2, 5); c.sculpture(x0 - 0.2, z1 + 0.2, x1 + 0.2, z1 + 0.45, 12, 31 + riche, 0.07)
-        if riche: c.fronton(2.5, 6.2, 1.35, 0.72); c.sculpture(0.45, 5.0, 1.15, 6.5, 14, 41, 0.12); c.sculpture(3.85, 5.0, 4.55, 6.5, 14, 42, 0.12)
-        else: c.moulure(1.3, 6.15, 3.7, 6.4)
-        c.moulure(0, 7.15, 5, 7.42); x0, x1, z0, z1 = ATTIQUE; c.cadre(x0, z0, x1, z1, 0.2); c.croisee(x0, z0, x1, z1, 2, 3); c.moulure(x0 - 0.3, z0 - 0.2, x1 + 0.3, z0 - 0.04)
-        if riche: c.sculpture(0.5, 8.7, 1.25, 10.0, 16, 51, 0.13); c.sculpture(3.75, 8.7, 4.5, 10.0, 16, 52, 0.13)
-        c.moulure(0, 10.72, 5, 10.9); c.sculpture(0, 10.95, 5, 11.25, 46 if riche else 18, 61, 0.1); c.voile(0, 9.9, 5, 11.4, 1.0, 0.72)
-    # étages d'un pavillon : grande baie cintrée, trophées, attique
-    c = K('etage_pav'); c.pierre(joint=0.88); c.R(0, 0, 5, 0.9, (190, 177, 148)); c.moulure(0, 0.9, 5, 1.08)
-    for r, q in ((1.72, GRIS), (1.68, CLAIR), (1.45, (176, 163, 135)), (1.38, CREUX)): c.arc(2.5, 4.9, r, q)
-    c.R(1.12, 1.1, 3.88, 4.9, CREUX); c.croisee(1.18, 1.15, 3.82, 4.9, 4, 5); c.arc(2.5, 4.9, 1.3, VITRE, T_VITRE); [c.R(2.5 + 0.64 * k - 0.04, 4.9, 2.5 + 0.64 * k + 0.04, 6.1 - 0.3 * abs(k), BOIS, Toile.PEINT) for k in (-1, 0, 1)]
-    c.sculpture(0.3, 5.9, 1.2, 7.1, 24, 71, 0.14); c.sculpture(3.8, 5.9, 4.7, 7.1, 24, 72, 0.14); c.sculpture(2.1, 6.4, 2.9, 7.3, 14, 73, 0.12); c.moulure(0, 7.4, 5, 7.66)
-    c.cadre(1.75, 8.5, 3.25, 10.3, 0.22); c.croisee(1.75, 8.5, 3.25, 10.3, 2, 3); c.sculpture(0.4, 8.2, 1.4, 10.4, 34, 74, 0.17); c.sculpture(3.6, 8.2, 4.6, 10.4, 34, 75, 0.17); c.moulure(0, 10.75, 5, 10.95); c.sculpture(0, 11.0, 5, 11.3, 50, 76, 0.1)
-    # dernier étage d'un pavillon, sous le fronton
-    c = K('haut'); c.pierre(joint=0.88); c.R(0, 0, 5, 0.55, (188, 175, 146))
-    for r, q in ((1.2, GRIS), (1.16, CLAIR), (0.98, CREUX)): c.arc(2.5, 2.7, r, q)
-    c.R(1.52, 0.6, 3.48, 2.7, CREUX); c.croisee(1.58, 0.65, 3.42, 2.7, 2, 3); c.arc(2.5, 2.7, 0.9, VITRE, T_VITRE); c.R(2.45, 2.7, 2.55, 3.6, BOIS, Toile.PEINT); c.sculpture(0.3, 0.8, 1.1, 3.6, 40, 81, 0.17); c.sculpture(3.9, 0.8, 4.7, 3.6, 40, 82, 0.17); c.moulure(0, 4.05, 5, 4.25)
-    # moitié d'un fronton sculpté (l'autre en miroir) : la base est à gauche haute
-    c = K('fronton'); c.R(0, 0, 5, 1.9, (134, 121, 98)); c.sculpture(0, 0.05, 2.6, 1.7, 60, 91, 0.2); c.sculpture(2.4, 0.05, 4.4, 0.95, 34, 92, 0.16)
-    c = K('corniche'); c.R(0, 0, 5, 0.8, (196, 183, 154)); c.R(0, 0, 5, 0.3, (122, 110, 88)); [c.R(0.08 + 0.25 * k, 0.08, 0.2 + 0.25 * k, 0.32, CLAIR) for k in range(20)]; c.R(0, 0.34, 5, 0.42, (232, 221, 195)); c.R(0, 0.62, 5, 0.68, GRIS); c.R(0, 0.7, 5, 0.8, (232, 221, 195))
-    # attique bas à balustres (peint)
-    c = K('socle'); c.R(0, 0, 5, 0.7, (112, 101, 82)); [c.R(0.06 + 0.2 * k, 0.12, 0.17 + 0.2 * k, 0.58, (216, 204, 176)) for k in range(25)]; c.R(0, 0, 5, 0.12, CLAIR); c.R(0, 0.58, 5, 0.7, (230, 219, 192)); c.R(0, 0, 0.5, 0.7, PIERRE); c.R(4.5, 0, 5, 0.7, PIERRE)
-    c = K('nu'); c.pierre(assise=0.5, joint=0.78); c.voile(0, 0, 5, 5, 0.95, 1.0)
-    # fût cannelé : base, chapiteau à feuillage ; la case d'un mètre fait le demi-tour
-    c = K('colonne'); c.R(0, 0, 1, 5, (214, 201, 172)); [c.R(0.04 + 0.125 * k, 0.45, 0.075 + 0.125 * k, 4.2, (158, 146, 120)) for k in range(8)]; c.R(0, 0, 1, 0.42, CLAIR); c.R(0, 0.2, 1, 0.26, CREUX); c.R(0, 0.4, 1, 0.45, GRIS); c.R(0, 4.2, 1, 4.25, GRIS); c.R(0, 4.25, 1, 5, (150, 137, 112)); c.sculpture(0, 4.28, 1, 4.85, 26, 95, 0.09); c.R(0, 4.87, 1, 5, CLAIR); c.R(0, 1.75, 1, 1.85, CLAIR)
-    # dehors, vu au bout d'un passage : ciel pâle, immeubles clairs, arbres, chaussée
-    c = K('dehors'); M = Toile.MAT; c.R(0, 0, 5, 5, (196, 214, 232), M); c.R(0, 0, 5, 3.7, (205, 196, 174), M)
-    for i in range(9):
-        for j in range(3): c.R(0.15 + 0.55 * i, 1.35 + 0.72 * j, 0.42 + 0.55 * i, 1.85 + 0.72 * j, (112, 114, 116), M)
-    c.R(0, 3.4, 5, 3.85, (116, 124, 138), M); c.R(0, 0, 5, 0.75, (146, 142, 132), M); r = np.random.RandomState(5)
-    for _ in range(90): x, z = 5 * r.rand(), 0.95 + 0.9 * r.rand(); c.R(max(0, x - 0.2), z - 0.12, min(5, x + 0.2), z + 0.16, [(74, 92, 48), (92, 110, 60), (58, 74, 40)][r.randint(3)], M)
-    K('sombre').R(0, 0, 0.8, 5, (58, 53, 45), Toile.MAT)
-    # ardoise : rangs décalés, chacune son ton
-    c = K('ardoise'); r = T.r; c.R(0, 0, 5, 4, (74, 74, 76), Toile.MAT)
-    for j in range(20):
-        for i in range(-1, 21): k = 0.86 + 0.28 * r.rand(); x = 0.25 * i + 0.125 * (j % 2); c.R(max(0, x + 0.012), 0.2 * j + 0.018, min(5, x + 0.25), 0.2 * j + 0.2, tuple(int(v * k) for v in (92, 91, 92)), Toile.MAT) if x < 5 else None
-    c = K('plomb'); c.R(0, 0, 2.3, 2.4, (112, 120, 128), Toile.ZINC); [c.R(0.23 * k, 0, 0.23 * k + 0.04, 2.4, (78, 85, 93), Toile.ZINC) for k in range(10)]; c.R(0, 2.1, 2.3, 2.4, (150, 156, 160), Toile.ZINC)
-    # souche de cheminée sculptée
-    c = K('souche'); c.pierre(joint=0.8); c.R(0.3, 0.3, 2.0, 1.7, (176, 163, 135)); c.sculpture(0.45, 0.45, 1.85, 1.6, 40, 97, 0.14); c.moulure(0, 1.95, 2.3, 2.2)
-    # grande lucarne de pierre des pavillons d'angle
-    c = K('lucarne'); c.pierre(joint=0.88); c.arc(2.5, 2.9, 1.3, CLAIR); c.arc(2.5, 2.9, 1.06, CREUX); c.R(1.44, 0.7, 3.56, 2.9, CREUX); c.croisee(1.5, 0.75, 3.5, 2.9, 2, 3); c.arc(2.5, 2.9, 0.98, VITRE, T_VITRE); c.R(2.45, 2.9, 2.55, 3.85, BOIS, Toile.PEINT); c.sculpture(0.1, 0.6, 1.0, 4.0, 60, 98, 0.18); c.sculpture(4.0, 0.6, 4.9, 4.0, 60, 99, 0.18); c.sculpture(0.5, 4.1, 4.5, 4.9, 70, 100, 0.2)
-    return T.rendre()
-
-
-def textures():
-    a, m = _peindre()
-    return [dict(nom='palais', l=PW, h=PH, c=0, data=webp(a, 84), rep=0, aniso=8, srgb=1, type='image/webp'), dict(nom='palais-m', l=PW // 2, h=PH // 2, c=4, data=m.tobytes(), plans=1, rep=0, aniso=1)]
+RENVOI = (2.75, 2.72, 2.6)
+ARC = dict(r=AT.R_ARC, zi=AT.Z_ARC)                                          # arcade d'une travée de 5 m
+FENETRE = (1.72, 3.28, 1.5, 5.6)                                             # baie de l'étage noble : x0, x1, z0, z1 dans la case ; celles de l'attique sont peintes
+_uv, textures = AT.uv, AT.textures
 
 
 def mats():
@@ -179,17 +35,12 @@ class Front:
     def v(self, s, d, z=0.0): return self.t[0] * s + self.n[0] * d, self.t[1] * s + self.n[1] * d, z
 
 
-def _uv(case, x, z):
-    """(x, z) de 0 à 1 dans la case, à un demi-texel de son bord."""
-    a, b, l, h = CASES[case]; e = 0.015; return (a + e + (l - 2 * e) * x) / AL, (b + e + (h - 2 * e) * z) / AH
-
-
 class Palais:
     COUPES = 1                                                               # une face à cheval sur le bord d'une ombre est coupée en quatre
 
     def __init__(self, ombres):
         noir = {'aFen': (0.0,) * 4}; f = lambda: Maille({'position': 3, 'normal': 3, 'uv': 2, 'aFen': 4}, noir)
-        self.o, self.soleil, self.dos, self.ombre, self.masses = ombres, f(), f(), f(), []
+        self.o, self.soleil, self.dos, self.ombre, self.masses, self.des = ombres, f(), f(), f(), [], []
 
     def masse(self, x0, y0, x1, y1, h, z0=0.0, sol=True):
         """Un volume qui porte ombre ; `sol` : sur le sol aussi."""
@@ -245,17 +96,17 @@ class Palais:
             A = [(cx - r * math.cos(math.pi * i / n), zi + r * k * math.sin(math.pi * i / n)) for i in range(n + 1)]
             for (a, za), (b, zz) in zip(A, A[1:]):
                 self.face([F.P(S(a), za), F.P(S(b), zz), F.P(S(b), zh), F.P(S(a), zh)], F.v(0, 1), [_uv(case, a / 5, V(za)), _uv(case, b / 5, V(zz)), _uv(case, b / 5, V(zh)), _uv(case, a / 5, V(zh))])
-                self.face([F.P(S(a), za), F.P(S(b), zz), F.P(S(b), zz, -prof), F.P(S(a), za, -prof)], F.v(S(cx) - S((a + b) / 2), 0, zi - (za + zz) / 2 - 1e-3), [_uv('nu', 0, 0), _uv('nu', 0.1, 0), _uv('nu', 0.1, 0.2), _uv('nu', 0, 0.2)])
+                self.face([F.P(S(a), za), F.P(S(b), zz), F.P(S(b), zz, -prof), F.P(S(a), za, -prof)], F.v(S(cx) - S((a + b) / 2), 0, zi - (za + zz) / 2 - 1e-3), [_uv('intrados', 0, 0), _uv('intrados', 1, 0), _uv('intrados', 1, 1), _uv('intrados', 0, 1)])
             haut = zi + r * k
         else: Q(x0, zi, x1, zh); self.plat(F, S(x0), S(x1), -prof, 0, zi, -1); haut = zi
         if fond is None: self.pan(F, S(x0), z0, S(x1), haut, -prof, case, (x0 / 5, V(z0), x1 / 5, V(haut)))
         elif fond: self.pan(F, S(0), zb, S(5), zh, -(dfond or prof), fond, lum='ombre' if sum(p * q for p, q in zip(F.v(0, 1), VERS_SOLEIL)) > 0.06 else 'dos')
 
-    def colonne(self, F, s, d, r, z0, z1, n=6, dos=False):
-        """Fût à pans, sans la face contre le mur."""
+    def colonne(self, F, s, d, r, z0, z1, n=6, dos=False, case='colonne', fin=0.88):
+        """Fût à pans, sans la face contre le mur ; `case` : l'image couvre un demi-tour."""
         A = [math.pi * (i / (n - 1) if not dos else 2 * i / n) for i in range(n if not dos else n + 1)]
         for i, (a, b) in enumerate(zip(A, A[1:])):
-            m = (a + b) / 2; u = (i % 8) / 8.0; P = lambda a, z, k=1.0: F.P(s - r * k * math.cos(a), z, d + r * k * math.sin(a)); self.face([P(a, z0), P(b, z0), P(b, z1, 0.88), P(a, z1, 0.88)], F.v(-math.cos(m), math.sin(m)), [_uv('colonne', u, 0), _uv('colonne', u + 0.2, 0), _uv('colonne', u + 0.2, 1), _uv('colonne', u, 1)], k=0)
+            m = (a + b) / 2; u, v = (a / math.pi) % 1, (a / math.pi) % 1 + (b - a) / math.pi; P = lambda a, z, k=1.0: F.P(s - r * k * math.cos(a), z, d + r * k * math.sin(a)); self.face([P(a, z0), P(b, z0), P(b, z1, fin), P(a, z1, fin)], F.v(-math.cos(m), math.sin(m)), [_uv(case, u, 0), _uv(case, v, 0), _uv(case, v, 1), _uv(case, u, 1)], k=0)
 
     # --------------------------------------------------------------- travées courantes
     def aile(self, F, s0, s1, pas=4.9, debut=True, fin=True):
@@ -267,13 +118,14 @@ class Palais:
         self.plat(F, s0, s1, 1 - g, -0.9, 6.9, -1, 'sombre', lum='dos'); self.plat(F, s0, s1, -g, 0.3, TERRASSE, 1, 'nu', (0, 0, 1, 0.3)); self.corniche(F, s0, s1, SOL_ARC, TERRASSE, 0.3)
         for i, s in enumerate(piles):
             if (i == 0 and not debut) or (i == n and not fin): continue
-            self.bloc(F, s - 0.5, s + 0.5, 0, 0.5, 0, 0.86, dessous=False); self.colonne(F, s, 0.08, 0.34, 0.86, 6.95, 5); self.bloc(F, s - 0.46, s + 0.46, 0, 0.5, 6.95, TERRASSE, 'corniche', (0, 0, 0.2, 1)); self.bloc(F, s - 0.42, s + 0.42, -0.42, 0.36, TERRASSE, 9.05)
+            self.bloc(F, s - 0.5, s + 0.5, 0, 0.5, 0, 0.86, dessous=False); self.colonne(F, s, 0.08, 0.34, 0.86, 6.95, 5); self.bloc(F, s - 0.46, s + 0.46, 0, 0.5, 6.95, TERRASSE, 'corniche', (0, 0, 0.2, 1)); self.bloc(F, s - 0.42, s + 0.42, -0.42, 0.36, TERRASSE, 9.05); self.des.append((*F.P(s, 9.05, -0.03), math.degrees(math.atan2(F.n[1], F.n[0]))))
+        for s, k in ((s0, 1), (s1, -1)): self.flanc(F, s, -0.95, 0.4 - g, 0, 6.9, k, 'galerie', (0, 0, 0.6, 0.9), 'dos')
         self.dessus(F, s0, s1, -g); return piles
 
     def etages(self, F, s, w, d, case, fronton=False, zb=TERRASSE):
-        """L'étage noble et l'attique d'une travée, au retrait `d` ; les baies sont vraies, le fronton aussi."""
+        """L'étage noble et l'attique d'une travée, au retrait `d` ; la grande baie est vraie, le fronton aussi."""
         G = Front(F.P(0, 0, d)[:2], F.P(F.L, 0, d)[:2], F.P(0, 0, d + 5)[:2]); k = w / 5; H = CORNICHE - 0.0 - zb; e = H / 12.0; m = zb + 7.3 * e; x0, x1, z0, z1 = FENETRE
-        self.baie(G, s, w, case, zb, m, x0, x1, z0 * e, z1 * e, False, 0.32, (0, 7.3 / 12)); x0, x1, z0, z1 = ATTIQUE; self.baie(G, s, w, case, m, CORNICHE, x0, x1, (z0 - 7.3) * e, (z1 - 7.3) * e, False, 0.26, (7.3 / 12, 1))
+        self.baie(G, s, w, case, zb, m, x0, x1, z0 * e, z1 * e, False, 0.32, (0, 7.3 / 12)); self.pan(G, s, m, s + w, CORNICHE, 0, case, (0, 7.3 / 12, 1, 1))
         if fronton:
             a, b, c, z = s + 1.15 * k, s + 3.85 * k, s + 2.5 * k, zb + 6.2 * e; P = G.P; D = 0.34; T = [_uv('etage', x / 5, y / 12) for x, y in ((1.15, 6.2), (3.85, 6.2), (2.5, 6.92))]
             self.face([P(a, z, D), P(b, z, D), P(c, z + 0.74, D)], G.v(0, 1), T); self.plat(G, a, b, 0, D, z, -1)
@@ -284,7 +136,8 @@ class Palais:
         G = Front(F.P(0, 0, d)[:2], F.P(F.L, 0, d)[:2], F.P(0, 0, d + 5)[:2]); z = CORNICHE; self.corniche(G, s0, s1, z - 0.7, z, 0.5); n = max(1, round((s1 - s0) / 5)); p = (s1 - s0) / n
         for i in range(n):
             a, b = s0 + i * p, s0 + (i + 1) * p; self.pan(G, a, z, b, z + 0.95, 0.1, 'socle'); self.plat(G, a, b, -0.3, 0.1, z + 0.95); self.pan(G, a, z, b, z + 3.6, -0.9, 'ardoise', (0, 0, 1, 1), d1=-4.6)
-            if souches and i % 4 == 2: self.bloc(G, a - 1.0, a + 1.0, -3.6, -2.4, z + 1.2, z + 5.0, 'souche', dos=True)
+            if souches: self.bloc(G, a - 0.42, a + 0.42, -0.35, 0.15, z + 0.95, z + 1.85, 'groupe', (0.3, 0, 0.7, 1), dessus=False)
+            if souches and i % 3 == 1: self.bloc(G, a - 1.05, a + 1.05, -3.7, -2.5, z + 1.2, z + 5.3, 'souche', dos=True)
         self.plat(G, s0, s1, -prof, -4.6, z + 3.6, 1, 'plomb')
 
     def aile_nue(self, F, s0, s1, pas=5.0, souches=True, sans=()):
@@ -309,7 +162,7 @@ class Palais:
             if i != perce: self.bloc(F, s + 1.0, s + w - 1.0, 0, 0.75, 0, 0.36)                     # perron
             self.baie(F, s, w, 'etage_pav', TERRASSE, m, 1.18, 3.82, 1.15, 4.9, True, 0.55, (0, 7.4 / 12), n=8); self.baie(F, s, w, 'etage_pav', m, CORNICHE, 1.75, 3.25, 1.1, 2.9, False, 0.3, (7.4 / 12, 1))
         if e > 1.2:
-            for s in (s0, s1 - e): self.baie(F, s, e, 'rez', 0.0, SOL_ARC, 1.25, 3.75, 1.15, 4.1, True, 0.4, n=6); self.etages(F, s, e, 0.0, 'etage', True)
+            for s in (s0, s1 - e): self.baie(F, s, e, 'cote', 0.0, SOL_ARC, 1.65, 3.35, 0.0, 2.75, False, 0.18); self.etages(F, s, e, 0.0, 'etage', True)
         if colonnes:
             for i in range(baies + 1): s = s0 + e + i * w; self.paire(F, s, 0.62, 0.0, TERRASSE); self.paire(F, s, 0.5, TERRASSE, 17.3, 0.38, 1.0); self.bloc(F, s - 0.8, s + 0.8, 0.1, 0.95, 17.3, 18.5, 'souche', dessus=True)
         self.corniche(F, s0, s1, SOL_ARC, TERRASSE, 0.35); self.corniche(F, s0, s1, CORNICHE - 0.7, CORNICHE, 0.55)
@@ -350,6 +203,9 @@ class Palais:
         if attique: self.attique(F, s0, s1, CORNICHE, z, prof)
         for i in range(baies): self.baie(F, c - baies * 2.5 + 5 * i, 5.0, 'haut', z, b, 1.55, 3.45, 0.62 * h / 4.6, 2.7 * h / 4.6, True, 0.45, n=6)
         for s in (c - w, c + w - e): self.pan(F, s, z, s + e, b, 0, 'nu', (0, 0, 0.24, 1))
+        for i in range(baies + 1):                                               # cariatides : par paires à l'Horloge, une par trumeau ailleurs
+            s = c - baies * 2.5 + 5 * i + (0.45 if i == 0 else -0.45 if i == baies else 0); self.bloc(F, s - 1.1, s + 1.1, 0, 0.75, z, z + 0.62, 'corniche', (0, 0, 0.4, 1)); [self.colonne(F, s + q, 0.18, 0.46 if attique else 0.55, z + 0.62, b - 0.6, 6, case='cariatide', fin=1.0) for q in ((-0.55, 0.55) if attique else (0,))]
+        for s, k in ((s0 + 0.5, 1), (s1 - 3.9, 1)): self.bloc(F, s, s + 3.4, -1.3, -0.15, z, z + 2.7, 'groupe')
         self.boite(F, c - w, c + w, -prof + 1, 0, z, b, 'haut', faces='dg'); self.corniche(F, c - w, c + w, b - 0.6, b, 0.45)
         # fronton : deux moitiés de tympan en miroir, corniches rampantes
         l, t = w + 0.3, 3.4
@@ -358,10 +214,27 @@ class Palais:
             A, B, E = (c + k * (l + 0.45), b), (c, b + t + 0.15), 0.6; D = [(A, 0.0), (B, 0.0), (B, E), (A, E)]; self.face([F.P(q[0], q[1] + 0.5, d) for q, d in ((A, 0.55), (B, 0.55), (B, -2.5), (A, -2.5))], F.v(k * t, 0, l), [_uv('plomb', x, y) for x, y in ((0, 0), (1, 0), (1, 1), (0, 1))])
             self.face([F.P(A[0], A[1], 0.55), F.P(B[0], B[1], 0.55), F.P(B[0], B[1] + 0.5, 0.55), F.P(A[0], A[1] + 0.5, 0.55)], F.v(0, 1), [_uv('corniche', x, y) for x, y in ((0, 0), (1, 0), (1, 1), (0, 1))]); self.face([F.P(A[0], A[1], 0.55), F.P(B[0], B[1], 0.55), F.P(B[0], B[1], 0.05), F.P(A[0], A[1], 0.05)], F.v(-k * t, 0, -l), [_uv('corniche', x, y) for x, y in ((0, 0), (1, 0), (1, 0.2), (0, 0.2))])
         if attique: return b
-        cd, hd = -prof / 2 - 0.4, prof / 2 - 0.9; self.toit(F, c, cd, w - 0.3, hd, b, self.DOME); k = self.DOME[-1][1]; zt = b + self.DOME[-1][0]
-        self.boite(F, c - (w - 0.3) * k, c + (w - 0.3) * k, cd - hd * k, cd + hd * k, zt, zt + 1.3, 'plomb', 2.3, 'adgr'); self.plat(F, c - (w - 0.3) * k, c + (w - 0.3) * k, cd - hd * k, cd + hd * k, zt + 1.3, 1, 'plomb')
+        cd, hd = -prof / 2 - 0.4, prof / 2 - 0.9; self.toit(F, c, cd, w - 0.3, hd, b, self.DOME); self.garnir(F, c, cd, w - 0.3, hd, b, self.DOME, 2.4); k = self.DOME[-1][1]; zt = b + self.DOME[-1][0]
+        self.boite(F, c - (w - 0.3) * k, c + (w - 0.3) * k, cd - hd * k, cd + hd * k, zt, zt + 1.6, 'crete', 3.0, 'adgr'); self.plat(F, c - (w - 0.3) * k, c + (w - 0.3) * k, cd - hd * k, cd + hd * k, zt + 1.1, 1, 'plomb')
         for s in (c - w + 0.4, c + w - 2.6): self.bloc(F, s, s + 2.2, cd - 0.9, cd + 0.9, b, b + 10.4, 'souche', dos=True); self.bloc(F, s - 0.25, s + 2.45, cd - 1.15, cd + 1.15, b + 9.6, b + 10.2, 'corniche', (0, 0, 0.5, 1), dos=True)
         return b
+
+    def garnir(self, F, cs, cd, hs, hd, z, profil, ho, faces='adg', oeils=(-0.42, 0.42)):
+        """Côtes de plomb aux quatre arêtes d'un comble, œils-de-bœuf sur ses faces à `ho` m du pied."""
+        for (za, ka), (zb, kb) in zip(profil, profil[1:]):
+            for us in (-1, 1):
+                for ud in (-1, 1):
+                    P = lambda h, k, a, b: F.P(cs + us * (hs * k + 0.12 - a), z + h + 0.06, cd + ud * (hd * k + 0.12 - b)); N = lambda u, d: F.v(u * (zb - za), d * (zb - za), (ka - kb) * hs + 0.2)
+                    self.face([P(za, ka, 0, 0), P(zb, kb, 0, 0), P(zb, kb, 0.55, 0), P(za, ka, 0.55, 0)], N(0, ud), [_uv('plomb', x, y) for x, y in ((0, 0), (0, 1), (0.25, 1), (0.25, 0))], k=0); self.face([P(za, ka, 0, 0), P(zb, kb, 0, 0), P(zb, kb, 0, 0.55), P(za, ka, 0, 0.55)], N(us, 0), [_uv('plomb', x, y) for x, y in ((0, 0), (0, 1), (0.25, 1), (0.25, 0))], k=0)
+        i = next(i for i in range(len(profil) - 1) if profil[i + 1][0] >= ho); (za, ka), (zb, kb) = profil[i], profil[i + 1]; k = ka + (kb - ka) * (ho - za) / (zb - za)
+        for f, us, ud in (('a', 0, 1), ('d', 1, 0), ('g', -1, 0)):
+            if f not in faces: continue
+            for q in oeils:
+                n = 8; P = lambda r, a, d: F.P(cs + (us * (hs * k + d) if us else q * hs + r * math.cos(a)), z + ho + r * math.sin(a), cd + (ud * (hd * k + d) if ud else q * hd + r * math.cos(a)))
+                A = [math.pi / 8 + 2 * math.pi * j / n for j in range(n + 1)]
+                for a, b in zip(A, A[1:]):
+                    m = (a + b) / 2; self.face([P(0.85, a, 0.3), P(0.85, b, 0.3), P(0.5, b, 0.3), P(0.5, a, 0.3)], F.v(us, ud), [_uv('plomb', x, y) for x, y in ((0, 0.88), (0.3, 0.88), (0.3, 1), (0, 1))], k=0); self.face([P(0.85, a, 0.3), P(0.85, b, 0.3), P(0.85, b, -0.7), P(0.85, a, -0.7)], F.v(0 if us else math.cos(m), 0 if ud else math.cos(m), math.sin(m)), [_uv('plomb', x, y) for x, y in ((0, 0), (0.3, 0), (0.3, 0.5), (0, 0.5))], k=0) if math.sin(m) > -0.5 else None
+                self.face([P(0.5, a, 0.2) for a in A[:4]], F.v(us, ud), [_uv('sombre', 0.5, 0.5)] * 4, k=0); self.face([P(0.5, a, 0.2) for a in A[4:8]], F.v(us, ud), [_uv('sombre', 0.5, 0.5)] * 4, k=0); self.face([P(0.5, a, 0.2) for a in (A[3], A[4], A[7], A[0])], F.v(us, ud), [_uv('sombre', 0.5, 0.5)] * 4, k=0)
 
     def attique(self, F, s0, s1, za, zb, prof):
         """Étage bas du pavillon de l'Horloge : petites fenêtres de part et d'autre du cadran (posé par le lieu), corniche."""
@@ -375,8 +248,8 @@ class Palais:
         """Souche, dôme carré (31 à 40,6 m), terrasse à crête et cheminées du pavillon de l'Horloge, aux cotes de `cour_carree.py` : la même
         silhouette, tant que le paquet `carree` n'est pas dessiné. `cd` : profondeur du milieu du dôme derrière le front."""
         hs, hd = 9.2, 8.4; N = 6; self.boite(F, c - 9.3, c + 9.3, cd - hd, cd + hd + 0.3, CORNICHE, 31.0, 'nu', faces='dgr'); self.corniche(F, c - 9.3, c + 9.3, 30.4, 31.0, 0.45)
-        k = lambda i: 0.42 + 0.58 * math.cos(math.pi / 2 * i / N) ** 0.9; self.toit(F, c, cd, hs, hd, 31.0, [(9.6 * math.sin(math.pi / 2 * i / N), k(i)) for i in range(N + 1)])
-        a, b = hs * 0.42 + 0.3, hd * 0.42 + 0.3; self.boite(F, c - a, c + a, cd - b, cd + b, 40.5, 42.1, 'plomb', 2.3, 'adgr'); self.plat(F, c - a, c + a, cd - b, cd + b, 41.2, 1, 'plomb')
+        k = lambda i: 0.42 + 0.58 * math.cos(math.pi / 2 * i / N) ** 0.9; D = [(9.6 * math.sin(math.pi / 2 * i / N), k(i)) for i in range(N + 1)]; self.toit(F, c, cd, hs, hd, 31.0, D); self.garnir(F, c, cd, hs, hd, 31.0, D, 2.6)
+        a, b = hs * 0.42 + 0.3, hd * 0.42 + 0.3; self.boite(F, c - a, c + a, cd - b, cd + b, 40.5, 42.1, 'crete', 3.0, 'adgr'); self.plat(F, c - a, c + a, cd - b, cd + b, 41.2, 1, 'plomb')
         for s in (c - 8.2, c + 8.2): self.bloc(F, s - 0.8, s + 0.8, cd - 1.6, cd + 1.6, 30.0, 39.6, 'souche', dos=True)
 
     def pavillon_angle(self, x0, y0, x1, y1, faces, haut=11.5, colonnes=True, lucarnes=True):
@@ -390,8 +263,8 @@ class Palais:
                     c = F.L / 2; self.pan(F, c - 3, z, c + 3, z + 6.2, -0.2, 'lucarne'); [self.flanc(F, c + 3 * k, -0.2, -4.5, z, z + 6.2, k, 'nu') for k in (-1, 1)]; self.plat(F, c - 3, c + 3, -4.5, -0.2, z + 6.2, 1, 'plomb')
                     self.face([F.P(c - 3.3, z + 6.2, 0.1), F.P(c + 3.3, z + 6.2, 0.1), F.P(c, z + 8.0, 0.1)], F.v(0, 1), [_uv('fronton', 1, 0), _uv('fronton', 0, 0), _uv('fronton', 0.1, 1)]); [self.face([F.P(c + 3.3 * k, z + 6.2, 0.1), F.P(c, z + 8.0, 0.1), F.P(c, z + 8.0, -3), F.P(c + 3.3 * k, z + 6.2, -3)], F.v(1.8 * k, 0, 3.3), [_uv('plomb', 0, 0), _uv('plomb', 1, 0), _uv('plomb', 1, 1), _uv('plomb', 0, 1)]) for k in (-1, 1)]
             else: self.boite(F, 0, F.L, -1, 0, 0, SOL_ARC, 'rez', faces='a'); self.boite(F, 0, F.L, -1, 0, SOL_ARC, CORNICHE, 'etage_nu', faces='a')
-        F = Front((x0, y0), (x1, y0), (x0, y0 - 1)); hs, hd = (x1 - x0) / 2, (y1 - y0) / 2; P = [(0, 0.97), (haut * 0.35, 0.88), (haut * 0.7, 0.78), (haut, 0.7)]; self.plat(F, 0, 2 * hs, -2 * hd, 0, z); self.toit(F, hs, -hd, hs, hd, z, P)
-        self.boite(F, hs * 0.3, hs * 1.7, -hd * 1.7, -hd * 0.3, z + haut, z + haut + 1.1, 'plomb', 2.3, 'adgr'); self.plat(F, hs * 0.3, hs * 1.7, -hd * 1.7, -hd * 0.3, z + haut + 1.1, 1, 'plomb')
+        F = Front((x0, y0), (x1, y0), (x0, y0 - 1)); hs, hd = (x1 - x0) / 2, (y1 - y0) / 2; P = [(0, 0.97), (haut * 0.35, 0.88), (haut * 0.7, 0.78), (haut, 0.7)]; self.plat(F, 0, 2 * hs, -2 * hd, 0, z); self.toit(F, hs, -hd, hs, hd, z, P); self.garnir(F, hs, -hd, hs, hd, z, P, haut * 0.55, ''); [self.bloc(F, a, a + 2.6, b, b + 1.6, z, z + 2.5, 'groupe', dos=True) for a in (0.3, 2 * hs - 2.9) for b in (-1.8, -2 * hd + 0.2)]
+        self.boite(F, hs * 0.3, hs * 1.7, -hd * 1.7, -hd * 0.3, z + haut, z + haut + 1.3, 'crete', 3.0, 'adgr'); self.plat(F, hs * 0.3, hs * 1.7, -hd * 1.7, -hd * 0.3, z + haut + 0.8, 1, 'plomb')
 
     # --------------------------------------------------------------- guichets
     def porche(self, F, s0, s1, arches, prof, zi, zh, bout=None):

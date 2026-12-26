@@ -28,7 +28,10 @@ HAUT_MAX, NIVEAUX = 2.85, (1200, 250)
 _B = lambda z: (0, 1, 0, 1, z, 1)
 OEUVRES = {
     'louis-xiv': dict(cap=0, taille=3.6, coupe=_B(0.29), soin=(0.72, 12), niveaux=(3600, 700)),
-    'montaigne': dict(cap=180, taille=3.15, coupe=_B(0.42), soin=(0.84, 25)),
+    'montaigne': dict(cap=180, taille=3.15, coupe=_B(0.42), soin=(0.84, 25), niveaux=(1200, 84)),
+    'goethe': dict(cap=180, taille=3.15, coupe=(0, 0.74, 0, 0.47, 0.03, 1), soin=(0.84, 40), niveaux=(1200, 150)),
+    'schiller': dict(cap=180, taille=3.15, coupe=(0, 1, 0.475, 1, 0.03, 1), soin=(0.84, 40), niveaux=(1200, 150)),
+    'rude': dict(cap=0, taille=3.15, coupe=(0.3, 1, 0, 1, 0.18, 1), soin=(0.84, 30), niveaux=(1200, 84)),
     'france-victorieuse': dict(cap=90, taille=2.8, coupe=_B(0.59), soin=(0.78, 12), niveaux=(2000, 400)),
     'thesee': dict(cap=90, taille=2.8, soin=(0.82, 6), niveaux=(1800, 350)),
     'trois-nymphes': dict(cap=90, taille=1.6, coupe=_B(0.3), soin=(0.83, 10), niveaux=(2400, 450)),

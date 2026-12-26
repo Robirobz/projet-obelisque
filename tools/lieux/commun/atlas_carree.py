@@ -1,24 +1,26 @@
 """Atlas de la cour Carrée (T498) : notre dessin d'après les photos (docs/details-louvre-carree.md), aucun pixel de photo. Chaque morceau est un champ
 de hauteur en mètres, éclairé d'en haut à gauche et noirci dans ses creux (`atlas_monuments.Champ`) : les fronts de l'ouest et du sud n'ont que la
-lumière du ciel, leur relief doit donc être dans l'image. `PIECES` : largeur et hauteur vraies, pixels par mètre ; `ranger` les pose dans 2048 × 1024."""
+lumière du ciel, leur relief doit donc être dans l'image. `PIECES` : largeur et hauteur vraies, pixels par mètre ; `ranger` les pose dans 2048 × 1280."""
 import math
 
 import numpy as np
 from PIL import Image, ImageDraw
 
 import atlas_monuments as AM
+import figures_carree as FI
 
-L, H, SUR = 2048, 1024, AM.SUR
+L, H, SUR = 2048, 1280, AM.SUR
 PIECES = {
     'pierre': (4, 4, 62), 'plinthe': (4, 1.8, 62), 'ent1': (4.8, 1.35, 84), 'ent2': (4.8, 1.5, 84), 'ent3': (4.8, 1.35, 64), 'chap': (1.2, 0.9, 128), 'fut': (1, 1.6, 100), 'dé': (1.2, 1.3, 84),
     'archivolte': (5, 0.34, 72), 'vitrail': (2.4, 5.7, 78), 'vitrail2': (2.4, 5.7, 78), 'baie2': (4.1, 6.15, 66), 'baiea2': (3.1, 6.15, 64), 'baie3': (4.1, 5.0, 54), 'baiea3': (3.1, 5.0, 54),
-    'croisee': (1.8, 4.35, 72), 'croisee2': (1.8, 4.35, 72), 'cintree': (3.3, 7.0, 56), 'fronton-t': (3.4, 1.0, 72), 'fronton-c': (3.4, 1.0, 72),
-    'niche-a': (1.1, 6.3, 88), 'niche-b': (1.1, 6.3, 88), 'niche-c': (1.1, 6.15, 76), 'niche-d': (1.1, 6.15, 76), 'niche-e': (1.1, 5.0, 60), 'porte': (3.0, 6.3, 80),
-    'attique-a': (4.8, 3.3, 76), 'attique-b': (4.8, 3.3, 76), 'attique-c': (7.6, 3.3, 72), 'fronton-l': (8.6, 2.5, 64), 'cheneau': (2.4, 0.95, 72), 'tympan': (19, 4.3, 36), 'horloge': (5.2, 3.3, 78),
+    'croisee': (1.8, 4.35, 72), 'croisee2': (1.8, 4.35, 72), 'croisee3': (1.8, 4.35, 72), 'vitrail3': (2.4, 5.7, 78), 'cintree': (3.3, 7.0, 56), 'fronton-t': (3.4, 1.0, 72), 'fronton-c': (3.4, 1.0, 72),
+    'niche-a': (1.1, 6.3, 88), 'niche-b': (1.1, 6.3, 88), 'niche-c': (1.1, 6.15, 76), 'niche-d': (1.1, 6.15, 76), 'niche-e': (1.1, 5.0, 60), 'porte': (3.0, 3.9, 80), 'oculus-a': (3.0, 2.4, 100), 'oculus-b': (3.0, 2.4, 100), 'oculus-c': (3.0, 2.4, 100), 'marbre': (1.7, 0.75, 60),
+    'attique-a': (4.8, 3.3, 76), 'attique-b': (4.8, 3.3, 76), 'attique-c': (7.6, 3.3, 72), 'fronton-l': (8.6, 2.5, 64), 'fronton-m': (8.6, 2.5, 64), 'cheneau': (2.4, 0.95, 72), 'tympan': (19, 4.3, 36), 'horloge': (5.2, 3.3, 78),
     'fronton-h': (15, 3.5, 40), 'arcade-h': (2.1, 4.6, 58), 'drape': (1.4, 4.6, 66), 'ardoise': (4, 4, 30), 'plomb': (1, 1, 48), 'crete': (3, 1.1, 56), 'balustre': (2.4, 1.4, 70), 'cheminee': (2.2, 6, 24),
     'voute': (2.4, 2.4, 80), 'bois': (1.7, 4.3, 60), 'sombre': (1, 1, 16), 'vue-e': (8, 8, 24), 'vue-n': (8, 8, 24), 'vue-s': (8, 8, 24)}
-PIERRE, CREUX = np.array([232, 215, 183.0]), np.array([90, 77, 61.0])
-VERRE, VERT, BOISERIE, ARDOISE, PLOMB, FER = np.array([62, 64, 64.0]), np.array([84, 104, 98.0]), np.array([176, 148, 104.0]), np.array([98, 104, 114.0]), np.array([150, 154, 156.0]), np.array([52, 50, 48.0])
+REFLET = 90                                                                          # métal du masque au reflet le plus fort d'un carreau (75 partout : des vitres bleues)
+PIERRE, CREUX = np.array([234, 212, 172.0]), np.array([92, 74, 54.0])
+VERRE, STORE, BOISERIE, MARBRE, ARDOISE, PLOMB, FER = np.array([58, 50, 38.0]), np.array([168, 172, 152.0]), np.array([206, 192, 160.0]), np.array([128, 84, 74.0]), np.array([98, 104, 114.0]), np.array([150, 154, 156.0]), np.array([52, 50, 48.0])
 
 
 def ranger():
@@ -51,7 +53,7 @@ class Champ(AM.Champ):
     def __init__(self, nom, graine, teinte=PIERRE):
         l, h, _ = PIECES[nom]; _, _, w, k = ZONES[nom]; self.l, self.h = w * SUR, k * SUR; self.r = np.random.RandomState(graine); self.mx, self.mz = self.l / l, self.h / h; self.L, self.HT = l, h
         self.X, self.Y = np.meshgrid(np.arange(self.l) + 0.5, self.h - np.arange(self.h) - 0.5); self.z = np.zeros((self.h, self.l)); self.x, self.y = self.X / self.mx, self.Y / self.mz
-        self.t = np.ones((self.h, self.l, 1)) * np.asarray(teinte, float); self.v = np.zeros((self.h, self.l), bool)
+        self.t = np.ones((self.h, self.l, 1)) * np.asarray(teinte, float); self.v = np.zeros((self.h, self.l), bool); self.q = np.ones((self.h, self.l))
 
     def bosse(self, x, y, rx, ry, z, base=0.0):
         """Demi-ellipsoïde posé (mètres ; `z` en pixels)."""
@@ -65,8 +67,8 @@ class Champ(AM.Champ):
         for q in ((x0 - e, y0, x0, y1 + e), (x1, y0, x1 + e, y1 + e), (x0, y1, x1, y1 + e)): self.pan(*q, z, c)
 
     def verre(self, m, px, py, bord, couleur=VERRE, bois=BOISERIE):
-        """Petits carreaux dans le masque `m` : chacun sa clarté, montants clairs en avant."""
-        i, j = (self.x / px).astype(int) % 64, (self.y / py).astype(int) % 64; self.met(m, -4, couleur); self.t[m] *= (0.78 + 0.5 * self.r.rand(64, 64)[j, i])[m][:, None]; self.v |= m
+        """Carreaux dans le masque `m` : chacun sa clarté et sa part de reflet (un verre soufflé n'est jamais dans le plan de son voisin), montants clairs en avant."""
+        i, j = (self.x / px).astype(int) % 64, (self.y / py).astype(int) % 64; self.met(m, -4, couleur); a = self.r.rand(64, 64)[j, i]; self.t[m] *= (0.66 + 0.75 * a)[m][:, None]; self.q[m] = (0.12 + 0.88 * self.r.rand(64, 64)[j, i] ** 2.2)[m]; self.v |= m
         b = m & ((np.abs((self.x / px + 0.5) % 1 - 0.5) * px < bord) | (np.abs((self.y / py + 0.5) % 1 - 0.5) * py < bord)); self.met(b, -1.5, bois); self.v &= ~b
 
     def guirlande(self, a, b, fleche, r, z=3.0):
@@ -134,7 +136,7 @@ class Champ(AM.Champ):
 
     def fin(self, **k):
         k = {'suie': 0.12, 'ao': (5, 14), 'grain': 1.6, **k}; im = self.rendre(teinte=self.t, creux=CREUX, **k)
-        return im, np.asarray(Image.fromarray((self.v * 255).astype(np.uint8)).resize(im.size, Image.BOX))
+        return im, np.asarray(Image.fromarray((self.v * self.q * 255).astype(np.uint8)).resize(im.size, Image.BOX))
 
 
 # ------------------------------------------------------------------------------------------------ pierre et ordres
@@ -183,25 +185,24 @@ def archivolte(): c = Champ('archivolte', 23); c.moulures(((0, 0.05, 5), (0.05, 
 
 
 # ------------------------------------------------------------------------------------------------ fenêtres, portes, niches
-def vitrail(nom='vitrail', g=30):
-    """Vitrage d'arcade du rez-de-chaussée, à petits carreaux ; le second a des stores clairs jusqu'à mi-hauteur."""
-    c = Champ(nom, g); c.verre(c.x > -1, 0.4, 0.44, 0.022, VERRE * 0.9, np.array([190, 170, 132.0])); c.cadre(0.06, 0, 2.34, 5.64, 0.1, 2, BOISERIE)
-    for x in (0.8, 1.6): c.pan(x - 0.05, 0, x + 0.05, 5.7, 1.5, BOISERIE)
-    c.pan(0, 3.9, 2.4, 4.05, 2, BOISERIE); c.pan(0, 0, 2.4, 0.3, 1, BOISERIE * 0.8); c.v &= c.z < 0
-    if g % 2: m = c.v & (c.y < 3.9) & (c.y > 0.3); c.t[m] = c.t[m] * 0.35 + np.array([124, 132, 122.0]) * 0.65
-    return c.fin(ao=(4,))
+def vitrail(nom='vitrail', g=30, store=0.0):
+    """Grande vitre d'arcade du rez-de-chaussée : châssis sombre et fin, quatre carreaux de large, imposte ; `store` : hauteur du bas couvert d'un store clair."""
+    c = Champ(nom, g); c.verre(c.x > -1, 0.6, 0.76, 0.02, VERRE, BOISERIE * 0.92); c.cadre(0.05, 0, 2.35, 5.66, 0.1, 2, BOISERIE); c.pan(1.165, 0, 1.235, 5.7, 1.5, BOISERIE); c.pan(0, 4.16, 2.4, 4.27, 2, BOISERIE); c.pan(0, 0, 2.4, 0.22, 1, BOISERIE * 0.8); c.v &= c.z < 0
+    if store: m = c.v & (c.y > 4.2 - store) & (c.y < 4.2); c.t[m] = c.t[m] * 0.25 + STORE * 0.75; c.q[m] *= 0.4
+    m = c.v; c.t[m] *= (0.8 + 0.45 * np.clip(c.y / 5.7, 0, 1))[m][:, None]; return c.fin(ao=(4,))
 
 
-def croisee(nom='croisee', g=33):
-    """Croisée d'étage : quatre vantaux, stores vert pâle derrière les carreaux (toutes les photos les montrent)."""
-    c = Champ(nom, g); c.verre(c.x > -1, 0.45, 0.62, 0.025, VERRE); m = c.v & (c.y < (3.0 if g % 2 else 1.9)); c.t[m] = c.t[m] * 0.4 + VERT * 1.25 * 0.6
-    c.cadre(0.07, 0, 1.73, 4.28, 0.1, 2, BOISERIE); c.pan(0.83, 0, 0.97, 4.35, 3, BOISERIE); c.pan(0, 3.02, 1.8, 3.18, 3, BOISERIE); c.pan(0, 0, 1.8, 0.16, 2, BOISERIE); c.v &= c.z < 0; return c.fin(ao=(4,))
+def croisee(nom='croisee', g=33, store=0.0, ton=1.0):
+    """Croisée d'étage : deux vantaux d'un carreau de large sous une traverse (photos), store pâle plus ou moins baissé derrière les vitres."""
+    c = Champ(nom, g); c.verre(c.x > -1, 0.9, 1.02, 0.024, VERRE)
+    if store: m = c.v & (c.y > 4.3 - store); c.t[m] = c.t[m] * 0.22 + STORE * ton * 0.78; c.q[m] *= 0.45
+    c.cadre(0.08, 0, 1.72, 4.27, 0.1, 2, BOISERIE); c.pan(0.845, 0, 0.955, 4.35, 3, BOISERIE); c.pan(0, 3.02, 1.8, 3.14, 3, BOISERIE); c.pan(0, 0, 1.8, 0.14, 2, BOISERIE); c.v &= c.z < 0; return c.fin(ao=(4,))
 
 
 def cintree():
     """Grande baie du pavillon : allège de bois, porte-fenêtre, éventail."""
-    c = Champ('cintree', 35); c.verre(c.y < 5.35, 0.47, 0.6, 0.028); c.t[c.v & (c.y < 4.6)] = VERT * 1.15; a = np.arctan2(c.y - 5.35, c.x - 1.65); r = np.hypot(c.x - 1.65, c.y - 5.35); e = c.y >= 5.35; c.met(e, -4, VERRE); c.v |= e
-    b = e & ((np.abs((a / math.pi * 6 + 0.5) % 1 - 0.5) * math.pi / 6 * r < 0.045) | (np.abs(r - 0.6) < 0.05) | (np.abs(r - 1.55) < 0.12)); c.met(b, 0, BOISERIE); c.v &= ~b; c.pan(0, 5.25, 3.3, 5.42, 3, BOISERIE); c.pan(0, 0, 3.3, 1.25, 2, BOISERIE * 0.9); c.pan(0.2, 0.2, 3.1, 1.05, 0, BOISERIE * 0.8)
+    c = Champ('cintree', 35); c.verre(c.y < 5.35, 0.55, 0.82, 0.026); m = c.v & (c.y > 3.2); c.t[m] = c.t[m] * 0.25 + STORE * 0.75; c.q[m] *= 0.4; a = np.arctan2(c.y - 5.35, c.x - 1.65); r = np.hypot(c.x - 1.65, c.y - 5.35); e = c.y >= 5.35; c.met(e, -4, VERRE); c.v |= e; c.q[e] = (0.2 + 0.6 * (np.sin(np.floor(a / math.pi * 6) * 7.3) * 0.5 + 0.5))[e]
+    b = e & ((np.abs((a / math.pi * 6 + 0.5) % 1 - 0.5) * math.pi / 6 * r < 0.035) | (np.abs(r - 0.6) < 0.04) | (np.abs(r - 1.55) < 0.12)); c.met(b, 0, BOISERIE); c.v &= ~b; c.pan(0, 5.25, 3.3, 5.42, 3, BOISERIE); c.pan(0, 0, 3.3, 1.25, 2, BOISERIE * 0.9); c.pan(0.2, 0.2, 3.1, 1.05, 0, BOISERIE * 0.8)
     for x in (1.1, 2.2): c.pan(x - 0.05, 0, x + 0.05, 5.3, 2, BOISERIE)
     c.v &= c.z < 0; return c.fin(ao=(4,))
 
@@ -223,73 +224,95 @@ def fronton(nom, g):
 
 
 def niche(nom, g, bas, haut, plein=True, medaillon=False):
-    """Travée étroite entre deux colonnes : niche cintrée, sa statue drapée, table ou médaillon au-dessus."""
+    """Travée étroite entre deux colonnes : niche cintrée à conque, sa statue sur un dé ; au-dessus, table de marbre et chiffre couronné, ou médaillon (photo 35293742255)."""
     c = Champ(nom, g); c.assises(0.52, 1.2, 1.2, 1.4, 0.03); m = c.L / 2; w = 0.36; c.pan(m - 0.5, bas - 0.22, m + 0.5, bas, 9); a = c.arche(m, w + 0.09, bas, haut - w); c.met(a, 4); a = c.arche(m, w, bas, haut - w); prof = np.sqrt(np.clip(1 - ((c.x - m) / w) ** 2, 0, 1)); t = c.t.copy(); z = c.z.copy()
     if plein:
-        c.z[:] = 0; h = haut - bas - 0.34; c.pan(m - 0.26, bas, m + 0.26, bas + 0.16, 8); c.r = np.random.RandomState(g); c.gars(m, bas + 0.15, h, 1 if g % 2 else -1, 'debout', 4); s = a & (c.z > 1); c.z = np.where(s, c.z, z); c.t = np.where(s[..., None], PIERRE * 1.06, t); a &= ~s
-    c.z[a] = -14 * prof[a]; c.t[a] *= (0.62 - 0.22 * np.clip((c.y - haut + 0.9) / 0.9, 0, 1))[a][:, None]; y = haut + 0.5
+        c.z[:] = 0; h = haut - bas - 0.80; c.pan(m - 0.25, bas, m + 0.25, bas + 0.30, 8); c.pan(m - 0.28, bas + 0.26, m + 0.28, bas + 0.32, 10); y = bas + 0.32; s = 1 if g % 2 else -1; q = g % 4
+        if q == 0: FI.figure(c, m, y, h, FI.DEBOUT, s, 6, robe=FI.JUPE, voiles=[(((0.75, 5.1), (1.15, 3.2), (0.95, 1.0)), (0.18, 0.28, 0.34), 4)])
+        elif q == 3: FI.figure(c, m, y, h, FI.CROISE, s, 6, nu=True, homme=True, voiles=[(((-0.6, 6.1), (-1.15, 3.6), (-0.85, 0.5)), (0.16, 0.30, 0.38), 4)])
+        elif q == 2: FI.figure(c, m, y, h, FI.CROISE, s, 6, robe=FI.JUPE, voiles=[(((0.6, 6.0), (0.2, 4.4), (-0.75, 2.6)), (0.22, 0.30, 0.22), 4)])
+        else: FI.figure(c, m, y, h, FI.LEVE, s, 6, nu=True, homme=True, voiles=[(((-0.75, 4.2), (-1.0, 2.4), (-0.75, 0.3)), (0.18, 0.30, 0.36), 4)])
+        s = a & (c.z > 1); c.z = np.where(s, c.z, z); c.t = np.where(s[..., None], PIERRE * 1.08, t); a &= ~s
+    c.z[a] = -14 * prof[a]; c.t[a] *= (0.60 - 0.20 * np.clip((c.y - haut + 0.9) / 0.9, 0, 1))[a][:, None]
+    k = a & (c.y > haut - w); r = np.arctan2(c.y - haut + w, c.x - m); c.z[k] += 2.2 * np.cos(r * 14)[k]                       # conque
     if medaillon:
-        y = haut + 0.95; d = np.hypot((c.x - m) / 0.36, (c.y - y) / 0.52); c.met(d < 1.25, 5); c.met(d < 1.0, 1, PIERRE * 1.05); c.bosse(m, y, 0.2, 0.32, 7, 1); [c.guirlande((m + s * 0.2, y + 0.7), (m + s * 0.45, y - 0.35), 0, 0.075) for s in (-1, 1)]; c.cable([(m - 0.05, y + 0.2), (m + 0.02, y + 0.02), (m - 0.04, y - 0.2)], 0.05, 6)
+        y = haut + 0.95; d = np.hypot((c.x - m) / 0.30, (c.y - y) / 0.42); c.met(d < 1.3, 5); c.met(d < 1.0, 1, np.array([238, 232, 220.0])); c.bosse(m, y - 0.02, 0.15, 0.25, 6, 1); c.bosse(m + 0.04, y + 0.12, 0.10, 0.12, 5, 5); [c.guirlande((m + s * 0.05, y + 0.62), (m + s * 0.44, y - 0.40), -0.10 * 0, 0.085) for s in (-1, 1)]; c.cable([(m - 0.16, y + 0.66), (m, y + 0.58), (m + 0.16, y + 0.66)], 0.06, 5)
     else:
-        c.pan(m - 0.42, y - 0.1, m + 0.42, y + 0.5, 5); c.pan(m - 0.34, y - 0.02, m + 0.34, y + 0.42, 1); c.pan(m - 0.5, y + 0.5, m + 0.5, y + 0.6, 9); c.bosse(m, y + 0.82, 0.13, 0.17, 7, 2); [c.guirlande((m + s * 0.13, y + 0.86), (m + s * 0.44, y + 0.86), 0.14, 0.07) for s in (-1, 1)]
+        y = haut + 0.30; c.pan(m - 0.5, y, m + 0.5, y + 0.10, 8)
+        if c.HT > 5.5:
+            c.pan(m - 0.36, y + 0.26, m + 0.36, y + 0.70, 5); m_ = (np.abs(c.x - m) < 0.30) & (c.y > y + 0.32) & (c.y < y + 0.64); c.met(m_, 3, MARBRE); c.pan(m - 0.46, y + 0.70, m + 0.46, y + 0.80, 9); FI.chiffre(c, m, y + 0.98, 0.62, 5); [c.cable([(m + s * 0.10, y + 0.88), (m + s * 0.36, y + 0.96), (m + s * 0.42, y + 1.20)], 0.055, 3, 0.4) for s in (-1, 1)]
+        else: c.guirlande((m - 0.40, y + 0.75), (m + 0.40, y + 0.75), 0.25, 0.11)
     c.usure(0.14); c.ombrer(c.HT, c.HT - 1.2, 0.35); return c.fin()
 
 
 def porte():
-    """Travée de porte de l'avant-corps, au-dessus du soubassement (z 1,8 à 8,1) : fronton de la porte, œil-de-bœuf tenu par deux figures (Goujon)."""
-    c = Champ('porte', 50); c.assises(0.52, 1.2, 1.2, 1.4, 0.03); m = 1.5; c.pan(m - 1.12, 0, m + 1.12, 2.85, 4); c.cadre(m - 0.85, 0, m + 0.85, 2.5, 0.14, 8); c.pan(m - 1.3, 2.85, m + 1.3, 3.0, 12); c.met((c.y >= 3.0) & (c.y < 3.72 - np.abs(c.x - m) * 0.5), 6); c.met((c.y >= 3.0) & (np.abs(c.y - 3.72 + np.abs(c.x - m) * 0.5) < 0.09), 13); c.guirlande((m - 0.5, 3.2), (m + 0.5, 3.2), -0.12, 0.09, 6)
-    y = 5.05; c.r = np.random.RandomState(3)
-    for s in (-1, 1): c.gars(m + s * 1.1, 4.0, 2.25, -s, 'debout', 2); [c.cable([(m + s * 1.28, y + 0.35 - 0.1 * q), (m + s * (1.46 - 0.05 * q), y + 0.75 - 0.35 * q)], 0.07, 2) for q in range(4)]
-    r = c.dist(m, y); c.met(r < 0.92, 7, PIERRE); c.met(r < 0.8, 10); c.met((np.abs(r - 0.7) < 0.05), 4); c.met(r < 0.6, -16, VERRE * 0.55); c.v |= r < 0.6; b = (r < 0.6) & ((np.abs(c.x - m) < 0.03) | (np.abs(c.y - y) < 0.03) | (np.abs(r - 0.3) < 0.025)); c.met(b, -9, BOISERIE); c.v &= ~b
-    c.usure(0.15); c.coulures(2.8, 8, 0.25); c.ombrer(6.3, 5.4, 0.3); return c.fin()
+    """Travée de porte de l'avant-corps, au-dessus du soubassement (z 1,8 à 5,7) : chambranle, bandeau de marbre rouge, fronton, assise lisse sous l'œil-de-bœuf."""
+    c = Champ('porte', 50); c.assises(0.52, 1.2, 1.2, 1.4, 0.03); m = 1.5; c.pan(m - 1.12, 0, m + 1.12, 2.92, 4); c.cadre(m - 0.85, 0, m + 0.85, 2.5, 0.10, 6); c.cadre(m - 0.95, 0, m + 0.95, 2.6, 0.08, 9); k = (np.abs(c.x - m) < 1.0) & (c.y > 2.72) & (c.y < 2.88); c.met(k, 5, MARBRE); c.pan(m - 1.35, 3.62, m + 1.35, 3.76, 7); c.usure(0.15); c.coulures(2.8, 8, 0.25); return c.fin()
+
+
+def oculus(nom, g):
+    """Œil-de-bœuf entre deux figures de l'atelier de Jean Goujon, bas-relief très plat, étoffes emportées : la Renommée et la Gloire (a), la Guerre et la Paix
+    (b), l'Histoire et la Victoire (c)."""
+    c = Champ(nom, g); m, y = 1.5, 1.18; c.t *= 0.97; c.pan(0, 2.30, 3, 2.4, 5); t = 2.32
+    A, B = {'a': ((FI.NYMPHE, FI.trompette, 125), (FI.NYMPHE, FI.couronne, 118)), 'b': ((FI.NYMPHE_B, FI.torche, None), (FI.NYMPHE_B, FI.rameau, None)), 'c': ((FI.NYMPHE_B, FI.tablette, 120), (FI.NYMPHE, FI.rameau, 125))}[nom[-1]]
+    for s, (J, o, w) in ((1, A), (-1, B)): FI.figure(c, m - s * 1.10, 0.02, t, J, s, 2, robe=FI.JUPE_VENT, voiles=[FI.VOILE_DOS, (((0.2, 4.2), (1.6, 2.2), (2.35, 0.55)), (0.2, 0.42, 0.5), 5)], aile=w, objet=o)
+    r = c.dist(m, y); c.met(r < 0.80, 9, PIERRE); c.met(r < 0.72, 6); c.met(r < 0.60, 10); c.met(r < 0.52, -16, VERRE * 0.8); c.v |= r < 0.52; c.q[r < 0.52] = 0.5; b = (r < 0.52) & ((np.abs(c.x - m) < 0.025) | (np.abs(c.y - y) < 0.025)); c.met(b, -9, BOISERIE); c.v &= ~b
+    c.usure(0.12); c.ombrer(2.4, 1.7, 0.22); return c.fin()
+
+
+def marbre():
+    """Table de marbre noir dans l'entablement des avant-corps."""
+    c = Champ('marbre', 51); c.cadre(0.10, 0.09, 1.60, 0.66, 0.07, 6); k = (c.x > 0.10) & (c.x < 1.60) & (c.y > 0.09) & (c.y < 0.66); c.met(k, 2, np.array([74, 72, 70.0])); return c.fin(ao=(4,))
 
 
 # ------------------------------------------------------------------------------------------------ attique de Lescot et frontons
 def attique(nom, g, w=0.72):
-    """Travée d'attique : petite croisée à chambranle, figures assises et trophées en bas-relief de part et d'autre."""
-    c = Champ(nom, g); m = c.L / 2; c.t *= 0.97; c.moulures(((3.0, 3.12, 6), (3.12, 3.3, 11), (0, 0.22, 7), (0.22, 0.3, 3))); c.r = np.random.RandomState(g); X = (1.62, 2.02) if c.L < 6 else (1.5, 2.9)
+    """Travée d'attique : petite croisée à chambranle, trophées d'armes pendus de part et d'autre ; aux avant-corps, captifs agenouillés et guerriers debout (Mars et Bellone)."""
+    c = Champ(nom, g); m = c.L / 2; c.t *= 0.97; c.moulures(((3.0, 3.12, 6), (3.12, 3.3, 11), (0, 0.22, 7), (0.22, 0.3, 3))); c.r = np.random.RandomState(g)
     for s in (-1, 1):
-        if c.L < 6:                                                                  # un captif ou une allégorie adossé au trophée
-            c.cable([(m + s * 1.2, 0.5), (m + s * 2.15, 2.75)], 0.05, 3); c.cable([(m + s * 2.1, 0.5), (m + s * 1.3, 2.75)], 0.05, 3); c.bosse(m + s * 1.72, 2.3, 0.36, 0.42, 8, 2); c.met(np.abs(np.hypot((c.x - m - s * 1.72) / 0.36, (c.y - 2.3) / 0.42) - 0.8) < 0.09, 5); c.gars(m + s * 1.72, 0.3, 2.5, -s, 'assise' if (g + s) % 3 else 'genoux', 3, (g + s) % 2 == 0)
-        else:
-            for i, x in enumerate(X): c.gars(m + s * x, 0.3, 2.6, -s if i else s, 'debout' if i else 'assise', 3, i == 0); c.cable([(m + s * (x + 0.55), 0.4), (m + s * (x + 0.6), 2.6)], 0.05, 3)
-            c.pan(m + s * 2.2 - 0.09, 0.3, m + s * 2.2 + 0.09, 3.0, 5)
-    c.pan(m - w - 0.3, 0.3, m + w + 0.3, 2.85, 3); c.cadre(m - w, 0.42, m + w, 2.6, 0.14, 9); c.pan(m - w - 0.2, 0.3, m + w + 0.2, 0.42, 11); h = (np.abs(c.x - m) < w) & (c.y > 0.42) & (c.y < 2.6); c.verre(h, 0.36, 0.44, 0.024); c.pan(m - 0.06, 0.42, m + 0.06, 2.6, 0, BOISERIE); c.pan(m - w, 1.9, m + w, 2.0, 0, BOISERIE); c.v &= c.z < 0; c.t[h] *= 0.8
+        if c.L < 6: FI.trophee(c, m + s * 1.62, 0.36, 2.92, g + s, 1.12); c.cadre(m + s * 1.62 - 0.5, 0.38, m + s * 1.62 + 0.5, 2.86, 0.03, 2)
+        else: FI.figure(c, m + s * 1.72, 0.30, 3.35, FI.GENOUX, -s, 3, nu=True, homme=True, voiles=[(((-0.1, 2.2), (-0.9, 1.4), (-0.9, 0.2)), (0.3, 0.45, 0.5), 4)]); FI.figure(c, m + s * 3.0, 0.30, 2.62, FI.LEVE if s > 0 else FI.DEBOUT, -s, 3, nu=s > 0, homme=s > 0, robe=None if s > 0 else FI.JUPE, voiles=[FI.VOILE_DOS], objet=FI.lance); c.pan(m + s * 2.32 - 0.07, 0.3, m + s * 2.32 + 0.07, 3.0, 5)
+    c.pan(m - w - 0.3, 0.3, m + w + 0.3, 2.85, 3); c.cadre(m - w, 0.42, m + w, 2.6, 0.14, 9); c.pan(m - w - 0.2, 0.3, m + w + 0.2, 0.42, 11); h = (np.abs(c.x - m) < w) & (c.y > 0.42) & (c.y < 2.6); c.verre(h, 0.72, 0.73, 0.022); k = h & (c.y > 1.75) & (g % 3 == 1) & c.v; c.t[k] = STORE * 0.8; c.pan(m - 0.05, 0.42, m + 0.05, 2.6, 0, BOISERIE); c.cadre(m - w + 0.06, 0.42, m + w - 0.06, 2.54, 0.06, 0, BOISERIE); c.v &= c.z < 0; c.t[h] *= 0.85
     c.usure(0.16); c.ombrer(3.3, 2.5, 0.25); return c.fin()
 
 
-def fronton_l():
-    """Fronton courbe de Lescot : écu couronné entre deux génies couchés."""
-    c = Champ('fronton-l', 60); c.t *= 0.96; c.r = np.random.RandomState(8); m = 4.3; [c.gars(m + s * 1.75, 0.1, 1.85, -s, 'vole', 3, True) for s in (-1, 1)]; [c.cable([(m + s * (1.5 + 0.16 * k), 1.15), (m + s * (1.7 + 0.42 * k), 1.75 - 0.16 * k)], 0.10, 1.5) for s in (-1, 1) for k in range(5)]; [c.guirlande((m + s * 0.6, 0.35), (m + s * 1.9, 0.12), 0.1, 0.12) for s in (-1, 1)]
-    d = np.hypot((c.x - m) / 0.62, (c.y - 0.95) / 0.8); c.met(d < 1.2, 8); c.met(d < 1.0, 11); c.met(d < 0.8, 7); c.bosse(m, 0.95, 0.3, 0.42, 7, 6); [c.bosse(m + 0.2 * k, 1.95 + 0.06 * (2 - abs(k)), 0.09, 0.2, 8, 5) for k in range(-2, 3)]; [c.rinceau(m + s * 3.3, 0.34, 0.3, s) for s in (-1, 1)]; return c.fin()
+def fronton_l(nom='fronton-l'):
+    """Frontons courbes de Lescot : l'écu au H couronné entre deux génies ailés ; l'autre, une figure assise entre deux compagnes (photo 231)."""
+    c = Champ(nom, 60); c.t *= 0.96; c.r = np.random.RandomState(8); m = 4.3
+    if nom == 'fronton-l':
+        [FI.figure(c, m + s * 1.55, 0.06, 3.3, FI.VOLE, -s, 3, robe=(((-1.2, 1.75), (-3.0, 1.3), (-4.8, 0.45)), (0.4, 0.62, 0.7), 5), voiles=[(((-0.8, 2.4), (-2.4, 3.1), (-3.8, 2.5)), (0.2, 0.35, 0.3), 4)], aile=115) for s in (-1, 1)]; [c.guirlande((m + s * 0.6, 0.35), (m + s * 1.7, 0.10), 0.1, 0.12) for s in (-1, 1)]
+        d = np.hypot((c.x - m) / 0.62, (c.y - 0.95) / 0.78); c.met(d < 1.2, 8); c.met(d < 1.0, 12); c.met(d < 0.84, 7); FI.chiffre(c, m, 0.55, 0.92, 9); [c.bosse(m + 0.2 * k, 1.93 + 0.06 * (2 - abs(k)), 0.09, 0.2, 8, 5) for k in range(-2, 3)]
+    else:
+        FI.figure(c, m, 0.10, 3.05, FI.ASSISE, 1, 6, robe=(((0.0, 2.9), (0.2, 1.8), (0.25, 0.05)), (0.5, 1.15, 1.25), 7), voiles=[(((-0.9, 4.6), (-2.1, 3.0), (-1.7, 0.4)), (0.2, 0.5, 0.6), 5)]); FI.figure(c, m - 1.42, 0.05, 2.05, FI.LEVE, 1, 4, robe=FI.JUPE, voiles=[FI.VOILE_DOS]); FI.figure(c, m + 1.42, 0.05, 2.05, FI.DEBOUT, -1, 4, nu=True, homme=True, voiles=[FI.VOILE_DOS]); [FI.figure(c, m + s * 2.65, 0.05, 2.0, FI.COUCHE, -s, 4, nu=s > 0, homme=s > 0, robe=None if s > 0 else (((-0.8, 1.2), (-2.4, 1.3), (-4.2, 0.2)), (0.35, 0.6, 0.55), 5)) for s in (-1, 1)]
+    [c.rinceau(m + s * 3.45, 0.30, 0.26, s) for s in (-1, 1)]; return c.fin()
 
 
 def cheneau():
-    """Chéneau sculpté au pied du comble : masques, palmettes, volutes."""
-    c = Champ('cheneau', 61); c.moulures(((0, 0.12, 6), (0.62, 0.7, 6)))
-    for k in range(4): x = 0.3 + 0.6 * k; c.bosse(x, 0.38, 0.13 if k % 2 else 0.2, 0.2, 9); c.guirlande((x + 0.14, 0.5), (x + 0.46, 0.5), 0.2, 0.07); [c.boudin((x * c.mx, 0.68 * c.mz), ((x + 0.13 * math.sin(a)) * c.mx, (0.68 + 0.24 * math.cos(a)) * c.mz), 4, 2.5, 4) for a in (-1.1, -0.55, 0, 0.55, 1.1)]
-    m = (c.y > 0.7) & (c.z < 2); c.t[m] = ARDOISE * 0.8; return c.fin(ao=(4, 9))
+    """Chéneau sculpté au pied du comble : grands masques ronds dans leur cuir, palmettes, volutes (photo 231)."""
+    c = Champ('cheneau', 61); c.moulures(((0, 0.12, 6), (0.70, 0.78, 6)))
+    for k in range(2): x = 0.6 + 1.2 * k; r = np.hypot(c.x - x, c.y - 0.44); c.met(r < 0.32, 6); c.met(r < 0.26, 3); c.bosse(x, 0.44, 0.17, 0.20, 9, 3); c.bosse(x, 0.40, 0.06, 0.09, 8, 9); [c.met(np.hypot((c.x - x - s * 0.07) / 0.035, (c.y - 0.49) / 0.022) < 1, 4) for s in (-1, 1)]; [c.rinceau(x + s * 0.44, 0.40, 0.17, s) for s in (-1, 1)]; [c.boudin((x * c.mx, 0.72 * c.mz), ((x + 0.17 * math.sin(a)) * c.mx, (0.72 + 0.21 * math.cos(a)) * c.mz), 4, 3, 4) for a in (-1.2, -0.6, 0, 0.6, 1.2)]
+    m = (c.y > 0.78) & (c.z < 2); c.t[m] = ARDOISE * 0.8; return c.fin(ao=(4, 9))
 
 
 def tympan():
-    """Grand fronton triangulaire : médaillon à rayons au milieu, figures volantes et couchées, trophées."""
-    c = Champ('tympan', 62); m = 9.5; c.r = np.random.RandomState(11); r = c.dist(m, 2.1); a = np.arctan2(c.y - 2.1, c.x - m); e = (r > 0.9) & (r < 2.4) & (np.abs((a / math.pi * 14) % 1 - 0.5) < 0.22); c.met(e, 2.5)
-    for s in (-1, 1): c.gars(m + s * 2.6, 0.1, 3.5, -s, 'assise', 3); c.gars(m + s * 4.6, 0.05, 2.5, -s, 'genoux', 3, True); c.gars(m + s * 6.6, 0.05, 1.7, -s, 'couchee', 3, True); [c.cable([(m + s * (2.9 + 0.2 * k), 1.9), (m + s * (3.3 + 0.35 * k), 2.75 - 0.2 * k)], 0.13, 1.5) for k in range(4)]; [c.bosse(m + s * x, 0.4, 0.3, 0.35, 6) for x in (3.9, 5.9, 8.0)]
-    c.met(r < 1.05, 8); c.met(r < 0.88, 3); c.cable([(m, 1.45), (m, 2.75)], 0.08, 4); c.cable([(m - 0.4, 1.7), (m + 0.4, 2.5)], 0.06, 4); return c.fin(ao=(4, 10))
+    """Grand fronton triangulaire : écu rayonnant au milieu, génies ailés qui le portent, figures assises et couchées, trophées aux angles."""
+    c = Champ('tympan', 62); m = 9.5; c.r = np.random.RandomState(11); r = c.dist(m, 2.05); a = np.arctan2(c.y - 2.05, c.x - m); e = (r > 0.9) & (r < 2.2) & (np.abs((a / math.pi * 14) % 1 - 0.5) < 0.22); c.met(e, 2.5); V = [FI.VOILE_DOS]
+    for s in (-1, 1): FI.figure(c, m + s * 2.15, 0.12, 3.05, FI.LEVE, -s, 3, robe=FI.JUPE, voiles=V, aile=115); FI.figure(c, m + s * 4.05, 0.05, 3.0, FI.ASSISE, -s, 3, nu=s > 0, homme=s > 0, robe=None if s > 0 else (((0.0, 2.9), (0.2, 1.8), (0.25, 0.05)), (0.5, 1.1, 1.2), 7)); FI.figure(c, m + s * 6.2, 0.05, 2.7, FI.COUCHE, -s, 3, nu=s < 0, homme=s < 0, robe=None if s < 0 else (((-0.8, 1.2), (-2.4, 1.3), (-4.2, 0.2)), (0.35, 0.6, 0.55), 5)); [c.bosse(m + s * x, 0.3, 0.28, 0.28, 6) for x in (3.1, 5.2, 8.0)]
+    c.met(r < 1.02, 9); c.met(r < 0.86, 4); FI.chiffre(c, m, 1.62, 0.95, 7); return c.fin(ao=(4, 10))
 
 
 def horloge():
-    """Milieu de l'attique du pavillon : le cadran, son cadre de volutes et de guirlandes. Heure fixe, aucun chiffre lisible."""
+    """Milieu de l'attique du pavillon : le cadran entre deux figures assises, volutes et guirlandes. Heure fixe, aucun chiffre lisible."""
     c = Champ('horloge', 63); m, y = 2.6, 1.72; c.t *= 0.96; c.moulures(((3.0, 3.12, 6), (3.12, 3.3, 11), (0, 0.22, 7))); c.r = np.random.RandomState(4)
-    for s in (-1, 1): c.gars(m + s * 1.85, 0.26, 2.5, -s, 'assise', 3); c.rinceau(m + s * 1.05, 0.55, 0.28, s); c.rinceau(m + s * 0.98, 2.72, 0.25, -s); c.guirlande((m + s * 1.2, 2.6), (m + s * 1.22, 0.8), 0, 0.12)
+    for s in (-1, 1): FI.figure(c, m + s * 1.80, 0.26, 3.35, FI.ASSISE, -s, 3, robe=(((0.0, 2.9), (0.2, 1.8), (0.25, 0.05)), (0.5, 1.1, 1.2), 7), voiles=[(((-0.9, 4.6), (-1.7, 3.0), (-1.3, 0.4)), (0.2, 0.4, 0.5), 5)]); c.rinceau(m + s * 1.05, 0.50, 0.24, s); c.guirlande((m + s * 0.4, 2.92), (m + s * 1.5, 2.86), 0.12, 0.10)
     r = c.dist(m, y); a = np.arctan2(c.y - y, c.x - m); c.met(r < 1.12, 7, PIERRE); c.met(r < 1.0, 12); c.met(r < 0.86, 8, np.array([240, 236, 222.0])); c.met((r > 0.6) & (r < 0.8) & (np.abs((a / math.pi * 6 + 0.5) % 1 - 0.5) < 0.13), 8, FER); c.met(np.abs(r - 0.84) < 0.02, 8, FER)
     for t, l, e in ((1.0, 0.46, 0.035), (2.75, 0.7, 0.025)): u = (c.x - m) * math.cos(t) + (c.y - y) * math.sin(t); v = np.abs((c.y - y) * math.cos(t) - (c.x - m) * math.sin(t)); c.met((u > -0.12) & (u < l) & (v < e), 9, FER)
     c.usure(0.1); c.ombrer(3.3, 2.7, 0.2); return c.fin()
 
 
 def fronton_h():
-    """Triple fronton de l'Horloge : figures couchées dans le plus grand, tête et ailes au milieu."""
-    c = Champ('fronton-h', 64); m = 7.5; c.r = np.random.RandomState(5); [c.gars(m + s * 2.5, 0.1, 1.9, -s, 'vole', 3) for s in (-1, 1)]; [c.gars(m + s * 4.7, 0.05, 1.0, -s, 'couchee', 3) for s in (-1, 1)]; c.bosse(m, 1.5, 0.4, 0.55, 12, 2); c.bosse(m, 1.7, 0.6, 0.6, 7); [c.guirlande((m + s * 0.6, 1.8), (m + s * 1.9, 1.7), 0.35, 0.22) for s in (-1, 1)]; return c.fin()
+    """Triple fronton de l'Horloge : deux Renommées couchées dans le plus grand, tête et guirlande au milieu."""
+    c = Champ('fronton-h', 64); m = 7.5; c.r = np.random.RandomState(5); [FI.figure(c, m + s * 2.3, 0.10, 3.7, FI.VOLE, -s, 3, robe=(((-1.2, 1.75), (-3.0, 1.3), (-4.8, 0.45)), (0.4, 0.62, 0.7), 5), aile=110) for s in (-1, 1)]; c.bosse(m, 1.5, 0.4, 0.55, 12, 2); c.bosse(m, 1.7, 0.6, 0.6, 7); [c.guirlande((m + s * 0.6, 1.8), (m + s * 1.9, 1.7), 0.35, 0.22) for s in (-1, 1)]; return c.fin()
 
 
 def arcade_h():
@@ -297,9 +320,9 @@ def arcade_h():
 
 
 def drape():
-    """Le tour d'une cariatide, le devant au milieu : plis de la robe, ceinture, bras croisés, visage."""
-    c = Champ('drape', 66); k = 0.62 + 0.42 * np.cos((c.x - 0.7) / 0.7 * 2.2); c.z = 5 * np.sin(c.x * 44 + 1.4 * np.sin(c.y * 1.6)) * np.clip((3.1 - c.y) / 0.6, 0.25, 1); c.pan(0, 2.72, 2, 2.84, 9); c.cable([(0.35, 3.3), (0.7, 2.95), (1.02, 3.3)], 0.10, 6); c.cable([(0.4, 2.4), (0.85, 1.6), (1.05, 0.6)], 0.09, 5, 0.4); [c.bosse(0.7 + s * 0.13, 3.3, 0.1, 0.12, 6, 4) for s in (-1, 1)]
-    m = c.y > 3.75; c.z[m] = 0; c.bosse(0.7, 4.1, 0.13, 0.2, 9); [c.met(np.hypot((c.x - 0.7 - s * 0.05) / 0.025, (c.y - 4.13) / 0.018) < 1, 3) for s in (-1, 1)]; c.t *= np.clip(k, 0.45, 1.06)[..., None]; return c.fin()
+    """Le tour d'une cariatide, le devant au milieu : la figure drapée (bras croisés sous la poitrine), les plis de la robe et du manteau sur les côtés."""
+    c = Champ('drape', 66); c.z = 5 * np.abs(np.sin(c.x * 22 + 0.8 * np.sin(c.y * 1.6))) * np.clip((3.9 - c.y) / 0.5, 0, 1); FI.figure(c, 0.70, 0.02, 4.55, {**FI.CROISE, 'ma': ((-0.45, 5.05), (0.55, 4.85))}, 1, 5, robe=FI.JUPE, voiles=[(((-0.75, 6.2), (-1.0, 4.0), (-0.6, 1.4)), (0.18, 0.32, 0.42), 4)])
+    k = 0.66 + 0.40 * np.cos((c.x - 0.7) / 0.7 * 2.0); c.t *= np.clip(k, 0.5, 1.06)[..., None] * 1.12; return c.fin()
 
 
 # ------------------------------------------------------------------------------------------------ combles, passages, lointains
@@ -331,10 +354,13 @@ def voute():
 
 
 def bois():
-    c = Champ('bois', 76, np.array([150, 122, 92.0])); c.pan(0.82, 0, 0.88, 4.3, -5)
+    """Porte d'avant-corps (photo 35293742255) : deux vantaux couleur de pierre brune, treillis de losanges devant la vitre, panneaux à pointe de diamant en bas."""
+    c = Champ('bois', 76, np.array([168, 146, 122.0])); c.pan(0.825, 0, 0.875, 4.3, -4)
     for s in (0, 0.85):
-        for a, b in ((0.25, 1.3), (1.5, 2.9), (3.1, 4.1)): c.pan(0.12 + s, a, 0.74 + s, b, -3); c.pan(0.2 + s, a + 0.08, 0.66 + s, b - 0.08, 1)
-    return c.fin()
+        for a, b in ((2.02, 3.55), (3.72, 4.08)):
+            k = (c.x > 0.15 + s) & (c.x < 0.71 + s) & (c.y > a) & (c.y < b); c.cadre(0.15 + s, a, 0.71 + s, b, 0.05, 3); u, v = (c.x - s) / 0.14, c.y / 0.24; g = (np.abs((u + v) % 1 - 0.5) < 0.09) | (np.abs((u - v) % 1 - 0.5) < 0.09); c.met(k, -4, VERRE); c.v |= k & ~g; c.met(k & g, -1, np.array([150, 128, 106.0]))
+        c.cadre(0.15 + s, 1.55, 0.71 + s, 1.82, 0.04, 3); c.cadre(0.15 + s, 0.28, 0.71 + s, 1.38, 0.05, 3); c.z += np.where((c.x > 0.15 + s) & (c.x < 0.71 + s) & (c.y > 0.28) & (c.y < 1.38), 10 * np.clip(np.minimum(np.minimum(c.x - 0.15 - s, 0.71 + s - c.x) / 0.28, np.minimum(c.y - 0.28, 1.38 - c.y) / 0.55), 0, 1), 0)
+    c.q[:] = 0.35; return c.fin()
 
 
 def sombre(): return Champ('sombre', 77, np.array([44, 38, 32.0])).fin()
@@ -382,13 +408,13 @@ def vue_n():
 
 def atlas():
     """(image, masque rugosité / métal au quart), ligne 0 en bas."""
-    F = {'ent1': lambda: entablement('ent1', 1), 'ent2': lambda: entablement('ent2', 2), 'ent3': lambda: entablement('ent3', 3), 'dé': de, 'vitrail2': lambda: vitrail('vitrail2', 31), 'croisee2': lambda: croisee('croisee2', 34),
+    F = {'ent1': lambda: entablement('ent1', 1), 'ent2': lambda: entablement('ent2', 2), 'ent3': lambda: entablement('ent3', 3), 'dé': de, 'vitrail2': lambda: vitrail('vitrail2', 31, 4.2), 'vitrail3': lambda: vitrail('vitrail3', 32, 1.7), 'croisee2': lambda: croisee('croisee2', 34, 2.2), 'croisee3': lambda: croisee('croisee3', 38, 4.3, 0.9), **{n: (lambda n=n, g=g: oculus(n, g)) for g, n in enumerate(('oculus-a', 'oculus-b', 'oculus-c'))},
          'baie2': lambda: baie('baie2', 40, 0.9, False), 'baiea2': lambda: baie('baiea2', 41, 0.9, True), 'baie3': lambda: baie('baie3', 42, 0.9, False), 'baiea3': lambda: baie('baiea3', 43, 0.9, True), 'fronton-t': lambda: fronton('fronton-t', 36), 'fronton-c': lambda: fronton('fronton-c', 37),
          'niche-a': lambda: niche('niche-a', 44, 0.9, 3.6), 'niche-b': lambda: niche('niche-b', 47, 0.9, 3.6), 'niche-c': lambda: niche('niche-c', 46, 0.5, 3.1, medaillon=True), 'niche-d': lambda: niche('niche-d', 49, 0.5, 3.1, medaillon=True), 'niche-e': lambda: niche('niche-e', 48, 0.6, 2.7, False),
-         'attique-a': lambda: attique('attique-a', 55), 'attique-b': lambda: attique('attique-b', 58), 'attique-c': lambda: attique('attique-c', 57), 'fronton-l': fronton_l, 'fronton-h': fronton_h, 'arcade-h': arcade_h, 'vue-e': vue_e, 'vue-n': vue_n, 'vue-s': vue_s}
+         'attique-a': lambda: attique('attique-a', 55), 'attique-b': lambda: attique('attique-b', 58), 'attique-c': lambda: attique('attique-c', 57), 'fronton-l': fronton_l, 'fronton-m': lambda: fronton_l('fronton-m'), 'fronton-h': fronton_h, 'arcade-h': arcade_h, 'vue-e': vue_e, 'vue-n': vue_n, 'vue-s': vue_s}
     im, ms = Image.new('RGB', (L, H)), Image.new('L', (L, H))
     for n, (x, y, l, h) in ZONES.items(): a, b = (F.get(n) or globals()[n])(); assert a.size == (l, h), n; im.paste(a, (x, y)); ms.paste(Image.fromarray(b), (x, y))
-    v = np.asarray(ms.resize((L // 4, H // 4), Image.BOX), float)[::-1] / 255; m = np.zeros((H // 4, L // 4, 4), np.uint8); m[..., 1] = np.round(235 - 195 * v); m[..., 2] = np.round(75 * v); m[..., 3] = 255
+    v = np.asarray(ms.resize((L // 4, H // 4), Image.BOX), float)[::-1] / 255; m = np.zeros((H // 4, L // 4, 4), np.uint8); m[..., 1] = np.round(235 - 200 * np.minimum(1, v * 3)); m[..., 2] = np.round(REFLET * v); m[..., 3] = 255
     return np.ascontiguousarray(np.asarray(im)[::-1]), m
 
 
@@ -398,7 +424,7 @@ def textures():
 
 
 # la pierre au soleil, celle qui n'a que le ciel et le renvoi chaud de la cour, et ses dessous et creux
-COULEURS = {'': [1.1, 1.06, 1.0], '-dos': [2.3, 1.88, 1.42], '-creux': [1.5, 1.2, 0.9]}
+COULEURS = {'': [1.16, 1.1, 1.02], '-dos': [2.9, 2.28, 1.62], '-creux': [2.0, 1.5, 1.0]}
 
 
 def mats():
