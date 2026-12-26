@@ -29,7 +29,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T550 | **Gates open before a car reaches them** (west, Tronchet, Havre): load earlier, no crash on a closed barrier | doing | builder-gameplay | Review of 26 Dec: hit at 50 km/h |
 | T551 | **Boulevard finishing**: visible barrier, ghost building, leaf shreds, cut signs, dresses | doing | builder-visual | Review of 26 Dec |
-| T552 | **Real shops under look-alike signs, whole map** (owner, 26 Dec; `docs/lieux/enseignes.md`): survey and names | doing | builder-visual | Then T553 |
+| T552 | **Real shops under look-alike signs, whole map** (owner, 26 Dec): `docs/lieux/commerces.md` | review | builder-visual | Then T553 |
 | T553 | Build T552, by street | todo | builder-visual | After T551 |
 | T554 | **Cercle national des armées**, place Saint-Augustin, from photos (owner, 26 Dec) | doing | builder-visual | `augustin` |
 | T555 | **Notable buildings: list, check, missing ones** (owner, 26 Dec; `docs/lieux/notables.md`) | doing | builder | All places |
