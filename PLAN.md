@@ -27,9 +27,9 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
-| T550 | **Gates open before a car reaches them** (west, Tronchet, Havre): load earlier, no crash on a closed barrier | doing | builder-gameplay | Review of 26 Dec: hit at 50 km/h |
+| T550 | **Gates open before a car reaches them**, no crash on a closed barrier | doing | builder-gameplay | Review of 26 Dec: hit at 50 km/h |
 | T551 | **Boulevard finishing**: visible barrier, ghost building, leaf shreds, cut signs, dresses | doing | builder-visual | Review of 26 Dec |
-| T553 | **Real shops, rue Tronchet** (`docs/lieux/commerces.md`), and shared window pieces by trade | doing | builder-visual | Then T557 |
+| T553 | **Real shops, rue Tronchet** (`docs/lieux/commerces.md`) | doing | builder-visual | Then T557 |
 | T556 | Split `royale` at the Madeleine | todo | builder | After T550 |
 | T557 | Real shops: Havre, Royale, Madeleine, Augustin, Haussmann | todo | builder-visual | After T553 |
 | T554 | **Cercle national des armées**, place Saint-Augustin, from photos (owner, 26 Dec) | doing | builder-visual | `augustin` |
