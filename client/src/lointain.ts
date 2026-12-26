@@ -856,12 +856,13 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   // multiplication par sommet, rien par pixel.
   { const brume = mat.onBeforeCompile; mat.onBeforeCompile = (s, r) => { brume.call(mat, s, r); s.uniforms.uFeuNuit = FEUILLAGE_LOIN; s.uniforms.uSolNuit = SOL_LOIN; s.uniforms.uMurNuit = MUR_LOIN; s.uniforms.uTemple = TEMPLE_LOIN;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform vec3 uFeuNuit, uSolNuit, uMurNuit, uTemple;').replace('#include <color_vertex>', `#include <color_vertex>\n if ( uv.y > ${((V_ZINC[1] + V_FEU[0]) / 2).toFixed(3)} && uv.y < ${(V_FEU[1] + 0.005).toFixed(3)} ) vColor.rgb *= uFeuNuit; else if ( uv.y > ${V_SOL_SEUIL.toFixed(3)} ) vColor.rgb *= uSolNuit; else vColor.rgb *= -position.z > ${TEMPLE_Y.toFixed(1)} && -position.z < ${(2 * MADELEINE.y - TEMPLE_Y).toFixed(1)} && abs(position.x) < 23.0 ? uTemple : uMurNuit;`); }; }
+  const pont = poserPont(V, new Maille(lum), bank, far, mat);   // pont à pylônes (T562)
   const gv = V.geo(true), ville = new THREE.Mesh(gv.geo, mat);
   ville.name = 'lointain-ville'; ville.matrixAutoUpdate = false; ville.frustumCulled = false; scene.add(ville);
   // T192 : le jardin que sa zone remplace, même matériau (aucun programme de plus) ; écarté par le champ comme tout maillage
   const jardin = new THREE.Mesh(J.geo().geo, mat);
   jardin.name = 'tuileries-loin'; jardin.matrixAutoUpdate = false; scene.add(jardin);
-  scene.add(poserPont(new Maille(lum), bank, far, mat));                                                                                // pont à pylônes (T562)
+  scene.add(pont.detail);
   const champs = new THREE.Mesh(O.geo().geo, mat); champs.name = 'champs-loin'; champs.matrixAutoUpdate = false; scene.add(champs);
   const toits = new THREE.Mesh(royale.geo().geo, new THREE.MeshBasicMaterial({ map: tex, vertexColors: true }));   // brouillard de la scène, comme les façades qu'il coiffe
   toits.name = 'lointain-royale'; toits.matrixAutoUpdate = false; scene.add(toits);
@@ -883,7 +884,7 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   // programme, la texture et les tampons, quelle que soit sa caméra.
   const champ = new THREE.Frustum(), pm = new THREE.Matrix4(), sph = new THREE.Sphere(), vu = new Array<boolean>(CASES).fill(false), prev = scene.onBeforeRender;
   scene.onBeforeRender = (rd, sc, camera, ...rest) => {
-    prev.call(scene, rd, sc, camera, ...rest);
+    prev.call(scene, rd, sc, camera, ...rest); pont.suivre(camera);
     champ.setFromProjectionMatrix(pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     for (let k = 0; k < CASES; k++) { const s = gv.spheres[k]; vu[k] = false;
       for (let q = 0; q < s.length && !vu[k]; q += 4) { sph.center.set(s[q], s[q + 1], s[q + 2]); sph.radius = s[q + 3]; vu[k] = champ.intersectsSphere(sph); } }

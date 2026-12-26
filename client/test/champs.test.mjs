@@ -92,12 +92,12 @@ describe('T562 : les notables des Champs-Élysées', () => {
       const norme = a => (a + 2 * Math.PI) % (2 * Math.PI), d0 = norme(dans(ax, ay)), d1 = norme(dans(bx, by)); for (const [x, yy] of X) { const q = norme(dans(x, yy)); expect([px, y, q > Math.min(d0, d1) && q < Math.max(d0, d1)]).toEqual([px, y, false]); } }
     for (const [, y] of X) { expect(y).toBeLessThan(bank - 40); expect(y).toBeGreaterThan(OSM_REF.south.farBankY + 40); }
   });
-  it('pont : léger depuis la place, entier de près, sans battre autour du seuil', () => {
+  it('pont : son détail ne se montre que de près, sans battre autour du seuil', () => {
     const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(); buildLointain(scene, SH, 0xc4d4e4, OSM_REF.south.bankY, OSM_REF.south.farBankY);
-    const o = scene.getObjectByName('pont-dore'), g = o.geometry, a = d => { cam.position.set(PONT_OR.x + d, 0, -OSM_REF.south.bankY); cam.updateMatrixWorld(); o.onBeforeRender(null, scene, cam); return [g.drawRange.start, g.drawRange.count / 3].join(); };
-    expect(o.frustumCulled).toBe(true); const loin = a(500), pres = a(100); expect(+loin.split(',')[1]).toBeLessThanOrEqual(130); expect(+pres.split(',')[1]).toBeGreaterThan(1500);
-    // un pas de 20 cm de part et d'autre du seuil : un seul changement à l'aller, aucun au retour avant la marge
-    const S = PONT_PRES.a, M = S + PONT_PRES.marge; a(500);
-    expect([S + 0.2, S - 0.2, S + 0.2, S - 0.2, M - 0.2, M + 0.2, M - 0.2, S + 0.2].map(a)).toEqual([loin, pres, pres, pres, pres, loin, loin, loin]);
+    const o = scene.getObjectByName('pont-dore'), a = d => { cam.position.set(PONT_OR.x + d, 0, -OSM_REF.south.bankY); cam.updateMatrixWorld(); scene.onBeforeRender(null, scene, cam); return o.visible; };
+    expect(o.visible).toBe(false); expect(o.geometry.index.count / 3).toBeGreaterThan(1000);
+    // un pas de 20 cm de part et d'autre du seuil : un seul changement à l'aller, un seul au retour, passé la marge
+    const S = PONT_PRES.a, M = S + PONT_PRES.marge;
+    expect([500, S + 0.2, S - 0.2, S + 0.2, S - 0.2, M - 0.2, M + 0.2, M - 0.2, S + 0.2].map(a)).toEqual([false, false, true, true, true, true, false, false, false]);
   });
 });

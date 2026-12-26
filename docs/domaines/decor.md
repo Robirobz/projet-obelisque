@@ -294,7 +294,7 @@ Read in full before editing the paths that the table of `CLAUDE.md` sends here. 
 
 ## Files
 
-- `client/src/decor/pont-or.ts` (T562: the gilded bridge at the west end: own mesh `pont-dore`, far-city material, light beyond 320 m, 15 m margin; one more draw call when in view; rules in `docs/lieux/champs.md`)
+- `client/src/decor/pont-or.ts` (T562: the gilded bridge at the west end: outline in the far-city mesh, detail in `pont-dore`, shown under 320 m, 15 m margin: one more draw call near the avenue, none from the square; rules in `docs/lieux/champs.md`)
 - `client/src/decor/nuages.ts` (T436: drifting cloud shadows by day); rules in `lumiere.md`
 - `client/src/decor/ciel-nuit.ts` (T430: the festival and Christmas skies: stars, lit clouds, moon, aurora); rules in `lumiere.md`
 - `client/src/decor/sol-nuit.ts` (T395: light of lamps, festival and headlamps on the night ground) and `client/src/decor/eclairs.ts` (T395: headlamps on what stands ahead); rules in `lumiere.md`

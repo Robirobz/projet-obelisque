@@ -1,5 +1,5 @@
-// Pont aux pylônes dorés (T562), hors paquet : un maillage à part, de la matière de la ville lointaine, sans texture ni programme de plus. Il
-// n'est dessiné que dans le champ, léger depuis la place (130 triangles), entier à moins de 320 m (`PONT_PRES`). Il prolonge l'avenue
+// Pont aux pylônes dorés (T562), hors paquet, de la matière de la ville lointaine, sans texture ni programme de plus. Sa silhouette (138
+// triangles) est dans le maillage de la ville ; le détail, à part, l'enveloppe et ne se montre qu'à moins de 320 m (`PONT_PRES`). Il prolonge l'avenue
 // Winston-Churchill dans sa vraie direction, vers le dôme des Invalides ; la berge du jeu est 75 m plus près que la vraie : une culée de pierre
 // avance d'autant, et les pylônes se dressent au bout de l'aile du Grand Palais, comme en vrai, au lieu de barrer son porche.
 import * as THREE from 'three';
@@ -15,19 +15,18 @@ export function surPont(bank: number, u: number, v: number): [number, number] {
   const c = Math.cos(PONT_OR.cap), s = Math.sin(PONT_OR.cap); return [PONT_OR.x + v * c - u * s, bank + v * s + u * c];
 }
 
-/** Distance (m) de l'œil au départ du pont sous laquelle il est dessiné entier, et marge avant d'en revenir. */
+/** Distance (m) de l'œil au départ du pont sous laquelle son détail se montre, et marge avant de le cacher. */
 export const PONT_PRES = { a: 320, marge: 15 } as const;
 
-/** Le maillage du pont : les indices rangés léger, commun, détail ; une seule plage à dessiner dans les deux cas. */
-export function poserPont(m: Maille, bank: number, far: number, mat: THREE.Material): THREE.Mesh {
-  const [leger, commun] = pontOr(m, bank, far), g = m.geo().geo, tout = m.i.length, o = new THREE.Mesh(g, mat); g.setIndex(m.i); g.setDrawRange(0, commun);
-  o.name = 'pont-dore'; o.matrixAutoUpdate = false; let pres = false;
-  o.onBeforeRender = (_r, _s, cam) => { const e = cam.matrixWorld.elements, d = Math.hypot(e[12] - PONT_OR.x, e[14] + bank); pres = d < PONT_PRES.a + (pres ? PONT_PRES.marge : 0); if (pres) g.setDrawRange(leger, tout - leger); else g.setDrawRange(0, commun); };
-  return o;
+/** Écrit la silhouette dans `ville` ; rend le maillage du détail (caché) et ce qui le montre ou le cache, à appeler avant chaque rendu. */
+export function poserPont(ville: Maille, m: Maille, bank: number, far: number, mat: THREE.Material): { detail: THREE.Mesh; suivre: (cam: THREE.Camera) => void } {
+  pontOr(ville, bank, far, false); pontOr(m, bank, far, true);
+  const detail = new THREE.Mesh(m.geo().geo, mat); detail.name = 'pont-dore'; detail.matrixAutoUpdate = false; let pres = detail.visible = false;
+  // `visible` n'est écrit qu'au changement : le préchauffage montre tout le temps d'une image
+  return { detail, suivre: cam => { const e = cam.matrixWorld.elements, p = Math.hypot(e[12] - PONT_OR.x, e[14] + bank) < PONT_PRES.a + (pres ? PONT_PRES.marge : 0); if (p !== pres) detail.visible = pres = p; } };
 }
 
-/** Écrit le pont ; rend la fin des indices du dessin léger et celle des pièces communes. */
-function pontOr(m: Maille, bank: number, far: number): [number, number] {
+function pontOr(m: Maille, bank: number, far: number, detail: boolean): void {
   const L = (far - bank) / Math.sin(PONT_OR.cap), P = (u: number, v: number, h: number): V3 => { const [x, y] = surPont(bank, u, v); return [x, h, -y]; }, D = PONT_OR.culee;
   /** Boîte droite dans le repère du pont ; `berge` : son bout suit la berge du jeu, en biais, sans la passer. */
   const biais = (u: number): number => (1 + u * Math.cos(PONT_OR.cap)) / -Math.sin(PONT_OR.cap);
@@ -44,15 +43,18 @@ function pontOr(m: Maille, bank: number, far: number): [number, number] {
     for (let i = 0; i + 1 < R.length; i++) for (let j = 0; j < n; j++) m.quad(R[i][(j + 1) % n], R[i][j], R[i + 1][j], R[i + 1][(j + 1) % n], BLANC, t);
     const b = R[R.length - 1], p = pts[pts.length - 1], q = pts[pts.length - 2], c = P(p[0] + (p[0] - q[0]) * 0.15, p[1] + (p[1] - q[1]) * 0.15, p[2] + (p[2] - q[2]) * 0.15); for (let j = 0; j < n; j++) m.tri(b[(j + 1) % n], b[j], c, t); };
 
-  // vus de la place (plus de 320 m) : fût, corniche, et l'or en trois facettes
-  for (const v of [D, L - 3]) for (const s of [-1, 1]) { const u = s * PONT_OR.ecart, b = (a: number, h0: number, h1: number, t: V3): void => bloc(u - a, u + a, v - a, v + a, h0, h1, t);
-    b(2.7, 0.3, 15.4, [0.62, 0.58, 0.5]); if (v === D) b(3.6, 15.4, 17, CLAIR); b(1.1, v === D ? 17 : 15.4, 20.6, DORE);
-    if (v === D) for (const k of [-1, 1]) { const a = P(u, v, 19.6), c = P(u + k * 2, v, 23.4), d = P(u + k * 0.6, v, 21); m.tri(a, c, d, DORE); m.tri(a, d, c, DORE); } }
-  const leger = m.i.length;
+  // la silhouette, toute contenue dans le détail : tablier, fût, corniche, corps du cheval et ailes (la paire de devant)
+  if (!detail) {
+    const pose = (u: number, v: number): void => { const [x, y] = surPont(bank, u, v); m.objet(x, y); };
+    pose(0, (D + L) / 2); bloc(-20, 20, D + 6, L + 4, -0.9, 0.3, ACIER, [0.52, 0.49, 0.43]);
+    for (const [v, f] of [[D, -1], [L - 3, 1]]) for (const s of [-1, 1]) { const u = s * PONT_OR.ecart; pose(u, v);
+      bloc(u - 1.95, u + 1.95, v - 1.95, v + 1.95, 0.3, 16.2, CREUX, CLAIR, 0.95); bloc(u - 3.7, u + 3.7, v - 3.7, v + 3.7, 16.2, 17, CLAIR); bloc(u - 0.35, u + 0.35, v - 0.9, v + 0.9, 17, 20.6, DORE);
+      if (f < 0) for (const k of [-1, 1]) { const a = P(u + 0.27 * k, v - 0.47, 20.7), b = P(u + 0.95 * k, v + 0.6, 21.5), c = P(u + 1.24 * k, v + 1, 22.7); m.tri(a, b, c, DORE); m.tri(a, c, b, DORE); } }
+    return;
+  }
 
-  // culée de pierre, puis tablier bas
-  bloc(-31, 31, 0, D + 6, -4, 0.3, CLAIR, [0.52, 0.49, 0.43], 1, true); bloc(-20, 20, D + 6, L + 4, -0.9, 0.3, ACIER, [0.52, 0.49, 0.43]);
-  const commun = m.i.length;
+  // culée de pierre
+  bloc(-31, 31, 0, D + 6, -4, 0.3, CLAIR, [0.52, 0.49, 0.43], 1, true);
 
   // chaussées, arche d'acier d'un seul jet, garde-corps de pierre
   bloc(-14, 14, 0, D + 6, 0.3, 0.36, ASPHALTE, ASPHALTE, 1, true); bloc(-14, 14, D + 6, L + 4, 0.3, 0.36, ASPHALTE);
@@ -68,9 +70,9 @@ function pontOr(m: Maille, bank: number, far: number): [number, number] {
     const u = s * PONT_OR.ecart, b = (a: number, h0: number, h1: number, t: V3, kb = 1): void => bloc(u - a, u + a, v - a, v + a, h0, h1, t, CLAIR, kb);
     // la paire de l'autre rive est à plus de 200 m de toute place où l'on marche : colonnes carrées, ni figure au pied ni jambes
     const pres = f < 0;
-    b(4.1, 0.3, 1.6, CLAIR, 0.8); b(3.6, 1.6, 4.7, CLAIR); b(4, 4.7, 5.3, CLAIR); b(3.3, 5.3, 6, CLAIR); b(1.95, 6, 15.4, CREUX, 0.95);
+    b(4.1, 0.3, 1.6, CLAIR, 0.8); b(3.6, 1.6, 4.7, CLAIR); b(4, 4.7, 5.3, CLAIR); b(3.3, 5.3, 6, CLAIR);
     for (const p of [-1, 1]) for (const q of [-1, 1]) { if (pres) tube([[u + p * 1.75, v + q * 1.75, 6, 0.85], [u + p * 1.75, v + q * 1.75, 14.6, 0.72]], 6, CLAIR); else bloc(u + p * 1.75 - 0.7, u + p * 1.75 + 0.7, v + q * 1.75 - 0.7, v + q * 1.75 + 0.7, 6, 14.5, CLAIR); if (pres) bloc(u + p * 1.75 - 0.95, u + p * 1.75 + 0.95, v + q * 1.75 - 0.95, v + q * 1.75 + 0.95, 14.5, 15.4, CLAIR); }
-    b(3, 15.4, 16.2, CREUX); b(3.7, 16.2, 17, CLAIR); b(2.3, 17, 18, CLAIR);
+    b(3, 15.4, 16.2, CREUX); b(2.3, 17, 18, CLAIR);
     if (pres) { tube([[u, v + f * 4.2, 0.5, 1.1], [u, v + f * 4.1, 2.2, 0.8], [u, v + f * 3.9, 3.4, 0.5]], 6, CLAIR); tube([[u, v + f * 3.9, 3.4, 0.2], [u, v + f * 3.9, 4, 0.4], [u, v + f * 3.9, 4.4, 0.15]], 5, CLAIR); tube([[u + 1.1, v + f * 4.2, 3.1, 0.3], [u + 1.1, v + f * 4.2, 3.6, 0.3]], 5, DORE); }
     // le cheval regarde le long du pont, cabré ; k : mètres du modèle
     const k = 1.35, G = (a: number, c: number, h: number, r: number): number[] => [u + s * c * k, v + f * a * k, 18 + h * k, r * k];
@@ -79,5 +81,4 @@ function pontOr(m: Maille, bank: number, far: number): [number, number] {
       tube([G(0.35, c, 2, 0.14), G(-0.2, 3.2 * c, 2.75, 0.3), G(-0.75, 4.6 * c, 3.5, 0.1)], 4, DORE); }
     tube([G(0.1, 0.85, 0, 0.34), G(0.15, 0.8, 0.9, 0.22), G(0.2, 0.75, 1.4, 0.24), G(0.2, 0.75, 1.62, 0.08)], pres ? 6 : 4, DORE); tube([G(0.2, 0.75, 1.6, 0.07), G(0.22, 0.75, 1.78, 0.14), G(0.22, 0.75, 1.9, 0.08)], pres ? 5 : 3, DORE); tube([G(0.2, 0.95, 1.4, 0.08), G(0.35, 1.05, 1.9, 0.07), G(0.3, 1.05, 2.5, 0.06)], 4, DORE);
   }
-  return [leger, commun];
 }
