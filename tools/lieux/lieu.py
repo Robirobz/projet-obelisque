@@ -83,6 +83,7 @@ def main():
     if o.releve:
         # la rue Royale lit l'extrait OpenStreetMap brut ; les autres lieux, le relevé complet de releves.py
         if 'osm_bbox' in fiche['paquet']: lancer('zones.py', o.nom, '--fetch')
+        elif 'releve_de' in fiche['paquet']: lancer('zones.py', fiche['paquet']['releve_de'], '--fetch')   # T556 : la Madeleine lit l'extrait de la rue
         else: lancer('releves.py', o.nom, '--dossier', os.path.join(CARTE, 'data'), '--fetch')
     lancer('zones.py', o.nom)
     if o.nouveau:                                                                  # un premier jet laisse un quart des octets et des triangles aux passes de détail

@@ -665,15 +665,15 @@
       ]
     },
     "remplace": [
-      "zone-royale-loin-tronchet-murs",
-      "zone-royale-loin-tronchet-murs-dos",
-      "zone-royale-loin-tronchet-murs-b",
-      "zone-royale-loin-tronchet-murs-dos-b",
-      "zone-royale-loin-tronchet-sol",
-      "zone-royale-loin-tronchet-arbres",
-      "zone-royale-loin-tronchet-fond"
+      "zone-madeleine-loin-tronchet-murs",
+      "zone-madeleine-loin-tronchet-murs-dos",
+      "zone-madeleine-loin-tronchet-murs-b",
+      "zone-madeleine-loin-tronchet-murs-dos-b",
+      "zone-madeleine-loin-tronchet-sol",
+      "zone-madeleine-loin-tronchet-arbres",
+      "zone-madeleine-loin-tronchet-fond"
     ],
-    "parent": "royale",
+    "parent": "madeleine",
     "sansPlace": 0,
     "repli": [
       "repli-eglise",
