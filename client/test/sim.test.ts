@@ -400,7 +400,8 @@ describe('marquages et bordures (T16 D-2)', () => {
     const { groundAt, DIR_ISLETS, SLAB_H } = await import('@shared/world');
     expect(CROSSINGS.length).toBeGreaterThanOrEqual(12);
     for (const p of CROSSINGS) { const cx = p.reduce((a, q) => a + q[0], 0) / p.length, cy = p.reduce((a, q) => a + q[1], 0) / p.length; expect(surfaceAt(cx, cy)).not.toBe('plaza'); }
-    expect(RAISED.length).toBe(1 + BLOCKS.length + 3 + DIR_ISLETS.length + 4);
+    // T501 : les deux trottoirs de l'est sont coupés en deux par les sorties
+    expect(RAISED.length).toBe(1 + BLOCKS.length + 3 + DIR_ISLETS.length + 6);
     const bad: string[] = [];
     LANES.forEach((l, k) => { for (let i = 0; i < l.n; i++) for (const d of [-1.1, 0, 1.1]) {
       const x = l.x[i] - Math.sin(l.h[i]) * d, y = l.y[i] + Math.cos(l.h[i]) * d;

@@ -19,6 +19,7 @@ import { QUAI } from './pierre';
 import { sansFeuilles } from './decor/feuillage';
 import { CARTE_N } from './decor/arbres-loin';
 import { arbresCarrousel, louvreLoin } from './decor/louvre-loin';
+import { sortiesEst } from './decor/sorties-est';
 
 type G = CanvasRenderingContext2D;
 type V3 = [number, number, number];
@@ -775,10 +776,10 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   for (const [x0, x1] of [[-330, -134], [-530, -340], [-760, -545]]) for (const [y0, y1] of [[302, 345], [355, 440], [450, 540], [550, 640]]) if (Math.hypot(x0, y0) < 900) fond(x0, y0, x1, y1, 21);
   // T495 : la chaussée au relevé, du trottoir du jardin (T271 : rien de la rue sur le sol du jardin ouvert) à la galerie des arcades
   // jusqu'à x = 160 elle s'évase vers la place, au pied du mur du jardin, et reçoit la rue du nord (x 106 à 132)
-  sol(V, 107, 158, 160, RIVOLI.sud, ASPHALTE); sol(V, 106, RIVOLI.nord, 132, 204, ASPHALTE);
+  // T501 : cette chaussée, celle du quai et leurs bords sont dans `sorties-est-loin` (decor/sorties-est.ts), pas dans la ville
+  sol(V, 106, RIVOLI.nord, 132, 204, ASPHALTE);
   // le mail de sable derrière la clôture (y 158 à 168,5), que ni `tuileries-loin` ni la zone ne couvrent, et deux rues du nord
   sol(V, 160, 158, JARDIN_ZONE, RIVOLI.grille, lin(0xeee5ce)); for (const [a, b] of [[530, 545], [760, 772]]) sol(V, a, RIVOLI.nord, b, 340, ASPHALTE);
-  sol(V, 160, RIVOLI.grille, 1370, RIVOLI.sud, TROTTOIR, 0.09); sol(V, 107, RIVOLI.sud, 1370, RIVOLI.nord, ASPHALTE); sol(V, 160, RIVOLI.separe - 0.25, 1370, RIVOLI.separe + 0.25, TROTTOIR, 0.12); sol(V, 132, RIVOLI.nord, 1370, F + 1, TROTTOIR, 0.09);
 
   // --- Est : jardin des Tuileries, d'après le relevé (docs/details-royale-tuileries.md, T259) : bassin octogonal à x = 245,
   // bosquets de 268 à 585 coupés par leurs allées, bassin rond à 665,6, arc à 960, pavillons du palais au bout des ailes et
@@ -788,14 +789,15 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   // T495 : ce qui est à l'est de `JARDIN_ZONE` est dans `louvre-loin` et `louvre-massifs` (decor/louvre-loin.ts)
   const SABLE = lin(0xeee5ce);   // au-delà de la zone, le sable du paquet (T271), moins jaune
   const cote = (s: number, y0: number, y1: number): [number, number] => s > 0 ? [y0, y1] : [-y1, -y0];
-  sol(J, 112, -150, JARDIN_ZONE, 160, GRAVIER); sol(E, JARDIN_ZONE, -150, 797, RIVOLI.grille, SABLE);
+  // T501 : ni le sable ni la terrasse ne passent la ligne du mur (|y| = 158), où commencent la rue et le quai
+  sol(J, 112, -150, 160, 158, GRAVIER); sol(J, 160, -150, JARDIN_ZONE, 160, GRAVIER); sol(E, JARDIN_ZONE, -150, 797, RIVOLI.grille, SABLE);
   disque(J, 245.2, 0, 34.1, EAU, 0.1, 8, Math.PI / 8); disque(E, 665.6, 0, 19.7, EAU, 0.1, 16);
   for (const s of [-1, 1]) {
     for (const [x0, x1] of [[JARDIN_ZONE, 656], [675, 786]]) for (const [y0, y1] of [[12, 61], [68, 115]]) { const [a, b] = cote(s, y0, y1); pelouse(E, x0, a, x1, b, PELOUSE, SABLE, x0 > JARDIN_ZONE ? 5 : 2, x0 > JARDIN_ZONE ? x0 + 1.3 : x0 + 13); }
     for (const [x0, x1] of [[268, 357], [363, 397], [420, 493], [503, 575]]) for (const [y0, y1] of [[16, 60], [68, 112]]) { const [a, b] = cote(s, y0, y1); arbresJ(x0, a, x1, b, 13); }
     { const [a, b] = cote(s, 139, 154); arbresT(168, a, 262, b, 12); }                  // terrasses de l'ouest, plantées
     { const [a, b] = cote(s, 20, 138); arbresT(114, a, 133, b, 12); }                   // leurs trois rangs le long de la place : la ligne verte au-dessus du mur, que la zone montre aussi
-    { const [a, b] = cote(s, 15, 160); boite(J, 124, (a + b) / 2, 26, b - a, 0, 0, 4.3, CLAIR, GRAVIER); }   // terrasses : les murs du couloir d'entrée
+    { const [a, b] = cote(s, 15, 157.6); boite(J, 124, (a + b) / 2, 26, b - a, 0, 0, 4.3, CLAIR, GRAVIER); }   // terrasses : les murs du couloir d'entrée
     { const [a, b] = cote(s, 72, 112); arbresL(700, a, 780, b, 12); }                    // arbres libres des parterres
     for (let q = 0; q < 28; q++) r();                                                   // T495 : tirages des anciennes ailes, pour que la suite de la ville ne bouge pas
   }
@@ -803,7 +805,7 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   arbresT(263, -154, JARDIN_ZONE, -136, 11); arbresL(JARDIN_ZONE, -154, 787, -136, 11);   // terrasse du Bord de l'Eau
   louvreLoin(E, SABLE, PELOUSE, ASPHALTE);
   if (cartesL) for (const [x, y, h] of arbresCarrousel()) cartesL.push(x, y, h / MASSIF.haut, h / MASSIF.haut, 1);
-  sol(V, 107, -180, 1000, -160, ASPHALTE);
+  const S = new Maille(lum); sortiesEst(S);   // T501
 
   // --- Sud : rive gauche. Palais à douze colonnes face au pont, quais, gare à verrière, esplanade, pont à pylônes dorés ---
   const q0 = far - 14;                                                                 // alignement des façades du quai
@@ -867,6 +869,8 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   // vus de la place (plus de 400 m), les baies et les plates-bandes ne se lisent plus : elles sont en fin d'indices et n'y sont pas dessinées
   louvre.onBeforeRender = (_r, _s, cam) => { pres = cam.position.x > LOUVRE_PRES.x - (pres ? LOUVRE_PRES.marge : 0); gl.geo.setDrawRange(0, pres ? gl.geo.index!.count : gl.net); };
   louvre.name = 'louvre-loin'; louvre.matrixAutoUpdate = false; scene.add(louvre);
+  const rues = new THREE.Mesh(S.geo().geo, mat);
+  rues.name = 'sorties-est-loin'; rues.matrixAutoUpdate = false; scene.add(rues);
   const toits = new THREE.Mesh(royale.geo().geo, new THREE.MeshBasicMaterial({ map: tex, vertexColors: true }));   // brouillard de la scène, comme les façades qu'il coiffe
   toits.name = 'lointain-royale'; toits.matrixAutoUpdate = false; scene.add(toits);
   const pano = new THREE.Mesh(panoramaGeo(L[0], L[2], haze, bank, far), new THREE.MeshBasicMaterial({ map: panoramaTexture(haze), vertexColors: true, transparent: true, alphaTest: 0.05, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, fog: false, toneMapped: false }));

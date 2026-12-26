@@ -436,6 +436,8 @@ export function pasZones(t: number, x: number, y: number, vx: number, vy: number
     // T196 : voulue mais retenue par une garde (jamais par une autre zone en cours) : signe à la porte, SIGNE_S s au plus
     if (retenue(cycle, cat, E)) { if (a.retenue < 0) a.retenue = t; } else a.retenue = -1;
     E.peutCharger = permis && (vise < 0 || E.vise) && (enChaine(k) ? !E.hors && libre(k, mobiles) : !prise || prise === a); E.paquet = a.etatPaquet; E.chantierFini = a.fini; E.occupee = (mobiles & (1 << k)) !== 0;
+    // T501 (B844) : deux portes approchées dans le même pas : celle vers où je vais charge seule (`prise`, posée plus bas dès qu'une charge)
+    if (E.peutCharger && !prise && !enChaine(k) && cycle.etat === 'repos' && vise < 0 && approche(cat, E)) { E.peutCharger = !depassee(k, niveau, peutCharger); situer(k); }
     // T192 : la zone ouverte cède sa place à celle vers laquelle je me dirige (jamais avec quelque chose de mobile dedans). T280 : à
     // deux zones, celle qui s'est vidée se ferme dès que sa porte est la plus lointaine et à plus de VUE_M (rien ne part en vue).
     E.ceder = false;
@@ -454,7 +456,7 @@ export function pasZones(t: number, x: number, y: number, vx: number, vy: number
       if (a.arret > REGLES.ARRET || a.duree > REGLES.LONG) { rater(a, `rien reçu ni décodé depuis ${a.arret.toFixed(0)} s, essai de ${a.duree.toFixed(0)} s`); E.paquet = a.etatPaquet; }
     }
     const o = avancer(cycle, cat, E);
-    if (o === 'charger') { a.etatPaquet = 'attente'; a.raison = ''; a.arret = a.duree = 0; a.absente = false; const essai = ++a.essai; recuperer(a, essai).catch(err => { if (a.essai === essai) rater(a, String((err as Error)?.message ?? err)); }); }
+    if (o === 'charger') { prise ??= a; a.etatPaquet = 'attente'; a.raison = ''; a.arret = a.duree = 0; a.absente = false; const essai = ++a.essai; recuperer(a, essai).catch(err => { if (a.essai === essai) rater(a, String((err as Error)?.message ?? err)); }); }
     else if (o === 'abandonner') { if (cycle.etat !== 'echec') a.raison = 'abandonné'; liberer(a); }
     else if (o === 'ouvrir') { if (!enChaine(k)) { montrer(a, true); ouvrirZone(a.paquet!.sim, cat.porte); a.inscrite = true; } if (a.mes) a.mes.total = performance.now() - a.t0; }
     else if (o === 'liberer') liberer(a);
@@ -475,13 +477,19 @@ function libre(k: number, mobiles: number): boolean {
 /** T441 : la zone k charge encore alors que mon joueur va vers une autre porte, fermée et plus proche (MARGE_CEDE m de marge : entre deux
  *  portes, rien ne bat). Rien d'elle n'est dessiné : elle s'arrête sans que rien ne se voie. */
 const MARGE_CEDE = 10;
+/** T501 : à quelle distance de cette porte de la place mon joueur passera s'il garde son allure pendant la durée de la règle d'approche
+ *  (à l'arrêt : sa distance). Lancé vers une porte lointaine, on longe souvent une porte plus proche. */
+function passage(z: { x: number; y: number }): number {
+  const dx = z.x - E.x, dy = z.y - E.y, vv = E.vx * E.vx + E.vy * E.vy, s = vv > 0 ? Math.max(0, Math.min(REGLES.TEMPS, (dx * E.vx + dy * E.vy) / vv)) : 0;
+  return Math.hypot(dx - E.vx * s, dy - E.vy * s);
+}
 function depassee(k: number, niveau: number, peutCharger: boolean): boolean {
   if (k === ici) return false;
-  const chaine = enChaine(k), loin = chaine ? loinLien(k) : distancePorte(zones[k].cat, joueurX, joueurY);
+  const chaine = enChaine(k), loin = chaine ? loinLien(k) : passage(zones[k].cat);
   for (let j = 0; j < zones.length; j++) {
     const b = zones[j]; if (j === k || j === ici || b.cycle.etat !== 'repos' || (chaine ? !touche(j) : NIVEAU[j] > 1)) continue;
     situer(j);
-    if ((E.retour || (peutCharger && b.cycle.echecs < REGLES.ECHECS && niveau >= b.cat.proto)) && approche(b.cat, E) && (chaine ? loinLien(j) : distancePorte(b.cat, joueurX, joueurY)) < loin - MARGE_CEDE) return true;
+    if ((E.retour || (peutCharger && b.cycle.echecs < REGLES.ECHECS && niveau >= b.cat.proto)) && approche(b.cat, E) && (chaine ? loinLien(j) : passage(b.cat)) < loin - MARGE_CEDE) return true;
   }
   return false;
 }

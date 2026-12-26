@@ -45,8 +45,8 @@ describe('T495 : la perspective du Louvre', () => {
   it('la rue de Rivoli suit le relevé : façades à y = 188, chaussée autour de l\'axe d\'OpenStreetMap (185)', () => {
     const murs = ville.filter(([x, y, h]) => x > 140 && x < 1000 && y > 150 && y < 250 && h > 15 && h < 24.5); expect(Math.min(...murs.map(v => v[1]))).toBeCloseTo(RIVOLI.facade, 1);
     expect(RIVOLI.sud).toBeLessThan(181.4); expect(RIVOLI.nord).toBeGreaterThan(185);
-    // le sol va sans trou du jardin aux façades : un rayon tombé entre les deux touche toujours la ville
-    for (const x of [130, 300, 590, 700, 950]) for (let y = x < JARDIN_ZONE ? 158.5 : RIVOLI.grille + 0.5; y < 188; y += 1.5) { rayon.set(new THREE.Vector3(x, 60, -y), new THREE.Vector3(0, -1, 0)); expect([x, y, rayon.intersectObject(maille('lointain-ville')).length > 0]).toEqual([x, y, true]); }
+    // le sol va sans trou du jardin aux façades : un rayon tombé entre les deux touche toujours la ville ou la rue (T501 : `sorties-est-loin`)
+    for (const x of [130, 300, 590, 700, 950]) for (let y = x < JARDIN_ZONE ? 158.5 : RIVOLI.grille + 0.5; y < 188; y += 1.5) { rayon.set(new THREE.Vector3(x, 60, -y), new THREE.Vector3(0, -1, 0)); expect([x, y, rayon.intersectObjects([maille('lointain-ville'), maille('sorties-est-loin')]).length > 0]).toEqual([x, y, true]); }
   });
   it('les bornes des images d\'arbres contiennent chaque image entière (le drapeau des matrices fausse celles de Three.js)', () => {
     const b = bornesMassifs(MASSIFS_LOUVRE), large = Math.max(...CADRES_MASSIF.flatMap(c => c.filter((_v, i) => i % 2 === 0).map(Math.abs))), cime = Math.max(...CADRES_MASSIF.flatMap(c => c.filter((_v, i) => i % 2 === 1)));
