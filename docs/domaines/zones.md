@@ -1,6 +1,6 @@
 # Domain: zones beyond the square
 
-To ADD a place: the orchestrator follows the skill `.claude/skills/ajouter-un-lieu/SKILL.md`. Read in full before editing `client/src/zones/`, `client/public/zones/`, `shared/zones.ts` or `tools/map/zones*.py`. Rules in force, under 16,000 bytes (`docs.mjs`): dated passes, measurements, tries and limits of one place go to `docs/lieux/`, searched with `grep`, never read in full: `moteur.md` (engine, life cycle, gate, far scenery, server), `royale.md`, `tuileries.md`, one per place. A new rule: one line here, its story there, same commit.
+To ADD a place: the orchestrator follows the skill `.claude/skills/ajouter-un-lieu/SKILL.md`. Read in full before editing `client/src/zones/`, `client/public/zones/`, `shared/zones.ts` or `tools/map/zones*.py`. Rules in force, 16,000 bytes (`docs.mjs`): dated passes, measurements, tries and limits of one place go to `docs/lieux/`, by `grep` only: `moteur.md` (engine, life cycle, gate, far scenery, server), `royale.md`, `tuileries.md`, one per place.
 
 ## What a zone is
 
@@ -90,7 +90,7 @@ A zone with a `parent` opens from inside it (a tree); two loaded and two drawn a
 
 ## How to add a zone
 
-The place is a file, not code (`docs/lieux/fiche.md`; control: `controle.md`).
+The place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Notable buildings from photos (`notables.md`); look-alike shop signs (`enseignes.md`).**
 
 0. Facts first: a details document like `docs/details-royale-tuileries.md`; raw downloads are never committed. Keep the OpenStreetMap credit. CC0 textures are fine; CC BY files and City of Paris data (ODbL) need no permission but a credit in `README.md` and on the start screen; other share-alike or non-commercial files: ask the owner first. No name, sign or poster.
 1. New place: `python3 tools/lieux/lieu.py <nom> --nouveau --cadre x0,x1,y0,y1 --porte x,y,nx,ny --releve` writes a draft `tools/lieux/<nom>/fiche.json` (survey, ground, buildings, street furniture). Then edit the fiche by hand (door, area, height, `vie.pelouses`).
