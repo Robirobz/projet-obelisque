@@ -12,7 +12,7 @@ import { fenetrer } from './fenetre';
 import * as THREE from 'three';
 import { EDGE, groundAt, STATICS, WORLD } from '@shared/world';
 import { eclat, LASER_L, LASERS, rayon } from '@shared/nuit';
-import { TACHE_PAVE, tachePave } from '../contact';
+import { BRUIT_U, TACHE_PAVE, tachePave } from '../contact';
 import { basculerRenvois, OMBRE_JOUR, OMBRE_NUIT, OMBRE_SOL, pierreDeNuit, PIERRE_SOLEIL, PIERRE_SOLEIL_JOUR, REFLET_SOL_JOUR, SOL_REFLET, SOL_SOLEIL, SOL_FONCE, SOL_FONCE2, SOL_SOLEIL_JOUR, SOL_VECU, solFonce, solVecu, T36, TONS } from '../soleil';
 import { ECRAN, ECRAN_JOUR, ECRAN_NUIT } from '../ornements';
 import { lointainNuit, type TeinteLoin } from '../lointain';
@@ -303,6 +303,7 @@ export function eclairer(scene: THREE.Scene, renderer: THREE.WebGLRenderer, L: L
   sun.color.set(L ? L.lune.c : jour.sunC); sun.intensity = L ? L.lune.i : jour.sunI;
   // T81 : l'ombre unique du sol suit la lumière (la lune pèse moins que le soleil devant la lumière du ciel)
   OMBRE_SOL.value = L ? L.ombre ?? OMBRE_NUIT : OMBRE_JOUR; SOL_SOLEIL.value = L ? [1, 1, 1] : SOL_SOLEIL_JOUR; SOL_REFLET.value = L ? [2, 2, 2] : REFLET_SOL_JOUR; PIERRE_SOLEIL.value = L ? [1, 1, 1] : PIERRE_SOLEIL_JOUR; basculerRenvois(L === NUIT ? 'nuit' : L ? 'noel' : 'jour');
+  BRUIT_U.value = L === NUIT ? 1 : 0;   // playa : couleurs unies cassées par le bruit (contact.ts)
   // T254 : la pierre de nuit (chaude au pied, bleu-violet en haut) ne vaut que pour la nuit du festival
   pierreDeNuit(L === NUIT);
   // T291 : l'écart de ton du sol est creusé la nuit du festival seulement (la glace et la neige de Noël gardent le leur)
