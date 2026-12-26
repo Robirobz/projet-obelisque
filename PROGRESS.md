@@ -7105,8 +7105,8 @@ Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à 
 ## T562 — Champs-Élysées : les notables dessinés (26 déc., builder-visual, branche `t562-champs`)
 
 - Fait : porche, massifs et quadriges du Grand Palais, pont à pylônes dorés, théâtre Marigny, grille du Coq, Clemenceau, de Gaulle, trois bassins de B865. Détail, pièges et retrait de la statue de de Gaulle : `docs/lieux/champs.md`.
-- Paquet v2 : @MES@ Deux tours de construction identiques. Page : @PAGE@.
-- Caméra libre et caméra du jeu, rendu logiciel, avant et après, mêmes places : @VUES@. Temps d'image non mesuré.
+- Paquet v2 : 2 002 212 octets sur 2 097 152 (95 %), 59 601 triangles sur 60 000 au pire (reste 399), 38 appels sur 40, textures 17,0 Mio sur 24, 12 matériaux. Deux tours de construction identiques. Page : +3 529 octets (4 216 806 avant, 4 220 335 après, avant la fusion de `main` ; une couleur changée ensuite).
+- Caméra libre et caméra du jeu, rendu logiciel, avant et après, mêmes places : 12 vues, 0 à 2 appels et 2 100 à 8 600 triangles de plus par vue, passants compris (avenue : 63 240 puis 69 832 ; place Clemenceau : 189 809 puis 193 361). Temps d'image non mesuré.
 - Essai `client/test/champs.test.mjs` : ses cinq nouveaux cas échouent sur l'ancien paquet et l'ancien `lointain.ts`, passent sur le nouveau.
 - Corrigé en route : coin de culée dans l'aire de jeu (contrôle `marche-corps`), rocher plus large que son solide, triangles au-dessus du plafond (60 227).
 - Suites de rendu non lancées, aucun iPhone.
