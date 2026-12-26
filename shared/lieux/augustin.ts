@@ -17,5 +17,5 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 6, zone: {
   remplace: ["zone-haussmann-loin-augustin-sol", "zone-haussmann-loin-augustin-volumes", "zone-haussmann-loin-augustin-mur", "zone-haussmann-loin-augustin-mur-dos", "zone-haussmann-loin-augustin-feuilles"],
   parent: "haussmann",
   sansPlace: 0,
-  repli: ["repli-sol", "repli-volumes", "repli-mur", "repli-mur-dos", "repli-magasin", "repli-feuilles"],
+  repli: ["repli-sol", "repli-volumes", "repli-mur", "repli-mur-dos", "repli-magasin", "repli-magasin-soleil", "repli-feuilles"],
 } };
