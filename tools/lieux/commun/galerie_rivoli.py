@@ -233,7 +233,7 @@ class Galerie:
 
     def table(self, T, x, y, c, i):
         """Guéridon de fonte à plateau clair et deux chaises de rotin, dos à la devanture et de côté."""
-        T.prisme(x, y, 0.29, 0.29, 0.7, 0.73, 8, (222, 218, 208)); T.prisme(x, y, 0.03, 0.03, 0.03, 0.7, 3, (40, 40, 42)); T.prisme(x, y, 0.2, 0.04, 0, 0.06, 5, (40, 40, 42))
+        T.prisme(x, y, 0.29, 0.29, 0.7, 0.73, 6, (222, 218, 208)); T.prisme(x, y, 0.03, 0.03, 0.03, 0.7, 3, (40, 40, 42))
         for s in (-1, 1):
             v = y + s * 0.5; T.bloc(x - 0.2, v - 0.19, x + 0.2, v + 0.19, 0.43, 0.47, c, 'hsnoe'); T.bloc(x - 0.2, v + s * 0.17 - 0.015, x + 0.2, v + s * 0.17 + 0.015, 0.47, 0.86, c, 'hsnoe')
-            for a in (-0.17, 0.17): T.bloc(x + a - 0.015, v - 0.17, x + a + 0.015, v + 0.17, 0, 0.43, teinte((120, 88, 54), 1.0), 'oe')
+            T.bloc(x - 0.17, v - 0.015, x + 0.17, v + 0.015, 0, 0.43, (120, 88, 54), 'sn')

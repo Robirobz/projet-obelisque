@@ -105,7 +105,7 @@ class Rue(PA.Palais):
     def lucarnes(self, F, c, rang2=True, joues=True):
         for case, w, z0, z1, d, e in (('lucarne', 0.78, 17.75, 20.05, -0.32, -0.95), ('lucarne2', 0.56, 20.95, 22.3, -1.2, -2.7))[:2 if rang2 else 1]:
             self.pan(F, c - w, z0, c + w, z1, d, case)
-            if not joues: continue
+            if not joues or case == 'lucarne2': continue                       # les joues du second rang ne se voient pas de la rue
             [self.flanc(F, c + w * k, d, e, z0, z1, k, 'zinc', (0, 0, 0.2, 0.4)) for k in (-1, 1)]; self.plat(F, c - w - 0.06, c + w + 0.06, e, d + 0.08, z1, 1, 'zinc', (0, 0, 0.6, 0.2))
 
     def souche(self, F, s): self.bloc(F, s - 0.45, s + 0.45, -5.4, -2.5, 20.6, 24.6, 'souche', (0, 0, 0.4, 1), dos=True); self.flanc(F, s - 0.45, -2.5, -5.4, 20.6, 24.6, -1, 'souche'); self.flanc(F, s + 0.45, -2.5, -5.4, 20.6, 24.6, 1, 'souche')
@@ -143,13 +143,13 @@ class Rue(PA.Palais):
         return piles
 
     def cote(self, F, relief=1, fin=True):
-        """Côté d'un îlot sur une rue de traverse : la galerie y débouche par une arcade (au bout de `F` si `fin`), le reste est un front de rue ordinaire."""
+        """Côté d'un îlot sur une rue de traverse : la galerie y débouche par une arcade (au bout de `F` si `fin`), le reste est un front de rue ordinaire, en relief sur ses 13 premiers mètres."""
         g = FOND; a, b = (F.L - g, F.L) if fin else (0.0, g); c = F.L - (PILE + g) / 2 if fin else (PILE + g) / 2
         self.arcade(F, a, b, c); self.lanternes.append((*F.P(c, 0, -0.45)[:2], F)); s0, s1 = (0.0, a) if fin else (b, F.L); n = max(1, round((s1 - s0) / W)); w = (s1 - s0) / n
         for i in range(n): self.pan(F, s0 + i * w, 0, s0 + (i + 1) * w, ZC, 0, VITRINES[(i // 2) % 3])
         n = max(1, round(F.L / W)); w = F.L / n
         for i in range(n):
-            s = i * w; self.croisees(F, s, s + w, ('etage', 'etage2')[i % 2], (0, 1) if relief else ()); self.comble(F, s, s + w, simple=True); self.saillies(F, s, s + w, 'etage')
+            s = i * w; self.croisees(F, s, s + w, ('etage', 'etage2')[i % 2], (0, 1) if relief and (F.L - s if fin else s + w) < 13 else ()); self.comble(F, s, s + w, simple=True); self.saillies(F, s, s + w, 'etage')
             if 0 < i < n - 1: self.lucarnes(F, s + w / 2, False)
         # la face sud du mur de refend ferme la galerie derrière la première boutique : rien à dessiner, le fond du front y va déjà
         h = (g - PILE) / 2 - R; self.piles += [(*F.P(s, 0, -PILE / 2)[:2], h / 2 + 0.02, F) for s in ((c - R - h / 2, c + R + h / 2))]; self.balcons += [(F, 0.76, ZE, 1.0), (F, 0.46, ZE + 8.14, 0.85)]

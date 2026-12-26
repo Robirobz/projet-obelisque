@@ -65,7 +65,7 @@ Construit par `tools/lieux/commun/louvre.py` (plan, sol, aires, pose, statues, v
 `tools/lieux/commun/rivoli.py` (plan, sol, mobilier, aires : les deux lieux), `rue_arcades.py` (îlot à arcades, hôtel d'angle, aile du palais, guichets), `atlas_rivoli.py`, `jeanne.py`. Repère commun : (584,2 ; 187,89), cap -0,302° ; y vers l'est, x vers le jardin, 0 au nu des arcades. Essai : `t502.test.mjs`.
 
 - MESURES
-- **Étape 2** : `galerie_rivoli.py` (commerces, portes, baies d'hôtel, bâches, travée par travée : `RANGS`), `mobilier_rivoli.py` (lampadaires à deux lanternes, métro, arrêts, vélos, trémie, colonne, drapeaux). Tableau : `../details-rivoli-commerces.md`. Essai : `t502-commerces.test.mjs`. Changer un commerce : sa ligne dans `C`, puis son tableau.
+- **Étape 2** : `galerie_rivoli.py` (commerces, portes, baies d'hôtel, bâches, travée par travée : `RANGS`), `mobilier_rivoli.py` (lampadaires à deux lanternes, métro, arrêts, vélos, trémie, drapeaux). Tableau : `../details-rivoli-commerces.md`. Essai : `t502-commerces.test.mjs`. Changer un commerce : sa ligne dans `C`, puis son tableau.
 - La devanture passe par `boutiques.py`, dont la feuille reçoit d'autres images (`plus`). Tout est à l'ombre de la galerie : une seule matière opaque et le verre, deux appels par lieu. L'enseigne est au fond ; de la rue c'est la **bâche en demi-lune** qui porte le nom.
 - L'aile du palais (`aile_rivoli`) est au relevé des photos : travées de 7,1 m, sans fronton. L'ancienne `aile` sert encore aux quais (T503).
 - La trémie de l'avenue est un vrai trou du sol (`sol_perce`) avec une rampe jusqu'à -5,7 m, derrière la barrière.
@@ -73,7 +73,7 @@ Construit par `tools/lieux/commun/louvre.py` (plan, sol, aires, pose, statues, v
 - La rue du lointain est sortie de `lointain-ville` dans `rivoli-loin` (`lointain.ts`), au même plan et à la même corniche que les deux lieux, qui la remplacent.
 - Au raccord (T501, T504) : porte de `rivoli` au rang 3 de `GATES` ; `louvre` doit remplacer `zone-rohan-loin-louvre` et dessiner `porte-rohan` et `loin-rohan` au bout de ses guichets de Rohan ; exception `raccord` de `rohan` (dômes du Louvre lointain) ; `sansPlace` 0 à régler.
 - Supposés : hauteurs des façades, dessins des vitrines, nom de quelques boutiques illisibles. Simplifiés : l'escalier du métro est peint (pas de creux), rues de traverse fermées à 6 m, suite de la rue à plat au-delà de 20 m de la porte.
-- **Reste (B876)** : hôtel Saint-Florentin au relevé (soubassement grillé, balustrade sur consoles), vraie place de la façade de Saint-Roch (posée en avant, vue de biais), nuit des vitrines à regarder. Pas de kiosque : aucun vu sur les photos. Pas d'abri de bus au nord : le trottoir n'a qu'un mètre.
+- **Reste (B876)** : hôtel Saint-Florentin au relevé (soubassement grillé, balustrade sur consoles), colonne Vendôme au bout de Castiglione et façade de Saint-Roch (dessinées puis retirées : l'îlot du lointain ferme les deux rues vers 100 m et les cachait), nuit des vitrines à regarder. Pas de kiosque : aucun vu sur les photos. Pas d'abri de bus au nord : le trottoir n'a qu'un mètre.
 
 ## État des quais (T503, étape 1 ; hors jeu)
 

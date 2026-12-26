@@ -36,6 +36,7 @@ ILOTS = {'rivoli': [(-419.8, -357.6, 0, 0), (-347.8, -279.4, 0, 0), (-267.3, -18
 CADRES = {'rivoli': [-37.0, 38.5, -481.0, 36.0], 'rohan': [-37.0, 38.5, -6.0, 511.0]}
 REFUGES = {'rivoli': [-347.0, -264.5, -155.0, 8.0], 'rohan': [8.0, 71.0, 152.0, 199.0, 246.4, 371.0]}
 BARRIERES_RUE = -5.95
+PROFONDES = {(-174.9, -152.5): 0.144, (156.0, 168.0): 0.0}                     # Castiglione et Saint-Roch : leur biais vers l'est
 
 
 def construire(nom, fiche):
@@ -109,9 +110,8 @@ class Rivoli:
             else: self.ilot(P, a, b, ga, gb, 3 * g + 1)
         # bouts des rues de traverse
         rues = [(-428.6, -419.8), (-357.6, -347.8), (-279.4, -267.3), (-174.9, -152.5), (-9.6, 0.4)] if self.ouest else [(-9.6, 0.4), (55.0, 65.5), (156.0, 168.0), (217.2, 229.8), (350.1, 372.3), (470.6, 491.5)]
-        for a, b in rues:                                                    # deux enfilades se prolongent : la colonne au bout de Castiglione, l'église au bout de Saint-Roch
-            if (a, b) == (-174.9, -152.5): P.rue_profonde(a, b, 0.144, -36.0, -168.0); MO.colonne(self.F, -278.0, -124.0); self.F.plan([(-36, a, 0.0), (-36, b, 0.0), (-168, b + 19, 0.0), (-168, a + 19, 0.0)], SR.ENROBE, (0, 0, 1)); q = RU.Pan((-330, -190), (-330, -70)); [P.lame(q, k * 7.5, k * 7.5 + 7.5, 0, 0, RU.ZH, 0, 'etage') for k in range(16)]; [P.lame(q, k * 7.5, k * 7.5 + 7.5, RU.ZH, 0.0, 23.0, -4.0, 'zinc') for k in range(16)]
-            elif (a, b) == (156.0, 168.0): P.rue_profonde(a, b, 0.0, -36.0, -120.0); MO.eglise(self.F, -134.0, 141.0, 160.0); self.F.plan([(-36, a, 0.0), (-36, b, 0.0), (-134, b, 0.0), (-134, a, 0.0)], SR.ENROBE, (0, 0, 1)); P.fond_de_rue(RU.Pan((-134.2, 158), (-134.2, 172)))
+        for a, b in rues:                                                    # deux enfilades se prolongent jusqu'aux îlots du lointain
+            if (a, b) in PROFONDES: g = PROFONDES[a, b]; P.rue_profonde(a, b, g, -36.0, -120.0); self.F.plan([(-36, a, 0.0), (-36, b, 0.0), (-120, b + 84 * g, 0.0), (-120, a + 84 * g, 0.0)], SR.ENROBE, (0, 0, 1))
             else: P.fond_de_rue(RU.Pan((-36.2, a - 0.3), (-36.2, b + 0.3)))
         if self.ouest:
             # mur de la terrasse des Feuillants au coin de la place, au devant de celui du lointain

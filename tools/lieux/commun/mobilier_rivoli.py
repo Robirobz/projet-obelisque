@@ -1,5 +1,5 @@
 """Ce qui meuble la rue de Rivoli (T502, étape 2), d'après les photos de mai 2025 et d'octobre 2026 : lampadaires à deux lanternes, entrées de métro à tiges de
-fonte, arrêts de bus, vélos en libre service, bornes et chaînes de Jeanne d'Arc, drapeaux de l'hôtel, trémie de l'avenue, colonne au bout de Castiglione."""
+fonte, arrêts de bus, vélos en libre service, bornes et chaînes de Jeanne d'Arc, drapeaux de l'hôtel, trémie de l'avenue."""
 import math
 
 import boutiques as BO
@@ -24,7 +24,7 @@ def candelabre(m, loin=False):
         p(0, 0, 0.24, 0.18, 0, 1.7, 4); p(0, 0, 0.09, 0.05, 1.7, 4.9, 3)
         for s in (-1, 1): m.bloc(-0.03, min(0, s * 0.62), 0.03, max(0, s * 0.62), 4.16, 4.24, FONTE, 'hoe'); p(0, s * 0.62, 0.12, 0.24, 4.3, 4.88, 4, VERRE); p(0, s * 0.62, 0.29, 0.0, 4.88, 5.35, 4)
         return
-    for r0, r1, z0, z1, n in ((0.34, 0.34, 0, 0.16, 8), (0.3, 0.24, 0.16, 0.36, 8), (0.21, 0.19, 0.36, 1.3, 8), (0.27, 0.27, 1.3, 1.42, 8), (0.2, 0.1, 1.42, 1.7, 8), (0.1, 0.18, 1.7, 1.94, 8), (0.18, 0.08, 1.94, 2.2, 8), (0.075, 0.055, 2.2, 4.4, 6), (0.1, 0.1, 3.3, 3.38, 6), (0.055, 0.02, 4.4, 5.15, 5), (0.07, 0.0, 5.15, 5.4, 4)): p(0, 0, r0, r1, z0, z1, n)
+    for r0, r1, z0, z1, n in ((0.34, 0.24, 0, 0.36, 8), (0.21, 0.19, 0.36, 1.3, 8), (0.27, 0.27, 1.3, 1.42, 8), (0.2, 0.1, 1.42, 1.7, 8), (0.1, 0.18, 1.7, 1.94, 8), (0.18, 0.08, 1.94, 2.2, 8), (0.075, 0.055, 2.2, 4.4, 5), (0.055, 0.02, 4.4, 5.15, 5), (0.07, 0.0, 5.15, 5.4, 4)): p(0, 0, r0, r1, z0, z1, n)
     for s in (-1, 1):
         A = [(0.05, 3.55), (0.26, 3.72), (0.46, 3.95), (0.62, 4.22)]
         for (a, u), (b, v) in zip(A, A[1:]): m.plan([(-0.028, s * a, u), (-0.028, s * b, v), (-0.028, s * b, v + 0.06), (-0.028, s * a, u + 0.06)], FONTE, (-1, 0, 0)); m.plan([(0.028, s * a, u), (0.028, s * b, v), (0.028, s * b, v + 0.06), (0.028, s * a, u + 0.06)], FONTE, (1, 0, 0)); m.plan([(-0.028, s * a, u + 0.06), (0.028, s * a, u + 0.06), (0.028, s * b, v + 0.06), (-0.028, s * b, v + 0.06)], FONTE, (0, 0, 1))
@@ -89,6 +89,7 @@ def fleurs(R, F, S, z=6.35):
 
 def chaines(R, cx, cy):
     """Bornes de granit et chaînes autour du refuge de la statue."""
+    R.solide(cx, cy, 4.05, 2.1, 'zone-chaines', 0.8)
     F = R.F; Q = [(cx + sx * 3.9, cy + sy * 1.95) for sx, sy in ((-1, -1), (-0.33, -1), (0.33, -1), (1, -1), (1, 1), (0.33, 1), (-0.33, 1), (-1, 1))]
     for (x, y), (u, v) in zip(Q, Q[1:] + Q[:1]):
         F.prisme(x, y, 0.13, 0.11, 0, 0.72, 6, GRANIT); F.prisme(x, y, 0.11, 0.0, 0.72, 0.84, 6, GRANIT); P = [(x + (u - x) * k / 4, y + (v - y) * k / 4, 0.62 - 0.9 * (k / 4) * (1 - k / 4)) for k in range(5)]; L = math.dist((x, y), (u, v)); n = ((v - y) / L, -(u - x) / L, 0)
@@ -107,17 +108,3 @@ def tremie(R):
     F.bloc(x1 - 0.5, y0 - 0.5, x1 + 0.1, y1 + 0.5, -0.35, 1.0, PIERRE, 'ohbsn'); F.bloc(x1 - 0.62, y0 - 0.6, x1 + 0.1, y1 + 0.6, 1.0, 1.18, (214, 207, 188), 'ohb')
     for y, s in ((y0, -1), (y1, 1)): F.bloc(x0 + 0.4, min(y, y + s * 0.3), x1, max(y, y + s * 0.3), 0, 0.42, PIERRE, 'ohsn'); R.G.bande((x0 + 0.4, y + s * 0.15), (x1, y + s * 0.15), 0.42, 1.42, 'balcon', [0.9] * 3, dos=[0.8] * 3)
 
-
-def colonne(m, x, y, z=0.0):
-    """La colonne de bronze de la place voisine, vue au bout de la rue de Castiglione : piédestal, fût à spirale, statue ; 44 m."""
-    V, C = (88, 108, 98), (104, 122, 108); m.bloc(x - 2.9, y - 2.9, x + 2.9, y + 2.9, 0, 6.0, V); m.bloc(x - 3.2, y - 3.2, x + 3.2, y + 3.2, 6.0, 6.7, C)
-    for k in range(10): m.prisme(x, y, 1.95 - 0.03 * k, 1.93 - 0.03 * k, 6.7 + 2.9 * k, 9.3 + 2.9 * k, 10, V if k % 2 else C); m.prisme(x, y, 2.05 - 0.03 * k, 2.05 - 0.03 * k, 9.3 + 2.9 * k, 9.6 + 2.9 * k, 10, teinte(V, 0.8))
-    m.bloc(x - 2.4, y - 2.4, x + 2.4, y + 2.4, 35.7, 36.7, C); m.prisme(x, y, 1.3, 1.2, 36.7, 39.6, 8, V); m.prisme(x, y, 1.2, 0.3, 39.6, 40.6, 8, V); m.prisme(x, y, 0.55, 0.62, 40.6, 42.6, 6, V); m.prisme(x, y, 0.6, 0.25, 42.6, 43.4, 6, V); m.prisme(x, y, 0.24, 0.2, 43.4, 44.0, 5, V)
-
-
-def eglise(m, x, y0, y1):
-    """Façade à deux ordres et fronton de l'église du bout de la rue Saint-Roch, tournée vers la Seine."""
-    c = (212, 202, 180); L = y1 - y0; m.bloc(x - 1.2, y0, x, y1, 0, 12.5, c, 'esn'); m.bloc(x - 1.2, y0, x + 0.5, y1, 12.5, 13.6, teinte(c, 1.05), 'esnhb'); m.bloc(x - 1.2, y0 + 3, x, y1 - 3, 13.6, 22.5, c, 'esn'); m.bloc(x - 1.2, y0 + 3, x + 0.5, y1 - 3, 22.5, 23.4, teinte(c, 1.05), 'esnhb')
-    m.plan([(x + 0.3, y0 + 3, 23.4), (x + 0.3, y1 - 3, 23.4), (x + 0.3, (y0 + y1) / 2, 27.4)], c, (1, 0, 0)); m.plan([(x + 0.02, (y0 + y1) / 2 - 1.5, 1.5), (x + 0.02, (y0 + y1) / 2 + 1.5, 1.5), (x + 0.02, (y0 + y1) / 2 + 1.5, 7.5), (x + 0.02, (y0 + y1) / 2 - 1.5, 7.5)], (60, 48, 38), (1, 0, 0))
-    for k in range(6): y = y0 + 1 + (L - 2) * k / 5; m.prisme(x + 0.25, y, 0.5, 0.45, 1.5, 12.5, 6, teinte(c, 1.05))
-    for k in range(4): y = y0 + 4 + (L - 8) * k / 3; m.prisme(x + 0.25, y, 0.42, 0.38, 13.6, 22.5, 6, teinte(c, 1.05))
