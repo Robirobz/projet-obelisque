@@ -277,3 +277,14 @@ Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, bud
 | (44, 172) | 8 | café | Café Lapérouse | Café des Amiraux | sous l'arcade de l'hôtel de l'est : lettres dorées, lauriers en bac, parasols | tables | E | OSM 04/26, façade non vue |
 | (224, 186) | 12 | librairie | Smith&Son | Smythe & Daughter | sous les arcades de la rue de Rivoli, bois vert sombre | livres | T | OSM 09/26, façade non vue |
 | (173 à 258, 186) | 85 | cafés, mode | Le Marly, Hilditch and Key et d'autres | (sans nom) | mêmes arcades, stores et fonds teintés | ordinaire | T | OSM 2023 à 2026 |
+
+## Rive gauche et angle nord-ouest : ce que le jeu retient (T558, 26 déc.)
+
+Repère du jeu (x vers l'est, y vers la rue Royale, m). Plans : OpenStreetMap ; hauteurs mesurées sur des vues Panoramax redressées (à 1 m près environ). Le lieu qui redessine un de ces édifices de près reprend ces chiffres, pour que rien ne saute quand il remplace le lointain. Constantes : `ORSAY`, `AMBASSADE`, `VRAIS` dans `client/src/decor/notables-loin.ts`. Teintes linéaires, avant la lumière cuite.
+
+- **Musée d'Orsay** (way 63178753), maillage `orsay-loin`, remplaçable par `remplace`. Façade de la Seine à y = −350,9 dans le jeu (`farBankY` − 14 + 1 ; relevé : −342 à −346), de x 528 à 716, 64 m de profondeur. Pavillons d'horloge à x 582 (20 m de large) et 705 (22 m), en saillie de 2,5 m. Sept baies à x 599,5, 614, 628,5, 644,6, 657,6, 672,2 et 686,7, larges de 9,8 m (relevé : 10,25), appui à 5 m, naissance de l'arc à 8,6 m, sommet à 13,5 m. Corniche à 17,5 m, faîte de la verrière à 30 m, centre des cadrans à 24 m (rayon du verre 4,2 m, cercle de pierre jusqu'à 5,3 m, fronton cintré jusqu'à 7,1 m), toits des pavillons à 35 m, flèches à 41,5 m. Hôtel de x 528 à 572 : mur à 20,5 m, comble à 24,3 m, neuf travées.
+  Teintes : pierre `[0.8, 0.73, 0.6]`, moulures 1,1 à 1,25 fois plus claires, vitres `[0.25, 0.42, 0.46]`, ardoise `[0.3, 0.34, 0.42]`, zinc `[0.42, 0.47, 0.52]`, marquises `[0.62, 0.62, 0.6]`, verre du cadran `[0.09, 0.12, 0.17]`, chiffres et aiguilles `[1.1, 1.04, 0.91]`. La façade regarde le nord : lumière d'appoint `[0.36, 0.335, 0.285]`.
+- **Voisins sur le quai** : immeubles ordinaires de x 430 à 527 et de 717 à 800, dans la ville lointaine (`lointain-ville`), 18 à 22,5 m. L'hôtel de Salm (Légion d'honneur) n'est pas dessiné.
+- **Ambassade des États-Unis** (way 67106856) : façade sud à y = 189, de x −170 à −116, treize travées, quatre rangs de fenêtres (1,5, 6,5, 11,1 et 16,1 m), corniche à 14,8 m, balustrade à 20,2 m, avant-corps des cinq travées du milieu, porte en plein cintre au centre. Aile basse à l'ouest (7 m). Grille de (−197,8 ; 161,7) à (−117 ; 167), portail entre x −147 et −138,6. Pierre `[0.84, 0.79, 0.68]`.
+- **Dôme des Invalides** : (−62 ; −1325), 107 m. De la place il est en partie derrière le fronton du palais Bourbon, comme en vrai ; du débouché du pont, le palais le cache.
+

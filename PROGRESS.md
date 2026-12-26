@@ -7125,3 +7125,14 @@ Liste reçue (bruit, cartes de relief, rugosité, occlusion d'écran, soleil bas
 Déjà là, non refaits : relief du sol par la pente du détail et rugosité par matière (T370), pierre mouillée et reflets des lampes la nuit (T395), vernis des voitures (T38, T439 ; le `clearcoat` de Three.js mesuré à 5–7 % et écarté).
 Non faits : soleil bas à 14° (les ombres du sol sont cuites pour la direction de `SH`, et la lune de nuit la reprend exprès) ; occlusion d'écran, reflets plans, flou de mouvement, brume volumétrique et vrai « bloom » (passes plein écran, hors budget iPhone) ; ACES (la courbe de tons maison vaut aussi pour le jour).
 
+## T558 — édifices notables vus de la place : Orsay, ambassade des États-Unis, dôme des Invalides (26 déc.)
+
+- Relevé : OSM (façades, baies et pavillons d'Orsay ; terrain et corps de l'ambassade), hauteurs lues sur des vues Panoramax redressées (quai des Tuileries, avenue Gabriel, avenue Winston-Churchill). Commons a répondu 429 à toutes les demandes. Chiffres et teintes retenus : fin de `docs/details-concorde.md`.
+- Cause trouvée en jeu : Orsay restait invisible de la place après la première version. L'anneau de toits peints à 640 m, transparent donc dessiné après la ville, passait devant lui (680 à 790 m de l'obélisque). Pans 2 et 3 ôtés ; `t558.test.ts` lance des rayons depuis cinq points de la place.
+- Cartes vraies : les sommets partent à l'image suivante (Three.js envoie les attributs avant `onBeforeRender`), soit une image de retard, moins de 0,02° à pied.
+- Triangles : Orsay 1 034, ambassade 896 (première version : 1 181 et 1 051, elle dépassait de 979 le plafond de nuit de `t391.test.ts`, qui n'a pas été relevé). Page 4 218 721 → 4229874 octets ; gzip 2 210 039 → 2215174.
+- `t256.test.ts` ne compte plus que les deux grilles du bord de la place (celle de l'ambassade regarde l'avenue Gabriel).
+- Vérifiés et laissés : palais Bourbon (douze colonnes, fronton), Madeleine. La tour Eiffel n'a changé que de place apparente.
+- Le maillage d'Orsay est à part (`orsay-loin`) pour que le lieu `quai` (PR #252) le remplace.
+- Captures seulement, en rendu logiciel : place, avenue, jardin, berge, de jour, de nuit et à Noël. Suites de rendu non lancées ; temps d'image non mesuré.
+

@@ -18,6 +18,7 @@ import { cuireHiver, peindreHiver } from './decor/hiver-loin';
 import { QUAI } from './pierre';
 import { sansFeuilles } from './decor/feuillage';
 import { CARTE_N } from './decor/arbres-loin';
+import { ambassade, orsay, peindreDome, poserVrais, VRAIS } from './decor/notables-loin';
 
 type G = CanvasRenderingContext2D;
 type V3 = [number, number, number];
@@ -225,7 +226,7 @@ export const CLAIR: V3 = [0.76, 0.72, 0.63], MUR_OMBRE: V3 = [0.42, 0.38, 0.3], 
 const TOIT_GRIS: V3 = [0.36, 0.42, 0.44], ARDOISE: V3 = [0.56, 0.6, 0.7], VERRE: V3 = [0.42, 0.56, 0.6], OR: V3 = [1.5, 1.0, 0.28], FEUILLE: V3 = [0.62, 0.62, 0.56];
 const PIERRES: V3[] = [[1, 1, 1], [0.95, 0.94, 0.92], [1.04, 1, 0.93], [0.9, 0.9, 0.92], [1, 0.97, 0.9]];
 
-function boite(m: Maille, cx: number, cy: number, w: number, d: number, rot: number, h0: number, h1: number, t: V3, dessus: V3 = t, kb = 1): void {
+export function boite(m: Maille, cx: number, cy: number, w: number, d: number, rot: number, h0: number, h1: number, t: V3, dessus: V3 = t, kb = 1): void {
   const P = repere(cx, cy, rot), cn = coins(w / 2, d / 2); m.objet(cx, cy);
   for (let k = 0; k < 4; k++) { const a = cn[k], b = cn[(k + 1) % 4]; m.quad(P(a[0], a[1], h0), P(b[0], b[1], h0), P(b[0], b[1], h1), P(a[0], a[1], h1), BLANC, t, kb, 1); }
   m.quad(P(cn[0][0], cn[0][1], h1), P(cn[1][0], cn[1][1], h1), P(cn[2][0], cn[2][1], h1), P(cn[3][0], cn[3][1], h1), BLANC, dessus);
@@ -589,17 +590,8 @@ function panoramaTexture(haze: number): THREE.CanvasTexture {
       g.fillRect(ox - 3, top - 22, 6, 22); g.fillRect(ox - 46, top + 6, 18, 12); g.fillRect(ox + 4, top + 6, 9, 9);
       g.lineWidth = 0.7; g.beginPath(); g.moveTo(ox + 96, top + 6); g.lineTo(ox + 96, top + 90); g.stroke(); g.fillRect(ox + 93, top + 90, 6, 5);
     });
-    // Dôme doré sur tambour à colonnes (1,3 km), lanternon et flèche, le soleil sur son flanc droit
-    dans(CASE.dome, (w, h) => {
-      const cx = w / 2, k = 0.5;
-      g.fillStyle = mix(0xd9cdb4, k); g.fillRect(cx - w * 0.36, h * 0.74, w * 0.72, h * 0.26); g.fillRect(cx - w * 0.2, h * 0.5, w * 0.4, h * 0.25);
-      g.fillStyle = mix(0x9c8f7c, k); for (let i = 0; i < 9; i++) g.fillRect(cx - w * 0.19 + i * w * 0.045, h * 0.53, w * 0.017, h * 0.19);
-      g.fillStyle = mix(0x74808c, k); g.beginPath(); g.ellipse(cx, h * 0.5, w * 0.2, h * 0.3, 0, Math.PI, 0); g.fill();
-      g.strokeStyle = mix(0xe2bc58, k - 0.1); g.lineWidth = 2.4; for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(cx + i * w * 0.062, h * 0.5); g.quadraticCurveTo(cx + i * w * 0.05, h * 0.3, cx + i * w * 0.012, h * 0.21); g.stroke(); }
-      g.fillStyle = mix(0xf2d680, k - 0.15, 0.7); g.beginPath(); g.ellipse(cx + w * 0.09, h * 0.36, w * 0.035, h * 0.1, 0.35, 0, 7); g.fill();
-      g.fillStyle = mix(0xe2bc58, k - 0.1); g.fillRect(cx - w * 0.03, h * 0.13, w * 0.06, h * 0.09); g.beginPath(); g.moveTo(cx - w * 0.022, h * 0.13); g.lineTo(cx, h * 0.01); g.lineTo(cx + w * 0.022, h * 0.13); g.fill();
-      g.fillStyle = mix(0x6c7884, k); g.fillRect(cx - w * 0.4, h * 0.7, w * 0.8, h * 0.05);
-    });
+    // Dôme des Invalides (1,3 km) : `decor/notables-loin.ts` (T558)
+    dans(CASE.dome, (w, h) => peindreDome(g, w, h, mix));
     // Arc au bout de l'avenue (2,1 km), à contre-jour dans la brume claire
     dans(CASE.arc, (w, h) => {
       g.fillStyle = mix(0xc4b196, 0.48); g.fillRect(w * 0.06, h * 0.1, w * 0.88, h * 0.9); g.fillStyle = mix(0x9c8d7a, 0.48); g.fillRect(w * 0.06, h * 0.1, w * 0.88, h * 0.07); g.fillRect(w * 0.06, h * 0.3, w * 0.88, h * 0.03);
@@ -661,6 +653,8 @@ function panoramaGeo(Lx: number, Lz: number, haze: number, bank: number, far: nu
     // T260 : l'anneau proche traversait la place de la Madeleine (y ≈ 637) : ses trois pans du nord sont ôtés ; l'îlot qui ferme
     // la place (y = 664, plus bas) et l'anneau lointain font le fond
     if (R === 640 && Math.abs(k - 27) <= 1) continue;
+    // T558 : ses pans de l'est-sud-est passaient devant le musée d'Orsay (680 à 790 m) et le cachaient depuis toute la place
+    if (R === 640 && (k === 2 || k === 3)) continue;
     const a0 = (k - 0.5) / N * Math.PI * 2, a1 = (k + 0.5) / N * Math.PI * 2, q = k + ph, rep = Math.floor(q / 3), f = (x: number) => rep % 2 ? 1 - x : x, v1 = v0 + H / m * 0.25;
     const teinte = (a: number): V3 => { const t = Math.max(0, -(Math.cos(a) * Lx + Math.sin(a) * Lz)); return [0.84 + 0.22 * t, 0.89 + 0.12 * t, 1 - 0.08 * t]; };
     const k0 = p.length / 3; for (const [a, uu, y] of [[a0, f((q % 3) / 3), 0], [a1, f((q % 3 + 1) / 3), 0], [a1, f((q % 3 + 1) / 3), H], [a0, f((q % 3) / 3), H]] as const) { p.push(Math.cos(a) * R, y, Math.sin(a) * R); u.push(uu, y ? v1 : v0); c.push(...teinte(a)); }
@@ -679,14 +673,15 @@ function panoramaGeo(Lx: number, Lz: number, haze: number, bank: number, far: nu
     [CASE.grue, 420, -470, 60, 60, 0, false], [CASE.grue, -150, 300, 64, 64, 0, true], [CASE.grue, 640, 420, 56, 56, 0, true],
   ];
   cartes.push([CASE.feux, cartes[0][1], cartes[0][2], cartes[0][3], cartes[0][4], 0, false, [0, 0, 0]]);   // T252 : lumières de la tour, toujours la dernière carte
-  let grue = 0;
+  let grue = 0; const vrais: [typeof VRAIS[keyof typeof VRAIS], number][] = [];
   for (const [cs, x, y, w, h, pied, miroir, teinte] of cartes) {
     if (cs === CASE.grue && y === 300) grue = idx.length;
+    if (cs === CASE.dome || cs === CASE.tour || cs === CASE.feux) vrais.push([cs === CASE.dome ? VRAIS.dome : VRAIS.tour, p.length / 3]);   // T558 : à leur vraie place d'où qu'on regarde
     const d = Math.hypot(x, y), tx = -y / d * w / 2, ty = x / d * w / 2, u0 = (cs[0] + 3) / 1024, u1 = (cs[0] + cs[2] - 3) / 1024, v0 = 1 - (cs[1] + cs[3] - 3) / 1024, v1 = 1 - (cs[1] + 3) / 1024;
     quad([x - tx, pied, -(y - ty)], [x + tx, pied, -(y + ty)], [x + tx, pied + h, -(y + ty)], [x - tx, pied + h, -(y - ty)], miroir ? [u1, v0, u0, v1] : [u0, v0, u1, v1], teinte ?? [1, 1, 1]);
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setIndex(idx);
-  g.userData.grue = { debut: grue, sommets: idx.slice(grue, grue + 6), cachee: false };
+  g.userData.vrais = vrais; g.userData.grue = { debut: grue, sommets: idx.slice(grue, grue + 6), cachee: false };
   return g;
 }
 
@@ -735,6 +730,8 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   const V = new Maille(lum), royale = new Maille(lum), r = rng(2026);
   const fondDe = (m: Maille) => (x0: number, y0: number, x1: number, y1: number, h: number, o: Parameters<typeof bloc>[8] = {}) => bloc(m, r, (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0, 0, h + (r() - 0.5) * 4, { souches: 2, ...o });
   const fond = fondDe(V);
+  // T558 : un bloc ou une voûte retiré est tiré dans un maillage perdu, sans fenêtres de nuit : le reste de la ville ne bouge pas
+  const perdu = fondDe(new Maille(lum)), tire = (...a: Parameters<typeof perdu>) => { const n = FACADES_LOIN.length; perdu(...a); FACADES_LOIN.length = n; };
   // T210 : les massifs sont des images d'arbres (liste `CARTES_MASSIFS`), sauf sous `?feuilles=0`
   const cartes: number[] | null = sansFeuilles() ? null : [];
   // massifs d'au plus 90 m de côté : chacun a son pas (selon sa distance) et son secteur
@@ -766,8 +763,9 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   ilot(V, r, 132, 176, 330, 254, 22); fond(340, 176, 432, 254, 22); fond(440, 176, 530, 254, 22);   // rue de Rivoli, côté nord
   fond(545, 176, 760, 254, 22); fond(772, 176, 1000, 254, 22);
   for (const [x0, x1] of [[132, 330], [340, 530], [545, 760], [772, 1000]]) for (const [y0, y1] of [[264, 340], [350, 440], [450, 540], [550, 640]]) if (Math.hypot(x0, y0) < 900) fond(x0, y0, x1, y1, 22);
-  fond(-232, 180, -134, 262, 18, { souches: 3 });                                      // avenue Gabriel
+  tire(-232, 180, -134, 262, 18, { souches: 3 });                                      // l'îlot que l'ambassade remplace (T558) : tiré sans être dessiné
   arbres(-600, 186, -430, 292); arbres(-420, 186, -245, 292);                          // jardins au nord de l'avenue Gabriel
+  ambassade(V, cartes);
   for (const [x0, x1] of [[-330, -134], [-530, -340], [-760, -545]]) for (const [y0, y1] of [[302, 345], [355, 440], [450, 540], [550, 640]]) if (Math.hypot(x0, y0) < 900) fond(x0, y0, x1, y1, 21);
   sol(V, 107, 158, 1000, 175, ASPHALTE);   // T271 : à 152, la chaussée couvrait 5,5 m du jardin ouvert, bande sombre au pied des Feuillants
   sol(V, 107, 175, 1000, 178, TROTTOIR, 0.09);
@@ -814,9 +812,11 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   { const rr = rng(394); ilot(V, r, 70, q0 - 76, 232, q0, 21, rr); ilot(V, r, 242, q0 - 76, 420, q0, 21, rr); ilot(V, r, -250, q0 - 76, -70, q0, 20, rr);
     // T394 : les arbres du quai d'en face, par bouts inégaux ; le palais et le débouché du pont restent dégagés
     for (const [x0, x1, h] of RIVE_ARBRES) massif(V, rr, x0, q0 + 4, x1, q0 + 8, h, cartes); }
-  fond(430, q0 - 70, 610, q0, 23, { souches: 0 }); voute(V, 520, q0 - 35, 176, 18, 0, 25, 13, VERRE);
-  for (const x of [436, 604]) boite(V, x, q0 - 6, 12, 12, 0, 0, 36, CLAIR, ARDOISE);
-  fond(620, q0 - 76, 800, q0, 21); fond(-760, q0 - 76, -545, q0, 21);
+  // T558 : le musée d'Orsay à sa place relevée (il était à 520, un bloc sous une voûte) ; ses voisins du quai tiennent le reste
+  tire(430, q0 - 70, 610, q0, 23, { souches: 0 }); tire(620, q0 - 76, 800, q0, 21);
+  { const rn = rng(5581), voisin = (x0: number, x1: number, h: number) => bloc(V, rn, (x0 + x1) / 2, q0 - 35, x1 - x0, 70, 0, h, { souches: 2 }); V.appoint = [0, -1, 0.2, 0.195, 0.185]; voisin(430, 470, 18); voisin(471, 527, 20.5); voisin(717, 760, 21); voisin(761, 800, 22.5); V.appoint = null; }
+  const D = new Maille(lum); orsay(D, q0);   // maillage à part, `orsay-loin` : le lieu du quai pourra le remplacer
+  fond(-760, q0 - 76, -545, q0, 21);
   for (const [x0, x1] of [[-760, -545], [-250, -70], [-58, 58], [70, 232], [242, 420], [430, 610], [620, 800]]) for (const [y0, y1] of [[-166, -88], [-256, -176], [-346, -266]])
     if (Math.hypot(x0, q0 + y0) < 880) fond(x0, q0 + y0, x1, q0 + y1, 21);
   sol(V, -495, q0 - 340, -297, q0 - 12, PELOUSE, 0.09); arbres(-532, q0 - 340, -503, q0 - 10); arbres(-290, q0 - 340, -261, q0 - 10);
@@ -863,6 +863,7 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   const jardin = new THREE.Mesh(J.geo().geo, mat);
   jardin.name = 'tuileries-loin'; jardin.matrixAutoUpdate = false; scene.add(jardin);
   const champs = new THREE.Mesh(O.geo().geo, mat); champs.name = 'champs-loin'; champs.matrixAutoUpdate = false; scene.add(champs);
+  const musee = new THREE.Mesh(D.geo().geo, mat); musee.name = 'orsay-loin'; musee.matrixAutoUpdate = false; scene.add(musee);   // T558
   const toits = new THREE.Mesh(royale.geo().geo, new THREE.MeshBasicMaterial({ map: tex, vertexColors: true }));   // brouillard de la scène, comme les façades qu'il coiffe
   toits.name = 'lointain-royale'; toits.matrixAutoUpdate = false; scene.add(toits);
   const pano = new THREE.Mesh(panoramaGeo(L[0], L[2], haze, bank, far), new THREE.MeshBasicMaterial({ map: panoramaTexture(haze), vertexColors: true, transparent: true, alphaTest: 0.05, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, fog: false, toneMapped: false }));
@@ -872,7 +873,7 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   // compense celle que le monde donne au matériau du panorama, relue seulement quand elle change
   { const g = pano.geometry, m = pano.material as THREE.MeshBasicMaterial, c = g.attributes.color as THREE.BufferAttribute, vu = new THREE.Color(-1, -1, -1);
     FEUX_TOUR.geo = g; g.setDrawRange(0, g.index!.count - 6);
-    pano.onBeforeRender = (_r, _s, cam) => { suivrePanorama(pano, cam.position.x, cam.position.z); plierGrue(g, cam.position.z); if (g.drawRange.count < g.index!.count || vu.equals(m.color)) return;
+    pano.onBeforeRender = (_r, _s, cam) => { suivrePanorama(pano, cam.position.x, cam.position.z); poserVrais(g, cam.position, pano.position.x, pano.position.z); plierGrue(g, cam.position.z); if (g.drawRange.count < g.index!.count || vu.equals(m.color)) return;
       vu.copy(m.color); for (let k = c.count - 4; k < c.count; k++) c.setXYZ(k, TOUR.or[0] / Math.max(vu.r, 1e-3), TOUR.or[1] / Math.max(vu.g, 1e-3), TOUR.or[2] / Math.max(vu.b, 1e-3));
       c.needsUpdate = true; }; }
   pano.name = 'lointain-panorama'; pano.renderOrder = -2; pano.matrixAutoUpdate = false; pano.frustumCulled = false; scene.add(pano);
