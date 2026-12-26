@@ -424,12 +424,12 @@ def textures():
 
 
 # la pierre au soleil, celle qui n'a que le ciel et le renvoi chaud de la cour, et ses dessous et creux
-COULEURS = {'': [1.16, 1.1, 1.02], '-dos': [2.9, 2.28, 1.62], '-creux': [2.0, 1.5, 1.0]}
+COULEURS = {'': [1.16, 1.1, 1.02], '-dos': [2.9, 2.28, 1.62], '-creux': [2.0, 1.5, 1.0], '-fond': [2.0, 1.5, 1.0]}
 
 
 def mats():
     t = {'map': 'carree', 'roughnessMap': 'carree-m', 'metalnessMap': 'carree-m'}
-    return [dict(nom='z-carree' + k, base='t38-vitres', tex=t, coul=c) for k, c in COULEURS.items()]
+    return [dict(nom='z-carree' + k, base='t38-vitres', tex=t, coul=c, **({'plein': 1} if k == '-fond' else {})) for k, c in COULEURS.items()]
 
 
 if __name__ == '__main__':
