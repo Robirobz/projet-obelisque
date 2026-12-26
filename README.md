@@ -93,7 +93,7 @@ Règles communes : `CLAUDE.md` ; tâches ouvertes : `PLAN.md` ; tâches finies e
 Le code et les visuels faits dans ce dépôt sont sous licence MIT (`LICENSE`). Ce qui vient de tiers garde sa propre licence, détaillée dans « Crédits » : le plan et le mobilier tirés d'OpenStreetMap (ODbL, dont `shared/map-data.ts` et `tools/map/concorde.json`), les données de la Ville de Paris (ODbL elles aussi, dont `shared/marks-data.ts`, `shared/furniture-data.ts` et `tools/map/data-details/`), les modèles Microsoft Rocketbox (MIT, © Microsoft), les corps, animations et photos en CC0.
 
 ## Crédits
-**Enseignes** — les noms et emblèmes des grands magasins du boulevard Haussmann sont inventés et dessinés pour ce jeu (`tools/lieux/commun/enseignes.py`) : enseignes inventées, sans lien avec des marques existantes.
+**Enseignes** — les noms et emblèmes des grands magasins du boulevard Haussmann et des commerces des rues sont inventés et dessinés pour ce jeu (`tools/lieux/commun/enseignes.py`, `enseignes_rue.py`) : enseignes inventées, sans lien avec des marques existantes.
 
 **Plan de la place** — dimensions et positions (terre-plein, anciens fossés, fontaines, pavillons, balustrades, colonnes rostrales, candélabres, feux, arbres, façades, quai et pont) : © les contributeurs d'OpenStreetMap, données sous licence ODbL (https://www.openstreetmap.org/copyright). Extraction : `tools/map/extract.py` ; le fichier dérivé `shared/map-data.ts` et `tools/map/concorde.json` restent sous ODbL. Le téléchargement brut n'est ni versionné ni embarqué.
 
@@ -105,9 +105,13 @@ Le code et les visuels faits dans ce dépôt sont sous licence MIT (`LICENSE`). 
 
 **Arbres de la rue Tronchet (T382) et du boulevard Haussmann jusqu'à la place Saint-Augustin (T454)** — positions et hauteurs : © Ville de Paris, opendata.paris.fr, jeu `les-arbres`, licence ODbL ; le relevé brut n'est pas versionné.
 
+**Bas des Champs-Élysées et avenue Winston-Churchill (T490)** — plan, bâtiments, voies et mobilier : © les contributeurs d'OpenStreetMap (ODbL) et © Ville de Paris, opendata.paris.fr (ODbL) ; le relevé brut n'est pas versionné.
+
 **Boulevard Haussmann vers l'ouest et place Saint-Augustin (T454, T470)** — hauteurs des immeubles et des monuments : © IGN, BD TOPO®, Licence Ouverte 2.0 (https://geoservices.ign.fr/bdtopo) ; le relevé brut n'est pas versionné.
 
 **Écorce des arbres (T302)** — relief tiré de la photo « Bark Brown 02 » de Rob Tuytel, Poly Haven (https://polyhaven.com/a/bark_brown_02), CC0 1.0 : `tools/arbres/ecorce.py` → `client/src/decor/ecorce-data.ts` ; la photo d'origine n'est pas dans le dépôt. Écorce des platanes de la rue Royale : photo « Bark Platanus » de Dimitrios Savva, Poly Haven (https://polyhaven.com/a/bark_platanus), CC0 1.0 : `tools/map/zones_royale_platanes.py` → paquet `client/public/zones/royale-v13.txt` ; photo d'origine hors dépôt.
+
+**Photos de référence** — des photos libres de Panoramax (Licence Ouverte 2.0, CC BY-SA 4.0) et de Wikimedia Commons ont été regardées pour dessiner les lieux ; aucune n'est copiée, ni dans le dépôt ni dans le jeu. Sources, lieu par lieu : `docs/details-concorde.md`, `docs/details-royale-tuileries.md`, `docs/details-haussmann.md`, `docs/details-augustin.md`.
 
 **Voirie et mobilier** — passages piétons, îlots directionnels, positions de l'éclairage, de la signalisation et des bornes : © Ville de Paris, opendata.paris.fr, données sous licence ODbL (https://opendatacommons.org/licenses/odbl/ ; jeux `plan-de-voirie-passages-pietons`, `plan-de-voirie-ilots-directionnels`, `plan-de-voirie-mobiliers-urbains-bornes-barrieres-potelets`, `signalisation-tricolore`, `eclairage-public` : licence lue dans le catalogue le 25 déc. 2026, qui ne donne la Licence Ouverte pour aucun d'eux) ; les tables dérivées restent sous ODbL, le téléchargement brut n'est ni versionné ni embarqué (`tools/map/marks.py` → `shared/marks-data.ts`, `tools/map/furniture.py` → `shared/furniture-data.ts`, `tools/map/data-details/`). Bordures abaissées, corbeilles, arceaux, bouches de métro et caméras : © les contributeurs d'OpenStreetMap, ODbL.
 

@@ -21,7 +21,7 @@ describe('T432 : ce que le décor envoie', () => {
   const avant = (m: THREE.Mesh) => m.onBeforeRender(M.renderer, S, cam, m.geometry, m.material as THREE.Material, vide), apres = (m: THREE.Mesh) => m.onAfterRender(M.renderer, S, cam, m.geometry, m.material as THREE.Material, vide);
   const parties = (m: THREE.Mesh) => { avant(m); const N = m.geometry.index?.count ?? m.geometry.attributes.position.count, l = suitesDe(m).filter(q => q[1] > 0).map(([d, n]) => [d, Math.min(N, d + n)]); apres(m); return l; };
   const envoyes = (m: THREE.Mesh) => parties(m).reduce((n, [d, z]) => n + (z - d) / 3, 0);
-  const compter = () => { let tri = 0; S.traverseVisible(o => { const m = o as THREE.InstancedMesh; if (!m.isMesh || /^(foule|proche|accessoires|lot-)/.test(m.name) || m.frustumCulled && !champ.intersectsObject(m)) return;
+  const compter = () => { let tri = 0; S.traverseVisible(o => { const m = o as THREE.InstancedMesh; if (!m.isMesh || !(m.layers.mask & 1) || /^(foule|proche|accessoires|lot-)/.test(m.name) || m.frustumCulled && !champ.intersectsObject(m)) return;
     avant(m); const n = m.isInstancedMesh && suitesDe(m).length < 2 ? m.count : 1, N = m.geometry.index?.count ?? m.geometry.attributes.position.count; tri += suitesDe(m).reduce((s, [d, k]) => s + Math.max(0, Math.min(N, d + k) - d) / 3, 0) * n; apres(m); }); return tri; };
   const VUES = [[78, -64, 135], [72, -72, 135], [-70, -30, 0], [56, 168, 270]];
   beforeAll(async () => { await import('../src/jeu/crochets'); M = await import('../src/jeu/monde'); await import('../src/jeu/rendu'); S = M.scene;  PIECE_LOIN.R = (await import('../src/scene')).PIECE_LOIN.R; M.world.hater();

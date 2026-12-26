@@ -1,4 +1,4 @@
-"""Enseignes inventées des rues (T552 ; les poser : T553) : un alphabet au trait, sans police ni décalque, et le dessin de chaque enseigne.
+"""Enseignes inventées des rues (T552 ; posées par `boutiques.py`, T553) : un alphabet au trait, sans police ni décalque, et le dessin de chaque enseigne.
 Aucun de ces noms n'est celui d'un commerce connu de nous ; règle et recherche des noms : docs/lieux/enseignes.md, docs/lieux/commerces.md.
 `python3 enseignes_rue.py planche.png` dessine toute la planche."""
 import math
@@ -84,57 +84,92 @@ def grappe(d, x, y, t, c, f): [d.ellipse([x + (u - 0.12) * t, y + (v - 0.12) * t
 def lune(d, x, y, t, c, f): d.ellipse([x - t * 0.4, y - t * 0.4, x + t * 0.4, y + t * 0.4], fill=c); d.ellipse([x - t * 0.14, y - t * 0.46, x + t * 0.56, y + t * 0.24], fill=f)
 
 
+def nappe(d, x, y, t, c, f):
+    """Tasse et sa fumée."""
+    d.pieslice([x - t * 0.36, y - t * 0.3, x + t * 0.24, y + t * 0.4], 0, 180, fill=c); d.ellipse([x + t * 0.14, y + t * 0.04, x + t * 0.42, y + t * 0.28], outline=c, width=max(1, round(t * 0.07))); d.rounded_rectangle([x - t * 0.42, y + t * 0.4, x + t * 0.32, y + t * 0.47], t * 0.03, fill=c)
+    for k in (-1, 0, 1): d.line([(x - t * 0.06 + k * t * 0.15 + t * 0.04 * (-1) ** j, y - t * 0.08 - j * t * 0.1) for j in range(5)], fill=c, width=max(1, round(t * 0.05)), joint='curve')
+
+
+def poly(d, x, y, t, c, *Q): [d.polygon([(x + u * t, y - v * t) for u, v in q], fill=c) for q in Q]
+def trait(d, x, y, t, c, e, *Q): [d.line([(x + u * t, y - v * t) for u, v in q], fill=c, width=max(1, round(t * e)), joint='curve') for q in Q]
+def cercle(d, x, y, t, c, *Q): [d.ellipse([x + (u - r) * t, y - (v + r) * t, x + (u + r) * t, y - (v - r) * t], fill=c) for u, v, r in Q]
+
+
+# pictogrammes de métier, pour les enseignes en drapeau
+def cocotte(d, x, y, t, c, f): d.rounded_rectangle([x - t * 0.34, y - t * 0.06, x + t * 0.34, y + t * 0.36], t * 0.1, fill=c); d.pieslice([x - t * 0.36, y - t * 0.32, x + t * 0.36, y + t * 0.12], 180, 360, fill=c); d.line([(x - t * 0.38, y - t * 0.07), (x + t * 0.38, y - t * 0.07)], fill=f, width=max(1, round(t * 0.05))); cercle(d, x, y, t, c, (0, 0.38, 0.065)); poly(d, x, y, t, c, [(-0.47, 0.0), (-0.3, 0.0), (-0.3, -0.1), (-0.47, -0.1)], [(0.47, 0.0), (0.3, 0.0), (0.3, -0.1), (0.47, -0.1)])
+def soulier(d, x, y, t, c, f): poly(d, x, y, t, c, [(-0.44, 0.24), (-0.4, -0.3), (-0.32, -0.3), (-0.28, -0.04), (0.06, -0.26), (0.46, -0.3), (0.46, -0.18), (0.2, -0.06), (-0.08, 0.14), (-0.3, 0.3)])
+def sac(d, x, y, t, c, f): poly(d, x, y, t, c, [(-0.34, 0.1), (0.34, 0.1), (0.42, -0.42), (-0.42, -0.42)]); trait(d, x, y, t, c, 0.07, [(-0.2, 0.08), (-0.17, 0.32), (0.0, 0.42), (0.17, 0.32), (0.2, 0.08)]); cercle(d, x, y, t, f, (0, -0.1, 0.06))
+def cintre(d, x, y, t, c, f): trait(d, x, y, t, c, 0.08, [(-0.44, -0.22), (0.0, 0.12), (0.44, -0.22), (-0.44, -0.22)], [(0.0, 0.12), (0.0, 0.22), (0.08, 0.28), (0.06, 0.4), (-0.06, 0.4)])
+def noeud(d, x, y, t, c, f): poly(d, x, y, t, c, [(0, 0.02), (-0.44, 0.3), (-0.44, -0.22)], [(0, 0.02), (0.44, 0.3), (0.44, -0.22)], [(-0.02, 0), (-0.26, -0.44), (-0.1, -0.44), (0.05, 0)], [(0.02, 0), (0.26, -0.44), (0.1, -0.44), (-0.05, 0)]); cercle(d, x, y, t, f, (0, 0.03, 0.11)); cercle(d, x, y, t, c, (0, 0.03, 0.08))
+def bague(d, x, y, t, c, f): cercle(d, x, y, t, c, (0, -0.12, 0.32)); cercle(d, x, y, t, f, (0, -0.12, 0.22)); poly(d, x, y, t, c, [(-0.16, 0.42), (0.16, 0.42), (0.24, 0.3), (0, 0.1), (-0.24, 0.3)])
+def besicles(d, x, y, t, c, f): cercle(d, x, y, t, c, (-0.23, 0, 0.2), (0.23, 0, 0.2)); cercle(d, x, y, t, f, (-0.23, 0, 0.13), (0.23, 0, 0.13)); trait(d, x, y, t, c, 0.06, [(-0.06, 0.06), (0.06, 0.06)], [(-0.42, 0.06), (-0.48, 0.2)], [(0.42, 0.06), (0.48, 0.2)])
+def couteau(d, x, y, t, c, f): poly(d, x, y, t, c, [(-0.44, -0.3), (-0.32, -0.42), (0.02, -0.08), (-0.1, 0.04)], [(-0.06, 0.08), (0.06, -0.04), (0.44, 0.44), (0.2, 0.38)])
+def rideau(d, x, y, t, c, f): poly(d, x, y, t, c, [(-0.44, 0.36), (0.44, 0.36), (0.44, 0.44), (-0.44, 0.44)], [(-0.4, 0.34), (-0.02, 0.34), (-0.26, -0.02), (-0.2, -0.44), (-0.4, -0.44)], [(0.4, 0.34), (0.02, 0.34), (0.26, -0.02), (0.2, -0.44), (0.4, -0.44)])
+def flacon(d, x, y, t, c, f): d.rounded_rectangle([x - t * 0.28, y - t * 0.1, x + t * 0.28, y + t * 0.42], t * 0.08, fill=c); poly(d, x, y, t, c, [(-0.09, 0.08), (0.09, 0.08), (0.09, 0.22), (-0.09, 0.22)], [(-0.15, 0.24), (0.15, 0.24), (0.15, 0.42), (-0.15, 0.42)]); poly(d, x, y, t, f, [(-0.17, -0.08), (0.17, -0.08), (0.17, -0.26), (-0.17, -0.26)])
+def fauteuil(d, x, y, t, c, f): d.rounded_rectangle([x - t * 0.26, y - t * 0.4, x + t * 0.26, y + t * 0.1], t * 0.1, fill=c); d.rounded_rectangle([x - t * 0.42, y - t * 0.06, x + t * 0.42, y + t * 0.26], t * 0.1, fill=c); trait(d, x, y, t, c, 0.07, [(-0.3, -0.24), (-0.34, -0.42)], [(0.3, -0.24), (0.34, -0.42)])
+
+
 NOIR, BLANC, CREME, OR, IVOIRE = (24, 22, 24), (246, 246, 242), (246, 234, 210), (214, 172, 92), (232, 226, 212)
-# nom de carreau : (texte, fond, lettres, genre, graisse, écart, pente, part de la hauteur, largeur / hauteur, emblème, couleur de l'emblème, filet)
+PIERRE = (214, 204, 182)
+
+
+def E(texte, fond, c, genre='baton', e=0.18, esp=0.22, pente=0.0, part=0.64, emb=None, ce=None, filet=None):
+    assert part >= 0.6 and e >= 0.16, 'enseigne illisible à 8 m : ' + texte
+    return texte, fond, c, genre, e, esp, pente, part, emb, ce or c, filet
+
+
+# nom de carreau : enseigne(texte, fond, couleur des lettres, genre, graisse, écart, pente, part de la hauteur du bandeau, emblème, sa couleur, filet)
+# T553 : au moins 60 % du bandeau et des traits de 0,16 au moins (plus fins, ils se perdaient à 8 m) ; la largeur suit le texte
 RUE = {
-    'maximin': ("Maximin's", (196, 58, 40), OR, 'main', 0.15, 0.14, 0.3, 0.52, 5.2, None, None, None),
-    'ladoree': ('LADORÉE', (176, 204, 182), (150, 112, 52), 'plume', 0.14, 0.3, 0.0, 0.42, 6.0, macaron, (150, 112, 52), (150, 112, 52)),
-    'gucielli': ('GUCIELLI', (222, 212, 192), (92, 74, 48), 'plume', 0.15, 0.42, 0.0, 0.4, 6.4, None, None, None),
-    'chaneuil': ('CHANEUIL', (18, 18, 20), BLANC, 'baton', 0.2, 0.26, 0.0, 0.42, 6.0, None, None, None),
-    'rolvix': ('ROLVIX', (14, 74, 52), OR, 'plume', 0.15, 0.3, 0.0, 0.4, 5.6, cadran, OR, None),
-    'laliane': ('LALIANE', (226, 220, 208), (128, 100, 62), 'plume', 0.12, 0.42, 0.0, 0.4, 6.0, None, None, None),
-    'bernardiau': ('BERNARDIAU', (206, 188, 164), (112, 84, 48), 'plume', 0.13, 0.26, 0.0, 0.42, 7.0, None, None, None),
-    'loraine': ('RALF LORAINE', (28, 32, 56), OR, 'plume', 0.13, 0.34, 0.0, 0.38, 8.0, None, None, None),
-    'faucheval': ('FAUCHEVAL', (24, 20, 22), (232, 60, 128), 'baton', 0.13, 0.3, 0.0, 0.44, 6.6, None, None, (232, 60, 128)),
-    'kaspienne': ('LA KASPIENNE', (44, 120, 118), OR, 'plume', 0.14, 0.24, 0.0, 0.42, 7.6, None, None, None),
-    'truffier': ('MAISON TRUFFIER', (26, 22, 18), (222, 184, 104), 'plume', 0.14, 0.24, 0.0, 0.42, 8.6, None, None, (222, 184, 104)),
-    'heptathlon': ('HEPTATHLON', (34, 70, 178), BLANC, 'baton', 0.24, 0.24, 0.14, 0.48, 7.4, javelot, BLANC, None),
-    'etamine': ('Étamine', (20, 19, 21), (240, 236, 228), 'main', 0.13, 0.16, 0.22, 0.5, 5.0, None, None, None),
-    'petitvoilier': ('PETIT VOILIER', (240, 240, 236), (40, 56, 96), 'baton', 0.16, 0.26, 0.0, 0.42, 8.0, voilier, (40, 56, 96), None),
-    'artus': ('ARTUS', (150, 32, 34), CREME, 'plume', 0.15, 0.4, 0.0, 0.46, 5.0, None, None, None),
-    'serenade': ('Sérénade', (22, 20, 22), (246, 240, 232), 'main', 0.14, 0.12, 0.26, 0.5, 5.0, None, None, None),
-    'lainiers': ('COMPTOIR DES LAINIERS', (236, 232, 222), (48, 44, 42), 'plume', 0.13, 0.24, 0.0, 0.4, 10.0, None, None, None),
-    'chaudron': ('LE CHAUDRON', (44, 48, 48), (240, 120, 44), 'baton', 0.15, 0.28, 0.0, 0.42, 7.2, None, None, None),
-    'helmia': ('HELMIA', (206, 38, 40), BLANC, 'baton', 0.24, 0.2, 0.0, 0.52, 4.8, None, None, None),
-    'fnoc': ('fnoc', (226, 164, 36), (40, 32, 26), 'baton', 0.2, 0.16, 0.0, 0.6, 3.0, None, None, None),
-    'mandarine': ('Mandarine', (18, 18, 18), BLANC, 'baton', 0.17, 0.16, 0.0, 0.44, 6.0, quartier, (255, 122, 20), None),
-    'crumb': ('Krispy Crumb', (240, 238, 230), (18, 100, 64), 'main', 0.18, 0.12, 0.2, 0.44, 6.4, beignet, (206, 48, 52), None),
-    'lynx': ('le lynx volant', (244, 242, 236), (28, 26, 28), 'baton', 0.12, 0.18, 0.0, 0.46, 7.0, None, None, None),
-    'starbrick': ('STARBRICK COFFEE', (22, 92, 66), BLANC, 'baton', 0.18, 0.22, 0.0, 0.4, 9.4, comete, BLANC, None),
-    'marquis': ('BURGER MARQUIS', (74, 42, 30), (250, 236, 210), 'baton', 0.26, 0.2, 0.0, 0.46, 8.0, None, None, None),
-    'monoprime': ('MONOPRIME', (238, 236, 230), (212, 34, 40), 'baton', 0.22, 0.2, 0.0, 0.52, 6.0, None, None, None),
-    'nicodeme': ('NICODÈME', (112, 24, 34), (240, 196, 72), 'plume', 0.17, 0.28, 0.0, 0.44, 6.0, grappe, (240, 196, 72), None),
-    'songes': ('LA COMPAGNIE DES SONGES', (28, 36, 110), BLANC, 'baton', 0.17, 0.22, 0.0, 0.4, 12.0, lune, (250, 204, 60), None),
-    'renaudot': ('renaudot', (20, 20, 20), (250, 212, 40), 'baton', 0.2, 0.18, 0.0, 0.5, 5.2, None, None, None),
-    'zahara': ('ZAHARA', (22, 22, 24), BLANC, 'plume', 0.16, 0.2, 0.0, 0.52, 4.4, None, None, None),
-    'adelias': ('adelias', (18, 18, 20), BLANC, 'baton', 0.2, 0.16, 0.0, 0.46, 4.6, None, None, None),
-    'arome': ('AROMA-SPHÈRE', (24, 30, 58), BLANC, 'baton', 0.14, 0.3, 0.0, 0.42, 7.6, None, None, None)}
+    'maximin': E("Maximin's", (196, 58, 40), OR, 'main', 0.18, 0.14, 0.3), 'ladorinette': E('LADORINETTE', (176, 204, 182), (150, 112, 52), 'plume', emb=macaron, filet=(150, 112, 52)), 'gucielli': E('GUCIELLI', (222, 212, 192), (92, 74, 48), 'plume', 0.18, 0.36), 'chanterel': E('CHANTEREL', (18, 18, 20), BLANC, 'baton', 0.2, 0.26),
+    'rolvix': E('ROLVIX', (14, 74, 52), OR, 'plume', emb=cadran), 'laliane': E('LALIANE', (226, 220, 208), (128, 100, 62), 'plume', 0.17, 0.36), 'bernardouin': E('BERNARDOUIN', (206, 188, 164), (112, 84, 48), 'plume'), 'laurier': E('RALF LAURIER', (28, 32, 56), OR, 'plume', 0.17, 0.3),
+    'faucheval': E('FAUCHEVAL', (24, 20, 22), (232, 60, 128), filet=(232, 60, 128)), 'kaspienne': E('LA KASPIENNE', (44, 120, 118), OR, 'plume'), 'truffier': E('MAISON TRUFFIER', (26, 22, 18), (222, 184, 104), 'plume', filet=(222, 184, 104)), 'heptathlon': E('HEPTATHLON', (34, 70, 178), BLANC, 'baton', 0.24, 0.24, 0.14, emb=javelot),
+    'helmia': E('HELMIA', (206, 38, 40), BLANC, 'baton', 0.24, 0.2), 'frenac': E('frénac', (226, 164, 36), (40, 32, 26), 'baton', 0.2, 0.16, part=0.7), 'mandarine': E('Mandarine', (18, 18, 18), BLANC, 'baton', 0.18, 0.16, emb=quartier, ce=(255, 122, 20)), 'crumb': E('Krispy Crumb', (240, 238, 230), (18, 100, 64), 'main', 0.18, 0.12, 0.2, emb=beignet, ce=(206, 48, 52)), 'lynx': E('le lynx volant', (244, 242, 236), (28, 26, 28), 'baton', 0.16, 0.18),
+    'starbrick': E('STARBRICK COFFEE', (22, 92, 66), BLANC, emb=comete), 'marquis': E('BURGER MARQUIS', (74, 42, 30), (250, 236, 210), 'baton', 0.26, 0.2), 'monoprune': E('MONOPRUNE', (238, 236, 230), (212, 34, 40), 'baton', 0.22, 0.2), 'nicodeme': E('NICODÈME', (112, 24, 34), (240, 196, 72), 'plume', part=0.6, emb=grappe), 'songes': E('LA COMPAGNIE DES SONGES', (28, 36, 110), BLANC, emb=lune, ce=(250, 204, 60)),
+    'renaudot': E('renaudot', (20, 20, 20), (250, 212, 40), 'baton', 0.2, 0.18), 'zarabelle': E('ZARABELLE', (22, 22, 24), BLANC, 'plume', 0.17, 0.2), 'adelias': E('adelias', (18, 18, 20), BLANC, 'baton', 0.2, 0.16), 'arome': E('AROMA-SPHÈRE', (24, 30, 58), BLANC, part=0.6),
+    # rue Tronchet
+    'colonnade': E('Café de la Colonnade', (186, 46, 40), (250, 214, 120), 'plume', 0.17, 0.16), 'kujtali': E('KUJTALI', PIERRE, NOIR), 'cluzeraie': E('CLUZERAIE', (16, 28, 24), (236, 214, 164), 'plume'), 'saintjacques': E('SAINT-JACQUES', (30, 32, 62), BLANC, 'plume'), 'belleroche': E('OPTIQUE BELLEROCHE', (86, 56, 38), (240, 200, 116), 'plume'),
+    'kozeme': E('KOZÈME', PIERRE, NOIR, 'baton', 0.2, 0.3, part=0.6), 'filacier': E("AU FIL D'ACIER", (26, 26, 28), (228, 228, 224), 'plume'), 'petitvoilier': E('PETIT VOILIER', (240, 238, 230), (32, 48, 100), 'baton', 0.2, 0.22, emb=voilier), 'iksolo': E('IKSOLO JUNIOR', (226, 224, 218), (44, 44, 48)), 'jacadabra': E('Jacadabra', (62, 76, 90), BLANC, 'main', 0.17, 0.14, 0.24, part=0.68),
+    'dimanche': E('Le Dimanche', (158, 52, 40), CREME, 'main', 0.17, 0.14, 0.24, part=0.66), 'tourmaline': E('TOURMALINE', (22, 22, 24), BLANC), 'artus': E('ROI ARTUS', (128, 30, 32), CREME, 'plume', 0.19, 0.3), 'vapeur': E('VAPEUR CLUB', (238, 238, 236), (44, 56, 96)), 'etamine': E('Étamine', (20, 19, 21), BLANC, 'main', 0.17, 0.16, 0.22, part=0.62), 'serenade': E('Sérénade', (22, 20, 22), (246, 240, 232), 'main', 0.17, 0.12, 0.26, part=0.66),
+    'orchange': E('OR & CHANGE', (28, 38, 84), (244, 204, 104)), 'florine': E('Rose Florine', (38, 74, 54), CREME, 'plume', 0.17, 0.16, 0.1), 'coronel': E('MAISON CORONEL', (128, 44, 38), (238, 202, 124), 'plume'), 'tictac': E('Princesse Tic-Tac', (24, 22, 24), BLANC, 'baton', 0.17, 0.16), 'pierrot': E('Pierrot et Violine', (214, 82, 28), (255, 232, 160), 'main', 0.17, 0.14, 0.14),
+    'savonine': E('SAVONINE', (26, 24, 24), (232, 214, 178)), 'lainiers': E('COMPTOIR DES LAINIERS', (28, 27, 28), (244, 240, 230), 'baton', 0.16, 0.24), 'marionnette': E('MARIONNETTE', (236, 238, 232), (28, 124, 84), 'baton', 0.2, 0.22), 'epice': E("PAIN D'ÉPICE", (34, 42, 42), (240, 228, 200), part=0.6),
+    'erenie': E('ÉRÉNIE', (240, 238, 232), NOIR, 'baton', 0.17, 0.4, part=0.6), 'vaudelin': E('PIERRE VAUDELIN', (226, 218, 206), (58, 54, 54), 'plume', 0.18), 'carelise': E('CARÉLISE', (222, 144, 118), (84, 46, 34), part=0.6), 'madurelle': E('MADURELLE', (140, 52, 38), BLANC, 'plume', 0.17, 0.3), 'falconetta': E('FALCONETTA', (218, 206, 188), (58, 46, 40), 'plume', 0.17, 0.3), 'christelle': E('CHRISTELLE AURE', PIERRE, (54, 52, 56)),
+    'sacocherie': E('LA SACOCHERIE', (238, 232, 222), NOIR, 'baton', 0.17, 0.34), 'chaudron': E('LE CHAUDRON', (44, 48, 50), (252, 128, 48), 'baton', 0.19, 0.26), 'temple': E('Le Village du Temple', (30, 28, 28), (246, 226, 180), 'plume', 0.17, 0.16), 'tisanes': E('PALAIS DES TISANES', (32, 26, 66), (240, 202, 116), 'plume'), 'marechal': E('Hôtel du Maréchal', (24, 24, 26), BLANC, 'main', 0.16, 0.14, 0.2), 'embruline': E('EMBRULINE', (76, 122, 70), CREME),
+    'bolivelle': E('bolivelle', (206, 206, 198), (120, 84, 54), 'baton', 0.19, 0.2, part=0.66), 'celadon': E('HÔTEL CÉLADON', (236, 234, 226), (62, 104, 90), 'plume', part=0.6), 'clairiere': E('BLEU CLAIRIÈRE', (104, 126, 150), BLANC, part=0.6), 'clarence': E('ROSA CLARENCE', (236, 232, 226), (52, 48, 52), 'plume', 0.18, 0.34), 'welline': E('WELLINE', (242, 240, 236), NOIR, 'baton', 0.18, 0.3),
+    'helice': E('COIFFURE HÉLICE', (240, 242, 240), (24, 142, 140), part=0.6), 'natalune': E('Natalune', (244, 242, 236), (62, 64, 86), 'main', 0.17, 0.14, 0.16, emb=lune, ce=(236, 190, 90)), 'edensquare': E('ÉDEN SQUARE', (30, 34, 42), BLANC, 'plume', part=0.6), 'cafelin': E('CAFÉ LIN', (28, 32, 48), BLANC, 'baton', 0.18, 0.3, part=0.6)}
+# enseignes en drapeau, carrées : (emblème, fond, couleur)
+DRAPEAUX = {'dr-voilier': (voilier, (240, 238, 230), (32, 48, 100)), 'dr-couteau': (couteau, (26, 26, 28), (228, 228, 224)), 'dr-besicles': (besicles, (86, 56, 38), (240, 200, 116)), 'dr-cadran': (cadran, (22, 22, 24), BLANC), 'dr-noeud': (noeud, (20, 19, 21), (240, 172, 184)), 'dr-artus': (cintre, (128, 30, 32), CREME), 'dr-bague': (bague, (226, 218, 206), (110, 88, 60)), 'dr-soulier': (soulier, (222, 144, 118), (84, 46, 34)),
+            'dr-rideau': (rideau, (140, 52, 38), BLANC), 'dr-sac': (sac, (238, 232, 222), NOIR), 'dr-cocotte': (cocotte, (44, 48, 50), (252, 128, 48)), 'dr-tasse': (nappe, (32, 26, 66), (240, 202, 116)), 'dr-fauteuil': (fauteuil, (206, 206, 198), (120, 84, 54)), 'dr-flacon': (flacon, (28, 124, 84), BLANC), 'dr-cintre': (cintre, (30, 34, 42), BLANC), 'dr-lune': (lune, (110, 160, 190), (255, 236, 160))}
 
 
-def peindre(nom, h):
-    """L'enseigne sur h texels de haut, large selon sa part ; le texte se réduit s'il déborde."""
-    texte, fond, c, genre, e, esp, pente, part, prop, emb, ce, filet = RUE[nom]; H = h * SUR; W = round(h * prop / 4) * 4 * SUR; im = Image.new('RGB', (W, H), fond); d = ImageDraw.Draw(im)
-    if filet: m = H * 0.09; d.rectangle([m, m, W - m, H - m], outline=filet, width=max(1, round(H * 0.025)))
-    t = H * 0.62 if emb else 0.0; place = W * 0.9 - t * 1.35; k = min(H * part, place / large(texte, esp, e)); l = large(texte, esp, e) * k; x = (W - l - t * 1.35) / 2
+def fond_de(nom): return RUE[nom][1]
+
+
+def prop(nom):
+    """Largeur / hauteur d'une enseigne : celle de son texte."""
+    texte, *_, e, esp, pente, part, emb, _, _ = RUE[nom]; return (large(texte, esp, e) + abs(pente) * 0.5) * part + 0.42 + (0.97 if emb else 0.0)
+
+
+def peindre(nom, h, large_=None):
+    """L'enseigne sur h texels de haut et `large_` de large (sinon à la largeur du texte) ; le texte se réduit s'il déborde."""
+    texte, fond, c, genre, e, esp, pente, part, emb, ce, filet = RUE[nom]; H = h * SUR; W = (large_ or round(h * prop(nom))) * SUR; im = Image.new('RGB', (W, H), fond); d = ImageDraw.Draw(im)
+    if filet: m = H * 0.07; d.rectangle([m, m, W - m, H - m], outline=filet, width=max(1, round(H * 0.03)))
+    t = H * 0.74 if emb else 0.0; place = W - H * 0.3 - t * 1.3; k = min(H * part, place / (large(texte, esp, e) + abs(pente) * 0.5)); l = (large(texte, esp, e) + abs(pente) * 0.5) * k; x = (W - l - t * 1.3) / 2
     if emb: emb(d, x + t * 0.5, H / 2, t, ce, fond)
-    ecrire(d, x + t * 1.35 - pente * k * 0.4, H / 2 + k * (0.31 if texte == texte.lower() and not set(texte) & set('bdfhklt') else 0.5), k, texte, c, e, esp, genre, pente)
-    return im.resize((W // SUR, h), Image.LANCZOS)
+    haut = max(1.27 if q in 'ÉÈÊÔ' else 1.0 if q.isupper() or q in 'bdfhkl' else 0.62 for q in texte if q not in ' -\'&'); bas = 0.2 if set(texte) & set('pqgyj') else 0.0       # une plongeante remonte la ligne sans rapetisser le mot
+    ecrire(d, x + t * 1.3, H / 2 + k * (haut - bas) / 2, k, texte, c, e, esp, genre, pente); return im.resize((W // SUR, h), Image.LANCZOS)
 
 
-def planche(h=56, col=3, larg=560):
-    noms = list(RUE); n = -(-len(noms) // col); I = Image.new('RGB', (col * larg, n * (h + 22)), (120, 116, 110))
-    for i, nom in enumerate(noms): im = peindre(nom, h); im = im if im.width <= larg - 16 else im.resize((larg - 16, round(h * (larg - 16) / im.width)), Image.LANCZOS); I.paste(im, (i % col * larg + (larg - im.width) // 2, i // col * (h + 22) + 11))
-    return I
+def drapeau(nom, h):
+    f, fond, c = DRAPEAUX[nom]; H = h * SUR; im = Image.new('RGB', (H, H), fond); d = ImageDraw.Draw(im); d.rectangle([H * 0.05, H * 0.05, H * 0.95, H * 0.95], outline=c, width=round(H * 0.03)); f(d, H / 2, H / 2, H * 0.78, c, fond); return im.resize((h, h), Image.LANCZOS)
+
+
+def planche(h=40, larg=1600):
+    L = [peindre(n, h) for n in RUE] + [drapeau(n, h) for n in DRAPEAUX]; I = Image.new('RGB', (larg, 1200), (120, 116, 110)); x = y = 8
+    for im in L:
+        if x + im.width > larg - 8: x = 8; y += h + 10
+        I.paste(im, (x, y)); x += im.width + 10
+    return I.crop((0, 0, larg, y + h + 8))
 
 
 if __name__ == '__main__': planche().save(sys.argv[1])

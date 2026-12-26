@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 import facade_gare as FG
 import facades as FC
+import boutiques as BO
 import devantures as DV
 import maisons as MA
 import opera as OP
@@ -249,15 +250,18 @@ class Brouillon:
             if abs(aire_s(c)) > 100: VO.noyau(self.V, c, FC.haut_maison(max(2, min(self.st['etages_max'], self.etages(q)))) - 0.3, lambda x, y: p.lire(vue, x, y), couvert)
         for i, (x0, y0, x1, y1, nx, ny, genre, relief, M) in enumerate(G):
             if au_voisin(G[i]): continue
-            toit = max(3.4, self.p.epaisseur(x0, y0, x1, y1, nx, ny)) if M else 12.0; L = math.dist((x0, y0), (x1, y1)); coupe = lambda pt: int(any(j != i and k[6] != 'N' and genre != 'N' and k[4] * nx + k[5] * ny < 0.9 and min(math.dist(pt, k[:2]), math.dist(pt, k[2:4])) < 1.2 for j, k in enumerate(G)))
+            FA.vitrines = self.BO.sur(*G[i][:6]) if self.BO else []                # T553 : les commerces de la fiche sur ce front
+            toit = max(3.4, self.p.epaisseur(x0, y0, x1, y1, nx, ny)) if M else 16.0; L = math.dist((x0, y0), (x1, y1)); coupe = lambda pt: int(any(j != i and k[6] != 'N' and genre != 'N' and k[4] * nx + k[5] * ny < 0.9 and min(math.dist(pt, k[:2]), math.dist(pt, k[2:4])) < 1.2 for j, k in enumerate(G)))
             if i in self.fronts:
                 m = self.fronts[i]; D = FA.front(x0, y0, x1, y1, nx, ny, m, toit, graine[i]); self.rangees.append((x0, y0, x1, y1, nx, ny, graine[i], [(a, b, q, D[im]) for im, (a, b, q, *_) in enumerate(m)], toit))
             elif genre != 'N': FA.rangee(x0, y0, x1, y1, nx, ny, 'S', relief, graine[i], (coupe((x0, y0)), coupe((x1, y1))), toit=toit)
             else:
                 m = N[i]; K = (onglet(i, 0), onglet(i, 1)); K = K if sum(K) * FA.comble[0] < L - 0.5 else (0, 0)
-                FA.rangee(x0, y0, x1, y1, nx, ny, 'N', relief if toit > 7 else 0, graine[i], K, maisons=m or None, toit=toit)
+                FA.isole = not M; FA.rangee(x0, y0, x1, y1, nx, ny, 'N', relief if toit > 7 else 0, graine[i], K, maisons=m or None, toit=toit)
                 self.rangees.append((x0, y0, x1, y1, nx, ny, graine[i], m, toit))
             self.murs_sol.append((x0, y0, x1, y1, nx, ny))
+            if FA.vitrines: self.BO.poser(G[i][:6], FA.vides, FA.mur_nu); self.profonds.append(self.murs_sol[-1])
+        if self.BO: self.ombres_poly += [(q, 3.2) for e in self.BO.E.values() for q in e.couverts]
         self.G_ = G
 
     def graines(self, G):
@@ -596,6 +600,9 @@ class Brouillon:
         for x, y, rot, *_ in [] if 'mats' in self.st else self.le_long(26.0, 0.9):
             if self.ok(x, y, 0.25) and p.ici(x, y, 1): poser(x, y, rot, 0.3, 'reverbere', True, ici(x, y)); self.ombre(x, y, 0.08, 0.08, 5.2, 0.6)
         # terrasses de café avant le reste : contre un front, là où le trottoir garde 1,8 m de passage
+        for g, a, b, cle in self.BO.liste if self.BO else []:                      # T553 : la terrasse d'un café du relevé, à la profondeur de ses rangs de tables
+            if rangs := BO.BOUTIQUES[cle]['terrasse']:
+                m = next(m for m in self.G_ if m[4] * g < -0.9 and min(m[1], m[3]) < (a + b) / 2 < max(m[1], m[3]) and abs(m[0]) < 20); x = (m[0] + m[2]) / 2; F, s, q = self.boite(math.pi if g < 0 else 0.0)(x, (a + b) / 2); Commerces(F, s, q).terrasse(0.0, 1, -(b - a) / 2 + 0.7, (b - a) / 2 - 0.7, None, rangs); self.pris += [(x - g * 1.4, k, 1.5) for k in np.arange(a, b + 0.1, 1.5)]
         n_t = 0; cafes = [PLN.points(t)[0] for t in self.d.get('terrasses_cafe', []) if PLN.points(t)]
         cafes.sort(key=lambda q: p.profondeur(*q)); murs = [g for i, g in enumerate(self.G_) if i not in self.civils] if self.jeu == 'pierre' else []
         for g in sorted(murs, key=lambda g: min((math.dist(((g[0] + g[2]) / 2, (g[1] + g[3]) / 2), q) for q in cafes), default=0)):
@@ -727,7 +734,9 @@ class Brouillon:
         """Ce qui arrête le joueur est dessiné : jardinières en travers des rues, haies et murs à balustres d'un parc, haies à l'entrée."""
         p, s = self.p, self.s
         if self.jeu == 'pierre':
+            self.a_fermer = []
             for b in self.aire: self._barrer(b)
+            for u, w in self.jointes(self.a_fermer): self.fermer_rue(u, w)
             if self.rl:                                                           # T386 : un passage que la fermeture couperait n'est pas peint, ni ses feux : personne ne le traverse
                 self.traits = [t for t in self.traits if not (t[3] and any(dist(q, t[0], t[1]) < 0.6 for q in self.barres))]
             return
@@ -770,6 +779,18 @@ class Brouillon:
         for i in range(k):
             t = (i + 0.5) / k; F, s, m = self.boite(rot)(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t); rue(F, s, m).jardiniere(0.0, 0.0)
 
+    def jointes(self, F):
+        """T551 : deux clôtures bout à bout, coupées sur moins de 1,3 m au bord de deux boîtes de l'aire, se rejoignent : ce trou ne se franchissait pas.
+        Dans le même alignement seulement : à un angle, la clôture pivotait et laissait des arrêts sans rien de dessiné."""
+        F = [list(f) for f in F]
+        for i, f in enumerate(F):
+            for a, g in ((a, g) for a in (0, 1) for g in F[:i] + F[i + 1:]):
+                o, e, L = f[a], f[1 - a], math.dist(*f)
+                for q in g:
+                    x, y = q[0] - o[0], q[1] - o[1]; tx, ty = (o[0] - e[0]) / max(L, 0.1), (o[1] - e[1]) / max(L, 0.1)
+                    if 0.15 < x * tx + y * ty < 1.3 and abs(x * ty - y * tx) < 0.15 and not any(PLN.dans_boite(b, o[0] + x / 2, o[1] + y / 2) for b in self.aire): f[a] = q
+        return F
+
     def fermer_rue(self, u, w):
         """T386 : barrières basses et potelets de u à w, pas de haies en bacs."""
         if self.st.get('barrieres_basses'): GA.barriere(Repere(self.F, *u, math.atan2(w[1] - u[1], w[0] - u[0]), self.solide), math.dist(u, w), pas=2.6); return      # T455 : quatre fois moins de triangles, et la même fermeture que rue du Havre
@@ -791,7 +812,7 @@ class Brouillon:
                 if not v and deb is not None:
                     if math.dist(deb, der) > 0.4:
                         u, w = (deb[0] + n[0] * 0.55, deb[1] + n[1] * 0.55), (der[0] + n[0] * 0.55, der[1] + n[1] * 0.55)
-                        if self.rl: self.fermer_rue(u, w)
+                        if self.rl: self.a_fermer.append((u, w))
                         else: self._bacs(u, w, n)
                         self.barres += [(deb[0] + (der[0] - deb[0]) * k / 40 + n[0] * 0.5, deb[1] + (der[1] - deb[1]) * k / 40 + n[1] * 0.5) for k in range(41)]
                     deb = None
@@ -828,6 +849,7 @@ class Brouillon:
     def rendre(self):
         nom = self.nom; self.avant = RA.avant(nom); self.civils = set(); self.OP = None; self.dessines = []; self.rangees = []; self.troncs_voisins = []; self.murs_sol, self.ombres_poly, self.barres, self.vertes, self.G_, self.socles = [], [], [], [], [], {}
         self.V = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); self.EM, self.profonds = GM.Etal(self.V, self.O), []
+        self.BO = BO.Boutiques(self.F, self.O, self.st['commerces']) if 'commerces' in self.st else None
         self.EA = Bassins(self.T if self.jeu == 'parc' else self.F, self.solide)
         self.faire_aire(); self.voirie()
         if self.st.get('repli') == 'madeleine':
@@ -934,7 +956,7 @@ class Brouillon:
             """En deux ou trois blocs le long de l'axe : ce qui est derrière la caméra n'est plus dessiné."""
             from zones_outils import trancher
             if not m.tri(): return
-            axe, long = ('x', self.p.x1 - self.p.x0) if self.s['nx'] else ('y', self.p.y1 - self.p.y0); o = self.p.x0 if axe == 'x' else self.p.y0; reste = m; nb = 3 if long > 300 else 2
+            axe, long = ('x', self.p.x1 - self.p.x0) if self.s['nx'] else ('y', self.p.y1 - self.p.y0); o = self.p.x0 if axe == 'x' else self.p.y0; reste = m; nb = self.st.get('blocs', 3 if long > 300 else 2)
             for i in range(1, nb): a, reste = trancher(reste, axe, o + long * i / nb); mailles.append(dict(nom='%s-%s%d' % (nom, base, i), mat=mat, m=a, **k)) if a.tri() else None
             if reste.tri(): mailles.append(dict(nom='%s-%s%d' % (nom, base, nb), mat=mat, m=reste, **k))
         if self.jeu == 'pierre': mailles += self.FA.mailles(nom, (self.p.y0 + self.st.get('rangees_jusqu', self.p.y1)) / 2) if self.fronts else self.FA.mailles(nom); textures += self.FA.textures(); mats += self.FA.mats()
@@ -945,6 +967,7 @@ class Brouillon:
             n = self.F.n(); self.F.idx += [i + n for i in self.V.idx]; [v.extend(self.V.a[k]) for k, v in self.F.a.items()]; couper(self.F, 'volumes', 'vcFlat')
             couper(self.EM.rasant, 'magasins', 'z-magasin'); mailles += [dict(nom=nom + k, mat='z' + k, m=m) for k, m in (('-magasin-soleil', self.EM.soleil), ('-magasin-ombre', self.EM.ombre)) if m.tri()]; textures += [*AM.textures(), DV.texture()]; mats += [*GM.mats(), DV.MATIERE]; mailles.append(dict(nom=nom + '-verre', mat='z-vitrine', m=self.EM.verre, ordre=1))
         else: couper(self.F, 'mobilier', 'vcFlat', portee=200); couper(self.V, 'volumes', 'vcFlat')
+        if self.BO: a, b, c = self.BO.rendre(nom); mailles += a; textures += b; mats += c      # T553
         if self.OP: mailles.append(dict(nom=nom + '-opera', mat='z-mur-opera', m=self.OP.M)); textures += OP.textures(); mats += OP.MATS      # T452
         if self.EA.eau.tri():
             mailles.append(dict(nom=nom + '-eau', mat='z-eau', m=self.EA.eau)); mats.append(dict(nom='z-eau', base='eau-bassin', tex={}, coul=[round(v, 4) for v in lin((70, 92, 78))], opac=0.38 if self.genre == 'jardin' else 0.7))

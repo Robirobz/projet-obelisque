@@ -61,7 +61,7 @@ describe('chaque règle échoue sur une copie abîmée', () => {
     const m = K.paquet.mailles.find(q => q.mat === 'vcFlat');
     echoue(paquet(K, { mailles: [...K.paquet.mailles, { ...m, tri: 60_000 }] }), 'budget-triangles');
     echoue(paquet(K, { mailles: [...K.paquet.mailles, ...Array(20).fill({ ...m, tri: 0 })] }), 'budget-appels');
-    echoue(paquet(K, { gpu: K.paquet.gpu * 1.1 }), 'budget-textures');
+    echoue(paquet(K, { gpu: 24 * 1048576 + 1 }), 'budget-textures');
     const { color, ...att } = m.att; expect(color).toBeTruthy();
     echoue(paquet(K, { mailles: [{ ...m, att }] }), 'budget-materiaux');
   });

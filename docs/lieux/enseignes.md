@@ -19,6 +19,8 @@ Décision du propriétaire (26 déc.), après les grands magasins du boulevard :
 ## La fabrication (étape c, sujet 2)
 - Noms déjà choisis, tri et coût par lieu : `commerces.md` (T552).
 - `enseignes_rue.py` (enseignes des rues, bas de casse), `enseignes.py` (lettres, emblèmes), `devantures.py`, `silhouettes.py`, `store`, `auvent`. Aucun programme de shader nouveau ; toutes les enseignes d'un lieu dans une même feuille d'atlas ; une enseigne est un rectangle, pas des lettres en volume.
-- Vitrines profondes pour 3 à 10 commerces par lieu, les autres peintes. Deux voisines jamais pareilles.
+- **Pièces toutes faites (T553)** : `boutiques.py` (une ligne de `BOUTIQUES` par commerce : métier, rang, teinte, enseigne, porte, store, drapeau, terrasse), `pieces_vitrine.py` (65 objets et 16 fonds, rangés en 33 métiers dans `METIERS`), `enseignes_rue.py`. La fiche dit où, `style.commerces` (`fiche.md`). Un nouveau métier : une ligne dans `METIERS`, ses objets dans `PIECES`.
+- Vitrines profondes (1,3 m) pour 3 à 10 commerces par lieu, les autres à 0,9 ou 0,6 m. Deux voisines jamais pareilles.
+- Les vitrines blanchissent côté soleil : fond soutenu derrière des objets clairs. Un commerce à drapeau garde 55 cm libres de chaque côté du nom.
 - Se lire à 8 m à la caméra du jeu, jamais à l'envers ni coupée par un store ou une porte.
-- Budgets inchangés : par paquet, par vue et 25 Mo téléchargés en tout (propriétaire, 26 déc.) (`paquets-poids.test.mjs`). Ce qui s'ajoute se reprend ailleurs.
+- Budgets inchangés : par paquet (téléchargement compris) et par vue, sans total pour la carte (propriétaire, 26 déc. ; `zones.md`, Budgets). Ce qui s'ajoute se reprend ailleurs.

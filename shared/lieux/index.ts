@@ -3,6 +3,7 @@ import type { ZoneCat } from '../zones';
 import { lieu as augustin } from './augustin';
 import { lieu as carree } from './carree';
 import { lieu as carrousel } from './carrousel';
+import { lieu as champs } from './champs';
 import { lieu as galerie } from './galerie';
 import { lieu as haussmann } from './haussmann';
 import { lieu as havre } from './havre';
@@ -18,6 +19,7 @@ export const LIEUX: ZoneCat[] = [
   augustin,
   carree,
   carrousel,
+  champs,
   haussmann,
   havre,
   louvre,

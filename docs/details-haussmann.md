@@ -219,20 +219,20 @@ Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, bud
 | s | m | Métier | Réel | Jeu | Devanture, store, enseigne | Vitrine | Rang | Source |
 |---|---|---|---|---|---|---|---|---|
 | **Nord, à l'ouest du magasin ancien (x -15)** | | | | | | | | |
-| s -72 à -63 | 9 | cuisines | bulthaup | Bulthof | pierre `#8e866c`, petites minuscules noires, vitrine noire | cuisine éclairée | T | photo 02/25 |
+| s -72 à -63 | 9 | cuisines | bulthaup | Bultenhof | pierre `#8e866c`, petites minuscules noires, vitrine noire | cuisine éclairée | T | photo 02/25 |
 | s -58 à -48 | 10 | spiritueux | Global Spirits | Le Chai de la Butte | boiserie grenat puis gris bleu, écriture bleue | bouteilles | T | photo 02/25, OSM 07/26 |
 | s -46 à -41 | 5 | thé | Les Thés d'Émilie | Les Thés de Rosalie | store rouge brique `#8f3b31` | boîtes | E | photo 02/25, OSM 07/25 |
 | s -34 à -20 | 14 | chaussures | Bocage | Bosquet | angle arrondi blanc, bandes de néon jaunes, glaces | souliers sur gradins | E | photo 02/25, OSM 07/26 |
 | s -34 à -26 | 8 | banque | BRED | Banque | blanc, vert d'eau | aucune | T | OSM 09/26 |
 | **Nord, entre les magasins** | | | | | | | | |
 | s 179–194 | 15 | pâtisserie | Michalak | Pâtisserie Mirliton | pierre, porte sculptée | gâteaux | T | OSM 12/26 |
-| s 195–216 | 21 | mode | Zara | Zahara | pierre à hauts jours noirs, petites capitales blanches à empattements | mannequins, lumière orangée | P | photo 02/25, OSM 09/26 |
+| s 195–216 | 21 | mode | Zara | Zarabelle | pierre à hauts jours noirs, petites capitales blanches à empattements | mannequins, lumière orangée | P | photo 02/25, OSM 09/26 |
 | s 216–230 | 14 | mode | Mango | Manguier | pierre grise, capitales blanches larges | mannequins | E | photo 02/25, OSM 09/26 |
 | **Sud (x 14,6)** | | | | | | | | |
 | s -52 à -42 | 10 | voyages | EluxTravel | Voyages Alizé | noir `#271f1d`, capitales blanches | affiches | T | photo 02/25, OSM 04/25 |
 | s -40 à -28 | 12 | immeuble ancien à enseigne gravée | Aux Tortues | Aux Hirondelles | arc de pierre sculpté, lettres gravées | grille | T | photo 07/25 |
 | s -24 à -12 | 12 | boulangerie | Paul | Paulino | boiserie noire, store noir, capitales blanches à empattements | pains, viennoiseries | E | OSM 09/26, façade vue rue du Havre |
-| s 10 à 34 | 24 | sport | JD Sports | JV Sports | angle de deux niveaux, montants noirs, traits de néon jaune vif, lettres blanches | mur de chaussures | P | photo 02/25, OSM 07/26 |
+| s 10 à 34 | 24 | sport | JD Sports | Jadis Sports | angle de deux niveaux, montants noirs, traits de néon jaune vif, lettres blanches | mur de chaussures | P | photo 02/25, OSM 07/26 |
 | s 72–82 | 10 | jouets | Pop Mart | Pop Martin | non vue, charte : rouge et blanc | figurines rondes | P | OSM 09/26 |
 | s 90–165 | 75 | en travaux | — | — | hauts jours noirs entre piliers de pierre | aucune | T | photo 02/25 |
 | s 172–182 | 10 | mode | & Other Stories | & Other Tales | non vue | mannequins | T | OSM 01/26 |

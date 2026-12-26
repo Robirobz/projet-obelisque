@@ -108,14 +108,15 @@ export function placer(noms: readonly Nom[], v: Vue, large: (n: Nom) => number, 
   const nommer = (nom: Nom, s = 0, r?: Pt): void => {
     const [x, y] = r ?? [nom.p[0] * k, -nom.p[1] * k], w = large(nom), h = corps(nom) * 0.62, a = avant.get(nom)?.c, d = r ? ROND + 4 : nom.demi * k + 6;
     const boite = (c: number): number[] => { const X = c === 1 ? x + d : c === 2 ? x - d - w : x - w / 2, Y = c === 3 ? y + d : c === 4 ? y - d - 2 * h : y - h; return [X, Y, X + w, Y + 2 * h]; };
-    // 2 px de plus pour prendre une place que pour la garder
-    const va = ([X, Y, Z, T]: number[], q: number, m = a === undefined || q === a ? 0 : 2) => libre([X - m, Y - m / 2, Z + m, T + m / 2], 5);
+    // 3 px de plus pour prendre une place que pour la garder
+    const va = ([X, Y, Z, T]: number[], q: number, m = a === undefined || q === a ? 0 : 3) => libre([X - m, Y - m / 2, Z + m, T + m / 2], 5);
     let c = -1, mieux = Infinity;
     for (const q of nom.gris || (!r && nom.demi * k > w * (a === 0 ? 0.2 : 0.22) && va(boite(0), 0)) ? [0] : [1, 2, 3, 4]) {
       const b = boite(q), m = va(b, q) ? cache(b) - (q === a ? 9 : 0) : Infinity; if (m < mieux) { mieux = m; c = q; }
     }
-    if (c < 0 && !r) return;
-    avant.set(nom, { c, s }); const b = c < 0 ? [x, y, x, y] : boite(c); if (c >= 0) pris.push(b);
+    // un nom sans place le note aussi : sans cela il revenait sans marge, et clignotait avec ses voisins sous un doigt qui tremble
+    avant.set(nom, { c, s }); if (c < 0 && !r) return;
+    const b = c < 0 ? [x, y, x, y] : boite(c); if (c >= 0) pris.push(b);
     out.push({ nom, x: b[0], y: (b[1] + b[3]) / 2, w: b[2] - b[0], c, r });
   };
   if (gens[0]) prendre(gens[0][0], gens[0][1], FLECHE - 3);
