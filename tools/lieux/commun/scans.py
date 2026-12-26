@@ -20,6 +20,7 @@ import zlib
 import numpy as np
 
 ICI = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scans')
+MODELEES = os.path.join(os.path.dirname(ICI), 'figures')                                 # figures d'origine de `figures.py`, même format, aucun scan
 HAUT_MAX, NIVEAUX = 2.85, (1200, 250)
 # haut : axe vertical du fichier ; cap : degrés à tourner pour que la figure regarde vers x ; taille : hauteur réelle (m) après recadrage ;
 # soin : au-dessus de cette fraction de la hauteur (la tête), l'erreur compte tant de fois plus ; niveaux : comptes de triangles ;
@@ -227,20 +228,41 @@ def habiller(V, T, S, NS):
 
 
 # ---------------------------------------------------------------------------------------------- donnée rangée
-def fabriquer(nom, chemin):
-    o = OEUVRES[nom]; V, T = dresser(*lire(chemin), o); brut = len(T); S, NS = semer(V, T, 160000, normales(V, T)); NS /= np.maximum(np.linalg.norm(NS, axis=1), 1e-9)[:, None]
+def fabriquer(nom, chemin): V, T = dresser(*lire(chemin), OEUVRES[nom]); return ranger(nom, V, T, OEUVRES[nom])
+
+
+def ranger(nom, V, T, o, dossier=ICI):
+    """Réduit une figure dressée aux deux niveaux de `o`, l'habille (normales, occlusion) et l'écrit dans <dossier>/<nom>.json."""
+    brut = len(T); S, NS = semer(V, T, 160000, normales(V, T)); NS /= np.maximum(np.linalg.norm(NS, axis=1), 1e-9)[:, None]
     W = grille(V, T, 14000); d = dict(nom=nom, brut=brut, niveaux=[])
     for vise in o.get('niveaux', NIVEAUX):
         W = reduire(*W, vise, o.get('soin', (2.0, 1.0))); v, t = W; v = v * [1, 1, V[:, 2].max() / v[:, 2].max()]; n, a = habiller(v, t, S, NS); ech = float(np.abs(v).max() / 32767)
         code = lambda x, ty: base64.b64encode(zlib.compress(x.astype(ty).tobytes(), 9)).decode()
         d['niveaux'].append(dict(sommets=len(v), triangles=len(t), pas=ech, p=code(np.round(v / ech), '<i2'), n=code(np.round(n * 127), 'i1'), o=code(np.round(np.clip(a, 0, 1) * 255), 'u1'), i=code(t, '<u2')))
-    json.dump(d, open(os.path.join(ICI, nom + '.json'), 'w'), separators=(',', ':')); return (V, T), d
+    json.dump(d, open(os.path.join(dossier, nom + '.json'), 'w'), separators=(',', ':')); return (V, T), d
+
+
+def suite(T):
+    """Triangles rangés de voisin en voisin, et l'ordre des sommets qui en sort : le même maillage, qui se comprime mieux. Rend (triangles renumérotés, ordre)."""
+    par = {}
+    for i, t in enumerate(T.tolist()):
+        for s in t: par.setdefault(s, []).append(i)
+    L, reste, sortie, num = T.tolist(), set(range(len(T))), [], {}
+    while reste:
+        file = [min(reste)]
+        while file:
+            i = file.pop()
+            if i not in reste: continue
+            reste.discard(i); t = L[i]; k = next((k for k in range(3) if t[k] not in num), 0); t = t[(k + 1) % 3:] + t[:(k + 1) % 3]
+            for s in t: num.setdefault(s, len(num))
+            sortie.append([num[s] for s in t]); v = sorted({j for s in t for j in par[s] if j in reste}, key=lambda j: (-sum(s in num for s in L[j]), -max(num.get(s, -1) for s in L[j]))); file += v[::-1]
+    return np.array(sortie), np.array(sorted(num, key=num.get))
 
 
 def charger(nom, niveau=0):
-    """(positions, normales, occlusion, triangles) d'une œuvre réduite, dans son repère et en mètres."""
-    d = json.load(open(os.path.join(ICI, nom + '.json')))['niveaux'][niveau]; lu = lambda k, ty: np.frombuffer(zlib.decompress(base64.b64decode(d[k])), ty)
-    return lu('p', '<i2').reshape(-1, 3) * d['pas'], lu('n', 'i1').reshape(-1, 3) / 127.0, lu('o', 'u1') / 255.0, lu('i', '<u2').reshape(-1, 3).astype(int)
+    """(positions, normales, occlusion, triangles) d'une œuvre réduite, dans son repère et en mètres, sommets et triangles rangés par `suite`."""
+    d = json.load(open(next(f for f in (os.path.join(q, nom + '.json') for q in (ICI, MODELEES)) if os.path.exists(f))))['niveaux'][niveau]; lu = lambda k, ty: np.frombuffer(zlib.decompress(base64.b64decode(d[k])), ty)
+    T, o = suite(lu('i', '<u2').reshape(-1, 3).astype(int)); return (lu('p', '<i2').reshape(-1, 3) * d['pas'])[o], lu('n', 'i1').reshape(-1, 3)[o] / 127.0, lu('o', 'u1')[o] / 255.0, T
 
 
 def echelle(nom):

@@ -132,12 +132,31 @@ def saillies(T, a, b, n, L):
         T.plan([(*A, z0), (*B, z0), (*B, z1), (*A, z1)], (222, 208, 178), (*n, 0)); T.plan([(*a, z1), (*b, z1), (*B, z1), (*A, z1)], (222, 208, 178), (0, 0, 1)); T.plan([(*a, z0 - e * 0.5), (*b, z0 - e * 0.5), (*B, z0), (*A, z0)], (176, 160, 130), (n[0], n[1], -1.2), 0.8)
 
 
+PROCHE_Y = 125.0                                                                         # façades longées à pied (nord) : relief en volume ; les autres restent à plat
+
+
+def travees(T, a, b, n, z1=7.15):
+    """Rez-de-chaussée en volume : entre les piles saillantes de 40 cm, chaque baie est au fond d'un renfoncement ; socle, imposte et clé en relief."""
+    L = math.dist(a, b); nb = max(1, round(L / 4.6)); t = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); P = lambda s, e, z: (a[0] + t[0] * s + n[0] * e, a[1] + t[1] * s + n[1] * e, z); c, o = (218, 204, 172), (190, 174, 142); e = 0.4
+    for i in range(nb + 1):
+        s = L * i / nb; w0, w1 = max(0.0, s - 0.62), min(L, s + 0.62); T.plan([P(w0, e, 0), P(w1, e, 0), P(w1, e, z1), P(w0, e, z1)], c, (*n, 0))
+        for w, sg in ((w0, -1), (w1, 1)):
+            if 0 < w < L: T.plan([P(w, 0, 0), P(w, e, 0), P(w, e, z1), P(w, 0, z1)], o, (t[0] * sg, t[1] * sg, 0), 0.9)
+        for za, zb, d in ((0, 0.7, 0.12), (4.35, 4.65, 0.1)): T.plan([P(w0 - 0.06, e + d, za), P(w1 + 0.06, e + d, za), P(w1 + 0.06, e + d, zb), P(w0 - 0.06, e + d, zb)], (226, 212, 182), (*n, 0)); T.plan([P(w0 - 0.06, e, zb), P(w1 + 0.06, e, zb), P(w1 + 0.06, e + d, zb), P(w0 - 0.06, e + d, zb)], (226, 212, 182), (0, 0, 1))
+    T.plan([P(0, e, 6.5), P(L, e, 6.5), P(L, e, z1), P(0, e, z1)], c, (*n, 0), 1.02); T.plan([P(0, 0, 6.5), P(L, 0, 6.5), P(L, e, 6.5), P(0, e, 6.5)], o, (0, 0, -1), 0.7)
+    for i in range(nb):                                                                    # étage : appui et fronton de chaque fenêtre, en saillie
+        s = L * (i + 0.5) / nb; T.plan([P(s - 1.25, 0.34, 8.45), P(s + 1.25, 0.34, 8.45), P(s + 1.25, 0.34, 8.7), P(s - 1.25, 0.34, 8.7)], c, (*n, 0)); T.plan([P(s - 1.25, 0, 8.7), P(s + 1.25, 0, 8.7), P(s + 1.25, 0.34, 8.7), P(s - 1.25, 0.34, 8.7)], c, (0, 0, 1))
+        T.plan([P(s - 1.35, 0.36, 12.15), P(s + 1.35, 0.36, 12.15), P(s, 0.36, 12.95)], c, (*n, 0), 1.03); T.plan([P(s - 1.35, 0, 12.1), P(s + 1.35, 0, 12.1), P(s + 1.35, 0.36, 12.15), P(s - 1.35, 0.36, 12.15)], o, (0, 0, -1), 0.7)
+
+
 AILE = [('rdc', 7.6, 0), ('etage', 6.4, 0), ('attique', 5.6, 0), ('toit', 5.8, 1.9)]
 PAVILLON = [('rdc', 7.6, 0), ('noble', 6.4, 0), ('noble', 6.4, 0), ('attique', 5.6, 0)]
 
 
 def aile(T, G, a, b, n, r, fond=12.0):
-    z = front(G, a, b, n, AILE, r=r); saillies(T, a, b, n, [(7.15, 7.6, 0.32), (13.7, 14.0, 0.28), (19.0, 19.6, 0.7)]); d = (-n[0], -n[1]); q = lambda p, e: (p[0] + d[0] * e, p[1] + d[1] * e, z)
+    z = front(G, a, b, n, AILE, r=r); saillies(T, a, b, n, [(7.15, 7.6, 0.32), (13.7, 14.0, 0.28), (19.0, 19.6, 0.7)] if a[1] < PROCHE_Y else [(7.15, 7.6, 0.55), (13.7, 14.0, 0.28), (19.0, 19.6, 0.7)])
+    if a[1] > PROCHE_Y and n[1] < -0.5: travees(T, a, b, n)
+    d = (-n[0], -n[1]); q = lambda p, e: (p[0] + d[0] * e, p[1] + d[1] * e, z)
     T.plan([q(a, 1.9), q(b, 1.9), q(b, fond), q(a, fond)], (150, 154, 156), (0, 0, 1))
 
 
@@ -145,7 +164,8 @@ def pavillon(T, G, x0, x1, y0, y1, faces, r):
     """Pavillon d'angle : `faces` parmi 'o', 's', 'n', 'e' ; grand comble d'ardoise tronqué, lucarne sculptée par face, quatre souches."""
     C = {'s': ((x0, y0), (x1, y0), (0, -1)), 'n': ((x1, y1), (x0, y1), (0, 1)), 'o': ((x0, y1), (x0, y0), (-1, 0)), 'e': ((x1, y0), (x1, y1), (1, 0))}; z = 26.0; zf = 37.0; e = 4.6
     for f in faces:
-        a, b, n = C[f]; front(G, a, b, n, PAVILLON, r=r); saillies(T, a, b, n, [(7.15, 7.6, 0.35), (13.6, 14.0, 0.35), (20.0, 20.4, 0.35), (25.3, 26.0, 0.85)])
+        a, b, n = C[f]; front(G, a, b, n, PAVILLON, r=r); saillies(T, a, b, n, [(7.15, 7.6, 0.35), (13.6, 14.0, 0.35), (20.0, 20.4, 0.35), (25.3, 26.0, 0.85)] if a[1] < PROCHE_Y else [(7.15, 7.6, 0.55), (13.6, 14.0, 0.35), (20.0, 20.4, 0.35), (25.3, 26.0, 0.85)])
+        if a[1] > PROCHE_Y and n[1] < -0.5: travees(T, a, b, n)
         m = ((a[0] + b[0]) / 2 + n[0] * 0.05, (a[1] + b[1]) / 2 + n[1] * 0.05); t = ((b[0] - a[0]) / math.dist(a, b), (b[1] - a[1]) / math.dist(a, b)); p, q = [(m[0] + s * t[0] * 4.4, m[1] + s * t[1] * 4.4) for s in (-1, 1)]; case(G, 'lucarne', p, q, z, z + 10.2, n, 1.0)
         # retour de la lucarne vers le comble
         for w in (p, q): k = (w[0] - m[0]) * 0.72 + m[0], (w[1] - m[1]) * 0.72 + m[1]; sg = 1 if w is q else -1; T.plan([(*k, z), (k[0] - n[0] * 2.4, k[1] - n[1] * 2.4, z), (k[0] - n[0] * 2.4, k[1] - n[1] * 2.4, z + 5.4), (*k, z + 5.4)], (196, 182, 152), (t[0] * sg, t[1] * sg, 0))

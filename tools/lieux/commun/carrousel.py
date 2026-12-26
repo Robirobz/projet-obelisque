@@ -11,8 +11,10 @@ from PIL import Image, ImageDraw, ImageFilter
 
 import ailes_carrousel as AI
 import arc_carrousel as ARC
+import statues_carrousel as STA
 import zones_tuileries_feuil as FE
 import zones_tuileries_statues as ST
+from zones_tuileries_feuil import uv
 from copies import Moules, chaise_loin, modele
 from jardin import FONTE, GRAVIER, HERBE, PIERRE, PIERRE_B, VERT_B, Bassins, Volumes, arceaux, haie_basse, mur_balustre
 from mobilier_jardin import banc, chaise, chaise_basse, corbeille, urne, vase
@@ -52,7 +54,7 @@ def _grille(l, h):
     return np.asarray(im.resize((l, h), Image.BOX), float)
 
 
-def atlas(qualite=56):
+def atlas(qualite=52):
     a = np.zeros((H_AT, 1024, 4)); f = dict(lisiere=FE._lisiere, plafond=FE._plafond, mur=FE._mur, haie=FE._haie, fleurs=FE._fleurs, arceaux=FE._arceaux, grille=_grille, ailes=AI.peindre)
     for n, (y0, h, _) in BANDES.items():
         b = np.array(f[n](1024, h)); vide = b[..., 3] < 8
@@ -96,6 +98,13 @@ def _raccorder(feuille, nom, x0):
     feuille[k] = np.clip(np.round((g[i] * (1 - f) + g[i + 1] * f) * p + feuille[k] * (1 - p)), 0, 255).astype(np.uint8)
 
 
+def _tenir(a, marge):
+    """Clarté allégée : une valeur est tenue le long de sa ligne tant que la vraie n'en est pas à plus de `marge` sur 255 ; ni palier ni bande régulière à l'œil, un tiers d'octets en moins."""
+    r = a.astype(int); t = r[:, 0].copy()
+    for i in range(r.shape[1]): t = np.where(np.abs(r[:, i] - t) > marge, r[:, i], t); r[:, i] = t
+    return r.astype(np.uint8)
+
+
 def _massif(solide, g):
     """Solide d'un massif : ses bandes d'un mètre, celles de mêmes bornes réunies ; en travers s'il est plus haut que large."""
     droit = np.ptp([p[0] for p in g]) >= np.ptp([p[1] for p in g]); q = g if droit else [(y, x) for x, y in g]; x0, x1 = min(p[0] for p in q), max(p[0] for p in q); n = max(1, round(x1 - x0)); pas = (x1 - x0) / n; r = []
@@ -103,6 +112,29 @@ def _massif(solide, g):
         if r and abs(r[-1][1] + pas / 2 - xm) < 0.01 and abs(r[-1][2] - a) < 0.25 and abs(r[-1][3] - b) < 0.25: r[-1][1] = xm + pas / 2
         else: r.append([xm - pas / 2, xm + pas / 2, a, b])
     for u0, u1, a, b in r: v = ((u0 + u1) / 2, (a + b) / 2, (u1 - u0) / 2, (b - a) / 2); solide(*(v if droit else (v[1], v[0], v[3], v[2])), 'zone-massif', 0.6)
+
+
+class Ifs:
+    """Haies d'ifs taillées net, pour `haie_basse` : flancs et dessus pleins sans frange, bouts fermés aux passages (`bouts`)."""
+    def __init__(self, G, bouts): self.G, self.bouts = G, bouts
+
+    def haie(self, a, b, e, h):
+        L = math.dist(a, b); t = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); n = (t[1], -t[0]); q = math.hypot(*VERS_SOLEIL[:2]); P = lambda p, s: (p[0] + n[0] * e * s, p[1] + n[1] * e * s)
+        for p, r_, m in ((P(a, 1), P(b, 1), n), (P(b, -1), P(a, -1), (-n[0], -n[1])), *(((P(b, 1), P(b, -1), t), (P(a, -1), P(a, 1), (-t[0], -t[1]))) if self.bouts else ())):
+            k = 0.46 + 0.66 * max(0.0, (m[0] * VERS_SOLEIL[0] + m[1] * VERS_SOLEIL[1]) / q); self.G.bande(p, r_, 0, h, 'haie', [k * 0.94, k, k * 0.86], (*m, 0), u0=a[0] + a[1], t1=0.82)
+        self.G.face([(*P(a, 1), h), (*P(b, 1), h), (*P(b, -1), h), (*P(a, -1), h)], (0, 0, 1), color=[[1.12, 1.2, 0.9]] * 4, uv=[uv('haie', 0, 0.08), uv('haie', L, 0.08), uv('haie', L, 0.5), uv('haie', 0, 0.5)])
+
+
+def _coeur(G, g):
+    """Cœur d'un grand massif : des rangs de fleurs en travers, tous les 1,6 m, en dents de scie pour qu'aucune vue ne file entre eux."""
+    droit = np.ptp([p[0] for p in g]) >= np.ptp([p[1] for p in g]); q = g if droit else [(y, x) for x, y in g]; x0, x1 = min(p[0] for p in q) + 1.4, max(p[0] for p in q) - 1.2
+    for i, (xm, a, b) in enumerate(bandes(q, 1.6, x0, x1) if x1 > x0 else ()):
+        if b - a < 2.2: continue
+        P = [(xm + 0.75 * (-1) ** i, a), (xm - 0.75 * (-1) ** i, b)]
+        for j, v in ((0, 0.15), (1, -0.15)):                                              # chaque bout rentre jusqu'à 0,8 m du bord, quel que soit le biais du massif
+            while a < P[j][1] + v < b and not all(dedans(q, P[j][0] + e, P[j][1] + f) for e, f in ((0, 0), (0.8, 0), (-0.8, 0), (0, 0.8), (0, -0.8))): P[j] = (P[j][0], P[j][1] + v)
+        if P[1][1] - P[0][1] < 0.8: continue
+        P = P if droit else [(y, x) for x, y in P]; k = 0.94 + 0.08 * (i % 3); G.bande(*P, 0, 1.02 + 0.12 * (i % 2), 'fleurs', [1.12 * k, 1.08 * k, 0.98 * k], u0=i * 3.7 + a, dos=[1.0 * k, 0.95 * k, 0.86 * k])
 
 
 def _perron(T, sol, uv, solide, s):
@@ -190,13 +222,14 @@ def construire(nom, fiche):
                 if L < 6: continue
                 s = 1 if aire_s(g) > 0 else -1; n = (-(b[1] - a[1]) / L * s * 1.3, (b[0] - a[0]) / L * s * 1.3); u = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); p, q = (a[0] + n[0] + u[0] * 1.2, a[1] + n[1] + u[1] * 1.2), (b[0] + n[0] - u[0] * 1.2, b[1] + n[1] - u[1] * 1.2)
                 if dedans(g, *p) and dedans(g, *q): G.bande(p, q, 0, 1.0, 'fleurs', [1.16, 1.1, 1.0], u0=a[0] * 1.7 + a[1], dos=[0.95, 0.9, 0.82])
+        if abs(aire_s(g)) > 12: _coeur(G, g)
         if min(g, key=lambda p: -p[0])[0] > X_DEB: _massif(solide, g)
     _muret(T, solide, [(a, b) for e in d['murs'] if 660 < centre(e)[0] < 720 and abs(centre(e)[1]) < 118 for g in [net(geo(e))] for a, b in zip(g, g[1:])], 0.5)
     n_haies = 0
     for e in d['haies']:
         g = net(geo(e))
         if not (800 < centre(e)[0] < 1003 and max(abs(p[1]) for p in g) < 112 and max(p[0] for p in g) < 1003): continue
-        eventail = centre(e)[0] < 925 and abs(centre(e)[1]) < 101 and len(g) == 2; segs = list(zip(g, g[1:] + (g[:1] if 's' in e else []))); haie_basse(G, solide, segs, 's' in e, 0.42 if eventail else 0.36, 1.25 if eventail else 1.0); n_haies += 1
+        eventail = centre(e)[0] < 925 and abs(centre(e)[1]) < 101 and len(g) == 2; segs = list(zip(g, g[1:] + (g[:1] if 's' in e else []))); haie_basse(Ifs(G, 's' not in e), solide, segs, 's' in e, 0.42 if eventail else 0.36, 1.25 if eventail else 1.0); n_haies += 1
         for p in g if 's' in e else g[1:-1]: solide(*p, 0.4, 0.4, 'zone-haie', 1.0)
     ifs = []
     for y in (-6.3, 7.3):                                                                # ifs taillés de l'axe : la suite de ceux du bout du jardin (x 598,5 à 614,5)
@@ -215,10 +248,14 @@ def construire(nom, fiche):
         pris.append((x, y, ray)); solide(x, y, *(boite or (ray, ray)), tag, z)
         if ombre: ombres_obj.append(('b', x, y) + tuple(ombre))
         if genre: mobilier.append([genre, round(x, 2), round(y, 2), round(rot, 2)] + ([note] if note else []))
+    statues = STA.cuire(T, F)                                                             # vraies œuvres et figures modelées, sur leurs socles
+    for n_, x, y, a, z0, hl, ht, haut in statues:
+        pris.append((x, y, max(hl, ht))); solide(x, y, hl, ht, 'zone-statue', round(haut, 1), math.cos(a), math.sin(a)); mobilier.append(['statue', round(x, 2), round(y, 2), round(a, 2), n_])
+        ca, sa = abs(math.cos(a)), abs(math.sin(a)); w = (hl * ca + ht * sa, hl * sa + ht * ca); ombres_obj += [('b', x, y, w[0], w[1], z0, 0.85), ('b', x, y, w[0] * 0.6, w[1] * 0.6, haut, 0.8)]
     k = 0
-    for o in d['oeuvres']:                                                                # les vases sans nom du tour du bassin ; les statues nommées viendront à l'étape des œuvres
+    for o in d['oeuvres']:                                                                # les vases sans nom
         x, y = centre(o)
-        if o.get('name') or not (610 < x < 720 and abs(y) < 60): continue
+        if o.get('name') or not (610 < x < 720 and abs(y) < 120) or any(math.dist((x, y), q[:2]) < 1.5 for q in STA.OEUVRES.values()): continue
         k += 1; poser('urne' if k % 2 else 'vase', x, y, 0.0, 0.55, 2.4, 'zone-statue', ombre=(0.45, 0.45, 2.3, 0.85), genre='statue', note='urne' if k % 2 else 'vase')
     for e in d['lampes']:
         x, y = centre(e)
@@ -289,7 +326,7 @@ def construire(nom, fiche):
     plein = np.clip(Fe.part(EA.bords, 1) + pel + fl + (Fe.y < Y_SUD - 0.3) + (Fe.y > Y_NORD) * (Fe.x < 787), 0, 1); Fe.peindre(np.clip(flou(plein, 2.2) * 2.4, 0, 1) * (1 - plein), (158, 146, 120), 0.5)
     raies = 1 + np.where(Fe.x < 800, 0.05, 0.012) * np.sign(np.sin(Fe.y * math.pi / 1.6)); Fe.rgb += (np.asarray(HERBE, float)[None, None, :] * raies[..., None] * (1 + 0.10 * (nappe(6.0, 77) - 0.5))[..., None] - Fe.rgb) * pel[..., None]; Fe.peindre(fl, (88, 112, 62))
     Fe.peindre(pied * pel, (96, 104, 58), 0.7); Fe.masque[(pel + fl) > 0.5] = (0, 0, 255, 0)
-    semis = r.rand(Fe.H, Fe.W); teintes = np.array([(214, 120, 150), (232, 226, 214), (150, 110, 180), (226, 196, 80)], float)
+    semis = r.rand(Fe.H, Fe.W); teintes = np.array([(128, 92, 84), (138, 142, 104), (104, 96, 98), (142, 136, 66)], float)
     for i in range(4): m = (fl > 0.6) & (semis > 0.62 + 0.095 * i) & (semis <= 0.62 + 0.095 * (i + 1)); Fe.rgb[m] = teintes[i]
     # rampe : dalles pâles, un filet d'ombre par marche des deux côtés ; bande de granit devant ; dallage de l'arc
     def dalles(x0, y0, x1, y1, c, pas=None):
@@ -312,7 +349,7 @@ def construire(nom, fiche):
             for i in range(n): u = -l + (i + 0.5) * 2 * l / n; haies_o.append(('b', q['x'] + tv[0] * u, q['y'] + tv[1] * u, e + abs(tv[0]) * 0.35, e + abs(tv[1]) * 0.35, q['z'], 0.8))
     Fe.ombres_mobilier(ombres_obj + haies_o); Fe.rgb *= 1 + flou(Fe.ombre, 7)[..., None] * np.array([0.09, 0.02, -0.12]); Fe.ombre = np.round(Fe.ombre * 24) / 24
     hors = (Fe.x > X_FIN + 6); Fe.rgb[hors] = GRAVIER; Fe.ombre[hors] = 0
-    plein, demi, masq = Fe.plans(); _raccorder(plein, 'sol', Fe.X0); _raccorder(demi, 'sol-c', Fe.X0); plein[..., 0] = np.minimum(255, plein[..., 0] // 5 * 5 + 2); plein[..., 1] = np.minimum(255, (plein[..., 1].astype(int) + 8) // 16 * 16); masq = np.asarray(Image.fromarray(masq, 'RGBA').resize((Fe.W // 4, Fe.H // 4), Image.NEAREST))
+    plein, demi, masq = Fe.plans(); _raccorder(plein, 'sol', Fe.X0); _raccorder(demi, 'sol-c', Fe.X0); demi = _tenir(demi, 3); plein[..., 0] = _tenir(plein[..., 0], 6); plein[..., 1] = np.minimum(255, (_tenir(plein[..., 1], 9).astype(int) + 8) // 16 * 16); masq = np.asarray(Image.fromarray(masq, 'RGBA').resize((Fe.W // 4, Fe.H // 4), Image.NEAREST))
     if os.environ.get('APERCU'):
         vue = np.clip(Fe.rgb, 0, 255) * (1 - 0.62 * Fe.ombre[..., None]); im = Image.fromarray(vue.astype(np.uint8)); dr = ImageDraw.Draw(im)
         for a, b, c, e in AIRE: dr.rectangle([Fe.px(a, b), Fe.px(c, e)], outline=(40, 60, 220))
@@ -335,16 +372,23 @@ def construire(nom, fiche):
                dict(nom='carrousel-jet', mat='nappe-eau', m=EA.jet, ordre=1), dict(nom='carrousel-arc', mat='z-arc', m=arc_s), dict(nom='carrousel-arc-dos', mat='z-arc-dos', m=arc_o)] + modeles
     for i, n in enumerate(('oeuvres-arc', 'oeuvres-arc-loin')): mailles.append(dict(nom=n, mat='z-statue', m=ARC.oeuvres(i), modele=True))
     inst.append(dict(nom='i-oeuvres-arc', modele='oeuvres-arc', mat='z-statue', poses=[ARC.CENTRE[0], ARC.Z_BAS, -ARC.CENTRE[1], 0.0, ARC.ECH], niveaux=[['oeuvres-arc-loin', P_ARC]]))
+    for n_, (x, y, cap, _, _, z0) in STA.OEUVRES.items():
+        mailles.append(dict(nom='fig-' + n_, mat='z-statue', m=STA.modele_fin(n_), modele=True)); inst.append(dict(nom='i-fig-' + n_, modele='fig-' + n_, mat='z-statue', poses=[x, z0, -y, math.radians(cap), STA.echelle(n_)], niveaux=[['', STA.PORTEE]]))
     for n in ('tronc', 'chaise', 'candelabre'):
         if poses[n]: inst.append(dict(nom='i-' + n, modele=n, mat=next(m['mat'] for m in modeles if m['nom'] == n), poses=poses[n], niveaux=NIVEAUX.get(n), tons=[0.85, 1.6] if n == 'tronc' else None))
-    PAS, FIN = {'position': 512, 'normal': 128, 'uv': 8192, 'color': 256, 'aFen': 1}, {'position': 64, 'normal': 128, 'uv': 2048, 'color': 64}
+    PAS, FIN = {'position': 512, 'normal': 128, 'uv': 8192, 'color': 256, 'aFen': 1}, {'position': 64, 'normal': 128, 'uv': 2048, 'color': 64}; FIG = {'position': 256, 'normal': 32, 'color': 64}
     for e in mailles:
-        e['plans'] = 1; pf = FIN if e['mat'] == 'z-ajoure' else PAS
+        e['plans'] = 1; pf = FIN if e['mat'] == 'z-ajoure' else FIG if e['mat'] == 'z-statue' else PAS
         for n_, v in e['m'].a.items(): e['m'].a[n_] = (np.round(np.asarray(v) * pf[n_]) / pf[n_]).tolist()
+    # B838 : le fondu devant la caméra garde ce qui est à moins de 8 mm du sol (`DEVANT.ras`) ; le pied d'un mur effacé y laissait un pointillé clair d'un pixel
+    for m in (arc_s, arc_o): m.a['position'][1::3] = [max(v, STA.PIED) for v in m.a['position'][1::3]]
     for i in inst: i['poses'] = (np.round(np.asarray(i['poses']) * 256) / 256).tolist()
     textures = [dict(nom='sol', l=Fe.W, h=Fe.H, c=2, data=plein.tobytes(), plans=1, rep=1, aniso=8), dict(nom='sol-c', l=Fe.W // 2, h=Fe.H // 2, c=2, data=demi.tobytes(), plans=1, rep=1, aniso=4), dict(nom='sol-m', l=Fe.W // 4, h=Fe.H // 4, c=4, data=masq.tobytes(), plans=1, rep=1, aniso=1),
                 dict(nom='atlas', l=1024, h=H_AT, c=0, data=atlas(), rep=1, aniso=4, srgb=1, type='image/webp'), dict(nom='grain', l=256, h=256, c=1, data=ST.grain(), rep=1, aniso=2)] + ARC.textures()
     mats = [dict(nom='z-statue', base='bois-arbre', tex={'uEcorce': 'grain'}), dict(nom='z-ajoure', base='ajoure', tex={'map': 'atlas'}), dict(nom='z-sol', base='sol', tex={'map': 'sol', 'groundC': 'sol-c', 'matMask': 'sol-m'}, sel=SEL), dict(nom='z-eau', base='eau-bassin', tex={}, coul=[round(v, 4) for v in lin((70, 92, 78))], opac=0.38)] + ARC.mats()
     boites = [[round((a + c) / 2, 2), round((b + e) / 2, 2), round((c - a) / 2, 2), round((e - b) / 2, 2)] for a, b, c, e in AIRE]
-    vie = {'gens': [], 'garees': [], 'mobilier': mobilier, 'pelouses': [[[round(x, 1), round(y, 1)] for x, y in p] for p in ouest + est + fleurs if len(p) > 2]}
+    gens = []                                                                             # des visiteurs devant les œuvres du jardin du Carrousel et de l'arc, le regard dessus
+    for i, (n_, x, y, a, _, hl, ht, _) in enumerate(q for q in statues if q[1] > 800):
+        for j in range(1 + i % 3): b = a + (j - 0.6) * 0.55 + 0.2 * (i % 2); e = max(hl, ht) + 1.5 + 0.5 * ((i + j) % 3); gens.append([round(x + e * math.cos(b), 2), round(y + e * math.sin(b), 2), round((b + math.pi) % (2 * math.pi), 2)])
+    vie = {'gens': gens, 'garees': [], 'mobilier': mobilier, 'pelouses': [[[round(x, 1), round(y, 1)] for x, y in p] for p in ouest + est + fleurs if len(p) > 2]}
     return {'aire': boites, 'solides': solides, 'trottoirs': []}, vie, mailles, textures, mats, {'arbres': len(arbres), 'haies': n_haies, 'solides': len(solides)}, inst

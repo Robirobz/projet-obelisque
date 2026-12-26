@@ -49,6 +49,9 @@ describe('chaque règle échoue sur une copie abîmée', () => {
   });
   it('budgets : poids, triangles, appels, textures, attributs', () => {
     echoue({ ...K, d: K.d, cat: { ...K.cat, octetsMax: 1000 } }, 'budget-octets');
+    // un lieu ne s'accorde pas plus que la limite commune, ni sur le fichier ni sur ce qui se télécharge
+    echoue({ ...paquet(K, { octets: 2_097_153 }), cat: { ...K.cat, octetsMax: 3_000_000 } }, 'budget-octets');
+    echoue(paquet(K, { gzip: 1_600_001 }), 'budget-octets');
     const m = K.paquet.mailles.find(q => q.mat === 'vcFlat');
     echoue(paquet(K, { mailles: [...K.paquet.mailles, { ...m, tri: 60_000 }] }), 'budget-triangles');
     echoue(paquet(K, { mailles: [...K.paquet.mailles, ...Array(20).fill({ ...m, tri: 0 })] }), 'budget-appels');
