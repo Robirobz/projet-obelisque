@@ -36,3 +36,6 @@ Distance : au-delà de x 1 395 on dépasse **1 400 m** (bout du quai au pont des
 
 ## À reconnaître
 1. Les arcades sans fin de Rivoli. 2. La longue façade du palais côté Seine. 3. Le parapet aux boîtes vertes et la Seine. 4. Les ponts en arches.
+
+## Rive gauche et ponts, d'après photos (T503, 26 déc.)
+[P] Panoramax (identifiants) : Orsay de face `7e324039`, de près `d7136d62` et `24c32619` ; Légion d'honneur `1bf395ce` ; Institut `7fc7c26b`, `529c2ebb` ; Caisse des dépôts `2f752cc2` ; quai Voltaire `603f474c`, `d848df1d` ; Flore `2abf7e2c`, `a7237235` ; tête du pont du Carrousel `c3c87e50` ; pont Royal vu de l'est `603f474c`. Position, hauteurs et teintes : `docs/lieux/louvre.md`, « État des quais ».

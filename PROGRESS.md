@@ -7207,6 +7207,24 @@ Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à 
 - **Sculptures.** Modelées par code (corps MakeHuman CC0) : quatre figures de Petitot, Flore, la France, deux hommes couchés, le génie à cheval, un lion. Un trône à arêtes vives a remplacé un bloc arrondi qui faisait des coussins.
 - **Contrôles.** `lieu.mjs` vert pour les deux ; `t503.test.mjs`. Vues de jour en rendu logiciel ; temps d'image, nuit et iPhone non vérifiés.
 - **Sources.** OpenStreetMap et Ville de Paris (ODbL). Deux photos regardées, non reprises (CC BY 2.0, CC BY-SA 3.0) ; Commons a refusé cinq appels (429) : pas d'autres photos, donc les reliefs de Carpeaux sont faits de mémoire, pas d'après photo.
+## T503 : quais du Louvre, étape 2 (26 déc., builder-visual)
+
+- **Photos.** Commons a répondu 429 aux quatre premiers appels : arrêté, pas réessayé. Panoramax, sans compte : une vingtaine de vues à 360° (licence ouverte et CC BY-SA 4.0, 2024 et 2025), recadrées vers l'édifice ; aucun pixel repris. Pas de vue proche du relief de Carpeaux, ni de péniche.
+- **Ce qui rendait le côté Seine faux** : une eau turquoise sans reflet de berge, 2,6 m sous la rue. Avec le vrai niveau (-6,5 m), les arches des ponts retrouvent leur hauteur. La pente (3,9 m en 220 m) évite un saut à l'ouverture du lieu ; le fleuve de la place la porte aussi.
+- **Orsay du lointain** : une autre session redessine le sud de la place, `lointain.ts` n'est donc pas modifié. `rive-loin.ts` replie dans la liste d'indices les triangles du rectangle au changement d'état, une fois, sans appel de dessin.
+- **Bouquinistes** : l'ancien modèle (deux niveaux, couleurs unies) devient des faces dans le mur du lieu, avec huit images dessinées (bois passé, dos de livres, estampes sans texte) : un appel de moins.
+- **Ponts.** Chaussée au niveau du quai, montée de 1,1 m (Royal) et 0,8 m (Carrousel) au milieu ; arches de naissance -6,25 et -5,6 à clef -0,6 ; becs sous le parapet. Parapets et trottoirs dans la pierre de l'atlas. Les vraies pentes ne sont pas relevées.
+- **Flore** : l'étape 1 réemployait la travée du Louvre ; nouvelle case `flore` (5,5 sur 23,8 m), pilastres et corniches en vraie saillie, comble de 23,8 à 33,4 m, souches à 39,7 et 42,7 m.
+- **Mesures** (`node test/lieu.mjs quai galerie --json`, plafonds 60 000 triangles, 40 appels, 2 097 152 octets) :
+
+| Lieu | Octets | Téléchargés | Triangles au pire | Appels | Textures |
+|---|---|---|---|---|---|
+| `quai` v2 | 838 396 | 620 953 | 16 676 | 28 | 17,9 Mio |
+| `galerie` v2 | 1 357 228 | 1 011 668 | 44 446 | 33 | 17,9 Mio |
+
+- **Vu de la place** (sonde, six postes vers le sud et le sud-est, jour et nuit, `f3d1efa1` contre `t503c`) : même nombre d'appels partout (34 à 92), 28 triangles de moins, même nombre de programmes. La PR 260 seule comptait un appel de plus (un maillage vide compte : `rive-loin` a désormais une liste de matériaux sans groupe) et montrait une bande blanche sous le quai d'en face, à l'est de x = 412 : le pied du mur s'arrêtait avant le fleuve. L'essai du mur échoue sur l'ancien code (412,5 contre 700).
+- **Non mesuré** : temps d'image (aucune suite de rendu), dont le shader de la Seine, qui a un varying `vec4` de plus, aussi sur le fleuve de la place.
+
 ## T554 — Le Cercle national des armées, place Saint-Augustin (26 déc., builder-visual, branche locale `t554-cercle`)
 
 - Dessin, pièges, budgets : `docs/lieux/augustin.md`, T554 ; traits, cotes, sources, reste des notables : `docs/details-augustin.md`, « Édifices notables ».
@@ -7308,3 +7326,17 @@ Le détail, les raisons et les chiffres : `docs/lieux/opera.md`. Méthode de T55
 - **Trois appels à gagner à l'ouest** (41 après la première coupe) : pierre versée dans les volumes, feuilles lointaines de l'Opéra et de `augustin` versées avec celles d'ici.
 - **Seuils d'essai changés** : `t425` haussmann couvert 11 → 12,5 pour mille (mesuré 11,8 : les stores du Printanier ne sont plus dilués par l'est) ; `t530` compte six décors à l'ouest et quatre à l'est, chacun entre eux (l'atlas de l'est est rangé autrement) ; `t550-conduite`, étapes du chantier de `haussmann` 770 → 1980 et `opera` 1910 (compte relevé ; le chantier dure toujours 75 images, l'hypothèse d'avant ; le peuplement passe de 104 à 82 ms dans Node). Les autres essais lisent `opera`, ou les deux réunis (`boulevard()`, `blocs-zone.mjs`), sans changer de seuil.
 - **Carte** : les deux noms sont près de la porte, (186 ; 1070) et (235 ; 1082) : plus à l'est, « Opéra Garnier » ne tenait pas à l'ouverture sur les cinq écrans de l'essai.
+## T505 : le Louvre, passe de correction de la relecture 1 (26 déc., builder-visual)
+
+Paquets `carree`, `louvre`, `carrousel` en v4. Au pire, avant puis après : `carree` 48 921 → 49 085 triangles, 21 → 22 appels, 1 410 284 → 1 411 352 octets ; `louvre` 52 555 → 59 451, 40 → 40, 1 657 976 → 1 703 240, textures 23,2 → 23,3 Mio ; `carrousel` 55 528 → 59 825, 38 → 40, 2 027 520 → 2 086 736. Aucun programme de plus. Temps d'image non mesuré, rien vu sur un iPhone.
+
+- **Passage de l'Horloge.** Les coupes sombres de 15 m de large et 10 m de haut dépassaient aussi au premier étage (les deux rectangles noirs). À leur place un mur de pierre à 55 cm derrière celui du passage, dans un matériau `plein` (`MatZone`, `userData.devant = false`) : la caméra ouvre le premier, jamais le second. À l'ouest, le dos de la façade autour de la baie : le ciel passait par-dessus l'arche.
+- **Dôme de l'Horloge.** Profil, crête et cheminées écrits une fois (`DOME_HORLOGE`, `FAITE_HORLOGE`, `palais_louvre.py`), lus par `cour_carree.py` : sommet à 43,55 m des deux côtés ; `louvre.test.mjs` compare les deux paquets. Les souches ont quatre faces et le comble son versant arrière.
+- **Hommes illustres.** La cause des facettes n'était pas le nombre de triangles : `vcFlat` est un matériau à facettes. Ils passent, avec le cavalier, sur `z-statue` (bois de la place, lisse). Niveau lointain de 84 et 150 à 160 et 220 triangles, teinte de la façade.
+- **Murs à l'ombre de force.** `Palais.face` : un mur mis dans `dos` (renvoi × 2,75) mais tourné vers le soleil recevait les deux ; sa normale est détournée. Essai sur tous les murs `dos`.
+- **Quadrige.** Le scan, pris du sol, n'avait ni dos ni dessus. Remplacé par `quadrige.py` (même chaîne que `figures.py`) : 4 296 triangles de près, 1 192 au loin, passage à 62 m au lieu de 46. Les soldats et les reliefs restent ceux du scan.
+- **Jardin vu du Carrousel.** `vue_lointaine.jardin` reprend les triangles des bosquets et ramène leurs images aux rangs de l'atlas de `carrousel` ; `foire` dessine la roue et le grand huit depuis `foire_loin.json`, relevé des modules du jeu par un essai qui échoue si la foire change (`MAJ=1` le réécrit).
+- **Exception `raccord` de `carrousel`.** Les 13 tronçons faux sur 17 sont tous dans la cour Napoléon, à plus de 580 m de la porte ; le Louvre lointain de la place n'a ni terrasse ni pyramides. Le plafond reste 76,5 % au-delà et devient 0 en deçà (`des`, `maxAvant`) ; témoin : l'arc écarté de 3 m échoue.
+- **Bancs.** `lignesDe` accepte `banc-pierre` : 12 bancs, sans dossier. Ceux du Carrousel donnaient déjà leurs places ; l'essai aborde chacun des 52 de devant.
+- **Non corrigé : l'arbre (990 ; -60).** C'est l'ouverture commune à tout le jeu (`devant.ts`) : elle troue le tronc entre la caméra et le joueur, pas la couronne. Déplacer cet arbre n'aurait rien réglé pour les autres (B874).
+- Les nouveaux essais de `louvre.test.mjs` et de `siege.test.ts` ont été vus en échec sur l'ancien paquet et l'ancien `siege.ts`.

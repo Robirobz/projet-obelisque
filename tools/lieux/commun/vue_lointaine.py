@@ -3,13 +3,17 @@
 Les triangles sortent du paquet même du voisin, à leur place et avec leurs matériaux : à l'ouverture de la porte rien ne change de forme ni de
 teinte. Seuls ceux qu'on voit d'une des `poses` y sont, et ses images sont réduites `k` fois (de loin, un point d'image par pixel d'écran).
 Construire le voisin d'abord ; `loin-*`, `repli-*` et `porte*` du voisin ne sont jamais repris : deux constructions croisées se posent en un tour."""
-import io, math
+import io, json, math, os
 
 import numpy as np
 from PIL import Image
 
 import voisin as V
+from zones_tuileries_feuil import BANDES
 from zones_outils import Maille, trancher
+
+
+FE_BANDES = dict(BANDES)                                                             # celles du jardin : `carrousel` pose les siennes dans le module
 
 
 def _reduite(P, t, k, nom):
@@ -75,6 +79,52 @@ def obelisque():
     from jardin import Volumes
     m = Volumes(); m.bloc(-4.6, -4.6, 4.6, 4.6, 0, 1.0, (190, 186, 175), 'hsnoe'); m.bloc(-2.1, -2.1, 2.1, 2.1, 1.0, 5.7, (158, 153, 146), 'hsnoe')
     m.prisme(0, 0, 1.78, 1.08, 5.7, 27.7, 4, (196, 160, 134)); m.prisme(0, 0, 1.08, 0.02, 27.7, 29.6, 4, (222, 178, 78)); return m
+
+
+def foire(m):
+    """La grande roue et le haut du grand huit du jardin (`foire_loin.json`, relevé du jeu par `t505-foire-loin.test.mjs`), à deux faces, versés dans `m` : à 350 m et
+    plus, seul dépasse des bosquets ce qui est à plus de 5 m."""
+    d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'foire_loin.json'))); q = d['roue']; X, Y, Z, R, n = q['x'], q['y'], q['z'], q['r'], q['n']; creme, rouge, or_ = (245, 236, 214), (217, 36, 60), (240, 180, 41)
+    def lame(a, b, e, c, n_):
+        for s in (-1, 1): m.plan([tuple(p[i] + k * e[i] for i in range(3)) for p, k in ((a, -1), (b, -1), (b, 1), (a, 1))], c, tuple(s * v for v in n_))
+    P = lambda k, r: (X + r * math.sin(2 * math.pi * k / n), Y, Z - r * math.cos(2 * math.pi * k / n))
+    for k in range(n):
+        a, b = P(k, R), P(k + 1, R); lame(a, b, (0, 1.35, 0), creme, ((a[0] + b[0]) / 2 - X, 0, (a[2] + b[2]) / 2 - Z)); a, b = P(k, R - 1), P(k + 1, R - 1); u = ((a[0] + b[0]) / 2 - X, 0, (a[2] + b[2]) / 2 - Z); h = math.hypot(u[0], u[2]); lame(a, b, (u[0] / h * 0.9, 0, u[2] / h * 0.9), rouge, (0, 1, 0))
+        if k % 2 == 0: a = P(k, R - 1); w = ((a[2] - Z) / (R - 1) * 0.13, 0, -(a[0] - X) / (R - 1) * 0.13); lame((X, Y, Z), a, w, creme, (0, 1, 0))
+        a = P(k, R); m.bloc(a[0] - 0.95, Y - 0.75, a[0] + 0.95, Y + 0.75, a[2] - q['pend'], a[2] - q['pend'] + 0.85, creme, 'snoeb'); m.bloc(a[0] - 1.1, Y - 0.9, a[0] + 1.1, Y + 0.9, a[2] - 0.35, a[2], or_ if k % 2 else rouge, 'hsnoe')
+    for s in (-1, 1): [lame((X + c * 9, Y + s * 3, 0), (X, Y + s * 2.1, Z), (0.38, 0, 0), creme, (0, 1, 0)) for c in (-1, 1)]
+    for a, b in zip(d['voie'], d['voie'][1:] + d['voie'][:1]):
+        if max(a[2], b[2]) > 5: h = math.dist(a[:2], b[:2]) or 1.0; nx, ny = (b[1] - a[1]) / h, (a[0] - b[0]) / h; lame(a, b, (0, 0, 0.28), rouge, (nx, ny, 0)); lame(a, b, (nx * 0.6, ny * 0.6, 0), creme, (0, 0, 1))
+    for x, y, z in d['pieds']:
+        if z > 6: lame((x, y, 4), (x, y, z), (0.2, 0, 0), creme, (0, 1, 0)); lame((x, y, 4), (x, y, z), (0, 0.2, 0), creme, (1, 0, 0))
+    return m
+
+
+def jardin(poses, bandes, haut, m):
+    """Les bosquets taillés du jardin vus du Carrousel : leurs triangles mêmes, posés sur l'atlas d'ici (`bandes`, `haut` : ses rangs et sa hauteur ; mêmes images que là-bas) ;
+    murets et mobilier versés dans `m`. Rend la maille des feuillages."""
+    P = V.Paquet('tuileries'); L, T = [], []
+    for n in ('tuileries-feuillage', 'tuileries-feuillage-est', 'tuileries-pierre', 'tuileries-pierre-est', 'tuileries-mobilier-est'):
+        A, idx = P.maille(n); p = A['position'].astype(float); idx = idx.reshape(-1, 3); L.append((n, A, idx)); T.append(np.stack([p[:, 0], -p[:, 2], p[:, 1]], 1)[idx])
+    v = vus(np.concatenate(T), poses); o = 0; G = None; H0 = next(t['h'] for t in P.doc['tex'] if t['nom'] == 'atlas')
+    for n, A, idx in L:
+        g = idx[v[o:o + len(idx)] >= 1]; o += len(idx); feuille = 'feuillage' in n
+        if feuille:
+            y = A['uv'][g].mean(1)[:, 1] * H0; ici = np.zeros(len(g), int) - 1; noms = list(FE_BANDES)
+            for k, b in enumerate(noms): ici[(y >= FE_BANDES[b][0]) & (y < FE_BANDES[b][0] + FE_BANDES[b][1])] = k
+            garde = np.array([k >= 0 and noms[k] in bandes for k in ici]); g, ici = g[garde], ici[garde]
+        q = Maille({a: b.shape[1] for a, b in A.items()}); q.a = {a: b[g.reshape(-1)].reshape(-1).tolist() for a, b in A.items()}
+        if feuille:
+            uv = A['uv'][g].astype(float)
+            for k, b in enumerate(noms):
+                w = ici == k
+                if w.any(): y0, h, _ = FE_BANDES[b]; y1, h1, _ = bandes[b]; uv[w, :, 1] = (y1 + 1.5 + np.clip((uv[w, :, 1] * H0 - y0 - 1.5) / (h - 3), 0, 1) * (h1 - 3)) / haut
+            uv[..., 0] -= np.floor(uv[..., 0].min(1))[:, None]; q.a['uv'] = uv.reshape(-1).tolist()
+        # sommets communs réunis
+        M = np.concatenate([np.round(np.array(q.a[a]).reshape(-1, q.attrs[a]) * 2048) for a in q.a], 1); _, i, inv = np.unique(M, axis=0, return_index=True, return_inverse=True); q.a = {a: np.array(b).reshape(-1, q.attrs[a])[i].reshape(-1).tolist() for a, b in q.a.items()}; q.idx = [int(k) for k in inv.reshape(-1)]
+        if feuille: G = q if G is None else (V.joindre(G, q), G)[1]
+        else: V.joindre(m, q)
+    return G
 
 
 def porche(x, y, nx, ny, demi, haut):

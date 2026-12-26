@@ -33,7 +33,7 @@ H_PERRON, Y_RAMPE, Y_PERRON = 1.32, 3.0, 13.6
 GRILLE_X = 777.9
 AIRE = [(587.0, -13.5, 596.0, 13.5), (593.0, Y_SUD, 785.4, Y_NORD), (782.0, -14.1, 791.0, 14.1), (787.6, -112.0, 936.0, 130.2), (933.0, -98.0, 1000.0, 130.2)]
 FOSSES = [(803.4, 84.4, 816.6, 164.0), (804.6, -180.0, 817.6, -80.6)]          # avenue en tranchée, sous la terrasse
-P_ARC = 46.0
+P_ARC = 62.0
 GORGE, X_LOUVRE, Y_LOUVRE = 13.5, 1000.0, 3.0          # demi-largeur des portes ; milieu de celle de `louvre`
 BANDES = {'lisiere': (0, 352, 20.0), 'plafond': (352, 192, 21.0), 'mur': (544, 256, 12.0), 'haie': (800, 64, 12.0), 'fleurs': (864, 64, 9.0), 'arceaux': (928, 32, 10.0), 'grille': (960, 64, 4.0), 'ailes': (1024, 256, 1024.0)}
 H_AT = 1280
@@ -389,8 +389,10 @@ def construire(nom, fiche):
     textures = [dict(nom='sol', l=Fe.W, h=Fe.H, c=2, data=plein.tobytes(), plans=1, rep=1, aniso=8), dict(nom='sol-c', l=Fe.W // 2, h=Fe.H // 2, c=2, data=demi.tobytes(), plans=1, rep=1, aniso=4), dict(nom='sol-m', l=Fe.W // 4, h=Fe.H // 4, c=4, data=masq.tobytes(), plans=1, rep=1, aniso=1),
                 dict(nom='atlas', l=1024, h=H_AT, c=0, data=atlas(), rep=1, aniso=4, srgb=1, type='image/webp'), dict(nom='grain', l=256, h=256, c=1, data=ST.grain(), rep=1, aniso=2)] + ARC.textures()
     mats = [dict(nom='z-statue', base='bois-arbre', tex={'uEcorce': 'grain'}), dict(nom='z-ajoure', base='ajoure', tex={'map': 'atlas'}), dict(nom='z-sol', base='sol', tex={'map': 'sol', 'groundC': 'sol-c', 'matMask': 'sol-m'}, sel=SEL), dict(nom='z-eau', base='eau-bassin', tex={}, coul=[round(v, 4) for v in lin((70, 92, 78))], opac=0.38)] + ARC.mats()
-    # l'axe vers la place : la ville et le jardin de loin sont ceux de la place (`horizon` de la fiche), l'obélisque est à part, trop lourd là-bas
-    mailles.append(dict(nom='repli-obelisque', mat='vcFlat', m=VL.obelisque(), plans=1))
+    # l'axe vers la place : la ville et le jardin de loin sont ceux de la place (`horizon` de la fiche) ; ici l'obélisque, trop lourd là-bas, et ce qui faisait un saut
+    # quand le vrai jardin part, à 180 m de sa porte (T505) : ses bosquets taillés, ses arbres de l'est, la grande roue et le grand huit
+    R = VL.foire(VL.obelisque()); B = VL.jardin([(x, y, 180 + c, 14) for x in (768, 800, 880) for y in (-60, 0, 60) for c in (-25, 0, 25)], BANDES, H_AT, R)
+    mailles += [dict(nom='repli-obelisque', mat='vcFlat', m=R, plans=1), dict(nom='repli-feuillage', mat='z-ajoure', m=B, plans=1)]; inst.append(VL.arbres_loin('tuileries', 'arbres-pres', 'repli-arbres'))
     # la place du Carrousel, la cour et la pyramide, tant que `louvre` n'est pas ouvert (il l'est à 140 m de la porte) : seize pixels d'un triangle à la porte même, huit au-delà
     VL.poser(mailles, textures, mats, 'louvre', 'loin-louvre', [(x, y, c, 8) for x, Y, C in ((600, (0,), (0,)), (700, (-70, 0, 90), (0,)), (800, (-90, 5, 110), (-25, 0, 25)), (870, (-90, 3, 110), (-35, 0, 35)), (930, (-80, 3, 110), (-50, 0, 50))) for y in Y for c in C] + [(990, y, c, 28) for y in (-60, 3, 90) for c in (-50, 0, 50)], sans=('louvre-ossature', 'louvre-jets'), sol=(X_FIN - 0.06, 1400), entiers=('louvre-verre', 'louvre-chassis'))
     boites = [[round((a + c) / 2, 2), round((b + e) / 2, 2), round((c - a) / 2, 2), round((e - b) / 2, 2)] for a, b, c, e in AIRE]
