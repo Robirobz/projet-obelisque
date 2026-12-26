@@ -1,7 +1,7 @@
 // S'asseoir et monter sur les bancs (T301, shared/siege.ts) : places tirées des paquets, approche, relever, dossier infranchissable.
 import { describe, expect, it } from 'vitest';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
-import { asseoirSur, ASSISE_Z, FY_ASSIS, makeSit, pasSit, lignesDe, placesDe, poidsAssis, reculAssis, S_ASSIS, S_RIEN, S_VERS, siegeDe, siegePris, siegesDe, voieLibre, type Assise, type Ordre, type Siege } from '@shared/siege';
+import { asseoirSur, ASSISE_Z, FY_ASSIS, makeSit, pasSit, lignesDe, placesDe, poidsAssis, PORTEE_SIEGE, reculAssis, S_ASSIS, S_RIEN, S_VERS, siegeDe, siegePris, siegesDe, voieLibre, type Assise, type Ordre, type Siege } from '@shared/siege';
 import { libreAuSol, makeGrimpe, stepEscalade, stepPied, type Entour, type Pied } from '@shared/escalade';
 import { makeBody, type Ped } from '@shared/peds';
 import { staggerPed } from '@shared/punch';
@@ -104,6 +104,21 @@ describe('s’asseoir', () => {
       jouer(p, a, () => [det.cos(q.h), det.sin(q.h)], 1.6);
       expect(a.etat).toBe(S_RIEN); expect(a.u).toBe(0);
       expect((p.st.x - x0) * det.cos(q.h) + (p.st.y - y0) * det.sin(q.h)).toBeGreaterThan(0.5);
+    });
+  });
+  // T505 : les blocs de pierre de la cour Carrée (« banc-pierre ») ne donnaient aucune place
+  it.each([['carree', 12], ['carrousel', 40]] as const)('%s : chacun des %i bancs s’offre à qui l’aborde de devant, et on s’y assoit', async (nom, n) => {
+    await dans(nom, (s, solides) => {
+      const bancs = solides.filter(banc); expect(bancs.length).toBe(n);
+      for (const o of bancs) {
+        const ici = `${o.x}, ${o.y}`, places = s.filter(q => sur(q, o)); expect(places.length, ici).toBeGreaterThan(0);
+        const m = places[places.length >> 1], [x, y] = front(m, 1.5);
+        // la règle du bouton (`siegeOffert`, jeu/siege.ts) : la place à portée la plus proche, devant libre, chemin libre
+        const d = (r: Siege) => det.hypot(r.dx - x, r.dy - y), q = s.filter(r => d(r) < PORTEE_SIEGE && libreAuSol(r.dx, r.dy, vide) && voieLibre(r, x, y)).sort((r, v) => d(r) - d(v))[0];
+        expect(q && sur(q, o), ici).toBe(true);
+        const p = makeBody(makeWalker(x, y, m.h + Math.PI)), a = makeSit(); asseoirSur(a, q); jouer(p, a, () => [0, 0], 4);
+        expect(a.etat, ici).toBe(S_ASSIS); expect(det.hypot(p.st.x - q.dx, p.st.y - q.dy), ici).toBeLessThan(0.02);
+      }
     });
   });
   it('frappé assis, il quitte le siège en 0,25 s au plus et titube comme un autre', async () => {

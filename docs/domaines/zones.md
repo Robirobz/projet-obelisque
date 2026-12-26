@@ -36,7 +36,7 @@ A zone with a `parent` opens from inside it; `liens` adds gates to other zones (
 | Pack, per place, no map total (owner, 26 Dec) | file 2,097,152 bytes (`octetsMax`), 1,600,000 downloaded (gzip) |
 | Draw calls of the zone, worst spot (`portee` lots: only in reach) | 40 |
 | Draw calls of any view, look back at the square included | 150 (owner, 25 Dec) |
-| Triangles of the zone, each copy at its level | 60,000 (the garden's test asks 58,500); whole view 350,000 |
+| Triangles of the zone, each copy at its level | 60,000; whole view 350,000 |
 | Textures in graphics memory | 24 MB |
 | New shader programs | 0 |
 | Build slice | under 30 ms (not held for a large texture in software, B442) |

@@ -237,12 +237,14 @@ def solides(solide):
 
 
 # ------------------------------------------------------------------ œuvres du scan
-VERT, OR, MARBRE = np.array([0.06, 0.16, 0.125]), np.array([0.66, 0.39, 0.075]), (0.60, 0.56, 0.48)
+COLLIER = (1.65, 2.04)                                                       # milieu du collier d'un cheval (x, z), `quadrige.py`
+VERT, OR, MARBRE = np.array([0.15, 0.31, 0.29]), np.array([1.0, 0.63, 0.14]), (0.60, 0.56, 0.48)
 
 
 def _bronze(V):
-    """Chevaux et char de bronze verdi, les deux Victoires des bouts dorées ; la rosée a pâli ce qui regarde le ciel."""
-    d = np.clip((np.abs(V[:, 1]) - 2.42) / 0.12, 0, 1)[:, None]; return VERT * (0.8 + 0.5 * np.clip(V[:, 2:3] / 3.9, 0, 1)) * (1 - d) + OR * d
+    """Quadrige : chevaux, char et Paix de bronze verdi, pâli où il regarde le ciel ; dorés, les deux Victoires des bouts et le collier des chevaux."""
+    x, y, z = V.T; d = np.clip((np.abs(y) - 2.54) / 0.06, 0, 1); k = (np.abs(y) < 2.56) & (np.abs(y) > 0.3) & (np.abs((x - COLLIER[0]) * 0.75 + (z - COLLIER[1]) * 0.66) < 0.085)
+    d = np.maximum(d, k)[:, None]; return VERT * (0.8 + 0.5 * np.clip(z[:, None] / 3.9, 0, 1)) * (1 - d) + OR * d
 
 
 def oeuvres(niveau):

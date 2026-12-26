@@ -32,7 +32,7 @@ V_SUD, V_NORD, FIN_S, FIN_N = -128.0, 126.6, -142.6, 146.4                    # 
 
 
 CAVALIER, HAUT_SOCLE = (-62.5, -16.8), 3.25
-PLOMB_L, STATUE = (0.105, 0.112, 0.118), (0.66, 0.60, 0.49)                 # teintes linéaires : plomb du cavalier, pierre des statues
+PLOMB_L, STATUE = (0.105, 0.112, 0.118), (0.47, 0.405, 0.30)                # teintes linéaires : plomb du cavalier, pierre des statues
 # silhouettes des hommes illustres : (vrai scan, tourné vers le soleil ou à l'ombre)
 FIGURES = (('montaigne', 0), ('rude', 0), ('goethe', 0), ('schiller', 1), ('montaigne', 1))
 
@@ -106,7 +106,9 @@ class Louvre:
         # ailes de la place du Carrousel : arcades vers la cour, longues ailes au nord et au sud
         for a, b in (((-88, 84.5), (-88, V_NORD + 1)), ((-88, -85), (-88, V_SUD))): Q = F(a, b, (-140, 0)); P.aile(Q, 0, Q.L, debut=False, fin=False)
         # sud : guichets du Carrousel (trois arches) entre deux pavillons à lanternon
-        T = F((-197, V_SUD), (-88, V_SUD), (0, 0)); Y = lambda u: u + 197
+        # T505 : la galerie continue de l'aile de Flore, que `carrousel` mène jusqu'à x = 1000, puis son retour jusqu'au nu des guichets (contour OpenStreetMap)
+        A, B, C = self.rl.lieu(999.9, -104.2), (-187.0, -111.0), (-186.6, V_SUD - 0.4); Q = F(A, B, (-190, 0)); P.aile_nue(Q, 0, Q.L); Q = F(B, C, (0, -120)); P.aile_nue(Q, 0, Q.L); M(-198, -111.8, -187.2, -145, 21.0)
+        T = F((-186.8, V_SUD), (-88, V_SUD), (0, 0)); Y = lambda u: u + 186.8
         P.aile_nue(T, 0, Y(-167)); P.aile_nue(T, Y(-109), Y(-88)); P.porche(T, Y(-155.4), Y(-119.6), [(Y(c), r, True) for c, _, r in SUD], 15.0, 4.9, 9.4, 10.0); self.dessus_porche(T, Y(-155.4), Y(-119.6), 9.4)
         for a, b in ((-167, -155.4), (-119.6, -109)): self.pavillon_guichet(F((a, V_SUD + 1.7), (b, V_SUD + 1.7), (0, 0)), 6.0)
         # nord : guichets de Rohan (cinq arches)
@@ -228,8 +230,11 @@ class Louvre:
         for p in ([(1.6, 38), (37.8, 37.8), (37.8, 2.4)], [(1.6, -37.8), (37.8, -37.8), (37.8, -2.4)], [(-38, 38), (-1.6, 38), (-20.2, 20.2)], [(-38, -37.8), (-1.6, -37.8), (-20.2, -20.2)], [(-18.4, 18.4), (18, 18.4), (-0.2, 36.0)], [(-18.4, -18.4), (18, -18.4), (-0.2, -36.0)], [(18.4, 18), (18.4, -18), (36.2, 0)]): self.bassin(p)
         # socle du cavalier ; Louis XIV (vrai scan) est une copie à deux niveaux
         x, y = CAVALIER
-        for a, b, z0, z1, c in ((2.75, 1.75, 0, 0.4, GRANIT_C), (2.4, 1.4, 0.4, 0.62, PIERRE), (2.25, 1.25, 0.62, 0.95, PIERRE), (2.05, 1.05, 0.95, 2.75, PIERRE), (2.2, 1.2, 2.75, 2.9, PIERRE), (2.38, 1.38, 2.9, 3.12, PIERRE), (2.1, 1.1, 3.12, HAUT_SOCLE, PIERRE)): F.bloc(x - a, y - b, x + a, y + b, z0, z1, c)
-        for k in (-1, 1): F.bloc(x - 1.6, y + k * 1.06 - 0.02, x + 1.6, y + k * 1.06 + 0.02, 1.25, 2.45, (190, 178, 152), 'sn')
+        # T505 : en pierre de taille du palais (grain, joints), moulures fermées dessous ; le vcFlat uni laissait un jour sous chaque corniche
+        H = PA.Front((x - 1, y - 9), (x + 1, y - 9), (x, y - 20))
+        def dalle(a, b, z0, z1, case='nu', q=None): self.P.bloc(H, 1 - a, 1 + a, -9 - b, -9 + b, z0, z1, case, q or (0, 0, min(1, a / 2.5), min(1, (z1 - z0) / 5)), dessous=True, dos=True)
+        F.bloc(x - 2.75, y - 1.75, x + 2.75, y + 1.75, 0, 0.4, GRANIT_C); dalle(2.4, 1.4, 0.4, 0.62); dalle(2.25, 1.25, 0.62, 0.95); dalle(2.05, 1.05, 0.95, 2.75); dalle(2.2, 1.2, 2.75, 2.9); dalle(2.38, 1.38, 2.9, 3.12, 'corniche', (0, 0.42, 0.9, 1)); dalle(2.1, 1.1, 3.12, HAUT_SOCLE)
+        for k in (-1, 1): self.P.bloc(PA.Front((x - 1.6, y + k * 1.05), (x + 1.6, y + k * 1.05), (x, y + k * 9)), 0, 3.2, 0, 0.05, 1.25, 2.45, 'nu', (0, 0.3, 0.6, 0.52))
         self.solide(x, y, 2.75, 1.75, 'zone-socle', 3.2); self.ombres.append(('b', x, y, 2.0, 1.1, 5.2, 0.6))
         # rond-point : haie en couronne, pyramide inversée sous sa verrière
         k = arc(CENTRE, ILOT - 1.3, 0, 360, 18); [self.haie(a, b) for a, b in zip(k, k[1:])]; PY.inversee(V, F, *CENTRE)

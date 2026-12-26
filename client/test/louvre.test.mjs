@@ -27,9 +27,11 @@ describe('louvre', () => {
     expect(Math.abs(haut - 21.6)).toBeLessThan(0.3);
     for (const [u, v] of [[0, 45.6], [0, -45.6], [45.8, 0]]) expect(V.some(p => Math.hypot(p[0] - u, p[1] - v) < 0.3 && p[2] > 3), `pyramidion ${u}, ${v}`).toBe(true);
   });
-  it('dôme de l\'Horloge à la cote de `carree`, seul dans ses maillages', () => {
+  it('dôme de l\'Horloge à la cote de `carree`, seul dans ses maillages', async () => {
     const h = n => Math.max(...sommets(n).map(p => p[2]));
-    expect(Math.abs(Math.max(h('louvre-horloge'), h('louvre-horloge-dos')) - 42.1)).toBeLessThan(0.1);
+    // T505 : la crête du vrai pavillon, lue dans le paquet de `carree` : il ne change pas de forme quand la cour s'ouvre
+    const vrai = (await charger('carree')).paquet.mailles.find(m => m.nom === 'carree-ouest-dos').att.position.a, crete = Math.max(...vrai.filter((_, i) => i % 3 === 1));
+    expect(crete).toBeGreaterThan(43); expect(Math.abs(Math.max(h('louvre-horloge'), h('louvre-horloge-dos')) - crete)).toBeLessThan(0.05);
     // rien au-dessus du faîte du fronton de ce pavillon dans les murs, qui restent quand `carree` est dessiné
     for (const n of ['louvre-mur-cour', 'louvre-mur-dos-cour']) expect(Math.max(...sommets(n).filter(p => p[0] > 125).map(p => p[2])), n).toBeLessThan(35.5);
   });
@@ -61,7 +63,7 @@ describe('louvre', () => {
     expect(nord.length).toBeGreaterThan(15); expect(sud.length).toBeGreaterThan(15);
     for (const p of nord) expect(Math.sin(p[3])).toBeLessThan(-0.9);
     for (const p of sud) expect(Math.sin(p[3])).toBeGreaterThan(0.9);
-    const c = paquet.inst.find(l => l.nom === 'i-cavalier').poses, haut = Math.max(...sommets('louvre-pierre').filter(p => Math.hypot(p[0] + 62.5, p[1] + 16.8) < 2.5).map(p => p[2]));
+    const c = paquet.inst.find(l => l.nom === 'i-cavalier').poses, haut = Math.max(...['louvre-mur-place', 'louvre-mur-cour', 'louvre-mur-dos-cour', 'louvre-mur-dos-place'].flatMap(sommets).filter(p => Math.hypot(p[0] + 62.5, p[1] + 16.8) < 2.5).map(p => p[2]));
     expect(Math.abs(c[1] - haut)).toBeLessThan(0.02);
   });
   it('la file et les visiteurs sont debout hors des solides, dans toute la profondeur', () => {
