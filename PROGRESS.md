@@ -6884,6 +6884,31 @@ Quatre documents `docs/details-louvre*.md`. Sources : API OpenStreetMap et miroi
 
 Photos : planches et `sources.md` dans `planches/louvre-ref/` du bac à sable de session (hors dépôt, perdu avec la session). Wikimedia répond vite 429 (API, pages et vignettes) : espacer, regrouper les titres dans une seule requête.
 
+## T498, la cour Carrée du Louvre, étape 1 (26 déc.)
+
+**Relevé.** Contour intérieur du palais (OpenStreetMap, 691 points) : le repère est tourné de 6,76°, pas de 5°. Rythme et hauteurs lus sur une vue de face du front nord (32 px/m) ; détail dans `docs/details-louvre-carree.md`.
+
+**Construction (`cour_carree.py`).** Un front se décrit en (s, p, z) : le long du mur, vers la cour, en hauteur. Les ombres portées des corniches, pilastres et avant-corps découpent les murs en rectangles à la génération : rien à calculer sur le téléphone. Trois maillages de lumière par front (soleil, sans soleil, creux) partagent une feuille ; seule leur couleur change. Les arcades sont de vrais renfoncements, colonnes et pilastres du rez sont en volume.
+
+**Sculptures (`atlas_carree.py`).** Figures drapées, guirlandes, rinceaux et frontons modelés en hauteur, adoucis, puis éclairés avec le soleil du lieu. Ce sont des compositions d'après photos, pas des copies : les œuvres de Goujon ne se reconnaissent pas une à une.
+
+**Coût (`lieu.mjs carree`).** 1 074 448 octets (51 % du plafond), 44 653 triangles (74 %), 17 appels, 17,1 Mio de textures (71 %). Vues regardées : 18 à 91 appels et 41 000 à 207 000 triangles avec les passants. Temps d'image : non mesuré.
+
+**Pièges.** L'uv de pierre est bornée à 4 m : recaler le cadre à la naissance de l'arc, sinon le haut des arcades sort noir. Une vue peinte derrière une grille prend l'éclairage du mur qui la porte : lui donner le soleil comme normale. Le passage ouest a besoin de solides jusqu'à sa porte, sinon on traverse ses murs.
+
+**Limites.** Jet en cloche au lieu de plusieurs gerbes ; porches latéraux des pavillons fermés de portes alors qu'ils sont ouverts à l'ouest et au nord ; vitres plus bleues que sur les photos ; vues des trois grilles peintes, simplifiées ; front sud supposé. Jamais vu sur iPhone, ni de nuit.
+## T496 : jardin du Carrousel et son arc, étape 1 (26 déc.)
+
+Paquet `carrousel-v1.txt` : 1 304 028 octets (62 % de 2 Mo), 24 appels de dessin et environ 30 000 triangles au pire (règles `budget-*` de `lieu.mjs`, hors arbres de la place), textures 17,6 Mio (73 % de 24 : au-dessus des 62 % visés).
+
+- **Arc.** `arc_relief.py` projette le scan (CC BY 4.0) sur ses quatre façades : hauteur de chaque pixel, d'où relief, creux, soleil et ombres portées, en gris dans `scans/arc-relief.webp` (110 Ko, versionné ; le scan ne l'est pas). `arc_carrousel.py` teinte cette image (pierre, frise rouge, marbre rose, bronze) dans une planche de 1024² et bâtit piles, quatre baies, croisées d'arêtes, caissons, impostes, entablement à ressauts, huit colonnes. Deux matériaux sur la même planche, un par lumière (faces au soleil, faces à l'ombre). 2 524 triangles.
+- **Quadrige et soldats** : un seul modèle, une pose, 9 594 triangles, 2 175 au-delà de 46 m. `scans.verser` a servi tel quel.
+- **Sol** : `FeuilleJardin` posée de x 586 à 1119, même échelle que le jardin (le grain du shader en dépend) ; masque au quart de la définition. Clarté par paliers de 5 et ombre par paliers de 16 sur 255. Jusqu'à x = 591 la feuille reprend celle du paquet `tuileries` livré, fondue à x = 600 (`_raccorder`) : à rebâtir après chaque version du jardin ; essai `t496-raccord.test.mjs`.
+- **Lointain** : `remplace` nomme `louvre-loin` et `louvre-massifs` (T495) ; sans cela l'arc du lointain se dessinait dans les baies du vrai (règles `marche-*`).
+- **Rouge** : `paquets-poids.test.mjs` compte 15750271 octets en gzip pour 15 000 000 permis (limite du propriétaire) ; limite non touchée, décision attendue.
+- **Vu et non corrigé** : un pointillé clair d'un pixel sur les dalles sous l'arc, selon l'angle ; il vient du shader commun du sol (cause non trouvée, B838).
+- Le cœur des massifs est peint au sol ; les arbres libres sont ceux de la place, sans essence propre.
+- Essai : `t496-carrousel.test.mjs` (baies et rampe libres, piles et marches solides, témoin sans l'arc, niveaux des œuvres).
 ## T495 : le Louvre lointain, à part et au relevé (26 déc.)
 
 - `lointain-ville` 8 490 → 6 080 triangles ; `louvre-loin` 6 082, `louvre-massifs` 65 images (25 anciennes, 40 des carrés du Carrousel) ; `tuileries-loin` et `lointain-royale` inchangés.
