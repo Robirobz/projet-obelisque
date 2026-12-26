@@ -737,7 +737,7 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   const el = Math.atan(1 / sh.k), hl = Math.hypot(sh.dx, sh.dy), L: V3 = [-sh.dx / hl * Math.cos(el), Math.sin(el), sh.dy / hl * Math.cos(el)];
   const lum = lumiereCuite(sh);
   const V = new Maille(lum), royale = new Maille(lum), r = rng(2026);
-  const fond = (x0: number, y0: number, x1: number, y1: number, h: number, o: Parameters<typeof bloc>[8] = {}) => bloc(V, r, (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0, 0, h + (r() - 0.5) * 4, { souches: 2, ...o });
+  const fond = (x0: number, y0: number, x1: number, y1: number, h: number, o: Parameters<typeof bloc>[8] = {}, m = V) => bloc(m, r, (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0, 0, h + (r() - 0.5) * 4, { souches: 2, ...o });
   // T210 : les massifs sont des images d'arbres (liste `CARTES_MASSIFS`), sauf sous `?feuilles=0`
   const cartes: number[] | null = sansFeuilles() ? null : [];
   // massifs d'au plus 90 m de côté : chacun a son pas (selon sa distance) et son secteur
@@ -746,6 +746,8 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   // T192 : la part du jardin des Tuileries que sa zone remplace (maillage `J`, images `cartesJ`)
   const J = new Maille(lum), cartesJ: number[] | null = cartes ? [] : null, cartesT: number[] | null = cartes ? [] : null;
   // T495 : la fin du jardin et le Louvre (maillage `louvre-loin`, images `louvre-massifs`)
+  // T502 : la rue de Rivoli (chaussée, trottoirs, façades du nord), à part : ses deux lieux la remplacent (`rivoli-loin`)
+  const R = new Maille(lum);
   const E = new Maille(lum), cartesL: number[] | null = cartes ? [] : null;
   // T283 : les arbres des terrasses restent quand le jardin ouvre : leur cœur sombre est dans la ville, leurs images en tête de liste
   const arbres = masse(V, cartes), arbresJ = masse(J, cartesJ), arbresT = masse(V, cartesT), arbresL = masse(E, cartesL);
@@ -766,19 +768,22 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
     fond(s > 0 ? 46 : -122, 340, s > 0 ? 122 : -46, 440, 22); fond(s > 0 ? 76 : -122, 450, s > 0 ? 122 : -76, 540, 22); fond(s > 0 ? 76 : -122, 550, s > 0 ? 122 : -76, 640, 22);
   }
   // rue de Rivoli, côté nord. T495 : les façades au relevé (elles étaient à y = 176) ; mêmes dimensions, donc mêmes tirages
-  const F = RIVOLI.facade, G = F + 78;
-  ilot(V, r, 132, F, 330, G, 22); fond(340, F, 432, G, 22); fond(440, F, 530, G, 22); fond(545, F, 760, G, 22); fond(772, F, 1000, G, 22);
-  { const rr = rng(495); for (const [x0, x1] of [[1012, 1180], [1192, 1370]]) bloc(V, rr, (x0 + x1) / 2, F + 20, x1 - x0, 40, 0, 22, { souches: 3 }); }
+  const F = RIVOLI.facade;
+  // T502 : îlots, rues de traverse et corniche (18 m) de ses deux lieux ; semés à part, les tirages d'avant sont rendus à la suite de la ville
+  { const rr = rng(495), pente = -Math.tan(0.302 * Math.PI / 180);
+    for (const [x0, x1] of [[115, 154], [164, 227], [236, 305], [317, 404], [427, 575], [585, 641], [651, 741], [752, 787], [830, 934], [956, 1056], [1076, 1180], [1192, 1370]]) {
+      const x = (x0 + x1) / 2; bloc(R, rr, x, 187.89 + (x - 584.2) * pente + 39, x1 - x0, 78, Math.atan(pente), 18, { souches: 3, croupe: false, pierre: PIERRES[0] }); } }
+  for (let q = 0; q < 219; q++) r();                                                  // autant que les anciens îlots de la rue
   for (const [x0, x1] of [[132, 330], [340, 530], [545, 760], [772, 1000]]) for (const [y0, y1] of [[272, 340], [350, 440], [450, 540], [550, 640]]) if (Math.hypot(x0, y0) < 900) fond(x0, y0, x1, y1, 22);
   fond(-232, 180, -134, 262, 18, { souches: 3 });                                      // avenue Gabriel
   arbres(-600, 186, -430, 292); arbres(-420, 186, -245, 292);                          // jardins au nord de l'avenue Gabriel
   for (const [x0, x1] of [[-330, -134], [-530, -340], [-760, -545]]) for (const [y0, y1] of [[302, 345], [355, 440], [450, 540], [550, 640]]) if (Math.hypot(x0, y0) < 900) fond(x0, y0, x1, y1, 21);
   // T495 : la chaussée au relevé, du trottoir du jardin (T271 : rien de la rue sur le sol du jardin ouvert) à la galerie des arcades
   // jusqu'à x = 160 elle s'évase vers la place, au pied du mur du jardin, et reçoit la rue du nord (x 106 à 132)
-  sol(V, 107, 158, 160, RIVOLI.sud, ASPHALTE); sol(V, 106, RIVOLI.nord, 132, 204, ASPHALTE);
+  sol(R, 107, 158, 160, RIVOLI.sud, ASPHALTE); sol(R, 106, RIVOLI.nord, 132, 204, ASPHALTE);
   // le mail de sable derrière la clôture (y 158 à 168,5), que ni `tuileries-loin` ni la zone ne couvrent, et deux rues du nord
-  sol(V, 160, 158, JARDIN_ZONE, RIVOLI.grille, lin(0xeee5ce)); for (const [a, b] of [[530, 545], [760, 772]]) sol(V, a, RIVOLI.nord, b, 340, ASPHALTE);
-  sol(V, 160, RIVOLI.grille, 1370, RIVOLI.sud, TROTTOIR, 0.09); sol(V, 107, RIVOLI.sud, 1370, RIVOLI.nord, ASPHALTE); sol(V, 160, RIVOLI.separe - 0.25, 1370, RIVOLI.separe + 0.25, TROTTOIR, 0.12); sol(V, 132, RIVOLI.nord, 1370, F + 1, TROTTOIR, 0.09);
+  sol(R, 160, 158, JARDIN_ZONE, RIVOLI.grille, lin(0xeee5ce)); for (const [a, b] of [[530, 545], [760, 772]]) sol(R, a, RIVOLI.nord, b, 340, ASPHALTE);
+  sol(R, 160, RIVOLI.grille, 1370, RIVOLI.sud, TROTTOIR, 0.09); sol(R, 107, RIVOLI.sud, 1370, RIVOLI.nord, ASPHALTE); sol(R, 160, RIVOLI.separe - 0.25, 1370, RIVOLI.separe + 0.25, TROTTOIR, 0.12); sol(R, 132, RIVOLI.nord, 1370, F + 1, TROTTOIR, 0.09);
 
   // --- Est : jardin des Tuileries, d'après le relevé (docs/details-royale-tuileries.md, T259) : bassin octogonal à x = 245,
   // bosquets de 268 à 585 coupés par leurs allées, bassin rond à 665,6, arc à 960, pavillons du palais au bout des ailes et
@@ -867,6 +872,8 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   // vus de la place (plus de 400 m), les baies et les plates-bandes ne se lisent plus : elles sont en fin d'indices et n'y sont pas dessinées
   louvre.onBeforeRender = (_r, _s, cam) => { pres = cam.position.x > LOUVRE_PRES.x - (pres ? LOUVRE_PRES.marge : 0); gl.geo.setDrawRange(0, pres ? gl.geo.index!.count : gl.net); };
   louvre.name = 'louvre-loin'; louvre.matrixAutoUpdate = false; scene.add(louvre);
+  const rue = new THREE.Mesh(R.geo().geo, mat); rue.geometry.computeBoundingBox();
+  rue.name = 'rivoli-loin'; rue.matrixAutoUpdate = false; scene.add(rue);
   const toits = new THREE.Mesh(royale.geo().geo, new THREE.MeshBasicMaterial({ map: tex, vertexColors: true }));   // brouillard de la scène, comme les façades qu'il coiffe
   toits.name = 'lointain-royale'; toits.matrixAutoUpdate = false; scene.add(toits);
   const pano = new THREE.Mesh(panoramaGeo(L[0], L[2], haze, bank, far), new THREE.MeshBasicMaterial({ map: panoramaTexture(haze), vertexColors: true, transparent: true, alphaTest: 0.05, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, fog: false, toneMapped: false }));
@@ -889,6 +896,8 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   scene.onBeforeRender = (rd, sc, camera, ...rest) => {
     prev.call(scene, rd, sc, camera, ...rest);
     champ.setFromProjectionMatrix(pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+    // T502 : la rue de Rivoli, longue de 1 260 m, a une sphère qui contient la place : c'est sa boîte qui dit si elle est dans le champ
+    rue.geometry.setDrawRange(0, champ.intersectsBox(rue.geometry.boundingBox!) ? rue.geometry.index!.count : 3);
     for (let k = 0; k < CASES; k++) { const s = gv.spheres[k]; vu[k] = false;
       for (let q = 0; q < s.length && !vu[k]; q += 4) { sph.center.set(s[q], s[q + 1], s[q + 2]); sph.radius = s[q + 3]; vu[k] = champ.intersectsSphere(sph); } }
     let vide = 0, finVide = -1, suite = 0;
