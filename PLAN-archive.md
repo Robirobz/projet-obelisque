@@ -12,6 +12,8 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 26 Dec: T556, `royale` split: `madeleine` is its child and the parent of `tronchet`, gate at y 443; church unchanged from the street; packs `royale` v24, `madeleine` v1, `tronchet` v12; frame time and iPhone not verified.
+- 26 Dec: T551, findings of the boulevard review fixed: red and white gate barriers, bare gable behind the ghost building, leaf shreds, cut signs, dresses, Opera fence, skirt; five packs rebuilt; frame time and iPhone not verified.
 - 26 Dec: T554, Cercle national des armées and Pépinière barracks drawn from photos (`cercle.py`, `augustin` v4: 58,878 triangles, 23.0 MiB); statues estimated; frame time and iPhone not verified.
 - 26 Dec: T553, 50 shop fronts of rue Tronchet from the survey, windows by trade, shared pieces for the next streets (`boutiques.py`, `pieces_vitrine.py`); pack v10, 39 calls, 23.6 MiB; frame time and iPhone not verified.
 - 26 Dec: T561, list of notables of `champs`, checked against photos; the wrong or missing ones are B864 (T562) and B865.

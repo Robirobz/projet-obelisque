@@ -2,6 +2,8 @@
 
 Reference, not to be read in full: find the passage with `grep -n` and read that range only. The rules in force are in `docs/domaines/zones.md`; where a dated passage here disagrees with a later one or with that file, the later one holds. "Section ...", "above" and "below" may point into another file of `docs/lieux/`.
 
+**Since T556 (26 Dec) this file describes two places**: `royale` stops at y 443; the square and the church are `madeleine` (`madeleine.md`), whose meshes are named `madeleine-*`.
+
 ## Index
 
 - North side of the place de la Madeleine opened on the rue Tronchet (T383, 25 Dec)

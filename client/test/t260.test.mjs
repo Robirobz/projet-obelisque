@@ -1,16 +1,12 @@
 // T260 : la rue Royale et la Madeleine aux cotes du relevé (docs/details-royale-tuileries.md, § 2). Ce que la place montre de
 // loin (lointain.ts, decor/palais.ts) et ce que le paquet de la zone pose de près disent les mêmes cotes : rien ne saute au relais.
 import { describe, expect, it } from 'vitest';
-import fs from 'node:fs';
-import path from 'node:path';
-import { nomPaquet, ROYALE_MURS, ZONES } from '@shared/zones';
+import { ROYALE_MURS } from '@shared/zones';
 import { fermerZone, ouvrirZone, SLAB_H, surfaceAt } from '@shared/world';
-import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
-import { reunir } from './blocs-zone.mjs';
+import { reunir, rueEtPlace } from './blocs-zone.mjs';
 import { MADELEINE, ROYALE_HAUT, ROYALE_REBOND } from '../src/lointain';
 
-const CAT = ZONES.find(z => z.nom === 'royale'), texte = fs.readFileSync(path.resolve(import.meta.dirname, '../public/zones', nomPaquet(CAT)), 'utf8');
-const paquet = lirePaquet(await decompresser(deBase64(texte)), CAT, texte.length);
+const { CAT, paquet } = await rueEtPlace();
 const maille = nom => reunir(paquet, nom), tex = nom => paquet.tex.find(t => t.nom === nom);
 // sommets d'un maillage dans le repère de la simulation : [x, y, hauteur]
 const points = m => { const p = m.att.position.a, q = []; for (let i = 0; i < p.length; i += 3) q.push([p[i], -p[i + 2], p[i + 1]]); return q; };
