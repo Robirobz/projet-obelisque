@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { EDGE, WORLD } from '@shared/world';
 import { OSM_REF } from '@shared/map-data';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { box, canvasTex, colored, rng } from './outils';
 import { QUAI, stoneShader } from '../pierre';
 import { aoSol } from '../contact';
@@ -165,7 +166,9 @@ export function sud(d: Decor): void {
   const berge = (x0: number, x1: number): THREE.Mesh => add(colored([[box(x1 - x0, 5, BANK - WORLD.halfH + 1, 0, -2.5, 0), QUAI.mur], [box(x1 - x0, 1.1, 0.8, 0, 0.55, (BANK - WORLD.halfH) / 2), QUAI.parapet]]), quaiM, (x0 + x1) / 2, 0, (BANK + WORLD.halfH) / 2);
   d.fondre('t111-quai', berge(-BW - 340, -BW)); d.fondre('t111-quai', berge(BW, QUAI_EST));
   // T503 : au-delà de la porte du quai, la berge est un maillage à part, que le lieu `quai` remplace (`remplace`) : son dessus est dans le plan de la chaussée
-  berge(QUAI_EST, BW + 340).name = 'quai-est';
+  const est = berge(QUAI_EST, BW + 340), cx = (QUAI_EST + BW + 340) / 2, cz = (BANK + WORLD.halfH) / 2; est.name = 'quai-est';
+  // la passerelle lointaine, d'une rive à l'autre (jusqu'ici dans `lointain-ville`)
+  { const g = est.geometry, p = colored([[box(9, 0.8, FAR - BANK + 8, 408 - cx, 0, (BANK + FAR) / 2 - cz), 0x8f8d88]]); est.geometry = mergeGeometries([g, p])!; }
   d.maj.push(t => { river.uniforms.uT.value = t % 1000; });
 }
 

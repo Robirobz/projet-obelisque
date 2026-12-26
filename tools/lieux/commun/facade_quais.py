@@ -124,7 +124,7 @@ class Palais(RU.Rue):
 
 
 # ------------------------------------------------------------------ ponts, dans la pierre des quais (couleurs de sommet)
-def pont(Q, axe, t0, t1, large, arches, becs, h=1.0, tablier=(146, 142, 134), leger=False, garde=True):
+def pont(Q, axe, t0, t1, large, arches, becs, h=1.0, tablier=(118, 108, 94), leger=False, garde=True):
     """Pont d'arches le long de `axe(t, u)` (t m depuis la rive, u à droite) : tympans percés, voûtes, avant-becs à chaperon, parapets, chaussée et trottoirs.
     `arches` : [(début, fin, naissance, clef)] ; `becs` : demi-épaisseur des piles."""
     P = lambda t, u, z: (*axe(t, u), z); W = large / 2; n = 5 if leger else 10

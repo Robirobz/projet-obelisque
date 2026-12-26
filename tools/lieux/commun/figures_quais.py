@@ -18,6 +18,13 @@ def chapelet(P, r, fondu=0.05, pas=0.018, ride=None):
     P = [np.asarray(p, float) for p in P]; return pate([(a, b, ra, rb) for a, b, ra, rb in zip(P, P[1:], r, r[1:])], fondu, pas, ride)
 
 
+def taille(x0, y0, x1, y1, z0, z1):
+    """Bloc de pierre à arêtes vives (trônes, enclume)."""
+    V = np.array([(x, y, z) for z in (z0, z1) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))], float); T = [(0, 2, 1), (0, 3, 2), (4, 5, 6), (4, 6, 7)] + [t for i in range(4) for j in [(i + 1) % 4] for t in ((i, j, j + 4), (i, j + 4, i + 4))]
+    for _ in range(3): M = [V[a] + V[b] for t in T for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0]))]; n = len(V); V = np.concatenate([V, np.array(M) / 2]); T = [q for i, (a, b, c) in enumerate(T) for u, v, w in [(n + 3 * i, n + 3 * i + 1, n + 3 * i + 2)] for q in ((a, u, w), (u, b, v), (w, v, c), (u, v, w))]
+    return V, np.array(T)
+
+
 def aile(o, s, k=1.0):
     """Aile ouverte vers `s` (1 à gauche, -1 à droite), rémiges en éventail."""
     L = [(o, o + c_(-0.18, 0.28 * s, 0.3) * k, 0.05 * k, 0.06 * k)]
@@ -29,12 +36,13 @@ def assise(coiffe='tresses', attribut=None, tete=(0, 0, 0), **bras):
     """Grande femme drapée sur un siège, de face, un genou plus haut, manteau sur les jambes et une épaule."""
     B = dict(bras_g=(0.25, 0.42, -0.9), avant_g=(0.9, -0.1, -0.12), doigts_g=30, bras_d=(0.3, -0.34, -0.9), avant_d=(0.85, 0.2, -0.05), doigts_d=30)
     M, O = femme({**ASSIS, 'cuisse_g': (1, 0.2, 0.1), 'mollet_g': (0.02, 0.0, -1), 'tete': tete, 'dos': (0, -3, 0), **B, **bras}, coiffe); p = lambda b, d=(0, 0, 0), f=0.0: point(O, b, f, d); h = O['thigh_l'][1][2] - 0.1
-    torse = pate([(p('pelvis') + [0.0, 0, 0.02], p('spine_03'), 0.165, 0.135), (p('spine_03'), p('spine_03') + [0.02, 0, 0.17], 0.14, 0.12)], 0.08, 0.016, plis(0.009, 90, (0.25, 1, 0.5)))
-    jupe = pate(jambes_drapees(O, 0.13) + [(p('calf_l', (0, 0, -0.1)), p('calf_r', (0, 0, -0.1)), 0.09, 0.09), (p('foot_l') + [0.02, 0, 0.12], p('foot_r') + [0.02, 0, 0.12], 0.10, 0.10)], 0.11, 0.018, plis(0.016, 48, (0.05, 1, 0.22)))
+    torse = pate([(p('pelvis') + [0.0, 0, 0.04], p('spine_03'), 0.15, 0.118), (p('spine_03'), p('spine_03') + [0.02, 0, 0.15], 0.122, 0.10)], 0.06, 0.013, plis(0.008, 90, (0.25, 1, 0.5)))
+    # jupe : deux jambes sous l'étoffe, un pli creux entre elles, l'ourlet au-dessus des pieds
+    jupe = pate(jambes_drapees(O, 0.088) + [(p('thigh_l', f=0.6), p('thigh_r', f=0.6), 0.055, 0.055), (p('calf_l', (-0.05, 0, -0.12)), p('calf_r', (-0.05, 0, -0.12)), 0.045, 0.045), (p('foot_l') + [-0.05, 0, 0.1], p('foot_r') + [-0.05, 0, 0.1], 0.06, 0.06)], 0.055, 0.013, plis(0.013, 62, (0.05, 1, 0.18)))
     e = p('upperarm_l'); manteau = pan([e + [0.06, 0.0, 0.05], e + [-0.13, 0.03, -0.08], (e[0] - 0.2, e[1] + 0.1, h + 0.05), (-0.3, e[1] + 0.12, 0.1)], 0.3)
     echarpe = pate([(e + [0.07, -0.05, 0.02], p('pelvis') + [0.17, -0.12, 0.14], 0.045, 0.06), (p('pelvis') + [0.17, -0.12, 0.14], p('pelvis') + [0.02, -0.24, 0.04], 0.06, 0.05)], 0.05, 0.016, plis(0.007, 120, (0.6, 1, 0.3)))
-    siege = bloc(-0.36, -0.34, 0.24, 0.34, h, 0.012); dossier = bloc(-0.4, -0.3, -0.28, 0.3, h + 0.5, 0.01)
-    return melange(M, torse, jupe, manteau, echarpe, siege, dossier, *(attribut(O, p, h) if attribut else []))
+    trone = [taille(-0.36, -0.36, 0.2, 0.36, 0.05, h - 0.02), taille(-0.4, -0.4, 0.26, 0.4, 0, 0.06), taille(-0.4, -0.36, -0.29, 0.36, 0.05, h + 0.42), taille(-0.42, -0.39, -0.27, 0.39, h + 0.42, h + 0.49)]
+    return melange(M, torse, jupe, manteau, echarpe, *trone, *(attribut(O, p, h) if attribut else []))
 
 
 def abondance():
@@ -46,7 +54,7 @@ def abondance():
 
 def industrie():
     def outils(O, p, h):
-        a = p('hand_r', f=0.7); return [chapelet([a + [0, 0, -0.72], a + [0, 0, 0.24]], (0.022, 0.022)), pate([(a + [-0.13, 0, 0.27], a + [0.13, 0, 0.27], 0.06, 0.06)], 0.02, 0.014), bloc(0.1, -0.52, 0.4, -0.28, 0.42, 0.01),
+        a = p('hand_r', f=0.7); return [chapelet([a + [0, 0, -0.72], a + [0, 0, 0.24]], (0.022, 0.022)), pate([(a + [-0.13, 0, 0.27], a + [0.13, 0, 0.27], 0.06, 0.06)], 0.02, 0.014), taille(0.08, -0.54, 0.4, -0.34, 0.0, 0.3), taille(0.0, -0.56, 0.48, -0.32, 0.3, 0.42),
                                        chapelet([(0.02, 0.5, 0.0), (0.02, 0.5, 0.2), (0.02, 0.5, 0.36), (0.02, 0.5, 0.5)], (0.17, 0.18, 0.14, 0.05), ride=lambda X: 0.012 * np.sin(X[..., 2] * 90))]
     return assise('casque', outils, (-14, 2, 0), bras_d=(0.3, -0.5, -0.75), avant_d=(0.8, -0.1, 0.3), doigts_d=70)
 
@@ -113,7 +121,7 @@ def lion():
     return melange(pate(L, 0.05, 0.02), pate(M, 0.02, 0.018), chapelet([(-0.55, 0, 0.12), (-0.66, 0.2, 0.05), (-0.42, 0.42, 0.045), (-0.1, 0.44, 0.045), (0.0, 0.43, 0.05)], (0.06, 0.05, 0.04, 0.045, 0.07)), bloc(-0.72, -0.36, 0.58, 0.5, 0.05, 0.004))
 
 
-UN = (1050, 210)
+UN = (2700, 260)
 QUAIS = {'abondance': (abondance, 3.3, UN), 'industrie': (industrie, 3.3, UN), 'seine': (seine, 3.6, (900, 210)), 'ville-de-paris': (ville_de_paris, 3.4, (900, 210)), 'flore': (flore, 3.3, (2600, 420)), 'france': (france, 4.2, (1200, 260)), 'science': (science, 2.4, (900, 180)),
          'agriculture': (agriculture, 2.6, (900, 180)), 'genie': (genie, 5.4, (1800, 340)), 'lion': (lion, 1.75, (1100, 220))}
 

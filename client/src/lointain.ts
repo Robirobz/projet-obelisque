@@ -802,7 +802,7 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
     for (const [x0, x1] of [[268, 357], [363, 397], [420, 493], [503, 575]]) for (const [y0, y1] of [[16, 60], [68, 112]]) { const [a, b] = cote(s, y0, y1); arbresJ(x0, a, x1, b, 13); }
     { const [a, b] = cote(s, 139, 154); arbresT(168, a, 262, b, 12); }                  // terrasses de l'ouest, plantées
     { const [a, b] = cote(s, 20, 138); arbresT(114, a, 133, b, 12); }                   // leurs trois rangs le long de la place : la ligne verte au-dessus du mur, que la zone montre aussi
-    { const [a, b] = cote(s, 15, 157.6); boite(J, 124, (a + b) / 2, 26, b - a, 0, 0, 4.3, CLAIR, GRAVIER); }   // terrasses : les murs du couloir d'entrée
+    { const [a, b] = cote(s, 15, s < 0 ? 154 : 157.6); boite(J, 124, (a + b) / 2, 26, b - a, 0, 0, 4.3, CLAIR, GRAVIER); }   // terrasses : les murs du couloir d'entrée
     { const [a, b] = cote(s, 72, 112); arbresL(700, a, 780, b, 12); }                    // arbres libres des parterres
     for (let q = 0; q < 28; q++) r();                                                   // T495 : tirages des anciennes ailes, pour que la suite de la ville ne bouge pas
   }
@@ -834,7 +834,7 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   sol(V, -495, q0 - 340, -297, q0 - 12, PELOUSE, 0.09); arbres(-532, q0 - 340, -503, q0 - 10); arbres(-290, q0 - 340, -261, q0 - 10);
   boite(V, -420, (bank + far) / 2, 40, bank - far + 8, 0, -2.6, 0.5, lin(0xb9b2a4), ASPHALTE);                                           // pont à pylônes
   for (const sx of [-1, 1]) for (const y of [bank + 3, far - 3]) { boite(V, -420 + sx * 22, y, 4.4, 4.4, 0, 0, 17, CLAIR, CLAIR, 0.85); boite(V, -420 + sx * 22, y, 2.6, 3.4, 0, 17, 21, OR); }
-  boite(V, 408, (bank + far) / 2, 9, bank - far + 8, 0, -1.4, 0.4, lin(0x8f8d88));                                                        // passerelle
+  // T503 : la passerelle est dans `quai-est` (decor/sud.ts), que le lieu `quai` remplace par la sienne
 
   // --- Ouest : avenue plantée puis bordée d'immeubles, qui monte vers l'arc ; palais à verrière, petit palais à dôme, quai planté ---
   const MONTEE = 8;                                                                    // m gagnés entre x = −706 (fin de la chaussée de scene.ts) et l'arc

@@ -8,11 +8,11 @@ import { MUR_TUILERIES } from './mur';
 type V3 = [number, number, number];
 type P = readonly [number, number];
 /** Pied du mur de la terrasse, de la pile d'angle de la place vers l'est : au nord il suit la rue qui s'infléchit, au sud il file droit. */
-export const MUR_RIVOLI: readonly P[] = [[106.9, 158], [126, 168.5], [270, 168.5]], MUR_QUAI: readonly P[] = [[106.9, -158], [257, -158]];
+export const MUR_RIVOLI: readonly P[] = [[106.9, 158], [126, 168.5], [270, 168.5]], MUR_QUAI: readonly P[] = [[106.9, -158], [118, -154.8], [257, -156.1]];
 /** Axe de la rue de Rivoli, de la barrière à la chaussée droite (relevé), et de la voie sur berge. */
 const AXE_RIVOLI: readonly P[] = [[108, 166.2], [119.5, 174.4], [131.4, 181], [148.4, 184], [160, 184.4], [760, 184.4]], AXE_QUAI: readonly P[] = [[108, -165.4], [143.8, -169.5], [170, -171], [760, -174]];
 // teintes linéaires, avant la lumière cuite
-const PIERRE: V3 = [0.644, 0.665, 0.687], JOINT: V3 = [0.361, 0.381, 0.392], CREUX: V3 = [0.102, 0.112, 0.117], HAUT: V3 = [0.716, 0.73, 0.738], CHAUSSEE: V3 = [0.258, 0.283, 0.319], TROTTOIR: V3 = [0.485, 0.521, 0.552], BLANC_ROUTE: V3 = [0.694, 0.687, 0.644], FER: V3 = [0.0242, 0.0356, 0.0331], VERT: V3 = [0.0284, 0.0685, 0.0395], HAIE: V3 = [0.09, 0.13, 0.05];
+const PIERRE: V3 = [0.644, 0.665, 0.687], JOINT: V3 = [0.361, 0.381, 0.392], CREUX: V3 = [0.102, 0.112, 0.117], HAUT: V3 = [0.716, 0.73, 0.738], CHAUSSEE: V3 = [0.258, 0.283, 0.319], TROTTOIR: V3 = [0.485, 0.521, 0.552], BLANC_ROUTE: V3 = [0.694, 0.687, 0.644], FER: V3 = [0.0242, 0.0356, 0.0331], HAIE: V3 = [0.09, 0.13, 0.05];
 const QUAI = { nord: -160, sud: -180, parapet: -181.6 } as const;
 
 /** Bande verticale le long de `pts`, de h0 à h1, avancée de `av` m vers la rue ; `s` : 1 la rue est au nord, -1 au sud. */
@@ -66,12 +66,12 @@ export function rueRivoli(m: Maille): void {
   for (let x = 134; x < 270; x += 26) lampadaire(m, x, 170.2);
 }
 export function quaiLoin(m: Maille): void {
-  // --- Quai : chaussée, trottoir au pied de la terrasse, promenade et parapet côté Seine, boîtes vertes des bouquinistes ---
-  sol(m, 106.5, QUAI.sud, 1000, QUAI.nord, CHAUSSEE); sol(m, 106.5, QUAI.nord, 795, -158, TROTTOIR, 0.12); sol(m, 106.5, QUAI.parapet, 1000, QUAI.sud, TROTTOIR, 0.12);
+  // --- Quai : chaussée, trottoir au pied de la terrasse, promenade et parapet côté Seine ---
+  sol(m, 106.5, QUAI.sud, 1000, QUAI.nord, CHAUSSEE); sol(m, 106.5, QUAI.nord, 795, -154.5, TROTTOIR, 0.12); sol(m, 106.5, QUAI.parapet, 1000, QUAI.sud, TROTTOIR, 0.12);
   mur(m, MUR_QUAI, -1);
-  { const p: P[] = [[257, -157], [795, -157]]; m.objet(520, -157); bande(m, p, -1, 0, 2.7, PIERRE); bande(m, p, -1, 2.7, 3, HAUT, 0.15); dessus(m, p, -1, 3, HAUT, -0.5, 0.15); }
+  // T503 : la terrasse du Bord de l'Eau garde sa hauteur jusqu'à l'avenue, sur sa vraie ligne (celle du lieu `quai`, qui remplace ce maillage)
+  { const p: P[] = [[257, -156.1], [400, -157.5], [795, -160]]; m.objet(520, -157); bande(m, p, -1, 0, 4.1, PIERRE); bande(m, p, -1, 4.1, 4.4, HAUT, 0.15); dessus(m, p, -1, 4.4, HAUT, -0.5, 0.15); }
   boite(m, 553, QUAI.parapet, 893, 0.45, 0, 0, 1, PIERRE, HAUT);
-  for (let x = 180; x < 520; x += 15.6) boite(m, x, QUAI.parapet, 9.8, 0.75, 0, 1, 1.42, VERT);
   tirets(m, AXE_QUAI, 0, 560, 0.09); tirets(m, AXE_QUAI, -3.4, 560, 0.09);
   for (let x = 134; x < 270; x += 26) lampadaire(m, x, QUAI.sud - 0.7);
 }

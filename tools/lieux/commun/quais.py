@@ -27,7 +27,7 @@ J = lambda X, Y: (-(Y + 172.0), X - 590.0)
 LOUVRE = RepereLieu(1189.2, 23.4, 95.0)                                      # repère du lieu `louvre` : ses trois passages du quai et leur bout
 PASSAGES, BOUT = ((-149.8, 3.9), (-137.7, 3.8), (-125.8, 3.8)), -142.6
 # lignes du plan, d'ouest en est
-MUR = [(105, -154.3), (118, -154.5), (400, -157.5), (430, -157.0), (795, -160.0)]
+MUR = [(105, -158.0), (107.2, -158.0), (118, -154.8), (400, -157.5), (430, -157.0), (795, -160.0)]
 BORD_N = [(105, -158.9), (107, -158.9), (118.8, -157.9), (346, -160.2), (602.8, -162.7), (726.7, -164.1), (790.9, -164.8)]
 BORD_S = [(105, -171.5), (107.5, -171.7), (113, -174.6), (122.7, -177.7), (405, -179.2), (616, -180.4), (751, -181.1), (822, -185.0)]
 PAR = [(105, -182.1), (359, -183.2), (408, -183.9), (420, -185.0), (793, -186.0), (821.4, -188.0)]
@@ -37,7 +37,7 @@ FLORE_N = [(824.3, -168.1), (855.8, -168.1), (874.6, -166.5), (910.9, -161.5), (
 FRONT = [(852.5, -153.3), (923.8, -145.5)], [(937.7, -143.9), (1008, -136.8), (1034.0, -133.9)], [(1048.2, -133.3), (1081.3, -129.6)]
 TREMIE = dict(x0=640.0, x1=727.3, n=(-164.9, -166.0), s=(-170.2, -171.7), fond=-4.4)
 CADRES = {'quai': [-18.0, 14.6, -485.0, 1.0], 'galerie': [-44.0, 19.0, -2.6, 548.0]}
-FIN_EST = 1100.6                                                             # barrière de l'est
+FIN_EST = 1106.0                                                             # barrière de l'est
 CROIX = {'quai': (405.3, 421.1), 'galerie': (801.6, 867.6)}
 VERT_BOITE, VERT_DOS = (40, 66, 50), (30, 50, 40)
 interp = lambda L, X: np.interp(X, [p[0] for p in L], [p[1] for p in L])
@@ -85,7 +85,7 @@ class Quais:
                 if detail: f(-0.05, 1.0, 1.14, PALE, I); f(0.47, 1.0, 1.14, PALE, N); f(0.5, -0.16, 0.06, PALE, N); M.plan([P(p, 0.42, 0.06), P(q, 0.42, 0.06), P(q, 0.5, 0.06), P(p, 0.5, 0.06)], PALE, (0, 0, 1)); M.plan([P(p, 0, 1.0), P(q, 0, 1.0), P(q, -0.05, 1.0), P(p, -0.05, 1.0)], SOMBRE, (0, 0, -1))
                 M.plan([P(p, -0.05, 1.14), P(q, -0.05, 1.14), P(q, 0.47, 1.14), P(p, 0.47, 1.14)], PALE, (0, 0, 1))
             for u, k in ((0.0, -1), (D, 1)): M.plan([P(u, -0.05, 0), P(u, 0.47, 0), P(u, 0.47, 1.14), P(u, -0.05, 1.14)], PALE, (*(k * (p - q) for p, q in zip(J(*t), J(0, 0))), 0))
-            if solide: self.cloison((a[0] + s[0] * 0.21, a[1] + s[1] * 0.21), (b[0] + s[0] * 0.21, b[1] + s[1] * 0.21), 0.21, 'zone-parapet', 1.14); self.ombres += [('b', *J(a[0] + t[0] * D * (k + 0.5) / 30, a[1] + t[1] * D * (k + 0.5) / 30), abs(t[1]) * D / 60 + 0.1, abs(t[0]) * D / 60 + 0.1, 1.1, 0.6) for k in range(30)]
+            if solide: self.cloison((a[0] + s[0] * 0.35, a[1] + s[1] * 0.35), (b[0] + s[0] * 0.35, b[1] + s[1] * 0.35), 0.35, 'zone-parapet', 1.14); self.ombres += [('b', *J(a[0] + t[0] * D * (k + 0.5) / 30, a[1] + t[1] * D * (k + 0.5) / 30), abs(t[1]) * D / 60 + 0.1, abs(t[0]) * D / 60 + 0.1, 1.1, 0.6) for k in range(30)]
 
     def quai_bas(self, haut, bord, M=None, arbres=()):
         """Berge pavée au niveau de l'eau, entre le pied du mur et sa bordure de pierre."""
@@ -130,9 +130,9 @@ class Quais:
     # --------------------------------------------------------------- mur de la terrasse, plan
     def terrasse(self, P, a, b, relief, G, O=None):
         """La terrasse du Bord de l'Eau de X = a à b : mur, balustrade basse, les deux rangs d'arbres du relevé au-dessus."""
-        X = [a] + [p[0] for p in MUR if a + 1 < p[0] < b - 1] + [b]; L = [(x, float(interp(MUR, x))) for x in X]
+        X = [a] + [p[0] for p in MUR if a + 1 < p[0] < b - 1] + [b]; L = [(x, float(interp(MUR, x))) for x in X]; bout = (X[-1] + 2.5 if b < 795 else b)
         for p, q in zip(L, L[1:]): F = RU.Pan(J(*p), J(*q)); P.terrasse(F, relief, portes=[x - p[0] for x in (412.0,) if p[0] < x < q[0]])
-        if P is self.P: [self.cloison((p[0], p[1] + 0.12), (q[0], q[1] + 0.12), 0.3, 'zone-terrasse', 5.6) for p, q in zip(L, L[1:])]
+        if P is self.P: [self.cloison((p[0], p[1] + 0.12), (bout if q[0] == b else q[0], q[1] + 0.12), 0.3, 'zone-terrasse', 5.6) for p, q in zip(L, L[1:])]
         G.bande(J(b, float(interp(MUR, b)) + 9.5), J(a, float(interp(MUR, a)) + 9.5), 4.3, 5.9, 'haie', [0.62, 0.66, 0.5], (1, 0, 0)); G.bande(J(b, float(interp(MUR, b)) + 26.0), J(a, float(interp(MUR, a)) + 26.0), 3.6, 12.0, 'lisiere', [0.55, 0.58, 0.46], (1, 0, 0))
         for k, x in enumerate(np.arange(a + 3, b, 7.5)):
             for dy, r in ((6.4, 0), (18.5, 1)):
@@ -221,7 +221,7 @@ class Quais:
             SR.roues(Fe, droit, Y - s, [3.9, 7.2]); g = interp(BORD_G, X); SR.roues(Fe, ch & (X > 870) & (X < 1028), Y - g, [2.0, 5.2, 8.6]); pave = ch & (X > 813) & (X < 1052) & (Y < -150)       # chaussée pavée devant l'aile de Flore
             r = np.floor(X / 0.22) * 3.7 + np.floor((Y + 0.11 * (np.floor(X / 0.22) % 2)) / 0.17) * 9.1; Fe.rgb[pave] = (np.array([142, 137, 128.0]) * (1 + 0.16 * (((np.sin(r * 12.9898) * 43758.5453) % 1) - 0.5))[..., None])[pave]
         SR.caniveaux(Fe, self.aretes); Fe.rgb *= (1 + 0.03 * nap(9, 1) + 0.014 * nap(2.6, 2) + 0.06 * nap(28, 3))[..., None]
-        for F in self.pieds: SR.pied(Fe, *F)
+        for x0, y0, x1, y1, *_ in self.pieds: l = math.hypot(x1 - x0, y1 - y0); SR.pied(Fe, x0, y0, x1, y1, abs(y1 - y0) / l, -(x1 - x0) / l * (1 if y1 > y0 else -1))
         self.vu = np.asarray(Image.fromarray((Fe.part(self.dalles + self.nappes, 2) > 0.02).astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(9))) > 0
         Fe.ombres_mobilier(self.ombres); im = Image.new('L', (Fe.W, Fe.H), 0); dr = ImageDraw.Draw(im); r = np.random.RandomState(503); kx, ky = Fe.W / Fe.LX, Fe.H / Fe.LY; OX, OY = RI.OX, RI.OY
         for a, b, e in self.troncs:                                           # houppiers : taches de feuilles, trouées de soleil
@@ -266,20 +266,26 @@ class Quais:
     def couloir(self, T, pas=46.0):
         """`T` : tronçons [(x0, x1, ligne nord, ligne sud)] ; d'un tronçon à l'autre, une boîte à cheval sur leur largeur commune."""
         B = []
-        for i, (x0, x1, N, S) in enumerate(T):
+        def droites(a, b, N, S):                                              # tranches sans angle, de 3 m au plus : bouts des tronçons et redans
+            X = np.linspace(a, b, max(1, math.ceil((b - a) / 3.0)) + 1)
+            for u, v in zip(X, X[1:]): V = np.linspace(u, v, 5); n, s = interp(N, V).min(), interp(S, V).max(); B.append([round((u + v) / 2, 3), round((n + s) / 2, 3), round((v - u) / 2 + 0.6, 3), round((n - s) / 2, 3)])
+        for i, (x0, x1, N, S, *redan) in enumerate(T):
+            e = 2.6; V = np.linspace(x0 - e, x0 + e, 7)
+            if i: q = T[i - 1]; n, s = min(interp(N, V[3:]).min(), interp(q[2], V[:4]).min()), max(interp(S, V[3:]).max(), interp(q[3], V[:4]).max()); B.append([round(x0, 3), round((n + s) / 2, 3), round(e, 3), round((n - s) / 2, 3)])
+            if redan: droites(x0, x1, N, S); continue
             K = sorted({x0, x1, *[p[0] for L in (N, S) for p in L if x0 + 4 < p[0] < x1 - 4]}); K = [k for j, k in enumerate(K) if j in (0, len(K) - 1) or k - K[j - 1] > 3]; X = [K[0]]
             for a, b in zip(K, K[1:]): d = lambda L: interp(L, b) - interp(L, a); m = max(1, math.ceil((b - a) / pas), math.ceil(abs(d(N) - d(S)) / 1.3)); X += [a + (b - a) * (j + 1) / m for j in range(m)]
             p = lambda x: abs(interp(N, x + 2) - interp(N, x - 2) + interp(S, x + 2) - interp(S, x - 2)) / 8 * (interp(N, x) - interp(S, x)); B += [self.boite(a, b, N, S, (1.5 + p(a)) if a > x0 else 0, (1.5 + p(b)) if b < x1 else 0) for a, b in zip(X, X[1:])]
-            if i: q = T[i - 1]; e = 2.6 + max(p(x0), 0); V = np.linspace(x0 - e, x0 + e, 7); n, s = min(interp(N, V[3:]).min(), interp(q[2], V[:4]).min()), max(interp(S, V[3:]).max(), interp(q[3], V[:4]).max()); B.append([round(x0, 3), round((n + s) / 2, 3), round(e, 3), round((n - s) / 2, 3)])
+            [droites(*q, N, S) for x, q in ((x0, (x0, x0 + 4.0)), (x1, (x1 - 4.0, x1))) if p(x) > 0.3 and x1 - x0 > 9]
         return B
 
     def aires(self):
-        e = 0.35; n = lambda L: [(x, y - 0.42) for x, y in L]; s = lambda L: [(x, y + e) for x, y in L]
+        n = lambda L: [(x, y + 0.55) for x, y in L]; s = lambda L: [(x, y - 0.6) for x, y in L]       # les murs sont des solides : l'aire les dépasse un peu, pour que rien n'arrête avant eux
         if self.quai: return self.couloir([(102.9, 108.0, [(100, -159.0), (110, -159.0)], [(100, -171.4), (110, -171.4)]), (108.0, 590.8, n(MUR), s(PAR))])
-        front = n([(914.9, -146.5)] + [(923.4, -145.6)]); lions = n([(923.4, -147.3), (938.1, -145.7)]); G = n(FRONT[1]); sud = s(PAR_G)
-        T = [(587.4, 795.0, n(MUR), s(PAR)), (795.0, 826.2, [(795, -157.6), (827, -157.6)], s([(795, -186.1), (821.4, -188.0), (827, -188.4)])), (826.2, 914.9, [(826.2, -162.8), (859, -163.5), (914.9, -157.8)], s([(826.2, -188.4), (854, -188.6), (858.5, -189.2), (901, -185.4), (950, -179.2)])),
-             (914.9, 923.4, front, sud), (923.4, 938.1, lions, sud), (938.1, 1033.6, G, sud), (1033.6, 1038.6, n([(1033.6, -137.8), (1048.75, -136.2)]), sud), (1038.6, 1048.75, n([(1033.6, -137.8), (1048.75, -136.2)]), [(1038, -177.6), (1049, -177.6)]),
-             (1048.75, 1080.8, n(FRONT[2]), [(1048, -177.7), (1053.6, -177.6), (1087, -175.0)]), (1080.8, 1097.4, n([(1080, -132.6), (1097, -130.7)]), [(1053.6, -177.6), (1087, -175.0), (1097, -173.1)]), (1097.4, FIN_EST - 0.4, n([(1096, -130.9), (1102, -130.2)]), [(1096, -162.7), (1102, -162.1)])]
+        front = n([(914.9, -146.5)] + [(923.4, -145.6)]); lions = n([(923.4, -147.0), (938.1, -145.35)]); G = n(FRONT[1]); sud = s(PAR_G)
+        T = [(587.4, 795.0, n(MUR), s(PAR)), (795.0, 826.2, n([(795, -157.0), (827, -157.0)]), s([(795, -186.0), (821.4, -188.0), (827, -188.5)])), (826.2, 914.2, n([(826.2, -162.0), (852.5, -162.3), (859.8, -163.2), (914.3, -157.4)]), s([(826.2, -188.5), (854, -188.8), (858.5, -189.2), (901, -185.4), (950, -179.2)])),
+             (914.2, 923.4, front, sud, 1), (923.4, 938.1, lions, sud, 1), (938.1, 1034.6, G, sud), (1034.6, 1039.0, n([(1033.6, -137.6), (1048.75, -136.0)]), sud, 1), (1039.0, 1048.75, n([(1033.6, -137.6), (1048.75, -136.0)]), s([(1038, -178.0), (1049, -178.1)]), 1),
+             (1048.75, 1080.8, n(FRONT[2]), s([(1048, -178.1), (1053.6, -178.0), (1087, -175.4)])), (1080.8, 1095.0, n([(1080, -132.4), (1097, -130.6)]), s([(1053.6, -178.0), (1087, -175.3), (1097, -173.5)]), 1), (1095.0, 1097.4, n([(1094, -128.8), (1108, -127.3)]), s([(1087, -175.3), (1097, -173.5)]), 1), (1097.4, FIN_EST + 3.0, n([(1094, -128.8), (1110, -127.1)]), s([(1097.8, -163.0), (1110, -161.6)]))]
         return self.couloir(T) + [LOUVRE.boite([u, BOUT - 3.1, r - 0.02, 5.9]) for u, r in PASSAGES]
 
     # --------------------------------------------------------------- les deux lieux
@@ -295,15 +301,16 @@ class Quais:
         for x in np.arange(a + 5, b, 7.6): h = self.hasard(x, 3); p = J(float(x), float(interp(PAR, x)) + 3.2); self.arbres_loin += [p[0], SLAB_H, -p[1], h * 6.283, 0.8 + 0.22 * h]
 
     def lieu_quai(self):
-        P, Q, F = self.P, self.Q, self.F; self.pieds = [(*J(a[0], a[1]), *J(b[0], b[1]), 1, 0) for a, b in zip(MUR, MUR[1:])]; self.terrasse(P, 105.6, 590.0, True, self.G); self.parapet(self.ligne(PAR, 105.6, 408.6)); self.parapet(self.ligne(PAR, 418.4, 590.0))
+        P, Q, F = self.P, self.Q, self.F; self.pieds = [(*J(a[0], a[1]), *J(b[0], b[1])) for a, b in zip(MUR, MUR[1:])]; self.terrasse(P, 105.6, 590.0, True, self.G); self.parapet(self.ligne(PAR, 105.6, 408.6)); self.parapet(self.ligne(PAR, 418.4, 590.0))
         # l'Orangerie sur la terrasse
         W = RU.Pan(J(132, -131), J(237, -131)); [P.pan(W, i * 5.83, 0.0, (i + 1) * 5.83, 9.0 + 3.0, 0, 'orangerie') for i in range(18)]; P.pan(W, 0, 12.0, W.L, 15.0, 0, 'nu', (0, 0, 1, 0.4), d1=-6.0)
         self.quai_bas([(105.6, -182.5), (359, -183.6), (408, -184.3), (420, -185.4), (590.0, -185.86)], [(105.6, -189.0), (300, -190.0), (408, -191.6), (590.0, -193.4)], arbres=[(x, -187.4) for x in range(436, 590, 8)])
-        axe = lambda t, u: J(413.5 - u, -184.0 - t); FQ.passerelle(F, axe, 0.0, 150.0); self.cloison((408.6, -183.9), (418.4, -184.2), 0.16, 'zone-barriere', 1.06); RA.barriere(Repere(F, *J(413.5, -183.75), 0 + math.pi / 2), -4.9, 4.9, 0.0); FQ.peniche(F, lambda t, u: J(253.0 + t, -331.0 + u), 46.0, 5.6, (44, 52, 62), (196, 84, 60)); FQ.peniche(F, lambda t, u: J(500.0 + t, -330.4 + u), 38.0, 5.2, (52, 70, 62), (222, 214, 196)); FQ.peniche(F, lambda t, u: J(511.0 - t, -197.2 - u), 38.5, 5.1, (38, 46, 60), (206, 196, 170), True)
-        self.pont_royal(self.LF, self.LF, True); self.planter(PAR, 128, 588, (405.3, 413.5, 421.1)); self.lointain(590.0, 795.0); B = self.neuf(); RA.barriere(Repere(B, 0, 0.45, 0), *(J(590, float(interp(L, 590)))[0] + d for L, d in ((MUR, 0.1), (PAR, -0.1))), 0.0); return [dict(nom='porte-galerie', mat='vcFlat', m=B)], 'loin-galerie'
+        axe = lambda t, u: J(413.5 - u, -184.0 - t); FQ.passerelle(F, axe, 0.0, 150.0); self.cloison((408.2, -184.0), (419.0, -184.2), 0.34, 'zone-barriere', 1.06); RA.barriere(Repere(F, *J(413.5, -183.75), 0 + math.pi / 2), -4.9, 4.9, 0.0); FQ.peniche(F, lambda t, u: J(253.0 + t, -331.0 + u), 46.0, 5.6, (44, 52, 62), (196, 84, 60)); FQ.peniche(F, lambda t, u: J(500.0 + t, -330.4 + u), 38.0, 5.2, (52, 70, 62), (222, 214, 196)); FQ.peniche(F, lambda t, u: J(511.0 - t, -197.2 - u), 38.5, 5.1, (38, 46, 60), (206, 196, 170), True)
+        self.pont_royal(self.LF, self.LF, True); self.planter(PAR, 128, 588, (405.3, 413.5, 421.1)); self.lointain(590.0, 795.0); B = self.neuf(); RA.barriere(Repere(B, 0, 0.45, 0), *(J(590, float(interp(L, 590)))[0] + d for L, d in ((MUR, 0.45), (PAR, -0.3))), 0.0); return [dict(nom='porte-galerie', mat='vcFlat', m=B)], 'loin-galerie'
 
     def lieu_galerie(self):
-        P, Q, F, G = self.P, self.Q, self.F, self.G; j = lambda L: [J(*p) for p in L]; self.pieds = [(*J(*a), *J(*b), 1, 0) for a, b in zip(MUR[-2:], MUR[-1:])]; self.terrasse(P, 590.0, 795.0, True, G); c = RU.chaine(j([(795.0, -160.0), (795.0, -134.0)])); [P.terrasse(f, True) for f in c]; G.bande(J(804, -128), J(780, -128), 3.0, 12.0, 'lisiere', [0.55, 0.58, 0.46], (1, 0, 0)); G.bande(J(828, -124), J(796, -124), 0.0, 11.0, 'lisiere', [0.55, 0.58, 0.46], (1, 0, 0))
+        P, Q, F, G = self.P, self.Q, self.F, self.G; j = lambda L: [J(*p) for p in L]; self.pieds = [(*J(*a), *J(*b)) for a, b in zip(MUR[-2:], MUR[-1:])]; self.terrasse(P, 590.0, 795.0, True, G); c = RU.chaine(j([(795.0, -160.0), (795.0, -134.0)])); [P.terrasse(f, True) for f in c]; G.bande(J(830, -138.4), J(794, -138.4), 0.0, 9.5, 'lisiere', [0.55, 0.58, 0.46], (1, 0, 0))
+        for X, Y in ((797.6, -145.0), (798.2, -140.5), (808.0, -140.0), (814.0, -141.0), (820.5, -140.0), (825.2, -144.5)): h = self.hasard(X, Y); p = J(X, Y); self.arbres_loin += [p[0], 0.0, -p[1], h * 6.283, 0.78 + 0.2 * h]
         self.parapet(self.ligne(PAR, 590.0, 821.4) + [(829.2, -189.3)]); self.parapet([(850.6, -189.8), (858.5, -189.2)] + PAR_G[1:]); self.parapet([(1038.6, -168.6), (1040.0, -178.0), (1053.4, -178.2)]); self.parapet([(1087.2, -175.2), (1097.0, -173.5), (1098.0, -163.0), (1140.0, -158.2)]); self.parapet([(1140.0, -158.2), (1265, -144.0), (1420, -121.0)], solide=False, pas=60, detail=False)
         self.quai_bas([(590.0, -185.86), (793, -186.4), (821.0, -188.4)], [(590.0, -193.4), (700, -194.0), (821.0, -194.6)], arbres=[(x, -188.3) for x in range(596, 760, 8)]); self.quai_bas([(861.0, -189.4), (901, -185.8), (950, -179.6), (994.8, -174.2), (1031.0, -170.0)], [(861.0, -196.2), (901, -193.6), (950, -188.4), (994.8, -182.6), (1031.0, -177.6)], arbres=[(880, -192.6), (897, -190.6), (920, -188.0), (948, -184.6), (962, -183.0)])
         self.tremie(); self.pont_royal(Q, F); self.pont_carrousel(Q, F)
@@ -312,15 +319,22 @@ class Quais:
         P.masse(*J(1034.8, -137), *J(1047.6, -124), 21.0, sol=False); P.lanternon(RU.chaine(j([(1034.0, -132.0), (1034.4, -137.5), (1048.3, -136.0), (1047.9, -131.0)]))); g = RU.Pan(*j(FRONT[2])); ab = lambda p: (p[0] - g.a[0]) * g.t[0] + (p[1] - g.a[1]) * g.t[1]; S = [(ab(J(*LOUVRE.jeu(u, BOUT))), r) for u, r in PASSAGES]
         def fond(s): u, r = min(((u, r) for (c_, r), (u, _) in zip(S, PASSAGES)), key=lambda v: abs(ab(J(*LOUVRE.jeu(v[0], BOUT))) - s)); return J(*LOUVRE.jeu(u + (r if s > ab(J(*LOUVRE.jeu(u, BOUT))) else -r), BOUT))
         k = P.grands_guichets(g, S, fond); P.lanternon(RU.chaine(j([(1080.8, -127.0), (1081.2, -132.3), (1094.6, -130.9), (1094.2, -125.6)]))); P.galerie(RU.Pan(*j([(1094.4, -128.4), (1265.0, -109.8)])), relief=lambda p: p[1] < 520, graine=1); [P.aile(v, relief=lambda p: False) for v in RU.chaine(j([(1265.0, -111.0), (1420.0, -92.0)]))]
-        for (a, b), z in (((FRONT[0][0], FRONT[0][1]), 17.2), (((923.8, -147.0), (937.7, -145.4)), 17.2), ((FRONT[1][0], FRONT[1][-1]), 17.2)): self.pieds.append((*J(*a), *J(*b), 1, 0))
+        self.pieds += [(*J(*a), *J(*b)) for a, b in (FRONT[0], ((923.8, -147.0), (937.7, -145.4)), (FRONT[1][0], FRONT[1][-1]))]
         A, M = Fl.P(m, 0, D), self.neuf(); vert, bronze = (0.075, 0.13, 0.105), (0.10, 0.16, 0.13); Z = g.P(k, 0, 0.9)
         def carpeaux(n): return lambda t: (self.statue(t, 'flore', 0.05, 0.0, 17.75, 0, n), [self.statue(t, s, 0.9, y, 26.0, r, n, ech=1.0) for s, y, r in (('science', -3.4, -math.pi / 2), ('agriculture', 3.4, math.pi / 2))], self.statue(t, 'france', 0.7, 0.0, 26.75, 0, n))
         ab_, in_ = J(1050.6, -176.6), J(1088.8, -173.0)
         def petitot(n): o = J(1070.0, -172.0); return lambda t: (self.statue(t, 'abondance', ab_[0] - o[0], ab_[1] - o[1], 3.42, math.pi, n), self.statue(t, 'industrie', in_[0] - o[0], in_[1] - o[1], 3.42, math.pi, n), self.statue(t, 'genie', Z[0] - o[0], Z[1] - o[1], 10.5, math.pi / 2, n, bronze))
-        self.oeuvres = [('flore', carpeaux, (A[0], A[1]), 95), ('petitot', petitot, J(1070.0, -172.0), 70)]; self.socle(Q, 1050.6, -176.6); self.socle(Q, 1088.8, -173.0); [self.solide(X, Y, 1.55, 1.8, 'zone-socle', 7.0) for X, Y in ((1050.6, -176.6), (1088.8, -173.0))]
+        self.oeuvres = [('flore', carpeaux, (A[0], A[1]), 95), ('petitot', petitot, J(1070.0, -172.0), 70)]; self.socle(Q, 1050.6, -176.6); self.socle(Q, 1088.8, -173.0); [self.solide(X, Y, 1.7, 1.85, 'zone-socle', 7.0) for X, Y in ((1050.6, -176.6), (1088.8, -173.0))]
         for s, X, Y in (('seine', 1064.0, -302.0), ('ville-de-paris', 1100.0, -298.0)): self.socle(Q, X, Y); x, y = J(X, Y); self.statue(M, s, x, y, 3.42, 0.0, 1)
         for X in (926.2, 935.3): Y = float(interp([(923.8, -147.0), (937.7, -145.4)], X)) - 1.5; x, y = J(X, Y); F.bloc(x - 1.2, y - 0.62, x + 1.2, y + 0.62, SLAB_H, 1.1, PIERRE); F.bloc(x - 1.28, y - 0.7, x + 1.28, y + 0.7, 1.1, 1.24, PALE); self.statue(M, 'lion', x, y, 1.24, 0, 0, vert); self.solide(X, Y, 0.75, 1.3, 'zone-socle', 3.0)
         RI.souder(F, M)
+        # façades solides, un mètre d'épaisseur derrière leur nu
+        for C in ([(826.6, -150.0), (826.6, -162.0), (852.5, -162.0), (852.5, -153.3), (923.8, -145.5), (923.8, -147.0), (937.7, -145.4), (937.7, -143.9), (1008, -136.8), (1034.0, -133.9), (1034.4, -137.5), (1048.3, -136.0), (1048.2, -133.3)], [(1081.0, -129.6), (1081.2, -132.3), (1094.6, -130.9), (1094.4, -128.4), (1112.0, -126.5)]):
+            for a, b_ in zip(C, C[1:]): l = math.dist(a, b_); t = ((b_[0] - a[0]) / l, (b_[1] - a[1]) / l); d = min(0.5, l / 2); self.cloison((a[0] - t[1] * d, a[1] + t[0] * d), (b_[0] - t[1] * d, b_[1] + t[0] * d), d, 'zone-facade', 17.0)
+        self.solide(794.7, -147.0, 0.35, 13.3, 'zone-terrasse', 5.6); self.solide(1048.0, -134.4, 0.65, 1.8, 'zone-facade', 17.0); self.solide(1086.6, -174.95, 1.0, 0.75, 'zone-barriere', 1.06)
+        self.solide(839.55, -162.6, 5.85, 0.95, 'zone-facade', 17.0)                # avant-corps de Flore
+        B_ = [v for u, r_ in PASSAGES for v in (u - r_, u + r_)]
+        for u, v in zip(B_[1::2], B_[2::2]): a, b_ = LOUVRE.jeu(u, BOUT + 1.5), LOUVRE.jeu(v, BOUT + 1.5); m_ = ((a[0] + b_[0]) / 2, (a[1] + b_[1]) / 2); self.solide(*m_, math.dist(a, b_) / 2, 3.0, 'zone-facade', 9.0, math.atan2(b_[1] - a[1], b_[0] - a[0]))
         # fossé de l'aile de Flore : muret et grille basse
         C = [(852.5, -162.3), (859.8, -163.2), (914.3, -157.4), (914.7, -146.8)]
         for a, b in zip(C, C[1:]): R = Repere(F, *J(*a), math.atan2(J(*b)[1] - J(*a)[1], J(*b)[0] - J(*a)[0])); l = math.dist(a, b); R.bloc(0, -0.2, l, 0.2, 0, 0.5, PIERRE, 'sn'); R.bloc(0, -0.24, l, 0.24, 0.5, 0.6, PALE, 'hsn'); G.bande(J(*a), J(*b), 0.6, 1.7, 'grille', [0.95, 0.97, 0.95], dos=[0.78] * 3); self.cloison(a, b, 0.22, 'zone-grille', 1.7)
@@ -344,9 +358,9 @@ class Quais:
             x, y = LOUVRE.jeu(u, BOUT - 0.0 + 3.15); RA.barriere(Repere(B, *J(x, y), LOUVRE.a + math.pi / 2), -r_, r_, 0.0)
             for s, k_ in ((-r_, 1), (r_, -1)): a, b = J(*LOUVRE.jeu(u + s, BOUT)), J(*LOUVRE.jeu(u + s, BOUT + 9)); d = tuple(k_ * (p - q_) for p, q_ in zip(J(*LOUVRE.jeu(1, 0)), J(*LOUVRE.jeu(0, 0)))); V.face([(*a, 0), (*b, 0), (*b, 8.8), (*a, 8.8)], (*d, 0), [AR.uv('nu', *v) for v in ((0, 0), (1, 0), (1, 1), (0, 1))], 'ombre')
             a, b, c_, d = (J(*LOUVRE.jeu(u + s, BOUT + v)) for s, v in ((-r_, 0), (r_, 0), (r_, 9), (-r_, 9))); V.face([(*p, 8.8) for p in (a, b, c_, d)], (0, 0, -1), [AR.uv('nu', *v) for v in ((0, 0), (1, 0), (1, 1), (0, 1))], 'ombre')
-        f = RU.Pan(J(*LOUVRE.jeu(-156, BOUT + 9)), J(*LOUVRE.jeu(-120, BOUT + 9))); [V.pan(f, i * 6, 0, i * 6 + 6, 9, 0, 'dehors', lum='ombre') for i in range(6)]
-        D_ = self.neuf(); RA.barriere(Repere(D_, 0, -3.05, 0), -14.4, 13.4, 0.0); b = lambda a, c_: (RA.barriere(Repere(F, *J(*a), math.atan2(J(*c_)[1] - J(*a)[1], J(*c_)[0] - J(*a)[0])), 0, math.dist(a, c_), 0.0), self.cloison(a, c_, 0.1, 'zone-barriere', 1.06))
-        b((795.4, -157.0), (826.4, -157.0)); b((829.0, -188.7), (850.9, -188.9)); b((1053.6, -178.0), (1087.0, -175.4)); b((FIN_EST, -129.0), (FIN_EST, -162.6))
+        V.face([(*J(*LOUVRE.jeu(u, BOUT + v)), 0.0) for u, v in ((-156, 0.3), (-120, 0.3), (-120, 9), (-156, 9))], (0, 0, 1), [AR.uv('nu', *v) for v in ((0, 0), (1, 0), (1, 1), (0, 1))], 'ombre'); f = RU.Pan(J(*LOUVRE.jeu(-156, BOUT + 9)), J(*LOUVRE.jeu(-120, BOUT + 9))); [V.pan(f, i * 6, 0, i * 6 + 6, 9, 0, 'dehors', (0, 0, 1, 0.56), lum='ombre') for i in range(6)]
+        D_ = self.neuf(); RA.barriere(Repere(D_, 0, -3.05, 0), -14.4, 13.4, 0.0); b = lambda a, c_: (RA.barriere(Repere(F, *J(*a), math.atan2(J(*c_)[1] - J(*a)[1], J(*c_)[0] - J(*a)[0])), 0, math.dist(a, c_), 0.0), self.cloison(a, c_, 0.3, 'zone-barriere', 1.06))
+        b((795.4, -157.0), (826.4, -157.0)); b((829.0, -188.7), (850.9, -188.9)); b((1053.6, -178.0), (1087.0, -175.4)); b((FIN_EST, -127.6), (FIN_EST, -162.0)); self.solide(FIN_EST + 1.9, -145.0, 2.0, 18.5, 'zone-barriere', 1.06)
         return [dict(nom='porte', mat='vcFlat', m=D_), dict(nom='porte-louvre', mat='vcFlat', m=B), dict(nom='loin-louvre', mat='z-rue-ombre', m=V.ombre)], 'loin-quai'
 
     def coupole(self, X, Y):
