@@ -288,7 +288,9 @@ class Plan:
     def _hors_hub(self, a, b, vu):
         """Ce qui reste d'un mur une fois ôté ce que la place dessine déjà, ce qui sort du cadre et ce qu'un voisin cache."""
         n = max(2, int(math.dist(a, b) / 0.25)); r, deb = [], None
-        bon = lambda t: self.ici(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) and not any(u - 0.8 <= a[0] + (b[0] - a[0]) * t <= w + 0.8 and v - 3 <= a[1] + (b[1] - a[1]) * t <= z + 0.1 for u, v, w, z in self.hub)
+        net = getattr(self, 'fronts_net', None)                                    # T455 : boîtes où ce lieu dessine les fronts, le reste est à son voisin
+        chez = lambda x, y: net is None or any(u <= x <= w and v <= y <= z for u, v, w, z in net)
+        bon = lambda t: chez(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) and self.ici(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) and not any(u - 0.8 <= a[0] + (b[0] - a[0]) * t <= w + 0.8 and v - 3 <= a[1] + (b[1] - a[1]) * t <= z + 0.1 for u, v, w, z in self.hub)
         for i in range(n + 1):
             v = bon(i / n) and (i in (0, n) or vu(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n))
             if v and deb is None: deb = i / n
@@ -318,9 +320,9 @@ class Plan:
                     sa, sb = sorted(((g[0] - x0) * tx + (g[1] - y0) * ty, (g[2] - x0) * tx + (g[3] - y0) * ty))
                     if sa - max(s[1] for s in S) > 1.6 or min(s[0] for s in S) - sb > 1.6 or any(min(sb, s[1]) - max(sa, s[0]) > 0.8 for s in S): continue
                     S.append((sa, sb, g[6])); pris.add(j); bouge = True
-            S.sort(); a, b = S[0][0], S[-1][1]; T = []
+            S.sort(); a, b = S[0][0], S[-1][1]; T = []; o = a if getattr(self, 'fronts_par_immeuble', False) else 0.0     # T455 : sans ce recul, un front dont le plus long mur n'est pas au bout passait pour un seul immeuble
             for sa, sb, q in S:                                                   # les maisons se touchent ; les miettes vont à la voisine
-                if T and (T[-1][2] == q or sb - T[-1][1] < 4.0): T[-1] = (T[-1][0], sb - a, T[-1][2])
+                if T and (T[-1][2] == q or sb - o - T[-1][1] < 4.0): T[-1] = (T[-1][0], sb - a, T[-1][2])
                 else: T.append((T[-1][1] if T else 0.0, sb - a, q))
             r.append((x0 + tx * a, y0 + ty * a, x0 + tx * b, y0 + ty * b, nx, ny, T))
         return r

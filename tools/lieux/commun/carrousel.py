@@ -12,6 +12,7 @@ from PIL import Image, ImageDraw, ImageFilter
 import ailes_carrousel as AI
 import arc_carrousel as ARC
 import statues_carrousel as STA
+import vue_lointaine as VL
 import zones_tuileries_feuil as FE
 import zones_tuileries_statues as ST
 from zones_tuileries_feuil import uv
@@ -33,6 +34,7 @@ GRILLE_X = 777.9
 AIRE = [(587.0, -13.5, 596.0, 13.5), (593.0, Y_SUD, 785.4, Y_NORD), (782.0, -14.1, 791.0, 14.1), (787.6, -112.0, 936.0, 130.2), (933.0, -98.0, 1000.0, 130.2)]
 FOSSES = [(803.4, 84.4, 816.6, 164.0), (804.6, -180.0, 817.6, -80.6)]          # avenue en tranchée, sous la terrasse
 P_ARC = 46.0
+GORGE, X_LOUVRE, Y_LOUVRE = 13.5, 1000.0, 3.0          # demi-largeur des portes ; milieu de celle de `louvre`
 BANDES = {'lisiere': (0, 352, 20.0), 'plafond': (352, 192, 21.0), 'mur': (544, 256, 12.0), 'haie': (800, 64, 12.0), 'fleurs': (864, 64, 9.0), 'arceaux': (928, 32, 10.0), 'grille': (960, 64, 4.0), 'ailes': (1024, 256, 1024.0)}
 H_AT = 1280
 SEL = 1
@@ -194,9 +196,11 @@ def construire(nom, fiche):
     garde((817, 130.7), (1000, 130.7)); garde((787, 130.7), (803, 130.7)); garde((787, -112.5), (804, -112.5)); garde((818, -112.5), (872, -112.5)); garde((872, -112.5), (936.5, -112.5)); garde((936.5, -98.5), (1000.4, -98.5))
     T.bloc(936.4, -112.6, 936.65, -98.4, 0, 0.3, PIERRE_B, 'hoe'); G.bande((936.5, -112.5), (936.5, -98.5), 0.3, 1.3, 'grille', [0.9] * 3, dos=[0.75] * 3)
 
-    # bout du lieu, en attendant la porte de `louvre` : la lisse basse verte du bout du jardin
-    F.bloc(1000.36, -98.5, 1000.44, 130.7, 0.18, 0.26, VERT_B, 'hoe'); solide(1000.4, 16.1, 0.05, 114.6, 'zone-cloture', 0.32)
-    for y in np.arange(-98.5, 130.8, 3.0): F.prisme(1000.4, float(y), 0.05, 0.05, 0, 0.32, 4, VERT_B)
+    # bout du lieu : la lisse basse verte du bout du jardin, ouverte devant la place du Carrousel (T499) ; la porte y a sa barrière
+    def lisse(m, x, y0, y1):
+        m.bloc(x - 0.04, y0, x + 0.04, y1, 0.18, 0.26, VERT_B, 'hoe')
+        for y in np.arange(y0, y1 + 0.1, 3.0): m.prisme(x, float(y), 0.05, 0.05, 0, 0.32, 4, VERT_B)
+    for y0, y1 in ((-98.5, Y_LOUVRE - GORGE), (Y_LOUVRE + GORGE, 130.7)): lisse(F, X_LOUVRE + 0.4, y0, y1); solide(X_LOUVRE + 0.4, (y0 + y1) / 2, 0.05, (y1 - y0) / 2, 'zone-cloture', 0.32)
 
     # ------------------------------------------------------------------ bassins
     EA = Bassins(T, solide)
@@ -355,20 +359,19 @@ def construire(nom, fiche):
         for a, b, c, e in AIRE: dr.rectangle([Fe.px(a, b), Fe.px(c, e)], outline=(40, 60, 220))
         im.transpose(Image.ROTATE_90).save(os.environ['APERCU'])
     rect = lambda x0, y0, x1, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
-    sol_perce(sol, Fe.uv, [X_DEB - 3.2, 640.0, 700.0, 760.0, 830.0, 900.0, 950.0, X_FIN], ((-160.0, -55.0), (-55.0, -26.0), (-26.0, 26.0), (26.0, 55.0), (55.0, 166.0)), [p for p, _, _ in EA.plans] + [rect(*f) for f in FOSSES])
+    sol_perce(sol, Fe.uv, [X_DEB - 0.06, 640.0, 700.0, 760.0, 830.0, 900.0, 950.0, X_FIN], ((-160.0, -55.0), (-55.0, -26.0), (-26.0, 26.0), (26.0, 55.0), (55.0, 166.0)), [p for p, _, _ in EA.plans] + [rect(*f) for f in FOSSES])
     n0 = 0
     for p, c, zw in EA.plans: G.reflet(c, zw, 40.0, n0)
 
-    # fermeture de la porte, tant que le lieu n'est pas ouvert : la lisse verte du bout du jardin
-    porte = Volumes(rv=(1.75, 1.6, 1.35)); porte.bloc(586.5, -13.5, 586.58, 13.5, 0.18, 0.26, VERT_B, 'hoe')
-    for y in np.arange(-13.5, 13.6, 3.0): porte.prisme(586.54, float(y), 0.05, 0.05, 0, 0.32, 4, VERT_B)
+    # les barrières des deux portes, contre l'aire d'ici : la même lisse, qui s'enfonce quand le voisin est prêt
+    porte, porte_l = Volumes(rv=F.rv), Volumes(rv=F.rv); lisse(porte, 586.54, -GORGE, GORGE); lisse(porte_l, X_LOUVRE + 0.4, Y_LOUVRE - GORGE, Y_LOUVRE + GORGE)
 
     # ------------------------------------------------------------------ rangement : blocs coupés en x, pour que ce qui est derrière la caméra sorte du champ
     def blocs(nom_, mat, m, xs, **k):
         r_ = []; reste = m
         for x in xs: a, reste = FE.couper(reste, x); r_.append(a)
         return [dict(nom=nom_ + '-%d' % i, mat=mat, m=q, **k) for i, q in enumerate(r_ + [reste]) if q.tri()]
-    mailles = [dict(nom='carrousel-sol', mat='z-sol', m=sol, ombre=1), dict(nom='carrousel-pierre', mat='vcFlatP', m=T), dict(nom='carrousel-mobilier', mat='vcFlat', m=F), dict(nom='porte', mat='vcFlat', m=porte), dict(nom='carrousel-eau', mat='z-eau', m=EA.eau), *blocs('carrousel-feuillage', 'z-ajoure', G, (800.0,)),
+    mailles = [dict(nom='carrousel-sol', mat='z-sol', m=sol, ombre=1), dict(nom='carrousel-pierre', mat='vcFlatP', m=T), dict(nom='carrousel-mobilier', mat='vcFlat', m=F), dict(nom='porte', mat='vcFlat', m=porte), dict(nom='porte-louvre', mat='vcFlat', m=porte_l), dict(nom='carrousel-eau', mat='z-eau', m=EA.eau), *blocs('carrousel-feuillage', 'z-ajoure', G, (800.0,)),
                dict(nom='carrousel-jet', mat='nappe-eau', m=EA.jet, ordre=1), dict(nom='carrousel-arc', mat='z-arc', m=arc_s), dict(nom='carrousel-arc-dos', mat='z-arc-dos', m=arc_o)] + modeles
     for i, n in enumerate(('oeuvres-arc', 'oeuvres-arc-loin')): mailles.append(dict(nom=n, mat='z-statue', m=ARC.oeuvres(i), modele=True))
     inst.append(dict(nom='i-oeuvres-arc', modele='oeuvres-arc', mat='z-statue', poses=[ARC.CENTRE[0], ARC.Z_BAS, -ARC.CENTRE[1], 0.0, ARC.ECH], niveaux=[['oeuvres-arc-loin', P_ARC]]))
@@ -386,6 +389,10 @@ def construire(nom, fiche):
     textures = [dict(nom='sol', l=Fe.W, h=Fe.H, c=2, data=plein.tobytes(), plans=1, rep=1, aniso=8), dict(nom='sol-c', l=Fe.W // 2, h=Fe.H // 2, c=2, data=demi.tobytes(), plans=1, rep=1, aniso=4), dict(nom='sol-m', l=Fe.W // 4, h=Fe.H // 4, c=4, data=masq.tobytes(), plans=1, rep=1, aniso=1),
                 dict(nom='atlas', l=1024, h=H_AT, c=0, data=atlas(), rep=1, aniso=4, srgb=1, type='image/webp'), dict(nom='grain', l=256, h=256, c=1, data=ST.grain(), rep=1, aniso=2)] + ARC.textures()
     mats = [dict(nom='z-statue', base='bois-arbre', tex={'uEcorce': 'grain'}), dict(nom='z-ajoure', base='ajoure', tex={'map': 'atlas'}), dict(nom='z-sol', base='sol', tex={'map': 'sol', 'groundC': 'sol-c', 'matMask': 'sol-m'}, sel=SEL), dict(nom='z-eau', base='eau-bassin', tex={}, coul=[round(v, 4) for v in lin((70, 92, 78))], opac=0.38)] + ARC.mats()
+    # l'axe vers la place : la ville et le jardin de loin sont ceux de la place (`horizon` de la fiche), l'obélisque est à part, trop lourd là-bas
+    mailles.append(dict(nom='repli-obelisque', mat='vcFlat', m=VL.obelisque(), plans=1))
+    # la place du Carrousel, la cour et la pyramide, tant que `louvre` n'est pas ouvert (il l'est à 60 m de la porte) : seize pixels d'un triangle à la porte même, huit au-delà
+    VL.poser(mailles, textures, mats, 'louvre', 'loin-louvre', [(x, y, c, 8) for x, Y, C in ((600, (0,), (0,)), (700, (-70, 0, 90), (0,)), (800, (-90, 5, 110), (-25, 0, 25)), (870, (-90, 3, 110), (-35, 0, 35)), (930, (-80, 3, 110), (-50, 0, 50))) for y in Y for c in C] + [(990, y, c, 28) for y in (-60, 3, 90) for c in (-50, 0, 50)], sans=('louvre-ossature', 'louvre-jets'), sol=(X_FIN - 0.06, 1400))
     boites = [[round((a + c) / 2, 2), round((b + e) / 2, 2), round((c - a) / 2, 2), round((e - b) / 2, 2)] for a, b, c, e in AIRE]
     gens = []                                                                             # des visiteurs devant les œuvres du jardin du Carrousel et de l'arc, le regard dessus
     for i, (n_, x, y, a, _, hl, ht, _) in enumerate(q for q in statues if q[1] > 800):

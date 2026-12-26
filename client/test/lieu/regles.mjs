@@ -7,7 +7,6 @@ import { defautsChaine, liens } from './chaine.mjs';
 import { garer } from '@shared/comportements/vie-zones';
 import { glisseMur, dansBoite, PRES_MIN } from '../../src/zones/camera-mur';
 import { niveauModele } from '../../src/zones/inst';
-import { MODELES_PLACE } from '../../src/zones/paquet';
 import { foot } from '../../src/tuning';
 import { BAS, baseDe, CORPS, dessiner, EAUX, GENOU, grille, HORS_JEU, marcher, monter, nomsPlace, OEIL, PAS, place, profondeur } from './monde.mjs';
 
@@ -110,7 +109,8 @@ function triangles(k) {
 }
 function appels(k) {
   const { G, g, paquet } = k, etages = i => (i.niveaux.length && i.niveaux[i.niveaux.length - 1][0] === '' ? i.niveaux.length - 1 : i.niveaux.length);
-  const arbres = paquet.inst.some(i => MODELES_PLACE.includes(i.modele));
+  // les familles proches (bois, voûte, images) ne naissent que d'un lot d'`arbre` ; `arbre-loin` n'a que ses images (T499)
+  const arbres = paquet.inst.some(i => i.modele === 'arbre');
   // un lot qui a une portée ne se dessine qu'à sa portée (`count` 0 : aucun appel) : compté au pire endroit, un point tous les 2 m
   const portee = i => etages(i) < i.niveaux.length ? i.niveaux[i.niveaux.length - 1][1] : Infinity, lots = paquet.inst.filter(i => portee(i) < Infinity);
   const la = (i, x, y) => { for (let q = 0; q < i.poses.length; q += 5) if (Math.hypot(i.poses[q] - x, -i.poses[q + 2] - y) < portee(i)) return 1 + etages(i); return 0; };
@@ -270,11 +270,12 @@ function catalogue(k) {
   // T494 : les voitures garées de ce paquet-ci (une copie des solides : `garer` y ajoute les leurs)
   const garees = nom => nom === cat.nom && garer({ ...paquet.sim, solides: [...paquet.sim.solides] }, paquet.vie, cat).length > 0;
   faux.push(...defautsChaine(ZONES.some(z => z.nom === cat.nom) ? ZONES : tous, garees).filter(t => t.startsWith(`${cat.nom} :`)));
-  if (cat.parent) for (const n of ['porte', ...cat.repli ?? []]) if (!paquet.mailles.some(m => m.nom === n)) faux.push(`maillage ${n} absent du paquet`);
+  if (cat.parent) for (const n of ['porte', ...cat.repli ?? []]) if (!paquet.mailles.some(m => m.nom === n) && !paquet.inst.some(i => i.nom === n)) faux.push(`maillage ${n} absent du paquet`);
   for (const e of ZONES) if (e.parent === cat.nom && !paquet.mailles.some(m => m.nom === `porte-${e.nom}`)) faux.push(`barrière porte-${e.nom} absente du paquet`);
   // T500 : à la porte d'un lien, chacun des deux paquets dessine sa barrière au nom de l'autre
   for (const { a, b } of liens(tous)) if (a && (a.nom === cat.nom || b.nom === cat.nom)) { const n = `porte-${(a.nom === cat.nom ? b : a).nom}`; if (!paquet.mailles.some(m => m.nom === n)) faux.push(`barrière ${n} absente du paquet`); }
   for (const n of cat.remplace) if (!n.startsWith('zone-') && !noms.has(n)) faux.push(`pièce remplacée ${n} introuvable sur la place`);
+  for (const n of cat.horizon ?? []) if (!noms.has(n)) faux.push(`pièce d'horizon ${n} introuvable sur la place`);
   return { valeur: faux.length, ok: !faux.length, mesure: faux.join(' ; ') || `${cat.nom} v${cat.version}, aire identique (${cat.aire.length} boîtes), ${cat.remplace.length} pièces remplacées vues`, points: [], aide: 'recopier l\'aire et la version affichées par tools/map/zones.py dans ZONES' };
 }
 

@@ -24,6 +24,7 @@ export interface Entree {
   /** Mon joueur est dans cette zone, ou n'y est pas (la profondeur derrière la porte ne le dit plus : il peut être dans la suivante). */ ici?: boolean;
   /** Zone qui ne touche pas celle où est mon joueur : elle ne s'approche pas d'ici. */ hors?: boolean;
   /** T481 : voulue d'emblée (le joueur va y être posé) : la règle d'approche joue où qu'il soit. */ vise?: boolean;
+  /** T499 : rien ne cache la porte (chaîne sans murs) : la voisine prend la place de son image de loin (LARGE m), pas à PRES m, en pleine vue. */ large?: boolean;
   /** Le chemin du retour : la zone s'ouvre quel que soit le nombre d'échecs, sans attendre REPRISE. */ retour?: boolean;
 }
 /** Règles (m, s). Chaque seuil d'entrée a son seuil de sortie : rien ne clignote autour d'une distance. */
@@ -42,7 +43,7 @@ export function droits(o: { enLigne: boolean; serveurZones: boolean; ailleurs: b
 /** Distance de la porte au bord de la place, le long de la sortie (1,7 m rue Royale). */
 export const bordPlace = (z: ZoneCat): number => (z.nx ? PLACE.halfW : PLACE.halfH) - Math.abs(z.x * z.nx + z.y * z.ny);
 export const REGLES = {
-  /** Charge à moins de PRES m de la porte… */ PRES: 60,
+  /** Charge à moins de PRES m de la porte… */ PRES: 60, /** T499 : …de LARGE dans une chaîne sans murs (10 m sous FERME_D : rien ne clignote). */ LARGE: 140,
   /** …ou si le joueur l'atteindrait en moins de TEMPS s à la vitesse dont il s'en approche, à moins de PORTEE m. */ TEMPS: 6, PORTEE: 260,
   /** Ferme après FERME_S s passées à plus de FERME_D m de la porte sans que la règle d'approche ne joue et sans rien de mobile dans la zone.
    *  T288 : 150 m (230 avant : le bord ouest de la place est à 211,8 m de la grille, le jardin ne fermait presque jamais et coûtait 4 à
@@ -62,7 +63,7 @@ export function approche(zone: ZoneCat, e: Entree): boolean {
   if (e.vise) return true;
   if (e.hors) return false;
   const z = e.lien ?? zone;
-  const d = distancePorte(z, e.x, e.y); if (d < REGLES.PRES) return true;
+  const d = distancePorte(z, e.x, e.y); if (d < (e.large ? REGLES.LARGE : REGLES.PRES)) return true;
   if (d >= REGLES.PORTEE) return false;
   const v = ((z.x - e.x) * e.vx + (z.y - e.y) * e.vy) / d;   // vitesse de rapprochement
   return v > 0 && d < v * REGLES.TEMPS;

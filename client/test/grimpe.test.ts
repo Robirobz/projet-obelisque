@@ -313,7 +313,8 @@ function longue(graine: number, escalade: boolean) {
 // à 105,3 s, 84 pas. Graine 2 : le promeneur 2 frôle le rang 0 en (-23,9, 6,4) à 18,4 s, 19 pas. Personne n'entre dans un
 // deux-roues (au plus près 0,36 m du segment épaissi, leur rayon). Deux-roues couchés dès le départ, les traces d'avant
 // ('dcc20287', '3167dcc9') reviennent (vérifié).
-const TRACES = ['33322506', 'd7db5bc6', 'c6339a7d'];
+// T532 : graine 0 refaite pour les solides du plateau (SUR_SCENE) ; retirés, '33322506' revient (vérifié). Graines 1 et 2 inchangées.
+const TRACES = ['557c32c8', 'd7db5bc6', 'c6339a7d'];
 describe('longue simulation', () => {
   for (const graine of [0, 1, 2]) it(`graine ${graine} : personne dans le décor, hors carte, resté là-haut ou enfermé`, () => {
     const a = longue(graine, true);
