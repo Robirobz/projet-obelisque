@@ -7088,3 +7088,10 @@ Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à 
 - `tools/lieux/commun/enseignes_rue.py` : alphabet au trait et 32 enseignes. Aucun paquet reconstruit, aucun code du jeu changé.
 - Essai jetable de trois devantures rue Tronchet, à la caméra du jeu, rendu logiciel : 835 triangles posés, 1 227 ôtés, 3 maillages.
 - Non vérifié : noms à l'INPI, temps d'image, façades marquées « non vue », tout sur un vrai iPhone.
+
+## 2026-12-26 — T556 : `royale` coupé à la Madeleine
+
+- Deux paquets tirés d'une seule construction (`tools/map/zones_madeleine.py`, `partager`), porte à y 443 (raisons, chiffres, marges et limites : `docs/lieux/madeleine.md`). `royale` v23, `madeleine` v1 ; `tronchet` v9 n'est pas rebâti, seuls son parent et `remplace` changent.
+- Défauts trouvés en route. Rangs serrés de l'atlas mal comptés (l'atlas part du pied des murs) : les étages de la place changeaient de dessin, vu à l'image, rangs corrigés (1064 à 1784). Fond des galeries de l'église ouvert sur le ciel depuis la Concorde, trouvé par le lancer de rayons de `t556-raccord` : seuil d'un pixel pour l'église et deux points de vue de plus.
+- Moteur : les pièces de la place remplacées par deux lieux ne reviennent qu'avec le départ du dernier (`montrer`) ; l'essai de `zones-moteur` échoue sans ce changement.
+- Notables (T555) : 12 entrées dans `royale`, 7 dans `madeleine`, aucune des 17 perdue ; l'église et le Village Royal sont dans les deux listes.

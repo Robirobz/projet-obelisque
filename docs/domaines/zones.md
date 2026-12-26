@@ -114,8 +114,8 @@ The place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Nota
 - `portes.ts` (`shared/`, barriers); `client/src/zones/`: `zones.ts` (fetch, sliced build, orders, gate cue), `cycle.ts` (life cycle), `paquet.ts` (reader), `inst.ts` (copies and levels), `masque.ts` (hub trees hidden), `recul.ts` (distance), `ecran.ts` (walls), `camera-mur.ts`.
 - `client/src/jeu/`: `zones.ts`, `zones-mobiles.ts`, `vie-zones.ts`, `place-loin.ts`, `camera-mur.ts`. Elsewhere: `personnages/assis.ts` and `foule-assis.ts`, `decor/portail.ts`, `lointain.ts` (hub far scenery).
 - `tools/lieux/`: `lieu.py` (entry), `<nom>/fiche.json`, `empreinte.json`, `notables.json`, `commun/` (shared: `volumes.py`, `maisons.py`, `facade_relief.py`, `croisee.py`, `gare.py`, `facade_gare.py`, `opera.py`, `vitrage.py`, `oeuvres.py`, `palais.py`, `mobilier_rue.py`, `mobilier_jardin.py`, `brouillon.py`, `raccord.py`, `voisin.py`, `fiches.py`).
-- `tools/map/`: `zones.py` (survey, area, pack writer), `zones_outils.py` (every zone: light, walls, ground, atlas), `zones_royale*.py` (`_facades`, `_eglise`, `_sculpture`, `_platanes`), `zones_tuileries*.py` (`_feuil`, `_statues`), `releves.py`; needs numpy and pillow.
-- `client/public/zones/` (generated packs), `server/index.ts` (`lieu`, `rappelerVoitures`), `deploy/publication.mjs`.
+- `tools/map/`: `zones.py` (survey, area, pack writer), `zones_outils.py` (every zone: light, walls, ground, atlas), `zones_madeleine.py`, `zones_royale*.py` (`_facades`, `_eglise`, `_sculpture`, `_platanes`), `zones_tuileries*.py` (`_feuil`, `_statues`), `releves.py`; needs numpy, pillow.
+- `client/public/zones/` (packs), `server/index.ts` (`lieu`, `rappelerVoitures`), `deploy/publication.mjs`.
 
 ## Checks
 

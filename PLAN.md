@@ -29,7 +29,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T551 | **Boulevard finishing**: visible barrier, ghost building, leaf shreds, cut signs, dresses | doing | builder-visual | Review of 26 Dec |
 | T553 | **Real shops, rue Tronchet** (`docs/lieux/commerces.md`) | doing | builder-visual | Then T557 |
-| T556 | Split `royale` at the Madeleine | doing | builder | Before its shops |
+| T556 | Split `royale` at the Madeleine | review | builder | Done: `royale` v23, `madeleine` v1, gate at y 443. Left: iPhone, frame time (`madeleine.md`) |
 | T557 | Real shops: the other places | todo | builder-visual | After T553 |
 | T554 | **Cercle national des armées**, place Saint-Augustin, from photos (owner, 26 Dec) | doing | builder-visual | `augustin` |
 | T558 | **Notables around the square** (T555): US embassy, Rivoli front, Saint-Florentin, Orsay, Invalides | todo | builder-visual | `tools/lieux/concorde/notables.json` |

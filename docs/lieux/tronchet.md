@@ -1,5 +1,7 @@
 # Rue Tronchet (lieu `tronchet`)
 
+Depuis T556, son parent est `madeleine` (`madeleine.md`), qui porte sa vue lointaine ; lire `madeleine` pour `royale` dans le raccord ci-dessous.
+
 ## T382, le brouillon (25 déc.)
 
 x ±14 m, y 662 à 960 (±11,4 jusqu'à y 688 : un front en saillie à l'ouest). Style `rue` (et non `boulevard` : rue étroite, pas de bancs doubles ; les deux n'ont pas été comparés à l'image). Cotes : `docs/details-haussmann.md`.
