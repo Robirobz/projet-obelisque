@@ -82,7 +82,7 @@ Paquet v8 ; le raccord est raconté dans `augustin.md`. L'aire gagne 66 m à l'o
 - **Payé par** : barrières à travées plus larges, trois terrasses au lieu de cinq, bornes tous les 32 m, un anneau de moins aux mannequins, seuils des vues lointaines relevés, petits maillages fondus dans leurs voisins (`fondre`). Opéra et relief des façades inchangés.
 - **Une façade garde son dessin** quand l'aire s'agrandit : numéros et tirages repris de `rangees.json`. Sans cela la vue que `havre` et `tronchet` ont du boulevard ne correspondait plus.
 - **`havre` v6 n'est pas rebâti** : 1,2 % des sommets de sa vue de retour (front sud-ouest du carrefour) sont ceux d'avant (B810).
-- **Mesuré** : 57 308 → 59 884 triangles, 38 → 40 appels, textures 23,7 → 23,9 Mio, 1 866 740 → 1 916 016 octets. **Plein en triangles, appels et textures.**
+- **Mesuré** : 57 308 → 59 884 triangles, 38 → 40 appels, textures 23,7 → 23,9 Mio, 1 866 740 → 1 916 132 octets. **Plein en triangles, appels et textures.**
 
 ## T451, le relief des immeubles ordinaires (26 déc.)
 

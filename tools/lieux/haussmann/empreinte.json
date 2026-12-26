@@ -612,7 +612,7 @@
      },
      "barriere": [
       -15.6,
-      15.0,
+      15.01,
       0.95
      ],
      "front_ici": true
@@ -657,5 +657,5 @@
    "pas_sol": 4
   }
  },
- "sha256": "1dd6cb518f1391b98c40940bef21c0311c4d8a7e42ec7bcd414a84fc5d12748b"
+ "sha256": "44be03c7b06e6da86e9bd4f512d2542892ff18bfdfbf55477533addaee69831d"
 }
