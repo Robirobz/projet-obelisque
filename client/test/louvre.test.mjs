@@ -27,9 +27,11 @@ describe('louvre', () => {
     expect(Math.abs(haut - 21.6)).toBeLessThan(0.3);
     for (const [u, v] of [[0, 45.6], [0, -45.6], [45.8, 0]]) expect(V.some(p => Math.hypot(p[0] - u, p[1] - v) < 0.3 && p[2] > 3), `pyramidion ${u}, ${v}`).toBe(true);
   });
-  it('dôme de l\'Horloge à la cote de `carree`, seul dans ses maillages', () => {
+  it('dôme de l\'Horloge à la cote de `carree`, seul dans ses maillages', async () => {
     const h = n => Math.max(...sommets(n).map(p => p[2]));
-    expect(Math.abs(Math.max(h('louvre-horloge'), h('louvre-horloge-dos')) - 42.1)).toBeLessThan(0.1);
+    // T505 : la crête du vrai pavillon, lue dans le paquet de `carree` : il ne change pas de forme quand la cour s'ouvre
+    const vrai = (await charger('carree')).paquet.mailles.find(m => m.nom === 'carree-ouest-dos').att.position.a, crete = Math.max(...vrai.filter((_, i) => i % 3 === 1));
+    expect(crete).toBeGreaterThan(43); expect(Math.abs(Math.max(h('louvre-horloge'), h('louvre-horloge-dos')) - crete)).toBeLessThan(0.05);
     // rien au-dessus du faîte du fronton de ce pavillon dans les murs, qui restent quand `carree` est dessiné
     for (const n of ['louvre-mur-cour', 'louvre-mur-dos-cour']) expect(Math.max(...sommets(n).filter(p => p[0] > 125).map(p => p[2])), n).toBeLessThan(35.5);
   });
@@ -61,7 +63,7 @@ describe('louvre', () => {
     expect(nord.length).toBeGreaterThan(15); expect(sud.length).toBeGreaterThan(15);
     for (const p of nord) expect(Math.sin(p[3])).toBeLessThan(-0.9);
     for (const p of sud) expect(Math.sin(p[3])).toBeGreaterThan(0.9);
-    const c = paquet.inst.find(l => l.nom === 'i-cavalier').poses, haut = Math.max(...sommets('louvre-pierre').filter(p => Math.hypot(p[0] + 62.5, p[1] + 16.8) < 2.5).map(p => p[2]));
+    const c = paquet.inst.find(l => l.nom === 'i-cavalier').poses, haut = Math.max(...['louvre-mur-place', 'louvre-mur-cour', 'louvre-mur-dos-cour', 'louvre-mur-dos-place'].flatMap(sommets).filter(p => Math.hypot(p[0] + 62.5, p[1] + 16.8) < 2.5).map(p => p[2]));
     expect(Math.abs(c[1] - haut)).toBeLessThan(0.02);
   });
   it('la file et les visiteurs sont debout hors des solides, dans toute la profondeur', () => {
@@ -69,5 +71,26 @@ describe('louvre', () => {
     expect(g.filter(([u, v]) => u > -39 && u < -21 && Math.abs(v - 2.2) < 0.8).length).toBe(16);
     for (const [u, v] of g) expect(atteint(k.g, u, v), `${u.toFixed(1)}, ${v.toFixed(1)}`).toBe(true);
     expect(g.some(p => p[0] < -100) && g.some(p => p[0] > 95)).toBe(true);
+  });
+  it('T505 : hommes illustres et cavalier dans le matériau lisse, le lointain à 160 triangles au moins', () => {
+    const lots = paquet.inst.filter(l => l.nom.startsWith('i-homme-') || l.nom === 'i-cavalier'); expect(lots.length).toBe(6);
+    // `vcFlat` rend chaque triangle plat : les statues s'y lisaient en papier froissé
+    for (const l of lots) { expect(l.mat, l.nom).toBe('z-statue'); expect(paquet.mailles.find(m => m.nom === l.niveaux[0][0]).idx.length / 3, l.nom).toBeGreaterThanOrEqual(159); }
+    expect(paquet.mats.find(m => m.nom === 'z-statue').base).toBe('bois-arbre');
+  });
+  it('T505 : aucun mur éclairé par le renvoi de la cour ne fait face au soleil (guichets)', () => {
+    // le renvoi vaut 2,75 fois l'ombre : un mur de cette sorte tourné vers le soleil est surexposé
+    const SOLEIL = { x: -0.7930, y: 0.5070, z: 0.3362 };                            // `VERS_SOLEIL`, tools/map/zones_outils.py, repère du rendu
+    let n = 0;
+    for (const m of paquet.mailles.filter(m => m.nom.startsWith('louvre-mur-dos'))) {
+      const a = m.att.normal.a, e = Math.max(...a.slice(0, 3000).map(Math.abs)); for (let i = 0; i < a.length; i += 3) { n++; const d = (a[i] * SOLEIL.x + a[i + 1] * SOLEIL.y + a[i + 2] * SOLEIL.z) / e; if (d > 0.03) throw new Error(`${m.nom} ${i / 3} : ${d.toFixed(2)}`); }
+    }
+    expect(n).toBeGreaterThan(3000);
+  });
+  it('T505 : la galerie du sud est continue de l\'aile de Flore (`carrousel`, x = 1000) aux guichets', () => {
+    const p = ['louvre-mur-place', 'louvre-mur-dos-place', 'louvre-mur-ombre'].flatMap(sommets).filter(q => q[1] < -108 && q[1] > -131 && q[2] > 15 && q[2] < 21);
+    // une colonne de sommets tous les 6 m au plus, de l'aile de Flore au mur des guichets
+    const u = [...new Set(p.map(q => Math.round(q[0] * 2) / 2))].filter(v => v > -202.5 && v < -170).sort((a, b) => a - b);
+    expect(u[0]).toBeLessThan(-197); for (let i = 1; i < u.length; i++) expect(u[i] - u[i - 1], `${u[i - 1]}`).toBeLessThan(6);
   });
 });

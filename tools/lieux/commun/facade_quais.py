@@ -9,9 +9,19 @@ import rue_arcades as RU
 from zones_outils import SLAB_H
 
 U, ZN, ZC = AQ.U, AQ.Z_NOBLE, AQ.Z_CORNICHE
-EAU, BAS_QUAI = -2.6, -1.9                                                   # niveau de la Seine de la place, du quai bas
+EAU, BAS_QUAI = -6.5, -5.15                                                  # niveau de la Seine, du quai bas, passé la pente de `SEINE_EST` (`decor/sud.ts`)
 PIERRE, PALE, SOMBRE, BOIS, ACIER = (206, 198, 178), (216, 208, 190), (150, 142, 124), (150, 124, 92), (92, 98, 98)
 TROUS = {'gbas': [(*b, 0.0, ZN) for b in AQ.BAS], 'ghaut': [(*b, ZN, ZC - ZN) for b in AQ.HAUT[:1]]}
+
+
+
+def pente(X): return min(1.0, max(0.0, (X - 110.0) / 220.0))
+
+
+def niveau(X): return -2.6 + (EAU + 2.6) * pente(X)
+
+
+def berge(X): return niveau(X) + 0.7 + 0.65 * pente(X)
 
 
 class Palais(RU.Rue):
@@ -88,15 +98,39 @@ class Palais(RU.Rue):
     # --------------------------------------------------------------- pavillon de Flore
     def flore(self, q):
         """Pavillon de Flore, faces d'ouest en est : ordre colossal, attique, haut comble, et au milieu de la face du quai l'avant-corps de Carpeaux. Rend les ancrages des sculptures."""
-        for f in q: self.aile(f, fronton=0); self.marsan(f)
-        F = q[1]; m = F.L / 2; a, b = m - 5.6, m + 5.6; D = 0.9; V = lambda z: z / 17.2
+        T, A, Z = 5.5, 1.9, 23.8
+        for f in q:
+            n = max(1, round((f.L - 2 * A) / T)); w = (f.L - 2 * A) / n; [self._travee(f, A + i * w, w / T, T, Z) for i in range(n)]
+            for s, e in ((0.0, -1), (f.L - A, 1)): self.pan(f, s, 0, s + A, Z, 0.24, 'flore_angle'); self.flanc(f, s + (A if e < 0 else 0), 0.24, 0, 0, Z, -e, 'nu', (0, 0, 0.07, 1)); self.flanc(f, s + (0 if e < 0 else A), 0.24, 0, 0, Z, e, 'nu', (0, 0, 0.07, 1))
+            for za, zb, d in ((7.2, 7.6, 0.42), (14.8, 15.4, 0.46), (22.9, Z, 0.85)): self.bloc(f, 0, f.L, 0, d, za, zb, 'nu', (0, 0.3, 1, 0.42), dessous=True)
+            m = max(1, round(f.L / 5)); u = f.L / m
+            for i in range(m):                                                # haut comble d'ardoise à pans raides, œils-de-bœuf
+                for za, da, zb, db in ((Z, -0.5, 28.3, -1.5), (28.3, -1.5, 32.8, -3.1), (32.8, -3.1, 33.4, -3.0)): self.lame(f, i * u, (i + 1) * u, za, da, zb, db, 'ardoise', (0, 0, 1, min(1, (zb - za) / 4.6)))
+                if f.L > 12: c = (i + 0.5) * u; self.bloc(f, c - 0.55, c + 0.55, -2.4, -1.2, 28.6, 30.0, 'lucarne', (0.1, 0.1, 0.9, 0.95))
+            self.lame(f, 0, f.L, 33.4, -3.0, 33.401, -9.0, 'ardoise', vers=(0, 0, 1))
+        F = q[1]; m = F.L / 2; a, b = m - T, m + T; D = 0.9; V = lambda z: z / 17.2
         for i in range(2):
-            s = a + i * 5.6; self.pan(F, s, 0, s + 5.6, 17.2, D, 'louvre'); [self.pan(F, s + x, 5.4, s + x + 0.56, 14.0, D + 0.22, 'louvre', (x / 5.6, V(5.4), (x + 0.56) / 5.6, V(14.0))) for x in (0.0, 5.04)]; [self.flanc(F, s + x, D + 0.22, D, 5.4, 14.0, e, 'nu', (0, 0, 0.07, 1)) for x, e in ((0, -1), (0.56, 1), (5.04, -1), (5.6, 1))]
+            s = a + i * T; self.pan(F, s, 0, s + T, 17.2, D, 'flore', (0, 0, 1, 17.2 / Z)); [self.pan(F, s + x, 7.7, s + x + 1.0, 13.9, D + 0.24, 'flore', (x / T, 7.7 / Z, (x + 1.0) / T, 13.9 / Z)) for x in (0.15, 4.35)]; [self.flanc(F, s + x, D + 0.24, D, 7.7, 13.9, e, 'nu', (0, 0, 0.07, 1)) for x, e in ((0.15, -1), (1.15, 1), (4.35, -1), (5.35, 1))]
         [self.flanc(F, s, D, 0, 0, 24.2, e, 'nu', (0, 0, 0.25, 1)) for s, e in ((a, -1), (b, 1))]
-        for za, zb, d in ((5.12, 5.4, 0.26), (15.7, 16.2, 0.62)): self.bloc(F, a - 0.2, b + 0.2, 0, D + d, za, zb, 'louvre', (0, V(za), 1, V(zb)), dessous=True)
+        for za, zb, d in ((7.2, 7.6, 0.42), (14.8, 15.4, 0.6)): self.bloc(F, a - 0.2, b + 0.2, 0, D + d, za, zb, 'nu', (0, 0.3, 1, 0.42), dessous=True)
         self.pan(F, a, 17.2, b, 23.8, D, 'nu', (0, 0, 1, 1)); [self.bloc(F, a + x, a + x + 0.7, 0, D + 0.3, 17.2, 23.3, 'louvre', (0.02, V(6.2), 0.1, V(14.0))) for x in (0.1, 1.9, 8.6, 10.4)]; [self.pan(F, m + s * 3.55 - 0.5, 18.4, m + s * 3.55 + 0.5, 21.6, D + 0.02, 'lucarne') for s in (-1, 1)]
         self.pan(F, m - 2.5, 17.6, m + 2.5, 22.6, D + 0.02, 'sombre'); self.pan(F, m - 2.36, 17.74, m + 2.36, 22.46, D + 0.03, 'nu', (0, 0, 1, 1), 'ombre'); self.bloc(F, a - 0.3, b + 0.3, 0, D + 0.75, 23.3, 24.0, 'louvre', (0, V(15.5), 1, V(16.2)), dessous=True); self.fronton(F, m, 9.6, 24.0, True, D + 0.6, 2.6)
-        [self.pan(F, m + s * 4.8 - 0.8, 24.0, m + s * 4.8 + 0.8, 24.6, D + 0.2, 'nu', (0, 0, 0.4, 0.2)) for s in (-1, 1)]; return F, m, D
+        [self.pan(F, m + s * 4.8 - 0.8, 24.0, m + s * 4.8 + 0.8, 24.6, D + 0.2, 'nu', (0, 0, 0.4, 0.2)) for s in (-1, 1)]
+        for g in q:                                                            # les hautes souches de pierre, au bord du comble (photo)
+            for s in ((1.9, g.L - 1.9) if g is F else (g.L * 0.5,)): self.bloc(g, s - 1.15, s + 1.15, -3.4, -1.5, 24.2, 39.0, 'porte', (0, 0, 1, 1), dos=True); self.bloc(g, s - 1.4, s + 1.4, -3.65, -1.25, 39.0, 39.7, 'nu', (0, 0, 0.6, 0.15), dos=True, dessous=True)
+        self.bloc(F, m - 1.5, m + 1.5, -9.4, -7.4, 30.0, 42.0, 'porte', dos=True); self.bloc(F, m - 1.8, m + 1.8, -9.7, -7.1, 42.0, 42.7, 'nu', (0, 0, 0.6, 0.15), dos=True, dessous=True); return F, m, D
+
+    def _travee(self, F, s, k, T, Z):
+        """Une travée du pavillon : baies en tableau, pilastres jumelés des deux étages en vraie saillie."""
+        self._pile(F, s, k, T, Z)
+        for za, zb in ((7.7, 13.9), (15.5, 21.0)):
+            for x in (0.07, 4.23): self.pan(F, s + x * k, za, s + (x + 1.2) * k, zb, 0.22, 'flore', (x / T, za / Z, (x + 1.2) / T, zb / Z)); [self.flanc(F, s + v * k, 0.22, 0, za, zb, e, 'nu', (0, 0, 0.07, 1)) for v, e in ((x, -1), (x + 1.2, 1))]
+
+    def _pile(self, F, s, k, T, Z, r=0.38):
+        """Baies superposées d'une travée : piédroits, allèges, vitrage en retrait et ses tableaux."""
+        x0, x1 = AQ.FL[1][:2]; Q = lambda a, za, b, zb, d=0.0: self.lame(F, s + a * k, s + b * k, za, -d, zb, -d, 'flore', (a / T, za / Z, b / T, zb / Z)); Q(0, 0, x0, Z); Q(x1, 0, T, Z); z = 0.0
+        for _, _, y0, y1 in AQ.FL: Q(x0, z, x1, y0); Q(x0, y0, x1, y1, r); [self.flanc(F, s + v * k, 0, -r, y0, y1, q, 'nu', (0, 0, 0.1, 0.9)) for v, q in ((x0, 1), (x1, -1))]; self.plat(F, s + x0 * k, s + x1 * k, -r, 0, y0, 1, 'nu', (0, 0, 0.4, 0.1)); z = y1
+        Q(x0, z, x1, Z)
 
     # --------------------------------------------------------------- guichets du Carrousel
     def grands_guichets(self, F, passages, fond):
@@ -124,10 +158,10 @@ class Palais(RU.Rue):
 
 
 # ------------------------------------------------------------------ ponts, dans la pierre des quais (couleurs de sommet)
-def pont(Q, axe, t0, t1, large, arches, becs, h=1.0, tablier=(118, 108, 94), leger=False, garde=True):
+def pont(Q, axe, t0, t1, large, arches, becs, h=1.0, leger=False, garde=True, bosse=0.0, mur=None):
     """Pont d'arches le long de `axe(t, u)` (t m depuis la rive, u à droite) : tympans percés, voûtes, avant-becs à chaperon, parapets, chaussée et trottoirs.
-    `arches` : [(début, fin, naissance, clef)] ; `becs` : demi-épaisseur des piles."""
-    P = lambda t, u, z: (*axe(t, u), z); W = large / 2; n = 5 if leger else 10
+    `arches` : [(début, fin, naissance, clef)] ; `becs` : demi-épaisseur des piles ; `bosse` : montée du milieu, à la hauteur de la chaussée. `mur` : pose les faces du parapet en pierre d'atlas. Rend la hauteur ajoutée en t."""
+    dz = lambda t: bosse * max(0.0, 4 * (t - t0) * (t1 - t) / (t1 - t0) ** 2); P = lambda t, u, z: (*axe(t, u), z + dz(t) * min(1.0, max(0.0, (z - EAU) / -EAU))); W = large / 2; n = 5 if leger else 10
     def arc(a, b, zi, zc):
         l = (b - a) / 2; k = zc - zi; R = (l * l + k * k) / (2 * k); return [((a + b) / 2 + l * (2 * i / n - 1), zc - R + math.sqrt(max(0.0, R * R - (l * (2 * i / n - 1)) ** 2))) for i in range(n + 1)]
     v = lambda t, u: tuple(q - p for p, q in zip(axe(0, 0), axe(t, u))); ds, dt = v(0, 1), v(1, 0); bords = [t0] + [x for a, b, *_ in arches for x in (a, b)] + [t1]
@@ -143,20 +177,27 @@ def pont(Q, axe, t0, t1, large, arches, becs, h=1.0, tablier=(118, 108, 94), leg
         # parapet : pierre pleine, tablette en saillie
         if garde:
             for z0, z1, e0, e1, c in ((-0.35, 0.05, 0.0, 0.16, PALE), (0.05, h, -0.36, 0.0, PIERRE), (h, h + 0.12, -0.44, 0.08, PALE)):
-                for a, b in ([(t0, t1)] if leger else [(t0 + (t1 - t0) * i / 6, t0 + (t1 - t0) * (i + 1) / 6) for i in range(6)]):
-                    e0_, e1_ = (W + e0) * s, (W + e1) * s; Q.plan([P(a, e1_, z0), P(b, e1_, z0), P(b, e1_, z1), P(a, e1_, z1)], c, N); Q.plan([P(a, e0_, z0), P(b, e0_, z0), P(b, e0_, z1), P(a, e0_, z1)], c, (-N[0], -N[1], 0)); Q.plan([P(a, e0_, z1), P(b, e0_, z1), P(b, e1_, z1), P(a, e1_, z1)], c, (0, 0, 1))
+                for a, b in ([(t0 + (t1 - t0) * i / 8, t0 + (t1 - t0) * (i + 1) / 8) for i in range(8)]):
+                    e0_, e1_ = (W + e0) * s, (W + e1) * s; ptx = mur is not None and c == PIERRE
+                    for e, k in ((e1_, 1), (e0_, -1)):
+                        q = [P(a, e, z0), P(b, e, z0), P(b, e, z1), P(a, e, z1)]; n_ = (N[0] * k, N[1] * k, 0)
+                        if ptx: L_ = max(1, round((b - a) / 6)); mix = lambda A, B, w: tuple(i + (j - i) * w for i, j in zip(A, B)); [mur([mix(q[0], q[1], i / L_), mix(q[0], q[1], (i + 1) / L_), mix(q[3], q[2], (i + 1) / L_), mix(q[3], q[2], i / L_)], n_) for i in range(L_)]
+                        else: Q.plan(q, c, n_)
+                    Q.plan([P(a, e0_, z1), P(b, e0_, z1), P(b, e1_, z1), P(a, e1_, z1)], c, (0, 0, 1))
         for (_, a, *_), (b, *_) in zip(arches, arches[1:]):                    # avant-bec en éperon, chaperon de pierre
-            m = (a + b) / 2; e = becs; p = W + e * 1.7; zt = -0.55
-            for q, o in ((m - e, -1), (m + e, 1)): Q.plan([P(q, u, EAU - 0.4), P(m, p * s, EAU - 0.4), P(m, p * s, zt - 0.5), P(q, u, zt - 0.5)], PIERRE, (N[0] * 0.6 + dt[0] * o, N[1] * 0.6 + dt[1] * o, 0)); Q.plan([P(q + 0.15 * o, u, zt - 0.5), P(m, (p + 0.2) * s, zt - 0.5), P(m, u, zt + 0.35)], PALE, (N[0] * 0.5 + dt[0] * o * 0.6, N[1] * 0.5 + dt[1] * o * 0.6, 0.9))
-    return [[P(a, u, z) for a, u in ((t0, x0), (t1, x0), (t1, x1), (t0, x1))] for x0, x1, z in ((-W + 0.36, W - 0.36, 0.0),)][0], tablier
+            m = (a + b) / 2; e = becs; p = W + e * 1.9; zt = -1.35
+            for q, o in ((m - e, -1), (m + e, 1)): Q.plan([P(q, u, EAU - 0.4), P(m, p * s, EAU - 0.4), P(m, p * s, zt - 0.5), P(q, u, zt - 0.5)], PIERRE, (N[0] * 0.6 + dt[0] * o, N[1] * 0.6 + dt[1] * o, 0)); Q.plan([P(q + 0.15 * o, u, zt - 0.5), P(m, (p + 0.2) * s, zt - 0.5), P(m, u, zt - 0.02)], (176, 166, 146), (N[0] * 0.5 + dt[0] * o * 0.6, N[1] * 0.5 + dt[1] * o * 0.6, 0.9))
+    return dz
 
 
 def passerelle(F, axe, t0, t1, loin=False):
     """Passerelle Léopold-Sédar-Senghor : deux arcs d'acier qui partent des quais bas, tablier de bois effilé aux bouts, bracons, garde-corps bas."""
-    P = lambda t, u, z: (*axe(t, u), z); n = 8 if loin else 18; m = (t0 + t1) / 2; l = (t1 - t0) / 2; f = lambda t: 1 - ((t - m) / l) ** 2; tab = lambda t: 0.15 + 1.55 * f(t); arc = lambda t: BAS_QUAI + 0.1 + 3.15 * f(t); lar = lambda t: 1.6 + 3.3 * min(1.0, f(t) * 2.2)
+    P = lambda t, u, z: (*axe(t, u), z); n = 10 if loin else 22; m = (t0 + t1) / 2; l = (t1 - t0) / 2; f = lambda t: 1 - ((t - m) / l) ** 2; tab = lambda t: 0.15 + 1.55 * f(t); arc = lambda t: BAS_QUAI + 0.3 + 6.2 * f(t); lar = lambda t: 1.6 + 3.3 * min(1.0, f(t) * 2.2)
     T = [t0 + (t1 - t0) * i / n for i in range(n + 1)]; o = axe(0, 0); dt = tuple(q - p for p, q in zip(o, axe(1, 0))); ds = tuple(q - p for p, q in zip(o, axe(0, 1)))
     for a, b in zip(T, T[1:]):
-        F.plan([P(a, -lar(a), tab(a)), P(b, -lar(b), tab(b)), P(b, lar(b), tab(b)), P(a, lar(a), tab(a))], BOIS, (0, 0, 1)); F.plan([P(a, -lar(a), tab(a) - 0.3), P(b, -lar(b), tab(b) - 0.3), P(b, lar(b), tab(b) - 0.3), P(a, lar(a), tab(a) - 0.3)], (70, 66, 60), (0, 0, -1))
+        k = 1 if loin else 3                                                   # platelage : lames groupées, plus ou moins grisées
+        for i in range(k): p, q = a + (b - a) * i / k, a + (b - a) * (i + 1) / k; g = 1 + 0.09 * math.sin(p * 12.7); F.plan([P(p, -lar(p), tab(p)), P(q, -lar(q), tab(q)), P(q, lar(q), tab(q)), P(p, lar(p), tab(p))], tuple(min(255, c * g) for c in BOIS), (0, 0, 1))
+        F.plan([P(a, -lar(a), tab(a) - 0.3), P(b, -lar(b), tab(b) - 0.3), P(b, lar(b), tab(b) - 0.3), P(a, lar(a), tab(a) - 0.3)], (70, 66, 60), (0, 0, -1))
         for s in (-1, 1):
             N = (ds[0] * s, ds[1] * s, 0); u = lambda t: lar(t) * s; F.plan([P(a, u(a), tab(a) - 0.32), P(b, u(b), tab(b) - 0.32), P(b, u(b), tab(b) + 0.06), P(a, u(a), tab(a) + 0.06)], ACIER, N)
             for z, e in ((1.02, 0.07), (0.7, 0.03), (0.4, 0.03))[:1 if loin else 3]: [F.plan([P(a, u(a), tab(a) + z), P(b, u(b), tab(b) + z), P(b, u(b), tab(b) + z + e), P(a, u(a), tab(a) + z + e)], ACIER, (N[0] * k, N[1] * k, 0)) for k in (-1, 1)]
@@ -164,12 +205,13 @@ def passerelle(F, axe, t0, t1, loin=False):
             w = 2.6 * s; h = lambda t: 0.75 - 0.3 * f(t)
             for k in (-0.28, 0.28): F.plan([P(a, w + k, arc(a) - h(a)), P(b, w + k, arc(b) - h(b)), P(b, w + k, arc(b)), P(a, w + k, arc(a))], ACIER, (ds[0] * k, ds[1] * k, 0))
             F.plan([P(a, w - 0.28, arc(a) - h(a)), P(b, w - 0.28, arc(b) - h(b)), P(b, w + 0.28, arc(b) - h(b)), P(a, w + 0.28, arc(a) - h(a))], (62, 66, 66), (0, 0, -1))
-            if not loin and tab(a) - arc(a) > 0.35: F.plan([P(a, w, arc(a)), P(a + 0.16, w, arc(a)), P(a + 0.9, u(a) * 0.9, tab(a) - 0.3), P(a + 0.7, u(a) * 0.9, tab(a) - 0.3)], ACIER, N)
+            if tab(a) - arc(a) > 0.5:                                         # bracons en V, de l'arc au tablier
+                for e in (-1.5, 1.5): F.plan([P(a - 0.09, w, arc(a)), P(a + 0.09, w, arc(a)), P(a + e + 0.09, u(a) * 0.92, tab(a) - 0.3), P(a + e - 0.09, u(a) * 0.92, tab(a) - 0.3)], ACIER, N)
 
 
-def peniche(F, axe, l, large, coque, roof, terrasse=False):
+def peniche(F, axe, l, large, coque, roof, terrasse=False, eau=EAU):
     """Péniche amarrée : coque à étrave pincée, liston clair, roof à hublots, timonerie, parasols de pont ; aucun nom."""
-    P = lambda t, u, z: (*axe(t, u), z); W = large / 2; Z = EAU; C = [(-l / 2, 0.55), (-l / 2 + 2.2, 0.95), (l / 2 - 6, 1.0), (l / 2 - 2.2, 0.72), (l / 2, 0.06)]; o = axe(0, 0); ds = tuple(q - p for p, q in zip(o, axe(0, 1))); dt = tuple(q - p for p, q in zip(o, axe(1, 0)))
+    P = lambda t, u, z: (*axe(t, u), z); W = large / 2; Z = eau; C = [(-l / 2, 0.55), (-l / 2 + 2.2, 0.95), (l / 2 - 6, 1.0), (l / 2 - 2.2, 0.72), (l / 2, 0.06)]; o = axe(0, 0); ds = tuple(q - p for p, q in zip(o, axe(0, 1))); dt = tuple(q - p for p, q in zip(o, axe(1, 0)))
     for (a, ka), (b, kb) in zip(C, C[1:]):
         for s in (-1, 1):
             N = (ds[0] * s + dt[0] * (ka - kb), ds[1] * s + dt[1] * (ka - kb), 0)

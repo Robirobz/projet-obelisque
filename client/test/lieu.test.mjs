@@ -35,6 +35,12 @@ function vide(k, x0, y0, r = 2) {
   const { G, g, d } = k;
   for (let y = y0; ; y += 1) for (let x = x0 - 8; x <= x0 + 8; x += 0.5) { let libre = g[G.c(x, y)] === 2; G.autour(x, y, r, c => { if (d[c]) libre = false; }); if (libre) return [x, y]; }
 }
+/** Copie dont les murs dessinés entre `x0` et `x1` sont écartés de l'axe de `d` m. */
+const ecarter = (k, x0, x1, d) => paquet(k, { mailles: k.paquet.mailles.map(m => { const a = Float32Array.from(m.att.position.a); for (let i = 0; i < a.length; i += 3) if (a[i] > x0 && a[i] < x1) a[i + 2] += Math.sign(a[i + 2]) * d; return { ...m, att: { ...m.att, position: { ...m.att.position, a } } }; }) });
+it('T505 : l\'exception de `carrousel` sur le Louvre lointain ne couvre pas l\'arc', () => {
+  const k = lieux.get('carrousel'), seul = q => juger('carrousel', controler(q, ['raccord']), EXCEPTIONS).raccord;
+  expect(seul(k).connu).toBeTruthy(); expect(seul(ecarter(k, 930, 990, 3)).ok).toBe(false);
+});
 
 describe('chaque règle échoue sur une copie abîmée', () => {
   it('marche : dessin ôté, solides ôtés, enclos, solide sans dessin, eau sans bord, porte barrée', () => {
