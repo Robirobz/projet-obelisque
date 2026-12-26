@@ -166,7 +166,7 @@ describe('à pied', () => {
     expect(demandes.length).toBe(7);   // royale, a, b, c, puis au retour a, royale : une demande chacune, et b restée ouverte
   });
   it('la porte reste fermée tant que la suivante n\'est pas prête : la barrière fait signe, puis s\'enfonce, et alors seulement l\'aire s\'ouvre', async () => {
-    const s = makeWalker(5, 150, 0); await aller(s, 5, 300, 12, marche); retard = 7; await aller(s, 0, 610, 12, marche);
+    const s = makeWalker(5, 150, 0); await aller(s, 5, 300, 12, marche); retard = 11; await aller(s, 0, 610, 12, marche);
     const mur = 662 - WALKER_R, porte = () => objet('zone-royale-porte-essai-a'), hauteur = () => porte().matrix.elements[13], h = [];
     for (let i = 0; i < 60 * 5; i++) { marche(s, 0, 1, 12); pas(s); h.push(hauteur()); if (i % 4 === 0) await souffler(); }
     expect(s.y).toBeLessThanOrEqual(mur + 1e-6); expect(s.y).toBeGreaterThan(mur - 0.1);
@@ -328,7 +328,9 @@ describe('loin de l\'obélisque', () => {
     ouvrirZone({ nom: 'oblique', aire: [{ kind: 'box', x: 196.5, y: 1105.6, hw: 152, hh: 10, tag: 'zone-aire', ca: 0.5, sa: Math.sqrt(0.75) }], solides: [], trottoirs: [] }, -2);
     try { const w = makeWalker(196.5, 1105.6, 0); for (let i = 0; i < 300; i++) stepWalker(w, 1, 0, DEFAULT_WALKER, [], DT);
       const v = (w.y - 1105.6) * 0.5 - (w.x - 196.5) * Math.sqrt(0.75); expect(v).toBeCloseTo(-10 + WALKER_R, 3); expect(dansAire(w.x, w.y, WALKER_R - 1e-3)).toBe(true);
-      const c = { x: 230, y: 1105.6, vx: 5, vy: 0 }; borner(c, 1); expect(c.vx).toBe(0);
+      const c = { x: 230, y: 1105.6, vx: 5, vy: 0 }; borner(c, 1);
+      // T499 : la part qui sort du mur est ôtée, celle qui le longe reste (5 m/s à 60° du mur : 2,5 m/s)
+      expect(c.vx * -Math.sqrt(0.75) + c.vy * 0.5).toBeCloseTo(0, 6); expect(c.vx * 0.5 + c.vy * Math.sqrt(0.75)).toBeCloseTo(2.5, 6);
     } finally { fermerZone('oblique', -2); }
   });
 });

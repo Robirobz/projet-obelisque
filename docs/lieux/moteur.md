@@ -236,6 +236,7 @@ Asked for the street from the Madeleine to the department stores and the station
 - **Stand-ins cut from the neighbour's pack** (`tools/lieux/commun/vue_lointaine.py`): `poser` keeps the triangles seen from a list of eye positions (12 px at least, walls and `porche` as blockers), its sheets reduced by 4, trees as cards; `vus` alone filters a mesh; `entiers` keeps whole the meshes that share a plane (glass and its frame: one hid the other, the pyramid was lost). Seen through a passage, a stand-in costs a few hundred triangles.
 - **A passage through a building:** the camera opens its walls, so the mass beside it is filled (dark section planes every 2 m, facing both ends) and has ground, or the player sees through the palace.
 - **A gate wider than its opening:** the low border of the garden stops only outside the throat (|y| ≤ 13.5); the garden's ground ends at the gate (x = 590) and what lies beyond is in meshes `loin-carrousel-*` that `carrousel` replaces.
+- **Same width on both sides of a gate:** a wider box behind the gate leaves a ledge that stops who hugs the wall. Along an oblique edge `borner` removes only the outgoing part of the speed, so the player slides.
 - Build order: tuileries, carrousel, louvre, carree (each reads the others' packs).
 
 How it works:
@@ -248,6 +249,14 @@ How it works:
 - **Limits looked for up to 1,400 m from the obelisk.** Fixed: the server clamped coordinates at 1,200 m (`LOIN`, 1,500 then 2,000 since T494: needs a redeploy, and `proto` keeps the zone closed before it); the walkers' grid stopped 40 m west and south of the square (cells added on both sides, empty cells share one array); `zoneEn`, hidden trees and the control knew only upright boxes. Read and fine: sky and painted horizon follow the camera, so stay within 1,200 m of it (far plane 1,600); snapshots are unbounded centimetre integers; pack positions are 32-bit floats (0.12 mm at 1,200 m); air and shadow are relative to the camera or player. Not settled: the far city's houses stand where these streets go, so between a gate and `sansPlace` they show through unless the parent's walls hide them; ground hashes far from the origin were read, not compared on a phone.
 - **Fast riders.** At 62 m/s in the 298 m of the test street, the next zone may ask for its pack 150 m past the first gate: 2.4 s remain, 1.2 s of them for the barrier. In the test a pack that arrives in 0.6 s never holds the rider; between gates 112 m apart he waits at the barrier (under 5 s with 0.8 s of download).
 - **Proof:** `zones-chaine.test.mjs`, twenty cases on test zones with the survey's dimensions, on foot and at 62 m/s (a point that keeps to the car's area and the gate arms, not the full car model); three controls (area opened before the barrier is down, way in view, way back refused) each made it fail. `zones-boucle.test.mjs` (T500): a loop at the Louvre's distances, both ways, on foot and at 62 m/s, half turns, minimum sharpness, a car left in each zone, a damaged pack; its controls are in `PROGRESS.md`, T500.
+
+## Gates reached by car (T550, 26 Dec)
+
+- **Which gate loads** (`chemin`, `cycle.ts`): on foot the nearest. Above 6 m/s the distance blends (up to 12 m/s) into what is left of the road along the heading: sideways offset counts triple beyond 10 m, going back four times. A closed gate is asked for when that road takes under 9 s. Only one closed gate may start (`voulue`, `zones.ts`).
+- **Pack ahead**: when two places are still open, the pack of the gate ahead is fetched and kept compressed (one at most, under its download ceiling), neither decoded nor built. Never more than two places open.
+- **Build**: `peuplerPas` fills its grid row by row, same result; in Node haussmann 589 to 35 ms, havre 863 to 32, augustin 1430 to 44, longest step 23.7 to 1.2 ms. The 4 ms slice is unchanged.
+- **Barrier**: it sinks in 0.6 s instead of 1.2 for who arrives above 10.5 m/s. Still shut, `partPermise` (`shared/portes.ts`) brakes the driven car, the scooters and the rides to 1.5 m/s before contact, and `surBarriere` cancels obstacle damage there. Other players' cars are braked on their own phone.
+- **Limit**: with two places at most, a driver who turns off the boulevard at the last moment (Tronchet to the west gate, boulevard to Havre) can find the slot taken by the place left behind or by the gate that was straight ahead. The car is then held, without a shock. Figures: `PROGRESS.md`, T550.
 
 ## Simulation (`shared/`)
 

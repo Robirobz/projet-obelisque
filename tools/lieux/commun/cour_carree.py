@@ -593,7 +593,8 @@ def construire(nom, fiche):
     return {'aire': cat['aire'], 'solides': [rl.solide(s) for s in solides], 'trottoirs': [tr]}, vie, mailles, textures, mats, {'bancs': len(bancs), 'solides': len(solides)}, []
 
 
-def aire(): return [(0, 0, AIRE, AIRE), (-(MUR + 20.4) + 14, 0, 14.0, 2.1), (MUR + 1.2, 0, 4.6, 2.1), (0, MUR + 1.2, 2.1, 4.6), (0, -MUR - 1.2, 2.1, 4.6)] + [(u * (MUR + 0.7), v * (MUR + 0.7), *((4.4, 7.4) if u else (7.4, 4.4))) for u, v in ((-1, 0), (1, 0), (0, 1), (0, -1))]
+# le passage de l'ouest a la largeur de l'arcade côté Napoléon (`louvre`) : une boîte plus large y laissait une marche où le joueur s'arrêtait (T499)
+def aire(): return [(0, 0, AIRE, AIRE), (-(MUR + 20.4) + 14, 0, 14.0, 1.7), (MUR + 1.2, 0, 4.6, 2.1), (0, MUR + 1.2, 2.1, 4.6), (0, -MUR - 1.2, 2.1, 4.6)] + [(u * (MUR + 0.7), v * (MUR + 0.7), *((4.4, 7.4) if u else (7.4, 4.4))) for u, v in ((-1, 0), (1, 0), (0, 1), (0, -1))]
 
 
 def cartes(Fe):

@@ -7108,10 +7108,12 @@ Au tiers (±30 %) et aux deux tiers (±25 % ou 2 s), les douze chargements « ap
 - **Chargement à 140 m** (`LARGE`, `cycle.ts`) dans la chaîne ouverte : à 60 m, le palais aurait remplacé son image en pleine vue, à taille triple.
 - **Porte du jardin.** Bordure ouverte sur la Grande Allée (|y| ≤ 13,5) ; sol coupé à x = 590, la suite en `loin-carrousel-*`, que `carrousel` remplace. Ses ifs et haies du bout y sont : dessinés une seule fois.
 - **Vu à l'écran, corrigé.** Le palais se voyait de part en part depuis le passage de l'Horloge (murs ouverts par la caméra, rien derrière) : coupes sombres tous les 2 m et sol sous le pavillon. La pyramide manquait dans son image (verre et châssis au même plan) : gardés entiers. Deux constructions de suite des trois paquets : octets identiques.
+- **Arrêt au passage de l'Horloge, trouvé au clavier au retour.** Deux causes. L'aire du passage avait 2,1 m de demi-largeur côté `carree` et 1,7 côté `louvre` : une marche de 40 cm à la porte ; 1,7 partout. Et `borner` (`shared/zones.ts`) annulait la vitesse axe par axe : le long d'un bord de biais le joueur s'arrêtait au lieu de glisser ; seule la part qui sort est ôtée, identique pour un bord droit. Cela vaut pour toutes les rues de biais. Essai : trois portes, cinq écarts, trois biais, deux sens.
+- **Réuni avec T550.** Les barrières fermées qui freinent une voiture (`shared/portes.ts`) suivent le graphe `PORTES`, liens compris. Une seule règle choisit la porte qui charge, celle de T550 (`chemin`) : `passage` (B844) est retirée, son essai passe. Rien n'est demandé d'avance pour la porte d'après celle qui se prépare : dans la boucle d'essai à 62 m/s un paquet partait deux fois.
 - **Fusion avec main.** `ZONES_PROTO` 7 pour les trois lieux (6 est Saint-Augustin) ; `zonesDuLieu` (T531) lit les portes en graphe de T500.
 - **Carte du joueur.** « Jardin du Carrousel », « Cour Napoléon », « Cour Carrée » ; signes `arc`, `pyramide` et `gare` : la gare Saint-Lazare devient un repère, son nom n'avait plus de place à l'ouverture depuis que la carte va jusqu'à la cour Carrée. Marges du cadre 22 et 54 px (26 et 40 avant). À 568 × 320 et 667 × 311, un nom (place Saint-Augustin) passe sous un bouton à l'ouverture.
-- **Essai de la vraie chaîne** (`t499-chaine.test.mjs`, 10 cas) : vrais catalogue, aires, solides et noms de maillages ; témoins : sans `horizon`, ville et jardin de loin manquent ; bornes ôtées, une voiture entre dans la cour Napoléon.
-- **Parcours au clavier**, page construite, rendu logiciel : aller et retour sans arrêt ; appels et triangles relevés tous les douze pas et sur huit caps à chaque porte. Porte du jardin 105 et 257 000 ; x = 606, 110 et 271 000 ; x = 760, 105 et 274 000 ; x = 778, 50 et 81 000 ; porte de la place 63 et 112 000 ; porte de l'Horloge 60 et 117 000 ; cour Carrée 63 et 116 000. Dans ces sondes l'horloge du jeu va plus vite que la vraie : la porte y attend 1 à 3 s le chantier ; temps réel sur iPhone non vérifié.
+- **Essai de la vraie chaîne** (`t499-chaine.test.mjs`, 11 cas) : vrais catalogue, aires, solides et noms de maillages ; témoins : sans `horizon`, ville et jardin de loin manquent ; bornes ôtées, une voiture entre dans la cour Napoléon.
+- **Parcours au clavier**, page construite, rendu logiciel : aller et retour sans arrêt ; appels et triangles relevés tous les douze pas et sur huit caps à chaque porte. Porte du jardin 105 et 257 000 ; x = 606, 110 et 271 000 ; x = 760, 105 et 274 000 (après les fusions de T501 et T550 : 114 et 277 000, 113 et 288 000 ; en marchant, une pointe à 115 et 323 000 à x = 624) ; x = 778, 50 et 81 000 ; porte de la place 63 et 112 000 ; porte de l'Horloge 60 et 117 000 ; cour Carrée 63 et 116 000. Dans ces sondes l'horloge du jeu va plus vite que la vraie : la porte y attend 1 à 3 s le chantier ; temps réel sur iPhone non vérifié.
 - `t492-scans` était déjà vert (24 sur 24) : rien à corriger dans `schiller`.
 - Non fait : temps d'image, nuit, multijoueur, iPhone.
 
@@ -7124,6 +7126,22 @@ Au tiers (±30 %) et aux deux tiers (±25 % ou 2 s), les douze chargements « ap
 - **Contrôles.** `lieu.mjs` vert pour les deux ; `t502.test.mjs` : pas des arcades, chacune praticable, piliers qui arrêtent (et n'arrêtent plus sans leur solide), galerie continue, statue sur son refuge. Vues au jeu de jour seulement, en rendu logiciel ; rien sur un vrai iPhone.
 - **Sources.** OpenStreetMap et bordures de la Ville ; photos regardées, non reprises : « Arcades, Rue de Rivoli, Paris 26 December 2016 » (deux vues, CC BY 2.0), deux vues de la Jeanne d'Arc de Frémiet (CC BY 2.0, CC BY-SA 2.0).
 
+## T550 : la porte du lieu suivant s'ouvre avant la voiture (26 déc.)
+
+- Règles : `docs/lieux/moteur.md`, « Gates reached by car ». Fichiers : `shared/portes.ts` (nouveau), `zones/cycle.ts`, `zones/zones.ts`, `jeu/zones.ts`, `jeu/pas.ts`, `jeu/trottinette.ts`, `comportements/vie-zones.ts` (`peuplerPas`).
+- Mesure simulée (vitest : vrais paquets, vrai moteur, vrai `stepCar`, 30 images/s, réseau 0,5 s) sur 7 trajets. La durée du chantier est une hypothèse, imposée égale avant et après ; le gain de `peuplerPas` n'y compte donc pas. « Pleine vitesse » : plus de 90 % de la vitesse voulue à moins de 25 m de la porte.
+
+| Chantier | Vitesse | Chocs avant | Chocs après | Pleine vitesse avant | Pleine vitesse après |
+|---|---|---|---|---|---|
+| 45 images | 8 / 14 / 34 | 1 / 2 / 4 | 0 / 0 / 0 | 6 / 5 / 2 | 7 / 5 / 3 |
+| 75 images | 8 / 14 / 34 | 1 / 2 / 4 | 0 / 0 / 0 | 6 / 5 / 2 | 7 / 5 / 3 |
+| 140 images | 8 / 14 / 34 | 2 / 4 / 6 | 0 / 0 / 0 | 5 / 3 / 0 | 6 / 4 / 1 |
+
+- À chantier égal, le nombre de portes ouvertes à 14 m/s ne bouge donc pas à 45 et 75 images : le gain est au boulevard vers l'ouest, perdu ailleurs après un virage. **Deux trajets sont moins bons qu'avant** à 75 images : boulevard vers Havre à 14 m/s (13,9 → 8,8 m/s) et retour vers Tronchet à 34 m/s (27,3 → arrêt) ; la porte ouest, dans l'axe, y prend la place d'abord.
+- L'essai garde ces 75 images et nomme les deux trajets exclus à 14 m/s (`VIRAGE`). Sur l'ancien moteur, ses trois essais de trajet échouent.
+- Une prise dans la page construite (Chrome, rendu logiciel, boulevard vers l'ouest, accélérateur à fond, une seule fois chacune) : avant, choc à 34 m/s et dégât 3 ; après, porte ouverte avant x = 28, passée à 34 m/s, dégât 0. Images du chantier de haussmann : 77 → 19 ; royale 29 → 18, tronchet 17 → 13 ; augustin au moins 22 (prise finie avant lui) → 21. Le rendu logiciel est lent : ces comptes ne valent pas pour un iPhone.
+- `zones-chaine.test.mjs`, « la porte reste fermée tant que… » : retard réseau d'essai passé de 7 à 11 s, le paquet étant demandé plus tôt ; les attentes n'ont pas changé.
+- Non lancés : tous les tests de rendu ; temps par image non mesuré.
 ## T531 — Annonce juste en visite suivante, d'après le premier rapport d'iPhone (26 déc., builder, branche `t531-annonce-retour`)
 
 **Rejeu.** `charge-traces.json`, cas `iphone` : appels à l'estimateur reconstitués des durées du rapport (331 ms d'étapes non dites réparties au barème, lots et programmes avancés régulièrement, mémoire supposée d'une visite semblable). Avec l'ancien code, il rend ce que l'iPhone a affiché, à 1 s près : 4, 3, 1, 1, 1, 1, 1.

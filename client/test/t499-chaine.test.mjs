@@ -93,6 +93,19 @@ describe('du jardin à la cour Carrée', () => {
     for (const P of [TRAJET, [...TRAJET].reverse()]) { rangs.clear(); const r = await aller(s, P, v); expect(r.saut).toBeLessThan(v * DT * 1.05 + 0.01); expect(r.retenu, r.ou).toBeLessThan(5); expect([...rangs].sort((a, b) => a - b)).toEqual([T, C, L, K].sort((a, b) => a - b)); }
     expect(max).toBe(2); expect(retraits).toEqual([]);
   }, 60000);
+  it('à chaque porte, tout droit et de biais, d\'un bord à l\'autre de la gorge : rien n\'arrête, le bord fait glisser', async () => {
+    const s = await jardin(), pris = [], P = [[C, 5, [560, 0], []], [L, 8, [975, 0.8], TRAJET.slice(1, 8)], [K, 1.3, [1296, 33.2], TRAJET.slice(9, 16)]];
+    for (const [k, demi, avant, chemin] of P) {
+      await aller(s, [...chemin, avant], 12); const z = ZONES[k], a = Math.atan2(z.ny, z.nx), en = (d, l) => [z.x + z.nx * d - z.ny * l, z.y + z.ny * d + z.nx * l]; await aller(s, [en(-8, 0)], 6); await rester(s, 3);
+      for (const l of [-1, -0.6, 0, 0.6, 1].map(q => q * demi)) for (const biais of [-0.35, 0, 0.35]) for (const sens of [1, -1]) {
+        const h = a + biais + (sens < 0 ? Math.PI : 0); [s.x, s.y] = en(sens * (k === K ? -4 : -3), l); s.vx = s.vy = 0;
+        for (let i = 0; i < 90; i++) { stepWalker(s, Math.cos(h), Math.sin(h), { ...DEFAULT_WALKER, speed: 7 }, [], DT); pas(s); }
+        const d = ((s.x - z.x) * z.nx + (s.y - z.y) * z.ny) * sens; if (d < 3) pris.push(`${z.nom} ${l.toFixed(1)} m, biais ${biais}, sens ${sens} : ${d.toFixed(1)} m`);
+      }
+      await aller(s, [en(2, 0)], 6);
+    }
+    expect(pris).toEqual([]);
+  }, 60000);
   it('demi-tour à chaque porte, trois fois : rien ne recharge, les deux lieux restent', async () => {
     const s = await jardin(); let k = 0;
     for (const [fin, a, b, deux] of [[1, [598, 0], [582, 0], ['tuileries', 'carrousel']], [10, [1008, 3], [992, 3], ['carrousel', 'louvre']], [15, [1326, 36.8], [1314, 35.4], ['louvre', 'carree']]]) {
