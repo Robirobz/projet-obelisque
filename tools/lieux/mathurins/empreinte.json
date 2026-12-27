@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 5,
+  "version": 6,
   "constructeur": "boutiques_mathurins",
   "releve": {
    "bbox": [
@@ -649,11 +649,49 @@
       400,
       1100
      ]
+    ],
+    "oter": [
+     [
+      [
+       -18.2,
+       700
+      ],
+      [
+       -15,
+       700
+      ],
+      [
+       -15,
+       929.5
+      ],
+      [
+       -18.2,
+       929.5
+      ]
+     ],
+     [
+      [
+       -18.2,
+       950.5
+      ],
+      [
+       -15,
+       950.5
+      ],
+      [
+       -15,
+       1100
+      ],
+      [
+       -18.2,
+       1100
+      ]
+     ]
     ]
    }
   ]
  },
- "sha256": "5887004bb953ba3cd867f8cb203ad069f3cf72a893fe0d753fc0d20341a326d7",
+ "sha256": "88d95996e301707d51cfbd4d88ddeb5c21688e115d05b6df5c6c36b468e2745c",
  "annexes": {
   "mathurins-tronchet-v1.txt": "928d10660c4d00f984c304d9d7e7c0c38bf9a3c0d75c32d8f80ad6fb70723065"
  }

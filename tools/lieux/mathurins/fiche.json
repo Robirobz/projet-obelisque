@@ -3,7 +3,7 @@
   "rang": 18,
   "horsJeu": "brouillon : porte pas encore ouverte dans la rue Tronchet (T591)",
   "paquet": {
-    "version": 5,
+    "version": 6,
     "constructeur": "boutiques_mathurins",
     "releve": {
       "bbox": [
@@ -651,6 +651,44 @@
             946.0,
             400,
             1100
+          ]
+        ],
+        "oter": [
+          [
+            [
+              -18.2,
+              700
+            ],
+            [
+              -15,
+              700
+            ],
+            [
+              -15,
+              929.5
+            ],
+            [
+              -18.2,
+              929.5
+            ]
+          ],
+          [
+            [
+              -18.2,
+              950.5
+            ],
+            [
+              -15,
+              950.5
+            ],
+            [
+              -15,
+              1100
+            ],
+            [
+              -18.2,
+              1100
+            ]
           ]
         ]
       }

@@ -50,3 +50,7 @@ Noms de T604 appliqués (27 déc.), paquet v5 : treize enseignes renommées, la 
 ## T607
 
 Paquet v6, toujours `horsJeu` (lien `madeleine` à faire). Deuxième passage `vignon` à la bouche de la rue Vignon (13,5 ; 887,8) ; annexes `vignon-tronchet` (vide : 1 701 triangles de la rue Tronchet partent quand `tronchet` est montré, 12 solides ôtés) et `vignon-tronchet-vignon` (barrière). Le lot de platanes, 16 copies toutes dans la rue Tronchet ou le boulevard, est parti avec ses modèles : 18 appels. Mesuré : 1 687 624 octets, 57 398 triangles au pire (96 %), 22,4 Mio. Reste dans le paquet : le matériau `z-platane` et sa texture (0,08 Mio), plus lus. Détail et limites : `rues-liaison.md`, « T607 ».
+
+## T672
+
+Paquet v7, toujours `horsJeu`. Le front est de la placette suit `MAISONS` (`PLACETTE`, `boutiques_vignon.py`) : l'immeuble d'angle blond puis la poste, au lieu de deux maisons tirées au sort. Quand `tronchet` est montré, ce front au nord de la poste, et les toits et murs de fond des copies de la rue Tronchet, partent (`oter` de l'annexe) : `tronchet` y dessine les cinq commerces. `z-platane` et sa texture retirés. Mesuré : 1 632 232 octets, 57 473 triangles au pire (96 %), 18 appels, 22,3 Mio. Détail et limites : `rues-liaison.md`, « T672 ».

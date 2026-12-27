@@ -207,3 +207,7 @@ Une requête par nom (recherche web limitée aux résultats que le moteur rend ;
 ## T605 : noms de T604 appliqués (27 déc.)
 
 Les treize remplacements de `docs/lieux/rues-liaison.md` (« T604 ») sont dessinés et reportés au tableau ci-dessus, colonne du nom du jeu ; les anciens noms n'y figurent plus. La poste se lit « POSTE » (bandeau jaune, lettres bleues, sans logo). L'hôtel du côté ouest (s 174) a sa propre clef `ceruleen` dans `LISTE` : il ne lit plus la boutique partagée `celadon`, que `tronchet` dessine encore sous l'ancien nom jusqu'à son raccord. Un accent de plus dans l'alphabet des enseignes de ce lieu (Î). Vu en jeu à 8 m : l'hôtel, l'opticien voisin et la poste ; les dix autres enseignes renommées n'ont pas été regardées une à une, et plusieurs noms plus longs tiennent sur des devantures de 4 à 5 m (lettres plus serrées, lisibilité non vérifiée).
+
+## T672 : la placette sur la rue Tronchet (27 déc.)
+
+Le côté est, du coin nord à la poste, est l'immeuble haussmannien d'angle (pierre blonde, cinq étages) : Éden Square, Natalune, Coiffure Hélice, Welline et Rosa Clarence y sont dessinés par `tronchet`, fermé comme ouvert. La poste (s 205 à 217, pierre grise, six étages) et tout ce qui est au sud sont à `vignon`.

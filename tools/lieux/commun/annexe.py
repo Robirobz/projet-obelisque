@@ -219,6 +219,9 @@ def decouper(nom, fiche, F, chemin):
     if vides:
         doc['inst'] = [i for i in doc['inst'] if i['nom'] not in vides]; utiles = {n for i in doc['inst'] for n in [i['modele'], *(v[0] for v in i.get('niveaux', []))]}
         doc['mailles'] = [m for m in doc['mailles'] if not m.get('modele') or m['nom'] in utiles]
+        partis = [m for m in doc['mats'] if not any(e['mat'] == m['nom'] for e in doc['mailles'])]                 # T672 : et ses matériaux et textures, que plus rien ne lit (`vignon` gardait `z-platane`, 0,08 Mio)
+        doc['mats'] = [m for m in doc['mats'] if m not in partis]; lues = {v for m in doc['mats'] for v in m['tex'].values()}
+        doc['tex'] = [t for t in doc['tex'] if t['nom'] in lues or not any(t['nom'] in m['tex'].values() for m in partis)]
     doc['version'] = fiche['paquet']['version']
     octets = ecrire(doc, binaire, neufs, os.path.join(fiches.SORTIE, fiches.nom_paquet(nom, fiche)), poses)
     print('%s : %d octets ; triangles coupés %s ; %d solides ôtés au-delà d\'une porte' % (nom, octets, {k: sum(n for m in doc['mailles'] for c, n in m.get('coupes', []) if c == k) for p in portes for k in (p[0], p[0] + GARDE)}, avant - len(doc['sim']['solides'])) + ''.join(' ; %s : %d copies gardées' % (k, len(v) // 5) for k, v in poses.items()))

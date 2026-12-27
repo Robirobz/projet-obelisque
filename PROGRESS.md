@@ -7680,3 +7680,11 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - Trouvé, pas corrigé : clôture pleine d'`augustin` en travers de sa porte du boulevard (solide de 23,8 m, 1 m de haut). Étages des n° 21-23 et de la banque moderne : pas faits.
 - Essais : `t609-malesherbes.test.mjs` (neuf), `t601-malesherbes.test.mjs` (barrière au bord de l'aire). Sonde de 9 vues aux deux portes : 39 à 87 appels, 55 131 à 165 864 triangles, 0 erreur de page. Non lancés : suite de rendu, vitest entier.
 - `t556-raccord.test.mjs` suivait l'état d'avant T601 : 276 solides (six boîtes de chaînes parties avec la coupe), les triangles de sol que la vue lointaine de `royale` garde au-delà de la porte du boulevard, et l'exception d'appels de la place (seule exception de budget admise, 55 au plus). `royale` n'a pas été rebâti : sa vue de la place date d'avant la coupe.
+## T672 : bouche de la rue Vignon, même dessin fermé et ouvert (27 déc.)
+
+- Fiches : `tronchet` v19 (`maisons_fixes` pour trois fronts de la rue Vignon ; annexe `vignon-vignon` : boîtes `retirer` coupées à la couture, 38,37 m depuis le coin nord, allongées à 90 m, `oter` pour les toits au sud, `boutiques` retiré) ; `vignon` v7 et `mathurins` v6 (`oter` dans l'annexe vers `tronchet`).
+- Outils : `brouillon.py` (`style.maisons_fixes`), `boutiques_vignon.py` (`PLACETTE` : le front de la placette suit `MAISONS`), `annexe.py` (matériaux et textures d'un lot vidé).
+- Essai `client/test/t672-bouches.test.mjs`, 4 cas ; sur les paquets d'avant : « tronchet, 3 m : 0 mur », « tronchet-boutiques-soleil : 385 triangles partis », `z-platane` présent.
+- Lancé : `npm run check -- --lieu tronchet vignon mathurins` (tsc, docs, lieu, zones 239/239), `t582-carrefour`, `t600-annexes`, `lieux`, `t590-vignon`, `t599-vignon` (58/58), `lieu.test.mjs -t T607` (1/1). Sonde hors dépôt, catalogue ouvert puis refermé : chiffres dans `docs/lieux/rues-liaison.md`, « T672 ».
+- Relevés : copiés d'un ancien arbre de travail, rien téléchargé ; la construction de `tronchet` a cherché une photo d'écorce en ligne, refusée, et a repris l'écorce du paquet `royale` comme elle le prévoit.
+- Non fait : suite vitest entière, essais de rendu (`regression`, `ab`, `perf`, `multi`), temps d'image, iPhone ; la sonde n'a pas été refaite après la dernière correction de deux maisons du fond du bout fermé.

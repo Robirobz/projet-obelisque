@@ -54,3 +54,7 @@ Paquet v4, toujours `horsJeu`. Les portes du raccord (T591) ne sont pas de cette
 ## T607 (27 déc.)
 
 Paquet v5, toujours `horsJeu` (lien `augustin` à faire). Kochibo et Nusalira (T603). Annexe `mathurins-tronchet` vide (240 octets) : ce que le lieu dessine de la rue Tronchet (façades simples, sol, feuillages, 639 triangles) part quand `tronchet` est montré ; 8 platanes sur 13, ceux de la rue Tronchet, ôtés. Mesuré : 998 184 octets, 19 appels, 25 414 triangles au pire, 18,2 Mio. Détail et limites : `rues-liaison.md`, « T607 ».
+
+## T672
+
+Paquet v6 : les toits et murs de fond des copies des façades de la rue Tronchet partent quand `tronchet` est montré (`oter` de l'annexe) ; 998 232 octets, 25 414 triangles au pire, 19 appels. Les maisons du bout fermé de `tronchet` ne suivent pas encore celles du lieu (`rues-liaison.md`, « T672 »).
