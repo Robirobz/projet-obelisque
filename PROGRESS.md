@@ -7608,3 +7608,7 @@ Détail et mesures : `docs/lieux/maubeuge2.md`.
 ## T655 : lieu maubeuge3, fiche et premier paquet (27 déc.)
 
 Histoire et mesures : `docs/lieux/maubeuge3.md`. Aucun outil commun modifié. Hors jeu jusqu'au raccord avec `maubeuge2`.
+
+## B948, noms de jeu de la rue de Maubeuge (27 déc.)
+
+36 noms marqués cherchés sur le web (marques dans `commerces.md`), 30 noms de métier, 135 pas cherchés (B962, surtout sud et `peletier`). `fayette` v4 : 12 noms changés dans la fiche, 1 447 608 octets (1 080 501 téléchargés), 27 679 triangles au pire, 25 appels. `t651-commerces` retire la marque d’état avant de comparer. `relais` (zones, T190) a échoué une fois sur trois passages du contrôle, sans lien avec le paquet trouvé. INPI non accessible. Aucun test de rendu ; noms non relus en jeu.

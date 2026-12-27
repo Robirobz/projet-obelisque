@@ -35,7 +35,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T654 | then T655, T656: `maubeuge2` to `maubeuge4` | todo | builder-visual | T653 |
 | T652 | `peletier`: first pack, `horsJeu` (`docs/lieux/peletier.md`); left: facades, stand-ins | review | builder | T627 |
 | B943 | `fayette`: 5 m bare wall at the Pillet-Will corner | doing | | T651 |
-| B948 | Shop names of the Maubeuge places: search homonyms, replace the common ones | doing | builder | T627 |
+| B948 | Shop names of the Maubeuge places: search homonyms, replace the common ones | review | builder | T627. `fayette` v4: names searched, 12 changed; 135 of sud and `peletier` unsearched (B962). INPI not reachable. |
 | B949 | Common glazed office façade, missing shop trades, repeated ground floors | doing | builder-visual | T651 |
 | B952 | `maubeuge2`: façades, shops, small square, notables | todo | | T654 |
 | B953 | `maubeuge2`: markings after the bend; roadway 6.1 m, parked cars bite the lane | todo | | T654 |
@@ -310,3 +310,4 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B914 | T627: no way to jump to a far place; ask the owner whether a menu "go to" is wanted (2.2 km from `opera`'s gate to the end of rue de Maubeuge) | todo |
 | B921 | (T631) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 9 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
+| B962 | Maubeuge shop names still unsearched (unmarked in `commerces.md`, mostly sud and `peletier`): search and replace before those packs | todo | | B948 |

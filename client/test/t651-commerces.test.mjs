@@ -19,7 +19,7 @@ function tableau() {
   const md = lire('../../docs/lieux/commerces.md'), sec = md.slice(md.indexOf('## La Fayette et Le Peletier'));
   return sec.split('\n').filter(l => /^\| \d/.test(l)).map(l => l.split('|').slice(1, -1).map(t => t.trim())).map(([pos, , , reel, jeu]) => {
     const m = pos.match(/^(\d+)(?:\s*([-,])\s*(\d+))?\s*([GD])?/), s0 = +m[1], s1 = m[3] ? +m[3] : s0;
-    return { s0, s1, liste: m[2] === ',', cote: m[4] ? (m[4] === 'D' ? 1 : -1) : 0, reels: reel.split(' ; ').map(t => t.replace(/[()]/g, '').replace(/^ex /, '')), jeux: jeu.split(' ; ') };
+    return { s0, s1, liste: m[2] === ',', cote: m[4] ? (m[4] === 'D' ? 1 : -1) : 0, reels: reel.split(' ; ').map(t => t.replace(/[()]/g, '').replace(/^ex /, '')), jeux: jeu.split(' ; ').map(t => t.replace(/ (✓|\(métier\)|\(repris\))$/, '')) };
   }).filter(l => l.s0 > 0 && l.s0 < FIN);
 }
 const ecart = (a, b) => { let L = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const M = [i]; for (let j = 1; j <= b.length; j++) M[j] = Math.min(L[j] + 1, M[j - 1] + 1, L[j - 1] + (a[i - 1] !== b[j - 1])); L = M; } return L[b.length]; };
