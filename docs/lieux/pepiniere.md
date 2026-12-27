@@ -62,3 +62,23 @@ Détail et limites : `docs/details-pepiniere.md`, « T605 ». Noms de T604, hach
 **Restent** : T591 inchangé (cour de Rome sans `havre`, front du Cercle en `repli`, café peint du Cercle d'`augustin`) ; métro non vu sur photo ; `caches.txt` non refait (le bâti change peu : l'immeuble plat perd ses balcons).
 
 **Non vérifié** : nuit, temps d'image, iPhone ; aucun test de rendu ni vitest entier lancé ; aucun essai vitest propre à ces retouches.
+
+## T606 (27 déc. 2026) : porte de la cour de Rome vers `havre`, paquet v5 et annexe
+
+**Fait.** `catalogue.liens` : `havre`, porte (-260,6 ; 1082,15), le bord sud-ouest de la boîte de la rue Saint-Lazare de `havre`. Annexe `pepiniere-havre-v1` : barrière en deux pans (bout de la rue de la Pépinière, 17 m ; côté nord-ouest, 10,6 m), vue lointaine de la cour de Rome tirée du paquet de `havre` (gare, immeubles, sol dallé). `havre` porte l'annexe inverse (`havre.md`, « T606 »). Le lieu reste `horsJeu`.
+
+**Le carrefour n'est pas une rue droite.** L'aire de `havre` entre en coin dans la nôtre (son angle sud est au milieu de la chaussée de la rue de Rome) et les deux feuilles de sol couvrent tout le carrefour. Le partage, le même des deux côtés : à `havre` ce qui est au nord-est de la ligne de la porte et au nord du bord nord de la rue de Rome (plus 1 m), avec la place en triangle entre les deux rues ; à nous le reste. Chaque paquet range dans son bout fermé son sol de l'autre côté (coupé net, `contours`) et ses objets (`oter`) : barrières de ville du bout et du coin, fausse gare et faux immeubles du nord chez nous ; barrières, deux autocars et façades à l'estime chez `havre`. Champs : `moteur.md`, « Gate annexes ».
+
+**Mesuré** (`node test/lieu.mjs pepiniere`, v5) : OK. Annexe 93 204 octets (23 % des 400 000 du lieu), 0,42 Mio de textures (l'atlas des façades de `havre` est le nôtre à l'octet près : pris entier, il ne pèse rien ; à demi-taille l'annexe faisait 371 248 octets et 3,88 Mio), 2 799 triangles, 5 appels. Bout fermé : 1 671 triangles. À portée de la porte : 30 appels (25 avant), 50 496 triangles au pire. Vues regardées, voisin fermé puis ouvert, des deux côtés : 75 appels et 160 819 triangles au plus.
+
+**La porte vers `haussmann` ne peut pas exister** (mesuré, règle `catalogue` sur le point du plan (-111 ; 992)) : « porte hors de l'aire de haussmann ». Le bout sud de la rue de Rome est à 15,2 m de l'aire de `haussmann` au plus près et 64 % de sa boîte est dans celle d'`augustin`, dont la porte (-78,8 ; 1001,4) est 33 m plus à l'est. C'est donc un **troisième passage vers `augustin`** (`liens` avec `nom`), à faire avec les deux autres. Conséquences à prévoir alors : ce passage est à 184 m de la porte de la cour de Rome, en vue le long de la rue de Rome (la règle veut 210 m, ou 70 m et cachées) : `carrefour` dans `pepiniere` ; il est à 34 m de la porte d'`augustin` vers `haussmann` : `carrefour` `["haussmann", "pepiniere"]` dans `augustin`, et non dans `haussmann` comme l'écrit `rues-liaison.md`. Aucune annexe n'est donc ajoutée à `haussmann`.
+
+**Restent**
+- **Défaut vu, à corriger avant d'ouvrir le lieu** : le bout nord-est de notre îlot du côté nord-ouest (vers (-290 ; 1073)) est un pignon beige sans fenêtres. On ne le voyait pas de nos rues ; de la cour de Rome il se voit, porte ouverte (grande plaque beige à côté d'un immeuble étroit) comme fermée (la vue lointaine n'en garde que la plaque, qui semble flotter). `havre` y montrait jusqu'ici une façade à fenêtres, à l'estime, qui part avec son bout fermé. À faire dans notre paquet principal : une façade sur ce pan (`pans`), puis refaire les deux annexes.
+- La barrière fermée n'a été vue qu'à 61 m et plus (en deçà, le voisin se charge) : jamais de près.
+- Les trois passages vers `augustin` (Pépinière, Arcade, bout sud de la rue de Rome), puis ôter `horsJeu`. Il reste à leurs annexes 306 796 octets et 3,58 Mio ; celle de l'Arcade est à 117 m de la cour de Rome : les deux se dessinent ensemble au milieu de la rue de Rome.
+- Quatre potelets de `havre` (copies, que la découpe ne sait pas ôter) restent plantés sur 3,5 m dans l'embouchure de la rue de Rome, avec leur solide.
+- La pointe de l'îlot entre la rue de Rome et la rue Saint-Lazare est dessinée par moitiés (notre front sud, celui de `havre` au nord) : raccord des toits non regardé de près.
+- La vue lointaine ne garde pas les barrières de ville ni les potelets du voisin (trop fins pour le seuil).
+
+**Non vérifié** : nuit, temps d'image, iPhone, porte passée en voiture, annexe en échec sur un vrai réseau ; aucune suite de rendu ni vitest entier.

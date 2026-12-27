@@ -39,6 +39,34 @@ def passage(nom, a, F):
     raise SystemExit('%s : aucune porte vers %s' % (nom, cle(a)))
 
 
+def bords(poly):
+    """T606 : les côtés d'un polygone convexe (mètres du jeu, sens quelconque) : [(point, normale vers le dedans)]."""
+    p = np.array(poly, float); s = 1.0 if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(p, np.roll(p, -1, 0))) > 0 else -1.0
+    return [(a, s * np.array([a[1] - b[1], b[0] - a[0]]) / np.linalg.norm(b - a)) for a, b in zip(p, np.roll(p, -1, 0))]
+
+
+def dans_poly(q, polys):
+    """Vrai pour les points `q` (..., 2) pris dans l'un des polygones convexes."""
+    r = np.zeros(q.shape[:-1], bool)
+    for poly in polys:
+        g = np.ones(q.shape[:-1], bool)
+        for a, n in bords(poly): g &= ((q - a) * n).sum(-1) > 0
+        r |= g
+    return r
+
+
+def couper_contour(A, tris, poly):
+    """Les triangles `tris` partagés le long des côtés du polygone convexe : (attributs, triangles du dedans, triangles du dehors). Ceux
+    dont la boîte ne touche pas celle du polygone ne sont pas coupés : pas de triangles en plus loin de là."""
+    p = np.array(poly, float); q = np.stack([A['position'][:, 0], -A['position'][:, 2]], 1)[tris]
+    loin = (q.max(1) < p.min(0)).any(1) | (q.min(1) > p.max(0)).any(1); dehors, tris = [tris[loin]], tris[~loin]
+    for a, n in bords(poly):
+        if not len(tris): break
+        d = ((np.stack([A['position'][:, 0], -A['position'][:, 2]], 1) - a) * n).sum(1); A, tris = couper_plan(A, tris, d)
+        d = ((np.stack([A['position'][:, 0], -A['position'][:, 2]], 1) - a) * n).sum(1); g = d[tris].mean(1) > 0; dehors.append(tris[~g]); tris = tris[g]
+    return A, tris, np.concatenate(dehors)
+
+
 # ---------------------------------------------------------------- le paquet principal
 
 def lire(chemin):
@@ -100,27 +128,43 @@ def couper_plan(A, tris, d):
 def decouper(nom, fiche, F, chemin):
     """Range à la fin de chaque maillage ce que chaque annexe remplace. Rend le document écrit."""
     doc, binaire = lire(chemin); neufs = {}
-    portes = [(cle(a), passage(nom, a, F), {'depuis': a.get('sol', (0, 0))[1], **a.get('coupe', {})}, a.get('retirer', [])) for a in fiche['paquet']['annexes']]
+    portes = [(cle(a), passage(nom, a, F), {'depuis': a.get('sol', (0, 0))[1], **a.get('coupe', {})}, a.get('retirer', []), a.get('contours'), a.get('oter', [])) for a in fiche['paquet']['annexes']]
     def dedans(q, porte):
-        _, (gx, gy, nx, ny), c, boites = porte; d = (q[..., 0] - gx) * nx + (q[..., 1] - gy) * ny; l = (q[..., 1] - gy) * nx - (q[..., 0] - gx) * ny
+        _, (gx, gy, nx, ny), c, boites, *_ = porte; d = (q[..., 0] - gx) * nx + (q[..., 1] - gy) * ny; l = (q[..., 1] - gy) * nx - (q[..., 0] - gx) * ny
         r = (d > c['depuis']) & (d < c.get('long', 150.0)) & (np.abs(l) < c.get('large', 16.0))
         for x0, y0, x1, y1 in boites: r |= (q[..., 0] >= x0) & (q[..., 0] <= x1) & (q[..., 1] >= y0) & (q[..., 1] <= y1)
         return r
+    for de, vers in fiche['paquet'].get('fondre_mailles', []):                    # T606 : deux maillages du même matériau n'en font qu'un, un appel de moins pour l'annexe
+        a, b = (next((m for m in doc['mailles'] if m['nom'] == n), None) for n in (de, vers))
+        if a is None: continue                                                    # déjà fondus (découpe relancée)
+        if a['mat'] != b['mat'] or sorted(a['att']) != sorted(b['att']) or any(a.get(k) != b.get(k) for k in ('ombre', 'ordre', 'portee', 'modele')): raise SystemExit('%s : %s et %s ne se fondent pas' % (nom, de, vers))
+        lus = []
+        for m in (b, a):
+            pl = bool(m.get('plans')); size = 4 if m['u32'] else 2
+            lus.append(({k: tableau(binaire, o, n, '<f4', 4 * c if pl else 0).reshape(-1, c) for k, (o, n, c) in m['att'].items()}, tableau(binaire, *m['idx'], '<u%d' % size, size if pl else 0).astype(int).reshape(-1, 3)))
+        n0 = len(lus[0][0]['position']); neufs[vers] = ({k: np.concatenate([lus[0][0][k], lus[1][0][k]]) for k in b['att']}, np.concatenate([lus[0][1], lus[1][1] + n0])); doc['mailles'].remove(a)
     for m in doc['mailles']:
         m.pop('coupes', None)
         if m.get('modele') or m['nom'].startswith(('porte', 'repli-', 'loin-')): continue
         pl = bool(m.get('plans')); size = 4 if m['u32'] else 2
         A = {k: tableau(binaire, o, n, '<f4', 4 * c if pl else 0).reshape(-1, c) for k, (o, n, c) in m['att'].items()}
         idx = tableau(binaire, *m['idx'], '<u%d' % size, size if pl else 0).astype(int).reshape(-1, 3)
+        if m['nom'] in neufs: A, idx = neufs[m['nom']]
         jeu = lambda P: np.stack([P[:, 0], -P[:, 2]], 1)
         segments, reste, change = [], idx, False
         for porte in portes:
             q = jeu(A['position']); gx, gy, nx, ny = porte[1]; gx, gy = gx + nx * porte[2]['depuis'], gy + ny * porte[2]['depuis']
+            if m['mat'].startswith(SOL) and porte[4] is not None:                 # T606 : le sol suit des contours, coupé net sur leurs côtés
+                n0 = len(A['position']); pris = []
+                for poly in porte[4]: A, g, reste = couper_contour(A, reste, poly); pris.append(g)
+                pris = np.concatenate(pris) if pris else reste[:0]; change |= len(A['position']) > n0
+                if len(pris): segments.append((porte[0], pris)); change = True
+                continue
             if m['mat'].startswith(SOL):
                 d = (q[:, 0] - gx) * nx + (q[:, 1] - gy) * ny; pres = dedans(q[reste].mean(1), porte) | dedans(q, porte)[reste].any(1)
                 if pres.any():
                     n0 = len(A['position']); A, coupes = couper_plan(A, reste[pres], d); reste = np.concatenate([reste[~pres], coupes]); change |= len(A['position']) > n0; q = jeu(A['position'])
-            ici = dedans(q[reste].mean(1), porte)
+            ici = dedans(q[reste].mean(1), porte) | (False if m['mat'].startswith(SOL) else dans_poly(q[reste].mean(1), porte[5]))
             if ici.any(): segments.append((porte[0], reste[ici])); reste = reste[~ici]; change = True
         if change:
             neufs[m['nom']] = (A, np.concatenate([reste, *(s for _, s in segments)]))
@@ -134,7 +178,7 @@ def decouper(nom, fiche, F, chemin):
             if abs(u) <= a + marge and abs(v) <= b + marge: return True
         return False
     avant = len(doc['sim']['solides'])
-    doc['sim']['solides'] = [s for s in doc['sim']['solides'] if marche(s) or not any(dedans(np.array([s['x'], s['y']]), p) for p in portes)]
+    doc['sim']['solides'] = [s for s in doc['sim']['solides'] if marche(s) or not any(dedans(np.array([s['x'], s['y']]), p) or dans_poly(np.array([s['x'], s['y']]), p[5]) for p in portes)]
     doc['version'] = fiche['paquet']['version']
     octets = ecrire(doc, binaire, neufs, os.path.join(fiches.SORTIE, fiches.nom_paquet(nom, fiche)))
     print('%s : %d octets ; triangles coupés %s ; %d solides ôtés au-delà d\'une porte' % (nom, octets, {p[0]: sum(n for m in doc['mailles'] for k, n in m.get('coupes', []) if k == p[0]) for p in portes}, avant - len(doc['sim']['solides'])))
@@ -164,9 +208,17 @@ def annexe(nom, fiche, F, a, principal):
     enfant = F[a['voisin']]['catalogue'].get('parent') == nom or any(l['avec'] == nom for l in F[a['voisin']]['catalogue'].get('liens', []))
     mailles, textures, mats = [], [], []
     if 'zone' in a:
-        VS.raccorder(_Lieu(nom, fiche), mailles, textures, mats, a['voisin'], q, pre, 1 if enfant else -1, a)
+        VS.raccorder(_Lieu(nom, fiche), mailles, textures, mats, a['voisin'], q, pre, 1 if enfant else -1, {**a, 'sans_bout': nom + ('-' + a['porte'] if a.get('porte') else '')})
+        for e in mailles:                                                         # T606 : le sol lointain ne couvre que ce que le sol d'ici lui laisse (`contours`)
+            if e['nom'] != pre + '-sol' or a.get('contours') is None: continue
+            A = {n: np.array(v, 'f4').reshape(-1, e['m'].attrs[n]) for n, v in e['m'].a.items()}; reste, pris = np.array(e['m'].idx, int).reshape(-1, 3), []
+            for poly in a['contours']: A, g, reste = couper_contour(A, reste, poly); pris.append(g)
+            e['m'].a = {n: v.reshape(-1).tolist() for n, v in A.items()}; e['m'].idx = np.concatenate(pris).reshape(-1).tolist() if pris else []
         mailles = [e for e in mailles if e['nom'][len(pre) + 1:] not in a.get('sans', [])]           # pièces laissées pour tenir les appels et les triangles
-    P = ReliefRenvoi(Ombres(), (1, 1, 1), RENVOI, 0.4); RA.barriere(Repere(P, q.x, q.y, q.a), *a['barriere']); mailles.append(dict(nom='porte-' + k, mat='vcFlat', m=P))
+    P = ReliefRenvoi(Ombres(), (1, 1, 1), RENVOI, 0.4)
+    if 'barriere' in a: RA.barriere(Repere(P, q.x, q.y, q.a), *a['barriere'])
+    for xa, ya, xb, yb in a.get('barrieres', []): RA.barriere(Repere(P, xa, ya, math.atan2(yb - ya, xb - xa)), 0.0, math.hypot(xb - xa, yb - ya), 0.0)     # T606 : l'aire du voisin entre par un coin
+    mailles.append(dict(nom='porte-' + k, mat='vcFlat', m=P))
     mailles = [e for e in mailles if e['m'].tri()]
     for e in mailles:                                                             # mêmes paliers qu'un paquet : il se comprime d'autant mieux
         e['plans'] = 1; f = e['mat'] in ('z-ajoure', 'z-feuilles'); pas = {'position': 64 if f else 512, 'normal': 128, 'uv': 2048 if f else 8192, 'color': 64 if f else 256}

@@ -127,3 +127,12 @@ Paquet v13. **Mots du propriétaire** : « Voici une photo que je viens de prend
 Vue entière à la pose de la photo, (-297,0 ; 1134,7) cap -62,3 : 63 appels et 111 752 triangles (57 et 108 663 avant). Essais : `t581-bulle.test.mjs` (cinq cas, tous échouent sur v12).
 
 **Limites.** 194 triangles et 111 Ko libres : le prochain ajout doit en ôter. Dos au verre, la caméra passe dans la bulle : léger voile et arcs devant l'image. Combles à lucarnes rondes et balcons de la photo non faits (B909). Temps d'image non mesuré (deux couches de verre et le dallage couvrent beaucoup d'écran), rien sur iPhone, jamais de nuit.
+
+## T606, la porte de la cour de Rome vers `pepiniere` (27 déc.)
+
+Paquet v14 et annexe `havre-pepiniere-v1`. Le lien est déclaré par `pepiniere` (`pepiniere.md`, « T606 »), qui reste `horsJeu` : tant qu'il l'est, rien n'est téléchargé et le bout fermé d'aujourd'hui (barrières, deux autocars, façades à l'estime) se dessine comme avant.
+
+- **Paquet principal** : même image. Ses triangles du côté de `pepiniere` sont rangés en fin d'indices (2 739), son sol coupé net sur le partage du carrefour ; 15 solides hors de l'aire ôtés. Trois paires de maillages de même matériau fondues (`fondre_mailles` : `volumes1`, `murs-ombre-a`, `murs-a` dans leur suite) : trois appels rendus à l'annexe, au prix du tri par bloc de ces trois petits lots.
+- **Annexe** : 94 752 octets, 0,55 Mio, 2 065 triangles, 5 appels : barrière (bord sud-ouest, 17 m, et coin de la rue de Rome, 4,8 m), rue de la Pépinière et rue de Rome vues de la cour.
+- **Mesuré** (`node test/lieu.mjs havre`) : OK ; 59 382 triangles au pire (59 806 en v13), **40 appels sur 40** au pire endroit, près de la bulle (38 en v13, 43 sans les fontes), 1 986 416 octets.
+- **Limites** : plus un appel de libre. Vu de la cour, l'îlot de `pepiniere` montre un pignon aveugle là où ce paquet dessinait une façade à fenêtres (`pepiniere.md`, « T606 », à corriger avant l'ouverture de ce lieu). Quatre potelets (copies) restent dans l'embouchure de la rue de Rome. Deux travées de barrière manquaient déjà au dessin du bord sud-ouest en v13 (solides sans dessin derrière les autocars) : parties avec le bout fermé.

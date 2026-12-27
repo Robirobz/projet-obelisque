@@ -164,3 +164,7 @@ La Madeleine touchera `royale`, `tronchet`, `malesherbes` et `vignon`. Les charg
 - La règle des 210 m entre portes ne vaut plus entre membres d'un même carrefour.
 
 T608 : le moteur. T609 : la géométrie, les budgets, les traversées. Ensuite la PR de `malesherbes`.
+
+## T606
+
+Porte de la cour de Rome entre `pepiniere` et `havre` : faite, par annexes (`pepiniere.md`, `havre.md`). **Erreur du plan corrigée** : le bout sud de la rue de Rome ne touche pas `haussmann` mais `augustin` (15,2 m d'écart mesurés) ; `pepiniere` a donc trois passages vers `augustin` et aucun vers `haussmann`, et le `carrefour` prévu dans `haussmann` va dans `augustin` (`["haussmann", "pepiniere"]`). `pepiniere` reste `horsJeu` jusqu'à ces trois passages.
