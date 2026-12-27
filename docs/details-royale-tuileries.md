@@ -256,7 +256,7 @@ Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, bud
 | **Est, nord de la rue (mur x 21,6)** | | | | | | | | |
 | 363–375 | 12 | montres | Wempe | Wemperlé | angle de pierre et bois clair, bandeau noir, petites capitales blanches, stores rouge sombre | montres | E | photo 06/25, OSM 12/26 |
 | 376–386 | 10 | salon de thé | Ladurée | Ladorinette | façade non vue (un car devant), charte : boiserie vert céladon, or, filets | pyramides de macarons | P | OSM 12/26 ; rouverte en juillet 2024 après travaux (journaldespalaces.com 71185, habituallychic.luxury) |
-| 386–392 | 6 | mode | Gérard Darel | Gérard Dorelle | non vue | mannequins | T | OSM 04/26 |
+| 386–392 | 6 | mode | Gérard Darel | Gaspard Dentelle | non vue | mannequins | T | OSM 04/26 |
 | 392–397 | 5 | maillots | Vilebrequin | Grande Manivelle | non vue, charte : bleu vif et blanc | maillots colorés | T | OSM 12/26 |
 | 397–405 | 8 | mode | Marina Rinaldi | Marina Rinelli | bandeau noir, capitales ivoire | mannequins | T | photo 11/24, OSM 12/26 |
 | 405–415 | 10 | non identifié | — | — | devanture de bois presque noire à pilastres | éteinte | T | photo 11/24, à revoir |

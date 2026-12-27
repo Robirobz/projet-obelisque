@@ -80,7 +80,7 @@ Paquet v9. Les 29 façades du relevé (`details-havre.md`) : 26 devantures dans 
 - **Passage** (`entree`) : « LE GRAND PASSAGE » (nom inventé) en arc sur l'archivolte, guirlande de fleurs de papier, deux vitrines allumées de chaque côté, cloison de verre sur une galerie peinte en perspective à la place de l'ancien fond.
 - **Brasserie Morillard** (`faste`) : bois bordeaux, lettres d'or, piles de mosaïque, marquise de verre et de fer au-dessus du nom, banc d'huîtres (un solide). Décor d'après la description ; **aucune photo nette de sa façade n'a été trouvée**.
 - **Lycée** (`facade_gare.py`, `front_bas`), d'après photo : deux niveaux au lieu de trois, neuf travées, arcades à grilles, médaillons à tête sans portrait, porte bleue à colonnes et fronton, deux drapeaux, attique à horloge et clocheton. Il ne tient plus que de y 42 à 79 : deux maisons ordinaires, dont celle de Mandarine, prennent le reste. L'attique et le clocheton se voient d'en bas de la rue, pas du trottoir d'en face.
-- **Positions corrigées** : Krispy Crumb à 91–101 et Le Lynx Volant à 79–90 (relevé 100–108 et 82–100), parce que l'arche du passage de T388 est à 101–110. Deux mâts d'éclairage glissés entre deux boutiques, ils cachaient Helmia et Burger Marquis.
+- **Positions corrigées** : Croquignole à 91–101 et Le Lynx Volant à 79–90 (relevé 100–108 et 82–100), parce que l'arche du passage de T388 est à 101–110. Deux mâts d'éclairage glissés entre deux boutiques, ils cachaient Helmia et Burger Marquis.
 
 **Ce qui paie les vitrines**, pris sur ce qui ne se voit pas de près : étages de l'hôtel au-dessus de l'arcade à fleur de mur (`creux` 0), ses flancs sans archivolte, un seul étage percé (au lieu de deux) sur la rue Saint-Lazare et la rue d'Amsterdam (`perces`), rangées coupées à leurs immeubles à commerces (`relief_rdc`), vue lointaine du boulevard allégée (`repli.pixels` 400, textures de moitié : 21,6 Mio à 19,9). La rue du Havre garde ses deux étages percés.
 
@@ -92,3 +92,12 @@ Paquet v9. Les 29 façades du relevé (`details-havre.md`) : 26 devantures dans 
 **Toit des abribus** (paquet v10) : il était entre 2,30 et 2,42 m depuis T387, juste à la hauteur de la caméra à pied (2,35 m). Quand elle passait dans son épaisseur, il n'en restait que la tranche, une plaque sombre qui flottait sur la chaussée. Il est à 2,68 m (`gare.py`, `abri`), même nombre de triangles ; `havre.test.mjs` refuse un toit à moins de 30 cm de la caméra. `haussmann` v11 en montre encore l'ancienne hauteur de loin, porte fermée.
 
 **Limites.** 279 triangles libres : le prochain ajout doit en ôter. `haussmann` passe à v11 et `tronchet` à v13 pour montrer le nouveau lycée porte fermée, l'un reprenant la vue de l'autre ; à l'angle du lycée et de la maison de Mandarine, un joint de quelques pixels laissait voir le ciel à 177 m : le mur de fond de `tronchet` (`fonds`) est allongé de 8 m. Porte fermée, les rez-de-chaussée y restent les anciennes façades peintes : `havre` les garde dans les modèles `du-voisin-*` (des octets, jamais dessinés chez lui) et `voisin.py` saute les maillages `-boutiques-`. Vitrines de pharmacie, Okili et Verres & Co d'après la charte seulement.
+
+## T571, relecture du 27 décembre
+
+Paquet v11.
+- **Passage** : ses portes de verre passent du fond (7 m) à l'entrée (0,6 m, `PORTES` de `boutiques.py`). Dans le couloir, la caméra sortait par les murs et montrait le vide ; on s'arrête maintenant devant les portes et on voit la galerie au travers. Le mur de droite montre ses deux vitrines (elles étaient dessinées à l'envers). Les potelets fermaient le bord de l'aire, que rien ne bornait : un mur déclaré aux portes les ôte.
+- **Verre clair** (`vitrage.py`, `_claire`) : environ trois fois moins opaque ; derrière le pavillon du parvis, tout l'écran se voilait de blanc. Il reste un léger voile.
+- **Abribus** : le dos est cette même vitre, c'était un panneau gris plein.
+- Pignons taillés (`tronchet.md`, T571). « Croquignole » remplace l'ancien nom de l'enseigne aux beignets.
+- **Mesuré** (`lieu.mjs`) : 1 793 268 octets, 59 511 triangles au pire (489 libres), 35 appels, 19,9 Mio.

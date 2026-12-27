@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 14,
+  "version": 15,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -664,7 +664,7 @@
      -1,
      761.6,
      770.9,
-     "petitvoilier"
+     "baleine"
     ],
     [
      -1,
@@ -922,5 +922,5 @@
    "blocs": 2
   }
  },
- "sha256": "f8c329946f1dd64ca4e3f87eea3e0cb8f11dc8cb5db20a0097efd6610b3bab36"
+ "sha256": "52bad43a86bd7a731a16b8d915bd90ee04de6b13a6af8d8620a3aa7c0d9f4933"
 }

@@ -10,7 +10,7 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 - Travaux et palissades vus sur les photos : ne pas les dessiner.
 
 ## Les noms
-En **gras** : cherché sur le web et au registre des sociétés, aucun commerce du même métier trouvé. T553 a remplacé 48 noms qui ne changeaient qu'une lettre ou un son : au moins une syllabe diffère, et `t553-commerces.test.mjs` refuse un écart de moins de deux lettres. Les autres : registre seul, sans homonyme du même métier relevé, ou nom trop courant pour conclure (« Saint-Jacques », « Pain d'Épice »). **La base des marques de l'INPI refuse les robots : tout est à vérifier à la main** avant que le jeu rapporte de l'argent.
+En **gras** : cherché sur le web et au registre des sociétés, aucun commerce du même métier trouvé. T553 a remplacé 48 noms qui ne changeaient qu'une lettre ou un son : au moins une syllabe diffère, et `t553-commerces.test.mjs` refuse un écart de moins de deux lettres, ou de deux sons (T571 : consonnes doubles, muettes, `c`/`k`, voyelles longues ramenées au même signe). T571 a changé trois noms qui sonnaient trop comme le vrai, ou en reprenaient l'emblème. Les autres : registre seul, sans homonyme du même métier relevé, ou nom trop courant pour conclure (« Saint-Jacques », « Pain d'Épice »). **La base des marques de l'INPI refuse les robots : tout est à vérifier à la main** avant que le jeu rapporte de l'argent.
 
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |
 |---|---|---|---|---|---|
@@ -21,7 +21,7 @@ En **gras** : cherché sur le web et au registre des sociétés, aucun commerce 
 | A.P.C. | A.P. Coton | Chanel | **Chanterel** | Dior | Diaurel |
 | Daum & Haviland | Dauphin & Avilonne | Herbelin | Herberine | Iro | Irolie |
 | Rolex | Rolvix | Wempe | Wemperlé | Ladurée | **Ladorinette** |
-| Gérard Darel | Gérard Dorelle | Vilebrequin | Grande Manivelle | Marina Rinaldi | Marina Rinelli |
+| Gérard Darel | **Gaspard Dentelle** | Vilebrequin | Grande Manivelle | Marina Rinaldi | Marina Rinelli |
 | Massimo Dutti | Maximo Duetti | Ralph Lauren | Ralf Laurier | Lucas Carton | Lucas Carafon |
 | Tesla | Tesselia | Samsung | Samsonnet | Fauchon | **Faucheval** |
 | L'Écluse | L'Éclusette | Prunier | Prunelier | Caviar Kaspia | La Kaspienne |
@@ -29,7 +29,7 @@ En **gras** : cherché sur le web et au registre des sociétés, aucun commerce 
 | Leroy Merlin | Leroy Mage | Darty | Dartigo | Kenzo | Kenzaro |
 | Decathlon | **Heptathlon** | Marella | Marellina | Figaret | Figarolle |
 | Oysho | Oyshana | Kujten | Kujtali | Michel Cluizel | Cluzeraie |
-| Saint James | Saint-Jacques | COS | Kozème | Petit Bateau | **Petit Voilier** |
+| Saint James | Saint-Jacques | COS | Kozème | Petit Bateau | **Bambin Baleine** |
 | Ikks Junior | Iksolo Junior | Jacadi | Jacadabra | Arthur | **Roi Artus** |
 | Etam | **Étamine** | Aubade | **Sérénade** | Princesse tam.tam | Princesse Tic-Tac |
 | Sabon | Savonine | Comptoir des Cotonniers | **Comptoir des Lainiers** | Marionnaud | Marionnette |
@@ -43,7 +43,7 @@ En **gras** : cherché sur le web et au registre des sociétés, aucun commerce 
 | & Other Stories | & Other Tales | Adidas | **Adelias** | Zara | **Zarabelle** |
 | Mango | Manguier | HEMA | **Helmia** | Caroll | Carolombe |
 | Morgan | Morganelle | Orange | **Mandarine** | Flying Tiger Copenhagen | **Le Lynx Volant** |
-| Krispy Kreme | **Krispy Crumb** | Fnac | Frénac | Geox | Géodix |
+| Krispy Kreme | **Croquignole** | Fnac | Frénac | Geox | Géodix |
 | Dr. Martens | Dr Marteau | Burger King | **Burger Marquis** | Drinks&Co | Verres & Co |
 | Le Pain Quotidien | Le Pain du Jour | Brasserie Mollard | Brasserie Morillard | KFC | Crousti-Bec |
 | Starbucks | **Starbrick Coffee** | Okaïdi | Okili | FedEx | Fastex |
@@ -56,19 +56,19 @@ En **gras** : cherché sur le web et au registre des sociétés, aucun commerce 
 | Café Lapérouse | Café des Amiraux | Smith&Son | Smythe & Daughter | Galeries Lafayette Gourmet | Galeries Fayolette Gourmet |
 
 Même commerce, même nom partout (Paulino et Prêt à Grignoter servent deux fois). Les indépendants, et les maisons au nom d'une personne peu connue, ont un nom inventé, donné dans les tableaux et cherché au registre des sociétés seulement. Banques et pharmacies : « Banque », « Pharmacie ».
-Écartés, car déjà pris : Herbemont, Herbelune, Payotine, Bolinette, Morgane, Tempora, Maillon, Kenzou, La Malletterie, Damaris, Clerks, Burger Baron, Heima, Prêt à Goûter, Prêt à Croquer, Le Comptoir du Malt, Mariella, L'Échappée, L'Arceau, Le Mirador.
+Écartés, car déjà pris : Herbemont, Herbelune, Payotine, Bolinette, Morgane, Tempora, Maillon, Kenzou, La Malletterie, Damaris, Clerks, Burger Baron, Heima, Prêt à Goûter, Prêt à Croquer, Le Comptoir du Malt, Mariella, L'Échappée, L'Arceau, Le Mirador, Le Moussaillon.
 
 ## Les enseignes
 `tools/lieux/commun/enseignes_rue.py` : un alphabet au trait, capitales et bas de casse, en trois genres (bâton, plume à empattements, penché), les enseignes (une ligne chacune : texte, fond, lettres, graisse, part du bandeau) et seize drapeaux à pictogramme de métier. `python3 enseignes_rue.py planche.png` les dessine ; la construction refuse des lettres sous 60 % du bandeau ou un trait sous 0,16.
-- **Emblèmes à nous** : voilier, macaron, cadran, javelot, beignet, comète, lune, quartier de mandarine, grappe. Retirés à la relecture, trop près d'une forme déposée : montagne, double chevron, carré orange. Interdits de même : couronne, losange, trois bandes, sirène, lettres croisées ou dos à dos, damier.
+- **Emblèmes à nous** : baleine, macaron, cadran, javelot, beignet, comète, lune, quartier de mandarine, grappe. Retirés à la relecture, trop près d'une forme déposée : voilier (T571), montagne, double chevron, carré orange. Interdits de même : couronne, losange, trois bandes, sirène, lettres croisées ou dos à dos, damier.
 - Les teintes de la planche sont remontées à la main depuis les photos ; les mesures brutes sont dans les tableaux.
 
 ## Le tri
 - **`royale`**. Vitrine profonde : Maximin's, Laliane, Bon Pompon, Rolvix, Gucielli, Chanterel, Ladorinette, Ralf Laurier. Enseigne propre : Minimin's, Christorelle, Bernardouin, Saint-Lothaire, Breitwald, Audemont Piguel, Dauphin & Avilonne, Joaillerie Montclar, Diaurel, Wemperlé, Maximo Duetti. Le reste en devanture teintée.
 - **`madeleine`**. Vitrine profonde : Tesselia, Faucheval, La Kaspienne, Heptathlon. Enseigne propre : Le Sculpteur de Cacao, Moutardes Corvisart, Faucheval, Prunelier, Maison Truffier, Leroy Mage, Café Mirandole, Le Londinium, Figarolle, Oyshana. Le reste en devanture teintée.
-- **`tronchet`**. Vitrine profonde : Petit Voilier, Roi Artus, Étamine, Madurelle, Le Chaudron, Rosa Clarence. Enseigne propre : Café de la Colonnade, Cluzeraie, Saint-Jacques, Kozème, Jacadabra, Le Dimanche, Sérénade, Pierrot et Violine, Comptoir des Lainiers, Marionnette, Pain d'Épice, Érénie, Pierre Vaudelin, Carélise, Falconetta, La Sacocherie, Le Village du Temple, Palais des Tisanes, Bolivelle, Natalune, Éden Square, Venchetto. Le reste en devanture teintée.
+- **`tronchet`**. Vitrine profonde : Bambin Baleine, Roi Artus, Étamine, Madurelle, Le Chaudron, Rosa Clarence. Enseigne propre : Café de la Colonnade, Cluzeraie, Saint-Jacques, Kozème, Jacadabra, Le Dimanche, Sérénade, Pierrot et Violine, Comptoir des Lainiers, Marionnette, Pain d'Épice, Érénie, Pierre Vaudelin, Carélise, Falconetta, La Sacocherie, Le Village du Temple, Palais des Tisanes, Bolivelle, Natalune, Éden Square, Venchetto. Le reste en devanture teintée.
 - **`haussmann`**. Vitrine profonde : Zarabelle, Jadis Sports, Pop Martin. Enseigne propre : Les Thés de Rosalie, Bosquet, Manguier, Paulino, Adelias, Galeries Fayolette Gourmet. Le reste en devanture teintée.
-- **`havre`**. Vitrine profonde : Helmia, Le Lynx Volant, Krispy Crumb, Frénac, Burger Marquis. Enseigne propre : Paulino, Carolombe, Morganelle, Mandarine, Frénac, Buffet du Havre, À la Ville d'Alençon, Verres & Co, Grande Pharmacie, Brasserie Morillard, Starbrick Coffee. Le reste en devanture teintée.
+- **`havre`**. Vitrine profonde : Helmia, Le Lynx Volant, Croquignole, Frénac, Burger Marquis. Enseigne propre : Paulino, Carolombe, Morganelle, Mandarine, Frénac, Buffet du Havre, À la Ville d'Alençon, Verres & Co, Grande Pharmacie, Brasserie Morillard, Starbrick Coffee. Le reste en devanture teintée.
 - **`augustin`**. Vitrine profonde : Aroma-Sphère, Nicodème, La Compagnie des Songes, Renaudot, Caves Anselme. Enseigne propre : Damarine, Grand'Optique, Bomperche, Le Major Poivre, Le Chien Bleu, Brasserie Réglisse, Le Grand Triolet, Affleury, L'Arche Rousse, Maison de l'Anneau, Voisinage, Café de la Caserne, Monoprune, Maison de la Couette, L'Escampille, Pharmacie. Le reste en devanture teintée.
 
 ## L'essai de trois devantures

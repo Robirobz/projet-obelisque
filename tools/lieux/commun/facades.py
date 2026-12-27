@@ -172,14 +172,14 @@ class Facades:
             for s_, v in ((sa, (-tx, -ty, 0)), (sb, (tx, ty, 0))): F.plan([p(s_, 0, 0), p(s_, pr, 0), p(s_, pr, z1), p(s_, 0, z1)], c, v, 0.8)
         def comble(sa, sb, h, f, rec, c0, c1, ardoise, ua, ub):
             """Brisis (ardoise à lucarnes ou zinc), terrasson et pignons d'un immeuble."""
-            bas = h if relief else 0.0 if self.isole else 12.0                          # T551 : sous le pignon d'une façade nue, un mur jusqu'aux voisins, jusqu'au sol si elle est seule (il flottait, l'horizon peint dessous)
+            bas = h if relief or self.isole else 12.0                           # T551 : sous le pignon d'une façade nue, un mur jusqu'aux voisins (il flottait) ; T571 : une façade seule a son bout dessiné, plus bas
             zb, hb = (A.Z_ARDOISE, A.H_ARDOISE) if ardoise else (A.Z_ZINC, A.H_ZINC)
             M.soleil.face([p(sa, -0.3, h + 0.02), p(sb, -0.3, h + 0.02), p(sb - c1 * rec, -rec, f), p(sa + c0 * rec, -rec, f)], (nx * 0.87, ny * 0.87, 0.5),
                           uv=[(ua / AL, zb / AH), (ub / AL, zb / AH), (ub / AL, (zb + hb) / AH), (ua / AL, (zb + hb) / AH)])
             MUR_SOLEIL.face([p(sa + c0 * rec, -rec, f), p(sb - c1 * rec, -rec, f), p(sb - c1 * rec, -toit, f), p(sa + c0 * rec, -toit, f)], (0, 0, 1),
                           uv=[(0, A.Z_ZINC / AH), ((sb - sa) / AL, A.Z_ZINC / AH), ((sb - sa) / AL, (A.Z_ZINC + A.H_ZINC) / AH), (0, (A.Z_ZINC + A.H_ZINC) / AH)])
             for bout, coupe, v in ((sa, c0, (-tx, -ty, 0)), (sb, c1, (tx, ty, 0))):   # pignon de pierre là où le comble ne tourne pas
-                if not coupe: P.plan([p(bout, -0.3, bas), p(bout, -0.3, h), p(bout, -rec, f), p(bout, -toit, f), p(bout, -toit, bas)] if bas < h and (self.isole or self.pignon(p(bout, 0, 0), p(bout, -toit, 0))) else [p(bout, -0.3, h), p(bout, -rec, f), p(bout, -toit, f), p(bout, -toit, h)], PIERRE, v, 0.92)
+                if not coupe: P.plan([p(bout, -0.3, bas), p(bout, -0.3, h), p(bout, -rec, f), p(bout, -toit, f), p(bout, -toit, bas)] if bas < h and self.pignon(p(bout, 0, 0), p(bout, -toit, 0)) else [p(bout, -0.3, h), p(bout, -rec, f), p(bout, -toit, f), p(bout, -toit, h)], PIERRE, v, 0.92)
         def souches(sa, sb, f, rec, pas, dec):
             k = 0; sc = sa + dec
             while sc < sb - 1.0:                                                 # souches de brique et de pierre en travers du toit, aux mitoyens
@@ -265,6 +265,10 @@ class Facades:
                     if (d == 2 or (d == 1 and bd == 0)) and hz < 0.55: store(sc, 3.95, TOILES[(b * 5 + im + graine) % len(TOILES)], 1.5)
                     elif d == 0 and hz < 0.3: store(sc, 3.3, TOILES[(b * 5 + im + graine) % len(TOILES)], 1.2, 0.9)
             nd = max(1, int(round((sb - sa) / 3.7)))
+            for bo, sg in ((0.0, -1), (L, 1)) if self.isole else ():              # T571 : le bout d'une façade seule porte ses fenêtres (un pan nu de 26 m barrait une rue)
+                if bo not in (sa, sb): continue
+                v = (tx * sg, ty * sg, 0); u = ux + max(1, round(toit / bay)) * bay; vb = [(ux / AL, A.Z_NORD / AH), (u / AL, A.Z_NORD / AH), (u / AL, (A.Z_NORD + h) / AH), (ux / AL, (A.Z_NORD + h) / AH)]
+                (MUR_SOLEIL if v[0] * VERS_SOLEIL[0] + v[1] * VERS_SOLEIL[1] > 0.02 else MUR_DOS).face([p(bo, 0, 0), p(bo, -toit, 0), p(bo, -toit, h), p(bo, 0, h)], v, uv=vb)
             comble(sa, sb, h, h + self.comble[1], self.comble[0], coupes[0] if sa == 0 else 0, coupes[1] if sb == L else 0, d != 1, 0.0, nd * A.TRAVEE if d != 1 else sb - sa)
             if relief: souches(sa, sb, h + self.comble[1], self.comble[0], max(6.0, (sb - sa) / (2 if relief > self.souches_une else 1)), 0.6)
 

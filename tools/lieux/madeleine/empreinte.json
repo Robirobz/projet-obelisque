@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 4,
+  "version": 5,
   "constructeur": "zones_madeleine",
   "style": {
    "commerces": [
@@ -202,5 +202,5 @@
    ]
   }
  },
- "sha256": "d15728e37d1a18d1737225c4de112995edf5bfa54d2b2b9024902bc56c5d2277"
+ "sha256": "354879853616614c03007744307bbff4a14a4c01130b0fe298361bfcfadbb60e"
 }

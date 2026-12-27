@@ -7399,3 +7399,13 @@ Paquet `tuileries` v21 ; décision, sources, mesures et limites : `docs/lieux/tu
 - **Raccord du tronc et de la maîtresse branche.** Deux tubes bout à bout laissaient une marche ; le dernier anneau du tronc rentre maintenant dans la branche.
 - **Le compte des statues ne bouge pas** : la place de l'œuvre garde son rang dans la distribution des figures, donc les autres statues sont les mêmes.
 - **Essayé, retiré** : fougères en couronne autour de la souche (432 triangles, l'air de plantes en pot).
+
+## T571, rues : pignons, passage, locaux vides, enseignes, trois noms (27 déc.)
+
+Détail et mesures : `docs/lieux/tronchet.md`, `havre.md`, `madeleine.md`, `royale.md` (T571).
+- **Pourquoi à l'écriture du paquet et non dans les générateurs** : trois outils dessinent des pignons (`facades.py` en deux endroits, `maisons.py`), aucun ne connaît les façades du voisin. `pignons.degager` ne connaît que des triangles : nus d'un côté (couleur, sans dessin), portant une texture `facade*` de l'autre. Il retire du pignon des rectangles, colonne par colonne de la façade ; un pignon plus haut qu'elle garde son haut.
+- **Piège de mesure** : à 1 000 m de l'origine, comparer « le long du mur » de deux plans tournés d'un degré décale de 17 m ; tout se projette sur le plan du pignon, dans l'outil comme dans l'essai. Première version de l'essai : 25 faux défauts, et des vrais manqués.
+- **Verre** : la matière `nappe-eau` est double face et ses champs de paquet n'ont pas de côté ; on ne pouvait qu'éclaircir la vitre.
+- **Potelets du passage** : posés par `_barrer` là où le bord d'une boîte de l'aire n'est à 80 cm d'aucun mur connu.
+- **Essai des noms** : il compare aussi une écriture des sons. Il a trouvé « Saint-Jacques » à un son de son modèle : laissé, à trancher.
+- **Essai de construction** de `haussmann` (non livré) : le pan de la rue de côté a disparu, la rue se ferme sur une façade à fenêtres.
