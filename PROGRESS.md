@@ -7560,3 +7560,7 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - **Vérifié** : `npx tsc --noEmit`, `npx vitest run test/t633-opencities.test.mjs test/carte.test.ts test/lieux.test.mjs`, `node test/docs.mjs`. **Non lancé** : le vitest entier, toute suite de rendu ; deux sondes courtes `lieu.mjs --vue` (41 s chacune) pour la planche avant/après.
 - **Non vérifié** : l'exactitude des hauteurs (même source que notre tableau Haussmann) ; `docs/domaines/decor.md`, `tests.md` et `jeu.md` lus par sections seulement.
 - **Reste** : B929, dessiner la corniche à la hauteur mesurée, avec le vrai nombre d'étages, au lieu d'étages fixes de 3,1 m.
+
+## T657 — place Vendôme : relevé et premier brouillon `horsJeu` (27 déc., builder)
+
+`docs/details-vendome.md`, `docs/details-vendome-commerces.md`, `tools/lieux/vendome/` (fiche enfant de `rivoli`, notables), paquet `vendome-v1` (chiffres et restes au raccord : `docs/lieux/vendome.md`). Porte et cadre de T633 gardés (cadre commencé à y 232). `rivoli` non touché, aucune porte ouverte. Vu au jeu : rien (brouillon hors du catalogue). Non lancés : suite vitest entière, essais de rendu.

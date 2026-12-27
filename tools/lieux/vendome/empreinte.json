@@ -1,0 +1,33 @@
+{
+ "paquet": {
+  "version": 1,
+  "constructeur": "brouillon",
+  "releve": {
+   "bbox": [
+    2.3265,
+    48.8651,
+    2.3317,
+    48.8689
+   ],
+   "cadre": [
+    340,
+    570,
+    232,
+    570
+   ],
+   "opencities": true
+  },
+  "style": {
+   "genre": "rue",
+   "gorge": 5.0,
+   "hauteur": 20.0,
+   "maisons": true,
+   "allege": 2,
+   "sol": [
+    768,
+    1152
+   ]
+  }
+ },
+ "sha256": "d93ffa02259d0779157be681bf449b38be88da8c56fc636cfc56c21d49f2750a"
+}

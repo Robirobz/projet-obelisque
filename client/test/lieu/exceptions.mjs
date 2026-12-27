@@ -12,4 +12,9 @@ export const EXCEPTIONS = [
   // T556 : les mêmes poses qu'avant le découpage (919 en tout contre 932), rapportées aux seules poses de la place
   { zone: 'madeleine', regle: 'camera-coupe', max: 47.1, raison: 'troncs et bord des façades des deux derniers mètres de la rue, au début de la place : 39,2 pour mille quand la rue était dans le même lieu' },
   { zone: 'madeleine', regle: 'raccord', max: 50, raison: 'maison d\'angle de l\'ouest (443 à 455), quatre étages au relevé, sous le faîte moyen du lointain : un seul mur commun ici, 3 % quand la rue était dans le même lieu' },
+  // T657 : brouillon hors du jeu, non raccordé ; tout se règle au raccord (T662, `docs/lieux/vendome.md`), lignes à retirer alors
+  { zone: 'vendome', regle: 'marche-corps', max: 808, raison: 'blocs de `lointain-ville` de la place, dessinés dans la place Vendôme tant que le raccord ne les retire pas' },
+  { zone: 'vendome', regle: 'marche-genou', max: 660, raison: 'les mêmes blocs de `lointain-ville`' },
+  { zone: 'vendome', regle: 'marche-mur-invisible', max: 1, raison: 'une case contre la porte, dont la barrière (`porte`) n\'est pas encore bâtie' },
+  { zone: 'vendome', regle: 'catalogue', max: 2, raison: 'la porte attend que l\'aire de `rivoli` monte la rue de Castiglione, et la barrière un `repere`' },
 ];

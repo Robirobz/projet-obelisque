@@ -1,0 +1,54 @@
+# Place Vendôme : commerces (T657)
+
+Source : OpenCities et OpenStreetMap (version figée dans `opencities.py`), 27/12/2026 ; dates d'OSM absentes sauf rare exception. **Rien n'est recoupé par photo ni par le site du commerce** : teintes, enseigne et vitrine sont des estimations d'après l'habitude de la marque (E), à vérifier en T659. Noms inventés dits à voix haute, **non cherchés sur le web ni à l'INPI** : à vérifier à la main. Les vrais noms ne sont écrits qu'ici. Noms repris de `commerces.md` : Rolvix, Chanterel, Diaurel, Guirlande, Gucielli. Ni logo, ni motif, ni monogramme. Rang : P propre, M métier et couleurs, O ordinaire. Prof. : profondeur de vitrine (m).
+
+Hôtels : le grand hôtel du n° 15 (hôtel de Gramont) porte une marque : jamais son nom, un nom de métier ou inventé (« Grand Hôtel Gramont » par défaut). La Chancellerie (n° 11-13) garde sa plaque publique. Au relevé mais hors de l'aire (x < 370 ou > 530) : devantures ordinaires, sans nom.
+
+| x, y | métier | nom réel | nom du jeu | teintes | enseigne | vitrine | rang | prof. |
+|---|---|---|---|---|---|---|---|---|
+| 375, 414 | joaillerie | Courbet | Courlis | crème, or | lettres fines or | écrins | M | 0.6 |
+| 379, 423 | montres | Rolex | Rolvix | vert sombre, or | bandeau, capitales à empattements or | montres sur socles | P | 0.9 |
+| 384, 413 | montres | Jaeger-LeCoultre | Jasmin-Lacourt | noir, argent | capitales espacées | cadrans | M | 0.6 |
+| 391, 404 | montres | Grand Seiko | Grand Séquoia | bleu nuit, argent | capitales fines | montres | M | 0.6 |
+| 393, 525 | joaillerie | Graff | Grafton | noir, blanc | capitales blanches | bustes | M | 0.6 |
+| 401, 535 | joaillerie | Lorenz Baumer | Atelier Lorient | ivoire, bronze | lettres fines | bijoux sur pierre | M | 0.6 |
+| 409, 540 | joaillerie | Damiani | Damelio | bleu sombre, or | capitales or | bustes | M | 0.6 |
+| 423, 542 | joaillerie | Dubail | Duquai | noir, or | capitales or | montres et bagues | M | 0.6 |
+| 437, 540 | joaillerie | Cartier | Quartelier | rouge profond, or | script or, store rouge | coffrets rouges | P | 1.3 |
+| 450, 553 | joaillerie | Bulgari | Balgarelli | bronze, marbre clair | capitales romaines or | colliers colorés | P | 1.3 |
+| 481, 565 | chemises | Charvet | Charmoy | blanc, bleu pâle | capitales noires | chemises et cravates | M | 0.9 |
+| 482, 535 | joaillerie | Boucheron | Bouclerin | noir, or pâle | capitales or espacées | colliers sur bustes | P | 1.3 |
+| 502, 532 | joaillerie | Van Cleef & Arpels | Van Clair & Alpes | vert pâle, or | capitales fines or | fleurs et bijoux | P | 1.3 |
+| 519, 519 | montres | Blancpain | Blanchebrise | blanc, argent | minuscules fines | montres | M | 0.6 |
+| 523, 489 | joaillerie | Chanel Joaillerie | Chanterel | noir, blanc | capitales grasses noires | décor blanc, bagues | P | 1.3 |
+| 520, 478 | joaillerie | Piaget | Pinson | bleu roi, or | capitales or | montres | M | 0.9 |
+| 531, 469 | joaillerie ancienne | Martin Du Daffoy | Maison Delorme | vert bouteille | lettres à empattements | bijoux anciens | M | 0.6 |
+| 533, 476 | parfums | Hayari Parfums | Parfums Aubépine | rose poudré | capitales fines | flacons | M | 0.6 |
+| 515, 432 | joaillerie | Chaumet | Chaumerie | bleu nuit, or | capitales or | diadèmes | P | 1.3 |
+| 515, 411 | joaillerie | KARAT Diamant Gems | Gemmes du Dix | noir, argent | capitales argent | pierres | M | 0.6 |
+| 513, 416 | montres | Patek Philippe | Patrice & Philémon | crème, brun | capitales à empattements | une montre par vitrine | P | 0.9 |
+| 511, 406 | montres | Hublot | Lucarne | noir mat | capitales grasses | montres massives | M | 0.9 |
+| 506, 395 | joaillerie (perles) | Mikimoto | Mikadori | gris perle | capitales fines | perles | M | 0.6 |
+| 497, 389 | mode et joaillerie | Dior | Diaurel | gris perle, blanc | capitales à empattements | robes et bijoux | P | 1.3 |
+| 477, 388 | montres | Breguet | Brelouet | acajou, or | script or | montres anciennes | M | 0.9 |
+| 455, 376 | mode, maroquinerie | Louis Vuitton | Louis Voiturier | brun sombre, or | capitales or, jamais de motif ni monogramme | malles unies | P | 1.3 |
+| 467, 358 | parfums | Guerlain | Guirlande | noir, or | capitales blanches espacées | flacons | P | 0.9 |
+| 481, 354 | mode | Avedis | Atelier Serrano | crème | lettres fines | vestes | M | 0.6 |
+| 489, 352 | maroquinerie | Goyard (deux vitrines, avec le 233 rue Saint-Honoré) | Goyave & Fils | vert sombre, jaune | capitales à empattements, sans motif | malles unies | M | 0.9 |
+| 497, 350 | parfums | Ex Nihilo | Parfums Primerose | blanc, noir | capitales fines | flacons | M | 0.6 |
+| 505, 349 | joaillerie | Pomellato | Pomarine | prune | minuscules | bagues | M | 0.6 |
+| 424, 364 | joaillerie | Chopard | Chopinet | blanc, or | capitales or | montres et parures | P | 0.9 |
+| 412, 344 | joaillerie | Graff (237 rue Saint-Honoré) | Grafton | noir, blanc | capitales blanches | bustes | M | 0.6 |
+| 448, 329 | mode | Gucci | Gucielli | pierre claire, bronze | petites capitales bronze, stores blancs | mannequins | P | 1.3 |
+| 410, 276 | opticien | E B Meyrowitz | Lunetier Morand | acajou | lettres peintes or | lunettes | M | 0.6 |
+| 473, 334 | maroquinerie | Goyard (233) | Goyave & Fils | vert sombre | capitales | malles | M | 0.6 |
+| 479, 333 | joaillerie | Miller | Maison Aubry | noir | lettres fines | bagues | O | 0.6 |
+| 484, 332 | chaussures | Giuseppe Zanotti | Zibeline | noir, or | capitales or | escarpins | M | 0.6 |
+| 492, 311 | chocolat | Jean-Paul Hévin | Chocolaterie Aubanel | brun, crème | script | boîtes et tablettes | M | 0.9 |
+| 492, 330 | joaillerie | Lydia Courteille | Maison Sorbier | violet sombre | lettres ornées | bijoux fantaisie | M | 0.6 |
+| 501, 329 | mode | Marni | Marnelle | blanc | capitales grasses | mannequins colorés | O | 0.6 |
+| 524, 325 | mode | Gérard Darel | Darlane | beige | capitales fines | mannequins | O | 0.6 |
+| 524, 345 | mode | Maje | Mauvine | blanc, noir | minuscules | mannequins | O | 0.6 |
+| 510, 327 | chaussures | « Saint-Honoré Church » (nom du relevé, métier à vérifier) | Chapelier & Fils | bordeaux | lettres à empattements | souliers | O | 0.6 |
+| 500, 270 | joaillerie | Pascale Monvoisin | Maison Églantine | rose | script | bijoux fins | O | 0.6 |
+| 439, 248 | mode | Off-white | Hors Blanc | blanc, noir | capitales, sans hachures | mannequins | O | 0.6 |
