@@ -7,7 +7,7 @@
    "x": 55,
    "y": 676,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
     "angle sur la place de la Madeleine et la rue de Sèze",
     "rez-de-chaussée à grandes glaces",
@@ -16,8 +16,7 @@
    "sources": [
     "docs/details-vignon.md"
    ],
-   "tache": "T590",
-   "cout": "une devanture propre"
+   "piece": "docs/lieux/vignon.md Europe"
   },
   {
    "osm": "n3611457779",
@@ -25,7 +24,7 @@
    "x": 71,
    "y": 735,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
     "devanture de 1927 inscrite au titre des monuments historiques",
     "rez-de-chaussée d'un immeuble du XIXe",
@@ -34,8 +33,7 @@
    "sources": [
     "https://monumentum.fr/monument-historique/pa00088901/paris-9e-arrondissement-ancienne-confiserie-tanrade"
    ],
-   "tache": "T590",
-   "cout": "une devanture propre"
+   "piece": "docs/lieux/vignon.md marbre"
   },
   {
    "osm": "n4370780061",
@@ -43,7 +41,7 @@
    "x": 57,
    "y": 785,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
     "devanture de miel inscrite au titre des monuments historiques",
     "boiseries et pots en étagères",
@@ -52,8 +50,7 @@
    "sources": [
     "https://monumentum.fr/monument-historique/pa00088990/marchand-miel"
    ],
-   "tache": "T590",
-   "cout": "une devanture propre"
+   "piece": "docs/lieux/vignon.md rucher"
   },
   {
    "osm": "n2927980903",
@@ -61,7 +58,7 @@
    "x": 136,
    "y": 681,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
     "porte vitrée d'hôtel",
     "auvent ou marquise",
@@ -70,8 +67,7 @@
    "sources": [
     "docs/details-vignon.md"
    ],
-   "tache": "T590",
-   "cout": "une devanture propre"
+   "piece": "docs/lieux/vignon.md Équerre"
   },
   {
    "osm": "n5286239327",
@@ -79,7 +75,7 @@
    "x": 36,
    "y": 790,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
     "porte vitrée d'hôtel",
     "auvent ou marquise",
@@ -88,8 +84,7 @@
    "sources": [
     "docs/details-vignon.md"
    ],
-   "tache": "T590",
-   "cout": "une devanture propre"
+   "piece": "docs/lieux/vignon.md Vignes"
   },
   {
    "osm": "n13030274674",
@@ -97,7 +92,7 @@
    "x": 95,
    "y": 800,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
     "porte vitrée d'hôtel",
     "auvent ou marquise",
@@ -106,8 +101,7 @@
    "sources": [
     "docs/details-vignon.md"
    ],
-   "tache": "T590",
-   "cout": "une devanture propre"
+   "piece": "docs/lieux/vignon.md Sylvestre"
   },
   {
    "osm": "w67561793",
@@ -115,7 +109,7 @@
    "x": 19,
    "y": 835,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
     "porte vitrée d'hôtel",
     "auvent ou marquise",
@@ -124,8 +118,7 @@
    "sources": [
     "docs/details-vignon.md"
    ],
-   "tache": "T590",
-   "cout": "une devanture propre"
+   "piece": "docs/lieux/vignon.md Céladon"
   },
   {
    "osm": "w69224139",
@@ -154,18 +147,11 @@
    "nom": "hôtel",
    "x": 109,
    "y": 961,
-   "rang": 2,
-   "etat": "à faire",
-   "traits": [
-    "porte vitrée d'hôtel",
-    "auvent ou marquise",
-    "nom sur la façade"
-   ],
-   "sources": [
-    "docs/details-vignon.md"
-   ],
-   "tache": "T590",
-   "cout": "une devanture propre"
+   "rang": 3,
+   "etat": "pas visible",
+   "traits": [],
+   "sources": [],
+   "raison": "à 40 m à l'est de la rue Godot-de-Mauroy, derrière les fronts de la boucle, hors de l'aire"
   },
   {
    "osm": "n3770664767",
