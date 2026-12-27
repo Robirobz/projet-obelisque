@@ -330,8 +330,7 @@ export function render(alpha: number, dt: number): void {
     const sk = secousse(dt, 0.11, 0.5);
     camera.position.set(x - cx * dist + skX * sk * cy, haut + skY * sk, -(y - cy * dist) + skX * sk * cx);
     const dev = cam.lookAhead * c.patine.k; tmp.set(x + Math.cos(h) * (cam.lookAhead - dev) + cx * dev, 1.1, -(y + Math.sin(h) * (cam.lookAhead - dev) + cy * dev));
-    camLooping(driving, dt, camera.position, tmp, x, y, c.pose.z);
-    camPente(camera.position, tmp, c.tour ? 0 : c.pose.z, dt);
+    camLooping(driving, dt, camera.position, tmp, x, y, c.pose.z); camPente(camera.position, tmp, c.tour ? 0 : c.pose.z, dt);
     // T251 : ce qui se dresse entre la caméra et la voiture s'efface (decor/efface.ts)
     viserSujet(x, c.pose.z, -y, moto ? 0.4 : 0.95, moto ? 1.1 : 2.3);
       oublierSelfie();
@@ -371,8 +370,7 @@ export function render(alpha: number, dt: number): void {
     // stade d'hiver des Tuileries : la caméra monte et descend avec la neige, sans jamais passer dessous
     const relief = reliefEn(x, y) + enLairSkis() * 0.6; if (relief > 0) camera.position.y = Math.max(camera.position.y + relief, reliefEn(camera.position.x, -camera.position.z) + 1.1);
     // T64d : le cube ne cache pas le joueur (la caméra peut y entrer : on voit à travers de l'intérieur)
-    cameraCube(camera.position, x, y, meBody.fly.alt + meBody.z, dt);
-    camPente(camera.position, tmp, 0, dt);
+    cameraCube(camera.position, x, y, meBody.fly.alt + meBody.z, dt); camPente(camera.position, tmp, 0, dt);
     tmp.set(x + cx * 2, 1.5 + camLift * 0.92 + camBal * 1.6 + (relief > 0 ? relief * 0.4 + 0.6 * reliefEn(x + cx * 2, y + cy * 2) : 0), -(y + cy * 2));
     // T251 : ce qui se dresse entre la caméra et moi s'efface (decor/efface.ts)
     viserSujet(x, meBody.fly.alt + meBody.z + relief, -y, 0.3, 0.3);
