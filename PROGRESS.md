@@ -7565,3 +7565,16 @@ Paquet `elysees` v2 : 36 fronts à leur hauteur, rez-de-chaussée de 5,6 m, 42 c
 - Trouvé : `building=roof` du relevé dessiné en immeuble (B935) ; un mur d'immeuble absent des rangées au sud-ouest ; la boîte d'aire d'une rue en biais qui entre dans ses fronts (cases traversables à hauteur de corps dès que le front a du relief) ; en jeu « pierre » le brouillon ne rend pas les massifs de fleurs (`G.bordure` n'est versé qu'en « parc »).
 - `tools/lieux/commun/brouillon.py` : trois options à défaut inchangé (`herbe`, `tonte`, `flou_arbres`). Autres paquets non rebâtis (non vérifié à l'octet).
 - Non vérifié : iPhone, temps d'image, suites de rendu, vitest entier ; noms ni cherchés sur le web ni au registre.
+## T621 (27 déc. 2026) : `relais.test.mjs` sous charge
+Cause : l'essai, pas le jeu ni T611. T194 comparait « le prochain instantané reçu » de quatre prises, qui sur une machine chargée ne viennent pas du même tour du serveur (messages : 1,54 m au lieu de moins de 1,5 ; 0,6 ou 1625,5 au lieu de -1 à y = 302). `origin/main` seul : 4 échecs sur 10 passes des essais de zones avec 6 boucles actives sur 4 cœurs. Correction : A envoie un record, diffusé à tous, et le premier instantané reçu après lui est comparé (le même tour partout, tolérance resserrée de 1,5 à 0,11 m) ; zones (T190) et le reste attendent un tour du serveur (`Phone.tour()`) au lieu de 200 ms ; saut d'horloge jamais abandonné en silence ; attentes d'événement au délai de garde par défaut. Après : 10 passes sur 10 (233/233) sous la même charge. Témoins : +0,3 m aux pages d'avant fait tomber T194, rappel des voitures retiré fait tomber T190. T190 lui-même n'a pas été vu échouer. Aucun essai de rendu.
+## T622 (27 déc. 2026) : Champs-Élysées, mobilier en copies, vitrines selon le métier (elysees v5, inachevée)
+- Détail et mesures : `docs/lieux/elysees.md`, « T622 ». Triangles au pire 56 276, puis 53 619 (objectif 50 000 non tenu), 29 appels, 1 370 148 octets.
+- `commun/brouillon.py` : `style.mobilier_copies` (pièces de `mobilier_rue.COPIES_RUE` posées en copies, modèle ombré au cap des copies), `blocs_mobilier`, `blocs_volumes` ; sans ces clefs, rien ne change (`tronchet` identique à l'octet). `commun/mobilier_rue.py` : `reverbere_loin`, `COPIES_RUE`.
+- `test/lieu.mjs` compte les maillages fixes en entier quelle que soit leur `portee` : seuls les lots de copies à niveaux baissent le compte au pire.
+- Pas fait : teinte des ombres, B937, B938, barrières et terrasses en copies. Aucune suite de rendu ; vitest entier non lancé.
+
+## T626 (27 déc. 2026) : Champs-Élysées, barrières en copies, ombres tièdes, sansPlace (elysees v7, inachevée)
+- Détail et mesures : `docs/lieux/elysees.md`, « T626 ». 53 619 → 52 839 triangles au pire, 29 appels, 1 371 880 octets.
+- `commun/fermetures.py` : `barriere_copie`, `fermer(..., copie=)` ; `commun/brouillon.py` : `style.barrieres_copies`, `style.pied`, `style.ombre_chaude`. Sans ces clefs, rien ne change.
+- Fiche : `sansPlace` 180, une boîte d'aire au front en retrait du sud (B937 : 5 cases → 1, exception à 1).
+- Pas fait : hôtel de la Païva (côté sud, front bas de y 68,1 à 85,2 du lieu), B938, B944. Aucune suite de rendu ; vitest entier non lancé.

@@ -16,7 +16,7 @@ Repère du jeu (m, origine à l'obélisque, x vers les Tuileries, y vers la Made
 | Couronnement | 47 à 50, en retrait | [R] |
 | Socles des groupes | 6 de haut, 1,5 à 2 de saillie | [R] ; construits : 6,6 × 2,0 × 5,9 |
 | Imposte de la grande arche | bandeau de 21,15 à 22,25, saillie 0,42 ; elle rentre sous la voûte | [M] |
-| Construit (T617) | architrave 31,9 à 33,4 ; frise 33,4 à 35,6 ; corniche à modillons jusqu'à 37,05, saillie 1,5 ; attique jusqu'à 45,9, boucliers par 10, 10, 5 et 5 ; couronnement 47 à 49,54 | [M], à l'œil |
+| Construit (T617) | architrave 31,9 à 33,4 ; frise 33,4 à 35,6 ; corniche à modillons jusqu'à 37,05, saillie 1,5 ; attique jusqu'à 45,9, boucliers par 10, 10, 5 et 5 ; couronnement 47 à 49,54, crête de palmettes jusqu'à 50,04 (T620) | [M], à l'œil |
 
 ### Sculptures (domaine public)
 
@@ -28,7 +28,7 @@ Hauts-reliefs d'environ 11,7 m, au pied des piles [R] positions, [M] taille :
 
 ## La place
 
-- **Hôtels des Maréchaux** (Hittorff, 1854-1868) : douze façades identiques autour de la place [M] ; fronts à 136 m du centre, entre les avenues [R]. Rez-de-chaussée, deux étages et comble, environ 18 m [M] ; pilastres, frontons, jardins sur la place clos de grilles [M]. Rues de Tilsitt et de Presbourg derrière les jardins [R].
+- **Hôtels des Maréchaux** (Hittorff, 1854-1868) : douze façades identiques autour de la place [M] ; fronts à 136 m du centre, entre les avenues [R]. Rez-de-chaussée, deux étages et comble, environ 18 m [M] ; pilastres, frontons, jardins sur la place clos de grilles [M]. Construits (T620) : corniche à 15, balustrade à 16,2, faîte à 18,4. Rues de Tilsitt et de Presbourg derrière les jardins [R].
 - **Sol** : chaussée pavée de grès, sans marquage de file ; terre-plein dallé de pierre claire, avec des bandes rayonnantes en pavés [M].
 - **Mobilier** : une centaine de bornes de granit reliées de chaînes autour du terre-plein [M] ; candélabres de fonte à une ou plusieurs lanternes [M] ; 62 feux, 299 potelets [R].
 - **Tombe du Soldat inconnu** sous la grande arche (-2118 ; -3) [R] : dalle noire et flamme dans un bouclier de bronze [M].
