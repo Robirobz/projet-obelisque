@@ -3,7 +3,7 @@ import type { ZoneCat } from '../zones';
 
 export const lieu: { rang: number; zone: ZoneCat } = { rang: 16, zone: {
   nom: "vendome",
-  version: 5,
+  version: 6,
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
@@ -13,7 +13,7 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 16, zone: {
   y: 242.0,
   nx: 0.1369,
   ny: 0.9906,
-  aire: [[432.888, 319.237, 11.04, 81.0, -7.57], [452.413, 464.945, 46.9, 68.96, -7.87], [452.292, 464.977, 62.175, 53.975, -7.63], [493.399, 403.01, 10.8, 8.0, 37.13], [508.206, 513.564, 8.0, 10.8, 37.13], [411.227, 526.888, 10.8, 8.0, 37.13], [396.411, 416.417, 8.0, 10.8, 37.13], [463.462, 543.412, 11.05, 13.75, -7.87]],
+  aire: [[432.888, 319.237, 11.04, 81.0, -7.57], [452.265, 464.966, 47.05, 68.96, -7.87], [452.292, 464.977, 62.175, 53.975, -7.63], [493.399, 403.01, 10.8, 8.0, 37.13], [508.206, 513.564, 8.0, 10.8, 37.13], [411.227, 526.888, 10.8, 8.0, 37.13], [396.411, 416.417, 8.0, 10.8, 37.13], [463.462, 543.412, 11.05, 13.75, -7.87]],
   carte: {"noms": [["Place Vendôme", 452, 478], ["Rue de Castiglione", 420, 290]]},
   remplace: [],
   voile: [{"recul": 120, "noms": ["t163-peinture", "t244-traces", "ombres-mobilier", "bordure", "eau-bassin", "t111-quai", "t38-seine"]}, {"recul": 200, "noms": ["t64-mosaique", "t64-cabines", "t64-porte", "noel-porte-cabine", "d5-balpierre", "d5-balustres", "d5-drapeaux", "ouv-lisses", "moto-bequille"]}],

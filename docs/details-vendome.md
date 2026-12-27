@@ -15,9 +15,17 @@ Repère du jeu (mètres). Sources : OpenStreetMap (© les contributeurs), IGN BD
 - Corniche à l'égout : **20,5 à 23,5 m** (M, BD TOPO, place elle-même) ; hôtel de l'ouest jusqu'à 24,5 m, un corps à 14 m.
 - Comble d'ardoise raide, **lucarnes** et œils-de-bœuf, souches de cheminée (S, photos).
 - **Frontons** sculptés sur les pans coupés et au milieu des grands côtés (photos).
-- **Travées (T658).** Pas de **4,0 m** (M : longueur du front au relevé divisée par le compte). Grand côté, 108 m : **27** = 11 + 5 + 11 ; les 11 d'une aile comptées sur photo (fenêtres et lucarnes, Panoramax 11/2024), l'avant-corps de 5 lu au relevé (saillie de 0,8 m sur 20 m, puis 0,5 m de plus sur les 12 m du milieu, sous le fronton). Pan coupé, 21,6 m : **5** = 1 + 3 sous fronton + 1 (photo). Demi petit côté, 35,5 m : **9** (E : longueur divisée par le pas, non comptées sur photo). En tout 110.
+- **Travées (T658).** Pas de **4,0 m** (M : longueur du front au relevé divisée par le compte). Grand côté, 108 m : **27** = 11 + 5 + 11 ; les 11 d'une aile comptées sur photo (fenêtres et lucarnes, Panoramax 11/2024), l'avant-corps de 5 lu au relevé (saillie de 0,8 m sur 20 m, puis 0,5 m de plus sur les 12 m du milieu, sous le fronton). Pan coupé, 21,6 m : **5** = 1 + 3 sous fronton + 1 (photo). Demi petit côté, 35,5 m : **9** (M : comptées en T690 sur une photo de face, voir « Recompte »). En tout 110.
 - **Niveaux (T658, E sauf la corniche).** Arcade : clef à 6,3 m, bandeau à 7,2 m. Premier étage : croisées de 8,1 à 11,9 m. Second : de 13,4 à 16,0 m. Pilastres de 7,5 à 17,2 m, entablement jusqu'à la corniche, dont le dessus est à **20,5 m** (M, égout le plus fréquent de la BD TOPO sur la place). Brisis d'ardoise de 4,3 m, reculé de 1,6 m ; lucarnes cintrées et œils-de-bœuf alternés (photo). Les hauteurs intermédiaires sont des proportions lues sur deux photos obliques : à recaler sur une vue de face en T659.
 - Pans coupés au relevé, dans le repère du lieu (origine à la porte, cap 82,13°) : droites à 45° à 0,5° près ; les grands côtés tournent de 0,24° par rapport à l'axe.
+
+## Recompte sur une photo de face (T690)
+Source : Panoramax, nitot, 09/2023, une vue à 360° prise à 32 m du petit côté sud, redressée de face (aplomb corrigé de 13,7°) ; rien de copié. Échelle : la corniche à 20,5 m (M, BD TOPO), environ 40 points par mètre au droit de la travée lue ; hauteurs à 0,2 m près.
+- Demi petit côté sud-ouest : **9 travées** (M), neuf arcades, neuf croisées par étage, un pilastre entre deux travées et à l'angle ; pilastres **lisses**, chapiteaux corinthiens.
+- Clef des arcades à **6,3 m** (M), dessus du balcon à **7,9 m** (M). Premier étage : portes-fenêtres de 7,9 à **12,5 m** (M), larges de 1,6 m, un balcon de **2,6 m** par travée sur consoles, fer noir et un soleil doré au milieu. Second : croisées de **14,0 à 16,9 m** (M), cintre surbaissé, petit garde-corps dans le cadre ; une table en creux entre les deux étages.
+- Chapiteaux de 16,7 à **17,7 m** (M), entablement jusqu'à la corniche, qui saille à partir de 19,5 m (M).
+- **Lucarnes** : une par travée, de pierre, fronton cintré et ailerons à volute au pied ; croisée et œil-de-bœuf alternés, une croisée aux deux bouts (M). Corps d'environ 2,2 m, 3,0 m avec les ailerons ; 3,2 m de haut pour une croisée, 2,6 m pour un œil-de-bœuf (M, à 0,2 m près).
+- Ouverture des arcades : 2,5 m sur les cinq de gauche (M, à 0,2 m près) ; les trois de droite sont plus étroites sur la photo (devantures rapportées, E).
 
 ## Colonne
 - Hauteur **44,3 m** (M, OSM ; S : 43 à 44 m). Socle au plan : environ **7 × 7 m** (M). Grille basse autour (M, environ 14 × 14 m).

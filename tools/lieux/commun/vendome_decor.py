@@ -15,7 +15,7 @@ ECH = 1.25                                                                      
 BAIE = (0.22, 0.5, 2.48, 3.3)                                                      # la baie de la vitrine dans la pièce peinte : les commerces y ouvrent leur niche (T690)
 L_ARC, H_ARC = 2.7, 6.3                                                            # l'arcade de la place, pour laquelle le fond est peint
 Z_FOND, Z_REFEND, H_REFEND, H_NOM, L_NOM = 12.05, 20.0, 2.52, 0.68, 5.6
-NOM_MUR = (2.4, 0.29)                                                              # une enseigne sur le mur : petite et sobre
+NOM_MUR = (2.6, 0.32)                                                              # une enseigne sur le mur : petite et sobre
 # pièces : (u0, z0, largeur, hauteur) en mètres d'atlas ; le coin (0 à 11,5 ; 0 à 12) garde la rangée nord réduite
 TYMPAN, CHAPITEAU, FER, OEIL, AGRAFE, PLAQUE = (11.6, 0.05, 11.0, 2.4), (20.6, 16.15, 1.7, 1.4), (20.45, 14.85, 2.5, 1.2), (20.6, 12.05, 1.8, 2.7), (20.5, 17.65, 0.9, 1.4), (21.5, 17.65, 1.3, 0.9)
 PIERRE, CLAIR, CREUXP = (221, 214, 199), (236, 230, 214), (150, 142, 126)          # la matière des murs les réchauffe (`MIEL`)
@@ -30,7 +30,7 @@ STORE_BLANC, STORE_ROUGE = (244, 234, 212), (124, 22, 30)                       
 B = lambda x, y, nom, metier, rang, fond, lettres, genre='fines', store=None: dict(x=x, y=y, nom=nom, metier=metier, rang=rang, fond=fond, lettres=lettres, genre=genre, store=store)
 BOUTIQUES = [
     B(375, 414, 'Courlis', 'joaillerie claire', 'M', CREME, (150, 118, 60)), B(379, 423, 'Rolvix', 'montres', 'P', (22, 52, 40), OR, 'grasses', STORE_BLANC),
-    B(384, 413, 'Jasmin-Lacourt', 'montres', 'M', NOIR, ARGENT, 'espacees'), B(391, 404, 'Grand Séquoia', 'montres', 'M', (22, 30, 56), ARGENT),
+    B(384, 413, 'Jasmin-Lacourt', 'montres', 'M', NOIR, ARGENT, 'espacees'), B(391, 404, 'Séquoia & Cie', 'montres', 'M', (22, 30, 56), ARGENT),
     B(393, 525, 'Gravelin', 'joaillerie', 'M', NOIR, BLANC), B(401, 535, 'Atelier Lorient', 'joaillerie claire', 'M', (230, 222, 204), (120, 90, 54)),
     B(409, 540, 'Dalmiane', 'joaillerie', 'M', (20, 34, 70), OR), B(423, 542, 'Duquai', 'joaillerie', 'M', NOIR, OR),
     B(437, 540, 'Quartelier', 'joaillerie', 'P', (110, 16, 26), OR, 'penchees', STORE_ROUGE), B(450, 553, 'Balgarelli', 'joaillerie claire', 'P', (226, 220, 208), (140, 104, 52), 'espacees', STORE_BLANC),
@@ -50,6 +50,7 @@ BOUTIQUES = [
     B(492, 330, 'Maison Sorbier', 'joaillerie', 'M', (56, 30, 70), (220, 210, 226)),
 ]
 HOTEL = dict(nom='Grand Hôtel Gramont', fond=(40, 38, 40), lettres=OR, genre='espacees')
+CHANCELLERIE = dict(nom='Chancellerie', fond=(28, 30, 36), lettres=OR, genre='espacees')    # plaque publique : le nom du métier, sans rien d'autre
 CASE = {}                                                                          # nom → (u, z) de son enseigne dans l'atlas : celles qui ont une arcade seulement
 PLACES = [(11.6 + (k % 2) * 5.7, 2.55 + (k // 2) * 0.7) for k in range(26)] + [(0.05 + (k % 4) * 5.72, 22.58 + (k // 4) * 0.7) for k in range(8)]
 
@@ -82,11 +83,11 @@ def fond_de(b, cle=0):
 def _lettres(T, u, z, nom, fond, lettres, genre):
     """Une enseigne : plaque unie, filet, lettres dessinées (capitales sans accent fines, grasses, espacées, penchées, ou minuscules)."""
     x0, y0, x1, y1 = T.X(u), T.Z(z + H_NOM), T.X(u + L_NOM), T.Z(z); w, h = x1 - x0, y1 - y0; k = 3
-    im = Image.new('RGB', (w * k, h * k), fond); d = ImageDraw.Draw(im); f = ImageFont.load_default(h * k * 0.56)
+    im = Image.new('RGB', (w * k, h * k), fond); d = ImageDraw.Draw(im); f = ImageFont.load_default(h * k * 0.72)
     d.rectangle([k, k, w * k - k - 1, h * k - k - 1], outline=tuple((a * 2 + b) // 3 for a, b in zip(fond, lettres)), width=k)
     t = nom if genre == 'minuscules' else ''.join(c for c in unicodedata.normalize('NFD', nom.upper()) if not unicodedata.combining(c)); pas = {'espacees': 0.34, 'fines': 0.14, 'minuscules': 0.1}.get(genre, 0.06) * h * k
     L = sum(d.textlength(c, font=f) + pas for c in t) - pas; x = (w * k - L) / 2
-    if L > w * k * 0.92: f = ImageFont.load_default(h * k * 0.56 * w * k * 0.92 / L); pas *= w * k * 0.92 / L; L = sum(d.textlength(c, font=f) + pas for c in t) - pas; x = (w * k - L) / 2
+    if L > w * k * 0.92: f = ImageFont.load_default(h * k * 0.72 * w * k * 0.92 / L); pas *= w * k * 0.92 / L; L = sum(d.textlength(c, font=f) + pas for c in t) - pas; x = (w * k - L) / 2
     for c in t:
         for dx in ((0, k * 0.5, k) if genre == 'grasses' else (0, k * 0.4)): d.text((x + dx, h * k / 2), c, fill=lettres, font=f, anchor='lm')
         x += d.textlength(c, font=f) + pas
@@ -149,14 +150,18 @@ def refends(T):
 
 def haut(T):
     """Tympan, chapiteau corinthien, garde-corps de fer, œil-de-bœuf, agrafe, plaque : relief peint en clair et en creux, aucune figure ni armoirie."""
-    u, z, l, h = TYMPAN; T.R(u, z, u + l, z + h, PIERRE, T.PIERRE); m = u + l / 2; e = l / h / 2
+    u, z, l, h = TYMPAN; T.R(u, z, u + l, z + h, (192, 183, 164), T.PIERRE); m = u + l / 2; e = l / h / 2
     for q in range(26):                                                                # rinceaux : deux rangs d'enroulements qui s'effacent vers les pointes
         for sg in (-1, 1):
             x = m + sg * (0.9 + q * 0.19); zz = z + 0.34 + 0.24 * math.sin(q * 0.9); r = 0.2 * max(0.25, 1 - q / 28); haut_ici = h - abs(x - m) / e
             if zz + r < z + haut_ici - 0.12: T.demi(x, zz, r, CLAIR, T.PIERRE, 0, 360); T.demi(x + sg * 0.03, zz - 0.03, r * 0.62, CREUXP, T.PIERRE, 0, 360); T.demi(x + sg * 0.05, zz - 0.02, r * 0.3, CLAIR, T.PIERRE, 0, 360)
     for a in range(18):                                                                # gloire : rayons derrière le cartouche
         t = math.pi * a / 17; T.trait(m + 0.5 * math.cos(t), z + 0.9 + 0.5 * math.sin(t), m + 1.25 * math.cos(t), z + 0.9 + 1.2 * math.sin(t), CLAIR if a % 2 else CREUXP, 2, T.PIERRE)
-    T.d.ellipse([T.X(m - 0.62), T.Z(z + 1.75), T.X(m + 0.62), T.Z(z + 0.25)], fill=CREUXP); T.d.ellipse([T.X(m - 0.54), T.Z(z + 1.68), T.X(m + 0.54), T.Z(z + 0.34)], fill=CLAIR); T.d.ellipse([T.X(m - 0.36), T.Z(z + 1.48), T.X(m + 0.36), T.Z(z + 0.54)], fill=PIERRE)
+    T.d.ellipse([T.X(m - 0.62), T.Z(z + 1.75), T.X(m + 0.62), T.Z(z + 0.25)], fill=CREUXP); T.d.ellipse([T.X(m - 0.54), T.Z(z + 1.68), T.X(m + 0.54), T.Z(z + 0.34)], fill=CLAIR); T.d.ellipse([T.X(m - 0.36), T.Z(z + 1.48), T.X(m + 0.36), T.Z(z + 0.54)], fill=(128, 121, 108))
+    for fx, fz in ((-0.17, 1.18), (0.17, 1.18), (0.0, 0.8)):                           # armes de France (domaine public) : trois fleurs de lis, deux et une
+        x, c = m + fx, z + fz; T.poly([(x, c + 0.15), (x + 0.05, c), (x, c - 0.13), (x - 0.05, c)], CLAIR, T.PIERRE); T.R(x - 0.09, c - 0.055, x + 0.09, c - 0.02, CLAIR, T.PIERRE)
+        for sg in (-1, 1): T.poly([(x + sg * 0.03, c - 0.02), (x + sg * 0.13, c + 0.09), (x + sg * 0.11, c - 0.03), (x + sg * 0.05, c - 0.1)], CLAIR, T.PIERRE)
+    T.poly([(m - 0.36, z + 1.74), (m + 0.36, z + 1.74), (m + 0.46, z + 2.02), (m + 0.22, z + 1.9), (m, z + 2.1), (m - 0.22, z + 1.9), (m - 0.46, z + 2.02)], CLAIR, T.PIERRE); T.R(m - 0.36, z + 1.7, m + 0.36, z + 1.77, CREUXP, T.PIERRE)
     for sg in (-1, 1): T.poly([(m + sg * 0.62, z + 0.3), (m + sg * 2.3, z + 0.12), (m + sg * 2.2, z + 0.3), (m + sg * 0.7, z + 0.62)], CLAIR, T.PIERRE); T.trait(m + sg * 0.66, z + 0.3, m + sg * 2.25, z + 0.14, CREUXP, 1, T.PIERRE)
     T.ombre(u, z, u + l, z + 0.1, 0.8)
     u, z, l, h = CHAPITEAU; T.R(u, z, u + l, z + h, PIERRE, T.PIERRE); T.R(u, z + h * 0.88, u + l, z + h, CLAIR, T.PIERRE); T.R(u, z, u + l, z + h * 0.06, CLAIR, T.PIERRE)
@@ -166,10 +171,11 @@ def haut(T):
             T.poly([(x - w, z + h * z0), (x + w, z + h * z0), (x + w * 0.8, z + h * (z1 - 0.06)), (x, z + h * z1), (x - w * 0.8, z + h * (z1 - 0.06))], CLAIR, T.PIERRE); T.trait(x, z + h * z0, x, z + h * (z1 - 0.04), CREUXP, 1, T.PIERRE); T.ombre(x - w, z + h * z0, x + w, z + h * (z0 + 0.05), 0.78)
     for sg in (-1, 1): x = u + l / 2 + sg * l * 0.36; T.demi(x, z + h * 0.74, l * 0.12, CLAIR, T.PIERRE, 0, 360); T.demi(x, z + h * 0.74, l * 0.07, CREUXP, T.PIERRE, 0, 360); T.demi(x - sg * 0.01, z + h * 0.74, l * 0.03, CLAIR, T.PIERRE, 0, 360)
     T.demi(u + l / 2, z + h * 0.76, l * 0.06, CLAIR, T.PIERRE, 0, 360); T.ombre(u, z + h * 0.82, u + l, z + h * 0.88, 0.7)
-    u, z, l, h = FER; T.R(u, z, u + l, z + h, (52, 56, 62), A.VITRINE); fer = (24, 24, 26)      # le fer devant le bas de la croisée : main courante, barreaux, un enroulement par panneau
+    u, z, l, h = FER; T.R(u, z, u + l, z + h, (168, 160, 144), T.PIERRE); T.R(u + 0.45, z, u + l - 0.45, z + h, (52, 56, 62), A.VITRINE); fer = (24, 24, 26)      # le fer devant le bas de la croisée : main courante, barreaux, un enroulement par panneau
     T.R(u, z + h - 0.09, u + l, z + h, fer, T.MAT); T.R(u, z, u + l, z + 0.08, fer, T.MAT); T.R(u, z + h * 0.74, u + l, z + h * 0.78, fer, T.MAT)
-    for i in range(27): x = u + l * i / 26; T.trait(x, z, x, z + h, fer, 1 if i % 3 else 2, T.MAT)
+    for i in range(21): x = u + l * i / 20; T.trait(x, z, x, z + h, fer, 1, T.MAT)
     for i in range(4): x = u + l * (i + 0.5) / 4; [T.d.ellipse([T.X(x - r), T.Z(z + h * 0.4 + r), T.X(x + r), T.Z(z + h * 0.4 - r)], outline=fer, width=1) for r in (0.2, 0.11)]
+    T.demi(u + l / 2, z + h * 0.42, 0.17, OR, T.MAT, 0, 360); T.demi(u + l / 2, z + h * 0.42, 0.09, (240, 214, 140), T.MAT, 0, 360)      # le soleil doré au milieu de chaque balcon (photo)
     u, z, l, h = OEIL; T.R(u, z, u + l, z + h, PIERRE, T.PIERRE); m = u + l / 2; c = z + h * 0.52
     for rx, rz, col, mk in ((0.74, 1.0, CLAIR, T.PIERRE), (0.62, 0.88, CREUXP, T.PIERRE), (0.56, 0.82, CLAIR, T.PIERRE), (0.46, 0.72, (62, 66, 74), T.VERRE)): b = [T.X(m - rx), T.Z(c + rz), T.X(m + rx), T.Z(c - rz)]; T.d.ellipse(b, fill=col); T.dm.ellipse(b, fill=mk)
     T.trait(m, c - 0.72, m, c + 0.72, (226, 222, 212), 2, T.MAT); T.trait(m - 0.46, c, m + 0.46, c, (226, 222, 212), 2, T.MAT); T.R(m - 0.2, c + 1.0, m + 0.2, c + 1.22, CLAIR, T.PIERRE); T.ombre(u, z + h - 0.2, u + l, z + h, 0.8)
@@ -181,5 +187,5 @@ def haut(T):
 
 
 def peindre(T):
-    tasser(T); fonds(T); refends(T); haut(T); tous = {b['nom']: b for b in BOUTIQUES + [HOTEL]}
+    tasser(T); fonds(T); refends(T); haut(T); tous = {b['nom']: b for b in BOUTIQUES + [HOTEL, CHANCELLERIE]}
     for nom, (u, z) in CASE.items(): b = tous[nom]; _lettres(T, u, z, nom, b['fond'], b['lettres'], b['genre'])

@@ -87,7 +87,7 @@
    "x": 340,
    "y": 469,
    "rang": 1,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
     "drapeaux tricolores au balcon",
     "plaque « Ministère de la Justice »",
@@ -96,10 +96,10 @@
    "sources": [
     "docs/details-vendome.md",
     "OpenStreetMap (étiquettes du relevé)",
-    "Panoramax, immergis, 06/2024 et 11/2024"
+    "Panoramax, immergis, 06/2024 et 11/2024",
+    "capture du 27/12/2026 à 12 m : drapeaux, porte de chêne, plaque « Chancellerie », potelets à chaîne (T690)"
    ],
-   "tache": "T659",
-   "cout": "façade de l'ordonnance plus porte, drapeaux et plaque"
+   "piece": "tools/lieux/commun/vendome.py def p_chancellerie"
   },
   {
    "osm": "r542286",
@@ -207,7 +207,7 @@
    "x": 389,
    "y": 463,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
     "plaque",
     "drapeaux",
@@ -216,10 +216,10 @@
    "sources": [
     "docs/details-vendome.md",
     "OpenStreetMap (étiquettes du relevé)",
-    "Panoramax, immergis, 06/2024 et 11/2024"
+    "Panoramax, immergis, 06/2024 et 11/2024",
+    "capture du 27/12/2026 à 12 m : drapeaux, porte de chêne, plaque « Chancellerie », potelets à chaîne (T690)"
    ],
-   "tache": "T659",
-   "cout": "compris dans la ligne Hôtel de Bourvallais"
+   "piece": "tools/lieux/commun/vendome.py def p_chancellerie"
   },
   {
    "osm": "r542287",

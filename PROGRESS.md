@@ -7596,3 +7596,11 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - Stores : un plan dont la normale monte à plus de 0,75 est un « dessus » pour `ReliefRenvoi` et ne reçoit pas le renvoi : pente raidie à 0,73.
 - Bronze terne, rampe de l'image par centiles. Essai `t690-vendome.test.mjs`, rouge 4 sur 4 sur `vendome-v4`.
 - Non faits : étages et frontons (B992), recompte (B934), noms sur le web, lisibilité à 8 m, B933.
+
+## T690 (seconde moitié) : place Vendôme, étages recomptés sur photo, lucarnes, frontons, B933 (27 déc.)
+
+Détail et limites : `docs/lieux/vendome.md`, même titre ; relevé : `docs/details-vendome.md`, « Recompte ». `vendome-v6` : 1 152 000 octets, 857 051 téléchargés, 38 656 triangles au pire, 13 appels, 19,6 Mio de textures.
+- Niveaux recalés sur une vue à 360° redressée (9 travées au demi petit côté, croisées de 8,1 à 12,5 m et de 14,0 à 16,9 m, chapiteaux à 17,7 m) ; balcons de 2,6 m, lucarnes de pierre à fronton cintré, frontons à rampants en relief et écu aux armes de France.
+- Trouvé en route : le fond uni des frontons (`R.plan` à trois sommets) ne se voyait pas depuis T658, une bande noire passait sous la pièce peinte ; remplacé par une face du mur. Il reste une fente bleue de 0,3 m au pied (B998).
+- B933 : poche entre deux boîtes de l'aire, bord ouest de la boîte des petits côtés reculé à -47,6 m, exception retirée (0 case).
+- Essai `t690b-vendome.test.mjs` (3) ; `npm run check -- --lieu vendome`. Aucune suite de rendu, vitest entier non lancé.

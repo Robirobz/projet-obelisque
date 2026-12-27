@@ -2,7 +2,7 @@
   "//": "T658 : place ordonnancée (`commun/vendome.py`). `style.aire` et `style.ordonnance` sont tenus à la main, dans le repère du lieu (origine à la porte, y vers la rue de la Paix) ; mesures : docs/details-vendome.md.",
   "rang": 16,
   "paquet": {
-    "version": 5,
+    "version": 6,
     "constructeur": "vendome",
     "releve": {
       "bbox": [
@@ -69,7 +69,7 @@
           0.3
         ],
         [
-          -47.3,
+          -47.6,
           156.05,
           46.5,
           293.97
@@ -269,9 +269,9 @@
         -7.57
       ],
       [
-        452.413,
-        464.945,
-        46.9,
+        452.265,
+        464.966,
+        47.05,
         68.96,
         -7.87
       ],

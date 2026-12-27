@@ -8,7 +8,7 @@ Demande du propriétaire, 27 décembre 2026 : « Et mettre en place place Vendô
 | T658 | Volumes, lumière, sol ; B929 : ordonnance vraie (nombre d'étages et corniche mesurée) | fait, à relire |
 | T659 | Façades de Hardouin-Mansart, vitrines et enseignes inventées | fait, à relire |
 | T660 (Vendôme) | Colonne et bas-reliefs, autres notables | fait, à relire |
-| T690 | Seconde passe des façades : ombres, bronze, stores, vitrines en volume (trois points sur sept) | fait, à relire ; reste : étages, frontons, recompte, noms, B933 |
+| T690 | Seconde passe des façades : ombres, bronze, stores, vitrines en volume ; puis recompte sur photo, étages, lucarnes, frontons, B933 | fait, à relire ; reste : fente au pied des frontons (B998), noms à chercher un par un (B999) |
 | T691 | Vie : passants, voitures garées, mobilier | à faire |
 | T692 | Raccord à `rivoli`, ouverture | à faire |
 | T693 | Relecture unique, puis corrections | à faire |
@@ -131,3 +131,40 @@ Constructeur `vendome` (`tools/lieux/commun/vendome.py`, sous-classe de la crois
 - Rang P : teinte et composition propres, pas de décor propre à chaque maison. Boutiques des deux rues : niche tassée (arcade de 5,3 m), vue sur aucune capture.
 - Aucune porte cochère (29 passages au relevé) : les volets de chêne en tiennent lieu.
 - Captures logicielles, blocs `lointain-ville` masqués à la main pour les prises (non commis). Aucun temps d'image mesuré, rien vu sur iPhone, aucune suite de rendu, vitest entier non lancé.
+
+## T690, seconde moitié : étages recomptés, lucarnes, frontons, B933 (27 déc.)
+
+`vendome.py` (`Ordre.suite`, `fronton`, `comble`, `_vers`), `vendome_decor.py` (`haut`, `_lettres`, `CHANCELLERIE`), fiche (`style.aire`, version 6). Essai : `client/test/t690b-vendome.test.mjs` (3 essais ; rouges sur `vendome-v5` par construction, non relancés sur l'ancien paquet). Aucun appel, aucune texture, aucun programme de plus.
+
+- **Recompte sur une photo de face (B934, fait)** : `docs/details-vendome.md`, « Recompte ». Demi petit côté : 9 travées comptées (le compte estimé tenait). Niveaux recalés : croisées du premier de 8,1 à 12,5 m (11,9 avant), du second de 14,0 à 16,9 m (13,4 à 16,0), chapiteaux jusqu'à 17,7 m (17,2) ; clef, bandeau et corniche inchangés.
+- **Étages** : croisées du second en retrait de 0,2 m dans un cadre de 0,1 m (elles étaient peintes à plat) ; balcon de 2,6 m par travée (2,0 m avant), fer peint sur fond de pierre aux deux bouts, un soleil doré au milieu de chaque garde-corps (photo).
+- **Lucarnes** : corps de pierre de 1,9 m, ailerons au pied (3,0 m en tout), fronton cintré à trois pans et sa toiture ; croisée haute (pointe à 23,85 m) et œil-de-bœuf (23,3 m) une travée sur deux.
+- **Frontons (B992)** : rampants en relief (face, sous-face sombre, dessus d'ardoise, 0,45 m devant le tympan), tympan peint sur un fond plus soutenu, écu en saillie de 0,2 m aux armes de France (trois fleurs de lis sous une couronne, domaine public). Le fond du tympan est maintenant une face du mur : jusqu'en v5 le triangle uni ne se voyait pas, on lisait une bande noire sous la pièce peinte (vu sur les captures d'avant).
+- **Chancellerie** : l'arcade du milieu de l'avant-corps prend une porte de chêne à panneaux et une plaque à lettres d'or « Chancellerie » (nom du métier, rien d'autre). Reconnue sur capture à 12 m par ses drapeaux, sa porte, ses potelets à chaîne : « Hôtel de Bourvallais » et « Ministère de la Justice » passent à « fait » dans `notables.json`. Les autres lignes restent « à faire ».
+- **Enseignes** : plaque de 2,6 × 0,32 m (2,4 × 0,29), lettres à 72 % de sa hauteur (56 %). Sur capture en double définition, le héros à 8 m : lettres grasses ou claires sur fond soutenu lues (deux noms), lettres fines grises sur plaque blanche à peine ; plaque de la Chancellerie non lue à 12 m.
+- **Noms** : « Grand Séquoia » (même tournure que la marque) devient « Séquoia & Cie ». Douze noms cherchés en deux recherches groupées, aucun commerce trouvé ; le détail et la liste des noms non cherchés sont dans `details-vendome-commerces.md`. Quatre noms sont ceux de la rue Royale (`commerces.md`) et ne changent pas ici.
+- **B933 (fait, exception retirée)** : les trois cases étaient une poche à l'intérieur de l'aire, là où le bord ouest de la boîte des petits côtés et le bout de la boîte tournée du pan coupé nord-ouest se croisent à moins d'un rayon de marcheur (cause déduite du plan, non prouvée autrement). Bord ouest reculé de -47,3 à -47,6 m : 1 case à -47,4 et à -47,5, 0 à -47,6.
+
+| Mesure du paquet | v5 (T690) | v6 (T690, seconde moitié) | Plafond de l'étape |
+|---|---|---|---|
+| Octets | 1 122 912 | 1 152 000 | 1 400 000 |
+| Téléchargés | 835 858 | 857 051 | 1 050 000 |
+| Triangles au pire | 36 125 | 38 656 | 43 000 |
+| Maillages (appels) | 13 | 13 | 16 |
+| Textures | 19,6 Mio | 19,6 Mio | 21 |
+
+**Limites**
+- **Fente bleue au pied des six frontons** (environ 0,3 m de haut, entre la corniche et le tympan, sous un filet noir) : déjà là en v5 sous la bande noire, cause non trouvée (B998). Vue de 57 et de 75 m.
+- La caméra du jeu ne monte pas : à 8 et à 15 m du mur on ne voit que les arcades et le bas des balcons ; étages, lucarnes et frontons ne sont jugés que de 40 à 75 m. Chapiteaux jamais vus de près ; pilastres cannelés alors que la photo les montre lisses (à numéroter).
+- Écu et fleurs de lis : une douzaine de points à 57 m, on lit un cartouche, pas des armes. Aucun mascaron. Lucarnes : la photo commence et finit par une croisée sur le demi petit côté ; l'alternance du modèle part du rang du front, non comparée front par front.
+- Ouverture des arcades gardée à 2,7 m (2,5 m lus sur la photo, à 0,2 m près). Porte de la Chancellerie : les volets de chêne des autres arcades, pas une porte bleue à deux vantaux.
+- Angle sud-ouest : la boîte élargie pour B933 passe à 0,11 m du plan du pan coupé en un point (0,3 m ailleurs), calculé, pas regardé en jeu.
+- Cônes de lumière des vitrines : inchangés, bord net. Captures logicielles, blocs `lointain-ville` masqués à la main (non commis). Aucun temps d'image, rien sur iPhone, aucune suite de rendu, vitest entier non lancé.
+
+**Arriéré de T690**
+- B994 : boîtes d'ombre qui dépassent du nu d'un mur en biais dans les autres lieux (`degager` ne vaut qu'ici).
+- B995 : portes cochères non dessinées (29 passages au relevé).
+- B996 : vitre, reflet et allure de nuit des niches des vitrines.
+- B997 : `zones.md` est plein ; le piège des boîtes d'ombre n'est écrit que dans ce fichier.
+- B998 : fente bleue au pied des frontons, cause à trouver (pistes : bandeau à denticules de la corniche, dessous des toitures du fronton).
+- B999 : noms inventés à chercher un par un, puis au registre des marques à la main.

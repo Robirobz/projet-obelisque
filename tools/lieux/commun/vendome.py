@@ -19,7 +19,7 @@ import vendome_vitrines as VV
 from repere import Repere, RepereLieu, dedans
 
 # niveaux de l'ordonnance, en mètres : clef des arcades, bandeau, dessous de l'entablement, corniche, égout mesuré, hauteur du brisis
-Z_ARC, Z_BAND, Z_ETAGE, Z_ENT, Z_COR, Z_EGOUT, H_BRISIS, RECUL = 6.3, 7.2, 12.7, 17.2, 19.5, 20.5, 4.3, 1.6
+Z_ARC, Z_BAND, Z_ETAGE, Z_ENT, Z_COR, Z_EGOUT, H_BRISIS, RECUL = 6.3, 7.2, 13.3, 17.7, 19.5, 20.5, 4.3, 1.6
 STORE_OMBRE = (1.1, 1.0, 0.86)                                                       # T690 : gain du dessus d'un store à l'ombre, tourné vers le ciel bleu
 DERRIERE = 0.35                                                                      # T690 : aucune boîte d'ombre à moins de cela derrière le nu d'un front
 L_ARC, CREUX, CREUX_RUE = 2.7, 0.4, 0.4                                               # ouverture d'une arcade, profondeur de son vitrage sur la place et sous les arcades des rues
@@ -125,6 +125,12 @@ def arcades(D, x0, x1, nb, z1, haut, d, creux, n, k=0.9, sol=None):
     return M
 
 
+def _vers(pts, n):
+    """Les sommets dans le sens qui met la face du côté de `n`."""
+    (ax, ay, az), (bx, by, bz), (cx, cy, cz) = pts[:3]; u, v = (bx - ax, by - ay, bz - az), (cx - bx, cy - by, cz - bz)
+    return pts if (u[1] * v[2] - u[2] * v[1]) * n[0] + (u[2] * v[0] - u[0] * v[2]) * n[1] + (u[0] * v[1] - u[1] * v[0]) * n[2] >= 0 else pts[::-1]
+
+
 class Ordre:
     """Un front de l'ordonnance dans un repère `R` (x le long du mur, la place vers -y), long de `L`, de genre `L`, `C` ou `D` ; `cases` : ses commerces."""
     def __init__(self, FA, R, L, genre, bouts, rang, cases=None, plaque=None):
@@ -142,11 +148,11 @@ class Ordre:
         for i, m in enumerate(arcades(D, x0, x1, nb, Z_BAND, Z_ARC, d, CREUX, 5)):
             vitrage(D, m, Z_ARC, d, CREUX, 5, *self.cases.get((k, i0 + i), (None, False)), cle=k * 7 + i0 + i)
             R.bloc(m - 0.22, d - 0.16, m + 0.22, d, Z_ARC - 0.1, Z_ARC + 0.62, FG.CLAIR, 'boe'); D.face([(m - 0.22, Z_ARC - 0.1), (m + 0.22, Z_ARC - 0.1), (m + 0.27, Z_ARC + 0.62), (m - 0.27, Z_ARC + 0.62)], _uv(VD.AGRAFE), d - 0.17)     # agrafe
-            R.bloc(m - 1.0, d - 0.34, m + 1.0, d, 7.98, 8.1, FG.CLAIR, 'hbsoe'); D.face([(m - 0.85, 8.1), (m + 0.85, 8.1), (m + 0.85, 9.0), (m - 0.85, 9.0)], _uv(VD.FER), d - 0.32)     # balcon : dalle et fer
+            R.bloc(m - 1.3, d - 0.45, m + 1.3, d, 7.96, 8.1, FG.CLAIR, 'hbsoe'); D.face([(m - 1.25, 8.1), (m + 1.25, 8.1), (m + 1.25, 9.05), (m - 1.25, 9.05)], _uv(VD.FER), d - 0.43)     # balcon : dalle et fer
             if self.plaque == i0 + i: D.face([(m + L_ARC / 2 + 0.3, 1.7), (m + L_ARC / 2 + 1.0, 1.7), (m + L_ARC / 2 + 1.0, 2.18), (m + L_ARC / 2 + 0.3, 2.18)], _uv(VD.PLAQUE), d - 0.03)
         D.corniche(x0, x1, Z_BAND, 0.3, 0.22, d)
-        q, v = FG.croisee((k * 3) % 16, True); D.trame(x0, x1, nb, Z_BAND + 0.3, Z_ETAGE, d=d, l=1.7, seuil=8.1, haut=11.9, q=q, v=v, creux=0.3, rond=False, cadre=0.14)
-        q, v = FG.croisee((k * 3 + 5) % 16); D.trame(x0, x1, nb, Z_ETAGE, Z_ENT, d=d, l=1.6, seuil=13.4, haut=16.0, q=q, v=v, creux=0.0, rond=False, cadre=0.0)
+        q, v = FG.croisee((k * 3) % 16, True); D.trame(x0, x1, nb, Z_BAND + 0.3, Z_ETAGE, d=d, l=1.6, seuil=8.1, haut=12.5, q=q, v=v, creux=0.3, rond=False, cadre=0.14)
+        q, v = FG.croisee((k * 3 + 5) % 16); D.trame(x0, x1, nb, Z_ETAGE, Z_ENT, d=d, l=1.6, seuil=14.0, haut=16.9, q=q, v=v, creux=0.2, rond=False, cadre=0.1)
         for i in range(nb + 1): self.support(x0 + (x1 - x0) * i / nb, d, colonnes)
         D.pan(x0, x1, Z_ENT, Z_COR, d=d); D.corniche(x0, x1, Z_COR, Z_EGOUT - Z_COR, 0.75, d, dents=True)
         if d: R.bloc(x0, d, x1, 0.0, 0.0, Z_EGOUT, FG.PIERRE, 'oe')
@@ -163,10 +169,18 @@ class Ordre:
         D.face([(x - l / 2 - 0.04, z1 - 0.7), (x + l / 2 + 0.04, z1 - 0.7), (x + l / 2 + 0.18, z1), (x - l / 2 - 0.18, z1)], _uv(VD.CHAPITEAU), d - e - 0.11)
 
     def fronton(self, x0, x1, d):
-        """Fronton : le tympan sculpté est une pièce peinte (rinceaux, gloire et cartouche nu, aucune armoirie)."""
-        R, m, z = self.R, (x0 + x1) / 2, Z_EGOUT; h = (x1 - x0) * 0.21; a, b, f = x0 - 0.5, x1 + 0.5, d - 0.6; u, zt, l, ht = VD.TYMPAN
-        R.plan([(a, f, z), (b, f, z), (m, f, z + h)], FG.CLAIR, (0, -1, 0)); self.D.face([(a + 1.6, z + 0.3), (b - 1.6, z + 0.3), (m, z + h - 0.6)], [(u + 0.05, zt + 0.05), (u + l - 0.05, zt + 0.05), (u + l / 2, zt + ht - 0.05)], f - 0.02)
-        for s in (a, b): R.plan([(s, f - 0.05, z), (m, f - 0.05, z + h + 0.05), (m, RECUL, z + h + 0.05), (s, RECUL, z)], ARDOISE, (0.3 if s > m else -0.3, 0, 1))
+        """Fronton sculpté (T690) : le tympan peint est en retrait de ses rampants en relief (face, sous-face à l'ombre, dessus d'ardoise) ; au milieu,
+        un écu en saillie aux armes de France (trois fleurs de lis sous une couronne, domaine public), peint sur sa face. Le fond du tympan est une
+        face du mur, qui lit un coin uni de la pièce peinte (pas le ton des murs : aucun mur uni au-dessus de la frise, t658) : le triangle uni posé là jusqu'en v5 ne se voyait pas, on lisait une bande noire et le ciel sous la pièce peinte."""
+        R, D, m, z = self.R, self.D, (x0 + x1) / 2, Z_EGOUT; h = (x1 - x0) * 0.21; a, b, f = x0 - 0.5, x1 + 0.5, d - 0.4; u, zt, l, ht = VD.TYMPAN; e, g = 0.4, f - 0.45
+        U = lambda s, zz: (u + 0.05 + (s - a - 1.6) * (l - 0.1) / (b - a - 3.2), zt + 0.05 + (zz - z - 0.3) * (ht - 0.1) / (h - 0.9))
+        D.face([(a, z), (b, z), (m, z + h)], [(u + 0.2, zt + 1.9), (u + 0.9, zt + 1.9), (u + 0.55, zt + 2.3)], f); D.face([(a + 1.6, z + 0.3), (b - 1.6, z + 0.3), (m, z + h - 0.6)], [U(a + 1.6, z + 0.3), U(b - 1.6, z + 0.3), U(m, z + h - 0.6)], f - 0.02)
+        for s, sg in ((a, 1), (b, -1)):
+            R.plan(_vers([(s, g, z), (m, g, z + h), (m, g, z + h + e), (s, g, z + e)], (0, -1, 0)), FG.CLAIR, (0, -1, 0))
+            R.plan(_vers([(s, g, z), (s, f, z), (m, f, z + h), (m, g, z + h)], (sg * 0.4, 0, -0.9)), FG.PIERRE, (sg * 0.4, 0, -0.9), 0.62)
+            R.plan(_vers([(s, g, z + e), (m, g, z + h + e), (m, RECUL, z + h + e), (s, RECUL, z + e)], (-sg * 0.3, 0, 1)), ARDOISE, (-sg * 0.3, 0, 1))
+        c = z + 0.97; P = [(m + 0.6 * math.cos(math.pi * (j + 0.5) / 4), c + 0.58 * math.sin(math.pi * (j + 0.5) / 4)) for j in range(8)]; D.face(P, [U(s, zz) for s, zz in P], f - 0.2)
+        for (s0, z0), (s1, z1) in zip(P, P[1:] + P[:1]): n = ((s0 + s1) / 2 - m, 0, (z0 + z1) / 2 - c); R.plan(_vers([(s0, f - 0.2, z0), (s1, f - 0.2, z1), (s1, f, z1), (s0, f, z0)], n), FG.CLAIR, n, 0.92 if n[2] > 0 else 0.68)
 
     def comble(self):
         """Comble brisé : le brisis d'ardoise, le terrasson, une lucarne par travée (croisée cintrée et œil-de-bœuf alternés), aucune derrière un fronton."""
@@ -175,10 +189,14 @@ class Ordre:
         R.plan([(ka, RECUL, h), (L - kb, RECUL, h), (L - kb - 3.0, RECUL + 7.0, h + 1.5), (ka + 3.0, RECUL + 7.0, h + 1.5)], ARDOISE, (0, 0, 1))
         caches = {i for a, b, _, col in self.suites if col for i in range(a, b)}
         for i in sorted(set(range(self.n)) - caches):
-            x = (i + 0.5) * self.p; oeil = (i + self.rang) % 2; w, t = (0.6, 1.9) if oeil else (0.7, 2.5); f = 0.2
-            R.bloc(x - w, f, x + w, f + 1.3, z + 0.3, z + 0.3 + t, FG.CLAIR, 'soe'); R.plan([(x - w - 0.1, f - 0.1, z + 0.3 + t), (x + w + 0.1, f - 0.1, z + 0.3 + t), (x + w + 0.1, f + 1.4, z + 0.42 + t), (x - w - 0.1, f + 1.4, z + 0.42 + t)], ARDOISE, (0, 0, 1))
-            if oeil: D.face([(x - w, z + 0.3), (x + w, z + 0.3), (x + w, z + 0.3 + t), (x - w, z + 0.3 + t)], _uv(VD.OEIL), f - 0.03)
-            else: q, v = FG.croisee((i * 3 + self.rang) % 16); D.piece(x - 0.44, x + 0.44, z + 0.6, z + 2.5, q, f - 0.03, v)
+            # T690, recompté sur photo : lucarne de pierre de 1,9 m, fronton cintré, ailerons au pied ; croisée haute et œil-de-bœuf alternés
+            x = (i + 0.5) * self.p; oeil = (i + self.rang) % 2; w, t = 0.95, (2.05 if oeil else 2.6); f = 0.2; zb = z + 0.25; zt = zb + t
+            R.bloc(x - w, f, x + w, f + 1.7, zb, zt, FG.CLAIR, 'soe')
+            A = [(x - w - 0.12, zt), (x + w + 0.12, zt), (x + w * 0.62, zt + 0.36), (x, zt + 0.5), (x - w * 0.62, zt + 0.36)]; R.plan([(s, f - 0.1, zz) for s, zz in A], FG.CLAIR, (0, -1, 0))
+            for (s0, z0), (s1, z1) in zip(A[1:], A[2:] + A[:1]): n = (z1 - z0, 0, s0 - s1); R.plan(_vers([(s0, f - 0.1, z0), (s1, f - 0.1, z1), (s1, f + 1.9, z1), (s0, f + 1.9, z0)], n), ARDOISE, n)
+            for sg in (-1, 1): R.plan(_vers([(x + sg * w, f, zb), (x + sg * (w + 0.55), f, zb), (x + sg * w, f, zb + t * 0.5)], (0, -1, 0)), FG.CLAIR, (0, -1, 0))
+            if oeil: D.face([(x - 0.62, zb + 0.2), (x + 0.62, zb + 0.2), (x + 0.62, zt - 0.05), (x - 0.62, zt - 0.05)], _uv(VD.OEIL), f - 0.03)
+            else: q, v = FG.croisee((i * 3 + self.rang) % 16); D.piece(x - 0.52, x + 0.52, zb + 0.3, zt - 0.2, q, f - 0.03, v)
 
 
 def front_de_rue(FA, R, L, haut, rang, cases=None, cle=None):
@@ -219,7 +237,7 @@ class Vendome(CR.Croisee):
             eg = sorted(p.immeubles[q][1].get('egout') or Z_EGOUT for _, _, q in r[6]) or [Z_EGOUT]; rues.append((a, b, min(22.0, max(18.0, eg[len(eg) // 2])), (r[4], r[5])))
         # commerces (docs/details-vendome-commerces.md) : l'hôtel et la Chancellerie d'abord, leurs arcades ne reçoivent aucune boutique
         (fh, h0, h1), (fc, c0, c1) = o['hotel'], o['chancellerie']; nu = dict(VD.HOTEL, nom=None, store=VD.STORE_BLANC, clos=0)
-        reserves = {(fh, j): (dict(nu, nom=VD.HOTEL['nom']) if (j - h0) % 2 else nu, False) for j in range(h0, h1 + 1)}; reserves.update({(fc, j): (dict(nom=None, clos=5), False) for j in range(c0, c1 + 1)})
+        reserves = {(fh, j): (dict(nu, nom=VD.HOTEL['nom']) if (j - h0) % 2 else nu, False) for j in range(h0, h1 + 1)}; reserves.update({(fc, j): (dict(VD.CHANCELLERIE, clos=1) if j == (c0 + c1) // 2 else dict(nom=None, clos=5), False) for j in range(c0, c1 + 1)})
         self.cases, self.sans_front = attribuer([(a, b, sum(TRAVEES[g])) for a, b, g, _ in F] + [(a, b, arcades_de_rue(math.dist(a, b))) for a, b, _, _ in rues], RepereLieu(*self.st['repere']).lieu, reserves)
         VD.poser(v[0]['nom'] for v in self.cases.values() if v[0] and v[0].get('nom'))
         print('vendome : %d arcades à commerce, %d noms posés ; sans front : %s' % (len(self.cases), len({v[0]['nom'] for v in self.cases.values() if v[0] and v[0].get('nom')}), ', '.join(self.sans_front) or 'aucun'))
