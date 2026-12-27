@@ -28,13 +28,11 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
 | T581 | (owner, 27 Dec, his photo) `havre`: glass bubble, pit, granite slabs of the cour de Rome | review | builder-visual | `havre.md`, T581; frame time not measured |
 | T627 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places, one after the other): `docs/lieux/maubeuge.md` | doing | orchestrator | Branch `claude/charming-gauss-d1gxvh`. Flat, cars, no Invader, Lariboisière finished, no train |
-| T651 | `fayette`: pack, façades | review | builder | T627. v5 (`fayette.md`): 1.46 MB, 29.2k tri, 26 calls. Left: B960, B961, notables, life, link |
+| T651 | `fayette` v5: ground, façades, shops done (`fayette.md`); link with `opera` | doing | builder-visual | T627 |
 | T650 | Server beyond 2,000 m (B913): `PORTEE_M` 3,500 (positions, climbs), `ZONES_PROTO` 9; Maubeuge fiches need `proto: 9`. Remains: redeploy the server once the places are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T627 |
 | T652 | `peletier` v3: ground, heights, 26 surveyed shops done (`peletier.md`); left: upper floors and shopless ground floors (after B949), notables, link | review | builder | T627. Step 3: 18 names searched, 2 replaced; B950 done; 1.32 MB, 32.9k tri, 24 calls. Not run: rendering suites, whole vitest |
 | T652 | `peletier`: first pack, `horsJeu` (`docs/lieux/peletier.md`); left: facades, stand-ins | review | builder | T627 |
-| B943 | `fayette`: bare corner wall (`angles_arrondis`) | review | | T651 |
 | B948 | Shop names of the Maubeuge places: search homonyms, replace the common ones | review | builder | T627. `fayette` v4: names searched, 12 changed; 135 of sud and `peletier` unsearched (B962). INPI not reachable. |
-| B949 | Glazed office façade, plain ground floors | review | builder-visual | T651 |
 | B960 | Other Maubeuge fiches: turn on the T651 keys (`fiche.md`) | todo | | T651 |
 | B961 | `fayette`: step 3b leftovers (`fayette.md`) | todo | | T651 |
 | B952 | `maubeuge2`: façades, shops, small square, notables | todo | | T654 |
@@ -42,9 +40,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T653 | `maubeuge1` v2, `horsJeu` (`docs/lieux/maubeuge1.md`): heights per building vs BD TOPO (mean gap 0.70 m, was 3.44), bus and bike corridor, placette, bare corner wall given a facade, church tower redone from a photo, seen from s 116-134 (real, computed: 108-134). 34,791 triangles: 509 over the step's 2,000 (orchestrator decides: keep, or `portee` back to 35). Left: facades, shops, notables, life, link; raised placette floor, "BUS" paint | review | builder | T627 |
 | T653 | `maubeuge1`: same steps | doing | builder | T627 |
 | T654 | then T655, T656: `maubeuge2` to `maubeuge4` | todo | builder-visual | T653 |
-| B943 | `fayette`: 5 m bare wall at the Pillet-Will corner | doing | | T651 |
 | B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | todo | | T627 |
-| B949 | Common glazed office façade, missing shop trades, repeated ground floors | doing | builder-visual | T651 |
 | T653 | `maubeuge1`: first pack, `horsJeu` (`docs/lieux/maubeuge1.md`); left: facades, link | review | builder | T627 |
 | T654 | `maubeuge2` v1 hors jeu ; reste façades, raccord | review | builder | T627 |
 | T655 | `maubeuge3` : v2, étape 2 faite (carrefour, hauteurs, sol), hors jeu ; reste façades, notables, vie, raccord | review | builder | T627 |
@@ -97,12 +93,12 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B117 | T46 follow-up: sharp specks (butts, caps, leaves, grit) and hairline cracks near the camera need about 20 scalar operations per ground pixel (one speck per 1.2 × 0.6 m cell, from the slab hash); not in the bake (11 cm/texel) nor the 2.4 m tile (repeats). Also terraces and lawn shade. Detail: `PLAN-archive.md` | todo | builder-visual | |
 | B108 | (hull done in T112) The east half of the square has roadway only in the north-east, so no parked car stands elsewhere there. |
 | B284 | T112: outline of parked cars at the 75/80 m switch; the hull could also serve AI and shared cars beyond 120 m; needs the frame-time run. Whole text in `PLAN-archive.md` |
-| B323 | After T129: the river side of the south pavement is not a quay spot: the drawn parapet is 10 m beyond the map limit, so people look and pose 12 to 16.5 m from it, behind the promenade and its trees; a walking zone on the promenade (and a crossing leading to that pavement: today only pedestrians 15 and 24, who live there, use it) would make it one | todo |
+| B323 | T129: the river side of the south pavement is no quay spot: a walking zone on the promenade (full text: `PLAN-archive.md`) | todo |
 | B424 | T184: 47 players in view give 356,994 triangles (over 350,000); crowd body for far players, fewer name labels | todo |
 | B425 | T184: a change of detail level is still a pop per person (the dissolve of `matFondu` only serves a change of body); give level changes caused by the load the same screen-door dissolve (per-instance `trame`, both levels drawn 0.3 s), and look at the passage frame by frame in a browser | todo |
 | B130 | `t5` needs ~20–25 min (renders every frame on purpose; cap 40 min since T57): make it cheaper (the 30 s page-load limit was fixed by T85) |
 | B259 | T99: check fists, feet, hug arms and bat still land since the body turns at 20 rad/s (browser steps not rerun) |
-| B260 | After a browser run of `marche` and `anim` on T99: give « demi-tour » a ceiling in `test/marche-seuils.json`, lower « arret sprint pieds » (0.22) and « arret marche pieds » (0.08) to the new measures, and look at « depart sprint mains » from each standing arm stance (9.0 cm on the vitest bench against a 9.5 ceiling) (found in T99) |
+| B260 | T99: ceilings to set in `test/marche-seuils.json` after a run of `marche` and `anim` (full text: `PLAN-archive.md`) |
 | B163 | People pack (T74 review, point 5; hair and skin part done in T100): h3 still has no hair variant and f1 keeps light streaks at the temple under a dark tint; the frame-by-frame look at the level switches (13 m, 30 m), at the swap in view beyond 22 m and at car entry and exit with pack models is not done |
 | B172 | Shadows beyond the ground and kerbs (T81): lawns, gardens, far ground, cars, people and barriers do not receive the dynamic shadow; none is nearly free (T115). Whole text in `PLAN-archive.md` |
 | B291 | T115: the bands of a pedestrian crossing on the dark south-west asphalt read soft and ragged at the game camera (11 cm per texel, paint sharpening of D-2), seen on the T115 captures at (−97, −22); drawing the bands in the ground shader like the large slabs' joints would need a mask channel |
@@ -115,8 +111,8 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B777 | T426: a façade corner hides half of him at (387.9; 1107.3), heading 246–258; at (−104.8; 15.2), heading 36, T396's opened object swaps in one frame |
 | B779 | T425: ground under an opened building is one flat colour; zone generators still write the T284 screens; church gate posts (±5, 492) have no solid |
 | B237 | Crowd hair is still a helmet beside a full person (PROGRESS T96). T97 dropped by the owner (23 Dec); code kept on `origin/t97-cheveux-foule` (562efb25), not merged. |
-| B341 | T64d: since the second pass the cube's whole south face is a stair and a light runs up its steps on the beat, so it reads as a stair from about 30 m; from the cabins' door (62.5 m) the cube is still small, between a lamp and the concert banner. If the owner does not find it: a path of light on the ground from the cabins, or a festival-goer climbing it. | later |
-| B343 | T64d: judge on the iPhone the camera that enters the cube (with the back to a face the faces vanish and one sees through it, between the beams of light), and the 0.18 s during which the top hides the player at the start of the jump from the top. The rule (`vueCube`) is tested in vitest; `cameraCube` itself only by its source lines and by per-step measures in a page. | later |
+| B341 | T64d: from the cabins' door the cube is small: a path of light, or a festival-goer climbing it (full text: `PLAN-archive.md`) | later |
+| B343 | T64d: judge on the iPhone the camera that enters the cube, and the 0.18 s the top hides the player (full text: `PLAN-archive.md`) | later |
 | B352 | Far-tree pictures (T141): never timed; atlas (+97 KB) to the optional pack if the page must shrink; lamp light on them at night; full text in `PLAN-archive.md` | backlog | — | — |
 | B353 | Far-tree pictures (T141): a tree shows the same outline from every side (pictures every 45° would end it); between 38 and 68 m the brightened solid crown is flatter than its picture (a closer hand-over, or the pictures' relief on the far core, would hide it) | backlog | — | — |
 | B297 | A person standing in the 2 m shadow of the concert deck is not shaded: the deck is painted after the people's shadow map, so that the singer on it stays in the sun (T118) | backlog | — | — |
@@ -144,7 +140,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B449 | (T195) Forced closing (passage, bench) leaves a pedestrian in the street to the square's clamp (found at the gate, out of view); the walkers' grid does not cover a zone west or south of the square |
 | B496 | (T230) Winged groups of the garden gate: the rider is hidden between wing and neck and does not read as a person from the square, and the wing reads as a blade, not as feathers; remodel both (rider higher and clear of the wing, feathered edge), within the T230 triangle budget |
 | B497 | (T230) Seen from outside a pair at about 35° off its pedestal's axis, a horse group is head-on and reads as a narrow column; give the head-on view a silhouette (forelegs spread sideways, croup and shoulders at different yaws) |
-| B490 | After T220 (rest of B390): the crowd body's coarse level still starts at 16 m and shows on people who stand (269 pixels in one frame against 11). Measured: 20 to 26 m per person halves it for 1.3 draw calls on average, 4 at most; no coarse level for the ambient crowd costs 1.1, 4 at most, and 1.1 % of triangles (`AMB_TIER`, `concert.ts`) |
+| B490 | T220: the crowd body's coarse level starts at 16 m and shows on people who stand (full text: `PLAN-archive.md`) |
 | B491 | After T155 and T220 (rest of B391): at pixel ratio 0.75 the far silhouettes are 3 px blobs whose area varies twofold from image to image for about a third of them |
 | B542 | Night left-overs of T255: lamps do not light `t48-relief` nor the kerbs and shine through columns; lit windows pale from 30 to 60 m; far blocks and west gardens too light. Whole text in `PLAN-archive.md` |
 | B543 | Found in T255: the night view of the obelisk at 30 m draws 371,821 triangles (364,372 on main before T255; watch level 350,000): find what to drop at night (festival objects, crowd detail) or lower `LAMPE_PIERRE.triangles` and `LOIN.max` |
@@ -259,7 +255,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B6 | Lap leaderboard kept on the server | later |
 | B7 | Install as a home-screen app (manifest, icons) once hosted on a real URL | later |
 | B13 | After T2: `Pose.phase` (and `phase` in `shared/peds.ts`, `walkPhase` in `client/src/jeu/rendu.ts`) is no longer read by the animation, which measures distance itself; remove it when the protocol is next touched | later |
-| B41 | After T24: spectators taken out of the concert crowd (punch, kick, takedown, hug, car) are local to each phone, not relayed: another player sees the spectator stay in place, and a remote player's punch on a spectator does nothing on my phone. Relay through the npc path with reserve slots keyed by spectator index if the owner wants it | later |
+| B41 | T24: spectators taken out of the concert crowd are local to each phone; relay if the owner wants it (full text: `PLAN-archive.md`) | later |
 | B74 | Shared crowd: pedestrians are simulated on each phone, so in multiplayer nobody sees the same pedestrian at the same place (punch, takedown and hug on a … (suite: PLAN-archive.md) | later |
 | B81 | After T28: a player taking down a pedestrian online (or a pedestrian taking down a player) is not shown as a ground takedown on the other phones: they see the old standing gesture (`npc` relay). Relay the duo for pedestrians too | later |
 | B82 | After T28: online, the attacker starts the takedown at once and the others start it when the relay arrives (no clock sync, no blend from main's `net.local`/lunge): the two bodies can be off by the network delay; port main's clock if it shows | later |
@@ -279,7 +275,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B375 | Public-repo guard (T157): the content of old file versions was read for `origin/main` only (`--historique`, 217 s, nothing found); the other remote branches (126 on 23 Dec) were checked for commit addresses and messages, not for file content |
 | B378 | Carried things in a hug or a hold (T158): they fade out for both people instead of being avoided; make the partner's hands land on the backpack (the hug's trunk template of `calin.ts` grown by the bag) so the bag can stay |
 | B379 | Patterns and carried things on the ten fallback profiles (T158: pack bodies only; without the pack nobody has a pattern or an object, nor the player his jersey) |
-| B382 | Multiplayer server: joining and leaving in a loop starves it (each entry replays up to 406 messages; at 189 entries/s from one address an honest phone gets 1.6 snapshots/s instead of 15; memory stays flat and it recovers when the script stops). Fix: a cadence on `bonjour` in `server/prises.ts`, or send the knocked props as one message | T156 review, 24 Dec |
+| B382 | Server: joining and leaving in a loop starves it: a cadence on `bonjour`, or props in one message (full text: `PLAN-archive.md`) | T156 review, 24 Dec |
 | B383 | Multiplayer server: the 24 h traffic guard (`server/garde.ts`) also counts HTTP answers, so a loop of plain `GET /health` can lock players out for 24 h. Fix: count sockets only. 500 MB a day is 15 GB a month, over the 5 GB: `TRAFIC_PLEIN` can be lowered in Render without code | T156 review, 24 Dec |
 | B627 | T316: reserve passers-by of a zone and seated people who saw a blow do not step away | later |
 | B664 | A person who talks, at the 14/16 m body swap: a hand moves up to 11 cm in the swap frame at some instants of the talk loop (same on the base without T304; bench, two people) | later |
@@ -299,7 +295,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B792 | MONTER shows for half a second when sprinting past a car (T433) | later |
 | B380 | After T159: the pediments' tympana are flat triangles with a baked shadow; the real ones carry sculpted groups. About ten pixels high at the game camera: try a relief painted in a small texture or vertex colours, judged at 30 m; no new draw call. |
 | B381 | After T159: the greenery drapes on the Tuileries wall (`verdureMur`) and the garden masses right behind it keep polygonal outlines at 25 m. A leaf fringe on their outline as for the first tree rows (T88) would soften them; alpha-tested, so to be timed on the wall view (`t111-mur`) first. |
-| B386 | `check --fast` under 1 min: still about 52 s on the Mac, 2m20 to 4m40 on GitHub. Left: computation (`alloc-nuit`, `noel-foule`, `sosies`, `chute-avant`, `alloc-noel`) and imports (8 %). `--isolate=false` on the whole suite hangs (T223); options: pure files only, fewer frames in `jauge-alloc` once the profiler's own objects are filtered out, shards in CI. | |
+| B386 | `check --fast` under 1 min: computation, imports, shards (full text: `PLAN-archive.md`) | |
 | B541 | `camion-porte.test.ts` takes 40 s, fails under load: shorten or split its runs, do not raise the limit (full text: `PLAN-archive.md`) |
 | B512 | After T241: phone in hand for the player (pose and box exist, `Pose.tel`); only the button and when it is put away are missing |
 | B522 | Found in T243: `test/lien.test.mjs` failed twice in three `--fast` runs on a loaded Mac, on two different tests (`/health` answered « not found », SIGTERM closed with 1006); 19 of 19 twice alone and green on the next run | later |
