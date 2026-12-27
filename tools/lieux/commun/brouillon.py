@@ -37,7 +37,7 @@ from commerces import TOILES_CAFE, Commerces
 from copies import Moules, chaise_loin, modele, socle_statue
 from jardin import GRAVIER, HERBE, TERRE, Bassins, Volumes, arceaux, buis, buvette, haie_basse, massif_solide, mur_balustre, pavillon
 from mobilier_jardin import banc, caisse, chaise, corbeille, lampe, lampe_loin
-from mobilier_rue import deux_roues, rue
+from mobilier_rue import COPIES_RUE, deux_roues, rue
 from repere import Repere, RepereLieu, aire_s, bandes, dedans, net, oreilles
 from sol_jardin import GRAIN_SABLE, sol_perce
 from troncs import tronc, tronc_loin, tronc_moyen
@@ -504,6 +504,12 @@ class Brouillon:
             # le soleil perce aussi au pied des arbres que les immeubles ombrent, plus faible
             Fe.ombre *= 1 - 0.5 * np.asarray(sous.filter(ImageFilter.GaussianBlur(2)), float) / 255 * np.roll(trou, 37, 0)
         Fe.ombre = np.maximum(Fe.ombre, np.asarray(im.filter(ImageFilter.GaussianBlur(1.6)), float) / 255 * np.clip(taches, 0, 1)); Fe.ombres_mobilier(self.ombres)
+        if 'pied' in self.st:                                                     # T626, `style.pied` [force, mètres] : l'ombre de contact au pied des fronts, au soleil comme à l'ombre
+            f, m = self.st['pied']; e = math.dist(Fe.px(0, 0, 2), Fe.px(0, 1, 2)); im = Image.new('L', (Fe.W * 2, Fe.H * 2), 0); dr = ImageDraw.Draw(im)
+            for c, _ in self.ombres_poly: dr.polygon([Fe.px(x, y, 2) for x, y in c], fill=255)
+            Fe.ombre = np.maximum(Fe.ombre, f * np.clip(np.asarray(im.filter(ImageFilter.GaussianBlur(m * e / 2)).resize((Fe.W, Fe.H), Image.BOX), float) / 255 * 2, 0, 1))
+        # T626, `style.ombre_chaude` [r, v, b] : sans couvert, le sol à l'ombre des arbres et des fronts reçoit la même chaleur (il tirait au gris bleu sur les dalles, au lilas sur l'enrobé)
+        if 'ombre_chaude' in self.st and not self.st.get('couvert'): Fe.rgb *= 1 + (gris(np.clip(Fe.ombre, 0, 1), 1.5) * np.where(ch, 0.6, 1.0) * self.seuil(Fe))[..., None] * np.array(self.st['ombre_chaude'])
         if self.st.get('couvert'): Fe.rgb *= 1 + (gris(np.clip(Fe.ombre, 0, 1), 5) * np.where(ch, 0.6, 1.0) * self.seuil(Fe))[..., None] * np.array([0.13, 0.03, -0.12])
         if not rue_: Fe.rgb *= 1 + (gris(np.clip(Fe.ombre, 0, 1), 7) * ~ch)[..., None] * np.array([0.09, 0.02, -0.12])
         Fe.ombre = np.round(np.clip(Fe.ombre, 0, 1) * 24) / 24; Fe.ombre[~util] = 0; Fe.rgb[~util] = 128
@@ -601,7 +607,14 @@ class Brouillon:
         def tourne(x, y, rot, f):
             """La pièce le long d'une rue de cap `rot` (les pièces sont droites le long de y)."""
             a = (rot - math.pi / 2 + math.pi / 2) % math.pi - math.pi / 2; f(*self.boite(0.0 if abs(a) < 0.02 else a)(x, y))
-        poser = lambda x, y, rot, ray, nom, *k: (tourne(x, y, rot, lambda F, s, m: getattr(rue(F, s, m), nom)(0.0, 0.0, *k)), self.prendre(x, y, ray))
+        CP = self.st.get('mobilier_copies', ())
+        def poser(x, y, rot, ray, nom, *k):
+            """La pièce cuite dans le mobilier ; T622, `style.mobilier_copies` : une copie à niveaux de distance (`_matieres`), même solide, même place."""
+            if nom in CP:
+                a = rot % math.pi - math.pi / 2; a = 0.0 if abs(a) < 0.02 else a; _, s, m = self.boite(a)(x, y)
+                getattr(rue(Volumes(local=True), s, m), nom)(0.0, 0.0, *k); self.poses.setdefault(nom, []).extend([round(x, 2), 0.0, round(-y, 2), round(a, 4), 1.0])
+            else: tourne(x, y, rot, lambda F, s, m: getattr(rue(F, s, m), nom)(0.0, 0.0, *k))
+            self.prendre(x, y, ray)
         for b in self.d.get('bouches', []) if self.rl else []:                     # T385 : les bouches d'abord (posées en dernier, 6 sur 10 ne trouvaient plus leur place), glissées de 6 m au plus entre deux arbres
             x, y = PLN.points(b)[0]
             q = next(((x + dx, y + dy) for dy in (0, 1.5, -1.5, 3, -3, 4.5, -4.5, 6, -6) for dx in (0, 0.5, -0.5) if ici(x + dx, y + dy) and all(self.ok(x + dx, y + dy + k, 1.0) for k in (-1.8, 0, 1.8))), None)
@@ -830,7 +843,8 @@ class Brouillon:
     def fermer_rue(self, u, w):
         """T386 : barrières basses et potelets de u à w, pas de haies en bacs."""
         if self.st.get('barrieres_basses'): GA.barriere(Repere(self.F, *u, math.atan2(w[1] - u[1], w[0] - u[0]), self.solide), math.dist(u, w), pas=2.6); return      # T455 : quatre fois moins de triangles, et la même fermeture que rue du Havre
-        FR.fermer(self.F, self.solide, lambda x, y: self.p.lire(self.p.chaussee, x, y), u, w, lambda x, y: self.poses.setdefault('potelet', []).extend([round(x, 2), 0.0, round(-y, 2), 0.0, 1.0]), self.FERMETURE_LEGERE)
+        FR.fermer(self.F, self.solide, lambda x, y: self.p.lire(self.p.chaussee, x, y), u, w, lambda x, y: self.poses.setdefault('potelet', []).extend([round(x, 2), 0.0, round(-y, 2), 0.0, 1.0]), self.FERMETURE_LEGERE,
+                  (lambda x, y, c, g: self.poses.setdefault('barriere', []).extend([round(x, 2), 0.0, round(-y, 2), round(c, 4), round(g, 3)])) if self.st.get('barrieres_copies') else None)
 
     def _barrer(self, boite):
         """Bouts d'une boîte de rue qui ne sont ni un mur ni une autre boîte : une rangée de jardinières juste dehors."""
@@ -1003,11 +1017,11 @@ class Brouillon:
 
     def _matieres(self, mailles, textures, mats, copies):
         nom = self.nom
-        def couper(m, base, mat, **k):
-            """En deux ou trois blocs le long de l'axe : ce qui est derrière la caméra n'est plus dessiné."""
+        def couper(m, base, mat, nb=None, **k):
+            """En deux ou trois blocs le long de l'axe : ce qui est derrière la caméra n'est plus dessiné. T622, `nb` : le nombre de blocs d'un maillage devenu léger."""
             from zones_outils import trancher
             if not m.tri(): return
-            axe, long = ('x', self.p.x1 - self.p.x0) if self.s['nx'] else ('y', self.p.y1 - self.p.y0); o = self.p.x0 if axe == 'x' else self.p.y0; reste = m; nb = self.st.get('blocs', 3 if long > 300 else 2)
+            axe, long = ('x', self.p.x1 - self.p.x0) if self.s['nx'] else ('y', self.p.y1 - self.p.y0); o = self.p.x0 if axe == 'x' else self.p.y0; reste = m; nb = nb or self.st.get('blocs', 3 if long > 300 else 2)
             for i in range(1, nb): a, reste = trancher(reste, axe, o + long * i / nb); mailles.append(dict(nom='%s-%s%d' % (nom, base, i), mat=mat, m=a, **k)) if a.tri() else None
             if reste.tri(): mailles.append(dict(nom='%s-%s%d' % (nom, base, nb), mat=mat, m=reste, **k))
         if self.jeu == 'pierre': mailles += self.FA.mailles(nom, (self.p.y0 + self.st.get('rangees_jusqu', self.p.y1)) / 2) if self.fronts else self.FA.mailles(nom); textures += self.FA.textures(); mats += self.FA.mats()
@@ -1017,7 +1031,7 @@ class Brouillon:
         if self.EM.rasant.tri():                                                  # T386 : grands magasins ; leur relief et le mobilier dans les mêmes blocs, trois appels de moins
             n = self.F.n(); self.F.idx += [i + n for i in self.V.idx]; [v.extend(self.V.a[k]) for k, v in self.F.a.items()]; couper(self.F, 'volumes', 'vcFlat')
             couper(self.EM.rasant, 'magasins', 'z-magasin'); mailles += [dict(nom=nom + k, mat='z' + k, m=m) for k, m in (('-magasin-soleil', self.EM.soleil), ('-magasin-ombre', self.EM.ombre)) if m.tri()]; textures += [*AM.textures(), DV.texture()]; mats += [*GM.mats(), DV.MATIERE]; mailles.append(dict(nom=nom + '-verre', mat='z-vitrine', m=self.EM.verre, ordre=1))
-        else: couper(self.F, 'mobilier', 'vcFlat', portee=200); couper(self.V, 'volumes', 'vcFlat')
+        else: couper(self.F, 'mobilier', 'vcFlat', self.st.get('blocs_mobilier'), portee=200); couper(self.V, 'volumes', 'vcFlat', self.st.get('blocs_volumes'))
         if self.BO: a, b, c = self.BO.rendre(nom, not self.rl); mailles += a; textures += b; mats += c      # T553
         if self.BE: a, b, c = self.BE.rendre(nom); mailles += a; textures += b; mats += c      # T569
         if self.OP: mailles.append(dict(nom=nom + '-opera', mat='z-mur-opera', m=self.OP.M)); textures += OP.textures(); mats += OP.MATS      # T452
@@ -1038,7 +1052,19 @@ class Brouillon:
         if 'arbre' in P: copies.append(dict(nom='arbres-pres', modele='arbre', poses=pose('arbre')))
         MOD = {'tronc': ('bois-arbre', [('tronc', tronc), ('tronc-moyen', tronc_moyen), ('tronc-loin', tronc_loin)], [['tronc-moyen', 14], ['tronc-loin', 32], ['', 130]]),
                'lampe': ('vcFlat-efface', [('lampe', lampe), ('lampe-loin', lampe_loin)], [['lampe-loin', 45]]), 'chaise': ('vcFlat', [('chaise', chaise), ('chaise-loin', chaise_loin)], [['chaise-loin', 20], ['', 80]]),
-               'potelet': ('vcFlat', [('potelet', FR.potelet)], [['', 40]])}
+               'potelet': ('vcFlat', [('potelet', FR.potelet)], [['', 40]]),
+               'barriere': ('vcFlat', [('barriere', FR.barriere_copie)], FR.NIVEAUX_BARRIERE)}
+        def a_l_ombre(e, cap):
+            """T622 : l'ombre propre que `Moules.cuire` aurait posée sur la pièce cuite, ses copies ayant toutes le cap `cap`."""
+            m = e['m']; N, C = m.a['normal'], m.a['color']; c, s = math.cos(cap), math.sin(cap)
+            for i in range(0, len(N), 3):
+                nr = (N[i] * c + N[i + 2] * s, N[i + 1], -N[i] * s + N[i + 2] * c)
+                if nr[0] * VERS_SOLEIL[0] - nr[2] * VERS_SOLEIL[1] + nr[1] * VERS_SOLEIL[2] < 0.05 and abs(nr[1]) < 0.5: C[i:i + 3] = [v * f for v, f in zip(C[i:i + 3], m.rv)]
+            return e
+        for k in self.st.get('mobilier_copies', ()):                              # T622 : les pièces de `mobilier_rue` posées en copies, à leurs niveaux de distance (`COPIES_RUE`)
+            if k not in P: continue
+            piece = lambda m, k=k: getattr(rue(m, lambda *a: None, []), k)(0.0, 0.0, *COPIES_RUE[k][0]); caps = P[k][3::5]; cap = max(set(caps), key=caps.count)
+            mailles += [a_l_ombre(modele(n, 'vcFlat', f), cap) for n, f in [(k, piece)] + [(k + '-loin', f) for f in COPIES_RUE[k][1]]]; copies.append(dict(nom='i-' + k, modele=k, mat='vcFlat', niveaux=COPIES_RUE[k][2], poses=pose(k))); P = {q: v for q, v in P.items() if q != k}
         for k, (mat, L, niv) in MOD.items():
             if k in P: mailles += [modele(n, mat, f) for n, f in L]; copies.append(dict(nom='i-' + k, modele=k, mat=mat, niveaux=niv, poses=pose(k), tons=[0.85, 1.6] if k == 'tronc' else None))
         st = [k for k in P if k.startswith('st-')]
