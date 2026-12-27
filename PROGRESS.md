@@ -7672,3 +7672,8 @@ Détail et suite : `docs/lieux/havre.md`, « T666 ». Paquets inchangés (`havre
 ## T669 (27 déc. 2026) : arrêt de la voiture dans `clichy`
 
 Défaut de la sonde de T668, pas du jeu : ligne droite à 1,6 m à droite de l'axe, trois chocs (potelets, corbeilles, voitures garées), épave. Sur un couloir libre, aller et retour entiers et moto sans dégât. Détail : `docs/lieux/clichy.md`, section T669.
+
+## T669 (suite) : carte et porte en biais d'amsterdam
+
+- `carte.test.ts` : 4 cas rouges depuis l'ouverture (33 verts sur 8c72b552 et sur origin/main). La carte va jusqu'à y = 2 075, les noms du sud ne tenaient plus. Ouverture inchangée (tout le monde à l'écran) : un nom sans place, ou qu'un rond effaçait, va au plus proche libre au bout d'un trait (`placer`, côté 5), case gardée d'une image à l'autre. 33 verts, aussi dans une fusion jetable avec origin/main (06c24e2e : `lazare`, `garnier`). Vu à 844 × 390 et 568 × 320 (rendu logiciel). « Rue d'Amsterdam » est écrit deux fois (un nom dans chacune des fiches `amsterdam` et `clichy`).
+- `t550-portes` : mur invisible réel, porte fermée. La porte d'`amsterdam` est en biais : l'aire de `havre` finit à 0 m d'un côté de l'axe et à 3,45 m de l'autre ; le frein visait 3,45 et le coin de la voiture tapait avant. `shared/portes.ts` mesure le bord sur 1 m de chaque côté (seule porte changée, mesuré sur toutes). Le témoin sans frein de cette porte n'est qu'un choc de biais (7,7 m/s) : seuil 6 pour elle seule, 20 pour les autres.
