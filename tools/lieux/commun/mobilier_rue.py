@@ -92,7 +92,7 @@ def reverbere_loin(m):
 
 
 # T622, `style.mobilier_copies` du brouillon : (arguments de la pièce, modèles lointains, niveaux [[modèle, mètres], …, ['', portée]]) des pièces posées en copies
-COPIES_RUE = {'reverbere': ((True, False), (reverbere_loin,), [['reverbere-loin', 40], ['', 220]]), 'potelet': ((), (), [['', 40]]), 'borne': ((), (), [['', 60]]), 'corbeille': ((), (), [['', 50]])}
+COPIES_RUE = {'reverbere': ((True, False), (reverbere_loin,), [['reverbere-loin', 40], ['', 220]]), 'potelet': ((), (), [['', 40]]), 'borne': ((), (), [['', 60]]), 'corbeille': ((), (), [['', 50]]), 'banc': ((3.6,), (), [['', 60]])}
 
 
 def deux_roues(F):

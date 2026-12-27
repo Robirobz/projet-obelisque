@@ -33,6 +33,21 @@ describe("T617 : l'Arc de triomphe", () => {
     expect(Math.max(...haut.map(q => Math.abs(q.x - CX)))).toBeCloseTo(P2 + 1.5, 1);
     expect(Math.max(...S.filter(q => q.z < 5).map(q => Math.abs(q.x - CX)))).toBeCloseTo(P2 + 2.0 + 0.16, 1);
   });
+  // T683 : morceaux de l'atlas (arc_etoile_figures.ZONES, en texels de 1024) ; cotes lues sur photo (docs/details-etoile-photos.md §2).
+  // Sur le paquet v6 : architrave à 31,9 m, attique de 37,05 à 45,9 m (8,85 m pour une pièce de 7 : étirée d'un quart).
+  it('haut de l\'Arc aux cotes des photos : entablement de 33,3 à 41 m, attique à boucliers de 41 à 48 m, sans étirement', async () => {
+    const { tris } = await lu, morceau = ([x, y, l, h]) => tris.filter(T => T.every(q => q.u >= x / 1024 && q.u <= (x + l) / 1024 && q.v >= 1 - (y + h) / 1024 && q.v <= 1 - y / 1024));
+    const z = T => T.flatMap(t => t.map(q => q.z)), bornes = T => [Math.min(...z(T)), Math.max(...z(T))];
+    const architrave = bornes(morceau([768, 324, 256, 28])), frise = bornes(morceau([0, 352, 1024, 96])), attique = morceau([896, 448, 128, 196]);
+    expect(architrave[0]).toBeCloseTo(33.3, 2); expect(frise[0]).toBeCloseTo(34.9, 2); expect(frise[1]).toBeCloseTo(37.1, 2);
+    expect(bornes(attique)[0]).toBeCloseTo(41.0, 2); expect(bornes(attique)[1]).toBeCloseTo(48.0, 2);
+    // trente boucliers : chaque pièce (4,4 m sur 7) couvre 7 m de haut et 4,3 à 4,5 m de large
+    expect(attique.length).toBe(60);
+    for (const T of attique) { const l = Math.max(...T.map(q => Math.hypot(q.x - T[0].x, q.y - T[0].y))); expect(l).toBeGreaterThan(4.25); expect(l).toBeLessThan(4.5); }
+    // la saillie de la grande corniche finit sous 41 m ; au-dessus de l'attique, une bande de 1,54 m
+    const saillie = tris.flat().filter(q => Math.abs(q.y - CY) > L2 + 1.0);
+    expect(Math.min(...saillie.map(q => q.z))).toBeGreaterThan(38.7); expect(Math.max(...saillie.map(q => q.z))).toBeLessThan(41.0);
+  });
   it('les deux arches sont ouvertes : aucun triangle ne barre les passages sous les naissances', async () => {
     const { tris } = await lu;
     // grande arche le long de x, passage transversal le long de y : rien à moins de 0,3 m du nu des piles, sous 14 m

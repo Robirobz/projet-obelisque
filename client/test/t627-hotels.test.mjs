@@ -10,7 +10,8 @@ const fiche = JSON.parse(readFileSync(new URL('../../tools/lieux/etoile/fiche.js
 const [X0, Y0] = ST.repere, jeu = ([x, y]) => ({ x: X0 - y, y: Y0 + x }), AL = 23, AH = 46;
 const HOTELS = ST.volumes.find(v => v.genre === 'marechal').dans.map(jeu);
 // pièces de l'atlas, en mètres (facade_gare.py : Z0 = 28,5 ; zones_royale_facades.py : zinc de 43,9 à 45)
-const BAIE = [6, 7.8, 28.5, 31.5], CANNELE = [8, 8.8, 28.5, 31.5], ZINC = [-1, 99, 43.9, 45];
+// T683 : ardoise à lucarnes de 40,2 à 43,9, une lucarne par travée de 3,83 m
+const BAIE = [6, 7.8, 28.5, 31.5], CANNELE = [8, 8.8, 28.5, 31.5], ARDOISE = [-1, 99, 40.2, 43.9], TRAVEE = 23 / 6;
 const lu = charger('etoile').then(({ paquet: P }) => {
   const r = [];
   for (const m of P.mailles.filter(m => /etoile-murs/.test(m.nom))) {
@@ -24,11 +25,23 @@ const pres = (h, d) => T => T.every(q => Math.hypot(q.x - h.x, q.y - h.y) < d);
 
 describe("T627 : les hôtels des Maréchaux sur l'atlas des façades", () => {
   it('quatorze hôtels au relevé de la fiche', () => { expect(HOTELS.length).toBe(14); });
-  // le paquet ne garde pas les pans qu'on ne voit de nulle part : trois au moins par hôtel (mesuré : 48 pans sur 56)
-  it('chaque hôtel a ses pans de zinc, du pied de la balustrade (16 m) au faîte (18,4 m)', async () => {
-    const zinc = (await lu).murs.filter(dans(ZINC)).filter(T => Math.max(...T.map(q => q.z)) > 18.39 && Math.min(...T.map(q => q.z)) < 16.01);
-    expect(zinc.length).toBeGreaterThanOrEqual(HOTELS.length * 3 * 2); expect(zinc.length).toBeLessThanOrEqual(HOTELS.length * 4 * 2);
-    for (const h of HOTELS) expect(zinc.filter(T => T.some(q => Math.hypot(q.x - h.x, q.y - h.y) < 30)).length).toBeGreaterThanOrEqual(6);
+  // T683 (photos de l'anneau, docs/details-etoile-photos.md §3) : haut comble d'ardoise à lucarnes à la place de la balustrade et du zinc bas.
+  // Le paquet ne garde pas les pans qu'on ne voit de nulle part : trois côtés au moins par hôtel. Sur le paquet v6 : aucun brisis, 16 à 18,4 m de zinc.
+  it("chaque hôtel a son brisis d'ardoise, du dessus de la corniche (15 m) à 18,9 m, par morceaux d'une à six lucarnes, et plus de balustrade", async () => {
+    const { murs } = await lu, brisis = murs.filter(dans(ARDOISE)).filter(T => Math.max(...T.map(q => q.z)) > 18.89 && Math.min(...T.map(q => q.z)) < 15.01);
+    expect(brisis.length).toBeGreaterThanOrEqual(HOTELS.length * 3 * 2);
+    for (const h of HOTELS) {
+      const B = brisis.filter(T => T.some(q => Math.hypot(q.x - h.x, q.y - h.y) < 30)); expect(B.length).toBeGreaterThanOrEqual(6);
+      // un morceau couvre un nombre entier de travées de l'atlas (une lucarne chacune), six au plus : lu sur le triangle qui tient son
+      // bord bas (deux sommets à 15 m) ; chaque hôtel montre au moins douze lucarnes
+      const L = B.filter(T => T.filter(q => q.z < 15.01).length === 2).map(T => (Math.max(...T.map(q => q.u)) - Math.min(...T.map(q => q.u))) / TRAVEE);
+      expect(L.length).toBe(B.length / 2);
+      for (const l of L) { expect(Math.abs(l - Math.round(l))).toBeLessThan(0.02); expect(Math.round(l)).toBeGreaterThanOrEqual(1); expect(Math.round(l)).toBeLessThanOrEqual(6); }
+      expect(L.reduce((n, l) => n + Math.round(l), 0)).toBeGreaterThanOrEqual(12);
+    }
+    // entre la corniche et 16,2 m, il n'y a plus que le brisis : balustres et dés sont ôtés (le comble fait 5 m sur 20, un quart)
+    const reste = murs.filter(T => HOTELS.some(h => pres(h, 26)(T)) && Math.min(...T.map(q => q.z)) > 14.99 && Math.max(...T.map(q => q.z)) < 16.2);
+    expect(reste.length).toBe(0);
   });
   it("chaque hôtel a ses portes-fenêtres à imposte au rez-de-chaussée (0 à 4,2 m) et ses pilastres cannelés sur deux étages", async () => {
     const { murs } = await lu, portes = murs.filter(dans(BAIE)).filter(T => Math.max(...T.map(q => q.z)) < 4.21), pilastres = murs.filter(dans(CANNELE)).filter(T => Math.min(...T.map(q => q.z)) > 5.4 && Math.max(...T.map(q => q.z)) < 14.31);

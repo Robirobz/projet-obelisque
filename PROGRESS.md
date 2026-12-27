@@ -7747,6 +7747,17 @@ Une seule porte, `champs` → `rondpoint` à x -600 ; `rondpoint` → `elysees` 
 - **Deux tours** (`etoile`, `georgev`, deux fois) : mêmes octets (sha256 2801cfd7… et 02b41ca7…).
 - **Non fait, non vérifié** : aucun essai montré en échec sur les anciens paquets, sauf le témoin de la barrière ; l'arrêt à x -2069,7 dans l'axe ; gros plans (couture du sol, Arc lointain de près) ; teinte de l'Arc à la porte de `georgev` ; aucune suite de rendu, vitest entier non lancé (GitHub seul) ; rien sur iPhone.
 
+## T683 (27 déc. 2026) : Étoile, sous l'Arc à pied, proportions de l'Arc, ceinture d'arbres, combles (etoile v7, georgev v8)
+
+- **Départ** : relevés copiés, `georgev` v7 et `etoile` v6 rebâtis à l'octet (sha256 02b41ca7… et 2801cfd7…).
+- **B987** : l'arrêt à x -2069,7 venait de deux voitures garées en travers de l'axe (lignes `garees_lignes` de l'anneau, à 54 m du centre, sommets sur les quatre axes). Lignes ôtées, six au bord extérieur de l'anneau entre les axes. Exception `vie-autos` pour `etoile` (cinquième de l'Arc sans voiture).
+- **Arc** : `arc_etoile.py`, `Z_MUR` 31,9 (haut des écoinçons, inchangé), `Z_ARCHI` 33,3, `Z_CORNICHE` 41, `Z_ATTIQUE` 48 ; pierre (207, 203, 194).
+- **Hôtels** : `hittorff.py`, ton 1, plus de balustrade, `comble` refait (brisis d'ardoise à lucarnes peintes, terrasson, souches). Le ton 4 de l'atlas n'est pas libre (pièces de `facade_gare`) : pris d'abord, il posait des morceaux de baie sur les murs ; `t632-hotels` l'a vu (434 triangles dans la pièce BAIE pour 426 portes).
+- **Ceinture** : `Etoile.arbres` (rangs de 94 et 103 m du relevé, un sur cinq au-delà : 82 → 141 arbres), `Etoile.peindre_sol` (bande stabilisée), `mobilier_copies` `reverbere` et `banc`, barreaux des grilles en copies, `Croisee.PAS_BARRIERE`.
+- **Piège** : `arbres_releve` ne donne un solide qu'aux troncs du sol jouable du plan ; l'aire le déborde aux bouts d'avenue (trois troncs traversables, `marche-corps`). Autre : une hauteur de 30 m au relevé donnait une échelle de 1,53 (`arbres_haut` la borne à 1,2).
+- **Mesuré** : `etoile` 1 729 640 octets, 55 011 triangles au pire, 30 appels ; `georgev` 1 500 540 octets, 52 950 triangles au pire, 35 appels. Détail : `docs/lieux/etoile.md`, `docs/lieux/georgev.md`.
+- **Non fait, non vérifié** : aucune suite de rendu (pas d'accord du propriétaire), vitest entier non lancé (GitHub seul) ; essais non rejoués sur les anciens paquets ; l'Arc lointain non regardé depuis `georgev` ; ni nuit, ni temps d'image, ni iPhone.
+
 ## T684 — La porte des Champs vers le Rond-Point prend trottoirs et promenades (`champs` v9, `rondpoint` v6 ; 27 déc., builder-visual, branche `claude/dazzling-shannon-8m43oy`)
 
 - **Largeur** : 77 m, y -40 à 37 (`rondpoint`, `style.porte_large`), lue au relevé : axe de la chaussée y -1,4, promenades d'axes y -24,0 et 22,3, rangées d'arbres extérieures vers y -38 et 34. La fiche du Rond-Point la donne aux deux constructeurs (`Champs.porte_ouest`, `RondPoint.porte_large`) : haie et bacs ôtés côté `champs`, muret ôté et boîte de porte élargie côté `rondpoint`, barrières des deux côtés (`raccord.barriere_large`, 884 triangles chacune).
