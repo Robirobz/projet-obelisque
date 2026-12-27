@@ -14,5 +14,6 @@ export const EXCEPTIONS = [
   { zone: 'madeleine', regle: 'raccord', max: 50, raison: 'maison d\'angle de l\'ouest (443 à 455), quatre étages au relevé, sous le faîte moyen du lointain : un seul mur commun ici, 3 % quand la rue était dans le même lieu' },
   { zone: 'rondpoint', regle: 'raccord', max: 100, raison: 'T618 : les îlots de `rondpoint-loin` (x -900 à -782, et -900 à -700 au sud), tirés tels quels de la ville lointaine pour que rien ne change vu de la place, ne suivent pas les fronts du relevé (5,25 m en plan, 9,1 m au faîte, 12 tronçons sur 12) ; ils sont à plus de 330 m quand le lieu les remplace. B936' },
   { zone: 'georgev', regle: 'vie-autos', max: 1, raison: 'T624, comme `elysees` (T619, propriétaire) : l\'avenue n\'a pas de stationnement ; les voitures garées sont dans les rues de côté, la dernière (rues Balzac et Galilée) à 311 m de la porte, aucune au-delà' },
+  { zone: 'rondpoint', regle: 'budget-appels', max: 41, raison: 'T685, accord du propriétaire, 27 déc. (46 appels au plus par lieu pour cette PR) : la barrière `porte-elysees` et les six maillages `loin-elysees-*` de la porte ouest, cachés dès qu\'`elysees` se montre' },
   { zone: 'elysees', regle: 'vie-autos', max: 1, raison: 'T619 (propriétaire) : l\'avenue n\'a pas de stationnement ; huit voitures garées dans les rues de côté seulement, la première à 158 m de la porte' },
 ];

@@ -1,9 +1,8 @@
 {
-  "//": "Champs-Élysées, avenue basse (T613, docs/details-elysees.md). Tenu à la main dans son repère : y le long de l'avenue vers l'Étoile (ouest), x vers le nord. Au raccord : `parent` rondpoint, `fermeture` barriere, `porte` -2.",
-  "horsJeu": "raccord à rondpoint (parent) non fait",
+  "//": "Champs-Élysées, avenue basse (T613, docs/details-elysees.md). Tenu à la main dans son repère : y le long de l'avenue vers l'Étoile (ouest), x vers le nord.",
   "rang": 21,
   "paquet": {
-    "version": 9,
+    "version": 10,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -848,13 +847,69 @@
         0.04,
         -0.1
       ],
-      "sel": 3
+      "sel": 3,
+      "repli": {
+        "nom": "rondpoint",
+        "sol": [
+          400,
+          0
+        ],
+        "vue": {
+          "x": [
+            -1003,
+            -1040,
+            -1100,
+            -1180,
+            -1300,
+            -1440
+          ],
+          "y": [
+            -31,
+            -3,
+            25
+          ],
+          "caps": [
+            -14,
+            0,
+            14
+          ],
+          "pixels": 12,
+          "pres": 20,
+          "plafond": 4000,
+          "sans": [
+            "rondpoint-peinture",
+            "rondpoint-eau",
+            "rondpoint-jet",
+            "rondpoint-boutiques-verre",
+            "du-voisin"
+          ],
+          "fondre": [
+            [
+              "mur-ombre",
+              "mur-dos"
+            ]
+          ],
+          "modeles": [
+            [
+              "platane-loin",
+              "platanes"
+            ]
+          ],
+          "k": 6,
+          "k_sol": 6,
+          "sol_plat": true
+        }
+      },
+      "barriere": [
+        -33.7,
+        35.9
+      ]
     }
   },
   "catalogue": {
     "octetsMax": 2097152,
-    "fermeture": "grille",
-    "porte": -1,
+    "fermeture": "barriere",
+    "porte": -2,
     "proto": 10,
     "x": -1000.0,
     "y": -3.0,
@@ -991,7 +1046,17 @@
         ]
       ]
     },
-    "remplace": [],
+    "remplace": [
+      "rondpoint-loin",
+      "rondpoint-massifs",
+      "rondpoint-chaussee",
+      "zone-rondpoint-loin-elysees-mur",
+      "zone-rondpoint-loin-elysees-mur-dos",
+      "zone-rondpoint-loin-elysees-volumes",
+      "zone-rondpoint-loin-elysees-boutique-ombre",
+      "zone-rondpoint-loin-elysees-feuilles",
+      "zone-rondpoint-loin-elysees-sol"
+    ],
     "voile": [
       {
         "recul": 120,
@@ -1020,6 +1085,15 @@
         ]
       }
     ],
-    "sansPlace": 180
+    "sansPlace": 480,
+    "parent": "rondpoint",
+    "repli": [
+      "repli-mur",
+      "repli-mur-dos",
+      "repli-volumes",
+      "repli-boutique-ombre",
+      "repli-feuilles",
+      "repli-sol"
+    ]
   }
 }

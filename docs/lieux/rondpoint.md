@@ -49,7 +49,7 @@ Cotes, commerces, œuvres : `docs/details-rondpoint.md`. Enfant de `champs` (por
 1. **`champs` se ferme** au bord ouest : bacs solides à x -600,7 en travers de l'avenue. Il faut les ôter et poser `porte-rondpoint` ; il est plein (59 983 triangles sur 60 000, 39 appels) : retirer d'abord environ 3 000 triangles.
 2. **Vue lointaine** du Rond-Point dans `champs` (`loin-rondpoint`) et de `champs` ici (`repli`, `remplace`) : aucune. `champs-loin` garde 13 sommets dans l'aire (le bord x -606 de ses trottoirs, un coin du Grand Palais lointain vers (-680 ; -110)) : à voir alors.
 3. **Appels de dessin vers la place avec `champs` dessiné à côté** : à mesurer dans la chaîne (plafond 150) ; si c'est trop, `ecran` ou un `sansPlace` au-delà de l'aire.
-4. **Bout ouest** : derrière la haie, l'horizon peint seul tant que `elysees` n'est pas chaîné.
+4. **Bout ouest** : fait par T685 (plus bas).
 5. **Serveur** : `proto` 10, à redéployer à la main à l'ouverture.
 
 ## Limites
@@ -66,3 +66,10 @@ Façades, théâtre et enseignes sans photo ; luminaires des bassins non dessin�
 - 1 898 656 octets, 49 320 triangles au pire, 34 appels. Vers la place avec `champs` à côté : 112 appels et 223 557 triangles au plus sur quatre vues (rendu logiciel). `sansPlace` 410 gardé.
 - Ordre de construction : `rondpoint`, `champs`, `rondpoint`, `champs` ; deux tours rendent les mêmes octets. Essai : `t680-raccord.test.mjs`. Détail et défauts vus : `PROGRESS.md`, « T680 — La porte ».
 
+## T685, la porte d'`elysees` (27 déc.), paquet v6
+
+- **Porte à x -1000, d'un mur à l'autre de l'avenue** (y -36,7 à 32,9, la largeur de l'aire d'`elysees`, lue dans sa fiche) : chaussée et les deux trottoirs. Une boîte de l'aire va jusqu'à la porte (le plan s'arrêtait à 6 m du bord du cadre : ses cases y sont rendues jouables, sinon arbres et réverbères y restaient sans solide). Le bac à haie qui barrait le bord est ôté ; il en reste 2,3 m contre la façade sud, là où l'aire du Rond-Point est plus large que celle de l'avenue (un ressaut, donc un arrêt : il a son dessin).
+- **`porte-elysees`** (1 300 triangles, x -1000,45) et **`loin-elysees-*`**, six maillages, 3 572 triangles tirés du paquet d'`elysees` (`style.raccord_ouest`, `raccord_loin.py`, clef `vue`) : façades au soleil et dos au soleil, volumes (troncs cuits), vitrines à l'ombre, le rideau de platanes taillés (670 triangles, ceux du vrai), le sol sans sa peinture.
+- **Mesures** (`node test/lieu.mjs`) : 2 079 644 octets (1 554 219 téléchargés), 54 278 triangles au pire, 41 appels : exception bornée à 41 dans `exceptions.mjs` (accord du propriétaire, 27 déc. : 46 au plus pour cette PR). **Il reste 17 508 octets** sous `octetsMax`.
+- **Vues** (une sonde, rendu logiciel) : porte fermée 46 à 55 appels et 71 360 à 81 771 triangles ; ouverte 59 à 63 appels, 98 467 à 103 229 triangles.
+- Ordre de construction : `rondpoint`, `elysees`, `rondpoint` (chacun lit le paquet de l'autre) ; `elysees` rebâti ensuite rend les mêmes octets. Essai : `t685-raccord.test.mjs`. Détail : `PROGRESS.md`, « T685 ».

@@ -12,7 +12,9 @@ import boutiques_rondpoint  # noqa: F401  (ses commerces entrent dans `BOUTIQUES
 import brouillon as B
 import caches as CA
 import facades as FC
+import fiches
 import raccord as RA
+import raccord_loin as RL
 import rondpoint_jardin as JA
 import rondpoint_theatre as TH
 import sol_lieu as SL
@@ -108,8 +110,22 @@ class RondPoint(B.Brouillon):
 
     def _bacs(self, a, b, n):
         """Ce qui barre une rue au bord du cadre : un seul bac et sa haie sur toute la longueur (408 bacs de 3 m coûtaient 9 000 triangles)."""
-        L = math.dist(a, b); F, s, _ = self.boite(math.atan2(b[1] - a[1], b[0] - a[0]) - math.pi / 2)((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
-        F.bloc(-0.45, -L / 2, 0.45, L / 2, 0, 0.72, (186, 180, 168), 'oe' if L > 2 else 'hsnoe'); F.bloc(-0.36, -L / 2, 0.36, L / 2, 0.72, 1.45, (70, 104, 54), 'hoe' if L > 2 else 'hsnoe'); s(0.0, 0.0, 0.45, L / 2, 'zone-jardiniere', 1.5)
+        X, y0, y1 = self.porte_ouest(); ouest = max(a[0], b[0]) < X + 12
+        if ouest and max(a[0], b[0]) < X: return                                  # T685 : la porte d'`elysees`, d'un mur à l'autre de l'avenue
+        L = math.dist(a, b); F, s, _ = self.boite(math.atan2(b[1] - a[1], b[0] - a[0]) - math.pi / 2)((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); court = L <= 2 or ouest
+        F.bloc(-0.45, -L / 2, 0.45, L / 2, 0, 0.72, (186, 180, 168), 'hsnoe' if court else 'oe'); F.bloc(-0.36, -L / 2, 0.36, L / 2, 0.72, 1.45, (70, 104, 54), 'hsnoe' if court else 'hoe'); s(0.0, 0.0, 0.45, L / 2, 'zone-jardiniere', 1.5)
+
+    def porte_ouest(self):
+        """T685 : la porte d'`elysees` dans le bord ouest : son x, et les y entre lesquels l'aire d'`elysees` la touche (chaussée et trottoirs)."""
+        c = fiches.fiches()['elysees']['catalogue']; B = [b for b in c['aire'] if len(b) == 4 and b[0] + b[2] > c['x'] + 2]
+        return c['x'], min(b[1] - b[3] for b in B), max(b[1] + b[3] for b in B)
+
+    def vers_elysees(self, mailles, textures, mats, copies):
+        """T685 : le raccord à `elysees`, d'un mur à l'autre de l'avenue. La barrière est 0,45 m passé la porte et, tant qu'`elysees` n'est pas là,
+        ses triangles mêmes, vus du rond-point, tiennent sa place (`loin-elysees-*`, décrits par `style.raccord_ouest`, `raccord_loin.py`)."""
+        X, y0, y1 = self.porte_ouest(); F = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4)
+        RA.barriere(Repere(F, X - 0.45, (y0 + y1) / 2, math.pi / 2), (y0 - y1) / 2, (y1 - y0) / 2, 0.0); mailles.append(dict(nom='porte-elysees', mat='vcFlat', m=F, plans=1))
+        r = self.st['raccord_ouest']; RL.raccorder(self, mailles, textures, mats, r['nom'], r['nom'], 'loin-' + r['nom'], 1, r, copies)
 
     PIXELS = 24
 
@@ -125,6 +141,7 @@ class RondPoint(B.Brouillon):
         poses += [(px, py, a, self.PIXELS) for px in (x - 150, x - 200, x - 270, x - 350) for py in (y - 60, y - 8, y + 35, y + 85) for a in (-40, -20, 0, 20, 40)]
         n = VL.poser(mailles, textures, mats, 'champs', 'repli', poses, k=4, sans=('champs-peinture', 'champs-eau', 'champs-jet'), zone=(x - 130, -230, -100, 140), sol=(x, -100), k_sol=6, modeles=[('tronc-loin', 'i-tronc')])
         copies.append(VL.arbres_loin('champs', 'houppiers', 'repli-arbres')); print('vue lointaine de champs : %d triangles' % n)
+        self.vers_elysees(mailles, textures, mats, copies)
 
     def rendre(self):
         sim, vie, mailles, *reste = super().rendre()
@@ -146,6 +163,8 @@ class RondPoint(B.Brouillon):
         x, y, g = self.s['x'], self.s['y'], self.s['gorge']
         for b in self.aire: b[2] = min(b[2], x - 6.0)                           # un seul bord du côté de `champs` ; on n'en sort que par la porte
         self.aire.append([x - 15.0, y - g, x + 3.0, y + g])                      # jusqu'à la porte, 3 m dans `champs`
+        X, y0, y1 = self.porte_ouest(); self.aire.append([X, y0, X + 9.5, y1])   # T685 : jusqu'à la porte d'`elysees`, à sa largeur (pas de ressaut pour qui longe le mur)
+        self.p.jouable |= self.p.libre & self.p.masque([[(X, y0), (X + 9.5, y0), (X + 9.5, y1), (X, y1)]])      # le plan s'arrêtait à 6 m du bord : arbres et réverbères y étaient sans solide
         for px, py, e in self.st.get('rues_etroites', []):                        # T625 : une rue en biais dans une boîte droite : la boîte entrait de 1,1 m dans ses fronts
             for b in self.aire:
                 if b[0] < px < b[2] and b[1] < py < b[3] and b[2] - b[0] < 14: b[0] += e; b[2] -= e

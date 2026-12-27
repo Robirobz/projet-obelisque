@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 9,
+  "version": 10,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -845,8 +845,64 @@
     0.04,
     -0.1
    ],
-   "sel": 3
+   "sel": 3,
+   "repli": {
+    "nom": "rondpoint",
+    "sol": [
+     400,
+     0
+    ],
+    "vue": {
+     "x": [
+      -1003,
+      -1040,
+      -1100,
+      -1180,
+      -1300,
+      -1440
+     ],
+     "y": [
+      -31,
+      -3,
+      25
+     ],
+     "caps": [
+      -14,
+      0,
+      14
+     ],
+     "pixels": 12,
+     "pres": 20,
+     "plafond": 4000,
+     "sans": [
+      "rondpoint-peinture",
+      "rondpoint-eau",
+      "rondpoint-jet",
+      "rondpoint-boutiques-verre",
+      "du-voisin"
+     ],
+     "fondre": [
+      [
+       "mur-ombre",
+       "mur-dos"
+      ]
+     ],
+     "modeles": [
+      [
+       "platane-loin",
+       "platanes"
+      ]
+     ],
+     "k": 6,
+     "k_sol": 6,
+     "sol_plat": true
+    }
+   },
+   "barriere": [
+    -33.7,
+    35.9
+   ]
   }
  },
- "sha256": "4ec7b7f4c770610aaebf5177fcb1e5d4d9792f3eebab36c34d4fcd7e089d3542"
+ "sha256": "396adf4d7621512b33b6fbed47cd17faf7125e1eeb959fc64deb0c28eed44027"
 }
