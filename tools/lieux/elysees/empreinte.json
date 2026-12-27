@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 6,
+  "version": 7,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -169,6 +169,12 @@
      259,
      36.2,
      279
+    ],
+    [
+     -34.1,
+     366.5,
+     -30.7,
+     377.0
     ]
    ],
    "bordures_depuis": [
@@ -787,8 +793,17 @@
     15.1,
     1.0
    ],
-   "barrieres_copies": true
+   "barrieres_copies": true,
+   "pied": [
+    0.3,
+    1.8
+   ],
+   "ombre_chaude": [
+    0.07,
+    0.01,
+    -0.07
+   ]
   }
  },
- "sha256": "6a673e85d7e4a0e2303e83e50bd4967bb2328e90c60ce5961004269eb2abef9c"
+ "sha256": "8f2064228dd8a21cdc8d8715c9d30830cc0266d709f57dc816fe3e7527eb49d2"
 }

@@ -504,6 +504,12 @@ class Brouillon:
             # le soleil perce aussi au pied des arbres que les immeubles ombrent, plus faible
             Fe.ombre *= 1 - 0.5 * np.asarray(sous.filter(ImageFilter.GaussianBlur(2)), float) / 255 * np.roll(trou, 37, 0)
         Fe.ombre = np.maximum(Fe.ombre, np.asarray(im.filter(ImageFilter.GaussianBlur(1.6)), float) / 255 * np.clip(taches, 0, 1)); Fe.ombres_mobilier(self.ombres)
+        if 'pied' in self.st:                                                     # T626, `style.pied` [force, mètres] : l'ombre de contact au pied des fronts, au soleil comme à l'ombre
+            f, m = self.st['pied']; e = math.dist(Fe.px(0, 0, 2), Fe.px(0, 1, 2)); im = Image.new('L', (Fe.W * 2, Fe.H * 2), 0); dr = ImageDraw.Draw(im)
+            for c, _ in self.ombres_poly: dr.polygon([Fe.px(x, y, 2) for x, y in c], fill=255)
+            Fe.ombre = np.maximum(Fe.ombre, f * np.clip(np.asarray(im.filter(ImageFilter.GaussianBlur(m * e / 2)).resize((Fe.W, Fe.H), Image.BOX), float) / 255 * 2, 0, 1))
+        # T626, `style.ombre_chaude` [r, v, b] : sans couvert, le sol à l'ombre des arbres et des fronts reçoit la même chaleur (il tirait au gris bleu sur les dalles, au lilas sur l'enrobé)
+        if 'ombre_chaude' in self.st and not self.st.get('couvert'): Fe.rgb *= 1 + (gris(np.clip(Fe.ombre, 0, 1), 1.5) * np.where(ch, 0.6, 1.0) * self.seuil(Fe))[..., None] * np.array(self.st['ombre_chaude'])
         if self.st.get('couvert'): Fe.rgb *= 1 + (gris(np.clip(Fe.ombre, 0, 1), 5) * np.where(ch, 0.6, 1.0) * self.seuil(Fe))[..., None] * np.array([0.13, 0.03, -0.12])
         if not rue_: Fe.rgb *= 1 + (gris(np.clip(Fe.ombre, 0, 1), 7) * ~ch)[..., None] * np.array([0.09, 0.02, -0.12])
         Fe.ombre = np.round(np.clip(Fe.ombre, 0, 1) * 24) / 24; Fe.ombre[~util] = 0; Fe.rgb[~util] = 128

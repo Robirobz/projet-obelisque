@@ -7562,3 +7562,9 @@ Paquet `elysees` v2 : 36 fronts à leur hauteur, rez-de-chaussée de 5,6 m, 42 c
 - `commun/brouillon.py` : `style.mobilier_copies` (pièces de `mobilier_rue.COPIES_RUE` posées en copies, modèle ombré au cap des copies), `blocs_mobilier`, `blocs_volumes` ; sans ces clefs, rien ne change (`tronchet` identique à l'octet). `commun/mobilier_rue.py` : `reverbere_loin`, `COPIES_RUE`.
 - `test/lieu.mjs` compte les maillages fixes en entier quelle que soit leur `portee` : seuls les lots de copies à niveaux baissent le compte au pire.
 - Pas fait : teinte des ombres, B937, B938, barrières et terrasses en copies. Aucune suite de rendu ; vitest entier non lancé.
+
+## T626 (27 déc. 2026) : Champs-Élysées, barrières en copies, ombres tièdes, sansPlace (elysees v7, inachevée)
+- Détail et mesures : `docs/lieux/elysees.md`, « T626 ». 53 619 → 52 839 triangles au pire, 29 appels, 1 371 880 octets.
+- `commun/fermetures.py` : `barriere_copie`, `fermer(..., copie=)` ; `commun/brouillon.py` : `style.barrieres_copies`, `style.pied`, `style.ombre_chaude`. Sans ces clefs, rien ne change.
+- Fiche : `sansPlace` 180, une boîte d'aire au front en retrait du sud (B937 : 5 cases → 1, exception à 1).
+- Pas fait : hôtel de la Païva (côté sud, front bas de y 68,1 à 85,2 du lieu), B938, B944. Aucune suite de rendu ; vitest entier non lancé.
