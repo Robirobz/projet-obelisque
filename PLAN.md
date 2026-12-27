@@ -30,7 +30,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T627 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places, one after the other): `docs/lieux/maubeuge.md` | doing | orchestrator | Branch `claude/charming-gauss-d1gxvh`. Flat, cars, no Invader, Lariboisière finished, no train |
 | T651 | `fayette`: fiche, pack; volumes, façades, link | doing | builder | T627. v2, step 2 done (off game, `fayette.md`): lanes, ground, IGN heights; 1.18 MB, 18.2k tri, 21 calls; left: façades (B942, B943), life, link |
 | T650 | Server beyond 2,000 m (B913): `PORTEE_M` 3,500 (positions, climbs), `ZONES_PROTO` 9; Maubeuge fiches need `proto: 9`. Remains: redeploy the server once the places are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T627 |
-| T652 | `peletier`: first pack, `horsJeu` (`docs/lieux/peletier.md`); left: facades, stand-ins | review | builder | T627 |
+| T652 | `peletier` v2, `horsJeu` (`docs/lieux/peletier.md`): step 2 done; left: facades, notables, life, stand-ins, B950, B951 | review | builder | T627 |
 | T653 | `maubeuge1`: same steps | doing | builder | T627 |
 | T654 | then T655, T656: `maubeuge2` to `maubeuge4` | todo | builder-visual | T653 |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
@@ -228,6 +228,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B909 | (T581) `havre`: mansards with round windows south of it; free 1,500 triangles first | todo |
 | B870 | (T490) Louvre notables marked B870 in `tools/lieux/*/notables.json`: Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
 | B818 | (T481) Bassins des Tuileries, bandes de solides qui se chevauchent : un corps posé dedans (ballon, à vérifier) reste debout sur l'eau | todo |
+| B950 | `peletier`: two fronts off their BD TOPO floors (rows 19, 20), try `fronts_par_immeuble` | todo |
 
 ## For later: multiplayer and server deployment
 

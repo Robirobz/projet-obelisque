@@ -111,6 +111,8 @@ Le code et les visuels faits dans ce dépôt sont sous licence MIT (`LICENSE`). 
 
 **Boulevard Haussmann vers l'ouest et place Saint-Augustin (T454, T470)** — hauteurs des immeubles et des monuments : © IGN, BD TOPO®, Licence Ouverte 2.0 (https://geoservices.ign.fr/bdtopo) ; le relevé brut n'est pas versionné.
 
+**Rue Le Peletier et suite de la rue La Fayette (T652)** — hauteurs des immeubles : © IGN, BD TOPO®, Licence Ouverte 2.0 (https://geoservices.ign.fr/bdtopo) ; le relevé brut n'est pas versionné.
+
 **Écorce des arbres (T302)** — relief tiré de la photo « Bark Brown 02 » de Rob Tuytel, Poly Haven (https://polyhaven.com/a/bark_brown_02), CC0 1.0 : `tools/arbres/ecorce.py` → `client/src/decor/ecorce-data.ts` ; la photo d'origine n'est pas dans le dépôt. Écorce des platanes de la rue Royale : photo « Bark Platanus » de Dimitrios Savva, Poly Haven (https://polyhaven.com/a/bark_platanus), CC0 1.0 : `tools/map/zones_royale_platanes.py` → paquet `client/public/zones/royale-v13.txt` ; photo d'origine hors dépôt.
 
 **Photos de référence** — des photos libres de Panoramax (Licence Ouverte 2.0, CC BY-SA 4.0) et de Wikimedia Commons ont été regardées pour dessiner les lieux ; aucune n'est copiée, ni dans le dépôt ni dans le jeu. Sources, lieu par lieu : `docs/details-concorde.md`, `docs/details-royale-tuileries.md`, `docs/details-haussmann.md`, `docs/details-augustin.md`, `docs/details-louvre-*.md`, `docs/details-rivoli-commerces.md`.

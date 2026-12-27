@@ -8,6 +8,7 @@ import numpy as np
 
 import brouillon as B
 import bulle as BU
+import contresens as CS
 import facades as FC
 import facade_gare as FG
 import gare as GA
@@ -83,13 +84,14 @@ class Croisee(B.Brouillon):
         def toit(h, w0, w1, z0, z1, mur, ton):
             for w in (w0, w1): face([(-h, w, z0), (h, w, z0), (0, w, z1)], mur)
             for u in (-h, h): face([(u, w0, z0), (u, w1, z0), (0, w1, z1), (0, w0, z1)], ton)
-        pierre, ombre, sombre, zinc = (216, 204, 180), (176, 164, 142), (86, 74, 64), (132, 138, 146)
-        bloc(-18, 18, 6, 56, 0, 11, pierre); bloc(-10, 10, 6, 54, 11, 16, pierre); toit(10, 6, 54, 16, 20, pierre, zinc)
-        bloc(-10, 10, 0, 6, 0, 1.2, ombre); bloc(-10, 10, 0, 6, 12, 14, pierre); toit(10, 0, 6, 14, 18.2, pierre, zinc)
-        for u in (-8.4, -2.9, 2.9, 8.4): bloc(u - 0.8, u + 0.8, 0.6, 2.2, 1.2, 12, pierre)
-        bloc(-2.2, 2.2, 5.6, 6, 1.2, 8, sombre)
-        for u, z in ((-9.6, 14), (0, 18.2), (9.6, 14)): bloc(u - 0.5, u + 0.5, 0.2, 1.2, z, z + 2.6, ombre)
-        bloc(-3, 3, 56, 62, 0, 24, pierre); toit(3, 56, 62, 24, 27, pierre, zinc)
+        # T652, étape 2 : pierre et zinc du relevé (`details-fayette.md`), l'église lisait blanche au bout de la rue
+        pierre, ombre, sombre, zinc = (204, 182, 154), (160, 142, 120), (86, 74, 64), (115, 123, 131)
+        if 'rue' in v:
+            # le sol s'arrêtait au cadre (une bande claire au pied de l'église) : la rue qui y mène et la rue en travers du portail,
+            # d'un seul ton d'enrobé, sous le niveau du sol du lieu (rien ne se recouvre à plat). `rue` [demi-largeur, longueur]
+            d, l = v['rue']; enrobe = (88, 84, 86)
+            def vers(pts, ton, n): self.V.plan([P(*q) for q in pts], ton, n)
+            vers([(-d, -l, -0.05), (d, -l, -0.05), (d, 0, -0.05), (-d, 0, -0.05)], enrobe, (0, 0, 1)); vers([(-40, -14, -0.06), (40, -14, -0.06), (40, 0.5, -0.06), (-40, 0.5, -0.06)], enrobe, (0, 0, 1))
 
     def v_voisin(self, v):
         """Grand volume que dessine le lieu voisin : ici, son ombre seule (T402)."""
@@ -148,6 +150,8 @@ class Croisee(B.Brouillon):
         for x, y in self.st.get('kiosques', []):
             if self.ok(x, y, 1.6): self.R.kiosque(x, y); self.prendre(x, y, 3.0); self.ombre(x, y, 1.4, 1.4, 3.2, 0.7)
         super().meubler_rue()
+        # T652 : double sens cyclable d'une rue tournée (après le mobilier, qui lit les passages dans `traits`)
+        for q in self.st.get('contresens', []): self.traits += CS.traits(self.p, q, self.passages)
 
     def _matieres(self, mailles, textures, mats, copies):
         """T453 : les vitres à reflet, leurs ouvrants et les œuvres vus de près, et les baies peintes que seul le lieu voisin reprend (voisin.py)."""
@@ -197,7 +201,7 @@ class Croisee(B.Brouillon):
     def peindre_sol(self):
         """T388 : au pas de 0,46 m, le grain de l'enrobé peint texel par texel devenait de grandes taches sombres : il ne reste ici que son usure
         lente, le grain fin vient du shader. Puis caniveaux, et calepinage des cours (`calepins` [[x, y, demi-largeur, demi-profondeur, degrés, pas]])."""
-        super().peindre_sol(); p, Fe = self.p, self.Fe; ch, util = Fe.lire(p, p.chaussee), Fe.rgb[..., 0] != 128
+        pr, self.profil = self.profil, None; super().peindre_sol(); self.profil = pr; p, Fe = self.p, self.Fe; ch, util = Fe.lire(p, p.chaussee), Fe.rgb[..., 0] != 128
         def lisse(a, k):
             g = np.exp(-0.5 * (np.arange(-int(3 * k + 1), int(3 * k + 2)) / k) ** 2); g /= g.sum()
             for axe in (0, 1): a = np.apply_along_axis(np.convolve, axe, np.asarray(a, float), g, 'same')
@@ -211,6 +215,9 @@ class Croisee(B.Brouillon):
         for x, y, hw, hh, rot, pas in self.st.get('calepins', []):
             c, s = math.cos(math.radians(rot)), math.sin(math.radians(rot)); u, v = (Fe.x - x) * c + (Fe.y - y) * s, (Fe.y - y) * c - (Fe.x - x) * s
             b = (abs(u) < hw) & (abs(v) < hh) & ~ch & util; bande = ((u % pas) < 0.6) | ((v % pas) < 0.6); Fe.rgb[b] *= np.array([0.86, 0.895, 0.975]); Fe.rgb[b & bande] *= np.array([0.86, 0.86, 0.87]); Fe.rgb[b & ~bande & ((np.floor(u / pas) + np.floor(v / pas)) % 2 == 0)] *= np.array([1.05, 1.03, 0.98])
+        # T652 : l'usure du profil vient après le lissage ci-dessus, qui n'en laissait qu'un dixième
+        if self.profil: self.profil.user(Fe, ch)
+        for q in self.st.get('contresens', []): CS.user(Fe, ch, q)
 
     def mailler_sol(self):
         p, Fe = self.p, self.Fe; sol = Maille({'position': 3, 'normal': 3, 'uv': 2}); x0, x1, y0, y1 = p.cadre; sol_perce(sol, Fe.uv, [x0, x1], [(y0, y1)], [])

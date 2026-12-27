@@ -7590,3 +7590,7 @@ Détail et mesures : `docs/lieux/fayette.md`. Neuf : `tools/lieux/commun/profil_
 ## T652 : rue Le Peletier, fiche et premier paquet (27 déc., branche `claude/charming-gauss-d1gxvh`)
 
 Détail et mesures : `docs/lieux/peletier.md`. Genre de volume neuf `eglise_loin` (`commun/croisee.py`), sans effet sur les autres lieux (`lieux.test.mjs`). Vérifié : `npm run check -- --lieu peletier`. Vitest entier et suites de rendu non lancés.
+
+## T652, étape 2 : rue Le Peletier, volumes, lumière, sol (27 déc., paquet `peletier` v2)
+
+Détail et mesures : `docs/lieux/peletier.md`. Neuf : `tools/lieux/commun/contresens.py` (champ `style.contresens` : double sens cyclable d'une rue tournée, reprises de tranchées), branché sur `croisee` ; `croisee.peindre_sol` peint l'usure de `profil` et de `contresens` après son lissage (sans effet sur les lieux sans ces champs : `lieux.test.mjs` vert, aucun autre paquet ne bouge) ; `eglise_loin` prend la pierre du relevé et un sol (`rue`). Hauteurs : 12 immeubles recalés sur la BD TOPO par `etages`, écart moyen absolu de 45 façades 2,77 m puis 1,05 m. Paquet : 1 120 224 octets (+11 736), 26 508 triangles (+578), 20 appels, 15,5 Mio. Vérifié : `npm run check -- --lieu peletier` (4 étapes, 231 essais), `t652-profil` (4 essais), `t651-profil`, `lieux`, `notables`. Non lancés : vitest entier, suites de rendu. Backlog : B950 (deux fronts hors étiquette), B951 (place Kossuth, hors cadre).
