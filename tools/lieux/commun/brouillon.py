@@ -17,6 +17,7 @@ import maisons as MA
 import opera as OP
 import plan_lieu as PLN
 import siege_banque as SB
+import caches as CA
 import raccord as RA
 import voisin as VS
 import sol_lieu as SL
@@ -945,6 +946,7 @@ class Brouillon:
             if not e['nom'].startswith('repli-') and not e['nom'].endswith('-sol'): pas = {k: min(v, self.st.get('pas', {}).get(k, v)) for k, v in pas.items()}      # T455 : ce qui vient du voisin garde ses sommets, comparés aux siens ; le sol aussi, pour ne pas faire de marche à une porte
             for k, v in e['m'].a.items():
                 if k in pas: e['m'].a[k] = (np.round(np.asarray(v) * pas[k]) / pas[k]).tolist()
+        if 'caches' in self.st: mailles = CA.retirer(nom, mailles, self.st['caches'].get('sauf', ()))      # T663 : ce qu'on ne voit de nulle part, après l'arrondi (les clefs sont celles du paquet)
         for t in textures if 'pas_sol' in self.st else []:                         # T455 : clarté du sol par paliers plus larges, le grain du shader les couvre
             if t['c'] == 2 and (t['nom'] in ('sol', 'repli-sol') or t['nom'].startswith('route-') and t['nom'].count('-') == 1):
                 q = self.st['pas_sol']; v = np.frombuffer(bytes(t['data']), np.uint8).reshape(-1, 2).copy(); v[:, 0] = np.minimum(255, v[:, 0].astype(int) // q * q + q // 2); t['data'] = v.tobytes()

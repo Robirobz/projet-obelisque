@@ -7622,3 +7622,20 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - **Vérifié** : `npx tsc --noEmit`, `npx vitest run test/t633-opencities.test.mjs test/carte.test.ts test/lieux.test.mjs`, `node test/docs.mjs`. **Non lancé** : le vitest entier, toute suite de rendu ; deux sondes courtes `lieu.mjs --vue` (41 s chacune) pour la planche avant/après.
 - **Non vérifié** : l'exactitude des hauteurs (même source que notre tableau Haussmann) ; `docs/domaines/decor.md`, `tests.md` et `jeu.md` lus par sections seulement.
 - **Reste** : B929, dessiner la corniche à la hauteur mesurée, avec le vrai nombre d'étages, au lieu d'étages fixes de 3,1 m.
+## T662 : `havre`, de la place pour le raccord à l'est (27 déc. 2026)
+
+- Paquet `havre` v14 : `style.fondre` de la fiche verse cinq maillages dans leur voisin de même matériau (`boutiques-relief` et `mobilier1` dans `mobilier2`, `murs-a`, `murs-dos-a`, `volumes1` dans leur moitié b). Aucun code changé. 38 appels au pire à 33 ; 59 806 triangles au pire inchangés ; 1 985 824 octets à 1 969 452 ; textures 21,2 Mio inchangées.
+- Preuve d'égalité : par matériau, ordre et modèle, les triangles des deux paquets sont les mêmes un à un (positions comparées après tri), les 21 textures identiques à l'octet, `sim`, `vie`, `mats` et les lots identiques.
+- But des triangles (53 500) et des octets (1 800 000) non atteint : raisons et pistes dans `docs/lieux/havre.md`, « T662 ». Les blocs à portée de T624 ne séparent pas les deux cours : la portée ignore ce que l'hôtel cache.
+- Coût : 2 809 triangles ne sont plus écartés quand la rue est derrière la caméra. Dans les 17 vues, une constante de 1 208 triangles de moins reste inexpliquée (non vérifié : une seconde passe sur v13 donnerait le bruit de la sonde).
+- Essais : `havre.test.mjs`, deux cas T662. `haussmann` non rebâti (v16).
+- Non lancé : toute suite de rendu, `--fast`, vitest entier. Temps d'image non mesuré.
+
+
+## T663 : `havre`, ce que l'aire ne voit jamais (27 déc. 2026)
+
+- But : 54 000 triangles au pire sans changement visible. Atteint : 59 404 (59 806 avant), paquet v15, 33 appels, 1 968 180 octets. Détail : `docs/lieux/havre.md`, « T663 ».
+- Les 1 208 triangles de T662 : bruit de la sonde. Deux passes du même paquet diffèrent d'une constante (4 868, 3 796) dans les 17 vues.
+- `caches.py` (T570) réglé par `style.caches` de la fiche : 48 632 yeux, 26 min, 405 triangles jamais vus sur 54 277 ; contre-épreuve par 42 000 caméras libres (`caches_epreuve.c`) : 3 gardés, 402 ôtés. v15 = v14 moins ces 402 triangles, textures et reste identiques (comparé).
+- Murs coplanaires : 46 triangles à gagner, non fait. Au-delà de la porte d'`amsterdam` : environ 2 460 triangles, aucun appel.
+- Essais : `havre.test.mjs`, deux cas T663 (échouent sans le relevé). `npm run check -- --lieu havre` : OK, 4 étapes. Non lancé : suites de rendu, `--fast`, vitest entier. `haussmann` non rebâti.

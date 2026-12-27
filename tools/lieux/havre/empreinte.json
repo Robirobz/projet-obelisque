@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 13,
+  "version": 15,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -1235,6 +1235,59 @@
      "starbrick"
     ]
    ],
+   "caches": {
+    "pas": 2.0,
+    "hauteurs": [
+     0.5,
+     1.3,
+     2.35,
+     3.4,
+     4.6,
+     6.0,
+     7.5,
+     9.5
+    ],
+    "voisins": [
+     "haussmann",
+     "tronchet",
+     "amsterdam"
+    ],
+    "epreuve": [
+     12000,
+     663
+    ],
+    "sauf": [
+     "z-boutique"
+    ],
+    "dessin": {
+     "R": 1000,
+     "FOC": "0.25f",
+     "HORIZON": "0.5f",
+     "POINTS": 1
+    }
+   },
+   "fondre": [
+    [
+     "havre-boutiques-relief",
+     "havre-mobilier2"
+    ],
+    [
+     "havre-mobilier1",
+     "havre-mobilier2"
+    ],
+    [
+     "havre-murs-a",
+     "havre-murs-b"
+    ],
+    [
+     "havre-murs-dos-a",
+     "havre-murs-dos-b"
+    ],
+    [
+     "havre-volumes1",
+     "havre-volumes2"
+    ]
+   ],
    "souches_une": 1.5,
    "perces": 1,
    "relief_rdc": [
@@ -1259,5 +1312,5 @@
    ]
   }
  },
- "sha256": "b69aa1f2b20cf75fa63ebe47efacf5a657d852e3a4f1ccad504d2d2f9f3acdc6"
+ "sha256": "4e8bfa6bf0c803f92bcc3202a47a2d98aa5061689f3f434f44b6e216096cfb0f"
 }

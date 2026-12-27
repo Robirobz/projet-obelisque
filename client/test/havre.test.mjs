@@ -1,7 +1,9 @@
 // T387 : la gare et l'hôtel du lieu `havre`, sur le paquet livré. Les règles communes sont dans `lieu.test.mjs`.
+import fs from 'node:fs';
+import zlib from 'node:zlib';
 import { expect, it } from 'vitest';
 import { foot } from '../src/tuning';
-import { charger, preparer } from './lieu/index.mjs';
+import { charger, controler, preparer } from './lieu/index.mjs';
 
 const { cat, paquet } = await charger('havre'), { G, g } = preparer(cat, paquet);
 /** Point de la rue : `s` m après la porte le long de son axe, `t` m à droite. */
@@ -100,4 +102,47 @@ it('aucun toit d\'abri à la hauteur de la caméra à pied : elle entrerait dans
     }
   }
   expect(toits).toBe(24); expect(bas).toEqual([]);
+});
+
+// T662 : de la place pour le raccord à l'est. Cinq petits maillages sont versés dans leur voisin de même matériau (`fondre` de la fiche) :
+// les mêmes triangles, cinq appels de moins. Le paquet v13 échoue aux deux cas (38 appels ; murs, murs-dos, volumes et relief des boutiques à part).
+it('T662 : un seul maillage par matériau, ordre et portée, hors les deux que leur poids garde coupés derrière la caméra', () => {
+  const lots = new Map();
+  for (const m of paquet.mailles.filter(m => !m.modele && !/^(repli-|porte$)/.test(m.nom))) { const k = `${m.mat}/${m.ordre}/${m.portee ?? 0}`; lots.set(k, [...(lots.get(k) ?? []), m]); }
+  const coupes = [...lots.values()].filter(l => l.length > 1);
+  expect(coupes.map(l => l.map(m => m.nom).sort().join('+')).sort()).toEqual(['havre-murs-ombre-a+havre-murs-ombre-b', 'havre-pierre-a+havre-pierre-b']);
+  // une moitié gardée à part pèse plus que toutes celles qu'on a versées (la plus lourde : 1 065 triangles)
+  for (const l of coupes) for (const m of l) expect(m.tri, m.nom).toBeGreaterThan(1065);
+  // le mobilier est d'un seul tenant et sa boîte couvre le lieu : sa portée de 200 m n'en ôte rien nulle part où l'on marche
+  const mob = paquet.mailles.filter(m => /^havre-mobilier/.test(m.nom)); expect(mob.map(m => m.nom)).toEqual(['havre-mobilier2']);
+  const P = mob[0].att.position.a, b = [Infinity, -Infinity, Infinity, -Infinity];
+  for (let i = 0; i < P.length; i += 3) { b[0] = Math.min(b[0], P[i]); b[1] = Math.max(b[1], P[i]); b[2] = Math.min(b[2], -P[i + 2]); b[3] = Math.max(b[3], -P[i + 2]); }
+  let loin = 0;
+  for (let c = 0; c < g.length; c++) if (g[c] === 2) loin = Math.max(loin, Math.hypot(Math.max(b[0] - G.x(c), 0, G.x(c) - b[1]), Math.max(b[2] - G.y(c), 0, G.y(c) - b[3])));
+  expect(loin).toBeLessThan(0.8 * mob[0].portee);
+});
+it('T662 : 33 appels au pire endroit, sept de libres pour le raccord (38 en v13)', () => {
+  const r = controler(preparer(cat, paquet), ['budget-appels'])['budget-appels'];
+  expect(r.valeur).toBeLessThanOrEqual(33);
+});
+
+// T663 : ce que l'aire ne voit de nulle part (relevé `tools/lieux/havre/caches.txt`, fait par `caches.py havre` et sa contre-épreuve) n'est plus dans
+// le paquet. Le paquet v14 échoue aux deux cas : il porte les 402 triangles du relevé et compte 59 806 triangles au pire.
+it('T663 : aucun triangle bâti du paquet n\'est dans le relevé des triangles jamais vus', () => {
+  const brut = Buffer.from(fs.readFileSync(new URL('../../tools/lieux/havre/caches.txt', import.meta.url), 'utf8'), 'base64');
+  const clefs = new Set(new Uint32Array(brut.buffer, brut.byteOffset, brut.length / 4));
+  expect(clefs.size).toBeGreaterThan(300);
+  let restes = 0, vus = 0;
+  for (const m of paquet.mailles.filter(m => !m.modele && /^(vcFlat|z-mur|z-monument)/.test(m.mat) && !/^(repli|loin|porte)/.test(m.nom))) {
+    const P = m.att.position.a, I = m.idx, q = new Int32Array(9);
+    for (let t = 0; t < I.length; t += 3) {
+      for (let k = 0; k < 3; k++) for (let c = 0; c < 3; c++) q[3 * k + c] = Math.round(P[3 * I[t + k] + c] * 128);
+      vus++; if (clefs.has(zlib.crc32(new Uint8Array(q.buffer)))) restes++;
+    }
+  }
+  expect(vus).toBeGreaterThan(40000); expect(restes).toBe(0);
+});
+it('T663 : 59 404 triangles au pire endroit (59 806 en v14)', () => {
+  const r = controler(preparer(cat, paquet), ['budget-triangles'])['budget-triangles'];
+  expect(r.valeur).toBeLessThanOrEqual(59404);
 });
