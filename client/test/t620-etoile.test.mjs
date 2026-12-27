@@ -48,17 +48,7 @@ describe("T620 : le raccord de la place de l'Étoile", () => {
     // les autres avenues n'en ont pas
     expect(volumes.flat().filter(q => q.z > 60 && q.x > CX)).toHaveLength(0);
   });
-  it("quatorze hôtels des Maréchaux en anneau : comble de zinc à 18,4 m, fronts de 129 à 138 m de l'Arc", async () => {
-    const { volumes } = await lu, D = ST.volumes.find(v => v.genre === 'marechal').dans, V = volumes.flat(), fronts = [];
-    expect(D).toHaveLength(14);
-    // repère du lieu (origine à la porte, y vers l'Arc) → jeu ; les immeubles de la rue circulaire, derrière, commencent à 172 m de l'Arc
-    for (const [xl, yl] of D) {
-      const x = -1890 - yl, y = xl - 3, pres = V.filter(q => Math.hypot(q.x - x, q.y - y) < 30 && q.z > 10 && Math.hypot(q.x - CX, q.y - CY) < 165);
-      expect(Math.max(...pres.map(q => q.z))).toBeCloseTo(18.4, 1);
-      fronts.push(Math.min(...pres.map(q => Math.hypot(q.x - CX, q.y - CY))));
-    }
-    expect(Math.min(...fronts)).toBeGreaterThan(129); expect(Math.max(...fronts)).toBeLessThan(138);
-  });
+  // les quatorze hôtels des Maréchaux : depuis T627 sur l'atlas des façades, contrôlés par t627-hotels.test.mjs
   it("la crête de l'Arc : 86 palmettes, pointe à 50,04 m", async () => {
     const { volumes } = await lu, P = volumes.flat().filter(q => Math.hypot(q.x - CX, q.y - CY) < 26 && q.z > 49.9);
     expect(new Set(P.map(q => `${q.x.toFixed(1)} ${q.y.toFixed(1)}`)).size).toBe(86); expect(Math.max(...P.map(q => q.z))).toBeCloseTo(50.04, 2);
