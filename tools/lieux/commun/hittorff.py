@@ -3,7 +3,9 @@ pièces de l'atlas des façades (`facade_gare.Dessin` : pierre appareillée, ref
 pilastre cannelé, denticules, balustres, zinc), sans texture ni matière de plus. Sur un front proche du joueur, la porte-fenêtre du
 rez-de-chaussée est percée (renfoncement de `CREUX`, tableaux de pierre) et les pilastres saillent ; toute autre baie est la pièce de
 l'atlas posée 5 cm devant le mur : le budget de triangles du lieu ne paie pas plus (`docs/lieux/etoile.md`). T632 : le mur des étages
-ne s'ouvre jamais, la porte-fenêtre est une croisée sombre sous l'imposte, la face de la corniche est en pierre de l'atlas."""
+ne s'ouvre jamais, la porte-fenêtre est une croisée sombre sous l'imposte, la face de la corniche est en pierre de l'atlas. T683, d'après
+les photos de l'anneau (docs/details-etoile-photos.md §3) : pierre gris-beige, plus de balustrade, un haut comble d'ardoise à lucarnes
+et à souches (un quart de la hauteur)."""
 import math
 
 import facade_gare as FG
@@ -11,8 +13,14 @@ import zones_royale_facades as A
 from repere import Repere
 from zones_outils import VERS_SOLEIL
 
-TON = 0                                                    # le ton de pierre de l'atlas le plus proche de l'Arc (214, 203, 180)
-RDC, BANDEAU, ETAGE, CORNICHE, BALUSTRE, FAITE = 5.1, 0.35, 14.3, 0.7, 15.0, 18.4
+# T683 : le ton le moins jaune de l'atlas (221, 214, 199), celui des pièces de `facade_gare` (pilastres, refends) ; avant, le crème
+# (214, 203, 180). Les tons 3 et 4 ne sont pas libres ici : leurs bandes de l'atlas portent ces pièces (`facade_gare.Z0`).
+TON = 1
+RDC, BANDEAU, ETAGE, CORNICHE = 5.1, 0.35, 14.3, 0.7
+# T683, le comble : brisis d'ardoise du dessus de la corniche (15 m) à `BRISIS`, en retrait de `RECUL` ; terrasson de zinc jusqu'au faîte
+# (5 m sur 20 : un quart) ; une lucarne peinte tous les `LUCARNE` mètres (la travée de l'atlas fait 3,83 m) ; souche : demi-largeur,
+# épaisseur, hauteur au-dessus du faîte, teinte
+BRISIS, RECUL, FAITE, LUCARNE, SOUCHE = 18.9, 1.1, 20.0, 4.1, (0.9, 0.8, 1.5, (182, 170, 156))
 PAS = {'f': 4.3, 'c': 5.6}                                 # travée du front, d'un flanc
 CREUX, DEVANT, DEMI = 0.3, -0.05, 0.8                      # renfoncement d'une baie percée ; avancée d'une pièce posée ; demi-largeur d'une baie
 PORTE, IMPOSTE, EVENTAIL = 4.2, 2.9, (1.5, 3.0)            # haut d'une porte-fenêtre ; où son imposte commence ; la part de la pièce `BAIE` qui la peint (le haut, sans verre), en mètres d'atlas
@@ -24,7 +32,7 @@ def facade(FA, a, b, face, pres, graine):
     """Une façade de `a` à `b`, le dehors à droite. `face` : 'f' le front sur la place (pilastres, dés), 'c' un flanc, 'd' le dos (mur nu).
     `pres(x, y)` dit si une baie du front est de celles qu'on perce. Rend (baies percées, baies posées)."""
     L = math.dist(a, b); R = Repere(FA.P, *a, math.atan2(b[1] - a[1], b[0] - a[0])); D = FG.Dessin(FA, R, TON); C = FG.CLAIR; haut = RDC + BANDEAU
-    if face == 'd': D.pan(0, L, 0.016, BALUSTRE + 1.0, rang=5.4); return 0, 0
+    if face == 'd': D.pan(0, L, 0.016, ETAGE + CORNICHE, rang=5.4); return 0, 0
     n = max(2, round(L / PAS[face])); pas = L / n; N = [face == 'f' and bool(pres(*R.p(pas * (i + 0.5), 0))) for i in range(n)]; x = 0.0
 
     # T632 : seul le rez-de-chaussée s'ouvre devant une baie percée. Le mur des étages est d'un seul tenant : coupé lui aussi à chaque baie
@@ -53,15 +61,13 @@ def facade(FA, a, b, face, pres, graine):
     R.bloc(-SAILLIE, -SAILLIE, L + SAILLIE, 0.05, ETAGE, ETAGE + CORNICHE, C, 'b'); D.pan(-SAILLIE, L + SAILLIE, ETAGE, ETAGE + CORNICHE, (D.mur[0], D.mur[0] + 0.27), -SAILLIE)
     D.pan(0, L, RDC - 0.35, RDC, D.sombre, -0.03)
     D.suite(0, L, ETAGE - 0.8, ETAGE, FG.DENTS, -0.12, (1.2, 2.0))
-    D.suite(0, L, BALUSTRE, BALUSTRE + 1.0, FG.BALUSTRE, 0.0, (0.0, 1.0))
-    for i in range(n + 1) if face == 'f' else ():          # pilastres cannelés sur deux étages, et leurs dés dans la balustrade
+    for i in range(n + 1) if face == 'f' else ():          # pilastres cannelés sur deux étages
         x = min(max(pas * i, 0.34), L - 0.34); e = 0.22
         if N[min(i, n - 1)] or N[max(i - 1, 0)]:
             D.piece(x - 0.32, x + 0.32, haut + 0.35, ETAGE - 0.5, FG.CANNELE, -e)
             for s, sg in ((x - 0.32, -1), (x + 0.32, 1)): R.plan([(s, -e, haut), (s, 0, haut), (s, 0, ETAGE), (s, -e, ETAGE)], FG.PIERRE, (sg, 0, 0))
             R.bloc(x - 0.42, -e - 0.09, x + 0.42, 0, ETAGE - 0.5, ETAGE, C, 's')
         else: D.piece(x - 0.32, x + 0.32, haut, ETAGE, FG.CANNELE, DEVANT)
-        R.bloc(x - 0.36, -0.08, x + 0.36, 0, BALUSTRE, BALUSTRE + 1.12, C, 's')
     return sum(N), n - sum(N)
 
 
@@ -78,9 +84,17 @@ def rentre(K, d):
 
 
 def comble(FA, K):
-    """Le comble bas derrière la balustrade : quatre pans de zinc à joints debout (bande de l'atlas). Pas de terrasson : on ne le voit de nulle part."""
-    bas, faite = rentre(K, 0.9), rentre(K, 5.5); z0, zu = BALUSTRE + 1.0, A.Z_ZINC
-    for i in range(len(K)):
-        a, b, a2, b2 = bas[i], bas[(i + 1) % len(K)], faite[i], faite[(i + 1) % len(K)]; l, l2 = math.dist(a, b), math.dist(a2, b2)
-        n = ((b[1] - a[1]) / l * 0.46, -(b[0] - a[0]) / l * 0.46, 0.89); m = FA.soleil if sum(p * q for p, q in zip(n, VERS_SOLEIL)) > 0.02 else FA.dos
-        m.face([(*a, z0), (*b, z0), (*b2, FAITE), (*a2, FAITE)], n, uv=[(u / A.AL, w / A.AH) for u, w in ((0, zu + 0.03), (l, zu + 0.03), ((l + l2) / 2, zu + A.H_ZINC - 0.03), ((l - l2) / 2, zu + A.H_ZINC - 0.03))])
+    """T683 : le haut comble d'ardoise. Par côté : le brisis sur la bande d'ardoise de l'atlas (ses lucarnes de pierre peintes, par morceaux
+    de six travées, la largeur de la bande), le terrasson de zinc ; sur les flancs, deux souches de cheminée qui passent le faîte."""
+    n = len(K); bas, haut, faite = rentre(K, 0.12), rentre(K, 0.12 + RECUL), rentre(K, 5.5); z0, zu, zz = ETAGE + CORNICHE, A.Z_ARDOISE, A.Z_ZINC
+    for i in range(n):
+        a, b, a2, b2, a3, b3 = bas[i], bas[(i + 1) % n], haut[i], haut[(i + 1) % n], faite[i], faite[(i + 1) % n]; l, l2, l3 = math.dist(a, b), math.dist(a2, b2), math.dist(a3, b3); t = ((b[0] - a[0]) / l, (b[1] - a[1]) / l)
+        m = FA.soleil if t[1] * VERS_SOLEIL[0] - t[0] * VERS_SOLEIL[1] > 0.02 else FA.dos; s2 = [(q[0] - a[0]) * t[0] + (q[1] - a[1]) * t[1] for q in (a2, b2)]; nl = max(2, round(l / LUCARNE)); k = A.TRAVEE * nl / l
+        pb = lambda s: (a[0] + t[0] * s, a[1] + t[1] * s); ph = lambda s: tuple(a2[c] + (b2[c] - a2[c]) * (s - s2[0]) / (s2[1] - s2[0]) for c in (0, 1))
+        for j in range(0, nl, 6):
+            u0, u1 = l * j / nl, l * min(nl, j + 6) / nl; w0, w1 = s2[0] if j == 0 else u0, s2[1] if j + 6 >= nl else u1
+            m.face([(*pb(u0), z0), (*pb(u1), z0), (*ph(w1), BRISIS), (*ph(w0), BRISIS)], (t[1] * 0.96, -t[0] * 0.96, 0.27), uv=[((s - u0) * k / A.AL, w / A.AH) for s, w in ((u0, zu + 0.03), (u1, zu + 0.03), (w1, zu + A.H_ARDOISE - 0.03), (w0, zu + A.H_ARDOISE - 0.03))])
+        m.face([(*a2, BRISIS), (*b2, BRISIS), (*b3, FAITE), (*a3, FAITE)], (t[1] * 0.24, -t[0] * 0.24, 0.97), uv=[(u / A.AL, w / A.AH) for u, w in ((0, zz + 0.03), (l2, zz + 0.03), ((l2 + l3) / 2, zz + A.H_ZINC - 0.03), ((l2 - l3) / 2, zz + A.H_ZINC - 0.03))])
+        if i % 2 == 0: continue
+        R = Repere(FA.P, *a2, math.atan2(t[1], t[0])); w, e, h, c = SOUCHE
+        for x in (l2 * 0.3, l2 * 0.7): R.bloc(x - w, 0.25, x + w, 0.25 + e, BRISIS - 1.3, FAITE + h, c, 'snoe')

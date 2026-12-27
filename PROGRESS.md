@@ -7717,3 +7717,15 @@ Le numéro T633 sert déjà sur `main` (OpenCities, ci-dessus, et `t633-openciti
 - **Essai** `t681-raccord.test.mjs` (8 cas, les deux lieux seuls au catalogue, vrais paquets, vrai moteur) : plafonds et noms du catalogue ; Arc lointain sous-ensemble du vrai ; aucun mur en travers ; rangs à 60 m de l'axe ; à pied (7 m/s) de x -1480 à x -2060 et retour sans être retenu, vue lointaine puis vrai lieu, repli seulement `georgev` parti ; témoin : paquet lent de 15 s, le marcheur est retenu à la barrière ; en voiture à 8 et 14 m/s aller et retour, aucun choc, barrière ouverte, vitesse tenue à plus de 90 %. `t550-conduite.mjs` : prix du chantier par défaut pour un lieu sans compte d'étapes, `H.scene`.
 - **Deux tours** (`etoile`, `georgev`, deux fois) : mêmes octets (sha256 2801cfd7… et 02b41ca7…).
 - **Non fait, non vérifié** : aucun essai montré en échec sur les anciens paquets, sauf le témoin de la barrière ; l'arrêt à x -2069,7 dans l'axe ; gros plans (couture du sol, Arc lointain de près) ; teinte de l'Arc à la porte de `georgev` ; aucune suite de rendu, vitest entier non lancé (GitHub seul) ; rien sur iPhone.
+
+## T683 (27 déc. 2026) : Étoile, sous l'Arc à pied, proportions de l'Arc, ceinture d'arbres, combles (etoile v7, georgev v8)
+
+- **Départ** : relevés copiés, `georgev` v7 et `etoile` v6 rebâtis à l'octet (sha256 02b41ca7… et 2801cfd7…).
+- **B987** : l'arrêt à x -2069,7 venait de deux voitures garées en travers de l'axe (lignes `garees_lignes` de l'anneau, à 54 m du centre, sommets sur les quatre axes). Lignes ôtées, six au bord extérieur de l'anneau entre les axes. Exception `vie-autos` pour `etoile` (cinquième de l'Arc sans voiture).
+- **Arc** : `arc_etoile.py`, `Z_MUR` 31,9 (haut des écoinçons, inchangé), `Z_ARCHI` 33,3, `Z_CORNICHE` 41, `Z_ATTIQUE` 48 ; pierre (207, 203, 194).
+- **Hôtels** : `hittorff.py`, ton 1, plus de balustrade, `comble` refait (brisis d'ardoise à lucarnes peintes, terrasson, souches). Le ton 4 de l'atlas n'est pas libre (pièces de `facade_gare`) : pris d'abord, il posait des morceaux de baie sur les murs ; `t632-hotels` l'a vu (434 triangles dans la pièce BAIE pour 426 portes).
+- **Ceinture** : `Etoile.arbres` (rangs de 94 et 103 m du relevé, un sur cinq au-delà : 82 → 141 arbres), `Etoile.peindre_sol` (bande stabilisée), `mobilier_copies` `reverbere` et `banc`, barreaux des grilles en copies, `Croisee.PAS_BARRIERE`.
+- **Piège** : `arbres_releve` ne donne un solide qu'aux troncs du sol jouable du plan ; l'aire le déborde aux bouts d'avenue (trois troncs traversables, `marche-corps`). Autre : une hauteur de 30 m au relevé donnait une échelle de 1,53 (`arbres_haut` la borne à 1,2).
+- **Mesuré** : `etoile` 1 729 640 octets, 55 011 triangles au pire, 30 appels ; `georgev` 1 500 540 octets, 52 950 triangles au pire, 35 appels. Détail : `docs/lieux/etoile.md`, `docs/lieux/georgev.md`.
+- **Non fait, non vérifié** : aucune suite de rendu (pas d'accord du propriétaire), vitest entier non lancé (GitHub seul) ; essais non rejoués sur les anciens paquets ; l'Arc lointain non regardé depuis `georgev` ; ni nuit, ni temps d'image, ni iPhone.
+

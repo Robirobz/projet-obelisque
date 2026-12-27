@@ -81,6 +81,22 @@ describe('T681, la traversée', () => {
     R.faux.length = 0; expect(await marcher(s, [[-1900, Y], [-1880, Y], [-1700, Y]], 7, voir)).toBe(0);
     expect(R.faux.slice(0, 3)).toEqual([]); expect(zone('georgev').vue).toBe(true);
   }, 240000);
+  it('T683 (B987) : dans l\'axe, de la porte jusque sous la grande arche, 65 m de l\'autre côté et retour, jamais retenu ; à 8 m de l\'axe, une chaîne dessinée arrête', async () => {
+    const { e } = await lus;
+    // deux voitures garées à 53 m du centre, en travers de l'axe, arrêtaient le marcheur à x -2069,7 (paquet v6) : plus aucune dans les deux axes de l'Arc
+    expect(e.vie.garees.filter(([x, y]) => Math.hypot(x - CX, y - CY) < 110 && (Math.abs(y - CY) < 6 || Math.abs(x - CX) < 6))).toEqual([]);
+    const s = await pieton(-1880);
+    for (let i = 0; i < 20 * 60 && !zone('etoile').vue; i++) await pas(s);
+    expect(zone('etoile').vue).toBe(true);
+    expect(await marcher(s, [[-1900, Y], [-2060, CY], [CX, CY], [CX - 65, CY]], 7)).toBe(0);
+    expect(await marcher(s, [[CX, CY], [-2060, CY], [-2060, CY + 8.3]], 7)).toBe(0);
+    // témoin : à 8,3 m de l'axe (15° vu du centre, entre deux ouvertures de la couronne), 10 s de marche vers l'Arc ; la chaîne arrête à
+    // 32 m du centre (x = CX + 30,9 pour la chaîne, 0,4 m de plus pour le marcheur), et ce qui arrête est dessiné
+    for (let i = 0; i < 600; i++) { stepWalker(s, -1, 0, { ...DEFAULT_WALKER, speed: 7 }, [], DT); await pas(s); }
+    expect(s.x).toBeGreaterThan(CX + 30.5); expect(s.x).toBeLessThan(CX + 32);
+    const bas = sommets(e, /^etoile-mobilier/).filter(q => q.z < 0.9 && Math.hypot(q.x - s.x, q.y - s.y) < 2.2);
+    expect(bas.length).toBeGreaterThan(5);
+  }, 240000);
   it('témoin : paquet d\'`etoile` lent à venir (15 s), le marcheur est retenu à la barrière puis passe', async () => {
     const s = await pieton(-1800); H.reseau = 15;
     try { let devant = 0; const n = await marcher(s, [[-1900, Y]], 7, s => { if (!zone('etoile').vue) devant = Math.min(devant, s.x - PORTE[0]); }); expect(n).toBeGreaterThan(200); expect(devant).toBeGreaterThan(-1.5); }
