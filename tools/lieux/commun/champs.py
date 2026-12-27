@@ -5,6 +5,7 @@ import math
 import os
 
 import brouillon as B
+import champs_bords as CB
 import grand_palais as GP
 import jardins_champs as JC
 import marcheur as MA
@@ -28,6 +29,26 @@ def construire(nom, fiche):
 
 
 class Champs(B.Brouillon):
+    def faire_aire(self): super().faire_aire(); self.aire.append(CB.boite())
+
+    def mailler_sol(self): M = super().mailler_sol(); CB.sol(self, M); return M
+
+    BOSQUET = CB.BOSQUET
+
+    def arbres(self): n, f = self.G.n(), self.H.n(); super().arbres(); CB.teinter(self.G, n, CB.TON); CB.teinter(self.H, f, CB.TON_PLATANE); CB.houppiers(self, [t[:2] for t in self.troncs if t[2] == 'masse'])
+
+    def rideau(self, a, b, n, h):
+        if n == (0, 1) and -560 < a[0] < -460: CB.limite_sud(self, a, b, n)
+        else: super().rideau(a, b, n, 1.25 if n == (1, 0) and a[1] > 0 else h)      # face au théâtre, une haie basse : on en voit l'entrée
+
+    def _bacs(self, a, b, n):
+        if n == (0, 1) and -560 < a[0] < -460: CB.barrieres(self, a, b)
+        else: super()._bacs(a, b, n)
+
+    def volume(self, c, h): CB.volume(self, c, h)
+
+    def meubler_parc(self): super().meubler_parc(); CB.bouts_de_haie(self)
+
     def place(self, q, T=None): return Repere(T or self.T, q['x'], q['y'], math.radians(q.get('cap', 0)), self.solide)
 
     def statue(self, nom, fab, q, z, ech, ray):
@@ -68,7 +89,8 @@ class Champs(B.Brouillon):
             c = [v for v in tous[i][0] if not (-606 < v[0] < -596 and v[1] > -97)]; R = Repere(self.T, *a, math.atan2(b[1] - a[1], b[0] - a[0]), self.solide); piece(R, R.solide, math.dist(a, b)); self._emplir(self._derriere(self._net(c), a, b)); self.ombre_poly(c, 18.0); self.dessines.append(c); self._flancs(c, a, b, h)
         for x0, y0, x1, y1 in ((-500, -222, -374, -182.2), (-722, -330, -508, -182.2)): self.T.bloc(x0, y0, x1, y1, -4.0, -0.03, PA.SOCLE, 'hsoe')      # la berge du jeu est droite : un quai de pierre sous ce qui la passe
         self.p.immeubles = [q for i, q in enumerate(tous) if i not in palais]
-        super().immeubles_parc(); self.p.immeubles = tous
+        super().immeubles_parc(); self.p.immeubles = tous; CB.parapet(self)
+        for s in self.solides: s['tag'] = 'zone-palais' if s['tag'] == 'zone-pavillon' and s['z'] >= 2 else s['tag']      # la caméra n'y entre pas (zones/camera-mur.ts)
 
     @staticmethod
     def _net(c):
@@ -106,12 +128,14 @@ class Champs(B.Brouillon):
             L = math.dist(p, q); m = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
             if L < 0.5 or self._avance(m, a, b) > -2.5: continue
             R = Repere(self.T, *q, math.atan2(p[1] - q[1], p[0] - q[0]), self.solide); n = int(L / 7.0)          # contour direct : le dehors est à gauche de q vers p
-            if any(self.p.ici(*v, -40) for v in (p, q)): PA.mur(R, 0, L, 0, h - 1.4, 0.0, [((i + 0.5) * L / n, 2.2, 3.4, h - 5.0, True) for i in range(n)], 0.4, nb=4); R.bloc(-0.3, -0.5, L + 0.3, 0.5, h - 1.4, h, PA.CLAIRE, 'hbnoe')
+            n_ = ((q[1] - p[1]) / L, (p[0] - q[0]) / L); vu = any(self.p.ici(*v, -40) for v in (p, q)) and not CB.cache(p, q, n_, h)
+            if vu: PA.mur(R, 0, L, 0, h - 1.4, 0.0, [((i + 0.5) * L / n, 2.2, 3.4, h - 5.0, True) for i in range(n)], 0.4, CB.FOND if n_[1] > 0.3 else PA.PIERRE, nb=4); R.bloc(-0.3, -0.5, L + 0.3, 0.5, h - 1.4, h, PA.CLAIRE, 'hbnoe')
+            if vu and n and n_[1] > 0.3: CB.travees(R, L, n, h)
             R.solide(L / 2, -0.4, L / 2, 0.45, 'zone-pavillon', h)
         for t in oreilles(c): self.T.plan([(*c[i], h - 0.4) for i in t], (142, 148, 150), (0, 0, 1))
 
     def _matieres(self, mailles, textures, mats, copies):
-        super()._matieres(mailles, textures, mats, copies)
+        super()._matieres(mailles, textures, mats, copies); copies.append(dict(nom='houppiers', modele='arbre-loin', poses=self.poses['houppier']))
         if not any(m['nom'] == 'z-statue' for m in mats): mats.append(dict(nom='z-statue', base='bois-arbre', tex={'uEcorce': 'grain'})); textures.append(dict(nom='grain', l=256, h=256, c=1, data=ST.grain(), rep=1, aniso=2))
         for k, fab in getattr(self, 'bronzes', {}).items(): mailles.append(modele('b-' + k, 'z-statue', lambda m, fab=fab: SC.bronze(m, fab))); copies.append(dict(nom='i-b-' + k, modele='b-' + k, mat='z-statue', niveaux=[['', 110.0]], poses=self.poses['b-' + k]))
         for t in textures:                                                       # la feuille du sol au pas de 4 niveaux sur 256 : son grain le cache, et elle pèse un dixième de moins

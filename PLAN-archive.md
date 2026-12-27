@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 27 Dec: T569, T570, real shops on boulevard Haussmann and place Saint-Augustin (61 fronts, bank seat, third department store): `opera` v3, `haussmann` v14, `augustin` v8. T572, `champs` v4 after the fresh-eyes review: steps cleared, camera kept out of the palaces, low hedge towards the bridge; pavilions still plain (B865). iPhone, frame time not verified.
 - 27 Dec: T559, `haussmann` split: `opera` (rank 15) is its child to the east, gate at (202; 1073.5); packs `haussmann` v13, `opera` v1, `augustin` v7; frame time and iPhone not verified.
 - 27 Dec: T566, rue Royale and Madeleine: 64 real shopfronts, 1900 restaurant, tea room; bd Malesherbes open on Saint-Augustin's dome; packs `royale` v25, `madeleine` v3 (full); frame time and iPhone not verified.
 - 27 Dec: T563, all bikes and parked scooters ridable; after review: a ride left from a place closed on the other phone shows there, no pop back to the rack, Madeleine scooters ride (`madeleine` v3). Not seen: iPhone, frame time, two phones.

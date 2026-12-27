@@ -5,7 +5,9 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { fermerZone, ouvrirZone, stepClosures } from '@shared/world';
 import { DEFAULT_CAR, IDLE_INPUT, makeCar, stepCar } from '@shared/car';
 import { OSM_REF } from '@shared/map-data';
-import { buildLointain, CHAMPS_ZONE } from '../src/lointain';
+import { buildLointain, CHAMPS_ZONE, MASSIFS_CHAMPS } from '../src/lointain';
+import { brasCamera, dansUnMur, TAGS_PALAIS } from '../src/zones/camera-mur';
+import { foot } from '../src/tuning';
 import { SH } from '../src/soleil';
 import { PONT_OR, PONT_PRES, surPont } from '../src/decor/pont-or';
 import { charger, preparer } from './lieu/index.mjs';
@@ -99,5 +101,45 @@ describe('T562 : les notables des Champs-Élysées', () => {
     // un pas de 20 cm de part et d'autre du seuil : un seul changement à l'aller, un seul au retour, passé la marge
     const S = PONT_PRES.a, M = S + PONT_PRES.marge;
     expect([500, S + 0.2, S - 0.2, S + 0.2, S - 0.2, M - 0.2, M + 0.2, M - 0.2, S + 0.2].map(a)).toEqual([false, false, true, true, true, true, false, false, false]);
+  });
+});
+
+/** Point du jeu à `s` m le long de la façade du Grand Palais, `d` m devant elle. */
+const devantPalais = (s, d) => { const [ax, ay, bx, by] = [-591.1, -92.7, -516.8, -282.7], L = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / L, uy = (by - ay) / L; return [ax + s * ux - d * uy, ay + s * uy + d * ux]; };
+/** Triangles d'une famille de maillages : [milieu x, y, hauteur, normale x, y, plus haut sommet]. */
+function pans(famille, garde) {
+  const r = [];
+  for (const m of paquet.mailles) if (famille.test(m.nom)) { const p = m.att.position.a; for (let i = 0; i < m.idx.length; i += 3) {
+    const [a, b, c] = [0, 1, 2].map(k => m.idx[i + k]).map(v => [p[3 * v], -p[3 * v + 2], p[3 * v + 1]]), g = [0, 1, 2].map(k => (a[k] + b[k] + c[k]) / 3); if (!garde(g[0], g[1])) continue;
+    const u = b.map((v, k) => v - a[k]), v = c.map((w, k) => w - a[k]), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...n) || 1; r.push([...g, n[0] / l, n[1] / l, Math.max(a[2], b[2], c[2])]); } }
+  return r;
+}
+
+describe('T572 : porche ouvert, pont en vue, bosquets ronds', () => {
+  const atteint = (x, y) => k.g[k.G.c(x, y)] === 2;
+  it('on longe à pied toutes les marches du Grand Palais, d\'un massif à l\'autre, sans y monter ni passer le muret', () => {
+    for (let s = 90; s <= 134; s += 2) expect([s, atteint(...devantPalais(s, 9.5)), s < 119 && atteint(...devantPalais(s, 3.5)), s > 95 && atteint(...devantPalais(s, 13.4))]).toEqual([s, true, false, false]);
+  });
+  it('entre les deux palais, rien ne cache le pont : la limite de l\'aire reste sous 1,2 m', () => {
+    const F = pans(/^champs-(feuillage|mobilier|pierre)/, (x, y) => x > -544 && x < -467 && y < -175.8 && y > -178); expect(F.length).toBeGreaterThan(20); expect(Math.max(...F.map(f => f[5]))).toBeLessThan(1.2);
+  });
+  it('la caméra à pied n\'entre jamais dans un palais ; avec les murs d\'avant (ordinaires), si', () => {
+    const palais = k.monde.statics.filter(s => TAGS_PALAIS.has(s.tag)), murs = palais.map(s => ({ ...s, tag: 'zone-terrasse' })), out = [0, 0]; let poses = 0, dedans = 0, avant = 0;
+    for (const [x0, y0, x1, y1] of [[-565, -176, -538, -150], [-500, -176, -480, -130], [-490, -100, -400, -84]]) for (let x = x0; x <= x1; x += 1.5) for (let y = y0; y <= y1; y += 1.5) { if (!atteint(x, y)) continue;
+      for (let h = 0; h < 12; h++) { const cx = Math.cos(h * Math.PI / 6), cy = Math.sin(h * Math.PI / 6), d = brasCamera(palais, () => false, x, y, cx, cy, foot.camDist, foot.camHeight, out, TAGS_PALAIS); poses++;
+        if (dansUnMur(murs, x - cx * d + out[0], y - cy * d + out[1])) dedans++; if (dansUnMur(murs, x - cx * foot.camDist, y - cy * foot.camDist)) avant++; } }
+    expect(poses).toBeGreaterThan(5000); expect(dedans).toBe(0); expect(avant).toBeGreaterThan(100);
+  });
+  it('bosquets : les houppiers ronds du paquet ont la taille de ceux que le lointain montrait, et dépassent le bloc de feuilles', () => {
+    const scene = new THREE.Scene(); buildLointain(scene, SH, 0xc4d4e4, OSM_REF.south.bankY, OSM_REF.south.farBankY);
+    const moy = l => l.reduce((a, b) => a + b, 0) / l.length, loin = [], pres = []; for (let i = 0; i < MASSIFS_CHAMPS.length; i += 5) if (MASSIFS_CHAMPS[i] > -260) loin.push(MASSIFS_CHAMPS[i + 2]);
+    const q = paquet.inst.find(i => i.nom === 'houppiers'), P = [...(q.poses.a ?? q.poses)]; for (let i = 0; i < P.length; i += 5) if (P[i] > -260) pres.push(P[i + 4]);
+    expect(pres.length).toBeGreaterThan(0.5 * loin.length); expect(moy(pres) / moy(loin)).toBeGreaterThan(0.8); expect(moy(pres) / moy(loin)).toBeLessThan(1.25);
+    expect(Math.max(...pans(/^champs-feuillage/, x => x > -260).map(f => f[5]))).toBeLessThan(9);
+  });
+  it('haies basses : chaque bout ouvert est fermé d\'un pan de feuilles', () => {
+    const bouts = new Map(); for (const s of k.monde.statics) if (s.tag === 'zone-haie') { const L = s.hw - (s.hw <= 1.05 ? 0.3 : 0), ca = s.ca ?? 1, sa = s.sa ?? 0; for (const e of [-1, 1]) { const x = s.x + e * L * ca, y = s.y + e * L * sa; bouts.set(`${x} ${y}`, [x, y, ca, sa]); } }
+    const B = [...bouts.values()], seuls = B.filter((a, i) => !B.some((b, j) => j !== i && Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.7)); expect(seuls.length).toBeGreaterThan(1);
+    for (const [x, y, ca, sa] of seuls) expect([x, y, pans(/^champs-feuillage/, (a, b) => Math.hypot(a - x, b - y) < 0.5).some(f => Math.abs(f[3] * ca + f[4] * sa) > 0.97)]).toEqual([x, y, true]);
   });
 });
