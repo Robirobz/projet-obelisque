@@ -47,8 +47,10 @@ def construire(nom, fiche):
     retour = RepereLieu(*rl.lieu(0, 0), 90.0 - math.degrees(rl.a)); poses = np.array(next(c for c in copies if c['nom'] == 'platanes')['poses'], float).reshape(-1, 5)
     A = np.array([(*rl.lieu(q[0], -q[2]), q[4]) for q in poses]); parts = ([], [])
     for e in mailles:
-        if e.get('modele'): continue
+        if e.get('modele') and not e['nom'].startswith('du-voisin-'): continue
         m = e['m']; retour.maille(m)
+        if e.get('modele'):                                                        # T570 : les commerces en plat, pour les lieux d'à côté ; l'enfant les voit ainsi au loin
+            parts[0].append(e if ici == 0 else {**e, 'modele': False}); continue
         if e['nom'] == entier + '-platanes':                                       # un houppier reste d'un seul tenant, avec son arbre
             c = np.array(m.a['position']).reshape(-1, 3)[np.array(m.idx).reshape(-1, 3)].mean(1); q = np.concatenate([((c[k:k + 512, 0, None] - A[None, :, 0]) ** 2 + (-c[k:k + 512, 2, None] - A[None, :, 1]) ** 2).argmin(1) for k in range(0, len(c), 512)]); g = A[q, 1] < Y; d = (morceau(m, g), morceau(m, ~g))
         elif e['mat'].startswith(AU_SOL) or not e['nom'].startswith(entier): d = trancher(m, 'y', Y)
@@ -81,7 +83,7 @@ def construire(nom, fiche):
         e['plans'] = 1; v = np.asarray(e['m'].a['position']); e['m'].a['position'] = (np.round(v * 1024) / 1024).tolist()
     d = (A[:, 1] - Y) * (1 if ici else -1); copies = [dict(c, poses=poses[d > -PRES].reshape(-1).tolist()) if c['nom'] == 'platanes' else c for c in copies]
     ff = os.path.join(F.LIEUX, nom, 'fiche.json'); j = json.load(open(ff, encoding='utf-8')); j['catalogue']['aire'] = aire; open(ff, 'w', encoding='utf-8').write(json.dumps(j, ensure_ascii=False, indent=2) + '\n')
-    return {'aire': aire, 'solides': solides, 'trottoirs': trottoirs}, vie, tout + [e for e in mailles if e.get('modele')], textures, mats, {**comptes, 'solides': len(solides), 'arbres': int((d > 0).sum())}, copies
+    return {'aire': aire, 'solides': solides, 'trottoirs': trottoirs}, vie, tout + [e for e in mailles if e.get('modele') and not e['nom'].startswith('du-voisin-')], textures, mats, {**comptes, 'solides': len(solides), 'arbres': int((d > 0).sum())}, copies
 
 
 def fusionner(lots, entier, nom):
@@ -100,7 +102,7 @@ def fusionner(lots, entier, nom):
 
 def lointain(B, moi, lui, pre, Y, sens, A, textures, mats):
     """Les maillages `pre-*` : ce qu'on voit de l'autre bout (`lui`) depuis ici, `moi` cachant le reste. Le sol, sa tranche de trottoir et les passages peints en sont."""
-    bati = [e for e in lui if not e['mat'].startswith(('z-sol', 'z-bordure', 'z-peinture', 'z-loin', 'z-repli')) and e['mat'] != 'z-vitrine' and not e['nom'].startswith('porte')]; x = 0.0
+    bati = [e for e in lui if not e['mat'].startswith(('z-sol', 'z-bordure', 'z-peinture', 'z-loin', 'z-repli')) and e['mat'] != 'z-vitrine' and not e['nom'].startswith('porte') and '-boutiques-' not in e['nom']]; x = 0.0
     gardes = vus([e['m'] for e in moi if not e['mat'].startswith(('z-sol', 'z-bordure', 'z-peinture', 'z-loin', 'z-repli', 'z-feuilles', 'z-vitrine')) and not e['nom'].startswith('porte')], [e['m'] for e in bati], vues(Y, x, sens), [PIXELS] * len(bati))
     V, L = ReliefRenvoi(B.O, (1, 1, 1), RENVOI, 0.4), {}
     for e, g in zip(bati, gardes):

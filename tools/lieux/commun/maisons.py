@@ -55,9 +55,17 @@ class Maisons(FC.Facades):
 
     def rangee(self, x0, y0, x1, y1, nx, ny, genre, relief, graine, coupes=(0, 0), maisons=None, toit=FC.TOIT):
         """T451 : une rangée d'immeubles ordinaires ('N', relief 2) prend le dessin des fronts : baies percées, consoles, balcons, devantures."""
-        if genre != 'N' or relief != 2 or math.dist((x0, y0), (x1, y1)) < 7: return super().rangee(x0, y0, x1, y1, nx, ny, genre, math.ceil(relief), graine, coupes, maisons, toit)
+        if genre != 'N' or relief != 2 or math.dist((x0, y0), (x1, y1)) < 7 and not self.vitrines: return super().rangee(x0, y0, x1, y1, nx, ny, genre, math.ceil(relief), graine, coupes, maisons, toit)
         L = math.hypot(x1 - x0, y1 - y0); M = maisons or FC.maisons_tirees(L, graine)
         self.front(x0, y0, x1, y1, nx, ny, [(a, b, h, max(1, round((h - A.RDC) / A.ETAGE)), 'c' if graine in self.civils else 'hlr'[int(d)], int(d)) for a, b, h, d in M], toit, graine, coupes, True)
+
+    def refends(self, x0, y0, x1, y1, nx, ny):
+        """T570 : (s0, s1, z0, z1) -> un mur de pierre à refends de l'atlas sur ce front, sans la façade percée de `front`."""
+        L = math.dist((x0, y0), (x1, y1)); t = ((x1 - x0) / L, (y1 - y0) / L); M = self.soleil if nx * VERS_SOLEIL[0] + ny * VERS_SOLEIL[1] > 0.02 else self.dos; q = lambda s, z: (x0 + t[0] * s, y0 + t[1] * s, z)
+        def mur(a, b, z0, z1):
+            n = max(1, round((z1 - z0) / 2.1))
+            for k in range(n): u, v = (z0 + (z1 - z0) * i / n for i in (k, k + 1)); M.face([q(a, u), q(b, u), q(b, v), q(a, v)], (nx, ny, 0), uv=[(s / A.AL, (Z_REFEND + e) / A.AH) for s, e in ((a % 9, 0.01), (a % 9 + b - a, 0.01), (a % 9 + b - a, 1.29), (a % 9, 1.29))])
+        return mur
 
     def plate(self, x0, y0, x1, y1, nx, ny, h, ton, graine, coupes):
         """T530 : le côté d'un grand magasin qu'on ne longe pas : le dessin de l'atlas à plat, sa corniche et son comble."""

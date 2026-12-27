@@ -135,7 +135,6 @@ class Croisee(B.Brouillon):
 
     def remettre(self, mailles, copies):
         super().remettre(mailles, copies); [(e['m'].a.pop('normal'), e['m'].attrs.pop('normal')) for e in mailles if e['mat'] == 'z-verre']      # les nappes de la place n'ont pas de normales
-        [self.rl.maille(e['m']) for e in mailles if e['nom'].startswith('du-voisin-')]
 
     def _place(self, q, cible=None): return Repere(cible or self.F, q['x'], q['y'], math.radians(q.get('cap', 0.0)), self.solide)
 

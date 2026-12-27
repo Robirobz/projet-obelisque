@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFilter
 import facade_gare as FG
 import facades as FC
 import boutiques as BO
+import boutiques_boulevard as BL
 import devantures as DV
 import maisons as MA
 import opera as OP
@@ -188,6 +189,7 @@ class Brouillon:
                 if sum(any(ici_(x + r[4] * d, y + r[5] * d) for d in (1.5, 4, 8, 12, 16)) for x, y in P_) < 2: G[-1][7] = 1.5 if any(ici_(x + u, y + v) for x, y in P_ for u in (-12, 0, 12) for v in (-12, 0, 12)) else 1
             if G[-1][6] == 'N': G[-1][7] = min(G[-1][7], self.st.get('relief', 2))      # un lieu long et large met tout le relief dans l'atlas, balcons et corniches seuls en volume
             if G[-1][6] == 'N' and plein(mx, my): G[-1][7] = 2      # T455 : le plafond levé dans ces boîtes, là où l'on passe au pied
+            if G[-1][6] == 'N' and plein(mx, my, 'relief_nu'): G[-1][7] = 0          # T570 : au fond des rues de côté fermées, un mur et son toit
             if any(math.dist(q, (mx, my)) < 8 for q in self.st.get('sans_boutique', [])): self.civils.add(len(G) - 1)
             if G[-1][6] == 'N' and G[-1][7] and not p.se_voit(r): G[-1][7] = 0          # caché derrière d'autres immeubles : un mur et son toit
         for g in G if 'batis' in self.st else []:                                  # T383 : le balayage du relevé laisse 0,3 m de vide à l'angle de deux fronts
@@ -258,9 +260,12 @@ class Brouillon:
             else:
                 m = N[i]; K = (onglet(i, 0), onglet(i, 1)); K = K if sum(K) * FA.comble[0] < L - 0.5 else (0, 0)
                 FA.isole = not M; tenu = FA.perces; FA.perces = min(tenu, self.st.get('perces', 2))       # T557 : étages percés des rangées ; au-dessus, le dessin sculpté de l'atlas
-                if FA.vitrines and (relief < 2 or toit <= 7): relief, FA.perces = 2, 0            # T557 : le rez-de-chaussée d'un front à commerces est en volume, ses étages restent à plat
-                FA.rangee(x0, y0, x1, y1, nx, ny, 'N', relief if toit > 7 or FA.vitrines else 0, graine[i], K, maisons=m or None, toit=toit)
+                plat = self.st.get('rdc_plat') and relief < 2                     # T570 : le front garde son dessin, percé aux seuls commerces
+                if FA.vitrines and not plat and (relief < 2 or toit <= 7): relief, FA.perces = 2, 0            # T557 : le rez-de-chaussée d'un front à commerces est en volume, ses étages restent à plat
+                if FA.vitrines and plat: FA.nu = FA.mur_nu = FA.refends(x0, y0, x1, y1, nx, ny)
+                FA.rangee(x0, y0, x1, y1, nx, ny, 'N', relief if toit > 7 or FA.vitrines else 0, graine[i], K, maisons=m or None, toit=toit); FA.nu = None
                 FA.perces = tenu
+                if plat: FA.vides = None
                 self.rangees.append((x0, y0, x1, y1, nx, ny, graine[i], m, toit))
             self.murs_sol.append((x0, y0, x1, y1, nx, ny))
             if FA.vitrines: self.BO.poser(G[i][:6], FA.vides, FA.mur_nu); self.profonds.append(self.murs_sol[-1])
@@ -861,7 +866,7 @@ class Brouillon:
     def rendre(self):
         nom = self.nom; self.avant = RA.avant(nom); self.civils = set(); self.OP = None; self.dessines = []; self.rangees = []; self.troncs_voisins = []; self.murs_sol, self.ombres_poly, self.barres, self.vertes, self.G_, self.socles = [], [], [], [], [], {}
         self.V = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); self.EM, self.profonds = GM.Etal(self.V, self.O), []
-        self.BO = BO.Boutiques(ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4) if self.rl else self.F, self.O, self.st['commerces'], any(v['genre'] == 'passage' for v in self.st.get('volumes', [])), [q[-1] for v in self.st.get('volumes', []) for q in v.get('arcades', [])]) if 'commerces' in self.st else None      # T557 : un lieu en biais garde leur relief à part, son parent ne le reprend pas (voisin.py)
+        self.BO = self.FA.BO = (BL if self.st.get('boulevard') else BO).Boutiques(ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4) if self.rl else self.F, self.O, self.st['commerces'], any(v['genre'] == 'passage' for v in self.st.get('volumes', [])), [q[-1] for v in self.st.get('volumes', []) for q in v.get('arcades', [])]) if 'commerces' in self.st else None      # T557 : un lieu en biais garde leur relief à part, son parent ne le reprend pas (voisin.py)
         self.EA = Bassins(self.T if self.jeu == 'parc' else self.F, self.solide)
         self.faire_aire(); self.voirie()
         if self.st.get('repli') == 'madeleine':
@@ -931,7 +936,7 @@ class Brouillon:
     def remettre(self, mailles, copies):
         """T385 : maillages, copies et façades notées, du repère du lieu à celui du jeu. Les modèles restent dans le leur."""
         for e in mailles:
-            if not e.get('modele'): self.rl.maille(e['m'])
+            if not e.get('modele') or e['nom'].startswith('du-voisin-'): self.rl.maille(e['m'])
             if e['mat'] == 'z-vitrine': e['m'].a.pop('normal', 0); e['m'].attrs.pop('normal', 0)      # les nappes de la place n'ont pas de normales
         for c in copies: c['poses'] = [round(v, 4) for v in self.rl.poses(c['poses'])]
 

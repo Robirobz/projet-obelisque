@@ -193,3 +193,16 @@ Paquets `haussmann` v10, `augustin` v5, `havre` v8, `tronchet` v11, `royale` v23
 - **Vue lointaine** : `voisin.zone` de `augustin` va jusqu'à x 163 ; à 160, `au_loin` laissait tomber un triangle du pignon et le toit flottait encore, porte fermée.
 - **Façades seules** : 16 m de profondeur au lieu de 12, sinon une fente d'horizon restait à droite du pignon.
 - **Mesures**, avec les commerces de T553 et le Cercle de T554 (octets, triangles au pire, appels, Mio de textures) : `haussmann` 1 897 992, 59 797, 40, 23,7 ; `augustin` 2 046 040, 59 058, 33, 23,0 ; `havre` 1 650 172, 56 379, 32, 21,6 ; `tronchet` 1 773 868, 50 976, 39, 23,6 ; `royale` 1 882 332, 57 589, 31, 21,8 (23,8 avant : il prend le masque de façade au quart de T530). Téléchargement de tous les paquets : 16 507 758 octets.
+
+## T570, les commerces de l'ouest (27 déc.)
+
+Paquet v14. Tableau et sources : `docs/details-haussmann.md`, §7 ; noms : `commerces.md` ; pièces : `boutiques_boulevard.py`.
+
+- **25 devantures** à la place des façades inventées et de deux terrasses qui n'existent pas : le boulevard à l'ouest du carrefour, le haut de la rue Tronchet des deux côtés (Prêt à Grignoter, Venchetto, Guirlande, Tempérance, Ilvanelle), le sud jusqu'à la porte d'`opera`, et les deux maisons de mode au pied du grand magasin récent (`grand_magasin.recent`).
+- **Quatre façades à part** : Jadis Sports (angle, deux niveaux de verre noir à traits de néon jaune), Pop Martin (six arcades de pierre de deux étages, une grosse figurine à nous par baie), Aux Hirondelles (portail de pierre au nom gravé), et le garage Renaudot dans `augustin`.
+- **Un seul maillage texturé pour les deux côtés** : une rue à commerces en avait deux, l'un au soleil, l'autre à l'ombre. La face au soleil reçoit la normale opposée au soleil : même matière, même lumière que l'ombre. Reliefs et glaces entrent dans ceux du lieu : **un appel de plus**, 39 sur 40.
+- **Pan coupé de moins de 7 m** : il passait par l'ancien dessin plat, sans vide pour la boutique, et la suivante y était posée avec les cotes d'un autre front, au milieu du trottoir. `Maisons.rangee` le traite comme un front dès qu'il porte un commerce.
+- **Vu des lieux voisins** : `du-voisin-commerces`, une glace tiède et une bande au ton de l'enseigne ; `voisin.py` écarte les `-boutiques-`, sans quoi le rez-de-chaussée y serait vide. Dans `partage.py`, `opera` prend ce même plat.
+- **Non dessiné** : Pâtisserie Mirliton (dans le grand magasin, sans devanture à elle), l'immeuble en travaux s 110 à 165, les autres commerces de la rue Auber.
+- **Mesures** : @HM@
+- **Limites** : & Other Tales et les deux enseignes de mode d'après leur charte et des photos de 2025 ; Pop Martin d'après la description du magasin, façade non vue. Temps d'image non mesuré, rien sur iPhone.

@@ -214,7 +214,7 @@ Read on recent free street photos, straightened onto the plane of the front by a
 
 ## 7. Commerces du boulevard, hors grands magasins
 
-Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, budgets et ordre : `lieux/commerces.md`. Rang **P** = vitrine profonde, **E** = enseigne et teintes propres, **T** = devanture teintée. Positions au nu du mur, en mètres ; longueurs à ±2 m, déduites des points du relevé et des photos. Teintes prises sur la photo, donc salies par son jour : à éclaircir au dessin. « charte » = façade non vue, couleurs connues de la marque. Repère du lieu : s vers l'est, x- au nord. **Aucune photo utilisable du côté sud entre s 290 et 440** : devantures ordinaires en attendant. Sources : OpenStreetMap (ODbL, date du dernier passage), Panoramax (Ville de Paris / Immergis et nassigny, Licence Ouverte ; amicklew et benoitdd, CC BY-SA), photos regardées, aucune gardée.
+Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, budgets et ordre : `lieux/commerces.md`. Rang **P** = vitrine profonde, **E** = enseigne et teintes propres, **T** = devanture teintée. Positions au nu du mur, en mètres ; longueurs à ±2 m, déduites des points du relevé et des photos. Teintes prises sur la photo, donc salies par son jour : à éclaircir au dessin. « charte » = façade non vue, couleurs connues de la marque. Repère du lieu : s vers l'est, x- au nord. **Mis à jour le 27 décembre (T570)**, ces commerces sont posés : photos sphériques d'octobre 2026 au carrefour de la rue Tronchet, OSM de 2026 ailleurs. **Aucune photo utilisable du côté sud entre s 290 et 440** : devantures ordinaires en attendant. Sources : OpenStreetMap (ODbL, date du dernier passage), Panoramax (Ville de Paris / Immergis et nassigny, Licence Ouverte ; amicklew et benoitdd, CC BY-SA), photos regardées, aucune gardée.
 
 | s | m | Métier | Réel | Jeu | Devanture, store, enseigne | Vitrine | Rang | Source |
 |---|---|---|---|---|---|---|---|---|
@@ -225,15 +225,18 @@ Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, bud
 | s -34 à -20 | 14 | chaussures | Bocage | Bosquet | angle arrondi blanc, bandes de néon jaunes, glaces | souliers sur gradins | E | photo 02/25, OSM 07/26 |
 | s -34 à -26 | 8 | banque | BRED | Banque | blanc, vert d'eau | aucune | T | OSM 09/26 |
 | **Nord, entre les magasins** | | | | | | | | |
-| s 179–194 | 15 | pâtisserie | Michalak | Pâtisserie Mirliton | pierre, porte sculptée | gâteaux | T | OSM 12/26 |
-| s 195–216 | 21 | mode | Zara | Zarabelle | pierre à hauts jours noirs, petites capitales blanches à empattements | mannequins, lumière orangée | P | photo 02/25, OSM 09/26 |
+| s 179–194 | 15 | pâtisserie | Michalak | Pâtisserie Mirliton | dans le grand magasin : pas de devanture à elle, non dessinée | gâteaux | — | OSM 12/26 |
+| s 207–216 | 9 | mode | Zara | Zarabelle | pierre à hauts jours noirs, petites capitales blanches à empattements | mannequins, lumière orangée | P | photo 02/25, OSM 09/26 |
 | s 216–230 | 14 | mode | Mango | Manguier | pierre grise, capitales blanches larges | mannequins | E | photo 02/25, OSM 09/26 |
 | **Sud (x 14,6)** | | | | | | | | |
 | s -52 à -42 | 10 | voyages | EluxTravel | Voyages Alizé | noir `#271f1d`, capitales blanches | affiches | T | photo 02/25, OSM 04/25 |
 | s -40 à -28 | 12 | immeuble ancien à enseigne gravée | Aux Tortues | Aux Hirondelles | arc de pierre sculpté, lettres gravées | grille | T | photo 07/25 |
-| s -24 à -12 | 12 | boulangerie | Paul | Paulino | boiserie noire, store noir, capitales blanches à empattements | pains, viennoiseries | E | OSM 09/26, façade vue rue du Havre |
-| s 10 à 34 | 24 | sport | JD Sports | Jadis Sports | angle de deux niveaux, montants noirs, traits de néon jaune vif, lettres blanches | mur de chaussures | P | photo 02/25, OSM 07/26 |
-| s 72–82 | 10 | jouets | Pop Mart | Pop Martin | non vue, charte : rouge et blanc | figurines rondes | P | OSM 09/26 |
+| s -26 à -19, l'angle et 8 m de la rue Tronchet | 20 | boulangerie | Paul | Paulino | boiserie noire, store noir, capitales blanches à empattements | pains, viennoiseries | E | photo 10/26, OSM 09/26 |
+| rue Tronchet, (32 ; -15) | 8 | parfums | Guerlain | Guirlande | noir, capitales blanches espacées, « PARFUMEUR » | flacons | E | photo 10/26, OSM 02/26 |
+| rue Tronchet, (41 ; -14) | 8 | literie | Tempur | Tempérance | noir gris, capitales blanches | un lit | T | photo 10/26, OSM 07/26 |
+| rue Tronchet, (49 ; -14) | 8 | mode | Ilva | Ilvanelle | noir, capitales claires à empattements | mannequins | T | photo 10/26, OSM 02/26 |
+| angle de la rue Tronchet, (27 ; 31) à (44 ; 19) | 31 | sport | JD Sports | Jadis Sports | angle de deux niveaux, montants noirs, traits de néon jaune vif, lettres blanches | mur de chaussures | P | photo 10/26, OSM 07/26 |
+| s 64–97 | 32 | jouets | Pop Mart | Pop Martin | ouvert en septembre 2026, 800 m² sur trois niveaux d'un ancien hall de banque : arcades de pierre de deux étages à glaces noires, enseigne rouge et blanche | grosses figurines rondes, à nous | P | paris-friendly.fr, OSM 09/26 |
 | s 90–165 | 75 | en travaux | — | — | hauts jours noirs entre piliers de pierre | aucune | T | photo 02/25 |
 | s 172–182 | 10 | mode | & Other Stories | & Other Tales | non vue | mannequins | T | OSM 01/26 |
 | s 190–213 | 23 | sport | Adidas | Adelias | panneaux blanc grisé `#c8cec9`, baies noires, sigle blanc au-dessus des portes | mannequins, écran | E | photo 02/25, OSM 12/25 |

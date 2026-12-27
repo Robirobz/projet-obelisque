@@ -48,6 +48,21 @@ Premier cas de la règle `notables.md`. Rendu jusque-là en « immeuble militair
 - **Vu à la caméra du jeu** : de face à 30 m, les platanes en feuilles cachent le dôme, comme sur les photos de mai ; il se voit du carrefour et du parvis.
 - **Essai** : `client/test/t554-cercle.test.mjs`, dont les cinq cas échouent sur le paquet v3.
 
+## T570, les commerces (27 déc.)
+
+Paquet v8. Tableau : `docs/details-augustin.md` ; noms : `commerces.md` ; pièces : `boutiques_boulevard.py`.
+
+- **37 devantures, 33 commerces**, des deux côtés du boulevard et autour de la place : magasins connus (La Compagnie des Songes, Renaudot et sa petite voiture jaune, Aroma-Sphère, Monoprune, Nicodème, Voisinage), quatre cafés et brasseries à terrasse ou à store, quatre banques « Banque », une pharmacie. Trois terrasses inventées sont parties ; celles du Major Poivre, de la Brasserie Réglisse et du Café Augustelle sont au bon endroit.
+- **Le paquet était plein** (58 627 triangles, 22,9 Mio, 2 031 876 octets). La place vient de :
+  - `rdc_plat` : le front garde son dessin peint entre les commerces au lieu d'un rez-de-chaussée en volume (environ 9 000 triangles de moins que la première construction) ; les courts intervalles sont en pierre à refends, avec une porte ;
+  - `caches.txt` : @K@ triangles qu'on ne voit de nulle part (dos des monuments, noyaux d'immeubles, bords d'objets derrière leur voisin). **À refaire par `python3 tools/lieux/commun/caches.py augustin` quand le bâti change** : un triangle déplacé ne correspond plus et reste dessiné, donc un fichier périmé coûte des triangles, jamais un trou ;
+  - `atlas_vide` : 392 rangs de l'atlas des façades qu'aucun mur ne lit, 2,1 Mio ; qualité de l'image 80 au lieu de 86 ;
+  - `relief_nu` au fond des rues de côté fermées (plus de 35 m de l'axe), et barrières basses à une seule face, celle de l'aire.
+- **Pièges** : le test de visibilité part de toute l'aire et 4 m autour, à quatre hauteurs jusqu'à 7,5 m, tous les 3 m, et de la rue du voisin sur 120 m ; une caméra plus haute (vol) verrait des trous. Un lieu voisin qui relit ces murs remet les rangs ôtés (`atlas_serre.rendre`, appelé par `voisin.Paquet`).
+- **Église, Cercle, caserne, chapelle** : rien de changé que ces faces jamais vues.
+- **Non dessiné** : Café Grenat et ce qui suit s 560, au-delà de la barrière ; les commerces à louer ou en travaux.
+- **Mesures** : @AM@
+
 ## Limites
 
 Teintes et formes d'arbres par genre à l'estime ; lampadaires à lanternes remplacés par des mâts simples ; sol plat. Le dos de la chapelle n'a pas été regardé. Temps d'image non mesuré, rien sur iPhone, jamais de nuit ni à plusieurs.

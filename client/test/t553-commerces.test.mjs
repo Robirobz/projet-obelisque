@@ -1,4 +1,4 @@
-// T553, T557 : les commerces de la rue Tronchet et de la rue du Havre, lus dans le paquet du lieu, sa fiche et ses rangées ; sans eux (tronchet v9, havre v7), aucun des quatre premiers essais ne passe.
+// T553, T557, T570 : les commerces de la rue Tronchet, de la rue du Havre, du boulevard Haussmann et de la place Saint-Augustin, lus dans le paquet du lieu, sa fiche et ses rangées ; sans eux (tronchet v9, havre v7, haussmann v13, augustin v7), aucun des quatre premiers essais ne passe.
 import fs from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { charger } from './lieu/index.mjs';
@@ -7,7 +7,9 @@ const lire = f => fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8'
 /** Commerces sans enseigne : fermés, à louer, ou derrière une façade de pierre. */
 const MUETS = ['ferme1', 'ferme2', 'gris', 'louer'];
 /** Lieu : [commerces, dont ceux à enseigne]. */
-const LIEUX = { tronchet: [50, 46], havre: [26, 26] };
+const LIEUX = { tronchet: [50, 46], havre: [26, 26], haussmann: [25, 25], augustin: [37, 37] };
+/** Un mur à commerces hors de `rangees.json`, repère du lieu [x0, y0, x1, y1] : le pied des maisons du grand magasin de l'est du boulevard. */
+const AUSSI = { haussmann: [[-15.2, 207.3, -15.4, 296]] };
 const FICHES = Object.fromEntries(Object.keys(LIEUX).map(nom => [nom, JSON.parse(lire(`tools/lieux/${nom}/fiche.json`)).paquet.style]));
 
 /** Les commerces d'un lieu, chacun dans le repère de son mur : `m` son milieu, `t` le long du mur, `n` vers la rue (repère du jeu), `l` sa longueur. */
@@ -15,6 +17,7 @@ function commerces(nom) {
   const st = FICHES[nom], [ox, oy, cap] = st.repere ?? [0, 0, 90], a = (cap - 90) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
   const jeu = (x, y) => [ox + x * c - y * s, oy + x * s + y * c], lieu = (x, y) => [(x - ox) * c + (y - oy) * s, (y - oy) * c - (x - ox) * s];
   const murs = JSON.parse(lire(`tools/lieux/${nom}/rangees.json`)).rangees.map(r => ({ a: r.slice(0, 2), b: r.slice(2, 4), n: r.slice(4, 6), A: lieu(...r.slice(0, 2)), B: lieu(...r.slice(2, 4)), N: [r[4] * c + r[5] * s, r[5] * c - r[4] * s] }));
+  for (const [x0, y0, x1, y1] of AUSSI[nom] ?? []) murs.push({ a: jeu(x0, y0), b: jeu(x1, y1), n: [c, s], A: [x0, y0], B: [x1, y1], N: [1, 0] });
   return st.commerces.map(q => {
     const cle = q.at(-1); let mur, p, l;
     if (q.length === 4) {
@@ -62,15 +65,17 @@ function coupe(relief, A, B) {
   return false;
 }
 
-describe.each(Object.entries(LIEUX))('T553, T557 : commerces du lieu %s', (nom, [nombre, avecNom]) => {
-  let P, faces, relief, verre; const COMMERCES = commerces(nom), NOMMES = COMMERCES.filter(c => !MUETS.includes(c.cle));
+describe.each(Object.entries(LIEUX))('T553, T557, T570 : commerces du lieu %s', (nom, [nombre, avecNom]) => {
+  let P, faces, moities, relief, verre; const COMMERCES = commerces(nom), NOMMES = COMMERCES.filter(c => !MUETS.includes(c.cle));
   /** Les noms d'un commerce : grands rectangles debout, à hauteur de bandeau, dont la lecture est plus longue que haute (le fond tiré à côté lit un texel). */
   const noms = c => faces.filter(f => { const z = bornes(f.P, 2); return du(c, f.P) && z[0] > 2.2 && z[1] - z[0] > 0.3 && z[1] - z[0] < 0.75 && long(f.P) > 1.2 && Math.abs(f.U[1][0] - f.U[0][0]) * 1024 > 30 && Math.abs(mur(c, f.P)[1][0] - mur(c, f.P)[0][0]) > 0.99 * long(f.P); });
   beforeAll(async () => {
     P = (await charger(nom)).paquet;
     faces = P.mailles.filter(m => /-boutiques-(ombre|soleil)$/.test(m.nom)).flatMap(rectangles);
-    relief = P.mailles.filter(m => /-(mobilier\d?|boutiques-(ombre|soleil|relief))$/.test(m.nom));
-    verre = P.mailles.filter(m => m.nom.endsWith('-boutiques-verre')).flatMap(rectangles);
+    // un fond peut n'avoir gardé que celle de ses deux moitiés qu'on voit (T570, caches.py)
+    moities = P.mailles.filter(m => /-boutiques-(ombre|soleil)$/.test(m.nom)).flatMap(m => { const p = m.att.position.a, r = []; for (let i = 0; i < m.idx.length; i += 3) r.push([0, 1, 2].map(k => { const v = m.idx[i + k]; return [p[3 * v], -p[3 * v + 2], p[3 * v + 1]]; })); return r; });
+    relief = P.mailles.filter(m => /-(mobilier\d?|volumes|boutiques-(ombre|soleil|relief))$/.test(m.nom));
+    verre = P.mailles.filter(m => /^(\w+-boutiques|haussmann)-verre$/.test(m.nom)).flatMap(rectangles);
   });
   it('chaque commerce a son enseigne, entière entre ses piles, à l’endroit et sans étirement', () => {
     expect(COMMERCES.length).toBe(nombre); expect(NOMMES.length).toBe(avecNom);
@@ -93,7 +98,7 @@ describe.each(Object.entries(LIEUX))('T553, T557 : commerces du lieu %s', (nom, 
   it('chaque commerce a une glace et, derrière elle, un fond de 50 cm au moins', () => {
     for (const c of COMMERCES) {
       const V = verre.filter(f => du(c, f.P)); expect(V.length, c.cle).toBeGreaterThan(0);
-      const glace = Math.max(...V.map(f => mur(c, f.P)[0][1])), F = faces.filter(f => du(c, f.P) && bornes(f.P, 2)[1] - bornes(f.P, 2)[0] > 1.5 && glace - mur(c, f.P)[0][1] > 0.5); expect(F.length, `fond de ${c.cle}`).toBeGreaterThan(0);
+      const glace = Math.max(...V.map(f => mur(c, f.P)[0][1])), F = moities.filter(t => du(c, t) && bornes(t, 2)[1] - bornes(t, 2)[0] > 1.5 && glace - bornes(mur(c, t), 1)[1] > 0.5); expect(F.length, `fond de ${c.cle}`).toBeGreaterThan(0);
     }
   });
   it('deux voisins ne montrent jamais la même vitrine, et aucune matière de plus', () => {
@@ -114,7 +119,7 @@ describe('T553, T557 : les noms', () => {
     const ecart = (a, b) => { let L = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const M = [i]; for (let j = 1; j <= b.length; j++) M[j] = Math.min(L[j] + 1, M[j - 1] + 1, L[j - 1] + (a[i - 1] !== b[j - 1])); L = M; } return L[b.length]; };
     for (const [vrai, jeu] of table) expect(ecart(nu(vrai), nu(jeu)), `${vrai} / ${jeu}`).toBeGreaterThanOrEqual(2);
     expect(ecart('fnac', 'fnoc')).toBe(1);
-    const code = ['enseignes_rue', 'boutiques', 'pieces_vitrine', 'enseignes_luxe', 'boutiques_luxe', 'pieces_luxe', 'malesherbes'].map(f => lire(`tools/lieux/commun/${f}.py`)).join('\n'), fiches = Object.values(FICHES).concat(['royale', 'madeleine'].map(n => JSON.parse(lire(`tools/lieux/${n}/fiche.json`)).paquet.style.commerces)).map(f => JSON.stringify(f)).join('\n');
+    const code = ['enseignes_rue', 'boutiques', 'pieces_vitrine', 'enseignes_luxe', 'boutiques_luxe', 'pieces_luxe', 'malesherbes', 'boutiques_boulevard'].map(f => lire(`tools/lieux/commun/${f}.py`)).join('\n'), fiches = Object.values(FICHES).concat(['royale', 'madeleine'].map(n => JSON.parse(lire(`tools/lieux/${n}/fiche.json`)).paquet.style.commerces)).map(f => JSON.stringify(f)).join('\n');
     // les mots courants (« Orange », « Paul ») ne sont cherchés que comme texte d'enseigne
     const enseignes = [...code.matchAll(/\bE\((['"])(.+?)\1, /g)].map(m => nu(m[2])); expect(enseignes.length).toBeGreaterThan(60);
     // le vrai nom en entier, pas au début d'un nom plus long (« L'Éclusette »)

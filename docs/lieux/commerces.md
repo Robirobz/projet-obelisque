@@ -5,6 +5,7 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 ## Ce qui est sûr, ce qui ne l'est pas
 - **Qui est là** : OpenStreetMap, chargé les 25 et 26 décembre. La date de chaque ligne est celle du dernier passage noté sur le point ; plusieurs ont plus de deux ans.
 - **À quoi ça ressemble** : photos Panoramax redressées sur le plan de chaque façade, avec des outils jetables. Sûr : Tronchet, Havre, est de la Madeleine (octobre 2026). Moyen : Haussmann, Augustin (février 2025). Vieux : rue Royale (novembre 2024), ouest de la Madeleine (juin 2024).
+- **T570 (27 déc.)** : OSM relu (dates de 2026 pour les grands noms du boulevard), photos sphériques d'octobre 2026 au haut de la rue Tronchet : trois commerces de plus. Ailleurs sur le boulevard, rien de plus récent que février et juillet 2025. Guirlande, Tempérance et Ilvanelle : cherchés sur le web, aucun commerce du même métier trouvé ; registre non consulté.
 - **Wikimedia Commons n'a pas servi** : le site a refusé nos demandes (erreur 429). Ni Google Maps ni Street View.
 - **Rien vu** : boulevard Haussmann au sud entre s 290 et 440, bout nord-ouest de la rue Royale, arcades de Rivoli, intérieur du passage du Havre.
 - Travaux et palissades vus sur les photos : ne pas les dessiner.
@@ -52,6 +53,7 @@ En **gras** : cherché sur le web et au registre des sociétés, aucun commerce 
 | Le Chat Bleu | Le Chien Bleu | Nicolas | **Nicodème** | Clarks | Clarkelin |
 | Afflelou | Affleury | La Compagnie du Lit | **La Compagnie des Songes** | Renault | **Renaudot** |
 | Voisin | Voisinage | Monoprix | **Monoprune** | Maison de la Literie | Maison de la Couette |
+| Guerlain | Guirlande | Tempur | Tempérance | Ilva | Ilvanelle |
 | Slowear | Le Temps Lent | Louis Pion | Pivoinet | Luca Faloni | Lucien Falaise |
 | Café Lapérouse | Café des Amiraux | Smith&Son | Smythe & Daughter | Galeries Lafayette Gourmet | Galeries Fayolette Gourmet |
 
@@ -67,9 +69,9 @@ Même commerce, même nom partout (Paulino et Prêt à Grignoter servent deux fo
 - **`royale`**. Vitrine profonde : Maximin's, Laliane, Bon Pompon, Rolvix, Gucielli, Chanterel, Ladorinette, Ralf Laurier. Enseigne propre : Minimin's, Christorelle, Bernardouin, Saint-Lothaire, Breitwald, Audemont Piguel, Dauphin & Avilonne, Joaillerie Montclar, Diaurel, Wemperlé, Maximo Duetti. Le reste en devanture teintée.
 - **`madeleine`**. Vitrine profonde : Tesselia, Faucheval, La Kaspienne, Heptathlon. Enseigne propre : Le Sculpteur de Cacao, Moutardes Corvisart, Faucheval, Prunelier, Maison Truffier, Leroy Mage, Café Mirandole, Le Londinium, Figarolle, Oyshana. Le reste en devanture teintée.
 - **`tronchet`**. Vitrine profonde : Petit Voilier, Roi Artus, Étamine, Madurelle, Le Chaudron, Rosa Clarence. Enseigne propre : Café de la Colonnade, Cluzeraie, Saint-Jacques, Kozème, Jacadabra, Le Dimanche, Sérénade, Pierrot et Violine, Comptoir des Lainiers, Marionnette, Pain d'Épice, Érénie, Pierre Vaudelin, Carélise, Falconetta, La Sacocherie, Le Village du Temple, Palais des Tisanes, Bolivelle, Natalune, Éden Square, Venchetto. Le reste en devanture teintée.
-- **`haussmann`**. Vitrine profonde : Zarabelle, Jadis Sports, Pop Martin. Enseigne propre : Les Thés de Rosalie, Bosquet, Manguier, Paulino, Adelias, Galeries Fayolette Gourmet. Le reste en devanture teintée.
+- **`haussmann`**. Vitrine profonde : Zarabelle, Jadis Sports, Pop Martin. Enseigne propre : Les Thés de Rosalie, Bosquet, Manguier, Paulino, Guirlande, Venchetto, Adelias, Galeries Fayolette Gourmet. Le reste en devanture teintée.
 - **`havre`**. Vitrine profonde : Helmia, Le Lynx Volant, Krispy Crumb, Frénac, Burger Marquis. Enseigne propre : Paulino, Carolombe, Morganelle, Mandarine, Frénac, Buffet du Havre, À la Ville d'Alençon, Verres & Co, Grande Pharmacie, Brasserie Morillard, Starbrick Coffee. Le reste en devanture teintée.
-- **`augustin`**. Vitrine profonde : Aroma-Sphère, Nicodème, La Compagnie des Songes, Renaudot, Caves Anselme. Enseigne propre : Damarine, Grand'Optique, Bomperche, Le Major Poivre, Le Chien Bleu, Brasserie Réglisse, Le Grand Triolet, Affleury, L'Arche Rousse, Maison de l'Anneau, Voisinage, Café de la Caserne, Monoprune, Maison de la Couette, L'Escampille, Pharmacie. Le reste en devanture teintée.
+- **`augustin`**. Vitrine profonde : Aroma-Sphère, Nicodème, La Compagnie des Songes, Renaudot, Caves Anselme. Enseigne propre : Damarine, Grand'Optique, Bomperche, Le Major Poivre, Le Chien Bleu, Brasserie Réglisse, Le Grand Triolet, Affleury, L'Arche Rousse, Maison de l'Anneau, Voisinage, Café Augustelle, Monoprune, Maison de la Couette, L'Escampille, Pharmacie. Le reste en devanture teintée.
 
 ## L'essai de trois devantures
 Roi Artus, Étamine et Sérénade, rue Tronchet côté ouest, y 831 à 856, posées dans la page qui tourne ; rien n'en reste dans Git.
@@ -85,17 +87,15 @@ Compté avec les pièces de l'essai (P 380 triangles, E 135, T 12), une enseigne
 | `royale` (fait) | 8 / 11 / 15 | voir `royale.md` | 1024 | 2.7 | 313 ko | 23 724, 10, 1.5, 481 924 (T566) |
 | `madeleine` (fait) | 5 / 12 / 13 | voir `madeleine.md` | 1024 | 2.6 | 335 ko | 3 967, 1, 2.6, 108 628 (T566, boulevard et dôme compris) |
 | `tronchet` (fait) | 6 / 22 / 24 | voir `tronchet.md` | 624 | 3.3 | 139 ko | 9 163, 1, 0.4, 320 592 |
-| `haussmann` et `opera` | 3 / 6 / 10 | 2 070 | 160 | 0.8 | 84 ko | ouest 11 317, 2, 2.4, 387 256 ; est 30 618, 18, 4.0, 611 360 (T559) |
+| `haussmann` (fait) | 3 / 8 / 10 | voir `haussmann.md` | @H@
 | `havre` (fait) | 5 / 11 / 13 | voir `havre.md` | 416 | 2,3 | 107 ko | 279, 4, 4,1, 307 428 |
-| `augustin` | 5 / 16 / 17 | 4 264 | 512 | 2.7 | 199 ko | 2 873, 7, 3.2, 142 960 |
-| **Total** | | **23 120** | | | **1 059 ko** | |
+| `augustin` (fait) | 5 / 14 / 14 | voir `augustin.md` | @A@
 
 Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le boulevard, où tout entre dans les maillages de T530. **Aucun programme nouveau.**
 
 **Où le reprendre**
 - `royale` et `madeleine` : `facade-m` est déjà à 256 × 512 (T556) ; le sol pèse 12 Mio contre 3,6 à 6,3 dans les quatre autres rues : le réduire rend plusieurs Mio, mais il est sous les yeux, à juger à la caméra du jeu.
-- `haussmann` : ôter les façades peintes remplacées, sinon les 223 triangles libres ne suffisent pas ; agrandir la feuille `magasins` au lieu d'en ajouter une, et rendre 0,5 Mio ailleurs.
-- `augustin` : les octets manquent (199 ko pour 143 libres) ; ôter les façades remplacées, demi-feuille de silhouettes. Le Cercle (T554) passe avant.
+- `augustin` (T570) : rangs vides de l'atlas des façades ôtés, triangles jamais vus retirés (`caches.py`), rez-de-chaussée à plat entre les commerces. `caches.py` sert à tout lieu plein.
 
 **Téléchargement** : plus de plafond pour toute la carte (propriétaire, 26 déc., `louvre.md`, « Poids »), un par lieu : 2 097 152 octets, 1 600 000 téléchargés (`zones.md`, Budgets ; règle `budget-octets`). La colonne « Octets » est donc la seule contrainte ; le total n'est qu'affiché par `node test/lieu.mjs`. Estimations : 1,1 Mo pour les commerces des six lieux, 0,3 pour le découpage ci-dessous (sol et murs en double).
 
@@ -106,8 +106,7 @@ Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le bou
 - **Le prix** : l'église ferme la rue Royale, il faut sa façade sud en doublure dans `royale` (`voisin.py`), et la rue en doublure vue des marches. Place de la porte, règle `catalogue` et passage sans à-coup : à prouver avant de dessiner les boutiques. Tâche à part, avant les commerces de la rue.
 
 ## Ordre conseillé (T557)
-1. **Tronchet** : fait (T553). Prêt à Grignoter et Venchetto, au-delà de y 960, sont sur un mur du paquet `haussmann` : à faire avec lui.
+1. **Tronchet** : fait (T553). Prêt à Grignoter et Venchetto, au-delà de y 960, sont dans `haussmann` (T570).
 2. **Havre** : fait (T557).
 3. **Royale et Madeleine** : faits (T566). Aucune photo plus récente trouvée.
-4. **Augustin**, après T554.
-5. **Haussmann**, après T551 : peu de boutiques, paquet plein.
+4. **Haussmann** (ouest) et **Augustin** : faits (T570) ; l'est du boulevard est T569, dans `opera`.

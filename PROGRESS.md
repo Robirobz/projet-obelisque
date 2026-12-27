@@ -7399,3 +7399,13 @@ Paquet `tuileries` v21 ; décision, sources, mesures et limites : `docs/lieux/tu
 - **Raccord du tronc et de la maîtresse branche.** Deux tubes bout à bout laissaient une marche ; le dernier anneau du tronc rentre maintenant dans la branche.
 - **Le compte des statues ne bouge pas** : la place de l'œuvre garde son rang dans la distribution des figures, donc les autres statues sont les mêmes.
 - **Essayé, retiré** : fougères en couronne autour de la souche (432 triangles, l'air de plantes en pot).
+
+## T570 : commerces de l'ouest du boulevard Haussmann et de la place Saint-Augustin (27 déc., builder-visual, branche locale `t570-boulevard`)
+
+Ce qui est posé, les mesures et les limites : `docs/lieux/haussmann.md` et `docs/lieux/augustin.md`, sections T570. Ici, ce qui a coûté.
+
+- **Première construction d'`augustin` : 72 240 triangles, 25,8 Mio, 2 349 316 octets.** Un front à commerces passait en relief 2 (T557) : 156 m de vitrines en volume pour cinq commerces. À plat hors des commerces, barrières à une face, relief ôté au fond des rues : 63 355. Contours des silhouettes simplifiés à 3 pixels et triangles jamais vus : 59 208.
+- **`caches.c`** : tampon de profondeur en C, 400 x 400 pixels, quatre vues de 90 degrés par œil, faces avant seules comme dans le jeu. 18 716 yeux, 51 295 triangles, 94 s sur quatre cœurs. La clef d'un triangle est la somme de contrôle de ses neuf coordonnées au 1/128 m.
+- **Paquet au-dessus du plafond : le lieu ne s'ouvre pas du tout** (`octetsMax`), et `lieu.mjs --vue` rend l'ancienne planche sans le dire dans sa sortie normale : effacer la planche avant.
+- **Les autres lieux ne bougent pas** : `havre`, `tronchet` et `madeleine` rebâtis avec les outils d'avant et d'après, mêmes voisins : mêmes octets. `havre` v10 et `tronchet` v14 du dépôt étaient déjà en retard d'un tour sur leurs voisins, avant cette tâche.
+- **Essai de T553 étendu** aux deux lieux ; il a trouvé un nom étiré de 44 % (Aux Hirondelles, peint pour 12 m et posé sur 4,6) et un store qui passait devant un nom à l'angle du Grand Triolet.

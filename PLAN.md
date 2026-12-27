@@ -30,7 +30,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
 | T505 | **Louvre: fixes of review 1**: `louvre.md`; left: the tree (B874) | review | builder-visual | |
 | T569 | `opera`: Société générale seat, « Maison », real shops | doing | builder-visual | |
-| T570 | Real shops: `haussmann` (west), `augustin` | doing | builder-visual | |
+| T570 | Real shops: `haussmann` v14 (west), `augustin` v8 | review | builder-visual | 60 fronts; `augustin` is full: `caches.py`. Left: rebuild `opera`, `havre`, `tronchet` (B900) |
 | T558 | **Notables around the square**: Rivoli front, Saint-Florentin left | doing | other session | With T504 (B876) |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Adjust, no rewrite, stay on WebGL2. Owner's limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Done: people (T73–T78, T83, T89), trees and sky (T80, T88), ground (T81), façades (T84). Since: light, stone, far trees (T91–T95, T141), night city, far people (T250–T262), nothing hides the player (T263, T290), hero stance, ground, groups (T272, T291–T297). Now: T295 (daylight), an independent look at the people |
 
@@ -278,3 +278,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B575 | Found in T260, tree part done by T271 (narrow copies): windows in relief north of the crossing (after B580) |
 | B595 | Zones: rue Royale railing at x 27.4 (y 560–600) and lamp at (−60.2, 596) said to cross the hero; not reproduced (T290, captures) | later |
 | B819 | (T510) Christmas with the people pack not measured (400k triangles); hatched rink snow bank; grey stadium side walls; biathlon knock-down while aiming not handled | todo |
+| B900 | (T570) `opera`, `havre`, `tronchet`: distant views of `haussmann` still show the old shop fronts; rebuild them | todo |
+| B901 | (T570) `caches.py` on the other full packs (`carree`, `quai`): never-seen triangles are 7 % of `augustin` | todo |

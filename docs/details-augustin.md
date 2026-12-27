@@ -77,7 +77,7 @@ Liste tenue et contrôlée : `tools/lieux/augustin/notables.json` (T555) ; ici, 
 
 ## Commerces du boulevard et de la place
 
-Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, budgets et ordre : `lieux/commerces.md`. Rang **P** = vitrine profonde, **E** = enseigne et teintes propres, **T** = devanture teintée. Positions au nu du mur, en mètres ; longueurs à ±2 m, déduites des points du relevé et des photos. Teintes prises sur la photo, donc salies par son jour : à éclaircir au dessin. « charte » = façade non vue, couleurs connues de la marque. Repère du lieu : s vers l'ouest, x+ au nord. Photos de février 2025 pour l'essentiel. Sources : OpenStreetMap (ODbL, date du dernier passage), Panoramax (Ville de Paris / Immergis et nassigny, Licence Ouverte ; amicklew et benoitdd, CC BY-SA), photos regardées, aucune gardée.
+Relevé T552, 26 décembre 2026, **mis à jour et posé par T570 le 27** ; règle : `lieux/enseignes.md` ; noms, tri, budgets et ordre : `lieux/commerces.md`. Rang **P** = vitrine profonde, **E** = enseigne et teintes propres, **T** = devanture teintée. Positions au nu du mur, en mètres ; longueurs à ±2 m, déduites des points du relevé et des photos. Teintes prises sur la photo, donc salies par son jour : à éclaircir au dessin. « charte » = façade non vue, couleurs connues de la marque. Repère du lieu : s vers l'ouest, x+ au nord. Photos de février 2025 pour l'essentiel. Sources : OpenStreetMap (ODbL, date du dernier passage), Panoramax (Ville de Paris / Immergis et nassigny, Licence Ouverte ; amicklew et benoitdd, CC BY-SA), photos regardées, aucune gardée.
 
 | s ou (x, y) | m | Métier | Réel | Jeu | Devanture, store, enseigne | Vitrine | Rang | Source |
 |---|---|---|---|---|---|---|---|---|
@@ -97,12 +97,14 @@ Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, bud
 | s 389–398 | 9 | restaurant | Ïnouï | Trattoria Bellacqua | store rouge `#714140` | tables | T | photo 02/25 |
 | s 403–413 | 10 | banque | BNP Paribas | Banque | bandeau vert noir `#32373a`, panneaux blancs | guichets | T | photo 02/25, OSM 10/26 |
 | **Nord (x 14,2)** | | | | | | | | |
-| s 31–52 | 21 | brasserie | Triadou Haussmann | Le Grand Triolet | deux étages de stores lie-de-vin `#7b413f`, lettres dorées, fleurs rouges | terrasse large | E | photo 02/25, OSM 07/26 |
+| s 46–53 et l'angle | 8 | brasserie | Triadou Haussmann | Le Grand Triolet | l'angle du boulevard et de la rue de l'Arcade : stores lie-de-vin, lettres dorées ; le reste de sa façade est hors de vue | tables | E | photo 02/25, OSM 07/26 |
 | s 52–60 | 8 | vins | Nicolas | Nicodème | boiserie lie-de-vin `#260b0f` à l'ombre, écriture jaune | bouteilles, affiches | P | photo 02/25, OSM 09/26 |
 | s 61–71 | 10 | chaussures | Clarks | Clarkelin | noir, écriture blanche | souliers | T | photo 02/25, OSM 08/25 |
 | s 71–80, 88–92 | 13 | opticien | Afflelou | Affleury | pierre beige, capitales blanches penchées, serrées | lunettes | E | photo 02/25, OSM 08/26 |
+| s 80–88 | 8 | soins | DJG Beauté | — | façade ordinaire | aucune | — | OSM 12/26 |
 | s 92–108 | 16 | café | L'Arcade | L'Arche Rousse | stores noirs à bord blanc, angle | terrasse | E | photo 02/25, OSM 08/25 |
-| s 112–158 | 46 | en travaux | — | — | échafaudage en 02/25 : dessiner la façade | aucune | T | photo 02/25 |
+| s 112–158 | 46 | en travaux | — | — | façade ordinaire | aucune | — | OSM 02/26 |
+| s 177–184 | 7 | à louer | — | — | façade ordinaire | aucune | — | OSM 02/26 |
 | s 255–278 | 23 | literie | La Compagnie du Lit | La Compagnie des Songes | bandeaux bleu vif, capitales blanches, lune jaune, bande bleue sur les glaces | lits | P | photo 02/25, OSM 08/24 |
 | s 280–287 | 7 | soins | Dépil Tech | Institut Hélianthe | blanc, volets noirs | aucune | T | photo 02/25 |
 | s 297–306 | 9 | banque | CIC | Banque | pierre, tringles bleues | aucune | T | photo 02/25 |
@@ -111,8 +113,9 @@ Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, bud
 | s 367–385 | 18 | voitures | Renault | Renaudot | noir, jaune vif, minuscules grasses | une petite voiture jaune | P | photo 02/25, OSM 08/26 |
 | s 385–395 | 10 | costumes | Les Nouveaux Ateliers | Maison Dormois | noir, lettres blanches | costumes | T | photo 02/25 |
 | s 399–408 | 9 | chocolat | Voisin | Voisinage | store orange `#a25437`, grande écriture blanche | torréfacteur, papillotes | E | photo 02/25, OSM 07/26 |
+| s 405–418 | 13 | café | Café Saint-Augustin | Café Augustelle | angle, store bordeaux, lettres dorées : à l'estime | tables | E | OSM 07/26, façade non vue |
 | **Place Saint-Augustin** | | | | | | | | |
-| (35, 452) | 14 | café | La Pépinière | Café de la Caserne | store vert sombre, parasols écrus, chaises rouges | terrasse | E | photo 02/25, OSM 04/24 |
+| (35, 452) | 14 | café | La Pépinière | Brasserie | au pied du Cercle : ses stores bordeaux de T554, d'après des photos d'octobre 2026 plus récentes que le store vert de 02/25 ; inchangé | terrasse | E | photo 10/26, OSM 04/24 |
 | (-41, 468) | 20 | supermarché | Monoprix | Monoprune | pierre blanche, grandes capitales rouges `#a15150` | mannequins | E | photo 04/25, OSM 12/26 |
 | (-49, 499) | 10 | banque | CCF | Banque | blanc, lettres noires | aucune | T | photo 04/25 |
 | (-20, 522) | 10 | sandwichs | Pret A Manger | Prêt à Grignoter | noir, prune | comptoir | T | photo 02/25, OSM 12/26 |
@@ -121,7 +124,7 @@ Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, bud
 | (35, 528) | 16 | restaurant | L'évasion | L'Escampille | bandeau brun rouge `#4b3630`, minuscules blanches | bouteilles | E | photo 07/25 |
 | s 525–540 nord | 15 | pharmacie | Pharmacie Rogé Cavaillès | Pharmacie | boiserie gris lilas, lettres vertes, croix | présentoirs | E | photo 02/25 |
 | s 540–558 nord | 18 | vins | Augé | Caves Anselme | longs stores noirs `#1c1b1f`, lettres blanches, bois sombre, tonneaux | bouteilles jusqu'au plafond | P | photo 02/25, OSM 11/25 |
-| s 584–590 nord | 6 | café | Noir | Café Grenat | panneau blanc sculpté, capitales noires | comptoir | T | photo 02/25, OSM 09/26 |
+| s 584–590 nord | 6 | café | Noir | Café Grenat | panneau blanc sculpté, capitales noires ; au-delà de la barrière, non dessiné | comptoir | — | photo 02/25, OSM 09/26 |
 
 ## Sources (lues le 26 déc. 2026)
 
