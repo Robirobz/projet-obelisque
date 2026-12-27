@@ -108,4 +108,6 @@ Relevé, teintes et commerces : `docs/details-malesherbes.md`. Plan des quatre l
 
 **Roulé aux commandes** (manche tactile, pilote à poursuite pure, rendu logiciel, `zones=1&proches=0&hd=0`) : rue Royale → place → boulevard → Saint-Augustin → demi-tour → retour → rue Tronchet → demi-tour → rue Royale. Boulevard à 54 puis 123 km/h, à moto 224 km/h : **0 arrêt, 0 choc, 0 attente à une barrière**, aller et retour. Les arrêts rencontrés venaient du pilote : départ à contresens rue Royale ; trajet tracé sur le terre-plein de la Madeleine (bouche de métro, bancs, en (-45 ; 615)) ; demi-tour rue Tronchet contre une voiture garée (-6 ; 705). Un choc léger rue Royale en (5 ; 351), voiture seulement, sans arrêt : objet non identifié. Au plus 144 appels et 314 504 triangles (retour de la rue Tronchet). 0 erreur de page.
 
+**À pied** (un sens, rue Royale → Madeleine → trottoir du boulevard → Saint-Augustin) : arrivé, 0 attente à une barrière ; 5 arrêts contre du mobilier du trottoir (le pilote va tout droit), levés par un pas de côté. Au plus 129 appels et 188 827 triangles. Le retour à pied n'a pas été refait.
+
 **Non vérifié** : iPhone, temps d'image, suite de rendu, vitest entier, nuit, deux téléphones.
