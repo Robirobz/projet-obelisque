@@ -7716,3 +7716,12 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - Sonde aux touches (rendu logiciel, une fois) : à pied Concorde → Madeleine → boulevard → Saint-Augustin → retour → rue Tronchet → rue Royale, aucune attente à une barrière, 137 appels et 330 960 triangles au plus, 0 erreur de page. En voiture : arrêt en (-56,5 ; 509,5) contre deux voitures garées de la place, en travers du débouché ; le reste n'a pas été roulé.
 - `npm run check -- --lieu malesherbes madeleine augustin royale` : vert (4 étapes, 293 essais sur 293). Au premier passage, `relais.test.mjs` (T194, voies) a échoué une fois, machine chargée, puis est passé seul (19 sur 19) et au second passage : non expliqué.
 - Détail, vues, grue de l'horizon et reste : `docs/lieux/malesherbes.md`, « T673 ».
+
+## T678 : débouché du boulevard Malesherbes libre de voitures garées, grue repliée dès la rue Royale (27 déc., boucle en voiture pas finie)
+
+- **Paquet** : `madeleine` v7, 2 004 348 octets ; `style.debouches` `[[-64.3, 497.4, 562.9]]` ouvre le trottoir ouest dans `sim.trottoirs` (`deboucher`, `tools/map/zones_madeleine.py`). Annexe `madeleine-malesherbes-v3` refaite, identique à l'octet. Construction : 4 min 34 s (paquet et annexe). Le relevé `royale.osm` vient d'un autre arbre de travail ; l'écorce des platanes est relue dans `royale-v26` (photo injoignable d'ici).
+- **Essai** `client/test/t678-debouches.test.mjs` : pour chaque porte de `PORTES` (20), largeur lue dans les aires des deux lieux, puis aucune voiture de `garer` en travers (plus de 20° avec la normale) à moins de 10 m du plan, ni aucun rond à moins de 1,25 m de lui. Témoin : les deux morceaux du trottoir recollés, au moins 4 voitures en travers. Sur v6 : 6 voitures à 6,0 m.
+- **Grue** : `GRUE_Y` 280 (`client/src/lointain.ts`). `t252.test.ts` : de tout point de la bande du seuil, le sommet de la carte passe 1,08 m sous les 17 m déclarés des murs de la rue Royale (œil à 3,4 m contre le mur est) ; témoins : aucun mur autour de 800, marge négative à 400 (-4,28 m). Sur la place, les indices du panorama ne bougent pas.
+- **`t556-raccord`** : pignon du nord du débouché admis par son plan (détail : `docs/lieux/madeleine.md`, « T678 »).
+- **Contrôle** : `npm run check -- --lieu madeleine malesherbes royale tronchet` : tsc, docs, lieu (4 lieux OK), zones 290/290 essais. Ni suite de rendu ni vitest entier.
+- **Sonde** : entrée du boulevard en voiture sans arrêt ; arrêt en (-347,2 ; 752,8) dans `malesherbes`, voiture renvoyée à (27 ; -44) ; le reste de la boucle n'a pas été roulé.

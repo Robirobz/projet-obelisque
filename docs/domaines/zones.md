@@ -88,7 +88,7 @@ A `parent` zone opens from inside it; `liens` adds gates. Two loaded and drawn a
 
 **Seats, parked cars, paint**
 - Pack chairs and benches are player seats (T301): keep their front clear (standing place, 0.44 m seat); the 0.32 m low chairs give none.
-- Parked cars can be taken (T300): leave each a way out, and the empty place clean.
+- Parked cars can be taken (T300): leave each a way out and a clean spot. `garer` parks across a side street's mouth: cut its sidewalk (`debouches`, T678).
 - Paint on a folded ground sheet read the wear at the wrong place: shift its reading with `aP.w` (T302).
 
 **Process**
@@ -105,14 +105,14 @@ The place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Nota
 3. Never edit `shared/zones.ts` or `shared/lieux/` by hand: the first only gathers the generated entries (`ZONES`, `ROYALE_MURS`).
 4. Control from the first pack, before any detail pass: `node test/lieu.mjs <nom>` (from `client/`; no name: every zone). Failing rules name the fix; an accepted defect goes in `client/test/lieu/exceptions.mjs`.
 5. `lieux.test.mjs` (in `--fast`) fails if the generated catalogue or a pack does not follow its fiche. `lieu.test.mjs` runs the same control in vitest.
-6. Looking at your own work is free (`CLAUDE.md` §7), test suites are not: `node test/lieu.mjs <nom> --court` (5 views, under 1 min) or `--vue x,y,cap` (yours, repeatable); `--images` is all 12 (over 2 min). `npm run check -- --lieu <nom>` is the loop (under 1 min). `deploy/publication.mjs` lists the packs itself.
+6. Looking at your own work is free (`CLAUDE.md` §7), test suites are not: `node test/lieu.mjs <nom> --court` (5 views, 1 min) or `--vue x,y,cap` (yours); `--images` is all 12 (2 min). `npm run check -- --lieu <nom>` is the loop (1 min). `deploy/publication.mjs` lists the packs itself.
 
 ## Limits true for any zone
 
 - Not on iPhone.
 - At night the pack keeps its day textures (B570) and takes no photo pack. No reflection pass, no climbing onto terraces, nothing knocked over.
 - Each phone draws its own zones: a player in an unloaded one shows in the far scenery.
-- Never measured: opening at high speed; textures alternating with photos (B549).
+- Never measured: textures alternating with photos (B549).
 
 ## Files
 
@@ -127,7 +127,7 @@ The place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Nota
 
 Vitest (`client/test/`).
 
-- All places: `notables.test.mjs`, `lieu.test.mjs` (`docs/lieux/controle.md`), `lieu/` (its rules), `lieux.test.mjs` (fiche, catalogue and packs agree), `lieu.mjs` (command line; `--court`, `--vue`, `--images`; `--neuf` warns above 75 % of a budget).
-- Engine: `t582-carrefour` (`t582-essai.mjs`), `t608-carrefour` (`.test.mjs`), `zones.test.mjs` (pack against catalogue, budgets, hub names), `zones-moteur.test.mjs` (gate leaves, on foot, levels, two zones), `zones-cycle.test.ts`, `zones-mobiles.test.mjs`, `t494.test.mjs`, `zones-chaine`, `zones-boucle` (`.test.mjs`), `t383-raccord`, `t389-`, `t402-`, `t455-raccord`, `t499-chaine`, `t504-boucle`, `t600-annexes`, `t606-cour-de-rome`, `t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans`, `t633-opencities` (`.test.mjs`), `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-porte`, `t441-rues`, `t550-portes`, `t551-finitions`, `t571-pignons`, `t571-rues`, `t602-rasant` (`.test.mjs`), `relais.test.mjs`.
+- All places: `notables.test.mjs`, `lieu.test.mjs` (`docs/lieux/controle.md`), `lieu/` (its rules), `lieux.test.mjs` (fiche, catalogue and packs agree), `lieu.mjs` (command line; `--neuf` warns above 75 % of a budget).
+- Engine: `t582-carrefour` (`t582-essai.mjs`), `t608-carrefour` (`.test.mjs`), `zones.test.mjs` (pack against catalogue, budgets, hub names), `zones-moteur.test.mjs` (gate leaves, on foot, levels, two zones), `zones-cycle.test.ts`, `zones-mobiles.test.mjs`, `t494.test.mjs`, `zones-chaine`, `zones-boucle` (`.test.mjs`), `t383-raccord`, `t389-`, `t402-`, `t455-raccord`, `t499-chaine`, `t504-boucle`, `t600-annexes`, `t606-cour-de-rome`, `t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans`, `t633-opencities` (`.test.mjs`), `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-porte`, `t441-rues`, `t550-portes`, `t551-finitions`, `t571-pignons`, `t571-rues`, `t602-rasant`, `t678-debouches` (`.test.mjs`), `relais.test.mjs`.
 - Older: `havre`, `tuileries`, `t285`, `t287` (garden); `t260`, `t271`, `t282`, `t284`, `t302` (rue Royale).
 - `client/test/zones.mjs` (probe, owner's yes).
