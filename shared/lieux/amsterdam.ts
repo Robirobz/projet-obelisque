@@ -3,7 +3,7 @@ import type { ZoneCat } from '../zones';
 
 export const lieu: { rang: number; zone: ZoneCat } = { rang: 24, zone: {
   nom: "amsterdam",
-  version: 8,
+  version: 9,
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
@@ -14,7 +14,8 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 24, zone: {
   ny: 0.91152,
   aire: [[-211.978, 1416.205, 5.6, 209.5, 24.3], [-179.907, 1385.151, 13.55, 31.0, 24.3]],
   carte: {"noms": [["Rue d'Amsterdam", -200, 1392]]},
-  remplace: [],
+  remplace: ["zone-havre-loin-amsterdam-sol", "zone-havre-loin-amsterdam-volumes", "zone-havre-loin-amsterdam-fin", "zone-havre-loin-amsterdam-mur", "zone-havre-loin-amsterdam-mur-dos"],
   parent: "havre",
   sansPlace: 0,
+  repli: ["repli-sol", "repli-volumes", "repli-mur", "repli-mur-dos"],
 } };

@@ -214,3 +214,7 @@ Paquet v15. Pignons taillés et façade seule plus mince (`tronchet.md`, T571) :
 ## T574 (27 déc.)
 
 Paquet v16 : Pop Kermesse remplace l'ancien nom des six arcades, à un son de son modèle ; même bandeau rouge, même bonnet, lettres un peu moins larges. 1 942 200 octets, 54 637 triangles au pire, 39 appels, 23,9 Mio.
+
+## T668 (27 déc.)
+
+Paquet v17 : sa vue de `havre` prend aussi ce que `havre` montre de la rue d'Amsterdam (`voisin.avec_loin`), sans quoi le ciel se voyait au bout de cette rue. Ses 35 maillages propres sont identiques à ceux de v16, octet pour octet (relevé rechargé dans un arbre de travail neuf) ; seuls `loin-havre-*` changent.

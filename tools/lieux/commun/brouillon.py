@@ -934,8 +934,12 @@ class Brouillon:
             for v in self.voisins():                                              # T402 : porte en biais vers un enfant
                 mailles = [dict(e, m=VS.Porte(v['nom']).percer(e['m'], 13.0, v['sol'][1])) if au_sol(e) else e for e in mailles]; VS.raccorder(self, mailles, textures, mats, v['nom'], v['nom'], 'loin-' + v['nom'], 1, v)
                 B = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); q = VS.Porte(v['nom']); RA.barriere(Repere(B, q.x, q.y, q.a), *v['barriere'])
-                for xa, ya, xb, yb in v.get('barriere_aussi', []): RA.barriere(Repere(B, *q.jeu(xa, ya), q.a + math.atan2(yb - ya, xb - xa)), 0.0, math.hypot(xb - xa, yb - ya), 0.0)      # T666 : le bord d'une cour qui longe la rue de l'enfant
+                for xa, ya, xb, yb in v.get('barriere_aussi', []): RA.barriere(Repere(B, *q.jeu(xa, ya), q.a + math.atan2(yb - ya, xb - xa)), 0.0, math.hypot(xb - xa, yb - ya), 0.0, False)      # T666 : le bord d'une cour qui longe la rue de l'enfant (T668 : sans barreaux fins)
                 mailles.append(dict(nom='porte-' + v['nom'], mat='vcFlat', m=B))
+                if 'large' in v:                                             # T668 : le mobilier cuit dont le solide tombe ci-dessous n'est plus dessiné
+                    partis = [self.rl.solide(s) for s in self.solides if self.passe(s['x'], s['y'])]
+                    for e in mailles:
+                        if e['nom'].startswith(nom + '-mobilier'): VS.sans_solides(e['m'], partis)
                 self.solides = [s for s in self.solides if not self.passe(s['x'], s['y'])]; self.mobilier = [m for m in self.mobilier if not self.passe(m[1], m[2])]; self.velos = [q for q in self.velos if not self.passe(q[0], q[1])]
             for a, b in self.st.get('fondre', []):                                # T455 : un petit maillage versé dans un voisin de ton (un appel de moins)
                 K = {e['nom']: e for e in mailles}; VS.joindre(K[b]['m'], K[a]['m'], 'ombre' in a and b.endswith(('-dos', '-magasins2'))); mailles.remove(K[a])
@@ -949,7 +953,7 @@ class Brouillon:
             if not e['nom'].startswith('repli-') and not e['nom'].endswith('-sol'): pas = {k: min(v, self.st.get('pas', {}).get(k, v)) for k, v in pas.items()}      # T455 : ce qui vient du voisin garde ses sommets, comparés aux siens ; le sol aussi, pour ne pas faire de marche à une porte
             for k, v in e['m'].a.items():
                 if k in pas: e['m'].a[k] = (np.round(np.asarray(v) * pas[k]) / pas[k]).tolist()
-        if 'caches' in self.st: mailles = CA.retirer(nom, mailles, self.st['caches'].get('sauf', ()))      # T663 : ce qu'on ne voit de nulle part, après l'arrondi (les clefs sont celles du paquet)
+        if 'caches' in self.st: mailles = CA.retirer(nom, mailles, self.st['caches'].get('sauf', ()), self.st['caches'].get('garde', ()))      # T663 : ce qu'on ne voit de nulle part, après l'arrondi (les clefs sont celles du paquet)
         for t in textures if 'pas_sol' in self.st else []:                         # T455 : clarté du sol par paliers plus larges, le grain du shader les couvre
             if t['c'] == 2 and (t['nom'] in ('sol', 'repli-sol') or t['nom'].startswith('route-') and t['nom'].count('-') == 1):
                 q = self.st['pas_sol']; v = np.frombuffer(bytes(t['data']), np.uint8).reshape(-1, 2).copy(); v[:, 0] = np.minimum(255, v[:, 0].astype(int) // q * q + q // 2); t['data'] = v.tobytes()

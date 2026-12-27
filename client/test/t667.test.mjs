@@ -3,17 +3,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { LIEUX, HORS_JEU } from '@shared/lieux';
+import * as Lieux from '@shared/lieux';
 import { niveauZones, ZONES_PROTO } from '@shared/proto';
 import { boiteAire, dansZone } from '@shared/zones';
 import { banc, jusqua } from './lien-outils.mjs';
 
 const X = -427, Y = 2050, INDEX = path.resolve(import.meta.dirname, '../../shared/lieux/index.ts');
-const NOUVEAUX = ['amsterdam', 'clichy'], lieux = [...LIEUX, ...HORS_JEU].filter(z => NOUVEAUX.includes(z.nom));
+const NOUVEAUX = ['amsterdam', 'clichy'], HORS_JEU = Lieux.HORS_JEU ?? [], lieux = [...Lieux.LIEUX, ...HORS_JEU].filter(z => NOUVEAUX.includes(z.nom));
 // ajoutés au bout : les rangs des lieux en jeu ne bougent pas, et un lieu entré en jeu n'est pas compté deux fois
 const catalogue = {
   name: 'lieux-hors-jeu',
-  setup(b) { b.onLoad({ filter: /shared[\\/]lieux[\\/]index\.ts$/ }, () => ({ contents: `${fs.readFileSync(INDEX, 'utf8').replace('export const LIEUX', 'const VRAIS')}\nexport const LIEUX: ZoneCat[] = [...VRAIS, ...HORS_JEU];\n`, loader: 'ts', resolveDir: path.dirname(INDEX) })); },
+  setup(b) { b.onLoad({ filter: /shared[\\/]lieux[\\/]index\.ts$/ }, () => ({ contents: `${fs.readFileSync(INDEX, 'utf8').replace('export const LIEUX', 'const VRAIS')}\nexport const LIEUX: ZoneCat[] = [...VRAIS${HORS_JEU.length ? ', ...HORS_JEU' : ''}];\n`, loader: 'ts', resolveDir: path.dirname(INDEX) })); },
 };
 
 describe('T667 : jusqu’à la place de Clichy', () => {

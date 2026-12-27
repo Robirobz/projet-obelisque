@@ -24,14 +24,18 @@ def clefs(p, idx):
     q = np.round(np.asarray(p, float).reshape(-1, 3) * GRAIN).astype('<i4')[np.asarray(idx, int)].reshape(-1, 9); return np.array([zlib.crc32(t.tobytes()) for t in q], '<u4')
 
 
-def retirer(nom, mailles, sauf=()):
-    """`sauf` (T663) : préfixes de matériaux qu'on ne touche pas."""
+def retirer(nom, mailles, sauf=(), garde=()):
+    """`sauf` (T663) : préfixes de matériaux qu'on ne touche pas. `garde` (T668) : boîtes [x0, y0, x1, y1] du jeu où rien n'est retiré : là, ce qui cachait
+    au moment du relevé n'y est plus (une rue ouverte depuis), en attendant un relevé neuf."""
     if not os.path.exists(fichier(nom)): return mailles
-    K = np.frombuffer(base64.b64decode(open(fichier(nom)).read()), '<u4')
+    K = np.frombuffer(base64.b64decode(open(fichier(nom)).read()), '<u4'); gardes = 0
     for e in mailles:
         if not bati(e) or e['mat'].startswith(tuple(sauf)): continue
-        m = e['m']; idx = np.array(m.idx).reshape(-1, 3); g = idx[~np.isin(clefs(m.a['position'], idx.reshape(-1)), K)]; s, inv = np.unique(g, return_inverse=True); n = m.n()
+        m = e['m']; idx = np.array(m.idx).reshape(-1, 3); c = np.asarray(m.a['position'], float).reshape(-1, 3)[idx].mean(1); tenu = np.zeros(len(idx), bool)
+        for x0, y0, x1, y1 in garde: tenu |= (c[:, 0] > x0) & (c[:, 0] < x1) & (-c[:, 2] > y0) & (-c[:, 2] < y1)
+        cache = np.isin(clefs(m.a['position'], idx.reshape(-1)), K); gardes += int((tenu & cache).sum()); g = idx[tenu | ~cache]; s, inv = np.unique(g, return_inverse=True); n = m.n()
         m.idx = [int(i) for i in inv.reshape(-1)]; m.a = {k: np.asarray(v, float).reshape(n, -1)[s].reshape(-1).tolist() for k, v in m.a.items()}
+    if garde: print('%s : %d triangles du relevé gardés par `garde`' % (nom, gardes))
     return [e for e in mailles if e['m'].tri()]
 
 

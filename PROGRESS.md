@@ -7660,3 +7660,10 @@ Détail et suite : `docs/lieux/havre.md`, « T666 ». Paquets inchangés (`havre
 - **Bloquant** : les atlas `facade` des deux familles (`haussmann`/`havre`, `amsterdam`/`clichy`) diffèrent sur 9,3 % des pixels (seuil 24/255) ; `raccorder` les suppose égaux. 921 triangles de mur de `havre` et 461 d'`amsterdam` lisent une zone qui diffère.
 - **Portée** : partage à 85 m, passé 45 m de la porte : 355 triangles à portée sur 2 242 hors sol.
 - **Non fait** : aucune image, aucune traversée (sonde écrite, jamais lancée), `clichy` et `haussmann` non rebâtis, `caches.py havre` non refait (le paquet livré n'a pas changé : son relevé reste valable tant que la rue n'est pas ouverte), `horsJeu` non retiré. La construction d'`amsterdam` a tenté de joindre un hôte de textures que le réseau de la session refuse (écorce de platane) ; elle retombe sur le paquet `royale`, octets identiques.
+
+## T668 : raccord `havre`–`amsterdam` livré, les deux lieux du nord ouverts (27 déc. 2026)
+
+- Paquets : `havre` v16, `amsterdam` v9, `clichy` v8, `haussmann` v17, `tronchet` v18 ; `horsJeu` retiré d'`amsterdam` et de `clichy`. Détail, mesures, vues et défauts : `docs/lieux/havre.md`, « T666 et T668 ».
+- `voisin.py` : `_atlas_ici` (pans unis de l'atlas d'ici pour les murs du voisin qui lisent une zone différente ; pas de table de pièces équivalentes), `leger`, `portee_fin` (remplace le `portee` à yeux lointains de T666, que personne n'employait), `mobilier_hors_aire`, `sans_solides` ; `raccord.barriere(barreaux=False)` ; `caches.retirer(garde=)` : 8 triangles du relevé gardés autour de la porte, relevé non refait.
+- Mesuré : `havre` 59 453 triangles au pire, 37 appels, 2 017 672 octets, 1 508 116 téléchargés, 21,4 Mio ; `amsterdam` 49 364, 35, 1 637 120 ; sonde de travail : au pire 85 appels et 177 038 triangles sur 26 vues.
+- Non fait : suite de rendu, `multi`, coût par image, iPhone ; vitrage en aplat porte fermée non jugé de près ; relevé `caches.py havre` ; marche de la rue entière.

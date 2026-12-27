@@ -34,14 +34,14 @@ def avant(nom):
     return lire(nom) if os.path.exists(fichier(nom)) else {'rangees': [], 'arbres': []}
 
 
-def barriere(F, x0, x1, y):
-    """Barrières de ville en travers de la rue, de x0 à x1, sans inscription ; elles s'enfoncent à l'ouverture. T551 : une planche rouge et blanche en haut
+def barriere(F, x0, x1, y, barreaux=True):
+    """Barrières de ville en travers de la rue, de x0 à x1, sans inscription ; elles s'enfoncent à l'ouverture. `barreaux` faux (T668) : sans les quatre barreaux fins de chaque élément (16 triangles), pour un long pan de côté. T551 : une planche rouge et blanche en haut
     à la place de la lisse et de deux barreaux (grises, elles se perdaient à 35 m sur un passage piéton) ; autant de triangles qu'avant."""
     n = max(1, round((x1 - x0) / 2.8)); l = (x1 - x0) / n
     for i in range(n):
         a, b = x0 + i * l + 0.06, x0 + (i + 1) * l - 0.06; F.bloc(a, y - 0.025, b, y + 0.025, 0.22, 0.27, METAL, 'hsn')
         for x in (a, b): F.bloc(x - 0.025, y - 0.03, x + 0.025, y + 0.03, 0, 1.06, METAL, 'sn')
-        for k in range(1, 5):
+        for k in range(1, 5 if barreaux else 1):
             x = a + (b - a) * k / 5
             for s in (-1, 1): F.plan([(x - 0.012, y, 0.27), (x + 0.012, y, 0.27), (x + 0.012, y, 0.7), (x - 0.012, y, 0.7)], METAL, (0, s, 0))
         u = lambda k, haut: a + (b - a) * k / 4 + (0.09 if haut else -0.09) * (0 < k < 4)

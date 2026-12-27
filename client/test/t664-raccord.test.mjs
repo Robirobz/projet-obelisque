@@ -1,6 +1,6 @@
 // T664 : la rue d'Amsterdam (`amsterdam`) et sa suite jusqu'à la place de Clichy (`clichy`), au carrefour de la rue de Liège. La porte est
-// en biais ; chaque paquet montre de l'autre ses triangles mêmes et son sol même, et s'arrête à la même ligne. Les deux lieux sont hors du
-// jeu : la chaîne se juge ici sur un catalogue d'essai (`defautsChaine`), sans ouvrir la porte au joueur.
+// en biais ; chaque paquet montre de l'autre ses triangles mêmes et son sol même, et s'arrête à la même ligne. Depuis T668 les deux lieux
+// sont dans le jeu, derrière `havre` (`t666-raccord.test.mjs`) ; ce raccord-ci se juge encore seul, sur un catalogue d'essai (`defautsChaine`).
 import { beforeAll, describe, expect, it } from 'vitest';
 import { ZONES } from '@shared/zones';
 import { charger, HORS_JEU, preparer } from './lieu/index.mjs';
@@ -21,10 +21,10 @@ const copies = (p, lot) => { const q = p.inst.find(i => i.nom === lot)?.poses ??
 beforeAll(async () => { [A, C] = await Promise.all(['amsterdam', 'clichy'].map(charger)); n = [C.cat.nx, C.cat.ny]; });
 
 describe('T664 : la rue d’Amsterdam jusqu’à la place de Clichy', () => {
-  it('le catalogue : clichy derrière amsterdam, barrière, porte -2, place jamais vue, même niveau de serveur, tous deux hors du jeu', () => {
-    expect(C.cat).toMatchObject({ parent: 'amsterdam', fermeture: 'barriere', porte: -2, sansPlace: 0, proto: 11 }); expect(A.cat).toMatchObject({ fermeture: 'barriere', porte: -2, sansPlace: 0, proto: 11 });
+  it('le catalogue : clichy derrière amsterdam, barrière, porte -2, place jamais vue, même niveau de serveur, tous deux dans le jeu (T668)', () => {
+    expect(C.cat).toMatchObject({ parent: 'amsterdam', fermeture: 'barriere', porte: -2, sansPlace: 0, proto: 11 }); expect(A.cat).toMatchObject({ parent: 'havre', fermeture: 'barriere', porte: -2, sansPlace: 0, proto: 11 });
     expect(Math.abs(Math.hypot(...n) - 1)).toBeLessThan(1e-4);
-    for (const k of [A, C]) { expect(HORS_JEU.map(z => z.nom)).toContain(k.cat.nom); expect(ZONES.map(z => z.nom)).not.toContain(k.cat.nom); }
+    for (const k of [A, C]) { expect(ZONES.map(z => z.nom)).toContain(k.cat.nom); expect(HORS_JEU.map(z => z.nom)).not.toContain(k.cat.nom); }
   });
   it('la chaîne tient les règles des aires dans un catalogue d’essai (témoins : aire de l’enfant commencée à la porte, aire du parent prolongée de 3 m)', () => {
     const essai = (a, c) => defautsChaine([{ ...a, parent: undefined, fermeture: 'grille', porte: -1 }, c], () => true);

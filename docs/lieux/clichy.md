@@ -65,3 +65,7 @@ Défauts vus sur v1 : sol en grande nappe brun gris lue comme un dallage, sans v
 - **Sol pâle derrière la barrière, parent libéré** : c'était bien `repli-sol` (caché, on voit le ciel ; aucun autre maillage ne dessine ce sol), mais sa chaussée unie d'au-delà de 80 m lisait une dalle de trottoir de la feuille d'`amsterdam` (clarté 230, enrobé médian 166 à 178) : ajustement affine faussé de `_feuille`. Corrigé par `repli.fond_reel` (texel d'enrobé, clarté 178) ; cause, mesures et limites : `amsterdam.md`, « Défauts du raccord à `clichy` ».
 - **Mesuré** : 1 500 320 octets (1 500 328 avant). Essais : deux cas T665 dans `t664-raccord.test.mjs`, qui échouent tous deux sur les paquets d'avant (matière « dalle » au fond ; 223 potelets à tronc).
 - **Restent ouverts** : le bout sud de la rue d'Amsterdam laisse voir le ciel (pas de `repli` vers `havre`), et la liste d'`amsterdam.md`.
+
+## T668 (27 déc. 2026) : paquet v8
+
+Rebâti parce que `amsterdam` a désormais un `repli` (sa vue de retour vers `havre`), que la vue de retour d'ici reprend : 1 500 660 octets (1 500 320 en v7), 44 243 triangles au pire et 35 appels, inchangés. `horsJeu` retiré : le lieu s'ouvre derrière `amsterdam`.

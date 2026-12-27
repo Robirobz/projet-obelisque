@@ -1,9 +1,8 @@
 {
   "//": "Rue d'Amsterdam, de la rue de Liège à la place de Clichy, et la place (T617, docs/details-clichy.md). `repere` : la rue, en biais, est l'axe y, la porte l'origine. Enfant de `amsterdam` (T664, `repli`) ; hors du jeu tant que celui-ci n'est pas raccordé à `havre`.",
   "rang": 25,
-  "horsJeu": "s'ouvre avec amsterdam, quand celui-ci sera raccordé à havre ; positions au-delà de 2 000 m : T611",
   "paquet": {
-    "version": 7,
+    "version": 8,
     "constructeur": "clichy",
     "releve": {
       "bbox": [

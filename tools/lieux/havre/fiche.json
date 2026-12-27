@@ -2,7 +2,7 @@
   "//": "Rue du Havre et gare Saint-Lazare (T387, docs/details-haussmann.md). Dessiné dans son repère : y le long de la rue vers la gare (cap 124,7°), x vers la rue d'Amsterdam ; toutes les cotes de `style` y sont.",
   "rang": 5,
   "paquet": {
-    "version": 15,
+    "version": 16,
     "constructeur": "croisee",
     "releve": {
       "bbox": [
@@ -651,6 +651,10 @@
         [
           -60,
           -45
+        ],
+        [
+          34.3,
+          234.6
         ]
       ],
       "pieces": [
@@ -772,12 +776,6 @@
           "x": 54.5,
           "y": 151,
           "cap": 2
-        },
-        {
-          "genre": "autocar",
-          "x": 31.0,
-          "y": 206,
-          "cap": -104
         },
         {
           "genre": "potelets",
@@ -1047,6 +1045,13 @@
           1067,
           10,
           1090
+        ],
+        [
+          -131.55,
+          1210.06,
+          -126.55,
+          1289.06,
+          24.28
         ]
       ],
       "commerces": [
@@ -1266,7 +1271,15 @@
           "FOC": "0.25f",
           "HORIZON": "0.5f",
           "POINTS": 1
-        }
+        },
+        "garde": [
+          [
+            -201,
+            1187,
+            -76,
+            1320
+          ]
+        ]
       },
       "fondre": [
         [
@@ -1311,7 +1324,74 @@
           46,
           217
         ]
-      ]
+      ],
+      "voisin": {
+        "nom": "amsterdam",
+        "zone": [
+          -45,
+          -21,
+          45,
+          430
+        ],
+        "sol": [
+          -13,
+          7,
+          13,
+          80
+        ],
+        "pixels": 700,
+        "yeux": [
+          3,
+          215,
+          60
+        ],
+        "barriere": [
+          1.0,
+          5.6,
+          0.45
+        ],
+        "barriere_aussi": [
+          [
+            0.93,
+            0.5,
+            -5.54,
+            30.2
+          ]
+        ],
+        "large": 6.2,
+        "fondre": {
+          "z-mur-ombre": "z-mur-dos"
+        },
+        "fond_reel": true,
+        "sans_arbres": true,
+        "fonds": [
+          [
+            6.9,
+            424,
+            6.9,
+            -21,
+            15.5
+          ],
+          [
+            -6.9,
+            56,
+            -6.9,
+            424,
+            15.5
+          ],
+          [
+            -6.9,
+            424,
+            6.9,
+            424,
+            15.5
+          ]
+        ],
+        "leger": 60,
+        "atlas_ici": true,
+        "portee_fin": 120,
+        "mobilier_hors_aire": true
+      }
     }
   },
   "catalogue": {
