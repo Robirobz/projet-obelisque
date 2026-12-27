@@ -118,7 +118,7 @@ class Rivoli:
             # mur de la terrasse des Feuillants au coin de la place, au devant de celui du lointain
             for T in RU.chaine([(52.0, -446.2), (30.0, -446.2), (30.0, -480.5)]):
                 n = round(T.L / 4); w = T.L / n; [P.pan(T, i * w, 0, i * w + w, 4.2, 0, 'nu') for i in range(n)]; P.lame(T, 0, T.L, 4.2, 0.12, 4.55, 0.12, 'nu', (0, 0, 1, 0.1)); P.plat(T, 0, T.L, -0.5, 0.12, 4.55, 1, 'nu')
-            q = RU.chaine([(-36, -469.2), (0, -469.2), (0, -430.2), (-36, -430.2)]); P.masse(-0.6, -468.8, -36, -430.6, 17.3); [P.hotel(f, i < 3) for i, f in enumerate(q)]; self.F.plan([(-37, -481, -0.02), (-37, -415, -0.02), (-80, -415, -0.02), (-80, -481, -0.02)], SR.ENROBE, (0, 0, 1)); P.fond_de_rue(RU.Pan((-36.2, -480), (-36.2, -468)))
+            q = RU.chaine([(-36, -469.2), (0, -469.2), (0, -430.2), (-36, -430.2)]); P.masse(-0.6, -468.8, -36, -430.6, 17.3); [P.hotel(f, i < 2) for i, f in enumerate(q)]; self.F.plan([(-0.5, -481, 0.004), (-0.5, -430.5, 0.004), (-80, -430.5, 0.004), (-80, -481, 0.004)], SR.ENROBE, (0, 0, 1)); self.F.plan([(-37, -430.5, 0.004), (-37, -415, 0.004), (-80, -415, 0.004), (-80, -430.5, 0.004)], SR.ENROBE, (0, 0, 1)); P.fond_de_rue(RU.Pan((-36.2, -480), (-36.2, -468)))
             # suite de la rue, vue de la porte : le premier îlot en volume sur ses premières travées, puis les façades à plat jusqu'aux guichets
             pres = lambda p: 2 if p[1] < 20 else 0
             for g, (a, b, ga, gb) in enumerate(ILOTS['rohan']): self.ilot(L, a, b, ga, gb, 3 * g + 1, pres, (g == 0, 0))

@@ -93,7 +93,7 @@ class Palais(RU.Rue):
         for s in (m - 2.9, m - 2.0, m + 2.0, m + 2.9): self.colonne(F, s, 0.42, 0.3, ZN + 0.4, ZN + 6.3, 6, case='nu'); self.bloc(F, s - 0.42, s + 0.42, 0, 0.8, ZN, ZN + 0.4); self.bloc(F, s - 0.42, s + 0.42, 0, 0.82, ZN + 6.3, ZN + 6.6, dessous=True)
         for za, zb, d in ((6.05, 6.45, 0.2), (8.78, ZN, 0.95), (15.8, 16.6, 0.85), (16.6, ZC, 1.15)): self.bloc(F, 0 if d < 0.5 else m - 3.4, L if d < 0.5 else m + 3.4, 0, d, za, zb, 'nu', (0, 0, 1, 0.12), dessous=True)
         self.fronton(F, m, 6.8, ZC, True, 1.1, 2.4); self.lame(F, 0, L, ZC + 0.1, -0.7, ZC + 5.0, -4.6, 'ardoise'); self.lame(F, 0, L, ZC + 5.0, -4.6, ZC + 5.35, -4.9, 'nu', (0, 0, 1, 0.1))
-        [self.flanc(F, s, 0, -1.9, 0, ZC, q, 'nu', (0, 0, 0.3, 1)) for s, q in ((0, -1), (L, 1))]     # jusque derrière le nu voisin : à 1,4 m, une fente de ciel (T506)
+        [self.flanc(F, s, 0, -1.9, 0, ZC, q, 'nu', (0, 0, 0.3, 1)) for s, q in ((0, -1), (L, 1))]; self.pan(F, L - 0.1, 0, L + 0.3, ZC, -1.56, 'nu', (0, 0, 0.1, 1))     # le retour est d'équerre, la façade voisine de biais : 17 cm de ciel entre les deux, bouchés (T506)
 
     # --------------------------------------------------------------- pavillon de Flore
     def flore(self, q):

@@ -36,6 +36,7 @@ PAR = [(105, -182.1), (359, -183.2), (408, -183.9), (420, -185.0), (793, -186.0)
 PAR_G = [(858.5, -189.2), (901, -185.4), (950, -179.2), (994.8, -173.8), (1038.6, -168.6)]
 BORD_G = [(858.1, -185.2), (876.1, -180.9), (912.8, -175.8), (954.2, -169.9), (1027.9, -159.5), (1034, -158.9)]
 FLORE_N = [(824.3, -168.1), (855.8, -168.1), (874.6, -166.5), (910.9, -161.5), (951.9, -152.2), (1037, -142.8)]
+DALLES = (222, 205, 167)                                                 # le ton des dalles peintes, en couleur de sommet (T506)
 FRONT = [(852.5, -153.3), (923.8, -145.5)], [(937.7, -143.9), (1008, -136.8), (1034.0, -133.9)], [(1048.2, -133.3), (1081.3, -129.6)]
 TREMIE = dict(x0=640.0, x1=727.3, n=(-164.9, -166.0), s=(-170.2, -171.7), fond=-4.4)
 CADRES = {'quai': [-18.0, 14.6, -485.0, 1.0], 'galerie': [-44.0, 19.0, -2.6, 548.0]}
@@ -342,12 +343,12 @@ class Quais:
             for k, L_ in ((1, BORD_N), (-1, BORD_S)): F.plan([(*J(p, float(interp(L_, p))), 0), (*J(q, float(interp(L_, q))), 0), (*J(q, float(interp(L_, q))), SLAB_H), (*J(p, float(interp(L_, p))), SLAB_H)], RI.GRANIT, (k, 0, 0))
         self.parapet(self.ligne(PAR, a, min(b, 821.4)), F, False, pas=90.0, detail=False)
         for x in np.arange(a + 5, b, 7.6): h = self.hasard(x, 3); p = J(float(x), float(interp(PAR, x)) + 3.2); self.arbres_loin += [p[0], SLAB_H, -p[1], h * 6.283, 0.8 + 0.22 * h]
-        # T506 : près de la porte, les trottoirs en grandes dalles, pas d'un seul gris ; ses arbres partent avec lui (`-arbres`) : restés, on voyait le dessous noir de leur image au-dessus de soi
+        # T506 : près de la porte, les trottoirs en grandes dalles au ton des vraies, qui rejoignent en 30 m le gris du lointain ; ses arbres partent avec lui (`-arbres`) : restés, on voyait le dessous noir de leur image au-dessus de soi
         o = 590.0; s = 1 if a >= o else -1; g = lambda x, y: (*J(x, y), SLAB_H + 0.01)
         for N, S, d in ((MUR, BORD_N, 0.2), (BORD_S, PAR, -0.05)):
             m = max(1, round((float(interp(N, o)) - float(interp(S, o))) / 1.3)); f = lambda x, v: float(interp(N, x)) + (float(interp(S, x)) - float(interp(N, x))) * v
-            for i in range(9):
-                for j in range(m): u, v = o + s * 5.0 * i, o + s * 5.0 * (i + 1); L.face([g(u, f(u, j / m)), g(v, f(v, j / m)), g(v, f(v, (j + 1) / m)), g(u, f(u, (j + 1) / m))][::s], (0, 0, 1), [AR.uv('parapet', *q) for q in ((0, 0.02), (1, 0.02), (1, 0.48), (0, 0.48))])
+            for i in range(12):
+                for j in range(m): u, v = o + s * 2.5 * i, o + s * (2.5 * i + 2.47); e = 0.02; k = 0.94 + 0.11 * self.hasard(i * 7.3 + j, d * 31 + 5); F.plan([g(u, f(u, j / m)), g(v, f(v, j / m)), g(v, f(v, (j + 1 - e) / m)), g(u, f(u, (j + 1 - e) / m))][::s], tuple(min(255, c * k * (1 - i / 11) + t * i / 11) for c, t in zip(DALLES, RI.TROTTOIR)), (0, 0, 1))
         self.arbres_voisin, self.arbres_loin = self.arbres_loin, garde
 
     def lieu_quai(self):

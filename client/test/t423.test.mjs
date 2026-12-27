@@ -121,6 +121,6 @@ describe('T423 : dos aux façades', () => {
     }
   });
   it('le calcul par pixel : le sol n\'est jamais rejeté, un seul rejet', () => {
-    expect(DEVANT_FRAG).toContain(`if ( dvH <= ${DEVANT.ras.toFixed(3)} ) dvP = 0.0;`); expect(DEVANT_FRAG).toContain(`uDevantP.w > 0.0 && dvH > ${DEVANT.dessous.toFixed(3)}`); expect(DEVANT_FRAG.match(/discard/g).length).toBe(1);
+    expect(DEVANT_FRAG).toContain(`if ( dvH <= ${DEVANT.ras.toFixed(3)} ) dvP = 0.0;`); expect(DEVANT_FRAG).toContain(`dvH > ( uDevantC.w > 0.0 ? ${DEVANT.dessous.toFixed(3)} : ${DEVANT.ras.toFixed(3)} )`); expect(DEVANT_FRAG.match(/discard/g).length).toBe(1);
   });
 });
