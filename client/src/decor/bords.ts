@@ -11,6 +11,7 @@ import { cuireMarbre, marbre, texturesMarbre } from './marbre';
 import { grimeMaterial } from '../saison';
 import { geometrieMur, GLSL_MUR, HEURE_MUR, MUR_FACE, MUR_TUILERIES, textureMur } from './mur';
 import type { Decor } from './contexte';
+import { ecrireBloc, VIDE } from './fusion';
 
 /** T250 — grille du jardin : hauteur, part du haut (fer de lance et bague) et lignes de la texture qui lui reviennent. */
 export const GRILLE = { haut: 3.4, tete: 0.5, rangs: 80, lignes: 128 } as const;
@@ -41,8 +42,14 @@ export function bords(d: Decor): void {
   }
   // T146 : dans le plan du sol (0), comme la chaussée de la place qu'elle prolonge (2 cm plus haut, les roues du trafic y entraient)
   // T490 : les 500 premiers mètres sont un maillage à part, que la zone des Champs-Élysées remplace
+  // T618 : la suite, jusqu'à la chaussée qui monte de la ville lointaine, est remplacée par le lieu `rondpoint`. Elle reste dans la feuille des aplats (même
+  // matière, aucun maillage de plus : plafond de t390) ; son témoin nommé, sans dessin, est caché et montré par zones.ts (`remplace`), et son bloc
+  // est alors replié sur un point ou reposé (`ecrireBloc`) : rien n'est écrit tant que le témoin ne change pas
   { const loin = -WORLD.halfW - 600, pres = add(new THREE.PlaneGeometry(-WORLD.halfW - CHAMPS_ZONE, EDGE.avenueHalf * 2).rotateX(-Math.PI / 2), lam(0x8d8882), (CHAMPS_ZONE - WORLD.halfW) / 2, 0, 0); pres.name = 'champs-chaussee';
-    d.fondre('aplats', add(new THREE.PlaneGeometry(CHAMPS_ZONE - loin, EDGE.avenueHalf * 2).rotateX(-Math.PI / 2), lam(0x8d8882), (loin + CHAMPS_ZONE) / 2, 0, 0)); }
+    const suite = add(new THREE.PlaneGeometry(CHAMPS_ZONE - loin, EDGE.avenueHalf * 2).rotateX(-Math.PI / 2), lam(0x8d8882), (loin + CHAMPS_ZONE) / 2, 0, 0), temoin = new THREE.Object3D(), prev = d.scene.onBeforeRender;
+    let ecrire = (_m: THREE.Matrix4) => {}, vue = true;
+    temoin.name = 'rondpoint-chaussee'; d.scene.add(temoin); { const plat = suite.geometry.toNonIndexed(); d.fondre('aplats', suite, { pose: (h, o) => { ecrire = m => ecrireBloc(h, o, plat, m); } }); }   // la feuille n'a pas d'indices
+    d.scene.onBeforeRender = (...a) => { prev.apply(d.scene, a); if (temoin.visible !== vue) { vue = temoin.visible; ecrire(vue ? suite.matrixWorld : VIDE); } }; }
 
   // --- Grilles du jardin, à l'est et à l'ouest ---
   // T250 : les pointes étaient de gros cônes jaune mat (15 cm de large, 32 cm de haut, 2,6 cm par texel). Même texture de
