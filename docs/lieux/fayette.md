@@ -78,3 +78,27 @@ Toujours **hors jeu**. Clefs de la fiche : `fiche.md`, « Angles, immeuble réce
 - Taches sombres de la chaussée : cause non cherchée, aucun réglage touché.
 
 **Pas vérifié** : nuit ; fondu de la caméra contre la façade vitrée ; temps d'image ; iPhone.
+
+## T651, étape 5 : chaussée lissée ; raccord à `opera` commencé, pas livré (27 déc., paquet v6)
+
+Toujours **hors jeu**.
+
+**Chaussée marbrée : cause et correction.** `fayette` est un brouillon, `peletier` et `maubeuge2` des croisées, avec le même `grain_route`. La croisée lisse l'enrobé après l'avoir grené (`croisee.peindre_sol`, T388) ; le brouillon ne le faisait pas : à 0,43 m par texel, le grain peint texel par texel donne des taches de plusieurs mètres. `style.enrobe_lisse` (`sol_rue.lisser_enrobe`, le même calcul) lisse la chaussée du brouillon, et l'usure du `profil` est peinte après, comme dans la croisée.
+- **Mesuré** (`t651-chaussee.test.mjs` : écart médian de clarté entre deux points à 2 m le long d'une file, rapporté à la clarté médiane ; trois files) : v5 0,0686 ; 0,0710 ; 0,0723 ; v6 0,0199 ; 0,0199 ; 0,0199 ; `peletier` 0,0178 ; 0,0178 ; 0. L'essai est rouge sur le paquet v5 (seuil : une fois et demie `peletier`).
+- Paquet : 1 458 348 puis 1 322 680 octets. `lieu.mjs` : 1 322 680 octets (985 203 téléchargés), 29 171 triangles au pire, 26 appels, 19,3 Mio de textures, 17 matériaux dérivés, 0 écart ; vues à la caméra du jeu, lieu seul : 47 à 102 appels, 66 000 à 208 000 triangles.
+- Vu sur les quatre vues d'avant (414 ; 1128 ; cap 30, 436 ; 1152 ; cap 227, 470 ; 1190 ; cap 227, 520 ; 1244 ; cap 47), lieu seul.
+
+**Raccord à `opera` : bâti et regardé, pas poussé.** Branche locale `t651-etape5-wip` (commit `0b5eec34`, sans les paquets : bâtir `fayette`, `opera`, `fayette`, `opera`, `haussmann`). Ce qu'elle contient : `voisin` dans la fiche d'`opera` (lu par `partage.entiere`), vue lointaine de la rue en couleurs de sommet sans aucune feuille de `fayette` (`voisin.cuire`, clef `cuit`), sol d'`opera` gardé passé la porte en maillages `loin-fayette-*` (`sol_ici`), `repli` dans `fayette` (grand magasin et banque tirés du paquet d'`opera`, à demi-taille), `volumes` de genre `voisin` pour un brouillon, `porte-fayette`, essais `t651-raccord` et `t651-portes`, `horsJeu` retiré.
+- **Mesuré sur ce raccord** : deux tours de suite identiques à l'octet pour `opera` ; `fayette` 1 821 332 octets, 39 378 triangles au pire, 31 appels, 23,7 Mio de textures ; `opera` 1 750 100 octets, `loin-fayette-volumes` 14 835 triangles ; `haussmann` 1 948 872 octets. À pied aux flèches (sonde, rendu logiciel, 844 × 390), de face, de biais et au retour : aucune erreur de page, deux lieux au plus, plus grand pas d'une image à l'autre 0,83 m à 6 à 9,4 m/s ; vues à la caméra du jeu de 38 à 77 appels et 59 000 à 124 000 triangles.
+- **Ce qui a empêché de le livrer** (essais rouges, relevés le 27 déc.) :
+  1. Le paquet `opera` v5 épelle par hasard un nom refusé (`docs.mjs`) : changer `style.sel`, rebâtir.
+  2. Les fronts passé la porte donnés à `fayette` (`fronts_au_voisin`) ôtent d'`opera` les quatre noms en grand de T569 (`t569-siege`, trois essais) : garder ces immeubles à `opera` et les laisser dans `fayette` (repli), plutôt que l'inverse.
+  3. `t559-raccord` : « feuilles vues au loin », 9 triangles sans jumeau (lot `loin-fayette-feuilles`) ; les comptes passent de 271 solides, 78 arbres, 139 meubles à 269, 77, 138 (un arbre, une borne et un réverbère passé la porte).
+  4. `t651-portes` : à 8 et 14 m/s vers `fayette`, la voiture arrive sans choc mais une barrière fermée l'a freinée ; pas cherché.
+  5. Carte : « Rue La Fayette » n'est placé à l'ouverture pour aucun des 33 points essayés le long de la rue (`carte.test.ts`, cinq essais rouges).
+  6. `t651-profil`, bordurette : la coupe du sol à la porte (`percer`) laisse des sommets à mi-hauteur sur les bordures tranchées.
+  7. Le sol d'`opera` passé la ligne n'a pas les bordures de `fayette` (hauteurs égales en 14 points sur 25) ; clarté de la chaussée 170,8 contre 152,4 à la ligne (rampe `repli.clarte` 1,12 écrite, pas mesurée après).
+  8. Vue de retour à 34 m, porte fermée : le haut du grand magasin est une masse pâle (`pixels` 500 ; 200 essayé, pas regardé) ; 23,7 Mio de textures sur 24.
+  9. Des feuillages cuits en plaques opaques dans la vue lointaine : corrigé dans la branche (les feuilles gardent leur lot), pas regardé après.
+
+**Pas vérifié** : la voiture au jeu (sonde à pied seulement) ; nuit ; temps d'image ; iPhone. Aucune suite de rendu lancée ; vitest entier non lancé.

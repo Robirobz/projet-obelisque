@@ -13,6 +13,5 @@ function marbrure(z, b, t) {
 
 it('la clarté d’une file varie d’un point à 2 m du suivant comme dans peletier, même réglage', async () => {
   const [F, P] = await Promise.all(['fayette', 'peletier'].map(charger)), f = [0, 1.5, 3].map(t => marbrure(F, 1, t)), p = [0, 1.5, 3].map(t => marbrure(P, 0, t));
-  console.log(`marbrure : fayette ${f.map(v => v.toFixed(4))}, peletier ${p.map(v => v.toFixed(4))}`);
-  expect(Math.max(...f)).toBeLessThan(Math.max(...p) * 1.5);
+  expect(Math.max(...f), `fayette ${f.map(v => v.toFixed(4))}, peletier ${p.map(v => v.toFixed(4))}`).toBeLessThan(Math.max(...p) * 1.5);
 });
