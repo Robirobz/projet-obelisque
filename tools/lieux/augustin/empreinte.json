@@ -83,10 +83,14 @@
     "fondre": {
      "z-mur-ombre": "z-mur-dos"
     },
+    "sans": [
+     "volumes",
+     "feuilles"
+    ],
     "barriere": [
      -15.0,
      18.8,
-     0.95
+     0.35
     ]
    }
   ],
@@ -1177,8 +1181,8 @@
    ]
   }
  },
- "sha256": "58a5bcaf9cf5f5350b3c59ca5b2d3c937b5002f8a87161267216d8c428b2322e",
+ "sha256": "64880cbe5837f60477ebf74d9eaa2c2c35dc0f4d7e39f460bdf770fe1af831d3",
  "annexes": {
-  "augustin-malesherbes-v1.txt": "c2fc684eb6b42eac8ec015a21fff9147fd50fb119301e81a5db1d75dd039b32a"
+  "augustin-malesherbes-v1.txt": "41c54aeebdfddff7aa61e77cd2eaabf3c437af1770ada3a205821605d950b972"
  }
 }

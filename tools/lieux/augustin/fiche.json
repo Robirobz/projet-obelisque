@@ -22,7 +22,7 @@
    {"voisin": "malesherbes", "version": 1, "coupe": {"large": 19.5},
     "retirer": [[-451, 794, -438, 807], [-439, 826, -424, 840], [-412, 806, -399, 819], [-426, 825, -405, 840], [-468, 795, -448, 808], [-426, 795, -412, 808]],
     "zone": [-45, 0, 45, 300], "sol": [-20, 7, 22, 150], "pixels": 400, "yeux": [4, 110, 40], "demi": true,
-    "fondre": {"z-mur-ombre": "z-mur-dos"}, "barriere": [-15.0, 18.8, 0.95]}
+    "fondre": {"z-mur-ombre": "z-mur-dos"}, "sans": ["volumes", "feuilles"], "barriere": [-15.0, 18.8, 0.35]}
   ],
   "style": {
       "genre": "rue",

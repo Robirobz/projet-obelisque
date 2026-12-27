@@ -56,6 +56,7 @@ export const REGLES = {
    *  la porte ne se ferme jamais pour de bon). */ REESSAI: 30, ECHECS: 3, REPRISE: 120,
   /** T441 : un chargement échoue après ARRET s sans rien recevoir ni décoder, ou LONG s en tout, comptées en temps de jeu : la page en
    *  arrière-plan ne compte pas. */ ARRET: 20, LONG: 120,
+  /** T600 : le paquet du lieu reçu, ses annexes ont encore ANNEXE s (de jeu) ; au-delà il s'ouvre sans elles. */ ANNEXE: 8,
 };
 /** Distance à la porte, et profondeur au-delà d'elle le long de la sortie (négative : côté place). */
 export const distancePorte = (z: Passage, x: number, y: number) => hypot(x - z.x, y - z.y);

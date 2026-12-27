@@ -2,7 +2,7 @@
 // (dans `--fast`) et par `node test/lieu.mjs <nom>`. Chaque règle rend { ok, mesure, valeur, points, aide } ; `valeur` se compare aux
 // exceptions connues (`exceptions.mjs`), plus grand étant pire.
 import { staticGap } from '@shared/world';
-import { boiteAire, ZONES } from '@shared/zones';
+import { ANNEXE, boiteAire, ZONES } from '@shared/zones';
 import { defautsChaine, liens } from './chaine.mjs';
 import { garer } from '@shared/comportements/vie-zones';
 import { glisseMur, dansBoite, PRES_MIN, suivi, TAGS_PALAIS, tenirCamera } from '../../src/zones/camera-mur';
@@ -92,23 +92,27 @@ function poids(k) {
  *  de la place (`arbre`) ne sont pas comptés dans les triangles ; ils le sont dans les appels (cinq maillages partagés). */
 function triangles(k) {
   const { G, g, paquet, cat } = k, modeles = new Map(paquet.mailles.filter(m => m.modele).map(m => [m.nom, m]));
-  const fixe = paquet.mailles.filter(m => !m.modele).reduce((n, m) => n + m.tri, 0);
+  const fixe = paquet.mailles.filter(m => !m.modele && !m.annexe).reduce((n, m) => n + m.tri, 0);
   const lots = paquet.inst.filter(i => modeles.has(i.modele)).map(i => {
     const l = i.niveaux, portee = l.length && l[l.length - 1][0] === '' ? l[l.length - 1][1] : Infinity, etages = portee < Infinity ? l.slice(0, -1) : l;
     return { nom: i.nom, poses: i.poses, portee, seuils: etages.map(v => v[1]), tri: [i.modele, ...etages.map(v => v[0])].map(n => modeles.get(n).tri) };
   });
   const de = (lot, x, y) => { let t = 0; for (let q = 0; q < lot.poses.length; q += 5) { const d = Math.hypot(lot.poses[q] - x, -lot.poses[q + 2] - y); if (d < lot.portee) t += lot.tri[niveauModele(d, lot.seuils.length, lot.seuils)]; } return t; };
-  let pire = [fixe, cat.x, cat.y];
+  // T600 : à la portée d'une porte, son annexe s'ajoute et le bout fermé qu'elle remplace s'en va
+  const annexes = (paquet.annexes ?? []).map(a => ({ ...a, tri: paquet.mailles.filter(m => m.annexe === a.cle).reduce((n, m) => n + m.tri, 0) - paquet.mailles.reduce((n, m) => n + (m.otes?.[a.cle] ?? 0), 0) }));
+  const passage = (x, y) => annexes.reduce((n, a) => n + (aPortee(a, x, y) ? a.tri : 0), 0);
+  let pire = [fixe + passage(cat.x, cat.y), cat.x, cat.y];
   // un point d'essai tous les 10 m de ce qu'on atteint
   for (let j = 20; j < G.H; j += 40) for (let i = 20; i < G.L; i += 40) { const c = j * G.L + i; if (g[c] !== 2) continue;
-    const t = lots.reduce((n, l) => n + de(l, G.x(c), G.y(c)), fixe); if (t > pire[0]) pire = [t, G.x(c), G.y(c)]; }
+    const t = lots.reduce((n, l) => n + de(l, G.x(c), G.y(c)), fixe + passage(G.x(c), G.y(c))); if (t > pire[0]) pire = [t, G.x(c), G.y(c)]; }
   const parSorte = {};
-  for (const m of paquet.mailles) if (!m.modele) parSorte[sorte(m.nom)] = (parSorte[sorte(m.nom)] ?? 0) + m.tri;
+  for (const m of paquet.mailles) if (!m.modele && (!m.annexe || aPortee(annexes.find(a => a.cle === m.annexe), pire[1], pire[2]))) parSorte[sorte(m.nom)] = (parSorte[sorte(m.nom)] ?? 0) + m.tri;
   for (const l of lots) parSorte[sorte(l.nom)] = (parSorte[sorte(l.nom)] ?? 0) + de(l, pire[1], pire[2]);
   const parts = Object.entries(parSorte).sort((a, b) => b[1] - a[1]).map(([s, t]) => `${s} ${Math.round(100 * t / pire[0])} %`).join(', ');
   return { valeur: pire[0], taux: pire[0] / PLAFONDS.triangles, ok: pire[0] <= PLAFONDS.triangles, mesure: `${pire[0]} triangles au pire sur ${PLAFONDS.triangles} (${part(pire[0], PLAFONDS.triangles)}) ; ${parts}`,
     points: [pt(pire[1], pire[2], 'le plus chargé')], aide: 'baisser le niveau de détail de la sorte la plus lourde' };
 }
+const aPortee = (a, x, y) => Math.hypot(a.x - x, a.y - y) < a.portee + ANNEXE.MARGE;
 function appels(k) {
   const { G, g, paquet } = k, etages = i => (i.niveaux.length && i.niveaux[i.niveaux.length - 1][0] === '' ? i.niveaux.length - 1 : i.niveaux.length);
   // les familles proches (bois, voûte, images) ne naissent que d'un lot d'`arbre` ; `arbre-loin` n'a que ses images (T499)
@@ -116,13 +120,20 @@ function appels(k) {
   // un lot qui a une portée ne se dessine qu'à sa portée (`count` 0 : aucun appel) : compté au pire endroit, un point tous les 2 m
   const portee = i => etages(i) < i.niveaux.length ? i.niveaux[i.niveaux.length - 1][1] : Infinity, lots = paquet.inst.filter(i => portee(i) < Infinity);
   const la = (i, x, y) => { for (let q = 0; q < i.poses.length; q += 5) if (Math.hypot(i.poses[q] - x, -i.poses[q + 2] - y) < portee(i)) return 1 + etages(i); return 0; };
-  let pire = [0, k.cat.x, k.cat.y];
-  if (lots.length) for (let j = 4; j < G.H; j += 8) for (let c = j * G.L + 4, i = 4; i < G.L; i += 8, c += 8) if (g[c] === 2) { const t = lots.reduce((n, l) => n + la(l, G.x(c), G.y(c)), 0); if (t > pire[0]) pire = [t, G.x(c), G.y(c)]; }
-  const n = paquet.mailles.filter(m => !m.modele).length + paquet.inst.reduce((t, i) => t + (portee(i) < Infinity ? 0 : 1 + etages(i)), 0) + pire[0] + (arbres ? 5 : 0);
-  return { valeur: n, taux: n / PLAFONDS.appels, ok: n <= PLAFONDS.appels, mesure: `${n} appels de dessin sur ${PLAFONDS.appels} (${part(n, PLAFONDS.appels)})`, points: lots.length ? [pt(pire[1], pire[2], 'le plus de copies à portée')] : [], aide: 'fusionner des maillages de même matériau, ou des lots d\'instances' };
+  // T600 : les maillages d'une annexe ne comptent qu'à sa portée
+  const annexes = paquet.annexes ?? [], passage = (x, y) => annexes.reduce((n, a) => n + (aPortee(a, x, y) ? paquet.mailles.filter(m => m.annexe === a.cle).length : 0), 0);
+  let pire = [passage(k.cat.x, k.cat.y), k.cat.x, k.cat.y];
+  if (lots.length || annexes.length) for (let j = 4; j < G.H; j += 8) for (let c = j * G.L + 4, i = 4; i < G.L; i += 8, c += 8) if (g[c] === 2) { const t = lots.reduce((n, l) => n + la(l, G.x(c), G.y(c)), passage(G.x(c), G.y(c))); if (t > pire[0]) pire = [t, G.x(c), G.y(c)]; }
+  const n = paquet.mailles.filter(m => !m.modele && !m.annexe).length + paquet.inst.reduce((t, i) => t + (portee(i) < Infinity ? 0 : 1 + etages(i)), 0) + pire[0] + (arbres ? 5 : 0);
+  return { valeur: n, taux: n / PLAFONDS.appels, ok: n <= PLAFONDS.appels, mesure: `${n} appels de dessin sur ${PLAFONDS.appels} (${part(n, PLAFONDS.appels)})`, points: lots.length || annexes.length ? [pt(pire[1], pire[2], 'le plus de copies à portée')] : [], aide: 'fusionner des maillages de même matériau, ou des lots d\'instances' };
+}
+/** T600 : les annexes d'un lieu, toutes ensemble, en plus de son paquet. */
+function annexes(k) {
+  const l = k.paquet.annexes ?? [], o = l.reduce((n, a) => n + a.octets, 0), g = l.reduce((n, a) => n + a.gpu, 0), taux = Math.max(o / ANNEXE.OCTETS, g / ANNEXE.TEXTURES);
+  return { valeur: o, taux, ok: taux <= 1, mesure: l.length ? `${l.map(a => a.cle).join(', ')} : ${o} octets sur ${ANNEXE.OCTETS} (${part(o, ANNEXE.OCTETS)}), textures ${(g / 1048576).toFixed(2)} Mio sur 4 (${part(g, ANNEXE.TEXTURES)})` : 'aucune annexe', points: [], aide: 'alléger la vue lointaine : `pixels` plus haut, `sol` plus court, `demi`' };
 }
 function textures(k) {
-  const { gpu } = k.paquet;
+  const gpu = k.paquet.gpuPrincipal ?? k.paquet.gpu;
   return { valeur: Math.round(gpu), taux: gpu / PLAFONDS.textures, ok: gpu <= PLAFONDS.textures, mesure: `textures ${(gpu / 1048576).toFixed(1)} Mio sur 24 (${part(gpu, PLAFONDS.textures)})`, points: [], aide: 'réduire une feuille (dimensions, canaux)' };
 }
 function materiaux(k) {
@@ -285,7 +296,7 @@ function catalogue(k) {
 }
 
 const SIMPLES = { 'marche-mur-invisible': arrets, 'marche-corps': k => traverse(k, CORPS, 0, 'corps'), 'marche-genou': k => traverse(k, GENOU, 4, 'genou'), 'marche-poches': poches, 'solide-sans-dessin': solidesNus, 'marche-eau': eau,
-  'budget-octets': poids, 'budget-triangles': triangles, 'budget-appels': appels, 'budget-textures': textures, 'budget-materiaux': materiaux, porte, raccord, catalogue };
+  'budget-octets': poids, 'budget-triangles': triangles, 'budget-appels': appels, 'budget-textures': textures, 'budget-annexes': annexes, 'budget-materiaux': materiaux, porte, raccord, catalogue };
 
 /** Prépare ce que les règles lisent. `casse` (essais) : { paquet, cat } modifiés. */
 export function preparer(cat, paquet) {

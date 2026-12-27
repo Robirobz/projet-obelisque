@@ -8,7 +8,7 @@ import { dansBoite } from './camera-mur';
 import * as THREE from 'three';
 import { inscrire } from '../decor/devant';
 import { fermerZone, GRILLE, ouvrirZone, PORTE_MIN } from '@shared/world';
-import { CACHE_ZONES, CARREFOURS, CHARGES_MAX, LIEE, LOIN_M, nomPaquet, NIVEAU, PARENT, porteEntre, porteEnVue, porteProche, PAIRE, PORTES, porteVers, rangEn, revAires, sansMurs as estSansMurs, VUE_M, ZONES, type ZoneCat, type ZoneSim } from '@shared/zones';
+import { ANNEXE, CACHE_ZONES, CARREFOURS, cleAnnexe, paquetAnnexe, CHARGES_MAX, LIEE, LOIN_M, nomPaquet, NIVEAU, PARENT, porteEntre, porteEnVue, porteProche, PAIRE, PORTES, porteVers, rangEn, revAires, sansMurs as estSansMurs, VUE_M, ZONES, type ZoneCat, type ZoneSim } from '@shared/zones';
 import type { BoxShape, SolidShape } from '@shared/world';
 import { garer, peuplerPas, type Garee, type Peuple } from '@shared/comportements/vie-zones';
 import { asseoir, type Assis } from '@shared/comportements/assis';
@@ -21,6 +21,7 @@ import { approche, avancer, chemin, cycleNeuf, distancePorte, REGLES, retenue, t
 import { hypot } from '@shared/maths';
 import { COTES, type PorteBarree } from '@shared/portes';
 import { deBase64, decompresser, lirePaquet, solPlat, type MatZone, type PaquetZone } from './paquet';
+import { decouper, garder, joindreAnnexe, type Decoupe } from './annexes';
 import { hdBase } from '../hd';
 import { vitreSansPalais } from '../decor/vitrages';
 
@@ -57,7 +58,11 @@ const TRANCHE_MS = 4;
 export interface Hote { scene: THREE.Scene; renderer: THREE.WebGLRenderer; camera: THREE.Camera; veille: (on: boolean) => void }
 /** Mesures du dernier chargement (ms), pour le rapport iPhone et la sonde. */
 export interface MesuresZone { octets: number; cache: boolean; reseau: number; decodage: number; chantier: number; total: number; tranche: number; triangles: number; /** Mémoire graphique des textures (octets). */ textures: number }
+/** T600 : une annexe d'un lieu : son paquet, le voisin et la porte (rang dans `PORTES`), où elle en est ; `pres` : le joueur est à sa
+ *  portée ; `vue` : la vue lointaine du voisin est dessinée ; `coupee` : le bout fermé du lieu ne l'est plus. */
+interface Annexe { cle: string; paq: ReturnType<typeof paquetAnnexe>; voisin: number; porte: number; portee: number; etat: 'attente' | 'recu' | 'echec'; coupe: AbortController | null; pres: boolean; vue: boolean; coupee: boolean }
 interface Active {
+  annexes: Annexe[]; /** T600 : temps de jeu (s) depuis que le paquet du lieu attend ses annexes, -1 sinon. */ attente: number; coupes: { g: THREE.BufferGeometry; d: Decoupe }[];
   /** Octets du paquet reçus par cet essai (T531 : temps annoncé derrière l'écran de chargement). */ recu: number;
   cat: ZoneCat; cycle: Cycle; essai: number; /** T441 : temps de jeu (s) depuis le dernier progrès du chargement, et depuis son début ; la page est passée en arrière-plan pendant cet essai. */ arret: number; duree: number; absente: boolean; coupe: AbortController | null; paquet: PaquetZone | null; etatPaquet: Entree['paquet']; raison: string;
   retenue: number; mailles: THREE.Mesh[]; textures: THREE.Texture[]; materiaux: THREE.Material[]; bitmaps: Map<string, ImageBitmap>; geometries: THREE.BufferGeometry[]; copies: Copies | null; /** T283 : pièces de la place voilées au fond de la zone, et si elles le sont. */ voiles: THREE.Object3D[][]; voile: boolean[]; garees: Garee[]; assis: Assis[]; sieges: Siege[]; peuple: Peuple | null; montree: boolean; /** T381, chaîne de zones : solides et aire inscrits. */ inscrite: boolean; chantier: Generator<void, void, void> | null; fini: boolean; images: number; t0: number; tRecu: number; mes: MesuresZone | null;
@@ -73,14 +78,20 @@ export const ATTENTE_MAX = 120;
 const signeDe = (t: number) => 0.14 + 0.08 * Math.sin(t * 5);
 /** Signe de la sortie pendant le chargement : les lisses ou les vantaux bougent un peu. */
 const signe = (a: Active, v: number) => { if (a.cat.porte === -1) GRILLE.min = v; else if (a.cat.porte >= 0) PORTE_MIN[a.cat.porte] = v; };
-const zones: Active[] = ZONES.map(cat => ({ cat, cycle: cycleNeuf(), essai: 0, arret: 0, duree: 0, recu: 0, absente: false, coupe: null, paquet: null, etatPaquet: 'attente', raison: '', retenue: -1, mailles: [], geometries: [], copies: null, voiles: (cat.voile ?? []).map(() => []), voile: (cat.voile ?? []).map(() => false), garees: [], assis: [], sieges: [], peuple: null, montree: false, inscrite: false, textures: [], materiaux: [], bitmaps: new Map(), chantier: null, fini: false, images: 0, t0: 0, tRecu: 0, mes: null }));
+/** Les annexes d'un voisin qui n'est pas au catalogue (lieu pas encore ouvert) ne sont pas demandées : le lieu reste tel quel. */
+const annexesDe = (cat: ZoneCat): Annexe[] => (cat.annexes ?? []).flatMap(x => {
+  const k = ZONES.indexOf(cat), j = ZONES.findIndex(z => z.nom === x.voisin), i = PORTES.findIndex(p => ((p.a === k && p.b === j) || (p.a === j && p.b === k)) && (p.nom ?? '') === (x.porte ?? ''));
+  return j < 0 || i < 0 ? [] : [{ cle: cleAnnexe(x), paq: paquetAnnexe(cat.nom, x), voisin: j, porte: i, portee: x.portee ?? ANNEXE.PORTEE, etat: 'attente' as const, coupe: null, pres: false, vue: false, coupee: false }];
+});
+const zones: Active[] = ZONES.map(cat => ({ annexes: annexesDe(cat), attente: -1, coupes: [], cat, cycle: cycleNeuf(), essai: 0, arret: 0, duree: 0, recu: 0, absente: false, coupe: null, paquet: null, etatPaquet: 'attente', raison: '', retenue: -1, mailles: [], geometries: [], copies: null, voiles: (cat.voile ?? []).map(() => []), voile: (cat.voile ?? []).map(() => false), garees: [], assis: [], sieges: [], peuple: null, montree: false, inscrite: false, textures: [], materiaux: [], bitmaps: new Map(), chantier: null, fini: false, images: 0, t0: 0, tRecu: 0, mes: null }));
 export function brancherZones(h: Hote): void {
   hote = h;
   document.addEventListener?.('visibilitychange', () => { if (document.hidden) for (const a of zones) a.absente = true; });
 }
 
 /** Adresse du paquet : `?zonebase=` (tests), sinon le dossier zones/ à côté de la page ; null pour une page ouverte en fichier. */
-function adresse(cat: ZoneCat): string | null {
+type Fichier = Pick<ZoneCat, 'nom' | 'version' | 'octetsMax'>;
+function adresse(cat: Fichier): string | null {
   const q = new URLSearchParams(location.search).get('zonebase'), base = q ?? (location.protocol === 'file:' ? null : 'zones/');
   return base === null ? null : new URL(base + nomPaquet(cat), document.baseURI).href;
 }
@@ -95,10 +106,10 @@ async function lireCorps(avance: (recu: number) => void, r: Response, max: numbe
   }
 }
 /** Le texte d'un paquet, du cache ou du réseau ; null si l'essai est abandonné entre-temps. */
-async function telecharger(cat: ZoneCat, url: string, coupe: AbortController, avance: (recu: number) => void): Promise<{ texte: string; duCache: boolean } | null> {
+async function telecharger(cat: Fichier, url: string, coupe: AbortController, avance: (recu: number) => void): Promise<{ texte: string; duCache: boolean } | null> {
   const nom = CACHE_ZONES + nomPaquet(cat);
   try {
-    for (const k of await caches.keys()) if (k.startsWith(CACHE_ZONES + cat.nom + '-') && k !== nom) await caches.delete(k);
+    for (const k of await caches.keys()) if (k !== nom && k.startsWith(CACHE_ZONES + cat.nom + '-') && /^\d+\.txt$/.test(k.slice(CACHE_ZONES.length + cat.nom.length + 2)) && k[CACHE_ZONES.length + cat.nom.length + 1] === 'v') await caches.delete(k);
     const r = await (await caches.open(nom)).match(url); if (r) return { texte: await r.text(), duCache: true };
   } catch { /* pas de cache ici (cadre isolé) */ }
   if (coupe.signal.aborted) return null;
@@ -109,7 +120,7 @@ async function telecharger(cat: ZoneCat, url: string, coupe: AbortController, av
   avance(0); return { texte: await lireCorps(avance, r, cat.octetsMax), duCache: false };
 }
 /** Rangé après coup : une écriture lente ne retient pas la zone. */
-async function ranger(cat: ZoneCat, url: string, texte: string): Promise<void> {
+async function ranger(cat: Fichier, url: string, texte: string): Promise<void> {
   try { await (await caches.open(CACHE_ZONES + nomPaquet(cat))).put(url, new Response(texte, { headers: { 'Content-Type': 'text/plain' } })); } catch { /* quota, cadre isolé */ }
 }
 /** T550 : le paquet demandé d'avance, resté compressé (2 Mo au plus, un seul à la fois) : la porte vers laquelle on roule, quand deux autres
@@ -132,6 +143,36 @@ function devancer(k: number, t: number, dt: number): void {
   }
   if (!avance && k >= 0 && t >= avanceApres) demander(k, t);
 }
+/** Les images d'un paquet sont décodées hors du fil principal : le chantier n'a plus qu'à les envoyer. `perime` : on s'arrête. */
+async function decoder(paquet: PaquetZone, images: Map<string, ImageBitmap>, perime: () => boolean, progres: () => void): Promise<void> {
+  // T271 : une découpe prémultipliée aurait un liseré noir
+  for (const t of paquet.tex) if (!t.c && !perime()) { progres(); images.set(t.nom, await createImageBitmap(new Blob([t.data as BlobPart], { type: t.type }), { premultiplyAlpha: 'none' })); }
+}
+type Recue = { paquet: PaquetZone; images: Map<string, ImageBitmap> } | null;
+const fermer = (r: Recue) => { for (const b of r?.images.values() ?? []) b.close(); };
+/** T600 : une annexe, du cache ou du réseau, essayée deux fois ; null en cas d'échec ou d'abandon (`x.coupe`), et le lieu s'ouvre sans elle. */
+function chargerAnnexe(x: Annexe): Promise<Recue> {
+  const coupe = x.coupe = new AbortController(), url = adresse(x.paq), perime = () => coupe.signal.aborted;
+  const une = async (): Promise<Recue> => {
+    if (!url) return null;
+    const r = await telecharger(x.paq, url, coupe, () => {}); if (!r) return null;
+    const images = new Map<string, ImageBitmap>();
+    try {
+      if (r.texte.length > x.paq.octetsMax) throw new Error('annexe au-dessus du budget');
+      const paquet = lirePaquet(await decompresser(deBase64(r.texte)), x.paq, r.texte.length);
+      if (paquet.gpu > ANNEXE.TEXTURES) throw new Error('annexe : textures au-dessus du budget');
+      await decoder(paquet, images, perime, () => {});
+      if (!r.duCache) void ranger(x.paq, url, r.texte);
+      return { paquet, images };
+    } catch (err) {
+      fermer({ paquet: null!, images });
+      if (r.duCache) try { await caches.delete(CACHE_ZONES + nomPaquet(x.paq)); } catch { /* cadre isolé */ }
+      throw err;
+    }
+  };
+  const tout = une().catch(() => (perime() ? null : une())).catch(() => null);
+  return Promise.race([tout.then(r => { if (perime()) { fermer(r); return null; } return r; }), new Promise<null>(ok => coupe.signal.addEventListener('abort', () => ok(null)))]);
+}
 /** T441 : aucune minuterie ici. `pasZones` compte le temps de jeu sans progrès et déclare l'échec ; un essai abandonné se reconnaît à
  *  son numéro, s'arrête à l'étape suivante, rend ce qu'il a décodé et n'écrit plus rien dans la zone. */
 async function recuperer(a: Active, essai: number): Promise<void> {
@@ -141,6 +182,8 @@ async function recuperer(a: Active, essai: number): Promise<void> {
   // T550 : demandé d'avance, il est là ou en route ; muet depuis trop longtemps, on le redemande
   const v = avance && zones[avance.k] === a && avance.sans < REGLES.ARRET / 4 ? avance : null;
   if (v) { avance = null; v.bruit = progres; a.recu = v.octets; } else if (avance && zones[avance.k] === a) oublier();
+  // T600 : les annexes partent avec le paquet, et le lieu ne se montre qu'avec elles (ou sans, leur échec connu)
+  const annexes = a.annexes.map(chargerAnnexe);
   const coupe = a.coupe = v?.coupe ?? new AbortController(), r = await (v?.recu ?? telecharger(cat, url, coupe, progres));
   if (perime() || !r) return;
   const { texte, duCache } = r;
@@ -148,9 +191,16 @@ async function recuperer(a: Active, essai: number): Promise<void> {
   try {
     if (texte.length > cat.octetsMax) throw new Error('paquet au-dessus du budget');
     progres(); const t1 = performance.now(), paquet = lirePaquet(await decompresser(deBase64(texte)), cat, texte.length);
-    // les images du paquet sont décodées ici, hors du fil principal : le chantier n'a plus qu'à les envoyer
-    for (const t of paquet.tex) if (!t.c && !perime()) { progres(); images.set(t.nom, await createImageBitmap(new Blob([t.data as BlobPart], { type: t.type }), { premultiplyAlpha: 'none' })); }   // T271 : une découpe prémultipliée aurait un liseré noir
-    if (perime()) { for (const b of images.values()) b.close(); return; }
+    await decoder(paquet, images, perime, progres);
+    progres(); if (!perime()) a.attente = 0;
+    const recues = await Promise.all(annexes);
+    if (perime()) { for (const b of images.values()) b.close(); recues.forEach(fermer); return; }
+    a.attente = -1; progres();
+    recues.forEach((q, i) => {
+      const x = a.annexes[i]; x.etat = 'echec'; if (!q) return;
+      try { const noms = joindreAnnexe(paquet, x.cle, q.paquet); for (const [n, b] of q.images) images.set(noms.get(n)!, b); x.etat = 'recu'; }
+      catch { fermer(q); }
+    });
     a.bitmaps = images; a.paquet = paquet; a.tRecu = performance.now();
     a.mes = { octets: texte.length, cache: duCache, reseau: t1 - a.t0, decodage: a.tRecu - t1, chantier: 0, total: 0, tranche: 0, triangles: paquet.mailles.reduce((n, m) => n + m.tri, 0), textures: paquet.gpu };
     a.etatPaquet = 'recu';
@@ -191,10 +241,14 @@ function* chantier(a: Active): Generator<void, void, void> {
     const mat = mats.get(m.mat); if (!mat && !m.modele) throw new Error(`matériau inconnu : ${m.mat}`);
     const g = new THREE.BufferGeometry();
     for (const k in m.att) g.setAttribute(k, new THREE.BufferAttribute(m.att[k].a, m.att[k].t));
-    g.setIndex(new THREE.BufferAttribute(!a.cat.pietons && p.mats.find(d => d.nom === m.mat)?.base === 'sol' ? solPlat(m.att.position.a, m.idx) : m.idx, 1)); g.computeBoundingSphere(); g.computeBoundingBox(); a.geometries.push(g);
+    const plat = !a.cat.pietons && p.mats.find(d => d.nom === m.mat)?.base === 'sol', traiter = <T extends Uint16Array | Uint32Array>(i: T): T => (plat ? solPlat(m.att.position.a, i) : i);
+    // T600 : les bouts qu'une annexe remplace restent dans les indices, retirés du dessin quand elle les couvre
+    if (m.coupes) { const d = decouper(m, traiter); g.setIndex(new THREE.BufferAttribute(d.idx.slice(), 1)); a.coupes.push({ g, d }); }
+    else g.setIndex(new THREE.BufferAttribute(traiter(m.idx), 1));
+    g.computeBoundingSphere(); g.computeBoundingBox(); a.geometries.push(g);
     if (m.modele) { modeles.set(m.nom, { geo: g, mat: m.mat, ordre: m.ordre, ombre: m.ombre }); yield; continue; }
     // B548 : un nom propre à la zone, jamais celui d'une pièce de la place qu'elle remplace
-    const o = new THREE.Mesh(g, mat!); o.name = `zone-${a.cat.nom}-${m.nom}`; o.matrixAutoUpdate = false; o.visible = false; o.receiveShadow = m.ombre; o.renderOrder = m.ordre; if (m.portee) o.userData.portee = m.portee; a.mailles.push(o);
+    const o = new THREE.Mesh(g, mat!); o.name = `zone-${a.cat.nom}-${m.nom}`; o.matrixAutoUpdate = false; o.visible = false; o.receiveShadow = m.ombre; o.renderOrder = m.ordre; if (m.portee) o.userData.portee = m.portee; if (m.annexe) { o.userData.annexe = m.annexe; o.userData.eteint = !m.nom.startsWith('porte-'); } a.mailles.push(o);
     yield;
   }
   if (p.inst.length) {
@@ -228,7 +282,8 @@ function liberer(a: Active): void {
   for (const m of a.materiaux) m.dispose();
   for (const t of a.textures) t.dispose();
   for (const b of a.bitmaps.values()) b.close();
-  a.sieges = []; a.mailles = []; a.geometries = []; a.copies = null; a.materiaux = []; a.textures = []; a.bitmaps = new Map(); a.paquet = null; a.chantier = null; a.fini = false; a.etatPaquet = 'attente'; a.essai++; a.coupe?.abort(); a.coupe = null;
+  a.sieges = []; a.mailles = []; a.geometries = []; a.copies = null; a.materiaux = []; a.textures = []; a.bitmaps = new Map(); a.paquet = null; a.chantier = null; a.fini = false; a.attente = -1; a.coupes = [];
+  for (const x of a.annexes) { x.coupe?.abort(); x.coupe = null; x.etat = 'attente'; x.pres = x.vue = x.coupee = false; } a.etatPaquet = 'attente'; a.essai++; a.coupe?.abort(); a.coupe = null;
 }
 /** T283 : un maillage du paquet qui a une portée rétrécit vers le sol sur son dernier cinquième, puis n'est plus dessiné. */
 function aPortee(o: THREE.Mesh, r: number): void {
@@ -329,11 +384,32 @@ function accorder(): void {
     const a = zones[k], p = zones[PARENT[k]] as Active | undefined, soi = `zone-${a.cat.nom}-`;
     for (const o of a.mailles) {
       const n = o.name.slice(soi.length);
-      o.userData.tue = zones.some(z => z.montree && z.cat.remplace.includes(o.name)) || (!!p?.montree && !!a.cat.repli?.includes(n)) || n === 'porte' || n.startsWith('porte-');
+      o.userData.tue = !!o.userData.eteint || zones.some(z => z.montree && z.cat.remplace.includes(o.name)) || (!!p?.montree && !!a.cat.repli?.includes(n)) || n === 'porte' || n.startsWith('porte-');
       if (o.userData.tue) o.visible = false;
     }
   }
 }
+/** T600 : ce que les annexes d'un lieu montré dessinent d'ici. À portée de sa porte, la vue lointaine du voisin remplace le bout fermé ;
+ *  le voisin montré, l'une et l'autre s'en vont. La marge : rien ne bat d'un pas à l'autre. */
+function reglerAnnexes(a: Active): void {
+  let change = false;
+  for (const x of a.annexes) {
+    const p = PORTES[x.porte], voisin = zones[x.voisin].montree;
+    x.pres = hypot(joueurX - p.x, joueurY - p.y) < x.portee + (x.pres ? ANNEXE.MARGE : 0);
+    const vue = x.etat === 'recu' && x.pres && !voisin, coupee = vue || voisin;
+    if (coupee !== x.coupee) { x.coupee = coupee; change = true; }
+    if (vue === x.vue) continue;
+    x.vue = vue;
+    for (const o of a.mailles) if (o.userData.annexe === x.cle && !o.name.startsWith(`zone-${a.cat.nom}-porte-`)) { o.userData.eteint = o.userData.tue = !vue; o.visible = vue; }
+  }
+  if (!change) return;
+  const cachees = new Set(a.annexes.filter(x => x.coupee).map(x => x.cle));
+  for (const { g, d } of a.coupes) { const i = g.index!; g.setDrawRange(0, garder(d, i.array as Uint16Array, cachees)); i.needsUpdate = true; }
+}
+/** T600 : la porte `i` reste close : l'annexe d'un de ses deux lieux a échoué, et mon joueur n'est pas de l'autre côté (il ne doit
+ *  jamais être enfermé). */
+const manque = (k: number, i: number) => k >= 0 && zones[k].paquet !== null && zones[k].annexes.some(x => x.porte === i && x.etat === 'echec');
+const close = (i: number) => (manque(PORTES[i].a, i) && ici !== PORTES[i].b) || (manque(PORTES[i].b, i) && ici !== PORTES[i].a);
 /** La barrière de chaque porte entre deux zones, de 0 (dressée) à 1 (enfoncée), et ses deux dessins (paquets de `a` et de `b`). */
 const BARRIERES: { lien: number; a: THREE.Mesh | null; b: THREE.Mesh | null }[] = PORTES.map(() => ({ lien: 0, a: null, b: null }));
 const barriere = (k: number, n: string) => zones[k].mailles.find(o => o.name === `zone-${ZONES[k].nom}-${n}`) ?? null;
@@ -346,9 +422,11 @@ function dresserBarrieres(): void {
     const q = BARRIERES[i], a = zones[p.a], b = zones[p.b], vuB = !!q.b && b.montree && (ici === p.b || !a.montree || !q.a);
     // le signe de chargement, dans un sens comme dans l'autre : elle s'enfonce un peu et tremble
     const v = Math.max(q.lien, faitSigne(ici === p.b ? a : b, E.t) ? 0.5 * signeDe(E.t) : 0);
-    if (q.a) enfoncer(q.a, v, a.montree && !vuB); if (q.b) enfoncer(q.b, v, vuB);
+    if (q.a) enfoncer(q.a, v, a.montree && !vuB && aPorteeDe(a, q.a)); if (q.b) enfoncer(q.b, v, vuB && aPorteeDe(b, q.b));
   }
 }
+/** T600 : une barrière venue d'une annexe n'est dessinée qu'à sa portée, ou le voisin montré. */
+const aPorteeDe = (z: Active, o: THREE.Mesh) => { const x = z.annexes.find(n => n.cle === o.userData.annexe); return !x || x.pres || zones[x.voisin].montree; };
 function enfoncer(o: THREE.Mesh, v: number, on: boolean): void {
   o.visible = on && v < 1; const b = o.geometry.boundingBox; if (!o.visible || !b) return;
   const y = -v * (b.max.y + 0.1); if (o.matrix.elements[13] !== y) { o.matrix.elements[13] = y; o.matrixWorldNeedsUpdate = true; }
@@ -458,7 +536,7 @@ function joindre(dt: number): void {
   const pas = dt / (hypot(E.vx, E.vy) > 10.5 ? LIEN_VITE_S : LIEN_S);
   for (let i = 0; i < PORTES.length; i++) {
     const { a, b } = PORTES[i], q = BARRIERES[i]; if (a < 0) continue;
-    const cible = montree(zones[a]) && montree(zones[b]) ? 1 : 0;
+    const cible = montree(zones[a]) && montree(zones[b]) && (q.lien >= 1 || !close(i)) ? 1 : 0;
     q.lien = ici !== a && ici !== b && !(groupe(a) && groupe(b)) ? cible : cible > q.lien ? Math.min(1, q.lien + pas) : Math.max(cible, q.lien - pas);
   }
   for (let k = 0; k < zones.length; k++) {
@@ -488,6 +566,7 @@ function montrer(a: Active, on: boolean): void {
   // les arbres de la place restent cachés dans toutes les zones montrées (T280 : elles peuvent être deux)
   a.montree = on && a.paquet !== null; PLUS.get(a.cat.nom)?.montrer(a.montree);
   if (CHAINE) accorder();
+  if (a.montree) reglerAnnexes(a);
   releverFixes();
   const vues = zones.filter(z => z.montree);
   masque = !vues.length ? AUCUNE : vues.length === 1 ? vues[0].paquet!.sim.aire : vues.flatMap(z => z.paquet!.sim.aire); masquer();
@@ -551,6 +630,7 @@ export function pasZones(t: number, x: number, y: number, vx: number, vy: number
     }
     // T441 : un chargement en route s'arrête si une autre porte est voulue et plus proche
     else if (cycle.etat === 'charge' || cycle.etat === 'chantier') { E.ceder = depassee(k, niveau, peutCharger); situer(k); }
+    if (a.attente >= 0 && (a.attente += dt) > REGLES.ANNEXE) for (const x of a.annexes) x.coupe?.abort();
     if (cycle.etat === 'charge' && a.etatPaquet === 'attente') {
       a.arret += dt; a.duree += dt;
       if (a.arret > REGLES.ARRET || a.duree > REGLES.LONG) { rater(a, `rien reçu ni décodé depuis ${a.arret.toFixed(0)} s, essai de ${a.duree.toFixed(0)} s`); E.paquet = a.etatPaquet; }
@@ -595,7 +675,7 @@ function depassee(k: number, niveau: number, peutCharger: boolean): boolean {
 const resteA = (k: number) => chemin(PORTES[enChaine(k) ? porteDe(k) : k], joueurX, joueurY, E.vx, E.vy);
 /** La zone k est fermée, a le droit de s'ouvrir d'ici, et je vais vers sa porte (l'entrée `E` est laissée à cette zone). */
 function demandee(k: number, niveau: number, peutCharger: boolean): boolean {
-  const b = zones[k], chaine = enChaine(k); if (k === ici || b.cycle.etat !== 'repos' || (chaine ? !touche(k) : NIVEAU[k] > 1)) return false;
+  const b = zones[k], chaine = enChaine(k); if (k === ici || b.cycle.etat !== 'repos' || (chaine ? !touche(k) || close(porteDe(k)) : NIVEAU[k] > 1)) return false;
   situer(k);
   return !!(E.retour || (peutCharger && b.cycle.echecs < REGLES.ECHECS && niveau >= b.cat.proto)) && approche(b.cat, E);
 }
@@ -637,6 +717,7 @@ export function imageZones(envoi = false, tranche = TRANCHE_MS): void {
   for (let k = 0; k < zones.length; k++) { const a = zones[k]; if (a.cycle.etat !== 'chantier' || a.fini || !a.paquet) continue; const d = resteA(k); if (!bati || d < pres) { bati = a; pres = d; } }
   for (const a of zones) {
     const vue = a.montree;
+    if (vue && a.annexes.length) reglerAnnexes(a);
     if (vue && a.copies && (a.cycle.etat === 'ouverte' || a.cycle.etat === 'dedans')) a.copies.maj(joueurX, joueurY);
     // T271 : ce que la caméra a tout entier dans son dos n'est pas dessiné
     if (hote && vue && (a.cycle.etat === 'ouverte' || a.cycle.etat === 'dedans')) {
@@ -705,7 +786,7 @@ export function gareesOuvertes(): Garee[] | undefined {
   return jointesG;
 }
 /** État lisible de chaque zone (rapport iPhone, crochets de test). */
-export const etatZones = () => zones.map(a => ({ nom: a.cat.nom, etat: a.cycle.etat, echecs: a.cycle.echecs, raison: a.raison, mesures: a.mes, mailles: a.mailles.length, vue: a.montree, recu: a.recu, debut: a.t0 }));
+export const etatZones = () => zones.map(a => ({ nom: a.cat.nom, etat: a.cycle.etat, echecs: a.cycle.echecs, raison: a.raison, mesures: a.mes, mailles: a.mailles.length, vue: a.montree, recu: a.recu, debut: a.t0, annexes: a.annexes.map(x => ({ cle: x.cle, etat: x.etat, vue: x.vue, coupee: x.coupee })) }));
 let jointes: ZoneSim['aire'] = [], jointesDe: ZoneSim['aire'] | null = null, jointesCle = '';
 /** T381 : à une porte ouverte entre deux zones, l'aire de la voisine (T582 : de chacune du carrefour) n'est pas un mur pour la caméra. */
 function airesJointes(a: ZoneSim['aire']): ZoneSim['aire'] {

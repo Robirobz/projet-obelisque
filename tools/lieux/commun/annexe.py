@@ -164,6 +164,7 @@ def annexe(nom, fiche, F, a, principal):
     mailles, textures, mats = [], [], []
     if 'zone' in a:
         VS.raccorder(_Lieu(nom, fiche), mailles, textures, mats, a['voisin'], q, pre, 1 if enfant else -1, a)
+        mailles = [e for e in mailles if e['nom'][len(pre) + 1:] not in a.get('sans', [])]           # pièces laissées pour tenir les appels et les triangles
     P = ReliefRenvoi(Ombres(), (1, 1, 1), RENVOI, 0.4); RA.barriere(Repere(P, q.x, q.y, q.a), *a['barriere']); mailles.append(dict(nom='porte-' + k, mat='vcFlat', m=P))
     mailles = [e for e in mailles if e['m'].tri()]
     for e in mailles:                                                             # mêmes paliers qu'un paquet : il se comprime d'autant mieux

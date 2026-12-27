@@ -14,6 +14,15 @@ export const PLACE = { halfW: 106.5, halfH: 172 };
 export interface Passage { x: number; y: number; nx: number; ny: number }
 export type BoiteCat = [number, number, number, number] | [number, number, number, number, number];
 /** Entrée de catalogue : ce que la page et le serveur savent d'une zone avant tout chargement. */
+/** T600 : un passage d'une annexe : le lieu `voisin` (et le `nom` de la porte, quand la paire en a plusieurs). `portee` : distance (m) à la
+ *  porte sous laquelle sa vue lointaine est dessinée, au-delà c'est le bout fermé du lieu. */
+export interface AnnexeCat { voisin: string; porte?: string; version: number; portee?: number; octetsMax?: number }
+/** Plafonds par lieu, toutes annexes comprises (docs/lieux/rues-liaison.md) ; portée d'office, au-delà de laquelle rien ne change en vue
+ *  (`VUE_M`), et sa marge. */
+export const ANNEXE = { OCTETS: 400_000, TEXTURES: 4 * 1024 * 1024, PORTEE: 150, MARGE: 3 };
+export const cleAnnexe = (a: Pick<AnnexeCat, 'voisin' | 'porte'>): string => (a.porte ? `${a.voisin}-${a.porte}` : a.voisin);
+/** Le paquet d'une annexe du lieu `zone`, vu comme un paquet : nom, version, plafond. */
+export const paquetAnnexe = (zone: string, a: AnnexeCat) => ({ nom: `${zone}-${cleAnnexe(a)}`, version: a.version, octetsMax: a.octetsMax ?? ANNEXE.OCTETS });
 export interface ZoneCat {
   nom: string; version: number;
   /** T563 : vélos garés du paquet, [x, y, cap] (généré) : des engins que le jeu pose tant que la zone est ouverte. */
@@ -29,6 +38,8 @@ export interface ZoneCat {
    *  la place (`porte` ≥ -1) et porter des liens. T582 : une paire de zones (parente comprise) peut avoir plusieurs portes ; la première est sans
    *  `nom`, chacune des autres en a un, qui nomme ses deux barrières (`porte-<autre>-<nom>`). */
   liens?: ({ avec: string; nom?: string } & Passage)[];
+  /** T600 : les paquets annexes du lieu, un par passage qu'il dessine (généré d'après `paquet.annexes`), téléchargés et bâtis avec lui. */
+  annexes?: AnnexeCat[];
   /** T582, carrefour : noms des voisines de cette zone dont les portes, au même endroit, chargent ensemble (`CARREFOUR_MAX` au plus). Un nom
    *  absent du catalogue est ignoré (lieu pas encore construit). */
   carrefour?: string[];
@@ -81,7 +92,7 @@ export const ZONES: ZoneCat[] = LIEUX;
 export { ROYALE_MURS } from './lieux/royale';
 /** Paquets gardés par le téléphone : une entrée de cache par fichier. */
 export const CACHE_ZONES = 'obelisque-zones-';
-export const nomPaquet = (z: ZoneCat) => `${z.nom}-v${z.version}.txt`;
+export const nomPaquet = (z: Pick<ZoneCat, 'nom' | 'version'>) => `${z.nom}-v${z.version}.txt`;
 
 /** Ce qu'une zone ouverte inscrit dans la simulation (décodé de son paquet par le client). */
 /** `dessus` (T286) : solides « en hauteur seulement », que la règle de la caméra voit (SOLIDS) et sous lesquels on passe (absents
