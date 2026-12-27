@@ -108,7 +108,7 @@ it('aucun toit d\'abri à la hauteur de la caméra à pied : elle entrerait dans
 // les mêmes triangles, cinq appels de moins. Le paquet v13 échoue aux deux cas (38 appels ; murs, murs-dos, volumes et relief des boutiques à part).
 it('T662 : un seul maillage par matériau, ordre et portée, hors les deux que leur poids garde coupés derrière la caméra', () => {
   const lots = new Map();
-  for (const m of paquet.mailles.filter(m => !m.modele && !/^(repli-|loin-amsterdam-|porte(-amsterdam)?$)/.test(m.nom))) { const k = `${m.mat}/${m.ordre}/${m.portee ?? 0}`; lots.set(k, [...(lots.get(k) ?? []), m]); }
+  for (const m of paquet.mailles.filter(m => !m.modele && !/^(repli-|loin-(amsterdam|lazare)-|porte(-amsterdam|-lazare)?$)/.test(m.nom))) { const k = `${m.mat}/${m.ordre}/${m.portee ?? 0}`; lots.set(k, [...(lots.get(k) ?? []), m]); }
   const coupes = [...lots.values()].filter(l => l.length > 1);
   expect(coupes.map(l => l.map(m => m.nom).sort().join('+')).sort()).toEqual(['havre-murs-ombre-a+havre-murs-ombre-b', 'havre-pierre-a+havre-pierre-b']);
   // une moitié gardée à part pèse plus que toutes celles qu'on a versées (la plus lourde : 1 065 triangles)
@@ -121,9 +121,9 @@ it('T662 : un seul maillage par matériau, ordre et portée, hors les deux que l
   for (let c = 0; c < g.length; c++) if (g[c] === 2) loin = Math.max(loin, Math.hypot(Math.max(b[0] - G.x(c), 0, G.x(c) - b[1]), Math.max(b[2] - G.y(c), 0, G.y(c) - b[3])));
   expect(loin).toBeLessThan(0.8 * mob[0].portee);
 });
-it('T662, T668 : 37 appels au pire endroit, raccord à amsterdam compris (33 avant lui, 38 en v13)', () => {
+it('T662, T668b : 39 appels au pire endroit, raccords à amsterdam et à lazare compris (37 sans la salle, 33 sans amsterdam, 38 en v13)', () => {
   const r = controler(preparer(cat, paquet), ['budget-appels'])['budget-appels'];
-  expect(r.valeur).toBeLessThanOrEqual(37);
+  expect(r.valeur).toBeLessThanOrEqual(39);
 });
 
 // T663 : ce que l'aire ne voit de nulle part (relevé `tools/lieux/havre/caches.txt`, fait par `caches.py havre` et sa contre-épreuve) n'est plus dans
@@ -143,7 +143,7 @@ it('T663 : aucun triangle bâti du paquet n\'est dans le relevé des triangles j
   // T668 : huit triangles du relevé sont gardés autour de la porte d'amsterdam (`style.caches.garde`), le relevé datant de la rue fermée
   expect(vus).toBeGreaterThan(40000); expect(restes).toBe(8);
 });
-it('T663, T668 : 59 453 triangles au pire endroit, raccord à amsterdam compris (59 404 en v15, 59 806 en v14)', () => {
+it('T663, T668b : 59 622 triangles au pire endroit, raccords à amsterdam et à lazare compris (59 453 sans la salle, 59 404 en v15)', () => {
   const r = controler(preparer(cat, paquet), ['budget-triangles'])['budget-triangles'];
-  expect(r.valeur).toBeLessThanOrEqual(59453);
+  expect(r.valeur).toBeLessThanOrEqual(59622);
 });

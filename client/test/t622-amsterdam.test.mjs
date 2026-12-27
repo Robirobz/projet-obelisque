@@ -9,7 +9,7 @@ const GARE = st.fronts.filter(f => f[5] === 'g').map(f => [f[0], f[1], f[2]]);
 
 describe('T622 : rue d’Amsterdam, flanc de la gare et commerces', () => {
   it('les commerces de la fiche se suivent sans se chevaucher, chacun sous une maison de la fiche, aucun sur le flanc de la gare', () => {
-    const C = st.commerces.filter(c => typeof c[0] === 'number'); expect(C.length).toBe(61); expect(new Set(C.map(c => c[3])).size).toBe(C.length);
+    const C = st.commerces.filter(c => typeof c[0] === 'number'); expect(C.length).toBe(62); expect(new Set(C.map(c => c[3])).size).toBe(C.length);
     for (const cote of [-1, 1]) {
       const L = C.filter(c => c[0] === cote); expect(L.length).toBeGreaterThan(20);
       for (let i = 0; i < L.length; i++) {

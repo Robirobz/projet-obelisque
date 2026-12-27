@@ -57,7 +57,7 @@ const boulevard = async () => { const s = makeWalker(240, 1083, 0); viserZones(r
 
 describe('T625 : le tour de l\'Opéra relié au boulevard', () => {
   it('le catalogue ouvre `garnier` derrière `opera`, à pied, et chaque paquet nomme les vues de l\'autre', () => {
-    expect(G, 'garnier dans le jeu').toBeTruthy(); expect(G.parent).toBe('opera'); expect(G.pietons).toBe(true); expect(G.proto).toBe(ZONES_PROTO);
+    expect(G, 'garnier dans le jeu').toBeTruthy(); expect(G.parent).toBe('opera'); expect(G.pietons).toBe(true); expect(G.proto).toBe(9); expect(ZONES_PROTO).toBeGreaterThanOrEqual(9);
     const loin = PO.mailles.map(m => m.nom).filter(n => n.startsWith('loin-garnier-')), repli = PG.mailles.map(m => m.nom).filter(n => n.startsWith('repli-'));
     expect(loin.length).toBeGreaterThan(3); expect(repli.length).toBeGreaterThan(3);
     // l'arrière du palais reste entier sous son nom dans `opera` (`limite.entiers`) : le tour, qui a le sien, le cache en entier
