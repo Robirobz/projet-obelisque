@@ -41,7 +41,7 @@ Read in full before editing the paths that the table of `CLAUDE.md` sends here. 
 ## Files
 
 - `server/` — `index.ts` (the square, relay and game checks), `diffusion.ts` (T180: one frame per page), `prises.ts` (sockets: who gets in, who is removed, shutdown), `garde.ts` (limits, origin, rate), `page.ts` (`/health`, the page for local use), `bots.mjs` (load test, bytes on the wire; 5th argument `json` for an older page; `ACTES=1` or `coups`: everyone acting), `controle.mjs` (check of a live server).
-- `instantane.ts` in `shared/` (the compact snapshot: written by the server, read by the page, T162); `diffusion.ts` there (T180: who is sent how often, and the delay the page adds).
+- `instantane.ts` in `shared/` (the compact snapshot: written by the server, read by the page, T162); `diffusion.ts` there (T180: who is sent how often, and the delay the page adds); `records.ts` there (absolute records: floors, merge, table; `jeu/records.ts` keeps the page's copy).
 - `shared/proto.ts` (constants, spawns, coins, message limits) and `jeu/reseau.ts` (remote players sampled, remote-held cars).
 - `net.ts`
 
