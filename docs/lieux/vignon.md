@@ -14,7 +14,7 @@ Relevé et brouillon (27 déc.), `horsJeu` en attendant le raccord (T591). Relev
 Dessin d'après photos (27 déc.), paquet v2, toujours `horsJeu` (raccord : T591). Photos et corrections : `docs/details-vignon.md`, section « T590 ».
 
 - **Commerces** : 135 devantures (131 commerces) dans `tools/lieux/commun/boutiques_vignon.py`, qui est aussi le constructeur du lieu (`paquet.constructeur`) : une ligne de `LISTE` par devanture fait l'enseigne, la boutique et sa place ; `python3 tools/lieux/commun/boutiques_vignon.py` récrit `style.commerces` de la fiche. Pièces et toile de `boutiques_boulevard.py` ; cinq objets de vitrine en plus (jambons, annonces, clefs, parapluies, timbres).
-- **Notables faits** : la devanture de miel (Au rucher d'Antan : boiseries bleu canard, lettres et abeille dorées, pots sur fond d'alvéoles) ; l'ancienne confiserie (marbre gris, deux baies en plein cintre, sans nom) ; l'exposition (ex « Expérience Europe ») à l'angle de la rue de Sèze ; les hôtels à façade sur rue (Équerre d'Or, Vignes, Sylvestre, Céladon, la Sèze, la Romancière).
+- **Notables faits** : la devanture de miel (Au rucher d'Antan : boiseries bleu canard, lettres et abeille dorées, pots sur fond d'alvéoles) ; l'ancienne confiserie (marbre gris, deux baies en plein cintre, sans nom) ; l'exposition (ex « Expérience Europe ») à l'angle de la rue de Sèze ; les hôtels à façade sur rue (Équerre d'Or, Vignes, Sylvestre, Céruléen, la Sèze, la Romancière).
 - **Appels** : 21 → 20 avec les commerces. Un seul maillage texturé pour l'ombre et le soleil, en deux blocs à portée 200 m, et une nappe de glaces ; volumes et relief des devantures passent dans le mobilier, lui-même en deux blocs (`style.blocs`).
 - **Coût** (`lieu.mjs`, v1 → v2) : 995 140 → 1 656 432 octets (79 %), 741 756 → 1 236 771 téléchargés (77 %), 24 933 → 52 428 triangles au pire (87 %), 21 → 20 appels, textures 16,1 → 22,3 Mio.
 - **Budget du carrefour non tenu pour les textures** : 22,3 Mio contre 20 (dont 150 Ko à laisser à T591). La toile des commerces fait 1024 × 1120 : enseignes 619 rangées de 1024 texels, objets 258, fonds 183. Pour 20 Mio il faudrait 688 rangées : les enseignes seules en prennent 619 à leur taille lisible (28 et 22 texels de haut). Proposition : `vignon` à 22,5 Mio et `mathurins` (24 commerces) à 17,5, la somme du carrefour reste sous 88 Mio (le chiffre de `mathurins` n'est pas vérifié) ; sinon retirer les 24 fonds peints propres aux métiers (-0,9 Mio) et baisser les enseignes simples à 18 texels (-1,1 Mio), ce qui se verrait à 4 m. Appels (20 + 6 pour T591), triangles (52 428 + 3 000) et octets tiennent.
@@ -39,3 +39,10 @@ Maisons, lanternes et bouts (27 déc.), paquet v3, toujours `horsJeu` (portes : 
 ## T603
 
 Noms du jeu cherchés sur le web (27 déc.) : liste dans `docs/details-vignon.md`, section « T603 ». Neuf enseignes au nom déjà porté remplacées et l'angle de la rue de Sèze renommé « Exposition » (« Ikiru », sans devanture, corrigé au seul tableau) ; paquet v4, 1 695 600 octets sur 2 097 152.
+
+## T605
+
+Noms de T604 appliqués (27 déc.), paquet v5 : treize enseignes renommées, la poste en « POSTE », l'hôtel partagé avec `tronchet` passé sur une clef propre (`ceruleen`). Détail : `docs/details-vignon.md`, « T605 ».
+
+- **Coût** (`npm run check -- --lieu vignon pepiniere`, v4 → v5) : 1 695 600 → 1 697 144 octets (81 %), 1 266 532 téléchargés (79 %), 56 386 triangles au pire (94 %) et 20 appels inchangés, textures 22,4 Mio (93 % ; 22,3 en v3, plafond du lieu 22,5).
+- **Non vérifié** : dix des treize enseignes renommées non regardées en jeu ; nuit, temps d'image, iPhone ; aucun test de rendu ni vitest entier lancé.

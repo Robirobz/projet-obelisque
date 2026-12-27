@@ -59,14 +59,14 @@ x;y : point dans le repère (tel que posé, `style.commerces`) ; L : longueur de
 |---|---|---|---|---|---|---|---|---|
 | 9;18 | 9 | opticien | Optique de la pépinière | Optique | noire, sans, blanc | bandeau + drapeau lunettes | montures, portrait | photo 2025-07 |
 | 9;28 | 11 | habillement homme | Les Nouveaux Ateliers | L'Établi du Tailleur | pierre, baies sombres, capitales noires fines sur la pierre | lettres sur pierre | bustes | photo 2025-07 |
-| 9;40 | 12 | automobile (vitrine) | Renault | Renaudot | pierre, panneaux noirs, emblème blanc (le nôtre : `renaudot`, jaune, repris d'`augustin`) | bandeau | une voiture | photo 2025-07 |
+| 9;40 | 12 | automobile (vitrine) | Renault | Renaudot | pierre, panneaux noirs, emblème blanc (le nôtre depuis T605 : `p-renaudot`, lettres blanches sur noir) | bandeau | une voiture | photo 2025-07 |
 | 8;65 | 12 | assurance (marque) | Macif | Assurance | pierre, baies sombres, lettres bleues | lettres sur pierre | affiches neutres | photo 2025-07 |
 | 8;81 | 12 | habillement | Attitude Diffusion | Tournure | pierre, script noir sur la pierre | lettres sur pierre | mannequins | photo 2025-07 |
 | 8;108 | 12 | chaussures, vêtements (chaîne) | TBS | TB Mer | bandeau blanc, lettres bleues penchées, store bleu | bandeau | bottines | photo 2025-07 |
 | 9;118 | 8 | porte d'immeuble (avocats) | Axial Avocats | (plaque) | porte de chêne | plaque | — | photo 2025-07 (porte vue) |
-| 9;128 | 7 | consulat | Consulat général de Côte d'Ivoire | Consulat | porte sombre, plaque ; drapeau au balcon non dessiné | plaque | fermé | photo 2025-07 |
+| 9;128 | 7 | consulat | Consulat général de Côte d'Ivoire | Consulat | porte sombre, plaque ; drapeau uni au balcon (T605) | plaque | fermé | photo 2025-07 |
 | 9;135 | 5 | articles de danse | FlashDance | Éclair Danse | bandeau beige, lettres brunes | bandeau | tenues | photo 2025-07 |
-| 9;140 | 6 | hôtel | Océanic | Hôtel Atlantelle | marquise grise, enseigne verticale « hôtel » en vrai | auvent | hall | photo 2025-07 |
+| 9;140 | 6 | hôtel | Océanic | Hôtel Atlantoise | marquise grise, enseigne verticale « hôtel » en vrai | auvent | hall | photo 2025-07 |
 | 10;146 | 4,6 | cosmétiques | Korean Cosmetic | Cosmétique de Séoul | bandeau bleu, capitales blanches | bandeau | flacons | photo 2025-07 |
 | 10;152 | 6,6 | opticien | New Regard | Oeil Neuf | bandeau blanc, capitales noires, intérieur très clair | bandeau | montures | photo 2025-07 |
 | 10;158 | 4,2 | fleuriste | Fleurs St Lazare | Fleurs | store jaune, lettres noires | store | feuillages | photo 2025-07 |
@@ -91,7 +91,7 @@ x;y : point dans le repère (tel que posé, `style.commerces`) ; L : longueur de
 | 114;348 | 4 | papeterie | (enseigne verticale « papeterie », nom non lu) | Papeterie | bois brun | bandeau | livres | photo 2024-12 |
 | 131;337 | 10 | chaussures (face Haussmann) | Clarks | Clarkelin | noire, script blanc | bandeau | souliers | photo 2024-06 |
 | 134;347 | 7 | caviste (face Haussmann) | Nicolas | Nicodème | rouge lie-de-vin, crème | bandeau | bouteilles | C (augustin) |
-| 136;353 | 4 | brasserie (arrondi Haussmann) | Triadou Haussmann | Le Trianou | sombre, stores rouge orangé fleuris, script or | store, terrasse | banquettes | photo 2024-07 |
+| 136;353 | 4 | brasserie (arrondi Haussmann) | Triadou Haussmann | Le Trigodon | sombre, stores rouge orangé fleuris, script or | store, terrasse | banquettes | photo 2024-07 |
 
 ### Rue de Rome, côté nord
 
@@ -150,3 +150,14 @@ Photos : Panoramax, surtout les prises de la Ville de Paris de juin 2024 à aoû
 - **Hauts des façades** : immeubles de pierre à balcons filants aux deuxième et cinquième étages, combles de zinc et d'ardoise : conforme au brouillon. Non refait : l'immeuble plus plat du côté sud (y 28 à 85), les échafaudages, l'hôtel à lettres sur balcon au bout de la rue (hors de l'aire).
 - **Bout de la rue, côté gare** (`havre` v13) : la bulle de verre est à (-50 ; 281) de ce repère, à 50 m à gauche de l'axe ; son parvis dallé couvre x -76 à 0, y 260 à 338, donc une bande de 9 m sur 34 de notre aire (x -9 à 0, y 262 à 296), que ce paquet dessine en trottoir clair. Rien ne se contredit tant que `havre` dessine son dallage par-dessus ; la vue de la cour sans `havre` chargé (bulle, gare) reste à tirer de son paquet (T591).
 - **Noms** : 38 noms neufs cherchés sur le web en sept lots le 27 déc., aucun commerce trouvé ; « Optique Centrale » et « Ordinaire » (T586) ne l'ont pas été ; le moteur de recherche ne garantit pas les requêtes à plusieurs noms : INPI et recherche nom par nom à faire à la main.
+
+## T605 (27 déc. 2026) : dernières retouches
+
+- **Noms** : les deux remplacements de `docs/lieux/rues-liaison.md` (« T604 ») sont dessinés, clefs comprises (`p-atlantoise`, `p-trigodon`).
+- **Couloir de bus** : le mot BUS est retiré ; à sa place, cinq hachures en biais (0,44 m de large, pas de 1,2 m) entre la bordure et le trottoir, aux deux endroits où le mot était écrit (y 122 et 218 ; le relevé de T586 en annonçait quatre). La forme vraie des zébras n'a pas été mesurée sur photo. La bordure fait 0,9 m de large dans le paquet (`BORDURE` est une demi-largeur), et non 0,45 m comme écrit en T597 : laissée.
+- **Hall d'automobiles** (y 40, côté sud) : enseigne à lettres blanches sur panneau noir, propre à ce lieu ; `augustin` garde la sienne, jaune.
+- **Banques** (`p-banque3`, `p-banque4`) : enseigne en drapeau bleue, un fronton blanc sur trois colonnes, dessin de métier sans marque (`dr-banque`).
+- **Bannières verticales** (`PENDUS`, `pepiniere.py`) : quatre, unies et sans lettres, entre deux potences de 4,7 à 7,3 m : les trois hôtels (y 123 et 218 au nord, y 140 au sud) et le fleuriste (jaune, y 158).
+- **Consulat** (y 128) : un drapeau uni vert pendu à une hampe horizontale à 6 m. Uni par choix : ni les couleurs ni le dessin d'un drapeau réel ; la vraie hampe est inclinée.
+- **Immeuble plat du côté sud** (`PLAT`, y 29,3 à 85, sur deux fronts du relevé) : une seule maison au dessin à enduit de l'atlas (le plus lisse des trois), sans balcon filant. Limites : ses deux premiers étages gardent les baies percées de leur front, le dessin garde ses persiennes, et la teinte est celle de l'atlas ; ce n'est pas la façade vraie.
+- **Regardé en jeu** (dix vues à 4 et 8 m, rendu logiciel) : l'immeuble plat, l'enseigne du hall, la bannière du fleuriste et le drapeau de face, les hachures et le drapeau de banque de près. Les trois bannières d'hôtel, sombres, ne se distinguent pas sur les vignettes : non vérifiées.

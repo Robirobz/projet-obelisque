@@ -148,3 +148,9 @@ Tous les remplaçants ci-dessus ont été cherchés : aucun commerce trouvé sou
 - Noms propres encore non cherchés dans ces quatre lieux : 0. Les mots de métier seuls (Pharmacie, Banque, Optique, Serrurerie, Ongles, Barbier…) ne l'ont pas été.
 - Le tableau de `details-vignon.md` porte des noms qui ne sont plus dessinés (cherchés quand même) : L'Atelier des Ongles et Coiffure Elsa sont portés par des salons (à ne pas reprendre), Serrurerie du Comptoir est trop proche d'un serrurier réel ; La Touche, Boîte à Bols, L'Arbre à Vœux, Nœud Coulant, Café Songe, Ajo, Ikisaki, Rivière Claire et Hôtel Chavignol sont libres.
 - `vignon` dessine « La Poste », nom réel d'un service public : à décider (`pepiniere` écrit « Poste »).
+
+## T605
+
+Remplacements de T604 appliqués dans `vignon` (paquet v5) et `pepiniere` (paquet v4), 27 déc. Restent à appliquer : `malesherbes` (deux noms de T604) et `mathurins` (deux noms de T603), par qui tient leur code.
+
+**Boutique partagée `celadon` (`boutiques.py`, `enseignes_rue.py`)** : `vignon` ne la lit plus, son hôtel a sa propre clef `ceruleen` au nouveau nom. `tronchet` la dessine encore sous l'ancien nom : à changer à son raccord, dans la boutique partagée (que plus aucun autre lieu ne lira alors) ou par une clef propre, avec un nouveau numéro de paquet.
