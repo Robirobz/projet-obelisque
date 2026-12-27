@@ -7518,6 +7518,12 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 - Un Grand Palais d'après photos avait aussi été dessiné sur cette branche ; celui de T562, fusionné entre-temps, est gardé.
 - Trouvé en route : le mur percé du tour (`_flancs`) passait devant les ailes, en retrait de 2,7 m.
 
+## T615 : place de l’Étoile, premier brouillon (27 déc. 2026)
+
+Lieu `etoile` (rang 23, proto 10, `horsJeu`) : constructeur `commun/etoile.py`, Arc en volume simple, `docs/details-arc.md`, détail dans `docs/lieux/etoile.md`. Parent `georgev` déclaré ; vues lointaines (`voisin`, `repli`) non faites. PLAN.md non touché (plafond).
+## T614 (T584) : lieu `georgev`, premier brouillon (27 déc. 2026)
+
+Bâti, `horsJeu`, parent `elysees` sans raccord visuel ; mesures et limites : `docs/lieux/georgev.md`. `npm run check -- --lieu georgev` : OK, 231/231. Rendu non lancé. PLAN.md non touché (plafond) : à porter par l'orchestrateur, avec B927 (coins de l'avenue George-V) et B928 (façades, commerces, notables à dessiner).
 ## T613 — Champs-Élysées, avenue basse : relevé et premier brouillon (27 déc.)
 - Lieu `elysees` (rang 21, `proto` 10, `horsJeu` faute de `rondpoint`) ; détail et suite dans `docs/lieux/elysees.md`, relevé dans `docs/details-elysees.md`.
 - Vérifié : `npm run check -- --lieu elysees` (OK, 4 étapes, zones 230/230) ; une sonde `lieu.mjs --court`. Aucune suite de rendu, vitest entier non lancé, rien sur iPhone.
