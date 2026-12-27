@@ -207,3 +207,15 @@ Paquet v14, dérivé directement de `havre-v13.txt` via `tools/lieux/commun/racc
 | v14 | 2 003 524 | 59 962 | 40 | 21,2 |
 
 **Limites.** `havre` v14 atteint le plafond d'appels de dessin (40/40) et laisse 38 triangles libres : tout ajout futur devra libérer de la place.
+
+## T668b, corrections groupées et `lazare` dans la chaîne (27 déc.)
+
+Livré : `havre` v17, `amsterdam` v10, `clichy` v9, `haussmann` v18, `augustin` v10 (deux tours, mêmes octets pour chacun, sauf la dernière retouche d'`amsterdam`, bâtie une fois ; `havre` v17 rebâti derrière elle, mêmes octets). `raccord_lazare.py` tourne maintenant à chaque construction (`style.lazare`).
+
+- **`haussmann` et `augustin` changent d'octets à cause du tour de l'Opéra (T624, T625), pas de nos options** : `haussmann` redessine `opera` v6 (`loin-opera-*`) et `havre` v17, et ses volumes gagnent 178 triangles ; `augustin` n'a qu'un triangle de plus, dans `repli-volumes`, sa vue de `haussmann`.
+- **Coin Saint-Lazare / Amsterdam** : le pan brun de `havre-volumes2` est parti, le mur et ses commerces sont à `amsterdam`. Vu de l'ouest à 25 m, porte fermée et ouverte.
+- **Bord de la cour, porte ouverte** : la barrière de ville de 3 m est remplacée par la file de potelets prolongée (`potelets_seuls`) ; aucun arrêt sans dessin.
+- **Rue d'Amsterdam bloquée en venant de la gare** : `rasante`, dans `moteur.md`, « Chained zones ». L'aire s'écarte aussi de l'angle de l'hôtel (0,35 m à l'est, 1,5 m au bout du trottoir nord), pour que les deux portes ne se voient pas non plus par le sud.
+- **Mesuré** (`lieu.mjs`, aucun échec) : `havre` 2 015 144 octets (1 506 561 téléchargés), 59 622 triangles, 39 appels, 21,4 Mio ; `amsterdam` 1 642 396 (1 223 496), 49 456, 35 ; `clichy` 1 502 144 (1 120 539), 44 429, 35 ; `haussmann` 1 948 924 (1 457 109), 55 041, 39.
+- **Au clavier** (sonde de travail, rendu logiciel) : cour de Rome, salle, sortie, passage, rue d'Amsterdam jusqu'à 60 m, retour dans la salle : jamais plus de deux lieux chargés ; seule attente, la porte de la salle au retour (elle ne charge que hors de vue de la rue ; 1,1 s dans l'essai, avec 1,5 s de téléchargement). En voiture, la porte d'`amsterdam` dans les deux sens à 55 km/h, dégâts 0. Au pire 79 appels et 177 850 triangles.
+- **Limites** : porte de `clichy` fermée, un coin d'horizon se voit encore au bout de la rue de Liège depuis (-290 ; 1591), le temps que `clichy` charge ; `havre` n'a plus que 378 triangles et un appel libres. Rien sur iPhone, aucune suite de rendu.

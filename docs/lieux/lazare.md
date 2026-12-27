@@ -15,6 +15,7 @@ Lieu intérieur de la gare Saint-Lazare, **enfant de `havre`** (`parent: "havre"
 - Dans `havre` v14 (`tools/lieux/commun/raccord_lazare.py`) :
   - Les vitrages des travées 6, 7, 8 (21 triangles à `d = -0,75`) et le panneau reflet d'immeuble (`d = 17,50`, 2 triangles) sont extraits de `havre-verre` vers `loin-lazare-verre`.
   - `porte-lazare` : trois barrières rouges et blanches de `3,5 m` (156 triangles, `vcFlat`) posées au seuil des embrasures (`y_local = 0,08`, hors de l'aire marchable de `havre`).
+  - **T668b** : `raccord_lazare.py` tourne dans la construction de `havre` (`style.lazare`, v17) ; `rasante` 0,31 : du nord de la cour du Havre la salle cède sa place à la rue d'Amsterdam (`moteur.md`, « Chained zones »).
 - À l'ouverture de `lazare`, `remplace: ["zone-havre-loin-lazare-verre"]` retire le vitrage des trois baies d'entrée et le miroir intérieur ; `repli: ["repli-sol", "repli-volumes"]` est masqué tant que `havre` est chargé.
 - `porte` (côté `lazare`, `y_local = -3,45`) n'apparaît que dans un essai autonome hors chaîne.
 

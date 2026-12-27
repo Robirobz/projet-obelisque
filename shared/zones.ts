@@ -263,7 +263,7 @@ export function enVue(px: number, py: number, x: number, y: number): boolean {
   return true;
 }
 /** T668b : la porte de z, percée dans une façade, est vue de trop biais et de trop loin pour montrer ce qu'il y a derrière (`rasante`). */
-const RASANTE_M = 40;
+const RASANTE_M = 75;
 export const deBiais = (px: number, py: number, z: Passage): boolean => { const dx = px - z.x, dy = py - z.y, d = Math.sqrt(dx * dx + dy * dy); return d > RASANTE_M && Math.abs(dx * z.nx + dy * z.ny) < d * (z.rasante ?? 0); };
 /** Vrai si la porte de z, sur 8 m de part et d'autre de son milieu, peut être vue de (px, py). */
 export const porteEnVue = (px: number, py: number, z: Passage): boolean => !deBiais(px, py, z) && (enVue(px, py, z.x, z.y) || enVue(px, py, z.x - z.ny * 8, z.y + z.nx * 8) || enVue(px, py, z.x + z.ny * 8, z.y - z.nx * 8));

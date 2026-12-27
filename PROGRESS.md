@@ -7699,6 +7699,13 @@ Détail et suite : `docs/lieux/havre.md`, « T666 ». Paquets inchangés (`havre
 - Traversée : à pied, les deux portes dans les deux sens, sans arrêt ; en voiture, un aller jusqu'à 22 m dans `clichy` où le joueur s'est retrouvé à pied (cause non établie, sonde à 340 ms par image), retour non fait. `notables.test.mjs` : `clichy` échoue tant que PLAN.md ne nomme pas T617 (trois édifices « à faire »), fichier hors de la portée de cette tâche.
 - Non fait : suite de rendu, `multi`, coût par image, iPhone ; vitrage en aplat porte fermée non jugé de près ; relevé `caches.py havre` ; marche de la rue entière.
 
+## T668b : corrections groupées, `lazare` dans la chaîne (27 déc. 2026)
+
+- Paquets `havre` v17, `amsterdam` v10, `clichy` v9, `haussmann` v18, `augustin` v10. Détail, mesures et limites : `docs/lieux/havre.md`, « T668b ».
+- Défaut trouvé par le vrai moteur : `lazare`, en vue de tout le nord de la cour du Havre, ne cédait jamais et la rue d'Amsterdam restait fermée. `ZoneCat.rasante`, `deBiais` (`shared/zones.ts`), lus aussi par `lieu/chaine.mjs` ; essai `t668b-portes`.
+- Options `potelets_seuls`, `sans_potelets` (`brouillon.py`), `voisin.fin`, `style.lazare` : `docs/lieux/fiche.md`.
+- `docs.mjs` ne démarrait plus depuis la fusion (deux `import zlib`) : corrigé.
+
 ## T669 (27 déc. 2026) : arrêt de la voiture dans `clichy`
 
 Défaut de la sonde de T668, pas du jeu : ligne droite à 1,6 m à droite de l'axe, trois chocs (potelets, corbeilles, voitures garées), épave. Sur un couloir libre, aller et retour entiers et moto sans dégât. Détail : `docs/lieux/clichy.md`, section T669.
