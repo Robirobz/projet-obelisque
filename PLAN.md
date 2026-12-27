@@ -30,10 +30,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
 | T505 | **Louvre: fixes of review 1**: `louvre.md`; left: the tree (B874) | review | builder-visual | |
 | T570 | Real shops: `haussmann` v14 (west), `augustin` v8 | review | builder-visual | 61 fronts; `augustin` full: `caches.py`; left: B900 |
-| T569 | `opera`: Société générale seat, « Maison », real shops | review | builder-visual | v2: bank seat with two corner rotundas, arcades, carved pediment (« Société Généreuse »), Fayolette Maison/Gourmet with deep windows and canopy, 6 more shops. 39,922 tri, 25 calls, 23.1 MiB (0.9 left), 1,666,044 bytes. v3 in T570. Not verified: iPhone, frame time. Names: INPI by hand |
-| T570 | Real shops: `haussmann` v14 (west), `augustin` v8 | review | builder-visual | 61 fronts; `augustin` full: `caches.py`; left: B900 |
-| T569 | `opera`: Société générale seat, « Maison », real shops | doing | builder-visual | |
-| T570 | Real shops: `haussmann` (west), `augustin` | doing | builder-visual | |
+| T569 | `opera`: Société générale seat, « Maison », real shops | review | builder-visual | v2, then v3 with T570: bank seat, two department store fronts, 6 shops; `opera.md`. Not verified: iPhone, frame time. Names: INPI by hand |
 | T571 | Review of 27 Dec, streets: bare gables, passage, dull shopfronts, 3 names | doing | builder-visual | |
 | T572 | Review of 27 Dec, `champs`: hedge across the porch, bare walls, hedge swap | doing | builder-visual | |
 | T558 | **Notables around the square**: Rivoli front, Saint-Florentin left | doing | other session | With T504 (B876) |
