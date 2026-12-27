@@ -2,7 +2,7 @@
   "//": "Place de l'Étoile (T615, docs/details-arc.md). Repère : origine à la porte, y vers l'Arc (cap 180°), x vers le nord ; toutes les cotes de `style` y sont.",
   "rang": 23,
   "paquet": {
-    "version": 5,
+    "version": 6,
     "constructeur": "etoile",
     "releve": {
       "bbox": [
@@ -663,7 +663,9 @@
           213,
           300,
           6,
-          3
+          3,
+          0,
+          120
         ],
         [
           238,
@@ -752,7 +754,61 @@
             ]
           ]
         }
-      ]
+      ],
+      "ouverts": [
+        [
+          0,
+          -16
+        ]
+      ],
+      "repli": {
+        "nom": "georgev",
+        "sol": [
+          430,
+          0
+        ],
+        "vue": {
+          "x": [
+            -1893,
+            -1960,
+            -2040,
+            -2090,
+            -2125
+          ],
+          "y": [
+            -90,
+            -28,
+            -3,
+            22,
+            85
+          ],
+          "caps": [
+            -12,
+            0,
+            12
+          ],
+          "pixels": 12,
+          "pres": 20,
+          "sans": [
+            "georgev-peinture",
+            "georgev-boutiques-verre",
+            "du-voisin"
+          ],
+          "fondre": [
+            [
+              "mur-ombre",
+              "mur-dos"
+            ]
+          ],
+          "modeles": [
+            [
+              "platane-loin",
+              "platanes"
+            ]
+          ],
+          "k": 6
+        }
+      }
     }
   },
   "catalogue": {
@@ -901,8 +957,24 @@
       ],
       "reperes": []
     },
-    "remplace": [],
-    "parent": "georgev"
+    "remplace": [
+      "arc-loin",
+      "zone-georgev-loin-etoile-mur",
+      "zone-georgev-loin-etoile-mur-dos",
+      "zone-georgev-loin-etoile-volumes",
+      "zone-georgev-loin-etoile-feuilles",
+      "zone-georgev-loin-etoile-arc-dos",
+      "zone-georgev-loin-etoile-sol"
+    ],
+    "parent": "georgev",
+    "repli": [
+      "repli-mur",
+      "repli-mur-dos",
+      "repli-volumes",
+      "repli-boutique-ombre",
+      "repli-feuilles",
+      "repli-sol"
+    ]
   },
-  "horsJeu": "brouillon : parent `georgev` lui-même hors jeu ; raccord des vues lointaines et décor de l'Arc à faire (T615)"
+  "horsJeu": "parent `georgev` lui-même hors jeu ; raccord avec `georgev` fait (T681), décor de l'Arc à finir (T615)"
 }

@@ -15,7 +15,7 @@ export const H = { t: 100, images: 75, prix: 0.1, cout: 0, reseau: 0.5, ips: 30,
 export const zone = nom => etatZones().find(z => z.nom === nom);
 /** Étapes du chantier de chaque paquet (le compte de ses `yield`, à peu près) : le prix de chacune fait durer le chantier `H.images` images. */
 const ETAPES = { royale: 2170, madeleine: 2190, tuileries: 5230, tronchet: 1510, haussmann: 1980, opera: 1910, havre: 2380, augustin: 1240 };
-const prix = () => { const z = etatZones().find(q => q.etat === 'chantier'); return z ? 4 * H.images / ETAPES[z.nom] : 0.1; };
+const prix = () => { const z = etatZones().find(q => q.etat === 'chantier'); return z ? 4 * H.images / (ETAPES[z.nom] ?? 2000) : 0.1; };
 const souffler = async () => { for (let i = 0; i < 3; i++) await new Promise(r => setImmediate(r)); };
 /** À appeler dans beforeAll, `vi` de l'essai. */
 export function brancher(vi) {
@@ -29,7 +29,7 @@ export function brancher(vi) {
   for (const nom of ['sol', 'bordure', 'peinture', 't38-vitres', 'ajoure', 'bois-arbre', 'nappe-eau', 'eau-bassin', 'vcFlat', 'vcFlatP', 'vcFlat-efface', 'mur-royale', 'zinc']) {
     const mat = new THREE.MeshBasicMaterial(); mat.name = nom; scene.add(new THREE.Mesh(new THREE.BufferGeometry(), mat));
   }
-  H.camera = new THREE.PerspectiveCamera();
+  H.camera = new THREE.PerspectiveCamera(); H.scene = scene;
   brancherZones({ scene, renderer: { initTexture() {}, compileAsync: async () => {} }, camera: H.camera, veille() {} });
 }
 let n = 0;

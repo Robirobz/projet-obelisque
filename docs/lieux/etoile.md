@@ -63,3 +63,10 @@ Cotes : `docs/details-arc.md`, `docs/details-etoile.md`. Parent `georgev` (chaî
 ## Limites
 
 Cotes de l'Arc de mémoire sauf emprise et hauteurs ; monde plat ; aucune mesure de temps d'image, rien sur iPhone, jamais à plusieurs.
+
+## T681 (27 déc. 2026) : raccord avec `georgev`, avenue aux jardins (v6)
+- **Le mur de 158 m à 16 m derrière la porte (B940) est ôté** (`style.ouverts` [[0, -16]]). À sa place, quand `georgev` n'est pas dessiné, `repli-*` : six maillages tirés de son paquet (`style.repli`, clef `vue`, `docs/lieux/fiche.md` : murs 618, murs à l'ombre 777, volumes et troncs 1 148, devantures 141, feuillage 808, sol 225 : 3 717 triangles), images réduites 6 fois (à 4, le paquet passait 1 800 000 octets, plafond de `t620-etoile`). Le sol d'`etoile` s'arrête à la porte (x -1890).
+- **Catalogue** : `remplace` nomme `arc-loin` et les six `zone-georgev-loin-etoile-*` ; `repli` les six `repli-*`.
+- **Avenue aux jardins (cap 213°)** : passé le cadre, deux rangs de façades à 60 m de l'axe (120 m de large au lieu de 54), un front en retour à chaque épaule, contre-allées, pelouses, chaussée de 40 m, deux rangs de cinq arbres par côté (`avenues`, sixième nombre). Lu dans le paquet par `t681-raccord` ; une seule vue regardée, de l'anneau, où l'élargissement se voit peu.
+- **Mesuré** : 1 776 196 octets ; 55 079 triangles dans le paquet (v5 : 52 853), 56 765 au pire sur 60 000 (95 %), 29 appels sur 40, 29 maillages ; textures 20,5 Mo. Vues logicielles : 61 appels et 101 000 triangles à x -1900 vers `georgev`, 57 et 121 000 à x -1990, 42 et 73 000 à x -2040 `georgev` parti (repli), 29 et 62 000 vers l'avenue aux jardins.
+- **Limites** : à pied dans l'axe, on est arrêté à x -2069,7 (55 m du centre de l'Arc) : non cherché ; le repli n'a ni candélabres ni voitures ; les deux lieux restent `horsJeu`.
