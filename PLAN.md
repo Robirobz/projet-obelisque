@@ -30,6 +30,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
 | T504 | **Louvre, delivery 2: the loop** place, Rivoli, Rohan, courtyard, quays: `louvre.md` | review | builder-visual | Not seen: iPhone, frame time. Left: B876, B882, B883 |
 | T506 | **Louvre: fixes of review 2** (14 points): `louvre.md` | review | builder-visual | Not seen: iPhone, frame time, night. Left: B876, B886 |
+| T575 | **`champs`: tulips, `Salon`**: `champs.md` | review | builder-visual | Not seen: iPhone, frame time |
 | T558 | **Notables around the square**: Rivoli front, Saint-Florentin done (T506) | doing | other session | With T504 (B876) |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Adjust, no rewrite, stay on WebGL2. Owner's limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Done: people (T73–T78, T83, T89), trees and sky (T80, T88), ground (T81), façades (T84). Since: light, stone, far trees (T91–T95, T141), night city, far people (T250–T262), nothing hides the player (T263, T290), hero stance, ground, groups (T272, T291–T297). Now: T295 (daylight), an independent look at the people |
 
@@ -209,7 +210,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B864 | (T561) `champs`, first: Grand Palais porch, gilded bridge, Coq gate, Marigny (false block there), Clemenceau, de Gaulle | todo |
 | B866 | (T563) Parent and child packs read each other: a new version needs a copy first | todo |
 | B867 | (T563) Racks show before bikes behind a barrier | todo |
-| B865 | (T561) `champs`, then: four garden pavilions, Jean Moulin (1,027 triangles left); tulips and `Salon` only if the owner agrees | todo |
+| B865 | (T561) `champs`, then: four garden pavilions, Jean Moulin (1,000 triangles left) | todo |
 | B904 | (T572) `champs`: climb the palace steps (flat world: raised floor or gesture) | todo |
 | B874 | (T505) Arbre devant la caméra : le tronc s'ouvre, la couronne reste (`devant.ts`) | todo |
 | B876 | `louvre.md` | todo |
@@ -284,5 +285,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B595 | Zones: rue Royale railing at x 27.4 (y 560–600) and lamp at (−60.2, 596) said to cross the hero; not reproduced (T290, captures) | later |
 | B819 | (T510) Christmas with the people pack not measured (400k triangles); hatched rink snow bank; grey stadium side walls; biathlon knock-down while aiming not handled | todo |
 | B900 | (T570) Shops left out: Café Grenat, rue Auber, works at s 110–165 | todo |
-| B901 | (T570) `caches.py` for other full packs: 6 % of `augustin` never seen | todo |
+| B908 | (T575) Sit on the six `Salon` seats | todo |
+| B901 | (T570) `caches.py` for other full packs (`champs` done) | todo |
 | B898 | (T569) `brouillon.py`: shop on a wall under 7 m opens a hole (`vides` stale), fixed for `commerces_est` only | todo |

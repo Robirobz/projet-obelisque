@@ -109,6 +109,8 @@ Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le bou
 - `madeleine` devient l'enfant de `royale` et le parent de `tronchet` : deux lieux chargés au plus, comme aujourd'hui.
 - **Le prix** : l'église ferme la rue Royale, il faut sa façade sud en doublure dans `royale` (`voisin.py`), et la rue en doublure vue des marches. Place de la porte, règle `catalogue` et passage sans à-coup : à prouver avant de dessiner les boutiques. Tâche à part, avant les commerces de la rue.
 
+**« Société Généreuse » : nom validé par le propriétaire le 27 déc.** (siège de banque du boulevard Haussmann, `opera`).
+
 ## Ordre conseillé (T557)
 1. **Tronchet** : fait (T553). Prêt à Grignoter et Venchetto, au-delà de y 960, sont dans `haussmann` (T570).
 2. **Havre** : fait (T557).

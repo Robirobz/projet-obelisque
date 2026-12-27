@@ -2,7 +2,7 @@
   "//": "Brouillon de lieu.py --nouveau : `aire`, `voile`, `coiffes`, `ecran` sont réécrits à chaque construction, sauf ceux que nomme `style.main`.",
   "rang": 7,
   "paquet": {
-    "version": 4,
+    "version": 5,
     "constructeur": "champs",
     "releve": {
       "bbox": [
@@ -76,6 +76,18 @@
           "x": -559.33,
           "y": 87.46,
           "cap": -90
+        },
+        {
+          "piece": "tulipes",
+          "x": -326.0,
+          "y": -161.0,
+          "cap": 0
+        },
+        {
+          "piece": "salon",
+          "x": -170.0,
+          "y": -83.0,
+          "cap": 225
         }
       ]
     }
