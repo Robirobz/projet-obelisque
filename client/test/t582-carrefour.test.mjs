@@ -141,16 +141,18 @@ describe('au carrefour, à pied', () => {
   it('aux seuils (90 m, puis 180 m d\'une porte), un pas de 0,2 m en avant et en arrière ne charge ni ne libère rien', async () => {
     const s = makeWalker(5, 20, 1.57); await rester(s, 0.2);
     const seuil = d => ESSAI_V.y - Math.sqrt(d * d - ESSAI_V.x * ESSAI_V.x);
+    // les vingt premiers allers-retours ouvrent le carrefour ; ensuite plus rien ne bouge
     const osciller = async y => {
       const vus = new Set();
-      for (let i = 0; i < 40; i++) { s.x = 0; s.y = y + (i % 2 ? 0.2 : -0.2); await rester(s, 0.5); if (i > 3) vus.add(TOUTES.map(k => `${etat(k)} ${vue(k)}`).join()); }
+      for (let i = 0; i < 40; i++) { s.x = 0; s.y = y + (i % 2 ? 0.2 : -0.2); await rester(s, 0.5); if (i > 19) vus.add(TOUTES.map(k => `${etat(k)} ${vue(k)}`).join()); }
       return vus.size;
     };
-    await parcours(s, [...BAS.slice(0, 3), [0, seuil(90)]], 6, marche); await rester(s, 15);
+    await parcours(s, [...BAS.slice(0, 3), [0, seuil(90)]], 6, marche);
     expect(await osciller(seuil(90))).toBe(1);
     await parcours(s, [[0, 850]], 6, marche); await rester(s, 3);
     await parcours(s, [[0, seuil(180)]], 6, marche);
     expect(await osciller(seuil(180))).toBe(1);
+    expect(demandes.filter(d => d.startsWith('essai-v')).length).toBe(1);
   }, 90_000);
   it('témoin : sans le carrefour, on attend devant une barrière', async () => {
     retard = 1.5;
