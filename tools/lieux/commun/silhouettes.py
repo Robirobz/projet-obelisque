@@ -313,12 +313,16 @@ def etaler(a):
     return c.clip(0, 255).astype(np.uint8)
 
 
+# T557 : pièces en tas, dont le bord dentelé coûterait des triangles que l'œil ne voit pas derrière la glace (tolérance du contour, en pixels)
+SOBRES = {'guirlande': 5, 'table1': 6, 'table2': 6, 'papiers': 6, 'plateaux': 6, 'casques': 5, 'beignet1': 5, 'beignet2': 5, 'broche': 3.5, 'brodequins': 3.5, 'hamburger': 5, 'pains': 3.5, 'piles1': 3.5, 'piles2': 3.5}
+
+
 def decoupees(P, fonds, px=PX_FOND):
     """{nom: (image RGB, largeur m, hauteur m, contour en parts 0..1 depuis le pied)} ; les fonds sont des rectangles, sans contour."""
     r = {}
     for n, f in P.items():
         t = f(); im = np.asarray(t.modele(0.4 if n.startswith('fleur') else 0.28)); al = Image.fromarray(im[..., 3]).filter(ImageFilter.MaxFilter(3)); h, l = im.shape[:2]
-        r[n] = etaler(im), t.l, t.h, [(min(1.0, max(0.0, x / l)), min(1.0, max(0.0, 1 - y / h))) for x, y in contour(np.asarray(al), 2.2)]
+        r[n] = etaler(im), t.l, t.h, [(min(1.0, max(0.0, x / l)), min(1.0, max(0.0, 1 - y / h))) for x, y in contour(np.asarray(al), SOBRES.get(n, 2.2))]
     for n, q in fonds.items(): t = fond(*q, px); r[n] = np.asarray(t.reduire().convert('RGB')), t.l, t.h, None
     return r
 

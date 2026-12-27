@@ -5953,7 +5953,7 @@ Retour sur la première passe (section T320 plus haut, dont les figures à pans 
 - **Non vérifié** : temps de trame (matériau des images en fusion alpha), temps de chargement dans un navigateur, `demarrage`, `mobilier.mjs`, `nuit`, `noel`, `contact`, `sol`, `regression` ; rien sur iPhone (polices du téléphone, netteté de la texture à ×2).
 ### T321, reprise B668 — la bouche de métro la nuit (25 déc., branche `t321-nuit`)
 
-- **Murs rouges** : couleur de sol de l'hémisphère de la nuit (`0xd88068` × 5,2) reçue de plein fouet par toute face verticale. La pierre des trois bouches (3 × 238 triangles) passe de `vcFlat` au maillage `t321-affiches`, sur un coin blanc de la texture, avant le couvercle dans l'index ; classe de nuit `bouche` (`soleil.ts`) et lueur de plafonniers tirée des mêmes uniformes, nulle le jour et à Noël. Premier essai par hauteur du monde : la margelle et la première contremarche restaient rouges (les trois trottoirs n'ont pas la même hauteur) et la lueur à 0,36 donnait un kaki éteint ; la classe se choisit donc par sommet, lueur à 0,8.
+- **Murs rouges** : couleur de sol de l'hémisphère de la nuit (`0xd88068` × 5,2) reçue de plein fouet par toute face verticale. La pierre des trois bouches (3 × 279 triangles) passe de `vcFlat` au maillage `t321-affiches`, sur un coin blanc de la texture, avant le couvercle dans l'index ; classe de nuit `bouche` (`soleil.ts`) et lueur de plafonniers tirée des mêmes uniformes, nulle le jour et à Noël. Premier essai par hauteur du monde : la margelle et la première contremarche restaient rouges (les trois trottoirs n'ont pas la même hauteur) et la lueur à 0,36 donnait un kaki éteint ; la classe se choisit donc par sommet, lueur à 0,8.
 - **Disque pointillé** : le couvercle se tramait avec le décor. `userData.devantSauf` donne à `devant.ts` la condition des pixels qui restent pleins (alpha sous 1,01 : couvercle et trémie) ; affiches, enseigne, plaques et margelle se trament comme avant.
 - **Trouvé en regardant** : les contremarches étaient à l'envers, donc absentes vues du fond ou d'en haut : le ciel (bleu clair le jour, magenta la nuit) passait entre les marches. Retournées, avec un essai.
 - **Enseigne et globe** : part émise par sommet (1,1 pour l'enseigne et le plan, 0,3 pour les affiches comme avant), globe en `MAT.ecran` ; allumés la nuit et aussi à Noël, comme les réverbères.
@@ -7309,6 +7309,15 @@ Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à 
 - Vu en jeu : 31 vues de `lieu.mjs champs --vue` (rendu logiciel) ; en vrai : Panoramax, vues à 360° recadrées vers l'édifice. Détail et écarts : `docs/lieux/champs.md`.
 - Place du paquet v1, mesurée : 1 920 360 octets sur 2 097 152 (reste 8 %), 54 379 triangles sur 60 000 au pire (9 %), 36 appels sur 40, textures 17,0 Mio sur 24. Les coûts de la liste sont des estimations.
 - Aucun dessin, aucun paquet rebâti. Suites de rendu non lancées.
+
+## T562 — Champs-Élysées : les notables dessinés (26 déc., builder-visual, branche `t562-champs`)
+
+- Fait : porche, massifs et quadriges du Grand Palais, pont à pylônes dorés, théâtre Marigny, grille du Coq, Clemenceau, de Gaulle, trois bassins de B865. Détail, pièges et retrait de la statue de de Gaulle : `docs/lieux/champs.md`.
+- Paquet v2 : 1 998 124 octets sur 2 097 152 (95 %), 59 601 triangles sur 60 000 au pire (reste 399), 35 appels sur 40, textures 17,0 Mio sur 24, 12 matériaux ; 1 491 838 octets téléchargés sur 1 600 000. Deux tours de construction identiques. Page : 4 222 980 octets, soit 4 267 de plus que `main` bâti le même jour (4 218 713).
+- Caméra libre et caméra du jeu, rendu logiciel, avant et après, mêmes places : 12 vues, 0 à 2 appels et 2 600 à 9 100 triangles de plus par vue, passants et corps du joueur (tiré au hasard) compris (avenue : 63 240 puis 69 790 ; place Clemenceau : 189 809 puis 193 361). Temps d'image non mesuré.
+- Essai `client/test/champs.test.mjs` : ses cinq premiers nouveaux cas échouent sur l'ancien paquet et l'ancien `lointain.ts`, passent sur le nouveau.
+- Corrigé en route : coin de culée dans l'aire de jeu (contrôle `marche-corps`), rocher plus large que son solide, triangles au-dessus du plafond (60 227) ; pont trop lourd dans les vues de la place (`t391`, `t432` : 206 117 triangles pour 204 100), puis un maillage de trop (`t390` : 102 pour 101) : silhouette dans la ville, détail à part, caché de la place. Vu des deux côtés du seuil, en champ étroit ; pas image par image.
+- Suites de rendu non lancées, aucun iPhone.
 ## Playa plus réaliste (26 déc., demande du propriétaire du compte contributeur)
 
 Liste reçue (bruit, cartes de relief, rugosité, occlusion d'écran, soleil bas, voitures détaillées, vernis, reflets plans, flou de mouvement, brume volumétrique, ACES, halo des flammes). Faits ici, sans programme, texture ni appel de dessin de plus :
@@ -7317,6 +7326,15 @@ Liste reçue (bruit, cartes de relief, rugosité, occlusion d'écran, soleil bas
 Déjà là, non refaits : relief du sol par la pente du détail et rugosité par matière (T370), pierre mouillée et reflets des lampes la nuit (T395), vernis des voitures (T38, T439 ; le `clearcoat` de Three.js mesuré à 5–7 % et écarté).
 Non faits : soleil bas à 14° (les ombres du sol sont cuites pour la direction de `SH`, et la lune de nuit la reprend exprès) ; occlusion d'écran, reflets plans, flou de mouvement, brume volumétrique et vrai « bloom » (passes plein écran, hors budget iPhone) ; ACES (la courbe de tons maison vaut aussi pour le jour).
 
+## T557 : commerces de la rue du Havre et de la gare (26 déc.)
+
+Décisions, coûts et limites : `docs/lieux/havre.md`, T557. Paquet `havre` v9, branche `t557-havre`.
+- **Mesures** (v8 de T551 → v9) : 56 379 → 59 721 triangles au pire, 32 → 36 appels, 1 650 172 → 1 789 724 octets, 21,6 → 19,9 Mio. Feuille des boutiques 1024 × 416, 106 526 octets. Paquet identique en deux constructions.
+- **Première version à 63 556 triangles.** Compté par appelant de `Relief.plan` : consoles, cadres des arcades et tableaux de croisées en tête. Ôté : étages plats de l'hôtel, dessus d'appuis au-delà de 5 m, contour des tas d'objets (`SOBRES`, `silhouettes.py`), repli du boulevard de 3 291 à 2 330 triangles. Les commerces en comptent 5 991.
+- **Rue Saint-Lazare, côté nord** : son toit de moins de 7 m renvoyait tout le front à l'ancien mur peint, donc quatre commerces n'étaient pas bâtis, sans erreur. Trouvé en lisant les compteurs par front.
+- **Essai** : `t553-commerces.test.mjs` parcourt les deux lieux et lit les murs dans `rangees.json`, quelle que soit leur direction. Contre-épreuve sur le paquet v8 : les quatre essais du lieu échouent. Il a trouvé un mât devant Burger Marquis.
+- **La chaîne des vues lointaines** : `havre` changé oblige à rebâtir `haussmann` (v11, 59 732 triangles, 1 898 492 octets), puis `tronchet` (v13, 50 945 triangles, 1 774 488 octets), qui montre `havre` à travers lui. `t389-raccord` et `t442` l'ont dit. `augustin` rebâti est identique.
+- Non lancés : `regression`, `multi`, `ab`, `perf`. Non vérifié : temps d'image, vrai iPhone.
 
 ## T563 : tous les vélos se conduisent (26 déc.)
 
@@ -7326,6 +7344,17 @@ Non faits : soleil bas à 14° (les ombres du sol sont cuites pour la direction 
 - Exception `camera-masse` : c'est celle de la Madeleine (depuis la coupe de la rue Royale en deux lieux), de 34,7 à 34,8 pour mille avec les arceaux.
 - Mesures (sonde SwiftShader, vrais touchers MONTER et DESCENDRE rue Royale et sur la place, aucune erreur de page) : page 4 218 168 à 4 218 994 o ; devant les arceaux rue Royale 36 à 37 appels et 54 327 à 59 301 triangles, sur la place 73 à 74 appels et 107 219 à 111 893.
 - Pas faits : tests de rendu, temps d'image, iPhone, multijoueur en navigateur (la reconnaissance par genre et place n'a pas changé).
+## T558 — édifices notables vus de la place : Orsay, ambassade des États-Unis, dôme des Invalides (26 déc.)
+
+- Relevé : OSM (façades, baies et pavillons d'Orsay ; terrain et corps de l'ambassade), hauteurs lues sur des vues Panoramax redressées (quai des Tuileries, avenue Gabriel, avenue Winston-Churchill). Commons a répondu 429 à toutes les demandes. Chiffres et teintes retenus : fin de `docs/details-concorde.md`.
+- Cause trouvée en jeu : Orsay restait invisible de la place après la première version. L'anneau de toits peints à 640 m, transparent donc dessiné après la ville, passait devant lui (680 à 790 m de l'obélisque). Pans 2 et 3 ôtés ; `t558.test.ts` lance des rayons depuis cinq points de la place.
+- Cartes vraies : les sommets partent à l'image suivante (Three.js envoie les attributs avant `onBeforeRender`), soit une image de retard, moins de 0,02° à pied.
+- Triangles : Orsay 1 034, ambassade 896 (première version : 1 181 et 1 051). Page, contre `main` a3df21fe (avec PR #252 et #260) : 4 251 183 → 4 262 468 octets ; gzip 2 222 444 → 2 227 172. Aucun plafond relevé.
+- `t256.test.ts` ne compte plus que les deux grilles du bord de la place (celle de l'ambassade regarde l'avenue Gabriel).
+- Vérifiés et laissés : palais Bourbon (douze colonnes, fronton), Madeleine. La tour Eiffel n'a changé que de place apparente.
+- Le maillage d'Orsay est à part (`orsay-loin`) et suit `rive-loin` (PR #260), l'interrupteur que `quai` et `galerie` remplacent : `riveMontree` lit son état à chaque image. Ses voisins du quai (x 430 à 527 et 717 à 800), dans `lointain-ville`, tiennent dans `RIVE_LOIN` et se replient avec le front ; `reunirLieux` le dessine avec les autres pièces lointaines, sans appel de plus.
+- Captures seulement, en rendu logiciel : place, avenue, jardin, berge, de jour, de nuit et à Noël. Suites de rendu non lancées ; temps d'image non mesuré.
+
 - **Édifices notables** (PR 251) : listes de `carrousel`, `louvre` et `carree` remplies d'après la documentation du dépôt, sans nouvelle photo. À faire (B870) : vasque olympique, Mort de Laïs, cariatides, frontons, et deux œuvres d'artistes protégés. Une trentaine de statues du Carrousel sont des figures originales, dites telles. `rivoli`, `rohan`, `quai`, `galerie` (hors jeu) : liste à faire avant leur ouverture.
 - **Carte du joueur** : avec les Champs-Élysées et le Louvre, « Grand Palais » n'avait plus de place à l'ouverture sur deux petits écrans : son nom est posé au nord du palais (-575 ; -75). « Cour Napoléon » passe au sud de la pyramide (1189 ; -20), hors des boutons. Un nom sans place n'était pas noté : il revenait sans marge et faisait clignoter les repères voisins sous un doigt qui tremble (`carte-plan.ts`) ; il l'est, et la marge passe de 2 à 3 px.
 
@@ -7350,3 +7379,12 @@ Paquets `carree`, `louvre`, `carrousel` en v4. Au pire, avant puis après : `car
 - `veillerZone` : un engin absent attend là où il est ; il rentre quand le joueur est à plus de 105 m de sa place.
 - Trois scooters de la Madeleine : sortis du paquet (maillage et boîte), listés dans `vie.scooters`, dessinés par `trottinettes.ts`. `madeleine` reconstruit à l'identique avant changement, `havre` aussi.
 - Havre : l'arceau (-249,5 ; 1104,6) n'a pas de place à mi-chemin du suivant ; vélo non remis, l'outil le dit.
+## T568 : « L'Arbre des voyelles », l'arbre de bronze couché des Tuileries (26 déc., builder-visual, branche `t568-arbre`)
+
+Paquet `tuileries` v21 ; décision, sources, mesures et limites : `docs/lieux/tuileries.md`, T568.
+
+- **Mesure d'abord.** Le pire endroit du jardin (293 ; 63) est à 225 m : il ne voit pas l'arbre. À moins de 30 m de lui, le pire était de 57 473 triangles, une statue de 1 100 triangles comprise. Rien à reprendre ailleurs ; pire du lieu 59 563 → 59 505. Rebâti avec `ARBRE_VOYELLES = None` : 1 968 380 octets, comme v20, et quatre des cinq essais échouent (le cinquième lit les crédits).
+- **Repère du bois.** `boisSousImage` étire ce qui dépasse 3 m dans le repère du modèle : l'arbre, haut de 3,6 m, est modelé à 1/1,3 et posé à l'échelle 1,3.
+- **Raccord du tronc et de la maîtresse branche.** Deux tubes bout à bout laissaient une marche ; le dernier anneau du tronc rentre maintenant dans la branche.
+- **Le compte des statues ne bouge pas** : la place de l'œuvre garde son rang dans la distribution des figures, donc les autres statues sont les mêmes.
+- **Essayé, retiré** : fougères en couronne autour de la souche (432 triangles, l'air de plantes en pot).

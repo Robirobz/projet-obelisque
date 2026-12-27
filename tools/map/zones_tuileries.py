@@ -15,6 +15,7 @@ from zones_tuileries_feuil import Feuillage, atlas, couper, H_AT
 import zones_tuileries_statues as ST
 import vue_lointaine as VL  # noqa: E402  (tools/lieux/commun)
 from jardin import FONTE, H_PAR, HERBE, PAVE, PIERRE, PIERRE_B, TERRE, GRAVIER, VERT_B, Bassins, Volumes, arceaux, buis, buvette, haie_basse, massif_solide, mur_balustre, pavillon  # noqa: E402  (tools/lieux/commun)
+import arbre_voyelles as AV  # noqa: E402
 from copies import Moules, chaise_loin, modele, socle_statue  # noqa: E402
 from troncs import tronc, tronc_loin, tronc_moyen  # noqa: E402
 from sol_jardin import GRAIN_SABLE, FeuilleJardin, sol_perce  # noqa: E402
@@ -49,6 +50,7 @@ BUIS = [((110.7, 16.15), (116.6, 16.15), 1.45, 1.1, ''), ((109.9, -15.95), (115.
         ((256.42, 91.0), (256.42, 138.0), 0.55, 0.7, ''), ((256.9, 138.0), (271.04, 137.95), 0.4, 0.7, ''), ((270.68, 138.4), (270.68, 157.4), 0.36, 0.7, '')]
 
 PLOMB = (150, 156, 162)                                                             # T320 : urnes de plomb
+ARBRE_VOYELLES = (453.0, -95.0)                                                      # T568 : œuvre protégée, à part (arbre_voyelles.py) ; `None` et rebâtir l'ôte du jeu
 P_STATUE = 34.0                                                                     # T320 : portée (m) de la figure lisse d'une statue
 
 
@@ -226,10 +228,11 @@ def construire(d):
     modeles = [modele('tronc', BOIS_PLACE, tronc), modele('tronc-moyen', BOIS_PLACE, tronc_moyen), modele('tronc-loin', BOIS_PLACE, tronc_loin), modele('lampe', FONTE_EFFACEE, lampe), modele('chaise', 'vcFlat', chaise),
                modele('chaise-loin', 'vcFlat', chaise_loin), modele('lampe-loin', FONTE_EFFACEE, lampe_loin),
                *[modele('st-' + k, 'z-statue', lambda m, k=k: ST.verser(k, m)) for k in ST.FIGURES]]
+    if ARBRE_VOYELLES: modeles += [modele('arbre-voyelles', 'z-bronze', AV.pres), modele('arbre-voyelles-loin', 'z-bronze', AV.loin)]
     # ce qui a peu de copies ou ne gagne rien à être instancié est cuit dans la pierre ou le mobilier : un appel de dessin de moins par genre
     # T283 : un dernier niveau sans modèle (« '' ») est la portée de la copie : elle rétrécit sur le dernier cinquième, puis n'est plus dessinée
     NIVEAUX = {'tronc': [['tronc-moyen', 14], ['tronc-loin', 32], ['', P_TRONC]], 'chaise': [['chaise-loin', 20], ['', 80]], 'lampe': [['lampe-loin', 45]],
-               **{'st-' + k: [['', P_STATUE]] for k in ST.FIGURES}}                # modèle pris à partir de telle distance (m) du joueur (zones/inst.ts)
+               **{'st-' + k: [['', P_STATUE]] for k in ST.FIGURES}, 'arbre-voyelles': [['arbre-voyelles-loin', 30], ['', 140]]}                # modèle pris à partir de telle distance (m) du joueur (zones/inst.ts)
     CUITS = {'fig-couchee': (T, fig_couchee), 'banc': (F, banc), 'vase': (T, vase), 'banc-pierre': (T, banc_pierre), 'caisse': (F, caisse), 'chaise-basse': (F, chaise_basse), 'corbeille': (F, corbeille), 'urne': (T, urne), **{'socle-' + k: (T, socle_statue(k)) for k in ST.FIGURES}}
     cuire, ombres_obj = Moules().cuire, []
     poses = {m['nom']: [] for m in modeles}; mobilier = []; pris = list(reserve)
@@ -259,6 +262,10 @@ def construire(d):
         else:
             # la figure la moins posée qui n'a pas de jumelle à moins de 45 m ; la taille et le cap varient d'une copie à l'autre
             k = min(FIGS, key=lambda q: (any(p[0] == q and math.hypot(p[1] - x, p[2] - y) < 45 for p in posees), sum(p[0] == q for p in posees), FIGS.index(q)))
+            if ARBRE_VOYELLES and math.dist((x, y), ARBRE_VOYELLES) < 3:                 # T568 : l'arbre de bronze, au lieu d'une figure ; le compte des figures ne bouge pas
+                posees.append((k, x, y)); n_fig += 1; poses['arbre-voyelles'] += [AV.CENTRE[0], 0.0, -AV.CENTRE[1], 0.0, AV.ECHELLE]
+                for s in AV.solides(): solide(*s); pris.append((s[0], s[1], max(s[2], s[3])))
+                ombres_obj += [('p', q, 0.85) for q in AV.ombres(SH)] + [('d', *q, 0.95) for q in AV.pieds()]; continue
             f = ST.FIGURES[k]; e = 0.95 + 0.11 * ((len(posees) * 0.618) % 1); cap = vers + 0.5 * ((len(posees) * 0.37) % 1 - 0.5); posees.append((k, x, y))
             poser('socle-' + k, x, y, cap, 0.6, f['haut'], 'zone-statue', ech=e, z0=f['socle'][1] * e, aussi='st-' + k, ombre=(0.4, 0.4, f['haut'] - 0.3, 0.85), genre='statue', note=k)
         n_fig += 1
@@ -533,9 +540,9 @@ def construire(d):
     textures = [dict(nom='sol', l=Fe.W, h=Fe.H, c=2, data=plein.tobytes(), plans=1, rep=1, aniso=8), dict(nom='sol-c', l=Fe.W // 2, h=Fe.H // 2, c=2, data=demi.tobytes(), plans=1, rep=1, aniso=4),
                 dict(nom='sol-m', l=Fe.W // 2, h=Fe.H // 2, c=4, data=masq.tobytes(), plans=1, rep=1, aniso=1),
                 dict(nom='atlas', l=1024, h=H_AT, c=0, data=atlas()[0], rep=1, aniso=4, srgb=1, type='image/webp'),
-                dict(nom='grain', l=256, h=256, c=1, data=ST.grain(), rep=1, aniso=2)]
+                dict(nom='grain', l=256, h=256, c=1, data=ST.grain(), rep=1, aniso=2)] + ([dict(nom='ecorce-bronze', l=256, h=256, c=1, data=AV.ecorce(), rep=1, aniso=4)] if ARBRE_VOYELLES else [])
     # l'eau des bassins de la place, plus pâle : un grand miroir calme sous le ciel (photos), pas le vert sombre d'une vasque
-    mats = [dict(nom='z-statue', base=BOIS_PLACE, tex={'uEcorce': 'grain'}), dict(nom='z-ajoure', base=AJOURE, tex={'map': 'atlas'}), dict(nom='z-sol', base='sol', tex={'map': 'sol', 'groundC': 'sol-c', 'matMask': 'sol-m'}, sel=SEL), dict(nom='z-eau', base=EAU, tex={}, coul=[round(v, 4) for v in lin((70, 92, 78))], opac=0.38)]
+    mats = [*([dict(nom='z-bronze', base=BOIS_PLACE, tex={'uEcorce': 'ecorce-bronze'})] if ARBRE_VOYELLES else []), dict(nom='z-statue', base=BOIS_PLACE, tex={'uEcorce': 'grain'}), dict(nom='z-ajoure', base=AJOURE, tex={'map': 'atlas'}), dict(nom='z-sol', base='sol', tex={'map': 'sol', 'groundC': 'sol-c', 'matMask': 'sol-m'}, sel=SEL), dict(nom='z-eau', base=EAU, tex={}, coul=[round(v, 4) for v in lin((70, 92, 78))], opac=0.38)]
     # nombres ronds en binaire (2 mm pour une position) : les octets faibles des flottants sont nuls et le paquet se comprime bien mieux
     # T285 : le feuillage (18 000 triangles de rideaux, de plafonds et de haies) à 1,6 cm près, ses tons à 1/64 : 78 Ko de moins
     PAS = {'position': 512, 'normal': 128, 'uv': 8192, 'color': 256}; PAS_FEUILLES = {'position': 64, 'normal': 128, 'uv': 2048, 'color': 64}

@@ -83,7 +83,7 @@ describe('paquet du jardin des Tuileries', () => {
     expect(fs.readFileSync(path.resolve(import.meta.dirname, '../src/decor/monuments.ts'), 'utf8')).toContain('\'eau-bassin\'');
   });
   it('textures : multiples de 256, au plus 24 Mo en mémoire graphique', () => {
-    expect(paquet.tex.map(t => t.nom)).toEqual(['sol', 'sol-c', 'sol-m', 'atlas', 'grain']);
+    expect(paquet.tex.map(t => t.nom)).toEqual(['sol', 'sol-c', 'sol-m', 'atlas', 'grain', 'ecorce-bronze']);
     for (const t of paquet.tex) { expect(t.l % 256).toBe(0); expect(t.h % 256).toBe(0); if (t.c) expect(t.data.length).toBe(t.l * t.h * t.c); else expect(t.type).toBe('image/webp'); }
     expect(paquet.gpu).toBeCloseTo(paquet.tex.reduce((n, t) => n + t.l * t.h * (t.c || 4) * 4 / 3, 0), 0);
   });
