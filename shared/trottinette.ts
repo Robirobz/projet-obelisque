@@ -4,9 +4,9 @@ import * as det from './maths';
 import { ecartV, enHauteur, rayonV, type CarState } from './car';
 import { collideStatics, crosses, horsVoitures, makeWalker, WALKER_R, type WalkerState } from './walker';
 import { DEUX_ROUES, DR_MOTO } from './deux-roues';
-import { G_MOTO, G_SCOOTER, GENRES, PARC, rondsParc } from './montures';
-import { boxU, boxV, deplacerRond, poserRonds, propNearest, pushFromProps, SCOOTER_R, SCOOTERS, STATICS, type Prop, type StaticShape } from './world';
-import { borner, dansAire } from './zones';
+import { G_MOTO, G_SCOOTER, G_VELO, GENRES, PARC, rondsDe } from './montures';
+import { boxU, boxV, deplacerRond, poserRonds, propNearest, pushFromProps, SCOOTER_R, SCOOTERS, STATICS, VELOS_PLACE, type Prop, type StaticShape } from './world';
+import { borner, dansAire, ZONES } from './zones';
 
 // Conduite et cotes de chaque genre d'engin : montures.ts (la trottinette est le genre 0 : 7,2 m/s, 26 km/h).
 export const FY_TROTT = GENRES[0].fy, V_TROTT = GENRES[0].v, FREIN_TROTT = GENRES[0].frein;
@@ -42,8 +42,12 @@ export function makeTrotts(): Trott[] {
     return { x: rond.x, y: rond.y, h, x0: rond.x, y0: rond.y, h0: h, prise: false, rond, genre: 0, absente: false, garee: null };
   });
 }
+type Place = readonly [number, number, number, number];
+const garer = (l: readonly Place[]): Trott[] => rondsDe(l).map((rond, i) => { const [genre, x, y, h] = l[i]; return { x, y, h, x0: x, y0: y, h0: h, prise: false, rond, genre, absente: true, garee: null }; });
 /** Les engins du parc, absents tant que le jardin est fermé (`veillerZone`). */
-export const makeParc = (): Trott[] => rondsParc().map((rond, i) => { const [genre, x, y, h] = PARC[i]; return { x, y, h, x0: x, y0: y, h0: h, prise: false, rond, genre, absente: true, garee: null }; });
+export const makeParc = (): Trott[] => garer(PARC);
+/** T563 : les autres vélos, ceux des arceaux de la place puis ceux de chaque zone du catalogue, présents avec leur sol. */
+export const makeVelos = (): Trott[] => garer([VELOS_PLACE, ...ZONES.map(z => z.velos ?? [])].flat().map(([x, y, h]): Place => [G_VELO, x, y, h]));
 /** Les scooters et motos garés de la place, dans l'ordre de DEUX_ROUES (les derniers de `props`) : pris une première fois, chacun devient un engin comme ceux du parc. */
 export function makeDeuxRoues(props: readonly Prop[]): Trott[] {
   const base = props.length - DEUX_ROUES.length, ronds = DEUX_ROUES.map((d): StaticShape => ({ kind: 'circle', x: d.x, y: d.y, r: GENRES[G_MOTO].r, tag: 'monture' }));
