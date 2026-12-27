@@ -7622,3 +7622,9 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - **Vérifié** : `npx tsc --noEmit`, `npx vitest run test/t633-opencities.test.mjs test/carte.test.ts test/lieux.test.mjs`, `node test/docs.mjs`. **Non lancé** : le vitest entier, toute suite de rendu ; deux sondes courtes `lieu.mjs --vue` (41 s chacune) pour la planche avant/après.
 - **Non vérifié** : l'exactitude des hauteurs (même source que notre tableau Haussmann) ; `docs/domaines/decor.md`, `tests.md` et `jeu.md` lus par sections seulement.
 - **Reste** : B929, dessiner la corniche à la hauteur mesurée, avec le vrai nombre d'étages, au lieu d'étages fixes de 3,1 m.
+
+## T664, T665 : raccord `amsterdam`–`clichy` (27 déc.)
+- T664 : porte (-298 ; 1607), vues lointaines tirées du paquet voisin, paquets v7 et v6 (`docs/lieux/amsterdam.md`, `clichy.md`).
+- T665, paquets v8 et v7. Deux causes trouvées dans `tools/lieux/commun/voisin.py` : (1) `raccorder` posait un tronc sous toute copie du voisin (223 potelets) : option `troncs` ; (2) le fond uni de `_feuille` lisait la feuille par un ajustement affine faussé (résidu de 300 à 600 texels) et tombait sur une dalle : option `fond_reel`. Trouvé en cachant les maillages un à un dans le jeu (seul `repli-sol` dessine ce sol), puis en relisant le texel dans le paquet. `haussmann`–`havre` : même ajustement faussé (102 x 117 texels), fond sur de l'enrobé par chance, non touché.
+- Témoins : les deux cas T665 de `t664-raccord.test.mjs` échouent sur les paquets v7 et v6 (remis par `git stash`), passent sur v8 et v7. Les onze cas de T664 n'ont pas été rejoués sur un ancien paquet ici.
+- Ouverts : fente de la rue de Liège, écart de clarté de 7 % à la ligne de partage, portée des troncs, `bordures-10`, moto, arrêt de voiture de T664 non reproduit. La construction a tenté trois fois de joindre un hôte de textures refusé par le réseau de la session ; les paquets sortent identiques sur trois tours.

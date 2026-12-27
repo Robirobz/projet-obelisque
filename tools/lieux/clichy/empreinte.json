@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 6,
+  "version": 7,
   "constructeur": "clichy",
   "releve": {
    "bbox": [
@@ -551,7 +551,8 @@
     },
     "facades": true,
     "relief": true,
-    "sans_arbres": true
+    "sans_arbres": true,
+    "fond_reel": true
    },
    "barriere": [
     -5.6,
@@ -568,5 +569,5 @@
    ]
   }
  },
- "sha256": "abc90f74db9f2fc802187084e541a615042499c5387a33210a26df6ce8fc0303"
+ "sha256": "82d12e86c90d803eb6c742c278fb1e37e344ad17594883bdbae880ef5c8bcd07"
 }
