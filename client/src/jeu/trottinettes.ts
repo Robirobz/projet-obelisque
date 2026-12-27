@@ -55,7 +55,7 @@ export const PORTEE = 90;
 export interface Trottinettes {
   debut(cam: THREE.Camera): void;
   /** Genre (rang de GENRES), numéro (sa teinte), (x, y) sim, cap h, roulis (0 : droite), hauteur du sol sous lui (absente : celle du sol). */
-  poser(genre: number, id: number, x: number, y: number, h: number, roulis: number, sol?: number): void;
+  poser(genre: number, id: number, x: number, y: number, h: number, roulis: number, sol?: number, tangage?: number): void;
   /** La seule tache de contact, pour un engin dessiné ailleurs (scooter ou moto de la place : decor/deux-roues.ts). */
   tache(x: number, y: number, h: number, sol?: number): void;
   fin(): void;
@@ -82,12 +82,12 @@ export function buildTrottinettes(scene: THREE.Scene): Trottinettes {
   let n = 0;
   return {
     debut(cam) { n = 0; for (const g of l) { g.n = 0; g.couleur = false; } oeil.setFromMatrixPosition(cam.matrixWorld); frustum.setFromProjectionMatrix(PV.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); },
-    poser(genre, id, x, y, h, roulis, sol = groundAt(x, y)) {
+    poser(genre, id, x, y, h, roulis, sol = groundAt(x, y), tangage = 0) {
       const g = l[genre]; boule.center.set(x, sol + 0.6, -y); boule.radius = g.d.boule;
       const loin = boule.center.distanceToSquared(oeil);
       if (g.n >= g.max || n >= total || loin >= PORTEE * PORTEE || !frustum.intersectsSphere(boule)) return;
       const e = Math.min(1, (PORTEE - Math.sqrt(loin)) / FONDU_M);
-      E.set(roulis, h, 0); g.im.setMatrixAt(g.n, M.compose(P.set(x, sol, -y), Q.setFromEuler(E), S.set(e, e, e)));
+      E.set(roulis, h, tangage); g.im.setMatrixAt(g.n, M.compose(P.set(x, sol, -y), Q.setFromEuler(E), S.set(e, e, e)));
       if (g.ids[g.n] !== id) { g.ids[g.n] = id; g.im.setColorAt(g.n, C.setHex(g.d.teintes[id % g.d.teintes.length])); g.couleur = true; }
       E.set(0, h, 0); t.im.setMatrixAt(n, M.compose(P, Q.setFromEuler(E), S.set(g.d.tache[0] * e, 1, g.d.tache[1] * e)));
       g.n++; n++;

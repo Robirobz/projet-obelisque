@@ -201,6 +201,8 @@ el2('horn').addEventListener('pointerdown', () => honk(1, 0.92));
 export const me = { name: '', color: PLAYER_COLORS[Math.floor(Math.random() * PLAYER_COLORS.length)] };
 export const [sx0, sy0, sh0] = spawnPoint(0);
 export const walker = makeWalker(sx0, sy0, sh0);
+// T594 : je monte sur les pentes (les promeneurs en font le tour)
+walker.z = 0;
 export const wPrev = { x: walker.x, y: walker.y, h: walker.h };
 export let myProfile = Math.floor(Math.random() * 10);
 export function setMyProfile(v: number): void { myProfile = v; }

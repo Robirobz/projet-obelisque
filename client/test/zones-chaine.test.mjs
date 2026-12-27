@@ -45,6 +45,8 @@ beforeAll(() => {
   scene.add(new THREE.Mesh(new THREE.BufferGeometry(), mat));
   const piece = (nom, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(4, 3, 4), new THREE.MeshBasicMaterial()); m.name = nom; m.position.set(x, 0, -y); scene.add(m); return m; };
   piece('banc-de-la-place', 0, 40); piece('royale-murs', 0, 250); piece('lointain-ville', 0, 0).frustumCulled = false; piece('mobile', -20, 40); piece('ciel', 0, 0);
+  // un deux-roues emmené (decor/deux-roues.ts) : sa boîte est restée sur la place, il est avec son pilote
+  piece('emmene', 0, 42).userData.mobile = true;
   scene.updateMatrixWorld(true);
   vi.stubGlobal('location', { search: '?zonebase=http://essai/', protocol: 'http:' }); vi.stubGlobal('document', { baseURI: 'http://essai/' });
   const packs = Object.fromEntries([[R, [ESSAI_A]], [T, []], [A, [ESSAI_B]], [B, [ESSAI_C]], [C, []]].map(([k, e]) => [nomPaquet(ZONES[k]), paquetEssai(ZONES[k], e)]));
@@ -183,6 +185,7 @@ describe('à pied', () => {
     await aller(s, 0, 699, 12, marche); expect(vues()[2]).toBe(true); expect(objet('zone-essai-a-loin').visible).toBe(false);
     await aller(s, 0, 704, 12, marche); expect(vues()).toEqual([false, false, false]);
     expect(objet('ciel').layers.test(camera.layers)).toBe(true);
+    expect(objet('emmene').layers.test(camera.layers)).toBe(true);
     // la marge : ±0,2 m autour du seuil ne changent rien
     for (const y of [701.2, 700.8]) { await aller(s, 0, y, 2, marche); expect(vues()).toEqual([false, false, false]); }
     objet('mobile').position.x += 3; pas(s); expect(objet('mobile').layers.test(camera.layers)).toBe(true);

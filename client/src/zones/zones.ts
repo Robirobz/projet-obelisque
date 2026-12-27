@@ -267,7 +267,7 @@ function releverFixes(): void {
   hote!.scene.traverse(o => {
     const w = o as THREE.InstancedMesh;
     if (CHAINE && w.isMesh && (deVille(o.name) === 'lointain-ville' || ZONES.some(z => z.remplace.includes(o.name))) && !o.name.startsWith('zone-')) autres.push(o);
-    if (o.name === 'ciel') return;   // il suit la caméra : immobile avec elle, il passerait pour une pièce de la place
+    if (o.name === 'ciel' || o.userData.mobile) return;   // il suit la caméra, ou le joueur (deux-roues emmenés, T594) : immobile avec elle, il passerait pour une pièce de la place
     if (!w.isMesh || !o.frustumCulled || (o as THREE.SkinnedMesh).isSkinnedMesh || o.name.startsWith('zone-') || deVille(o.name) !== o.name || ZONES.some(z => z.remplace.includes(o.name))) return;
     if (w.isInstancedMesh) { if (w.count < 1 || w.instanceMatrix.usage !== THREE.StaticDrawUsage) return; if (!w.boundingBox) w.computeBoundingBox(); boite.copy(w.boundingBox!); }
     else { if (!w.geometry.boundingBox) w.geometry.computeBoundingBox(); boite.copy(w.geometry.boundingBox!); }
