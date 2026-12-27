@@ -153,7 +153,7 @@ Essai : `t530-magasins.test.mjs` (échoue sur v8).
 - **« Le Printanier »** : capitales blanches larges sur toile sombre, vert foncé sur bandeau vert, « Au Printanier » en mosaïque ; emblème : une pousse à deux feuilles, jamais la lettre en forme de feuille du vrai.
 - Lettres tracées au trait par notre code, sans police. Valeurs de peinture de l'essai : rouge `#b22c30`, crème `#f6ead2`, or `#e0ba68`, toile `#2e292e`, vert `#68d096`.
 - **Recherche des noms** : aucun commerce trouvé sous « Fayolette » ni « Le Printanier » par moteur de recherche. **Registre des marques non consulté** : data.inpi.fr refuse les robots. À vérifier à la main avant publication.
-- **Risque qui reste** : un nom et des couleurs faits pour rappeler une marque renommée peuvent être contestés, même sans le nom exact. Notre distance : nom, lettres et emblème différents, aucune vente, et la mention « Enseignes inventées, sans lien avec des marques existantes » au `README.md` et à l'écran de départ, dans le même commit que les enseignes.
+- **Risque qui reste** : un nom et des couleurs faits pour rappeler une marque renommée peuvent être contestés, même sans le nom exact. Notre distance : nom, lettres et emblème différents, aucune vente, et la mention « Enseignes inventées, sans lien avec des marques existantes » au `README.md`, dans le même commit que les enseignes.
 
 **Place** (v7 mesurée : 57 308 triangles, 38 appels, 23,7 Mio, 1 866 740 octets)
 

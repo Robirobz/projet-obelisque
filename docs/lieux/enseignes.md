@@ -14,7 +14,7 @@ Décision du propriétaire (26 déc.), après les grands magasins du boulevard :
 - **Un petit commerce indépendant ou au nom d'une personne** n'est pas une marque connue : garder métier et couleurs, avec un nom tout à fait inventé.
 - Jamais de moquerie ni de texte qui nuise au vrai commerce. Écoles, lieux de culte et de soin, ambassades : aucun détournement, un nom de métier neutre (« Pharmacie », « Banque ») suffit.
 - Un même vrai commerce a le même nom partout : regarder d'abord `commerces.md` et la liste d'`enseignes.py`.
-- La mention « enseignes inventées, sans lien avec des marques existantes » reste au README et à l'écran de départ. Une imitation peut être contestée même avec un autre nom : à revoir si le jeu rapporte un jour de l'argent, ou si un commerce le demande (l'enseigne se retire en changeant une ligne).
+- La mention « enseignes inventées, sans lien avec des marques existantes » reste au README. Une imitation peut être contestée même avec un autre nom : à revoir si le jeu rapporte un jour de l'argent, ou si un commerce le demande (l'enseigne se retire en changeant une ligne).
 
 ## La fabrication (étape c, sujet 2)
 - Noms déjà choisis, tri et coût par lieu : `commerces.md` (T552).
