@@ -89,4 +89,6 @@ Paquet v9. Les 29 façades du relevé (`details-havre.md`) : 26 devantures dans 
 | v8 | 1 650 172 | 56 379 | 32 | 21,6 |
 | v9 | 1 789 724 | 59 721 | 36 | 19,9 |
 
+**Toit des abribus** (paquet v10) : il était entre 2,30 et 2,42 m depuis T387, juste à la hauteur de la caméra à pied (2,35 m). Quand elle passait dans son épaisseur, il n'en restait que la tranche, une plaque sombre qui flottait sur la chaussée. Il est à 2,68 m (`gare.py`, `abri`), même nombre de triangles ; `havre.test.mjs` refuse un toit à moins de 30 cm de la caméra. `haussmann` v11 en montre encore l'ancienne hauteur de loin, porte fermée.
+
 **Limites.** 279 triangles libres : le prochain ajout doit en ôter. `haussmann` passe à v11 et `tronchet` à v13 pour montrer le nouveau lycée porte fermée, l'un reprenant la vue de l'autre ; à l'angle du lycée et de la maison de Mandarine, un joint de quelques pixels laissait voir le ciel à 177 m : le mur de fond de `tronchet` (`fonds`) est allongé de 8 m. Porte fermée, les rez-de-chaussée y restent les anciennes façades peintes : `havre` les garde dans les modèles `du-voisin-*` (des octets, jamais dessinés chez lui) et `voisin.py` saute les maillages `-boutiques-`. Vitrines de pharmacie, Okili et Verres & Co d'après la charte seulement.

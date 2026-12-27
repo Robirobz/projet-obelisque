@@ -61,10 +61,10 @@ describe('T556 : la rue Royale et la Madeleine', () => {
     for (const n of ['z-sol', 'z-peinture', 'z-bordure', 'z-mur', 'z-mur-dos']) { const m = p => p.mats.find(q => q.nom === n); expect(m(rue.paquet), n).toEqual(m(place.paquet)); }
   });
   it('rien de perdu : solides, arbres et mobilier du lieu d\'avant (v22), chacun d\'un seul côté', () => {
-    expect([paquet.sim.solides.length, paquet.inst[0].poses.length / 5, paquet.vie.mobilier.length]).toEqual([267, 86, 147]);
+    expect([paquet.sim.solides.length, paquet.inst[0].poses.length / 5, paquet.vie.mobilier.length]).toEqual([272, 86, 147]);   // T563 : six boîtes d'arceau au lieu d'une (+5)
     const compte = tag => paquet.sim.solides.filter(s => s.tag === tag).length;
     expect(['zone-banc', 'zone-kiosque', 'zone-terrasse', 'zone-reverbere', 'zone-feu', 'zone-arbre'].map(compte)).toEqual([7, 12, 4, 38, 10, 86]);
-    expect(rue.paquet.sim.solides.length + place.paquet.sim.solides.length).toBe(267);
+    expect(rue.paquet.sim.solides.length + place.paquet.sim.solides.length).toBe(272);
   });
   it('de la place pour les boutiques et un édifice notable dans chacun (docs/lieux/commerces.md)', () => {
     // [triangles, appels, Mio, octets] des boutiques, plus 900 triangles, 1 appel, 0,1 Mio et 250 ko pour le dôme de Saint-Augustin ou un autre

@@ -7335,6 +7335,15 @@ Décisions, coûts et limites : `docs/lieux/havre.md`, T557. Paquet `havre` v9, 
 - **Essai** : `t553-commerces.test.mjs` parcourt les deux lieux et lit les murs dans `rangees.json`, quelle que soit leur direction. Contre-épreuve sur le paquet v8 : les quatre essais du lieu échouent. Il a trouvé un mât devant Burger Marquis.
 - **La chaîne des vues lointaines** : `havre` changé oblige à rebâtir `haussmann` (v11, 59 732 triangles, 1 898 492 octets), puis `tronchet` (v13, 50 945 triangles, 1 774 488 octets), qui montre `havre` à travers lui. `t389-raccord` et `t442` l'ont dit. `augustin` rebâti est identique.
 - Non lancés : `regression`, `multi`, `ab`, `perf`. Non vérifié : temps d'image, vrai iPhone.
+
+## T563 : tous les vélos se conduisent (26 déc.)
+
+- Données : `vie.velos` `[x, y, cap]` dans le paquet, repris par `lieu.py` dans `shared/lieux/`, posés par `makeVelos` ; trois par rangée d'arceaux sur la place. Règles et limites : `docs/domaines/jeu.md`, « Street bikes ».
+- Paquets reconstruits depuis `origin/main`, avec le relevé du jour (avant la fusion, tronchet, havre, augustin et champs se reconstruisaient à l'octet près) : augustin v6, champs v2, haussmann v11, havre v9, madeleine v2, tronchet v13 (puis fusion de la PR #259, qui coupe la rue Royale en deux lieux : les trois vélos sont à la Madeleine et le paquet royale v24 se reconstruit à l’octet près). Seuls changent les vélos et leurs solides (rue Royale : six boîtes d'arceau au lieu d'une de 2 × 6 m).
+- Un paquet lit celui de son parent et de ses enfants : après un numéro monté, copier l'ancien fichier sous le nouveau nom, construire jusqu'à ce que les empreintes ne bougent plus (havre a demandé un deuxième tour).
+- Exception `camera-masse` de la rue Royale : 24,2 à 24,3 pour mille (16 poses de plus entre les arceaux, mesuré avec et sans).
+- Mesures (sonde SwiftShader, vrais touchers MONTER et DESCENDRE rue Royale et sur la place, aucune erreur de page) : page 4 218 168 à 4 218 994 o ; devant les arceaux rue Royale 36 à 37 appels et 54 327 à 59 301 triangles, sur la place 73 à 74 appels et 107 219 à 111 893.
+- Pas faits : tests de rendu, temps d'image, iPhone, multijoueur en navigateur (la reconnaissance par genre et place n'a pas changé).
 - **Édifices notables** (PR 251) : listes de `carrousel`, `louvre` et `carree` remplies d'après la documentation du dépôt, sans nouvelle photo. À faire (B870) : vasque olympique, Mort de Laïs, cariatides, frontons, et deux œuvres d'artistes protégés. Une trentaine de statues du Carrousel sont des figures originales, dites telles. `rivoli`, `rohan`, `quai`, `galerie` (hors jeu) : liste à faire avant leur ouverture.
 - **Carte du joueur** : avec les Champs-Élysées et le Louvre, « Grand Palais » n'avait plus de place à l'ouverture sur deux petits écrans : son nom est posé au nord du palais (-575 ; -75). « Cour Napoléon » passe au sud de la pyramide (1189 ; -20), hors des boutons. Un nom sans place n'était pas noté : il revenait sans marge et faisait clignoter les repères voisins sous un doigt qui tremble (`carte-plan.ts`) ; il l'est, et la marge passe de 2 à 3 px.
 

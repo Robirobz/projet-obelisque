@@ -3,14 +3,19 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { groundAt } from '@shared/world';
+import { G_VELO } from '@shared/montures';
 import { TACHE, taches, teinteTache } from '../contact';
 import { GUIDON, PLATEAU_Y } from '../personnages/trottinette';
 import { DESSINS } from './montures-geo';
 
 /** Penchée sur sa béquille (rad, roulis). */
 export const BEQUILLE = 0.13;
-/** Trottinettes montrées à la fois : celles de la place, et celles des autres joueurs qu'aucune d'ici ne représente. */
+/** Engins d'un même genre montrés à la fois : ceux d'ici, et ceux des autres joueurs qu'aucun d'ici ne représente. */
 export const PLACES_DESSIN = 16;
+/** T563 : les vélos sont les plus nombreux (place, jardin et deux rues montrées). */
+export const PLACES_VELO = 48;
+/** Sur les derniers mètres de la portée (m), l'engin et sa tache rapetissent jusqu'à rien : il ne paraît pas d'un coup. */
+export const FONDU_M = 8;
 const TEINTES = [0x35b89a, 0xe8732c, 0x9fce3a];
 
 const paint = (geo: THREE.BufferGeometry, hex: number): THREE.BufferGeometry => {
@@ -34,7 +39,7 @@ export function trottGeo(): THREE.BufferGeometry {
 }
 
 /** Au-delà, un engin posé ne se dessine plus (m) : il est derrière les arbres. */
-const PORTEE = 90;
+export const PORTEE = 90;
 export interface Trottinettes {
   debut(cam: THREE.Camera): void;
   /** Genre (rang de GENRES), numéro (sa teinte), (x, y) sim, cap h, roulis (0 : droite), hauteur du sol sous lui (absente : celle du sol). */
@@ -49,13 +54,14 @@ export function buildTrottinettes(scene: THREE.Scene): Trottinettes {
   // la teinte de l'instance ne va qu'au blanc pur : métal, cuir, rayures et pneus gardent leur couleur
   mat.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\n\tif ( min( color.r, min( color.g, color.b ) ) < 0.99 ) vColor.rgb = color.rgb;'); };
   mat.customProgramCacheKey = () => 'monture';
-  const C = new THREE.Color(), total = PLACES_DESSIN * 3, t = taches(total), teinte = teinteTache(null);
+  const C = new THREE.Color(), total = PLACES_DESSIN * 2 + PLACES_VELO, t = taches(total), teinte = teinteTache(null);
   const l = [{ geo: trottGeo, teintes: TEINTES, tache: [1.15, 0.5], boule: 1.2 }, ...DESSINS.slice(1).map(d => d!)].map((d, k) => {
-    const im = new THREE.InstancedMesh(d.geo(), mat, PLACES_DESSIN);
+    const max = k === G_VELO ? PLACES_VELO : PLACES_DESSIN;
+    const im = new THREE.InstancedMesh(d.geo(), mat, max);
     im.name = `monture-${k}`; im.frustumCulled = false; im.castShadow = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    for (let i = 0; i < PLACES_DESSIN; i++) im.setColorAt(i, C.setHex(d.teintes[0]));
+    for (let i = 0; i < max; i++) im.setColorAt(i, C.setHex(d.teintes[0]));
     scene.add(im);
-    return { d, im, n: 0, ids: new Int16Array(PLACES_DESSIN).fill(-1), couleur: false };
+    return { d, im, max, n: 0, ids: new Int16Array(max).fill(-1), couleur: false };
   });
   for (let i = 0; i < total; i++) { t.tuile.setX(i, TACHE.PIEDS); t.im.setColorAt(i, C.setRGB(teinte[0], teinte[1], teinte[2])); }
   t.tuile.needsUpdate = true; scene.add(t.im);
@@ -66,10 +72,12 @@ export function buildTrottinettes(scene: THREE.Scene): Trottinettes {
     debut(cam) { n = 0; for (const g of l) { g.n = 0; g.couleur = false; } oeil.setFromMatrixPosition(cam.matrixWorld); frustum.setFromProjectionMatrix(PV.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); },
     poser(genre, id, x, y, h, roulis, sol = groundAt(x, y)) {
       const g = l[genre]; boule.center.set(x, sol + 0.6, -y); boule.radius = g.d.boule;
-      if (g.n >= PLACES_DESSIN || n >= total || boule.center.distanceToSquared(oeil) > PORTEE * PORTEE || !frustum.intersectsSphere(boule)) return;
-      E.set(roulis, h, 0); g.im.setMatrixAt(g.n, M.compose(P.set(x, sol, -y), Q.setFromEuler(E), S.set(1, 1, 1)));
+      const loin = boule.center.distanceToSquared(oeil);
+      if (g.n >= g.max || n >= total || loin >= PORTEE * PORTEE || !frustum.intersectsSphere(boule)) return;
+      const e = Math.min(1, (PORTEE - Math.sqrt(loin)) / FONDU_M);
+      E.set(roulis, h, 0); g.im.setMatrixAt(g.n, M.compose(P.set(x, sol, -y), Q.setFromEuler(E), S.set(e, e, e)));
       if (g.ids[g.n] !== id) { g.ids[g.n] = id; g.im.setColorAt(g.n, C.setHex(g.d.teintes[id % g.d.teintes.length])); g.couleur = true; }
-      E.set(0, h, 0); t.im.setMatrixAt(n, M.compose(P, Q.setFromEuler(E), S.set(g.d.tache[0], 1, g.d.tache[1])));
+      E.set(0, h, 0); t.im.setMatrixAt(n, M.compose(P, Q.setFromEuler(E), S.set(g.d.tache[0] * e, 1, g.d.tache[1] * e)));
       g.n++; n++;
     },
     tache(x, y, h, sol = groundAt(x, y)) {

@@ -1,7 +1,7 @@
 """Fiches des lieux (T362, docs/lieux/fiche.md) : lecture, catalogue généré (shared/lieux/) et empreinte des paquets.
 
 LIEUX_RACINE (variable d'environnement) : un autre arbre de travail que le dépôt, pour essayer un lieu sans le mettre dans le jeu."""
-import glob, hashlib, json, os
+import base64, glob, hashlib, json, os, zlib
 
 DEPOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 RACINE = os.path.abspath(os.environ.get('LIEUX_RACINE') or DEPOT)
@@ -19,6 +19,14 @@ def fiches():
 
 def nom_paquet(nom, fiche):
     return '%s-v%d.txt' % (nom, fiche['paquet']['version'])
+
+
+def velos(nom, fiche):
+    """T563 : les places des vélos du paquet construit (`vie.velos`), pour le catalogue : le jeu les connaît dès le départ."""
+    f = os.path.join(SORTIE, nom_paquet(nom, fiche))
+    if not os.path.exists(f): return []
+    d = zlib.decompress(base64.b64decode(open(f, 'rb').read())[4:])
+    return json.loads(d[8:8 + int.from_bytes(d[4:8], 'little')])['vie'].get('velos', [])
 
 
 def _js(v):
@@ -56,6 +64,7 @@ def generer():
     verifier_chaine(tous)
     for nom, f in tous.items():
         zone = {'nom': nom, 'version': f['paquet']['version'], **f['catalogue']}
+        if v := velos(nom, f): zone['velos'] = v
         t = ENTETE % ('tools/lieux/%s/fiche.json' % nom) + "import type { ZoneCat } from '../zones';\n\n"
         for cle, e in f.get('exports', {}).items():
             t += '/** %s */\nexport const %s: %s = %s;\n' % (e['note'], cle, e['type'], _js(e['valeur']))

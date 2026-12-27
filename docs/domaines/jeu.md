@@ -115,6 +115,15 @@ Read in full before editing the paths that the table of `CLAUDE.md` sends here. 
 - Sound: the car's engine voice at two other pitches (motocross, quad); nobody has listened to it. Never tried on an iPhone.
 - Checks: `montures.test.ts` (places against the real pack and the funfair, closed garden, ride, wall, getting off, pose on ten bodies), `trottinette-jeu.test.ts`, browser step `parc` (`test/parc.mjs`: real touches for sprint, MONTER, stick, DESCENDRE).
 
+## Street bikes (T563, owner, 26 Dec: « they should all be ridable. Where ever they are »)
+
+- **No bike is scenery.** A bike is a `G_VELO` ride, same rules as the garden's six. A place builder never draws one: it keeps the rack and lists `[x, y, heading]` in the pack's `vie.velos` (`brouillon.py`: a rack in two gets one, halfway to the next hoop; Madeleine: `VELOS` in `zones_royale.py`); `lieu.py` copies them into the catalogue (`ZoneCat.velos`), so a new place needs nothing by hand. The square: three a rack on the side away from the scooters (`VELOS_PLACE`, `world.ts`).
+- **All listed at load** (`makeVelos`, before the parked scooters in `trotts`), neither solid, drawn nor offered until their ground is open (`veillerZone`), absent again when it closes; ridden elsewhere, a bike goes home at that moment. The Christmas world has none.
+- **Online, unchanged:** no index is sent; a rider's bike is matched by kind and nearest free place, so more bikes shift nothing, an older page only sees someone walking on their baked bike.
+- **Drawing:** the garden's instanced mesh (one call for all bikes), up to `PLACES_VELO` (48); any ride now shrinks to nothing over the last `FONDU_M` (8 m) of its 90 m instead of popping.
+- **Limits:** a chained street whose barrier has not lowered yet shows its racks before its bikes; bikes are drawn within 90 m only; the four park tints replace the street ones; riderless bikes of the night festival are not these.
+- Check: `velos.test.mjs` (each bike of each place mounted from a walked spot against the real solids and ridden away, close and reopen, square racks and scooters, no baked bike left, fade).
+
 ## Climbing (T56a)
 
 **Where a pose layer reads it (T56b, for T56c)**, the same `Grimpe` for every drawn person, all in `client/src/jeu/escalade.ts`: my character `maGrimpe`; pedestrian or friend `i` `grimpeurs.g[i]` (feet height `peds[i].fly.alt`); another player `grimpeDistante(id)` (feet height `r.fy`), `undefined` when not gesturing.
@@ -159,6 +168,7 @@ One rule for every body in `shared/escalade.ts` (deterministic, no rendering): `
 
 - resume (T481): `jeu/lieu-memoire.ts` (pure: encoding, free point, when to write), `jeu/souvenir.ts` (storage, start)
 - kick scooters (T326): `trottinette.ts` (in `shared/`: rules; in `jeu/`: the game side), `jeu/trottinettes.ts` (their mesh), `jeu/actions/trottinette.ts` (the MONTER use)
+- street and square bikes (T563): `makeVelos` in `trottinette.ts`, test `velos.test.mjs`
 - park rides: `montures.ts` in `shared/` (kinds and places), `jeu/montures-geo.ts` (their meshes), `personnages/selle.ts` (seated pose)
 - `client/src/jeu/emus.ts` (T401: who was just hugged or had an emote bubble, so starts no scuffle).
 - `client/src/jeu/rixe.ts` (T401: rare scuffles between passers-by, never on a player; rules in `comportements.md`).

@@ -83,7 +83,7 @@ class Brouillon:
             p.fronts_net, p.fronts_par_immeuble = st.get('fronts_net'), st.get('fronts_par_immeuble', False)      # T455
             if 'bordures_depuis' in st: p.chaussee = p.chaussee_aux_bordures(*st['bordures_depuis'])
         self.tenir_chaussee()
-        self.r = np.random.RandomState(363); self.solides, self.mobilier, self.pris, self.ombres = [], [], [], []
+        self.r = np.random.RandomState(363); self.solides, self.mobilier, self.pris, self.ombres, self.velos = [], [], [], [], []
         self.O = SL.Occulteurs(); self.allege = 0.72 ** st.get('allege', 0)
         rebond = 0.4
         self.rangs = p.rangees(); self.rangs = [r for r in self.rangs if max(r[1], r[3]) < st.get('rangees_jusqu', 1e9)]; route = p.elargir(p.chaussee, 22.0)     # une avenue est bâtie si des façades bordent sa chaussée sur un cinquième de ses deux rives
@@ -640,8 +640,14 @@ class Brouillon:
                 q = T(k)
                 if not ici(*q) or not self.ok(*q, 0.42): continue
                 F, s, m = self.boite(cap if abs(math.sin(2 * cap)) > 0.03 else round(cap / (math.pi / 2)) * math.pi / 2)(*q); D2 = deux_roues(F); D2.arceau(0.0, 0.0, True); DR += 1
-                if self.r.rand() < 0.45: D2.velo(0.14, 0.0, True, ((96, 40, 38), (42, 62, 86), (58, 60, 62))[int(self.r.rand() * 3)]); s(0.07, 0.0, 0.2, 0.85, 'zone-borne', 1.0); self.prendre(*q, 0.45)
-                else: s(0.0, 0.0, 0.1, 0.4, 'zone-borne', 0.9); self.prendre(*q, 0.3)
+                s(0.0, 0.0, 0.1, 0.4, 'zone-borne', 0.9)
+                if self.r.rand() >= 0.45: self.prendre(*q, 0.3); continue
+                self.r.rand()                                                      # l'ancienne teinte du vélo : le tirage reste, le reste du lieu ne bouge pas
+                # T563 : à mi-chemin de l'arceau suivant, parallèle à celui-ci, à 0,4 m de chacun (un conducteur y tient)
+                a = cap if abs(math.sin(2 * cap)) > 0.03 else round(cap / (math.pi / 2)) * math.pi / 2; v = (q[0] + 0.5 * math.cos(a), q[1] + 0.5 * math.sin(a))
+                if self.ok(*v, 0.35): self.velos.append([*v, a + math.pi / 2])
+                self.prendre(*q, 0.45)
+        for x, y, _ in self.velos: self.prendre(x, y, 0.45)                        # après les rangées : un vélo ne chasse pas l'arceau voisin
         for b in [] if self.rl else self.d.get('bouches', []):                                        # bouches de métro du relevé, là où il y a la place
             x, y = PLN.points(b)[0]
             if ici(x, y) and self.ok(x, y, 2.2): F, s, _ = self.boite(0.0)(x, y); V.bouche_metro(F, s, 0.0, 0.0); self.prendre(x, y, 2.4)
@@ -878,7 +884,7 @@ class Brouillon:
             M, T, K = RA.madeleine(self.O, self.Fe, self.s['y'], 0.4, (self.FA.soleil.attrs, self.FA.soleil.fixes)); mailles += M; textures += T; mats += K
         if self.st.get('repli') == 'tronchet': c = self.fiche['catalogue']; R = VS.rue_derriere('tronchet', self.O, self.Fe, self.rl, (c['x'], c['y']), 0.4, 850.0); K = {e['nom']: e['m'] for e in R}; mailles += R
         if self.OP and 'repli-murs-dos-b' in [e['nom'] for e in mailles]: VS.joindre(K['repli-murs-dos'], K['repli-murs-dos-b']); mailles = [e for e in mailles if e['nom'] != 'repli-murs-dos-b']      # T452 : l'appel de l'Opéra
-        if 'coupe' in self.st.get('voisin', {}): mailles = VS.poser_au_loin(self, mailles, self.st['voisin']); textures += AM.textures(self.st['voisin']['atlas']); mats += GM.mats(); mats[:] = [m for m in mats if any(e['mat'] == m['nom'] for e in mailles)]; textures[:] = [t for t in textures if any(t['nom'] in m['tex'].values() for m in mats) or not t['nom'].startswith('route')]; self.solides = [q for q in self.solides if q['y'] - max(q['hw'], q['hh']) < self.st['voisin']['coupe']]; self.mobilier = [q for q in self.mobilier if q[2] < self.st['voisin']['coupe']]
+        if 'coupe' in self.st.get('voisin', {}): mailles = VS.poser_au_loin(self, mailles, self.st['voisin']); textures += AM.textures(self.st['voisin']['atlas']); mats += GM.mats(); mats[:] = [m for m in mats if any(e['mat'] == m['nom'] for e in mailles)]; textures[:] = [t for t in textures if any(t['nom'] in m['tex'].values() for m in mats) or not t['nom'].startswith('route')]; self.solides = [q for q in self.solides if q['y'] - max(q['hw'], q['hh']) < self.st['voisin']['coupe']]; self.mobilier = [q for q in self.mobilier if q[2] < self.st['voisin']['coupe']]; self.velos = [q for q in self.velos if q[1] < self.st['voisin']['coupe']]
         for c in copies if 'coupe' in self.st.get('voisin', {}) else []:
             if c['nom'] == 'platanes': c['poses'] = c['poses'] + VS.troncs_proches(self.st['voisin'])
         if 'parent' in self.fiche['catalogue']:
@@ -893,7 +899,7 @@ class Brouillon:
             for v in self.voisins():                                              # T402 : porte en biais vers un enfant
                 mailles = [dict(e, m=VS.Porte(v['nom']).percer(e['m'], 13.0, v['sol'][1])) if au_sol(e) else e for e in mailles]; VS.raccorder(self, mailles, textures, mats, v['nom'], v['nom'], 'loin-' + v['nom'], 1, v)
                 B = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); q = VS.Porte(v['nom']); RA.barriere(Repere(B, q.x, q.y, q.a), *v['barriere']); mailles.append(dict(nom='porte-' + v['nom'], mat='vcFlat', m=B))
-                self.solides = [s for s in self.solides if not self.passe(s['x'], s['y'])]; self.mobilier = [m for m in self.mobilier if not self.passe(m[1], m[2])]
+                self.solides = [s for s in self.solides if not self.passe(s['x'], s['y'])]; self.mobilier = [m for m in self.mobilier if not self.passe(m[1], m[2])]; self.velos = [q for q in self.velos if not self.passe(q[0], q[1])]
             for a, b in self.st.get('fondre', []):                                # T455 : un petit maillage versé dans un voisin de ton (un appel de moins)
                 K = {e['nom']: e for e in mailles}; VS.joindre(K[b]['m'], K[a]['m'], 'ombre' in a and b.endswith(('-dos', '-magasins2'))); mailles.remove(K[a])
             mailles = [e for e in mailles if e['m'].tri()]
@@ -911,10 +917,12 @@ class Brouillon:
                 q = self.st['pas_sol']; v = np.frombuffer(bytes(t['data']), np.uint8).reshape(-1, 2).copy(); v[:, 0] = np.minimum(255, v[:, 0].astype(int) // q * q + q // 2); t['data'] = v.tobytes()
         aire = [[round((a + c) / 2, 3), round((b + e) / 2, 3), round((c - a) / 2, 3), round((e - b) / 2, 3), *t] for a, b, c, e, *t in self.aire]
         trottoirs = [[[round(x, 2), round(y, 2)] for x, y in PLN.ponter(a, b)] for a, b in self.dalle]
-        vie = {'gens': [], 'garees': self.garees(), 'mobilier': self.mobilier, 'pelouses': [[[round(x, 1), round(y, 1)] for x, y in q] for q in self.vertes]}
+        vie = {'gens': [], 'garees': self.garees(), 'mobilier': self.mobilier, 'pelouses': [[[round(x, 1), round(y, 1)] for x, y in q] for q in self.vertes],
+               'velos': [[round(x, 2), round(y, 2), round(h, 2)] for x, y, h in self.velos]}
         if self.rl:
             j = self.rl.jeu; aire = [self.rl.boite(b) for b in aire]; trottoirs = [[[round(v, 2) for v in j(*q)] for q in t] for t in trottoirs]; self.solides = [self.rl.solide(s) for s in self.solides]
             vie['garees'] = [[*(round(v, 2) for v in j(x, y)), round(h + self.rl.a, 4), *q] for x, y, h, *q in vie['garees']]; vie['mobilier'] = [[g, *(round(v, 2) for v in j(x, y)), round(h + self.rl.a, 2), *q] for g, x, y, h, *q in vie['mobilier']]
+            vie['velos'] = [[*(round(v, 2) for v in j(x, y)), round(h + self.rl.a, 2)] for x, y, h in vie['velos']]
         self.catalogue(aire)
         comptes = {'jeu': self.jeu, 'rangees': len(self.rangs), 'arbres': len(self.troncs), 'mobilier': len(self.mobilier), 'solides': len(self.solides), 'passages': len(self.passages)}
         return {'aire': aire, 'solides': self.solides, 'trottoirs': trottoirs}, vie, mailles, textures, mats, comptes, copies
