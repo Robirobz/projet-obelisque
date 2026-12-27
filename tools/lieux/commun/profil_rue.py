@@ -31,7 +31,8 @@ class Profil:
     def __init__(self, p, q, passages):
         self.y0, self.y1 = y0, y1 = q['de'], q['a']
         # T654 : `axe` [[y, x], …], le décalage d'une rue qui s'infléchit ; tout se calcule en x redressé, les traits sont rendus décalés
-        self.axe = q.get('axe'); pas = float(p.X[1] - p.X[0]); j0 = int(np.argmin(np.abs(p.X))); ys, g, d = [], [], []
+        # T653 : `x`, l'abscisse où chercher la chaussée quand la rue ne passe pas par l'origine du repère (0 d'office)
+        self.axe = q.get('axe'); pas = float(p.X[1] - p.X[0]); j0 = int(np.argmin(np.abs(p.X - q.get('x', 0.0)))); ys, g, d = [], [], []
         for j in np.where((p.Y >= y0) & (p.Y <= y1))[0]:
             r = p.chaussee[j]; a = b = j0
             if not r[j0]: continue
