@@ -7564,3 +7564,11 @@ Cause : l'essai, pas le jeu ni T611. T194 comparait « le prochain instantané r
 - `commun/brouillon.py` : `style.mobilier_copies` (pièces de `mobilier_rue.COPIES_RUE` posées en copies, modèle ombré au cap des copies), `blocs_mobilier`, `blocs_volumes` ; sans ces clefs, rien ne change (`tronchet` identique à l'octet). `commun/mobilier_rue.py` : `reverbere_loin`, `COPIES_RUE`.
 - `test/lieu.mjs` compte les maillages fixes en entier quelle que soit leur `portee` : seuls les lots de copies à niveaux baissent le compte au pire.
 - Pas fait : teinte des ombres, B937, B938, barrières et terrasses en copies. Aucune suite de rendu ; vitest entier non lancé.
+
+## T627 : hôtels des Maréchaux de l'Étoile sur l'atlas des façades (27 déc. 2026)
+
+- Paquet `etoile` v4, toujours `horsJeu`. Détail, mesures et limites : `docs/lieux/etoile.md`, section T627.
+- `tools/lieux/commun/hittorff.py` (neuf) : façades et comble montés avec `facade_gare.Dessin` sur les pièces de l'atlas ; `etoile.py` : `v_marechal`, `jardin`, `_grille` propre au lieu (faces vers l'Arc), bornes à six pans. Rien de changé dans les fichiers communs.
+- Mesuré : 51 004 → 52 863 triangles au pire (plafond 53 000), 22 → 23 appels, 1 548 964 → 1 627 408 octets, textures 19,8 Mio. 76 portes-fenêtres de front percées, 137 baies de flanc et tous les étages à plat : percer aussi les étages des fronts et les flancs à 6 m donnait 57 278.
+- Le paquet v3 ne se refaisait plus à l'octet sur la base (fiche de `georgev` changée par T618) ; identique avec les outils de 971fa48a.
+- Lancé : `npm run check -- --lieu etoile` (tsc, docs, lieu, zones 248/248), `t627-hotels`, `t620-etoile`, `t617-arc` (27 essais). Non lancé : vitest entier, toute suite de rendu ; six vues `lieu.mjs --vue` avant et après, en 600 × 303.

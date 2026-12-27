@@ -1,0 +1,69 @@
+"""Hôtels des Maréchaux de la place de l'Étoile (T627, d'après Hittorff, de mémoire : `docs/details-arc.md`) : façades montées avec les
+pièces de l'atlas des façades (`facade_gare.Dessin` : pierre appareillée, refends, croisées à petits bois, porte-fenêtre à imposte,
+pilastre cannelé, denticules, balustres, zinc), sans texture ni matière de plus. Sur un front proche du joueur, la porte-fenêtre du
+rez-de-chaussée est percée (renfoncement de `CREUX`, tableaux de pierre) et les pilastres saillent ; toute autre baie est la pièce de
+l'atlas posée 5 cm devant le mur, deux triangles : le budget de triangles du lieu ne paie pas plus (`docs/lieux/etoile.md`)."""
+import math
+
+import facade_gare as FG
+import zones_royale_facades as A
+from repere import Repere
+from zones_outils import VERS_SOLEIL
+
+TON = 0                                                    # le ton de pierre de l'atlas le plus proche de l'Arc (214, 203, 180)
+RDC, BANDEAU, ETAGE, CORNICHE, BALUSTRE, FAITE = 5.1, 0.35, 14.3, 0.7, 15.0, 18.4
+PAS = {'f': 4.3, 'c': 5.6}                                 # travée du front, d'un flanc
+CREUX, DEVANT, DEMI = 0.3, -0.05, 0.8                      # renfoncement d'une baie percée ; avancée d'une pièce posée ; demi-largeur d'une baie
+
+
+def facade(FA, a, b, face, pres, graine):
+    """Une façade de `a` à `b`, le dehors à droite. `face` : 'f' le front sur la place (pilastres, dés), 'c' un flanc, 'd' le dos (mur nu).
+    `pres(x, y)` dit si une baie du front est de celles qu'on perce. Rend (baies percées, baies posées)."""
+    L = math.dist(a, b); R = Repere(FA.P, *a, math.atan2(b[1] - a[1], b[0] - a[0])); D = FG.Dessin(FA, R, TON); C = FG.CLAIR; haut = RDC + BANDEAU
+    if face == 'd': D.pan(0, L, 0.016, BALUSTRE + 1.0, rang=5.4); return 0, 0
+    n = max(2, round(L / PAS[face])); pas = L / n; N = [face == 'f' and bool(pres(*R.p(pas * (i + 0.5), 0))) for i in range(n)]; x = 0.0
+
+    def murs(x0, x1): D.pan(x0, x1, 0.016, RDC, D.refend, rang=2.55); D.pan(x0, x1, haut, ETAGE, rang=4.4)
+    for i in range(n):
+        m = pas * (i + 0.5); q, v = FG.croisee((i * 5 + graine) % 17); q2, v2 = FG.croisee((i * 7 + graine + 3) % 17)
+        if N[i]: murs(x, m - DEMI); x = m + DEMI; D.baie(m, 2 * DEMI, 0.016, 4.2, FG.BAIE, CREUX, False, z0=0.016, z1=RDC, mur=D.refend, cadre=0)      # percée : le mur s'ouvre, la porte-fenêtre recule
+        else: D.piece(m - DEMI, m + DEMI, 0.016, 4.2, FG.BAIE, DEVANT)
+        D.piece(m - DEMI, m + DEMI, 6.3, 10.0, q, DEVANT, v)
+        D.piece(m - 0.7, m + 0.7, 11.5, 13.3, q2, DEVANT, v2)
+        if face == 'f': R.plan([(m - 1.15, -0.14, 10.42), (m + 1.15, -0.14, 10.42), (m, -0.14, 11.1)], C, (0, -1, 0))      # fronton de l'étage noble, sur la place seulement
+    murs(x, L)
+    for z, h, e in ((RDC, BANDEAU, 0.22), (ETAGE, CORNICHE, 0.5)):      # bandeau et corniche : sous-face et face, croisées aux angles avec celles des façades voisines ; l'ombre peinte sous le bandeau, les denticules sous la corniche
+        R.bloc(-e, -e, L + e, 0.05, z, z + h, C, 'bs')
+    D.pan(0, L, RDC - 0.35, RDC, D.sombre, -0.03)
+    D.suite(0, L, ETAGE - 0.8, ETAGE, FG.DENTS, -0.12, (1.2, 2.0))
+    D.suite(0, L, BALUSTRE, BALUSTRE + 1.0, FG.BALUSTRE, 0.0, (0.0, 1.0))
+    for i in range(n + 1) if face == 'f' else ():          # pilastres cannelés sur deux étages, et leurs dés dans la balustrade
+        x = min(max(pas * i, 0.34), L - 0.34); e = 0.22
+        if N[min(i, n - 1)] or N[max(i - 1, 0)]:
+            D.piece(x - 0.32, x + 0.32, haut + 0.35, ETAGE - 0.5, FG.CANNELE, -e)
+            for s, sg in ((x - 0.32, -1), (x + 0.32, 1)): R.plan([(s, -e, haut), (s, 0, haut), (s, 0, ETAGE), (s, -e, ETAGE)], FG.PIERRE, (sg, 0, 0))
+            R.bloc(x - 0.42, -e - 0.09, x + 0.42, 0, ETAGE - 0.5, ETAGE, C, 's')
+        else: D.piece(x - 0.32, x + 0.32, haut, ETAGE, FG.CANNELE, DEVANT)
+        R.bloc(x - 0.36, -0.08, x + 0.36, 0, BALUSTRE, BALUSTRE + 1.12, C, 's')
+    return sum(N), n - sum(N)
+
+
+def rentre(K, d):
+    """Le polygone convexe `K` rentré de `d` : chaque sommet glisse le long de sa bissectrice."""
+    n = len(K); c = (sum(p[0] for p in K) / n, sum(p[1] for p in K) / n); r = []
+
+    def vers_centre(u, w):
+        t = (w[0] - u[0], w[1] - u[1]); l = math.hypot(*t); m = (-t[1] / l, t[0] / l)
+        return m if m[0] * (c[0] - u[0]) + m[1] * (c[1] - u[1]) > 0 else (-m[0], -m[1])
+    for i in range(n):
+        p = K[i]; n1, n2 = vers_centre(K[i - 1], p), vers_centre(p, K[(i + 1) % n]); k = d / (1 + n1[0] * n2[0] + n1[1] * n2[1]); r.append((p[0] + (n1[0] + n2[0]) * k, p[1] + (n1[1] + n2[1]) * k))
+    return r
+
+
+def comble(FA, K):
+    """Le comble bas derrière la balustrade : quatre pans de zinc à joints debout (bande de l'atlas). Pas de terrasson : on ne le voit de nulle part."""
+    bas, faite = rentre(K, 0.9), rentre(K, 5.5); z0, zu = BALUSTRE + 1.0, A.Z_ZINC
+    for i in range(len(K)):
+        a, b, a2, b2 = bas[i], bas[(i + 1) % len(K)], faite[i], faite[(i + 1) % len(K)]; l, l2 = math.dist(a, b), math.dist(a2, b2)
+        n = ((b[1] - a[1]) / l * 0.46, -(b[0] - a[0]) / l * 0.46, 0.89); m = FA.soleil if sum(p * q for p, q in zip(n, VERS_SOLEIL)) > 0.02 else FA.dos
+        m.face([(*a, z0), (*b, z0), (*b2, FAITE), (*a2, FAITE)], n, uv=[(u / A.AL, w / A.AH) for u, w in ((0, zu + 0.03), (l, zu + 0.03), ((l + l2) / 2, zu + A.H_ZINC - 0.03), ((l - l2) / 2, zu + A.H_ZINC - 0.03))])
