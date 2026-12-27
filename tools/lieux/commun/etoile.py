@@ -65,26 +65,30 @@ class Etoile(C.Croisee):
 
     def avenue_loin(self, av, a, b, centre):
         """T620 : l'avenue continue hors du cadre, là où l'on ne va pas. `av` : [cap vu de l'Arc (degrés du jeu), longueur, étages, arbres par
-        rang, tours ?]. Deux rangs de façades de l'atlas, à plat, sur la ligne des fronts du relevé ; trottoirs, pavé, arbres de la place ; au
+        rang, tours ?, largeur]. T681 : avec une largeur (l'avenue aux jardins, 120 m), les deux rangs s'écartent passé le cadre, un front en retour
+        ferme chaque épaule, le sol porte contre-allées, pelouses et chaussée, et deux rangs d'arbres par côté tiennent les pelouses. Deux rangs de façades de l'atlas, à plat, sur la ligne des fronts du relevé ; trottoirs, pavé, arbres de la place ; au
         fond une masse basse d'arbres, et sur l'axe ouest des tours modernes. Le voile vient de l'air du jeu (`decor/air.ts`). Rien n'est solide."""
-        cap, long, etages, rang, *tours = av; t = math.radians(cap); u = (math.sin(t), -math.cos(t)); g = (-u[1], u[0]); V = self.V
+        cap, long, etages, rang = av[:4]; tours, voulu = (*av[4:], 0, 0)[:2]; t = math.radians(cap); u = (math.sin(t), -math.cos(t)); g = (-u[1], u[0]); V = self.V
         le = lambda o: (o[0] - centre[0]) * u[0] + (o[1] - centre[1]) * u[1]; tr = lambda o: (o[0] - centre[0]) * g[0] + (o[1] - centre[1]) * g[1]
         if tr(a) < tr(b): a, b = b, a
-        P = lambda o, s, d=0.0: (o[0] + u[0] * s + g[0] * d, o[1] + u[1] * s + g[1] * d); graine = int(cap) * 7; D = []
+        P = lambda o, s, d=0.0: (o[0] + u[0] * s + g[0] * d, o[1] + u[1] * s + g[1] * d); graine = int(cap) * 7; D, E = [], []
         for o, cote in ((a, 1), (b, -1)):                                         # la ligne du front : l'arête d'immeuble parallèle à l'avenue la plus proche de l'axe, de ce côté
             K = [tr(m) for c, _ in self.p.immeubles for p, q in zip(c, c[1:] + c[:1]) for m in [((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)]
                  if math.dist(p, q) > 8 and abs((q[0] - p[0]) * g[0] + (q[1] - p[1]) * g[1]) < 0.2 * math.dist(p, q) and le(m) > 130 and tr(m) * cote > 8 and tr(b) - 3 < tr(m) < tr(a) + 3]
-            d = min(K, key=abs) if K else tr(o); k = (d - tr(a)) / (tr(b) - tr(a)); D.append((d, (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k)))
+            d = min(K, key=abs) if K else tr(o); E.append(d); d = cote * voulu / 2 if voulu else d; k = (d - tr(a)) / (tr(b) - tr(a)); D.append((d, (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k)))
         large = D[0][0] - D[1][0]; fin = max(le(o) for _, o in D) + long
         for (d, o), cote in zip(D, (-1, 1)):                                      # cote : où est l'axe, le long de g
             L = fin - le(o); k = max(1, round(L / 36)); M = [(L * i / k, L * (i + 1) / k, FC.haut_maison(etages - (graine + i * 5 + cote) % 3 % 2), (graine + i + cote) % 3) for i in range(k)]
             p0, p1 = (o, P(o, L)) if cote < 0 else (P(o, L), o)
             self.FA.rangee(*p0, *p1, g[0] * cote, g[1] * cote, 'N', 0, graine + cote, (0, 0), maisons=M if cote < 0 else [(L - q[1], L - q[0], *q[2:]) for q in M[::-1]], toit=3.4)
-            for i in range(rang):                                                 # arbres du trottoir, comme ceux de la place
-                x, y = P(o, 7.0 + i * 16.0 + (5.0 if cote > 0 else 0.0), cote * min(7.0, large * 0.14)); h = (int(x * 7.3) * 31 + int(y * 5.1) * 17) % 100 / 100; rot, ech = round(h * 6.283, 3), round(0.95 + 0.3 * ((h * 7.3) % 1), 3)
+            for i, ecart in [(i, e) for e in ((13.0, 27.0) if voulu else (min(7.0, large * 0.14),)) for i in range(rang + (2 if voulu else 0))]:      # arbres du trottoir, comme ceux de la place
+                x, y = P(o, 7.0 + i * 16.0 + (5.0 if cote > 0 else 0.0), cote * ecart); h = (int(x * 7.3) * 31 + int(y * 5.1) * 17) % 100 / 100; rot, ech = round(h * 6.283, 3), round(0.95 + 0.3 * ((h * 7.3) % 1), 3)
                 self.poses.setdefault('platane', []).extend([round(x, 2), 0.0, round(-y, 2), rot, ech]); self.H.arbre(round(x, 2), round(y, 2), rot, ech)
+        for (d, o), e, cote in zip(D, E, (-1, 1)) if voulu else ():                 # l'épaule : du front du relevé au rang écarté, 1,5 m passé le bord du cadre, face à l'Arc
+            k = (e - tr(a)) / (tr(b) - tr(a)); o0 = P((a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k), 1.5); p0, p1 = (P(o, 1.5), o0) if cote < 0 else (o0, P(o, 1.5)); L = math.dist(p0, p1)
+            self.FA.rangee(*p0, *p1, (p1[1] - p0[1]) / L, -(p1[0] - p0[0]) / L, 'N', 0, graine + 3 + cote, (0, 0), maisons=[(0.0, L, FC.haut_maison(etages), (graine + cote) % 3)], toit=3.4)
         (_, oa), (_, ob) = D; wt = max(4.0, large * 0.17) / large; La, Lb = fin - le(oa) + 34.0, fin - le(ob) + 34.0
-        for f0, f1, c in ((0.0, wt, DALLAGE), (wt, 1.0 - wt, PAVE), (1.0 - wt, 1.0, DALLAGE)):      # le sol, 4 cm sous la feuille du lieu qu'il recouvre sur 3 m
+        for f0, f1, c in ((0.0, 0.085, DALLAGE), (0.085, 0.33, PELOUSE), (0.33, 0.67, PAVE), (0.67, 0.915, PELOUSE), (0.915, 1.0, DALLAGE)) if voulu else ((0.0, wt, DALLAGE), (wt, 1.0 - wt, PAVE), (1.0 - wt, 1.0, DALLAGE)):      # le sol, 4 cm sous la feuille du lieu qu'il recouvre sur 3 m
             Q = lambda f, s: (*P((oa[0] + (ob[0] - oa[0]) * f, oa[1] + (ob[1] - oa[1]) * f), (La + (Lb - La) * f) * s), -0.04)
             V.plan([Q(f0, 0), Q(f1, 0), Q(f1, 1), Q(f0, 1)], c, (0, 0, 1))
         m = P(oa, La - 4.0, -large / 2); F = lambda d, z, s=0.0: (m[0] + g[0] * d + u[0] * s, m[1] + g[1] * d + u[1] * s, z)

@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 5,
+  "version": 6,
   "constructeur": "etoile",
   "releve": {
    "bbox": [
@@ -661,7 +661,9 @@
      213,
      300,
      6,
-     3
+     3,
+     0,
+     120
     ],
     [
      238,
@@ -750,8 +752,62 @@
       ]
      ]
     }
-   ]
+   ],
+   "ouverts": [
+    [
+     0,
+     -16
+    ]
+   ],
+   "repli": {
+    "nom": "georgev",
+    "sol": [
+     430,
+     0
+    ],
+    "vue": {
+     "x": [
+      -1893,
+      -1960,
+      -2040,
+      -2090,
+      -2125
+     ],
+     "y": [
+      -90,
+      -28,
+      -3,
+      22,
+      85
+     ],
+     "caps": [
+      -12,
+      0,
+      12
+     ],
+     "pixels": 12,
+     "pres": 20,
+     "sans": [
+      "georgev-peinture",
+      "georgev-boutiques-verre",
+      "du-voisin"
+     ],
+     "fondre": [
+      [
+       "mur-ombre",
+       "mur-dos"
+      ]
+     ],
+     "modeles": [
+      [
+       "platane-loin",
+       "platanes"
+      ]
+     ],
+     "k": 6
+    }
+   }
   }
  },
- "sha256": "1d7b25b22329021169631ce9b21b5590118652672e08c40eb01a154b7fd0533b"
+ "sha256": "2801cfd7db95caa72eaa421cb89dbd19e13f3b645e8003ecf67f40016a297c39"
 }
