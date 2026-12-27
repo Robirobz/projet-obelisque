@@ -8,6 +8,7 @@ Tout passe par `Ordre` et `arcades`, travée par travée."""
 import json, math, os
 
 import brouillon as B
+import colonne_vendome as CV
 import croisee as CR
 import facade_gare as FG
 import facades as FC
@@ -20,6 +21,7 @@ Z_ARC, Z_BAND, Z_ETAGE, Z_ENT, Z_COR, Z_EGOUT, H_BRISIS, RECUL = 6.3, 7.2, 12.7,
 L_ARC, CREUX, CREUX_RUE = 2.7, 0.4, 0.4                                               # ouverture d'une arcade, profondeur de son vitrage sur la place et sous les arcades des rues
 MIEL, MIEL_OMBRE = (1.0, 0.95, 0.85), (1.0, 0.93, 0.78)                              # gain des murs au soleil et à l'ombre : la pierre blonde de la place, lue grise et lilas en T658
 CLAIR_V, PIERRE_V = (236, 220, 186), (226, 208, 172)                                 # les mêmes pierres en relief (corniches, tableaux, lucarnes)
+FER_NOIR, TRICOLORE, MARQUISE, LISERE, TAPIS, BUIS = (46, 42, 40), ((38, 66, 150), (240, 240, 236), (196, 44, 48)), (34, 30, 32), (226, 220, 204), (128, 26, 34), (50, 84, 46)      # T660 : entrées de la Chancellerie et de l'hôtel
 TRAVEES = {'L': (11, 5, 11), 'C': (1, 3, 1), 'D': (9, 0, 0)}                       # grand côté, pan coupé, demi petit côté : aile, avant-corps, aile
 SAILLIE = {'L': (0.8, 0.5), 'C': (0.0, 0.5), 'D': (0.0, 0.0)}                     # avant-corps, puis ses trois travées sous fronton
 ARDOISE, GRANIT, TRAPPE, VITRE = (86, 82, 84), (150, 144, 136), (58, 56, 54), (66, 63, 62)
@@ -218,8 +220,43 @@ class Vendome(CR.Croisee):
         self.pieces_du_sol(o)
 
     def pieces_du_sol(self, o):
-        """Emprise pleine de la colonne (T660 la dessine) et trémies du parking, fermées : des dalles basses, solides."""
+        """Emprise pleine de la colonne (dessinée par colonne_vendome.py, T660), ses marches, son ombre et trémies du parking, fermées : des dalles basses, solides."""
         cx, cy = o['centre']; c = o['colonne']; self.F.bloc(cx - c, cy - c, cx + c, cy + c, 0.0, 0.45, GRANIT, 'hsnoe'); self.solide(cx, cy, c, c, 'zone-pavillon', 0.45); self.prendre(cx, cy, c * 1.5); self.ombre(cx, cy, c, c, 0.45)
+        for d, z0, z1 in CV.MARCHES: self.F.bloc(cx - d, cy - d, cx + d, cy + d, z0, z1, GRANIT, 'hsnoe')      # T660 : marches de granit sous le piédestal
+        for d, h in ((CV.DEMI_DE + 0.3, CV.Z_COR), (CV.R_BAS * 0.92, CV.Z_CHAP), (2.3, CV.Z_PLATE), (0.9, CV.Z_PIED), (0.5, CV.HAUT - 0.4)): self.ombre_poly([(cx - d, cy - d), (cx + d, cy - d), (cx + d, cy + d), (cx - d, cy + d)], h)      # l'ombre portée, étage par étage
         for x, y, hw, hh in o['rampes']:
             self.F.bloc(x - hw, y - hh, x + hw, y + hh, 0.0, 0.95, GRANIT, 'hsnoe'); self.F.plan([(x - hw + 0.3, y - hh + 0.3, 0.96), (x + hw - 0.3, y - hh + 0.3, 0.96), (x + hw - 0.3, y + hh - 0.3, 0.96), (x - hw + 0.3, y + hh - 0.3, 0.96)], TRAPPE, (0, 0, 1))
             self.solide(x, y, hw, hh, 'zone-pavillon', 0.95); self.prendre(x, y, max(hw, hh) + 1.0); self.ombre(x, y, hw, hh, 0.95)
+
+    def _matieres(self, mailles, textures, mats, copies):
+        """T660 : la colonne, deux pièces à copier et leur modèle de loin (colonne_vendome.py), sur la matière des murs sans le gain de la pierre blonde."""
+        super()._matieres(mailles, textures, mats, copies); M = {m['nom']: m for m in FG.Monuments.mats(self.FA)}
+        a, b, c, d = CV.pieces(self.FA.soleil, M['z-mur'], M['z-mur-dos'], self.st['ordonnance']['centre']); mailles += a; textures += b; mats += c; copies += d
+
+    def _devant(self, rang, travee, avance):
+        """Point du sol devant le milieu d'une travée d'un front de la place, à `avance` mètres du nu du mur, et le sens du front."""
+        x0, y0, x1, y1 = self.st['ordonnance']['fronts'][rang][:4]; l = math.dist((x0, y0), (x1, y1)); t = ((x1 - x0) / l, (y1 - y0) / l); s = (travee + 0.5) * l / sum(TRAVEES[self.st['ordonnance']['fronts'][rang][4]])
+        return (x0 + t[0] * s + t[1] * avance, y0 + t[1] * s - t[0] * avance), t
+
+    def p_chancellerie(self, q):
+        """Entrée de la Chancellerie (T660) : deux drapeaux tricolores sur les trumeaux de la porte, et la rangée de potelets à chaîne devant l'avant-corps, ouverte devant la porte."""
+        rang, j0, j1 = self.st['ordonnance']['chancellerie']; jm = (j0 + j1) / 2; av = sum(SAILLIE['L']); F = self.F
+        for g in (-0.5, 0.5):
+            (x, y), t = self._devant(rang, jm + g, av + 0.75); n = (t[1], -t[0])
+            F.bloc(min(x, x - n[0] * 0.8) - 0.03 * abs(n[1]), min(y, y - n[1] * 0.8) - 0.03 * abs(n[0]), max(x, x - n[0] * 0.8) + 0.03 * abs(n[1]), max(y, y - n[1] * 0.8) + 0.03 * abs(n[0]), 10.3, 10.36, FER_NOIR, 'hsnoeb')
+            for k, c in enumerate(TRICOLORE): u = (k - 1.5) * 0.42; F.bloc(min(x + t[0] * u, x + t[0] * (u + 0.42)) - 0.02 * abs(t[1]), min(y + t[1] * u, y + t[1] * (u + 0.42)) - 0.02 * abs(t[0]), max(x + t[0] * u, x + t[0] * (u + 0.42)) + 0.02 * abs(t[1]), max(y + t[1] * u, y + t[1] * (u + 0.42)) + 0.02 * abs(t[0]), 8.1, 10.3, c, 'hsnoeb')
+        P = [self._devant(rang, j0 + (j1 + 1 - j0) * k / 8 - 0.5, av + q['avance'])[0] for k in range(9)]
+        for k, (x, y) in enumerate(P):
+            F.prisme(x, y, 0.1, 0.1, 0, 0.82, 6, FER_NOIR); F.prisme(x, y, 0.1, 0.0, 0.82, 0.94, 6, FER_NOIR); self.solide(x, y, 0.12, 0.12, 'zone-potelet', 1.0); self.prendre(x, y, 0.2)
+            if k < 8 and k not in (3, 4):
+                u, v = P[k + 1]; F.bloc(min(x, u) - 0.025, min(y, v) - 0.025, max(x, u) + 0.025, max(y, v) + 0.025, 0.56, 0.62, FER_NOIR, 'hsnoeb'); self.solide((x + u) / 2, (y + v) / 2, abs(u - x) / 2 + 0.05, abs(v - y) / 2 + 0.05, 'zone-potelet', 0.7)
+
+    def p_entree_hotel(self, q):
+        """Entrée du grand hôtel (T660) : marquise sombre à liseré clair sur deux hampes, tapis rouge, deux buis taillés dans leur bac."""
+        rang, j0, j1 = self.st['ordonnance']['hotel']; (x, y), t = self._devant(rang, (j0 + j1) / 2, 0.0); n = (t[1], -t[0]); F = self.F; p, l = q['profondeur'], q['largeur'] / 2
+        boite = lambda a0, a1, b0, b1, z0, z1, c: F.bloc(min(x + n[0] * a0 + t[0] * b0, x + n[0] * a1 + t[0] * b1), min(y + n[1] * a0 + t[1] * b0, y + n[1] * a1 + t[1] * b1), max(x + n[0] * a0 + t[0] * b0, x + n[0] * a1 + t[0] * b1), max(y + n[1] * a0 + t[1] * b0, y + n[1] * a1 + t[1] * b1), z0, z1, c, 'hsnoeb')
+        boite(0.0, p, -l, l, 4.3, 4.42, MARQUISE); boite(p - 0.04, p + 0.02, -l, l, 4.0, 4.42, LISERE); boite(0.0, p + 1.2, -1.2, 1.2, CV.ZO.SLAB_H, CV.ZO.SLAB_H + 0.03, TAPIS)
+        for s in (-1, 1):
+            a, b = x + n[0] * (p - 0.12) + t[0] * s * (l - 0.12), y + n[1] * (p - 0.12) + t[1] * s * (l - 0.12); F.prisme(a, b, 0.05, 0.05, 0, 4.3, 6, LISERE); self.solide(a, b, 0.08, 0.08, 'zone-potelet', 4.3); self.prendre(a, b, 0.2)
+            a, b = x + n[0] * 0.7 + t[0] * s * (l + 0.7), y + n[1] * 0.7 + t[1] * s * (l + 0.7); F.bloc(a - 0.32, b - 0.32, a + 0.32, b + 0.32, 0, 0.6, MARQUISE, 'hsnoe'); F.prisme(a, b, 0.2, 0.42, 0.6, 1.0, 8, BUIS); F.prisme(a, b, 0.42, 0.34, 1.0, 1.35, 8, BUIS); F.prisme(a, b, 0.34, 0.0, 1.35, 1.6, 8, BUIS)
+            self.solide(a, b, 0.4, 0.4, 'zone-corbeille', 1.6); self.prendre(a, b, 0.7); self.ombre(a, b, 0.35, 0.35, 1.5, 0.6)

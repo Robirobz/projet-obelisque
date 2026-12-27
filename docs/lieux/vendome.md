@@ -7,7 +7,7 @@ Demande du propriétaire, 27 décembre 2026 : « Et mettre en place place Vendô
 | T657 | Relevé, commerces, premier brouillon (`horsJeu`) | fait, à relire |
 | T658 | Volumes, lumière, sol ; B929 : ordonnance vraie (nombre d'étages et corniche mesurée) | fait, à relire |
 | T659 | Façades de Hardouin-Mansart, vitrines et enseignes inventées | fait, à relire |
-| T660 | Colonne et bas-reliefs, autres notables | à faire |
+| T660 | Colonne et bas-reliefs, autres notables | fait, à relire |
 | T661 | Vie : passants, voitures garées, mobilier | à faire |
 | T662 | Raccord à `rivoli`, ouverture | à faire |
 | T663 | Relecture unique, puis corrections | à faire |
@@ -72,3 +72,30 @@ Constructeur `vendome` (`tools/lieux/commun/vendome.py`, sous-classe de la crois
 - Chapiteaux, balcons, œils-de-bœuf et tympans : vus seulement de loin (vue large) ; aucune capture de près.
 - Travées des demi petits côtés et niveaux : non recomptés sur une photo de face (B934 reste ouvert). Trois cases d'arrêt de l'angle nord-ouest : cause non cherchée (B933 reste ouvert).
 - Aucun temps d'image mesuré, rien vu sur iPhone, aucune suite de rendu.
+
+## T660 : colonne et entrées (27 déc.)
+
+`tools/lieux/commun/colonne_vendome.py` et `vendome.py` (`_matieres`, `pieces_du_sol`, `p_chancellerie`, `p_entree_hotel`). Essai : `client/test/t660-vendome.test.mjs` (rouge sur `vendome-v3` : 6 essais sur 6). Aucun programme de plus ; une image et une matière dérivée de plus.
+
+- **Proportions** recalées sur deux photos (`docs/details-vendome.md`) : dé de 5,9 m, corniche à 6,9 m, fût de 3,66 m à 3,24 m, 22 tours de 1,22 m, chapiteau à 34,54 m, plate-forme à 36,3 m, lanternon à dôme, statue jusqu'à 44,3 m.
+- **Fût et dé** : un maillage cuit `vendome-colonne` sur `z-colonne` (matière des murs, gain 0,72, image `colonne` de 1024 × 768). Le fût est une bande en hélice : chaque tour lit l'une des quatre frises de l'image (soldats en marche, cavaliers, canons, enseignes, remparts, cordon torsadé au pied), peintes en bas-relief à partir de hauteurs dessinées. L'abscisse de l'image est l'angle autour du fût : le gain du côté à l'ombre y est cuit colonne par colonne (rapport des matières `z-mur-dos` et `z-mur`) ; les quatre faces du dé ont chacune leur panneau de trophées, la porte et la table d'inscription au sud.
+- **Bronze** : copie `i-colonne` sur `vcMetal` (moulures, tore, aigles et guirlandes, chapiteau, garde-corps, lanternon, statue, grille basse au bord de la dalle), modèle `colonne-loin` au-delà de 45 m (marge de 2 m du moteur) : ni grille ni guirlandes, moitié moins de pans, statue réduite, même silhouette à 12 cm près (essai). La statue est la figure drapée `pericles` de `figures.py`, mise à 3,7 m.
+- **Pourquoi le fût n'a pas de modèle de loin** : la place ne copie aucune forme sur la matière des murs (« matériau sans forme instanciée »), une copie à niveaux lierait un programme. Le fût reste un seul maillage de 24 pans par tour.
+- **Ombre** : cinq polygones empilés (`ombre_poly` : dé, fût, plate-forme, lanternon, statue), vus sur capture depuis l'est. **Marches** de granit sous le dé. L'emprise pleine de 14 × 14 m de T658 est gardée telle quelle.
+- **Chancellerie** (`pieces` de la fiche, `chancellerie`) : deux drapeaux tricolores sur les trumeaux de la porte, neuf potelets noirs à chaîne devant l'avant-corps (chaînes pleines, ouvertes devant la porte). **Hôtel** (`entree_hotel`) : marquise sombre à liseré clair sur deux hampes, tapis rouge, deux buis en bac.
+
+| Mesure du paquet | v3 (T659) | v4 (T660) | Plafond de l'étape |
+|---|---|---|---|
+| Octets | 836 396 | 1 173 836 | 1 500 000 |
+| Téléchargés | 621 316 | 874 810 | 1 200 000 |
+| Triangles au pire | 28 404 | 33 720 | 44 000 |
+| Maillages (appels) | 10 | 13 | 20 |
+| Textures | 15,6 Mio | 19,6 Mio | 21 |
+
+**Limites**
+- **Frontons** : ni armes ni mascarons sculptés ; les tympans peints de T659 restent (B937). Plaque de la Chancellerie toujours sans texte, pas de porte cochère propre : les lignes « Hôtel de Bourvallais », « Ministère de la Justice » et « Hôtel de Gramont » de `notables.json` restent « à faire » ; seule la colonne passe à « fait ».
+- Reliefs : des figures types répétées (quatre frises pour 22 tours, la même au-dessus d'elle-même tous les quatre tours), raides de près ; lus comme des soldats sur une capture à 21 m en double définition, jamais regardés à 8 m ni en levant la caméra (la caméra du jeu ne monte pas : de 12 m on voit le dé, pas le fût). Lumière des reliefs peinte, la même de tous les côtés.
+- Aigles sommaires (cinq volumes lisses), statue sans laurier, globe ni épée ; son sens et le côté de la porte sont estimés. Marquise de l'hôtel mince, potelets peu visibles à 15 m.
+- Depuis la rue de Castiglione (150 m) : la silhouette ferme la rue sur capture, blocs `lointain-ville` masqués à la main pour la prise (non commis) ; en jeu ils restent devant jusqu'à T662. La colonne n'est pas vue depuis `rivoli` (T662).
+- La nuit, l'image garde son jour (B570). Textures à 19,6 Mio sur 21 : il reste 1,4 Mio pour T661.
+- Aucun temps d'image mesuré, rien vu sur iPhone, aucune suite de rendu ; bascule à 45 m non regardée image par image (marge du moteur, `zones-moteur.test.mjs`).

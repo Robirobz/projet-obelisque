@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 3,
+  "version": 4,
   "constructeur": "vendome",
   "releve": {
    "bbox": [
@@ -234,8 +234,19 @@
      "vendome-volumes1",
      "vendome-mobilier1"
     ]
+   ],
+   "pieces": [
+    {
+     "genre": "chancellerie",
+     "avance": 2.6
+    },
+    {
+     "genre": "entree_hotel",
+     "profondeur": 2.2,
+     "largeur": 3.6
+    }
    ]
   }
  },
- "sha256": "8b8e5d2632f4c7e7d4556ee850c7f23530504f98a2365866c29fc8994080cb2c"
+ "sha256": "f273b2dc7e77306cb43af42a4fa32ebbd499b2a951c92d5ede1393e5ab258467"
 }

@@ -2,7 +2,7 @@
   "//": "T658 : place ordonnancée (`commun/vendome.py`). `style.aire` et `style.ordonnance` sont tenus à la main, dans le repère du lieu (origine à la porte, y vers la rue de la Paix) ; mesures : docs/details-vendome.md.",
   "rang": 16,
   "paquet": {
-    "version": 3,
+    "version": 4,
     "constructeur": "vendome",
     "releve": {
       "bbox": [
@@ -236,6 +236,17 @@
           "vendome-volumes1",
           "vendome-mobilier1"
         ]
+      ],
+      "pieces": [
+        {
+          "genre": "chancellerie",
+          "avance": 2.6
+        },
+        {
+          "genre": "entree_hotel",
+          "profondeur": 2.2,
+          "largeur": 3.6
+        }
       ]
     }
   },
