@@ -1149,7 +1149,7 @@
     ],
     "atlas_ici": true
    },
-   "sans_fermeture": [
+   "potelets_seuls": [
     [
      -7.5,
      3.0,
@@ -1166,5 +1166,5 @@
    ]
   }
  },
- "sha256": "799b20dde90123a301b163176ee98251c4d94809e67a2940c09321e382e0b803"
+ "sha256": "0aa1d72c1dd6d712e0601ce42eca4590e37614bfb5a0f85d1ddf7807fa6800ee"
 }

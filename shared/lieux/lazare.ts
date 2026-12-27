@@ -18,5 +18,6 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 16, zone: {
   remplace: ["zone-havre-loin-lazare-verre"],
   parent: "havre",
   sansPlace: 0,
+  rasante: 0.31,
   repli: ["repli-sol", "repli-volumes"],
 } };

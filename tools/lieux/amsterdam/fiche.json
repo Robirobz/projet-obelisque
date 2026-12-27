@@ -1067,7 +1067,13 @@
         "troncs": [
           "platanes"
         ],
-        "portee_arbres": 70
+        "portee_arbres": 70,
+        "fin": [
+          -73.3,
+          35.0,
+          10.0,
+          26.0
+        ]
       },
       "fronts_au_voisin": [
         [
@@ -1145,7 +1151,7 @@
         ],
         "atlas_ici": true
       },
-      "sans_fermeture": [
+      "potelets_seuls": [
         [
           -7.5,
           3.0,
