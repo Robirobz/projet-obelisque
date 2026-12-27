@@ -1,6 +1,6 @@
 # Les commerces de la carte : noms, tri, coût, ordre (T552)
 
-Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue Royale et place de la Madeleine (T566, `royale.md`, `madeleine.md`) ; les autres à faire (T557). Règle : `enseignes.md`. Tableaux façade par façade : `details-royale-tuileries.md` (rue Royale, place de la Madeleine), `details-tronchet.md`, `details-haussmann.md` section 7, `details-havre.md`, `details-augustin.md`, `details-concorde.md`. Les deux grands magasins sont faits (T530).
+Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue du Havre et abords de la gare (T557, `havre.md`), rue Royale et place de la Madeleine (T566, `royale.md`, `madeleine.md`) ; les autres à faire (T557). Règle : `enseignes.md`. Tableaux façade par façade : `details-royale-tuileries.md` (rue Royale, place de la Madeleine), `details-tronchet.md`, `details-haussmann.md` section 7, `details-havre.md`, `details-augustin.md`, `details-concorde.md`. Les deux grands magasins sont faits (T530).
 
 ## Ce qui est sûr, ce qui ne l'est pas
 - **Qui est là** : OpenStreetMap, chargé les 25 et 26 décembre. La date de chaque ligne est celle du dernier passage noté sur le point ; plusieurs ont plus de deux ans.
@@ -86,7 +86,7 @@ Compté avec les pièces de l'essai (P 380 triangles, E 135, T 12), une enseigne
 | `madeleine` (fait) | 5 / 12 / 13 | voir `madeleine.md` | 1024 | 2.6 | 338 ko | 3 536, 1, 2.6, 105 628 (T566, boulevard et dôme compris) |
 | `tronchet` (fait) | 6 / 22 / 24 | voir `tronchet.md` | 624 | 3.3 | 139 ko | 9 163, 1, 0.4, 320 592 |
 | `haussmann` | 3 / 6 / 10 | 2 070 | 160 | 0.8 | 84 ko | 223, 0, 0.3, 199 224 |
-| `havre` | 5 / 11 / 13 | 3 541 | 448 | 2.3 | 169 ko | 3 739, 8, 2.4, 446 120 |
+| `havre` (fait) | 5 / 11 / 13 | voir `havre.md` | 416 | 2,3 | 107 ko | 279, 4, 4,1, 307 428 |
 | `augustin` | 5 / 16 / 17 | 4 264 | 512 | 2.7 | 199 ko | 2 873, 7, 3.2, 142 960 |
 | **Total** | | **23 120** | | | **1 059 ko** | |
 
@@ -107,7 +107,7 @@ Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le bou
 
 ## Ordre conseillé (T557)
 1. **Tronchet** : fait (T553). Prêt à Grignoter et Venchetto, au-delà de y 960, sont sur un mur du paquet `haussmann` : à faire avec lui.
-2. **Havre** : photos récentes, de la place, enseignes très connues.
+2. **Havre** : fait (T557).
 3. **Royale et Madeleine** : faits (T566). Aucune photo plus récente trouvée.
 4. **Augustin**, après T554.
 5. **Haussmann**, après T551 : peu de boutiques, paquet plein.

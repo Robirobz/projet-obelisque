@@ -176,7 +176,7 @@ Paquet v25. Trente-quatre emplacements de la fiche (`style.commerces`), d'après
 - **Au sud, l'ordonnance ne bouge pas.** Chaque baie garde son arc ou son linteau ; `facades.py` (`vitrines`, `baies`) laisse seulement le bas ouvert, et la vitrine se loge derrière (`Devanture.baie`). Le nom va sur le bandeau de l'arc (3,2 à 3,72 m) ou sur une table de pierre au-dessus de la baie droite. Un store par baie, au ton de la maison. De y 213 à 247 à l'est, rien n'est relevé : façade peinte gardée.
 - **Restaurant 1900** (`r_maximin`, rang 2) : façade d'acajou d'un seul tenant devant deux arcs et deux baies, tiges en coup de fouet en relief, boutons dorés, deux lanternes, grand store rouge orangé au nom écrit trois fois, demi-lunes visibles au-dessus, haies de buis taillées en bacs noirs, qui arrêtent (`zone-haie`).
 - **Salon de thé** (`r_ladorinette`) : bois vert pâle, pilastres à filets d'or, denticules, médaillon, deux bannes.
-- **Passage** (`r_passage`) : porche ouvert de 3 m, 5 m de fond, allée claire peinte au bout, nom doré, lanterne, deux buis. On n'y entre pas.
+- **Passage** (`r_porche`) : porche ouvert de 3 m, 5 m de fond, allée claire peinte au bout, nom doré, lanterne, deux buis. On n'y entre pas.
 - **Couture** : pièces espacées et un seul rang (`AEREES`). Au premier jet, douze mannequins serrés par vitrine : un étalage de grand magasin.
 - Au nord, devantures entières ; l'immeuble ne garde son rez-de-chaussée peint que sur les vides de plus de 5,8 m.
 - **Fichiers** : `tools/lieux/commun/boutiques_luxe.py`, `enseignes_luxe.py`, `pieces_luxe.py`. Aucun programme de shader de plus.

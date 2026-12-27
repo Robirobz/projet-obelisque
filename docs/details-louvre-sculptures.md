@@ -7,7 +7,7 @@ Repère du jeu : origine l'obélisque, x vers le Louvre, y vers la Madeleine, en
 | # | Œuvre, auteur, date | Où | Matière, hauteur, pose | Source |
 |---|---|---|---|---|
 | 1 | Louis XIV en Marcus Curtius, le Bernin et Girardon, fonte de 1988 | (1128,4 ; 1,2), cour Napoléon ; regarde le jardin (cap 180°, déduit d'une photo : aile Mollien derrière lui à droite) | plomb sombre ; ≈ 3,6 m sans socle ; cheval cabré sur des flammes, cape au vent | **S** `louis-xiv` |
-| 2 | Quadrige, Bosio, 1828 ; les deux Victoires, Lemot | sur l'arc (959,8 ; 0,8), chevaux **vers le Louvre** (+x) | 3,9 m ; chevaux et char en bronze vert, les deux Victoires des bouts **dorées** | **S** `quadrige` |
+| 2 | Quadrige, Bosio, 1828 ; les deux Victoires, Lemot | sur l'arc (959,8 ; 0,8), chevaux **vers le Louvre** (+x) | 4,25 m au bout du sceptre ; chevaux et char en bronze vert, colliers et Victoires des bouts **dorés** | **M** `quadrige` (T505, `quadrige.py` : le scan, pris du sol, n'avait ni dos ni dessus) |
 | 3 | Huit soldats de l'arc, 1808 (noms plus bas) | attique, au droit des colonnes | marbre, 2,1 à 2,6 m | **S** `soldat-*` |
 | 4 | 86 hommes illustres, 1853-1857 | terrasse du 1er étage, tout autour de la cour Napoléon ; liste, positions et caps : `tools/lieux/commun/hommes_illustres.json` | pierre, **3,15 m** chacun (musée) ; debout, costume d'époque | aucun scan de ces statues ; à leur place, quatre vrais scans d'hommes en costume : **S** `montaigne` (autre statue du n° 64, Maggesi, 1858, Bordeaux), `goethe` et `schiller` (monument de Weimar, Rietschel), `rude` (Dijon) |
 | 5 | Frontons : Richelieu (Duret, « La France distribuant des couronnes »), Sully (Barye et Simart, « Napoléon dominant l'Histoire et les Arts »), Denon (Simart, « Napoléon III entouré… ») | milieu des trois façades de la cour | pierre, haut-relief | M (relief peint, quelques figures en volume) |
@@ -66,6 +66,6 @@ Encore protégés, laissés de côté : Les Fils de Caïn (Landowski, mort en 19
 
 Les œuvres NC et M des deux jardins (tableaux ci-dessus) sont des figures originales de `tools/lieux/commun/figures.py` : corps MakeHuman (CC0) posé d'après photos, draperies, bêtes et roches en pâte, réduites comme les scans et rangées à part, dans `tools/lieux/commun/figures/`. Elles ressemblent par la pose, la taille et la matière, pas trait pour trait. L'Histoire est le miroir de `france-victorieuse`, bouclier compris.
 
-## Crédits à ajouter au README et à l'écran de départ, quand un lieu s'en sert
+## Crédits du README et de l'écran de départ (complets depuis T505)
 
-« Sculptures du Louvre d'après des scans 3D sous licence CC BY 4.0, réduits et modifiés : HoangHiepVu (Louis XIV ; arc du Carrousel, quadrige et soldats), percapto (La Montagne, Les Trois Nymphes, L'Action enchaînée, Hommage à Cézanne), 3Dystopia (La France victorieuse, Faune au chevreau), iceb (Thésée), crlnvl (Retour de chasse), pattarrian (Montaigne). Plan des hommes illustres : Paris 16, Wikimedia Commons, CC BY-SA 4.0. » Liens : `tools/lieux/commun/scans/LICENCES.md`.
+« Sculptures du Louvre d'après des scans 3D sous licence CC BY 4.0, réduits et modifiés : HoangHiepVu (Louis XIV ; arc du Carrousel et ses soldats), percapto (La Montagne, Les Trois Nymphes, L'Action enchaînée, Hommage à Cézanne), 3Dystopia (La France victorieuse, Faune au chevreau), iceb (Thésée), crlnvl (Retour de chasse), pattarrian (Montaigne). Plan des hommes illustres : Paris 16, Wikimedia Commons, CC BY-SA 4.0. » Liens : `tools/lieux/commun/scans/LICENCES.md`.

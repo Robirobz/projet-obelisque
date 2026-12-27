@@ -1,10 +1,12 @@
-"""Les deux palais de l'avenue Winston-Churchill (T490), en volumes à couleurs de sommet : pièces droites (mur percé, colonnade, balustrade, voûte et
-dôme), puis leurs deux façades. Repère de chaque façade : x le long du mur, y vers l'avenue, 0 au nu de la colonnade. Cotes : docs/details-champs.md."""
+"""Palais de l'avenue Winston-Churchill (T490), en volumes à couleurs de sommet : pièces droites (mur percé, colonnade, balustrade, voûte et dôme),
+puis la façade du Petit ; celle du Grand est dans `grand_palais.py`. Repère de chaque façade : x le long du mur, y vers l'avenue, 0 au nu de la colonnade. Cotes : docs/details-champs.md."""
 import math
 
+from zones_outils import VERS_SOLEIL, lin
+
 PIERRE, CLAIRE, SOCLE, OMBRE = (217, 207, 186), (229, 221, 203), (188, 178, 158), (172, 160, 138)
-VITRE, VERRE, FER, ARDOISE, OR = (58, 70, 80), (150, 178, 184), (112, 138, 126), (92, 102, 114), (196, 158, 76)
-MOSAIQUE = ((150, 84, 58), (176, 132, 70), (92, 104, 96), (160, 110, 66))
+VITRE, VERRE, FER, ARDOISE, OR = (58, 70, 80), (142, 158, 152), (124, 146, 122), (92, 102, 114), (196, 158, 76)
+MOSAIQUE = ((168, 128, 96), (184, 154, 104), (128, 134, 122), (176, 142, 104))
 
 
 def mur(R, x0, x1, z0, z1, y=0.0, baies=(), prof=0.6, c=PIERRE, fond=VITRE, croisee=True, nb=8):
@@ -35,7 +37,7 @@ def cotes(R, x0, x1, y0, y1, z0, z1, c=PIERRE):
     for x, s in ((x0, -1), (x1, 1)): R.plan([(x, y0, z0), (x, y1, z0), (x, y1, z1), (x, y0, z1)], c, (s, 0, 0))
 
 
-def colonne(R, x, y, z0, z1, r=0.62, n=8):
+def colonne(R, x, y, z0, z1, r=0.62, n=7):
     """Base, fût un peu galbé, chapiteau ionique (corbeille et tailloir)."""
     R.bloc(x - r * 1.35, y - r * 1.35, x + r * 1.35, y + r * 1.35, z0, z0 + 0.35, CLAIRE, 'hsnoe'); R.prisme(x, y, r, r * 0.86, z0 + 0.35, z1 - 0.85, n, CLAIRE)
     R.prisme(x, y, r * 0.9, r * 1.2, z1 - 0.85, z1 - 0.3, n, PIERRE); R.bloc(x - r * 1.5, y - r * 1.2, x + r * 1.5, y + r * 1.2, z1 - 0.45, z1, CLAIRE, 'bsnoe')
@@ -80,15 +82,21 @@ def dome(R, x, y, r, z0, h, c, n=16, m=6, cotes_=FER, cran=0.12, aplat=1.0):
             if cotes_: d = 0.5 * 2 * math.pi / n * cran; A = lambda s, k: P(i + s * cran * 0.5, k, 0.12); R.plan([A(-1, j), A(1, j), A(1, j + 1), A(-1, j + 1)] if j < m - 1 else [A(-1, j), A(1, j), A(0, j + 1)], cotes_, (math.cos(2 * math.pi * i / n), math.sin(2 * math.pi * i / n), 0.2 + j / m * 3))
 
 
-def verriere(R, x0, x1, y, l, z0, h, pas=8.0, m=8, selon='x', pignons=''):
-    """Berceau de verre et de fer : axe le long de x (ou de y), carreaux d'un ton un peu différent, une ferme à chaque travée."""
+def _verre(R, v):
+    """Un pan de verre qui tourne le dos au soleil ne reçoit que le ciel et virait au bleu franc : le jour de la nef passe au travers."""
+    a = R.v(v[0], v[1]); m = math.sqrt(sum(q * q for q in v)); return VERRE if v[2] < 0.5 * m or a[0] * VERS_SOLEIL[0] + a[1] * VERS_SOLEIL[1] + v[2] * VERS_SOLEIL[2] > 0.05 * m else [q * f for q, f in zip(lin(VERRE), (3.2, 2.2, 1.45))]
+
+
+def verriere(R, x0, x1, y, l, z0, h, pas=8.0, m=8, selon='x', pignons='', cache=0):
+    """Berceau de verre et de fer : axe le long de x (ou de y), carreaux d'un ton un peu différent, une ferme à chaque travée. Les `cache` premiers
+    pans, à l'arrière d'un bâtiment dont on ne fait pas le tour, ne sont pas dessinés."""
     n = max(1, round((x1 - x0) / pas)); p = (x1 - x0) / n
     Q = lambda s, k, e=0.0: ((lambda t: (s, y - (l / 2 + e) * math.cos(t), z0 + (h + e) * math.sin(t)) if selon == 'x' else (y - (l / 2 + e) * math.cos(t), s, z0 + (h + e) * math.sin(t)))(math.pi * k / m))
     for i in range(n):
         a, b = x0 + i * p, x0 + (i + 1) * p
-        for k in range(m):
+        for k in range(cache, m):
             t = math.pi * (k + 0.5) / m; v = (0, -math.cos(t), math.sin(t)) if selon == 'x' else (-math.cos(t), 0, math.sin(t))
-            R.plan([Q(a, k), Q(b, k), Q(b, k + 1), Q(a, k + 1)], VERRE, v, 0.9 + 0.14 * ((i * 3 + k * 5) % 4) / 3); R.plan([Q(a, k, 0.15), Q(a + 0.55, k, 0.15), Q(a + 0.55, k + 1, 0.15), Q(a, k + 1, 0.15)], FER, v)
+            R.plan([Q(a, k), Q(b, k), Q(b, k + 1), Q(a, k + 1)], _verre(R, v), v, 0.9 + 0.14 * ((i * 3 + k * 5) % 4) / 3); R.plan([Q(a, k, 0.15), Q(a + 0.55, k, 0.15), Q(a + 0.55, k + 1, 0.15), Q(a, k + 1, 0.15)], FER, v)
     for s, g in ((x0, 'a'), (x1, 'b')):                                          # verrières des bouts, en éventail
         if g not in pignons: continue
         v = (-1 if g == 'a' else 1, 0, 0) if selon == 'x' else (0, -1 if g == 'a' else 1, 0); c = (s, y, z0) if selon == 'x' else (y, s, z0)
@@ -99,7 +107,7 @@ def aile(R, x0, x1, nb, zs, zc, zt, retrait, frise, solide, corniche=2.3):
     """Aile à colonnade : socle, galerie de `retrait` m derrière les colonnes, mur du fond à hautes baies sous sa frise, entablement, balustrade."""
     l = (x1 - x0) / nb
     mur(R, x0, x1, 0, zs, 0.9, [(x0 + (i + 0.5) * l, 1.5, 0.9, zs - 1.0, False) for i in range(nb)], 0.45, SOCLE); R.bloc(x0, -retrait, x1, 1.05, zs - 0.35, zs, CLAIRE, 'hbn')
-    mur(R, x0, x1, zs, zt, -retrait, [(x0 + (i + 0.5) * l, l * 0.42, zs + 0.8, zs + (zc - zs) * 0.62, True) for i in range(nb)], 0.5, PIERRE)
+    mur(R, x0, x1, zs, zt, -retrait, [(x0 + (i + 0.5) * l, l * 0.42, zs + 0.8, zs + (zc - zs) * 0.62, True) for i in range(nb)], 0.5, PIERRE, nb=5)
     if frise:
         for i in range(nb): a = x0 + i * l; R.plan([(a, -retrait + 0.05, zc - 2.2), (a + l, -retrait + 0.05, zc - 2.2), (a + l, -retrait + 0.05, zc - 0.3), (a, -retrait + 0.05, zc - 0.3)], MOSAIQUE[i % 4], (0, 1, 0))
     for i in range(nb + 1): colonne(R, x0 + i * l, 0.0, zs, zc)
@@ -140,22 +148,3 @@ def petit(R, solide, L=120.6):
     p = perron(R, m - 7.6, m + 7.6, y + 1.5, zs, 14); solide(m, y / 2 - 2.6, 13, y / 2 + 4.1, 'zone-pavillon', H); solide(m, y + 1.5 + p / 2, 7.6, p / 2, 'zone-pavillon', 1.0)
     for s in (-1, 1): R.bloc(m + s * 8.6 - 1.0, y + 1.5, m + s * 8.6 + 1.0, y + 1.5 + p, 0, 1.9, CLAIRE, 'hnoe'); solide(m + s * 8.6, y + 1.5 + p / 2, 1.0, p / 2, 'zone-pavillon', 1.9)
     return p + y + 1.5
-
-
-def grand(R, solide, L=204.0):
-    """Grand Palais, côté avenue : longue colonnade ionique devant sa frise de mosaïque, porche à trois arches, nef de verre et dôme."""
-    m, zs, zc = L / 2, 4.0, 16.2; zt = zc + 2.8
-    for x0, x1 in ((17.0, m - 27.0), (m + 27.0, L - 17.0)): aile(R, x0, x1, 10, zs, zc, zt, 5.0, True, solide, 2.8)
-    for x0, x1 in ((0.0, 17.0), (L - 17.0, L)): pavillon_bout(R, x0, x1, zs, zc - 0.5, zt + 3.4, 3.0, solide, 0, 5.2)
-    # porche : trois arches entre des colonnes jumelées, attique à pots à feu
-    y, H = 9.0, 17.6; X = (-14.0, 0.0, 14.0); mur(R, m - 27, m + 27, zs, H, y, [(m + u, 8.0, zs, 10.6, True) for u in X], 3.4, PIERRE, (66, 74, 76), True, 10); cotes(R, m - 27, m + 27, -6, y, 0, H); R.bloc(m - 27, y - 0.5, m + 27, y + 2.0, 0, zs, SOCLE, 'hnoe')
-    for u in (-21.0, -7.0, 7.0, 21.0):
-        for e in (-1.3, 1.3): colonne(R, m + u + e, y + 1.0, zs, 15.6, 0.72)
-        R.bloc(m + u - 2.6, y, m + u + 2.6, y + 2.1, 15.6, H, PIERRE, 'bnoe'); pot(R, m + u, y + 0.9, H + 2.2, 1.5)
-    entablement(R, m - 27, m + 27, -6, y + 0.9, H, 2.2, 0.9); R.bloc(m - 21, -6, m + 21, y - 1.5, H + 2.2, H + 5.0, PIERRE, 'hsnoe'); R.bloc(m - 21.5, -6, m + 21.5, y - 1.0, H + 5.0, H + 5.5, CLAIRE, 'hbnoe')
-    p = perron(R, m - 21, m + 21, y + 2.0, zs, 18); solide(m, y / 2 - 2.0, 27, y / 2 + 4.0, 'zone-pavillon', H); solide(m, y + 2.0 + p / 2, 21, p / 2, 'zone-pavillon', 1.4)
-    # derrière : murs hauts, nef de verre parallèle à l'avenue, transept vers le porche, dôme à la croisée
-    yn = -50.0; R.bloc(2, yn - 26, L - 2, yn + 26, zt, zt + 3, FER, 'noes')
-    verriere(R, 2, L - 2, yn, 50, zt + 3, 15.0, 9.5, 8, 'x', 'ab'); verriere(R, yn + 8, -8.0, m, 42, zt + 3, 16.0, 9.0, 8, 'y', 'b')
-    R.prisme(m, yn, 21, 20, zt + 13, zt + 19.5, 16, FER); dome(R, m, yn, 20.5, zt + 19.5, 11.5, VERRE, 16, 5, FER, 0.14); R.prisme(m, yn, 2.6, 2.4, zt + 30.6, zt + 33.4, 8, FER); R.prisme(m, yn, 2.8, 0.1, zt + 33.4, zt + 36.4, 8, FER)
-    return p + y + 2.0

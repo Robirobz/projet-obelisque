@@ -28,7 +28,7 @@ BO.BOUTIQUES.update({
     'valombre': B('medailles', 'T', (52, 74, 82), 'valombre', store=(196, 160, 90), cadre=OR), 'avilonne': B('cristal', 'E', (206, 196, 174), 'avilonne', rang0=2, fond='f-faience', store=MARINE, **P_), 'herberine': B('horlogerie', 'T', (206, 196, 174), 'herberine', rang0=1, **P_), 'montclar': B('joaillerie', 'E', (222, 210, 188), 'montclar', store=BLANC, **P_),
     'cadrandor': B('horlogerie', 'T', (150, 116, 62), 'cadrandor', fond='f-noir', store=ECRU, **P_), 'irolie': B('mode', 'T', (62, 62, 64), 'irolie', pieces=('robe2', 'manteau2'), fond='f-blanc', bas=0.12, pierre=True, cadre=ACIER), 'etoile': B('hotel', 'T', NOIR, 'etoile', fond='f-noir', cadre=(60, 58, 60)), 'rolvix': B('horlogerie', 'P', (18, 66, 48), 'rolvix', rang0=2, fond='f-vert', pieces=('ecrins1',), cadre=(176, 140, 76), bas=0.6),
     'gucielli': B('couture', 'P', (176, 168, 152), 'gucielli', fond='f-vert', bas=0.14, pieces=('cape', 'robe-nuit', 'tweed', 'cape2'), pierre=True, cadre=(86, 68, 44)), 'brosch': B('porcelaine', 'T', (232, 226, 212), 'brosch', rang0=1, pierre=True, cadre=NOIR), 'apcoton': B('mode', 'T', (206, 196, 174), 'apcoton', fond='f-orange', pieces=('maille1', 'manteau2'), bas=0.12, pierre=True, cadre=ACIER),
-    'chanterel': B('couture', 'P', NOIR, 'chanterel', fond='f-blanc', bas=0.2, pieces=('tweed', 'robe2', 'cape2'), cadre=(236, 234, 228)), 'diaurel': B('couture', 'E', (212, 210, 206), 'diaurel', fond='f-gris', bas=0.3, pieces=('robe-gris', 'cape2', 'tweed'), cadre=(246, 246, 244)), 'passage': B('hotel', 'T', PIERRE, 'passage', fond='f-passage', porte=None),
+    'chanterel': B('couture', 'P', NOIR, 'chanterel', fond='f-blanc', bas=0.2, pieces=('tweed', 'robe2', 'cape2'), cadre=(236, 234, 228)), 'diaurel': B('couture', 'E', (212, 210, 206), 'diaurel', fond='f-gris', bas=0.3, pieces=('robe-gris', 'cape2', 'tweed'), cadre=(246, 246, 244)), 'porche': B('hotel', 'T', PIERRE, 'porche', fond='f-passage', porte=None),
     'wemperle': B('horlogerie', 'E', (176, 140, 98), 'wemperle', rang0=1, fond='f-noir', store=(96, 26, 32), cadre=(206, 172, 124), bas=0.6), 'ladorinette': B('salonthe', 'P', CELADON, 'ladorinette', cadre=(206, 168, 88), bas=0.55), 'dorelle': B('mode', 'T', NOIR, 'dorelle', 3, fond='f-penderie', pieces=('tailleur1', 'robe3')), 'manivelle': B('bain', 'T', (34, 86, 180), 'manivelle', cadre=(240, 242, 244)),
     'rinelli': B('mode', 'T', NOIR, 'rinelli', 1, fond='f-sable', pieces=('manteau1', 'robe2')), 'boisnoir': B('vide', 'T', (34, 32, 34), pieces=(), fond='f-noir', cadre=(70, 66, 66)), 'duetti': B('mode', 'E', (206, 196, 174), 'duetti', fond='f-plis', bas=0.14, pieces=('costume', 'manteau1', 'tailleur1'), pierre=True, cadre=ACIER), 'laurier': B('homme', 'P', (30, 34, 56), 'laurier', fond='f-lames', pieces=('costume', 'robe-nuit', 'chemise1', 'tailleur1'), store=MARINE, cadre=(176, 136, 70), bas=0.4),
     # place de la Madeleine
@@ -143,13 +143,13 @@ class Devanture(BO.Devanture):
         for a, e in ((s0 + 0.42, m - 0.95), (m + 0.95, s1 - 0.42)): self.banne(a, e, 3.06, 0.95, teinte(c, 0.82), 0.22, 0.2)
         self.bacs(((m - 1.55, m - 1.0), (m + 1.0, m + 1.55)), 0.35, 0.85, solide)
 
-    def r_passage(self, s0, s1, baies, solide):
+    def r_porche(self, s0, s1, baies, solide):
         """T566 : porche ouvert dans la façade, allée claire au fond, nom d'or sur l'arc, deux buis à l'entrée."""
         prof, m, H = 5.0, (s0 + s1) / 2, H_ENTRESOL; w = min(1.5, (s1 - s0) / 2 - 0.2); zs, ray = 3.1, w; q = self.q; p = (212, 202, 182); d0 = 0.05; n = 8; C = [(m - math.cos(math.pi * k / n) * ray, zs + math.sin(math.pi * k / n) * 0.55) for k in range(n + 1)]
         self.pan(s0, m - w, 0, H, d0, p); self.pan(m + w, s1, 0, H, d0, p)
         for (x0, za), (x1, zb) in zip(C, C[1:]): self.E.rel([q(x0, d0, za), q(x1, d0, zb), q(x1, d0, H), q(x0, d0, H)], (*self.n, 0), p); self.E.rel([q(x0, d0, za), q(x1, d0, zb), q(x1, -prof, zb), q(x0, -prof, za)], ((m - (x0 + x1) / 2) * self.t[0], (m - (x0 + x1) / 2) * self.t[1], -1), p, (0.8, 0.8, 0.6, 0.6))
         for x, g in ((m - w, 1), (m + w, -1)): self.E.rel([q(x, d0, 0), q(x, -prof, 0), q(x, -prof, zs), q(x, d0, zs)], (self.t[0] * g, self.t[1] * g, 0), p, (0.9, 0.7, 0.7, 0.9)); self.pan(x - 0.05, x + 0.05, 0.0, zs, d0 + 0.05, teinte(p, 1.08))
-        self.mur(m - w, m + w, 0.0, zs + 0.5, -prof, BO.BOUTIQUES['passage']['fond'], (0.16, 0.84), (0, 1)); self.plat(m - w, m + w, -prof, 0.3, 0.16, (176, 168, 152)); l = min(self.R.prop('passage') * 0.36, 2 * w); self.table(m - l / 2 - 0.1, m + l / 2 + 0.1, 3.72, 4.08, d0 + 0.06, 'passage', l); self.lanterne(m, 2.75, -1.4)
+        self.mur(m - w, m + w, 0.0, zs + 0.5, -prof, BO.BOUTIQUES['porche']['fond'], (0.16, 0.84), (0, 1)); self.plat(m - w, m + w, -prof, 0.3, 0.16, (176, 168, 152)); l = min(self.R.prop('porche') * 0.36, 2 * w); self.table(m - l / 2 - 0.1, m + l / 2 + 0.1, 3.72, 4.08, d0 + 0.06, 'porche', l); self.lanterne(m, 2.75, -1.4)
         self.bacs(((m - w + 0.05, m - 0.5), (m + 0.5, m + w - 0.05)), -0.2, 0.3, solide)
 
     def pierre(self, a, b, z0, z1): self.pan(a, b, z0, z1, 0.0, PIERRE)
@@ -179,7 +179,7 @@ class Lieu(BO.Boutiques):
 
     def rapport(self, cle, a, b):
         """Au sud de la rue, la largeur d'un nom est celle de sa table de pierre, ou de l'arc ; de même au-dessus du porche."""
-        return min(self.prop(cle), 4.1 / 0.5 if cle in self.etroits else 3.0 / 0.36) if cle in self.etroits or cle == 'passage' else super().rapport(cle, a, b)
+        return min(self.prop(cle), 4.1 / 0.5 if cle in self.etroits else 3.0 / 0.36) if cle in self.etroits or cle == 'porche' else super().rapport(cle, a, b)
 
 
 class Rue:

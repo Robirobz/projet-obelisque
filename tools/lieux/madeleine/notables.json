@@ -7,6 +7,6 @@
   {"nom": "Restaurant Lucas-Carton", "x": -66, "y": 490, "rang": 2, "etat": "fait", "piece": "tools/lieux/commun/boutiques_luxe.py r_carafon", "traits": ["devanture de bois verni à glaces, Art nouveau", "angle sud-ouest de la place, au numéro 9", "salon à l'étage"], "sources": ["OpenStreetMap"]},
   {"osm": "n2656051559", "nom": "Kenzo", "x": 75, "y": 496, "rang": 3, "etat": "rien de particulier", "raison": "commerce au pied d'un immeuble ordinaire : enseignes.md (T552, T553)"},
   {"osm": "n9793127612", "nom": "Europa Expérience", "x": 55, "y": 676, "rang": 3, "etat": "rien de particulier", "raison": "rez-de-chaussée vitré d'un immeuble ordinaire du nord de la place"},
-  {"osm": "w1094130100", "nom": "Le Village Royal", "x": -69, "y": 426, "rang": 2, "etat": "fait", "piece": "tools/lieux/commun/boutiques_luxe.py r_passage", "traits": ["porche ouvert dans la façade, au 25 de la rue", "allée piétonne à immeubles clairs bas", "devantures et bacs taillés en enfilade"], "sources": ["https://commons.wikimedia.org/wiki/File:Cité Berryer, Paris 25 May 2017.jpg"]}
+  {"osm": "w1094130100", "nom": "Le Village Royal", "x": -69, "y": 426, "rang": 2, "etat": "fait", "piece": "tools/lieux/commun/boutiques_luxe.py r_porche", "traits": ["porche ouvert dans la façade, au 25 de la rue", "allée piétonne à immeubles clairs bas", "devantures et bacs taillés en enfilade"], "sources": ["https://commons.wikimedia.org/wiki/File:Cité Berryer, Paris 25 May 2017.jpg"]}
  ]
 }

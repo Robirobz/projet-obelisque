@@ -194,7 +194,7 @@ def construire(S):
     def nappe(poly, z, dx=0.0): sol.face([(x, y, z) for x, y in poly], (0, 0, 1), uv=[Fe.uv(x + dx, y) for x, y in poly])
     for (x0, y0, x1, y1, nx, ny, genre, *_), L in zip(FACADES, SUR):             # T566 : derrière les vitrines ; un porche le coupe
         if genre == 'P' or min(abs(nx), abs(ny)) > 1e-3: continue
-        t = [q for q in L if q[2] == 'passage']; lg = math.dist((x0, y0), (x1, y1)); e = lambda s: (x0 + (x1 - x0) * s / lg, y0 + (y1 - y0) * s / lg)
+        t = [q for q in L if q[2] == 'porche']; lg = math.dist((x0, y0), (x1, y1)); e = lambda s: (x0 + (x1 - x0) * s / lg, y0 + (y1 - y0) * s / lg)
         for a, b in (((0, t[0][0] + 0.6), (t[0][1] - 0.6, lg)) if t else ((0, lg),)): FA.fonds(sol, Fe.uv(*FOND_MUR), *e(a), *e(b), nx, ny, *((1.75,) if L else ()))
     def dalle(x0, y0, x1, y1, z):
         """Rectangle de sol. Au-delà de `PLI_Y` la feuille repliée n'a pas |x| < `PLI_X` (c'est la rue, 344 m plus au sud) : sous

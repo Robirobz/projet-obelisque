@@ -31,7 +31,7 @@ for (const l of LIEUX) { l.faces = l.P.mailles.filter(m => /-boutiques-(ombre|so
 const dedans = (c, Q) => Q.every(([x, y]) => { const [s, d] = local(c, x, y); return s > c.a - 0.3 && s < c.b + 0.3 && Math.abs(d) < 3.2; });
 const long = Q => Math.hypot(Q[1][0] - Q[0][0], Q[1][1] - Q[0][1]), haut = Q => Q[3][2] - Q[0][2];
 const noms = (l, c) => l.faces.filter(({ P: Q, U }) => dedans(c, Q) && Q[0][2] > 2.5 && Q[0][2] < 4.2 && haut(Q) > 0.25 && haut(Q) < 0.75 && long(Q) > 1 && Math.abs(U[1][0] - U[0][0]) * 1024 > 30);
-const MUETS = ['boisnoir'], PORCHE = 'passage';
+const MUETS = ['boisnoir'], PORCHE = 'porche';
 
 /** Les maillages d'un lieu ou de la place en objets à lancer de rayons. */
 const scene = ms => { const g = new THREE.Group(); for (const m of ms) { const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(m.att.position.a), 3)); b.setIndex([...m.idx]); g.add(new THREE.Mesh(b, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }))); g.children.at(-1).name = m.nom; } return g; };
