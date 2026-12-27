@@ -61,6 +61,7 @@ LARGE = 5.2                                       # devanture d'un commerce de l
 BLOC, PORTEE = 80.0, (90.0, 200.0)                # T624 : mobilier et relief des devantures en blocs de 80 m le long de la rue, dessinés à 90 m ; celui de la place à 200 m
 BAS_POSES = 125.0                                 # T624 : sous cette cote, les commerces de la rue (22 lignes prêtes) ne sont pas posés : le budget de triangles du lieu est plein
 BAS_DE_RUE = 176.0                                # T624 : sous cette cote, les devantures de la rue sont un maillage à part, dessiné à 200 m : de la place, il ne l'est plus
+COULOIR = 20.0                                    # T661 : demi-largeur de ce qu'un bloc de la rue garde, dans son avant-dernier bloc (m)
 TERRASSE = 6.5                                    # T624 : largeur du trottoir rendu devant la terrasse couverte de la brasserie
 for _cle, (_m, _r, _c, _nom, _g, _plus) in ENSEIGNES.items():
     _f = _plus.get('store') or _c; _clair = _f[0] * 0.3 + _f[1] * 0.59 + _f[2] * 0.11 > 150
@@ -133,8 +134,14 @@ class Clichy(CR.Croisee):
             for e in L: mailles.remove(e)
             return m
         mailles.append(dict(nom=nom + '-volumes', mat='vcFlat', m=fondre('volumes'))); reste = fondre('mobilier', 'boutiques-relief'); y0 = self.p.y0; n = round((SEUIL[0] - y0) / BLOC)
+        def joindre(m, e): k = m.n(); m.idx += [i + k for i in e.idx]; [v.extend(e.a[c]) for c, v in m.a.items()]
+        loin = None
         for k in range(n + 1):
             a, reste = trancher(reste, 'y', y0 + (SEUIL[0] - y0) * (k + 1) / n) if k < n else (reste, None)
+            # T661 : les fronts des rues de côté qu'on voit de la place ont leurs souches et leurs portes à 100 m de l'axe ; celles de
+            # l'avant-dernier bloc de la rue passent au dernier, sans quoi sa boîte, élargie, restait à portée du monument
+            if k == n - 2: g, a = trancher(a, 'x', -COULOIR); a, d = trancher(a, 'x', COULOIR); joindre(g, d); loin = g
+            if k == n - 1 and loin is not None and loin.tri(): joindre(a, loin)
             if a.tri(): mailles.append(dict(nom='%s-mobilier%d' % (nom, k + 1), mat='vcFlat', m=a, portee=PORTEE[k == n]))
         for e in [e for e in mailles if e['nom'].startswith(nom + '-boutiques-')]:
             bas, haut = trancher(e['m'], 'y', BAS_DE_RUE); k = mailles.index(e); mailles[k:k + 1] = [dict(e, m=haut)] + [dict(e, nom=e['nom'] + '-bas', m=bas, portee=PORTEE[1])] * bool(bas.tri())
