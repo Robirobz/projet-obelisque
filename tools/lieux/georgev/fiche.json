@@ -106,10 +106,10 @@
           -18.7
         ],
         [
-          -58,
-          154,
-          -29.0,
-          178.4,
+          -54.948,
+          154.671,
+          -29.148,
+          179.071,
           24.8
         ],
         [
@@ -132,10 +132,10 @@
           -17.5
         ],
         [
-          -62.05,
-          169.92,
-          -27.94,
-          185.42,
+          -59.063,
+          170.708,
+          -28.153,
+          186.208,
           -150.48
         ],
         [
@@ -899,7 +899,8 @@
           ],
           "k": 6
         }
-      }
+      },
+      "sel": 10
     }
   },
   "catalogue": {
@@ -981,10 +982,10 @@
         -18.7
       ],
       [
-        -1631.2,
-        -46.5,
+        -1631.871,
+        -45.048,
         12.2,
-        14.5,
+        12.9,
         24.8
       ],
       [
@@ -1007,10 +1008,10 @@
         -17.5
       ],
       [
-        -1642.67,
-        -47.995,
+        -1643.458,
+        -46.608,
         7.75,
-        17.055,
+        15.455,
         29.52
       ],
       [
@@ -1031,11 +1032,6 @@
     "carte": {
       "noms": [
         [
-          "Avenue des Champs-Élysées",
-          -1570,
-          -3
-        ],
-        [
           "Avenue George-V",
           -1620,
           -52
@@ -1049,8 +1045,7 @@
       "zone-elysees-loin-georgev-volumes",
       "zone-elysees-loin-georgev-boutique-ombre",
       "zone-elysees-loin-georgev-feuilles",
-      "zone-elysees-loin-georgev-sol",
-      "zone-elysees-loin-georgev-etoile-arc-dos"
+      "zone-elysees-loin-georgev-sol"
     ],
     "voile": [
       {
@@ -1090,6 +1085,5 @@
       "repli-feuilles",
       "repli-sol"
     ]
-  },
-  "horsJeu": "raccordé à `elysees` (T686) et à `etoile` (T681) ; s'ouvre avec `elysees`, son parent, encore hors jeu : ôter cette ligne en même temps que la sienne"
+  }
 }

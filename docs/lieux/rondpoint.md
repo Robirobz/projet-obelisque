@@ -49,7 +49,7 @@ Cotes, commerces, œuvres : `docs/details-rondpoint.md`. Enfant de `champs` (por
 1. **`champs` se ferme** au bord ouest : bacs solides à x -600,7 en travers de l'avenue. Il faut les ôter et poser `porte-rondpoint` ; il est plein (59 983 triangles sur 60 000, 39 appels) : retirer d'abord environ 3 000 triangles.
 2. **Vue lointaine** du Rond-Point dans `champs` (`loin-rondpoint`) et de `champs` ici (`repli`, `remplace`) : aucune. `champs-loin` garde 13 sommets dans l'aire (le bord x -606 de ses trottoirs, un coin du Grand Palais lointain vers (-680 ; -110)) : à voir alors.
 3. **Appels de dessin vers la place avec `champs` dessiné à côté** : à mesurer dans la chaîne (plafond 150) ; si c'est trop, `ecran` ou un `sansPlace` au-delà de l'aire.
-4. **Bout ouest** : derrière la haie, l'horizon peint seul tant que `elysees` n'est pas chaîné.
+4. **Bout ouest** : fait par T685 (plus bas).
 5. **Serveur** : `proto` 10, à redéployer à la main à l'ouverture.
 
 ## Limites
@@ -69,8 +69,16 @@ Façades, théâtre et enseignes sans photo ; luminaires des bassins non dessin�
 ## T684, la porte de `champs` prend les promenades (27 déc.), paquet v6
 
 - **`style.porte_large` [-40, 37]** : la boîte de la porte va de y -40 à 37 (elle allait de -14 à 8), le muret du bord est ne reste qu'au-delà, la barrière `porte` (884 triangles) couvre toute la largeur. `gorge` 11 reste la demi-largeur de la chaussée.
-- **Grand Palais** : son emprise est mise à part (`GRAND_PALAIS`, comme Marigny) : les immeubles posés dessus dépassaient l'aile que `champs` dessine (le pan beige vu vers (-640 ; -95), pignons ôtés par T571). L'aile de `champs` s'arrête à x -661 ; l'emprise va jusqu'à x -677 puis tourne au sud : ce bout et le mur de retour ne sont dessinés par personne.
+- **Grand Palais** : son emprise est mise à part (`GRAND_PALAIS`, comme Marigny) : les immeubles posés dessus dépassaient l'aile que `champs` dessine (le pan beige vu vers (-640 ; -95), pignons ôtés par T571). T687 (v7) : `champs` v10 ferme tout le tour de l'emprise (`pan_nu`, `docs/lieux/champs.md`) ; l'image `repli-volumes` le prend en entier (2 870 triangles, 2 155 avant).
 - **Image de `champs` (`repli-volumes`, 2 155 triangles, 1 584 avant)** : tout ce que `champs` dessine à l'ouest de x -606 y est entier (`poser`, `tout`), vu ou non des poses : Marigny et l'aile du Grand Palais, autour desquels on marche. L'éclat clair vu de (-850 ; 40) était trois triangles du toit de Marigny restés seuls (teinte 1,41) ; non regardé à nouveau de près.
 - **Arceau à vélos** en (-605,9 ; -16,4), passé l'ancien bord : pas de dessin, son solide est ôté (`rendre`).
 - **Mesures v6** : 1 884 532 octets, 1 408 515 téléchargés, 49 060 triangles au pire, 34 appels. Vues : 57 à 108 appels, 107 967 à 222 028 triangles.
 - **Reste** : au nord de la chaussée, côté Rond-Point, la promenade est une allée de 3,2 m entre des pelouses (le relevé donne le Carré Marigny comme un parc entier) : on y marche droit, mais sur l'herbe.
+
+## T685, la porte d'`elysees` (27 déc.), paquet v8 (v6 est celui de T684, v7 celui de T687)
+
+- **Porte à x -1000, d'un mur à l'autre de l'avenue** (y -36,7 à 32,9, la largeur de l'aire d'`elysees`, lue dans sa fiche) : chaussée et les deux trottoirs. Une boîte de l'aire va jusqu'à la porte (le plan s'arrêtait à 6 m du bord du cadre : ses cases y sont rendues jouables, sinon arbres et réverbères y restaient sans solide). Le bac à haie qui barrait le bord est ôté ; il en reste 2,3 m contre la façade sud, là où l'aire du Rond-Point est plus large que celle de l'avenue (un ressaut, donc un arrêt : il a son dessin).
+- **`porte-elysees`** (1 300 triangles, x -1000,45) et **`loin-elysees-*`**, six maillages, 3 572 triangles tirés du paquet d'`elysees` (`style.raccord_ouest`, `raccord_loin.py`, clef `vue`) : façades au soleil et dos au soleil, volumes (troncs cuits), vitrines à l'ombre, le rideau de platanes taillés (670 triangles, ceux du vrai), le sol sans sa peinture.
+- **Mesures** (`node test/lieu.mjs`) : 2 072 332 octets (1 548 842 téléchargés), 54 008 triangles au pire, 41 appels : exception bornée à 41 dans `exceptions.mjs` (accord du propriétaire, 27 déc. : 46 au plus pour cette PR). **Il reste 24 820 octets** sous `octetsMax`.
+- **Vues** (une sonde, rendu logiciel, paquet d'avant la fusion de T684) : porte fermée 46 à 55 appels et 71 360 à 81 771 triangles ; ouverte 59 à 63 appels, 98 467 à 103 229 triangles.
+- Ordre de construction : `rondpoint`, `elysees`, `rondpoint` (chacun lit le paquet de l'autre) ; deux tours de suite rendent les mêmes octets. Essai : `t685-raccord.test.mjs`. Détail : `PROGRESS.md`, « T685 ».

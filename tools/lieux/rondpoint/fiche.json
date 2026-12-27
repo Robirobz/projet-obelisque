@@ -2,7 +2,7 @@
   "//": "Brouillon de lieu.py --nouveau : `aire`, `voile`, `coiffes`, `ecran` sont réécrits à chaque construction, sauf ceux que nomme `style.main`.",
   "rang": 20,
   "paquet": {
-    "version": 6,
+    "version": 9,
     "constructeur": "rondpoint",
     "releve": {
       "bbox": [
@@ -259,7 +259,54 @@
       "porte_large": [
         -40.0,
         37.0
-      ]
+      ],
+      "raccord_ouest": {
+        "nom": "elysees",
+        "sol": [
+          465,
+          0
+        ],
+        "vue": {
+          "x": [
+            -996,
+            -960,
+            -900,
+            -820,
+            -720,
+            -612
+          ],
+          "y": [
+            -34,
+            -3,
+            28
+          ],
+          "caps": [
+            -14,
+            0,
+            14
+          ],
+          "pixels": 12,
+          "pres": 20,
+          "plafond": 4000,
+          "sans": [
+            "elysees-peinture",
+            "elysees-boutiques-verre",
+            "du-voisin"
+          ],
+          "fondre": [
+            [
+              "mur-ombre",
+              "mur-dos"
+            ]
+          ],
+          "modeles": [
+            [
+              "platane-loin",
+              "platanes"
+            ]
+          ]
+        }
+      }
     }
   },
   "catalogue": {
@@ -385,6 +432,12 @@
         -1.5,
         9.0,
         38.5
+      ],
+      [
+        -995.25,
+        -1.9,
+        4.75,
+        34.8
       ]
     ],
     "carte": {

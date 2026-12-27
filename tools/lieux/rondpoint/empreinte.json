@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 6,
+  "version": 9,
   "constructeur": "rondpoint",
   "releve": {
    "bbox": [
@@ -257,8 +257,55 @@
    "porte_large": [
     -40.0,
     37.0
-   ]
+   ],
+   "raccord_ouest": {
+    "nom": "elysees",
+    "sol": [
+     465,
+     0
+    ],
+    "vue": {
+     "x": [
+      -996,
+      -960,
+      -900,
+      -820,
+      -720,
+      -612
+     ],
+     "y": [
+      -34,
+      -3,
+      28
+     ],
+     "caps": [
+      -14,
+      0,
+      14
+     ],
+     "pixels": 12,
+     "pres": 20,
+     "plafond": 4000,
+     "sans": [
+      "elysees-peinture",
+      "elysees-boutiques-verre",
+      "du-voisin"
+     ],
+     "fondre": [
+      [
+       "mur-ombre",
+       "mur-dos"
+      ]
+     ],
+     "modeles": [
+      [
+       "platane-loin",
+       "platanes"
+      ]
+     ]
+    }
+   }
   }
  },
- "sha256": "8dc12da982fbce6e7e05dc34374bc1725c4eeaf394c9562e1464a619dd42ab3c"
+ "sha256": "eec5ac4f648132681d54ce1a2774e855d60f99e5d3dde2437d52cb51a2129be3"
 }

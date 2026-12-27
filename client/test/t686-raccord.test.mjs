@@ -1,6 +1,5 @@
 // T686 : de l'avenue basse (`elysees`) à l'avenue haute (`georgev`) et retour, sans rupture : la porte à x -1465 s'ouvre sur toute la
-// largeur (chaussée et deux trottoirs), le rideau de platanes taillés et les dalles grises continuent d'un lieu à l'autre, l'Arc lointain
-// est fait des mêmes triangles des deux côtés. L'essai met les trois lieux de la chaîne au catalogue (`elysees` sans son parent), avec
+// largeur (chaussée et deux trottoirs), le rideau de platanes taillés et les dalles grises continuent d'un lieu à l'autre. L'essai met les trois lieux de la chaîne au catalogue (`elysees` sans son parent), avec
 // leurs vrais paquets, le vrai moteur des zones, le vrai marcheur et la vraie voiture (`t550-conduite.mjs`).
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
@@ -39,7 +38,8 @@ describe('T686, les paquets', () => {
     expect(loin.length).toBeGreaterThanOrEqual(5); expect(repli.length).toBeGreaterThanOrEqual(5);
     for (const m of loin) expect(G.zone.remplace, m.nom).toContain('zone-elysees-' + m.nom);
     expect(G.zone.repli).toEqual(repli.map(m => m.nom));
-    expect(E.zone.remplace).toContain('arc-loin'); expect(G.zone.remplace).toContain('arc-loin');
+    // l'Arc : `elysees` garde la carte peinte de l'horizon, la même que `rondpoint` (T685) ; `georgev` la remplace par les triangles du vrai (T681)
+    expect(E.zone.remplace).not.toContain('arc-loin'); expect(G.zone.remplace).toContain('arc-loin');
   });
   it('rien de bâti ne passe le plan de la porte : ni sol ni façade en double d\'un lieu sur l\'autre', async () => {
     const { e, g } = await lus;
@@ -77,14 +77,6 @@ describe('T686, les paquets', () => {
     const cote = (P, re, x0, x1) => { const S = sommets(P, re).filter(q => q.x > x0 && q.x < x1); return [mini(S.map(q => q.z)), maxi(S.map(q => q.z))]; };
     const a = cote(e, /^elysees-platanes/, PX, PX + 120), b = cote(g, /^georgev-platanes/, PX - 120, PX);
     expect(Math.abs(a[0] - b[0])).toBeLessThan(0.4); expect(Math.abs(a[1] - b[1])).toBeLessThan(0.6); expect(b[0]).toBeGreaterThan(4.2); expect(b[1]).toBeLessThan(16.2);
-  });
-  it('Arc lointain d\'`elysees` : des triangles du vrai, à la taille de celui que `georgev` montre ensuite', async () => {
-    const { e, g, t } = await lus, ici = sommets(e, /^loin-georgev-etoile-arc/), la = sommets(g, /^loin-etoile-arc/), vrai = sommets(t, /^etoile-arc/);
-    const cle = q => [q.x, q.y, q.z].map(v => Math.round(v * 20)).join(' '), V = new Set();
-    for (const q of vrai) for (const dx of [-0.03, 0, 0.03]) for (const dy of [-0.03, 0, 0.03]) for (const dz of [-0.03, 0, 0.03]) V.add(cle({ x: q.x + dx, y: q.y + dy, z: q.z + dz }));
-    expect(ici.length).toBeGreaterThan(150); expect(ici.filter(q => !V.has(cle(q))).length).toBe(0);
-    const a = boite(ici), b = boite(la);
-    expect(Math.abs(a.haut - b.haut)).toBeLessThan(1.5); expect(Math.abs(a.large - b.large)).toBeLessThan(1.5); expect(b.haut).toBeGreaterThan(45);
   });
 });
 

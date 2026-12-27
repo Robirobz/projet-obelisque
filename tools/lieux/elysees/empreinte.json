@@ -845,7 +845,63 @@
     0.04,
     -0.1
    ],
-   "sel": 10,
+   "sel": 100,
+   "repli": {
+    "nom": "rondpoint",
+    "sol": [
+     400,
+     0
+    ],
+    "vue": {
+     "x": [
+      -1003,
+      -1040,
+      -1100,
+      -1180,
+      -1300,
+      -1440
+     ],
+     "y": [
+      -31,
+      -3,
+      25
+     ],
+     "caps": [
+      -14,
+      0,
+      14
+     ],
+     "pixels": 12,
+     "pres": 20,
+     "plafond": 4000,
+     "sans": [
+      "rondpoint-peinture",
+      "rondpoint-eau",
+      "rondpoint-jet",
+      "rondpoint-boutiques-verre",
+      "du-voisin"
+     ],
+     "fondre": [
+      [
+       "mur-ombre",
+       "mur-dos"
+      ]
+     ],
+     "modeles": [
+      [
+       "platane-loin",
+       "platanes"
+      ]
+     ],
+     "k": 6,
+     "k_sol": 6,
+     "sol_plat": true
+    }
+   },
+   "barriere": [
+    -33.7,
+    35.9
+   ],
    "voisin": {
     "nom": "georgev",
     "sol": [
@@ -879,7 +935,7 @@
      ],
      "pixels": 10,
      "pres": 20,
-     "plafond": 3200,
+     "plafond": 3000,
      "sans": [
       "georgev-peinture",
       "georgev-boutiques-verre"
@@ -888,10 +944,6 @@
       [
        "mur-ombre",
        "mur-dos"
-      ],
-      [
-       "etoile-arc",
-       "etoile-arc-dos"
       ]
      ],
      "modeles": [
@@ -899,30 +951,10 @@
        "platane-loin",
        "platanes"
       ]
-     ],
-     "aussi": [
-      {
-       "nom": "etoile",
-       "zone": [
-        -2152,
-        -32,
-        -2098,
-        26
-       ],
-       "sans": [
-        "etoile-mobilier",
-        "etoile-volumes",
-        "etoile-pierre",
-        "etoile-murs",
-        "etoile-platanes",
-        "etoile-peinture"
-       ],
-       "pixels": 0.3
-      }
      ]
     }
    }
   }
  },
- "sha256": "f101562e3a7a1f2a90c6de0a82d0323a53988e8c2cf843a4b0f1dc46b93b4590"
+ "sha256": "4c670b2fcded5274623a4d59f8481ca8a0f3a55484cd2231afda904283304a2b"
 }

@@ -3,7 +3,7 @@
 import './faux-page';
 import { beforeAll, describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { HORS_JEU, LIEUX } from '@shared/lieux';
+import { LIEUX } from '@shared/lieux';
 import { PLACE } from '@shared/zones';
 import { ARC_LOIN } from '../src/decor/notables-loin';
 import { CARTE_N } from '../src/decor/arbres-loin';
@@ -11,7 +11,7 @@ import { CARTE_N } from '../src/decor/arbres-loin';
 let S: THREE.Scene, L: typeof import('../src/lointain');
 const mesh = (nom: string) => S.getObjectByName(nom) as THREE.InstancedMesh;
 const rendre = () => S.onBeforeRender(null as never, S, new THREE.PerspectiveCamera(), null as never, null as never, null as never);
-const ROND = [...LIEUX, ...HORS_JEU].find(z => z.nom === 'rondpoint')!;
+const ROND = LIEUX.find(z => z.nom === 'rondpoint')!;
 /** Dans l'aire du lieu `rondpoint` (boîtes droites [x, y, demi-largeur, demi-hauteur]), à `m` m près. */
 const dansRond = (x: number, y: number, m = 0) => ROND.aire.some(b => Math.abs(x - b[0]) <= b[2] + m && Math.abs(y - b[1]) <= b[3] + m);
 /** Sommets d'un maillage de la ville lointaine dans l'aire du lieu. */

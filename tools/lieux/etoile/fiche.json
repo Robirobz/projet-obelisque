@@ -94,7 +94,7 @@
         [
           123.5,
           223.7,
-          141.5,
+          140.5,
           245.7
         ],
         [
@@ -133,7 +133,7 @@
           150
         ],
         [
-          -142.5,
+          -141.0,
           223.7,
           -124.5,
           245.7,
@@ -822,9 +822,9 @@
       ],
       [
         -2124.7,
-        129.5,
+        129.0,
         11.0,
-        9.0
+        8.5
       ],
       [
         -2191.2,
@@ -862,9 +862,9 @@
       ],
       [
         -2124.7,
-        -136.5,
+        -135.75,
         11.0,
-        9.0
+        8.25
       ],
       [
         -2058.2,
@@ -901,11 +901,6 @@
           "Place de l'Étoile",
           -2085,
           -40
-        ],
-        [
-          "Avenue des Champs-Élysées",
-          -1900,
-          -3
         ]
       ],
       "reperes": []
@@ -928,6 +923,5 @@
       "repli-feuilles",
       "repli-sol"
     ]
-  },
-  "horsJeu": "raccordé à `georgev` (T681) ; s'ouvre avec `elysees`, son ancêtre, encore hors jeu : ôter cette ligne en même temps que la sienne"
+  }
 }
