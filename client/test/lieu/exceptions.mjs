@@ -17,4 +17,8 @@ export const EXCEPTIONS = [
   { zone: 'mathurins', regle: 'catalogue', max: 1, raison: 'porte à 23 m de celle de haussmann : carrefour à plusieurs voisins, l\'affaire du moteur (T582) et du raccord (T591)' },
   // T589, hors du jeu : le carrefour du bout de la rue Tronchet attend le moteur (T582) ; retirer la ligne au raccord (T591)
   { zone: 'vignon', regle: 'catalogue', max: 1, raison: 'porte de la rue des Mathurins à 16 m de celle du boulevard Haussmann' },
+  // T609 (`docs/lieux/rues-liaison.md`, « Décision après T601 ») : un lieu à plusieurs portes peut passer 40 appels au pire endroit, 55 au plus, tant que chaque vue
+  // mesurée à ses portes reste sous 150 appels et 350 000 triangles. La règle additionne les vues lointaines de tous ses voisins, que le jeu ne dessine pas avec leurs lieux
+  { zone: 'madeleine', regle: 'budget-appels', max: 46, raison: '39 maillages et lots du paquet, 7 de l\'annexe du boulevard Malesherbes ; les vues de remplacement de la rue Tronchet (7) et de la rue Royale (8) ne se dessinent pas quand ces rues sont là' },
+  { zone: 'augustin', regle: 'budget-appels', max: 42, raison: '36 du paquet, 6 de l\'annexe du boulevard Malesherbes, dont ses houppiers et ses troncs (2) : sans eux le boulevard lointain était nu' },
 ];

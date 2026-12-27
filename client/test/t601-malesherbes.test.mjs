@@ -45,7 +45,8 @@ describe('T601 : boulevard Malesherbes, de Saint-Augustin à la Madeleine', () =
     const porte = paquet.mailles.find(m => m.nom === 'porte-madeleine'), X = centres(porte).map(q => q[0]);
     const bord = Math.max(...cat.aire.filter(b => !b[4]).map(([x, , hw]) => x + hw));
     expect(bord).toBeCloseTo(-61.5, 1);
-    expect(Math.min(...X)).toBeGreaterThan(bord - 1.2); expect(Math.max(...X)).toBeLessThan(bord);
+    // T609 : sur le bord même de l'aire. Un demi-mètre en deçà (T601), elle se dessinait dans des cases où l'on marche : 257 cases de `marche-corps`
+    expect(Math.min(...X)).toBeGreaterThan(bord - 0.35); expect(Math.max(...X)).toBeLessThan(bord + 0.35);
     // les deux murs qui fermaient le cadre traversaient la place, du pan coupé à l'église : on les voyait surgir à l'ouverture
     const murs = paquet.mailles.filter(m => m.nom.startsWith('malesherbes-murs') || m.nom === 'malesherbes-pierre');
     expect(murs.length).toBeGreaterThan(1);

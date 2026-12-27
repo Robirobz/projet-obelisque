@@ -40,14 +40,14 @@ ER.RUE.update({
     'm-indigo': E('indigo', (30, 36, 84), BLANC, 'main', 0.2, 0.16, 0.2), 'm-bel': E('Maison Bel', (214, 52, 44), BLANC, 'plume'), 'm-mallet': E('jérémie mallet', (232, 228, 220), (30, 30, 32), 'baton', 0.16, 0.18),
     'm-caveneuve': E('La Cave Neuve', (22, 22, 24), BLANC, 'plume'), 'm-vitro': E('CRISTALUNE', (24, 58, 52), OR, 'plume', 0.2, 0.5), 'm-assemble': E('ASSEMBLE', (70, 72, 76), BLANC, 'baton', 0.2, 0.4),
     'm-comete': E('Comète Sushi', (30, 26, 30), BLANC, 'baton', 0.18, 0.2, emb=ER.comete, ce=(226, 40, 130)), 'm-germain': E('Octave Germain', (18, 18, 20), BLANC, 'baton', 0.16, 0.2), 'm-fermiere': E('La Belle Fermière', (63, 107, 53), BLANC, 'main', 0.2, 0.14, 0.15),
-    'm-finchley': E('FINCHLEY', (26, 34, 52), OR, 'plume', 0.18, 0.4), 'm-eve': E('OPTIQUE ÈVE', (238, 238, 234), (26, 26, 28), 'baton', 0.18, 0.3),
+    'm-finchley': E('FINCHLEY', (26, 34, 52), OR, 'plume', 0.18, 0.4), 'm-eve': E("OPTIQUE POMME D'ÈVE", (238, 238, 234), (26, 26, 28), 'baton', 0.18, 0.3),
     # côté nord-est
     'm-faucheval': E('HÔTEL FAUCHEVAL', (24, 22, 24), (226, 150, 170), 'baton', 0.16, 0.5), 'm-voltalis': E('VINVOLT', (28, 30, 34), BLANC, 'baton', 0.18, 0.6), 'm-aircimes': E('AIR CIMES', (238, 236, 232), (181, 18, 27), 'baton', 0.2, 0.3),
     'm-floralie': E('Hôtel Floralie', (32, 40, 48), OR, 'plume'), 'm-basilico': E('Menthella', (40, 44, 40), (236, 228, 204), 'plume'), 'm-mutuelle': E('MUTUELLE', (240, 240, 238), (36, 80, 140), 'baton', 0.2, 0.3, emb=losange, ce=(0, 150, 220)),
     'm-partages': E('bureaux partagés', (222, 226, 228), (30, 60, 110), 'baton', 0.17, 0.18), 'm-francpanier': E('franc panier', (244, 242, 236), (226, 74, 30), 'baton', 0.24, 0.16), 'm-hotel': E('HÔTEL', (24, 24, 26), CREME, 'plume', 0.2, 0.5),
     'm-capeline': E('Capeline', (240, 238, 232), (24, 24, 26), 'plume', 0.18, 0.2), 'm-copie': E('COPIE ÉCLAIR', (214, 36, 40), BLANC, 'baton', 0.22, 0.2), 'm-gerance': E('GÉRANCE', (22, 22, 24), BLANC, 'baton', 0.17, 0.4),
     'm-koali': E('KOALI VOYAGES', (132, 138, 132), (236, 238, 240), 'baton', 0.18, 0.3), 'm-agence': E('AGENCE IMMOBILIÈRE', (206, 196, 174), (120, 96, 50), 'plume', 0.17, 0.3), 'm-tabac': E('TABAC', (40, 30, 28), (236, 64, 52), 'baton', 0.22, 0.4),
-    'm-nacre': E('La Nacre Noire', (20, 20, 22), OR, 'plume'), 'm-roddys': E('RODOLPHE', (226, 220, 206), (26, 26, 28), 'baton', 0.2, 0.3), 'm-cedre': E('Cèdre Royal', (26, 26, 28), BLANC, 'plume'), 'm-comptoir': E('Comptoir du Boulevard', (236, 232, 222), (26, 26, 28), 'plume')})
+    'm-nacre': E('La Nacre Noire', (20, 20, 22), OR, 'plume'), 'm-roddys': E('RODRIGUE PASDELOUP', (226, 220, 206), (26, 26, 28), 'baton', 0.2, 0.3), 'm-cedre': E('Cèdre Royal', (26, 26, 28), BLANC, 'plume'), 'm-comptoir': E('Comptoir du Boulevard', (236, 232, 222), (26, 26, 28), 'plume')})
 
 BO.BOUTIQUES.update({
     'm-tesselia': B('auto', 'P', PIERRE, 'm-tesselia', pierre=True, bas=0.15, cadre=(30, 30, 32)), 'm-samsonnet': B('telephones', 'E', (20, 20, 22), 'm-samsonnet', pierre=True, bas=0.2, cadre=(24, 24, 26)),
