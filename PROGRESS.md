@@ -7707,6 +7707,11 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 
 **Non fait** : étapes 1 à 6 du brief. **Non lancé** : `npm run check -- --lieu`, toute suite de rendu, le vitest entier (GitHub seul). `docs/domaines/performance.md` non lu en entier (aucun maillage changé).
 
+## T682 — `elysees` v9 : rideau de platanes taillés, dalles grises, Païva à corps bas (27 déc. 2026, builder-visual, branche `claude/dazzling-shannon-8m43oy`)
+- Détail et mesures : `docs/lieux/elysees.md`, « T682 ». Fichiers : `tools/lieux/commun/rideau_taille.py` (neuf), `hotel_paiva.py` (réécrit), `sol_rue.py` (`dalles_grises`), `brouillon.py`, `maisons.py` (`fonds_coupes`), `volumes.py` (`_coupes`), `facades.py` (`fonds(haut=)`), fiche et paquet v9, `client/test/t682-rideau.test.mjs`.
+- Chiffres : 53 621 → 49 284 triangles au pire, 29 appels, 1 331 980 octets, textures 19,4 Mio ; feuillage 6 510 → 2 744 triangles ; feuillage à l'écran (calcul) 2,82 → 2,51 écrans sur quatre vues, +0,04 dans l'axe.
+- L'essai échoue sur la v8 (5 sur 5 : part couverte 0,04, faces droites 0,30, feuille à 3,64 m, 30 triangles par arbre, étage à l'alignement) et a trouvé un défaut du premier jet : le signe de l'axe d'un rang changeait d'un arbre à l'autre, 160 bouts de rang au lieu de 30.
+- Non fait ici : `docs/domaines/zones.md` (« Files ») ne cite pas `rideau_taille.py` (consigne : ne pas l'éditer). Aucune suite de rendu. Vitest entier non lancé (GitHub).
 ## T680 — La porte des Champs-Élysées vers le Rond-Point s'ouvre (`champs` v8, `rondpoint` v5 ; 27 déc., builder-visual, branche `claude/dazzling-shannon-8m43oy`)
 
 Une seule porte, `champs` → `rondpoint` à x -600 ; `rondpoint` → `elysees` reste à faire (étude ci-dessus, étape 2). `rondpoint` n'est plus `horsJeu`.

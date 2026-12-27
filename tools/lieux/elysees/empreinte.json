@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 8,
+  "version": 9,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -781,6 +781,40 @@
    "glace": 3.9,
    "arbres_haut": 15.5,
    "rideau": 3.0,
+   "arbres_tailles": {
+    "bas": 5.0,
+    "haut": 14.6,
+    "demi": 2.9
+   },
+   "dalles_grises": {
+    "ton": [
+     198,
+     194,
+     186
+    ],
+    "bandes": [
+     [
+      0.0,
+      0.5,
+      0.88
+     ],
+     [
+      1.0,
+      3.6,
+      0.84
+     ],
+     [
+      6.6,
+      7.4,
+      0.9
+     ],
+     [
+      10.6,
+      13.2,
+      0.84
+     ]
+    ]
+   },
    "rdc_plat": true,
    "bordures_tenues": [
     -12.7,
@@ -807,11 +841,12 @@
     1.8
    ],
    "ombre_chaude": [
-    0.07,
-    0.01,
-    -0.07
-   ]
+    0.13,
+    0.04,
+    -0.1
+   ],
+   "sel": 3
   }
  },
- "sha256": "2fbe1df26f858987f6f41bbe797c34849e7ebf4ad638b68097091e3b80095bfa"
+ "sha256": "4ec7b7f4c770610aaebf5177fcb1e5d4d9792f3eebab36c34d4fcd7e089d3542"
 }
