@@ -7572,3 +7572,11 @@ Résultat dans `docs/lieux/maubeuge.md`. Aucun code de jeu. Méthode : 23 tuiles
 - Panoramax : 1 555 images à moins de 9 m de l'axe (s -50 à 690), une trentaine regardées en planches ; BD TOPO : hauteur et matière par immeuble. Rien commité d'autre que le texte.
 - `details-maubeuge-sud.md` refait, `commerces.md` (devantures vues), `maubeuge.md` (coupes 3 et 4 déplacées sur des mitoyens).
 - Non vérifié : façade de Lorette à portique, immeuble PA00088960, mosaïque et plaques, la plupart des devantures, homonymes (3 noms cherchés seulement). Aucun essai de rendu.
+
+## T650 : positions au-delà de 2 000 m (B913)
+
+- `PORTEE_M` = 3 500 (`shared/proto.ts`) remplace `LOIN` (2 000, `server/index.ts`) et `PORTEE_XY` (1 200, `shared/escalade.ts`, borne trouvée en plus : `lireGrimpe` refusait toute escalade au-delà, côté serveur et page). `ZONES_PROTO` 9 ; `PROTO` inchangé.
+- Regardés, sans borne à relever : instantané et gestes (entiers de longueur variable, `VALEUR_MAX` 1e9), retour des voitures (par zone), `lieu-memoire.ts` (5 000), réserves hors du monde (3 100, 4 000), `cars.ts` (2 000 m comptés depuis la caméra).
+- Compatibilité : ancienne page et serveur neuf, mêmes messages ; page neuve et ancien serveur, les lieux `proto: 9` restent fermés.
+- `t650.test.mjs` : 6 essais, tous rouges avec l'ancien code. `t494.test.mjs` accepte le niveau 8 ou plus.
+- Limite (B925) : le serveur n'admet que les lieux du catalogue avec lequel il a été construit. Rien n'est redéployé.

@@ -28,7 +28,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
 | T581 | (owner, 27 Dec, his photo) `havre`: glass bubble, pit, granite slabs of the cour de Rome | review | builder-visual | `havre.md`, T581; frame time not measured |
 | T627 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places, one after the other): `docs/lieux/maubeuge.md` | doing | orchestrator | Branch `claude/charming-gauss-d1gxvh`. Flat, cars, no Invader, Lariboisière finished, no train |
-| T650 | Server beyond 2,000 m (B913), before `maubeuge2` | doing | builder-gameplay | T627 |
+| T650 | Server beyond 2,000 m (B913): `PORTEE_M` 3,500 (positions, climbs), `ZONES_PROTO` 9; Maubeuge fiches need `proto: 9`. Remains: redeploy the server once the places are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T627 |
 | T651 | `fayette`: fiche, first pack; then volumes, façades, notables, life, link | doing | builder | T627 |
 | T652 | `peletier`, then T653 to T656 `maubeuge1` to `maubeuge4` | todo | builder-visual | T651 |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
@@ -295,6 +295,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B901 | (T570) `caches.py` for other full packs (`champs` done) | todo |
 | B923 | (T632) `fayette` first box must turn 31° from `opera`'s gate; Le Peletier photos missing | todo |
 | B898 | (T569) `brouillon.py`: shop on a wall under 7 m opens a hole (`vides` stale), fixed for `commerces_est` only | todo |
-| B913 | T627: `server/index.ts` clamps positions at 2,000 m (`LOIN`); raise to 3,500 with `ZONES_PROTO` 9 and redeploy before `maubeuge2` opens | todo |
 | B914 | T627: no way to jump to a far place; ask the owner whether a menu "go to" is wanted (2.2 km from `opera`'s gate to the end of rue de Maubeuge) | todo |
 | B921 | (T631) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
+| B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 9 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
