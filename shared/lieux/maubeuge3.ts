@@ -1,0 +1,21 @@
+// Fichier généré par `python3 tools/lieux/lieu.py` depuis tools/lieux/maubeuge3/fiche.json : ne pas modifier à la main.
+import type { ZoneCat } from '../zones';
+
+export const lieu: { rang: number; zone: ZoneCat } = { rang: 22, zone: {
+  nom: "maubeuge3",
+  version: 1,
+  octetsMax: 2097152,
+  fermeture: "barriere",
+  porte: -2,
+  proto: 9,
+  parent: "maubeuge2",
+  sansPlace: 0,
+  x: 1095.8,
+  y: 2220.4,
+  nx: 0.642788,
+  ny: 0.766044,
+  aire: [[1211.18, 2357.905, 7.1, 182.5, -40.0], [1332.168, 2506.37, 10.25, 19.0, -40.0], [1347.656, 2539.063, 7.1, 21.05, -21.7]],
+  carte: {"noms": [["Rue de Maubeuge", 1208, 2355]]},
+  remplace: [],
+  velos: [[1100.56, 2232.22, 2.44], [1102.48, 2234.53, 2.44], [1152.71, 2294.31, 2.35]],
+} };

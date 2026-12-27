@@ -89,7 +89,12 @@ class Croisee(B.Brouillon):
         for u in (-8.4, -2.9, 2.9, 8.4): bloc(u - 0.8, u + 0.8, 0.6, 2.2, 1.2, 12, pierre)
         bloc(-2.2, 2.2, 5.6, 6, 1.2, 8, sombre)
         for u, z in ((-9.6, 14), (0, 18.2), (9.6, 14)): bloc(u - 0.5, u + 0.5, 0.2, 1.2, z, z + 2.6, ombre)
-        bloc(-3, 3, 56, 62, 0, 24, pierre); toit(3, 56, 62, 24, 27, pierre, zinc)
+        if not v.get('chevet'): bloc(-3, 3, 56, 62, 0, 24, pierre); toit(3, 56, 62, 24, 27, pierre, zinc); return
+        # T653 : vu de derrière, un mur aveugle à fronton, et la tour carrée en retrait, au tiers de sa largeur, qui le dépasse d'autant
+        brun = (122, 104, 86); bloc(-18, 18, 56, 58, 0, 16, brun); toit(18, 56, 58, 16, 21, brun, zinc)
+        bloc(-6, 6, 42, 54, 16, 34, brun); toit(6, 42, 54, 34, 37, brun, zinc)
+        for u, w, du, dw in ((0, 54.05, 1, 0), (0, 41.95, 1, 0), (6.05, 48, 0, 1), (-6.05, 48, 0, 1)):
+            face([(u + a * du, w + a * dw, z) for a, z in ((-2.4, 22), (2.4, 22), (2.4, 28), (1.6, 30), (0, 30.8), (-1.6, 30), (-2.4, 28))], sombre)
 
     def v_voisin(self, v):
         """Grand volume que dessine le lieu voisin : ici, son ombre seule (T402)."""

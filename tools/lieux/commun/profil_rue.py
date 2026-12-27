@@ -10,11 +10,11 @@ BORDURETTE_H = 0.07
 ROUE, TRAIT = 0.24, 0.035
 
 
-def tenus(ys, v, mini=6.0):
-    """Tronçons [(ya, yb, x)] où la rive `v` reste droite (moins de 0,3 m d'un mètre au suivant) sur `mini` mètres au moins."""
+def tenus(ys, v, mini=6.0, saut=0.3):
+    """Tronçons [(ya, yb, x)] où la rive `v` reste droite (moins de `saut` m d'un mètre au suivant) sur `mini` mètres au moins."""
     out, i = [], 0
     for k in range(1, len(ys) + 1):
-        if k == len(ys) or abs(v[k] - v[k - 1]) > 0.3 or ys[k] - ys[k - 1] > 1.5:
+        if k == len(ys) or abs(v[k] - v[k - 1]) > saut or ys[k] - ys[k - 1] > 1.5:
             if ys[k - 1] - ys[i] >= mini: out.append((float(ys[i]), float(ys[k - 1]), float(np.median(v[i:k]))))
             i = k
     return out
@@ -29,38 +29,49 @@ def moins(ya, yb, trous, garde):
 
 class Profil:
     def __init__(self, p, q, passages):
-        self.y0, self.y1 = y0, y1 = q['de'], q['a']; pas = float(p.X[1] - p.X[0]); j0 = int(np.argmin(np.abs(p.X))); ys, g, d = [], [], []
+        self.y0, self.y1 = y0, y1 = q['de'], q['a']
+        # T654 : `axe` [[y, x], …], le décalage d'une rue qui s'infléchit ; tout se calcule en x redressé, les traits sont rendus décalés
+        self.axe = q.get('axe'); pas = float(p.X[1] - p.X[0]); j0 = int(np.argmin(np.abs(p.X))); ys, g, d = [], [], []
         for j in np.where((p.Y >= y0) & (p.Y <= y1))[0]:
             r = p.chaussee[j]; a = b = j0
             if not r[j0]: continue
             while a > 0 and r[a - 1]: a -= 1
             while b < len(r) - 1 and r[b + 1]: b += 1
-            ys.append(float(p.Y[j])); g.append(p.X[a] - pas / 2); d.append(p.X[b] + pas / 2)
+            ys.append(float(p.Y[j])); g.append(p.X[a] - pas / 2 - self.ecart(p.Y[j])); d.append(p.X[b] + pas / 2 - self.ecart(p.Y[j]))
         # une rive tenue à plus de 2 m de la médiane est le fond d'une rue de côté ou un refuge, pas la bordure
-        self.p = p; self.G = [k for k in tenus(ys, g) if abs(k[2] - np.median(g)) < 2.0]; self.D = [k for k in tenus(ys, d) if abs(k[2] - np.median(d)) < 2.0]
+        # T654 : redressée, une rive en biais saute d'un pas de la grille
+        saut = 0.3 + pas if self.axe else 0.3; self.p = p; self.G = [k for k in tenus(ys, g, saut=saut) if abs(k[2] - np.median(g)) < 2.0]; self.D = [k for k in tenus(ys, d, saut=saut) if abs(k[2] - np.median(d)) < 2.0]
         self.xd = float(np.median(d)); self.piste, self.bw = q['piste']; self.xa = self.xd - q['bus'][0]; self.b0, self.b1 = q['bus'][1:]; self.voies = []
         for a, b, x in self.G:                                                    # autant de files d'au moins `file` m que la largeur en laisse
             l = self.xa - (x + self.piste + self.bw); n = max(1, int(l / q['file'])); self.voies.append((a, b, [self.xa - l / n * k for k in range(1, n)]))
         self.z0, self.z1 = q.get('zigzag', (0, 0)); self.sel = q.get('sel', 651)
-        self.passages = sorted(y for x, y in passages if -5 < x < 5 and y0 - 6 < y < y1 + 6)
+        self.passages = sorted(y for x, y in passages if -5 < x - self.ecart(y) < 5 and y0 - 6 < y < y1 + 6)
         self.pleins = [(*k, x) for a, b, x in self.G for k in moins(a, b, self.passages, 3.2)]
         self.ouverts = [(*k, (x0 + x1) / 2) for (_, a, x0), (b, _, x1) in zip(self.G, self.G[1:]) if b - a >= 4 for k in moins(a, b, self.passages, 3.2)]
         self.traits, self.bordurettes = [], []; self._piste(); self._files(); self._zigzag()
         r = lambda L: ' '.join('%d-%d:%.2f' % k for k in L)
         print('profil : rive gauche %s ; rive droite %s ; files %s, couloir à %.2f ; carrefours %s ; passages %s ; %d traits, %d bordurettes' % (r(self.G), r(self.D), ' '.join('%d-%d:%s' % (a, b, '/'.join('%.2f' % x for x in xs)) for a, b, xs in self.voies), self.xa, r(self.ouverts), [round(y) for y in self.passages], len(self.traits), len(self.bordurettes) // 4))
 
+    def ecart(self, y): return np.interp(y, [a for a, _ in self.axe], [b for _, b in self.axe]) if self.axe else 0.0
+
     def rive(self, y): return next((x for a, b, x in self.G if a - 8 <= y <= b + 8), self.G[0][2])
 
-    def dans(self, x, y): return self.rive(y) - 0.5 < x < self.xd + 0.5 and self.y0 - 4 < y < self.y1 + 4
+    def dans(self, x, y):
+        x -= self.ecart(y); return self.rive(y) - 0.5 < x < self.xd + 0.5 and self.y0 - 4 < y < self.y1 + 4
 
     def reserve(self, x, y):
         """Pas de voiture garée ici : la piste, le couloir de bus, l'arrêt."""
         if not self.y0 - 6 < y < self.y1 + 6: return False
+        x -= self.ecart(y)
         return x < self.rive(y) + self.piste + self.bw + 0.4 or (x > self.xa - 0.4 and (self.b0 - 6 < y < self.b1 + 6 or self.z0 - 4 < y < self.z1 + 4))
 
     def trait(self, a, b, demi=TRAIT, jaune=False):
         """Un ruban peint, sauf sur un refuge ou un trottoir."""
-        if all(self.p.lire(self.p.chaussee, *k) for k in (a, b)): self.traits.append((a, b, demi, False, jaune))
+        n = max(1, int(abs(b[1] - a[1]) / 4) + 1) if self.axe else 1
+        pts = [(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n) for k in range(n + 1)]
+        pts = [(x + self.ecart(y), y) for x, y in pts] if self.axe else [a, b]
+        for a, b in zip(pts, pts[1:]):
+            if all(self.p.lire(self.p.chaussee, *k) for k in (a, b)): self.traits.append((a, b, demi, False, jaune))
 
     def tirets(self, x, ya, yb, plein, vide, demi, jaune=False):
         y = ya
@@ -81,8 +92,11 @@ class Profil:
         m = self.bw / 2; h = BORDURETTE_H
         for a, b, xg in self.pleins:
             a, b = a + 0.6, b - 0.6; x1, x2 = xg + self.piste, xg + self.piste + self.bw
-            self.bordurettes += [(x2, a, x2, b, 1, 0, h, m), (x1, b, x1, a, -1, 0, h, m), (x2, b, x1, b, 0, 1, h, 0.01), (x1, a, x2, a, 0, -1, h, 0.01)]
-            self.trait((x2 + 0.14, a), (x2 + 0.14, b), 0.06)                          # la ligne blanche qui la double, côté voitures
+            # T654 : largeur de bordurette nulle, un couloir sans séparateur, bordé de tirets
+            if not self.bw: self.tirets(x2, a, b, 3.0, 1.33, 0.06)
+            else:
+                self.bordurettes += [(x2, a, x2, b, 1, 0, h, m), (x1, b, x1, a, -1, 0, h, m), (x2, b, x1, b, 0, 1, h, 0.01), (x1, a, x2, a, 0, -1, h, 0.01)]
+                self.trait((x2 + 0.14, a), (x2 + 0.14, b), 0.06)                      # la ligne blanche qui la double, côté voitures
             if b - a > 9:
                 for y in ([b - 2.5] if b - a < 70 else [b - 2.5, (a + b) / 2]): self.picto(xg + self.piste / 2, y)
         for a, b, xg in self.ouverts:
@@ -108,7 +122,7 @@ class Profil:
     def user(self, Fe, ch):
         """Usure peinte dans la feuille de sol : la piste refaite plus sombre, des reprises de tranchées à bords francs le long et en
         travers, un film gras au centre des files avant chaque passage et à l'arrêt de bus."""
-        x, y = Fe.x, Fe.y; xg = np.vectorize(self.rive)(y[:, :1]) if y.shape[1] > 1 and (y == y[:, :1]).all() else np.vectorize(self.rive)(y)
+        x, y = Fe.x - self.ecart(Fe.y), Fe.y; xg = np.vectorize(self.rive)(y[:, :1]) if y.shape[1] > 1 and (y == y[:, :1]).all() else np.vectorize(self.rive)(y)
         ici = ch & (y > self.y0 - 2) & (y < self.y1 + 8) & (x > xg - 0.3) & (x < self.xd + 0.3); f = np.ones(x.shape); r = np.random.RandomState(self.sel)
         gauche = float(max(k[2] for k in self.G)) + self.piste + self.bw; f[x < xg + self.piste] = 0.9; tons = (0.87, 0.91, 0.94, 1.06, 1.09)
         for _ in range(int((self.y1 - self.y0) / 16)):

@@ -7594,3 +7594,14 @@ Détail et mesures : `docs/lieux/peletier.md`. Genre de volume neuf `eglise_loin
 ## T651, étape 3 : rue La Fayette, façades et commerces (27 déc., paquet `fayette` v3)
 
 Détail et mesures : `docs/lieux/fayette.md`. Neuf : `tools/lieux/commun/commerces_fiche.py` (clef `style.boutiques` : les commerces d'un lieu décrits dans sa fiche, inscrits dans `BOUTIQUES` et `RUE` le temps de la construction ; rien pour les lieux sans cette clef), option `voisines_distinctes` du brouillon. `fronts_par_immeuble` et `etages` règlent B942 ; B943 reste. Paquet : 1 446 388 octets (+266 696), 27 679 triangles au pire (+9 479), 25 appels (+4), 19,3 Mio (+2,6). `t651-commerces.test.mjs` : 5 essais ; sans `commerces`, `boutiques` ni `voisines_distinctes` dans la fiche, 4 échouent (le cinquième, « aucun vrai nom », passe alors à vide). Huit noms cherchés sur le web, un changé. Non lancés : vitest entier, suites de rendu.
+## T653 : début de la rue de Maubeuge, fiche et premier paquet (27 déc., branche `claude/charming-gauss-d1gxvh`)
+
+Lieu `maubeuge1`, hors jeu (`docs/lieux/maubeuge1.md`). `croisee.py` : option `chevet` de `eglise_loin` (paquet `peletier` non rebâti, inchangé par défaut). `lieu.mjs maubeuge1 --neuf` OK : 1 199 404 octets, 32 282 triangles, 23 appels, 16,5 Mio. Église non reconnue sur les vues. Suite de rendu et vitest entier non lancés.
+
+## T654, `maubeuge2`, fiche et premier paquet
+
+Détail et mesures : `docs/lieux/maubeuge2.md`.
+
+## T655 : lieu maubeuge3, fiche et premier paquet (27 déc.)
+
+Histoire et mesures : `docs/lieux/maubeuge3.md`. Aucun outil commun modifié. Hors jeu jusqu'au raccord avec `maubeuge2`.
