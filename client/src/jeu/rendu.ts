@@ -56,6 +56,7 @@ import { BAR } from '@shared/concert';
 import { poseGlisse, poseScooter, renderNoel, scooterEnBoucle, vueS } from './noel';
 import { DEBUT_RUE, distantes, glisses, maTrott, poseMaTrott, poseTrottDe, trotts } from './trottinette';
 import { G_CROSS, G_MOTO, G_SCOOTER, GENRES } from '@shared/montures';
+import { cadrerZones } from '../zones/zones';
 import { M_ROULE, poidsTrott } from '@shared/trottinette';
 import { BEQUILLE, buildTrottinettes } from './trottinettes';
 import { poseLever } from './vie-zones';
@@ -392,5 +393,6 @@ export function render(alpha: number, dt: number): void {
   if (enNoel()) { imagePatinoire(nowMs / 1000); majNoel(nowMs / 1000, camera); }
   // T263 : rien ne cache le joueur (decor/devant.ts) ; caméra posée et tournée, juste avant le tracé
   regarderDevant(camera, dt, renderer.domElement.width, renderer.domElement.height); jumeler(renderer, camera, scene);
+  cadrerZones();   // T706 : après la caméra, juste avant le tracé
   renderer.render(scene, camera);
 }

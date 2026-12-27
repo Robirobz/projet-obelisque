@@ -71,6 +71,9 @@ export interface ZoneCat {
   horizon?: string[];
   /** T381 : maillages de ce paquet montrés seulement quand la zone parente ne l'est pas (sa vue lointaine, qui ferme la rue). */
   repli?: string[];
+  /** T706 : demi-largeur (m) autour de l'axe de la porte (une rue droite) hors de laquelle, d'un lieu voisin, les immeubles cachent tout ce que
+   *  `repli` montre à l'autre bout : il n'est alors pas dessiné. */
+  axe?: number;
   /** Pièces du lointain de la place cachées tant que la zone est montrée (noms de maillages). T381 : ou du paquet de la zone parente
    *  (`zone-<parent>-<maille>`). */
   remplace: string[];
