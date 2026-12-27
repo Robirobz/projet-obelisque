@@ -7443,7 +7443,7 @@ Base f5c92acf. Règles : `decor.md` (T506, deux entrées), `moteur.md` (« No pi
 ### Fusion avec T572 (PR 266, 27 déc.)
 
 - `envahit` garde les deux règles : un long mur `zone-` longé du même côté ne compte pas (T506), un palais (`zone-palais`) ne compte que si la caméra est dedans (T572). Le bras raccourci ne joue, hors des lieux à pied, que contre un palais : quai, Rivoli, Rohan et galerie gardent leur caméra.
-- Mesuré à la vraie caméra (`lieu/cadre.mjs`), poses où tout l'avant-plan s'ouvre : quai y -158 et -159, caps 0 et 180, 0 sur 522 (toutes sans T506) ; grille de Rivoli y 168 à 170, cap 0, 1 sur 279 (toutes sans T506) ; galerie (200 ; 190,5) et passage de l'Horloge (1322 ; 36 ; 7), aucune ; à moins de 4 m d'un palais des Champs-Élysées, 74 sur 11 424, contre 352 sans T572.
+- Mesuré à la vraie caméra (`lieu/cadre.mjs`), poses où tout l'avant-plan s'ouvre : quai y -158 et -159, caps 0 et 180, 0 sur 522 (toutes sans T506) ; grille de Rivoli y 168 à 170, cap 0, 1 sur 279 (toutes sans T506) ; galerie (200 ; 190,5) et passage de l'Horloge (1322 ; 36 ; 7), aucune ; à moins de 4 m d'un palais des Champs-Élysées, 74 sur 11 424, contre 353 sans T572.
 - Essai : `client/test/t506-t572.test.mjs`, avec témoins. Vues du jeu regardées en rendu logiciel.
 - Vu en passant, pas dû à la fusion : dos à moins d'un mètre d'un palais, la caméra passe au-dessus du joueur, qui sort de l'image ; bras de moins de 1 m pour 679 poses sur 7 664 à moins de 4 m d'un palais (B888).
 

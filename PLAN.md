@@ -212,7 +212,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B866 | (T563) Parent and child packs read each other: a new version needs a copy first | todo |
 | B867 | (T563) Racks show before bikes behind a barrier | todo |
 | B865 | (T561) `champs`, then: four garden pavilions, Jean Moulin (1,027 triangles left); tulips and `Salon` only if the owner agrees | todo |
-| B888 | (T506, T572) `champs`: back within 1 m of a palace wall, the camera is over his head and he leaves the picture (-385 ; -168 ; 0) | todo |
+| B888 | (T572) `champs`: back against a palace, he leaves the picture (-385 ; -168 ; 0) | todo |
 | B904 | (T572) `champs`: climb the palace steps (flat world: raised floor or gesture) | todo |
 | B874 | (T505) Arbre devant la caméra : le tronc s'ouvre, la couronne reste (`devant.ts`) | todo |
 | B876 | `louvre.md` | todo |
@@ -258,7 +258,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B378 | Carried things in a hug or a hold (T158): they fade out for both people instead of being avoided; make the partner's hands land on the backpack (the hug's trunk template of `calin.ts` grown by the bag) so the bag can stay |
 | B379 | Patterns and carried things on the ten fallback profiles (T158: pack bodies only; without the pack nobody has a pattern or an object, nor the player his jersey) |
 | B382 | Multiplayer server: joining and leaving in a loop starves it (each entry replays up to 406 messages; at 189 entries/s from one address an honest phone gets 1.6 snapshots/s instead of 15; memory stays flat and it recovers when the script stops). Fix: a cadence on `bonjour` in `server/prises.ts`, or send the knocked props as one message | T156 review, 24 Dec |
-| B383 | Multiplayer server: the 24 h traffic guard (`server/garde.ts`) also counts HTTP answers, so a loop of plain `GET /health` can lock players out for 24 h. Fix: count sockets only. The month (5 GB) is not held by it: 500 MB a day is 15 GB a month; `TRAFIC_PLEIN` can be lowered in Render without code | T156 review, 24 Dec |
+| B383 | Multiplayer server: the 24 h traffic guard (`server/garde.ts`) also counts HTTP answers, so a loop of plain `GET /health` can lock players out for 24 h. Fix: count sockets only. 500 MB a day is 15 GB a month, over the 5 GB: `TRAFIC_PLEIN` can be lowered in Render without code | T156 review, 24 Dec |
 | B627 | T316: reserve passers-by of a zone and seated people who saw a blow do not step away | later |
 | B664 | A person who talks, at the 14/16 m body swap: a hand moves up to 11 cm in the swap frame at some instants of the talk loop (same on the base without T304; bench, two people) | later |
 | B690 | T350: zone passers-by given loop 4 (`vie-zones.ts`) keep one frozen image beyond 14 m: give them a turn of talk |
