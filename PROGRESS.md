@@ -7578,3 +7578,11 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - `vendome-v2` : 866 076 octets, 25 686 triangles, 10 maillages, 15,6 Mio de textures (v1 : 809 360, 20 522, 9, 16,0).
 - Contrôle `lieu.mjs vendome` : la barrière de porte existe ; `marche-mur-invisible` passé de 464 cases (premier jet de l'étape) à 3 en ramenant l'aire à 0,3 m des murs et en allongeant les boîtes des pans coupés ; reste 3 cases à l'angle nord-ouest (exception, B933).
 - Non fait, non vérifié : aucun essai de rendu ni vitest entier ; vues regardées en rendu logiciel seulement ; l'essai n'a pas été montré en échec sur le paquet v1.
+
+## T659 : place Vendôme, façades, vitrines et enseignes (27 déc.)
+
+- `tools/lieux/commun/vendome_decor.py` (neuf) : pièces peintes dans la moitié basse de l'atlas des murs (fonds d'arcade par métier, refends fins, enseignes, chapiteau, agrafe, fer, œil-de-bœuf, tympan, plaque) et liste des commerces aux noms inventés ; `vendome.py` : `Ordonnance` (gain chaud des matières `z-mur*`, `tasser`), `arcades`, `vitrage`, `attribuer`. Détail et limites : `docs/lieux/vendome.md`.
+- `vendome-v3` : 836 396 octets, 621 316 téléchargés, 28 404 triangles, 10 maillages, 15,6 Mio de textures (v2 : 866 076, 643 637, 25 686, 10, 15,6).
+- Essayé et retiré : renfoncement de 1,5, 0,75 et 0,5 m sous les arcades des rues (`marche-mur-invisible` : 142, 127 et 22 cases ; en reculant le mur de fond, le brouillon pose des barrières basses devant les arcades).
+- Essais : `t659-vendome` (3 échecs sur 4 sur `vendome-v2`) ; `t658-vendome` : le tympan peint n'est plus compté comme un mur, le budget passe à `t659`.
+- Noms : dix cherchés sur le web (aucun commerce trouvé), quatre changés ; les autres non cherchés.

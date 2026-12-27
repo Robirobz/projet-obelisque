@@ -19,7 +19,7 @@ function front(x, y) {
 }
 beforeAll(async () => {
   L = await charger('vendome'); F = O.fronts; S = [];
-  for (const m of L.paquet.mailles) { const p = m.att.position.a; for (let i = 0; i < p.length; i += 3) { const [x, y] = lieu(p[i], -p[i + 2]); S.push([x, y, p[i + 1], m.nom]); } }
+  for (const m of L.paquet.mailles) { const p = m.att.position.a, t = m.att.uv?.a; for (let i = 0; i < p.length; i += 3) { const [x, y] = lieu(p[i], -p[i + 2]); S.push([x, y, p[i + 1], m.nom, !!t && t[i / 3 * 2] * 23 > 11.55 && t[i / 3 * 2 + 1] * 46 < 2.5]); } }
 }, 60_000);
 
 it('dix fronts font le tour de l\'octogone, au pas d\'une travée de 3,9 à 4,4 m', () => {
@@ -34,10 +34,11 @@ it('chaque front porte son compte d\'arcades : deux sommets de traverse d\'entre
   expect(n).toEqual(F.map(f => 2 * TRAVEES[f[4]]));
 });
 it('une seule corniche à l\'égout mesuré, aucun mur au-dessus de la frise', () => {
+  // T659 : le tympan des frontons est une pièce peinte de l'atlas des murs (vendome_decor.py, `TYMPAN`), au-dessus de la corniche : il n'est pas un mur
   const haut = F.map(() => 0), corniche = F.map(() => 0);
-  for (const [x, y, z, nom] of S) {
+  for (const [x, y, z, nom, tympan] of S) {
     const [k, , p, bout] = front(x, y); if (k < 0 || p > 0.05 || p < -1.4 || bout < 0.3) continue;
-    if (nom.startsWith('vendome-murs')) haut[k] = Math.max(haut[k], z);
+    if (nom.startsWith('vendome-murs') && !tympan) haut[k] = Math.max(haut[k], z);
     if (Math.abs(z - EGOUT) < 0.02) corniche[k]++;
   }
   for (const k of F.keys()) { expect(haut[k]).toBeGreaterThan(FRISE - 0.05); expect(haut[k]).toBeLessThan(FRISE + 0.05); expect(corniche[k]).toBeGreaterThanOrEqual(4); }
@@ -60,9 +61,7 @@ it('une voie de 6 m sans aucun solide passe de chaque côté de la colonne, d\'u
     expect(libre).toBe(true);
   }
 });
-it('la barrière de la porte est bâtie, et le paquet laisse le budget des étapes suivantes', () => {
-  const tri = L.paquet.mailles.reduce((n, m) => n + m.idx.length / 3, 0);
+// le budget laissé aux étapes suivantes est tenu par l'essai de la dernière étape faite (t659-vendome)
+it('la barrière de la porte est bâtie', () => {
   expect(L.paquet.mailles.find(m => m.nom === 'porte').idx.length).toBeGreaterThan(0);
-  expect(fs.statSync(new URL(`../public/zones/vendome-v${L.cat.version}.txt`, import.meta.url)).size).toBeLessThanOrEqual(1_000_000);
-  expect(tri).toBeLessThanOrEqual(26_000); expect(L.paquet.mailles.length).toBeLessThanOrEqual(12);
 });

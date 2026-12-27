@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 2,
+  "version": 3,
   "constructeur": "vendome",
   "releve": {
    "bbox": [
@@ -115,6 +115,16 @@
     ]
    ],
    "ordonnance": {
+    "hotel": [
+     3,
+     16,
+     22
+    ],
+    "chancellerie": [
+     3,
+     11,
+     15
+    ],
     "centre": [
      -0.8,
      225.0
@@ -227,5 +237,5 @@
    ]
   }
  },
- "sha256": "3a92ec8f71e56f4e6479a70862a62f027734737434eda1c789fc0f73516d7603"
+ "sha256": "8b8e5d2632f4c7e7d4556ee850c7f23530504f98a2365866c29fc8994080cb2c"
 }
