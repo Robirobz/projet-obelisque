@@ -9,7 +9,7 @@ Rue au cap 124,7° jusqu'au carrefour, rue Saint-Lazare, cour du Havre, cour de 
 - **Gare** : 213 m. Centre 16,1 m, 15 travées cintrées sur trois niveaux, avancé de 1,25 m ; pavillons 24,2 m, comble brisé, fronton. **Décision** : le pavillon de l'est relevé va de x -35 à 25 (milieu -5) ; il est dessiné de -24 à 25 pour que son horloge tombe dans l'axe de la rue, comme demandé ; celui de l'ouest a la même largeur ; deux corps de liaison de 20 m prennent le reste. Cadran de 4,2 m de diamètre, à l'estime (lisible du fond de la rue).
 - **Hôtel** : sept niveaux, façades de l'atlas, angles vifs (arrondis de 4 m en vrai). **Passerelle** de fer, dessous à 7 m (à l'estime).
 - **Lycée** : front bas de 17,4 m, y 15 à 79. **Passage couvert** : arche de 5,4 m à (y 106), on entre de 7 m ; fermé au fond.
-- **Lentille** : calotte de 15,9 × 4 m à vingt méridiens, dessin original. **Sculptures des deux cours** : depuis T453, les deux vraies œuvres, encore protégées, à (6,7 ; 181) et (-164,5 ; 172) (plus bas).
+- **Lentille** : calotte de 15,9 × 4 m à vingt méridiens, dessin original (remplacée par la bulle de T581). **Sculptures des deux cours** : depuis T453, les deux vraies œuvres, encore protégées, à (6,7 ; 181) et (-164,5 ; 172) (plus bas).
 - **Bouts de vue** : barrières basses de ville (croisillons, 1 m), autocars arrêtés derrière (rue Saint-Lazare des deux côtés, rue d'Amsterdam) ; façades nues au bord du cadre. Aucun bac planté, aucun arbre.
 - **Vers le sud** : dessiné par le boulevard depuis T402.
 - **Mobilier** : bouches et passages du relevé, six abris, mâts des cours du relevé, ceux des rues à l'estime, 40 voitures garées, dont une file dans la voie privée (sans lumineux de taxi : la flotte n'en a pas).
@@ -105,3 +105,25 @@ Paquet v12.
 - **Abribus** : le dos est la glace des vitrines, déjà chargée ; c'était un panneau gris plein.
 - Pignons taillés (`tronchet.md`, T571). « Croquignole » remplace l'ancien nom de l'enseigne aux beignets.
 - **Mesuré** (`lieu.mjs`) : 1 793 780 octets, 59 561 triangles au pire (439 libres), 35 appels, 19,9 Mio.
+
+## T581, la bulle de verre et le parvis de la cour de Rome (27 déc.)
+
+Paquet v13. **Mots du propriétaire** : « Voici une photo que je viens de prendre d'un bout de la place saint lazare. Inspire-t'en pour améliorer la qualité du graphisme de cet endroit. »
+
+- **Décision** : le dôme de T387 évitait exprès l'ouvrage réel. Le propriétaire demande maintenant de s'inspirer de sa photo : dessin original par le code (`bulle.py`) qui en reprend les traits, pas un relevé ; aucun fichier de tiers. La photo montre des passants : elle n'est ni dans Git ni dans une texture. À revoir si le jeu devient commercial, comme les deux œuvres.
+- **Bulle** : 19,2 × 14,4 m, 4,2 m de haut (à l'estime, d'après la photo ; l'ancienne calotte faisait 15,9 m). Deux familles d'arcs d'acier sombre qui se croisent en biais. Verre clair en bas, ciel pâle en haut, un ton par vitre : c'est une image de la bulle vue d'en haut, pas un vrai reflet, il ne suit pas la caméra. Bande d'acier et cercle de métal plat au lieu du socle de 45 cm.
+- **Trémie** : le sol est percé (`percer`), une pente sombre descend de 4,9 m vers la gare. À moins de 34 m s'y ajoutent les marches, deux escaliers mécaniques, les rampes à main courante noire et la tranche des arcs (`inst` à portée, 752 triangles). On n'y entre pas : 28 boîtes suivent l'ellipse. En vrai on y descend ; ici aucune ouverture n'est dessinée dans le verre.
+- **Dallage** : une nappe transparente à 1,2 cm du sol, rien que des noirs et des bruns, qui prend donc l'ombre et la lumière du sol. Rangs inégaux, joints décalés, quelques dalles rosées ; la grille du shader est éteinte dessous (masque d'enrobé). Le sol n'est pas mouillé comme sur la photo : le temps du jeu est l'été.
+- **Aussi** : deux corbeilles de fil au cercle jaune (vues à moins de 24 m), « HÔTEL VALDORAINE » (nom inventé) en lettres d'or sur l'immeuble d'en face.
+- **Pièges.** Une nappe à deux faces dessine ses dos d'abord : le dallage est tourné vers le bas pour passer avant tout verre, et `marche-eau` (contrôle) ne prend plus une nappe tournée vers le bas pour de l'eau. La bulle est un maillage à part (`ordre` 1) : versée dans `-verre`, les portes de la gare cachaient ses arcs du fond. Un arc lit un seul point de l'image, il n'a donc pas de niveau flou. L'atlas des façades doit rester celui de `haussmann` octet pour octet (`t402-raccord`).
+- **Payé par** : dernier étage de la gare à fleur de mur (centre et ailes), une souche par immeuble (`souches_une` 1,5), vue de retour du boulevard allégée (`repli.pixels` 400 à 900), roues des autocars à six pans.
+- **Relevé** : retéléchargé le 27 décembre ; `havre` v12 rebâti sans rien changer est identique à l'octet. `haussmann` rebâti sur ce paquet ne changeait que par la découpe du sol lointain (et l'atlas, remis depuis) : non livré, il reste en v16, `tronchet` en v17.
+
+| | Octets | Triangles au pire | Appels | Mio de textures |
+|---|---|---|---|---|
+| v12 | 1 793 780 | 59 561 | 35 | 19,9 |
+| v13 | 1 985 824 | 59 806 | 38 | 21,2 |
+
+Vue entière à la pose de la photo, (-297,0 ; 1134,7) cap -62,3 : 63 appels et 111 752 triangles (57 et 108 663 avant). Essais : `t581-bulle.test.mjs` (cinq cas, tous échouent sur v12).
+
+**Limites.** 194 triangles et 111 Ko libres : le prochain ajout doit en ôter. Dos au verre, la caméra passe dans la bulle : léger voile et arcs devant l'image. Combles à lucarnes rondes et balcons de la photo non faits (B909). Temps d'image non mesuré (deux couches de verre et le dallage couvrent beaucoup d'écran), rien sur iPhone, jamais de nuit.
