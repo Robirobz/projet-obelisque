@@ -46,9 +46,9 @@ A zone with a `parent` opens from inside it; `liens` adds gates to other zones (
 ## Traps (each came back on a real place; symptom: rule)
 
 **Draw calls and pack room**
-- Looking back at the square read 148 calls: measure it from the far end and mid-zone on the first build; declare `ecran` if walled.
+- Looking back at the square: measure it from the far end and mid-zone on the first build; declare `ecran` if walled.
 - A 280 m mesh behind the camera was drawn: cut baked meshes and lots into blocks (`trancher`, `couper`).
-- Later passes found the pack full (59,260 triangles; 2,008,316 bytes): leave room at the first build. Cheap savings: ground luminance and tint in steps of 3 (290 and 120 kB), foliage vertices at 1/64 m, `plans` storage.
+- Later passes found the pack full: leave room at the first build. Cheap savings: ground luminance and tint in steps of 3 (290 and 120 kB), foliage vertices at 1/64 m, `plans` storage.
 
 **Hand-over at the gate**
 - Far street and temple changed shape and colour at opening: far (hub) and near share one plan and one baked light; compare screen colours closed against open at the same pose.
@@ -61,17 +61,17 @@ A zone with a `parent` opens from inside it; `liens` adds gates to other zones (
 
 **Solids and what is drawn**
 - Water walked on (4,076 cells), hedges crossed: turned boxes follow the drawn outline, every segment has one, short ones too.
-- 340 invisible stops: walk the whole perimeter by script (flood fill): something drawn within 1.2 m of every stop, nothing drawn at 0.5 or 1 m height in a walkable cell.
-- "Invisible wall": a reviewer had teleported: walk.
+- 340 invisible stops: walk (never teleport) the whole perimeter by script (flood fill): something drawn within 1.2 m of every stop, nothing drawn at 0.5 or 1 m height in a walkable cell.
 
 **Trees and trunks**
-- Tree pictures seen from below made a black ceiling: pack trunks on `bois-arbre`, smooth normals, clipped leaf curtains.
+- Tree pictures from below, a black ceiling: pack trunks on `bois-arbre`, smooth normals, clipped leaf curtains.
 - The square's wood shader stretches a model above 3 m towards chestnut crowns: compute heights backwards (`vers_modele`); non-trees stay under 2.9 m; `uEcHaut` fades the bark at the fork.
-- Bark took three tries: hard-edged plates and long unbroken fissures; random tones per vertex smear, stacked courses read as scales.
+- Bark: hard-edged plates and long unbroken fissures; random tones per vertex smear, stacked courses read as scales.
 
 **Buildings, sculpture, furniture**
 - Bright dots under a dissolved wall (`DEVANT.ras`): start walls 1.6 cm up.
 - Flat dark shop fronts: real recesses (0.3 to 0.45 m), frames in relief (9 cm), cut-out bays with glazing on a second panel.
+- Beige plates on upper floors: no gable over façades (`pignons.py`).
 - Statues like chess pieces, flowers like cones: 1,000 smooth triangles, a baked core for far off (`statues_carrousel.py`); flowers as cut-out cards.
 
 **Ground, colour, shade**
@@ -116,7 +116,7 @@ The place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Nota
 - `shared/`: `zones.ts` (gathers `ZONES`, area registry and queries; `ROYALE_MURS`), `lieux/` (generated per place: `<nom>.ts`, `index.ts`; never by hand), `world.ts` (`ouvrirZone`, `fermerZone`, gate), `walker.ts` (grid), `proto.ts` (`ZONES_PROTO`); `comportements/vie-zones.ts` (life), `comportements/assis.ts` (seated).
 - `portes.ts` (`shared/`, barriers); `client/src/zones/`: `zones.ts` (fetch, sliced build, orders, gate cue), `cycle.ts` (life cycle), `paquet.ts` (reader), `inst.ts` (copies and levels), `masque.ts` (hub trees hidden), `recul.ts` (distance), `ecran.ts` (walls), `camera-mur.ts`.
 - `client/src/jeu/`: `zones.ts`, `zones-mobiles.ts`, `vie-zones.ts`, `place-loin.ts`, `camera-mur.ts`. Elsewhere: `personnages/assis.ts` and `foule-assis.ts`, `decor/portail.ts`, `lointain.ts` (hub far scenery).
-- `tools/lieux/`: `lieu.py` (entry), `<nom>/fiche.json`, `empreinte.json`, `notables.json`, `commun/` (`volumes.py`, `maisons.py`, `facade_relief.py`, `croisee.py`, `gare.py`, `facade_gare.py`, `opera.py`, `vitrage.py`, `oeuvres.py`, `arbre_voyelles.py`, `palais.py`, `scans.py`, `figures.py` (sculptures: `docs/details-louvre-sculptures.md`), `mobilier_rue.py`, `mobilier_jardin.py`, `brouillon.py`, `raccord.py`, `voisin.py`, `fiches.py`).
+- `tools/lieux/`: `lieu.py` (entry), `<nom>/fiche.json`, `empreinte.json`, `notables.json`, `commun/` (`volumes.py`, `maisons.py`, `facade_relief.py`, `croisee.py`, `gare.py`, `facade_gare.py`, `opera.py`, `vitrage.py`, `oeuvres.py`, `arbre_voyelles.py`, `palais.py`, `scans.py`, `figures.py` (sculptures: `docs/details-louvre-sculptures.md`), `mobilier_rue.py`, `mobilier_jardin.py`, `brouillon.py`, `raccord.py`, `voisin.py`, `pignons.py`, `fiches.py`).
 - `tools/map/`: `zones.py` (survey, area, pack writer), `zones_outils.py` (light, walls, ground, atlas), `zones_madeleine.py`, `zones_royale*.py` (`_facades`, `_eglise`, `_sculpture`, `_platanes`), `zones_tuileries*.py` (`_feuil`, `_statues`), `releves.py`; needs numpy, pillow.
 - `client/public/zones/` (packs), `server/index.ts` (`lieu`, `rappelerVoitures`), `deploy/publication.mjs`.
 
@@ -125,6 +125,6 @@ The place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Nota
 Vitest (`client/test/`), explained in `docs/lieux/` (grep).
 
 - Places, all of them: `notables.test.mjs`, `lieu.test.mjs` (`docs/lieux/controle.md`), `lieu/` (its rules), `lieux.test.mjs` (fiche, generated catalogue and packs agree), `lieu.mjs` (command line; `--court`, `--vue`, `--images`; `--neuf` warns above 75 % of a budget).
-- Engine: `zones.test.mjs` (pack against catalogue and budgets, open, close, hub names), `zones-moteur.test.mjs` (gate leaves, on foot, levels, two zones), `zones-cycle.test.ts`, `zones-mobiles.test.mjs`, `t494.test.mjs`, `zones-chaine`, `zones-boucle` (`.test.mjs`; tree and loop of test zones), `t383-raccord`, `t389-`, `t402-`, `t455-raccord`, `t499-chaine` (joins), `t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans` (`.test.mjs`), `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-porte`, `t441-rues`, `t550-portes`, `t551-finitions` (`.test.mjs`), `relais.test.mjs`.
+- Engine: `zones.test.mjs` (pack against catalogue and budgets, open, close, hub names), `zones-moteur.test.mjs` (gate leaves, on foot, levels, two zones), `zones-cycle.test.ts`, `zones-mobiles.test.mjs`, `t494.test.mjs`, `zones-chaine`, `zones-boucle` (`.test.mjs`; tree and loop of test zones), `t383-raccord`, `t389-`, `t402-`, `t455-raccord`, `t499-chaine` (joins), `t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans` (`.test.mjs`), `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-porte`, `t441-rues`, `t550-portes`, `t551-finitions`, `t571-pignons`, `t571-rues` (`.test.mjs`), `relais.test.mjs`.
 - Places, older checks: `havre`, `tuileries.test.mjs`, `t285`, `t287` (garden); `t260`, `t271`, `t282`, `t284`, `t302` (rue Royale) (`.test.mjs`).
 - `client/test/zones.mjs` (browser probe, owner's yes).

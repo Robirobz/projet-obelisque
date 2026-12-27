@@ -16,6 +16,7 @@ import plan_lieu as PLN
 import sol_lieu as SL
 import vitrage as VT
 import volumes as VO
+from boutiques import PORTES
 from mobilier_rue import rue
 from repere import Repere, RepereLieu, aire_s, bandes, dedans, oreilles
 from sol_jardin import sol_perce
@@ -91,7 +92,8 @@ class Croisee(B.Brouillon):
 
     def v_passage(self, v):
         """Immeuble ordinaire dont la travée `arche` [x0, y0, x1, y1] ouvre sur un passage couvert ; ses autres fronts dans `fronts`."""
-        a, b = v['arche'][:2], v['arche'][2:]; h = FC.haut_maison(v['etages']); R = GA.front(self.FA.P, a, b); L = math.dist(a, b); FG.bouche_passage(self.FA, R, L, h); self.BO.entree(R, L, 7.0); self.pieds(R, [(0, 0, L / 2 - 2.7, 0), (L / 2 + 2.7, 0, L, 0)])   # on entre sous l'arche : pas de fond derrière elle
+        a, b = v['arche'][:2], v['arche'][2:]; h = FC.haut_maison(v['etages']); R = GA.front(self.FA.P, a, b); L = math.dist(a, b); FG.bouche_passage(self.FA, R, L, h); self.BO.entree(R, L, 7.0); self.pieds(R, [(0, 0, L / 2 - 2.7, 0), (L / 2 + 2.7, 0, L, 0)])
+        self.murs_sol.append((*R.p(0, PORTES), *R.p(L, PORTES), *R.v(0, -1)))      # T571 : ses portes de verre ferment l'aire (sans ce mur, des potelets devant elles)
         self.masse(v['masse'], h)
         for i, (x0, y0, x1, y1) in enumerate(v['fronts']):
             l = math.dist((x0, y0), (x1, y1)); n = ((y1 - y0) / l, -(x1 - x0) / l); m = [(0.0, l, h, i % 3)]; self.FA.vitrines = self.BO.sur(x0, y0, x1, y1, *n); self.FA.front(x0, y0, x1, y1, *n, [(0.0, l, h, v['etages'] - 1, 'hrl'[i % 3], i % 3)], 8.0, 50 + i); self.murs_sol.append((x0, y0, x1, y1, *n)); self.rangees.append((x0, y0, x1, y1, *n, 50 + i, m, 8.0))
@@ -155,7 +157,7 @@ class Croisee(B.Brouillon):
 
     def p_edicule(self, q): GA.edicule(self._place(q, self.V), q['hw'], q['hh'], q['haut'], self.FA.VT.claire); self.prendre(q['x'], q['y'], max(q['hw'], q['hh']) + 1); self.ombre(q['x'], q['y'], q['hw'], q['hh'], q['haut'], 0.6)
 
-    def p_abri(self, q): GA.abri(self._place(q)); self.prendre(q['x'], q['y'], 2.4); self.ombre(q['x'], q['y'], 2.0, 0.8, 2.4, 0.5)
+    def p_abri(self, q): GA.abri(self._place(q), lambda P: self.BO.E[1].verre.face(P, (0, 0, 1), uv=[(0.01, 0.51), (0.99, 0.51), (0.99, 0.99), (0.01, 0.99)])); self.prendre(q['x'], q['y'], 2.4); self.ombre(q['x'], q['y'], 2.0, 0.8, 2.4, 0.5)
 
     def p_autocar(self, q): GA.autocar(self._place(q)); self.ombre(q['x'], q['y'], 3.0, 1.5, 2.8, 0.7)
 

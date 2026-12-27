@@ -7400,6 +7400,15 @@ Paquet `tuileries` v21 ; décision, sources, mesures et limites : `docs/lieux/tu
 - **Le compte des statues ne bouge pas** : la place de l'œuvre garde son rang dans la distribution des figures, donc les autres statues sont les mêmes.
 - **Essayé, retiré** : fougères en couronne autour de la souche (432 triangles, l'air de plantes en pot).
 
+## T571, rues : pignons, passage, locaux vides, enseignes, trois noms (27 déc.)
+
+Détail et mesures : `docs/lieux/tronchet.md`, `havre.md`, `madeleine.md`, `royale.md` (T571).
+- **Pourquoi à l'écriture du paquet et non dans les générateurs** : trois outils dessinent des pignons (`facades.py` en deux endroits, `maisons.py`), aucun ne connaît les façades du voisin. `pignons.degager` ne connaît que des triangles : nus d'un côté (couleur, sans dessin), portant une texture `facade*` de l'autre. Il retire du pignon des rectangles, colonne par colonne de la façade ; un pignon plus haut qu'elle garde son haut.
+- **Piège de mesure** : à 1 000 m de l'origine, comparer « le long du mur » de deux plans tournés d'un degré décale de 17 m ; tout se projette sur le plan du pignon, dans l'outil comme dans l'essai. Première version de l'essai : 25 faux défauts, et des vrais manqués.
+- **Verre** : la matière `nappe-eau` est double face et ses champs de paquet n'ont pas de côté ; on ne pouvait qu'éclaircir la vitre.
+- **Potelets du passage** : posés par `_barrer` là où le bord d'une boîte de l'aire n'est à 80 cm d'aucun mur connu.
+- **Essai des noms** : il compare aussi une écriture des sons. Il a trouvé « Saint-Jacques » et « Pop Martin » à un son de leur modèle : laissés, exemptés dans l'essai (`aTrancher`), au propriétaire de trancher.
+- **Après la fusion de T570** : sept paquets rebâtis jusqu'au point fixe (une deuxième passe redonne `opera`, `tronchet`, `havre`, `augustin`, `madeleine`, `royale` à l'octet). Ordre à suivre au prochain changement de `pignons.py` : `haussmann` et `opera`, puis `augustin`, `havre`, `tronchet`, puis `haussmann` encore, puis `madeleine`, `royale`. `augustin` : `caches.py` avant, son bâti ayant changé.
 ## T570 : commerces de l'ouest du boulevard Haussmann et de la place Saint-Augustin (27 déc., builder-visual, branche locale `t570-boulevard`)
 
 Ce qui est posé, les mesures et les limites : `docs/lieux/haussmann.md` et `docs/lieux/augustin.md`, sections T570. Ici, ce qui a coûté.

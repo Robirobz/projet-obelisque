@@ -62,3 +62,8 @@ Paquet v3 (v2 : T563, vélos sortis des paquets). Trente emplacements, mêmes ou
 **Essais** : `t566-commerces.test.mjs` (noms lisibles et sans étirement, glace et profondeur, porche, coupole à sa vraie place par rayons, îlots lointains, bout de rue fermé), `t553-commerces.test.mjs` (aucun vrai nom dans les fichiers neufs), `t556-raccord.test.mjs`.
 
 **Limites** : la vue simplifiée de la place que garde `tronchet` (tant que `madeleine` n'est pas chargé) montre encore le front ouest fermé ; ouest de la place vu en juin 2024 seulement, plusieurs façades jamais vues (tableau). Temps d'image non mesuré, rien vu sur iPhone.
+
+## T571, relecture du 27 décembre
+
+Paquet v5. Pignons taillés (`tronchet.md`, T571). Les cinq épiceries de l'ouest avaient le même fond de boîtes : casiers à vin, banc de glace, velours paon, boîtes à thé, bocaux. L'ascenseur du métro (60,3 ; 630,4), une boîte grise nue, a montants, verre fumé, portes et bouton d'appel ; il reste opaque.
+Mesuré (`lieu.mjs`) : 2 004 464 octets (1 460 790 téléchargés), 39 appels, 21,5 Mio ; 55 755 triangles au pire.
