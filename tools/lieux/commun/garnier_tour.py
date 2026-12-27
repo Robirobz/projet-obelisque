@@ -11,15 +11,37 @@ from voirie import SLAB_H
 
 FONTE, VERDI, LANTERNE, PIERRE, GRANIT, DORE = (40, 48, 44), (74, 100, 86), (240, 232, 206), (214, 203, 180), (172, 156, 148), (204, 166, 72)
 VERT_G, JAUNE_G, ROUGE_G, MARCHE = (52, 92, 68), (232, 204, 110), (214, 84, 50), (176, 170, 158)
-PORTEUSE, AV = 8, 0.13                                                           # un dé sur huit porte une figure ; saillie d'un pilastre
+PORTEUSE, AV, PORTEE = 8, 0.13, 45                                                          # un dé sur huit porte une figure ; saillie d'un pilastre
 
 
-def vers_palais(B, u, w):
-    """Le bord `u`-`w` de l'aire regarde-t-il le palais ? Ce qui est hors de l'aire, de ce côté, va vers le milieu de son emprise (les cours
-    de côté reculent le mur de 20 m : une distance ne suffit pas)."""
+def _dans(s, x, y):
+    """Le point est-il dans le polygone `s` ?"""
+    r = False
+    for a, b in zip(s, s[1:] + s[:1]):
+        if (a[1] > y) != (b[1] > y) and x < a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]): r = not r
+    return r
+
+
+def touche(B, u, w, p=None):
+    """Ce qu'un rayon sorti de l'aire au point `p` du bord `u`-`w` (son milieu sinon) touche d'abord, mètre par mètre : ('palais' ou
+    'immeuble', mètres), ou (None, 0) s'il ne touche rien en `PORTEE` m : un bord devant une place ou un bout de rue n'est pas au palais."""
     L = math.dist(u, w) or 1.0; n = (-(w[1] - u[1]) / L, (w[0] - u[0]) / L); m = ((u[0] + w[0]) / 2, (u[1] + w[1]) / 2)
     if any(PLN.dans_boite(q, m[0] + n[0] * 0.7, m[1] + n[1] * 0.7) for q in B.aire): n = (-n[0], -n[1])
-    c = B.emprise_g; return (sum(q[0] for q in c) / len(c) - m[0]) * n[0] + (sum(q[1] for q in c) / len(c) - m[1]) * n[1] > 0
+    c = B.emprise_g; g = (sum(q[0] for q in c) / len(c), sum(q[1] for q in c) / len(c)); m = p or m
+    if not hasattr(B, 'immeubles_g'): B.immeubles_g = [s for s in ([tuple(q) for q in b.get('s', ())] for b in B.d.get('batiments', [])) if len(s) > 2 and not _dans(s, *g)]
+    for k in range(1, PORTEE + 1):
+        q = (m[0] + n[0] * k, m[1] + n[1] * k)
+        if _dans(c, *q): return 'palais', k
+        if any(_dans(s, *q) for s in B.immeubles_g): return 'immeuble', k
+    return None, 0
+
+
+def cote(B, u, w, p):
+    """Genre de ceinture au point `p` du bord : 0 balustrade de pierre du palais, 3 bornes à lisse devant les immeubles, 4 rien, le long
+    de la devanture d'un café à terrasse (à moins d'un mètre du front : le mur ferme lui-même). T624 : jugé par rayon sortant à chaque
+    pas ; en v3 le milieu de l'emprise, seul juge, trompait un bord en bout de boîte (balustrade de pierre devant le café et rue Auber)."""
+    if touche(B, u, w, p)[0] == 'palais': return 0
+    return 4 if any(abs((p[0] - x) * ny - (p[1] - y) * nx) < l / 2 + 0.6 and abs((p[0] - x) * nx + (p[1] - y) * ny) < 1.0 for x, y, nx, ny, l, _ in B.BO.tables) else 3
 
 
 def lanterne(R, x, y, z, r=0.14, n=6):
@@ -125,3 +147,18 @@ def pilastres(B, g, m, relief):
             P.plan([p(a, AV, z0), p(b, AV, z0), p(b, AV, z1 - 0.3), p(a, AV, z1 - 0.3)], c, N); P.plan([p(a - 0.07, AV + 0.05, z1 - 0.3), p(b + 0.07, AV + 0.05, z1 - 0.3), p(b + 0.07, AV + 0.05, z1), p(a - 0.07, AV + 0.05, z1)], c, N, 1.05)
             for q, v, f in ((a, (-t[0], -t[1], 0), 0.95), (b, (t[0], t[1], 0), 0.62)): P.plan([p(q, 0, z0), p(q, AV, z0), p(q, AV, z1), p(q, 0, z1)], c, v, f)
         B.pilastres = getattr(B, 'pilastres', 0) + (n + 1 if lp >= 0.22 else 0)
+
+
+def terrasse(B, x, y, nx, ny, l, rangs):
+    """T624 : la terrasse d'un café du tour, un rang contre la devanture. Tables rondes cuites, chacune avec son solide ; les chaises sont
+    des copies du modèle `chaise`, de vrais sièges (siege.ts), dos au mur et face à la rue, posées seulement si leur devant est libre
+    (T301), puis gardé libre. Plus de boîte solide autour de la terrasse : on passe entre les tables."""
+    R = Repere(B.F, x, y, math.atan2(-ny, -nx), B.solide); h = math.atan2(ny, nx); d = rangs[0]; n = max(2, round((l - 1.4) / 2.3)); faites = 0
+    for i in range(n):
+        yt = (l - 1.4) * ((i + 0.5) / n - 0.5); R.prisme(-d, yt, 0.03, 0.03, 0.03, 0.72, 3, (40, 42, 44)); R.prisme(-d, yt, 0.1, 0.33, 0.7, 0.76, 6, (206, 200, 188), True)
+        a = R.p(-d, yt); B.solide(*a, 0.33, 0.33, 'zone-terrasse', 0.76); B.prendre(*a, 0.33)
+        for sy in (-1, 1):
+            c = R.p(-d - 0.05, yt + sy * 0.68)
+            if B.ok(*c, 0.3) and B.devant(*c, h): B.poser('chaise', *c, h, 0.3, 0.86, 'zone-chaise', ombre=(0.24, 0.24, 0.8, 0.5)); B.degager(*c, h); faites += 1
+    B.mobilier.append(['terrasse', round(x + nx * d, 2), round(y + ny * d, 2), 0]); B.chaises = getattr(B, 'chaises', 0) + faites
+    print('terrasse (%.1f ; %.1f) : %d tables, %d chaises à devant libre' % (x, y, n, faites))

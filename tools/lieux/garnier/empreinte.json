@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 3,
+  "version": 4,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -183,6 +183,13 @@
      -7.5,
      -48.5,
      6.5
+    ],
+    [
+     -97.77,
+     194.36,
+     -94.72,
+     220.16,
+     27.53
     ]
    ],
    "main": [],
@@ -402,6 +409,11 @@
     ]
    ],
    "terrasses": 0,
+   "sieges": true,
+   "vitrines": [
+    0.62,
+    0.8
+   ],
    "ordonnance": {
     "boites": [
      [
@@ -429,5 +441,5 @@
    }
   }
  },
- "sha256": "5b2871dd12b4afb71d88d21d8244651ff103087180cf81553fc262d13b0a1c0c"
+ "sha256": "65d3388cd5741d9c7d3cd2b5982404a3900ca403ae7dc98d9ba2d57c84cc0557"
 }

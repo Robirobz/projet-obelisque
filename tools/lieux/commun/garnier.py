@@ -313,16 +313,18 @@ def batir(B, v, c):
 
 
 def ceinture(B, u, w):
-    """Le bord de l'aire, de `u` à `w`. Du côté du palais (`GT.vers_palais`), sa balustrade de pierre à dés : un candélabre de
+    """Le bord de l'aire, de `u` à `w`. Du côté du palais (`GT.cote`), sa balustrade de pierre à dés : un candélabre de
     fonte par dé, un dé sur huit porte une figure de bronze qui lève trois lanternes. Devant les immeubles (T622 : la balustrade y cachait les
     commerces), des bornes à lisse et les mêmes candélabres au sol, au même pas. Barrière de ville sur la chaussée ; devant la grille de la cour,
     des bornes à chaîne qui la laissent voir."""
     O = B.OP.R; cour = lambda p: abs((p[0] - O.x) * O.c + (p[1] - O.y) * O.s) < 14.0 and -(p[0] - O.x) * O.s + (p[1] - O.y) * O.c < -22.0
     L = math.dist(u, w); m = max(1, round(L / 0.5)); P = lambda s: (u[0] + (w[0] - u[0]) * s / L, u[1] + (w[1] - u[1]) * s / L); deb = 0
-    cote = 0 if GT.vers_palais(B, u, w) else 3; r = [1 if B.p.lire(B.p.chaussee, *q) else 2 if cour(q) else cote for q in (P(L * (i + 0.5) / m) for i in range(m))]
+    r = [1 if B.p.lire(B.p.chaussee, *q) else 2 if cour(q) else GT.cote(B, u, w, q) for q in (P(L * (i + 0.5) / m) for i in range(m))]
     for i in range(1, m + 1):
         if i < m and r[i] == r[deb]: continue
         a, b = P(L * deb / m), P(L * i / m); l = math.dist(a, b); genre = r[deb]; deb = i
+        B.ceint = getattr(B, 'ceint', {}); B.ceint[genre] = round(B.ceint.get(genre, 0.0) + l, 1)
+        if genre == 4: continue
         if genre == 1: FR.fermer(B.F, B.solide, lambda x, y: True, a, b, lambda x, y: None, B.FERMETURE_LEGERE); continue
         R = Repere(B.V, *a, math.atan2(b[1] - a[1], b[0] - a[0]))
         if genre == 2:

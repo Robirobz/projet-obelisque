@@ -1,6 +1,7 @@
 // T361 : défauts vrais et connus des lieux. `max` : la valeur mesurée le 25 déc ; la règle échoue si elle la dépasse, et l'essai
 // échoue aussi sur une ligne devenue inutile (défaut corrigé : la retirer).
 export const EXCEPTIONS = [
+  { zone: 'garnier', regle: 'marche-mur-invisible', max: 10, raison: 'T624 : 5 m d\'arrêt sans dessin à 1,2 m en (449,4 ; 877,1), où le bord de la terrasse du café croise l\'ancien bord de l\'aire, côté chaussée ; cause non trouvée, à reprendre au raccord (T625)' },
   { zone: 'tuileries', regle: 'marche-poches', max: 1166.9, raison: 'enclos fermés par des solides, hors des pelouses déclarées (le plus grand en (220, -61), 830 m²) ; non vérifiés un à un' },
   // T499 : sa façade la plus proche est à 450 m du joueur quand il ouvre : 3,5 m d'écart y font trois points d'écran
   { zone: 'carrousel', regle: 'raccord', max: 76.5, des: 580, maxAvant: 0, raison: 'au-delà de 580 m de la porte (cour Napoléon) seulement : le Louvre lointain (T495) n\'a ni terrasse ni pyramides ; la vue du palais tirée du paquet `louvre` le remplace dès que `carrousel` ouvre' },

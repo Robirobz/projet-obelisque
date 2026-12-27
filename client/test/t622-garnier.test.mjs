@@ -42,6 +42,8 @@ describe('T622 : le tour du palais Garnier', () => {
     expect(B.filter(b => b.cle === 'entente').length).toBe(2);
   });
   it('aucun vrai nom du tableau des commerces dans les enseignes ni dans la fiche', () => {
+    // T624 : sans commerces dans la fiche (v2), l'essai passait à tort : il ne lisait que le fichier des enseignes
+    expect(F.commerces.length).toBeGreaterThanOrEqual(20);
     const lignes = DETAILS.slice(DETAILS.indexOf('## Commerces du tour')).split('\n').filter(l => l.startsWith('|')).slice(2);
     const reels = lignes.flatMap(l => l.split('|')[3].split(/[,;]/)).map(s => s.replace(/\(.*?\)/g, '').trim().toLowerCase()).filter(s => s.length >= 3 && !/^\d/.test(s));
     expect(reels.length).toBeGreaterThanOrEqual(20);

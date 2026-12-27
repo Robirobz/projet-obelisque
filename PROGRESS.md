@@ -7590,3 +7590,15 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - **Vérifié** : `npx tsc --noEmit`, `npx vitest run test/t633-opencities.test.mjs test/carte.test.ts test/lieux.test.mjs`, `node test/docs.mjs`. **Non lancé** : le vitest entier, toute suite de rendu ; deux sondes courtes `lieu.mjs --vue` (41 s chacune) pour la planche avant/après.
 - **Non vérifié** : l'exactitude des hauteurs (même source que notre tableau Haussmann) ; `docs/domaines/decor.md`, `tests.md` et `jeu.md` lus par sections seulement.
 - **Reste** : B929, dessiner la corniche à la hauteur mesurée, avec le vrai nombre d'étages, au lieu d'étages fixes de 3,1 m.
+
+## T624 Vie et retouches du tour de l'Opéra Garnier (27 déc., builder-visual, branche `claude/intelligent-lamport-r873gd`)
+
+Paquet `garnier` v4, toujours `horsJeu`. Détail et limites : `docs/lieux/garnier.md`, « T624 ».
+
+- Ceinture jugée par rayon sortant (`garnier_tour.touche`, `cote`), à chaque pas de 0,5 m, sur 45 m ; plus de repli sur le milieu de l'emprise.
+- Terrasse du café : 10 tables cuites à solide, 20 chaises en copies `chaise` (sièges), une boîte d'aire tournée de 27,53° le long de la devanture ; rien de dessiné par la ceinture contre le mur du café.
+- Vitrines : `boutiques_garnier.calmer`, style `vitrines` [0,62 ; 0,8], sur la feuille de ce paquet seulement.
+- Mesuré : 1 598 252 octets, 49 446 triangles au pire, 25 appels, 21,3 Mio (v3 : 1 610 804, 49 468, 23, 21,3).
+- Essais : `t624-garnier.test.mjs` (5, tous en échec sur la v3) ; `t622-garnier.test.mjs` vu en échec sur la v2 (7 sur 7), son essai des noms corrigé.
+- Non fait : promenade de la boucle (ni clavier, ni `stepWalker`) ; voitures garées (lieu `pietons`) ; bancs (aucun au relevé). Non vérifié à l'œil : pilastres, bornes à chaîne, bout de balustrade rue Auber. Exception `marche-mur-invisible` de 10 cases devant le café, cause non trouvée.
+- Relevé : absent d'un arbre de travail neuf, recopié de `tools/map/data/garnier*` d'un arbre voisin ; la photo des murs (`dl.polyhaven.org`) reste refusée par le réseau de la session.

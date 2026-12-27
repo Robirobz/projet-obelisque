@@ -1,6 +1,8 @@
 """Commerces du tour de l'Opéra Garnier (T622) : les lignes de `BOUTIQUES` et les enseignes de `RUE` propres au lieu `garnier`, ajoutées à
 l'import (ni `boutiques.py` ni `enseignes_rue.py` ne changent : aucun autre paquet n'est périmé). Qui est où, et les vrais noms, jamais écrits
 ici : docs/details-garnier.md. Les indépendants du relevé gardent la devanture tirée au sort de leur immeuble (budget de triangles)."""
+import numpy as np
+
 import boutiques as BO
 import enseignes_rue as ER
 
@@ -34,3 +36,13 @@ LIGNES = {
     'pharmacie-g': B('beaute', 'T', (232, 236, 232), 'pharmacie-g', dr='dr-croix', cadre=(20, 132, 78), bas=0.5, porte=0.8), 'lorgnon': B('optique', 'T', (40, 58, 88), 'lorgnon', dr='dr-besicles', cadre=(206, 180, 120), porte=0.2)}
 # un même vrai commerce garde partout le même nom et la même devanture : une clef déjà connue d'un autre lieu n'est pas redéfinie
 for table, lignes in ((ER.RUE, ENSEIGNES), (ER.DRAPEAUX, DRAPEAUX), (BO.BOUTIQUES, LIGNES)): [table.setdefault(k, v) for k, v in lignes.items()]
+
+
+def calmer(bo, teinte, eclat):
+    """T624 : les fonds et les pièces des vitrines du lieu (rayons de couleurs vives sur fond blanc, éclairés par la rampe) brillaient plus
+    que la pierre du palais. `teinte` : part de la couleur gardée autour du gris de même clarté ; `eclat` : clarté gardée. Les enseignes et
+    les drapeaux ne changent pas ; la feuille n'est écrite que pour ce paquet (style `vitrines` de la fiche)."""
+    for n, (a, g) in bo.images.items():
+        if n[:4] == 'ens-' or n[:3] == 'dr-': continue
+        f = np.asarray(a, float); c = f[..., :3]; gris = (c @ np.array([0.299, 0.587, 0.114]))[..., None]; f[..., :3] = (gris + (c - gris) * teinte) * eclat
+        bo.images[n] = (np.clip(f + 0.5, 0, 255).astype(np.uint8), g)

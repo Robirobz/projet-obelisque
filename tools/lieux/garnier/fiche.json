@@ -3,11 +3,11 @@
     "releve": "T620 : docs/details-garnier.md. `aire` calculée de l'emprise des immeubles du relevé, à 14 m des axes du tour",
     "porte": "bout nord de la rue Scribe ; une seule porte : un lien vers le parent est refusé (chaine.mjs). `opera` n'a pas encore le bras d'aire qui y mène : exception du contrôle, à lever au raccord (T625)",
     "palais": "volume `garnier` (commun/garnier.py) : emprise et parties du relevé, arrière d'`opera.py` ; `ceinture` : balustrade à candélabres au lieu de potelets",
-    "aire": "tenue à la main depuis T620 : deux boîtes qui ne font que se toucher ne se franchissent pas (trois retirées) ; au nord, la bande passe devant la grille de la cour de l'administration (place Diaghilev)"
+    "aire": "tenue à la main depuis T620 : deux boîtes qui ne font que se toucher ne se franchissent pas (trois retirées) ; au nord, la bande passe devant la grille de la cour de l'administration (place Diaghilev) ; T624 : une boîte tournée longe la devanture du café de la place (de 0,35 à 3,4 m du mur, sur le trottoir seul) pour que sa terrasse se joigne"
   },
   "rang": 16,
   "paquet": {
-    "version": 3,
+    "version": 4,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -190,6 +190,13 @@
           -7.5,
           -48.5,
           6.5
+        ],
+        [
+          -97.77,
+          194.36,
+          -94.72,
+          220.16,
+          27.53
         ]
       ],
       "main": [],
@@ -409,6 +416,11 @@
         ]
       ],
       "terrasses": 0,
+      "sieges": true,
+      "vitrines": [
+        0.62,
+        0.8
+      ],
       "ordonnance": {
         "boites": [
           [
@@ -628,6 +640,13 @@
         7.1,
         7.0,
         14.2
+      ],
+      [
+        443.647,
+        881.682,
+        1.525,
+        12.9,
+        41.73
       ]
     ],
     "carte": {
