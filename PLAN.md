@@ -29,7 +29,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 |---|---|---|---|---|
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
 | T581 | (owner, 27 Dec, his photo) `havre`: glass bubble, pit, granite slabs of the cour de Rome | review | builder-visual | `havre.md`, T581; frame time not measured |
-| T620 | **Tour de l'Opéra Garnier** : lieu `garnier` (`docs/details-garnier.md`), paquet à finir | doing | builder | Puis T621 à T626 |
+| T620 | **Tour de l'Opéra Garnier** : `garnier` hors jeu (`docs/lieux/garnier.md`), volumes | review | builder | Puis T621 à T626 |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
 | B886 | Rivoli railings: bars dashed from 6 m (alpha) | todo | | T580 |

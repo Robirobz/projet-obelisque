@@ -7530,3 +7530,11 @@ Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici,
 ## T620 Tour de l'Opéra Garnier (27 déc.)
 
 Relevé, choix de la porte, mesures et brouillon de fiche : `docs/details-garnier.md`. Paquet non commité : deux règles rouges. Non fait : notables, commerces, check du lieu.
+
+**Suite (27 déc.)** : paquet `garnier` v1 dans le dépôt, hors jeu. Histoire et limites : `docs/lieux/garnier.md`.
+- `tools/lieux/commun/garnier.py` (genre de volume `garnier`, `style.ceinture`), deux lignes dans `brouillon.py` ; `fiche.md` et `zones.md` à jour.
+- Les 372 cases de mur invisible venaient de boîtes d'aire qui ne font que se toucher (le moteur ne les franchit pas), pas du palais : aire reprise à la main.
+- Mesuré : 1 316 556 octets sur 2 097 152 (63 %), 982 440 téléchargés (61 %), 39 005 triangles au pire (65 %), 18 appels (45 %), 17,6 Mio de textures (73 %) ; 0 case de mur invisible ; trois exceptions (`catalogue`, `marche-corps` 11, `marche-genou` 10). Brouillon reçu : 372 cases, 30 836 triangles, 16,3 Mio.
+- `notables.json` : 14 lignes (2 de rang 1, 7 de rang 2 à faire, 5 de rang 3). Quinze noms de jeu dans `commerces.md`, essayés par `t553-commerces` ; aucun cherché sur le web.
+- Largeurs de chaussée et de trottoirs mesurées sur les bordures de la Ville ; une photo Panoramax regardée ; Commons et Wikipédia n'ont pas répondu : le statut de « La Danse » reste de mémoire.
+- Non fait : bras d'aire d'`opera` (T625), détail sculpté (T623), commerces dessinés (T624). Aucune suite de rendu, ni le vitest entier.
