@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 11,
+  "version": 12,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -24,7 +24,7 @@
    },
    "pas_sol": 4,
    "genre": "rue",
-   "sel": 2,
+   "sel": 3,
    "repere": [
     -43,
     1063,
@@ -1236,5 +1236,5 @@
    ]
   }
  },
- "sha256": "ec3c403a3bac98fb91776cb82219cdf4fb4e161229704abf26e0e00df4333fb1"
+ "sha256": "37cff0438f2be72b61527541dec070d34f3f516ced9049a061f54b21e04aaeb9"
 }

@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 15,
+  "version": 16,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -24,6 +24,7 @@
    },
    "pas_sol": 4,
    "genre": "rue",
+   "sel": 2,
    "gorge": 14.0,
    "hauteur": 22.0,
    "maisons": true,
@@ -922,5 +923,5 @@
    "blocs": 2
   }
  },
- "sha256": "52bad43a86bd7a731a16b8d915bd90ee04de6b13a6af8d8620a3aa7c0d9f4933"
+ "sha256": "cbd1b838b6d655c5245ceb24a61ce32705e3ed87c80d5f92199c4eba3f5ca179"
 }

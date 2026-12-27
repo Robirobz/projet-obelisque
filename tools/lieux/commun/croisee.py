@@ -10,6 +10,7 @@ import brouillon as B
 import facades as FC
 import facade_gare as FG
 import gare as GA
+import grand_magasin as GM
 import oeuvres as OE
 import plan_lieu as PLN
 import sol_lieu as SL
@@ -96,7 +97,7 @@ class Croisee(B.Brouillon):
         self.masse(v['masse'], h)
         for i, (x0, y0, x1, y1) in enumerate(v['fronts']):
             l = math.dist((x0, y0), (x1, y1)); n = ((y1 - y0) / l, -(x1 - x0) / l); m = [(0.0, l, h, i % 3)]; self.FA.vitrines = self.BO.sur(x0, y0, x1, y1, *n); self.FA.front(x0, y0, x1, y1, *n, [(0.0, l, h, v['etages'] - 1, 'hrl'[i % 3], i % 3)], 8.0, 50 + i); self.murs_sol.append((x0, y0, x1, y1, *n)); self.rangees.append((x0, y0, x1, y1, *n, 50 + i, m, 8.0))
-            if self.FA.vitrines: self.BO.poser((x0, y0, x1, y1, *n), self.FA.vides, self.FA.mur_nu)      # T557
+            if self.FA.vitrines: self.BO.poser((x0, y0, x1, y1, *n), self.FA.vides, self.FA.mur_nu); self.profonds.append(self.murs_sol[-1])      # T557
 
     # --------------------------------------------------------------- ce qui ferme, ce qui est garé
     def _bacs(self, a, b, n):
@@ -137,7 +138,6 @@ class Croisee(B.Brouillon):
 
     def remettre(self, mailles, copies):
         super().remettre(mailles, copies); [(e['m'].a.pop('normal'), e['m'].attrs.pop('normal')) for e in mailles if e['mat'] == 'z-verre']      # les nappes de la place n'ont pas de normales
-        [self.rl.maille(e['m']) for e in mailles if e['nom'].startswith('du-voisin-')]
 
     def _place(self, q, cible=None): return Repere(cible or self.F, q['x'], q['y'], math.radians(q.get('cap', 0.0)), self.solide)
 
@@ -157,7 +157,7 @@ class Croisee(B.Brouillon):
 
     def p_edicule(self, q): GA.edicule(self._place(q, self.V), q['hw'], q['hh'], q['haut'], self.FA.VT.claire); self.prendre(q['x'], q['y'], max(q['hw'], q['hh']) + 1); self.ombre(q['x'], q['y'], q['hw'], q['hh'], q['haut'], 0.6)
 
-    def p_abri(self, q): GA.abri(self._place(q), self.FA.VT.claire); self.prendre(q['x'], q['y'], 2.4); self.ombre(q['x'], q['y'], 2.0, 0.8, 2.4, 0.5)
+    def p_abri(self, q): GA.abri(self._place(q), lambda P: self.BO.E[1].verre.face(P, (0, 0, 1), uv=[(0.01, 0.51), (0.99, 0.51), (0.99, 0.99), (0.01, 0.99)])); self.prendre(q['x'], q['y'], 2.4); self.ombre(q['x'], q['y'], 2.0, 0.8, 2.4, 0.5)
 
     def p_autocar(self, q): GA.autocar(self._place(q)); self.ombre(q['x'], q['y'], 3.0, 1.5, 2.8, 0.7)
 
@@ -184,5 +184,9 @@ class Croisee(B.Brouillon):
         for ext, trous in p.contours(~p.chaussee, 0.4, 6.0): SL.dalles(sol, Fe, [PLN.ponter(ext, trous)], oreilles)
         uv = Fe.uv(*next((x, y) for x, y in ((p.X[i], p.Y[j]) for j in range(40, p.h, 37) for i in range(40, p.l, 37)) if p.lire(p.jouable & ~p.chaussee, x, y)))
         for m in self.murs_sol:
-            if tuple(m) not in self.perces: self.FA.fonds(sol, uv, *m)
+            if tuple(m) in self.perces: continue
+            x0, y0, x1, y1, *n = m
+            if m in self.profonds:                                                     # T570 : derrière les vitrines, pas devant leur fond peint ; plus court aux deux bouts, sinon il coupe la boutique du pan coupé voisin
+                k = GM.FOND_VIT - 0.45; l = math.dist((x0, y0), (x1, y1)); u = min(k, max(0.0, l / 2 - 2.2)) / l; x0, y0, x1, y1 = x0 + (x1 - x0) * u - n[0] * k, y0 + (y1 - y0) * u - n[1] * k, x1 - (x1 - x0) * u - n[0] * k, y1 - (y1 - y0) * u - n[1] * k
+            self.FA.fonds(sol, uv, x0, y0, x1, y1, *n)
         return sol

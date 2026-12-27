@@ -66,6 +66,7 @@ class Facades:
         self.P = ReliefRenvoi(O, PIERRE_SOLEIL, RENVOI, rebond)
         self.M = M = Murs(O, A.AL, A.AH)
         self.balcons = BALCONS
+        self.nu = None                                                            # T570 : (s0, s1, z0, z1), le mur nu d'un rez-de-chaussée resté à plat
         self.vitrines, self.baies, self.bois = [], [], None                        # T566 : commerces du front en cours [(s0, s1, clef, lieu)] ; baies laissées ouvertes [(milieu, arc ?, clef)] ; façades de bois continues : (clefs, haut)
         self.souches_une = 0                                                      # T554 : une souche par immeuble au lieu de deux jusqu'à ce relief
         self.souche_fine = True                                                   # couronnement et mitron des souches
@@ -243,7 +244,8 @@ class Facades:
                         if a_ > ga - 0.05 and b_ < gb + 0.05: quad(a_, b_, 0, 0, 0, H_VIT, ux + b % nb * bay, ux + (b % nb + 1) * bay, A.Z_NORD, A.Z_NORD + H_VIT)
                         else:
                             x_, y_ = max(a_, ga), min(b_, gb)
-                            if y_ - x_ > 0.02: P.plan([p(x_, 0, 0), p(y_, 0, 0), p(y_, 0, H_VIT), p(x_, 0, H_VIT)], pi, (nx, ny, 0))
+                            if y_ - x_ > 0.02 and self.nu: self.nu(x_, y_, 0, H_VIT)
+                            elif y_ - x_ > 0.02: P.plan([p(x_, 0, 0), p(y_, 0, 0), p(y_, 0, H_VIT), p(x_, 0, H_VIT)], pi, (nx, ny, 0))
             if genre == 'P': continue
             if relief:
                 fb = 'hb' + (bouts if sa == 0 or sb == L else '')

@@ -67,7 +67,7 @@ def edicule(R, hw, hh, h, glace):
 def abri(R, glace):
     """Abri d'arrêt : dos et côtés de verre, toit mince, assise haute ; aucun panneau. Ouvert vers -y.
     T557 : le toit est à 2,68 m, au-dessus de la caméra à pied (2,35 m) ; à 2,3 m elle entrait dans son épaisseur et n'en voyait plus que la tranche, flottante.
-    T571 : son dos est la vitre claire de l'édicule (`glace(points)`), c'était un panneau gris plein qui cachait les boutiques."""
+    T571 : son dos est la glace des vitrines (`glace(points)`), sans texture ni appel de plus ; c'était un panneau gris plein qui cachait les boutiques."""
     glace([(*R.p(x, 0.62), z) for x, z in ((-2.05, 0.25), (2.05, 0.25), (2.05, 2.4), (-2.05, 2.4))]); R.bloc(-2.3, -0.8, 2.3, 0.8, 2.68, 2.8, (84, 88, 92), 'hbsnoe'); R.bloc(-1.5, 0.25, 1.5, 0.5, 0.7, 0.76, (120, 104, 82), 'hbsoe')
     for x in (-2.1, 0.0, 2.1): R.bloc(x - 0.05, 0.55, x + 0.05, 0.65, 0, 2.68, (84, 88, 92), 'snoe')
     R.solide(0, 0.45, 2.15, 0.25, 'zone-pavillon', 2.8)
@@ -84,14 +84,14 @@ def autocar(R, c=(226, 224, 214)):
     R.solide(0, 0, 6, 1.25, 'zone-pavillon', 3.0)
 
 
-def barriere(R, L, c=(58, 66, 62), pas=1.9):
+def barriere(R, L, c=(58, 66, 62), pas=1.9, dos=True):
     """Barrière basse de ville le long de x, 1 m de haut : poteaux, deux lisses, une diagonale par travée, alternée."""
     k = max(1, round(L / pas)); p = L / k
-    for i in range(k + 1): x = i * p; R.bloc(x - 0.05, -0.05, x + 0.05, 0.05, 0, 1.05, c, 'hsnoe')
-    for z in (0.22, 0.92): R.bloc(0, -0.03, L, 0.03, z, z + 0.07, c, 'hsn')
+    for i in range(k + 1): x = i * p; R.bloc(x - 0.05, -0.05, x + 0.05, 0.05, 0, 1.05, c, 'hsnoe' if dos else 'hs')
+    for z in (0.22, 0.92): R.bloc(0, -0.03, L, 0.03, z, z + 0.07, c, 'hsn' if dos else 'hs')
     for i in range(k):
         for a, b in ((0.25, 0.92), (0.92, 0.25))[i % 2:i % 2 + 1]:
-            for s in (-1, 1): R.plan([(i * p, s * 0.02, a), (i * p + p, s * 0.02, b), (i * p + p, s * 0.02, b + 0.06), (i * p, s * 0.02, a + 0.06)], c, (0, s, 0))
+            for s in (-1, 1) if dos else (-1,): R.plan([(i * p, s * 0.02, a), (i * p + p, s * 0.02, b), (i * p + p, s * 0.02, b + 0.06), (i * p, s * 0.02, a + 0.06)], c, (0, s, 0))
     R.solide(L / 2, 0, L / 2, 0.1, 'zone-borne', 1.0)
 
 

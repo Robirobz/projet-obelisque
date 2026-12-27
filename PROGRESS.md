@@ -7408,4 +7408,24 @@ Détail et mesures : `docs/lieux/tronchet.md`, `havre.md`, `madeleine.md`, `roya
 - **Verre** : la matière `nappe-eau` est double face et ses champs de paquet n'ont pas de côté ; on ne pouvait qu'éclaircir la vitre.
 - **Potelets du passage** : posés par `_barrer` là où le bord d'une boîte de l'aire n'est à 80 cm d'aucun mur connu.
 - **Essai des noms** : il compare aussi une écriture des sons. Il a trouvé « Saint-Jacques » et « Pop Martin » à un son de leur modèle : laissés, exemptés dans l'essai (`aTrancher`), au propriétaire de trancher.
-- **Essai de construction** de `haussmann` (non livré) : le pan de la rue de côté a disparu, la rue se ferme sur une façade à fenêtres.
+- **Après la fusion de T570** : sept paquets rebâtis jusqu'au point fixe (une deuxième passe redonne `opera`, `tronchet`, `havre`, `augustin`, `madeleine`, `royale` à l'octet). Ordre à suivre au prochain changement de `pignons.py` : `haussmann` et `opera`, puis `augustin`, `havre`, `tronchet`, puis `haussmann` encore, puis `madeleine`, `royale`. `augustin` : `caches.py` avant, son bâti ayant changé.
+## T570 : commerces de l'ouest du boulevard Haussmann et de la place Saint-Augustin (27 déc., builder-visual, branche locale `t570-boulevard`)
+
+Ce qui est posé, les mesures et les limites : `docs/lieux/haussmann.md` et `docs/lieux/augustin.md`, sections T570. Ici, ce qui a coûté.
+
+- **Première construction d'`augustin` : 72 240 triangles, 25,8 Mio, 2 349 316 octets.** Un front à commerces passait en relief 2 (T557) : 156 m de vitrines en volume pour cinq commerces. À plat hors des commerces, barrières à une face, relief ôté au fond des rues : 63 355. Contours des silhouettes simplifiés à 3 pixels et triangles jamais vus : 59 208.
+- **`caches.c`** : tampon de profondeur en C, 400 x 400 pixels, quatre vues de 90 degrés par œil, faces avant seules comme dans le jeu. 18 716 yeux, 51 130 triangles, environ trois minutes avec la construction. La clef d'un triangle est la somme de contrôle de ses neuf coordonnées au 1/128 m.
+- **Paquet au-dessus du plafond : le lieu ne s'ouvre pas du tout** (`octetsMax`), et `lieu.mjs --vue` rend l'ancienne planche sans le dire dans sa sortie normale : effacer la planche avant.
+- **Les autres lieux ne bougent pas** : `havre`, `tronchet` et `madeleine` rebâtis avec les outils d'avant et d'après, mêmes voisins : mêmes octets. `havre` v10 et `tronchet` v14 du dépôt étaient déjà en retard d'un tour sur leurs voisins, avant cette tâche.
+- **`caches.py` a montré un vrai défaut** : il disait jamais vus les fonds peints des vitrines d'`augustin`. Ils l'étaient : le mur de fond des façades (T284) est à 55 cm, devant eux. Corrigé dans `croisee.py`, donc aussi dans `havre` v11.
+- **Fusion de T569** : `opera` v3, puis `havre` v11 et `tronchet` v15, rebâtis parce que leur vue du boulevard était périmée (`t389-raccord`, `t402-raccord`). La copie du bas de l'immeuble du nord, dans `opera`, emportait la feuille des commerces de l'ouest (25,4 Mio) : ces commerces y sont en plat.
+- **Essai de T553 étendu** aux deux lieux ; il a trouvé un nom étiré de 44 % (Aux Hirondelles, peint pour 12 m et posé sur 4,6) et un store qui passait devant un nom à l'angle du Grand Triolet.
+## T569 : l'est du boulevard Haussmann, siège de banque, Maison et commerces (27 déc., builder-visual, branche `t569-opera`)
+
+Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites : `docs/lieux/opera.md`, T569 ; relevé et sources : `docs/details-haussmann.md`, section 8.
+
+- **Fiche de l'enfant.** `partage.entiere` ajoute à la fiche du boulevard les `volumes` et `commerces_est` d'`opera` : deux branches travaillent sur le même boulevard sans éditer la même fiche.
+- **Pan coupé.** `Maisons.rangee` passe un front de moins de 7 m au dessin plat, qui ouvre le rez-de-chaussée sans remplir `vides` ; `poser` recevait alors les vides du front d'avant. Vu à la capture (un carré de ciel dans l'angle), corrigé seulement quand `commerces_est` existe, pour ne pas changer les autres paquets.
+- **Verre de la banque.** Rugosité 60 et métal 120 viraient au bleu du ciel : 120 et 50, vitres peintes plus sombres.
+- **Noms du carrefour.** À leur taille, 4 pixels de haut depuis la barrière : panneaux de 1 à 1,5 m en plus.
+- **Vérifié sans être livré** : `haussmann` rebâti sur place puis remis : `t559-raccord` passe en entier (8 essais) ; 1 768 036 octets (+58 140), 50 178 triangles au pire (+1 495), 38 appels et 21,6 Mio comme avant. C'est ce qui attend T570 à la fusion.

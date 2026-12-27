@@ -41,10 +41,6 @@ function caches(N, F) {
 /** Les vues lointaines et replis d'un lieu ne sont pas dessinés quand le voisin qu'ils imitent est là. */
 const vrais = L => L.filter(q => !/^(loin|repli)-/.test(q.nom));
 
-/** Lieux dont le paquet est d'avant `pignons.py` : bâtis en même temps par T570. À vider en les rebâtissant ; l'essai échoue sur une ligne devenue inutile. */
-const A_REBATIR = ['haussmann', 'augustin', 'opera'];
-const deja = q => A_REBATIR.find(n => q.pignon.replace(/^loin-/, '').startsWith(n + '-'));
-
 describe('T571 : pignons et façades', () => {
   it('aucun pignon nu sur une façade, dans chaque lieu et sur chaque paire de lieux voisins', async () => {
     const paires = ZONES.flatMap(z => [z.nom, ...[z.parent, ...(z.liens ?? []).map(l => l.avec)].filter(Boolean)].map(v => [z.nom, v])), L = [];
@@ -53,8 +49,7 @@ describe('T571 : pignons et façades', () => {
       for (const [g, f] of a === b ? [[A, A]] : [[A, B], [B, A]]) L.push(...a === b ? caches(g.nus, f.faces) : caches(vrais(g.nus), vrais(f.faces)));
     }
     expect(paires.length).toBeGreaterThan(ZONES.length);
-    expect(L.filter(q => !deja(q)).map(q => `${q.pignon} (${q.x}, ${q.y}) : ${q.m2} m² de ${q.facade}`)).toEqual([]);
-    expect(A_REBATIR.filter(n => !L.some(q => deja(q) === n)), 'lieux rebâtis : les retirer de A_REBATIR').toEqual([]);
+    expect(L.map(q => `${q.pignon} (${q.x}, ${q.y}) : ${q.m2} m² de ${q.facade}`)).toEqual([]);
   }, 60000);
   it('témoin : un pan de pierre posé 2 cm devant une façade de Tronchet se voit, 20 cm derrière non', async () => {
     const { faces } = await pans('tronchet'), f = faces.filter(q => !/^loin/.test(q.nom)).sort((a, b) => (b.z[1] - b.z[0]) * (b.s[1] - b.s[0]) - (a.z[1] - a.z[0]) * (a.s[1] - a.s[0]))[0], pan = d => [{ ...f, nom: 'pan', P: f.P.map(([x, y, z]) => [x + f.n[0] * d, y + f.n[1] * d, z]) }];

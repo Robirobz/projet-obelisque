@@ -3,6 +3,8 @@ docs/details-augustin.md. Constructeur `augustin` ; pièces en plus dans `style.
 import math
 
 import atlas_monuments as AT
+import atlas_serre as AS
+import caches as CA
 import cavaliere as CV
 import cercle as CR
 import croisee as C
@@ -21,7 +23,9 @@ def construire(nom, fiche):
     import json, os
     f = os.path.join(C.B.DONNEES, nom + '.json')
     if not os.path.exists(f): raise SystemExit('relevé absent : python3 tools/lieux/lieu.py %s --releve' % nom)
-    return Augustin(nom, fiche, json.load(open(f, encoding='utf-8'))).rendre()
+    sim, vie, mailles, textures, mats, *reste = Augustin(nom, fiche, json.load(open(f, encoding='utf-8'))).rendre(); mats = [k for k in mats if any(e['mat'] == k['nom'] for e in mailles) or k['nom'] in ('z-sol', 'z-platane')]; la = {t for k in mats for t in k['tex'].values()}
+    mailles = CA.retirer(nom, mailles)                                         # T570
+    return (sim, vie, mailles, AS.serrer(mailles, [t for t in textures if t['nom'] in la or not t['nom'].startswith('route')], fiche['paquet']['style']['atlas_vide']), mats, *reste)
 
 
 class Augustin(C.Croisee):
@@ -98,8 +102,11 @@ class Augustin(C.Croisee):
         self.st = {**self.st, 'pieces': [q for q in self.st.get('pieces', []) if q['genre'] != 'grille']}; super().clore()
 
     def fermer_rue(self, u, w):
-        """La barrière basse de la rue du Havre d'un bout à l'autre, trottoirs compris : quatre fois moins de triangles que des potelets."""
-        C.GA.barriere(Repere(self.F, *u, math.atan2(w[1] - u[1], w[0] - u[0]), self.solide), math.dist(u, w), pas=2.6)
+        """La barrière basse de la rue du Havre d'un bout à l'autre, trottoirs compris : quatre fois moins de triangles que des potelets.
+        T570 : sa seule face visible, celle de l'aire, sous les commerces du boulevard."""
+        L = math.dist(u, w); n = ((u[1] - w[1]) / L, (w[0] - u[0]) / L); m = ((u[0] + w[0]) / 2, (u[1] + w[1]) / 2); ici = lambda s: any(C.B.PLN.dans_boite(b, m[0] - q * n[0], m[1] - q * n[1], 0) for b in self.aire for q in (s, 2.5 * s))
+        if not ici(1.2) and ici(-1.2): u, w = w, u
+        C.GA.barriere(Repere(self.F, *u, math.atan2(w[1] - u[1], w[0] - u[0]), self.solide), L, pas=2.6, dos=False)
 
     def peindre_sol(self):
         self.p.herbe |= self.p.masque(self.gazons); super().peindre_sol(); Fe, p = self.Fe, self.p; s = Fe.lire(p, p.masque(self.st.get('sable', [])) & ~p.herbe)

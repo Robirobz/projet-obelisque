@@ -78,12 +78,15 @@ Paquet v10. 50 des 52 façades du relevé (`details-tronchet.md`) ; les deux aut
 - **Coût** (`lieu.mjs`, avant → après) : 47 759 → 50 837 triangles au pire, 37 → 39 appels sur 40 (le mobilier passe de trois blocs à deux), 1 541 168 → 1 776 560 octets, 20,0 → 23,6 Mio sur 24. Aucun programme de plus. **Les textures sont au plafond.**
 - **Limites** : la rue vue du boulevard ou de la Madeleine, quand le paquet n'est pas chargé, garde ses façades peintes ordinaires. Rue Vignon, les cinq commerces se voient par-dessus la haie. Temps d'image non mesuré, rien vu sur un vrai iPhone.
 
+## T570 (27 déc.)
+
+v15 : rien de neuf dans la rue ; le boulevard s'y voit avec ses vrais commerces. 1 766 800 octets, 49 745 triangles au pire, 39 appels, 23,6 Mio.
+
 ## T571, relecture du 27 décembre
 
-Paquet v15.
+Paquet v16.
 - **Pignons.** Deux rangées qui se touchent à angle droit ont chacune un pignon de pierre dans le plan de la façade de l'autre. D'un lieu à l'autre, personne ne le voyait à la construction : de grands aplats beiges couvraient les étages à l'angle nord-est de la Madeleine dès que la rue s'ouvrait. `commun/pignons.py`, appelé à l'écriture de tout paquet (`zones.py`), lit les façades du lieu et de ses voisins (parent, enfants, `liens`) et taille les pignons autour d'elles ; ce qui dépasse au-dessus reste. Ici 978 m² ôtés, 281 à `madeleine`, 255 à `havre`, 0 à `royale`.
 - **Façade seule** (`bouts`, au bord du cadre) : 3,4 m d'épaisseur au lieu de 16, et son bout porte des fenêtres. C'était le pan beige de 16 m sur 26 en travers de la rue de côté, à (24 ; 951), dans le paquet `haussmann`.
 - **Locaux vides** (`commun/vitrines_vides.py`) : toits de Paris la nuit (« Ouverture prochaine »), papier kraft (« Travaux en cours »), rideau roulant peint, feuillage (« Bientôt ici »). Plus d'affiches rouges et bleues, plus de baies blanches.
 - **Bambin Baleine** remplace l'ancien nom de y 762 à 771 : baleine, phare, plus aucun bateau.
-- **Mesuré** (`lieu.mjs`, v14 puis v15) : 1 769 700 → 1 786 232 octets ; v15 : 50 041 triangles au pire, 39 appels, 23,9 Mio. **Textures pleines.**
-- **Limite** : la vue lointaine du boulevard vient encore de `haussmann` v13, avec son pan nu ; rebâtir après lui.
+- **Mesuré** (`lieu.mjs`, v14, v15 de T570, puis v16) : 1 769 700, 1 766 800, 1 785 036 octets ; v16 : 49 862 triangles au pire, 39 appels, 23,9 Mio. **Textures pleines.**

@@ -93,11 +93,15 @@ Paquet v9. Les 29 façades du relevé (`details-havre.md`) : 26 devantures dans 
 
 **Limites.** 279 triangles libres : le prochain ajout doit en ôter. `haussmann` passe à v11 et `tronchet` à v13 pour montrer le nouveau lycée porte fermée, l'un reprenant la vue de l'autre ; à l'angle du lycée et de la maison de Mandarine, un joint de quelques pixels laissait voir le ciel à 177 m : le mur de fond de `tronchet` (`fonds`) est allongé de 8 m. Porte fermée, les rez-de-chaussée y restent les anciennes façades peintes : `havre` les garde dans les modèles `du-voisin-*` (des octets, jamais dessinés chez lui) et `voisin.py` saute les maillages `-boutiques-`. Vitrines de pharmacie, Okili et Verres & Co d'après la charte seulement.
 
+## T570 (27 déc.)
+
+v11 : le mur sombre qui ferme les façades passe derrière l'intérieur des vitrines (il cachait leur fond peint, `augustin.md`), et le boulevard s'y voit avec ses vrais commerces. 1 784 472 octets, 58 808 triangles au pire, 35 appels, 19,9 Mio.
+
 ## T571, relecture du 27 décembre
 
-Paquet v11.
+Paquet v12.
 - **Passage** : ses portes de verre passent du fond (7 m) à l'entrée (0,6 m, `PORTES` de `boutiques.py`). Dans le couloir, la caméra sortait par les murs et montrait le vide ; on s'arrête maintenant devant les portes et on voit la galerie au travers. Le mur de droite montre ses deux vitrines (elles étaient dessinées à l'envers). Les potelets fermaient le bord de l'aire, que rien ne bornait : un mur déclaré aux portes les ôte.
 - **Verre clair** (`vitrage.py`, `_claire`) : environ trois fois moins opaque ; derrière le pavillon du parvis, tout l'écran se voilait de blanc. Il reste un léger voile.
-- **Abribus** : le dos est cette même vitre, c'était un panneau gris plein.
+- **Abribus** : le dos est la glace des vitrines, déjà chargée ; c'était un panneau gris plein.
 - Pignons taillés (`tronchet.md`, T571). « Croquignole » remplace l'ancien nom de l'enseigne aux beignets.
-- **Mesuré** (`lieu.mjs`) : 1 793 268 octets, 59 511 triangles au pire (489 libres), 35 appels, 19,9 Mio.
+- **Mesuré** (`lieu.mjs`) : 1 793 780 octets, 59 561 triangles au pire (439 libres), 35 appels, 19,9 Mio.

@@ -2,7 +2,7 @@
   "//": "Rue Tronchet (T382, docs/details-haussmann.md). Aire, mâts (Ville de Paris, éclairage public, ODbL), bancs, passages, pavés et fond tenus à la main ; arbres du relevé de la Ville.",
   "rang": 3,
   "paquet": {
-    "version": 15,
+    "version": 16,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -26,6 +26,7 @@
       },
       "pas_sol": 4,
       "genre": "rue",
+      "sel": 2,
       "gorge": 14.0,
       "hauteur": 22.0,
       "maisons": true,
