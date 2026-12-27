@@ -29,12 +29,22 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T581 | (owner, 27 Dec, his photo) `havre`: glass bubble, pit, granite slabs of the cour de Rome | review | builder-visual | `havre.md`, T581; frame time not measured |
 | T627 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places, one after the other): `docs/lieux/maubeuge.md` | doing | orchestrator | Branch `claude/charming-gauss-d1gxvh`. Flat, cars, no Invader, Lariboisière finished, no train |
 | T651 | `fayette` v5: ground, façades, shops done; now the link with `opera` | doing | builder-visual | T627. State of each place: `docs/lieux/<nom>.md`; leftovers: « Restes » of `maubeuge.md` |
-| T652 | `peletier` v3: ground, shops done; left: upper floors, link | doing | builder-visual | T627 |
+| T652 | `peletier` v4: ground, heights, 26 surveyed shops, B949 floors done (`peletier.md`); left: notables, link | review | builder-visual | T627 |
 | T653 | `maubeuge1` v2: ground done; now façades and shops | doing | builder-visual | T627 |
-| T654 | `maubeuge2` v2 hors jeu. Étape 2 (volumes, lumière, sol) : couloir de bus tracé après le coude, 11 baies creusées côté pair, 13 voitures dedans (27 avant, dans la file), fronts par immeuble : 45 façades à 0,66 m en moyenne de la BD TOPO (2,20 avant), partie droite à l'ombre des immeubles impairs (absente en v1), pignon du carrefour repris (`angles_arrondis`). 1 110 172 octets, 23 716 triangles, 22 appels. Reste : square de Maubeuge, façades, commerces, raccord (`docs/lieux/maubeuge2.md`) | review | builder-visual | T627 |
 | T655 | `maubeuge3` v2: ground done; left: crossing, façades, shops, link | todo | builder-visual | T627 |
 | T656 | `maubeuge4` v1; now volumes and recent façades | doing | builder-visual | T627 |
 | T650 | Server beyond 2,000 m (B913): `PORTEE_M` 3,500 (positions, climbs), `ZONES_PROTO` 9; Maubeuge fiches need `proto: 9`. Remains: redeploy the server once the places are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T627 |
+| B943 | `fayette`: bare corner wall (`angles_arrondis`) | review | | T651 |
+| B948 | Shop names of the Maubeuge places: search homonyms, replace the common ones | review | builder | T627. `fayette` v4: names searched, 12 changed; 135 of sud and `peletier` unsearched (B962). INPI not reachable. |
+| B949 | Glazed office façade, plain ground floors | review | builder-visual | T651 |
+| B960 | Other Maubeuge fiches: turn on the T651 keys (`fiche.md`) | todo | | T651 |
+| B961 | `fayette`: step 3b leftovers (`fayette.md`) | todo | | T651 |
+| B952 | `maubeuge2`: façades, shops, small square, notables | todo | | T654 |
+| B953 | `maubeuge2`: markings after the bend; roadway 6.1 m, parked cars bite the lane | todo | | T654 |
+| T653 | `maubeuge1` v2, `horsJeu` (`docs/lieux/maubeuge1.md`): heights per building vs BD TOPO (mean gap 0.70 m, was 3.44), bus and bike corridor, placette, bare corner wall given a facade, church tower redone from a photo, seen from s 116-134 (real, computed: 108-134). 34,791 triangles: 509 over the step's 2,000 (orchestrator decides: keep, or `portee` back to 35). Left: facades, shops, notables, life, link; raised placette floor, "BUS" paint | review | builder | T627 |
+| T653 | `maubeuge1`: same steps | doing | builder | T627 |
+| T654 | `maubeuge2` v2 hors jeu. Étape 2 (volumes, lumière, sol) : couloir de bus tracé après le coude, 11 baies creusées côté pair, 13 voitures dedans (27 avant, dans la file), fronts par immeuble : 45 façades à 0,66 m en moyenne de la BD TOPO (2,20 avant), partie droite à l'ombre des immeubles impairs (absente en v1), pignon du carrefour repris (`angles_arrondis`). 1 110 172 octets, 23 716 triangles, 22 appels. Reste : square de Maubeuge, façades, commerces, raccord (`docs/lieux/maubeuge2.md`) | review | builder-visual | T627 |
+| B943 | `fayette`: 5 m bare wall at the Pillet-Will corner | doing | | T651 |
 | B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | todo | | T627 |
 | B949 | Common glazed office façade, missing shop trades, repeated ground floors | doing | builder-visual | T651 |
 | T653 | `maubeuge1`: first pack, `horsJeu` (`docs/lieux/maubeuge1.md`); left: facades, link | review | builder | T627 |
