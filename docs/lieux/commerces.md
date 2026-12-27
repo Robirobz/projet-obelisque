@@ -142,6 +142,10 @@ Source : OpenStreetMap (date du dernier passage), numéros rapprochés de la bas
 
 État des noms (B948) : ✓ cherché sur le web (27 déc.), aucun commerce de ce nom et de ce métier relevé ; (métier) nom de métier, rien à chercher ; (repris) nom déjà en jeu ; **sans marque : pas cherché** (B962, budget de recherches épuisé ; y compris des remplaçants de B962). Le registre des marques (INPI) n'est pas accessible aux robots : tout reste à y vérifier à la main.
 
+T653 (27 déc.) : les 32 noms propres de `maubeuge1` restés sans marque cherchés sur le web (40 recherches, nom et métier seuls), aucun commerce de ce nom relevé. Un remplacé : « La Feuille Somnolente » (une boutique du même métier porte à Paris un nom bâti de même) devient « L’Herbier Somnolent », cherché à son tour. Restent sans marque les noms de `maubeuge2` (après la Friperie solidaire).
+
+T654, étape 3 (27 déc.) : les 25 noms propres de `maubeuge2` restés sans marque cherchés (28 recherches, nom et métier seuls), aucun commerce de ce nom. Voisins de nom, gardés : un café « Le Fennec » à Montréal ; « Le Yack » (Clermont-Ferrand) et « The Laughing Yak » (Londres) ; des salons « Ambre Coiffure ». Écartés pour Le Fennec Gourmet : Le Dromadaire Dodu (plusieurs « Le Dromadaire »), La Calebasse Rieuse (« La Calebasse », Québec), Le Tajine Funambule.
+
 Source : OpenStreetMap (chargé le 27 déc. ; dates de vérification de 2024 à 2026, beaucoup de points sans date) et adresses de la Ville. Devantures regardées en partie sur photos (T630, liste plus bas) ; les autres restent à voir avant de dessiner. Position = numéro et (x, y) du jeu ; pairs côté sud-est, impairs côté nord-ouest ; le numéro est le plus proche du point. Noms de jeu comparés aux sons à l’œil (au moins une syllabe d’écart), état ci-dessous. `~` : nom douteux. Cabinets et praticiens écartés ; indépendants à nom de personne : métier seul.
 
 ### Vu sur photos (T630, 2024-2025 ; s de l'axe)
@@ -153,15 +157,15 @@ Vus et absents du tableau :
 | s, côté | Métier | Vu | Jeu |
 |---|---|---|---|
 | -23, impair | brasserie d'angle, store jaune et brique | bois brun | Brasserie du Coin (métier) |
-| -23, impair | opticien, chaîne (carré bleu) | gris clair | Optique Belle-Mirette |
-| 320, pair | hôtel | crème, lettres noires | Hôtel du Palmier Nain |
+| -23, impair | opticien, chaîne (carré bleu) | gris clair | Optique Belle-Mirette ✓ |
+| 320, pair | hôtel | crème, lettres noires | Hôtel du Palmier Nain ✓ |
 | 320, impair | opticien, soins, massage | blanc, bordeaux | Lunettes, Massage (métier) |
-| 355, pair | chauffage et plomberie, chaîne | bandeau marine | Chauffe-Goutte |
+| 355, pair | chauffage et plomberie, chaîne | bandeau marine | Chauffe-Goutte ✓ |
 | 395, pair | hôtel ou résidence, club de sport | marine | Résidence, Gymnase (métier) |
-| 425, impair | brasserie | bleu roi | La Terrasse aux Pigeons |
-| 425, impair | coiffeur | noir, lettres blanches | Coiffure Boucle d’Ambre |
-| 430, pair | studio photo | blanc, lettres cursives | Atelier Sépia Nomade |
-| 470, rue pavée d'angle | serrurier, institut | rouge sombre, bois | Serrurerie, L’Écorce Rose |
+| 425, impair | brasserie | bleu roi | La Terrasse aux Pigeons ✓ |
+| 425, impair | coiffeur | noir, lettres blanches | Coiffure Boucle d’Ambre ✓ |
+| 430, pair | studio photo | blanc, lettres cursives | Atelier Sépia Nomade ✓ |
+| 470, rue pavée d'angle | serrurier, institut | rouge sombre, bois | Serrurerie, L’Écorce Rose ✓ |
 
 ### `maubeuge1` (de Châteaudun à La Tour d’Auvergne)
 
@@ -170,93 +174,93 @@ Vus et absents du tableau :
 | 1 (728,1658) | kiosque | Le Kiosque de Paris | Kiosque (métier) |
 | 1 (740,1678) | café | Café M | Café Lettrine ✓ |
 | 2 (767,1670) | supérette, chaîne | Carrefour City | Croisette Ville ✓ |
-| 6 (782,1709) | soins, chaîne | Body Minute | La Pause Velours |
-| 6 (789,1718) | restaurant | Au Bercail | L’Agneau Rêveur |
-| 5 (766,1734) | plombier-électricien | (artisan) | Le Coude de Cuivre |
-| 5 (770,1733) | fleuriste, chaîne | Monceau Fleurs | Le Parterre d’Églantine |
-| 8 (792,1726) | restaurant | Pristine | L’Assiette Azurine |
+| 6 (782,1709) | soins, chaîne | Body Minute | La Pause Velours ✓ |
+| 6 (789,1718) | restaurant | Au Bercail | L’Agneau Rêveur ✓ |
+| 5 (766,1734) | plombier-électricien | (artisan) | Le Coude de Cuivre ✓ |
+| 5 (770,1733) | fleuriste, chaîne | Monceau Fleurs | Le Parterre d’Églantine ✓ |
+| 8 (792,1726) | restaurant | Pristine | L’Assiette Azurine ✓ |
 | 8 (796,1732) | pharmacie | (pharmacie) | Pharmacie (métier) |
-| 7 (783,1756) | laverie | Laverie Éclat | Laverie du Hublot Joyeux |
-| 10 (805,1747) | caviste | Fro Paris Est | Le Tonnelet Volant |
+| 7 (783,1756) | laverie | Laverie Éclat | Laverie du Hublot Joyeux ✓ |
+| 10 (805,1747) | caviste | Fro Paris Est | Le Tonnelet Volant ✓ |
 | 10 (808,1750) | serrurier | Serrurerie | Serrurerie (métier) |
 | 7 (787,1763) (doublon probable du 8) | pharmacie | (pharmacie) | Pharmacie (métier) |
-| 10 (815,1753) | opticien | Autre Vue | Lorgnon & Compagnie |
-| 7 (790,1771) | coiffeur, chaîne | Biguine | Le Bigoudi Siffleur |
+| 10 (815,1753) | opticien | Autre Vue | Lorgnon & Compagnie ✓ |
+| 7 (790,1771) | coiffeur, chaîne | Biguine | Le Bigoudi Siffleur ✓ |
 | 7b (796,1779) | agence immobilière | La Tour Immo | Donjon Immo ✓ |
-| 12 (817,1772) | restaurant | Creime | La Jatte Ébréchée |
-| 7b (799,1787) | CBD | GreenClub CBD | La Feuille Somnolente |
-| 12 (823,1778) | hôtel | Beige | Hôtel Ficelle |
-| 14 (823,1788) | restauration rapide | Thym Sauvage | L’Origan Vagabond |
-| 14 (827,1796) | massage, ongles | Détente et Nails | Vernis Sieste |
+| 12 (817,1772) | restaurant | Creime | La Jatte Ébréchée ✓ |
+| 7b (799,1787) | CBD | GreenClub CBD | L’Herbier Somnolent ✓ |
+| 12 (823,1778) | hôtel | Beige | Hôtel Ficelle ✓ |
+| 14 (823,1788) | restauration rapide | Thym Sauvage | L’Origan Vagabond ✓ |
+| 14 (827,1796) | massage, ongles | Détente et Nails | Vernis Sieste ✓ |
 | 16 (829,1800) | beauté, chaîne | L'Atelier du Sourcil | Le Sourcil Circonflexe ✓ |
 | 9 (813,1812) | audioprothèse, chaîne | Amplifon | Le Tympan Gai ✓ |
-| 16 (833,1805) | bar | Chez Sab | Le Zinc à Rayures |
-| 16 (835,1808) | restauration rapide | Restaurant MBH Iris | La Gamelle Cabossée |
-| 18 (838,1816) | beauté | Rêve d'Orient | La Lanterne de Samarcande |
+| 16 (833,1805) | bar | Chez Sab | Le Zinc à Rayures ✓ |
+| 16 (835,1808) | restauration rapide | Restaurant MBH Iris | La Gamelle Cabossée ✓ |
+| 18 (838,1816) | beauté | Rêve d'Orient | La Lanterne de Samarcande ✓ |
 | 9b (823,1833) | immobilier, chaîne | Century 21 | Époque 22 ✓ |
-| 9b (822,1843) | immobilier, chaîne | Foncia | Porche & Tilleul |
+| 9b (822,1843) | immobilier, chaîne | Foncia | Porche & Tilleul ✓ |
 | 20 (848,1836) | mobilier ergonomique | La Boutique du Dos | L’Assise Droite ✓ |
-| 20 (852,1841) | téléphonie | MBG Mobile | Le Combiné Pressé |
+| 20 (852,1841) | téléphonie | MBG Mobile | Le Combiné Pressé ✓ |
 | 22 (855,1847) | agence immobilière | AGC | Agence (métier) |
 | 22 (861,1854) | pressing | Pressing - Laverie | Pressing (métier) |
-| 24 (860,1858) | primeur | Primeur Éthique | Le Radis Ravi |
-| 11 (838,1872) | épicerie bio, chaîne | Biocoop | Le Panier Moussu |
-| 24 (865,1859) | librairie | La Petite Découverte | Le Marque-Page Égaré |
-| 11 (849,1878) | immobilier | Moriss Immobilier | Logis Girouette |
-| 26 (873,1876) | voyages, chaîne | Selectour | La Valise Bouclée |
+| 24 (860,1858) | primeur | Primeur Éthique | Le Radis Ravi ✓ |
+| 11 (838,1872) | épicerie bio, chaîne | Biocoop | Le Panier Moussu ✓ |
+| 24 (865,1859) | librairie | La Petite Découverte | Le Marque-Page Égaré ✓ |
+| 11 (849,1878) | immobilier | Moriss Immobilier | Logis Girouette ✓ |
+| 26 (873,1876) | voyages, chaîne | Selectour | La Valise Bouclée ✓ |
 | 11b (854,1886) | animalerie | C4V | La Moustache Gourmande ✓ |
-| 11b (856,1887) | téléphonie | Repaire Phone | La Puce Rafistolée |
-| 13 (862,1897) | vêtements | Le Sourire Multicolore | Pois & Rayures |
-| 26 (878,1891) | immobilier | Gemalia | Pierre & Colombage |
-| 13 (865,1904) | vêtements | Bouncewear | Saute-Ruisseau |
-| 28 (885,1900) | beauté | Néo-Image | Le Miroir de Lison |
-| 15 (867,1910) | confiserie | La Varenne Versailles | La Dragée Bergamote |
-| 28 (885,1905) | cordonnier | Passion Souliers | Le Talon Sifflotant |
+| 11b (856,1887) | téléphonie | Repaire Phone | La Puce Rafistolée ✓ |
+| 13 (862,1897) | vêtements | Le Sourire Multicolore | Pois & Rayures ✓ |
+| 26 (878,1891) | immobilier | Gemalia | Pierre & Colombage ✓ |
+| 13 (865,1904) | vêtements | Bouncewear | Saute-Ruisseau ✓ |
+| 28 (885,1900) | beauté | Néo-Image | Le Miroir de Lison ✓ |
+| 15 (867,1910) | confiserie | La Varenne Versailles | La Dragée Bergamote ✓ |
+| 28 (885,1905) | cordonnier | Passion Souliers | Le Talon Sifflotant ✓ |
 | 30 (890,1910) | vêtements | Conjuguez vos Envies | Accordez vos Goûts ✓ |
 | 15 (871,1920) | opticien | (opticien) | Opticien (métier) |
 | 32 (899,1928) | boutique solidaire : ni nom ni emblème | Croix-Rouge | Friperie solidaire (métier) |
 | 17 (881,1939) | restaurant | Fama | La Famette ✓ |
-| 17 (886,1945) | restaurant | Phô Neuf | La Louche Parfumée |
-| 19 (887,1948) | pâtisserie | Pâtisserie Rayonnance | Pâtisserie Mirliflore |
-| 29 (924,2012) | bar | Le Chauve qui rit | Le Barbu Songeur |
-| 44 (953,2015) | restauration rapide | Snack Attack | La Fringale Pressée |
-| 44 (950,2018) | café | Le Disque Bleu | Le Palet Vert |
+| 17 (886,1945) | restaurant | Phô Neuf | La Louche Parfumée ✓ |
+| 19 (887,1948) | pâtisserie | Pâtisserie Rayonnance | Pâtisserie Mirliflore ✓ |
+| 29 (924,2012) | bar | Le Chauve qui rit | Le Barbu Songeur ✓ |
+| 44 (953,2015) | restauration rapide | Snack Attack | La Fringale Pressée ✓ |
+| 44 (950,2018) | café | Le Disque Bleu | Le Palet Vert ✓ |
 | 31 (934,2031) | boulangerie | Pâtisserie Hubert | Boulangerie du Coin (métier) |
 | 33 (941,2051) | supermarché, chaîne | Carrefour Market | Croisette Marché ✓ |
 | 46 (966,2042) | pharmacie | (pharmacie) | Pharmacie (métier) |
 | 46 (978,2062) | café | Odette & Aimé | Lucette & Léon ✓ |
 | 35 (964,2080) | soin | Centre dentaire Smile Only | Centre dentaire (métier) |
-| 35 (977,2096) | billards, baby-foot | René Pierre | Jean Caillou |
+| 35 (977,2096) | billards, baby-foot | René Pierre | Jean Caillou ✓ |
 | 50 (995,2084) | immobilier | César & Brutus | Auguste & Néron ✓ |
 | 52 (999,2089) | restaurant | Sushi Boubou | Maki Dodu ✓ |
-| 52 (1003,2093) | couture | Au Fil d'Amel (broderie, vu) | La Bobine Pervenche |
-| 54 (1005,2097) | assurance, chaîne | MMA | Parapluie Pourpre Assurances |
+| 52 (1003,2093) | couture | Au Fil d'Amel (broderie, vu) | La Bobine Pervenche ✓ |
+| 54 (1005,2097) | assurance, chaîne | MMA | Parapluie Pourpre Assurances ✓ |
 
 ### `maubeuge2` (jusqu’à Magenta)
 
 | N° (x, y) | Métier | Réel | Jeu |
 |---|---|---|---|
 | 54 (1008,2101) | local sans nom au relevé | — | (devanture sans enseigne) (métier) |
-| 37 (998,2118) | restaurant | Delices du Sahel | Le Fennec Gourmet |
+| 37 (998,2118) | restaurant | Delices du Sahel | Le Fennec Gourmet ✓ |
 | 54 (1013,2108) | téléphonie, services | Petros Multi Service | Multi Services (métier) |
-| 37 (998,2125) | hôtel | Hôtel de Paris | Hôtel du Cerf-Volant |
+| 37 (998,2125) | hôtel | Hôtel de Paris | Hôtel du Cerf-Volant ✓ |
 | 56 (1017,2112) | assurance, chaîne | Gan Assurances | Gantelet Assurances ✓ |
-| 39 (1011,2133) | fleuriste | Sidney Fleurs | Le Mimosa Bavard |
-| 41 (1022,2148) | maroquinerie | Ohso | Le Cuir Pivert |
+| 39 (1011,2133) | fleuriste | Sidney Fleurs | Le Mimosa Bavard ✓ |
+| 41 (1022,2148) | maroquinerie | Ohso | Le Cuir Pivert ✓ |
 | 43 (1026,2154) | restaurant | Bella Luna | Chiaro di Sole ✓ |
 | 58 (1046,2140) | pharmacie | (pharmacie) | Pharmacie (métier) |
-| 43 (1031,2161) | restaurant | Tibet Kitchen | Le Yak Jovial |
+| 43 (1031,2161) | restaurant | Tibet Kitchen | Le Yak Jovial ✓ |
 | 60 (1053,2153) | intérim | BGI | Emploi (métier) |
 | 45 (1039,2166) | publicité (bureau) | Publi Provence | (plaque discrète) (métier) |
-| 60 (1065,2162) | supermarché, chaîne | Franprix | Parisette |
+| 60 (1065,2162) | supermarché, chaîne | Franprix | Parisette ✓ |
 | 47 (1048,2178) | caviste, table | Taverna Baraonda | Osteria Tumulto ✓ |
 | 47 (1054,2185) | quincaillerie | Au Forum du Bâtiment | La Truelle Joyeuse ✓ |
-| 49 (1057,2190) | immobilier | Providence Immobilier | L’Immobilière du Hibou |
+| 49 (1057,2190) | immobilier | Providence Immobilier | L’Immobilière du Hibou ✓ |
 | 62 (1082,2189) | motos | City Bikes | Le Guidon Zélé ✓ |
-| 51 (1072,2208) | beauté | L'Atelier de Beauté | La Houppette Lilas |
+| 51 (1072,2208) | beauté | L'Atelier de Beauté | La Houppette Lilas ✓ |
 | 62 (1088,2196) | intérim | Sopratec | Intérim (métier) |
-| 53 (1078,2215) | intérim, chaîne | Sirius Interim | Nacelle Emploi |
-| 74 (1096,2205) | restauration rapide | Gang Nam | Le Chou Pimenté |
+| 53 (1078,2215) | intérim, chaîne | Sirius Interim | Nacelle Emploi ✓ |
+| 74 (1096,2205) | restauration rapide | Gang Nam | Le Chou Pimenté ✓ |
 | 55 (1085,2222) | coiffeur | Hoji | La Mèche Zinzoline ✓ |
 | 74 (1101,2211) | épicerie | Saisonniers | Les Quatre Récoltes ✓ |
 | 55 (1089,2226) | intérim | SPI Interim | Intérim (métier) |
