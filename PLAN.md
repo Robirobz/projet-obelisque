@@ -32,7 +32,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T650 | Server beyond 2,000 m (B913): `PORTEE_M` 3,500 (positions, climbs), `ZONES_PROTO` 9; Maubeuge fiches need `proto: 9`. Remains: redeploy the server once the places are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T627 |
 | T652 | `peletier`: first pack, `horsJeu` (`docs/lieux/peletier.md`); left: facades, stand-ins | review | builder | T627 |
 | B943 | `fayette`: 5 m bare wall at the Pillet-Will corner | doing | | T651 |
-| B948 | Shop names of the Maubeuge places: search homonyms, replace the common ones | review | builder | T627. `fayette` names searched, pack rebuilt; rest of sud and `peletier` in B962. INPI not reachable. |
+| B948 | Shop names of the Maubeuge places: search homonyms, replace the common ones | review | builder | T627. `fayette` v4: names searched, 12 changed; 135 of sud and `peletier` unsearched (B962). INPI not reachable. |
 | B949 | Common glazed office façade, missing shop trades, repeated ground floors | doing | builder-visual | T651 |
 | B952 | `maubeuge2`: façades, shops, small square, notables | todo | | T654 |
 | B953 | `maubeuge2`: markings after the bend; roadway 6.1 m, parked cars bite the lane | todo | | T654 |

@@ -330,15 +330,15 @@ Futurs `fayette` (jusqu'à s 311) et `peletier`. Qui est là : OpenStreetMap du 
 | 58 D (461,1159) | | local vide | (ex Minelli) | rideau baissé (métier) |
 | 83 D (477,1178) | 4 La Fayette | café | Paul Et Julienne | Jules et Pauline ✓ |
 | 92 D (483,1185) | | boulangerie | Ernest & Valentin | Fournil Armand ✓ |
-| 99-107 D (490,1192) | | maroquinerie ; bar | Maroquinerie Lafayette ; Le Royal | La Fayelle ✓ ; Le Royalin ✓ |
+| 99-107 D (490,1192) | | maroquinerie ; bar | Maroquinerie Lafayette ; Le Royal | La Fayelle ✓ ; Le Royaumin ✓ |
 | 114 D (499,1201) | | pharmacie | Pharmacie Harrane | Pharmacie (métier) |
 | 122 D (503,1208) | | restauration rapide | Pomme de Pain | Poire de Mie ✓ |
 | 130 D (509,1214) | 10 La Fayette | café, chaîne | Comptoirs Richard | Comptoirs Ricochet ✓ |
-| 136 G (494,1235) | 5 La Fayette | restaurant | Tivoli | Le Tivolin ✓ |
+| 136 G (494,1235) | 5 La Fayette | restaurant | Tivoli | La Tivolette ✓ |
 | 136-143 D (513,1218) | | restaurants | Gandhi Jis ; Midi 12 | Le Gange Joli ✓ ; Midi Douzette ✓ |
 | 142 G (494,1243) | | hôtel | Excelsior | Hôtel Éminence ✓ |
 | 150 G (504,1245) | | jeux | Le Damier de l'Opéra | La Case Noire ✓ |
-| 156 D (526,1232) | | téléphones | Vivre Mobile | Vibre Mobile ✓ |
+| 156 D (526,1232) | | téléphones | Vivre Mobile | Vibreur Mobile ✓ |
 | 157-164 (509,1250 ; 532,1238) | | café ; restaurant | The Family ; À Côté | Le Familier ✓ ; Porte Voisine ✓ |
 | 172 D (538,1244) | | vêtements | Bruno Saint-Hilaire | Benoît Saint-Aubin ✓ |
 | 181 D (543,1251) | | déstockage | Dégrif des stocks | Griffes en Stock ✓ |
