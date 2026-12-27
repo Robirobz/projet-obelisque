@@ -82,3 +82,9 @@ Façades, théâtre et enseignes sans photo ; luminaires des bassins non dessin�
 - **Mesures** (`node test/lieu.mjs`) : 2 072 332 octets (1 548 842 téléchargés), 54 008 triangles au pire, 41 appels : exception bornée à 41 dans `exceptions.mjs` (accord du propriétaire, 27 déc. : 46 au plus pour cette PR). **Il reste 24 820 octets** sous `octetsMax`.
 - **Vues** (une sonde, rendu logiciel, paquet d'avant la fusion de T684) : porte fermée 46 à 55 appels et 71 360 à 81 771 triangles ; ouverte 59 à 63 appels, 98 467 à 103 229 triangles.
 - Ordre de construction : `rondpoint`, `elysees`, `rondpoint` (chacun lit le paquet de l'autre) ; deux tours de suite rendent les mêmes octets. Essai : `t685-raccord.test.mjs`. Détail : `PROGRESS.md`, « T685 ».
+
+## T689, les bouches de rue filent jusqu'à du bâti (27 déc.), paquet v11 (v10 est celui de T686)
+
+- **`style.fuites`** (`tools/lieux/commun/rue_loin.py`), hors du cadre, sans solide : au nord (y 130, x -847,5 à -606) le jardin continue 70 m, sol relu en miroir, trois rangs de platanes, front de cinq étages au fond ; au sud-ouest (x -1000, y -57 à -106,5) la rue file 150 m au cap 243,4 entre deux fronts à plat jusqu'à un fond bâti. `RondPoint.bouts` n'y pose plus de façade nue.
+- **Mur nord de la porte d'`elysees`** : les boîtes de l'aire qui finissaient à y 33,25 finissent à 32,9, la hauteur de la porte : plus d'arrêt à (-993 ; 33).
+- **Mesures** (`node test/lieu.mjs`) : dans `PROGRESS.md`, « T689 ». Il reste moins de 3 ko sous `octetsMax`. Essai : `client/test/t689-bouches.test.mjs`.

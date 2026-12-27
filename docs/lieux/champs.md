@@ -116,3 +116,9 @@ Demandé : 3 500 triangles, 8 appels, 90 000 octets et 60 000 téléchargés de 
 - **Payé par** : `champs-mobilier1` fondu dans `-mobilier3` et `champs-pierre2` dans `-pierre1` (un bloc fondu se dessine dès qu'une de ses moitiés est en vue : jusqu'à 16 537 triangles de pierre de plus dans une vue tournée vers la place, non mesuré en temps d'image) ; mobilier au pas de 1/128 m, vue lointaine au pas de 1/64 m et seuil `PIXELS` 50 (1 429 triangles, 1 874 avant) ; troncs : prisme à 28 m (32), plus rien à 115 m (130) ; bancs en copies jusqu'à 85 m (100).
 - **Mesures v9** (`node test/lieu.mjs champs`) : 2 035 988 octets (reste 61 164), 1 520 378 téléchargés, 59 444 triangles au pire, 39 appels, 16 matériaux dérivés. La marge visée (38 appels, 59 000 triangles) n'est pas atteinte ; le propriétaire a relevé les plafonds pour cette PR (69 000 triangles, 46 appels), sans qu'une exception soit nécessaire.
 - **Vues** (une sonde, rendu logiciel) : porte fermée 42 à 45 appels, 81 590 à 82 507 triangles ; ouverte 66 à 71 appels, 120 197 à 122 302.
+
+## T689, l'horizon de la porte fermée du Rond-Point (27 déc.), paquet v12
+
+- **Cause** : `vue_lointaine` garde les triangles vus en assez de pixels ; les façades en relief du rond-point, à 350 m et plus, sont faites de triangles trop petits : aucune n'était gardée, et l'horizon peint se voyait entre les arbres.
+- **`_fronts_lointains`** (`champs.py`) : un pan et un brisis par maison du relevé du Rond-Point (`rangees.json`), 0,6 m derrière le vrai mur, dans les deux maillages de façade existants (aucun appel de plus) ; et les façades de l'avenue tirées de l'image d'`elysees` que porte `rondpoint` (`poser`, `au_dela`).
+- **Mesures** : dans `PROGRESS.md`, « T689 » ; exception bornée de triangles (accord du propriétaire, 27 déc.). Reste un cap ouvert de 1° au sud (débouché de la rue du sud-ouest). Essai : `client/test/t689-bouches.test.mjs`.

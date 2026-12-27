@@ -2,7 +2,7 @@
   "//": "Champs-Élysées, avenue basse (T613, docs/details-elysees.md). Tenu à la main dans son repère : y le long de l'avenue vers l'Étoile (ouest), x vers le nord.",
   "rang": 21,
   "paquet": {
-    "version": 10,
+    "version": 11,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -187,7 +187,7 @@
         -33,
         35,
         2,
-        462
+        465
       ],
       "clarte": 1.24,
       "terrasses": 4,
@@ -847,7 +847,7 @@
         0.04,
         -0.1
       ],
-      "sel": 3,
+      "sel": 100,
       "repli": {
         "nom": "rondpoint",
         "sol": [
@@ -903,7 +903,59 @@
       "barriere": [
         -33.7,
         35.9
-      ]
+      ],
+      "voisin": {
+        "nom": "georgev",
+        "sol": [
+          425,
+          0
+        ],
+        "barriere": [
+          -30.3,
+          35.2,
+          0.45
+        ],
+        "large": 36,
+        "vue": {
+          "x": [
+            -1030,
+            -1150,
+            -1270,
+            -1370,
+            -1430,
+            -1462
+          ],
+          "y": [
+            -25,
+            -3,
+            20
+          ],
+          "caps": [
+            -10,
+            0,
+            10
+          ],
+          "pixels": 10,
+          "pres": 20,
+          "plafond": 3000,
+          "sans": [
+            "georgev-peinture",
+            "georgev-boutiques-verre"
+          ],
+          "fondre": [
+            [
+              "mur-ombre",
+              "mur-dos"
+            ]
+          ],
+          "modeles": [
+            [
+              "platane-loin",
+              "platanes"
+            ]
+          ]
+        }
+      }
     }
   },
   "catalogue": {

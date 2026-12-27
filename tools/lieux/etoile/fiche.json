@@ -2,7 +2,7 @@
   "//": "Place de l'Étoile (T615, docs/details-arc.md). Repère : origine à la porte, y vers l'Arc (cap 180°), x vers le nord ; toutes les cotes de `style` y sont.",
   "rang": 23,
   "paquet": {
-    "version": 7,
+    "version": 8,
     "constructeur": "etoile",
     "releve": {
       "bbox": [
@@ -94,7 +94,7 @@
         [
           123.5,
           223.7,
-          141.5,
+          140.5,
           245.7
         ],
         [
@@ -133,7 +133,7 @@
           150
         ],
         [
-          -142.5,
+          -141.0,
           223.7,
           -124.5,
           245.7,
@@ -822,9 +822,9 @@
       ],
       [
         -2124.7,
-        129.5,
+        129.0,
         11.0,
-        9.0
+        8.5
       ],
       [
         -2191.2,
@@ -862,9 +862,9 @@
       ],
       [
         -2124.7,
-        -136.5,
+        -135.75,
         11.0,
-        9.0
+        8.25
       ],
       [
         -2058.2,
@@ -901,11 +901,6 @@
           "Place de l'Étoile",
           -2085,
           -40
-        ],
-        [
-          "Avenue des Champs-Élysées",
-          -1900,
-          -3
         ]
       ],
       "reperes": []
@@ -928,6 +923,5 @@
       "repli-feuilles",
       "repli-sol"
     ]
-  },
-  "horsJeu": "parent `georgev` lui-même hors jeu ; raccord avec `georgev` fait (T681), décor de l'Arc à finir (T615)"
+  }
 }

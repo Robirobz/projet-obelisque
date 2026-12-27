@@ -59,10 +59,11 @@ def _quad(H, r, pts, n, ton, bas, haut, plein=False):
     H.face(pts, n, uv=[(u0, v0), (u1, v0), (u1, v1), (u0, v1)], color=[[q * bas for q in ton]] * 2 + [[q * haut for q in ton]] * 2)
 
 
-def tailler(H, arbres, opt, poses):
+def tailler(H, arbres, opt, poses, voisins=()):
     """`arbres` : [(x, y, rang de l'échelle dans `poses`)], dans l'ordre du relevé ; `H` : les houppiers du lieu (`PL.Houppiers`).
+    `voisins` (T686) : [(x, y)], les arbres taillés du lieu d'à côté : ils comptent dans les rangs et ne sont pas dessinés ici.
     Rend les emprises au sol des blocs [(quatre coins, bas, haut)] pour l'ombre peinte, et les arbres taillés [(x, y)]."""
-    o = {**DEFAUT, **(opt if isinstance(opt, dict) else {})}; r = np.random.RandomState(682); P = [(a[0], a[1]) for a in arbres]
+    o = {**DEFAUT, **(opt if isinstance(opt, dict) else {})}; r = np.random.RandomState(682); P = [(a[0], a[1]) for a in arbres] + [(float(v[0]), float(v[1])) for v in voisins]
     prec, suiv, sens = rangs(P, o['pas_max']); w, zb = o['demi'], o['bas']; emprises, pris = [], []
     for i, (x, y, k) in enumerate(arbres):
         if prec[i] < 0 and suiv[i] < 0 and not sens[i].any(): H.arbre(x, y, poses[k - 1], poses[k]); continue   # ni rang ni voisin : houppier ordinaire

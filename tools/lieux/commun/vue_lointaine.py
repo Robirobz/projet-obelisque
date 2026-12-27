@@ -40,16 +40,18 @@ def vus(T, poses, murs=()):
     return part
 
 
-def poser(mailles, textures, mats, nom, pre, poses, k=4, murs=(), sans=(), zone=None, sol=None, k_sol=4, modeles=(), plus=None, en='', uni=None, entiers=(), tout=None, a_part=()):
+def poser(mailles, textures, mats, nom, pre, poses, k=4, murs=(), sans=(), zone=None, sol=None, k_sol=4, modeles=(), plus=None, en='', uni=None, entiers=(), tout=None, a_part=(), au_dela=None):
     """Ajoute aux listes du paquet d'ici la vue du voisin `nom`, en maillages `<pre>-*`. `sans` : débuts des noms de maillages laissés ; `zone` :
     (x0, y0, x1, y1) à prendre ; `sol` : (x0, x1), le sol du voisin entre ces deux plans ; `modeles` : [(modèle, copies)] cuits à leur place, sans
     leur matériau ; `en` : un matériau qui prend aussi les faces des siens de même image (un appel au lieu de trois), chacune à la clarté qui domine, et avec `uni` (u, v) les volumes, à la teinte de ce point (ou { matériau : point }) ; `plus` : volumes joints ;
     `entiers` : maillages gardés tels quels (deux verres au même plan se cachent l'un l'autre) ; `tout` (x0, y0, x1, y1) : là, chaque triangle est gardé, vu ou non (on y marche autour) ;
-    `a_part` : matériaux que `en` ne prend pas (leur teinte est la leur). Rend le nombre de triangles."""
+    `a_part` : matériaux que `en` ne prend pas (leur teinte est la leur) ;
+    `au_dela` : { maillage `loin-*` du voisin : matériau du voisin de même image }, les fronts du lieu d'après, vus par l'ouverture (T689). Rend le nombre de triangles."""
     P = V.Paquet(nom); L, T = [], []; ici = {m['nom']: m for m in P.doc['mats']}; tex = {t['nom']: t for t in P.doc['tex']}; lots = {}; total = 0
     for m in P.doc['mailles']:
         n = m['nom']
-        if m.get('modele') or n.endswith('-sol') or 'bordures' in n or n.startswith(('loin-', 'repli', 'porte', *sans)): continue
+        if n in (au_dela or {}): m = {**m, 'mat': au_dela[n]}
+        elif m.get('modele') or n.endswith('-sol') or 'bordures' in n or n.startswith(('loin-', 'repli', 'porte', *sans)): continue
         A, idx = P.maille(n); p = A['position'].astype(float); t = np.stack([p[:, 0], -p[:, 2], p[:, 1]], 1)[idx].reshape(-1, 3, 3); g = np.arange(len(t))
         if zone: c = t.mean(1); g = np.flatnonzero((c[:, 0] > zone[0]) & (c[:, 0] < zone[2]) & (c[:, 1] > zone[1]) & (c[:, 1] < zone[3]))
         if len(g): L.append((m, A, idx.reshape(-1, 3)[g])); T.append(t[g])

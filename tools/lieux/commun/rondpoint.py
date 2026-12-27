@@ -181,6 +181,8 @@ class RondPoint(B.Brouillon):
         for b in self.aire: b[2] = min(b[2], x - 6.0)                           # un seul bord du côté de `champs` ; on n'en sort que par la porte
         self.aire.append([x - 15.0, y0, x + 3.0, y1])                      # jusqu'à la porte, 3 m dans `champs`
         X, s0, s1 = self.porte_ouest(); self.aire.append([X, s0, X + 9.5, s1])   # T685 : jusqu'à la porte d'`elysees`, à sa largeur (pas de ressaut pour qui longe le mur)
+        for b in self.aire:                                                     # T689 : au nord les deux boîtes voisines finissaient 0,35 m plus haut que la porte : un arrêt sans dessin contre le mur
+            if s1 < b[3] < s1 + 1: b[3] = s1
         self.p.jouable |= self.p.libre & self.p.masque([[(X, s0), (X + 9.5, s0), (X + 9.5, s1), (X, s1)]])      # le plan s'arrêtait à 6 m du bord : arbres et réverbères y étaient sans solide
         for px, py, e in self.st.get('rues_etroites', []):                        # T625 : une rue en biais dans une boîte droite : la boîte entrait de 1,1 m dans ses fronts
             for b in self.aire:

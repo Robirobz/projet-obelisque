@@ -20,6 +20,7 @@ import petit_palais as PP
 import raccord as RA
 import sculptures as SC
 import vue_lointaine as VL
+import zones_royale_facades as AT
 import zones_tuileries_feuil as FE
 import zones_tuileries_statues as ST
 from copies import modele
@@ -87,6 +88,21 @@ def joindre(m, autre):
     """Verse les triangles d'`autre` dans `m` (mêmes attributs)."""
     n = m.n(); m.idx += [i + n for i in autre.idx]
     for k in m.a: m.a[k] += autre.a[k]
+
+
+def _fronts_lointains(mailles, x_max):
+    """T689 : les fronts de `rondpoint` qui dépassent 240 m de sa porte, un pan et un brisis par maison de son relevé (`rangees.json`), 0,6 m derrière le vrai mur : leurs
+    façades en relief sont faites de trop petits triangles pour `vue_lointaine`, et l'horizon peint se voyait au ras du sol entre les arbres. Rend le nombre de triangles."""
+    R = json.load(open(os.path.join(fiches.LIEUX, 'rondpoint', 'rangees.json'), encoding='utf-8'))['rangees']; M = {k: next(e['m'] for e in mailles if e['nom'] == 'loin-rondpoint-' + k) for k in ('mur', 'mur-dos')}; n0 = sum(m.tri() for m in M.values())
+    for x0, y0, x1, y1, nx, ny, _, maisons, *_ in R:
+        L = math.dist((x0, y0), (x1, y1)); ux, uy = (x1 - x0) / L, (y1 - y0) / L
+        if min(x0, x1) > x_max or nx < -0.3 or L < 4: continue
+        m = M['mur' if nx * VERS_SOLEIL[0] + ny * VERS_SOLEIL[1] > 0.02 else 'mur-dos']
+        for s0, s1, h, f in maisons:
+            p = lambda s, r, z: (x0 + ux * s - nx * r, y0 + uy * s - ny * r, z); u0, u1 = f * 0.3, f * 0.3 + (s1 - s0) / AT.AL
+            for z0, z1, r1, v0, v1 in ((0.0, h, 0.6, 0.0, h / AT.AH), (h, h + 3.3, 2.6, 0.875, 0.945)):
+                m.face([p(s0, 0.6, z0), p(s1, 0.6, z0), p(s1, r1, z1), p(s0, r1, z1)], (nx, ny, 0), uv=[(u0, v0), (u1, v0), (u1, v1), (u0, v1)], aFen=[(0.0,) * 4] * 4)
+    return sum(m.tri() for m in M.values()) - n0
 
 
 class Champs(B.Brouillon):
@@ -266,8 +282,9 @@ class Champs(B.Brouillon):
                 if not c['niveaux']: del c['niveaux']
         F = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); RA.barriere_large(Repere(F, x - 0.45, y, math.pi / 2), y, g, y0, y1); mailles.append(dict(nom='porte-rondpoint', mat='vcFlat', m=F, plans=1))
         poses = [(px, py, 180 + a, q) for px, q in ((x + 4, 4 * self.PIXELS), (x + 30, self.PIXELS), (x + 90, self.PIXELS), (x + 200, self.PIXELS)) for py in (y - 30, y - 8, y + 8, y + 30) for a in (-22, 0, 22)]
-        n = VL.poser(mailles, textures, mats, 'rondpoint', 'loin-rondpoint', poses, k=4, sans=('rondpoint-peinture', 'rondpoint-eau', 'rondpoint-jet', 'rondpoint-boutiques-verre'), zone=(x - 410, -140, x + 6, 140), sol=(x - 410, x), k_sol=8,
-                     modeles=[('platane-loin', 'platanes')], en='z-mur', a_part=('z-mur-dos',), uni={'z-boutique-ombre': VL._point(VL.V.Paquet('rondpoint'), 'z-mur', (58, 54, 50))})
+        n = VL.poser(mailles, textures, mats, 'rondpoint', 'loin-rondpoint', poses, k=4, sans=('rondpoint-peinture', 'rondpoint-eau', 'rondpoint-jet', 'rondpoint-boutiques-verre'), zone=(x - 870, -245, x + 6, 210), sol=(x - 410, x), k_sol=8,
+                     modeles=[('platane-loin', 'platanes')], en='z-mur', a_part=('z-mur-dos',), au_dela={'loin-elysees-mur': 'z-mur', 'loin-elysees-mur-dos': 'z-mur-dos'}, uni={'z-boutique-ombre': VL._point(VL.V.Paquet('rondpoint'), 'z-mur', (58, 54, 50))})
+        n += _fronts_lointains(mailles, x - 240)
         # le sol de là-bas sans ses bordures de pelouse (des bandes 2 cm plus haut, sur la feuille qui continue dessous) : à cette finesse elles ne montrent rien
         m = next(e['m'] for e in mailles if e['nom'] == 'loin-rondpoint-sol'); P = np.asarray(m.a['position'], float).reshape(-1, 3); idx = np.asarray(m.idx).reshape(-1, 3); g = idx[P[idx][:, :, 1].max(1) < P[:, 1].min() + 0.01]
         s, inv = np.unique(g, return_inverse=True); nv = m.n(); m.a = {k: np.asarray(v, float).reshape(nv, -1)[s].reshape(-1).tolist() for k, v in m.a.items()}; m.idx = [int(i) for i in inv.reshape(-1)]

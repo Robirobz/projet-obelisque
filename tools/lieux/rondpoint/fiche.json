@@ -2,7 +2,7 @@
   "//": "Brouillon de lieu.py --nouveau : `aire`, `voile`, `coiffes`, `ecran` sont réécrits à chaque construction, sauf ceux que nomme `style.main`.",
   "rang": 20,
   "paquet": {
-    "version": 10,
+    "version": 11,
     "constructeur": "rondpoint",
     "releve": {
       "bbox": [
@@ -364,9 +364,9 @@
       ],
       [
         -850.625,
-        -17.125,
+        -17.3,
         131.375,
-        50.375
+        50.2
       ],
       [
         -879.375,
@@ -418,9 +418,9 @@
       ],
       [
         -799.875,
-        -2.875,
+        -3.05,
         193.875,
-        36.125
+        35.95
       ],
       [
         -717.5,
