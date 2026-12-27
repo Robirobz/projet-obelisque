@@ -2,7 +2,7 @@
 le style de la fiche. `rue` : rue de pierre ordonnée ; `boulevard` : large avenue plantée, terrasses, immeubles séparés ; `jardin`.
 Deux jeux de textures, jamais ensemble (24 Mo) : `pierre` (façades de l'atlas, platanes) et `parc` (feuillage et pavillons découpés).
 Les monuments, œuvres et détails signature restent à la main (docs/lieux/fiche.md)."""
-import json, math, os
+import importlib, json, math, os
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -876,7 +876,7 @@ class Brouillon:
     def rendre(self):
         nom = self.nom; self.avant = RA.avant(nom); self.civils = set(); self.OP = None; self.dessines = []; self.rangees = []; self.troncs_voisins = []; self.murs_sol, self.ombres_poly, self.barres, self.vertes, self.G_, self.socles = [], [], [], [], [], {}
         self.V = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); self.EM, self.profonds = GM.Etal(self.V, self.O), []
-        self.BO = (BL if self.st.get('boulevard') else BO).Boutiques(ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4) if self.rl else self.F, self.O, self.st['commerces'], any(v['genre'] == 'passage' for v in self.st.get('volumes', [])), [q[-1] for v in self.st.get('volumes', []) for q in v.get('arcades', [])]) if 'commerces' in self.st else None      # T557 : un lieu en biais garde leur relief à part, son parent ne le reprend pas (voisin.py)
+        self.BO = (importlib.import_module(self.st['boutiques']) if 'boutiques' in self.st else BL if self.st.get('boulevard') else BO).Boutiques(ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4) if self.rl else self.F, self.O, self.st['commerces'], any(v['genre'] == 'passage' for v in self.st.get('volumes', [])), [q[-1] for v in self.st.get('volumes', []) for q in v.get('arcades', [])]) if 'commerces' in self.st else None      # T557 : un lieu en biais garde leur relief à part, son parent ne le reprend pas (voisin.py)
         if self.jeu == 'pierre': self.FA.BO = self.BO                             # un parc n'a pas de maisons
         self.BE = BE.Est(ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4), self.O, self.st['commerces_est'], self.EM) if 'commerces_est' in self.st else None; self.commerces = [b for b in (self.BO, self.BE) if b]      # T569
         self.EA = Bassins(self.T if self.jeu == 'parc' else self.F, self.solide)
@@ -992,7 +992,7 @@ class Brouillon:
             axe, long = ('x', self.p.x1 - self.p.x0) if self.s['nx'] else ('y', self.p.y1 - self.p.y0); o = self.p.x0 if axe == 'x' else self.p.y0; reste = m; nb = self.st.get('blocs', 3 if long > 300 else 2)
             for i in range(1, nb): a, reste = trancher(reste, axe, o + long * i / nb); mailles.append(dict(nom='%s-%s%d' % (nom, base, i), mat=mat, m=a, **k)) if a.tri() else None
             if reste.tri(): mailles.append(dict(nom='%s-%s%d' % (nom, base, nb), mat=mat, m=reste, **k))
-        if self.jeu == 'pierre': mailles += self.FA.mailles(nom, (self.p.y0 + self.st.get('rangees_jusqu', self.p.y1)) / 2) if self.fronts else self.FA.mailles(nom); textures += self.FA.textures(); mats += self.FA.mats()
+        if self.jeu == 'pierre': mailles += self.FA.mailles(nom, (self.p.y0 + self.st.get('rangees_jusqu', self.p.y1)) / 2) if self.fronts and self.st.get('blocs') != 1 else self.FA.mailles(nom); textures += self.FA.textures(); mats += self.FA.mats()
         else:
             couper(self.T, 'pierre', 'vcFlatP'); couper(self.G, 'feuillage', 'z-ajoure')
             textures.append(dict(nom='atlas', l=1024, h=FE.H_AT, c=0, data=FE.atlas()[0], rep=1, aniso=4, srgb=1, type='image/webp')); mats.append(dict(nom='z-ajoure', base='ajoure', tex={'map': 'atlas'}))

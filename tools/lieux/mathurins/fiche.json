@@ -1,9 +1,9 @@
 {
-  "//": "Rue des Mathurins (T587, docs/details-mathurins.md) : brouillon tenu à la main, hors jeu jusqu'au raccord (T591).",
+  "//": "Rue des Mathurins (T587 brouillon, T588 dessin ; docs/details-mathurins.md) : tenu à la main, hors jeu jusqu'au raccord (T591).",
   "rang": 18,
   "horsJeu": "brouillon : porte pas encore ouverte dans la rue Tronchet (T591)",
   "paquet": {
-    "version": 1,
+    "version": 2,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -341,6 +341,158 @@
         [
           -1.9,
           185.5
+        ]
+      ],
+      "boutiques": "boutiques_mathurins",
+      "blocs": 1,
+      "commerces": [
+        [
+          -1,
+          0.0,
+          8.4,
+          "lainiers"
+        ],
+        [
+          -1,
+          19.0,
+          29.0,
+          "mt-provence"
+        ],
+        [
+          -1,
+          30.6,
+          40.4,
+          "mt-piada"
+        ],
+        [
+          -1,
+          42.0,
+          51.4,
+          "mt-kochi"
+        ],
+        [
+          -1,
+          52.4,
+          58.2,
+          "mt-coulisses"
+        ],
+        [
+          -1,
+          58.4,
+          61.7,
+          "mt-nusa"
+        ],
+        [
+          -1,
+          62.4,
+          68.6,
+          "mt-bol"
+        ],
+        [
+          -1,
+          69.6,
+          76.6,
+          "mt-greville"
+        ],
+        [
+          -1,
+          92.5,
+          100.5,
+          "mt-ophelie"
+        ],
+        [
+          -1,
+          128.0,
+          143.5,
+          "mt-tavan"
+        ],
+        [
+          -1,
+          153.5,
+          159.6,
+          "mt-ecrins"
+        ],
+        [
+          -1,
+          172.4,
+          181.6,
+          "mt-wicket"
+        ],
+        [
+          -1,
+          184.0,
+          197.0,
+          "mt-trinitaires"
+        ],
+        [
+          -1,
+          199.5,
+          207.5,
+          "mt-sandwichs"
+        ],
+        [
+          1,
+          0.0,
+          7.4,
+          "marionnette"
+        ],
+        [
+          1,
+          20.0,
+          30.0,
+          "mt-allure"
+        ],
+        [
+          1,
+          63.3,
+          74.7,
+          "th-mathurins"
+        ],
+        [
+          1,
+          75.3,
+          86.7,
+          "th-michel"
+        ],
+        [
+          1,
+          89.5,
+          95.6,
+          "mt-masque"
+        ],
+        [
+          1,
+          120.0,
+          140.0,
+          "mt-banque"
+        ],
+        [
+          1,
+          173.2,
+          176.8,
+          "mt-pharmacie"
+        ],
+        [
+          1,
+          177.4,
+          186.6,
+          "mt-canberra"
+        ],
+        [
+          [
+            -19.0,
+            160.2
+          ],
+          5.0,
+          "mt-encrier"
+        ],
+        [
+          [
+            -13.0,
+            171.8
+          ],
+          5.0,
+          "mt-nouilles"
         ]
       ]
     }

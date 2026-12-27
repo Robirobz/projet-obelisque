@@ -7555,3 +7555,11 @@ Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici,
 ## T586 : dessin du lieu `pepiniere` (27 déc. 2026)
 
 Paquet v2, constructeur `tools/lieux/commun/pepiniere.py`, commerces `boutiques_pepiniere.py`. 65 commerces du relevé posés, front du Cercle redessiné dans le paquet avec dix commerces à son pied, couloir de bus peint, 17 consoles d'éclairage, entourage du métro. Contrôle OK : 1 591 268 octets (76 %), 52 585 triangles (88 %), 25 appels, 21,5 Mio de textures (89 %). Aucune photo obtenue (hôte de stockage de Panoramax refusé par le réseau, Commons 429) : tout reste à l'estime. Suite, réserve de triangles et consignes pour T591 : `docs/lieux/pepiniere.md`.
+
+## T588 — rue des Mathurins : commerces et théâtres (27 déc.)
+
+- **Photos : non lues.** `api.panoramax.xyz` répond (1 000 images dans le cadre, 158 dans l'axe de la rue), mais renvoie vers un hôte de fichiers que le réseau de la session refuse (403) ; `commons.wikimedia.org` : recherche 429 puis « too busy », catégorie lue une fois, vignettes refusées (403). Le dessin vient donc du relevé T587 et des notices ; les théâtres restent « à faire » dans `notables.json`.
+- **Fichiers** : `tools/lieux/commun/boutiques_mathurins.py` (20 commerces `mt-…`, 23 enseignes, fond `f-affiches`, classe `Boutiques` : `mathurins`, `michel`, `console`, `affiche`) ; `brouillon.py` : `style.boutiques` (module chargé par `importlib`) et `style.blocs` = 1 étendu aux façades ; fiche v2 (`commerces`, 24 lignes).
+- **Mesures** (`node test/lieu.mjs mathurins --neuf`) : v1 841 324 octets, 19 107 triangles, 22 appels, 15,7 Mio → v2 982 536 octets, 21 487 triangles, 19 appels, 18,3 Mio. Feuille des boutiques 1024 × 416. Construction : 17 s.
+- **Vu** : planche avant/après à la caméra du jeu (théâtres à 8 et 4 m, enfilade, rive sud à 8 et 4 m, bout Pasquier, banque, salle des ventes). Noms lisibles à 8 m ; le nom du no 36 passé de 0,36 à 0,52 m de haut après la première planche.
+- **Non fait** : terrasses d'été, horloge, bornes, plaques, retours de devanture des rues de côté, fond Pasquier ; recherche des noms sur le web ; aucun essai propre à la part de 20 appels du carrefour ; temps d'image.
