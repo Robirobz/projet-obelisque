@@ -7609,3 +7609,7 @@ Histoire et mesures : `docs/lieux/maubeuge3.md`. Aucun outil commun modifié. Ho
 ## B948, noms de jeu de la rue de Maubeuge (27 déc.)
 
 36 noms marqués cherchés sur le web (marques dans `commerces.md`), 30 noms de métier, 135 pas cherchés (B962, surtout sud et `peletier`). `fayette` v4 : 12 noms changés dans la fiche, 1 447 608 octets (1 080 501 téléchargés), 27 679 triangles au pire, 25 appels. `t651-commerces` retire la marque d’état avant de comparer. `relais` (zones, T190) a échoué une fois sur trois passages du contrôle, sans lien avec le paquet trouvé. INPI non accessible. Aucun test de rendu ; noms non relus en jeu.
+
+## B962, noms de jeu de Maubeuge, suite (27 déc.)
+
+112 noms courants changés sur les sections Maubeuge et Peletier de `commerces.md`, dont Café Amédée et Griffes en Stock ; 30 noms cherchés sur le web (✓). 107 noms sans marque : à chercher avant de dessiner ces paquets (Parisette, mot ordinaire, est à trancher : repris d’un lieu à l’autre). `fayette` : la fiche garde l’ancien nom de la boutique de déstockage (Le Cintre Malin dans `commerces.md`), à reporter à sa prochaine construction. Registre des sociétés refusé par le réseau de la session, INPI non accessible. Aucun test de rendu.
