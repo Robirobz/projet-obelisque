@@ -75,3 +75,11 @@ Façades de l'atlas sculpté, `relief` plafonné à 1,5 : 48 162 triangles (51 7
 ## T571 (27 déc.)
 
 Paquet v9. Pignons taillés (`tronchet.md`, T571). Le dos des deux abris d'arrêt (y 139 et 284) était un panneau gris plein devant une vitrine ; c'est la glace des vitrines, déjà chargée : la vitre claire du Havre aurait coûté une texture (1 Mio) et 45 ko, au-dessus des deux plafonds. `caches.txt` refait. 2 073 056 octets (24 096 libres), 59 490 triangles au pire (510 libres), 36 appels, 23,0 Mio.
+
+## T679 (27 déc.) : trois passages vers `pepiniere`, paquet v12
+
+`carrefour` `["haussmann", "pepiniere"]` (`pepiniere`, `horsJeu`, est ignoré jusqu'à son ouverture). Trois annexes `garde` vers `pepiniere` (porte du parent, `arcade`, `rome`) : le bout fermé d'aujourd'hui reste la vue lointaine, la clôture grise du brouillon en travers de chaque bouche cède à une barrière (`ferme`, `barriere`), le reste part quand `pepiniere` est montré. Partage des fronts : `pepiniere.md`, « T679 ». Paquet découpé depuis la v11 (`--annexes`), pas rebâti.
+
+- **Triangles.** La première découpe passait le plafond (60 624) : le sol taillé sur les bords d'une boîte de 400 m prenait 772 triangles. Boîte réduite au sol ouvert devant la porte (17,5 m), le reste trié par centre sous les immeubles ; barrière de la rue de la Pépinière sur le seul côté est de l'encoche (208 triangles) et `portee` 40 m (60 m pour les deux autres). **59 980 triangles au pire sur 60 000**, 2 078 968 octets (99 %).
+- **Appels** : 43 au pire, à moins de 43 m de la porte de la rue de la Pépinière (exception écrite, `exceptions.mjs` : 42 avant, 55 au plus).
+- **Limites.** La clôture grise du bord nord de l'encoche de la rue de la Pépinière reste debout, porte ouverte (son solide borde 10 m hors du passage). Rue de Rome, la clôture reste des deux côtés des 19 m ouverts. À 40 m (60 m) la clôture grise devient barrière rouge et blanche si `pepiniere` n'est pas encore là. Vues fermées du côté d'`augustin` : pas reprises après la dernière découpe.
