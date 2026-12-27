@@ -7583,3 +7583,7 @@ Détail et mesures : `docs/lieux/fayette.md`. Deux options neuves du brouillon (
 - Compatibilité : ancienne page et serveur neuf, mêmes messages ; page neuve et ancien serveur, les lieux `proto: 9` restent fermés.
 - `t650.test.mjs` : 6 essais, tous rouges avec l'ancien code. `t494.test.mjs` accepte le niveau 8 ou plus.
 - Limite (B925) : le serveur n'admet que les lieux du catalogue avec lequel il a été construit. Rien n'est redéployé.
+
+## T652 : rue Le Peletier, fiche et premier paquet (27 déc., branche `claude/charming-gauss-d1gxvh`)
+
+Détail et mesures : `docs/lieux/peletier.md`. Genre de volume neuf `eglise_loin` (`commun/croisee.py`), sans effet sur les autres lieux (`lieux.test.mjs`). Vérifié : `npm run check -- --lieu peletier`. Vitest entier et suites de rendu non lancés.

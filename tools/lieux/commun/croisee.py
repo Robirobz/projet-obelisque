@@ -71,6 +71,26 @@ class Croisee(B.Brouillon):
         for xm, a, b in bandes(c, 4.0, min(q[0] for q in c), max(q[0] for q in c)): self.O.boite(xm - 2, a + 0.4, xm + 2, b, 0, h)
         self.ombre_poly(c, h)
 
+    def v_eglise_loin(self, v):
+        """Église à portique vue de loin au bout d'une rue : nef, bas-côtés, quatre colonnes et fronton, en volumes à couleurs de sommet. `axe` [x, y, cap] : milieu de la façade et sens de la nef, mètres et degrés du jeu."""
+        x, y, cap = v['axe']; c, s = math.cos(math.radians(cap)), math.sin(math.radians(cap))
+        def P(u, w, z): a, b = self.rl.lieu(x + c * w + s * u, y + s * w - c * u); return (a, b, z)
+        o = P(0, 30, 0)
+        def face(pts, ton): self.V.plan([P(*q) for q in pts], ton, tuple(sum(P(*q)[i] for q in pts) / len(pts) - o[i] for i in range(3)))
+        def bloc(u0, u1, w0, w1, z0, z1, ton):
+            for a, b in (((u0, w0), (u1, w0)), ((u1, w0), (u1, w1)), ((u1, w1), (u0, w1)), ((u0, w1), (u0, w0))): face([(*a, z0), (*b, z0), (*b, z1), (*a, z1)], ton)
+            face([(u0, w0, z1), (u1, w0, z1), (u1, w1, z1), (u0, w1, z1)], ton)
+        def toit(h, w0, w1, z0, z1, mur, ton):
+            for w in (w0, w1): face([(-h, w, z0), (h, w, z0), (0, w, z1)], mur)
+            for u in (-h, h): face([(u, w0, z0), (u, w1, z0), (0, w1, z1), (0, w0, z1)], ton)
+        pierre, ombre, sombre, zinc = (216, 204, 180), (176, 164, 142), (86, 74, 64), (132, 138, 146)
+        bloc(-18, 18, 6, 56, 0, 11, pierre); bloc(-10, 10, 6, 54, 11, 16, pierre); toit(10, 6, 54, 16, 20, pierre, zinc)
+        bloc(-10, 10, 0, 6, 0, 1.2, ombre); bloc(-10, 10, 0, 6, 12, 14, pierre); toit(10, 0, 6, 14, 18.2, pierre, zinc)
+        for u in (-8.4, -2.9, 2.9, 8.4): bloc(u - 0.8, u + 0.8, 0.6, 2.2, 1.2, 12, pierre)
+        bloc(-2.2, 2.2, 5.6, 6, 1.2, 8, sombre)
+        for u, z in ((-9.6, 14), (0, 18.2), (9.6, 14)): bloc(u - 0.5, u + 0.5, 0.2, 1.2, z, z + 2.6, ombre)
+        bloc(-3, 3, 56, 62, 0, 24, pierre); toit(3, 56, 62, 24, 27, pierre, zinc)
+
     def v_voisin(self, v):
         """Grand volume que dessine le lieu voisin : ici, son ombre seule (T402)."""
         p = self.p; self.masse(VO.emprise([q for i in p.exclus for q in p.immeubles[i][0] if any(dedans(p.immeubles[i][0], *d) for d in v['dans'])]), v['haut'])
