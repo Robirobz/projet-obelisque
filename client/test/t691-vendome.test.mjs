@@ -67,11 +67,12 @@ const hauteur = nom => { const p = maille(nom).att.position.a; let h = 0; for (l
 const dansPoly = (p, x, y) => { let d = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) d = !d; return d; };
 
 describe('toits, suite', () => {
-  it('l\'ardoise du brisis est gris-bleu : au faîte du brisis (24,8 m), le bleu des sommets passe le rouge d\'un dixième au moins', () => {
-    // v6 : (86, 82, 84), le rouge passait le bleu (rapport calculé 0,95), lue noire sur capture ; v7 : 1,196 mesuré, seuil à mi-chemin
+  it('l\'ardoise du brisis est gris chaud : au faîte du brisis (24,8 m), le rouge des sommets passe le bleu d\'un dixième au moins', () => {
+    // v6 : (86, 82, 84), rapport bleu sur rouge calculé 0,95, lue noire sur capture ; v7 : 1,196 mesuré, lue bleu nuit sous le ciel ;
+    // T692, v8 : (104, 98, 94), 0,667 mesuré : entre 0,6 et 0,8, sous les deux versions d'avant
     const m = maille('vendome-pierre'), p = m.att.position.a, c = m.att.color.a; let r = 0, b = 0, n = 0;
     for (let i = 0; i < p.length / 3; i++) if (Math.abs(p[i * 3 + 1] - (Z_EGOUT + 4.3)) < 0.02) { r += c[i * 3]; b += c[i * 3 + 2]; n++; }
-    expect(n).toBeGreaterThanOrEqual(20); expect(b / r).toBeGreaterThan(1.1);
+    expect(n).toBeGreaterThanOrEqual(20); expect(b / r).toBeGreaterThan(0.6); expect(b / r).toBeLessThan(0.8);
   });
 });
 

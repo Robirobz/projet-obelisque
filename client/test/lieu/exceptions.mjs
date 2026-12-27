@@ -13,7 +13,6 @@ export const EXCEPTIONS = [
   { zone: 'madeleine', regle: 'camera-coupe', max: 47.1, raison: 'troncs et bord des façades des deux derniers mètres de la rue, au début de la place : 39,2 pour mille quand la rue était dans le même lieu' },
   { zone: 'madeleine', regle: 'raccord', max: 50, raison: 'maison d\'angle de l\'ouest (443 à 455), quatre étages au relevé, sous le faîte moyen du lointain : un seul mur commun ici, 3 % quand la rue était dans le même lieu' },
   // T657 : brouillon hors du jeu, non raccordé ; tout se règle au raccord (T692, `docs/lieux/vendome.md`), lignes à retirer alors
-  { zone: 'vendome', regle: 'marche-corps', max: 839, raison: 'blocs de `lointain-ville` de la place, dessinés dans la place Vendôme tant que le raccord ne les retire pas (T691 : 31 cases de plus, là où le kiosque et les bornes génériques ont été ôtés)' },
-  { zone: 'vendome', regle: 'marche-genou', max: 683, raison: 'les mêmes blocs de `lointain-ville`' },
+  { zone: 'vendome', regle: 'marche-corps', max: 1, raison: 'T692 : six cases isolées au bout nord de la rue de la Paix (y 555 à 557), cause non prouvée ; les 839 cases des îlots de `lointain-ville` sont parties avec `vendome-loin`' },
   { zone: 'vendome', regle: 'catalogue', max: 1, raison: 'la porte attend que l\'aire de `rivoli` monte la rue de Castiglione' },
 ];

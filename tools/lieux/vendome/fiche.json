@@ -2,7 +2,7 @@
   "//": "T658 : place ordonnancée (`commun/vendome.py`). `style.aire` et `style.ordonnance` sont tenus à la main, dans le repère du lieu (origine à la porte, y vers la rue de la Paix) ; mesures : docs/details-vendome.md.",
   "rang": 16,
   "paquet": {
-    "version": 7,
+    "version": 8,
     "constructeur": "vendome",
     "releve": {
       "bbox": [
@@ -112,7 +112,7 @@
         [
           -11.25,
           290.5,
-          10.85,
+          10.45,
           318
         ]
       ],
@@ -230,6 +230,40 @@
         ]
       },
       "blocs": 2,
+      "garees_bords": [
+        [
+          -1,
+          208.0,
+          256.0,
+          -1,
+          30.0,
+          8.0
+        ],
+        [
+          1,
+          208.0,
+          256.0,
+          1,
+          30.0,
+          8.0
+        ],
+        [
+          -1,
+          34.0,
+          136.0,
+          -1,
+          10.5,
+          17.0
+        ],
+        [
+          1,
+          284.0,
+          302.0,
+          1,
+          12.0,
+          16.0
+        ]
+      ],
       "pas_bornes": 6.0,
       "fondre": [
         [
@@ -255,7 +289,6 @@
     "fermeture": "barriere",
     "porte": -2,
     "proto": 8,
-    "pietons": true,
     "x": 422.0,
     "y": 242.0,
     "nx": 0.1369,
@@ -311,9 +344,9 @@
         37.13
       ],
       [
-        463.462,
-        543.412,
-        11.05,
+        463.263,
+        543.439,
+        10.85,
         13.75,
         -7.87
       ]
@@ -332,7 +365,10 @@
         ]
       ]
     },
-    "remplace": [],
+    "remplace": [
+      "vendome-loin",
+      "rivoli-loin"
+    ],
     "voile": [
       {
         "recul": 120,

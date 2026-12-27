@@ -10,7 +10,7 @@ Demande du propriétaire, 27 décembre 2026 : « Et mettre en place place Vendô
 | T660 (Vendôme) | Colonne et bas-reliefs, autres notables | fait, à relire |
 | T690 | Seconde passe des façades : ombres, bronze, stores, vitrines en volume ; puis recompte sur photo, étages, lucarnes, frontons, B933 | fait, à relire ; reste : fente au pied des frontons (B998), noms à chercher un par un (B999) |
 | T691 | Vie : passants, voitures garées, mobilier ; toits (B998) | en partie, à relire ; reste : voitures garées et tour en voiture, fente des frontons à regarder de près, essai `t658` rouge |
-| T692 | Raccord à `rivoli`, ouverture | à faire |
+| T692 | Première moitié : lointain découpé (`vendome-loin`), lieu à voitures, ardoise, essai `t658` ; seconde moitié : raccord à `rivoli`, ouverture | première moitié à relire, bande bleue des frontons non corrigée ; seconde à faire |
 | T693 | Relecture unique, puis corrections | à faire |
 
 ## T657 : brouillon (27 déc.)
@@ -19,7 +19,7 @@ Relevé : `docs/details-vendome.md`, commerces : `docs/details-vendome-commerces
 
 **Reste au raccord (T692)**
 - Porte (422 ; 242) : plus au sud, à moins de 210 m et en vue de celle de `rohan`. Il faut que l'aire de `rivoli` monte la rue de Castiglione jusque-là (version de `rivoli` à monter). Essai avec une porte à y 194 : refusée.
-- `lointain-ville` (blocs peints de la place) est dessiné dans la place Vendôme et la rue : à découper en une pièce remplaçable dans `client/src/lointain.ts`, comme `rivoli-loin` (B876).
+- Fait en T692 (première moitié) : les îlots de `lointain-ville` partent avec `vendome-loin`, et `rivoli-loin` est dans `remplace`. Restent la porte, la vue lointaine de la colonne depuis `rivoli` et le repli (plus bas).
 - La rue de Castiglione est aussi fermée vers 100 m de Rivoli par un îlot du lointain (`rivoli-loin`, `louvre.md`, B876) : à mettre dans `catalogue.remplace` de `vendome`, et la colonne à montrer depuis `rivoli` (vue lointaine tirée du paquet enfant).
 - D'où quatre lignes `vendome` dans `client/test/lieu/exceptions.mjs`, à retirer au raccord.
 
@@ -202,3 +202,34 @@ Constructeur `vendome` (`tools/lieux/commun/vendome.py`, sous-classe de la crois
 **À numéroter**
 - B1000 : sol à niveau sur une place sans marche (drapeau de zone pour des dalles sans hauteur).
 - B1001 : lanternes des arcades de la rue de Castiglione (55 points au relevé).
+
+## T692, première moitié : lointain découpé, voitures, fronton, ardoise (27 déc.)
+
+`client/src/decor/vendome-loin.ts` (neuf), `decor/rive-loin.ts` (le repli devient commun : `plierVille`, `PLIS`), `scene.ts`, `test/lieu/monde.mjs` ; `vendome.py` (`garees`, `fronton`, `ARDOISE`), fiche (version 8). Essai : `client/test/t692-vendome.test.mjs` (4 essais). Le lieu reste `horsJeu`, aucune porte ouverte, `rivoli` non rebâti.
+
+- **Lointain** : les quatre îlots peints de la colonne x 340 à 530 (y 272 à 640, `fond` de `lointain.ts`) tenaient la rue de Castiglione, la place et le début de la rue de la Paix. `vendome-loin` est un interrupteur sans triangle, comme `rive-loin` (T503) : cité dans `remplace`, il replie dans la liste d'indices de `lointain-ville` les triangles tout entiers dans `VENDOME_LOIN`. Lieu fermé, la liste d'indices est celle d'avant et aucun appel ne s'ajoute (essai) : la place et la rue de Rivoli gardent leur lointain. `rivoli-loin` est aussi dans `remplace` : son îlot de x 427 à 575 mord de 6 m environ sur la rue relevée, de la porte à y 266 (calculé sur les nombres de `lointain.ts`, pas vu sur capture).
+- **Contrôle** : il comptait `lointain-ville` en entier ; il retire maintenant ce qu'une pièce cachée fait replier (`PLIS`, lu par `monde.mjs`). `marche-corps` passe de 839 cases à 7, puis à 1 : les 7 étaient le relief du mur est de la rue de la Paix, à 0,15 m du bord de l'aire (boîte reculée de 10,85 à 10,45 m : prouvé par l'essai, 7 cases, puis 1 à 10,6, puis ce reste). Reste une exception : six cases isolées au bout nord de la rue de la Paix (y 555 à 557), cause non prouvée. `marche-genou` : 0, exception retirée.
+- **Voitures** : `pietons` retiré du catalogue. `style.garees_bords` (côté, y de début et de fin, sens, abscisse de départ, pas) pose des berlines sombres (noir, bleu nuit, anthracite) à 1,7 m du bord extérieur de la chaussée lu sur le relevé, tournées comme lui : 19 voitures (chaussée ouest devant l'hôtel, chaussée est, trottoir ouest de la rue de Castiglione, début de la rue de la Paix). L'hôtel est à 45 m de la chaussée : rien n'est garé sur le dallage devant sa porte (le moteur gare sur la chaussée ; sol à niveau : B1000). Tour conduit par script (`stepCar`, 8 m/s) : montée par chaque chaussée, descente par chacune, les deux rues d'un bout à l'autre ; témoin : tout droit dans l'axe, la colonne arrête. `LANES` et `AI_CARS` non touchés : aucune voiture de circulation n'entre.
+- **Fronton : bande bleue NON corrigée.** Le fond du tympan, posé sur la matière vitrée des murs, est maintenant un plan de pierre en relief (`FOND_TYMPAN`) et la bande cachée de T691 est ôtée : sur la planche agrandie quatre fois (vues de 62 et 73 m), la bande bleue est toujours là, sous la base du triangle, sur la largeur du fronton. L'hypothèse du fond vitré est donc écartée. Piste : la bande est à la hauteur de la corniche de l'avant-corps, et la lecture par faces de `t658` ne trouve, sur un pan coupé, aucune face avant de corniche montant à l'égout au-delà de 5,44 m (là où commence l'avant-corps à fronton) ; à vérifier par une prise de près en double définition, non faite ici.
+- **Ardoise** : (128, 134, 150) devient (104, 98, 94) ; sur la planche les combles se lisent gris sombre, plus bleu nuit. Essai `t691` (rapport bleu sur rouge des sommets) retourné : 0,667 mesuré, entre 0,6 et 0,8 demandé.
+- **Essai `t658`, « une seule corniche »** : le dessin était juste, le compte faux. Un demi petit côté n'a qu'une suite : ses sommets à 20,5 m sont à ses bouts, que l'essai écarte ; il ne passait en v6 que par des sommets du fronton voisin, déplacés en v7. Pour ces quatre fronts l'essai lit maintenant la face avant de la corniche, qui doit couvrir le front d'un bout à l'autre (rouge sur un paquet où la corniche d'un demi petit côté est raccourcie de 6 m : « corniche jusqu'à 30,08 m », bâti puis défait). Fronts à avant-corps : le compte d'origine, inchangé (la lecture par faces s'y arrêtait à 5,44 m sur un pan coupé, cause non cherchée).
+
+| Mesure du paquet | v7 (T691) | v8 (T692) | Plafond de l'étape |
+|---|---|---|---|
+| Octets | 1 131 696 | 1 134 180 | 1 350 000 |
+| Téléchargés | 842 328 | 844 199 | 1 000 000 |
+| Triangles au pire | 40 702 | 40 861 | 46 000 |
+| Maillages (appels) | 15 | 15 | 19 |
+| Textures | 19,6 Mio | 19,6 Mio | 21 |
+
+**Limites**
+- Captures logicielles de 600 points par vue ; aucune prise de près du pied des frontons, où la bande bleue reste ; aucun temps d'image, rien sur iPhone, aucune suite de rendu, vitest entier non lancé.
+- Rue de Rivoli et place de la Concorde, lieu fermé : mêmes 40 appels sur la vue (418 ; 182) avant et après ; planches avant/après non identiques au point près (1,6 % des points à plus de 24 niveaux d'écart, passants et voitures qui bougent : non séparé du reste).
+- Au fond de la rue de la Paix, l'îlot du lointain parti, c'est une façade du paquet qui ferme la vue (une capture) ; au-delà de y 570 le lointain n'a plus rien entre x 340 et 530.
+- Voitures garées : modèle 0 partout, teintes prises dans la palette commune ; sortie vérifiée par des points libres devant chacune, aucune n'a été sortie de sa place par script.
+
+**Pour la seconde moitié (raccord)**
+- `rivoli` : son aire doit monter la rue de Castiglione jusqu'à la porte (422 ; 242), 1 m au plus au-delà ; l'aire de `vendome` commence à y -3 du repère (3 m avant). Paquet de `rivoli` à rebâtir (version 5) avec `porte-vendome`, et une vue lointaine `loin-vendome…` tirée du paquet enfant (`vue_lointaine.py` : colonne, deux fronts de la rue, pans du fond), que `vendome` ajoute à `remplace` sous le nom `zone-rivoli-loin-vendome…`. Bâtir l'enfant, puis le parent.
+- `vendome` : `repli` (la rue de Rivoli et le jardin vus du haut de la rue de Castiglione, car `rivoli-loin` est caché même quand `rivoli` est fermé), `sansPlace` à revoir, retirer `horsJeu` et l'exception `catalogue`.
+- Porte : barrière (`fermeture: "barriere"`, `porte: -2`), à plus de 210 m de celle de `rohan` ou cachée d'elle ; l'essai à y 194 avait été refusé.
+- Serveur : `proto` 8 dans la fiche, à comparer à `ZONES_PROTO` et au `proto` de `rivoli` ; un lieu à voitures derrière `rivoli` (à voitures) ne demande pas la règle T494. Les coordonnées vont à y 557 (sous la borne de 2 000 m).

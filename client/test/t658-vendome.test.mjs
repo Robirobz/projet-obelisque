@@ -41,7 +41,29 @@ it('une seule corniche à l\'égout mesuré, aucun mur au-dessus de la frise', (
     if (nom.startsWith('vendome-murs') && !tympan) haut[k] = Math.max(haut[k], z);
     if (Math.abs(z - EGOUT) < 0.02) corniche[k]++;
   }
-  for (const k of F.keys()) { expect(haut[k]).toBeGreaterThan(FRISE - 0.05); expect(haut[k]).toBeLessThan(FRISE + 0.05); expect(corniche[k]).toBeGreaterThanOrEqual(4); }
+  // fronts à avant-corps (L, C) : quatre sommets à l'égout au moins entre les bouts, ceux des ressauts de la corniche
+  for (const k of F.keys()) { expect(haut[k]).toBeGreaterThan(FRISE - 0.05); expect(haut[k]).toBeLessThan(FRISE + 0.05); if (F[k][4] !== 'D') expect(corniche[k]).toBeGreaterThanOrEqual(4); }
+  // T692, demi petits côtés (D, une seule suite, aucun sommet entre les bouts) : la corniche se lit à sa face avant (un plan debout, en saillie de 0,5 m au moins, qui monte jusqu'à l'égout ; les bandes d'ombre le recoupent), qui doit couvrir tout le front.
+  // Jusqu'en v7 l'essai comptait les sommets à 20,5 m à plus de 0,3 m des bouts : un demi petit côté, d'une seule suite, n'en a qu'à ses bouts,
+  // et ne passait que par des sommets du fronton voisin.
+  const faces = F.map(() => []);
+  for (const m of L.paquet.mailles) {
+    const p = m.att.position.a, ix = m.idx;
+    for (let i = 0; i < ix.length; i += 3) {
+      const T = [0, 1, 2].map(c => ix[i + c] * 3), z = T.map(q => p[q + 1]);
+      if (Math.abs(Math.max(...z) - EGOUT) > 0.02 || Math.max(...z) - Math.min(...z) < 0.05 || Math.min(...z) < FRISE - 0.2) continue;
+      const P = T.map(q => lieu(p[q], -p[q + 2]));
+      F.forEach(([x0, y0, x1, y1], k) => {
+        const l = Math.hypot(x1 - x0, y1 - y0), s = P.map(([x, y]) => ((x - x0) * (x1 - x0) + (y - y0) * (y1 - y0)) / l), q = P.map(([x, y]) => ((y - y0) * (x1 - x0) - (x - x0) * (y1 - y0)) / l);
+        if (q.every(v => v < -0.5 && v > -2.2) && Math.max(...q) - Math.min(...q) < 0.02) faces[k].push([Math.min(...s), Math.max(...s)]);
+      });
+    }
+  }
+  F.forEach(([x0, y0, x1, y1, g], k) => {
+    if (g !== 'D') return;
+    let fin = 0.3; for (const [a, b] of faces[k].sort((u, v) => u[0] - v[0])) { if (a > fin + 0.05) break; fin = Math.max(fin, b); }
+    expect(fin, `front ${k} : corniche jusqu'à ${fin.toFixed(2)} m`).toBeGreaterThan(Math.hypot(x1 - x0, y1 - y0) - 0.3);
+  });
 });
 it('l\'emprise de la colonne est un solide ; les deux trémies sont fermées et solides', () => {
   const [x, y] = O.centre, c = O.colonne, sol = L.paquet.sim.solides.map(s => ({ ...s, p: lieu(s.x, s.y) }));

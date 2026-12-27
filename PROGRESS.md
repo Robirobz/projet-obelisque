@@ -7604,3 +7604,15 @@ Détail et limites : `docs/lieux/vendome.md`, même titre ; relevé : `docs/deta
 - Trouvé en route : le fond uni des frontons (`R.plan` à trois sommets) ne se voyait pas depuis T658, une bande noire passait sous la pièce peinte ; remplacé par une face du mur. Il reste une fente bleue de 0,3 m au pied (B998).
 - B933 : poche entre deux boîtes de l'aire, bord ouest de la boîte des petits côtés reculé à -47,6 m, exception retirée (0 case).
 - Essai `t690b-vendome.test.mjs` (3) ; `npm run check -- --lieu vendome`. Aucune suite de rendu, vitest entier non lancé.
+
+## T692 (première moitié) : place Vendôme, lointain découpé, voitures, fronton, ardoise, essai t658 (27 déc.)
+
+- `vendome-loin` : interrupteur sans triangle (`decor/vendome-loin.ts`), repli commun dans `decor/rive-loin.ts` (`plierVille`, `PLIS`) ; le contrôle des lieux (`test/lieu/monde.mjs`) retire de `lointain-ville` ce qu'une pièce de `remplace` fait replier. `vendome` : `remplace` = `vendome-loin`, `rivoli-loin`.
+- `marche-corps` : 839 cases, puis 7 (relief du mur est de la rue de la Paix, boîte à 0,15 m du mur), puis 1 après recul de la boîte à 10,45 m ; six cases isolées restent (y 555 à 557), cause non prouvée. `marche-genou` : 0.
+- Lieu à voitures : `pietons` ôté, 19 berlines sombres (`style.garees_bords`, `Vendome.garees`), tour conduit par script dans `t692-vendome.test.mjs` (quatre trajets, un témoin arrêté par la colonne).
+- Fond du tympan en relief (`FOND_TYMPAN`) : la bande bleue au pied des frontons reste (hypothèse du fond vitré écartée ; piste : face avant de la corniche de l'avant-corps, absente de la lecture par faces au-delà de 5,44 m sur un pan coupé). Ardoise (104, 98, 94), lue gris sombre sur planche ; `t691` (ardoise) retourné.
+- `t658` : compte de sommets faux sur les demi petits côtés (une seule suite) ; lecture de la face avant de la corniche sur ces quatre fronts, rouge sur une corniche raccourcie de 6 m (« corniche jusqu'à 30,08 m »).
+- Paquet `vendome-v8` : 1 134 180 octets, 844 199 téléchargés, 40 861 triangles au pire, 15 appels, 19,6 Mio de textures.
+- Non fait : bande bleue des frontons, et sa prise de près en double définition ; cause des six cases ; lecture par faces de la corniche sur les fronts à avant-corps. Aucune suite de rendu, vitest entier non lancé, rien sur iPhone.
+- À numéroter (B1002) : six cases traversables à hauteur de corps au bout nord de la rue de la Paix. (B1003) : berlines devant la porte de l'hôtel, sur le dallage (demande le sol à niveau, B1000).
+

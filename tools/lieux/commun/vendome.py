@@ -31,7 +31,8 @@ CLAIR_V, PIERRE_V = (236, 220, 186), (226, 208, 172)                            
 FER_NOIR, TRICOLORE, MARQUISE, LISERE, TAPIS, BUIS = (46, 42, 40), ((38, 66, 150), (240, 240, 236), (196, 44, 48)), (34, 30, 32), (226, 220, 204), (128, 26, 34), (50, 84, 46)      # T660 (Vendôme) : entrées de la Chancellerie et de l'hôtel
 TRAVEES = {'L': (11, 5, 11), 'C': (1, 3, 1), 'D': (9, 0, 0)}                       # grand côté, pan coupé, demi petit côté : aile, avant-corps, aile
 SAILLIE = {'L': (0.8, 0.5), 'C': (0.0, 0.5), 'D': (0.0, 0.0)}                     # avant-corps, puis ses trois travées sous fronton
-ARDOISE, GRANIT, TRAPPE, VITRE = (128, 134, 150), (150, 144, 136), (58, 56, 54), (66, 63, 62)      # T691 : ardoise gris-bleu ; (86, 82, 84) se lisait noire
+ARDOISE, GRANIT, TRAPPE, VITRE = (104, 98, 94), (150, 144, 136), (58, 56, 54), (66, 63, 62)      # T692 : ardoise gris chaud ; (128, 134, 150) se lisait bleu nuit sous le ciel, (86, 82, 84) noire
+FOND_TYMPAN = (176, 166, 146)                                                        # T692 : fond du tympan, en relief (pierre un peu plus soutenue que la pièce peinte)
 VITRE_TOIT = (52, 56, 66)                                                            # T691 : vitres des lucarnes, en relief
 
 
@@ -174,11 +175,11 @@ class Ordre:
 
     def fronton(self, x0, x1, d):
         """Fronton sculpté (T690) : le tympan peint est en retrait de ses rampants en relief (face, sous-face à l'ombre, dessus d'ardoise) ; au milieu,
-        un écu en saillie aux armes de France (trois fleurs de lis sous une couronne, domaine public), peint sur sa face. Le fond du tympan est une
-        face du mur, qui lit un coin uni de la pièce peinte (pas le ton des murs : aucun mur uni au-dessus de la frise, t658) : le triangle uni posé là jusqu'en v5 ne se voyait pas, on lisait une bande noire et le ciel sous la pièce peinte."""
+        un écu en saillie aux armes de France (trois fleurs de lis sous une couronne, domaine public), peint sur sa face. T692 : le fond du tympan
+        est un plan de pierre en relief ; posé sur la matière vitrée des murs (v6, v7), il renvoyait le ciel : une bande bleue au pied du fronton."""
         R, D, m, z = self.R, self.D, (x0 + x1) / 2, Z_EGOUT; h = (x1 - x0) * 0.21; a, b, f = x0 - 0.5, x1 + 0.5, d - 0.4; u, zt, l, ht = VD.TYMPAN; e, g = 0.4, f - 0.45
         U = lambda s, zz: (u + 0.05 + (s - a - 1.6) * (l - 0.1) / (b - a - 3.2), zt + 0.05 + (zz - z - 0.3) * (ht - 0.1) / (h - 0.9))
-        D.face([(a, z), (b, z), (m, z + h)], [(u + 0.2, zt + 1.9), (u + 0.9, zt + 1.9), (u + 0.55, zt + 2.3)], f); R.plan(_vers([(a, f, z - 0.45), (b, f, z - 0.45), (b, f, z), (a, f, z)], (0, -1, 0)), FG.PIERRE, (0, -1, 0)); D.face([(a + 1.6, z + 0.3), (b - 1.6, z + 0.3), (m, z + h - 0.6)], [U(a + 1.6, z + 0.3), U(b - 1.6, z + 0.3), U(m, z + h - 0.6)], f - 0.02)
+        R.plan(_vers([(a, f, z), (b, f, z), (m, f, z + h)], (0, -1, 0)), FOND_TYMPAN, (0, -1, 0)); D.face([(a + 1.6, z + 0.3), (b - 1.6, z + 0.3), (m, z + h - 0.6)], [U(a + 1.6, z + 0.3), U(b - 1.6, z + 0.3), U(m, z + h - 0.6)], f - 0.02)
         for s, sg in ((a, 1), (b, -1)):
             R.plan(_vers([(s, g, z), (m, g, z + h), (m, g, z + h + e), (s, g, z + e)], (0, -1, 0)), FG.CLAIR, (0, -1, 0))
             R.plan(_vers([(s, g, z), (s, f, z), (m, f, z + h), (m, g, z + h)], (sg * 0.4, 0, -0.9)), FG.PIERRE, (sg * 0.4, 0, -0.9), 0.62)
@@ -295,6 +296,20 @@ class Vendome(CR.Croisee):
             copies.append(dict(nom='i-candelabre', modele='candelabre', mat='vcFlat-efface', niveaux=[['candelabre-loin', VM.PORTEE]], poses=self.poses['candelabre']))
 
     # --------------------------------------------------------------- T691 : mobilier du relevé, gens placés
+    def garees(self):
+        """T692 : berlines sombres le long du bord extérieur des chaussées (`style.garees_bords` : côté -1 ouest ou 1 est, y du début et de la fin,
+        sens -1 ou 1 le long de y, abscisse d'où chercher le bord, pas). Chacune à 1,7 m du bord lu sur le relevé, tournée comme lui, la suivante
+        à un pas au moins : la sortie est devant elle (T300). L'autre moitié de la chaussée reste libre."""
+        p, r = self.p, []
+        def bord(y, cote, x):
+            while abs(x) > 0.2 and not p.lire(p.chaussee, x, y): x -= cote * 0.1
+            return x
+        for cote, y0, y1, sens, depart, pas in self.st.get('garees_bords', []):
+            for i in range(int((y1 - y0) / pas) + 1):
+                y = y0 + i * pas; x = bord(y, cote, cote * depart) - cote * 1.7; dx = bord(y + 3.0, cote, cote * depart) - bord(y - 3.0, cote, cote * depart)
+                if all(p.lire(p.chaussee, x - cote * e, y + t) for e in (-0.9, 0.9) for t in (-2.2, 0.0, 2.2, 5.0 * sens)): r.append([round(x, 2), round(y, 2), round(math.atan2(6.0 * sens, dx * sens), 4), 0, (0x1d2126, 0x1f3350, 0x4a4f54, 0x1d2126, 0x23262b)[len(r) % 5]])
+        return r
+
     def le_long(self, *a, **k):
         """Pendant la pose du mobilier, aucune pièce générique le long des bordures (candélabres de rue, bornes de pierre, corbeilles, kiosque, colonne) : celui du relevé seul."""
         return [] if self.sans_generique else super().le_long(*a, **k)
