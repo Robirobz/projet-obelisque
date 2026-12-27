@@ -1,9 +1,8 @@
 {
   "//": "T652. Rue La Fayette (suite, de la porte à s 311) puis rue Le Peletier jusqu'à la porte de `maubeuge1` (s 606). Dessin dans le repère de la rue La Fayette (y = la rue, x vers le sud-est) ; Le Peletier part à gauche, à 52 degrés, vers y = 198.",
-  "horsJeu": "T652 : pas encore raccordé à `fayette` (étape à part)",
   "rang": 17,
   "paquet": {
-    "version": 6,
+    "version": 7,
     "constructeur": "croisee",
     "releve": {
       "bbox": [
@@ -141,6 +140,18 @@
         [
           -105,
           252
+        ],
+        [
+          0,
+          -35
+        ],
+        [
+          -32,
+          -35
+        ],
+        [
+          27,
+          -35
         ]
       ],
       "etages": [
@@ -804,19 +815,55 @@
       ],
       "fronts_net": [
         [
-          -70.62,
-          -100,
+          0,
+          -1.5,
           200,
           400
         ],
         [
+          -20.5,
+          5.4,
+          0,
+          400
+        ],
+        [
+          -70.62,
+          -11,
+          -20.5,
+          400
+        ],
+        [
           -81.47,
-          -100,
+          -11,
           -70.62,
           259
         ]
       ],
-      "traits_entiers": true
+      "traits_entiers": true,
+      "repli": {
+        "nom": "fayette",
+        "zone": [
+          -45,
+          -4,
+          45,
+          130
+        ],
+        "sol": [
+          -11,
+          -7,
+          11,
+          40
+        ],
+        "pixels": 400,
+        "yeux": [
+          3,
+          190,
+          10
+        ],
+        "cuit": true,
+        "pas": 3.0,
+        "fond": -7.0
+      }
     }
   },
   "catalogue": {
@@ -860,6 +907,15 @@
         ]
       ]
     },
-    "remplace": []
+    "remplace": [
+      "zone-fayette-loin-peletier-sol",
+      "zone-fayette-loin-peletier-volumes",
+      "zone-fayette-loin-peletier-feuilles"
+    ],
+    "repli": [
+      "repli-sol",
+      "repli-volumes"
+    ],
+    "retourA": 170
   }
 }

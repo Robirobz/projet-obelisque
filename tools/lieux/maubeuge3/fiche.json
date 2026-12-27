@@ -1,6 +1,5 @@
 {
   "//": "T655. Rue de Maubeuge, de la porte de `maubeuge2` (s 678) à celle de `maubeuge4`, carrefour Magenta / Dunkerque compris. Dessin dans le repère de la porte (y = le cap de la fin de `maubeuge2`, x vers le sud-est) ; la rue oblique à gauche de 15 degrés vers y 350.",
-  "horsJeu": "T655 : raccordé à `maubeuge2` et à `maubeuge4` (étape 5) ; ouvert après `fayette`, `peletier`, `maubeuge1` et `maubeuge2`",
   "rang": 22,
   "paquet": {
     "version": 5,

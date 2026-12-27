@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 7,
+  "version": 8,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -831,8 +831,65 @@
      1210
     ]
    ],
-   "enrobe_lisse": true
+   "enrobe_lisse": true,
+   "voisin": [
+    {
+     "nom": "peletier",
+     "zone": [
+      -55,
+      -3,
+      45,
+      230
+     ],
+     "sol": [
+      -55,
+      7,
+      40,
+      80
+     ],
+     "large": 60,
+     "pixels": 400,
+     "yeux": [
+      4,
+      150,
+      10
+     ],
+     "barriere": [
+      -10,
+      10,
+      0.3
+     ],
+     "cuit": true,
+     "pas": 3.0
+    }
+   ],
+   "fronts_net": [
+    [
+     -200,
+     -200,
+     -20.5,
+     300
+    ],
+    [
+     -20.5,
+     -200,
+     0,
+     316.4
+    ],
+    [
+     0,
+     -200,
+     200,
+     309.5
+    ]
+   ],
+   "ouverts": [
+    [
+     -9,
+     345
+    ]
+   ]
   }
  },
- "sha256": "1ea08043ebb03f96772a2949fa4627b4e7b52fa36f2fa990a696089d1aab8d8e"
+ "sha256": "276875f82a31c624bc13316c680e10f23b85132b915e07d32a2de5e7a77d18dc"
 }

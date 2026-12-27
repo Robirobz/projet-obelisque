@@ -966,7 +966,7 @@ class Brouillon:
                 if v.get('sol_ici'):                                              # T651 : le sol d'ici passé la porte, en maillages à part que l'enfant ouvert remplace
                     q, y, large = (VS.Ligne(v['nom']), v['ligne'], VS.fiches.fiches()[v['nom']]['paquet']['style']['cadre'][:2]) if 'ligne' in v else (VS.Porte(v['nom']), v['sol'][1], None)
                     D = [(e, *VS.fendre(q, e['m'], y, large)) for e in mailles if au_sol(e)]; mailles = [e for e in mailles if not au_sol(e)] + [dict(e, m=a) for e, a, _ in D] + [dict(e, m=b, nom='loin-%s-%s' % (v['nom'], e['nom'][len(nom) + 1:])) for e, _, b in D]
-                else: mailles = [dict(e, m=VS.Porte(v['nom']).percer(e['m'], 13.0, v['sol'][1], entiers=self.st.get('traits_entiers', False))) if au_sol(e) else e for e in mailles]
+                else: mailles = [dict(e, m=VS.Porte(v['nom']).percer(e['m'], v.get('large', 13.0), v['sol'][1], entiers=self.st.get('traits_entiers', False))) if au_sol(e) else e for e in mailles]
                 VS.raccorder(self, mailles, textures, mats, v['nom'], v['nom'], 'loin-' + v['nom'], 1, v)
                 B = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); q = VS.Porte(v['nom']); RA.barriere(Repere(B, q.x, q.y, q.a), *v['barriere']); mailles.append(dict(nom='porte-' + v['nom'], mat='vcFlat', m=B))
                 self.solides = [s for s in self.solides if not self.passe(s['x'], s['y'], True)]; self.mobilier = [m for m in self.mobilier if not self.passe(m[1], m[2], True)]; self.velos = [q for q in self.velos if not self.passe(q[0], q[1], True)]

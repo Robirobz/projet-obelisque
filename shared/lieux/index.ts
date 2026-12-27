@@ -34,19 +34,16 @@ export const LIEUX: ZoneCat[] = [
   havre,
   louvre,
   madeleine,
+  maubeuge1,
+  maubeuge2,
+  maubeuge3,
+  maubeuge4,
   opera,
+  peletier,
   quai,
   rivoli,
   rohan,
   royale,
   tronchet,
   tuileries,
-].sort((a, b) => a.rang - b.rang).map(l => l.zone);
-
-export const HORS_JEU: ZoneCat[] = [
-  maubeuge1,
-  maubeuge2,
-  maubeuge3,
-  maubeuge4,
-  peletier,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);

@@ -292,7 +292,7 @@ def raccorder(B, mailles, textures, mats, nom, porte, pre, sens, r):
     joueur est partout dans l'aire, à cette distance de la porte et à moins de `écart` m de l'axe ; `fin` (`au_loin`) ; `facades` : prendre son atlas ;
     `fondre` { matériau : matériau } : les verser dans un autre lot, un appel de moins ; `demi` : ses textures absentes d'ici à demi-taille (T455) ;
     `cuit` (T651) : true, tout en couleurs de sommet, devantures comprises, sans aucune feuille du voisin ; ou la liste des matériaux à cuire ;
-    `sol_ici` : le sol au-delà de la porte reste celui d'ici (`brouillon`), aucune feuille de sol n'est prise ; `ligne` : il change de paquet en travers de
+    `fond` (T652) : où commence le dessous couleur de chaussée (0 : à la porte) ; `sol_ici` : le sol au-delà de la porte reste celui d'ici (`brouillon`), aucune feuille de sol n'est prise ; `ligne` : il change de paquet en travers de
     la rue de l'enfant, à tant de mètres de l'origine de son dessin (`Ligne`), et non le long de la porte ; `pas` : taille des morceaux cuits }."""
     q, P = Porte(porte, sens), Paquet(nom); j = B.rl.jeu; V = lambda x, y: q.lieu(*j(x, y)); N = {n['nom']: n for n in P.doc['mats']}; T = {t['nom']: t for t in P.doc['tex']}
     murs = [(*V(*m[:2]), *V(*m[2:4]), 22.0) for m in B.murs_sol]; murs = [m for m in murs if (m[1] + m[3]) / 2 < 0.5]
@@ -309,7 +309,7 @@ def raccorder(B, mailles, textures, mats, nom, porte, pre, sens, r):
             x, y = q.lieu(a, b)
             if r['zone'][0] < x < r['zone'][2] and r['zone'][1] < y < r['zone'][3]: F.prisme(a, b, 0.24 * ech, 0.16 * ech, 0, 5.6 * ech, 4, (158, 150, 130))
     if r.get('sol_ici'): mailles.append(dict(nom=pre + '-volumes', mat='vcFlat', m=F))
-    else: sol, tex, mat = _feuille(P, q, r['sol'], [r['zone'][0], 0.0, *r['zone'][2:]], pre + '-'); textures += tex; mats.append(mat); mailles += [dict(nom=pre + '-sol', mat=mat['nom'], m=sol, ombre=1), dict(nom=pre + '-volumes', mat='vcFlat', m=F)]
+    else: sol, tex, mat = _feuille(P, q, r['sol'], [r['zone'][0], r.get('fond', 0.0), *r['zone'][2:]], pre + '-'); textures += tex; mats.append(mat); mailles += [dict(nom=pre + '-sol', mat=mat['nom'], m=sol, ombre=1), dict(nom=pre + '-volumes', mat='vcFlat', m=F)]
     if r.get('facades'):                                                          # l'atlas du voisin, quand il contient les pièces de celui d'ici
         for t in textures:
             if t['nom'] in ('facade', 'facade-m'): t.update({k: v for k, v in T[t['nom']].items() if k != 'o'}, data=P.octets(T[t['nom']]))

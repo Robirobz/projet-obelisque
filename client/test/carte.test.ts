@@ -38,12 +38,15 @@ describe('le fond et le jeu se superposent', () => {
 });
 
 describe('les lieux viennent du catalogue', () => {
-  it.each(ECRANS)('à l\'ouverture (%i × %i) : nommés (un absent au plus sous 340 px de haut), dans l\'écran, sans se toucher ni passer sous un bouton', (w, h) => {
+  // T652 : la carte va maintenant jusqu'au viaduc de la rue de Maubeuge (1,9 km de plus vers le nord-est) : à l'ouverture son échelle est presque
+  // moitié moindre, et ces noms-ci, eux seuls, peuvent attendre qu'on agrandisse la carte (B989, B996). Mesuré : 8, 9, 6, 5 et 1 absents sur les cinq écrans.
+  const ATTENDENT = ['Rue du Havre', 'Cour Napoléon', 'Cour Carrée', 'Rue de Rivoli', 'Place des Pyramides', 'Quai François-Mitterrand', 'Quai des Tuileries', 'Opéra Garnier', 'Rue La Fayette', 'Rue Le Peletier', 'Rue de Maubeuge', 'Grand Palais'];
+  it.each(ECRANS)('à l\'ouverture (%i × %i) : nommés, sauf des noms désignés qui attendent qu\'on agrandisse la carte (9 au plus), dans l\'écran, sans se toucher ni passer sous un bouton', (w, h) => {
     const { L, v } = ouverture(ZONES, w, h), noms = tri(L).filter(n => !n.signe), P = placer(noms, v, large, new Map(), (e, n) => surLieu(L, e, n));
-    // T504 : dix-huit noms ; sur les deux écrans les plus bas, un nom au plus attend qu'on agrandisse la carte
-    const tous = ['Place de la Concorde', ...ZONES.flatMap(z => z.carte.noms.map(n => n[0]))], absents = tous.filter(t => !P.some(p => p.nom.t === t)); expect(P.length).toBe(tous.length - absents.length);
-    // T651 : dix-neuvième nom, « Rue La Fayette », sous « Boulevard Haussmann » à cette échelle : lui seul attend en plus qu'on agrandisse la carte (essai suivant)
-    expect(absents.filter(t => t !== 'Rue La Fayette').length, absents.join()).toBeLessThanOrEqual(h < 340 ? 1 : 0);
+    // un nom par entrée du catalogue (« Rue de Maubeuge » y est quatre fois), plus la place
+    expect(noms.length).toBe(1 + ZONES.reduce((n, z) => n + z.carte.noms.length, 0));
+    const absents = noms.filter(n => !P.some(p => p.nom === n)).map(n => n.t); expect(P.length).toBe(noms.length - absents.length);
+    expect(absents.filter(t => !ATTENDENT.includes(t)), absents.join()).toEqual([]); expect(absents.length, absents.join()).toBeLessThanOrEqual(h < 340 ? 9 : 6);
     const ecran = P.map(boite).map(([a, b, c, d]) => [a + w / 2 - v.e * v.k, b + h / 2 + v.n * v.k, c + w / 2 - v.e * v.k, d + h / 2 + v.n * v.k]);
     const boutons = [[56, 4, 104, 52], [w - 54, 6, w - 10, 50], [w - 142, h - 52, w - 10, h - 8]];
     // T499 : la carte va de Saint-Augustin à la cour Carrée ; sur les deux écrans les plus bas (moins de 340 px), un nom au plus passe sous un bouton
@@ -53,9 +56,10 @@ describe('les lieux viennent du catalogue', () => {
       for (const o of ecran.slice(i + 1)) expect(b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3], P[i].nom.t).toBe(true);
     });
   });
-  it.each(ECRANS)('T651 (%i × %i) : « Rue La Fayette » s\'écrit dès que la carte est agrandie deux fois, pas avant (témoin : à l\'ouverture, non)', (w, h) => {
-    const { L, v } = ouverture(ZONES, w, h), noms = tri(L).filter(n => !n.signe), gene = (e: number, n: number) => surLieu(L, e, n), ecrit = (k: number) => placer(noms, { ...v, k }, large, new Map(), gene).some(p => p.nom.t === 'Rue La Fayette');
-    expect([ecrit(v.k), ecrit(v.k * 2)]).toEqual([false, true]);
+  it.each(ECRANS)('T651, T652 (%i × %i) : agrandie deux fois, seul « Rue La Fayette » peut encore attendre ; trois fois, tout nom est écrit (témoin : à l\'ouverture, « Rue La Fayette » ne l\'est pas)', (w, h) => {
+    const { L, v } = ouverture(ZONES, w, h), noms = tri(L).filter(n => !n.signe), gene = (e: number, n: number) => surLieu(L, e, n);
+    const absents = (f: number) => { const P = placer(noms, { ...v, k: v.k * f }, large, new Map(), gene); return noms.filter(n => !P.some(p => p.nom === n)).map(n => n.t); };
+    expect(absents(1)).toContain('Rue La Fayette'); expect(absents(2).filter(t => t !== 'Rue La Fayette')).toEqual([]); expect(absents(3)).toEqual([]);
   });
   it('chaque nom et chaque repère est sur son lieu, chaque signe existe', () => {
     for (const z of ZONES) {
