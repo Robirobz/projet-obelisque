@@ -1,4 +1,5 @@
 // Autres joueurs, câlins face à face, amis (T22), ballons cœur (T25).
+import { solDe } from './relief';
 import { hypot } from '@shared/maths';
 import type { Range } from './rang-joueurs';
 import { driving, mode, myState } from './voiture';
@@ -165,7 +166,7 @@ const SERRE = 0.5;
 export function sepFromPeople(): void {
   const mx = walker.x, my = walker.y;
   for (let i = 0; i < PED_N; i++) { const pd = peds[i]; if (!shown(i)) continue; const dx = pd.st.x - walker.x, dy = pd.st.y - walker.y, d = hypot(dx, dy); if (pd.down === 0 && Math.abs(pd.fly.alt - meBody.fly.alt) < 1 && memeNiveau(meBody, pd) && d < 0.8 && d > 0.01) { const px = pd.st.x, py = pd.st.y, o = Math.min(hugPush(PEDK(i), 0.8 - d, d), DOUX + (hypot(walker.vx, walker.vy) + hypot(pd.st.vx, pd.st.vy)) * DT) / d, c = crepes.passe >= 0 && (i === crepes.passe || i === VENDOR) && d > SERRE ? 0 : 0.7, e = d > SERRE ? 1 - c : 1; pd.st.x += dx * o * c; pd.st.y += dy * o * c; garde(pd, px, py); walker.x -= dx * o * e; walker.y -= dy * o * e; } }
-  for (const r of remotes) { if (r.m !== 0 || Math.abs(r.fy - meBody.fly.alt) >= 1 || (meBody.sur > 0 && Math.abs(r.fy - meBody.sur) > MEME_H)) continue; const dx = walker.x - r.x, dy = walker.y - r.y, d = hypot(dx, dy); if (d < 0.8 && d > 0.01) { const o = Math.min(hugPush(r.id, 0.8 - d, d), DOUX + (hypot(walker.vx, walker.vy) + hypot(r.vx ?? 0, r.vy ?? 0)) * DT) / d; walker.x += dx * o; walker.y += dy * o; } }
+  for (const r of remotes) { const ry = r.fy + solDe(r); if (r.m !== 0 || Math.abs(ry - meBody.fly.alt) >= (walker.z ? 1.5 : 1) || (!walker.z && meBody.sur > 0 && Math.abs(ry - meBody.sur) > MEME_H)) continue; const dx = walker.x - r.x, dy = walker.y - r.y, d = hypot(dx, dy); if (d < 0.8 && d > 0.01) { const o = Math.min(hugPush(r.id, 0.8 - d, d), DOUX + (hypot(walker.vx, walker.vy) + hypot(r.vx ?? 0, r.vy ?? 0)) * DT) / d; walker.x += dx * o; walker.y += dy * o; } }
   if (crepes.passe >= 0) collideStatics(walker);                                  // écarté par qui sort du camion : jusqu'à la paroi, pas dedans
   garde(meBody, mx, my);
 }

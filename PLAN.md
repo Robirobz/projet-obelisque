@@ -23,22 +23,24 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 ## Next (ordered)
 
-The owner's current direction (22 Dec): realistic people first, then the square (T72), without losing fluidity or page lightness.
-
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
 | B886 | Rivoli railings: bars dashed from 6 m (alpha) | todo | | T580 |
+| B909 | (T593) `carrousel`: rebuild its far view of `louvre` after T594, then `tuileries` | todo | | T580 |
+| B930 | Thin basin rim crossed at its corner (`louvre`) | todo | | T580 |
+| B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
 | B883 | Closed gate of `quai`: wall and road paler than open; `carrousel`, `carree` still cut from `louvre` v4 | todo | | T580 |
 | B878 | Quays: flat left-bank wall, repeated façades, small barges | todo | | T580 |
 | B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |
+| T657 | **Place Vendôme** (owner, 27 Dec): `docs/lieux/vendome.md` | doing | orchestrator | Child of `rivoli` |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T611–T615 | **Champs-Élysées to l'Étoile** (owner, 27 Dec), four places: `docs/details-etoile.md` | doing | orchestrator | T611 engine, T612–T615 surveys |
 | T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
 | T558 | **Notables around the square**: Rivoli front, Saint-Florentin done (T506) | doing | other session | With T504 (B876) |
-| T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Adjust, no rewrite, stay on WebGL2. Owner's limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Done: people (T73–T78, T83, T89), trees and sky (T80, T88), ground (T81), façades (T84). Now: T295 (daylight), an independent look at the people |
+| T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Adjust, no rewrite, stay on WebGL2. Owner's limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Since: T91–T95, T141, T250–T263, T272, T290–T297. Now: T295 (daylight), an independent look at the people |
 
 ## Backlog (not ordered, not started)
 
@@ -62,7 +64,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B28 | Pedestrians' answers to emotes are decided on each phone and not relayed, so two players can see the same pedestrian answer differently (the gestures themselves were done in T119) |
 | B31 | After T21: **same rules for everyone**: pedestrians should also stop an AI car by standing in its way, take it, drive off and leave it. Looked at in T121, not started: needs a driving mind for NPCs and a server that knows them. Detail: `PLAN-archive.md` |
 | B54 | Performance lead (T7 review): opaque objects are sorted by material before depth, so the ground shader runs under most things. `ground.renderOrder` tried twice (1, then 0.5) without a gain: no third try without a measured frame time. Detail: `PLAN-archive.md` |
-| B68 | (T123: not settled. B307 first: no modelling shows on black metal. Then sculpt offline: code figures have 8 cm cells, faces and hands need about 3 cm; pack weight not measured. Horses are boxes in `bords.ts`) Statues, Marly horses and fountain figures are smooth forms with no faces, hands or drapery; from far they read as hooded blobs. Sculpt them offline (baked meshes, like the characters) if the owner wants monuments at close range |
+| B68 | (after B307; detail: PLAN-archive.md, « B68 ») Statues, Marly horses and fountain figures have no faces, hands or drapery: sculpt them offline if the owner wants |
 | B77 | After T8, cars: metallic flake in the paint; tint of the far-side windows; draw the supermini at the collision length or give each model its own collision length in `shared/car.ts` (a sim change, needs the owner's agreement); send a brake flag so other players' brake lights do not rely on an estimate |
 | B72 | (T130 did the fall forward and the prone get-up) Still open: a real pivot clip, start/stop clips. Neither pack has them: write them with `Body` of `tools/anim/prise.py` (PROGRESS, T129). A forward fall must still raise `tilt` (T116 reads it in `guet.ts`). |
 | B102 | (T123: not reached) T40: lay the far blocks out from OpenStreetMap building footprints (today hand-laid from the real plan), and bend the Seine west of the bridge as in reality once T38 shows the water (the pylon bridge sits on a straight river). |
@@ -219,6 +221,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B865 | (T561) `champs`, then: four garden pavilions, Jean Moulin (1,000 triangles left) | todo |
 | B904 | (T572) `champs`: climb the palace steps (flat world: raised floor or gesture) | todo |
 | B906 | (T573) `champs`: Petit Palais porch, (-481 ; -140) heading 225: the raised camera sees sky through missing faces of the pack | todo |
+| B909 | (T581) `havre`: mansards with round windows south of it; free 1,500 triangles first | todo |
 | B870 | (T490) Louvre notables marked B870 in `tools/lieux/*/notables.json`: Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
 | B818 | (T481) Bassins des Tuileries, bandes de solides qui se chevauchent : un corps posé dedans (ballon, à vérifier) reste debout sur l'eau | todo |
 
