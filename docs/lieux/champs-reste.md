@@ -26,4 +26,7 @@ Sans numéro :
 - Porte x -600 fermée : bande d'horizon ; fond de rue du sud-ouest.
 - Porte x -1000 : ressaut des boîtes d'aire (y 32,9 contre 33,25).
 - Niveau serveur : ces quatre lieux ont `proto` 11 (T695 ; `vendome` reste à 10, qu'un serveur de `main` annonce en s'arrêtant à 2 000 m). Le serveur en ligne est à redéployer après la fusion, sinon ils restent fermés en ligne, barrière dressée.
+- `georgev` : « Le Trouville », coupé par la porte x -1465 (4,2 m de devanture gardés), n'a plus d'enseigne : la réécrire plus tard (T696).
+- Blocs bruns vus de (-1662 ; -33,5) : pignons de `georgev-pierre-a`, x -1572 à -1608.
+- Étoile : pignon gris nu vu de (-2240 ; -3,5).
 - Jamais lancé : suites de rendu, temps d'image, iPhone.
