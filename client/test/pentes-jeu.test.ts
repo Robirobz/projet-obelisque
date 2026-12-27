@@ -1,4 +1,4 @@
-// T657 : côté jeu des pentes : la voiture entre au pied d'une face sans sursaut, la caméra reste près de qui tourne le dos à la pointe,
+// T670 : côté jeu des pentes : la voiture entre au pied d'une face sans sursaut, la caméra reste près de qui tourne le dos à la pointe,
 // on remonte dans une voiture laissée en travers, la voiture est roulée comme on le lui dit et le looping garde son ordre d'angles.
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three';

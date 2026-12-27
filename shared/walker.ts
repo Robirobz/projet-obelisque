@@ -10,7 +10,7 @@ export interface WalkerConfig { speed: number; accel: number; glisse?: Glisse | 
 export const DEFAULT_WALKER: WalkerConfig = { speed: 6.2, accel: 34 };
 
 /** `z` (T594) : sa hauteur ; sa présence dit qu'il monte sur les pentes (le joueur), les autres en font le tour. */
-export interface WalkerState { x: number; y: number; h: number; vx: number; vy: number; z?: number; /** en l'air : seul cas où les obstacles bas se survolent (T657) */ vol?: boolean }
+export interface WalkerState { x: number; y: number; h: number; vx: number; vy: number; z?: number; /** en l'air : seul cas où les obstacles bas se survolent (T670) */ vol?: boolean }
 export const WALKER_R = 0.42;
 
 export function makeWalker(x: number, y: number, h: number): WalkerState { return { x, y, h, vx: 0, vy: 0 }; }

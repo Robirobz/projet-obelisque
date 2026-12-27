@@ -7549,7 +7549,7 @@ Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici,
 - **Ton cuit face par face** : l'ombre de la gare découpait le cercle clair en morceaux bleus et beiges ; il a un ton fixe.
 - **Rebâtir** : le relevé demande api.openstreetmap.org et opendata.paris.fr ; un environnement à réseau limité doit les autoriser.
 
-## T657 : relecture des pyramides (T594), corrections (27 déc.)
+## T670 : relecture des pyramides (T594), corrections (27 déc.)
 
 - Voiture jetée à travers un bassin ou coincée : au-dessus de 0,6 m de haut elle ignorait les margelles, qui surgissaient sous elle plus bas. Elles ne se survolent plus qu'en vol ; une retombée dedans rebondit jusqu'à la place libre.
 - Alternance sol et vol à la montée : vitesse verticale prise sur la marche du pied, puis sur la vitesse demandée. Elle vient maintenant de la pente du chemin fait.

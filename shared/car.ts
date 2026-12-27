@@ -58,7 +58,7 @@ export interface CarState {
   fin?: boolean;                     // moto : étroite, d'où des cercles de collision plus petits (rayonV, ecartV)
   ax?: number; ay?: number;          // position avant le dernier stepCar : chemin essayé contre le mobilier (carVsProps)
   z?: number;                        // hauteur (looping, pente, envol), tenue par le jeu : enHauteur
-  vol?: boolean;                     // en l'air au-dessus d'une pente : seul cas où elle passe par-dessus des obstacles bas (T657)
+  vol?: boolean;                     // en l'air au-dessus d'une pente : seul cas où elle passe par-dessus des obstacles bas (T670)
 }
 
 export interface CarInput { steer: number; throttle: number; brake: number; handbrake: boolean }
