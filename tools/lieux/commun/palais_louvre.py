@@ -46,15 +46,16 @@ class Palais:
 
     def __init__(self, ombres):
         noir = {'aFen': (0.0,) * 4}; f = lambda: Maille({'position': 3, 'normal': 3, 'uv': 2, 'aFen': 4}, noir)
-        self.o, self.soleil, self.dos, self.ombre, self.masses, self.des = ombres, f(), f(), f(), [], []
+        self.o, self.soleil, self.dos, self.ombre, self.masses, self.des, self.coupes = ombres, f(), f(), f(), [], [], self.COUPES
 
     def masse(self, x0, y0, x1, y1, h, z0=0.0, sol=True):
         """Un volume qui porte ombre ; `sol` : sur le sol aussi."""
         x0, x1, y0, y1 = min(x0, x1), max(x0, x1), min(y0, y1), max(y0, y1); self.o.boite(x0, y0, x1, y1, z0, h)
         if sol: self.masses.append(([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], h))
 
-    def face(self, pts, n, uv, lum=None, k=COUPES):
-        """Quadrilatère ou triangle, rangé selon sa lumière."""
+    def face(self, pts, n, uv, lum=None, k=None):
+        """Quadrilatère ou triangle, rangé selon sa lumière. `k` : coupes au bord d'une ombre (`self.coupes` par défaut)."""
+        k = self.coupes if k is None else k
         m = math.sqrt(sum(v * v for v in n)); n = [v / m for v in n]; nl = sum(p * q for p, q in zip(n, VERS_SOLEIL))
         if lum is None and nl <= 0.06: lum = 'dos'
         if lum is None:
@@ -148,6 +149,27 @@ class Palais:
             if souches: self.bloc(G, a - 0.42, a + 0.42, -0.35, 0.15, z + 0.95, z + 1.85, 'groupe', (0.3, 0, 0.7, 1), dessus=False)
             if souches and i % 3 == 1: self.bloc(G, a - 1.05, a + 1.05, -3.7, -2.5, z + 1.2, z + 5.3, 'souche', dos=True)
         self.plat(G, s0, s1, -prof, -4.6, z + 3.6, 1, 'plomb')
+
+    def coin(self, F, s, G, g=GALERIE):
+        """T593 : angle rentrant de deux ailes à galerie. Leurs arcades se touchent au nu des fronts, mais leurs étages, reculés de `g`, s'arrêtaient chacun au bout de
+        son aile : un carré de `g` de côté restait ouvert sur le ciel, de la terrasse au comble. Prolonge les étages de `F` depuis l'abscisse `s` (le bout de l'aile)
+        jusqu'au nu reculé de `G` : une travée, puis corniche, socle et ardoise coupés d'onglet (la noue). Rend l'abscisse de l'angle ; à appeler pour chaque aile.
+        Faces entières, sans coupe au bord des ombres : le lieu est à 172 triangles de son plafond, et les coupes en prenaient 66 pour ces quatre travées."""
+        self.coupes = 0
+        def croise(d):
+            # abscisse sur F où son nu reculé de g - d rencontre celui de G reculé d'autant
+            (ax, ay, _), (bx, by, _) = F.P(0, 0, d - g), G.P(0, 0, d - g); k = F.t[0] * G.t[1] - F.t[1] * G.t[0]; return ((bx - ax) * G.t[1] - (by - ay) * G.t[0]) / k
+        W = Front(F.P(0, 0, -g)[:2], F.P(F.L, 0, -g)[:2], F.P(0, 0, 5 - g)[:2]); x = croise(0.0); a, b = min(s, x), max(s, x); z = CORNICHE; self.etages(F, a, b - a, -g, 'etage', True)
+        def bande(case, za, da, zb, db, n, v=(0.0, 1.0)):
+            # du bout de l'aile à l'onglet : le bord du bas s'arrête où sa saillie croise celle de l'autre aile, celui du haut de même
+            P = [W.P(s, za, da), W.P(croise(da), za, da), W.P(croise(db), zb, db), W.P(s, zb, db)]; U = [abs(q - s) / 5 for q in (s, croise(da), croise(db), s)]
+            if x < s: P, U = [P[1], P[0], P[3], P[2]], [U[1], U[0], U[3], U[2]]
+            self.face(P, n, [_uv(case, U[0], v[0]), _uv(case, U[1], v[0]), _uv(case, U[2], v[1]), _uv(case, U[3], v[1])])
+        bande('corniche', z - 0.7, 0.5, z, 0.5, W.v(0, 1)); bande('corniche', z - 0.7, 0.0, z - 0.7, 0.5, (0, 0, -1), (0.0, 0.2)); bande('socle', z, 0.1, z + 0.95, 0.1, W.v(0, 1))
+        bande('ardoise', z, -0.9, z + 3.6, -4.6, W.v(0, 3.6, 3.7)); x0 = croise(g)
+        # au sol, le pilier d'angle : une aile qui commence un peu après le nu de l'autre laissait une fente de cette largeur, du pavé à la terrasse
+        if abs(x0 - s) > 0.05: self.pan(F, min(s, x0), 0, max(s, x0), TERRASSE, 0, 'nu', (0, 0, min(1, abs(x0 - s) / 5), 1))
+        self.coupes = self.COUPES; return x
 
     def aile_nue(self, F, s0, s1, pas=5.0, souches=True, sans=()):
         """Longue aile de la place du Carrousel : tout au même nu, baies cintrées au rez-de-chaussée ; `sans` : tronçons (s0, s1) dont le bas est un porche."""
