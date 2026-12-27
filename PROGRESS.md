@@ -7562,3 +7562,9 @@ Paquet `clichy-v2`, constructeur `clichy` (`tools/lieux/commun/clichy.py`). Sol 
 - Mesures : v3 1 207 824 octets, 40 137 triangles, 26 appels, 16,9 Mio ; v4 1 480 504 octets, 45 002 triangles, 30 appels, 20,4 Mio. Construction : 14 s.
 - Damier de T618 : non reproduit, cause non trouvée (`docs/lieux/amsterdam.md`).
 - Vérifié : `npm run check -- --lieu amsterdam` (4 étapes OK), `t622-amsterdam`, `t620-amsterdam`, `lieux`, `zones` (44 tests). Non lancé : vitest entier, toute suite de rendu. Détail, limites et reste : `docs/lieux/amsterdam.md`.
+## T621 : place de Clichy, façades, édifices et commerces (27 déc. 2026)
+Paquet `clichy-v3`. Détail : `docs/lieux/clichy.md` (T621), `docs/details-clichy.md` (Façades et édifices), `docs/lieux/commerces.md`.
+- Fronts bas du relevé à leur hauteur (`fronts_bas`), immeuble de derrière à sa place ; véranda de la brasserie, socles modernes, boutiques avancées.
+- Façades : deux voisines jamais pareilles (`habiller`), immeubles imposés (`immeubles`), 33 commerces posés (place et rue au-dessus de 185 m), entourages du métro, entrée du cinéma.
+- Mesuré (`node test/lieu.mjs clichy`) : 1 322 340 octets, 41 272 triangles au pire, 28 appels, 17,8 Mio de textures. Le budget de triangles du sujet (38 000) est dépassé de 3 272.
+- Non fait : pan nu de la rue de Saint-Pétersbourg ; 30 commerces du bas de la rue ; immeuble de brique non situé ; trame du cinéma. Aucune suite de rendu.

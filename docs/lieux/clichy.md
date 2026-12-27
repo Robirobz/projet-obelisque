@@ -17,8 +17,15 @@ Défauts vus sur v1 : sol en grande nappe brun gris lue comme un dallage, sans v
 - **Coût** (`lieu.mjs`) : paquet 974 956 → 955 004 octets ; triangles au pire 21 123 → 22 589 ; appels 24 → 24 ; textures 15,3 Mio, inchangées.
 - **Contrôle** : `client/test/t619-clichy.test.mjs` (hauteur du groupe et place de sa base). Le marquage n'a pas d'essai.
 
+## T621 (27 déc. 2026) : façades, édifices et commerces (paquet v3)
+- **Fronts bas** (`fronts_bas` [[x, y, haut, genre, [clefs]]], genres `veranda`, `blanc`, `creme`) : les neuf constructions d'un niveau sortent du plan avant la croisée (`relever_bas`), l'immeuble de derrière retrouve son front ; chacune est un mur, un bandeau, une corniche et un toit plat à sa hauteur, ses commerces sur son plus long côté libre (`Boutiques.poser`). `etages` de T619 est retiré.
+- **Façades** (`habiller`) : `Maisons.front` et `rangee` sont enveloppés pour ce lieu seul. Deux maisons voisines n'ont ni le même genre (`h`, `l`, `r`) ni le même ton ; `immeubles` [[x, y, genre, ton]] impose ceux d'un immeuble (modernes `v`, cinéma, brasserie, banque du sud). `relief` reste à 1,5 et `perces` à 0 : le rez-de-chaussée n'est en volume que sur les fronts à commerces ou imposés.
+- **Commerces** : table `ENSEIGNES` de `commun/clichy.py` (elle ajoute ses clefs `cy-…` à `BOUTIQUES` et à `RUE` à l'import, sans toucher aux modules communs) ; 13 autour de la place, plus 3 banques et pharmacie aux clefs communes, et 17 dans la rue au-dessus de 185 m (`BAS_DE_RUE`), 5,2 m chacun, dans l'ordre du relevé. Les 30 commerces du bas de la rue ont leur ligne mais ne sont pas posés : les maillages de boutiques ne sont pas coupés en blocs, ils comptent partout.
+- **Pièces** : `p_guimard` (entourage du métro, cherche le trottoir libre le plus proche ; une grille basse ferme l'entrée, sans quoi `marche-mur-invisible` y trouvait un arrêt sans dessin), `cinema` [x0, y0, x1, y1] (entrée et nom).
+- **Coût** (`lieu.mjs`) : paquet 955 004 → 1 322 340 octets ; triangles au pire 22 589 → 41 272 (**au-dessus des 38 000 visés pour ce sujet**) ; appels 24 → 28 ; textures 15,3 → 17,8 Mio. Essais faits pour descendre : étages percés (56 289), tables dehors de la brasserie et des deux cafés, commerces du bas de la rue.
+- **Contrôle** : `client/test/t621-clichy.test.mjs` (rien au-dessus de la corniche des neuf fronts bas), non rejoué sur v2.
+
 ## Limites
 - À la caméra du jeu, le groupe sort du cadre à moins de 20 m du monument : sa silhouette se juge de 22 à 30 m.
-- Un pan nu bas reste visible au fond de la rue de Saint-Pétersbourg depuis le nord de la place (cause non trouvée).
-- Façades encore toutes du même dessin ; immeubles modernes, véranda, édicule, cinéma non dessinés ; ni feux, ni balises sur les îlots.
+- Le pan nu au fond de la rue de Saint-Pétersbourg est toujours là (T621 : ce n'est pas un bout de rue ; cause non trouvée). Socles blancs de l'ouest sommaires (cubes) ; immeubles modernes lus en verre ; cinéma et entourages du métro non contrôlés à la caméra du jeu dans leur état final ; un entourage à 19 m de sa place ; ni feux, ni balises sur les îlots.
 - Aucune suite de rendu ; rien vu sur iPhone ; teintes à l'œil sur captures logicielles.

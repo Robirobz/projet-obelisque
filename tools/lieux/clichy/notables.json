@@ -39,7 +39,7 @@
    "x": -437,
    "y": 2030,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
     "fonte verte en tiges végétales",
     "panneau du métro en haut",
@@ -49,8 +49,7 @@
     "OpenStreetMap, relevé du 27 déc. 2026",
     "Panoramax (instance OSM France) a637d124, 599e867b, e591c8b3 ; cinéma et édicule non vus"
    ],
-   "tache": "T617",
-   "cout": "une pièce à part"
+   "piece": "tools/lieux/commun/clichy.py def p_guimard"
   },
   {
    "osm": "n7768900435",

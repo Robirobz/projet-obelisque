@@ -210,7 +210,7 @@ Ordre et position d'après OSM ; « vue MM/AA » : lu sur une photo (T618, vues 
 
 ## Rue d'Amsterdam haute et place de Clichy (T617)
 
-OSM, relevé du 27 décembre 2026. **Façades et enseignes non relevées une à une** (brasserie et banques aperçues sur Panoramax). Noms proposés, non cherchés sur le web ni au registre, non passés à `t553-commerces` ; aucun n'est encore dessiné. Mètres depuis la rue de Liège.
+OSM, relevé du 27 décembre 2026. **Façades et enseignes non relevées une à une** (brasserie et banques aperçues sur Panoramax). T621 : dessinés autour de la place et dans la rue à partir de 185 m (`commun/clichy.py`, `ENSEIGNES`) ; sous 185 m, rien encore (budget). Cherchés sur le web le 27 déc. (T621), aucun commerce du même genre trouvé : Brasserie Vauplaine, La Roxane, Petite Sicile, Librairie des Deux Rives, Mangoustan ; en une seule requête groupée, donc faible : Tabac de la Trinidad, Cercle de la Butte, Studios Tempo, Le Bal Minuit. Changés car ils existent : Rapido Burger (restauration rapide à Marseille), Le Chat Botté (dîner-spectacle), L'Entracte (nom de bar courant) ; leurs remplaçants (Burger Dare-Dare, Aux Sept Cailloux, La Récré Tardive) et tous les autres noms ne sont **pas cherchés** ; registre : à vérifier à la main. Non passés à `t553-commerces` (ils ne sont pas dans la fiche). Mètres depuis la rue de Liège.
 
 ### Droite en montant, depuis la rue de Liège
 
@@ -279,16 +279,16 @@ OSM, relevé du 27 décembre 2026. **Façades et enseignes non relevées une à 
 | N | brasserie | Brasserie Wepler | Brasserie Vauplaine |
 | N | banque | LCL | Banque |
 | N | journaux | (sans nom) | Journaux |
-| NO | restauration rapide | Quick | Rapido Burger |
-| NO | bar | Break Time | L'Entracte |
+| NO | restauration rapide | Quick | Burger Dare-Dare |
+| NO | bar | Break Time | La Récré Tardive |
 | NO | livres | Librairie de Paris | Librairie des Deux Rives |
 | NO | studios de sport | Episod | Studios Tempo |
 | O | café | Le Cyrano | La Roxane |
-| O | café | Le Petit Poucet | Le Chat Botté |
+| O | café | Le Petit Poucet | Aux Sept Cailloux |
 | O | restaurant | Little Italy | Petite Sicile |
 | S | banque | BNP Paribas | Banque |
 | SE | jeux | Club Montmartre | Cercle de la Butte |
 | E | restauration rapide | Pitaya | Mangoustan |
-| E | restauration rapide | Dunkin' | Beignets Dodu |
+| E | restauration rapide | Dunkin' | Dunkerque Donuts |
 | E | tabac | La Havane | Tabac de la Trinidad |
 | E | pharmacie | Pharmacie Européenne | Pharmacie |
