@@ -2,7 +2,7 @@
 
 Demande du propriétaire, plan de Paris annoté à l'appui : relier les espaces déjà faits « pour donner un sentiment de plénitude de possibilités ». Seulement les rues qu'il a tracées en rouge, **avec assez de détail pour ne pas avoir à y repasser, commerces calqués sur la réalité compris** (`enseignes.md`). Son tracé a été recalé sur OpenStreetMap (échelle 0,4587 px/m, erreur sous 2 px) : ce sont les rues ci-dessous, pas d'autres.
 
-## Quatre lieux, tous ouverts aux voitures, `proto` 10
+## Quatre lieux, tous ouverts aux voitures, `proto` 11
 
 | Lieu | Rues, axe dans le repère de la place | Long. | Commerces relevés | Portes |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ Fait, sur catalogue d'essai. Format à suivre et plafonds : `moteur.md`, « Seve
 
 - Deuxième passage d'une paire : `"liens": [{ "avec": "tronchet", "nom": "mathurins", "x": 14, "y": 951, "nx": 1, "ny": 0 }]` ; barrières `porte-vignon-mathurins` (paquet `tronchet`) et `porte-tronchet-mathurins` (paquet `vignon`).
 - Carrefour, dans la fiche du lieu d'où partent les portes : `"carrefour": ["vignon", "mathurins", "haussmann"]` (`tronchet`) ; aussi `madeleine` `["tronchet", "vignon"]` et `haussmann` `["augustin", "pepiniere"]`.
-- `"proto": 10` (T684 ; 9 avant la fusion de `main`) pour les quatre nouveaux lieux (serveur à redéployer à la main). `vignon` et `mathurins` : 26 appels et 20 Mio au plus.
+- `"proto": 11` (T684 ; 9 avant la fusion de `main`) pour les quatre nouveaux lieux (serveur à redéployer à la main). `vignon` et `mathurins` : 26 appels et 20 Mio au plus.
 - Reste à vérifier avec les vrais lieux : temps d'image à quatre lieux dessinés, attente en voiture depuis la Madeleine, bornes du carrefour à `haussmann`.
 
 ## Dessiner d'après photos (T584, T586, T588, T590)
@@ -58,7 +58,7 @@ Les relevés T583 à T589 ont été faits **sans photo** : leurs teintes, enseig
 3. **Dessiner tous les commerces**, puis façades et notables, puis sol, mobilier, arbres, passants et voitures garées. Chaque lieu a son propre fichier de boutiques (`tools/lieux/commun/boutiques_<lieu>.py`) : on n'édite pas à quatre les fichiers communs.
 4. Noms du jeu cherchés sur le web (aucun commerce ne doit les porter).
 
-Rangs : `malesherbes` 18, `pepiniere` 19, `mathurins` 20, `vignon` 21 (T684 : `opera` 15, `lazare` 16 et `garnier` 17, publiés par `main`, gardent les leurs).
+Rangs : `malesherbes` 19, `pepiniere` 20, `mathurins` 21, `vignon` 22 (T684 : `opera` 15, `lazare` 16, `garnier` 17 et `vendome` 18, publiés par `main`, gardent les leurs).
 
 ## Suite, 27 déc. au soir (T595 : cette tâche s'est appelée T581, numéro pris le même jour par la cour de Rome)
 
@@ -182,7 +182,7 @@ Carrefour de la rue Tronchet (27 déc. au soir) : tout est posé, `mathurins` et
 - **Mesuré** (`lieu.mjs`) : `tronchet` v18 1 768 372 octets, 37 appels, 50 831 triangles au pire, 23,9 Mio, annexes 8 060 octets ; `mathurins` v5 998 184 octets, 19 appels, 25 414 triangles, 18,2 Mio, annexe 240 octets ; `vignon` v6 1 687 624 octets, 18 appels (le lot de platanes, tout entier dans la rue Tronchet, est parti), 57 398 triangles, 22,4 Mio, annexes 3 464 octets. **Somme du carrefour avec `haussmann` (39, 54 637, 23,9) : 113 appels sur 130, 188 280 triangles sur 240 000, 88,38 Mio** : `CARREFOUR.textures` monte à 88,5 Mio, comme décidé plus haut (« Suite, 27 déc. au soir »).
 - **Sonde** (rendu logiciel, catalogue ouvert) : les quatre lieux ouverts 5,6 à 7,1 s après une pose en (0 ; 905) ; ouvert, 75 à 109 appels et 172 000 à 263 000 triangles par vue, fermé 59 à 83 et 112 000 à 189 000 ; aucune erreur de page. Marche au clavier de la rue Tronchet dans chaque rue et retour, six trajets : aucun arrêt à une barrière.
 - **Limites, à reprendre.** À l'ouverture, les façades de côté de `tronchet` (26 m, fermées par un mur) cèdent à celles du voisin, plus justes : les cinq commerces de la bouche changent d'aspect. À l'angle de cette bouche, 3 m de mur de fond nu entre le pilier et la première devanture de `vignon`. Toits en double dans les immeubles d'angle. Vus sans `tronchet` (du fond de leur rue), les deux lieux gardent des feuillages sans tronc : pas regardé. Le dernier paquet de `tronchet` (bande des devantures resserrée pour garder les jardinières) n'a pas été resondé. Temps d'image à quatre lieux : pas mesuré. Rien sur iPhone.
-- **Reste** : liens `mathurins`–`augustin` et `vignon`–`madeleine` (avec `carrefour` `["tronchet", "vignon"]` dans `madeleine`), puis retirer `horsJeu` ; serveur à redéployer (`proto` 10).
+- **Reste** : liens `mathurins`–`augustin` et `vignon`–`madeleine` (avec `carrefour` `["tronchet", "vignon"]` dans `madeleine`), puis retirer `horsJeu` ; serveur à redéployer (`proto` 11).
 
 ## Suite après T608 (27 déc.)
 
@@ -239,7 +239,7 @@ Les annexes tirées du paquet d'un voisin changé sont refaites à la fusion. Le
 
 ## T684 (27 déc.)
 
-`main` fusionné (`lazare`, `garnier` v7, `opera` v6, `havre` v14, règle `roule`). Rangs 18 à 21, `ZONES_PROTO` et `proto` des quatre rues à 10 (`main` avait déjà publié 9 pour `garnier`). `havre` v17 porte les deux portes (`havre.md`, « T684 ») : celle vers `pepiniere` n'est pas repoussée. Noms en commun avec `main` : « Pharmacie » et « Fleurs » (mots de métier) ; Paulino et Starbrick, mêmes vraies chaînes, même nom (voulu). La vue lointaine de `havre` chez `pepiniere` (`pepiniere-havre-v3`) n'est pas redécoupée : la géométrie de `havre` de ce côté n'a pas bougé.
+`main` fusionné (`lazare`, `garnier` v7, `opera` v6, `havre` v14, `vendome`, `rivoli` v6, règle `roule`). `vendome` est arrivée sur `main` pendant la tâche (rang 18, `proto` 10) : second passage. Rangs 19 à 22, `ZONES_PROTO` et `proto` des quatre rues à 11. `havre` v17 porte les deux portes (`havre.md`, « T684 ») : celle vers `pepiniere` n'est pas repoussée. Noms en commun avec `main` : « Pharmacie » et « Fleurs » (mots de métier) ; Paulino et Starbrick, mêmes vraies chaînes, même nom (voulu). La vue lointaine de `havre` chez `pepiniere` (`pepiniere-havre-v3`) n'est pas redécoupée : la géométrie de `havre` de ce côté n'a pas bougé.
 - **Essais rouges avant la fusion, réparés** (cinq fichiers d'essai que GitHub aurait refusés) : noms de la carte trop serrés (Pépinière, Rome, Vignon et Malesherbes déplacés le long de leur rue, l'étiquette « Rue de l'Arcade » ôtée) ; devantures lues sans les annexes (`charger(nom, false)`) ; `t455` admet le seul `sansPlace` de `malesherbes` et ne demande pas au catalogue les vues d'une annexe.
 - **Essais ajustés à la fusion** : `t425` (le banc cachait la vue d'une annexe vers un lieu hors du jeu quand `lazare` s'ouvrait) ; `t678` (à une porte à pied, `lazare`, seules les voitures qui touchent la barrière comptent) ; `t625` (`garnier` reste à 9) ; `t550` (compte d'étapes de `malesherbes`, 2 300 : sans lui son chantier ne finissait jamais dans l'essai).
 

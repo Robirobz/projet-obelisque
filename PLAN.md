@@ -27,7 +27,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|---|---|
 | T595 | **PRIORITY (owner, 27 Dec): connecting streets**, one PR per street, final detail. T582 to T592: `docs/lieux/rues-liaison.md` | doing | orchestrator | |
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
-| T684 | `main` merged into the connecting streets (`rues-liaison.md`), both `havre` gates | review | builder | `ZONES_PROTO` 10 |
+| T684 | `main` merged into the connecting streets (`rues-liaison.md`), both `havre` gates | review | builder | `ZONES_PROTO` 11 |
 | T620 | Opéra : B934, B935 (`garnier.md`) | todo | | |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
@@ -38,7 +38,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B883 | Closed gate of `quai`: wall and road paler than open; `carrousel`, `carree` still cut from `louvre` v4 | todo | | T580 |
 | B878 | Quays: flat left-bank wall, repeated façades, small barges | todo | | T580 |
 | B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |
-| T657 | **Place Vendôme** (owner, 27 Dec): `docs/lieux/vendome.md` | doing | orchestrator | Child of `rivoli` |
+| B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
 | T558 | **Notables around the square**: Rivoli front, Saint-Florentin done (T506) | doing | other session | With T504 (B876) |

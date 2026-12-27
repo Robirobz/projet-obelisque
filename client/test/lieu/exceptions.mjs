@@ -21,4 +21,6 @@ export const EXCEPTIONS = [
   // T673 (`rues-liaison.md`, « sansPlace à la porte ») : vu des deux côtés de la porte, en (-60 ; 514,3) et (-70,3 ; 522,8), tourné vers la rue Royale
   { zone: 'malesherbes', regle: 'catalogue', max: 1, raison: 'sansPlace de madeleine à la porte du lien : vers la rue Royale, les façades de la place de la Madeleine ferment la vue des deux côtés de la porte, rien de la Concorde ne s\'y voit paraître ni partir (112 puis 84 appels) ; reste la grue de l\'horizon de la place, au-dessus du boulevard' },
   { zone: 'augustin', regle: 'budget-appels', max: 42, raison: '36 du paquet, 6 de l\'annexe du boulevard Malesherbes, dont ses houppiers et ses troncs (2) : sans eux le boulevard lointain était nu' },
+  // T692 : la rue de Castiglione entre la rue de Rivoli et la porte de `vendome` (`docs/lieux/vendome.md`)
+  { zone: 'rivoli', regle: 'marche-mur-invisible', max: 26, raison: 'T692 : rue de Castiglione, les arcades des deux côtés ne sont pas ouvertes au marcheur (aire au nu des piles) ; au milieu de chaque arc, deux cases sont à plus de 1,2 m d\'une pile. Galeries à ouvrir : B1004' },
 ];

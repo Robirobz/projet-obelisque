@@ -1,13 +1,13 @@
 // Fichier généré par `python3 tools/lieux/lieu.py` depuis tools/lieux/mathurins/fiche.json : ne pas modifier à la main.
 import type { ZoneCat } from '../zones';
 
-export const lieu: { rang: number; zone: ZoneCat } = { rang: 20, zone: {
+export const lieu: { rang: number; zone: ZoneCat } = { rang: 21, zone: {
   nom: "mathurins",
   version: 6,
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
-  proto: 10,
+  proto: 11,
   x: -14.3,
   y: 941.6,
   nx: -0.9409,
