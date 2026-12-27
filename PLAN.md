@@ -215,7 +215,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B864 | (T561) `champs`, first: Grand Palais porch, gilded bridge, Coq gate, Marigny (false block there), Clemenceau, de Gaulle | todo |
 | B866 | (T563) Parent and child packs read each other: a new version needs a copy first | todo |
 | B867 | (T563) Racks show before bikes behind a barrier | todo |
-| B865 | (T561) `champs`, then: four garden pavilions, Jean Moulin (1,027 triangles left); tulips and `Salon` only if the owner agrees | todo |
+| B865 | (T561) `champs`, then: four garden pavilions, Jean Moulin (1,000 triangles left) | todo |
 | B904 | (T572) `champs`: climb the palace steps (flat world: raised floor or gesture) | todo |
 | B906 | (T573) `champs`: Petit Palais porch, (-481 ; -140) heading 225: the raised camera sees sky through missing faces of the pack | todo |
 | B870 | (T490) Louvre notables marked B870 in `tools/lieux/*/notables.json`: Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
@@ -284,5 +284,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B595 | Zones: rue Royale railing at x 27.4 (y 560–600) and lamp at (−60.2, 596) said to cross the hero; not reproduced (T290, captures) | later |
 | B819 | (T510) Christmas with the people pack not measured (400k triangles); hatched rink snow bank; grey stadium side walls; biathlon knock-down while aiming not handled | todo |
 | B900 | (T570) Shops left out: Café Grenat, rue Auber, works at s 110–165 | todo |
-| B901 | (T570) `caches.py` for other full packs: 6 % of `augustin` never seen | todo |
+| B908 | (T575) Sit on the six `Salon` seats | todo |
+| B901 | (T570) `caches.py` for other full packs (`champs` done) | todo |
 | B898 | (T569) `brouillon.py`: shop on a wall under 7 m opens a hole (`vides` stale), fixed for `commerces_est` only | todo |

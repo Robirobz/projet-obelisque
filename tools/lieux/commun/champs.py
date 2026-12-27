@@ -5,31 +5,37 @@ import math
 import os
 
 import brouillon as B
+import caches as CA
 import champs_bords as CB
 import grand_palais as GP
 import jardins_champs as JC
 import marcheur as MA
+import oeuvres_champs as OC
 import palais as PA
 import sculptures as SC
 import zones_tuileries_feuil as FE
 import zones_tuileries_statues as ST
 from copies import modele
 from repere import Repere, bandes, dedans, oreilles
-from zones_outils import VERS_SOLEIL
+from zones_outils import SLAB_H, VERS_SOLEIL
 from zones_tuileries_feuil import _simplifier
 
 # façades du relevé : point de départ, point d'arrivée (l'avenue est à gauche en allant de l'un à l'autre), pièce, point intérieur du bâtiment
+SOL_CLAIR = {'tulipes': 5.6, 'salon': OC.RAYON}
 PALAIS = [((-450.2, -214.1), (-494.3, -101.9), PA.petit, (-430.0, -150.0), 14.9), ((-591.1, -92.7), (-516.8, -282.7), GP.grand, (-610.0, -200.0), 19.0)]
 
 
 def construire(nom, fiche):
     f = os.path.join(B.DONNEES, nom + '.json')
     if not os.path.exists(f): raise SystemExit('relevé absent : python3 tools/lieux/lieu.py %s --releve' % nom)
-    return Champs(nom, fiche, json.load(open(f, encoding='utf-8'))).rendre()
+    sim, vie, mailles, *reste = Champs(nom, fiche, json.load(open(f, encoding='utf-8'))).rendre(); return (sim, vie, CA.retirer(nom, mailles), *reste)      # T575 : sans les faces qu'on ne voit de nulle part
 
 
 class Champs(B.Brouillon):
-    def faire_aire(self): super().faire_aire(); self.aire.append(CB.boite())
+    def faire_aire(self):
+        super().faire_aire(); self.aire.append(CB.boite())
+        for q in self.st.get('pieces', []):                                        # T575 : le sol de gravier des deux œuvres, pris sur la pelouse
+            if q['piece'] in SOL_CLAIR: r = SOL_CLAIR[q['piece']]; self.p.herbe &= ~self.p.masque([[(q['x'] + r * math.cos(k * math.pi / 16), q['y'] + r * math.sin(k * math.pi / 16)) for k in range(32)]])
 
     def mailler_sol(self): M = super().mailler_sol(); CB.sol(self, M); return M
 
@@ -69,6 +75,20 @@ class Champs(B.Brouillon):
                 self.G.face(P, (*n, 0.8), uv=[FE.uv('fleurs', a + i * 1.7, t) for a, t in ((0, 0), (8, 0), (8, 1), (0, 1))], color=[[1.6 * q, 0.62 * q, 0.5 * q]] * 4)
         for v in (-1, 1): a, b = R.p(3.2, v * 4.0), R.p(5.2, v * 4.0); self.G.bande(a, b, 0, 0.36, 'fleurs', [1.4, 0.55, 0.45], (*R.v(0, v), 0))
         R.solide(4.2, 0, 1.0, 4.0, 'zone-borne', 0.5); self.prendre(*R.p(4.2, 2.2), 2.4); self.prendre(*R.p(4.2, -2.2), 2.4)
+
+    def oeuvre(self, q, fab, seuil, portee):
+        """T575 : une œuvre en copie sur le métal de la place, un niveau de loin passé `seuil` m, rien passé `portee`."""
+        k = q['piece']; self.oeuvres = [*getattr(self, 'oeuvres', []), (k, fab, seuil, portee, [q['x'], SLAB_H, -q['y'], math.radians(q['cap']), 1.0])]; self.mobilier.append(['statue', q['x'], q['y'], round(math.radians(q['cap']), 2), k])
+
+    def p_tulipes(self, q):
+        R = self.place(q); self.oeuvre(q, OC.tulipes, 42.0, 250.0); a, b, h = OC.DALLE_T; A, B, H = OC.SOCLE_T; self.prendre(q['x'], q['y'], 5.2)
+        R.solide(-0.35, 0, a, b, 'zone-borne', h); R.solide(-0.25, 0, A + 0.3, B, 'zone-pavillon', 12.6); self.ombre(q['x'], q['y'], A, B, H, 0.85)
+        for g, P, c in OC.ombres_tulipes(): self.ombres.append((g, [(x + q['x'], y + q['y']) for x, y in P], c))
+
+    def p_salon(self, q):
+        R = self.place(q); self.oeuvre(q, OC.salon, 26.0, 110.0); self.prendre(q['x'], q['y'], OC.RAYON); f = OC.FEMME
+        R.solide(f - 0.1, 0, 0.5, 0.8, 'zone-statue', 1.9); R.solide(f + 0.62, 0, 0.28, 0.3, 'zone-statue', 1.9); self.ombre(*R.p(f, 0), 0.45, 0.6, 0.6, 0.8); self.ombre(*R.p(f, 0), 0.2, 0.25, 1.75, 0.7)
+        for g, (x, y), c in OC.SIEGES: R.solide(x, y, c, c, 'zone-statue', 0.5); self.ombre(*R.p(x, y), 0.18, 0.18, 0.46, 0.6)
 
     def p_coq(self, q):
         """La grille du Coq et la haie du jardin de l'Élysée, derrière elle, qui ferme jusqu'au bord de la carte."""
@@ -138,5 +158,6 @@ class Champs(B.Brouillon):
         super()._matieres(mailles, textures, mats, copies); copies.append(dict(nom='houppiers', modele='arbre-loin', poses=self.poses['houppier']))
         if not any(m['nom'] == 'z-statue' for m in mats): mats.append(dict(nom='z-statue', base='bois-arbre', tex={'uEcorce': 'grain'})); textures.append(dict(nom='grain', l=256, h=256, c=1, data=ST.grain(), rep=1, aniso=2))
         for k, fab in getattr(self, 'bronzes', {}).items(): mailles.append(modele('b-' + k, 'z-statue', lambda m, fab=fab: SC.bronze(m, fab))); copies.append(dict(nom='i-b-' + k, modele='b-' + k, mat='z-statue', niveaux=[['', 110.0]], poses=self.poses['b-' + k]))
+        for k, fab, seuil, portee, pose in getattr(self, 'oeuvres', []): mailles += [fab('o-' + k, 1), fab('o-' + k + '-loin', 0)]; copies.append(dict(nom='i-o-' + k, modele='o-' + k, mat='vcMetal', niveaux=[['o-' + k + '-loin', seuil], ['', portee]], poses=pose))
         for t in textures:                                                       # la feuille du sol au pas de 4 niveaux sur 256 : son grain le cache, et elle pèse un dixième de moins
             if t['nom'] == 'sol': t['data'] = t['data'].translate(bytes(min(255, (v + 2) // 4 * 4) for v in range(256)))

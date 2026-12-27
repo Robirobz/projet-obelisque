@@ -11,7 +11,7 @@ import numpy as np
 
 ICI = os.path.dirname(os.path.abspath(__file__)); GRAIN = 128
 BATI = ('vcFlat', 'z-mur', 'z-monument', 'z-boutique')
-YEUX_PLUS = {'augustin': (-25, -120, 25, 0)}
+YEUX_PLUS = {'augustin': (-25, -120, 25, 0), 'champs': (-104, -70, -40, 60)}
 
 
 def fichier(nom): return os.path.join(ICI, '..', nom, 'caches.txt')
@@ -34,9 +34,9 @@ def retirer(nom, mailles):
     return [e for e in mailles if e['m'].tri()]
 
 
-def yeux(st, plus, pas=3.0):
+def yeux(aire, plus, pas=3.0):
     E = set()
-    for a, b, c, d, *r in st['aire']:
+    for a, b, c, d, *r in aire:
         r = math.radians(r[0]) if r else 0.0; x, y = (a + c) / 2, (b + d) / 2; u, v = (c - a) / 2 + 4, (d - b) / 2 + 4
         E |= {(round((x + s * math.cos(r) - t * math.sin(r)) / pas), round((y + s * math.sin(r) + t * math.cos(r)) / pas)) for s in np.arange(-u, u + 0.1, pas) for t in np.arange(-v, v + 0.1, pas)}
     if plus: E |= {(round(x / pas), round(y / pas)) for x in np.arange(plus[0], plus[2] + 0.1, pas) for y in np.arange(plus[1], plus[3], 2 * pas)}
@@ -48,11 +48,13 @@ def main(nom):
     import fiches, voisin
     from repere import RepereLieu
     if os.path.exists(fichier(nom)): os.remove(fichier(nom))
-    subprocess.run([sys.executable, os.path.join(ICI, '..', 'lieu.py'), nom], stdout=subprocess.DEVNULL); st = fiches.fiches()[nom]['paquet']['style']; P = voisin.Paquet(nom); R = RepereLieu(*st['repere']); T, K = [], []
+    subprocess.run([sys.executable, os.path.join(ICI, '..', 'lieu.py'), nom], stdout=subprocess.DEVNULL)
+    F = fiches.fiches()[nom]; st = F['paquet']['style']; P = voisin.Paquet(nom); R = RepereLieu(*st.get('repere', (0, 0, 90))); T, K = [], []      # T575 : un lieu droit, dans le repère du jeu
+    aire = st.get('aire') or [[x - u, y - v, x + u, y + v, *r] for x, y, u, v, *r in F['catalogue']['aire']]
     for e in P.doc['mailles']:
         if e.get('modele') or e['mat'] in ('z-feuilles', 'z-vitrine', 'z-verre'): continue      # ce qui laisse voir au travers ne cache rien
         A, i = P.maille(e['nom']); p = A['position'][i]; x, y = R.lieu(p[:, 0].astype(float), -p[:, 2].astype(float)); T.append(np.stack([x, y, p[:, 1]], 1).reshape(-1, 9)); K.append(clefs(A['position'], i) if bati(e) else np.zeros(len(T[-1]), '<u4'))
-    T, K, E = np.concatenate(T).astype('<f4'), np.concatenate(K), yeux(st, YEUX_PLUS.get(nom)); n = os.cpu_count() or 1
+    T, K, E = np.concatenate(T).astype('<f4'), np.concatenate(K), yeux(aire, YEUX_PLUS.get(nom)); n = os.cpu_count() or 1
     with tempfile.TemporaryDirectory() as d:
         f = lambda q: os.path.join(d, q); subprocess.run(['cc', '-O3', '-o', f('caches'), os.path.join(ICI, 'caches.c'), '-lm'], check=True)
         for q, v in (('t', T), ('e', E)): open(f(q), 'wb').write(np.int32(len(v)).tobytes() + v.tobytes())
