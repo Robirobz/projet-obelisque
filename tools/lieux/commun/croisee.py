@@ -98,11 +98,12 @@ class Croisee(B.Brouillon):
         bloc(-2.2, 2.2, 5.6, 6, 1.2, 8, sombre)
         for u, z in ((-9.6, 14), (0, 18.2), (9.6, 14)): bloc(u - 0.5, u + 0.5, 0.2, 1.2, z, z + 2.6, ombre)
         if not v.get('chevet'): bloc(-3, 3, 56, 62, 0, 24, pierre); toit(3, 56, 62, 24, 27, pierre, zinc); return
-        # T653 : vu de derrière, un mur aveugle à fronton, et la tour carrée en retrait, au tiers de sa largeur, qui le dépasse d'autant
-        brun = (122, 104, 86); bloc(-18, 18, 56, 58, 0, 16, brun); toit(18, 56, 58, 16, 21, brun, zinc)
-        bloc(-6, 6, 42, 54, 16, 34, brun); toit(6, 42, 54, 34, 37, brun, zinc)
-        for u, w, du, dw in ((0, 54.05, 1, 0), (0, 41.95, 1, 0), (6.05, 48, 0, 1), (-6.05, 48, 0, 1)):
-            face([(u + a * du, w + a * dw, z) for a, z in ((-2.4, 22), (2.4, 22), (2.4, 28), (1.6, 30), (0, 30.8), (-1.6, 30), (-2.4, 28))], sombre)
+        # T653 : vu de derrière, un mur aveugle à fronton et la tour carrée en retrait. Étape 2, d'après une photo prise à 174 m dans l'axe de la rue qui y mène :
+        # tour de 9 m de côté, sommet à 31 m, une baie cintrée de 3,4 m sur 8,3 m par face, pierre claire au soleil (et non brune : la première photo était à contre-jour)
+        vieille = (198, 186, 162); bloc(-18, 18, 56, 58, 0, 16, vieille); toit(18, 56, 58, 16, 21, vieille, zinc)
+        bloc(-4.5, 4.5, 46.5, 55.5, 16, 29.4, vieille); bloc(-4.9, 4.9, 46.1, 55.9, 29.4, 30.0, ombre); toit(4.5, 46.5, 55.5, 30.0, 31.2, vieille, zinc)
+        for u, w, du, dw in ((0, 55.55, 1, 0), (0, 46.45, 1, 0), (4.55, 51, 0, 1), (-4.55, 51, 0, 1)):
+            face([(u + a * du, w + a * dw, z) for a, z in ((-1.7, 20), (1.7, 20), (1.7, 26.6), (1.2, 27.8), (0, 28.3), (-1.2, 27.8), (-1.7, 26.6))], sombre)
 
     def v_voisin(self, v):
         """Grand volume que dessine le lieu voisin : ici, son ombre seule (T402)."""

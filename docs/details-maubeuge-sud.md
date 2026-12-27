@@ -19,7 +19,7 @@ Hauteur à la gouttière en mètres [I], tranche en s ; 7 niveaux au fichier sau
 
 ## Rue
 - Arbres [P] : couronnes denses de s 60 à 480, jusqu'aux 3e et 4e étages, grilles rondes, presque jointives vers s 300-430 ; aucun de s -50 à 40. Compte [O] : 28 impair, 36 pair jusqu'à s 765.
-- Placette plantée [P] côté impair vers s 200-250 : sol surélevé à marches, bancs, lanterne sur mât.
+- Placette plantée [P] (place José Rizal [O], s 214 à 252) côté impair : sol surélevé à marches, bancs, lanterne sur mât.
 - Éclairage : consoles en façade [O] ; au carrefour de Châteaudun [P] un candélabre gris à crosse et des mâts noirs droits.
 - [P] Potelets noirs minces tous les 2 à 4 m, arceaux à vélos, rangs de scooters et vélos, bacs verts, porte-sacs en fil, terrasses à claustras (s 505-550), kiosque au carrefour sud.
 - Marquages [P] : tirets blancs entre voie et couloir, « BUS » en grand, chevrons et vélos peints, zébras, zigzags jaunes (arrêt), croix jaunes (livraison), « PAYANT » dans les baies ; îlots à balises blanches au carrefour sud.
@@ -28,7 +28,7 @@ Hauteur à la gouttière en mètres [I], tranche en s ; 7 niveaux au fichier sau
 ## Notables et œuvres
 | Quoi | Vu |
 |---|---|
-| Notre-Dame-de-Lorette (642,1673), rang 1, domaine public | [P] côté chevet : masse aveugle de pierre brun sombre à fronton, haute comme 4 étages ; tour carrée en retrait, d'un tiers environ de sa largeur, une grande baie cintrée à claustra par face, la dépassant d'autant. De la rue : la tour au fond vers le sud depuis s 70-110. Façade à portique non vue |
+| Notre-Dame-de-Lorette (642,1673), rang 1, domaine public | [P] côté chevet : masse aveugle de pierre brun sombre à fronton, haute comme 4 étages ; tour carrée en retrait, d'un tiers environ de sa largeur, une grande baie cintrée à claustra par face, la dépassant d'autant. De la rue (T653, calcul sur la BD TOPO et photo à s 122) : tour et haut du chevet par la rue Lamartine, de s 104 à 134 ; tour de 9 m de côté, sommet à 31 m, pierre claire au soleil (le brun venait d'un contre-jour). Façade à portique non vue |
 | Square de Maubeuge, s 561-581, pair | [P] pas un jardin : impasse pavée, chaîne à l'entrée, voitures, immeubles de même pierre à balcons noirs, pignon aveugle blanc ; pharmacie bardée de bois à l'angle (n° 58) |
 | Immeuble inscrit PA00088960 (758,1720), impair | **non identifié avec certitude** ; candidat s 70-90 : porte cintrée bleu nuit sur deux niveaux à encadrement sculpté, balcon sur consoles |
 | Mosaïque d'Invader (806,1751) | protégée, ne pas reproduire ; non vue |
