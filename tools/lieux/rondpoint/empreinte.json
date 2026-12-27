@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 1,
+  "version": 2,
   "constructeur": "rondpoint",
   "releve": {
    "bbox": [
@@ -34,8 +34,9 @@
    ],
    "pas_bornes": 20,
    "terrasses": 3,
-   "relief": 1.5
+   "relief": 1.5,
+   "sans_bout": "o"
   }
  },
- "sha256": "cb763c80be8791d8cf7a4d8e8757e605f312ca742e413e0bbb3c8395bb4d1f14"
+ "sha256": "40a27c209afa85e43ed40aa2468caba6549bd80ace441bbf2c53d9d0a7067e75"
 }
