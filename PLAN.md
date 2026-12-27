@@ -30,15 +30,13 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T627 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places, one after the other): `docs/lieux/maubeuge.md` | doing | orchestrator | Branch `claude/charming-gauss-d1gxvh`. Flat, cars, no Invader, Lariboisière finished, no train |
 | T651 | `fayette`: fiche, pack; volumes, façades, link | review | builder | T627. v3, step 3 (`fayette.md`): 30 surveyed shops, B942 done; 1.45 MB, 27.7k tri, 25 calls. Left: B943, B948, B949, notables, life, link |
 | T650 | Server beyond 2,000 m (B913): `PORTEE_M` 3,500 (positions, climbs), `ZONES_PROTO` 9; Maubeuge fiches need `proto: 9`. Remains: redeploy the server once the places are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T627 |
-| T652 | `peletier` v2, `horsJeu` (`docs/lieux/peletier.md`): step 2 done; left: facades, notables, life, stand-ins, B950, B951 | review | builder | T627 |
+| T652 | `peletier` v2: ground, heights done (`peletier.md`); left: façades, notables, link | doing | builder | T627 |
 | T653 | `maubeuge1`: same steps | doing | builder | T627 |
 | T654 | then T655, T656: `maubeuge2` to `maubeuge4` | todo | builder-visual | T653 |
-| T652 | `peletier`: first pack, `horsJeu` (`docs/lieux/peletier.md`); left: facades, stand-ins | review | builder | T627 |
+| T652 | `peletier` v2: ground, heights done (`peletier.md`); left: façades, notables, link | doing | builder | T627 |
 | B943 | `fayette`: 5 m bare wall at the Pillet-Will corner | doing | | T651 |
-| B948 | Shop names of the Maubeuge places: search homonyms, replace the common ones | review | builder | T627. `fayette` v4: names searched, 12 changed; 135 of sud and `peletier` unsearched (B962). INPI not reachable. |
+| B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | todo | | T627 |
 | B949 | Common glazed office façade, missing shop trades, repeated ground floors | doing | builder-visual | T651 |
-| B952 | `maubeuge2`: façades, shops, small square, notables | todo | | T654 |
-| B953 | `maubeuge2`: markings after the bend; roadway 6.1 m, parked cars bite the lane | todo | | T654 |
 | T653 | `maubeuge1`: first pack, `horsJeu` (`docs/lieux/maubeuge1.md`); left: facades, link | review | builder | T627 |
 | T654 | `maubeuge2` v1 hors jeu ; reste façades, raccord | review | builder | T627 |
 | T655 | `maubeuge3` : 1er paquet, hors jeu | review | builder | T627 |
@@ -238,7 +236,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B909 | (T581) `havre`: mansards with round windows south of it; free 1,500 triangles first | todo |
 | B870 | (T490) Louvre notables marked B870 in `tools/lieux/*/notables.json`: Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
 | B818 | (T481) Bassins des Tuileries, bandes de solides qui se chevauchent : un corps posé dedans (ballon, à vérifier) reste debout sur l'eau | todo |
-| B950 | `peletier`: two fronts off their BD TOPO floors (rows 19, 20), try `fronts_par_immeuble` | todo |
 
 ## For later: multiplayer and server deployment
 
@@ -310,6 +307,3 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B914 | T627: no way to jump to a far place; ask the owner whether a menu "go to" is wanted (2.2 km from `opera`'s gate to the end of rue de Maubeuge) | todo |
 | B921 | (T631) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 9 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
-| B962 | Unsearched Maubeuge shop names (`commerces.md`) | review | builder | 112 common names changed, 30 searched (✓). 107 still unmarked (search budget): search before drawing. `fayette` fiche still says the old name of one (Le Cintre Malin in `commerces.md`). | B948 |
-| B956 | (T656) `maubeuge4`: detail (Gare du Nord arches, letters, gate, glass roof; Lariboisière; shop fronts; Magenta-side markings), widths against the survey, then the joining to `maubeuge3` | todo |
-| B962 | Maubeuge shop names still unsearched (unmarked in `commerces.md`, mostly sud and `peletier`): search and replace before those packs | todo | | B948 |
