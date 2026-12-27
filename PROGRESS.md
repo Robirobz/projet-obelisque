@@ -7544,3 +7544,7 @@ Chaîne prévue : champs → rondpoint → elysees → georgev → etoile (rangs
 
 ## T616 (27 déc. 2026) : Champs-Élysées, hauteurs réelles et commerces
 Paquet `elysees` v2 : 36 fronts à leur hauteur, rez-de-chaussée de 5,6 m, 42 commerces à enseigne, platanes à la hauteur du relevé. 59 692 triangles au pire : la réserve demandée n'est pas tenue. Détail, limites et ce qui reste : `docs/lieux/elysees.md`.
+
+## T623 (27 déc. 2026) : paquets haussmann et georgev non reproduits
+
+Cause pour `haussmann` : `boutiques_avenue.py` (T616) récrivait des clefs déjà prises de `BOUTIQUES` et `RUE` (`guirlande` dans `haussmann` ; `diaurel`, `chanterel`, `rolvix`, `ladorinette` servent aussi `royale` ou `madeleine`). Ces clefs de l'avenue portent `-av` ; son `sephirine`, jamais lu (`boutiques_est.py` passe après), est ôté ; l'import s'arrête sur une clef en double, et un test de `t553-commerces` lit les fichiers. Avec les mêmes relevés (retéléchargés sauf haussmann), outils corrigés : `haussmann` v16, `augustin` v9, `havre` v12, `tronchet` v17, `elysees` v3 redonnent les octets du dépôt (`empreinte.json` d'`elysees` suit les clefs). `champs` v6 et `georgev` v1 diffèrent du dépôt, mais à l'octet comme avec les outils de `origin/main` : innocents (relevé ou photo d'écorce inaccessible, cause non cherchée). `royale`, `madeleine`, `opera` non rebâtis. Hors T623 : `origin/main` a `havre` v13 (T581) que `haussmann` v16 n'a pas relu : avec les paquets de `main`, `haussmann` sort différent.

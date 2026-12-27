@@ -575,13 +575,13 @@
      1,
      210.3,
      225.7,
-     "diaurel"
+     "diaurel-av"
     ],
     [
      1,
      227.8,
      240.2,
-     "chanterel"
+     "chanterel-av"
     ],
     [
      1,
@@ -611,7 +611,7 @@
      1,
      311.8,
      326.2,
-     "guirlande"
+     "guirlande-av"
     ],
     [
      1,
@@ -731,7 +731,7 @@
      -1,
      389.8,
      399.2,
-     "rolvix"
+     "rolvix-av"
     ],
     [
      -1,
@@ -755,7 +755,7 @@
      -1,
      441.8,
      454.2,
-     "ladorinette"
+     "ladorinette-av"
     ]
    ],
    "boulevard": true,

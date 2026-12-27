@@ -133,3 +133,11 @@ describe('T553, T557 : les noms', () => {
     for (const [vrai] of table) { expect(enseignes, vrai).not.toContain(nu(vrai)); if (vrai.length > 6) for (const t of [code, fiches]) expect(entier(vrai).test(t), vrai).toBe(false); }
   });
 });
+
+it('T623 : aucun commerce de l’avenue ne récrit celui d’un autre lieu', () => {
+  const dir = new URL('../../tools/lieux/commun/', import.meta.url), clefs = s => [...s.matchAll(/'([\w-]+)': (?:[EB]\(|\(None, dict|\(\()/g)].map(m => m[1]);
+  const ici = new Set(clefs(lire('tools/lieux/commun/boutiques_avenue.py')));
+  const autres = fs.readdirSync(dir).filter(f => /^(boutiques|enseignes|galerie).*\.py$/.test(f) && f !== 'boutiques_avenue.py').flatMap(f => clefs(lire('tools/lieux/commun/' + f)));
+  expect(ici.size).toBeGreaterThan(30);
+  expect(autres.filter(k => ici.has(k))).toEqual([]);
+});
