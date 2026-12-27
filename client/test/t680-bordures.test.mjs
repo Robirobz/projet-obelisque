@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
 import { asseoir } from '@shared/comportements/assis';
-import { garer } from '@shared/comportements/vie-zones';
+import { garer, passagesPeints } from '@shared/comportements/vie-zones';
 import { PARKED_R } from '@shared/world';
 import { nomPaquet, ZONES } from '@shared/zones';
 
@@ -20,7 +20,7 @@ for (const z of ZONES) {
   const p = lirePaquet(await decompresser(deBase64(readFileSync(new URL(`../public/zones/${nomPaquet(z)}`, import.meta.url), 'utf8'))), z);
   const sim = { ...p.sim, solides: [...p.sim.solides] };
   asseoir(sim, p.vie, p.inst);
-  LIEUX.push({ nom: z.nom, sim, garees: p.vie.garees.length ? [] : garer(sim, p.vie, z) });
+  LIEUX.push({ nom: z.nom, sim, passages: passagesPeints(p.mailles), garees: p.vie.garees.length ? [] : garer(sim, p.vie, z, passagesPeints(p.mailles)) });
 }
 
 /** Écart (m) d'un point au segment ab, s'il est parallèle au cap `h` et que le point est en face de lui. */
@@ -37,6 +37,15 @@ const auBord = (sim, g) => sim.trottoirs.some(p => p.some((a, i) => ecart(g.x, g
 describe('T680 : les voitures garées sont le long d\'un bord', () => {
   for (const l of LIEUX) it(`${l.nom} : ${l.garees.length} voitures`, () => {
     expect(l.garees.filter(g => !auBord(l.sim, g)).map(g => `${g.cle} (${g.x.toFixed(1)} ; ${g.y.toFixed(1)}) cap ${(g.h * 180 / Math.PI).toFixed(0)}°`)).toEqual([]);
+  });
+  it('boulevard Malesherbes : aucune voiture sur un passage piéton peint', () => {
+    const l = LIEUX.find(q => q.nom === 'malesherbes');
+    expect(l.passages.length).toBeGreaterThan(20);
+    // des points le long de la voiture (4 m sur 1,8 m), contre chaque triangle
+    const dedans = (t, x, y) => { const s = [0, 2, 4].map(i => (t[(i + 2) % 6] - t[i]) * (y - t[i + 1]) - (t[(i + 3) % 6] - t[i + 1]) * (x - t[i])); return s.every(v => v >= 0) || s.every(v => v <= 0); };
+    const dessus = l.garees.filter(g => [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2].some(u => [-0.8, 0, 0.8].some(v =>
+      l.passages.some(t => dedans(t, g.x + u * Math.cos(g.h) - v * Math.sin(g.h), g.y + u * Math.sin(g.h) + v * Math.cos(g.h))))));
+    expect(dessus.map(g => `${g.cle} (${g.x.toFixed(1)} ; ${g.y.toFixed(1)})`)).toEqual([]);
   });
   it('la règle a de quoi juger : des bords « en travers » (x monte, y descend) portent des voitures', () => {
     const enTravers = LIEUX.flatMap(l => l.garees.filter(g => Math.sin(2 * g.h) < -0.5));

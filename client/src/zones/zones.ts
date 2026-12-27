@@ -10,7 +10,7 @@ import { inscrire } from '../decor/devant';
 import { fermerZone, GRILLE, ouvrirZone, PORTE_MIN } from '@shared/world';
 import { ANNEXE, CACHE_ZONES, CARREFOURS, cleAnnexe, paquetAnnexe, CHARGES_MAX, LIEE, LOIN_M, nomPaquet, NIVEAU, PARENT, porteEntre, porteEnVue, porteProche, PAIRE, PORTES, porteVers, rangEn, revAires, sansMurs as estSansMurs, VUE_M, ZONES, type ZoneCat, type ZoneSim } from '@shared/zones';
 import type { BoxShape, SolidShape } from '@shared/world';
-import { garer, peuplerPas, type Garee, type Peuple } from '@shared/comportements/vie-zones';
+import { garer, passagesPeints, peuplerPas, type Garee, type Peuple } from '@shared/comportements/vie-zones';
 import { asseoir, type Assis } from '@shared/comportements/assis';
 import { siegesDe, type Siege } from '@shared/siege';
 import { cacherArbres } from './masque';
@@ -261,7 +261,7 @@ function* chantier(a: Active): Generator<void, void, void> {
   // T280 puis T270 : gens assis et voitures garées (leurs solides rejoignent ceux du paquet avant l'ouverture) puis passants, par tranches
   a.sieges = siegesDe(p.sim, p.vie, p.inst);
   a.assis = asseoir(p.sim, p.vie, p.inst);
-  a.garees = garer(p.sim, p.vie, a.cat); yield;
+  a.garees = garer(p.sim, p.vie, a.cat, passagesPeints(p.mailles)); yield;
   a.peuple = yield* peuplerPas(p.sim, p.vie, a.cat);
   a.peuple.assis = a.assis;
   let lies = false; const groupe = new THREE.Group(); for (const o of a.mailles) groupe.add(o);

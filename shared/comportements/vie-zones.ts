@@ -56,10 +56,38 @@ function voie(files: number[], x: number, y: number, m: number): boolean {
   return false;
 }
 
+/** Triangle de la peinture d'un passage piéton : ax, ay, bx, by, cx, cy (repère de la simulation). */
+export type Passage = readonly number[];
+/** Les passages piétons peints d'un paquet : les grands triangles (plus de 3 m²) de ses maillages `z-peinture` ; les tirets des files
+ *  n'en ont pas. Des nombres seulement : rien du rendu. */
+export function passagesPeints(mailles: readonly { mat: string; att: Record<string, { a: ArrayLike<number> }>; idx: ArrayLike<number> }[]): Passage[] {
+  const out: Passage[] = [];
+  for (const m of mailles) {
+    if (!m.mat.startsWith('z-peinture')) continue;
+    const a = m.att.position.a;
+    for (let i = 0; i < m.idx.length; i += 3) {
+      const t = [0, 1, 2].flatMap(k => [a[m.idx[i + k] * 3], -a[m.idx[i + k] * 3 + 2]]);
+      if (Math.abs((t[2] - t[0]) * (t[5] - t[1]) - (t[4] - t[0]) * (t[3] - t[1])) > 6) out.push(t);
+    }
+  }
+  return out;
+}
+/** Un rond de rayon `r` touche-t-il le triangle ? */
+function surTriangle(t: Passage, x: number, y: number, r: number): boolean {
+  let gauche = 0, droite = 0, pres = false;
+  for (let i = 0; i < 6; i += 2) {
+    const ax = t[i], ay = t[i + 1], ex = t[(i + 2) % 6] - ax, ey = t[(i + 3) % 6] - ay, c = ex * (y - ay) - ey * (x - ax);
+    if (c > 0) gauche++; else if (c < 0) droite++;
+    const k = Math.max(0, Math.min(1, ((x - ax) * ex + (y - ay) * ey) / (ex * ex + ey * ey || 1)));
+    pres ||= det.hypot(x - ax - ex * k, y - ay - ey * k) < r;
+  }
+  return pres || !gauche || !droite;
+}
+
 /** Voitures garées d'une zone : les lignes `vie.garees` du paquet s'il en porte, sinon le long des bords de trottoir parallèles à la
  *  rue, côté chaussée, hors des files. Leurs ronds solides (les mêmes que `PARKED`) sont AJOUTÉS à `sim.solides`, avant `ouvrirZone`.
  *  Décor seulement : hors des rangs de `boom`, `batte` et `coup` (rien ne les enfonce ni ne les fait sauter). Aucune dans un jardin. */
-export function garer(sim: ZoneSim, vie: Vie, porte: Porte): Garee[] {
+export function garer(sim: ZoneSim, vie: Vie, porte: Porte, passages: readonly Passage[] = []): Garee[] {
   if (sim.pietons) return [];
   const r = rnd(4242), out: Garee[] = [], files = filesPres(sim);
   const ronds = (g: { x: number; y: number; h: number }) => [-PARKED_OFF, 0, PARKED_OFF].map(o => ({ x: g.x + det.cos(g.h) * o, y: g.y + det.sin(g.h) * o }));
@@ -93,7 +121,8 @@ export function garer(sim: ZoneSim, vie: Vie, porte: Porte): Garee[] {
     for (let d = 4 + r() * 6; d < L - 3; d += 6.2 + (r() < 0.35 ? 6 + r() * 12 : r())) {
       const x = x0 + sx * d + px * 1.05, y = y0 + sy * d + py * 1.05;
       const loin = (x - porte.x) * porte.nx + (y - porte.y) * porte.ny, model = r() < 0.5 ? 0 : 1, color = COULEURS[Math.floor(r() * COULEURS.length)];
-      if (loin > 30 && libre(x, y, h)) places.push({ loin, x, y, h, model, color });
+      // T680 : pas sur un passage piéton (bords « en travers » seulement : ailleurs, les voitures ne bougent pas)
+      if (loin > 30 && libre(x, y, h) && (tombe > 0 || !ronds({ x, y, h }).some(c => passages.some(t => surTriangle(t, c.x, c.y, PARKED_R))))) places.push({ loin, x, y, h, model, color });
     }
   }
   // T281 : le long d'une grille (un solide long et fin parallèle à la rue), côté extérieur, comme sur les photos de la Madeleine
