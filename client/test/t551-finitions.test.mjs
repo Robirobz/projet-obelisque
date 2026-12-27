@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { charger } from './lieu/index.mjs';
 
 const Z = {};
-beforeAll(async () => { for (const n of ['haussmann', 'augustin', 'havre', 'tronchet', 'madeleine', 'royale', 'opera']) Z[n] = (await charger(n)).paquet; });
+beforeAll(async () => { for (const n of ['haussmann', 'augustin', 'havre', 'lazare', 'tronchet', 'madeleine', 'royale', 'opera']) Z[n] = (await charger(n)).paquet; });
 const mailles = (p, f) => p.mailles.filter(m => f.test(m.nom));
 /** Segments où les triangles tournés vers `o` coupent le plan z = `h` : [x0, y0, x1, y1, nx, ny] dans le repère du jeu. */
 function coupe(p, h) {
@@ -28,7 +28,7 @@ const premier = (S, x, y, a) => { const dx = Math.cos(a), dy = Math.sin(a); let 
 
 describe('T551', () => {
   it('toute barrière de porte porte une planche rouge et blanche, à mi-hauteur d’homme, des deux côtés', () => {
-    for (const [n, nom] of [['haussmann', 'porte'], ['haussmann', 'porte-augustin'], ['haussmann', 'porte-havre'], ['augustin', 'porte'], ['havre', 'porte'], ['tronchet', 'porte'], ['tronchet', 'porte-haussmann'], ['madeleine', 'porte'], ['madeleine', 'porte-tronchet'], ['royale', 'porte-madeleine'], ['haussmann', 'porte-opera'], ['opera', 'porte']]) {
+    for (const [n, nom] of [['haussmann', 'porte'], ['haussmann', 'porte-augustin'], ['haussmann', 'porte-havre'], ['augustin', 'porte'], ['havre', 'porte'], ['havre', 'porte-lazare'], ['lazare', 'porte'], ['tronchet', 'porte'], ['tronchet', 'porte-haussmann'], ['madeleine', 'porte'], ['madeleine', 'porte-tronchet'], ['royale', 'porte-madeleine'], ['haussmann', 'porte-opera'], ['opera', 'porte']]) {
       const m = Z[n].mailles.find(q => q.nom === nom); expect(m, `${n} ${nom}`).toBeTruthy(); const P = m.att.position.a, C = m.att.color.a, c = m.att.color.c ?? 3; let rouge = 0, blanc = 0;
       for (let i = 0; i < P.length / 3; i++) { if (P[i * 3 + 1] < 0.6) continue; const [r, v, b] = [C[i * c], C[i * c + 1], C[i * c + 2]]; if (r > 4 * v && r > 4 * b) rouge++; else if (v > 0.8 * r && b > 0.6 * r) blanc++; }
       expect(rouge, `${n} ${nom}, rouge`).toBeGreaterThan(20); expect(blanc, `${n} ${nom}, blanc`).toBeGreaterThan(20);
@@ -43,6 +43,7 @@ describe('T551', () => {
   });
   it('devant l’Opéra, la barrière arrête sans trou de 0,1 m entre x 267 et 299', () => {
     const S = Z.opera.sim.solides.filter(s => s.tag === 'zone-borne'), n = [0.2453, -0.9694];
-    for (let x = 267; x < 299; x += 0.1) { const y = 1074.6 + (x - 267) * 0.2531; const touche = [-0.6, -0.3, 0, 0.3, 0.6].some(k => S.some(s => { const ca = s.ca ?? 1, sa = s.sa ?? 0, u = x + n[0] * k - s.x, v = y + n[1] * k - s.y; return Math.abs(u * ca + v * sa) <= s.hw && Math.abs(-u * sa + v * ca) <= s.hh + 0.16; })); expect(touche, `x ${x.toFixed(1)}`).toBe(true); }
+    // T625 : la rue Scribe s'ouvre là, du pas 305,6 au pas 319,6 du boulevard (le bras d'aire vers le tour de l'Opéra) : aucune borne dans la bouche, la barrière tient de part et d'autre (à 0,7 m de chaque coin du bras, le dernier panneau s'arrête avant le bord : non jugé)
+    for (let x = 267; x < 299; x += 0.1) { const y = 1074.6 + (x - 267) * 0.2531, pas = (x + 15.1) * 0.969445 + (y - 1018.6) * 0.245307, bouche = pas > 305.6 && pas < 319.6; if (!bouche && pas > 304.3 && pas < 320.9) continue; const touche = [-0.6, -0.3, 0, 0.3, 0.6].some(k => S.some(s => { const ca = s.ca ?? 1, sa = s.sa ?? 0, u = x + n[0] * k - s.x, v = y + n[1] * k - s.y; return Math.abs(u * ca + v * sa) <= s.hw && Math.abs(-u * sa + v * ca) <= s.hh + 0.16; })); expect(touche, `x ${x.toFixed(1)}`).toBe(!bouche); }
   });
 });

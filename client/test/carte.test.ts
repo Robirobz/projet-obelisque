@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ZONES, type ZoneCat } from '@shared/zones';
 import * as Lieux from '@shared/lieux';
 import { CABINES } from '@shared/passage';
-import { cadrer, champLibre, coins, corps, dansChamp, decoder, ecarter, entre, FLECHE, lieux, ouvrir, PASTILLE, placer, ROND, serrer, SIGNES, surLieu, versAngle, versNord, type Choix, type Nom, type Pt, type Vue } from '../src/jeu/carte-plan';
+import { BORDS, cadrer, champLibre, coins, corps, dansChamp, decoder, ecarter, entre, FLECHE, lieux, ouvrir, PASTILLE, placer, ROND, serrer, SIGNES, surLieu, versAngle, versNord, type Choix, type Nom, type Pt, type Vue } from '../src/jeu/carte-plan';
 import { REPERES } from '../src/jeu/carte-data';
 
 // T455 : le catalogue n'écrit cette liste que si un lieu attend encore ; aucun depuis l'ouverture d'`augustin`
@@ -64,8 +64,9 @@ describe('les lieux viennent du catalogue', () => {
       const hors = noms.filter(n => !P.some(p => p.nom === n)); expect(hors.length, `${hors.map(n => n.t)} ${ici}`).toBeLessThanOrEqual(tolere);
     }
   });
-  it('le cadre ne serre que s\'il le faut : sur un grand écran tous les lieux sont là, sur un petit je suis au milieu', () => {
-    for (const [w, h] of [[844, 390], [932, 430]]) { const { L, v } = ouverture(ZONES, w, h), champ = champLibre(v, w, h); for (const n of tri(L).filter(q => !q.signe)) expect(dansChamp(champ, n.p), n.t).toBe(true); }
+  it('le cadre ne serre que s\'il le faut : peu de lieux tiennent tous, en entier ; sinon je suis au milieu', () => {
+    const peu = ZONES.slice(0, 3), pts = lieux(peu).flatMap(l => l.boites.flatMap(coins));
+    for (const [w, h] of ECRANS.slice(2)) expect(ouverture(peu, w, h).v, `${w}`).toEqual(cadrer(pts, w, h, BORDS));
     const ouest = versNord(-1890, 0), a = ouverture(ZONES, 667, 375, [0, 0]).v, b = ouverture(ZONES, 667, 375, ouest).v; expect(b.e).toBeLessThan(a.e - 500);
   });
   it('chaque nom et chaque repère est sur son lieu, chaque signe existe', () => {

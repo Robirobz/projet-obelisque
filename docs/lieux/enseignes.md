@@ -24,7 +24,7 @@ Décision du propriétaire (26 déc.), après les grands magasins du boulevard :
 - **`boutiques_avenue.py` (T616)** : les commerces de l'avenue des Champs-Élysées, une ligne par commerce et par enseigne, sur les pièces et les métiers existants.
 - **`boutiques_georgev.py` (T624)** : ceux du lieu `georgev`, même principe ; les commerces déjà nommés ailleurs y gardent leur enseigne.
 - **`boutiques_rondpoint.py` (T625)** : les commerces du Rond-Point, posés par point sur des murs en biais (`[[x, y], longueur, clef]`).
-- **`boutiques_est.py`, `siege_banque.py` (T569)** : façade de grand magasin à marquise et à bannières, siège de banque ; `LOIN` met un nom en grand sur l'entresol quand on ne voit la boutique que de 30 m. Clef de fiche : `style.commerces_est`.
+- **`boutiques_est.py`, `siege_banque.py` (T569)** : façade de grand magasin à marquise et à bannières, siège de banque ; `LOIN` met un nom en grand sur l'entresol quand on ne voit la boutique que de 30 m. Clef de fiche : `style.commerces_est`. **`boutiques_garnier.py` (T622)** : les lignes d'un lieu ajoutées aux tables à l'import, sans toucher `boutiques.py` (aucun autre paquet périmé).
 - Un **mât** du relevé peut tomber devant un nom : l'essai `t553-commerces` le voit à moins de 1,5 m du mur ; le glisser entre deux boutiques (`mats_cap`).
 - Vitrines profondes (1,3 m) pour 3 à 10 commerces par lieu, les autres à 0,9 ou 0,6 m. Deux voisines jamais pareilles.
 - Les vitrines blanchissent côté soleil : fond soutenu derrière des objets clairs. Un commerce à drapeau garde 55 cm libres de chaque côté du nom.

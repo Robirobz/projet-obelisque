@@ -32,7 +32,8 @@ const opaques = q => P.mailles.filter(m => /-(volumes|magasins)$/.test(m.nom)).f
 
 describe('T530 : vitrines des grands magasins', () => {
   it('une glace par vitrine, sur une matière de la place : aucun programme de plus', () => {
-    const verre = P.mailles.filter(m => P.mats.find(k => k.nom === m.mat)?.base === 'nappe-eau'); expect(verre.length).toBe(1);
+    // T625 : la vue lointaine du tour de l'Opéra (`loin-garnier-*`) a sa glace à part, sur la même matière
+    const verre = P.mailles.filter(m => !m.nom.startsWith('loin-garnier-') && P.mats.find(k => k.nom === m.mat)?.base === 'nappe-eau'); expect(verre.length).toBe(1);
     for (const q of PLACES) expect(touche(pres(verre[0], q), 1, 0, 1.7)).toBeLessThan(1.8);
   });
   it('chaque groupe d’enfants a une glace devant lui, à moins de 2 m (témoin : 3 m plus loin le long du mur, un groupe au moins n’en a pas)', () => {

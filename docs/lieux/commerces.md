@@ -58,6 +58,11 @@ En **gras** : cherché sur le web et au registre des sociétés, aucun commerce 
 | Café Lapérouse | Café des Amiraux | Smith&Son | Smythe & Daughter | Galeries Lafayette Gourmet | Galeries Fayolette Gourmet |
 | Société Générale | **Société Généreuse** | Galeries Lafayette Maison | Galeries Fayolette Maison | H&M | **Henri & Mila** |
 | Sephora | **Séphirine** | Bottega Veneta | Bottega Laguna | Uniqlo | **Unikoto** |
+| Lindt | Lindemont | Nespresso | Nectarino | Fragonard | Fragolin |
+| Apple Store | Reinette Store | Café de la Paix | Café de l'Entente | Lancel | Lancelot |
+| Swatch | Tictoc | Camper | Campagnol | Intimissimi | Intimella |
+| Manoukian | Malounian | Claudie Pierlot | Claudine Perlette | Amorino | Amandino |
+| Pathé Palace | Cinéma Palatin | Paris Story | Paris Raconté | Le Chocolat Alain Ducasse | Le Cacaoyer |
 
 Même commerce, même nom partout (Paulino et Prêt à Grignoter servent deux fois). Les indépendants, et les maisons au nom d'une personne peu connue, ont un nom inventé, donné dans les tableaux et cherché au registre des sociétés seulement. Banques et pharmacies : « Banque », « Pharmacie ».
 Écartés, car déjà pris : Herbemont, Herbelune, Payotine, Bolinette, Morgane, Tempora, Maillon, Kenzou, La Malletterie, Damaris, Clerks, Burger Baron, Heima, Prêt à Goûter, Prêt à Croquer, Le Comptoir du Malt, Mariella, L'Échappée, L'Arceau, Le Mirador, Le Moussaillon.
@@ -116,3 +121,4 @@ Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le bou
 2. **Havre** : fait (T557).
 3. **Royale et Madeleine** : faits (T566). Aucune photo plus récente trouvée.
 4. **Haussmann** (ouest) et **Augustin** : faits (T570) ; l'est du boulevard est T569, dans `opera`.
+5. **Vendôme** : place et rue de Castiglione faites (T659, `vendome_decor.py` ; vitrines en volume T690, `vendome_vitrines.py` ; noms dans `details-vendome-commerces.md`) ; rue Saint-Honoré : à faire.

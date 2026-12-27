@@ -7655,6 +7655,36 @@ Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici,
 - **Ton cuit face par face** : l'ombre de la gare découpait le cercle clair en morceaux bleus et beiges ; il a un ton fixe.
 - **Rebâtir** : le relevé demande api.openstreetmap.org et opendata.paris.fr ; un environnement à réseau limité doit les autoriser.
 
+## T620 Tour de l'Opéra Garnier (27 déc.)
+
+Relevé, choix de la porte, mesures et brouillon de fiche : `docs/details-garnier.md`. Paquet non commité : deux règles rouges. Non fait : notables, commerces, check du lieu.
+
+**Suite (27 déc.)** : paquet `garnier` v1 dans le dépôt, hors jeu. Histoire et limites : `docs/lieux/garnier.md`.
+- `tools/lieux/commun/garnier.py` (genre de volume `garnier`, `style.ceinture`), deux lignes dans `brouillon.py` ; `fiche.md` et `zones.md` à jour.
+- Les 372 cases de mur invisible venaient de boîtes d'aire qui ne font que se toucher (le moteur ne les franchit pas), pas du palais : aire reprise à la main.
+- Mesuré : 1 316 556 octets sur 2 097 152 (63 %), 982 440 téléchargés (61 %), 39 005 triangles au pire (65 %), 18 appels (45 %), 17,6 Mio de textures (73 %) ; 0 case de mur invisible ; trois exceptions (`catalogue`, `marche-corps` 11, `marche-genou` 10). Brouillon reçu : 372 cases, 30 836 triangles, 16,3 Mio.
+- `notables.json` : 14 lignes (2 de rang 1, 7 de rang 2 à faire, 5 de rang 3). Quinze noms de jeu dans `commerces.md`, essayés par `t553-commerces` ; aucun cherché sur le web.
+- Largeurs de chaussée et de trottoirs mesurées sur les bordures de la Ville ; une photo Panoramax regardée ; Commons et Wikipédia n'ont pas répondu : le statut de « La Danse » reste de mémoire.
+- Non fait : bras d'aire d'`opera` (T625), détail sculpté (T623), commerces dessinés (T624). Aucune suite de rendu, ni le vitest entier.
+
+## T623 Façades du palais Garnier (27 déc., builder-visual, branche `claude/intelligent-lamport-r873gd`)
+
+Paquet `garnier` v2, toujours hors jeu. Histoire, mesures et limites : `docs/lieux/garnier.md` ; ce qui reste supposé : `docs/details-garnier.md`.
+- `tools/lieux/commun/garnier.py` réécrit : atlas `garnier` (dix carreaux bâtis avec `OP.Relief`), classe `Palais(OP.Opera)` (arcade percée, colonne, groupe, perron, rotonde, rampe, façade), `_dores` (Apollon, groupes), `ceinture` (figures, bornes à chaîne). Une ligne dans `brouillon.py` (`B.GAR` : maillage `-palais`, textures, matière). `opera.py` intact.
+- Repère du palais : origine (338,08 ; 1043,05) du jeu, x vers l'ouest (-0,745 ; -0,666), y vers le sud (0,666 ; -0,745) ; front à y 137,2 (avant-corps 138,9), murs de côté à x ±33,5, rotondes en (±42,4 ; 70,4).
+- Pièges trouvés : tout pied rendu par `batir` reçoit un mur de fond en matière de sol (le « mur moucheté ») ; une `building:part` peut déborder l'emprise (perron) ; `lieu.mjs --vue` ne garde que la planche ; relevé absent d'un arbre neuf : `python3 tools/map/releves.py garnier --dossier tools/map/data --fetch`.
+- Mesuré : 1 414 448 octets, 1 055 514 téléchargés, 42 575 triangles au pire, 19 appels, 19,4 Mio ; maillage du palais 1088 triangles ; v1 : 1 316 556, 39 005, 18, 17,6.
+- Essai `t623-garnier.test.mjs` : 6 sur 6 en échec avec la fiche et le paquet v1, 6 sur 6 verts en v2.
+- Non lancé : vitest entier, toute suite de rendu ; pas de temps d'image. Regardé : treize vues `lieu.mjs --vue`, avant et après.
+
+## T622 Rues du tour de l'Opéra Garnier (27 déc., builder-visual, branche `claude/intelligent-lamport-r873gd`)
+
+- Paquet `garnier` v3 : 22 commerces du tableau en 23 devantures (`commun/boutiques_garnier.py`, tables complétées à l'import), ceinture refaite (`garnier.py` `ceinture`, `commun/garnier_tour.py` : balustrade côté palais seulement, lisse et bornes devant les immeubles, candélabres à lanterne, figure porteuse un dé sur huit), bouche à entourage Guimard, monument à Garnier et deux colonnes rostrales (B922), `style.ordonnance` (même dessin place de l'Opéra et rue Halévy, pilastres sur la place). Crochets dans `brouillon.py` : quatre lignes, sans effet sur un lieu sans `ordonnance` ni œuvre « Guimard » au relevé.
+- Mesuré (`node test/lieu.mjs garnier`) : 1 610 804 octets, 1 202 263 téléchargés, 49 468 triangles au pire, 23 appels, 21,3 Mio ; + 196 356 octets, + 6 893 triangles, + 4 appels, + 1,9 Mio sur la v2 (part : 330 000, 7 500, 5, 2,6). Reste de la part : 133 644 octets, 607 triangles, 1 appel, 0,7 Mio.
+- Pièges trouvés : la balustrade de la ceinture bordait aussi les immeubles, devant les commerces ; une distance à l'emprise ne dit pas le côté du palais (cours de côté à 20 m du bord) ; ôter un commerce ne rend que 68 triangles environ, le rez-de-chaussée de la maison revient ; une fiche réécrite par `json.dump` perd sa mise en page (repartir de `git show HEAD:` et insérer le texte) ; `boutiques_garnier` est importé deux fois par la construction (tables complétées par `setdefault`).
+- Premier jet à 55 751 triangles ; ramené par : terrasse d'un rang, bornes au pas des candélabres, lanternes à quatre pans, socle au sol seulement, figure un dé sur huit, indépendants laissés au tirage, pilastres sur la place seule.
+- Essai `client/test/t622-garnier.test.mjs` (7). Lancé : `npx tsc --noEmit`, `npx vitest run test/t622-garnier.test.mjs test/t623-garnier.test.mjs test/t553-commerces.test.mjs test/notables.test.mjs test/lieux.test.mjs`, `node test/lieu.mjs garnier` avec 28 vues. Non lancé : vitest entier, toute suite de rendu ; pas de temps d'image.
+- Reste : tronçons de ceinture encore en pierre devant le café et rue Auber ; pilastres non vus à la caméra du jeu ; formes Guimard, monument, colonnes rostrales supposées ; noms inventés non vérifiés à l'INPI.
 ## T670 : relecture des pyramides (T594), corrections (27 déc.)
 
 - Voiture jetée à travers un bassin ou coincée : au-dessus de 0,6 m de haut elle ignorait les margelles, qui surgissaient sous elle plus bas. Elles ne se survolent plus qu'en vol ; une retombée dedans rebondit jusqu'à la place libre.
@@ -7818,3 +7848,112 @@ Une seule porte, `rondpoint` → `elysees` à x -1000 ; `elysees` n'est plus `ho
 - **Défaut vu, non corrigé** : de (-846 ; 129,4) cap 0, à la caméra du jeu, la bouche d'avenue du nord donne sur un grand vide bleu pâle (ni sol ni fond de rue au-delà de y 134,5) ; la bande ne règle que le bas de l'image. Même famille que la bouche du sud-ouest.
 - **Non fait** : bande d'horizon de la porte x -600 fermée ; fond de rue du sud-ouest ; ressaut de la porte x -1000 (cause relevée : la boîte de porte finit à y 32,9, sa voisine `[-799,875 ; -2,875 ; 193,875 ; 36,125]` à y 33,25, de x -993,75).
 - **Non vérifié** : la carte dans le jeu (aucune capture, essai seul) ; aucune suite de rendu (`regression`, `ab`, `perf`, `multi`, `zones.mjs`) ; vitest entier (GitHub seul) ; temps d'image ; iPhone ; `PLAN.md` et `docs/domaines/zones.md` non édités (consigne).
+## T657 — place Vendôme : relevé et premier brouillon `horsJeu` (27 déc., builder)
+
+`docs/details-vendome.md`, `docs/details-vendome-commerces.md`, `tools/lieux/vendome/` (fiche enfant de `rivoli`, notables), paquet `vendome-v1` (chiffres et restes au raccord : `docs/lieux/vendome.md`). Porte et cadre de T633 gardés (cadre commencé à y 232). `rivoli` non touché, aucune porte ouverte. Vu au jeu : rien (brouillon hors du catalogue). Non lancés : suite vitest entière, essais de rendu.
+
+## T658 : place Vendôme, volumes, lumière, sol (27 déc.)
+
+- Constructeur `vendome` (`tools/lieux/commun/vendome.py`) : l'ordonnance sur les dix fronts de l'octogone du relevé (110 travées de 4,0 m, corniche à 20,5 m, comble brisé, frontons nus), fronts à arcades sur la rue de Castiglione et le départ de la rue de la Paix, pavés, emprise de la colonne et trémies fermées. Fiche : `repere`, `aire` à la main, `ordonnance`. Détail, mesures et limites : `docs/lieux/vendome.md`, `docs/details-vendome.md`.
+- `vendome-v2` : 866 076 octets, 25 686 triangles, 10 maillages, 15,6 Mio de textures (v1 : 809 360, 20 522, 9, 16,0).
+- Contrôle `lieu.mjs vendome` : la barrière de porte existe ; `marche-mur-invisible` passé de 464 cases (premier jet de l'étape) à 3 en ramenant l'aire à 0,3 m des murs et en allongeant les boîtes des pans coupés ; reste 3 cases à l'angle nord-ouest (exception, B933).
+- Non fait, non vérifié : aucun essai de rendu ni vitest entier ; vues regardées en rendu logiciel seulement ; l'essai n'a pas été montré en échec sur le paquet v1.
+
+## T659 : place Vendôme, façades, vitrines et enseignes (27 déc.)
+
+- `tools/lieux/commun/vendome_decor.py` (neuf) : pièces peintes dans la moitié basse de l'atlas des murs (fonds d'arcade par métier, refends fins, enseignes, chapiteau, agrafe, fer, œil-de-bœuf, tympan, plaque) et liste des commerces aux noms inventés ; `vendome.py` : `Ordonnance` (gain chaud des matières `z-mur*`, `tasser`), `arcades`, `vitrage`, `attribuer`. Détail et limites : `docs/lieux/vendome.md`.
+- `vendome-v3` : 836 396 octets, 621 316 téléchargés, 28 404 triangles, 10 maillages, 15,6 Mio de textures (v2 : 866 076, 643 637, 25 686, 10, 15,6).
+- Essayé et retiré : renfoncement de 1,5, 0,75 et 0,5 m sous les arcades des rues (`marche-mur-invisible` : 142, 127 et 22 cases ; en reculant le mur de fond, le brouillon pose des barrières basses devant les arcades).
+- Essais : `t659-vendome` (3 échecs sur 4 sur `vendome-v2`) ; `t658-vendome` : le tympan peint n'est plus compté comme un mur, le budget passe à `t659`.
+- Noms : dix cherchés sur le web (aucun commerce trouvé), quatre changés ; les autres non cherchés.
+
+
+## T690 : place Vendôme, seconde passe des façades (27 déc.)
+
+`vendome-v5` (1 122 912 octets, 835 858 téléchargés, 36 125 triangles, 13 appels, 19,6 Mio). Détail et limites : `docs/lieux/vendome.md`.
+- Dents de scie du pan coupé nord-est (B990) : les boîtes d'ombre d'un immeuble (bandes de 4 m, `masse`) dépassaient du nu des murs en biais ; `Vendome.degager` les recoupe hors d'un couloir de 0,35 m derrière à 10 m devant chaque front. Le grand côté est était éteint sur 77 % de sa longueur par la même cause. Le même défaut peut exister dans tout lieu bâti par `brouillon.py` (non cherché).
+- Vitrines : `vendome_vitrines.py`, niches en relief coloré derrière une pièce peinte découpée en quatre ; le mur de fond des façades recule par `profonds` (sans cela il masque la niche : vu sur capture).
+- Stores : un plan dont la normale monte à plus de 0,75 est un « dessus » pour `ReliefRenvoi` et ne reçoit pas le renvoi : pente raidie à 0,73.
+- Bronze terne, rampe de l'image par centiles. Essai `t690-vendome.test.mjs`, rouge 4 sur 4 sur `vendome-v4`.
+- Non faits : étages et frontons (B992), recompte (B934), noms sur le web, lisibilité à 8 m, B933.
+
+## T690 (seconde moitié) : place Vendôme, étages recomptés sur photo, lucarnes, frontons, B933 (27 déc.)
+
+Détail et limites : `docs/lieux/vendome.md`, même titre ; relevé : `docs/details-vendome.md`, « Recompte ». `vendome-v6` : 1 152 000 octets, 857 051 téléchargés, 38 656 triangles au pire, 13 appels, 19,6 Mio de textures.
+- Niveaux recalés sur une vue à 360° redressée (9 travées au demi petit côté, croisées de 8,1 à 12,5 m et de 14,0 à 16,9 m, chapiteaux à 17,7 m) ; balcons de 2,6 m, lucarnes de pierre à fronton cintré, frontons à rampants en relief et écu aux armes de France.
+- Trouvé en route : le fond uni des frontons (`R.plan` à trois sommets) ne se voyait pas depuis T658, une bande noire passait sous la pièce peinte ; remplacé par une face du mur. Il reste une fente bleue de 0,3 m au pied (B998).
+- B933 : poche entre deux boîtes de l'aire, bord ouest de la boîte des petits côtés reculé à -47,6 m, exception retirée (0 case).
+- Essai `t690b-vendome.test.mjs` (3) ; `npm run check -- --lieu vendome`. Aucune suite de rendu, vitest entier non lancé.
+
+## T692 (première moitié) : place Vendôme, lointain découpé, voitures, fronton, ardoise, essai t658 (27 déc.)
+
+- `vendome-loin` : interrupteur sans triangle (`decor/vendome-loin.ts`), repli commun dans `decor/rive-loin.ts` (`plierVille`, `PLIS`) ; le contrôle des lieux (`test/lieu/monde.mjs`) retire de `lointain-ville` ce qu'une pièce de `remplace` fait replier. `vendome` : `remplace` = `vendome-loin`, `rivoli-loin`.
+- `marche-corps` : 839 cases, puis 7 (relief du mur est de la rue de la Paix, boîte à 0,15 m du mur), puis 1 après recul de la boîte à 10,45 m ; six cases isolées restent (y 555 à 557), cause non prouvée. `marche-genou` : 0.
+- Lieu à voitures : `pietons` ôté, 19 berlines sombres (`style.garees_bords`, `Vendome.garees`), tour conduit par script dans `t692-vendome.test.mjs` (quatre trajets, un témoin arrêté par la colonne).
+- Fond du tympan en relief (`FOND_TYMPAN`) : la bande bleue au pied des frontons reste (hypothèse du fond vitré écartée ; piste : face avant de la corniche de l'avant-corps, absente de la lecture par faces au-delà de 5,44 m sur un pan coupé). Ardoise (104, 98, 94), lue gris sombre sur planche ; `t691` (ardoise) retourné.
+- `t658` : compte de sommets faux sur les demi petits côtés (une seule suite) ; lecture de la face avant de la corniche sur ces quatre fronts, rouge sur une corniche raccourcie de 6 m (« corniche jusqu'à 30,08 m »).
+- Paquet `vendome-v8` : 1 134 180 octets, 844 199 téléchargés, 40 861 triangles au pire, 15 appels, 19,6 Mio de textures.
+- Non fait : bande bleue des frontons, et sa prise de près en double définition ; cause des six cases ; lecture par faces de la corniche sur les fronts à avant-corps. Aucune suite de rendu, vitest entier non lancé, rien sur iPhone.
+- À numéroter (B1002) : six cases traversables à hauteur de corps au bout nord de la rue de la Paix. (B1003) : berlines devant la porte de l'hôtel, sur le dallage (demande le sol à niveau, B1000).
+
+
+## T692 (seconde moitié) : la place Vendôme raccordée à la rue de Rivoli (27 déc.)
+
+Détail : `docs/lieux/vendome.md`, « T692, seconde moitié ». `rivoli` v5 monte la rue de Castiglione jusqu'à la porte (422 ; 242), deux boîtes d'aire, `porte-vendome`, image `loin-vendome-*` tirée du paquet de `vendome` (6 161 triangles), `vendome-loin` replié aussi par `rivoli` ; `vendome` v9 : `repli-*` tiré du paquet de `rivoli`, `proto` 10, en jeu. `ZONES_PROTO` 10 : fermé en ligne jusqu'au redéploiement du serveur. Mesures : `rivoli` 1 243 336 octets, 48 868 triangles, 38 appels, 22,6 Mio ; `vendome` 1 203 724, 41 429, 20, 20,4 Mio. Essai `t692-raccord` (8). Restes : arcades de Castiglione fermées au marcheur (exception, 26 cases), dix mètres de rue à plat, bande bleue des frontons non tentée.
+## T624 Vie et retouches du tour de l'Opéra Garnier (27 déc., builder-visual, branche `claude/intelligent-lamport-r873gd`)
+
+Paquet `garnier` v4, toujours `horsJeu`. Détail et limites : `docs/lieux/garnier.md`, « T624 ».
+
+- Ceinture jugée par rayon sortant (`garnier_tour.touche`, `cote`), à chaque pas de 0,5 m, sur 45 m ; plus de repli sur le milieu de l'emprise.
+- Terrasse du café : 10 tables cuites à solide, 20 chaises en copies `chaise` (sièges), une boîte d'aire tournée de 27,53° le long de la devanture ; rien de dessiné par la ceinture contre le mur du café.
+- Vitrines : `boutiques_garnier.calmer`, style `vitrines` [0,62 ; 0,8], sur la feuille de ce paquet seulement.
+- Mesuré : 1 598 252 octets, 49 446 triangles au pire, 25 appels, 21,3 Mio (v3 : 1 610 804, 49 468, 23, 21,3).
+- Essais : `t624-garnier.test.mjs` (5, tous en échec sur la v3) ; `t622-garnier.test.mjs` vu en échec sur la v2 (7 sur 7), son essai des noms corrigé.
+- Non fait : promenade de la boucle (ni clavier, ni `stepWalker`) ; voitures garées (lieu `pietons`) ; bancs (aucun au relevé). Non vérifié à l'œil : pilastres, bornes à chaîne, bout de balustrade rue Auber. Exception `marche-mur-invisible` de 10 cases devant le café, cause non trouvée.
+- Relevé : absent d'un arbre de travail neuf, recopié de `tools/map/data/garnier*` d'un arbre voisin ; la photo des murs (`dl.polyhaven.org`) reste refusée par le réseau de la session.
+
+## T625 Raccord de `garnier` à `opera` : arrêté au contrôle préalable (27 déc., builder-visual, branche `claude/intelligent-lamport-r873gd`)
+
+Le brief demandait d'abord de rebâtir `haussmann` et `opera` sans rien changer et de s'arrêter s'ils différaient des paquets commités. Ils diffèrent : rien n'a été changé (ni paquet, ni fiche, ni code), le raccord n'est pas commencé.
+
+- **`haussmann` v16** : seuls `loin-havre-sol` (397 triangles devenus 401) et ses trois textures (204 160 octets devenus 207 872, 51 040 devenus 51 968, 102 080 devenus 103 936) changent ; tous les autres maillages, textures, `sim` et `vie` sont identiques à l'octet. Cause : le paquet commité date de 06 h 44 (T574, 92957b67), bâti contre `havre` v12 ; `havre` est passé en v13 à 12 h 49 (T581, be5fd2df) et cette vue est découpée dans son paquet. `haussmann` est donc périmé depuis T581.
+- **`opera` v4** : 1 661 432 octets au lieu de 1 661 452 ; seul `opera-volumes` change, 14 250 triangles devenus 14 248 : une face (deux triangles) du bandeau de balcon du siège de la banque, de (347,7 ; 1084,1) à (421,2 ; 1063,3), entre 8,05 et 8,50 m, tournée vers le sud. Tout le reste est identique à l'octet.
+- **Témoins** : avec les outils du commit 36079683 (celui qui a écrit `opera` v4) et le relevé retéléchargé par cette session, `opera` v4 sort identique à l'octet au paquet commité : le réseau, le relevé et l'écorce reprise du paquet `royale` sont hors de cause. À la tête de branche, trois constructions avec `PYTHONHASHSEED` 0, 1 et 2 rendent les mêmes octets (construction stable). La cause est donc dans ce que le dépôt a changé depuis 36079683 (39 fichiers d'outils et de fiches hors `garnier`, dont `brouillon.py`, `voisin.py`, `boutiques.py`, `boutiques_boulevard.py`, la fiche de `haussmann`) ; elle n'a pas été cherchée plus loin (une construction : 4 min 20 à 4 min 30). Un essai « fiches d'aujourd'hui, code d'alors » a échoué au lancement et ne prouve rien.
+- **Relevé pour le raccord**, lu dans les paquets commités (repère du boulevard : origine (-15,1 ; 1018,6), y le long de (0,969445 ; 0,245307), x à droite) :
+  - la porte de `garnier` (299,5 ; 1059) est en (38,0 ; 314,9) ; le bord sud de l'aire d'`opera` est à x = 14,4 ; l'aire de `garnier` commence à x = 35 et tient y de 305,6 à 322,6 à la porte ;
+  - la feuille de sol d'`opera` couvre déjà le bras (x jusqu'à 67 entre y 223,9 et 355,8), avec bordures et passage peint ; la bouche est fermée par deux solides `zone-borne` en x = 15 (y de 285,9 à 305,9 et de 305,9 à 351,9), dessinés dans `opera-volumes` ;
+  - `garnier` dessine avant sa porte : sa barrière (x 34,3 à 34,9, y 309,9 à 319,9 : 10 m pour une aire de 17 m), six solides `zone-borne` en x 30 à 32, et 125 triangles de feuilles là où `opera` en a 143 (les platanes du boulevard, dessinés par les deux) ;
+  - arrière du palais : `opera-opera` (1 126 triangles) et `garnier-opera` (928), même matière `z-mur-opera` ; les textures `opera`, `opera-m`, `feuilles`, `vitrine` et `ecorce-platane` sont identiques à l'octet dans les deux paquets ; les atlas `facade` ne le sont pas (1024 × 1740 et 1024 × 2048, écart moyen de 5,9 niveaux une fois les rangs vides retirés) ;
+  - `opera.md` donne 23,4 Mio de textures sur 24 pour `opera` (non remesuré) : déjà au-dessus de 95 %, donc aucune texture à y ajouter ; `raccorder` (`voisin.py`) ajoute une découpe de sol et les textures du voisin, il ne convient pas tel quel ;
+  - `elaguer` ne compte un enfant que s'il n'est pas `horsJeu` : retirer `horsJeu` de `garnier` change les faces gardées dans `opera` (non mesuré) ;
+  - le siège de la banque a trois bandeaux de 76 m et un panneau `z-est-soleil` sur la diagonale ci-dessus, qui passe à 5 m environ au nord de la bande nord de `garnier` (calculé à la main) : piste pour le « pan diagonal en l'air » vu de (392 ; 1062), non vérifiée (les captures de T624 étaient faites `garnier` seul, et son paquet n'a aucun bandeau de cette longueur).
+- Non fait : tout le raccord (bras, barrière, vues lointaines, `remplace`, `proto`, défauts, marche, essai `t625-raccord`, planche). Aucun essai lancé, aucune capture, aucune suite de rendu.
+
+## T625 Raccord de `garnier` à `opera` : fait, reprise (27 déc., builder-visual, branche `claude/intelligent-lamport-r873gd`)
+
+- **Fait** : `garnier` v5 dans le jeu (`horsJeu` retiré, exception `catalogue` retirée, `proto` 9, `ZONES_PROTO` 9), `opera` v5 avec le bras d'aire de la rue Scribe (14 m, pas 305,6 à 319,6) et la barrière `porte-garnier`. Détail et limites : `docs/lieux/garnier.md`, T625.
+- **Méthode** : aucun paquet ne lit l'autre. `commun/limite.py` partage chaque paquet le long d'une ligne dite dans les deux fiches (`style.limite`) : le côté de l'autre part dans `loin-garnier-*` (`opera`) ou `repli-*` (`garnier`), cachés par `remplace` et `repli`. Pas de texture ni de matière de plus. `partage.entiere` verse `aire` et `sans_fermeture` de l'enfant ; `brouillon._barrer` lit `sans_fermeture` ; `voisin.elaguer` compte les enfants des deux bouts d'un lieu partagé (le dos de la banque revient dans `opera`).
+- **Pièges rencontrés** : le relevé du boulevard se télécharge par `releves.py haussmann --dossier tools/map/data --fetch` (`zones.py --fetch` ne vaut que pour la rue Royale) ; `garnier` dans le jeu rend sa liste de notables obligatoire (tâches présentes dans PLAN.md, « chemin nom » pour une pièce faite, trois traits) ; deux sondes `lieu.mjs --vue` lancées ensemble se gênent (`vite build`) ; un essai par cases doit tendre son chemin (fil tendu), sinon le marcheur en sprint bute dans l'escalier des cases.
+- **Essais changés, avec la raison écrite dedans** : `t494` (numéro 9), `t530-magasins` (la glace de la vue lointaine comptée à part), `t551-finitions` (la bouche de la rue Scribe est ouverte entre les pas 305,6 et 319,6 ; 0,7 m non jugés à chaque coin), `t559-raccord` (solides 271 devenus 274 : arbres +1, bornes +2, écarts mesurés sur les paquets v4 et v5), `notables.json` de `garnier` (tâches T623 à T625 absentes de PLAN.md remplacées par T620, pièces nommées, trois traits), exceptions `marche-mur-invisible` (`garnier` 10 devenu 21, `opera` 1).
+- **Non fait** : vues taillées dans le paquet de l'autre (la banque change d'aspect en pleine vue rue Gluck quand `opera` revient) ; pan diagonal en l'air de (392 ; 1062) ; pan gris moucheté près de la rotonde ouest de la banque ; mur invisible de (449,4 ; 877,1) ; porte fermée non capturée ; `haussmann` et `augustin` non rebâtis ; aucune suite de rendu, ni le vitest entier. PLAN.md non touché (à sa limite).
+- **Deux essais de la liste échouent à la remise (39971913), à reprendre avant toute fusion** : `t569-siege` (« au-delà du carrefour, quatre maisons portent leur nom en grand » : Séphirine au pas 492,8 n'est plus sous un nom d'`opera`, ces commerces à l'est de la rue Halévy sont passés dans `loin-garnier-*` par la ligne ; remède : faire lire à l'essai les maillages `loin-garnier-est-*`, ou garder à `opera` l'est de la rue Halévy jusqu'à 45 m, ce qui demande de rebâtir les deux et de regarder le front, dont l'emprise diffère de 8 m entre les deux paquets) ; `t550-portes` (« à 8 m/s, ouest, par le boulevard » : 4 au lieu de 5 ; `garnier` charge au passage de la rue Scribe et tient la seconde place quand la porte de `haussmann`, 91 m plus loin, la demande ; remède à chercher dans le moteur : ne charger que la porte vers laquelle on va, règle `passage` de T501, ou céder plus tôt). `node test/docs.mjs` échouait aussi sur `zones.md` (16 004 octets), corrigé au commit suivant. Taille de la page après : 4 288 308 octets.
+
+## T625 Corrections avant relecture : `garnier` v6, `opera` v6 (27 déc., builder-visual, branche `claude/intelligent-lamport-r873gd`)
+
+- **`t569-siege`** : la ligne de partage (`style.limite`, les deux fiches) finit par [466,6 ; 16], [466,61 ; 45], [1000 ; 45] au lieu de [1000 ; 16]. Un premier essai le long du pan coupé (4 m derrière lui) laissait Étamine (pas 470,3, sur la façade de la rue Halévy) dans la vue cachée.
+- **`t550-portes`** : deux causes. Le banc `t550-conduite.mjs` n'avait pas de compte d'étapes pour `garnier` : prix NaN, chantier sans fin, puis abandon et paquet redemandé d'avance (le « 4 au lieu de 5 »). Avec un compte mesuré (2 350 appels à l'horloge), le vrai défaut se voit : à 8 m/s vers l'ouest, `garnier` ouvre à 3,3 s et tient la seconde place jusqu'à 9,8 s ; `haussmann` ouvre à 12,4 s, 23,9 m avant sa porte. Règle ajoutée (`approche`, `Entree.roule`) : 46,8 m. Le banc lève maintenant une erreur pour un lieu sans compte.
+- **`limite.py`** : `sol()` trie à part les triangles dressés (plus de 0,5 m) par leur milieu. Après : 2 pans dressés d'`opera` et 4 de `garnier` restent le long du dos de la banque, à ses bouts.
+- **Contrôle** : `arrets` ajoute au dessin celui des replis (`replis`). Exceptions `marche-mur-invisible` : `garnier` 21 devenu 10 (terrasse, cause écrite), `opera` 1 (gardée).
+- **`docs.mjs`** : avant, « aucun nom interdit » échouait sur `opera-v5.txt` ; après la règle `PAQUETS`, avec ce même fichier encore présent, il passe et le JSON décodé de chaque paquet est lu : le mot n'était que dans le base64.
+- **Constructions** : relevés et dossiers `*-ville` recopiés du worktree de la première passe (mêmes entrées que v5) ; `dl.polyhaven.org` est refusé ici, l'écorce vient du paquet `royale` comme avant. `garnier` 30 s, `opera` 4 min 30, deux fois chacun (la seconde d'`opera` dans une copie de l'arbre), identiques à l'octet.
+- **Non fait** : la même maison des deux côtés (vues `repli-*` à tailler dans `opera`), le pan diagonal de (392 ; 1062), la marquise vue de dessous, l'angle de la terrasse, la porte fermée en capture, `haussmann` et `augustin`. Aucune suite de rendu, ni le vitest entier. PLAN.md et zones.md non touchés (à leur limite).
+
+## T626 Corrections après relecture du tour de l'Opéra Garnier (27 déc., builder-visual, branche `claude/intelligent-lamport-r873gd`)
+
+Détail : `docs/lieux/garnier.md`, « T626 ». Périmètre resserré par l'orchestrateur en cours de route.
+- **Carte** : `garnier` ne garde qu'un nom, « Place de l'Opéra » (406 ; 913) ; `carte.test.ts` 6 rouges, puis 33 verts. Huit jeux de noms essayés aux cinq tailles d'écran (essai jetable, retiré).
+- **Pan en l'air du palais** : murs du corps haut descendus au sol (`garnier.py`, 60 triangles). `garnier` v7, 1 617 972 octets, 49 789 triangles au pire, 29 appels, 21,3 Mio ; deux constructions identiques à l'octet.
+- **Règle `roule`** (`client/src/zones/cycle.ts`) : `!e.large` ajouté. Mesuré au vrai moteur (`t499-chaine.test.mjs`, essai neuf) : à 8 m/s dans la cour Napoléon, la cour Carrée était demandée à 45,5 m de sa porte en conduisant, 139,8 m sinon ; 139,8 m dans les deux cas après. L'essai échoue sans la correction (vu). `chaine-reelle.mjs` : `B.roule`.
+- **Sonde** `lieu.mjs --seul` ; `notables.json` (`LIGNES`) ; crédit dans `README.md`.
+- **Non fait** : B934 (banque rue Gluck, `repli-*` taillé dans `opera`), B935 (points 5 et 6 de la relecture). `PLAN.md` est à 8 octets de sa limite : les deux lignes de backlog sont dans le rapport, pas dans le fichier.
+- **Non lancé** : aucune suite de rendu (pas d'accord du propriétaire) ; seules deux sondes de vues (`lieu.mjs --vue`), avant et après.

@@ -37,6 +37,8 @@ ILOTS = {'rivoli': [(-419.8, -357.6, 0, 0), (-347.8, -279.4, 0, 0), (-267.3, -18
 CADRES = {'rivoli': [-37.0, 38.5, -481.0, 36.0], 'rohan': [-37.0, 38.5, -6.0, 511.0]}
 REFUGES = {'rivoli': [-347.0, -264.5, -155.0, 8.0], 'rohan': [8.0, 71.0, 152.0, 199.0, 246.4, 371.0]}
 BARRIERES_RUE = -5.95
+PASSE = 1.0                                                                  # T692 : le rang ouest de Castiglione file jusque-là passé la porte de `vendome` (m)
+CASTIGLIONE = (-174.9, -152.5)                                                # T692 : la rue qui monte à la porte de `vendome`
 PROFONDES = {(-174.9, -152.5): 0.144, (156.0, 168.0): 0.0}                     # Castiglione et Saint-Roch : leur biais vers l'est
 
 
@@ -85,6 +87,10 @@ class Rivoli:
         self.nom, self.fiche, self.st = nom, fiche, fiche['paquet']['style']; self.rl = RepereLieu(*self.st['repere']); self.d = self.rl.releve(d); self.ouest = nom == 'rivoli'; AR.preparer(nom); FE.BANDES, FE.H_AT = BANDES, H_AT
         self.O = SL.Occulteurs(); self.P, self.L = RU.Rue(self.O), RU.Rue(self.O); self.F, self.LF = (ReliefRenvoi(self.O, (1, 1, 1), (2.0, 1.75, 1.45), 0.4) for _ in range(2)); self.G, self.LG = FE.Feuillage(), FE.Feuillage()
         self.velos = []; self.solides, self.ombres, self.aretes, self.traits, self.dalles, self.arbres, self.arbres_loin, self.lampes = [], [], [], [], [], [], [], []; self.arbres_voisin = []; self.cadre = CADRES[nom]; self.y0, self.y1 = self.cadre[2:]; self.GR = self.P.commerces = GR.Galerie(nom, self.P, self.F, self.O, self.solide, {'manege', 'pyramides'} if not self.ouest else set()); self.BO = self.GR.BO
+        if self.ouest:                                                         # T692 : la porte de `vendome`, lue dans sa fiche, dans le repère d'ici
+            import fiches
+            v = fiches.fiches()['vendome']; q = v['catalogue']; p = self.rl.lieu(q['x'], q['y']); e = self.rl.lieu(q['x'] + q['nx'], q['y'] + q['ny']); n = (e[0] - p[0], e[1] - p[1]); e = self.rl.lieu(q['x'] + q['ny'], q['y'] - q['nx']); st = v['paquet']['style']; b = st['aire'][0]; dec = ((b[1] + b[3]) / 2 + 1.0) * math.sin(math.radians(b[4]))     # sa première boîte est tournée : ses bords à la porte
+            self.vd = dict(cat=q, p=p, n=n, t=(e[0] - p[0], e[1] - p[1]), debut=st['cadre'][2], aire=st['aire'][0][1], bords=(b[0] + dec, b[2] + dec - 0.02), bar=st['barriere'])
 
     def solide(self, x, y, hw, hh, tag, z, ca=None, sa=None): self.solides.append(dict(x=x, y=y, hw=hw, hh=hh, tag=tag, z=z, **({} if ca is None else dict(ca=ca, sa=sa))))
 
@@ -112,7 +118,8 @@ class Rivoli:
         # bouts des rues de traverse
         rues = [(-428.6, -419.8), (-357.6, -347.8), (-279.4, -267.3), (-174.9, -152.5), (-9.6, 0.4)] if self.ouest else [(-9.6, 0.4), (55.0, 65.5), (156.0, 168.0), (217.2, 229.8), (350.1, 372.3), (470.6, 491.5)]
         for a, b in rues:                                                    # deux enfilades se prolongent jusqu'aux îlots du lointain
-            if (a, b) in PROFONDES: g = PROFONDES[a, b]; P.rue_profonde(a, b, g, -36.0, -120.0); self.F.plan([(-36, a, 0.0), (-36, b, 0.0), (-120, b + 84 * g, 0.0), (-120, a + 84 * g, 0.0)], SR.ENROBE, (0, 0, 1))
+            if self.ouest and (a, b) == CASTIGLIONE: self.castiglione(a, b, PROFONDES[a, b])
+            elif (a, b) in PROFONDES: g = PROFONDES[a, b]; P.rue_profonde(a, b, g, -36.0, -120.0); self.F.plan([(-36, a, 0.0), (-36, b, 0.0), (-120, b + 84 * g, 0.0), (-120, a + 84 * g, 0.0)], SR.ENROBE, (0, 0, 1))
             else: P.fond_de_rue(RU.Pan((-36.2, a - 0.3), (-36.2, b + 0.3)))
         if self.ouest:
             # mur de la terrasse des Feuillants au coin de la place, au devant de celui du lointain
@@ -130,6 +137,37 @@ class Rivoli:
             self.traverses('rivoli'); self.clore(L, -440); self.rue_loin(-440.0, -3.0)
         self.balcons = [(self.G, *b) for b in P.balcons] + [(self.LG, *b) for b in L.balcons]
         for G, F, d, z, h in self.balcons: a, b = F.P(F.s(0, d), 0, d)[:2], F.P(F.s(F.L, d), 0, d)[:2]; G.bande(a, b, z, z + h, 'balcon', [0.95] * 3, (*F.n, 0), dos=[0.8] * 3)
+
+    def castiglione(self, a, b, g):
+        """T692 : la rue de Castiglione monte jusqu'à la porte de `vendome`. Sa chaussée s'arrête où le sol de `vendome` commence (le début de son
+        cadre, en travers de son axe). Les deux relevés ne s'accordent qu'à un mètre près : le rang ouest d'ici avance sur celui de `vendome` et file
+        un mètre passé la porte, devant lui ; le rang est recule et s'arrête au début du sien. Un retour de pierre ferme chaque décrochement, un
+        solide tient le marcheur de `vendome` hors du mètre caché derrière le rang ouest."""
+        p, (nx, ny), (tx, ty), d0 = self.vd['p'], self.vd['n'], self.vd['t'], self.vd['debut']; t = lambda y0, d: ((36.0 + p[0] + nx * d) * nx - (y0 - p[1] - ny * d) * ny) / (g * ny - nx)
+        bout = lambda y0, d: (-36.0 - t(y0, d), y0 + g * t(y0, d)); G = lambda d, l: (p[0] + nx * d + tx * l, p[1] + ny * d + ty * l); lat = lambda q: (q[0] - p[0]) * tx + (q[1] - p[1]) * ty; o, e = self.vd['bords']
+        self.P.rue_profonde(a, b, g, -36.0, bout(a, PASSE)[0], bout(b, PASSE)[0]); self.F.plan([(-36, a, 0.0), (-36, b, 0.0), (*bout(b, d0), 0.0), (*bout(a, d0), 0.0)], SR.ENROBE, (0, 0, 1))
+        for F in (RU.Pan(bout(a, PASSE), G(PASSE, o - 1.6)), RU.Pan(G(d0, e), bout(b, d0))): self.P.lame(F, 0, F.L, 0, 0, RU.ZH, 0, 'nu')
+        O, E = [lat(q) for q in ((0.0, a - 5.2), (-36.0, a), bout(a, PASSE))], [lat(q) for q in ((0.0, b - 5.0), (-36.0, b), bout(b, PASSE))]; m = (lat(bout(a, PASSE)) + o - 0.4) / 2
+        self.cloison(G(self.vd['aire'] - 0.5, m), G(PASSE, m), lat(bout(a, PASSE)) - m, 'zone-pilier', RU.ZC); self.vd.update(a=a, b=b, g=g, bout=bout, lame=lat(bout(a, PASSE)) + 0.3)
+        print('castiglione : rang ouest de %.2f à %.2f m du milieu de la porte (`vendome` %.2f), rang est de %.2f à %.2f (`vendome` %.2f)' % (min(O), max(O), o, min(E), max(E), e))
+
+    def vers_vendome(self):
+        """Deux boîtes du jeu. La rue, de la rue de Rivoli au début du sol de `vendome`, le long des deux rangs d'ici (0,2 m : entre deux piles,
+        l'arrêt reste à moins de 1,2 m d'une pile ; les galeries de cette rue ne sont pas ouvertes). Puis le goulet, tourné comme la porte, jusqu'à
+        0,9 m passé elle : à l'est le bord de la première boîte de `vendome` (aucun ressaut), à l'ouest le rang d'ici, qui avance."""
+        a, b, g, bout, d0, p = (self.vd[k] for k in ('a', 'b', 'g', 'bout', 'debut', 'p')); k = math.hypot(1, g); u, w = (-1 / k, g / k), (g / k, 1 / k); s = lambda q: q[0] * u[0] + q[1] * u[1]; l = lambda q: q[0] * w[0] + q[1] * w[1]
+        def boite(O, u, w, s0, s1, l0, l1):
+            c = (O[0] + u[0] * (s0 + s1) / 2 + w[0] * (l0 + l1) / 2, O[1] + u[1] * (s0 + s1) / 2 + w[1] * (l0 + l1) / 2); x, y = self.rl.jeu(*c); e = self.rl.jeu(c[0] + u[0], c[1] + u[1])
+            return [round(x, 3), round(y, 3), round((l1 - l0) / 2, 3), round((s1 - s0) / 2, 3), round(-math.degrees(math.atan2(e[0] - x, e[1] - y)), 2)]
+        rue = boite((0, 0), u, w, s((-2.6, a)), min(s(bout(a, d0)), s(bout(b, d0))) - 0.2, l((-36.0, a)) + 0.2, min(l(q) for q in ((0.0, b - 5.0), (-36.0, b), bout(b, d0))) - 0.2)
+        return [rue, boite(p, self.vd['n'], self.vd['t'], d0 - 3.5, 0.9, self.vd['lame'], self.vd['bords'][1])]
+
+    def loin_vendome(self, mailles, textures, mats):
+        """La rue, la place et la colonne porte fermée : les triangles du paquet de `vendome` que l'on voit de la rue de Castiglione et de son débouché
+        (`vue_lointaine.py`), que `vendome` remplace. Bâtir `vendome` d'abord."""
+        q = self.vd['cat']; n = (q['nx'], q['ny']); cap = math.degrees(math.atan2(n[1], n[0])); P = lambda d, l: (q['x'] + n[0] * d + n[1] * l, q['y'] + n[1] * d - n[0] * l)
+        poses = [(*P(d, l), cap + s, 12) for d, L, S in ((0.8, (-9, 0, 9), (-10, 0, 10)), (-9, (-9, 0, 9), (-8, 0, 8)), (-28, (-9, 0, 9), (-6, 0, 6)), (-48, (-9, 0, 9), (-5, 0, 5)), (-62, (-13, 0, 13), (-4, 0, 4))) for l in L for s in S]
+        print('loin-vendome : %d triangles' % VL.poser(mailles, textures, mats, 'vendome', 'loin-vendome', poses, k=4, sans=('vendome-peinture',), sol=(300.0, 600.0), k_sol=4, modeles=[('colonne-loin', 'i-colonne')], en='z-mur', entiers=('colonne-loin', 'vendome-colonne')))
 
     def traverses(self, nom):
         """Dans l'image de l'autre lieu, chaque rue de traverse est bouchée d'une façade plate au ras des fronts : vue en enfilade, elle montrait le ciel en fente blanche (T506)."""
@@ -330,7 +368,9 @@ class Rivoli:
         if self.ouest: MO.velos(self, -4.0, -355.5, 6)     # à la bouche de la rue, dans l'aire : ses vélos se prennent (T504)
         # barrières au bout des rues de traverse
         b = lambda x, y0, y1: RA.barriere(Repere(F, x, 0, math.pi / 2), y0, y1, 0.0)
-        for y0, y1 in self.rues: b(BARRIERES_RUE, y0, y1)
+        for y0, y1 in self.rues:
+            if not (self.ouest and y0 < CASTIGLIONE[0] < y1): b(BARRIERES_RUE, y0, y1)
+            else: b(BARRIERES_RUE, y0, -179.4); b(BARRIERES_RUE, -156.4, y1)     # T692 : Castiglione est ouverte jusqu'à la porte de `vendome`, ses deux galeries restent fermées
         if not self.ouest:
             x, y = JEANNE
             for a, c, z0, z1, q in ((2.3, 1.45, 0.0, 0.32, (188, 180, 162)), (1.95, 1.12, 0.32, 0.6, PIERRE), (1.8, 0.98, 0.6, 0.85, PIERRE), (1.62, 0.82, 0.85, 2.5, PIERRE), (1.74, 0.94, 2.5, 2.66, PIERRE), (1.86, 1.05, 2.66, 2.86, (214, 207, 188)), (1.66, 0.84, 2.86, 3.0, PIERRE)): F.bloc(x - a, y - c, x + a, y + c, z0 + SLAB_H, z1 + SLAB_H, q)
@@ -390,6 +430,7 @@ class Rivoli:
             if nu: e['m'].a.pop('normal')
         for c in copies: c['poses'] = [round(v, 3) for v in rl.poses(c['poses'])]
         M = lambda: ReliefRenvoi(self.O, (1, 1, 1), (2.0, 1.75, 1.45), 0.4); B = M(); RA.barriere(Repere(B, 0, 0.45 if self.ouest else -3.65, 0), -5.6, 20.7, 0.0); rl.maille(B); mailles.append(dict(nom='porte-rohan' if self.ouest else 'porte', mat='vcFlat', m=B))
+        if self.ouest: B = M(); p, n, t = (self.vd[k] for k in 'pnt'); RA.barriere(Repere(B, p[0] + n[0] * 1.35, p[1] + n[1] * 1.35, math.atan2(t[1], t[0])), self.vd['lame'] - 0.3, self.vd['bar'][1], 0.0); rl.maille(B); mailles.append(dict(nom='porte-vendome', mat='vcFlat', m=B))     # T692 : du rang ouest d'ici, qui avance, au bord est de la barrière de `vendome`
         potelets = []
         if not self.ouest:                                                     # porte du Louvre : une barrière au bout de chaque passage ; le sol de la cour commence là (T504)
             B = M()
@@ -404,8 +445,9 @@ class Rivoli:
             e['plans'] = 1; pas = {'position': 256, 'normal': 64, 'uv': 4096, 'color': 256} if e['mat'] != 'vcMetal' else {'position': 256, 'normal': 64, 'color': 256}
             for k, v in e['m'].a.items():
                 if k in pas: e['m'].a[k] = (np.round(np.asarray(v) * pas[k]) / pas[k]).tolist()
+        if self.ouest: self.loin_vendome(mailles, textures, mats)
         if not self.ouest: VL.par_les_guichets(mailles, textures, mats, 'louvre', 'loin-louvre', q, 8.0, 6.6, (-26, -0.2, 26, 70), 'z-palais-dos', {'vcFlat': (196, 186, 164)}, 5, 30, sans=('louvre-eau', 'louvre-verre', 'louvre-chassis', 'louvre-ossature', 'louvre-jets', 'louvre-haies'), fond=300.0)
-        aire = [rl.boite([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2, (b[3] - b[1]) / 2, *b[4:]]) for b in aire] + ([] if self.ouest else self.louvre); j = rl.jeu; tr = [[[round(v, 2) for v in j(*p)] for p in d] for d in self.dalles]
+        aire = [rl.boite([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2, (b[3] - b[1]) / 2, *b[4:]]) for b in aire] + (self.vers_vendome() if self.ouest else self.louvre); j = rl.jeu; tr = [[[round(v, 2) for v in j(*p)] for p in d] for d in self.dalles]
         vie = {'gens': [], 'garees': [[round(v, 3) for v in j(x, y)] + [round((h + rl.a + math.pi) % (2 * math.pi) - math.pi, 4), *r] for x, y, h, *r in self.garees()], 'mobilier': [], 'pelouses': [], 'velos': [[*(round(v, 2) for v in rl.jeu(x, y)), round(h + rl.a, 2)] for x, y, h in self.velos]}; self.catalogue(aire)
         return {'aire': aire, 'solides': [rl.solide(s) for s in self.solides] + [dict(x=round(x, 2), y=round(y, 2), hw=0.1, hh=0.1, tag='zone-potelet', z=1.1) for x, y in potelets], 'trottoirs': tr}, vie, mailles, textures, mats, {'arcades': len(P.lanternes), 'lampadaires': len(self.lampes), 'arbres': len(self.troncs), 'solides': len(self.solides)}, copies
 

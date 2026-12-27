@@ -1,11 +1,12 @@
 // T361 : contrôle d'acceptation d'un lieu (docs/lieux/controle.md).
 //   node test/lieu.mjs <nom> [--json] [--images | --court] [--vue x,y,cap ...] [--neuf]   (depuis client/ ; sans nom : toutes les zones)
 //   --court : cinq vues sans la nuit ; --vue : ses propres vues, à répéter, cap en degrés (0 = est, 90 = vers la Madeleine), une seule sonde
+//   --seul (T626) : avec --vue ou --court, le lieu monté sans son parent ni ses enfants : ses vues `repli-*`, et la porte fermée d'un enfant
 //   --neuf (d'office pour un paquet v1) : ATTENTION au-dessus de 75 % d'un budget, les passes de détail ont besoin du reste
 import path from 'node:path';
 import { createServer } from 'vite';
 
-const args = process.argv.slice(2), json = args.includes('--json'), court = args.includes('--court'), neuf = args.includes('--neuf');
+const args = process.argv.slice(2), json = args.includes('--json'), court = args.includes('--court'), neuf = args.includes('--neuf'), seul = args.includes('--seul');
 // `--vue x,y,cap` ou `--vue=x,y,cap` ; les valeurs ne sont pas des noms de lieux
 const libres = [], noms = [];
 for (let i = 0; i < args.length; i++) {
@@ -40,7 +41,7 @@ try {
     sortie[sortie.length - 1].pleins = pleins.map(([id]) => id);
     if (!json) for (const [id, r] of pleins) console.log(`ATTENTION ${id} : ${Math.round(100 * r.taux)} % du budget (au plus 75 % pour un premier paquet) ; alléger maintenant`);
     if (images) {
-      const horsJeu = L.HORS_JEU.includes(cat);
+      const horsJeu = seul || L.HORS_JEU.includes(cat);
       const { planche } = await import('./lieu/images.mjs');
       const p = await planche(racine, L.preparer(cat, (await L.charger(nom)).paquet), { court, libres, chemin: horsJeu ? [cat] : L.lignee(cat), horsJeu });
       sortie[sortie.length - 1].images = p;

@@ -28,7 +28,8 @@ function leger(nom, sans) {
 const camera = new THREE.PerspectiveCamera(), PLACE = ['lointain-ville', 'rivoli-loin', 'quai-loin', 'tuileries-loin', 'tuileries-massifs', 'louvre-loin', 'louvre-massifs', 'banc-de-la-place'];
 let scene, t = 0, heure = 0, avant = [];
 /** Ce qu'un essai règle ou lit : sa sonde d'image, le lieu où est le joueur, un paquet refusé, des solides oubliés, les lieux partis en pleine vue. */
-export const B = { ici: -1, force: false, bloque: '', sans: '', voir: null, retard: 0.3, retraits: [] };
+// `roule` (T626) : mon joueur conduit une voiture, comme `stepZones` le dit au moteur
+export const B = { ici: -1, force: false, bloque: '', sans: '', voir: null, retard: 0.3, retraits: [], roule: false };
 beforeAll(() => {
   scene = new THREE.Scene(); const mat = new THREE.MeshBasicMaterial(); mat.name = 'vcFlatP'; scene.add(new THREE.Mesh(new THREE.BufferGeometry(), mat));
   for (const nom of PLACE) { const m = new THREE.Mesh(new THREE.BoxGeometry(4, 3, 4), new THREE.MeshBasicMaterial()); m.name = nom; m.position.set(0, 0, -40); scene.add(m); }
@@ -42,7 +43,7 @@ afterAll(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 export const E = k => etatZones()[k], vues = () => NOMS.filter((_, k) => E(k).vue), dessine = n => { const o = scene.getObjectByName(n); return !!o && o.visible && o.layers.test(camera.layers); };
 export const pieces = (nom, debut) => { const r = []; scene.traverse(o => { if (o.name.startsWith(`zone-${nom}-${debut}`)) r.push(o); }); return r; }, toutes = (nom, debut) => { const p = pieces(nom, debut); expect(p.length, `${nom}-${debut}`).toBeGreaterThan(0); return p.every(o => o.visible) ? 1 : p.some(o => o.visible) ? 0.5 : 0; };
 export function pas(s) {
-  t += DT; B.ici = rangEn(s.x, s.y, B.ici); pasZones(t, s.x, s.y, s.vx, s.vy, true, B.force, zoneOccupee(s, t, B.force));
+  t += DT; B.ici = rangEn(s.x, s.y, B.ici); pasZones(t, s.x, s.y, s.vx, s.vy, true, B.force, zoneOccupee(s, t, B.force), Infinity, B.roule);
   const v = Math.hypot(s.vx, s.vy) || 1; camera.position.set(s.x - 3 * s.vx / v, 2.9, -(s.y - 3 * s.vy / v)); scene.updateMatrixWorld(); imageZones(false); stepClosures([], DT);
   const e = etatZones(); for (let k = 0; k < e.length; k++) { if (avant[k] && !e[k].vue) { const p = PORTES[porteVers(k, B.ici)], d = Math.hypot(p.x - s.x, p.y - s.y); if (d < VUE_M && porteEnVue(s.x, s.y, p)) B.retraits.push([NOMS[k], Math.round(d)]); } avant[k] = e[k].vue; }
   B.voir?.(s);
