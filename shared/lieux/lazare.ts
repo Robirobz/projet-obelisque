@@ -14,7 +14,7 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 16, zone: {
   nx: -0.595384,
   ny: 0.803441,
   aire: [[-229.889, 1189.957, 7.0, 4.25, 36.54], [-241.826, 1206.066, 34.6, 19.3, 36.54]],
-  carte: {"noms": [["Salle des pas perdus", -243.4, 1208.2]]},
+  carte: {"noms": [["Salle des pas perdus", -218.7, 1221.9]]},
   remplace: ["zone-havre-loin-lazare-verre"],
   parent: "havre",
   sansPlace: 0,
