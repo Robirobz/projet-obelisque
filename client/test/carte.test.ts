@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ZONES, type ZoneCat } from '@shared/zones';
 import * as Lieux from '@shared/lieux';
 import { CABINES } from '@shared/passage';
-import { BORDS, cadrer, coins, corps, decoder, ecarter, entre, FLECHE, lieux, PASTILLE, placer, ROND, serrer, SIGNES, surLieu, versAngle, versNord, type Choix, type Nom, type Pt, type Vue } from '../src/jeu/carte-plan';
+import { BORDS, cadrer, champLibre, coins, corps, decoder, ecarter, entre, FLECHE, lieux, PASTILLE, placer, ROND, serrer, SIGNES, surLieu, versAngle, versNord, type Choix, type Nom, type Pt, type Vue } from '../src/jeu/carte-plan';
 import { REPERES } from '../src/jeu/carte-data';
 
 // T455 : le catalogue n'écrit cette liste que si un lieu attend encore ; aucun depuis l'ouverture d'`augustin`
@@ -39,7 +39,7 @@ describe('le fond et le jeu se superposent', () => {
 
 describe('les lieux viennent du catalogue', () => {
   it.each(ECRANS)('à l\'ouverture (%i × %i) : nommés (un absent au plus sous 340 px de haut), dans l\'écran, sans se toucher ni passer sous un bouton', (w, h) => {
-    const { L, v } = ouverture(ZONES, w, h), noms = tri(L).filter(n => !n.signe), P = placer(noms, v, large, new Map(), (e, n) => surLieu(L, e, n));
+    const { L, v } = ouverture(ZONES, w, h), noms = tri(L).filter(n => !n.signe), P = placer(noms, v, large, new Map(), (e, n) => surLieu(L, e, n), [], false, champLibre(v, w, h));
     // T504 : dix-huit noms ; sur les deux écrans les plus bas, un nom au plus attend qu'on agrandisse la carte
     const tous = ['Place de la Concorde', ...ZONES.flatMap(z => z.carte.noms.map(n => n[0]))], absents = tous.filter(t => !P.some(p => p.nom.t === t)); expect(P.length).toBe(tous.length - absents.length); expect(absents.length, absents.join()).toBeLessThanOrEqual(h < 340 ? 1 : 0);
     const ecran = P.map(boite).map(([a, b, c, d]) => [a + w / 2 - v.e * v.k, b + h / 2 + v.n * v.k, c + w / 2 - v.e * v.k, d + h / 2 + v.n * v.k]);
@@ -58,7 +58,8 @@ describe('les lieux viennent du catalogue', () => {
     }
   });
   it('un lieu ajouté apparaît seul : dessiné, nommé, et dans le cadre d\'ouverture', () => {
-    const neuf = { ...ZONES[0], nom: 'essai', aire: [[-500, 300, 80, 40, 30]], carte: { noms: [['Place d\'essai', -500, 300]] } } as ZoneCat, p = versNord(-500, 300);
+    // T688 : au sud de la Seine ; à (-500 ; 300) l'avenue des Champs-Élysées passe maintenant, et les noms du Rond-Point et de l'avenue prenaient ses quatre côtés
+    const neuf = { ...ZONES[0], nom: 'essai', aire: [[-500, -400, 80, 40, 30]], carte: { noms: [['Place d\'essai', -500, -400]] } } as ZoneCat, p = versNord(-500, -400);
     const avant = ouverture(ZONES, 667, 375), apres = ouverture([...ZONES, neuf], 667, 375);
     const ex = (v: Vue) => Math.abs((p[0] - v.e) * v.k) < 667 / 2 - 40 && Math.abs((p[1] - v.n) * v.k) < 375 / 2 - 20;
     expect([surLieu(avant.L, ...p), surLieu(apres.L, ...p)]).toEqual([false, true]);

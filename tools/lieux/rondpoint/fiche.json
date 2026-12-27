@@ -443,14 +443,9 @@
     "carte": {
       "noms": [
         [
-          "Rond-Point des Champs-Élysées",
+          "Rond-Point",
           -820,
           -2
-        ],
-        [
-          "Théâtre du Rond-Point",
-          -782,
-          -101
         ]
       ],
       "jardin": false
