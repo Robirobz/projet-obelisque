@@ -1,20 +1,27 @@
 """Place de l'Étoile (T615) : une croisée de rues ronde. En plus : l'Arc (T617, `arc_etoile.py`), la tombe et la flamme, la couronne de bornes à chaînes et les grilles des jardins des hôtels. Constructeur `etoile`."""
-import json, math, os
+import io, json, math, os
 
 import numpy as np
+from PIL import Image
 
 import arc_etoile as AE
 import augustin as A
 import croisee as C
 import facades as FC
 import hittorff as HI
+import zones_royale_platanes as PL
 from repere import Repere, bandes, dedans
+from zones_outils import VERS_SOLEIL
 
 BRONZE, FEU, DALLE = (70, 66, 56), (255, 150, 50), (86, 82, 80)
 # T620, hors du cadre : pavé, trottoir et masse d'arbres du fond des avenues, verre des tours
 PAVE, DALLAGE, MASSE, VERRE, VERRE_COTE = (152, 147, 139), (174, 168, 158), (74, 90, 66), (50, 72, 104), (30, 44, 70)
-# T627, jardins des hôtels : haie (flanc, dessus), pelouse sans éclat, allée de gravier ; grille noire sur son bahut de pierre ; bornes de pierre claire
-HAIE, HAIE_HAUT, PELOUSE, GRAVIER, FER_NOIR, BAHUT, BORNE, BORNE_HAUT = (44, 72, 40), (66, 98, 52), (88, 102, 62), (194, 184, 164), (24, 26, 28), (198, 188, 168), (214, 206, 188), (226, 219, 203)
+# T627, jardins des hôtels : pelouse sans éclat, allée de gravier ; grille noire sur son bahut de pierre ; bornes de pierre claire
+PELOUSE, GRAVIER, FER_NOIR, BAHUT, BORNE, BORNE_HAUT = (88, 102, 62), (194, 184, 164), (24, 26, 28), (198, 188, 168), (214, 206, 188), (226, 219, 203)
+# T632 : la haie. Teinte (linéaire) posée sur les feuilles de platane de l'atlas : un vert de troène, plus sombre et moins jaune ; deux
+# rectangles des touffes où aucun pixel n'est troué (x0, y0, x1, y1 en pixels) : trois pour la face, pris tour à tour (une demi-plage
+# de 3,5 m chacun, soit 20 à 25 pixels par mètre), un pour le dessus.
+HAIE, HAIE_FACE, HAIE_DESSUS = (0.5, 0.66, 0.56), ((99, 120, 187, 148), (300, 64, 370, 88), (48, 153, 123, 181)), (59, 184, 186, 192)
 PAS_GRILLE = 0.36                                          # un barreau tous les 36 cm, tous tournés vers la place
 PRES = 15.0                                                # une baie de front se perce si le joueur passe à moins de tant de mètres
 # tours du fond de l'axe ouest, sans modèle réel : [écart à l'axe, distance après le fond, largeur, profondeur, hauteur]
@@ -124,6 +131,20 @@ class Etoile(C.Croisee):
             HI.comble(self.FA, K); self.jardin(W, min(av) + 1.5, max(av) - 1.5, r0)
         print('  hôtels des Maréchaux : %d baies percées, %d posées à plat' % tuple(nb))
 
+    _plein = None
+
+    def _haie(self, P, n, rect, f, miroir=False):
+        """T632 : une face de haie taillée (`P` : bas puis haut), dans le maillage des houppiers : la matière de feuillage du jeu (`z-feuilles`),
+        sur un rectangle sans trou d'une touffe de l'atlas des feuilles, lumière cuite comme une carte de `Houppiers`. Ni maillage, ni texture,
+        ni appel de plus ; le bloc vert uni de T627 était dans les volumes. `miroir` : le rectangle retourné, pour qu'aucun motif ne revienne tel quel."""
+        if self._plein is None: self._plein = np.asarray(Image.open(io.BytesIO(PL.atlas()[0])).convert('RGBA'))[..., 3] > 200
+        x0, y0, x1, y1 = rect; assert self._plein[y0 - 2:y1 + 2, x0 - 2:x1 + 2].all(), "l'atlas des feuilles a changé : ce rectangle a des trous, en choisir un autre"
+        if miroir: x0, x1 = x1, x0
+        c = [sum(q[k] for q in P) / 4 + n[k] * 0.1 for k in range(3)]; nl = max(0.0, sum(n[k] * VERS_SOLEIL[k] for k in range(3))); debout = abs(n[2]) < 0.5
+        t = (0.5, 0.54, 0.57) if bool(self.O.a_l_ombre(*c)) else (0.84 + 0.3 * nl, 0.84 + 0.3 * nl, 0.8 + 0.26 * nl)
+        C = [[q * e * f * ((0.62 if k < 2 else 1.04) if debout else 1.0) for q, e in zip(HAIE, t)] for k in range(4)]
+        self.H.face(P, n, uv=[(x0 / PL.L_AT, y1 / PL.H_AT), (x1 / PL.L_AT, y1 / PL.H_AT), (x1 / PL.L_AT, y0 / PL.H_AT), (x0 / PL.L_AT, y0 / PL.H_AT)], color=C)
+
     def jardin(self, W, t0, t1, r0):
         """T627 : le jardin d'un hôtel, du bord de l'aire (la grille) au front : une haie taillée derrière la grille, une pelouse sans éclat en
         trois plages, une allée de gravier au pied du mur. Rien ne déborde sur le sol où l'on marche : `rj` est le rayon où l'aire finit."""
@@ -134,8 +155,9 @@ class Etoile(C.Croisee):
         P = lambda t, r, z: (*W(t, r), z); bande = lambda a, b, ra, rb, z, c: V.plan([P(a, ra, z), P(b, ra, z), P(b, rb, z), P(a, rb, z)], c, (0, 0, 1))
         vers = (W(0, 0)[0] - W(0, 1)[0], W(0, 0)[1] - W(0, 1)[1], 0); n = max(2, round((t1 - t0) / 7.0)); h0 = rj + 0.35
         for k in range(n):                                                         # la haie, par plages de 7 m : ton et hauteur varient un peu
-            a, b = t0 + (t1 - t0) * k / n, t0 + (t1 - t0) * (k + 1) / n; f = 0.92 + 0.16 * ((k * 7 + int(r0 * 10)) % 5) / 4; z = 1.1 + 0.06 * ((k * 3 + int(t0)) % 3)
-            V.plan([P(a, h0, 0), P(b, h0, 0), P(b, h0, z), P(a, h0, z)], tuple(int(q * f) for q in HAIE), vers); bande(a, b, h0, h0 + 0.8, z, tuple(int(q * f) for q in HAIE_HAUT))
+            a, b = t0 + (t1 - t0) * k / n, t0 + (t1 - t0) * (k + 1) / n; f = 0.92 + 0.16 * ((k * 7 + int(r0 * 10)) % 5) / 4; z = 1.1 + 0.06 * ((k * 3 + int(t0)) % 3); c = (a + b) / 2
+            for j, (u, w) in enumerate(((a, c), (c, b)), 2 * k): self._haie([P(u, h0, 0), P(w, h0, 0), P(w, h0, z), P(u, h0, z)], vers, HAIE_FACE[j % 3], f, j // 3 % 2 == 1)
+            self._haie([P(a, h0, z), P(b, h0, z), P(b, h0 + 0.8, z), P(a, h0 + 0.8, z)], (0, 0, 1), HAIE_DESSUS, f)
         if g < 3.4: return
         for k in range(3): a, b = t0 + (t1 - t0) * k / 3, t0 + (t1 - t0) * (k + 1) / 3; bande(a, b, h0 + 0.8, r0 - 1.2, 0.04, tuple(int(q * (0.94, 1.06, 0.98)[k]) for q in PELOUSE))
         bande(t0 - 1.5, t1 + 1.5, r0 - 1.2, r0, 0.04, GRAVIER)

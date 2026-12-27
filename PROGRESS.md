@@ -7602,6 +7602,14 @@ Cause : l'essai, pas le jeu ni T611. T194 comparait « le prochain instantané r
 - Détail et mesures : `docs/lieux/champs.md`, « T629 ». 1 956 176 octets (127 624 de moins), 1 460 230 téléchargés (95 997 de moins), 56 591 triangles au pire (3 392 de moins sur 3 500 demandés), 38 appels (1 de moins sur 8 demandés).
 - Fait : bancs en copies par jeu de faces à l'ombre (`style.bancs_copies`), blocs fondus (`style.fondus`), pages `route-ij` réduites à ce que lisent bordures et peinture (`style.pages_utiles`), dans `tools/lieux/commun/champs.py`.
 - Non fait : 7 appels ; les six des bordures et de la peinture demandent du code dans la page.
+## T632 : hôtels des Maréchaux, murs pleins, corniche, vitres sombres, haie de feuillage (27 déc. 2026)
+
+- Paquet `etoile` v5 (v4 ôté), toujours `horsJeu`. Détail, sonde, mesures et limites : `docs/lieux/etoile.md`, section T632. La v4 a d'abord été refaite à l'octet avec le relevé recopié.
+- `tools/lieux/commun/hittorff.py` : mur des étages d'un seul tenant (il était coupé à chaque baie percée : trois trous sur le ciel par porte, 76 portes) ; porte-fenêtre = croisée sombre de l'atlas sous l'imposte mate de `BAIE` ; face de la corniche en pierre de l'atlas (`pignons.degager` taillait l'aplat, sur les 42 façades) ; trumeaux et bandeau de refends. `tools/lieux/commun/etoile.py` : `_haie`, la haie dans les houppiers (`z-feuilles`). Fiche : version 5, `sel` 2. Rien de changé dans les fichiers communs aux autres lieux.
+- Pans de comble : `voisin.elaguer` ôte le pan de dos de huit hôtels (16 triangles), à raison ; aucun changement.
+- Mesuré : 52 873 → 52 853 triangles au pire (plafond 53 000), 23 appels, 1 627 772 → 1 624 868 octets, textures 19,8 Mio.
+- Piège à retenir : un aplat debout de plus de 6 m², au-dessus de 8 m et à moins d'un mètre d'une façade de l'atlas est taillé par `pignons.degager` ; une corniche en aplat d'un autre lieu peut avoir disparu de même (non vérifié ailleurs).
+- Lancé : `npm run check -- --lieu etoile` (tsc, docs, lieu, zones 248/248), `t632-hotels`, `t627-hotels`, `t620-etoile`, `t617-arc`, `lieux` (52 essais). Non lancé : vitest entier, toute suite de rendu ; captures faites à la main (13 vues, 844 × 390 à deviceScaleFactor 2, finesse 2).
 
 ## T630 (27 déc. 2026) : Rond-Point, plates-bandes, bordure des pelouses, théâtre sur l'atlas, fontaine en filets (rondpoint v4)
 - Détail, mesures et limites : `docs/lieux/rondpoint.md`, « T630 ». 47 524 → 46 923 triangles au pire, 29 appels, 1 730 012 → 1 694 148 octets, textures 19,5 Mio. Toujours `horsJeu`.
