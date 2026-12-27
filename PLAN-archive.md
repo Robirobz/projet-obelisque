@@ -337,6 +337,8 @@ Details of each finished task in `PLAN-archive.md` (`grep -n '^| T7 ' PLAN-archi
 
 ## Log (newest first; one line per finished task or decision: date, who, what)
 
+- 27 Dec, builder, T633 (status `review`, branch `claude/beautiful-fermat-kr9m0u`): OpenCities eaves heights and shop list in the draft tool for new places, credit on the player's map; Vendôme trial kept out of Git; detail in `docs/lieux/opencities.md` and `PROGRESS.md`. Its row is not in `PLAN.md`: after merging `main` the file had 13 bytes left under its 50,000 limit, so the row could not fit; B929 (draw the cornice at the measured height) is reserved and not yet written there for the same reason. Not run: whole vitest, any rendering suite.
+
 - 26 Dec, builder, T510: PRs #224 (biathlon) and #232 (speed skating) merged into one branch, review findings fixed; detail in `PROGRESS.md`. B819 opened (B818 taken meanwhile by T481).
 
 - 24 déc. — builder-visual — T246 relue (« prête à fusionner », PR #108), suites de la revue faites sur `t246-suite` ; `--fast` seulement, aucun test de rendu, pas de `multi`, pas vue sur iPhone. B544 et B545 restent.
