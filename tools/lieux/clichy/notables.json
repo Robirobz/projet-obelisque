@@ -39,7 +39,7 @@
    "x": -437,
    "y": 2030,
    "rang": 2,
-   "etat": "fait",
+   "etat": "à faire",
    "traits": [
     "fonte verte en tiges végétales",
     "panneau du métro en haut",
@@ -47,9 +47,11 @@
    ],
    "sources": [
     "OpenStreetMap, relevé du 27 déc. 2026",
-    "Panoramax (instance OSM France) a637d124, 599e867b, e591c8b3 ; cinéma et édicule non vus"
+    "Panoramax (instance OSM France) a637d124, 599e867b, e591c8b3 ; cinéma et édicule non vus",
+    "T624 : entourages posés à leur place et vus à la caméra du jeu, dessin jamais comparé à une photo (tools/lieux/commun/clichy.py def p_guimard)"
    ],
-   "piece": "tools/lieux/commun/clichy.py def p_guimard"
+   "tache": "T617",
+   "cout": "une pièce à part"
   },
   {
    "osm": "n7768900435",

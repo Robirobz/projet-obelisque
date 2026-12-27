@@ -29,11 +29,12 @@ Pièce `commun/moncey.py` (T619). **Hauteur : 14 m, soit 7,6 m de piédestal et 
 - **Immeubles modernes** (ouest et nord-ouest) : vu sur 7f218fd6, blanc, angle arrondi, fenêtres en bandeau à stores bruns, retraits en gradins, restauration rapide à auvent sombre au pied. Dessiné : genre `v` (bandeaux blancs et vitrages en long), qui se lit en immeuble de verre ; ni l'angle arrondi, ni les gradins, ni les stores bruns.
 - **Cinéma** (nord-est) : vu sur 3b14099f, grande façade moderne gris pâle à trame de panneaux presque sans fenêtres, rez sombre. Dessiné sobre : immeuble moderne `v` et entrée sombre au nom « CINÉMA » ; la trame de panneaux n'est pas faite, et aucune vue du jeu ne l'a contrôlé.
 - **Angle sud** : banque à bandeau noir sur immeuble à refends, boutique rose sans nom à la pointe entre la rue d'Amsterdam et la rue de Clichy. Un immeuble de brique orangée et de pierre à comble d'ardoise se voit sur 75c9861a : non situé, non dessiné.
-- **Métro** : deux entourages Guimard (fonte verte, écussons, deux tiges à lampe orangée, panneau « Métropolitain »), **non vus sur photo**, dessinés de mémoire du modèle courant. Celui de l'est tombe sur la chaussée du jeu (son îlot manque au sol) : il est posé sur le trottoir libre le plus proche, à 19 m de sa place, devant les boutiques du sud-est.
+- **Métro** : deux entourages Guimard (fonte verte, écussons, deux tiges à lampe orangée, panneau « Métropolitain »), **non vus sur photo**, dessinés de mémoire du modèle courant. Celui de l'est tombait sur la chaussée du jeu (son îlot manquait au sol) : depuis T624 l'îlot est rendu sous lui (emprise de l'entourage plus 2,2 et 1,6 m, à l'estime) et il est à la place du relevé.
 - **Immeubles courants** : trois dessins et trois tons de l'atlas, deux voisins jamais pareils ; rez-de-chaussée en volume là où il y a des commerces, étages à plat.
 
 ## Lieu et limites
-- **Un seul paquet suffit** : 1 322 340 octets sur 2 097 152, au pire 41 272 triangles sur 60 000 et 28 appels sur 40 (`lieu.mjs`, T621).
+- **Un seul paquet suffit** : 1 384 368 octets sur 2 097 152, au pire 39 642 triangles sur 60 000 et 30 appels sur 40 (`lieu.mjs`, T624, maillages à portée comptés là où ils sont dessinés).
+- **Trottoir de la brasserie** (T624) : le relevé de la Ville laisse ouverte la bordure devant la terrasse couverte ; une bande de 6,5 m y est rendue au trottoir, largeur à l'estime.
 - Hors du jeu (`horsJeu`). À la fusion avec `amsterdam` : `parent: "amsterdam"`, `fermeture: "barriere"`, `porte: -2` (porte (-298, 1607), direction (-0,4198, 0,9076), pas de `pietons`), retirer `horsJeu`, puis `lieu.py --catalogue` et les vues lointaines (`voisin`/`repli`).
 - y jusqu'à 2 075 m : `BORNE_M` (T611). `proto` 11 : `ZONES_PROTO` non changé.
 - Voies fermées au bord du cadre par des immeubles de six niveaux (`batis`), sans vue travaillée ; un pan nu reste au fond de la rue de Saint-Pétersbourg, vu du nord de la place.

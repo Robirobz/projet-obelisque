@@ -7590,3 +7590,11 @@ Paquet `clichy-v3`. Détail : `docs/lieux/clichy.md` (T621), `docs/details-clich
 ## Contrôle des noms interdits et paquets de lieux (27 déc.)
 
 `docs.mjs` a refusé `amsterdam-v5.txt` : le base64 brut, coupé à ses « + » et « / », donnait par hasard un mot interdit. Il décode maintenant chaque paquet de `client/public/zones/` et lit son JSON ; un paquet illisible arrête le contrôle. Témoins joués à la main : 18 paquets lus, un mot placé dans un paquet est vu, un paquet sain passe.
+## T624 : place de Clichy, allègement, trottoir, métro (27 déc. 2026)
+Paquet `clichy-v4`. Détail : `docs/lieux/clichy.md` (T624), `docs/lieux/controle.md` (maillages à portée).
+- Mobilier et relief des devantures en six blocs à `portee` (90 m dans la rue, 200 m sur la place), devantures peintes du bas de la rue à part, volumes en un maillage. Les lots de copies ne conviennent pas à des blocs : boîte de 8 m autour de la pose.
+- `regles.mjs` compte un maillage à `portee` là où le moteur le dessine (tous les lieux ; les autres non remesurés).
+- Trottoir rendu devant la terrasse couverte, îlot sous l'entourage du métro de l'est (à sa place), baies sur les côtés aveugles des fronts bas, 8 commerces de plus (22 lignes restent).
+- Mesuré (`node test/lieu.mjs clichy`) : 39 642 triangles au pire, 30 appels, 1 384 368 octets (1 033 695 téléchargés), 18,1 Mio. Avec les 30 commerces du bas : 42 852. L'étape « sous 36 000 avant d'ajouter » n'a pas été mesurée à part.
+- Pan beige de la vue 4 : `clichy-volumes`, noyau sans façade de l'immeuble de fermeture de l'est (façades limitées à 45 m de l'aire) ; non corrigé.
+- Non fait : cinéma, brique, angle arrondi, recherche des noms, `t553-commerces`, arbres et vie. Aucune suite de rendu ; vitest entier non lancé.

@@ -13,6 +13,7 @@ import enseignes_rue as ER
 import facades as FC
 import plan_lieu as PLN
 from mobilier_rue import rue
+from zones_outils import trancher
 
 CENTRE = (18.5, 430.0)                            # le monument, dans le repère du lieu
 ILOT, FILES, PISTE = 10.2, (13.8, 17.4), 21.0     # rayon du terre-plein, lignes de files, bord intérieur de la piste (m, au plan)
@@ -57,7 +58,10 @@ RUE_DROITE = [(10, 'banque2'), (18, 'cy-futur'), (24, 'cy-comptoir'), (28, 'cy-t
 RUE_GAUCHE = [(13, 'cy-canon'), (16, 'cy-allo'), (28, 'cy-bulle'), (33, 'cy-pin'), (38, 'cy-nouilles'), (46, 'cy-lunettes'), (60, 'cy-verriere'), (117, 'cy-syndic'), (164, 'cy-natale'), (170, 'cy-timbale'), (173, 'cy-odette'), (259, 'cy-pourquoi'),
               (296, 'cy-simples'), (332, 'cy-portes'), (340, 'cy-pret'), (352, 'cy-orme'), (374, 'banque'), (386, 'cy-bal')]
 LARGE = 5.2                                       # devanture d'un commerce de la rue ; deux voisins se poussent de 0,4 m
-BAS_DE_RUE = 185.0                                # sous cette cote les commerces de la rue ne sont pas posés : les maillages de boutiques ne sont pas coupés en blocs, tout compterait partout
+BLOC, PORTEE = 80.0, (90.0, 200.0)                # T624 : mobilier et relief des devantures en blocs de 80 m le long de la rue, dessinés à 90 m ; celui de la place à 200 m
+BAS_POSES = 125.0                                 # T624 : sous cette cote, les commerces de la rue (22 lignes prêtes) ne sont pas posés : le budget de triangles du lieu est plein
+BAS_DE_RUE = 176.0                                # T624 : sous cette cote, les devantures de la rue sont un maillage à part, dessiné à 200 m : de la place, il ne l'est plus
+TERRASSE = 6.5                                    # T624 : largeur du trottoir rendu devant la terrasse couverte de la brasserie
 for _cle, (_m, _r, _c, _nom, _g, _plus) in ENSEIGNES.items():
     _f = _plus.get('store') or _c; _clair = _f[0] * 0.3 + _f[1] * 0.59 + _f[2] * 0.11 > 150
     if _nom: ER.RUE[_cle] = ER.E(_nom, _f, (44, 38, 36) if _clair else (250, 242, 224), _g, 0.2 if _g == 'plume' else 0.18, 0.26)
@@ -65,7 +69,7 @@ for _cle, (_m, _r, _c, _nom, _g, _plus) in ENSEIGNES.items():
 
 # fronts bas d'un niveau (T621) : (mur, toit) ; vitrage ; fonte et lampes de l'entourage du métro
 TEINTES = {'veranda': ((104, 30, 32), (150, 168, 172)), 'blanc': ((226, 228, 222), (150, 148, 142)), 'creme': ((214, 203, 180), (150, 148, 142))}
-VERRE, FONTE, LAMPE, PANNEAU = (70, 86, 92), (52, 92, 66), (226, 96, 40), (236, 224, 168)
+VERRE, FONTE, LAMPE, PANNEAU, AUVENT = (70, 86, 92), (52, 92, 66), (226, 96, 40), (236, 224, 168), (52, 48, 46)
 HABITS = [('h', 0), ('l', 1), ('r', 2), ('h', 1), ('r', 0), ('l', 2), ('h', 2), ('l', 0), ('r', 1)]
 
 
@@ -84,7 +88,7 @@ def rue_commerces():
     for cote, T in ((1, RUE_DROITE), (-1, RUE_GAUCHE)):
         fin = -1e9
         for y, cle in T:
-            if y >= BAS_DE_RUE: a = max(y - LARGE / 2, fin + 0.4); fin = a + LARGE; L.append([cote, round(a, 1), round(fin, 1), cle])
+            if y >= BAS_POSES: a = max(y - LARGE / 2, fin + 0.4); fin = a + LARGE; L.append([cote, round(a, 1), round(fin, 1), cle])
     return L
 
 
@@ -100,6 +104,40 @@ class Clichy(CR.Croisee):
         super().__init__(nom, fiche, d); self.st = {**self.st, 'commerces': self.st.get('commerces', []) + rue_commerces() + auto}; self.habiller(); vu, ep = self.p.se_voit, self.p.epaisseur; self.p.se_voit = lambda r: vu(r) or self.vu_de_la_place(r)
         # un front de plus de 6 m sur un îlot mince (7 m au plus : la pointe entre deux rues) restait un mur nu sous son toit
         self.p.epaisseur = lambda *r: max(ep(*r), 7.2) if math.dist(r[:2], r[2:4]) > 6 and self.vu_de_la_place(r) else ep(*r)
+        self.p.chaussee &= ~self.p.masque(self.trottoirs_rendus())
+
+    def trottoirs_rendus(self):
+        """T624 : ce que le relevé laisse en chaussée et qui est un trottoir. La terrasse couverte de la brasserie donnait sur l'enrobé,
+        ses arbres avec (bordures de la Ville ouvertes) : une bande de `TERRASSE` m devant son front à commerces ; et l'îlot de la bouche
+        de métro que le sol n'avait pas, sous son entourage."""
+        R = []
+        for _, _, genre, E in self.bas:
+            for a, b, n, L, spans in E if genre == 'veranda' else []:
+                if not spans: continue
+                t = ((b[0] - a[0]) / L * 1.5, (b[1] - a[1]) / L * 1.5); a, b = (a[0] - t[0], a[1] - t[1]), (b[0] + t[0], b[1] + t[1])
+                R.append([a, b, (b[0] + n[0] * TERRASSE, b[1] + n[1] * TERRASSE), (a[0] + n[0] * TERRASSE, a[1] + n[1] * TERRASSE)])
+        for q in self.st.get('pieces', []):
+            if q['genre'] != 'guimard': continue
+            c, s, l, w = math.cos(math.radians(q['cap'])), math.sin(math.radians(q['cap'])), q.get('l', 5.2) / 2 + 2.2, q.get('w', 3.0) / 2 + 1.6
+            R.append([(q['x'] + u * c - v * s, q['y'] + u * s + v * c) for u, v in ((-l, -w), (l, -w), (l, w), (-l, w))])
+        return R
+
+    def _matieres(self, mailles, textures, mats, copies):
+        """T624 : le mobilier et le relief des devantures (même matériau) sont fondus puis coupés en blocs de `BLOC` m le long de la rue,
+        chacun à sa `portee` : de la place, ceux de la rue ne sont plus dessinés. Le bloc de la place garde 200 m (il porte le piédestal
+        du monument). Les volumes, peu nombreux, en un seul maillage. Pas en lots de copies : leur boîte ne compte que 8 m autour de la pose."""
+        super()._matieres(mailles, textures, mats, copies); nom = self.nom
+        def fondre(*bases):
+            L = [e for e in mailles if e['mat'] == 'vcFlat' and not e.get('modele') and e['nom'].startswith(tuple('%s-%s' % (nom, b) for b in bases))]; m = L[0]['m']
+            for e in L[1:]: k = m.n(); m.idx += [i + k for i in e['m'].idx]; [v.extend(e['m'].a[c]) for c, v in m.a.items()]
+            for e in L: mailles.remove(e)
+            return m
+        mailles.append(dict(nom=nom + '-volumes', mat='vcFlat', m=fondre('volumes'))); reste = fondre('mobilier', 'boutiques-relief'); y0 = self.p.y0; n = round((SEUIL[0] - y0) / BLOC)
+        for k in range(n + 1):
+            a, reste = trancher(reste, 'y', y0 + (SEUIL[0] - y0) * (k + 1) / n) if k < n else (reste, None)
+            if a.tri(): mailles.append(dict(nom='%s-mobilier%d' % (nom, k + 1), mat='vcFlat', m=a, portee=PORTEE[k == n]))
+        for e in [e for e in mailles if e['nom'].startswith(nom + '-boutiques-')]:
+            bas, haut = trancher(e['m'], 'y', BAS_DE_RUE); k = mailles.index(e); mailles[k:k + 1] = [dict(e, m=haut)] + [dict(e, nom=e['nom'] + '-bas', m=bas, portee=PORTEE[1])] * bool(bas.tri())
 
     def vu_de_la_place(self, r):
         """Un front que le plan dit caché (un mur nu et son toit) garde sa façade s'il se voit de l'anneau par-dessus la chaussée :
@@ -183,6 +221,11 @@ class Clichy(CR.Croisee):
                 mur(u, L, 0.016, H); mur(0, L, H, haut - 0.3); mur(-0.15, L + 0.15, haut - 0.3, haut, 1.06, 0.2)          # bandeau, puis corniche saillante
                 for z, vers, col, k in ((haut - 0.3, -1, teinte, 0.8), (haut, 1, toit, 1.0)): V.plan([P(-0.15, z, 0.2), P(L + 0.15, z, 0.2), P(L + 0.15, z), P(-0.15, z)], col, (0, 0, vers), k)
                 if spans: self.BO.poser((*a, *b, *n), [(s0, s1, H, cle) for s0, s1, cle in spans], lambda s0, s1, z0, z1: mur(s0, s1, z0, z1))
+                elif genre != 'veranda' and L > 2.4:                                 # T624 : un côté sans commerce n'est plus un cube aveugle
+                    k = max(1, round(L / 2.6)); w = L / k; z1 = H - 0.5 if genre == 'creme' else 3.25; mur(0, L, 0.016, 0.5, 0.7, 0.02)
+                    for i in range(k): mur(i * w + 0.3, (i + 1) * w - 0.3, 0.5, z1, 1.0, 0.03, VERRE); mur(i * w + 0.3, (i + 1) * w - 0.3, z1, z1 + 0.1, 0.75, 0.06)
+                    if genre == 'blanc':                                             # auvent sombre du pied de l'immeuble moderne (photo 7f218fd6)
+                        mur(0.1, L - 0.1, 3.45, 3.85, 1.0, 0.5, AUVENT); V.plan([P(0.1, 3.45, 0.5), P(L - 0.1, 3.45, 0.5), P(L - 0.1, 3.45), P(0.1, 3.45)], AUVENT, (0, 0, -1), 0.7); V.plan([P(0.1, 3.85, 0.5), P(L - 0.1, 3.85, 0.5), P(L - 0.1, 3.85), P(0.1, 3.85)], AUVENT, (0, 0, 1))
                 elif genre == 'veranda' and L > 1.5:                                 # flancs vitrés de la terrasse couverte
                     mur(0.15, L - 0.15, 0.7, H - 0.25, 1.0, 0.03, VERRE); [mur(s, s + 0.07, 0.7, H - 0.25, 1.0, 0.05) for s in np.arange(0.15, L - 0.1, 1.5)]
                 if genre == 'blanc' and haut > 5.5:                                  # bandeau vitré du socle moderne
