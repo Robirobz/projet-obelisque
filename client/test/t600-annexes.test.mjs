@@ -13,13 +13,15 @@ import { stepClosures } from '@shared/world';
 import { nomPaquet, rangEn, ZONES } from '@shared/zones';
 import { REGLES } from '../src/zones/cycle';
 import { brancherZones, etatZones, imageZones, pasZones } from '../src/zones/zones';
-import { decouper, garder, joindreAnnexe } from '../src/zones/annexes';
+import { decouper, GARDE, garder, joindreAnnexe } from '../src/zones/annexes';
 import { solPlat } from '../src/zones/paquet';
 
 const DT = 1 / 60, NOMS = ZONES.map(z => z.nom), [T, H, M, X] = ['essai-t', 'essai-h', 'essai-m', 'essai-x'].map(n => NOMS.indexOf(n));
 const AT = 'essai-t-essai-h-v1.txt', AM = 'essai-m-essai-x-v1.txt';
 /** Le bout fermé de chaque lieu : les douze derniers triangles de son maillage `mur`. */
 const BOUT = 12;
+/** T607 : dans `essai-t`, les six triangles d'avant servent de vue lointaine : ils ne partent qu'avec le voisin montré. */
+const GARDES = 6;
 const camera = new THREE.PerspectiveCamera(), demandes = [], jetees = new Set();
 let scene, t = 0, ici = -1, force = false, retards = {}, casses = new Set();
 beforeAll(() => {
@@ -30,7 +32,7 @@ beforeAll(() => {
   const packs = Object.fromEntries(ZONES.map(z => {
     // les lieux à annexe n'ont pas, chez eux, la barrière ni la vue lointaine de ce voisin, et leur mur a un bout coupé
     const a = z.annexes?.[0];
-    return [nomPaquet(z), paquetEssai(z, (z.nom === 'royale' ? ESSAIS.filter(e => e.nom === 'essai-t') : enfants(z)).filter(e => e.nom !== a?.voisin), 'vcFlatP', 0, a ? { coupes: { mur: [[a.voisin, BOUT]] } } : {})];
+    return [nomPaquet(z), paquetEssai(z, (z.nom === 'royale' ? ESSAIS.filter(e => e.nom === 'essai-t') : enfants(z)).filter(e => e.nom !== a?.voisin), 'vcFlatP', 0, a ? { coupes: { mur: z.nom === 'essai-t' ? [[a.voisin + GARDE, GARDES], [a.voisin, BOUT]] : [[a.voisin, BOUT]] } } : {})];
   }));
   for (const [nom, v, x, y] of [[AT, 'essai-h', 0, 960], [AM, 'essai-x', -229, 943]])
     packs[nom] = paquetEssai({ nom: nom.replace('-v1.txt', ''), version: 1, aire: [] }, [], 'vcFlatP', 0, { pieces: [[`porte-${v}`, x, y], [`loin-${v}`, x, y + 4]] });
@@ -58,7 +60,7 @@ const E = k => etatZones()[k], annexe = k => E(k).annexes[0];
 const objet = n => scene.getObjectByName(n), dessine = n => !!objet(n)?.visible;
 /** Triangles dessinés du mur d'un lieu, sur ceux qu'il porte. */
 const mur = k => { const g = objet(`zone-${NOMS[k]}-mur`).geometry; return [Math.min(g.drawRange.count, g.index.count) / 3, g.index.count / 3]; };
-const entier = k => mur(k)[0] === mur(k)[1], coupe = k => mur(k)[0] === mur(k)[1] - BOUT;
+const entier = k => mur(k)[0] === mur(k)[1], coupe = k => mur(k)[0] === mur(k)[1] - BOUT, parti = k => mur(k)[0] === mur(k)[1] - BOUT - GARDES;
 let ou = [-60, -100];
 /** Marche de là où l'on est à (x, y), à 14 m/s : tout se charge en route comme en jeu. */
 async function aller(x, y, v = 14) {
@@ -104,7 +106,8 @@ describe('T600 : annexe d\'un passage', () => {
   it('voisin montré : ni bout fermé ni vue lointaine, et on passe', async () => {
     await monter(); await aller(0, 940); await rester(0, 940, 4);
     expect(E(H).vue).toBe(true); expect(annexe(T)).toMatchObject({ vue: false, coupee: true });
-    expect(coupe(T)).toBe(true); expect(dessine('zone-essai-t-loin-essai-h')).toBe(false);
+    // T607 : la part gardée comme vue lointaine était encore là à portée (cas « portée »), elle part avec le voisin montré
+    expect(mur(T)[1]).toBeGreaterThanOrEqual(BOUT + GARDES + 1); expect(parti(T)).toBe(true); expect(dessine('zone-essai-t-loin-essai-h')).toBe(false);
     await aller(0, 985, 4);
     expect(rangEn(0, 985, ici)).toBe(H); expect(E(H).vue).toBe(true);
   });

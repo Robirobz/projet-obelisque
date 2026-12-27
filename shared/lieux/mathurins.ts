@@ -3,7 +3,7 @@ import type { ZoneCat } from '../zones';
 
 export const lieu: { rang: number; zone: ZoneCat } = { rang: 18, zone: {
   nom: "mathurins",
-  version: 4,
+  version: 5,
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
@@ -18,4 +18,5 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 18, zone: {
   parent: "tronchet",
   sansPlace: 0,
   voile: [{"recul": 120, "noms": ["t163-peinture", "t244-traces", "ombres-mobilier", "bordure", "eau-bassin", "t111-quai", "t38-seine"]}, {"recul": 200, "noms": ["t64-mosaique", "t64-cabines", "t64-porte", "noel-porte-cabine", "d5-balpierre", "d5-balustres", "d5-drapeaux", "ouv-lisses", "moto-bequille"]}],
+  annexes: [{"voisin": "tronchet", "version": 1}],
 } };

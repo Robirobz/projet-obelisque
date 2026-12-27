@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 17,
+  "version": 18,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -920,8 +920,124 @@
      "cafelin"
     ]
    ],
-   "blocs": 2
-  }
+   "blocs": 1
+  },
+  "annexes": [
+   {
+    "voisin": "mathurins",
+    "version": 1,
+    "garde": true,
+    "coupe": {
+     "murs": 1.0,
+     "large": 7.5,
+     "large_murs": 6.4,
+     "long": 45
+    },
+    "ferme": [
+     [
+      -15.4,
+      934.5,
+      -13.9,
+      945.8
+     ]
+    ],
+    "barriere": [
+     -7.0,
+     4.0,
+     0.25,
+     -19.8
+    ]
+   },
+   {
+    "voisin": "vignon",
+    "version": 1,
+    "garde": true,
+    "coupe": {
+     "murs": 1.2,
+     "large": 12,
+     "large_murs": 0,
+     "long": 45,
+     "au_dela": true
+    },
+    "retirer": [
+     [
+      28.61,
+      956.72,
+      20.5,
+      6.65,
+      19.5
+     ]
+    ],
+    "ferme": [
+     [
+      13.9,
+      946.9,
+      15.3,
+      958.0
+     ]
+    ],
+    "barriere": [
+     -6.5,
+     4.2,
+     0.65
+    ]
+   },
+   {
+    "voisin": "vignon",
+    "porte": "vignon",
+    "version": 1,
+    "garde": true,
+    "coupe": {
+     "murs": 1.2,
+     "large": 51.5,
+     "large_murs": 0,
+     "long": 45,
+     "au_dela": true
+    },
+    "retirer": [
+     [
+      21.69,
+      871.9,
+      52,
+      7.95,
+      -74.3
+     ],
+     [
+      36,
+      895,
+      46,
+      920
+     ]
+    ],
+    "ferme": [
+     [
+      13.9,
+      873.2,
+      15.3,
+      902.7
+     ]
+    ],
+    "barriere": [
+     -14.9,
+     14.6,
+     0.65
+    ],
+    "boutiques": [
+     [
+      19.98,
+      902.13,
+      19.6,
+      1.4,
+      -74.3
+     ]
+    ]
+   }
+  ]
  },
- "sha256": "1ebbd713f4c27bf59895d99544c181623a70ed5b696f7e12b6219c4f971b89ac"
+ "sha256": "40f0964b127a3ec9a424023b4444be6d91c6e33e3a8dc385e2487e2b317b1f61",
+ "annexes": {
+  "tronchet-mathurins-v1.txt": "466ae4fc9027b806626696f819ff1d62cc4f26d38cf93095a634a05494f4508c",
+  "tronchet-vignon-v1.txt": "760ed783b911b3696a62538a264568af79a261bbfce59308497bb224e566921e",
+  "tronchet-vignon-vignon-v1.txt": "52a4e80d8f4cfd5f9e576f903c1b8424fd6a7865ed63a049abf4c933fea46740"
+ }
 }

@@ -21,7 +21,7 @@ import { approche, avancer, chemin, cycleNeuf, distancePorte, REGLES, retenue, t
 import { hypot } from '@shared/maths';
 import { COTES, type PorteBarree } from '@shared/portes';
 import { deBase64, decompresser, lirePaquet, solPlat, type MatZone, type PaquetZone } from './paquet';
-import { decouper, garder, joindreAnnexe, type Decoupe } from './annexes';
+import { boutsCaches, decouper, garder, joindreAnnexe, type Decoupe } from './annexes';
 import { hdBase } from '../hd';
 import { vitreSansPalais } from '../decor/vitrages';
 
@@ -60,7 +60,7 @@ export interface Hote { scene: THREE.Scene; renderer: THREE.WebGLRenderer; camer
 export interface MesuresZone { octets: number; cache: boolean; reseau: number; decodage: number; chantier: number; total: number; tranche: number; triangles: number; /** Mémoire graphique des textures (octets). */ textures: number }
 /** T600 : une annexe d'un lieu : son paquet, le voisin et la porte (rang dans `PORTES`), où elle en est ; `pres` : le joueur est à sa
  *  portée ; `vue` : la vue lointaine du voisin est dessinée ; `coupee` : le bout fermé du lieu ne l'est plus. */
-interface Annexe { cle: string; paq: ReturnType<typeof paquetAnnexe>; voisin: number; porte: number; portee: number; etat: 'attente' | 'recu' | 'echec'; coupe: AbortController | null; pres: boolean; vue: boolean; coupee: boolean }
+interface Annexe { cle: string; paq: ReturnType<typeof paquetAnnexe>; voisin: number; porte: number; portee: number; etat: 'attente' | 'recu' | 'echec'; coupe: AbortController | null; pres: boolean; vue: boolean; coupee: boolean; /** T607 : le voisin est montré. */ parti: boolean }
 interface Active {
   annexes: Annexe[]; /** T600 : temps de jeu (s) depuis que le paquet du lieu attend ses annexes, -1 sinon. */ attente: number; coupes: { g: THREE.BufferGeometry; d: Decoupe }[];
   /** Octets du paquet reçus par cet essai (T531 : temps annoncé derrière l'écran de chargement). */ recu: number;
@@ -81,7 +81,7 @@ const signe = (a: Active, v: number) => { if (a.cat.porte === -1) GRILLE.min = v
 /** Les annexes d'un voisin qui n'est pas au catalogue (lieu pas encore ouvert) ne sont pas demandées : le lieu reste tel quel. */
 const annexesDe = (cat: ZoneCat): Annexe[] => (cat.annexes ?? []).flatMap(x => {
   const k = ZONES.indexOf(cat), j = ZONES.findIndex(z => z.nom === x.voisin), i = PORTES.findIndex(p => ((p.a === k && p.b === j) || (p.a === j && p.b === k)) && (p.nom ?? '') === (x.porte ?? ''));
-  return j < 0 || i < 0 ? [] : [{ cle: cleAnnexe(x), paq: paquetAnnexe(cat.nom, x), voisin: j, porte: i, portee: x.portee ?? ANNEXE.PORTEE, etat: 'attente' as const, coupe: null, pres: false, vue: false, coupee: false }];
+  return j < 0 || i < 0 ? [] : [{ cle: cleAnnexe(x), paq: paquetAnnexe(cat.nom, x), voisin: j, porte: i, portee: x.portee ?? ANNEXE.PORTEE, etat: 'attente' as const, coupe: null, pres: false, vue: false, coupee: false, parti: false }];
 });
 const zones: Active[] = ZONES.map(cat => ({ annexes: annexesDe(cat), attente: -1, coupes: [], cat, cycle: cycleNeuf(), essai: 0, arret: 0, duree: 0, recu: 0, absente: false, coupe: null, paquet: null, etatPaquet: 'attente', raison: '', retenue: -1, mailles: [], geometries: [], copies: null, voiles: (cat.voile ?? []).map(() => []), voile: (cat.voile ?? []).map(() => false), garees: [], assis: [], sieges: [], peuple: null, montree: false, inscrite: false, textures: [], materiaux: [], bitmaps: new Map(), chantier: null, fini: false, images: 0, t0: 0, tRecu: 0, mes: null }));
 export function brancherZones(h: Hote): void {
@@ -283,7 +283,7 @@ function liberer(a: Active): void {
   for (const t of a.textures) t.dispose();
   for (const b of a.bitmaps.values()) b.close();
   a.sieges = []; a.mailles = []; a.geometries = []; a.copies = null; a.materiaux = []; a.textures = []; a.bitmaps = new Map(); a.paquet = null; a.chantier = null; a.fini = false; a.attente = -1; a.coupes = [];
-  for (const x of a.annexes) { x.coupe?.abort(); x.coupe = null; x.etat = 'attente'; x.pres = x.vue = x.coupee = false; } a.etatPaquet = 'attente'; a.essai++; a.coupe?.abort(); a.coupe = null;
+  for (const x of a.annexes) { x.coupe?.abort(); x.coupe = null; x.etat = 'attente'; x.pres = x.vue = x.coupee = x.parti = false; } a.etatPaquet = 'attente'; a.essai++; a.coupe?.abort(); a.coupe = null;
 }
 /** T283 : un maillage du paquet qui a une portée rétrécit vers le sol sur son dernier cinquième, puis n'est plus dessiné. */
 function aPortee(o: THREE.Mesh, r: number): void {
@@ -390,20 +390,20 @@ function accorder(): void {
   }
 }
 /** T600 : ce que les annexes d'un lieu montré dessinent d'ici. À portée de sa porte, la vue lointaine du voisin remplace le bout fermé ;
- *  le voisin montré, l'une et l'autre s'en vont. La marge : rien ne bat d'un pas à l'autre. */
+ *  le voisin montré, l'une et l'autre s'en vont (T607 : et avec elles la part du bout fermé gardée comme vue lointaine, `boutsCaches`). La marge : rien ne bat d'un pas à l'autre. */
 function reglerAnnexes(a: Active): void {
   let change = false;
   for (const x of a.annexes) {
     const p = PORTES[x.porte], voisin = zones[x.voisin].montree;
     x.pres = hypot(joueurX - p.x, joueurY - p.y) < x.portee + (x.pres ? ANNEXE.MARGE : 0);
     const vue = x.etat === 'recu' && x.pres && !voisin, coupee = vue || voisin;
-    if (coupee !== x.coupee) { x.coupee = coupee; change = true; }
+    if (coupee !== x.coupee || voisin !== x.parti) { x.coupee = coupee; x.parti = voisin; change = true; }
     if (vue === x.vue) continue;
     x.vue = vue;
     for (const o of a.mailles) if (o.userData.annexe === x.cle && !o.name.startsWith(`zone-${a.cat.nom}-porte-`)) { o.userData.eteint = o.userData.tue = !vue; o.visible = vue; }
   }
   if (!change) return;
-  const cachees = new Set(a.annexes.filter(x => x.coupee).map(x => x.cle));
+  const cachees = boutsCaches(a.annexes);
   for (const { g, d } of a.coupes) { const i = g.index!; g.setDrawRange(0, garder(d, i.array as Uint16Array, cachees)); i.needsUpdate = true; }
 }
 /** T600 : la porte `i` reste close : l'annexe d'un de ses deux lieux a échoué, et mon joueur n'est pas de l'autre côté (il ne doit

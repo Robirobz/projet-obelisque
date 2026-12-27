@@ -3,7 +3,7 @@
   "rang": 19,
   "horsJeu": "brouillon à raccorder à tronchet et madeleine (T591)",
   "paquet": {
-    "version": 5,
+    "version": 6,
     "constructeur": "boutiques_vignon",
     "releve": {
       "bbox": [
@@ -1209,7 +1209,52 @@
           "ferme2"
         ]
       ]
-    }
+    },
+    "annexes": [
+      {
+        "voisin": "tronchet",
+        "version": 1,
+        "garde": true,
+        "coupe": {
+          "murs": -1.2,
+          "large": 400,
+          "long": 80
+        },
+        "retirer": [
+          [
+            13.4,
+            600,
+            14.35,
+            867.2
+          ],
+          [
+            13.4,
+            921.6,
+            14.35,
+            947.0
+          ],
+          [
+            13.4,
+            957.9,
+            14.35,
+            1000
+          ]
+        ]
+      },
+      {
+        "voisin": "tronchet",
+        "porte": "vignon",
+        "version": 1,
+        "coupe": {
+          "long": 0
+        },
+        "barriere": [
+          -12.8,
+          13.6,
+          0.2
+        ]
+      }
+    ]
   },
   "catalogue": {
     "octetsMax": 2097152,
@@ -1295,6 +1340,16 @@
           "ouv-lisses",
           "moto-bequille"
         ]
+      }
+    ],
+    "liens": [
+      {
+        "avec": "tronchet",
+        "nom": "vignon",
+        "x": 13.5,
+        "y": 887.8,
+        "nx": 1.0,
+        "ny": 0.0
       }
     ]
   }
