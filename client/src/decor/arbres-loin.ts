@@ -138,8 +138,20 @@ function massifsBornes(scene: THREE.Scene, liste: readonly number[]): THREE.Inst
   wm.boundingBox = bornesMassifs(liste); wm.boundingSphere = wm.boundingBox.getBoundingSphere(new THREE.Sphere());
   wm.frustumCulled = true; return wm;
 }
-/** T490 : ceux du bas des Champs-Élysées. */
-export function massifsChamps(scene: THREE.Scene, liste: readonly number[]): void { const wm = massifsBornes(scene, liste); if (wm) wm.name = 'champs-massifs'; }
+/** T490, T618 : ceux de l'avenue des Champs-Élysées, le bas (lieu `champs`) puis le haut (lieu `rondpoint`). Un seul maillage dessiné, `ouest-massifs` (plafond
+ *  de t390), et un témoin nommé par lieu, sans dessin, que zones.ts cache et montre (`remplace`). Les copies montrées sont en tête du maillage : celles du haut
+ *  n'y sont recopiées que lorsqu'il reste seul, rien n'est écrit tant qu'aucun témoin ne change. */
+export function massifsOuest(scene: THREE.Scene, bas: readonly number[], haut: readonly number[]): void {
+  const wm = massifsBornes(scene, [...bas, ...haut]); if (!wm) return;
+  const tb = new THREE.Object3D(), th = new THREE.Object3D(), nb = bas.length / CARTE_N, nh = haut.length / CARTE_N, M = wm.instanceMatrix, C = wm.instanceColor!, m0 = M.array.slice(), c0 = C.array.slice(), prev = scene.onBeforeRender;
+  wm.name = 'ouest-massifs'; tb.name = 'champs-massifs'; th.name = 'rondpoint-massifs'; scene.add(tb, th);
+  let etat = 3;
+  scene.onBeforeRender = (...a) => { prev.apply(scene, a);
+    const e = +tb.visible | +th.visible << 1; if (e === etat) return;
+    if (e === 2) { M.array.set(m0.subarray(nb * 16), 0); C.array.set(c0.subarray(nb * 3), 0); } else if (etat === 2) { M.array.set(m0); C.array.set(c0); }
+    if (e === 2 || etat === 2) M.needsUpdate = C.needsUpdate = true;
+    etat = e; wm.count = e === 3 ? nb + nh : e === 2 ? nh : e === 1 ? nb : 0; };
+}
 /** T495 : ceux de la fin du jardin et du Carrousel, que les lieux de l'est remplacent. */
 export function massifsLouvre(scene: THREE.Scene, liste: readonly number[]): void { const wm = massifsBornes(scene, liste); if (wm) wm.name = 'louvre-massifs'; }
 /** Boîte (repère de rendu) où tiennent toutes les images d'une liste, tournées comme on veut autour de leur axe. */

@@ -33,11 +33,26 @@ def retrait(c, d):
     return r
 
 
-def noyau(F, c, h, vu, couvert=lambda x, y, nx, ny: False):
+def _coupes(a, b, h, bas):
+    """T682 : le pan a → b d'un noyau, abaissé le long des fronts qui n'ont qu'un corps bas sur l'alignement (`bas` : [(début, fin, hauteur)]
+    en plan, à moins de 1,5 m du pan). Sans eux : le pan entier, à sa hauteur."""
+    L = math.dist(a, b); u = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); S = []; pt = lambda t: (a[0] + u[0] * t, a[1] + u[1] * t)
+    for p0, p1, hb in bas:
+        if not all(abs((q[0] - a[0]) * u[1] - (q[1] - a[1]) * u[0]) < 1.5 for q in (p0, p1)): continue
+        s0, s1 = sorted((q[0] - a[0]) * u[0] + (q[1] - a[1]) * u[1] for q in (p0, p1)); s0, s1 = max(0.0, s0), min(L, s1)
+        if s1 - s0 > 0.5: S.append((s0, s1, min(h, hb)))
+    if not S: return [(a, b, h)]
+    R = []; s = 0.0
+    for s0, s1, hb in sorted(S): R += [(s, s0, h), (s0, s1, hb)]; s = s1
+    return [(pt(s0), pt(s1), k) for s0, s1, k in R + [(s, L, h)] if s1 - s0 > 0.01]
+
+
+def noyau(F, c, h, vu, couvert=lambda x, y, nx, ny: False, bas=()):
     """Le dedans d'un immeuble ordinaire, nu, 70 cm derrière ses murs, là où aucune façade ne le cache (`couvert`)."""
     c = retrait(contour(c), 0.7)
     for a, b in zip(c, c[1:] + c[:1]):
         L = math.dist(a, b)
         if L < 0.3: continue
         n = ((b[1] - a[1]) / L, -(b[0] - a[0]) / L); q = [(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) for t in (0.1, 0.5, 0.9)]
-        if any(vu(x + n[0] * 3, y + n[1] * 3) for x, y in q) and not all(couvert(x, y, *n) for x, y in (a, *q, b)): F.plan([(*a, 0), (*b, 0), (*b, h), (*a, h)], PIERRE, (*n, 0))
+        if any(vu(x + n[0] * 3, y + n[1] * 3) for x, y in q) and not all(couvert(x, y, *n) for x, y in (a, *q, b)):
+            for a2, b2, k in _coupes(a, b, h, bas): F.plan([(*a2, 0), (*b2, 0), (*b2, k), (*a2, k)], PIERRE, (*n, 0))

@@ -4,7 +4,7 @@ import * as THREE from 'three';
 // @ts-expect-error module Node, absent des types du client
 import { readFileSync } from 'node:fs';
 import { WORLD } from '@shared/world';
-import { buildLointain, CARTES_MASSIFS, MASSIF, MASSIFS_CHAMPS } from '../src/lointain';
+import { buildLointain, CARTES_MASSIFS, MASSIF, MASSIFS_CHAMPS, MASSIFS_ROND_POINT } from '../src/lointain';
 import { arbresLoin, BRUME_LOIN, CADRES_MASSIF, CARTE_N, cartesMassifs, MASSIF_DRAPEAU, matriceMassif } from '../src/decor/arbres-loin';
 import { CADRE, ECRANS, ENVELOPPES } from '../src/decor/arbres-loin-data';
 import { SH } from '../src/soleil';
@@ -17,8 +17,9 @@ const G = globalThis as unknown as { location?: { search: string } };
 function ville(recherche: string): { scene: THREE.Scene; tri: number; cartes: number[]; lots: number[][] } {
   const avant = G.location; G.location = { search: recherche };
   try { const scene = new THREE.Scene(); buildLointain(scene, SH, 0xc4d4e4, -260, -400);
-    return { scene, // T490 : le bas des Champs-Élysées est à part (`champs-loin`, écrit une seule fois ; la ville l'est deux)
-      tri: (scene.getObjectByName('lointain-ville') as THREE.Mesh).geometry.index!.count / 6 + (scene.getObjectByName('champs-loin') as THREE.Mesh).geometry.index!.count / 3, cartes: [...CARTES_MASSIFS, ...MASSIFS_CHAMPS], lots: [[...CARTES_MASSIFS], [...MASSIFS_CHAMPS]] }; } finally { G.location = avant; }
+    return { scene, // T490, T618 : le bas et le haut de l'avenue des Champs-Élysées sont à part (`champs-loin`, `rondpoint-loin`, écrits une seule fois ; la ville l'est deux)
+      tri: (scene.getObjectByName('lointain-ville') as THREE.Mesh).geometry.index!.count / 6 + ['champs-loin', 'rondpoint-loin'].reduce((n, nom) => n + (scene.getObjectByName(nom) as THREE.Mesh).geometry.index!.count / 3, 0),
+      cartes: [...CARTES_MASSIFS, ...MASSIFS_CHAMPS, ...MASSIFS_ROND_POINT], lots: [[...CARTES_MASSIFS], [...MASSIFS_CHAMPS], [...MASSIFS_ROND_POINT]] }; } finally { G.location = avant; }
 }
 
 describe('T210 : massifs lointains en images d\'arbres', () => {

@@ -9,7 +9,7 @@ import { cars, el, walker } from './monde';
 import { driving, mode } from './voiture';
 import { remotes } from './reseau';
 import { REPERES } from './carte-data';
-import { BORDS, cadrer, coins, corps, decoder, ecarter, entre, FLECHE, lieux, PASTILLE, placer, ROND, serrer, SIGNES, surLieu, versAngle, versNord, type Choix, type Lieu, type Nom, type Pose, type Pt, type Vue } from './carte-plan';
+import { cadrer, champLibre, coins, corps, decoder, ecarter, entre, FLECHE, lieux, ouvrir, PASTILLE, placer, ROND, serrer, SIGNES, surLieu, versAngle, versNord, type Choix, type Lieu, type Nom, type Pose, type Pt, type Vue } from './carte-plan';
 
 const boite = el('carte'), toile = boite.querySelector('canvas')!, pions = el('pions'), bouton = el('plan'), ville = el('carteVille');
 const ENCRE = '#2a2233', PAPIER = '#fff6e2', DUREE = 480;
@@ -18,6 +18,7 @@ let fond: Fond | null = null, ouverte = false, sale = false;
 let L: Lieu[] = [], noms: Nom[] = [], points: Pt[] = [];
 // `pres` (l'ouverture) et `tout` (Paris) suivent la taille de l'écran ; `vue` est l'un des deux objets tant qu'aucun doigt n'a touché la carte
 const pres = {} as Vue, tout = {} as Vue;
+let permis: number[][] = [];
 let boucle = 0, serre = false;
 let g: CanvasRenderingContext2D, w = 0, h = 0, dpr = 1;
 let vue = pres, vol: { a: Vue; b: Vue; t: number } | null = null;
@@ -43,7 +44,7 @@ function mesurer(): void {
   const s = getComputedStyle(pions), marge = [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft].map(parseFloat);
   w = boite.clientWidth; h = boite.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2);
   toile.width = Math.round(w * dpr); toile.height = Math.round(h * dpr);
-  Object.assign(pres, cadrer(points, w, h, BORDS.map((b, i) => b + marge[i]))); Object.assign(tout, cadrer(fond!.bord, w, h, [12, 12, 12, 12])); sale = true;
+  const moiSurPlan = moiMeme(); Object.assign(pres, ouvrir(points, noms, versNord(moiSurPlan.x, moiSurPlan.y), w, h, n => largeurs.get(n)!, (e, n) => surLieu(L, e, n), marge)); permis = champLibre(pres, w, h, marge); Object.assign(tout, cadrer(fond!.bord, w, h, [12, 12, 12, 12])); sale = true;
 }
 
 // Le passage secret, un autre monde et un manège n'ont pas de carte (leur bouton est caché par index.html et actions/foire.ts)
@@ -119,8 +120,8 @@ function dessiner(): void {
   // noms et repères, en pixels
   g.setTransform(dpr, 0, 0, dpr, ox * dpr, oy * dpr); g.textBaseline = 'middle';
   serre = serrer(k, pres.k, tout.k, serre); vus = gens;
-  poses = placer(noms, vue, n => largeurs.get(n)!, cotes, (e, n) => surLieu(L, e, n), gens, serre);
-  g.beginPath(); for (const p of poses) if (p.r || p.c > 4 || (serre && !p.nom.gris)) {
+  poses = placer(noms, vue, n => largeurs.get(n)!, cotes, (e, n) => surLieu(L, e, n), gens, serre, permis);
+  g.beginPath(); for (const p of poses) if (p.r || p.c > 8 || (serre && !p.nom.gris)) {
     const x = p.nom.p[0] * k, y = -p.nom.p[1] * k, [X, Y] = p.r ?? [p.x > x ? p.x - 3 : p.x + p.w + 3, p.y];
     g.moveTo(x, y); g.arc(x, y, 1.2, 0, 7); g.lineTo(X, Y);
   }
