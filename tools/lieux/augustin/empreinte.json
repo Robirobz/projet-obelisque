@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 10,
+  "version": 11,
   "constructeur": "augustin",
   "releve": {
    "bbox": [
@@ -19,9 +19,10 @@
   "annexes": [
    {
     "voisin": "malesherbes",
-    "version": 2,
+    "version": 3,
     "coupe": {
-     "large": 19.5
+     "large": 19.5,
+     "marge": 0
     },
     "retirer": [
      [
@@ -59,6 +60,13 @@
       795,
       -412,
       808
+     ],
+     [
+      -444.82,
+      828.59,
+      12.3,
+      0.3,
+      48.3
      ]
     ],
     "zone": [
@@ -1179,8 +1187,8 @@
    ]
   }
  },
- "sha256": "64880cbe5837f60477ebf74d9eaa2c2c35dc0f4d7e39f460bdf770fe1af831d3",
+ "sha256": "9c451e709cc3fedb8c94bf67e050df8bdb2f88a874e889d23fedbe2b4168ba25",
  "annexes": {
-  "augustin-malesherbes-v2.txt": "6f844bb061111ab7355f558211ff7c050923bccee2c311842506d407eeaec53a"
+  "augustin-malesherbes-v3.txt": "9c536cfc1625cbf543b2d57481476bf9ae2e2e3ee21695c7395b75fca846f0cd"
  }
 }
