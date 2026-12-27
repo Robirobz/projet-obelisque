@@ -77,3 +77,12 @@ Paquet v6 : la géométrie de v5, les indices rangés autrement (`coupes`), et u
 - **Carrefour** `["royale", "malesherbes"]` : la porte du boulevard est à 94 m de celle de la rue Royale, en vue. **Il retient la rue Tronchet** (`malesherbes.md`, « T601 », reste 1).
 - **Contrôle rouge** : `budget-triangles` 61 129 sur 60 000 (les volumes de l'annexe font 5 424 : monter `pixels` ou ôter des pièces) ; `budget-appels` 46 sur 40 (la règle additionne les vues de remplacement des trois voisins, 7, 8 et 7 maillages, que le jeu ne dessine pas avec leurs lieux : exception à décider, ou ranger `loin-tronchet-*` en bouts coupés des maillages de même matériau, sept appels de moins, ce qui demande au moteur un bout coupé sans annexe) ; `marche-corps` 3 cases (non situées).
 - Un carrefour prend trois voisins : avec `vignon` la place en aura quatre.
+
+## T609, porte du boulevard Malesherbes : contrôle vert avec une exception (27 déc.)
+
+Paquet v6 inchangé, annexe `madeleine-malesherbes-v2.txt`.
+
+- **Triangles** : 61 129 → 56 548 au pire (94 %). L'annexe plantait un tronc à chacun des 602 potelets du boulevard (`malesherbes.md`, « T609 ») : ses volumes passent de 5 424 à 849 triangles. Annexe : 331 524 octets (83 %), 3,92 Mio, 7 maillages (754, 849, 101, 207, 272, 873 et 1 300 triangles pour la barrière).
+- **`marche-corps`** : 0 case. Les 3 cases étaient un de ces faux troncs, en (-64,5 ; 497,0), dans l'aire de la place.
+- **Appels : 46, exception écrite** (`exceptions.mjs`, décision de `rues-liaison.md`). 39 du paquet et 7 de l'annexe ; rien à fondre sans changer un ton (murs au soleil et à l'ombre) ou reconstruire `royale` et `madeleine` ensemble. Condition tenue sur les vues mesurées : 76 à 110 appels, 269 252 triangles au plus (porte fermée, 4 poses), 86 et 87 appels porte ouverte.
+- La boîte `retirer` [-65,6 ; 493,5 ; -64,9 ; 497,4] de T601 ne sert plus à rien ; la retirer change la coupe, donc le paquet : à la prochaine version.

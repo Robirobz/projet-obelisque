@@ -27,7 +27,7 @@ describe('T609 : boulevard Malesherbes, vues lointaines des deux portes', () => 
   });
 
   it('Saint-Augustin : la vue lointaine du boulevard a ses houppiers et ses troncs, plats au-delà de 40 m', async () => {
-    const { paquet: rue } = await charger('malesherbes'), { paquet, cat } = await charger('augustin');
+    const { paquet: rue, cat: boulevard } = await charger('malesherbes'), { paquet, cat } = await charger('augustin');
     const feuilles = paquet.mailles.find(m => m.nom.endsWith('loin-malesherbes-feuilles')), volumes = paquet.mailles.find(m => m.nom.endsWith('loin-malesherbes-volumes'));
     expect(feuilles.idx.length / 3).toBeGreaterThan(50);
     const F = futs(volumes), platanes = poses(rue.inst.find(i => i.nom === 'platanes')), z = cat.annexes.find(a => a.voisin === 'malesherbes');
@@ -35,7 +35,7 @@ describe('T609 : boulevard Malesherbes, vues lointaines des deux portes', () => 
     const vus = platanes.filter(q => pres(F, q, 0.6));
     expect(vus.length).toBeGreaterThan(20);
     // un tronc plat : deux triangles ; un prisme : huit. Au-delà de 40 m de la porte, pas plus de deux triangles hauts par platane
-    const porte = [rue.nom === 'malesherbes' ? -446.82 : 0, 826.74], lointains = vus.filter(q => Math.hypot(q[0] - porte[0], q[1] - porte[1]) > 60);
+    const porte = [boulevard.x, boulevard.y], lointains = vus.filter(q => Math.hypot(q[0] - porte[0], q[1] - porte[1]) > 60);
     expect(lointains.length).toBeGreaterThan(10);
     for (const q of lointains) expect(F.filter(([a, b]) => Math.hypot(a - q[0], b - q[1]) < 0.6).length).toBe(2);
   });

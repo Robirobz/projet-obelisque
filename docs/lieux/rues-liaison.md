@@ -164,3 +164,7 @@ La Madeleine touchera `royale`, `tronchet`, `malesherbes` et `vignon`. Les charg
 - La règle des 210 m entre portes ne vaut plus entre membres d'un même carrefour.
 
 T608 : le moteur. T609 : la géométrie, les budgets, les traversées. Ensuite la PR de `malesherbes`.
+
+## T609
+
+Noms de T604 appliqués dans `malesherbes` (paquet v5). Restent `mathurins` (deux noms de T603) et la boutique partagée `celadon` de `tronchet`. État des deux portes du boulevard : `malesherbes.md`, « T609 » (celle de Saint-Augustin est encore barrée par une clôture d'`augustin`).
