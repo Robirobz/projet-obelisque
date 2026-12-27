@@ -7526,3 +7526,9 @@ Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici,
 - **Détail à portée** : seules les copies (`inst`) sortent du compte au pire endroit ; la `portee` d'un maillage est comptée quand même par `lieu.mjs`.
 - **Ton cuit face par face** : l'ombre de la gare découpait le cercle clair en morceaux bleus et beiges ; il a un ton fixe.
 - **Rebâtir** : le relevé demande api.openstreetmap.org et opendata.paris.fr ; un environnement à réseau limité doit les autoriser.
+
+## T628 : relevé de la rue de Maubeuge, moitié sud (27 déc. 2026)
+- Livré : `docs/details-maubeuge-sud.md`, section « Maubeuge sud » de `docs/lieux/commerces.md` (147 lignes, tirées de 151 points OSM).
+- Sources lues : API OSM (6 tuiles, non commitées), opendata.paris.fr, index Panoramax (images refusées par le proxy, `data.geopf.fr` aussi).
+- Non vérifié : aspect des façades et devantures, hauteurs, homonymes des noms de jeu (aucune recherche), notice PA00088960, date de mort qui règle la protection du 14 rue d'Abbeville.
+- Rien en jeu, aucun essai de rendu.
