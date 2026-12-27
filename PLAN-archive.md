@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 27 Dec: T505, Louvre fixes of review 1 (PR 260): Horloge passage, roofs, south gallery, quadriga, benches (`louvre.md`); the tree crown left is B874.
 - 27 Dec: T573, camera against a palace or a garden wall: it slides along the wall then rises, the player never leaves the picture (`tenirCamera`; sliver of sky left, B906). T574, « Saint-Corentin » and « Pop Kermesse » (`tronchet` v17, `haussmann` v16), no exemption left in the sound test. iPhone not verified.
 - 27 Dec: T571, streets after the fresh-eyes review: bare gables cut by rule (`commun/pignons.py`), passage closed by glass doors, dull shopfronts, thicker signs, three names, clear bus shelters: `tronchet` v16, `madeleine` v5, `royale` v26, `havre` v12, `haussmann` v15, `opera` v4, `augustin` v9. iPhone, frame time not verified.
 - 27 Dec: T569, T570, real shops on boulevard Haussmann and place Saint-Augustin (61 fronts, bank seat, third department store): `opera` v3, `haussmann` v14, `augustin` v8. T572, `champs` v4 after the fresh-eyes review: steps cleared, camera kept out of the palaces, low hedge towards the bridge; pavilions still plain (B865). iPhone, frame time not verified.

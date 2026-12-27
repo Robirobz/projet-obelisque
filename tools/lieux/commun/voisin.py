@@ -66,9 +66,10 @@ def _voir(T, yeux, n0, vise=False):
     return vus
 
 
-def elaguer(nom, mailles):
+def elaguer(nom, mailles, genres=('vcFlat', 'z-mur', 'z-magasin', 'z-eglise', 'z-monument'), aussi=()):
     """T442 : retire des volumes bâtis (repère du jeu) les triangles qui tournent le dos à tout endroit où peut être la caméra, d'ici et des lieux
-    voisins dans la chaîne : dessus des corniches, dos des souches. On ne vole pas dans une zone ; la caméra reste sous 8 m et à 9 m de l'aire."""
+    voisins dans la chaîne : dessus des corniches, dos des souches. On ne vole pas dans une zone ; la caméra reste sous 8 m et à 9 m de l'aire.
+    `aussi` : les lieux qui le voient par une autre porte (T504)."""
     F = fiches.fiches(); soi = [nom, *(k for k, f in F.items() if f['paquet'].get('releve_de') == nom)]      # T559 : les deux bouts d'un lieu partagé
     parent, enfants = F[nom]['catalogue'].get('parent'), [k for k, f in F.items() if f['catalogue'].get('parent') == nom and not f.get('horsJeu')]
     def yeux_de(lieux):
@@ -78,9 +79,9 @@ def elaguer(nom, mailles):
             r += [(x + u * co - v * si, y + u * si + v * co, z) for u in U for v in V for z in (0.3, 8.0)]
         return np.array(r)
     # une vue de retour ne se voit pas du parent (il est alors là, et elle cachée), ni une vue lointaine de l'enfant
-    Y = {'repli-': yeux_de([nom, *enfants]), 'loin-': yeux_de([*soi, parent]), '': yeux_de([nom, parent, *enfants])}
+    Y = {'repli-': yeux_de([nom, *enfants]), 'loin-': yeux_de([*soi, parent]), '': yeux_de({nom, parent, *enfants, *aussi})}
     for e in mailles:
-        if e.get('modele') or not (e['mat'].startswith(('vcFlat', 'z-mur', 'z-magasin', 'z-eglise', 'z-monument'))) or e['nom'].startswith('porte'): continue
+        if e.get('modele') or not e['mat'].startswith(genres) or e['nom'].startswith('porte'): continue
         yeux = next(v for k, v in Y.items() if e['nom'].startswith(k)); m = e['m']; p = np.array(m.a['position']).reshape(-1, 3); idx = np.array(m.idx).reshape(-1, 3); T = p[idx]; T = np.stack([T[..., 0], -T[..., 2], T[..., 1]], 2); n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
         vu = np.zeros(len(T), bool)
         for k in range(0, len(yeux), 256): vu |= (n @ yeux[k:k + 256].T).max(1) > (n * T[:, 0]).sum(1) + 1e-6

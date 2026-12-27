@@ -7383,6 +7383,30 @@ Paquets `carree`, `louvre`, `carrousel` en v4. Au pire, avant puis après : `car
 - **Bancs.** `lignesDe` accepte `banc-pierre` : 12 bancs, sans dossier. Ceux du Carrousel donnaient déjà leurs places ; l'essai aborde chacun des 52 de devant.
 - **Non corrigé : l'arbre (990 ; -60).** C'est l'ouverture commune à tout le jeu (`devant.ts`) : elle troue le tronc entre la caméra et le joueur, pas la couronne. Déplacer cet arbre n'aurait rien réglé pour les autres (B874).
 - Les nouveaux essais de `louvre.test.mjs` et de `siege.test.ts` ont été vus en échec sur l'ancien paquet et l'ancien `siege.ts`.
+## T502 : rue de Rivoli, étape 2 (26 déc.)
+
+- **Relevé** : commerces d'OpenStreetMap et 3 715 images Panoramax triées par place et par date ; 206 travées d'arcades décrites une à une (métier, porte, bâche, teintes). Tableau : `docs/details-rivoli-commerces.md`.
+- **Travée** (`Galerie.travee`) : piles et entresol de pierre de l'ancienne image, puis au milieu, de 0,42 à 3,18 m, une `Devanture`, une porte à 30 cm de creux ou une croisée d'hôtel à 24 cm. Tout creux a besoin de son dessous de linteau : sans lui, on voyait le ciel au-dessus des portes et des baies du palais (vu sur la première planche, corrigé).
+- **Bâche** : onze sommets, recto à l'image, verso qui relit un coin uni de la même image. L'image est assombrie de l'inverse du gain de la matière (`RENVOI` × `GAIN`).
+- **Verre sans normale** : `RepereLieu.maille` en demande une ; on lui en prête une nulle le temps de tourner le maillage.
+- **Palais** : les dessins `aile`, `rohan`, `niche`, `niche2` (hommes de guerre debout, figures originales de `figures_carree.py`) et `niche0` vide. Statues à l'est de y = 370 seulement, comme sur les photos.
+- **Guichets** : arches de 6,6 m à la naissance côté rue ; la voûte descend à 4,2 m, celle que le paquet `louvre` dessine de l'autre côté.
+- **Asphalte** : le flou venait du bruit au texel (16 cm) étiré, de ± 5 %, et des plaques de 2,6 m ; ramenés à ± 1,8 % et retirées.
+- **Appels** : `mur-dos` de `rohan` n'est plus coupé en deux, pour payer un des deux appels des boutiques.
+- **Une caméra collée au pignon** d'un îlot passe au travers et montre l'intérieur d'une devanture : déjà vrai à l'étape 1 (`camera-coupe`, sous 40 pour mille).
+
+## T504 : le Louvre, livraison 2, la boucle ouverte (26-27 déc., builder-visual)
+
+- **Paquets** : `rivoli` v3 1 036 192 octets, 40 160 triangles, 32 appels ; `rohan` v3 1 303 692, 56 365, 36 ; `louvre` v5 1 863 940, 59 828, 40, 24,0 Mio ; `galerie` v3 1 428 128, 45 634, 34 ; `quai` v3 839 116, 16 728, 28. Aucun plafond relevé, niveau serveur 8 inchangé, `zones.ts` et `portes.ts` intacts.
+- **`quai` et `galerie` ne se construisaient plus** après T502 (`RI.candelabre` parti, `self.galerie` qui masquait la méthode des quais, `za_` nul) : corrigé, seules les barrières changeaient dans les paquets.
+- **Vues par les guichets** : `par_les_guichets` garde les triangles vus à travers les arches ; pièces à l'ombre fondues dans un matériau au soleil, normale tournée dos au soleil. Première version sans le front nord de la rue (seuil de 60 px) ni la Seine : vue à la caméra, refaite (36 px et 30 px, eau et arbres compris).
+- **Défauts trouvés en jouant, corrigés** : toile de fond d'arbres vue par la tranche aux portes 3 et 4 (`lisiere`) ; herbe de fond de la place (`aplats`, 170 m) qui dépassait le parapet du quai et se lisait comme une dalle verte sur l'eau (arrêtée à y = -181) ; **mur invisible pour les voitures vers x = 910 sur le quai**, tranches de l'aire larges de 3,5 m tous les 2,3 m, trop justes pour un rayon de 1 m.
+- **Mesures** (page construite, rendu logiciel, paquet des personnages non chargé pour la boucle) : boucle aux flèches dans les deux sens, 114 appels et 251 000 triangles au plus, deux lieux dessinés au plus. Tours de huit caps : 128 appels et 272 000 triangles au plus (place vers le sud-est, Rivoli et quais ouverts) ; porte de Rohan 78 et 146 000 ; `galerie` 82 et 143 000 ; cour Napoléon 63 et 120 000. Place de la Madeleine, y 620 à 660 : 118 et 272 000 ; l'obélisque se voit du parvis sud, l'église le cache au nord.
+- **La sonde aux flèches s'est arrêtée** vers l'ouest à (846 ; -162), contre une façade où elle avait dérivé ; l'essai vitest fait ce tronçon dans les deux sens sans arrêt.
+- **Essais** : `t504-boucle.test.mjs` (17), banc partagé `lieu/chaine-reelle.mjs` tiré de `t499-chaine`. Témoin : paquet de Rohan absent, la porte tient. Vu en échec avant correction : quai en voiture aux trois vitesses.
+- **Ce que l'ouverture cassait ailleurs** (vu au `--fast`) : la **carte** (dix-huit noms : « Rue de Rivoli » n'a pas de place à l'ouverture sous 340 px de haut, il paraît quand on agrandit ; un rond de repère sans place libre retombait sous ma flèche, il va au plus près et le nom couvert s'efface, `carte-plan.ts`) ; la **station de vélos** de Rivoli, hors de l'aire, ramenée de 5 m et ses six vélos déclarés (T563) ; un joint de 0 m entre les sols de `louvre` et `rohan`, recouvert de 2 cm ; `t423`, `t550-portes`, `zones`, `zones-moteur`, `t558` supposaient des lieux hors jeu ou des portes sans lien.
+- **Fusion de la PR 262** : `orsay-loin` se replie avec `rive-loin` ; quai ouvert, un seul Orsay (celui du paquet), quai fermé, celui de la ville. `t390` tient. `carrousel` et `carree` pas reconstruits (B883).
+- **Non fait** : hôtel Saint-Florentin (B876). **Non lancé** : suites de rendu, temps d'image, iPhone.
 
 ### T563, suite de la relecture (27 déc.)
 
@@ -7399,6 +7423,29 @@ Paquet `tuileries` v21 ; décision, sources, mesures et limites : `docs/lieux/tu
 - **Raccord du tronc et de la maîtresse branche.** Deux tubes bout à bout laissaient une marche ; le dernier anneau du tronc rentre maintenant dans la branche.
 - **Le compte des statues ne bouge pas** : la place de l'œuvre garde son rang dans la distribution des figures, donc les autres statues sont les mêmes.
 - **Essayé, retiré** : fougères en couronne autour de la souche (432 triangles, l'air de plantes en pot).
+
+## T506 : le Louvre, passe de correction de la relecture 2 (27 déc., builder-visual)
+
+Base f5c92acf. Règles : `decor.md` (T506, deux entrées), `moteur.md` (« No ping-pong »), `louvre.md` (« Correction de la relecture 2 »). Mesuré par les essais nommés, dans node.
+
+- **1, 2. Mur qui disparaît.** Cause : `envahit` compte les rayons arrêtés par le mur qu'on longe (≥ 40 % et une colonne de bord), puis tout le premier plan s'ouvre. Règle `longe`. Le témoin de `t506-devant` rejoue l'ancienne règle sur les mêmes poses, le long de chaque long mur des quatre lieux. Restent moins de 1 % des poses : un angle de façade et un socle à la fois devant l'objectif. Les poses de la relecture à y > -157 (x = 500) et y < 168,7 à 169,6 sont hors de l'aire : le joueur ne peut pas y aller.
+- **3. Marsan.** `rue_arcades.py` ne remplissait la demi-niche que pour la première travée. Rayons tous les 50 cm, sept hauteurs, de x = 826,5 à 1 050 : plus un trou.
+- **5. Fentes blanches.** Deux causes : une bande jamais dessinée entre l'arcade et l'étage des fronts à plat, et les traverses de l'image du voisin, ouvertes sur le ciel.
+- **6. Porte des Lions.** Le retour est d'équerre avec la porte, l'aile est de biais : 17 cm de ciel. Rallonger le retour n'y faisait rien (essayé) ; un pan derrière le joint le ferme. Les linteaux des fenêtres avaient aussi leur dessous vide.
+- **7. Blocs noirs.** Deux causes, trouvées en éteignant les maillages un à un sur le pixel : les images d'arbres du voisin restaient par-dessus les vrais arbres ; et le départ de tronc peint dans l'image restait quand le vrai tronc s'efface devant le joueur (`MOIGNON`).
+- **8. Chargements.** Rien au repos ni en marchant : il faut courir (7 à 11 m/s), parce qu'au-dessus de 6 m/s la porte voulue dépend du cap, et un téléchargement d'au moins 1,5 s. Huit allers-retours : 96, 16, 16 et 17 chargements avant, 2 ou 3 après. Une marge de distance seule ne suffisait pas : c'est la zone qui vient de céder qui ne doit pas revenir tout de suite.
+- **10. Piliers.** Une boîte par pilier sautait de l'un à l'autre en marchant : c'est la rangée qui s'ouvre. À 120 images par seconde, la part effacée d'un pilier ne change jamais de plus d'un pas de fondu.
+- **13. Hôtel.** L'interface de Wikimedia Commons a refusé la première demande (trop d'appels) : abandonnée. Panoramax a répondu : cinq photos regardées, aucune gardée. Des tableaux de fenêtre en relief sur la rue de Mondovi restaient en l'air quand la caméra passe dans l'immeuble : ce côté est à plat.
+- **14. Anneau des troncs.** Ce n'était pas l'écorce mais une fente entre deux tubes de pente différente.
+- **Trouvé en route** : `rivoli` ne se construisait plus depuis T566 (l'enseigne `ladorinette`, partagée avec la rue Royale, a changé de fichier) ; `galerie_rivoli.py` importe maintenant `enseignes_luxe.py`.
+- **Non lancé** : aucune suite de rendu, aucun temps d'image, aucune nuit, aucun iPhone.
+
+### Fusion avec T572 (PR 266, 27 déc.)
+
+- `envahit` garde les deux règles : un long mur `zone-` longé du même côté ne compte pas (T506), un palais (`zone-palais`) ne compte que si la caméra est dedans (T572). Le bras raccourci ne joue, hors des lieux à pied, que contre un palais : quai, Rivoli, Rohan et galerie gardent leur caméra.
+- Mesuré à la vraie caméra (`lieu/cadre.mjs`), poses où tout l'avant-plan s'ouvre : quai y -158 et -159, caps 0 et 180, 0 sur 522 (toutes sans T506) ; grille de Rivoli y 168 à 170, cap 0, 1 sur 279 (toutes sans T506) ; galerie (200 ; 190,5) et passage de l'Horloge (1322 ; 36 ; 7), aucune ; à moins de 4 m d'un palais des Champs-Élysées, 74 sur 11 424, contre 353 sans T572.
+- Essai : `client/test/t506-t572.test.mjs`, avec témoins. Vues du jeu regardées en rendu logiciel.
+- Vu en passant, pas dû à la fusion : dos à moins d'un mètre d'un palais, la caméra passe au-dessus du joueur, qui sort de l'image ; bras de moins de 1 m pour 679 poses sur 7 664 à moins de 4 m d'un palais (B888).
 
 ## T571, rues : pignons, passage, locaux vides, enseignes, trois noms (27 déc.)
 

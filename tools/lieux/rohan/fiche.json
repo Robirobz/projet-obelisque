@@ -1,9 +1,8 @@
 {
   "//": "Rue de Rivoli, de la place des Pyramides aux guichets de Rohan (T502, docs/details-louvre-rues.md)",
   "rang": 12,
-  "horsJeu": "volumes, lumière, sol et façades (T502, étape 1) : raccords de la boucle à venir (T504)",
   "paquet": {
-    "version": 1,
+    "version": 4,
     "constructeur": "rivoli",
     "releve": {
       "bbox": [
@@ -28,7 +27,8 @@
       "sol": [
         1024,
         1232
-      ]
+      ],
+      "sel": 2
     }
   },
   "catalogue": {
@@ -285,8 +285,8 @@
       "noms": [
         [
           "Place des Pyramides",
-          770,
-          185
+          792,
+          183
         ]
       ],
       "reperes": [],
@@ -328,13 +328,17 @@
       "zone-rivoli-loin-rohan",
       "zone-rivoli-loin-rohan-dos",
       "zone-rivoli-loin-rohan-fer",
-      "zone-rivoli-loin-rohan-sol"
+      "zone-rivoli-loin-rohan-sol",
+      "zone-rivoli-loin-rohan-arbres",
+      "zone-louvre-loin-rohan-rue",
+      "zone-louvre-loin-rohan-sol"
     ],
     "repli": [
       "loin-rivoli",
       "loin-rivoli-dos",
       "loin-rivoli-fer",
-      "loin-rivoli-sol"
+      "loin-rivoli-sol",
+      "loin-rivoli-arbres"
     ],
     "liens": [
       {

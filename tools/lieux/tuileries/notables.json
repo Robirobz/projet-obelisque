@@ -58,9 +58,9 @@
   {"osm": "n5342242207", "nom": "Meditation Avec Bras", "x": 185, "y": -98, "rang": 3, "etat": "rien de particulier", "raison": "une statue parmi une quarantaine : une figure originale du jeu tient sa place quand elle est dans l'aire"},
   {"osm": "n4086219315", "nom": "The Welcoming Hands", "x": 129, "y": 40, "rang": 3, "etat": "rien de particulier", "raison": "une statue parmi une quarantaine : une figure originale du jeu tient sa place quand elle est dans l'aire"},
   {"osm": "n5342242206", "nom": "Ève", "x": 180, "y": -100, "rang": 3, "etat": "rien de particulier", "raison": "une statue parmi une quarantaine : une figure originale du jeu tient sa place quand elle est dans l'aire"},
-  {"osm": "n5029945222", "nom": "Le Meurice Alain Ducasse", "x": 478, "y": 206, "rang": 3, "etat": "rien de particulier", "raison": "pris dans le front de la rue de Rivoli (ligne à part, B856)"},
-  {"osm": "n3980096134", "nom": "Angelina", "x": 500, "y": 192, "rang": 3, "etat": "rien de particulier", "raison": "pris dans le front de la rue de Rivoli (ligne à part, B856)"},
-  {"osm": "n3980096135", "nom": "Galignani", "x": 512, "y": 191, "rang": 3, "etat": "rien de particulier", "raison": "pris dans le front de la rue de Rivoli (ligne à part, B856)"},
+  {"osm": "n5029945222", "nom": "restaurant, 228 Rue de Rivoli", "x": 478, "y": 206, "rang": 3, "etat": "rien de particulier", "raison": "pris dans le front de la rue de Rivoli (ligne à part, B856)"},
+  {"osm": "n3980096134", "nom": "café, 226 Rue de Rivoli", "x": 500, "y": 192, "rang": 3, "etat": "rien de particulier", "raison": "pris dans le front de la rue de Rivoli (ligne à part, B856)"},
+  {"osm": "n3980096135", "nom": "librairie", "x": 512, "y": 191, "rang": 3, "etat": "rien de particulier", "raison": "pris dans le front de la rue de Rivoli (ligne à part, B856)"},
   {"osm": "n5341817073", "nom": "Le Serment de Spartacus", "x": 621, "y": 13, "rang": 3, "etat": "rien de particulier", "raison": "une statue parmi une quarantaine : une figure originale du jeu tient sa place quand elle est dans l'aire"},
   {"osm": "n5341817074", "nom": "Medee", "x": 621, "y": -12, "rang": 3, "etat": "rien de particulier", "raison": "une statue parmi une quarantaine : une figure originale du jeu tient sa place quand elle est dans l'aire"},
   {"osm": "w176396897", "nom": "Passerelle Léopold-Sédar-Senghor", "x": 413, "y": -255, "rang": 3, "etat": "pas visible", "raison": "caché derrière le mur et les arbres de la terrasse du Bord de l'Eau depuis toute l'aire (capture du 26 déc.) ; vue de loin depuis le quai de la place, à 300 m"},
@@ -70,7 +70,7 @@
   {"osm": "w63564092", "nom": "Fondation Charles de Gaulle", "x": 437, "y": -466, "rang": 3, "etat": "pas visible", "raison": "caché derrière le mur et les arbres de la terrasse du Bord de l'Eau depuis toute l'aire (capture du 26 déc.)"},
   {"osm": "w92316097", "nom": "Figure Couchee", "x": 245, "y": -91, "rang": 3, "etat": "pas visible", "raison": "sur une terrasse ou derrière une haie, sans vue depuis l'aire"},
   {"osm": "w96156251", "nom": "Lion au serpent", "x": 245, "y": -149, "rang": 3, "etat": "pas visible", "raison": "sur une terrasse ou derrière une haie, sans vue depuis l'aire"},
-  {"osm": "n4356553693", "nom": "The Westin Paris", "x": 400, "y": 230, "rang": 3, "etat": "rien de particulier", "raison": "pris dans le front de la rue de Rivoli (ligne à part, B856)"},
-  {"osm": "n7249783463", "nom": "Hôtel Brighton", "x": 539, "y": 191, "rang": 3, "etat": "rien de particulier", "raison": "pris dans le front de la rue de Rivoli (ligne à part, B856)"}
+  {"osm": "n4356553693", "nom": "hôtel", "x": 400, "y": 230, "rang": 3, "etat": "rien de particulier", "raison": "pris dans le front de la rue de Rivoli (ligne à part, B856)"},
+  {"osm": "n7249783463", "nom": "hôtel", "x": 539, "y": 191, "rang": 3, "etat": "rien de particulier", "raison": "pris dans le front de la rue de Rivoli (ligne à part, B856)"}
  ]
 }

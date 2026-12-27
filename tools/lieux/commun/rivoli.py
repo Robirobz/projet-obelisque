@@ -1,22 +1,26 @@
 """Rue de Rivoli (T502, docs/details-louvre-rues.md, docs/lieux/louvre.md) : constructeur des lieux `rivoli` (de la place à la rue d'Alger) et `rohan` (jusqu'aux
 guichets du Louvre). Repère commun : y le long du front des arcades, vers l'est, 0 à la porte entre les deux lieux ; x vers le jardin, 0 au nu des arcades.
-Plan : OpenStreetMap et bordures de la Ville. Volumes dans `rue_arcades.py`, images dans `atlas_rivoli.py`, Jeanne d'Arc dans `jeanne.py`."""
+Plan : OpenStreetMap et bordures de la Ville. Commerces dans `galerie_rivoli.py`, mobilier dans `mobilier_rivoli.py`. Volumes dans `rue_arcades.py`, images dans `atlas_rivoli.py`, Jeanne d'Arc dans `jeanne.py`."""
 import json, math, os
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 import atlas_rivoli as AR
+import galerie_rivoli as GR
 import jeanne as JE
+import mobilier_rivoli as MO
 import raccord as RA
 import rue_arcades as RU
 import sol_lieu as SL
 import sol_rue as SR
+import vue_lointaine as VL
 import zones_tuileries_feuil as FE
 from brouillon import DONNEES, GARE, VOILE
 from carrousel import _grille
 from copies import modele
 from repere import Repere, RepereLieu, net, oreilles
+from sol_jardin import sol_perce
 from zones_outils import SH, SLAB_H, Maille, ReliefRenvoi, trancher
 
 OX, OY = SH[0] * SH[2], SH[1] * SH[2]                                        # ombre au sol d'un mètre de haut
@@ -33,6 +37,7 @@ ILOTS = {'rivoli': [(-419.8, -357.6, 0, 0), (-347.8, -279.4, 0, 0), (-267.3, -18
 CADRES = {'rivoli': [-37.0, 38.5, -481.0, 36.0], 'rohan': [-37.0, 38.5, -6.0, 511.0]}
 REFUGES = {'rivoli': [-347.0, -264.5, -155.0, 8.0], 'rohan': [8.0, 71.0, 152.0, 199.0, 246.4, 371.0]}
 BARRIERES_RUE = -5.95
+PROFONDES = {(-174.9, -152.5): 0.144, (156.0, 168.0): 0.0}                     # Castiglione et Saint-Roch : leur biais vers l'est
 
 
 def construire(nom, fiche):
@@ -67,14 +72,6 @@ def atlas():
 
 
 # ------------------------------------------------------------------ modèles
-def candelabre(m, loin=False):
-    """Lampadaire de la rue (photo) : haut socle à huit pans mouluré, fût cannelé à bague de feuilles, lanterne à couronne ; 5,6 m."""
-    v = (236, 230, 206); p = lambda r0, r1, z0, z1, n=6, c=FONTE: m.prisme(0, 0, r0, r1, z0, z1, n, c)
-    if loin: p(0.2, 0.17, 0, 1.4, 4); p(0.1, 0.05, 1.4, 4.4, 3); p(0.13, 0.27, 4.4, 5.05, 4, v); p(0.33, 0.0, 5.05, 5.6, 4); return
-    for r0, r1, z0, z1, n in ((0.31, 0.31, 0, 0.16, 8), (0.27, 0.23, 0.16, 0.34, 8), (0.2, 0.18, 0.34, 1.15, 8), (0.25, 0.25, 1.15, 1.26, 8), (0.2, 0.1, 1.26, 1.5, 8), (0.1, 0.17, 1.5, 1.72, 8), (0.17, 0.08, 1.72, 1.95, 8), (0.075, 0.055, 1.95, 4.05, 6), (0.1, 0.1, 2.9, 2.98, 6), (0.055, 0.15, 4.05, 4.3, 6)): p(r0, r1, z0, z1, n)
-    p(0.14, 0.27, 4.4, 5.02, 6, v); p(0.16, 0.16, 4.3, 4.4); p(0.33, 0.28, 5.02, 5.12); p(0.28, 0.12, 5.12, 5.34); p(0.14, 0.14, 5.34, 5.42); p(0.1, 0.0, 5.42, 5.64, 4)
-
-
 def lanterne(m, loin=False):
     """Lanterne pendue dans l'axe de chaque arcade : tige, couronne, cage de verre à six pans plus étroite en bas ; l'origine est à la clef de l'arc."""
     v, n = (238, 226, 186), (52, 46, 36)
@@ -87,7 +84,7 @@ class Rivoli:
     def __init__(self, nom, fiche, d):
         self.nom, self.fiche, self.st = nom, fiche, fiche['paquet']['style']; self.rl = RepereLieu(*self.st['repere']); self.d = self.rl.releve(d); self.ouest = nom == 'rivoli'; AR.preparer(nom); FE.BANDES, FE.H_AT = BANDES, H_AT
         self.O = SL.Occulteurs(); self.P, self.L = RU.Rue(self.O), RU.Rue(self.O); self.F, self.LF = (ReliefRenvoi(self.O, (1, 1, 1), (2.0, 1.75, 1.45), 0.4) for _ in range(2)); self.G, self.LG = FE.Feuillage(), FE.Feuillage()
-        self.solides, self.ombres, self.aretes, self.traits, self.dalles, self.arbres, self.arbres_loin, self.lampes = [], [], [], [], [], [], [], []; self.cadre = CADRES[nom]; self.y0, self.y1 = self.cadre[2:]
+        self.velos = []; self.solides, self.ombres, self.aretes, self.traits, self.dalles, self.arbres, self.arbres_loin, self.lampes = [], [], [], [], [], [], [], []; self.arbres_voisin = []; self.cadre = CADRES[nom]; self.y0, self.y1 = self.cadre[2:]; self.GR = self.P.commerces = GR.Galerie(nom, self.P, self.F, self.O, self.solide, {'manege', 'pyramides'} if not self.ouest else set()); self.BO = self.GR.BO
 
     def solide(self, x, y, hw, hh, tag, z, ca=None, sa=None): self.solides.append(dict(x=x, y=y, hw=hw, hh=hh, tag=tag, z=z, **({} if ca is None else dict(ca=ca, sa=sa))))
 
@@ -97,6 +94,7 @@ class Rivoli:
     def ilot(self, P, a, b, ga, gb, graine, relief=lambda p: 2, cotes=(1, 1)):
         """Un îlot ordinaire : front d'arcades sur la rue, un côté sur chaque rue de traverse. Castiglione, seule, a ses arcades des deux côtés."""
         A, B, C, D = (-36, a + ga), (0, a), (0, b), (-36, b + gb); arc = [1] + [0] * (ga > 4) + [2] * (gb > 4); q = RU.chaine([A, B, C, D], arc); P.masse(-0.6, a + 0.4, -36, b - 0.4 + min(0, gb), 17.6)
+        if P is self.P: q[1].rangs = self.GR.rangs[graine // 3]
         P.front(q[1], relief, graine)
         for i, F, oui in ((0, q[0], cotes[0]), (2, q[2], cotes[1])):
             if F.arc: P.front(F, relief if oui else (lambda p: 0), graine + 1)
@@ -107,29 +105,48 @@ class Rivoli:
         P, L = self.P, self.L
         for g, (a, b, ga, gb) in enumerate(ILOTS[self.nom]):
             if not self.ouest and g == 2:                                    # place des Pyramides : deux îlots dont les arcades tournent
-                q = RU.chaine([(-36, a), (0, a), (0, b), (-22.9, b), (-22.9, 217.2), (-36, 217.2)], (1, 2, 3)); P.masse(-0.6, a + 0.4, -36, b - 0.6, 17.6); P.masse(-23.5, b - 0.6, -36, 217, 17.6); P.cote(q[0], 1, True); [P.front(f, graine=g + i) for i, f in enumerate(q[1:4])]; P.cote(q[4], 1, False)
+                q = RU.chaine([(-36, a), (0, a), (0, b), (-22.9, b), (-22.9, 217.2), (-36, 217.2)], (1, 2, 3)); P.masse(-0.6, a + 0.4, -36, b - 0.6, 17.6); P.masse(-23.5, b - 0.6, -36, 217, 17.6); q[1].rangs = self.GR.rangs[g]; q[2].rangs = [['manege', 'manege']] * 5 + [['manege']]; q[3].rangs = [['p-noir']] + [['pyramides']] * 3; P.cote(q[0], 1, True); [P.front(f, graine=g + i) for i, f in enumerate(q[1:4])]; P.cote(q[4], 1, False)
             elif not self.ouest and g == 3:
-                q = RU.chaine([(-36, 229.8), (-22.9, 229.8), (-22.9, a), (0, a), (0, b), (-36, b)], (1, 2, 3)); P.masse(-0.6, a + 0.6, -36, b - 0.4, 17.6); P.masse(-23.5, 230.2, -36, a + 0.6, 17.6); P.cote(q[0], 1, True); [P.front(f, graine=g + i) for i, f in enumerate(q[1:4])]; P.cote(q[4], 1, False)
+                q = RU.chaine([(-36, 229.8), (-22.9, 229.8), (-22.9, a), (0, a), (0, b), (-36, b)], (1, 2, 3)); P.masse(-0.6, a + 0.6, -36, b - 0.4, 17.6); P.masse(-23.5, 230.2, -36, a + 0.6, 17.6); q[1].rangs = [['h']] * 4; q[2].rangs = [['h']] * 2 + [['H', 'regalia']] + [['h']] * 3; q[3].rangs = self.GR.rangs[g]; P.cote(q[0], 1, True); [P.front(f, graine=g + i) for i, f in enumerate(q[1:4])]; P.cote(q[4], 1, False); self.regalia = q[2], q[3]
             else: self.ilot(P, a, b, ga, gb, 3 * g + 1)
         # bouts des rues de traverse
         rues = [(-428.6, -419.8), (-357.6, -347.8), (-279.4, -267.3), (-174.9, -152.5), (-9.6, 0.4)] if self.ouest else [(-9.6, 0.4), (55.0, 65.5), (156.0, 168.0), (217.2, 229.8), (350.1, 372.3), (470.6, 491.5)]
-        for a, b in rues: P.fond_de_rue(RU.Pan((-36.2, a - 0.3), (-36.2, b + 0.3)))
+        for a, b in rues:                                                    # deux enfilades se prolongent jusqu'aux îlots du lointain
+            if (a, b) in PROFONDES: g = PROFONDES[a, b]; P.rue_profonde(a, b, g, -36.0, -120.0); self.F.plan([(-36, a, 0.0), (-36, b, 0.0), (-120, b + 84 * g, 0.0), (-120, a + 84 * g, 0.0)], SR.ENROBE, (0, 0, 1))
+            else: P.fond_de_rue(RU.Pan((-36.2, a - 0.3), (-36.2, b + 0.3)))
         if self.ouest:
             # mur de la terrasse des Feuillants au coin de la place, au devant de celui du lointain
             for T in RU.chaine([(52.0, -446.2), (30.0, -446.2), (30.0, -480.5)]):
                 n = round(T.L / 4); w = T.L / n; [P.pan(T, i * w, 0, i * w + w, 4.2, 0, 'nu') for i in range(n)]; P.lame(T, 0, T.L, 4.2, 0.12, 4.55, 0.12, 'nu', (0, 0, 1, 0.1)); P.plat(T, 0, T.L, -0.5, 0.12, 4.55, 1, 'nu')
-            q = RU.chaine([(-36, -469.2), (0, -469.2), (0, -430.2), (-36, -430.2)]); P.masse(-0.6, -468.8, -36, -430.6, 17.3); [P.hotel(f, i == 1 or i == 0) for i, f in enumerate(q)]; P.fond_de_rue(RU.Pan((-36.2, -480), (-36.2, -468)))
+            q = RU.chaine([(-36, -469.2), (0, -469.2), (0, -430.2), (-36, -430.2)]); P.masse(-0.6, -468.8, -36, -430.6, 17.3); [P.hotel(f, i < 2) for i, f in enumerate(q)]; self.F.plan([(-0.5, -481, 0.004), (-0.5, -430.5, 0.004), (-80, -430.5, 0.004), (-80, -481, 0.004)], SR.ENROBE, (0, 0, 1)); self.F.plan([(-37, -430.5, 0.004), (-37, -415, 0.004), (-80, -415, 0.004), (-80, -430.5, 0.004)], SR.ENROBE, (0, 0, 1)); P.fond_de_rue(RU.Pan((-36.2, -480), (-36.2, -468)))
             # suite de la rue, vue de la porte : le premier îlot en volume sur ses premières travées, puis les façades à plat jusqu'aux guichets
             pres = lambda p: 2 if p[1] < 20 else 0
             for g, (a, b, ga, gb) in enumerate(ILOTS['rohan']): self.ilot(L, a, b, ga, gb, 3 * g + 1, pres, (g == 0, 0))
-            self.clore(L, 540); self.rue_loin(33.0, 545.0)
+            self.traverses('rohan'); self.clore(L, 540); self.rue_loin(33.0, 545.0)
         else:
-            self.palais(); [self.solide(-23.0, y, 0.7, 0.6, 'zone-pilier', RU.ZC) for y in (202.4, 245.9)]; q = RU.chaine([(-36, 491.5), (0, 491.5), (0, 545)], (1,)); P.masse(-0.6, 492, -36, 545, 17.6); P.cote(q[0], 1, True); P.front(q[1], lambda p: 2 if p[1] < 512 else 0, 2)
+            self.palais(); [self.solide(-23.0, y, 0.7, 0.6, 'zone-pilier', RU.ZC) for y in (202.4, 245.9)]; q = RU.chaine([(-36, 491.5), (0, 491.5), (0, 545)], (1,)); P.masse(-0.6, 492, -36, 545, 17.6); P.cote(q[0], 1, True); P.front(q[1], lambda p: 2 if p[1] < 512 else 0, 2); self.suite()
             pres = lambda p: 2 if p[1] > -27 else 0
             for g, (a, b, ga, gb) in enumerate(ILOTS['rivoli']): self.ilot(L, a, b, ga, gb, 3 * g + 1, pres, (0, g == 3))
-            self.clore(L, -440); self.rue_loin(-440.0, -3.0)
+            self.traverses('rivoli'); self.clore(L, -440); self.rue_loin(-440.0, -3.0)
         self.balcons = [(self.G, *b) for b in P.balcons] + [(self.LG, *b) for b in L.balcons]
         for G, F, d, z, h in self.balcons: a, b = F.P(F.s(0, d), 0, d)[:2], F.P(F.s(F.L, d), 0, d)[:2]; G.bande(a, b, z, z + h, 'balcon', [0.95] * 3, (*F.n, 0), dos=[0.8] * 3)
+
+    def traverses(self, nom):
+        """Dans l'image de l'autre lieu, chaque rue de traverse est bouchée d'une façade plate au ras des fronts : vue en enfilade, elle montrait le ciel en fente blanche (T506)."""
+        I = ILOTS[nom]
+        for (_, a, _, _), (b, *_) in zip(I, I[1:]): self.L.fond_de_rue(RU.Pan((-1.5, a - 0.3), (-1.5, b + 0.3)))
+
+    def suite(self):
+        """La rue après le lieu, derrière sa dernière barrière (T506 : le sol y manquait) : chaussée, trottoirs, les deux fronts à plat, une façade au bout."""
+        P, a, b = self.P, 510.6, 800.0; Y = [a, 545.0, 600.0, 700.0, b]
+        for x0, x1, h, c in ((-37, BORD_N, SLAB_H, TROTTOIR), (BORD_N, BORD_S, 0.0, SR.ENROBE), (BORD_S, 22.4, SLAB_H, TROTTOIR)):
+            for p, q in zip(Y, Y[1:]): self.F.plan([(x0, p, h), (x1, p, h), (x1, q, h), (x0, q, h)], c, (0, 0, 1))
+        for x, s in ((BORD_N, 1), (BORD_S, -1)): self.F.plan([(x, a, 0), (x, b, 0), (x, b, SLAB_H), (x, a, SLAB_H)], GRANIT, (s, 0, 0))
+        N, S = RU.Pan((0, 545.0), (0, b)), RU.Pan((22.0, b), (22.0, 545.0)); n = round(N.L / 7.2); w = N.L / n
+        for i in range(n):
+            s = i * w; [P.lame(N, s + w / 2 * k, s + w / 2 * (k + 1), 0, 0, RU.ZC, 0, 'arc') for k in (0, 1)]; P.lame(N, s, s + w, RU.ZC, 0, RU.ZE, 0, 'console'); [P.lame(N, s + w / 2 * k, s + w / 2 * (k + 1), RU.ZE, 0, RU.ZH, 0, 'etage') for k in (0, 1)]; P.comble(N, s, s + w, simple=True)
+            P.lame(S, s, s + w, 0, 0, 17.2, 0, 'aile'); P.lame(S, s, s + w, 17.0, -0.5, 21.0, -3.6, 'ardoise')
+        self.clore(P, b)
 
     def clore(self, L, y):
         """Ce qui ferme la perspective au bout de la rue : une façade claire en travers."""
@@ -141,22 +158,29 @@ class Rivoli:
             for i in range(6): p, q = (a + (b - a) * k / 6 for k in (i, i + 1)); self.LF.plan([(x0, p, h), (x1, p, h), (x1, q, h), (x0, q, h)], c, (0, 0, 1))
         for x in (7.12, 13.44): self.LF.plan([(x - 0.15, a, 0.05), (x + 0.15, a, 0.05), (x + 0.15, b, 0.05), (x - 0.15, b, 0.05)], GRANIT, (0, 0, 1))
         if self.ouest: b = 203.0
+        # le jardin de l'autre lieu (T506) : sans lui, un vide pâle, puis tous les arbres d'un coup ; arbres en images près de la porte, repliés avec lui
+        self.LG.bande((FOND_S - 0.2, a), (FOND_S - 0.2, b), 0, 9.5, 'lisiere', [0.55, 0.58, 0.46], (-1, 0, 0)); self.LG.bande((33.6, a), (33.6, b), 0, 1.5, 'haie', [0.72, 0.74, 0.58], (-1, 0, 0)); self.fond_vert(self.LF, FOND_S, a, b)
+        for i in range(24): y = a + 4 + 8.3 * i if self.ouest else b - 4 - 8.3 * i; h = math.sin(i * 7.7) * 0.5 + 0.5; self.arbres_voisin += [28.0 + 1.5 * h, 0.0, -y, h * 6.283, 0.8 + 0.2 * h]
         self.LF.plan([(20.9, a, 0), (20.9, b, 0), (20.9, b, 0.8), (20.9, a, 0.8)], PIERRE, (-1, 0, 0)); self.LG.bande((20.95, a), (20.95, b), 0.8, 3.0, 'grille', [0.95, 0.97, 0.95], (-1, 0, 0))
+
+    def fond_vert(self, F, x, a, b, h=6.5):
+        """Ce qu'on voit entre les feuilles d'une lisière : du feuillage sombre, pas des points de ciel (T506)."""
+        F.plan([(x, a, 0), (x, b, 0), (x, b, h), (x, a, h)], (46, 56, 32), (-1, 0, 0))
 
     def palais(self):
         """Le Louvre sur la rue : pavillon de Marsan au coin du jardin, aile de Rivoli, pavillon et guichets de Rohan, puis l'aile qui continue."""
         P = self.P; g0, g1 = 455.8, 512.0; q = RU.chaine([(22.0, 545), (22.0, g1), (21.4, g1), (21.4, g0), (22.0, g0), (22.0, 263.0), (21.6, 263.0), (21.6, 242.2), (50.0, 242.2)])
         P.masse(22.6, 262, 40, 545, 17.2); P.masse(22.2, 242.8, 50, 262.6, 32.0); P.masse(22.0, 456, 40, 511, 24.0)
-        P.aile(q[0], lambda p: p[1] < 520); P.aile(q[4]); [P.lame(q[i], 0, q[i].L, 0, 0, 17.2, 0, 'nu', (0, 0, 0.15, 1)) for i in (1, 3, 5)]
+        garnies = lambda p: p[1] > 370; P.aile_rivoli(q[0], lambda p: p[1] < 520, garnies=garnies); P.aile_rivoli(q[4], garnies=garnies); [P.lame(q[i], 0, q[i].L, 0, 0, 17.2, 0, 'nu', (0, 0, 0.15, 1)) for i in (1, 3, 5)]
         self.passages = []
         for u, r in PASSAGES:                                                 # le milieu de chaque passage au nu de la rue, d'après le repère du Louvre
             a, b = (self.rl.lieu(*LOUVRE.jeu(u, v)) for v in (BOUT_LOUVRE - 3.2, BOUT_LOUVRE + 4)); k = (21.4 - a[0]) / (b[0] - a[0]); self.passages.append((a[1] + (b[1] - a[1]) * k, r + 0.12, a))
         G = q[2]; S = sorted((g1 - y, r) for y, r, _ in self.passages); bout = {round(g1 - y, 3): a for y, _, a in self.passages}
         def fond(s):
             m = min(bout, key=lambda k: abs(k - s)); return bout[m][0] + 0.25, bout[m][1] - (s - m)
-        P.guichets(G, S, fond); P.aile(RU.Pan((21.4, g1), (21.4, g0)), fronton=0, bas=6.3)
-        for a, b in ((g1, g1 - 11), (g0 + 11, g0)): F = RU.Pan((21.2, a), (21.2, b)); P.pan(F, 0, 17.2, F.L, 21.8, 0, 'louvre', (0, 0.66, 1, 0.94)); P.lame(F, 0, F.L, 21.4, 0.4, 21.8, 0.4, 'louvre', (0, 0.92, 1, 0.94)); [P.lame(F, 0.3, F.L - 0.3, za, da, zb, db, 'ardoise') for za, da, zb, db in ((21.8, -0.3, 25.6, -1.4), (25.6, -1.4, 28.6, -3.2))]; [P.flanc(F, s, 0, -7, 17.2, 21.8, k, 'nu') for s, k in ((0, -1), (F.L, 1))]; [P.flanc(F, s, -0.6, -6, 21.8, 28.0, k, 'ardoise') for s, k in ((0.5, -1), (F.L - 0.5, 1))]
-        M = RU.chaine([(21.6, 263.0), (21.6, 242.2), (50.0, 242.2)]); [P.aile(f, fronton=0) for f in M]; [P.marsan(f) for f in M]; E = RU.Pan((40, 263.0), (21.6, 263.0)); P.pan(E, 0, 17.2, E.L, 24.2, 0, 'nu'); [P.lame(E, 0, E.L, za, da, zb, db, 'ardoise') for za, da, zb, db in ((24.1, -0.5, 28.3, -1.5), (28.3, -1.5, 32.8, -3.1))]
+        P.guichets(G, S, fond, 6.6, 10.0, 4.2, 'rohan'); P.aile_rivoli(RU.Pan((21.4, g1), (21.4, g0)), case='rohan', bas=10.0, garnies=lambda p: True, comble=False)
+        for a, b in ((g1, g1 - 11), (g0 + 11, g0)): F = RU.Pan((21.2, a), (21.2, b)); P.pan(F, 0, 17.2, F.L, 21.8, 0, 'rohan', (0, 0.66, 1, 0.94)); P.lame(F, 0, F.L, 21.4, 0.4, 21.8, 0.4, 'rohan', (0, 0.92, 1, 0.94)); [P.lame(F, 0.3, F.L - 0.3, za, da, zb, db, 'ardoise') for za, da, zb, db in ((21.8, -0.3, 25.6, -1.4), (25.6, -1.4, 28.6, -3.2))]; [P.flanc(F, s, 0, -7, 17.2, 21.8, k, 'nu') for s, k in ((0, -1), (F.L, 1))]; [P.flanc(F, s, -0.6, -6, 21.8, 28.0, k, 'ardoise') for s, k in ((0.5, -1), (F.L - 0.5, 1))]
+        M = RU.chaine([(21.6, 263.0), (21.6, 242.2), (50.0, 242.2)]); [P.aile_rivoli(f, comble=False) for f in M]; [P.marsan(f, case='aile') for f in M]; E = RU.Pan((40, 263.0), (21.6, 263.0)); P.pan(E, 0, 17.2, E.L, 24.2, 0, 'nu'); [P.lame(E, 0, E.L, za, da, zb, db, 'ardoise') for za, da, zb, db in ((24.1, -0.5, 28.3, -1.5), (28.3, -1.5, 32.8, -3.1))]
         for x, y in ((24.6, 246.0), (24.6, 259.2), (46.0, 246.0)): F = RU.Pan((x - 1.0, y + 1.6), (x - 1.0, y - 1.6)); [P.bloc(F, 0, 3.2, -2.2, 0, 27.0, 38.2, 'porte', dos=True)]; P.bloc(F, -0.25, 3.45, -2.45, 0.25, 38.2, 38.9, 'nu', (0, 0, 1, 0.2), dos=True)
 
     # --------------------------------------------------------------- plan du sol
@@ -253,7 +277,7 @@ class Rivoli:
         Fe.rgb[ter] = TERRE; Fe.masque[ter] = (0, 176, 0, 0)
         # files : bus au nord, larges traces de roues ; pistes plus claires et plus lisses
         droit = ch & (x > BORD_N) & (x < BORD_S) & (y > -418); SR.roues(Fe, droit & (x < 7), x, [4.1]); Fe.rgb[droit & (x > 7.3)] *= 1.045; SR.caniveaux(Fe, self.aretes)
-        Fe.rgb *= (1 + 0.03 * nap(9, 1) + 0.014 * nap(2.6, 2) + 0.06 * nap(28, 3))[..., None]
+        Fe.rgb *= (1 + 0.02 * nap(9, 1) + 0.05 * nap(28, 3))[..., None]
         im = Image.new('L', (Fe.W, Fe.H), 0); dr = ImageDraw.Draw(im)
         for c, h in self.P.masses + self.L.masses:
             bout = [(a + OX * h, b + OY * h) for a, b in c]
@@ -264,11 +288,11 @@ class Rivoli:
             for _ in range(46): a, q = 2 * math.pi * r.rand(), 3.6 * e * math.sqrt(r.rand()); h = (4.5 + 5.0 * r.rand()) * e; u, v = Fe.px(X + q * math.cos(a) + OX * h, Y + q * math.sin(a) + OY * h); s = 0.35 + 0.75 * r.rand(); dr.ellipse([u - s * kx, v - s * ky, u + s * kx, v + s * ky], fill=255)
         Fe.ombre = np.maximum(Fe.ombre, np.asarray(im.filter(ImageFilter.GaussianBlur(1.2)), float) / 255 * 0.6)
         l = np.asarray(Image.fromarray((self.lum * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8)), float) / 255; Fe.ombre = np.where(gal, 0.66 * (1 - l), Fe.ombre)
-        Fe.rgb *= np.array([1.10, 1.09, 1.03]); Fe.ombre = np.round(np.clip(Fe.ombre, 0, 1) * 24) / 24; SR.enrobe_grenu_ici(Fe, ch, force=(0.1, 0.05))
+        Fe.rgb *= np.array([1.10, 1.09, 1.03]); Fe.ombre = np.round(np.clip(Fe.ombre, 0, 1) * 24) / 24; SR.enrobe_grenu_ici(Fe, ch, force=(0.04, 0.018))
 
     def sol(self):
         m = Maille({'position': 3, 'normal': 3, 'uv': 2}); Fe = self.Fe; x0, x1, y0, y1 = self.cadre; Y = [y0, *[v for v in np.linspace(y0, y1, 5)[1:-1] if abs(v - Fe.pli) > 5], Fe.pli, y1]; Y = sorted(Y)
-        for a, b in zip(Y, Y[1:]): Fe.cote = 1 if (a + b) / 2 > Fe.pli else 0; m.face([(x0, a, 0), (x1, a, 0), (x1, b, 0), (x0, b, 0)], (0, 0, 1), uv=[Fe.uv(x0, a), Fe.uv(x1, a), Fe.uv(x1, b), Fe.uv(x0, b)])
+        for a, b in zip(Y, Y[1:]): Fe.cote = 1 if (a + b) / 2 > Fe.pli else 0; h = MO.TREMIE; trou = [] if self.ouest else [[(h[0], h[1]), (h[2], h[1]), (h[2], h[3]), (h[0], h[3])]]; sol_perce(m, Fe.uv, [x0, x1], ((a, b),), trou)
         for p in self.dalles:
             for k in (0, 1):
                 q = couper(couper(couper(p, Fe.pli, k), y0, 1), y1, 0)
@@ -292,14 +316,18 @@ class Rivoli:
             if self.ouest and y < -424 and x < 21.4 + (-424 - y) * 0.3 + 3: continue
             h = H(x, y); e = 0.78 + 0.22 * h; self.arbres += [x, SLAB_H, -y, h * 6.283, e]; self.troncs.append((x, y, e))
         for y in np.arange(deb + 2, fin, 7.3): h = H(37, y); self.arbres_loin += [36.0 + 2.0 * h, 0.0, -float(y), h * 6.283, 0.85 + 0.25 * h]
-        for a in np.arange(deb - 13, fin, 60.0): b = min(fin, a + 60.0); G.bande((FOND_S - 0.2, float(a)), (FOND_S - 0.2, float(b)), 0, 9.5, 'lisiere', [0.55, 0.58, 0.46], (-1, 0, 0), u0=float(a) % 20); G.bande((33.6, float(a)), (33.6, float(b)), 0, 1.5, 'haie', [0.72, 0.74, 0.58], (-1, 0, 0), u0=float(a) % 12)
+        # T504 : les 60 premiers mètres restent sous le mur du jardin ; de la place, la toile de fond s'y voyait par la tranche
+        for a in np.arange(deb - 13, fin, 60.0): b = min(fin, a + 60.0); G.bande((FOND_S - 0.2, float(a)), (FOND_S - 0.2, float(b)), 0, 4.4 if self.ouest and a < deb else 9.5, 'lisiere', [0.55, 0.58, 0.46], (-1, 0, 0), u0=float(a) % 20); G.bande((33.6, float(a)), (33.6, float(b)), 0, 1.5, 'haie', [0.72, 0.74, 0.58], (-1, 0, 0), u0=float(a) % 12); self.fond_vert(F, FOND_S, float(a), float(b), 3.6 if self.ouest and a < deb else 6.5)
 
     def mobilier(self):
         F = self.F; P = [tuple(e['p']) for e in self.d['lampes'] if 'p' in e and 1.5 < e['p'][0] < 24 and self.y0 + 4 < e['p'][1] < self.y1 - 4]
         for x, y in P:
-            if not self.ouest and y < -2 or self.ouest and y > -2 or not self.ouest and y > 457 and x > 19: continue
+            if any(abs(y - p[1]) < 2.8 for p in MO.FER) and x > 17 or not self.ouest and y < -2 or self.ouest and y > -2 or not self.ouest and y > 457 and x > 19: continue
             x = min(max(x, 18.2), 19.0) if x > 15 and not (self.ouest and y < -422) else x; self.lampes.append((x, y)); self.solide(x, y, 0.28, 0.28, 'zone-reverbere', 5.6); self.ombres.append(('b', x, y, 0.08, 0.08, 5.2, 0.5))
         for x, y, h, F_ in self.P.piles: self.solide(x, y, h, RU.PILE / 2, 'zone-pilier', RU.ZC, *F_.t)
+        [MO.arret(self, *p) for p in MO.ARRETS[self.nom]]; [MO.lettres(self, 4.1, p[1] + 6) for p in MO.ARRETS[self.nom]]; [MO.metro(self, *p) for p in MO.FER if not self.ouest]
+        if self.ouest: MO.balustrade(self, 2.3, -468.2, -456.2)
+        if self.ouest: MO.velos(self, -4.0, -355.5, 6)     # à la bouche de la rue, dans l'aire : ses vélos se prennent (T504)
         # barrières au bout des rues de traverse
         b = lambda x, y0, y1: RA.barriere(Repere(F, x, 0, math.pi / 2), y0, y1, 0.0)
         for y0, y1 in self.rues: b(BARRIERES_RUE, y0, y1)
@@ -308,10 +336,9 @@ class Rivoli:
             for a, c, z0, z1, q in ((2.3, 1.45, 0.0, 0.32, (188, 180, 162)), (1.95, 1.12, 0.32, 0.6, PIERRE), (1.8, 0.98, 0.6, 0.85, PIERRE), (1.62, 0.82, 0.85, 2.5, PIERRE), (1.74, 0.94, 2.5, 2.66, PIERRE), (1.86, 1.05, 2.66, 2.86, (214, 207, 188)), (1.66, 0.84, 2.86, 3.0, PIERRE)): F.bloc(x - a, y - c, x + a, y + c, z0 + SLAB_H, z1 + SLAB_H, q)
             for s in (-1, 1): F.bloc(x - 1.2, y + s * 0.84 - 0.02, x + 1.2, y + s * 0.84 + 0.02, 1.2, 2.3, (190, 178, 152), 'sn')
             self.solide(x, y, 2.3, 1.45, 'zone-socle', 5.0); self.ombres.append(('b', x, y, 1.7, 0.7, 5.4, 0.6)); self.ombres.append(('b', x, y, 2.0, 1.1, 3.0, 0.62))
-            b(24.95, 203.4, 241.9); b(24.96, 215.0, 235.0)
-            # l'avenue descend sous la terrasse : murs de la trémie et bouche sombre au fond
-            for y0, y1, x in ((203.6, 214.6, 38.0), (224.4, 225.6, 38.0), (235.6, 242.0, 38.0)): F.bloc(x, y0, 40.5, y1, 0, 3.4, PIERRE, 'ohsn')
-            F.plan([(40.4, 214.6, 0), (40.4, 235.6, 0), (40.4, 235.6, 3.4), (40.4, 214.6, 3.4)], (46, 44, 42), (-1, 0, 0)); F.bloc(37.8, 203.4, 38.6, 242.2, 3.4, 3.7, (214, 207, 188), 'ohb'); F.bloc(38.0, 203.4, 38.5, 242.2, 3.7, 4.5, PIERRE, 'oh'); self.G.bande((43.5, 200.0), (43.5, 246.0), 1.5, 9.5, 'lisiere', [0.55, 0.58, 0.46], (-1, 0, 0))
+            b(24.95, 203.4, 241.9); b(24.96, 215.0, 235.0); MO.tremie(self); MO.chaines(self, *JEANNE); a, c = self.regalia; MO.drapeaux(self, a, (3.5, 7.2, 10.8, 14.4, 18.0)); MO.fleurs(self, a, [2.4 + 3.6 * k for k in range(6)]); MO.fleurs(self, c, [2.4 + 3.57 * k for k in range(7)])
+            for y0, y1 in ((203.6, 217.0), (231.6, 242.0)): F.bloc(38.0, y0, 40.5, y1, 0, 3.4, PIERRE, 'hsn'); MO.pierre(self, (37.98, y1), (37.98, y0), 0.0, 3.4)
+            [(F.bloc(37.8, u, 38.6, v, 3.4, 3.7, (214, 207, 188), 'ohbsn'), F.bloc(38.0, u, 38.5, v, 3.7, 4.5, PIERRE, 'ohsn')) for u, v in ((203.4, 217.0), (231.6, 242.2))]; self.G.bande((43.5, 168.0), (43.5, 262.0), 0.0, 9.5, 'lisiere', [0.55, 0.58, 0.46], (-1, 0, 0)); self.fond_vert(F, 43.7, 168.0, 262.0)
             for k in range(6): self.arbres_loin += [40.8 + (k % 2), 0.0, -(205.5 + 6.8 * k), k * 2.1, 0.9 + 0.06 * (k % 3)]
 
     # --------------------------------------------------------------- aire
@@ -343,33 +370,44 @@ class Rivoli:
         if not self.ouest: RA.barriere(Repere(F, -29.0, 0, math.pi / 2), *self.rues_p, 0.0); RA.barriere(Repere(F, 0, 505.45, 0), 0.4, 21.0, 0.0); RA.barriere(Repere(F, 0, 505.45, 0), -4.3, -1.0, 0.0)
         self.peindre(); sol = self.sol(); mailles, textures, mats = SL.rendre_sol(nom, self.Fe, sol, self.aretes, self.traits); mats[0]['sel'] = self.st.get('sel', 1)
         m0 = -215.0 if self.ouest else 225.0
-        for base, mat, m, coupe in (('mur', 'z-rue', P.soleil, True), ('mur-dos', 'z-rue-dos', P.dos, True), ('mur-ombre', 'z-rue-ombre', P.ombre, False)):
+        for base, mat, m, coupe in (('mur', 'z-rue', P.soleil, True), ('mur-dos', 'z-rue-dos', P.dos, self.ouest), ('mur-ombre', 'z-rue-ombre', P.ombre, False)):
             for q, e in zip(('-ouest', '-est'), trancher(m, 'y', m0)) if coupe else (('', m),): mailles.append(dict(nom='%s-%s%s' % (nom, base, q), mat=mat, m=e))
         l = 'loin-rohan' if self.ouest else 'loin-rivoli'; mailles += [dict(nom=l, mat='z-rue', m=L.soleil), dict(nom=l + '-dos', mat='z-rue-dos', m=souder(L.dos, L.ombre)), dict(nom=l + '-fer', mat='z-ajoure', m=self.LG), dict(nom=l + '-sol', mat='vcFlat', m=self.LF)]
         mailles.append(dict(nom=nom + '-grille', mat='z-ajoure', m=self.G))
         textures += AR.textures() + [dict(nom='atlas', l=1024, h=H_AT, c=0, data=atlas(), rep=1, aniso=4, srgb=1, type='image/webp')]; mats += RU.mats() + [dict(nom='z-ajoure', base='ajoure', tex={'map': 'atlas'})]
+        a, b, c = self.BO.rendre(nom); mailles += a; textures += b; mats += c
         mailles += [dict(nom=nom + '-pierre', mat='vcFlat', m=F)]
-        mailles += [modele('candelabre', 'vcFlat-efface', candelabre), modele('candelabre-loin', 'vcFlat-efface', lambda m: candelabre(m, True)), modele('lanterne', 'vcFlat', lanterne), modele('lanterne-loin', 'vcFlat', lambda m: lanterne(m, True))]
+        mailles += [modele('candelabre', 'vcFlat-efface', MO.candelabre), modele('candelabre-loin', 'vcFlat-efface', lambda m: MO.candelabre(m, True)), modele('lanterne', 'vcFlat', lanterne), modele('lanterne-loin', 'vcFlat', lambda m: lanterne(m, True))]
         lan = [v for x, y, _ in P.lanternes + L.lanternes for v in (x, RU.ZI + RU.R, -y, 0.0, 1.0)]
         copies = [dict(nom='i-candelabre', modele='candelabre', mat='vcFlat-efface', niveaux=[['candelabre-loin', 22]], poses=[v for x, y in self.lampes for v in (x, SLAB_H, -y, 0.0, 1.0)]), dict(nom='i-lanterne', modele='lanterne', mat='vcFlat', niveaux=[['lanterne-loin', 14], ['', 95]], poses=lan)]
-        if self.arbres: copies += [dict(nom='arbres-pres', modele='arbre', poses=self.arbres), dict(nom='arbres-fond', modele='arbre-loin', poses=self.arbres_loin)]
+        if self.arbres: copies += [dict(nom='arbres-pres', modele='arbre', poses=self.arbres), dict(nom='arbres-fond', modele='arbre-loin', poses=self.arbres_loin), dict(nom=l + '-arbres', modele='arbre-loin', poses=self.arbres_voisin)]
         if not self.ouest: mailles += [JE.modele('jeanne', 1), JE.modele('jeanne-loin', 0)]; copies.append(dict(nom='i-jeanne', modele='jeanne', mat='vcMetal', niveaux=[['jeanne-loin', 26]], poses=[JEANNE[0], 3.0 + SLAB_H, -JEANNE[1], 0.0, 1.12]))
         for e in mailles:
-            if not e.get('modele'): rl.maille(e['m'])
+            if e.get('modele'): continue
+            nu = 'normal' not in e['m'].a                                      # le verre des vitrines n'a pas de normale
+            if nu: e['m'].a['normal'] = [0.0] * len(e['m'].a['position'])
+            rl.maille(e['m'])
+            if nu: e['m'].a.pop('normal')
         for c in copies: c['poses'] = [round(v, 3) for v in rl.poses(c['poses'])]
         M = lambda: ReliefRenvoi(self.O, (1, 1, 1), (2.0, 1.75, 1.45), 0.4); B = M(); RA.barriere(Repere(B, 0, 0.45 if self.ouest else -3.65, 0), -5.6, 20.7, 0.0); rl.maille(B); mailles.append(dict(nom='porte-rohan' if self.ouest else 'porte', mat='vcFlat', m=B))
-        if not self.ouest:                                                     # porte du Louvre : une barrière au bout de chaque passage, et la cour devinée derrière
-            B = M(); V = RU.Rue(self.O)
+        potelets = []
+        if not self.ouest:                                                     # porte du Louvre : une barrière au bout de chaque passage ; le sol de la cour commence là (T504)
+            B = M()
             for u, r in PASSAGES: x, y = LOUVRE.jeu(u, BOUT_LOUVRE - 3.15); RA.barriere(Repere(B, x, y, LOUVRE.a), -r, r, 0.0)
-            G = RU.Pan(LOUVRE.jeu(-92, BOUT_LOUVRE - 9), LOUVRE.jeu(-124, BOUT_LOUVRE - 9)); G.n = (-math.sin(LOUVRE.a), math.cos(LOUVRE.a)); [V.pan(G, i * 8, 0, i * 8 + 8, 9, 0, 'dehors', lum='ombre') for i in range(4)]; mailles += [dict(nom='porte-louvre', mat='vcFlat', m=B), dict(nom='loin-louvre', mat='z-rue-ombre', m=V.ombre)]
+            q = VL.Baies(LOUVRE, BOUT_LOUVRE, [(u, r + 0.3) for u, r in PASSAGES], -1); mailles.append(dict(nom='porte-louvre', mat='vcFlat', m=B)); mailles[0]['m'] = VL.Baies(LOUVRE, BOUT_LOUVRE, PASSAGES, -1).percer(mailles[0]['m'], 16.0, -0.18)
+            # les arches (3,2 à 3,9 m) ne laissent pas passer les voitures : un potelet devant chacune le montre (T504)
+            B = M(); potelets = [LOUVRE.jeu(u, BOUT_LOUVRE + 2.2) for u, _ in PASSAGES]; e = next(e for e in mailles if e['nom'] == 'rohan-pierre')
+            for x, y in potelets: B.prisme(x, y, 0.075, 0.075, SLAB_H, SLAB_H + 0.95, 8, (52, 56, 54)); B.prisme(x, y, 0.1, 0.0, SLAB_H + 0.95, SLAB_H + 1.08, 8, (196, 190, 174))
+            e['m'] = souder(e['m'], B)
         mailles = [e for e in mailles if e['m'].tri()]
         for e in mailles:
             e['plans'] = 1; pas = {'position': 256, 'normal': 64, 'uv': 4096, 'color': 256} if e['mat'] != 'vcMetal' else {'position': 256, 'normal': 64, 'color': 256}
             for k, v in e['m'].a.items():
                 if k in pas: e['m'].a[k] = (np.round(np.asarray(v) * pas[k]) / pas[k]).tolist()
+        if not self.ouest: VL.par_les_guichets(mailles, textures, mats, 'louvre', 'loin-louvre', q, 8.0, 6.6, (-26, -0.2, 26, 70), 'z-palais-dos', {'vcFlat': (196, 186, 164)}, 5, 30, sans=('louvre-eau', 'louvre-verre', 'louvre-chassis', 'louvre-ossature', 'louvre-jets', 'louvre-haies'), fond=300.0)
         aire = [rl.boite([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2, (b[3] - b[1]) / 2, *b[4:]]) for b in aire] + ([] if self.ouest else self.louvre); j = rl.jeu; tr = [[[round(v, 2) for v in j(*p)] for p in d] for d in self.dalles]
-        vie = {'gens': [], 'garees': [[round(v, 3) for v in j(x, y)] + [round((h + rl.a + math.pi) % (2 * math.pi) - math.pi, 4), *r] for x, y, h, *r in self.garees()], 'mobilier': [], 'pelouses': []}; self.catalogue(aire)
-        return {'aire': aire, 'solides': [rl.solide(s) for s in self.solides], 'trottoirs': tr}, vie, mailles, textures, mats, {'arcades': len(P.lanternes), 'lampadaires': len(self.lampes), 'arbres': len(self.troncs), 'solides': len(self.solides)}, copies
+        vie = {'gens': [], 'garees': [[round(v, 3) for v in j(x, y)] + [round((h + rl.a + math.pi) % (2 * math.pi) - math.pi, 4), *r] for x, y, h, *r in self.garees()], 'mobilier': [], 'pelouses': [], 'velos': [[*(round(v, 2) for v in rl.jeu(x, y)), round(h + rl.a, 2)] for x, y, h in self.velos]}; self.catalogue(aire)
+        return {'aire': aire, 'solides': [rl.solide(s) for s in self.solides] + [dict(x=round(x, 2), y=round(y, 2), hw=0.1, hh=0.1, tag='zone-potelet', z=1.1) for x, y in potelets], 'trottoirs': tr}, vie, mailles, textures, mats, {'arcades': len(P.lanternes), 'lampadaires': len(self.lampes), 'arbres': len(self.troncs), 'solides': len(self.solides)}, copies
 
     def catalogue(self, aire):
         import fiches

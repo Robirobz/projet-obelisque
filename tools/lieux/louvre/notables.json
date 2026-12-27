@@ -9,7 +9,7 @@
   {"nom": "Les hommes illustres de la terrasse", "x": 1190, "y": 80, "rang": 2, "etat": "fait", "piece": "tools/lieux/commun/hommes_illustres.json nom", "traits": ["file de statues debout sur la terrasse des arcades", "costumes d'époque", "quatre figures répétées en jeu : 76 places sur 86, pas les vraies statues"], "sources": ["docs/details-louvre-sculptures.md"]},
   {"nom": "Frontons et cariatides des pavillons de la cour Napoléon", "x": 1190, "y": -60, "rang": 2, "etat": "à faire", "tache": "B870", "traits": ["grands reliefs dans les frontons", "cariatides par paires au dernier étage", "trophées autour des baies"], "cout": "dessinés, pas copiés des vrais ; ailes de la place sans reliefs : textures, 0 triangle, 0 appel (1 appel de libre)", "sources": ["docs/details-louvre-sculptures.md"]},
   {"osm": "r7515426", "nom": "Musée du Louvre", "x": 1140, "y": 7, "rang": 3, "etat": "rien de particulier", "raison": "le musée est le palais lui-même, compté une fois à « Palais du Louvre »"},
-  {"osm": "w446633231", "nom": "Café Richelieu", "x": 1185, "y": 87, "rang": 3, "etat": "pas visible", "raison": "café à l'intérieur du musée, derrière les arcades de l'aile Richelieu"},
+  {"osm": "w446633231", "nom": "café", "x": 1185, "y": 87, "rang": 3, "etat": "pas visible", "raison": "café à l'intérieur du musée, derrière les arcades de l'aile Richelieu"},
   {"osm": "r2354933", "nom": "Jardin de l'Infante", "x": 1361, "y": -64, "rang": 3, "etat": "pas visible", "raison": "au pied de la façade du quai, de l'autre côté du palais : aucune cour du lieu ne le voit"},
   {"osm": "w53814914", "nom": "Cour Puget", "x": 1219, "y": 126, "rang": 3, "etat": "pas visible", "raison": "cour couverte d'une verrière, à l'intérieur de l'aile Richelieu"}
  ]

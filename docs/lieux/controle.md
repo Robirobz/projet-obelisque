@@ -19,6 +19,6 @@ Un défaut vrai et accepté va dans `client/test/lieu/exceptions.mjs` (zone, rè
 
 T364 : `--court` écrit `<nom>-court.jpg`, cinq de ces vues sans la nuit (52 à 53 s mesurés) ; `--vue x,y,cap` (répétable, mètres et degrés, 0 = est, 90 = vers la Madeleine) écrit `<nom>-vues.jpg`, les vues demandées dans une seule sonde, et prévient si une pose n'est pas atteinte à pied. La sonde attend 20 images après chaque pose (à 6, le personnage était pris couché). `--neuf` (d'office pour un paquet v1) écrit `ATTENTION` au-dessus de 75 % d'un budget, sans échouer.
 
-`npm run check -- --lieu <nom>` (depuis `client/`) : le contrôle du lieu, les essais des zones (`vitest`, plus `<nom>.*` et les anciens du lieu), tsc et docs, en parallèle : 14 s (rue Royale), 20 s (Tuileries) sur 4 cœurs. `--fast` en entier une fois à la fin.
+`npm run check -- --lieu <nom> [<nom>…]` (depuis `client/` ; tous les noms donnés sont contrôlés, T506) : le contrôle du lieu, les essais des zones (`vitest`, plus `<nom>.*` et les anciens du lieu), tsc et docs, en parallèle : 14 s (rue Royale), 20 s (Tuileries) sur 4 cœurs. `--fast` en entier une fois à la fin.
 
 Limites : le dessin est échantillonné par cases de 25 cm, les faces transparentes comptent comme dessinées ; la caméra à pied n'a pas de collision (dos au mur elle passe dedans : compté, pas jugé, B712) ; rien ici ne juge l'aspect : regarder la planche.

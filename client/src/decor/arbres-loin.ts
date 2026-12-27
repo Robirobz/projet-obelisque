@@ -82,6 +82,9 @@ const BROUILLARD_CARTE = `#ifdef USE_FOG
  *  trouée (du feuillage à l'ombre, vu entre les feuilles). */
 export const ECRAN = { recul: 0.3, ombre: 0.42 } as const;
 const RECUL_CARTE = 0.4;
+/** T506 — le départ de tronc peint au bas de l'image (sous `sous`, m du modèle), que le vrai bois recouvre : près du joueur il est coupé. Un tronc entre la caméra
+ *  et le joueur s'efface (`efface.ts`), pas ce bout-là : il restait en l'air, un bloc noir coupé droit. Entre `de` et `a` m, il revient sans saut. */
+export const MOIGNON = { sous: 4.3, de: 14, a: 22 } as const;
 /** T392 — dessous sombre et cime claire de chaque couronne, le jour (m) : la cime d'un arbre se détache sur le bas de celui de derrière. */
 export const RELIEF = { bas: 0.62, haut: 1.18, de: 5, a: 11, /** part gardée près du joueur, qui n'en voit que le dessous */ pres: 0.4 } as const;
 /** T233 — part de la lumière des lampadaires (`LUM.lampes`, la nuit) que prend une image : les arbres proches, qui la recevaient
@@ -187,6 +190,8 @@ varying vec3 vCG; varying vec3 vCD; varying vec3 vCC; varying vec3 vCB; varying 
 	vec2 hp = vec2( dot( aX, hsel ), dot( aY, hsel ) );
 	#ifdef OMBRE
 	  hp = mix( hp, vec2( 0.0, ${f(CADRE.cy)} ), ${f(COQUE.serre.part)} * smoothstep( ${f(COQUE.serre.de)}, ${f(COQUE.serre.a)}, hdj ) );
+	#else
+	  hp.y = max( hp.y, mix( ${f(MOIGNON.sous)}, 0.0, max( instanceMatrix[0].w, smoothstep( ${f(MOIGNON.de)}, ${f(MOIGNON.a)}, hdj ) ) ) );
 	#endif
 	#ifdef USE_MAP
 	  vMapUv = ( vec2( mod( hq, 2.0 ), floor( hq * 0.5 ) ) + ( hp - vec2( ${f(CADRE.x0)}, ${f(CADRE.y0)} ) ) / ${f(CADRE.cote)} ) * 0.5;

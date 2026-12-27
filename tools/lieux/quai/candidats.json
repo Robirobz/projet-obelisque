@@ -10,6 +10,6 @@
   {"osm": "w63564092", "nom": "Fondation Charles de Gaulle", "genre": "classé", "x": 437, "y": -466, "dist": 273, "vu": "oui", "facade": 15, "rang": 2},
   {"osm": "r1020065", "nom": "Hôtel de Rochechouart", "genre": "classé", "x": 403, "y": -859, "dist": 631, "vu": "oui", "facade": 34, "rang": 2},
   {"osm": "w96156251", "nom": "Lion au serpent", "genre": "œuvre", "x": 245, "y": -149, "dist": 6, "vu": "non", "facade": 6, "rang": 3},
-  {"osm": "w63564054", "nom": "Galerie J. Kugel", "genre": "culture", "x": 207, "y": -376, "dist": 170, "vu": "oui", "facade": 22, "rang": 3}
+  {"osm": "w63564054", "nom": "boutique", "genre": "culture", "x": 207, "y": -376, "dist": 170, "vu": "oui", "facade": 22, "rang": 3}
  ]
 }

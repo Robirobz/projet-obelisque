@@ -187,9 +187,9 @@ class Devanture(GM.Front):
 
 
 class Boutiques:
-    """Tous les commerces d'un lieu : la feuille qu'ils partagent, puis chacun posé sur le front qui le porte."""
-    def __init__(self, V, O, liste, passage=False, arcades=(), plus={}):
-        self.liste = [tuple(q) for q in liste if len(q) == 4]; self.places = [tuple(q) for q in liste if len(q) == 3]; self.tables, self.etals = [], []; self.V = V; self.E = {g: GM.Etal(V, O) for g in (-1, 1)}; self.E[1].verre = self.E[-1].verre; T = dict(plus); toutes = PV.pieces()
+    """Tous les commerces d'un lieu : la feuille qu'ils partagent, puis chacun posé sur le front qui le porte. `plus` : {nom: (image, 1, 1, None)}, d'autres images de la feuille."""
+    def __init__(self, V, O, liste, passage=False, arcades=(), plus=None):
+        self.liste = [tuple(q) for q in liste if len(q) == 4]; self.places = [tuple(q) for q in liste if len(q) == 3]; self.tables, self.etals = [], []; self.V = V; self.E = {g: GM.Etal(V, O) for g in (-1, 1)}; self.E[1].verre = self.E[-1].verre; T = dict(plus or {}); toutes = PV.pieces()
         for a, b, cle in [q[1:] for q in self.liste] + [(0.0, L, cle) for _, L, cle in self.places] + [(0.0, 3.5, cle) for cle in arcades]:
             q = BOUTIQUES[cle]; fond, _, _, P = garnir(q)
             for n in [fond, *P, *(('f-mosaique', 'f-mer') if q['faste'] else ())] if cle not in arcades else (): T[n] = toutes[n]

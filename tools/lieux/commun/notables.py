@@ -53,6 +53,21 @@ def genre(t):
     return None
 
 
+METIERS = {'restaurant': 'restaurant', 'cafe': 'café', 'bar': 'bar', 'fast_food': 'restauration rapide', 'bank': 'banque', 'pharmacy': 'pharmacie', 'books': 'librairie', 'department_store': 'grand magasin', 'mall': 'galerie marchande', 'antiques': 'antiquaire',
+           'hotel': 'hôtel', 'gallery': 'galerie', 'newspaper': 'journal'}
+
+
+def commerce(t):
+    """Son métier si c'est un commerce, None sinon. Le vrai nom d'un commerce ne va que dans les documents (docs/lieux/enseignes.md, T506) : ici, son métier et son adresse."""
+    v = t.get('shop') or t.get('amenity') if t.get('shop') or t.get('amenity') in METIERS else t.get('tourism') if t.get('tourism') in METIERS else t.get('office') if t.get('office') in METIERS else None
+    return v and METIERS.get(v, 'boutique')
+
+
+def nom_de(t, g):
+    m = commerce(t); ou = ' '.join(filter(None, (t.get('addr:housenumber'), t.get('addr:street'))))
+    return m + (', ' + ou if ou else '') if m else t.get('name') or g
+
+
 def sources(nom):
     return sorted(glob.glob(os.path.join(DATA, 'concorde-*.osm'))) + [os.path.join(DATA, n + '.osm') for n in VOISINS['concorde']] if nom == 'concorde' else [os.path.join(DATA, F.fiches()[nom]['paquet'].get('releve_de', nom) + '.osm')]
 
@@ -185,16 +200,16 @@ def candidats(nom):
         vu = 'oui' if m >= (0 if len(forme) < 3 else 8 if k in murs else 1) and m > 0 else 'non'
         if vu == 'non' and d > PRES: continue
         l.sort(key=lambda o: (rang(o[2], o[1], d, vu, m), -sum(w in o[1] for w in ('wikidata', 'heritage', 'ref:mhs', 'building')), o[2] == 'hôtel', o[0]))
-        noms = list(dict.fromkeys(o[1].get('name') for o in l if o[1].get('name'))); ref, t, g = l[0][:3]
-        o = {'osm': ref, 'nom': t.get('name') or g, 'genre': g, 'x': round(c[0]), 'y': round(c[1]), 'dist': round(d), 'vu': vu, 'facade': round(m), 'rang': rang(g, t, d, vu, m)}
+        noms = list(dict.fromkeys(o[1].get('name') for o in l if o[1].get('name') and not commerce(o[1]))); ref, t, g = l[0][:3]
+        o = {'osm': ref, 'nom': nom_de(t, g), 'genre': g, 'x': round(c[0]), 'y': round(c[1]), 'dist': round(d), 'vu': vu, 'facade': round(m), 'rang': rang(g, t, d, vu, m)}
         aussi = [n for n in noms if n != o['nom']]
         if aussi: o['aussi'] = aussi[:4]
         out.append(o)
     # deux moitiés d'un même édifice (même nom ou même Wikidata) : la plus visible
-    par = {}
+    par = {}; vrai = lambda o: objets[o['osm']][0].get('name') or o['genre']       # `nom` d'un commerce n'est que son métier : deux hôtels ne sont pas le même
     for o in sorted(out, key=lambda o: (o['nom'] == o['genre'], o['rang'], -o['facade'], o['osm'])):
-        cle = objets[o['osm']][0].get('wikidata') or o['nom']
-        meme = next((v for v in par.values() if v['nom'] == o['nom'] and o['nom'] != o['genre'] and math.dist((v['x'], v['y']), (o['x'], o['y'])) < 150), None)
+        cle = objets[o['osm']][0].get('wikidata') or vrai(o)
+        meme = next((v for v in par.values() if vrai(v) == vrai(o) and o['nom'] != o['genre'] and math.dist((v['x'], v['y']), (o['x'], o['y'])) < 150), None)
         # un sol, un enclos ou un corps sans nom du même édifice
         if o['nom'] == o['genre']: meme = next((v for v in par.values() if v['genre'] == o['genre'] and math.dist((v['x'], v['y']), (o['x'], o['y'])) < 40), None)
         if cle not in par and not meme: par[cle] = o

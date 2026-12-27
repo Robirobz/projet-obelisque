@@ -12,7 +12,7 @@ import { CHOC_V } from '@shared/explosion';
 import { COTES, partPermise, surBarriere } from '@shared/portes';
 import { fermerZone, LANES, ouvrirZone, staticGap } from '@shared/world';
 import { GENS } from '@shared/comportements/enfants';
-import { boiteAire, nomPaquet, PARENT, ZONES } from '@shared/zones';
+import { boiteAire, nomPaquet, PORTES, ZONES } from '@shared/zones';
 import { chemin, REGLES } from '../src/zones/cycle';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
 import { brancher, DT, H, poser, rouler } from './t550-conduite.mjs';
@@ -37,7 +37,7 @@ describe('aux portes ouest, Madeleine, Tronchet et Havre, dans les deux sens', (
 describe('devant une barrière fermée', () => {
   beforeAll(() => poser(-60, -100, 0, 0, []));   // tout fermé
   const approcher = (k, cote, v, c, retenue) => {
-    const p = COTES[k][cote], ici = cote ? k : PARENT[k];
+    const p = COTES[k][cote], ici = cote ? PORTES[k].b : PORTES[k].a;
     if (ici >= 0) ouvrirZone({ nom: 'essai', aire: ZONES[ici].aire.map(boiteAire), solides: [], trottoirs: [] }, -2);
     const s = makeCar(p.x - p.nx * 36, p.y - p.ny * 36, Math.atan2(p.ny, p.nx), c === MOTO_CAR); s.vx = p.nx * v; s.vy = p.ny * v;
     let pire = 0;
@@ -51,11 +51,11 @@ describe('devant une barrière fermée', () => {
   };
   it('à chaque porte du catalogue, des deux côtés, accélérateur à fond : elle la touche au pas, sans choc compté', () => {
     let n = 0;
-    COTES.forEach((c, k) => { if (!ZONES[k].pietons) c.forEach((p, cote) => { if (!p) return;
+    COTES.forEach((c, k) => { if (!ZONES[PORTES[k].b].pietons) c.forEach((p, cote) => { if (!p) return;
       for (const [v, conf] of [[8, DEFAULT_CAR], [14, DEFAULT_CAR], [28, DEFAULT_CAR]]) {
-        const r = approcher(k, cote, v, conf, true); n++; expect(r.pire, `${ZONES[k].nom} ${cote} à ${v}`).toBeLessThan(CHOC_V); expect(Math.abs(r.reste), `${ZONES[k].nom} ${cote}`).toBeLessThan(0.6);
+        const r = approcher(k, cote, v, conf, true); n++; expect(r.pire, `${ZONES[PORTES[k].b].nom} ${cote} à ${v}`).toBeLessThan(CHOC_V); expect(Math.abs(r.reste), `${ZONES[PORTES[k].b].nom} ${cote}`).toBeLessThan(0.6);
       }
-      expect(approcher(k, cote, 28, DEFAULT_CAR, false).pire, `témoin ${ZONES[k].nom}`).toBeGreaterThan(20);   // sans le frein
+      expect(approcher(k, cote, 28, DEFAULT_CAR, false).pire, `témoin ${ZONES[PORTES[k].b].nom}`).toBeGreaterThan(20);   // sans le frein
     }); });
     expect(n).toBeGreaterThanOrEqual(27);
   });

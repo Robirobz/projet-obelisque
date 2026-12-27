@@ -2,7 +2,7 @@
   "//": "Place du Carrousel et cour Napoléon (T497, docs/details-louvre.md). Dessiné dans le repère du palais, tourné de 5 degrés : origine au centre de la grande pyramide, x vers le pavillon de l'Horloge, y vers la rue de Rivoli (constructeur `louvre`).",
   "rang": 9,
   "paquet": {
-    "version": 4,
+    "version": 5,
     "constructeur": "louvre",
     "releve": {
       "bbox": [
@@ -411,7 +411,11 @@
       "zone-carrousel-loin-louvre-eau",
       "zone-carrousel-loin-louvre-verre",
       "zone-carrousel-loin-louvre-chassis",
-      "zone-carrousel-loin-louvre-sol"
+      "zone-carrousel-loin-louvre-sol",
+      "zone-rohan-loin-louvre-palais-dos",
+      "zone-rohan-loin-louvre-sol",
+      "zone-galerie-loin-louvre-palais",
+      "zone-galerie-loin-louvre-sol"
     ],
     "voile": [
       {

@@ -141,6 +141,15 @@ export function placer(noms: readonly Nom[], v: Vue, large: (n: Nom) => number, 
         const m = i && i !== a ? i + [0.4, 0.6, 0.8].filter(t => !loin(x + dx * t, y + dy * t, 0, traits)).length * 24 : i ? -1 : -2;
         if (m < mieux) { mieux = m; s = i; X = dx; Y = dy; }
       }
+      // T504 : les noms ont tout pris autour ; le rond va au plus près hors de ma flèche et des autres ronds, et le nom qu'il couvrirait s'efface
+      if (mieux === Infinity) {
+        for (let i = 0; i < 81; i++) {
+          const r = i && 17 + 9 * Math.ceil(i / 16), dx = r * Math.cos(i * Math.PI / 8), dy = r * Math.sin(i * Math.PI / 8);
+          if (loin(x + dx, y + dy, ROND + (i === a ? 1 : 4)) && (i === a ? -1 : i) < mieux) { mieux = i === a ? -1 : i; s = i; X = dx; Y = dy; }
+        }
+        const u = x + X, v = y + Y;
+        for (let j = out.length - 1; j >= 0; j--) { const p = out[j], h = corps(p.nom) * 0.62; if (!p.r && u + ROND > p.x && u - ROND < p.x + p.w && v + ROND > p.y - h && v - ROND < p.y + h) out.splice(j, 1); }
+      }
       const r: Pt = [x + X, y + Y]; ronds.push([...r, ROND + 1]); prendre(...r, ROND - 2);
       for (const t of [0, 0.2, 0.4, 0.6, 0.8, 1]) traits.push([x + X * t, y + Y * t, 6]);
       return [nom, s, r];

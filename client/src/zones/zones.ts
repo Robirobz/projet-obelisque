@@ -505,6 +505,7 @@ export function pasZones(t: number, x: number, y: number, vx: number, vy: number
       if (a.arret > REGLES.ARRET || a.duree > REGLES.LONG) { rater(a, `rien reçu ni décodé depuis ${a.arret.toFixed(0)} s, essai de ${a.duree.toFixed(0)} s`); E.paquet = a.etatPaquet; }
     }
     const o = avancer(cycle, cat, E);
+    if (E.ceder && enChaine(k) && (o === 'abandonner' || o === 'liberer')) { cedee = k; cedeeA = t; }
     if (o === 'charger') { prise ??= a; a.etatPaquet = 'attente'; a.raison = ''; a.arret = a.duree = a.recu = 0; a.absente = false; const essai = ++a.essai; recuperer(a, essai).catch(err => { if (a.essai === essai) rater(a, String((err as Error)?.message ?? err)); }); }
     else if (o === 'abandonner') { if (cycle.etat !== 'echec') a.raison = 'abandonné'; liberer(a); }
     else if (o === 'ouvrir') { if (!enChaine(k)) { montrer(a, true); ouvrirZone(a.paquet!.sim, cat.porte); a.inscrite = true; } if (a.mes) a.mes.total = performance.now() - a.t0; }
@@ -526,10 +527,15 @@ function libre(k: number, mobiles: number): boolean {
 /** T441 : la zone k charge encore alors que mon joueur va vers une autre porte, fermée et plus proche (MARGE_CEDE m de marge : entre deux
  *  portes, rien ne bat). Rien d'elle n'est dessiné : elle s'arrête sans que rien ne se voie. */
 const MARGE_CEDE = 10;
+/** T506 : une zone qui vient de céder sa place à une autre ne la lui reprend pas avant REPENTIR s, sauf à BARRIERE m de sa porte : dans la cour du Louvre, courir en
+ *  rond changeait de porte voulue à chaque demi-tour, et deux paquets se chargeaient et s'abandonnaient tour à tour. */
+const REPENTIR = 15, BARRIERE = 40;
+let cedee = -1, cedeeA = 0;
+const tropTot = (j: number) => j === cedee && E.t - cedeeA < REPENTIR && loinLien(j) > BARRIERE;
 function depassee(k: number, niveau: number, peutCharger: boolean): boolean {
   if (k === ici) return false;
   const loin = resteA(k);
-  for (let j = 0; j < zones.length; j++) if (j !== k && (enChaine(k) || NIVEAU[j] <= 1) && demandee(j, niveau, peutCharger) && resteA(j) < loin - MARGE_CEDE) return true;
+  for (let j = 0; j < zones.length; j++) if (j !== k && (enChaine(k) || NIVEAU[j] <= 1) && demandee(j, niveau, peutCharger) && resteA(j) < loin - MARGE_CEDE && !tropTot(j)) return true;
   return false;
 }
 /** Le reste du chemin jusqu'à la porte de la zone k. */
@@ -540,13 +546,14 @@ function demandee(k: number, niveau: number, peutCharger: boolean): boolean {
   situer(k);
   return !!(E.retour || (peutCharger && b.cycle.echecs < REGLES.ECHECS && niveau >= b.cat.proto)) && approche(b.cat, E);
 }
-/** T381 : la zone k, hors de vue, laisse la place : elle ne touche plus celle de mon joueur, ou il va vers une autre voisine. */
+/** T381 : la zone k, hors de vue, laisse la place : elle ne touche plus celle de mon joueur, ou il va vers une autre voisine. T506 : au repos, l'autre
+ *  doit être nettement plus près (MARGE_CEDE). */
 function relayee(k: number, niveau: number, peutCharger: boolean): boolean {
   if (!touche(k)) return true;
   for (let j = 0; j < zones.length; j++) {
     if (j === k || j === ici || !touche(j)) continue;
     const b = zones[j]; situer(j);
-    if (b.cycle.etat === 'repos' ? (E.retour || (peutCharger && b.cycle.echecs < REGLES.ECHECS && niveau >= b.cat.proto)) && approche(b.cat, E) : active(b) && loinLien(j) < loinLien(k) - 3) return true;
+    if (b.cycle.etat === 'repos' ? (E.retour || (peutCharger && b.cycle.echecs < REGLES.ECHECS && niveau >= b.cat.proto)) && approche(b.cat, E) && resteA(j) < resteA(k) - MARGE_CEDE && !tropTot(j) : active(b) && loinLien(j) < loinLien(k) - 3) return true;
   }
   return false;
 }

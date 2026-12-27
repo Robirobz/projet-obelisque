@@ -10,6 +10,6 @@
   {"osm": "w63564092", "nom": "Fondation Charles de Gaulle", "x": 437, "y": -466, "rang": 3, "etat": "rien de particulier", "raison": "immeuble de la rue de Solférino, en retrait de 120 m derrière le quai", "traits": [], "sources": ["OpenStreetMap"]},
   {"osm": "r1020065", "nom": "Hôtel de Rochechouart", "x": 403, "y": -859, "rang": 3, "etat": "pas visible", "raison": "à 630 m, derrière plusieurs rangs d'immeubles : la vue du calcul, à plat, ignore les hauteurs", "traits": [], "sources": ["OpenStreetMap"]},
   {"osm": "w96156251", "nom": "Lion au serpent", "x": 245, "y": -149, "rang": 3, "etat": "pas visible", "raison": "sur la terrasse du jardin, à 4 m au-dessus du quai, derrière le mur et la haie ; il est dans le lieu `tuileries`", "traits": [], "sources": ["OpenStreetMap"]},
-  {"osm": "w63564054", "nom": "Galerie J. Kugel", "x": 207, "y": -376, "rang": 3, "etat": "rien de particulier", "raison": "hôtel derrière les arbres du quai Anatole-France, à 170 m", "traits": [], "sources": ["OpenStreetMap"]}
+  {"osm": "w63564054", "nom": "boutique", "x": 207, "y": -376, "rang": 3, "etat": "rien de particulier", "raison": "hôtel derrière les arbres du quai Anatole-France, à 170 m", "traits": [], "sources": ["OpenStreetMap"]}
  ]
 }

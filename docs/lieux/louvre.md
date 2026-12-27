@@ -33,15 +33,16 @@ Lecture retenue : les vraies œuvres (pyramide, arc, chevaux, cavalier, statues)
 | T499 | Raccords : `carree` → `louvre` → `carrousel` → `tuileries` v20, `auFond`, **livraison 1** |
 | T500 | **Fait.** Moteur : portes en graphe (`liens`), chaîne sans murs (`sansPlace` ≥ 180), boucle d'essai. À déclarer et à dessiner par `louvre`, `rivoli`, `quai` et `carrousel` : `moteur.md`, « Gates as a graph » et « A chain without walls ». Limites : aucune vue de rendu, aucun vrai lieu n'a encore de lien |
 | T501 | **Fait, à relire.** `GATES` rangs 3 (105 ; 165,2) et 4 (105 ; -165,2), fermées tant qu'aucun lieu ne les déclare ; mur percé, chaussées, passages, barrières, rues derrière (Rivoli dans `rivoli-loin`, quai dans `quai-loin`) ; B844 corrigé. `rivoli` et `quai` : `porte: 3` et `porte: 4` ; `quai` remplace `quai-loin`. Limites : chaussée sud-est et passages supposés ; temps d'image et iPhone non vérifiés |
-| T502 | **Étape 1 à relire.** `rivoli` (de la place à la rue d'Alger) et `rohan` (jusqu'aux guichets), hors jeu, volumes, lumière, sol et façades : « État de la rue de Rivoli » |
-| T503 | **Étape 2 à relire.** `quai` (de la place à mi-terrasse du Bord de l'Eau) et `galerie` (jusqu'aux guichets du Carrousel), hors jeu, volumes, lumière, sol et façades : « État des quais » |
-| T504 | Raccords de la boucle, mesures, **livraison 2** |
+| T502 | **Étapes 1 et 2 à relire** (`review`). `rivoli` (de la place à la rue d'Alger) et `rohan` (jusqu'aux guichets), en jeu depuis T504 : volumes, commerces, palais, rue : « État de la rue de Rivoli ». Reste B876 |
+| T503 | **Étape 2 à relire.** `quai` (de la place à mi-terrasse du Bord de l'Eau) et `galerie` (jusqu'aux guichets du Carrousel), en jeu depuis T504 : volumes, lumière, sol et façades : « État des quais » |
+| T504 | **À relire.** Raccords de la boucle, mesures, **livraison 2** : « Livraison 2 » |
+| T506 | **À relire.** Passe de correction de la relecture 2 : « Correction de la relecture 2 » |
 
 T494 : fait (`t494.test.mjs`). Le serveur en ligne est à redéployer pour ouvrir les lieux du Louvre ; ils sont au niveau 8 (`ZONES_PROTO`), `champs` au 7, `augustin` au 6.
 
 ## Livraison 1, la chaîne ouverte (T499)
 
-`tuileries` v20 → `carrousel` v4 → `louvre` v4 → `carree` v4, sorties de `horsJeu` ; les guichets de Rohan et du Carrousel restent fermés. Proto 8 (7 est aux Champs-Élysées) : en ligne, fermé jusqu'au redéploiement du serveur. Règles : `moteur.md`, « What the first such chain needed ».
+`tuileries` v20 → `carrousel` v4 → `louvre` v4 → `carree` v4, sorties de `horsJeu` ; les guichets de Rohan et du Carrousel ouvrent en livraison 2. Proto 8 (7 est aux Champs-Élysées) : en ligne, fermé jusqu'au redéploiement du serveur. Règles : `moteur.md`, « What the first such chain needed ».
 
 - Paquets : `tuileries` 1 968 380 octets, 59 563 triangles au pire sur 60 000, 32 appels ; `carrousel` 2 086 736, 59 825, 40 ; `louvre` 1 703 240, 59 451, 40, textures 23,3 Mio sur 24 ; `carree` 1 411 352, 49 085, 22 (T505). **Il ne reste de place, en triangles ou en appels, que dans `carree`.**
 - Parcouru dans le jeu au clavier (flèches), du jardin à la cour Carrée et retour, un tour de huit caps à chaque porte : après les fusions de T501 et T550, 115 appels et 323 000 triangles au plus en marchant (x = 624), 114 et 288 000 à l'arrêt, vers l'ouest, jardin et place encore dessinés (150 et 350 000 permis) ; au-delà de x = 778, 63 appels et 130 000 au plus. Jamais arrêté ni déplacé ; aucune erreur de page.
@@ -51,7 +52,31 @@ T494 : fait (`t494.test.mjs`). Le serveur en ligne est à redéployer pour ouvri
 - Vers l'ouest (T505) : à 180 m de sa porte le jardin détaillé cède à ses propres bosquets taillés, à ses arbres de l'est et à une image de la grande roue et du grand huit (`repli-*`, `jardin` et `foire` de `vue_lointaine.py`) ; la foire suit `shared/foire*.ts` par `foire_loin.json`, que `t505-foire-loin.test.mjs` surveille.
 - Limites : la roue lointaine ne tourne pas ; le palais passe de son image au vrai à 140 m ; par le passage de l'Horloge on ne voit de la cour Carrée que son image jusqu'à 60 m ; nuit non regardée ; rien vu sur un iPhone.
 
-## État de `louvre` (T497, étape 2 : façades, sculptures, guichets, hall, vie ; hors jeu)
+## Livraison 2, la boucle (T504)
+
+Place → `rivoli` v4 → `rohan` v4 → `louvre` v5 → `galerie` v4 → `quai` v4 → place, dans les deux sens, et du jardin à la rue par la cour. Portes de la place au rang 3 et 4 de `GATES`, liens `louvre`-`rohan` et `louvre`-`galerie` au bout des guichets. Niveau serveur 8, inchangé.
+
+- **Vue porte fermée** : `loin-rohan` et `loin-galerie` (paquet `louvre`), `loin-louvre` (paquets `rohan` et `galerie`), découpés dans le paquet voisin par ce que l'on voit à travers les arches : `VL.par_les_guichets`, `VL.Baies` (`vue_lointaine.py`). Reconstruire les voisins d'abord, `louvre` ensuite.
+- **Place faite dans `louvre`** : une seule copie lointaine de toutes les statues (`statues-loin`, au cinquième, tirée à l'échelle 5). Il n'y reste rien : 40 appels, 59 828 triangles, 24,0 Mio.
+- **Voitures** : Rivoli, les quais et les guichets du Carrousel se roulent ; pas ceux de Rohan (arches de 3,2 à 3,9 m), un potelet devant chacune le montre. Les tranches de l'aire des quais se recouvrent de 2,2 m : à moins de 2 m, une voiture s'arrête entre deux, un piéton non.
+- **Attente** : dans la cour, le Carrousel ouvert occupe la seconde place et reste en vue ; `galerie` ne charge qu'à l'entrée des guichets du sud. Sa barrière tient alors 1,2 à 1,4 s (essai, paquet reçu en 0,3 s). Lever cela demande un troisième lieu en mémoire (B882).
+- Essai : `client/test/t504-boucle.test.mjs`.
+
+### Correction de la relecture 2 (T506)
+
+Paquets v4 : `quai` 843 764 octets, 17 510 triangles, 29 appels ; `galerie` 1 432 676, 46 064, 35 ; `rivoli` 1 053 064, 42 814, 33 ; `rohan` 1 315 296, 57 875 triangles sur 60 000, 37 appels sur 40. Chiffres exacts : `node test/lieu.mjs <nom>`.
+
+- **Image du voisin** (`loin-*`) : les arbres qu'on voit de la porte sont un lot à part (`loin-<voisin>-arbres`), cité par `remplace` et `repli` ; mêlés à `arbres-fond`, ils restaient dessinés par-dessus les vrais. Les rues de traverse y sont bouchées d'une façade à 1,5 m du front (`traverses`) : vues en enfilade elles montraient le ciel. Le jardin y a sa haie et sa lisière.
+- **Bouts est** : chaussée, trottoirs et fronts à plat jusqu'à y local 800 (`suite`, `rivoli.py`) et jusqu'à x = 1 420 (`quais.py`). **Un sol de paquet va jusqu'au fond visible, pas jusqu'à la barrière.**
+- **Feuillage découpé** : derrière une `haie` ou une `lisiere`, un plan vert sombre (`fond_vert`) ; sans lui, le ciel y fait des points blancs.
+- **Raccord de la place** (x = 105) : les dalles partent du blanc de la place et rejoignent leur ton en 16 m, une bande de granit et une pile de pierre séparent les deux appareils.
+- **Hôtel Saint-Florentin**, refait d'après deux photos de Panoramax (Ville de Paris, Licence Ouverte 2.0 ; vues seulement) : neuf travées, fenêtres basses grillées, garde-corps de fer, étage à balustres, avant-corps entre deux chaînes avec grand balcon sur consoles et frontons, balustrade, souches. Sur la rue de Mondovi, à plat : la caméra y passe dans l'immeuble, et des tableaux en relief restaient en l'air.
+- Péniches : bande claire à hublots, timonerie vitrée, mât, pavillon, taud. Depuis le trottoir, le parapet cache celles du quai nord ; on voit celles d'en face, à 150 m.
+- Le vrai nom d'un commerce n'est plus écrit par `notables.py` : métier et adresse seulement (`commerce`).
+- `louvre` (plein) garde ses images des voisins, découpées dans leurs v3.
+- Essais : `t506-devant`, `t506-chaine`, `t506-lieux-louvre`, `t506-lieux`.
+
+## État de `louvre` (T497, étape 2 : façades, sculptures, guichets, hall, vie)
 
 Construit par `tools/lieux/commun/louvre.py` (plan, sol, aires, pose, statues, visiteurs), `palais_louvre.py` (travées, ailes, pavillons, guichets), `atlas_louvre.py` (images en relief, 25 morceaux) et `pyramide_louvre.py` (verre, hall, bassins, jets). Repère (u, v) : pyramide au centre, tourné de 5°. Essai : `client/test/louvre.test.mjs`.
 
@@ -61,17 +86,22 @@ Construit par `tools/lieux/commun/louvre.py` (plan, sol, aires, pose, statues, v
 - Frontons des croisées tous triangulaires, comme sur les photos de la cour (et non alternés).
 - Reste : reliefs des frontons et cariatides dessinés, pas copiés des vrais ; candélabres un peu simples ; ailes de la place sans statues ni reliefs ; dehors des guichets peint ; pyramide inversée en cuvette de 40 cm (le sol du jeu n'a pas de trou) ; foule limitée à 150 passants par le moteur, loin de celle des photos ; nuit et temps d'image non regardés.
 
-## État de la rue de Rivoli (T502, étape 1 ; hors jeu)
+## État de la rue de Rivoli (T502, étape 2)
 
 `tools/lieux/commun/rivoli.py` (plan, sol, mobilier, aires : les deux lieux), `rue_arcades.py` (îlot à arcades, hôtel d'angle, aile du palais, guichets), `atlas_rivoli.py`, `jeanne.py`. Repère commun : (584,2 ; 187,89), cap -0,302° ; y vers l'est, x vers le jardin, 0 au nu des arcades. Essai : `t502.test.mjs`.
 
-- `rivoli` v1 : 982 328 octets, 33 684 triangles au pire, 30 appels, 17,9 Mio. `rohan` v1 : 1 170 856 octets, 44 681, 34 appels, 17,9 Mio (visés : 42 000 triangles et 26 appels : dépassés, sous les plafonds du contrôle).
+- `rivoli` v2 : 1 040 488 octets (766 061 compressés), 41 126 triangles au pire, 32 appels, 21,3 Mio. `rohan` v2 : 1 247 800 (920 491), 55 727, 35 appels, 21,5 Mio. Il reste à T504, dans `rohan`, 5 appels et 4 273 triangles. Étape 1 : 33 684 et 44 681 triangles, 30 et 34 appels, 17,9 Mio. Temps d'image non mesuré.
+- **Étape 2** : `galerie_rivoli.py` (commerces, portes, baies d'hôtel, bâches, travée par travée : `RANGS`), `mobilier_rivoli.py` (lampadaires à deux lanternes, métro, arrêts, vélos, trémie, drapeaux). Tableau : `../details-rivoli-commerces.md`. Essai : `t502-commerces.test.mjs`. Changer un commerce : sa ligne dans `C`, puis son tableau.
+- La devanture passe par `boutiques.py`, dont la feuille reçoit d'autres images (`plus`). Tout est à l'ombre de la galerie : une seule matière opaque et le verre, deux appels par lieu. L'enseigne est au fond ; de la rue c'est la **bâche en demi-lune** qui porte le nom.
+- L'aile du palais (`aile_rivoli`) est au relevé des photos : travées de 7,1 m, sans fronton. L'ancienne `aile` sert encore aux quais (T503).
+- La trémie de l'avenue est un vrai trou du sol (`sol_perce`) avec une rampe jusqu'à -5,7 m, derrière la barrière.
 - `rivoli-e…` serait pris pour une pièce de `rivoli` (préfixe `zone-rivoli-`) : le second lieu s'appelle `rohan`.
 - La rue du lointain est sortie de `lointain-ville` dans `rivoli-loin` (`lointain.ts`), au même plan et à la même corniche que les deux lieux, qui la remplacent.
 - Au raccord (T501, T504) : porte de `rivoli` au rang 3 de `GATES` ; `louvre` doit remplacer `zone-rohan-loin-louvre` et dessiner `porte-rohan` et `loin-rohan` au bout de ses guichets de Rohan ; exception `raccord` de `rohan` (dômes du Louvre lointain) ; `sansPlace` 0 à régler.
-- Supposés : hauteurs des façades, dessin des vitrines, tympans et frontons du palais. Simplifiés : bouche du souterrain Lemonnier peinte, rues de traverse fermées à 6 m, suite de la rue à plat au-delà de 20 m de la porte. Reste : terrasses et étals, kiosques, station, arrêts de bus, bas-reliefs et statues du palais, nuit.
+- Supposés : hauteurs des façades, dessins des vitrines, nom de quelques boutiques illisibles. Simplifiés : l'escalier du métro est peint (pas de creux), rues de traverse fermées à 6 m, suite de la rue à plat au-delà de 20 m de la porte.
+- **Reste (B876)** : colonne Vendôme au bout de Castiglione et façade de Saint-Roch (dessinées puis retirées : l'îlot du lointain ferme les deux rues vers 100 m et les cachait), nuit des vitrines à regarder. Pas de kiosque : aucun vu sur les photos. Pas d'abri de bus au nord : le trottoir n'a qu'un mètre.
 
-## État des quais (T503, étape 2, à relire ; hors jeu)
+## État des quais (T503, étape 2, à relire)
 
 `tools/lieux/commun/quais.py` (plan, sol, parapet, bouquinistes, aires : les deux lieux), `facade_quais.py` (terrasse, Grande Galerie, Flore, guichets, ponts, péniches), `rive_gauche.py` (Légion d'honneur, Orsay, Caisse des dépôts, quais Voltaire et Malaquais, Institut), `atlas_quais.py`, `figures_quais.py`. Plan écrit dans le repère du jeu. Essai : `t503.test.mjs`. Mesures : `PROGRESS.md`, T503 étape 2.
 

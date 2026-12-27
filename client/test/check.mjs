@@ -9,12 +9,13 @@
 // `--only=multi` lance le multijoueur à vrais navigateurs). --impact[=<réf>] : passe rapide + les étapes profondes que demandent les fichiers modifiés depuis <réf> (défaut
 // origin/main ; carte dans test/impact.mjs ; le rendu ou un fichier sans règle demande toute la passe profonde).
 // --vues : captures du banc chaud (qa/chaud/).
-// Options : --fast (tsc, vitest, build) · --only=a,b (toutes passes) · --profond · --impact[=réf] · --vues · --skip=a,b · --seq=nom[,nom] (anim) · --jobs=N (1 = à la suite) · --paquet (étapes d'actions avec les personnes du paquet T74)
-//           --lieu <nom> (T364 : le temps de faire un lieu, sous la minute : son contrôle, les essais des zones, tsc, docs ; `--fast` en entier une fois à la fin)
+// Options : --fast (tsc, vitest, build) · --lot=i/n (vitest : une part des fichiers, pour la CI) · --only=a,b (toutes passes) · --profond · --impact[=réf] · --vues · --skip=a,b · --seq=nom[,nom] (anim) · --jobs=N (1 = à la suite) · --paquet (étapes d'actions avec les personnes du paquet T74)
+//           --lieu <nom> [<nom>…] (T364 : le temps de faire un lieu, sous la minute : son contrôle, les essais des zones, tsc, docs ; `--fast` en entier une fois à la fin)
 //           --resume (même code exigé : commit, diff et fichiers non suivis identiques) · --keepGoing · --lockWait=<min> (défaut 45)
 // Ports : MULTI_PORT (multi, défaut 2599) ; HD_PORT (hd) vaut MULTI_PORT + 100 si MULTI_PORT est donné et HD_PORT non ; de même
 // PROCHES_PORT (proches) vaut MULTI_PORT + 200, T83_PORT (t83) MULTI_PORT + 300.
 // Liste des étapes : une ligne par étape ; `timed: true` = chronomètre des images ou un chargement (sous verrou, jamais en parallèle).
+import { lieuxDemandes } from './lieu/noms.mjs';
 import { spawn, spawnSync, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -36,7 +37,7 @@ const node = f => ['node', [`test/${f}.mjs`]];
 const deuxCorps = f => ['sh', ['-c', `node test/${f}.mjs && node --import ./test/avec-paquet.mjs test/${f}.mjs`]];
 const STEPS = [
   { name: 'tsc', cmd: ['npx', ['tsc', '--noEmit']], fast: true },
-  { name: 'vitest', cmd: ['npx', ['vitest', 'run', '--reporter=default', '--reporter=json', '--outputFile.json=../qa/.logs/vitest.json']], fast: true },
+  { name: 'vitest', cmd: ['npx', ['vitest', 'run', '--reporter=default', '--reporter=json', '--outputFile.json=../qa/.logs/vitest.json', ...(typeof opt.lot === 'string' ? [`--shard=${opt.lot}`] : [])]], fast: true },
   { name: 'build', cmd: ['npx', ['vite', 'build']], fast: true },
   { name: 'server', cmd: ['npm', ['run', 'build', '--prefix', '../server']], rapide: true },
   { name: 'chaud', cmd: ['node', ['test/chaud.mjs', ...(opt.vues ? ['--vues'] : [])]], rapide: true },   // T63 : banc chaud (accueil, préchauffage, hud, budgets)
@@ -113,15 +114,16 @@ const STEPS = [
   { name: 'docs', cmd: node('docs'), fast: true, rapide: true },   // T58 : PLAN « Next », carte des domaines, commentaires avaleurs, noms interdits
 ];
 for (const s of STEPS) if (s.fast) s.rapide = true;
-// T364 : la passe d'un lieu (`--lieu <nom>`, `--lieu=<nom>`, gardé pour --resume)
-const argLieu = process.argv.indexOf('--lieu');
-const lieu = typeof opt.lieu === 'string' ? opt.lieu : argLieu > 0 ? process.argv[argLieu + 1] : opt.resume ? readState()?.lieu : undefined;
-if (argLieu > 0 && !lieu) { console.error('--lieu attend le nom d\'un lieu (tools/lieux/<nom>/)'); process.exit(2); }
+// T364 : la passe d'un lieu, ou de plusieurs (T506) : `--lieu <nom> <nom>`, `--lieu=<nom>,<nom>`, gardés pour --resume
+let lieux = [];
+try { lieux = lieuxDemandes(process.argv.slice(2)); } catch (e) { console.error(e.message); process.exit(2); }
+if (!lieux.length && opt.resume) lieux = readState()?.lieux ?? [];
+const lieu = lieux.length > 0;
 // les essais anciens propres aux deux premiers lieux ; un nouveau lieu nomme les siens `<nom>*.test.*`
 const ESSAIS_LIEU = { royale: ['t260', 't271', 't282', 't284', 't302', 't556'], madeleine: ['t260', 't271', 't282', 't284', 't302', 't322', 't383', 't556'], tuileries: ['t285', 't287'], haussmann: ['t389', 't530', 't559'], opera: ['t452', 't530', 't551', 't559'] };
 if (lieu) STEPS.push(
-  { name: 'lieu', cmd: ['node', ['test/lieu.mjs', lieu]], lieu: true },
-  { name: 'zones', cmd: ['npx', ['vitest', 'run', 'zones', 'place-loin', 'camera-mur', 'vie-zones', 'assis', 'lieux', 'notables', 't286', 'relais', `${lieu}.`, ...(ESSAIS_LIEU[lieu] ?? [])]], lieu: true },
+  { name: 'lieu', cmd: ['node', ['test/lieu.mjs', ...lieux]], lieu: true },
+  { name: 'zones', cmd: ['npx', ['vitest', 'run', 'zones', 'place-loin', 'camera-mur', 'vie-zones', 'assis', 'lieux', 'notables', 't286', 'relais', ...lieux.map(l => `${l}.`), ...new Set(lieux.flatMap(l => ESSAIS_LIEU[l] ?? []))]], lieu: true },
 );
 let steps = STEPS.filter(s => s.rapide);   // défaut : passe rapide
 // T86 : `multi` n'est pas dans la passe profonde tant qu'aucun serveur n'est déployé (impact.mjs, MULTI)
@@ -159,7 +161,7 @@ const code = (() => { const h = crypto.createHash('sha1'), where = ['--', '.', '
   return git(['rev-parse', 'HEAD']).trim() + ':' + h.digest('hex').slice(0, 12); })();
 const prev = readState();
 // avisMulti : la passe devait tout couvrir ; gardé dans l'état pour que --resume le dise aussi (T86)
-let state = { code, lieu, steps: steps.map(s => s.name), avisMulti: !!((opt.profond || opt.impact) && !opt.only), res: {}, ms: prev?.ms ?? {} };   // ms : dernière durée connue de chaque étape (ordre de départ)
+let state = { code, lieux, steps: steps.map(s => s.name), avisMulti: !!((opt.profond || opt.impact) && !opt.only), res: {}, ms: prev?.ms ?? {} };   // ms : dernière durée connue de chaque étape (ordre de départ)
 let reused = [];
 if (opt.resume) {
   if (!prev) { console.error('--resume : aucune passe précédente (qa/.logs/etat.json)'); process.exit(2); }
