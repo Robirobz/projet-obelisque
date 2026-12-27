@@ -88,7 +88,7 @@ A zone with a `parent` opens from inside it; `liens` adds gates to other zones (
 - Paint on a folded ground sheet read the wear at the wrong place: shift its reading with `aP.w` (T302).
 
 **Process**
-- No survey in a new worktree: `lieu.py <nom> --releve` first.
+- No survey in a new worktree: `lieu.py <nom> --releve`.
 - The pack's base64 can spell a forbidden name by chance (`docs.mjs` red): change the material's salt `SEL`.
 
 ## How to add a zone
