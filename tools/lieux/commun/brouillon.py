@@ -33,6 +33,7 @@ import grand_magasin as GM
 import volumes as VO
 import zones_royale_facades as A
 import zones_royale_platanes as PL
+import rideau_taille as RT
 import zones_tuileries_feuil as FE
 import zones_tuileries_statues as ST
 from commerces import TOILES_CAFE, Commerces
@@ -430,7 +431,7 @@ class Brouillon:
 
     def arbres_releve(self, x0, x1, y0, y1):
         """T382 : les arbres du relevé de la Ville dans [x0, x1, y0, y1], tous, à leur place et à leur grandeur (platanes)."""
-        self.troncs = []; jouable = self.p.elargir(self.p.jouable, 1.0)
+        self.troncs = []; jouable = self.p.elargir(self.p.jouable, 1.0); tailles = []
         # T389 : dans un ordre fixe (la Ville rend ses arbres dans un ordre qui change, et les houppiers suivent les tirages)
         # T455 : ceux de la construction d'avant d'abord, qu'ils gardent leurs tirages quand le lieu s'agrandit
         j = self.rl.jeu if self.rl else lambda x, y: (x, y); vieux = {(round(v[0]), round(v[1])) for v in self.avant['arbres']}; neuf = lambda p: not any((round(p[0]) + u, round(p[1]) + v) in vieux for u in (-1, 0, 1) for v in (-1, 0, 1))
@@ -443,10 +444,14 @@ class Brouillon:
             if 'arbres_haut' in self.st: ech = round(min(1.2, max(0.55, (a.get('haut') or 12) / self.st['arbres_haut'])), 3)      # T616 : à la hauteur du relevé, `arbres_haut` étant celle du modèle
             n0 = len(self.H.a['position'])
             if self.st.get('essences') and a.get('genre') != 'Platanus': ess = ESSENCES.get(a.get('genre'), ESSENCES['']); ech = round(min(1.2, max(0.55, (a.get('haut') or 6) / 14)), 3)      # T455 : un petit arbre reste petit
-            self.poses.setdefault('platane', []).extend([round(x, 2), 0.0, round(-y, 2), rot, ech]); self.H.arbre(round(x, 2), round(y, 2), rot, ech, ess)
-            if 'rideau' in self.st: P = self.H.a['position']; f = min(1.0, self.st['rideau'] / (5.3 * ech)); P[n0::3] = [round(x + (v - x) * f, 3) for v in P[n0::3]]      # T616 : houppier resserré en travers de l'avenue (taille en rideau), `rideau` : demi-largeur
+            self.poses.setdefault('platane', []).extend([round(x, 2), 0.0, round(-y, 2), rot, ech])
+            # T682, `style.arbres_tailles` : les platanes d'un rang sont taillés en rideau après la boucle (rideau_taille.py)
+            if 'arbres_tailles' in self.st and not ess: tailles.append((round(x, 2), round(y, 2), len(self.poses['platane']) - 1))
+            else: self.H.arbre(round(x, 2), round(y, 2), rot, ech, ess)
+            if 'rideau' in self.st and len(self.H.a['position']) > n0: P = self.H.a['position']; f = min(1.0, self.st['rideau'] / (5.3 * ech)); P[n0::3] = [round(x + (v - x) * f, 3) for v in P[n0::3]]      # T616 : houppier resserré en travers de l'avenue (taille en rideau), `rideau` : demi-largeur
             self.troncs.append((x, y, 'platane')); self.prendre(x, y, 0.45)
             if self.p.lire(jouable, x, y): self.solide(x, y, 0.3, 0.3, 'zone-arbre', 3.0)
+        if tailles: self.rideaux, self.tailles = RT.tailler(self.H, tailles, self.st['arbres_tailles'], self.poses['platane'])
 
     # --------------------------------------------------------------- sol
     def ombre_poly(self, c, h): self.ombres_poly.append((c, h))
@@ -469,6 +474,7 @@ class Brouillon:
         if 'paves' in self.st:
             X, Y = self.rl.jeu(Fe.x, Fe.y) if self.rl else (Fe.x, Fe.y); pave = ch & (Y >= self.st['paves'][0]) & (Y <= self.st['paves'][1]) & (np.abs(X) < 15 if self.rl else True)   # T389 : en mètres du jeu, dans l'axe de la porte
         Fe.rgb[ch] = SR.ENROBE; Fe.masque[ch] = (0, 0, 255, 0); Fe.rgb[pave] = SR.PAVE; Fe.masque[pave] = (255, 0, 0, 0)
+        if 'dalles_grises' in self.st: SR.dalles_grises(Fe, p, L, ch, self.st['dalles_grises'])
         for r in p.rues:
             n = max(2, min(8, round(p.largeur(r) / 3.4)))
             for a, b in zip(r['l'], r['l'][1:]):
@@ -496,7 +502,12 @@ class Brouillon:
         plein = 0.6 if rue_ else 0.84; Fe.ombre = np.asarray(im.resize((Fe.W, Fe.H), Image.BOX), float) / 255 * plein
         if not rue_: Fe.ombre = gris(Fe.ombre, 1.6)
         im = Image.new('L', (Fe.W, Fe.H), 0); dr = ImageDraw.Draw(im); k = {'platane': (5.0, 13.0, 4.4) if self.st.get('couvert') else (5.5, 12.0, 3.4), 'masse': (4.5, 8.5, 3.1), 'seul': (3.5, 7.0, 2.6)}
+        tailles = {(round(x, 2), round(y, 2)) for x, y in getattr(self, 'tailles', ())}
+        for c, za, zb in getattr(self, 'rideaux', ()):                            # T682 : l'ombre d'un bloc taillé, son emprise glissée de son bas à son haut
+            bas, bout = [(x + OMBRE_X * za, y + OMBRE_Y * za) for x, y in c], [(x + OMBRE_X * zb, y + OMBRE_Y * zb) for x, y in c]
+            for poly in [bas, bout] + [[bas[i - 1], bas[i], bout[i], bout[i - 1]] for i in range(4)]: dr.polygon([Fe.px(x, y) for x, y in poly], fill=255)
         for x, y, g in self.troncs + self.troncs_voisins:
+            if (round(x, 2), round(y, 2)) in tailles: continue
             za, zb, ray = k[g]; Fe.trainee(dr, Fe.px(x + OMBRE_X * za, y + OMBRE_Y * za), Fe.px(x + OMBRE_X * zb, y + OMBRE_Y * zb), ray)
         r3 = np.random.RandomState(31); nap = lambda m: np.asarray(Image.fromarray((r3.rand(max(2, int(Fe.LY / m)), max(2, int(Fe.LX / m))) * 255).astype(np.uint8)).resize((Fe.W, Fe.H), Image.BICUBIC), float) / 255
         fond, creux, net = self.st.get('ombrage', (0.86 if not rue_ else 0.62, 0.6, 8)); taches = fond - creux * np.clip((0.62 * nap(1.5) + 0.38 * nap(5.0) - 0.53) * net, 0, 1)

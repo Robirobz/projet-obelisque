@@ -3,7 +3,7 @@
   "horsJeu": "raccord à rondpoint (parent) non fait",
   "rang": 21,
   "paquet": {
-    "version": 8,
+    "version": 9,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -784,6 +784,40 @@
       "glace": 3.9,
       "arbres_haut": 15.5,
       "rideau": 3.0,
+      "arbres_tailles": {
+        "bas": 5.0,
+        "haut": 14.6,
+        "demi": 2.9
+      },
+      "dalles_grises": {
+        "ton": [
+          198,
+          194,
+          186
+        ],
+        "bandes": [
+          [
+            0.0,
+            0.5,
+            0.88
+          ],
+          [
+            1.0,
+            3.6,
+            0.84
+          ],
+          [
+            6.6,
+            7.4,
+            0.9
+          ],
+          [
+            10.6,
+            13.2,
+            0.84
+          ]
+        ]
+      },
       "rdc_plat": true,
       "bordures_tenues": [
         -12.7,
@@ -810,9 +844,9 @@
         1.8
       ],
       "ombre_chaude": [
-        0.07,
-        0.01,
-        -0.07
+        0.13,
+        0.04,
+        -0.1
       ]
     }
   },
