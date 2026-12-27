@@ -143,6 +143,16 @@ def place(B, mailles, textures, mats, r):
 
 
 class Malesherbes(C.Croisee):
+    def fermer_rue(self, u, w):
+        """T673 : rien de fixe en travers du débouché sur la place de la Madeleine. Le brouillon fermait ce bout d'aire sans mur par des barrières et des potelets, solides,
+        0,55 m dans la place : porte ouverte, on ne passait ni à pied ni en voiture. La barrière `porte-madeleine` ferme le débouché, et s'efface quand la place est là.
+        Seules les rangées le long du plan de la porte partent ; celles des côtés (au nord et au sud du débouché) restent."""
+        r = self.st.get('place')
+        if r:
+            gx, gy, nx, ny = r['porte']; a, b = self.rl.jeu(*u), self.rl.jeu(*w)
+            if all(abs((x - gx) * nx + (y - gy) * ny) < 4.5 for x, y in (a, b)) and abs((b[0] - a[0]) * nx + (b[1] - a[1]) * ny) < 0.3 * math.dist(a, b): return
+        super().fermer_rue(u, w)
+
     def _matieres(self, mailles, textures, mats, copies):
         """T596 : le relief des boutiques et les volumes rejoignent les blocs du mobilier, taillés aux mêmes plans (même matière, même portée) : quatre appels de moins,
         qui paient les barrières et les vues lointaines des deux portes."""
