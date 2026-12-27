@@ -258,7 +258,7 @@ class Brouillon:
             if au_voisin(G[i]): continue
             FA.vitrines = sorted(v for b in self.commerces for v in b.sur(*G[i][:6]))      # T553 : les commerces de la fiche sur ce front ; T569 : ceux de l'est, sur leur propre feuille
             FA.coin = bool(self.BO and self.BO.sur(*G[i][:6]))                         # T570 : un pan coupé de moins de 7 m à commerce est un vrai front (`Maisons.rangee`)
-            toit = max(3.4, self.p.epaisseur(x0, y0, x1, y1, nx, ny)) if M else 16.0; L = math.dist((x0, y0), (x1, y1)); coupe = lambda pt: int(any(j != i and k[6] != 'N' and genre != 'N' and k[4] * nx + k[5] * ny < 0.9 and min(math.dist(pt, k[:2]), math.dist(pt, k[2:4])) < 1.2 for j, k in enumerate(G)))
+            toit = max(3.4, self.p.epaisseur(x0, y0, x1, y1, nx, ny)) if M else 3.4; L = math.dist((x0, y0), (x1, y1)); coupe = lambda pt: int(any(j != i and k[6] != 'N' and genre != 'N' and k[4] * nx + k[5] * ny < 0.9 and min(math.dist(pt, k[:2]), math.dist(pt, k[2:4])) < 1.2 for j, k in enumerate(G)))
             if i in self.fronts:
                 m = self.fronts[i]; D = FA.front(x0, y0, x1, y1, nx, ny, m, toit, graine[i]); self.rangees.append((x0, y0, x1, y1, nx, ny, graine[i], [(a, b, q, D[im]) for im, (a, b, q, *_) in enumerate(m)], toit))
             elif genre != 'N': FA.rangee(x0, y0, x1, y1, nx, ny, 'S', relief, graine[i], (coupe((x0, y0)), coupe((x1, y1))), toit=toit)

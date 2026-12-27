@@ -206,3 +206,7 @@ Paquet v14. Tableau et sources : `docs/details-haussmann.md`, §7 ; noms : `comm
 - **Non dessiné** : Pâtisserie Mirliton (dans le grand magasin, sans devanture à elle), l'immeuble en travaux s 110 à 165, les autres commerces de la rue Auber.
 - **Mesures** : v13 puis v14, `opera` v2 comprise au loin : octets 1 709 896 puis 1 941 968 (téléchargés 1 451 774), triangles au pire 48 683 puis 54 711, appels 38 puis 39, textures 21,6 puis 23,9 Mio. Reste 5 289 triangles, 1 appel, 0,1 Mio, 155 184 octets.
 - **Limites** : & Other Tales et les deux enseignes de mode d'après leur charte et des photos de 2025 ; Pop Martin d'après la description du magasin, façade non vue. Temps d'image non mesuré, rien sur iPhone.
+
+## T571 (27 déc.)
+
+Paquet v15. Pignons taillés et façade seule plus mince (`tronchet.md`, T571) : le grand pan beige à droite en haut de la rue Tronchet, à (24 ; 951), est devenu une maison à fenêtres. 1 942 072 octets, 54 726 triangles au pire, 39 appels, 23,9 Mio.

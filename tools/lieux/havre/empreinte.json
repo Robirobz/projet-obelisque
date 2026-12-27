@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 11,
+  "version": 12,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -24,7 +24,7 @@
    },
    "pas_sol": 4,
    "genre": "rue",
-   "sel": 2,
+   "sel": 3,
    "repere": [
     -43,
     1063,
@@ -172,7 +172,7 @@
     [
      6,
      103.45,
-     15.6,
+     9.35,
      108.55
     ],
     [
@@ -1090,7 +1090,7 @@
      1,
      91,
      101.2,
-     "crumb"
+     "croquignole"
     ],
     [
      [
@@ -1236,5 +1236,5 @@
    ]
   }
  },
- "sha256": "db36402385937f5811f51a3408b6af59953fce1c4a5c05f59cd4d9f2b8281ab1"
+ "sha256": "37cff0438f2be72b61527541dec070d34f3f516ced9049a061f54b21e04aaeb9"
 }

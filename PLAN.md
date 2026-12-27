@@ -29,10 +29,9 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
 | T504 | **Louvre, delivery 2: the loop** place, Rivoli, Rohan, courtyard, quays: `louvre.md` | review | builder-visual | Not seen: iPhone, frame time. Left: B876, B882, B883 |
-| T505 | **Louvre: fixes of review 1**: `louvre.md`; left: the tree (B874) | review | builder-visual | |
 | T506 | **Louvre: fixes of review 2** (14 points): `louvre.md` | review | builder-visual | Not seen: iPhone, frame time, night. Left: B876, B886 |
 | T558 | **Notables around the square**: Rivoli front, Saint-Florentin done (T506) | doing | other session | With T504 (B876) |
-| T571 | Review of 27 Dec, streets: bare gables, passage, dull shopfronts, 3 names | doing | builder-visual | |
+| T574 | Two shop names one sound from the real ones: « Saint-Jacques », « Pop Martin »; no exemption left in the test | doing | builder-visual | |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Adjust, no rewrite, stay on WebGL2. Owner's limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Done: people (T73–T78, T83, T89), trees and sky (T80, T88), ground (T81), façades (T84). Since: light, stone, far trees (T91–T95, T141), night city, far people (T250–T262), nothing hides the player (T263, T290), hero stance, ground, groups (T272, T291–T297). Now: T295 (daylight), an independent look at the people |
 
 ## Backlog (not ordered, not started)

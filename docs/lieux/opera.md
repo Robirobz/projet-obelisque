@@ -62,3 +62,7 @@ Téléchargé, en plus de la limite par lieu (1 600 000) : 1 277 959 et 1 111 18
 **Vite** (`t550-portes`) : à 8 et 14 m/s, dans les deux sens, de Tronchet, du Havre et de l'ouest, la porte est ouverte à temps, deux lieux au plus.
 
 **Pas vérifié** : sur un iPhone ; la fluidité quand les deux paquets sont montés (deux feuilles de sol et deux atlas en mémoire).
+
+## T571 (27 déc.)
+
+Paquet v4 : pignons taillés (`tronchet.md`, T571), comme dans `haussmann` v15, dont il montre les mêmes maisons. 1 661 452 octets, 39 097 triangles au pire, 25 appels, 23,4 Mio.

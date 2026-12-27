@@ -184,3 +184,8 @@ Paquet v25. Trente-quatre emplacements de la fiche (`style.commerces`), d'après
 **Mesuré** (`lieu.mjs`, v24 puis v25) : 26 033 → 36 276 triangles, 27 → 30 appels, 19,8 → 22,5 Mio, 1 302 588 → 1 615 228 octets (1 177 959 téléchargés sur 1 600 000).
 
 **Limites** : façades de Rolvix, Chanterel, Diaurel et Ladorinette dessinées d'après la charte, pas d'après photo ; deux commerces du relevé restent non identifiés (est, y 319 à 326 et 405 à 415). Au sud, aucune photo après novembre 2024. Temps d'image non mesuré, rien vu sur iPhone.
+
+## T571, relecture du 27 décembre
+
+Paquet v26. **Enseignes** : aucun trait sous 1,7 texel (`enseignes_rue.py`, `ecrire`) ; les barres des L et des T s'effaçaient d'un trottoir à l'autre. Bronze plus foncé pour deux noms longs, Christorelle blanc sur taupe foncé. **Gaspard Dentelle** remplace l'ancien nom de y 386 à 392. La devanture noire de l'est (y 405 à 415), toujours non identifiée, est éclairée : boiseries, deux manteaux, pas de nom.
+Mesuré (`lieu.mjs`) : 1 620 620 octets, 36 420 triangles au pire, 30 appels, 22,5 Mio.

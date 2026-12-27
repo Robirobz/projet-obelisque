@@ -12,6 +12,8 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 27 Dec: T505, Louvre fixes of review 1 (PR 260): Horloge passage, roofs, south gallery, quadriga, benches (`louvre.md`); the tree crown left is B874.
+- 27 Dec: T571, streets after the fresh-eyes review: bare gables cut by rule (`commun/pignons.py`), passage closed by glass doors, dull shopfronts, thicker signs, three names, clear bus shelters: `tronchet` v16, `madeleine` v5, `royale` v26, `havre` v12, `haussmann` v15, `opera` v4, `augustin` v9. iPhone, frame time not verified.
 - 27 Dec: T569, T570, real shops on boulevard Haussmann and place Saint-Augustin (61 fronts, bank seat, third department store): `opera` v3, `haussmann` v14, `augustin` v8. T572, `champs` v4 after the fresh-eyes review: steps cleared, camera kept out of the palaces, low hedge towards the bridge; pavilions still plain (B865). iPhone, frame time not verified.
 - 27 Dec: T559, `haussmann` split: `opera` (rank 15) is its child to the east, gate at (202; 1073.5); packs `haussmann` v13, `opera` v1, `augustin` v7; frame time and iPhone not verified.
 - 27 Dec: T566, rue Royale and Madeleine: 64 real shopfronts, 1900 restaurant, tea room; bd Malesherbes open on Saint-Augustin's dome; packs `royale` v25, `madeleine` v3 (full); frame time and iPhone not verified.

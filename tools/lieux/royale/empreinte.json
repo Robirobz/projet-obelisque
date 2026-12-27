@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 25,
+  "version": 26,
   "constructeur": "zones_royale",
   "style": {
    "commerces": [
@@ -182,7 +182,7 @@
      "e",
      386.4,
      391.8,
-     "dorelle"
+     "dentelle"
     ],
     [
      "e",
@@ -226,5 +226,5 @@
   },
   "osm_bbox": "2.3195,48.8668,2.3275,48.8716"
  },
- "sha256": "ce0438fe84b3a10f2343362b53958dc64964bd3a7182aca02eb90eff991fb634"
+ "sha256": "e072a9f9b6c716d71f8e47dfe0d768c7f84ffc458758f312c6913a3ec8c70528"
 }
