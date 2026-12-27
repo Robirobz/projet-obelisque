@@ -1,9 +1,9 @@
 {
   "//": "T655. Rue de Maubeuge, de la porte de `maubeuge2` (s 678) à celle de `maubeuge4`, carrefour Magenta / Dunkerque compris. Dessin dans le repère de la porte (y = le cap de la fin de `maubeuge2`, x vers le sud-est) ; la rue oblique à gauche de 15 degrés vers y 350.",
-  "horsJeu": "T655 : pas encore raccordé à `maubeuge2` (étape à part)",
+  "horsJeu": "T655 : raccordé à `maubeuge2` et à `maubeuge4` (étape 5) ; ouvert après `fayette`, `peletier`, `maubeuge1` et `maubeuge2`",
   "rang": 22,
   "paquet": {
-    "version": 4,
+    "version": 5,
     "constructeur": "magenta",
     "releve": {
       "bbox": [
@@ -77,8 +77,8 @@
         426
       ],
       "barriere": [
-        -7.1,
-        7.1
+        -7.8,
+        7.9
       ],
       "main": [
         "ecran",
@@ -543,9 +543,9 @@
           4
         ],
         [
-          -2.8,
+          -1.1,
           386,
-          -15.8,
+          -14.1,
           425
         ],
         [
@@ -1971,15 +1971,50 @@
       "fronts_net": [
         [
           -60,
-          -35,
+          4.87,
           -17,
           416.6
         ],
         [
           -17,
-          -35,
+          4.87,
+          0,
+          427.7
+        ],
+        [
+          0,
+          -0.85,
           48,
           427.7
+        ]
+      ],
+      "repli": {
+        "nom": "maubeuge2",
+        "zone": [
+          -45,
+          -6,
+          45,
+          180
+        ],
+        "sol": [
+          -8.5,
+          -7,
+          8.5,
+          26
+        ],
+        "pixels": 1000,
+        "yeux": [
+          3,
+          110,
+          12
+        ],
+        "demi": true
+      },
+      "traits_entiers": true,
+      "ouverts": [
+        [
+          0,
+          -35
         ]
       ]
     }
@@ -2027,6 +2062,19 @@
         ]
       ]
     },
-    "remplace": []
+    "remplace": [
+      "zone-maubeuge2-loin-maubeuge3-sol",
+      "zone-maubeuge2-loin-maubeuge3-volumes",
+      "zone-maubeuge2-loin-maubeuge3-mur",
+      "zone-maubeuge2-loin-maubeuge3-mur-dos",
+      "zone-maubeuge2-loin-maubeuge3-feuilles"
+    ],
+    "repli": [
+      "repli-sol",
+      "repli-volumes",
+      "repli-mur",
+      "repli-mur-dos",
+      "repli-feuilles"
+    ]
   }
 }

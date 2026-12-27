@@ -1,9 +1,9 @@
 {
   "//": "T654. Rue de Maubeuge, de la porte de `maubeuge1` (s 304) à celle de `maubeuge3` (s 678). Dessin dans le repère de la porte (y = le cap de `maubeuge1`, x vers le sud-est) ; la rue s'infléchit à droite de 6 puis 12 degrés.",
-  "horsJeu": "T654 : raccordé à `maubeuge1` (étape 5) ; ouvert après `fayette`, `peletier` et `maubeuge1`",
+  "horsJeu": "T654, T655 : raccordé à `maubeuge1` et à `maubeuge3` (étape 5) ; ouvert après `fayette`, `peletier` et `maubeuge1`",
   "rang": 21,
   "paquet": {
-    "version": 5,
+    "version": 6,
     "constructeur": "croisee",
     "releve": {
       "bbox": [
@@ -1709,7 +1709,7 @@
           }
         }
       ],
-      "sel": 3,
+      "sel": 12,
       "repli": {
         "nom": "maubeuge1",
         "zone": [
@@ -1737,13 +1737,25 @@
           -200,
           -2.69,
           0,
-          500
+          371.59
         ],
         [
           0,
           -4.68,
           200,
-          500
+          300
+        ],
+        [
+          0,
+          300,
+          43.5,
+          371.59
+        ],
+        [
+          43.5,
+          300,
+          200,
+          362.78
         ]
       ],
       "ouverts": [
@@ -1754,9 +1766,41 @@
         [
           -27,
           -35
+        ],
+        [
+          50.0,
+          400
         ]
       ],
-      "traits_entiers": true
+      "traits_entiers": true,
+      "voisin": [
+        {
+          "nom": "maubeuge3",
+          "zone": [
+            -45,
+            -3,
+            45,
+            200
+          ],
+          "sol": [
+            -8.5,
+            7,
+            8.5,
+            26
+          ],
+          "pixels": 1000,
+          "yeux": [
+            4,
+            110,
+            12
+          ],
+          "barriere": [
+            -7.8,
+            7.9,
+            0.3
+          ]
+        }
+      ]
     }
   },
   "catalogue": {

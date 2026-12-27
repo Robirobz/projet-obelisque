@@ -30,6 +30,7 @@ export function brancher(vi) {
     const mat = new THREE.MeshBasicMaterial(); mat.name = nom; scene.add(new THREE.Mesh(new THREE.BufferGeometry(), mat));
   }
   H.camera = new THREE.PerspectiveCamera();
+  H.scene = scene;
   brancherZones({ scene, renderer: { initTexture() {}, compileAsync: async () => {} }, camera: H.camera, veille() {} });
 }
 let n = 0;
