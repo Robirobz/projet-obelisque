@@ -7544,3 +7544,10 @@ Premier jet hors du jeu : fiche `croisee` en repère tourné, paquet `clichy-v1`
 - 75 vues Panoramax (instance OSM France) regardées, aucune embarquée : détail par tronçon dans `docs/details-amsterdam.md`, enseignes vues ou seulement OSM dans `docs/lieux/commerces.md`.
 - Fiche, paquet v2 : flanc de la gare 7,5 → 19,9 m (le `building:levels` OSM l'emportait sur la Ville) et sans boutiques, pavés y 125–214, passages y 12, 112, 216, 300, 408, `essences`. `lieu.mjs amsterdam` : 1 119 036 octets, 32 381 triangles au pire, 22 appels, 16,9 Mio. Une capture à la caméra du jeu regardée ; aucune suite de rendu ni vitest entier.
 - Pas vu : hauteurs, hauts d'immeubles de y 232 à 400, impasse d'Amsterdam.
+
+## T620 — `amsterdam` : volumes, lumière et sol (27 déc.)
+
+- Fiche, paquet v3 : `pietons` retiré, 21 voitures garées en quatre rangs (`garees_rangs`), `fronts` de 39 maisons aux niveaux de la Ville, flanc de gare à arcades vitrées (genre `g`), immeubles modernes à bandeaux vitrés (genre `v`, `genres`), enrobé gris (`route_neutre`, `grain_route`), bande cyclable côté pair (`bandes_velo`, `sans_axe`), potelets en copies (`potelets`). Histoire et limites : `docs/lieux/amsterdam.md`.
+- `commun/maisons.py` : genres `g` et `v`, `cintre` sans fond ; `commun/brouillon.py` : les champs ci-dessus, lus par cette seule fiche. `garees()` sautait toute bordure à moins de 4,5 m de l'axe (terre-plein) : une rue de 7 m n'avait donc jamais de voiture garée par le paquet ; 3 m avec `garees_rangs`.
+- `lieu.mjs amsterdam` : 1 119 036 → 1 207 824 octets, 32 381 → 40 137 triangles au pire, 22 → 26 appels, 16,9 Mio, aucun `ATTENTION`. `t620-amsterdam.test.mjs` : 3 essais ; le premier a échoué sur un paquet sans rangs (0 voiture), le troisième n'a pas été lancé sur la v2.
+- Neuf vues à la caméra du jeu regardées avant et après ; aucune suite de rendu, pas de vitest entier, autres paquets non rebâtis (relevés absents du dossier de travail). Cause des éclats en damier non trouvée.

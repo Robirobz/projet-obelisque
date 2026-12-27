@@ -25,8 +25,8 @@ Les étages comptés sur vue sont dits « vu » ; les autres viennent de la Vill
 
 ## Chaussée
 - **Pavés en arcs** d'environ y 125 à 214 (V26, P25), enrobé ailleurs. Passages vus vers y 12, 112, 216, 300 et 408.
-- Vélos à contresens des autos au nord d'Athènes, figurines vélo peintes ; côté et largeur de la bande **non tranchés** (OSM : impair). Mot « BUS » peint rue d'Athènes.
-- **Stationnement** : voitures et taxis le long de la gare (y 45–130), camionnettes vers y 95 (pair) et 355 (impair), autos côté pair vers y 260–290. Le jeu n'en gare aucune (catalogue `pietons`).
+- Sens unique vers la gare. Bande cyclable à contresens **côté pair** : ligne de tirets larges vue de y 45 à 73 (7cb58d28, 6f9f6c4e, 086db884) ; au nord, figurines vélo sans ligne (8be98261, 026a47b8). Largeur non mesurée (jeu : 1,65 m). Enrobé gris sombre uni, bordures de granit clair, ligne jaune le long de la gare vers y 94–122. Mot « BUS » peint rue d'Athènes.
+- **Stationnement** : voitures et taxis le long de la gare (y 45–130), camionnettes vers y 95 (pair) et 355 (impair), autos côté pair vers y 260–290. Le jeu gare ces rangs (T620, `garees_rangs`), sauf les camionnettes du côté pair, posées sur la bande cyclable ; au nord de y 160, le rang des taxis est à l'estime.
 
 ## Mobilier et arbres
 Potelets noirs fins, mâts, panneaux d'affichage, bacs à couvercle vert, kiosques vert sombre, stations de vélos (angle d'Athènes). Arbres : Budapest seulement (la Ville : févier, 12 à 17 m, 24) ; aucun alignement dans la rue.

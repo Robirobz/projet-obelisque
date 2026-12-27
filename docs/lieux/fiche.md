@@ -35,6 +35,8 @@ Champs de `style` propres à un brouillon tenu à la main (T382, `tronchet`) : `
 
 **`horsJeu`** (à la racine, avec la raison) : le lieu est bâti, contrôlé (`lieu.mjs`, `check --lieu`, `lieu.test.mjs`) et regardé (`--vue` l'ouvre seul, sans son parent), mais `shared/lieux/index.ts` le range dans `HORS_JEU` et non dans `LIEUX` : le jeu et le serveur l'ignorent. L'enlever, puis `lieu.py --catalogue`, l'ouvre.
 
+**Rue à sens unique, gare et immeubles modernes (T620, `amsterdam`).** `genres` [[x0, y0, x1, y1, genre, corniche]] : le genre imposé aux rangées dont le milieu est dans la boîte, courtes comprises. Genres de `fronts` en plus : `g` (flanc de gare : arcades vitrées, rez de 8,6 m, sans boutique), `v` (moderne : rez vitré sombre, bandeaux blancs, vitrages en long, toit plat, teintes unies). `sans_axe` (pas de tirets d'axe), `bandes_velo` [[x, y0, y1]] (tirets larges), `potelets` (potelets en copies au lieu des bornes, au pas `pas_bornes`), `garees_rangs` [[côté, y0, y1]] (garées dans ces rangs seulement, vers -y, sur une chaussée étroite aussi), `route_neutre` 0 à 1 (enrobé tiré vers le gris).
+
 ## Commandes
 
 ```
