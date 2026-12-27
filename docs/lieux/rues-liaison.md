@@ -1,6 +1,6 @@
 # Les rues de liaison (T581, 27 déc.)
 
-Demande du propriétaire, plan de Paris annoté à l'appui : relier les espaces déjà faits « pour donner un sentiment de plénitude de possibilités ». Seulement les rues qu'il a tracées en rouge, en une PR, **avec assez de détail pour ne pas avoir à y repasser, commerces calqués sur la réalité compris** (`enseignes.md`). Son tracé a été recalé sur OpenStreetMap (échelle 0,4587 px/m, erreur sous 2 px) : ce sont les rues ci-dessous, pas d'autres.
+Demande du propriétaire, plan de Paris annoté à l'appui : relier les espaces déjà faits « pour donner un sentiment de plénitude de possibilités ». Seulement les rues qu'il a tracées en rouge, **avec assez de détail pour ne pas avoir à y repasser, commerces calqués sur la réalité compris** (`enseignes.md`). Son tracé a été recalé sur OpenStreetMap (échelle 0,4587 px/m, erreur sous 2 px) : ce sont les rues ci-dessous, pas d'autres.
 
 ## Quatre lieux, tous ouverts aux voitures, `proto` 9
 
@@ -19,6 +19,12 @@ Positions des portes à 5 m près : le constructeur les pose au nu des façades 
 2. **Un carrefour, plusieurs voisins** : au bout de la rue Tronchet, les portes de `vignon` (904 et 951), de `mathurins` (943, en face) et de `haussmann` (960) tiennent en 60 m, vues l'une de l'autre. La règle veut 210 m, ou 70 m et cachées ; deux lieux chargés et dessinés au plus.
 
 Ce qu'il faut obtenir : au carrefour, le joueur prend la rue qu'il veut sans attendre devant une barrière quand le réseau est normal, et rien n'apparaît ni ne disparaît en vue ; ailleurs, les règles et les coûts d'aujourd'hui ne changent pas. Le plafond de 150 appels et 350 000 triangles par vue tient toujours, la mémoire des textures reste bornée et chiffrée.
+
+## Livraison : une rue finie, une PR fusionnée (propriétaire, 27 déc.)
+
+« Merge les rues à mesure que tu les finis » : remplace la PR unique. Son accord vaut pour ces quatre lieux, CI verte. Une rue est finie quand elle est dessinée, commerces compris, raccordée à ses voisins des deux bouts, et relue une fois (T592, par lieu). T591 se fait donc lieu par lieu ; deux raccords qui touchent le même voisin se suivent.
+
+Ordre : `malesherbes` d'abord (ses portes sont loin des autres, il n'attend pas T582, sauf si le contrôle le refuse), puis `pepiniere`, `mathurins`, `vignon` après T582, selon ce qui est prêt. Un lieu pas encore raccordé reste `horsJeu`.
 
 ## Tâches
 

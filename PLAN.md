@@ -27,7 +27,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T581 | **PRIORITY (owner, 27 Dec): connecting streets**, one PR, real shops, final detail. T582 to T592: `docs/lieux/rues-liaison.md` | doing | orchestrator | |
+| T581 | **PRIORITY (owner, 27 Dec): connecting streets**, one PR per street, final detail. T582 to T592: `docs/lieux/rues-liaison.md` | doing | orchestrator | |
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
