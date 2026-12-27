@@ -29,13 +29,12 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T581 | (owner, 27 Dec, his photo) `havre`: glass bubble, pit, granite slabs of the cour de Rome | review | builder-visual | `havre.md`, T581; frame time not measured |
 | T627 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places, one after the other): `docs/lieux/maubeuge.md` | doing | orchestrator | Branch `claude/charming-gauss-d1gxvh`. Flat, cars, no Invader, Lariboisière finished, no train |
 | T651 | `fayette` v5: ground, façades, shops done; now the link with `opera` | doing | builder-visual | T627. State of each place: `docs/lieux/<nom>.md`; leftovers: « Restes » of `maubeuge.md` |
-| T652 | `peletier` v3: ground, shops done; left: upper floors, link | doing | builder-visual | T627 |
+| T652 | `peletier` v4: ground, heights, 26 surveyed shops, B949 floors done (`peletier.md`); left: notables, link | review | builder-visual | T627 |
 | T653 | `maubeuge1` v2: ground done; now façades and shops | doing | builder-visual | T627 |
 | T654 | `maubeuge2`: ground under way; then façades and shops | doing | builder-visual | T627 |
 | T655 | `maubeuge3` v2: ground done; left: crossing, façades, shops, link | todo | builder-visual | T627 |
 | T656 | `maubeuge4` v1; now volumes and recent façades | doing | builder-visual | T627 |
 | T650 | Server beyond 2,000 m (B913): `PORTEE_M` 3,500 (positions, climbs), `ZONES_PROTO` 9; Maubeuge fiches need `proto: 9`. Remains: redeploy the server once the places are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T627 |
-| T652 | `peletier` v4: ground, heights, 26 surveyed shops, B949 floors done (`peletier.md`); left: notables, link | review | builder | T627 |
 | B943 | `fayette`: bare corner wall (`angles_arrondis`) | review | | T651 |
 | B948 | Shop names of the Maubeuge places: search homonyms, replace the common ones | review | builder | T627. `fayette` v4: names searched, 12 changed; 135 of sud and `peletier` unsearched (B962). INPI not reachable. |
 | B949 | Glazed office façade, plain ground floors | review | builder-visual | T651 |
