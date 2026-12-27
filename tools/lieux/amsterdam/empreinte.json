@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 4,
+  "version": 5,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -518,6 +518,21 @@
    ],
    "route_neutre": 0.6,
    "verre_gare": true,
+   "leger": true,
+   "fondre": [
+    [
+     "amsterdam-volumes1",
+     "amsterdam-mobilier1"
+    ],
+    [
+     "amsterdam-volumes2",
+     "amsterdam-mobilier2"
+    ],
+    [
+     "amsterdam-volumes3",
+     "amsterdam-mobilier3"
+    ]
+   ],
    "commerces": [
     [
      1,
@@ -870,5 +885,5 @@
    ]
   }
  },
- "sha256": "7636d7d1fba7eb0c405fa89c8e3376dc7db527b4ed37f3546dd9d0ed74ee45c8"
+ "sha256": "d95c7aa4f7581529eaada808cc89f12a306df3e32458b41b9a5aa31e079d42ca"
 }

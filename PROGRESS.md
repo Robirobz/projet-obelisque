@@ -7568,3 +7568,9 @@ Paquet `clichy-v3`. Détail : `docs/lieux/clichy.md` (T621), `docs/details-clich
 - Façades : deux voisines jamais pareilles (`habiller`), immeubles imposés (`immeubles`), 33 commerces posés (place et rue au-dessus de 185 m), entourages du métro, entrée du cinéma.
 - Mesuré (`node test/lieu.mjs clichy`) : 1 322 340 octets, 41 272 triangles au pire, 28 appels, 17,8 Mio de textures. Le budget de triangles du sujet (38 000) est dépassé de 3 272.
 - Non fait : pan nu de la rue de Saint-Pétersbourg ; 30 commerces du bas de la rue ; immeuble de brique non situé ; trame du cinéma. Aucune suite de rendu.
+
+## T623 : `amsterdam`, budget et verre moderne (27 déc. 2026)
+- Paquet v5. Fiche : `fondre` (volumes dans le mobilier), `leger`. `maisons.py` : `VERRE_MODERNE` (pièce des immeubles modernes repeinte, sous `verre`), souches sans dos ni mitre sous `leger` ; `mobilier_rue.py` : `LEGER`, candélabre à 80 triangles ; `brouillon.py` pose les deux d'après `style.leger`. Aucun autre lieu ne porte `verre_gare` ni `leger` ; aucun autre paquet rebâti.
+- Mesures (`lieu.mjs amsterdam`) : v4 1 480 504 octets, 45 002 triangles, 30 appels ; v5 1 470 784 octets (1 095 175 téléchargés), 43 682 triangles, 27 appels, 20,4 Mio. Cible de 41 000 triangles non atteinte. Construction : 14 s.
+- Barre noire du pavillon : cause non trouvée, pas retirée. Damier de T618 : pas cherché. Façades restantes, arbres et vie : non faits. Détail et répartition des triangles : `docs/lieux/amsterdam.md`.
+

@@ -7,19 +7,19 @@
    "x": -270,
    "y": 1243,
    "rang": 1,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
-    "flanc continu de pierre gris beige, soubassement",
-    "hautes arcades et baies à menuiseries métalliques sombres",
-    "aucune boutique sur la rue, grilles et portes sombres"
+    "flanc continu de pierre gris beige, soubassement, pilastres",
+    "hautes arcades vitrées à petits carreaux, fers sombres",
+    "aucune boutique sur la rue, portes vert sombre ; étages du dessus à l'estime"
    ],
    "sources": [
     "OSM (27 déc. 2026)",
     "Ville : volumes bâtis",
     "Panoramax 6f9f6c4e, 6065a97d, d7e8785a, 7cb58d28"
    ],
-   "tache": "T616",
-   "cout": "façade propre du flanc est (y 30 à 130, 6 niveaux d'après la Ville), vue au rez et aux premiers étages"
+   "tache": "T622",
+   "piece": "tools/lieux/commun/maisons.py VERRE_GARE"
   },
   {
    "osm": "n4512059579",
