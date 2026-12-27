@@ -303,6 +303,10 @@ def batir(B, v, c):
     Rp = Repere(V, R.x, R.y, R.rot); _dores(Rp, xc)
     corps = [R.p(*q) for q in ((xc - 28.5, 62.6), (xc + 28.5, 62.6), (xc + 28.5, Y_AVANT - 0.2), (xc - 28.5, Y_AVANT - 0.2))]      # foyer et salle : 31 m, comble de 4 m (relevé), sans le débord du perron
     _murs(V, corps, H_BAS, H_CORPS, ATTIQUE, lambda a, b: 63 < (yo(a) + yo(b)) / 2 < Y_FRONT); _coiffe(V, corps, H_CORPS, 4.0, '', ZINC)
+    # T626 : les deux longs côtés de ce corps n'avaient de mur que de 26 à 31 m. Là où le tour est plus bas ou absent (cours de côté, épaule du
+    # nord, de part et d'autre des rotondes), le ciel passait dessous : une barre claire en l'air. Le mur descend au sol, en travées comme le
+    # tour, 15 cm en retrait (jamais dans le plan d'un mur du relevé), depuis le pignon de la scène.
+    for s in (-1, 1): P.cote((xc + s * 28.35, 60.9), (xc + s * 28.35, Y_FRONT), (s, 0))
     for p in B.d.get('parties', []):
         s = [tuple(q) for q in p['s']]; s = s[:-1] if s[0] == s[-1] else s; h, z0, hr, forme = float(p['height']), float(p.get('min_height', 0)), float(p.get('roof:height', 0)), p.get('roof:shape', '')
         if not any(math.dist(q, c[0]) < 200 and yo(q) > 0 for q in s) or h <= H_BAS or forme == 'gabled' or z0 < 1: continue
