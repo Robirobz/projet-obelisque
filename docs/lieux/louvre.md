@@ -64,7 +64,7 @@ Place → `rivoli` v4 → `rohan` v4 → `louvre` v5 → `galerie` v4 → `quai`
 
 ### Correction de la relecture 2 (T506)
 
-Paquets v4 : `quai` 843 764 octets, 17 500 triangles environ, 29 appels ; `galerie` 1 432 676, 46 000, 35 ; `rivoli` 1 053 064, 33 appels ; `rohan` 1 315 292, 57 875 triangles sur 60 000, 37 appels sur 40. Chiffres exacts : `node test/lieu.mjs <nom>`.
+Paquets v4 : `quai` 843 764 octets, 17 510 triangles, 29 appels ; `galerie` 1 432 676, 46 064, 35 ; `rivoli` 1 053 064, 42 814, 33 ; `rohan` 1 315 296, 57 875 triangles sur 60 000, 37 appels sur 40. Chiffres exacts : `node test/lieu.mjs <nom>`.
 
 - **Image du voisin** (`loin-*`) : les arbres qu'on voit de la porte sont un lot à part (`loin-<voisin>-arbres`), cité par `remplace` et `repli` ; mêlés à `arbres-fond`, ils restaient dessinés par-dessus les vrais. Les rues de traverse y sont bouchées d'une façade à 1,5 m du front (`traverses`) : vues en enfilade elles montraient le ciel. Le jardin y a sa haie et sa lisière.
 - **Bouts est** : chaussée, trottoirs et fronts à plat jusqu'à y local 800 (`suite`, `rivoli.py`) et jusqu'à x = 1 420 (`quais.py`). **Un sol de paquet va jusqu'au fond visible, pas jusqu'à la barrière.**

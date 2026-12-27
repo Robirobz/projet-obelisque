@@ -30,7 +30,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
 | T504 | **Louvre, delivery 2: the loop** place, Rivoli, Rohan, courtyard, quays: `louvre.md` | review | builder-visual | Open both ways, on foot and (not under Rohan) by car. Not seen: iPhone, frame time. Left: B876, B882, B883 |
 | T505 | **Louvre: fixes of review 1**: `louvre.md`; left: the tree (B874) | review | builder-visual | |
-| T506 | **Louvre: fixes of review 2** (14 points): `louvre.md` | review | builder-visual | Four packs v4. Same wait at the southern barrier (B882). Not seen: iPhone, frame time, night. Left: B876, B886 |
+| T506 | **Louvre: fixes of review 2** (14 points): `louvre.md` | review | builder-visual | Not seen: iPhone, frame time, night. Left: B876, B886 |
 | T569 | `opera`: Société générale seat, « Maison », real shops | doing | builder-visual | |
 | T570 | Real shops: `haussmann` (west), `augustin` | doing | builder-visual | |
 | T558 | **Notables around the square**: Rivoli front, Saint-Florentin done (T506) | doing | other session | With T504 (B876) |
@@ -217,7 +217,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B876 | `louvre.md` | todo |
 | B870 | (T490) Louvre notables marked B870 in `tools/lieux/*/notables.json`: Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
 | B878 | T503 rest | todo |
-| B886 | (T506) Grille du jardin, rue de Rivoli : à plus de 6 m ses barreaux se brisent en tirets puis disparaissent (découpe alpha réduite) | todo |
+| B886 | (T506) Grille de Rivoli : au-delà de 6 m, barreaux en tirets puis absents (alpha) | todo |
 | B882 | (T504) `louvre` to `galerie`: barrier holds 1.2-1.4 s, the Carrousel keeps the second slot | todo |
 | B883 | (T504) Closed gate of `quai`: terrace wall and road paler and smoother than the open place; `carrousel` and `carree` still cut from `louvre` v4 | todo |
 | B818 | (T481) Bassins des Tuileries, bandes de solides qui se chevauchent : un corps posé dedans (ballon, à vérifier) reste debout sur l'eau | todo |
