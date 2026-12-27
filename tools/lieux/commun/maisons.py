@@ -167,10 +167,16 @@ class Maisons(FC.Facades):
                 def vitre(a, b_, z0, z1, v0, v1):
                     """T622 : un vitrage lu dans l'atlas, par tranches de cinq travées."""
                     for q in np.arange(a, b_ - 0.01, 8.5): w_ = min(b_, q + 8.5); u = (int(q / 8.5) % 2) * 8.5 + 0.02; face([(q, z0), (w_, z0), (w_, z1), (q, z1)], [(u, Z_VERRE + v0), (u + w_ - q, Z_VERRE + v0), (u + w_ - q, Z_VERRE + v1), (u, Z_VERRE + v1)], 0.0, False)
-                vitre(sa, sb, 0.35, 4.0, 1.97, 2.98) if self.verre else F.plan([p(sa, 0, 0), p(sb, 0, 0), p(sb, 0, 4.0), p(sa, 0, 4.0)], sombre, N)
-                boite(F, sa, sb, 4.0, 4.4, 0.35, blanc, 'bj'); boite(F, sa, sb, 0, 0.35, 0.06, (120, 122, 118), 'h'); boite(F, sa, sb, 3.05, 3.17, 0.05, (168, 170, 164), 'bh')
-                for s in np.linspace(sa, sb - 0.07, max(2, round(l / 1.7) + 1)): F.plan([p(s, 0.04, 0.35), p(s + 0.07, 0.04, 0.35), p(s + 0.07, 0.04, 4.0), p(s, 0.04, 4.0)], (168, 170, 164), N, 0.9)
-                for s in np.linspace(sa, sb - 0.3, max(2, round(l / 3.4) + 1)): boite(F, s, s + 0.3, 0, 4.0, 0.1, (168, 170, 164), 'j')
+                # T660 : le rez vitré s'ouvre aux commerces de la fiche (`vitrines`), qui prennent toute sa hauteur sous le bandeau
+                pr = sorted((max(sa, u), min(sb, w_)) for u, w_, *_ in self.vitrines if u < sb - 0.3 and w_ > sa + 0.3); libres = [q for q in zip([sa] + [q[1] for q in pr], [q[0] for q in pr] + [sb]) if q[1] - q[0] > 0.3]
+                if pr: hauts.append((sa, sb, 4.0))
+                if not libres: boite(F, sa, sb, 4.0, 4.4, 0.35, blanc, 'bj')
+                for j, (qa, qb) in enumerate(libres):
+                    vitre(qa, qb, 0.35, 4.0, 1.97, 2.98) if self.verre else F.plan([p(qa, 0, 0), p(qb, 0, 0), p(qb, 0, 4.0), p(qa, 0, 4.0)], sombre, N)
+                    if j == 0: boite(F, sa, sb, 4.0, 4.4, 0.35, blanc, 'bj')
+                    boite(F, qa, qb, 0, 0.35, 0.06, (120, 122, 118), 'h'); boite(F, qa, qb, 3.05, 3.17, 0.05, (168, 170, 164), 'bh')
+                    for s in np.linspace(qa, qb - 0.07, max(2, round((qb - qa) / 1.7) + 1)): F.plan([p(s, 0.04, 0.35), p(s + 0.07, 0.04, 0.35), p(s + 0.07, 0.04, 4.0), p(s, 0.04, 4.0)], (168, 170, 164), N, 0.9)
+                    for s in np.linspace(qa, qb - 0.3, max(2, round((qb - qa) / 3.4) + 1)): boite(F, s, s + 0.3, 0, 4.0, 0.1, (168, 170, 164), 'j')
                 for k in range(max(1, ne)):
                     z = 4.4 + k * e; vitre(sa, sb, z, z + e - 1.0, 2.5, 2.98) if self.verre else F.plan([p(sa, 0, z), p(sb, 0, z), p(sb, 0, z + e - 1.0), p(sa, 0, z + e - 1.0)], verre, N, 1.0 - 0.07 * (k % 2)); boite(F, sa, sb, z + e - 1.0, z + e, 0.14, blanc, 'bhj')
                 for s in np.linspace(sa, sb - 0.09, max(2, round(l / 1.7) + 1)): F.plan([p(s, 0.05, 4.4), p(s + 0.09, 0.05, 4.4), p(s + 0.09, 0.05, h - 1.0), p(s, 0.05, h - 1.0)], blanc, N, 0.92)

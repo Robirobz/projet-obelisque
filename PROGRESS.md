@@ -7598,3 +7598,7 @@ Paquet `clichy-v4`. Détail : `docs/lieux/clichy.md` (T624), `docs/lieux/control
 - Mesuré (`node test/lieu.mjs clichy`) : 39 642 triangles au pire, 30 appels, 1 384 368 octets (1 033 695 téléchargés), 18,1 Mio. Avec les 30 commerces du bas : 42 852. L'étape « sous 36 000 avant d'ajouter » n'a pas été mesurée à part.
 - Pan beige de la vue 4 : `clichy-volumes`, noyau sans façade de l'immeuble de fermeture de l'est (façades limitées à 45 m de l'aire) ; non corrigé.
 - Non fait : cinéma, brique, angle arrondi, recherche des noms, `t553-commerces`, arbres et vie. Aucune suite de rendu ; vitest entier non lancé.
+
+## T660 : rue d'Amsterdam, rues de côté, commerces des immeubles modernes, bancs (paquet v6)
+- `brouillon.py` : `fonds` (maisons en travers au bout des fronts dessinés, mur à plat de 6 ou 7 niveaux, ombre portée), `relief_cote` (rangées coupées à ces boîtes, dessin des fronts, `perces` 0, dessin 0 écarté). `maisons.py` : le rez du genre `v` s'ouvre aux `vitrines`, même ordre de pièces quand il n'y en a pas (les autres lieux à genre `v` ne changent pas ; non rebâtis).
+- Mesuré : 43 682 → 46 709 triangles au pire, 27 appels, 1 470 784 → 1 520 628 octets, 20,4 → 20,5 Mio. Détail, essais écartés et ce qui reste : `docs/lieux/amsterdam.md`.

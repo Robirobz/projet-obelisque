@@ -156,6 +156,7 @@ RUE.update({
     'am-poste': E('LA POSTE', (238, 198, 44), (30, 52, 110), 'baton', 0.2, 0.2),
     'am-joujou': E('ROI JOUJOU', (196, 40, 44), (250, 214, 60), 'baton', 0.2, 0.2),
     'am-burelio': E('burelio', (72, 76, 80), (244, 242, 236), 'baton', 0.2, 0.2),
+    'am-grignoter': E('PRÊT À GRIGNOTER', (120, 24, 40), (244, 238, 226), 'baton', 0.2, 0.2),
     'am-caraque': E('TABAC LA CARAQUE', (116, 34, 32), (240, 234, 216), 'baton', 0.2, 0.2),
     'am-estuaire': E("GRAND HÔTEL DE L'ESTUAIRE", (214, 204, 182), (98, 66, 18), 'baton', 0.24, 0.2),
     'am-brochecoin': E('BROCHE DU COIN', (150, 40, 30), (250, 226, 120), 'baton', 0.2, 0.2),
