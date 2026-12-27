@@ -7651,3 +7651,12 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - Repris de T611 par `cherry-pick -x` (6930f62f et 988815d0, sans son journal) : `BORNE_M` 2 500 (`shared/zones.ts`), bornes du serveur et de `lireGrimpe` ; `ZONES_PROTO` 11.
 - Relu dans le code : instantanés en centimètres entiers (limite 1e9), grille des marcheurs étendue à toutes les aires ouvertes (+ 40 m), un bit par lieu (31 au plus), `controle.mjs` autour de (20, -40), records sans coordonnées, gestes relayés bornés à ±1e4 ou ramenés par `admettre`. Rien d'autre ne coupe avant y = 2 100 dans ce qui a été cherché. Coût de la grille à Clichy non mesuré.
 - `t667.test.mjs` échoue sur l'ancien code (position, geste, niveau). Ni rendu ni `multi`, serveur non déployé.
+## T666 : raccord `havre`–`amsterdam`, non livré (27 déc. 2026)
+
+Détail et suite : `docs/lieux/havre.md`, « T666 ». Paquets inchangés (`havre` v15, `amsterdam` v8, `clichy` v7), `amsterdam` et `clichy` toujours `horsJeu`.
+
+- **Livré** : options de `voisin.py` et `brouillon.py` (`large`, `barriere_aussi`, `portee`, `fonds`, `avec_loin`, `sol_sans`, `Porte.vider`, `au_loin(partage=…)`), qu'aucune fiche n'emploie ; `havre` et `amsterdam` rebâtis avec elles : octets identiques. `t666-raccord.test.mjs` : la porte (-127 ; 1228) tient les règles des aires dans la chaîne du jeu, deux témoins.
+- **Tour d'essai, retiré** : `havre` v16 à 2 229 056 octets, 60 423 triangles au pire, 38 appels, 24,0 Mio (octets et triangles au-dessus du plafond) ; `amsterdam` v9 à 1 636 100 octets, 49 564 triangles, 35 appels, 21,1 Mio. Un seul tour (enfant, parent) : la stabilité sur deux tours n'a pas été vue.
+- **Bloquant** : les atlas `facade` des deux familles (`haussmann`/`havre`, `amsterdam`/`clichy`) diffèrent sur 9,3 % des pixels (seuil 24/255) ; `raccorder` les suppose égaux. 921 triangles de mur de `havre` et 461 d'`amsterdam` lisent une zone qui diffère.
+- **Portée** : partage à 85 m, passé 45 m de la porte : 355 triangles à portée sur 2 242 hors sol.
+- **Non fait** : aucune image, aucune traversée (sonde écrite, jamais lancée), `clichy` et `haussmann` non rebâtis, `caches.py havre` non refait (le paquet livré n'a pas changé : son relevé reste valable tant que la rue n'est pas ouverte), `horsJeu` non retiré. La construction d'`amsterdam` a tenté de joindre un hôte de textures que le réseau de la session refuse (écorce de platane) ; elle retombe sur le paquet `royale`, octets identiques.
