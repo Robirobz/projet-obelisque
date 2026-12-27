@@ -381,8 +381,8 @@ const enChaine = (k: number) => CHAINE && (NIVEAU[k] > 1 || (ici >= 0 && (NIVEAU
 const touche = (k: number) => k !== ici && porteEntre(k, ici) >= 0;
 /** Remplit ce que l'entrée du cycle dit de la chaîne, pour la zone k. */
 function situer(k: number): void {
-  if (!enChaine(k)) { E.lien = E.ici = undefined; E.hors = E.retour = E.large = false; return; }
-  E.lien = PORTES[porteVers(k, ici)]; E.ici = k === ici; E.retour = ici >= 0 && (PARENT[ici] === k || venue === k); E.hors = !E.ici && !touche(k); E.large = sansMurs(k) || (ici >= 0 && ouvert(ici));
+  if (!enChaine(k)) { E.lien = E.ici = undefined; E.hors = E.retour = E.large = false; E.pres = undefined; return; }
+  E.lien = PORTES[porteVers(k, ici)]; E.ici = k === ici; E.retour = ici >= 0 && (PARENT[ici] === k || venue === k); E.hors = !E.ici && !touche(k); E.large = sansMurs(k) || (ici >= 0 && ouvert(ici)); E.pres = ici >= 0 && PARENT[ici] === k ? ZONES[ici].retourA : undefined;
 }
 const loinLien = (k: number) => distancePorte(PORTES[porteVers(k, ici)], joueurX, joueurY);
 /** La zone k peut être retirée sans que mon joueur le voie. */

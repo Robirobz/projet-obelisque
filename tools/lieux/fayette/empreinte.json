@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 6,
+  "version": 7,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -141,43 +141,6 @@
    "terrasses": 0,
    "fronts_par_immeuble": true,
    "boutiques": {
-    "julespauline": {
-     "metier": "cafe",
-     "rang": "E",
-     "c": [
-      38,
-      54,
-      44
-     ],
-     "nom": "Jules et Pauline",
-     "lettres": [
-      246,
-      234,
-      210
-     ],
-     "genre": "plume",
-     "part": 0.68
-    },
-    "fournilarmand": {
-     "metier": "pain",
-     "rang": "E",
-     "c": [
-      150,
-      98,
-      44
-     ],
-     "nom": "FOURNIL ARMAND",
-     "fond": [
-      232,
-      220,
-      196
-     ],
-     "lettres": [
-      120,
-      70,
-      30
-     ]
-    },
     "sacoche": {
      "metier": "sacs",
      "rang": "T",
@@ -414,38 +377,6 @@
      ],
      "part": 0.6
     },
-    "henrimila": {
-     "metier": "mode",
-     "rang": "P",
-     "c": [
-      236,
-      232,
-      224
-     ],
-     "nom": "Henri & Mila",
-     "fond": [
-      238,
-      234,
-      226
-     ],
-     "lettres": [
-      206,
-      28,
-      44
-     ],
-     "genre": "main",
-     "graisse": 0.2,
-     "ecart": 0.12,
-     "pente": 0.28,
-     "part": 0.72,
-     "cadre": [
-      72,
-      76,
-      80
-     ],
-     "bas": 0.12,
-     "vitrine": "f-blanc"
-    },
     "cascatelle": {
      "metier": "tables",
      "rang": "E",
@@ -571,7 +502,7 @@
      "genre": "plume"
     },
     "cagette": {
-     "metier": "bazar",
+     "metier": "primeur",
      "rang": "E",
      "c": [
       62,
@@ -666,24 +597,6 @@
    "commerces": [
     [
      1,
-     54.5,
-     62.5,
-     "ferme2"
-    ],
-    [
-     1,
-     76.5,
-     84.0,
-     "julespauline"
-    ],
-    [
-     1,
-     88.5,
-     95.5,
-     "fournilarmand"
-    ],
-    [
-     1,
      96.0,
      101.9,
      "sacoche"
@@ -759,12 +672,6 @@
      239.6,
      257.6,
      "coffret"
-    ],
-    [
-     -1,
-     50.0,
-     75.8,
-     "henrimila"
     ],
     [
      -1,
@@ -868,8 +775,64 @@
      52
     ]
    },
+   "repli": {
+    "nom": "opera",
+    "zone": [
+     -75,
+     -115,
+     75,
+     230
+    ],
+    "sol": [
+     -64,
+     -130,
+     64,
+     90
+    ],
+    "pixels": 700,
+    "yeux": [
+     45,
+     265,
+     180
+    ],
+    "cuit": true,
+    "clarte": 1.2,
+    "ligne": 60.0,
+    "fronts": true,
+    "pas": 3.0
+   },
+   "volumes": [
+    {
+     "genre": "voisin",
+     "dans": [
+      [
+       -119.4,
+       -13.9
+      ]
+     ],
+     "haut": 28.0
+    },
+    {
+     "genre": "voisin",
+     "dans": [
+      [
+       -4.2,
+       -40.6
+      ]
+     ],
+     "haut": 25.0
+    }
+   ],
+   "fronts_au_voisin": [
+    [
+     300,
+     1000,
+     404,
+     1210
+    ]
+   ],
    "enrobe_lisse": true
   }
  },
- "sha256": "bc30e61d71a0d07bc4ed68e630134f44673fc2b7c5449e02c8765ac2bd7fb8ae"
+ "sha256": "1ea08043ebb03f96772a2949fa4627b4e7b52fa36f2fa990a696089d1aab8d8e"
 }

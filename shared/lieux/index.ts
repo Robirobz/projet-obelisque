@@ -28,6 +28,7 @@ export const LIEUX: ZoneCat[] = [
   carree,
   carrousel,
   champs,
+  fayette,
   galerie,
   haussmann,
   havre,
@@ -43,7 +44,6 @@ export const LIEUX: ZoneCat[] = [
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);
 
 export const HORS_JEU: ZoneCat[] = [
-  fayette,
   maubeuge1,
   maubeuge2,
   maubeuge3,

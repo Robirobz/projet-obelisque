@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 4,
+  "version": 5,
   "constructeur": "partage",
   "releve_de": "haussmann",
   "releve": {
@@ -160,8 +160,40 @@
      9.0,
      "eglantier"
     ]
-   ]
+   ],
+   "voisin": [
+    {
+     "nom": "fayette",
+     "zone": [
+      -200,
+      0,
+      70,
+      280
+     ],
+     "sol": [
+      0,
+      7,
+      0,
+      0
+     ],
+     "pixels": 600,
+     "yeux": [
+      3,
+      215,
+      16
+     ],
+     "cuit": true,
+     "sol_ici": true,
+     "barriere": [
+      -14.3,
+      14.3,
+      0.55
+     ],
+     "ligne": 60.0
+    }
+   ],
+   "sel": 3
   }
  },
- "sha256": "1289f98d59a743918ea539466e24df020910b81f20ab42bf4dee25fb7dc4ebad"
+ "sha256": "b81a1d69d60b1c282c3ca14057ca5879fb8f39b9f93e2b6ae98013df55915552"
 }
