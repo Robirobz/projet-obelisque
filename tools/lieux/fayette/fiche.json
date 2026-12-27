@@ -3,7 +3,7 @@
   "horsJeu": "T651 : pas encore raccordé à `opera` (étape à part)",
   "rang": 16,
   "paquet": {
-    "version": 4,
+    "version": 5,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -356,7 +356,7 @@
             40,
             44
           ],
-          "nom": "GRIFFES EN STOCK",
+          "nom": "LE CINTRE MALIN",
           "fond": [
             250,
             222,
@@ -848,7 +848,29 @@
           "loggia"
         ]
       ],
-      "voisines_distinctes": true
+      "voisines_distinctes": true,
+      "angles_arrondis": true,
+      "variantes": true,
+      "rdc_sobre": true,
+      "recents": [
+        [
+          16.0,
+          290.0
+        ]
+      ],
+      "recente": {
+        "trame": 1.35,
+        "verre": [
+          118,
+          132,
+          148
+        ],
+        "metal": [
+          46,
+          48,
+          52
+        ]
+      }
     }
   },
   "catalogue": {

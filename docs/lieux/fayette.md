@@ -57,3 +57,24 @@ Toujours **hors jeu**. Relevé des commerces : `commerces.md`, « La Fayette et 
 - Près de la porte (s 0 à 50) : rien de changé.
 
 **Pas vérifié** : lecture des noms à 8 m autrement que sur des vignettes de 600 pixels de large ; nuit ; un mât devant un nom (`mats_cap` non réglé, l'essai `t553-commerces` ne couvre pas ce lieu) ; temps d'image ; iPhone.
+
+## T651, étape 3 bis : angles, immeuble récent, hauts et rez-de-chaussée (27 déc., paquet v5)
+
+Toujours **hors jeu**. Clefs de la fiche : `fiche.md`, « Angles, immeuble récent, hauts et rez-de-chaussée ». Les autres lieux de la rue les allument dans leur fiche (B960).
+
+- **B943, cause et correction.** L'angle de la rue Pillet-Will est arrondi au relevé : sept murs de 0,8 à 1,6 m. `Plan.rangees` ne fait un front que d'un mur de 2,2 m ou d'un mur aligné sur un autre : l'arc restait sans façade et montrait le noyau nu de l'immeuble (`volumes.noyau`). `style.angles_arrondis` (`commun/angles.py`) redresse chaque suite de petits murs sans front (0,5 m d'écart au contour au plus), coud ses bouts aux rangées voisines et en fait des fronts de son immeuble ; un pan dans le plan d'un front court le prolonge. Ici (`rangees.json`) : deux pans de pierre de 2,4 et 3,3 m entre (15,2 ; 259,1) et (9,9 ; 258,2), là où 5,4 m restaient sans façade.
+- **Immeuble récent** (s 277 à 310, D, et ses retours) : `commun/facade_recente.py`, tout en volume sur le relief du mobilier, sans texture ni matière : hall vitré en retrait entre des piles, auvent, allèges de métal, une glace par trame de 1,35 m (clarté et part de ciel tirées au sort, 14 % de stores), lames verticales sombres, attique en retrait. Teintes [E], la trame sombre vient de la photo.
+- **Hauts** (`variantes`) : en plus des trois dessins, trois variantes par maison, jamais celle de la voisine : persiennes blanches ou grises et un seul balcon filant ; dernier étage en retrait derrière un garde-corps, toit plat ; haut comble à deux rangs de lucarnes. Le rez-de-chaussée monte de 4,3 à 4,9 m selon la variante : les lignes d'étage de deux voisines ne s'alignent plus.
+- **Rez-de-chaussée** (`rdc_sobre`) : là où le relevé n'a pas de commerce, croisées dans les refends, baies de bureaux à glace sombre et porte d'immeuble ; plus d'arcade ni de devanture verte tirée au sort sur les fronts qu'on longe.
+- **Nom** : « Griffes en Stock » devient « Le Cintre Malin » (s 181 D), lu entier sur la capture.
+
+**Mesuré** (`lieu.mjs`), v4 puis v5 : 1 447 608 puis 1 458 348 octets (+10 740 ; 1 088 430 téléchargés) ; 27 679 puis 29 169 triangles au pire (+1 490) ; 25 puis 26 appels (`fayette-murs-ombre`, 24 triangles : l'ombre portée sur les pans neufs) ; 19,3 Mio de textures, inchangé ; 17 matériaux dérivés, 0 écart. Six vues à la caméra du jeu, les mêmes avant et après : 39 à 107 appels devenus 40 à 108. Deux constructions de suite identiques à l'octet. `maubeuge3` rebâti : identique à l'octet ; `maubeuge2` rebâti : le même paquet avec et sans ce changement, mais différent du paquet commité (relevé ou outils d'avant, hors de cette étape).
+
+**Reste** (B961) :
+- Les retours sur les rues de côté (fronts à plat de l'atlas) gardent arcades et devantures peintes.
+- Au-dessus du troisième étage, les variantes sortent du cadre à la caméra du jeu quand on longe la façade ; de loin elles se lisent peu. Aucun essai ne les compte (seule l'empreinte de `lieux.test.mjs` les tient), ni `rdc_sobre`.
+- Verre en aplats : pas de reflet ; stores en grandes plaques claires.
+- Métiers primeur, intérim et jeux absents de `pieces_vitrine.py` (inchangé).
+- Taches sombres de la chaussée : cause non cherchée, aucun réglage touché.
+
+**Pas vérifié** : nuit ; fondu de la caméra contre la façade vitrée ; temps d'image ; iPhone.
