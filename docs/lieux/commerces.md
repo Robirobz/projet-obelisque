@@ -294,3 +294,31 @@ OSM, relevé du 27 décembre 2026. **Façades et enseignes non relevées une à 
 | E | restauration rapide | Dunkin' | Dunkerque Donuts |
 | E | tabac | La Havane | Tabac de la Trinidad |
 | E | pharmacie | Pharmacie Européenne | Pharmacie |
+
+T661 : les mêmes noms par paires, au format que lit `t553-commerces` (écart d'au moins deux lettres et deux sons).
+
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Crédit Agricole | Banque | Passé Simple | Futur Antérieur | Au 62 | Le Comptoir Rond |
+| Enfin ! | Tout de Même | Carrefour Express | Croisillon Minute | 1Pas2plus | Trois Pas Menus |
+| Hubsy | La Ruche à Tasses | Crystal'S | Verre Bleu | Sonia L | Nadège R |
+| Jay Collection | Atelier Pinson | SV Collection | Maison Aubépine | Chonbou | Le Bambou Doré |
+| Loyal | La Table Franche | Au Pullman | Au Wagon-Lit | Xing Fu Tang | Perle de Lune |
+| Mïsa Thaï | Lotus Paisible | O bun's | La Brioche Ronde | Le Passé Composé | L'Imparfait |
+| Le Parme | La Violette | Gabin dans le Pétrin | Léon sous la Farine | OrdiPhone Services | Répar'Mobile |
+| Bar À Ongles | Le Vernis Gai | Saint-Lazare Intérim | Gare Emploi | Kangourou kids | Koala Gardes |
+| NOUS anti-gaspi | Rien ne se Perd | Infinity Club | Le Cercle Huit | Bureau Vallée | Plume & Trombone |
+| Mia café | Café Lou | Pleiku | Delta Bol | Yakiochi | Braise Nippone |
+| Brasserie Jaja | Brasserie du Canon | PRC | Allô Réparation | Cava | La Bulle Catalane |
+| Mitsumi | Le Pin Vert | Mi Jia | Chez Nous Nouilles | Optic 2000 | Lunettes d'Or |
+| New Hotel Saint-Lazare | Hôtel de la Verrière | La boutique de copropriétés | Le Syndic Aimable | Mi Tierra | Terre Natale |
+| ByCaliceAlto | La Grande Timbale | Sylvie | Coiffure Odette | Lets | Café Pourquoi Pas |
+| Herboristerie de la Place Clichy | Herboristerie des Simples | Lapeyre | Portes & Croisées | Meilleurtaux | Le Bon Prêt |
+| Aremis | Cabinet Orme | CIC | Banque | La Fête | Le Bal Minuit |
+| Kiosque de Paris | Kiosque | (sans nom) | Journaux | Brasserie Wepler | Brasserie Vauplaine |
+| LCL | Banque | (sans nom) | Journaux | Quick | Burger Dare-Dare |
+| Break Time | La Récré Tardive | Librairie de Paris | Librairie des Deux Rives | Episod | Studios Tempo |
+| Le Cyrano | La Roxane | Le Petit Poucet | Aux Sept Cailloux | Little Italy | Petite Sicile |
+| BNP Paribas | Banque | Club Montmartre | Cercle de la Butte | Pitaya | Mangoustan |
+| Dunkin' | Dunkerque Donuts | La Havane | Tabac de la Trinidad | Pharmacie Européenne | Pharmacie |
+| Pathé Wepler | Cinéma Pénombre |   |   |   |   |

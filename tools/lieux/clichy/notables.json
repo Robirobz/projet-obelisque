@@ -48,7 +48,8 @@
    "sources": [
     "OpenStreetMap, relevé du 27 déc. 2026",
     "Panoramax (instance OSM France) a637d124, 599e867b, e591c8b3 ; cinéma et édicule non vus",
-    "T624 : entourages posés à leur place et vus à la caméra du jeu, dessin jamais comparé à une photo (tools/lieux/commun/clichy.py def p_guimard)"
+    "T624 : entourages posés à leur place et vus à la caméra du jeu, dessin jamais comparé à une photo (tools/lieux/commun/clichy.py def p_guimard)",
+    "T661 : Panoramax c26bc53d et 0a57be52 (mars 2025) regardées, la fonte n'y est pas visible (bouche bâchée, panneau au bord du cadre) : dessin inchangé"
    ],
    "tache": "T617",
    "cout": "une pièce à part"
@@ -59,18 +60,18 @@
    "x": -436,
    "y": 2076,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
-    "façade de cinéma à grande enseigne",
-    "marquise sur le trottoir",
-    "rangée d'affiches, sans affiche réelle"
+    "grande façade de panneaux gris pâle",
+    "marquise sur le trottoir, nom de jeu en grandes lettres",
+    "rangée de cadres d'affiches, sans affiche réelle"
    ],
    "sources": [
     "OpenStreetMap, relevé du 27 déc. 2026",
-    "Panoramax (instance OSM France) a637d124, 599e867b, e591c8b3 ; cinéma et édicule non vus"
+    "Panoramax (instance OSM France) a637d124, 599e867b, e591c8b3 ; cinéma et édicule non vus",
+    "Panoramax 3b14099f (T621) ; T661 : dessiné, vu à la caméra du jeu depuis l'est de la place"
    ],
-   "tache": "T617",
-   "cout": "une pièce à part"
+   "piece": "tools/lieux/commun/clichy.py def immeubles_pierre"
   },
   {
    "osm": "n1426999649",
@@ -241,7 +242,8 @@
    ],
    "sources": [
     "OpenStreetMap, relevé du 27 déc. 2026",
-    "Panoramax (instance OSM France) a637d124, 599e867b, e591c8b3 ; cinéma et édicule non vus"
+    "Panoramax (instance OSM France) a637d124, 599e867b, e591c8b3 ; cinéma et édicule non vus",
+    "T661 : nom de jeu sur un bandeau au-dessus de la véranda, tables devant le store du milieu ; ni médaillons ni banc d'huîtres"
    ]
   },
   {
