@@ -13,9 +13,9 @@ import { COTES, partPermise, surBarriere } from '@shared/portes';
 import { fermerZone, LANES, ouvrirZone, staticGap } from '@shared/world';
 import { GENS } from '@shared/comportements/enfants';
 import { boiteAire, nomPaquet, PORTES, ZONES } from '@shared/zones';
-import { chemin, REGLES } from '../src/zones/cycle';
+import { approche, chemin, REGLES } from '../src/zones/cycle';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
-import { brancher, DT, H, poser, rouler } from './t550-conduite.mjs';
+import { brancher, DT, H, poser, rouler, zone } from './t550-conduite.mjs';
 import { TRAJETS } from './t550-trajets.mjs';
 beforeAll(() => brancher(vi)); afterAll(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
@@ -100,6 +100,26 @@ function aLaMain(sim, vie, cat, x, y) {
   if (!sim.trottoirs.length && Math.abs(prof - 0.4) < 0.5) return null;   // une boîte droite se remplit case entière
   return prof >= 0.4 && (!sim.trottoirs.length || sim.trottoirs.some(dans)) && !(vie.pelouses ?? []).some(dans) && sim.solides.every(q => staticGap(q, x, y) >= 0.55);
 }
+// T625 : `garnier` (à pied seulement) a sa porte à 24 m du trottoir du boulevard. Une voiture qui passait le chargeait : il prenait la seconde place, en vue.
+it('T625 : en voiture, longer la porte du tour de l\'Opéra ne le charge pas, et la porte du boulevard ouvre plus tôt', async () => {
+  const k = ZONES.findIndex(z => z.nom === 'garnier'), g = ZONES[k], lien = PORTES.find(p => p.b === k), T = TRAJETS.find(t => t.nom === 'ouest, par le boulevard'), [x, y, h] = T.depart;
+  const e = (v, cap, roule) => approche(g, { x, y, vx: v * Math.cos(cap), vy: v * Math.sin(cap), lien, roule });
+  expect(Math.hypot(lien.x - x, lien.y - y)).toBeLessThan(REGLES.PRES);
+  // lancée le long de la porte ; la même à pied ; au pas ; lancée droit sur la porte
+  expect([e(8, h, true), e(8, h, false), e(REGLES.VITE - 0.5, h, true), e(10, Math.atan2(lien.y - y, lien.x - x), true)]).toEqual([false, true, true, true]);
+  /** Ce qui reste jusqu'à la porte de `haussmann` (m) quand elle s'ouvre, et si le paquet du tour a été demandé. */
+  const marge = async roule => {
+    H.roule = roule; const s = await poser(...T.depart, 8, T.chaine); let m = -1;
+    await rouler(s, [T.points[0]], 8, { porte: T.porte, apres: () => { if (m < 0 && zone('haussmann').etat === 'ouverte') m = Math.hypot(s.x - 201.96, s.y - 1073.52); } });
+    return [m, H.demandes.some(n => n.startsWith('garnier'))];
+  };
+  try {
+    const [sans, charge] = await marge(false), [avec, rien] = await marge(true);
+    // mesuré le 27 déc. : 23,9 m sans la règle, 46,8 m avec (2,9 s de plus à 8 m/s)
+    expect([charge, rien]).toEqual([true, false]); expect(sans).toBeGreaterThan(0); expect(avec, `sans ${sans.toFixed(1)} m, avec ${avec.toFixed(1)} m`).toBeGreaterThan(sans + 20);
+  } finally { H.roule = true; }
+}, 120000);
+
 it('peupler, rangée par rangée : la même grille que case par case', async () => {
   for (const nom of ['augustin', 'havre', 'tuileries']) {
     const cat = ZONES.find(z => z.nom === nom), p = lirePaquet(await decompresser(deBase64(readFileSync(new URL('../public/zones/' + nomPaquet(cat), import.meta.url), 'latin1'))), cat, 1); garer(p.sim, p.vie, cat);

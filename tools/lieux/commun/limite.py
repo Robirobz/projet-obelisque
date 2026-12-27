@@ -16,6 +16,7 @@ from zones_madeleine import morceau
 from zones_outils import Maille, trancher
 
 AU_SOL = ('z-sol', 'z-bordure', 'z-peinture')
+DRESSE = 0.5                                                                      # m : au-dessus, un triangle d'une feuille de sol est un pan dressé
 PLEIN = ('vcFlat', 'vcFlatP')                                                     # dans un lieu, le même matériau : un seul lot pour la vue
 
 
@@ -29,12 +30,15 @@ class Limite:
         a, b = self.r.lieu(np.asarray(x, float), np.asarray(y, float)); return (a - np.interp(b, self.Y, self.X)) * self.sens > 0
 
     def sol(self, m):
-        """(chez moi, chez l'autre) d'un maillage posé au sol, taillé le long des marches `sol` : ses triangles sont trop grands pour être triés entiers."""
+        """(chez moi, chez l'autre) d'un maillage posé au sol, taillé le long des marches `sol` : ses triangles sont trop grands pour être triés entiers.
+        Ses pans dressés (le fond de 6,5 m derrière chaque façade) suivent leur façade, triés par leur milieu comme les volumes : taillé avec le sol,
+        le fond de l'immeuble de `garnier` restait debout, gris, contre la vraie banque (vu de (330 ; 1071) cap 60)."""
+        haut = np.asarray(m.a['position'], float).reshape(-1, 3)[np.array(m.idx, int).reshape(-1, 3)][:, :, 1].max(1) > DRESSE; haut_moi, haut_lui = self.volumes(morceau(m, haut)); m = morceau(m, ~haut)
         self.retour.maille(m); moi, lui, reste = Maille(m.attrs, m.fixes), Maille(m.attrs, m.fixes), m
         for y, x in self.l['sol']:
             tranche, reste = trancher(reste, 'y', y); nord, sud = trancher(tranche, 'x', x)
             joindre(moi, sud if self.sens > 0 else nord); joindre(lui, nord if self.sens > 0 else sud)
-        self.r.maille(moi); self.r.maille(lui); return moi, lui
+        self.r.maille(moi); self.r.maille(lui); joindre(moi, haut_moi); joindre(lui, haut_lui); return moi, lui
 
     def volumes(self, m, troncs=None):
         """(chez moi, chez l'autre) par le milieu de chaque triangle ; un houppier suit son tronc (`troncs` : x, y du jeu)."""

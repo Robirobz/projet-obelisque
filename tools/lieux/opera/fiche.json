@@ -7,7 +7,7 @@
   },
   "rang": 15,
   "paquet": {
-    "version": 5,
+    "version": 6,
     "constructeur": "partage",
     "releve_de": "haussmann",
     "releve": {
@@ -236,8 +236,16 @@
             16
           ],
           [
-            1000,
+            466.6,
             16
+          ],
+          [
+            466.61,
+            45
+          ],
+          [
+            1000,
+            45
           ]
         ],
         "sol": [

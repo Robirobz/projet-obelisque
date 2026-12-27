@@ -70,3 +70,5 @@ Paquet v4 : pignons taillés (`tronchet.md`, T571), comme dans `haussmann` v15, 
 ## T625 (27 déc.)
 
 Paquet v5 (1700232 octets) : bras d'aire de la rue Scribe jusqu'à la porte de `garnier`, barrière `porte-garnier`, et ce qui est au sud de la ligne des deux lieux rangé dans `loin-garnier-*` (`style.aire`, `sans_fermeture`, `limite` ; `docs/lieux/garnier.md`, T625). Le dos de la banque est gardé (il est vu du tour). `haussmann` et `augustin` non rebâtis.
+
+Paquet v6 (1 694 528 octets, 40 072 triangles au pire, 37 appels, 23,4 Mio) : la ligne des deux lieux suit le trottoir de la rue Halévy puis passe à 45 m, les commerces à l'est du carrefour restent sous le nom d'`opera` ; les fonds dressés de la feuille de sol suivent leur façade (`docs/lieux/garnier.md`, « Corrections avant relecture »).
