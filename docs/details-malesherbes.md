@@ -20,7 +20,7 @@ Entrée de `tools/lieux/malesherbes/fiche.json`. **Repère** : origine au débou
 
 ## Édifices notables
 
-Liste : `tools/lieux/malesherbes/notables.json`. Rang 1 : l'église Saint-Augustin au fond nord-ouest, la Madeleine au fond sud-est. Rang 2 : hôtel Sédille (n° 28, Paul Sédille, 1877, monument historique [P]) : côté nord-est, y 363 à 383, pierre blonde à bossages, porte de chêne sous un encadrement sculpté, baies à grilles, balcon de fer sur consoles, frontons, quatre niveaux (photo 2025-04) ; dessiné (T584). Immeubles protégés des n° 84 à 90 : au-delà de la place Saint-Augustin, hors lieu [P].
+Liste : `tools/lieux/malesherbes/notables.json`. Rang 1 : l'église Saint-Augustin au fond nord-ouest, la Madeleine au fond sud-est. Rang 2 : hôtel Sédille (n° 28, Paul Sédille, 1877, monument historique [P]) : côté nord-est, y 363 à 383, pierre blonde à bossages, porte de chêne sous un encadrement sculpté, baies à grilles, balcon de fer sur consoles, frontons, quatre niveaux (photo 2025-04) ; dessiné (T584), sur sa propre parcelle, plus bas que ses voisins, sous un brisis de zinc (T674). Immeubles protégés des n° 84 à 90 : au-delà de la place Saint-Augustin, hors lieu [P].
 
 ## Commerces
 
@@ -36,14 +36,14 @@ Position = côté et milieu de la devanture dans le repère de la rue ; longueur
 | SO 87 | 5 | chaussures homme | Bowen | Brogan | brun noir, blanc cassé | souliers | à l'estime (OSM) ; en photo 2024-11 ce front n'est vu que de loin, derrière une palissade de chantier (y 60 à 75) |
 | SO 93 | 6 | chaussures | Manfield | Menfort | store brun rouge #963e2c, lettres claires | souliers | photos 2024-11 et 2025-06 |
 | SO 99 | 6 | vêtements homme | Stanbridge | Stanbrook | gris ardoise #3a3c46, store bleu marine, blanc | mannequins, fond blanc | photo 2025-06 |
-| SO 131 | 10 | banque | Société Générale | Société Généreuse | immeuble moderne sombre, bandeau noir, blanc, emblème rouge | guichets ; puis 9 m de vitrage sans objet | photo 2025-06 |
+| SO 137 | 23 | banque | Société Générale | Société Généreuse | immeuble haussmannien à soubassement moderne haut de deux niveaux (T674) : piles lisses de pierre blanche, quatre baies noires de 3,5 m, le nom sur le bandeau noir des deux du milieu, vitrage sombre au-dessus, porte cochère bleue au bout nord | guichets ; lames noires dans la dernière baie | photo 2025-06 |
 | SO 153 | 7 | bureaux à louer | Cabinet Courtois (vide) | ici bientôt | gris sombre | vitrage nu | photo 2025-06 |
 | SO 165 | 9 | salades | Jour | Matin Salades | blanc, store vert d'eau #289682, blanc | cageots, terrasse | photo 2025-06 |
 | SO 175 | 9 | champagne | Louis Roederer | Maison Rozier | pierre, cadres dorés, lettres or sur pierre, sans store, angle arrondi | bouteilles | photo 2025-06 |
 | SO 208 | 6 | sandwicherie | Lina's | Sandwichs | vert sombre, store vert #1e543c, crème | comptoir, terrasse | photo 2025-04 |
 | SO 216 | 8 | café | Le Malesherbes | Café du Boulevard | boiserie brune, store crème #e2d6b8, lettres brunes | terrasse | photo 2025-04 |
 | SO 233 | 14 | bureaux partagés | Regus | Régence Bureaux | noir, blanc ; porte cochère bleue à côté (y 222) | hall | photo 2025-04 |
-| SO 258 | 16 | cabinet d'avocats | Willkie Farr & Gallagher | Avocats | immeuble de verre vert (n° 21-23), rez-de-chaussée vitré | hall | photo 2025-04 ; les étages de verre ne sont pas dessinés |
+| SO 259 | 14,5 | cabinet d'avocats | Willkie Farr & Gallagher | (aucune enseigne, comme sur la photo) | immeuble de verre des n° 21-23 (T674), de y 251,5 à 266 : hall vitré sur deux niveaux, deux portes de bois roux, cinq rangs de neuf glaces entre deux joues blanches, étage en retrait | hall | photo 2025-04 ; bords visés depuis deux panoramas, à 2 m près |
 | SO 273 | 8 | thés | Betjeman & Barton | Bertram et Barnes | noir, store rouge #b02826, blanc | boîtes à thé | photo 2025-04 |
 | SO 282 | 7 | fermé | (rideau vert d'eau, nom illisible) | ici bientôt | rideau baissé | rideau | photo 2025-04 |
 | SO 289 | 6 | vide | (local vacant) | travaux | rideau gris | rideau | photo 2025-04 |

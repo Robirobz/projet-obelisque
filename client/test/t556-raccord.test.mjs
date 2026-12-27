@@ -68,7 +68,13 @@ describe('T556 : la rue Royale et la Madeleine', () => {
     // T601 : la place range dans la coupe de son annexe ce qui passe la porte du boulevard Malesherbes et taille son sol au plan de la porte (x -64,3) ; la vue de la rue,
     // bâtie avant, garde ces triangles entiers. T673 : admis là où les morceaux de la place recouvrent le triangle entier, pas plus (un sol perdu ne passe pas), où qu'il soit :
     // la coupe prend aussi, au nord du débouché, ce qui est à l'ouest de x -79,6
-    for (const [v, r] of [[vPlace, rPlace], [vRue, rRue]]) { const m = manquants(v, r); expect(m.length).toBeLessThan(v.length * 0.15); expect(m.filter(t => !pave(t, r) && (t.mat !== 'vcFlat' || !(auTronc(t) || aplat(t))))).toEqual([]); }
+    // T678 : le pignon au nord du débouché du boulevard (plan y 563, x de -76,8 à -64,8). `degager` (T571) le taille dans la place autour de la façade de `malesherbes`
+    // qui s'y adosse (19,9 m dans son paquet v6 ; 12 m quand `madeleine` v6 fut bâti) ; la vue de la rue, tirée du brouillon sans voisin, le garde entier depuis 12 m.
+    // Admis dans ce plan seulement, et tant que la place en garde le haut
+    const pignonNord = t => t.v.every(s => Math.abs(s[2] + 563) < 0.02 && s[0] > -76.85 && s[0] < -64.75 && s[1] > 11.95);
+    expect(rPlace.filter(t => pignonNord(t) && t.v.every(s => s[1] > 19.85)).length).toBeGreaterThan(0);
+    for (const [v, r] of [[vPlace, rPlace], [vRue, rRue]]) { const m = manquants(v, r); expect(m.length).toBeLessThan(v.length * 0.15); expect(m.filter(t => !pave(t, r) && !(v === vPlace && pignonNord(t)) && (t.mat !== 'vcFlat' || !(auTronc(t) || aplat(t))))).toEqual([]); }
+    expect(manquants(vPlace, rPlace).filter(pignonNord).length).toBe(2);
     // témoin : sans le bout coupé du sol de la place, ce recouvrement manque
     const entier = manquants(vPlace, rPlace).filter(t => pave(t, rPlace)), coupe = new Set(triangles(lot(place.paquet, n => n === 'madeleine-sol').map(m => ({ ...m, idx: m.idx.slice(m.idx.length - 3 * m.coupes.reduce((s, c) => s + c[1], 0)) }))).map(t => JSON.stringify(t.v)));
     expect(coupe.size).toBeGreaterThan(0); expect(entier.filter(t => !pave(t, rPlace.filter(u => !coupe.has(JSON.stringify(u.v))))).length).toBeGreaterThan(0);

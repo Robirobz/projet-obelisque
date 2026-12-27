@@ -228,3 +228,9 @@ Les annexes tirées du paquet d'un voisin changé sont refaites à la fusion. Le
 ## T679
 
 Les trois passages `pepiniere`–`augustin` (rue de la Pépinière, rue de l'Arcade, bout sud de la rue de Rome) et T677 : `pepiniere.md`, `augustin.md`, `havre.md`, « T679 ». `pepiniere` reste `horsJeu` : son ouverture vient avec sa PR. À pied, aux touches, les trois portes et celle de la cour de Rome se passent dans les deux sens sans arrêt ; en voiture, voir `pepiniere.md` (tout n'a pas été roulé). Les deux côtés gardent leur bout fermé comme vue lointaine (`garde`) : du côté de `pepiniere`, la place Saint-Augustin est donc encore un front à l'estime tant qu'`augustin` n'est pas chargé.
+
+## T674
+
+`malesherbes.md`, « T674 ». Immeuble de verre des n° 21-23, soubassement moderne de la banque (immeuble haussmannien au-dessus : les photos le disent) et hôtel Sédille sur leurs propres parcelles (`style.volumes`, `parcelle`), `malesherbes` v7. Leçon pour les autres rues : un immeuble posé devant une façade de l'atlas est traversé par son relief ; il lui faut sa parcelle, et sa géométrie dans le relief des façades (sans portée), pas dans celui des boutiques (200 m). Annexes des voisins à refaire à la fusion.
+
+**T680** : voitures garées posées sur la mauvaise diagonale quand un trottoir descend vers la droite (`garer`), puis la fin du parcours en voiture. **T681** : `malesherbes`, hôtel Sédille (étages presque nus), glaces des nos 21-23, enseigne « MUTUELLE » double, arcades répétées ; puis les annexes de `madeleine` et d'`augustin` refaites. Ensuite la relecture, puis la PR.

@@ -108,6 +108,14 @@ def dallage(poly, y, sens):
     return [[round(x, 2), round(v, 2)] for x, v in r] if len(r) > 2 else None
 
 
+def deboucher(trottoirs, debouches):
+    """T678 : les trottoirs ouverts aux débouchés `[x, y0, y1]` de la fiche (une rue qui sort par un front est ou ouest) : celui que traverse
+    le plan x perd sa bande de y0 à y1. Sans cela `garer` range des voitures le long de sa bordure, en travers de la rue qui débouche."""
+    for x, y0, y1 in debouches:
+        trottoirs = [q for p in trottoirs for q in ((dallage(p, y0, -1), dallage(p, y1, 1)) if min(c[0] for c in p) < x < max(c[0] for c in p) else (p,)) if q]
+    return trottoirs
+
+
 def partager(nom, brut):
     """(solides, trottoirs, mailles, textures, matériaux, mobilier, copies) de `royale` ou de `madeleine`."""
     rue = nom == 'royale'; moi, lui = (0, 1) if rue else (1, 0); parts = ([], [])
@@ -156,5 +164,6 @@ def partager(nom, brut):
     bord = lambda s, k: s['y'] + k * (s['r'] if 'r' in s else s['hh'])
     solides = [s for s in brut['solides'] if (bord(s, -1) < PORTE_Y if rue else bord(s, 1) > PORTE_Y - RECOUVRE)]
     trottoirs = [q for q in (dallage(p, PORTE_Y if rue else PORTE_Y - RECOUVRE, -1 if rue else 1) for p in brut['dallages']) if q]
+    trottoirs = deboucher(trottoirs, F.fiches()[nom]['paquet'].get('style', {}).get('debouches', []))
     mobilier = [m for m in brut['mobilier'] if (m[2] < PORTE_Y) == rue]
     return solides, trottoirs, mailles, textures, mats, mobilier, [dict(nom='platanes', modele='platane', mat='z-platane', niveaux=PL.NIVEAUX, poses=poses.reshape(-1).tolist())]

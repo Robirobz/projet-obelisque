@@ -5,13 +5,14 @@
     "ecran": "les baies de la rue Royale, comptées depuis cette porte, et le bout de la rue (454,5)",
     "carrefour": "T601 : la porte du boulevard Malesherbes est à 94 m de celle de la rue Royale, en vue l'une de l'autre : les deux voisins se chargent ensemble. Son point est en y 512 (le débouché va de 493,4 à 563) pour rester à plus de 150 m de la porte de la rue Tronchet",
     "annexes": "T601 : le boulevard Malesherbes. La coupe prend tout ce qui passe la porte dans le débouché (y 493,5 à 562,9) et, au nord, ce qui est à l'ouest de x -79,6 : le bout de boulevard dessiné ici, ses chaînes, son église lointaine",
-    "sansPlace": "au-delà de l'aire : la place de la Concorde se voit de partout ici, sauf derrière l'église"
+    "sansPlace": "au-delà de l'aire : la place de la Concorde se voit de partout ici, sauf derrière l'église",
+    "debouches": "T678 : [x, y0, y1], le trottoir que traverse le plan x est ouvert de y0 à y1 (`sim.trottoirs` seulement, le sol dessiné ne change pas) : sans cela `garer` range des voitures en travers de la rue qui débouche. Ici le boulevard Malesherbes ; la rue de Sèze y viendra avec sa porte (T591)"
   },
   "rang": 1,
   "paquet": {
-    "version": 6,
+    "version": 7,
     "constructeur": "zones_madeleine",
-    "style": {"commerces": [
+    "style": {"debouches": [[-64.3, 497.4, 562.9]], "commerces": [
       ["o", 443.1, 456.2, "diaurel"], ["e", 439.3, 456.2, "laurier"], ["s", -58, -48, "cacao"], ["s", 48, 58, "corvisart"], ["o", 457.4, 464.6, "chardon"],
       ["o", 465, 472.6, "tempslent"], ["o", 473, 480.6, "pivoinet"], ["o", 481.2, 493.2, "carafon"], ["m", 7.8, 17.6, "tesselia"], ["m", 18, 26, "samsonnet"],
       ["o", 563.6, 576, "cafefaucheval"], ["o", 576.4, 583, "faucheval"], ["o", 583.4, 589.8, "eclusette"], ["o", 590.2, 597.4, "prunelier"], ["o", 597.8, 607.6, "kaspienne"],
