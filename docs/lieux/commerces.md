@@ -319,7 +319,7 @@ Vus et absents du tableau :
 | 102 (1326,2473) | café-tabac | Le Balto | Le Balthazin ✓ |
 
 ## La Fayette et Le Peletier (T632, 27 déc. 2026)
-Futurs `fayette` (jusqu'à s 311) et `peletier`. Qui est là : OpenStreetMap du 27 déc. (dates de passage surtout vides ou 2025-2026), non recoupé sur le web ; devantures vues sur Panoramax (juillet 2024 et 2025) côté La Fayette seulement. G = nord-ouest, D = sud-est ; s depuis la porte d'`opera`. Noms repris : Henri & Mila, Monoprune, Galeries Fayolette. Remplacés par B948 (un homonyme relevé ou nom trop courant) : Le Régent, Le Jasmin, La Tablée, La Loggia, La Galettière, La Cagette, Fin de Série, Allô Portable, La Sacoche, La Cascatelle, Douze Heures, Intérim Santé, Bel Écho (deux commerces le portaient ; il reste à VivaSon, maubeuge sud) ; « Miche Dorée » (boulangerie de Montréal) l'avait été par T651. Banques, pharmacies, bâtiments publics : nom de métier.
+Futurs `fayette` (jusqu'à s 311) et `peletier`. Qui est là : OpenStreetMap du 27 déc. (dates de passage surtout vides ou 2025-2026), non recoupé sur le web ; devantures vues sur Panoramax (juillet 2024 et 2025) côté La Fayette seulement. G = nord-ouest, D = sud-est ; s depuis la porte d'`opera`. Noms repris : Henri & Mila, Monoprune, Galeries Fayolette. Remplacés par B948 (un homonyme relevé ou nom trop courant) : Le Régent, Le Jasmin, La Tablée, La Loggia, La Galettière, La Cagette, Fin de Série, Allô Portable, La Sacoche, La Cascatelle, Douze Heures, Intérim Santé, Bel Écho (deux commerces le portaient ; il reste à VivaSon, maubeuge sud) ; « Miche Dorée » (boulangerie de Montréal) l'avait été par T651. Par T652 (étape 3, 20 recherches) : La Grange aux Oies (deux restaurants de ce nom) et L’Olivette Gourmande (un restaurant « L’Olivette » à Marseille) ; les 18 noms propres de `peletier` sont cherchés. Banques, pharmacies, bâtiments publics : nom de métier.
 
 État des noms (B948) : ✓ cherché sur le web (27 déc.), aucun commerce de ce nom et de ce métier relevé ; (métier) nom de métier, rien à chercher ; (repris) nom déjà en jeu ; **sans marque : pas cherché** (B962, budget de recherches épuisé ; y compris des remplaçants de B962). Le registre des marques (INPI) n'est pas accessible aux robots : tout reste à y vérifier à la main.
 
@@ -349,24 +349,24 @@ Futurs `fayette` (jusqu'à s 311) et `peletier`. Qui est là : OpenStreetMap du 
 | 250 G (569,1321) | 13 La Fayette | primeur | Mon-marché.fr | Mon Maraîchin ✓ |
 | 271 G (586,1334) | 15 La Fayette | intérim | Appel Médical ; Randstad | Rappel Médic ✓ ; Rondeval ✓ |
 | 294 G (596,1355) | | restaurant | Il Palazzo | Il Palafitto ✓ |
-| 313 D (632,1349) | 22 La Fayette | assurance | Allianz | La Salamandre Assurances |
-| 320 D (637,1354) | 22 La Fayette | timbres | Yvert et Tellier | La Dentelure |
+| 313 D (632,1349) | 22 La Fayette | assurance | Allianz | La Salamandre Assurances ✓ |
+| 320 D (637,1354) | 22 La Fayette | timbres | Yvert et Tellier | La Dentelure ✓ |
 | 333 D (646,1363) | 24 La Fayette | café (devanture vert sombre) | Good News | La Bonne Gazette ✓ |
 | 338 G (627,1388) | | mutuelle | Carac | Mutuelle (métier) |
-| 343 D (653,1370) | | coiffeur | Claude Pascal | Basile Frisquet |
+| 343 D (653,1370) | | coiffeur | Claude Pascal | Basile Frisquet ✓ |
 | 377-389 D (680,1391) | | banque ; restauration | Crédit Mutuel ; Cojean | Banque (métier) ; Verdurine ✓ |
 | 438 G (699,1457) | | restaurant (bandeau blanc) | Wowcrab | Le Tourteau Rieur ✓ |
-| 446 G (704,1463) | | salle des ventes | Leducq | Enchères Marteau-Plume |
-| 464-482 G (720,1480) | 37-39 La Fayette | restaurant ; vide | Mûre ; (ex Long & Tee) | Framboisine ; vide (métier) |
-| 510 D (771,1495) | | tailleur | Atelier NA | Le Dé à Coudre Bleu |
-| 536-545 D (770,1535) | 43 La Fayette | restauration | Med'eat ; Pizza di Loretta ; Dayz | L’Olivette Gourmande ; Four de Nonna Zita ; La Pause Cadran |
-| 537-548 G (740,1535) | | restauration, cordonnier | Label Ferme ; Gontran ; Kisoro Sushi ; Cordonnier | La Grange aux Oies ; Maison Perluche ; Le Radeau à Makis ; Cordonnier (métier) |
+| 446 G (704,1463) | | salle des ventes | Leducq | Enchères Marteau-Plume ✓ |
+| 464-482 G (720,1480) | 37-39 La Fayette | restaurant ; vide | Mûre ; (ex Long & Tee) | Framboisine ✓ ; vide (métier) |
+| 510 D (771,1495) | | tailleur | Atelier NA | Le Dé à Coudre Bleu ✓ |
+| 536-545 D (770,1535) | 43 La Fayette | restauration | Med'eat ; Pizza di Loretta ; Dayz | Le Mezzé Baladeur ✓ ; Four de Nonna Zita ✓ ; La Pause Cadran ✓ |
+| 537-548 G (740,1535) | | restauration, cordonnier | Label Ferme ; Gontran ; Kisoro Sushi ; Cordonnier | Ferme Estampille ✓ ; Maison Perluche ✓ ; Le Radeau à Makis ✓ ; Cordonnier (métier) |
 | 553 D (761,1544) | | beauté | Color Forever | Teinte Toujours ✓ |
-| 567 D (770,1562) | | restauration | mongoo | La Papaye Songeuse |
-| 581 D (757,1573) | 38 Le Peletier | supérette | PrimaPrix | Tarif Pirouette |
+| 567 D (770,1562) | | restauration | mongoo | La Papaye Songeuse ✓ |
+| 581 D (757,1573) | 38 Le Peletier | supérette | PrimaPrix | Tarif Pirouette ✓ |
 | 586 G (733,1573) | | administration | DRAC Île-de-France | plaque lisse (métier) |
-| 621 D (748,1611) | | reprographie | Copy-Top | Le Calque Pressé |
-| 622 G (730,1610) | | restauration | Goutu | La Croque Rieuse |
-| 625 G (729,1613) | | opticien | Krys | Les Besicles d’Oscar |
+| 621 D (748,1611) | | reprographie | Copy-Top | Le Calque Pressé ✓ |
+| 622 G (730,1610) | | restauration | Goutu | La Croque Rieuse ✓ |
+| 625 G (729,1613) | | opticien | Krys | Les Besicles d’Oscar ✓ |
 | 628 D (748,1619) | | librairie de BD | Bulles en tête | Cases en Cascade ✓ |
-| 635-637 G (720,1622) | | bar, restauration, serrurier | Le Monaco ; district cooking ; artisan | Le Rocher Princier ; Cuisine de Quartier (métier) ; Serrurier (métier) |
+| 635-637 G (720,1622) | | bar, restauration, serrurier | Le Monaco ; district cooking ; artisan | Le Rocher Princier ✓ ; Cuisine de Quartier (métier) ; Serrurier (métier) |
