@@ -213,3 +213,14 @@ Bouche de la rue Vignon sur la rue Tronchet : le même dessin, `vignon` fermé o
 **T675** : `pepiniere`, le toit de la pointe d'îlot rue de Rome / rue Saint-Lazare donné à un seul paquet, et le pignon nu à l'angle droit de la rue de Rome vu au retour vers la gare (T671). **T676** : `check --lieu` passe alors qu'un essai du lieu a une faute de syntaxe (`t606-cour-de-rome`, vu par T671) : l'étape `zones` doit lancer les essais nommés d'après une tâche du lieu.
 
 **T677** (bloquant avant d'ouvrir `pepiniere`) : vue lointaine de `havre` depuis la cour de Rome, porte fermée : ôter le triangle qui flotte à droite de la pointe et y mettre le pan coupé de l'angle sud (T675 ; champ facultatif dans l'outil des vues lointaines : garder les triangles du voisin dans des contours donnés). Avec les passages `pepiniere`–`augustin`.
+
+## T673
+
+`malesherbes.md`, « T673 ». À pied, les deux portes du boulevard se passent sans attente (clôture d'`augustin` rangée dans la coupe, fermeture du brouillon ôtée du débouché de la Madeleine) ; `t556-raccord` vert ; `sansPlace` : exception écrite, poses dans `exceptions.mjs`. **En voiture, le débouché de la Madeleine est encore barré par des voitures garées de la place : pas de PR avant.** Piège pour les autres rues : le brouillon ferme tout bout d'aire sans mur, porte d'un lien comprise (`_barrer` ne connaît que la porte du lieu et `style.voisin`) ; et `garer` aligne des voitures le long d'un trottoir qui passe devant un débouché. Marcher et rouler chaque porte aux touches : une pose ne le voit pas.
+
+**Après T673**, trois tâches en parallèle, chacune sur ses paquets :
+- **T674** (`malesherbes` seul) : nos 21-23 et banque moderne ; aujourd'hui des bandes passent devant des fenêtres haussmanniennes.
+- **T678** (`madeleine` seule, et `lointain.ts`) : voitures garées en travers du débouché, le boulevard et ses voisines en voiture, la grue de l'horizon repliée dès la place de la Madeleine.
+- **T679** (`pepiniere`, `augustin`, `havre`) : les trois passages vers Saint-Augustin, et T677. Ne se fusionne qu'après la PR de `malesherbes`.
+
+Les annexes tirées du paquet d'un voisin changé sont refaites à la fusion. Leçon pour les autres rues : le brouillon ferme tout bout d'aire sans mur, même une porte, et `garer` gare en travers des débouchés : **chaque porte se passe à pied et en voiture avant de rendre**.

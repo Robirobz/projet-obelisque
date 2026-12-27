@@ -86,3 +86,10 @@ Paquet v6 inchangé, annexe `madeleine-malesherbes-v2.txt`.
 - **`marche-corps`** : 0 case. Les 3 cases étaient un de ces faux troncs, en (-64,5 ; 497,0), dans l'aire de la place.
 - **Appels : 46, exception écrite** (`exceptions.mjs`, décision de `rues-liaison.md`). 39 du paquet et 7 de l'annexe ; rien à fondre sans changer un ton (murs au soleil et à l'ombre) ou reconstruire `royale` et `madeleine` ensemble. Condition tenue sur les vues mesurées : 76 à 110 appels, 269 252 triangles au plus (porte fermée, 4 poses), 86 et 87 appels porte ouverte.
 - La boîte `retirer` [-65,6 ; 493,5 ; -64,9 ; 497,4] de T601 ne sert plus à rien ; la retirer change la coupe, donc le paquet : à la prochaine version.
+
+## T673, annexe du boulevard v3 ; `t556-raccord` (27 déc.)
+
+Paquet v6 inchangé à l'octet, annexe `madeleine-malesherbes-v3.txt` (331 528 octets, 4 356 triangles), refaite sur `malesherbes` v6.
+
+- **`t556-raccord`, deux rouges, rien de perdu.** (1) La coupe de T601 taille le sol de la place au plan de la porte du boulevard (x -64,3), aussi au nord du débouché (ce qui est à l'ouest de x -79,6) : la vue lointaine de `royale` v26, bâtie avant, garde ces triangles entiers. Un triangle de 455 m² ((-38,6 ; 516,1), (-30,4 ; 526,2), (-84,8 ; 570,2)) échappait à la dispense de l'essai, écrite pour y 493 à 563,5 ; la place le dessine en trois morceaux de même aire (454,98 m²), dont un dans le bout fermé. L'essai juge maintenant par recouvrement, où que ce soit : un triangle de la vue absent de la place n'est admis que si des triangles de la place, même matériau, même plan, le couvrent en 78 points ; témoin : sans le bout fermé, le recouvrement manque. `royale` n'est pas reconstruite : sa vue montre la même surface. (2) « expected 0 to be 6 » : les six solides de chaînes en travers du débouché, ôtés exprès par T601 ; l'essai attend qu'aucun solide n'y soit, et que les chaînes restent dessinées dans le bout fermé. Somme des solides des deux paquets : 276.
+- **Voitures garées en travers du débouché** : `malesherbes.md`, « T673 », reste 1. À corriger ici (trottoir ouest d'un seul tenant).

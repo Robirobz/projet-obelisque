@@ -23,6 +23,16 @@ function manquants(a, b, mat = false) {
   const G = new Map(), cle = (x, y, z) => `${x},${y},${z}`; for (const t of b) { const k = cle(...milieu(t).map(c => Math.floor(c * 10))); G.has(k) ? G.get(k).push(t) : G.set(k, [t]); }
   return a.filter(t => { const m = milieu(t); for (let q = 0; q < 8; q++) { const l = G.get(cle(...m.map((c, k) => Math.floor(c * 10 + (q >> k & 1 ? 0.1 : -0.1))))); if (l?.some(u => (!mat || u.mat === t.mat) && pareils(t, u))) return false; } return true; });
 }
+/** T673 : `t` est recouvert par des triangles de `r` du même matériau, dans son plan à 2 cm : la même surface, taillée autrement. Jugé en 78 points du triangle. */
+function pave(t, r) {
+  const V = s => new THREE.Vector3(s[0], s[1], s[2]), [a, b, c] = t.v.map(V), plan = new THREE.Plane().setFromCoplanarPoints(a, b, c), o = new THREE.Vector3(), N = 12;
+  const ici = r.filter(u => u.mat === t.mat && u.v.every(s => Math.abs(plan.distanceToPoint(V(s))) < 0.02)).map(u => new THREE.Triangle(...u.v.map(V)));
+  for (let i = 0; i < N; i++) for (let j = 0; i + j < N; j++) {
+    const p = a.clone().addScaledVector(b.clone().sub(a), (i + 1 / 3) / N).addScaledVector(c.clone().sub(a), (j + 1 / 3) / N);
+    if (!ici.some(u => u.closestPointToPoint(p, o).distanceTo(p) < 0.02)) return false;
+  }
+  return true;
+}
 
 describe('T556 : la rue Royale et la Madeleine', () => {
   it('chaîne : place, rue, Madeleine, Tronchet ; la page garde le protocole du serveur en place', () => {
@@ -55,9 +65,13 @@ describe('T556 : la rue Royale et la Madeleine', () => {
     const poses = paquet.inst[0].poses, auTronc = t => { const [x, , z] = milieu(t); for (let i = 0; i < poses.length; i += 5) if (Math.hypot(poses[i] - x, poses[i + 2] - z) < 0.4) return true; return false; };
     // T566 : un commerce de l'autre lieu y tient en deux aplats, une glace de 0 à 3 m et un bandeau de 3 à 3,6 m
     const aplat = t => t.v.every(s => [0, 3, 3.6].some(z => Math.abs(s[1] - z) < 0.005));
-    // T601 : la place range dans la coupe de son annexe ce qui passe la porte du boulevard Malesherbes (x -64,3) et y taille son sol ; la vue de la rue, bâtie avant, garde là ses triangles entiers
-    const passeBoulevard = t => t.v.some(q => q[0] < -64.29 && -q[2] > 493 && -q[2] < 563.5);
-    for (const [v, r] of [[vPlace, rPlace], [vRue, rRue]]) { const m = manquants(v, r); expect(m.length).toBeLessThan(v.length * 0.15); expect(m.filter(t => !passeBoulevard(t) && (t.mat !== 'vcFlat' || !(auTronc(t) || aplat(t))))).toEqual([]); }
+    // T601 : la place range dans la coupe de son annexe ce qui passe la porte du boulevard Malesherbes et taille son sol au plan de la porte (x -64,3) ; la vue de la rue,
+    // bâtie avant, garde ces triangles entiers. T673 : admis là où les morceaux de la place recouvrent le triangle entier, pas plus (un sol perdu ne passe pas), où qu'il soit :
+    // la coupe prend aussi, au nord du débouché, ce qui est à l'ouest de x -79,6
+    for (const [v, r] of [[vPlace, rPlace], [vRue, rRue]]) { const m = manquants(v, r); expect(m.length).toBeLessThan(v.length * 0.15); expect(m.filter(t => !pave(t, r) && (t.mat !== 'vcFlat' || !(auTronc(t) || aplat(t))))).toEqual([]); }
+    // témoin : sans le bout coupé du sol de la place, ce recouvrement manque
+    const entier = manquants(vPlace, rPlace).filter(t => pave(t, rPlace)), coupe = new Set(triangles(lot(place.paquet, n => n === 'madeleine-sol').map(m => ({ ...m, idx: m.idx.slice(m.idx.length - 3 * m.coupes.reduce((s, c) => s + c[1], 0)) }))).map(t => JSON.stringify(t.v)));
+    expect(coupe.size).toBeGreaterThan(0); expect(entier.filter(t => !pave(t, rPlace.filter(u => !coupe.has(JSON.stringify(u.v))))).length).toBeGreaterThan(0);
     expect(absents(vPlace, rRue)).toBeGreaterThan(0.9);
   });
   it('le sol est la même feuille des deux côtés de la porte : rien n\'y change en passant', () => {
@@ -70,8 +84,11 @@ describe('T556 : la rue Royale et la Madeleine', () => {
     const compte = tag => paquet.sim.solides.filter(s => s.tag === tag).length;
     expect(['zone-banc', 'zone-kiosque', 'zone-terrasse', 'zone-reverbere', 'zone-feu', 'zone-arbre'].map(compte)).toEqual([7, 12, 3, 38, 10, 86]);
     // T566 : une terrasse de moins, deux haies devant chacun de trois commerces, six longueurs de chaîne au boulevard Malesherbes
-    expect(compte('zone-haie')).toBe(6); expect(paquet.sim.solides.filter(s => s.tag === 'zone-borne' && s.x < -64 && s.y > 493 && s.y < 563).length).toBe(6);
-    expect(rue.paquet.sim.solides.length + place.paquet.sim.solides.length).toBe(282);
+    expect(compte('zone-haie')).toBe(6);
+    // T601, T673 : ce débouché est une porte ; ces six solides la barraient, elle ouverte. Les chaînes restent dessinées dans le bout fermé (`coupes`), et rien ne se tient plus en travers
+    expect(paquet.sim.solides.filter(s => s.x < -64 && s.y > 493 && s.y < 563)).toEqual([]);
+    expect(place.paquet.mailles.filter(m => m.coupes?.some(c => c[0] === 'malesherbes')).map(m => m.nom)).toContain('madeleine-mobilier');
+    expect(rue.paquet.sim.solides.length + place.paquet.sim.solides.length).toBe(276);
   });
   it('boutiques et dôme posés (T566), chaque lieu tient sous ses plafonds', () => {
     for (const z of [rue, place]) {

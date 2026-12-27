@@ -7708,3 +7708,11 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - Essai : `t606-cour-de-rome.test.mjs`, cas T675 (aire de la face et du comble mesurée sur le paquet entier de `havre` : 681,33 m² de mur) ; sur les paquets d'avant il échoue (`havre` à portée n'en gardait que 378,46 m²).
 - Écarté : donner la face à `pepiniere` (plus belle, en relief) : la vue lointaine de `havre` ne voit pas la pointe depuis la cour de Rome et n'emporte pas les devantures ; `havre` n'a pas les triangles.
 - Non corrigé : `havre` seul, porte fermée, vu de la cour : le pan manque à sa vue lointaine, un triangle flotte (`docs/lieux/pepiniere.md`, « T675 »).
+
+## T673 : boulevard Malesherbes, traversé à pied aux deux bouts (27 déc., pas fini : voitures garées au débouché)
+
+- `augustin` v11, annexe v3 : la clôture de la porte du boulevard (56 triangles, 1 solide) part avec la coupe (`retirer` tourné, `coupe.marge` 0). `malesherbes` v6 : `Malesherbes.fermer_rue` ne ferme plus le débouché de la Madeleine (41 solides de moins : 16 barrières, 25 potelets). Annexe de la Madeleine v3 ; `madeleine` v6 inchangé à l'octet.
+- Essais : `t601-malesherbes` (clôture ôtée ; débouché libre, rouge sur le paquet d'avant : 39 solides en travers), `t556-raccord` (sol jugé par recouvrement, témoin ; solides de chaînes attendus absents). Exception `catalogue` de `malesherbes` (`sansPlace` au lien).
+- Sonde aux touches (rendu logiciel, une fois) : à pied Concorde → Madeleine → boulevard → Saint-Augustin → retour → rue Tronchet → rue Royale, aucune attente à une barrière, 137 appels et 330 960 triangles au plus, 0 erreur de page. En voiture : arrêt en (-56,5 ; 509,5) contre deux voitures garées de la place, en travers du débouché ; le reste n'a pas été roulé.
+- `npm run check -- --lieu malesherbes madeleine augustin royale` : vert (4 étapes, 293 essais sur 293). Au premier passage, `relais.test.mjs` (T194, voies) a échoué une fois, machine chargée, puis est passé seul (19 sur 19) et au second passage : non expliqué.
+- Détail, vues, grue de l'horizon et reste : `docs/lieux/malesherbes.md`, « T673 ».
