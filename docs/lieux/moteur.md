@@ -320,6 +320,7 @@ A gate's pieces (barrier, far view of the neighbour, its sheets) ship as a small
   - No `barriere`: none drawn (a child keeps the `porte` of its main pack); a fourth number turns it (degrees: oblique gate, barrier along the wall). An annex may then be empty (240 bytes): it only carries the state of the cut.
   - Copies (`inst`) beyond a gate and outside the area are dropped like the solids; an emptied lot leaves with its models.
   - A child that draws its parent's street for its own far view (`mathurins`, `vignon`: both sides of rue Tronchet, trees, ground) declares an annex towards the parent with `garde`: all of it goes when the parent shows.
+  - T672: one owner per piece, closed or open. What the parent's closed end draws right (a façade with its shops) stays out of its cut, and the child removes its own copy there with `oter` polygons in its annex towards the parent (also the roofs and backing walls of its copies of the parent's façades: only their wall plane left before). `style.maisons_fixes` [[x, y, [[from, to, cornice, design], ...]]] (`brouillon.py`) gives a surveyed front (midpoint within 2 m) the neighbour's houses, so the rest of the closed end keeps its storeys and stone at opening. An emptied lot also drops its materials and textures. Check: `t672-bouches.test.mjs`.
   - Run `--annexes` on a freshly built pack for the final file: on a pack already cut a few ground triangles are split again (346 to 347 measured).
 
 ## Gates reached by car (T550, 26 Dec)

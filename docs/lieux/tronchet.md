@@ -98,3 +98,7 @@ Paquet v17 : Saint-Corentin remplace l'ancien nom de y 701 à 711, à un son de 
 ## T607 (27 déc.)
 
 Paquet v18, carrefour du bout de la rue (`rues-liaison.md`, « T607 »). `blocs` 1 : 34 maillages au lieu de 39, même image. Trois annexes à barrière seule (`tronchet-mathurins`, `tronchet-vignon`, `tronchet-vignon-vignon`, 8 060 octets) ; les rues de côté déjà dessinées servent de vue lointaine (`garde`) et partent quand le voisin est montré ; les jardinières des trois bouches cèdent à la barrière (25 solides ôtés, rien ne retient plus au passage). Hôtel Céruléen de y 834 à 841. Mesuré : 1 768 372 octets, 37 appels sur 40, 50 831 triangles au pire, 23,9 Mio. Tant que `mathurins` et `vignon` sont `horsJeu`, rien n'est demandé et la rue garde ses bouts fermés.
+
+## T672
+
+Paquet v19. Le front est de la placette de la rue Vignon et ses cinq commerces restent dessinés quand `vignon` est montré ; plus au sud, les maisons du bout fermé sont celles de `vignon` (`style.maisons_fixes`), et tout ce bout part à l'ouverture (boîte allongée de 52 à 90 m : un mur restait en travers de la rue Vignon). Mesuré : 1 778 968 octets, 37 appels, 51 584 triangles au pire, 23,9 Mio. Détail : `rues-liaison.md`, « T672 ».

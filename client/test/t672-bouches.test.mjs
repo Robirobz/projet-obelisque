@@ -1,5 +1,5 @@
 // T672 : bouche de la rue Vignon sur la rue Tronchet (docs/lieux/rues-liaison.md, « T672 ») : le même dessin, `vignon` fermé ou ouvert.
-// Lit les paquets livrés et les fiches. Avec les paquets d'avant (tronchet v18, vignon v6) les quatre cas échouent.
+// Lit les paquets livrés et les fiches. Avec les paquets d'avant (tronchet v18, vignon v6) les trois cas qui lisent les paquets échouent.
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';

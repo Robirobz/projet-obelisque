@@ -7671,3 +7671,11 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - **Vérifié** : `npx tsc --noEmit`, `npx vitest run test/t633-opencities.test.mjs test/carte.test.ts test/lieux.test.mjs`, `node test/docs.mjs`. **Non lancé** : le vitest entier, toute suite de rendu ; deux sondes courtes `lieu.mjs --vue` (41 s chacune) pour la planche avant/après.
 - **Non vérifié** : l'exactitude des hauteurs (même source que notre tableau Haussmann) ; `docs/domaines/decor.md`, `tests.md` et `jeu.md` lus par sections seulement.
 - **Reste** : B929, dessiner la corniche à la hauteur mesurée, avec le vrai nombre d'étages, au lieu d'étages fixes de 3,1 m.
+## T672 : bouche de la rue Vignon, même dessin fermé et ouvert (27 déc.)
+
+- Fiches : `tronchet` v19 (`maisons_fixes` pour trois fronts de la rue Vignon ; annexe `vignon-vignon` : boîtes `retirer` coupées à la couture, 38,37 m depuis le coin nord, allongées à 90 m, `oter` pour les toits au sud, `boutiques` retiré) ; `vignon` v7 et `mathurins` v6 (`oter` dans l'annexe vers `tronchet`).
+- Outils : `brouillon.py` (`style.maisons_fixes`), `boutiques_vignon.py` (`PLACETTE` : le front de la placette suit `MAISONS`), `annexe.py` (matériaux et textures d'un lot vidé).
+- Essai `client/test/t672-bouches.test.mjs`, 4 cas ; sur les paquets d'avant : « tronchet, 3 m : 0 mur », « tronchet-boutiques-soleil : 385 triangles partis », `z-platane` présent.
+- Lancé : `npm run check -- --lieu tronchet vignon mathurins` (tsc, docs, lieu, zones 239/239), `t582-carrefour`, `t600-annexes`, `lieux`, `t590-vignon`, `t599-vignon` (58/58), `lieu.test.mjs -t T607` (1/1). Sonde hors dépôt, catalogue ouvert puis refermé : chiffres dans `docs/lieux/rues-liaison.md`, « T672 ».
+- Relevés : copiés d'un ancien arbre de travail, rien téléchargé ; la construction de `tronchet` a cherché une photo d'écorce en ligne, refusée, et a repris l'écorce du paquet `royale` comme elle le prévoit.
+- Non fait : suite vitest entière, essais de rendu (`regression`, `ab`, `perf`, `multi`), temps d'image, iPhone ; la sonde n'a pas été refaite après la dernière correction de deux maisons du fond du bout fermé.
