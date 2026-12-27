@@ -7612,3 +7612,7 @@ Histoire et mesures : `docs/lieux/maubeuge4.md`. Constructeur neuf `commun/chape
 ## B948, noms de jeu de la rue de Maubeuge (27 déc.)
 
 36 noms marqués cherchés sur le web (marques dans `commerces.md`), 30 noms de métier, 135 pas cherchés (B962, surtout sud et `peletier`). `fayette` v4 : 12 noms changés dans la fiche, 1 447 608 octets (1 080 501 téléchargés), 27 679 triangles au pire, 25 appels. `t651-commerces` retire la marque d’état avant de comparer. `relais` (zones, T190) a échoué une fois sur trois passages du contrôle, sans lien avec le paquet trouvé. INPI non accessible. Aucun test de rendu ; noms non relus en jeu.
+
+## T655, étape 2 : maubeuge3, volumes, lumière, sol (27 déc.)
+
+Détail et mesures : `docs/lieux/maubeuge3.md`. Constructeur neuf `commun/magenta.py` (sous-classe de la croisée, aucun outil commun modifié) : refuges en granit et leurs poteaux, peinture du carrefour, traversée verte, usure, fosses plantées, colonne. Paquet v2 : 1 277 420 octets (+19 456), 32 766 triangles au pire (+689), 22 appels. Six immeubles recalés sur la BD TOPO ; écart absolu moyen des fronts 2,46 m en v1, 2,06 m en v2. Saint-Vincent-de-Paul : calcul oui, photo non, pas de volume. Aucun test de rendu, pas de vitest entier.
