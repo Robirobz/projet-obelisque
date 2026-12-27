@@ -18,7 +18,7 @@
   },
   "style": {
    "genre": "rue",
-   "sel": 1,
+   "sel": 2,
    "repere": [
     -501,
     925,
@@ -1280,7 +1280,7 @@
    }
   ]
  },
- "sha256": "3c288a50a139a16bd97e179dffcde4a489e0813cc06cb4430cd6c4b2563f6def",
+ "sha256": "3b70aa615d652c5d9b35bd246e0c67413161a5f374610e58c9babd8467ca5167",
  "annexes": {
   "pepiniere-havre-v3.txt": "e3cc9642c2139834d3575a97bc8e6418a75c7059d79e9c8ad7acce11993be921",
   "pepiniere-augustin-v1.txt": "c23a5df89c3a9422aad0e34588ae56f2b10d8b46ebcb2a797d8f31a5791c84ea",

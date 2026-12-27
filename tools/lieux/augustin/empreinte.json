@@ -103,7 +103,7 @@
    {
     "voisin": "pepiniere",
     "version": 1,
-    "portee": 60,
+    "portee": 40,
     "garde": true,
     "coupe": {
      "depuis": 17.5,
