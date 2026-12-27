@@ -1,6 +1,6 @@
 // T633 : hauteurs d'égout et commerces d'OpenCities dans le relevé d'un lieu neuf (tools/map/opencities.py, docs/lieux/opencities.md).
 // Un extrait inventé, pas le fichier de 10 Mo : la jointure par identifiant, le repli par position, les demi-mètres, la montée du
-// comble retirée, la règle de bon sens, et le crédit sur la carte du joueur.
+// comble retirée, la règle de bon sens, et le crédit au README (là seulement).
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import os from 'node:os';
@@ -89,8 +89,8 @@ describe('T633 OpenCities', () => {
     expect(releves).not.toMatch(/\['commerces'\] = L|'commerces': L/);
     expect(readFileSync(path.join(depot, 'tools/lieux/lieu.py'), 'utf8')).toMatch(/'releve': \{'bbox': bbox\(cadre\), 'cadre': cadre, 'opencities': True\}/);
   });
-  it('crédit sur la carte du joueur et au README', () => {
-    expect(readFileSync(path.join(depot, 'client/index.html'), 'utf8')).toMatch(/id="carte"[\s\S]{0,400}© OpenStreetMap contributors ; Ville de Paris \(ODbL\)<br>Hauteurs : OpenCities ; IGN BD TOPO</);
+  it('crédit au README, et là seulement (propriétaire, 27 déc.)', () => {
+    expect(readFileSync(path.join(depot, 'client/index.html'), 'utf8')).not.toMatch(/OpenCities|BD TOPO/);
     expect(readFileSync(path.join(depot, 'README.md'), 'utf8')).toMatch(/OpenCities[\s\S]{0,400}opencities\.dev[\s\S]{0,600}BD TOPO[\s\S]{0,200}Licence Ouverte 2\.0/);
   });
 });

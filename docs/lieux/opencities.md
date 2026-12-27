@@ -15,7 +15,7 @@ Décision du propriétaire (27 déc.) : brancher sur l'outil de brouillon les ha
 - **Les commerces** sortent dans `tools/map/data/<lieu>-commerces.md`, au format du tableau d'`enseignes.md` (position, adresse, métier, nom réel, colonnes vides pour le nom du jeu, les teintes, l'enseigne, la vitrine). C'est un point de départ à recouper (photos de moins de deux ans, site du commerce), puis à porter dans `docs/details-<lieu>.md`. Les vrais noms ne vont nulle part ailleurs : ni relevé JSON, ni fiche, ni code, ni paquet.
 
 ## Crédit et licence
-Leurs données sont sous ODbL (base dérivée d'OpenStreetMap) : qui montre au public un produit fait avec doit les citer là où il le voit. D'où une exception, accordée par le propriétaire le 27 déc., à la règle « crédits au README seulement » de `CLAUDE.md` §3 (elle est écrite ici ; `CLAUDE.md`, à 10 octets de son plafond, n'a pas été touché par le builder : à l'orchestrateur de l'y porter) : la carte du joueur porte « Hauteurs : OpenCities ; IGN BD TOPO » sous le crédit OpenStreetMap (`client/index.html`), et le README le détail. BD TOPO : Licence Ouverte 2.0. Les fichiers téléchargés ne sont ni versionnés ni livrés. La ligne est écrite dès T633, avant le premier lieu livré qui s'en sert.
+**Crédit dans `README.md` seulement** (propriétaire, 27 déc. : « pas de crédit ailleurs que le readme »), pour OpenCities comme pour l'IGN. À savoir : leur guide (`ATTRIBUTION.md`) demande aussi, pour un jeu, un crédit facile à trouver dans le jeu ; point signalé au propriétaire. Le crédit OpenStreetMap de la carte, lui, reste (`CLAUDE.md` §3). Données OpenCities : ODbL ; BD TOPO : Licence Ouverte 2.0. Les fichiers téléchargés ne sont ni versionnés ni livrés.
 
 ## Essai : place Vendôme (27 déc., hors de Git)
 `LIEUX_RACINE=<dossier> python3 tools/lieux/lieu.py vendome --nouveau --style rue --cadre=340,570,240,570 --porte=422,242,0.137,0.991 --releve` : premier jet seul, 44 s de construction, paquet de 910 800 octets (913 420 sans les hauteurs). Rien n'est versionné : un premier jet brut à 80 % du budget de textures ajouterait un paquet au dépôt et un lieu à tous les essais du catalogue pour une place qui n'a pas encore sa tâche.
@@ -36,6 +36,5 @@ Leurs données sont sous ODbL (base dérivée d'OpenStreetMap) : qui montre au p
 - Une section sans toit dont ils ont réduit la montée garde 0,4 fois cette montée dans son haut : égout surestimé d'autant, non mesuré.
 - Forme et couleur des toits, matériaux : non repris. Monuments (la colonne), ordonnances, enseignes, teintes : toujours à la main.
 - Paris seulement, dans les 3,3 km autour de leur centre.
-- Le crédit de la carte n'a pas été regardé dans le jeu sur un téléphone.
 
 Essai : `client/test/t633-opencities.test.mjs` (extrait inventé : demi-mètres, montée retirée, jointure, repli, refus, tableau, crédit).

@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- T633 (27 Dec): new places start with OpenCities / IGN eaves heights and a pre-filled shop list (`docs/lieux/opencities.md`).
 - 27 Dec: T594, the four Louvre pyramids can be walked, driven and used as ramps (`shared/pentes.ts`, `jeu.md`); no protocol change. Not run: rendering tests, frame time, two phones, iPhone. Left: B911, B912.
 - 27 Dec: T593, both east corners of the Cour Napoléon closed (`louvre` v6): the upper floors stopped 5 m short of the corner. Zone at 59,967 of 60,000 triangles. Not seen on iPhone; far view left in B909.
 - 27 Dec: T504, T506, Louvre delivery 2 (PR 265): Rivoli, Rohan, quays and gallery open, fixes of review 2, CI tests in three lots; what is left is T580.
@@ -337,7 +338,7 @@ Details of each finished task in `PLAN-archive.md` (`grep -n '^| T7 ' PLAN-archi
 
 ## Log (newest first; one line per finished task or decision: date, who, what)
 
-- 27 Dec, builder, T633 (status `review`, branch `claude/beautiful-fermat-kr9m0u`): OpenCities eaves heights and shop list in the draft tool for new places, credit on the player's map; Vendôme trial kept out of Git; detail in `docs/lieux/opencities.md` and `PROGRESS.md`. Its row is not in `PLAN.md`: after merging `main` the file had 13 bytes left under its 50,000 limit, so the row could not fit; B929 (draw the cornice at the measured height) is reserved and not yet written there for the same reason. Not run: whole vitest, any rendering suite.
+- 27 Dec, builder, T633 (status `review`, branch `claude/beautiful-fermat-kr9m0u`): OpenCities eaves heights and shop list in the draft tool for new places, credit in `README.md` only; Vendôme trial kept out of Git; detail in `docs/lieux/opencities.md` and `PROGRESS.md`. Not run: whole vitest, any rendering suite.
 
 - 26 Dec, builder, T510: PRs #224 (biathlon) and #232 (speed skating) merged into one branch, review findings fixed; detail in `PROGRESS.md`. B819 opened (B818 taken meanwhile by T481).
 
@@ -467,6 +468,8 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 - T26 « camion » view stays ≈ +8 % frame time after the fixes: accepted. The truck itself costs ~0; the extra is 4–5 far-detail people gathered in that one view (same crowd size; the island view got 6 % cheaper). The perf guard still thins the crowd if needed.
 
 ## Tâches terminées
+| T633 | **OpenCities data in the draft tool** (owner, 27 Dec) | done | builder | `docs/lieux/opencities.md`; B929 open |
+| T581 | (owner, 27 Dec, his photo) `havre`: glass bubble, pit, granite slabs of the cour de Rome | done | builder-visual | `havre.md`, T581; frame time not measured |
 | T594 | **Louvre pyramids: walk, drive, ramp** (owner, 27 Dec) | done | builder-gameplay | PROGRESS T594 |
 | T593 | **Louvre courtyard: gap at the corner of the wings** (owner's capture, 27 Dec) | done | builder-visual | `louvre` v6, `louvre.md` |
 | T360 | `zones.md` court, histoire dans `docs/lieux/` | done | builder | À la fusion : Files et Checks de T361/T362 ; chemins `zones*.py` si déplacés |
