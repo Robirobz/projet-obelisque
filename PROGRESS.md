@@ -7527,3 +7527,11 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 - Essai `louvre.test.mjs` « T593 » : 36 rayons, 0 traverse ; sur un paquet construit sans `coin` : 36 traversent, 0 masqué.
 - Vues lointaines : du jardin (x 600 à 860, y -120 à 140, yeux à 1,7 et 8 m), 606 rayons sur 18 144 arrivaient à l'ancien trou sans rien toucher (dans la cour, x 1270 à 1300 : 1 087 sur 2 688) ; `carrousel` non reconstruit (B909). `carree` ne voit la cour que par le passage de l'Horloge : angles hors de vue (raisonné, non mesuré).
 - Regardé dans le jeu (rendu logiciel, 844 × 390) : six poses avant et après (les deux angles de l'est du point de vue du propriétaire et de près, les deux pavillons de l'ouest), puis quatre vues à 2 px par point. 0 erreur de page. Non fait : essais de rendu (`regression`, `ab`, `perf`), vitest entier, iPhone.
+## T581 : la bulle de verre et le parvis de la cour de Rome (27 déc., builder-visual, branche `claude/t581-cour-de-rome`)
+
+Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici, ce qui a coûté.
+
+- **Triangles** : le premier jet dépassait de 2 163. Percer un maillage par quatre plans entiers coupait tout le sol (+178) : `percer` ne taille que les triangles qui touchent la trémie. Le dallage coupé triangle par triangle en faisait 590, bande par bande 217.
+- **Détail à portée** : seules les copies (`inst`) sortent du compte au pire endroit ; la `portee` d'un maillage est comptée quand même par `lieu.mjs`.
+- **Ton cuit face par face** : l'ombre de la gare découpait le cercle clair en morceaux bleus et beiges ; il a un ton fixe.
+- **Rebâtir** : le relevé demande api.openstreetmap.org et opendata.paris.fr ; un environnement à réseau limité doit les autoriser.
