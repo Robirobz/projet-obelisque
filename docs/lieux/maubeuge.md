@@ -81,3 +81,5 @@ Six lieux. La porte est celle par où l'on entre ; la normale va du parent vers 
 - B951, B974 : faits au raccord de `maubeuge1` à `peletier` (T653, étape 5, `maubeuge1.md`) ; B980 appliqué à ces deux lieux. B970 : vu sur vignettes seulement à cette porte.
 - B982 : porte `peletier` / `maubeuge1` en voiture à 8 et 14 m/s non regardée en jeu (sonde en échec) ; barrière fermée de près, vue de retour sans parent, église détaillée vue de `peletier` : à regarder. Les vues lointaines n'ont pas de devantures (`au_loin` écarte `-boutiques-`).
 - B983 : `maubeuge1` à 32 appels sur 40 : 8 libres pour la vue lointaine de `maubeuge2` (11 réservés ; celle de `peletier` en a coûté 6) ; textures à 21,6 Mio sur 24.
+- B972 : `croisee.peindre_sol` garde sa copie du lissage de l'enrobé : y appeler `sol_rue.lisser_enrobe` (même calcul) une fois `peletier` et `maubeuge1` à `maubeuge4` posés, paquets identiques à l'octet à vérifier.
+- B973 : `fayette`, raccord à `opera` : repartir de la branche locale `t651-etape5-wip` ; les neuf points à régler sont dans `fayette.md`, étape 5.
