@@ -7511,3 +7511,9 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 - Pièges : le sol des jardins est à 10 cm (`SLAB_H`), un modèle posé à 0 y perd ses pieds ; un creux au bout d'une fleur demande une avancée qui revient en arrière, sommets partagés compris.
 - Essai `t575-oeuvres.test.mjs` : cinq cas, chaque arrêt avec son témoin sans les solides de l'œuvre.
 - Vu à la caméra du joueur en rendu logiciel, captures courtes. Suites de rendu non lancées, aucun iPhone.
+
+## Champs-Élysées : Petit Palais refait d'après photos (27 déc., demande de Paul)
+
+- Choix, mesures et limites : `docs/lieux/champs.md` ; cotes : `docs/details-champs.md`. Paquet `champs` v6, module `petit_palais.py`.
+- Un Grand Palais d'après photos avait aussi été dessiné sur cette branche ; celui de T562, fusionné entre-temps, est gardé.
+- Trouvé en route : le mur percé du tour (`_flancs`) passait devant les ailes, en retrait de 2,7 m.

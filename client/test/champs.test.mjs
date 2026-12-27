@@ -45,8 +45,8 @@ describe('bas des Champs-Élysées', () => {
     for (const [x, y] of [[-300, 60], [-250, -60], [-520, -130], [-560, 20], [-480, -40]]) expect([x, y, atteint(x, y)]).toEqual([x, y, true]);
     for (const [x, y] of [[-440, -140], [-590, -150]]) expect([x, y, atteint(x, y)]).toEqual([x, y, false]);
   });
-  it('silhouettes : dôme du Petit Palais vers 37 m, dôme de verre du Grand Palais vers 55 m', () => {
-    expect(Math.abs(sommet(-468.5, -156.5, 6) - 37.2)).toBeLessThan(1); expect(Math.abs(sommet(-600.5, -205.9, 6) - 55.4)).toBeLessThan(1);
+  it('silhouettes : lanterne du Petit Palais vers 44 m, son grand arc vers 26 m, dôme de verre du Grand Palais vers 55 m', () => {
+    expect(Math.abs(sommet(-460.6, -153.4, 4) - 44)).toBeLessThan(1); expect(Math.abs(sommet(-473.2, -158.4, 2.5) - 25.7)).toBeLessThan(1); expect(Math.abs(sommet(-600.5, -205.9, 6) - 55.4)).toBeLessThan(1);
   });
   it('le pont à pylônes dorés est dans l\'axe de l\'avenue Winston-Churchill, entre les deux façades, et ne barre plus le porche', () => {
     expect(PONT_OR.x).toBeGreaterThan(-520); expect(PONT_OR.x).toBeLessThan(-500); expect(CHAMPS_ZONE).toBe(-606);

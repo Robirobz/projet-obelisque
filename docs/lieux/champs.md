@@ -5,7 +5,7 @@
 Cotes et sources : `docs/details-champs.md`. Première sortie à l'ouest de la place (porte 2) : on y entre à pied, en voiture, à moto, en quad.
 
 - **Constructeur** `champs` (`tools/lieux/commun/champs.py`) : le brouillon `boulevard`, plus les deux palais posés sur leur façade du relevé (`PALAIS`), le reste de leur tour (`_flancs`) et leur dedans en solides rentrés sous les murs en biais (`_emplir` : les boîtes de 2 m du brouillon dépassaient d'autant que le mur penche).
-- **Dessin des palais** : `palais.py`, en couleurs de sommet, sans texture ni programme : `mur` (baies cintrées à vraie embrasure), `colonne`, `entablement`, `balustrade`, `perron`, `dome`, `verriere`, puis `petit` et `grand`. Réutilisable pour tout palais à colonnade.
+- **Dessin des palais** : `palais.py`, en couleurs de sommet, sans texture ni programme : `mur` (baies cintrées à vraie embrasure), `colonne`, `entablement`, `balustrade`, `perron`, `dome`, `verriere` ; façades dans `petit_palais.py` et `grand_palais.py`. Réutilisable pour tout palais à colonnade.
 - **Le lointain de l'ouest est découpé** (B716, moitié ouest) : maillage `champs-loin`, images `champs-massifs`, chaussée `champs-chaussee`, que le lieu remplace. L'ordre des tirages est gardé : le reste de la ville ne bouge pas. Deux appels de plus en regardant l'ouest, lieu fermé (trois avant `lieux-loin`, `decor.md`), et `champs-massifs` est écarté quand on lui tourne le dos.
 - **Le lointain ment moins** : des îlots haussmanniens bordaient l'avenue de x -446 à -770 ; le relevé y a des jardins. Ils sont tirés sans être dessinés, des massifs prennent leur place. Le pont doré est dans l'axe de l'avenue Winston-Churchill.
 - **Seine et quai gardés** : `voile` sans `t38-seine` ni `t111-quai` (l'avenue finit sur eux), par `style.main`.
@@ -71,3 +71,14 @@ Deux œuvres encore protégées, **dessinées sur décision du propriétaire** (
 
 **Mesures v5** : 2 062 988 octets sur 2 097 152 (v4 : 1 996 352), 1 540 731 téléchargés sur 1 600 000, 59 000 triangles au pire sur 60 000 (v4 : 58 973), 38 appels sur 40 (v4 : 36), textures 17,0 Mio, aucun matériau ni texture de plus. Page inchangée : aucun code du jeu n'a bougé, sauf le numéro de version du catalogue.
 **Limites** : depuis l'avenue, les bosquets cachent les deux œuvres ; le bouquet se voit depuis les pelouses du sud, et un arbre du relevé, à 27 m, le masque par endroits en venant de l'est. On ne s'assoit pas sur les six sièges (B908). iPhone et temps d'image non mesurés.
+
+## Petit Palais d'après photos (27 déc., demande de Paul)
+
+Façade : `commun/petit_palais.py`. Cotes et photos : `docs/details-champs.md`. Le Grand Palais reste celui de T562 et T572.
+- **Dessin** : grand arc à trois ressauts, grille dorée cintrée, marches en éventail, groupes sculptés, colonnade à pots à feu, pavillons à toit bombé, dôme et lanterne derrière l'arc. Avant : petit porche, dôme trop bas de 7 m.
+- **Maillage `champs-palais-fin`, `portee` 230** : chapiteaux, bases, balustres, joints et petites figures, écrits dans `R.fin` ; au-delà le jeu ne les dessine plus. `lieu.mjs` les compte quand même partout.
+- **`_flancs`** ne couvre plus ce qui est à moins de 3,2 m de cette façade : ses ailes sont en retrait de 2,7 m, le mur du tour cachait colonnes et fenêtres.
+- `caches.txt` refait. **À refaire si la façade change** : sans lui le lieu passe le plafond de triangles.
+
+**Mesures v6** : 2 083 800 octets sur 2 097 152, 1 556 227 téléchargés sur 1 600 000, **59 983 triangles au pire sur 60 000**, 39 appels sur 40, textures 17,0 Mio, aucun matériau de plus. Rien ne s'ajoute sans retirer.
+**Limites** : flancs et dos à l'estime, figures en silhouettes ; iPhone et temps d'image non mesurés.

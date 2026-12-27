@@ -1,5 +1,5 @@
 """Palais de l'avenue Winston-Churchill (T490), en volumes à couleurs de sommet : pièces droites (mur percé, colonnade, balustrade, voûte et dôme),
-puis la façade du Petit ; celle du Grand est dans `grand_palais.py`. Repère de chaque façade : x le long du mur, y vers l'avenue, 0 au nu de la colonnade. Cotes : docs/details-champs.md."""
+puis pavillons et ailes ; les façades sont dans `petit_palais.py` et `grand_palais.py`. Repère de chaque façade : x le long du mur, y vers l'avenue, 0 au nu de la colonnade. Cotes : docs/details-champs.md."""
 import math
 
 from zones_outils import VERS_SOLEIL, lin
@@ -9,7 +9,7 @@ VITRE, VERRE, FER, ARDOISE, OR = (58, 70, 80), (142, 158, 152), (124, 146, 122),
 MOSAIQUE = ((168, 128, 96), (184, 154, 104), (128, 134, 122), (176, 142, 104))
 
 
-def mur(R, x0, x1, z0, z1, y=0.0, baies=(), prof=0.6, c=PIERRE, fond=VITRE, croisee=True, nb=8):
+def mur(R, x0, x1, z0, z1, y=0.0, baies=(), prof=0.6, c=PIERRE, fond=VITRE, croisee=True, nb=8, fer=FER, kf=1.0):
     """Mur au nu `y`, percé de `baies` [(milieu, largeur, bas, haut des piédroits, cintrée)] : embrasures de `prof` m, vitrage au fond."""
     n = (0, 1, 0); P = lambda a, b, u, v, k=1.0: R.plan([(a, y, u), (b, y, u), (b, y, v), (a, y, v)], c, n, k); x = x0
     for m, l, b, h, rond in sorted(baies):
@@ -26,8 +26,8 @@ def mur(R, x0, x1, z0, z1, y=0.0, baies=(), prof=0.6, c=PIERRE, fond=VITRE, croi
             for (xa, za), (xb, zb) in zip(arc, arc[1:]): R.plan([(m, y - prof, h), (xb, y - prof, zb), (xa, y - prof, za)], fond, n)
         if croisee:
             f = y - prof + 0.05; t = 0.09
-            for u in ((m,) if l < 3 else (m - l / 4, m, m + l / 4)): R.plan([(u - t, f, b), (u + t, f, b), (u + t, f, haut - 0.3 - abs(u - m) * 0.5), (u - t, f, haut - 0.3 - abs(u - m) * 0.5)], FER, n)
-            R.plan([(a, f, h - t), (e, f, h - t), (e, f, h + t), (a, f, h + t)], FER, n)
+            for u in ((m,) if l < 3 else (m - l / 4, m, m + l / 4)): R.plan([(u - t, f, b), (u + t, f, b), (u + t, f, haut - 0.3 - abs(u - m) * 0.5), (u - t, f, haut - 0.3 - abs(u - m) * 0.5)], fer, n, kf)
+            R.plan([(a, f, h - t), (e, f, h - t), (e, f, h + t), (a, f, h + t)], fer, n, kf)
         x = e
     if x1 > x + 1e-3: P(x, x1, z0, z1)
 
@@ -126,25 +126,3 @@ def pavillon_bout(R, x0, x1, zs, zc, zt, avance, solide, toit, grand=4.2, nb=1):
     for x in (x0 + 1.4, x1 - 1.4): pot(R, x, y + 1.2, zh)
     if toit: dome(R, m, (y - 6) / 2, L * 0.42, zt + 0.5, toit, ARDOISE, 12, 4, CLAIRE, 0.1, (y + 6) / L * 1.1); pot(R, m, (y - 6) / 2, zt + toit + 0.2, 0.9)
     solide(m, (y + 1.5 - 6) / 2, L / 2, (y + 1.5 + 6) / 2, 'zone-pavillon', zt)
-
-
-def petit(R, solide, L=120.6):
-    """Petit Palais : porche cintré sous son dôme au milieu, deux ailes à colonnade ionique, deux pavillons d'angle à dôme d'ardoise."""
-    m, zs, zc = L / 2, 2.8, 12.6; zt = zc + 2.3
-    for x0, x1 in ((15.0, m - 13.0), (m + 13.0, L - 15.0)): aile(R, x0, x1, 7, zs, zc, zt, 4.2, False, solide)
-    for x0, x1 in ((0.0, 15.0), (L - 15.0, L)): pavillon_bout(R, x0, x1, zs, zc, zt + 2.6, 2.4, solide, 6.0)
-    # porche : arc monumental entre quatre colonnes, porte dorée au fond, attique, dôme
-    y, H = 5.0, 17.4; mur(R, m - 13, m + 13, zs, H, y, [(m, 9.6, zs, 9.2, True)], 3.2, PIERRE, (96, 82, 58), False, 12); cotes(R, m - 13, m + 13, -6, y, 0, H); R.bloc(m - 13, y - 0.5, m + 13, y + 1.5, 0, zs, SOCLE, 'hnoe')
-    for k in range(12):                                                          # archivolte
-        P = lambda r, t: (m - r * math.cos(t), y + 0.25, 9.2 + r * math.sin(t)); a, b = math.pi * k / 12, math.pi * (k + 1) / 12; R.plan([P(4.8, a), P(4.8, b), P(5.7, b), P(5.7, a)], CLAIRE, (0, 1, 0)); q = lambda r, t: (m - r * math.cos(t), y, 9.2 + r * math.sin(t)); R.plan([P(4.8, a), P(4.8, b), q(4.8, b), q(4.8, a)], OMBRE, (math.cos((a + b) / 2), 0, -math.sin((a + b) / 2)))
-    f = y - 3.2 + 0.08; e = 0.16
-    for u in (-3.6, -1.8, 0.0, 1.8, 3.6): t = 9.2 + math.sqrt(4.8 ** 2 - u * u) - 0.3; R.plan([(m + u - e, f, zs), (m + u + e, f, zs), (m + u + e, f, t), (m + u - e, f, t)], OR, (0, 1, 0))
-    for z in (5.0, 7.2, 9.2): R.plan([(m - 4.8, f, z - e), (m + 4.8, f, z - e), (m + 4.8, f, z + e), (m - 4.8, f, z + e)], OR, (0, 1, 0))
-    for s in (-1, 1):
-        for u in (7.2, 9.4): colonne(R, m + s * u, y + 0.85, zs, 13.4, 0.6)
-        R.bloc(m + s * 8.3 - 2.2, y, m + s * 8.3 + 2.2, y + 1.7, 13.4, 14.6, CLAIRE, 'hbnoe'); pot(R, m + s * 8.3, y + 0.9, 14.6, 1.1)
-    entablement(R, m - 13, m + 13, -6, y + 0.3, H, 1.9, 0.8); R.bloc(m - 9.5, -10, m + 9.5, y - 1, H + 1.9, H + 4.2, PIERRE, 'hsnoe')
-    R.prisme(m, -4.0, 8.4, 8.2, H + 4.2, H + 6.4, 16, CLAIRE); dome(R, m, -4.0, 8.2, H + 6.4, 9.0, ARDOISE, 16, 6, OR, 0.14); R.prisme(m, -4.0, 1.3, 1.2, H + 15.2, H + 17.6, 8, CLAIRE); R.prisme(m, -4.0, 1.5, 0.1, H + 17.6, H + 19.8, 8, OR)
-    p = perron(R, m - 7.6, m + 7.6, y + 1.5, zs, 14); solide(m, y / 2 - 2.6, 13, y / 2 + 4.1, 'zone-pavillon', H); solide(m, y + 1.5 + p / 2, 7.6, p / 2, 'zone-pavillon', 1.0)
-    for s in (-1, 1): R.bloc(m + s * 8.6 - 1.0, y + 1.5, m + s * 8.6 + 1.0, y + 1.5 + p, 0, 1.9, CLAIRE, 'hnoe'); solide(m + s * 8.6, y + 1.5 + p / 2, 1.0, p / 2, 'zone-pavillon', 1.9)
-    return p + y + 1.5
