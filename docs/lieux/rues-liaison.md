@@ -154,3 +154,7 @@ Tous les remplaçants ci-dessus ont été cherchés : aucun commerce trouvé sou
 Remplacements de T604 appliqués dans `vignon` (paquet v5) et `pepiniere` (paquet v4), 27 déc. Restent à appliquer : `malesherbes` (deux noms de T604) et `mathurins` (deux noms de T603), par qui tient leur code.
 
 **Boutique partagée `celadon` (`boutiques.py`, `enseignes_rue.py`)** : `vignon` ne la lit plus, son hôtel a sa propre clef `ceruleen` au nouveau nom. `tronchet` la dessine encore sous l'ancien nom : à changer à son raccord, dans la boutique partagée (que plus aucun autre lieu ne lira alors) ou par une clef propre, avec un nouveau numéro de paquet.
+
+## T606
+
+Porte de la cour de Rome entre `pepiniere` et `havre` : faite, par annexes (`pepiniere.md`, `havre.md`). **Erreur du plan corrigée** : le bout sud de la rue de Rome ne touche pas `haussmann` mais `augustin` (15,2 m d'écart mesurés) ; `pepiniere` a donc trois passages vers `augustin` et aucun vers `haussmann`, et le `carrefour` prévu dans `haussmann` va dans `augustin` (`["haussmann", "pepiniere"]`). `pepiniere` reste `horsJeu` jusqu'à ces trois passages.
