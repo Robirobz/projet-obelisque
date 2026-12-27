@@ -1,10 +1,11 @@
 // T651, étape 5 (docs/lieux/fayette.md) : la porte entre `opera` et `fayette` en voiture, à 8 et 14 m/s, dans les deux sens. Le moteur, la voiture
 // et les paquets sont les vrais (outils de T550) ; la rue part à 33° de la porte : on y tourne (pas de vitesse minimale exigée). À l'aller on part de la
 // porte d'`opera`, `haussmann` encore ouvert derrière soi : `fayette` ne peut se charger qu'une fois `haussmann` rendu, à 150 m de sa porte.
+import fs from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 vi.mock('../src/zones/inst', async o => ({ ...(await o()), monterCopies: () => ({ mailles: [], geometries: [], maj() {} }) }));
 vi.mock('../src/zones/paquet', async o => { const m = await o(), vus = new Map(); return { ...m, decompresser: async f => { const k = f.length + ':' + f[9]; if (!vus.has(k)) vus.set(k, await m.decompresser(f)); return vus.get(k); } }; });
-import { brancher, poser, rouler } from './t550-conduite.mjs';
+import { brancher, poser, rouler, zone } from './t550-conduite.mjs';
 import { TRAJETS } from './t550-trajets.mjs';
 beforeAll(() => brancher(vi)); afterAll(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
@@ -26,4 +27,18 @@ describe('T651 : la porte de la rue La Fayette en voiture', () => {
       expect([T.nom, r.chocs, r.arrive]).toEqual([T.nom, [], true]); expect(r.lieux, T.nom).toBeLessThanOrEqual(2); expect([T.nom, r.frein]).toEqual([T.nom, 1]);
     }
   }, 180000);
+  /** Au retour, les fronts du carrefour sont ceux d'`opera` (`fayette` n'en a que le repli, en couleurs de sommet) : ses premiers murs le long de la rue sont à
+   *  104,8 m (à gauche) et 92,8 m (à droite) de l'origine de la rue, relevés sur `opera` v5. Refermé (20 s à plus de 150 m), il doit être rouvert MARGE m avant
+   *  qu'on y arrive : c'est `retourA` au catalogue de `fayette`. Échoue sans lui : demandé à 60 m de la porte, ou à 9 s de route, il s'ouvrait après ses fronts. */
+  const FRONTS = 104.8, MARGE = 20, abscisse = s => (s.x - 412.27) * Math.cos(RUE) + (s.y - 1126.52) * Math.sin(RUE);
+  /** On repart du bout relevé de la voie (170 m), à 171 m de la porte, après 24 s passées à 250 m : `opera` est au repos. */
+  const LOIN = { chaine: [...RETOUR.chaine, [...fy(250), 'fayette', 24]], depart: RETOUR.depart, points: RETOUR.points };
+  for (const v of [5, 14]) it(`au retour à ${v} m/s, \`opera\` refermé est rouvert ${MARGE} m avant ses premiers fronts, sans choc ni frein, deux lieux au plus`, async () => {
+    const etat = () => zone('opera').etat;
+    const s = await poser(...LOIN.depart, v, LOIN.chaine), vu = { v, depart: etat(), demande: null, ouvert: null };
+    const r = await rouler(s, LOIN.points, v, { porte: PORTE, apres: q => { const e = etat(); if (vu.demande === null && e !== 'repos') vu.demande = +abscisse(q).toFixed(1); if (vu.ouvert === null && (e === 'ouverte' || e === 'dedans')) vu.ouvert = +abscisse(q).toFixed(1); } });
+    if (process.env.T651_MESURES) fs.appendFileSync(process.env.T651_MESURES, JSON.stringify({ retour: vu, lieux: r.lieux, frein: r.frein, chocs: r.chocs.length, arrive: r.arrive }) + '\n');
+    expect(vu.depart).toBe('repos'); expect([r.chocs, r.arrive, r.frein]).toEqual([[], true, 1]); expect(r.lieux).toBeLessThanOrEqual(2);
+    expect(vu.ouvert).toBeGreaterThan(FRONTS + MARGE);
+  }, 240000);
 });

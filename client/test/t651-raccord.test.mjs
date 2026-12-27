@@ -92,8 +92,9 @@ describe('T651 : le boulevard, côté Opéra, et la rue La Fayette', () => {
     for (const m of repli) expect(['vcFlat', 'z-repli-sol', 'z-feuilles'], m.nom).toContain(m.mat);
     expect(F.paquet.tex.map(t => t.nom).filter(q => /magasin|^est|opera/.test(q))).toEqual([]);
   });
+  // celle d'`opera` est à 0,55 m passé la porte (`voisin.barriere`) : à 0,95, la règle `marche-mur-invisible` du contrôle du lieu trouvait 32 cases d'arrêt à plus de 1,2 m de tout dessin
   it('une barrière de chaque côté de la porte, d’un mur à l’autre', () => {
-    for (const [p, nom, s0, s1] of [[O.paquet, 'porte-fayette', 0.4, 1.7], [F.paquet, 'porte', -4.2, -2.9]]) {
+    for (const [p, nom, s0, s1] of [[O.paquet, 'porte-fayette', 0.0, 1.3], [F.paquet, 'porte', -4.2, -2.9]]) {
       const q = triangles(lot(p, k => k === nom)).flat().map(c => local(c[0], c[1])), T = q.map(c => c[0]), S = q.map(c => c[1]); expect(q.length, nom).toBeGreaterThan(100);
       expect(Math.min(...S), nom).toBeGreaterThan(s0); expect(Math.max(...S), nom).toBeLessThan(s1); expect(Math.min(...T), nom).toBeLessThan(-13.5); expect(Math.max(...T), nom).toBeGreaterThan(13.5);
     }

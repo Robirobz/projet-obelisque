@@ -14,6 +14,18 @@ const bas = t => t.toLocaleLowerCase('fr');
 const COMMUNES = { pharmacie: 'Pharmacie', ferme2: 'rideau baissé' };
 const POSES = (style.commerces ?? []).filter(q => q.length === 4).map(([g, a, b, cle]) => ({ g, a, b, cle, nom: B[cle]?.nom ?? (B[cle]?.ens === 'monoprune' ? 'Monoprune' : COMMUNES[cle]) })).sort((p, q) => p.g - q.g || p.a - q.a);
 
+// T651, étape 5 : les fronts du carrefour restent à `opera` (docs/lieux/fayette.md) ; ses commerces de l'est (`commerces_est`, au repère du boulevard, celui
+// de `haussmann`) sont ramenés ici au repère de la rue. Leurs noms sont ceux de `boutiques_est.py` ; son local à louer est le « rideau baissé » du relevé.
+const OP = JSON.parse(lire('../../tools/lieux/opera/fiche.json')).paquet.style, BD = JSON.parse(lire('../../tools/lieux/haussmann/fiche.json')).paquet.style.repere, AB = BD[2] * Math.PI / 180;
+const NOMS_OP = Object.fromEntries([...lire('../../tools/lieux/commun/boutiques_est.py').matchAll(/'([\w-]+)': E\((['"])(.+?)\2/g)].map(m => [m[1], m[3]]));
+const POSES_OP = (OP.commerces_est ?? []).filter(q => Array.isArray(q[0])).map(([[x, u], w, cle]) => {
+  const [t, m] = lieu(BD[0] + u * Math.cos(AB) + x * Math.sin(AB), BD[1] + u * Math.sin(AB) - x * Math.cos(AB));
+  return { g: Math.sign(t), t, a: m - w / 2, b: m + w / 2, cle, nom: NOMS_OP[cle] ?? (cle === 'a-louer' ? COMMUNES.ferme2 : undefined) };
+}).filter(p => p.b > 0 && Math.abs(p.t) < 20);
+/** Commerces du relevé posés nulle part (docs/lieux/maubeuge.md, « Restes », B988) : l'essai échoue dès qu'un autre manque, ou que l'un d'eux est posé. Tous deux
+ *  sont à droite, à 82 et 91 m, sur le front gardé par `opera` (façade sans commerce de 80 à 93 m, après le Bar de l'Églantier) : c'est là qu'ils sont à poser. */
+const NON_POSES = ['Jules et Pauline', 'Fournil Armand'];
+
 /** Les lignes du tableau du relevé pour ce lieu : { s0, s1, liste, cote, reels, jeux }. */
 function tableau() {
   const md = lire('../../docs/lieux/commerces.md'), sec = md.slice(md.indexOf('## La Fayette et Le Peletier'));
@@ -25,11 +37,14 @@ function tableau() {
 const ecart = (a, b) => { let L = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const M = [i]; for (let j = 1; j <= b.length; j++) M[j] = Math.min(L[j] + 1, M[j - 1] + 1, L[j - 1] + (a[i - 1] !== b[j - 1])); L = M; } return L[b.length]; };
 
 describe('T651 : commerces de la rue La Fayette', () => {
-  it('chaque commerce du relevé est posé de son côté, à moins de 6 m de sa place, sous son nom du jeu', () => {
-    const T = tableau(); expect(T.length).toBeGreaterThan(20);
+  it('chaque commerce du relevé est posé dans un seul lieu, `fayette` ou `opera` (qui garde les fronts du carrefour), de son côté, à moins de 6 m de sa place, sous son nom du jeu', () => {
+    const T = tableau(); expect(T.length).toBeGreaterThan(20); const manquent = [], chez = { fayette: [], opera: [] };
     for (const l of T) for (const n of l.jeux) for (const [u, v] of l.liste ? [[l.s0, l.s0], [l.s1, l.s1]] : [[l.s0, l.s1]]) {
-      expect(POSES.some(p => p.nom && bas(p.nom) === bas(n) && (!l.cote || p.g === l.cote) && p.a - 6 <= v && p.b + 6 >= u), `${n}, s ${u}`).toBe(true);
+      const la = P => P.filter(p => p.nom && bas(p.nom) === bas(n) && (!l.cote || p.g === l.cote) && p.a - 6 <= v && p.b + 6 >= u).length, f = la(POSES), o = la(POSES_OP);
+      expect(f > 0 && o > 0, `${n}, s ${u} : posé dans les deux lieux`).toBe(false);
+      if (f + o === 0) manquent.push(n); else chez[f ? 'fayette' : 'opera'].push(n);
     }
+    expect(manquent).toEqual(NON_POSES); expect(chez.opera).toEqual(['Henri & Mila', 'rideau baissé']); expect(chez.fayette.length).toBeGreaterThan(20);
   });
 
   it('aucun vrai nom dans la fiche ni dans l’outil, et chaque nom du jeu en diffère de deux lettres au moins', () => {

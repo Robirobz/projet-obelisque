@@ -85,6 +85,8 @@ def construire(nom, fiche):
     vie = {**vie, **{k: [m for m in vie[k] if (V(*m[i:i + 2]) < Y) == (ici == 0)] for k, i in (('garees', 0), ('mobilier', 1), ('velos', 0))}}
     k = next(e for e in moi if e['mat'] == 'z-feuilles'); [joindre(k['m'], e['m']) for e in far if e['mat'] == 'z-feuilles']; far = [e for e in far if e['mat'] != 'z-feuilles']
     tout = moi + far; textures, mats = matieres(tout, textures, mats, ici)
+    # T651 : le sel du lieu enfant est le sien (`style.sel` de sa fiche), pas celui du lieu entier : on le change quand le base64 de son paquet écrit par hasard un nom refusé
+    if ici and 'sel' in F.fiches()[nom]['paquet']['style']: mats[0]['sel'] = F.fiches()[nom]['paquet']['style']['sel']
     for e in tout: rl.maille(e['m'])
     q = f['catalogue'] if ici == 0 else F.fiches()[nom]['catalogue']; P = ReliefRenvoi(B.O, (1, 1, 1), RENVOI, 0.4); C = F.fiches()[p['enfant']]['catalogue']; cap = math.atan2(C['ny'], C['nx']) - math.pi / 2; x0, x1 = p['barriere']; d = 0.45 if ici == 0 else -RECOUVRE - 0.45
     RA.barriere(Repere(P, C['x'] + C['nx'] * d, C['y'] + C['ny'] * d, cap), x0, x1, 0.0); tout.append(dict(nom='porte-' + p['enfant'] if ici == 0 else 'porte', mat='vcFlat', m=P))

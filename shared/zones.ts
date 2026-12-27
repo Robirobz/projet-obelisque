@@ -53,6 +53,9 @@ export interface ZoneCat {
   horizon?: string[];
   /** T381 : maillages de ce paquet montrés seulement quand la zone parente ne l'est pas (sa vue lointaine, qui ferme la rue). */
   repli?: string[];
+  /** T651 : ma parente garde des fronts le long de ma rue (je n'en ai que le repli, en couleurs de sommet) : au retour elle est redemandée à
+   *  cette distance de la porte (m), au lieu de PRES, pour être ouverte avant qu'on arrive à ses fronts. Sous PORTEE. */
+  retourA?: number;
   /** Pièces du lointain de la place cachées tant que la zone est montrée (noms de maillages). T381 : ou du paquet de la zone parente
    *  (`zone-<parent>-<maille>`). */
   remplace: string[];

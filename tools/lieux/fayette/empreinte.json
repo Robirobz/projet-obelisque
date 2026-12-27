@@ -141,43 +141,6 @@
    "terrasses": 0,
    "fronts_par_immeuble": true,
    "boutiques": {
-    "julespauline": {
-     "metier": "cafe",
-     "rang": "E",
-     "c": [
-      38,
-      54,
-      44
-     ],
-     "nom": "Jules et Pauline",
-     "lettres": [
-      246,
-      234,
-      210
-     ],
-     "genre": "plume",
-     "part": 0.68
-    },
-    "fournilarmand": {
-     "metier": "pain",
-     "rang": "E",
-     "c": [
-      150,
-      98,
-      44
-     ],
-     "nom": "FOURNIL ARMAND",
-     "fond": [
-      232,
-      220,
-      196
-     ],
-     "lettres": [
-      120,
-      70,
-      30
-     ]
-    },
     "sacoche": {
      "metier": "sacs",
      "rang": "T",
@@ -414,38 +377,6 @@
      ],
      "part": 0.6
     },
-    "henrimila": {
-     "metier": "mode",
-     "rang": "P",
-     "c": [
-      236,
-      232,
-      224
-     ],
-     "nom": "Henri & Mila",
-     "fond": [
-      238,
-      234,
-      226
-     ],
-     "lettres": [
-      206,
-      28,
-      44
-     ],
-     "genre": "main",
-     "graisse": 0.2,
-     "ecart": 0.12,
-     "pente": 0.28,
-     "part": 0.72,
-     "cadre": [
-      72,
-      76,
-      80
-     ],
-     "bas": 0.12,
-     "vitrine": "f-blanc"
-    },
     "cascatelle": {
      "metier": "tables",
      "rang": "E",
@@ -664,24 +595,6 @@
     }
    },
    "commerces": [
-    [
-     1,
-     54.5,
-     62.5,
-     "ferme2"
-    ],
-    [
-     1,
-     76.5,
-     84.0,
-     "julespauline"
-    ],
-    [
-     1,
-     88.5,
-     95.5,
-     "fournilarmand"
-    ],
     [
      1,
      96.0,
@@ -921,5 +834,5 @@
    "enrobe_lisse": true
   }
  },
- "sha256": "b3ab2b729d44ffa191c6b05cfe85978eabd7eab93c8012182ff7439821e0dccf"
+ "sha256": "3c7a75f56954226dd8ef7c21c6350711a85269dd3db00a8ad8031c3ec0e5cbcd"
 }

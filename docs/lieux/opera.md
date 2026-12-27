@@ -66,3 +66,7 @@ Téléchargé, en plus de la limite par lieu (1 600 000) : 1 277 959 et 1 111 18
 ## T571 (27 déc.)
 
 Paquet v4 : pignons taillés (`tronchet.md`, T571), comme dans `haussmann` v15, dont il montre les mêmes maisons. 1 661 452 octets, 39 097 triangles au pire, 25 appels, 23,4 Mio.
+
+## T651, porte de la rue La Fayette (27 déc., v5)
+
+`style.voisin` nomme `fayette` (`partage.entiere` l'ajoute à la fiche du boulevard). Le carrefour reste ici en entier, commerces compris (« Henri & Mila », le local à louer, le Bar de l'Églantier). Seuls changent : la barrière `porte-fayette` (à 0,55 m de la porte), la rue vue au loin en couleurs de sommet (`loin-fayette-volumes`, 8739 triangles, sans feuille ni matériau de `fayette`), le sol au-delà de la ligne de `fayette` rangé dans `loin-fayette-sol` et `loin-fayette-bordures-20`, et la borne du milieu de la chaussée, ôtée. `style.sel` 3. Paquet 1 755 284 octets. À poser ici (B988) : deux commerces du relevé de la rue La Fayette, à droite, sur la façade sans commerce de 80 à 93 m. Détail et mesures : `fayette.md`, étape 5.
