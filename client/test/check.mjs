@@ -9,7 +9,7 @@
 // `--only=multi` lance le multijoueur à vrais navigateurs). --impact[=<réf>] : passe rapide + les étapes profondes que demandent les fichiers modifiés depuis <réf> (défaut
 // origin/main ; carte dans test/impact.mjs ; le rendu ou un fichier sans règle demande toute la passe profonde).
 // --vues : captures du banc chaud (qa/chaud/).
-// Options : --fast (tsc, vitest, build) · --only=a,b (toutes passes) · --profond · --impact[=réf] · --vues · --skip=a,b · --seq=nom[,nom] (anim) · --jobs=N (1 = à la suite) · --paquet (étapes d'actions avec les personnes du paquet T74)
+// Options : --fast (tsc, vitest, build) · --lot=i/n (vitest : une part des fichiers, pour la CI) · --only=a,b (toutes passes) · --profond · --impact[=réf] · --vues · --skip=a,b · --seq=nom[,nom] (anim) · --jobs=N (1 = à la suite) · --paquet (étapes d'actions avec les personnes du paquet T74)
 //           --lieu <nom> [<nom>…] (T364 : le temps de faire un lieu, sous la minute : son contrôle, les essais des zones, tsc, docs ; `--fast` en entier une fois à la fin)
 //           --resume (même code exigé : commit, diff et fichiers non suivis identiques) · --keepGoing · --lockWait=<min> (défaut 45)
 // Ports : MULTI_PORT (multi, défaut 2599) ; HD_PORT (hd) vaut MULTI_PORT + 100 si MULTI_PORT est donné et HD_PORT non ; de même
@@ -37,7 +37,7 @@ const node = f => ['node', [`test/${f}.mjs`]];
 const deuxCorps = f => ['sh', ['-c', `node test/${f}.mjs && node --import ./test/avec-paquet.mjs test/${f}.mjs`]];
 const STEPS = [
   { name: 'tsc', cmd: ['npx', ['tsc', '--noEmit']], fast: true },
-  { name: 'vitest', cmd: ['npx', ['vitest', 'run', '--reporter=default', '--reporter=json', '--outputFile.json=../qa/.logs/vitest.json']], fast: true },
+  { name: 'vitest', cmd: ['npx', ['vitest', 'run', '--reporter=default', '--reporter=json', '--outputFile.json=../qa/.logs/vitest.json', ...(typeof opt.lot === 'string' ? [`--shard=${opt.lot}`] : [])]], fast: true },
   { name: 'build', cmd: ['npx', ['vite', 'build']], fast: true },
   { name: 'server', cmd: ['npm', ['run', 'build', '--prefix', '../server']], rapide: true },
   { name: 'chaud', cmd: ['node', ['test/chaud.mjs', ...(opt.vues ? ['--vues'] : [])]], rapide: true },   // T63 : banc chaud (accueil, préchauffage, hud, budgets)
