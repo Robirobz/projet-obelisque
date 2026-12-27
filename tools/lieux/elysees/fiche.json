@@ -3,7 +3,7 @@
   "horsJeu": "raccord à rondpoint (parent) non fait",
   "rang": 21,
   "paquet": {
-    "version": 7,
+    "version": 8,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -229,7 +229,7 @@
           85.2,
           9.9,
           1,
-          "t",
+          "p",
           2
         ],
         [
@@ -690,12 +690,6 @@
         ],
         [
           -1,
-          68.7,
-          84.6,
-          "onikawa"
-        ],
-        [
-          -1,
           174.8,
           180.7,
           "cafefontaines"
@@ -797,6 +791,20 @@
         1.0
       ],
       "barrieres_copies": true,
+      "pans": [
+        [
+          -1322.39,
+          -44.28,
+          -1323.5,
+          -37.3
+        ]
+      ],
+      "bornes_plus": [
+        [
+          -1377.2,
+          -36.95
+        ]
+      ],
       "pied": [
         0.3,
         1.8

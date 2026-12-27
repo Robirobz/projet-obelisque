@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 7,
+  "version": 8,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -226,7 +226,7 @@
      85.2,
      9.9,
      1,
-     "t",
+     "p",
      2
     ],
     [
@@ -687,12 +687,6 @@
     ],
     [
      -1,
-     68.7,
-     84.6,
-     "onikawa"
-    ],
-    [
-     -1,
      174.8,
      180.7,
      "cafefontaines"
@@ -794,6 +788,20 @@
     1.0
    ],
    "barrieres_copies": true,
+   "pans": [
+    [
+     -1322.39,
+     -44.28,
+     -1323.5,
+     -37.3
+    ]
+   ],
+   "bornes_plus": [
+    [
+     -1377.2,
+     -36.95
+    ]
+   ],
    "pied": [
     0.3,
     1.8
@@ -805,5 +813,5 @@
    ]
   }
  },
- "sha256": "8f2064228dd8a21cdc8d8715c9d30830cc0266d709f57dc816fe3e7527eb49d2"
+ "sha256": "63b4c94365527a794f75aaf00b5dddda495c8e96c6858c47a04fb97b1da73a7d"
 }
