@@ -14,6 +14,9 @@ TON = 0                                                    # le ton de pierre de
 RDC, BANDEAU, ETAGE, CORNICHE, BALUSTRE, FAITE = 5.1, 0.35, 14.3, 0.7, 15.0, 18.4
 PAS = {'f': 4.3, 'c': 5.6}                                 # travée du front, d'un flanc
 CREUX, DEVANT, DEMI = 0.3, -0.05, 0.8                      # renfoncement d'une baie percée ; avancée d'une pièce posée ; demi-largeur d'une baie
+PORTE, IMPOSTE, EVENTAIL = 4.2, 2.9, (1.5, 3.0)            # haut d'une porte-fenêtre ; où son imposte commence ; la part de la pièce `BAIE` qui la peint (le haut, sans verre), en mètres d'atlas
+SAILLIE = 0.5                                              # saillie de la corniche
+SOMBRES = (6, 15, 12, 8)                                   # les croisées de l'atlas au verre le plus sombre (un tiers de clair, mesuré), pour les portes-fenêtres : à hauteur d'œil, un rideau clair renvoie le ciel
 
 
 def facade(FA, a, b, face, pres, graine):
@@ -23,17 +26,30 @@ def facade(FA, a, b, face, pres, graine):
     if face == 'd': D.pan(0, L, 0.016, BALUSTRE + 1.0, rang=5.4); return 0, 0
     n = max(2, round(L / PAS[face])); pas = L / n; N = [face == 'f' and bool(pres(*R.p(pas * (i + 0.5), 0))) for i in range(n)]; x = 0.0
 
-    def murs(x0, x1): D.pan(x0, x1, 0.016, RDC, D.refend, rang=2.55); D.pan(x0, x1, haut, ETAGE, rang=4.4)
+    # T632 : seul le rez-de-chaussée s'ouvre devant une baie percée. Le mur des étages est d'un seul tenant : coupé lui aussi à chaque baie
+    # percée, il laissait le ciel sous et entre les croisées (76 baies, trois trous chacune). Au rez-de-chaussée, les trumeaux montent
+    # jusqu'au haut des portes et un bandeau de refends d'un seul tenant passe au-dessus : les assises s'y suivent, et celles d'un flanc
+    # (deux rangs pleins, `MI`) tombent en face au coin. Moins de triangles qu'avant : 2 par baie percée au lieu de 6 au-dessus des portes.
+    r0, r1 = D.refend; MI = (0.016 + RDC) / 2; rm = r0 + (r1 - r0) * (PORTE - MI) / (RDC - MI); perce = any(N)
+    def bas(x0, x1): D.pan(x0, x1, 0.016, MI, D.refend); D.pan(x0, x1, MI, PORTE if perce else RDC, (r0, rm if perce else r1))
+    D.pan(0, L, haut, ETAGE, rang=4.4)
+    if perce: D.pan(0, L, PORTE, RDC, (rm, r1))
     for i in range(n):
-        m = pas * (i + 0.5); q, v = FG.croisee((i * 5 + graine) % 17); q2, v2 = FG.croisee((i * 7 + graine + 3) % 17)
-        if N[i]: murs(x, m - DEMI); x = m + DEMI; D.baie(m, 2 * DEMI, 0.016, 4.2, FG.BAIE, CREUX, False, z0=0.016, z1=RDC, mur=D.refend, cadre=0)      # percée : le mur s'ouvre, la porte-fenêtre recule
-        else: D.piece(m - DEMI, m + DEMI, 0.016, 4.2, FG.BAIE, DEVANT)
+        m = pas * (i + 0.5); q, v = FG.croisee((i * 5 + graine) % 17); q2, v2 = FG.croisee((i * 7 + graine + 3) % 17); q0, v0 = FG.croisee(SOMBRES[(i * 3 + graine) % len(SOMBRES)])
+        if N[i]: bas(x, m - DEMI); x = m + DEMI; D.baie(m, 2 * DEMI, 0.016, PORTE, None, CREUX, False, z0=0.016, z1=PORTE, mur=D.refend, cadre=0)      # percée : le mur s'ouvre, la porte-fenêtre recule
+        # T632 : la porte-fenêtre est une croisée de l'atlas (vitres sombres, comme aux étages et chez les voisins) sous l'imposte en éventail,
+        # peinte et mate, de la pièce `BAIE`. Les carreaux du bas de cette pièce, clairs et brillants, renvoyaient le ciel en bleu vif.
+        d = CREUX if N[i] else DEVANT; D.piece(m - DEMI, m + DEMI, 0.016, IMPOSTE, q0, d, v0); D.piece(m - DEMI, m + DEMI, IMPOSTE, PORTE, FG.BAIE, d, EVENTAIL)
         D.piece(m - DEMI, m + DEMI, 6.3, 10.0, q, DEVANT, v)
         D.piece(m - 0.7, m + 0.7, 11.5, 13.3, q2, DEVANT, v2)
         if face == 'f': R.plan([(m - 1.15, -0.14, 10.42), (m + 1.15, -0.14, 10.42), (m, -0.14, 11.1)], C, (0, -1, 0))      # fronton de l'étage noble, sur la place seulement
-    murs(x, L)
-    for z, h, e in ((RDC, BANDEAU, 0.22), (ETAGE, CORNICHE, 0.5)):      # bandeau et corniche : sous-face et face, croisées aux angles avec celles des façades voisines ; l'ombre peinte sous le bandeau, les denticules sous la corniche
-        R.bloc(-e, -e, L + e, 0.05, z, z + h, C, 'bs')
+    bas(x, L)
+    # bandeau et corniche : sous-face et face, croisées aux angles avec celles des façades voisines ; l'ombre peinte sous le bandeau, les
+    # denticules sous la corniche. T632 : la face de la corniche est en pierre de l'atlas (une assise, sans joint de lit). En aplat, haute
+    # de plus de 8 m et à moins d'un mètre d'une façade, `pignons.degager` la prenait pour un pignon nu et la taillait : il n'en restait
+    # que 50 cm à chaque bout, et l'on voyait le ciel et les toits voisins entre les denticules et la balustrade, sur les 42 façades.
+    R.bloc(-0.22, -0.22, L + 0.22, 0.05, RDC, RDC + BANDEAU, C, 'bs')
+    R.bloc(-SAILLIE, -SAILLIE, L + SAILLIE, 0.05, ETAGE, ETAGE + CORNICHE, C, 'b'); D.pan(-SAILLIE, L + SAILLIE, ETAGE, ETAGE + CORNICHE, (D.mur[0], D.mur[0] + 0.27), -SAILLIE)
     D.pan(0, L, RDC - 0.35, RDC, D.sombre, -0.03)
     D.suite(0, L, ETAGE - 0.8, ETAGE, FG.DENTS, -0.12, (1.2, 2.0))
     D.suite(0, L, BALUSTRE, BALUSTRE + 1.0, FG.BALUSTRE, 0.0, (0.0, 1.0))
