@@ -18,7 +18,9 @@ from repere import Repere
 import voisin as VS
 from repere import RepereLieu
 from voisin import joindre
-from zones_outils import trancher
+from zones_outils import ReliefRenvoi, trancher
+from facades import RENVOI
+import raccord as RA
 
 OR, CREME, BLOND, CHENE, FONTE = (206, 172, 98), (240, 232, 208), (216, 208, 190), (150, 100, 54), (36, 38, 40)
 BETON, FOND_RAMPE = (150, 146, 138), ((66, 66, 70), (50, 50, 54), (36, 36, 40), (24, 24, 27), (15, 15, 17), (9, 9, 10))
@@ -122,10 +124,13 @@ def _moitie(P, t):
 
 def place(B, mailles, textures, mats, r):
     """T596 : la place de la Madeleine vue du boulevard, tirée de son paquet (`voisin.raccorder`), sol compris. `style.place` : { `porte` [x, y, nx, ny] (mètres du jeu,
-    normale vers la place), puis les champs de `repli` }. Ses façades lisent son atlas, serré autrement que celui d'ici : il vient à demi-taille, sous un autre nom."""
+    normale vers la place), `barriere` [x0, x1, y] dans le repère de cette porte, `coin` (polygone de sol, mètres du jeu, premier point dans le cadre), puis les champs de `repli` }. Ses façades lisent son atlas, serré autrement que celui d'ici : il vient à demi-taille, sous un autre nom."""
     q = PorteLien(*r['porte']); au_sol = tuple(B.nom + '-' + k for k in ('sol', 'bordures', 'peinture')); n = len(mailles)
     for e in mailles:
         if e['nom'].startswith(au_sol): e['m'] = q.percer(e['m'], y=r['sol'][1])
+    # T601 : le coin de trottoir devant le pan coupé du sud, hors du cadre d'ici et que la place ne dessine plus quand ce lieu est montré : au ton du sol le plus proche
+    sol = next(e['m'] for e in mailles if e['nom'] == B.nom + '-sol'); P = np.array(sol.a['position']).reshape(-1, 3); i = int(np.argmin(np.hypot(P[:, 0] - r['coin'][0][0], -P[:, 2] - r['coin'][0][1]) + 1e3 * (np.abs(P[:, 1]) > 0.05)))
+    sol.face([(x, y, 0.0) for x, y in r['coin']], (0, 0, 1), uv=[tuple(sol.a['uv'][2 * i:2 * i + 2])] * len(r['coin']))
     VS.raccorder(B, mailles, textures, mats, 'madeleine', q, 'loin-madeleine', 1, r); P = VS.Paquet('madeleine'); T = {t['nom']: t for t in P.doc['tex']}; N = {m['nom']: m for m in P.doc['mats']}
     for e in mailles[n:]:
         if e['mat'].startswith('z-mur'):
@@ -133,6 +138,8 @@ def place(B, mailles, textures, mats, r):
             if all(m['nom'] != k for m in mats): mats.append({**N[e['mat']], 'nom': k, 'tex': {a: 'place-' + t for a, t in N[e['mat']]['tex'].items()}})
             e['mat'] = k
     textures += [{**_moitie(P, T[t]), 'nom': 'place-' + t} for t in ('facade', 'facade-m')]; mailles[:] = [e for e in mailles if e['m'].tri()]
+    # T601 : la barrière du lien, contre le bord de l'aire d'ici (2,5 m passé la porte) ; elle s'enfonce quand la place est là
+    W = ReliefRenvoi(B.O, (1, 1, 1), RENVOI, 0.4); RA.barriere(Repere(W, q.x, q.y, q.a), *r['barriere']); mailles.append(dict(nom='porte-madeleine', mat='vcFlat', m=W))
 
 
 class Malesherbes(C.Croisee):

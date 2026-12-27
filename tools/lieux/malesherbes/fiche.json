@@ -2,7 +2,7 @@
   "//": "Boulevard Malesherbes, de la Madeleine à Saint-Augustin (T583, docs/details-malesherbes.md). Dessiné dans son repère : origine au débouché, y vers Saint-Augustin (cap 140,73°), x vers le nord-est ; les cotes de `style` y sont.",
   "rang": 16,
   "paquet": {
-    "version": 3,
+    "version": 4,
     "constructeur": "boutiques_malesherbes",
     "releve": {
       "bbox": [
@@ -120,6 +120,26 @@
           433,
           19,
           440
+        ],
+        [
+          -16.68,
+          -24.6,
+          40.12,
+          -6.6,
+          39.27
+        ],
+        [
+          -14.63,
+          -43.07,
+          -3.33,
+          -35.57,
+          39.27
+        ],
+        [
+          -17.8,
+          -37,
+          -5,
+          -17
         ]
       ],
       "bordures_depuis": [
@@ -738,6 +758,24 @@
           799,
           -474,
           811
+        ],
+        [
+          -48,
+          571,
+          -38,
+          577
+        ],
+        [
+          -50,
+          522,
+          -40,
+          532
+        ],
+        [
+          -67,
+          572,
+          -62,
+          582
         ]
       ],
       "fondre": [
@@ -777,7 +815,30 @@
           "z-mur-dos-b": "z-mur-dos",
           "z-mur-ombre-b": "z-mur-dos",
           "z-mur-ombre": "z-mur-dos"
-        }
+        },
+        "barriere": [
+          -38.5,
+          26.4,
+          2.3
+        ],
+        "coin": [
+          [
+            -70.2,
+            498.6
+          ],
+          [
+            -64.3,
+            505.5
+          ],
+          [
+            -64.3,
+            493.4
+          ],
+          [
+            -69.3,
+            497.2
+          ]
+        ]
       }
     }
   },
@@ -881,6 +942,25 @@
         3.5,
         4.6,
         -39.27
+      ],
+      [
+        -70.504,
+        534.199,
+        9.0,
+        28.4
+      ],
+      [
+        -65.244,
+        503.159,
+        3.75,
+        5.65
+      ],
+      [
+        -76.313,
+        509.084,
+        10.0,
+        6.4,
+        -39.27
       ]
     ],
     "carte": {
@@ -931,7 +1011,15 @@
       "repli-feuilles",
       "repli-monument",
       "repli-monument-dos"
+    ],
+    "liens": [
+      {
+        "avec": "madeleine",
+        "x": -64.3,
+        "y": 512.0,
+        "nx": -1.0,
+        "ny": 0.0
+      }
     ]
-  },
-  "horsJeu": "T596 : dessin fini, vues de Saint-Augustin et de la place de la Madeleine posées ; les portes d'augustin et de madeleine restent à ouvrir (docs/lieux/malesherbes.md)"
+  }
 }

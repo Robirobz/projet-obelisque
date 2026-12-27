@@ -40,3 +40,23 @@ Relevé, teintes et commerces : `docs/details-malesherbes.md`. Plan des quatre l
 4. Non fait : étages des n° 21-23 et de la banque moderne ; le mur d'arcades sombres se voit encore dans la vue « fond » hors jeu (place dessinée), à revoir une fois le lieu dans la chaîne ; le sol change de pavés à enrobé 7 m après la porte nord (le boulevard d'`augustin` est pavé).
 
 **Non vérifié** : iPhone, temps d'image, suite de rendu, vitest entier ; les vues lointaines n'ont été regardées que sur la planche des cinq vues, pas de près ni porte ouverte.
+
+## T601 (27 déc.) : porte de la Madeleine posée, `horsJeu` retiré ; PAS FINI, ne pas fusionner
+
+**État : `malesherbes` v4 s'ouvre depuis la place de la Madeleine (vu une fois, sonde), mais le contrôle est rouge, la rue Tronchet ne s'est pas ouverte depuis la place avec le carrefour posé, et la traversée au clavier n'a pas été faite.** La tâche s'est arrêtée à sa limite d'appels.
+
+**Fait.**
+- **Lien** `liens` [{ avec madeleine, x -64,3, y 512, nx -1, ny 0 }]. Le débouché va de y 493,4 à 563 ; le point est en 512 pour rester à plus de 150 m (`VUE_M`) de la porte de la rue Tronchet. Trois boîtes d'aire de plus, dont deux droites dans le repère du jeu (cinquième nombre 39,27 dans le repère du lieu), jusqu'à x -61,5. Barrière `porte-madeleine` (`style.place.barriere`), 65 m.
+- **Le « mur d'arcades sombres »** : deux murs qui fermaient le cadre traversaient la place, du pan coupé du sud à l'église et de l'église au front ouest ; avec la façade ouest de la place au nord du débouché, que ce lieu dessinait aussi, ils surgissaient à l'ouverture (vu sur la première planche). Laissés à la place (`fronts_au_voisin`, trois boîtes) ; non revu en image après la correction, tenu par `t601-malesherbes.test.mjs`.
+- **Coin de trottoir** devant le pan coupé du sud, hors du cadre : polygone au ton du sol voisin (`style.place.coin`).
+- **Côté place** : `madeleine.md`, « T601 ». **Côté Saint-Augustin** : l'annexe de T600, inchangée, sans arbres ni volumes (`augustin` : 59 540 triangles sur 60 000, 40 appels sur 40).
+- **Mesuré** : 1 741 020 octets ; 42 203 triangles au pire et 38 appels au contrôle d'avant la dernière construction (non relus après). Vues à la porte de la Madeleine, trois lieux chargés (`royale`, `madeleine`, `malesherbes`), avec une première annexe plus lourde : 64 à 105 appels, 94 000 à 185 000 triangles ; 0 erreur de page.
+
+**Reste, dans l'ordre.**
+1. **Rue Tronchet depuis la place.** Avec `carrefour` ["royale", "malesherbes"] dans `madeleine`, joueur posé à 20 m de la porte de la rue Tronchet, `royale` ouverte : `tronchet` est resté au repos 120 s (sonde, une fois). Le groupe tient tant qu'une de ses portes est à moins de 180 m ou en vue, et un lieu hors du groupe attend. À trancher : `tronchet` dans le carrefour (quatre lieux chargés, somme des appels à vérifier contre 130) ou règle du moteur ; puis `zones-chaine`, `t582-carrefour`, et une marche réelle.
+2. **Contrôle rouge** (`node test/lieu.mjs madeleine malesherbes`). `malesherbes` : `marche-corps` 257 cases (sans doute la vue `loin-madeleine-*`, coupée au plan de la porte, dans la bande d'aire de x -64,3 à -61,5 : la faire commencer au bord de l'aire), `marche-mur-invisible` 9 cases (non situées), `catalogue` 2 défauts (porte à 163 m de celle de `tronchet` ; `sansPlace` de `madeleine` : une exception est à décider). `madeleine` : voir son document.
+3. **Traversée au clavier**, à pied et en voiture, de Saint-Augustin à la Madeleine et retour : pas faite.
+4. **Portes regardées** : celle de la Madeleine une seule fois, avant les corrections (planche du brief) ; celle de Saint-Augustin pas regardée ici.
+5. Noms de T604 (Optique Pomme d'Ève, Rodrigue Pasdeloup), étages des n° 21-23 : pas faits.
+
+**Non vérifié** : iPhone, temps d'image, suite de rendu, vitest entier, deux téléphones.

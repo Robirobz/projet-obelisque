@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 5,
+  "version": 6,
   "constructeur": "zones_madeleine",
   "style": {
    "commerces": [
@@ -186,6 +186,75 @@
     ]
    ]
   },
+  "annexes": [
+   {
+    "voisin": "malesherbes",
+    "version": 1,
+    "coupe": {
+     "long": 900,
+     "large": 14.6,
+     "marge": 0
+    },
+    "retirer": [
+     [
+      -900,
+      526.6,
+      -64.3,
+      562.9
+     ],
+     [
+      -900,
+      562.9,
+      -79.6,
+      1200
+     ],
+     [
+      -65.6,
+      493.5,
+      -64.9,
+      497.4
+     ]
+    ],
+    "zone": [
+     -33,
+     0,
+     520,
+     640
+    ],
+    "sol": [
+     -19,
+     0,
+     120,
+     140
+    ],
+    "pixels": 4000,
+    "yeux": [
+     3,
+     110,
+     50
+    ],
+    "fin": [
+     495,
+     610,
+     40,
+     70
+    ],
+    "demi": true,
+    "repli": true,
+    "fondre": {
+     "z-mur-ombre": "z-mur-dos",
+     "z-mur-b": "z-mur",
+     "z-mur-dos-b": "z-mur-dos",
+     "z-mur-ombre-b": "z-mur-dos",
+     "z-monument-dos": "z-monument"
+    },
+    "barriere": [
+     -18.4,
+     50.8,
+     0.8
+    ]
+   }
+  ],
   "releve_de": "royale",
   "releve": {
    "bbox": [
@@ -202,5 +271,8 @@
    ]
   }
  },
- "sha256": "354879853616614c03007744307bbff4a14a4c01130b0fe298361bfcfadbb60e"
+ "sha256": "66d49ee91271521085fc20fbb1e2c7cbcaca69be4f63b1c30b03045b2bbc1ae4",
+ "annexes": {
+  "madeleine-malesherbes-v1.txt": "38c8d11cd226118dc3d6b5bbd1725d041ac6982b7cdc79cda79d6482ee8488d9"
+ }
 }

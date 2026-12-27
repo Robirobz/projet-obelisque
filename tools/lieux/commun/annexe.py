@@ -127,10 +127,11 @@ def decouper(nom, fiche, F, chemin):
             if segments: m['coupes'] = [[k, len(s)] for k, s in segments]
     # les solides au-delà de la porte et hors de l'aire : personne ne les atteint aujourd'hui, et le voisin ouvert dessine autre chose là
     aire = doc['sim']['aire']
+    marge = min(p[2].get('marge', 0.5) for p in portes)                              # T601 : `coupe.marge` 0 ôte aussi ce qui borde l'aire sans y être (des chaînes en travers du passage)
     def marche(s):
         for x, y, a, b, *t in aire:
             c, si = math.cos(math.radians(t[0] if t else 0)), math.sin(math.radians(t[0] if t else 0)); u, v = (s['x'] - x) * c + (s['y'] - y) * si, -(s['x'] - x) * si + (s['y'] - y) * c
-            if abs(u) <= a + 0.5 and abs(v) <= b + 0.5: return True
+            if abs(u) <= a + marge and abs(v) <= b + marge: return True
         return False
     avant = len(doc['sim']['solides'])
     doc['sim']['solides'] = [s for s in doc['sim']['solides'] if marche(s) or not any(dedans(np.array([s['x'], s['y']]), p) for p in portes)]
