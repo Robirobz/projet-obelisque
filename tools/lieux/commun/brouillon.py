@@ -475,7 +475,7 @@ class Brouillon:
         SR.caniveaux(Fe, self.aretes)
         if self.st.get('couvert'): self.user_sol(Fe, ch)
         for m in self.murs_sol: SR.pied(Fe, *m)
-        herbe = L(p.herbe); raies = 1 + self.st.get('tonte', 0.05) * np.sign(np.sin((Fe.x * self.s['ny'] + Fe.y * self.s['nx']) * math.pi / 1.6)); q = gris(herbe, 1.0)
+        herbe = L(p.herbe); raies = 1 + self.st.get('tonte', 0.05) * np.sign(np.sin((Fe.x * self.s['ny'] + Fe.y * self.s['nx']) * math.pi / 1.6)); q = gris(herbe, self.st.get('bord_herbe', 1.0))
         Fe.rgb += (np.asarray(self.st.get('herbe', HERBE), float)[None, None, :] * raies[..., None] - Fe.rgb) * q[..., None]; Fe.masque[herbe] = (0, 0, 255, 0)
         if not rue_:
             pl = np.clip(q + gris(L(p.bati | p.eau), 1.0), 0, 1); Fe.peindre(np.clip(gris(pl, 2.2) * 2.2, 0, 1) * (1 - pl) * sable, (158, 146, 120), 0.45)

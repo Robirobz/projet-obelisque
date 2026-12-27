@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 3,
+  "version": 4,
   "constructeur": "rondpoint",
   "releve": {
    "bbox": [
@@ -219,6 +219,7 @@
     84
    ],
    "tonte": 0.0,
+   "bord_herbe": 0.45,
    "flou_arbres": 4.0,
    "ombrage": [
     0.72,
@@ -255,5 +256,5 @@
    ]
   }
  },
- "sha256": "3e7aa27671e71197b261e285e352750da4b88f83c87a23730590df2790c0f9fd"
+ "sha256": "df81260c34fde05dc53d01836c8ea50a4df35adb022972031caea486ffea989f"
 }
