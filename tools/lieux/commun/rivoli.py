@@ -365,10 +365,15 @@ class Rivoli:
             if nu: e['m'].a.pop('normal')
         for c in copies: c['poses'] = [round(v, 3) for v in rl.poses(c['poses'])]
         M = lambda: ReliefRenvoi(self.O, (1, 1, 1), (2.0, 1.75, 1.45), 0.4); B = M(); RA.barriere(Repere(B, 0, 0.45 if self.ouest else -3.65, 0), -5.6, 20.7, 0.0); rl.maille(B); mailles.append(dict(nom='porte-rohan' if self.ouest else 'porte', mat='vcFlat', m=B))
+        potelets = []
         if not self.ouest:                                                     # porte du Louvre : une barrière au bout de chaque passage ; le sol de la cour commence là (T504)
             B = M()
             for u, r in PASSAGES: x, y = LOUVRE.jeu(u, BOUT_LOUVRE - 3.15); RA.barriere(Repere(B, x, y, LOUVRE.a), -r, r, 0.0)
             q = VL.Baies(LOUVRE, BOUT_LOUVRE, [(u, r + 0.3) for u, r in PASSAGES], -1); mailles.append(dict(nom='porte-louvre', mat='vcFlat', m=B)); mailles[0]['m'] = q.percer(mailles[0]['m'], 16.0, -0.2)
+            # les arches (3,2 à 3,9 m) ne laissent pas passer les voitures : un potelet devant chacune le montre (T504)
+            B = M(); potelets = [LOUVRE.jeu(u, BOUT_LOUVRE + 2.2) for u, _ in PASSAGES]; e = next(e for e in mailles if e['nom'] == 'rohan-pierre')
+            for x, y in potelets: B.prisme(x, y, 0.075, 0.075, SLAB_H, SLAB_H + 0.95, 8, (52, 56, 54)); B.prisme(x, y, 0.1, 0.0, SLAB_H + 0.95, SLAB_H + 1.08, 8, (196, 190, 174))
+            e['m'] = souder(e['m'], B)
         mailles = [e for e in mailles if e['m'].tri()]
         for e in mailles:
             e['plans'] = 1; pas = {'position': 256, 'normal': 64, 'uv': 4096, 'color': 256} if e['mat'] != 'vcMetal' else {'position': 256, 'normal': 64, 'color': 256}
@@ -377,7 +382,7 @@ class Rivoli:
         if not self.ouest: VL.par_les_guichets(mailles, textures, mats, 'louvre', 'loin-louvre', q, 8.0, 6.6, (-26, -0.2, 26, 70), 'z-palais-dos', {'vcFlat': (196, 186, 164)}, 5, 30, sans=('louvre-eau', 'louvre-verre', 'louvre-chassis', 'louvre-ossature', 'louvre-jets', 'louvre-haies'), fond=300.0)
         aire = [rl.boite([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2, (b[3] - b[1]) / 2, *b[4:]]) for b in aire] + ([] if self.ouest else self.louvre); j = rl.jeu; tr = [[[round(v, 2) for v in j(*p)] for p in d] for d in self.dalles]
         vie = {'gens': [], 'garees': [[round(v, 3) for v in j(x, y)] + [round((h + rl.a + math.pi) % (2 * math.pi) - math.pi, 4), *r] for x, y, h, *r in self.garees()], 'mobilier': [], 'pelouses': []}; self.catalogue(aire)
-        return {'aire': aire, 'solides': [rl.solide(s) for s in self.solides], 'trottoirs': tr}, vie, mailles, textures, mats, {'arcades': len(P.lanternes), 'lampadaires': len(self.lampes), 'arbres': len(self.troncs), 'solides': len(self.solides)}, copies
+        return {'aire': aire, 'solides': [rl.solide(s) for s in self.solides] + [dict(x=round(x, 2), y=round(y, 2), hw=0.1, hh=0.1, tag='zone-potelet', z=1.1) for x, y in potelets], 'trottoirs': tr}, vie, mailles, textures, mats, {'arcades': len(P.lanternes), 'lampadaires': len(self.lampes), 'arbres': len(self.troncs), 'solides': len(self.solides)}, copies
 
     def catalogue(self, aire):
         import fiches

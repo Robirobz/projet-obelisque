@@ -303,9 +303,9 @@ class Quais:
     def couloir(self, T, pas=46.0):
         """`T` : tronçons [(x0, x1, ligne nord, ligne sud)] ; d'un tronçon à l'autre, une boîte à cheval sur leur largeur commune."""
         B = []
-        def droites(a, b, N, S):                                              # tranches sans angle, de 3 m au plus : bouts des tronçons et redans
+        def droites(a, b, N, S):                                              # tranches sans angle, de 3 m au plus : bouts des tronçons et redans ; leur recouvrement (2,2 m) dépasse le diamètre d'une voiture, qui sinon s'arrêtait entre deux (T504)
             X = np.linspace(a, b, max(1, math.ceil((b - a) / 3.0)) + 1)
-            for u, v in zip(X, X[1:]): V = np.linspace(u, v, 5); n, s = interp(N, V).min(), interp(S, V).max(); B.append([round((u + v) / 2, 3), round((n + s) / 2, 3), round((v - u) / 2 + 0.6, 3), round((n - s) / 2, 3)])
+            for u, v in zip(X, X[1:]): V = np.linspace(u, v, 5); n, s = interp(N, V).min(), interp(S, V).max(); g = 0.6 if u == a else 1.1; B.append([round((u - g + v + 1.1) / 2, 3), round((n + s) / 2, 3), round((v - u + g + 1.1) / 2, 3), round((n - s) / 2, 3)])
         for i, (x0, x1, N, S, *redan) in enumerate(T):
             e = 2.6; V = np.linspace(x0 - e, x0 + e, 7)
             if i: q = T[i - 1]; n, s = min(interp(N, V[3:]).min(), interp(q[2], V[:4]).min()), max(interp(S, V[3:]).max(), interp(q[3], V[:4]).max()); B.append([round(x0, 3), round((n + s) / 2, 3), round(e, 3), round((n - s) / 2, 3)])
