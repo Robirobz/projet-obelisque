@@ -49,4 +49,20 @@ describe('T655 : carrefour de maubeuge3', () => {
     expect(style.carrefour.usure.files.length).toBe(6);
     expect(fiche.paquet.constructeur).toBe('magenta');
   });
+
+  it('étape 3 : les arceaux à vélos de la fiche et les lampadaires à crosse du boulevard ont leur solide', () => {
+    const arceaux = piece('arceaux').liste.flatMap(([x, y, n, pas, enY]) => Array.from({ length: n }, (_, i) => (enY ? [x + pas * i, y] : [x, y + pas * i])));
+    expect(arceaux.length).toBeGreaterThanOrEqual(4);
+    for (const [x, y] of arceaux) expect(pose('zone-potelet', ...jeu(x, y)), `arceau (${x}, ${y})`).toBe(true);
+    // un mât se pose seul au bord du trottoir et peut être refusé (arbre, feu) : la moitié au moins de la liste, aucun dans le paquet v2
+    const crosses = solides.filter(q => { const v = Object.values(q); return v.includes('zone-reverbere') && v.includes(7.8); });
+    expect(crosses.length).toBeGreaterThanOrEqual(Math.ceil(piece('crosses').liste.length / 2));
+  });
+
+  it('étape 3 : flèches et vélos peints décrits, et un gain d’enrobé qui laisse lire la peinture blanche', () => {
+    const q = style.carrefour;
+    expect(q.fleches.length).toBeGreaterThanOrEqual(4); expect(q.velos.length).toBeGreaterThanOrEqual(2);
+    // mesuré sur capture : à 1,42 la chaussée au soleil passait de (109, 98, 96) à (199, 187, 160), passages et vélos peints effacés
+    for (const g of q.enrobe.gain) { expect(g).toBeGreaterThanOrEqual(1); expect(g).toBeLessThanOrEqual(1.1); }
+  });
 });

@@ -66,3 +66,5 @@ Six lieux. La porte est celle par où l'on entre ; la normale va du parent vers 
 - B951 : `peletier` / `maubeuge1`, place Kossuth hors du cadre et du relevé ; à fermer au raccord. La pierre de Notre-Dame-de-Lorette diffère entre les deux lieux : prendre celle du relevé.
 - B958 : `maubeuge1`, pan clair sous la tour au bout de la rue Lamartine ; arêtes sans façade au-delà de 47 m. Dépassement de 509 triangles à l'étape 2 accepté (34 791 sur 60 000).
 - B959 : `profil_rue.py`, « BUS » peint, croix de livraison, zigzag d'un arrêt à gauche.
+- B978 : `maubeuge3` v3, non posés : fleuriste et cycles (aucune pièce de vitrine), agences d'emploi, café du n° 65 (aucun front vers l'axe), six autres (`commerces.md`) ; théâtre hors du cadre ; panneau du refuge sud-est, kiosque de s 84, « BUS » peint ; deux mâts à crosse refusés rive nord, aucun n'a de lueur la nuit ; milieu du carrefour nu.
+- B979 : `maubeuge3` v3 à 801 triangles au-dessus du budget de l'étape (46 567 au pire) : accepter, ou éteindre `fronts_par_immeuble` (1 463) ou `variantes` (1 573) ; hauteurs à recomparer à l'IGN ; gain d'enrobé à reprendre dans `maubeuge2` et `maubeuge4` (il s'annule aux portes).
