@@ -7602,3 +7602,11 @@ Cause : l'essai, pas le jeu ni T611. T194 comparait « le prochain instantané r
 - Détail et mesures : `docs/lieux/champs.md`, « T629 ». 1 956 176 octets (127 624 de moins), 1 460 230 téléchargés (95 997 de moins), 56 591 triangles au pire (3 392 de moins sur 3 500 demandés), 38 appels (1 de moins sur 8 demandés).
 - Fait : bancs en copies par jeu de faces à l'ombre (`style.bancs_copies`), blocs fondus (`style.fondus`), pages `route-ij` réduites à ce que lisent bordures et peinture (`style.pages_utiles`), dans `tools/lieux/commun/champs.py`.
 - Non fait : 7 appels ; les six des bordures et de la peinture demandent du code dans la page.
+
+## T631 (27 déc. 2026) : George-V, bouche de l'avenue George-V, immeuble d'angle Art déco, triangles (georgev v5)
+- B948 : trois boîtes tournées de l'aire jusqu'aux murs de la bouche ; `marche-mur-invisible` 13 → 0, exception ôtée ; `t631-georgev.test.mjs` (marche réelle, témoin sans les boîtes).
+- `commun/angle_deco.py` (`style.angle_deco`) : immeuble d'angle du maroquinier, 882 triangles, tourelle à dôme ; ligne d'appel dans `brouillon.py`, sans effet sans la clef.
+- B947 : un rang de tables à la brasserie (-812 triangles au pire), pièce taillée de 1 144 à 882.
+- Mesuré (v5) : 48 883 triangles au pire, 28 appels, 1 323 824 octets, textures 20,1 Mio ; `caches.txt` refait en dernier (1 295 sur 40 734).
+- Détail, limites et non vérifié : `docs/lieux/georgev.md`, section T631. Aucune suite de rendu ; vitest entier non lancé.
+

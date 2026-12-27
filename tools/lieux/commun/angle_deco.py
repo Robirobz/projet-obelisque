@@ -1,8 +1,8 @@
 """T631 : immeuble d'angle Art déco (années 1910-1930), pièce de `style.angle_deco` {coin: [x, y] du repère du lieu, haut: corniche en
 mètres, rayon: 5 d'office, etages: 6 d'office}. Prend les fronts dont un bout est à moins de `rayon` du coin, et les dessine à la place
 de `Maisons` : rez-de-chaussée à refends ouvert à ses commerces sous un bandeau de pierre à filet de bronze, étages en pierre claire à
-piles lisses et hautes baies verticales (glaces sombres, allèges de bronze, deux meneaux d'un seul jet), frise, corniche, attique en
-retrait ; à l'angle, une tourelle ronde en encorbellement, vitrée entre cinq pilastres, puis un tambour à jours et un dôme bas de zinc
+piles lisses et hautes baies verticales (glaces sombres, allèges de pierre en creux, deux meneaux de bronze d'un seul jet), frise, corniche, attique en
+retrait ; à l'angle, une tourelle ronde en encorbellement, vitrée entre quatre pilastres, puis un tambour à jours et un dôme bas de zinc
 à épi. Tout en géométrie peinte (`Brouillon.V`), sans pièce d'atlas ; ni nom, ni enseigne, ni monogramme. Dessiné de mémoire, sans photo.
 Les dessus (terrasse, toit) ne sont pas dessinés : aucune caméra du jeu ne passe au-dessus de la corniche."""
 import math
@@ -14,7 +14,7 @@ BRONZE, BRONZE_C = (66, 56, 44), (112, 96, 70)
 VERRES = ((66, 80, 96), (76, 92, 108), (88, 104, 120), (100, 118, 134), (114, 132, 146), (128, 146, 160))    # de bas en haut : le ciel s'y reflète de plus en plus
 ZINC = (120, 128, 136)
 AV, CREUX, BANDE, PILE, ALLEGE = 0.25, 0.32, 0.30, 0.62, 0.95                     # avancée des étages, creux des baies, avancée du bandeau, demi-pile, allège
-R_TOUR, D_TOUR, N_ARC, N_DOME = 2.9, 2.2, 13, 16                                  # tourelle : rayon, recul de son axe derrière les deux fronts, pans de l'arc, pans du dôme
+R_TOUR, D_TOUR, N_ARC, N_DOME = 2.9, 2.2, 10, 12                                  # tourelle : rayon, recul de son axe derrière les deux fronts, pans de l'arc, pans du dôme
 H_ATT, RET_ATT = 2.5, 0.6
 
 
@@ -47,7 +47,7 @@ def _pan(V, P, n, t, s0, L, att, z1, zf, zc, H, ne):
         if b < nb: V.plan([P(c, g, z1), P(c, AV, z1), P(c, AV, zf), P(c, g, zf)], PI_F, T, 0.8)
     for b in range(nb):
         a, c = s0 + b * w + PILE, s0 + (b + 1) * w - PILE
-        for k in range(ne): za = z1 + k * e; q(a, c, za, za + ALLEGE, g, PI_F, 0.92); q(a, c, za + ALLEGE, za + e, g, VERRES[min(k, 5)]); q(a, c, za + ALLEGE - 0.1, za + ALLEGE, g + 0.05, BRONZE)
+        for k in range(ne): za = z1 + k * e; q(a, c, za, za + ALLEGE, g, PI_F, 0.92); q(a, c, za + ALLEGE, za + e, g, VERRES[min(k, 5)])
         for m in (1, 2): x = a + (c - a) * m / 3; q(x - 0.045, x + 0.045, z1, zf, g + 0.04, BRONZE_C)
         V.plan([P(a, g, zf), P(c, g, zf), P(c, AV, zf), P(a, AV, zf)], PI_F, (0, 0, -1), 0.7)
         x = s0 + (b + 0.5) * w
@@ -55,7 +55,7 @@ def _pan(V, P, n, t, s0, L, att, z1, zf, zc, H, ne):
     q(s0, L, zf, zc, AV, PI_C); V.plan([P(s0, AV, zc), P(L, AV, zc), P(L, AV + 0.45, zc), P(s0, AV + 0.45, zc)], PI_F, (0, 0, -1), 0.7); q(s0, L, zc, H, AV + 0.45, PI_C)
     q(att, L, H, H + H_ATT, -RET_ATT, PI); q(att, L, H + H_ATT, H + H_ATT + 0.22, 0.1 - RET_ATT, PI_C)
     V.plan([P(s0, g, z1), P(L, g, z1), P(L, BANDE, z1), P(s0, BANDE, z1)], PI_C, (0, 0, 1))
-    for pts, c in (([P(L, -0.75, z1), P(L, AV, z1), P(L, AV, zc), P(L, -0.75, zc)], PI), ([P(L, -0.75, zc), P(L, AV + 0.45, zc), P(L, AV + 0.45, H), P(L, -0.75, H)], PI_C), ([P(L, -6.0, H), P(L, 0.1 - RET_ATT, H), P(L, 0.1 - RET_ATT, H + H_ATT + 0.22), P(L, -6.0, H + H_ATT + 0.22)], PI)): V.plan(pts, c, T, 0.85)
+    for pts, c in (([P(L, -0.75, z1), P(L, AV, z1), P(L, AV, zc), P(L, -0.75, zc)], PI), ([P(L, -0.75, zc), P(L, AV + 0.45, zc), P(L, AV + 0.45, H), P(L, -0.75, H)], PI_C), ([P(L, -3.0, H), P(L, 0.1 - RET_ATT, H), P(L, 0.1 - RET_ATT, H + H_ATT + 0.22), P(L, -3.0, H + H_ATT + 0.22)], PI_F)): V.plan(pts, c, T, 0.85)
 
 
 def batir(B, G, graine):
