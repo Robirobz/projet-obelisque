@@ -4,7 +4,7 @@ Relevé, teintes et commerces : `docs/details-malesherbes.md`. Plan des quatre l
 
 ## T583 (27 déc.) : relevé et brouillon
 
-- Fiche `tools/lieux/malesherbes/` : constructeur `croisee`, `genre` `rue` (le premier jet `--style boulevard` posait bosquets et pelouses qui n'existent pas), repère (-90 ; 535 ; 140,73°), 13 boîtes, barrières en ville. Parent `augustin`, porte à y 460,9 du lieu, `proto` 9, voitures admises, `horsJeu` jusqu'au raccord.
+- Fiche `tools/lieux/malesherbes/` : constructeur `croisee`, `genre` `rue` (le premier jet `--style boulevard` posait bosquets et pelouses qui n'existent pas), repère (-90 ; 535 ; 140,73°), 13 boîtes, barrières en ville. Parent `augustin`, porte à y 460,9 du lieu, `proto` 11, voitures admises, `horsJeu` jusqu'au raccord.
 - Mesuré (`node test/lieu.mjs malesherbes --neuf`, sans `ATTENTION`) : 942 672 octets sur 2 097 152 (45 %), 703 469 téléchargés (44 %), 20 815 triangles au pire (35 %), 25 appels (63 %), textures 15,3 Mio (64 %). Vues de jeu en rendu logiciel : 30 à 45 appels, 42 000 à 58 000 triangles.
 - Reste (T584) : commerces du relevé, rez-de-chaussée (le brouillon répète des arcades sombres au débouché), rampes de parking, hôtel Sédille, fonds de perspective (Saint-Augustin, la Madeleine), candélabres d'après photo. T591 : porte dans `augustin`, lien `madeleine`, vue lointaine (`repli`, `voisin`), retrait de `horsJeu`.
 - Non vérifié : aucune photo (Commons, Wikipédia, Panoramax refusés), noms de jeu neufs (homonymes, INPI), iPhone, temps d'image, `--fast` et vitest entier.
@@ -154,3 +154,17 @@ Relevé, teintes et commerces : `docs/details-malesherbes.md`. Plan des quatre l
 **Non vérifié** : iPhone, temps d'image, suite de rendu, vitest entier, nuit ; l'immeuble de verre vu de derrière et d'en haut (toit et terrasse posés, aucune vue prise : la sonde ne monte pas) ; le hall au-delà de 200 m ; les toits de l'hôtel de près ; les vues des portes ne sont comparées qu'à l'œil sur deux images (même boulevard, mêmes arbres ; pas de mesure de couleur). La pose ouverte côté Madeleine, hors de l'aire, montre un sol bleu sombre à droite : la place n'y est pas chargée par la sonde ; à revoir en jeu.
 
 **Construction** : dans ce bac à sable la photo d'écorce est injoignable (`zones_royale_platanes.py` reprend celle du paquet `royale`) ; le paquet v7 reconstruit sans rien changer différait de 8 octets du fichier versé.
+
+## T683 (27 déc.) : l'angle de la banque sur ses trois fronts, un pan coupé sans façade rue de côté (y 430)
+
+**État : `malesherbes` v9 ; annexes `madeleine-malesherbes-v5` et `augustin-malesherbes-v5`. Paquets principaux des deux voisins inchangés (`madeleine-v7`, `augustin-v11`).**
+
+- **Cause du mur nu** : la parcelle de la banque était un rectangle derrière le front du boulevard ; la coupe ôtait du relevé le pan coupé et le retour sur la rue de côté, donc leurs façades. Le volume dit maintenant `emprise` [y0, y1] : entre ces deux plans la parcelle garde la forme du relevé (`fiche.md`).
+- **Trois fronts** (`v_banque`, `_soubassement`) : `retour` (25 m), `pan` (5,2 m), boulevard (23,4 m). Chacun a les étages de l'atlas au-dessus de 6,1 m, corniche, comble, et le soubassement moderne ; corniches et combles se rejoignent en onglet, sans pignon. Six devantures de la banque de plus (cinq au retour, une au pan coupé).
+- **Pan coupé de la rue de côté, y 430** : entre les fronts (17,6 ; 430,6) et (14,8 ; 428,9), le relevé laisse 3,3 m sans façade ; on y voyait le noyau de l'immeuble, nu du trottoir à la corniche. Une ligne de `style.pans`, aucun code.
+- **Recherche des autres** : bouts de rangées sans voisine à moins de 1,2 m (`rangees.json`) et pans verticaux nus de plus de 12 m² visibles depuis l'aire (lancer de rayons sur le paquet, script hors du dépôt), puis 12 vues d'un trottoir à l'autre sur les débouchés et les trois parcelles de T674. Seul celui de y 430 se voyait. Restent, voulus : les pignons enduits au-dessus de l'hôtel Sédille et de part et d'autre de l'immeuble de verre.
+- **Annexes** : côté Madeleine, l'angle de la banque change (v5), le pan de y 430 non (contenu identique octet pour octet) ; côté Saint-Augustin, le pan de y 430 change, la banque ne s'y voit pas (triangles comparés). `madeleine-v7` redécoupé diffère de 58 octets décompressés sur 11 038 188 : le fichier versé est gardé.
+- **Mesuré** (`node test/lieu.mjs malesherbes`, v9) : 1 835 240 octets (88 %), 1 370 412 téléchargés (86 %), 46 833 triangles au pire (78 % ; v8 : 45 962), 38 appels, textures 23,5 Mio (98 %), 838 solides.
+- **Test** : `t683-malesherbes.test.mjs` (paquet réel) : part du mur couverte par l'atlas et densité du soubassement au pan et au retour, contre le front du boulevard ; pan de y 430 contre le front voisin (rouge sur le paquet d'avant : 0 contre 15,9 m² par mètre).
+
+**Non vérifié** : iPhone, temps d'image, suite de rendu, vitest entier, nuit. La caméra du jeu ne montre pas les combles de la banque : leurs joints ne sont vus que sur un rendu hors ligne du paquet, d'en haut.

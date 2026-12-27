@@ -30,14 +30,15 @@ function ouverture(p) {
   let s0 = 0, s1 = 0; while (s0 > -150 && ouvert(s0 - 0.25)) s0 -= 0.25; while (s1 < 150 && ouvert(s1 + 0.25)) s1 += 0.25;
   return [s0, s1];
 }
-/** Les voitures de `liste` dans la largeur de la porte `p` : en travers à moins de PROFONDEUR de son plan, ou touchant sa barrière. */
+/** Les voitures de `liste` dans la largeur de la porte `p` : en travers à moins de PROFONDEUR de son plan, ou touchant sa barrière.
+ *  T684 : à une porte où l'on ne passe qu'à pied (`lazare`, dans la façade de la gare), seule la barrière compte : la rue devant reste garée. */
 function barrent(p, liste) {
-  const [s0, s1] = ouverture(p), tx = -p.ny, ty = p.nx, out = [];
+  const [s0, s1] = ouverture(p), tx = -p.ny, ty = p.nx, out = [], aPied = ZONES[p.b].pietons;
   for (const g of liste) {
     let pres = Infinity;
     for (const c of g.ronds) { const s = (c.x - p.x) * tx + (c.y - p.y) * ty; if (s > s0 - PARKED_R && s < s1 + PARKED_R) pres = Math.min(pres, Math.abs((c.x - p.x) * p.nx + (c.y - p.y) * p.ny)); }
     const long = Math.abs(Math.cos(g.h) * p.nx + Math.sin(g.h) * p.ny);
-    if (pres < BARRIERE || (pres < PROFONDEUR && long < LE_LONG)) out.push(`${g.cle} (${g.x.toFixed(1)} ; ${g.y.toFixed(1)}) à ${pres.toFixed(1)} m du plan${long < LE_LONG ? ', en travers' : ''}`);
+    if (pres < BARRIERE || (!aPied && pres < PROFONDEUR && long < LE_LONG)) out.push(`${g.cle} (${g.x.toFixed(1)} ; ${g.y.toFixed(1)}) à ${pres.toFixed(1)} m du plan${long < LE_LONG ? ', en travers' : ''}`);
   }
   return out;
 }

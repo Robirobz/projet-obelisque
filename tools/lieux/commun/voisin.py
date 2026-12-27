@@ -71,7 +71,7 @@ def elaguer(nom, mailles, genres=('vcFlat', 'z-mur', 'z-magasin', 'z-eglise', 'z
     voisins dans la chaîne : dessus des corniches, dos des souches. On ne vole pas dans une zone ; la caméra reste sous 8 m et à 9 m de l'aire.
     `aussi` : les lieux qui le voient par une autre porte (T504)."""
     F = fiches.fiches(); soi = [nom, *(k for k, f in F.items() if f['paquet'].get('releve_de') == nom)]      # T559 : les deux bouts d'un lieu partagé
-    parent, enfants = F[nom]['catalogue'].get('parent'), [k for k, f in F.items() if f['catalogue'].get('parent') == nom and not f.get('horsJeu')]
+    parent, enfants = F[nom]['catalogue'].get('parent'), [k for k, f in F.items() if f['catalogue'].get('parent') in soi and k not in soi and not f.get('horsJeu')]      # T625 : les enfants de l'autre bout aussi (le tour de l'Opéra voit le dos de la banque)
     def yeux_de(lieux):
         r = []
         for x, y, a, b, *t in (q for k in lieux if k in F for q in F[k]['catalogue']['aire']):

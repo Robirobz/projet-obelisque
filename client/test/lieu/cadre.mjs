@@ -81,7 +81,10 @@ export async function chargerLieux() {
       pousse(T, S, m.att.position.a, base === 'sol' && !cat.pietons ? solPlat(m.att.position.a, m.idx) : m.idx, h <= 0.5 || base === 'sol' ? 0 : 1); } });
     const repli = n => !!cat.repli?.includes(n);
     // T500 : la vue lointaine d'une zone liée (les `loin-` que celle-ci dit remplacer) se cache avec elle seule, pas avec un enfant
-    const liees = new Map(porteLiens(z.nom).map(q => [q, new Set(ZONES.find(v => v.nom === q).remplace.filter(n => n.startsWith(`zone-${z.nom}-`)).map(n => n.slice(z.nom.length + 6)))])), lie = n => [...liees.values()].some(s => s.has(n));
+    const liees = new Map(porteLiens(z.nom).map(q => [q, new Set(ZONES.find(v => v.nom === q).remplace.filter(n => n.startsWith(`zone-${z.nom}-`)).map(n => n.slice(z.nom.length + 6)))]));
+    // T684 : la vue d'une annexe vers un lieu pas encore au catalogue reste quand un enfant du lieu s'ouvre : seul ce voisin la cache
+    for (const a of cat.annexes ?? []) if (!ZONES.some(v => v.nom === a.voisin)) liees.set(a.voisin, new Set(paquet.mailles.map(m => m.nom).filter(n => n.startsWith(`loin-${a.voisin}-`))));
+    const lie = n => [...liees.values()].some(s => s.has(n));
     lieux.set(z.nom, { nom: z.nom, cat, paquet, sim: paquet.sim, propre: arbre(n => !repli(n) && !n.startsWith('loin-') && !n.startsWith('porte')), repli: arbre(repli), loin: arbre(n => n.startsWith('loin-') && !lie(n)), liees: [...liees].map(([q, s]) => [q, arbre(n => n.startsWith('loin-') && s.has(n))]) });
   }
   sols = arbreDe((T, S) => {

@@ -70,7 +70,7 @@ describe.each(Object.entries(LIEUX))('T553, T557, T570 : commerces du lieu %s', 
   /** Les noms d'un commerce : grands rectangles debout, à hauteur de bandeau, dont la lecture est plus longue que haute (le fond tiré à côté lit un texel). */
   const noms = c => faces.filter(f => { const z = bornes(f.P, 2); return du(c, f.P) && z[0] > 2.2 && z[1] - z[0] > 0.3 && z[1] - z[0] < 0.75 && long(f.P) > 1.2 && Math.abs(f.U[1][0] - f.U[0][0]) * 1024 > 30 && Math.abs(mur(c, f.P)[1][0] - mur(c, f.P)[0][0]) > 0.99 * long(f.P); });
   beforeAll(async () => {
-    P = (await charger(nom)).paquet;
+    P = (await charger(nom, false)).paquet;
     faces = P.mailles.filter(m => /-boutiques-(ombre|soleil)$/.test(m.nom)).flatMap(rectangles);
     // un fond peut n'avoir gardé que celle de ses deux moitiés qu'on voit (T570, caches.py)
     moities = P.mailles.filter(m => /-boutiques-(ombre|soleil)$/.test(m.nom)).flatMap(m => { const p = m.att.position.a, r = []; for (let i = 0; i < m.idx.length; i += 3) r.push([0, 1, 2].map(k => { const v = m.idx[i + k]; return [p[3 * v], -p[3 * v + 2], p[3 * v + 1]]; })); return r; });

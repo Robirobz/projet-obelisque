@@ -585,7 +585,7 @@ let vise = -1, viseAussi = -1;
 export function viserZones(k: number, p: number): void { vise = k; viseAussi = p; }
 /** `mobiles` : les zones ouvertes où quelque chose de mobile (hors mon joueur) se trouve au-delà du bord de la place, un bit par rang
  *  dans `ZONES` (jeu/zones-mobiles.ts). */
-export function pasZones(t: number, x: number, y: number, vx: number, vy: number, peutCharger: boolean, doitFermer: boolean, mobiles: number, niveau = Infinity): void {
+export function pasZones(t: number, x: number, y: number, vx: number, vy: number, peutCharger: boolean, doitFermer: boolean, mobiles: number, niveau = Infinity, roule = false): void {
   if (!hote) return;
   const dt = Math.min(0.1, Math.max(0, t - E.t));
   joueurX = x; joueurY = y; if (CHAINE) {
@@ -594,7 +594,7 @@ export function pasZones(t: number, x: number, y: number, vx: number, vy: number
     if (ici !== avant) venue = porteEntre(ici, avant) >= ZONES.length ? avant : -1;
     if (vise >= 0) ici = vise;
   }
-  E.t = t; E.x = x; E.y = y; E.vx = vx; E.vy = vy; E.doitFermer = doitFermer;
+  E.t = t; E.x = x; E.y = y; E.vx = vx; E.vy = vy; E.roule = roule; E.doitFermer = doitFermer;
   if (CHAINE) { if (vise < 0) choisirCarrefour(); else carrefour = -1; }
   repartir(niveau, peutCharger, mobiles);
   // la place et une zone à la fois : tant qu'une zone n'est pas au repos, les autres n'ont pas le droit de charger. T280 : sauf une zone

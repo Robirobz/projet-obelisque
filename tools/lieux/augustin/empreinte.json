@@ -19,7 +19,7 @@
   "annexes": [
    {
     "voisin": "malesherbes",
-    "version": 5,
+    "version": 6,
     "coupe": {
      "large": 19.5,
      "marge": 0
@@ -1348,7 +1348,7 @@
  },
  "sha256": "093569e99d3a3e183b4c06b5af1511af3aafb2e8297ef38cc9f5ea43bc1a7aac",
  "annexes": {
-  "augustin-malesherbes-v5.txt": "30039f36e0181fcf525056c00b3025ffaaf585ad2946618661f7920b625300a6",
+  "augustin-malesherbes-v6.txt": "0da9320e4dab3397a9bb04358bd66f22b6e8992d4a49e854cbf422216c4be35c",
   "augustin-pepiniere-v3.txt": "a12f09215901032138f26bd6e0f22758af6dceef0f24cd9360b5a7caadc7b949",
   "augustin-pepiniere-arcade-v2.txt": "818532901f0f137431c6c5f4a69d8d1bfc7a37823d68c7bde7e3e854c29eb5b8",
   "augustin-pepiniere-rome-v2.txt": "3dbe2dfd068025bb5256c9f8d24a2e1273b61abfeee29814c61d544fe909437e"

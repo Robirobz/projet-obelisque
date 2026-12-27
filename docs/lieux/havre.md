@@ -128,6 +128,20 @@ Vue entière à la pose de la photo, (-297,0 ; 1134,7) cap -62,3 : 63 appels et 
 
 **Limites.** 194 triangles et 111 Ko libres : le prochain ajout doit en ôter. Dos au verre, la caméra passe dans la bulle : léger voile et arcs devant l'image. Combles à lucarnes rondes et balcons de la photo non faits (B909). Temps d'image non mesuré (deux couches de verre et le dallage couvrent beaucoup d'écran), rien sur iPhone, jamais de nuit.
 
+## Raccord avec `lazare` (intérieurs de la gare, 27 déc.)
+
+Paquet v14, dérivé directement de `havre-v13.txt` via `tools/lieux/commun/raccord_lazare.py` (relevé brut OSM `tools/map/data/havre.json` non disponible hors ligne ; toutes les autres mailles et textures, dont `facade` et `facade-m`, restent identiques à l'octet pour `t402-raccord.test.mjs`).
+
+- **Vitrages déplacés** : les 21 triangles de porte des travées 6, 7 et 8 (`d = -0,75`) et le panneau de reflet d'immeuble (`d = 17,50`, 2 triangles) sortent de `havre-verre` vers `loin-lazare-verre`, masqué par `lazare` dès son ouverture. Porte fermée, la cour de Rome garde exactement le même aspect qu'en v13.
+- **Barrière** : `porte-lazare` (3 barrières rouges et blanches de `3,5 m`, 156 triangles, `vcFlat`) posée au seuil des trois embrasures (`y_local = 0,08` dans le repère de `lazare`).
+
+| | Octets | Triangles au pire | Appels | Mio de textures |
+|---|---|---|---|---|
+| v13 | 1 985 824 | 59 806 | 38 | 21,2 |
+| v14 | 2 003 524 | 59 962 | 40 | 21,2 |
+
+**Limites.** `havre` v14 atteint le plafond d'appels de dessin (40/40) et laisse 38 triangles libres : tout ajout futur devra libérer de la place.
+
 ## T606, la porte de la cour de Rome vers `pepiniere` (27 déc.)
 
 Paquet v14 et annexe `havre-pepiniere-v1`. Le lien est déclaré par `pepiniere` (`pepiniere.md`, « T606 »), qui reste `horsJeu` : tant qu'il l'est, rien n'est téléchargé et le bout fermé d'aujourd'hui (barrières, deux autocars, façades à l'estime) se dessine comme avant.
@@ -156,4 +170,15 @@ Paquet v16 et annexe `havre-pepiniere-v3`, découpés du paquet v13 entier (aucu
 
 ## T677, la pointe vue de la cour de Rome, porte fermée (27 déc., avec T679)
 
-Annexe `havre-pepiniere-v4` : `garder` (contour autour du pan coupé de l'angle sud de la pointe, que les yeux de la vue lointaine ne voient pas) et `ecarter` (le triangle de noyau du bout ouest du front sud de la rue de Rome, vers (-205 ; 1037), qui flottait à droite de la pointe) ; `fondre` verse le mur d'ombre du pan dans le lot des murs. 101 088 octets, 0,55 Mio, 2 506 triangles (2 421 avant) ; `havre` v16 inchangé à l'octet, 59 845 triangles au pire, 40 appels. Regardé par T682, porte fermée, de trois poses de la cour ((-272 ; 1143), (-256 ; 1112), (-252 ; 1098)) : le pan est là, plus de triangle flottant. Reste, pour la prochaine découpe de `havre` : le bout de la rue de Rome est vide dans la vue lointaine (bande d'horizon pâle au ras du sol entre les îlots) ; et refaire l'annexe depuis `pepiniere` v12 (pans nouveaux, potelets de l'Arcade ôtés), le contour `ecarter` vers (-205 ; 1037) tombant juste derrière le nouveau pan de la pointe.
+Annexe `havre-pepiniere-v4` : `garder` (contour autour du pan coupé de l'angle sud de la pointe, que les yeux de la vue lointaine ne voient pas) et `ecarter` (le triangle de noyau du bout ouest du front sud de la rue de Rome, vers (-205 ; 1037), qui flottait à droite de la pointe) ; `fondre` verse le mur d'ombre du pan dans le lot des murs. 101 088 octets, 0,55 Mio, 2 506 triangles (2 421 avant) ; `havre` v16 inchangé à l'octet, 59 845 triangles au pire, 40 appels. Regardé par T682, porte fermée, de trois poses de la cour ((-272 ; 1143), (-256 ; 1112), (-252 ; 1098)) : le pan est là, plus de triangle flottant. Ces trois vues sont celles de `havre` v16. Reste, pour la prochaine découpe de `havre` : le bout de la rue de Rome est vide dans la vue lointaine (bande d'horizon pâle au ras du sol entre les îlots).
+
+## T684, fusion de `main` : paquet v17 (27 déc.)
+
+`main` (v14, raccord `lazare`) et les rues de liaison (v14 à v16, porte vers `pepiniere`) partaient tous deux du v13. **v17 = le v14 de `main`, redécoupé par les annexes** (`lieu.py havre --annexes`) : les deux raccords sont là. Deux fontes de plus (`murs-dos-a` dans `-b`, `boutiques-relief` dans `volumes2`) rendent les deux appels que `lazare` a pris ; `annexe.py` perdait la première fonte quand un maillage en recevait deux (corrigé). La section « Raccord avec `lazare` » ci-dessous donne les chiffres du v14.
+
+- **Mesuré** (`check --lieu havre`, puis `lieu.mjs havre`) : OK ; 1 984 360 octets (95 %), 40 appels sur 40, 59 916 triangles sur 60 000 (84 de libres), 21,2 Mio ; annexe `havre-pepiniere-v3` inchangée (98 536 octets).
+- **Limites** : plus un appel ni, à 84 près, un triangle de libre. Pas regardé en image ni sur iPhone. `raccord_lazare.py` lit un v13 qui n'est plus au dépôt : trace seulement.
+
+## T682 : paquet v18 (27 déc.)
+
+La v17 de T684 gardait l'annexe `havre-pepiniere-v3`, sans la correction de T677. **v18 = v17 redécoupée**, annexe `havre-pepiniere-v5` tirée de `pepiniere` v12 (110 276 octets, 0,66 Mio, 2 505 triangles). Contrôle : OK ; 1 984 368 octets, 40 appels sur 40, **60 000 triangles au pire sur 60 000 : plus un seul de libre**. Pas regardé en image depuis la fusion.

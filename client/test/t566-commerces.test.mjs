@@ -8,7 +8,7 @@ import { buildLointain } from '../src/lointain';
 import { SH } from '../src/soleil';
 
 const lire = f => fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
-const LIEUX = await Promise.all(['royale', 'madeleine'].map(async nom => ({ nom, P: (await charger(nom)).paquet, L: JSON.parse(lire(`tools/lieux/${nom}/fiche.json`)).paquet.style.commerces.map(([cote, a, b, cle]) => ({ cote, a, b, cle })) })));
+const LIEUX = await Promise.all(['royale', 'madeleine'].map(async nom => ({ nom, P: (await charger(nom, false)).paquet, L: JSON.parse(lire(`tools/lieux/${nom}/fiche.json`)).paquet.style.commerces.map(([cote, a, b, cle]) => ({ cote, a, b, cle })) })));
 /** Le début du front sud du boulevard et sa direction ; un front « m » se compte en mètres le long de lui. */
 const DEPART = [-69.3, 497.2], AXE = [-0.7773, 0.6291];
 /** Un point du monde dans le repère d'un front : [le long, hors du mur vers la rue]. */

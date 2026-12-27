@@ -196,7 +196,7 @@
   "annexes": [
    {
     "voisin": "malesherbes",
-    "version": 4,
+    "version": 5,
     "coupe": {
      "long": 900,
      "large": 14.6,
@@ -280,6 +280,6 @@
  },
  "sha256": "b83dc0fa396a54513899f50f2590bfafb09ddab026e9bef72a016d55bf048124",
  "annexes": {
-  "madeleine-malesherbes-v4.txt": "5c6e2a39df6f72ad5fa66c7bc623645d8a89a7a8fe98d903c0412f814c553ec7"
+  "madeleine-malesherbes-v5.txt": "c77bbdc75f2a2274a4dfbf3973acfd75b5377f6905a60d9d85c595de0ba9a0d3"
  }
 }

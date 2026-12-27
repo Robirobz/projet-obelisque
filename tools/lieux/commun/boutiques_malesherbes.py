@@ -244,16 +244,18 @@ def _cote(P, y, garde):
 def parcelles(batiments, R, volumes, prof=14.0):
     """T674 : les parcelles des immeubles dessinés à part (`style.volumes` à champ `parcelle` [côté, y0, y1], repère de la rue). Le relevé range ces immeubles dans des emprises
     plus longues qu'eux : chaque emprise du côté dit est coupée aux deux plans de la parcelle, qui devient une emprise à elle, un rectangle de `prof` m derrière le front. Le champ `dans`
-    du volume la sort alors des rangées (`Plan.exclus`) : ni façade de l'atlas, ni relief, ni comble, ni noyau à cet endroit."""
+    du volume la sort alors des rangées (`Plan.exclus`) : ni façade de l'atlas, ni relief, ni comble, ni noyau à cet endroit.
+    T683 : un immeuble d'angle dit `emprise` [y0, y1] : entre ces deux plans la parcelle garde la forme de l'emprise du relevé, pan coupé et retour sur la rue de côté compris. Le
+    rectangle, lui, ôtait du relevé tout ce qui n'était pas le front du boulevard : ni pan coupé ni retour n'avaient plus de façade, et son angle arrière avançait sur l'autre rue."""
     for v in volumes:
         if 'parcelle' not in v: continue
-        g, y0, y1 = v['parcelle']; r, front = [], []
+        g, y0, y1 = v['parcelle']; r, front = [], []; garde = 'emprise' in v; y0, y1 = v.get('emprise', (y0, y1))
         for b in batiments:
             P = [R.lieu(*q) for q in b.get('s', ())]
             if len(P) < 3 or abs(C.aire_s(P)) <= 60 or not 10 < min(g * x for x, _ in P) < 30 or max(y for _, y in P) <= y0 + 0.05 or min(y for _, y in P) >= y1 - 0.05: r.append(b); continue
-            front += [g * x for x, _ in _cote(_cote(P, y0, lambda y: y >= y0), y1, lambda y: y <= y1)]
-            r += [{**b, 's': [list(R.jeu(*q)) for q in m]} for m in (_cote(P, y0, lambda y: y <= y0), _cote(P, y1, lambda y: y >= y1)) if len(m) > 2]
-        x = g * min(front); batiments = r + [{'building': 'yes', 's': [list(R.jeu(*q)) for q in ((x, y0), (x, y1), (x + g * prof, y1), (x + g * prof, y0))]}]
+            ici = _cote(_cote(P, y0, lambda y: y >= y0), y1, lambda y: y <= y1); front += [g * x for x, _ in ici]
+            r += [{**b, 's': [list(R.jeu(*q)) for q in m]} for m in (_cote(P, y0, lambda y: y <= y0), _cote(P, y1, lambda y: y >= y1)) + ((ici,) if garde and abs(C.aire_s(ici)) > 60 else ()) if len(m) > 2]
+        x = g * min(front); batiments = r + ([] if garde else [{'building': 'yes', 's': [list(R.jeu(*q)) for q in ((x, y0), (x, y1), (x + g * prof, y1), (x + g * prof, y0))]}])
     return batiments
 
 
@@ -334,29 +336,37 @@ class Malesherbes(C.Croisee):
         D.pan(s0, s1, 4.02, 4.08, fond + 0.14, (62, 62, 66), 1.0, True); [D.pan(s0 + 1.2 + 2.6 * k, s0 + 2.1 + 2.6 * k, 3.15, 5.15, fond + 0.02, (96, 84, 70), 1.0, True) for k in range(int((s1 - s0 - 2.4) / 2.6) + 1)]
 
     def v_banque(self, v):
-        """Banque du sud-ouest (photo 2025-06) : un immeuble haussmannien dont le soubassement, haut de deux niveaux, est moderne. Piles lisses de pierre blanche sur un socle à grilles, baies
-        noires à vitrage sombre, le nom sur un bandeau noir à mi-hauteur, porte cochère bleue au bout (`porte` [s0, s1] le long du front). Les baies sont les commerces de la fiche posés
-        sur ce front ; au-dessus de 6,1 m, les étages de l'atlas (`Maisons.front`, genre 'm' : rien dessous)."""
-        (a, b), c = self._front(v); F = Pan(self.FA.P, a, b); L, n, h = F.L, F.n, v['haut']; toit = max(3.4, self.p.epaisseur(*a, *b, *n)); zb, zc = 3.95, 6.1; g = (*a, *b, *n)
-        self.masse(c, h + 2.5); self.FA.vitrines = []; self.FA.front(*g, [(0.0, L, h, v['etages'], 'm', 0)], toit, 90); self.rangees.append((*g, 90, [(0.0, L, h, 0)], toit)); self.murs_sol.append(g); self.profonds.append(g)
-        S = self.BO.sur(*g); p0, p1 = v['porte']; blanc, socle, noir, vitre, bleu = (236, 233, 224), (208, 204, 194), (26, 26, 28), (44, 58, 62), (40, 56, 92); bords = [0.0] + [x for u, w, _ in S for x in (u, w)] + [p0, p1, L]
+        """Banque du sud-ouest (photos 2025-06) : un immeuble haussmannien d'angle dont le soubassement, haut de deux niveaux, est moderne. Au-dessus de 6,1 m, les étages de l'atlas
+        (`Maisons.front`, genre 'm' : rien dessous), corniche et comble. T683 : cela vaut pour ses trois fronts, qui se suivent la rue à droite : `retour` sur la rue de côté, `pan`
+        coupé ([x0, y0, x1, y1], repère de la rue), front du boulevard ; les combles se rejoignent en onglet aux deux angles, sans pignon."""
+        (a, b), c = self._front(v); h, zb, zc = v['haut'], 3.95, 6.1; self.masse(c, h + 2.5)
+        Fs = [Pan(self.FA.P, tuple(v[k][:2]), tuple(v[k][2:])) for k in ('retour', 'pan') if k in v] + [Pan(self.FA.P, a, b)]
+        K = [0.0] + [math.sqrt((1 - q) / (1 + q)) if math.dist(F.q(F.L, 0, 0)[:2], G.a) < 0.3 else 0.0 for F, G in zip(Fs, Fs[1:]) for q in (F.n[0] * G.n[0] + F.n[1] * G.n[1],)] + [0.0]
+        for i, F in enumerate(Fs):
+            g = (*F.a, *F.q(F.L, 0, 0)[:2], *F.n); toit = max(3.4, self.p.epaisseur(*g)); k = (K[i], K[i + 1]) if (K[i] + K[i + 1]) * self.FA.comble[0] < F.L - 0.5 else (0.0, 0.0)
+            self.FA.vitrines = []; self.FA.front(*g, [(0.0, F.L, h, v['etages'], 'm', 0)], toit, 90, k); self.murs_sol.append(g); self.profonds.append(g)
+            if F is Fs[-1]: self.rangees.append((*g, 90, [(0.0, F.L, h, 0)], toit))       # `rangees.json` (ce que les voisins redessinent de loin) : le front du boulevard seul, comme avant
+            self._soubassement(F, g, v['porte'] if F is Fs[-1] else None, (K[i], K[i + 1]), zb, zc)
+
+    def _soubassement(self, F, g, porte, K, zb, zc):
+        """Soubassement moderne d'un front de la banque : piles lisses de pierre blanche sur un socle à grilles, bandeau blanc sous `zc` ; chaque commerce de la fiche posé sur ce front
+        est une baie noire (sa vitrine, puis allège noire à `zb` et vitrage sombre à meneaux) ; `porte` [s0, s1] : la porte cochère bleue. `K` : l'onglet de chaque bout (0 : bout
+        franc) ; piles, socle et bandeau y dépassent du front d'autant que leur saillie, pour se rejoindre sur l'arête de l'angle."""
+        L = F.L; S = self.BO.sur(*g); blanc, socle, noir, vitre, bleu = (236, 233, 224), (208, 204, 194), (26, 26, 28), (44, 58, 62), (40, 56, 92); bords = [0.0] + [x for u, w, _ in S for x in (u, w)] + list(porte or ()) + [L]
         for u, w in zip(bords[::2], bords[1::2]):
-            F.pan(u, w, 0.5, zc - 0.35, 0.02, blanc); F.bloc(u, w, 0.0, 0.07, 0.0, 0.5, socle, 'fh')
+            e0, e1 = (K[0] if u == 0.0 else 0.0), (K[1] if w == L else 0.0)
+            F.pan(u - 0.02 * e0, w + 0.02 * e1, 0.5, zc - 0.35, 0.02, blanc); F.bloc(u - 0.07 * e0, w + 0.07 * e1, 0.0, 0.07, 0.0, 0.5, socle, 'fh')
             if w - u > 1.0: F.pan((u + w) / 2 - 0.25, (u + w) / 2 + 0.25, 0.14, 0.36, 0.075, (52, 52, 54))
-        F.bloc(0.0, L, 0.0, 0.1, zc - 0.35, zc, blanc, 'fb')
+        F.bloc(-0.1 * K[0], L + 0.1 * K[1], 0.0, 0.1, zc - 0.35, zc, blanc, 'fb')
         for u, w, _ in S:                                                          # au-dessus de chaque devanture : allège noire, vitrage sombre à meneaux
             F.pan(u, w, zb, zb + 0.3, 0.0, noir); F.pan(u, w, zb + 0.3, 5.05, -0.1, vitre, 0.85); F.pan(u, w, 5.05, zc - 0.35, -0.1, vitre, 1.3)
             for k in range(5): x = min(w - 0.04, max(u + 0.04, u + (w - u) * k / 4)); F.bloc(x - 0.04, x + 0.04, -0.1, 0.0, zb + 0.3, zc - 0.35, noir, 'fgd')
         self.BO.poser(g, [(u, w, zb, cle) for u, w, cle in S], None)
-        mi = (p0 + p1) / 2; F.pan(p0, p1, 0.0, 3.7, -0.25, bleu); F.pan(mi - 0.02, mi + 0.02, 0.0, 3.7, -0.24, teinte(bleu, 0.6)); F.pan(p0, p1, 3.7, zc - 0.35, 0.02, blanc); F.plat(p0, p1, -0.25, 0.02, 3.7, blanc, False, 0.6)
+        if not porte: return
+        p0, p1 = porte; mi = (p0 + p1) / 2; F.pan(p0, p1, 0.0, 3.7, -0.25, bleu); F.pan(mi - 0.02, mi + 0.02, 0.0, 3.7, -0.24, teinte(bleu, 0.6)); F.pan(p0, p1, 3.7, zc - 0.35, 0.02, blanc); F.plat(p0, p1, -0.25, 0.02, 3.7, blanc, False, 0.6)
         for x, k in ((p0, 1), (p1, -1)): F.joue(x, -0.25, 0.02, 0.0, 3.7, blanc, k, 0.8)
         for x in (p0 + 0.2, mi + 0.12): [F.pan(x, x + (p1 - p0) / 2 - 0.32, z0, z1, -0.235, teinte(bleu, q)) for z0, z1, q in ((0.3, 1.1, 0.85), (1.3, 2.5, 1.15), (2.7, 3.5, 0.85))]
         F.pan(mi - 0.6, mi + 0.6, 4.3, 5.5, 0.03, noir); F.pan(mi - 0.52, mi + 0.52, 4.38, 5.42, 0.035, vitre, 1.1)
-        if 'pan' in v:                                                             # T681 : le pan coupé (`pan` [x0, y0, x1, y1], la rue à droite) était resté en pierre à refends : le même soubassement, en applique devant le mur de l'atlas
-            G = Pan(self.FA.P, tuple(v['pan'][:2]), tuple(v['pan'][2:])); l = G.L; u, w = 0.8, l - 0.8
-            for s0, s1 in ((0.0, u), (w, l)): G.bloc(s0, s1, 0.0, 0.2, 0.5, zc - 0.35, blanc, 'fgd'); G.bloc(s0, s1, 0.0, 0.25, 0.0, 0.5, socle, 'fgdh')
-            G.bloc(0.0, l, 0.0, 0.24, zc - 0.35, zc, blanc, 'fgdhb'); G.pan(u, w, 0.0, 0.3, 0.1, noir); G.pan(u, w, 0.3, zb, 0.1, vitre, 0.7); G.pan(u, w, zb, zb + 0.3, 0.12, noir); G.pan(u, w, zb + 0.3, 5.05, 0.1, vitre, 0.85); G.pan(u, w, 5.05, zc - 0.35, 0.1, vitre, 1.3)
-            for k in range(4): x = min(w - 0.04, max(u + 0.04, u + (w - u) * k / 3)); G.bloc(x - 0.04, x + 0.04, 0.1, 0.16, 0.3, zc - 0.35, noir, 'fgd')
 
     def v_sedille(self, v):
         """Hôtel Sédille (n° 28) sur sa parcelle : sa façade (`sedille`), un brisis de zinc bas au-dessus de la corniche, et de chaque côté le pignon enduit du voisin, plus haut que lui

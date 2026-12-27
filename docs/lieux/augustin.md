@@ -86,4 +86,4 @@ Paquet v9. Pignons taillés (`tronchet.md`, T571). Le dos des deux abris d'arrê
 
 ## T682 (27 déc.) : bouche de la rue de la Pépinière élargie, paquet v14
 
-Boîte d'aire de plus [-516,229, 915,426, 8,5, 9,6, 33,1] : le passage prend toute la chaussée. Rebâti en entier (8 min 25 s) après l'arrivée de `malesherbes` v8 : annexe `malesherbes` v5, `pepiniere` v3, `arcade` et `rome` v2. La v13 et l'annexe `malesherbes` v3 réécrite sur place n'ont jamais été publiées. 2 079 076 octets, 59 996 triangles au pire sur 60 000, 43 appels, annexes 295 672 octets et 3,58 Mio. Détail et limites : `pepiniere.md`, « T682 ».
+Boîte d'aire de plus [-516,229, 915,426, 8,5, 9,6, 33,1] : le passage prend toute la chaussée. Rebâti en entier (8 min 25 s) après l'arrivée de `malesherbes` v9 (T683) : annexe `malesherbes` v6 (T683 avait pris le numéro v5), `pepiniere` v3, `arcade` et `rome` v2. La v13 et l'annexe `malesherbes` v3 réécrite sur place n'ont jamais été publiées. 2 079 076 octets, 59 996 triangles au pire sur 60 000, 43 appels, annexes 295 672 octets et 3,58 Mio. Détail et limites : `pepiniere.md`, « T682 ».
