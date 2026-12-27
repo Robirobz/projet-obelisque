@@ -20,4 +20,5 @@ Relevé : `docs/details-vendome.md`, commerces : `docs/details-vendome-commerces
 - Porte (422 ; 242) : plus au sud, à moins de 210 m et en vue de celle de `rohan`. Il faut que l'aire de `rivoli` monte la rue de Castiglione jusque-là (version de `rivoli` à monter). Essai avec une porte à y 194 : refusée.
 - La barrière `porte` n'est bâtie que pour un lieu à `style.repere` (cap 82,13°) avec `style.aire` à la main : à poser en T658.
 - `lointain-ville` (blocs peints de la place) est dessiné dans la place Vendôme et la rue : à découper en une pièce remplaçable dans `client/src/lointain.ts`, comme `rivoli-loin` (B876).
+- La rue de Castiglione est aussi fermée vers 100 m de Rivoli par un îlot du lointain (`rivoli-loin`, `louvre.md`, B876) : à mettre dans `catalogue.remplace` de `vendome`, et la colonne à montrer depuis `rivoli` (vue lointaine tirée du paquet enfant).
 - D'où quatre lignes `vendome` dans `client/test/lieu/exceptions.mjs`, à retirer au raccord.
