@@ -15,7 +15,8 @@ import { siegesDe } from '@shared/siege';
 import { OSM_REF } from '@shared/map-data';
 import { deBase64, decompresser, lirePaquet, MODELES_PLACE } from '../../src/zones/paquet';
 import { buildLointain } from '../../src/lointain';
-import { riveLoin } from '../../src/decor/rive-loin';
+import { PLIS, riveLoin } from '../../src/decor/rive-loin';
+import { vendomeLoin } from '../../src/decor/vendome-loin';
 import { Decor } from '../../src/decor/contexte';
 import { materiauxPalais, palais } from '../../src/decor/palais';
 import { SH } from '../../src/soleil';
@@ -58,7 +59,7 @@ export function place() {
   globalThis.document = faussePage(); globalThis.location = { search: '' };
   try {
     const scene = new THREE.Scene();
-    buildLointain(scene, SH, 0xc4d4e4, OSM_REF.south.bankY, OSM_REF.south.farBankY); riveLoin(scene);
+    buildLointain(scene, SH, 0xc4d4e4, OSM_REF.south.bankY, OSM_REF.south.farBankY); riveLoin(scene); vendomeLoin(scene);
     const d = new Decor(new THREE.Scene(), null);
     d.skyTex = new THREE.CanvasTexture(document.createElement('canvas')); d.sunDir = new THREE.Vector3(-0.6, 0.5, 0.6).normalize();
     materiauxPalais(d); palais(d);
@@ -156,14 +157,15 @@ export const BAS = 1, CORPS = 2, GENOU = 4, OEIL = 8, EAUX = 16;
 
 /** Ce qui est dessiné, case par case : le paquet et ses copies, les pièces de la place qu'il ne remplace pas, ce que le catalogue dit
  *  dessiné par la place (`murs`) et les voitures garées. */
-export function dessiner(G, cat, paquet, monde) {
+export function dessiner(G, cat, paquet, monde, seulRepli = false) {
   const d = new Uint8Array(G.n);
   const poser = (x, y, z) => { const c = G.c(x, y); if (c < 0 || z <= 0.15) return;
     d[c] |= (z <= 2 ? BAS : 0) | (z > 0.9 && z < 1.1 ? CORPS : 0) | (z > 0.45 && z < 0.55 ? GENOU : 0) | (Math.abs(z - foot.camHeight) < 0.3 ? OEIL : 0); };
   const rect = [G.X0, G.Y0, G.X0 + G.L * PAS, G.Y0 + G.H * PAS];
   for (const m of paquet.mailles) {
     // T383 : la vue lointaine de la zone parente n'est dessinée que quand celle-ci n'est pas là : on ne s'en approche jamais
-    if (m.modele || cat.repli?.includes(m.nom)) continue;
+    // T625 : `seulRepli` ne rend qu'elle (règle des arrêts : au bord de l'aire, c'est la vue de repli qui se dessine quand le parent n'est pas là, et lui-même sinon)
+    if (m.modele || !!cat.repli?.includes(m.nom) !== seulRepli) continue;
     const base = baseDe(paquet, m.mat);
     if (EAU.includes(base)) { const p = m.att.position.a; for (let k = 0; k < m.idx.length; k += 3) {
       const [ax, ay, bx, by, cx, cy] = [0, 1, 2].flatMap(q => [p[m.idx[k + q] * 3], -p[m.idx[k + q] * 3 + 2]]), s = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay);
@@ -173,6 +175,7 @@ export function dessiner(G, cat, paquet, monde) {
     } }
     if (!PLAT.includes(base)) echantillons(m.att.position.a, m.idx, poser, 0.15, rect);
   }
+  if (seulRepli) return d;
   const modeles = new Map(paquet.mailles.filter(m => m.modele).map(m => { const p = []; echantillons(m.att.position.a, m.idx, (x, y, z) => p.push(x, y, z), 0.12); return [m.nom, p]; }));
   // un arbre de la place : son tronc, un disque de 25 cm de rayon à hauteur de corps et de genou
   const tronc = [];
@@ -187,7 +190,9 @@ export function dessiner(G, cat, paquet, monde) {
   }
   // la place : ses pièces gardées, là où la grille passe (T383 : la zone d'où l'on vient cache aussi les siennes)
   const cachees = lignee(cat).flatMap(z => z.remplace);
-  for (const { nom, geo } of place()) if (!cachees.includes(nom)) echantillons(geo.attributes.position.array, geo.index?.array, poser, 0.2, rect);
+  // T692 : ce qu'une pièce cachée fait replier de la ville lointaine (`PLIS`, decor/rive-loin.ts) n'est plus dessiné non plus
+  const plies = geo => { const hors = new Set(cachees.flatMap(n => PLIS[n]?.(geo) ?? [])), a = geo.index.array, ix = []; for (let i = 0; i < a.length; i += 3) if (!hors.has(i)) ix.push(a[i], a[i + 1], a[i + 2]); return ix; };
+  for (const { nom, geo } of place()) if (!cachees.includes(nom)) echantillons(geo.attributes.position.array, nom === 'lointain-ville' ? plies(geo) : geo.index?.array, poser, 0.2, rect);
   const boite = (s, z) => G.autour(s.x, s.y, Math.hypot(s.hw, s.hh), c => { if (staticGap(s, G.x(c), G.y(c)) <= 0) for (const h of z) poser(G.x(c), G.y(c), h); });
   for (const m of cat.murs ?? []) boite({ kind: 'box', ...m }, [0.5, 1, 2.9]);
   for (const s of monde.sim.solides) if (s.tag === 'garee') G.autour(s.x, s.y, s.r ?? s.hw, c => { if (staticGap(s, G.x(c), G.y(c)) <= 0) for (const h of [0.5, 1]) poser(G.x(c), G.y(c), h); });

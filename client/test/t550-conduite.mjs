@@ -11,11 +11,14 @@ import * as Z from '../src/zones/zones';
 const { brancherZones, etatZones, imageZones, pasZones } = Z, portesFermees = () => Z.portesFermees();
 
 export const DT = 1 / 60;
-export const H = { t: 100, images: 75, prix: 0.1, cout: 0, reseau: 0.5, ips: 30, enVol: 0, frein: true, demandes: [] };
+export const H = { t: 100, images: 75, prix: 0.1, cout: 0, reseau: 0.5, ips: 30, enVol: 0, frein: true, roule: true, demandes: [], niveau: Infinity };
 export const zone = nom => etatZones().find(z => z.nom === nom);
 /** Étapes du chantier de chaque paquet (le compte de ses `yield`, à peu près) : le prix de chacune fait durer le chantier `H.images` images. */
-const ETAPES = { royale: 2170, madeleine: 2190, tuileries: 5230, tronchet: 1510, haussmann: 1980, opera: 1910, havre: 2380, augustin: 1240 };
-const prix = () => { const z = etatZones().find(q => q.etat === 'chantier'); return z ? 4 * H.images / (ETAPES[z.nom] ?? 2000) : 0.1; };
+const ETAPES = { royale: 2170, madeleine: 2190, tuileries: 5230, tronchet: 1510, haussmann: 1980, opera: 1910, havre: 2380, augustin: 1240, garnier: 2350,
+  // T695 : comptées une étape par image (`imageZones(true)`), le lieu seul au catalogue ; la même mesure donne 2 270 à `garnier`
+  champs: 3765, rondpoint: 3389, elysees: 1101, georgev: 1092, etoile: 1677, rivoli: 2071, vendome: 2103 };
+// T625 : un lieu sans compte donnait un prix NaN, donc un chantier sans fin : `garnier` n'ouvrait jamais et l'essai ne voyait pas qu'il tenait la seconde place
+const prix = () => { const z = etatZones().find(q => q.etat === 'chantier'); if (z && !ETAPES[z.nom]) throw new Error(`t550-conduite : pas de compte d'étapes pour ${z.nom}`); return z ? 4 * H.images / ETAPES[z.nom] : 0.1; };
 const souffler = async () => { for (let i = 0; i < 3; i++) await new Promise(r => setImmediate(r)); };
 /** À appeler dans beforeAll, `vi` de l'essai. */
 export function brancher(vi) {
@@ -34,7 +37,7 @@ export function brancher(vi) {
 }
 let n = 0;
 export async function pas(s, permis = true, ferme = false) {
-  H.t += DT; pasZones(H.t, s.x, s.y, s.vx, s.vy, permis, ferme, 0); H.camera.position.set(s.x, 2.9, -s.y);
+  H.t += DT; pasZones(H.t, s.x, s.y, s.vx, s.vy, permis, ferme, 0, H.niveau, H.roule); H.camera.position.set(s.x, 2.9, -s.y);
   if (++n % Math.round(60 / H.ips) === 0) { H.cout = 0; H.prix = prix(); imageZones(false); }
   stepClosures([], DT); if (H.enVol > 0 || etatZones().some(z => z.etat === 'charge')) await souffler();
 }

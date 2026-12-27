@@ -63,7 +63,7 @@ export function lieux(zones: readonly ZoneCat[], ouvre: (z: ZoneCat) => boolean 
   ...zones.map(z => ({ boites: z.aire, jardin: !!z.carte.jardin, ouvert: ouvre(z), dessin: z.carte.dessin ?? [], noms: [...z.carte.noms.map(nom(z.aire)), ...(z.carte.reperes ?? []).map(signe)] }))];
 }
 
-/** Vrai si ce point (est, nord) est dans un de ces lieux. Les boîtes sont rangées par cases de 64 m au premier appel (T690 : l'ouverture
+/** Vrai si ce point (est, nord) est dans un de ces lieux. Les boîtes sont rangées par cases de 64 m au premier appel (T694 : l'ouverture
  *  le demande des centaines de milliers de fois, sur plus de 300 boîtes). */
 export function surLieu(L: readonly Lieu[], e: number, n: number): boolean {
   const x = e * CR - n * SR, y = e * SR + n * CR, cle = (i: number, j: number) => i * 4096 + j;
@@ -95,7 +95,7 @@ export function cadrer(pts: readonly Pt[], w: number, h: number, [ht, dr, ba, ga
   const jx = Math.min(lx, w - ga - dr - (e1 - e0) * k), jy = Math.min(ly, h - ht - ba - (n1 - n0) * k);
   return { e: (e0 + e1) / 2 + (dr + jx - ga) / 2 / k, n: (n0 + n1) / 2 + (ht - ba - jy) / 2 / k, k };
 }
-/** La vue d'ouverture (T690) : tous les lieux ouverts (`pts`) quand leurs noms tiennent ; sinon de plus en plus près, centrée sur
+/** La vue d'ouverture (T694) : tous les lieux ouverts (`pts`) quand leurs noms tiennent ; sinon de plus en plus près, centrée sur
  *  `moi` sans sortir du plan, jusqu'à ce que chaque nom dont le point est à l'écran y tienne (un peut manquer sous 340 px de haut).
  *  Les autres noms s'atteignent en faisant glisser. */
 export function ouvrir(pts: readonly Pt[], noms: readonly Nom[], moi: Pt, w: number, h: number, large: (n: Nom) => number, gene: (e: number, n: number) => boolean, marge: readonly number[] = [0, 0, 0, 0]): Vue {
@@ -120,7 +120,7 @@ export function entre(a: Vue, b: Vue, s: number): Vue {
   return { e: a.e + (b.e - a.e) * q, n: a.n + (b.n - a.n) * q, k };
 }
 
-/** Où peut s'écrire le nom d'un lieu de l'écran d'ouverture (T688, T690) : cet écran [est, nord, est, nord], puis ce qu'y couvrent le bouton de la carte, celui qui ferme
+/** Où peut s'écrire le nom d'un lieu de l'écran d'ouverture (T688, T694) : cet écran [est, nord, est, nord], puis ce qu'y couvrent le bouton de la carte, celui qui ferme
  *  et la légende (index.html ; `marge` : les encoches, haut, droite, bas, gauche). En mètres, donc fixe sur le plan quand on glisse ou pince.
  *  Le plan va de l'Étoile à la cour Carrée : cadré au plus juste, un nom écrit à côté de son lieu sortait de l'écran ou passait sous un bouton. */
 export function champLibre(v: Vue, w: number, h: number, [ht, dr, ba, ga]: readonly number[] = [0, 0, 0, 0]): number[][] {
@@ -132,10 +132,12 @@ export interface Pose { nom: Nom; x: number; y: number; w: number; c: number; r?
 /** Taille (px) d'un texte de la carte ; rayons d'un repère, de ma flèche et de la pastille d'un joueur (index.html). */
 export const corps = (n: Nom): number => n.gris || n.signe ? 11 : 13;
 export const ROND = 10, FLECHE = 14, PASTILLE = 6;
+/** Écart de plus, en pixels, d'un nom de lieu rejeté au bout d'un trait (côtés 5, à droite, et 6, à gauche). */
+const ECART = 20;
 /** Les colonnes de `serre` : à mi-chemin des deux échelles, avec une marge pour qu'un doigt qui tremble n'y bascule pas. */
 export const serrer = (k: number, pres: number, tout: number, avant: boolean): boolean => k < Math.sqrt(pres * tout) * (avant ? 1.04 : 0.96);
 export type Choix = Map<Nom, { c: number; s: number }>;
-/** Place les noms sans qu'ils se touchent, dans l'ordre donné : au milieu s'il y a la place, sinon à droite, à gauche, dessous, dessus.
+/** Place les noms sans qu'ils se touchent, dans l'ordre donné : au milieu s'il y a la place, sinon à droite, à gauche, dessous, dessus ; à défaut plus loin à droite ou à gauche, au bout d'un trait.
  *  Un repère dont le point est pris va à côté, au bout d'un trait. `serre` (tout Paris) : les lieux se touchent, leurs noms se rangent
  *  en deux colonnes, à l'ouest et à l'est, du nord au sud, chacun au bout d'un trait ; pas de repère. `gens` [x, y, rayon] : ma flèche, puis les
  *  autres joueurs ; aucun rond dessous, aucun nom sous ma flèche. x, y : pixels depuis l'origine de la carte (donc inchangés quand on glisse) ; `gene(e, n)` : vrai là où un nom cacherait
@@ -151,15 +153,18 @@ export function placer(noms: readonly Nom[], v: Vue, large: (n: Nom) => number, 
   const nommer = (nom: Nom, s = 0, r?: Pt): void => {
     const borne = champ && dansChamp(champ, nom.p);
     const [x, y] = r ?? [nom.p[0] * k, -nom.p[1] * k], w = large(nom), h = corps(nom) * 0.62, a = avant.get(nom)?.c, d = r ? ROND + 4 : nom.demi * k + 6;
-    // 1 à 4 : à droite, à gauche, dessous, dessus ; 5 à 8 (T688) : les quatre coins, quand aucun côté ne va
-    const boite = (c: number): number[] => { const X = c === 1 || c === 5 || c === 7 ? x + (c > 4 ? d * 0.7 : d) : c === 2 || c === 6 || c === 8 ? x - (c > 4 ? d * 0.7 : d) - w : x - w / 2, Y = c === 3 || c === 5 || c === 6 ? y + (c > 4 ? d * 0.7 : d) : c === 4 || c === 7 || c === 8 ? y - (c > 4 ? d * 0.7 : d) - 2 * h : y - h; return [X, Y, X + w, Y + 2 * h]; };
+    // 1 à 4 : à droite, à gauche, dessous, dessus ; 5 à 8 (T688) : les quatre coins ; 9 et 10 (T693) : plus loin à droite ou à gauche
+    const boite = (c: number): number[] => { const coin = c > 4 && c < 9, D = coin ? d * 0.7 : c > 8 ? d + ECART : d, est = c === 1 || c === 5 || c === 7 || c === 9, ouest = c === 2 || c === 6 || c === 8 || c === 10, sud = c === 3 || c === 5 || c === 6, nord = c === 4 || c === 7 || c === 8;
+      const X = est ? x + D : ouest ? x - D - w : x - w / 2, Y = sud ? y + D : nord ? y - D - 2 * h : y - h; return [X, Y, X + w, Y + 2 * h]; };
     // 3 px de plus pour prendre une place que pour la garder
     const va = ([X, Y, Z, T]: number[], q: number, m = a === undefined || q === a ? 0 : 3) => libre([X - m, Y - m / 2, Z + m, T + m / 2], 5) && (nom.gris || !borne || permis([X, Y, Z, T]));
     let c = -1, mieux = Infinity;
-    for (const q of nom.gris || (!r && nom.demi * k > w * (a === 0 ? 0.2 : 0.22) && va(boite(0), 0)) ? [0] : [1, 2, 3, 4, 5, 6, 7, 8]) {
-      if (q === 5 && mieux < Infinity) break;
-      const b = boite(q), m = va(b, q) ? cache(b) - (q === a ? 9 : 0) : Infinity; if (m < mieux) { mieux = m; c = q; }
-    }
+    const choisir = (essais: number[]): void => { for (const q of essais) { const b = boite(q), m = va(b, q) ? cache(b) - (q === a ? 9 : 0) : Infinity; if (m < mieux) { mieux = m; c = q; } } };
+    choisir(nom.gris || (!r && nom.demi * k > w * (a === 0 ? 0.2 : 0.22) && va(boite(0), 0)) ? [0] : [1, 2, 3, 4]);
+    // T688 : aucun côté ne va, un coin
+    if (c < 0 && !nom.gris) choisir([5, 6, 7, 8]);
+    // T693 : aucun coin non plus (place Vendôme entre trois noms) : plus loin à droite ou à gauche, au bout d'un trait
+    if (c < 0 && !r && !nom.gris) choisir([9, 10]);
     // un nom sans place le note aussi : sans cela il revenait sans marge, et clignotait avec ses voisins sous un doigt qui tremble
     avant.set(nom, { c, s }); if (c < 0 && !r) return;
     const b = c < 0 ? [x, y, x, y] : boite(c); if (c >= 0) pris.push(b);

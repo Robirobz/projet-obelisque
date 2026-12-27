@@ -1,6 +1,8 @@
 // T361 : défauts vrais et connus des lieux. `max` : la valeur mesurée le 25 déc ; la règle échoue si elle la dépasse, et l'essai
 // échoue aussi sur une ligne devenue inutile (défaut corrigé : la retirer).
 export const EXCEPTIONS = [
+  { zone: 'garnier', regle: 'marche-mur-invisible', max: 10, raison: 'T624, cause trouvée par T625 : en (449,3 ; 877,6) le bord nord-est de la boîte de la terrasse du café croise à 28° le bord ouest de la boîte du trottoir (angle rentrant de l\'aire) ; `_barrer` saute sur chaque bord ce qui est à moins de 0,9 m de la fermeture de l\'autre, et `fermer_rue` ne pose que des panneaux entiers : environ 4 m et 3 m sans dessin de part et d\'autre de l\'angle. Rétrécir la boîte de 1,2 m ferme une poche de 8,2 m² entre les tables (essayé, retiré). Non corrigé' },
+  { zone: 'opera', regle: 'marche-mur-invisible', max: 1, raison: 'T625 : une case au coin ouest du bras de la rue Scribe, en (284,9 ; 1079,9) : `fermer_rue` ne pose que des panneaux entiers, le dernier de la barrière du boulevard s\'arrête 0,7 m avant le bord du bras. Non corrigé : allonger les panneaux change toutes les fermetures du boulevard, donc `haussmann`' },
   { zone: 'tuileries', regle: 'marche-poches', max: 1166.9, raison: 'enclos fermés par des solides, hors des pelouses déclarées (le plus grand en (220, -61), 830 m²) ; non vérifiés un à un' },
   // T499 : sa façade la plus proche est à 450 m du joueur quand il ouvre : 3,5 m d'écart y font trois points d'écran
   { zone: 'carrousel', regle: 'raccord', max: 76.5, des: 580, maxAvant: 0, raison: 'au-delà de 580 m de la porte (cour Napoléon) seulement : le Louvre lointain (T495) n\'a ni terrasse ni pyramides ; la vue du palais tirée du paquet `louvre` le remplace dès que `carrousel` ouvre' },
@@ -19,4 +21,6 @@ export const EXCEPTIONS = [
   { zone: 'rondpoint', regle: 'budget-appels', max: 42, raison: 'T685 et T689, accord du propriétaire, 27 déc. (46 appels au plus par lieu pour cette PR) : la barrière `porte-elysees` et les six maillages `loin-elysees-*` de la porte ouest, cachés dès qu\'`elysees` se montre' },
   { zone: 'elysees', regle: 'budget-appels', max: 43, raison: 'T685 et T686, accord du propriétaire, 27 déc. (46 appels au plus par lieu pour cette PR) : le lieu a deux portes, donc deux barrières, le repli de `rondpoint` (6 maillages) et la vue lointaine de `georgev` (6), qui ne se dessinent jamais ensemble avec le voisin qu\'ils remplacent' },
   { zone: 'elysees', regle: 'vie-autos', max: 1, raison: 'T619 (propriétaire) : l\'avenue n\'a pas de stationnement ; huit voitures garées dans les rues de côté seulement, la première à 158 m de la porte' },
+  // T692 : la rue de Castiglione entre la rue de Rivoli et la porte de `vendome` (`docs/lieux/vendome.md`)
+  { zone: 'rivoli', regle: 'marche-mur-invisible', max: 26, raison: 'T692 : rue de Castiglione, les arcades des deux côtés ne sont pas ouvertes au marcheur (aire au nu des piles) ; au milieu de chaque arc, deux cases sont à plus de 1,2 m d\'une pile. Galeries à ouvrir : B1004' },
 ];

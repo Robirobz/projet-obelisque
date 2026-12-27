@@ -2,7 +2,7 @@
 
 ## T612, premier jet (27 déc.)
 
-Cotes, commerces, œuvres : `docs/details-rondpoint.md`. Enfant de `champs` (porte x -600, vers l'ouest), rang 20, `proto` 10. **Dans le jeu depuis T680** (paquet v5) : on y entre par la porte de `champs` ; le bout ouest (x -993,75) reste fermé par son bac et sa haie tant qu'`elysees` n'est pas raccordé.
+Cotes, commerces, œuvres : `docs/details-rondpoint.md`. Enfant de `champs` (porte x -600, vers l'ouest), rang 20, `proto` 11. **Dans le jeu depuis T680** (paquet v5) : on y entre par la porte de `champs` ; le bout ouest (x -993,75) reste fermé par son bac et sa haie tant qu'`elysees` n'est pas raccordé.
 
 - **Constructeur** `rondpoint` (`tools/lieux/commun/rondpoint.py`) : le brouillon `boulevard`, plus huit bassins avec jet, la vasque de la fontaine du Cirque, le théâtre du Rond-Point à son emprise (volume, baies, comble). Marigny est dessiné par `champs` : son emprise reste vide ici.
 - **Allégé** : un arbre du relevé sur plusieurs (11 m), un banc sur trois, une lampe sur deux, relief 1,5, un seul bac par rue barrée (408 bacs coûtaient environ 9 000 triangles).
@@ -50,7 +50,7 @@ Cotes, commerces, œuvres : `docs/details-rondpoint.md`. Enfant de `champs` (por
 2. **Vue lointaine** du Rond-Point dans `champs` (`loin-rondpoint`) et de `champs` ici (`repli`, `remplace`) : aucune. `champs-loin` garde 13 sommets dans l'aire (le bord x -606 de ses trottoirs, un coin du Grand Palais lointain vers (-680 ; -110)) : à voir alors.
 3. **Appels de dessin vers la place avec `champs` dessiné à côté** : à mesurer dans la chaîne (plafond 150) ; si c'est trop, `ecran` ou un `sansPlace` au-delà de l'aire.
 4. **Bout ouest** : fait par T685 (plus bas).
-5. **Serveur** : `proto` 10, à redéployer à la main à l'ouverture.
+5. **Serveur** : `proto` 11 (T695), à redéployer à la main à l'ouverture.
 
 ## Limites
 

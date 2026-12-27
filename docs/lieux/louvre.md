@@ -110,7 +110,7 @@ Demande du propriétaire (capture) : « léger bug au coin de la place intérieu
 - La rue du lointain est sortie de `lointain-ville` dans `rivoli-loin` (`lointain.ts`), au même plan et à la même corniche que les deux lieux, qui la remplacent.
 - Au raccord (T501, T504) : porte de `rivoli` au rang 3 de `GATES` ; `louvre` doit remplacer `zone-rohan-loin-louvre` et dessiner `porte-rohan` et `loin-rohan` au bout de ses guichets de Rohan ; exception `raccord` de `rohan` (dômes du Louvre lointain) ; `sansPlace` 0 à régler.
 - Supposés : hauteurs des façades, dessins des vitrines, nom de quelques boutiques illisibles. Simplifiés : l'escalier du métro est peint (pas de creux), rues de traverse fermées à 6 m, suite de la rue à plat au-delà de 20 m de la porte.
-- **Reste (B876)** : colonne Vendôme au bout de Castiglione et façade de Saint-Roch (dessinées puis retirées : l'îlot du lointain ferme les deux rues vers 100 m et les cachait), nuit des vitrines à regarder. Pas de kiosque : aucun vu sur les photos. Pas d'abri de bus au nord : le trottoir n'a qu'un mètre.
+- **Reste (B876)** : façade de Saint-Roch (dessinée puis retirée : l'îlot du lointain ferme la rue vers 100 m et la cachait), nuit des vitrines à regarder. La colonne Vendôme se voit au bout de Castiglione depuis T692 : `rivoli` v5 monte la rue jusqu'à la porte de `vendome` et replie `vendome-loin` (`vendome.md`). Pas de kiosque : aucun vu sur les photos. Pas d'abri de bus au nord : le trottoir n'a qu'un mètre.
 
 ## État des quais (T503, étape 2, à relire)
 

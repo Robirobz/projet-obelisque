@@ -1,0 +1,14 @@
+{
+ "paquet": {
+  "version": 1,
+  "constructeur": "lazare",
+  "style": {
+   "repere": [
+    -229.74,
+    1189.756,
+    126.54
+   ]
+  }
+ },
+ "sha256": "c0675f5f51fda68660109fe0fa31d498f98fa973d66bb6ab862ce92303dc789d"
+}

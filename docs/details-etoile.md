@@ -13,7 +13,7 @@ Un lieu tient dans 250 × 500 m environ. Chaque porte tombe entre deux rues de c
 | 3 | `georgev` | -1465 à -1890 | 425 m | rue | rues de Berri, Bauchart, Washington, Bassano, Balzac, Galilée ; avenue George-V |
 | 4 | `etoile` | -1890 à -2300 | 410 m | à écrire | rue Arsène-Houssaye, l'Arc, l'anneau, douze avenues, hôtels d'angle |
 
-**Décidé (propriétaire, 27 déc.)** : les quatre d'affilée, jusqu'à l'Arc. À la suite de `champs` v6 (Petit Palais refait, PR #274). Rangs 20 à 23, `proto` 10 : 16 à 19 et 9 sont aux rues de liaison.
+**Décidé (propriétaire, 27 déc.)** : les quatre d'affilée, jusqu'à l'Arc. À la suite de `champs` v6 (Petit Palais refait, PR #274). Rangs 20 à 23, `proto` 11 (T695) : 16 à 19 et 9 sont aux rues de liaison.
 
 Chacun ne s'ouvre que depuis le précédent : l'ordre de fabrication est 1, 2, 3, 4.
 
@@ -49,13 +49,10 @@ Anneau autour de (-896 ; -2), rayon 18 m ; contre-allées jusqu'à 78 m. Six bas
 - **Douze avenues**, dans l'ordre : Champs-Élysées, Friedland, Hoche, Wagram, Mac-Mahon, Carnot, Grande-Armée, Foch, Victor-Hugo, Kléber, Iéna, Marceau. 62 feux, 296 bornes.
 - Les hôtels d'angle ferment la place à 130-140 m du centre, derrière Tilsitt (nord) et Presbourg (sud).
 
-## Ce qui bloque, à régler avant
+## Ce qui bloque (à jour, T694)
 
-1. **Serveur** : `LOIN` = 2 000 m (`server/index.ts`) borne toute position reçue. L'Arc est à 2 125 m et la place finit à 2 300 : en ligne, un joueur y serait arrêté chez les autres. À porter à 2 500, avec un redéploiement à la main.
-2. **`champs` est plein** (59 983 triangles sur 60 000, 39 appels sur 40) : sa vue lointaine du lieu 1 demande environ 3 000 triangles et 11 appels. Il faut d'abord lui en retirer.
-3. **L'Arc peint à l'horizon** (`lointain.ts`, `CASE.arc`) est une image à 906 m. Il faut la faire grandir à l'approche, puis la cacher quand le vrai apparaît.
-4. **Monde plat** : la vraie avenue monte vers l'Arc [E]. Le jeu ne la montrera pas.
-5. **Voitures** : l'anneau n'aura pas de circulation automatique, les voies des voitures IA étant communes à toute la carte (`zones.md`). Voitures garées et partagées seulement.
-6. **Distance** : 1 500 m essayés au plus (Louvre).
+Réglé : les lieux sont en jeu jusqu'à l'Arc ; la borne des positions est à 2 500 m (`BORNE_M`), à redéployer à la main ; `champs` a sa vue lointaine ; l'Arc est bâti en triangles dans `etoile`, avec une vue lointaine dans `georgev`.
+
+Reste : monde plat (la vraie avenue monte vers l'Arc [E]) ; pas de circulation automatique sur l'avenue ni l'anneau (voies des voitures IA communes à la carte, `zones.md`) ; le niveau serveur et les autres points de `docs/lieux/champs-reste.md`.
 
 Commerces : `docs/details-etoile-commerces.md`. Source : © les contributeurs d'OpenStreetMap (ODbL).

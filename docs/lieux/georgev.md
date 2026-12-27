@@ -1,6 +1,6 @@
 # George-V (`georgev`, T614) : premier brouillon
 
-Relevé et commerces : `docs/details-georgev.md`. Fiche : `tools/lieux/georgev/fiche.json` (rang 22, proto 10, `horsJeu`, x -1465 à -1890, `repere` [-1465, -3, 180] : y local vers l'Étoile, x local vers le nord ; style `rue`).
+Relevé et commerces : `docs/details-georgev.md`. Fiche : `tools/lieux/georgev/fiche.json` (rang 22, proto 11, `horsJeu`, x -1465 à -1890, `repere` [-1465, -3, 180] : y local vers l'Étoile, x local vers le nord ; style `rue`).
 
 ## Mesuré au 27 déc. (`node test/lieu.mjs georgev`, paquet v1)
 - 1 490 796 octets sur 2 097 152 (71 %) ; 1 111 266 téléchargés sur 1 600 000.

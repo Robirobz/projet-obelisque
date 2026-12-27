@@ -127,3 +127,18 @@ Paquet v13. **Mots du propriétaire** : « Voici une photo que je viens de prend
 Vue entière à la pose de la photo, (-297,0 ; 1134,7) cap -62,3 : 63 appels et 111 752 triangles (57 et 108 663 avant). Essais : `t581-bulle.test.mjs` (cinq cas, tous échouent sur v12).
 
 **Limites.** 194 triangles et 111 Ko libres : le prochain ajout doit en ôter. Dos au verre, la caméra passe dans la bulle : léger voile et arcs devant l'image. Combles à lucarnes rondes et balcons de la photo non faits (B909). Temps d'image non mesuré (deux couches de verre et le dallage couvrent beaucoup d'écran), rien sur iPhone, jamais de nuit.
+
+## Raccord avec `lazare` (intérieurs de la gare, 27 déc.)
+
+Paquet v14, dérivé directement de `havre-v13.txt` via `tools/lieux/commun/raccord_lazare.py` (relevé brut OSM `tools/map/data/havre.json` non disponible hors ligne ; toutes les autres mailles et textures, dont `facade` et `facade-m`, restent identiques à l'octet pour `t402-raccord.test.mjs`).
+
+- **Vitrages déplacés** : les 21 triangles de porte des travées 6, 7 et 8 (`d = -0,75`) et le panneau de reflet d'immeuble (`d = 17,50`, 2 triangles) sortent de `havre-verre` vers `loin-lazare-verre`, masqué par `lazare` dès son ouverture. Porte fermée, la cour de Rome garde exactement le même aspect qu'en v13.
+- **Barrière** : `porte-lazare` (3 barrières rouges et blanches de `3,5 m`, 156 triangles, `vcFlat`) posée au seuil des trois embrasures (`y_local = 0,08` dans le repère de `lazare`).
+
+| | Octets | Triangles au pire | Appels | Mio de textures |
+|---|---|---|---|---|
+| v13 | 1 985 824 | 59 806 | 38 | 21,2 |
+| v14 | 2 003 524 | 59 962 | 40 | 21,2 |
+
+**Limites.** `havre` v14 atteint le plafond d'appels de dessin (40/40) et laisse 38 triangles libres : tout ajout futur devra libérer de la place.
+
