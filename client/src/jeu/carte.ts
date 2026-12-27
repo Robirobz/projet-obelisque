@@ -9,7 +9,7 @@ import { cars, el, walker } from './monde';
 import { driving, mode } from './voiture';
 import { remotes } from './reseau';
 import { REPERES } from './carte-data';
-import { BORDS, cadrer, champLibre, coins, corps, decoder, ecarter, entre, FLECHE, lieux, PASTILLE, placer, ROND, serrer, SIGNES, surLieu, versAngle, versNord, type Choix, type Lieu, type Nom, type Pose, type Pt, type Vue } from './carte-plan';
+import { cadrer, champLibre, coins, corps, decoder, ecarter, entre, FLECHE, lieux, ouvrir, PASTILLE, placer, ROND, serrer, SIGNES, surLieu, versAngle, versNord, type Choix, type Lieu, type Nom, type Pose, type Pt, type Vue } from './carte-plan';
 
 const boite = el('carte'), toile = boite.querySelector('canvas')!, pions = el('pions'), bouton = el('plan'), ville = el('carteVille');
 const ENCRE = '#2a2233', PAPIER = '#fff6e2', DUREE = 480;
@@ -44,7 +44,7 @@ function mesurer(): void {
   const s = getComputedStyle(pions), marge = [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft].map(parseFloat);
   w = boite.clientWidth; h = boite.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2);
   toile.width = Math.round(w * dpr); toile.height = Math.round(h * dpr);
-  Object.assign(pres, cadrer(points, w, h, BORDS.map((b, i) => b + (marge[i] ?? 0)))); permis = champLibre(pres, w, h, marge); Object.assign(tout, cadrer(fond!.bord, w, h, [12, 12, 12, 12])); sale = true;
+  const moiSurPlan = moiMeme(); Object.assign(pres, ouvrir(points, noms, versNord(moiSurPlan.x, moiSurPlan.y), w, h, n => largeurs.get(n)!, (e, n) => surLieu(L, e, n), marge)); permis = champLibre(pres, w, h, marge); Object.assign(tout, cadrer(fond!.bord, w, h, [12, 12, 12, 12])); sale = true;
 }
 
 // Le passage secret, un autre monde et un manège n'ont pas de carte (leur bouton est caché par index.html et actions/foire.ts)
