@@ -32,7 +32,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T650 | Server beyond 2,000 m (B913): `PORTEE_M` 3,500 (positions, climbs), `ZONES_PROTO` 9; Maubeuge fiches need `proto: 9`. Remains: redeploy the server once the places are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T627 |
 | T652 | `peletier`: first pack, `horsJeu` (`docs/lieux/peletier.md`); left: facades, stand-ins | review | builder | T627 |
 | T653 | `maubeuge1`: first pack, `horsJeu` (`docs/lieux/maubeuge1.md`); left: facades, link | review | builder | T627 |
-| T654 | then T655, T656: `maubeuge2` to `maubeuge4` | todo | builder-visual | T653 |
+| T654 | `maubeuge2`: same steps | doing | builder | T627 |
+| T655 | then T656: `maubeuge3`, `maubeuge4` | todo | builder-visual | T654 |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
 | B886 | Rivoli railings: bars dashed from 6 m (alpha) | todo | | T580 |
