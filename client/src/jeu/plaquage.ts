@@ -1,4 +1,5 @@
 // Plaquage au sol à deux et prise (T28) : ancrage, caméra du duo, décisions.
+import { solDe } from './relief';
 import { hypot } from '@shared/maths';
 import { acts, bodyOf, type Duo, flashHit, hitAct, hugLulled, hugOfKey, impacts, K_ME, kickBy, NOBODY, pedAct, provoked, reactAct, receivePunch, remoteShielded, safeUntil, setAct, strike, deLoin, sonDe } from './coups';
 import { dansAire, margeAire } from '@shared/zones';
@@ -235,13 +236,15 @@ export function npcDuo(k: number, to: number): boolean {
 }
 // Cible valable devant moi : promeneur ou joueur à pied debout, non protégé ; la plus proche
 export function findTake(): { ped: number; rid: number; x: number; y: number } | null {
+  // T594 : pas de plaquage sur une pente, on n'y a pas la place
+  if (walker.z) return null;
   const si = meBody.sur > 0 ? -1 : pickTakeTarget(walker.x, walker.y, walker.h, specPos, specSkipEnf);   // la foule est au sol
   const pi = pickTakeTarget(walker.x, walker.y, walker.h, pedSt, i => !shown(i) || !takeable(peds[i]) || !memeNiveau(meBody, peds[i]) || peds[i].lull > 0 || flying(peds[i].fly));
   // un spectateur du concert plus proche que tout autre : il sortira de la foule au moment du geste (ped = -2 - rang du spectateur)
   if (si >= 0) { const ds = hypot(specPos[si].x - walker.x, specPos[si].y - walker.y);
     if (ds < (pi >= 0 ? hypot(pedSt[pi].x - walker.x, pedSt[pi].y - walker.y) : 1e9)) { const s = deboutDe(si); return { ped: -2 - si, rid: 0, x: s ? s.x : specPos[si].x, y: s ? s.y : specPos[si].y }; } }
   // entre joueurs, seulement au sol : le message ne dit pas la hauteur de la prise (B492)
-  const ri = meBody.sur > 0 ? -1 : pickTakeTarget(walker.x, walker.y, walker.h, remotes, i => remotes[i].m !== 0 || remotes[i].tilt > 0.3 || remotes[i].fy > 0.05 || remoteShielded(remotes[i].id));
+  const ri = meBody.sur > 0 ? -1 : pickTakeTarget(walker.x, walker.y, walker.h, remotes, i => remotes[i].m !== 0 || remotes[i].tilt > 0.3 || remotes[i].fy > 0.05 || solDe(remotes[i]) > 0.6 || remoteShielded(remotes[i].id));
   const dp = pi >= 0 ? hypot(pedSt[pi].x - walker.x, pedSt[pi].y - walker.y) : 1e9, dr = ri >= 0 ? hypot(remotes[ri].x - walker.x, remotes[ri].y - walker.y) : 1e9;
   if (pi < 0 && ri < 0) return null;
   return dp <= dr ? { ped: pi, rid: 0, x: pedSt[pi].x, y: pedSt[pi].y } : { ped: -1, rid: remotes[ri].id, x: remotes[ri].x, y: remotes[ri].y };
