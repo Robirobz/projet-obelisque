@@ -7590,3 +7590,15 @@ Cause : l'essai, pas le jeu ni T611. T194 comparait « le prochain instantané r
 - `commun/fermetures.py` : `barriere_copie`, `fermer(..., copie=)` ; `commun/brouillon.py` : `style.barrieres_copies`, `style.pied`, `style.ombre_chaude`. Sans ces clefs, rien ne change.
 - Fiche : `sansPlace` 180, une boîte d'aire au front en retrait du sud (B937 : 5 cases → 1, exception à 1).
 - Pas fait : hôtel de la Païva (côté sud, front bas de y 68,1 à 85,2 du lieu), B938, B944. Aucune suite de rendu ; vitest entier non lancé.
+
+## T628 (27 déc. 2026) : Champs-Élysées, hôtel de la Païva, pan de Pierre-Charron, dernière case d'arrêt (elysees v8)
+- Détail : `docs/lieux/elysees.md`, section T626, bloc T628. Paquet v8, toujours `horsJeu`.
+- Hôtel de la Païva : genre `p` de `style.fronts`, `tools/lieux/commun/hotel_paiva.py` (pièces peintes dans la bande 27 à 35,5 m de l'atlas des façades, que la sonde des uv montre non lue ; géométrie par `Maisons.front`). 921 triangles, aucun appel ni texture de plus. Dessiné de mémoire, sans photo.
+- B938 : le mur nu était le noyau de l'îlot vu par un pan coupé sans rangée du relevé ; `style.pans` l'habille. B952 : `style.bornes_plus`, exception `marche-mur-invisible` du lieu ôtée (règle : 0 case avec la borne, 1 sans).
+- Mesuré : 1 349 592 octets, 53 621 triangles au pire, 29 appels, 19,4 Mio. `caches.txt` refait en dernier (3 116 sur 44 580). `tronchet` v17 identique à l'octet après les changements de `commun/`.
+- Pas fait, non vérifié : comparaison à une photo ; colonnes et médaillons peu lisibles du terre-plein ; aucune suite de rendu, vitest entier non lancé, rien sur iPhone.
+
+## T629 (27 déc. 2026) : champs v7, place rendue pour la vue lointaine de rondpoint (objectif tenu à moitié)
+- Détail et mesures : `docs/lieux/champs.md`, « T629 ». 1 956 176 octets (127 624 de moins), 1 460 230 téléchargés (95 997 de moins), 56 591 triangles au pire (3 392 de moins sur 3 500 demandés), 38 appels (1 de moins sur 8 demandés).
+- Fait : bancs en copies par jeu de faces à l'ombre (`style.bancs_copies`), blocs fondus (`style.fondus`), pages `route-ij` réduites à ce que lisent bordures et peinture (`style.pages_utiles`), dans `tools/lieux/commun/champs.py`.
+- Non fait : 7 appels ; les six des bordures et de la peinture demandent du code dans la page.
