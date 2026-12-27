@@ -19,6 +19,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | What | Since |
 |---|---|---|
 | H7 | The game publishes itself at https://guillim.github.io/projet-obelisque/ (live since 23 Dec): try it on his iPhone. The card on his blog's `/about` opens that address; the old copy at `/products/obelisque/` stays online, unlinked | 23 Dec |
+| H8 | Louvre: redeploy the Render server (cuts games; closed online until then)? `ab` run? Try it on his iPhone (arc, pyramid, quays) | 27 Dec |
 
 ## Next (ordered)
 
@@ -26,10 +27,15 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
+| T575 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
+| B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T575 |
+| B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T575 |
+| B886 | Rivoli railings: bars dashed from 6 m (alpha) | todo | | T575 |
+| B883 | Closed gate of `quai`: wall and road paler than open; `carrousel`, `carree` still cut from `louvre` v4 | todo | | T575 |
+| B878 | Quays: flat left-bank wall, repeated façades, small barges | todo | | T575 |
+| B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T575 |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
-| T504 | **Louvre, delivery 2: the loop** place, Rivoli, Rohan, courtyard, quays: `louvre.md` | review | builder-visual | Not seen: iPhone, frame time. Left: B876, B882, B883 |
-| T506 | **Louvre: fixes of review 2** (14 points): `louvre.md` | review | builder-visual | Not seen: iPhone, frame time, night. Left: B876, B886 |
 | T558 | **Notables around the square**: Rivoli front, Saint-Florentin done (T506) | doing | other session | With T504 (B876) |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Adjust, no rewrite, stay on WebGL2. Owner's limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Done: people (T73–T78, T83, T89), trees and sky (T80, T88), ground (T81), façades (T84). Since: light, stone, far trees (T91–T95, T141), night city, far people (T250–T262), nothing hides the player (T263, T290), hero stance, ground, groups (T272, T291–T297). Now: T295 (daylight), an independent look at the people |
 
@@ -211,14 +217,8 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B867 | (T563) Racks show before bikes behind a barrier | todo |
 | B865 | (T561) `champs`, then: four garden pavilions, Jean Moulin (1,027 triangles left); tulips and `Salon` only if the owner agrees | todo |
 | B904 | (T572) `champs`: climb the palace steps (flat world: raised floor or gesture) | todo |
-| B874 | (T505) Arbre devant la caméra : le tronc s'ouvre, la couronne reste (`devant.ts`) | todo |
-| B876 | `louvre.md` | todo |
 | B906 | (T573) `champs`: Petit Palais porch, (-481 ; -140) heading 225: the raised camera sees sky through missing faces of the pack | todo |
 | B870 | (T490) Louvre notables marked B870 in `tools/lieux/*/notables.json`: Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
-| B878 | T503 rest | todo |
-| B886 | (T506) Grille de Rivoli : barreaux en tirets dès 6 m (alpha) | todo |
-| B882 | (T504) `louvre` to `galerie`: barrier holds 1.2-1.4 s | todo |
-| B883 | (T504) Closed gate of `quai`: wall and road paler than open; `carrousel`, `carree` still cut from `louvre` v4 | todo |
 | B818 | (T481) Bassins des Tuileries, bandes de solides qui se chevauchent : un corps posé dedans (ballon, à vérifier) reste debout sur l'eau | todo |
 
 ## For later: multiplayer and server deployment
