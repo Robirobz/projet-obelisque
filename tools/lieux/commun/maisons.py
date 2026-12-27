@@ -6,6 +6,7 @@ import math
 
 import numpy as np
 
+import facade_recente as FRC
 import facade_relief as FR
 import facades as FC
 import zones_royale_facades as A
@@ -31,7 +32,7 @@ def bande_maisons(T):
 
 
 class Maisons(FC.Facades):
-    def __init__(self, *a, **k): super().__init__(*a, **k); self.fronts = 0; self.perces = 2; self.second_ton = self.souche_fine = False; self.balcons = ((1, 4),); self.civils = set(); self.vitrines, self.vides, self.coin = [], [], False
+    def __init__(self, *a, **k): super().__init__(*a, **k); self.fronts = 0; self.perces = 2; self.second_ton = self.souche_fine = False; self.balcons = ((1, 4),); self.civils = set(); self.vitrines, self.vides, self.coin = [], [], False; self.variantes = self.sobre = False; self.recente = None      # T651 : clefs `variantes`, `rdc_sobre`, `recente` de la fiche
 
     def mats(self):
         # le second ton reste au catalogue des matières : le repli d'un lieu voisin (raccord.py) le lit
@@ -55,9 +56,11 @@ class Maisons(FC.Facades):
 
     def rangee(self, x0, y0, x1, y1, nx, ny, genre, relief, graine, coupes=(0, 0), maisons=None, toit=FC.TOIT):
         """T451 : une rangée d'immeubles ordinaires ('N', relief 2) prend le dessin des fronts : baies percées, consoles, balcons, devantures."""
-        if genre != 'N' or relief != 2 or math.dist((x0, y0), (x1, y1)) < 7 and not self.coin: return super().rangee(x0, y0, x1, y1, nx, ny, genre, math.ceil(relief), graine, coupes, maisons, toit)
+        plat = genre != 'N' or relief != 2 or math.dist((x0, y0), (x1, y1)) < 7 and not self.coin; R = [int(m[3]) == 3 for m in maisons or ()]
+        if any(R) and (genre != 'N' or relief < 1 or plat and not all(R)): maisons = [(*m[:3], graine % 3) if v else m for m, v in zip(maisons, R)]; R = []      # T651 : un immeuble récent caché, ou mêlé à la pierre sur un front à plat, reste en pierre
+        if plat and not any(R): return super().rangee(x0, y0, x1, y1, nx, ny, genre, math.ceil(relief), graine, coupes, maisons, toit)
         L = math.hypot(x1 - x0, y1 - y0); M = maisons or FC.maisons_tirees(L, graine)
-        self.front(x0, y0, x1, y1, nx, ny, [(a, b, h, max(1, round((h - A.RDC) / A.ETAGE)), 'c' if graine in self.civils else 'hlr'[int(d)], int(d)) for a, b, h, d in M], toit, graine, coupes, True)
+        self.front(x0, y0, x1, y1, nx, ny, [(a, b, h, max(1, round((h - A.RDC) / A.ETAGE)), 'v' if int(d) == 3 else 'c' if graine in self.civils else 'hlr'[int(d)], int(d)) for a, b, h, d in M], toit, graine, coupes, True)
 
     def refends(self, x0, y0, x1, y1, nx, ny):
         """T570 : (s0, s1, z0, z1) -> un mur de pierre à refends de l'atlas sur ce front, sans la façade percée de `front`."""
@@ -135,15 +138,20 @@ class Maisons(FC.Facades):
         avant = -1; dessins = []; tenus = P.o, F.o; hauts = []
         if fixe: P.o = F.o = None
         for im, (sa, sb, h, ne, genre, ton) in enumerate(maisons):
+            if genre == 'v':                                                       # T651 : immeuble récent, vitré (facade_recente.py)
+                FRC.dessiner(F, p, N, G, sa, sb, h, toit, graine * 101 + im * 17 + 5, self.recente, [self.pignon(p(s, 0, 0), p(s, -toit, 0)) for s in (sa, sb)]); dessins.append(0); avant = -1
+                if any(v[0] < sb - 0.3 and v[1] > sa + 0.3 for v in self.vitrines): hauts.append((sa, sb, 3.9))
+                continue
             r = np.random.RandomState(graine * 101 + im * 17 + 5); l = sb - sa; ordre = {'h': (0, 2, 1), 'a': (0, 1, 2), 'l': (1, 0, 2), 'r': (2, 0, 1), 't': (2, 0, 1), 'c': (0, 2, 1), 'm': (0, 2, 1)}[genre]; d = int(ton) if fixe else next(q for q in ordre if q != avant); avant = d; dessins.append(d)
-            ux, nb, bay = A.DESSINS[d]; n = max(1, round(l / bay)); w = l / n; ech = w / bay; wf, fen = FR.FEN[d]; demi = wf * ech; arcs = genre in 'at' or (genre != 'c' and fixe and d == 0 and (im + graine) % 3 == 0); pi, pc = FR.TONS[d], tuple(min(255, v + 9) for v in FR.TONS[d])
+            var = (im + graine) % 4 if self.variantes else 0                      # T651 : variante du haut de la maison (persiennes, attique, haut comble), jamais celle de sa voisine
+            ux, nb, bay = A.DESSINS[d]; n = max(1, round(l / bay)); w = l / n; ech = w / bay; wf, fen = FR.FEN[d]; demi = wf * ech; arcs = genre in 'at' or (genre != 'c' and fixe and not self.sobre and d == 0 and (im + graine) % 3 == 0); pi, pc = FR.TONS[d], tuple(min(255, v + 9) for v in FR.TONS[d])
             U = lambda s, g: ux + (s - sa) / ech - g * nb * bay; groupes = [(g, sa + g * nb * w, min(sb, sa + (g + 1) * nb * w)) for g in range((n + nb - 1) // nb)]
             def bande(z0, z1, va, vb):
                 """Bande horizontale de toute la maison, lue dans son dessin, de `va` à `vb` mètres."""
                 for g, a, b in groupes: pan(a, b, z0, z1, U(a, g) + 0.005, U(b, g) - 0.005, va, vb)
             # l'étage de l'atlas que lit chaque étage : le noble en deuxième, l'attique en dernier, un étage courant répété s'il en faut sept
             lus = {1: [1], 2: [0, 5], 3: [0, 1, 5], 4: [0, 1, 2, 5], 5: [0, 1, 2, 4, 5], 6: [0, 1, 2, 3, 4, 5], 7: [0, 1, 2, 3, 3, 4, 5]}[max(1, min(7, ne))]; ne = len(lus)
-            rdc = 6.1 if genre == 'm' else 4.3 if fixe else {'t': 5.0, 'r': 4.4, 'h': 4.3, 'l': 4.0, 'a': 5.0}[genre] + 0.3 * r.rand(); haut_ = h - 0.95 - rdc; bas = 0 if genre == 'm' else min(self.perces, ne); q = min(1.16, 1.0 + 0.05 * bas) if ne > 3 else 1.0; e = haut_ / (bas * q + ne - bas) if ne > bas else haut_ / bas
+            rdc = 6.1 if genre == 'm' else 4.3 + (0.0, 0.4, 0.15, 0.6)[var] if fixe else {'t': 5.0, 'r': 4.4, 'h': 4.3, 'l': 4.0, 'a': 5.0}[genre] + 0.3 * r.rand(); haut_ = h - 0.95 - rdc; bas = 0 if genre == 'm' else min(self.perces, ne); q = min(1.16, 1.0 + 0.05 * bas) if ne > 3 else 1.0; e = haut_ / (bas * q + ne - bas) if ne > bas else haut_ / bas
             Z = [rdc]; [Z.append(Z[-1] + e * (q if k < bas and ne > bas else 1.0)) for k in range(ne)]; porte = r.randint(n); toile = FC.TOILES[r.randint(len(FC.TOILES))] if r.rand() < 0.6 else None; bois = r.randint(6)
             # --- rez-de-chaussée : refends, devantures ou arcades, entablement
             haut = rdc - 0.72
@@ -152,6 +160,19 @@ class Maisons(FC.Facades):
                 if b - a < 0.02: return
                 for za in np.arange(0, haut, 1.3): zb = min(haut, za + 1.3); pan(a, b, za, zb, a % 11, a % 11 + b - a, Z_REFEND + 0.01, Z_REFEND + (zb - za) - 0.01)
                 boite(P, a, b, 0, 0.5, 0.06, tuple(int(v * 0.88) for v in pi), 'h')
+            def bureau(deb, sc, dl):
+                """T651 (`rdc_sobre`) : baie de bureaux : glace sombre sur allège, cadre de métal gris, ni bandeau ni enseigne."""
+                u, v = sc - dl, sc + dl; zb, zt = 0.75, haut - 0.45; pile(deb, u)
+                for za, zc in ((0.0, zb), (zt, haut)): pan(u, v, za, zc, u % 11, u % 11 + v - u, Z_REFEND + 0.01, Z_REFEND + min(1.29, zc - za))
+                F.plan([p(u, -0.27, zb), p(v, -0.27, zb), p(v, -0.27, zt), p(u, -0.27, zt)], (52, 58, 66), N, 0.9 + 0.1 * (int(sc * 7) % 3)); tableaux(P, u, v, zb, zt, 0.27, pc)
+                for a_, b_, c_, d_ in ((sc - 0.03, sc + 0.03, zb, zt), (u, v, zt - 0.62, zt - 0.56), (u, u + 0.05, zb, zt), (v - 0.05, v, zb, zt), (u, v, zb, zb + 0.06)): F.plan([p(a_, -0.24, c_), p(b_, -0.24, c_), p(b_, -0.24, d_), p(a_, -0.24, d_)], (120, 124, 128), N)
+                return v
+            def croisee_rdc(deb, sc, q):
+                """T651 (`rdc_sobre`) : une croisée de l'atlas dans les refends, sur son appui."""
+                u, v = sc - 0.58, sc + 0.58; q *= L_CROISEE; pile(deb, u)
+                for za, zc in ((0.0, 1.2), (3.2, haut)): pan(u, v, za, zc, u % 11, u % 11 + v - u, Z_REFEND + 0.01, Z_REFEND + min(1.29, zc - za))
+                face([(u, 1.2), (v, 1.2), (v, 3.2), (u, 3.2)], [(q + 0.02, Z_CROISEE + 0.01), (q + L_CROISEE - 0.02, Z_CROISEE + 0.01), (q + L_CROISEE - 0.02, Z_CROISEE + 1.99), (q + 0.02, Z_CROISEE + 1.99)], -0.27); tableaux(P, u, v, 1.2, 3.2, 0.27, pc); boite(P, u - 0.1, v + 0.1, 1.06, 1.2, 0.12, pc, 'bj')
+                return v
             b, deb = (n, sb) if genre == 'm' else (0, sa); prises = [v for v in self.vitrines if v[0] < sb - 0.3 and v[1] > sa + 0.3]
             if prises: v = getattr(self, 'loin', None); tenu, P, F, M.soleil, M.ombre = (P, F, M.soleil, M.ombre), ReliefRenvoi(None), ReliefRenvoi(None), *((v['soleil' if soleil else 'dos'], v['ombre']) if v else (Maille(M.soleil.attrs, M.soleil.fixes), Maille(M.soleil.attrs, M.soleil.fixes)))      # T553 : le rez-de-chaussée d'avant est tiré au sort, donc les étages ne changent pas, mais pas dessiné ; T557 : un lieu à gare le garde pour la vue lointaine de son parent (`loin`)
             def entre(u, v, bois):
@@ -161,10 +182,11 @@ class Maisons(FC.Facades):
                 pile(u, sc - dp); pan(sc - dp, sc + dp, zp, haut, 0.0, 2 * dp, Z_REFEND + 0.9, Z_REFEND + 1.28); q = (6 + (im + graine) % 2) * L_VITRINE; boite(P, sc - 1.15, sc + 1.15, 0, 0.17, 0.14, (176, 170, 158), 'h')
                 face([(sc - dp, 0), (sc + dp, 0), (sc + dp, zp), (sc - dp, zp)], [(q + 0.02, Z_VITRINE), (q + L_VITRINE - 0.02, Z_VITRINE), (q + L_VITRINE - 0.02, Z_VITRINE + H_VITRINE - 0.02), (q + 0.02, Z_VITRINE + H_VITRINE - 0.02)], -0.24); tableaux(P, sc - dp, sc + dp, 0, zp, 0.24, pc, 0.1); boite(P, sc - dp - 0.32, sc + dp + 0.32, zp + 0.2, zp + 0.32, 0.34, pc, 'bj')
                 u = sc + dp; k = int((v - u - 0.5) / 3.0); w_ = (v - u) / k - 0.5 if k else 0.0
-                for j in range(k): a = u + 0.5 * (j + 1) + w_ * j; pile(a - 0.5, a); devanture(a, a + w_, min(3.7, haut - 0.08), bois); pan(a, a + w_, min(3.7, haut - 0.08), haut, 0.0, w_, Z_REFEND + 0.9, Z_REFEND + 1.28)
+                for j in range(k) if self.sobre else (): a = u + 0.5 * (j + 1) + w_ * j; pile(croisee_rdc(a - 0.5, a + w_ / 2, (j * 5 + im) % 17) if (im + graine) % 3 != 1 else bureau(a - 0.5, a + w_ / 2, w_ / 2 - 0.2), a + w_)      # T651 : ni librairie ni bazar là où le relevé n'a pas de commerce
+                for j in range(0 if self.sobre else k): a = u + 0.5 * (j + 1) + w_ * j; pile(a - 0.5, a); devanture(a, a + w_, min(3.7, haut - 0.08), bois); pan(a, a + w_, min(3.7, haut - 0.08), haut, 0.0, w_, Z_REFEND + 0.9, Z_REFEND + 1.28)
                 if not k: pile(u, v)
             while b < n:
-                k = 2 if not arcs and genre != 'c' and b + 1 < n and porte not in (b, b + 1) and r.rand() < 0.5 else 1; a0, a1 = sa + b * w, sa + (b + k) * w; sc = (a0 + a1) / 2; bois = (bois + r.randint(1, 4)) % 6 if r.rand() < 0.45 else bois
+                k = 2 if not arcs and genre != 'c' and not self.sobre and b + 1 < n and porte not in (b, b + 1) and r.rand() < 0.5 else 1; a0, a1 = sa + b * w, sa + (b + k) * w; sc = (a0 + a1) / 2; bois = (bois + r.randint(1, 4)) % 6 if r.rand() < 0.45 else bois
                 if b == porte: boite(P, sc - 1.15, sc + 1.15, 0, 0.17, 0.14, (176, 170, 158), 'h')   # marche de pierre : à 1,2 m du bord de l'aire, un vantail en creux ne suffit pas à expliquer l'arrêt
                 if arcs:
                     ray = min(1.2, w / 2 - 0.34); zs = haut - ray - 0.34; pile(deb, sc - ray); tu = (6 + (im + graine) % 2) if b == porte else bois; u = tu * L_VITRINE; e_ = (0.02, 0.02, 0.0, 3.4) if b == porte else (0.26, 0.26, 0.42, 2.72)
@@ -176,7 +198,8 @@ class Maisons(FC.Facades):
                     face([(sc - dp, 0), (sc + dp, 0), (sc + dp, zp), (sc - dp, zp)], [(u + 0.02, Z_VITRINE), (u + L_VITRINE - 0.02, Z_VITRINE), (u + L_VITRINE - 0.02, Z_VITRINE + H_VITRINE - 0.02), (u + 0.02, Z_VITRINE + H_VITRINE - 0.02)], -0.24); tableaux(P, sc - dp, sc + dp, 0, zp, 0.24, pc, 0.1)
                     for s, v in ((sc - dp - 0.2, sc - dp), (sc + dp, sc + dp + 0.2)): boite(P, s, v, 0, zp, 0.1, pc, 'j')
                     boite(P, sc - dp - 0.2, sc + dp + 0.2, zp, zp + 0.2, 0.12, pc, ''); boite(P, sc - dp - 0.32, sc + dp + 0.32, zp + 0.2, zp + 0.32, 0.34, pc, 'bj'); console(sc, zp - 0.06, zp + 0.24, 0.24, 0.26, pc); deb = sc + dp
-                elif genre == 'c':
+                elif self.sobre and genre != 'c' and (im + graine) % 3 == 1: deb = bureau(deb, sc, w / 2 - 0.45)
+                elif genre == 'c' or self.sobre:
                     u, v = sc - 0.58, sc + 0.58; pile(deb, u); q = (b * 5 + im) % 17 * L_CROISEE; deb = v
                     for za, zb in ((0.0, 1.2), (3.2, haut)): pan(u, v, za, zb, u % 11, u % 11 + v - u, Z_REFEND + 0.01, Z_REFEND + min(1.29, zb - za))
                     face([(u, 1.2), (v, 1.2), (v, 3.2), (u, 3.2)], [(q + 0.02, Z_CROISEE + 0.01), (q + L_CROISEE - 0.02, Z_CROISEE + 0.01), (q + L_CROISEE - 0.02, Z_CROISEE + 1.99), (q + 0.02, Z_CROISEE + 1.99)], -0.27); tableaux(P, u, v, 1.2, 3.2, 0.27, pc); boite(P, u - 0.1, v + 0.1, 1.06, 1.2, 0.12, pc, 'bj')
@@ -190,7 +213,7 @@ class Maisons(FC.Facades):
                 P, F, M.soleil, M.ombre = tenu; hauts.append((sa, sb, haut)); e = sa
                 for u, v in [(max(sa, u), min(sb, v)) for u, v, _ in prises] + [(sb, sb)]: entre(e, u, bois); e = v
             # --- étages percés, jusqu'au deuxième
-            lu = lambda k, dz: A.RDC + lus[k] * A.ETAGE + dz; filants = [k for k in range(ne) if lus[k] in FR.BALCON[d]]
+            lu = lambda k, dz: A.RDC + lus[k] * A.ETAGE + dz; filants = [k for k in range(ne) if lus[k] in FR.BALCON[d]][:1 if var == 1 else None]
             for k in range(bas):
                 z0, z1 = Z[k], Z[k + 1]; kz = (z1 - z0) / A.ETAGE; a_, e_ = fen[lus[k]]; zb, zt = z0 + a_ * kz, z0 + e_ * kz; bande(z0, zb, lu(k, 0), lu(k, a_)); bande(zt, z1, lu(k, e_), lu(k, A.ETAGE)); V0, V1 = lu(k, a_), lu(k, e_)
                 for g, a, b in groupes:
@@ -218,20 +241,39 @@ class Maisons(FC.Facades):
                 z0 = Z[k]; av = 0.72 if k < 3 else 0.6; boite(P, sa, sb, z0 - 0.1, z0 + 0.07, av, pc, 'bj'); boite(P, sa + 0.1, sb - 0.1, z0 - 0.24, z0 - 0.1, av - 0.2, pi, 'bj', 0.86); zf, lf = A.Z_FER + 0.01, 0.98
                 for g, a, b in groupes: u, v = max(a, sa + 0.08), min(b, sb - 0.08); face([(u, z0 + 0.07), (v, z0 + 0.07), (v, z0 + 1.05), (u, z0 + 1.05)], [(U(u, g), zf), (U(v, g), zf), (U(v, g), zf + lf), (U(u, g), zf + lf)], av - 0.05)
                 for s, v in ((sa + 0.08, D), (sb - 0.08, G)): face([(s, 0.0, z0 + 0.07), (s, av - 0.05, z0 + 0.07), (s, av - 0.05, z0 + 1.05), (s, 0.0, z0 + 1.05)], [(ux, zf), (ux + 0.66, zf), (ux + 0.66, zf + lf), (ux, zf + lf)], 0.0, n=v)
+            if var == 1:                                                           # T651 (`variantes`) : persiennes repliées de part et d'autre de chaque croisée, blanches ou grises ; un seul balcon filant
+                cv = ((238, 236, 230), (138, 146, 156))[(im + graine) // 4 % 2]
+                for k in range(ne):
+                    kz = (Z[k + 1] - Z[k]) / A.ETAGE; a_, e_ = fen[lus[k]]
+                    for j in range(n):
+                        for s in (-1, 1): sc = sa + (j + 0.5) * w + s * demi; F.plan([p(sc, 0.05, Z[k] + a_ * kz), p(sc + s * 0.38 * ech, 0.05, Z[k] + a_ * kz), p(sc + s * 0.38 * ech, 0.05, Z[k] + e_ * kz), p(sc, 0.05, Z[k] + e_ * kz)], cv, N, 0.97 if s < 0 else 0.88)
             # --- corniche à modillons, comble, lucarnes, pignons, souches
             zc = Z[-1]; bande(zc, h - 0.36, FR.Z_CORNICHE, FR.Z_CORNICHE + 0.62); large = 0.85 if genre == 't' else 0.62
             for g, a, b in groupes: face([(a, h - 0.36), (b, h - 0.36), (b, h), (a, h)], [(U(a, g), FR.Z_CORNICHE + 0.62), (U(b, g), FR.Z_CORNICHE + 0.62), (U(b, g), FR.Z_CORNICHE + 1.06), (U(a, g), FR.Z_CORNICHE + 1.06)], large)
             boite(P, sa, sb, h - 0.36, h, large, pc, 'bjx')
             c0, c1 = coupes[0] if im == 0 else 0, coupes[1] if im == len(maisons) - 1 else 0
-            ardoise = genre != 't' and d != 1; rec, hc = self.comble if fixe else (2.6, 1.1) if genre == 't' else (1.5 + 0.7 * r.rand(), 3.0 + 1.2 * r.rand()); f = h + hc; zu, hu = (A.Z_ARDOISE, A.H_ARDOISE) if ardoise else (A.Z_ZINC, A.H_ZINC)
+            ardoise = genre != 't' and d != 1; rec, hc = self.comble if fixe else (2.6, 1.1) if genre == 't' else (1.5 + 0.7 * r.rand(), 3.0 + 1.2 * r.rand()); tv = 0 if c0 or c1 else var; rec, hc = (1.5, 2.9) if tv == 2 else (rec + 0.8, hc + 1.4) if tv == 3 else (rec, hc); f = h + hc; zu, hu = (A.Z_ARDOISE, A.H_ARDOISE) if ardoise else (A.Z_ZINC, A.H_ZINC)
             uu = lambda s: (s - sa) / w * A.TRAVEE if ardoise else s - sa; toits = M.soleil; ta, tb = sa + c0 * rec, sb - c1 * rec
-            toits.face([p(sa, -0.2, h), p(sb, -0.2, h), p(tb, -rec, f), p(ta, -rec, f)], (nx * 0.87, ny * 0.87, 0.5), uv=[(uu(sa) / AL, zu / AH), (uu(sb) / AL, zu / AH), (uu(tb) / AL, (zu + hu) / AH), (uu(ta) / AL, (zu + hu) / AH)])
+            if tv != 2: toits.face([p(sa, -0.2, h), p(sb, -0.2, h), p(tb, -rec, f), p(ta, -rec, f)], (nx * 0.87, ny * 0.87, 0.5), uv=[(uu(sa) / AL, zu / AH), (uu(sb) / AL, zu / AH), (uu(tb) / AL, (zu + hu) / AH), (uu(ta) / AL, (zu + hu) / AH)])
             self.soleil.face([p(ta, -rec, f), p(tb, -rec, f), p(tb, -toit, f + 0.5 * (not fixe)), p(ta, -toit, f + 0.5 * (not fixe))], (0, 0, 1), uv=[(0, A.Z_ZINC / AH), (l / AL, A.Z_ZINC / AH), (l / AL, (A.Z_ZINC + A.H_ZINC) / AH), (0, (A.Z_ZINC + A.H_ZINC) / AH)])
-            for b in range(n if genre != 't' else 0):
+            for b in range(n if genre != 't' and tv != 2 else 0):
                 sc = sa + (b + 0.5) * w; q0, q1, zh = sc - 0.9, sc + 0.9, h + 0.1 + 2.6 * min(1.0, hc / 3.4); ur = (b % 6 + 0.5) * A.TRAVEE; fin = -(0.2 + (zh - 0.4 - h) * (rec - 0.2) / hc)
                 if q0 < sa + c0 * rec or q1 > sb - c1 * rec: continue
                 face([(q0, h + 0.1), (q1, h + 0.1), (q1, zh - 0.35), (sc, zh), (q0, zh - 0.35)], [(ur - 0.95, A.Z_ARDOISE + 0.1), (ur + 0.95, A.Z_ARDOISE + 0.1), (ur + 0.95, A.Z_ARDOISE + 2.47), (ur, A.Z_ARDOISE + 2.84), (ur - 0.95, A.Z_ARDOISE + 2.47)], -0.24)
                 for s, v in ((q0, D), (q1, G)): F.plan([p(s, -0.24, h + 0.1), p(s, -0.24, zh - 0.45), p(s, fin, zh - 0.45)], FC.ARDOISE, v, 0.9)
+            if tv == 2:                                                            # T651 (`variantes`) : dernier étage en retrait derrière un garde-corps, toit plat
+                F.plan([p(sa, 0.3, h + 0.02), p(sb, 0.3, h + 0.02), p(sb, -rec, h + 0.02), p(sa, -rec, h + 0.02)], FC.PLOMB, (0, 0, 1)); P.plan([p(sa, -rec, h), p(sb, -rec, h), p(sb, -rec, f), p(sa, -rec, f)], pi, N)
+                P.plan([p(sa, -rec + 0.14, f - 0.2), p(sb, -rec + 0.14, f - 0.2), p(sb, -rec + 0.14, f), p(sa, -rec + 0.14, f)], pc, N); P.plan([p(sa, -rec, f - 0.2), p(sb, -rec, f - 0.2), p(sb, -rec + 0.14, f - 0.2), p(sa, -rec + 0.14, f - 0.2)], pc, (0, 0, -1), 0.72)
+                for s, v in ((sa, D), (sb, G)): P.plan([p(s, -rec, h), p(s, -toit, h), p(s, -toit, f), p(s, -rec, f)], pi, v, 0.9)
+                for b in range(n): sc = sa + (b + 0.5) * w; q = (b * 5 + im) % 17 * L_CROISEE; face([(sc - 0.58, h + 0.35), (sc + 0.58, h + 0.35), (sc + 0.58, h + 2.35), (sc - 0.58, h + 2.35)], [(q + 0.02, Z_CROISEE + 0.01), (q + L_CROISEE - 0.02, Z_CROISEE + 0.01), (q + L_CROISEE - 0.02, Z_CROISEE + 1.99), (q + 0.02, Z_CROISEE + 1.99)], -rec + 0.02)
+                for g, a, b in groupes: u, v = max(a, sa + 0.08), min(b, sb - 0.08); face([(u, h + 0.03), (v, h + 0.03), (v, h + 1.0), (u, h + 1.0)], [(U(u, g), A.Z_FER + 0.01), (U(v, g), A.Z_FER + 0.01), (U(v, g), A.Z_FER + 0.99), (U(u, g), A.Z_FER + 0.99)], large - 0.1)
+            if tv == 3:                                                            # T651 (`variantes`) : haut comble à deux rangs de lucarnes, le second en zinc
+                for b in range(n):
+                    sc = sa + (b + 0.5) * w; za = h + 0.35 + 2.6 * min(1.0, hc / 3.4); zb = min(f - 0.25, za + 0.95); pa, pb = (-(0.2 + (z - h) * (rec - 0.2) / hc) for z in (za, zb))
+                    if zb - za < 0.5 or sc - 0.5 < ta or sc + 0.5 > tb: continue
+                    F.plan([p(sc - 0.42, pa, za), p(sc + 0.42, pa, za), p(sc + 0.42, pa, zb), p(sc - 0.42, pa, zb)], FC.PLOMB, N); F.plan([p(sc - 0.27, pa + 0.02, za + 0.14), p(sc + 0.27, pa + 0.02, za + 0.14), p(sc + 0.27, pa + 0.02, zb - 0.14), p(sc - 0.27, pa + 0.02, zb - 0.14)], (46, 52, 60), N)
+                    F.plan([p(sc - 0.42, pa, zb), p(sc + 0.42, pa, zb), p(sc + 0.42, pb, zb), p(sc - 0.42, pb, zb)], FC.PLOMB, (0, 0, 1))
+                    for s, v in ((sc - 0.42, D), (sc + 0.42, G)): F.plan([p(s, pa, za), p(s, pa, zb), p(s, pb, zb)], FC.PLOMB, v, 0.85)
             for s, v, c in ((sa, D, c0), (sb, G, c1)):
                 if not c and self.pignon(p(s, 0, 0), p(s, -toit, 0)): P.plan([p(s, 0, 12.0), p(s, 0, h), p(s, -rec, f + 0.25), p(s, -toit, f + 0.25), p(s, -toit, 12.0)], pi, v, 0.94)
             for s in (sa + 0.5 + c0 * rec, sb - 0.5 - c1 * rec):
