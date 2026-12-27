@@ -4,13 +4,16 @@ import { huggable, stepNpcs } from './pnj';
 import { barrieres, fouleDort, stepZones } from './zones';
 import { partPermise, surBarriere } from '@shared/portes';
 import { zoneOccupee } from './zones-mobiles';
-import { carVsCircle, carVsProps, collideCars, ecartV, heurt, IDLE_INPUT, makeCar, rayonV, stepCar } from '@shared/car';
+import { carVsCircle, carVsProps, collideCars, ecartV, HAUT_AUTO, heurt, IDLE_INPUT, makeCar, rayonV, stepCar } from '@shared/car';
 import { stepLap } from '@shared/lap';
 import { guidonLibre, stepCabre, versAngle } from '@shared/cabre';
 import { FAUCHE_V, heurteAuto, pousse } from '@shared/contacts';
 import { stepContacts } from './contacts';
 import { charge, stepPatine, stepRoule } from '@shared/drift';
 import { guide } from '@shared/looping';
+import { hauteurPente } from '@shared/pentes';
+import { maPente, pasEnVol, pasPied, reliefDe, solDe, suivreRelief } from './relief';
+import { memeHauteur } from './assiette';
 import { enLAir, entreLooping, looping } from './looping';
 import { COINS, HUG_RANGE, MIN_LAP_S } from '@shared/proto';
 import { neuf, noter, poserMien } from './records';
@@ -126,21 +129,23 @@ export function step(): void {
     if (!simulated(i)) continue;
     const c = cars[i], s = c.s; c.px = s.x; c.py = s.y; c.ph = s.h;
     const vf0 = s.vf;
-    if (s.fin && c.cabre.a !== 0 && (i !== driving || c.tour || c.drift.t > 0)) versAngle(c.cabre, 0, DT);   // plus personne aux gaz : elle retombe sur ses roues
+    if (s.fin && c.cabre.a !== 0 && (i !== driving || c.tour || reliefDe(c).air || c.drift.t > 0)) versAngle(c.cabre, 0, DT);   // plus personne aux gaz : elle retombe sur ses roues
     if (i !== driving && c.patine.k) { c.patine.on = false; c.patine.k = c.patine.w = 0; }   // plus personne aux gaz
     if (looping(i, DT)) { c.yawRate = 0; c.accel = 0; continue; }   // dans la boucle : la piste conduit
     // T550 : devant une barrière de chargement encore fermée, elle est freinée d'avance
     if (i === driving) { const f = partPermise(s.x, s.y, s.vx, s.vy, ecartV(s) + rayonV(s), barrieres(), DT); if (f < 1) { s.vx *= f; s.vy *= f; } }
     vrille(i, s);   // lacet d'un choc (T67) ; stepCar la sort ensuite de tout obstacle fixe
-    if (stepRoule(c.drift, s, carOf(i), DT)) { /* en tonneau (shared/drift.ts) : personne ne la conduit */ }
+    if (pasEnVol(c, i)) { /* T594 : en l'air, sur son élan */ }
+    else if (stepRoule(c.drift, s, carOf(i), DT)) { /* en tonneau (shared/drift.ts) : personne ne la conduit */ }
     else if (i === driving) { const c0 = reglages(i); Object.assign(volant, readCarInput()); volant.steer = Math.max(-1, Math.min(1, volant.steer + derive(i, s.vf))); if (s.fin) { const v = stepCabre(c.cabre, s, volant, c0, DT); volant.steer *= guidonLibre(c.cabre); if (v > 1) { thud(Math.min(0.3, v * 0.12)); setShake(Math.max(shake, Math.min(0.16, v * 0.05))); } } guide(s, DT); if (!stepPatine(c.patine, s, volant, c0, DT)) stepCar(s, volant, c0, DT); entreLooping(i); if (!c.tour && !c.patine.on && charge(c.drift, s, volant, c0, DT)) tonneau(i); }   // voiture abîmée : elle tire d'un côté, va moins vite
     else stepCar(s, IDLE_INPUT, carOf(i), DT);
     if (s.hit > 0) { const p = parkedHit(s); if (p >= 0) crash(i, p, s.hit); else if (!surBarriere(heurt.x, heurt.y, barrieres())) obstacle(i, heurt.x, heurt.y, heurt.nx, heurt.ny, s.hit, FIXE); }   // voiture garée (fixe) : le choc vient du décor
     c.yawRate = (s.h - c.ph) / DT; c.accel = (s.vf - vf0) / DT;
+    suivreRelief(c, i === driving);
   }
   for (let i = 0; i < cars.length; i++) for (let j = i + 1; j < cars.length; j++) {
     const a = cars[i], b = cars[j], si = simulated(i), sj = simulated(j);
-    if ((!si && !sj) || enLAir(i) !== enLAir(j)) continue;   // l'une dans le looping, l'autre dessous
+    if ((!si && !sj) || Math.abs((a.s.z ?? 0) - (b.s.z ?? 0)) > HAUT_AUTO) continue;   // l'une en l'air ou dans le looping, l'autre dessous
     const ax = a.s.x, ay = a.s.y, bx = b.s.x, by = b.s.y;
     const ha = a.s.hit, hb = b.s.hit; a.s.hit = b.s.hit = 0;
     // Voiture tenue par un autre joueur : immobile pour ma simulation, mais le choc se dose avec sa vraie vitesse (portée par ses
@@ -184,7 +189,7 @@ export function step(): void {
     // Joueurs à pied : le choc leur est transmis, ils sont projetés
     for (let k = 0; k < remotes.length; k++) {
       const r = remotes[k];
-      if (!sol || r.m !== 0 || r.tilt > 0.3 || r.fy > BAL_REACH_Z || Math.abs(r.x - ps.x) > 4 || Math.abs(r.y - ps.y) > 4) continue;
+      if (Math.abs(solDe(r) - c.pose.z) > HAUT_AUTO || r.m !== 0 || r.tilt > 0.3 || r.fy > BAL_REACH_Z || Math.abs(r.x - ps.x) > 4 || Math.abs(r.y - ps.y) > 4) continue;
       if (carVsCircle(ps, carCfg, r.x, r.y, 0.4, speed <= 1.6) < 0 || speed <= 1.6 || nowMs < (hitAt.get(r.id) ?? 0)) continue;
       hitAt.set(r.id, nowMs + 900); ps.vx *= 0.94; ps.vy *= 0.94; thud(Math.min(1, speed / 14)); setShake(Math.max(shake, 0.6));
       sendHit(r.id, ps.vx, ps.vy); knockKey(RK(r.id), ps.vx, ps.vy);
@@ -213,9 +218,11 @@ export function step(): void {
     const dx = evite || guide ? detour.x : mx, dy = evite || guide ? detour.y : my;   // un réverbère, un tronc : on passe à côté
     const grimpe = escalader(mx, my, !!conduit || enTir() || manege || siege.actif || roule, lulled() || etreint);
     pied.conduit = !!conduit || siege.tient || roule || manege; pied.gele = etreint;
+    const x0 = walker.x, y0 = walker.y;
     stepPied(meBody, grimpe, dx, dy, courir(marche(), dx, dy, !conduit && !siege.actif && !roule && !grimpe && slow === 1 && !enNoel() && !flying(meBody.fly)), allCarStates, world.props, pied, DT);
     if (siege.tient || roule) pied.percute();
     if (roule && maTrott.e !== M_MONTE && !(maTrott.genre && maTrott.e === M_DESCEND)) pied.repousse();
+    pasPied(x0, y0, roule ? maTrott.rel : null);
     setNearPlayer(-1); let bestP = HUG_RANGE;
     for (let k = 0; k < remotes.length; k++) { const r = remotes[k]; if (r.m !== 0 || r.fy > BAL_REACH_Z || !niveauDistant(meBody, r)) continue; const d = hypot(r.x - walker.x, r.y - walker.y); if (d < bestP) { bestP = d; setNearPlayer(r.id); } }   // en l'air au ballon : pas de câlin
     for (let i = 0; i < PED_N; i++) { if (!shown(i)) continue; const q = pedSt[i], d = hypot(q.x - walker.x, q.y - walker.y); if (d < bestP && huggable(i) && memeNiveau(meBody, peds[i])) { bestP = d; setNearPlayer(PEDK(i)); } }   // les promeneurs aussi
@@ -223,7 +230,7 @@ export function step(): void {
     if (meBody.sur <= 0 && nearCrowd(crowd, walker.x, walker.y, bestP)) for (let i = 0; i < crowd.n; i++) { if (specSkipEnf(i) || Math.abs(specPos[i].x - walker.x) > bestP) continue; const d = hypot(specPos[i].x - walker.x, specPos[i].y - walker.y); if (d < bestP) { bestP = d; setNearSpec(i); setNearPlayer(SPEC_HUG); } }
     setNearCar(-1); let best = 3.8;
     for (let i = 0; i < cars.length; i++) {
-      if (!carFree(i) || horsService(i) || gelee(i)) continue;
+      if (!carFree(i) || horsService(i) || gelee(i) || !memeHauteur(cars[i].s.z ?? 0, cars[i].s.x, cars[i].s.y, walker.z ?? 0, walker.x, walker.y)) continue;
       const d = hypot(cars[i].s.x - walker.x, cars[i].s.y - walker.y); if (d < best) { best = d; setNearCar(i); }
     }
     // T21 : une voiture de la circulation arrêtée à portée de portière se prend comme une voiture garée (indice cars.length + k)
@@ -252,7 +259,7 @@ export function step(): void {
   // T64d : dans une chute (saut du cube) elle suit plus vite, sinon je sors du cadre par le bas ; de 3 à 7 par seconde, sans seuil
   const cible = mode === 'foot' ? meBody.fly.alt : 0;
   // (jamais plus de 0,25 m par pas : la caméra ne saute pas, même après une téléportation)
-  camLift += Math.max(-0.25, Math.min(0.25, (cible - camLift) * (3 + 4 * Math.min(1, Math.max(0, (camLift - cible - 0.6) / 1.2))) * DT));          // la caméra suit ma hauteur au ballon, lissée (T25)
+  camLift += Math.max(-0.25, Math.min(0.25, (cible - camLift) * (mode === 'foot' && walker.z ? 8 : 3 + 4 * Math.min(1, Math.max(0, (camLift - cible - 0.6) / 1.2))) * DT));          // la caméra suit ma hauteur au ballon, lissée (T25)
   camBal += ((mode === 'foot' && holding(meBody.fly) ? 1 : 0) - camBal) * 2 * DT;   // et cadre le ballon tenu sous le chrono (haut de l'écran)
 }
 
@@ -298,6 +305,8 @@ export function netSend(): void {
   }
   if (cs.length) st.cs = cs;
   if (mode === 'foot' && jeSuisAssis()) st.fy = FY_ASSIS;
+  // T594 : sur une pente, ni hauteur ni geste ne partent : chaque téléphone lit la hauteur sous ma position (et le serveur accepte les coups)
+  if (mode === 'foot' && maPente() > 0) { st.fy = 0; st.z = maTrott.rel.air ? Math.min(8, maTrott.rel.z - hauteurPente(walker.x, walker.y)) : 0; }
   if (mode === 'foot' && enTrott() && (maTrott.genre && maTrott.e === M_DESCEND ? Number.isNaN(maTrott.de.x) : poidsTrott(maTrott) > 0.3)) st.fy = GENRES[maTrott.genre].fy;
   sendState(st);
 }

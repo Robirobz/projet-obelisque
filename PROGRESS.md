@@ -7610,3 +7610,58 @@ Cause : l'essai, pas le jeu ni T611. T194 comparait « le prochain instantané r
 - Mesuré (v5) : 48 883 triangles au pire, 28 appels, 1 323 824 octets, textures 20,1 Mio ; `caches.txt` refait en dernier (1 295 sur 40 734).
 - Détail, limites et non vérifié : `docs/lieux/georgev.md`, section T631. Aucune suite de rendu ; vitest entier non lancé.
 
+## T630 (27 déc. 2026) : Rond-Point, plates-bandes, bordure des pelouses, théâtre sur l'atlas, fontaine en filets (rondpoint v4)
+- Détail, mesures et limites : `docs/lieux/rondpoint.md`, « T630 ». 47 524 → 46 923 triangles au pire, 29 appels, 1 730 012 → 1 694 148 octets, textures 19,5 Mio. Toujours `horsJeu`.
+- La v3 a été redonnée à l'octet avant tout changement (relevé recopié d'un autre arbre de travail).
+- Nouveau : `commun/rondpoint_jardin.py` ; `rondpoint/caches.txt` ; `client/test/t630.test.mjs`. `commun/brouillon.py` : `style.bord_herbe` (flou du bord des pelouses, 1,0 d'office : rien ne change sans la clef ; autres paquets non rebâtis, non vérifié à l'octet).
+- Trouvé : hors des chaussées le sol est à `SLAB_H` (0,10 m), ce qu'on pose à moins est dessous sans que rien le dise ; `caches.py` ne rend ici que 1 027 triangles (1 023 sur la v3), trois fois moins que sur `elysees` ; un bord net demande de la géométrie des deux côtés du dégradé, pas un liseré posé dessus.
+- Non vérifié : iPhone, temps d'image, suites de rendu, vitest entier ; encadrements des baies du théâtre non faits.
+## T594 : pyramides du Louvre en tremplin (27 déc.)
+
+- `shared/pentes.ts` (surface en donnée, hauteur, pente, pas vertical), `car.ts` (`planer`, `freinePente`, `reliefAuto`, `reposer`), `walker.ts` (`z`), `trottinette.ts` (`rel`), `client/src/jeu/relief.ts` (moi, voitures, dessin, caméra). Choix et limites : `docs/domaines/jeu.md`. Aucun paquet régénéré, aucun message ni champ nouveau.
+- Vérifié : `tsc`, `docs.mjs`, `pentes.test.mjs` (10 essais sur le vrai paquet), 33 fichiers vitest voisins ; page 4 276 889 → 4 283 001 octets (+6 112, avant le dernier nettoyage d'exports). Sonde logicielle à la caméra de jeu : à pied sur la face, voiture qui monte, vole et retombe, vélo et moto en l'air, aucune erreur de page.
+- À numéroter quand PLAN.md aura de la place : B911 (corps couché sur une pente dessiné à plat), B912 (grande pyramide : sur roues, seule la face ouest est accessible, bordures des bassins ailleurs).
+- Non vérifié : temps d'image, iPhone, deux téléphones, tests de rendu ; autres joueurs sur la pente (lu dans le code seulement) ; transitions image par image.
+## T593 — Cour Napoléon : les deux angles de l'est fermés (27 déc., builder-visual, branche `claude/hopeful-thompson-umjq28-t593`)
+
+- Capture du propriétaire : cour Napoléon (`louvre`), vue vers le nord depuis le pied de l'aile Sully ; pavillon Colbert au milieu, ciel entre le bout de l'aile Richelieu et l'aile Sully. Retrouvée à (1300,7 ; 33,1) cap 95°. Sa flèche désigne l'aile Richelieu, celle dont les étages s'arrêtaient avant l'angle : rien d'autre d'anormal vu sur cette aile.
+- Cause : `Palais.aile` recule les étages de `GALERIE` (5 m) derrière les arcades, du premier au dernier pilier de l'aile. Aux angles rentrants (125,2 ; 63,3) et (131,4 ; -64,3) du repère du palais, les murs d'étage finissaient à (125,2 ; 68,3) et (130,2 ; 63,0) au nord, (131,4 ; -69,3) et (136,4 ; -63,4) au sud : 7 m ouverts en diagonale, de 8,2 m au faîte. Au sol, fente de 0,6 m (l'aile Sully commence à s = 0,6).
+- `Palais.coin(F, s, G)` (`tools/lieux/commun/palais_louvre.py`) : travée d'étage jusqu'au croisement des nus reculés (4,69 et 5,29 m au nord, 5,30 et 5,90 m au sud), corniche, socle, ardoise en onglet, pilier d'angle. `Palais.coupes` : `coin` pose des faces entières (198 triangles avec les coupes d'ombre, 132 sans ; plafond dépassé de 41 avec). Quatre masses d'ombre (`louvre.py`).
+- Paquet `louvre` v5 → v6 : 58 495 → 58 634 triangles (palais +136, dont 4 pour les deux piliers ; quai lointain +3), au pire 59 828 → 59 967 sur 60 000, 40 appels, 1 863 940 → 1 867 696 octets, textures 24,0 Mio ; `sim` et `vie` identiques ; `shared/lieux/louvre.ts` : la version seule. Reconstruit deux fois : même fichier (sha256 a8d475ed…). Relevé retéléchargé (`--releve`) : palais, sol et mobilier identiques à v5 hors des angles.
+- Essai `louvre.test.mjs` « T593 » : 36 rayons, 0 traverse ; sur un paquet construit sans `coin` : 36 traversent, 0 masqué.
+- Vues lointaines : du jardin (x 600 à 860, y -120 à 140, yeux à 1,7 et 8 m), 606 rayons sur 18 144 arrivaient à l'ancien trou sans rien toucher (dans la cour, x 1270 à 1300 : 1 087 sur 2 688) ; `carrousel` non reconstruit (B909). `carree` ne voit la cour que par le passage de l'Horloge : angles hors de vue (raisonné, non mesuré).
+- Regardé dans le jeu (rendu logiciel, 844 × 390) : six poses avant et après (les deux angles de l'est du point de vue du propriétaire et de près, les deux pavillons de l'ouest), puis quatre vues à 2 px par point. 0 erreur de page. Non fait : essais de rendu (`regression`, `ab`, `perf`), vitest entier, iPhone.
+
+### T594, reprise après relecture des captures (27 déc.)
+
+- Moto invisible : le maillage des deux-roues de la place avait sa boîte sur la place, les zones le retiraient avec le décor fixe (bogue antérieur à T594, vu au fond du Louvre). Les deux-roues emmenés ont leur maillage `t325-emmenes`, `userData.mobile`.
+- Vélo décalé et roulé : roulis de la face appliqué à l'engin seul, et en vol. Une seule règle (`jeu/assiette.ts`) pour l'engin et le pilote ; deux roues d'aplomb en travers, pilote cabré avec l'engin.
+- Au pied d'une face les roues entraient dans le verre : cabré pris sous les deux trains, hauteur `appui`.
+- Vu en capture (moto de la place, vélo, trottinette, moto de course ; face, sommet, vol, retombée) : pilote sur l'engin. Reste : après la retombée en trottinette le pilote est tombé, couché à plat sur la face (B911) ; une roue de vélo semble mordre le pavé à la jonction.
+## T581 : la bulle de verre et le parvis de la cour de Rome (27 déc., builder-visual, branche `claude/t581-cour-de-rome`)
+
+Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici, ce qui a coûté.
+
+- **Triangles** : le premier jet dépassait de 2 163. Percer un maillage par quatre plans entiers coupait tout le sol (+178) : `percer` ne taille que les triangles qui touchent la trémie. Le dallage coupé triangle par triangle en faisait 590, bande par bande 217.
+- **Détail à portée** : seules les copies (`inst`) sortent du compte au pire endroit ; la `portee` d'un maillage est comptée quand même par `lieu.mjs`.
+- **Ton cuit face par face** : l'ombre de la gare découpait le cercle clair en morceaux bleus et beiges ; il a un ton fixe.
+- **Rebâtir** : le relevé demande api.openstreetmap.org et opendata.paris.fr ; un environnement à réseau limité doit les autoriser.
+
+## T670 : relecture des pyramides (T594), corrections (27 déc.)
+
+- Voiture jetée à travers un bassin ou coincée : au-dessus de 0,6 m de haut elle ignorait les margelles, qui surgissaient sous elle plus bas. Elles ne se survolent plus qu'en vol ; une retombée dedans rebondit jusqu'à la place libre.
+- Alternance sol et vol à la montée : vitesse verticale prise sur la marche du pied, puis sur la vitesse demandée. Elle vient maintenant de la pente du chemin fait.
+- Looping : ordre d'angles `ZYX` rétabli ; roulis de la voiture passé au dessin. Entrée au pied sans sursaut ; caméra à pied ; reprise d'une voiture en travers ; corps à terre couché sur la face (B911).
+- B930 : au coin d'un bassin de la cour Napoléon, un coin de caisse d'un engin le fait passer à travers la margelle mince (1,18 m en un pas, avec ou sans pente).
+- Limite : la chute d'un autre joueur du porche se voit au sol aussitôt (il faudrait un champ de protocole).
+## T633 — OpenCities dans l'outil de brouillon : égouts mesurés et commerces préremplis (27 déc., builder, branche `claude/beautiful-fermat-kr9m0u`)
+
+Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
+
+- **Fait.** `tools/map/opencities.py` (téléchargement figé au commit `13e46f74`, conversion demi-mètres → repère du jeu, jointure par identifiant OSM puis par position, règle de bon sens, tableau des commerces). `releves.py` : option de fiche `paquet.releve.opencities`, écrite par `lieu.py --nouveau`, absente des lieux existants. `brouillon.py` : `etages` lit `egout` d'abord. Crédit : README seulement (propriétaire, 27 déc.).
+- **Lieux existants inchangés, mesuré** : `python3 tools/lieux/lieu.py augustin --releve` avec l'outil modifié (relevé retéléchargé) rend `augustin-v9.txt` au même sha256 (`aaf26548…`), `git status` sans paquet ni catalogue touché. Les autres lieux n'ont pas été rebâtis.
+- **Essai place Vendôme** (`LIEUX_RACINE`, rien de versionné) : 75 bâtiments sur 76 joints par identifiant, 0 par position, 0 refusé ; 58 immeubles sur 75 changent d'étages ; écart corniche dessinée / égout mesuré de 4,43 m à 0,78 m en moyenne. Paquet 910 800 octets (913 420 sans). Commerces : 75 préremplis, tous nommés, 15 avec adresse, 7 datés.
+- **Essai qui peut échouer** : `t633-opencities.test.mjs`, 7 cas ; trois casses volontaires le font échouer (montée non retirée : 2 cas ; jointure par identifiant coupée : 1 ; demi-mètres : 1).
+- **Vérifié** : `npx tsc --noEmit`, `npx vitest run test/t633-opencities.test.mjs test/carte.test.ts test/lieux.test.mjs`, `node test/docs.mjs`. **Non lancé** : le vitest entier, toute suite de rendu ; deux sondes courtes `lieu.mjs --vue` (41 s chacune) pour la planche avant/après.
+- **Non vérifié** : l'exactitude des hauteurs (même source que notre tableau Haussmann) ; `docs/domaines/decor.md`, `tests.md` et `jeu.md` lus par sections seulement.
+- **Reste** : B929, dessiner la corniche à la hauteur mesurée, avec le vrai nombre d'étages, au lieu d'étages fixes de 3,1 m.

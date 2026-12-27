@@ -81,7 +81,7 @@ class Brouillon:
             d['batiments'] = [b for b in d['batiments'] if len(b.get('s', ())) < 3 or abs(aire_s(b['s'])) > 60 or not any(PLN.dans_boite(a, *b['s'][0]) for a in st['aire'])]
             for x, y, n in st.get('etages', []):
                 for b in d['batiments']:
-                    if len(b.get('s', ())) > 2 and dedans(b['s'], x, y): b['building:levels'] = n
+                    if len(b.get('s', ())) > 2 and dedans(b['s'], x, y): b['building:levels'] = n; b.pop('egout', None)
         # T383 : `batis` [x0, y0, x1, y1, étages], des immeubles que le relevé n'a pas (raccord à un lieu voisin dessiné autrement que lui)
         d = {**d, 'batiments': d.get('batiments', []) + [{'s': [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], 'building:levels': n} for x0, y0, x1, y1, n in st.get('batis', [])]}
         self.p = p = PLN.Plan(d, cadre, self.s, self.genre, hub=[] if self.rl else PLN.HUB)
@@ -177,8 +177,9 @@ class Brouillon:
 
     # --------------------------------------------------------------- immeubles
     def etages(self, q):
-        """Étages d'un immeuble : l'étiquette du relevé, sinon le plus haut volume de la Ville posé dedans, sinon le style."""
+        """Étages d'un immeuble : l'égout mesuré (T633, `releve.opencities`), sinon l'étiquette du relevé, sinon le plus haut volume de la Ville posé dedans, sinon le style."""
         p, b = self.p.immeubles[q]
+        if b.get('egout'): return max(1, round((b['egout'] - A.RDC) / A.ETAGE) + 1)
         if b.get('building:levels'): return int(float(b['building:levels']))
         if b.get('height'): return max(1, round((float(str(b['height']).split()[0]) - A.RDC) / A.ETAGE) + 1)
         v = [w['metres'] for w in self.d.get('ville', {}).get('volumes', []) if w.get('m2', 0) > 40 and dedans(p, *w['p'])]
@@ -478,7 +479,7 @@ class Brouillon:
         SR.caniveaux(Fe, self.aretes)
         if self.st.get('couvert'): self.user_sol(Fe, ch)
         for m in self.murs_sol: SR.pied(Fe, *m)
-        herbe = L(p.herbe); raies = 1 + self.st.get('tonte', 0.05) * np.sign(np.sin((Fe.x * self.s['ny'] + Fe.y * self.s['nx']) * math.pi / 1.6)); q = gris(herbe, 1.0)
+        herbe = L(p.herbe); raies = 1 + self.st.get('tonte', 0.05) * np.sign(np.sin((Fe.x * self.s['ny'] + Fe.y * self.s['nx']) * math.pi / 1.6)); q = gris(herbe, self.st.get('bord_herbe', 1.0))
         Fe.rgb += (np.asarray(self.st.get('herbe', HERBE), float)[None, None, :] * raies[..., None] - Fe.rgb) * q[..., None]; Fe.masque[herbe] = (0, 0, 255, 0)
         if not rue_:
             pl = np.clip(q + gris(L(p.bati | p.eau), 1.0), 0, 1); Fe.peindre(np.clip(gris(pl, 2.2) * 2.2, 0, 1) * (1 - pl) * sable, (158, 146, 120), 0.45)
