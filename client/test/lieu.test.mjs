@@ -16,7 +16,7 @@ describe('lieux', () => {
   });
 });
 
-const K = lieux.get('royale'), R = resultats.get('royale'), J = lieux.get('tuileries');
+const K = lieux.get('royale'), R = resultats.get('royale'), M = lieux.get('madeleine'), J = lieux.get('tuileries');
 /** La règle `id` sur une copie de `k`, jugée aux exceptions connues : elle doit échouer. */
 function echoue(k, id, nom = k.cat.nom) {
   const r = juger(nom, controler(k, [id.startsWith('camera') ? 'camera' : id.startsWith('vie') ? 'vie' : id]), EXCEPTIONS)[id];
@@ -35,6 +35,12 @@ function vide(k, x0, y0, r = 2) {
   const { G, g, d } = k;
   for (let y = y0; ; y += 1) for (let x = x0 - 8; x <= x0 + 8; x += 0.5) { let libre = g[G.c(x, y)] === 2; G.autour(x, y, r, c => { if (d[c]) libre = false; }); if (libre) return [x, y]; }
 }
+/** Copie dont les murs dessinés entre `x0` et `x1` sont écartés de l'axe de `d` m. */
+const ecarter = (k, x0, x1, d) => paquet(k, { mailles: k.paquet.mailles.map(m => { const a = Float32Array.from(m.att.position.a); for (let i = 0; i < a.length; i += 3) if (a[i] > x0 && a[i] < x1) a[i + 2] += Math.sign(a[i + 2]) * d; return { ...m, att: { ...m.att, position: { ...m.att.position, a } } }; }) });
+it('T505 : l\'exception de `carrousel` sur le Louvre lointain ne couvre pas l\'arc', () => {
+  const k = lieux.get('carrousel'), seul = q => juger('carrousel', controler(q, ['raccord']), EXCEPTIONS).raccord;
+  expect(seul(k).connu).toBeTruthy(); expect(seul(ecarter(k, 930, 990, 3)).ok).toBe(false);
+});
 
 describe('chaque règle échoue sur une copie abîmée', () => {
   it('marche : dessin ôté, solides ôtés, enclos, solide sans dessin, eau sans bord, porte barrée', () => {
@@ -49,10 +55,13 @@ describe('chaque règle échoue sur une copie abîmée', () => {
   });
   it('budgets : poids, triangles, appels, textures, attributs', () => {
     echoue({ ...K, d: K.d, cat: { ...K.cat, octetsMax: 1000 } }, 'budget-octets');
+    // un lieu ne s'accorde pas plus que la limite commune, ni sur le fichier ni sur ce qui se télécharge
+    echoue({ ...paquet(K, { octets: 2_097_153 }), cat: { ...K.cat, octetsMax: 3_000_000 } }, 'budget-octets');
+    echoue(paquet(K, { gzip: 1_600_001 }), 'budget-octets');
     const m = K.paquet.mailles.find(q => q.mat === 'vcFlat');
     echoue(paquet(K, { mailles: [...K.paquet.mailles, { ...m, tri: 60_000 }] }), 'budget-triangles');
     echoue(paquet(K, { mailles: [...K.paquet.mailles, ...Array(20).fill({ ...m, tri: 0 })] }), 'budget-appels');
-    echoue(paquet(K, { gpu: K.paquet.gpu * 1.1 }), 'budget-textures');
+    echoue(paquet(K, { gpu: 24 * 1048576 + 1 }), 'budget-textures');
     const { color, ...att } = m.att; expect(color).toBeTruthy();
     echoue(paquet(K, { mailles: [{ ...m, att }] }), 'budget-materiaux');
   });
@@ -75,12 +84,13 @@ describe('chaque règle échoue sur une copie abîmée', () => {
     const pres = l => l.filter(q => q.y < 260), monde = m => ({ ...K, d: K.d, monde: { ...K.monde, ...m } });
     echoue(monde({ peuple: { ...K.monde.peuple, liste: pres(K.monde.peuple.liste) } }), 'vie-gens');
     echoue(monde({ garees: pres(K.monde.garees) }), 'vie-autos');
-    echoue(monde({ sieges: pres(K.monde.sieges.concat({ x: 0, y: 200 })) }), 'vie-sieges');
+    // les bancs et les terrasses sont sur la place de la Madeleine depuis T556
+    echoue({ ...M, d: M.d, monde: { ...M.monde, sieges: M.monde.sieges.filter(q => q.y < 540) } }, 'vie-sieges');
     const q = K.monde.peuple.liste[0];
     echoue(monde({ solidesPaquet: [...K.monde.solidesPaquet, boite(q.x, q.y, 0.5, 0.5)] }), 'vie-solides');
   });
   it('toutes les règles ont leur copie abîmée', () => {
     const essayees = ['marche-mur-invisible', 'marche-corps', 'marche-genou', 'marche-poches', 'solide-sans-dessin', 'marche-eau', 'porte', 'budget-octets', 'budget-triangles', 'budget-appels', 'budget-textures', 'budget-materiaux', 'raccord', 'catalogue', 'camera-pres', 'camera-derriere', 'camera-coupe', 'camera-masse', 'vie-gens', 'vie-autos', 'vie-sieges', 'vie-solides'];
-    expect(Object.keys(R).sort()).toEqual(essayees.sort());
+    expect(Object.keys({ ...R, ...resultats.get('madeleine') }).sort()).toEqual(essayees.sort());
   });
 });

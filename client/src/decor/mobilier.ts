@@ -117,8 +117,9 @@ export function mobilierFixe(d: Decor): void {
   // dessiné en tête des transparents : le couvercle invisible des trémies doit précéder les flaques de la nuit et les taches d'ombre
   { const images = add(imagesMobilier(), materiauImages()); images.name = 't321-affiches'; images.renderOrder = -1; }
   const ch = chantiers(); scene.add(ch.mesh, ch.gabarit); fenetrer(ch.mesh);   // couches temporaires (T16 D-6) et lisses des barrières levantes de la rue Royale (T33a) : un draw call
-  // T271 : à l'est l'herbe s'arrête avant le grand bassin des Tuileries, dont le reflet est dessous
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const l = sx > 0 ? 90 : 150; d.fondre('aplats', add(new THREE.PlaneGeometry(l, 170).rotateX(-Math.PI / 2), lam(0x6f7d52), sx * (WORLD.halfW + 9 + l / 2), -0.02, sz * 106)); }
+  // T271 : à l'est l'herbe s'arrête avant le grand bassin des Tuileries, dont le reflet est dessous ; T504 : et, côté Seine, en deçà du
+  // parapet du quai (y = -182), qu'elle dépassait au-dessus de l'eau
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const l = sx > 0 ? 90 : 150, L = sx > 0 && sz > 0 ? 160 : 170; d.fondre('aplats', add(new THREE.PlaneGeometry(l, L).rotateX(-Math.PI / 2), lam(0x6f7d52), sx * (WORLD.halfW + 9 + l / 2), -0.02, sz * (21 + L / 2))); }
   d.maj.push(ch.update);
 }
 

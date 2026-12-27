@@ -1,5 +1,6 @@
 // T387 : la gare et l'hôtel du lieu `havre`, sur le paquet livré. Les règles communes sont dans `lieu.test.mjs`.
 import { expect, it } from 'vitest';
+import { foot } from '../src/tuning';
 import { charger, preparer } from './lieu/index.mjs';
 
 const { cat, paquet } = await charger('havre'), { G, g } = preparer(cat, paquet);
@@ -85,4 +86,18 @@ it('les deux œuvres sont à leur place : on en fait le tour à pied, on ne les 
     for (const m of paquet.mailles.filter(m => !m.modele)) { const p = m.att.position.a; for (const i of m.idx) if (Math.hypot(p[i * 3] - c[0], -p[i * 3 + 2] - c[1]) < 2.4 && p[i * 3 + 1] > 1.8) { n++; h = Math.max(h, p[i * 3 + 1]); } }
     expect(n / 3).toBeGreaterThan(200); expect(Math.abs(h - haut)).toBeLessThan(0.5);
   }
+});
+
+it('aucun toit d\'abri à la hauteur de la caméra à pied : elle entrerait dans son épaisseur (T557)', () => {
+  let toits = 0; const bas = [];
+  for (const m of paquet.mailles.filter(m => /^havre-mobilier/.test(m.nom))) {
+    const p = m.att.position.a, S = k => [p[3 * k], p[3 * k + 2], p[3 * k + 1]];
+    for (let i = 0; i < m.idx.length; i += 3) {
+      const [a, b, c] = [0, 1, 2].map(k => S(m.idx[i + k])), aire = Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / 2;
+      // les dalles des six abris : 4,6 m sur 1,6, deux triangles de 3,68 m² par face
+      if (Math.max(a[2], b[2], c[2]) - Math.min(a[2], b[2], c[2]) > 0.01 || Math.abs(aire - 3.68) > 0.05 || a[2] < 1.5 || a[2] > 4) continue;
+      toits++; if (Math.abs(a[2] - foot.camHeight) < 0.3) bas.push(a[2]);
+    }
+  }
+  expect(toits).toBe(24); expect(bas).toEqual([]);
 });

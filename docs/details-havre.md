@@ -19,7 +19,7 @@ Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, bud
 | s 28–42 | 14 | téléphonie | Orange | Mandarine | noir `#0b0c09`, carré orange `#974b39` à l'ombre (chez nous un quartier de mandarine), nom en lettres orange | téléphones | E | photo 10/26 |
 | s 42–80 | 38 | lycée | Lycée | (aucun nom) | mur de pierre à grilles | aucune | — | photo 10/26 |
 | s 82–100 | 18 | bazar, entrée du passage | Flying Tiger Copenhagen | Le Lynx Volant | menuiserie noire et blanche, minuscules noires | décor en papier, piles colorées | P | photo 10/26 |
-| s 100–108 | 8 | beignets | Krispy Kreme | Krispy Crumb | pierre, grande glace vert sombre, beignets géants | beignets roses et chocolat | P | photo 10/26 |
+| s 100–108 | 8 | beignets | Krispy Kreme | Croquignole | pierre, grande glace vert sombre, beignets géants | beignets roses et chocolat | P | photo 10/26 |
 | s 108–124 | 16 | angle | Fnac | Frénac | pierre, bandeau noir à minuscules blanches | livres, casques | P | photo 07/25, 10/26 |
 | **Rue Saint-Lazare, sud** | | | | | | | | |
 | x 24–45 | 21 | culture | Fnac | Frénac | même enseigne, marquises de verre | livres, casques | E | photo 07/25 |

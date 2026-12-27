@@ -10,11 +10,13 @@ import brouillon as B
 import facades as FC
 import facade_gare as FG
 import gare as GA
+import grand_magasin as GM
 import oeuvres as OE
 import plan_lieu as PLN
 import sol_lieu as SL
 import vitrage as VT
 import volumes as VO
+from boutiques import PORTES
 from mobilier_rue import rue
 from repere import Repere, RepereLieu, aire_s, bandes, dedans, oreilles
 from sol_jardin import sol_perce
@@ -81,7 +83,8 @@ class Croisee(B.Brouillon):
         """Îlot rectangulaire [x, y, demi-longueur, demi-profondeur, degrés], aux façades de l'atlas sur ses quatre côtés."""
         x, y, a, b, rot = v['ilot']; R = Repere(None, x, y, math.radians(rot)); c = [R.p(*q) for q in ((-a, -b), (a, -b), (a, b), (-a, b))]; h = FC.haut_maison(v['etages']); self.masse(c, h + 2)
         for i, (p, q) in enumerate(zip(c, c[1:] + c[:1])):
-            L = math.dist(p, q); t = ((q[0] - p[0]) / L, (q[1] - p[1]) / L); n = (t[1], -t[0]); self.murs_sol.append((*p, *q, *n)); self.perces.add(self.murs_sol[-1]); r = math.atan2(t[1], t[0]); FG.hotel(self.FA, (FG.Rasant if i == 0 else Repere)(self.FA.P, *p, r), L, h, 40 + i, b)
+            L = math.dist(p, q); t = ((q[0] - p[0]) / L, (q[1] - p[1]) / L); n = (t[1], -t[0]); self.murs_sol.append((*p, *q, *n)); self.perces.add(self.murs_sol[-1]); r = math.atan2(t[1], t[0]); R = (FG.Rasant if i == 0 else Repere)(self.FA.P, *p, r); FG.hotel(self.FA, R, L, h, 40 + i, b)
+            if i == 0 and 'arcades' in v: self.BO.arcades(p, q, R.nor(0, -1), max(3, round(L / 4.6)), v['arcades'])      # T557
 
     def v_bas(self, v):
         """Front bas le long de `front` [x0, y0, x1, y1], la rue à sa droite."""
@@ -89,10 +92,12 @@ class Croisee(B.Brouillon):
 
     def v_passage(self, v):
         """Immeuble ordinaire dont la travée `arche` [x0, y0, x1, y1] ouvre sur un passage couvert ; ses autres fronts dans `fronts`."""
-        a, b = v['arche'][:2], v['arche'][2:]; h = FC.haut_maison(v['etages']); R = GA.front(self.FA.P, a, b); L = math.dist(a, b); FG.bouche_passage(self.FA, R, L, h); self.pieds(R, [(0, 0, L / 2 - 2.7, 0), (L / 2 + 2.7, 0, L, 0)])   # on entre sous l'arche : pas de fond derrière elle
+        a, b = v['arche'][:2], v['arche'][2:]; h = FC.haut_maison(v['etages']); R = GA.front(self.FA.P, a, b); L = math.dist(a, b); FG.bouche_passage(self.FA, R, L, h); self.BO.entree(R, L, 7.0); self.pieds(R, [(0, 0, L / 2 - 2.7, 0), (L / 2 + 2.7, 0, L, 0)])
+        self.murs_sol.append((*R.p(0, PORTES), *R.p(L, PORTES), *R.v(0, -1)))      # T571 : ses portes de verre ferment l'aire (sans ce mur, des potelets devant elles)
         self.masse(v['masse'], h)
         for i, (x0, y0, x1, y1) in enumerate(v['fronts']):
-            l = math.dist((x0, y0), (x1, y1)); n = ((y1 - y0) / l, -(x1 - x0) / l); m = [(0.0, l, h, i % 3)]; self.FA.front(x0, y0, x1, y1, *n, [(0.0, l, h, v['etages'] - 1, 'hrl'[i % 3], i % 3)], 8.0, 50 + i); self.murs_sol.append((x0, y0, x1, y1, *n)); self.rangees.append((x0, y0, x1, y1, *n, 50 + i, m, 8.0))
+            l = math.dist((x0, y0), (x1, y1)); n = ((y1 - y0) / l, -(x1 - x0) / l); m = [(0.0, l, h, i % 3)]; self.FA.vitrines = self.BO.sur(x0, y0, x1, y1, *n); self.FA.front(x0, y0, x1, y1, *n, [(0.0, l, h, v['etages'] - 1, 'hrl'[i % 3], i % 3)], 8.0, 50 + i); self.murs_sol.append((x0, y0, x1, y1, *n)); self.rangees.append((x0, y0, x1, y1, *n, 50 + i, m, 8.0))
+            if self.FA.vitrines: self.BO.poser((x0, y0, x1, y1, *n), self.FA.vides, self.FA.mur_nu); self.profonds.append(self.murs_sol[-1])      # T557
 
     # --------------------------------------------------------------- ce qui ferme, ce qui est garé
     def _bacs(self, a, b, n):
@@ -133,7 +138,6 @@ class Croisee(B.Brouillon):
 
     def remettre(self, mailles, copies):
         super().remettre(mailles, copies); [(e['m'].a.pop('normal'), e['m'].attrs.pop('normal')) for e in mailles if e['mat'] == 'z-verre']      # les nappes de la place n'ont pas de normales
-        [self.rl.maille(e['m']) for e in mailles if e['nom'].startswith('du-voisin-')]
 
     def _place(self, q, cible=None): return Repere(cible or self.F, q['x'], q['y'], math.radians(q.get('cap', 0.0)), self.solide)
 
@@ -153,7 +157,7 @@ class Croisee(B.Brouillon):
 
     def p_edicule(self, q): GA.edicule(self._place(q, self.V), q['hw'], q['hh'], q['haut'], self.FA.VT.claire); self.prendre(q['x'], q['y'], max(q['hw'], q['hh']) + 1); self.ombre(q['x'], q['y'], q['hw'], q['hh'], q['haut'], 0.6)
 
-    def p_abri(self, q): GA.abri(self._place(q)); self.prendre(q['x'], q['y'], 2.4); self.ombre(q['x'], q['y'], 2.0, 0.8, 2.4, 0.5)
+    def p_abri(self, q): GA.abri(self._place(q), lambda P: self.BO.E[1].verre.face(P, (0, 0, 1), uv=[(0.01, 0.51), (0.99, 0.51), (0.99, 0.99), (0.01, 0.99)])); self.prendre(q['x'], q['y'], 2.4); self.ombre(q['x'], q['y'], 2.0, 0.8, 2.4, 0.5)
 
     def p_autocar(self, q): GA.autocar(self._place(q)); self.ombre(q['x'], q['y'], 3.0, 1.5, 2.8, 0.7)
 
@@ -180,5 +184,9 @@ class Croisee(B.Brouillon):
         for ext, trous in p.contours(~p.chaussee, 0.4, 6.0): SL.dalles(sol, Fe, [PLN.ponter(ext, trous)], oreilles)
         uv = Fe.uv(*next((x, y) for x, y in ((p.X[i], p.Y[j]) for j in range(40, p.h, 37) for i in range(40, p.l, 37)) if p.lire(p.jouable & ~p.chaussee, x, y)))
         for m in self.murs_sol:
-            if tuple(m) not in self.perces: self.FA.fonds(sol, uv, *m)
+            if tuple(m) in self.perces: continue
+            x0, y0, x1, y1, *n = m
+            if m in self.profonds:                                                     # T570 : derrière les vitrines, pas devant leur fond peint ; plus court aux deux bouts, sinon il coupe la boutique du pan coupé voisin
+                k = GM.FOND_VIT - 0.45; l = math.dist((x0, y0), (x1, y1)); u = min(k, max(0.0, l / 2 - 2.2)) / l; x0, y0, x1, y1 = x0 + (x1 - x0) * u - n[0] * k, y0 + (y1 - y0) * u - n[1] * k, x1 - (x1 - x0) * u - n[0] * k, y1 - (y1 - y0) * u - n[1] * k
+            self.FA.fonds(sol, uv, x0, y0, x1, y1, *n)
         return sol

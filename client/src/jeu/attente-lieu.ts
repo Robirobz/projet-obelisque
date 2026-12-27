@@ -1,12 +1,14 @@
 // T531 : ce que coûtera l'unité `lieu` du chargement (la zone du dernier lieu joué, rouverte derrière l'écran, T481) : calcul pur.
-import { NIVEAU, PARENT, porteEnVue, rangEn, ZONES } from '@shared/zones';
+import { porteEnVue, PORTES, rangEn, ZONES } from '@shared/zones';
 
 /** Où le dernier lieu joué est retenu (souvenir.ts). */
 export const CLE_LIEU = 'obelisque.lieu';
-/** Zones à rouvrir pour jouer en (x, y) : la sienne, puis sa parente si sa porte se voit de là. Vide : sur la place. */
+/** Zones à rouvrir pour jouer en (x, y) : la sienne, puis sa parente (ou une zone liée, T500) si leur porte se voit de là. Vide : sur la place. */
 export function zonesDuLieu(x: number, y: number): number[] {
   const k = rangEn(x, y, -1); if (k < 0) return [];
-  return NIVEAU[k] > 1 && porteEnVue(x, y, ZONES[k]) ? [k, PARENT[k]] : [k];
+  // la première de ses portes, celle de la parente d'abord, puis les liens
+  const d = PORTES.find((q, i) => q.a >= 0 && (i === k || (i >= ZONES.length && (q.a === k || q.b === k))) && porteEnVue(x, y, q));
+  return !d ? [k] : [k, d.a === k ? d.b : d.a];
 }
 /** Au plus, en tout (jeu/zones.ts). */
 export const LIEU_MAX_MS = 15000;

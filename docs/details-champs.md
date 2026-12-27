@@ -14,7 +14,7 @@ Entrée de la fiche `champs`. Repère du jeu : mètres, origine à l'obélisque,
 | Quoi | Où [R] | Dessin |
 |---|---|---|
 | **Petit Palais** (1900) | façade de (-450,2 ; -214,1) à (-494,3 ; -101,9), 120,6 m | porche en arc, grille dorée, 14 marches, deux ailes de 7 travées, deux pavillons d'angle [E] |
-| **Grand Palais** (1900) | façade de (-591,1 ; -92,7) à (-516,8 ; -282,7), 204 m ; 87 m en face | porche à trois arches, deux ailes de 10 travées, frise de mosaïque, nef de verre, dôme [E] |
+| **Grand Palais** (1900) | façade de (-591,1 ; -92,7) à (-516,8 ; -282,7), 204 m ; 87 m en face | porche droit : trois baies entre colonnes jumelées, deux massifs coiffés de groupes sculptés, deux ailes à colonnade, frise de mosaïque, quadriges aux angles, nef de verre, dôme [photos Panoramax, T562] |
 | Théâtre dans les jardins | x -380 à -314, y 98 à 125 | pavillon de la bibliothèque |
 | Salle au bord de la place | x -285 à -222, y 101 à 126 | pavillon de la bibliothèque |
 | Pavillon de 1896 | x -518 à -492, y 52 à 70 | volume percé de baies |
@@ -26,8 +26,8 @@ Entrée de la fiche `champs`. Repère du jeu : mètres, origine à l'obélisque,
 
 ## Écarts voulus avec Paris
 
-- **La berge du jeu est droite** (y -182) ; la vraie part en biais vers le sud-ouest. Le sud des deux palais passe donc la berge : un quai de pierre les porte, et le jeu s'arrête à y -176.
-- **Le pont à pylônes dorés** est ramené à x -509 (il était à -420, dans le Petit Palais) : c'est là que l'avenue Winston-Churchill touche la berge du jeu.
-- **Aucune personne reconnaissable** : les deux statues d'hommes d'État de la place Clemenceau ne sont pas dessinées ; les socles des jardins portent les figures antiques de la bibliothèque. Aucun nom de théâtre ni de restaurant.
+- **La berge du jeu est droite** (y -182) ; la vraie part en biais vers le sud-ouest. Le sud des deux palais passe donc la berge : un quai de pierre les porte, et le jeu s'arrête à y -176, sauf devant le Grand Palais : un parvis de 12,6 m de large suit sa façade jusqu'à y -222 (T572), au pied de toutes ses marches. On ne monte pas les marches : le monde est plat.
+- **Le pont à pylônes dorés** part de x -509, là où l'avenue Winston-Churchill touche la berge du jeu, et file vers les Invalides dans l'axe de l'avenue. Sa culée de pierre avance de 75 m sur la Seine (T562) : la berge du jeu passe trop au nord, et des pylônes posés à son bord se dressaient devant les porches.
+- **Deux statues d'hommes d'État** place Clemenceau (T562) : Clemenceau d'après photo (bronze de 1932, domaine public) ; de Gaulle dessiné par nous, sans copier le bronze (sculpteur mort en 2020). Les socles des jardins portent les figures antiques de la bibliothèque. Aucun nom de théâtre ni de restaurant.
 
 Sources : © les contributeurs d'OpenStreetMap (ODbL) ; © Ville de Paris, opendata.paris.fr (ODbL).

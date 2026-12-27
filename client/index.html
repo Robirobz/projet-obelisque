@@ -41,6 +41,13 @@
 <meta name="theme-color" content="#f0c998">
 <!-- T280 : pas d’icône à part ; sans cette ligne le navigateur demande /favicon.ico (404 à chaque chargement) -->
 <link rel="icon" href="data:,">
+<!-- Crédits : https://github.com/guillim/projet-obelisque#crédits (README). Silhouettes des promeneurs et des foules tirées des modèles Microsoft Rocketbox :
+MIT License
+Copyright (c) 2020 Microsoft
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+-->
 <style>
 :root{--verre:rgba(20,16,26,.56);--fil:rgba(255,255,255,.26);--stone:#f4e7cc;--ink:#2a2233;--gold:#e9b548;--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px)}
 html,body{margin:0;height:100%;overflow:hidden;background:#f0c998;color:var(--ink);font:600 15px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
@@ -641,11 +648,6 @@ body.debug #stats{display:block}
 #start .step{display:none;flex-direction:column;align-items:center;gap:10px;width:100%}
 #start[data-step=accueil] #sAccueil,#start[data-step=pseudo] #sPseudo,#start[data-step=lien] #sLien{display:flex}
 #start .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-#credits summary{position:relative;z-index:2;list-style:none;min-height:36px;line-height:36px;padding:0 18px;font-size:14px;text-decoration:underline;cursor:pointer;touch-action:manipulation}
-#credits summary::-webkit-details-marker{display:none}
-#credits>div{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:calc(6px + var(--st)) calc(20px + var(--sr)) calc(44px + var(--sb)) calc(20px + var(--sl));background:#f6dfb8;font-size:11px;line-height:1.25;text-align:left;overflow:auto;touch-action:pan-y}
-#credits p{margin:0}
-#credits[open] summary{position:absolute;z-index:2;bottom:calc(6px + var(--sb));left:50%;transform:translateX(-50%)}
 #start button{font-family:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #start .big{min-width:280px;min-height:128px;padding:8px 22px;border-radius:24px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-size:29px;font-weight:700;letter-spacing:1px}
 #start .big small{display:block;font-size:15px;margin-top:4px;font-weight:500;letter-spacing:0;opacity:.8}
@@ -666,12 +668,10 @@ body.debug #stats{display:block}
 #start .back{min-height:44px;padding:0 18px;border:0;background:transparent;color:var(--ink);font-size:15px;font-weight:600;text-decoration:underline}
 #start #solo{display:none}
 #start.echec #solo,#start.attente #solo{display:block}
-#start .tag{font-size:11px;opacity:.65;max-width:700px}
 #start #pseudo::placeholder{color:var(--ink);opacity:.45;font-weight:500}
 #start[data-step=pseudo]{justify-content:flex-start;gap:6px;padding-top:calc(6px + var(--st))}
 #start[data-step=pseudo] h1{display:none}
 #start[data-step=pseudo] .step{gap:6px}
-#start[data-step=pseudo] .tag{margin-top:auto}
 @media (max-height:350px){#speed{font-size:17px;padding:2px 11px}}
 @media (max-height:350px),(max-width:700px){
 #start{gap:6px;padding-top:calc(6px + var(--st));padding-bottom:calc(5px + var(--sb))}
@@ -683,7 +683,6 @@ body.debug #stats{display:block}
 #start .row .big{min-width:120px}
 #start #pseudo{width:200px}
 #start .lab{font-size:13px}
-#start .tag{font-size:10px}
 }
 /* Plus petit écran en paysage (568 pt) : le chrono et la ligne du chat partagent la même rangée, elle se serre (T85) */
 @media (max-width:600px){
@@ -702,14 +701,6 @@ body.debug #stats{display:block}
       <button class="big" id="go">JOUER<small>seul, tout de suite</small></button>
       <button class="big alt" id="connect" disabled>SE CONNECTER<small>bientôt disponible</small></button>
     </div>
-    <details id="credits"><summary>Crédits</summary><div lang="en">
-      <p lang="fr">Silhouettes des promeneurs et des foules tirées des modèles Microsoft Rocketbox :</p>
-      <p>MIT License</p>
-      <p>Copyright (c) 2020 Microsoft</p>
-      <p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
-      <p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
-      <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
-    </div></details>
   </div>
   <div class="step" id="sPseudo">
     <label class="lab" for="pseudo">Tape ton pseudo (ou garde celui proposé) : les autres joueurs le verront</label>
@@ -728,7 +719,6 @@ body.debug #stats{display:block}
       <button class="big alt" id="annuler">RETOUR</button>
     </div>
   </div>
-  <div class="tag">Remerciements : Guillaume Lancrenon · plan de la place : © les contributeurs d'OpenStreetMap ; passages piétons, mobilier et arbres : Ville de Paris, opendata.paris.fr (licence ODbL) ; hauteurs d'immeubles : IGN, BD TOPO (Licence Ouverte 2.0) ; personnages proches et foules : Microsoft Rocketbox, © 2020 Microsoft (licence MIT, texte dans tex/LICENCE-Rocketbox-MIT.txt) ; enseignes inventées, sans lien avec des marques existantes</div>
 </div>
 <div id="rotate" class="overlay"><span>⟳</span>Tourne ton téléphone en paysage</div>
 

@@ -98,9 +98,9 @@ export function step(): void {
   stepZones(mode === 'car' ? cars[driving].s : walker, nowMs / 1000, zoneOccupee);   // T190 : cycle des zones (avant les lisses : il tient leur levée)
   stepClosures(ai, DT);   // barrières levantes de la rue Royale (T33a) : levées par les seules voitures automatiques en circulation
   stepGarees(driving);
-  pasTrotts();
-  stepEpaves();
   const meS = mode === 'car' ? cars[driving].s : walker;
+  pasTrotts(meS);
+  stepEpaves();
   for (let i = 0; i < AI_N; i++) if (ai[i].blocked > 2.2 && nowMs > honkAt[i]) {   // une voiture bloquée s'impatiente
     honkAt[i] = nowMs + 3500 + i * 150; honk(Math.max(0, 1 - hypot(ai[i].st.x - meS.x, ai[i].st.y - meS.y) / 60), 0.9 + (i % 5) * 0.06);
   }

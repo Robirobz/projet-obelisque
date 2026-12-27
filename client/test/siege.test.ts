@@ -1,7 +1,7 @@
 // S'asseoir et monter sur les bancs (T301, shared/siege.ts) : places tirées des paquets, approche, relever, dossier infranchissable.
 import { describe, expect, it } from 'vitest';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
-import { asseoirSur, ASSISE_Z, FY_ASSIS, makeSit, pasSit, lignesDe, placesDe, poidsAssis, reculAssis, S_ASSIS, S_RIEN, S_VERS, siegeDe, siegePris, siegesDe, voieLibre, type Assise, type Ordre, type Siege } from '@shared/siege';
+import { asseoirSur, ASSISE_Z, FY_ASSIS, makeSit, pasSit, lignesDe, placesDe, poidsAssis, PORTEE_SIEGE, reculAssis, S_ASSIS, S_RIEN, S_VERS, siegeDe, siegePris, siegesDe, voieLibre, type Assise, type Ordre, type Siege } from '@shared/siege';
 import { libreAuSol, makeGrimpe, stepEscalade, stepPied, type Entour, type Pied } from '@shared/escalade';
 import { makeBody, type Ped } from '@shared/peds';
 import { staggerPed } from '@shared/punch';
@@ -26,7 +26,7 @@ const sur = (s: Siege, o: SolidShape) => o.kind === 'box' && Math.abs(s.x - o.x)
 const front = (s: Siege, d: number) => [s.x + det.cos(s.h) * d, s.y + det.sin(s.h) * d] as const;
 
 describe('places assises des paquets', () => {
-  it.each([['tuileries', 60], ['royale', 40]] as const)('%s : sur un banc ou une chaise, debout devant sur un sol libre', async (nom, mini) => {
+  it.each([['tuileries', 60], ['madeleine', 40]] as const)('%s : sur un banc ou une chaise, debout devant sur un sol libre', async (nom, mini) => {
     await dans(nom, (s, solides) => {
       expect(s.length).toBeGreaterThan(mini);
       expect(s.filter(q => solides.some(o => banc(o) && sur(q, o))).length).toBeGreaterThan(20);
@@ -48,7 +48,7 @@ describe('places assises des paquets', () => {
     expect(pierre).toBeGreaterThan(20); expect(l.filter(q => !q.dossier).length).toBe(pierre);
   });
   it('un banc long a des places des deux côtés', async () => {
-    await dans('royale', s => {
+    await dans('madeleine', s => {
       expect(s.filter(q => Math.cos(q.h) > 0.9).length).toBeGreaterThan(10); expect(s.filter(q => Math.cos(q.h) < -0.9).length).toBeGreaterThan(10);
     });
   });
@@ -85,7 +85,7 @@ describe('s’asseoir', () => {
     for (let u = 0; u <= 1.0001; u += 0.01) expect(0.75 * (1 - reculAssis(u)) + 0.42 * poidsAssis(u), `u=${u}`).toBeGreaterThanOrEqual(0.4);
     expect(reculAssis(1)).toBe(1); expect(poidsAssis(1)).toBe(1);
   });
-  it.each(['tuileries', 'royale'] as const)('%s : on marche devant le siège, on se tourne, on s’assoit ; le stick fait se lever', async nom => {
+  it.each(['tuileries', 'madeleine'] as const)('%s : on marche devant le siège, on se tourne, on s’assoit ; le stick fait se lever', async nom => {
     await dans(nom, s => {
       const q = libre(s), [x, y] = front(q, 2.2), p = makeBody(makeWalker(x + 0.4, y + 0.3, q.h + Math.PI)), a = makeSit();
       asseoirSur(a, q);
@@ -104,6 +104,21 @@ describe('s’asseoir', () => {
       jouer(p, a, () => [det.cos(q.h), det.sin(q.h)], 1.6);
       expect(a.etat).toBe(S_RIEN); expect(a.u).toBe(0);
       expect((p.st.x - x0) * det.cos(q.h) + (p.st.y - y0) * det.sin(q.h)).toBeGreaterThan(0.5);
+    });
+  });
+  // T505 : les blocs de pierre de la cour Carrée (« banc-pierre ») ne donnaient aucune place
+  it.each([['carree', 12], ['carrousel', 40]] as const)('%s : chacun des %i bancs s’offre à qui l’aborde de devant, et on s’y assoit', async (nom, n) => {
+    await dans(nom, (s, solides) => {
+      const bancs = solides.filter(banc); expect(bancs.length).toBe(n);
+      for (const o of bancs) {
+        const ici = `${o.x}, ${o.y}`, places = s.filter(q => sur(q, o)); expect(places.length, ici).toBeGreaterThan(0);
+        const m = places[places.length >> 1], [x, y] = front(m, 1.5);
+        // la règle du bouton (`siegeOffert`, jeu/siege.ts) : la place à portée la plus proche, devant libre, chemin libre
+        const d = (r: Siege) => det.hypot(r.dx - x, r.dy - y), q = s.filter(r => d(r) < PORTEE_SIEGE && libreAuSol(r.dx, r.dy, vide) && voieLibre(r, x, y)).sort((r, v) => d(r) - d(v))[0];
+        expect(q && sur(q, o), ici).toBe(true);
+        const p = makeBody(makeWalker(x, y, m.h + Math.PI)), a = makeSit(); asseoirSur(a, q); jouer(p, a, () => [0, 0], 4);
+        expect(a.etat, ici).toBe(S_ASSIS); expect(det.hypot(p.st.x - q.dx, p.st.y - q.dy), ici).toBeLessThan(0.02);
+      }
     });
   });
   it('frappé assis, il quitte le siège en 0,25 s au plus et titube comme un autre', async () => {
@@ -156,7 +171,7 @@ describe('monter sur un banc', () => {
     return { p, zMax, saut };
   };
   const corps = (x: number, y: number, h: number) => makeBody(makeWalker(x, y, h));
-  it.each(['tuileries', 'royale'] as const)('%s : de face on monte sur l’assise, puis on en redescend', async nom => {
+  it.each(['tuileries', 'madeleine'] as const)('%s : de face on monte sur l’assise, puis on en redescend', async nom => {
     await dans(nom, (s, solides) => {
       const q = s.find(o => solides.some(b => banc(b) && sur(o, b)) && libreAuSol(...front(o, 1.6), vide) && voieLibre(o, ...front(o, 1.6)))!;
       const r = essaie(corps(...front(q, 1.6), q.h + Math.PI), -det.cos(q.h), -det.sin(q.h));

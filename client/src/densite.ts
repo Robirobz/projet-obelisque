@@ -6,7 +6,7 @@
 // Tout est généré ici : aucune marque.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { BALLOON_SPOTS, BINS, BUS_POLE_LIST, EDGE_LAMPS, lanePoint, laneS, LANES, MORRIS_COLS, PARKED, SHELTERS, surfaceAt, WORLD } from '@shared/world';
+import { BALLOON_SPOTS, BINS, BUS_POLE_LIST, EDGE_LAMPS, lanePoint, laneS, LANES, MORRIS_COLS, PARKED, SHELTERS, surfaceAt as solVrai, surfaceSansSorties as surfaceAt, WORLD } from '@shared/world';
 import { FLIGHT, type Flock, makeFlocks, type Mover, stepFlocks } from '@shared/pigeons';
 export { fleeBonus } from '@shared/pigeons';
 import { CROSSINGS, surPassage } from './marks';
@@ -30,7 +30,7 @@ export function tirerMouchetis(): [number, number, boolean, number, number, numb
   for (let i = 0; i < MOUCHETIS.groupes; i++) { const [ax, ay] = ARRETS[Math.floor(r() * ARRETS.length)], d = 0.3 + r() ** 2 * (MOUCHETIS.rayon - 0.3), an = r() * 2 * Math.PI;
     const x = ax + Math.cos(an) * d, y = ay + Math.sin(an) * d, sombre = r() < 0.8, a = sombre ? 0.22 + r() * 0.3 : 0.18 + r() * 0.2, w = 0.6 + r() * 0.5, h = 0.6 + r() * 0.5;
     if (Math.abs(x) < WORLD.halfW - 0.5 && Math.abs(y) < WORLD.halfH - 0.5 && surfaceAt(x, y) !== 'road') out.push([x, y, sombre, a, w, h]); }
-  return out;
+  return out.filter(([x, y]) => solVrai(x, y) !== 'road');   // T501 : tirés comme avant, sauf ceux tombés sur les sorties est
 }
 
 /** Peint l'usure de la chaussée et des dallages par-dessus la couleur du sol (toile W × H de scene.ts, nord en haut). */

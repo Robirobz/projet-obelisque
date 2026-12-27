@@ -19,11 +19,15 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  tests:
-    name: Vérifications (tsc, vitest, build)
+  # Les essais, en trois lots sur trois machines : d'un seul tenant ils dépassaient 20 min sur une machine lente (27 déc., 374 fichiers).
+  essais:
+    name: Essais (lot ${{ matrix.lot }})
     runs-on: ubuntu-latest
-    # garde-fou contre un blocage : 7 à 15 min le 25 déc. pour les mêmes essais, selon la machine prêtée
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        lot: [1, 2, 3]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v7
@@ -39,8 +43,8 @@ jobs:
       - name: Installer le client
         run: npm ci
         working-directory: client
-      - name: Vérifier
-        run: npm run check -- --fast --skip=docs
+      - name: Essais
+        run: npm run check -- --fast --only=vitest --lot=${{ matrix.lot }}/3
         working-directory: client
       - name: Montrer les journaux en cas d'échec
         if: failure()
@@ -51,6 +55,30 @@ jobs:
             tail -n 100 "$f"
             echo "::endgroup::"
           done
+
+  # Le contrôle exigé par la règle de main (son nom ne change pas). `always()` : sans lui, un lot rouge ferait sauter ce travail, et
+  # GitHub compte un contrôle sauté comme réussi. La première étape échoue donc si un seul lot n'est pas vert.
+  tests:
+    name: Vérifications (tsc, vitest, build)
+    needs: essais
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Les trois lots d'essais sont verts
+        run: test "${{ needs.essais.result }}" = success
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - name: Installer le client
+        run: npm ci
+        working-directory: client
+      - name: Vérifier les types et construire
+        run: npm run check -- --fast --skip=vitest,docs
+        working-directory: client
       # sur une PR aussi : un fichier de paquet ajouté ou renommé sans deploy/publication.mjs se voit avant la fusion
       - name: Contrôler les fichiers à publier
         run: node deploy/publication.mjs

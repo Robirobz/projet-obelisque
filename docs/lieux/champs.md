@@ -6,18 +6,18 @@ Cotes et sources : `docs/details-champs.md`. Première sortie à l'ouest de la p
 
 - **Constructeur** `champs` (`tools/lieux/commun/champs.py`) : le brouillon `boulevard`, plus les deux palais posés sur leur façade du relevé (`PALAIS`), le reste de leur tour (`_flancs`) et leur dedans en solides rentrés sous les murs en biais (`_emplir` : les boîtes de 2 m du brouillon dépassaient d'autant que le mur penche).
 - **Dessin des palais** : `palais.py`, en couleurs de sommet, sans texture ni programme : `mur` (baies cintrées à vraie embrasure), `colonne`, `entablement`, `balustrade`, `perron`, `dome`, `verriere`, puis `petit` et `grand`. Réutilisable pour tout palais à colonnade.
-- **Le lointain de l'ouest est découpé** (B716, moitié ouest) : maillage `champs-loin`, images `champs-massifs`, chaussée `champs-chaussee`, que le lieu remplace. L'ordre des tirages est gardé : le reste de la ville ne bouge pas. Trois appels de plus en regardant l'ouest, lieu fermé.
+- **Le lointain de l'ouest est découpé** (B716, moitié ouest) : maillage `champs-loin`, images `champs-massifs`, chaussée `champs-chaussee`, que le lieu remplace. L'ordre des tirages est gardé : le reste de la ville ne bouge pas. Deux appels de plus en regardant l'ouest, lieu fermé (trois avant `lieux-loin`, `decor.md`), et `champs-massifs` est écarté quand on lui tourne le dos.
 - **Le lointain ment moins** : des îlots haussmanniens bordaient l'avenue de x -446 à -770 ; le relevé y a des jardins. Ils sont tirés sans être dessinés, des massifs prennent leur place. Le pont doré est dans l'axe de l'avenue Winston-Churchill.
 - **Seine et quai gardés** : `voile` sans `t38-seine` ni `t111-quai` (l'avenue finit sur eux), par `style.main`.
 - **Feuille du sol au pas de 4 niveaux** sur 256 : 70 Ko de moins. Le même arrondi avant la mise en forme alourdissait le paquet (les teintes `sol-c` ne se compriment plus).
 - **Budgets** (`lieu.mjs`) : voir la dernière ligne ci-dessous. Au-dessus des 75 % conseillés à un premier paquet : ce premier jet contient déjà les palais, il n'est pas suivi d'une passe de monuments.
 - **Écorce des platanes** : `zones_royale_platanes.py` reprend celle du paquet `royale` quand le site de la photo est injoignable.
 - **Essai** : `client/test/champs.test.mjs` (aller et retour en voiture par la place Clemenceau et entre les palais, silhouettes, pont dans l'axe).
-- `proto` 7, `ZONES_PROTO` 7 : **un serveur pas redéployé laisse la sortie fermée en ligne** ; hors ligne elle s'ouvre. (6 est à `augustin`.)
+- `proto` 7 (`ZONES_PROTO` 8 depuis les lieux du Louvre) : **un serveur pas redéployé laisse la sortie fermée en ligne** ; hors ligne elle s'ouvre. (6 est à `augustin`.)
 
 **Mesures v1** : 1 920 360 octets (92 %), 36 appels sur 40, textures 17,0 Mio sur 24, 150 passants, 44 voitures garées.
 
-**Poids** : avec ce paquet (1,43 Mo en gzip), l'ensemble des paquets passe de 14,84 à 16,27 Mo téléchargeables, sous le plafond de 25 Mo (propriétaire, 26 déc.). Aucun joueur ne télécharge tout d'un coup : une zone ne se charge qu'à son approche. `augustin`, compté lui aussi, pèse 1,31 Mo.
+**Poids** : avec ce paquet (1,43 Mo en gzip sur les 1,6 permis à un lieu), plus de plafond commun à la carte (propriétaire, 26 déc.). Aucun joueur ne télécharge tout d'un coup : une zone ne se charge qu'à son approche. `augustin`, compté lui aussi, pèse 1,31 Mo.
 
 **Non vérifié** : iPhone, temps d'image. **À l'estime** : tout le décor des palais. **Reste** : sculptures des porches et quadriges, théâtre et restaurant d'après photos, l'avenue au-delà de x -606.
 
@@ -26,6 +26,48 @@ Cotes et sources : `docs/details-champs.md`. Première sortie à l'ouest de la p
 Liste : `tools/lieux/champs/notables.json`. **Reconnus en jeu** : Petit Palais, chevaux de Marly, Arc de triomphe au bout de l'axe.
 - **Grand Palais** : colonnade, mosaïque et nef de verre y sont ; le porche est faux (trois arches, alors que le vrai est droit, à colonnes, entre deux massifs à groupes sculptés).
 - **Pont doré** : pylônes nus à bloc jaune, sans figures ni candélabres ; ramenés à x -509, ils se dressent devant les porches vus d'en face.
-- **Absents** : théâtre Marigny (un front d'immeubles inexistant à sa place), grille du Coq, Clemenceau, de Gaulle, mémorial Jean Moulin. **Méconnaissables** : les quatre pavillons des jardins, les trois bassins sans vasque. Ordre : B864, puis B865.
-- **Œuvres encore protégées, au propriétaire de décider** : Bouquet of Tulips (-326 ; -161) et `Salon` (-170 ; -83), artistes vivants ; de Gaulle et le mémorial Jean Moulin, sculpteurs morts en 2020 et 2013.
+- **Absents** : théâtre Marigny (un front d'immeubles inexistant à sa place), grille du Coq, Clemenceau, de Gaulle, mémorial Jean Moulin. **Méconnaissables** : les quatre pavillons des jardins, les trois bassins sans vasque. Ordre : B864 (fait, T562), puis B865.
+- **Œuvres encore protégées** : Bouquet of Tulips et `Salon`, artistes vivants, dessinées sur accord du propriétaire (T575) ; de Gaulle et le mémorial Jean Moulin, sculpteurs morts en 2020 et 2013.
 - **Photos** : Panoramax, liens dans la liste. Wikimedia a refusé presque toutes les demandes (429) ; les traits donnés de mémoire portent une `note`.
+
+## T562, les notables dessinés (26 déc.)
+
+D'après des photos Panoramax (liens dans `notables.json`), regardées et non gardées. Pièces posées par `style.pieces` de la fiche.
+- **Grand Palais** (`commun/grand_palais.py`) : porche droit de trois baies à colonnes jumelées, deux massifs à niche sculptée et groupe au faîte, quadriges de bronze aux deux angles, pignon à arc de fer. Volumes calés sur l'emprise relevée.
+- **Pont** (`client/src/decor/pont-or.ts`, dans la page) : quatre pylônes à colonnes et chevaux ailés dorés, candélabres, arche d'acier, culée de 75 m (`docs/details-champs.md`, écarts). La silhouette (138 triangles) est dans `lointain-ville` ; le détail, qui l'enveloppe, est un maillage à part (`pont-dore`), montré à moins de 320 m et caché passé 335. Raison : `lointain-ville` se dessine par secteurs entiers, et les vues de la place sont au ras des plafonds de `t391`, `t432` (triangles) et `t390` (maillages), qui n'ont pas été relevés. Reste local : aucun autre objet de `lointain.ts` n'a bougé, sauf les deux faux fronts d'immeubles à la place de Marigny, devenus des arbres.
+- **Marigny, grille du Coq, bassins** (`commun/jardins_champs.py`) : la grille est fermée, on ne la passe pas. Les trois bassins (B865) ont la même vasque.
+- **Statues** (`commun/sculptures.py`, `commun/marcheur.py`) : copies d'un modèle, fondues à 110 m ; elles arrêtent, comme le massif de fleurs.
+- **Retirer de Gaulle** : ôter la ligne `marcheur` de `style.pieces` dans `tools/lieux/champs/fiche.json`, puis son édifice de `notables.json`, son essai dans `client/test/champs.test.mjs` et `marcheur.py`, et rebâtir le paquet, version montée.
+- **Piège** : la verrière tournée contre le soleil ne reçoit que le ciel et vire au bleu ; `_verre` (`palais.py`) l'éclaircit.
+- **Place prise** : colonnes à 7 pans et travées des flancs tous les 7 m (au lieu de 5,5) pour tenir sous 60 000 triangles.
+
+**Mesures v2** : 1 998 124 octets sur 2 097 152 (95 %), 59 601 triangles sur 60 000 au pire (reste 399), 35 appels sur 40, textures 17,0 Mio sur 24, 12 matériaux ; 1 491 838 octets téléchargés sur 1 600 000.
+**Limites** : à la caméra du jeu, la haie cache le bas de Marigny, on n'en voit que le haut et la coupole ; sculptures en silhouettes ; fronton et entrée de Marigny, canne de Clemenceau, figures des bassins de mémoire. Restent (B865) les quatre pavillons et Jean Moulin.
+
+## T572, corrections de la relecture du 27 déc.
+
+Pièces : `commun/champs_bords.py`. Mesures v4 : 1 996 352 octets sur 2 097 152, 1 490 387 téléchargés sur 1 600 000, 58 973 triangles au pire sur 60 000, 36 appels sur 40, textures 17,0 Mio, aucun matériau de plus.
+- **Porche du Grand Palais** : la haie de l'aire (y -176) coupait ses marches. L'aire gagne une troisième boîte, tournée (le parvis : 53 m sur 12,6), jusqu'au bout du massif sud, fermée d'un muret de 85 cm contre la culée du pont. Au bout sud, l'aire passe le muret de 7,5 m, pleins : la caméra qui recule au-delà reste dans l'aire, et l'aile du palais ne s'efface pas. Son sol relit en miroir la feuille d'avant la berge : ni texture ni couture de plus. Les marches arrêtent (monde plat, B904). Le porche du Petit Palais était déjà dégagé ; ses marches aussi arrêtent.
+- **La caméra n'entre plus dans les palais** : leurs solides de plus de 2 m portent `zone-palais` (`TAGS_PALAIS`, `zones/camera-mur.ts`) ; à pied, elle reste du côté du joueur, comme contre les terrasses du jardin (T573 : elle longe le mur et monte, il ne sort plus de l'image ; `moteur.md`), et un mur longé ne s'efface plus (`decor/devant.ts`). Poses dans un bâtiment (`camera-masse`) : 1 085 avant, 162 après, sur 111 000.
+- **Pont en vue** : entre les deux palais, haie de 85 cm et barrières rouges et blanches en travers de l'avenue. Ailleurs au sud (jardins du Cours la Reine), la haie de 3,4 m reste.
+- **Ouverture vue de la place** : les masses d'arbres étaient des blocs taillés de 9,6 m. Le bloc s'arrête à 7 m, assombri, et des houppiers ronds en sortent : les images d'arbres du lointain (`arbre-loin`, un appel), au bord des masses seulement. `lointain.ts` n'a pas bougé. Restent, de part et d'autre de l'avenue, quelques platanes que le lointain ne montre pas.
+- **Murs nus** : soubassement, pilastres, chambranles et bandeaux sur les flancs tournés au nord des deux palais ; baies à meneaux sur les volumes nus (théâtre des jardins, restaurant, petit pavillon) et à l'entrée de Marigny, vue en entier par-dessus une haie de 1,25 m ; bouts des haies basses fermés.
+- **Piège** : le retour d'un relief sur un mur à l'ombre prenait le soleil, d'un trait blanc : ses faces ont la normale du mur (`saillie`).
+- **Triangles repris** : murs que l'on ne voit d'aucun endroit (dos et sud du Grand Palais, cour du Petit derrière son aile), rideaux des bosquets au pas de 10 m.
+- **Limites** : un serveur pas redéployé ramène sur la place, chez les autres, le joueur qui marche sur le parvis (l'aire est plus grande que la sienne) ; temps d'image et iPhone non mesurés.
+
+## T575, « Bouquet of Tulips » et « Salon » (27 déc.)
+
+Deux œuvres encore protégées, **dessinées sur décision du propriétaire** (27 déc. : oui aux deux, artistes crédités), sous la même règle que l'arbre de bronze (T568, `tuileries.md`). L'accord ne vaut que pour elles ; **à revoir si le jeu rapporte un jour de l'argent**. Crédit dans `README.md` seulement : le propriétaire ne veut plus de crédits sur l'écran de départ (27 déc.).
+- **Pour en ôter une** : sa ligne `tulipes` ou `salon` dans `style.pieces` de la fiche, version montée, paquet rebâti ; une de nos statues reprend la place. Puis le crédit, `t575-oeuvres.test.mjs` et `notables.json`.
+- **Le bouquet** (Jeff Koons, 2019) : 12,62 m socle compris, onze tulipes (la douzième manque exprès, en mémoire des victimes des attentats), bronze, inox et aluminium peints, calcaire (paris.fr). Couleurs comptées sur les photos : deux jaunes, deux rouges, deux blanches, une bleue, une bleu ciel, une rose, une verte, une orange. Places des fleurs mesurées sur trois vues droites de l'œuvre (noirmontartproduction.com) ; bras penché vers l'est, d'après le Petit Palais derrière lui.
+- **`Salon`** (Alison Saar, 2024, inaugurée le 23 juin ; artiste et date dans OpenStreetMap, le CIO et culturetype.com) : femme de bronze sur une roche volcanique, flamme d'or sur la paume gauche, rameau d'olivier ; six sièges : tabouret d'honneur d'Afrique de l'Ouest, chaise d'enfant d'Amérique centrale, tambour de Chine, chaise en bois courbé, tabouret de traite, siège curule. **Les anneaux olympiques du sol ne sont pas dessinés** (emblème protégé). Cap 225 déduit des ombres d'une photo, cotes estimées sur l'artiste debout à côté : à l'estime.
+- Photos regardées, aucune gardée ni versée. Tout est tracé par `commun/oeuvres_champs.py`, en tubes.
+- **Matière** : `vcMetal`, celle des ornements de la place ; quatrième composante 2 pour la laque des tulipes (reflets et légère lueur), 0,32 pour le bronze, 1 pour l'or. 128 programmes avant et après l'ouverture. Ce qui regarde le ciel y tire au bleu : dalle et bordure sont peintes plus chaudes.
+- **Niveaux** : tulipes 4 810 triangles, 1 484 passé 42 m, rien passé 250 ; `Salon` 3 790 et 1 404 passé 26 m, rien passé 110. Posées à 10 cm, la hauteur du sol des jardins.
+- **Solides** : dalle, bloc (`zone-palais`, la caméra n'y entre pas), roche, jambes, chaque siège. On fait le tour des deux et on entre dans le cercle. Sol de gravier pris sur la pelouse.
+- **Triangles repris** : `caches.py` sert maintenant aussi à un lieu droit ; 2 188 triangles jamais vus ôtés (`champs/caches.txt`). À refaire quand le bâti change (6 min).
+- **Réparé en route** : depuis T557, le constructeur `champs` s'arrêtait sur une erreur (`self.FA`, absent d'un parc) ; réparé, il redonnait la v4 à l'octet près.
+
+**Mesures v5** : 2 062 988 octets sur 2 097 152 (v4 : 1 996 352), 1 540 731 téléchargés sur 1 600 000, 59 000 triangles au pire sur 60 000 (v4 : 58 973), 38 appels sur 40 (v4 : 36), textures 17,0 Mio, aucun matériau ni texture de plus. Page inchangée : aucun code du jeu n'a bougé, sauf le numéro de version du catalogue.
+**Limites** : depuis l'avenue, les bosquets cachent les deux œuvres ; le bouquet se voit depuis les pelouses du sud, et un arbre du relevé, à 27 m, le masque par endroits en venant de l'est. On ne s'assoit pas sur les six sièges (B908). iPhone et temps d'image non mesurés.

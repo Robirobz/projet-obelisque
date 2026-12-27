@@ -2,6 +2,8 @@
 
 Reference, not to be read in full: find the passage with `grep -n` and read that range only. The rules in force are in `docs/domaines/zones.md`; where a dated passage here disagrees with a later one or with that file, the later one holds. "Section ...", "above" and "below" may point into another file of `docs/lieux/`.
 
+**Since T556 (26 Dec) this file describes two places**: `royale` stops at y 443; the square and the church are `madeleine` (`madeleine.md`), whose meshes are named `madeleine-*`.
+
 ## Index
 
 - North side of the place de la Madeleine opened on the rue Tronchet (T383, 25 Dec)
@@ -166,3 +168,24 @@ Pack version 20: only the far silhouette at the end of `loin-tronchet` changed, 
 ## T442, roues de vélo (25 déc.)
 
 Paquet v21 : seules les roues des vélos et des scooters changent (`mobilier_rue.roue`), 59 452 triangles au pire (99 %) : plus rien ne s'ajoute ici sans retirer.
+
+## T566, les vrais commerces (26 déc.)
+
+Paquet v25. Trente-quatre emplacements de la fiche (`style.commerces`), d'après `docs/details-royale-tuileries.md`. Règle : `enseignes.md`.
+
+- **Au sud, l'ordonnance ne bouge pas.** Chaque baie garde son arc ou son linteau ; `facades.py` (`vitrines`, `baies`) laisse seulement le bas ouvert, et la vitrine se loge derrière (`Devanture.baie`). Le nom va sur le bandeau de l'arc (3,2 à 3,72 m) ou sur une table de pierre au-dessus de la baie droite. Un store par baie, au ton de la maison. De y 213 à 247 à l'est, rien n'est relevé : façade peinte gardée.
+- **Restaurant 1900** (`r_maximin`, rang 2) : façade d'acajou d'un seul tenant devant deux arcs et deux baies, tiges en coup de fouet en relief, boutons dorés, deux lanternes, grand store rouge orangé au nom écrit trois fois, demi-lunes visibles au-dessus, haies de buis taillées en bacs noirs, qui arrêtent (`zone-haie`). Placées à 1,3 m du mur : à 2 m, elles ôtaient leur trottoir à sept passants sur 150. Store à 2 m de saillie et pas de boules sur tige : `t425` trouvait la caméra couverte ou le joueur caché.
+- **Salon de thé** (`r_ladorinette`) : bois vert pâle, pilastres à filets d'or, denticules, médaillon, deux bannes.
+- **Passage** (`r_porche`) : porche ouvert de 3 m, 5 m de fond, allée claire peinte au bout, nom doré, lanterne, deux buis. On n'y entre pas.
+- **Couture** : pièces espacées et un seul rang (`AEREES`). Au premier jet, douze mannequins serrés par vitrine : un étalage de grand magasin.
+- Au nord, devantures entières ; l'immeuble ne garde son rez-de-chaussée peint que sur les vides de plus de 5,8 m.
+- **Fichiers** : `tools/lieux/commun/boutiques_luxe.py`, `enseignes_luxe.py`, `pieces_luxe.py`. Aucun programme de shader de plus.
+
+**Mesuré** (`lieu.mjs`, v24 puis v25) : 26 033 → 36 276 triangles, 27 → 30 appels, 19,8 → 22,5 Mio, 1 302 588 → 1 615 228 octets (1 177 959 téléchargés sur 1 600 000).
+
+**Limites** : façades de Rolvix, Chanterel, Diaurel et Ladorinette dessinées d'après la charte, pas d'après photo ; deux commerces du relevé restent non identifiés (est, y 319 à 326 et 405 à 415). Au sud, aucune photo après novembre 2024. Temps d'image non mesuré, rien vu sur iPhone.
+
+## T571, relecture du 27 décembre
+
+Paquet v26. **Enseignes** : aucun trait sous 1,7 texel (`enseignes_rue.py`, `ecrire`) ; les barres des L et des T s'effaçaient d'un trottoir à l'autre. Bronze plus foncé pour deux noms longs, Christorelle blanc sur taupe foncé. **Gaspard Dentelle** remplace l'ancien nom de y 386 à 392. La devanture noire de l'est (y 405 à 415), toujours non identifiée, est éclairée : boiseries, deux manteaux, pas de nom.
+Mesuré (`lieu.mjs`) : 1 620 620 octets, 36 420 triangles au pire, 30 appels, 22,5 Mio.

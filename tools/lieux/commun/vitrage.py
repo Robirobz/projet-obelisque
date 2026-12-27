@@ -79,8 +79,9 @@ def _en_face(l, h, m=36.0, haut=23.0):
 
 
 def _claire(l, h):
-    """Vitre d'un édicule : à peine teintée, plus claire vers le haut où elle prend le ciel, deux éclats en biais."""
-    y, x = np.mgrid[0:h, 0:l] / np.array([h, l])[:, None, None]; e = np.exp(-(((x + 0.35 * y) % 0.62 - 0.3) / 0.07) ** 2); a = 70 + 75 * (1 - y) + 45 * e; g = 0.75 + 0.25 * (1 - y)
+    """Vitre d'un édicule : à peine teintée, plus claire vers le haut où elle prend le ciel, deux éclats en biais.
+    T571 : trois fois plus claire ; quand la caméra passait derrière, tout l'écran se voilait de blanc."""
+    y, x = np.mgrid[0:h, 0:l] / np.array([h, l])[:, None, None]; e = np.exp(-(((x + 0.35 * y) % 0.62 - 0.3) / 0.07) ** 2); a = 24 + 30 * (1 - y) + 26 * e; g = 0.75 + 0.25 * (1 - y)
     return Image.fromarray(np.dstack([186 * g + 24 * e, 206 * g + 20 * e, 214 * g + 18 * e, a]).clip(0, 255).astype(np.uint8), 'RGBA')
 
 

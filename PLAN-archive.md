@@ -12,6 +12,19 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 27 Dec: T575, two works in the Champs gardens, artists credited in `README.md`: « Bouquet of Tulips » (Jeff Koons) and « Salon » (Alison Saar), `champs` v5 (almost full); hidden from the avenue by the groves. Credits leave the start screen (PR #270). iPhone, frame time not verified.
+- 27 Dec: T505, Louvre fixes of review 1 (PR 260): Horloge passage, roofs, south gallery, quadriga, benches (`louvre.md`); the tree crown left is B874.
+- 27 Dec: T573, camera against a palace or a garden wall: it slides along the wall then rises, the player never leaves the picture (`tenirCamera`; sliver of sky left, B906). T574, « Saint-Corentin » and « Pop Kermesse » (`tronchet` v17, `haussmann` v16), no exemption left in the sound test. iPhone not verified.
+- 27 Dec: T571, streets after the fresh-eyes review: bare gables cut by rule (`commun/pignons.py`), passage closed by glass doors, dull shopfronts, thicker signs, three names, clear bus shelters: `tronchet` v16, `madeleine` v5, `royale` v26, `havre` v12, `haussmann` v15, `opera` v4, `augustin` v9. iPhone, frame time not verified.
+- 27 Dec: T569, T570, real shops on boulevard Haussmann and place Saint-Augustin (61 fronts, bank seat, third department store): `opera` v3, `haussmann` v14, `augustin` v8. T572, `champs` v4 after the fresh-eyes review: steps cleared, camera kept out of the palaces, low hedge towards the bridge; pavilions still plain (B865). iPhone, frame time not verified.
+- 27 Dec: T559, `haussmann` split: `opera` (rank 15) is its child to the east, gate at (202; 1073.5); packs `haussmann` v13, `opera` v1, `augustin` v7; frame time and iPhone not verified.
+- 27 Dec: T566, rue Royale and Madeleine: 64 real shopfronts, 1900 restaurant, tea room; bd Malesherbes open on Saint-Augustin's dome; packs `royale` v25, `madeleine` v3 (full); frame time and iPhone not verified.
+- 27 Dec: T563, all bikes and parked scooters ridable; after review: a ride left from a place closed on the other phone shows there, no pop back to the rack, Madeleine scooters ride (`madeleine` v3). Not seen: iPhone, frame time, two phones.
+- 27 Dec: T558 (first half), gold Invalides dome, US embassy, musée d'Orsay seen from the square; Rivoli and Saint-Florentin left. T568, bronze tree in the Tuileries (`tuileries` v21, artist credited). Frame time and iPhone not verified.
+- 26 Dec: T562, `champs` v2: Grand Palais porch, pont Alexandre III, théâtre Marigny, grille du Coq, Clemenceau, de Gaulle (own figure, easy to remove), three basins; pack nearly full; frame time and iPhone not verified.
+- 26 Dec: T557, rue du Havre: 29 real shopfronts, brasserie, passage entrance, lycée Condorcet on two levels; packs `havre` v9, `haussmann` v11, `tronchet` v13; frame time and iPhone not verified.
+- 26 Dec: T556, `royale` split: `madeleine` is its child and the parent of `tronchet`, gate at y 443; church unchanged from the street; packs `royale` v24, `madeleine` v1, `tronchet` v12; frame time and iPhone not verified.
+- 26 Dec: T551, findings of the boulevard review fixed: red and white gate barriers, bare gable behind the ghost building, leaf shreds, cut signs, dresses, Opera fence, skirt; five packs rebuilt; frame time and iPhone not verified.
 - 26 Dec: T554, Cercle national des armées and Pépinière barracks drawn from photos (`cercle.py`, `augustin` v4: 58,878 triangles, 23.0 MiB); statues estimated; frame time and iPhone not verified.
 - 26 Dec: T553, 50 shop fronts of rue Tronchet from the survey, windows by trade, shared pieces for the next streets (`boutiques.py`, `pieces_vitrine.py`); pack v10, 39 calls, 23.6 MiB; frame time and iPhone not verified.
 - 26 Dec: T561, list of notables of `champs`, checked against photos; the wrong or missing ones are B864 (T562) and B865.
@@ -1470,3 +1483,4 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | ID | Tâche | Statut | Qui | Branche |
 |---|---|---|---|---|
 | T560 | **Flou de route à grande vitesse** : sol étiré dans le sens du mouvement, sans passe plein écran | abandonnée par le propriétaire (26 déc., « Blur is useless. Let's not add it ») après images, clip et copie d'essai | builder-visual | code dans la PR #250, fermée sans fusion (bb9ea1c9) ; temps d'image jamais mesuré |
+| T563 | **All bikes ridable** (owner, 26 Dec) | done | builder-gameplay | See `jeu.md`. Not seen: iPhone, frame time |

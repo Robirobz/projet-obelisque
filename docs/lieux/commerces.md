@@ -1,16 +1,17 @@
 # Les commerces de la carte : noms, tri, coût, ordre (T552)
 
-Relevé du 26 décembre 2026. Rue Tronchet bâtie (T553, `tronchet.md`), les autres à faire (T557). Règle : `enseignes.md`. Tableaux façade par façade : `details-royale-tuileries.md` (rue Royale, place de la Madeleine), `details-tronchet.md`, `details-haussmann.md` section 7, `details-havre.md`, `details-augustin.md`, `details-concorde.md`. Les deux grands magasins sont faits (T530).
+Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue du Havre et abords de la gare (T557, `havre.md`), rue Royale et place de la Madeleine (T566, `royale.md`, `madeleine.md`) ; les autres à faire (T557). Règle : `enseignes.md`. Tableaux façade par façade : `details-royale-tuileries.md` (rue Royale, place de la Madeleine), `details-tronchet.md`, `details-haussmann.md` section 7, `details-havre.md`, `details-augustin.md`, `details-concorde.md`. Les deux grands magasins sont faits (T530).
 
 ## Ce qui est sûr, ce qui ne l'est pas
 - **Qui est là** : OpenStreetMap, chargé les 25 et 26 décembre. La date de chaque ligne est celle du dernier passage noté sur le point ; plusieurs ont plus de deux ans.
 - **À quoi ça ressemble** : photos Panoramax redressées sur le plan de chaque façade, avec des outils jetables. Sûr : Tronchet, Havre, est de la Madeleine (octobre 2026). Moyen : Haussmann, Augustin (février 2025). Vieux : rue Royale (novembre 2024), ouest de la Madeleine (juin 2024).
+- **T570 (27 déc.)** : OSM relu (dates de 2026 pour les grands noms du boulevard), photos sphériques d'octobre 2026 au haut de la rue Tronchet : trois commerces de plus. Ailleurs sur le boulevard, rien de plus récent que février et juillet 2025. Guirlande, Tempérance et Ilvanelle : cherchés sur le web, aucun commerce du même métier trouvé ; registre non consulté.
 - **Wikimedia Commons n'a pas servi** : le site a refusé nos demandes (erreur 429). Ni Google Maps ni Street View.
 - **Rien vu** : boulevard Haussmann au sud entre s 290 et 440, bout nord-ouest de la rue Royale, arcades de Rivoli, intérieur du passage du Havre.
 - Travaux et palissades vus sur les photos : ne pas les dessiner.
 
 ## Les noms
-En **gras** : cherché sur le web et au registre des sociétés, aucun commerce du même métier trouvé. T553 a remplacé 48 noms qui ne changeaient qu'une lettre ou un son : au moins une syllabe diffère, et `t553-commerces.test.mjs` refuse un écart de moins de deux lettres. Les autres : registre seul, sans homonyme du même métier relevé, ou nom trop courant pour conclure (« Saint-Jacques », « Pain d'Épice »). **La base des marques de l'INPI refuse les robots : tout est à vérifier à la main** avant que le jeu rapporte de l'argent.
+En **gras** : cherché sur le web et au registre des sociétés, aucun commerce du même métier trouvé. T553 a remplacé 48 noms qui ne changeaient qu'une lettre ou un son : au moins une syllabe diffère, et `t553-commerces.test.mjs` refuse un écart de moins de deux lettres, ou de deux sons (T571 : consonnes doubles, muettes, `c`/`k`, voyelles longues ramenées au même signe). T571 a changé trois noms qui sonnaient trop comme le vrai, ou en reprenaient l'emblème ; T574 les deux derniers. Les autres : registre seul, sans homonyme du même métier relevé, ou nom trop courant pour conclure (« Pain d'Épice »). **La base des marques de l'INPI refuse les robots : tout est à vérifier à la main** avant que le jeu rapporte de l'argent.
 
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |
 |---|---|---|---|---|---|
@@ -21,7 +22,7 @@ En **gras** : cherché sur le web et au registre des sociétés, aucun commerce 
 | A.P.C. | A.P. Coton | Chanel | **Chanterel** | Dior | Diaurel |
 | Daum & Haviland | Dauphin & Avilonne | Herbelin | Herberine | Iro | Irolie |
 | Rolex | Rolvix | Wempe | Wemperlé | Ladurée | **Ladorinette** |
-| Gérard Darel | Gérard Dorelle | Vilebrequin | Grande Manivelle | Marina Rinaldi | Marina Rinelli |
+| Gérard Darel | **Gaspard Dentelle** | Vilebrequin | Grande Manivelle | Marina Rinaldi | Marina Rinelli |
 | Massimo Dutti | Maximo Duetti | Ralph Lauren | Ralf Laurier | Lucas Carton | Lucas Carafon |
 | Tesla | Tesselia | Samsung | Samsonnet | Fauchon | **Faucheval** |
 | L'Écluse | L'Éclusette | Prunier | Prunelier | Caviar Kaspia | La Kaspienne |
@@ -29,7 +30,7 @@ En **gras** : cherché sur le web et au registre des sociétés, aucun commerce 
 | Leroy Merlin | Leroy Mage | Darty | Dartigo | Kenzo | Kenzaro |
 | Decathlon | **Heptathlon** | Marella | Marellina | Figaret | Figarolle |
 | Oysho | Oyshana | Kujten | Kujtali | Michel Cluizel | Cluzeraie |
-| Saint James | Saint-Jacques | COS | Kozème | Petit Bateau | **Petit Voilier** |
+| Saint James | **Saint-Corentin** | COS | Kozème | Petit Bateau | **Bambin Baleine** |
 | Ikks Junior | Iksolo Junior | Jacadi | Jacadabra | Arthur | **Roi Artus** |
 | Etam | **Étamine** | Aubade | **Sérénade** | Princesse tam.tam | Princesse Tic-Tac |
 | Sabon | Savonine | Comptoir des Cotonniers | **Comptoir des Lainiers** | Marionnaud | Marionnette |
@@ -39,11 +40,11 @@ En **gras** : cherché sur le web et au registre des sociétés, aucun commerce 
 | Bleu Forêt | Bleu Clairière | Rosa Clará | Rosa Clarence | Natalys | Natalune |
 | Eden Park | Éden Square | Café Coton | Café Lin | Pret A Manger | Prêt à Grignoter |
 | Venchi | Venchetto | JD Sports | Jadis Sports | Paul | Paulino |
-| Bocage | Bosquet | bulthaup | Bultenhof | Pop Mart | Pop Martin |
+| Bocage | Bosquet | bulthaup | Bultenhof | Pop Mart | **Pop Kermesse** |
 | & Other Stories | & Other Tales | Adidas | **Adelias** | Zara | **Zarabelle** |
 | Mango | Manguier | HEMA | **Helmia** | Caroll | Carolombe |
 | Morgan | Morganelle | Orange | **Mandarine** | Flying Tiger Copenhagen | **Le Lynx Volant** |
-| Krispy Kreme | **Krispy Crumb** | Fnac | Frénac | Geox | Géodix |
+| Krispy Kreme | **Croquignole** | Fnac | Frénac | Geox | Géodix |
 | Dr. Martens | Dr Marteau | Burger King | **Burger Marquis** | Drinks&Co | Verres & Co |
 | Le Pain Quotidien | Le Pain du Jour | Brasserie Mollard | Brasserie Morillard | KFC | Crousti-Bec |
 | Starbucks | **Starbrick Coffee** | Okaïdi | Okili | FedEx | Fastex |
@@ -52,23 +53,28 @@ En **gras** : cherché sur le web et au registre des sociétés, aucun commerce 
 | Le Chat Bleu | Le Chien Bleu | Nicolas | **Nicodème** | Clarks | Clarkelin |
 | Afflelou | Affleury | La Compagnie du Lit | **La Compagnie des Songes** | Renault | **Renaudot** |
 | Voisin | Voisinage | Monoprix | **Monoprune** | Maison de la Literie | Maison de la Couette |
+| Guerlain | Guirlande | Tempur | Tempérance | Ilva | Ilvanelle |
+| Slowear | Le Temps Lent | Louis Pion | Pivoinet | Luca Faloni | Lucien Falaise |
 | Café Lapérouse | Café des Amiraux | Smith&Son | Smythe & Daughter | Galeries Lafayette Gourmet | Galeries Fayolette Gourmet |
+| Société Générale | **Société Généreuse** | Galeries Lafayette Maison | Galeries Fayolette Maison | H&M | **Henri & Mila** |
+| Sephora | **Séphirine** | Bottega Veneta | Bottega Laguna | Uniqlo | **Unikoto** |
 
 Même commerce, même nom partout (Paulino et Prêt à Grignoter servent deux fois). Les indépendants, et les maisons au nom d'une personne peu connue, ont un nom inventé, donné dans les tableaux et cherché au registre des sociétés seulement. Banques et pharmacies : « Banque », « Pharmacie ».
-Écartés, car déjà pris : Herbemont, Herbelune, Payotine, Bolinette, Morgane, Tempora, Maillon, Kenzou, La Malletterie, Damaris, Clerks, Burger Baron, Heima, Prêt à Goûter, Prêt à Croquer, Le Comptoir du Malt, Mariella, L'Échappée, L'Arceau, Le Mirador.
+Écartés, car déjà pris : Herbemont, Herbelune, Payotine, Bolinette, Morgane, Tempora, Maillon, Kenzou, La Malletterie, Damaris, Clerks, Burger Baron, Heima, Prêt à Goûter, Prêt à Croquer, Le Comptoir du Malt, Mariella, L'Échappée, L'Arceau, Le Mirador, Le Moussaillon.
 
 ## Les enseignes
 `tools/lieux/commun/enseignes_rue.py` : un alphabet au trait, capitales et bas de casse, en trois genres (bâton, plume à empattements, penché), les enseignes (une ligne chacune : texte, fond, lettres, graisse, part du bandeau) et seize drapeaux à pictogramme de métier. `python3 enseignes_rue.py planche.png` les dessine ; la construction refuse des lettres sous 60 % du bandeau ou un trait sous 0,16.
-- **Emblèmes à nous** : voilier, macaron, cadran, javelot, beignet, comète, lune, quartier de mandarine, grappe. Retirés à la relecture, trop près d'une forme déposée : montagne, double chevron, carré orange. Interdits de même : couronne, losange, trois bandes, sirène, lettres croisées ou dos à dos, damier.
+- **Emblèmes à nous** : baleine, macaron, cadran, javelot, beignet, comète, lune, quartier de mandarine, grappe. Retirés à la relecture, trop près d'une forme déposée : voilier (T571), montagne, double chevron, carré orange. Interdits de même : couronne, losange, trois bandes, sirène, lettres croisées ou dos à dos, damier.
 - Les teintes de la planche sont remontées à la main depuis les photos ; les mesures brutes sont dans les tableaux.
 
 ## Le tri
 - **`royale`**. Vitrine profonde : Maximin's, Laliane, Bon Pompon, Rolvix, Gucielli, Chanterel, Ladorinette, Ralf Laurier. Enseigne propre : Minimin's, Christorelle, Bernardouin, Saint-Lothaire, Breitwald, Audemont Piguel, Dauphin & Avilonne, Joaillerie Montclar, Diaurel, Wemperlé, Maximo Duetti. Le reste en devanture teintée.
 - **`madeleine`**. Vitrine profonde : Tesselia, Faucheval, La Kaspienne, Heptathlon. Enseigne propre : Le Sculpteur de Cacao, Moutardes Corvisart, Faucheval, Prunelier, Maison Truffier, Leroy Mage, Café Mirandole, Le Londinium, Figarolle, Oyshana. Le reste en devanture teintée.
-- **`tronchet`**. Vitrine profonde : Petit Voilier, Roi Artus, Étamine, Madurelle, Le Chaudron, Rosa Clarence. Enseigne propre : Café de la Colonnade, Cluzeraie, Saint-Jacques, Kozème, Jacadabra, Le Dimanche, Sérénade, Pierrot et Violine, Comptoir des Lainiers, Marionnette, Pain d'Épice, Érénie, Pierre Vaudelin, Carélise, Falconetta, La Sacocherie, Le Village du Temple, Palais des Tisanes, Bolivelle, Natalune, Éden Square, Venchetto. Le reste en devanture teintée.
-- **`haussmann`**. Vitrine profonde : Zarabelle, Jadis Sports, Pop Martin. Enseigne propre : Les Thés de Rosalie, Bosquet, Manguier, Paulino, Adelias, Galeries Fayolette Gourmet. Le reste en devanture teintée.
-- **`havre`**. Vitrine profonde : Helmia, Le Lynx Volant, Krispy Crumb, Frénac, Burger Marquis. Enseigne propre : Paulino, Carolombe, Morganelle, Mandarine, Frénac, Buffet du Havre, À la Ville d'Alençon, Verres & Co, Grande Pharmacie, Brasserie Morillard, Starbrick Coffee. Le reste en devanture teintée.
-- **`augustin`**. Vitrine profonde : Aroma-Sphère, Nicodème, La Compagnie des Songes, Renaudot, Caves Anselme. Enseigne propre : Damarine, Grand'Optique, Bomperche, Le Major Poivre, Le Chien Bleu, Brasserie Réglisse, Le Grand Triolet, Affleury, L'Arche Rousse, Maison de l'Anneau, Voisinage, Café de la Caserne, Monoprune, Maison de la Couette, L'Escampille, Pharmacie. Le reste en devanture teintée.
+- **`tronchet`**. Vitrine profonde : Bambin Baleine, Roi Artus, Étamine, Madurelle, Le Chaudron, Rosa Clarence. Enseigne propre : Café de la Colonnade, Cluzeraie, Saint-Corentin, Kozème, Jacadabra, Le Dimanche, Sérénade, Pierrot et Violine, Comptoir des Lainiers, Marionnette, Pain d'Épice, Érénie, Pierre Vaudelin, Carélise, Falconetta, La Sacocherie, Le Village du Temple, Palais des Tisanes, Bolivelle, Natalune, Éden Square, Venchetto. Le reste en devanture teintée.
+- **`haussmann`**. Vitrine profonde : Zarabelle, Jadis Sports, Pop Kermesse. Enseigne propre : Les Thés de Rosalie, Bosquet, Manguier, Paulino, Guirlande, Venchetto, Adelias, Galeries Fayolette Gourmet. Le reste en devanture teintée.
+- **`opera`** (fait, T569). Vitrine profonde : Fayolette Maison, Fayolette Gourmet. Enseigne propre : Henri & Mila, Étamine, Séphirine. Le reste en devanture teintée. Siège de banque : Société Généreuse.
+- **`havre`**. Vitrine profonde : Helmia, Le Lynx Volant, Croquignole, Frénac, Burger Marquis. Enseigne propre : Paulino, Carolombe, Morganelle, Mandarine, Frénac, Buffet du Havre, À la Ville d'Alençon, Verres & Co, Grande Pharmacie, Brasserie Morillard, Starbrick Coffee. Le reste en devanture teintée.
+- **`augustin`**. Vitrine profonde : Aroma-Sphère, Nicodème, La Compagnie des Songes, Renaudot, Caves Anselme. Enseigne propre : Damarine, Grand'Optique, Bomperche, Le Major Poivre, Le Chien Bleu, Brasserie Réglisse, Le Grand Triolet, Affleury, L'Arche Rousse, Maison de l'Anneau, Voisinage, Café Augustelle, Monoprune, Maison de la Couette, L'Escampille, Pharmacie. Le reste en devanture teintée.
 
 ## L'essai de trois devantures
 Roi Artus, Étamine et Sérénade, rue Tronchet côté ouest, y 831 à 856, posées dans la page qui tourne ; rien n'en reste dans Git.
@@ -81,43 +87,32 @@ Compté avec les pièces de l'essai (P 380 triangles, E 135, T 12), une enseigne
 
 | Lieu | P / E / T | Triangles posés | Feuille 1024 × | Mio | Octets | Marge du paquet : triangles, appels, Mio, octets |
 |---|---|---|---|---|---|---|
-| `royale` | 8 / 11 / 15 | 4 705 | 480 | 2.5 | 208 ko | 2 459, 9, 0.2, 200 784 |
-| `madeleine` | 4 / 10 / 11 | 3 002 | 416 | 2.2 | 148 ko | dans le paquet `royale` |
-| `tronchet` (fait) | 6 / 22 / 24 | voir `tronchet.md` | 624 | 3.3 | 139 ko | 9 163, 1, 0.4, 320 592 |
-| `haussmann` | 3 / 6 / 10 | 2 070 | 160 | 0.8 | 84 ko | 223, 0, 0.3, 199 224 |
-| `havre` | 5 / 11 / 13 | 3 541 | 448 | 2.3 | 169 ko | 3 739, 8, 2.4, 446 120 |
-| `augustin` | 5 / 16 / 17 | 4 264 | 512 | 2.7 | 199 ko | 2 873, 7, 3.2, 142 960 |
-| **Total** | | **23 120** | | | **1 059 ko** | |
+| `royale` (fait) | 8 / 11 / 15 | voir `royale.md` | 1024 | 2.7 | 313 ko | 23 724, 10, 1.5, 481 924 (T566) |
+| `madeleine` (fait) | 5 / 12 / 13 | voir `madeleine.md` | 1024 | 2.6 | 335 ko | 3 967, 1, 2.6, 108 628 (T566, boulevard et dôme compris) |
+| `tronchet` (fait) | 6 / 22 / 24 | voir `tronchet.md` | 624 | 3.3 | 139 ko | 10 255, 1, 0.4, 330 352 (v15) |
+| `haussmann` (fait) | 3 / 8 / 10 | voir `haussmann.md` | 384 | — | — | 5 289, 1, 0,1, 155 184 |
+| `opera` (fait) | 2 / 3 / 1 | voir `opera.md` | — | — | — | 20 078, 15, 0.9, 431 108 (T569, siège de banque et Maison compris) |
+| `havre` (fait) | 5 / 11 / 13 | voir `havre.md` | 416 | 2,3 | 107 ko | 1 192, 5, 4,1, 312 680 (v11) |
+| `augustin` (fait) | 5 / 14 / 14 | voir `augustin.md` | 496 | — | — | 523, 4, 1,0, 25 732 (T570) |
 
 Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le boulevard, où tout entre dans les maillages de T530. **Aucun programme nouveau.**
 
 **Où le reprendre**
-- `royale` : `facade-m` de 512 × 1024 à 256 × 512 rend 2,0 Mio, comme dans les quatre autres rues (jugé invisible à 5 m en T530) ; le sol pèse 12 Mio contre 3,6 à 6,3 dans les quatre autres rues : le réduire rend plusieurs Mio, mais il est sous les yeux, à juger à la caméra du jeu.
-- `haussmann` : ôter les façades peintes remplacées, sinon les 223 triangles libres ne suffisent pas ; agrandir la feuille `magasins` au lieu d'en ajouter une, et rendre 0,5 Mio ailleurs.
-- `augustin` : les octets manquent (199 ko pour 143 libres) ; ôter les façades remplacées, demi-feuille de silhouettes. Le Cercle (T554) passe avant.
+- `royale` et `madeleine` : `facade-m` est déjà à 256 × 512 (T556) ; le sol pèse 12 Mio contre 3,6 à 6,3 dans les quatre autres rues : le réduire rend plusieurs Mio, mais il est sous les yeux, à juger à la caméra du jeu.
+- `augustin` (T570) : rangs vides de l'atlas des façades ôtés, triangles jamais vus retirés (`caches.py`), rez-de-chaussée à plat entre les commerces. `caches.py` sert à tout lieu plein.
 
-**Téléchargement** : 14,84 Mo aujourd'hui (`paquets-poids.test.mjs`).
-- Plafond de 25 Mo (propriétaire, 26 déc.) : tout entre, environ 15,9 Mo, 16,2 avec le découpage ci-dessous.
-- Avec l'ancien plafond de 15 Mo, il ne restait que 162 ko : le boulevard seul, ou les enseignes sans vitrines.
-
-| Part des 25 Mo | Mo |
-|---|---|
-| Déjà là | 14,8 |
-| Commerces des six lieux (plafond par lieu : la colonne « Octets ») | 1,1 |
-| Découpage de `royale` : sol et murs en double | 0,3 |
-| Édifices notables des lieux faits (six lieux, 0,25 chacun) | 1,5 |
-| Lieux à venir : quatre paquets de 1,6 | 6,4 |
-| Réserve | 0,9 |
+**Téléchargement** : plus de plafond pour toute la carte (propriétaire, 26 déc., `louvre.md`, « Poids »), un par lieu : 2 097 152 octets, 1 600 000 téléchargés (`zones.md`, Budgets ; règle `budget-octets`). La colonne « Octets » est donc la seule contrainte ; le total n'est qu'affiché par `node test/lieu.mjs`. Estimations : 1,1 Mo pour les commerces des six lieux, 0,3 pour le découpage ci-dessous (sol et murs en double).
 
 ## Découper `royale` à la Madeleine
-Seul paquet à couper : il lui manque 5 200 triangles et 4,5 Mio pour ses 59 commerces.
+**Fait (T556), à y 443 et non 457 : `madeleine.md`.** La proposition d'origine :
 - **`royale`** garde la rue, y 213 à 457 ; **`madeleine`** prend la place et l'église, y 457 à 662. Les maillages propres à la place et à l'église font déjà 27 467 triangles : deux paquets d'environ 30 000, moitié pleins, chacun avec sa feuille de façades.
 - `madeleine` devient l'enfant de `royale` et le parent de `tronchet` : deux lieux chargés au plus, comme aujourd'hui.
 - **Le prix** : l'église ferme la rue Royale, il faut sa façade sud en doublure dans `royale` (`voisin.py`), et la rue en doublure vue des marches. Place de la porte, règle `catalogue` et passage sans à-coup : à prouver avant de dessiner les boutiques. Tâche à part, avant les commerces de la rue.
 
+**« Société Généreuse » : nom validé par le propriétaire le 27 déc.** (siège de banque du boulevard Haussmann, `opera`).
+
 ## Ordre conseillé (T557)
-1. **Tronchet** : fait (T553). Prêt à Grignoter et Venchetto, au-delà de y 960, sont sur un mur du paquet `haussmann` : à faire avec lui.
-2. **Havre** : photos récentes, de la place, enseignes très connues.
-3. **Découpage, puis Royale et Madeleine** : les plus vues en sortant de la place ; refaire d'abord des photos.
-4. **Augustin**, après T554.
-5. **Haussmann**, après T551 : peu de boutiques, paquet plein.
+1. **Tronchet** : fait (T553). Prêt à Grignoter et Venchetto, au-delà de y 960, sont dans `haussmann` (T570).
+2. **Havre** : fait (T557).
+3. **Royale et Madeleine** : faits (T566). Aucune photo plus récente trouvée.
+4. **Haussmann** (ouest) et **Augustin** : faits (T570) ; l'est du boulevard est T569, dans `opera`.

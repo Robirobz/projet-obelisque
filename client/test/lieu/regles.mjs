@@ -3,20 +3,22 @@
 // exceptions connues (`exceptions.mjs`), plus grand étant pire.
 import { staticGap } from '@shared/world';
 import { boiteAire, ZONES } from '@shared/zones';
-import { defautsChaine } from './chaine.mjs';
-import { glisseMur, dansBoite, PRES_MIN } from '../../src/zones/camera-mur';
+import { defautsChaine, liens } from './chaine.mjs';
+import { garer } from '@shared/comportements/vie-zones';
+import { glisseMur, dansBoite, PRES_MIN, suivi, TAGS_PALAIS, tenirCamera } from '../../src/zones/camera-mur';
 import { niveauModele } from '../../src/zones/inst';
-import { MODELES_PLACE } from '../../src/zones/paquet';
 import { foot } from '../../src/tuning';
 import { BAS, baseDe, CORPS, dessiner, EAUX, GENOU, grille, HORS_JEU, marcher, monter, nomsPlace, OEIL, PAS, place, profondeur } from './monde.mjs';
 
 // `coupe` et `masse` (pour mille des poses de caméra) : la caméra à pied n'a pas de collision (B712), aucun lieu avec un mur n'est à 0 ;
 // les plafonds sont ceux des deux zones acceptées (37 ; 19 et 11), arrondis au-dessus
-export const PLAFONDS = { triangles: 60_000, appels: 40, textures: 24 * 1024 * 1024, coupe: 40, masse: 20 };
+export const PLAFONDS = { octets: 2_097_152, gzip: 1_600_000, triangles: 60_000, appels: 40, textures: 24 * 1024 * 1024, coupe: 40, masse: 20 };
 /** Attributs de sommet des géométries de la place par matériau de base : un maillage qui diffère lie un programme de plus. */
 const ATTRIBUTS = { sol: 'normal:3 position:3 uv:2', bordure: 'aK:2 normal:3 position:3', peinture: 'aP:4 aQ:4 color:4 normal:3 position:3', 't38-vitres': 'aFen:4 normal:3 position:3 uv:2',
   vcFlat: 'color:3 normal:3 position:3', vcFlatP: 'color:3 normal:3 position:3', 'vcFlat-efface': 'color:3 normal:3 position:3', 'bois-arbre': 'color:3 normal:3 position:3', ajoure: 'color:3 normal:3 position:3 uv:2',
   'eau-bassin': 'normal:3 position:3 uv:2', 'nappe-eau': 'position:3 uv:2',
+  // T503 : pierre des quais et eau de la Seine, matières de la place
+  't111-quai': 'color:3 normal:3 position:3', 't38-seine': 'normal:3 position:3 uv:2',
   vcMetal: 'color:4 normal:3 position:3' };
 /** Part de chaque sorte, d'après les noms des maillages et des lots. */
 const SORTES = [['façades', /mur/], ['arbres', /platane|arbre|tronc|feuill/], ['monuments', /pierre|eglise|statue|^st-|monument|fontaine/], ['mobilier', /mobilier|lampe|chaise|banc/], ['sol', /sol|bordure|peinture|eau|jet/]];
@@ -81,9 +83,10 @@ function eau(k) {
 
 // ---------------------------------------------------------------- budgets
 const part = (v, max) => `${Math.round(100 * v / max)} %, reste ${Math.round(100 - 100 * v / max)} %`;
+/** Une limite par lieu, aucune pour toute la carte (propriétaire, 26 déc. : les lieux se chargent à l'approche) : le fichier, et ce qui se télécharge en gzip. */
 function poids(k) {
-  const { cat, paquet } = k;
-  return { valeur: paquet.octets, taux: paquet.octets / cat.octetsMax, ok: paquet.octets <= cat.octetsMax, mesure: `${paquet.octets} octets sur ${cat.octetsMax} (${part(paquet.octets, cat.octetsMax)})`, points: [], aide: 'réduire les textures ou les maillages du paquet' };
+  const { cat, paquet } = k, max = Math.min(cat.octetsMax, PLAFONDS.octets), taux = Math.max(paquet.octets / max, paquet.gzip / PLAFONDS.gzip);
+  return { valeur: paquet.octets, gzip: paquet.gzip, taux, ok: taux <= 1, mesure: `${paquet.octets} octets sur ${max} (${part(paquet.octets, max)}) ; ${paquet.gzip} téléchargés sur ${PLAFONDS.gzip} (${part(paquet.gzip, PLAFONDS.gzip)})`, points: [], aide: 'réduire les textures ou les maillages du paquet' };
 }
 /** Triangles et appels dessinés au pire endroit : maillages simples, plus les copies à leur niveau de détail vues de là. Les arbres
  *  de la place (`arbre`) ne sont pas comptés dans les triangles ; ils le sont dans les appels (cinq maillages partagés). */
@@ -107,10 +110,16 @@ function triangles(k) {
     points: [pt(pire[1], pire[2], 'le plus chargé')], aide: 'baisser le niveau de détail de la sorte la plus lourde' };
 }
 function appels(k) {
-  const { paquet } = k, etages = i => (i.niveaux.length && i.niveaux[i.niveaux.length - 1][0] === '' ? i.niveaux.length - 1 : i.niveaux.length);
-  const arbres = paquet.inst.some(i => MODELES_PLACE.includes(i.modele));
-  const n = paquet.mailles.filter(m => !m.modele).length + paquet.inst.reduce((t, i) => t + 1 + etages(i), 0) + (arbres ? 5 : 0);
-  return { valeur: n, taux: n / PLAFONDS.appels, ok: n <= PLAFONDS.appels, mesure: `${n} appels de dessin sur ${PLAFONDS.appels} (${part(n, PLAFONDS.appels)})`, points: [], aide: 'fusionner des maillages de même matériau, ou des lots d\'instances' };
+  const { G, g, paquet } = k, etages = i => (i.niveaux.length && i.niveaux[i.niveaux.length - 1][0] === '' ? i.niveaux.length - 1 : i.niveaux.length);
+  // les familles proches (bois, voûte, images) ne naissent que d'un lot d'`arbre` ; `arbre-loin` n'a que ses images (T499)
+  const arbres = paquet.inst.some(i => i.modele === 'arbre');
+  // un lot qui a une portée ne se dessine qu'à sa portée (`count` 0 : aucun appel) : compté au pire endroit, un point tous les 2 m
+  const portee = i => etages(i) < i.niveaux.length ? i.niveaux[i.niveaux.length - 1][1] : Infinity, lots = paquet.inst.filter(i => portee(i) < Infinity);
+  const la = (i, x, y) => { for (let q = 0; q < i.poses.length; q += 5) if (Math.hypot(i.poses[q] - x, -i.poses[q + 2] - y) < portee(i)) return 1 + etages(i); return 0; };
+  let pire = [0, k.cat.x, k.cat.y];
+  if (lots.length) for (let j = 4; j < G.H; j += 8) for (let c = j * G.L + 4, i = 4; i < G.L; i += 8, c += 8) if (g[c] === 2) { const t = lots.reduce((n, l) => n + la(l, G.x(c), G.y(c)), 0); if (t > pire[0]) pire = [t, G.x(c), G.y(c)]; }
+  const n = paquet.mailles.filter(m => !m.modele).length + paquet.inst.reduce((t, i) => t + (portee(i) < Infinity ? 0 : 1 + etages(i)), 0) + pire[0] + (arbres ? 5 : 0);
+  return { valeur: n, taux: n / PLAFONDS.appels, ok: n <= PLAFONDS.appels, mesure: `${n} appels de dessin sur ${PLAFONDS.appels} (${part(n, PLAFONDS.appels)})`, points: lots.length ? [pt(pire[1], pire[2], 'le plus de copies à portée')] : [], aide: 'fusionner des maillages de même matériau, ou des lots d\'instances' };
 }
 function textures(k) {
   const { gpu } = k.paquet;
@@ -139,7 +148,10 @@ function camera(k) {
       const cx = Math.cos(h * Math.PI / 4), cy = Math.sin(h * Math.PI / 4);
       let px = x - cx * foot.camDist, py = y - cy * foot.camDist;
       (k.glisse ?? glisseMur)(z, px, py, cx, cy, out); px += out[0]; py += out[1]; poses++;
-      if (Math.hypot(px - x, py - y) < PRES_MIN - 1e-6) pres.push(pt(x, y, `cap ${h * 45}, caméra à ${arrondi(Math.hypot(px - x, py - y))} m`));
+      // T572, T573 : contre un palais au milieu du lieu, elle longe le mur et monte (`jeu/camera-mur.ts`)
+      const cam = { x: px, y: foot.camHeight, z: -py }, court = !cat.pietons && tenirCamera(suivi(), monde.statics, TAGS_PALAIS, z.aire, false, cam, { x: x + cx * 2, y: 1.5, z: -(y + cy * 2) }, x, y, cx, cy, 1);
+      px = cam.x; py = -cam.z;
+      if (!court && Math.hypot(px - x, py - y) < PRES_MIN - 1e-6) pres.push(pt(x, y, `cap ${h * 45}, caméra à ${arrondi(Math.hypot(px - x, py - y))} m`));
       // de la place derrière soi (le segment est dans l'aire) : la caméra doit y être aussi
       let libre = true;
       for (let t = 1; t <= 6 && libre; t++) libre = dedans(x - cx * foot.camDist * t / 6, y - cy * foot.camDist * t / 6);
@@ -243,10 +255,12 @@ function raccord(k) {
   const med = q => ecarts.map(e => e[q]).sort((a, b) => a - b)[ecarts.length >> 1];
   const faux = ecarts.filter(e => e.plan > 0.75 || e.faite > 4).sort((a, b) => b.plan + b.faite / 4 - a.plan - a.faite / 4);
   const v = Math.round(1000 * faux.length / ecarts.length) / 10;
-  return { valeur: v, ok: v <= 10, mesure: `murs remplacés : écart médian ${med('plan').toFixed(2)} m en plan, ${med('faite').toFixed(1)} m au faîte ; ${faux.length} tronçons sur ${ecarts.length} au-delà de 0,75 m ou 4 m (${v} %, ≤ 10)`,
+  return { valeur: v, ok: v <= 10, troncons: ecarts.map(e => [e.n * 8, faux.includes(e)]), mesure: `murs remplacés : écart médian ${med('plan').toFixed(2)} m en plan, ${med('faite').toFixed(1)} m au faîte ; ${faux.length} tronçons sur ${ecarts.length} au-delà de 0,75 m ou 4 m (${v} %, ≤ 10)`,
     points: faux.slice(0, 5).map(e => { const p = e.n * 8 + 4; return pt(cat.x + cat.nx * p, cat.y + cat.ny * p, `côté ${e.cote} : ${e.plan.toFixed(2)} m, faîte ${e.h[0].toFixed(1)} / ${e.h[1].toFixed(1)}`); }),
     aide: 'reprendre les cotes du lointain (shared/zones.ts, decor/palais.ts, lointain.ts) ou les corriger des deux côtés' };
 }
+/** Ordre du catalogue : un parent avant ses enfants. */
+const RANG = z => { const n = HORS_JEU.indexOf(z); return n < 0 ? HORS_JEU.length : n; };
 function catalogue(k) {
   const { cat, paquet } = k, faux = [];
   if (paquet.nom !== cat.nom || paquet.version !== cat.version) faux.push(`paquet ${paquet.nom} v${paquet.version}, catalogue ${cat.nom} v${cat.version}`);
@@ -255,11 +269,18 @@ function catalogue(k) {
   const noms = nomsPlace();
   // T381 : une zone d'une chaîne (les pièces du paquet parent, `zone-<parent>-…`, se voient dans le jeu), ses maillages convenus
   // T387 : un lieu hors du jeu se juge avec ceux de ses parents qui le sont aussi
-  const suite = [cat]; for (let p; (p = HORS_JEU.find(z => z.nom === suite[0].parent));) suite.unshift(p);
-  faux.push(...defautsChaine(ZONES.some(z => z.nom === cat.nom) ? ZONES : [...ZONES, ...suite]).filter(t => t.startsWith(`${cat.nom} :`)));
-  if (cat.parent) for (const n of ['porte', ...cat.repli ?? []]) if (!paquet.mailles.some(m => m.nom === n)) faux.push(`maillage ${n} absent du paquet`);
+  // T500 : et avec ceux que ses liens nomment, leurs parents compris
+  const suite = []; for (const file = [cat.nom]; file.length;) { const z = [cat, ...HORS_JEU].find(q => q.nom === file[0]); file.shift(); if (!z || suite.includes(z)) continue; suite.push(z); file.push(z.parent, ...(z.liens ?? []).map(l => l.avec)); }
+  const tous = [...ZONES.filter(z => !suite.includes(z)), ...suite.sort((a, b) => RANG(a) - RANG(b))];
+  // T494 : les voitures garées de ce paquet-ci (une copie des solides : `garer` y ajoute les leurs)
+  const garees = nom => nom === cat.nom && garer({ ...paquet.sim, solides: [...paquet.sim.solides] }, paquet.vie, cat).length > 0;
+  faux.push(...defautsChaine(ZONES.some(z => z.nom === cat.nom) ? ZONES : tous, garees).filter(t => t.startsWith(`${cat.nom} :`)));
+  if (cat.parent) for (const n of ['porte', ...cat.repli ?? []]) if (!paquet.mailles.some(m => m.nom === n) && !paquet.inst.some(i => i.nom === n)) faux.push(`maillage ${n} absent du paquet`);
   for (const e of ZONES) if (e.parent === cat.nom && !paquet.mailles.some(m => m.nom === `porte-${e.nom}`)) faux.push(`barrière porte-${e.nom} absente du paquet`);
+  // T500 : à la porte d'un lien, chacun des deux paquets dessine sa barrière au nom de l'autre
+  for (const { a, b } of liens(tous)) if (a && (a.nom === cat.nom || b.nom === cat.nom)) { const n = `porte-${(a.nom === cat.nom ? b : a).nom}`; if (!paquet.mailles.some(m => m.nom === n)) faux.push(`barrière ${n} absente du paquet`); }
   for (const n of cat.remplace) if (!n.startsWith('zone-') && !noms.has(n)) faux.push(`pièce remplacée ${n} introuvable sur la place`);
+  for (const n of cat.horizon ?? []) if (!noms.has(n)) faux.push(`pièce d'horizon ${n} introuvable sur la place`);
   return { valeur: faux.length, ok: !faux.length, mesure: faux.join(' ; ') || `${cat.nom} v${cat.version}, aire identique (${cat.aire.length} boîtes), ${cat.remplace.length} pièces remplacées vues`, points: [], aide: 'recopier l\'aire et la version affichées par tools/map/zones.py dans ZONES' };
 }
 
@@ -280,12 +301,15 @@ export function controler(k, ids) {
   if (veut('vie')) Object.assign(r, vie(k));
   return r;
 }
-/** Applique les exceptions connues : une règle en échec dont la valeur ne dépasse pas le plafond noté devient « connue ». */
+/** T505 : part (%) des tronçons faux à moins de `d` m de la porte. */
+const avant = (r, d) => { const q = r.troncons.filter(t => t[0] < d); return q.length ? Math.round(1000 * q.filter(t => t[1]).length / q.length) / 10 : Infinity; };
+/** Applique les exceptions connues : une règle en échec dont la valeur ne dépasse pas le plafond noté devient « connue ». `des`, `maxAvant` (T505) : en deçà de
+ *  `des` m de la porte, le plafond est `maxAvant`. */
 export function juger(nom, resultats, exceptions) {
   for (const [id, r] of Object.entries(resultats)) {
     const e = exceptions.find(q => q.zone === nom && q.regle === id);
-    if (!r.ok && e && r.valeur <= e.max) { r.ok = true; r.connu = e; }
-    else if (!r.ok && e) r.mesure += ` ; PIRE que l'exception connue (max ${e.max})`;
+    if (!r.ok && e && r.valeur <= e.max && (e.des === undefined || avant(r, e.des) <= e.maxAvant)) { r.ok = true; r.connu = e; }
+    else if (!r.ok && e) r.mesure += ` ; PIRE que l'exception connue (max ${e.max}${e.des === undefined ? '' : `, ${e.maxAvant} avant ${e.des} m, mesuré ${avant(r, e.des)}`})`;
   }
   return resultats;
 }

@@ -5953,7 +5953,7 @@ Retour sur la première passe (section T320 plus haut, dont les figures à pans 
 - **Non vérifié** : temps de trame (matériau des images en fusion alpha), temps de chargement dans un navigateur, `demarrage`, `mobilier.mjs`, `nuit`, `noel`, `contact`, `sol`, `regression` ; rien sur iPhone (polices du téléphone, netteté de la texture à ×2).
 ### T321, reprise B668 — la bouche de métro la nuit (25 déc., branche `t321-nuit`)
 
-- **Murs rouges** : couleur de sol de l'hémisphère de la nuit (`0xd88068` × 5,2) reçue de plein fouet par toute face verticale. La pierre des trois bouches (3 × 238 triangles) passe de `vcFlat` au maillage `t321-affiches`, sur un coin blanc de la texture, avant le couvercle dans l'index ; classe de nuit `bouche` (`soleil.ts`) et lueur de plafonniers tirée des mêmes uniformes, nulle le jour et à Noël. Premier essai par hauteur du monde : la margelle et la première contremarche restaient rouges (les trois trottoirs n'ont pas la même hauteur) et la lueur à 0,36 donnait un kaki éteint ; la classe se choisit donc par sommet, lueur à 0,8.
+- **Murs rouges** : couleur de sol de l'hémisphère de la nuit (`0xd88068` × 5,2) reçue de plein fouet par toute face verticale. La pierre des trois bouches (3 × 279 triangles) passe de `vcFlat` au maillage `t321-affiches`, sur un coin blanc de la texture, avant le couvercle dans l'index ; classe de nuit `bouche` (`soleil.ts`) et lueur de plafonniers tirée des mêmes uniformes, nulle le jour et à Noël. Premier essai par hauteur du monde : la margelle et la première contremarche restaient rouges (les trois trottoirs n'ont pas la même hauteur) et la lueur à 0,36 donnait un kaki éteint ; la classe se choisit donc par sommet, lueur à 0,8.
 - **Disque pointillé** : le couvercle se tramait avec le décor. `userData.devantSauf` donne à `devant.ts` la condition des pixels qui restent pleins (alpha sous 1,01 : couvercle et trémie) ; affiches, enseigne, plaques et margelle se trament comme avant.
 - **Trouvé en regardant** : les contremarches étaient à l'envers, donc absentes vues du fond ou d'en haut : le ciel (bleu clair le jour, magenta la nuit) passait entre les marches. Retournées, avec un essai.
 - **Enseigne et globe** : part émise par sommet (1,1 pour l'enseigne et le plan, 0,3 pour les affiches comme avant), globe en `MAT.ecran` ; allumés la nuit et aussi à Noël, comme les réverbères.
@@ -6829,7 +6829,6 @@ Décisions, chiffres et limites : `docs/lieux/augustin.md` et `docs/lieux/haussm
 - **Numéros de façades** : les fronts ajoutés décalaient les tirages de tous les suivants ; `t389` et `t402` l'ont vu (0,50 et 0,65 des sommets communs au lieu de 0,99). `graines` (`brouillon.py`) reprend ceux de la construction d'avant.
 - **`rangees`** (`plan_lieu.py`) fondait un long front en un immeuble quand son plus long mur n'était pas le premier : `fronts_par_immeuble`, par fiche, pour ne pas redessiner les autres lieux.
 - **Fusion** de T444, T456, T458 et T480 dans la branche : `augustin` se charge avec le nouvel écran, sans erreur de page.
-- **Poids total** : 15 083 269 octets téléchargés à la première passe, limite 15 000 000. Champs `pas` et `pas_sol`. **14 951 888 octets à la fin : la marge est mince pour le prochain lieu.**
 - **Poids total** : 15 083 269 octets téléchargés à la première passe, limite 15 000 000. Champs `pas` et `pas_sol`. **14 952 032 octets à la fin : la marge est mince pour le prochain lieu.**
 - **`t426`** : le plafond du boulevard passe de 0,13 à 0,15. Les 14 poses sont tirées à intervalles réguliers dans l'aire ; agrandie, elle en met une à (70 ; 1054), où le paquet v7 donnait déjà 0,1495, contre 0,1301 ici. La façade y change donc un peu vite, avant comme après T455 ; pas corrigé.
 - Pas lancés, sans accord du propriétaire : `regression`, `multi`, `ab`, `perf`, `--impact`, `--profond`.
@@ -6910,6 +6909,111 @@ Page construite, vrai chargement en Chrome logiciel (100 s) : 42 phrases passée
 
 **Vu** à 568 × 320, 667 × 375 et 932 × 430 : à pied, en voiture, rue Royale, boulevard Haussmann, en ligne à deux, aux deux échelles ; nuit, Noël et retour : bouton caché puis rendu. **Non vérifié** : iPhone (netteté à 2 px par point, encoches réelles, fluidité pendant un pincement), suites de rendu (`hud`, `regression`, `multi`…).
 
+## T492, les sculptures du Louvre : vrais scans réduits (26 déc.)
+
+**Trouvé.** Sketchfab demande un compte pour télécharger ; les mêmes fichiers CC BY sont publics dans Objaverse 1.0, copié sur Zenodo (un enregistrement par œuvre, licence écrite) et Hugging Face (`object-paths.json.gz` donne le chemin de chaque numéro). Recensement, licences et œuvres sans scan : `docs/details-louvre-sculptures.md`.
+
+**Chaîne (`tools/lieux/commun/scans.py`, numpy seul).** Glb lu à la main, sommets soudés, redressement, recadrage par fractions de boîte, petits morceaux ôtés, grille jusqu'à 14 000 triangles, puis fusions d'arêtes par quadriques. La grille soude des plis : avec les seules règles strictes la réduction s'arrêtait à 1 496 (Montaigne), 2 767 (Louis XIV) et 3 213 triangles (France victorieuse) au lieu de 1 200 ; deux passes plus souples finissent le travail. Sans poids sur la tête, les visages devenaient des cônes : `soin` y multiplie l'erreur par 6 à 25. À 1 200 triangles le cavalier était méconnaissable de loin (250) : il en a 3 556 et 698, le quadrige 3 997 et 899, un soldat 700 et 160. Normales prises sur le scan, occlusion dans 64 directions sur 160 000 points. Les 18 œuvres se refont en deux minutes environ sur quatre cœurs.
+
+**Poids.** 18 fichiers, 363 ko en base64 dans le dépôt, rien dans la page ni dans un paquet. Un modèle posé coûte ses sommets (position, normale, couleur) et un appel par lot.
+
+**L'arc.** Son scan (2 275 528 triangles) est mis à l'échelle sur 19,5 m de large ; la hauteur retombe alors à 2 % près sur les 14,6 m connus, mais l'emprise d'OpenStreetMap (18,4 m) est plus petite de 6 %. Les casques et le tablier du sapeur ont permis de nommer les soldats et de dire quelle face est celle du Louvre ; une photo de ce côté le confirme, chevaux de face. Dos des soldats et dessus du quadrige : bouchés par le scan, invisibles d'en bas.
+
+**Les 86.** Marques rouges du plan de Commons relevées au pixel (0,74 m), calées sur l'arc et le bassin de la cour Carrée : la pyramide retombe à 1,6 m près. Numéros et noms : fiche du musée.
+
+**Limites.** Visages esquissés, plis perdus sur Montaigne et la cape de Louis XIV à 1 200 et 3 600 triangles. Aucun modèle vu dans le jeu ni sur iPhone ; hauteurs « ≈ » estimées. `zenodo` NC : fichiers Draco, non lus.
+## T494 : moteur pour les lieux du Louvre (26 déc.)
+`LOIN` 2 000 ; `zoneEn(x, y, voiture)` : un lieu à voitures passe devant un lieu à pied qui le recouvre (relais `admettre` et `rappelerVoitures`, page `zones-mobiles.ts`) ; un solide d'un lieu à pied à la portée d'une voiture du lieu voisin l'arrête (`voituresPres`, `world.ts`) ; `ZONES_PROTO` 6, `augustin` rang et proto 7 (`lieu.py --catalogue`) ; `defautsChaine` admet un lieu à voitures derrière un lieu à pied s'il a des voitures garées ou un enfant ouvert aux voitures. Essai `test/t494.test.mjs` (7 cas, catalogue d'essai, vrai serveur construit avec lui) : chaque changement retiré à son tour en fait échouer au moins un. Aucun lieu du catalogue actuel n'est à pied avec un lieu à voitures par-dessus : rien ne change pour eux. Aucun test de rendu, rien vu à l'écran ni sur iPhone ; serveur à redéployer à la main.
+
+## T491 : relevé d'architecture du Louvre (26 déc.)
+
+Quatre documents `docs/details-louvre*.md`. Sources : API OpenStreetMap et miroir Overpass (repli ajouté à `releves.py` pour `rivoli` et `quai`, plus de 50 000 nœuds), opendata.paris.fr, vignettes Wikimedia Commons. Mesuré sur les relevés : palais tourné de +5° par rapport au repère ; pyramide centrée en (1189,2 ; 23,4) ; travée des arcades de Rivoli 3,6 m (lanternes, x 203–694) ; deux rangées de candélabres à v = ±56 dans la cour Napoléon ; fontaine de la cour Carrée en (1398 ; 44). Les `h_et_max` des volumes de la Ville sont des nombres de niveaux, pas des mètres. Teintes : médianes de petites zones lues sur les vignettes, à recouper.
+
+Photos : planches et `sources.md` dans `planches/louvre-ref/` du bac à sable de session (hors dépôt, perdu avec la session). Wikimedia répond vite 429 (API, pages et vignettes) : espacer, regrouper les titres dans une seule requête.
+
+## T498, la cour Carrée du Louvre, étape 2 (26 déc.)
+
+**Lumière.** Trois causes au gris : couleur des mailles à l'ombre trop faible (`COULEURS`), ombre du sol à 0,62 (`OMBRE` 0,5), teintes du pavé. Médianes à la caméra de jeu, avant puis après : façade ouest à l'ombre 89, 80, 73 → 119, 104, 87 ; dalles à l'ombre 94, 86, 87 → 152, 139, 130 ; dalles au soleil 160, 149, 139 → 165, 151, 142 ; pavés à l'ombre 75, 67, 65 → 113, 102, 95.
+
+**Vestibules (`vestibule`).** Les baies latérales donnent sur un volume réel et praticable : colonnes, murs et porte solides, aire élargie de quatre boîtes. Le mur de façade a un dos, sinon on voit à travers depuis l'intérieur. Les feuilles du sol se recouvrent de 6 cm : bord à bord, le fond perçait en pointillé.
+
+**Vitres.** Le bleu venait du métal du masque, le même partout : chaque carreau a maintenant sa part de reflet (`Champ.q`), et le verre est brun, ce qui rend le reflet du ciel neutre.
+
+**Figures (`figures_carree.py`).** Un corps par articulations (en têtes, huit de haut), volumes fondus par maximum lisse, étoffes le long d'une courbe à plis, ailes, attributs. Les attitudes viennent des photos ; la Renommée et la Gloire, la Guerre et la Paix, l'Histoire et la Victoire sont attribuées de mémoire à chaque avant-corps, non vérifiées sur photo.
+
+**Coût.** 1 074 448 → 1 269 648 octets, 44 653 → 48 755 triangles, 17 appels inchangés, 17,1 → 19,9 Mio (atlas 2048 × 1280). Vues : 19 à 89 appels, 45 000 à 198 000 triangles avec les passants. Temps d'image : non mesuré.
+
+**Limites.** Cariatides et reliefs hauts lisibles seulement de près, donc peu à la caméra de jeu ; gravures des frontons identiques sur trois fronts ; pas de pigeons ; nuit non regardée ; jamais vu sur iPhone. Essais ajoutés à `t498.test.mjs` : baies ouvertes, vestibule atteint, colonnes et fond qui arrêtent, place du repli.
+
+## T498, la cour Carrée du Louvre, étape 1 (26 déc.)
+## T497 : le lieu `louvre`, étape 1 (26 déc., builder-visual)
+
+**Construction.** Trois modules neufs dans `tools/lieux/commun/` : `louvre.py`, `palais_louvre.py`, `pyramide_louvre.py`. Le palais tient dans un atlas de 1 024 × 1 280 (cases de 5 m) ; chaque travée est en vrais plans (galerie de 5 m derrière les arcades, terrasse à 8,2 m, étages en retrait), et se range d'après le soleil dans trois maillages : au soleil, dos au soleil, dans l'ombre portée. Un quadrilatère à cheval sur une ombre est coupé en quatre une seule fois : deux coupes donnaient 43 976 triangles au pire, une seule 35 638.
+
+- **Arc.** `arc_relief.py` projette le scan (CC BY 4.0) sur ses quatre façades : hauteur de chaque pixel, d'où relief, creux, soleil et ombres portées, en gris dans `scans/arc-relief.webp` (110 Ko, versionné ; le scan ne l'est pas). `arc_carrousel.py` teinte cette image (pierre, frise rouge, marbre rose, bronze) dans une planche de 1024² et bâtit piles, quatre baies, croisées d'arêtes, caissons, impostes, entablement à ressauts, huit colonnes. Deux matériaux sur la même planche, un par lumière (faces au soleil, faces à l'ombre). 2 524 triangles.
+- **Quadrige et soldats** : un seul modèle, une pose, 9 594 triangles, 2 175 au-delà de 46 m. `scans.verser` a servi tel quel.
+- **Sol** : `FeuilleJardin` posée de x 586 à 1119, même échelle que le jardin (le grain du shader en dépend) ; masque au quart de la définition. Clarté par paliers de 5 et ombre par paliers de 16 sur 255. Jusqu'à x = 591 la feuille reprend celle du paquet `tuileries` livré, fondue à x = 600 (`_raccorder`) : à rebâtir après chaque version du jardin ; essai `t496-raccord.test.mjs`.
+- **Lointain** : `remplace` nomme `louvre-loin` et `louvre-massifs` (T495) ; sans cela l'arc du lointain se dessinait dans les baies du vrai (règles `marche-*`).
+- **Rouge** : `paquets-poids.test.mjs` compte 15750271 octets en gzip pour 15 000 000 permis (limite du propriétaire) ; limite non touchée, décision attendue.
+- **Vu et non corrigé** : un pointillé clair d'un pixel sur les dalles sous l'arc, selon l'angle ; cause trouvée à l'étape 2 (B838, ci-dessous) : le fondu devant la caméra, pas le sol.
+- Le cœur des massifs est peint au sol ; les arbres libres sont ceux de la place, sans essence propre.
+- Essai : `t496-carrousel.test.mjs` (baies et rampe libres, piles et marches solides, témoin sans l'arc, niveaux des œuvres).
+## T496, étape 2 : œuvres, massifs, ifs, relief, limite par lieu (26 déc.)
+
+- **Figures modelées** (`figures.py`) : maillage MakeHuman (CC0, dépôt `mpfb2`, dossier donné par `MPFB_DATA`), poses par direction d'os, déformation par quaternions duaux (pas de coude ni de genou pincé), chevelures, draperies, félins, centaure et roches en capsules fondues puis surface par cases traversées ; les triangles que rien ne voit sont ôtés avant réduction. 806 à 1 487 triangles, puis 130 à 289.
+- **Deux niveaux** : le noyau est le niveau léger, chaque sommet ramené sous la surface fine, cuit dans la pierre ou le mobilier (aucun appel) ; la figure fine a une portée de 30 m et rétrécit de 24 à 30 m. Un seul modèle par œuvre : cinq au plus à portée à la fois, vers (920 ; 49), points inaccessibles compris.
+- **Règle `budget-appels`** : elle comptait un lot à portée comme toujours dessiné (62 appels) ; three.js n'émet aucun appel pour zéro copie. Un lot à portée ne compte plus que là où une copie est à portée, au pire endroit, cherché tous les 2 m (27 appels, comme tous les 10 m).
+- **Poids** : 2 095 884 octets au premier jet ; ramené à 1 765 836 par l'ordre des triangles (`scans.suite`), des pas plus larges sur les figures (4 mm, normales au 1/32), et une clarté du sol tenue le long des lignes (`_tenir`, écart au plus 6 sur 255).
+- **B838, cause** : le fondu qui ouvre un mur devant la caméra garde tout ce qui est à moins de 8 mm du sol (`DEVANT.ras`, T423, `client/src/decor/devant.ts`) ; le pied du mur effacé restait, d'où un pointillé d'un pixel à x = 956,6, plan de la face de l'arc, et non dans le shader du sol. Corrigé ici en posant les murs de l'arc et les socles à 1,6 cm du sol (à 1 cm il en restait quelques points). Le même trait peut se voir sous toute façade d'un autre lieu : la correction générale est dans `devant.ts` (garder seulement les faces tournées vers le haut), B846, non faite.
+- Les visiteurs devant les œuvres (`vie.gens`) ne se posent pas sur les pelouses, où sont presque tous les Maillol : 9 passants sur 150 dans le quatrième cinquième.
+- Sièges : inchangés, 210 (règle `vie-sieges`), aucun entre x 834 et 916, où OpenStreetMap n'en montre pas.
+
+## T495 : le Louvre lointain, à part et au relevé (26 déc.)
+**Pyramide.** Trois couches triées : charpente derrière, verre, montants devant ; une texture à niveaux porte 2 × 2 losanges, donc aucune ligne en géométrie et le trait s'éteint au loin. Le verre et l'eau dérivent de `t38-vitres` et `eau-bassin` : reflet du ciel par la carte d'environnement, aucun nouveau programme (10 matériaux dérivés, 0 écart à la règle `budget-materiaux`). Vitres du palais moins métalliques (105 au lieu de 185) : elles viraient au bleu vif.
+
+**Pièges.** Une aire est rétrécie du rayon du marcheur boîte par boîte : deux boîtes qui se touchent laissent une fente, il faut qu'elles se recouvrent. Dans une feuille de sol à 0,3 m par point, des joints foncés de 0,3 m deviennent un grillage flou : laissés à la texture de près. `sansPlace` n'agit que dans une chaîne.
+
+**Horloge.** Face ouest aux cotes de `cour_carree.py` : attique à cadran (20,2 à 24,4 m), étage à trois baies jusqu'à 31 m, fronton ; dôme (31 à 40,6 m, crête 42,1) et fond du passage dans deux maillages à part que `carree` remplacera.
+
+**Pièges.** L'uv de pierre est bornée à 4 m : recaler le cadre à la naissance de l'arc, sinon le haut des arcades sort noir. Une vue peinte derrière une grille prend l'éclairage du mur qui la porte : lui donner le soleil comme normale. Le passage ouest a besoin de solides jusqu'à sa porte, sinon on traverse ses murs.
+
+**Limites.** Jet en cloche au lieu de plusieurs gerbes ; porches latéraux des pavillons fermés de portes alors qu'ils sont ouverts à l'ouest et au nord ; vitres plus bleues que sur les photos ; vues des trois grilles peintes, simplifiées ; front sud supposé. Jamais vu sur iPhone, ni de nuit.
+
+## T497 : le lieu `louvre`, étape 2 (26 déc., builder-visual)
+
+**Images.** L'atlas peint à plat est remplacé par `atlas_louvre.py` : 25 morceaux en champs de hauteur (`atlas_carree.Champ` : figures, guirlandes, rinceaux), éclairés d'en haut à gauche et noircis dans leurs creux, 2 048 × 1 280 en WebP. L'aile suit la photo de la terrasse : colonnes cannelées engagées, claveaux, clef à mascaron, écoinçons, caissons sous l'arcade, croisée à fronton triangulaire sur consoles, attique, corniche à modillons, balustrade à amortissements.
+
+**Volumes.** Baies de l'attique peintes et non plus creusées : la place gagnée paie cariatides en demi-rond, côtes de plomb et œils-de-bœuf des dômes, groupes d'angle, verrière des guichets, petites arches ouvertes.
+
+**Lumière.** Les flancs ouest des pavillons étaient dans leur propre ombre (boîte d'ombre 10 cm trop large) : murs bruns en plein soleil. Pierre de l'atlas éclaircie, soleil ramené à (0,86 ; 0,83 ; 0,77), renvoi de l'ombre porté de 1,92 à 3,2. Sol : gain (1,17 ; 1,185 ; 1,135) contre le bleu du ciel, qui le rendait lilas.
+
+**Statues.** `scans.py` : `goethe`, `schiller` (monument de Weimar coupé en deux), `rude`, et `montaigne` refait ; 1 200 triangles à moins de 17 m, 84 à 150 au-delà ; la hauteur du second niveau est maintenant celle du premier. Cinq lots, dont deux pour l'ombre, où chaque sommet porte ce que la cour lui renvoie. Louis XIV : 3 600 triangles, 700 au-delà de 40 m, socle de 3,25 m.
+
+**Mesures.** 1356012 octets, 49 778 triangles au pire, 33 appels, textures 20,9 Mio (étape 1 : 1 051 544 ; 35 953 ; 21 ; 14,0). Mêmes six vues, étape 1 puis 2 : 24 à 82 appels puis 29 à 85 ; 55 109 à 181 493 triangles puis 68 022 à 195 424 (le personnage, tiré au sort, change d'une prise à l'autre). Les deux essais ajoutés échouent quand on lève les statues de 60 cm et qu'on met la file dans le bassin. Temps d'image, nuit, iPhone : non vérifiés. Commons répondait 429 : aucune photo de plus, travail sur celles de l'étape 1.
+
+## T496 : jardin du Carrousel et son arc, étape 1 (26 déc.)
+
+Paquet `carrousel-v1.txt` : 1 304 028 octets (62 % de 2 Mo), 24 appels de dessin et environ 30 000 triangles au pire (règles `budget-*` de `lieu.mjs`, hors arbres de la place), textures 17,6 Mio (73 % de 24 : au-dessus des 62 % visés).
+
+- **Arc.** `arc_relief.py` projette le scan (CC BY 4.0) sur ses quatre façades : hauteur de chaque pixel, d'où relief, creux, soleil et ombres portées, en gris dans `scans/arc-relief.webp` (110 Ko, versionné ; le scan ne l'est pas). `arc_carrousel.py` teinte cette image (pierre, frise rouge, marbre rose, bronze) dans une planche de 1024² et bâtit piles, quatre baies, croisées d'arêtes, caissons, impostes, entablement à ressauts, huit colonnes. Deux matériaux sur la même planche, un par lumière (faces au soleil, faces à l'ombre). 2 524 triangles.
+- **Quadrige et soldats** : un seul modèle, une pose, 9 594 triangles, 2 175 au-delà de 46 m. `scans.verser` a servi tel quel.
+- **Sol** : `FeuilleJardin` posée de x 586 à 1119, même échelle que le jardin (le grain du shader en dépend) ; masque au quart de la définition. Clarté par paliers de 5 et ombre par paliers de 16 sur 255. Jusqu'à x = 591 la feuille reprend celle du paquet `tuileries` livré, fondue à x = 600 (`_raccorder`) : à rebâtir après chaque version du jardin ; essai `t496-raccord.test.mjs`.
+- **Lointain** : `remplace` nomme `louvre-loin` et `louvre-massifs` (T495) ; sans cela l'arc du lointain se dessinait dans les baies du vrai (règles `marche-*`).
+- **Rouge** : `paquets-poids.test.mjs` compte 15750271 octets en gzip pour 15 000 000 permis (limite du propriétaire) ; limite non touchée, décision attendue.
+- **Vu et non corrigé** : un pointillé clair d'un pixel sur les dalles sous l'arc, selon l'angle ; il vient du shader commun du sol (cause non trouvée, B838).
+- Le cœur des massifs est peint au sol ; les arbres libres sont ceux de la place, sans essence propre.
+- Essai : `t496-carrousel.test.mjs` (baies et rampe libres, piles et marches solides, témoin sans l'arc, niveaux des œuvres).
+## T495 : le Louvre lointain, à part et au relevé (26 déc.)
+
+- `lointain-ville` 8 490 → 6 080 triangles ; `louvre-loin` 6 082, `louvre-massifs` 65 images (25 anciennes, 40 des carrés du Carrousel) ; `tuileries-loin` et `lointain-royale` inchangés.
+- Reste de la ville comparé triangle à triangle (position et couleur) à la version d'avant : aucun écart hors de l'est du jardin et de la rue de Rivoli ; les images d'arbres de la ville et du jardin sont les mêmes, à l'identique. Les 28 tirages par côté des anciennes ailes sont consommés ; les îlots de Rivoli sont glissés de 12,4 m sans changer de dimensions (`ilot` tire selon ses longueurs).
+- Emprises lues dans le relevé brut du palais : aile de Marsan y 134–164 (x 827–951), Rohan y 142–164 (x 951–1091), Grande Galerie inclinée de 5°, cour u −91 à +121.
+- Captures à la caméra de jeu, avant et après : 68 → 70 appels à l'obélisque vers l'est, 41 → 43 à la grille, 50 → 52 (400 ; 0), 36 → 38 (585 ; 0), 31 → 33 (585 ; 140) ; 77 et 94 inchangés vers l'ouest et le sud. Triangles, mêmes caméras fixes : +3 780 (arc) à +5 040 (Marsan).
+- Trouvé en route : au pied du mur du jardin (x < 160) et derrière la clôture (y 158 à 168,5), l'ancienne chaussée cachait un sol manquant ; comblé. Deux pavillons dans le plan du pignon de leur aile scintillaient : décalés de 1 m.
+- Test périmé remplacé : « la chaussée ne couvre pas le jardin ouvert » lisait le texte du source, il mesure maintenant le maillage.
+- Premier `--fast` rouge : la vue de nuit (-70 ; -30) dépassait le plafond de T432 (204 608 pour 201 600). Plafond gardé : baies et plates-bandes ne sont dessinées qu'à partir de x = 200 (marge 6 m) ; quatre vues de nuit 207 009, 217 689, 200 260, 223 564, sous leurs plafonds.
+- Page : 4 113 345 → 4 119 995 octets (+6 650). Aucune texture, aucun programme : le matériau de la ville et celui des images d'arbres.
+- Non lancés : `lointain`, `tuileries` en navigateur, `nuit`, `regression`, `perf`, `ab`. La nuit a été regardée en deux captures ; Noël seulement par `t435.test.ts` (couleurs recuites).
 ## T490 — Le bas des Champs-Élysées (26 déc., builder-visual, branche `claude/champs-elysees`)
 **Lieu.** `champs` v1 : l'avenue de la place à la place Clemenceau, les jardins des deux côtés, l'avenue Winston-Churchill entre le Petit et le Grand Palais, posés à l'emprise du relevé (`palais.py`). Détail : `docs/lieux/champs.md`.
 
@@ -6977,12 +7081,67 @@ Au tiers (±30 %) et aux deux tiers (±25 % ou 2 s), les douze chargements « ap
 - Trouvé : un corps téléporté au milieu du grand bassin octogonal y reste (point fixe du repoussement, B818) ; d'où le test par distance aux solides.
 - Non lancés : tous les tests de rendu (`regression`, `multi`, `demarrage`, `accueil`, `zones`).
 
+## T500 : moteur, les portes des zones en graphe (26 déc.)
+
+- `shared/zones.ts` : `ZoneCat.liens`, table `PORTES` (portes de parent, puis liens), `porteVers` par parcours en largeur calculé au chargement, `rangEn` par le plan de la porte commune, `LOIN_M` 180. `client/src/zones/zones.ts` : une barrière par porte (`BARRIERES`), `venue` (retour par un lien), `deTrop` (plus de deux sorties de la place), `sansMurs` et `masquer` (chaîne sans murs), pièces de la place remplacées ou voilées par deux zones à la fois. `zones-mobiles.ts` : une voiture d'une zone liée n'est plus retenue par un joueur d'une autre zone.
+- Chaîne sans murs : la place n'a plus de seuil à elle, elle suit le jardin ; sur la chaîne d'essai (`cour`, 3 m de caméra derrière), une seule bascule à 180 m, une au retour à 150 m ou moins, jamais une image avec la place et le `repli`, ni sans aucun des deux. Les arbres de la place, hors de la liste des pièces fixes, partent par le masque des arbres.
+- `zones-chaine.test.mjs` : inchangé, ses vingt cas passent. `zones-boucle.test.mjs` : 16 cas, environ 5 s.
+- Témoins : chaque changement du moteur retiré à son tour fait échouer au moins un cas de `zones-boucle` (17 essayés) : plus court chemin ; plan des liens ; zone d'où l'on vient ; seuil de profondeur au lieu de l'image commune ; arbres gardés ; aire ouverte avant la barrière ; retrait en vue ; trois sorties dessinées ; pièce commune rendue ; voile commun rendu ; voitures retenues ; passants par la parente seule ; barrière à 3 s (62 m/s retenu) ; reprise à 60 s ; fermeture au plus près ; trois zones dessinées ; pas de signe.
+- Trouvé, laissé tel quel (déjà le cas avant, sans `liens`) : deux sorties de la place dont la règle d'approche se met à jouer dans le même pas chargent toutes deux, `prise` n'étant relevé qu'une fois par pas ; vu en posant une moto à 62 m/s en (5 ; -60). À régler avant d'ouvrir les angles de la place (T501).
+- Page, mêmes sources avec et sans T500 : 4 185 734 → 4 187 256 octets (+1 522). `--fast` après fusion : 3 274 essais verts, un rouge qui n'est pas d'ici (`paquets-poids`, 16 544 656 octets pour 15 000 000 : les paquets des lieux du Louvre).
+- Non essayé : `chargerZonesDe` (départ dans une zone liée) et `cadre.mjs` avec un vrai lien, faute de lieu qui en ait un. Aucun test de rendu, rien vu à l'écran ni sur iPhone.
 ## T481 : correctif des zones enchaînées (relecture de la PR #236)
 
 - Lieu en zone enchaînée, porte parente en vue : la parente (rang plus bas) chargeait d'abord, puis `libre` la comptait et la zone du joueur ne chargeait jamais (15 s, départ sur la place). Et `E.vise` faisait passer la porte suivante pour voulue : `depassee` abandonnait la parente à chaque pas. Correctifs dans `zones.ts` : la parente n'est voulue qu'une fois la zone du joueur inscrite ; rien ne cède tant que `vise >= 0`.
 - Trouvé par la sonde sans `?zones=1` : l'unité `lieu` durait 15,0 s (plafond) aux trois lieux, à une tranche de 4 ms par image rendue en logiciel, et (-121 ; 1171) retombait sur la place. Tranches de 50 ms derrière l'écran : 10,3 s en (0 ; 720), 9,2 s en (-121 ; 1171), 7,5 s en (-10 ; 1030), les trois reposés au lieu retenu (11,3, 9,4 et 7,9 s après fusion de T472 et T474 ; Chrome, rendu logiciel, 844 × 390, images datées à 60 i/s jusqu'à « prêt » pour que le calibrage ne tombe pas au minimum, une passe). Sans ce leurre : finesse au minimum, départ sur la place, souvenir intact.
 - Tests : `zones-chaine.test.mjs`, « reprise au dernier lieu » (5) ; sur le code de la PR #236, 3 échouent ; chaque correctif retiré seul en fait échouer au moins un.
+**Mesures.** 1 051 544 octets, 35 953 triangles au pire, 21 appels, textures 14,0 Mio. Vue entière à la caméra de jeu : 22 à 44 appels, 50 000 à 78 000 triangles. Avant que `parent` soit dans la fiche, le regard vers l'ouest dessinait aussi la place (82 appels, 191 560 triangles) ; à remesurer au raccord, où `sansPlace` agit. Temps d'image : non mesuré. iPhone : non vérifié.
 
+## T501 : les deux sorties est de la place (26 déc., builder)
+
+- **Portes.** Rangs 3 et 4 de `GATES`, (105 ; ±165,2), `x1` 6,3, `pivot` 6,5, `reach` 6,3. Le brief disait ±165 et 165,5 : ajusté pour que les deux coffrets de chaque barrière tiennent dans l'aire de jeu. L'axe du relevé coupe x = 106,5 à y ≈ 165,6 et ≈ -164,9.
+- **La place n'a pas bougé** (comparaison avec `shared/` de la base, dans le même essai jetable) : 360 solides, les mêmes dans le même ordre une fois retirés les 10 des sorties (370) ; mobilier et files identiques ; sol différent sur 1 114 points d'une grille de 0,5 m (291 975 points), tous dans les deux angles ; écart aux solides d'un corps de 0,35 m identique partout ailleurs. Foule d'ambiance : 197 personnes sur 200 à la même place ; une équipe de 3 marcheurs traversait la nouvelle chaussée, son trajet passe de 24 à 14 m (`EST` dans `ambiance.ts`).
+- **Tirages.** Lire la nouvelle surface dans les tirages déplaçait toutes les taches, feuilles, plaques et gens de la place : ils lisent `surfaceSansSorties`, puis ce qui tombe sur la chaussée est retiré. T292 (foule des quatre premières places) l'a montré.
+- **Promeneurs.** Raccourcir les deux zones de `PED_ZONES` qui finissent à x = 102 changeait les buts de tous : elles restent, quitte à ce qu'un promeneur marche au bord de la chaussée fermée. Une seule des trois graines de `comportements` bouge, à 86,4 s : un promeneur projeté touche le coffret de la barrière sud-est (empreintes relevées).
+- **Sol peint.** Comparé texel à texel : seuls changent les deux angles et une bande étroite au pied du mur est.
+- **B844.** Première idée, la porte la plus proche : à 62 m/s vers la rue Royale, le jardin se chargeait, s'ouvrait, puis disparaissait en pleine vue (deux cas de `zones-chaine` rouges). Retenu : `passage`. Le nouvel essai échoue sur l'ancien `zones.ts` (`['rue', 'jardin']` au lieu d'une seule).
+- **Coût.** Page 4 228 960 → 4 234 901 octets (+5 941, sur la base qui contient T502 et T499). Un maillage de plus (`quai-loin` ; avant la fusion de T502 il portait les deux rues et s'appelait `sorties-est-loin`, la rue de Rivoli est maintenant dans `rivoli-loin`), 128 programmes avant comme après. Triangles du décor de nuit, vues les plus lourdes : +1 700 à +2 000 (deux barrières ≈ 370 chacune, bordures, rues), sous 1 % ; plafonds relevés de 1 % (`t391`, `t432`) et 102 maillages le jour, 107 la nuit et 116 au départ, un de plus chacun (`t390`), avec ceux de T502, `quai-loin` passe par `fenetrer`. Appels (rendu logiciel, passants variables) : 48 → 49 au nord-est (88, 160), 43 → 44 devant la porte ; 37 → 39 et 34 → 36 aux mêmes points du sud-est (la barrière ou la peinture, déjà dans le jeu, y entrent dans le champ). Temps d'image : non vérifié.
+- **Fusion avec T499 et T502.** Les deux rues, sorties de `lointain-ville`, auraient disparu vues du Carrousel, qui ne garde que les pièces de `horizon` : elles suivent la ville (`deVille`, `zones.ts`), avec un essai qui échoue sans cette règle.
+- **Essais repris** : `ouvertures` (22 volumes et 10 lisses), `sim` (6 morceaux de trottoir au lieu de 4), `t291` (un troisième enrobé), `t495` (la rue est dans deux maillages), `peinture` (deux passages ; tolérance 2e-5, un pas de flottant à 190 m), `densite` (compte aussi `surfaceSansSorties`).
+## T499 : du jardin des Tuileries à la cour Carrée, livraison 1 du Louvre (26 déc.)
+
+- **Images de voisins.** `tools/lieux/commun/vue_lointaine.py` découpe le paquet voisin : seuls les triangles vus d'une liste de poses (12 px au moins), feuilles d'images réduites par 4, arbres en cartes. `carrousel` montre ainsi le palais et la pyramide, `louvre` l'arc, ses arbres et, par le passage de l'Horloge, la cour Carrée (704 triangles une fois les deux porches opaques posés, 4 258 sans), `carree` la cour Napoléon.
+- **`horizon`.** Peindre le jardin et la ville dans le paquet de `carrousel` (97 % de ses octets) était impossible : la ville lointaine et le jardin de loin de la place restent dessinés derrière la chaîne quand la place part ; le paquet ne porte que l'obélisque.
+- **Chargement à 140 m** (`LARGE`, `cycle.ts`) dans la chaîne ouverte : à 60 m, le palais aurait remplacé son image en pleine vue, à taille triple.
+- **Porte du jardin.** Bordure ouverte sur la Grande Allée (|y| ≤ 13,5) ; sol coupé à x = 590, la suite en `loin-carrousel-*`, que `carrousel` remplace. Ses ifs et haies du bout y sont : dessinés une seule fois.
+- **Vu à l'écran, corrigé.** Le palais se voyait de part en part depuis le passage de l'Horloge (murs ouverts par la caméra, rien derrière) : coupes sombres tous les 2 m et sol sous le pavillon. La pyramide manquait dans son image (verre et châssis au même plan) : gardés entiers. Deux constructions de suite des trois paquets : octets identiques.
+- **Arrêt au passage de l'Horloge, trouvé au clavier au retour.** Deux causes. L'aire du passage avait 2,1 m de demi-largeur côté `carree` et 1,7 côté `louvre` : une marche de 40 cm à la porte ; 1,7 partout. Et `borner` (`shared/zones.ts`) annulait la vitesse axe par axe : le long d'un bord de biais le joueur s'arrêtait au lieu de glisser ; seule la part qui sort est ôtée, identique pour un bord droit. Cela vaut pour toutes les rues de biais. Essai : trois portes, cinq écarts, trois biais, deux sens.
+- **Réuni avec T550.** Les barrières fermées qui freinent une voiture (`shared/portes.ts`) suivent le graphe `PORTES`, liens compris. Une seule règle choisit la porte qui charge, celle de T550 (`chemin`) : `passage` (B844) est retirée, son essai passe. Rien n'est demandé d'avance pour la porte d'après celle qui se prépare : dans la boucle d'essai à 62 m/s un paquet partait deux fois.
+- **Fusion avec main.** `ZONES_PROTO` 7 pour les trois lieux (6 est Saint-Augustin) ; `zonesDuLieu` (T531) lit les portes en graphe de T500.
+- **Carte du joueur.** « Jardin du Carrousel », « Cour Napoléon », « Cour Carrée » ; signes `arc`, `pyramide` et `gare` : la gare Saint-Lazare devient un repère, son nom n'avait plus de place à l'ouverture depuis que la carte va jusqu'à la cour Carrée. Marges du cadre 22 et 54 px (26 et 40 avant). À 568 × 320 et 667 × 311, un nom (place Saint-Augustin) passe sous un bouton à l'ouverture.
+- **Essai de la vraie chaîne** (`t499-chaine.test.mjs`, 11 cas) : vrais catalogue, aires, solides et noms de maillages ; témoins : sans `horizon`, ville et jardin de loin manquent ; bornes ôtées, une voiture entre dans la cour Napoléon.
+- **Parcours au clavier**, page construite, rendu logiciel : aller et retour sans arrêt ; appels et triangles relevés tous les douze pas et sur huit caps à chaque porte. Porte du jardin 105 et 257 000 ; x = 606, 110 et 271 000 ; x = 760, 105 et 274 000 (après les fusions de T501 et T550 : 114 et 277 000, 113 et 288 000 ; en marchant, une pointe à 115 et 323 000 à x = 624) ; x = 778, 50 et 81 000 ; porte de la place 63 et 112 000 ; porte de l'Horloge 60 et 117 000 ; cour Carrée 63 et 116 000. Dans ces sondes l'horloge du jeu va plus vite que la vraie : la porte y attend 1 à 3 s le chantier ; temps réel sur iPhone non vérifié.
+- `t492-scans` était déjà vert (24 sur 24) : rien à corriger dans `schiller`.
+- Non fait : temps d'image, nuit, multijoueur, iPhone.
+
+## T502 : rue de Rivoli, étape 1 (26 déc.)
+
+- **Deux lieux, un module.** `rivoli` (rang 11) et `rohan` (rang 12, parent `rivoli`, lien avec `louvre` au passage du milieu des guichets), hors jeu. Un front d'immeuble est un `Pan` d'une chaîne : toute pièce en saillie (balcon, corniche, comble) ou en retrait (galerie) se coupe sur la bissectrice de l'angle, ce qui donne sans cas particulier l'angle de Castiglione, en biais, et la place des Pyramides, dont les arcades tournent quatre fois. Travées de 3,6 m, ajustées à l'îlot (3,755 m sur le plus court).
+- **Relief selon la vue.** 2 : arcades percées, galerie, vitrines en creux, deux étages de croisées en tableau ; 0 : une image par travée (l'autre moitié de la rue, au-delà de 20 m de la porte). Dessous et dessus que la rue ne voit pas : ôtés.
+- **Soleil dans la galerie.** Calculé au sol : le rayon doit passer par l'ouverture au nu et au revers du mur ; il laisse des taches en forme d'arcade.
+- **Lointain.** `rivoli-loin` : la rue sortie de `lointain-ville` (12 210 sommets avant, 10 410 après, aucun déplacé : les 219 tirages des anciens îlots sont rendus à la suite). Façades au plan des deux lieux : contrôle `raccord` 0 tronçon faux sur 60 pour `rivoli`, 18 sur 97 pour `rohan` (dômes du Louvre lointain, exception motivée). Sa sphère contient la place : c'est sa boîte qui dit si elle est dans le champ (sans cela, 239 et 377 triangles de trop pour les plafonds de `t391` et `t432`). Un appel de plus sur la place : temps d'image non mesuré.
+- **Contrôles.** `lieu.mjs` vert pour les deux ; `t502.test.mjs` : pas des arcades, chacune praticable, piliers qui arrêtent (et n'arrêtent plus sans leur solide), galerie continue, statue sur son refuge. Vues au jeu de jour seulement, en rendu logiciel ; rien sur un vrai iPhone.
+- **Sources.** OpenStreetMap et bordures de la Ville ; photos regardées, non reprises : « Arcades, Rue de Rivoli, Paris 26 December 2016 » (deux vues, CC BY 2.0), deux vues de la Jeanne d'Arc de Frémiet (CC BY 2.0, CC BY-SA 2.0).
+
+## T551 — Finitions du boulevard, d'après la relecture (26 déc., builder-visual, branche locale `t532-finitions`)
+
+Décisions et causes : `docs/lieux/haussmann.md`, T551. Paquets `haussmann` v10, `augustin` v5, `havre` v8, `tronchet` v11, `royale` v23.
+
+- **Fantôme, cause trouvée par lancer de rayon dans le paquet** : rien au cap 160 sous 23 m, un pignon de comble au-dessus. Coupes horizontales à 8, 14 et 23,5 m depuis une grille de l'aire (496 poses à Saint-Augustin) : 328 vues d'un toit flottant vers (-444 ; 1068), 198 vers (-408 ; 816), 102 vers (-672 ; 768) avant ; après la première passe, 0, 66 et 0 ; les 66 venaient des façades nues adossées à un immeuble (pignon depuis 12 m, puis 16 m de profondeur) : 20 au dernier comptage, avant la fusion de T553 et T554, les autres points à 5 ou moins. `haussmann` garde 105 et 96 vues vers (-180 ; 1224), à plus de 250 m rue du Havre : regardées à la caméra du jeu, aucun toit ne flotte à l'œil. À `tronchet`, 66 vues par point le long de x -12 sont des poses à 1 m d'une façade, sous sa corniche.
+- **Clôtures, essayé puis refusé** : joindre aussi les bouts qui forment un angle. Les clôtures pivotaient, `marche-mur-invisible` rouge dans trois lieux (83 cases en un point).
+- **Jupe** : l'essai de 17 cm mesurait l'allongement des arêtes, pas la forme. Penchée, l'enfant garde le bassin droit et avance les cuisses ; l'ourlet, porté à 65 % par les cuisses, passait dessous. Il tient au bassin derrière, aux cuisses devant. L'écart de l'ourlet aux hanches, vu de dessus, était de 11,4 cm ; l'essai le borne à 6 cm et échoue sur l'ancien code.
+- **Témoin** : les trois essais de `t551-finitions` échouent sur les paquets d'avant. `lieu.test.mjs` ne fixait pas son dépassement de textures (paquet × 1,1) : il le fixe à 24 Mio plus un octet, car `royale` allégé ne dépassait plus.
+- **Durée** : un tour de paquets a pris 5 à 12 min, la machine étant partagée (charge 12 à 20 sur 4 cœurs).
 ## T550 : la porte du lieu suivant s'ouvre avant la voiture (26 déc.)
 
 - Règles : `docs/lieux/moteur.md`, « Gates reached by car ». Fichiers : `shared/portes.ts` (nouveau), `zones/cycle.ts`, `zones/zones.ts`, `jeu/zones.ts`, `jeu/pas.ts`, `jeu/trottinette.ts`, `comportements/vie-zones.ts` (`peuplerPas`).
@@ -7037,6 +7196,34 @@ Inventaire du plateau. Solides ajoutés (`SUR_SCENE`, `shared/concert.ts`, repri
 `scene-solide.test.ts` : trajet depuis l'est, sommets du maillage, marches de partout en huit directions, aucune poche, chutes et titubements, montée par les côtés et le devant. Limite : on ne monte plus droit à travers un retour (on monte à côté).
 
 Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à la moitié avant du plateau (sur les 400 départs de `la-haut.test.ts`, toit et cube compris : 45 prises possibles avant, 12 après). Empreintes : seule la graine 0 de `grimpe.test.ts` bouge ('33322506' → '557c32c8'), l'ancienne revient sans les solides ; `comportements.test.ts` inchangée. Vu dans le jeu (Chrome logiciel) : depuis l'est, on monte puis on bute sur l'ampli en (74,72 ; -77,0).
+
+## T503 : quais du Louvre, étape 1 (26 déc.)
+
+- **Deux lieux, un module.** `quai` (rang 13, porte 4 de la place) et `galerie` (rang 14, parent `quai`, lien avec `louvre` au passage du milieu des guichets du sud), hors jeu. Le plan reste écrit en coordonnées du jeu (lignes de bordure, de mur, de parapet) ; `J` le passe dans le repère commun.
+- **Ce sont les murs qui arrêtent.** Les boîtes d'aire, tournées, laissaient des coins vides le long d'une rue en biais (jusqu'à 1 215 cases d'arrêt sans rien de dessiné, et les guichets coupés du reste). Façades, terrasse et parapet sont des solides, l'aire les dépasse un peu, des tranches sans angle de 3 m ferment les redans : 0 case.
+- **Eau et pierre.** Les paquets nomment `t38-seine` et `t111-quai` : mêmes matières que la place, aucun programme de plus ; une seule nappe de x -700 à 1 640.
+- **Lointain.** `sol(V, 107…1000)` et les boîtes vertes n'existent plus ; mur de `quai-loin`, terrasse et aile sud de `louvre-loin` recalés au relevé. `horizon` garde `lointain-ville` : la rive gauche ne pèse rien dans le paquet. `quai-est` : un appel de plus sur la place (plafonds de `t390` : 102, 107 et 116 passés à 103, 108 et 117 ; temps d'image non mesuré). Exception `raccord` de `galerie` motivée (6 tronçons sur 30 : pavillons en avant-corps).
+- **Poids.** La feuille de sol n'est peinte que là où on la voit : `galerie` de 1 605 540 à 1 051 056 octets, `quai` de 1 223 020 à 643 236.
+- **Sculptures.** Modelées par code (corps MakeHuman CC0) : quatre figures de Petitot, Flore, la France, deux hommes couchés, le génie à cheval, un lion. Un trône à arêtes vives a remplacé un bloc arrondi qui faisait des coussins.
+- **Contrôles.** `lieu.mjs` vert pour les deux ; `t503.test.mjs`. Vues de jour en rendu logiciel ; temps d'image, nuit et iPhone non vérifiés.
+- **Sources.** OpenStreetMap et Ville de Paris (ODbL). Deux photos regardées, non reprises (CC BY 2.0, CC BY-SA 3.0) ; Commons a refusé cinq appels (429) : pas d'autres photos, donc les reliefs de Carpeaux sont faits de mémoire, pas d'après photo.
+## T503 : quais du Louvre, étape 2 (26 déc., builder-visual)
+
+- **Photos.** Commons a répondu 429 aux quatre premiers appels : arrêté, pas réessayé. Panoramax, sans compte : une vingtaine de vues à 360° (licence ouverte et CC BY-SA 4.0, 2024 et 2025), recadrées vers l'édifice ; aucun pixel repris. Pas de vue proche du relief de Carpeaux, ni de péniche.
+- **Ce qui rendait le côté Seine faux** : une eau turquoise sans reflet de berge, 2,6 m sous la rue. Avec le vrai niveau (-6,5 m), les arches des ponts retrouvent leur hauteur. La pente (3,9 m en 220 m) évite un saut à l'ouverture du lieu ; le fleuve de la place la porte aussi.
+- **Orsay du lointain** : une autre session redessine le sud de la place, `lointain.ts` n'est donc pas modifié. `rive-loin.ts` replie dans la liste d'indices les triangles du rectangle au changement d'état, une fois, sans appel de dessin.
+- **Bouquinistes** : l'ancien modèle (deux niveaux, couleurs unies) devient des faces dans le mur du lieu, avec huit images dessinées (bois passé, dos de livres, estampes sans texte) : un appel de moins.
+- **Ponts.** Chaussée au niveau du quai, montée de 1,1 m (Royal) et 0,8 m (Carrousel) au milieu ; arches de naissance -6,25 et -5,6 à clef -0,6 ; becs sous le parapet. Parapets et trottoirs dans la pierre de l'atlas. Les vraies pentes ne sont pas relevées.
+- **Flore** : l'étape 1 réemployait la travée du Louvre ; nouvelle case `flore` (5,5 sur 23,8 m), pilastres et corniches en vraie saillie, comble de 23,8 à 33,4 m, souches à 39,7 et 42,7 m.
+- **Mesures** (`node test/lieu.mjs quai galerie --json`, plafonds 60 000 triangles, 40 appels, 2 097 152 octets) :
+
+| Lieu | Octets | Téléchargés | Triangles au pire | Appels | Textures |
+|---|---|---|---|---|---|
+| `quai` v2 | 838 396 | 620 953 | 16 676 | 28 | 17,9 Mio |
+| `galerie` v2 | 1 357 228 | 1 011 668 | 44 446 | 33 | 17,9 Mio |
+
+- **Vu de la place** (sonde, six postes vers le sud et le sud-est, jour et nuit, `f3d1efa1` contre `t503c`) : même nombre d'appels partout (34 à 92), 28 triangles de moins, même nombre de programmes. La PR 260 seule comptait un appel de plus (un maillage vide compte : `rive-loin` a désormais une liste de matériaux sans groupe) et montrait une bande blanche sous le quai d'en face, à l'est de x = 412 : le pied du mur s'arrêtait avant le fleuve. L'essai du mur échoue sur l'ancien code (412,5 contre 700).
+- **Non mesuré** : temps d'image (aucune suite de rendu), dont le shader de la Seine, qui a un varying `vec4` de plus, aussi sur le fleuve de la place.
 
 ## T554 — Le Cercle national des armées, place Saint-Augustin (26 déc., builder-visual, branche locale `t554-cercle`)
 
@@ -7097,6 +7284,19 @@ Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à 
 - Essai jetable de trois devantures rue Tronchet, à la caméra du jeu, rendu logiciel : 835 triangles posés, 1 227 ôtés, 3 maillages.
 - Non vérifié : noms à l'INPI, temps d'image, façades marquées « non vue », tout sur un vrai iPhone.
 
+## T490 (Louvre) — Fusion avec `main` : Champs-Élysées et Louvre ensemble (26 déc., builder-gameplay)
+
+- **Niveaux du serveur** : `augustin` 6, `champs` 7, lieux du Louvre et des quais 8 (`carrousel`, `louvre`, `carree`, et hors jeu `rivoli`, `rohan`, `quai`, `galerie`). `ZONES_PROTO` 8 : à redéployer.
+- **Plafond commun de 25 Mo de `main` non repris** (propriétaire, 26 déc.), une limite par lieu : `champs` 1 920 360 octets, 1 433 100 en gzip ; `augustin` (v4) 2 046 164 et 1 529 283 (limites 2 097 152 et 1 600 000).
+- **Appels de la place** : la réunion simple des deux branches et des quais coûtait jusqu'à 6 appels de plus que `main`. `lieux-loin` (`decor/ville-lieux.ts`) dessine en un appel les cinq pièces lointaines que des lieux remplacent ; `champs-massifs` est écarté par le champ. Compté sans navigateur dans 352 vues (11 places, 16 caps, jour et nuit), contre `main` : de -3 à +1 appel dans 348 vues, +2 dans quatre (coin sud-est, vers la porte du quai) ; au plus 98 des deux côtés ; au plus 271 178 triangles contre 273 452, aucune vue n'en gagne.
+- `fenetre.ts` : une suite de blocs n'enjambe plus une partie qui ne se dessine pas (sinon un petit trou bouché redessinait une pièce remplacée).
+## 2026-12-26 — T556 : `royale` coupé à la Madeleine
+
+- Deux paquets tirés d'une seule construction (`tools/map/zones_madeleine.py`, `partager`), porte à y 443 (raisons, chiffres, marges et limites : `docs/lieux/madeleine.md`). `royale` v23, `madeleine` v1 ; `tronchet` v9 n'est pas rebâti, seuls son parent et `remplace` changent.
+- Défauts trouvés en route. Rangs serrés de l'atlas mal comptés (l'atlas part du pied des murs) : les étages de la place changeaient de dessin, vu à l'image, rangs corrigés (1064 à 1784). Fond des galeries de l'église ouvert sur le ciel depuis la Concorde, trouvé par le lancer de rayons de `t556-raccord` : seuil d'un pixel pour l'église et deux points de vue de plus.
+- Moteur : les pièces de la place remplacées par deux lieux ne reviennent qu'avec le départ du dernier (`montrer`) ; l'essai de `zones-moteur` échoue sans ce changement.
+- Notables (T555) : 12 entrées dans `royale`, 7 dans `madeleine`, aucune des 17 perdue ; l'église et le Village Royal sont dans les deux listes.
+- Fusion dans la branche du Louvre (PR 252) : le `sansPlace` 225 de `madeleine` passait pour une chaîne sans murs (T500 : 180 ou plus), et la place partait avec la rue. `sansMurs` (`shared/zones.ts`) demande maintenant que le seuil soit atteint dans l'aire ; l'essai T556 de `zones-moteur` échoue sans cela. `madeleine` et `tuileries` avaient le même rang 2 : `royale` 0, `madeleine` 1 (même ordre), et `fiches.py` refuse deux rangs égaux.
 ## T553 : commerces de la rue Tronchet (26 déc.)
 
 - Nouveaux : `boutiques.py`, `pieces_vitrine.py` (65 objets, 16 fonds, 33 métiers), `client/test/t553-commerces.test.mjs` (cinq essais ; ils ont trouvé une enseigne en double rue Vignon et un drapeau devant un nom). `enseignes_rue.py` refait. 48 noms changés dans `docs/`.
@@ -7109,6 +7309,15 @@ Effet sur les gestes : la place libre pour un plaquage sur scène se réduit à 
 - Vu en jeu : 31 vues de `lieu.mjs champs --vue` (rendu logiciel) ; en vrai : Panoramax, vues à 360° recadrées vers l'édifice. Détail et écarts : `docs/lieux/champs.md`.
 - Place du paquet v1, mesurée : 1 920 360 octets sur 2 097 152 (reste 8 %), 54 379 triangles sur 60 000 au pire (9 %), 36 appels sur 40, textures 17,0 Mio sur 24. Les coûts de la liste sont des estimations.
 - Aucun dessin, aucun paquet rebâti. Suites de rendu non lancées.
+
+## T562 — Champs-Élysées : les notables dessinés (26 déc., builder-visual, branche `t562-champs`)
+
+- Fait : porche, massifs et quadriges du Grand Palais, pont à pylônes dorés, théâtre Marigny, grille du Coq, Clemenceau, de Gaulle, trois bassins de B865. Détail, pièges et retrait de la statue de de Gaulle : `docs/lieux/champs.md`.
+- Paquet v2 : 1 998 124 octets sur 2 097 152 (95 %), 59 601 triangles sur 60 000 au pire (reste 399), 35 appels sur 40, textures 17,0 Mio sur 24, 12 matériaux ; 1 491 838 octets téléchargés sur 1 600 000. Deux tours de construction identiques. Page : 4 222 980 octets, soit 4 267 de plus que `main` bâti le même jour (4 218 713).
+- Caméra libre et caméra du jeu, rendu logiciel, avant et après, mêmes places : 12 vues, 0 à 2 appels et 2 600 à 9 100 triangles de plus par vue, passants et corps du joueur (tiré au hasard) compris (avenue : 63 240 puis 69 790 ; place Clemenceau : 189 809 puis 193 361). Temps d'image non mesuré.
+- Essai `client/test/champs.test.mjs` : ses cinq premiers nouveaux cas échouent sur l'ancien paquet et l'ancien `lointain.ts`, passent sur le nouveau.
+- Corrigé en route : coin de culée dans l'aire de jeu (contrôle `marche-corps`), rocher plus large que son solide, triangles au-dessus du plafond (60 227) ; pont trop lourd dans les vues de la place (`t391`, `t432` : 206 117 triangles pour 204 100), puis un maillage de trop (`t390` : 102 pour 101) : silhouette dans la ville, détail à part, caché de la place. Vu des deux côtés du seuil, en champ étroit ; pas image par image.
+- Suites de rendu non lancées, aucun iPhone.
 ## Playa plus réaliste (26 déc., demande du propriétaire du compte contributeur)
 
 Liste reçue (bruit, cartes de relief, rugosité, occlusion d'écran, soleil bas, voitures détaillées, vernis, reflets plans, flou de mouvement, brume volumétrique, ACES, halo des flammes). Faits ici, sans programme, texture ni appel de dessin de plus :
@@ -7124,3 +7333,181 @@ Non faits : soleil bas à 14° (les ombres du sol sont cuites pour la direction 
 - **Flou du biathlon** : le stade n'est pas plus lourd que la place ; le garde-fou de fluidité baissait la finesse et la laissait au plus grossier même quand cela ne rendait aucune image. Il la rend désormais (`finesse.ts`). Voiles plein écran de la page allégés. Non vérifié sur un vrai téléphone.
 - **Entraînement au tir** : quatrième carte du menu, et bouton le long des huit tapis.
 - **Mâts d'éclairage** du stade : deux étaient au milieu d'une piste, trois au bord ; écartés, avec un test.
+## T557 : commerces de la rue du Havre et de la gare (26 déc.)
+
+Décisions, coûts et limites : `docs/lieux/havre.md`, T557. Paquet `havre` v9, branche `t557-havre`.
+- **Mesures** (v8 de T551 → v9) : 56 379 → 59 721 triangles au pire, 32 → 36 appels, 1 650 172 → 1 789 724 octets, 21,6 → 19,9 Mio. Feuille des boutiques 1024 × 416, 106 526 octets. Paquet identique en deux constructions.
+- **Première version à 63 556 triangles.** Compté par appelant de `Relief.plan` : consoles, cadres des arcades et tableaux de croisées en tête. Ôté : étages plats de l'hôtel, dessus d'appuis au-delà de 5 m, contour des tas d'objets (`SOBRES`, `silhouettes.py`), repli du boulevard de 3 291 à 2 330 triangles. Les commerces en comptent 5 991.
+- **Rue Saint-Lazare, côté nord** : son toit de moins de 7 m renvoyait tout le front à l'ancien mur peint, donc quatre commerces n'étaient pas bâtis, sans erreur. Trouvé en lisant les compteurs par front.
+- **Essai** : `t553-commerces.test.mjs` parcourt les deux lieux et lit les murs dans `rangees.json`, quelle que soit leur direction. Contre-épreuve sur le paquet v8 : les quatre essais du lieu échouent. Il a trouvé un mât devant Burger Marquis.
+- **La chaîne des vues lointaines** : `havre` changé oblige à rebâtir `haussmann` (v11, 59 732 triangles, 1 898 492 octets), puis `tronchet` (v13, 50 945 triangles, 1 774 488 octets), qui montre `havre` à travers lui. `t389-raccord` et `t442` l'ont dit. `augustin` rebâti est identique.
+- Non lancés : `regression`, `multi`, `ab`, `perf`. Non vérifié : temps d'image, vrai iPhone.
+
+## T563 : tous les vélos se conduisent (26 déc.)
+
+- Données : `vie.velos` `[x, y, cap]` dans le paquet, repris par `lieu.py` dans `shared/lieux/`, posés par `makeVelos` ; trois par rangée d'arceaux sur la place. Règles et limites : `docs/domaines/jeu.md`, « Street bikes ».
+- Paquets reconstruits depuis `origin/main`, avec le relevé du jour (avant la fusion, tronchet, havre, augustin et champs se reconstruisaient à l'octet près) : augustin v6, champs v2, haussmann v11, havre v9, madeleine v2, tronchet v13 (puis fusion de la PR #259, qui coupe la rue Royale en deux lieux : les trois vélos sont à la Madeleine et le paquet royale v24 se reconstruit à l’octet près). Seuls changent les vélos et leurs solides (rue Royale : six boîtes d'arceau au lieu d'une de 2 × 6 m).
+- Un paquet lit celui de son parent et de ses enfants : après un numéro monté, copier l'ancien fichier sous le nouveau nom, construire jusqu'à ce que les empreintes ne bougent plus (havre a demandé un deuxième tour).
+- Exception `camera-masse` : c'est celle de la Madeleine (depuis la coupe de la rue Royale en deux lieux), de 34,7 à 34,8 pour mille avec les arceaux.
+- Mesures (sonde SwiftShader, vrais touchers MONTER et DESCENDRE rue Royale et sur la place, aucune erreur de page) : page 4 218 168 à 4 218 994 o ; devant les arceaux rue Royale 36 à 37 appels et 54 327 à 59 301 triangles, sur la place 73 à 74 appels et 107 219 à 111 893.
+- Pas faits : tests de rendu, temps d'image, iPhone, multijoueur en navigateur (la reconnaissance par genre et place n'a pas changé).
+## T558 — édifices notables vus de la place : Orsay, ambassade des États-Unis, dôme des Invalides (26 déc.)
+
+- Relevé : OSM (façades, baies et pavillons d'Orsay ; terrain et corps de l'ambassade), hauteurs lues sur des vues Panoramax redressées (quai des Tuileries, avenue Gabriel, avenue Winston-Churchill). Commons a répondu 429 à toutes les demandes. Chiffres et teintes retenus : fin de `docs/details-concorde.md`.
+- Cause trouvée en jeu : Orsay restait invisible de la place après la première version. L'anneau de toits peints à 640 m, transparent donc dessiné après la ville, passait devant lui (680 à 790 m de l'obélisque). Pans 2 et 3 ôtés ; `t558.test.ts` lance des rayons depuis cinq points de la place.
+- Cartes vraies : les sommets partent à l'image suivante (Three.js envoie les attributs avant `onBeforeRender`), soit une image de retard, moins de 0,02° à pied.
+- Triangles : Orsay 1 034, ambassade 896 (première version : 1 181 et 1 051). Page, contre `main` a3df21fe (avec PR #252 et #260) : 4 251 183 → 4 262 468 octets ; gzip 2 222 444 → 2 227 172. Aucun plafond relevé.
+- `t256.test.ts` ne compte plus que les deux grilles du bord de la place (celle de l'ambassade regarde l'avenue Gabriel).
+- Vérifiés et laissés : palais Bourbon (douze colonnes, fronton), Madeleine. La tour Eiffel n'a changé que de place apparente.
+- Le maillage d'Orsay est à part (`orsay-loin`) et suit `rive-loin` (PR #260), l'interrupteur que `quai` et `galerie` remplacent : `riveMontree` lit son état à chaque image. Ses voisins du quai (x 430 à 527 et 717 à 800), dans `lointain-ville`, tiennent dans `RIVE_LOIN` et se replient avec le front ; `reunirLieux` le dessine avec les autres pièces lointaines, sans appel de plus.
+- Captures seulement, en rendu logiciel : place, avenue, jardin, berge, de jour, de nuit et à Noël. Suites de rendu non lancées ; temps d'image non mesuré.
+
+- **Édifices notables** (PR 251) : listes de `carrousel`, `louvre` et `carree` remplies d'après la documentation du dépôt, sans nouvelle photo. À faire (B870) : vasque olympique, Mort de Laïs, cariatides, frontons, et deux œuvres d'artistes protégés. Une trentaine de statues du Carrousel sont des figures originales, dites telles. `rivoli`, `rohan`, `quai`, `galerie` (hors jeu) : liste à faire avant leur ouverture.
+- **Carte du joueur** : avec les Champs-Élysées et le Louvre, « Grand Palais » n'avait plus de place à l'ouverture sur deux petits écrans : son nom est posé au nord du palais (-575 ; -75). « Cour Napoléon » passe au sud de la pyramide (1189 ; -20), hors des boutons. Un nom sans place n'était pas noté : il revenait sans marge et faisait clignoter les repères voisins sous un doigt qui tremble (`carte-plan.ts`) ; il l'est, et la marge passe de 2 à 3 px.
+
+## 2026-12-26 — T559 : `haussmann` coupé, le côté Opéra devient `opera`
+
+Le détail, les raisons et les chiffres : `docs/lieux/opera.md`. Méthode de T556 (une construction, deux paquets), sans toucher à `shared/zones.ts`, `shared/portes.ts` ni `client/src/zones/zones.ts` ; la porte entre dans le graphe de T500 par `parent`.
+
+- **Trois appels à gagner à l'ouest** (41 après la première coupe) : pierre versée dans les volumes, feuilles lointaines de l'Opéra et de `augustin` versées avec celles d'ici.
+- **Seuils d'essai changés** : `t425` haussmann couvert 11 → 12,5 pour mille (mesuré 11,8 : les stores du Printanier ne sont plus dilués par l'est) ; `t530` compte six décors à l'ouest et quatre à l'est, chacun entre eux (l'atlas de l'est est rangé autrement) ; `t550-conduite`, étapes du chantier de `haussmann` 770 → 1980 et `opera` 1910 (compte relevé ; le chantier dure toujours 75 images, l'hypothèse d'avant ; le peuplement passe de 104 à 82 ms dans Node). Les autres essais lisent `opera`, ou les deux réunis (`boulevard()`, `blocs-zone.mjs`), sans changer de seuil.
+- **Passants** : `t441-rues` joue aussi `haussmann` vers `opera` ; un corps à moins de 1 m à plat de la caméra n'y compte plus comme vu (il est sous l'image, le tirage de `haussmann` en a placé un là). `t482` peuple chaque lieu à part, comme le jeu ; son seuil est inchangé.
+- **Carte** : les deux noms sont près de la porte, (186 ; 1070) et (235 ; 1082) : plus à l'est, « Opéra Garnier » ne tenait pas à l'ouverture sur les cinq écrans de l'essai.
+## T566 : commerces de la rue Royale et de la Madeleine, dôme de Saint-Augustin (26 déc., builder-visual, branche `t566-royale`)
+
+`royale` v25, `madeleine` v3, deux constructions identiques. Détail, mesures et limites : `docs/lieux/royale.md` et `docs/lieux/madeleine.md`, sections T566 ; sources : `docs/details-royale-tuileries.md`. Méthode du bout de rue : une projection centrée sur le point de vue (`malesherbes.rapprocher`), appliquée aux sommets après `Facades.rangee`, ramène 735 m de boulevard dans 330 m sans changer l'image. Appels aux vues de la place, avant puis après : (-60 ; 526) 51 et 55, (-57 ; 487) 41 et 47, (-56 ; 503) 50 et 54. Vitest entier en deux lots, puis les quatre fichiers corrigés seuls. Non lancés : regression, multi, ab, perf.
+## T505 : le Louvre, passe de correction de la relecture 1 (26 déc., builder-visual)
+
+Paquets `carree`, `louvre`, `carrousel` en v4. Au pire, avant puis après : `carree` 48 921 → 49 085 triangles, 21 → 22 appels, 1 410 284 → 1 411 352 octets ; `louvre` 52 555 → 59 451, 40 → 40, 1 657 976 → 1 703 240, textures 23,2 → 23,3 Mio ; `carrousel` 55 528 → 59 825, 38 → 40, 2 027 520 → 2 086 736. Aucun programme de plus. Temps d'image non mesuré, rien vu sur un iPhone.
+
+- **Passage de l'Horloge.** Les coupes sombres de 15 m de large et 10 m de haut dépassaient aussi au premier étage (les deux rectangles noirs). À leur place un mur de pierre à 55 cm derrière celui du passage, dans un matériau `plein` (`MatZone`, `userData.devant = false`) : la caméra ouvre le premier, jamais le second. À l'ouest, le dos de la façade autour de la baie : le ciel passait par-dessus l'arche.
+- **Dôme de l'Horloge.** Profil, crête et cheminées écrits une fois (`DOME_HORLOGE`, `FAITE_HORLOGE`, `palais_louvre.py`), lus par `cour_carree.py` : sommet à 43,55 m des deux côtés ; `louvre.test.mjs` compare les deux paquets. Les souches ont quatre faces et le comble son versant arrière.
+- **Hommes illustres.** La cause des facettes n'était pas le nombre de triangles : `vcFlat` est un matériau à facettes. Ils passent, avec le cavalier, sur `z-statue` (bois de la place, lisse). Niveau lointain de 84 et 150 à 160 et 220 triangles, teinte de la façade.
+- **Murs à l'ombre de force.** `Palais.face` : un mur mis dans `dos` (renvoi × 2,75) mais tourné vers le soleil recevait les deux ; sa normale est détournée. Essai sur tous les murs `dos`.
+- **Quadrige.** Le scan, pris du sol, n'avait ni dos ni dessus. Remplacé par `quadrige.py` (même chaîne que `figures.py`) : 4 296 triangles de près, 1 192 au loin, passage à 62 m au lieu de 46. Les soldats et les reliefs restent ceux du scan.
+- **Jardin vu du Carrousel.** `vue_lointaine.jardin` reprend les triangles des bosquets et ramène leurs images aux rangs de l'atlas de `carrousel` ; `foire` dessine la roue et le grand huit depuis `foire_loin.json`, relevé des modules du jeu par un essai qui échoue si la foire change (`MAJ=1` le réécrit).
+- **Exception `raccord` de `carrousel`.** Les 13 tronçons faux sur 17 sont tous dans la cour Napoléon, à plus de 580 m de la porte ; le Louvre lointain de la place n'a ni terrasse ni pyramides. Le plafond reste 76,5 % au-delà et devient 0 en deçà (`des`, `maxAvant`) ; témoin : l'arc écarté de 3 m échoue.
+- **Bancs.** `lignesDe` accepte `banc-pierre` : 12 bancs, sans dossier. Ceux du Carrousel donnaient déjà leurs places ; l'essai aborde chacun des 52 de devant.
+- **Non corrigé : l'arbre (990 ; -60).** C'est l'ouverture commune à tout le jeu (`devant.ts`) : elle troue le tronc entre la caméra et le joueur, pas la couronne. Déplacer cet arbre n'aurait rien réglé pour les autres (B874).
+- Les nouveaux essais de `louvre.test.mjs` et de `siege.test.ts` ont été vus en échec sur l'ancien paquet et l'ancien `siege.ts`.
+## T502 : rue de Rivoli, étape 2 (26 déc.)
+
+- **Relevé** : commerces d'OpenStreetMap et 3 715 images Panoramax triées par place et par date ; 206 travées d'arcades décrites une à une (métier, porte, bâche, teintes). Tableau : `docs/details-rivoli-commerces.md`.
+- **Travée** (`Galerie.travee`) : piles et entresol de pierre de l'ancienne image, puis au milieu, de 0,42 à 3,18 m, une `Devanture`, une porte à 30 cm de creux ou une croisée d'hôtel à 24 cm. Tout creux a besoin de son dessous de linteau : sans lui, on voyait le ciel au-dessus des portes et des baies du palais (vu sur la première planche, corrigé).
+- **Bâche** : onze sommets, recto à l'image, verso qui relit un coin uni de la même image. L'image est assombrie de l'inverse du gain de la matière (`RENVOI` × `GAIN`).
+- **Verre sans normale** : `RepereLieu.maille` en demande une ; on lui en prête une nulle le temps de tourner le maillage.
+- **Palais** : les dessins `aile`, `rohan`, `niche`, `niche2` (hommes de guerre debout, figures originales de `figures_carree.py`) et `niche0` vide. Statues à l'est de y = 370 seulement, comme sur les photos.
+- **Guichets** : arches de 6,6 m à la naissance côté rue ; la voûte descend à 4,2 m, celle que le paquet `louvre` dessine de l'autre côté.
+- **Asphalte** : le flou venait du bruit au texel (16 cm) étiré, de ± 5 %, et des plaques de 2,6 m ; ramenés à ± 1,8 % et retirées.
+- **Appels** : `mur-dos` de `rohan` n'est plus coupé en deux, pour payer un des deux appels des boutiques.
+- **Une caméra collée au pignon** d'un îlot passe au travers et montre l'intérieur d'une devanture : déjà vrai à l'étape 1 (`camera-coupe`, sous 40 pour mille).
+
+## T504 : le Louvre, livraison 2, la boucle ouverte (26-27 déc., builder-visual)
+
+- **Paquets** : `rivoli` v3 1 036 192 octets, 40 160 triangles, 32 appels ; `rohan` v3 1 303 692, 56 365, 36 ; `louvre` v5 1 863 940, 59 828, 40, 24,0 Mio ; `galerie` v3 1 428 128, 45 634, 34 ; `quai` v3 839 116, 16 728, 28. Aucun plafond relevé, niveau serveur 8 inchangé, `zones.ts` et `portes.ts` intacts.
+- **`quai` et `galerie` ne se construisaient plus** après T502 (`RI.candelabre` parti, `self.galerie` qui masquait la méthode des quais, `za_` nul) : corrigé, seules les barrières changeaient dans les paquets.
+- **Vues par les guichets** : `par_les_guichets` garde les triangles vus à travers les arches ; pièces à l'ombre fondues dans un matériau au soleil, normale tournée dos au soleil. Première version sans le front nord de la rue (seuil de 60 px) ni la Seine : vue à la caméra, refaite (36 px et 30 px, eau et arbres compris).
+- **Défauts trouvés en jouant, corrigés** : toile de fond d'arbres vue par la tranche aux portes 3 et 4 (`lisiere`) ; herbe de fond de la place (`aplats`, 170 m) qui dépassait le parapet du quai et se lisait comme une dalle verte sur l'eau (arrêtée à y = -181) ; **mur invisible pour les voitures vers x = 910 sur le quai**, tranches de l'aire larges de 3,5 m tous les 2,3 m, trop justes pour un rayon de 1 m.
+- **Mesures** (page construite, rendu logiciel, paquet des personnages non chargé pour la boucle) : boucle aux flèches dans les deux sens, 114 appels et 251 000 triangles au plus, deux lieux dessinés au plus. Tours de huit caps : 128 appels et 272 000 triangles au plus (place vers le sud-est, Rivoli et quais ouverts) ; porte de Rohan 78 et 146 000 ; `galerie` 82 et 143 000 ; cour Napoléon 63 et 120 000. Place de la Madeleine, y 620 à 660 : 118 et 272 000 ; l'obélisque se voit du parvis sud, l'église le cache au nord.
+- **La sonde aux flèches s'est arrêtée** vers l'ouest à (846 ; -162), contre une façade où elle avait dérivé ; l'essai vitest fait ce tronçon dans les deux sens sans arrêt.
+- **Essais** : `t504-boucle.test.mjs` (17), banc partagé `lieu/chaine-reelle.mjs` tiré de `t499-chaine`. Témoin : paquet de Rohan absent, la porte tient. Vu en échec avant correction : quai en voiture aux trois vitesses.
+- **Ce que l'ouverture cassait ailleurs** (vu au `--fast`) : la **carte** (dix-huit noms : « Rue de Rivoli » n'a pas de place à l'ouverture sous 340 px de haut, il paraît quand on agrandit ; un rond de repère sans place libre retombait sous ma flèche, il va au plus près et le nom couvert s'efface, `carte-plan.ts`) ; la **station de vélos** de Rivoli, hors de l'aire, ramenée de 5 m et ses six vélos déclarés (T563) ; un joint de 0 m entre les sols de `louvre` et `rohan`, recouvert de 2 cm ; `t423`, `t550-portes`, `zones`, `zones-moteur`, `t558` supposaient des lieux hors jeu ou des portes sans lien.
+- **Fusion de la PR 262** : `orsay-loin` se replie avec `rive-loin` ; quai ouvert, un seul Orsay (celui du paquet), quai fermé, celui de la ville. `t390` tient. `carrousel` et `carree` pas reconstruits (B883).
+- **Non fait** : hôtel Saint-Florentin (B876). **Non lancé** : suites de rendu, temps d'image, iPhone.
+
+### T563, suite de la relecture (27 déc.)
+
+- Multijoueur, sans changer le protocole : le vélo d'un lieu fermé ici est reconnu quand même (la recherche prend les absents) ; à défaut on en emprunte un à la pose (`emprunter`). `rendre` met un engin posé sur un sol fermé en absent (avant : rond solide invisible possible).
+- `veillerZone` : un engin absent attend là où il est ; il rentre quand le joueur est à plus de 105 m de sa place.
+- Trois scooters de la Madeleine : sortis du paquet (maillage et boîte), listés dans `vie.scooters`, dessinés par `trottinettes.ts`. `madeleine` reconstruit à l'identique avant changement, `havre` aussi.
+- Havre : l'arceau (-249,5 ; 1104,6) n'a pas de place à mi-chemin du suivant ; vélo non remis, l'outil le dit.
+## T568 : « L'Arbre des voyelles », l'arbre de bronze couché des Tuileries (26 déc., builder-visual, branche `t568-arbre`)
+
+Paquet `tuileries` v21 ; décision, sources, mesures et limites : `docs/lieux/tuileries.md`, T568.
+
+- **Mesure d'abord.** Le pire endroit du jardin (293 ; 63) est à 225 m : il ne voit pas l'arbre. À moins de 30 m de lui, le pire était de 57 473 triangles, une statue de 1 100 triangles comprise. Rien à reprendre ailleurs ; pire du lieu 59 563 → 59 505. Rebâti avec `ARBRE_VOYELLES = None` : 1 968 380 octets, comme v20, et quatre des cinq essais échouent (le cinquième lit les crédits).
+- **Repère du bois.** `boisSousImage` étire ce qui dépasse 3 m dans le repère du modèle : l'arbre, haut de 3,6 m, est modelé à 1/1,3 et posé à l'échelle 1,3.
+- **Raccord du tronc et de la maîtresse branche.** Deux tubes bout à bout laissaient une marche ; le dernier anneau du tronc rentre maintenant dans la branche.
+- **Le compte des statues ne bouge pas** : la place de l'œuvre garde son rang dans la distribution des figures, donc les autres statues sont les mêmes.
+- **Essayé, retiré** : fougères en couronne autour de la souche (432 triangles, l'air de plantes en pot).
+
+## T506 : le Louvre, passe de correction de la relecture 2 (27 déc., builder-visual)
+
+Base f5c92acf. Règles : `decor.md` (T506, deux entrées), `moteur.md` (« No ping-pong »), `louvre.md` (« Correction de la relecture 2 »). Mesuré par les essais nommés, dans node.
+
+- **1, 2. Mur qui disparaît.** Cause : `envahit` compte les rayons arrêtés par le mur qu'on longe (≥ 40 % et une colonne de bord), puis tout le premier plan s'ouvre. Règle `longe`. Le témoin de `t506-devant` rejoue l'ancienne règle sur les mêmes poses, le long de chaque long mur des quatre lieux. Restent moins de 1 % des poses : un angle de façade et un socle à la fois devant l'objectif. Les poses de la relecture à y > -157 (x = 500) et y < 168,7 à 169,6 sont hors de l'aire : le joueur ne peut pas y aller.
+- **3. Marsan.** `rue_arcades.py` ne remplissait la demi-niche que pour la première travée. Rayons tous les 50 cm, sept hauteurs, de x = 826,5 à 1 050 : plus un trou.
+- **5. Fentes blanches.** Deux causes : une bande jamais dessinée entre l'arcade et l'étage des fronts à plat, et les traverses de l'image du voisin, ouvertes sur le ciel.
+- **6. Porte des Lions.** Le retour est d'équerre avec la porte, l'aile est de biais : 17 cm de ciel. Rallonger le retour n'y faisait rien (essayé) ; un pan derrière le joint le ferme. Les linteaux des fenêtres avaient aussi leur dessous vide.
+- **7. Blocs noirs.** Deux causes, trouvées en éteignant les maillages un à un sur le pixel : les images d'arbres du voisin restaient par-dessus les vrais arbres ; et le départ de tronc peint dans l'image restait quand le vrai tronc s'efface devant le joueur (`MOIGNON`).
+- **8. Chargements.** Rien au repos ni en marchant : il faut courir (7 à 11 m/s), parce qu'au-dessus de 6 m/s la porte voulue dépend du cap, et un téléchargement d'au moins 1,5 s. Huit allers-retours : 96, 16, 16 et 17 chargements avant, 2 ou 3 après. Une marge de distance seule ne suffisait pas : c'est la zone qui vient de céder qui ne doit pas revenir tout de suite.
+- **10. Piliers.** Une boîte par pilier sautait de l'un à l'autre en marchant : c'est la rangée qui s'ouvre. À 120 images par seconde, la part effacée d'un pilier ne change jamais de plus d'un pas de fondu.
+- **13. Hôtel.** L'interface de Wikimedia Commons a refusé la première demande (trop d'appels) : abandonnée. Panoramax a répondu : cinq photos regardées, aucune gardée. Des tableaux de fenêtre en relief sur la rue de Mondovi restaient en l'air quand la caméra passe dans l'immeuble : ce côté est à plat.
+- **14. Anneau des troncs.** Ce n'était pas l'écorce mais une fente entre deux tubes de pente différente.
+- **Trouvé en route** : `rivoli` ne se construisait plus depuis T566 (l'enseigne `ladorinette`, partagée avec la rue Royale, a changé de fichier) ; `galerie_rivoli.py` importe maintenant `enseignes_luxe.py`.
+- **Non lancé** : aucune suite de rendu, aucun temps d'image, aucune nuit, aucun iPhone.
+
+### Fusion avec T572 (PR 266, 27 déc.)
+
+- `envahit` garde les deux règles : un long mur `zone-` longé du même côté ne compte pas (T506), un palais (`zone-palais`) ne compte que si la caméra est dedans (T572). Le bras raccourci ne joue, hors des lieux à pied, que contre un palais : quai, Rivoli, Rohan et galerie gardent leur caméra.
+- Mesuré à la vraie caméra (`lieu/cadre.mjs`), poses où tout l'avant-plan s'ouvre : quai y -158 et -159, caps 0 et 180, 0 sur 522 (toutes sans T506) ; grille de Rivoli y 168 à 170, cap 0, 1 sur 279 (toutes sans T506) ; galerie (200 ; 190,5) et passage de l'Horloge (1322 ; 36 ; 7), aucune ; à moins de 4 m d'un palais des Champs-Élysées, 74 sur 11 424, contre 353 sans T572.
+- Essai : `client/test/t506-t572.test.mjs`, avec témoins. Vues du jeu regardées en rendu logiciel.
+- Vu en passant, pas dû à la fusion : dos à moins d'un mètre d'un palais, la caméra passe au-dessus du joueur, qui sort de l'image ; bras de moins de 1 m pour 679 poses sur 7 664 à moins de 4 m d'un palais (B888).
+
+## T571, rues : pignons, passage, locaux vides, enseignes, trois noms (27 déc.)
+
+Détail et mesures : `docs/lieux/tronchet.md`, `havre.md`, `madeleine.md`, `royale.md` (T571).
+- **Pourquoi à l'écriture du paquet et non dans les générateurs** : trois outils dessinent des pignons (`facades.py` en deux endroits, `maisons.py`), aucun ne connaît les façades du voisin. `pignons.degager` ne connaît que des triangles : nus d'un côté (couleur, sans dessin), portant une texture `facade*` de l'autre. Il retire du pignon des rectangles, colonne par colonne de la façade ; un pignon plus haut qu'elle garde son haut.
+- **Piège de mesure** : à 1 000 m de l'origine, comparer « le long du mur » de deux plans tournés d'un degré décale de 17 m ; tout se projette sur le plan du pignon, dans l'outil comme dans l'essai. Première version de l'essai : 25 faux défauts, et des vrais manqués.
+- **Verre** : la matière `nappe-eau` est double face et ses champs de paquet n'ont pas de côté ; on ne pouvait qu'éclaircir la vitre.
+- **Potelets du passage** : posés par `_barrer` là où le bord d'une boîte de l'aire n'est à 80 cm d'aucun mur connu.
+- **Essai des noms** : il compare aussi une écriture des sons. Il a trouvé « Saint-Jacques » et « Pop Martin » à un son de leur modèle : laissés, exemptés dans l'essai (`aTrancher`), au propriétaire de trancher.
+- **Après la fusion de T570** : sept paquets rebâtis jusqu'au point fixe (une deuxième passe redonne `opera`, `tronchet`, `havre`, `augustin`, `madeleine`, `royale` à l'octet). Ordre à suivre au prochain changement de `pignons.py` : `haussmann` et `opera`, puis `augustin`, `havre`, `tronchet`, puis `haussmann` encore, puis `madeleine`, `royale`. `augustin` : `caches.py` avant, son bâti ayant changé.
+## T570 : commerces de l'ouest du boulevard Haussmann et de la place Saint-Augustin (27 déc., builder-visual, branche locale `t570-boulevard`)
+
+Ce qui est posé, les mesures et les limites : `docs/lieux/haussmann.md` et `docs/lieux/augustin.md`, sections T570. Ici, ce qui a coûté.
+
+- **Première construction d'`augustin` : 72 240 triangles, 25,8 Mio, 2 349 316 octets.** Un front à commerces passait en relief 2 (T557) : 156 m de vitrines en volume pour cinq commerces. À plat hors des commerces, barrières à une face, relief ôté au fond des rues : 63 355. Contours des silhouettes simplifiés à 3 pixels et triangles jamais vus : 59 208.
+- **`caches.c`** : tampon de profondeur en C, 400 x 400 pixels, quatre vues de 90 degrés par œil, faces avant seules comme dans le jeu. 18 716 yeux, 51 130 triangles, environ trois minutes avec la construction. La clef d'un triangle est la somme de contrôle de ses neuf coordonnées au 1/128 m.
+- **Paquet au-dessus du plafond : le lieu ne s'ouvre pas du tout** (`octetsMax`), et `lieu.mjs --vue` rend l'ancienne planche sans le dire dans sa sortie normale : effacer la planche avant.
+- **Les autres lieux ne bougent pas** : `havre`, `tronchet` et `madeleine` rebâtis avec les outils d'avant et d'après, mêmes voisins : mêmes octets. `havre` v10 et `tronchet` v14 du dépôt étaient déjà en retard d'un tour sur leurs voisins, avant cette tâche.
+- **`caches.py` a montré un vrai défaut** : il disait jamais vus les fonds peints des vitrines d'`augustin`. Ils l'étaient : le mur de fond des façades (T284) est à 55 cm, devant eux. Corrigé dans `croisee.py`, donc aussi dans `havre` v11.
+- **Fusion de T569** : `opera` v3, puis `havre` v11 et `tronchet` v15, rebâtis parce que leur vue du boulevard était périmée (`t389-raccord`, `t402-raccord`). La copie du bas de l'immeuble du nord, dans `opera`, emportait la feuille des commerces de l'ouest (25,4 Mio) : ces commerces y sont en plat.
+- **Essai de T553 étendu** aux deux lieux ; il a trouvé un nom étiré de 44 % (Aux Hirondelles, peint pour 12 m et posé sur 4,6) et un store qui passait devant un nom à l'angle du Grand Triolet.
+## T569 : l'est du boulevard Haussmann, siège de banque, Maison et commerces (27 déc., builder-visual, branche `t569-opera`)
+
+Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites : `docs/lieux/opera.md`, T569 ; relevé et sources : `docs/details-haussmann.md`, section 8.
+
+- **Fiche de l'enfant.** `partage.entiere` ajoute à la fiche du boulevard les `volumes` et `commerces_est` d'`opera` : deux branches travaillent sur le même boulevard sans éditer la même fiche.
+- **Pan coupé.** `Maisons.rangee` passe un front de moins de 7 m au dessin plat, qui ouvre le rez-de-chaussée sans remplir `vides` ; `poser` recevait alors les vides du front d'avant. Vu à la capture (un carré de ciel dans l'angle), corrigé seulement quand `commerces_est` existe, pour ne pas changer les autres paquets.
+- **Verre de la banque.** Rugosité 60 et métal 120 viraient au bleu du ciel : 120 et 50, vitres peintes plus sombres.
+- **Noms du carrefour.** À leur taille, 4 pixels de haut depuis la barrière : panneaux de 1 à 1,5 m en plus.
+- **Vérifié sans être livré** : `haussmann` rebâti sur place puis remis : `t559-raccord` passe en entier (8 essais) ; 1 768 036 octets (+58 140), 50 178 triangles au pire (+1 495), 38 appels et 21,6 Mio comme avant. C'est ce qui attend T570 à la fusion.
+## T572 — Champs-Élysées : corrections de la relecture du 27 déc. (builder-visual, branche `t572-champs`)
+
+- Fait, chiffres, piège et limites : `docs/lieux/champs.md`, section T572. Paquet v4, deux tours de construction identiques.
+- Essais : cinq cas de plus dans `client/test/champs.test.mjs` (marches longées, limite basse, caméra hors des palais, taille des houppiers contre le lointain, bouts des haies) ; tous échouent avec le paquet v3. `lieu/regles.mjs` et `lieu/cadre.mjs` posent la caméra comme le jeu contre un palais.
+- `brasCamera` : son écart de côté pouvait poser la caméra dans un mur mince, à un angle (6 poses autour du Petit Palais) ; le point d'arrivée est vérifié, pour le jardin aussi.
+- Corrigé en route : le sol du parvis s'arrêtait au ras du muret, la caméra dos au bord voyait le vide (`t423`) ; il déborde de 7 m.
+- Vu à la caméra du joueur en rendu logiciel (captures courtes). De la place (-60 ; -3) cap 180 : 81 appels et 124 166 triangles avant, 83 et 125 862 après ; sept autres vues, de -1 à +3 appels et de +296 à +2 010 triangles, passants compris.
+- Suites de rendu non lancées, aucun iPhone.
+
+## T574, deux noms à un son du vrai (27 déc.)
+
+« Saint-Corentin » (tricots marins) et « Pop Kermesse » (figurines) ; plus d'exemption dans l'essai des sons, et les deux anciens noms y servent de témoins. Cherchés sur le web et au registre des sociétés : « Pop Kermesse » n'y est pas ; « Saint-Corentin » est un lieu courant (1 694 réponses, aucune maison de vêtements parmi les 25 premières). INPI à voir à la main. Seuls `tronchet` v17 et `haussmann` v16 changent : deux tours de construction, les cinq voisins ressortent identiques à l'octet.
+## T573 — Dos à un palais, le joueur sortait de l'image (builder-gameplay, branche `t573-camera`)
+
+- Règle, chiffres et limites : `docs/lieux/moteur.md`, « Against a full wall inside a place ». `brasCamera` (T572 et jardin) est remplacée par `tenirCamera`, une seule règle pour les palais et pour les murs du jardin, qui avaient le même défaut.
+- Essayé sur l'ancien code avec le même essai : 5 898 poses hors du cadre sur 40 920 aux Champs-Élysées, 4 823 sur 30 624 au jardin ; saut de 4,45 m en une image. Rues Tronchet et boulevard Haussmann : aucune pose hors du cadre, caméra à 3 m au moins ; règle inchangée, un essai la garde.
+- Pièges : aller droit au point le plus proche sautait de 5 m quand un coin passait à 30 cm du joueur (d'où `revoir`) ; dans un recoin, les murs se renvoyaient la caméra (écart borné à 0,9 m) ; `glisseMur` la poussait dans un palais au bord de l'aire (il passe maintenant avant).
+- `lieu/cadre.mjs` et `lieu/regles.mjs` appellent la vraie fonction du jeu au lieu d'en recopier le calcul. Plafond `cache` du jardin dans `t425` : 0,5 à 0,6 pour mille (une pose, auvent du kiosque de l'entrée).
+- Essayé avec la branche de la PR #265 fusionnée à part : sans conflit, ses essais `t506*` passent avec cette caméra.
+- Vu à la caméra du joueur en rendu logiciel, neuf poses avant et après. Suites de rendu non lancées, aucun iPhone.
+
+## T575 — « Bouquet of Tulips » et « Salon » aux Champs-Élysées (27 déc., builder-visual, branche `t575-oeuvres`)
+
+- Décision, sources, chiffres et limites : `docs/lieux/champs.md`, T575. Paquet v5, deux tours de construction identiques.
+- `Tas.tube` fait glisser le repère d'un anneau au suivant ; celui des statues du jardin change d'axe d'un coup et vrillait une tige courbe.
+- Pièges : le sol des jardins est à 10 cm (`SLAB_H`), un modèle posé à 0 y perd ses pieds ; un creux au bout d'une fleur demande une avancée qui revient en arrière, sommets partagés compris.
+- Essai `t575-oeuvres.test.mjs` : cinq cas, chaque arrêt avec son témoin sans les solides de l'œuvre.
+- Vu à la caméra du joueur en rendu logiciel, captures courtes. Suites de rendu non lancées, aucun iPhone.
