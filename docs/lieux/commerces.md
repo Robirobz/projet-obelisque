@@ -121,3 +121,4 @@ Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le bou
 2. **Havre** : fait (T557).
 3. **Royale et Madeleine** : faits (T566). Aucune photo plus récente trouvée.
 4. **Haussmann** (ouest) et **Augustin** : faits (T570) ; l'est du boulevard est T569, dans `opera`.
+5. **Vendôme** : place et rue de Castiglione faites (T659, `vendome_decor.py` ; vitrines en volume T690, `vendome_vitrines.py` ; noms dans `details-vendome-commerces.md`) ; rue Saint-Honoré : à faire.

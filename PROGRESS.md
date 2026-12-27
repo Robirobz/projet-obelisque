@@ -7598,6 +7598,58 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - **Non vérifié** : l'exactitude des hauteurs (même source que notre tableau Haussmann) ; `docs/domaines/decor.md`, `tests.md` et `jeu.md` lus par sections seulement.
 - **Reste** : B929, dessiner la corniche à la hauteur mesurée, avec le vrai nombre d'étages, au lieu d'étages fixes de 3,1 m.
 
+## T657 — place Vendôme : relevé et premier brouillon `horsJeu` (27 déc., builder)
+
+`docs/details-vendome.md`, `docs/details-vendome-commerces.md`, `tools/lieux/vendome/` (fiche enfant de `rivoli`, notables), paquet `vendome-v1` (chiffres et restes au raccord : `docs/lieux/vendome.md`). Porte et cadre de T633 gardés (cadre commencé à y 232). `rivoli` non touché, aucune porte ouverte. Vu au jeu : rien (brouillon hors du catalogue). Non lancés : suite vitest entière, essais de rendu.
+
+## T658 : place Vendôme, volumes, lumière, sol (27 déc.)
+
+- Constructeur `vendome` (`tools/lieux/commun/vendome.py`) : l'ordonnance sur les dix fronts de l'octogone du relevé (110 travées de 4,0 m, corniche à 20,5 m, comble brisé, frontons nus), fronts à arcades sur la rue de Castiglione et le départ de la rue de la Paix, pavés, emprise de la colonne et trémies fermées. Fiche : `repere`, `aire` à la main, `ordonnance`. Détail, mesures et limites : `docs/lieux/vendome.md`, `docs/details-vendome.md`.
+- `vendome-v2` : 866 076 octets, 25 686 triangles, 10 maillages, 15,6 Mio de textures (v1 : 809 360, 20 522, 9, 16,0).
+- Contrôle `lieu.mjs vendome` : la barrière de porte existe ; `marche-mur-invisible` passé de 464 cases (premier jet de l'étape) à 3 en ramenant l'aire à 0,3 m des murs et en allongeant les boîtes des pans coupés ; reste 3 cases à l'angle nord-ouest (exception, B933).
+- Non fait, non vérifié : aucun essai de rendu ni vitest entier ; vues regardées en rendu logiciel seulement ; l'essai n'a pas été montré en échec sur le paquet v1.
+
+## T659 : place Vendôme, façades, vitrines et enseignes (27 déc.)
+
+- `tools/lieux/commun/vendome_decor.py` (neuf) : pièces peintes dans la moitié basse de l'atlas des murs (fonds d'arcade par métier, refends fins, enseignes, chapiteau, agrafe, fer, œil-de-bœuf, tympan, plaque) et liste des commerces aux noms inventés ; `vendome.py` : `Ordonnance` (gain chaud des matières `z-mur*`, `tasser`), `arcades`, `vitrage`, `attribuer`. Détail et limites : `docs/lieux/vendome.md`.
+- `vendome-v3` : 836 396 octets, 621 316 téléchargés, 28 404 triangles, 10 maillages, 15,6 Mio de textures (v2 : 866 076, 643 637, 25 686, 10, 15,6).
+- Essayé et retiré : renfoncement de 1,5, 0,75 et 0,5 m sous les arcades des rues (`marche-mur-invisible` : 142, 127 et 22 cases ; en reculant le mur de fond, le brouillon pose des barrières basses devant les arcades).
+- Essais : `t659-vendome` (3 échecs sur 4 sur `vendome-v2`) ; `t658-vendome` : le tympan peint n'est plus compté comme un mur, le budget passe à `t659`.
+- Noms : dix cherchés sur le web (aucun commerce trouvé), quatre changés ; les autres non cherchés.
+
+
+## T690 : place Vendôme, seconde passe des façades (27 déc.)
+
+`vendome-v5` (1 122 912 octets, 835 858 téléchargés, 36 125 triangles, 13 appels, 19,6 Mio). Détail et limites : `docs/lieux/vendome.md`.
+- Dents de scie du pan coupé nord-est (B990) : les boîtes d'ombre d'un immeuble (bandes de 4 m, `masse`) dépassaient du nu des murs en biais ; `Vendome.degager` les recoupe hors d'un couloir de 0,35 m derrière à 10 m devant chaque front. Le grand côté est était éteint sur 77 % de sa longueur par la même cause. Le même défaut peut exister dans tout lieu bâti par `brouillon.py` (non cherché).
+- Vitrines : `vendome_vitrines.py`, niches en relief coloré derrière une pièce peinte découpée en quatre ; le mur de fond des façades recule par `profonds` (sans cela il masque la niche : vu sur capture).
+- Stores : un plan dont la normale monte à plus de 0,75 est un « dessus » pour `ReliefRenvoi` et ne reçoit pas le renvoi : pente raidie à 0,73.
+- Bronze terne, rampe de l'image par centiles. Essai `t690-vendome.test.mjs`, rouge 4 sur 4 sur `vendome-v4`.
+- Non faits : étages et frontons (B992), recompte (B934), noms sur le web, lisibilité à 8 m, B933.
+
+## T690 (seconde moitié) : place Vendôme, étages recomptés sur photo, lucarnes, frontons, B933 (27 déc.)
+
+Détail et limites : `docs/lieux/vendome.md`, même titre ; relevé : `docs/details-vendome.md`, « Recompte ». `vendome-v6` : 1 152 000 octets, 857 051 téléchargés, 38 656 triangles au pire, 13 appels, 19,6 Mio de textures.
+- Niveaux recalés sur une vue à 360° redressée (9 travées au demi petit côté, croisées de 8,1 à 12,5 m et de 14,0 à 16,9 m, chapiteaux à 17,7 m) ; balcons de 2,6 m, lucarnes de pierre à fronton cintré, frontons à rampants en relief et écu aux armes de France.
+- Trouvé en route : le fond uni des frontons (`R.plan` à trois sommets) ne se voyait pas depuis T658, une bande noire passait sous la pièce peinte ; remplacé par une face du mur. Il reste une fente bleue de 0,3 m au pied (B998).
+- B933 : poche entre deux boîtes de l'aire, bord ouest de la boîte des petits côtés reculé à -47,6 m, exception retirée (0 case).
+- Essai `t690b-vendome.test.mjs` (3) ; `npm run check -- --lieu vendome`. Aucune suite de rendu, vitest entier non lancé.
+
+## T692 (première moitié) : place Vendôme, lointain découpé, voitures, fronton, ardoise, essai t658 (27 déc.)
+
+- `vendome-loin` : interrupteur sans triangle (`decor/vendome-loin.ts`), repli commun dans `decor/rive-loin.ts` (`plierVille`, `PLIS`) ; le contrôle des lieux (`test/lieu/monde.mjs`) retire de `lointain-ville` ce qu'une pièce de `remplace` fait replier. `vendome` : `remplace` = `vendome-loin`, `rivoli-loin`.
+- `marche-corps` : 839 cases, puis 7 (relief du mur est de la rue de la Paix, boîte à 0,15 m du mur), puis 1 après recul de la boîte à 10,45 m ; six cases isolées restent (y 555 à 557), cause non prouvée. `marche-genou` : 0.
+- Lieu à voitures : `pietons` ôté, 19 berlines sombres (`style.garees_bords`, `Vendome.garees`), tour conduit par script dans `t692-vendome.test.mjs` (quatre trajets, un témoin arrêté par la colonne).
+- Fond du tympan en relief (`FOND_TYMPAN`) : la bande bleue au pied des frontons reste (hypothèse du fond vitré écartée ; piste : face avant de la corniche de l'avant-corps, absente de la lecture par faces au-delà de 5,44 m sur un pan coupé). Ardoise (104, 98, 94), lue gris sombre sur planche ; `t691` (ardoise) retourné.
+- `t658` : compte de sommets faux sur les demi petits côtés (une seule suite) ; lecture de la face avant de la corniche sur ces quatre fronts, rouge sur une corniche raccourcie de 6 m (« corniche jusqu'à 30,08 m »).
+- Paquet `vendome-v8` : 1 134 180 octets, 844 199 téléchargés, 40 861 triangles au pire, 15 appels, 19,6 Mio de textures.
+- Non fait : bande bleue des frontons, et sa prise de près en double définition ; cause des six cases ; lecture par faces de la corniche sur les fronts à avant-corps. Aucune suite de rendu, vitest entier non lancé, rien sur iPhone.
+- À numéroter (B1002) : six cases traversables à hauteur de corps au bout nord de la rue de la Paix. (B1003) : berlines devant la porte de l'hôtel, sur le dallage (demande le sol à niveau, B1000).
+
+
+## T692 (seconde moitié) : la place Vendôme raccordée à la rue de Rivoli (27 déc.)
+
+Détail : `docs/lieux/vendome.md`, « T692, seconde moitié ». `rivoli` v5 monte la rue de Castiglione jusqu'à la porte (422 ; 242), deux boîtes d'aire, `porte-vendome`, image `loin-vendome-*` tirée du paquet de `vendome` (6 161 triangles), `vendome-loin` replié aussi par `rivoli` ; `vendome` v9 : `repli-*` tiré du paquet de `rivoli`, `proto` 10, en jeu. `ZONES_PROTO` 10 : fermé en ligne jusqu'au redéploiement du serveur. Mesures : `rivoli` 1 243 336 octets, 48 868 triangles, 38 appels, 22,6 Mio ; `vendome` 1 203 724, 41 429, 20, 20,4 Mio. Essai `t692-raccord` (8). Restes : arcades de Castiglione fermées au marcheur (exception, 26 cases), dix mètres de rue à plat, bande bleue des frontons non tentée.
 ## T624 Vie et retouches du tour de l'Opéra Garnier (27 déc., builder-visual, branche `claude/intelligent-lamport-r873gd`)
 
 Paquet `garnier` v4, toujours `horsJeu`. Détail et limites : `docs/lieux/garnier.md`, « T624 ».

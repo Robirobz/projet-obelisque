@@ -2,7 +2,7 @@
   "//": "Rue de Rivoli, de la place à la rue du 29-Juillet (T502, docs/details-louvre-rues.md)",
   "rang": 11,
   "paquet": {
-    "version": 4,
+    "version": 6,
     "constructeur": "rivoli",
     "releve": {
       "bbox": [
@@ -207,6 +207,20 @@
         1.1,
         2.725,
         -0.302
+      ],
+      [
+        418.793,
+        212.037,
+        10.886,
+        21.799,
+        -8.5
+      ],
+      [
+        422.326,
+        236.605,
+        10.582,
+        6.2,
+        -7.87
       ]
     ],
     "carte": {
@@ -221,7 +235,8 @@
       "dessin": []
     },
     "remplace": [
-      "rivoli-loin"
+      "rivoli-loin",
+      "vendome-loin"
     ],
     "voile": [
       {
