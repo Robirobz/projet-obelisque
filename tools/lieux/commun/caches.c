@@ -4,7 +4,16 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifndef R
 #define R 400
+#endif
+/* T663 : FOC (demi-focale, en parts de R) et HORIZON règlent le champ ; POINTS garde aussi un triangle dont un point passe l'épreuve de profondeur sans couvrir de centre de pixel. */
+#ifndef FOC
+#define FOC 0.5f
+#endif
+#ifndef HORIZON
+#define HORIZON 0.62f
+#endif
 #define PRES 0.25f
 static void *lire(const char *nom, int *n, int taille) {
   FILE *f = fopen(nom, "rb"); if (!f || fread(n, 4, 1, f) != 1) exit(1);
@@ -35,7 +44,7 @@ int main(int c, char **v) {
       }
       for (int j = 1; j + 1 < np; j++) {
         float X[3], Y[3], W[3], *p[3] = {P[0], P[j], P[j + 1]};
-        for (int g = 0; g < 3; g++) { W[g] = 1 / p[g][2]; X[g] = R / 2 + R / 2 * p[g][0] * W[g]; Y[g] = R * 0.62f - R / 2 * p[g][1] * W[g]; }
+        for (int g = 0; g < 3; g++) { W[g] = 1 / p[g][2]; X[g] = R / 2 + R * FOC * p[g][0] * W[g]; Y[g] = R * HORIZON - R * FOC * p[g][1] * W[g]; }
         float A = (Y[1] - Y[2]) * (X[0] - X[2]) + (X[2] - X[1]) * (Y[0] - Y[2]); if (fabsf(A) < 1e-7f) continue;
         float x0 = fminf(X[0], fminf(X[1], X[2])), x1 = fmaxf(X[0], fmaxf(X[1], X[2])), y0 = fminf(Y[0], fminf(Y[1], Y[2])), y1 = fmaxf(Y[0], fmaxf(Y[1], Y[2]));
         if (x1 < 0 || x0 >= R || y1 < 0 || y0 >= R) continue;
@@ -48,6 +57,19 @@ int main(int c, char **v) {
       }
     }
     for (int i = 0; i < R * R; i++) if (Q[i] >= 0) vu[Q[i]] = 1;
+#ifdef POINTS
+    for (int i = 0; i < n; i++) {
+      float *q = N + 4 * i, *t = T + 9 * i, G[3] = {(t[0] + t[3] + t[6]) / 3, (t[1] + t[4] + t[7]) / 3, (t[2] + t[5] + t[8]) / 3};
+      if (vu[i] || q[0] * o[0] + q[1] * o[1] + q[2] * o[2] <= q[3]) continue;
+      for (int k = 0; k < 7 && !vu[i]; k++) {
+        float M[3];
+        for (int g = 0; g < 3; g++) { float m = k == 6 ? G[g] : k < 3 ? t[3 * k + g] : (t[3 * (k - 3) + g] + t[3 * ((k - 2) % 3) + g]) / 2; M[g] = m + 0.03f * (G[g] - m); }
+        float x = M[0] - o[0], y = M[1] - o[1], z = x * dx + y * dy; if (z < PRES) continue;
+        float W = 1 / z; int X = (int)floorf(R / 2 + R * FOC * (x * dy - y * dx) * W), Y = (int)floorf(R * HORIZON - R * FOC * (M[2] - o[2]) * W);
+        if (X >= 0 && X < R && Y >= 0 && Y < R && W * 1.005f >= Z[Y * R + X]) vu[i] = 1;
+      }
+    }
+#endif
   }
   FILE *f = fopen(v[5], "wb"); fwrite(vu, 4, n, f); return fclose(f);
 }

@@ -7608,3 +7608,11 @@ Paquet `clichy-v4`. Détail : `docs/lieux/clichy.md` (T624), `docs/lieux/control
 - Essais : `havre.test.mjs`, deux cas T662. `haussmann` non rebâti (v16).
 - Non lancé : toute suite de rendu, `--fast`, vitest entier. Temps d'image non mesuré.
 
+
+## T663 : `havre`, ce que l'aire ne voit jamais (27 déc. 2026)
+
+- But : 54 000 triangles au pire sans changement visible. Atteint : 59 404 (59 806 avant), paquet v15, 33 appels, 1 968 180 octets. Détail : `docs/lieux/havre.md`, « T663 ».
+- Les 1 208 triangles de T662 : bruit de la sonde. Deux passes du même paquet diffèrent d'une constante (4 868, 3 796) dans les 17 vues.
+- `caches.py` (T570) réglé par `style.caches` de la fiche : 48 632 yeux, 26 min, 405 triangles jamais vus sur 54 277 ; contre-épreuve par 42 000 caméras libres (`caches_epreuve.c`) : 3 gardés, 402 ôtés. v15 = v14 moins ces 402 triangles, textures et reste identiques (comparé).
+- Murs coplanaires : 46 triangles à gagner, non fait. Au-delà de la porte d'`amsterdam` : environ 2 460 triangles, aucun appel.
+- Essais : `havre.test.mjs`, deux cas T663 (échouent sans le relevé). `npm run check -- --lieu havre` : OK, 4 étapes. Non lancé : suites de rendu, `--fast`, vitest entier. `haussmann` non rebâti.
