@@ -61,3 +61,21 @@ Toujours **hors jeu**. Relevé et état des noms : `commerces.md`, « La Fayette
 - Hors du cadre : Le Rocher Princier, Cuisine de Quartier, Serrurier (s 635 à 637, G), à poser par `maubeuge1`. L'administration de s 586 (G) n'a pas de plaque.
 
 **Pas vérifié** : Le Dé à Coudre Bleu, La Papaye Songeuse, Cases en Cascade et Les Besicles d'Oscar ne sont sur aucune des douze vues de près (l'essai mesure leur fond et leur nom) ; lecture des noms autrement que sur des vignettes de 600 pixels ; un mât à moins de 1,5 m d'un nom (`t553-commerces` ne couvre pas ce lieu ; deux mâts du trottoir passent devant un nom depuis la chaussée) ; nuit ; temps d'image ; iPhone. L'écorce des chênes : la photo de `zones_royale_platanes.py` n'a pas pu être téléchargée ici (hôte refusé), paquet pourtant identique entre deux constructions.
+
+## T653, étape 5 : raccord de `maubeuge1` (27 déc., paquet v5)
+
+Toujours **hors jeu** (raccord à `fayette` à faire). Détail et essai : `maubeuge1.md`, même titre.
+
+- `style.voisin` : `loin-maubeuge1-sol`, `-volumes`, `-mur`, `-mur-dos`, `-feuilles` tirés du paquet de `maubeuge1`, et la barrière `porte-maubeuge1` 0,3 m après la porte (à 0,95 m, la règle `marche-mur-invisible` trouvait 19 cases d'arrêt sans rien de dessiné). La façade de fermeture, 33 m après la porte, est ôtée (`ouverts`) : on voit le carrefour de Châteaudun (B951).
+- Fronts coupés aux mitoyens de la porte (`fronts_net`) ; quatre commerces et deux lignes d'`etages` passés la porte sont à `maubeuge1` : 22 devantures. Les essais `t652-commerces` et `t652-profil` suivent (commerces et immeuble passés à l'enfant ; la bordurette lue par son dessus).
+- **Notre-Dame-de-Lorette** vue de la rue Laffitte (`eglise_loin` à `rue`) : emmarchement, quatre colonnes rondes sur base et sous chapiteau, frise, corniche, tympan en creux à groupe sculpté, rampants, trois statues, chambranle, niches, antes ; plus de 150 triangles au portique (essai). Même pierre que dans `maubeuge1`.
+- B980 : `salamandre` et `mutuelle` en agence, `tarif` en épicerie ; Le Dé à Coudre Bleu et Le Radeau à Makis en bas de casse.
+- `voisin.py`, `elaguer` : un enfant hors jeu mais nommé par `style.voisin` compte parmi les yeux (sans cela les faces vues de `maubeuge1` seul étaient ôtées).
+
+**Mesuré** (`lieu.mjs peletier --neuf`, tout OK), v4 puis v5 : 1 322 704 puis 1 374 012 octets (66 % ; 1 027 035 téléchargés) ; 33 421 puis 33 523 triangles au pire (56 %) ; 25 puis 31 appels (78 %, un ATTENTION) ; 17,7 puis 17,9 Mio de textures.
+
+**Pas vérifié** : l'église détaillée n'a été regardée sur aucune vue ; le reste comme `maubeuge1.md`.
+
+## T654, étape 5 : paquet v6 (27 déc.)
+
+Rebâti parce que `maubeuge1` change (v5) : la vue lointaine lit son paquet, et `percer` retaille les grandes pièces du sol (`maubeuge1.md`). 1 374 012 puis 1 374 028 octets, 33 523 triangles au pire, 31 appels, 17,9 Mio : rien d'autre ne change. La porte vers `maubeuge1` est passée en voiture et à pied (`maubeuge2.md`, `maubeuge1.md`). Le raccord à `fayette` rebâtira ce paquet : partir de la v6.

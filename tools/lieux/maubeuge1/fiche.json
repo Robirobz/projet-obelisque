@@ -1,9 +1,9 @@
 {
   "//": "T653. Rue Le Peletier (fin, depuis la porte de `peletier`), carrefour de Châteaudun puis rue de Maubeuge jusqu'à la porte de `maubeuge2` (s 304). Dessin dans le repère de la rue de Maubeuge (y = la rue vers le nord-est, x vers le sud-est) ; Le Peletier arrive à 33 degrés.",
-  "horsJeu": "T653 : pas encore raccordé à `peletier` (étape à part)",
+  "horsJeu": "T653 : raccordé à `peletier` et à `maubeuge2` (étape 5) ; ouvert après `fayette` et `peletier`",
   "rang": 18,
   "paquet": {
-    "version": 3,
+    "version": 5,
     "constructeur": "croisee",
     "releve": {
       "bbox": [
@@ -131,6 +131,14 @@
         [
           -140,
           22
+        ],
+        [
+          20,
+          -24
+        ],
+        [
+          -27,
+          370
         ]
       ],
       "pieces": [
@@ -573,7 +581,7 @@
           "genre": "main"
         },
         "croisette": {
-          "metier": "bazar",
+          "metier": "epicerie",
           "rang": "E",
           "c": [
             238,
@@ -657,7 +665,7 @@
           ]
         },
         "coude": {
-          "metier": "bain",
+          "metier": "outils",
           "rang": "T",
           "c": [
             34,
@@ -672,7 +680,7 @@
           ]
         },
         "parterre": {
-          "metier": "savon",
+          "metier": "fleurs",
           "rang": "E",
           "c": [
             22,
@@ -688,7 +696,7 @@
           "genre": "main"
         },
         "hublot": {
-          "metier": "rideaux",
+          "metier": "laverie",
           "rang": "T",
           "c": [
             36,
@@ -756,7 +764,7 @@
           "genre": "main"
         },
         "tonnelet": {
-          "metier": "the",
+          "metier": "cave",
           "rang": "E",
           "c": [
             96,
@@ -788,7 +796,7 @@
           "drapeau": "dr-besicles"
         },
         "serrurerie": {
-          "metier": "couteaux",
+          "metier": "cles",
           "rang": "T",
           "c": [
             150,
@@ -897,7 +905,7 @@
             40,
             30
           ],
-          "nom": "LE ZINC À RAYURES",
+          "nom": "Le Zinc à Rayures",
           "store": [
             190,
             40,
@@ -1002,7 +1010,7 @@
           "rang0": 1
         },
         "pressing": {
-          "metier": "rideaux",
+          "metier": "laverie",
           "rang": "T",
           "c": [
             236,
@@ -1027,7 +1035,7 @@
           ]
         },
         "radis": {
-          "metier": "the",
+          "metier": "primeur",
           "rang": "T",
           "c": [
             60,
@@ -1060,7 +1068,7 @@
           "genre": "plume"
         },
         "valise": {
-          "metier": "image",
+          "metier": "voyages",
           "rang": "T",
           "c": [
             232,
@@ -1075,7 +1083,7 @@
           ]
         },
         "colombage": {
-          "metier": "banque",
+          "metier": "agence",
           "rang": "T",
           "c": [
             60,
@@ -1106,7 +1114,7 @@
           "genre": "plume"
         },
         "talon": {
-          "metier": "bottines",
+          "metier": "cles",
           "rang": "T",
           "c": [
             70,
@@ -1162,7 +1170,7 @@
           "rang0": 1
         },
         "epoque": {
-          "metier": "banque",
+          "metier": "agence",
           "rang": "T",
           "c": [
             30,
@@ -1178,7 +1186,7 @@
           "graisse": 0.2
         },
         "porche": {
-          "metier": "banque",
+          "metier": "agence",
           "rang": "T",
           "c": [
             0,
@@ -1194,7 +1202,7 @@
           "rang0": 1
         },
         "panier": {
-          "metier": "the",
+          "metier": "epicerie",
           "rang": "E",
           "c": [
             120,
@@ -1210,7 +1218,7 @@
           "genre": "main"
         },
         "girouette": {
-          "metier": "banque",
+          "metier": "agence",
           "rang": "T",
           "c": [
             150,
@@ -1225,7 +1233,7 @@
           ]
         },
         "moustache": {
-          "metier": "bebe",
+          "metier": "animaux",
           "rang": "T",
           "c": [
             22,
@@ -1349,7 +1357,7 @@
           "rang0": 1
         },
         "serrurier": {
-          "metier": "couteaux",
+          "metier": "cles",
           "rang": "T",
           "c": [
             40,
@@ -1363,6 +1371,112 @@
             60
           ],
           "rang0": 1
+        },
+        "calque": {
+          "metier": "image",
+          "rang": "T",
+          "c": [
+            236,
+            118,
+            30
+          ],
+          "nom": "Le Calque Pressé",
+          "lettres": [
+            250,
+            248,
+            240
+          ],
+          "graisse": 0.22,
+          "rang0": 1
+        },
+        "cases": {
+          "metier": "culture",
+          "rang": "T",
+          "c": [
+            198,
+            40,
+            40
+          ],
+          "nom": "CASES EN CASCADE",
+          "fond": [
+            250,
+            222,
+            54
+          ],
+          "lettres": [
+            30,
+            30,
+            34
+          ],
+          "graisse": 0.22
+        },
+        "croque": {
+          "metier": "pain",
+          "rang": "T",
+          "c": [
+            228,
+            120,
+            50
+          ],
+          "nom": "La Croque Rieuse",
+          "lettres": [
+            255,
+            246,
+            222
+          ],
+          "genre": "main",
+          "rang0": 2
+        },
+        "besicles": {
+          "metier": "optique",
+          "rang": "E",
+          "c": [
+            20,
+            50,
+            120
+          ],
+          "nom": "Les Besicles d'Oscar",
+          "fond": [
+            244,
+            244,
+            240
+          ],
+          "lettres": [
+            20,
+            50,
+            120
+          ],
+          "drapeau": "dr-besicles"
+        },
+        "cuisine": {
+          "metier": "beignets",
+          "rang": "T",
+          "c": [
+            150,
+            62,
+            44
+          ],
+          "nom": "Cuisine de Quartier",
+          "lettres": [
+            250,
+            240,
+            220
+          ]
+        },
+        "mirette": {
+          "metier": "optique",
+          "rang": "T",
+          "c": [
+            196,
+            198,
+            202
+          ],
+          "nom": "Optique Belle-Mirette",
+          "lettres": [
+            30,
+            70,
+            150
+          ]
         }
       },
       "commerces": [
@@ -1741,11 +1855,138 @@
           ],
           3.8,
           "serrurier"
+        ],
+        [
+          [
+            -1.2,
+            13.62
+          ],
+          7.2,
+          "calque"
+        ],
+        [
+          [
+            -5.87,
+            19.64
+          ],
+          6.4,
+          "cases"
+        ],
+        [
+          [
+            -12.33,
+            3.84
+          ],
+          6.0,
+          "croque"
+        ],
+        [
+          [
+            -16.88,
+            9.53
+          ],
+          7.0,
+          "besicles"
+        ],
+        [
+          [
+            -34.42,
+            11.08
+          ],
+          6.0,
+          "cuisine"
+        ],
+        [
+          [
+            -38.87,
+            6.01
+          ],
+          6.5,
+          "mirette"
         ]
       ],
       "terrasses": 0,
       "voisines_distinctes": true,
-      "rdc_sobre": true
+      "rdc_sobre": true,
+      "variantes": true,
+      "angles_arrondis": true,
+      "repli": {
+        "nom": "peletier",
+        "zone": [
+          -45,
+          -4,
+          45,
+          130
+        ],
+        "sol": [
+          -11,
+          -7,
+          11,
+          40
+        ],
+        "pixels": 400,
+        "yeux": [
+          3,
+          75,
+          34
+        ],
+        "demi": true
+      },
+      "fronts_net": [
+        [
+          -200,
+          -60,
+          -27.0,
+          347.81
+        ],
+        [
+          -27.0,
+          -60,
+          -5.97,
+          346.085
+        ],
+        [
+          -5.97,
+          0,
+          7.08,
+          346.085
+        ],
+        [
+          7.08,
+          10,
+          200,
+          346.085
+        ]
+      ],
+      "traits_entiers": true,
+      "voisin": [
+        {
+          "nom": "maubeuge2",
+          "zone": [
+            -45,
+            -3,
+            70,
+            200
+          ],
+          "sol": [
+            -12,
+            7,
+            12,
+            90
+          ],
+          "pixels": 400,
+          "yeux": [
+            4,
+            110,
+            12
+          ],
+          "barriere": [
+            -8.2,
+            7.3,
+            0.3
+          ]
+        }
+      ]
     }
   },
   "catalogue": {
@@ -1791,6 +2032,18 @@
         ]
       ]
     },
-    "remplace": []
+    "remplace": [
+      "zone-peletier-loin-maubeuge1-sol",
+      "zone-peletier-loin-maubeuge1-volumes",
+      "zone-peletier-loin-maubeuge1-mur",
+      "zone-peletier-loin-maubeuge1-mur-dos",
+      "zone-peletier-loin-maubeuge1-feuilles"
+    ],
+    "repli": [
+      "repli-sol",
+      "repli-volumes",
+      "repli-mur",
+      "repli-mur-dos"
+    ]
   }
 }

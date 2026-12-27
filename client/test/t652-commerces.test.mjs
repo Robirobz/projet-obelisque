@@ -62,7 +62,8 @@ describe('T652 : commerces de la rue La Fayette (fin) et de la rue Le Peletier',
     const [x0, x1, y0, y1] = style.cadre, T = tableau().filter(l => l.p[0] > x0 && l.p[0] < x1 && l.p[1] > y0 && l.p[1] < y1); let n = 0;
     expect(T.length).toBeGreaterThan(15);
     // une administration garde sa plaque lisse : aucun commerce à poser
-    for (const l of T) for (const j of l.jeux.filter(q => q.nom !== 'plaque lisse')) {
+    // T653, étape 5 : passé la porte de `maubeuge1`, le mur et ses quatre commerces sont à ce lieu (`t653-raccord.test.mjs`)
+    for (const l of T) for (const j of l.jeux.filter(q => q.nom !== 'plaque lisse' && !/calque press|cases en cascade|croque rieuse|besicles d.oscar/i.test(q.nom))) {
       // le point du relevé est le milieu de l'immeuble : 8 m, plus la longueur que la ligne couvre
       n++; expect(POSES.some(p => p.nom && p.milieu && bas(p.nom) === bas(j.nom) && Math.hypot(p.milieu[0] - l.p[0], p.milieu[1] - l.p[1]) <= 8 + l.s1 - l.s0), `${j.nom}, s ${l.s0}`).toBe(true);
     }
@@ -103,7 +104,8 @@ describe('T652 : commerces de la rue La Fayette (fin) et de la rue Le Peletier',
 
   it('B950 : les deux immeubles relevés trop bas sont à moins d’un demi-étage de la hauteur de l’IGN', () => {
     // point dans l'immeuble (repère du lieu), hauteur à la gouttière de la BD TOPO (`docs/lieux/peletier.md`, étape 2)
-    for (const [x, y, ign] of [[-15, 72, 25.0], [-93, 257, 19.0]]) {
+    // T653, étape 5 : le second, (-93, 257, 19,0 m), est passé la porte de `maubeuge1`, qui le dessine à 19,9 m
+    for (const [x, y, ign] of [[-15, 72, 25.0]]) {
       const f = murDe(x, y, 8.0); expect(f, `mur de (${x}, ${y})`).not.toBeNull();
       const h = f.m.maisons.find(q => q[0] <= f.u && f.u <= q[1])[2];
       expect(Math.abs(h - ign), `(${x}, ${y}) : ${h} m pour ${ign}`).toBeLessThanOrEqual(DEMI_ETAGE);

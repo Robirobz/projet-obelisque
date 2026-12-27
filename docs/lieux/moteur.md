@@ -258,6 +258,7 @@ How it works:
 - **Pack ahead**: when two places are still open, the pack of the gate ahead is fetched and kept compressed (one at most, under its download ceiling), neither decoded nor built. Never more than two places open.
 - **Build**: `peuplerPas` fills its grid row by row, same result; in Node haussmann 589 to 35 ms, havre 863 to 32, augustin 1430 to 44, longest step 23.7 to 1.2 ms. The 4 ms slice is unchanged.
 - **Barrier**: it sinks in 0.6 s instead of 1.2 for who arrives above 10.5 m/s. Still shut, `partPermise` (`shared/portes.ts`) brakes the driven car, the scooters and the rides to 1.5 m/s before contact, and `surBarriere` cancels obstacle damage there. Other players' cars are braked on their own phone.
+- **Any gate by car (T654)**: `client/test/porte-voiture.mjs` (`passer`, `halte`, `depuis`) drives a path given in metres from a gate (along its normal, to its right) on the T550 bench; `t654-portes.test.mjs` uses it for the two first gates of the rue de Maubeuge, places still `horsJeu` poured into the catalogue for the test only. A return run must start more than 150 m from the gate, or the place ahead is still open (`deja`).
 - **Limit**: with two places at most, a driver who turns off the boulevard at the last moment (Tronchet to the west gate, boulevard to Havre) can find the slot taken by the place left behind or by the gate that was straight ahead. The car is then held, without a shock. Figures: `PROGRESS.md`, T550.
 
 ## Simulation (`shared/`)

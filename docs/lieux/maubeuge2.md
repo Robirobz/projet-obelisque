@@ -79,3 +79,31 @@ Toujours **hors jeu**. Outil commun : `enseignes.md`, « Pièces toutes faites �
 **Essai** : `t654-vitrines.test.mjs` (métiers neufs et pièces nommées, métier du relevé en vitrine, maisons voisines, « à », version et part d'octets) ; sur la fiche, le paquet et les outils d'avant, les 5 cas échouent.
 
 **Pas vérifié** : laverie, animalerie, voyages et primeur à fond clair en jeu (aucun commerce ici ; vus sur la planche des pièces seulement) ; côté soleil de près ; nuit ; temps d'image ; iPhone ; suite de rendu et vitest entier non lancés.
+
+## T654, étape 5 : raccord à `maubeuge1` (27 déc., paquet v5)
+
+Toujours **hors jeu** (ouverture après `fayette`, `peletier` et `maubeuge1`). Essais : `client/test/t654-raccord.test.mjs` (5 cas, tous rouges sur les paquets d'avant) et `t654-portes.test.mjs` (voiture, plus bas).
+
+- **Coupe des fronts aux mitoyens** (`fronts_net`, dans les deux fiches) : côté impair 2,69 m avant la porte, côté pair 4,42 m avant. Avant, les deux lieux dessinaient les mêmes 54 m de façades, une façade de fermeture de `maubeuge1` barrait la rue 19 m après la porte et une de `maubeuge2` 35 m avant (`ouverts`). Au premier jet il restait un trou de 0,5 m côté pair (chaque lieu coupe au pas de 0,25 m de son côté) : la limite de `maubeuge2` y est à -4,68.
+- **Vue de retour** (`style.repli`, `voisin.py`) : `repli-sol`, `-volumes`, `-mur`, `-mur-dos`, `-feuilles`, tirés du paquet de `maubeuge1` sur 180 m (la rue est droite : à 130 m elle finissait dans le ciel), plus petit triangle gardé 1 000 pixels ; 1 468 triangles, 5 appels. Le sol change de paquet 7 m après la porte ; la feuille de sol reprise s'arrête 26 m avant la porte (56 × 112 texels ; reprise jusqu'à 45 m elle en couvrait 100 × 1 112, presque toute la longueur de celle du voisin : B990), plus loin le sol de la vue est d'une seule teinte. **Allégée après les vues** pour tenir la part d'octets de l'essai de B980 (`t654-vitrines`, 60 000 de plus que la v3, dépassée de 10 972 au premier jet) : la vue de retour regardée (porte fermée, lieu seul) était celle d'avant, sur 200 m, 2 304 triangles, sol repris sur 45 m ; celle qui est livrée n'a pas été regardée.
+- **Barrière** : `porte`, 3,45 m avant la porte, de -8,2 à 7,3 m (les murs sont à -8,4 et 7,5 m).
+- `traits_entiers` : les essais du profil lisent toujours un trait par quatre sommets.
+- **Aires** : `maubeuge1` finit de -7,1 à 7,1 m de l'axe, `maubeuge2` commence de -8,0 à 6,2 m : un redan de 0,9 m de chaque côté arrête qui longe le mur (B991). Non changé : le redan passerait à la jonction des boîtes de `maubeuge1`.
+
+**Mesuré** (`lieu.mjs maubeuge2 --neuf`, tout OK), v4 puis v5 : 1 533 200 puis 1 535 360 octets (73 % ; 1 146 529 téléchargés) ; 41 963 puis 40 695 triangles au pire (68 % ; les fronts d'avant la porte sont à `maubeuge1`) ; 26 puis 31 appels (78 %) ; 20,3 puis 20,3 Mio de textures. 2 ATTENTION (seuils de 75 % d'un premier paquet). Deux tours enfant, parent, `peletier` de suite identiques à l'octet. **Réserve de `maubeuge3`** : 9 appels libres pour 11 réservés (cette vue lointaine en a coûté 6 dans `maubeuge1`), 19 305 triangles.
+
+**En voiture** (`t654-portes.test.mjs`, banc de `t550-conduite.mjs` : vrai moteur des zones, vrais paquets, vrai `stepCar` ; téléchargement de 0,5 s, chantier de 75 images à 30 par seconde, des hypothèses) : aux deux portes, à 8 et 14 m/s, aller et retour, aucun choc, aucun frein de barrière, deux lieux chargés au plus, vitesse la plus basse près de la porte 7,9 et 13,9 m/s. Lieu d'arrivée ouvert quand la voiture est encore à : `peletier` vers `maubeuge1` 35 m (8 m/s) et 39 m (14 m/s), retour 30 et 29 m ; `maubeuge1` vers `maubeuge2` 38 et 75 m, retour 35 et 69 m. Le retour part à plus de 150 m de la porte, le lieu d'avant fermé. Témoin : avec un téléchargement de 20 s la voiture est retenue, sans choc. Sur les paquets d'avant, les deux cas de `maubeuge1` / `maubeuge2` échouent (choc contre la fermeture) ; ceux de `peletier` / `maubeuge1` passaient déjà (B982).
+
+**À pied** (rendu logiciel, 844 × 390, flèche du haut, les quatre lieux ouverts dans la sonde seulement) : de 90 m avant la porte à 40 m après, vue de biais, puis retour jusqu'à la porte : 10 vues, 50 à 74 appels, 69 129 à 117 169 triangles ; `maubeuge2` en chantier quand la caméra est à 57 m, ouvert à 38 m ; aucune image noire (au plus 5,5 % de pixels sous 12 de clarté, des devantures sombres) ; sur la planche la rue est continue dans les deux sens, sans barrière ni façade en travers. Porte fermée (chaque lieu ouvert seul par `lieu.mjs --vue`) : la barrière rouge et blanche d'un mur à l'autre, la rue du voisin derrière, de face et de biais, des deux côtés.
+
+**Pas vérifié** : les erreurs de page de la sonde à pied (elle a été coupée par son délai avant sa dernière vue, le retour à 24 m avant la porte, et avant d'écrire son compte) ; le plus grand déplacement de la caméra entre deux images ; les mitoyens vus de près (planches de 400 pixels par vue) ; la voiture au jeu (l'essai roule sans écran) ; nuit ; temps d'image ; iPhone ; suite de rendu et vitest entier non lancés.
+
+
+## T655, étape 5 : raccord à `maubeuge3` (27 déc., paquet v6)
+
+Toujours **hors jeu**. Détail, mesures, voiture et vues : `maubeuge3.md`, même titre.
+
+- `voisin` : `loin-maubeuge3-*` (sol, volumes, mur, mur-dos, feuilles) tirés du paquet de `maubeuge3` v5 sur 200 m, `porte-maubeuge3` 0,3 m au-delà de l'aire ; 6 appels, 37 sur 40.
+- `fronts_net` : quatre boîtes (la rue tourne de 11,6 degrés dans le repère) ; les fronts s'arrêtent 4,87 m après la porte à gauche, 0,80 m avant à droite. `ouverts` [50 ; 400] : plus de façade de fermeture 34 à 37 m après la porte.
+- Les 48 commerces restent ici (le dernier, Intérim, finit 4,0 m après la porte, avant le mitoyen).
+- **Mesuré**, v5 puis v6 : 1 535 360 puis 1 543 068 octets (part de B980 tenue : `t654-vitrines`) ; 40 695 puis 41 171 triangles au pire ; 31 puis 37 appels ; 20,3 puis 20,4 Mio de textures. `style.sel` non.
