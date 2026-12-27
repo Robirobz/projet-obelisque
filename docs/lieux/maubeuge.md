@@ -58,7 +58,8 @@ Six lieux. La porte est celle par où l'on entre ; la normale va du parent vers 
 ## Restes
 
 - B952 : `maubeuge2`: façades, shops, small square, notables
-- B953 : `maubeuge2`: markings after the bend; roadway 6.1 m, parked cars bite the lane
+- B970 : without `fronts_par_immeuble` a row names one building only, so its neighbours cast no ground shadow (`maubeuge2` v1: 150 m of street sunlit by omission; a 16.8 m wall shades 17.8 m across). Check `peletier`, `maubeuge1`, `maubeuge3`, `maubeuge4`
+- B971 : `maubeuge2`: square de Maubeuge (chain instead of barriers, cars inside, white gable), letters in the bays and the bus lane, two-wheeler bays on the odd side (pavement 5 m for 3), bare gable of the tall corner building at Rochechouart (common cause: B943)
 - B950 : `peletier`: two fronts off their BD TOPO floors (rows 19, 20), try `fronts_par_immeuble`
 - B962 : Unsearched Maubeuge shop names (`commerces.md`)
 - B956 : (T656) `maubeuge4`: detail (Gare du Nord arches, letters, gate, glass roof; Lariboisière; shop fronts; Magenta-side markings), widths against the survey, then the joining to `maubeuge3`

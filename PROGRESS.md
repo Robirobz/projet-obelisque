@@ -7619,3 +7619,7 @@ Histoire et mesures : `docs/lieux/maubeuge4.md`. Constructeur neuf `commun/chape
 ## B962, noms de jeu de Maubeuge, suite (27 déc.)
 
 112 noms courants changés sur les sections Maubeuge et Peletier de `commerces.md`, dont Café Amédée et Griffes en Stock ; 30 noms cherchés sur le web (✓). 107 noms sans marque : à chercher avant de dessiner ces paquets (Parisette, mot ordinaire, est à trancher : repris d’un lieu à l’autre). `fayette` : la fiche garde l’ancien nom de la boutique de déstockage (Le Cintre Malin dans `commerces.md`), à reporter à sa prochaine construction. Registre des sociétés refusé par le réseau de la session, INPI non accessible. Aucun test de rendu.
+
+## T654, étape 2 : `maubeuge2`, volumes, lumière, sol (27 déc.)
+
+Détail et mesures : `docs/lieux/maubeuge2.md`. Outils communs : `profil_rue.py` (`suit_axe`, `droite`, `fond`, `baies`) et `croisee.py` (baies creusées dans la chaussée), sans effet sans ces champs. Paquet v2 : 1 102 776 octets, 23 333 triangles au pire, 22 appels. Trouvé en route : sans `fronts_par_immeuble`, les immeubles qu'aucune rangée ne nomme ne portent pas d'ombre au sol (B970). Aucune suite de rendu, vitest entier non lancé.

@@ -58,6 +58,11 @@ class Croisee(B.Brouillon):
         super().__init__(nom, fiche, d); self.FA = FG.Monuments(self.O, self.F, 0.4); self.FA.souches_une = st.get('souches_une', 0); self.modeles, self.perces, self.bulle = [], set(), None   # T453 : modèles vus de près ; murs percés de vitres, sans mur de fond
         for q in st.get('bordures_aussi', []): self.p.chaussee |= self.p.chaussee_aux_bordures(*q)     # une voie que ses bordures séparent des autres
         self.p.chaussee &= ~self.p.masque(st.get('trottoirs_aussi', []))                                     # un parvis que la Ville ne borde pas de tous côtés
+        q = st.get('profil', {})
+        if q.get('baies'):
+            # T654, étape 2 : baies de stationnement creusées dans le trottoir de droite (`profil.baies`), à pans coupés, le long de l'axe décalé
+            ec = lambda y: float(np.interp(y, [k[0] for k in q['axe']], [k[1] for k in q['axe']])) if q.get('axe') else 0.0; xa, xb = q['droite'] - 0.4, q['fond']
+            self.p.chaussee |= self.p.masque([[(xa + ec(a), a)] + [(xb + ec(y), y) for y in (a + 0.8, *np.linspace(a, b, int((b - a) / 4) + 2)[1:-1], b - 0.8)] + [(xa + ec(b), b)] for a, b in q['baies']])
 
     # --------------------------------------------------------------- volumes
     def volume_nu(self, v):

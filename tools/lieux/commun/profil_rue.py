@@ -32,23 +32,26 @@ class Profil:
         self.y0, self.y1 = y0, y1 = q['de'], q['a']
         # T654 : `axe` [[y, x], …], le décalage d'une rue qui s'infléchit ; tout se calcule en x redressé, les traits sont rendus décalés
         self.axe = q.get('axe'); pas = float(p.X[1] - p.X[0]); j0 = int(np.argmin(np.abs(p.X))); ys, g, d = [], [], []
+        # T654, étape 2 : `suit_axe`, la chaussée se lit au droit de l'axe décalé (après un coude, la colonne x = 0 est dans les immeubles)
+        suit = q.get('suit_axe')
         for j in np.where((p.Y >= y0) & (p.Y <= y1))[0]:
-            r = p.chaussee[j]; a = b = j0
-            if not r[j0]: continue
+            r = p.chaussee[j]; a = b = int(np.argmin(np.abs(p.X - self.ecart(p.Y[j])))) if suit else j0
+            if not r[a]: continue
             while a > 0 and r[a - 1]: a -= 1
             while b < len(r) - 1 and r[b + 1]: b += 1
             ys.append(float(p.Y[j])); g.append(p.X[a] - pas / 2 - self.ecart(p.Y[j])); d.append(p.X[b] + pas / 2 - self.ecart(p.Y[j]))
         # une rive tenue à plus de 2 m de la médiane est le fond d'une rue de côté ou un refuge, pas la bordure
         # T654 : redressée, une rive en biais saute d'un pas de la grille
         saut = 0.3 + pas if self.axe else 0.3; self.p = p; self.G = [k for k in tenus(ys, g, saut=saut) if abs(k[2] - np.median(g)) < 2.0]; self.D = [k for k in tenus(ys, d, saut=saut) if abs(k[2] - np.median(d)) < 2.0]
-        self.xd = float(np.median(d)); self.piste, self.bw = q['piste']; self.xa = self.xd - q['bus'][0]; self.b0, self.b1 = q['bus'][1:]; self.voies = []
+        # T654, étape 2 : `droite`, le bord de la file quand des baies (`baies` [[de, à]], jusqu'à `fond`) découpent la rive droite
+        self.xd = float(q['droite']) if 'droite' in q else float(np.median(d)); self.baies, self.fond = q.get('baies', []), q.get('fond', 0.0); self.piste, self.bw = q['piste']; self.xa = self.xd - q['bus'][0]; self.b0, self.b1 = q['bus'][1:]; self.voies = []
         for a, b, x in self.G:                                                    # autant de files d'au moins `file` m que la largeur en laisse
             l = self.xa - (x + self.piste + self.bw); n = max(1, int(l / q['file'])); self.voies.append((a, b, [self.xa - l / n * k for k in range(1, n)]))
         self.z0, self.z1 = q.get('zigzag', (0, 0)); self.sel = q.get('sel', 651)
         self.passages = sorted(y for x, y in passages if -5 < x - self.ecart(y) < 5 and y0 - 6 < y < y1 + 6)
         self.pleins = [(*k, x) for a, b, x in self.G for k in moins(a, b, self.passages, 3.2)]
         self.ouverts = [(*k, (x0 + x1) / 2) for (_, a, x0), (b, _, x1) in zip(self.G, self.G[1:]) if b - a >= 4 for k in moins(a, b, self.passages, 3.2)]
-        self.traits, self.bordurettes = [], []; self._piste(); self._files(); self._zigzag()
+        self.traits, self.bordurettes = [], []; self._piste(); self._files(); self._zigzag(); self._baies()
         r = lambda L: ' '.join('%d-%d:%.2f' % k for k in L)
         print('profil : rive gauche %s ; rive droite %s ; files %s, couloir à %.2f ; carrefours %s ; passages %s ; %d traits, %d bordurettes' % (r(self.G), r(self.D), ' '.join('%d-%d:%s' % (a, b, '/'.join('%.2f' % x for x in xs)) for a, b, xs in self.voies), self.xa, r(self.ouverts), [round(y) for y in self.passages], len(self.traits), len(self.bordurettes) // 4))
 
@@ -119,6 +122,13 @@ class Profil:
         pts = [(self.xd - (0.35 if i % 2 else 1.15), self.z0 + i) for i in range(int(self.z1 - self.z0) + 1)]
         for a, b in zip(pts, pts[1:]): self.trait(a, b, 0.05, True)
 
+    def _baies(self):
+        """T654 : les places d'une baie de stationnement, un trait en travers à chaque limite et son retour le long de la file."""
+        for a, b in self.baies:
+            a, b = a + 0.9, b - 0.9; n = max(1, round((b - a) / 5.0))
+            for k in range(n + 1):
+                y = a + (b - a) * k / n; self.trait((self.xd + 0.05, y), (self.fond - 0.25, y), 0.05); self.trait((self.xd + 0.05, y - 0.5), (self.xd + 0.05, y + 0.5), 0.05)
+
     def user(self, Fe, ch):
         """Usure peinte dans la feuille de sol : la piste refaite plus sombre, des reprises de tranchées à bords francs le long et en
         travers, un film gras au centre des files avant chaque passage et à l'arrêt de bus."""
@@ -138,3 +148,9 @@ class Profil:
                     d = py - 3.0 - y; f *= 1 - 0.08 * np.exp(-((x - c) / 0.5) ** 2) * np.clip(1 - d / 18, 0, 1) * ((d > 0) & (y > ya - 5) & (y < yb + 5))
         if self.z1 > self.z0: f *= 1 - 0.1 * np.exp(-((x - (self.xd - 1.3)) / 0.7) ** 2) * ((y > self.z0) & (y < self.z1))
         Fe.rgb[ici] *= f[ici][:, None]
+        if self.baies:
+            # T654 : une baie garde son vieil enrobé, plus sombre que la file, et une tache d'huile sous chaque moteur
+            b = np.zeros(x.shape, bool)
+            for ya, yb in self.baies: b |= (y > ya) & (y < yb)
+            b &= ch & (x > self.xd + 0.1) & (x < self.fond + 0.3); f = 0.93 - 0.13 * np.exp(-((x - (self.xd + self.fond) / 2) / 0.4) ** 2) * np.clip(np.sin(y * 1.21 + 0.7 * np.sin(y * 0.37)), 0, 1) ** 3
+            Fe.rgb[b] *= f[b][:, None]

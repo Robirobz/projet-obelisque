@@ -38,7 +38,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | todo | | T627 |
 | B949 | Common glazed office façade, missing shop trades, repeated ground floors | doing | builder-visual | T651 |
 | T653 | `maubeuge1`: first pack, `horsJeu` (`docs/lieux/maubeuge1.md`); left: facades, link | review | builder | T627 |
-| T654 | `maubeuge2` v1 hors jeu ; reste façades, raccord | review | builder | T627 |
+| T654 | `maubeuge2` v2 hors jeu. Étape 2 (volumes, lumière, sol) : couloir de bus tracé après le coude, 11 baies creusées côté pair, 13 voitures dedans (27 avant, dans la file), fronts par immeuble : 45 façades à 0,66 m en moyenne de la BD TOPO (2,20 avant), partie droite à l'ombre des immeubles impairs (absente en v1). 1 102 776 octets, 23 333 triangles, 22 appels. Reste : square de Maubeuge, pignon nu du carrefour (B943), façades, commerces, raccord (`docs/lieux/maubeuge2.md`) | review | builder | T627 |
 | T655 | `maubeuge3` : 1er paquet, hors jeu | review | builder | T627 |
 | T656 | `maubeuge4` : fiche et paquet v1, hors jeu (`horsJeu`), `lieu.mjs --neuf` sans ATTENTION. Reste : raccord avec `maubeuge3`, détail (B956). Ni iPhone ni rendu (`docs/lieux/maubeuge4.md`) | review | builder | T627 |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
