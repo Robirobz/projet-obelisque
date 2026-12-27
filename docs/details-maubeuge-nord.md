@@ -5,8 +5,8 @@ Repère du jeu, mètres. De (1095, 2221) à (1366, 2956), la Chapelle, 850 m. **
 ## Tracé, largeurs, pente [S, ±0,5 m]
 | y | axe x | cap | façades | chaussée | trottoirs O / E | sens |
 |---|---|---|---|---|---|---|
-| 2221–2490 | 1095→1320 | 50° | 16 m [G] | [?] | [?] | nord [V] |
-| 2490–2530 | 1320→1343 | 45–55° | carrefour ouvert | | | nord |
+| 2221–2490 | 1095→1320 | 50° | 16 m [G] | [?] | [?] | **sud** [S] (T655 : sens unique vers le sud jusqu'à Magenta, couloir de bus à contresens à l'ouest) |
+| 2490–2530 | 1320→1343 | 45–55° | carrefour ouvert | | | |
 | 2540–2655 | 1349→1394 | 69° | 16 m | 10 m | 2,9 / 3,0 | nord |
 | 2670–2750 | 1397 | 95–98° | ouest 6 à 7 m, est en retrait (10 à 26 m) | 6 m | 3 à 4 / large | sud sous 2693 |
 | 2750–2956 | 1394→1370 | 96° | 16 à 17 m | 9 à 10 m | 3,3 / 2,9 | sud |
@@ -48,7 +48,7 @@ Teintes [V, lues à l'œil, photos voilées] : pierre au soleil `#e8ddc8`, à l'
 | 2 | Nouveau bâtiment et hélistation, y 2761–2800 | haute trame vitrée, 25 m, en finition en 2020 [V, G] | protégé |
 | 2 | **Gare du Nord**, est | arches de pierre crème à lettres « GARE DU NORD » vers y 2650 ; colonnade et grille noire vers 2750–2830 ; au fond, pignon à grande verrière en plein cintre sous fronton [V] ; verrière triangulaire en toit y 2550–2630 [G] | libre |
 | 2 | **Passerelle**, y 2623–2633 | pont fermé crème sur deux niveaux d'arcades vitrées, dessous ≈ 6 m, sommet ≈ 13 m, entre deux immeubles de pierre à bossages ; ferme la vue depuis le nord [V 2020] | libre [?] |
-| 2 | **Saint-Vincent-de-Paul** | tours de 47 m, 175 à 250 m à l'est ; calcul à plat (BD TOPO) : visibles depuis y 2313–2334 et 2500–2520 ; un fronton entrevu depuis 2520, tours non vues [?] | libre |
+| 2 | **Saint-Vincent-de-Paul** | tours de 47 m, 175 à 250 m à l'est ; calcul à plat (BD TOPO) : visibles depuis y 2313–2334 et 2500–2520 ; un fronton entrevu depuis 2520, tours non vues [?] ; T655 : absente de deux photos de 2024 prises au carrefour vers elle (`lieux/maubeuge3.md`) | libre |
 | 2 | Angle courbe, est, y 2903–2950 | 7 niveaux en bandes de verre et métal, 23 m [V, G] | protégé |
 
 Pas de fresque de JR (invisible de la rue).

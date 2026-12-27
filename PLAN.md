@@ -39,7 +39,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B949 | Common glazed office façade, missing shop trades, repeated ground floors | doing | builder-visual | T651 |
 | T653 | `maubeuge1`: first pack, `horsJeu` (`docs/lieux/maubeuge1.md`); left: facades, link | review | builder | T627 |
 | T654 | `maubeuge2` v1 hors jeu ; reste façades, raccord | review | builder | T627 |
-| T655 | `maubeuge3` : 1er paquet, hors jeu | review | builder | T627 |
+| T655 | `maubeuge3` : v2, étape 2 faite (carrefour, hauteurs, sol), hors jeu ; reste façades, notables, vie, raccord | review | builder | T627 |
 | T656 | `maubeuge4` : fiche et paquet v1, hors jeu (`horsJeu`), `lieu.mjs --neuf` sans ATTENTION. Reste : raccord avec `maubeuge3`, détail (B956). Ni iPhone ni rendu (`docs/lieux/maubeuge4.md`) | review | builder | T627 |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
