@@ -68,4 +68,12 @@ describe('T683 : angle de la banque du boulevard Malesherbes', () => {
     expect(temoin).toBeGreaterThan(1);
     for (const f of [fronts.pan, fronts.retour]) expect(par(f)).toBeGreaterThan(temoin / 2);
   });
+
+  it('pan coupé de la rue de côté (y 430), que le relevé laisse sans façade : l\'atlas le couvre comme le front voisin, du trottoir à la corniche', async () => {
+    // le front voisin descend le boulevard depuis le bout du pan : 3,3 m de lui, à la même hauteur, servent de témoin
+    const { paquet } = await charger('malesherbes'), [x0, y0, x1, y1] = fiche.pans[0], a = rue(x0, y0), b = rue(x1, y1), pan = [...a, ...b], l = long(pan);
+    expect(l).toBeGreaterThan(3);
+    const temoin = aire(paquet, atlas, [b[0], b[1], b[0], b[1] - 18.3], 0, 24.5) / 18.3;
+    expect(temoin).toBeGreaterThan(10); expect(aire(paquet, atlas, pan, 0, 24.5) / l).toBeGreaterThan(0.8 * temoin);
+  });
 });
