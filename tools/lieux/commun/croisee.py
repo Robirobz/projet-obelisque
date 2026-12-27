@@ -81,7 +81,8 @@ class Croisee(B.Brouillon):
         """Îlot rectangulaire [x, y, demi-longueur, demi-profondeur, degrés], aux façades de l'atlas sur ses quatre côtés."""
         x, y, a, b, rot = v['ilot']; R = Repere(None, x, y, math.radians(rot)); c = [R.p(*q) for q in ((-a, -b), (a, -b), (a, b), (-a, b))]; h = FC.haut_maison(v['etages']); self.masse(c, h + 2)
         for i, (p, q) in enumerate(zip(c, c[1:] + c[:1])):
-            L = math.dist(p, q); t = ((q[0] - p[0]) / L, (q[1] - p[1]) / L); n = (t[1], -t[0]); self.murs_sol.append((*p, *q, *n)); self.perces.add(self.murs_sol[-1]); r = math.atan2(t[1], t[0]); FG.hotel(self.FA, (FG.Rasant if i == 0 else Repere)(self.FA.P, *p, r), L, h, 40 + i, b)
+            L = math.dist(p, q); t = ((q[0] - p[0]) / L, (q[1] - p[1]) / L); n = (t[1], -t[0]); self.murs_sol.append((*p, *q, *n)); self.perces.add(self.murs_sol[-1]); r = math.atan2(t[1], t[0]); R = (FG.Rasant if i == 0 else Repere)(self.FA.P, *p, r); FG.hotel(self.FA, R, L, h, 40 + i, b)
+            if i == 0 and 'arcades' in v: self.BO.arcades(p, q, R.nor(0, -1), max(3, round(L / 4.6)), v['arcades'])      # T557
 
     def v_bas(self, v):
         """Front bas le long de `front` [x0, y0, x1, y1], la rue à sa droite."""
@@ -89,10 +90,11 @@ class Croisee(B.Brouillon):
 
     def v_passage(self, v):
         """Immeuble ordinaire dont la travée `arche` [x0, y0, x1, y1] ouvre sur un passage couvert ; ses autres fronts dans `fronts`."""
-        a, b = v['arche'][:2], v['arche'][2:]; h = FC.haut_maison(v['etages']); R = GA.front(self.FA.P, a, b); L = math.dist(a, b); FG.bouche_passage(self.FA, R, L, h); self.pieds(R, [(0, 0, L / 2 - 2.7, 0), (L / 2 + 2.7, 0, L, 0)])   # on entre sous l'arche : pas de fond derrière elle
+        a, b = v['arche'][:2], v['arche'][2:]; h = FC.haut_maison(v['etages']); R = GA.front(self.FA.P, a, b); L = math.dist(a, b); FG.bouche_passage(self.FA, R, L, h); self.BO.entree(R, L, 7.0); self.pieds(R, [(0, 0, L / 2 - 2.7, 0), (L / 2 + 2.7, 0, L, 0)])   # on entre sous l'arche : pas de fond derrière elle
         self.masse(v['masse'], h)
         for i, (x0, y0, x1, y1) in enumerate(v['fronts']):
-            l = math.dist((x0, y0), (x1, y1)); n = ((y1 - y0) / l, -(x1 - x0) / l); m = [(0.0, l, h, i % 3)]; self.FA.front(x0, y0, x1, y1, *n, [(0.0, l, h, v['etages'] - 1, 'hrl'[i % 3], i % 3)], 8.0, 50 + i); self.murs_sol.append((x0, y0, x1, y1, *n)); self.rangees.append((x0, y0, x1, y1, *n, 50 + i, m, 8.0))
+            l = math.dist((x0, y0), (x1, y1)); n = ((y1 - y0) / l, -(x1 - x0) / l); m = [(0.0, l, h, i % 3)]; self.FA.vitrines = self.BO.sur(x0, y0, x1, y1, *n); self.FA.front(x0, y0, x1, y1, *n, [(0.0, l, h, v['etages'] - 1, 'hrl'[i % 3], i % 3)], 8.0, 50 + i); self.murs_sol.append((x0, y0, x1, y1, *n)); self.rangees.append((x0, y0, x1, y1, *n, 50 + i, m, 8.0))
+            if self.FA.vitrines: self.BO.poser((x0, y0, x1, y1, *n), self.FA.vides, self.FA.mur_nu)      # T557
 
     # --------------------------------------------------------------- ce qui ferme, ce qui est garé
     def _bacs(self, a, b, n):

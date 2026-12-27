@@ -1,6 +1,7 @@
 // Bords ouest et est : chevaux de Marly, chaussée de l'avenue, grilles du jardin, mur des Tuileries.
 import { fenetrer } from './fenetre';
 import { CHAMPS_ZONE } from '../lointain';
+import { AMBASSADE } from './notables-loin';
 import * as THREE from 'three';
 import { EDGE, WORLD } from '@shared/world';
 import { OSM_HORSES } from '@shared/map-data';
@@ -65,6 +66,9 @@ export function bords(d: Decor): void {
   const sideL = WORLD.halfH - EDGE.gateHalf, sideZ = (WORLD.halfH + EDGE.gateHalf) / 2;
   fence.repeat.x = Math.round(sideL / 0.53);
   for (const sz of [-1, 1]) d.fondre('grille-ouest', add(grilleGeo(sideL), fenceMat, -WORLD.halfW - 0.5, 1.7, sz * sideZ, Math.PI / 2));
+  // T558 : la grille de l'ambassade des États-Unis, tournée vers l'avenue Gabriel, dans le même maillage
+  { const [[x0, y0], [x1, y1]] = AMBASSADE.grille, l = Math.hypot(x1 - x0, y1 - y0), g = grilleGeo(l), uv = g.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setX(k, uv.getX(k) * l / sideL);
+    d.fondre('grille-ouest', add(g, fenceMat, (x0 + x1) / 2, 1.7, -(y0 + y1) / 2, Math.atan2(y1 - y0, x1 - x0))); }
   // mur de soutènement des Tuileries (T394, `mur.ts`) : coulures grises sous la corniche, pied verdi (T16 D-5), appareil déréglé
   // (T111, B199). T256 : aucune face tournée vers le jardin ; dos au mur, la caméra est derrière lui et ne voit rien de lui.
   // T256 : ce qui dépasse encore vu de derrière (flancs des pilastres et des piles de la grille, saillie du chaperon) est

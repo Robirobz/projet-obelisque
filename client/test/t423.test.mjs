@@ -46,28 +46,30 @@ function image(l, x, y, h, dt = 1) {
 /** Pixel et profondeur de vue d'un point. */
 const pixel = (x, y, z) => { const v = new THREE.Vector3(x, z, -y).applyMatrix4(camera.matrixWorldInverse), d = -v.z; v.applyMatrix4(camera.projectionMatrix); return [(v.x + 1) * L / 2, (v.y + 1) * H / 2, d]; };
 const part = (x, y, z) => partDevant(...pixel(x, y, z));
-const FLEUVE = { suit: false }; let fleuve = null;
+const FLEUVE = { suit: false }; let quai = null, sujet = [0, 0];
+/** Un solide long d'au moins 1 m de haut coupe-t-il la ligne du joueur à (x, y) ? */
+const derriere = (x, y) => quai.some(q => { for (let i = 0; i <= 16; i++) if (dansBoite(q, sujet[0] + (x - sujet[0]) * i / 16, sujet[1] + (y - sujet[1]) * i / 16)) return true; return false; });
 /** Le sol vu au pixel (u, v) de -1 à 1 : null si rien n'y est dessiné, ou s'il est effacé. */
 function solVu(u, v) {
   const d = new THREE.Vector3(u, v, 0.5).unproject(camera).sub(camera.position), t = -camera.position.y / d.y, x = camera.position.x + d.x * t, y = -(camera.position.z + d.z * t);
-  // T504 : au-delà du parapet d'un quai (l'aire le dépasse de 0,6 m), c'est la Seine, que le paquet dessine d'une rive à l'autre
-  if (fleuve && y < -160 && !fleuve.some(b => dansBoite(b, x, y))) return FLEUVE;
+  // T504 : sur les quais, derrière un parapet ou une façade, c'est la Seine ou l'épaisseur du mur, pas un sol qui manque
+  if (quai && derriere(x, y)) return FLEUVE;
   return sols(x, y).find(s => !s.suit || part(x, y, s.z) === 0) ?? null;
 }
 const rues = () => lieux.filter(l => !l.sim.pietons);
 
 describe('T423 : dos aux façades', () => {
-  afterEach(() => { fleuve = null; });
+  afterEach(() => { quai = null; });
   it('le bas de l\'image donne partout sur un sol dessiné et gardé', () => {
     for (const l of rues()) {
-      fleuve = l.cat.nom === 'quai' || l.cat.nom === 'galerie' ? l.aire.map(b => ({ ...b, hh: b.hh - 0.7 })) : null;
+      quai = l.cat.nom === 'quai' || l.cat.nom === 'galerie' ? l.sim.solides.filter(q => q.z >= 1 && Math.max(q.hw, q.hh) > 1) : null;
       let poses = 0; const vide = [], xs = l.aire.flatMap(b => { const r = Math.hypot(b.hw, b.hh); return [b.x - r, b.x + r]; }), ys = l.aire.flatMap(b => { const r = Math.hypot(b.hw, b.hh); return [b.y - r, b.y + r]; });
       const dedans = (x, y) => l.aire.some(b => dansBoite(b, x, y));
       for (let y = Math.min(...ys); y < Math.max(...ys); y += 3) for (let x = Math.min(...xs); x < Math.max(...xs); x += 1) for (let a = 0; a < 8; a++) {
         const h = a * Math.PI / 4;
         // dos au bord : 0,4 m derrière on est encore dans l'aire, 1,6 m derrière on n'y est plus
         if (!dedans(x, y) || !dedans(x - 0.4 * Math.cos(h), y - 0.4 * Math.sin(h)) || dedans(x - 1.6 * Math.cos(h), y - 1.6 * Math.sin(h))) continue;
-        const p = image(l, x, y, h); if (!dehors(p.cam, p.suj, false)) continue;
+        sujet = [x, y]; const p = image(l, x, y, h); if (!dehors(p.cam, p.suj, false)) continue;
         poses++; for (const u of [-0.8, 0, 0.8]) for (const v of [-0.97, -0.75]) if (!solVu(u, v)) vide.push(`${x.toFixed(1)}, ${y.toFixed(1)}, cap ${a * 45}, ${u} ${v}`);
       }
       expect(poses, l.cat.nom).toBeGreaterThan(80); expect(vide.slice(0, 8), `${l.cat.nom} : ${vide.length} sur ${poses} poses`).toEqual([]);
