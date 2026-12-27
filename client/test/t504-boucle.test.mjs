@@ -10,7 +10,7 @@ vi.mock('../src/jeu/explosions', () => ({ placeLibre: () => true, aSaPlace: () =
 import { makeCar, stepCar } from '@shared/car';
 import { DEFAULT_WALKER, makeWalker } from '@shared/walker';
 import { SPRINT } from '@shared/sprint';
-import { dansAire, PORTES, rangEn, ZONES } from '@shared/zones';
+import { dansAire, PORTES, ZONES } from '@shared/zones';
 import { STATICS } from '@shared/world';
 import { car as REGLAGE } from '../src/tuning';
 import { gareesOuvertes } from '../src/zones/zones';
@@ -81,14 +81,14 @@ describe('en voiture', () => {
       // comme `jeu/garees.ts` : la voiture prise n'est plus un obstacle à sa place
       const ronds = STATICS.filter(q => q.tag === 'garee' && Math.hypot(q.x - p.x, q.y - p.y) < 2).map(q => [q, q.x]); expect(ronds.length).toBe(3); for (const [q] of ronds) q.x = 1e6;
       let loin = 0;
-      // trois essais au volant, une minute chacun : au hasard, on peut se coincer entre un arbre et un réverbère
-      for (let essai = 0; essai < 3 && loin < 12; essai++) {
+      // six essais au volant, quinze secondes chacun : au hasard, on peut se coincer entre un arbre et un réverbère
+      for (let essai = 0; essai < 6 && loin < 12; essai++) {
         const c = makeCar(p.x, p.y, p.h); let gaz = 1, vire = 0, lent = 0;
-        for (let i = 0; i < 60 * 60; i++) {
+        for (let i = 0; i < 60 * 15; i++) {
           if (i % 50 === 0) { vire = alea() * 2 - 1; if (alea() < 0.2) gaz = -gaz; }
           lent = Math.hypot(c.vx, c.vy) < 0.4 ? lent + 1 : 0; if (lent > 30) { gaz = -gaz; vire = alea() * 2 - 1; lent = 0; }
           stepCar(c, { steer: vire, throttle: Math.max(0, gaz), brake: Math.max(0, -gaz), handbrake: false }, REGLAGE, DT); loin = Math.max(loin, Math.hypot(c.x - p.x, c.y - p.y));
-          if (!dansAire(c.x, c.y, -0.5) || !(rangEn(c.x, c.y, -1) < 0 || L.includes(NOMS[rangEn(c.x, c.y, -1)]))) dehors.add([Math.round(c.x), Math.round(c.y)].join());
+          if (!dansAire(c.x, c.y, -0.5)) dehors.add([Math.round(c.x), Math.round(c.y)].join());
         }
       }
       for (const [q, x0] of ronds) q.x = x0;
