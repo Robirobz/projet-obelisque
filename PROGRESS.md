@@ -7619,3 +7619,9 @@ Paquet `mathurins` v4 (990 880 octets, 19 appels, 25 306 triangles, 18,2 Mio). C
 ## T600 : paquets annexes des passages (27 déc.)
 
 Moteur, outil (`tools/lieux/commun/annexe.py`), contrôle et publication ; éprouvés sur `augustin`–`malesherbes` (`augustin` v10 : même surface qu'en v9, sol recoupé au plan de la porte ; annexe 236 840 octets, 3,40 Mio, 1 333 triangles). Détail, champs pour T601 et limites : `docs/lieux/moteur.md`, « Gate annexes ». `malesherbes` reste `horsJeu`, donc rien ne change en jeu. Non vérifié : iPhone, temps d'image, suite de rendu, vitest entier, reconstruction complète d'`augustin` par `lieu.py`.
+
+## T601 : boulevard Malesherbes, portes des deux bouts (27 déc., pas fini)
+
+- `malesherbes` v4 : lien vers `madeleine` en (-64,3 ; 512), trois boîtes d'aire au débouché, `porte-madeleine`, coin de trottoir, trois fronts laissés à la place ; `horsJeu` retiré. `madeleine` v6 et annexe `madeleine-malesherbes-v1` (357 648 octets, 3,92 Mio, 8 937 triangles, 7 maillages), coupe de 3 581 triangles et 6 solides, `carrefour` royale et malesherbes. Outil : `coupe.marge`, `repli` (`annexe.py`, `voisin.raccorder`), `place.barriere` et `place.coin` (`boutiques_malesherbes.py`). Essai : `t601-malesherbes.test.mjs`.
+- Arrêté à la limite d'appels : contrôle rouge sur les deux lieux, `tronchet` retenu par le carrefour, traversée au clavier pas faite. Liste exacte : `docs/lieux/malesherbes.md` et `madeleine.md`, « T601 ».
+- Pièges : monter la version d'un lieu dans sa fiche avant d'avoir son paquet fait échouer la construction du voisin qui le lit (copier l'ancien paquet sous le nouveau nom, puis `--annexes`). Le relevé d'un lieu n'est pas dans un arbre de travail neuf. Le contrôle juge deux portes « en vue » sans la limite de 150 m du moteur.

@@ -67,3 +67,13 @@ Paquet v3 (v2 : T563, vélos sortis des paquets). Trente emplacements, mêmes ou
 
 Paquet v5. Pignons taillés (`tronchet.md`, T571). Les cinq épiceries de l'ouest avaient le même fond de boîtes : casiers à vin, banc de glace, velours paon, boîtes à thé, bocaux. L'ascenseur du métro (60,3 ; 630,4), une boîte grise nue, a montants, verre fumé, portes et bouton d'appel ; il reste opaque.
 Mesuré (`lieu.mjs`) : 2 004 464 octets (1 460 790 téléchargés), 39 appels, 21,5 Mio ; 55 755 triangles au pire.
+
+## T601, porte du boulevard Malesherbes (27 déc.) : pas fini
+
+Paquet v6 : la géométrie de v5, les indices rangés autrement (`coupes`), et une annexe `madeleine-malesherbes-v1.txt` (`moteur.md`, « Gate annexes »).
+
+- **La coupe** : ce qui passe la porte (x -64,3) dans le débouché, de y 497,4 à 562,9, et au nord ce qui est à l'ouest de x -79,6 : façades sans relief, sol, houppiers, Tesselia et Samsonnet, l'église lointaine, les chaînes. 3 581 triangles rangés ; 6 solides de chaînes ôtés (`coupe.marge` 0 : ils bordaient l'aire sans y être). Le pan coupé du sud reste à la place.
+- **L'annexe** : barrière de 69 m, vue lointaine tirée du paquet `malesherbes` (sol, volumes, murs au soleil et à l'ombre, houppiers, Saint-Augustin au bout par `repli` et `fin`) : 357 648 octets sur 400 000, 3,92 Mio sur 4, 8 937 triangles, 7 maillages. Sa construction prend 8 min (la `zone` va jusqu'à l'église, à 600 m).
+- **Carrefour** `["royale", "malesherbes"]` : la porte du boulevard est à 94 m de celle de la rue Royale, en vue. **Il retient la rue Tronchet** (`malesherbes.md`, « T601 », reste 1).
+- **Contrôle rouge** : `budget-triangles` 61 129 sur 60 000 (les volumes de l'annexe font 5 424 : monter `pixels` ou ôter des pièces) ; `budget-appels` 46 sur 40 (la règle additionne les vues de remplacement des trois voisins, 7, 8 et 7 maillages, que le jeu ne dessine pas avec leurs lieux : exception à décider, ou ranger `loin-tronchet-*` en bouts coupés des maillages de même matériau, sept appels de moins, ce qui demande au moteur un bout coupé sans annexe) ; `marche-corps` 3 cases (non situées).
+- Un carrefour prend trois voisins : avec `vignon` la place en aura quatre.
