@@ -7591,6 +7591,9 @@ Détail et mesures : `docs/lieux/fayette.md`. Neuf : `tools/lieux/commun/profil_
 
 Détail et mesures : `docs/lieux/peletier.md`. Genre de volume neuf `eglise_loin` (`commun/croisee.py`), sans effet sur les autres lieux (`lieux.test.mjs`). Vérifié : `npm run check -- --lieu peletier`. Vitest entier et suites de rendu non lancés.
 
+## T652, étape 2 : rue Le Peletier, volumes, lumière, sol (27 déc., paquet `peletier` v2)
+
+Détail et mesures : `docs/lieux/peletier.md`. Neuf : `tools/lieux/commun/contresens.py` (champ `style.contresens` : double sens cyclable d'une rue tournée, reprises de tranchées), branché sur `croisee` ; `croisee.peindre_sol` peint l'usure de `profil` et de `contresens` après son lissage (sans effet sur les lieux sans ces champs : `lieux.test.mjs` vert, aucun autre paquet ne bouge) ; `eglise_loin` prend la pierre du relevé et un sol (`rue`). Hauteurs : 12 immeubles recalés sur la BD TOPO par `etages`, écart moyen absolu de 45 façades 2,77 m puis 1,05 m. Paquet après fusion : 1 122 848 octets (+14360), 26 621 triangles (+691), 20 appels, 15,5 Mio. Incident : corps de `v_eglise_loin` supprimé par erreur aux commits 82bda0c4 et 33de36df (poussés, à ne pas reprendre), rétabli ; `contresens.py` ne dépend plus de `profil_rue` (sa classe a changé à l'étape 3 de T651). Vérifié : `npm run check -- --lieu peletier` (4 étapes, 231 essais), `t652-profil` (5 essais), `t651-profil`, `lieux`, `notables`. Non lancés : vitest entier, suites de rendu. Backlog : B950 (deux fronts hors étiquette), B951 (place Kossuth, hors cadre).
 ## T651, étape 3 : rue La Fayette, façades et commerces (27 déc., paquet `fayette` v3)
 
 Détail et mesures : `docs/lieux/fayette.md`. Neuf : `tools/lieux/commun/commerces_fiche.py` (clef `style.boutiques` : les commerces d'un lieu décrits dans sa fiche, inscrits dans `BOUTIQUES` et `RUE` le temps de la construction ; rien pour les lieux sans cette clef), option `voisines_distinctes` du brouillon. `fronts_par_immeuble` et `etages` règlent B942 ; B943 reste. Paquet : 1 446 388 octets (+266 696), 27 679 triangles au pire (+9 479), 25 appels (+4), 19,3 Mio (+2,6). `t651-commerces.test.mjs` : 5 essais ; sans `commerces`, `boutiques` ni `voisines_distinctes` dans la fiche, 4 échouent (le cinquième, « aucun vrai nom », passe alors à vide). Huit noms cherchés sur le web, un changé. Non lancés : vitest entier, suites de rendu.
@@ -7606,6 +7609,9 @@ Détail et mesures : `docs/lieux/maubeuge2.md`.
 
 Histoire et mesures : `docs/lieux/maubeuge3.md`. Aucun outil commun modifié. Hors jeu jusqu'au raccord avec `maubeuge2`.
 
+## T653, étape 2 : `maubeuge1`, volumes, lumière, sol (27 déc., paquet v2)
+
+Détail et mesures : `docs/lieux/maubeuge1.md`. Fiche : `etages` (56 immeubles, gouttière BD TOPO), `fronts_par_immeuble`, `portee` 47, `profil` (couloir bus et vélo côté impair), `grain_route` 0,08, placette (`trottoirs_aussi`, `calepins`, `bancs_cap`, `mats_cap`). Outils communs : `profil_rue.py` lit `profil.x` (0 d'office : `fayette` et `maubeuge2` inchangés par construction, non rebâtis) ; `croisee.py`, branche `chevet` d'`eglise_loin` seule (tour de 9 m à 31,2 m, pierre claire ; `peletier` n'a pas `chevet`). Fronts contre l'IGN : écart moyen 0,70 m (v1 3,44). Église : visible en vrai de s 104 à 134 par la rue Lamartine (calcul BD TOPO, photo Panoramax à s 122), dans le jeu de s 116 à 134. Paquet : 1 238 416 octets (+35 548), 34 791 triangles au pire (+2 509, 509 au-dessus des 2 000 de l'étape), 23 appels, 16,5 Mio. Essai `t653-etape2.test.mjs` : 4 cas rouges sur la v1 (catalogue, rangées et paquet v1 remis le temps d'un passage), verts sur la v2. Non lancés : vitest entier, suites de rendu. À numéroter au backlog : B958 (`maubeuge1` : pan clair sous la tour au bout de la rue Lamartine et 48 arêtes sans façade, au-delà de 47 m ou à l'est du cadre) ; B959 (`profil_rue.py` : « BUS » peint, croix de livraison, zigzag d'un arrêt à gauche).
 ## T656 : lieu maubeuge4, fiche et premier paquet (27 déc.)
 
 Histoire et mesures : `docs/lieux/maubeuge4.md`. Constructeur neuf `commun/chapelle.py` (sous-classe de la croisée, aucun outil commun modifié). Hors jeu jusqu'au raccord avec `maubeuge3`.
@@ -7613,6 +7619,9 @@ Histoire et mesures : `docs/lieux/maubeuge4.md`. Constructeur neuf `commun/chape
 
 36 noms marqués cherchés sur le web (marques dans `commerces.md`), 30 noms de métier, 135 pas cherchés (B962, surtout sud et `peletier`). `fayette` v4 : 12 noms changés dans la fiche, 1 447 608 octets (1 080 501 téléchargés), 27 679 triangles au pire, 25 appels. `t651-commerces` retire la marque d’état avant de comparer. `relais` (zones, T190) a échoué une fois sur trois passages du contrôle, sans lien avec le paquet trouvé. INPI non accessible. Aucun test de rendu ; noms non relus en jeu.
 
+## T655, étape 2 : maubeuge3, volumes, lumière, sol (27 déc.)
+
+Détail et mesures : `docs/lieux/maubeuge3.md`. Constructeur neuf `commun/magenta.py` (sous-classe de la croisée, aucun outil commun modifié) : refuges en granit et leurs poteaux, peinture du carrefour, traversée verte, usure, fosses plantées, colonne. Paquet v2 : 1 277 420 octets (+19 456), 32 766 triangles au pire (+689), 22 appels. Six immeubles recalés sur la BD TOPO ; écart absolu moyen des fronts 2,46 m en v1, 2,06 m en v2. Saint-Vincent-de-Paul : calcul oui, photo non, pas de volume. Aucun test de rendu, pas de vitest entier.
 ## B962, noms de jeu de Maubeuge, suite (27 déc.)
 
 112 noms courants changés sur les sections Maubeuge et Peletier de `commerces.md`, dont Café Amédée et Griffes en Stock ; 30 noms cherchés sur le web (✓). 107 noms sans marque : à chercher avant de dessiner ces paquets (Parisette, mot ordinaire, est à trancher : repris d’un lieu à l’autre). `fayette` : la fiche garde l’ancien nom de la boutique de déstockage (Le Cintre Malin dans `commerces.md`), à reporter à sa prochaine construction. Registre des sociétés refusé par le réseau de la session, INPI non accessible. Aucun test de rendu.

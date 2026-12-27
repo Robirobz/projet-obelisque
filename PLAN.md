@@ -38,9 +38,17 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B961 | `fayette`: step 3b leftovers (`fayette.md`) | todo | | T651 |
 | B952 | `maubeuge2`: façades, shops, small square, notables | todo | | T654 |
 | B953 | `maubeuge2`: markings after the bend; roadway 6.1 m, parked cars bite the lane | todo | | T654 |
+| T653 | `maubeuge1` v2, `horsJeu` (`docs/lieux/maubeuge1.md`): heights per building vs BD TOPO (mean gap 0.70 m, was 3.44), bus and bike corridor, placette, bare corner wall given a facade, church tower redone from a photo, seen from s 116-134 (real, computed: 108-134). 34,791 triangles: 509 over the step's 2,000 (orchestrator decides: keep, or `portee` back to 35). Left: facades, shops, notables, life, link; raised placette floor, "BUS" paint | review | builder | T627 |
+| T652 | `peletier` v2: ground, heights done (`peletier.md`); left: façades, notables, link | doing | builder | T627 |
+| T653 | `maubeuge1`: same steps | doing | builder | T627 |
+| T654 | then T655, T656: `maubeuge2` to `maubeuge4` | todo | builder-visual | T653 |
+| T652 | `peletier` v2: ground, heights done (`peletier.md`); left: façades, notables, link | doing | builder | T627 |
+| B943 | `fayette`: 5 m bare wall at the Pillet-Will corner | doing | | T651 |
+| B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | todo | | T627 |
+| B949 | Common glazed office façade, missing shop trades, repeated ground floors | doing | builder-visual | T651 |
 | T653 | `maubeuge1`: first pack, `horsJeu` (`docs/lieux/maubeuge1.md`); left: facades, link | review | builder | T627 |
 | T654 | `maubeuge2` v1 hors jeu ; reste façades, raccord | review | builder | T627 |
-| T655 | `maubeuge3` : 1er paquet, hors jeu | review | builder | T627 |
+| T655 | `maubeuge3` : v2, étape 2 faite (carrefour, hauteurs, sol), hors jeu ; reste façades, notables, vie, raccord | review | builder | T627 |
 | T656 | `maubeuge4` : fiche et paquet v1, hors jeu (`horsJeu`), `lieu.mjs --neuf` sans ATTENTION. Reste : raccord avec `maubeuge3`, détail (B956). Ni iPhone ni rendu (`docs/lieux/maubeuge4.md`) | review | builder | T627 |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
@@ -308,6 +316,3 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B914 | T627: no way to jump to a far place; ask the owner whether a menu "go to" is wanted (2.2 km from `opera`'s gate to the end of rue de Maubeuge) | todo |
 | B921 | (T631) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 9 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
-| B962 | Unsearched Maubeuge shop names (`commerces.md`) | review | builder | 112 common names changed, 30 searched (✓). 107 still unmarked (search budget): search before drawing. `fayette` fiche still says the old name of one (Le Cintre Malin in `commerces.md`). | B948 |
-| B956 | (T656) `maubeuge4`: detail (Gare du Nord arches, letters, gate, glass roof; Lariboisière; shop fronts; Magenta-side markings), widths against the survey, then the joining to `maubeuge3` | todo |
-| B962 | Maubeuge shop names still unsearched (unmarked in `commerces.md`, mostly sud and `peletier`): search and replace before those packs | todo | | B948 |
