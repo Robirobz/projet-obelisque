@@ -306,6 +306,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B914 | T627: no way to jump to a far place; ask the owner whether a menu "go to" is wanted (2.2 km from `opera`'s gate to the end of rue de Maubeuge) | todo |
 | B921 | (T631) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 9 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
-| B962 | Maubeuge shop names still unsearched in `commerces.md`: search and replace before those packs | review | builder | 112 common names changed, 30 searched (✓). 107 still unmarked (search budget): search before drawing. `fayette` fiche still says the old name of one (Le Cintre Malin in `commerces.md`). INPI and company registry not reachable. | B948 |
+| B962 | Unsearched Maubeuge shop names (`commerces.md`) | review | builder | 112 common names changed, 30 searched (✓). 107 still unmarked (search budget): search before drawing. `fayette` fiche still says the old name of one (Le Cintre Malin in `commerces.md`). | B948 |
 | B956 | (T656) `maubeuge4`: detail (Gare du Nord arches, letters, gate, glass roof; Lariboisière; shop fronts; Magenta-side markings), widths against the survey, then the joining to `maubeuge3` | todo |
 | B962 | Maubeuge shop names still unsearched (unmarked in `commerces.md`, mostly sud and `peletier`): search and replace before those packs | todo | | B948 |
