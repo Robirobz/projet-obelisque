@@ -3,7 +3,7 @@
   "rang": 18,
   "horsJeu": "brouillon : porte pas encore ouverte dans la rue Tronchet (T591)",
   "paquet": {
-    "version": 3,
+    "version": 4,
     "constructeur": "boutiques_mathurins",
     "releve": {
       "bbox": [
@@ -51,6 +51,7 @@
       "clarte": 1.24,
       "couvert": false,
       "ombre_fronts": 0.25,
+      "rasant": 0.1,
       "aire": [
         [
           -4.65,
@@ -491,6 +492,62 @@
           ],
           4.6,
           "mt-wicket"
+        ],
+        [
+          [
+            -10.35,
+            78.4
+          ],
+          6.6,
+          "mt-greville"
+        ],
+        [
+          [
+            -5.9,
+            76.05
+          ],
+          2.6,
+          "mt-greville"
+        ],
+        [
+          [
+            -10.75,
+            91.0
+          ],
+          6.6,
+          "mt-ophelie"
+        ],
+        [
+          [
+            -6.1,
+            90.9
+          ],
+          2.6,
+          "mt-ophelie"
+        ],
+        [
+          [
+            -9.95,
+            162.5
+          ],
+          6.0,
+          "mt-ecrins"
+        ],
+        [
+          [
+            -5.85,
+            160.85
+          ],
+          2.6,
+          "mt-ecrins"
+        ],
+        [
+          [
+            -18.95,
+            163.9
+          ],
+          3.4,
+          "mt-encrier"
         ],
         [
           1,

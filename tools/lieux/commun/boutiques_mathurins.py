@@ -22,6 +22,7 @@ LAITON, NUIT, ZINC, LAMPE = (176, 138, 76), (26, 24, 28), (120, 128, 132), (255,
 ROUGE, FER, CLAIR, FRISE = (176, 30, 34), (58, 50, 44), (224, 214, 192), (150, 136, 116)
 ENDUIT, TERRE, CUIVRE, ROSE, SOMBRE = (238, 230, 210), (196, 84, 52), (176, 88, 54), (204, 150, 128), (56, 50, 48)
 BOIS, LISSE, PLATEAU, VERT = (168, 128, 84), (188, 146, 96), (52, 46, 42), (58, 98, 50)
+GARAGE = (104, 110, 110)                                                             # porte de garage basculante, gris ardoise
 MUR_N, MUR_S = 4.85, -4.9                                                         # nus des façades, mètres de l'axe (relevé)
 ECRAN = 6.3                                                                      # no 36 : hauteur de l'écran d'enduit au-dessus du rez-de-chaussée
 PORTAIL, COCHERE = 4.2, 2.4                                                      # no 38 : milieu du portail depuis le bout ouest, de la porte cochère depuis le bout est
@@ -64,7 +65,7 @@ ER.RUE.update({
     'mt-allure': E('ALLURE COURSE', (22, 22, 24), BLANC, 'baton', 0.22, 0.2, 0.14, emb=ER.comete, ce=(250, 212, 40)), 'mt-chrysope': E('Chrysope orfèvre', (190, 124, 48), (252, 228, 164), 'plume', 0.18, 0.2, part=0.66),
     'mt-pharmacie': E('PHARMACIE', (44, 58, 50), BLANC, 'baton', 0.2, 0.3), 'mt-canberra': E('HÔTEL CANBERRA OPÉRA', (232, 226, 212), (40, 44, 60), 'baton', 0.16, 0.24, part=0.6),
     # rue de l'Arcade
-    'mt-encrier': E("L'Encrier", (36, 96, 104), (240, 230, 204), 'main', 0.18, 0.14, 0.16, part=0.68), 'mt-nouilles': E('NOUILLES & PERLES', (24, 22, 24), (244, 130, 170), 'baton', 0.18, 0.2, part=0.6),
+    'mt-encrier': E("L'Encrier", (36, 98, 106), (240, 230, 204), 'main', 0.18, 0.14, 0.16, part=0.68), 'mt-nouilles': E('NOUILLES & PERLES', (24, 22, 24), (244, 130, 170), 'baton', 0.18, 0.2, part=0.6),
     # les théâtres : le monument garde son nom, l'autre n'a que son métier ; la plaque de rue
     'th-mathurins': E('Les Mathurins', ENDUIT, CUIVRE, 'main', 0.2, 0.14, 0.24, part=0.74), 'th-lame': E('MATHURINS', TERRE, BLANC, 'baton', 0.24, 0.34, part=0.7),
     'th-michel': E('THÉÂTRE', FRISE, BLANC, 'plume', 0.2, 0.6, part=0.7), 'th-bande': E('THÉÂTRE', ROUGE, BLANC, 'baton', 0.24, 0.34, part=0.7), 'mt-plaque': E('RUE DES MATHURINS', (24, 52, 128), BLANC, 'baton', 0.2, 0.2, part=0.6)})
@@ -78,7 +79,7 @@ BO.BOUTIQUES.update({
     'mt-sandwichs': B('pain', 'T', (222, 212, 190), 'mt-sandwichs', 1, cadre=(150, 40, 36), porte=0.2), 'mt-allure': B('sport', 'E', NOIR, 'mt-allure', bas=0.25, pieces=('sport1', 'souliers1', 'sport2', 'souliers2')),
     'mt-chrysope': B('orfevre', 'T', (190, 124, 48), 'mt-chrysope', 1, cadre=(226, 170, 84), bas=0.9, porte=0.85), 'mt-pharmacie': B('savon', 'T', (150, 196, 62), 'mt-pharmacie', dr='dr-croix', cadre=(236, 240, 232), fond='f-flacons', porte=0.8),
     'mt-canberra': B('hotel', 'E', (226, 220, 206), 'mt-canberra', 2, pierre=True, cadre=(60, 60, 64), bas=0.3),
-    'mt-encrier': B('bazar', 'T', (36, 96, 104), 'mt-encrier', cadre=(232, 222, 196), pieces=('papiers', 'piles1')), 'mt-nouilles': B('tables', 'T', NOIR, 'mt-nouilles', 3, cadre=(236, 120, 160)),
+    'mt-encrier': B('bazar', 'T', (36, 98, 106), 'mt-encrier', cadre=(232, 222, 196), pieces=('papiers', 'piles1')), 'mt-nouilles': B('tables', 'T', NOIR, 'mt-nouilles', 3, cadre=(236, 120, 160)),
     'th-mathurins': B('hotel', 'P', (132, 44, 36)), 'th-michel': B('hotel', 'P', (92, 26, 30), rang0=1)})
 BO.BOUTIQUES['mt-rdc'] = B('hotel', 'P', PIERRE)
 THEATRES = ('th-mathurins', 'th-michel')
@@ -116,6 +117,19 @@ class Boutiques(BO.Boutiques):
         for g in (1, -1): u, v = (d1, d0) if g > 0 else (d0, d1); F.E._verser(F.E.rasant, [q(s + g * 0.05, u, zl), q(s + g * 0.05, v, zl), q(s + g * 0.05, v, zl + hb), q(s + g * 0.05, u, zl + hb)], (F.t[0] * g, F.t[1] * g, 0), None, uv=[(a, e), (a, c), (b, c), (b, e)])
         F.bloc(s - 0.05, s + 0.05, d0, d1, zl - 0.03, zl + hb + 0.03, fond, 'fhb'); [F.bloc(s - 0.025, s + 0.025, 0.0, d0, zz, zz + 0.06, FER, 'gdhb') for zz in (zl + 0.25, zl + hb - 0.31)]
 
+    @staticmethod
+    def vantaux(F, a, b, z1, r, c):
+        """Porte cochère à deux vantaux (T602 : le noir uni se lisait comme un trou) : la teinte relevée, deux panneaux moulurés par vantail, le
+        joint du milieu sombre, plinthe et boutons de laiton, et une imposte vitrée à barreaux quand la baie est haute."""
+        m, lv = (a + b) / 2, (b - a) / 2; zi = z1 - 0.72 if z1 > 3.3 else z1; fond = teinte(c, max(1.0, 62 / max(c))); moulure, creux = teinte(fond, 1.7), teinte(fond, 0.66)
+        F.pan(a, b, 0.0, zi, r, fond); F.pan(m - 0.02, m + 0.02, 0.0, zi, r + 0.012, teinte(fond, 0.4)); F.pan(a + 0.06, b - 0.06, 0.03, 0.3, r + 0.014, LAITON)
+        if zi < z1:
+            F.pan(a, b, zi + 0.1, z1, r, VITRE_N); F.pan(a, b, zi, zi + 0.1, r + 0.03, moulure)
+            for e in np.linspace(a, b, 6)[1:-1]: F.pan(e - 0.016, e + 0.016, zi + 0.1, z1, r + 0.015, FER)
+        for e in (a + lv / 2, b - lv / 2):
+            for u, v in ((0.48, 1.4), (1.6, zi - 0.22)): F.pan(e - lv / 2 + 0.13, e + lv / 2 - 0.13, u, v, r + 0.012, moulure); F.pan(e - lv / 2 + 0.19, e + lv / 2 - 0.19, u + 0.06, v - 0.06, r + 0.02, creux)
+        for g in (-1, 1): F.pan(m + g * 0.1 - 0.035, m + g * 0.1 + 0.035, 1.0, 1.14, r + 0.03, LAITON)
+
     def rdc(self, F, s0, s1, H, pierre, cote, loc):
         """Rez-de-chaussée sans commerce, d'après photos : mur de pierre de la maison, fenêtres à grille de fer tous les 2,9 m, et les portes de `PORTES`
         (porte cochère à panneaux, grille de fer forgé, entrée de garage, rideau)."""
@@ -126,7 +140,7 @@ class Boutiques(BO.Boutiques):
             if genre: trous.append((a, m + hw, 0.0, min(2.7 if genre in ('garage', 'rideau') else 3.6, H - 0.35), genre, c)); x = m + hw
         x = s0
         for a, b, z0, z1, genre, c in sorted(trous):
-            pierre(x, a, 0.0, H); pierre(a, b, z1, H); x = b; m = (a + b) / 2; r = {'fenetre': -0.16, 'cochere': -0.22, 'grille': -0.3, 'garage': -1.2, 'rideau': -0.12}[genre]
+            pierre(x, a, 0.0, H); pierre(a, b, z1, H); x = b; m = (a + b) / 2; r = {'fenetre': -0.16, 'cochere': -0.22, 'grille': -0.3, 'garage': -0.45, 'rideau': -0.12}[genre]
             if z0 > 0: pierre(a, b, 0.0, z0); F.plat(a, b, r, 0.0, z0, CLAIR)
             for e, g in ((a, 1), (b, -1)): F.joue(e, r, 0.0, z0, z1, CLAIR if genre != 'garage' else teinte(CLAIR, 0.5), g)
             F.plat(a, b, r, 0.0, z1, teinte(CLAIR, 0.8), False)
@@ -134,16 +148,13 @@ class Boutiques(BO.Boutiques):
                 F.pan(a, b, z0, z1, r, VITRE_N); F.pan(m - 0.03, m + 0.03, z0, z1, r + 0.012, HUIS); zi = z0 + (z1 - z0) * 0.66; F.pan(a, b, zi - 0.025, zi + 0.025, r + 0.012, HUIS)
                 for k in range(6): e = a + 0.07 + (b - a - 0.14) * k / 5; F.pan(e - 0.012, e + 0.012, z0, z0 + 1.3, -0.03, FER)
                 for z in (z0 + 0.08, z0 + 1.28): F.pan(a, b, z, z + 0.025, -0.03, FER)
-            elif genre == 'cochere':
-                F.pan(a, b, 0.0, z1, r, c); F.pan(m - 0.025, m + 0.025, 0.0, z1, r + 0.012, teinte(c, 0.6)); lv = (b - a) / 2
-                for e in (a + lv / 2, b - lv / 2):
-                    for u, v in ((0.5, 1.45), (1.65, z1 - 0.3)): F.pan(e - lv / 2 + 0.14, e + lv / 2 - 0.14, u, v, r + 0.012, teinte(c, 1.3)); F.pan(e - lv / 2 + 0.2, e + lv / 2 - 0.2, u + 0.06, v - 0.06, r + 0.02, teinte(c, 0.9))
+            elif genre == 'cochere': self.vantaux(F, a, b, z1, r, c)
             elif genre == 'grille':
                 F.pan(a, b, 0.0, z1, r, (34, 38, 44))
                 for e in np.arange(a + 0.11, b - 0.05, 0.22): F.pan(e - 0.014, e + 0.014, 0.0, z1, r + 0.07, FER)
                 for z in (0.2, 1.1, 2.0, z1 - 0.6): F.pan(a, b, z, z + 0.04, r + 0.07, FER)
                 F.pan(m - 0.04, m + 0.04, 0.0, z1 - 0.6, r + 0.08, FER)
-            elif genre == 'garage': F.pan(a, b, 0.0, z1, r, (30, 28, 28)); F.plat(a, b, r, 0.0, 0.02, (86, 84, 80))
+            elif genre == 'garage': F.pan(a, b, 0.0, z1, r, GARAGE); [F.pan(a, b, z, z + 0.035, r + 0.012, teinte(GARAGE, 0.66)) for z in np.arange(0.45, z1 - 0.1, 0.45)]; F.pan(a, b, 0.0, 0.12, r + 0.014, teinte(GARAGE, 0.5))
             else: F.pan(a, b, 0.0, z1, r, c); [F.pan(a, b, z, z + 0.03, r + 0.012, teinte(c, 0.78)) for z in np.arange(0.2, z1 - 0.1, 0.22)]
         pierre(x, s1, 0.0, H)
 
@@ -194,11 +205,9 @@ class Boutiques(BO.Boutiques):
         for a, b, z in trous: pierre(x, a, 0.0, H); pierre(a, b, z, H); x = b
         pierre(x, s1, 0.0, H)
         # la porte cochère : deux vantaux noirs à panneaux, plinthe de laiton
-        a, b, r = mc - lc, mc + lc, -0.25; F.pan(a, b, 0.0, zc, r, NUIT)
+        a, b, r = mc - lc, mc + lc, -0.25; self.vantaux(F, a, b, zc, r, NUIT)
         for e, g in ((a, 1), (b, -1)): F.joue(e, r, 0.0, 0.0, zc, CLAIR, g)
-        F.plat(a, b, r, 0.0, zc, teinte(CLAIR, 0.8), False); F.pan(mc - 0.025, mc + 0.025, 0.0, zc, r + 0.012, teinte(NUIT, 1.9)); F.pan(a + 0.08, b - 0.08, 0.04, 0.42, r + 0.012, LAITON)
-        for c in (mc - lc / 2, mc + lc / 2):
-            for z0, z1 in ((0.6, 1.5), (1.7, zc - 0.35)): F.pan(c - lc / 2 + 0.16, c + lc / 2 - 0.16, z0, z1, r + 0.012, teinte(NUIT, 1.6)); F.pan(c - lc / 2 + 0.22, c + lc / 2 - 0.22, z0 + 0.06, z1 - 0.06, r + 0.02, NUIT)
+        F.plat(a, b, r, 0.0, zc, teinte(CLAIR, 0.8), False)
         # le portail
         for a, b in ((mp - lw + 0.04, mp - 0.05), (mp + 0.05, mp + lw - 0.04)): F.porte(a, b, zp, bois, fond, sol, mur)
         F.pan(mp - 0.05, mp + 0.05, 0.0, zp, 0.0, bois); av = 0.6
