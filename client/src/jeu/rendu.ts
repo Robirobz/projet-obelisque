@@ -1,4 +1,6 @@
 // Rendu d'une image : cœurs, ballons, joueurs distants, champ, secousse, caméra.
+import { gradientPente, hauteurPente } from '@shared/pentes';
+import { camPente, enVol, inclinaison, maPente, solDe, surPente } from './relief';
 import { JAMBE_ENFANT } from '../personnages/enfants';
 import { hypot } from '@shared/maths';
 import './hud';
@@ -132,11 +134,15 @@ if (scene.isScene) { reunirTaches(scene); trierPorteurs(scene); suivreInstances(
 /** Un deux-roues posé penche sur sa béquille ; une rosalie, un quad, non. */
 const bequille = (g: number) => (g === G_MOTO ? -0.17 : g === G_SCOOTER ? 0 : GENRES[g].penche > 0 ? BEQUILLE : 0);
 // un scooter ou une moto de la place garde son dessin de deux-roues garé ; celui d'un autre joueur que je n'ai pas sous la main est une moto-cross
-function poserTrott(genre: number, k: number, x: number, y: number, h: number, roulis: number): void {
+const gr = { gx: 0, gy: 0 };
+function poserTrott(genre: number, k: number, x: number, y: number, h: number, roulis: number, z = 0): void {
   // un scooter ou une moto de la place se dessine avec les siens ; ceux des zones, et ceux qu'on ne sait pas nommer, ici
-  if (genre < G_SCOOTER) trottVues.poser(genre, Math.max(0, k), x, y, h, roulis);
-  else if (k < DEBUT_RUE) trottVues.poser(genre === G_SCOOTER ? G_SCOOTER : G_CROSS, Math.max(0, k), x, y, h, roulis);
-  else { world.deuxRoue(k - DEBUT_RUE, x, y, h, roulis); trottVues.tache(x, y, h); }
+  // T594 : sur une pente, l'engin est posé sur la surface et la suit ; en vol, à la hauteur `z`
+  const s = hauteurPente(x, y), sol = s > 0 || z > 0 ? Math.max(s, z) : undefined; let t = 0;
+  if (sol !== undefined) { gradientPente(x, y, gr); const i = inclinaison(gr, h); t = i.p; roulis += i.r; }
+  if (genre < G_SCOOTER) trottVues.poser(genre, Math.max(0, k), x, y, h, roulis, sol, t);
+  else if (k < DEBUT_RUE) trottVues.poser(genre === G_SCOOTER ? G_SCOOTER : G_CROSS, Math.max(0, k), x, y, h, roulis, sol, t);
+  else { world.deuxRoue(k - DEBUT_RUE, x, y, h, roulis, sol, t); trottVues.tache(x, y, h, sol); }
 }
 const rouleurs = new Set<number>();
 // Les trottinettes : posées sur leur béquille, puis celles qu'on roule, sous leur conducteur ((bx, by, bh) : moi, à cette image)
@@ -152,12 +158,12 @@ function renderTrotts(bx: number, by: number, bh: number): void {
     const g = maTrott.genre, d = Number.isNaN(maTrott.de.x) || (g && maTrott.e === M_ROULE) ? null : maTrott.de;
     // un engin du parc reste où il est pendant qu'on y monte et qu'on en descend
     const k = g && d ? 0 : w, x = d ? d.x + (bx - d.x) * k : bx, y = d ? d.y + (by - d.y) * k : by;
-    poserTrott(g, maTrott.k, x, y, d ? lerpAngle(d.h, bh, k) : bh, bequille(g) * (1 - w) - maTrott.roulis * w);
+    poserTrott(g, maTrott.k, x, y, d ? lerpAngle(d.h, bh, k) : bh, bequille(g) * (1 - w) - maTrott.roulis * w, maTrott.rel.air ? maTrott.rel.z : 0);
   }
   for (const e of distantes.values()) {
     if (!e.roule) continue;
     const u = e.u * e.u * (3 - 2 * e.u), d = e.de;
-    poserTrott(e.genre, e.k, d ? d.x + (e.x - d.x) * u : e.x, d ? d.y + (e.y - d.y) * u : e.y, d ? lerpAngle(d.h, e.h, u) : e.h, bequille(e.genre) * (1 - u) - e.roulis * u);
+    poserTrott(e.genre, e.k, d ? d.x + (e.x - d.x) * u : e.x, d ? d.y + (e.y - d.y) * u : e.y, d ? lerpAngle(d.h, e.h, u) : e.h, bequille(e.genre) * (1 - u) - e.roulis * u, e.z > 0 ? hauteurPente(e.x, e.y) + e.z : 0);
   }
   trottVues.fin();
 }
@@ -196,6 +202,7 @@ function renderRemotes(dt: number): void {
       q.speed = r.tilt > 0 || (r.bh === 1 && r.fy > 0.05) ? 0 : reel ? Math.min(speed, 1.7) : speed; q.lift = r.z + r.fy; q.grimpe = vueDe(grimpeDistante(r.id));
       q.hang = r.bh; q.tilt = r.tilt; q.avant = coteVu(rv.chute, r.x, r.y, r.h, r.tilt, nowMs / 1000) === 1; q.hug = (posing.get(r.id) ?? 0) > nowMs; q.avec = hugSlot(r.id);
       q.lull = (hugged.get(r.id) ?? 0) > nowMs; q.act = an?.act; q.actT = an?.actT;
+      if (solDe(r) > 0) surPente(q, r.x, r.y, solDe(r), r.z + r.fy);
       people.pose(rv.slot, poseEmote(r.id, rv.slot, poseBatte(r.id, duoPose(keyOfRemote(r.id), poseTrottDe(r.id, poseSiegeDe(r, q, dt))))), nowMs / 1000);
     } else people.hide(rv.slot);
     rv.x = r.x; rv.y = r.y;
@@ -325,6 +332,7 @@ export function render(alpha: number, dt: number): void {
     camera.position.set(x - cx * dist + skX * sk * cy, haut + skY * sk, -(y - cy * dist) + skX * sk * cx);
     const dev = cam.lookAhead * c.patine.k; tmp.set(x + Math.cos(h) * (cam.lookAhead - dev) + cx * dev, 1.1, -(y + Math.sin(h) * (cam.lookAhead - dev) + cy * dev));
     camLooping(driving, dt, camera.position, tmp, x, y, c.pose.z);
+    camPente(camera.position, tmp, c.tour ? 0 : c.pose.z, dt);
     // T251 : ce qui se dresse entre la caméra et la voiture s'efface (decor/efface.ts)
     viserSujet(x, c.pose.z, -y, moto ? 0.4 : 0.95, moto ? 1.1 : 2.3);
       oublierSelfie();
@@ -339,6 +347,8 @@ export function render(alpha: number, dt: number): void {
     const q = posee(SLOT_ME);
     q.near = true; q.sobre = true; q.cle = net.online ? net.id : undefined; q.heure = net.online ? concertClock() : undefined; q.x = x; q.y = y; q.h = lerpAngle(wPrev.h, walker.h, alpha); q.phase = walkPhase;
     q.speed = meBody.down > 0 ? 0 : meBody.stag > 0 ? Math.min(speed, 1.7) : speed; q.lift = meBody.z + meBody.fly.alt - perche(maGrimpe, meBody.fly); q.floor = truckFloor(x, y) + perche(maGrimpe, meBody.fly);
+    // T594 : sur une pente, à la hauteur de la surface sous l'image (entre deux pas), ou en l'air avec l'engin
+    if (maPente() > 0) { q.floor = truckFloor(x, y); surPente(q, x, y, enVol() ? maPente() : hauteurPente(x, y), meBody.z); }
     q.grimpe = maVue(alpha); q.pente = penteDe(maGrimpe, meBody.fly, x, y); q.elan = elanDe(maGrimpe); q.hang = holding(meBody.fly) ? 1 : 0; q.tilt = meBody.tilt; q.avant = meBody.av === 1;
     q.hug = (posing.get(net.id) ?? 0) > nowMs; q.avec = hugSlot(net.id); q.lull = lulled(); q.act = an?.act; q.actT = an?.actT; q.hold = crepes.hold[crepes.n] > 0; q.sert = pren === crepes.n;
     people.pose(SLOT_ME, poseMaTrott(poseEmote(net.id, SLOT_ME, poseBatte(-1, poseGlisse(-1, poseActions(duoPose(K_ME, q)))))), nowMs / 1000);
@@ -363,6 +373,7 @@ export function render(alpha: number, dt: number): void {
     const relief = reliefEn(x, y) + enLairSkis() * 0.6; if (relief > 0) camera.position.y = Math.max(camera.position.y + relief, reliefEn(camera.position.x, -camera.position.z) + 1.1);
     // T64d : le cube ne cache pas le joueur (la caméra peut y entrer : on voit à travers de l'intérieur)
     cameraCube(camera.position, x, y, meBody.fly.alt + meBody.z, dt);
+    camPente(camera.position, tmp, 0, dt);
     tmp.set(x + cx * 2, 1.5 + camLift * 0.92 + camBal * 1.6 + (relief > 0 ? relief * 0.4 + 0.6 * reliefEn(x + cx * 2, y + cy * 2) : 0), -(y + cy * 2));
     // T251 : ce qui se dresse entre la caméra et moi s'efface (decor/efface.ts)
     viserSujet(x, meBody.fly.alt + meBody.z + relief, -y, 0.3, 0.3);

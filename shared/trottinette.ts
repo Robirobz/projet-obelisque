@@ -7,6 +7,7 @@ import { DEUX_ROUES, DR_MOTO } from './deux-roues';
 import { G_MOTO, G_SCOOTER, G_VELO, GENRES, PARC, rondsDe } from './montures';
 import { boxU, boxV, deplacerRond, poserRonds, propNearest, pushFromProps, SCOOTER_R, SCOOTERS, STATICS, VELOS_PLACE, type Prop, type StaticShape } from './world';
 import { borner, dansAire, ZONES } from './zones';
+import { estPente, hauteurPente, pasRelief, razRelief, relief, type Relief } from './pentes';
 
 // Conduite et cotes de chaque genre d'engin : montures.ts (la trottinette est le genre 0 : 7,2 m/s, 26 km/h).
 export const FY_TROTT = GENRES[0].fy, V_TROTT = GENRES[0].v, FREIN_TROTT = GENRES[0].frein;
@@ -18,6 +19,8 @@ export const T_PARC = 0.6;
 /** Au-delà de cette vitesse perdue d'un coup contre un obstacle (m/s), le conducteur est jeté à terre. */
 export const CHOC_TROTT = GENRES[0].choc;
 const FROTTE = 12;
+/** Part de l'élan qui avance à plat sur une pente (T594). */
+const PENTE_ENGIN = 0.7;
 /** Un choc est de face au-delà de ce cosinus entre le cap et la perpendiculaire à l'obstacle. */
 const FACE = 0.7;
 /** Plus lentement, on longe l'obstacle comme avant : on sort d'une rangée, on contourne l'arbre. Arrêté net, on repart après T_CALE (s). */
@@ -34,8 +37,9 @@ export const M_RIEN = 0, M_MONTE = 1, M_ROULE = 2, M_DESCEND = 3;
  *  (monte) ou va (descente) ; v vitesse, roulis (positif à gauche). Un engin du parc ne bouge pas, c'est le corps qui y va et en
  *  revient : `de`, où est l'engin ; `a`, d'où le corps vient (monte) ou va (descente). */
 /** `coup` : vitesse perdue d'un coup à ce pas, de face contre un obstacle (m/s) ; `cale` : temps avant de repartir (s). */
-export interface Monture { coup: number; cale: number; e: number; k: number; u: number; v: number; roulis: number; de: Pose2; a: { x: number; y: number }; genre: number }
-export const makeMonture = (): Monture => ({ coup: 0, cale: 0, e: M_RIEN, k: -1, u: 0, v: 0, roulis: 0, de: { x: 0, y: 0, h: 0 }, a: { x: 0, y: 0 }, genre: 0 });
+/** `rel` : sa hauteur sur une pente ou en vol (T594). */
+export interface Monture { rel: Relief; coup: number; cale: number; e: number; k: number; u: number; v: number; roulis: number; de: Pose2; a: { x: number; y: number }; genre: number }
+export const makeMonture = (): Monture => ({ rel: relief(), coup: 0, cale: 0, e: M_RIEN, k: -1, u: 0, v: 0, roulis: 0, de: { x: 0, y: 0, h: 0 }, a: { x: 0, y: 0 }, genre: 0 });
 export function makeTrotts(): Trott[] {
   return STATICS.filter(s => s.tag === 'scooter').map((rond, i) => {
     const h = TOURS[i] ?? Math.PI / 2;
@@ -85,7 +89,7 @@ export interface Autour { cars: readonly CarState[]; props: Prop[]; gens: readon
 
 /** Un obstacle fixe autre que `sauf` entre les deux points (lisses et solides des zones compris). */
 function coupe(x0: number, y0: number, x1: number, y1: number, sauf: StaticShape): boolean {
-  for (let i = 0; i < STATICS.length; i++) if (STATICS[i] !== sauf && crosses(STATICS[i], x0, y0, x1, y1)) return true;
+  for (let i = 0; i < STATICS.length; i++) if (STATICS[i] !== sauf && !estPente(STATICS[i].tag) && crosses(STATICS[i], x0, y0, x1, y1)) return true;
   return false;
 }
 const tour = (a: number) => det.atan2(det.sin(a), det.cos(a));
@@ -116,12 +120,13 @@ export function monter(m: Monture, l: readonly Trott[], k: number, x = l[k].x, y
   const t = l[k]; prendre(t);
   m.e = M_MONTE; m.k = k; m.u = 0; m.v = 0; m.cale = 0; m.roulis = 0; m.de.x = t.x; m.de.y = t.y; m.de.h = t.h; m.genre = t.genre; m.a.x = x; m.a.y = y;
 }
-export function descendre(m: Monture): void { if (m.e === M_MONTE || m.e === M_ROULE) { m.e = M_DESCEND; m.u = 0; m.de.x = NaN; } }
+export function descendre(m: Monture): void { if (!m.rel.air && (m.e === M_MONTE || m.e === M_ROULE)) { m.e = M_DESCEND; m.u = 0; m.de.x = NaN; } }
 
 /** Peut-on poser une trottinette en (x, y) ? Hors de tout solide, voiture et personne, et sur la place ou une zone ouverte. */
 export function posable(x: number, y: number, a: Autour, r = SCOOTER_R): boolean {
   if (!dansAire(x, y, r)) return false;
   for (const s of STATICS) {
+    if (estPente(s.tag)) continue;
     if (s.kind === 'circle' ? det.hypot(x - s.x, y - s.y) < s.r + r : Math.abs(boxU(s, x, y)) < s.hw + r && Math.abs(boxV(s, x, y)) < s.hh + r) return false;
   }
   const q = { x: 0, y: 0 };
@@ -174,18 +179,26 @@ function caisse(m: Monture, s: WalkerState): void {
   const c = det.cos(s.h), n = det.sin(s.h);
   for (const [av, co] of GENRES[m.genre].caisse) {
     const x = s.x + c * av - n * co, y = s.y + n * av + c * co;
-    coin.x = x; coin.y = y; collideStatics(coin); s.x += coin.x - x; s.y += coin.y - y;
+    coin.z = s.z; coin.x = x; coin.y = y; collideStatics(coin); s.x += coin.x - x; s.y += coin.y - y;
   }
 }
 // Vitesse, collisions et cap d'un pas ; rend la vitesse perdue contre un obstacle (m/s).
 function avance(m: Monture, s: WalkerState, a: Autour, dt: number): number {
   const x0 = s.x, y0 = s.y, v0 = m.v;
   s.vx = det.cos(s.h) * m.v; s.vy = det.sin(s.h) * m.v;
-  s.x += s.vx * dt; s.y += s.vy * dt;
+  // sur une pente, le même élan avance moins à plat
+  const k = !m.rel.air && hauteurPente(s.x, s.y) > 0 ? PENTE_ENGIN : 1;
+  s.x += s.vx * k * dt; s.y += s.vy * k * dt;
   const ix = s.x, iy = s.y;
   caisse(m, s); collideStatics(s); horsVoitures(s, a.cars); borner(s, WALKER_R); venu.x0 = x0; venu.y0 = y0; pushFromProps(a.props, s, WALKER_R, venu);
   const perdu = det.hypot(s.x - ix, s.y - iy) / dt;
-  if (perdu <= 1e-6) return 0;
+  if (s.z !== undefined) {
+    const vx = s.vx, vy = s.vy;
+    if (!pasRelief(m.rel, s, x0, y0, true, dt)) { m.coup = m.v; m.v = 0; }
+    else { s.vx = vx; s.vy = vy; }
+    s.z = m.rel.z;
+  }
+  if (perdu <= 1e-6 || m.rel.air) return 0;
   // un engin du parc de face dans un arbre, un mur, un banc (à moins de 45° de la perpendiculaire) : arrêté net, il ne glisse pas autour
   const face = ((ix - s.x) * det.cos(s.h) + (iy - s.y) * det.sin(s.h)) / (perdu * dt);
   if (m.genre && v0 > V_NET && face > FACE) { m.v = 0; s.vx = s.vy = 0; m.coup = v0; m.cale = T_CALE; return Math.min(perdu, v0); }
@@ -202,6 +215,8 @@ function avance(m: Monture, s: WalkerState, a: Autour, dt: number): number {
 export function pasTrott(m: Monture, l: readonly Trott[], s: WalkerState, mx: number, my: number, a: Autour, dt: number): number {
   if (m.e === M_RIEN) return 0;
   m.coup = 0;
+  // la hauteur vient d'ailleurs (monté là, reposé, déplacé) : elle repart de la sienne
+  if (s.z !== undefined && s.z !== m.rel.z) { razRelief(m.rel); m.rel.z = s.z; }
   const g = GENRES[m.genre];
   if (m.e === M_MONTE) {
     // le corps reste où il est : il tire la trottinette à lui et se tourne comme elle
@@ -222,6 +237,8 @@ export function pasTrott(m: Monture, l: readonly Trott[], s: WalkerState, mx: nu
     m.u = Math.min(1, m.u + dt / (m.genre ? T_PARC : T_DESCEND)); if (m.genre && (m.a.x !== s.x || m.a.y !== s.y)) vers(s, m, m.u); if (m.u >= 1) { rendre(l[m.k], m.de); m.e = M_RIEN; m.k = -1; m.u = 0; }
     return 0;
   }
+  // en vol, ni guidon ni pédales
+  if (m.rel.air) { avance(m, s, a, dt); return 0; }
   const force = Math.min(1, det.hypot(mx, my));
   let vire = 0;
   if (m.cale > 0) { m.cale -= dt; m.v = 0; }

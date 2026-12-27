@@ -141,7 +141,7 @@ export interface RenduDeuxRoues {
   /** À chaque image : t (s), position du joueur. Rend vrai si un tampon a été réécrit. */
   maj(t: number, px: number, py: number): boolean;
   /** Pose le deux-roues i qu'on a pris (jeu/rendu.ts) : place, cap, roulis (rad). Il ne suit plus son mobilier. */
-  placer(i: number, x: number, y: number, h: number, roulis: number): void;
+  placer(i: number, x: number, y: number, h: number, roulis: number, haut?: number, tangage?: number): void;
   /** Niveau de chacun (vrai : proche), pour les essais. */
   proches: readonly boolean[];
 }
@@ -168,8 +168,8 @@ export function batirDeuxRoues(props: readonly Prop[], sol: (x: number, y: numbe
     return { v0, pos, nor, aPos, aNor, index, geo, mesh };
   };
   // place de chacun à cet instant (px, py), et ce que `placer` a écrit en dernier
-  const ou = DEUX_ROUES.map(d => ({ x: d.x, y: d.y, h: d.h, r: NaN, sol: 0 }));
-  const L = [niveau(0), niveau(1)], proches = DEUX_ROUES.map(() => false), pose = DEUX_ROUES.map(() => -1), M = new THREE.Matrix4(), R = new THREE.Matrix4();
+  const ou = DEUX_ROUES.map(d => ({ x: d.x, y: d.y, h: d.h, r: NaN, sol: 0, t: 0 }));
+  const L = [niveau(0), niveau(1)], proches = DEUX_ROUES.map(() => false), pose = DEUX_ROUES.map(() => -1), M = new THREE.Matrix4(), R = new THREE.Matrix4(), T = new THREE.Matrix4();
   // Écrit le deux-roues i, avancé de `a` (0 debout, 1 couché) dans sa chute, dans les deux niveaux.
   const ecrire = (i: number, a: number) => {
     const d = DEUX_ROUES[i], q = props[base + i], e = 1 - (1 - a) * (1 - a), cote = q.dx * -Math.sin(d.h) + q.dy * Math.cos(d.h) >= 0 ? 1 : -1;
@@ -189,10 +189,10 @@ export function batirDeuxRoues(props: readonly Prop[], sol: (x: number, y: numbe
         l.nor[o] = m[0] * nx + m[4] * ny + m[8] * nz; l.nor[o + 1] = m[1] * nx + m[5] * ny + m[9] * nz; l.nor[o + 2] = m[2] * nx + m[6] * ny + m[10] * nz; }
       demander(l.aPos, o0, g.n * 3); demander(l.aNor, o0, g.n * 3); }
   }
-  const placer = (i: number, x: number, y: number, h: number, roulis: number): void => {
-    const p = ou[i], y0 = sol(x, y); if (p.x === x && p.y === y && p.h === h && p.r === roulis && p.sol === y0) return;
-    p.x = x; p.y = y; p.h = h; p.r = roulis; p.sol = y0;
-    M.makeRotationY(h).multiply(R.makeRotationX(roulis)).setPosition(x, y0 + 0.07 * Math.abs(Math.sin(roulis)), -y); verser(i);
+  const placer = (i: number, x: number, y: number, h: number, roulis: number, haut?: number, tangage = 0): void => {
+    const p = ou[i], y0 = haut ?? sol(x, y); if (p.x === x && p.y === y && p.h === h && p.r === roulis && p.sol === y0 && p.t === tangage) return;
+    p.x = x; p.y = y; p.h = h; p.r = roulis; p.sol = y0; p.t = tangage;
+    M.makeRotationY(h).multiply(R.makeRotationZ(tangage)).multiply(T.makeRotationX(roulis)).setPosition(x, y0 + 0.07 * Math.abs(Math.sin(roulis)), -y); verser(i);
     // la sphère de son maillage le suit
     const s = L[proches[i] ? 0 : 1].geo.boundingSphere!; s.radius = Math.max(s.radius, Math.hypot(x - s.center.x, -y - s.center.z) + 2);
   };

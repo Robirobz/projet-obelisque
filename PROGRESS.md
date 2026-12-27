@@ -7517,3 +7517,10 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 - Choix, mesures et limites : `docs/lieux/champs.md` ; cotes : `docs/details-champs.md`. Paquet `champs` v6, module `petit_palais.py`.
 - Un Grand Palais d'après photos avait aussi été dessiné sur cette branche ; celui de T562, fusionné entre-temps, est gardé.
 - Trouvé en route : le mur percé du tour (`_flancs`) passait devant les ailes, en retrait de 2,7 m.
+
+## T594 : pyramides du Louvre en tremplin (27 déc.)
+
+- `shared/pentes.ts` (surface en donnée, hauteur, pente, pas vertical), `car.ts` (`planer`, `freinePente`, `reliefAuto`, `reposer`), `walker.ts` (`z`), `trottinette.ts` (`rel`), `client/src/jeu/relief.ts` (moi, voitures, dessin, caméra). Choix et limites : `docs/domaines/jeu.md`. Aucun paquet régénéré, aucun message ni champ nouveau.
+- Vérifié : `tsc`, `docs.mjs`, `pentes.test.mjs` (10 essais sur le vrai paquet), 33 fichiers vitest voisins ; page 4 276 889 → 4 283 001 octets (+6 112, avant le dernier nettoyage d'exports). Sonde logicielle à la caméra de jeu : à pied sur la face, voiture qui monte, vole et retombe, vélo et moto en l'air, aucune erreur de page.
+- À numéroter quand PLAN.md aura de la place : B911 (corps couché sur une pente dessiné à plat), B912 (grande pyramide : sur roues, seule la face ouest est accessible, bordures des bassins ailleurs).
+- Non vérifié : temps d'image, iPhone, deux téléphones, tests de rendu ; autres joueurs sur la pente (lu dans le code seulement) ; transitions image par image.

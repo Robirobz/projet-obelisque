@@ -49,7 +49,7 @@ export const DEBUT_RUE = trotts.length - RUE.length;
 export const enTrott = (): boolean => maTrott.e !== M_RIEN;
 /** La trottinette que mon personnage peut prendre, -1 : aucune. */
 export function trottOfferte(): number {
-  if (mode !== 'foot' || maTrott.e !== M_RIEN || !free(meBody) || lulled() || meBody.sur > 0 || flying(meBody.fly) || holding(meBody.fly) || jeSuisAssis() || enNoel()) return -1;
+  if (mode !== 'foot' || maTrott.e !== M_RIEN || !free(meBody) || lulled() || meBody.sur > 0 && !walker.z || flying(meBody.fly) || holding(meBody.fly) || jeSuisAssis() || enNoel()) return -1;
   return trottProche(trotts, walker.x, walker.y);
 }
 /** Le bouton : en descendre, ou monter sur celle à portée. Faux : ni l'un ni l'autre, l'appui sert à autre chose. */
@@ -131,7 +131,7 @@ export function pasMaTrott(mx: number, my: number, gene: boolean): boolean {
 }
 
 // --- Les autres joueurs : k leur trottinette (-1 : aucune d'ici), u monte 0..1, de sa place, puis celle où elle est reposée ---
-export interface Distante { genre: number; phase: number; k: number; u: number; de: Pose2 | null; x: number; y: number; h: number; roulis: number; roule: boolean; vu: boolean }
+export interface Distante { genre: number; phase: number; k: number; u: number; de: Pose2 | null; x: number; y: number; h: number; roulis: number; roule: boolean; vu: boolean; /** Hauteur au-dessus du sol (saut, T594). */ z: number }
 export const distantes = new Map<number, Distante>();
 /** La monture d'un autre joueur : le serveur ne sait rien des trottinettes, chaque téléphone déduit laquelle quitte sa place, même dans
  *  un lieu fermé ici ; à défaut, il en emprunte une quand l'autre la pose. */
@@ -146,7 +146,7 @@ function suivreDistants(vue: { x: number; y: number }): void {
       for (let i = 0; i < trotts.length; i++) { const d = hypot(trotts[i].x - r.x, trotts[i].y - r.y); if (!trotts[i].prise && trotts[i].genre === genre && d < bd) { bd = d; t = i; } }
       let de: Pose2 | null = null;
       if (t >= 0) { de = { x: trotts[t].x, y: trotts[t].y, h: trotts[t].h }; prendre(trotts[t]); }
-      distantes.set(r.id, e = { genre, phase: 0, k: t, u: e ? e.u : 0, de, x: r.x, y: r.y, h: r.h, roulis: 0, roule: true, vu: true });
+      distantes.set(r.id, e = { genre, phase: 0, k: t, u: e ? e.u : 0, de, x: r.x, y: r.y, h: r.h, roulis: 0, roule: true, vu: true, z: 0 });
     }
     if (!e) continue;
     e.vu = true;
@@ -155,7 +155,7 @@ function suivreDistants(vue: { x: number; y: number }): void {
       const g = GENRES[e.genre], p = Math.abs(g.penche);
       e.roulis += (Math.max(-p, Math.min(p, Math.atan2(v * d / DT, 9.8) * 0.8)) * Math.sign(g.penche) - e.roulis) * 0.06;
       if (g.tour) e.phase += v * DT * 6.283 / g.tour;
-      e.x = r.x; e.y = r.y; e.h = r.h; e.u = Math.min(1, e.u + DT / 0.4);
+      e.x = r.x; e.y = r.y; e.h = r.h; e.z = r.z; e.u = Math.min(1, e.u + DT / 0.4);
     } else {
       if (e.roule) {
         e.roule = false; e.de = null;
