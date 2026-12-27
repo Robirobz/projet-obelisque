@@ -37,7 +37,7 @@ One command runs the checks and prints a short summary with each step's time (lo
 
 ## Test notes
 
-**`--lieu <nom> [<nom>…]` (T364; several names since T506, `lieu/noms.mjs`):** the loop while building a place (its control, the zone tests, tsc, docs; under a minute, no browser); `--fast` once at the end.
+**`--lieu <nom> [<nom>…]` (T364; several names since T506, `lieu/noms.mjs`):** the loop while building a place (its control, the zone tests, tsc, docs; under a minute, no browser). The whole vitest runs on GitHub only (owner, 27 Dec: it ran three times per task, 10 to 20 minutes each); `--fast` stays for a failure to reproduce.
 
 **Default since 23 Dec (owner): `--fast` only, merges included.** Everything below that opens a browser is a rendering test and runs only after the owner's yes (`CLAUDE.md` §7).
 
