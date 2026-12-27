@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 1,
+  "version": 2,
   "constructeur": "etoile",
   "releve": {
    "bbox": [
@@ -620,5 +620,5 @@
    ]
   }
  },
- "sha256": "8b70b02b20d55a1a195b3b7c0630ab36d59c93eb7a03026d226f9c9797bc5394"
+ "sha256": "bb591c54491ded806fb995434cdb3438689dd60dfe5407b82d77e794ee1fcd22"
 }
