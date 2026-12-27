@@ -125,6 +125,9 @@ class Louvre:
         P.pavillon_angle(97, 58.6, 112.2, 74, 'Soe', 8.5, False); P.pavillon_angle(105, -74.6, 118.4, -59.2, 'Noe', 8.5, False)
         # aile Sully, de part et d'autre du pavillon de l'Horloge ; elle est tournée de trois à quatre degrés
         E1, E2 = F((125.2, 63.3), (128.4, 12.5), (0, 0)), F((128.33, -11.3), (131.4, -64.3), (0, 0)); P.aile(E1, 0.6, E1.L, debut=False, fin=False); P.aile(E2, 0, E2.L - 0.6, debut=False, fin=False)
+        # T593 : les deux angles de l'est, où ces ailes rejoignent celles du nord et du sud : étages et comble continus (`Palais.coin`), et la masse qui porte leur ombre
+        for A, sa, B, sb in ((N, X(125.2), E1, 0.6), (S, X(131.4), E2, E2.L - 0.6)): P.coin(A, sa, B); P.coin(B, sb, A)
+        M(125, 68.9, 147, 84, 21.0); M(130.9, 62, 147, 68.9, 21.0); M(125, -69.9, 147, -84, 21.0); M(137.3, -64, 147, -69.9, 21.0)
         H = F(axe(0, 12.5), axe(0, -12.5), (0, 0)); self.horloge(H)
         # ailes de la place du Carrousel : arcades vers la cour, longues ailes au nord et au sud
         for a, b in (((-88, 84.5), (-88, V_NORD + 1)), ((-88, -85), (-88, V_SUD))): Q = F(a, b, (-140, 0)); P.aile(Q, 0, Q.L, debut=False, fin=False)
