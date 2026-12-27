@@ -624,8 +624,8 @@
   },
   "catalogue": {
     "octetsMax": 2097152,
-    "fermeture": "grille",
-    "porte": -1,
+    "fermeture": "barriere",
+    "porte": -2,
     "proto": 10,
     "x": -1890.0,
     "y": -3.0,
@@ -768,7 +768,8 @@
       ],
       "reperes": []
     },
-    "remplace": []
+    "remplace": [],
+    "parent": "georgev"
   },
-  "horsJeu": "brouillon : attend son parent `georgev` (T584), le raccord et le décor de l'Arc (T615)"
+  "horsJeu": "brouillon : parent `georgev` lui-même hors jeu ; raccord des vues lointaines et décor de l'Arc à faire (T615)"
 }

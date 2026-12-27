@@ -7520,7 +7520,7 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 
 ## T615 : place de l’Étoile, premier brouillon (27 déc. 2026)
 
-Lieu `etoile` (rang 23, proto 10, `horsJeu`) : constructeur `commun/etoile.py`, Arc en volume simple, `docs/details-arc.md`, détail dans `docs/lieux/etoile.md`. Parent `georgev` absent de la branche : non raccordé. PLAN.md non touché (plafond).
+Lieu `etoile` (rang 23, proto 10, `horsJeu`) : constructeur `commun/etoile.py`, Arc en volume simple, `docs/details-arc.md`, détail dans `docs/lieux/etoile.md`. Parent `georgev` déclaré ; vues lointaines (`voisin`, `repli`) non faites. PLAN.md non touché (plafond).
 ## T614 (T584) : lieu `georgev`, premier brouillon (27 déc. 2026)
 
 Bâti, `horsJeu`, parent `elysees` sans raccord visuel ; mesures et limites : `docs/lieux/georgev.md`. `npm run check -- --lieu georgev` : OK, 231/231. Rendu non lancé. PLAN.md non touché (plafond) : à porter par l'orchestrateur, avec B927 (coins de l'avenue George-V) et B928 (façades, commerces, notables à dessiner).
