@@ -33,7 +33,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T628 | Survey, south half: `docs/details-maubeuge-sud.md` | review | builder | T630 |
 | T629 | Survey, north half: `docs/details-maubeuge-nord.md` | review | builder | T631 |
 | T630 | Photos, IGN heights: `maubeuge1`, `maubeuge2` | doing | builder | T627 |
-| T631 | Same: `maubeuge3`, `maubeuge4` (B917) | doing | builder | T627 |
+| T631 | Survey `maubeuge3`/`4` from photos and IGN (nord doc); 2540–2950 photos old or none | review | builder | T627 |
 | T632 | Survey of the link `fayette`, `peletier` | doing | builder | T627 |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
@@ -294,7 +294,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B900 | (T570) Shops left out: Café Grenat, rue Auber, works at s 110–165 | todo |
 | B908 | (T575) Sit on the six `Salon` seats | todo |
 | B901 | (T570) `caches.py` for other full packs (`champs` done) | todo |
-| B917 | (T629) Photo pass on rue de Maubeuge nord (façades, shop fronts, heights): needs Panoramax picture storage or Commons reachable | todo |
 | B898 | (T569) `brouillon.py`: shop on a wall under 7 m opens a hole (`vides` stale), fixed for `commerces_est` only | todo |
 | B913 | T627: `server/index.ts` clamps positions at 2,000 m (`LOIN`); raise to 3,500 with `ZONES_PROTO` 9 and redeploy before `maubeuge2` opens | todo |
 | B914 | T627: no way to jump to a far place; ask the owner whether a menu "go to" is wanted (2.2 km from `opera`'s gate to the end of rue de Maubeuge) | todo |
+| B921 | (T631) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |

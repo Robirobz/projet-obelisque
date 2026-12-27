@@ -7538,3 +7538,6 @@ Résultat dans `docs/lieux/maubeuge.md`. Aucun code de jeu. Méthode : 23 tuiles
 - Sources lues : API OSM (6 tuiles, non commitées), opendata.paris.fr, index Panoramax (images refusées par le proxy, `data.geopf.fr` aussi).
 - Non vérifié : aspect des façades et devantures, hauteurs, homonymes des noms de jeu (aucune recherche), notice PA00088960, date de mort qui règle la protection du 14 rue d'Abbeville.
 - Rien en jeu, aucun essai de rendu.
+
+## T631 : photos et hauteurs IGN de Maubeuge nord (27 déc. 2026)
+`docs/details-maubeuge-nord.md` refait et étendu à (1095, 2221). BD TOPO : 1 039 bâtiments dans la boîte ; Panoramax : 1 368 images listées ; orthophoto IGN en WMS (`data.geopf.fr`). Couverture : rien de lisible entre y 2540 et 2650, juin 2020 seulement entre 2650 et 2950 ; les images `hd` sont refusées (403), `sd` passe. Teintes lues à l'œil. B917 clos. Aucun essai de rendu, rien en jeu.

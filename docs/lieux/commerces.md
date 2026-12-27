@@ -119,15 +119,15 @@ Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le bou
 
 ## Maubeuge nord (`maubeuge3`, T629, 27 déc.)
 
-Source : OpenStreetMap (date du dernier passage), numéros rapprochés de la base d'adresses de la ville (à un numéro près). **Aucune devanture vue** : teintes et enseignes à relever sur photos. Noms : Croisette Ville et Parisette viennent de « Maubeuge sud » ; **tous les autres à vérifier**, registre et INPI compris. Frénac vient du tableau ci-dessus.
+Source : OpenStreetMap (date du dernier passage), numéros rapprochés de la base d'adresses de la ville (à un numéro près). T631 : deux devantures vues sur Panoramax (85 et 104, 2026-10) ; **les autres non vues** (aucune photo lisible), teintes à relever. Noms : Croisette Ville et Parisette viennent de « Maubeuge sud » ; **tous les autres à vérifier**, registre et INPI compris. Frénac vient du tableau ci-dessus.
 
 | N° | Position, côté | Activité, donnée | Réel | Jeu | Doute |
 |---|---|---|---|---|---|
 | 83 | (1297, 2494) O | café, 2025-10 | Le Cheval Noir | Le Relais des Voies | « Relais » très courant |
-| 85 | (1335, 2535) O | restaurant, 2026-08 | Le Bouquet du Nord | Aux Deux Quais | à vérifier |
+| 85 | (1335, 2535) O | café d'angle : store rouge, toile rayée beige, lettres cursives blanches (vu 2026-10) | Le Bouquet du Nord | Aux Deux Quais | à vérifier |
 | 89 | (1350, 2574) O | code de la route, 2026-03 | Pointcode | La Salle du Code | à vérifier |
 | 91 | (1356, 2587) O | auto-école, 2026-03 | Libre Conduite | Conduite du Viaduc | à vérifier |
-| 104 | (1363, 2524) E | supérette, 2026-08 | Carrefour City | Croisette Ville | nom repris de « Maubeuge sud » |
+| 104 | (1363, 2524) E | supérette : bandeau blanc à lettres vertes (vu 2026-10) | Carrefour City | Croisette Ville | nom repris de « Maubeuge sud » |
 | 104 | (1361, 2539) E | électroménager, 2026-03 | (indépendant) | Dépannage Ménager | nom de métier |
 | 104–106 | (1365, 2549) E | garde d'enfants, 2026-11 | Kinougarde | Garde d'enfants | neutre |
 | 110 | (1402, 2788) E | location de voitures, 2023-12 | Enterprise | Entrevoie Location | donnée ancienne |

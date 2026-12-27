@@ -1498,3 +1498,7 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | B321 | Driver's bust (T128, T177): the walker wears (since T224 without the near-people pack too) a charcoal jacket with sleeves in the player's colour while the bust is all player colour (needs a new part of the bust and a shader line); show the head's top when driving; a seated lower body if doors ever open; a pedestrian gets out of an AI car at its first bat hit; SUV steering wheel nearer its seat; matte race suit at the ordinary near level |
 | B377 | After T155 (second pass): at the hand-over the far silhouette still differs from the crowd body by stance (arm and leg stances, a walker's arms) and by colour (flat class means against the textured body; one clean person: top −22 / −9 / +9, bottom +19 / +17 / +13 levels by day): measure colour per band on isolated people by model and fit it; try separate arms or a ring set per stance |
 | B443 | (T191) Rue Royale, look still to do: façades that differ (heights, shop fronts, corners), recessed windows near the camera, fluted columns and sculpted pediment for the church, trees, kiosks and benches on the place de la Madeleine, climbable church steps, a visible range for the church's detail (6,424 triangles from the obelisk), cast shade closer to the façades' own, night sheet for the zone |
+
+## Backlog fermé le 27 déc. (T631)
+
+| B917 | (T629) Photo pass on rue de Maubeuge nord: done by T631 (Panoramax and IGN reachable) | done |
