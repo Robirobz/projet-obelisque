@@ -103,10 +103,12 @@ function aLaMain(sim, vie, cat, x, y) {
 // T625 : `garnier` (à pied seulement) a sa porte à 24 m du trottoir du boulevard. Une voiture qui passait le chargeait : il prenait la seconde place, en vue.
 it('T625 : en voiture, longer la porte du tour de l\'Opéra ne le charge pas, et la porte du boulevard ouvre plus tôt', async () => {
   const k = ZONES.findIndex(z => z.nom === 'garnier'), g = ZONES[k], lien = PORTES.find(p => p.b === k), T = TRAJETS.find(t => t.nom === 'ouest, par le boulevard'), [x, y, h] = T.depart;
-  const e = (v, cap, roule) => approche(g, { x, y, vx: v * Math.cos(cap), vy: v * Math.sin(cap), lien, roule });
+  const e = (v, cap, roule, large = false) => approche(g, { x, y, vx: v * Math.cos(cap), vy: v * Math.sin(cap), lien, roule, large });
   expect(Math.hypot(lien.x - x, lien.y - y)).toBeLessThan(REGLES.PRES);
   // lancée le long de la porte ; la même à pied ; au pas ; lancée droit sur la porte
   expect([e(8, h, true), e(8, h, false), e(REGLES.VITE - 0.5, h, true), e(10, Math.atan2(lien.y - y, lien.x - x), true)]).toEqual([false, true, true, true]);
+  // T626 : la même lancée le long de la porte, dans une chaîne sans murs (le Louvre) : chargé, comme à pied
+  expect(e(8, h, true, true)).toBe(true);
   /** Ce qui reste jusqu'à la porte de `haussmann` (m) quand elle s'ouvre, et si le paquet du tour a été demandé. */
   const marge = async roule => {
     H.roule = roule; const s = await poser(...T.depart, 8, T.chaine); let m = -1;
