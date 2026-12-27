@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 2,
+  "version": 5,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -34,7 +34,21 @@
    "maisons": true,
    "etages_max": 8,
    "allege": 2,
-   "garees": true,
+   "mobilier_copies": [
+    "reverbere",
+    "potelet",
+    "borne",
+    "corbeille"
+   ],
+   "blocs_volumes": 1,
+   "fondre": [
+    [
+     "elysees-volumes1",
+     "elysees-boutiques-relief"
+    ]
+   ],
+   "blocs_mobilier": 2,
+   "garees": "rues",
    "portee": 40.0,
    "sans_bout": "ns",
    "aire": [
@@ -763,8 +777,13 @@
    "glace": 3.9,
    "arbres_haut": 15.5,
    "rideau": 3.0,
-   "rdc_plat": true
+   "rdc_plat": true,
+   "bordures_tenues": [
+    -12.7,
+    15.1,
+    1.0
+   ]
   }
  },
- "sha256": "a97b05505fd070dd3a12f83baecd20dc6218431a50ee890b00cf66ba5ea8f8ae"
+ "sha256": "ddca6836b778ce06e20ec27eb78cf571b99884db75614b0768713a6d69bd0c4b"
 }

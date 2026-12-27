@@ -3,7 +3,7 @@
   "horsJeu": "raccord à rondpoint (parent) non fait",
   "rang": 21,
   "paquet": {
-    "version": 2,
+    "version": 5,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -37,7 +37,21 @@
       "maisons": true,
       "etages_max": 8,
       "allege": 2,
-      "garees": true,
+      "mobilier_copies": [
+        "reverbere",
+        "potelet",
+        "borne",
+        "corbeille"
+      ],
+      "blocs_volumes": 1,
+      "fondre": [
+        [
+          "elysees-volumes1",
+          "elysees-boutiques-relief"
+        ]
+      ],
+      "blocs_mobilier": 2,
+      "garees": "rues",
       "portee": 40.0,
       "sans_bout": "ns",
       "aire": [
@@ -766,7 +780,12 @@
       "glace": 3.9,
       "arbres_haut": 15.5,
       "rideau": 3.0,
-      "rdc_plat": true
+      "rdc_plat": true,
+      "bordures_tenues": [
+        -12.7,
+        15.1,
+        1.0
+      ]
     }
   },
   "catalogue": {

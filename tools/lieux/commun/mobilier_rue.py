@@ -85,6 +85,16 @@ def rue(F, solide, mobilier):
     return SimpleNamespace(reverbere=reverbere, mat=mat, borne=borne, jardiniere=jardiniere, corbeille=corbeille, kiosque=kiosque, colonne=colonne, banc=banc, feu=feu, potelet=potelet, cone=cone)
 
 
+def reverbere_loin(m):
+    """T622 : le candélabre au-delà de 40 m, aux mêmes hauteurs : fût d'un jet à trois pans, traverse en deux faces, lanternes à trois pans (37 triangles au lieu de 92)."""
+    m.prisme(0, 0, 0.15, 0.06, 0, 4.7, 3, FONTE); m.bloc(-0.03, -0.65, 0.03, 0.65, 3.93, 4.01, FONTE, 'oe')
+    for ly, z in ((-0.62, 4.01), (0.62, 4.01), (0.0, 4.7)): m.prisme(0, ly, 0.13, 0.25, z, z + 0.5, 3, (236, 228, 200)); m.prisme(0, ly, 0.3, 0.0, z + 0.5, z + 0.76, 3, FONTE)
+
+
+# T622, `style.mobilier_copies` du brouillon : (arguments de la pièce, modèles lointains, niveaux [[modèle, mètres], …, ['', portée]]) des pièces posées en copies
+COPIES_RUE = {'reverbere': ((True, False), (reverbere_loin,), [['reverbere-loin', 40], ['', 220]]), 'potelet': ((), (), [['', 40]]), 'borne': ((), (), [['', 60]]), 'corbeille': ((), (), [['', 50]])}
+
+
 def deux_roues(F):
     """Arceau à vélos (`en_y` : rangés le long de y). Leurs solides sont posés par groupe, chez l'appelant. Ni vélo ni scooter
     ici (T563) : ils se conduisent, le lieu n'en donne que la place (`vie.velos`, `vie.scooters`, `[x, y, cap]`, que le jeu pose et dessine)."""
