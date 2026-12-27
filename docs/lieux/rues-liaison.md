@@ -211,3 +211,5 @@ Bouche de la rue Vignon sur la rue Tronchet : le même dessin, `vignon` fermé o
 - **Essai** : `client/test/t672-bouches.test.mjs` (un mur et un seul le long du front, par tranches de 3 m ; devantures gardées ; maisons du bout fermé d'après `MAISONS` ; plus de `z-platane`). Les trois cas qui lisent les paquets échouent sur ceux d'avant.
 
 **T675** : `pepiniere`, le toit de la pointe d'îlot rue de Rome / rue Saint-Lazare donné à un seul paquet, et le pignon nu à l'angle droit de la rue de Rome vu au retour vers la gare (T671). **T676** : `check --lieu` passe alors qu'un essai du lieu a une faute de syntaxe (`t606-cour-de-rome`, vu par T671) : l'étape `zones` doit lancer les essais nommés d'après une tâche du lieu.
+
+**T677** (bloquant avant d'ouvrir `pepiniere`) : vue lointaine de `havre` depuis la cour de Rome, porte fermée : ôter le triangle qui flotte à droite de la pointe et y mettre le pan coupé de l'angle sud (T675 ; champ facultatif dans l'outil des vues lointaines : garder les triangles du voisin dans des contours donnés). Avec les passages `pepiniere`–`augustin`.
