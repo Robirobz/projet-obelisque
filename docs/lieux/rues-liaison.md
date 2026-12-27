@@ -67,3 +67,15 @@ Le stockage des images de Panoramax (`panoramax-storage-public-fast.s3.gra.perf.
 - T596 `malesherbes` : fin du dessin et raccords à `augustin` et `madeleine`, puis PR.
 - T597 `pepiniere`, T598 `mathurins`, T599 `vignon` : passe d'après photos et finitions, sans les portes. Raccords ensuite, un lieu à la fois.
 - Textures au carrefour Tronchet : garder tous les commerces de `vignon` lisibles. Sa part passe à 22,5 Mio, celle de `mathurins` à 18,5 ; si la somme réelle des quatre dépasse 88 Mio, le plafond `CARREFOUR.textures` monte à la somme mesurée, 92 au plus.
+
+## Décision : un paquet annexe par passage (T600, 27 déc.)
+
+Mesuré après T596 : `augustin` 99 % des octets et des triangles, `madeleine` 96 % et 39 appels sur 40, `tronchet` et `haussmann` 39 appels et 23,9 Mio de textures sur 24, `havre` 100 % des triangles. Il reste dix passages à y raccorder : la première tentative a fait déborder `augustin` à 105 % pour un seul. Alléger cinq lieux finis abîmerait ce que le propriétaire a déjà approuvé.
+
+Donc les pièces d'un passage (barrière, vue lointaine de la rue voisine, leurs feuilles) sortent dans un **petit paquet annexe** du lieu, téléchargé et bâti avec lui, avant qu'il se montre : rien ne surgit. Les lieux finis ne changent que pour sortir de leurs maillages le bout fermé d'aujourd'hui.
+
+- Plafond par lieu, toutes annexes comprises, en plus de son paquet : 400 000 octets, 4 Mio de textures. Une annexe ne se dessine qu'à portée de son passage : le plafond de 40 appels et 60 000 triangles **au pire endroit** du lieu, et celui de 150 appels et 350 000 triangles par vue, restent ceux d'aujourd'hui, annexe comprise.
+- Un échec de téléchargement d'une annexe laisse le bout fermé d'aujourd'hui et le passage clos ; le lieu s'ouvre quand même.
+- À dire au propriétaire : le téléchargement et la mémoire d'un lieu montent d'autant ; le temps d'image n'est pas mesuré.
+
+T600 : moteur, outil et contrôle, éprouvés sur `augustin`–`malesherbes`. T601 : les deux portes de `malesherbes` finies, puis PR.
