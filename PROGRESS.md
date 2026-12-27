@@ -7544,3 +7544,9 @@ Chaîne prévue : champs → rondpoint → elysees → georgev → etoile (rangs
 
 ## T616 (27 déc. 2026) : Champs-Élysées, hauteurs réelles et commerces
 Paquet `elysees` v2 : 36 fronts à leur hauteur, rez-de-chaussée de 5,6 m, 42 commerces à enseigne, platanes à la hauteur du relevé. 59 692 triangles au pire : la réserve demandée n'est pas tenue. Détail, limites et ce qui reste : `docs/lieux/elysees.md`.
+
+## T622 (27 déc. 2026) : Champs-Élysées, mobilier en copies, vitrines selon le métier (elysees v5, inachevée)
+- Détail et mesures : `docs/lieux/elysees.md`, « T622 ». Triangles au pire 56 276, puis 53 619 (objectif 50 000 non tenu), 29 appels, 1 370 148 octets.
+- `commun/brouillon.py` : `style.mobilier_copies` (pièces de `mobilier_rue.COPIES_RUE` posées en copies, modèle ombré au cap des copies), `blocs_mobilier`, `blocs_volumes` ; sans ces clefs, rien ne change (`tronchet` identique à l'octet). `commun/mobilier_rue.py` : `reverbere_loin`, `COPIES_RUE`.
+- `test/lieu.mjs` compte les maillages fixes en entier quelle que soit leur `portee` : seuls les lots de copies à niveaux baissent le compte au pire.
+- Pas fait : teinte des ombres, B937, B938, barrières et terrasses en copies. Aucune suite de rendu ; vitest entier non lancé.
