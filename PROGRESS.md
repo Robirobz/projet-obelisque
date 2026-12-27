@@ -7344,6 +7344,17 @@ Décisions, coûts et limites : `docs/lieux/havre.md`, T557. Paquet `havre` v9, 
 - Exception `camera-masse` de la rue Royale : 24,2 à 24,3 pour mille (16 poses de plus entre les arceaux, mesuré avec et sans).
 - Mesures (sonde SwiftShader, vrais touchers MONTER et DESCENDRE rue Royale et sur la place, aucune erreur de page) : page 4 218 168 à 4 218 994 o ; devant les arceaux rue Royale 36 à 37 appels et 54 327 à 59 301 triangles, sur la place 73 à 74 appels et 107 219 à 111 893.
 - Pas faits : tests de rendu, temps d'image, iPhone, multijoueur en navigateur (la reconnaissance par genre et place n'a pas changé).
+## T558 — édifices notables vus de la place : Orsay, ambassade des États-Unis, dôme des Invalides (26 déc.)
+
+- Relevé : OSM (façades, baies et pavillons d'Orsay ; terrain et corps de l'ambassade), hauteurs lues sur des vues Panoramax redressées (quai des Tuileries, avenue Gabriel, avenue Winston-Churchill). Commons a répondu 429 à toutes les demandes. Chiffres et teintes retenus : fin de `docs/details-concorde.md`.
+- Cause trouvée en jeu : Orsay restait invisible de la place après la première version. L'anneau de toits peints à 640 m, transparent donc dessiné après la ville, passait devant lui (680 à 790 m de l'obélisque). Pans 2 et 3 ôtés ; `t558.test.ts` lance des rayons depuis cinq points de la place.
+- Cartes vraies : les sommets partent à l'image suivante (Three.js envoie les attributs avant `onBeforeRender`), soit une image de retard, moins de 0,02° à pied.
+- Triangles : Orsay 1 034, ambassade 896 (première version : 1 181 et 1 051). Page, contre `main` a3df21fe (avec PR #252 et #260) : 4 251 183 → 4 262 468 octets ; gzip 2 222 444 → 2 227 172. Aucun plafond relevé.
+- `t256.test.ts` ne compte plus que les deux grilles du bord de la place (celle de l'ambassade regarde l'avenue Gabriel).
+- Vérifiés et laissés : palais Bourbon (douze colonnes, fronton), Madeleine. La tour Eiffel n'a changé que de place apparente.
+- Le maillage d'Orsay est à part (`orsay-loin`) et suit `rive-loin` (PR #260), l'interrupteur que `quai` et `galerie` remplacent : `riveMontree` lit son état à chaque image. Ses voisins du quai (x 430 à 527 et 717 à 800), dans `lointain-ville`, tiennent dans `RIVE_LOIN` et se replient avec le front ; `reunirLieux` le dessine avec les autres pièces lointaines, sans appel de plus.
+- Captures seulement, en rendu logiciel : place, avenue, jardin, berge, de jour, de nuit et à Noël. Suites de rendu non lancées ; temps d'image non mesuré.
+
 - **Édifices notables** (PR 251) : listes de `carrousel`, `louvre` et `carree` remplies d'après la documentation du dépôt, sans nouvelle photo. À faire (B870) : vasque olympique, Mort de Laïs, cariatides, frontons, et deux œuvres d'artistes protégés. Une trentaine de statues du Carrousel sont des figures originales, dites telles. `rivoli`, `rohan`, `quai`, `galerie` (hors jeu) : liste à faire avant leur ouverture.
 - **Carte du joueur** : avec les Champs-Élysées et le Louvre, « Grand Palais » n'avait plus de place à l'ouverture sur deux petits écrans : son nom est posé au nord du palais (-575 ; -75). « Cour Napoléon » passe au sud de la pyramide (1189 ; -20), hors des boutons. Un nom sans place n'était pas noté : il revenait sans marge et faisait clignoter les repères voisins sous un doigt qui tremble (`carte-plan.ts`) ; il l'est, et la marge passe de 2 à 3 px.
 
