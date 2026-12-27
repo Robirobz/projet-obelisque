@@ -71,7 +71,7 @@ def construire(nom, fiche):
         a = math.atan2(s.get('sa', 0.0), s.get('ca', 1.0)) - rl.a; d = abs(s['hw'] * math.sin(a)) + abs(s['hh'] * math.cos(a)); return y - d, y + d
     solides = [s for s in sim['solides'] if (etendue(s)[0] < Y if ici == 0 else etendue(s)[1] > Y - RECOUVRE)]
     trottoirs = [J(q) for q in (dallage([rl.lieu(*c) for c in t], Y if ici == 0 else Y - RECOUVRE, 1 if ici else -1) for t in sim['trottoirs']) if q]
-    vie = {**vie, **{k: [m for m in vie[k] if (V(*m[i:i + 2]) < Y) == (ici == 0)] for k, i in (('garees', 0), ('mobilier', 1))}}
+    vie = {**vie, **{k: [m for m in vie[k] if (V(*m[i:i + 2]) < Y) == (ici == 0)] for k, i in (('garees', 0), ('mobilier', 1), ('velos', 0))}}
     k = next(e for e in moi if e['mat'] == 'z-feuilles'); [joindre(k['m'], e['m']) for e in far if e['mat'] == 'z-feuilles']; far = [e for e in far if e['mat'] != 'z-feuilles']
     tout = moi + far; textures, mats = matieres(tout, textures, mats, ici)
     for e in tout: rl.maille(e['m'])
