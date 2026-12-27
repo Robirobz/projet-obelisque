@@ -13,6 +13,8 @@ Un lieu tient dans 250 × 500 m environ. Chaque porte tombe entre deux rues de c
 | 3 | `georgev` | -1465 à -1890 | 425 m | rue | rues de Berri, Bauchart, Washington, Bassano, Balzac, Galilée ; avenue George-V |
 | 4 | `etoile` | -1890 à -2300 | 410 m | à écrire | rue Arsène-Houssaye, l'Arc, l'anneau, douze avenues, hôtels d'angle |
 
+**Décidé (propriétaire, 27 déc.)** : les quatre d'affilée, jusqu'à l'Arc.
+
 Chacun ne s'ouvre que depuis le précédent : l'ordre de fabrication est 1, 2, 3, 4.
 
 ## L'avenue [R]
