@@ -210,10 +210,10 @@ def _feuille(P, q, zone, fond, pre):
     m = next(m for m in P.doc['mats'] if m['nom'] == 'z-sol'); q.maille(sol); return sol, tex, {**m, 'nom': 'z-' + pre + 'sol', 'tex': {k: pre + v for k, v in m['tex'].items()}}
 
 
-def _demi(P, t):
-    """Une texture du voisin à demi-taille : de sa rue, on ne la voit qu'à plus de 60 m."""
-    r = {**{k: v for k, v in t.items() if k != 'o'}, 'l': t['l'] // 2, 'h': t['h'] // 2}
-    if t['c']: v = P.image(t).astype(float); r['data'] = np.round((v[::2, ::2] + v[1::2, ::2] + v[::2, 1::2] + v[1::2, 1::2]) / 4).astype(np.uint8).tobytes(); return r
+def _demi(P, t, k=2):
+    """Une texture du voisin à demi-taille : de sa rue, on ne la voit qu'à plus de 60 m. T682 : `k` 4, au quart (des façades à plus de 130 m)."""
+    r = {**{n: v for n, v in t.items() if n != 'o'}, 'l': t['l'] // k, 'h': t['h'] // k}
+    if t['c']: v = P.image(t).astype(float)[:r['h'] * k, :r['l'] * k]; r['data'] = np.round(sum(v[i::k, j::k] for i in range(k) for j in range(k)) / (k * k)).astype(np.uint8).tobytes(); return r
     s = io.BytesIO(); Image.open(io.BytesIO(P.octets(t))).resize((r['l'], r['h']), Image.BOX).save(s, 'WEBP', quality=88, method=6); r['data'] = s.getvalue(); return r
 
 
@@ -221,7 +221,7 @@ def raccorder(B, mailles, textures, mats, nom, porte, pre, sens, r):
     """Dans le lieu `B` (déjà dans le repère du jeu), son voisin `nom` vu à travers la porte de `porte`, tiré du paquet du voisin. `sens` 1 : l'enfant
     vu du parent. `r` : { zone, sol [x0, y0, x1, y1] dans le repère de la porte, y vers le voisin ; `pixels` ; `yeux` [près, loin, écart] : le
     joueur est partout dans l'aire, à cette distance de la porte et à moins de `écart` m de l'axe ; `fin` (`au_loin`) ; `facades` : prendre son atlas ;
-    T596 : `porte` peut être une `Porte` déjà posée (un lien). `fondre` { matériau : matériau } : les verser dans un autre lot, un appel de moins ; `demi` : ses textures absentes d'ici à demi-taille (T455) ;
+    T596 : `porte` peut être une `Porte` déjà posée (un lien). `fondre` { matériau : matériau } : les verser dans un autre lot, un appel de moins ; `demi` : ses textures absentes d'ici à demi-taille (T455), ou { texture : diviseur } (T682 : 4, au quart ; 2 pour les autres) ;
     T601 : `repli` : ce que le voisin montre de son propre parent en est aussi (une église au bout de la rue) ;
     T609 : `troncs_plats` (m depuis la porte) : au-delà, les troncs sont une face au lieu d'un prisme }."""
     q, P = porte if isinstance(porte, Porte) else Porte(porte, sens), Paquet(nom); j = B.rl.jeu; V = lambda x, y: q.lieu(*j(x, y)); N = {n['nom']: n for n in P.doc['mats']}; T = {t['nom']: t for t in P.doc['tex']}
@@ -250,7 +250,7 @@ def raccorder(B, mailles, textures, mats, nom, porte, pre, sens, r):
         mailles.append(dict(nom='%s-%s' % (pre, n[2:]), mat=n, m=m))
         if all(k['nom'] != n for k in mats): mats.append(N[n])
         for t in N[n]['tex'].values():
-            if t not in la: la.add(t); textures.append(_demi(P, T[t]) if r.get('demi') else {**{k: v for k, v in T[t].items() if k != 'o'}, 'data': P.octets(T[t])})
+            if t not in la: la.add(t); textures.append(_demi(P, T[t], d.get(t, 2) if isinstance(d := r['demi'], dict) else 2) if r.get('demi') else {**{k: v for k, v in T[t].items() if k != 'o'}, 'data': P.octets(T[t])})
 
 
 def couper(mailles, y, garder, noms):

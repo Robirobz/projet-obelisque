@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 12,
+  "version": 13,
   "constructeur": "augustin",
   "releve": {
    "bbox": [
@@ -102,8 +102,8 @@
    },
    {
     "voisin": "pepiniere",
-    "version": 1,
-    "portee": 40,
+    "version": 2,
+    "portee": 30,
     "garde": true,
     "coupe": {
      "depuis": 17.5,
@@ -124,19 +124,19 @@
     ],
     "ferme": [
      [
-      -506.48,
-      916.36,
-      5.53,
-      0.45,
-      104.18
+      -508.65,
+      920.37,
+      10.2,
+      0.6,
+      123.1
      ]
     ],
     "barrieres": [
      [
-      -505.14,
-      911.07,
-      -507.81,
-      921.64
+      -503.24,
+      912.44,
+      -513.72,
+      928.52
      ]
     ]
    },
@@ -422,6 +422,13 @@
      124.46,
      516.28,
      23.5
+    ],
+    [
+     13.31,
+     436.63,
+     32.51,
+     453.63,
+     18.9
     ]
    ],
    "bordures_depuis": [
@@ -1344,10 +1351,10 @@
    ]
   }
  },
- "sha256": "22e195a8f9e9274b134f839f41081fce2bee5abf8d342939dc7098dfb476ab9b",
+ "sha256": "24ee07fca77a7c711b135076bf5a5441387a106d11706781f028469c3ed8267b",
  "annexes": {
-  "augustin-malesherbes-v3.txt": "1732b8f5607fbe149171b32e5910e9d26814dda6b51d2ae5a657caffddbc3d11",
-  "augustin-pepiniere-v1.txt": "abd0c423e8669ebc14500816997cbe2d8df52f4cebaf3a39da05b5e66c7696fe",
+  "augustin-malesherbes-v3.txt": "cb0cf5f61a233a628a4dc0328d24042a934e45da16493a79140f442b63c9e179",
+  "augustin-pepiniere-v2.txt": "11e177e66766861c9d2813f670dfc3051d965d7c48eabd0c4a20a993c2fbcf3d",
   "augustin-pepiniere-arcade-v1.txt": "8ff3031ebd8d2576c5d21280d12cac9a419336934498688ab1c9016e7a707424",
   "augustin-pepiniere-rome-v1.txt": "570c0eb54980038f51a2964211da848b2b4a537a669d214807e9bd78703ed37c"
  }

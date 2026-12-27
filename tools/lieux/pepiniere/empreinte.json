@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 8,
+  "version": 9,
   "constructeur": "pepiniere",
   "releve": {
    "bbox": [
@@ -1026,8 +1026,7 @@
    },
    {
     "voisin": "augustin",
-    "version": 1,
-    "garde": true,
+    "version": 2,
     "coupe": {
      "long": 0,
      "depuis": 0,
@@ -1079,12 +1078,45 @@
     ],
     "ferme": [
      [
-      -510.91,
-      914.69,
-      6.05,
+      -513.0,
+      917.7,
+      9.8,
       0.45,
       -55.31
      ]
+    ],
+    "zone": [
+     -120,
+     -80,
+     215,
+     200
+    ],
+    "avant": 0,
+    "sol": [
+     -16,
+     0,
+     36,
+     46
+    ],
+    "pixels": 1500,
+    "yeux": [
+     -5,
+     150,
+     12
+    ],
+    "demi": {
+     "facade": 4,
+     "facade-m": 4
+    },
+    "fondre": {
+     "z-mur-ombre": "z-mur-dos"
+    },
+    "troncs_plats": 40,
+    "fin": [
+     173.1,
+     98.5,
+     60.0,
+     34.0
     ]
    },
    {
@@ -1280,10 +1312,10 @@
    }
   ]
  },
- "sha256": "3b70aa615d652c5d9b35bd246e0c67413161a5f374610e58c9babd8467ca5167",
+ "sha256": "cfc4e42b4abb16e0876b391c55feae832df4cb4fd141825b721d69c880c2db1f",
  "annexes": {
   "pepiniere-havre-v3.txt": "e3cc9642c2139834d3575a97bc8e6418a75c7059d79e9c8ad7acce11993be921",
-  "pepiniere-augustin-v1.txt": "c23a5df89c3a9422aad0e34588ae56f2b10d8b46ebcb2a797d8f31a5791c84ea",
+  "pepiniere-augustin-v2.txt": "c6fde9b3e0d448d86cd3bda5b5bf9640cb1aa7a2b5c20b2802742a4a353fbc33",
   "pepiniere-augustin-arcade-v1.txt": "b4cc5ec7c68c1822bea4cb98d0407b51cd58727366de7f49da652ff513206aff",
   "pepiniere-augustin-rome-v1.txt": "7c409c60e67267c5899e195b9b7d8540b26aeba21537b87a788a681046202b5b"
  }
