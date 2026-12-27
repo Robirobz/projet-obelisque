@@ -7579,7 +7579,7 @@ Cause : l'essai, pas le jeu ni T611. T194 comparait « le prochain instantané r
 
 - Paquet `etoile` v4, toujours `horsJeu`. Détail, mesures et limites : `docs/lieux/etoile.md`, section T627.
 - `tools/lieux/commun/hittorff.py` (neuf) : façades et comble montés avec `facade_gare.Dessin` sur les pièces de l'atlas ; `etoile.py` : `v_marechal`, `jardin`, `_grille` propre au lieu (faces vers l'Arc), bornes à six pans. Rien de changé dans les fichiers communs.
-- Mesuré : 51 004 → 52 863 triangles au pire (plafond 53 000), 22 → 23 appels, 1 548 964 → 1 627 408 octets, textures 19,8 Mio. 76 portes-fenêtres de front percées, 137 baies de flanc et tous les étages à plat : percer aussi les étages des fronts et les flancs à 6 m donnait 57 278.
+- Mesuré : 51 004 → 52 873 triangles au pire (plafond 53 000), 22 → 23 appels, 1 548 964 → 1 627 772 octets, textures 19,8 Mio. 76 portes-fenêtres de front percées, 137 baies de flanc et tous les étages à plat : percer aussi les étages des fronts et les flancs à 6 m donnait 57 278.
 - Le paquet v3 ne se refaisait plus à l'octet sur la base (fiche de `georgev` changée par T618) ; identique avec les outils de 971fa48a.
 - Lancé : `npm run check -- --lieu etoile` (tsc, docs, lieu, zones 248/248), `t627-hotels`, `t620-etoile`, `t617-arc` (27 essais). Non lancé : vitest entier, toute suite de rendu ; six vues `lieu.mjs --vue` avant et après, en 600 × 303.
 ## T626 (27 déc. 2026) : Champs-Élysées, barrières en copies, ombres tièdes, sansPlace (elysees v7, inachevée)
