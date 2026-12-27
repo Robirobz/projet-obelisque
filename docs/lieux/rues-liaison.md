@@ -183,3 +183,9 @@ Carrefour de la rue Tronchet (27 déc. au soir) : tout est posé, `mathurins` et
 - **Sonde** (rendu logiciel, catalogue ouvert) : les quatre lieux ouverts 5,6 à 7,1 s après une pose en (0 ; 905) ; ouvert, 75 à 109 appels et 172 000 à 263 000 triangles par vue, fermé 59 à 83 et 112 000 à 189 000 ; aucune erreur de page. Marche au clavier de la rue Tronchet dans chaque rue et retour, six trajets : aucun arrêt à une barrière.
 - **Limites, à reprendre.** À l'ouverture, les façades de côté de `tronchet` (26 m, fermées par un mur) cèdent à celles du voisin, plus justes : les cinq commerces de la bouche changent d'aspect. À l'angle de cette bouche, 3 m de mur de fond nu entre le pilier et la première devanture de `vignon`. Toits en double dans les immeubles d'angle. Vus sans `tronchet` (du fond de leur rue), les deux lieux gardent des feuillages sans tronc : pas regardé. Le dernier paquet de `tronchet` (bande des devantures resserrée pour garder les jardinières) n'a pas été resondé. Temps d'image à quatre lieux : pas mesuré. Rien sur iPhone.
 - **Reste** : liens `mathurins`–`augustin` et `vignon`–`madeleine` (avec `carrefour` `["tronchet", "vignon"]` dans `madeleine`), puis retirer `horsJeu` ; serveur à redéployer (`proto` 9).
+
+## Suite après T608 (27 déc.)
+
+- **T671** : `pepiniere`, pignon aveugle au nord-est du bloc nord-ouest, vu de la cour de Rome (T606), puis les deux annexes refaites.
+- **T672** : bouche de la rue Vignon sur la rue Tronchet (T607) : mur de fond nu à l'angle, commerces et façades qui changent à l'ouverture, toits en double.
+- Restent après `malesherbes` : trois passages `pepiniere`–`augustin` (avec `carrefour` dans `augustin`), `mathurins`–`augustin`, `vignon`–`madeleine`.

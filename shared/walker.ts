@@ -3,14 +3,14 @@ import * as det from './maths';
 import { AIRES, borner, revAires } from './zones';
 import { CAR_CIRCLE_OFF, CAR_CIRCLE_R, ecartV, enHauteur, HAUT_AUTO, rayonV, type CarState } from './car';
 import { boxU, boxV, halfX, halfY, revSolides, STATICS, staticZ, turnX, turnY, WORLD, type BoxShape, type SolidShape, type StaticShape } from './world';
-import { estPente, hauteurPente, survole } from './pentes';
+import { estPente, hauteurPente, volAuDessus } from './pentes';
 import { avancerGlisse, type Glisse } from './glisse';
 
 export interface WalkerConfig { speed: number; accel: number; glisse?: Glisse | null; freine?: number }   // glisse : patins ou skis aux pieds (glisse.ts) ; freine : force du freinage de ce pas (0 à 1)
 export const DEFAULT_WALKER: WalkerConfig = { speed: 6.2, accel: 34 };
 
 /** `z` (T594) : sa hauteur ; sa présence dit qu'il monte sur les pentes (le joueur), les autres en font le tour. */
-export interface WalkerState { x: number; y: number; h: number; vx: number; vy: number; z?: number }
+export interface WalkerState { x: number; y: number; h: number; vx: number; vy: number; z?: number; /** en l'air : seul cas où les obstacles bas se survolent (T670) */ vol?: boolean }
 export const WALKER_R = 0.42;
 
 export function makeWalker(x: number, y: number, h: number): WalkerState { return { x, y, h, vx: 0, vy: 0 }; }
@@ -76,7 +76,7 @@ function pushStatics(s: WalkerState, list: readonly number[] | null): void {
   const n = list ? list.length : STATICS.length;
   for (let k = 0; k < n; k++) {
     const sh = STATICS[list ? list[k] : k];
-    if (s.z !== undefined && (estPente(sh.tag) || survole(s.z, (sh as Partial<SolidShape>).z ?? staticZ(sh)))) continue;
+    if (s.z !== undefined && (estPente(sh.tag) || s.vol === true && volAuDessus(s.z, (sh as Partial<SolidShape>).z ?? staticZ(sh)))) continue;
     // rejet rapide, sans effet sur le résultat : au-delà de cette marge, la poussée ci-dessous ne ferait rien
     if (sh.kind === 'circle') { const rr = sh.r + WALKER_R + 1e-6; if (Math.abs(s.x - sh.x) > rr || Math.abs(s.y - sh.y) > rr) continue; pushFromCircle(s, sh.x, sh.y, sh.r); }
     else if (sh.ca !== undefined) pushFromTurned(s, sh);
