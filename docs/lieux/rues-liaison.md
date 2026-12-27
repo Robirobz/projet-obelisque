@@ -48,3 +48,14 @@ Fait, sur catalogue d'essai. Format à suivre et plafonds : `moteur.md`, « Seve
 - Carrefour, dans la fiche du lieu d'où partent les portes : `"carrefour": ["vignon", "mathurins", "haussmann"]` (`tronchet`) ; aussi `madeleine` `["tronchet", "vignon"]` et `haussmann` `["augustin", "pepiniere"]`.
 - `"proto": 9` pour les quatre nouveaux lieux (serveur à redéployer à la main). `vignon` et `mathurins` : 26 appels et 20 Mio au plus.
 - Reste à vérifier avec les vrais lieux : temps d'image à quatre lieux dessinés, attente en voiture depuis la Madeleine, bornes du carrefour à `haussmann`.
+
+## Dessiner d'après photos (T584, T586, T588, T590)
+
+Les relevés T583 à T589 ont été faits **sans photo** : leurs teintes, enseignes, vitrines, façades et longueurs sont à l'estime. Depuis le 27 déc. au soir le réseau admet Panoramax et Wikimedia Commons, et Panoramax couvre les quatre rues (900 à 1 000 images par lieu, presque toutes de 2024 et 2025). Donc, dans l'ordre :
+
+1. **Photos d'abord.** `https://api.panoramax.xyz/api/search?limit=1000&bbox=…` (degrés) donne position, date, licence et adresses `sd`/`thumb` de chaque image. Convertir en repère de la place avec `projection` de `tools/map/zones.py`, choisir la plus proche de chaque façade, travailler sur des planches-contacts recadrées, hors du dépôt. Les photos servent à **regarder et mesurer** : jamais versées, jamais décalquées ni mises en texture. Commons refuse les rafales (429) : peu de requêtes, espacées. Ni visage ni plaque relevés.
+2. **Corriger le tableau** de `docs/details-<lieu>.md` : ce qui est vu prend « photo aaaa-mm », ce qui ne l'est pas reste marqué à l'estime. Un commerce changé : prendre celui de la photo la plus récente.
+3. **Dessiner tous les commerces**, puis façades et notables, puis sol, mobilier, arbres, passants et voitures garées. Chaque lieu a son propre fichier de boutiques (`tools/lieux/commun/boutiques_<lieu>.py`) : on n'édite pas à quatre les fichiers communs.
+4. Noms du jeu cherchés sur le web (aucun commerce ne doit les porter).
+
+Rangs : `malesherbes` 16, `pepiniere` 17, `mathurins` 18, `vignon` 19.

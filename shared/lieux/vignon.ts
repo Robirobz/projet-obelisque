@@ -1,7 +1,7 @@
 // Fichier généré par `python3 tools/lieux/lieu.py` depuis tools/lieux/vignon/fiche.json : ne pas modifier à la main.
 import type { ZoneCat } from '../zones';
 
-export const lieu: { rang: number; zone: ZoneCat } = { rang: 16, zone: {
+export const lieu: { rang: number; zone: ZoneCat } = { rang: 19, zone: {
   nom: "vignon",
   version: 1,
   octetsMax: 2097152,
