@@ -100,7 +100,7 @@ export const CAR_SPAWNS: [number, number, number, number][] = [
   [51.2, 58, Math.PI / 2, 0x8e6fc9],
   [-51.2, -34, -Math.PI / 2, 0x3fb3a6],
   [31, -35, Math.PI / 2, 0x1230a8],
-  [18.5, -36, Math.PI / 2, 0x0f9c50],
+  [18.5, -36, Math.PI / 2, 0x0b3fd0],
 ];
 /** T433 — où étaient les voitures jusqu'au 26 déc. : un serveur pas encore redéployé les annonce encore là (rangs 0, 6 et 7 l'une
  *  derrière l'autre), et le mobilier est tiré autour d'elles (DEGAGES, world.ts). */
