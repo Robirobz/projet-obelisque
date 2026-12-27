@@ -7698,3 +7698,13 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - Essais écartés : `zone` à 70 m avec `pixels` 700, 60 046 triangles au pire (plafond 60 000) ; quatre potelets ôtés par `retirer`, 12 cases d'arrêt sans dessin.
 - Essai : `t606-cour-de-rome.test.mjs`, un cas de plus : l'aire de façade peinte tournée vers la cour sur ces 22,7 m dépasse la moitié de celle que `havre` y dessine porte fermée, `havre` montré n'y garde rien de son paquet et garde la maison suivante entière, et sa vue lointaine porte cette façade porte fermée.
 - Non corrigé : raccord de la pointe entre la rue de Rome et la rue Saint-Lazare (`docs/lieux/pepiniere.md`, « T671 »).
+
+## T675 : `pepiniere` et `havre`, la pointe de l'îlot entre la rue de Rome et la rue Saint-Lazare (27 déc.)
+
+- Cause : un immeuble du relevé dessiné par les deux paquets, sa face ouest coupée vers y 1084 par le partage du carrefour (`oter` des deux fiches) ; l'angle sud arrondi sans façade montrait le noyau de l'immeuble (`pepiniere-volumes`, deux faces de 3,4 et 2,5 m, 22,7 m de haut). Trouvé en dessinant le plan des triangles debout des deux paquets, gardés et coupés.
+- `pepiniere` v7 : `style.pans` + [-212.5, 1070.3, -210.9, 1065.1] (pan coupé de 5,44 m), sixième contour `oter` [[-215.2, 1086.62], [-213.67, 1069.94], [-203.91, 1070.83], [-205.44, 1087.52]]. `havre` v16 : sixième contour `oter` remplacé par trois (le même moins cette maison). Aucun outil commun ni moteur touché.
+- Ordre : `havre-v13.txt` de l'historique (`be5fd2df`) copié sous le nom v16, `lieu.py pepiniere`, `lieu.py havre --annexes`, `lieu.py pepiniere` (1 min 6 s la construction entière).
+- Mesures : `pepiniere` 1 600 592 octets, 51 472 triangles au pire, 30 appels, annexe 93 060 octets et 0,42 Mio ; `havre` 1 986 264 octets, 59 760 triangles au pire, 40 appels, annexe 98 536 octets et 0,54 Mio.
+- Essai : `t606-cour-de-rome.test.mjs`, cas T675 (aire de la face et du comble mesurée sur le paquet entier de `havre` : 681,33 m² de mur) ; sur les paquets d'avant il échoue (`havre` à portée n'en gardait que 378,46 m²).
+- Écarté : donner la face à `pepiniere` (plus belle, en relief) : la vue lointaine de `havre` ne voit pas la pointe depuis la cour de Rome et n'emporte pas les devantures ; `havre` n'a pas les triangles.
+- Non corrigé : `havre` seul, porte fermée, vu de la cour : le pan manque à sa vue lointaine, un triangle flotte (`docs/lieux/pepiniere.md`, « T675 »).

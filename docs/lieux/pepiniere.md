@@ -100,3 +100,20 @@ Détail et limites : `docs/details-pepiniere.md`, « T605 ». Noms de T604, hach
 - Le rez-de-chaussée du nouveau front n'a pas de commerce (le relevé n'en donne pas de ce côté).
 
 **Non vérifié** : nuit, temps d'image, iPhone, porte passée en voiture ; aucune suite de rendu ni vitest entier.
+
+## T675 (27 déc. 2026) : la pointe entre la rue de Rome et la rue Saint-Lazare, paquet v7
+
+**Ce qu'étaient les deux défauts.** Un seul immeuble du relevé (7 niveaux), dessiné par les deux paquets. Sa face ouest (29,6 m, de (-215,2 ; 1099,8) à (-212,5 ; 1070,3)) était coupée vers y 1084 par le partage du carrefour : moitié nord à `havre` (à plat, comble sans lucarnes), moitié sud à nous (relief, lucarnes, une devanture à cheval sur la coupe). La bande nue de l'angle sud et la « bande beige sans fenêtres » vue au retour vers la gare sont la même chose : l'angle arrondi du relevé (six points sur 7 m), que le brouillon laisse sans façade ; on y voyait le noyau plein de l'immeuble (`volumes`, 22,7 m), 70 cm en retrait, et au-dessus le pignon sud de la maison de la face ouest.
+
+**Fait.**
+- **La face ouest et son comble sont à `havre`, dans tous les états** (porte fermée : sa vue lointaine, tirée de son paquet ; ouverte : son paquet). Choisi plutôt que l'inverse parce que la face donne sur la cour de Rome, qui est son sol, et que sa vue lointaine de nous ne voit pas ce côté (plus bas). `annexes[havre].oter`, sixième contour : la moitié sud de notre maison, de 1,2 m devant la face à 8,6 m derrière, jusqu'à 25 cm au sud de son pignon (pignon et comble compris). Notre devanture de la face ouest part avec.
+- **Angle sud : un pan coupé**, `style.pans`, de (-212,5 ; 1070,3) à (-210,9 ; 1065,1), 5,44 m : la corde de l'arrondi du relevé (qui s'en écarte de 0,17 m au plus), du bout de la face ouest au début de notre front de la rue de Rome. Façade en relief à la hauteur de l'immeuble, deux travées, balcons, lucarne, une devanture ; son comble rejoint celui de la rue de Rome. Aucune photo regardée ne montre cet angle : ordonnance à l'estime.
+- Chez `havre` : `havre.md`, « T675 ».
+
+**Mesuré** (`node test/lieu.mjs pepiniere`, v7) : OK. 1 600 592 octets (1 599 764 en v6), 51 472 triangles au pire (51 597), 30 appels. Bout fermé : 1 869 triangles (1 679). Annexe `pepiniere-havre-v3` : 93 060 octets (93 184), 0,42 Mio, 2 799 triangles ; il reste aux trois annexes vers `augustin` 306 940 octets et 3,58 Mio. Dix-neuf vues, porte fermée puis ouverte, des deux côtés (les douze poses de T671 et sept nouvelles, de près) : 0 erreur de page, 77 appels et 154 741 triangles au plus (rendu logiciel).
+
+**Regardé.** Porte ouverte, du retour vers la gare, de la rue de Rome et de la cour : une seule ordonnance et un seul comble sur toute la face, l'angle sud a ses fenêtres. Le pan (relief, lucarnes) touche la face de `havre` (à plat, sans lucarnes) à 12° près : le changement de dessin se lit comme deux maisons, à l'angle et non plus au milieu d'une face. Porte fermée de notre côté (64 m) : face entière.
+
+**Reste, non corrigé : `havre` seul, porte fermée, vu de la cour de Rome** (pose (-272 ; 1143), à 62 m de la porte). Avant : la moitié sud de la face manquait, un pignon, un pilier et un triangle flottaient. Après : la face est entière, mais il flotte encore, à droite de la pointe, un triangle de noyau d'un îlot de la rue de Rome et, sous la corniche du pan, des dessous de balcon (10 m² en huit triangles) : le pan lui-même n'y est pas. Cause : la vue lointaine de `havre` ne garde que ce que voient ses yeux (`yeux` [40, 110, 60], tournés vers un point à 40 m derrière la porte) ; la cour de Rome est à côté de la porte et la pointe 32 m en deçà de son plan, donc hors de leur champ. À faire : un champ de fiche qui garde les triangles du voisin pris dans des contours, quoi qu'en voient les yeux (`voisin.au_loin`, outil commun), avec les triangles que `havre` n'a pas (240 de libres).
+
+**Non vérifié** : nuit, temps d'image, iPhone, porte passée en voiture ; aucune suite de rendu ni vitest entier.

@@ -167,3 +167,7 @@ Photos : Panoramax, surtout les prises de la Ville de Paris de juin 2024 à aoû
 Quatre images Panoramax de 2025-07 (licence etalab-2.0), prises du carrefour et de l'embouchure de la rue du Rocher, regardées et non versées.
 - **Bout nord-est de l'îlot entre la rue de la Pépinière et la rue du Rocher** : immeuble de pierre à angle arrondi, rez-de-chaussée et entresol vitrés (café de chaîne, emblème rond vert, stores rayés, terrasse close), étages à balcons filants sur deux niveaux, comble d'ardoise à lucarnes. Déjà dessiné avec son café.
 - **Îlot au nord de la rue du Rocher** : bout étroit sur la cour, sous échafaudage et bâche blanche en 2025-07 ; son front sur la rue de Rome, face à la gare, n'est vu de face sur aucune de ces images : hauteur, ordonnance et rez-de-chaussée du front dessiné en T671 sont à l'estime [E], sans commerce.
+
+## T675 (27 déc. 2026) : l'angle sud de la pointe entre la rue de Rome et la rue Saint-Lazare
+
+Relevé : un seul immeuble de 7 niveaux, angle sud-ouest arrondi (six points sur 7 m, de (-212,5 ; 1070,3) à (-208,4 ; 1064,2)). Les quatre images de T671 regardent ailleurs (îlots à l'ouest du carrefour) : rien ne montre cet angle ni la face ouest. Le pan coupé de 5,44 m, ses deux travées, ses balcons et sa devanture sont à l'estime [E].

@@ -79,9 +79,9 @@ it('catalogue : le lien passe la règle des chaînes, et pas s\'il est reculé d
 
 // T671 : l'îlot au nord de la rue du Rocher, vu de la cour. `pepiniere` n'y dessinait que son bout de 8 m et un pignon nu ; `havre` y gardait
 // les deux tiers d'une maison. Repère du front sur la rue de Rome : origine à l'angle, `s` le long du front, `d` vers la cour.
-const ANGLE = [-315.7, 1098.6], FRONT = [-0.709, 0.705], MAISON = 22.7;
+const ANGLE_ROCHER = [-315.7, 1098.6], FRONT_ROCHER = [-0.709, 0.705], MAISON = 22.7;
 /** Triangles debout d'un paquet : [s, d, bas, haut, aire, vers la cour (-1 à 1), matériau, maillage], au centre du triangle. */
-function debout(paquet) {
+function debout(paquet, ANGLE = ANGLE_ROCHER, FRONT = FRONT_ROCHER, pente = 0.05) {
   const r = [];
   for (const m of paquet.mailles) {
     if (m.modele || !m.att.position) continue;
@@ -90,7 +90,7 @@ function debout(paquet) {
       const [a, b, c] = [0, 1, 2].map(j => { const i = m.idx[k + j]; return [p[i * 3], -p[i * 3 + 2], p[i * 3 + 1]]; });
       const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
       const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...n);
-      if (l < 1e-6 || Math.abs(n[2]) > 0.05 * l) continue;
+      if (l < 1e-6 || Math.abs(n[2]) > pente * l) continue;
       const x = (a[0] + b[0] + c[0]) / 3 - ANGLE[0], y = (a[1] + b[1] + c[1]) / 3 - ANGLE[1];
       r.push([x * FRONT[0] + y * FRONT[1], x * FRONT[1] - y * FRONT[0], Math.min(a[2], b[2], c[2]), Math.max(a[2], b[2], c[2]), l / 2, (n[0] * FRONT[1] - n[1] * FRONT[0]) / l, m.mat, m.nom]);
     }
@@ -99,7 +99,7 @@ function debout(paquet) {
 }
 const somme = L => L.reduce((n, t) => n + t[4], 0);
 /** Aire de façade peinte tournée vers la cour, entre `s0` et `s1` du front (murs et fonds de baies, à 1,2 m du plan) ; `loin` : celle de la vue lointaine, sinon celle du lieu. */
-const facade = (paquet, s0, s1, loin = false) => somme(debout(paquet).filter(t => t[6].startsWith('z-mur') && t[7].startsWith('loin-') === loin && t[0] > s0 && t[0] < s1 && Math.abs(t[1]) < 1.2 && t[5] > 0.9));
+const facade = (paquet, s0, s1, loin = false, angle = ANGLE_ROCHER, front = FRONT_ROCHER) => somme(debout(paquet, angle, front).filter(t => t[6].startsWith('z-mur') && t[7].startsWith('loin-') === loin && t[0] > s0 && t[0] < s1 && Math.abs(t[1]) < 1.2 && t[5] > 0.9));
 
 it('T671 : vu de la cour, l\'îlot au nord de la rue du Rocher a une façade, vue lointaine comprise, et `havre` n\'y laisse pas une maison coupée', () => {
   // la mesure vient de la scène : la même maison telle que `havre` la dessine porte fermée (son paquet entier)
@@ -113,4 +113,29 @@ it('T671 : vu de la cour, l\'îlot au nord de la rue du Rocher a une façade, vu
   expect(facade(H.paquet, MAISON, 2 * MAISON)).toBeGreaterThan(150);
   // porte fermée, la vue lointaine de `havre` porte cette façade (son pignon entre deux maisons y flottait seul)
   expect(facade(H.paquet, 0, MAISON, true)).toBeGreaterThan(0.5 * temoin);
+});
+
+// T675 : la pointe de l'îlot entre la rue de Rome et la rue Saint-Lazare. Sa face ouest (29,6 m, de l'angle nord à l'angle sud du relevé) était
+// dessinée par moitiés, le comble changeant de dessin au milieu ; l'angle sud n'avait pas de façade (le noyau nu de l'immeuble, 3 m de large).
+const NORD = [-215.2, 1099.8], SUD = [-212.5, 1070.3], ROME = [-210.9, 1065.1];
+const vers = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [[(b[0] - a[0]) / l, (b[1] - a[1]) / l], l]; };
+/** Aire de ce qu'un paquet dessine lui-même (hors vue lointaine) au-dessus de 22 m dans la maison de la face ouest : comble, lucarnes, souches. */
+const comble = (paquet, face, long) => somme(debout(paquet, NORD, face, 2).filter(t => !t[7].startsWith('loin-') && t[2] >= 22 && t[0] > 0 && t[0] < long - 0.5 && t[1] > -8.6 && t[1] < 1.2));
+
+it('T675 : la face ouest de la pointe et son comble sont à `havre` seul, porte fermée comme ouverte, et l\'angle sud a une façade', () => {
+  const [face, long] = vers(NORD, SUD), [pan, large] = vers(SUD, ROME);
+  // la mesure vient de la scène : la face et son comble tels que `havre` les dessine seul, son paquet entier
+  const temoin = facade(HE, 0, long, false, NORD, face), toit = comble(HE, face, long);
+  expect(temoin).toBeGreaterThan(400);
+  expect(toit).toBeGreaterThan(100);
+  // `havre` à portée de la porte ou montré avec nous : il garde toute la face et tout le comble (il en cachait la moitié sud)
+  expect(facade(H.paquet, 0, long, false, NORD, face)).toBeCloseTo(temoin, 3);
+  expect(comble(H.paquet, face, long)).toBeCloseTo(toit, 3);
+  // nous : plus rien de cette maison, ni mur ni comble (nous en gardions la moitié sud, en relief et à lucarnes)
+  expect(facade(P.paquet, 0, long, false, NORD, face)).toBe(0);
+  expect(comble(P.paquet, face, long)).toBe(0);
+  // porte fermée de notre côté, la vue lointaine de `havre` porte la face entière
+  expect(facade(P.paquet, 0, long, true, NORD, face)).toBeGreaterThan(0.98 * temoin);
+  // l'angle sud : un pan coupé percé de baies entre la face ouest et le front de la rue de Rome, plus de la moitié de l'aire d'un mur plein
+  expect(facade(P.paquet, 0, large, false, SUD, pan)).toBeGreaterThan(0.5 * temoin * large / long);
 });

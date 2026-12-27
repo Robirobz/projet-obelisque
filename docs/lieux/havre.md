@@ -145,3 +145,11 @@ Paquet v15 et annexe `havre-pepiniere-v2`, découpés du paquet v13 entier (aucu
 - **Vue lointaine, porte fermée** : `zone` élargie de 20 à 70 m à droite de l'axe, pour prendre le bout de l'îlot et son front ; `pixels` 700 à 1000 pour tenir le plafond. Le faux front de gare de `pepiniere` n'y est plus (son bout fermé).
 - **Mesuré** (`node test/lieu.mjs havre`) : OK ; 59 735 triangles au pire sur 60 000 (59 382 en v14), 40 appels sur 40, 1 986 296 octets ; annexe 99 708 octets (94 752), 0,55 Mio, 2 422 triangles (2 065).
 - **Limites** : 265 triangles de libres, aucun appel. Les quatre potelets de l'embouchure de la rue de Rome restent : ôtés (`retirer`), le contrôle trouve 12 cases d'arrêt sans dessin. Pointe de l'îlot entre la rue de Rome et la rue Saint-Lazare : raccord visible, décrit dans `pepiniere.md`.
+
+## T675, la pointe entre la rue de Rome et la rue Saint-Lazare (27 déc.)
+
+Paquet v16 et annexe `havre-pepiniere-v3`, découpés du paquet v13 entier (aucun relevé, comme en T671).
+
+- **La face ouest de la pointe (29,6 m) et son comble restent à ce paquet, porte fermée comme ouverte** : la découpe en cachait la moitié sud à l'ouverture, où `pepiniere` dessinait la sienne (relief et lucarnes : le comble changeait au milieu de la face). `annexes[pepiniere].oter` : le sixième contour (tout ce qui est au sud du bord nord de la rue de Rome) est remplacé par trois, qui laissent la maison : à l'ouest de 1,2 m devant la face, à l'est de 8,6 m derrière, et entre les deux au sud d'une ligne 25 cm après son pignon sud. `pepiniere` ôte sa moitié et dessine l'angle sud en pan coupé (`pepiniere.md`, « T675 »).
+- **Mesuré** (`node test/lieu.mjs havre`) : OK ; 59 760 triangles au pire sur 60 000 (59 735 en v15), 40 appels sur 40, 1 986 264 octets ; bout fermé 2 717 triangles ; annexe 98 536 octets (99 708), 0,54 Mio, 2 421 triangles.
+- **Limites** : 240 triangles de libres, aucun appel. Porte fermée et `pepiniere` à portée, vu de la cour de Rome : l'angle sud de la pointe (le pan de `pepiniere`) manque à la vue lointaine et un triangle flotte à sa droite ; cause et piste dans `pepiniere.md`, « T675 ».
