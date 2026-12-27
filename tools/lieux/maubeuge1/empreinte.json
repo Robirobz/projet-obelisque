@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 2,
+  "version": 3,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -546,8 +546,1204 @@
      0.0
     ]
    ],
-   "fronts_par_immeuble": true
+   "fronts_par_immeuble": true,
+   "boutiques": {
+    "lettrine": {
+     "metier": "cafe",
+     "rang": "E",
+     "c": [
+      26,
+      26,
+      28
+     ],
+     "nom": "Café Lettrine",
+     "fond": [
+      156,
+      184,
+      158
+     ],
+     "lettres": [
+      26,
+      36,
+      30
+     ],
+     "genre": "main"
+    },
+    "croisette": {
+     "metier": "bazar",
+     "rang": "E",
+     "c": [
+      238,
+      238,
+      234
+     ],
+     "nom": "Croisette Ville",
+     "fond": [
+      244,
+      244,
+      240
+     ],
+     "lettres": [
+      0,
+      128,
+      72
+     ],
+     "cadre": [
+      60,
+      62,
+      66
+     ],
+     "graisse": 0.2
+    },
+    "azurine": {
+     "metier": "tables",
+     "rang": "T",
+     "c": [
+      28,
+      62,
+      110
+     ],
+     "nom": "L'Assiette Azurine",
+     "lettres": [
+      240,
+      236,
+      222
+     ],
+     "genre": "plume"
+    },
+    "agneau": {
+     "metier": "tables",
+     "rang": "E",
+     "c": [
+      92,
+      40,
+      34
+     ],
+     "nom": "L'Agneau Rêveur",
+     "lettres": [
+      240,
+      222,
+      180
+     ],
+     "genre": "main",
+     "rang0": 1
+    },
+    "velours": {
+     "metier": "beaute",
+     "rang": "T",
+     "c": [
+      236,
+      234,
+      230
+     ],
+     "nom": "La Pause Velours",
+     "fond": [
+      244,
+      244,
+      240
+     ],
+     "lettres": [
+      200,
+      40,
+      96
+     ],
+     "cadre": [
+      70,
+      70,
+      74
+     ]
+    },
+    "coude": {
+     "metier": "bain",
+     "rang": "T",
+     "c": [
+      34,
+      60,
+      92
+     ],
+     "nom": "Le Coude de Cuivre",
+     "lettres": [
+      226,
+      150,
+      90
+     ]
+    },
+    "parterre": {
+     "metier": "savon",
+     "rang": "E",
+     "c": [
+      22,
+      34,
+      72
+     ],
+     "nom": "Le Parterre d'Églantine",
+     "lettres": [
+      244,
+      240,
+      230
+     ],
+     "genre": "main"
+    },
+    "hublot": {
+     "metier": "rideaux",
+     "rang": "T",
+     "c": [
+      36,
+      110,
+      170
+     ],
+     "nom": "Laverie du Hublot Joyeux",
+     "fond": [
+      238,
+      244,
+      246
+     ],
+     "lettres": [
+      24,
+      96,
+      160
+     ]
+    },
+    "bigoudi": {
+     "metier": "coiffure",
+     "rang": "T",
+     "c": [
+      30,
+      30,
+      34
+     ],
+     "nom": "Le Bigoudi Siffleur",
+     "lettres": [
+      244,
+      244,
+      240
+     ],
+     "genre": "plume"
+    },
+    "donjon": {
+     "metier": "banque",
+     "rang": "T",
+     "c": [
+      150,
+      24,
+      36
+     ],
+     "nom": "Donjon Immo",
+     "lettres": [
+      244,
+      244,
+      240
+     ],
+     "graisse": 0.2
+    },
+    "herbier": {
+     "metier": "the",
+     "rang": "T",
+     "c": [
+      36,
+      84,
+      52
+     ],
+     "nom": "L'Herbier Somnolent",
+     "lettres": [
+      220,
+      232,
+      180
+     ],
+     "genre": "main"
+    },
+    "tonnelet": {
+     "metier": "the",
+     "rang": "E",
+     "c": [
+      96,
+      24,
+      36
+     ],
+     "nom": "Le Tonnelet Volant",
+     "lettres": [
+      232,
+      200,
+      130
+     ],
+     "rang0": 1
+    },
+    "lorgnon": {
+     "metier": "optique",
+     "rang": "T",
+     "c": [
+      40,
+      44,
+      52
+     ],
+     "nom": "Lorgnon & Compagnie",
+     "lettres": [
+      236,
+      226,
+      200
+     ],
+     "drapeau": "dr-besicles"
+    },
+    "serrurerie": {
+     "metier": "couteaux",
+     "rang": "T",
+     "c": [
+      150,
+      30,
+      30
+     ],
+     "nom": "SERRURERIE",
+     "lettres": [
+      244,
+      244,
+      240
+     ]
+    },
+    "jatte": {
+     "metier": "tables",
+     "rang": "T",
+     "c": [
+      40,
+      70,
+      60
+     ],
+     "nom": "La Jatte Ébréchée",
+     "lettres": [
+      240,
+      232,
+      206
+     ]
+    },
+    "ficelle": {
+     "metier": "hotel",
+     "rang": "E",
+     "c": [
+      204,
+      188,
+      158
+     ],
+     "nom": "Hôtel Ficelle",
+     "fond": [
+      222,
+      208,
+      180
+     ],
+     "lettres": [
+      60,
+      44,
+      36
+     ],
+     "cadre": [
+      70,
+      56,
+      46
+     ]
+    },
+    "origan": {
+     "metier": "grill",
+     "rang": "T",
+     "c": [
+      58,
+      92,
+      48
+     ],
+     "nom": "L'Origan Vagabond",
+     "lettres": [
+      240,
+      232,
+      200
+     ],
+     "genre": "main"
+    },
+    "vernis": {
+     "metier": "savon",
+     "rang": "T",
+     "c": [
+      24,
+      24,
+      26
+     ],
+     "nom": "Vernis Sieste",
+     "lettres": [
+      226,
+      196,
+      128
+     ]
+    },
+    "sourcil": {
+     "metier": "beaute",
+     "rang": "T",
+     "c": [
+      34,
+      30,
+      32
+     ],
+     "nom": "Le Sourcil Circonflexe",
+     "lettres": [
+      244,
+      244,
+      240
+     ],
+     "rang0": 1
+    },
+    "zinc": {
+     "metier": "cafe",
+     "rang": "E",
+     "c": [
+      60,
+      40,
+      30
+     ],
+     "nom": "LE ZINC À RAYURES",
+     "store": [
+      190,
+      40,
+      36
+     ],
+     "lettres": [
+      244,
+      244,
+      240
+     ]
+    },
+    "gamelle": {
+     "metier": "beignets",
+     "rang": "T",
+     "c": [
+      226,
+      170,
+      40
+     ],
+     "nom": "La Gamelle Cabossée",
+     "fond": [
+      236,
+      186,
+      60
+     ],
+     "lettres": [
+      40,
+      30,
+      24
+     ]
+    },
+    "lanterne": {
+     "metier": "beaute",
+     "rang": "T",
+     "c": [
+      214,
+      198,
+      168
+     ],
+     "nom": "La Lanterne de Samarcande",
+     "fond": [
+      226,
+      212,
+      184
+     ],
+     "lettres": [
+      110,
+      60,
+      40
+     ],
+     "genre": "plume",
+     "cadre": [
+      90,
+      64,
+      48
+     ]
+    },
+    "assise": {
+     "metier": "meubles",
+     "rang": "E",
+     "c": [
+      40,
+      60,
+      84
+     ],
+     "nom": "L'Assise Droite",
+     "lettres": [
+      244,
+      244,
+      240
+     ]
+    },
+    "combine": {
+     "metier": "telephones",
+     "rang": "T",
+     "c": [
+      20,
+      20,
+      22
+     ],
+     "nom": "Le Combiné Pressé",
+     "lettres": [
+      120,
+      220,
+      240
+     ]
+    },
+    "agence": {
+     "metier": "banque",
+     "rang": "T",
+     "c": [
+      30,
+      60,
+      110
+     ],
+     "nom": "AGENCE",
+     "lettres": [
+      244,
+      244,
+      240
+     ],
+     "rang0": 1
+    },
+    "pressing": {
+     "metier": "rideaux",
+     "rang": "T",
+     "c": [
+      236,
+      238,
+      240
+     ],
+     "nom": "PRESSING",
+     "fond": [
+      244,
+      244,
+      240
+     ],
+     "lettres": [
+      30,
+      90,
+      170
+     ],
+     "cadre": [
+      60,
+      70,
+      90
+     ]
+    },
+    "radis": {
+     "metier": "the",
+     "rang": "T",
+     "c": [
+      60,
+      120,
+      50
+     ],
+     "nom": "Le Radis Ravi",
+     "lettres": [
+      250,
+      244,
+      224
+     ],
+     "genre": "main",
+     "rang0": 1
+    },
+    "marquepage": {
+     "metier": "culture",
+     "rang": "E",
+     "c": [
+      120,
+      40,
+      40
+     ],
+     "nom": "Le Marque-Page Égaré",
+     "lettres": [
+      240,
+      226,
+      190
+     ],
+     "genre": "plume"
+    },
+    "valise": {
+     "metier": "image",
+     "rang": "T",
+     "c": [
+      232,
+      120,
+      30
+     ],
+     "nom": "La Valise Bouclée",
+     "lettres": [
+      244,
+      244,
+      240
+     ]
+    },
+    "colombage": {
+     "metier": "banque",
+     "rang": "T",
+     "c": [
+      60,
+      64,
+      70
+     ],
+     "nom": "Pierre & Colombage",
+     "lettres": [
+      236,
+      236,
+      230
+     ]
+    },
+    "lison": {
+     "metier": "beaute",
+     "rang": "T",
+     "c": [
+      170,
+      60,
+      110
+     ],
+     "nom": "Le Miroir de Lison",
+     "lettres": [
+      244,
+      244,
+      240
+     ],
+     "genre": "plume"
+    },
+    "talon": {
+     "metier": "bottines",
+     "rang": "T",
+     "c": [
+      70,
+      44,
+      30
+     ],
+     "nom": "Le Talon Sifflotant",
+     "lettres": [
+      236,
+      200,
+      120
+     ]
+    },
+    "accordez": {
+     "metier": "mode",
+     "rang": "T",
+     "c": [
+      24,
+      30,
+      60
+     ],
+     "nom": "Accordez vos Goûts",
+     "lettres": [
+      240,
+      238,
+      230
+     ]
+    },
+    "tympan": {
+     "metier": "optique",
+     "rang": "T",
+     "c": [
+      238,
+      238,
+      236
+     ],
+     "nom": "Le Tympan Gai",
+     "fond": [
+      244,
+      244,
+      240
+     ],
+     "lettres": [
+      200,
+      30,
+      40
+     ],
+     "cadre": [
+      70,
+      70,
+      74
+     ],
+     "rang0": 1
+    },
+    "epoque": {
+     "metier": "banque",
+     "rang": "T",
+     "c": [
+      30,
+      30,
+      30
+     ],
+     "nom": "Époque 22",
+     "lettres": [
+      230,
+      190,
+      90
+     ],
+     "graisse": 0.2
+    },
+    "porche": {
+     "metier": "banque",
+     "rang": "T",
+     "c": [
+      0,
+      60,
+      120
+     ],
+     "nom": "Porche & Tilleul",
+     "lettres": [
+      244,
+      244,
+      240
+     ],
+     "rang0": 1
+    },
+    "panier": {
+     "metier": "the",
+     "rang": "E",
+     "c": [
+      120,
+      150,
+      60
+     ],
+     "nom": "Le Panier Moussu",
+     "lettres": [
+      244,
+      244,
+      240
+     ],
+     "genre": "main"
+    },
+    "girouette": {
+     "metier": "banque",
+     "rang": "T",
+     "c": [
+      150,
+      30,
+      40
+     ],
+     "nom": "Logis Girouette",
+     "lettres": [
+      244,
+      244,
+      240
+     ]
+    },
+    "moustache": {
+     "metier": "bebe",
+     "rang": "T",
+     "c": [
+      22,
+      22,
+      24
+     ],
+     "nom": "La Moustache Gourmande",
+     "lettres": [
+      240,
+      200,
+      80
+     ]
+    },
+    "puce": {
+     "metier": "telephones",
+     "rang": "T",
+     "c": [
+      34,
+      36,
+      44
+     ],
+     "nom": "La Puce Rafistolée",
+     "lettres": [
+      90,
+      220,
+      120
+     ],
+     "rang0": 1
+    },
+    "pois": {
+     "metier": "mode",
+     "rang": "T",
+     "c": [
+      220,
+      60,
+      90
+     ],
+     "nom": "Pois & Rayures",
+     "lettres": [
+      244,
+      244,
+      240
+     ],
+     "rang0": 1
+    },
+    "saute": {
+     "metier": "homme",
+     "rang": "T",
+     "c": [
+      30,
+      50,
+      40
+     ],
+     "nom": "Saute-Ruisseau",
+     "lettres": [
+      240,
+      230,
+      200
+     ]
+    },
+    "dragee": {
+     "metier": "chocolat",
+     "rang": "T",
+     "c": [
+      150,
+      190,
+      200
+     ],
+     "nom": "La Dragée Bergamote",
+     "fond": [
+      230,
+      240,
+      240
+     ],
+     "lettres": [
+      150,
+      90,
+      40
+     ],
+     "genre": "plume",
+     "cadre": [
+      80,
+      110,
+      120
+     ]
+    },
+    "opticien": {
+     "metier": "optique",
+     "rang": "T",
+     "c": [
+      40,
+      90,
+      90
+     ],
+     "nom": "OPTICIEN",
+     "lettres": [
+      244,
+      244,
+      240
+     ]
+    },
+    "rocher": {
+     "metier": "cafe",
+     "rang": "E",
+     "c": [
+      84,
+      56,
+      38
+     ],
+     "nom": "Le Rocher Princier",
+     "fond": [
+      214,
+      160,
+      50
+     ],
+     "lettres": [
+      120,
+      50,
+      30
+     ],
+     "rang0": 1
+    },
+    "serrurier": {
+     "metier": "couteaux",
+     "rang": "T",
+     "c": [
+      40,
+      40,
+      44
+     ],
+     "nom": "SERRURIER",
+     "lettres": [
+      240,
+      200,
+      60
+     ],
+     "rang0": 1
+    }
+   },
+   "commerces": [
+    [
+     [
+      -38.62,
+      70.84
+     ],
+     10.8,
+     "lettrine"
+    ],
+    [
+     [
+      -13.14,
+      73.51
+     ],
+     9.5,
+     "croisette"
+    ],
+    [
+     [
+      -18.74,
+      143.52
+     ],
+     6.0,
+     "pharmacie"
+    ],
+    [
+     [
+      -18.69,
+      136.42
+     ],
+     6.6,
+     "azurine"
+    ],
+    [
+     [
+      -18.62,
+      128.02
+     ],
+     7.2,
+     "agneau"
+    ],
+    [
+     [
+      -18.54,
+      116.82
+     ],
+     6.2,
+     "velours"
+    ],
+    [
+     [
+      -34.5,
+      125.42
+     ],
+     5.0,
+     "coude"
+    ],
+    [
+     [
+      -34.53,
+      131.72
+     ],
+     6.4,
+     "parterre"
+    ],
+    [
+     [
+      -36.02,
+      159.01
+     ],
+     6.7,
+     "hublot"
+    ],
+    [
+     [
+      -34.76,
+      174.87
+     ],
+     6.8,
+     "bigoudi"
+    ],
+    [
+     [
+      -34.78,
+      184.57
+     ],
+     6.6,
+     "donjon"
+    ],
+    [
+     [
+      -34.8,
+      194.07
+     ],
+     6.0,
+     "herbier"
+    ],
+    [
+     [
+      -17.29,
+      161.3
+     ],
+     6.2,
+     "tonnelet"
+    ],
+    [
+     [
+      -9.21,
+      173.29
+     ],
+     7.6,
+     "lorgnon"
+    ],
+    [
+     [
+      -13.95,
+      167.49
+     ],
+     5.0,
+     "serrurerie"
+    ],
+    [
+     [
+      -16.51,
+      186.85
+     ],
+     4.2,
+     "jatte"
+    ],
+    [
+     [
+      -18.81,
+      195.69
+     ],
+     9.0,
+     "ficelle"
+    ],
+    [
+     [
+      -18.85,
+      205.59
+     ],
+     6.4,
+     "origan"
+    ],
+    [
+     [
+      -18.88,
+      213.79
+     ],
+     6.0,
+     "vernis"
+    ],
+    [
+     [
+      -18.9,
+      220.59
+     ],
+     4.8,
+     "sourcil"
+    ],
+    [
+     [
+      -18.92,
+      226.79
+     ],
+     6.0,
+     "zinc"
+    ],
+    [
+     [
+      -18.95,
+      233.19
+     ],
+     5.2,
+     "gamelle"
+    ],
+    [
+     [
+      -18.97,
+      240.39
+     ],
+     6.8,
+     "lanterne"
+    ],
+    [
+     [
+      -19.04,
+      258.09
+     ],
+     7.0,
+     "assise"
+    ],
+    [
+     [
+      -19.07,
+      265.29
+     ],
+     5.4,
+     "combine"
+    ],
+    [
+     [
+      -19.09,
+      271.69
+     ],
+     5.0,
+     "agence"
+    ],
+    [
+     [
+      -19.11,
+      276.99
+     ],
+     4.4,
+     "pressing"
+    ],
+    [
+     [
+      -19.13,
+      282.19
+     ],
+     4.8,
+     "radis"
+    ],
+    [
+     [
+      -19.16,
+      288.99
+     ],
+     6.4,
+     "marquepage"
+    ],
+    [
+     [
+      -19.38,
+      307.81
+     ],
+     7.0,
+     "valise"
+    ],
+    [
+     [
+      -19.46,
+      322.31
+     ],
+     6.0,
+     "colombage"
+    ],
+    [
+     [
+      -19.51,
+      330.61
+     ],
+     5.8,
+     "lison"
+    ],
+    [
+     [
+      -19.55,
+      337.21
+     ],
+     4.6,
+     "talon"
+    ],
+    [
+     [
+      -19.58,
+      342.81
+     ],
+     5.4,
+     "accordez"
+    ],
+    [
+     [
+      -34.94,
+      226.47
+     ],
+     7.0,
+     "tympan"
+    ],
+    [
+     [
+      -38.27,
+      248.98
+     ],
+     7.6,
+     "epoque"
+    ],
+    [
+     [
+      -44.46,
+      255.64
+     ],
+     7.0,
+     "porche"
+    ],
+    [
+     [
+      -44.04,
+      285.36
+     ],
+     9.0,
+     "panier"
+    ],
+    [
+     [
+      -35.39,
+      298.2
+     ],
+     6.2,
+     "girouette"
+    ],
+    [
+     [
+      -35.42,
+      307.7
+     ],
+     6.0,
+     "moustache"
+    ],
+    [
+     [
+      -35.44,
+      313.9
+     ],
+     5.2,
+     "puce"
+    ],
+    [
+     [
+      -35.46,
+      320.9
+     ],
+     6.0,
+     "pois"
+    ],
+    [
+     [
+      -35.49,
+      328.5
+     ],
+     6.4,
+     "saute"
+    ],
+    [
+     [
+      -35.51,
+      335.8
+     ],
+     5.4,
+     "dragee"
+    ],
+    [
+     [
+      -35.54,
+      344.2
+     ],
+     5.8,
+     "opticien"
+    ],
+    [
+     [
+      -23.91,
+      13.67
+     ],
+     6.8,
+     "rocher"
+    ],
+    [
+     [
+      -29.81,
+      13.81
+     ],
+     3.8,
+     "serrurier"
+    ]
+   ],
+   "terrasses": 0,
+   "voisines_distinctes": true,
+   "rdc_sobre": true
   }
  },
- "sha256": "2faaf4851164bf3b5949b1c4eccd4a5732c1160646e5a13e93e197ddbf975bc9"
+ "sha256": "958851c4e091cc8c2955e19369467462c2992e5442c4203caddb09383f3dcdc3"
 }

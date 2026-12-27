@@ -65,6 +65,8 @@ Six lieux. La porte est celle par où l'on entre ; la normale va du parent vers 
 - B951 : `peletier` / `maubeuge1`, place Kossuth hors du cadre et du relevé ; à fermer au raccord. La pierre de Notre-Dame-de-Lorette diffère entre les deux lieux : prendre celle du relevé.
 - B958 : `maubeuge1`, pan clair sous la tour au bout de la rue Lamartine ; arêtes sans façade au-delà de 47 m. Dépassement de 509 triangles à l'étape 2 accepté (34 791 sur 60 000).
 - B959 : `profil_rue.py`, « BUS » peint, croix de livraison, zigzag d'un arrêt à gauche.
+- B974 : `maubeuge1`, `variantes` (1 748 triangles) et `angles_arrondis` (un appel de plus) non allumés, Optique Belle-Mirette et Cuisine de Quartier non posés (1 270 triangles), faute de budget à l'étape 3 ; aucune vitrine à 1,3 m.
+- B975 : `enseignes_rue.py`, « à », « ç » et les chiffres 0, 3 à 8 absents ; `pieces_vitrine.py`, pas de fleuriste, laverie, primeur, caviste, animalerie, voyages ; un nom sur le lambrequin d'un store côté soleil ne se lit pas à 8 m.
 - B970 : without `fronts_par_immeuble` a row names one building only, so its neighbours cast no ground shadow (`maubeuge2` v1: 150 m of street sunlit by omission; a 16.8 m wall shades 17.8 m across). Check `peletier`, `maubeuge1`, `maubeuge3`, `maubeuge4`
 - B971 : `maubeuge2`: square de Maubeuge done at step 3 (chain, cars, white gable; its side walls keep painted arcades, cars are plain boxes); left: letters in the bays and the bus lane, two-wheeler bays on the odd side (pavement 5 m for 3)
 - B980 : `pieces_vitrine.py` has no florist, grocery or supermarket, motorbike, locksmith, dentist or temp agency trade: `maubeuge2` uses `bazar`, `meubles`, `couteaux`, `banque` instead (13 shops); `maubeuge1` has the same trades
