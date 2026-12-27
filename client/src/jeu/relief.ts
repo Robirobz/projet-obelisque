@@ -32,7 +32,7 @@ function retombee(x: number, y: number, z: number, choc: number): void {
 /** Après mon pas, parti de (x0, y0). `sous` : le relief de l'engin que je monte, qui a déjà fait son pas vertical (null : à pied). */
 export function pasPied(x0: number, y0: number, sous: Relief | null): void {
   engin = sous;
-  if (meBody.fly.ph !== 0) { walker.z = 0; razRelief(pied); porte = false; return; }
+  if (meBody.fly.ph !== 0) { walker.z = 0; walker.vol = false; razRelief(pied); porte = false; return; }
   if (sous) {
     walker.z = sous.z; razRelief(pied); pied.z = sous.z;
     retombee(walker.x, walker.y, sous.z, sous.choc); sous.choc = 0;
@@ -42,6 +42,7 @@ export function pasPied(x0: number, y0: number, sous: Relief | null): void {
     if (pied.z > 0 || hauteurPente(walker.x, walker.y) > 0) { pasRelief(pied, walker, x0, y0, false, DT); retombee(walker.x, walker.y, pied.z, pied.choc); }
     walker.z = pied.z;
   }
+  walker.vol = sous ? sous.air : pied.air;
   // tout ce qui lit la hauteur d'un corps debout sur un dessus (niveaux des gestes, caméra, dessin, noms) lit celle-là
   const z = walker.z ?? 0;
   if (z > 0.02) { meBody.fly.alt = meBody.sur = z; porte = true; }
@@ -61,7 +62,7 @@ export function pasEnVol(c: Auto, i: number): boolean {
 /** Après le pas d'une voiture simulée ici : sa hauteur, la pente qui la retient, l'envol et la retombée. */
 export function suivreRelief(c: Auto, menee: boolean): void {
   const s = c.s, r = reliefDe(c);
-  if (r.z === 0 && !r.air && hauteurPente(s.x, s.y) === 0) { if (c.pose.r) poser(c, r, 0, 0); return; }
+  if (r.z === 0 && !r.air && appui(s.x, s.y, s.h, DEMI_AUTO) === 0) { if (c.pose.r) poser(c, r, 0, 0); return; }
   if (reliefAuto(s, r, c.px, c.py, menee, DT)) {
     retombee(s.x, s.y, r.z, r.choc);
     // la caisse plonge sur ses ressorts, puis se relève
@@ -85,19 +86,9 @@ export function poseDistante(c: Auto, cz: number, cp: number): void {
   const h = appui(c.s.x, c.s.y, c.s.h, DEMI_AUTO); if (h === 0 && cz === 0) return;
   const sol = cz <= h + 0.1 || h > 16.9 && cz > 16.9;
   c.pose.z = c.pose.z0 = sol ? h : cz;
-  if (!sol) { c.pose.p = c.pose.p0 = cp; return; }
+  if (!sol) { c.pose.p = c.pose.p0 = cp; c.pose.r = 0; return; }
   assiette(c.s.x, c.s.y, c.s.h, !!c.s.fin, vu, DEMI_AUTO);
   c.pose.p = c.pose.p0 = vu.p; c.pose.r = vu.r;
 }
 /** Hauteur, sous ses pieds, d'un autre joueur à pied ou sur un engin. */
 export const solDe = (r: { m: number; x: number; y: number }): number => r.m === 0 ? hauteurPente(r.x, r.y) : 0;
-
-
-let leve = 0;
-/** La caméra monte avec le sujet (voiture à la hauteur `z`) et ne passe jamais sous la surface ; sans à-coup, à `dt` s près. */
-export function camPente(pos: { x: number; y: number; z: number }, vise: { y: number }, z: number, dt: number): void {
-  const h = hauteurPente(pos.x, -pos.z), but = Math.max(z, h > 0 ? h + 1.5 - pos.y : 0);
-  leve += (but - leve) * Math.min(1, dt * 8);
-  if (leve < 0.01 && but === 0) { leve = 0; return; }
-  pos.y += leve; vise.y += z > 0 ? leve : 0;
-}

@@ -31,7 +31,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
 | B886 | Rivoli railings: bars dashed from 6 m (alpha) | todo | | T580 |
 | B909 | (T593) `carrousel`: rebuild its far view of `louvre` after T594, then `tuileries` | todo | | T580 |
-| T657 | **Louvre pyramids: review fixes** (+ B911) | doing | builder-gameplay | |
+| T657 | **Pyramid fixes** (B911) | review | builder-gameplay | PROGRESS |
 | B912 | (T594) Basin rims: three faces closed to wheels | todo | | Owner's choice |
 | B883 | Closed gate of `quai`: wall and road paler than open; `carrousel`, `carree` still cut from `louvre` v4 | todo | | T580 |
 | B878 | Quays: flat left-bank wall, repeated façades, small barges | todo | | T580 |
