@@ -7612,3 +7612,10 @@ Recherches web une par nom ; détail dans `docs/details-vignon.md` (« T603 ») 
 ## T604 : fin de la recherche des noms de commerces (27 déc.)
 
 Recherche web nom par nom terminée pour `vignon`, `pepiniere`, `mathurins`, `malesherbes`. Noms pris et remplaçants : `docs/lieux/rues-liaison.md`, « T604 ». Aucun code ni paquet changé. `node client/test/docs.mjs` passe.
+
+## T605 (27 déc. 2026) : noms de T604 et dernières retouches, `vignon` v5 et `pepiniere` v4
+
+- `vignon` : treize enseignes renommées dans `LISTE` (`boutiques_vignon.py`), poste en « POSTE », hôtel partagé sur une clef propre `ceruleen` (la boutique partagée `celadon` reste à `tronchet`, à changer à son raccord), accent Î ajouté. 1 697 144 octets, 56 386 triangles, 20 appels, 22,4 Mio de textures.
+- `pepiniere` : deux noms (clefs `p-atlantoise`, `p-trigodon`) ; hachures à la place du mot BUS (deux endroits, y 122 et 218) ; enseigne `p-renaudot` blanche sur noir ; `dr-banque` sur les deux banques ; `PENDUS` (quatre bannières, drapeau uni du consulat) ; `PLAT` : `FA.rangee` enveloppé, une maison de y 29,3 à 85 au dessin 1 de l'atlas sans balcon filant, par un quatrième rang posé dans `A.DESSINS`, `FR.TONS`, `FR.FEN`, `FR.BALCON` le temps d'un seul appel à `front` (aucun fichier commun modifié). 1 586 408 octets, 49 018 triangles (49 310 en v3), 25 appels, 21,4 Mio ; réserve sous 90 % : 4 982 triangles, 301 Ko, 11 appels.
+- Appris : le troisième champ d'un `trait` du sol est une demi-largeur (`sol_lieu.rendre_sol`) ; la bordure du couloir fait donc 0,9 m. Une enseigne en drapeau ne se voit pas de face : la regarder le long du trottoir. `caches.txt` reconnaît un triangle à ses neuf coordonnées : périmé, il coûte des triangles, jamais un trou.
+- Contrôle : `npm run check -- --lieu vignon pepiniere` : tsc, docs, lieu, zones (238 essais) verts. Aucun test de rendu, pas de vitest entier, aucun essai vitest ajouté. Relevés repris des dossiers de T597 et T599 (non refaits).

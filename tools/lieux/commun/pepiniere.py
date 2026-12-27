@@ -2,7 +2,8 @@
 - `volumes` de genre `cercle_rue` : le front du Cercle national des armées sur la rue (`pied` : avant-corps, angle, bout ; dessin de `cercle.py`,
   celui du lieu `augustin`), dont le rez-de-chaussée reçoit les commerces du relevé à la place du café ; maillages `<lieu>-cercle*` ;
 - `pieces` de genre `guimard` : l'entourage du métro, balustrade de fonte, deux candélabres et l'enseigne entre eux ;
-- le couloir de bus peint le long de la rive droite de la rue de la Pépinière, et les consoles d'éclairage en façade, en quinconce.
+- le couloir de bus le long de la rive droite de la rue de la Pépinière (bordure, hachures), et les consoles d'éclairage en façade, en quinconce ;
+- T605 : l'immeuble plat du côté sud (`PLAT`), les bannières verticales et le drapeau uni du consulat (`PENDUS`).
 Les commerces sont dans `boutiques_pepiniere.py`. Ce qui est vu sur photo ou à l'estime : docs/details-pepiniere.md."""
 import json, math, os
 
@@ -11,15 +12,18 @@ import boutiques_pepiniere  # noqa: F401  (ses commerces et ses enseignes entren
 import caches as CA
 import cercle as CR
 import croisee as C
+import facade_relief as FR
 import facades as FC
 import monuments as MO
 import voisin as VS
 from repere import Repere
 
 VERT, VERT_CLAIR, BOUTON, JAUNE, PIERRE, FER = (52, 86, 68), (78, 116, 94), (232, 96, 44), (234, 208, 122), (176, 170, 158), (38, 40, 42)
-BUS = {'B': [(0, 0), (0, 1), (0.8, 1), (1, 0.85), (1, 0.62), (0.8, 0.5), (0, 0.5), (0.8, 0.5), (1, 0.38), (1, 0.15), (0.8, 0), (0, 0)], 'U': [(0, 1), (0, 0.15), (0.2, 0), (0.8, 0), (1, 0.15), (1, 1)],
-       'S': [(1, 0.85), (0.8, 1), (0.2, 1), (0, 0.85), (0, 0.62), (0.2, 0.5), (0.8, 0.5), (1, 0.38), (1, 0.15), (0.8, 0), (0.2, 0), (0, 0.15)]}
-COULOIR, LETTRE, BORDURE = 3.4, (0.7, 3.2), 0.45                                                  # largeur du couloir ; largeur et longueur d'une lettre au sol
+COULOIR, BORDURE, ZEBRA = 3.4, 0.45, (5, 1.2, 1.6, 0.22)                                  # largeur du couloir, de sa bordure ; hachures : nombre, pas, biais, largeur
+PLAT, CLAIR = (28.0, 85.0), (226, 220, 206)                                                # T605 : l'immeuble plus récent et plus plat du côté sud, le long de la rue
+# T605 : ce qui pend aux façades, vu sur les photos (docs/details-pepiniere.md) : (x, y du commerce, côté ±x, genre, teinte) ; unies, sans lettres
+PENDUS = ((9.45, 140.5, 1, 'banniere', (60, 64, 70)), (-11.05, 122.94, -1, 'banniere', (22, 40, 34)), (-7.93, 217.54, -1, 'banniere', (24, 24, 26)), (10.0, 157.6, 1, 'banniere', (244, 206, 50)),
+          (9.1, 128.0, 1, 'drapeau', (36, 112, 70)))
 CONSOLES = (((0.0, 19.0), (0.0, 1.0), 8), ((-5.0, 272.0), (0.813, 0.582), 6), ((48.0, 298.9), (0.998, -0.07), 3))      # départ, sens, nombre : une tous les 30 m
 
 
@@ -67,6 +71,20 @@ class Pepiniere(C.Croisee):
     def __init__(self, nom, fiche, d):
         super().__init__(nom, fiche, d); self.TM = MO.Taille(self.O, {'position': 3, 'normal': 3, 'uv': 2, 'aFen': 4}, {'aFen': (0.0, 0.0, 0.0, 0.0)})
 
+        nue = self.FA.rangee
+
+        def rangee(x0, y0, x1, y1, nx, ny, genre, relief, graine, coupes=(0, 0), maisons=None, toit=FC.TOIT):
+            """T605 : sur le front sud, de y `PLAT[0]` à `PLAT[1]`, un seul immeuble plat : le dessin à enduit de l'atlas, sans balcon filant."""
+            L = math.dist((x0, y0), (x1, y1)); M = maisons or FC.maisons_tirees(L, graine); s = sorted(max(0.0, min(L, (y - y0) / ((y1 - y0) or 1e-9) * L)) for y in PLAT)
+            if genre != 'N' or relief != 2 or nx > -0.5 or not 0 < (x0 + x1) / 2 < 20 or s[1] - s[0] < 8 or L < 7 and not self.FA.coin: return nue(x0, y0, x1, y1, nx, ny, genre, relief, graine, coupes, maisons, toit)
+            bords = [0.0] + [q[1] for q in M]; sa, sb = (min(bords, key=lambda q: abs(q - v)) if min(abs(q - v) for q in bords) < 3 else v for v in s)
+            et = lambda h: max(1, round((h - FC.A.RDC) / FC.A.ETAGE)); h = max(q[2] for q in M if q[0] < sb and q[1] > sa)
+            r = sorted([(u, v, q[2], et(q[2]), 'hlr'[int(q[3])], int(q[3])) for q in M for u, v in ((q[0], min(q[1], sa)), (max(q[0], sb), q[1])) if v - u > 0.05] + [(sa, sb, h, et(h), 'l', 3)])
+            tenus = FC.A.DESSINS, FR.TONS, FR.FEN, FR.BALCON; FC.A.DESSINS, FR.TONS, FR.FEN, FR.BALCON = (*tenus[0], tenus[0][1]), [*tenus[1], CLAIR], [*tenus[2], tenus[2][1]], [*tenus[3], ()]
+            try: return self.FA.front(x0, y0, x1, y1, nx, ny, r, toit, graine, coupes, True)
+            finally: FC.A.DESSINS, FR.TONS, FR.FEN, FR.BALCON = tenus; print('immeuble plat : s %.1f à %.1f sur %.1f m (y %.1f à %.1f), %d maisons' % (sa, sb, L, y0, y1, len(r)))
+        self.FA.rangee = rangee
+
     # --------------------------------------------------------------- le front du Cercle
     def v_cercle_rue(self, v):
         T = self.TM; T.R = Repere(None, 0.0, 0.0, 0.0); Ch = CR.Chemin([tuple(q) for q in v['pied']], v['rayons']); R = SansCafe(T, Ch, Ch.angles[0][0] - 0.4)
@@ -102,9 +120,10 @@ class Pepiniere(C.Croisee):
             x = bord - COULOIR if bord is not None and bord > COULOIR + 2.5 and p.lire(p.chaussee, bord - COULOIR, y) and all(math.dist((bord - COULOIR, y), m) > 8 for m in self.passages) else None
             if x is not None and avant is not None and abs(x - avant) < 1.0: self.traits.append(((avant, y - 4), (x, y), BORDURE, False)); mots.append((x, y))
             avant = x
-        for x, y in mots[4::14]:                                                    # le mot se lit en roulant vers la gare, lettres couchées dans le couloir
-            for i, c in enumerate('BUS'):
-                u0 = x + 0.45 + i * (LETTRE[0] + 0.3); P = [(u0 + a * LETTRE[0], y - LETTRE[1] + b * LETTRE[1]) for a, b in BUS[c]]; self.traits += [(a, b, 0.09, False) for a, b in zip(P, P[1:])]
+        n, pas, biais, e = ZEBRA
+        for x, y in mots[4::14]:                                                    # T605 : des hachures en biais (zébras des photos) à la place du mot BUS
+            self.traits += [((x + BORDURE / 2 + 0.3, y - i * pas), (x + COULOIR - 0.3, y - i * pas - biais), e, False) for i in range(n)]
+        print('hachures du couloir : ' + ' ; '.join('%.1f,%.1f' % q for q in mots[4::14]))
 
     # --------------------------------------------------------------- mobilier : consoles d'éclairage, entourage du métro
     def meubler_rue(self):
@@ -115,6 +134,15 @@ class Pepiniere(C.Croisee):
                 if d is None: continue
                 R = Repere(self.F, a + nx * (d - 0.1), b + ny * (d - 0.1), math.atan2(-ny, -nx)); R.bloc(0, -0.035, 1.25, 0.035, 6.55, 6.63, FER, 'hbsn'); R.bloc(0, -0.03, 0.07, 0.03, 5.9, 6.6, FER, 'sne')
                 R.bloc(1.0, -0.17, 1.38, 0.17, 6.2, 6.55, FER, 'hsnoe'); R.plan([(1.03, -0.14, 6.19), (1.35, -0.14, 6.19), (1.35, 0.14, 6.19), (1.03, 0.14, 6.19)], (250, 240, 204), (0, 0, -1))
+
+        for x, y, g, genre, c in PENDUS:
+            d = next((k * 0.25 for k in range(0, 40) if p.lire(p.bati, x + g * (k * 0.25 - 4.0), y)), None)
+            if d is None: continue
+            R = Repere(self.F, x + g * (d - 4.1), y, math.pi if g > 0 else 0.0)
+            if genre == 'banniere':                                                 # bannière verticale entre deux potences, au-dessus de la devanture
+                for z in (4.7, 7.26): R.bloc(0, -0.02, 0.8, 0.02, z, z + 0.04, FER, 'hbsn')
+                R.bloc(0.14, -0.015, 0.76, 0.015, 4.74, 7.26, c, 'sn')
+            else: R.bloc(0, -0.02, 1.5, 0.02, 6.0, 6.04, FER, 'hbsn'); R.bloc(0.32, -0.012, 1.44, 0.012, 5.22, 6.0, c, 'sn')      # drapeau uni pendu à sa hampe, au balcon
 
     def p_guimard(self, q):
         """Entourage de fonte d'une bouche de métro de 1900 : socle de pierre, balustrade à écussons sur trois côtés, deux candélabres à bouton orangé

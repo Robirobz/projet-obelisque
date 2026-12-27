@@ -50,3 +50,15 @@ Détail, sources et limites : `docs/details-pepiniere.md`, « T597 ».
 - Noms : INPI et recherche nom par nom, à la main.
 
 **Non vérifié** : nuit, temps d'image, iPhone ; aucun test de rendu ni vitest entier lancé ; six vues regardées à 4 et 8 m.
+
+## T605 (27 déc. 2026) : dernières retouches, paquet v4
+
+Détail et limites : `docs/details-pepiniere.md`, « T605 ». Noms de T604, hachures à la place du mot BUS, enseigne du hall d'automobiles en noir et blanc, enseignes en drapeau des banques, quatre bannières verticales, drapeau uni du consulat, immeuble plat du côté sud.
+
+**Contrôle** (`npm run check -- --lieu vignon pepiniere`) : tsc, docs, lieu (pepiniere v4 : OK) et zones (238 essais) verts. Paquet 1 586 408 octets (76 %), 1 184 658 téléchargés (74 %), 49 018 triangles au pire (82 %), 25 appels, 21,4 Mio de textures (89 %). v3 : 1 588 624, 1 186 025, 49 310, 25, 21,4.
+
+**Réserve sous 90 %** : 4 982 triangles, 301 Ko (255 Ko téléchargés), 11 appels.
+
+**Restent** : T591 inchangé (cour de Rome sans `havre`, front du Cercle en `repli`, café peint du Cercle d'`augustin`) ; métro non vu sur photo ; `caches.txt` non refait (le bâti change peu : l'immeuble plat perd ses balcons).
+
+**Non vérifié** : nuit, temps d'image, iPhone ; aucun test de rendu ni vitest entier lancé ; aucun essai vitest propre à ces retouches.
