@@ -7517,3 +7517,17 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 - Choix, mesures et limites : `docs/lieux/champs.md` ; cotes : `docs/details-champs.md`. Paquet `champs` v6, module `petit_palais.py`.
 - Un Grand Palais d'après photos avait aussi été dessiné sur cette branche ; celui de T562, fusionné entre-temps, est gardé.
 - Trouvé en route : le mur percé du tour (`_flancs`) passait devant les ailes, en retrait de 2,7 m.
+
+## T611 — le moteur et le serveur jusqu'à l'Étoile (27 déc.)
+
+Chaîne prévue : champs → rondpoint → elysees → georgev → etoile (rangs 20 à 23, `proto` 10, jusqu'à x = -2 300).
+
+**Corrigé.** Deux bornes, réunies en `BORNE_M` = 2 500 (`shared/zones.ts`) : le serveur (`LOIN`, 2 000 m) et `lireGrimpe` (`PORTEE_XY`, 1 200 m : un geste d'escalade au-delà n'était relayé à personne, déjà le cas dans les lieux lointains du Louvre). `ZONES_PROTO` 8 → 10 (9 pris par les rues de liaison) : sans cela un lieu `proto` 10 resterait fermé en ligne. `PROTO` inchangé. Serveur à redéployer à la main, une fois les lieux fusionnés.
+
+**Lu dans le code sans défaut trouvé** (rien regardé à l'écran) : trame compacte (entiers en centimètres, borne 1e9) et gestes empaquetés ; rappel des voitures ; grille des marcheurs (suit les aires ouvertes) ; grille de l'escalade (clé unique jusqu'à ±32 km) ; ciel et horizon (suivent la caméra, plan lointain 1 600 m) ; carte du joueur (déplacement borné à e -7 200, x = -2 300 donne e ≈ -2 070) ; lieu retenu (±5 000 m) ; cars masquées au-delà de 2 000 m de la caméra, pas de l'origine ; masques d'un bit par lieu (`zones-mobiles.ts`, 31 lieux au plus, 24 visés) ; profondeur de chaîne 5 (`NIVEAU`, sans borne fixe).
+
+**Mesuré.** Refonte de la grille des marcheurs à l'ouverture d'un lieu, Node sur cette machine, moyenne de 20 : 15 ms avec une aire vers x = -1 000, 38 ms avec en plus l'aire jusqu'à x = -2 300 (les lisses de la rue Royale sont rangées dans toutes les cases). Une image ou deux à l'ouverture ; non mesuré sur iPhone, non corrigé.
+
+**Essai** `t611.test.mjs` : avec les anciennes bornes, 2 des 3 cas échouent ; avec les nouvelles, 3 passent. `lien-outils.mjs` : `construire` accepte des greffons esbuild.
+
+**Non vérifié.** Aucun essai de rendu ; précision des nuanceurs à 2 300 m de l'origine ; la carte avec 24 noms.
