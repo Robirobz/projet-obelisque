@@ -1,0 +1,60 @@
+{
+  "//": "Intérieur de la gare Saint-Lazare (enfant de `havre`, porte centrale cour de Rome, travées 6-7-8). Dessiné dans son repère local : origine à la porte centrale (travée 7, nu extérieur d = -1,25), y vers les voies (cap 126,54°), x vers l'est.",
+  "rang": 16,
+  "paquet": {
+    "version": 1,
+    "constructeur": "lazare",
+    "style": {
+      "repere": [
+        -229.74,
+        1189.756,
+        126.54
+      ]
+    }
+  },
+  "catalogue": {
+    "octetsMax": 2097152,
+    "fermeture": "barriere",
+    "porte": -2,
+    "proto": 5,
+    "pietons": true,
+    "x": -229.74,
+    "y": 1189.756,
+    "nx": -0.595384,
+    "ny": 0.803441,
+    "aire": [
+      [
+        -229.889,
+        1189.957,
+        7.0,
+        4.25,
+        36.54
+      ],
+      [
+        -241.826,
+        1206.066,
+        34.6,
+        19.3,
+        36.54
+      ]
+    ],
+    "carte": {
+      "noms": [
+        [
+          "Salle des pas perdus",
+          -218.7,
+          1221.9
+        ]
+      ]
+    },
+    "remplace": [
+      "zone-havre-loin-lazare-verre"
+    ],
+    "parent": "havre",
+    "sansPlace": 0,
+    "repli": [
+      "repli-sol",
+      "repli-volumes"
+    ]
+  }
+}
