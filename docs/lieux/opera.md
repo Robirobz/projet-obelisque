@@ -66,3 +66,7 @@ Téléchargé, en plus de la limite par lieu (1 600 000) : 1 277 959 et 1 111 18
 ## T571 (27 déc.)
 
 Paquet v4 : pignons taillés (`tronchet.md`, T571), comme dans `haussmann` v15, dont il montre les mêmes maisons. 1 661 452 octets, 39 097 triangles au pire, 25 appels, 23,4 Mio.
+
+## T625 (27 déc.)
+
+Paquet v5 (1700232 octets) : bras d'aire de la rue Scribe jusqu'à la porte de `garnier`, barrière `porte-garnier`, et ce qui est au sud de la ligne des deux lieux rangé dans `loin-garnier-*` (`style.aire`, `sans_fermeture`, `limite` ; `docs/lieux/garnier.md`, T625). Le dos de la banque est gardé (il est vu du tour). `haussmann` et `augustin` non rebâtis.
