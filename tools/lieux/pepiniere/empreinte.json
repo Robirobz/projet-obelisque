@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 11,
+  "version": 12,
   "constructeur": "pepiniere",
   "releve": {
    "bbox": [
@@ -857,8 +857,8 @@
     [
      -186.3,
      991.3,
-     -183.55,
-     990.7
+     -183.65,
+     991.2
     ]
    ],
    "fronts_au_voisin": [
@@ -1472,7 +1472,7 @@
    }
   ]
  },
- "sha256": "d91b2acd6ff3738927e871640686b62fdfecdcf44c60fbf766d390ba2cfcfaa9",
+ "sha256": "750b6b219d7c31938f54f7c33b96ab60ca525a0cbabb09c88c8668d465ccfc8b",
  "annexes": {
   "pepiniere-havre-v3.txt": "e3cc9642c2139834d3575a97bc8e6418a75c7059d79e9c8ad7acce11993be921",
   "pepiniere-augustin-v3.txt": "f9d3ed2ca555bec52ba6762c65a6443fd68df1f725197e273e715a32a9609688",
