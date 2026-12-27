@@ -31,7 +31,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T651 | `fayette`: fiche, pack; volumes, façades, link | doing | builder | T627. v1 done (off game, `fayette.md`): 1.19 MB, 17.7k tri, 21 calls, 16.7 MiB; left: detail, link |
 | T650 | Server beyond 2,000 m (B913): `PORTEE_M` 3,500 (positions, climbs), `ZONES_PROTO` 9; Maubeuge fiches need `proto: 9`. Remains: redeploy the server once the places are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T627 |
 | T652 | `peletier`: first pack, `horsJeu` (`docs/lieux/peletier.md`); left: facades, stand-ins | review | builder | T627 |
-| T653 | then T654 to T656: `maubeuge1` to `maubeuge4` | todo | builder-visual | T652 |
+| T653 | `maubeuge1`: same steps | doing | builder | T627 |
+| T654 | then T655, T656: `maubeuge2` to `maubeuge4` | todo | builder-visual | T653 |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
 | B886 | Rivoli railings: bars dashed from 6 m (alpha) | todo | | T580 |
@@ -100,7 +101,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B237 | Crowd hair is still a helmet beside a full person (PROGRESS T96). T97 dropped by the owner (23 Dec); code kept on `origin/t97-cheveux-foule` (562efb25), not merged. |
 | B341 | T64d: since the second pass the cube's whole south face is a stair and a light runs up its steps on the beat, so it reads as a stair from about 30 m; from the cabins' door (62.5 m) the cube is still small, between a lamp and the concert banner. If the owner does not find it: a path of light on the ground from the cabins, or a festival-goer climbing it. | later |
 | B343 | T64d: judge on the iPhone the camera that enters the cube (with the back to a face the faces vanish and one sees through it, between the beams of light), and the 0.18 s during which the top hides the player at the start of the jump from the top. The rule (`vueCube`) is tested in vitest; `cameraCube` itself only by its source lines and by per-step measures in a page. | later |
-| B352 | Far-tree pictures (T141): judged smooth by the owner on 23 Dec, never timed (`?bench&feuilles=0` against `?bench` if a doubt comes back); move the atlas from the page (+97 KB) to the optional pack if the page must shrink; list either the core or the card from the balloon (+9,120 triangles there); lamp light on the pictures at night; drop the T88 fringes on trees that have a picture | backlog | — | — |
+| B352 | Far-tree pictures (T141): never timed; atlas (+97 KB) to the optional pack if the page must shrink; lamp light on them at night; full text in `PLAN-archive.md` | backlog | — | — |
 | B353 | Far-tree pictures (T141): a tree shows the same outline from every side (pictures every 45° would end it); between 38 and 68 m the brightened solid crown is flatter than its picture (a closer hand-over, or the pictures' relief on the far core, would hide it) | backlog | — | — |
 | B297 | A person standing in the 2 m shadow of the concert deck is not shaded: the deck is painted after the people's shadow map, so that the singer on it stays in the sun (T118) | backlog | — | — |
 | B321 | Driver's bust and car cabin (T128, T177): sleeves and jacket colour, head top, legs, AI driver out at first bat hit, SUV wheel, race suit |
@@ -191,7 +192,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B676 | T325: parked scooters and motorbikes in the rue Royale (placed by the zone's pack; `DEUX_ROUES` and `decor/deux-roues.ts` are square only) |
 | B712 | Caméra à pied sans collision (T361) | todo |
 | B713 | Triangles des Tuileries presque au plafond (T361) | todo |
-| B745 | People's own draw calls: done by T431 | review |
 | B762 | (T431) Near people cost four calls per model: body and hair, each also in the shadow map (16 of the 28 people calls at the start) | later |
 | B743 | `festival-tentacules` and `festival-feux` (35,858 triangles, rewritten each frame) are sent whole: sort their parts by view | todo |
 | B744 | Crowd bodies in the shade by day: dark tops about twice too light (linear) against the full person (T391) | todo |
