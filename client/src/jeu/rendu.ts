@@ -1,6 +1,7 @@
 // Rendu d'une image : cœurs, ballons, joueurs distants, champ, secousse, caméra.
-import { gradientPente, hauteurPente } from '@shared/pentes';
-import { camPente, enVol, inclinaison, maPente, solDe, surPente } from './relief';
+import { hauteurPente, type Assiette } from '@shared/pentes';
+import { enginSur, surPente } from './assiette';
+import { camPente, enVol, maPente, solDe } from './relief';
 import { JAMBE_ENFANT } from '../personnages/enfants';
 import { hypot } from '@shared/maths';
 import './hud';
@@ -134,12 +135,10 @@ if (scene.isScene) { reunirTaches(scene); trierPorteurs(scene); suivreInstances(
 /** Un deux-roues posé penche sur sa béquille ; une rosalie, un quad, non. */
 const bequille = (g: number) => (g === G_MOTO ? -0.17 : g === G_SCOOTER ? 0 : GENRES[g].penche > 0 ? BEQUILLE : 0);
 // un scooter ou une moto de la place garde son dessin de deux-roues garé ; celui d'un autre joueur que je n'ai pas sous la main est une moto-cross
-const gr = { gx: 0, gy: 0 };
-function poserTrott(genre: number, k: number, x: number, y: number, h: number, roulis: number, z = 0): void {
+function poserTrott(genre: number, k: number, x: number, y: number, h: number, roulis: number, z = 0, tenue?: Assiette): void {
   // un scooter ou une moto de la place se dessine avec les siens ; ceux des zones, et ceux qu'on ne sait pas nommer, ici
   // T594 : sur une pente, l'engin est posé sur la surface et la suit ; en vol, à la hauteur `z`
-  const s = hauteurPente(x, y), sol = s > 0 || z > 0 ? Math.max(s, z) : undefined; let t = 0;
-  if (sol !== undefined) { gradientPente(x, y, gr); const i = inclinaison(gr, h); t = i.p; roulis += i.r; }
+  const e = enginSur(genre, x, y, h, z, tenue), sol = e?.sol, t = e?.tangage ?? 0; roulis += e?.roulis ?? 0;
   if (genre < G_SCOOTER) trottVues.poser(genre, Math.max(0, k), x, y, h, roulis, sol, t);
   else if (k < DEBUT_RUE) trottVues.poser(genre === G_SCOOTER ? G_SCOOTER : G_CROSS, Math.max(0, k), x, y, h, roulis, sol, t);
   else { world.deuxRoue(k - DEBUT_RUE, x, y, h, roulis, sol, t); trottVues.tache(x, y, h, sol); }
@@ -158,7 +157,7 @@ function renderTrotts(bx: number, by: number, bh: number): void {
     const g = maTrott.genre, d = Number.isNaN(maTrott.de.x) || (g && maTrott.e === M_ROULE) ? null : maTrott.de;
     // un engin du parc reste où il est pendant qu'on y monte et qu'on en descend
     const k = g && d ? 0 : w, x = d ? d.x + (bx - d.x) * k : bx, y = d ? d.y + (by - d.y) * k : by;
-    poserTrott(g, maTrott.k, x, y, d ? lerpAngle(d.h, bh, k) : bh, bequille(g) * (1 - w) - maTrott.roulis * w, maTrott.rel.air ? maTrott.rel.z : 0);
+    poserTrott(g, maTrott.k, x, y, d ? lerpAngle(d.h, bh, k) : bh, bequille(g) * (1 - w) - maTrott.roulis * w, maTrott.rel.air ? maTrott.rel.z : 0, d ? undefined : maTrott.tenue);
   }
   for (const e of distantes.values()) {
     if (!e.roule) continue;

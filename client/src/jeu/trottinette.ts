@@ -2,7 +2,7 @@
 // joueurs (reconnus à la hauteur de leur genre, shared/montures.ts), les gens qu'on heurte, et ce que le dessin lit.
 import { hypot } from '@shared/maths';
 import { G_SCOOTER, GENRES, genreDe } from '@shared/montures';
-import { chezElle, descendre, ecartee, emprunter, lacher, M_MONTE, M_RIEN, makeDeuxRoues, makeMonture, makeParc, makeScooters, makeTrotts, makeVelos, monter, pasTrott, placeLibre, poidsTrott, prendre, rendre, trottProche, veillerZone, type Autour, type Pose2 } from '@shared/trottinette';
+import { aDeuxRoues, chezElle, descendre, ecartee, emprunter, lacher, M_MONTE, M_RIEN, makeDeuxRoues, makeMonture, makeParc, makeScooters, makeTrotts, makeVelos, monter, pasTrott, placeLibre, poidsTrott, prendre, rendre, trottProche, veillerZone, type Autour, type Pose2 } from '@shared/trottinette';
 import { dansAire } from '@shared/zones';
 import { floorPed, memeNiveau, staggerPed } from '@shared/punch';
 import { free } from '@shared/actor';
@@ -10,6 +10,8 @@ import { BODY_R, knockPed } from '@shared/peds';
 import { FAUCHE_V } from '@shared/contacts';
 import { aloft, flying, holding } from '@shared/balloon';
 import { nearCrowd, SPEC_N, SPEC_R } from '@shared/concert';
+import { assiette } from '@shared/pentes';
+import { pencher } from './assiette';
 import type { Pose } from '../people';
 import { thud } from '../audio';
 import { enNoel } from '../decor/noel';
@@ -191,16 +193,17 @@ export function pasTrotts(vue: { x: number; y: number } = walker): void {
 }
 
 /** Ma pose sur la trottinette. */
+const tenue = { p: 0, r: 0 };
 export function poseMaTrott(q: Pose): Pose {
   const w = poidsTrott(maTrott);
   if (w <= 0) return q;
   // ni geste d'émoticône ni objet en main : les deux sont au guidon
-  q.trott = w; q.trottRoulis = maTrott.roulis; q.trottGenre = maTrott.genre; q.trottPhase = phase; q.speed = 0; q.emo = undefined; q.selfie = undefined; q.hold = false;
+  q.trott = w; pencher(q, maTrott.roulis, maTrott.tenue); q.trottGenre = maTrott.genre; q.trottPhase = phase; q.speed = 0; q.emo = undefined; q.selfie = undefined; q.hold = false;
   return q;
 }
 export function poseTrottDe(id: number, q: Pose): Pose {
   const e = distantes.get(id); if (!e || e.u <= 0) return q;
-  q.trott = e.u * e.u * (3 - 2 * e.u); q.trottRoulis = e.roulis; q.trottGenre = e.genre; q.trottPhase = e.phase; q.speed = 0; q.emo = undefined; q.selfie = undefined; q.hold = false;
+  q.trott = e.u * e.u * (3 - 2 * e.u); pencher(q, e.roulis, assiette(e.x, e.y, e.h, aDeuxRoues(e.genre), tenue)); q.trottGenre = e.genre; q.trottPhase = e.phase; q.speed = 0; q.emo = undefined; q.selfie = undefined; q.hold = false;
   return q;
 }
 /** Pour les tests. */

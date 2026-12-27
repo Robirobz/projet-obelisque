@@ -4,10 +4,10 @@ import * as det from './maths';
 import { ecartV, enHauteur, rayonV, type CarState } from './car';
 import { collideStatics, crosses, horsVoitures, makeWalker, WALKER_R, type WalkerState } from './walker';
 import { DEUX_ROUES, DR_MOTO } from './deux-roues';
-import { G_MOTO, G_SCOOTER, G_VELO, GENRES, PARC, rondsDe } from './montures';
+import { G_MOTO, G_QUAD, G_ROSALIE, G_SCOOTER, G_VELO, GENRES, PARC, rondsDe } from './montures';
 import { boxU, boxV, deplacerRond, poserRonds, propNearest, pushFromProps, SCOOTER_R, SCOOTERS, STATICS, VELOS_PLACE, type Prop, type StaticShape } from './world';
 import { borner, dansAire, ZONES } from './zones';
-import { estPente, hauteurPente, pasRelief, razRelief, relief, type Relief } from './pentes';
+import { assiette, estPente, hauteurPente, pasRelief, razRelief, relief, type Assiette, type Relief } from './pentes';
 
 // Conduite et cotes de chaque genre d'engin : montures.ts (la trottinette est le genre 0 : 7,2 m/s, 26 km/h).
 export const FY_TROTT = GENRES[0].fy, V_TROTT = GENRES[0].v, FREIN_TROTT = GENRES[0].frein;
@@ -37,9 +37,9 @@ export const M_RIEN = 0, M_MONTE = 1, M_ROULE = 2, M_DESCEND = 3;
  *  (monte) ou va (descente) ; v vitesse, roulis (positif à gauche). Un engin du parc ne bouge pas, c'est le corps qui y va et en
  *  revient : `de`, où est l'engin ; `a`, d'où le corps vient (monte) ou va (descente). */
 /** `coup` : vitesse perdue d'un coup à ce pas, de face contre un obstacle (m/s) ; `cale` : temps avant de repartir (s). */
-/** `rel` : sa hauteur sur une pente ou en vol (T594). */
-export interface Monture { rel: Relief; coup: number; cale: number; e: number; k: number; u: number; v: number; roulis: number; de: Pose2; a: { x: number; y: number }; genre: number }
-export const makeMonture = (): Monture => ({ rel: relief(), coup: 0, cale: 0, e: M_RIEN, k: -1, u: 0, v: 0, roulis: 0, de: { x: 0, y: 0, h: 0 }, a: { x: 0, y: 0 }, genre: 0 });
+/** `rel` : sa hauteur sur une pente ou en vol ; `tenue` : son cabré et son roulis, les mêmes pour l'engin et pour qui le monte (T594). */
+export interface Monture { rel: Relief; tenue: Assiette; coup: number; cale: number; e: number; k: number; u: number; v: number; roulis: number; de: Pose2; a: { x: number; y: number }; genre: number }
+export const makeMonture = (): Monture => ({ rel: relief(), tenue: { p: 0, r: 0 }, coup: 0, cale: 0, e: M_RIEN, k: -1, u: 0, v: 0, roulis: 0, de: { x: 0, y: 0, h: 0 }, a: { x: 0, y: 0 }, genre: 0 });
 export function makeTrotts(): Trott[] {
   return STATICS.filter(s => s.tag === 'scooter').map((rond, i) => {
     const h = TOURS[i] ?? Math.PI / 2;
@@ -212,7 +212,16 @@ function avance(m: Monture, s: WalkerState, a: Autour, dt: number): number {
 }
 /** Un pas d'un corps sur sa trottinette : (mx, my) la direction voulue (norme ≤ 1). Rend la vitesse d'un choc qui jette à terre
  *  (la trottinette est alors à lâcher par l'appelant), 0 sinon. */
-export function pasTrott(m: Monture, l: readonly Trott[], s: WalkerState, mx: number, my: number, a: Autour, dt: number): number {
+/** Deux roues : d'aplomb en travers d'une pente ; le quad et la rosalie en épousent le dévers. */
+export const aDeuxRoues = (genre: number): boolean => genre !== G_QUAD && genre !== G_ROSALIE;
+const cible: Assiette = { p: 0, r: 0 };
+// la tenue rejoint la surface (ou la trajectoire) en un dixième de seconde
+function tenir(m: Monture, s: WalkerState, dt: number): void {
+  if (m.rel.air) { cible.p = det.atan2(m.rel.vz, Math.max(4, m.v)); cible.r = 0; } else assiette(s.x, s.y, s.h, aDeuxRoues(m.genre), cible);
+  const k = Math.min(1, 12 * dt);
+  m.tenue.p += (cible.p - m.tenue.p) * k; m.tenue.r += (cible.r - m.tenue.r) * k;
+}
+function avancerTrott(m: Monture, l: readonly Trott[], s: WalkerState, mx: number, my: number, a: Autour, dt: number): number {
   if (m.e === M_RIEN) return 0;
   m.coup = 0;
   // la hauteur vient d'ailleurs (monté là, reposé, déplacé) : elle repart de la sienne
@@ -255,6 +264,11 @@ export function pasTrott(m: Monture, l: readonly Trott[], s: WalkerState, mx: nu
   } else m.v = Math.max(0, m.v - g.libre * dt);
   m.roulis += (borne(det.atan2(m.v * vire / dt, 9.8) * 0.8, Math.abs(g.penche)) * Math.sign(g.penche) - m.roulis) * Math.min(1, 7 * dt);
   return choc(avance(m, s, a, dt), g.choc);
+}
+export function pasTrott(m: Monture, l: readonly Trott[], s: WalkerState, mx: number, my: number, a: Autour, dt: number): number {
+  const choc = avancerTrott(m, l, s, mx, my, a, dt);
+  if (m.e !== M_RIEN) tenir(m, s, dt); else m.tenue.p = m.tenue.r = 0;
+  return choc;
 }
 const choc = (v: number, seuil: number) => (v > seuil ? v : 0);
 /** Le corps entre l'engin (k = 0) et sa place à côté (k = 1). */

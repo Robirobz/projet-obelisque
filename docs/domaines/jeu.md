@@ -176,6 +176,10 @@ One rule for every body in `shared/escalade.ts` (deterministic, no rendering): `
 - **Limits:** bodies lying on a slope are drawn flat (B911). The large pyramid's north, south and east feet are lined with basin rims: on wheels from the ground one goes up by the west face (either side of the porch) or by the small pyramids, and a slow descent on the other faces stops at the rim. Rider jumps of other players are drawn from `z` (8 m at most). Not verified: frame time, an iPhone, two real phones.
 - **Files:** `shared/pentes.ts`, `client/src/jeu/relief.ts`. **Checks:** `pentes.test.mjs` (on the real Louvre pack).
 
+- **Vehicle and rider stay together** (`client/src/jeu/assiette.ts`): one rule gives the height, pitch and roll of both. Two-wheelers stay upright across a face, the quad and the rosalie follow it; the rider pitches with the vehicle (`Pose.trottTangage`). On the ground the pitch comes from the surface under the two axles (`shared/pentes.ts` `assiette`, `appui`), so no wheel sinks at the foot of a face.
+- **Street scooters and motos taken away** (more than 8 m, back under 6 m) move to their own mesh `t325-emmenes` (`userData.mobile`): deep in a zone, the fixed scenery of the square is not drawn (`zones/zones.ts`), and they vanished under their rider. Cost: one more draw call while one is away. Checks: `test/pentes-engins.test.ts`, `test/zones-chaine.test.mjs`.
+- **Small pyramids on wheels**: all three can be reached from the ground, from every side but the one facing the large pyramid (basins).
+
 ## Files
 
 - resume (T481): `jeu/lieu-memoire.ts` (pure: encoding, free point, when to write), `jeu/souvenir.ts` (storage, start)

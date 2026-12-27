@@ -101,3 +101,31 @@ export function pasRelief(r: Relief, s: Mobile, x0: number, y0: number, envol: b
 }
 /** Un corps qui survole (z au-dessus de `haut`) ne touche pas ce qui est plus bas que lui. */
 export const survole = (z: number | undefined, haut: number): boolean => z !== undefined && z > 0.6 && haut < z;
+
+/** Demi-empattement (m) : deux-roues et engins du parc, voitures. */
+export const DEMI_ENGIN = 0.6, DEMI_AUTO = 1.2;
+const bouts = { av: 0, ar: 0, sol: 0 };
+// la surface sous les deux trains ; une marche (le mur du porche) n'est pas une pente, elle arrête et ne soulève pas
+function sonder(x: number, y: number, h: number, demi: number): typeof bouts {
+  const c = det.cos(h) * demi, s = det.sin(h) * demi, sol = hauteurPente(x, y), max = sol + 1.3 * demi + 0.4;
+  const av = hauteurPente(x + c, y + s), ar = hauteurPente(x - c, y - s);
+  bouts.sol = sol; bouts.av = av > max ? sol : av; bouts.ar = ar > max ? sol : ar;
+  return bouts;
+}
+/** Hauteur où dessiner un véhicule posé : au pied d'une face, ses deux trains portent, aucune roue n'entre dans le pavé ni le verre. */
+export function appui(x: number, y: number, h: number, demi: number): number {
+  const b = sonder(x, y, h, demi);
+  return Math.max(b.sol, (b.av + b.ar) / 2);
+}
+/** Tenue d'un véhicule de cap `h` posé en (x, y) : `p` cabré (rad, nez en l'air), `r` roulis (positif : le côté droit descend).
+ *  `droit` : un deux-roues reste d'aplomb en travers d'une pente, son pilote le tient. */
+export interface Assiette { p: number; r: number }
+const ga: Gradient = { gx: 0, gy: 0 };
+export function assiette(x: number, y: number, h: number, droit: boolean, out: Assiette, demi = DEMI_ENGIN): Assiette {
+  gradientPente(x, y, ga);
+  const cos = det.cos(h), sin = det.sin(h);
+  const b = sonder(x, y, h, demi);
+  out.p = det.atan2(b.av - b.ar, 2 * demi);
+  out.r = droit ? 0 : -det.atan2((ga.gx * sin - ga.gy * cos) * det.cos(out.p), 1);
+  return out;
+}

@@ -51,7 +51,7 @@ export const selle: FabriqueCouche = k => {
         deuxOs(P, Q, R, ua, la, ha, cible, pole, true);
         for (const d of SUB[ha]) if (d !== ha) { Q[d].copy(Q[ha]); parent(R, d, META.parent[d]); }
       }
-      c.lean += ((c.q.trottRoulis ?? 0) - c.lean) * w; c.pitch *= 1 - w;
+      c.lean += ((c.q.trottRoulis ?? 0) - c.lean) * w; c.pitch += (-(c.q.trottTangage ?? 0) - c.pitch) * w;
     } },
   ] };
 };
