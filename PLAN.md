@@ -27,6 +27,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
+| T581 | **PRIORITY (owner, 27 Dec): connecting streets** (Malesherbes, Pépinière, Rome, Arcade, Mathurins, Vignon, Godot-de-Mauroy, Sèze), one PR, real shops, final detail. T582 to T592: `docs/lieux/rues-liaison.md` | doing | orchestrator | |
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
@@ -47,7 +48,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 |---|---|
 | B544 | Left of B365/B364 (T246): a relayed player's climb gets no kept speed, no hands along an oblique edge, no reach, no sloped top; needs the message and the server (see B248) |
 | B545 | Left of B406 (T246): on pack bodies the bite and the bat in hand are measured on the bench, not looked at; phone chest margin measured against the trunk template, not the mesh; punch with the phone 0.9 cm off; vendor's arm against the hatch |
-| B530 | Found in T250: 3 m from the west first row, looking 43° into the garden, alpha-tested layers reach 0.44 (T233 said 0.30); between 3.3 and 5 m of a trunk the crown is still a picture turning with the camera (only if tilted up); the bowl's underside is plain and dark (settled by T397). Detail: `PLAN-archive.md` |
+| B530 | T250: west rows of the garden, alpha-tested layers reach 0.44; crowns between 3.3 and 5 m still turn with the camera. Detail: `PLAN-archive.md` |
 | B741 | After T392: give the zones' trees a chosen look (`poserAllure`) and redraw the baked tree shadows on the new outlines |
 | B531 | Found in T250: the railing of the east garden gate (by the Tuileries terrace wall, another mesh than the west fence of `bords.ts`) still has fat matte-yellow pyramid tips; give it the slender gilded spearheads of T250 (`GRILLE`) |
 | B283 | After T111: the loggia glass mask (1024 × 512) could be stored at half width (about −1.4 MB of GPU memory) if soft glass edges on the pavilions hold up close; each pavilion flank repeats one bay variant three times. |

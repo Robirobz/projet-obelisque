@@ -1,0 +1,35 @@
+# Les rues de liaison (T581, 27 déc.)
+
+Demande du propriétaire, plan de Paris annoté à l'appui : relier les espaces déjà faits « pour donner un sentiment de plénitude de possibilités ». Seulement les rues qu'il a tracées en rouge, en une PR, **avec assez de détail pour ne pas avoir à y repasser, commerces calqués sur la réalité compris** (`enseignes.md`). Son tracé a été recalé sur OpenStreetMap (échelle 0,4587 px/m, erreur sous 2 px) : ce sont les rues ci-dessous, pas d'autres.
+
+## Quatre lieux, tous ouverts aux voitures, `proto` 9
+
+| Lieu | Rues, axe dans le repère de la place | Long. | Commerces relevés | Portes |
+|---|---|---|---|---|
+| `malesherbes` | boulevard Malesherbes, (-90 ; 535) → (-435 ; 817) | 446 m | 39 | parent `augustin` (bout sud de son boulevard) ; lien `madeleine` (angle sud-ouest de la place) |
+| `pepiniere` | rue de la Pépinière (-494 ; 937) → (-285 ; 1072) ; rue de Rome (-265 ; 1079) → (-109 ; 1017) → (-111 ; 992) ; rue de l'Arcade, bout nord (-240 ; 1070) → (-195 ; 985) | 538 m | 44 | parent `augustin`, deux passages (Pépinière, Arcade) ; liens `havre` (cour de Rome), `haussmann` (rue de Rome) |
+| `mathurins` | rue des Mathurins, (-215 ; 868) → (-14 ; 943) | 215 m | 24 | parent `tronchet` ; lien `augustin` (square Louis XVI) |
+| `vignon` | rue Vignon (-2 ; 904) → (81 ; 668) ; rue des Mathurins (14 ; 951) → (68 ; 970) ; rue Godot-de-Mauroy (68 ; 965) → (131 ; 668) ; rue de Sèze (131 ; 668) → (61 ; 668) | 681 m | 111 | parent `tronchet`, deux passages (Vignon, Mathurins) ; lien `madeleine` (rue de Sèze) |
+
+Positions des portes à 5 m près : le constructeur les pose au nu des façades du lieu voisin. Les rues traversées et non rouges restent fermées, dessinées sur quelques mètres.
+
+## Ce que le moteur ne sait pas encore (T582, avant les raccords)
+
+1. **Une paire de lieux, deux passages** : `augustin`–`pepiniere` et `tronchet`–`vignon`. Aujourd'hui `defautsChaine` refuse « plus d'une porte » par paire.
+2. **Un carrefour, plusieurs voisins** : au bout de la rue Tronchet, les portes de `vignon` (904 et 951), de `mathurins` (943, en face) et de `haussmann` (960) tiennent en 60 m, vues l'une de l'autre. La règle veut 210 m, ou 70 m et cachées ; deux lieux chargés et dessinés au plus.
+
+Ce qu'il faut obtenir : au carrefour, le joueur prend la rue qu'il veut sans attendre devant une barrière quand le réseau est normal, et rien n'apparaît ni ne disparaît en vue ; ailleurs, les règles et les coûts d'aujourd'hui ne changent pas. Le plafond de 150 appels et 350 000 triangles par vue tient toujours, la mémoire des textures reste bornée et chiffrée.
+
+## Tâches
+
+| ID | Sujet | Backlog réservé |
+|---|---|---|
+| T582 | moteur : passages multiples et carrefour, sur catalogue d'essai | B909, B910 |
+| T583, T584 | `malesherbes` : relevé et brouillon ; dessin | B911, B912 |
+| T585, T586 | `pepiniere` : relevé et brouillon ; dessin | B913, B914 |
+| T587, T588 | `mathurins` : relevé et brouillon ; dessin | B915, B916 |
+| T589, T590 | `vignon` : relevé et brouillon ; dessin | B917, B918 |
+| T591 | raccords : ouvrir chaque porte dans `augustin`, `madeleine`, `tronchet`, `haussmann`, `havre`, noms sur la carte | B919, B920 |
+| T592 | relecture unique, puis une correction | B921, B922 |
+
+Budgets au départ : premier paquet à 75 % au plus ; garder 3 000 triangles, 11 appels et 150 Ko par porte pour les vues lointaines des voisins. Priorité : commerces et rez-de-chaussée, puis façades et notables, puis vie.
