@@ -282,6 +282,23 @@ For `rues-liaison.md`. A place builder writes these fields literally.
 - Limits: a carrefour works inside a chain only; a failed member follows the ordinary retries (30 s, rarer after 3) while the others open; a car from the Madeleine at full speed may still find a slot taken until the zone behind is out of view (not tested). Without the group, the same crossing holds the player at a barrier (control in the test).
 - Proof (`t582-carrefour.test.mjs`, synthetic `t582-essai.mjs`, gates at the real points; 1.5 s download): each of the four openings to and fro, walking at 6 m/s and a point driving at 14 m/s: no step held, 4 zones at most, nothing leaving the picture in view, each pack fetched once (walking). 8 s download: held at the barrier, then through. Damaged pack: that gate shut, the others open. Server level 8: all shut.
 
+## Gate annexes (T600, 27 Dec)
+
+A gate's pieces (barrier, far view of the neighbour, its sheets) ship as a small pack of the zone, `zones/<nom>-<voisin>[-<porte>]-v<n>.txt`, fetched and built with it. Decision: `rues-liaison.md`.
+
+- **Fiche**, `paquet.annexes`, one entry per gate (the catalogue's `annexes` is generated from it):
+  - `voisin`, `porte` (the gate's `nom`, only for a second gate of a pair), `version` (of the annex file), `portee` (m, default 150);
+  - `coupe` { `long` 150, `large` 16, `depuis` (default `sol[1]`) }: what of the main pack lies beyond the gate, in the gate's frame; `retirer` [[x0, y0, x1, y1]]: more boxes, game metres;
+  - `zone`, `sol`, `pixels`, `yeux`, `demi`, `fondre`: the far view, as `voisin.raccorder` reads them (no `zone`: barrier only); `sans`: pieces of it left out (`volumes`, `feuilles`, `mur`, ...);
+  - `barriere` [x0, x1, recul] in the gate's frame (recul > 0: towards the neighbour; within 1.2 m of every stop of the area).
+- **Build.** `lieu.py <nom>` builds the main pack then `commun/annexe.py`; `--annexes` redoes only the latter from the built pack (1 min for `augustin`). Bump `paquet.version` when the cut changes, the annex `version` when its content does. Build the neighbour first; a neighbour rebuilt later is not detected (run `--annexes` again).
+- **The closed end keeps its look.** Main meshes hold, at the end of their indices, the triangles the gate replaces (`coupes`: [key, triangles]); ground sheets are clipped on the plane. No extra draw call. Solids beyond the gate and outside the area are dropped.
+- **Engine** (`annexes.ts`, `zones.ts`). The zone shows only once its annexes are in or lost (`REGLES.ANNEXE` = 8 s of game time after the main pack, two tries). Within `portee` of the gate (3 m margin) the far view replaces the closed end; beyond, the reverse (150 m: the project's "in view"). Neighbour shown: both go. No annex: closed end as before, the neighbour is not asked from this side and its barrier stays up (never from the other side). A neighbour not in the catalogue (`horsJeu`): nothing fetched. Freed with the zone. Textures: the annex's first, then the zone's; identical ones are shared by the tool.
+- **Limits** per zone, all annexes: 400,000 bytes, 4 MiB of textures (`budget-annexes`); the control counts calls and triangles with the annex within reach.
+- **`augustin` to `malesherbes`** (measured 27 Dec, `lieu.mjs augustin`): annex 236,840 bytes, 3.40 MiB, 1,333 triangles, 4 calls; `augustin` 2,074,840 bytes (main), 59,540 triangles and 40 calls at worst, no room left. Far view without trees or volumes (`sans`: 6 calls and 4,431 triangles more did not fit).
+- **Left for T601.** `augustin`: nothing required (check the sidewalk that stops 9 m short, `malesherbes.md`, "T596"). `madeleine`: its own entry for `malesherbes` (link gate), and `malesherbes` `liens`; then remove `horsJeu`. `remplace` needs no `zone-augustin-loin-*`: the engine hides the far view itself.
+- **Not verified:** iPhone, frame time, a failed annex on a real network. A failed annex is retried only when the zone loads again.
+
 ## Gates reached by car (T550, 26 Dec)
 
 - **Which gate loads** (`chemin`, `cycle.ts`): on foot the nearest. Above 6 m/s the distance blends (up to 12 m/s) into what is left of the road along the heading: sideways offset counts triple beyond 10 m, going back four times. A closed gate is asked for when that road takes under 9 s. Only one closed gate may start (`voulue`, `zones.ts`).
