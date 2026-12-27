@@ -62,7 +62,9 @@ Six lieux. La porte est celle par où l'on entre ; la normale va du parent vers 
 - B968 : `fayette`: `t651-commerces` red on the branch: the survey table says « Le Cintre Malin » at s 181, the fiche still paints the older name
 - B969 : `peletier`: third building of row 19 at the default 23.0 m since `fronts_par_immeuble` (no floors in the survey), rows 16, 26, 27 re-cut too: check against BD TOPO; lower-case « à » missing in `enseignes_rue.py` (two names in capitals)
 - B962 : Unsearched Maubeuge shop names (`commerces.md`)
-- B956 : (T656) `maubeuge4`: detail (Gare du Nord arches, letters, gate, glass roof; Lariboisière; shop fronts; Magenta-side markings), widths against the survey, then the joining to `maubeuge3`
+- B956 : (T656) `maubeuge4`: étape 2 faite (gare, immeubles récents, passerelle, viaduc : `maubeuge4.md`) ; reste marquages et largeurs contre le relevé, devantures ouest, hauteurs en jeu, puis le raccord à `maubeuge3`
+- B976 : `maubeuge4`, passerelle : pile au milieu de la chaussée (photo de 2020) ; au raccord, vérifier marquages, voitures IA et caméra sous les arches
+- B977 : `zones.md` est à 15 999 octets sur 16 000 : `chapelle.py`, `gare_nord.py`, `facade_trame.py` et `t656-edifices.test.mjs` n'y sont pas listés (ils le sont dans `fiche.md`)
 - B962 : Maubeuge shop names still unsearched (unmarked in `commerces.md`, mostly sud and `peletier`): search and replace before those packs
 - B951 : `peletier` / `maubeuge1`, place Kossuth hors du cadre et du relevé ; à fermer au raccord. La pierre de Notre-Dame-de-Lorette diffère entre les deux lieux : prendre celle du relevé.
 - B958 : `maubeuge1`, pan clair sous la tour au bout de la rue Lamartine ; arêtes sans façade au-delà de 47 m. Dépassement de 509 triangles à l'étape 2 accepté (34 791 sur 60 000).
