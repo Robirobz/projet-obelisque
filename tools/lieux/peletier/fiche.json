@@ -3,7 +3,7 @@
   "horsJeu": "T652 : pas encore raccordé à `fayette` (étape à part)",
   "rang": 17,
   "paquet": {
-    "version": 4,
+    "version": 5,
     "constructeur": "croisee",
     "releve": {
       "bbox": [
@@ -125,6 +125,22 @@
         [
           -105,
           173
+        ],
+        [
+          -105,
+          278
+        ],
+        [
+          -99,
+          290
+        ],
+        [
+          -75,
+          290
+        ],
+        [
+          -105,
+          252
         ]
       ],
       "etages": [
@@ -600,82 +616,6 @@
             40
           ],
           "graisse": 0.24
-        },
-        "calque": {
-          "metier": "image",
-          "rang": "T",
-          "c": [
-            236,
-            118,
-            30
-          ],
-          "nom": "Le Calque Pressé",
-          "lettres": [
-            250,
-            248,
-            240
-          ],
-          "graisse": 0.22,
-          "rang0": 1
-        },
-        "cases": {
-          "metier": "culture",
-          "rang": "T",
-          "c": [
-            198,
-            40,
-            40
-          ],
-          "nom": "CASES EN CASCADE",
-          "fond": [
-            250,
-            222,
-            54
-          ],
-          "lettres": [
-            30,
-            30,
-            34
-          ],
-          "graisse": 0.22
-        },
-        "croque": {
-          "metier": "pain",
-          "rang": "T",
-          "c": [
-            228,
-            120,
-            50
-          ],
-          "nom": "La Croque Rieuse",
-          "lettres": [
-            255,
-            246,
-            222
-          ],
-          "genre": "main",
-          "rang0": 2
-        },
-        "besicles": {
-          "metier": "optique",
-          "rang": "E",
-          "c": [
-            20,
-            50,
-            120
-          ],
-          "nom": "Les Besicles d'Oscar",
-          "fond": [
-            244,
-            244,
-            240
-          ],
-          "lettres": [
-            20,
-            50,
-            120
-          ],
-          "drapeau": "dr-besicles"
         }
       },
       "commerces": [
@@ -836,38 +776,6 @@
           ],
           10.0,
           "tarif"
-        ],
-        [
-          [
-            -81.2,
-            272.1
-          ],
-          7.2,
-          "calque"
-        ],
-        [
-          [
-            -87.2,
-            276.8
-          ],
-          6.4,
-          "cases"
-        ],
-        [
-          [
-            -89.6,
-            259.9
-          ],
-          6.0,
-          "croque"
-        ],
-        [
-          [
-            -95.4,
-            264.3
-          ],
-          7.0,
-          "besicles"
         ]
       ],
       "voisines_distinctes": true,
@@ -875,7 +783,49 @@
       "terrasses": 0,
       "angles_arrondis": true,
       "variantes": true,
-      "rdc_sobre": true
+      "rdc_sobre": true,
+      "voisin": [
+        {
+          "nom": "maubeuge1",
+          "zone": [
+            -60,
+            -3,
+            90,
+            170
+          ],
+          "sol": [
+            -45,
+            7,
+            45,
+            80
+          ],
+          "pixels": 400,
+          "yeux": [
+            4,
+            110,
+            12
+          ],
+          "barriere": [
+            -7.2,
+            7.6,
+            0.3
+          ]
+        }
+      ],
+      "fronts_net": [
+        [
+          -70.62,
+          -100,
+          200,
+          400
+        ],
+        [
+          -81.47,
+          -100,
+          -70.62,
+          259
+        ]
+      ]
     }
   },
   "catalogue": {
