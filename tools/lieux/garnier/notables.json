@@ -73,7 +73,7 @@
    "x": 500,
    "y": 914,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
     "angle arrondi sur la place",
     "devanture sombre",
@@ -83,8 +83,7 @@
     "OpenStreetMap, 27 déc. 2026",
     "docs/details-garnier.md"
    ],
-   "tache": "T622",
-   "cout": "devanture sombre, nom en capitales claires, à l'angle est de la place (T622)"
+   "piece": "tools/lieux/commun/boutiques_garnier.py"
   },
   {
    "osm": "n12139277959",
@@ -92,7 +91,7 @@
    "x": 307,
    "y": 896,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
     "hôtel particulier de pierre",
     "porte cochère",
@@ -102,8 +101,7 @@
     "OpenStreetMap, 27 déc. 2026",
     "docs/details-garnier.md"
    ],
-   "tache": "T622",
-   "cout": "devanture de pierre, enseigne dorée et drapeau (T622, boutiques_garnier.py)"
+   "piece": "tools/lieux/commun/boutiques_garnier.py"
   },
   {
    "osm": "n1650221896",
@@ -111,7 +109,7 @@
    "x": 466,
    "y": 1066,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
     "façade de pierre à grandes baies",
     "vitrage clair sans enseigne",
@@ -121,8 +119,7 @@
     "OpenStreetMap, 27 déc. 2026",
     "docs/details-garnier.md"
    ],
-   "tache": "T622",
-   "cout": "devanture de pierre à grandes baies, 14 m (T622) ; pas l'immeuble entier"
+   "piece": "tools/lieux/commun/boutiques_garnier.py"
   },
   {
    "osm": "n5313859512",
@@ -130,18 +127,18 @@
    "x": 333,
    "y": 911,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
     "fonte verte",
     "candélabres en tige",
-    "panneau jaune"
+    "panneau jaune",
+    "forme et place supposées, de mémoire (T622)"
    ],
    "sources": [
     "OpenStreetMap, 27 déc. 2026",
     "docs/details-garnier.md"
    ],
-   "tache": "T622",
-   "cout": "entourage de fonte verte, deux candélabres en tige, panneau jaune sans inscription (T622, commun/garnier_tour.py) ; forme supposée, de mémoire"
+   "piece": "tools/lieux/commun/garnier_tour.py"
   },
   {
    "osm": "n3702669825",
@@ -209,9 +206,7 @@
    "x": 442,
    "y": 867,
    "rang": 2,
-   "etat": "à faire",
-   "tache": "T624",
-   "cout": "une façade et ses stores",
+   "etat": "fait",
    "traits": [
     "stores verts",
     "drapeaux au balcon filant",
@@ -219,24 +214,25 @@
    ],
    "sources": [
     "Panoramax da293bcf, 21 juin 2025, CC BY-SA 4.0"
-   ]
+   ],
+   "piece": "tools/lieux/commun/boutiques_garnier.py"
   },
   {
    "nom": "Monument à Charles Garnier",
    "x": 345,
    "y": 975,
    "rang": 2,
-   "etat": "à faire",
-   "tache": "T623",
-   "cout": "un buste et son socle",
+   "etat": "fait",
    "traits": [
     "buste doré",
     "socle de pierre",
-    "plan gravé"
+    "plan gravé",
+    "forme et place supposées, de mémoire (T622)"
    ],
    "sources": [
     "de mémoire, à vérifier"
-   ]
+   ],
+   "piece": "tools/lieux/commun/garnier_tour.py"
   }
  ]
 }
