@@ -86,7 +86,8 @@ def rue(F, solide, mobilier):
 
 
 def deux_roues(F):
-    """Arceau, vélo et scooter garés (`en_y` : rangés le long de y). Leurs solides sont posés par groupe, chez l'appelant."""
+    """Arceau et scooter garés (`en_y` : rangés le long de y). Leurs solides sont posés par groupe, chez l'appelant. Pas de vélo ici
+    (T563) : un vélo se conduit, le lieu n'en donne que la place (`vie.velos`, `[x, y, cap]`, que le jeu pose et dessine)."""
     def repere(x, y, en_y): return (lambda u, v: (x + v, y + u)) if en_y else (lambda u, v: (x + u, y + v))
     def boite(T, u0, v0, u1, v1, z0, z1, c, faces='hsnoe'):
         (xa, ya), (xb, yb) = T(u0, v0), T(u1, v1); F.bloc(min(xa, xb), min(ya, yb), max(xa, xb), max(ya, yb), z0, z1, c, faces)
@@ -107,14 +108,9 @@ def deux_roues(F):
         T = repere(x, y, en_y)
         for u in (-0.35, 0.35): q = T(u, 0); F.prisme(q[0], q[1], 0.03, 0.03, 0, 0.8, 3, GRIS)
         boite(T, -0.38, -0.03, 0.38, 0.03, 0.78, 0.84, GRIS, 'hbsnoe')
-    def velo(x, y, en_y, c):
-        """Vélo attaché à un arceau : roues à rayons, cadre en tubes, selle, guidon."""
-        T = repere(x, y, en_y); roue(T, -0.52, 0.33); roue(T, 0.52, 0.33)
-        for a, b in (((-0.18, 0.84), (0.38, 0.86)), ((0.38, 0.86), (0.0, 0.3)), ((-0.18, 0.84), (0.0, 0.3)), ((-0.52, 0.33), (-0.18, 0.84)), ((0.52, 0.33), (0.36, 1.0))): tube(T, a, b, 0.022, c)
-        boite(T, -0.3, -0.07, -0.06, 0.07, 0.86, 0.92, NOIR); boite(T, 0.33, -0.25, 0.39, 0.25, 0.98, 1.03, NOIR)
     def scooter(x, y, en_y, c):
         """Scooter garé : petites roues, caisse, selle, tablier, guidon. Ni marque ni plaque lisible."""
         T = repere(x, y, en_y); roue(T, -0.6, 0.22, 10, 0.45, 2); roue(T, 0.62, 0.22, 10, 0.45, 2)
         boite(T, -0.78, -0.16, 0.08, 0.16, 0.26, 0.6, c); boite(T, -0.7, -0.14, 0.0, 0.14, 0.6, 0.76, NOIR); boite(T, 0.08, -0.15, 0.5, 0.15, 0.2, 0.3, NOIR, 'hsn' if not en_y else 'hoe')
         boite(T, 0.46, -0.17, 0.56, 0.17, 0.25, 1.0, c); boite(T, 0.5, -0.3, 0.58, 0.3, 1.0, 1.06, NOIR, 'hbsnoe')
-    return SimpleNamespace(arceau=arceau, velo=velo, scooter=scooter)
+    return SimpleNamespace(arceau=arceau, scooter=scooter)
