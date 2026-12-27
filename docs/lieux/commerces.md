@@ -117,86 +117,92 @@ Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le bou
 3. **Royale et Madeleine** : faits (T566). Aucune photo plus récente trouvée.
 4. **Haussmann** (ouest) et **Augustin** : faits (T570) ; l'est du boulevard est T569, dans `opera`.
 
-## amsterdam (T616, 27 déc.) : relevé et noms proposés, rien de dessiné
+## amsterdam (T616, T618, 27 déc.) : relevé, rien de dessiné
 
-OSM seul (dates de 2024 à 2026 quand elles existent), aucune photo vue : ordre et position à revoir avant de dessiner, commerces manquants probables. y en mètres depuis la porte côté gare (repère de `details-amsterdam.md`). Noms : au moins deux sons d'écart à l'oreille, jugés à la main (pas par `t553-commerces`) ; homonymes non cherchés, registre non consulté. Même nom qu'ailleurs pour les chaînes déjà nommées.
+Ordre et position d'après OSM ; « vue MM/AA » : lu sur une photo (T618, vues de `details-amsterdam.md`), « OSM seul » : non vu. y en mètres depuis la porte côté gare. Noms : au moins deux sons d'écart à l'oreille, jugés à la main ; homonymes non cherchés, registre non consulté. Même nom qu'ailleurs pour les chaînes déjà nommées.
 
 **Côté pair (nord-est)**
 
-| y | Réel | Jeu |
-|---|---|---|
-| 0 | Grand hôtel de Normandie | Grand Hôtel de Neustrie |
-| 14 | La Poste | La Poste (bureau, sans logo) |
-| 26 | Okaïdi | Okili |
-| 37 | King Jouet | Roi Joujou |
-| 42 | Deskeo | Burelio (bureaux) |
-| 54 | La Caravelle | La Goélette |
-| 75 | Grand Hôtel du Havre | Grand Hôtel de l'Estuaire |
-| 81 | Pita Kebab | Broche du Coin |
-| 89 | Hôtel du Calvados | Hôtel du Bocage |
-| 97 | Hôtel de Dieppe | Hôtel des Falaises |
-| 100 | Mélodie | La Ritournelle |
-| 107 | Hôtel Phileas | Hôtel Passepartout |
-| 114 | Austin's Saint-Lazare | Hôtel Winston |
-| 120 | L'Atlantique | Le Grand Large |
-| 124 | Éphèse, ERA | Milet, Agence Ligérienne |
-| 183 | Pret A Manger (place, en retrait) | Prêt à Grignoter |
-| 196 | Kiosque à journaux | Journaux |
-| 205 | Hôtel de Genève (en retrait) | Hôtel du Léman |
-| 214 | Les Hirondelles (en retrait) | Les Martinets |
-| 232 | Maison Dujardin | Maison Duverger |
-| 234 | GrandOptical ; Hainque-Perrin | Grand'Optique ; Copies Perrault |
-| 243 | Hôtel Opéra Deauville | Hôtel Lyrique Cabourg |
-| 250 | Ultra | Extrême |
-| 262 | Maxi destockage | Grand Déstock |
-| 302 | Krys | Kristal Optique |
-| 323 | La Belle Quille | La Jolie Quille |
-| 326 | Pixou | Mobile Pixel |
-| 330 | Melina M Styliste | Coiffure Malina |
-| 333 | Mikä | Lunettes Nika |
-| 343 | Tim Pouce (deux vitrines) | Petit Poucet |
-| 378 | Land&Monkeys | Terre et Singes |
-| 392 | Saga des marques | La Geste des Griffes |
-| 396 | Stock Griffes | Réserve Couture |
-| 405 | R & S | Seigle et Raisin |
-| 407 | La Dinette de Louis (angle de Liège) | La Table de Léon |
+| y | Réel | Jeu | Source |
+|---|---|---|---|
+| 0 | Grand hôtel de Normandie | Grand Hôtel de Neustrie | OSM seul |
+| 14 | La Poste | La Poste (bureau, sans logo) | OSM seul |
+| 26 | Okaïdi | Okili | vue 07/26 |
+| 37 | King Jouet | Roi Joujou | vue 07/26 |
+| 42 | Deskeo | Burelio (bureaux) | OSM seul |
+| 54 | La Caravelle | La Goélette | vue 07/26 (tabac, store rouge) |
+| 75 | Grand Hôtel du Havre | Grand Hôtel de l'Estuaire | vue 09/23, 07/26 (pierre, lettres dorées) |
+| 81 | Pita Kebab | Broche du Coin | OSM seul |
+| 89 | Hôtel du Calvados | Hôtel du Bocage | OSM seul |
+| 97 | Hôtel de Dieppe | Hôtel des Falaises | OSM seul |
+| 100 | Mélodie | La Ritournelle | vue 07/26 (brasserie, lettres rouges) |
+| 107 | Hôtel Phileas | Hôtel Passepartout | OSM seul |
+| 114 | Austin's Saint-Lazare | Hôtel Winston | OSM seul |
+| 120 | L'Atlantique | Le Grand Large | vue 07/26 (brasserie noire) |
+| 124 | Éphèse, ERA | Milet, Agence Ligérienne | OSM seul |
+| 183 | Pret A Manger (place, en retrait) | Prêt à Grignoter | OSM seul |
+| 196 | Kiosque à journaux | Journaux | OSM seul |
+| 205 | Hôtel de Genève (en retrait) | Hôtel du Léman | OSM seul |
+| 214 | Les Hirondelles (en retrait) | Les Martinets | vue 07/25 (angle y 214, store rouge et blanc) |
+| 232 | Maison Dujardin | Maison Duverger | OSM seul |
+| 234 | GrandOptical ; Hainque-Perrin | Grand'Optique ; Copies Perrault | GrandOptical vue 07/25 ; l'autre OSM |
+| 243 | Hôtel Opéra Deauville | Hôtel Lyrique Cabourg | vue 07/26 (store bleu) |
+| 250 | Ultra | Extrême | OSM seul |
+| 262 | Maxi destockage | Grand Déstock | OSM seul |
+| 302 | Krys | Kristal Optique | vue 07/26 (bleu, angle de Milan) |
+| 323 | La Belle Quille | La Jolie Quille | OSM seul |
+| 326 | Pixou | Mobile Pixel | OSM seul |
+| 330 | Melina M Styliste | Coiffure Malina | OSM seul |
+| 333 | Mikä | Lunettes Nika | OSM seul |
+| 343 | Tim Pouce (deux vitrines) | Petit Poucet | vue 07/26 (pierre, lettres dorées) |
+| 378 | Land&Monkeys | Terre et Singes | vue 07/26 (devanture bleu clair, nom non lu) |
+| 392 | Saga des marques | La Geste des Griffes | OSM seul |
+| 396 | Stock Griffes | Réserve Couture | OSM seul |
+| 405 | R & S | Seigle et Raisin | OSM seul |
+| 407 | La Dinette de Louis (angle de Liège) | La Table de Léon | OSM seul |
 
 **Côté impair (la gare, puis sud-ouest)**
 
-| y | Réel (et numéro) | Jeu |
-|---|---|---|
-| 16 | 13 Dunkin' | Dunkerque Donuts |
-| 36 | Aux Merveilleux | Aux Meringués |
-| 57 | Starbucks | Starbrick Coffee |
-| 122 | Avis et Budget | Avril et Pécule (location) |
-| 168 | Mini Market | Petit Marché |
-| 179 | Club des Vapoteurs | Cercle des Vapeurs |
-| 191 | 21 Pacha Kebab | Sultan Grill |
-| 195 | Pharmacie d'Amsterdam | Pharmacie |
-| 235 | Midoré | Mie Dorée |
-| 247 | Bro's | Les Frangins |
-| 251 | Bai Wei | Jardin de Jade |
-| 257 | Europe Audition | Audition Continentale |
-| 273 | Europe Vision | Optique Continentale |
-| 279 | Hôtel Exe Paris Centre | Hôtel Axe |
-| 294 | 31 Pharmacie de l'Europe | Pharmacie |
-| 311 | Sergio Bossi | Coiffure Silvio |
-| 318 | Optical Service | Service Lunettes |
-| 323 | Yapoké | Poké Yama |
-| 328 | Urbano Café | Café Citadin |
-| 334 | Frichti | Fricot |
-| 341 | La Bonbonnerie | La Dragéerie |
-| 347 | 39 La Gavotte | La Bourrée |
-| 355 | Saga Des Marques | La Geste des Griffes |
-| 362 | Promotion 7 | Rabais 9 |
-| 370 | Poké'up | Bol Levant |
-| 379 | Entier | Complet |
-| 384 | Mister Garden | Monsieur Potager |
-| 389 | Howard's | Edward's |
-| 392 | Millions Bijoux | Mille Éclats |
-| 395 | cordonnier (sans nom) | Cordonnerie |
-| 399 | Tabac Le Liège ; Demain Peut être (angle) | Tabac le Bouchon ; À la Saint-Glinglin |
-| 411 | Le Kiosque de Paris | Journaux |
+| y | Réel | Jeu | Source |
+|---|---|---|---|
+| 16 | 13 Dunkin' | Dunkerque Donuts | OSM ; rien sur la rue (gare) |
+| 36 | Aux Merveilleux | Aux Meringués | OSM ; rien sur la rue (gare) |
+| 57 | Starbucks | Starbrick Coffee | OSM ; rien sur la rue (gare) |
+| 122 | Avis et Budget | Avril et Pécule (location) | OSM seul |
+| 168 | Mini Market | Petit Marché | vue 07/26 |
+| 179 | Club des Vapoteurs | Cercle des Vapeurs | OSM seul |
+| 191 | 21 Pacha Kebab | Sultan Grill | vue 07/25 (rouge) |
+| 195 | Pharmacie d'Amsterdam | Pharmacie | vue 07/25, 07/26 |
+| 235 | Midoré | Mie Dorée | OSM seul |
+| 247 | Bro's | Les Frangins | OSM seul |
+| 251 | Bai Wei | Jardin de Jade | OSM seul |
+| 257 | Europe Audition | Audition Continentale | OSM seul |
+| 273 | Europe Vision | Optique Continentale | OSM seul |
+| 279 | Hôtel Exe Paris Centre | Hôtel Axe | vue 07/26 |
+| 294 | 31 Pharmacie de l'Europe | Pharmacie | OSM seul |
+| 311 | Sergio Bossi | Coiffure Silvio | vue 07/26 (rouge) |
+| 318 | Optical Service | Service Lunettes | OSM seul |
+| 323 | Yapoké | Poké Yama | OSM seul |
+| 328 | Urbano Café | Café Citadin | OSM seul |
+| 334 | Frichti | Fricot | OSM seul |
+| 341 | La Bonbonnerie | La Dragéerie | OSM seul |
+| 347 | 39 La Gavotte | La Bourrée | vue 07/26 (crêperie) |
+| 355 | Saga Des Marques | La Geste des Griffes | OSM seul |
+| 362 | Promotion 7 | Rabais 9 | OSM seul |
+| 370 | Poké'up | Bol Levant | OSM seul |
+| 379 | Entier | Complet | vue 07/26 (vert sombre) |
+| 384 | Mister Garden | Monsieur Potager | vue 07/26 (store bleu) |
+| 389 | Howard's | Edward's | OSM seul |
+| 392 | Millions Bijoux | Mille Éclats | OSM seul |
+| 395 | cordonnier (sans nom) | Cordonnerie | OSM seul |
+| 399 | Tabac Le Liège ; Demain Peut être (angle) | Tabac le Bouchon ; À la Saint-Glinglin | OSM seul |
+| 411 | Le Kiosque de Paris | Journaux | OSM seul |
+
+**Vus, absents du relevé** : y -5 pair, restauration rapide Burger King (09/23, « Burger Marquis » comme au `havre`) ; vers y 270 pair, matériel médical (nom lu en partie) → « Santé Confort » ; angle de Liège, banque (logo vert, 04/26) → « Banque » ; La Grande Récré (09/23) a laissé la place à King Jouet.
+
+**Sans boutique** : aucune devanture vue sur le flanc de la gare (y 30–130) : les trois enseignes OSM y 16, 36, 57 sont sans doute à l'intérieur, à ne pas dessiner.
+
+**Noms trop proches d'une grande marque, à changer (proposés, pas appliqués ; partout à la fois)** : Starbrick Coffee → « Le Grain Voyageur » ; Prêt à Grignoter → « Croque-Pressé » ; Grand'Optique → « Lunettes Grand Angle » ; Dunkerque Donuts → « Les Beignets du Phare » ; Roi Joujou → « La Toupie Folle ». Les trois premiers sont déjà en jeu ou retenus au `havre` et à `tronchet`.
 
 ## Rue d'Amsterdam haute et place de Clichy (T617)
 

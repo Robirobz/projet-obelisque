@@ -7539,3 +7539,8 @@ Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici,
 ## T617 : lieu `clichy` (rue d'Amsterdam haute et place de Clichy), 27 déc. 2026
 
 Premier jet hors du jeu : fiche `croisee` en repère tourné, paquet `clichy-v1`, monument Moncey (`commun/moncey.py`, pièce `moncey`, d'après la vue Panoramax a637d124), voitures garées, `notables.json`, `docs/details-clichy.md`, commerces dans `commerces.md`. `lieu.mjs clichy` OK. Suites de rendu et vitest entier non lancés. Reste : Wepler, cinéma, édicule, immeuble moderne et angle rose, commerces dessinés, raccord à `amsterdam`, T611.
+## T618 — `amsterdam` corrigé d'après photos (27 déc.)
+
+- 75 vues Panoramax (instance OSM France) regardées, aucune embarquée : détail par tronçon dans `docs/details-amsterdam.md`, enseignes vues ou seulement OSM dans `docs/lieux/commerces.md`.
+- Fiche, paquet v2 : flanc de la gare 7,5 → 19,9 m (le `building:levels` OSM l'emportait sur la Ville) et sans boutiques, pavés y 125–214, passages y 12, 112, 216, 300, 408, `essences`. `lieu.mjs amsterdam` : 1 119 036 octets, 32 381 triangles au pire, 22 appels, 16,9 Mio. Une capture à la caméra du jeu regardée ; aucune suite de rendu ni vitest entier.
+- Pas vu : hauteurs, hauts d'immeubles de y 232 à 400, impasse d'Amsterdam.

@@ -9,16 +9,17 @@
    "rang": 1,
    "etat": "à faire",
    "traits": [
-    "flanc est continu de pierre",
-    "6 niveaux, boutiques au rez-de-chaussée",
-    "coupé par l'impasse d'Amsterdam vers y 139"
+    "flanc continu de pierre gris beige, soubassement",
+    "hautes arcades et baies à menuiseries métalliques sombres",
+    "aucune boutique sur la rue, grilles et portes sombres"
    ],
    "sources": [
     "OSM (27 déc. 2026)",
-    "Ville : volumes bâtis"
+    "Ville : volumes bâtis",
+    "Panoramax 6f9f6c4e, 6065a97d, d7e8785a, 7cb58d28"
    ],
    "tache": "T616",
-   "cout": "façade propre du flanc est (6 à 8 niveaux, y 0 à 135) ; non vue sur photo"
+   "cout": "façade propre du flanc est (y 30 à 130, 6 niveaux d'après la Ville), vue au rez et aux premiers étages"
   },
   {
    "osm": "n4512059579",

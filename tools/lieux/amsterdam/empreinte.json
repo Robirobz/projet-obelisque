@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 1,
+  "version": 2,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -33,6 +33,20 @@
    "hauteur": 20.0,
    "maisons": true,
    "etages_max": 8,
+   "etages": [
+    [
+     -9,
+     80,
+     6
+    ]
+   ],
+   "essences": true,
+   "sans_boutique": [
+    [
+     -6,
+     82
+    ]
+   ],
    "aire": [
     [
      -5.6,
@@ -59,14 +73,14 @@
    ],
    "chaussee": 3.55,
    "paves": [
-    133,
-    230
+    125,
+    214
    ],
    "passages": [
-    6,
-    128,
-    208,
-    308,
+    12,
+    112,
+    216,
+    300,
     408
    ],
    "garees": true,
@@ -92,5 +106,5 @@
    ]
   }
  },
- "sha256": "9e5e7253e19c8de502acf5c78521f7c5e02a1c3432b3a4b1a3bb2dfd5f912bb7"
+ "sha256": "10e0d5694da11c1bf30a612e9d32302a88977f6fb233818de536537087d059e4"
 }

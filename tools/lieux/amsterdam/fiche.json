@@ -3,7 +3,7 @@
   "horsJeu": "pas de raccord avec havre (ni vue lointaine ni porte ouverte chez lui) : tâche à part",
   "rang": 24,
   "paquet": {
-    "version": 1,
+    "version": 2,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -36,6 +36,20 @@
       "hauteur": 20.0,
       "maisons": true,
       "etages_max": 8,
+      "etages": [
+        [
+          -9,
+          80,
+          6
+        ]
+      ],
+      "essences": true,
+      "sans_boutique": [
+        [
+          -6,
+          82
+        ]
+      ],
       "aire": [
         [
           -5.6,
@@ -62,14 +76,14 @@
       ],
       "chaussee": 3.55,
       "paves": [
-        133,
-        230
+        125,
+        214
       ],
       "passages": [
-        6,
-        128,
-        208,
-        308,
+        12,
+        112,
+        216,
+        300,
         408
       ],
       "garees": true,
