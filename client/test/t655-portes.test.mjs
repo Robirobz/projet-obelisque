@@ -1,6 +1,6 @@
 // T655, étape 5 (B987) : les portes `maubeuge2`/`maubeuge3` et `maubeuge3`/`maubeuge4` passées en voiture à 8 et 14 m/s, dans les deux sens,
 // au milieu de la file : le lieu d'après est ouvert avant la voiture, aucune barrière ne la freine, aucun choc, deux lieux chargés au plus,
-// et aucune façade de vue lointaine (couleurs de sommet) ne reste dessinée deux lectures de suite à moins de 30 m, pas plus à 4 m/s (un coureur). Les lieux encore hors
+// et aucune façade de vue lointaine (couleurs de sommet) n'est dessinée à moins de 35 m, image par image, pas plus à 4 m/s (un coureur). Les lieux encore hors
 // jeu sont versés au catalogue pour l'essai seulement. Témoin : avec un téléchargement de 20 s, la barrière fermée retient la voiture.
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 vi.mock('@shared/lieux', async o => { const m = await o(), rue = ['fayette', 'peletier', 'maubeuge1', 'maubeuge2', 'maubeuge3', 'maubeuge4']; return { ...m, LIEUX: [...m.LIEUX, ...m.HORS_JEU.filter(z => rue.includes(z.nom))] }; });
@@ -25,10 +25,10 @@ const PORTES = [
 ];
 
 describe('T655 : les portes de la fin de la rue de Maubeuge en voiture', () => {
-  for (const p of PORTES) for (const v of [8, 14]) it(`${p.de} / ${p.nom} à ${v} m/s, aller et retour : ouverte à temps, sans frein ni choc, aucune vue lointaine tenue de près`, async () => {
+  for (const p of PORTES) for (const v of [8, 14]) it(`${p.de} / ${p.nom} à ${v} m/s, aller et retour : ouverte à temps, sans frein ni choc, aucune vue lointaine à moins de 35 m`, async () => {
     const R = [];
     for (const [sens, points, chaine, vers] of [['aller', p.aller, p.avant, p.nom], ['retour', p.retour, p.apres, p.de]]) R.push([await passer({ nom: p.nom, vers, chaine, points, v }), `${p.nom} ${sens} à ${v} m/s`]);
-    for (const [r, ou] of R) console.log(`${ou} : ouverte à ${r.ouverte?.toFixed(0)} m de la porte, vitesse la plus basse près d'elle ${r.vmin.toFixed(1)} m/s, façade lointaine dessinée au plus près à ${r.pres.toFixed(0)} m (${r.presDe}), tenue deux lectures à ${r.tenue.toFixed(0)} m, chocs ${JSON.stringify(r.chocs).slice(0, 200)}, arrivée ${r.arrive}`);
+    for (const [r, ou] of R) console.log(`${ou} : ouverte à ${r.ouverte?.toFixed(0)} m de la porte, vitesse la plus basse près d'elle ${r.vmin.toFixed(1)} m/s, façade lointaine dessinée au plus près à ${r.pres.toFixed(0)} m (${r.presDe}), chocs ${JSON.stringify(r.chocs).slice(0, 200)}, arrivée ${r.arrive}`);
     for (const [r, ou] of R) {
       expect(r.deja, `${ou} : lieu d'arrivée déjà ouvert au départ`).toBe(false);
       expect([ou, r.chocs, r.arrive]).toEqual([ou, [], true]);
@@ -36,17 +36,17 @@ describe('T655 : les portes de la fin de la rue de Maubeuge en voiture', () => {
       // ouverte avant que la voiture y soit : il lui reste au moins une seconde de route
       expect(r.ouverte, ou).toBeGreaterThan(v);
       expect(r.vmin, ou).toBeGreaterThan(p.coude ? Math.min(v, 9) * 0.85 : v * 0.9);
-      // la vue lointaine a bien été dessinée pendant le trajet (sinon la mesure ne dit rien) et n'est jamais restée deux lectures de suite
-      // (0,1 s) à moins de 30 m : des fronts coupés loin de la porte la laisseraient contre la voiture jusqu'à l'ouverture
-      expect(Number.isFinite(r.pres), ou).toBe(true); expect(r.tenue, ou).toBeGreaterThan(30);
+      // la vue lointaine a bien été dessinée pendant le trajet (sinon la mesure ne dit rien) et, à aucune image, à moins de 35 m : des fronts coupés loin
+      // de la porte la laisseraient contre la voiture jusqu'à l'ouverture
+      expect(Number.isFinite(r.pres), ou).toBe(true); expect(r.pres, ou).toBeGreaterThan(35);
     }
   }, 240000);
 
-  it('à 4 m/s (un coureur), aller et retour aux deux portes : aucune vue lointaine tenue de près', async () => {
+  it('à 4 m/s (un coureur), aller et retour aux deux portes : aucune vue lointaine à moins de 35 m', async () => {
     for (const p of PORTES) for (const [sens, points, chaine, vers] of [['aller', p.aller, p.avant, p.nom], ['retour', p.retour, p.apres, p.de]]) {
       const r = await passer({ nom: p.nom, vers, chaine, points, v: 4 }), ou = `${p.nom} ${sens} à 4 m/s`;
-      console.log(`${ou} : ouverte à ${r.ouverte?.toFixed(0)} m, façade lointaine dessinée au plus près à ${r.pres.toFixed(0)} m (${r.presDe}), tenue deux lectures à ${r.tenue.toFixed(0)} m, chocs ${JSON.stringify(r.chocs).slice(0, 200)}`);
-      expect([ou, r.deja, r.chocs]).toEqual([ou, false, []]); expect(Number.isFinite(r.pres), ou).toBe(true); expect(r.tenue, ou).toBeGreaterThan(30);
+      console.log(`${ou} : ouverte à ${r.ouverte?.toFixed(0)} m, façade lointaine dessinée au plus près à ${r.pres.toFixed(0)} m (${r.presDe}), chocs ${JSON.stringify(r.chocs).slice(0, 200)}`);
+      expect([ou, r.deja, r.chocs]).toEqual([ou, false, []]); expect(Number.isFinite(r.pres), ou).toBe(true); expect(r.pres, ou).toBeGreaterThan(35);
     }
   }, 480000);
 

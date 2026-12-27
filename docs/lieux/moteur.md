@@ -261,6 +261,16 @@ How it works:
 - **Any gate by car (T654)**: `client/test/porte-voiture.mjs` (`passer`, `halte`, `depuis`) drives a path given in metres from a gate (along its normal, to its right) on the T550 bench; `t654-portes.test.mjs` uses it for the two first gates of the rue de Maubeuge, places still `horsJeu` poured into the catalogue for the test only. A return run must start more than 150 m from the gate, or the place ahead is still open (`deja`).
 - **Limit**: with two places at most, a driver who turns off the boulevard at the last moment (Tronchet to the west gate, boulevard to Havre) can find the slot taken by the place left behind or by the gate that was straight ahead. The car is then held, without a shock. Figures: `PROGRESS.md`, T550.
 
+### Chantier et bancs (B992, 27 déc)
+
+Avant d'ouvrir un lieu, `chantier` montre ses maillages deux images à l'échelle 1e-5 autour de l'origine (envoi des tampons) : `visible` vrai, sur la
+couche 0, et pourtant quelques centimètres dans l'obélisque. Un banc qui lit la géométrie sans la matrice du maillage voit alors une façade lointaine
+à côté de la voiture (0,5 à 10 m, lectures isolées). Au rendu il n'y a rien : moteur inchangé (page inchangée). Règle pour un essai : prendre les
+sommets à travers `o.matrix`, et lire à chaque image après `imageZones` (`H.image`, `t550-conduite.mjs`), pas entre deux pas. Mesuré ainsi aux portes
+de `maubeuge1` à `maubeuge4` (voiture, 4, 8 et 14 m/s), la plus proche façade lointaine dessinée est à 37 m : `t654-` et `t655-portes` exigent plus de
+35 m à chaque image (avant : 30 m sur deux lectures pour `t655`, rien pour `t654`). Sans la matrice dans le banc, `t655-portes` tombe à 5 à 10 m. Les
+autres portes en chaîne n'ont pas cette mesure (leurs essais n'utilisent pas `passer`) ; au jeu, non revu.
+
 ## Simulation (`shared/`)
 
 - `borner`, `bornerCorps`, `horsAire`, `margeAire`, `dansAire`, `versAire` replace the direct clamps on `WORLD` in the walker, the car, knocked bodies, contacts, climbing, the duo moves, the takedown camera, parking a car, selfies and debris. With no zone open they run the old arithmetic, bit for bit (`zones.test.mjs`, 4,000 random points; every recorded digest of the suite is unchanged).

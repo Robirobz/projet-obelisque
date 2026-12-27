@@ -36,7 +36,7 @@ export function brancher(vi) {
 let n = 0;
 export async function pas(s, permis = true, ferme = false) {
   H.t += DT; pasZones(H.t, s.x, s.y, s.vx, s.vy, permis, ferme, 0); H.camera.position.set(s.x, 2.9, -s.y);
-  if (++n % Math.round(60 / H.ips) === 0) { H.cout = 0; H.prix = prix(); imageZones(false); }
+  if (++n % Math.round(60 / H.ips) === 0) { H.cout = 0; H.prix = prix(); imageZones(false); H.image?.(); }
   stepClosures([], DT); if (H.enVol > 0 || etatZones().some(z => z.etat === 'charge')) await souffler();
 }
 /** Tout ferme, puis les zones de `noms` s'ouvrent autour de (x, y), voiture arrêtée. */

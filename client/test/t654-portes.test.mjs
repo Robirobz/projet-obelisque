@@ -27,13 +27,15 @@ describe('T654 : les portes de la rue de Maubeuge en voiture', () => {
   for (const p of PORTES) for (const v of [8, 14]) it(`${p.de} / ${p.nom} à ${v} m/s, aller et retour : ouverte à temps, sans frein ni choc`, async () => {
     for (const [sens, points, chaine, vers] of [['aller', p.aller, p.avant, p.nom], ['retour', p.retour, p.apres, p.de]]) {
       const r = await passer({ nom: p.nom, vers, chaine, points, v }), ou = `${p.nom} ${sens} à ${v} m/s`;
-      console.log(`${ou} : ouverte à ${r.ouverte?.toFixed(0)} m de la porte, vitesse la plus basse près d'elle ${r.vmin.toFixed(1)} m/s`);
+      console.log(`${ou} : ouverte à ${r.ouverte?.toFixed(0)} m de la porte, vitesse la plus basse près d'elle ${r.vmin.toFixed(1)} m/s, façade lointaine dessinée au plus près à ${r.pres.toFixed(0)} m (${r.presDe})`);
       expect(r.deja, `${ou} : lieu d'arrivée déjà ouvert au départ`).toBe(false);
       expect([ou, r.chocs, r.arrive]).toEqual([ou, [], true]);
       expect(r.frein, ou).toBe(1); expect(r.attente, ou).toBe(0); expect(r.lieux, ou).toBeLessThanOrEqual(2);
       // ouverte avant que la voiture y soit : il lui reste au moins une seconde de route
       expect(r.ouverte, ou).toBeGreaterThan(v);
       expect(r.vmin, ou).toBeGreaterThan(p.coude ? Math.min(v, 9) * 0.85 : v * 0.9);
+      // T655, B992 : aucune façade de vue lointaine de la porte n'est dessinée à moins de 35 m, à aucune image
+      expect(Number.isFinite(r.pres), ou).toBe(true); expect(r.pres, ou).toBeGreaterThan(35);
     }
   }, 240000);
 
