@@ -2,7 +2,7 @@
   "//": "Boulevard Malesherbes, de la Madeleine à Saint-Augustin (T583, docs/details-malesherbes.md). Dessiné dans son repère : origine au débouché, y vers Saint-Augustin (cap 140,73°), x vers le nord-est ; les cotes de `style` y sont.",
   "rang": 16,
   "paquet": {
-    "version": 2,
+    "version": 3,
     "constructeur": "boutiques_malesherbes",
     "releve": {
       "bbox": [
@@ -286,8 +286,8 @@
         ]
       ],
       "barriere": [
-        -15.6,
-        14.3
+        -12.9,
+        18.1
       ],
       "terrasses": 0,
       "essences": true,
@@ -684,7 +684,101 @@
           "y": 150.0,
           "cap": 270
         }
-      ]
+      ],
+      "paves_lieu": [
+        -40,
+        105
+      ],
+      "repli": {
+        "nom": "augustin",
+        "zone": [
+          -70,
+          -4,
+          70,
+          330
+        ],
+        "sol": [
+          -22,
+          -7,
+          20,
+          100
+        ],
+        "pixels": 300,
+        "yeux": [
+          8,
+          300,
+          18
+        ],
+        "demi": true,
+        "fondre": {
+          "z-mur-ombre": "z-mur-dos"
+        }
+      },
+      "fronts_au_voisin": [
+        [
+          -476,
+          812,
+          -462,
+          826
+        ],
+        [
+          -452,
+          840,
+          -439,
+          852
+        ],
+        [
+          -470,
+          832,
+          -458,
+          845
+        ],
+        [
+          -487,
+          799,
+          -474,
+          811
+        ]
+      ],
+      "fondre": [
+        [
+          "malesherbes-murs-ombre",
+          "malesherbes-murs-dos"
+        ]
+      ],
+      "place": {
+        "porte": [
+          -64.3,
+          524.0,
+          1.0,
+          0.0
+        ],
+        "zone": [
+          -150,
+          -0.4,
+          85,
+          135
+        ],
+        "sol": [
+          -45,
+          0,
+          42,
+          62
+        ],
+        "pixels": 300,
+        "yeux": [
+          3,
+          140,
+          34
+        ],
+        "demi": true,
+        "fondre": {
+          "z-mur-b": "z-mur",
+          "z-mur-dos-b": "z-mur-dos",
+          "z-mur-ombre-b": "z-mur-dos",
+          "z-mur-ombre": "z-mur-dos"
+        }
+      }
     }
   },
   "catalogue": {
@@ -828,7 +922,16 @@
           "moto-bequille"
         ]
       }
+    ],
+    "repli": [
+      "repli-sol",
+      "repli-volumes",
+      "repli-mur",
+      "repli-mur-dos",
+      "repli-feuilles",
+      "repli-monument",
+      "repli-monument-dos"
     ]
   },
-  "horsJeu": "brouillon (T583) : le dessin est T584, les portes des voisins T591"
+  "horsJeu": "T596 : dessin fini, vues de Saint-Augustin et de la place de la Madeleine posées ; les portes d'augustin et de madeleine restent à ouvrir (docs/lieux/malesherbes.md)"
 }

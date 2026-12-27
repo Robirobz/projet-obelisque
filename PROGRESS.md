@@ -7581,3 +7581,6 @@ Paquet v2, constructeur `tools/lieux/commun/pepiniere.py`, commerces `boutiques_
 - **Mesures v3** : 1 588 624 octets, 1 186 025 téléchargés, 25 appels. Six vues `--vue`, avant → après : 27 appels (inchangé), 64 888 → 64 261 triangles devant le Cercle ; 71 appels, 187 159 → 185 245 côté sud ; 47 appels, 106 029 → 103 969 rue de Rome ; 43 → 41 appels, 81 787 → 78 685 au bout de la rue.
 - **Contrôle** : `npm run check -- --lieu pepiniere` : tsc, lieu, zones (233) verts ; `docs` rouge sur `mathurins-v2.txt` seul (T598).
 - **Non fait, non vérifié** : `docs/lieux/pepiniere.md`, « T597 ». Aucun test de rendu, pas de vitest entier.
+## T596 : boulevard Malesherbes, fin du dessin et portes préparées (27 déc.)
+
+Détail : `docs/lieux/malesherbes.md`, « T596 ». Paquet `malesherbes` v3, toujours `horsJeu` : 1 719 096 octets, 40 338 triangles, 37 appels, 23,6 Mio. Constructions : 3,5 min (`malesherbes`), 7 min (`augustin`). Champs neufs : `paves_lieu`, `voisin.large`, `style.place` ; `voisin.raccorder` prend une `Porte` déjà posée. Essai de porte dans `augustin` retiré : 105 % des octets, 110 % des triangles, 41 appels. Piège rencontré : un commentaire ajouté au milieu d'une ligne Python à points-virgules a avalé la suite de la ligne (`NameError` à la construction).

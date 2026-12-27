@@ -2,12 +2,12 @@
 
 Entrée de `tools/lieux/malesherbes/fiche.json`. **Repère** : origine au débouché (-90 ; 535 du jeu), y vers Saint-Augustin (cap 140,73°), x vers le nord-est. **[R]** relevé (OpenStreetMap, Ville de Paris, lus le 27 déc.), **[P]** publié (recherche web), **[E]** estimé.
 
-**Photos (T584, 27 déc.)** : Panoramax, deux passages à 360° (avril et juin 2025, CC BY-SA 4.0), du nord de y 117 jusqu'à la porte ; regardées et mesurées sur des planches hors du dépôt, jamais versées ni décalquées. **Au sud de y 117, aucune photo n'a pu être ouverte** (leur hébergeur est refusé par le réseau de la session) : ces lignes restent à l'estime. Wikimedia Commons : refusé aussi.
+**Photos (T584, 27 déc.)** : Panoramax, deux passages à 360° (avril et juin 2025, CC BY-SA 4.0), du nord de y 117 jusqu'à la porte ; regardées et mesurées sur des planches hors du dépôt, jamais versées ni décalquées. **Au sud de y 117 (T596)** : Panoramax, un passage de novembre 2024 (vues plates prises de la chaussée vers la Madeleine, licence Etalab 2.0), 14 images de y -35 à 94 ; le front nord-est, en retrait derrière le terre-plein et ses arbres, n'y est pas lisible. Wikimedia Commons : non essayé.
 
 ## La rue
 
 - **Largeur** entre façades 34 m : front sud-ouest à x -18 (-16 vers y 160, -19 vers y 400), front nord-est à +15,5 (13 vers y 430) [R].
-- **Chaussée** : bordures à -12,2 et +10, soit 22 m ; trottoirs 6 et 5,5 m [R]. **Enrobé gris** sur toute la largeur, lignes blanches, passages zébrés aux carrefours (photos 2025-04 et 2025-06) ; l'étiquette `surface=sett` du relevé est fausse ici. Sens unique [R]. Couloir de bus et bande cyclable vus côté nord-est, non dessinés.
+- **Chaussée** : bordures à -12,2 et +10, soit 22 m ; trottoirs 6 et 5,5 m [R]. **Pavés en éventail** de la place jusqu'à y 94 au moins (photo 2024-11), **enrobé gris** au nord de y 117 (photos 2025-04 et 2025-06) : la limite, entre les deux, est posée à y 105 (`paves_lieu`, à l'estime). Lignes blanches, passages zébrés (y -5 et y 38 en photo 2024-11). Refuges à balises blanches au milieu de la chaussée (y 28 à 44, y 84 à 94), non dessinés. Sens unique [R]. Couloir de bus et bande cyclable vus côté nord-est, non dessinés.
 - **Entrée sud** : de y -45 à 100, le côté nord-est s'ouvre jusqu'à x 28 (refuge et contre-allée, débouchés de rues) [R].
 - **Parking souterrain** : rampes contre les bordures, garde-corps de fer noir sur muret : côté sud-ouest de y 336 à 366, côté nord-est de y 272 à 300, édicule de verre des piétons vers y 268 (photo 2025-04, à 5 m près).
 - **Abris d'arrêt** : côté sud-ouest vers y 92, côté nord-est vers y 150 (photo 2025-06). Colonne d'affichage côté nord-est vers y 105 et y 411, non dessinées.
@@ -15,7 +15,7 @@ Entrée de `tools/lieux/malesherbes/fiche.json`. **Repère** : origine au débou
 - **Dans l'axe** : vers le nord, la façade de Saint-Augustin (rose, trois arches) ferme la vue dès y 300, la coupole dépasse des platanes (photo 2025-04) ; vers le sud, les platanes cachent tout, la Madeleine n'est pas dans l'axe (photo 2025-06).
 - **Arbres** : platanes (`Platanus x hispanica`), une file par trottoir, pas de 8 à 11 m, hauteur médiane 15 m, tour 1,30 m [R].
 - **Immeubles** : pierre haussmannienne, 6 à 7 niveaux (étiquettes OSM), classe « 4 à 8 étages » de la Ville ; corniche vers 20-23 m [E]. Ton blond clair, combles de zinc gris [E].
-- **Éclairage** : candélabres tous les 28 m environ en quinconce [E] (un seul au relevé). **Bancs** : aucun sur l'axe au relevé [R]. **Kiosques** : aucun identifié ; la couche de la Ville ne donne que des « concessions » de trottoir [R].
+- **Éclairage** : candélabres tous les 28 m environ en quinconce [E] (un seul au relevé). **Bancs** : aucun sur l'axe au relevé [R]. **Kiosques** : un kiosque à journaux vert sombre et un abri d'arrêt sur le terre-plein nord-est vers y 45 à 60 (photo 2024-11), non dessinés ; la couche de la Ville ne donne que des « concessions » de trottoir [R]. Bornes de pierre à chaînes au bord de la place (photo 2024-11).
 - **Rues de côté** (fermées à 3-4 m) : Surène, Ville-l'Évêque et l'Arcade, Anjou et Chauveau-Lagarde, Mathurins, Lavoisier [R, noms d'après le tracé].
 
 ## Édifices notables
@@ -24,23 +24,23 @@ Liste : `tools/lieux/malesherbes/notables.json`. Rang 1 : l'église Saint-August
 
 ## Commerces
 
-Position = côté et milieu de la devanture dans le repère de la rue ; longueur telle que dessinée (`style.commerces` de la fiche), calée sur les fronts réels et sur les photos, à 2 m près. Les vrais noms ne sont que dans ce tableau. **Noms du jeu non cherchés sur le web ni à l'INPI** (T584 : faute d'appels), sauf ceux repris d'autres lieux (Tesselia, Samsonnet, Nicodème, Paulino, Faucheval). Relevés par OSM mais ni vus ni dessinés : coiffeur, salle de sport, intérim, conseil en patrimoine et « b. garbo » de la rue de côté nord-est (y 439 à 454) ; Monoprix (n° 47), au-delà de la porte.
+Position = côté et milieu de la devanture dans le repère de la rue ; longueur telle que dessinée (`style.commerces` de la fiche), calée sur les fronts réels et sur les photos, à 2 m près. Les vrais noms ne sont que dans ce tableau. **Noms du jeu (T596)** : dix cherchés sur le web le 27 déc., aucun commerce trouvé sous ces noms : Vinvolt, Menthella, Cristalune, Pinson et Pinson, Maison Mesurier, Bertram et Barnes, Comète Sushi, Koali Voyages, Maison Rozier, La Nacre Noire. Quatre remplacés parce qu'une entreprise réelle les porte (énergie, restauration, verre, vêtements d'enfant) : ce sont les trois premiers de la liste et « Sandwichs ». Repris d'autres lieux : Tesselia, Samsonnet, Nicodème, Paulino, Faucheval. **Les autres noms n'ont pas été cherchés** (faute d'appels), et aucun ne l'a été à l'INPI, qui refuse les robots : à vérifier à la main. Relevés par OSM mais ni vus ni dessinés : coiffeur, salle de sport, intérim, conseil en patrimoine et « b. garbo » de la rue de côté nord-est (y 439 à 454) ; Monoprix (n° 47), au-delà de la porte.
 
 | Côté, y | m | Métier | Réel | Jeu | Devanture, store, lettres | Vitrine | Source |
 |---|---|---|---|---|---|---|---|
-| SO -15 | 9 | voitures | Tesla | Tesselia | pierre, bandeau noir, lettres blanches espacées | une voiture | à l'estime (OSM, aucune photo) |
-| SO -5 | 10 | téléphones | Samsung | Samsonnet | pierre, bandeau noir, blanc | écrans | à l'estime (OSM, aucune photo) |
-| SO 20 | 15 | maroquinerie, malles | Pinel & Pinel | Pinson et Pinson | noir brun, crème à empattements | sacs | à l'estime (OSM, aucune photo) |
-| SO 62 | 10 | banque | Crédit Mutuel | Banque | blanc, bandeau rouge #c8102e | guichets | à l'estime (OSM, aucune photo) |
-| SO 76 | 14 | tailleur | Mettez | Maison Mesurier | vert sombre, store vert, or | vestes | à l'estime (OSM, aucune photo) |
-| SO 87 | 5 | chaussures homme | Bowen | Brogan | brun noir, blanc cassé | souliers | à l'estime (OSM, aucune photo) |
-| SO 93 | 6 | chaussures | Manfield | Menfort | store brun rouge #963e2c, lettres claires | souliers | photo 2025-06 |
+| SO -15 | 9 | voitures | Tesla | Tesselia | pierre, hautes glaces, nom blanc sur panneau sombre ; le vrai a aussi des drapeaux rouges verticaux, non dessinés | une voiture | photo 2024-11 |
+| SO -5 | 10 | téléphones | Samsung | Samsonnet | pierre, bandeau noir, blanc ; grande affiche lumineuse en vitrine | écrans | photo 2024-11 |
+| SO 20 | 15 | maroquinerie, malles | Pinel & Pinel | Pinson et Pinson | devanture sombre, stores anthracite, capitales blanches sans empattement | sacs, vitrine éclairée | photo 2024-11 |
+| SO 62 | 10 | banque | Crédit Mutuel | Banque | blanc, bandeau rouge #c8102e | guichets | à l'estime (OSM) ; en photo 2024-11 ce front n'est vu que de loin, derrière une palissade de chantier (y 60 à 75) |
+| SO 76 | 14 | tailleur | Mettez | Maison Mesurier | vert sombre, store vert, or | vestes | à l'estime (OSM) ; en photo 2024-11 ce front n'est vu que de loin, derrière une palissade de chantier (y 60 à 75) |
+| SO 87 | 5 | chaussures homme | Bowen | Brogan | brun noir, blanc cassé | souliers | à l'estime (OSM) ; en photo 2024-11 ce front n'est vu que de loin, derrière une palissade de chantier (y 60 à 75) |
+| SO 93 | 6 | chaussures | Manfield | Menfort | store brun rouge #963e2c, lettres claires | souliers | photos 2024-11 et 2025-06 |
 | SO 99 | 6 | vêtements homme | Stanbridge | Stanbrook | gris ardoise #3a3c46, store bleu marine, blanc | mannequins, fond blanc | photo 2025-06 |
 | SO 131 | 10 | banque | Société Générale | Société Généreuse | immeuble moderne sombre, bandeau noir, blanc, emblème rouge | guichets ; puis 9 m de vitrage sans objet | photo 2025-06 |
 | SO 153 | 7 | bureaux à louer | Cabinet Courtois (vide) | ici bientôt | gris sombre | vitrage nu | photo 2025-06 |
 | SO 165 | 9 | salades | Jour | Matin Salades | blanc, store vert d'eau #289682, blanc | cageots, terrasse | photo 2025-06 |
 | SO 175 | 9 | champagne | Louis Roederer | Maison Rozier | pierre, cadres dorés, lettres or sur pierre, sans store, angle arrondi | bouteilles | photo 2025-06 |
-| SO 208 | 6 | sandwicherie | Lina's | Lison | vert sombre, store vert #1e543c, crème | comptoir, terrasse | photo 2025-04 |
+| SO 208 | 6 | sandwicherie | Lina's | Sandwichs | vert sombre, store vert #1e543c, crème | comptoir, terrasse | photo 2025-04 |
 | SO 216 | 8 | café | Le Malesherbes | Café du Boulevard | boiserie brune, store crème #e2d6b8, lettres brunes | terrasse | photo 2025-04 |
 | SO 233 | 14 | bureaux partagés | Regus | Régence Bureaux | noir, blanc ; porte cochère bleue à côté (y 222) | hall | photo 2025-04 |
 | SO 258 | 16 | cabinet d'avocats | Willkie Farr & Gallagher | Avocats | immeuble de verre vert (n° 21-23), rez-de-chaussée vitré | hall | photo 2025-04 ; les étages de verre ne sont pas dessinés |
@@ -53,7 +53,7 @@ Position = côté et milieu de la devanture dans le repère de la rue ; longueur
 | SO 330 | 8 | restaurant | Maison Bes | Maison Bel | bois, store rouge vif #d6342c, blanc | tables, terrasse close | photo 2025-04 |
 | SO 338 | 6 | vêtements | Jordan Malka | jérémie mallet | blanc, minuscules noires | mannequins | photo 2025-04 |
 | SO 346 | 7 | cave à vins | La New Cave | La Cave Neuve | noir, stores noirs | bouteilles | photo 2025-04 |
-| SO 358 | 8 | verrerie (métier supposé) | Sklo (lecture incertaine) | Vitro | vert sombre #183a34, or | verres | photo 2025-04 |
+| SO 358 | 8 | verrerie (métier supposé) | Sklo (lecture incertaine) | Cristalune | vert sombre #183a34, or | verres | photo 2025-04 |
 | SO 366 | 6 | cave à vins | Nicolas | Nicodème | lie-de-vin, jaune | bouteilles | photo 2025-04 |
 | SO 373 | 6 | salades | Compose | Assemble | store gris, capitales blanches | cageots | photo 2025-04 |
 | SO 380 | 7 | sushis | Planet Sushi | Comète Sushi | noir, store sombre, emblème rose | lanternes | photo 2025-04 |
@@ -62,12 +62,12 @@ Position = côté et milieu de la devanture dans le repère de la rue ; longueur
 | SO 429 | 6 | chaussures homme | Finsbury | Finchley | bleu nuit, or | souliers | photo 2025-04 |
 | SO 434 | 4 | opticien | Adam Vision | Optique Ève | blanc, noir | montures | OSM 06/25 ; non lu en photo |
 | SO 444 | 11 | boulangerie | Paul | Paulino | noir, stores noirs, terrasse | pains | photo 2025-04 |
-| NE 22 | 20 | hôtel (n° 4) | Fauchon L'Hôtel | Hôtel Faucheval | pierre, bandeau cuivre, lettres roses sur noir | hall | à l'estime (OSM, aucune photo) ; front en retrait, x 29 |
-| NE 110 | 12 | voitures électriques | VinFast | Voltalis | sombre, lettres blanches | une voiture | photo 2025-06 (de loin) |
+| NE 22 | 20 | hôtel (n° 4) | Fauchon L'Hôtel | Hôtel Faucheval | pierre, bandeau cuivre, lettres roses sur noir | hall | à l'estime (OSM) ; front en retrait, x 29, caché par les arbres du terre-plein en photo 2024-11 |
+| NE 110 | 12 | voitures électriques | VinFast | Vinvolt | sombre, lettres blanches | une voiture | photo 2025-06 (de loin) |
 | NE 128 | 14 | agence aérienne | Air China | Air Cimes | blanc, rouge | valises | à l'estime (OSM, aucune photo) |
 | NE 146 | 12 | banque | BNP Paribas | Banque | vert noir, blanc | guichets | à l'estime (OSM, aucune photo) |
 | NE 159 | 9 | hôtel | Hôtel Florida | Hôtel Floralie | store sombre, or | hall | photo 2025-06 (de loin) |
-| NE 171 | 11 | restaurant italien | Nepita | Basilico | stores sombres, plantes, terrasse | tables | photo 2025-06 |
+| NE 171 | 11 | restaurant italien | Nepita | Menthella | stores sombres, plantes, terrasse | tables | photo 2025-06 |
 | NE 206 | 16 | mutuelle | AG2R La Mondiale (remplace Viasanté) | Mutuelle | bandeau blanc, lettres bleues, habillage gris, emblème bleu | vitrage | photo 2025-04 |
 | NE 226 | 13 | bureaux partagés | Wojo | bureaux partagés | habillage gris clair, vitrage à cercles bleus | hall | photo 2025-04 |
 | NE 264 | 12 | supérette | Franprix | franc panier | bandeau blanc, lettres orange #e24a1e | rayons, fruits | photo 2025-04 |
