@@ -12,6 +12,8 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+
+- 27 Dec: T628 to T632, surveys of rue de Maubeuge and its link, documents only (`docs/details-maubeuge-*.md`, `details-fayette.md`).
 - 27 Dec: T594, the four Louvre pyramids can be walked, driven and used as ramps (`shared/pentes.ts`, `jeu.md`); no protocol change. Not run: rendering tests, frame time, two phones, iPhone. Left: B911, B912.
 - 27 Dec: T593, both east corners of the Cour Napoléon closed (`louvre` v6): the upper floors stopped 5 m short of the corner. Zone at 59,967 of 60,000 triangles. Not seen on iPhone; far view left in B909.
 - 27 Dec: T504, T506, Louvre delivery 2 (PR 265): Rivoli, Rohan, quays and gallery open, fixes of review 2, CI tests in three lots; what is left is T580.
@@ -1506,3 +1508,13 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 ## Backlog fermé le 27 déc. (T631)
 
 | B917 | (T629) Photo pass on rue de Maubeuge nord: done by T631 (Panoramax and IGN reachable) | done |
+
+## Tâches archivées : relevés de la rue de Maubeuge (27 déc.)
+
+| ID | Task | Status | Owner | Notes |
+|---|---|---|---|---|
+| T628 | Survey, south half: `docs/details-maubeuge-sud.md` | done | builder | T630 |
+| T629 | Survey, north half: `docs/details-maubeuge-nord.md` | done | builder | T631 |
+| T631 | Survey `maubeuge3`/`4` from photos and IGN (nord doc); 2540–2950 photos old or none | done | builder | T627 |
+| T630 | Photos, IGN heights: `maubeuge1`, `maubeuge2` | done | builder | T627 |
+| T632 | Survey `fayette`, `peletier`: `docs/details-fayette.md`, shops in `commerces.md`. No photo of Le Peletier; no fiche, pack | done | builder | T627 |

@@ -27,12 +27,10 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|---|---|
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
 | T581 | (owner, 27 Dec, his photo) `havre`: glass bubble, pit, granite slabs of the cour de Rome | review | builder-visual | `havre.md`, T581; frame time not measured |
-| T627 | **Rue de Maubeuge, whole street** (owner, 27 Dec): study done, `docs/lieux/maubeuge.md`. Holds at 3.3 km but the server clamp at 2,000 (B913). Link: La Fayette then Le Peletier; 6 places `fayette`, `peletier`, `maubeuge1`-`4`. Not seen in game or on iPhone | review | builder-gameplay | Branch `claude/charming-gauss-d1gxvh`; then one question to the owner |
-| T628 | Survey, south half: `docs/details-maubeuge-sud.md` | review | builder | T630 |
-| T629 | Survey, north half: `docs/details-maubeuge-nord.md` | review | builder | T631 |
-| T631 | Survey `maubeuge3`/`4` from photos and IGN (nord doc); 2540–2950 photos old or none | review | builder | T627 |
-| T630 | Photos, IGN heights: `maubeuge1`, `maubeuge2` | review | builder | T627 |
-| T632 | Survey `fayette`, `peletier`: `docs/details-fayette.md`, shops in `commerces.md`. No photo of Le Peletier; no fiche, pack | review | builder | T627 |
+| T627 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places, one after the other): `docs/lieux/maubeuge.md` | doing | orchestrator | Branch `claude/charming-gauss-d1gxvh`. Flat, cars, no Invader, Lariboisière finished, no train |
+| T633 | Server beyond 2,000 m (B913), before `maubeuge2` | doing | builder-gameplay | T627 |
+| T634 | `fayette`: fiche, first pack; then volumes, façades, notables, life, link | doing | builder | T627 |
+| T635 | `peletier`, then T636 to T639 `maubeuge1` to `maubeuge4` | todo | builder-visual | T634 |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
 | B886 | Rivoli railings: bars dashed from 6 m (alpha) | todo | | T580 |
