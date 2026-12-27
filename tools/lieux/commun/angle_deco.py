@@ -1,8 +1,8 @@
 """T631 : immeuble d'angle Art déco (années 1910-1930), pièce de `style.angle_deco` {coin: [x, y] du repère du lieu, haut: corniche en
 mètres, rayon: 5 d'office, etages: 6 d'office}. Prend les fronts dont un bout est à moins de `rayon` du coin, et les dessine à la place
 de `Maisons` : rez-de-chaussée à refends ouvert à ses commerces sous un bandeau de pierre à filet de bronze, étages en pierre claire à
-piles lisses et hautes baies verticales (glaces sombres, allèges de bronze, deux meneaux d'un seul jet), frise, corniche, attique en
-retrait ; à l'angle, une tourelle ronde en encorbellement, vitrée entre cinq pilastres, puis un tambour à jours et un dôme bas de zinc
+piles lisses et hautes baies verticales (glaces sombres, allèges de pierre en creux, deux meneaux de bronze d'un seul jet), frise, corniche, attique en
+retrait ; à l'angle, une tourelle ronde en encorbellement, vitrée entre quatre pilastres, puis un tambour à jours et un dôme bas de zinc
 à épi. Tout en géométrie peinte (`Brouillon.V`), sans pièce d'atlas ; ni nom, ni enseigne, ni monogramme. Dessiné de mémoire, sans photo.
 Les dessus (terrasse, toit) ne sont pas dessinés : aucune caméra du jeu ne passe au-dessus de la corniche."""
 import math
@@ -14,7 +14,7 @@ BRONZE, BRONZE_C = (66, 56, 44), (112, 96, 70)
 VERRES = ((66, 80, 96), (76, 92, 108), (88, 104, 120), (100, 118, 134), (114, 132, 146), (128, 146, 160))    # de bas en haut : le ciel s'y reflète de plus en plus
 ZINC = (120, 128, 136)
 AV, CREUX, BANDE, PILE, ALLEGE = 0.25, 0.32, 0.30, 0.62, 0.95                     # avancée des étages, creux des baies, avancée du bandeau, demi-pile, allège
-R_TOUR, D_TOUR, N_ARC, N_DOME = 2.9, 2.2, 13, 16                                  # tourelle : rayon, recul de son axe derrière les deux fronts, pans de l'arc, pans du dôme
+R_TOUR, D_TOUR, N_ARC, N_DOME = 2.9, 2.2, 10, 12                                  # tourelle : rayon, recul de son axe derrière les deux fronts, pans de l'arc, pans du dôme
 H_ATT, RET_ATT = 2.5, 0.6
 
 
@@ -47,7 +47,7 @@ def _pan(V, P, n, t, s0, L, att, z1, zf, zc, H, ne):
         if b < nb: V.plan([P(c, g, z1), P(c, AV, z1), P(c, AV, zf), P(c, g, zf)], PI_F, T, 0.8)
     for b in range(nb):
         a, c = s0 + b * w + PILE, s0 + (b + 1) * w - PILE
-        for k in range(ne): za = z1 + k * e; q(a, c, za, za + ALLEGE, g, PI_F, 0.92); q(a, c, za + ALLEGE, za + e, g, VERRES[min(k, 5)]); q(a, c, za + ALLEGE - 0.1, za + ALLEGE, g + 0.05, BRONZE)
+        for k in range(ne): za = z1 + k * e; q(a, c, za, za + ALLEGE, g, PI_F, 0.92); q(a, c, za + ALLEGE, za + e, g, VERRES[min(k, 5)])
         for m in (1, 2): x = a + (c - a) * m / 3; q(x - 0.045, x + 0.045, z1, zf, g + 0.04, BRONZE_C)
         V.plan([P(a, g, zf), P(c, g, zf), P(c, AV, zf), P(a, AV, zf)], PI_F, (0, 0, -1), 0.7)
         x = s0 + (b + 0.5) * w
@@ -55,14 +55,14 @@ def _pan(V, P, n, t, s0, L, att, z1, zf, zc, H, ne):
     q(s0, L, zf, zc, AV, PI_C); V.plan([P(s0, AV, zc), P(L, AV, zc), P(L, AV + 0.45, zc), P(s0, AV + 0.45, zc)], PI_F, (0, 0, -1), 0.7); q(s0, L, zc, H, AV + 0.45, PI_C)
     q(att, L, H, H + H_ATT, -RET_ATT, PI); q(att, L, H + H_ATT, H + H_ATT + 0.22, 0.1 - RET_ATT, PI_C)
     V.plan([P(s0, g, z1), P(L, g, z1), P(L, BANDE, z1), P(s0, BANDE, z1)], PI_C, (0, 0, 1))
-    for pts, c in (([P(L, -0.75, z1), P(L, AV, z1), P(L, AV, zc), P(L, -0.75, zc)], PI), ([P(L, -0.75, zc), P(L, AV + 0.45, zc), P(L, AV + 0.45, H), P(L, -0.75, H)], PI_C), ([P(L, -6.0, H), P(L, 0.1 - RET_ATT, H), P(L, 0.1 - RET_ATT, H + H_ATT + 0.22), P(L, -6.0, H + H_ATT + 0.22)], PI)): V.plan(pts, c, T, 0.85)
+    for pts, c in (([P(L, -0.75, z1), P(L, AV, z1), P(L, AV, zc), P(L, -0.75, zc)], PI), ([P(L, -0.75, zc), P(L, AV + 0.45, zc), P(L, AV + 0.45, H), P(L, -0.75, H)], PI_C), ([P(L, -3.0, H), P(L, 0.1 - RET_ATT, H), P(L, 0.1 - RET_ATT, H + H_ATT + 0.22), P(L, -3.0, H + H_ATT + 0.22)], PI_F)): V.plan(pts, c, T, 0.85)
 
 
 def batir(B, G, graine):
     """Dessine l'immeuble ; rend les rangs de `G` qu'il a pris, que le brouillon ne dessine plus."""
     st = B.st['angle_deco']; coin, H, ne = st['coin'], st['haut'], st.get('etages', 6); V = B.V; n0 = len(V.idx)
     pris = [i for i, g in enumerate(G) if g[6] == 'N' and min(math.dist(coin, g[:2]), math.dist(coin, g[2:4])) < st.get('rayon', 5.0)]
-    rangs = {tuple(G[i][:6]): i for i in pris}; murs = _chaine(list(rangs)); rangs = [rangs[m] for m in murs]; k = min(range(len(murs) - 1), key=lambda k: math.dist(coin, [(murs[k][2] + murs[k + 1][0]) / 2, (murs[k][3] + murs[k + 1][1]) / 2]))
+    rangs = {tuple(G[i][:6]): i for i in pris}; murs = _chaine(list(rangs)); rangs = [rangs[m] for m in murs]; leves = list(murs); k = min(range(len(murs) - 1), key=lambda k: math.dist(coin, [(murs[k][2] + murs[k + 1][0]) / 2, (murs[k][3] + murs[k + 1][1]) / 2]))
     # --- rez-de-chaussée : chaque mur à refends, ouvert à ses commerces ; le coin arrondi du relevé en arête vive
     a, b = murs[k][2:4], murs[k + 1][:2]
     if math.dist(a, b) > 0.6:                                                     # les deux murs prolongés jusqu'à leur rencontre : l'aire passe à 0,5 m de l'arête, pas à 1,4 m d'un pan en retrait
@@ -73,7 +73,7 @@ def batir(B, G, graine):
         if vit:
             [c.poser(g, None, mur) for c in B.commerces]; [mur(u, v, 0.0, H_VIT) for u, v in trous([(u, v, H_VIT, c) for u, v, c in vit], L)]; B.profonds.append(g)
         else: mur(0.0, L, 0.0, H_VIT)
-        B.murs_sol.append(g); B.rangees.append((*g, graine[rangs[murs.index(g)]], [(0.0, L, H, 0)], 3.4))      # `rangees.json` : les essais et les voisins y lisent les murs
+        B.murs_sol.append(g); j = murs.index(g); B.rangees.append((*leves[j], graine[rangs[j]], [(0.0, math.dist(leves[j][:2], leves[j][2:4]), H, 0)], 3.4))      # `rangees.json` : les essais et les voisins y lisent les murs, tels que le relevé les donne (le rang garde son numéro)
     # --- bandeau au-dessus des commerces, d'un seul jet autour de l'angle (onglets)
     z1 = B.st.get('rdc', 5.6) + 0.35; zf, zc = H - 1.5, H - 0.55; pts = [murs[0][:2]]; nors = [m[4:6] for m in murs]
     for m, o in zip(murs, murs[1:]): pts.append(((m[2] + o[0]) / 2, (m[3] + o[1]) / 2))

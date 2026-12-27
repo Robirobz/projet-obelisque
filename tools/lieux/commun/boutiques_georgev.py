@@ -40,7 +40,7 @@ BO.BOUTIQUES.update({
     'trouville': B('brasserie', 'T', (110, 26, 30), 'trouville', store=(130, 28, 32), cadre=(214, 168, 86), bas=0.55, porte=0.7), 'grandpre': B('sacs', 'T', (226, 216, 196), 'grandpre', cadre=(96, 62, 40), bas=0.4, fond='f-sable'),
     'victoire': B('baskets', 'E', NOIR, 'victoire', 1, pierre=True, cadre=(40, 38, 40), bas=0.2), 'santoro': B('mode', 'T', NOIR, 'santoro', 1, cadre=BLANC, bas=0.15, fond='f-blanc', pieces=('robe2', 'tailleur1')),
     'alphatemps': B('horlogerie', 'T', (238, 236, 230), 'alphatemps', cadre=(120, 24, 30), bas=0.7, fond='f-lames'), 'tandems': B('mode', 'E', NOIR, 'tandems', 3, bas=0.2, fond='f-noir', pieces=('manteau2', 'robe1', 'tailleur2')),
-    'oasis': B('beaute', 'T', NOIR, 'oasis', cadre=DORE, bas=0.5), 'fouquin': B('brasserie', 'P', (120, 22, 28), 'fouquin', store=(176, 26, 32), cadre=(214, 168, 86), bas=0.55, terrasse=(0.75, 2.05)),
+    'oasis': B('beaute', 'T', NOIR, 'oasis', cadre=DORE, bas=0.5), 'fouquin': B('brasserie', 'P', (120, 22, 28), 'fouquin', store=(176, 26, 32), cadre=(214, 168, 86), bas=0.55, terrasse=(0.75,)),
     # les deux repères tournent le coin de l'avenue George-V : même enseigne, autres pièces
     'fouquin-b': B('brasserie', 'E', (120, 22, 28), 'fouquin', 1, store=(176, 26, 32), cadre=(214, 168, 86), bas=0.55, porte=None, pieces=('comptoir', 'table2')), 'fouquin-c': B('brasserie', 'T', (120, 22, 28), 'fouquin', store=(176, 26, 32), cadre=(214, 168, 86), bas=0.55, porte=None, pieces=('table2',)),
     'louisvoyageur-b': B('voyages', 'E', (84, 56, 38), 'louisvoyageur', pierre=True, cadre=DORE, bas=0.3, porte=None, fond='f-nuit', pieces=('sacs2', 'valises')),

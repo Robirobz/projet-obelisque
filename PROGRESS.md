@@ -7611,6 +7611,13 @@ Cause : l'essai, pas le jeu ni T611. T194 comparait « le prochain instantané r
 - Piège à retenir : un aplat debout de plus de 6 m², au-dessus de 8 m et à moins d'un mètre d'une façade de l'atlas est taillé par `pignons.degager` ; une corniche en aplat d'un autre lieu peut avoir disparu de même (non vérifié ailleurs).
 - Lancé : `npm run check -- --lieu etoile` (tsc, docs, lieu, zones 248/248), `t632-hotels`, `t627-hotels`, `t620-etoile`, `t617-arc`, `lieux` (52 essais). Non lancé : vitest entier, toute suite de rendu ; captures faites à la main (13 vues, 844 × 390 à deviceScaleFactor 2, finesse 2).
 
+## T631 (27 déc. 2026) : George-V, bouche de l'avenue George-V, immeuble d'angle Art déco, triangles (georgev v6)
+- B948 : trois boîtes tournées de l'aire jusqu'aux murs de la bouche ; `marche-mur-invisible` 13 → 0, exception ôtée ; `t631-georgev.test.mjs` (marche réelle, témoin sans les boîtes).
+- `commun/angle_deco.py` (`style.angle_deco`) : immeuble d'angle du maroquinier, 882 triangles, tourelle à dôme ; ligne d'appel dans `brouillon.py`, sans effet sans la clef.
+- B947 : un rang de tables à la brasserie (-812 triangles au pire), pièce taillée de 1 144 à 882.
+- Mesuré (v6) : 48 883 triangles au pire, 28 appels, 1 323 824 octets, textures 20,1 Mio ; `caches.txt` refait en dernier (1 295 sur 40 734).
+- Détail, limites et non vérifié : `docs/lieux/georgev.md`, section T631. Aucune suite de rendu ; vitest entier non lancé.
+
 ## T630 (27 déc. 2026) : Rond-Point, plates-bandes, bordure des pelouses, théâtre sur l'atlas, fontaine en filets (rondpoint v4)
 - Détail, mesures et limites : `docs/lieux/rondpoint.md`, « T630 ». 47 524 → 46 923 triangles au pire, 29 appels, 1 730 012 → 1 694 148 octets, textures 19,5 Mio. Toujours `horsJeu`.
 - La v3 a été redonnée à l'octet avant tout changement (relevé recopié d'un autre arbre de travail).
@@ -7667,6 +7674,14 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - **Non vérifié** : l'exactitude des hauteurs (même source que notre tableau Haussmann) ; `docs/domaines/decor.md`, `tests.md` et `jeu.md` lus par sections seulement.
 - **Reste** : B929, dessiner la corniche à la hauteur mesurée, avec le vrai nombre d'étages, au lieu d'étages fixes de 3,1 m.
 
+## T634 — Repères des Champs-Élysées et de l'Étoile comparés à des photos (27 déc. 2026, recherche seule)
+
+- **Livré** : `docs/details-etoile-photos.md` (neuf corrections classées, vu sur photo séparé du supposé). Aucun code, aucun paquet, aucune image dans le dépôt.
+- **Source** : Panoramax (`api.panoramax.xyz/api/search?bbox=`), 20 photos, CC BY-SA 4.0 et Licence Ouverte Etalab 2.0. Wikimedia Commons : 429 au seul nouvel essai, abandonné.
+- **Méthode** : le point du jeu est converti en longitude et latitude (origine 48,865477 ; 2,321128, rotation 25,8°, formules de `tools/map/extract.py`) ; la vue à 360° la plus proche est reprojetée en vue droite vers la cible, redressée par `pers:roll` et `pers:pitch` (signes vérifiés sur une photo penchée de 20°). Pièges : `view:azimuth` des vues de juin 2020 est faux de 180° ; les photos sont prises de la chaussée, les arbres d'été cachent les façades ; sur la photo lointaine les voitures cachent le pied de l'Arc, et l'échelle tirée de la position GPS diffère de 12 % de celle tirée de la hauteur totale : les hauteurs sont données en parts de la hauteur totale, en fourchette.
+- **Mesuré sur l'Arc** (deux photos, à 72 m et 161 m) : dessus de la grande corniche à 83,4 % (photo proche, pied visible) et 83,5 à 85,3 % (photo lointaine, selon l'échelle retenue) de la hauteur totale, contre 74,8 % en jeu (37,05 m) ; dessous de l'entablement à 66,4 % et 69,5 à 72,8 %, contre 64,4 % ; imposte et clef du jeu dans la marge de lecture (±2 points).
+- **Sans photo** : le théâtre du Rond-Point (caché par les arbres à 95 m). Vus de trop loin pour le détail : hôtels des Maréchaux (pilastres, frontons), avenue Foch (une seule vue).
+- **Vérifié** : `node test/docs.mjs`. **Non lancé** : tsc, vitest (aucun code touché), toute suite de rendu. **Non vérifié** : toute cote en mètres tirée des photos.
 ## T633 (raccord) — Champs-Élysées, `champs` → `rondpoint` → `elysees` : fusion faite, raccord étudié, **rien de bâti** (27 déc., builder-visual, branche `claude/dazzling-shannon-8m43oy`)
 
 Le numéro T633 sert déjà sur `main` (OpenCities, ci-dessus, et `t633-opencities.test.mjs`) : à l'orchestrateur de renuméroter ; un essai du raccord ne doit pas s'appeler `t633-*`.
