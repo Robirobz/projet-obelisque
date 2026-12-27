@@ -4,7 +4,8 @@ Relevé : OpenStreetMap et Ville de Paris (arbres, mâts, bordures ; ODbL), le 2
 
 ## Dimensions
 - De mur à mur : 70 à 72 m (fronts y 33,4 et -36,9 à -38,7). Chaussée au milieu, pavée.
-- Quatre rangs de platanes (y 24, 15, -18, -27), 217 posés ; hauteur au relevé, 11 m pour le premier.
+- Quatre rangs de platanes (y 24, 15, -18, -27), 217 posés. Hauteurs de la Ville : 5 à 18 m, 11 à 15 m pour 133 d'entre eux. Le second rang date de 1995 (228 platanes plantés sur les trottoirs ; Larousse, Journal de l'année 1995). Taille en rideau **[E]** : cherchée le 27 déc. 2026, aucune source ne la donne pour l'avenue.
+- Étages (T616) : l'étiquette OSM compte le rez-de-chaussée et vaut presque partout les étages de la Ville plus un ; 36 fronts de 3 à 11 niveaux, sept sans donnée (comptés 7).
 - Rues de côté, fermées à une dizaine de mètres : nord Colisée (x -1161), La Boétie (-1272) ; sud Marignan (-1167), Marbeuf (-1211), Pierre-Charron (-1309), Lincoln (-1437).
 - 60 bâtiments au relevé, 23 sans étages ; les autres surtout 4 à 8 (un de 11). Jeu : 8 au plus, 22 m par défaut.
 - Teintes des immeubles [E] : pierre de taille crème à blond, zinc gris-bleu aux combles, devantures sombres.
@@ -24,7 +25,7 @@ x et côté (N, S) du relevé. **L** : longueur de façade en mètres [E], écar
 |-1145 N|Levi's|Lévrier Jeans|20|rouge, blanc|
 |-1170 N|Lacoste|La Cotière|17|vert, blanc|
 |-1187 N|Lancôme|Lanterne|6|noir, or|
-|-1193 N|Mun|Lune|6|bois, noir|
+|-1193 N|Mun|Belvédère|6|bois, noir|
 |-1218 N|Dior|Diaurel|16|gris perle, blanc|
 |-1234 N|Chanel|Chanterel|13|noir, blanc|
 |-1247 N|Monoprix|Monoprune|13|rouge, blanc|
