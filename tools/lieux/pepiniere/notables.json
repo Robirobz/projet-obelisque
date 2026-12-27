@@ -1,0 +1,86 @@
+{
+ "//": "Tenu à la main (docs/lieux/notables.md)",
+ "liste": [
+  {
+   "osm": "r1069978",
+   "nom": "Caserne de la Pépinière",
+   "x": -497,
+   "y": 981,
+   "rang": 1,
+   "etat": "fait",
+   "traits": [
+    "refends au rez-de-chaussée, arcs surbaissés à clé",
+    "deux étages bas à petits bois, lucarnes de pierre",
+    "trois grandes portes sombres rue de Laborde"
+   ],
+   "sources": [
+    "docs/details-augustin.md"
+   ],
+   "piece": "tools/lieux/commun/cercle.py def caserne"
+  },
+  {
+   "osm": "w67725937",
+   "nom": "Centre Culturel Coréen",
+   "x": -441,
+   "y": 991,
+   "rang": 3,
+   "etat": "rien de particulier",
+   "traits": [],
+   "sources": [
+    "https://www.sortiraparis.com/lieux/61469-centre-culturel-coreen"
+   ],
+   "raison": "le centre a déménagé rue La Boétie en novembre 2019 (presse, recherche du 27 déc.) : immeuble courant aujourd'hui"
+  },
+  {
+   "nom": "Cercle national des armées (angles et front rue de la Pépinière)",
+   "x": -500,
+   "y": 950,
+   "rang": 1,
+   "etat": "fait",
+   "piece": "tools/lieux/commun/cercle.py def cercle",
+   "traits": [
+    "angle arrondi à baies cintrées et œils ronds",
+    "stores bordeaux",
+    "dôme carré d'ardoise"
+   ],
+   "sources": [
+    "docs/details-augustin.md"
+   ]
+  },
+  {
+   "nom": "Édicule Guimard, métro Saint-Lazare",
+   "x": -210,
+   "y": 1045,
+   "rang": 1,
+   "etat": "à faire",
+   "tache": "T586",
+   "cout": "posé avec la pièce commune ; à comparer à la forme réelle",
+   "traits": [
+    "verrière en éventail",
+    "montants de fonte vert bronze",
+    "enseigne en lettres Art nouveau (à nous)"
+   ],
+   "sources": [
+    "Mérimée PA00088872 (étiquette OpenStreetMap)"
+   ]
+  },
+  {
+   "nom": "Gare Saint-Lazare, au bout de la rue de la Pépinière",
+   "x": -262,
+   "y": 1130,
+   "rang": 1,
+   "etat": "à faire",
+   "tache": "T591",
+   "cout": "vue lointaine tirée du paquet havre",
+   "traits": [
+    "façade de pierre à grandes baies",
+    "horloge",
+    "comble d'ardoise"
+   ],
+   "sources": [
+    "docs/details-pepiniere.md",
+    "OpenStreetMap (ODbL)"
+   ]
+  }
+ ]
+}

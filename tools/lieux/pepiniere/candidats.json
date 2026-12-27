@@ -1,0 +1,7 @@
+{
+ "//": "Écrit par lieu.py pepiniere --notables : ne pas modifier. © les contributeurs d'OpenStreetMap (ODbL)", "emprise": [-506, 930, -462, 962],
+ "liste": [
+  {"osm": "r1069978", "nom": "Caserne de la Pépinière", "genre": "connu", "x": -497, "y": 981, "dist": 9, "vu": "oui", "facade": 100, "rang": 1},
+  {"osm": "w67725937", "nom": "Centre Culturel Coréen", "genre": "culture", "x": -441, "y": 991, "dist": 26, "vu": "oui", "facade": 24, "rang": 2}
+ ]
+}
