@@ -98,4 +98,39 @@ describe('louvre', () => {
     const u = [...new Set(p.map(q => Math.round(q[0] * 2) / 2))].filter(v => v > -202.5 && v < -170).sort((a, b) => a - b);
     expect(u[0]).toBeLessThan(-197); for (let i = 1; i < u.length; i++) expect(u[i] - u[i - 1], `${u[i - 1]}`).toBeLessThan(6);
   });
+  it('T593 : les deux angles de l\'est de la cour sont fermés, du pavé au comble', () => {
+    // les triangles du palais autour des deux angles, dans le repère du palais
+    const T = [];
+    for (const n of ['louvre-mur-cour', 'louvre-mur-dos-cour', 'louvre-mur-ombre']) {
+      const S = sommets(n), I = paquet.mailles.find(q => q.nom === n).idx;
+      for (let i = 0, nb = I ? I.length : S.length; i < nb; i += 3) { const t = [0, 1, 2].map(j => S[I ? I[i + j] : i + j]); if (t.some(p => p[0] > 118 && Math.abs(p[1]) > 55)) T.push(t); }
+    }
+    const moins = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], vect = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], scal = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    /** Distance du premier triangle touché par le rayon parti de `o` vers `d` (unitaire), ou Infinity. */
+    const touche = (o, d) => {
+      let r = Infinity;
+      for (const [a, b, c] of T) {
+        const e1 = moins(b, a), e2 = moins(c, a), h = vect(d, e2), det = scal(e1, h);
+        if (Math.abs(det) < 1e-9) continue;
+        const s = moins(o, a), u = scal(s, h) / det, q = vect(s, e1), v = scal(d, q) / det, t = scal(e2, q) / det;
+        if (u >= 0 && v >= 0 && u + v <= 1 && t > 0.01 && t < r) r = t;
+      }
+      return r;
+    };
+    // chaque angle : les bouts des étages reculés des deux ailes, tels qu'ils étaient (un trou de 7 m en diagonale), et la fente de 0,6 m au sol
+    const ANGLES = [{ nom: 'nord', a: [125.2, 68.3], b: [130.23, 63.02], fente: [125.22, 63.0], oeil: [112, 30], bas: [118, 57] }, { nom: 'sud', a: [131.4, -69.3], b: [136.36, -63.41], fente: [131.38, -64.0], oeil: [116, -30], bas: [122, -58] }];
+    const ouverts = [], masques = [];
+    let rayons = 0;
+    for (const { nom, a, b, fente, oeil, bas } of ANGLES) {
+      const vise = (o, c, quoi) => {
+        const d = moins(c, o), l = Math.hypot(...d), t = touche(o, d.map(v => v / l)); rayons++;
+        // le mur neuf est au fond du carré de 5 m : à 9 m au plus derrière le trou ; rien devant, sinon le rayon ne prouverait rien
+        if (!(t < l + 9)) ouverts.push(`${nom}, ${quoi}`);
+        if (!(t > l - 0.7)) masques.push(`${nom}, ${quoi}`);
+      };
+      for (const k of [0.15, 0.3, 0.5, 0.7, 0.85]) for (const z of [12, 15, 18]) vise([...oeil, 1.7], [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, z], `étages à ${k} de la diagonale, ${z} m`);
+      for (const z of [1, 4, 7]) vise([...bas, 1.7], [...fente, z], `pilier d'angle à ${z} m`);
+    }
+    expect(rayons).toBe(36); expect(masques, 'rayons arrêtés avant l\'angle').toEqual([]); expect(ouverts, 'rayons qui traversent l\'angle').toEqual([]);
+  });
 });
