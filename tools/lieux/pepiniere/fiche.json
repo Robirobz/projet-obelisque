@@ -2,7 +2,7 @@
   "//": "Rue de la Pépinière, rue de Rome (gare - boulevard Haussmann), bout nord de la rue de l'Arcade (T585, docs/details-pepiniere.md). Repère : y le long de la rue de la Pépinière vers la gare (cap 33,1°), x vers le sud-est ; les cotes de `style` y sont.",
   "rang": 17,
   "paquet": {
-    "version": 4,
+    "version": 5,
     "constructeur": "pepiniere",
     "releve": {
       "bbox": [
@@ -813,7 +813,162 @@
           "p-laser"
         ]
       ]
-    }
+    },
+    "annexes": [
+      {
+        "voisin": "havre",
+        "version": 1,
+        "coupe": {
+          "long": 0,
+          "depuis": 0
+        },
+        "contours": [
+          [
+            [
+              -263.95,
+              1087.0
+            ],
+            [
+              15.56,
+              978.01
+            ],
+            [
+              -434.6,
+              1333.74
+            ]
+          ],
+          [
+            [
+              -266.08,
+              1090.08
+            ],
+            [
+              -316.34,
+              1057.31
+            ],
+            [
+              -430.11,
+              1221.81
+            ],
+            [
+              -379.84,
+              1254.57
+            ]
+          ]
+        ],
+        "oter": [
+          [
+            [
+              -247.6,
+              1078.49
+            ],
+            [
+              -246.01,
+              1079.53
+            ],
+            [
+              -256.33,
+              1095.36
+            ],
+            [
+              -257.92,
+              1094.32
+            ]
+          ],
+          [
+            [
+              -266.73,
+              1088.82
+            ],
+            [
+              -257.19,
+              1095.04
+            ],
+            [
+              -257.63,
+              1095.71
+            ],
+            [
+              -267.16,
+              1089.49
+            ]
+          ],
+          [
+            [
+              -247.35,
+              1080.12
+            ],
+            [
+              249.25,
+              1138.47
+            ],
+            [
+              -520.4,
+              1498.97
+            ]
+          ],
+          [
+            [
+              -285.14,
+              1080.04
+            ],
+            [
+              -258.58,
+              1097.35
+            ],
+            [
+              -415.04,
+              1337.36
+            ],
+            [
+              -441.6,
+              1320.04
+            ]
+          ]
+        ],
+        "zone": [
+          -120,
+          -45,
+          70,
+          170
+        ],
+        "avant": 10.4,
+        "sol": [
+          -40,
+          -6,
+          18,
+          50
+        ],
+        "pixels": 400,
+        "yeux": [
+          20,
+          110,
+          40
+        ],
+        "demi": false,
+        "troncs": false,
+        "sans": [
+          "verre"
+        ],
+        "fondre": {
+          "z-mur-ombre": "z-mur-dos"
+        },
+        "barrieres": [
+          [
+            -248.11,
+            1079.83,
+            -257.62,
+            1094.4
+          ],
+          [
+            -266.74,
+            1088.99,
+            -257.86,
+            1094.78
+          ]
+        ]
+      }
+    ]
   },
   "catalogue": {
     "octetsMax": 2097152,
@@ -943,7 +1098,16 @@
         ]
       ]
     },
-    "parent": "augustin"
+    "parent": "augustin",
+    "liens": [
+      {
+        "avec": "havre",
+        "x": -260.6,
+        "y": 1082.15,
+        "nx": -0.8225,
+        "ny": -0.5688
+      }
+    ]
   },
-  "horsJeu": "brouillon T585 : à dessiner (T586) puis joindre à augustin, havre et haussmann (T591)"
+  "horsJeu": "T606 : porte de la cour de Rome (havre) prête ; reste à joindre à augustin par trois passages (Pépinière, Arcade, bout sud de la rue de Rome)"
 }
