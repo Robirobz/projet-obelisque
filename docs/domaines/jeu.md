@@ -183,7 +183,7 @@ One rule for every body in `shared/escalade.ts` (deterministic, no rendering): `
 ## Files
 
 - resume (T481): `jeu/lieu-memoire.ts` (pure: encoding, free point, when to write), `jeu/souvenir.ts` (storage, start)
-- slopes and jumps (T594): `pentes.ts` (in `shared/`), `jeu/relief.ts`, test `pentes.test.mjs`
+- slopes and jumps (T594): `pentes.ts` (in `shared/`), `jeu/relief.ts`, `jeu/assiette.ts`, tests `pentes.test.mjs`, `pentes-engins.test.ts`
 - kick scooters (T326): `trottinette.ts` (in `shared/`: rules; in `jeu/`: the game side), `jeu/trottinettes.ts` (their mesh), `jeu/actions/trottinette.ts` (the MONTER use)
 - street and square bikes, zone scooters (T563): `makeVelos`, `makeScooters` in `trottinette.ts`, test `velos.test.mjs`
 - park rides: `montures.ts` in `shared/` (kinds and places), `jeu/montures-geo.ts` (their meshes), `personnages/selle.ts` (seated pose)
