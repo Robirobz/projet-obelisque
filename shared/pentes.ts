@@ -61,12 +61,20 @@ export function gradientPente(x: number, y: number, out: Gradient): Gradient {
 
 /** La hauteur d'un corps ou d'un engin. `z` : ses pieds ou ses roues ; `air` : il vole ; `choc` : vitesse d'arrivée sur la surface à ce
  *  pas (m/s, perpendiculaire), 0 sinon. */
-export interface Relief { z: number; vz: number; air: boolean; choc: number }
+export interface Relief { z: number; vz: number; air: boolean; choc: number; /** montée par mètre parcouru au pas précédent, sur la surface */ pente?: number; /** vitesse à plat d'un rebond hors d'un obstacle (rebondir) */ bx?: number; by?: number }
 export const relief = (): Relief => ({ z: 0, vz: 0, air: false, choc: 0 });
-export function razRelief(r: Relief): void { r.z = r.vz = r.choc = 0; r.air = false; }
+export function razRelief(r: Relief): void { r.z = r.vz = r.choc = 0; r.air = false; r.pente = 0; r.bx = r.by = undefined; }
 const gr: Gradient = { gx: 0, gy: 0 };
 export interface Mobile { x: number; y: number; vx: number; vy: number }
 
+// la montée de la surface par mètre du chemin réellement fait (pas la marche du pied, pas la vitesse demandée)
+function penteSuivie(s: Mobile, x0: number, y0: number): number {
+  const d = det.hypot(s.x - x0, s.y - y0);
+  if (d < 1e-6) return 0;
+  gradientPente(s.x, s.y, gr);
+  return (gr.gx * (s.x - x0) + gr.gy * (s.y - y0)) / d;
+}
+const borne = (vz: number): number => Math.max(-VZ_ENVOL * 3, Math.min(VZ_ENVOL * 3, vz));
 /** Après le pas horizontal parti de (x0, y0). `envol` : assez vite, il quitte la surface qui se dérobe (un engin, pas un piéton).
  *  Faux : une paroi (le flanc du porche) l'arrête, il est remis en (x0, y0). */
 export function pasRelief(r: Relief, s: Mobile, x0: number, y0: number, envol: boolean, dt: number): boolean {
@@ -78,14 +86,16 @@ export function pasRelief(r: Relief, s: Mobile, x0: number, y0: number, envol: b
     if (h > r.z) r.z = h;
   }
   if (!r.air) {
-    const vol = r.z + r.vz * dt - G * dt * dt / 2;
+    // la montée attendue : la pente du pas précédent sur le chemin de celui-ci (un engin ralenti par la face ne décolle pas)
+    const chemin = det.hypot(s.x - x0, s.y - y0), attendue = dt > 0 ? borne((r.pente ?? 0) * chemin / dt) : 0;
+    const vol = r.z + attendue * dt - G * dt * dt / 2;
     // la surface se dérobe plus vite que la chute libre : il s'envole (engin lancé), ou tombe (le rebord d'un porche)
     const v = det.hypot(s.vx, s.vy);
     if (vol > h + 0.03 && (envol ? v > V_ENVOL_MIN : r.z - h > MUR)) {
-      r.air = true; r.vz = Math.min(r.vz, VZ_ENVOL);
+      r.air = true; r.vz = Math.min(attendue, VZ_ENVOL);
       if (envol && v > V_ENVOL) { s.vx *= V_ENVOL / v; s.vy *= V_ENVOL / v; }
       r.z = r.z + r.vz * dt;
-    } else { r.vz = dt > 0 ? Math.max(-VZ_ENVOL * 3, Math.min(VZ_ENVOL * 3, (h - r.z) / dt)) : 0; r.z = h; }
+    } else { r.pente = penteSuivie(s, x0, y0); r.vz = dt > 0 ? borne(r.pente * chemin / dt) : 0; r.z = h; }
     return true;
   }
   r.vz -= G * dt; r.z += r.vz * dt;
@@ -93,12 +103,29 @@ export function pasRelief(r: Relief, s: Mobile, x0: number, y0: number, envol: b
     gradientPente(s.x, s.y, gr);
     const approche = gr.gx * s.vx + gr.gy * s.vy - r.vz;
     r.choc = Math.max(0, approche) / Math.sqrt(1 + gr.gx * gr.gx + gr.gy * gr.gy);
-    r.z = h; r.vz = gr.gx * s.vx + gr.gy * s.vy; r.air = false;
-    // retombé : il repart avec la surface, sans s'envoler aussitôt
-    if (h === 0) r.vz = 0;
+    r.pente = penteSuivie(s, x0, y0); r.z = h; r.vz = dt > 0 ? borne(r.pente * det.hypot(s.x - x0, s.y - y0) / dt) : 0; r.air = false;
+    // au bout d'un rebond il repart au pas
+    if (r.bx !== undefined) { r.bx = r.by = undefined; s.vx *= 0.3; s.vy *= 0.3; }
   }
   return true;
 }
+/** Retombé sur un obstacle (un bassin, un mur) : un rebond le porte jusqu'à la place libre la plus proche, sans jamais sauter d'un
+ *  endroit à l'autre. `libre(x, y)` : on peut s'y poser ; `ici` : là où il est suffit. Vrai s'il repart. */
+export function rebondir(r: Relief, s: Mobile, ici: boolean, libre: (x: number, y: number) => boolean): boolean {
+  if (ici) return false;
+  for (let d = 0.5; d <= 30; d += 0.5) for (let k = 0; k < 24; k++) {
+    const c = det.cos(k * Math.PI / 12), n = det.sin(k * Math.PI / 12), x = s.x + c * (d + 0.6), y = s.y + n * (d + 0.6);
+    if (!libre(s.x + c * d, s.y + n * d) || !libre(x, y)) continue;
+    const t = Math.max(0.45, d / 10);
+    r.air = true; r.bx = s.vx = (x - s.x) / t; r.by = s.vy = (y - s.y) / t; r.vz = (hauteurPente(x, y) - r.z) / t + G * t / 2;
+    return true;
+  }
+  return false;
+}
+/** Sous cette hauteur (m), un obstacle (margelle de bassin) se survole de tout envol, même en fin de course : on retombe dessus. */
+const BAS = 0.6;
+/** En vol, ce qui est bas ne touche pas, ni ce qui reste sous les roues. */
+export const volAuDessus = (z: number | undefined, haut: number): boolean => haut <= BAS || survole(z, haut);
 /** Un corps qui survole (z au-dessus de `haut`) ne touche pas ce qui est plus bas que lui. */
 export const survole = (z: number | undefined, haut: number): boolean => z !== undefined && z > 0.6 && haut < z;
 

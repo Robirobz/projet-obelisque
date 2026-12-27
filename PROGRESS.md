@@ -7579,6 +7579,13 @@ Paquet `garnier` v2, toujours hors jeu. Histoire, mesures et limites : `docs/lie
 - Premier jet à 55 751 triangles ; ramené par : terrasse d'un rang, bornes au pas des candélabres, lanternes à quatre pans, socle au sol seulement, figure un dé sur huit, indépendants laissés au tirage, pilastres sur la place seule.
 - Essai `client/test/t622-garnier.test.mjs` (7). Lancé : `npx tsc --noEmit`, `npx vitest run test/t622-garnier.test.mjs test/t623-garnier.test.mjs test/t553-commerces.test.mjs test/notables.test.mjs test/lieux.test.mjs`, `node test/lieu.mjs garnier` avec 28 vues. Non lancé : vitest entier, toute suite de rendu ; pas de temps d'image.
 - Reste : tronçons de ceinture encore en pierre devant le café et rue Auber ; pilastres non vus à la caméra du jeu ; formes Guimard, monument, colonnes rostrales supposées ; noms inventés non vérifiés à l'INPI.
+## T670 : relecture des pyramides (T594), corrections (27 déc.)
+
+- Voiture jetée à travers un bassin ou coincée : au-dessus de 0,6 m de haut elle ignorait les margelles, qui surgissaient sous elle plus bas. Elles ne se survolent plus qu'en vol ; une retombée dedans rebondit jusqu'à la place libre.
+- Alternance sol et vol à la montée : vitesse verticale prise sur la marche du pied, puis sur la vitesse demandée. Elle vient maintenant de la pente du chemin fait.
+- Looping : ordre d'angles `ZYX` rétabli ; roulis de la voiture passé au dessin. Entrée au pied sans sursaut ; caméra à pied ; reprise d'une voiture en travers ; corps à terre couché sur la face (B911).
+- B930 : au coin d'un bassin de la cour Napoléon, un coin de caisse d'un engin le fait passer à travers la margelle mince (1,18 m en un pas, avec ou sans pente).
+- Limite : la chute d'un autre joueur du porche se voit au sol aussitôt (il faudrait un champ de protocole).
 ## T633 — OpenCities dans l'outil de brouillon : égouts mesurés et commerces préremplis (27 déc., builder, branche `claude/beautiful-fermat-kr9m0u`)
 
 Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
