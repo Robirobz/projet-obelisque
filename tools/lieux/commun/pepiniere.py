@@ -8,6 +8,7 @@ import json, math, os
 
 import atlas_monuments as AT
 import boutiques_pepiniere  # noqa: F401  (ses commerces et ses enseignes entrent dans les tables à l'import)
+import caches as CA
 import cercle as CR
 import croisee as C
 import facades as FC
@@ -18,14 +19,14 @@ from repere import Repere
 VERT, VERT_CLAIR, BOUTON, JAUNE, PIERRE, FER = (52, 86, 68), (78, 116, 94), (232, 96, 44), (234, 208, 122), (176, 170, 158), (38, 40, 42)
 BUS = {'B': [(0, 0), (0, 1), (0.8, 1), (1, 0.85), (1, 0.62), (0.8, 0.5), (0, 0.5), (0.8, 0.5), (1, 0.38), (1, 0.15), (0.8, 0), (0, 0)], 'U': [(0, 1), (0, 0.15), (0.2, 0), (0.8, 0), (1, 0.15), (1, 1)],
        'S': [(1, 0.85), (0.8, 1), (0.2, 1), (0, 0.85), (0, 0.62), (0.2, 0.5), (0.8, 0.5), (1, 0.38), (1, 0.15), (0.8, 0), (0.2, 0), (0, 0.15)]}
-COULOIR, LETTRE = 3.3, (0.7, 3.2)                                                    # largeur du couloir ; largeur et longueur d'une lettre au sol
+COULOIR, LETTRE, BORDURE = 3.4, (0.7, 3.2), 0.45                                                  # largeur du couloir ; largeur et longueur d'une lettre au sol
 CONSOLES = (((0.0, 19.0), (0.0, 1.0), 8), ((-5.0, 272.0), (0.813, 0.582), 6), ((48.0, 298.9), (0.998, -0.07), 3))      # départ, sens, nombre : une tous les 30 m
 
 
 def construire(nom, fiche):
     f = os.path.join(C.B.DONNEES, nom + '.json')
     if not os.path.exists(f): raise SystemExit('relevé absent : python3 tools/lieux/lieu.py %s --releve' % nom)
-    return Pepiniere(nom, fiche, json.load(open(f, encoding='utf-8'))).rendre()
+    sim, vie, mailles, *reste = Pepiniere(nom, fiche, json.load(open(f, encoding='utf-8'))).rendre(); return (sim, vie, CA.retirer(nom, mailles), *reste)      # T597 : sans les faces qu'on ne voit de nulle part (`caches.py`)
 
 
 class SansCafe(CR.Ruban):
@@ -41,7 +42,7 @@ class SansCafe(CR.Ruban):
     def suite(self, s0, s1, z0, z1, nom, *a, **k): return None if s1 <= self.debut or self.rue and nom in ('c-store', 'c-lambrequin') else super().suite(s0, s1, z0, z1, nom, *a, **k)
 
 
-def serrer(mailles, part=0.75):
+def serrer(mailles, part=0.7):
     """L'atlas des monuments (rangé de bas en haut) réduit aux rangées que lisent `mailles`, le Cercle n'en lisant qu'une partie, puis à `part` de sa taille : sa texture,
     les `uv` des maillages suivent. Un triangle lit des rangées qui se suivent, la coupe ne passe donc dans aucun."""
     from zones_outils import webp
@@ -99,7 +100,7 @@ class Pepiniere(C.Croisee):
         for y in range(10, 230, 4):
             bord = next((k * 0.25 for k in range(4, 64) if not p.lire(p.chaussee, k * 0.25, y)), None)
             x = bord - COULOIR if bord is not None and bord > COULOIR + 2.5 and p.lire(p.chaussee, bord - COULOIR, y) and all(math.dist((bord - COULOIR, y), m) > 8 for m in self.passages) else None
-            if x is not None and avant is not None and abs(x - avant) < 1.0: self.traits.append(((avant, y - 4), (x, y), 0.12, False)); mots.append((x, y))
+            if x is not None and avant is not None and abs(x - avant) < 1.0: self.traits.append(((avant, y - 4), (x, y), BORDURE, False)); mots.append((x, y))
             avant = x
         for x, y in mots[4::14]:                                                    # le mot se lit en roulant vers la gare, lettres couchées dans le couloir
             for i, c in enumerate('BUS'):
