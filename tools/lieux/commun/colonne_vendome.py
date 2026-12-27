@@ -1,4 +1,4 @@
-"""Colonne Vendôme (T660 ; 1810, relevée en 1875 : domaine public), d'après deux photos Panoramax (immergis, 06/2024, rien de copié) et
+"""Colonne Vendôme (T660 (Vendôme) ; 1810, relevée en 1875 : domaine public), d'après deux photos Panoramax (immergis, 06/2024, rien de copié) et
 docs/details-vendome.md. Deux pièces :
 - `vendome-colonne`, maillage cuit : le dé du piédestal et le fût, sur une image à elle (matière des murs, donc aucun programme de plus ; la
   place ne copie pas cette matière, le fût ne peut donc pas être une copie à niveaux : un seul maillage, léger). Le fût est une
@@ -28,7 +28,7 @@ DEMI_DE, R_BAS, R_HAUT = 2.95, 1.83, 1.62                                       
 MARCHES = ((4.3, Z_DALLE, 0.85), (3.7, 0.85, Z_MARCHES))                               # demi-largeur, dessous, dessus
 GRILLE, PORTEE, PANS = 6.85, 45.0, 24                                                  # demi-côté de la grille basse ; au-delà de la portée, le bronze de loin ; pans du fût par tour
 PATINE, FER = 0.24, 0.3
-BRONZE, CLAIR, SOMBRE, NOIR = (66, 108, 98), (104, 150, 136), (26, 44, 40), (40, 36, 33)
+BRONZE, CLAIR, SOMBRE, NOIR = (78, 94, 84), (122, 136, 122), (9, 12, 11), (40, 36, 33)       # T690 : gris-vert terne et creux presque noirs (photo) ; l'émeraude de T660 (Vendôme) était saturée
 GAIN = 0.72                                                                           # part du gain des murs gardée par le bronze : une patine sombre, pas une pierre claire
 L_IMG, H_IMG, H_BANDE, N_BANDES, L_PAN = 1024, 768, 128, 4, 256
 V_BANDES = N_BANDES * H_BANDE / H_IMG                                                 # les frises occupent le haut de l'image, les panneaux le bas
@@ -116,7 +116,7 @@ def _bronze(im, gain, graine):
     h = np.asarray(im.filter(ImageFilter.GaussianBlur(0.9)), float) / 255; gy, gx = np.gradient(h); r = np.random.RandomState(graine); H, W = h.shape
     jour = np.clip(1.0 + 7.0 * (0.6 * gx + 0.8 * gy), 0.3, 2.1)
     coule = np.asarray(Image.fromarray((r.rand(4, W // 7 + 2) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC), float) / 255
-    c = np.array(SOMBRE)[None, None] + (np.array(BRONZE) - SOMBRE)[None, None] * np.clip(0.42 + 0.6 * h, 0, 1)[..., None]
+    bas, haut = np.percentile(h, (4, 80)); c = np.array(SOMBRE)[None, None] + (np.array(BRONZE) - SOMBRE)[None, None] * (np.clip((h - bas) / max(haut - bas, 1e-3), 0, 1) ** 1.15)[..., None]      # les creux de l'image vont au presque noir
     c = c + (np.array(CLAIR) - c) * (np.clip(h - 0.7, 0, 1) * 1.2 + 0.3 * np.clip(coule - 0.55, 0, 1))[..., None]
     return c * jour[..., None] * (0.95 + 0.1 * r.rand(H, W, 1)) * np.asarray(gain, float)
 

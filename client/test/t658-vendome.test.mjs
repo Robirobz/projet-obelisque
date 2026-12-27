@@ -47,7 +47,7 @@ it('l\'emprise de la colonne est un solide ; les deux trémies sont fermées et 
   const [x, y] = O.centre, c = O.colonne, sol = L.paquet.sim.solides.map(s => ({ ...s, p: lieu(s.x, s.y) }));
   const socle = sol.filter(s => Math.hypot(s.p[0] - x, s.p[1] - y) < 0.2);
   expect(socle.length).toBe(1); expect(Math.min(socle[0].hw, socle[0].hh)).toBeGreaterThan(c - 0.05); expect(Math.max(socle[0].hw, socle[0].hh)).toBeLessThan(c + 0.05);
-  // T660 : la colonne y est dessinée ; son fût cuit monte jusqu'au chapiteau, à 34,54 m (le bronze est une copie : t660-vendome.test.mjs)
+  // T660 (Vendôme) : la colonne y est dessinée ; son fût cuit monte jusqu'au chapiteau, à 34,54 m (le bronze est une copie : t660-vendome.test.mjs)
   expect(Math.abs(Math.max(...S.filter(q => Math.abs(q[0] - x) < c - 0.1 && Math.abs(q[1] - y) < c - 0.1).map(q => q[2])) - 34.54)).toBeLessThan(0.05);
   for (const [rx, ry, hw, hh] of O.rampes) {
     expect(sol.filter(s => Math.hypot(s.p[0] - rx, s.p[1] - ry) < 0.2 && Math.abs(Math.max(s.hw, s.hh) - hh) < 0.05 && Math.abs(Math.min(s.hw, s.hh) - hw) < 0.05).length).toBe(1);

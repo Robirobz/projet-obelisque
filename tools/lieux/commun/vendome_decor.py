@@ -1,7 +1,7 @@
 """Place Vendôme (T659) : les pièces peintes de l'ordonnance et la liste des commerces. Tout tient dans la moitié basse de l'atlas des murs
 (0 à 24 m) : seuls les bouts de façade isolés la lisent ici, `tasser` réduit leur dessin de moitié dans un coin et `Ordonnance.tasser` fait
 suivre leurs coordonnées. Donc aucune texture ni aucun appel de plus :
-six fonds d'arcade (menuiserie vernie sombre, vitrine éclairée et ses objets par métier, châssis de l'entresol à petits bois dans le cintre),
+six fonds d'arcade (menuiserie vernie sombre, baie fermée de six façons depuis T690, châssis de l'entresol à petits bois dans le cintre),
 refends fins, enseignes, chapiteau corinthien, agrafe, garde-corps de fer, œil-de-bœuf, tympan sculpté, plaque. Les noms sont inventés
 (docs/details-vendome-commerces.md ; les vrais noms ne sont écrits que là) ; les lettres sont dessinées ici, sans logo ni motif."""
 import math
@@ -12,6 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 import zones_royale_facades as A
 
 ECH = 1.25                                                                          # les fonds d'arcade sont peints 1,25 fois plus grands que le mur
+BAIE = (0.22, 0.5, 2.48, 3.3)                                                      # la baie de la vitrine dans la pièce peinte : les commerces y ouvrent leur niche (T690)
 L_ARC, H_ARC = 2.7, 6.3                                                            # l'arcade de la place, pour laquelle le fond est peint
 Z_FOND, Z_REFEND, H_REFEND, H_NOM, L_NOM = 12.05, 20.0, 2.52, 0.68, 5.6
 NOM_MUR = (2.4, 0.29)                                                              # une enseigne sur le mur : petite et sobre
@@ -19,9 +20,9 @@ NOM_MUR = (2.4, 0.29)                                                           
 TYMPAN, CHAPITEAU, FER, OEIL, AGRAFE, PLAQUE = (11.6, 0.05, 11.0, 2.4), (20.6, 16.15, 1.7, 1.4), (20.45, 14.85, 2.5, 1.2), (20.6, 12.05, 1.8, 2.7), (20.5, 17.65, 0.9, 1.4), (21.5, 17.65, 1.3, 0.9)
 PIERRE, CLAIR, CREUXP = (221, 214, 199), (236, 230, 214), (150, 142, 126)          # la matière des murs les réchauffe (`MIEL`)
 OR, ARGENT, BLANC, NOIR, CREME = (214, 182, 112), (204, 206, 210), (240, 238, 232), (26, 25, 27), (232, 224, 204)
-# fonds d'arcade : menuiserie, fond de vitrine soutenu, métier
-FONDS = [((30, 28, 28), (34, 40, 70), 'bustes'), ((62, 40, 28), (168, 120, 66), 'ecrins'), ((26, 44, 36), (30, 66, 50), 'montres'),
-         ((58, 58, 60), (122, 112, 122), 'mode'), ((78, 40, 28), (74, 46, 32), 'malles'), ((44, 38, 34), (62, 60, 58), 'voilages')]
+# fonds d'arcade : menuiserie, verre de la baie, fermeture peinte pour une arcade sans commerce (T690 ; un commerce y ouvre sa niche)
+FONDS = [((30, 28, 28), (34, 40, 70), 'voilage ivoire'), ((62, 40, 28), (168, 120, 66), 'volets de chêne'), ((26, 44, 36), (30, 66, 50), 'store baissé'),
+         ((58, 58, 60), (122, 112, 122), 'rideaux ouverts'), ((78, 40, 28), (74, 46, 32), 'voilage gris-bleu'), ((44, 38, 34), (62, 60, 58), 'voilages sombres')]
 METIERS = {'joaillerie': 0, 'joaillerie claire': 1, 'montres': 2, 'mode': 3, 'chemises': 3, 'parfums': 4, 'maroquinerie': 4, 'chocolat': 4, 'opticien': 2, 'chaussures': 3}
 STORE_BLANC, STORE_ROUGE = (244, 234, 212), (124, 22, 30)                          # blanc cassé chaud : à l'ombre, un blanc pur vire au bleu du ciel
 
@@ -71,7 +72,11 @@ def tasser(T):
     for a in (T.sal, T.omb): q = a[y0:].reshape(H // 2, 2, W // 2, 2).mean(axis=(1, 3)); a[y0:] = 1.0; a[T.PH - H // 2:, :W // 2] = q
 
 
-def fond_de(b): return METIERS.get(b['metier'], 0) if b and b.get('metier') else 5
+def fond_de(b, cle=0):
+    """Le fond peint d'une arcade : celui du métier ; sans commerce, l'un des six fonds fermés, tournant de cinq en cinq (deux voisines diffèrent),
+    ou celui que fixe `clos` (hôtel, Chancellerie : les mêmes voilages d'un bout à l'autre)."""
+    if b and b.get('metier'): return METIERS.get(b['metier'], 0)
+    return b['clos'] if b and b.get('clos') is not None else (cle * 5) % len(FONDS)
 
 
 def _lettres(T, u, z, nom, fond, lettres, genre):
@@ -89,35 +94,31 @@ def _lettres(T, u, z, nom, fond, lettres, genre):
     T.img.paste(im.resize((w, h), Image.LANCZOS), (x0, y0)); T.dm.rectangle([x0, y0, x1 - 1, y1 - 1], fill=T.PEINT)
 
 
-def _objets(T, P, genre, k):
-    """Ce que montre la vitrine (2,26 × 2,8 m, de (0,22 ; 0,5)) : des objets clairs sur un fond soutenu, aucun produit copié."""
-    ivoire, bois, ombre = (232, 222, 200), (128, 92, 56), (20, 18, 20)
-    P(0.22, 0.5, 2.48, 0.62, ombre); P(0.22, 3.12, 2.48, 3.3, (250, 238, 204))                     # le sol de la vitrine, la rampe de lumière
-    if genre == 'bustes':
-        for i, (x, h) in enumerate(((0.62, 1.0), (1.35, 1.35), (2.08, 0.85))):
-            P(x - 0.2, 0.62, x + 0.2, 0.62 + h, (58, 62, 92)); T.poly([P.q(x - 0.17, 0.62 + h), P.q(x + 0.17, 0.62 + h), P.q(x + 0.2, 1.0 + h), P.q(x + 0.06, 1.14 + h), P.q(x - 0.06, 1.14 + h), P.q(x - 0.2, 1.0 + h)], ivoire, T.PEINT)
-            for a in range(7): t = math.pi * (a + 0.5) / 7; q = P.px(x - 0.13 * math.cos(t), 1.06 + h - 0.16 * math.sin(t)); T.d.point(q, fill=(250, 226, 150) if (a + i) % 2 else (236, 244, 250))
-    elif genre == 'ecrins':
-        for i, (x, h, l) in enumerate(((0.55, 0.7, 0.26), (1.05, 1.15, 0.2), (1.5, 0.9, 0.3), (2.05, 1.4, 0.22))):
-            P(x - l, 0.62, x + l, 0.62 + h, (244, 238, 224)); P(x - l * 0.7, 0.62 + h, x + l * 0.7, 0.7 + h, (96, 30, 36) if i % 2 else (30, 40, 70)); T.d.point(P.px(x, 0.74 + h), fill=(255, 240, 180))
-    elif genre == 'montres':
-        for z in (1.1, 1.85, 2.6): P(0.3, z - 0.05, 2.4, z, bois)
-        for i in range(9): x, z = 0.5 + (i % 3) * 0.85 + 0.12 * (i // 3 % 2), 1.1 + (i // 3) * 0.75; T.poly([P.q(x - 0.13, z), P.q(x + 0.13, z), P.q(x + 0.09, z + 0.34), P.q(x - 0.09, z + 0.34)], ivoire, T.PEINT); P(x - 0.05, z + 0.12, x + 0.05, z + 0.24, ombre); T.d.point(P.px(x, z + 0.18), fill=(232, 214, 150))
-    elif genre == 'mode':
-        for x, robe in ((0.78, (28, 26, 30)), (1.86, (236, 228, 214))):
-            T.poly([P.q(x - 0.2, 2.02), P.q(x + 0.2, 2.02), P.q(x + 0.16, 1.5), P.q(x + 0.34, 0.74), P.q(x - 0.34, 0.74), P.q(x - 0.16, 1.5)], robe, T.PEINT); P(x - 0.05, 2.02, x + 0.05, 2.14, ivoire); P(x - 0.1, 2.14, x + 0.1, 2.4, ivoire); P(x - 0.03, 0.62, x + 0.03, 0.74, (190, 186, 180))
-    elif genre == 'malles':
-        for x0, z0, x1, z1, c in ((0.4, 0.62, 1.5, 1.2, (176, 130, 80)), (0.55, 1.2, 1.35, 1.66, (150, 104, 60)), (0.7, 1.66, 1.2, 1.96, (196, 152, 98))):
-            P(x0, z0, x1, z1, c); P(x0, z0, x1, z0 + 0.04, (90, 60, 34)); P(x0, z1 - 0.04, x1, z1, (90, 60, 34)); [P(x - 0.03, z0, x + 0.03, z0 + 0.07, (226, 196, 120)) for x in (x0 + 0.04, x1 - 0.04)]
-        for x, h, c in ((1.78, 0.5, (226, 176, 96)), (2.02, 0.34, (240, 208, 150)), (2.24, 0.44, (206, 150, 84))): P(x - 0.09, 1.0, x + 0.09, 1.0 + h, c); P(x - 0.04, 1.0 + h, x + 0.04, 1.08 + h, (40, 34, 30))
-        P(1.62, 0.62, 2.4, 1.0, (226, 216, 196))
-    else:
-        for i in range(8): P(0.24 + i * 0.28, 0.62, 0.48 + i * 0.28, 3.1, (118, 112, 102) if i % 2 else (100, 95, 87))
+def _clos(T, P, k):
+    """Ce qu'on voit dans la baie d'une arcade sans commerce (2,26 × 2,8 m, de (0,22 ; 0,5)) : six fermetures, une par fond. Les commerces y
+    ouvrent une niche en volume (vendome_vitrines.py) : plus aucun objet peint (T690, les bustes et sacs en rang se lisaient comme des pictogrammes)."""
+    x0, z0, x1, z1 = BAIE
+    plis = lambda a, b, bas, haut, c0, c1, pas=0.14: [P(a + i * pas, bas, min(b, a + (i + 1) * pas), haut, c1 if i % 2 else c0) for i in range(int(math.ceil((b - a) / pas - 1e-6)))]
+    if k == 0: plis(x0, x1, z0 + 0.1, z1, (228, 220, 200), (206, 198, 178)); P(x0, z0 + 0.1, x1, z0 + 0.16, (186, 178, 158))                       # voilage ivoire plissé
+    elif k == 1:                                                                                                                              # volets intérieurs de chêne, à panneaux
+        for i in range(4):
+            a = x0 + i * 0.565; P(a + 0.01, z0 + 0.04, a + 0.555, z1 - 0.04, (146, 108, 70))
+            for bas, haut in ((z0 + 0.14, 1.75), (1.87, z1 - 0.14)): P(a + 0.07, bas, a + 0.495, haut, (118, 84, 52)); P(a + 0.1, bas + 0.03, a + 0.465, haut - 0.03, (136, 100, 64))
+        P(1.33, z0 + 0.04, 1.37, z1 - 0.04, (70, 48, 30))
+    elif k == 2:                                                                                                                              # store crème baissé à mi-hauteur, reflet sur le verre sombre
+        T.poly([P.q(0.5, z0), P.q(0.95, z0), P.q(1.6, 1.7), P.q(1.15, 1.7)], (52, 76, 62), A.VITRINE); P(x0, 1.7, x1, z1, (226, 218, 196))
+        for i in range(1, 13): P(x0, 1.7 + i * 0.125, x1, 1.725 + i * 0.125, (200, 192, 170))
+        P(x0, 1.66, x1, 1.72, (150, 142, 124))
+    elif k == 3:                                                                                                                              # rideaux taupe ouverts sur une pièce sombre, une lampe allumée
+        P(x0, z0, x1, z1, (40, 38, 42)); P(0.95, 1.22, 1.75, 1.27, (96, 70, 46)); P(1.33, 1.27, 1.37, 1.6, (150, 124, 80))
+        T.poly([P.q(1.13, 1.6), P.q(1.57, 1.6), P.q(1.47, 1.95), P.q(1.23, 1.95)], (250, 222, 160), T.PEINT); plis(x0, 0.86, z0 + 0.06, z1, (154, 142, 126), (128, 116, 102), 0.128); plis(1.84, x1, z0 + 0.06, z1, (128, 116, 102), (154, 142, 126), 0.128)
+    elif k == 4: plis(x0, x1, z0 + 0.16, z1, (152, 162, 172), (132, 142, 154)); P(x0, 2.9, x1, z1, (108, 118, 132)); P(x0, z0 + 0.1, x1, z0 + 0.16, (176, 148, 92))     # voilage gris-bleu sous un lambrequin, tringle de laiton
+    else: plis(x0, x1, z0 + 0.12, 3.1, (100, 95, 87), (118, 112, 102), 0.2825)                                                                   # voilages sombres (T659)
 
 
 def fonds(T):
     """Les six fonds d'arcade, dans leur boîte de 2,7 × 6,3 m : plinthe, vitrine, frise, impostes, traverse, châssis de l'entresol dans le cintre."""
-    for k, (bois, fond, genre) in enumerate(FONDS):
+    for k, (bois, fond, _) in enumerate(FONDS):
         u0 = 0.05 + k * (L_ARC * ECH + 0.02)
 
         def P(x0, z0, x1, z1, c, m=None, u0=u0): T.R(u0 + x0 * ECH, Z_FOND + z0 * ECH, u0 + x1 * ECH, Z_FOND + z1 * ECH, c, m or T.PEINT)
@@ -127,7 +128,7 @@ def fonds(T):
         P(0.14, 0.08, 2.56, 0.42, clair); P(0.2, 0.12, 2.5, 0.38, bois)                             # plinthe à panneau
         P(0.22, 0.5, 2.48, 3.3, fond, A.VITRINE)
         for j in range(5): P(0.22, 2.0 + j * 0.26, 2.48, 2.26 + j * 0.26, tuple(min(255, int(v * (1.0 + 0.09 * (j + 1)))) for v in fond), A.VITRINE)     # la lumière tombe du haut
-        _objets(T, P, genre, k)
+        _clos(T, P, k)
         P(0.14, 3.36, 2.56, 3.7, clair); P(0.18, 3.4, 2.52, 3.66, bois); P(0.3, 3.52, 2.4, 3.535, (176, 148, 92))     # frise à filet doré
         for j in range(3): P(0.22 + j * 0.77, 3.78, 0.91 + j * 0.77, 4.5, (70, 76, 84), A.VITRINE); P(0.22 + j * 0.77, 4.2, 0.91 + j * 0.77, 4.5, (96, 100, 104), A.VITRINE)
         r = L_ARC / 2 - 0.12; zs = H_ARC - L_ARC / 2                                                 # le châssis de l'entresol : verre, voilage, petits bois

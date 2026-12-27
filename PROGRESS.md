@@ -7586,3 +7586,13 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - Essayé et retiré : renfoncement de 1,5, 0,75 et 0,5 m sous les arcades des rues (`marche-mur-invisible` : 142, 127 et 22 cases ; en reculant le mur de fond, le brouillon pose des barrières basses devant les arcades).
 - Essais : `t659-vendome` (3 échecs sur 4 sur `vendome-v2`) ; `t658-vendome` : le tympan peint n'est plus compté comme un mur, le budget passe à `t659`.
 - Noms : dix cherchés sur le web (aucun commerce trouvé), quatre changés ; les autres non cherchés.
+
+
+## T690 : place Vendôme, seconde passe des façades (27 déc.)
+
+`vendome-v5` (1 122 912 octets, 835 858 téléchargés, 36 125 triangles, 13 appels, 19,6 Mio). Détail et limites : `docs/lieux/vendome.md`.
+- Dents de scie du pan coupé nord-est (B990) : les boîtes d'ombre d'un immeuble (bandes de 4 m, `masse`) dépassaient du nu des murs en biais ; `Vendome.degager` les recoupe hors d'un couloir de 0,35 m derrière à 10 m devant chaque front. Le grand côté est était éteint sur 77 % de sa longueur par la même cause. Le même défaut peut exister dans tout lieu bâti par `brouillon.py` (non cherché).
+- Vitrines : `vendome_vitrines.py`, niches en relief coloré derrière une pièce peinte découpée en quatre ; le mur de fond des façades recule par `profonds` (sans cela il masque la niche : vu sur capture).
+- Stores : un plan dont la normale monte à plus de 0,75 est un « dessus » pour `ReliefRenvoi` et ne reçoit pas le renvoi : pente raidie à 0,73.
+- Bronze terne, rampe de l'image par centiles. Essai `t690-vendome.test.mjs`, rouge 4 sur 4 sur `vendome-v4`.
+- Non faits : étages et frontons (B992), recompte (B934), noms sur le web, lisibilité à 8 m, B933.

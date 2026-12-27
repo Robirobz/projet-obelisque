@@ -1,7 +1,7 @@
 """Place Vendôme (T658) : une place ordonnancée d'un seul tenant, pas une suite de maisons. L'octogone du relevé porte l'ordonnance de 1699
 (arcades à refends et entresol dans l'arc, deux niveaux sous des pilastres géants, entablement, comble brisé d'ardoise à lucarnes), les
 frontons des pans coupés et du milieu des grands côtés ; rue de Castiglione et départ de la rue de la Paix : fronts à arcades à la hauteur
-de leur égout mesuré. Sol : pavés partout où l'on roule, emprise de la colonne (T660) et trémies du parking, fermées. Mesures et comptes :
+de leur égout mesuré. Sol : pavés partout où l'on roule, emprise de la colonne (T660 (Vendôme)) et trémies du parking, fermées. Mesures et comptes :
 docs/details-vendome.md. T659 : pierre blonde (gain des matières des murs, renvoi chaud à l'ombre), refends fins, fonds d'arcade peints par métier, traverse, enseigne
 et store en relief, agrafes, chapiteaux, garde-corps, œils-de-bœuf et tympans peints (vendome_decor.py), renfoncement profond sous les arcades des rues.
 Tout passe par `Ordre` et `arcades`, travée par travée."""
@@ -13,15 +13,19 @@ import croisee as CR
 import facade_gare as FG
 import facades as FC
 import gare as GA
+import numpy as np
 import vendome_decor as VD
+import vendome_vitrines as VV
 from repere import Repere, RepereLieu, dedans
 
 # niveaux de l'ordonnance, en mètres : clef des arcades, bandeau, dessous de l'entablement, corniche, égout mesuré, hauteur du brisis
 Z_ARC, Z_BAND, Z_ETAGE, Z_ENT, Z_COR, Z_EGOUT, H_BRISIS, RECUL = 6.3, 7.2, 12.7, 17.2, 19.5, 20.5, 4.3, 1.6
+STORE_OMBRE = (1.1, 1.0, 0.86)                                                       # T690 : gain du dessus d'un store à l'ombre, tourné vers le ciel bleu
+DERRIERE = 0.35                                                                      # T690 : aucune boîte d'ombre à moins de cela derrière le nu d'un front
 L_ARC, CREUX, CREUX_RUE = 2.7, 0.4, 0.4                                               # ouverture d'une arcade, profondeur de son vitrage sur la place et sous les arcades des rues
 MIEL, MIEL_OMBRE = (1.0, 0.95, 0.85), (1.0, 0.93, 0.78)                              # gain des murs au soleil et à l'ombre : la pierre blonde de la place, lue grise et lilas en T658
 CLAIR_V, PIERRE_V = (236, 220, 186), (226, 208, 172)                                 # les mêmes pierres en relief (corniches, tableaux, lucarnes)
-FER_NOIR, TRICOLORE, MARQUISE, LISERE, TAPIS, BUIS = (46, 42, 40), ((38, 66, 150), (240, 240, 236), (196, 44, 48)), (34, 30, 32), (226, 220, 204), (128, 26, 34), (50, 84, 46)      # T660 : entrées de la Chancellerie et de l'hôtel
+FER_NOIR, TRICOLORE, MARQUISE, LISERE, TAPIS, BUIS = (46, 42, 40), ((38, 66, 150), (240, 240, 236), (196, 44, 48)), (34, 30, 32), (226, 220, 204), (128, 26, 34), (50, 84, 46)      # T660 (Vendôme) : entrées de la Chancellerie et de l'hôtel
 TRAVEES = {'L': (11, 5, 11), 'C': (1, 3, 1), 'D': (9, 0, 0)}                       # grand côté, pan coupé, demi petit côté : aile, avant-corps, aile
 SAILLIE = {'L': (0.8, 0.5), 'C': (0.0, 0.5), 'D': (0.0, 0.0)}                     # avant-corps, puis ses trois travées sous fronton
 ARDOISE, GRANIT, TRAPPE, VITRE = (86, 82, 84), (150, 144, 136), (58, 56, 54), (66, 63, 62)
@@ -83,19 +87,26 @@ def travees(genre):
 def _uv(q): u, z, l, h = q; return [(u + 0.02, z + 0.02), (u + l - 0.02, z + 0.02), (u + l - 0.02, z + h - 0.02), (u + 0.02, z + h - 0.02)]
 
 
-def vitrage(D, m, haut, mur, creux, n, b=None, bis=False, sombre=False):
+def vitrage(D, m, haut, mur, creux, n, b=None, bis=False, sombre=False, cle=0):
     """Le fond d'une arcade autour de `m`, à `creux` derrière le mur : la pièce peinte du métier de `b` (menuiserie, vitrine, châssis de l'entresol),
-    la traverse de l'entresol en relief à la naissance de l'arc, l'enseigne dessus, le store. `sombre` : au fond d'un renfoncement, toujours à l'ombre."""
-    R = D.R; r = L_ARC / 2; zs = haut - r; d = mur + creux; k = VD.fond_de(b); u0 = 0.05 + k * (L_ARC * VD.ECH + 0.02) + 0.02; o = True if sombre else None; zp = VD.H_ARC - r
+    la traverse de l'entresol en relief à la naissance de l'arc, l'enseigne dessus, le store. `sombre` : au fond d'un renfoncement, toujours à l'ombre.
+    T690 : un commerce a sa niche en volume (vendome_vitrines.py) dans la baie de la vitrine, découpée dans la pièce peinte ; une arcade sans commerce
+    prend l'un des six fonds fermés, selon `cle` (son rang), jamais le même que sa voisine."""
+    R = D.R; r = L_ARC / 2; zs = haut - r; d = mur + creux; k = VD.fond_de(b, cle); u0 = 0.05 + k * (L_ARC * VD.ECH + 0.02) + 0.02; o = True if sombre else None; zp = VD.H_ARC - r
     U = lambda s, z: (u0 + (s - m + r) / L_ARC * (L_ARC * VD.ECH - 0.04), VD.Z_FOND + z * VD.ECH)
-    D.face([(m - r, 0.0), (m + r, 0.0), (m + r, zs), (m - r, zs)], [U(m - r, 0.02), U(m + r, 0.02), U(m + r, zp), U(m - r, zp)], d, o)
+    f = zs / zp; h0, h1, xa, xb = VD.BAIE[1] * f, VD.BAIE[3] * f, m - r + VD.BAIE[0], m - r + VD.BAIE[2]; Uz = lambda s, z: U(s, max(0.02, z / f))
+    Q = lambda a, z0, c, z1: D.face([(a, z0), (c, z0), (c, z1), (a, z1)], [Uz(a, z0), Uz(c, z0), Uz(c, z1), Uz(a, z1)], d, o)
+    if b and b.get('metier'): Q(m - r, 0.0, m + r, h0); Q(m - r, h1, m + r, zs); Q(m - r, h0, xa, h1); Q(xb, h0, m + r, h1); VV.etalage(R, b, bis, xa, xb, d, h0, h1)
+    else: Q(m - r, 0.0, m + r, zs)
     C = [(m - r * math.cos(math.pi * j / n), zs + r * math.sin(math.pi * j / n)) for j in range(n + 1)]; D.face(C, [U(s, min(z - zs + zp, VD.H_ARC - 0.02)) for s, z in C], d, o)
     R.plan([(m - r, d - 0.1, zs - 0.36), (m + r, d - 0.1, zs - 0.36), (m + r, d - 0.1, zs), (m - r, d - 0.1, zs)], VD.FONDS[k][0], (0, -1, 0), 1.25)
     if b and b.get('nom'):
         w, h = VD.NOM_MUR; a0, z0, a1, z1 = VD.uv_nom(b['nom']); D.face([(m - w / 2, zs - 0.33), (m + w / 2, zs - 0.33), (m + w / 2, zs - 0.33 + h), (m - w / 2, zs - 0.33 + h)], _uv((a0, z0, a1 - a0, z1 - z0)), d - 0.13, o)
     if b and b.get('store'):
-        c = b['store']; za, zb, ya, yb, w = zs - 0.5, zs - 1.2, mur + 0.12, mur - 0.8, r - 0.08; Q = [(m - w, yb, zb), (m + w, yb, zb), (m + w, ya, za), (m - w, ya, za)]
-        R.plan(Q, c, (0, -0.6, 0.8)); R.plan(Q[::-1], c, (0, 0.6, -0.8), 0.72); R.plan([(m - w, yb, zb - 0.2), (m + w, yb, zb - 0.2), (m + w, yb, zb), (m - w, yb, zb)], c, (0, -1, 0), 0.94)
+        c = b['store']; za, zb, ya, yb, w = zs - 0.5, zs - 1.36, mur + 0.12, mur - 0.8, r - 0.08;      # pente raide (T690) : le dessus n'est plus lu comme un sol, il reçoit le renvoi chaud à l'ombre
+        Q = [(m - w, yb, zb), (m + w, yb, zb), (m + w, ya, za), (m - w, ya, za)]
+        dessus = [v * g for v, g in zip(CV.ZO.lin(c), STORE_OMBRE)] if not D.soleil or bool(D.FA.O.a_l_ombre(*R.p(m, mur - 0.4), zb + 0.3)) else c
+        R.plan(Q, dessus, (0, -0.7, 0.7)); R.plan(Q[::-1], c, (0, 0.7, -0.7), 0.72); R.plan([(m - w, yb, zb - 0.2), (m + w, yb, zb - 0.2), (m + w, yb, zb), (m - w, yb, zb)], c, (0, -1, 0), 0.94)
         for sg in (-1, 1): R.plan([(m + sg * w, yb, zb), (m + sg * w, ya, za), (m + sg * w, ya, zb)], c, (sg, 0, 0), 0.88)
 
 
@@ -129,7 +140,7 @@ class Ordre:
     def suite(self, x0, x1, nb, d, colonnes, i0=0):
         D, R, k = self.D, self.R, self.rang
         for i, m in enumerate(arcades(D, x0, x1, nb, Z_BAND, Z_ARC, d, CREUX, 5)):
-            vitrage(D, m, Z_ARC, d, CREUX, 5, *self.cases.get((k, i0 + i), (None, False)))
+            vitrage(D, m, Z_ARC, d, CREUX, 5, *self.cases.get((k, i0 + i), (None, False)), cle=k * 7 + i0 + i)
             R.bloc(m - 0.22, d - 0.16, m + 0.22, d, Z_ARC - 0.1, Z_ARC + 0.62, FG.CLAIR, 'boe'); D.face([(m - 0.22, Z_ARC - 0.1), (m + 0.22, Z_ARC - 0.1), (m + 0.27, Z_ARC + 0.62), (m - 0.27, Z_ARC + 0.62)], _uv(VD.AGRAFE), d - 0.17)     # agrafe
             R.bloc(m - 1.0, d - 0.34, m + 1.0, d, 7.98, 8.1, FG.CLAIR, 'hbsoe'); D.face([(m - 0.85, 8.1), (m + 0.85, 8.1), (m + 0.85, 9.0), (m - 0.85, 9.0)], _uv(VD.FER), d - 0.32)     # balcon : dalle et fer
             if self.plaque == i0 + i: D.face([(m + L_ARC / 2 + 0.3, 1.7), (m + L_ARC / 2 + 1.0, 1.7), (m + L_ARC / 2 + 1.0, 2.18), (m + L_ARC / 2 + 0.3, 2.18)], _uv(VD.PLAQUE), d - 0.03)
@@ -174,7 +185,7 @@ def front_de_rue(FA, R, L, haut, rang, cases=None, cle=None):
     """Front à arcades des deux rues de l'axe : la galerie n'est pas ouverte, chaque arcade est un renfoncement ombré de `CREUX_RUE`, la devanture
     au fond (essayé à 1,5, 0,75 et 0,5 m : le marcheur s'arrête devant un vide, la règle `marche-mur-invisible` le refuse) ; bandeau, trois étages de croisées, corniche à l'égout `haut`, comble."""
     D = FG.Dessin(FA, R, 0); D.refend = (VD.Z_REFEND + 0.01, VD.Z_REFEND + VD.H_REFEND - 0.01); nb = arcades_de_rue(L); zc = haut - 0.8; e = (zc - 6.4) / 3
-    for i, m in enumerate(arcades(D, 0.0, L, nb, 5.9, 5.3, 0.0, CREUX_RUE, 4, 0.62, GRANIT)): vitrage(D, m, 5.3, 0.0, CREUX_RUE, 4, *(cases or {}).get((cle, i), (None, False)), sombre=True)
+    for i, m in enumerate(arcades(D, 0.0, L, nb, 5.9, 5.3, 0.0, CREUX_RUE, 4, 0.62, GRANIT)): vitrage(D, m, 5.3, 0.0, CREUX_RUE, 4, *(cases or {}).get((cle, i), (None, False)), sombre=True, cle=rang * 3 + i)
     D.corniche(0.0, L, 5.9, 0.5, 0.4)
     for k in range(3):
         z = 6.4 + k * e; q, v = FG.croisee((k * 7 + rang) % 16, k == 0); D.trame(0.0, L, nb, z, z + e, l=1.5, seuil=z + 0.55, haut=z + e - 0.85, q=q, v=v, creux=0.0, rond=False, cadre=0.0)
@@ -207,29 +218,50 @@ class Vendome(CR.Croisee):
             if (b[1] - a[1]) * r[4] - (b[0] - a[0]) * r[5] < 0: a, b = b, a           # la rue à droite du sens du front
             eg = sorted(p.immeubles[q][1].get('egout') or Z_EGOUT for _, _, q in r[6]) or [Z_EGOUT]; rues.append((a, b, min(22.0, max(18.0, eg[len(eg) // 2])), (r[4], r[5])))
         # commerces (docs/details-vendome-commerces.md) : l'hôtel et la Chancellerie d'abord, leurs arcades ne reçoivent aucune boutique
-        (fh, h0, h1), (fc, c0, c1) = o['hotel'], o['chancellerie']; nu = dict(VD.HOTEL, nom=None, store=VD.STORE_BLANC)
-        reserves = {(fh, j): (dict(nu, nom=VD.HOTEL['nom']) if (j - h0) % 2 else nu, False) for j in range(h0, h1 + 1)}; reserves.update({(fc, j): (None, False) for j in range(c0, c1 + 1)})
+        (fh, h0, h1), (fc, c0, c1) = o['hotel'], o['chancellerie']; nu = dict(VD.HOTEL, nom=None, store=VD.STORE_BLANC, clos=0)
+        reserves = {(fh, j): (dict(nu, nom=VD.HOTEL['nom']) if (j - h0) % 2 else nu, False) for j in range(h0, h1 + 1)}; reserves.update({(fc, j): (dict(nom=None, clos=5), False) for j in range(c0, c1 + 1)})
         self.cases, self.sans_front = attribuer([(a, b, sum(TRAVEES[g])) for a, b, g, _ in F] + [(a, b, arcades_de_rue(math.dist(a, b))) for a, b, _, _ in rues], RepereLieu(*self.st['repere']).lieu, reserves)
         VD.poser(v[0]['nom'] for v in self.cases.values() if v[0] and v[0].get('nom'))
         print('vendome : %d arcades à commerce, %d noms posés ; sans front : %s' % (len(self.cases), len({v[0]['nom'] for v in self.cases.values() if v[0] and v[0].get('nom')}), ', '.join(self.sans_front) or 'aucun'))
+        self.degager([q[:2] for q in F] + [q[:2] for q in rues])
         for k, (a, b, genre, bouts) in enumerate(F):
             R = GA.front(self.FA.P, a, b, self.solide); L = math.dist(a, b)
             for x0, x1, av in Ordre(self.FA, R, L, genre, bouts, k, self.cases, (c0 + c1) // 2 if k == fc else None).batir(): R.solide((x0 + x1) / 2, -av / 2, (x1 - x0) / 2, av / 2, 'zone-pavillon', Z_EGOUT)
-            self.murs_sol.append((*a, *b, *R.v(0, -1)))
-        for k, (a, b, haut, n) in enumerate(rues): front_de_rue(self.FA, GA.front(self.FA.P, a, b), math.dist(a, b), haut, k, self.cases, len(F) + k); self.murs_sol.append((*a, *b, *n))
+            self.murs_sol.append((*a, *b, *R.v(0, -1))); self.profonds.append(self.murs_sol[-1])      # T690 : le mur de fond recule derrière les niches des vitrines
+        for k, (a, b, haut, n) in enumerate(rues): front_de_rue(self.FA, GA.front(self.FA.P, a, b), math.dist(a, b), haut, k, self.cases, len(F) + k); self.murs_sol.append((*a, *b, *n)); self.profonds.append(self.murs_sol[-1])
         self.pieces_du_sol(o)
 
+    def degager(self, fronts):
+        """T690 : l'ombre d'un immeuble est faite de boîtes droites de 4 m de large ; devant un mur en biais ou à peine tourné elles dépassaient du nu
+        du mur, qui se lisait à l'ombre de son propre immeuble (dents de scie du pan coupé nord-est, grand côté est éteint aux trois quarts).
+        Toute boîte qui entre dans le couloir d'un front (de `DERRIERE` derrière le nu à 10 m devant, la place à droite du sens) est recoupée
+        en bandes de 0,25 m dont il ne reste que ce qui est hors du couloir."""
+        Z = [(a, ((b[0] - a[0]) / math.dist(a, b), (b[1] - a[1]) / math.dist(a, b)), math.dist(a, b)) for a, b in fronts]; neuves = []
+
+        def devant(X, Y):
+            r = np.zeros(X.shape, bool)
+            for a, t, L in Z: s = (X - a[0]) * t[0] + (Y - a[1]) * t[1]; e = (X - a[0]) * t[1] - (Y - a[1]) * t[0]; r |= (s > -0.5) & (s < L + 0.5) & (e > -DERRIERE) & (e < 10.0)
+            return r
+        for x0, y0, x1, y1, z0, z1 in self.O.b:
+            nx, ny = max(1, math.ceil((x1 - x0) / 0.25)), max(1, math.ceil((y1 - y0) / 0.25)); xs, ys = np.linspace(x0, x1, nx + 1), np.linspace(y0, y1, ny + 1); C = devant(*np.meshgrid(xs, ys, indexing='ij'))
+            if not C.any(): neuves.append((x0, y0, x1, y1, z0, z1)); continue
+            libre = ~(C[:-1, :-1] | C[1:, :-1] | C[:-1, 1:] | C[1:, 1:])
+            for i in range(nx):
+                bords = np.flatnonzero(np.diff(np.concatenate(([0], libre[i].astype(np.int8), [0]))))
+                neuves += [(float(xs[i]), float(ys[j]), float(xs[i + 1]), float(ys[k]), z0, z1) for j, k in zip(bords[0::2], bords[1::2])]
+        self.O.b = neuves
+
     def pieces_du_sol(self, o):
-        """Emprise pleine de la colonne (dessinée par colonne_vendome.py, T660), ses marches, son ombre et trémies du parking, fermées : des dalles basses, solides."""
+        """Emprise pleine de la colonne (dessinée par colonne_vendome.py, T660 (Vendôme)), ses marches, son ombre et trémies du parking, fermées : des dalles basses, solides."""
         cx, cy = o['centre']; c = o['colonne']; self.F.bloc(cx - c, cy - c, cx + c, cy + c, 0.0, 0.45, GRANIT, 'hsnoe'); self.solide(cx, cy, c, c, 'zone-pavillon', 0.45); self.prendre(cx, cy, c * 1.5); self.ombre(cx, cy, c, c, 0.45)
-        for d, z0, z1 in CV.MARCHES: self.F.bloc(cx - d, cy - d, cx + d, cy + d, z0, z1, GRANIT, 'hsnoe')      # T660 : marches de granit sous le piédestal
+        for d, z0, z1 in CV.MARCHES: self.F.bloc(cx - d, cy - d, cx + d, cy + d, z0, z1, GRANIT, 'hsnoe')      # T660 (Vendôme) : marches de granit sous le piédestal
         for d, h in ((CV.DEMI_DE + 0.3, CV.Z_COR), (CV.R_BAS * 0.92, CV.Z_CHAP), (2.3, CV.Z_PLATE), (0.9, CV.Z_PIED), (0.5, CV.HAUT - 0.4)): self.ombre_poly([(cx - d, cy - d), (cx + d, cy - d), (cx + d, cy + d), (cx - d, cy + d)], h)      # l'ombre portée, étage par étage
         for x, y, hw, hh in o['rampes']:
             self.F.bloc(x - hw, y - hh, x + hw, y + hh, 0.0, 0.95, GRANIT, 'hsnoe'); self.F.plan([(x - hw + 0.3, y - hh + 0.3, 0.96), (x + hw - 0.3, y - hh + 0.3, 0.96), (x + hw - 0.3, y + hh - 0.3, 0.96), (x - hw + 0.3, y + hh - 0.3, 0.96)], TRAPPE, (0, 0, 1))
             self.solide(x, y, hw, hh, 'zone-pavillon', 0.95); self.prendre(x, y, max(hw, hh) + 1.0); self.ombre(x, y, hw, hh, 0.95)
 
     def _matieres(self, mailles, textures, mats, copies):
-        """T660 : la colonne, deux pièces à copier et leur modèle de loin (colonne_vendome.py), sur la matière des murs sans le gain de la pierre blonde."""
+        """T660 (Vendôme) : la colonne, deux pièces à copier et leur modèle de loin (colonne_vendome.py), sur la matière des murs sans le gain de la pierre blonde."""
         super()._matieres(mailles, textures, mats, copies); M = {m['nom']: m for m in FG.Monuments.mats(self.FA)}
         a, b, c, d = CV.pieces(self.FA.soleil, M['z-mur'], M['z-mur-dos'], self.st['ordonnance']['centre']); mailles += a; textures += b; mats += c; copies += d
 
@@ -239,7 +271,7 @@ class Vendome(CR.Croisee):
         return (x0 + t[0] * s + t[1] * avance, y0 + t[1] * s - t[0] * avance), t
 
     def p_chancellerie(self, q):
-        """Entrée de la Chancellerie (T660) : deux drapeaux tricolores sur les trumeaux de la porte, et la rangée de potelets à chaîne devant l'avant-corps, ouverte devant la porte."""
+        """Entrée de la Chancellerie (T660 (Vendôme)) : deux drapeaux tricolores sur les trumeaux de la porte, et la rangée de potelets à chaîne devant l'avant-corps, ouverte devant la porte."""
         rang, j0, j1 = self.st['ordonnance']['chancellerie']; jm = (j0 + j1) / 2; av = sum(SAILLIE['L']); F = self.F
         for g in (-0.5, 0.5):
             (x, y), t = self._devant(rang, jm + g, av + 0.75); n = (t[1], -t[0])
@@ -252,7 +284,7 @@ class Vendome(CR.Croisee):
                 u, v = P[k + 1]; F.bloc(min(x, u) - 0.025, min(y, v) - 0.025, max(x, u) + 0.025, max(y, v) + 0.025, 0.56, 0.62, FER_NOIR, 'hsnoeb'); self.solide((x + u) / 2, (y + v) / 2, abs(u - x) / 2 + 0.05, abs(v - y) / 2 + 0.05, 'zone-potelet', 0.7)
 
     def p_entree_hotel(self, q):
-        """Entrée du grand hôtel (T660) : marquise sombre à liseré clair sur deux hampes, tapis rouge, deux buis taillés dans leur bac."""
+        """Entrée du grand hôtel (T660 (Vendôme)) : marquise sombre à liseré clair sur deux hampes, tapis rouge, deux buis taillés dans leur bac."""
         rang, j0, j1 = self.st['ordonnance']['hotel']; (x, y), t = self._devant(rang, (j0 + j1) / 2, 0.0); n = (t[1], -t[0]); F = self.F; p, l = q['profondeur'], q['largeur'] / 2
         boite = lambda a0, a1, b0, b1, z0, z1, c: F.bloc(min(x + n[0] * a0 + t[0] * b0, x + n[0] * a1 + t[0] * b1), min(y + n[1] * a0 + t[1] * b0, y + n[1] * a1 + t[1] * b1), max(x + n[0] * a0 + t[0] * b0, x + n[0] * a1 + t[0] * b1), max(y + n[1] * a0 + t[1] * b0, y + n[1] * a1 + t[1] * b1), z0, z1, c, 'hsnoeb')
         boite(0.0, p, -l, l, 4.3, 4.42, MARQUISE); boite(p - 0.04, p + 0.02, -l, l, 4.0, 4.42, LISERE); boite(0.0, p + 1.2, -1.2, 1.2, CV.ZO.SLAB_H, CV.ZO.SLAB_H + 0.03, TAPIS)

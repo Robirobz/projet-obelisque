@@ -1,4 +1,4 @@
-// T660 : la colonne de la place Vendôme lue dans son paquet : ses 44,3 m, le fût en spirale continue (une bande en hélice de 22 pas qui lit
+// T660 (Vendôme) : la colonne de la place Vendôme lue dans son paquet : ses 44,3 m, le fût en spirale continue (une bande en hélice de 22 pas qui lit
 // les quatre frises de son image, pas des anneaux), le modèle de loin à la même silhouette, l'emprise pleine qui la contient, et les deux
 // entrées (Chancellerie, hôtel). Mesures : tools/lieux/commun/colonne_vendome.py.
 import { beforeAll, expect, it } from 'vitest';

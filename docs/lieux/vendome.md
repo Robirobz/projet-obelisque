@@ -7,16 +7,17 @@ Demande du propriétaire, 27 décembre 2026 : « Et mettre en place place Vendô
 | T657 | Relevé, commerces, premier brouillon (`horsJeu`) | fait, à relire |
 | T658 | Volumes, lumière, sol ; B929 : ordonnance vraie (nombre d'étages et corniche mesurée) | fait, à relire |
 | T659 | Façades de Hardouin-Mansart, vitrines et enseignes inventées | fait, à relire |
-| T660 | Colonne et bas-reliefs, autres notables | fait, à relire |
-| T661 | Vie : passants, voitures garées, mobilier | à faire |
-| T662 | Raccord à `rivoli`, ouverture | à faire |
-| T663 | Relecture unique, puis corrections | à faire |
+| T660 (Vendôme) | Colonne et bas-reliefs, autres notables | fait, à relire |
+| T690 | Seconde passe des façades : ombres, bronze, stores, vitrines en volume (trois points sur sept) | fait, à relire ; reste : étages, frontons, recompte, noms, B933 |
+| T691 | Vie : passants, voitures garées, mobilier | à faire |
+| T692 | Raccord à `rivoli`, ouverture | à faire |
+| T693 | Relecture unique, puis corrections | à faire |
 
 ## T657 : brouillon (27 déc.)
 
 Relevé : `docs/details-vendome.md`, commerces : `docs/details-vendome-commerces.md`, notables : `tools/lieux/vendome/notables.json`. `vendome-v1` : 809 360 octets (39 %), 602 399 téléchargés (38 %), 20 522 triangles au pire (34 %), 9 appels (23 %), 16,0 Mio de textures (67 %, feuille de sol réduite à 768 × 1152).
 
-**Reste au raccord (T662)**
+**Reste au raccord (T692)**
 - Porte (422 ; 242) : plus au sud, à moins de 210 m et en vue de celle de `rohan`. Il faut que l'aire de `rivoli` monte la rue de Castiglione jusque-là (version de `rivoli` à monter). Essai avec une porte à y 194 : refusée.
 - `lointain-ville` (blocs peints de la place) est dessiné dans la place Vendôme et la rue : à découper en une pièce remplaçable dans `client/src/lointain.ts`, comme `rivoli-loin` (B876).
 - La rue de Castiglione est aussi fermée vers 100 m de Rivoli par un îlot du lointain (`rivoli-loin`, `louvre.md`, B876) : à mettre dans `catalogue.remplace` de `vendome`, et la colonne à montrer depuis `rivoli` (vue lointaine tirée du paquet enfant).
@@ -28,7 +29,7 @@ Constructeur `vendome` (`tools/lieux/commun/vendome.py`, sous-classe de la crois
 
 - **Une seule ordonnance** sur les dix fronts de l'octogone (`style.ordonnance.fronts`, la place à droite du sens, genre `L` grand côté, `C` pan coupé, `D` demi petit côté ; bouts `o` angle de l'octogone, `r` entrée de rue) : arcades à refends de 2,7 m, vitrage au fond (0,4 m) avec la traverse de l'entresol, deux étages sous pilastres, entablement, corniche à 20,5 m, comble brisé, une lucarne par travée, frontons nus sur les avant-corps à colonnes engagées. 110 travées de 4,0 m ; comptes et niveaux : `docs/details-vendome.md`. Les fronts ordinaires du relevé qui donnent sur la place ou sur l'axe sont retirés du brouillon ; leurs immeubles gardent leur ombre.
 - **Rues de l'axe** : fronts à arcades (`front_de_rue`) à l'égout de chaque rangée (18 à 22 m), 22,5 m de façade à façade. La galerie n'est pas ouverte : l'arcade est vitrée au nu du mur.
-- **Sol** : pavés partout où le relevé met une chaussée, dalles ailleurs, bornes tous les 6 m ; emprise de la colonne (dalle de 14 × 14 m, 0,45 m, solide, rien dessus : T660) ; deux trémies du parking dans l'axe, fermées (4,6 × 17 m, 0,95 m, solides).
+- **Sol** : pavés partout où le relevé met une chaussée, dalles ailleurs, bornes tous les 6 m ; emprise de la colonne (dalle de 14 × 14 m, 0,45 m, solide, rien dessus : T660 (Vendôme)) ; deux trémies du parking dans l'axe, fermées (4,6 × 17 m, 0,95 m, solides).
 - **Pour T659** : tout front passe par `Ordre` (`suite`, `support`, `fronton`, `comble`) et `vitrage` ; les pièces de l'atlas sont celles de `facade_gare.py`.
 
 | Mesure du paquet | v1 (T657) | v2 (T658) | Plafond de l'étape |
@@ -40,7 +41,7 @@ Constructeur `vendome` (`tools/lieux/commun/vendome.py`, sous-classe de la crois
 | Textures | 16,0 Mio | 15,6 Mio | 18 |
 
 **Limites**
-- Les blocs peints `lointain-ville` de la place restent dessinés au milieu de la place Vendôme et au bout de la rue (T662, B876) : vues du centre masquées, d'où les exceptions `marche-corps` et `marche-genou`.
+- Les blocs peints `lointain-ville` de la place restent dessinés au milieu de la place Vendôme et au bout de la rue (T692, B876) : vues du centre masquées, d'où les exceptions `marche-corps` et `marche-genou`.
 - Vitrage des arcades : un aplat sombre en v2 ; devantures peintes en T659.
 - Niveaux intermédiaires estimés (voir le relevé) ; demi petits côtés non comptés sur photo.
 - Trémies : position prise au bout des deux voies « Accès Parking » du relevé, forme à l'estime, jamais comparée à une photo. Bordures de trottoir du brouillon gardées (pas de sol à niveau).
@@ -51,7 +52,7 @@ Constructeur `vendome` (`tools/lieux/commun/vendome.py`, sous-classe de la crois
 `tools/lieux/commun/vendome_decor.py` (pièces peintes, liste des commerces) et `vendome.py`. Essai : `client/test/t659-vendome.test.mjs` (rouge sur `vendome-v2` : 3 essais sur 4). Aucune texture, aucun appel, aucun programme de plus.
 
 - **Pierre blonde** : gain des trois matières des murs (`MIEL` 1 ; 0,95 ; 0,85 au soleil, `MIEL_OMBRE` 1 ; 0,93 ; 0,78 à l'ombre, sur le renvoi), relief en `CLAIR_V`, `PIERRE_V`, renvoi chaud du relief à l'ombre.
-- **Atlas** : les pièces sont peintes dans la moitié basse de l'atlas des murs (0 à 24 m). Les bouts de façade isolés des rues voisines la lisaient : leur dessin est réduit de moitié dans un coin (`tasser`), leurs coordonnées suivent (deux fois moins de points de texture sur ces seuls pignons). À savoir pour le raccord à `rivoli` (T662) si un repli lit cet atlas.
+- **Atlas** : les pièces sont peintes dans la moitié basse de l'atlas des murs (0 à 24 m). Les bouts de façade isolés des rues voisines la lisaient : leur dessin est réduit de moitié dans un coin (`tasser`), leurs coordonnées suivent (deux fois moins de points de texture sur ces seuls pignons). À savoir pour le raccord à `rivoli` (T692) si un repli lit cet atlas.
 - **Arcades** (`arcades`, `vitrage`) : refends fins (six assises de 0,42 m par rang, filant du trumeau à l'écoinçon), fond peint 1,25 fois plus fin que le mur, six modèles par métier (bustes, écrins, montres, mode, malles et flacons, voilages sombres) : menuiserie vernie, vitrine éclairée sur fond soutenu, impostes, châssis de l'entresol à petits bois dans le cintre ; traverse en relief, agrafe peinte sur sa clef. Renfoncement de 0,4 m, comme en v2.
 - **Étages** : chapiteau corinthien peint sur un bloc évasé, cadre des croisées du premier, dalle de balcon et garde-corps de fer peint, œil-de-bœuf peint, tympan peint (rinceaux, gloire, cartouche nu : aucune armoirie ni figure).
 - **Commerces** : chaque commerce de la liste prend l'arcade la plus proche de sa position au relevé (`attribuer`, à moins de 9 m d'un front) ; rang P : deux arcades, store et plaque sur chacune ; rang M : une arcade et sa plaque. Plaque de 2,4 × 0,29 m sur la traverse, lettres de la police incluse dans Pillow, capitales sans accent. 37 arcades de commerce, 26 noms, 40 plaques. Hôtel : sept arcades à store blanc, « Grand Hôtel Gramont » sur trois (`ordonnance.hotel`) ; Chancellerie : cinq arcades sans commerce, une plaque sans texte (`ordonnance.chancellerie`).
@@ -65,15 +66,15 @@ Constructeur `vendome` (`tools/lieux/commun/vendome.py`, sous-classe de la crois
 | Textures | 15,6 Mio | 15,6 Mio | 21 |
 
 **Limites**
-- **Galerie de la rue de Castiglione non ouverte**, et pas de renfoncement profond : essayé à 1,5, 0,75 et 0,5 m, le marcheur s'arrête devant un vide (`marche-mur-invisible` : 142, 127, 22 cases) ; resté à 0,4 m. L'ouvrir demande l'aire, les piles en solides, la voûte et un mur de fond (B936).
+- **Galerie de la rue de Castiglione non ouverte**, et pas de renfoncement profond : essayé à 1,5, 0,75 et 0,5 m, le marcheur s'arrête devant un vide (`marche-mur-invisible` : 142, 127, 22 cases) ; resté à 0,4 m. L'ouvrir demande l'aire, les piles en solides, la voûte et un mur de fond (B991).
 - Enseignes : lisibilité à 8 m non vérifiée (captures de 600 points de large) ; une seule police, les genres (fines, grasses, espacées, penchées, minuscules) ne sont que des variantes. Devantures par métier, pas par commerce : un rang P se distingue par sa plaque, son store et ses deux arcades. Teintes à l'estime.
 - Rue Saint-Honoré et rues voisines : fronts ordinaires du brouillon, douze commerces de la liste sans devanture (`details-vendome-commerces.md`).
-- Stores blancs à l'ombre : gris bleuté. Arcades sans commerce : voilages sombres répétés. Ombres portées en dents de scie entre les arcades du pan coupé nord-est, déjà en v2 (B935).
+- Stores blancs à l'ombre : gris bleuté. Arcades sans commerce : voilages sombres répétés. Ombres portées en dents de scie entre les arcades du pan coupé nord-est, déjà en v2 (B990).
 - Chapiteaux, balcons, œils-de-bœuf et tympans : vus seulement de loin (vue large) ; aucune capture de près.
 - Travées des demi petits côtés et niveaux : non recomptés sur une photo de face (B934 reste ouvert). Trois cases d'arrêt de l'angle nord-ouest : cause non cherchée (B933 reste ouvert).
 - Aucun temps d'image mesuré, rien vu sur iPhone, aucune suite de rendu.
 
-## T660 : colonne et entrées (27 déc.)
+## T660 (Vendôme) : colonne et entrées (27 déc.)
 
 `tools/lieux/commun/colonne_vendome.py` et `vendome.py` (`_matieres`, `pieces_du_sol`, `p_chancellerie`, `p_entree_hotel`). Essai : `client/test/t660-vendome.test.mjs` (rouge sur `vendome-v3` : 6 essais sur 6). Aucun programme de plus ; une image et une matière dérivée de plus.
 
@@ -84,7 +85,7 @@ Constructeur `vendome` (`tools/lieux/commun/vendome.py`, sous-classe de la crois
 - **Ombre** : cinq polygones empilés (`ombre_poly` : dé, fût, plate-forme, lanternon, statue), vus sur capture depuis l'est. **Marches** de granit sous le dé. L'emprise pleine de 14 × 14 m de T658 est gardée telle quelle.
 - **Chancellerie** (`pieces` de la fiche, `chancellerie`) : deux drapeaux tricolores sur les trumeaux de la porte, neuf potelets noirs à chaîne devant l'avant-corps (chaînes pleines, ouvertes devant la porte). **Hôtel** (`entree_hotel`) : marquise sombre à liseré clair sur deux hampes, tapis rouge, deux buis en bac.
 
-| Mesure du paquet | v3 (T659) | v4 (T660) | Plafond de l'étape |
+| Mesure du paquet | v3 (T659) | v4 (T660 (Vendôme)) | Plafond de l'étape |
 |---|---|---|---|
 | Octets | 836 396 | 1 173 836 | 1 500 000 |
 | Téléchargés | 621 316 | 874 810 | 1 200 000 |
@@ -93,9 +94,40 @@ Constructeur `vendome` (`tools/lieux/commun/vendome.py`, sous-classe de la crois
 | Textures | 15,6 Mio | 19,6 Mio | 21 |
 
 **Limites**
-- **Frontons** : ni armes ni mascarons sculptés ; les tympans peints de T659 restent (B937). Plaque de la Chancellerie toujours sans texte, pas de porte cochère propre : les lignes « Hôtel de Bourvallais », « Ministère de la Justice » et « Hôtel de Gramont » de `notables.json` restent « à faire » ; seule la colonne passe à « fait ».
+- **Frontons** : ni armes ni mascarons sculptés ; les tympans peints de T659 restent (B992). Plaque de la Chancellerie toujours sans texte, pas de porte cochère propre : les lignes « Hôtel de Bourvallais », « Ministère de la Justice » et « Hôtel de Gramont » de `notables.json` restent « à faire » ; seule la colonne passe à « fait ».
 - Reliefs : des figures types répétées (quatre frises pour 22 tours, la même au-dessus d'elle-même tous les quatre tours), raides de près ; lus comme des soldats sur une capture à 21 m en double définition, jamais regardés à 8 m ni en levant la caméra (la caméra du jeu ne monte pas : de 12 m on voit le dé, pas le fût). Lumière des reliefs peinte, la même de tous les côtés.
 - Aigles sommaires (cinq volumes lisses), statue sans laurier, globe ni épée ; son sens et le côté de la porte sont estimés. Marquise de l'hôtel mince, potelets peu visibles à 15 m.
-- Depuis la rue de Castiglione (150 m) : la silhouette ferme la rue sur capture, blocs `lointain-ville` masqués à la main pour la prise (non commis) ; en jeu ils restent devant jusqu'à T662. La colonne n'est pas vue depuis `rivoli` (T662).
-- La nuit, l'image garde son jour (B570). Textures à 19,6 Mio sur 21 : il reste 1,4 Mio pour T661.
+- Depuis la rue de Castiglione (150 m) : la silhouette ferme la rue sur capture, blocs `lointain-ville` masqués à la main pour la prise (non commis) ; en jeu ils restent devant jusqu'à T692. La colonne n'est pas vue depuis `rivoli` (T692).
+- La nuit, l'image garde son jour (B570). Textures à 19,6 Mio sur 21 : il reste 1,4 Mio pour T691.
 - Aucun temps d'image mesuré, rien vu sur iPhone, aucune suite de rendu ; bascule à 45 m non regardée image par image (marge du moteur, `zones-moteur.test.mjs`).
+
+## T690 : seconde passe des façades (27 déc.)
+
+`tools/lieux/commun/vendome_vitrines.py` (neuf : les étalages en volume), `vendome.py` (`degager`, `vitrage`), `vendome_decor.py` (`_clos`, `fond_de`), `colonne_vendome.py` (teintes). Essai : `client/test/t690-vendome.test.mjs` (rouge sur `vendome-v4` : 4 essais sur 4). Aucun appel, aucune texture, aucun programme de plus. Trois points de la commande sur sept sont faits ; les quatre autres sont listés plus bas.
+
+- **Ombres en dents de scie (B990) : cause trouvée et ôtée.** L'ombre d'un immeuble est faite de boîtes droites de 4 m de large dans le repère du lieu ; devant un mur en biais ou à peine tourné, elles dépassaient du nu du mur, qui se lisait à l'ombre de son propre immeuble. Mesuré sur `vendome-v4` : 12 % de l'aire du pan coupé nord-est (les dents de scie) et, non remarqué jusque-là, le grand côté est, face au soleil, éteint sur 77 % de sa longueur. `Vendome.degager` recoupe toute boîte qui entre dans le couloir d'un front (de 0,35 m derrière le nu à 10 m devant) en bandes de 0,25 m. Après : aucun point à l'ombre sur le pan coupé, 2 points sur 216 au pied du grand côté (sonde tous les 0,5 m, à 2, 5, 10 et 16 m de haut). Vaut pour les dix fronts de la place et ceux des deux rues de l'axe ; les façades ordinaires des autres rues gardent leurs boîtes.
+- **Bronze de la colonne** : (66, 108, 98) devient (78, 94, 84), les saillies (122, 136, 122), les creux (9, 12, 11) ; dans l'image, la rampe va des 4 % de points les plus creux (presque noirs) au 80e centile des hauteurs. Saturation moyenne des sommets du bronze : 0,61 en v4, sous 0,45 en v5 (essai).
+- **Stores** : pente raidie (0,86 m de chute pour 0,92 m d'avancée) : le dessus n'est plus lu comme un sol par le relief, il reçoit le renvoi chaud à l'ombre, plus un gain propre (`STORE_OMBRE`). Sur capture, les stores de l'hôtel (côté ouest, à l'ombre) sont blanc cassé ; jugé à l'œil, pas mesuré.
+- **Vitrines en volume** : chaque arcade à commerce ouvre, dans la baie de sa pièce peinte, une niche de 0,5 m derrière le vitrage (le mur de fond des façades recule, `profonds`) : fond à la teinte de l'enseigne ramenée à une valeur moyenne, sol sombre, rampe claire, un cône de lumière chaude derrière chaque socle, un à trois objets (buste, écrin, montre sur coussin, flacon, malles, mannequin de couture). La composition vient du nom (trois dispositions, en miroir ou non) ; la seconde arcade d'un rang P prend la suivante : c'est la vitrine propre que demande `enseignes.md`. Plus aucun objet peint à plat.
+- **Arcades sans commerce** : six fermetures peintes, une par fond (voilage ivoire, volets de chêne à panneaux, store baissé à mi-hauteur, rideaux ouverts sur une lampe, voilage gris-bleu sous lambrequin, voilages sombres), qui tournent de cinq en cinq : deux voisines diffèrent. Hôtel : voilage ivoire d'un bout à l'autre ; Chancellerie : voilages sombres.
+
+| Mesure du paquet | v4 (T660 (Vendôme)) | v5 (T690) | Plafond de l'étape |
+|---|---|---|---|
+| Octets | 1 173 836 | 1 122 912 | 1 500 000 |
+| Téléchargés | 874 810 | 835 858 | 1 150 000 |
+| Triangles au pire | 33 720 | 36 125 | 44 000 |
+| Maillages (appels) | 13 | 13 | 18 |
+| Textures | 19,6 Mio | 19,6 Mio | 21 |
+
+**Non fait dans cette passe**
+- Étages regardés de 8 et 15 m (cadres, chapiteaux, balcons, lucarnes) et frontons sculptés (B992) : rien de changé.
+- Recompte des demi petits côtés et des niveaux sur une photo de face (B934) : non fait, `details-vendome.md` inchangé.
+- Noms inventés : aucune recherche de plus (seuls Quartelier et Balgar ont été cherchés, en T659) ; lisibilité des enseignes à 8 m : toujours pas vérifiée en double définition.
+- B933 (trois cases d'arrêt) : cause non cherchée, l'exception reste. Galerie de la rue de Castiglione (B991) : hors de cette passe.
+
+**Limites**
+- Niches sans vitre ni reflet : on lit une niche ouverte. Leur lumière est cuite (ombre et renvoi chaud), la même sur tous les côtés ; non regardée la nuit.
+- Objets en prismes de six pans, lus comme bustes, écrins et mannequins sur une capture de 844 points de large, le héros à 6 m du mur ; jamais regardés de plus près. Cônes de lumière : des trapèzes à bord net.
+- Rang P : teinte et composition propres, pas de décor propre à chaque maison. Boutiques des deux rues : niche tassée (arcade de 5,3 m), vue sur aucune capture.
+- Aucune porte cochère (29 passages au relevé) : les volets de chêne en tiennent lieu.
+- Captures logicielles, blocs `lointain-ville` masqués à la main pour les prises (non commis). Aucun temps d'image mesuré, rien vu sur iPhone, aucune suite de rendu, vitest entier non lancé.
