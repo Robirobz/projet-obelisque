@@ -245,7 +245,7 @@ class Champs(B.Brouillon):
                 if not c['niveaux']: del c['niveaux']
         F = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); RA.barriere(Repere(F, x - 0.45, y, math.pi / 2), -g, g, 0.0); mailles.append(dict(nom='porte-rondpoint', mat='vcFlat', m=F, plans=1))
         poses = [(px, py, 180 + a, q) for px, q in ((x + 4, 4 * self.PIXELS), (x + 30, self.PIXELS), (x + 90, self.PIXELS), (x + 200, self.PIXELS)) for py in (y - 30, y - 8, y + 8, y + 30) for a in (-22, 0, 22)]
-        n = VL.poser(mailles, textures, mats, 'rondpoint', 'loin-rondpoint', poses, k=4, sans=('rondpoint-peinture', 'rondpoint-eau', 'rondpoint-jet', 'rondpoint-boutiques-verre'), zone=(x - 410, -140, x, 140), sol=(x - 410, x), k_sol=8,
+        n = VL.poser(mailles, textures, mats, 'rondpoint', 'loin-rondpoint', poses, k=4, sans=('rondpoint-peinture', 'rondpoint-eau', 'rondpoint-jet', 'rondpoint-boutiques-verre'), zone=(x - 410, -140, x + 6, 140), sol=(x - 410, x), k_sol=8,
                      modeles=[('platane-loin', 'platanes')], en='z-mur', uni={'z-boutique-ombre': VL._point(VL.V.Paquet('rondpoint'), 'z-mur', (58, 54, 50))})
         # le sol de là-bas sans ses bordures de pelouse (des bandes 2 cm plus haut, sur la feuille qui continue dessous) : à cette finesse elles ne montrent rien
         m = next(e['m'] for e in mailles if e['nom'] == 'loin-rondpoint-sol'); P = np.asarray(m.a['position'], float).reshape(-1, 3); idx = np.asarray(m.idx).reshape(-1, 3); g = idx[P[idx][:, :, 1].max(1) < P[:, 1].min() + 0.01]

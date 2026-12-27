@@ -2,7 +2,7 @@
 
 ## T612, premier jet (27 déc.)
 
-Cotes, commerces, œuvres : `docs/details-rondpoint.md`. Enfant de `champs` (porte x -600, vers l'ouest), rang 20, `proto` 10, **`horsJeu`** : le jeu ne l'ouvre pas encore.
+Cotes, commerces, œuvres : `docs/details-rondpoint.md`. Enfant de `champs` (porte x -600, vers l'ouest), rang 20, `proto` 10. **Dans le jeu depuis T680** (paquet v5) : on y entre par la porte de `champs` ; le bout ouest (x -993,75) reste fermé par son bac et sa haie tant qu'`elysees` n'est pas raccordé.
 
 - **Constructeur** `rondpoint` (`tools/lieux/commun/rondpoint.py`) : le brouillon `boulevard`, plus huit bassins avec jet, la vasque de la fontaine du Cirque, le théâtre du Rond-Point à son emprise (volume, baies, comble). Marigny est dessiné par `champs` : son emprise reste vide ici.
 - **Allégé** : un arbre du relevé sur plusieurs (11 m), un banc sur trois, une lampe sur deux, relief 1,5, un seul bac par rue barrée (408 bacs coûtaient environ 9 000 triangles).
@@ -59,3 +59,10 @@ Façades, théâtre et enseignes sans photo ; luminaires des bassins non dessin�
 ## Essais
 
 `npm run check -- --lieu rondpoint` ; `client/test/t625.test.mjs` (théâtre, fronts, mur ajouté, abri ôté) ; `client/test/t630.test.mjs` (plates-bandes, murs du théâtre sur l'atlas, filets de la fontaine, bandes au bord des pelouses) ; `t553-commerces.test.mjs` (noms) ; `client/test/t618.test.ts` (rien de la ville lointaine dans l'aire, témoins des pièces remplacées, carte de l'Arc).
+
+## T680, la porte de `champs` (27 déc.), paquet v5
+
+- `horsJeu` ôté. Le sol s'arrête à x -600 (il allait à -599). `repli-*` (cinq appels, 2 395 triangles et 250 images d'arbres) : les triangles mêmes de `champs`, théâtre Marigny compris, pris par `vue_lointaine.poser` ; nommés dans `repli`. `remplace` : aussi `champs-loin`, `champs-massifs`, `champs-chaussee` et les quatre `zone-champs-loin-rondpoint-*`.
+- 1 898 656 octets, 49 320 triangles au pire, 34 appels. Vers la place avec `champs` à côté : 112 appels et 223 557 triangles au plus sur quatre vues (rendu logiciel). `sansPlace` 410 gardé.
+- Ordre de construction : `rondpoint`, `champs`, `rondpoint`, `champs` ; deux tours rendent les mêmes octets. Essai : `t680-raccord.test.mjs`. Détail et défauts vus : `PROGRESS.md`, « T680 — La porte ».
+
