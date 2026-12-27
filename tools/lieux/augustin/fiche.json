@@ -2,7 +2,7 @@
   "//": "Boulevard Haussmann vers l'ouest et place Saint-Augustin (T454, docs/details-augustin.md). Dessiné dans son repère : y le long du boulevard vers l'ouest (cap 194,2°), x vers le nord ; toutes les cotes de `style` y sont.",
   "rang": 6,
   "paquet": {
-    "version": 11,
+    "version": 12,
     "constructeur": "augustin",
     "releve": {
       "bbox": [
@@ -100,6 +100,189 @@
           18.8,
           0.27,
           -2.41
+        ]
+      },
+      {
+        "voisin": "pepiniere",
+        "version": 1,
+        "garde": true,
+        "coupe": {
+          "long": 0,
+          "depuis": 0,
+          "marge": 0
+        },
+        "retirer": [
+          [
+            -350.12,
+            1044.18,
+            200.0,
+            27.5,
+            33.1
+          ]
+        ],
+        "ferme": [
+          [
+            -511.54,
+            921.4,
+            2.82,
+            0.45,
+            14.14
+          ],
+          [
+            -506.48,
+            916.36,
+            5.53,
+            0.45,
+            104.18
+          ]
+        ],
+        "oter": [
+          [
+            [
+              -516.7,
+              920.05
+            ],
+            [
+              -516.58,
+              920.05
+            ],
+            [
+              -516.58,
+              920.17
+            ],
+            [
+              -516.7,
+              920.17
+            ]
+          ]
+        ],
+        "barrieres": [
+          [
+            -514.2,
+            920.73,
+            -508.88,
+            922.07
+          ],
+          [
+            -505.14,
+            911.07,
+            -507.81,
+            921.64
+          ]
+        ]
+      },
+      {
+        "voisin": "pepiniere",
+        "porte": "arcade",
+        "version": 1,
+        "garde": true,
+        "coupe": {
+          "depuis": 0,
+          "large": 60,
+          "long": 150,
+          "murs": 13.5,
+          "large_murs": 60,
+          "marge": 0
+        },
+        "oter": [
+          [
+            [
+              -196.08,
+              990.18
+            ],
+            [
+              -201.71,
+              999.81
+            ],
+            [
+              -203.69,
+              998.64
+            ],
+            [
+              -198.06,
+              989.02
+            ]
+          ],
+          [
+            [
+              -186.87,
+              990.17
+            ],
+            [
+              -193.17,
+              1000.91
+            ],
+            [
+              -191.19,
+              1002.07
+            ],
+            [
+              -184.89,
+              991.33
+            ]
+          ]
+        ],
+        "ferme": [
+          [
+            -189.61,
+            989.07,
+            0.4,
+            5.6,
+            104.2
+          ]
+        ],
+        "barriere": [
+          -4.5,
+          6.8,
+          0.7
+        ]
+      },
+      {
+        "voisin": "pepiniere",
+        "porte": "rome",
+        "version": 1,
+        "garde": true,
+        "coupe": {
+          "depuis": 0,
+          "large": 36,
+          "long": 150,
+          "murs": 13.5,
+          "large_murs": 36,
+          "marge": 0
+        },
+        "oter": [
+          [
+            [
+              -129.01,
+              1014.36
+            ],
+            [
+              -137.11,
+              1017.4
+            ],
+            [
+              -137.92,
+              1015.25
+            ],
+            [
+              -129.82,
+              1012.2
+            ]
+          ]
+        ],
+        "ferme": [
+          [
+            -110.65,
+            1009.48,
+            0.4,
+            9.6,
+            104.2
+          ]
+        ],
+        "barriere": [
+          -9.6,
+          9.6,
+          0.6
         ]
       }
     ],
@@ -1380,6 +1563,10 @@
       "repli-magasin",
       "repli-magasin-soleil",
       "repli-feuilles"
+    ],
+    "carrefour": [
+      "haussmann",
+      "pepiniere"
     ]
   }
 }

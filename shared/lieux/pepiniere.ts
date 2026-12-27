@@ -18,7 +18,7 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 17, zone: {
   voile: [{"recul": 120, "noms": ["t163-peinture", "t244-traces", "ombres-mobilier", "bordure", "eau-bassin", "t111-quai", "t38-seine"]}, {"recul": 200, "noms": ["t64-mosaique", "t64-cabines", "t64-porte", "noel-porte-cabine", "d5-balpierre", "d5-balustres", "d5-drapeaux", "ouv-lisses", "moto-bequille"]}],
   ecran: {"haut": 17, "baies": [[2.2, 5.0], [24, 5.0]]},
   parent: "augustin",
-  liens: [{"avec": "havre", "x": -260.6, "y": 1082.15, "nx": -0.8225, "ny": -0.5688}],
+  liens: [{"avec": "havre", "x": -260.6, "y": 1082.15, "nx": -0.8225, "ny": -0.5688}, {"avec": "augustin", "nom": "arcade", "x": -190.6, "y": 988.1, "nx": -0.2453, "ny": 0.9694}, {"avec": "augustin", "nom": "rome", "x": -110.5, "y": 1008.9, "nx": -0.2453, "ny": 0.9694}],
   velos: [[-285.26, 1075.15, 0.72], [-283.28, 1072.9, 0.72]],
   annexes: [{"voisin": "havre", "version": 3}],
 } };

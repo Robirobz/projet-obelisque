@@ -18,6 +18,7 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 6, zone: {
   parent: "haussmann",
   sansPlace: 0,
   repli: ["repli-sol", "repli-volumes", "repli-mur", "repli-mur-dos", "repli-magasin", "repli-magasin-soleil", "repli-feuilles"],
+  carrefour: ["haussmann", "pepiniere"],
   velos: [[-302.43, 935.53, 4.96], [-247.33, 950.2, 3.21]],
   annexes: [{"voisin": "malesherbes", "version": 3}],
 } };
