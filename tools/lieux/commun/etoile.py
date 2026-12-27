@@ -7,16 +7,18 @@ import arc_etoile as AE
 import augustin as A
 import croisee as C
 import facades as FC
+import hittorff as HI
 from repere import Repere, bandes, dedans
-from zones_outils import ReliefRenvoi
 
-BRONZE, FEU, GRANIT, DALLE = (70, 66, 56), (255, 150, 50), (120, 112, 104), (86, 82, 80)
-# T620, hors du cadre : pavé, trottoir et masse d'arbres du fond des avenues, verre des tours ; hôtels des Maréchaux : pierre, moulures, vitres, zinc, haie, pelouse
+BRONZE, FEU, DALLE = (70, 66, 56), (255, 150, 50), (86, 82, 80)
+# T620, hors du cadre : pavé, trottoir et masse d'arbres du fond des avenues, verre des tours
 PAVE, DALLAGE, MASSE, VERRE, VERRE_COTE = (152, 147, 139), (174, 168, 158), (74, 90, 66), (50, 72, 104), (30, 44, 70)
-H_PIERRE, H_CLAIR, H_BALUSTRE, VITRE, ZINC, HAIE, PELOUSE = (224, 212, 186), (236, 226, 204), (176, 164, 140), (78, 90, 104), (124, 132, 142), (50, 82, 44), (98, 124, 70)
+# T627, jardins des hôtels : haie (flanc, dessus), pelouse sans éclat, allée de gravier ; grille noire sur son bahut de pierre ; bornes de pierre claire
+HAIE, HAIE_HAUT, PELOUSE, GRAVIER, FER_NOIR, BAHUT, BORNE, BORNE_HAUT = (44, 72, 40), (66, 98, 52), (88, 102, 62), (194, 184, 164), (24, 26, 28), (198, 188, 168), (214, 206, 188), (226, 219, 203)
+PAS_GRILLE = 0.36                                          # un barreau tous les 36 cm, tous tournés vers la place
+PRES = 15.0                                                # une baie de front se perce si le joueur passe à moins de tant de mètres
 # tours du fond de l'axe ouest, sans modèle réel : [écart à l'axe, distance après le fond, largeur, profondeur, hauteur]
 TOURS = ((-128, 130, 30, 26, 74), (-92, 190, 24, 24, 108), (-58, 110, 28, 22, 62), (-34, 240, 20, 20, 134), (30, 160, 26, 24, 92), (58, 260, 22, 22, 144), (90, 120, 32, 24, 70), (124, 200, 24, 24, 104))
-OMBRE_HOTEL = 2.2                                          # gain du renvoi sur les faces à l'ombre des hôtels : au ton des façades de l'atlas qui tournent le dos au soleil
 
 def construire(nom, fiche):
     f = os.path.join(C.B.DONNEES, nom + '.json')
@@ -25,7 +27,7 @@ def construire(nom, fiche):
 
 
 class Etoile(C.Croisee):
-    _grille, p_grille = A.Augustin._grille, A.Augustin.p_grille
+    p_grille = A.Augustin.p_grille
 
     def __init__(self, nom, fiche, d):
         """T620 : le plan refait pour un boulevard bâti (`Brouillon`) oublie les immeubles dessinés à part (`volumes`) : ils lui sont redits.
@@ -85,45 +87,58 @@ class Etoile(C.Croisee):
             V.plan([F(d - q * w / 2, 0, s), F(d - q * w / 2, 0, s + e), F(d - q * w / 2, h, s + e), F(d - q * w / 2, h, s)], VERRE_COTE, (-g[0] * q, -g[1] * q, 0))
             V.plan([F(d + w / 2, h * 0.92, s - 0.4), F(d - w / 2, h * 0.92, s - 0.4), F(d - w / 2, h * 0.95, s - 0.4), F(d + w / 2, h * 0.95, s - 0.4)], VERRE_COTE, (-u[0], -u[1], 0))
 
+    def _grille(self, pts, h, solide=True):
+        """T627 : grille de jardin, fine et noire, à pointes. On ne la voit que de la place : chaque pièce n'a qu'une face, tournée vers l'Arc
+        (les barreaux de `Augustin._grille` alternaient, un sur deux se voyait). Bahut de pierre, deux lisses, un montant à fer de lance
+        tous les 2,5 m, un barreau en aiguille tous les `PAS_GRILLE` mètres : un triangle, dont la pointe dépasse la lisse haute de 30 cm."""
+        cx, cy = next((q['x'], q['y']) for q in self.st['pieces'] if q['genre'] == 'arc')
+        for a, b in zip(pts, pts[1:]):
+            L = math.dist(a, b)
+            if L < 0.3: continue
+            R = Repere(self.F, *a, math.atan2(b[1] - a[1], b[0] - a[0]), self.solide); s = 1 if (cx - a[0]) * -(b[1] - a[1]) + (cy - a[1]) * (b[0] - a[0]) > 0 else -1; N = (0, s, 0)
+            bande = lambda z0, z1, c, e=0.0, x0=0.0, x1=L: R.plan([(x0, s * e, z0), (x1, s * e, z0), (x1, s * e, z1), (x0, s * e, z1)], c, N)
+            bande(0, 0.28, BAHUT, 0.1); R.plan([(0, s * 0.1, 0.28), (L, s * 0.1, 0.28), (L, -s * 0.1, 0.28), (0, -s * 0.1, 0.28)], BAHUT, (0, 0, 1))
+            for z in (0.36, h - 0.2): bande(z, z + 0.05, FER_NOIR, 0.02)
+            n = max(1, round(L / 2.5)); m = max(1, round(L / PAS_GRILLE)); m0 = max(1, round(L / 0.6))
+            for k in range(n + 1): x = L * k / n; bande(0.28, h, FER_NOIR, 0.03, x - 0.035, x + 0.035); R.plan([(x - 0.065, s * 0.03, h), (x + 0.065, s * 0.03, h), (x, s * 0.03, h + 0.22)], FER_NOIR, N)
+            for k in range(m): x = L * (k + 0.5) / m; R.plan([(x - 0.013, 0, 0.28), (x + 0.013, 0, 0.28), (x, 0, h + 0.1)], FER_NOIR, N)
+            if solide: R.solide(L / 2, 0, L / 2, 0.06, 'zone-borne', h)
+            self.barres += [(a[0] + (b[0] - a[0]) * k / m0, a[1] + (b[1] - a[1]) * k / m0) for k in range(m0 + 1)]
+
     def v_marechal(self, v):
-        """T620 : les hôtels des Maréchaux (Hittorff), un par immeuble du relevé qui contient un point de `dans`. Chacun est ramené à un
-        trapèze tourné vers l'Arc : front à son rayon le plus court, flancs le long des avenues, dos sur la rue circulaire ; une haie à son pied,
-        derrière la grille. Dessinés à part (`self.HM`) : leurs faces à l'ombre prennent `OMBRE_HOTEL`. L'ombre portée se calcule sur un trapèze
-        rentré de 2,3 m : les bandes droites d'un volume tourné débordaient de ses murs et le mettaient lui-même à l'ombre."""
-        cx, cy = next((q['x'], q['y']) for q in self.st['pieces'] if q['genre'] == 'arc'); self.HM = ReliefRenvoi(self.O, (1, 1, 1), tuple(k * OMBRE_HOTEL for k in FC.RENVOI), 0.4)
-        for c in [self.p.immeubles[i][0] for i in sorted(self.p.exclus) if any(dedans(self.p.immeubles[i][0], *d) for d in v['dans'])]:
+        """Les hôtels des Maréchaux (Hittorff), un par immeuble du relevé qui contient un point de `dans` (T620). Chacun est ramené à un
+        trapèze tourné vers l'Arc : front à son rayon le plus court, flancs le long des avenues, dos sur la rue circulaire. T627 : façades et
+        comble sur l'atlas des façades (`hittorff.py`), dans les murs du lieu ; un jardin entre la grille et le front. L'ombre portée se calcule
+        sur un trapèze rentré de 2,3 m : les bandes droites d'un volume tourné débordaient de ses murs et le mettaient lui-même à l'ombre."""
+        cx, cy = next((q['x'], q['y']) for q in self.st['pieces'] if q['genre'] == 'arc'); nb = [0, 0]
+        pres = lambda x, y: any(C.B.PLN.dans_boite(q, x, y, -PRES) for q in self.aire)
+        for g, c in enumerate([self.p.immeubles[i][0] for i in sorted(self.p.exclus) if any(dedans(self.p.immeubles[i][0], *d) for d in v['dans'])]):
             mx, my = sum(q[0] for q in c) / len(c) - cx, sum(q[1] for q in c) / len(c) - cy; er = (mx / math.hypot(mx, my), my / math.hypot(mx, my)); et = (er[1], -er[0])
             Q = [((x - cx) * et[0] + (y - cy) * et[1], (x - cx) * er[0] + (y - cy) * er[1]) for x, y in c]; r0, r1 = min(q[1] for q in Q), max(q[1] for q in Q)
             av, ar = [q[0] for q in Q if q[1] < r0 + 7], [q[0] for q in Q if q[1] > r1 - 7]; W = lambda t, r: (cx + et[0] * t + er[0] * r, cy + et[1] * t + er[1] * r)
             K = [W(min(av), r0), W(max(av), r0), W(max(ar), r1), W(min(ar), r1)]; Ko = [W(min(av) + 2.3, r0 + 2.3), W(max(av) - 2.3, r0 + 2.3), W(max(ar) - 2.3, r1 - 2.3), W(min(ar) + 2.3, r1 - 2.3)]; self.ombre_poly(K, 17.0)
             for xm, y0, y1 in bandes(Ko, 4.0, min(q[0] for q in Ko), max(q[0] for q in Ko)): self.O.boite(xm - 2, y0, xm + 2, y1, 0, 17.0)
             for k, (a, b) in enumerate(zip(K, K[1:] + K[:1])):
-                L = math.dist(a, b); self.hittorff(a, b, 'fcdc'[k]); self.murs_sol.append((*a, *b, (b[1] - a[1]) / L, -(b[0] - a[0]) / L)); self.perces.add(self.murs_sol[-1])
-            if r0 > 133.5:                                                        # la haie et 2 m de pelouse, derrière la grille : hors de l'aire
-                t0, t1 = min(av) + 1.5, max(av) - 1.5; R = Repere(self.HM, *W(t0, r0 - 0.9), math.atan2(et[1], et[0])); l = t1 - t0
-                R.plan([(0, 0, 0), (l, 0, 0), (l, 0, 0.95), (0, 0, 0.95)], HAIE, (0, -1, 0)); R.plan([(0, 0, 0.95), (l, 0, 0.95), (l, 0.8, 0.95), (0, 0.8, 0.95)], HAIE, (0, 0, 1))
-                R.plan([(0, -2.0, 0.04), (l, -2.0, 0.04), (l, 0, 0.04), (0, 0, 0.04)], PELOUSE, (0, 0, 1))
+                L = math.dist(a, b); q = HI.facade(self.FA, a, b, 'fcdc'[k], pres, g * 3 + k); nb = [nb[0] + q[0], nb[1] + q[1]]
+                self.murs_sol.append((*a, *b, (b[1] - a[1]) / L, -(b[0] - a[0]) / L)); self.perces.add(self.murs_sol[-1])
+            HI.comble(self.FA, K); self.jardin(W, min(av) + 1.5, max(av) - 1.5, r0)
+        print('  hôtels des Maréchaux : %d baies percées, %d posées à plat' % tuple(nb))
 
-    def hittorff(self, a, b, face):
-        """Une façade d'hôtel des Maréchaux de `a` à `b`, le dehors à droite : rez-de-chaussée à baies cintrées, bandeau, étage noble à
-        frontons entre des pilastres, attique, corniche, balustrade à dés, comble bas de zinc. `face` : 'f' le front sur la place, 'c' un
-        flanc (ses trois rangs de baies et ses frontons, sans pilastre), 'd' le dos (mur et comble)."""
-        L = math.dist(a, b); R = Repere(self.HM, *a, math.atan2(b[1] - a[1], b[0] - a[0])); N = (0, -1, 0)
-        pan = lambda x0, x1, z0, z1, c, av=0.0: R.plan([(x0, -av, z0), (x1, -av, z0), (x1, -av, z1), (x0, -av, z1)], c, N)
-        def bandeau(z0, z1, av, c): pan(0, L, z0, z1, c, av); R.plan([(0, 0, z0), (L, 0, z0), (L, -av, z0), (0, -av, z0)], c, (0, 0, -1)); R.plan([(0, 0, z1), (L, 0, z1), (L, -av, z1), (0, -av, z1)], c, (0, 0, 1))
-        pan(0, L, 0.016, 15.0, H_PIERRE); R.plan([(0, 0.9, 16.0), (L, 0.9, 16.0), (L, 5.5, 18.4), (0, 5.5, 18.4)], ZINC, (0, -0.5, 0.86))
-        if face == 'd': pan(0, L, 15.0, 16.2, H_PIERRE); return
-        bandeau(14.3, 15.0, 0.5, H_CLAIR); pan(0, L, 15.0, 16.05, H_BALUSTRE, 0.1); pan(0, L, 16.05, 16.22, H_CLAIR, 0.16)
-        n = max(2, round(L / (4.3 if face == 'f' else 5.6))); pas = L / n
-        bandeau(5.1, 5.45, 0.22, H_CLAIR)
-        for i in range(n):
-            x = pas * (i + 0.5); pan(x - 0.8, x + 0.8, 6.3, 10.0, VITRE, 0.05); pan(x - 0.7, x + 0.7, 11.8, 13.6, VITRE, 0.05)
-            R.plan([(x - 1.15, -0.12, 10.3), (x + 1.15, -0.12, 10.3), (x, -0.12, 11.0)], H_CLAIR, N)
-            if face == 'c': pan(x - 0.8, x + 0.8, 1.0, 4.0, VITRE, 0.05); continue
-            R.plan([(x - 0.85, -0.05, 0.9), (x + 0.85, -0.05, 0.9), (x + 0.85, -0.05, 3.5), (x + 0.5, -0.05, 4.25), (x - 0.5, -0.05, 4.25), (x - 0.85, -0.05, 3.5)], VITRE, N)
-        for i in range(n + 1) if face == 'f' else ():                             # pilastres, et leurs dés dans la balustrade
-            x = min(max(pas * i, 0.34), L - 0.34); pan(x - 0.32, x + 0.32, 5.45, 14.3, H_CLAIR, 0.22); pan(x - 0.36, x + 0.36, 15.0, 16.05, H_CLAIR, 0.16)
-            for sx in (-1, 1): R.plan([(x + sx * 0.32, 0, 5.45), (x + sx * 0.32, -0.22, 5.45), (x + sx * 0.32, -0.22, 14.3), (x + sx * 0.32, 0, 14.3)], H_CLAIR, (sx, 0, 0))
+    def jardin(self, W, t0, t1, r0):
+        """T627 : le jardin d'un hôtel, du bord de l'aire (la grille) au front : une haie taillée derrière la grille, une pelouse sans éclat en
+        trois plages, une allée de gravier au pied du mur. Rien ne déborde sur le sol où l'on marche : `rj` est le rayon où l'aire finit."""
+        dans = lambda t, r: any(C.B.PLN.dans_boite(q, *W(t, r), -0.3) for q in self.aire); rj = r0
+        while rj > r0 - 12 and not any(dans(t0 + (t1 - t0) * k / 6, rj) for k in range(7)): rj -= 0.25
+        rj += 0.25; g = r0 - rj; V = self.V
+        if g < 1.6: return
+        P = lambda t, r, z: (*W(t, r), z); bande = lambda a, b, ra, rb, z, c: V.plan([P(a, ra, z), P(b, ra, z), P(b, rb, z), P(a, rb, z)], c, (0, 0, 1))
+        vers = (W(0, 0)[0] - W(0, 1)[0], W(0, 0)[1] - W(0, 1)[1], 0); n = max(2, round((t1 - t0) / 7.0)); h0 = rj + 0.35
+        for k in range(n):                                                         # la haie, par plages de 7 m : ton et hauteur varient un peu
+            a, b = t0 + (t1 - t0) * k / n, t0 + (t1 - t0) * (k + 1) / n; f = 0.92 + 0.16 * ((k * 7 + int(r0 * 10)) % 5) / 4; z = 1.1 + 0.06 * ((k * 3 + int(t0)) % 3)
+            V.plan([P(a, h0, 0), P(b, h0, 0), P(b, h0, z), P(a, h0, z)], tuple(int(q * f) for q in HAIE), vers); bande(a, b, h0, h0 + 0.8, z, tuple(int(q * f) for q in HAIE_HAUT))
+        if g < 3.4: return
+        for k in range(3): a, b = t0 + (t1 - t0) * k / 3, t0 + (t1 - t0) * (k + 1) / 3; bande(a, b, h0 + 0.8, r0 - 1.2, 0.04, tuple(int(q * (0.94, 1.06, 0.98)[k]) for q in PELOUSE))
+        bande(t0 - 1.5, t1 + 1.5, r0 - 1.2, r0, 0.04, GRAVIER)
 
     def mailler_sol(self):
         """Les boîtes tournées de l'anneau mordent par endroits sur un front : là, le mur arrête comme un solide."""
@@ -157,7 +172,6 @@ class Etoile(C.Croisee):
             for k in range(14): R.plan([(sg * l2, a, z + b) for a, b in dent((k - 6.5) * 1.5)], AE.PIERRE, (sg, 0, 0))
 
     def _matieres(self, mailles, textures, mats, copies):
-        if getattr(self, 'HM', None): n = self.V.n(); self.V.idx += [i + n for i in self.HM.idx]; [v.extend(self.HM.a[k]) for k, v in self.V.a.items()]; self.HM = None      # T620 : les hôtels dans les volumes du lieu, aucun appel de plus
         super()._matieres(mailles, textures, mats, copies)
         if getattr(self, 'arc', None): mailles += [dict(nom=self.nom + '-arc', mat='z-arc', m=self.arc.soleil), dict(nom=self.nom + '-arc-dos', mat='z-arc-dos', m=self.arc.dos)]; textures += AE.textures(); mats += AE.mats()
 
@@ -178,7 +192,7 @@ class Etoile(C.Croisee):
         self.prendre(q['x'], q['y'], 3.6)
 
     def p_bornes(self, q):
-        """Bornes de granit reliées de chaînes autour du terre-plein, ouvertes devant chaque axe de `trous` (degrés) pour les piétons."""
+        """Bornes de pierre reliées de chaînes autour du terre-plein, ouvertes devant chaque axe de `trous` (degrés) pour les piétons."""
         x, y, r = q['x'], q['y'], q['ray']; n = int(2 * math.pi * r / q['pas']); demi = q['ouvre'] / 2 / r
         pts = []
         for k in range(n):
@@ -187,9 +201,8 @@ class Etoile(C.Croisee):
         for p, s in zip(pts, pts[1:] + pts[:1]):
             if p is None: continue
             R = Repere(self.F, *p, math.atan2(p[1] - y, p[0] - x), self.solide)
-            for a, b, m in (((-0.2, -0.2), (0.2, -0.2), (0, -1)), ((0.2, -0.2), (0.2, 0.2), (1, 0)), ((0.2, 0.2), (-0.2, 0.2), (0, 1)), ((-0.2, 0.2), (-0.2, -0.2), (-1, 0))):
-                R.plan([(*a, 0), (*b, 0), (*b, 0.8), (*a, 0.8)], GRANIT, (*m, 0))
-            R.plan([(-0.2, -0.2, 0.8), (0.2, -0.2, 0.8), (0.2, 0.2, 0.8), (-0.2, 0.2, 0.8)], GRANIT, (0, 0, 1)); R.solide(0, 0, 0.22, 0.22, 'zone-borne', 0.9)
+            # T627 : borne de pierre claire à six pans, un peu plus étroite en haut, coiffée d'une pointe basse (un cube brun avant)
+            R.prisme(0, 0, 0.24, 0.2, 0, 0.74, 6, BORNE, rot=math.pi / 6); R.prisme(0, 0, 0.2, 0.0, 0.74, 0.83, 6, BORNE_HAUT, rot=math.pi / 6); R.solide(0, 0, 0.22, 0.22, 'zone-borne', 0.9)
             if s is None: continue
             L = math.dist(p, s); R = Repere(self.F, *p, math.atan2(s[1] - p[1], s[0] - p[0]), self.solide)
             for v in (-1, 1): R.plan([(0, 0, 0.55), (L, 0, 0.55), (L, 0, 0.62), (0, 0, 0.62)], A.FER, (0, v, 0))

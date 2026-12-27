@@ -4,6 +4,8 @@ import json
 import math
 import os
 
+import numpy as np
+
 import brouillon as B
 import caches as CA
 import champs_bords as CB
@@ -18,6 +20,7 @@ import zones_tuileries_feuil as FE
 import zones_tuileries_statues as ST
 from copies import modele
 from jardin import Volumes
+from mobilier_jardin import banc
 from repere import Repere, bandes, dedans, oreilles
 from zones_outils import SLAB_H, VERS_SOLEIL
 from zones_tuileries_feuil import _simplifier
@@ -25,6 +28,40 @@ from zones_tuileries_feuil import _simplifier
 # façades du relevé : point de départ, point d'arrivée (l'avenue est à gauche en allant de l'un à l'autre), pièce, point intérieur du bâtiment
 SOL_CLAIR = {'tulipes': 5.6, 'salon': OC.RAYON}
 PALAIS = [((-450.2, -214.1), (-494.3, -101.9), PP.petit, (-430.0, -150.0), 14.9), ((-591.1, -92.7), (-516.8, -282.7), GP.grand, (-610.0, -200.0), 19.0)]
+
+
+def _rien(m):
+    """Le moule d'un banc posé en copie : rien n'est cuit dans le mobilier (T629)."""
+
+
+def _ombres(m, rot):
+    """Par sommet du modèle `m` tourné de `rot` : la face reçoit-elle le renvoi des faces à l'ombre, comme `Moules.cuire` le décide ?"""
+    N = m.a['normal']; c, s = math.cos(rot), math.sin(rot)
+    return tuple((N[i] * c + N[i + 2] * s) * VERS_SOLEIL[0] - (-N[i] * s + N[i + 2] * c) * VERS_SOLEIL[1] + N[i + 1] * VERS_SOLEIL[2] < 0.05 and abs(N[i + 1]) < 0.5 for i in range(0, len(N), 3))
+
+
+def pages_utiles(mailles, textures, marge, bloc):
+    """T629, `style.pages_utiles` [marge, bloc] : les pages `route-ij` ne sont lues que par les bordures et la peinture, à leur place
+    dans le repli (`sol_lieu.Feuille.page`), soit un texel sur six ; le reste pesait autant. Un pavé de `bloc` texels dont aucun n'est à
+    moins de `marge` texels d'un triangle qui la lit prend sa moyenne : rien de lu ne change, et les niveaux réduits de `bloc` fois ou plus
+    non plus (la moyenne est gardée). Rend (texels lus, texels gardés, texels) pour le rapport."""
+    P = B.SL.PLACE; lus = gardes = tous = 0
+    for t in textures:
+        if not t['nom'].startswith('route-') or t['nom'].startswith('route-m'): continue
+        c = t['nom'][5:]; w, h = t['l'], t['h']; M = np.zeros((h, w), bool)
+        for e in mailles:
+            if not e['nom'].endswith(('-bordures' + c, '-peinture' + c)): continue
+            for a, b_, d in np.asarray(e['m'].a['position'], float).reshape(-1, 3)[np.asarray(e['m'].idx, int).reshape(-1, 3)]:
+                n = int(max(np.linalg.norm(b_ - a), np.linalg.norm(d - a), np.linalg.norm(d - b_)) / 0.25) + 2; u, v = np.meshgrid(np.linspace(0, 1, n), np.linspace(0, 1, n)); k = u + v <= 1; q = a + u[k][:, None] * (b_ - a) + v[k][:, None] * (d - a)
+                M[(((-q[:, 2] - P.Y0) % P.LY) / P.LY * h).astype(int) % h, (((q[:, 0] - P.X0) % P.LX) / P.LX * w).astype(int) % w] = True
+        lus += int(M.sum()); M = np.any([np.roll(M, (i, j), (0, 1)) for i in range(-marge, marge + 1) for j in range(-marge, marge + 1)], 0)
+        D = np.frombuffer(t['data'], np.uint8).reshape(h, w, t['c']).copy()
+        for j in range(0, h, bloc):
+            for i in range(0, w, bloc):
+                if M[j:j + bloc, i:i + bloc].any(): gardes += M[j:j + bloc, i:i + bloc].size
+                else: D[j:j + bloc, i:i + bloc] = np.round(D[j:j + bloc, i:i + bloc].reshape(-1, t['c']).mean(0))
+        t['data'] = D.tobytes(); tous += w * h
+    return lus, gardes, tous
 
 
 def construire(nom, fiche):
@@ -54,6 +91,25 @@ class Champs(B.Brouillon):
         else: super()._bacs(a, b, n)
 
     def volume(self, c, h): CB.volume(self, c, h)
+
+    def cuit(self, nom, fab, x, y, rot, *a, **k):
+        """T629, `style.bancs_copies` : un banc n'est plus cuit ici ; solide, ombre au sol et siège restent posés de même, `_bancs` le dessine."""
+        if fab is banc and 'bancs_copies' in self.st: self.__dict__.setdefault('bancs', []).append((x, y, rot)); fab = _rien
+        super().cuit(nom, fab, x, y, rot, *a, **k)
+
+    def _bancs(self):
+        """T629, `style.bancs_copies` [portée, lots] : les bancs en copies, plus rien passé `portée` m (177 bancs cuits pesaient 5 664 triangles
+        où qu'on soit). Une copie ne sait pas de quel côté est le soleil : un lot par jeu de faces à l'ombre, le renvoi cuit dans son modèle,
+        donc la même pièce au sommet près. Seuls les `lots` plus grands deviennent des lots (un appel chacun) ; les autres bancs restent cuits."""
+        portee, lots = self.st['bancs_copies']; G = {}; r = []
+        for x, y, rot in self.__dict__.get('bancs', []): G.setdefault(_ombres(modele('banc', 'vcFlat', banc)['m'], rot), []).append((x, y, rot))
+        for i, (k, L) in enumerate(sorted(G.items(), key=lambda v: -len(v[1]))):
+            if i >= lots: [self.moules.cuire(self.F, banc, *q) for q in L]; continue
+            e = modele('banc-%d' % i, 'vcFlat', banc); C = e['m'].a['color']
+            for j, o in enumerate(k):
+                if o: C[3 * j:3 * j + 3] = [v * f for v, f in zip(C[3 * j:3 * j + 3], self.F.rv)]
+            r.append((e, dict(nom='i-banc-%d' % i, modele='banc-%d' % i, mat='vcFlat', niveaux=[['', portee]], poses=[v for x, y, rot in L for v in (x, 0.0, -y, rot, 1.0)])))
+        return r
 
     def meubler_parc(self): super().meubler_parc(); CB.bouts_de_haie(self)
 
@@ -158,9 +214,15 @@ class Champs(B.Brouillon):
         for t in oreilles(c): self.T.plan([(*c[i], h - 0.4) for i in t], (142, 148, 150), (0, 0, 1))
 
     def _matieres(self, mailles, textures, mats, copies):
-        super()._matieres(mailles, textures, mats, copies); mailles.append(dict(nom='champs-palais-fin', mat='vcFlatP', m=self.PF, portee=230)); copies.append(dict(nom='houppiers', modele='arbre-loin', poses=self.poses['houppier']))
+        bancs = self._bancs() if 'bancs_copies' in self.st else []
+        super()._matieres(mailles, textures, mats, copies)
+        for e, c in bancs: mailles.append(e); copies.append(c)
+        for a, b in self.st.get('fondus', []):                                   # T629 : deux blocs voisins d'un même maillage coupé rendus en un appel ; mêmes triangles, la coupe reste où elle était
+            K = {e['nom']: e for e in mailles}; assert K[a]['mat'] == K[b]['mat'] and K[a].get('portee') == K[b].get('portee'), (a, b); B.VS.joindre(K[b]['m'], K[a]['m']); mailles.remove(K[a])
+        mailles.append(dict(nom='champs-palais-fin', mat='vcFlatP', m=self.PF, portee=230)); copies.append(dict(nom='houppiers', modele='arbre-loin', poses=self.poses['houppier']))
         if not any(m['nom'] == 'z-statue' for m in mats): mats.append(dict(nom='z-statue', base='bois-arbre', tex={'uEcorce': 'grain'})); textures.append(dict(nom='grain', l=256, h=256, c=1, data=ST.grain(), rep=1, aniso=2))
         for k, fab in getattr(self, 'bronzes', {}).items(): mailles.append(modele('b-' + k, 'z-statue', lambda m, fab=fab: SC.bronze(m, fab))); copies.append(dict(nom='i-b-' + k, modele='b-' + k, mat='z-statue', niveaux=[['', 110.0]], poses=self.poses['b-' + k]))
         for k, fab, seuil, portee, pose in getattr(self, 'oeuvres', []): mailles += [fab('o-' + k, 1), fab('o-' + k + '-loin', 0)]; copies.append(dict(nom='i-o-' + k, modele='o-' + k, mat='vcMetal', niveaux=[['o-' + k + '-loin', seuil], ['', portee]], poses=pose))
+        if 'pages_utiles' in self.st: print('pages route : %d texels lus, %d gardés sur %d' % pages_utiles(mailles, textures, *self.st['pages_utiles']))
         for t in textures:                                                       # la feuille du sol au pas de 4 niveaux sur 256 : son grain le cache, et elle pèse un dixième de moins
             if t['nom'] == 'sol': t['data'] = t['data'].translate(bytes(min(255, (v + 2) // 4 * 4) for v in range(256)))
