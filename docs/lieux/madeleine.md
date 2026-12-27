@@ -48,7 +48,7 @@
 
 ## T566, commerces et boulevard Malesherbes (26 déc.)
 
-Paquet v2. Trente emplacements, mêmes outils que la rue (`royale.md`, T566). Soignés : le restaurant Art nouveau de l'angle (`r_carafon`, bois verni, coups de fouet, lanternes), la grande enseigne de sport, les épiceries fines de l'ouest. Trois terrasses, devant les trois cafés du relevé ; les quatre d'avant étaient au hasard, l'une devant le magasin de sport.
+Paquet v3 (v2 : T563, vélos sortis des paquets). Trente emplacements, mêmes outils que la rue (`royale.md`, T566). Soignés : le restaurant Art nouveau de l'angle (`r_carafon`, bois verni, coups de fouet, lanternes), la grande enseigne de sport, les épiceries fines de l'ouest. Trois terrasses, devant les trois cafés du relevé ; les quatre d'avant étaient au hasard, l'une devant le magasin de sport.
 
 **Le boulevard est ouvert** (`tools/lieux/commun/malesherbes.py`) : le front ouest s'interrompt de y 493,4 à 563, l'angle sud est coupé, des chaînes ferment l'entrée. On n'y va pas.
 - **Bout de rue à sa vraie place à l'écran.** Passé 190 m, façades, sol et église glissent vers l'œil (-65 ; 522 ; 2,4) le long de leur ligne de visée (`rapprocher`) : les droites restent droites, l'image de ce point ne change pas, l'église tient à environ 310 m et la brume ne la mange pas. Vue d'ailleurs sur la place, elle se décale un peu. Premier jet, façades arrêtées à 200 m : horizon nu de part et d'autre d'une petite coupole.
@@ -57,8 +57,8 @@ Paquet v2. Trente emplacements, mêmes outils que la rue (`royale.md`, T566). So
 - **Piège** : deux rangées qui se touchent à angle droit ont chacune un pignon dans le plan de la façade de l'autre ; il apparaissait en aplats beiges sur le mur. Décaler l'une de quelques centimètres.
 - Vu de l'autre lieu, un commerce tient en deux aplats (glace, bandeau).
 
-**Mesuré** (v1 puis v2) : 44 435 → 56 464 triangles (94 %), 36 → 39 appels, 18,8 → 21,4 Mio, 1 653 076 → 1 991 524 octets (95 % ; 1 450 568 téléchargés sur 1 600 000). **Le lieu est plein.** Solides 278 pour les deux lieux (267 avant).
+**Mesuré** (v1 puis v3) : 44 435 → 56 033 triangles (93 %), 36 → 39 appels, 18,8 → 21,4 Mio, 1 653 076 → 1 988 524 octets (95 % ; 1 449 617 téléchargés sur 1 600 000). **Le lieu est plein.** Solides 283 pour les deux lieux (272 avant). Le relief des commerces est taillé aux mêmes plans que le mobilier (y 536, x 0), sinon rien n'en sort du champ.
 
 **Essais** : `t566-commerces.test.mjs` (noms lisibles et sans étirement, glace et profondeur, porche, coupole à sa vraie place par rayons, îlots lointains, bout de rue fermé), `t553-commerces.test.mjs` (aucun vrai nom dans les fichiers neufs), `t556-raccord.test.mjs`.
 
-**Limites** : ouest de la place vu en juin 2024 seulement, plusieurs façades jamais vues (tableau). Temps d'image non mesuré, rien vu sur iPhone.
+**Limites** : la vue simplifiée de la place que garde `tronchet` (tant que `madeleine` n'est pas chargé) montre encore le front ouest fermé ; ouest de la place vu en juin 2024 seulement, plusieurs façades jamais vues (tableau). Temps d'image non mesuré, rien vu sur iPhone.

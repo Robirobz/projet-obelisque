@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 2,
+  "version": 3,
   "constructeur": "zones_madeleine",
   "style": {
    "commerces": [
@@ -176,7 +176,7 @@
      "e",
      626,
      634,
-     "banque"
+     "banque-m"
     ],
     [
      "e",
@@ -202,5 +202,5 @@
    ]
   }
  },
- "sha256": "150db41b491f34f6703ce95ab761f1d5472bdd8e3c89547c90f039460665795d"
+ "sha256": "3e7c2883d90c3034a9b76b274d91349e521916c212ca9f7d5a86254db668cfeb"
 }

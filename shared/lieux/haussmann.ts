@@ -3,7 +3,7 @@ import type { ZoneCat } from '../zones';
 
 export const lieu: { rang: number; zone: ZoneCat } = { rang: 4, zone: {
   nom: "haussmann",
-  version: 11,
+  version: 12,
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
@@ -18,4 +18,5 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 4, zone: {
   parent: "tronchet",
   sansPlace: 0,
   repli: ["repli-murs", "repli-murs-dos", "repli-arbres", "repli-eglise", "repli-sol"],
+  velos: [[361.3, 1106.4, -1.3], [400.0, 1115.3, -1.36], [398.05, 1114.88, -1.36], [-17.4, 1045.07, 0.77], [-16.72, 1044.35, 0.77], [7.6, 971.4, 3.14]],
 } };

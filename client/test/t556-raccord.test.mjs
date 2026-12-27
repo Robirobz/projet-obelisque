@@ -63,12 +63,12 @@ describe('T556 : la rue Royale et la Madeleine', () => {
     for (const n of ['z-sol', 'z-peinture', 'z-bordure', 'z-mur', 'z-mur-dos']) { const m = p => p.mats.find(q => q.nom === n); expect(m(rue.paquet), n).toEqual(m(place.paquet)); }
   });
   it('rien de perdu : solides, arbres et mobilier du lieu d\'avant (v22), chacun d\'un seul côté', () => {
-    expect([paquet.sim.solides.length, paquet.inst[0].poses.length / 5, paquet.vie.mobilier.length]).toEqual([278, 86, 146]);
+    expect([paquet.sim.solides.length, paquet.inst[0].poses.length / 5, paquet.vie.mobilier.length]).toEqual([283, 86, 146]);   // T563 : six boîtes d'arceau au lieu d'une (+5)
     const compte = tag => paquet.sim.solides.filter(s => s.tag === tag).length;
     expect(['zone-banc', 'zone-kiosque', 'zone-terrasse', 'zone-reverbere', 'zone-feu', 'zone-arbre'].map(compte)).toEqual([7, 12, 3, 38, 10, 86]);
     // T566 : une terrasse de moins, deux haies devant chacun de trois commerces, six longueurs de chaîne au boulevard Malesherbes
     expect(compte('zone-haie')).toBe(6); expect(paquet.sim.solides.filter(s => s.tag === 'zone-borne' && s.x < -64 && s.y > 493 && s.y < 563).length).toBe(6);
-    expect(rue.paquet.sim.solides.length + place.paquet.sim.solides.length).toBe(278);
+    expect(rue.paquet.sim.solides.length + place.paquet.sim.solides.length).toBe(283);
   });
   it('boutiques et dôme posés (T566), chaque lieu tient sous ses plafonds', () => {
     for (const z of [rue, place]) {

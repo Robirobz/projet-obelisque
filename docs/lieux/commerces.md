@@ -82,8 +82,8 @@ Compté avec les pièces de l'essai (P 380 triangles, E 135, T 12), une enseigne
 
 | Lieu | P / E / T | Triangles posés | Feuille 1024 × | Mio | Octets | Marge du paquet : triangles, appels, Mio, octets |
 |---|---|---|---|---|---|---|
-| `royale` (fait) | 8 / 11 / 15 | voir `royale.md` | 1024 | 2.7 | 314 ko | 23 504, 10, 1.5, 480 504 (T566) |
-| `madeleine` (fait) | 5 / 12 / 13 | voir `madeleine.md` | 1024 | 2.6 | 338 ko | 3 536, 1, 2.6, 105 628 (T566, boulevard et dôme compris) |
+| `royale` (fait) | 8 / 11 / 15 | voir `royale.md` | 1024 | 2.7 | 313 ko | 23 724, 10, 1.5, 481 924 (T566) |
+| `madeleine` (fait) | 5 / 12 / 13 | voir `madeleine.md` | 1024 | 2.6 | 335 ko | 3 967, 1, 2.6, 108 628 (T566, boulevard et dôme compris) |
 | `tronchet` (fait) | 6 / 22 / 24 | voir `tronchet.md` | 624 | 3.3 | 139 ko | 9 163, 1, 0.4, 320 592 |
 | `haussmann` | 3 / 6 / 10 | 2 070 | 160 | 0.8 | 84 ko | 223, 0, 0.3, 199 224 |
 | `havre` (fait) | 5 / 11 / 13 | voir `havre.md` | 416 | 2,3 | 107 ko | 279, 4, 4,1, 307 428 |

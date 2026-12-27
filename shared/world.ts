@@ -631,6 +631,9 @@ export const SCOOTERS: [number, number, number][] = (() => {
   return out;
 })();
 for (const [x, y] of SCOOTERS) STATICS.push({ kind: 'circle', x, y, r: SCOOTER_R, tag: 'scooter' });
+// T563 : trois vélos par rangée d’arceaux, du côté opposé aux trottinettes, roue arrière aux arceaux (on repart droit devant). Des engins (trottinette.ts),
+// pas des solides d'ici : leurs ronds vont et viennent avec eux.
+export const VELOS_PLACE: [number, number, number][] = RACKS.flatMap(r => [-1.2, 0, 1.2].map((dx): [number, number, number] => [r.x + dx, r.y - 1.3, -Math.PI / 2]));
 
 // ---------- Détails de la place réelle (T123, B25) ----------
 // Ajoutés après tout le reste : rien n'est déplacé pour eux (voitures garées, trottinettes, mobilier renversable inchangés).
