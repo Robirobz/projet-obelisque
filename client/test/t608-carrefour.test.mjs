@@ -136,13 +136,12 @@ describe('le tour de la Madeleine', () => {
     neuf(); mobiles = 0; await tour(s, 14, RUES.slice(0, 3)); await tour(s, 14, RUES.slice(0, 3));
     expect(J.cedees.map(([q]) => q)).toContain('royale');
   }, 240_000);
-  it('aller et venir entre 55 et 90 m d\'une porte ne charge pas deux voisines tour à tour', async () => {
-    const s = await depart(); await tour(s, 14); await rester(s, 3);
-    // sur la ligne de la porte de la rue Royale à celle de Sèze : les deux bouts du va-et-vient sont à 55 et 90 m de la porte de Sèze
-    const vers = d => [SEZE.x - d * 0.29, SEZE.y - d * 0.957];
-    await aller(s, [vers(90)], 6); H.demandes.length = 0; neuf();
-    for (let i = 0; i < 6; i++) await aller(s, [vers(55), vers(90)], 6);
-    expect(J.cedees.length).toBeLessThanOrEqual(1);
-    for (const k of VOISINES) expect(demandes(nom(k)), nom(k)).toBeLessThanOrEqual(1);
+  for (const v of [6, 20, 60]) it(`faire la navette entre les portes de la rue Royale et de la rue de Sèze à ${v} m/s : les voisines ne se chassent pas tour à tour`, async () => {
+    const s = await depart(); await tour(s, 14); await rester(s, 3); H.demandes.length = 0; neuf(); const t0 = H.t;
+    for (let i = 0; i < 8; i++) await aller(s, [[5, 500], [50, 648]], v);
+    // T506 : au plus une cession par quart de minute (REPENTIR), plus la première
+    console.log(`navette ${v} m/s : ${J.cedees.length} cessions en ${(H.t - t0).toFixed(0)} s`);
+    expect(J.cedees.length).toBeLessThanOrEqual(1 + Math.floor((H.t - t0) / 15));
+    expect(J.max).toBeLessThanOrEqual(CHARGES_MAX);
   }, 180_000);
 });
