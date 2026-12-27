@@ -7571,3 +7571,8 @@ Paquet v2, constructeur `tools/lieux/commun/pepiniere.py`, commerces `boutiques_
 - Paquet v2 (`lieu.mjs`) : 1 656 432 octets, 1 236 771 téléchargés, 52 428 triangles au pire, 20 appels (21 au brouillon), textures 22,3 Mio (16,1 au brouillon) : le plafond de 20 Mio du carrefour n'est pas tenu, chiffres et proposition dans `docs/lieux/vignon.md`.
 - Vues du jeu (logiciel, 12 poses, avant → après) : 26 à 51 appels → 28 à 53 ; 47 000 à 82 000 triangles → 70 000 à 129 000.
 - Contrôle : `npm run check -- --lieu vignon` vert (tsc, docs, lieu, zones 235 essais). Non lancés : vitest entier, toute suite de rendu, temps d'image. Rien vu sur un vrai iPhone.
+
+## T599 : vignon, maisons, lanternes, bouts (27 déc.)
+
+Paquet v3, `horsJeu`. `boutiques_vignon.py` enveloppe `FA.rangee` : 84 maisons aux largeurs et étages des volumes bâtis de la Ville, dessin par maison d'après les panoramas de juin 2025, deuxième ton de l'atlas en enduit blanc ; rez-de-chaussée de pierre dans les vides de 6 m et plus ; 29 lanternes en console sur 35 ; angle nu de l'îlot de la rue de Sèze habillé (la dalle de la vue 12). `lieu.mjs` : 56 386 triangles au pire, 20 appels, 22,3 Mio, 1 694 656 octets. Trois essais sans effet avant de trouver la dalle (pan coupé de l'îlot est, flanc de 53 m, sens de parcours) : c'était le noyau d'immeuble à un angle arrondi sans front. Non fait : recherche des noms sur le web. Détail : `docs/lieux/vignon.md`.
+

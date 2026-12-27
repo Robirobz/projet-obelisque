@@ -3,7 +3,7 @@
   "rang": 19,
   "horsJeu": "brouillon à raccorder à tronchet et madeleine (T591)",
   "paquet": {
-    "version": 2,
+    "version": 3,
     "constructeur": "boutiques_vignon",
     "releve": {
       "bbox": [
