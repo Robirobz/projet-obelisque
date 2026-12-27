@@ -7,6 +7,7 @@ import zones_tuileries_feuil as FE
 from jardin import buis
 from palais import CLAIRE, OMBRE, PIERRE, SOCLE
 from repere import Repere, oreilles
+from zones_outils import VERS_SOLEIL, lin
 
 # parvis, dans le repère de la façade (s le long du mur depuis les Champs-Élysées, d vers l'avenue) : de l'angle nord du porche au bout du massif sud, du
 # mur à la culée du pont, qui commence à 13 m
@@ -107,6 +108,15 @@ def travees(R, L, n, h):
 def cache(p, q, n, h):
     """Un pan de palais que l'on ne voit d'aucun endroit où l'on va : le dos et le sud du Grand Palais, la cour du Petit derrière son aile."""
     x, y = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2; return n[1] < 0.5 and (x < -660 or y < -200 or x < -515) if h > 16 else n[0] < -0.9
+
+
+def pan_nu(R, L, h, c):
+    """T687 : un pan de palais dont on n'a pas la façade, fermé dans sa pierre et sans décor : soubassement, mur nu, corniche du tour. Rasé par le soleil (le
+    pan nord-ouest), il sortait gris entre ses voisins à l'ombre, que le renvoi réchauffe : il en prend une part, à l'estime sur une capture."""
+    nl = sum(a * b for a, b in zip(R.v(0, 1), VERS_SOLEIL)); t = (0.45 - nl) / 0.4 if 0.05 <= nl < 0.45 else 0.0
+    T = lambda q: [x * f for x, f in zip(lin(q), (1 + 0.58 * t, 1 + 0.11 * t, 1 - 0.62 * t))]; z = h - 1.4
+    for a, y, u, v, q in ((0.0, 0.0, 0.0, 2.3, SOCLE), (0.0, 0.0, 2.3, z, c), (0.3, 0.5, z, h, CLAIRE)): R.plan([(-a, y, u), (L + a, y, u), (L + a, y, v), (-a, y, v)], T(q), (0, 1, 0))
+    R.bloc(-0.3, -0.5, L + 0.3, 0.5, z, h, CLAIRE, 'boe')
 
 
 def volume(L, c, h):

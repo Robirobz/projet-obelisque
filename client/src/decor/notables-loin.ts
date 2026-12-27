@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { BLANC, boite, CLAIR, massif, type Maille } from '../lointain';
 import { rng } from './outils';
+import { PLACE } from '@shared/zones';
 
 type V3 = [number, number, number];
 const ton = (t: V3, k: number): V3 => [t[0] * k, t[1] * k, t[2] * k];
@@ -179,9 +180,10 @@ export function peindreDome(g: G, w: number, h: number, mix: Mix): void {
 /** Distance (m) à la caméra où l'horizon peint tient ces cartes : avant le plan lointain de la caméra (1 200 m). */
 export const RAYON_VRAI = 890;
 /** Coins de la carte de l'édifice `q` vue de la caméra (cx, ch, cz) : ramenée à `RAYON_VRAI` m d'elle dans sa vraie direction, à sa vraie
- *  taille apparente. Ordre des coins de `quad` : bas gauche, bas droite, haut droite, haut gauche. */
-export function carteVraie(q: { x: number; y: number; l: number; h: number }, cx: number, ch: number, cz: number): V3[] {
-  const dx = q.x - cx, dz = -q.y - cz, d = Math.hypot(dx, dz), k = RAYON_VRAI / d, tx = -dz / d * q.l / 2 * k, tz = dx / d * q.l / 2 * k, px = cx + dx * k, pz = cz + dz * k, bas = ch * (1 - k), haut = ch + (q.h - ch) * k;
+ *  taille apparente ; à sa vraie place quand elle est plus près (T618). `pied` : hauteur de son pied. Ordre des coins de `quad` : bas gauche,
+ *  bas droite, haut droite, haut gauche. */
+export function carteVraie(q: { x: number; y: number; l: number; h: number }, cx: number, ch: number, cz: number, pied = 0): V3[] {
+  const dx = q.x - cx, dz = -q.y - cz, d = Math.hypot(dx, dz), k = Math.min(1, RAYON_VRAI / d), tx = -dz / d * q.l / 2 * k, tz = dx / d * q.l / 2 * k, px = cx + dx * k, pz = cz + dz * k, bas = ch * (1 - k) + pied * k, haut = ch + (q.h - ch) * k + pied * k;
   return [[px - tx, bas, pz - tz], [px + tx, bas, pz + tz], [px + tx, haut, pz + tz], [px - tx, haut, pz - tz]];
 }
 /** Avant le rendu du panorama : repose les cartes vraies si la caméra a bougé de `PAS_VRAI` m (à 1,3 km : moins d'un dixième de pixel). `g.userData.vrais` :
@@ -194,4 +196,27 @@ export function poserVrais(g: THREE.BufferGeometry, cam: THREE.Vector3, ox: numb
   const pos = g.attributes.position as THREE.BufferAttribute; pos.clearUpdateRanges();
   for (const [q, s] of g.userData.vrais as [Parameters<typeof carteVraie>[0], number][]) { const c = carteVraie(q, cam.x, cam.y, cam.z); for (let k = 0; k < 4; k++) pos.setXYZ(s + k, c[k][0] - ox, c[k][1], c[k][2] - oz); pos.addUpdateRange(s * 3, 12); }
   pos.needsUpdate = true;
+}
+
+/** T618 : l'Arc de l'horizon peint. Sur la place, sa carte reste celle de toujours (906 m, pied à 7,5 m : rien n'y change). À l'ouest, elle
+ *  gagne sur `fondu` m sa vraie place (x, y du relevé, `docs/details-arc.md`) et sa vraie taille : `l` × `h` sont celles de la carte, dont l'Arc
+ *  peint occupe 92 % (44,8 × 50 m). `butte` : son pied tant que la chaussée qui monte de la ville lointaine (`rondpoint-loin`, 8 m à 905 m) est
+ *  dessinée et que la caméra est avant `crete` ; au sol dès qu'un lieu, plat, la remplace. Le lieu qui dessine l'Arc nomme `arc-loin` dans `remplace`. */
+export const ARC_LOIN = { x: -2124.7, y: -3.5, l: 48.6, h: 54.3, butte: 15, fondu: 200, crete: -706 } as const;
+/** Avant le rendu du panorama, après `poserVrais` : pose la carte de l'Arc. `pente` : la chaussée qui monte est dessinée ; `montre` : aucun
+ *  lieu ne dessine le vrai Arc (sinon la carte est repliée sur un point). Rien n'est écrit tant que rien ne change. */
+export function poserArc(g: THREE.BufferGeometry, cam: THREE.Vector3, ox: number, oz: number, pente: boolean, montre: boolean): void {
+  const a = g.userData.arc as { s: number; fixe: number[]; vu?: THREE.Vector3; etat?: number }, F = a.fixe, vu = (a.vu ??= new THREE.Vector3(1e9, 0, 0));
+  const u = Math.min(1, Math.max(0, (-PLACE.halfW - cam.x) / ARC_LOIN.fondu)), t = u * u * (3 - 2 * u), pied = pente && cam.x > ARC_LOIN.crete ? ARC_LOIN.butte : 0;
+  // état : 0 replié, 1 la carte de la place, sinon la vraie (avec ou sans butte)
+  const etat = !montre ? 0 : t === 0 ? 1 : pied ? 2 : 3;
+  if (etat === a.etat && (etat < 2 || vu.distanceToSquared(cam) < PAS_VRAI * PAS_VRAI)) return;
+  a.etat = etat; vu.copy(cam);
+  const pos = g.attributes.position as THREE.BufferAttribute;
+  if (etat === 0) for (let k = 0; k < 4; k++) pos.setXYZ(a.s + k, F[0], F[1], F[2]);
+  else if (etat === 1) for (let k = 0; k < 4; k++) pos.setXYZ(a.s + k, F[3 * k], F[3 * k + 1], F[3 * k + 2]);
+  else { const c = carteVraie(ARC_LOIN, cam.x, cam.y, cam.z, pied);
+    // la carte de la place est écrite bas droite, bas gauche, haut gauche, haut droite pour qui regarde l'ouest : coin pour coin
+    for (let k = 0; k < 4; k++) { const v = c[k ^ 1], fx = F[3 * k] + ox, fy = F[3 * k + 1], fz = F[3 * k + 2] + oz; pos.setXYZ(a.s + k, fx + (v[0] - fx) * t - ox, fy + (v[1] - fy) * t, fz + (v[2] - fz) * t - oz); } }
+  pos.addUpdateRange(a.s * 3, 12); pos.needsUpdate = true;
 }
