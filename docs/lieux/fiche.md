@@ -9,7 +9,7 @@
 
 ## Champs de la fiche
 
-`//` notes ; `rang` ; `paquet` : `version` (à monter à chaque changement du paquet), `constructeur`, `releve` (`bbox`, `cadre`), `osm_bbox` (rue Royale), `releve_de` (le lieu dont on lit le relevé, `madeleine`, `opera`), `style` ; `catalogue` : les champs de `ZoneCat` sauf nom et version ; `exports` : constantes publiées. `style` d'un brouillon : `genre`, `gorge` (demi-largeur de la porte), `hauteur` (corniche des immeubles sans étages au relevé), `allege` (crans d'allègement), `main` (champs du catalogue tenus à la main : `aire`, `voile`, `coiffes`, `ecran`, sinon réécrits à chaque construction). `partage` (T559, `opera.md`) : un lieu bâti d'un tenant puis coupé, { `enfant`, `y` de la porte dans le repère, `murs` [x, y] (au-delà de x, les murs se coupent à ce y), `barriere` [x0, x1] }.
+`//` notes ; `rang` ; `paquet` : `version` (à monter à chaque changement du paquet), `constructeur`, `releve` (`bbox`, `cadre`, `opencities` : égouts mesurés et commerces, lieux neufs seulement, `opencities.md`), `osm_bbox` (rue Royale), `releve_de` (le lieu dont on lit le relevé, `madeleine`, `opera`), `style` ; `catalogue` : les champs de `ZoneCat` sauf nom et version ; `exports` : constantes publiées. `style` d'un brouillon : `genre`, `gorge` (demi-largeur de la porte), `hauteur` (corniche des immeubles sans étages au relevé), `allege` (crans d'allègement), `main` (champs du catalogue tenus à la main : `aire`, `voile`, `coiffes`, `ecran`, sinon réécrits à chaque construction). `partage` (T559, `opera.md`) : un lieu bâti d'un tenant puis coupé, { `enfant`, `y` de la porte dans le repère, `murs` [x, y] (au-delà de x, les murs se coupent à ce y), `barriere` [x0, x1] }.
 
 **`catalogue.carte`** (obligatoire, T471) : ce que la carte du joueur écrit sur le lieu, dont elle lit déjà l'aire. `noms` : `[nom français en toutes lettres, x, y]`, le principal d'abord, le point dans l'aire ; pour une rue courte sur la carte, son bout libre (le nom s'écrit à côté). `jardin` : vert. `reperes` : `[signe de SIGNES (jeu/carte-plan.ts), nom, x, y]`. `dessin` : `eau` (x, y, rayon), `bati`, `allee`, `pelouse` (boîtes comme `aire`). Jamais rien du passage secret. Puis `lieu.py --catalogue` ; `carte.test.ts` refuse un nom hors du lieu ou qui en couvre un autre à l'ouverture. Facultatif : `tools/map/carte.py` (`--fetch`) étend les pâtés de maisons gris autour du lieu neuf.
 `style.sel` (T451, 1 d'office) : le sel du paquet, à changer si `docs.mjs` y trouve un nom refusé.
@@ -50,7 +50,7 @@ python3 tools/lieux/lieu.py --catalogue          # fiche changée hors paquet : 
 
 ## Premier jet (`--nouveau`)
 
-Cadre jusqu'à 250 × 500 m, posé contre une sortie de la place, d'où viennent porte, fermeture et pièces remplacées. L'aire vient du relevé. Visé : 75 % des octets et des triangles au plus (sinon allégé tout seul) ; textures jusqu'à 21 Mo sur 24.
+Cadre jusqu'à 250 × 500 m, posé contre une sortie de la place, d'où viennent porte, fermeture et pièces remplacées. L'aire vient du relevé, la hauteur de chaque immeuble de son égout mesuré (`releve.opencities`, `opencities.md` ; repli : étages du relevé, puis `--hauteur`). Visé : 75 % des octets et des triangles au plus (sinon allégé tout seul) ; textures jusqu'à 21 Mo sur 24.
 
 | Style | Donne |
 |---|---|

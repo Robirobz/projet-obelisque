@@ -80,7 +80,7 @@ class Brouillon:
             d['batiments'] = [b for b in d['batiments'] if len(b.get('s', ())) < 3 or abs(aire_s(b['s'])) > 60 or not any(PLN.dans_boite(a, *b['s'][0]) for a in st['aire'])]
             for x, y, n in st.get('etages', []):
                 for b in d['batiments']:
-                    if len(b.get('s', ())) > 2 and dedans(b['s'], x, y): b['building:levels'] = n
+                    if len(b.get('s', ())) > 2 and dedans(b['s'], x, y): b['building:levels'] = n; b.pop('egout', None)
         # T383 : `batis` [x0, y0, x1, y1, étages], des immeubles que le relevé n'a pas (raccord à un lieu voisin dessiné autrement que lui)
         d = {**d, 'batiments': d.get('batiments', []) + [{'s': [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], 'building:levels': n} for x0, y0, x1, y1, n in st.get('batis', [])]}
         self.p = p = PLN.Plan(d, cadre, self.s, self.genre, hub=[] if self.rl else PLN.HUB)
@@ -174,8 +174,9 @@ class Brouillon:
 
     # --------------------------------------------------------------- immeubles
     def etages(self, q):
-        """Étages d'un immeuble : l'étiquette du relevé, sinon le plus haut volume de la Ville posé dedans, sinon le style."""
+        """Étages d'un immeuble : l'égout mesuré (T633, `releve.opencities`), sinon l'étiquette du relevé, sinon le plus haut volume de la Ville posé dedans, sinon le style."""
         p, b = self.p.immeubles[q]
+        if b.get('egout'): return max(1, round((b['egout'] - A.RDC) / A.ETAGE) + 1)
         if b.get('building:levels'): return int(float(b['building:levels']))
         if b.get('height'): return max(1, round((float(str(b['height']).split()[0]) - A.RDC) / A.ETAGE) + 1)
         v = [w['metres'] for w in self.d.get('ville', {}).get('volumes', []) if w.get('m2', 0) > 40 and dedans(p, *w['p'])]
