@@ -28,6 +28,7 @@ import voirie as V
 import atlas_magasins as AM
 import fermetures as FR
 import gare as GA
+import impasse as IM
 import grand_magasin as GM
 import volumes as VO
 import zones_royale_facades as A
@@ -250,6 +251,17 @@ class Brouillon:
             ici = [(sa, sb) for sa, sb, q in M if q in self.recents]              # T651 : immeuble récent, dessin 3 (facade_recente.py)
             return [(*v[:3], 3) if any(a - 0.05 <= (v[0] + v[1]) / 2 <= b + 0.05 for a, b in ici) else v for v in m] if ici else m
         N = {i: maisons_de(i) for i, g in enumerate(G) if i not in self.fronts and g[6] == 'N' and not au_voisin(g)}
+        if self.st.get('voisines_distinctes') == 'fronts':
+            # B980 : d'un front au suivant aussi. La boucle de `maisons_de` ne compare que les maisons d'un même front ; deux fronts qui se touchent du même côté de la rue pouvaient montrer deux fois le même dessin
+            bouts = [(i, b, G[i][2 * b:2 * b + 2]) for i in sorted(N) if N[i] for b in (0, 1)]
+            def touchent(i, k, avant):
+                """Dessins des maisons qui touchent la maison `k` du front `i` : au bout d'un autre front (d'un front de rang plus petit si `avant`), puis dans le sien."""
+                r = [N[j][-b][3] for c in {0 if k == 0 else None, 1 if k == len(N[i]) - 1 else None} - {None} for j, b, pt in bouts if j != i and (j < i or not avant) and math.dist(pt, G[i][2 * c:2 * c + 2]) < 1.0 and G[i][4] * G[j][4] + G[i][5] * G[j][5] > 0.5]
+                return r if avant else r + [N[i][q][3] for q in (k - 1, k + 1) if 0 <= q < len(N[i])]
+            for i in sorted(N):
+                for k in sorted({0, len(N[i]) - 1}) if N[i] else ():
+                    libres = [d for d in range(3) if d not in touchent(i, k, False)]
+                    if N[i][k][3] < 3 and N[i][k][3] in touchent(i, k, True) and libres: N[i][k] = (*N[i][k][:3], libres[0])
         def onglet(i, bout):
             """T442 : là où deux façades de même hauteur se touchent à un angle saillant, leurs combles se rejoignent sur la bissectrice, sans pignon."""
             g = G[i]; pt = g[2 * bout:2 * bout + 2]
@@ -830,6 +842,14 @@ class Brouillon:
 
     def fermer_rue(self, u, w):
         """T386 : barrières basses et potelets de u à w, pas de haies en bacs."""
+        for q in self.st.get('chaines', []):                                       # T654 : une impasse privée garde sa chaîne, sur `q[2]` mètres de part et d'autre du point ; le reste du bord se ferme comme ailleurs
+            L = math.dist(u, w)
+            if L < 0.5 or q[2] <= 4 or dist(q[:2], u, w) >= 4: continue
+            pt = lambda s: (u[0] + (w[0] - u[0]) * s / L, u[1] + (w[1] - u[1]) * s / L); t = ((q[0] - u[0]) * (w[0] - u[0]) + (q[1] - u[1]) * (w[1] - u[1])) / L; a, b = max(0.0, t - q[2]), min(L, t + q[2])
+            IM.chaine(Repere(self.F, *pt(a), math.atan2(w[1] - u[1], w[0] - u[0]), self.solide), b - a, lambda x, y: self.poses.setdefault('potelet', []).extend([round(x, 2), 0.0, round(-y, 2), 0.0, 1.0]))
+            if a > 0.5: self.fermer_rue(u, pt(a))
+            if L - b > 0.5: self.fermer_rue(pt(b), w)
+            return
         if self.st.get('barrieres_basses'): GA.barriere(Repere(self.F, *u, math.atan2(w[1] - u[1], w[0] - u[0]), self.solide), math.dist(u, w), pas=2.6); return      # T455 : quatre fois moins de triangles, et la même fermeture que rue du Havre
         FR.fermer(self.F, self.solide, lambda x, y: self.p.lire(self.p.chaussee, x, y), u, w, lambda x, y: self.poses.setdefault('potelet', []).extend([round(x, 2), 0.0, round(-y, 2), 0.0, 1.0]), self.FERMETURE_LEGERE)
 
