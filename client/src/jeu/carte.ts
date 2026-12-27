@@ -120,7 +120,7 @@ function dessiner(): void {
   g.setTransform(dpr, 0, 0, dpr, ox * dpr, oy * dpr); g.textBaseline = 'middle';
   serre = serrer(k, pres.k, tout.k, serre); vus = gens;
   poses = placer(noms, vue, n => largeurs.get(n)!, cotes, (e, n) => surLieu(L, e, n), gens, serre);
-  g.beginPath(); for (const p of poses) if (p.r || (serre && !p.nom.gris)) {
+  g.beginPath(); for (const p of poses) if (p.r || p.c > 4 || (serre && !p.nom.gris)) {
     const x = p.nom.p[0] * k, y = -p.nom.p[1] * k, [X, Y] = p.r ?? [p.x > x ? p.x - 3 : p.x + p.w + 3, p.y];
     g.moveTo(x, y); g.arc(x, y, 1.2, 0, 7); g.lineTo(X, Y);
   }

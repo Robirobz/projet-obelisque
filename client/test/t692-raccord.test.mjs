@@ -36,7 +36,7 @@ async function conduire(c, points, vmax) {
 describe('la place Vendôme derrière la rue de Rivoli', () => {
   it('le lieu est en jeu, enfant de `rivoli`, fermé d\'une barrière, au niveau serveur du jour', () => {
     expect(V.horsJeu).toBeUndefined(); expect(NOMS[PARENT[rang('vendome')]]).toBe('rivoli'); expect([V.fermeture, V.porte, V.pietons]).toEqual(['barriere', -2, undefined]);
-    expect(V.proto).toBe(ZONES_PROTO); expect(V.proto).toBeGreaterThan(R.proto); expect(V.ecran).toBeUndefined(); expect(V.sansPlace).toBe(0);
+    expect(V.proto).toBe(10); expect(V.proto).toBeLessThanOrEqual(ZONES_PROTO); expect(V.proto).toBeGreaterThan(R.proto); expect(V.ecran).toBeUndefined(); expect(V.sansPlace).toBe(0);
   });
   it('à la porte : l\'aire de `rivoli` finit à 1 m au plus passé elle, celle de `vendome` commence 2,5 m avant, et la rue se suit sans trou', () => {
     const r = dans(R), v = dans(V), trous = [];

@@ -4,7 +4,9 @@ Source : OpenCities et OpenStreetMap (version figée dans `opencities.py`), 27/1
 
 **T690 (27/12/2026).** « Grand Séquoia » changé en « Séquoia & Cie » (même tournure que la marque) ; nom nouveau, non cherché. Deux recherches web groupées, aucun commerce trouvé à ces noms (preuve faible : une recherche pour six noms) : Rolvix, Gucielli, Chanterel, Diaurel, Mikadori, Brelouet ; Blanchebrise, Jasmin-Lacourt, Pomarine, Duquai, Charmoy, Courlis. Rolvix, Gucielli, Chanterel et Diaurel sont les noms de la rue Royale (`docs/lieux/commerces.md`) : un même commerce garde son nom partout. **Non cherchés** : Séquoia & Cie, Atelier Lorient, Pinson, Maison Delorme, Parfums Aubépine, Gemmes du Dix, Lucarne, Guirlande, Atelier Serrano, Goyave & Fils, Parfums Primerose, Lunetier Morand, Maison Aubry, Zibeline, Chocolaterie Aubanel, Maison Sorbier, Marnelle, Darlane, Mauvine, Chapelier & Fils, Maison Églantine, Hors Blanc, Grand Hôtel Gramont ; le registre des marques reste à voir à la main pour tous (B999).
 
-Hôtels : le grand hôtel du n° 15 (hôtel de Gramont) porte une marque : jamais son nom, un nom de métier ou inventé (« Grand Hôtel Gramont » par défaut). La Chancellerie (n° 11-13) garde sa plaque publique. Au relevé mais hors de l'aire (x < 370 ou > 530) : devantures ordinaires, sans nom.
+**T693 (27/12/2026).** Quatre noms changés à la relecture, un vrai commerce ou un vrai hôtel portant l'ancien : « Grand Hôtel Gramont » → Grand Hôtel Vauclerc (enseigne, table), « Maison Delorme » → Maison Ormeval, « Lunetier Morand » → Lunetier Brumaire, « Maison Sorbier » → Maison Alisier. L'hôtel de Gramont, nom historique de l'édifice du n° 15, garde son nom là où il désigne le bâtiment. Les 31 autres noms de la table : cherchés un par un sur le web le 27/12/2026 par la relecture, aucun commerce trouvé à ces noms ; registre des marques (INPI) non consulté. Les quatre noms neufs : voir `docs/lieux/vendome.md`, T693.
+
+Hôtels : le grand hôtel du n° 15 (hôtel de Gramont) porte une marque : jamais son nom, un nom de métier ou inventé (« Grand Hôtel Vauclerc » depuis T693). La Chancellerie (n° 11-13) garde sa plaque publique. Au relevé mais hors de l'aire (x < 370 ou > 530) : devantures ordinaires, sans nom.
 
 | x, y | métier | nom réel | nom du jeu | teintes | enseigne | vitrine | rang | prof. |
 |---|---|---|---|---|---|---|---|---|
@@ -24,7 +26,7 @@ Hôtels : le grand hôtel du n° 15 (hôtel de Gramont) porte une marque : jamai
 | 519, 519 | montres | Blancpain | Blanchebrise | blanc, argent | minuscules fines | montres | M | 0.6 |
 | 523, 489 | joaillerie | Chanel Joaillerie | Chanterel | noir, blanc | capitales grasses noires | décor blanc, bagues | P | 1.3 |
 | 520, 478 | joaillerie | Piaget | Pinson | bleu roi, or | capitales or | montres | M | 0.9 |
-| 531, 469 | joaillerie ancienne | Martin Du Daffoy | Maison Delorme | vert bouteille | lettres à empattements | bijoux anciens | M | 0.6 |
+| 531, 469 | joaillerie ancienne | Martin Du Daffoy | Maison Ormeval | vert bouteille | lettres à empattements | bijoux anciens | M | 0.6 |
 | 533, 476 | parfums | Hayari Parfums | Parfums Aubépine | rose poudré | capitales fines | flacons | M | 0.6 |
 | 515, 432 | joaillerie | Chaumet | Chaumerie | bleu nuit, or | capitales or | diadèmes | P | 1.3 |
 | 515, 411 | joaillerie | KARAT Diamant Gems | Gemmes du Dix | noir, argent | capitales argent | pierres | M | 0.6 |
@@ -42,12 +44,12 @@ Hôtels : le grand hôtel du n° 15 (hôtel de Gramont) porte une marque : jamai
 | 424, 364 | joaillerie | Chopard | Chopinet | blanc, or | capitales or | montres et parures | P | 0.9 |
 | 412, 344 | joaillerie | Graff (237 rue Saint-Honoré) | Gravelin | noir, blanc | capitales blanches | bustes | M | 0.6 |
 | 448, 329 | mode | Gucci | Gucielli | pierre claire, bronze | petites capitales bronze, stores blancs | mannequins | P | 1.3 |
-| 410, 276 | opticien | E B Meyrowitz | Lunetier Morand | acajou | lettres peintes or | lunettes | M | 0.6 |
+| 410, 276 | opticien | E B Meyrowitz | Lunetier Brumaire | acajou | lettres peintes or | lunettes | M | 0.6 |
 | 473, 334 | maroquinerie | Goyard (233) | Goyave & Fils | vert sombre | capitales | malles | M | 0.6 |
 | 479, 333 | joaillerie | Miller | Maison Aubry | noir | lettres fines | bagues | O | 0.6 |
 | 484, 332 | chaussures | Giuseppe Zanotti | Zibeline | noir, or | capitales or | escarpins | M | 0.6 |
 | 492, 311 | chocolat | Jean-Paul Hévin | Chocolaterie Aubanel | brun, crème | script | boîtes et tablettes | M | 0.9 |
-| 492, 330 | joaillerie | Lydia Courteille | Maison Sorbier | violet sombre | lettres ornées | bijoux fantaisie | M | 0.6 |
+| 492, 330 | joaillerie | Lydia Courteille | Maison Alisier | violet sombre | lettres ornées | bijoux fantaisie | M | 0.6 |
 | 501, 329 | mode | Marni | Marnelle | blanc | capitales grasses | mannequins colorés | O | 0.6 |
 | 524, 325 | mode | Gérard Darel | Darlane | beige | capitales fines | mannequins | O | 0.6 |
 | 524, 345 | mode | Maje | Mauvine | blanc, noir | minuscules | mannequins | O | 0.6 |

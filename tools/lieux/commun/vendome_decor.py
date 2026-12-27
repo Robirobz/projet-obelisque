@@ -45,11 +45,11 @@ BOUTIQUES = [
     B(489, 352, 'Goyave & Fils', 'maroquinerie', 'M', (26, 56, 40), (222, 190, 80), 'grasses'), B(497, 350, 'Parfums Primerose', 'parfums', 'M', BLANC, NOIR),
     B(505, 349, 'pomarine', 'joaillerie', 'M', (92, 40, 76), BLANC, 'minuscules'), B(424, 364, 'Chopinet', 'joaillerie claire', 'P', BLANC, (150, 118, 60), 'espacees', STORE_BLANC),
     B(412, 344, 'Gravelin', 'joaillerie', 'M', NOIR, BLANC), B(448, 329, 'Gucielli', 'mode', 'P', (214, 204, 184), (120, 92, 56), 'espacees', STORE_BLANC),
-    B(410, 276, 'Lunetier Morand', 'opticien', 'M', (92, 40, 28), OR), B(473, 334, 'Goyave & Fils', 'maroquinerie', 'M', (26, 56, 40), (222, 190, 80), 'grasses'),
+    B(410, 276, 'Lunetier Brumaire', 'opticien', 'M', (92, 40, 28), OR), B(473, 334, 'Goyave & Fils', 'maroquinerie', 'M', (26, 56, 40), (222, 190, 80), 'grasses'),
     B(484, 332, 'Zibeline', 'chaussures', 'M', NOIR, OR), B(492, 311, 'Chocolaterie Aubanel', 'chocolat', 'M', (74, 48, 32), CREME, 'penchees'),
-    B(492, 330, 'Maison Sorbier', 'joaillerie', 'M', (56, 30, 70), (220, 210, 226)),
+    B(492, 330, 'Maison Alisier', 'joaillerie', 'M', (56, 30, 70), (220, 210, 226)),
 ]
-HOTEL = dict(nom='Grand Hôtel Gramont', fond=(40, 38, 40), lettres=OR, genre='espacees')
+HOTEL = dict(nom='Grand Hôtel Vauclerc', fond=(40, 38, 40), lettres=OR, genre='espacees')
 CHANCELLERIE = dict(nom='Chancellerie', fond=(28, 30, 36), lettres=OR, genre='espacees')    # plaque publique : le nom du métier, sans rien d'autre
 CASE = {}                                                                          # nom → (u, z) de son enseigne dans l'atlas : celles qui ont une arcade seulement
 PLACES = [(11.6 + (k % 2) * 5.7, 2.55 + (k // 2) * 0.7) for k in range(26)] + [(0.05 + (k % 4) * 5.72, 22.58 + (k // 4) * 0.7) for k in range(8)]

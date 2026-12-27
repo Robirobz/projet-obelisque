@@ -124,7 +124,7 @@ def monument(B, O, rotonde, ro):
 
 
 def _ordonne(B, g, cle='boites'):
-    o = B.st.get('ordonnance'); x, y = B.rl.jeu((g[0] + g[2]) / 2, (g[1] + g[3]) / 2); return bool(o) and any(a < x < c and b < y < e for a, b, c, e in o.get(cle, o['boites']))
+    o = B.st.get('ordonnance'); x, y = B.rl.jeu((g[0] + g[2]) / 2, (g[1] + g[3]) / 2); return bool(o) and any(a < x < c and b < y < e for a, b, c, e in o.get(cle, o.get('boites', ())))
 
 
 def ordonner(B, g, m):

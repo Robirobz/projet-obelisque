@@ -63,19 +63,17 @@
       "nom": "Hôtel de France et de Choiseul",
       "x": 385,
       "y": 323,
-      "rang": 1,
-      "etat": "fait",
+      "rang": 3,
+      "etat": "pas visible",
       "traits": [
-        "deux niveaux sous pilastres géants",
-        "rez-de-chaussée à arcades",
-        "comble d'ardoise à lucarnes"
+        "immeuble classé (étiquette du relevé)",
+        "façade sur la rue Saint-Honoré, hors de l'aire",
+        "aucune pièce à lui dans le paquet"
       ],
       "sources": [
-        "docs/details-vendome.md",
-        "OpenStreetMap (étiquettes du relevé)",
-        "Panoramax, immergis, 06/2024 et 11/2024"
+        "OpenStreetMap (étiquettes du relevé)"
       ],
-      "piece": "tools/lieux/commun/vendome.py Ordonnance"
+      "raison": "x 385, à 36 m à l'ouest du bord de l'aire (rue de Castiglione), comme son voisin (328 ; 349) ; lecture à plat du plan. Marqué « fait » par erreur en T692 : rien de lui n'est dessiné (T693)"
     },
     {
       "osm": "w148573267",
