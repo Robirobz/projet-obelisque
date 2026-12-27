@@ -2,7 +2,8 @@
 pièces de l'atlas des façades (`facade_gare.Dessin` : pierre appareillée, refends, croisées à petits bois, porte-fenêtre à imposte,
 pilastre cannelé, denticules, balustres, zinc), sans texture ni matière de plus. Sur un front proche du joueur, la porte-fenêtre du
 rez-de-chaussée est percée (renfoncement de `CREUX`, tableaux de pierre) et les pilastres saillent ; toute autre baie est la pièce de
-l'atlas posée 5 cm devant le mur, deux triangles : le budget de triangles du lieu ne paie pas plus (`docs/lieux/etoile.md`)."""
+l'atlas posée 5 cm devant le mur : le budget de triangles du lieu ne paie pas plus (`docs/lieux/etoile.md`). T632 : le mur des étages
+ne s'ouvre jamais, la porte-fenêtre est une croisée sombre sous l'imposte, la face de la corniche est en pierre de l'atlas."""
 import math
 
 import facade_gare as FG

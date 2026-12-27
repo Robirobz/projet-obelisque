@@ -1,5 +1,5 @@
 // T632 : les hôtels des Maréchaux de l'Étoile ne montrent que pierre, croisées et vitres sombres ; leur haie est un feuillage.
-// Rejoué sur le paquet v4 (27 déc.) : les essais 1, 2 et 4 échouent (228 rayons sur 852 passent le mur sans rien toucher ; 426 triangles
+// Rejoué sur le paquet v4 (27 déc.) : les essais 1, 2 et 4 échouent (396 rayons sur 852 passent le mur sans rien toucher ; 426 triangles
 // de la pièce aux carreaux brillants ; aucune haie dans les feuillages). L'essai 3 passe aussi sur la v4 : rien n'y manquait à tort.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';

@@ -17,6 +17,7 @@
    ]
   },
   "style": {
+   "sel": 2,
    "genre": "boulevard",
    "repere": [
     -1890.0,
@@ -752,5 +753,5 @@
    ]
   }
  },
- "sha256": "1841fb37547e932efda76306b4f624ec9e37a4e315bb8dff536cbfe6d6b38086"
+ "sha256": "1d7b25b22329021169631ce9b21b5590118652672e08c40eb01a154b7fd0533b"
 }
