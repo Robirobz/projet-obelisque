@@ -251,6 +251,17 @@ class Brouillon:
             ici = [(sa, sb) for sa, sb, q in M if q in self.recents]              # T651 : immeuble récent, dessin 3 (facade_recente.py)
             return [(*v[:3], 3) if any(a - 0.05 <= (v[0] + v[1]) / 2 <= b + 0.05 for a, b in ici) else v for v in m] if ici else m
         N = {i: maisons_de(i) for i, g in enumerate(G) if i not in self.fronts and g[6] == 'N' and not au_voisin(g)}
+        if self.st.get('voisines_distinctes') == 'fronts':
+            # B980 : d'un front au suivant aussi. La boucle de `maisons_de` ne compare que les maisons d'un même front ; deux fronts qui se touchent du même côté de la rue pouvaient montrer deux fois le même dessin
+            bouts = [(i, b, G[i][2 * b:2 * b + 2]) for i in sorted(N) if N[i] for b in (0, 1)]
+            def touchent(i, k, avant):
+                """Dessins des maisons qui touchent la maison `k` du front `i` : au bout d'un autre front (d'un front de rang plus petit si `avant`), puis dans le sien."""
+                r = [N[j][-b][3] for c in {0 if k == 0 else None, 1 if k == len(N[i]) - 1 else None} - {None} for j, b, pt in bouts if j != i and (j < i or not avant) and math.dist(pt, G[i][2 * c:2 * c + 2]) < 1.0 and G[i][4] * G[j][4] + G[i][5] * G[j][5] > 0.5]
+                return r if avant else r + [N[i][q][3] for q in (k - 1, k + 1) if 0 <= q < len(N[i])]
+            for i in sorted(N):
+                for k in sorted({0, len(N[i]) - 1}) if N[i] else ():
+                    libres = [d for d in range(3) if d not in touchent(i, k, False)]
+                    if N[i][k][3] < 3 and N[i][k][3] in touchent(i, k, True) and libres: N[i][k] = (*N[i][k][:3], libres[0])
         def onglet(i, bout):
             """T442 : là où deux façades de même hauteur se touchent à un angle saillant, leurs combles se rejoignent sur la bissectrice, sans pignon."""
             g = G[i]; pt = g[2 * bout:2 * bout + 2]

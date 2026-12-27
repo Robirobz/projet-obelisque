@@ -7640,3 +7640,8 @@ Détail et mesures : `docs/lieux/fayette.md`. B943 : la cause est dans `Plan.ran
 ## T654, étape 3 : `maubeuge2`, façades, commerces, square de Maubeuge (27 déc.)
 
 Détail et mesures : `docs/lieux/maubeuge2.md`, étape 3. Paquet v3 : 48 devantures de la fiche (`style.boutiques`), `variantes`, `rdc_sobre`, `recents` ; `tools/lieux/commun/impasse.py` (`style.chaines`, pièce `impasse`) ; essai `client/test/t654-commerces.test.mjs` (6 cas sur 7 rouges sur v2). 1 110 172 puis 1 525 492 octets, 23 716 puis 42 117 triangles au pire, 22 puis 26 appels, 16,7 puis 20,0 Mio : au-delà de la part de l'étape pour les octets et les triangles (B981). Noms : 25 cherchés, aucun homonyme (`docs/lieux/commerces.md`).
+
+## B980 — vitrines des métiers de quartier, `maubeuge2` v4 (27 déc.)
+
+Détail et mesures : `docs/lieux/maubeuge2.md`, section B980. `pieces_vitrine.py` : 21 objets, 3 fonds (`f-vert`, `f-cave`, `f-laverie`), 13 métiers, genre `bouteilles` d'`etagere` ; `enseignes_rue.py` : « à » ; `brouillon.py` : `voisines_distinctes` "fronts" (maisons au bout de deux fronts qui se touchent, écart de moins de 1 m, normales à plus de 0,5). `maubeuge2` : 18 métiers changés, 1 525 492 → 1 533 200 octets, 40 497 → 40 343 triangles, 26 appels, textures 20,0 → 20,3 Mo. `peletier` rebâti identique à l'octet. Clefs à changer dans les autres lieux : `docs/lieux/maubeuge.md`, « Restes » (B980 ; B984, B985 ouverts). Essai `t654-vitrines.test.mjs`. Aucune suite de rendu ; trois sondes `lieu.mjs --vue`.
+

@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 3,
+  "version": 4,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -568,7 +568,7 @@
      ]
     },
     "m2-croisette": {
-     "metier": "bazar",
+     "metier": "epicerie",
      "rang": "P",
      "c": [
       26,
@@ -589,7 +589,11 @@
      "graisse": 0.2
     },
     "m2-dentaire": {
-     "metier": "banque",
+     "metier": "agence",
+     "pieces": [
+      "bureau"
+     ],
+     "vitrine": "f-sable",
      "rang": "T",
      "c": [
       232,
@@ -604,7 +608,7 @@
      ]
     },
     "m2-caillou": {
-     "metier": "meubles",
+     "metier": "billard",
      "rang": "E",
      "c": [
       70,
@@ -617,7 +621,8 @@
       196,
       120
      ],
-     "genre": "plume"
+     "genre": "plume",
+     "porte": 0.0
     },
     "m2-fennec": {
      "metier": "tables",
@@ -653,7 +658,7 @@
      "drapeau": "dr-lune"
     },
     "m2-mimosa": {
-     "metier": "bazar",
+     "metier": "fleurs",
      "rang": "E",
      "c": [
       44,
@@ -727,6 +732,10 @@
     },
     "m2-osteria": {
      "metier": "cafe",
+     "pieces": [
+      "comptoir",
+      "tonneau"
+     ],
      "rang": "P",
      "c": [
       58,
@@ -742,7 +751,7 @@
      "genre": "plume"
     },
     "m2-truelle": {
-     "metier": "couteaux",
+     "metier": "outils",
      "rang": "E",
      "c": [
       30,
@@ -758,7 +767,7 @@
      "graisse": 0.2
     },
     "m2-hibou": {
-     "metier": "image",
+     "metier": "agence",
      "rang": "T",
      "c": [
       120,
@@ -789,7 +798,7 @@
      "genre": "plume"
     },
     "m2-nacelle": {
-     "metier": "banque",
+     "metier": "emploi",
      "rang": "T",
      "c": [
       232,
@@ -820,7 +829,8 @@
      "genre": "main"
     },
     "m2-interim": {
-     "metier": "banque",
+     "metier": "emploi",
+     "rang0": 1,
      "rang": "T",
      "c": [
       40,
@@ -866,7 +876,10 @@
      ]
     },
     "m2-chauffe": {
-     "metier": "bain",
+     "metier": "outils",
+     "pieces": [
+      "outils"
+     ],
      "rang": "E",
      "c": [
       22,
@@ -934,7 +947,7 @@
      ]
     },
     "m2-serrurerie": {
-     "metier": "couteaux",
+     "metier": "cles",
      "rang": "T",
      "c": [
       110,
@@ -986,7 +999,12 @@
      ]
     },
     "m2-auguste": {
-     "metier": "image",
+     "metier": "agence",
+     "pieces": [
+      "annonces1",
+      "bureau"
+     ],
+     "vitrine": "f-sable",
      "rang": "E",
      "c": [
       22,
@@ -1049,7 +1067,8 @@
      ]
     },
     "m2-parapluie": {
-     "metier": "banque",
+     "metier": "agence",
+     "rang0": 1,
      "rang": "E",
      "c": [
       120,
@@ -1069,7 +1088,11 @@
      ]
     },
     "m2-gantelet": {
-     "metier": "banque",
+     "metier": "agence",
+     "pieces": [
+      "annonces2",
+      "bureau"
+     ],
      "rang": "T",
      "c": [
       26,
@@ -1105,7 +1128,8 @@
      ]
     },
     "m2-parisette": {
-     "metier": "bazar",
+     "metier": "epicerie",
+     "rang0": 1,
      "rang": "P",
      "c": [
       24,
@@ -1126,7 +1150,7 @@
      "graisse": 0.2
     },
     "m2-emploi": {
-     "metier": "banque",
+     "metier": "emploi",
      "rang": "T",
      "c": [
       60,
@@ -1141,7 +1165,7 @@
      ]
     },
     "m2-guidon": {
-     "metier": "meubles",
+     "metier": "motos",
      "rang": "T",
      "c": [
       30,
@@ -1153,10 +1177,11 @@
       240,
       120,
       30
-     ]
+     ],
+     "porte": 0.0
     },
     "m2-recoltes": {
-     "metier": "bazar",
+     "metier": "primeur",
      "rang": "E",
      "c": [
       64,
@@ -1578,7 +1603,7 @@
      "m2-chou"
     ]
    ],
-   "voisines_distinctes": true,
+   "voisines_distinctes": "fronts",
    "variantes": true,
    "rdc_sobre": true,
    "terrasses": 0,
@@ -1684,5 +1709,5 @@
    "sel": 3
   }
  },
- "sha256": "0d092cece369aa6c50255e77959b72d9e45955cee9107ac7df110034a4c2e973"
+ "sha256": "fe0dd62e30e6ab0863aec6f4d1a83ba530dabcbec4147a3a7710ef70a39a8aa1"
 }
