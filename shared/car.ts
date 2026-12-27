@@ -5,7 +5,7 @@ const VERS = { x: 0, y: 0 };
 import { spareHidden } from './proto';
 import { boxU, boxV, KNOCK_SPEED, PROP_DRAG, propNearest, staticGap, staticZ, STATICS, turnX, turnY, WORLD, type Prop, type SolidShape, type StaticShape } from './world';
 import { G } from './looping';
-import { estPente, gradientPente, pasRelief, survole, type Gradient, type Relief } from './pentes';
+import { estPente, gradientPente, pasRelief, rebondir, volAuDessus, type Gradient, type Relief } from './pentes';
 
 export interface CarConfig {
   maxSpeed: number;        // m/s
@@ -58,6 +58,7 @@ export interface CarState {
   fin?: boolean;                     // moto : étroite, d'où des cercles de collision plus petits (rayonV, ecartV)
   ax?: number; ay?: number;          // position avant le dernier stepCar : chemin essayé contre le mobilier (carVsProps)
   z?: number;                        // hauteur (looping, pente, envol), tenue par le jeu : enHauteur
+  vol?: boolean;                     // en l'air au-dessus d'une pente : seul cas où elle passe par-dessus des obstacles bas (T670)
 }
 
 export interface CarInput { steer: number; throttle: number; brake: number; handbrake: boolean }
@@ -230,11 +231,11 @@ function collideCircleShape(s: CarState, c: CarConfig, px: number, py: number, s
 const fin = (sh: StaticShape) => (sh.kind === 'circle' ? sh.r : Math.min(sh.hw, sh.hh)) <= 0.35;
 
 /** Ce que la voiture ne touche pas : les grilles des piétons, le pied d'une pente (elle y monte, T594), et en vol ce qui est plus bas qu'elle. */
-const passe = (s: CarState, sh: StaticShape): boolean => sh.horsVoitures === true || estPente(sh.tag) || survole(s.z, (sh as Partial<SolidShape>).z ?? staticZ(sh));
+const passe = (s: CarState, sh: StaticShape): boolean => sh.horsVoitures === true || estPente(sh.tag) || s.vol === true && volAuDessus(s.z, (sh as Partial<SolidShape>).z ?? staticZ(sh));
 
 /** T594 : en vol, ni moteur ni volant : elle poursuit sur son élan, arrêtée par ce qui monte jusqu'à elle et par les bords du monde. */
 export function planer(s: CarState, c: CarConfig, dt: number): void {
-  s.hit = 0; s.steer = 0; s.ax = s.x; s.ay = s.y;
+  s.hit = 0; s.steer = 0; s.ax = s.x; s.ay = s.y; s.vol = true;
   avance(s, c, dt);
   s.vf = s.vx * det.cos(s.h) + s.vy * det.sin(s.h); s.slip = 0;
 }
@@ -252,21 +253,15 @@ export function freinePente(s: CarState, dt: number): void {
 export function reliefAuto(s: CarState, r: Relief, x0: number, y0: number, menee: boolean, dt: number): boolean {
   const volait = r.air;
   pasRelief(r, s, x0, y0, true, dt);
-  s.z = r.z;
+  s.z = r.z; s.vol = r.air;
   const pose = volait && !r.air;
-  if (pose) reposer(s);
+  // retombée dans un solide (un bassin) : elle rebondit jusqu'à la place libre
+  if (pose && rebondir(r, s, enfonce(s, s.x, s.y, s.h) <= RENTRE, (x, y) => enfonce(s, x, y, s.h) <= COINCE)) s.vol = true;
   if (!r.air && menee && r.z > 0.3) freinePente(s, dt);
   return pose;
 }
-/** Retombée dans un solide (un bassin, un mur) : reposée à la place libre la plus proche. Vrai si elle a été déplacée. */
-export function reposer(s: CarState): boolean {
-  if (enfonce(s, s.x, s.y, s.h) <= COINCE) return false;
-  for (let d = 0.5; d <= 30; d += 0.5) for (let k = 0; k < 24; k++) {
-    const x = s.x + det.cos(k * Math.PI / 12) * d, y = s.y + det.sin(k * Math.PI / 12) * d;
-    if (enfonce(s, x, y, s.h) <= COINCE) { s.x = x; s.y = y; s.vx *= 0.3; s.vy *= 0.3; return true; }
-  }
-  return false;
-}
+/** Enfoncement (m) qu'une retombée résout par les poussées ordinaires, sans rebond. */
+const RENTRE = 0.25;
 
 /** liste : les seuls objets fixes à essayer (null : tous). */
 function collide(s: CarState, c: CarConfig, liste: readonly number[] | null = null): void {

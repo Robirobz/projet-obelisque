@@ -497,6 +497,12 @@ export function buildPeople(scene: THREE.Scene, n: number, crowdCap = 0): People
   // Rayon approximatif du corps autour de chaque os, pour poser au sol une personne allongée
   const RAD = META.bones.map(nm => /pelvis|spine/.test(nm) ? 0.09 : /head/.test(nm) ? 0.1 : /neck|clav|thigh/.test(nm) ? 0.07 : 0.045);
   const Q = Array.from({ length: NB }, () => new THREE.Quaternion()), P = Array.from({ length: NB }, () => new THREE.Vector3());
+  // le corps à terre pivote avec la surface, à la mesure de sa chute
+  const axe = new THREE.Vector3(), rotation = new THREE.Matrix4();
+  const coucher = (m: THREE.Matrix4, g: { gx: number; gy: number }, part: number) => {
+    const pente = Math.sqrt(g.gx * g.gx + g.gy * g.gy);
+    if (pente > 0) m.premultiply(rotation.makeRotationAxis(axe.set(g.gy, 0, g.gx).divideScalar(pente), Math.atan(pente) * Math.min(1, part)));
+  };
   const e = new THREE.Euler(), v = new THREE.Vector3(), M = new THREE.Matrix4(), Rm = new THREE.Matrix4(), T = new THREE.Matrix4(), c = new THREE.Color(), ONE = new THREE.Vector3(1, 1, 1);
   const mix = creerMelange(), acc = mix.acc, o4 = NB * 4;
 
@@ -543,6 +549,7 @@ export function buildPeople(scene: THREE.Scene, n: number, crowdCap = 0): People
       capR[i] = rh;
       if (dw > 0) { rx += (q.ax! - rx) * dw; ry += (q.ay! - ry) * dw; rh += Math.atan2(Math.sin(q.ah! - rh), Math.cos(q.ah! - rh)) * dw; }
       Rm.makeRotationY(rh); if (lean !== 0 || pitch !== 0) Rm.multiply(T.makeRotationFromEuler(e.set(-lean * (1 - 0.5 * rk), 0, -pitch, 'YXZ'))); if (tenRang[i] >= 0 && eff[i] >= PROFILE_COUNT) Rm.scale(V3.set(ten[i * 12 + 11], ten[i * 12 + 10], ten[i * 12 + 11]));
+      if (q.incline && cx.fall > 0) coucher(Rm, q.incline, cx.fall);
       Rm.setPosition(rx, (q.lift ?? 0) * (cx.tombe === 1 ? FALL_LIFT : 1) + g0, -ry);
       if (q.wagon) { Rm.copy(q.wagon); if (tenRang[i] >= 0 && eff[i] >= PROFILE_COUNT) Rm.scale(V3.set(ten[i * 12 + 11], ten[i * 12 + 10], ten[i * 12 + 11])); }   // assis dans un manège, tête en bas s'il le faut
       const ab = absents[i]; if (ab) { ab.R = R; ab.C = cx.C; ab.M.copy(Rm); for (let b = 0; b < NB; b++) { ab.Q[b].copy(Q[b]); ab.P[b].copy(P[b]); } }
