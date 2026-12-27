@@ -133,8 +133,9 @@ if (scene.isScene) { reunirTaches(scene); trierPorteurs(scene); suivreInstances(
 const bequille = (g: number) => (g === G_MOTO ? -0.17 : g === G_SCOOTER ? 0 : GENRES[g].penche > 0 ? BEQUILLE : 0);
 // un scooter ou une moto de la place garde son dessin de deux-roues garé ; celui d'un autre joueur que je n'ai pas sous la main est une moto-cross
 function poserTrott(genre: number, k: number, x: number, y: number, h: number, roulis: number): void {
+  // un scooter ou une moto de la place se dessine avec les siens ; ceux des zones, et ceux qu'on ne sait pas nommer, ici
   if (genre < G_SCOOTER) trottVues.poser(genre, Math.max(0, k), x, y, h, roulis);
-  else if (k < 0) trottVues.poser(G_CROSS, 0, x, y, h, roulis);
+  else if (k < DEBUT_RUE) trottVues.poser(genre === G_SCOOTER ? G_SCOOTER : G_CROSS, Math.max(0, k), x, y, h, roulis);
   else { world.deuxRoue(k - DEBUT_RUE, x, y, h, roulis); trottVues.tache(x, y, h); }
 }
 const rouleurs = new Set<number>();

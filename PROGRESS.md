@@ -7341,7 +7341,7 @@ Décisions, coûts et limites : `docs/lieux/havre.md`, T557. Paquet `havre` v9, 
 - Données : `vie.velos` `[x, y, cap]` dans le paquet, repris par `lieu.py` dans `shared/lieux/`, posés par `makeVelos` ; trois par rangée d'arceaux sur la place. Règles et limites : `docs/domaines/jeu.md`, « Street bikes ».
 - Paquets reconstruits depuis `origin/main`, avec le relevé du jour (avant la fusion, tronchet, havre, augustin et champs se reconstruisaient à l'octet près) : augustin v6, champs v2, haussmann v11, havre v9, madeleine v2, tronchet v13 (puis fusion de la PR #259, qui coupe la rue Royale en deux lieux : les trois vélos sont à la Madeleine et le paquet royale v24 se reconstruit à l’octet près). Seuls changent les vélos et leurs solides (rue Royale : six boîtes d'arceau au lieu d'une de 2 × 6 m).
 - Un paquet lit celui de son parent et de ses enfants : après un numéro monté, copier l'ancien fichier sous le nouveau nom, construire jusqu'à ce que les empreintes ne bougent plus (havre a demandé un deuxième tour).
-- Exception `camera-masse` de la rue Royale : 24,2 à 24,3 pour mille (16 poses de plus entre les arceaux, mesuré avec et sans).
+- Exception `camera-masse` : c'est celle de la Madeleine (depuis la coupe de la rue Royale en deux lieux), de 34,7 à 34,8 pour mille avec les arceaux.
 - Mesures (sonde SwiftShader, vrais touchers MONTER et DESCENDRE rue Royale et sur la place, aucune erreur de page) : page 4 218 168 à 4 218 994 o ; devant les arceaux rue Royale 36 à 37 appels et 54 327 à 59 301 triangles, sur la place 73 à 74 appels et 107 219 à 111 893.
 - Pas faits : tests de rendu, temps d'image, iPhone, multijoueur en navigateur (la reconnaissance par genre et place n'a pas changé).
 ## T558 — édifices notables vus de la place : Orsay, ambassade des États-Unis, dôme des Invalides (26 déc.)
@@ -7384,6 +7384,12 @@ Paquets `carree`, `louvre`, `carrousel` en v4. Au pire, avant puis après : `car
 - **Non corrigé : l'arbre (990 ; -60).** C'est l'ouverture commune à tout le jeu (`devant.ts`) : elle troue le tronc entre la caméra et le joueur, pas la couronne. Déplacer cet arbre n'aurait rien réglé pour les autres (B874).
 - Les nouveaux essais de `louvre.test.mjs` et de `siege.test.ts` ont été vus en échec sur l'ancien paquet et l'ancien `siege.ts`.
 
+### T563, suite de la relecture (27 déc.)
+
+- Multijoueur, sans changer le protocole : le vélo d'un lieu fermé ici est reconnu quand même (la recherche prend les absents) ; à défaut on en emprunte un à la pose (`emprunter`). `rendre` met un engin posé sur un sol fermé en absent (avant : rond solide invisible possible).
+- `veillerZone` : un engin absent attend là où il est ; il rentre quand le joueur est à plus de 105 m de sa place.
+- Trois scooters de la Madeleine : sortis du paquet (maillage et boîte), listés dans `vie.scooters`, dessinés par `trottinettes.ts`. `madeleine` reconstruit à l'identique avant changement, `havre` aussi.
+- Havre : l'arceau (-249,5 ; 1104,6) n'a pas de place à mi-chemin du suivant ; vélo non remis, l'outil le dit.
 ## T568 : « L'Arbre des voyelles », l'arbre de bronze couché des Tuileries (26 déc., builder-visual, branche `t568-arbre`)
 
 Paquet `tuileries` v21 ; décision, sources, mesures et limites : `docs/lieux/tuileries.md`, T568.
