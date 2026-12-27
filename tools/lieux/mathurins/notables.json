@@ -1,0 +1,76 @@
+{
+ "//": "Tenu à la main (docs/lieux/notables.md)",
+ "liste": [
+  {
+   "osm": "r1108009",
+   "nom": "Hôtel de Beauharnais",
+   "x": -48,
+   "y": 965,
+   "rang": 2,
+   "etat": "pas visible",
+   "traits": [],
+   "sources": [],
+   "raison": "à 34 m au nord de l’axe, derrière les immeubles de la rive nord (s = 24 m)"
+  },
+  {
+   "osm": "n1223611307",
+   "nom": "Théâtre des Mathurins",
+   "x": -83,
+   "y": 927,
+   "rang": 2,
+   "etat": "à faire",
+   "traits": [
+    "façade moderne de Siclis (1923) plaquée sur les trois premiers niveaux d'un immeuble du XIXe siècle",
+    "au-dessus, l'immeuble garde ses bow-windows",
+    "entrée de théâtre avec son nom sur la façade (forme de l'auvent non vérifiée)"
+   ],
+   "sources": [
+    "https://pop.culture.gouv.fr/notice/merimee/PA00132987",
+    "docs/details-mathurins.md"
+   ],
+   "tache": "T588",
+   "cout": "atlas et une façade propre"
+  },
+  {
+   "osm": "n997492047",
+   "nom": "Théâtre Michel",
+   "x": -94,
+   "y": 923,
+   "rang": 2,
+   "etat": "à faire",
+   "traits": [
+    "façade d'hôtel particulier d'esprit Napoléon III (Bertin, 1906-1908)",
+    "entrée sous un fronton sobre à l'antique",
+    "face au théâtre de gauche de la même rive, plus petite ; auvent non vérifié"
+   ],
+   "sources": [
+    "https://bonplanaparis.com/Lieu/detail/theatre-michel/186",
+    "docs/details-mathurins.md"
+   ],
+   "tache": "T588",
+   "cout": "atlas et une façade propre"
+  },
+  {
+   "osm": "n2459809107",
+   "nom": "Hôtel de l’angle Greffulhe",
+   "x": -100,
+   "y": 900,
+   "rang": 3,
+   "etat": "rien de particulier",
+   "traits": [],
+   "sources": [],
+   "raison": "hôtel de voyageurs dans un immeuble ordinaire ; son enseigne relève d’enseignes.md"
+  },
+  {
+   "osm": "w67559032",
+   "nom": "Hôtel du bout de la rue",
+   "x": -188,
+   "y": 861,
+   "rang": 3,
+   "etat": "rien de particulier",
+   "traits": [],
+   "sources": [],
+   "raison": "hôtel de voyageurs dans un immeuble ordinaire ; son enseigne relève d’enseignes.md"
+  }
+ ]
+}
