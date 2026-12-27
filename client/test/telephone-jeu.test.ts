@@ -14,7 +14,6 @@ vi.mock('../src/jeu/calins', () => ({ PEDK: (i: number) => 1000 + i, posing: new
 vi.mock('../src/jeu/coups', () => ({ angry: (m: { fache: boolean }) => m.fache }));
 vi.mock('../src/jeu/explosions', () => ({ horsService: () => false }));
 vi.mock('../src/jeu/looping', () => ({ enLAir: () => false }));
-vi.mock('../src/jeu/relief', () => ({ enVol: () => false, maPente: () => 0, solDe: () => 0 }));
 vi.mock('../src/jeu/reseau', () => ({ remotes: new Map() }));
 vi.mock('../src/net', () => ({ net: { online: false, id: 'moi' }, sendGrimpe: () => {} }));
 vi.mock('../src/jeu/etat', () => ({ nowMs: 0 }));

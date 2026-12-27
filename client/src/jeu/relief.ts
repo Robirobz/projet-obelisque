@@ -8,7 +8,6 @@ import { thud } from '../audio';
 import { cars, DT, fx, meBody, walker } from './monde';
 import { carOf } from '../tuning';
 import { setShake, shake, nowMs } from './etat';
-import { maTrott } from './trottinette';
 
 /** Part du pas à pied qui avance à plat sur une pente. */
 const PENTE_PIED = 0.65;
@@ -16,9 +15,11 @@ const PENTE_PIED = 0.65;
 const CHOC_RETOMBEE = 3;
 const pied = relief();
 let porte = false;
+/** Le relief de l'engin que je monte, donné par pas.ts : lire trottinette.ts d'ici ferait une boucle d'imports. */
+let engin: Relief | null = null;
 
 /** Suis-je en l'air au-dessus d'une pente ou d'un envol ? */
-export const enVol = (): boolean => pied.air || maTrott.rel.air;
+export const enVol = (): boolean => pied.air || !!engin?.air;
 /** Ma hauteur sur une pente ou au-dessus (m). */
 export const maPente = (): number => walker.z ?? 0;
 
@@ -28,12 +29,13 @@ function retombee(x: number, y: number, z: number, choc: number): void {
   for (let k = 0; k < 4; k++) fx.puff(x + cos(k * 1.6) * 0.9, y + sin(k * 1.6) * 0.9, nowMs, z);
 }
 
-/** Après mon pas, parti de (x0, y0). `roule` : sur un engin, qui a déjà fait son pas vertical. */
-export function pasPied(x0: number, y0: number, roule: boolean): void {
+/** Après mon pas, parti de (x0, y0). `sous` : le relief de l'engin que je monte, qui a déjà fait son pas vertical (null : à pied). */
+export function pasPied(x0: number, y0: number, sous: Relief | null): void {
+  engin = sous;
   if (meBody.fly.ph !== 0) { walker.z = 0; razRelief(pied); porte = false; return; }
-  if (roule) {
-    walker.z = maTrott.rel.z; razRelief(pied); pied.z = maTrott.rel.z;
-    retombee(walker.x, walker.y, maTrott.rel.z, maTrott.rel.choc); maTrott.rel.choc = 0;
+  if (sous) {
+    walker.z = sous.z; razRelief(pied); pied.z = sous.z;
+    retombee(walker.x, walker.y, sous.z, sous.choc); sous.choc = 0;
   } else {
     if (walker.z !== pied.z) { razRelief(pied); pied.z = walker.z ?? 0; }
     if (!pied.air && hauteurPente(x0, y0) > 0) { walker.x = x0 + (walker.x - x0) * PENTE_PIED; walker.y = y0 + (walker.y - y0) * PENTE_PIED; }
