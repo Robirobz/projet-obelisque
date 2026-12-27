@@ -279,3 +279,17 @@ The bake commands are in `CLAUDE.md` §6. `loin.mjs` always runs after `pack.py`
 - `npx vitest run test/t437-bonnets.test.ts` (no browser, committed pack): rays from the hat's axis at each level of each model: no skull, bun or afro comes out of the hat once `tasser` is applied, and f1, h3 and f3 do come out without it; height of the line on the forehead, ears and nape; players' code; hats in the scene at Christmas only; ±0.2 m around the shape switch; triangle bounds.
 - `npx vitest run test/t398.test.ts` (no browser): the lens rule (place, margin, contact, speed at 60 and 120 Hz, hair and hand with the body), hair tiles, `duvet`, shoulder stripes, dark-haired look-alikes, Christmas lamps.
 - `t432-gens.test.ts` in vitest (T432; `T432_MESURE=1` prints): one change of list each way between 2 and 8 m and none for ± 0.2 m at a threshold; the nearest person decides, one who is only in the shadow map does not count; the shadow keeps its list and gives the picture's back; distance between the two surfaces and gap at the neck against the pixel at the switch, eight models.
+
+## Personnes réelles autorisées : dérogation (proposée par Paul, 27 déc.)
+
+**Vaut seulement une fois fusionnée par le propriétaire.** `CLAUDE.md` §3 veut des personnages originaux. Seules les évocations de cette liste font exception ; tout le reste de la règle tient.
+
+| Qui | Où | Ce qui est permis |
+|---|---|---|
+| Le pilote de la moto de course | `client/src/cars-moto.ts` | numéro 20 orange, moto noire et bleue, casque, gants et jambières rouges |
+
+- **Couleurs et numéro seulement** : ni nom, ni visage, ni voix, ni logo, marque ou sponsor, ni dans le jeu, ni dans le code, les documents ou les PR.
+- **Rien qui rabaisse la personne**, ni qui laisse croire qu'elle soutient le jeu ou y participe.
+- **Une ligne de plus = l'accord du propriétaire**, donné pour cette personne-là. Personne d'autre n'est couvert.
+- **Retrait à la première demande** de la personne ou de ses représentants : la livrée de T170 (émeraude, numéro 75) revient.
+- Cet accord ne remplace pas celui de la personne, qui n'a pas été demandé : le jeu est public, c'est au propriétaire d'en juger.
