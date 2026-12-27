@@ -7517,3 +7517,12 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 - Choix, mesures et limites : `docs/lieux/champs.md` ; cotes : `docs/details-champs.md`. Paquet `champs` v6, module `petit_palais.py`.
 - Un Grand Palais d'après photos avait aussi été dessiné sur cette branche ; celui de T562, fusionné entre-temps, est gardé.
 - Trouvé en route : le mur percé du tour (`_flancs`) passait devant les ailes, en retrait de 2,7 m.
+
+## T581 : la bulle de verre et le parvis de la cour de Rome (27 déc., builder-visual, branche `claude/t581-cour-de-rome`)
+
+Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici, ce qui a coûté.
+
+- **Triangles** : le premier jet dépassait de 2 163. Percer un maillage par quatre plans entiers coupait tout le sol (+178) : `percer` ne taille que les triangles qui touchent la trémie. Le dallage coupé triangle par triangle en faisait 590, bande par bande 217.
+- **Détail à portée** : seules les copies (`inst`) sortent du compte au pire endroit ; la `portee` d'un maillage est comptée quand même par `lieu.mjs`.
+- **Ton cuit face par face** : l'ombre de la gare découpait le cercle clair en morceaux bleus et beiges ; il a un ton fixe.
+- **Rebâtir** : le relevé demande api.openstreetmap.org et opendata.paris.fr ; un environnement à réseau limité doit les autoriser.
