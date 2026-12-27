@@ -153,7 +153,7 @@ RUE = {
 # T622 : rue d'Amsterdam (docs/lieux/commerces.md, « amsterdam ») : noms du jeu seulement
 RUE.update({
     'am-neustrie': E('GRAND HÔTEL DE NEUSTRIE', (104, 34, 40), (240, 234, 216), 'baton', 0.2, 0.2),
-    'am-poste': E('LA POSTE', (238, 198, 44), (30, 52, 110), 'baton', 0.2, 0.2),
+    'am-courrier': E('LA POSTILLE', (230, 206, 110), (52, 66, 104), 'baton', 0.2, 0.2),
     'am-joujou': E('ROI JOUJOU', (196, 40, 44), (250, 214, 60), 'baton', 0.2, 0.2),
     'am-burelio': E('burelio', (72, 76, 80), (244, 242, 236), 'baton', 0.2, 0.2),
     'am-grignoter': E('PRÊT À GRIGNOTER', (120, 24, 40), (244, 238, 226), 'baton', 0.2, 0.2),

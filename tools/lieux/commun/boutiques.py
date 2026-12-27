@@ -61,7 +61,7 @@ BOUTIQUES = {
 # T622 : rue d'Amsterdam, dans l'ordre du relevé (docs/lieux/commerces.md, « amsterdam »)
 BOUTIQUES.update({
     'am-neustrie': B('hotel', 'T', (104, 34, 40), 'am-neustrie', store=(104, 34, 40)),
-    'am-poste': B('banque', 'T', (238, 198, 44), 'am-poste', bas=0.5),
+    'am-courrier': B('banque', 'T', (222, 204, 132), 'am-courrier', bas=0.5),
     'am-joujou': B('bazar', 'P', (196, 40, 44), 'am-joujou'),
     'am-burelio': B('vide', 'T', (72, 76, 80), 'am-burelio', fond='f-rideau', bas=0.2),
     'am-caraque': B('cafe', 'E', (116, 34, 32), 'am-caraque', store=(186, 40, 40)),
