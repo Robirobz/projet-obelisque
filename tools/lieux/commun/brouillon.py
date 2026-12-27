@@ -475,8 +475,8 @@ class Brouillon:
         SR.caniveaux(Fe, self.aretes)
         if self.st.get('couvert'): self.user_sol(Fe, ch)
         for m in self.murs_sol: SR.pied(Fe, *m)
-        herbe = L(p.herbe); raies = 1 + 0.05 * np.sign(np.sin((Fe.x * self.s['ny'] + Fe.y * self.s['nx']) * math.pi / 1.6)); q = gris(herbe, 1.0)
-        Fe.rgb += (np.asarray(HERBE, float)[None, None, :] * raies[..., None] - Fe.rgb) * q[..., None]; Fe.masque[herbe] = (0, 0, 255, 0)
+        herbe = L(p.herbe); raies = 1 + self.st.get('tonte', 0.05) * np.sign(np.sin((Fe.x * self.s['ny'] + Fe.y * self.s['nx']) * math.pi / 1.6)); q = gris(herbe, 1.0)
+        Fe.rgb += (np.asarray(self.st.get('herbe', HERBE), float)[None, None, :] * raies[..., None] - Fe.rgb) * q[..., None]; Fe.masque[herbe] = (0, 0, 255, 0)
         if not rue_:
             pl = np.clip(q + gris(L(p.bati | p.eau), 1.0), 0, 1); Fe.peindre(np.clip(gris(pl, 2.2) * 2.2, 0, 1) * (1 - pl) * sable, (158, 146, 120), 0.45)
         fl = Fe.part(p.fleurs)
@@ -503,7 +503,7 @@ class Brouillon:
             for x, y, _ in self.troncs: Fe.trainee(d2, Fe.px(x, y), Fe.px(x, y), 5.5)
             # le soleil perce aussi au pied des arbres que les immeubles ombrent, plus faible
             Fe.ombre *= 1 - 0.5 * np.asarray(sous.filter(ImageFilter.GaussianBlur(2)), float) / 255 * np.roll(trou, 37, 0)
-        Fe.ombre = np.maximum(Fe.ombre, np.asarray(im.filter(ImageFilter.GaussianBlur(1.6)), float) / 255 * np.clip(taches, 0, 1)); Fe.ombres_mobilier(self.ombres)
+        Fe.ombre = np.maximum(Fe.ombre, np.asarray(im.filter(ImageFilter.GaussianBlur(self.st.get('flou_arbres', 1.6))), float) / 255 * np.clip(taches, 0, 1)); Fe.ombres_mobilier(self.ombres)
         if self.st.get('couvert'): Fe.rgb *= 1 + (gris(np.clip(Fe.ombre, 0, 1), 5) * np.where(ch, 0.6, 1.0) * self.seuil(Fe))[..., None] * np.array([0.13, 0.03, -0.12])
         if not rue_: Fe.rgb *= 1 + (gris(np.clip(Fe.ombre, 0, 1), 7) * ~ch)[..., None] * np.array([0.09, 0.02, -0.12])
         Fe.ombre = np.round(np.clip(Fe.ombre, 0, 1) * 24) / 24; Fe.ombre[~util] = 0; Fe.rgb[~util] = 128

@@ -7556,3 +7556,12 @@ Base `claude/dazzling-shannon-8m43oy` (d95cd3d7). Règles et coûts : `docs/doma
 
 ## T616 (27 déc. 2026) : Champs-Élysées, hauteurs réelles et commerces
 Paquet `elysees` v2 : 36 fronts à leur hauteur, rez-de-chaussée de 5,6 m, 42 commerces à enseigne, platanes à la hauteur du relevé. 59 692 triangles au pire : la réserve demandée n'est pas tenue. Détail, limites et ce qui reste : `docs/lieux/elysees.md`.
+
+## T625 — le Rond-Point : théâtre, fontaine du Cirque, fronts, commerces, bassins, pelouses (27 déc.)
+
+- Détail et limites : `docs/lieux/rondpoint.md`, « T625 ». Paquet `rondpoint` v3, toujours `horsJeu`.
+- Mesuré (`node test/lieu.mjs rondpoint`) : v2 1 458 016 octets, 31 931 triangles au pire, 20 appels, 17,5 Mio ; v3 1 730 012 octets, 47 524 triangles, 29 appels, 19,5 Mio. Étapes : premier jet des fronts percés sur deux étages 61 245 triangles et 1 926 420 octets ; `perces` 1 et `terrasses` 0 : 56 256 ; `perces` 0, copies, bord versé au mobilier : 46 957 ; mur ajouté et massifs peints : 47 524.
+- Ce qui pèse dans le mobilier (mesuré par étape du constructeur, avant les copies) : devantures 5 648, mobilier de rue 4 907, bassins et fontaine 2 778, théâtre 2 043, bacs des rues barrées 1 260.
+- Trouvé : `building=roof` du relevé dessiné en immeuble (B935) ; un mur d'immeuble absent des rangées au sud-ouest ; la boîte d'aire d'une rue en biais qui entre dans ses fronts (cases traversables à hauteur de corps dès que le front a du relief) ; en jeu « pierre » le brouillon ne rend pas les massifs de fleurs (`G.bordure` n'est versé qu'en « parc »).
+- `tools/lieux/commun/brouillon.py` : trois options à défaut inchangé (`herbe`, `tonte`, `flou_arbres`). Autres paquets non rebâtis (non vérifié à l'octet).
+- Non vérifié : iPhone, temps d'image, suites de rendu, vitest entier ; noms ni cherchés sur le web ni au registre.
