@@ -7,7 +7,7 @@ import { cabre, type Cabre } from '@shared/cabre';
 import { derapage, patine, type Derapage, type Patine } from '@shared/drift';
 import { makeCar, type CarState } from '@shared/car';
 import { makeLap } from '@shared/lap';
-import { AI_CARS, CAR_SLOTS, COINS, F1_SLOT, MAX_PLAYERS, MOTO_SLOT, PLAYER_COLORS, spawnPoint } from '@shared/proto';
+import { AI_CARS, CAR_SLOTS, COINS, F1_SLOT, MAX_PLAYERS, MIN_LAP_S, MOTO_SLOT, PLAYER_COLORS, spawnPoint } from '@shared/proto';
 import type { PoseTour, Tour } from '@shared/looping';
 import { makeWalker } from '@shared/walker';
 import { glslTons, TONS } from '../soleil';
@@ -207,6 +207,9 @@ export function setMyProfile(v: number): void { myProfile = v; }
 people.look(SLOT_ME, myProfile, me.color, GENRE_JOUEUR);
 prochesInscrire(people, () => myProfile);
 export const lap = makeLap();
+/** Mon meilleur tour en voiture, gardé d'une visite à l'autre. */
+export const TOUR_CLE = 'obelisque.tour';
+try { const t = parseFloat(localStorage.getItem(TOUR_CLE) ?? ''); if (t >= MIN_LAP_S) lap.best = t; } catch { /* ignoré */ }
 // Corps « renversables » : moi et les promeneurs (les autres joueurs se projettent eux-mêmes et diffusent leur pose)
 export const meBody = makeBody(walker);
 

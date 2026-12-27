@@ -126,6 +126,13 @@ describe('relais multijoueur (serveur réel, clients Node)', () => {
         D.ws.close();
         await A.wait(o => o.t === 'roster' && o.l.length === 3, 2500, A.mark() - 1);
     });
+    it('records absolus : chacun rend ceux qu\'il connaît, tous voient le tableau, un arrivant le reçoit, les faux sont refusés', async () => {
+        const de = A.mark(); A.send({ t: 'rec', l: [['tour', 'Anna', 31.4], ['sprint', 'Alice', 160.25], ['tour', 'Tricheur', 0.5], ['tour', '<b>', 30], ['inconnue', 'Bob', 50]] });
+        const l = [['tour', 'Anna', 31.4], ['sprint', 'Alice', 160.25]]; expect((await C.wait(o => o.t === 'rec' && o.l.length > 0)).l).toEqual(l);
+        await B.traite(); const m = C.mark(); B.send({ t: 'rec', l }); expect(await C.none(o => o.t === 'rec', 200, m)).toBe(true);   // rien de neuf : rien n'est renvoyé
+        const D = await new Phone('Denis').open(); expect((await D.wait(o => o.t === 'rec')).l).toEqual(l); D.ws.close();
+        await A.wait(o => o.t === 'roster' && o.l.length === 3, 2500, de);
+    });
     it('un chat est désigné, le même pour tous, et le rôle passe au joueur touché', async () => {
         const tags = await Promise.all(all.map(p => p.wait(o => o.t === 'tag' && o.it > 0)));
         expect(new Set(tags.map(o => o.it)).size).toBe(1);

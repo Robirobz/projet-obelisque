@@ -10,7 +10,9 @@ import { deNom } from '@shared/names';
 import { hugged, lulled, lullFrom } from './calins';
 import { hudActions } from './actions';
 import { hudLooping } from './looping';
+import { absolu, neuf } from './records';
 
+const absEtoiles = () => { const a = absolu('etoiles'); return a ? ` · absolu ${fmtTime(a.t)} ${a.nom}` : ''; };
 let spawnedOnline = false;
 let needReclaim = false;
 export const lapBox = el('lap'), lapTime = el('lapTime'), lapBest = el('lapBest'), kmh = el('kmh'), fpsEl = el('fps');
@@ -23,7 +25,7 @@ export function hud(now: number): void {
   if (flashUntil && now > flashUntil) { flashUntil = 0; lapBox.classList.remove('flash'); }
   if (++hudTick % 3) return;
   coinsEl.classList.toggle('done', !!coinDoneAt);
-  coinsEl.textContent = coinDoneAt ? `★ ${fmtTime((coinDoneAt - coinT0) / 1000)}${coinBest !== null ? ' · record ' + fmtTime(coinBest) : ''}` : `★ ${coinCount}/${COINS.length}` + (coinCount ? '  ' + fmtTime((now - coinT0) / 1000) : coinBest !== null ? '  record ' + fmtTime(coinBest) : '');
+  coinsEl.textContent = coinDoneAt ? `★ ${fmtTime((coinDoneAt - coinT0) / 1000)}${coinBest !== null ? ' · record ' + fmtTime(coinBest) : ''}${absEtoiles()}` : `★ ${coinCount}/${COINS.length}` + (coinCount ? '  ' + fmtTime((now - coinT0) / 1000) : coinBest !== null ? '  record ' + fmtTime(coinBest) : '');   // pendant la chasse, la pastille reste courte
   tagEl.classList.toggle('on', net.it !== -1); tagEl.classList.toggle('me', net.it === net.id);
   if (net.it !== -1) tagEl.textContent = net.it === net.id ? 'Tu es le chat : touche quelqu\'un !' : `${net.roster.get(net.it)?.name ?? '…'} est le chat`;
   hudActions(now);
@@ -31,9 +33,7 @@ export function hud(now: number): void {
   const lu = lulled(); lullEl.classList.toggle('on', lu);
   if (lu) lullEl.firstElementChild!.textContent = `♥ Câlin ${deNom(lullFrom)}… ${Math.ceil(((hugged.get(net.id) ?? 0) - now) / 1000)}`;
   lapTime.textContent = flashUntil ? fmtTime(lap.last) : lap.running ? fmtTime(lap.time) : '--:--.--';
-  if (lap.best !== null) lapBest.textContent = 'Meilleur tour ' + fmtTime(lap.best);
-  else if (lap.running) lapBest.textContent = 'Fais le tour';
-  else lapBest.textContent = 'Franchis la ligne';
+  { const a = absolu('tour'), l = flashUntil && neuf.tour ? 'RECORD ABSOLU !' : (lap.best !== null ? 'Meilleur tour ' + fmtTime(lap.best) : lap.running ? 'Fais le tour' : 'Franchis la ligne') + (a ? ` · absolu ${fmtTime(a.t)} ${a.nom}` : ''); if (lapBest.textContent !== l) lapBest.textContent = l; }
   if (mode === 'car') kmh.textContent = String(Math.round(Math.abs(cars[driving].tour?.v ?? hypot(cars[driving].s.vx, cars[driving].s.vy)) * 3.6));
 }
 
