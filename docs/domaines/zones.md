@@ -51,9 +51,9 @@ The five Champs lieux (owner, 27 Dec): 69,000 triangles, 46 calls, 2,400,000 byt
 ## Traps (symptom: rule)
 
 **Draw calls and pack room**
-- Looking back at the square: measure from the far end and mid-zone on the first build; `ecran` if walled.
-- A 280 m mesh behind the camera was drawn: cut baked meshes and lots into blocks (`trancher`, `couper`).
-- Later passes found the pack full: leave room at first. Cheap savings: ground light and tint in steps of 3, foliage vertices at 1/64 m, `plans` storage.
+- Looking back at the square: measure from the far end and mid-zone at first; `ecran` if walled; `axe` for a straight street's `repli` (T706).
+- A 280 m mesh behind the camera was drawn: cut meshes and lots into blocks (`trancher`).
+- Later passes found the pack full: leave room. Cheap savings: ground light and tint in steps of 3, foliage vertices at 1/64 m, `plans` storage.
 
 **Hand-over at the gate**
 - Shape and colour changed at opening: far (hub) and near share one plan and one baked light; compare closed against open at the same pose.
@@ -76,7 +76,7 @@ The five Champs lieux (owner, 27 Dec): 69,000 triangles, 46 calls, 2,400,000 byt
 **Buildings, sculpture, furniture**
 - Dots under a dissolved wall (`DEVANT.ras`): start walls 1.6 cm up.
 - Flat dark shop fronts: real recesses (0.3 to 0.45 m), frames in relief (9 cm), cut-out bays with glazing on a second panel.
-- Beige plates on upper floors: no gable over façades (`pignons.py`).
+- Beige plates upstairs: no gable over façades (`pignons.py`).
 - Statues like chess pieces, flowers like cones: 1,000 smooth triangles, a baked core for far off (`statues_carrousel.py`); flowers as cut-out cards.
 
 **Ground, colour, shade**
@@ -130,6 +130,6 @@ A place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Notabl
 Vitest (`client/test/`).
 
 - Places, all of them: `notables.test.mjs`, `lieu.test.mjs` (`docs/lieux/controle.md`), `lieu/` (its rules), `lieux.test.mjs` (fiche, generated catalogue and packs agree), `lieu.mjs` (command line; `--court`, `--vue`, `--images`; `--neuf` warns above 75 % of a budget).
-- Engine: `zones.test.mjs` (pack, budgets, hub names), `zones-moteur.test.mjs` (gate, levels, two zones), `zones-cycle.test.ts`, `zones-mobiles.test.mjs`, `t494.test.mjs`, `zones-chaine`, `zones-boucle` (`.test.mjs`), `t383-raccord`, `t389-`, `t402-`, `t455-raccord`, `t499-chaine`, `t504-boucle`, `t695-niveau`, `t582-carrefour` (`t582-essai.mjs`), `t608-carrefour`, `t600-annexes`, `t606-cour-de-rome`, `t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans`, `t633-opencities`, `t625-raccord`, `t680-`, `t681-`, `t685-`,`t686-raccord`, `t682-rideau` (`.test.mjs`), `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-porte`, `t441-rues`, `t550-portes`, `t551-finitions`, `t571-pignons`, `t571-rues`, `t602-rasant`, `t678-debouches`, `t680-bordures` (`.test.mjs`), `relais.test.mjs`.
+- Engine: `zones.test.mjs` (pack, budgets, hub names), `zones-moteur.test.mjs` (gate, levels, two zones), `zones-cycle.test.ts`, `zones-mobiles.test.mjs`, `t494.test.mjs`, `zones-chaine`, `zones-boucle` (`.test.mjs`), `t383-raccord`, `t389-`, `t402-`, `t455-raccord`, `t499-chaine`, `t504-boucle`, `t695-niveau`, `t582-carrefour` (`t582-essai.mjs`), `t608-carrefour`, `t600-annexes`, `t606-cour-de-rome`, `t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans`, `t633-opencities`, `t625-raccord`, `t680-`, `t681-`, `t685-`,`t686-raccord`, `t682-rideau` (`.test.mjs`), `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-porte`, `t441-rues`, `t550-portes`, `t551-finitions`, `t571-pignons`, `t571-rues`, `t602-rasant`, `t678-debouches`, `t680-bordures`, `t706-` (`.test.mjs`), `relais.test.mjs`.
 - Places, older: `havre`, `tuileries.test.mjs`, `t285`, `t287` (garden); `t260`, `t271`, `t282`, `t284`, `t302` (rue Royale) (`.test.mjs`).
 - `client/test/zones.mjs` (browser probe, owner's yes).
