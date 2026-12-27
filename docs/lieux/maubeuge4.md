@@ -51,4 +51,13 @@ Toujours **hors jeu** (`horsJeu`), comme `maubeuge3` : la chaîne s'ouvre quand 
 - **Largeurs** (murs du paquet entre 1 et 4 m de haut, de part et d'autre de l'axe) : 15,5 à 15,8 m sur le tronçon droit (relevé : 16 m) ; 14,9 à 16,2 m au nord (relevé : 16 à 17 m, flanc est en retrait non lu par cette coupe). Chaussée et trottoirs : non mesurés (les bordures droites n'ont de sommets qu'à leurs bouts).
 - **Mesuré** (`lieu.mjs`), v2 puis v3 : 1 403 584 puis 1 619 756 octets (1 209 313 téléchargés) ; 42 435 puis 44 205 triangles au pire ; 24 puis 31 appels ; 17,1 puis 20,6 Mio de textures (le sol de `maubeuge3` vu de la porte : 448 × 1356, réduit à 40 × 87 m) ; 16 puis 19 matériaux dérivés, 0 écart. Toutes les règles passent, sans exception.
 
+**Regardé au jeu** (les deux lieux ouverts sur ce poste seulement, catalogue d'essai non commité ; rendu logiciel, 844 × 390, une sonde, trace image par image) :
+- Porte fermée à 75 m (`repos`), ouverte 4,3 s après l'arrêt du joueur à 45 m. Captures de face et de biais, fermée et ouverte : rue continue, ni noir ni trou ; les barrières ne se distinguent pas sur des vignettes de 440 pixels.
+- À pied, aux flèches (6,2 à 10 m/s lus) : aller de 13,5 m avant la porte à 16,8 m après, passage sous l'arche gauche (62,5 à 87,2 m), retour de 15,5 m après à 16,8 m avant : aucun saut au-delà de ce que la vitesse explique, aucun arrêt, écart de côté 0,27 m au plus.
+- En voiture : arche gauche à 14 m/s (30 à 101 m, deux fois) et arche droite à 8 m/s (60 à 86 m) en ligne droite, sans arrêt ni écart. Porte ouverte à 8 m/s (40 m avant à 41 m après) : passée sans arrêt ni saut, mais un contact (0,25 de dégâts) et 4,7 m d'écart de côté. Porte fermée à 14 m/s : freinée, 0 dégât, passée après l'ouverture, puis voiture bloquée 7,7 m après la porte. Cause probable, non vérifiée : la sonde roulait à 1 m à l'est de l'axe, et la file garée de `maubeuge3` est à 2,4 m à l'est de l'axe (file libre de 3,5 m, centrée 0,3 m à l'ouest). 0,25 de dégâts de plus pendant les passages d'arches, non attribués.
+- Droit sur la pile à 8 m/s (témoin, premier essai) : arrêt, 2,5 de dégâts.
+- Vues avec les deux lieux dessinés : 40 à 78 appels, 63 000 à 148 000 triangles (20 captures).
+
+**Pas vérifié** : la barrière vue de près pendant qu'elle tremble et s'enfonce ; une marche de teinte de l'enrobé à 7 m de la porte (le gain de `maubeuge3` s'annule aux portes, celui d'ici n'existe pas) ; la porte en voiture au milieu de la file ; l'arrivée à 62 m/s ; la caméra dos à une pile ; nuit ; temps d'image ; iPhone ; suites de rendu ; vitest entier.
+
 **Reste** (`maubeuge.md`, « Restes ») : B986, B987.
