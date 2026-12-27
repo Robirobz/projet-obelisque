@@ -25,8 +25,9 @@ function bilan(z, serre) {
  *  un immeuble où est la caméra ; joueur caché, sol absent, écran dressé. Entre la mesure de ce code et celle d'avant T425. */
 // T559 : les stores du Printanier, à l'ouest, ne sont plus dilués par le bout est (11,8 au lieu de 11 au plus ; mêmes stores, même caméra)
 // T556 : la rue seule a moitié moins de poses, sa pose à joueur caché compte double ; la place, contre ses façades de l'est et de l'ouest (9 poses quand elle est montée seule, 8 en v22)
+// T573 : au jardin, une pose de plus à joueur caché : dos à la terrasse, sous l'auvent du kiosque de l'entrée (126,5 ; 11,9)
 const PLAFONDS = { royale: { couvert: 6, dehors: 1, cache: 0.8 }, madeleine: { couvert: 20, dehors: 1, cache: 0.5 }, tronchet: { couvert: 24, dehors: 1, cache: 0.5 }, haussmann: { couvert: 12.5, dehors: 1, cache: 0.5 }, opera: { couvert: 11, dehors: 1, cache: 0.5 },
-  havre: { couvert: 5.5, dehors: 1, cache: 0.5 }, tuileries: { couvert: 0.5, dehors: 0, cache: 0.5 }, place: { couvert: 0.6, dehors: 5, cache: 0.5 } };
+  havre: { couvert: 5.5, dehors: 1, cache: 0.5 }, tuileries: { couvert: 0.5, dehors: 0, cache: 0.6 }, place: { couvert: 0.6, dehors: 5, cache: 0.5 } };
 describe('T425 : la caméra à pied sur toutes les poses', () => {
   for (const z in PLAFONDS) it(z, () => {
     const b = bilan(z, 3), p = PLAFONDS[z]; expect(b.poses).toBeGreaterThan(1000);
