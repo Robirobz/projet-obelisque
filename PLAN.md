@@ -30,8 +30,11 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
 | T581 | (owner, 27 Dec, his photo) `havre`: glass bubble, pit, granite slabs of the cour de Rome | review | builder-visual | `havre.md`, T581; frame time not measured |
 | T627 | **Rue de Maubeuge, whole street** (owner, 27 Dec): study done, `docs/lieux/maubeuge.md`. Holds at 3.3 km but the server clamp at 2,000 (B913). Link: La Fayette then Le Peletier; 6 places `fayette`, `peletier`, `maubeuge1`-`4`. Not seen in game or on iPhone | review | builder-gameplay | Branch `claude/charming-gauss-d1gxvh`; then one question to the owner |
-| T628 | Survey `maubeuge1`, `maubeuge2` (`docs/details-maubeuge-sud.md`): no photo, estimated looks; 4 owner questions | review | builder | T627 |
-| T629 | Survey `maubeuge3` (nord) : `docs/details-maubeuge-nord.md`, `commerces.md` « Maubeuge nord ». Link not surveyed (route: T627). Limits: no photo seen (hosts blocked), appearance estimated; shop names unchecked | review | builder | T627 ; B917 |
+| T628 | Survey, south half: `docs/details-maubeuge-sud.md` | review | builder | T630 |
+| T629 | Survey, north half: `docs/details-maubeuge-nord.md` | review | builder | T631 |
+| T630 | Photos, IGN heights: `maubeuge1`, `maubeuge2` | doing | builder | T627 |
+| T631 | Same: `maubeuge3`, `maubeuge4` (B917) | doing | builder | T627 |
+| T632 | Survey of the link `fayette`, `peletier` | doing | builder | T627 |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
 | B886 | Rivoli railings: bars dashed from 6 m (alpha) | todo | | T580 |
