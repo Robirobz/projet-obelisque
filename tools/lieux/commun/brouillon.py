@@ -258,10 +258,15 @@ class Brouillon:
                     if j != i and b != bout and c > -0.3 and math.dist(pt, k[2 * b:2 * b + 2]) < 1.2 and abs(m[-b][2] - N[i][-bout][2]) < 0.05 and (autre[0] - pt[0]) * g[4] + (autre[1] - pt[1]) * g[5] < -0.05: return math.sqrt((1 - c) / (1 + c))
             return 0
         couvert = lambda x, y, nx, ny: any(G[i][4] * nx + G[i][5] * ny > 0.9 and dist((x, y), G[i][:2], G[i][2:4]) < 1.3 for i in N)
+        # T682 : le long d'un hôtel à corps bas (genre 'p' de `style.fronts`), le noyau s'arrête sous la terrasse : il cachait l'étage en retrait
+        bas = []
+        for i, g in enumerate(G):
+            L = math.dist(g[:2], g[2:4]) or 1.0; pt = lambda s: (g[0] + (g[2] - g[0]) * s / L, g[1] + (g[3] - g[1]) * s / L)
+            bas += [(pt(m[0]), pt(m[1]), MA.HP.H_RDC * m[2] / MA.HP.H_REF - 0.3) for m in (self.fronts.get(i, ()) if isinstance(self.fronts, dict) else self.fronts[i] if i < len(self.fronts) else ()) or () if m[4] == 'p']
         for q in sorted({q for g in G for _, _, q in g[8]}) if self.rl else []:    # T385 : le noyau plein de chaque immeuble, 70 cm derrière ses façades : les angles arrondis du relevé n'en ont pas, et on voyait au travers
             c = p.immeubles[q][0]; vue = p.elargir(p.jouable, p.portee)
             if isinstance(self.st.get('repli'), dict) and all(au_voisin(g) for g in G if any(m[2] == q for m in g[8])): continue   # T402 : derrière la porte en biais, le parent dessine tout l'immeuble
-            if abs(aire_s(c)) > 100: VO.noyau(self.V, c, FC.haut_maison(max(2, min(self.st['etages_max'], self.etages(q)))) - 0.3, lambda x, y: p.lire(vue, x, y), couvert)
+            if abs(aire_s(c)) > 100: VO.noyau(self.V, c, FC.haut_maison(max(2, min(self.st['etages_max'], self.etages(q)))) - 0.3, lambda x, y: p.lire(vue, x, y), couvert, bas)
         deco = AD.batir(self, G, graine) if 'angle_deco' in self.st else ()                # T631 : l'immeuble d'angle Art déco dessine lui-même ses fronts
         for i, (x0, y0, x1, y1, nx, ny, genre, relief, M) in enumerate(G):
             if au_voisin(G[i]) or i in deco: continue
@@ -571,7 +576,10 @@ class Brouillon:
             for ext, trous in self.dalle: SL.dalles(sol, Fe, [PLN.ponter(ext, trous)], oreilles)
         if self.jeu == 'pierre':
             uv = Fe.uv(*next(((x, y) for x, y in ((p.X[i], p.Y[j]) for j in range(40, p.h, 37) for i in range(40, p.l, 37)) if p.lire(p.jouable & ~p.chaussee, x, y)), (x0 + 1, y0 + 1)))
-            for m in self.murs_sol: k = GM.FOND_VIT - 0.45 if m in self.profonds else 0.0; self.FA.fonds(sol, uv, m[0] - m[4] * k, m[1] - m[5] * k, m[2] - m[4] * k, m[3] - m[5] * k, *m[4:])   # T386 : derrière les vitrines profondes
+            for m in self.murs_sol:
+                # T386 : derrière les vitrines profondes
+                k = GM.FOND_VIT - 0.45 if m in self.profonds else 0.0
+                for x0, y0, x1, y1, haut in MA.fonds_coupes(m, getattr(self.FA, 'retraits', ())): self.FA.fonds(sol, uv, x0 - m[4] * k, y0 - m[5] * k, x1 - m[4] * k, y1 - m[5] * k, *m[4:], haut=haut)
         return sol
 
     # --------------------------------------------------------------- voirie : bordures, passages, axes
