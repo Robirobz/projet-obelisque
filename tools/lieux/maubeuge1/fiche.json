@@ -1,0 +1,209 @@
+{
+  "//": "T653. Rue Le Peletier (fin, depuis la porte de `peletier`), carrefour de Châteaudun puis rue de Maubeuge jusqu'à la porte de `maubeuge2` (s 304). Dessin dans le repère de la rue de Maubeuge (y = la rue vers le nord-est, x vers le sud-est) ; Le Peletier arrive à 33 degrés.",
+  "horsJeu": "T653 : pas encore raccordé à `peletier` (étape à part)",
+  "rang": 18,
+  "paquet": {
+    "version": 1,
+    "constructeur": "croisee",
+    "releve": {
+      "bbox": [
+        2.3373,
+        48.8741,
+        2.3447,
+        48.8795
+      ],
+      "cadre": [
+        590.0,
+        940.0,
+        1540.0,
+        2000.0
+      ]
+    },
+    "style": {
+      "genre": "rue",
+      "repere": [
+        741.34,
+        1598.44,
+        61.6
+      ],
+      "cadre": [
+        -140,
+        20,
+        -35,
+        370
+      ],
+      "gorge": 8.0,
+      "hauteur": 20.0,
+      "maisons": true,
+      "etages_max": 8,
+      "portee": 35.0,
+      "sol": [
+        512,
+        1280
+      ],
+      "grain_route": [
+        0.1,
+        0.09
+      ],
+      "aire": [
+        [
+          -20.8,
+          -7.7,
+          -6.8,
+          43.3,
+          38.3
+        ],
+        [
+          -34.1,
+          36.8,
+          -19.2,
+          252
+        ],
+        [
+          -34.1,
+          249,
+          -19.9,
+          350.5
+        ]
+      ],
+      "bordures_depuis": [
+        -27,
+        120
+      ],
+      "arbres_releve": [
+        -44,
+        -10,
+        45,
+        345
+      ],
+      "barriere": [
+        -7.2,
+        7.6
+      ],
+      "main": [
+        "ecran",
+        "voile"
+      ],
+      "volumes": [
+        {
+          "genre": "eglise_loin",
+          "chevet": true,
+          "dans": [
+            [
+              -123,
+              21
+            ]
+          ],
+          "axe": [
+            649.5,
+            1637.5,
+            99.5
+          ]
+        }
+      ],
+      "garees_lignes": [
+        [
+          -24.9,
+          330,
+          -24.9,
+          225
+        ],
+        [
+          -24.9,
+          205,
+          -24.9,
+          135
+        ],
+        [
+          -24.9,
+          110,
+          -24.9,
+          70
+        ],
+        [
+          -19.7,
+          27.8,
+          -1.1,
+          4.3
+        ]
+      ],
+      "ouverts": [
+        [
+          -140,
+          22
+        ]
+      ],
+      "pieces": [
+        {
+          "genre": "potelets",
+          "a": [
+            -34,
+            36.6
+          ],
+          "b": [
+            -29.4,
+            36.6
+          ],
+          "n": 4
+        },
+        {
+          "genre": "potelets",
+          "a": [
+            -22,
+            36.5
+          ],
+          "b": [
+            -20,
+            36.5
+          ],
+          "n": 2
+        }
+      ]
+    }
+  },
+  "catalogue": {
+    "octetsMax": 2097152,
+    "fermeture": "barriere",
+    "porte": -2,
+    "proto": 9,
+    "parent": "peletier",
+    "sansPlace": 0,
+    "x": 741.34,
+    "y": 1598.44,
+    "nx": -0.172,
+    "ny": 0.985,
+    "aire": [
+      [
+        737.667,
+        1620.661,
+        7.0,
+        25.5,
+        9.9
+      ],
+      [
+        786.578,
+        1738.137,
+        7.45,
+        107.6,
+        -28.4
+      ],
+      [
+        860.158,
+        1874.957,
+        7.1,
+        50.75,
+        -28.4
+      ]
+    ],
+    "carte": {
+      "noms": [
+        [
+          "Rue de Maubeuge",
+          810,
+          1783
+        ]
+      ]
+    },
+    "remplace": []
+  }
+}

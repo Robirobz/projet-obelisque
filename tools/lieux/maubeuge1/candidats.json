@@ -1,0 +1,7 @@
+{
+ "//": "Écrit par lieu.py maubeuge1 --notables : ne pas modifier. © les contributeurs d'OpenStreetMap (ODbL)", "emprise": [716, 1560, 764, 1702],
+ "liste": [
+  {"osm": "w25688622", "nom": "Église Notre-Dame-de-Lorette", "genre": "culte", "x": 643, "y": 1675, "dist": 49, "vu": "oui", "facade": 14, "rang": 1},
+  {"osm": "n1827138912", "nom": "hôtel", "genre": "hôtel", "x": 717, "y": 1716, "dist": 23, "vu": "non", "facade": 0, "rang": 3}
+ ]
+}

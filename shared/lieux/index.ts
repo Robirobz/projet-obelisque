@@ -10,6 +10,7 @@ import { lieu as haussmann } from './haussmann';
 import { lieu as havre } from './havre';
 import { lieu as louvre } from './louvre';
 import { lieu as madeleine } from './madeleine';
+import { lieu as maubeuge1 } from './maubeuge1';
 import { lieu as opera } from './opera';
 import { lieu as peletier } from './peletier';
 import { lieu as quai } from './quai';
@@ -40,5 +41,6 @@ export const LIEUX: ZoneCat[] = [
 
 export const HORS_JEU: ZoneCat[] = [
   fayette,
+  maubeuge1,
   peletier,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);

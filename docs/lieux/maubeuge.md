@@ -44,7 +44,7 @@ Six lieux. La porte est celle par où l'on entre ; la normale va du parent vers 
 |---|---|---|---|---|---|
 | 1 | `fayette` (`opera`) | 411,2 ; 1127,5 | 0,969 ; 0,245 | 320 m | 216 m |
 | 2 | `peletier` (`fayette`) | 623,7 ; 1354,4 | 0,705 ; 0,709 | 295 m | 311 m |
-| 3 | `maubeuge1` (`peletier`) | 739,9 ; 1598 | -0,038 ; 0,999 | 354 m | 270 m |
+| 3 | `maubeuge1` (`peletier`) | 741,3 ; 1598,4 | -0,172 ; 0,985 | 355 m | 270 m |
 | 4 | `maubeuge2` (`maubeuge1`) | 882,7 ; 1917 | 0,470 ; 0,883 | 374 m | 350 m |
 | 5 | `maubeuge3` (`maubeuge2`) | 1095,3 ; 2220,7 | 0,640 ; 0,769 | 435 m | 371 m |
 | 6 | `maubeuge4` (`maubeuge3`) | 1354,4 ; 2559,5 | 0,363 ; 0,932 | 420 m, jusqu'à la Chapelle | 427 m |

@@ -7587,3 +7587,7 @@ Détail et mesures : `docs/lieux/fayette.md`. Deux options neuves du brouillon (
 ## T652 : rue Le Peletier, fiche et premier paquet (27 déc., branche `claude/charming-gauss-d1gxvh`)
 
 Détail et mesures : `docs/lieux/peletier.md`. Genre de volume neuf `eglise_loin` (`commun/croisee.py`), sans effet sur les autres lieux (`lieux.test.mjs`). Vérifié : `npm run check -- --lieu peletier`. Vitest entier et suites de rendu non lancés.
+
+## T653 : début de la rue de Maubeuge, fiche et premier paquet (27 déc., branche `claude/charming-gauss-d1gxvh`)
+
+Lieu `maubeuge1`, hors jeu (`docs/lieux/maubeuge1.md`). `croisee.py` : option `chevet` de `eglise_loin` (paquet `peletier` non rebâti, inchangé par défaut). `lieu.mjs maubeuge1 --neuf` OK : 1 199 404 octets, 32 282 triangles, 23 appels, 16,5 Mio. Église non reconnue sur les vues. Suite de rendu et vitest entier non lancés.
