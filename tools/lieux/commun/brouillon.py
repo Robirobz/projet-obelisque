@@ -156,7 +156,7 @@ class Brouillon:
         """Ce point est-il derrière la porte de l'enfant que nomme `style.voisin` ? (T389 : droite ; T402 : en biais)"""
         v = self.st.get('voisin')
         if not v or 'coupe' in v: return bool(v) and y > v['coupe']
-        return any(b > 0 and abs(a) < 16 for v in self.voisins() for a, b in [VS.Porte(v['nom']).lieu(*self.rl.jeu(x, y))])
+        return any(b > 0 and abs(a) < v.get('large', 16) for v in self.voisins() for a, b in [VS.Porte(v['nom']).lieu(*self.rl.jeu(x, y))])       # T666 : `large`, quand une cour borde la rue de l'enfant
 
     def voisins(self):
         """Les enfants derrière une porte en biais : `style.voisin`, un seul ou une liste (T455 : deux rues partent du même carrefour)."""
@@ -930,9 +930,12 @@ class Brouillon:
             au_sol = lambda e: e['nom'].startswith(tuple(nom + '-' + k for k in ('sol', 'bordures', 'peinture')))
             if self.st.get('repli') == 'tronchet': mailles = VS.couper(mailles, self.fiche['catalogue']['y'], 1, [nom + '-' + k for k in ('sol', 'bordures', 'peinture')])   # T389 : avant la porte, le sol est celui du parent
             elif 'repli' in self.st: mailles = [dict(e, m=VS.Porte(nom, -1).percer(e['m'], y=self.st['repli']['sol'][1])) if au_sol(e) else e for e in mailles]; VS.raccorder(self, mailles, textures, mats, self.st['repli']['nom'], nom, 'repli', -1, self.st['repli'])
+            for b in self.st['repli'].get('sol_sans', []) if isinstance(self.st.get('repli'), dict) else []: mailles = [dict(e, m=VS.Porte(nom, -1).vider(e['m'], *b)) if au_sol(e) else e for e in mailles]      # T666 : hors de l'axe, le sol d'une cour que le parent dessine
             for v in self.voisins():                                              # T402 : porte en biais vers un enfant
                 mailles = [dict(e, m=VS.Porte(v['nom']).percer(e['m'], 13.0, v['sol'][1])) if au_sol(e) else e for e in mailles]; VS.raccorder(self, mailles, textures, mats, v['nom'], v['nom'], 'loin-' + v['nom'], 1, v)
-                B = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); q = VS.Porte(v['nom']); RA.barriere(Repere(B, q.x, q.y, q.a), *v['barriere']); mailles.append(dict(nom='porte-' + v['nom'], mat='vcFlat', m=B))
+                B = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); q = VS.Porte(v['nom']); RA.barriere(Repere(B, q.x, q.y, q.a), *v['barriere'])
+                for xa, ya, xb, yb in v.get('barriere_aussi', []): RA.barriere(Repere(B, *q.jeu(xa, ya), q.a + math.atan2(yb - ya, xb - xa)), 0.0, math.hypot(xb - xa, yb - ya), 0.0)      # T666 : le bord d'une cour qui longe la rue de l'enfant
+                mailles.append(dict(nom='porte-' + v['nom'], mat='vcFlat', m=B))
                 self.solides = [s for s in self.solides if not self.passe(s['x'], s['y'])]; self.mobilier = [m for m in self.mobilier if not self.passe(m[1], m[2])]; self.velos = [q for q in self.velos if not self.passe(q[0], q[1])]
             for a, b in self.st.get('fondre', []):                                # T455 : un petit maillage versé dans un voisin de ton (un appel de moins)
                 K = {e['nom']: e for e in mailles}; VS.joindre(K[b]['m'], K[a]['m'], 'ombre' in a and b.endswith(('-dos', '-magasins2'))); mailles.remove(K[a])
