@@ -26,7 +26,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
-| T616–T625 | **Saint-Lazare to place de Clichy** (owner, 27 Dec): `amsterdam`, `clichy` (ranks 24, 25) | doing | orchestrator | T616, T617 surveys |
+| T616–T624, T660–T669 | **Saint-Lazare to place de Clichy** (owner, 27 Dec): `amsterdam`, `clichy` | doing | orchestrator | |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
 | B886 | Rivoli railings: bars dashed from 6 m (alpha) | todo | | T580 |

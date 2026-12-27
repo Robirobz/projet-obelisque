@@ -7587,3 +7587,6 @@ Paquet `clichy-v3`. Détail : `docs/lieux/clichy.md` (T621), `docs/details-clich
 - Mesures (`lieu.mjs amsterdam`) : v4 1 480 504 octets, 45 002 triangles, 30 appels ; v5 1 470 784 octets (1 095 175 téléchargés), 43 682 triangles, 27 appels, 20,4 Mio. Cible de 41 000 triangles non atteinte. Construction : 14 s.
 - Barre noire du pavillon : cause non trouvée, pas retirée. Damier de T618 : pas cherché. Façades restantes, arbres et vie : non faits. Détail et répartition des triangles : `docs/lieux/amsterdam.md`.
 
+## Contrôle des noms interdits et paquets de lieux (27 déc.)
+
+`docs.mjs` a refusé `amsterdam-v5.txt` : le base64 brut, coupé à ses « + » et « / », donnait par hasard un mot interdit. Il décode maintenant chaque paquet de `client/public/zones/` et lit son JSON ; un paquet illisible arrête le contrôle. Témoins joués à la main : 18 paquets lus, un mot placé dans un paquet est vu, un paquet sain passe.
