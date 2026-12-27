@@ -55,8 +55,8 @@ PV.FONDS.update({'f-affiches': ((236, 228, 208), (236, 228, 208), f_affiches)})
 ER.RUE.update({
     # rive sud, de la rue Tronchet vers la rue Pasquier
     'mt-provence': E('FRANK PROVENCE', ER.PIERRE, (124, 96, 52), 'plume', 0.17, 0.3, part=0.6), 'mt-piada': E('Piada Nostra', (26, 25, 27), (236, 228, 206), 'plume', 0.18, 0.18, part=0.68),
-    'mt-kochi': E('KOCHI', (26, 24, 24), (240, 228, 200), 'baton', 0.2, 0.44, part=0.62), 'mt-coulisses': E('Café des Coulisses', (226, 218, 200), (60, 48, 40), 'plume', 0.17, 0.16),
-    'mt-nusa': E('NUSA', (222, 112, 36), BLANC, 'baton', 0.24, 0.3), 'mt-bol': E('Bol et Baguettes', (58, 62, 68), BLANC, 'main', 0.18, 0.16, 0.14, part=0.66),
+    'mt-kochi': E('KOCHIBO', (26, 24, 24), (240, 228, 200), 'baton', 0.2, 0.44, part=0.62), 'mt-coulisses': E('Café des Coulisses', (226, 218, 200), (60, 48, 40), 'plume', 0.17, 0.16),
+    'mt-nusa': E('NUSALIRA', (222, 112, 36), BLANC, 'baton', 0.24, 0.3), 'mt-bol': E('Bol et Baguettes', (58, 62, 68), BLANC, 'main', 0.18, 0.16, 0.14, part=0.66),
     'mt-greville': E('LE GRÉVILLE', (24, 23, 25), (226, 188, 104), 'plume', 0.18, 0.3, part=0.64), 'mt-ophelie': E('HÔTEL OPHÉLIE', ER.PIERRE, (120, 92, 48), 'plume', 0.18, 0.3, part=0.62),
     'mt-tavan': E('VENTES TAVAN', (214, 202, 180), (52, 48, 46), 'plume', 0.16, 0.4, part=0.6), 'mt-tavan-dr': E('TAVAN', ROUGE, BLANC, 'plume', 0.22, 0.4, part=0.7),
     'mt-ecrins': E("ÉCRINS D'ARGENT", (84, 92, 120), (228, 230, 234), 'plume', 0.17, 0.3, part=0.6), 'mt-wicket': E('THE WICKET', (26, 25, 27), (214, 176, 96), 'plume', 0.19, 0.3),

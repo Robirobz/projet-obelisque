@@ -32,10 +32,10 @@ Nom du jeu : cherchés sur le web le 27 déc. (T598) : aucun commerce trouvé so
 | 0–17,4 S | mode (angle Tronchet et retour) | Comptoir des Cotonniers | Comptoir des Lainiers | pierre, grandes glaces à cadre clair, mannequins blancs | bandeau maigre | mannequins | photo 2018-05, 2024-06 ; OSM |
 | 19–29 S | coiffure (no 21 bis) | Franck Provost | Frank Provence | devanture vitrée à cadres fins, lettres de métal sur le bandeau de pierre | lettres sur pierre | fauteuils, miroirs | photo 2018-05 ; en 2024-06 lettres illisibles |
 | 30,6–40,4 S | italien (23) | Spezia Piadina | Piada Nostra | noir, lettres crème, petit drapeau noir | bandeau | comptoir, tables | photo 2024-06 ; OSM, T |
-| 42–51,4 S | japonais (25) | Shikoku | Kochi | bandeau brun-gris à lettres blanches, store noir, parasol taupe en terrasse | bandeau | comptoir, lanternes | photo 2024-06 ; OSM, T |
+| 42–51,4 S | japonais (25) | Shikoku | Kochibo | bandeau brun-gris à lettres blanches, store noir, parasol taupe en terrasse | bandeau | comptoir, lanternes | photo 2024-06 ; OSM, T |
 | 52,2–54,4 S | porte cochère | sans objet | sans objet | bois clair | sans objet | sans objet | photo 2024-06 |
 | 54,6–58,2 S | café (27) | Café du Théâtre | Café des Coulisses | devanture vitrée claire, plantes, chaises de bistrot | bandeau | zinc, chaises | photo 2024-06 (nom non lu) ; T, R |
-| 58,4–61,7 S | asiatique à emporter (27) | Djawa | Nusa | orange, lettres blanches | bandeau | comptoir | photo 2024-06 (teinte seule) ; OSM (7/24) |
+| 58,4–61,7 S | asiatique à emporter (27) | Djawa | Nusalira | orange, lettres blanches | bandeau | comptoir | photo 2024-06 (teinte seule) ; OSM (7/24) |
 | 62,4–67,8 S | bo bun (27) | Bobun | Bol et Baguettes | gris ardoise, lettres blanches cursives, drapeau noir | bandeau | bols, comptoir | photo 2024-06 ; OSM, T |
 | 68–69,4 S | porte cochère | sans objet | sans objet | vert sombre | sans objet | sans objet | photo 2024-06 |
 | 69,6–76,6 S | café-restaurant, angle Greffulhe (29) | Le Greffulhe | Le Gréville | noir, stores noirs à lettres or sur les deux faces | store | tables, bar | photo 2024-06 ; OSM, T |
