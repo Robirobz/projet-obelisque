@@ -28,10 +28,10 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
 | T581 | (owner, 27 Dec, his photo) `havre`: glass bubble, pit, granite slabs of the cour de Rome | review | builder-visual | `havre.md`, T581; frame time not measured |
 | T627 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places, one after the other): `docs/lieux/maubeuge.md` | doing | orchestrator | Branch `claude/charming-gauss-d1gxvh`. Flat, cars, no Invader, Lariboisière finished, no train |
-| T650 | Server beyond 2,000 m (B913), before `maubeuge2` | doing | builder-gameplay | T627 |
 | T651 | `fayette`: fiche, pack; volumes, façades, link | doing | builder | T627. v1 done (off game, `fayette.md`): 1.19 MB, 17.7k tri, 21 calls, 16.7 MiB; left: detail, link |
 | T650 | Server beyond 2,000 m (B913): `PORTEE_M` 3,500 (positions, climbs), `ZONES_PROTO` 9; Maubeuge fiches need `proto: 9`. Remains: redeploy the server once the places are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T627 |
-| T652 | `peletier`, then T653 to T656 `maubeuge1` to `maubeuge4` | todo | builder-visual | T651 |
+| T652 | `peletier`: same steps | doing | builder | T627 |
+| T653 | then T654 to T656: `maubeuge1` to `maubeuge4` | todo | builder-visual | T652 |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
 | B886 | Rivoli railings: bars dashed from 6 m (alpha) | todo | | T580 |
