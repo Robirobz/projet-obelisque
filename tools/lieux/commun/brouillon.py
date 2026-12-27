@@ -28,6 +28,7 @@ import voirie as V
 import atlas_magasins as AM
 import fermetures as FR
 import gare as GA
+import impasse as IM
 import grand_magasin as GM
 import volumes as VO
 import zones_royale_facades as A
@@ -830,6 +831,14 @@ class Brouillon:
 
     def fermer_rue(self, u, w):
         """T386 : barrières basses et potelets de u à w, pas de haies en bacs."""
+        for q in self.st.get('chaines', []):                                       # T654 : une impasse privée garde sa chaîne, sur `q[2]` mètres de part et d'autre du point ; le reste du bord se ferme comme ailleurs
+            L = math.dist(u, w)
+            if L < 0.5 or q[2] <= 4 or dist(q[:2], u, w) >= 4: continue
+            pt = lambda s: (u[0] + (w[0] - u[0]) * s / L, u[1] + (w[1] - u[1]) * s / L); t = ((q[0] - u[0]) * (w[0] - u[0]) + (q[1] - u[1]) * (w[1] - u[1])) / L; a, b = max(0.0, t - q[2]), min(L, t + q[2])
+            IM.chaine(Repere(self.F, *pt(a), math.atan2(w[1] - u[1], w[0] - u[0]), self.solide), b - a, lambda x, y: self.poses.setdefault('potelet', []).extend([round(x, 2), 0.0, round(-y, 2), 0.0, 1.0]))
+            if a > 0.5: self.fermer_rue(u, pt(a))
+            if L - b > 0.5: self.fermer_rue(pt(b), w)
+            return
         if self.st.get('barrieres_basses'): GA.barriere(Repere(self.F, *u, math.atan2(w[1] - u[1], w[0] - u[0]), self.solide), math.dist(u, w), pas=2.6); return      # T455 : quatre fois moins de triangles, et la même fermeture que rue du Havre
         FR.fermer(self.F, self.solide, lambda x, y: self.p.lire(self.p.chaussee, x, y), u, w, lambda x, y: self.poses.setdefault('potelet', []).extend([round(x, 2), 0.0, round(-y, 2), 0.0, 1.0]), self.FERMETURE_LEGERE)
 

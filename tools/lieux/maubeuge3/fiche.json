@@ -3,7 +3,7 @@
   "horsJeu": "T655 : pas encore raccordé à `maubeuge2` (étape à part)",
   "rang": 22,
   "paquet": {
-    "version": 2,
+    "version": 3,
     "constructeur": "magenta",
     "releve": {
       "bbox": [
@@ -504,6 +504,21 @@
           -12.3,
           254.9,
           7
+        ],
+        [
+          38.0,
+          388.0,
+          7
+        ],
+        [
+          37.0,
+          385.5,
+          7
+        ],
+        [
+          37.5,
+          391.0,
+          7
         ]
       ],
       "profil": {
@@ -714,7 +729,72 @@
               373.38
             ]
           ]
-        }
+        },
+        "enrobe": {
+          "gain": [
+            1.05,
+            1.05,
+            1.0
+          ],
+          "de": [
+            20,
+            110
+          ],
+          "a": [
+            402,
+            428
+          ]
+        },
+        "fleches": [
+          [
+            -3.4,
+            336.0,
+            90,
+            0
+          ],
+          [
+            -8.2,
+            394.5,
+            108.3,
+            0
+          ],
+          [
+            -57.44,
+            356.09,
+            6.6,
+            2
+          ],
+          [
+            -57.08,
+            353.01,
+            6.6,
+            0
+          ],
+          [
+            41.54,
+            370.67,
+            186.6,
+            2
+          ],
+          [
+            41.19,
+            373.75,
+            186.6,
+            0
+          ]
+        ],
+        "velos": [
+          [
+            -10.6,
+            401.5,
+            108.3
+          ],
+          [
+            -0.9,
+            353.3,
+            0
+          ]
+        ]
       },
       "pieces": [
         {
@@ -781,8 +861,988 @@
           "genre": "colonne",
           "x": 7.33,
           "y": 356.37
+        },
+        {
+          "genre": "crosses",
+          "liste": [
+            [
+              -18,
+              -1
+            ],
+            [
+              20,
+              -1
+            ],
+            [
+              -26,
+              1
+            ],
+            [
+              -12,
+              1
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              26,
+              1
+            ]
+          ]
+        },
+        {
+          "genre": "arceaux",
+          "liste": [
+            [
+              11.0,
+              349.6,
+              5,
+              0.9,
+              1
+            ]
+          ]
         }
-      ]
+      ],
+      "boutiques": {
+        "grelots": {
+          "metier": "rotisserie",
+          "rang": "T",
+          "c": [
+            120,
+            28,
+            30
+          ],
+          "nom": "Aux Grelots",
+          "lettres": [
+            244,
+            236,
+            214
+          ],
+          "genre": "main"
+        },
+        "lamantin": {
+          "metier": "cafe",
+          "rang": "P",
+          "c": [
+            34,
+            60,
+            58
+          ],
+          "nom": "Café du Lamantin",
+          "lettres": [
+            236,
+            214,
+            160
+          ],
+          "genre": "plume",
+          "store": [
+            40,
+            84,
+            80
+          ]
+        },
+        "myrtille": {
+          "metier": "beignets",
+          "rang": "T",
+          "c": [
+            88,
+            44,
+            110
+          ],
+          "nom": "La Myrtille Toquée",
+          "lettres": [
+            246,
+            240,
+            250
+          ],
+          "genre": "main"
+        },
+        "tamanoir": {
+          "metier": "tables",
+          "rang": "E",
+          "c": [
+            58,
+            36,
+            30
+          ],
+          "nom": "Bistrot du Tamanoir",
+          "lettres": [
+            232,
+            200,
+            120
+          ],
+          "genre": "plume"
+        },
+        "dominos": {
+          "metier": "tables",
+          "rang": "E",
+          "c": [
+            28,
+            28,
+            30
+          ],
+          "nom": "La Table aux Dominos",
+          "lettres": [
+            244,
+            244,
+            238
+          ],
+          "rang0": 1
+        },
+        "heron": {
+          "metier": "grill",
+          "rang": "E",
+          "c": [
+            150,
+            34,
+            30
+          ],
+          "nom": "Le Héron de Kyoto",
+          "lettres": [
+            250,
+            244,
+            230
+          ],
+          "genre": "plume"
+        },
+        "hanneton": {
+          "metier": "pain",
+          "rang": "P",
+          "c": [
+            160,
+            110,
+            48
+          ],
+          "nom": "Le Fournil du Hanneton",
+          "lettres": [
+            60,
+            36,
+            20
+          ],
+          "fond": [
+            238,
+            222,
+            180
+          ],
+          "genre": "main"
+        },
+        "pizzeria": {
+          "metier": "rotisserie",
+          "rang": "T",
+          "c": [
+            36,
+            92,
+            52
+          ],
+          "nom": "PIZZERIA",
+          "lettres": [
+            250,
+            246,
+            230
+          ],
+          "rang0": 1
+        },
+        "hotel-m3": {
+          "metier": "hotel",
+          "rang": "T",
+          "c": [
+            40,
+            40,
+            44
+          ],
+          "nom": "HÔTEL",
+          "lettres": [
+            230,
+            200,
+            130
+          ]
+        },
+        "fenugrec": {
+          "metier": "tables",
+          "rang": "E",
+          "c": [
+            190,
+            120,
+            30
+          ],
+          "nom": "Le Fenugrec Rieur",
+          "lettres": [
+            60,
+            24,
+            16
+          ],
+          "genre": "main",
+          "rang0": 2
+        },
+        "colombe": {
+          "metier": "telephones",
+          "rang": "T",
+          "c": [
+            20,
+            20,
+            24
+          ],
+          "nom": "Télé-Colombe",
+          "lettres": [
+            120,
+            200,
+            240
+          ]
+        },
+        "tamarin": {
+          "metier": "beaute",
+          "rang": "T",
+          "c": [
+            140,
+            60,
+            90
+          ],
+          "nom": "La Fleur de Tamarin",
+          "lettres": [
+            250,
+            236,
+            226
+          ],
+          "genre": "plume"
+        },
+        "cocotte": {
+          "metier": "tables",
+          "rang": "E",
+          "c": [
+            30,
+            70,
+            90
+          ],
+          "nom": "La Cocotte Siffleuse",
+          "lettres": [
+            246,
+            238,
+            214
+          ],
+          "genre": "main",
+          "rang0": 1
+        },
+        "fairouline": {
+          "metier": "coiffure",
+          "rang": "T",
+          "c": [
+            24,
+            24,
+            26
+          ],
+          "nom": "Mademoiselle Fairouline",
+          "lettres": [
+            226,
+            190,
+            112
+          ],
+          "genre": "plume"
+        },
+        "wombat": {
+          "metier": "rideaux",
+          "rang": "T",
+          "c": [
+            60,
+            150,
+            160
+          ],
+          "nom": "Pressing du Wombat",
+          "lettres": [
+            250,
+            250,
+            246
+          ]
+        },
+        "kandake": {
+          "metier": "coiffure",
+          "rang": "T",
+          "c": [
+            96,
+            40,
+            110
+          ],
+          "nom": "Les Boucles de Kandake",
+          "lettres": [
+            244,
+            226,
+            170
+          ],
+          "genre": "main",
+          "rang0": 1
+        },
+        "balthazin": {
+          "metier": "cafe",
+          "rang": "P",
+          "c": [
+            110,
+            24,
+            28
+          ],
+          "nom": "Le Balthazin",
+          "lettres": [
+            246,
+            240,
+            226
+          ],
+          "store": [
+            130,
+            28,
+            30
+          ],
+          "rang0": 1,
+          "porte": null
+        },
+        "enigmes": {
+          "metier": "culture",
+          "rang": "T",
+          "c": [
+            30,
+            30,
+            36
+          ],
+          "nom": "Les Soixante Énigmes",
+          "lettres": [
+            236,
+            200,
+            70
+          ]
+        },
+        "siphon": {
+          "metier": "bain",
+          "rang": "T",
+          "c": [
+            30,
+            80,
+            150
+          ],
+          "nom": "Le Siphon Couronné",
+          "lettres": [
+            250,
+            250,
+            246
+          ]
+        },
+        "lucioles": {
+          "metier": "the",
+          "rang": "T",
+          "c": [
+            64,
+            22,
+            34
+          ],
+          "nom": "La Cave aux Lucioles",
+          "lettres": [
+            230,
+            206,
+            130
+          ],
+          "genre": "plume"
+        },
+        "echo": {
+          "metier": "optique",
+          "rang": "T",
+          "c": [
+            236,
+            236,
+            232
+          ],
+          "nom": "Bel Écho",
+          "lettres": [
+            0,
+            110,
+            140
+          ],
+          "fond": [
+            244,
+            244,
+            240
+          ]
+        },
+        "libellule": {
+          "metier": "tables",
+          "rang": "E",
+          "c": [
+            24,
+            80,
+            66
+          ],
+          "nom": "La Libellule de Jade",
+          "lettres": [
+            236,
+            226,
+            190
+          ],
+          "genre": "plume",
+          "rang0": 2
+        },
+        "faubourgs": {
+          "metier": "image",
+          "rang": "T",
+          "c": [
+            70,
+            70,
+            74
+          ],
+          "nom": "Agence des Faubourgs Neufs",
+          "lettres": [
+            244,
+            244,
+            240
+          ],
+          "rang0": 1
+        },
+        "cadence": {
+          "metier": "rideaux",
+          "rang": "T",
+          "c": [
+            40,
+            90,
+            160
+          ],
+          "nom": "Pressing Cadence",
+          "lettres": [
+            250,
+            250,
+            246
+          ],
+          "rang0": 1
+        },
+        "aurore": {
+          "metier": "beaute",
+          "rang": "T",
+          "c": [
+            226,
+            200,
+            196
+          ],
+          "nom": "Le Teint d'Aurore",
+          "lettres": [
+            150,
+            70,
+            80
+          ],
+          "fond": [
+            240,
+            226,
+            220
+          ],
+          "genre": "plume",
+          "rang0": 1
+        },
+        "pistache": {
+          "metier": "chocolat",
+          "rang": "T",
+          "c": [
+            120,
+            150,
+            80
+          ],
+          "nom": "La Pistache Rieuse",
+          "lettres": [
+            250,
+            246,
+            226
+          ],
+          "genre": "main"
+        },
+        "mistigri": {
+          "metier": "coiffure",
+          "rang": "T",
+          "c": [
+            20,
+            20,
+            22
+          ],
+          "nom": "Salon Mistigri",
+          "lettres": [
+            250,
+            250,
+            246
+          ],
+          "genre": "main"
+        },
+        "nacre": {
+          "metier": "beaute",
+          "rang": "T",
+          "c": [
+            236,
+            220,
+            224
+          ],
+          "nom": "La Nacre Mutine",
+          "lettres": [
+            170,
+            60,
+            100
+          ],
+          "fond": [
+            244,
+            234,
+            236
+          ],
+          "genre": "plume",
+          "rang0": 2
+        },
+        "zaatar": {
+          "metier": "tables",
+          "rang": "E",
+          "c": [
+            30,
+            60,
+            110
+          ],
+          "nom": "Le Zaatar Funambule",
+          "lettres": [
+            240,
+            220,
+            150
+          ],
+          "genre": "main"
+        },
+        "sylvestria": {
+          "metier": "bazar",
+          "rang": "P",
+          "c": [
+            60,
+            90,
+            40
+          ],
+          "nom": "Sylvestria",
+          "lettres": [
+            240,
+            236,
+            200
+          ],
+          "genre": "main"
+        },
+        "fourchette": {
+          "metier": "tables",
+          "rang": "E",
+          "c": [
+            150,
+            30,
+            36
+          ],
+          "nom": "La Fourchette Ravie",
+          "lettres": [
+            250,
+            240,
+            220
+          ],
+          "genre": "plume",
+          "rang0": 1
+        },
+        "girouettes": {
+          "metier": "hotel",
+          "rang": "T",
+          "c": [
+            236,
+            228,
+            208
+          ],
+          "nom": "Hôtel des Girouettes",
+          "lettres": [
+            30,
+            30,
+            30
+          ],
+          "fond": [
+            240,
+            234,
+            214
+          ]
+        },
+        "galet": {
+          "metier": "beaute",
+          "rang": "T",
+          "c": [
+            90,
+            110,
+            100
+          ],
+          "nom": "Spa du Galet Tiède",
+          "lettres": [
+            240,
+            240,
+            230
+          ],
+          "rang0": 1
+        },
+        "gerbe": {
+          "metier": "pain",
+          "rang": "E",
+          "c": [
+            200,
+            160,
+            80
+          ],
+          "nom": "La Gerbe Fière",
+          "lettres": [
+            90,
+            50,
+            20
+          ],
+          "fond": [
+            240,
+            226,
+            180
+          ],
+          "genre": "main",
+          "rang0": 1
+        },
+        "chevreau": {
+          "metier": "cafe",
+          "rang": "E",
+          "c": [
+            20,
+            20,
+            20
+          ],
+          "nom": "Le Chevreau Noir",
+          "lettres": [
+            240,
+            232,
+            210
+          ],
+          "store": [
+            24,
+            24,
+            24
+          ]
+        },
+        "croisette": {
+          "metier": "bazar",
+          "rang": "E",
+          "c": [
+            236,
+            236,
+            230
+          ],
+          "nom": "Croisette Ville",
+          "lettres": [
+            36,
+            120,
+            60
+          ],
+          "fond": [
+            244,
+            244,
+            240
+          ],
+          "rang0": 1
+        },
+        "menager": {
+          "metier": "ecran",
+          "rang": "T",
+          "c": [
+            60,
+            64,
+            70
+          ],
+          "nom": "Dépannage Ménager",
+          "lettres": [
+            250,
+            220,
+            60
+          ]
+        },
+        "quais": {
+          "metier": "cafe",
+          "rang": "P",
+          "c": [
+            48,
+            30,
+            26
+          ],
+          "nom": "Aux Deux Quais",
+          "lettres": [
+            250,
+            250,
+            246
+          ],
+          "genre": "main",
+          "store": [
+            168,
+            35,
+            28
+          ],
+          "rang0": 2
+        },
+        "pharma-m3": {
+          "metier": "vide",
+          "rang": "T",
+          "c": [
+            228,
+            232,
+            228
+          ],
+          "ens": "pharmacie",
+          "drapeau": "dr-croix",
+          "pieces": [],
+          "porte": null
+        }
+      },
+      "commerces": [
+        [
+          1,
+          0.3,
+          4.6,
+          "grelots"
+        ],
+        [
+          1,
+          9.0,
+          15.6,
+          "lamantin"
+        ],
+        [
+          1,
+          16.2,
+          21.4,
+          "myrtille"
+        ],
+        [
+          1,
+          22.0,
+          28.6,
+          "tamanoir"
+        ],
+        [
+          1,
+          31.0,
+          38.4,
+          "banque"
+        ],
+        [
+          1,
+          88.0,
+          95.5,
+          "dominos"
+        ],
+        [
+          1,
+          101.5,
+          109.5,
+          "heron"
+        ],
+        [
+          1,
+          116.5,
+          123.8,
+          "hanneton"
+        ],
+        [
+          1,
+          173.4,
+          178.0,
+          "pizzeria"
+        ],
+        [
+          1,
+          189.5,
+          196.5,
+          "hotel-m3"
+        ],
+        [
+          1,
+          211.5,
+          217.6,
+          "fenugrec"
+        ],
+        [
+          1,
+          218.2,
+          224.4,
+          "colombe"
+        ],
+        [
+          1,
+          229.8,
+          235.2,
+          "tamarin"
+        ],
+        [
+          1,
+          236.6,
+          242.6,
+          "cocotte"
+        ],
+        [
+          1,
+          262.9,
+          269.4,
+          "fairouline"
+        ],
+        [
+          1,
+          312.5,
+          318.5,
+          "wombat"
+        ],
+        [
+          1,
+          321.0,
+          327.0,
+          "kandake"
+        ],
+        [
+          1,
+          329.0,
+          334.8,
+          "pharma-m3"
+        ],
+        [
+          1,
+          336.0,
+          342.6,
+          "balthazin"
+        ],
+        [
+          -1,
+          5.0,
+          10.8,
+          "enigmes"
+        ],
+        [
+          -1,
+          11.4,
+          16.8,
+          "siphon"
+        ],
+        [
+          -1,
+          17.6,
+          23.4,
+          "lucioles"
+        ],
+        [
+          -1,
+          31.0,
+          37.5,
+          "echo"
+        ],
+        [
+          -1,
+          80.5,
+          88.5,
+          "libellule"
+        ],
+        [
+          -1,
+          92.5,
+          98.2,
+          "pharmacie"
+        ],
+        [
+          -1,
+          99.9,
+          105.9,
+          "faubourgs"
+        ],
+        [
+          -1,
+          106.6,
+          112.0,
+          "cadence"
+        ],
+        [
+          -1,
+          114.0,
+          119.2,
+          "aurore"
+        ],
+        [
+          -1,
+          127.0,
+          132.0,
+          "pistache"
+        ],
+        [
+          -1,
+          162.4,
+          168.0,
+          "mistigri"
+        ],
+        [
+          -1,
+          169.8,
+          174.8,
+          "nacre"
+        ],
+        [
+          -1,
+          178.2,
+          184.6,
+          "zaatar"
+        ],
+        [
+          -1,
+          226.0,
+          234.0,
+          "sylvestria"
+        ],
+        [
+          -1,
+          283.0,
+          289.2,
+          "fourchette"
+        ],
+        [
+          -1,
+          293.0,
+          299.5,
+          "girouettes"
+        ],
+        [
+          -1,
+          303.0,
+          308.6,
+          "galet"
+        ],
+        [
+          -1,
+          328.0,
+          333.6,
+          "gerbe"
+        ],
+        [
+          -1,
+          334.4,
+          340.4,
+          "chevreau"
+        ],
+        [
+          [
+            -0.6,
+            400.2
+          ],
+          9.0,
+          "croisette"
+        ],
+        [
+          [
+            -5.1,
+            413.3
+          ],
+          5.6,
+          "menager"
+        ],
+        [
+          [
+            -17.1,
+            399.3
+          ],
+          10.0,
+          "quais"
+        ]
+      ],
+      "voisines_distinctes": true,
+      "fronts_par_immeuble": true,
+      "angles_arrondis": true,
+      "variantes": true,
+      "rdc_sobre": true,
+      "terrasses": 0
     }
   },
   "catalogue": {
