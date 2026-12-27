@@ -7534,3 +7534,4 @@ Chaîne prévue : champs → rondpoint → elysees → georgev → etoile (rangs
 **Essai** `t611.test.mjs` : avec les anciennes bornes, 2 des 3 cas échouent ; avec les nouvelles, 3 passent. `lien-outils.mjs` : `construire` accepte des greffons esbuild.
 
 **Non vérifié.** Aucun essai de rendu ; précision des nuanceurs à 2 300 m de l'origine ; la carte avec 24 noms.
+- Après fusion avec T611 : le même check échoue 2 fois sur 2 sur `relais` T194 (1624.5 au lieu de -1) ; `relais.test.mjs` seul passe 19/19 deux fois : sensible à la charge, à reprendre.
