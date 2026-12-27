@@ -27,13 +27,6 @@ function triangles(paquet, garde, [g, y0, y1], z0, z1) {
   }
   return n;
 }
-/** Triangles du relief hauts de plus de 13 m et longs de plus des trois quarts de la parcelle. */
-const grands = (paquet, garde, [g, y0, y1]) => { let n = 0;
-  for (const m of paquet.mailles) { if (!garde(m)) continue; const p = m.att.position.a;
-    for (let i = 0; i < m.idx.length; i += 3) { const S = [0, 1, 2].map(k => { const j = m.idx[i + k]; return [...rue(p[3 * j], -p[3 * j + 2]), p[3 * j + 1]]; });
-      const y = S.map(q => q[1]), z = S.map(q => q[2]);
-      if (S.every(([x]) => g * x > 14 && g * x < 20.5) && Math.min(...y) > y0 - 0.1 && Math.max(...y) < y1 + 0.1 && Math.max(...y) - Math.min(...y) > 0.75 * (y1 - y0) && Math.max(...z) - Math.min(...z) > 13) n++; } }
-  return n; };
 const atlas = m => /^malesherbes-murs/.test(m.nom), pierre = m => /^malesherbes-pierre/.test(m.nom);
 
 describe('T674 : immeubles modernes du boulevard Malesherbes', () => {
@@ -51,10 +44,9 @@ describe('T674 : immeubles modernes du boulevard Malesherbes', () => {
       expect(triangles(paquet, atlas, temoin, 7, 40), `témoin ${genre}`).toBeGreaterThan(4);
       expect(triangles(paquet, atlas, [g, y0, y1], 0, 40), genre).toBe(0);
     }
-    // l'hôtel Sédille : son mur, d'un seul pan sur toute la parcelle jusqu'à la corniche, est dans le relief (deux triangles au moins recouvrent ses 14 m ; le relief haussmannien du témoin n'en a aucun)
+    // l'hôtel Sédille : son dessin est dans le relief, là où le relief haussmannien du témoin n'a rien d'aussi dense (T681 : mur percé, baies en creux ; t681-malesherbes.test.mjs)
     const S = parcelle('sedille');
-    expect(grands(paquet, pierre, S)).toBeGreaterThanOrEqual(2);
-    expect(grands(paquet, pierre, [S[0], S[1] - (S[2] - S[1]), S[1]])).toBe(0);
+    expect(triangles(paquet, pierre, S, 0, 14.6)).toBeGreaterThan(2 * triangles(paquet, pierre, [S[0], S[1] - (S[2] - S[1]), S[1]], 0, 14.6));
     // les rangs de glaces : au moins deux faces par glace au-dessus du hall
     const v = fiche.volumes.find(q => q.genre === 'verre');
     expect(triangles(paquet, pierre, v.parcelle, v.rdc, v.haut)).toBeGreaterThanOrEqual(v.travees * v.rangs * 4);

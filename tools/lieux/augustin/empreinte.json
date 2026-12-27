@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 13,
+  "version": 14,
   "constructeur": "augustin",
   "releve": {
    "bbox": [
@@ -19,7 +19,7 @@
   "annexes": [
    {
     "voisin": "malesherbes",
-    "version": 3,
+    "version": 5,
     "coupe": {
      "large": 19.5,
      "marge": 0
@@ -102,7 +102,7 @@
    },
    {
     "voisin": "pepiniere",
-    "version": 2,
+    "version": 3,
     "portee": 30,
     "garde": true,
     "coupe": {
@@ -124,8 +124,8 @@
     ],
     "ferme": [
      [
-      -508.65,
-      920.37,
+      -507.39,
+      921.19,
       10.2,
       0.6,
       123.1
@@ -133,17 +133,17 @@
     ],
     "barrieres": [
      [
-      -503.24,
-      912.44,
-      -513.72,
-      928.52
+      -501.98,
+      913.26,
+      -512.46,
+      929.34
      ]
     ]
    },
    {
     "voisin": "pepiniere",
     "porte": "arcade",
-    "version": 1,
+    "version": 2,
     "portee": 60,
     "garde": true,
     "coupe": {
@@ -210,7 +210,7 @@
    {
     "voisin": "pepiniere",
     "porte": "rome",
-    "version": 1,
+    "version": 2,
     "portee": 60,
     "garde": true,
     "coupe": {
@@ -425,7 +425,7 @@
     ],
     [
      13.31,
-     436.63,
+     435.13,
      32.51,
      453.63,
      18.9
@@ -606,11 +606,6 @@
      123.1,
      509.6,
      -161
-    ],
-    [
-     59.3,
-     510.8,
-     -137
     ],
     [
      79.4,
@@ -1351,11 +1346,11 @@
    ]
   }
  },
- "sha256": "24ee07fca77a7c711b135076bf5a5441387a106d11706781f028469c3ed8267b",
+ "sha256": "093569e99d3a3e183b4c06b5af1511af3aafb2e8297ef38cc9f5ea43bc1a7aac",
  "annexes": {
-  "augustin-malesherbes-v3.txt": "cb0cf5f61a233a628a4dc0328d24042a934e45da16493a79140f442b63c9e179",
-  "augustin-pepiniere-v2.txt": "11e177e66766861c9d2813f670dfc3051d965d7c48eabd0c4a20a993c2fbcf3d",
-  "augustin-pepiniere-arcade-v1.txt": "8ff3031ebd8d2576c5d21280d12cac9a419336934498688ab1c9016e7a707424",
-  "augustin-pepiniere-rome-v1.txt": "570c0eb54980038f51a2964211da848b2b4a537a669d214807e9bd78703ed37c"
+  "augustin-malesherbes-v5.txt": "30039f36e0181fcf525056c00b3025ffaaf585ad2946618661f7920b625300a6",
+  "augustin-pepiniere-v3.txt": "a12f09215901032138f26bd6e0f22758af6dceef0f24cd9360b5a7caadc7b949",
+  "augustin-pepiniere-arcade-v2.txt": "818532901f0f137431c6c5f4a69d8d1bfc7a37823d68c7bde7e3e854c29eb5b8",
+  "augustin-pepiniere-rome-v2.txt": "3dbe2dfd068025bb5256c9f8d24a2e1273b61abfeee29814c61d544fe909437e"
  }
 }

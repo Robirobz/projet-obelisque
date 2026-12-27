@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 9,
+  "version": 10,
   "constructeur": "pepiniere",
   "releve": {
    "bbox": [
@@ -823,6 +823,30 @@
      1070.3,
      -210.9,
      1065.1
+    ],
+    [
+     -204.6,
+     1041.1,
+     -208.9,
+     1037.4
+    ],
+    [
+     -208.9,
+     1037.4,
+     -209.0,
+     1030.6
+    ],
+    [
+     -111.9,
+     1027.5,
+     -108.6,
+     1027.2
+    ],
+    [
+     -108.6,
+     1027.2,
+     -105.15,
+     1029.0
     ]
    ],
    "fronts_au_voisin": [
@@ -1026,7 +1050,7 @@
    },
    {
     "voisin": "augustin",
-    "version": 2,
+    "version": 3,
     "coupe": {
      "long": 0,
      "depuis": 0,
@@ -1203,10 +1227,10 @@
    {
     "voisin": "augustin",
     "porte": "rome",
-    "version": 1,
+    "version": 2,
     "garde": true,
     "coupe": {
-     "depuis": 0,
+     "depuis": 0.515,
      "murs": -0.9,
      "large": 200,
      "large_murs": 200,
@@ -1220,12 +1244,12 @@
        1005.85
       ],
       [
-       -207.66,
-       985.24
+       -180.52,
+       992.11
       ],
       [
-       -208.67,
-       989.22
+       -181.53,
+       996.09
       ],
       [
        -127.24,
@@ -1238,12 +1262,12 @@
        1009.48
       ],
       [
-       -208.67,
-       989.22
+       -181.53,
+       996.09
       ],
       [
-       -210.75,
-       997.46
+       -183.61,
+       1004.33
       ],
       [
        -139.21,
@@ -1312,11 +1336,11 @@
    }
   ]
  },
- "sha256": "cfc4e42b4abb16e0876b391c55feae832df4cb4fd141825b721d69c880c2db1f",
+ "sha256": "54a7e40b789aaaaca0606a41dd595586823756e73daeb0fb974319f757f31adc",
  "annexes": {
   "pepiniere-havre-v3.txt": "e3cc9642c2139834d3575a97bc8e6418a75c7059d79e9c8ad7acce11993be921",
-  "pepiniere-augustin-v2.txt": "c6fde9b3e0d448d86cd3bda5b5bf9640cb1aa7a2b5c20b2802742a4a353fbc33",
+  "pepiniere-augustin-v3.txt": "1e219297794119d8c07952945dad0ebac11c07c4a0bf930f0a442fb9143af968",
   "pepiniere-augustin-arcade-v1.txt": "b4cc5ec7c68c1822bea4cb98d0407b51cd58727366de7f49da652ff513206aff",
-  "pepiniere-augustin-rome-v1.txt": "7c409c60e67267c5899e195b9b7d8540b26aeba21537b87a788a681046202b5b"
+  "pepiniere-augustin-rome-v2.txt": "156ab8468b1a6d9b23cd8fe3e1721b51d15db084e995159c31a448f6b10469dc"
  }
 }

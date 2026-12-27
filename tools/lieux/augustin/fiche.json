@@ -2,7 +2,7 @@
   "//": "Boulevard Haussmann vers l'ouest et place Saint-Augustin (T454, docs/details-augustin.md). Dessiné dans son repère : y le long du boulevard vers l'ouest (cap 194,2°), x vers le nord ; toutes les cotes de `style` y sont.",
   "rang": 6,
   "paquet": {
-    "version": 13,
+    "version": 14,
     "constructeur": "augustin",
     "releve": {
       "bbox": [
@@ -21,7 +21,7 @@
     "annexes": [
       {
         "voisin": "malesherbes",
-        "version": 3,
+        "version": 5,
         "coupe": {
           "large": 19.5,
           "marge": 0
@@ -104,7 +104,7 @@
       },
       {
         "voisin": "pepiniere",
-        "version": 2,
+        "version": 3,
         "portee": 30,
         "garde": true,
         "coupe": {
@@ -145,7 +145,7 @@
       {
         "voisin": "pepiniere",
         "porte": "arcade",
-        "version": 1,
+        "version": 2,
         "portee": 60,
         "garde": true,
         "coupe": {
@@ -212,7 +212,7 @@
       {
         "voisin": "pepiniere",
         "porte": "rome",
-        "version": 1,
+        "version": 2,
         "portee": 60,
         "garde": true,
         "coupe": {
@@ -1513,9 +1513,9 @@
         37.7
       ],
       [
-        -516.229,
-        915.426,
-        8.5,
+        -515.502,
+        915.61,
+        9.25,
         9.6,
         33.1
       ]
