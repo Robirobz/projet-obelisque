@@ -109,7 +109,7 @@ The place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Nota
 
 ## Limits true for any zone
 
-- Software captures only.
+- Not on iPhone.
 - At night the pack keeps its day textures (B570) and takes no photo pack. No reflection pass, no climbing onto terraces, nothing knocked over.
 - Each phone draws its own zones, crowd and fade: another player in an unloaded zone shows in the far scenery.
 - Never measured: opening at high speed; textures alternating with photos (B549).
