@@ -965,11 +965,11 @@ class Brouillon:
             m = ((x0 + x1) / 2, (y0 + y1) / 2); o = self.porte if axe is not axes[0] else (s['x'], s['y']); travers = lambda x, y: (x - o[0]) * axe[1] - (y - o[1]) * axe[0]; T = travers(*m)
             if self.rl and abs(T) < 4.5: continue                                  # la bordure d'un terre-plein
             if abs(travers(m[0] + nx, m[1] + ny)) >= abs(T): continue
-            k = 1 if (u[0] * axe[0] + u[1] * axe[1]) * T > 0 else -1; h = math.atan2(u[1] * k, u[0] * k)
+            k = 1 if (u[0] * axe[0] + u[1] * axe[1]) * (1 if self.st.get('sens_unique') else T) > 0 else -1; h = math.atan2(u[1] * k, u[0] * k)
             for q in np.arange(5.0, l - 5, 7.4):
                 x, y = x0 + u[0] * q + nx * 1.05, y0 + u[1] * q + ny * 1.05; P = p.profondeur(x, y)
                 if (P > 30 or self.rl) and all(dans(x + u[0] * e, y + u[1] * e) and p.lire(p.chaussee, x + nx * 0.3 + u[0] * e, y + ny * 0.3 + u[1] * e) for e in (-2.2, 0, 2.2, 5.0 * k)) and all(math.dist((x, y), g) > 9 for g in self.passages): L.append((P, x, y, h))
-        L.sort(); n = min(44, len(L)); L = [L[int((i + 0.5) * len(L) / n)] for i in range(n)]
+        L.sort(); n = min(self.st.get('garees_max', 44), len(L)); L = [L[int((i + 0.5) * len(L) / n)] for i in range(n)]
         return [[round(x, 2), round(y, 2), round(h, 4), int(i * 7 % 2), GARE[(i * 5) % len(GARE)]] for i, (_, x, y, h) in enumerate(L)]
 
     def plaques(self):

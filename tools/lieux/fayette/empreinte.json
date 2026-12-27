@@ -1,0 +1,80 @@
+{
+ "paquet": {
+  "version": 1,
+  "constructeur": "brouillon",
+  "releve": {
+   "bbox": [
+    2.3322,
+    48.8717,
+    2.3376,
+    48.8753
+   ],
+   "cadre": [
+    385.0,
+    660.0,
+    1105.0,
+    1385.0
+   ]
+  },
+  "style": {
+   "genre": "rue",
+   "repere": [
+    412.27,
+    1126.52,
+    47.45
+   ],
+   "cadre": [
+    -55,
+    55,
+    -40,
+    345
+   ],
+   "gorge": 14.3,
+   "hauteur": 22.0,
+   "maisons": true,
+   "etages_max": 8,
+   "portee": 45.0,
+   "aire": [
+    [
+     -10.54,
+     -4.56,
+     18.06,
+     20.44,
+     -33.25
+    ],
+    [
+     -10.0,
+     12,
+     10.0,
+     311
+    ]
+   ],
+   "bordures_depuis": [
+    0,
+    100
+   ],
+   "arbres_releve": [
+    -12,
+    12,
+    0,
+    330
+   ],
+   "garees": true,
+   "garees_max": 12,
+   "sens_unique": true,
+   "sol": [
+    512,
+    1536
+   ],
+   "barriere": [
+    -14.3,
+    14.3
+   ],
+   "main": [
+    "ecran",
+    "voile"
+   ]
+  }
+ },
+ "sha256": "2df1acb00cce8da0c4d1e98d4e24177d3f5bc150fded9978282c5683b326048f"
+}

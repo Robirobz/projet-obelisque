@@ -7572,3 +7572,7 @@ Résultat dans `docs/lieux/maubeuge.md`. Aucun code de jeu. Méthode : 23 tuiles
 - Panoramax : 1 555 images à moins de 9 m de l'axe (s -50 à 690), une trentaine regardées en planches ; BD TOPO : hauteur et matière par immeuble. Rien commité d'autre que le texte.
 - `details-maubeuge-sud.md` refait, `commerces.md` (devantures vues), `maubeuge.md` (coupes 3 et 4 déplacées sur des mitoyens).
 - Non vérifié : façade de Lorette à portique, immeuble PA00088960, mosaïque et plaques, la plupart des devantures, homonymes (3 noms cherchés seulement). Aucun essai de rendu.
+
+## T651 : rue La Fayette, fiche et premier paquet (27 déc., branche `claude/charming-gauss-d1gxvh`)
+
+Détail et mesures : `docs/lieux/fayette.md`. Deux options neuves du brouillon (`garees_max`, `sens_unique`), sans effet ailleurs. Normale de porte reprise d'`opera` (0,969445 ; 0,245307) : arrondie au millième, la règle `catalogue` la refusait. Vérifié : `npm run check -- --lieu fayette` ; `lieux`, `notables` et `lieu.test.mjs` (61 essais). Vitest entier et suites de rendu non lancés.
