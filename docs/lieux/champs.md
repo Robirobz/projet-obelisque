@@ -27,7 +27,7 @@ Liste : `tools/lieux/champs/notables.json`. **Reconnus en jeu** : Petit Palais, 
 - **Grand Palais** : colonnade, mosaïque et nef de verre y sont ; le porche est faux (trois arches, alors que le vrai est droit, à colonnes, entre deux massifs à groupes sculptés).
 - **Pont doré** : pylônes nus à bloc jaune, sans figures ni candélabres ; ramenés à x -509, ils se dressent devant les porches vus d'en face.
 - **Absents** : théâtre Marigny (un front d'immeubles inexistant à sa place), grille du Coq, Clemenceau, de Gaulle, mémorial Jean Moulin. **Méconnaissables** : les quatre pavillons des jardins, les trois bassins sans vasque. Ordre : B864 (fait, T562), puis B865.
-- **Œuvres encore protégées, au propriétaire de décider** : Bouquet of Tulips (-326 ; -161) et `Salon` (-170 ; -83), artistes vivants ; de Gaulle et le mémorial Jean Moulin, sculpteurs morts en 2020 et 2013.
+- **Œuvres encore protégées** : Bouquet of Tulips et `Salon`, artistes vivants, dessinées sur accord du propriétaire (T575) ; de Gaulle et le mémorial Jean Moulin, sculpteurs morts en 2020 et 2013.
 - **Photos** : Panoramax, liens dans la liste. Wikimedia a refusé presque toutes les demandes (429) ; les traits donnés de mémoire portent une `note`.
 
 ## T562, les notables dessinés (26 déc.)
@@ -42,7 +42,7 @@ D'après des photos Panoramax (liens dans `notables.json`), regardées et non ga
 - **Place prise** : colonnes à 7 pans et travées des flancs tous les 7 m (au lieu de 5,5) pour tenir sous 60 000 triangles.
 
 **Mesures v2** : 1 998 124 octets sur 2 097 152 (95 %), 59 601 triangles sur 60 000 au pire (reste 399), 35 appels sur 40, textures 17,0 Mio sur 24, 12 matériaux ; 1 491 838 octets téléchargés sur 1 600 000.
-**Limites** : à la caméra du jeu, la haie cache le bas de Marigny, on n'en voit que le haut et la coupole ; sculptures en silhouettes ; fronton et entrée de Marigny, canne de Clemenceau, figures des bassins de mémoire. Restent (B865) les quatre pavillons, Jean Moulin, et deux œuvres d'artistes vivants à décider.
+**Limites** : à la caméra du jeu, la haie cache le bas de Marigny, on n'en voit que le haut et la coupole ; sculptures en silhouettes ; fronton et entrée de Marigny, canne de Clemenceau, figures des bassins de mémoire. Restent (B865) les quatre pavillons et Jean Moulin.
 
 ## T572, corrections de la relecture du 27 déc.
 
@@ -55,3 +55,19 @@ Pièces : `commun/champs_bords.py`. Mesures v4 : 1 996 352 octets sur 2 097 152,
 - **Piège** : le retour d'un relief sur un mur à l'ombre prenait le soleil, d'un trait blanc : ses faces ont la normale du mur (`saillie`).
 - **Triangles repris** : murs que l'on ne voit d'aucun endroit (dos et sud du Grand Palais, cour du Petit derrière son aile), rideaux des bosquets au pas de 10 m.
 - **Limites** : un serveur pas redéployé ramène sur la place, chez les autres, le joueur qui marche sur le parvis (l'aire est plus grande que la sienne) ; temps d'image et iPhone non mesurés.
+
+## T575, « Bouquet of Tulips » et « Salon » (27 déc.)
+
+Deux œuvres encore protégées, **dessinées sur décision du propriétaire** (27 déc. : oui aux deux, artistes crédités), sous la même règle que l'arbre de bronze (T568, `tuileries.md`). L'accord ne vaut que pour elles ; **à revoir si le jeu rapporte un jour de l'argent**. Crédit dans `README.md` seulement : le propriétaire ne veut plus de crédits sur l'écran de départ (27 déc.).
+- **Pour en ôter une** : sa ligne `tulipes` ou `salon` dans `style.pieces` de la fiche, version montée, paquet rebâti ; une de nos statues reprend la place. Puis le crédit, `t575-oeuvres.test.mjs` et `notables.json`.
+- **Le bouquet** (Jeff Koons, 2019) : 12,62 m socle compris, onze tulipes (la douzième manque exprès, en mémoire des victimes des attentats), bronze, inox et aluminium peints, calcaire (paris.fr). Couleurs comptées sur les photos : deux jaunes, deux rouges, deux blanches, une bleue, une bleu ciel, une rose, une verte, une orange. Places des fleurs mesurées sur trois vues droites de l'œuvre (noirmontartproduction.com) ; bras penché vers l'est, d'après le Petit Palais derrière lui.
+- **`Salon`** (Alison Saar, 2024, inaugurée le 23 juin ; artiste et date dans OpenStreetMap, le CIO et culturetype.com) : femme de bronze sur une roche volcanique, flamme d'or sur la paume gauche, rameau d'olivier ; six sièges : tabouret d'honneur d'Afrique de l'Ouest, chaise d'enfant d'Amérique centrale, tambour de Chine, chaise en bois courbé, tabouret de traite, siège curule. **Les anneaux olympiques du sol ne sont pas dessinés** (emblème protégé). Cap 225 déduit des ombres d'une photo, cotes estimées sur l'artiste debout à côté : à l'estime.
+- Photos regardées, aucune gardée ni versée. Tout est tracé par `commun/oeuvres_champs.py`, en tubes.
+- **Matière** : `vcMetal`, celle des ornements de la place ; quatrième composante 2 pour la laque des tulipes (reflets et légère lueur), 0,32 pour le bronze, 1 pour l'or. 128 programmes avant et après l'ouverture. Ce qui regarde le ciel y tire au bleu : dalle et bordure sont peintes plus chaudes.
+- **Niveaux** : tulipes 4 810 triangles, 1 484 passé 42 m, rien passé 250 ; `Salon` 3 790 et 1 404 passé 26 m, rien passé 110. Posées à 10 cm, la hauteur du sol des jardins.
+- **Solides** : dalle, bloc (`zone-palais`, la caméra n'y entre pas), roche, jambes, chaque siège. On fait le tour des deux et on entre dans le cercle. Sol de gravier pris sur la pelouse.
+- **Triangles repris** : `caches.py` sert maintenant aussi à un lieu droit ; 2 188 triangles jamais vus ôtés (`champs/caches.txt`). À refaire quand le bâti change (6 min).
+- **Réparé en route** : depuis T557, le constructeur `champs` s'arrêtait sur une erreur (`self.FA`, absent d'un parc) ; réparé, il redonnait la v4 à l'octet près.
+
+**Mesures v5** : 2 062 988 octets sur 2 097 152 (v4 : 1 996 352), 1 540 731 téléchargés sur 1 600 000, 59 000 triangles au pire sur 60 000 (v4 : 58 973), 38 appels sur 40 (v4 : 36), textures 17,0 Mio, aucun matériau ni texture de plus. Page inchangée : aucun code du jeu n'a bougé, sauf le numéro de version du catalogue.
+**Limites** : depuis l'avenue, les bosquets cachent les deux œuvres ; le bouquet se voit depuis les pelouses du sud, et un arbre du relevé, à 27 m, le masque par endroits en venant de l'est. On ne s'assoit pas sur les six sièges (B908). iPhone et temps d'image non mesurés.

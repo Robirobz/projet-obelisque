@@ -7496,3 +7496,11 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 - `lieu/cadre.mjs` et `lieu/regles.mjs` appellent la vraie fonction du jeu au lieu d'en recopier le calcul. Plafond `cache` du jardin dans `t425` : 0,5 à 0,6 pour mille (une pose, auvent du kiosque de l'entrée).
 - Essayé avec la branche de la PR #265 fusionnée à part : sans conflit, ses essais `t506*` passent avec cette caméra.
 - Vu à la caméra du joueur en rendu logiciel, neuf poses avant et après. Suites de rendu non lancées, aucun iPhone.
+
+## T575 — « Bouquet of Tulips » et « Salon » aux Champs-Élysées (27 déc., builder-visual, branche `t575-oeuvres`)
+
+- Décision, sources, chiffres et limites : `docs/lieux/champs.md`, T575. Paquet v5, deux tours de construction identiques.
+- `Tas.tube` fait glisser le repère d'un anneau au suivant ; celui des statues du jardin change d'axe d'un coup et vrillait une tige courbe.
+- Pièges : le sol des jardins est à 10 cm (`SLAB_H`), un modèle posé à 0 y perd ses pieds ; un creux au bout d'une fleur demande une avancée qui revient en arrière, sommets partagés compris.
+- Essai `t575-oeuvres.test.mjs` : cinq cas, chaque arrêt avec son témoin sans les solides de l'œuvre.
+- Vu à la caméra du joueur en rendu logiciel, captures courtes. Suites de rendu non lancées, aucun iPhone.
