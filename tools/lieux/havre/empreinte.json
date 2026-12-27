@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 14,
+  "version": 15,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -1261,7 +1261,7 @@
   "annexes": [
    {
     "voisin": "pepiniere",
-    "version": 1,
+    "version": 2,
     "coupe": {
      "long": 0,
      "depuis": 0
@@ -1412,12 +1412,30 @@
        -222.78,
        780.13
       ]
+     ],
+     [
+      [
+       -314.43,
+       1099.45
+      ],
+      [
+       -330.76,
+       1115.7
+      ],
+      [
+       -340.98,
+       1105.42
+      ],
+      [
+       -324.65,
+       1089.17
+      ]
      ]
     ],
     "zone": [
      -130,
      -75,
-     20,
+     70,
      150
     ],
     "avant": 1.5,
@@ -1427,7 +1445,7 @@
      13,
      70
     ],
-    "pixels": 700,
+    "pixels": 1000,
     "yeux": [
      40,
      110,
@@ -1465,8 +1483,8 @@
    ]
   ]
  },
- "sha256": "3a6108d882c336f24b5dc8cc65d6f2a61b57878e4407ed89f69af77b84f9b882",
+ "sha256": "ff755a35341b03d2659136887a27acc98487941c690037e8c7f910a0cb2cf53d",
  "annexes": {
-  "havre-pepiniere-v1.txt": "0ad3fe4f2cedb313cd78c5b28d30f13491381842e08aefee7ff024d4a788c1d1"
+  "havre-pepiniere-v2.txt": "f77745017f30843ceb263294ae3cf0941e660bef63d7024deaae2dbf23373af5"
  }
 }

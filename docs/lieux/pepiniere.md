@@ -82,3 +82,21 @@ Détail et limites : `docs/details-pepiniere.md`, « T605 ». Noms de T604, hach
 - La vue lointaine ne garde pas les barrières de ville ni les potelets du voisin (trop fins pour le seuil).
 
 **Non vérifié** : nuit, temps d'image, iPhone, porte passée en voiture, annexe en échec sur un vrai réseau ; aucune suite de rendu ni vitest entier.
+
+## T671 (27 déc. 2026) : l'îlot au nord de la rue du Rocher vu de la cour de Rome, paquet v6
+
+**Ce qu'était la plaque.** Pas un pignon de notre paquet : le pignon que `havre` dresse entre deux maisons de son front de la rue de Rome (côté ouest, face à la gare), de 12 m au faîte. La découpe de T606 cachait à l'ouverture les 17 premiers mètres de la première maison (22,7 m) et gardait le reste ; chez nous ce front ne comptait que 4,8 m, ôtés par `caches.txt` (jamais vus de nos rues). Porte fermée, la vue lointaine de `havre` s'arrêtait 20 m à droite de l'axe (`zone`) : rien de l'îlot, et le même pignon flottait.
+
+**Fait.**
+- `style.pans` : le front de la rue de Rome de l'angle (-315,7 ; 1098,6) à (-331,81 ; 1114,64), 22,7 m, soit la première maison de `havre` au centimètre ; `style.fronts_au_voisin` écarte les 4,8 m que le relevé y donnait. Façade en relief à la hauteur de l'îlot (23 m, comme son bout de 8 m), combles joints à l'angle sans pignon entre eux (vu sur image), rez-de-chaussée à arcades comme la maison suivante de `havre`. Au-dessus de nos 23 m, le pignon de `havre` (26,1 m) ferme sa maison.
+- `annexes[havre].oter`, cinquième contour : la chaussée de la rue de Rome devant ce front. Le bout du faux front de gare (bord du relevé) y restait debout, en travers de la rue ; il part avec le bout fermé (1 679 triangles au lieu de 1 675).
+- Chez `havre` (`havre.md`, « T671 ») : la première maison part entière à l'ouverture, la vue lointaine prend l'îlot.
+
+**Mesuré** (`node test/lieu.mjs pepiniere`, v6) : OK. 1 599 764 octets (1 592 608 en v5), 49 181 triangles hors modèles (48 072), 51 597 au pire à portée de la porte (50 496), 30 appels. Annexe `pepiniere-havre-v2` : 93 184 octets (23 % des 400 000), 0,42 Mio, 2 799 triangles. Il reste aux trois annexes vers `augustin` 306 816 octets et 3,58 Mio. Vues, porte fermée puis ouverte, mêmes poses avant et après : 0 erreur de page, 76 appels et 144 422 triangles au plus (douze vues, rendu logiciel).
+
+**Regardé, non corrigé.**
+- **Pointe de l'îlot entre la rue de Rome et la rue Saint-Lazare** (face ouest, de (-215,2 ; 1099,8) à (-212,5 ; 1070,3)) : le raccord se voit. La moitié nord est à `havre` (façade à plat, comble sans lucarnes), la moitié sud à nous (relief, lucarnes) : le comble change de dessin au milieu de la face, vers y 1084, là où passe le partage du carrefour. À l'angle sud, une bande de pierre nue de 3 m environ, sombre, monte du sol au comble avec un pignon clair au-dessus. À faire : donner la face entière à un seul des deux paquets (contours `oter` des deux fiches), puis voir l'angle.
+- **Quatre potelets de `havre`** dans l'embouchure de la rue de Rome : la découpe sait les ôter (`retirer`, T607), essayé : le contrôle de `havre` trouve alors 12 cases d'arrêt sans rien de dessiné à 1,2 m, porte fermée. Ils ferment donc le bord de son aire ; laissés, avec le solide du quatrième.
+- Le rez-de-chaussée du nouveau front n'a pas de commerce (le relevé n'en donne pas de ce côté).
+
+**Non vérifié** : nuit, temps d'image, iPhone, porte passée en voiture ; aucune suite de rendu ni vitest entier.

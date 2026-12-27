@@ -161,3 +161,9 @@ Photos : Panoramax, surtout les prises de la Ville de Paris de juin 2024 à aoû
 - **Consulat** (y 128) : un drapeau uni vert pendu à une hampe horizontale à 6 m. Uni par choix : ni les couleurs ni le dessin d'un drapeau réel ; la vraie hampe est inclinée.
 - **Immeuble plat du côté sud** (`PLAT`, y 29,3 à 85, sur deux fronts du relevé) : une seule maison au dessin à enduit de l'atlas (le plus lisse des trois), sans balcon filant. Limites : ses deux premiers étages gardent les baies percées de leur front, le dessin garde ses persiennes, et la teinte est celle de l'atlas ; ce n'est pas la façade vraie.
 - **Regardé en jeu** (dix vues à 4 et 8 m, rendu logiciel) : l'immeuble plat, l'enseigne du hall, la bannière du fleuriste et le drapeau de face, les hachures et le drapeau de banque de près. Les trois bannières d'hôtel, sombres, ne se distinguent pas sur les vignettes : non vérifiées.
+
+## T671 (27 déc. 2026) : le coin de la cour de Rome, vu sur photo
+
+Quatre images Panoramax de 2025-07 (licence etalab-2.0), prises du carrefour et de l'embouchure de la rue du Rocher, regardées et non versées.
+- **Bout nord-est de l'îlot entre la rue de la Pépinière et la rue du Rocher** : immeuble de pierre à angle arrondi, rez-de-chaussée et entresol vitrés (café de chaîne, emblème rond vert, stores rayés, terrasse close), étages à balcons filants sur deux niveaux, comble d'ardoise à lucarnes. Déjà dessiné avec son café.
+- **Îlot au nord de la rue du Rocher** : bout étroit sur la cour, sous échafaudage et bâche blanche en 2025-07 ; son front sur la rue de Rome, face à la gare, n'est vu de face sur aucune de ces images : hauteur, ordonnance et rez-de-chaussée du front dessiné en T671 sont à l'estime [E], sans commerce.

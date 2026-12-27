@@ -7671,3 +7671,13 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - **Vérifié** : `npx tsc --noEmit`, `npx vitest run test/t633-opencities.test.mjs test/carte.test.ts test/lieux.test.mjs`, `node test/docs.mjs`. **Non lancé** : le vitest entier, toute suite de rendu ; deux sondes courtes `lieu.mjs --vue` (41 s chacune) pour la planche avant/après.
 - **Non vérifié** : l'exactitude des hauteurs (même source que notre tableau Haussmann) ; `docs/domaines/decor.md`, `tests.md` et `jeu.md` lus par sections seulement.
 - **Reste** : B929, dessiner la corniche à la hauteur mesurée, avec le vrai nombre d'étages, au lieu d'étages fixes de 3,1 m.
+
+## T671 : `pepiniere`, l'îlot au nord de la rue du Rocher vu de la cour de Rome (27 déc.)
+
+- Cause : la plaque de T606 n'était pas un pignon de `pepiniere` mais celui que `havre` dresse entre deux maisons de son front de la rue de Rome (triangles de 85 m², de 12 à 26,1 m, `havre-pierre-b`) ; la découpe par centre cachait 17 m des 22,7 m de la première maison. Trouvé en listant les grands triangles debout des deux paquets et de l'annexe, non sur les images.
+- `pepiniere` v6 : `style.pans` (front de 22,7 m, calé sur la maison de `havre`), `style.fronts_au_voisin` (les 4,8 m du relevé), cinquième contour `oter` (faux front de gare en travers de la rue de Rome). `havre` v15 : septième contour `oter` (la maison entière), `zone` de la vue lointaine de 20 à 70 m, `pixels` 700 à 1000. Aucun outil commun ni moteur touché.
+- Ordre de construction : `lieu.py pepiniere`, `havre-v13.txt` de l'historique copié sous le nom v15 puis `lieu.py havre --annexes` (découpe d'un paquet entier, pas d'un paquet déjà coupé), `lieu.py pepiniere` de nouveau quand sa découpe change. Le relevé de `pepiniere` vient d'un autre arbre de travail ; celui de `havre` n'existe nulle part.
+- Mesures : `pepiniere` 1 599 764 octets, 51 597 triangles au pire, 30 appels ; `havre` 1 986 296 octets, 59 735 triangles au pire, 40 appels ; annexes 93 184 et 99 708 octets, 0,42 et 0,55 Mio.
+- Essais écartés : `zone` à 70 m avec `pixels` 700, 60 046 triangles au pire (plafond 60 000) ; quatre potelets ôtés par `retirer`, 12 cases d'arrêt sans dessin.
+- Essai : `t606-cour-de-rome.test.mjs`, un cas de plus : l'aire de façade peinte tournée vers la cour sur ces 22,7 m dépasse la moitié de celle que `havre` y dessine porte fermée, `havre` montré n'y garde rien de son paquet et garde la maison suivante entière, et sa vue lointaine porte cette façade porte fermée.
+- Non corrigé : raccord de la pointe entre la rue de Rome et la rue Saint-Lazare (`docs/lieux/pepiniere.md`, « T671 »).

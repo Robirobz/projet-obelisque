@@ -2,7 +2,7 @@
   "//": "Rue du Havre et gare Saint-Lazare (T387, docs/details-haussmann.md). Dessiné dans son repère : y le long de la rue vers la gare (cap 124,7°), x vers la rue d'Amsterdam ; toutes les cotes de `style` y sont.",
   "rang": 5,
   "paquet": {
-    "version": 14,
+    "version": 15,
     "constructeur": "croisee",
     "releve": {
       "bbox": [
@@ -1263,7 +1263,7 @@
     "annexes": [
       {
         "voisin": "pepiniere",
-        "version": 1,
+        "version": 2,
         "coupe": {
           "long": 0,
           "depuis": 0
@@ -1414,12 +1414,30 @@
               -222.78,
               780.13
             ]
+          ],
+          [
+            [
+              -314.43,
+              1099.45
+            ],
+            [
+              -330.76,
+              1115.7
+            ],
+            [
+              -340.98,
+              1105.42
+            ],
+            [
+              -324.65,
+              1089.17
+            ]
           ]
         ],
         "zone": [
           -130,
           -75,
-          20,
+          70,
           150
         ],
         "avant": 1.5,
@@ -1429,7 +1447,7 @@
           13,
           70
         ],
-        "pixels": 700,
+        "pixels": 1000,
         "yeux": [
           40,
           110,

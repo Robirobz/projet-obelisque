@@ -136,3 +136,12 @@ Paquet v14 et annexe `havre-pepiniere-v1`. Le lien est déclaré par `pepiniere`
 - **Annexe** : 94 752 octets, 0,55 Mio, 2 065 triangles, 5 appels : barrière (bord sud-ouest, 17 m, et coin de la rue de Rome, 4,8 m), rue de la Pépinière et rue de Rome vues de la cour.
 - **Mesuré** (`node test/lieu.mjs havre`) : OK ; 59 382 triangles au pire (59 806 en v13), **40 appels sur 40** au pire endroit, près de la bulle (38 en v13, 43 sans les fontes), 1 986 416 octets.
 - **Limites** : plus un appel de libre. Vu de la cour, l'îlot de `pepiniere` montre un pignon aveugle là où ce paquet dessinait une façade à fenêtres (`pepiniere.md`, « T606 », à corriger avant l'ouverture de ce lieu). Quatre potelets (copies) restent dans l'embouchure de la rue de Rome. Deux travées de barrière manquaient déjà au dessin du bord sud-ouest en v13 (solides sans dessin derrière les autocars) : parties avec le bout fermé.
+
+## T671, l'îlot de `pepiniere` vu de la cour (27 déc.)
+
+Paquet v15 et annexe `havre-pepiniere-v2`, découpés du paquet v13 entier (aucun relevé, comme en T606).
+
+- **La plaque beige de T606 était notre pignon** entre les deux premières maisons du front ouest de la rue de Rome : la découpe cachait 17 m de la première (22,7 m) à l'ouverture. `annexes[pepiniere].oter`, septième contour : cette maison entière (de 0,3 m avant l'angle à 22,74 m, de 1,5 m devant à 13 m derrière). `pepiniere` la dessine (`pepiniere.md`, « T671 ») ; la suivante reste entière et son pignon ferme ce qui dépasse.
+- **Vue lointaine, porte fermée** : `zone` élargie de 20 à 70 m à droite de l'axe, pour prendre le bout de l'îlot et son front ; `pixels` 700 à 1000 pour tenir le plafond. Le faux front de gare de `pepiniere` n'y est plus (son bout fermé).
+- **Mesuré** (`node test/lieu.mjs havre`) : OK ; 59 735 triangles au pire sur 60 000 (59 382 en v14), 40 appels sur 40, 1 986 296 octets ; annexe 99 708 octets (94 752), 0,55 Mio, 2 422 triangles (2 065).
+- **Limites** : 265 triangles de libres, aucun appel. Les quatre potelets de l'embouchure de la rue de Rome restent : ôtés (`retirer`), le contrôle trouve 12 cases d'arrêt sans dessin. Pointe de l'îlot entre la rue de Rome et la rue Saint-Lazare : raccord visible, décrit dans `pepiniere.md`.
