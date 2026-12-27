@@ -294,3 +294,54 @@ Source : OpenStreetMap (chargé le 27 déc. ; dates de vérification de 2024 à 
 | 102 (1317,2468) | pharmacie | (pharmacie) | Pharmacie |
 | 83 (1304,2486) | boulangerie | Ô Grain | À l’Épi |
 | 102 (1326,2473) | café-tabac | Le Balto | Le Celtique |
+
+## La Fayette et Le Peletier (T632, 27 déc. 2026)
+Futurs `fayette` (jusqu'à s 311) et `peletier`. Qui est là : OpenStreetMap du 27 déc. (dates de passage surtout vides ou 2025-2026), non recoupé sur le web ; devantures vues sur Panoramax (juillet 2024 et 2025) côté La Fayette seulement. G = nord-ouest, D = sud-est ; s depuis la porte d'`opera`. Noms repris : Henri & Mila, Monoprune, Galeries Fayolette ; les autres sont neufs, écartés du vrai à l'oreille (à la main), **non cherchés sur le web ni au registre**. Banques, pharmacies, bâtiments publics : nom de métier.
+
+| s ; côté (x, y) | N° | Métier | Réel | Jeu |
+|---|---|---|---|---|
+| 0-55 G | | grand magasin | Galeries Lafayette | Galeries Fayolette |
+| 49 G (434,1174) | 1-3 La Fayette | vêtements | H&M | Henri & Mila |
+| 58 D (461,1159) | | local vide | (ex Minelli) | rideau baissé |
+| 83 D (477,1178) | 4 La Fayette | café | Paul Et Julienne | Jules et Pauline |
+| 92 D (483,1185) | | boulangerie | Ernest & Valentin | Fournil Armand |
+| 99-107 D (490,1192) | | maroquinerie ; bar | Maroquinerie Lafayette ; Le Royal | La Sacoche ; Le Régent |
+| 114 D (499,1201) | | pharmacie | Pharmacie Harrane | Pharmacie |
+| 122 D (503,1208) | | restauration rapide | Pomme de Pain | Miche Dorée |
+| 130 D (509,1214) | 10 La Fayette | café, chaîne | Comptoirs Richard | Comptoirs Ricochet |
+| 136 G (494,1235) | 5 La Fayette | restaurant | Tivoli | La Cascatelle |
+| 136-143 D (513,1218) | | restaurants | Gandhi Jis ; Midi 12 | Le Jasmin ; Douze Heures |
+| 142 G (494,1243) | | hôtel | Excelsior | Hôtel Éminence |
+| 150 G (504,1245) | | jeux | Le Damier de l'Opéra | La Case Noire |
+| 156 D (526,1232) | | téléphones | Vivre Mobile | Allô Portable |
+| 157-164 (509,1250 ; 532,1238) | | café ; restaurant | The Family ; À Côté | La Tablée ; Porte Voisine |
+| 172 D (538,1244) | | vêtements | Bruno Saint-Hilaire | Benoît Saint-Aubin |
+| 181 D (543,1251) | | déstockage | Dégrif des stocks | Fin de Série |
+| 181 G (525,1268) | | supérette | Monop' | Monoprune |
+| 205, 224 G (542,1285) | | pharmacies | Lafayette ; Haggiac | Pharmacie |
+| 209-212 G (544,1289) | 11 La Fayette | restauration rapide | Malatang Chenpanpan ; Krêp | Marmite Piquante ; La Galettière |
+| 243 D (588,1294) | | hôtel (auvents rouges) | Hôtel Banke | Hôtel Coffret |
+| 250 G (569,1321) | 13 La Fayette | primeur | Mon-marché.fr | La Cagette |
+| 271 G (586,1334) | 15 La Fayette | intérim | Appel Médical ; Randstad | Intérim Santé ; Rondeval |
+| 294 G (596,1355) | | restaurant | Il Palazzo | La Loggia |
+| 313 D (632,1349) | 22 La Fayette | assurance | Allianz | Alliage |
+| 320 D (637,1354) | 22 La Fayette | timbres | Yvert et Tellier | Le Timbre d'Or |
+| 333 D (646,1363) | 24 La Fayette | café (devanture vert sombre) | Good News | Bel Écho |
+| 338 G (627,1388) | | mutuelle | Carac | Mutuelle |
+| 343 D (653,1370) | | coiffeur | Claude Pascal | Camille Rameau |
+| 377-389 D (680,1391) | | banque ; restauration | Crédit Mutuel ; Cojean | Banque ; Verdurine |
+| 438 G (699,1457) | | restaurant (bandeau blanc) | Wowcrab | Crabe Comptoir |
+| 446 G (704,1463) | | salle des ventes | Leducq | Maison Delorme |
+| 464-482 G (720,1480) | 37-39 La Fayette | restaurant ; vide | Mûre ; (ex Long & Tee) | Framboisine ; vide |
+| 510 D (771,1495) | | tailleur | Atelier NA | L'Aiguille |
+| 536-545 D (770,1535) | 43 La Fayette | restauration | Med'eat ; Pizza di Loretta ; Dayz | Le Grand Bleu ; Four de Rosa ; Jour J |
+| 537-548 G (740,1535) | | restauration, cordonnier | Label Ferme ; Gontran ; Kisoro Sushi ; Cordonnier | La Métairie ; Maison Gontier ; Maki Lune ; Cordonnier |
+| 553 D (761,1544) | | beauté | Color Forever | Teinte Toujours |
+| 567 D (770,1562) | | restauration | mongoo | Mango Vert |
+| 581 D (757,1573) | 38 Le Peletier | supérette | PrimaPrix | Primo Tarif |
+| 586 G (733,1573) | | administration | DRAC Île-de-France | plaque lisse |
+| 621 D (748,1611) | | reprographie | Copy-Top | Repro Minute |
+| 622 G (730,1610) | | restauration | Goutu | La Bouchée |
+| 625 G (729,1613) | | opticien | Krys | Kryssandre |
+| 628 D (748,1619) | | librairie de BD | Bulles en tête | Cases en Cascade |
+| 635-637 G (720,1622) | | bar, restauration, serrurier | Le Monaco ; district cooking ; artisan | Le Rocher ; Cuisine de Quartier ; Serrurier |

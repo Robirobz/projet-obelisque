@@ -7538,3 +7538,9 @@ Résultat dans `docs/lieux/maubeuge.md`. Aucun code de jeu. Méthode : 23 tuiles
 - Sources lues : API OSM (6 tuiles, non commitées), opendata.paris.fr, index Panoramax (images refusées par le proxy, `data.geopf.fr` aussi).
 - Non vérifié : aspect des façades et devantures, hauteurs, homonymes des noms de jeu (aucune recherche), notice PA00088960, date de mort qui règle la protection du 14 rue d'Abbeville.
 - Rien en jeu, aucun essai de rendu.
+
+## T632 : relevé de la liaison La Fayette, Le Peletier (27 déc.)
+- `docs/details-fayette.md`, section « La Fayette et Le Peletier » de `docs/lieux/commerces.md`. Aucun code.
+- Sources : OSM 0.6, opendata.paris.fr, BD TOPO, Panoramax (La Fayette seulement ; Commons refusé, 429). Bruts hors dépôt.
+- Coupes : `maubeuge1` au droit d'un mitoyen ; `peletier` à 35 m du carrefour de Provence (37 voulus) ; porte de `fayette` à 31° de la rue.
+- Noms du jeu neufs non cherchés sur le web ni au registre.
