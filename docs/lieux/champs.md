@@ -43,3 +43,15 @@ D'après des photos Panoramax (liens dans `notables.json`), regardées et non ga
 
 **Mesures v2** : 1 998 124 octets sur 2 097 152 (95 %), 59 601 triangles sur 60 000 au pire (reste 399), 35 appels sur 40, textures 17,0 Mio sur 24, 12 matériaux ; 1 491 838 octets téléchargés sur 1 600 000.
 **Limites** : à la caméra du jeu, la haie cache le bas de Marigny, on n'en voit que le haut et la coupole ; sculptures en silhouettes ; fronton et entrée de Marigny, canne de Clemenceau, figures des bassins de mémoire. Restent (B865) les quatre pavillons, Jean Moulin, et deux œuvres d'artistes vivants à décider.
+
+## T572, corrections de la relecture du 27 déc.
+
+Pièces : `commun/champs_bords.py`. Mesures v4 : 1 996 352 octets sur 2 097 152, 1 490 387 téléchargés sur 1 600 000, 58 973 triangles au pire sur 60 000, 36 appels sur 40, textures 17,0 Mio, aucun matériau de plus.
+- **Porche du Grand Palais** : la haie de l'aire (y -176) coupait ses marches. L'aire gagne une troisième boîte, tournée (le parvis : 53 m sur 12,6), jusqu'au bout du massif sud, fermée d'un muret de 85 cm contre la culée du pont. Au bout sud, l'aire passe le muret de 7,5 m, pleins : la caméra qui recule au-delà reste dans l'aire, et l'aile du palais ne s'efface pas. Son sol relit en miroir la feuille d'avant la berge : ni texture ni couture de plus. Les marches arrêtent (monde plat, B904). Le porche du Petit Palais était déjà dégagé ; ses marches aussi arrêtent.
+- **La caméra n'entre plus dans les palais** : leurs solides de plus de 2 m portent `zone-palais` (`TAGS_PALAIS`, `zones/camera-mur.ts`) ; à pied, elle se rapproche du joueur au lieu d'y entrer, comme contre les terrasses du jardin, et un mur longé ne s'efface plus (`decor/devant.ts`). Poses dans un bâtiment (`camera-masse`) : 1 085 avant, 162 après, sur 111 000.
+- **Pont en vue** : entre les deux palais, haie de 85 cm et barrières rouges et blanches en travers de l'avenue. Ailleurs au sud (jardins du Cours la Reine), la haie de 3,4 m reste.
+- **Ouverture vue de la place** : les masses d'arbres étaient des blocs taillés de 9,6 m. Le bloc s'arrête à 7 m, assombri, et des houppiers ronds en sortent : les images d'arbres du lointain (`arbre-loin`, un appel), au bord des masses seulement. `lointain.ts` n'a pas bougé. Restent, de part et d'autre de l'avenue, quelques platanes que le lointain ne montre pas.
+- **Murs nus** : soubassement, pilastres, chambranles et bandeaux sur les flancs tournés au nord des deux palais ; baies à meneaux sur les volumes nus (théâtre des jardins, restaurant, petit pavillon) et à l'entrée de Marigny, vue en entier par-dessus une haie de 1,25 m ; bouts des haies basses fermés.
+- **Piège** : le retour d'un relief sur un mur à l'ombre prenait le soleil, d'un trait blanc : ses faces ont la normale du mur (`saillie`).
+- **Triangles repris** : murs que l'on ne voit d'aucun endroit (dos et sud du Grand Palais, cour du Petit derrière son aile), rideaux des bosquets au pas de 10 m.
+- **Limites** : un serveur pas redéployé ramène sur la place, chez les autres, le joueur qui marche sur le parvis (l'aire est plus grande que la sienne) ; temps d'image et iPhone non mesurés.

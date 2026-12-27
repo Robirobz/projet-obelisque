@@ -7429,3 +7429,11 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 - **Verre de la banque.** Rugosité 60 et métal 120 viraient au bleu du ciel : 120 et 50, vitres peintes plus sombres.
 - **Noms du carrefour.** À leur taille, 4 pixels de haut depuis la barrière : panneaux de 1 à 1,5 m en plus.
 - **Vérifié sans être livré** : `haussmann` rebâti sur place puis remis : `t559-raccord` passe en entier (8 essais) ; 1 768 036 octets (+58 140), 50 178 triangles au pire (+1 495), 38 appels et 21,6 Mio comme avant. C'est ce qui attend T570 à la fusion.
+## T572 — Champs-Élysées : corrections de la relecture du 27 déc. (builder-visual, branche `t572-champs`)
+
+- Fait, chiffres, piège et limites : `docs/lieux/champs.md`, section T572. Paquet v4, deux tours de construction identiques.
+- Essais : cinq cas de plus dans `client/test/champs.test.mjs` (marches longées, limite basse, caméra hors des palais, taille des houppiers contre le lointain, bouts des haies) ; tous échouent avec le paquet v3. `lieu/regles.mjs` et `lieu/cadre.mjs` posent la caméra comme le jeu contre un palais.
+- `brasCamera` : son écart de côté pouvait poser la caméra dans un mur mince, à un angle (6 poses autour du Petit Palais) ; le point d'arrivée est vérifié, pour le jardin aussi.
+- Corrigé en route : le sol du parvis s'arrêtait au ras du muret, la caméra dos au bord voyait le vide (`t423`) ; il déborde de 7 m.
+- Vu à la caméra du joueur en rendu logiciel (captures courtes). De la place (-60 ; -3) cap 180 : 81 appels et 124 166 triangles avant, 83 et 125 862 après ; sept autres vues, de -1 à +3 appels et de +296 à +2 010 triangles, passants compris.
+- Suites de rendu non lancées, aucun iPhone.

@@ -2,7 +2,9 @@
 Volumes à couleurs de sommet, comme les palais ; chaque pièce se dessine dans un repère `R`, 0 au sol."""
 import math
 
+from champs_bords import baie
 from palais import CLAIRE, OMBRE, PIERRE, dome
+from repere import Repere
 
 FER_VERT, DORE, BLANC, GRIS = (24, 52, 44), (222, 170, 58), (233, 229, 217), (126, 134, 138)
 
@@ -82,7 +84,10 @@ def marigny(R):
     # entrée vers l'avenue de Marigny : quatre pilastres, trois hautes baies, fronton, auvent de verre
     x0, x1, w, hc = 19.0, 31.4, 10.4, 9.4; R.bloc(x0, -w, x1, w, 0, hc, BLANC, 'sne'); R.bloc(x0, -w - 0.4, x1 + 0.4, w + 0.4, hc, hc + 0.9, CLAIRE, 'hbsne')
     for y in (-w + 0.6, -3.6, 3.6, w - 0.6): R.bloc(x1, y - 0.5, x1 + 0.3, y + 0.5, 0, hc, CLAIRE, 'sne')
-    for y in (-6.6, 0.0, 6.6): R.plan([(x1 + 0.05, y - 1.5, 4.4), (x1 + 0.05, y + 1.5, 4.4), (x1 + 0.05, y + 1.5, 8.4), (x1 + 0.05, y - 1.5, 8.4)], (74, 80, 84), (1, 0, 0)); R.plan([(x1 + 0.05, y - 1.5, 0), (x1 + 0.05, y + 1.5, 0), (x1 + 0.05, y + 1.5, 3.2), (x1 + 0.05, y - 1.5, 3.2)], (58, 46, 38), (1, 0, 0))
+    for y in (-6.6, 0.0, 6.6):
+        q = Repere(R, x1 + 0.02, y, -math.pi / 2); baie(q, 0, 3.0, 4.4, 8.2)
+        for k in (-1, 1): R.plan([(x1 + 0.09, y + k * 0.75 - 0.05, 4.4), (x1 + 0.09, y + k * 0.75 + 0.05, 4.4), (x1 + 0.09, y + k * 0.75 + 0.05, 8.2), (x1 + 0.09, y + k * 0.75 - 0.05, 8.2)], CLAIRE, (1, 0, 0))
+        R.plan([(x1 + 0.05, y - 1.5, 0), (x1 + 0.05, y + 1.5, 0), (x1 + 0.05, y + 1.5, 3.2), (x1 + 0.05, y - 1.5, 3.2)], (92, 66, 44), (1, 0, 0)); R.plan([(x1 + 0.07, y - 0.05, 0), (x1 + 0.07, y + 0.05, 0), (x1 + 0.07, y + 0.05, 3.2), (x1 + 0.07, y - 0.05, 3.2)], (52, 38, 28), (1, 0, 0))
     R.plan([(x1 + 0.3, -6.4, hc + 0.9), (x1 + 0.3, 6.4, hc + 0.9), (x1 + 0.3, 0, hc + 3.7)], BLANC, (1, 0, 0)); R.bloc(x1, -7.6, x1 + 2.8, 7.6, 3.5, 3.75, (74, 84, 80), 'hbsne')
     for s in (-1, 1): R.plan([(x0, s * 6.8, hc + 0.9), (x1 + 0.7, s * 6.8, hc + 0.9), (x1 + 0.7, 0, hc + 4.0), (x0, 0, hc + 4.0)], GRIS, (0, s, 2)); R.plan([(x1 + 0.7, s * 6.8, hc + 0.9), (x1 + 0.7, 0, hc + 4.0), (x1 + 0.7, 0, hc + 3.4), (x1 + 0.7, s * 5.6, hc + 0.9)], CLAIRE, (1, 0, 0))
 

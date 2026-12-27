@@ -387,6 +387,8 @@ class Brouillon:
         T = self.p.travers(x, y); s = self.s; k = -1 if T > 0 else 1; return s['ny'] * k, -s['nx'] * k
 
     # --------------------------------------------------------------- arbres
+    BOSQUET = (3.7, 9.6, 0.0, 3.6)                                                # bas, haut, sol, demi-largeur autour d'un tronc (m)
+
     def arbres(self):
         d, p = self.d, self.p; pts, g = [], {}
         if 'arbres_releve' in self.st: return self.arbres_releve(*self.st['arbres_releve'])
@@ -413,7 +415,7 @@ class Brouillon:
         proches = seuls[:: max(1, math.ceil(len(seuls) / (120 * self.allege)))]
         for x, y in proches: h = H(x, y); self.poses.setdefault('arbre', []).extend([x, 0.0, -y, h * 6.283, 0.72 + 0.2 * h])
         self.troncs = [(x, y, 'platane') for x, y in plat] + [(x, y, 'masse') for x, y in masse_] + [(x, y, 'seul') for x, y in proches]
-        if masse: self.G.bosquet(masse, 3.7, 9.6, 0.0, 3.6)
+        if masse: self.G.bosquet(masse, *self.BOSQUET)
         for x, y, k in self.troncs:
             if p.lire(jouable, x, y): self.solide(x, y, 0.3, 0.3, 'zone-arbre', 3.0)
             self.prendre(x, y, 0.45)
