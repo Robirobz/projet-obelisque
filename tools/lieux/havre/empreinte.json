@@ -1261,7 +1261,7 @@
   "annexes": [
    {
     "voisin": "pepiniere",
-    "version": 3,
+    "version": 4,
     "coupe": {
      "long": 0,
      "depuis": 0
@@ -1501,7 +1501,50 @@
       -251.39,
       1077.45
      ]
-    ]
+    ],
+    "garder": [
+     [
+      [
+       -211.06,
+       1071.06
+      ],
+      [
+       -209.28,
+       1065.28
+      ],
+      [
+       -212.34,
+       1064.34
+      ],
+      [
+       -214.12,
+       1070.12
+      ]
+     ]
+    ],
+    "ecarter": [
+     [
+      [
+       -210.0,
+       1036.0
+      ],
+      [
+       -197.0,
+       1036.0
+      ],
+      [
+       -197.0,
+       1039.0
+      ],
+      [
+       -210.0,
+       1039.0
+      ]
+     ]
+    ],
+    "fondre": {
+     "z-mur-ombre": "z-mur-dos"
+    }
    }
   ],
   "fondre_mailles": [
@@ -1521,6 +1564,6 @@
  },
  "sha256": "83971aab4595aacc1c25ae55729164bb61912adea91c165b75f8c8b5a5d5050e",
  "annexes": {
-  "havre-pepiniere-v3.txt": "ecc67ea6b8c3efab37a82c2e4e3bcc21268da234e2c403de84546175c0e58a68"
+  "havre-pepiniere-v4.txt": "e0c113066ac99b8942a6af5a699b6c2099f20b7130923ff94e4dfaa83f371e3f"
  }
 }
