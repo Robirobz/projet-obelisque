@@ -10,7 +10,7 @@
 //  6. (T68) CLAUDE.md dépasse 30 000 octets ou PLAN.md 50 000, ou PLAN.md a de nouveau un titre « Done », « Log » ou « Journal »,
 //     ou une ligne de journal datée (« - 20 Dec — … ») ;
 //  9. (T78) le texte complet de la licence MIT des modèles Rocketbox (des formes en sont tirées dans la page) n'est plus dans
-//     client/index.html (crédits de l'écran d'accueil) ;
+//     client/index.html (en commentaire) ;
 //  15. (T360) docs/domaines/zones.md dépasse 16 000 octets (l'histoire va dans docs/lieux/) ;
 //  16. (T364) le corps d'une compétence (.claude/skills/*/SKILL.md) dépasse 7 Ko ;
 //  8. (T70) Git suit un fichier sous qa/ (sauf qa/regression/accepte.json), ou une image de plus de 200 Ko ailleurs, hors liste IMAGES ;
@@ -41,8 +41,8 @@ let fails = 0; const check = (n, ok, d = '') => { console.log(ok ? 'ok  ' : 'ÉC
 const GENERES = /(^|\/)(humans|anim|crowd|far|map|marks|furniture)-data\.ts$/;
 
 // ---- 9. Licence MIT lisible dans la page
-{ const plat = t => t.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(), lic = plat(lire('tools/humans/proches/LICENCE-Rocketbox-MIT.md'));
-  check('la page porte la licence MIT complète des modèles Rocketbox (crédits de l\'accueil)', plat(lire('client/index.html')).includes(lic.slice(lic.indexOf('MIT License'))), ''); }
+{ const plat = t => t.replace(/<!--|-->/g, ' ').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(), lic = plat(lire('tools/humans/proches/LICENCE-Rocketbox-MIT.md'));
+  check('la page porte la licence MIT complète des modèles Rocketbox (en commentaire : crédits visibles sur GitHub seulement)', plat(lire('client/index.html')).includes(lic.slice(lic.indexOf('MIT License'))), ''); }
 
 // ---- 1. PLAN.md « Next »
 { const plan = lire('PLAN.md').split('\n'), s = plan.findIndex(l => /^## Next\b/.test(l)), e = plan.findIndex((l, i) => i > s && /^## /.test(l));

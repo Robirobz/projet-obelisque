@@ -66,6 +66,6 @@ Encore protégés, laissés de côté : Les Fils de Caïn (Landowski, mort en 19
 
 Les œuvres NC et M des deux jardins (tableaux ci-dessus) sont des figures originales de `tools/lieux/commun/figures.py` : corps MakeHuman (CC0) posé d'après photos, draperies, bêtes et roches en pâte, réduites comme les scans et rangées à part, dans `tools/lieux/commun/figures/`. Elles ressemblent par la pose, la taille et la matière, pas trait pour trait. L'Histoire est le miroir de `france-victorieuse`, bouclier compris.
 
-## Crédits du README et de l'écran de départ (complets depuis T505)
+## Crédits du README (complets depuis T505)
 
 « Sculptures du Louvre d'après des scans 3D sous licence CC BY 4.0, réduits et modifiés : HoangHiepVu (Louis XIV ; arc du Carrousel et ses soldats), percapto (La Montagne, Les Trois Nymphes, L'Action enchaînée, Hommage à Cézanne), 3Dystopia (La France victorieuse, Faune au chevreau), iceb (Thésée), crlnvl (Retour de chasse), pattarrian (Montaigne). Plan des hommes illustres : Paris 16, Wikimedia Commons, CC BY-SA 4.0. » Liens : `tools/lieux/commun/scans/LICENCES.md`.
