@@ -28,7 +28,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
 | T581 | (owner, 27 Dec, his photo) `havre`: glass bubble, pit, granite slabs of the cour de Rome | review | builder-visual | `havre.md`, T581; frame time not measured |
 | T627 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places, one after the other): `docs/lieux/maubeuge.md` | doing | orchestrator | Branch `claude/charming-gauss-d1gxvh`. Flat, cars, no Invader, Lariboisière finished, no train |
-| T651 | `fayette`: fiche, pack; volumes, façades, link | doing | builder | T627. v2, step 2 done (off game, `fayette.md`): lanes, ground, IGN heights; 1.18 MB, 18.2k tri, 21 calls; left: façades (B942, B943), life, link |
+| T651 | `fayette`: fiche, pack; volumes, façades, link | review | builder | T627. v3, step 3 done (off game, `fayette.md`): 30 surveyed shops under game names (`commerces_fiche.py`), neighbours never alike, B942 done; 1.45 MB, 27.7k tri, 25 calls. Left: B943, glazed block (B949), names to probe (B948), notables, life, link |
 | T650 | Server beyond 2,000 m (B913): `PORTEE_M` 3,500 (positions, climbs), `ZONES_PROTO` 9; Maubeuge fiches need `proto: 9`. Remains: redeploy the server once the places are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T627 |
 | T652 | `peletier`: first pack, `horsJeu` (`docs/lieux/peletier.md`); left: facades, stand-ins | review | builder | T627 |
 | T653 | `maubeuge1`: same steps | doing | builder | T627 |

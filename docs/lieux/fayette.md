@@ -37,3 +37,23 @@ Toujours **hors jeu**. Détail des champs : `fiche.md`, « Profil d'une rue à s
 - Le couloir de bus réel est plus long ; voitures garées : 12 d'un seul côté, contre 6 à D dans le relevé (étape « vie »).
 
 **Pas vérifié** : teinte des ombres portées (aucune mesure) ; le pictogramme vélo et le zigzag de près (vus de loin seulement) ; l'essai neuf n'a pas été montré rouge sur le paquet v1 ; temps d'image ; iPhone. Les taches mouvantes encore visibles au sol sont les ombres de nuages du jeu.
+
+## T651, étape 3 : façades et commerces (27 déc., paquet v3)
+
+Toujours **hors jeu**. Relevé des commerces : `commerces.md`, « La Fayette et Le Peletier ».
+
+- **30 devantures** à la place du relevé, 26 décrites dans la fiche (`style.boutiques`, outil commun `commun/commerces_fiche.py`), 4 sur des clefs communes (deux pharmacies à gauche, une à droite, le rideau baissé de s 58). Côté D de s 54 à 181 : Jules et Pauline, Fournil Armand, La Sacoche, Le Régent, Pharmacie, Poire de Mie, Comptoirs Ricochet, Le Jasmin, Douze Heures, Allô Portable, Porte Voisine, Benoît Saint-Aubin, Fin de Série ; Hôtel Coffret et ses stores rouges de s 221 à 258. Côté G : Henri & Mila (s 50 à 76, mêmes lettres que dans `opera`), La Cascatelle, Hôtel Éminence, La Case Noire, La Tablée, Monoprune, Marmite Piquante, La Galettière, La Cagette, Intérim Santé, Rondeval, La Loggia.
+- **Noms** : huit cherchés sur le web (liste dans `commerces.md`) ; un changé (Poire de Mie). Les autres ne sont pas cherchés, registre jamais consulté (B948).
+- **Teintes** : aucune mesure par commerce dans le relevé ; choisies par métier, sauf les stores rouges de l'hôtel (photo), Henri & Mila et Monoprune (repris).
+- **Devantures** : celles de `boutiques.py`, vitrines de 0,62 à 1,3 m de fond, bandeau et cadres en relief. Trois noms sur lambrequin (La Tablée, La Cagette, Le Coffret) : plus petits que sur un bandeau.
+- **Deux voisines jamais pareilles** : `voisines_distinctes` (brouillon) change le dessin d'une maison qui touche la même ; il n'y a que trois dessins de façade, la variété vient surtout des rez-de-chaussée.
+- **B942, réglé** : `fronts_par_immeuble` et deux lignes d'`etages`. Front G de s 204 à 316 : 19,9 ; 19,9 ; 23,0 ; 23,0 ; 23,0 m sur cinq maisons (IGN 21,0 ; 20,7 ; 23,1 ; 24,1). Front G de s 132 à 189 : 19,9 m, inchangé (IGN 18,3 et 18,4 : le pas d'étage de 3,1 m donne 16,8 ou 19,9).
+
+**Mesuré** (`lieu.mjs`), v2 puis v3 : 1 179 692 puis 1 446 388 octets (+266 696 ; 1 079 635 téléchargés) ; 18 200 puis 27 679 triangles au pire (+9 479) ; 21 puis 25 appels ; 16,7 puis 19,3 Mio de textures ; 14 puis 17 matériaux dérivés, 0 écart. Huit vues à la caméra du jeu, les mêmes avant et après : 30 à 41 appels devenus 35 à 46, 43 000 à 69 000 triangles devenus 57 000 à 83 000. Deux constructions de suite identiques à l'octet.
+
+**Reste** :
+- B943, pas réglé : le pan de 5 m à l'angle de la rue Pillet-Will (s 258, D) est toujours un mur nu sur toute sa hauteur (vue 590,9 ; 1318,2 ; cap -60,5). Un commerce posé dessus par `[[x, y], longueur, clef]` n'a rien donné : essai retiré.
+- B949 : l'immeuble vitré récent (s 277 à 310, D) garde une façade de pierre, aucun outil de façade de bureaux n'existe ; pas de métier primeur, intérim ni jeux dans `pieces_vitrine.py` (La Cagette et La Case Noire ont des vitrines de bazar et de librairie, les agences celle d'une banque) ; les rez-de-chaussée sans commerce au relevé gardent arcades et librairies vertes répétées.
+- Près de la porte (s 0 à 50) : rien de changé.
+
+**Pas vérifié** : lecture des noms à 8 m autrement que sur des vignettes de 600 pixels de large ; nuit ; un mât devant un nom (`mats_cap` non réglé, l'essai `t553-commerces` ne couvre pas ce lieu) ; temps d'image ; iPhone.

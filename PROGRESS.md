@@ -7590,3 +7590,7 @@ Détail et mesures : `docs/lieux/fayette.md`. Neuf : `tools/lieux/commun/profil_
 ## T652 : rue Le Peletier, fiche et premier paquet (27 déc., branche `claude/charming-gauss-d1gxvh`)
 
 Détail et mesures : `docs/lieux/peletier.md`. Genre de volume neuf `eglise_loin` (`commun/croisee.py`), sans effet sur les autres lieux (`lieux.test.mjs`). Vérifié : `npm run check -- --lieu peletier`. Vitest entier et suites de rendu non lancés.
+
+## T651, étape 3 : rue La Fayette, façades et commerces (27 déc., paquet `fayette` v3)
+
+Détail et mesures : `docs/lieux/fayette.md`. Neuf : `tools/lieux/commun/commerces_fiche.py` (clef `style.boutiques` : les commerces d'un lieu décrits dans sa fiche, inscrits dans `BOUTIQUES` et `RUE` le temps de la construction ; rien pour les lieux sans cette clef), option `voisines_distinctes` du brouillon. `fronts_par_immeuble` et `etages` règlent B942 ; B943 reste. Paquet : 1 446 388 octets (+266 696), 27 679 triangles au pire (+9 479), 25 appels (+4), 19,3 Mio (+2,6). `t651-commerces.test.mjs` : 5 essais ; sans `commerces`, `boutiques` ni `voisines_distinctes` dans la fiche, 4 échouent (le cinquième, « aucun vrai nom », passe alors à vide). Huit noms cherchés sur le web, un changé. Non lancés : vitest entier, suites de rendu.

@@ -317,7 +317,7 @@ Vus et absents du tableau :
 | 102 (1326,2473) | café-tabac | Le Balto | Le Celtique |
 
 ## La Fayette et Le Peletier (T632, 27 déc. 2026)
-Futurs `fayette` (jusqu'à s 311) et `peletier`. Qui est là : OpenStreetMap du 27 déc. (dates de passage surtout vides ou 2025-2026), non recoupé sur le web ; devantures vues sur Panoramax (juillet 2024 et 2025) côté La Fayette seulement. G = nord-ouest, D = sud-est ; s depuis la porte d'`opera`. Noms repris : Henri & Mila, Monoprune, Galeries Fayolette ; les autres sont neufs, écartés du vrai à l'oreille (à la main), **non cherchés sur le web ni au registre**. Banques, pharmacies, bâtiments publics : nom de métier.
+Futurs `fayette` (jusqu'à s 311) et `peletier`. Qui est là : OpenStreetMap du 27 déc. (dates de passage surtout vides ou 2025-2026), non recoupé sur le web ; devantures vues sur Panoramax (juillet 2024 et 2025) côté La Fayette seulement. G = nord-ouest, D = sud-est ; s depuis la porte d'`opera`. Noms repris : Henri & Mila, Monoprune, Galeries Fayolette ; les autres sont neufs, écartés du vrai à l'oreille (à la main), **non cherchés sur le web ni au registre**, sauf (T651, 27 déc., web seul) : Fournil Armand, Comptoirs Ricochet, Hôtel Coffret, Benoît Saint-Aubin, Rondeval, La Case Noire, Marmite Piquante, aucun commerce de ce nom trouvé ; « Miche Dorée » est une boulangerie de Montréal, remplacé par Poire de Mie (non cherché). Noms courants à revoir (B948) : Le Régent, Le Jasmin, La Tablée, La Loggia, La Galettière, La Cagette, Fin de Série, Allô Portable, La Sacoche. Banques, pharmacies, bâtiments publics : nom de métier.
 
 | s ; côté (x, y) | N° | Métier | Réel | Jeu |
 |---|---|---|---|---|
@@ -328,7 +328,7 @@ Futurs `fayette` (jusqu'à s 311) et `peletier`. Qui est là : OpenStreetMap du 
 | 92 D (483,1185) | | boulangerie | Ernest & Valentin | Fournil Armand |
 | 99-107 D (490,1192) | | maroquinerie ; bar | Maroquinerie Lafayette ; Le Royal | La Sacoche ; Le Régent |
 | 114 D (499,1201) | | pharmacie | Pharmacie Harrane | Pharmacie |
-| 122 D (503,1208) | | restauration rapide | Pomme de Pain | Miche Dorée |
+| 122 D (503,1208) | | restauration rapide | Pomme de Pain | Poire de Mie |
 | 130 D (509,1214) | 10 La Fayette | café, chaîne | Comptoirs Richard | Comptoirs Ricochet |
 | 136 G (494,1235) | 5 La Fayette | restaurant | Tivoli | La Cascatelle |
 | 136-143 D (513,1218) | | restaurants | Gandhi Jis ; Midi 12 | Le Jasmin ; Douze Heures |
