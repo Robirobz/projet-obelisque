@@ -32,7 +32,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T627 | **Rue de Maubeuge, whole street** (owner, 27 Dec): study done, `docs/lieux/maubeuge.md`. Holds at 3.3 km but the server clamp at 2,000 (B913). Link: La Fayette then Le Peletier; 6 places `fayette`, `peletier`, `maubeuge1`-`4`. Not seen in game or on iPhone | review | builder-gameplay | Branch `claude/charming-gauss-d1gxvh`; then one question to the owner |
 | T628 | Survey, south half: `docs/details-maubeuge-sud.md` | review | builder | T630 |
 | T629 | Survey, north half: `docs/details-maubeuge-nord.md` | review | builder | T631 |
-| T630 | Photos, IGN heights: `maubeuge1`, `maubeuge2` | doing | builder | T627 |
+| T630 | Photos, IGN heights: `maubeuge1`, `maubeuge2` | review | builder | T627 |
 | T631 | Same: `maubeuge3`, `maubeuge4` (B917) | doing | builder | T627 |
 | T632 | Survey of the link `fayette`, `peletier` | doing | builder | T627 |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
