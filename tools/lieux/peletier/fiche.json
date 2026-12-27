@@ -1,0 +1,171 @@
+{
+  "//": "T652. Rue La Fayette (suite, de la porte à s 311) puis rue Le Peletier jusqu'à la porte de `maubeuge1` (s 606). Dessin dans le repère de la rue La Fayette (y = la rue, x vers le sud-est) ; Le Peletier part à gauche, à 52 degrés, vers y = 198.",
+  "horsJeu": "T652 : pas encore raccordé à `fayette` (étape à part)",
+  "rang": 17,
+  "paquet": {
+    "version": 1,
+    "constructeur": "croisee",
+    "releve": {
+      "bbox": [
+        2.3353,
+        48.8727,
+        2.341,
+        48.8769
+      ],
+      "cadre": [
+        540.0,
+        800.0,
+        1300.0,
+        1660.0
+      ]
+    },
+    "style": {
+      "genre": "rue",
+      "repere": [
+        622.574,
+        1355.63,
+        47.45
+      ],
+      "cadre": [
+        -105,
+        40,
+        -35,
+        290
+      ],
+      "gorge": 10.0,
+      "hauteur": 22.0,
+      "maisons": true,
+      "etages_max": 8,
+      "portee": 45.0,
+      "sol": [
+        512,
+        1152
+      ],
+      "grain_route": [
+        0.1,
+        0.09
+      ],
+      "aire": [
+        [
+          -9.6,
+          -3.0,
+          9.2,
+          196.0
+        ],
+        [
+          -42.3,
+          175.72,
+          -28.5,
+          279.62,
+          52.65
+        ]
+      ],
+      "bordures_depuis": [
+        0,
+        100
+      ],
+      "arbres_releve": [
+        -80,
+        15,
+        -3,
+        280
+      ],
+      "barriere": [
+        -10,
+        10
+      ],
+      "main": [
+        "ecran",
+        "voile"
+      ],
+      "volumes": [
+        {
+          "genre": "eglise_loin",
+          "dans": [],
+          "axe": [
+            649.5,
+            1637.5,
+            99.5
+          ]
+        }
+      ],
+      "garees_lignes": [
+        [
+          4.6,
+          40,
+          4.6,
+          190
+        ],
+        [
+          -19.6,
+          219.7,
+          -68.3,
+          256.4
+        ]
+      ],
+      "pieces": [
+        {
+          "genre": "potelets",
+          "a": [
+            -6.2,
+            196.4
+          ],
+          "b": [
+            -3.8,
+            197.0
+          ],
+          "n": 3
+        }
+      ],
+      "ouverts": [
+        [
+          -105,
+          173
+        ]
+      ]
+    }
+  },
+  "catalogue": {
+    "octetsMax": 2097152,
+    "fermeture": "barriere",
+    "porte": -2,
+    "proto": 9,
+    "parent": "fayette",
+    "sansPlace": 0,
+    "x": 622.574,
+    "y": 1355.63,
+    "nx": 0.676251,
+    "ny": 0.736672,
+    "aire": [
+      [
+        687.683,
+        1426.856,
+        9.4,
+        99.5,
+        -42.55
+      ],
+      [
+        750.453,
+        1547.29,
+        6.9,
+        51.95,
+        10.1
+      ]
+    ],
+    "carte": {
+      "noms": [
+        [
+          "Rue Le Peletier",
+          636,
+          1545
+        ],
+        [
+          "Rue La Fayette",
+          668,
+          1405
+        ]
+      ]
+    },
+    "remplace": []
+  }
+}

@@ -1518,3 +1518,10 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | T631 | Survey `maubeuge3`/`4` from photos and IGN (nord doc); 2540–2950 photos old or none | done | builder | T627 |
 | T630 | Photos, IGN heights: `maubeuge1`, `maubeuge2` | done | builder | T627 |
 | T632 | Survey `fayette`, `peletier`: `docs/details-fayette.md`, shops in `commerces.md`. No photo of Le Peletier; no fiche, pack | done | builder | T627 |
+
+## Lignes raccourcies ou fermées (27 déc., lot Maubeuge, texte entier)
+
+| ID | Task | Status |
+|---|---|---|
+| B352 | Far-tree pictures (T141): judged smooth by the owner on 23 Dec, never timed (`?bench&feuilles=0` against `?bench` if a doubt comes back); move the atlas from the page (+97 KB) to the optional pack if the page must shrink; list either the core or the card from the balloon (+9,120 triangles there); lamp light on the pictures at night; drop the T88 fringes on trees that have a picture | backlog | — | — |
+| B745 | People's own draw calls: done by T431 | review |
