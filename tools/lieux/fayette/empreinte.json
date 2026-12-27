@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 5,
+  "version": 6,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -867,8 +867,9 @@
      48,
      52
     ]
-   }
+   },
+   "enrobe_lisse": true
   }
  },
- "sha256": "86f4e71b136ab6ae01309d867f2018d2d3fd570475695c17700bff6bdb3a3fcf"
+ "sha256": "bc30e61d71a0d07bc4ed68e630134f44673fc2b7c5449e02c8765ac2bd7fb8ae"
 }

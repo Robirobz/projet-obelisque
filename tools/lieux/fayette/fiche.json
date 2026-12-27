@@ -3,7 +3,7 @@
   "horsJeu": "T651 : pas encore raccordé à `opera` (étape à part)",
   "rang": 16,
   "paquet": {
-    "version": 5,
+    "version": 6,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -870,7 +870,8 @@
           48,
           52
         ]
-      }
+      },
+      "enrobe_lisse": true
     }
   },
   "catalogue": {
