@@ -33,7 +33,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T652 | `peletier`: first pack, `horsJeu` (`docs/lieux/peletier.md`); left: facades, stand-ins | review | builder | T627 |
 | T653 | `maubeuge1`: first pack, `horsJeu` (`docs/lieux/maubeuge1.md`); left: facades, link | review | builder | T627 |
 | T654 | `maubeuge2` v1 hors jeu ; reste façades, raccord | review | builder | T627 |
-| T655 | `maubeuge3`: same steps | doing | builder | T627 |
+| T655 | `maubeuge3` : 1er paquet, hors jeu | review | builder | T627 |
 | T656 | then `maubeuge4` | todo | builder | T655 |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |

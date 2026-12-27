@@ -7598,3 +7598,7 @@ Lieu `maubeuge1`, hors jeu (`docs/lieux/maubeuge1.md`). `croisee.py` : option `c
 ## T654, `maubeuge2`, fiche et premier paquet
 
 Détail et mesures : `docs/lieux/maubeuge2.md`.
+
+## T655 : lieu maubeuge3, fiche et premier paquet (27 déc.)
+
+Histoire et mesures : `docs/lieux/maubeuge3.md`. Aucun outil commun modifié. Hors jeu jusqu'au raccord avec `maubeuge2`.
