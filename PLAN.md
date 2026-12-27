@@ -35,7 +35,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B878 | Quays: flat left-bank wall, repeated façades, small barges | todo | | T580 |
 | B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |
 | T594 | **Louvre pyramids: walk, drive, ramp** (owner, 27 Dec) | doing | builder-gameplay | |
-| T633 | **OpenCities data in the draft tool** (owner, 27 Dec: "oui super idée"): real eaves heights and the shop list for a new place, credit on the player's map; trial on place Vendôme, kept `horsJeu` | doing | builder | Existing packs unchanged; no visual pass |
+| T633 | OpenCities: `docs/lieux/opencities.md` | review | builder | |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
 | T558 | **Notables around the square**: Rivoli front, Saint-Florentin done (T506) | doing | other session | With T504 (B876) |

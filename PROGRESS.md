@@ -7535,3 +7535,15 @@ Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici,
 - **Détail à portée** : seules les copies (`inst`) sortent du compte au pire endroit ; la `portee` d'un maillage est comptée quand même par `lieu.mjs`.
 - **Ton cuit face par face** : l'ombre de la gare découpait le cercle clair en morceaux bleus et beiges ; il a un ton fixe.
 - **Rebâtir** : le relevé demande api.openstreetmap.org et opendata.paris.fr ; un environnement à réseau limité doit les autoriser.
+
+## T633 — OpenCities dans l'outil de brouillon : égouts mesurés et commerces préremplis (27 déc., builder, branche `claude/beautiful-fermat-kr9m0u`)
+
+Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
+
+- **Fait.** `tools/map/opencities.py` (téléchargement figé au commit `13e46f74`, conversion demi-mètres → repère du jeu, jointure par identifiant OSM puis par position, règle de bon sens, tableau des commerces). `releves.py` : option de fiche `paquet.releve.opencities`, écrite par `lieu.py --nouveau`, absente des lieux existants. `brouillon.py` : `etages` lit `egout` d'abord. Crédit : troisième ligne du pied de la carte du joueur, README ; l'exception à la règle des crédits est écrite dans `docs/lieux/opencities.md`, pas dans `CLAUDE.md` §3 (laissé à l'orchestrateur : fichier à 10 octets de son plafond, et un builder ne change pas cette règle de lui-même).
+- **Lieux existants inchangés, mesuré** : `python3 tools/lieux/lieu.py augustin --releve` avec l'outil modifié (relevé retéléchargé) rend `augustin-v9.txt` au même sha256 (`aaf26548…`), `git status` sans paquet ni catalogue touché. Les autres lieux n'ont pas été rebâtis.
+- **Essai place Vendôme** (`LIEUX_RACINE`, rien de versionné) : 75 bâtiments sur 76 joints par identifiant, 0 par position, 0 refusé ; 58 immeubles sur 75 changent d'étages ; écart corniche dessinée / égout mesuré de 4,43 m à 0,78 m en moyenne. Paquet 910 800 octets (913 420 sans). Commerces : 75 préremplis, tous nommés, 15 avec adresse, 7 datés.
+- **Essai qui peut échouer** : `t633-opencities.test.mjs`, 7 cas ; trois casses volontaires le font échouer (montée non retirée : 2 cas ; jointure par identifiant coupée : 1 ; demi-mètres : 1).
+- **Vérifié** : `npx tsc --noEmit`, `npx vitest run test/t633-opencities.test.mjs test/carte.test.ts test/lieux.test.mjs`, `node test/docs.mjs`. **Non lancé** : le vitest entier, toute suite de rendu ; deux sondes courtes `lieu.mjs --vue` (41 s chacune) pour la planche avant/après.
+- **Non vérifié** : le crédit de la carte à l'écran (aucune capture de la carte) ; l'exactitude des hauteurs (même source que notre tableau Haussmann) ; `docs/domaines/decor.md`, `tests.md` et `jeu.md` lus par sections seulement.
+- **Reste** : B929 (réservé, à inscrire : `PLAN.md` est à 3 octets de son plafond) : dessiner la corniche à la hauteur mesurée, avec le vrai nombre d'étages, au lieu d'étages fixes de 3,1 m.
