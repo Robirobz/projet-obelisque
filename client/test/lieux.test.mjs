@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import * as Lieux from '../../shared/lieux';
-import { nomPaquet, ZONES } from '../../shared/zones';
+import { nomPaquet, paquetAnnexe, ZONES } from '../../shared/zones';
 
 const RACINE = new URL('../../', import.meta.url);
 const lire = f => readFileSync(new URL(f, RACINE));
@@ -21,16 +21,19 @@ describe('fiches des lieux', () => {
     const attendus = NOMS.filter(n => !ferme(n)).map(n => ({ n, rang: json(`tools/lieux/${n}/fiche.json`).rang })).sort((a, b) => a.rang - b.rang || a.n.localeCompare(b.n)).map(a => a.n);
     expect(ZONES.map(z => z.nom)).toEqual(attendus);
     expect(readdirSync(new URL('shared/lieux/', RACINE)).sort()).toEqual([...NOMS.map(n => `${n}.ts`), 'index.ts'].sort());
-    expect(readdirSync(new URL('client/public/zones/', RACINE)).sort()).toEqual(TOUS.map(nomPaquet).sort());
+    expect(readdirSync(new URL('client/public/zones/', RACINE)).sort()).toEqual(TOUS.flatMap(z => [nomPaquet(z), ...(z.annexes ?? []).map(a => nomPaquet(paquetAnnexe(z.nom, a)))]).sort());
   });
   it.each(NOMS)('%s : catalogue généré et paquet à jour de la fiche', async nom => {
     const f = json(`tools/lieux/${nom}/fiche.json`), z = TOUS.find(c => c.nom === nom);
     // T563 : `velos` et `scooters` viennent du paquet (velos.test.mjs le compare)
-    expect(z).toEqual({ nom, version: f.paquet.version, ...f.catalogue, ...(z.velos ? { velos: z.velos } : {}), ...(z.scooters ? { scooters: z.scooters } : {}) });
+    // T600 : `annexes` vient de la recette du paquet
+    const annexes = f.paquet.annexes?.map(({ voisin, porte, version, portee }) => JSON.parse(JSON.stringify({ voisin, porte, version, portee })));
+    expect(z).toEqual({ nom, version: f.paquet.version, ...f.catalogue, ...(annexes ? { annexes } : {}), ...(z.velos ? { velos: z.velos } : {}), ...(z.scooters ? { scooters: z.scooters } : {}) });
     const module = await import(`../../shared/lieux/${nom}.ts`);
     for (const [cle, e] of Object.entries(f.exports ?? {})) expect(module[cle]).toEqual(e.valeur);
     const e = json(`tools/lieux/${nom}/empreinte.json`);
     expect(e.paquet).toEqual(f.paquet);
     expect(createHash('sha256').update(lire(`client/public/zones/${nomPaquet(z)}`)).digest('hex')).toBe(e.sha256);
+    for (const a of z.annexes ?? []) { const fichier = nomPaquet(paquetAnnexe(nom, a)); expect(createHash('sha256').update(lire(`client/public/zones/${fichier}`)).digest('hex'), fichier).toBe(e.annexes?.[fichier]); }
   });
 });

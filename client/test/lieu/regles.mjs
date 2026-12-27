@@ -133,7 +133,7 @@ function annexes(k) {
   return { valeur: o, taux, ok: taux <= 1, mesure: l.length ? `${l.map(a => a.cle).join(', ')} : ${o} octets sur ${ANNEXE.OCTETS} (${part(o, ANNEXE.OCTETS)}), textures ${(g / 1048576).toFixed(2)} Mio sur 4 (${part(g, ANNEXE.TEXTURES)})` : 'aucune annexe', points: [], aide: 'alléger la vue lointaine : `pixels` plus haut, `sol` plus court, `demi`' };
 }
 function textures(k) {
-  const gpu = k.paquet.gpuPrincipal ?? k.paquet.gpu;
+  const gpu = k.paquet.gpu - (k.paquet.annexes ?? []).reduce((n, a) => n + a.gpu, 0);
   return { valeur: Math.round(gpu), taux: gpu / PLAFONDS.textures, ok: gpu <= PLAFONDS.textures, mesure: `textures ${(gpu / 1048576).toFixed(1)} Mio sur 24 (${part(gpu, PLAFONDS.textures)})`, points: [], aide: 'réduire une feuille (dimensions, canaux)' };
 }
 function materiaux(k) {

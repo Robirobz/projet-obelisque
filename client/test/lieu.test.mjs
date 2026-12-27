@@ -62,6 +62,8 @@ describe('chaque règle échoue sur une copie abîmée', () => {
     echoue(paquet(K, { mailles: [...K.paquet.mailles, { ...m, tri: 60_000 }] }), 'budget-triangles');
     echoue(paquet(K, { mailles: [...K.paquet.mailles, ...Array(20).fill({ ...m, tri: 0 })] }), 'budget-appels');
     echoue(paquet(K, { gpu: 24 * 1048576 + 1 }), 'budget-textures');
+    echoue(paquet(K, { annexes: [{ cle: 'x', x: 0, y: 0, portee: 150, octets: 400_001, gpu: 0 }] }), 'budget-annexes');
+    echoue(paquet(K, { annexes: [{ cle: 'x', x: 0, y: 0, portee: 150, octets: 0, gpu: 5 * 1048576 }], gpu: K.paquet.gpu + 5 * 1048576 }), 'budget-annexes');
     const { color, ...att } = m.att; expect(color).toBeTruthy();
     echoue(paquet(K, { mailles: [{ ...m, att }] }), 'budget-materiaux');
   });
@@ -90,7 +92,7 @@ describe('chaque règle échoue sur une copie abîmée', () => {
     echoue(monde({ solidesPaquet: [...K.monde.solidesPaquet, boite(q.x, q.y, 0.5, 0.5)] }), 'vie-solides');
   });
   it('toutes les règles ont leur copie abîmée', () => {
-    const essayees = ['marche-mur-invisible', 'marche-corps', 'marche-genou', 'marche-poches', 'solide-sans-dessin', 'marche-eau', 'porte', 'budget-octets', 'budget-triangles', 'budget-appels', 'budget-textures', 'budget-materiaux', 'raccord', 'catalogue', 'camera-pres', 'camera-derriere', 'camera-coupe', 'camera-masse', 'vie-gens', 'vie-autos', 'vie-sieges', 'vie-solides'];
+    const essayees = ['budget-annexes', 'marche-mur-invisible', 'marche-corps', 'marche-genou', 'marche-poches', 'solide-sans-dessin', 'marche-eau', 'porte', 'budget-octets', 'budget-triangles', 'budget-appels', 'budget-textures', 'budget-materiaux', 'raccord', 'catalogue', 'camera-pres', 'camera-derriere', 'camera-coupe', 'camera-masse', 'vie-gens', 'vie-autos', 'vie-sieges', 'vie-solides'];
     expect(Object.keys({ ...R, ...resultats.get('madeleine') }).sort()).toEqual(essayees.sort());
   });
 });

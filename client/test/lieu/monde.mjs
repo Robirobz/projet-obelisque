@@ -38,7 +38,7 @@ export async function charger(nom) {
   const annexes = await Promise.all((cat.annexes ?? []).filter(a => [...ZONES, ...HORS_JEU].some(z => z.nom === a.voisin)).map(a => lireAnnexe(cat, a)));
   const joindre = () => {
     const p = lirePaquet(brut.slice(), cat, texte.length);
-    p.gpuPrincipal = p.gpu; p.annexes = annexes.map(x => ({ ...x.info }));
+    p.annexes = annexes.map(x => ({ ...x.info }));
     for (const x of annexes) joindreAnnexe(p, x.info.cle, x.relire());
     // les bouts fermés que les annexes remplacent ne sont pas dessinés à leur portée
     const la = new Set(annexes.map(x => x.info.cle));
