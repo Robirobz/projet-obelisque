@@ -16,9 +16,10 @@ import raccord as RA
 import rondpoint_jardin as JA
 import rondpoint_theatre as TH
 import sol_lieu as SL
+import vue_lointaine as VL
 from jardin import massif_solide
 from repere import Repere, dedans
-from zones_outils import ReliefRenvoi
+from zones_outils import ReliefRenvoi, trancher
 
 MARIGNY, THEATRE, CIRQUE = (-638.0, 84.0), (-782.0, -101.0), (-709.0, 87.0)       # un point dans chaque emprise du relevé
 PIERRE = (208, 198, 176)
@@ -109,6 +110,18 @@ class RondPoint(B.Brouillon):
         """Ce qui barre une rue au bord du cadre : un seul bac et sa haie sur toute la longueur (408 bacs de 3 m coûtaient 9 000 triangles)."""
         L = math.dist(a, b); F, s, _ = self.boite(math.atan2(b[1] - a[1], b[0] - a[0]) - math.pi / 2)((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
         F.bloc(-0.45, -L / 2, 0.45, L / 2, 0, 0.72, (186, 180, 168), 'oe' if L > 2 else 'hsnoe'); F.bloc(-0.36, -L / 2, 0.36, L / 2, 0.72, 1.45, (70, 104, 54), 'hoe' if L > 2 else 'hsnoe'); s(0.0, 0.0, 0.45, L / 2, 'zone-jardiniere', 1.5)
+
+    PIXELS = 24
+
+    def _matieres(self, mailles, textures, mats, copies):
+        """T680 : le sol s'arrête à la porte de `champs` ; tant que `champs` n'est pas là, ses triangles mêmes, vus de l'avenue, tiennent sa place (`repli-*`)."""
+        super()._matieres(mailles, textures, mats, copies); x, y, nom = self.s['x'], self.s['y'], self.nom
+        for e in mailles:
+            if e['nom'].startswith(tuple(nom + '-' + k for k in ('sol', 'bordures', 'peinture'))): e['m'] = trancher(e['m'], 'x', x)[0]
+        mailles[:] = [e for e in mailles if e['m'].tri()]
+        poses = [(px, py, a, q) for px, q in ((x - 2, 4 * self.PIXELS), (x - 40, self.PIXELS), (x - 110, self.PIXELS), (x - 190, self.PIXELS), (x - 300, self.PIXELS)) for py in (y - 30, y - 8, y + 8, y + 30) for a in (-22, 0, 22)]
+        n = VL.poser(mailles, textures, mats, 'champs', 'repli', poses, k=4, sans=('champs-peinture', 'champs-eau', 'champs-jet'), zone=(x, -230, -100, 140), sol=(x, -100), k_sol=6, modeles=[('tronc-loin', 'i-tronc')])
+        copies.append(VL.arbres_loin('champs', 'houppiers', 'repli-arbres')); print('vue lointaine de champs : %d triangles' % n)
 
     def rendre(self):
         sim, vie, mailles, *reste = super().rendre()
