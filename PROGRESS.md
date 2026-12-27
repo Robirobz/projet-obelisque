@@ -7517,3 +7517,7 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 - Choix, mesures et limites : `docs/lieux/champs.md` ; cotes : `docs/details-champs.md`. Paquet `champs` v6, module `petit_palais.py`.
 - Un Grand Palais d'après photos avait aussi été dessiné sur cette branche ; celui de T562, fusionné entre-temps, est gardé.
 - Trouvé en route : le mur percé du tour (`_flancs`) passait devant les ailes, en retrait de 2,7 m.
+
+## T613 — Champs-Élysées, avenue basse : relevé et premier brouillon (27 déc.)
+- Lieu `elysees` (rang 21, `proto` 10, `horsJeu` faute de `rondpoint`) ; détail et suite dans `docs/lieux/elysees.md`, relevé dans `docs/details-elysees.md`.
+- Vérifié : `npm run check -- --lieu elysees` (OK, 4 étapes, zones 230/230) ; une sonde `lieu.mjs --court`. Aucune suite de rendu, vitest entier non lancé, rien sur iPhone.
