@@ -67,3 +67,13 @@ Toujours **hors jeu**. Relevé et état des noms : `commerces.md`, « Maubeuge n
 **Reste** (`maubeuge.md`, « Restes ») : B978, B979.
 
 **Pas vérifié** : la lecture en jeu de chacun des 41 noms (six vus) ; un mât devant un nom (`t553-commerces` ne couvre pas ce lieu) ; les hauteurs contre l'IGN après `fronts_par_immeuble`, hors les trois fronts de B966 (pas de BD TOPO dans cet arbre) ; les lampadaires à crosse la nuit (pas de lueur déclarée) ; nuit ; temps d'image ; iPhone ; suites de rendu ; vitest entier. La construction a tenté un téléchargement refusé (`dl.polyhaven.org`), comme à l'étape 2.
+
+## T656, étape 5 : raccord à `maubeuge4`, métiers de quartier (27 déc., paquet v4)
+
+Toujours **hors jeu**. Détail du raccord : `maubeuge4.md`, même titre.
+
+- `voisin` : `loin-maubeuge4-*` (sol, volumes, mur, mur-dos) tirés du paquet de `maubeuge4` v3, `porte-maubeuge4` à 0,45 m au-delà de l'aire (à 0,95 m, quatre cases d'arrêt restaient sans dessin à 1,2 m). `fronts_net` : les fronts s'arrêtent 7 m avant la porte à l'ouest, 1 m avant à l'est.
+- **B980** : sept clefs passées aux métiers de quartier, relues contre `commerces.md` : `croisette` et `sylvestria` (supérette, épicerie) `epicerie` ; `lucioles` (caviste) `cave` ; `wombat` et `cadence` (pressings) `laverie` ; `siphon` (plombier) `outils` ; `faubourgs` (immobilier) `agence`.
+- **B978** : posés, L'Atelier Renoncule (fleuriste, `fleurs`, s 110 côté pair), Orvia Emploi (s 185 côté impair), Intérim trois fois (s 203 impair, s 270 et 304 pair) et Intérim Technique (s 281 pair), métier `emploi`. Non posés : le second front d'Orvia Emploi, les cycles (aucune pièce), les agences des n° 55 et 76 (places prises ou hors du lieu).
+- Milieu du carrefour et pans nus au loin : non repris (plafond d'appels de l'étape) ; vu sur une capture (1332 ; 2506 ; cap 50) : refuge de granit, poteaux, passants, pas de pan nu.
+- **Mesuré** (`lieu.mjs`), v3 puis v4 : 1 607 848 puis 1 654 172 octets (1 234 706 téléchargés) ; 46 567 puis 46 222 triangles au pire ; 26 puis 31 appels ; 19,8 puis 20,1 Mio de textures ; 18 puis 19 matériaux dérivés, 0 écart. Toutes les règles passent.

@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 3,
+  "version": 4,
   "constructeur": "magenta",
   "releve": {
    "bbox": [
@@ -1137,7 +1137,7 @@
      "genre": "plume"
     },
     "wombat": {
-     "metier": "rideaux",
+     "metier": "laverie",
      "rang": "T",
      "c": [
       60,
@@ -1206,7 +1206,7 @@
      ]
     },
     "siphon": {
-     "metier": "bain",
+     "metier": "outils",
      "rang": "T",
      "c": [
       30,
@@ -1221,7 +1221,7 @@
      ]
     },
     "lucioles": {
-     "metier": "the",
+     "metier": "cave",
      "rang": "T",
      "c": [
       64,
@@ -1274,7 +1274,7 @@
      "rang0": 2
     },
     "faubourgs": {
-     "metier": "image",
+     "metier": "agence",
      "rang": "T",
      "c": [
       70,
@@ -1290,7 +1290,7 @@
      "rang0": 1
     },
     "cadence": {
-     "metier": "rideaux",
+     "metier": "laverie",
      "rang": "T",
      "c": [
       40,
@@ -1398,7 +1398,7 @@
      "genre": "main"
     },
     "sylvestria": {
-     "metier": "bazar",
+     "metier": "epicerie",
      "rang": "P",
      "c": [
       60,
@@ -1509,7 +1509,7 @@
      ]
     },
     "croisette": {
-     "metier": "bazar",
+     "metier": "epicerie",
      "rang": "E",
      "c": [
       236,
@@ -1578,6 +1578,67 @@
      "drapeau": "dr-croix",
      "pieces": [],
      "porte": null
+    },
+    "renoncule": {
+     "metier": "fleurs",
+     "rang": "T",
+     "c": [
+      44,
+      84,
+      60
+     ],
+     "nom": "L'Atelier Renoncule",
+     "lettres": [
+      246,
+      240,
+      226
+     ],
+     "genre": "plume"
+    },
+    "orvia": {
+     "metier": "emploi",
+     "rang": "T",
+     "c": [
+      22,
+      70,
+      120
+     ],
+     "nom": "Orvia Emploi",
+     "lettres": [
+      250,
+      250,
+      246
+     ]
+    },
+    "interim": {
+     "metier": "emploi",
+     "rang": "T",
+     "c": [
+      150,
+      40,
+      34
+     ],
+     "nom": "Intérim",
+     "lettres": [
+      250,
+      250,
+      246
+     ]
+    },
+    "technique": {
+     "metier": "emploi",
+     "rang": "T",
+     "c": [
+      60,
+      64,
+      70
+     ],
+     "nom": "Intérim Technique",
+     "lettres": [
+      248,
+      220,
+      90
+     ]
     }
    },
    "commerces": [
@@ -1832,6 +1893,42 @@
      ],
      10.0,
      "quais"
+    ],
+    [
+     1,
+     110.2,
+     115.8,
+     "renoncule"
+    ],
+    [
+     -1,
+     185.4,
+     191.4,
+     "orvia"
+    ],
+    [
+     -1,
+     203.0,
+     209.0,
+     "interim"
+    ],
+    [
+     1,
+     270.2,
+     276.0,
+     "interim"
+    ],
+    [
+     1,
+     280.6,
+     286.6,
+     "technique"
+    ],
+    [
+     1,
+     304.0,
+     309.8,
+     "interim"
     ]
    ],
    "voisines_distinctes": true,
@@ -1839,8 +1936,50 @@
    "angles_arrondis": true,
    "variantes": true,
    "rdc_sobre": true,
-   "terrasses": 0
+   "terrasses": 0,
+   "voisin": [
+    {
+     "nom": "maubeuge4",
+     "zone": [
+      -60,
+      -8,
+      60,
+      170
+     ],
+     "sol": [
+      -25,
+      7,
+      25,
+      140
+     ],
+     "pixels": 600,
+     "yeux": [
+      5,
+      130,
+      20
+     ],
+     "barriere": [
+      -7.1,
+      7.1,
+      0.45
+     ]
+    }
+   ],
+   "fronts_net": [
+    [
+     -60,
+     -35,
+     -17,
+     416.6
+    ],
+    [
+     -17,
+     -35,
+     48,
+     427.7
+    ]
+   ]
   }
  },
- "sha256": "19b989a86515a72a53d8fb8ffdcbcea942b9afb695e3c5a825089f471fcb258d"
+ "sha256": "7f332e5398e390143d62f83fea701fece1e5497032138137d6c3fc0a49471a25"
 }
