@@ -2,14 +2,17 @@
 
 Entrée de `tools/lieux/malesherbes/fiche.json`. **Repère** : origine au débouché (-90 ; 535 du jeu), y vers Saint-Augustin (cap 140,73°), x vers le nord-est. **[R]** relevé (OpenStreetMap, Ville de Paris, lus le 27 déc.), **[P]** publié (recherche web), **[E]** estimé.
 
-**Sources fermées à cette session** : Wikimedia Commons, Wikipédia et Panoramax sont refusés par le réseau. **Aucune photo n'a été regardée** : toutes les teintes, enseignes et vitrines ci-dessous sont estimées ou de mémoire, sauf mention « photo » (relevés d'autres lieux). À revoir sur photo avant le dessin fin.
+**Photos (T584, 27 déc.)** : Panoramax, deux passages à 360° (avril et juin 2025, CC BY-SA 4.0), du nord de y 117 jusqu'à la porte ; regardées et mesurées sur des planches hors du dépôt, jamais versées ni décalquées. **Au sud de y 117, aucune photo n'a pu être ouverte** (leur hébergeur est refusé par le réseau de la session) : ces lignes restent à l'estime. Wikimedia Commons : refusé aussi.
 
 ## La rue
 
 - **Largeur** entre façades 34 m : front sud-ouest à x -18 (-16 vers y 160, -19 vers y 400), front nord-est à +15,5 (13 vers y 430) [R].
-- **Chaussée** : bordures à -12,2 et +10, soit 22 m ; trottoirs 6 et 5,5 m [R]. Pavée (`surface=sett`), sens unique [R]. Bande cyclable à x +8 [R].
+- **Chaussée** : bordures à -12,2 et +10, soit 22 m ; trottoirs 6 et 5,5 m [R]. **Enrobé gris** sur toute la largeur, lignes blanches, passages zébrés aux carrefours (photos 2025-04 et 2025-06) ; l'étiquette `surface=sett` du relevé est fausse ici. Sens unique [R]. Couloir de bus et bande cyclable vus côté nord-est, non dessinés.
 - **Entrée sud** : de y -45 à 100, le côté nord-est s'ouvre jusqu'à x 28 (refuge et contre-allée, débouchés de rues) [R].
-- **Parking souterrain** : rampes au milieu des bordures entre y 300 et 400, des deux côtés [R] ; à dessiner (T584).
+- **Parking souterrain** : rampes contre les bordures, garde-corps de fer noir sur muret : côté sud-ouest de y 336 à 366, côté nord-est de y 272 à 300, édicule de verre des piétons vers y 268 (photo 2025-04, à 5 m près).
+- **Abris d'arrêt** : côté sud-ouest vers y 92, côté nord-est vers y 150 (photo 2025-06). Colonne d'affichage côté nord-est vers y 105 et y 411, non dessinées.
+- **Fronts réels** (emprises OSM, ce que le constructeur dessine) : sud-ouest -38 à 28, 56 à 103, 126 à 180, 205 à 408, 425 à 450 ; nord-est 10 à 49 et 73 à 94 (en retrait, x 29 à 31), 103 à 177, 197 à 233, 257 à 392, 411 à 429, 445 à 482. Entre eux, les rues de côté.
+- **Dans l'axe** : vers le nord, la façade de Saint-Augustin (rose, trois arches) ferme la vue dès y 300, la coupole dépasse des platanes (photo 2025-04) ; vers le sud, les platanes cachent tout, la Madeleine n'est pas dans l'axe (photo 2025-06).
 - **Arbres** : platanes (`Platanus x hispanica`), une file par trottoir, pas de 8 à 11 m, hauteur médiane 15 m, tour 1,30 m [R].
 - **Immeubles** : pierre haussmannienne, 6 à 7 niveaux (étiquettes OSM), classe « 4 à 8 étages » de la Ville ; corniche vers 20-23 m [E]. Ton blond clair, combles de zinc gris [E].
 - **Éclairage** : candélabres tous les 28 m environ en quinconce [E] (un seul au relevé). **Bancs** : aucun sur l'axe au relevé [R]. **Kiosques** : aucun identifié ; la couche de la Ville ne donne que des « concessions » de trottoir [R].
@@ -17,65 +20,65 @@ Entrée de `tools/lieux/malesherbes/fiche.json`. **Repère** : origine au débou
 
 ## Édifices notables
 
-Liste : `tools/lieux/malesherbes/notables.json`. Rang 1 : l'église Saint-Augustin au fond nord-ouest, la Madeleine au fond sud-est. Rang 2 : hôtel Sédille (n° 28, Paul Sédille, 1877, monument historique [P]). Immeubles protégés des n° 84 à 90 : au-delà de la place Saint-Augustin, hors lieu [P].
+Liste : `tools/lieux/malesherbes/notables.json`. Rang 1 : l'église Saint-Augustin au fond nord-ouest, la Madeleine au fond sud-est. Rang 2 : hôtel Sédille (n° 28, Paul Sédille, 1877, monument historique [P]) : côté nord-est, y 363 à 383, pierre blonde à bossages, porte de chêne sous un encadrement sculpté, baies à grilles, balcon de fer sur consoles, frontons, quatre niveaux (photo 2025-04) ; dessiné (T584). Immeubles protégés des n° 84 à 90 : au-delà de la place Saint-Augustin, hors lieu [P].
 
 ## Commerces
 
-Position = côté et y du point OSM ; longueur de façade estimée à l'écart avec le voisin (4 à 14 m) [E]. Les vrais noms ne sont que dans ce tableau. **Noms de jeu non vérifiés** (ni recherche d'homonyme ni INPI), sauf ceux repris d'autres lieux (Tesselia, Samsonnet, Nicodème, Paulino, Société Généreuse). Écartés : parkings, station-service, borne de recharge. Monoprix (n° 47) : au-delà de la porte, à vérifier.
+Position = côté et milieu de la devanture dans le repère de la rue ; longueur telle que dessinée (`style.commerces` de la fiche), calée sur les fronts réels et sur les photos, à 2 m près. Les vrais noms ne sont que dans ce tableau. **Noms du jeu non cherchés sur le web ni à l'INPI** (T584 : faute d'appels), sauf ceux repris d'autres lieux (Tesselia, Samsonnet, Nicodème, Paulino, Faucheval). Relevés par OSM mais ni vus ni dessinés : coiffeur, salle de sport, intérim, conseil en patrimoine et « b. garbo » de la rue de côté nord-est (y 439 à 454) ; Monoprix (n° 47), au-delà de la porte.
 
-| Côté, y | m | Métier | Réel | Jeu | Devanture, store, lettres, lumière | Enseigne | Vitrine | Source |
-|---|---|---|---|---|---|---|---|---|
-| SO -25 | 7 | voitures | Tesla | Tesselia | pierre à arcs, stores noirs arrondis, blanc, froide | bandeau, capitales espacées | une voiture | OSM 08/26 ; photo 06/24 (royale) |
-| SO -18 | 7 | téléphones | Samsung | Samsonnet | mêmes arcs, fond #111, blanc, froide | bandeau | écrans | OSM 08/26 ; photo 06/24 (royale) |
-| SO 27 | 14 | maroquinerie, malles | Pinel & Pinel | Pinson & Pinson | #1c1a19, sans store, crème #e8dcc0, chaude | bandeau, capitales fines | malles colorées, sacs | OSM 03/24 ; aspect estimé |
-| SO 54 | 14 | banque | Crédit Mutuel | Banque | blanc #eeece6, bandeau rouge #c8102e, blanche | bandeau plein | écrans, affiches | OSM 03/24 ; charte, de mémoire |
-| SO 77 | 14 | tailleur, vêtements | Mettez | Maison Mesurier | bois vert sombre #24382c, store vert, or #c9a85c, chaude | bandeau, empattements | mannequins en veste | OSM 09/26 ; aspect estimé |
-| SO 94 | 7 | chaussures homme | Bowen | Brogan | #23211f, sans store, blanc cassé, chaude | bandeau, capitales | souliers sur gradins | OSM 02/24 ; aspect estimé |
-| SO 101 | 7 | chaussures | Manfield | Menfort | #2b2421, store brun #4a3428, or, chaude | bandeau | souliers, bottines | OSM 02/24 ; aspect estimé |
-| SO 134 | 14 | banque | Société Générale | Société Généreuse | pierre, rouge #e60028 et noir, blanche | bandeau deux tons | guichets | OSM 05/24 ; charte, de mémoire |
-| SO 158 | 14 | salades | Jour | Matin Salades | blanc, vert #2f6b4f, chaude | bandeau minuscules | comptoir, bocaux | OSM 03/24 ; charte, de mémoire |
-| SO 172 | 14 | champagne | Louis Roederer | Maison Rodrère | #2a2622, store crème #e9e0cc, or, chaude | bandeau, empattements | bouteilles, coffrets | OSM 08/24 ; charte, de mémoire |
-| SO 199 | 10 | restauration rapide italienne | La Piadina | La Galette Romaine | bois clair, store rouge #a62a22, blanc, chaude | lettres sur store | comptoir, pains | OSM 07/23 ; aspect estimé |
-| SO 209 | 8 | sandwicherie | Lina's | Léna Sandwiches | #3b2a20, store bordeaux #6e2430, crème, chaude | bandeau cursif | comptoir, pains | OSM 08/24 ; aspect estimé |
-| SO 217 | 8 | café | Le Malesherbes | Café du Boulevard | boiserie brune, store rouge sombre #7a2a26, or, chaude | lambrequin du store | terrasse, guéridons | OSM 06/22 ; aspect estimé |
-| SO 235 | 14 | bureaux partagés | Regus | Régence Bureaux | porte cochère, plaque #b71c2e, blanc, blanche | plaque près de la porte | hall | OSM 08/24 ; charte, de mémoire |
-| SO 253 | 12 | cabinet d'avocats | Willkie Farr & Gallagher | Cabinet d'avocats | porte cochère, plaque laiton | plaque | aucune | OSM 08/24 ; aspect estimé |
-| SO 265 | 7 | vide | (local vacant) | à louer | rideau gris #6c6f72 | affiche | rideau baissé | OSM 08/24 |
-| SO 272 | 7 | thés | Betjman & Barton | Bertram & Barnes | #1f3a2e, sans store, or #c9a85c, chaude | bandeau et drapeau | boîtes à thé | OSM 03/23 ; charte, de mémoire |
-| SO 282 | 10 | vide | (local vacant) | à louer | #3a3d40 | affiche | papier kraft | OSM 08/24 |
-| SO 298 | 14 | plans de travail, pierre | Cosentino | Consenza | gris #4a4a48, blanc, froide | bandeau, capitales espacées | plaques de pierre dressées | OSM 08/24 ; aspect estimé |
-| SO 314 | 10 | vêtements | Pinto | Pintade | #1d2433, sans store, blanc, chaude | bandeau | chemises pliées | OSM 08/24 ; aspect estimé |
-| SO 324 | 8 | restaurant français | Maison Bes | Maison Bel | boiserie bleu nuit #22324a, store assorti, crème, chaude | bandeau empattements | nappes blanches | OSM 03/23 ; aspect estimé |
-| SO 332 | 7 | vêtements | Jordan Malka | Jérémie Mallet | #121212, blanc, blanche | bandeau minuscules | deux mannequins | OSM 08/24 ; aspect estimé |
-| SO 339 | 7 | cave à vins | La New Cave | La Cave Neuve | #4a1f24, crème, chaude | bandeau | bouteilles, caisses bois | OSM 07/23 ; aspect estimé |
-| SO 367 | 6 | cave à vins | Nicolas | Nicodème | lie-de-vin #260b0f, écriture jaune, chaude | bandeau et drapeau | bouteilles, affiches | OSM 09/26 ; photo 02/25 (augustin), même enseigne |
-| SO 373 | 6 | salades | Votre cantine sur mesure | La Cantine du Midi | vert #5a8a3c, blanc, blanche | bandeau | comptoir | OSM 11/22 ; aspect estimé |
-| SO 379 | 6 | sushis | Planet Sushi | Comète Sushi | noir, rouge #c4122f et blanc, blanche | bandeau, emblème rond | comptoir, menus | OSM 11/22 ; charte, de mémoire |
-| SO 407 | 4 | vêtements | DANYBERD | Dany Brode | #2a2a2a, blanc, chaude | bandeau | mannequins | OSM 06/25 ; aspect estimé |
-| SO 410 | 4 | restauration rapide fermière | Label Ferme | La Belle Fermière | bois clair, vert #3f6b35, chaude | bandeau, rue de côté | étal, ardoise | OSM 06/25 ; aspect estimé |
-| SO 427 | 6 | chaussures homme | Finsbury | Finchley | vert anglais #1f3b2d, or, chaude | bandeau empattements et drapeau | souliers en rang | OSM 06/25 ; charte, de mémoire |
-| SO 433 | 6 | opticien | Adam Vision | Optique Ève | blanc, noir, froide | bandeau | montures sur plots | OSM 06/25 ; aspect estimé |
-| SO 444 | 11 | boulangerie | Paul | Paulino | boiserie noire, store noir, blanc, chaude | bandeau empattements | pains, viennoiseries | OSM 09/26 ; photo 10/26 (tronchet), même enseigne |
-| NE 106 | 14 | voitures électriques | VinFast | Voltalis | verre et cadre gris #dfe2e4, bleu #1f4fa0, blanche | bandeau, capitales larges | une voiture | OSM 03/23 ; charte, de mémoire |
-| NE 130 | 14 | agence de voyages aérienne | Air China | Air Cimes | blanc, rouge #b5121b, blanche | bandeau | maquette d'avion, affiches | OSM 03/24 ; charte, de mémoire |
-| NE 148 | 12 | banque | BNP Paribas | Banque | vert noir #32373a, blanc, blanche | bandeau | guichets | OSM 03/24 ; charte, de mémoire |
-| NE 160 | 12 | hôtel | Hôtel Florida | Hôtel Floralie | porte vitrée, marquise #202830, or, chaude | marquise et drapeau vertical | hall, plantes | OSM 03/24 ; aspect estimé |
-| NE 173 | 13 | restaurant italien | Nepita | Basilico | #35422f, store vert, crème, chaude | bandeau et store | tables dressées | OSM 03/24 ; aspect estimé |
-| NE 204 | 14 | mutuelle (soins) | Viasanté | Mutuelle | blanc, bleu #24508c, blanche | bandeau | vitrage dépoli | OSM 11/25 ; aspect estimé |
-| NE 229 | 14 | bureaux partagés | Wojo | Bureaux partagés | verre, cadre noir, blanc, blanche | plaque | hall, fauteuils | OSM 03/24 ; aspect estimé |
-| NE 264 | 14 | supérette | Franprix | Franc Panier | bandeau orange #e8632a, blanc, blanche | bandeau plein, drapeau | rayons, fruits | OSM 03/24 ; charte, de mémoire |
-| NE 344 | 6 | vêtements homme grandes tailles | Capel | Capeline | #1a2a44, blanc, blanche | bandeau, capitales | mannequins en costume | OSM 07/24 ; parisjetaime (n° 26) |
-| NE 350 | 4 | reprographie | Copy-Top | Copie Éclair | jaune #f2c200, bleu nuit, blanche | bandeau plein | affiches, rames | OSM 06/22 ; charte, de mémoire |
-| NE 354 | 4 | gestion immobilière | Sedelka | Gérance | porte vitrée, plaque | plaque | stores à lames | OSM 07/26 ; aspect estimé |
-| NE 392 | 14 | agence de voyages | Kuoni | Koali Voyages | blanc, bleu #00457c, blanche | bandeau | affiches de plages | OSM 06/22 ; charte, de mémoire |
-| NE 411 | 14 | agence immobilière | Agence des Ambassades | Agence immobilière | #23314f, or, blanche | bandeau | fiches rétroéclairées | OSM 06/22 ; aspect estimé |
-| NE 428 | 11 | pub | La perle noire | La Nacre Noire | #141414, or, chaude ambrée | bandeau, drapeau | tireuses, tabourets | OSM 03/24 ; aspect estimé |
-| NE 439 | 4 | coiffeur (rue de côté) | Coif Image | Coiffure | #2c2c30, rose pâle | bandeau | fauteuils | OSM 08/15, douteux |
-| NE 442 | 4 | salle de sport (rue de côté) | Sport Impulse | Gymnase | gris, jaune | bandeau | vitres dépolies | OSM 09/21 |
-| NE 448 | 4 | vêtements homme | b. garbo | b. gaspard | #1b1b1d, blanc, chaude | bandeau minuscules | costumes | OSM 10/20, n° 34 |
-| NE 451 | 4 | agence d'intérim | Boisanger | Intérim | blanc, bleu #2b5797 | bandeau | annonces | OSM 10/20 ; aspect estimé |
-| NE 452 | 4 | conseil en patrimoine | Wagram patrimoine | Patrimoine | porte, plaque laiton | plaque | aucune | OSM 10/20 ; aspect estimé |
-| NE 454 | 4 | chaussures | Rudy's | Roddy's | #2e2018, or, chaude | bandeau | souliers, ceintures | OSM 10/20 ; aspect estimé |
-| NE 461 | 6 | restaurant libanais | Royal Liban | Cèdre Royal | #f0ead8, store vert #2f5b3a, rouge, chaude | store et bandeau | mezzés, tables | OSM 05/26 ; aspect estimé |
-| NE 467 | 6 | bar | Comptoir Malesherbes | Comptoir du Boulevard | #3a2a22, store bordeaux, crème, chaude | lambrequin | terrasse, zinc | OSM 03/24 ; aspect estimé |
-| NE ≈20 | 20 | hôtel (n° 4) | Fauchon L'Hôtel | Hôtel Faucheval | pierre, bandeau cuivre #8a7159, noir et rose, chaude | marquise, lettres fines | portier, plantes | mappy ; position estimée |
+| Côté, y | m | Métier | Réel | Jeu | Devanture, store, lettres | Vitrine | Source |
+|---|---|---|---|---|---|---|---|
+| SO -15 | 9 | voitures | Tesla | Tesselia | pierre, bandeau noir, lettres blanches espacées | une voiture | à l'estime (OSM, aucune photo) |
+| SO -5 | 10 | téléphones | Samsung | Samsonnet | pierre, bandeau noir, blanc | écrans | à l'estime (OSM, aucune photo) |
+| SO 20 | 15 | maroquinerie, malles | Pinel & Pinel | Pinson et Pinson | noir brun, crème à empattements | sacs | à l'estime (OSM, aucune photo) |
+| SO 62 | 10 | banque | Crédit Mutuel | Banque | blanc, bandeau rouge #c8102e | guichets | à l'estime (OSM, aucune photo) |
+| SO 76 | 14 | tailleur | Mettez | Maison Mesurier | vert sombre, store vert, or | vestes | à l'estime (OSM, aucune photo) |
+| SO 87 | 5 | chaussures homme | Bowen | Brogan | brun noir, blanc cassé | souliers | à l'estime (OSM, aucune photo) |
+| SO 93 | 6 | chaussures | Manfield | Menfort | store brun rouge #963e2c, lettres claires | souliers | photo 2025-06 |
+| SO 99 | 6 | vêtements homme | Stanbridge | Stanbrook | gris ardoise #3a3c46, store bleu marine, blanc | mannequins, fond blanc | photo 2025-06 |
+| SO 131 | 10 | banque | Société Générale | Société Généreuse | immeuble moderne sombre, bandeau noir, blanc, emblème rouge | guichets ; puis 9 m de vitrage sans objet | photo 2025-06 |
+| SO 153 | 7 | bureaux à louer | Cabinet Courtois (vide) | ici bientôt | gris sombre | vitrage nu | photo 2025-06 |
+| SO 165 | 9 | salades | Jour | Matin Salades | blanc, store vert d'eau #289682, blanc | cageots, terrasse | photo 2025-06 |
+| SO 175 | 9 | champagne | Louis Roederer | Maison Rozier | pierre, cadres dorés, lettres or sur pierre, sans store, angle arrondi | bouteilles | photo 2025-06 |
+| SO 208 | 6 | sandwicherie | Lina's | Lison | vert sombre, store vert #1e543c, crème | comptoir, terrasse | photo 2025-04 |
+| SO 216 | 8 | café | Le Malesherbes | Café du Boulevard | boiserie brune, store crème #e2d6b8, lettres brunes | terrasse | photo 2025-04 |
+| SO 233 | 14 | bureaux partagés | Regus | Régence Bureaux | noir, blanc ; porte cochère bleue à côté (y 222) | hall | photo 2025-04 |
+| SO 258 | 16 | cabinet d'avocats | Willkie Farr & Gallagher | Avocats | immeuble de verre vert (n° 21-23), rez-de-chaussée vitré | hall | photo 2025-04 ; les étages de verre ne sont pas dessinés |
+| SO 273 | 8 | thés | Betjeman & Barton | Bertram et Barnes | noir, store rouge #b02826, blanc | boîtes à thé | photo 2025-04 |
+| SO 282 | 7 | fermé | (rideau vert d'eau, nom illisible) | ici bientôt | rideau baissé | rideau | photo 2025-04 |
+| SO 289 | 6 | vide | (local vacant) | travaux | rideau gris | rideau | photo 2025-04 |
+| SO 298 | 11 | plans de travail | Cosentino | Consenza | noir, blanc espacé | cuisine | photo 2025-04 |
+| SO 312 | 10 | vêtements homme | Pinto | Pintade | noir, capitales blanches espacées | chemises, fond blanc | photo 2025-04 |
+| SO 324 | 4 | vêtements | (bleu marine, nom illisible) | indigo | bleu marine #1e2454, cursive blanche | robes | photo 2025-04 |
+| SO 330 | 8 | restaurant | Maison Bes | Maison Bel | bois, store rouge vif #d6342c, blanc | tables, terrasse close | photo 2025-04 |
+| SO 338 | 6 | vêtements | Jordan Malka | jérémie mallet | blanc, minuscules noires | mannequins | photo 2025-04 |
+| SO 346 | 7 | cave à vins | La New Cave | La Cave Neuve | noir, stores noirs | bouteilles | photo 2025-04 |
+| SO 358 | 8 | verrerie (métier supposé) | Sklo (lecture incertaine) | Vitro | vert sombre #183a34, or | verres | photo 2025-04 |
+| SO 366 | 6 | cave à vins | Nicolas | Nicodème | lie-de-vin, jaune | bouteilles | photo 2025-04 |
+| SO 373 | 6 | salades | Compose | Assemble | store gris, capitales blanches | cageots | photo 2025-04 |
+| SO 380 | 7 | sushis | Planet Sushi | Comète Sushi | noir, store sombre, emblème rose | lanternes | photo 2025-04 |
+| SO 393 | 9 | vêtements homme | Anthony Garçon | Octave Germain | noir, blanc, vitrines blanches ; porte cochère bleue à côté (y 386) | costumes | photo 2025-04 |
+| SO 405 | 6 | restauration fermière | Label Ferme | La Belle Fermière | bois clair, vert | cageots | OSM 06/25 ; devanture sombre en photo 2025-04 |
+| SO 429 | 6 | chaussures homme | Finsbury | Finchley | bleu nuit, or | souliers | photo 2025-04 |
+| SO 434 | 4 | opticien | Adam Vision | Optique Ève | blanc, noir | montures | OSM 06/25 ; non lu en photo |
+| SO 444 | 11 | boulangerie | Paul | Paulino | noir, stores noirs, terrasse | pains | photo 2025-04 |
+| NE 22 | 20 | hôtel (n° 4) | Fauchon L'Hôtel | Hôtel Faucheval | pierre, bandeau cuivre, lettres roses sur noir | hall | à l'estime (OSM, aucune photo) ; front en retrait, x 29 |
+| NE 110 | 12 | voitures électriques | VinFast | Voltalis | sombre, lettres blanches | une voiture | photo 2025-06 (de loin) |
+| NE 128 | 14 | agence aérienne | Air China | Air Cimes | blanc, rouge | valises | à l'estime (OSM, aucune photo) |
+| NE 146 | 12 | banque | BNP Paribas | Banque | vert noir, blanc | guichets | à l'estime (OSM, aucune photo) |
+| NE 159 | 9 | hôtel | Hôtel Florida | Hôtel Floralie | store sombre, or | hall | photo 2025-06 (de loin) |
+| NE 171 | 11 | restaurant italien | Nepita | Basilico | stores sombres, plantes, terrasse | tables | photo 2025-06 |
+| NE 206 | 16 | mutuelle | AG2R La Mondiale (remplace Viasanté) | Mutuelle | bandeau blanc, lettres bleues, habillage gris, emblème bleu | vitrage | photo 2025-04 |
+| NE 226 | 13 | bureaux partagés | Wojo | bureaux partagés | habillage gris clair, vitrage à cercles bleus | hall | photo 2025-04 |
+| NE 264 | 12 | supérette | Franprix | franc panier | bandeau blanc, lettres orange #e24a1e | rayons, fruits | photo 2025-04 |
+| NE 314 | 13 | hôtel | (marquise de verre, nom non lu) | Hôtel | noir, store sombre, buis en pots | hall | photo 2025-04 |
+| NE 344 | 12 | vêtements homme | Capel | Capeline | enduit blanc (n° 26), empattements noirs | mannequins, fond blanc | photo 2025-04 |
+| NE 355 | 6 | reprographie | Copy-Top | Copie Éclair | rouge #d62428, blanc (et non jaune) | colis | photo 2025-04 |
+| NE 360 | 4 | gestion immobilière | Sedelka | Gérance | noir, blanc | stores à lames | photo 2025-04 |
+| NE 388 | 6 | agence de voyages | Kuoni | Koali Voyages | boiserie gris vert #848a84, lettres claires | valises | photo 2025-04 |
+| NE 415 | 7 | agence immobilière (n° 32) | Largier (remplace Agence des Ambassades) | Agence immobilière | pierre, cadres bruns, or | fiches | photo 2025-04 |
+| NE 422 | 4 | tabac | (tabac) | Tabac | brun, rouge | comptoir | photo 2025-04 |
+| NE 426 | 4 | brasserie | La Perle Noire | La Nacre Noire | noir, stores noirs, or, terrasse | tables | photo 2025-04 |
+| NE 450 | 7 | chaussures homme | Rudy's | Rodolphe | bandeau de pierre claire, lettres noires | souliers | photo 2025-04 |
+| NE 457 | 5 | restaurant libanais | Royal Liban | Cèdre Royal | noir, store noir | tables | photo 2025-04 |
+| NE 464 | 8 | bar | Comptoir Malesherbes | Comptoir du Boulevard | store crème (le vrai est rayé noir et blanc), lettres noires, terrasse | zinc | photo 2025-04 |

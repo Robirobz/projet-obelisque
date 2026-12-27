@@ -7542,3 +7542,12 @@ Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici,
 - **Détail à portée** : seules les copies (`inst`) sortent du compte au pire endroit ; la `portee` d'un maillage est comptée quand même par `lieu.mjs`.
 - **Ton cuit face par face** : l'ombre de la gare découpait le cercle clair en morceaux bleus et beiges ; il a un ton fixe.
 - **Rebâtir** : le relevé demande api.openstreetmap.org et opendata.paris.fr ; un environnement à réseau limité doit les autoriser.
+
+## T584 : boulevard Malesherbes dessiné d'après photos (27 déc., builder-visual, branche `t584-malesherbes`)
+
+- Photos Panoramax d'avril et juin 2025 du nord de y 117 (19 panoramas à 360°) ; le sud sans photo (hébergeur refusé). Relevé corrigé : `docs/details-malesherbes.md`.
+- `tools/lieux/commun/boutiques_malesherbes.py` : constructeur du lieu (sous-classe de `Croisee`), 49 enseignes, 53 lignes de boutiques, façade de l'hôtel Sédille (`BL.FACADES`), pièces `rampe` et `kiosque`. Fiche : `boulevard`, `rdc_plat`, `paves` [0, 0], 56 devantures, 5 pièces, paquet v2.
+- Mesures : 1 275 764 octets (61 %), 35 024 triangles au pire (58 %), 28 appels (70 %), textures 18,9 Mio (79 %). Brouillon v1 : 942 672 octets, 20 815 triangles, 25 appels, 15,3 Mio.
+- Piège : à 8 m d'une façade côté sud-ouest, une sonde `--vue` tombe dans la file des voitures garées ; la caméra dans la voiture montre des « arcades » sombres (ses vitres).
+- Piège : les points OSM des commerces ne tombent pas tous sur un front (rues de côté en biais plus larges que les boîtes de l'aire) ; une terrasse sans front arrête la construction (`StopIteration` dans `meubler_rue`). Lister d'abord les fronts (`self.G_`).
+- Détail, reste et limites : `docs/lieux/malesherbes.md`.

@@ -55,18 +55,17 @@
    "x": -353,
    "y": 787,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
     "quatre niveaux de pierre blonde à bossages, plus bas que ses voisins",
-    "grand étage à frontons sur un long balcon à consoles",
-    "porte brune au milieu, aucune boutique"
+    "long balcon de fer sur consoles sous des croisées à frontons",
+    "porte de chêne au milieu sous un encadrement sculpté, baies à grilles, aucune boutique"
    ],
    "sources": [
     "https://monumentum.fr/monument-historique/pa00088897/paris-8e-arrondissement-ancien-hotel-sedille",
-    "tools/lieux/augustin/notables.json (photo Commons, non rouverte)"
+    "Panoramax, photo 2025-04 (regardée, non versée)"
    ],
-   "tache": "T581",
-   "cout": "environ 500 triangles, 0 appel"
+   "piece": "tools/lieux/commun/boutiques_malesherbes.py def sedille"
   },
   {
    "osm": "w67557308",
