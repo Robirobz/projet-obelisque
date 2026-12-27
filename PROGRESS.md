@@ -7517,3 +7517,7 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 - Choix, mesures et limites : `docs/lieux/champs.md` ; cotes : `docs/details-champs.md`. Paquet `champs` v6, module `petit_palais.py`.
 - Un Grand Palais d'après photos avait aussi été dessiné sur cette branche ; celui de T562, fusionné entre-temps, est gardé.
 - Trouvé en route : le mur percé du tour (`_flancs`) passait devant les ailes, en retrait de 2,7 m.
+
+## T615 : place de l’Étoile, premier brouillon (27 déc. 2026)
+
+Lieu `etoile` (rang 23, proto 10, `horsJeu`) : constructeur `commun/etoile.py`, Arc en volume simple, `docs/details-arc.md`, détail dans `docs/lieux/etoile.md`. Parent `georgev` absent de la branche : non raccordé. PLAN.md non touché (plafond).
