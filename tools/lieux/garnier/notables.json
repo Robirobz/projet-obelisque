@@ -83,7 +83,7 @@
     "OpenStreetMap, 27 déc. 2026",
     "docs/details-garnier.md"
    ],
-   "piece": "tools/lieux/commun/boutiques_garnier.py calmer"
+   "piece": "tools/lieux/commun/boutiques_garnier.py LIGNES"
   },
   {
    "osm": "n12139277959",
@@ -101,7 +101,7 @@
     "OpenStreetMap, 27 déc. 2026",
     "docs/details-garnier.md"
    ],
-   "piece": "tools/lieux/commun/boutiques_garnier.py calmer"
+   "piece": "tools/lieux/commun/boutiques_garnier.py LIGNES"
   },
   {
    "osm": "n1650221896",
@@ -119,7 +119,7 @@
     "OpenStreetMap, 27 déc. 2026",
     "docs/details-garnier.md"
    ],
-   "piece": "tools/lieux/commun/boutiques_garnier.py calmer"
+   "piece": "tools/lieux/commun/boutiques_garnier.py LIGNES"
   },
   {
    "osm": "n5313859512",
@@ -214,7 +214,7 @@
    "sources": [
     "Panoramax da293bcf, 21 juin 2025, CC BY-SA 4.0"
    ],
-   "piece": "tools/lieux/commun/boutiques_garnier.py calmer"
+   "piece": "tools/lieux/commun/boutiques_garnier.py LIGNES"
   },
   {
    "nom": "Monument à Charles Garnier",
