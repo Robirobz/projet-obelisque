@@ -30,8 +30,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T627 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places, one after the other): `docs/lieux/maubeuge.md` | doing | orchestrator | Branch `claude/charming-gauss-d1gxvh`. Flat, cars, no Invader, Lariboisière finished, no train |
 | T651 | `fayette`: pack, façades | review | builder | T627. v5 (`fayette.md`): 1.46 MB, 29.2k tri, 26 calls. Left: B960, B961, notables, life, link |
 | T650 | Server beyond 2,000 m (B913): `PORTEE_M` 3,500 (positions, climbs), `ZONES_PROTO` 9; Maubeuge fiches need `proto: 9`. Remains: redeploy the server once the places are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T627 |
-| T652 | `peletier` v3: ground, heights, 26 surveyed shops done (`peletier.md`); left: upper floors and shopless ground floors (after B949), notables, link | review | builder | T627. Step 3: 18 names searched, 2 replaced; B950 done; 1.32 MB, 32.9k tri, 24 calls. Not run: rendering suites, whole vitest |
-| T652 | `peletier`: first pack, `horsJeu` (`docs/lieux/peletier.md`); left: facades, stand-ins | review | builder | T627 |
+| T652 | `peletier` v4: ground, heights, 26 surveyed shops, B949 floors done (`peletier.md`); left: notables, link | review | builder | T627 |
 | B943 | `fayette`: bare corner wall (`angles_arrondis`) | review | | T651 |
 | B948 | Shop names of the Maubeuge places: search homonyms, replace the common ones | review | builder | T627. `fayette` v4: names searched, 12 changed; 135 of sud and `peletier` unsearched (B962). INPI not reachable. |
 | B949 | Glazed office façade, plain ground floors | review | builder-visual | T651 |

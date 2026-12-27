@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 3,
+  "version": 4,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -869,8 +869,11 @@
    ],
    "voisines_distinctes": true,
    "fronts_par_immeuble": true,
-   "terrasses": 0
+   "terrasses": 0,
+   "angles_arrondis": true,
+   "variantes": true,
+   "rdc_sobre": true
   }
  },
- "sha256": "79f1384d89906f1396a10794f5648d64c347380c4168b6fc4e05a3539ccc5e12"
+ "sha256": "f3623781d3555a10d7da707c6776179a933b6eb8c36d5055a28fe1ad7a519109"
 }
