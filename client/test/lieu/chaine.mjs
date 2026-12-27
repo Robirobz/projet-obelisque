@@ -1,13 +1,13 @@
 // T381 : ce qu'un lieu doit déclarer pour s'ouvrir derrière un autre (docs/domaines/zones.md, « Chained zones »). Lu par la règle
 // `catalogue` du contrôle des lieux et par zones-chaine.test.mjs.
-import { boiteAire, LOIN_M, sansMurs } from '@shared/zones';
+import { boiteAire, deBiais, LOIN_M, sansMurs } from '@shared/zones';
 
 /** Distance entre deux portes d'une même zone au-delà de laquelle l'une part sans qu'on le voie quand l'autre charge (VUE_M +
  *  REGLES.PRES). Plus près, elles doivent se cacher l'une à l'autre, à SEPAREES m au moins (sinon aucune des deux zones ne cède). */
 export const ENTRE_PORTES = 210, SEPAREES = 70;
 /** Vrai si un joueur à la porte de a voit celle de b (celle-ci sur 8 m de part et d'autre), les bords des aires étant des murs. */
 function enVue(zones, a, b) {
-  const px = a.x - a.nx * 1.5, py = a.y - a.ny * 1.5;
+  const px = a.x - a.nx * 1.5, py = a.y - a.ny * 1.5; if (deBiais(px, py, b)) return false;
   return [0, 8, -8].some(k => { const dx = b.x - b.ny * k - px, dy = b.y + b.nx * k - py, n = Math.ceil(Math.hypot(dx, dy) / 2);
     for (let i = 1; i < n; i++) if (!zones.some(z => dans(z, px + dx * i / n, py + dy * i / n, 0))) return false; return true; });
 }

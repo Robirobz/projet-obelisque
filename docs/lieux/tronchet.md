@@ -94,3 +94,7 @@ Paquet v16.
 ## T574 (27 déc.)
 
 Paquet v17 : Saint-Corentin remplace l'ancien nom de y 701 à 711, à un son de son modèle. 1 785 252 octets ; triangles, appels et textures inchangés.
+
+## T668 (27 déc.)
+
+Paquet v18 : `loin-haussmann-mur-ombre` et `loin-haussmann-volumes` changent de quelques triangles (383 → 381, 1 828 → 1 833 à la première reconstruction) parce que `haussmann` v17 montre un `havre` différent ; les 37 autres maillages, les textures, la simulation et la vie sont identiques à v17.

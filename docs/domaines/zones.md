@@ -10,7 +10,7 @@ More ground in the square's frame, behind one of its exits: an entry in `ZONES` 
 
 - `WORLD` stays the square; the play area is the square plus the catalogue boxes of the open zones (`AIRES`). **Building walls are not solids:** the boxes are the walls (`versAire`); a narrower box overlaps its wider neighbour by 3 m. Solids only for what stands inside. A terrace or pit is a solid.
 - **The page gains no code for a new place:** its look is data in the pack and materials the square already has. A further zone costs its fiche. **Every pack change takes a new version number** in the catalogue.
-- Catalogue: `nom, version, octetsMax, porte` (rank in `GATES`), gate point and normal, `aire` (boxes `[x, y, half width, half height]`, a fifth number turns it, in degrees), `parent`, `remplace` (hub meshes hidden while shown), `fermeture` (`lisses` = lifting arms, or `grille` with `porte` -1), `pietons` (cars stop at the square's edge, the relay refuses a car there), `proto`, `murs`, `ecran`, `voile`, `coiffes`, `sansPlace`, `horizon` (T499, `docs/lieux/moteur.md`), `repli`, `carte` (names, `jeu.md`).
+- Catalogue: `nom, version, octetsMax, porte` (rank in `GATES`), gate point and normal, `aire` (boxes `[x, y, half width, half height]`, a fifth number turns it, in degrees), `parent`, `remplace` (hub meshes hidden while shown), `fermeture` (`lisses` = lifting arms, or `grille` with `porte` -1), `pietons` (cars stop at the square's edge, the relay refuses a car there), `proto`, `murs`, `ecran`, `voile`, `coiffes`, `sansPlace`, `horizon` (T499, `docs/lieux/moteur.md`), `repli`, `rasante`, `carte` (names, `jeu.md`).
 - Pack `ZON1`: base64 text (the host refuses binaries) of size + zlib(JSON + arrays), fields `sim { aire, solides, trottoirs }, vie, tex, mats, mailles, inst`. `lirePaquet` refuses a damaged pack or another zone's or version's. Meshes are baked offline in the render frame (shadows, sun).
 - **Materials are the square's, textures the pack's:** a mesh names a square material, or a `mats` entry derived from one (`base, tex, coul, opac, uni`), so that **a zone links no new program**. The mesh carries exactly the attributes (same component counts) of the square's geometry with that material. The base is the original material, never its photo-pack variant (`hdBase`). A material the square draws only as instances may only be named by a pack model. A new base gets a `name` in the hub first.
 - Meshes are named `zone-<nom>-<name>`. Hub meshes and materials a zone names must keep their names (`decor.md`; `zones.test.mjs` reads them).
@@ -103,7 +103,7 @@ The place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Nota
 3. Never edit `shared/zones.ts` or `shared/lieux/` by hand: the first only gathers the generated entries (`ZONES`, `ROYALE_MURS`).
 4. Control from the first pack, before any detail pass: `node test/lieu.mjs <nom>` (from `client/`; no name: every zone). Accepted defects: `client/test/lieu/exceptions.mjs`.
 5. `lieux.test.mjs` (in `--fast`) fails if catalogue or pack does not follow its fiche; `lieu.test.mjs` is the control in vitest.
-6. Looking is free, test suites are not (§7): `node test/lieu.mjs <nom> --court` (5 views) or `--vue x,y,cap` (yours, repeatable); `--images` is all 12. `npm run check -- --lieu <nom>` is the loop .
+6. Looking is free, test suites are not (§7): `node test/lieu.mjs <nom> --court` (5 views) or `--vue x,y,cap` (yours, repeatable); `--images` is all 12. `npm run check -- --lieu <nom>` is the loop.
 7. History: `docs/lieux/<nom>.md`.
 
 ## Limits true for any zone
@@ -124,9 +124,9 @@ The place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Nota
 
 ## Checks
 
-Vitest (`client/test/`), explained in `docs/lieux/` (grep).
+Vitest (`client/test/`): grep `docs/lieux/`.
 
-- Places, all of them: `notables.test.mjs`, `lieu.test.mjs` (`docs/lieux/controle.md`), `lieu/` (its rules), `lieux.test.mjs` (fiche, generated catalogue and packs agree), `lieu.mjs` (command line; `--court`, `--vue`, `--images`; `--neuf` warns above 75 % of a budget).
-- Engine: `zones.test.mjs` (pack against catalogue, budgets, hub names), `zones-moteur.test.mjs` (gate leaves, on foot, levels, two zones), `zones-cycle.test.ts`, `zones-mobiles.test.mjs`, `t494.test.mjs`, `zones-chaine`, `zones-boucle` (`.test.mjs`), `t383-raccord`, `t389-`, `t402-`, `t455-raccord`, `t499-chaine`, `t504-boucle`, `t695-niveau`,`t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans`, `t633-opencities`, `t625-raccord`, `t680-`, `t681-`, `t685-`,`t686-raccord`, `t682-rideau` (`.test.mjs`), `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-porte`, `t441-rues`, `t550-portes`, `t551-finitions`, `t571-pignons`, `t571-rues` (`.test.mjs`), `relais.test.mjs`.
-- Places, older: `havre`, `tuileries.test.mjs`, `t285`, `t287` (garden); `t260`, `t271`, `t282`, `t284`, `t302` (rue Royale) (`.test.mjs`).
-- `client/test/zones.mjs` (browser probe, owner's yes).
+- All places: `notables.test.mjs`, `lieu.test.mjs` (`docs/lieux/controle.md`), `lieu/` (its rules), `lieux.test.mjs` (fiche, generated catalogue and packs agree), `lieu.mjs` (`--court`, `--vue`, `--images`; `--neuf` warns above 75 % of a budget).
+- Engine: `zones.test.mjs` (pack against catalogue, budgets, hub names), `zones-moteur.test.mjs` (gate leaves, on foot, levels, two zones), `zones-cycle.test.ts`, `zones-mobiles.test.mjs`, `t494.test.mjs`, `zones-chaine`, `zones-boucle` (`.test.mjs`), `t383-raccord`, `t389-`, `t402-`, `t455-raccord`, `t499-chaine`, `t504-boucle`, `t695-niveau`, `t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans`, `t633-opencities`, `t625-raccord`, `t680-`, `t681-`, `t685-`, `t686-raccord`, `t682-rideau` (`.test.mjs`), `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-porte`, `t441-rues`, `t550-portes`, `t668b-portes`, `t551-finitions`, `t571-pignons`, `t571-rues` (`.test.mjs`), `relais.test.mjs`.
+- Places: `t6*-amsterdam`, `t6*-clichy`, `havre`, `tuileries.test.mjs`, `t285`, `t287` (garden); `t260`, `t271`, `t282`, `t284`, `t302` (rue Royale) (`.test.mjs`).
+- `zones.mjs` (browser, owner's yes).

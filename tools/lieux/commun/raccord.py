@@ -45,7 +45,7 @@ def barriere_large(F, y, g, y0, y1):
 def barriere(F, x0, x1, y, barreaux=True, pas=2.8):
     """Barrières de ville en travers de la rue, de x0 à x1, sans inscription ; elles s'enfoncent à l'ouverture. T551 : une planche rouge et blanche en haut
     à la place de la lisse et de deux barreaux (grises, elles se perdaient à 35 m sur un passage piéton) ; autant de triangles qu'avant.
-    T684 : sans `barreaux` (2,4 cm de large, perdus à 10 m), 36 triangles par barrière au lieu de 52 ; `pas` : longueur visée d'une barrière."""
+    T684 : sans `barreaux` (T668 aussi, pour un long pan de côté ; 2,4 cm de large, perdus à 10 m), 36 triangles par barrière au lieu de 52 ; `pas` : longueur visée d'une barrière."""
     n = max(1, round((x1 - x0) / pas)); l = (x1 - x0) / n
     for i in range(n):
         a, b = x0 + i * l + 0.06, x0 + (i + 1) * l - 0.06; F.bloc(a, y - 0.025, b, y + 0.025, 0.22, 0.27, METAL, 'hsn')

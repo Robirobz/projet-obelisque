@@ -7655,6 +7655,61 @@ Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici,
 - **Ton cuit face par face** : l'ombre de la gare découpait le cercle clair en morceaux bleus et beiges ; il a un ton fixe.
 - **Rebâtir** : le relevé demande api.openstreetmap.org et opendata.paris.fr ; un environnement à réseau limité doit les autoriser.
 
+## T617 : lieu `clichy` (rue d'Amsterdam haute et place de Clichy), 27 déc. 2026
+
+Premier jet hors du jeu : fiche `croisee` en repère tourné, paquet `clichy-v1`, monument Moncey (`commun/moncey.py`, pièce `moncey`, d'après la vue Panoramax a637d124), voitures garées, `notables.json`, `docs/details-clichy.md`, commerces dans `commerces.md`. `lieu.mjs clichy` OK. Suites de rendu et vitest entier non lancés. Reste : Wepler, cinéma, édicule, immeuble moderne et angle rose, commerces dessinés, raccord à `amsterdam`, T611.
+## T618 — `amsterdam` corrigé d'après photos (27 déc.)
+
+- 75 vues Panoramax (instance OSM France) regardées, aucune embarquée : détail par tronçon dans `docs/details-amsterdam.md`, enseignes vues ou seulement OSM dans `docs/lieux/commerces.md`.
+- Fiche, paquet v2 : flanc de la gare 7,5 → 19,9 m (le `building:levels` OSM l'emportait sur la Ville) et sans boutiques, pavés y 125–214, passages y 12, 112, 216, 300, 408, `essences`. `lieu.mjs amsterdam` : 1 119 036 octets, 32 381 triangles au pire, 22 appels, 16,9 Mio. Une capture à la caméra du jeu regardée ; aucune suite de rendu ni vitest entier.
+- Pas vu : hauteurs, hauts d'immeubles de y 232 à 400, impasse d'Amsterdam.
+
+## T620 — `amsterdam` : volumes, lumière et sol (27 déc.)
+
+- Fiche, paquet v3 : `pietons` retiré, 21 voitures garées en quatre rangs (`garees_rangs`), `fronts` de 39 maisons aux niveaux de la Ville, flanc de gare à arcades vitrées (genre `g`), immeubles modernes à bandeaux vitrés (genre `v`, `genres`), enrobé gris (`route_neutre`, `grain_route`), bande cyclable côté pair (`bandes_velo`, `sans_axe`), potelets en copies (`potelets`). Histoire et limites : `docs/lieux/amsterdam.md`.
+- `commun/maisons.py` : genres `g` et `v`, `cintre` sans fond ; `commun/brouillon.py` : les champs ci-dessus, lus par cette seule fiche. `garees()` sautait toute bordure à moins de 4,5 m de l'axe (terre-plein) : une rue de 7 m n'avait donc jamais de voiture garée par le paquet ; 3 m avec `garees_rangs`.
+- `lieu.mjs amsterdam` : 1 119 036 → 1 207 824 octets, 32 381 → 40 137 triangles au pire, 22 → 26 appels, 16,9 Mio, aucun `ATTENTION`. `t620-amsterdam.test.mjs` : 3 essais ; le premier a échoué sur un paquet sans rangs (0 voiture), le troisième n'a pas été lancé sur la v2.
+- Neuf vues à la caméra du jeu regardées avant et après ; aucune suite de rendu, pas de vitest entier, autres paquets non rebâtis (relevés absents du dossier de travail). Cause des éclats en damier non trouvée.
+
+## T619 : place de Clichy, volumes, lumière et sol (27 déc. 2026)
+
+Paquet `clichy-v2`, constructeur `clichy` (`tools/lieux/commun/clichy.py`). Sol de la place regrisé et marqué (anneau à trois files, piste cyclable), îlots gris à bordure claire, trois causes de pans aveugles traitées (`etages`, `epaisseur` des îlots minces, `batis` au bord du cadre), `etages_max` 8, monument Moncey porté à 14 m et groupe refait. Mesuré par `lieu.mjs` : 955 004 octets (974 956 avant), 22 589 triangles au pire (21 123), 24 appels (24). `npm run check -- --lieu clichy` vert. Non fait : hauteur du monument recoupée en ligne (réseau refusé), essai du marquage, pan nu au fond de la rue de Saint-Pétersbourg, suites de rendu, vitest entier. Détail : `docs/lieux/clichy.md`.
+
+## T622 : `amsterdam`, façades, flanc de la gare et commerces (27 déc. 2026)
+- Paquet v4. `maisons.py` : option `verre` (`style.verre_gare`), pièce de vitrage peinte par `pieces()` sur les tons 3 et 4 de l'atlas (`Z_VERRE`, `C_VERRE`, `VERRE_GARE`), lue par les arcades du genre `g` et par le rez-de-chaussée et les bandeaux du genre `v` ; portes, pilastres, corniche du flanc de gare. Sans l'option, les deux genres se dessinent comme avant (non rebâti ailleurs : aucun autre lieu ne porte ces genres dans ce dossier).
+- `enseignes_rue.py` et `boutiques.py` : 60 enseignes et 63 lignes `am-…` ; fiche : 58 `commerces`. Cinq lignes prêtes mais non posées (immeubles modernes, copies).
+- Mesures : v3 1 207 824 octets, 40 137 triangles, 26 appels, 16,9 Mio ; v4 1 480 504 octets, 45 002 triangles, 30 appels, 20,4 Mio. Construction : 14 s.
+- Damier de T618 : non reproduit, cause non trouvée (`docs/lieux/amsterdam.md`).
+- Vérifié : `npm run check -- --lieu amsterdam` (4 étapes OK), `t622-amsterdam`, `t620-amsterdam`, `lieux`, `zones` (44 tests). Non lancé : vitest entier, toute suite de rendu. Détail, limites et reste : `docs/lieux/amsterdam.md`.
+## T621 : place de Clichy, façades, édifices et commerces (27 déc. 2026)
+Paquet `clichy-v3`. Détail : `docs/lieux/clichy.md` (T621), `docs/details-clichy.md` (Façades et édifices), `docs/lieux/commerces.md`.
+- Fronts bas du relevé à leur hauteur (`fronts_bas`), immeuble de derrière à sa place ; véranda de la brasserie, socles modernes, boutiques avancées.
+- Façades : deux voisines jamais pareilles (`habiller`), immeubles imposés (`immeubles`), 33 commerces posés (place et rue au-dessus de 185 m), entourages du métro, entrée du cinéma.
+- Mesuré (`node test/lieu.mjs clichy`) : 1 322 340 octets, 41 272 triangles au pire, 28 appels, 17,8 Mio de textures. Le budget de triangles du sujet (38 000) est dépassé de 3 272.
+- Non fait : pan nu de la rue de Saint-Pétersbourg ; 30 commerces du bas de la rue ; immeuble de brique non situé ; trame du cinéma. Aucune suite de rendu.
+
+## T623 : `amsterdam`, budget et verre moderne (27 déc. 2026)
+- Paquet v5. Fiche : `fondre` (volumes dans le mobilier), `leger`. `maisons.py` : `VERRE_MODERNE` (pièce des immeubles modernes repeinte, sous `verre`), souches sans dos ni mitre sous `leger` ; `mobilier_rue.py` : `LEGER`, candélabre à 80 triangles ; `brouillon.py` pose les deux d'après `style.leger`. Aucun autre lieu ne porte `verre_gare` ni `leger` ; aucun autre paquet rebâti.
+- Mesures (`lieu.mjs amsterdam`) : v4 1 480 504 octets, 45 002 triangles, 30 appels ; v5 1 470 784 octets (1 095 175 téléchargés), 43 682 triangles, 27 appels, 20,4 Mio. Cible de 41 000 triangles non atteinte. Construction : 14 s.
+- Barre noire du pavillon : cause non trouvée, pas retirée. Damier de T618 : pas cherché. Façades restantes, arbres et vie : non faits. Détail et répartition des triangles : `docs/lieux/amsterdam.md`.
+
+## Contrôle des noms interdits et paquets de lieux (27 déc.)
+
+`docs.mjs` a refusé `amsterdam-v5.txt` : le base64 brut, coupé à ses « + » et « / », donnait par hasard un mot interdit. Il décode maintenant chaque paquet de `client/public/zones/` et lit son JSON ; un paquet illisible arrête le contrôle. Témoins joués à la main : 18 paquets lus, un mot placé dans un paquet est vu, un paquet sain passe.
+## T624 : place de Clichy, allègement, trottoir, métro (27 déc. 2026)
+Paquet `clichy-v4`. Détail : `docs/lieux/clichy.md` (T624), `docs/lieux/controle.md` (maillages à portée).
+- Mobilier et relief des devantures en six blocs à `portee` (90 m dans la rue, 200 m sur la place), devantures peintes du bas de la rue à part, volumes en un maillage. Les lots de copies ne conviennent pas à des blocs : boîte de 8 m autour de la pose.
+- `regles.mjs` compte un maillage à `portee` là où le moteur le dessine (tous les lieux ; les autres non remesurés).
+- Trottoir rendu devant la terrasse couverte, îlot sous l'entourage du métro de l'est (à sa place), baies sur les côtés aveugles des fronts bas, 8 commerces de plus (22 lignes restent).
+- Mesuré (`node test/lieu.mjs clichy`) : 39 642 triangles au pire, 30 appels, 1 384 368 octets (1 033 695 téléchargés), 18,1 Mio. Avec les 30 commerces du bas : 42 852. L'étape « sous 36 000 avant d'ajouter » n'a pas été mesurée à part.
+- Pan beige de la vue 4 : `clichy-volumes`, noyau sans façade de l'immeuble de fermeture de l'est (façades limitées à 45 m de l'aire) ; non corrigé.
+- Non fait : cinéma, brique, angle arrondi, recherche des noms, `t553-commerces`, arbres et vie. Aucune suite de rendu ; vitest entier non lancé.
+
+## T660 : rue d'Amsterdam, rues de côté, commerces des immeubles modernes, bancs (paquet v6)
+- `brouillon.py` : `fonds` (maisons en travers au bout des fronts dessinés, mur à plat de 6 ou 7 niveaux, ombre portée), `relief_cote` (rangées coupées à ces boîtes, dessin des fronts, `perces` 0, dessin 0 écarté). `maisons.py` : le rez du genre `v` s'ouvre aux `vitrines`, même ordre de pièces quand il n'y en a pas (les autres lieux à genre `v` ne changent pas ; non rebâtis).
+- Mesuré : 43 682 → 46 709 triangles au pire, 27 appels, 1 470 784 → 1 520 628 octets, 20,4 → 20,5 Mio. Détail, essais écartés et ce qui reste : `docs/lieux/amsterdam.md`.
+## T661 : place de Clichy, murs nus, brasserie, immeuble blanc, cinéma, commerces (27 déc. 2026)
+Détail : `docs/lieux/clichy.md`, « T661 ». Paquet `clichy-v5` : 44 525 triangles au pire, 30 appels, 1 454 660 octets, textures 18,1 Mio (`node test/lieu.mjs clichy`). Fiche : `portee` 100, neuf `pans`. Constructeur (`tools/lieux/commun/clichy.py`) : `_arrondi`, `ecrire`, `COULOIR`, cinéma, bandeau de la brasserie, `BAS_POSES` 100. Essais rejoués : `t553-commerces`, `t619-`, `t621-`, `t624-clichy`, `lieux`, `notables`. Aucune suite de rendu ; vitest entier non lancé ; aucun essai nouveau. Reste : métro (aucune photo qui montre la fonte), arbres, bancs, feux, 19 commerces, immeubles modernes.
 ## T620 Tour de l'Opéra Garnier (27 déc.)
 
 Relevé, choix de la porte, mesures et brouillon de fiche : `docs/details-garnier.md`. Paquet non commité : deux règles rouges. Non fait : notables, commerces, check du lieu.
@@ -7703,6 +7758,64 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - **Vérifié** : `npx tsc --noEmit`, `npx vitest run test/t633-opencities.test.mjs test/carte.test.ts test/lieux.test.mjs`, `node test/docs.mjs`. **Non lancé** : le vitest entier, toute suite de rendu ; deux sondes courtes `lieu.mjs --vue` (41 s chacune) pour la planche avant/après.
 - **Non vérifié** : l'exactitude des hauteurs (même source que notre tableau Haussmann) ; `docs/domaines/decor.md`, `tests.md` et `jeu.md` lus par sections seulement.
 - **Reste** : B929, dessiner la corniche à la hauteur mesurée, avec le vrai nombre d'étages, au lieu d'étages fixes de 3,1 m.
+## T662 : `havre`, de la place pour le raccord à l'est (27 déc. 2026)
+
+- Paquet `havre` v14 : `style.fondre` de la fiche verse cinq maillages dans leur voisin de même matériau (`boutiques-relief` et `mobilier1` dans `mobilier2`, `murs-a`, `murs-dos-a`, `volumes1` dans leur moitié b). Aucun code changé. 38 appels au pire à 33 ; 59 806 triangles au pire inchangés ; 1 985 824 octets à 1 969 452 ; textures 21,2 Mio inchangées.
+- Preuve d'égalité : par matériau, ordre et modèle, les triangles des deux paquets sont les mêmes un à un (positions comparées après tri), les 21 textures identiques à l'octet, `sim`, `vie`, `mats` et les lots identiques.
+- But des triangles (53 500) et des octets (1 800 000) non atteint : raisons et pistes dans `docs/lieux/havre.md`, « T662 ». Les blocs à portée de T624 ne séparent pas les deux cours : la portée ignore ce que l'hôtel cache.
+- Coût : 2 809 triangles ne sont plus écartés quand la rue est derrière la caméra. Dans les 17 vues, une constante de 1 208 triangles de moins reste inexpliquée (non vérifié : une seconde passe sur v13 donnerait le bruit de la sonde).
+- Essais : `havre.test.mjs`, deux cas T662. `haussmann` non rebâti (v16).
+- Non lancé : toute suite de rendu, `--fast`, vitest entier. Temps d'image non mesuré.
+
+
+## T663 : `havre`, ce que l'aire ne voit jamais (27 déc. 2026)
+
+- But : 54 000 triangles au pire sans changement visible. Atteint : 59 404 (59 806 avant), paquet v15, 33 appels, 1 968 180 octets. Détail : `docs/lieux/havre.md`, « T663 ».
+- Les 1 208 triangles de T662 : bruit de la sonde. Deux passes du même paquet diffèrent d'une constante (4 868, 3 796) dans les 17 vues.
+- `caches.py` (T570) réglé par `style.caches` de la fiche : 48 632 yeux, 26 min, 405 triangles jamais vus sur 54 277 ; contre-épreuve par 42 000 caméras libres (`caches_epreuve.c`) : 3 gardés, 402 ôtés. v15 = v14 moins ces 402 triangles, textures et reste identiques (comparé).
+- Murs coplanaires : 46 triangles à gagner, non fait. Au-delà de la porte d'`amsterdam` : environ 2 460 triangles, aucun appel.
+- Essais : `havre.test.mjs`, deux cas T663 (échouent sans le relevé). `npm run check -- --lieu havre` : OK, 4 étapes. Non lancé : suites de rendu, `--fast`, vitest entier. `haussmann` non rebâti.
+
+## T664, T665 : raccord `amsterdam`–`clichy` (27 déc.)
+- T664 : porte (-298 ; 1607), vues lointaines tirées du paquet voisin, paquets v7 et v6 (`docs/lieux/amsterdam.md`, `clichy.md`).
+- T665, paquets v8 et v7. Deux causes trouvées dans `tools/lieux/commun/voisin.py` : (1) `raccorder` posait un tronc sous toute copie du voisin (223 potelets) : option `troncs` ; (2) le fond uni de `_feuille` lisait la feuille par un ajustement affine faussé (résidu de 300 à 600 texels) et tombait sur une dalle : option `fond_reel`. Trouvé en cachant les maillages un à un dans le jeu (seul `repli-sol` dessine ce sol), puis en relisant le texel dans le paquet. `haussmann`–`havre` : même ajustement faussé (102 x 117 texels), fond sur de l'enrobé par chance, non touché.
+- Témoins : les deux cas T665 de `t664-raccord.test.mjs` échouent sur les paquets v7 et v6 (remis par `git stash`), passent sur v8 et v7. Les onze cas de T664 n'ont pas été rejoués sur un ancien paquet ici.
+- Ouverts : fente de la rue de Liège, écart de clarté de 7 % à la ligne de partage, portée des troncs, `bordures-10`, moto, arrêt de voiture de T664 non reproduit. La construction a tenté trois fois de joindre un hôte de textures refusé par le réseau de la session ; les paquets sortent identiques sur trois tours.
+
+## T667 : le serveur jusqu'à la place de Clichy (branche lieu-clichy)
+
+- Repris de T611 par `cherry-pick -x` (6930f62f et 988815d0, sans son journal) : `BORNE_M` 2 500 (`shared/zones.ts`), bornes du serveur et de `lireGrimpe` ; `ZONES_PROTO` 11.
+- Relu dans le code : instantanés en centimètres entiers (limite 1e9), grille des marcheurs étendue à toutes les aires ouvertes (+ 40 m), un bit par lieu (31 au plus), `controle.mjs` autour de (20, -40), records sans coordonnées, gestes relayés bornés à ±1e4 ou ramenés par `admettre`. Rien d'autre ne coupe avant y = 2 100 dans ce qui a été cherché. Coût de la grille à Clichy non mesuré.
+- `t667.test.mjs` échoue sur l'ancien code (position, geste, niveau). Ni rendu ni `multi`, serveur non déployé.
+## T666 : raccord `havre`–`amsterdam`, non livré (27 déc. 2026)
+
+Détail et suite : `docs/lieux/havre.md`, « T666 ». Paquets inchangés (`havre` v15, `amsterdam` v8, `clichy` v7), `amsterdam` et `clichy` toujours `horsJeu`.
+
+- **Livré** : options de `voisin.py` et `brouillon.py` (`large`, `barriere_aussi`, `portee`, `fonds`, `avec_loin`, `sol_sans`, `Porte.vider`, `au_loin(partage=…)`), qu'aucune fiche n'emploie ; `havre` et `amsterdam` rebâtis avec elles : octets identiques. `t666-raccord.test.mjs` : la porte (-127 ; 1228) tient les règles des aires dans la chaîne du jeu, deux témoins.
+- **Tour d'essai, retiré** : `havre` v16 à 2 229 056 octets, 60 423 triangles au pire, 38 appels, 24,0 Mio (octets et triangles au-dessus du plafond) ; `amsterdam` v9 à 1 636 100 octets, 49 564 triangles, 35 appels, 21,1 Mio. Un seul tour (enfant, parent) : la stabilité sur deux tours n'a pas été vue.
+- **Bloquant** : les atlas `facade` des deux familles (`haussmann`/`havre`, `amsterdam`/`clichy`) diffèrent sur 9,3 % des pixels (seuil 24/255) ; `raccorder` les suppose égaux. 921 triangles de mur de `havre` et 461 d'`amsterdam` lisent une zone qui diffère.
+- **Portée** : partage à 85 m, passé 45 m de la porte : 355 triangles à portée sur 2 242 hors sol.
+- **Non fait** : aucune image, aucune traversée (sonde écrite, jamais lancée), `clichy` et `haussmann` non rebâtis, `caches.py havre` non refait (le paquet livré n'a pas changé : son relevé reste valable tant que la rue n'est pas ouverte), `horsJeu` non retiré. La construction d'`amsterdam` a tenté de joindre un hôte de textures que le réseau de la session refuse (écorce de platane) ; elle retombe sur le paquet `royale`, octets identiques.
+
+## T668 : raccord `havre`–`amsterdam` livré, les deux lieux du nord ouverts (27 déc. 2026)
+
+- Paquets : `havre` v16, `amsterdam` v9, `clichy` v8, `haussmann` v17, `tronchet` v18 ; `horsJeu` retiré d'`amsterdam` et de `clichy`. Détail, mesures, vues et défauts : `docs/lieux/havre.md`, « T666 et T668 ».
+- `voisin.py` : `_atlas_ici` (pans unis de l'atlas d'ici pour les murs du voisin qui lisent une zone différente ; pas de table de pièces équivalentes), `leger`, `portee_fin` (remplace le `portee` à yeux lointains de T666, que personne n'employait), `mobilier_hors_aire`, `sans_solides` ; `raccord.barriere(barreaux=False)` ; `caches.retirer(garde=)` : 8 triangles du relevé gardés autour de la porte, relevé non refait.
+- Mesuré : `havre` 59 453 triangles au pire, 37 appels, 2 017 672 octets, 1 508 116 téléchargés, 21,4 Mio ; `amsterdam` 49 364, 35, 1 637 120 ; sonde de travail : au pire 85 appels et 177 038 triangles sur 26 vues.
+- Traversée : à pied, les deux portes dans les deux sens, sans arrêt ; en voiture, un aller jusqu'à 22 m dans `clichy` où le joueur s'est retrouvé à pied (cause non établie, sonde à 340 ms par image), retour non fait. `notables.test.mjs` : `clichy` échoue tant que PLAN.md ne nomme pas T617 (trois édifices « à faire »), fichier hors de la portée de cette tâche.
+- Non fait : suite de rendu, `multi`, coût par image, iPhone ; vitrage en aplat porte fermée non jugé de près ; relevé `caches.py havre` ; marche de la rue entière.
+
+## T668b : corrections groupées, `lazare` dans la chaîne (27 déc. 2026)
+
+- Paquets `havre` v17, `amsterdam` v10, `clichy` v9, `haussmann` v18, `augustin` v10. Détail, mesures et limites : `docs/lieux/havre.md`, « T668b ».
+- Fusion de `main` (Champs-Élysées, Vendôme) : `main` a pris le niveau 11, `amsterdam` et `clichy` passent à `proto` 12, `ZONES_PROTO` 12. Carte : règles de `main` d'abord (cadre T694, coins, 20 px), nos anneaux (T669) en dernier recours, côté 11, qui ne comptent pas comme « tenus » pour le cadre. Rebâtis hors arbre : `amsterdam` aux mêmes octets ; `clichy` a 18 sommets de plus dans `repli-volumes`, déjà avant la fusion (paquet bâti avant le dernier `amsterdam`) : paquet gardé.
+- Défaut trouvé par le vrai moteur : `lazare`, en vue de tout le nord de la cour du Havre, ne cédait jamais et la rue d'Amsterdam restait fermée. `ZoneCat.rasante`, `deBiais` (`shared/zones.ts`), lus aussi par `lieu/chaine.mjs` ; essai `t668b-portes`.
+- Options `potelets_seuls`, `sans_potelets` (`brouillon.py`), `voisin.fin`, `style.lazare` : `docs/lieux/fiche.md`.
+- `docs.mjs` ne démarrait plus depuis la fusion (deux `import zlib`) : corrigé.
+
+## T669 (27 déc. 2026) : arrêt de la voiture dans `clichy`
+
+Défaut de la sonde de T668, pas du jeu : ligne droite à 1,6 m à droite de l'axe, trois chocs (potelets, corbeilles, voitures garées), épave. Sur un couloir libre, aller et retour entiers et moto sans dégât. Détail : `docs/lieux/clichy.md`, section T669.
 
 ## T634 — Repères des Champs-Élysées et de l'Étoile comparés à des photos (27 déc. 2026, recherche seule)
 
@@ -7968,6 +8081,10 @@ Détail : `docs/lieux/garnier.md`, « T626 ». Périmètre resserré par l'orche
 - **Sonde** `lieu.mjs --seul` ; `notables.json` (`LIGNES`) ; crédit dans `README.md`.
 - **Non fait** : B934 (banque rue Gluck, `repli-*` taillé dans `opera`), B935 (points 5 et 6 de la relecture). `PLAN.md` est à 8 octets de sa limite : les deux lignes de backlog sont dans le rapport, pas dans le fichier.
 - **Non lancé** : aucune suite de rendu (pas d'accord du propriétaire) ; seules deux sondes de vues (`lieu.mjs --vue`), avant et après.
+## T669 (suite) : carte et porte en biais d'amsterdam
+
+- `carte.test.ts` : 4 cas rouges depuis l'ouverture (33 verts sur 8c72b552 et sur origin/main). La carte va jusqu'à y = 2 075, les noms du sud ne tenaient plus. Ouverture inchangée (tout le monde à l'écran) : un nom sans place, ou qu'un rond effaçait, va au plus proche libre au bout d'un trait (`placer`, côté 5), case gardée d'une image à l'autre. 33 verts, aussi dans une fusion jetable avec origin/main (06c24e2e : `lazare`, `garnier`). Vu à 844 × 390 et 568 × 320 (rendu logiciel). « Rue d'Amsterdam » est écrit deux fois (un nom dans chacune des fiches `amsterdam` et `clichy`).
+- `t550-portes` : mur invisible réel, porte fermée. La porte d'`amsterdam` est en biais : l'aire de `havre` finit à 0 m d'un côté de l'axe et à 3,45 m de l'autre ; le frein visait 3,45 et le coin de la voiture tapait avant. `shared/portes.ts` mesure le bord sur 1 m de chaque côté (seule porte changée, mesuré sur toutes). Le témoin sans frein de cette porte n'est qu'un choc de biais (7,7 m/s) : seuil 6 pour elle seule, 20 pour les autres.
 
 ## T694 (Champs) — carte ouverte près du joueur, fusion de main, papiers (27 déc. 2026, branche `claude/dazzling-shannon-8m43oy`)
 

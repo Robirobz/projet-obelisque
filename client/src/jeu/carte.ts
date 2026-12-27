@@ -122,7 +122,9 @@ function dessiner(): void {
   serre = serrer(k, pres.k, tout.k, serre); vus = gens;
   poses = placer(noms, vue, n => largeurs.get(n)!, cotes, (e, n) => surLieu(L, e, n), gens, serre, permis);
   g.beginPath(); for (const p of poses) if (p.r || p.c > 8 || (serre && !p.nom.gris)) {
-    const x = p.nom.p[0] * k, y = -p.nom.p[1] * k, [X, Y] = p.r ?? [p.x > x ? p.x - 3 : p.x + p.w + 3, p.y];
+    const x = p.nom.p[0] * k, y = -p.nom.p[1] * k;
+    // vers un nom, le trait arrive sur son flanc, ou au-dessus et au-dessous quand le point est en face
+    const [X, Y] = p.r ?? (x > p.x && x < p.x + p.w ? [x, p.y + (y > p.y ? 9 : -9)] : [p.x > x ? p.x - 3 : p.x + p.w + 3, p.y]);
     g.moveTo(x, y); g.arc(x, y, 1.2, 0, 7); g.lineTo(X, Y);
   }
   g.lineWidth = 3.6; g.strokeStyle = PAPIER; g.stroke(); g.lineWidth = 1.4; g.strokeStyle = ENCRE; g.stroke();

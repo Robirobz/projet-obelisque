@@ -14,7 +14,7 @@ export const PLACE = { halfW: 106.5, halfH: 172 };
 export const BORNE_M = 2500;
 
 /** Un passage sur le plan : son milieu et sa direction (normée). */
-export interface Passage { x: number; y: number; nx: number; ny: number }
+export interface Passage { x: number; y: number; nx: number; ny: number; rasante?: number }
 export type BoiteCat = [number, number, number, number] | [number, number, number, number, number];
 /** Entrée de catalogue : ce que la page et le serveur savent d'une zone avant tout chargement. */
 export interface ZoneCat {
@@ -50,6 +50,9 @@ export interface ZoneCat {
    *  T500 : à LOIN_M ou plus, aucun mur ne cache la place : elle et la zone parente, vues d'ici, sont peintes dans `repli`, et la place sort
    *  du dessin dans l'image même où la zone parente en sort. Plus grand que la profondeur de l'aire : la place se voit de partout (`sansMurs`). */
   sansPlace?: number;
+  /** T668b : la porte est percée dans une façade (la salle des pas perdus) : à plus de RASANTE_M et sous cet angle avec le mur (son sinus), l'épaisseur
+   *  du mur la cache. Sans cela, `lazare` restait en vue de toute la cour du Havre, ne cédait jamais, et la rue d'Amsterdam n'ouvrait pas. */
+  rasante?: number;
   /** T499 : dans une chaîne sans murs, les pièces du lointain de la place (noms de maillages) qui restent dans l'image une fois la place et la
    *  zone parente retirées : la ville au loin, et le jardin de loin qu'elle remplaçait. Déjà en mémoire, elles ne coûtent rien au paquet. Vaut
    *  pour les zones suivantes, jusqu'à la première qui dit son propre `sansPlace`. */
@@ -199,7 +202,7 @@ export const NIVEAU: number[] = ZONES.map((_, k) => { let n = 1; for (let p = PA
 /** T500, la table unique des portes : celle qui mène à chaque zone depuis sa parente (même rang que la zone dans `ZONES`), puis les liens. On va
  *  de `a` (-1 : la place) vers `b` dans le sens de (nx, ny). Un lien vers une zone absente du catalogue n'existe pas. */
 export interface Porte extends Passage { a: number; b: number }
-export const PORTES: Porte[] = ZONES.map((z, k) => ({ a: PARENT[k], b: k, x: z.x, y: z.y, nx: z.nx, ny: z.ny }));
+export const PORTES: Porte[] = ZONES.map((z, k) => ({ a: PARENT[k], b: k, x: z.x, y: z.y, nx: z.nx, ny: z.ny, rasante: z.rasante }));
 ZONES.forEach((z, b) => { for (const l of z.liens ?? []) { const a = ZONES.findIndex(q => q.nom === l.avec); if (a >= 0) PORTES.push({ a, b, x: l.x, y: l.y, nx: l.nx, ny: l.ny }); } });
 /** Vrai si un lien touche la zone. */
 export const LIEE: boolean[] = ZONES.map((_, k) => PORTES.some((p, i) => i >= ZONES.length && (p.a === k || p.b === k)));
@@ -259,8 +262,11 @@ export function enVue(px: number, py: number, x: number, y: number): boolean {
   for (let i = 1; i < n; i++) { const qx = px + dx * i / n, qy = py + dy * i / n; if (!dansPlace(qx, qy, 0) && !zoneEn(qx, qy)) return false; }
   return true;
 }
+/** T668b : la porte de z, percée dans une façade, est vue de trop biais et de trop loin pour montrer ce qu'il y a derrière (`rasante`). */
+const RASANTE_M = 75;
+export const deBiais = (px: number, py: number, z: Passage): boolean => { const dx = px - z.x, dy = py - z.y, d = Math.sqrt(dx * dx + dy * dy); return d > RASANTE_M && Math.abs(dx * z.nx + dy * z.ny) < d * (z.rasante ?? 0); };
 /** Vrai si la porte de z, sur 8 m de part et d'autre de son milieu, peut être vue de (px, py). */
-export const porteEnVue = (px: number, py: number, z: Passage): boolean => enVue(px, py, z.x, z.y) || enVue(px, py, z.x - z.ny * 8, z.y + z.nx * 8) || enVue(px, py, z.x + z.ny * 8, z.y - z.nx * 8);
+export const porteEnVue = (px: number, py: number, z: Passage): boolean => !deBiais(px, py, z) && (enVue(px, py, z.x, z.y) || enVue(px, py, z.x - z.ny * 8, z.y + z.nx * 8) || enVue(px, py, z.x + z.ny * 8, z.y - z.nx * 8));
 /** Position admise par le relais : telle quelle sur la place ou dans une zone du catalogue, sinon ramenée sur la place. */
 export function admettre(x: number, y: number, out: { x: number; y: number }, voiture = false): void {
   const z = zoneEn(x, y, voiture);

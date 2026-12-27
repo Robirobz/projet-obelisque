@@ -23,3 +23,6 @@ T626 : `--seul`, avec `--vue` ou `--court`, monte le lieu sans son parent ni ses
 `npm run check -- --lieu <nom> [<nom>…]` (depuis `client/` ; tous les noms donnés sont contrôlés, T506) : le contrôle du lieu, les essais des zones (`vitest`, plus `<nom>.*` et les anciens du lieu), tsc et docs, en parallèle : 14 s (rue Royale), 20 s (Tuileries) sur 4 cœurs. `--fast` en entier une fois à la fin.
 
 Limites : le dessin est échantillonné par cases de 25 cm, les faces transparentes comptent comme dessinées ; la caméra à pied n'a pas de collision (dos au mur elle passe dedans : compté, pas jugé, B712) ; rien ici ne juge l'aspect : regarder la planche.
+
+## Maillages à portée (T624)
+`budget-triangles` et `budget-appels` ne comptent un maillage qui a une `portee` que là où le moteur le dessine : à moins de cette distance de sa boîte (`enPortee` de `regles.mjs`, même calcul que `aPortee` de `client/src/zones/zones.ts`). Les lots de copies étaient déjà comptés ainsi.

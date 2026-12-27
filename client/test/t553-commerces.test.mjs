@@ -9,7 +9,7 @@ const MUETS = ['ferme2',
   // T696 : `trouville` est à cheval sur la porte x -1465 ; la coupe de T686 n'en garde que 4,2 m de devanture, sans enseigne : en jeu, une petite boutique sans nom (à réécrire, `champs-reste.md`)
   'trouville'];
 /** Lieu : [commerces, dont ceux à enseigne]. */
-const LIEUX = { tronchet: [50, 49], havre: [26, 26], haussmann: [25, 25], augustin: [36, 36], georgev: [42, 41] };
+const LIEUX = { tronchet: [50, 49], havre: [24, 24], haussmann: [25, 25], augustin: [36, 36], georgev: [42, 41] };
 /** Un mur à commerces hors de `rangees.json`, repère du lieu [x0, y0, x1, y1] : le pied des maisons du grand magasin de l'est du boulevard. */
 const AUSSI = { haussmann: [[-15.2, 207.3, -15.4, 296]] };
 const FICHES = Object.fromEntries(Object.keys(LIEUX).map(nom => [nom, JSON.parse(lire(`tools/lieux/${nom}/fiche.json`)).paquet.style]));
@@ -131,7 +131,7 @@ describe('T553, T557 : les noms', () => {
     for (const [vrai, jeu] of table) expect(ecart(son(vrai), son(jeu)), `à l'oreille, ${vrai} / ${jeu} : ${son(vrai)} / ${son(jeu)}`).toBeGreaterThanOrEqual(2);
     for (const [a, b] of [['Gérard Darel', 'Gérard Dorelle'], ['Krispy Kreme', 'Krispy Crumb'], ['Petit Bateau', 'Petit Bato'], ['Saint James', 'Saint-Jacques'], ['Pop Mart', 'Pop Martin']]) expect(ecart(son(a), son(b)), b).toBeLessThan(2);
     expect(ecart('fnac', 'fnoc')).toBe(1);
-    const code = ['enseignes_rue', 'boutiques', 'pieces_vitrine', 'enseignes_luxe', 'boutiques_luxe', 'pieces_luxe', 'malesherbes', 'boutiques_boulevard', 'boutiques_avenue', 'boutiques_georgev', 'boutiques_rondpoint'].map(f => lire(`tools/lieux/commun/${f}.py`)).join('\n'), fiches = Object.values(FICHES).concat(['royale', 'madeleine', 'elysees', 'georgev', 'rondpoint'].map(n => JSON.parse(lire(`tools/lieux/${n}/fiche.json`)).paquet.style.commerces)).map(f => JSON.stringify(f)).join('\n');
+    const code = ['enseignes_rue', 'boutiques', 'pieces_vitrine', 'enseignes_luxe', 'boutiques_luxe', 'pieces_luxe', 'malesherbes', 'boutiques_boulevard', 'clichy', 'boutiques_avenue', 'boutiques_georgev', 'boutiques_rondpoint'].map(f => lire(`tools/lieux/commun/${f}.py`)).join('\n'), fiches = Object.values(FICHES).concat(['royale', 'madeleine', 'elysees', 'georgev', 'rondpoint'].map(n => JSON.parse(lire(`tools/lieux/${n}/fiche.json`)).paquet.style.commerces)).map(f => JSON.stringify(f)).join('\n');
     // les mots courants (« Orange », « Paul ») ne sont cherchés que comme texte d'enseigne
     const enseignes = [...code.matchAll(/\bE\((['"])(.+?)\1, /g)].map(m => nu(m[2])); expect(enseignes.length).toBeGreaterThan(60);
     // le vrai nom en entier, pas au début d'un nom plus long (« L'Éclusette »)

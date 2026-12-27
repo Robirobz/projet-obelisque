@@ -91,22 +91,29 @@ function poids(k) {
   const { cat, paquet } = k, max = Math.min(cat.octetsMax, PLAFONDS.octets), taux = Math.max(paquet.octets / max, paquet.gzip / PLAFONDS.gzip);
   return { valeur: paquet.octets, gzip: paquet.gzip, taux, ok: taux <= 1, mesure: `${paquet.octets} octets sur ${max} (${part(paquet.octets, max)}) ; ${paquet.gzip} téléchargés sur ${PLAFONDS.gzip} (${part(paquet.gzip, PLAFONDS.gzip)})`, points: [], aide: 'réduire les textures ou les maillages du paquet' };
 }
+/** T624 : un maillage qui a une `portee` n'est dessiné qu'à cette distance de sa boîte (`aPortee`, client/src/zones/zones.ts) ; les règles le comptent de même. */
+function enPortee(m) {
+  const p = m.att.position.a; let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (let i = 0; i < p.length; i += 3) { x0 = Math.min(x0, p[i]); x1 = Math.max(x1, p[i]); y0 = Math.min(y0, -p[i + 2]); y1 = Math.max(y1, -p[i + 2]); }
+  return (x, y) => Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(y0 - y, 0, y - y1)) < m.portee;
+}
 /** Triangles et appels dessinés au pire endroit : maillages simples, plus les copies à leur niveau de détail vues de là. Les arbres
  *  de la place (`arbre`) ne sont pas comptés dans les triangles ; ils le sont dans les appels (cinq maillages partagés). */
 function triangles(k) {
   const { G, g, paquet, cat } = k, modeles = new Map(paquet.mailles.filter(m => m.modele).map(m => [m.nom, m]));
-  const fixe = paquet.mailles.filter(m => !m.modele).reduce((n, m) => n + m.tri, 0);
+  const bornes = paquet.mailles.filter(m => !m.modele && m.portee).map(m => ({ m, la: enPortee(m) })), deMailles = (x, y) => bornes.reduce((n, b) => n + (b.la(x, y) ? b.m.tri : 0), 0);
+  const fixe = paquet.mailles.filter(m => !m.modele && !m.portee).reduce((n, m) => n + m.tri, 0);
   const lots = paquet.inst.filter(i => modeles.has(i.modele)).map(i => {
     const l = i.niveaux, portee = l.length && l[l.length - 1][0] === '' ? l[l.length - 1][1] : Infinity, etages = portee < Infinity ? l.slice(0, -1) : l;
     return { nom: i.nom, poses: i.poses, portee, seuils: etages.map(v => v[1]), tri: [i.modele, ...etages.map(v => v[0])].map(n => modeles.get(n).tri) };
   });
   const de = (lot, x, y) => { let t = 0; for (let q = 0; q < lot.poses.length; q += 5) { const d = Math.hypot(lot.poses[q] - x, -lot.poses[q + 2] - y); if (d < lot.portee) t += lot.tri[niveauModele(d, lot.seuils.length, lot.seuils)]; } return t; };
-  let pire = [fixe, cat.x, cat.y];
+  let pire = [fixe + deMailles(cat.x, cat.y), cat.x, cat.y];
   // un point d'essai tous les 10 m de ce qu'on atteint
   for (let j = 20; j < G.H; j += 40) for (let i = 20; i < G.L; i += 40) { const c = j * G.L + i; if (g[c] !== 2) continue;
-    const t = lots.reduce((n, l) => n + de(l, G.x(c), G.y(c)), fixe); if (t > pire[0]) pire = [t, G.x(c), G.y(c)]; }
+    const t = lots.reduce((n, l) => n + de(l, G.x(c), G.y(c)), fixe + deMailles(G.x(c), G.y(c))); if (t > pire[0]) pire = [t, G.x(c), G.y(c)]; }
   const parSorte = {};
-  for (const m of paquet.mailles) if (!m.modele) parSorte[sorte(m.nom)] = (parSorte[sorte(m.nom)] ?? 0) + m.tri;
+  for (const m of paquet.mailles) if (!m.modele && (!m.portee || enPortee(m)(pire[1], pire[2]))) parSorte[sorte(m.nom)] = (parSorte[sorte(m.nom)] ?? 0) + m.tri;
   for (const l of lots) parSorte[sorte(l.nom)] = (parSorte[sorte(l.nom)] ?? 0) + de(l, pire[1], pire[2]);
   const parts = Object.entries(parSorte).sort((a, b) => b[1] - a[1]).map(([s, t]) => `${s} ${Math.round(100 * t / pire[0])} %`).join(', ');
   return { valeur: pire[0], taux: pire[0] / PLAFONDS.triangles, ok: pire[0] <= PLAFONDS.triangles, mesure: `${pire[0]} triangles au pire sur ${PLAFONDS.triangles} (${part(pire[0], PLAFONDS.triangles)}) ; ${parts}`,
@@ -120,9 +127,10 @@ function appels(k) {
   const portee = i => etages(i) < i.niveaux.length ? i.niveaux[i.niveaux.length - 1][1] : Infinity, lots = paquet.inst.filter(i => portee(i) < Infinity);
   const la = (i, x, y) => { for (let q = 0; q < i.poses.length; q += 5) if (Math.hypot(i.poses[q] - x, -i.poses[q + 2] - y) < portee(i)) return 1 + etages(i); return 0; };
   let pire = [0, k.cat.x, k.cat.y];
-  if (lots.length) for (let j = 4; j < G.H; j += 8) for (let c = j * G.L + 4, i = 4; i < G.L; i += 8, c += 8) if (g[c] === 2) { const t = lots.reduce((n, l) => n + la(l, G.x(c), G.y(c)), 0); if (t > pire[0]) pire = [t, G.x(c), G.y(c)]; }
-  const n = paquet.mailles.filter(m => !m.modele).length + paquet.inst.reduce((t, i) => t + (portee(i) < Infinity ? 0 : 1 + etages(i)), 0) + pire[0] + (arbres ? 5 : 0);
-  return { valeur: n, taux: n / PLAFONDS.appels, ok: n <= PLAFONDS.appels, mesure: `${n} appels de dessin sur ${PLAFONDS.appels} (${part(n, PLAFONDS.appels)})`, points: lots.length ? [pt(pire[1], pire[2], 'le plus de copies à portée')] : [], aide: 'fusionner des maillages de même matériau, ou des lots d\'instances' };
+  const bornes = paquet.mailles.filter(m => !m.modele && m.portee).map(enPortee);
+  if (lots.length || bornes.length) for (let j = 4; j < G.H; j += 8) for (let c = j * G.L + 4, i = 4; i < G.L; i += 8, c += 8) if (g[c] === 2) { const t = lots.reduce((n, l) => n + la(l, G.x(c), G.y(c)), 0) + bornes.reduce((n, b) => n + (b(G.x(c), G.y(c)) ? 1 : 0), 0); if (t > pire[0]) pire = [t, G.x(c), G.y(c)]; }
+  const n = paquet.mailles.filter(m => !m.modele && !m.portee).length + paquet.inst.reduce((t, i) => t + (portee(i) < Infinity ? 0 : 1 + etages(i)), 0) + pire[0] + (arbres ? 5 : 0);
+  return { valeur: n, taux: n / PLAFONDS.appels, ok: n <= PLAFONDS.appels, mesure: `${n} appels de dessin sur ${PLAFONDS.appels} (${part(n, PLAFONDS.appels)})`, points: lots.length || bornes.length ? [pt(pire[1], pire[2], 'le plus de copies et de blocs à portée')] : [], aide: 'fusionner des maillages de même matériau, ou des lots d\'instances' };
 }
 function textures(k) {
   const { gpu } = k.paquet;
