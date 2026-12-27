@@ -1,6 +1,6 @@
 // T423 : dos à une façade, dans toutes les rues, le bas de l'image donne sur un sol dessiné et gardé, jamais sur le ciel ; ce qui est
 // accroché à la façade ouverte part ; un tour complet du cap ne clignote pas.
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterEach, afterAll, beforeAll, describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { desinscrire, inscrire, ZONES } from '@shared/zones';
 import { charger } from './lieu/index.mjs';
@@ -46,16 +46,21 @@ function image(l, x, y, h, dt = 1) {
 /** Pixel et profondeur de vue d'un point. */
 const pixel = (x, y, z) => { const v = new THREE.Vector3(x, z, -y).applyMatrix4(camera.matrixWorldInverse), d = -v.z; v.applyMatrix4(camera.projectionMatrix); return [(v.x + 1) * L / 2, (v.y + 1) * H / 2, d]; };
 const part = (x, y, z) => partDevant(...pixel(x, y, z));
+const FLEUVE = { suit: false }; let fleuve = null;
 /** Le sol vu au pixel (u, v) de -1 à 1 : null si rien n'y est dessiné, ou s'il est effacé. */
 function solVu(u, v) {
   const d = new THREE.Vector3(u, v, 0.5).unproject(camera).sub(camera.position), t = -camera.position.y / d.y, x = camera.position.x + d.x * t, y = -(camera.position.z + d.z * t);
+  // T504 : au-delà du parapet d'un quai (l'aire le dépasse de 0,6 m), c'est la Seine, que le paquet dessine d'une rive à l'autre
+  if (fleuve && y < -160 && !fleuve.some(b => dansBoite(b, x, y))) return FLEUVE;
   return sols(x, y).find(s => !s.suit || part(x, y, s.z) === 0) ?? null;
 }
 const rues = () => lieux.filter(l => !l.sim.pietons);
 
 describe('T423 : dos aux façades', () => {
+  afterEach(() => { fleuve = null; });
   it('le bas de l\'image donne partout sur un sol dessiné et gardé', () => {
     for (const l of rues()) {
+      fleuve = l.cat.nom === 'quai' || l.cat.nom === 'galerie' ? l.aire.map(b => ({ ...b, hh: b.hh - 0.7 })) : null;
       let poses = 0; const vide = [], xs = l.aire.flatMap(b => { const r = Math.hypot(b.hw, b.hh); return [b.x - r, b.x + r]; }), ys = l.aire.flatMap(b => { const r = Math.hypot(b.hw, b.hh); return [b.y - r, b.y + r]; });
       const dedans = (x, y) => l.aire.some(b => dansBoite(b, x, y));
       for (let y = Math.min(...ys); y < Math.max(...ys); y += 3) for (let x = Math.min(...xs); x < Math.max(...xs); x += 1) for (let a = 0; a < 8; a++) {

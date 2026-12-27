@@ -33,15 +33,15 @@ Lecture retenue : les vraies œuvres (pyramide, arc, chevaux, cavalier, statues)
 | T499 | Raccords : `carree` → `louvre` → `carrousel` → `tuileries` v20, `auFond`, **livraison 1** |
 | T500 | **Fait.** Moteur : portes en graphe (`liens`), chaîne sans murs (`sansPlace` ≥ 180), boucle d'essai. À déclarer et à dessiner par `louvre`, `rivoli`, `quai` et `carrousel` : `moteur.md`, « Gates as a graph » et « A chain without walls ». Limites : aucune vue de rendu, aucun vrai lieu n'a encore de lien |
 | T501 | **Fait, à relire.** `GATES` rangs 3 (105 ; 165,2) et 4 (105 ; -165,2), fermées tant qu'aucun lieu ne les déclare ; mur percé, chaussées, passages, barrières, rues derrière (Rivoli dans `rivoli-loin`, quai dans `quai-loin`) ; B844 corrigé. `rivoli` et `quai` : `porte: 3` et `porte: 4` ; `quai` remplace `quai-loin`. Limites : chaussée sud-est et passages supposés ; temps d'image et iPhone non vérifiés |
-| T502 | **Étapes 1 et 2 à relire** (`review`). `rivoli` (de la place à la rue d'Alger) et `rohan` (jusqu'aux guichets), hors jeu : volumes, commerces, palais, rue : « État de la rue de Rivoli ». Reste B876 |
-| T503 | **Étape 2 à relire.** `quai` (de la place à mi-terrasse du Bord de l'Eau) et `galerie` (jusqu'aux guichets du Carrousel), hors jeu, volumes, lumière, sol et façades : « État des quais » |
-| T504 | Raccords de la boucle, mesures, **livraison 2** |
+| T502 | **Étapes 1 et 2 à relire** (`review`). `rivoli` (de la place à la rue d'Alger) et `rohan` (jusqu'aux guichets), en jeu depuis T504 : volumes, commerces, palais, rue : « État de la rue de Rivoli ». Reste B876 |
+| T503 | **Étape 2 à relire.** `quai` (de la place à mi-terrasse du Bord de l'Eau) et `galerie` (jusqu'aux guichets du Carrousel), en jeu depuis T504 : volumes, lumière, sol et façades : « État des quais » |
+| T504 | **À relire.** Raccords de la boucle, mesures, **livraison 2** : « Livraison 2 » |
 
 T494 : fait (`t494.test.mjs`). Le serveur en ligne est à redéployer pour ouvrir les lieux du Louvre ; ils sont au niveau 8 (`ZONES_PROTO`), `champs` au 7, `augustin` au 6.
 
 ## Livraison 1, la chaîne ouverte (T499)
 
-`tuileries` v20 → `carrousel` v4 → `louvre` v4 → `carree` v4, sorties de `horsJeu` ; les guichets de Rohan et du Carrousel restent fermés. Proto 8 (7 est aux Champs-Élysées) : en ligne, fermé jusqu'au redéploiement du serveur. Règles : `moteur.md`, « What the first such chain needed ».
+`tuileries` v20 → `carrousel` v4 → `louvre` v4 → `carree` v4, sorties de `horsJeu` ; les guichets de Rohan et du Carrousel ouvrent en livraison 2. Proto 8 (7 est aux Champs-Élysées) : en ligne, fermé jusqu'au redéploiement du serveur. Règles : `moteur.md`, « What the first such chain needed ».
 
 - Paquets : `tuileries` 1 968 380 octets, 59 563 triangles au pire sur 60 000, 32 appels ; `carrousel` 2 086 736, 59 825, 40 ; `louvre` 1 703 240, 59 451, 40, textures 23,3 Mio sur 24 ; `carree` 1 411 352, 49 085, 22 (T505). **Il ne reste de place, en triangles ou en appels, que dans `carree`.**
 - Parcouru dans le jeu au clavier (flèches), du jardin à la cour Carrée et retour, un tour de huit caps à chaque porte : après les fusions de T501 et T550, 115 appels et 323 000 triangles au plus en marchant (x = 624), 114 et 288 000 à l'arrêt, vers l'ouest, jardin et place encore dessinés (150 et 350 000 permis) ; au-delà de x = 778, 63 appels et 130 000 au plus. Jamais arrêté ni déplacé ; aucune erreur de page.
@@ -51,7 +51,17 @@ T494 : fait (`t494.test.mjs`). Le serveur en ligne est à redéployer pour ouvri
 - Vers l'ouest (T505) : à 180 m de sa porte le jardin détaillé cède à ses propres bosquets taillés, à ses arbres de l'est et à une image de la grande roue et du grand huit (`repli-*`, `jardin` et `foire` de `vue_lointaine.py`) ; la foire suit `shared/foire*.ts` par `foire_loin.json`, que `t505-foire-loin.test.mjs` surveille.
 - Limites : la roue lointaine ne tourne pas ; le palais passe de son image au vrai à 140 m ; par le passage de l'Horloge on ne voit de la cour Carrée que son image jusqu'à 60 m ; nuit non regardée ; rien vu sur un iPhone.
 
-## État de `louvre` (T497, étape 2 : façades, sculptures, guichets, hall, vie ; hors jeu)
+## Livraison 2, la boucle (T504)
+
+Place → `rivoli` v3 → `rohan` v3 → `louvre` v5 → `galerie` v3 → `quai` v3 → place, dans les deux sens, et du jardin à la rue par la cour. Portes de la place au rang 3 et 4 de `GATES`, liens `louvre`-`rohan` et `louvre`-`galerie` au bout des guichets. Niveau serveur 8, inchangé.
+
+- **Vue porte fermée** : `loin-rohan` et `loin-galerie` (paquet `louvre`), `loin-louvre` (paquets `rohan` et `galerie`), découpés dans le paquet voisin par ce que l'on voit à travers les arches : `VL.par_les_guichets`, `VL.Baies` (`vue_lointaine.py`). Reconstruire les voisins d'abord, `louvre` ensuite.
+- **Place faite dans `louvre`** : une seule copie lointaine de toutes les statues (`statues-loin`, au cinquième, tirée à l'échelle 5). Il n'y reste rien : 40 appels, 59 828 triangles, 24,0 Mio.
+- **Voitures** : Rivoli, les quais et les guichets du Carrousel se roulent ; pas ceux de Rohan (arches de 3,2 à 3,9 m), un potelet devant chacune le montre. Les tranches de l'aire des quais se recouvrent de 2,2 m : à moins de 2 m, une voiture s'arrête entre deux, un piéton non.
+- **Attente** : dans la cour, le Carrousel ouvert occupe la seconde place et reste en vue ; `galerie` ne charge qu'à l'entrée des guichets du sud. Sa barrière tient alors 1,2 à 1,4 s (essai, paquet reçu en 0,3 s). Lever cela demande un troisième lieu en mémoire (B882).
+- Essai : `client/test/t504-boucle.test.mjs`.
+
+## État de `louvre` (T497, étape 2 : façades, sculptures, guichets, hall, vie)
 
 Construit par `tools/lieux/commun/louvre.py` (plan, sol, aires, pose, statues, visiteurs), `palais_louvre.py` (travées, ailes, pavillons, guichets), `atlas_louvre.py` (images en relief, 25 morceaux) et `pyramide_louvre.py` (verre, hall, bassins, jets). Repère (u, v) : pyramide au centre, tourné de 5°. Essai : `client/test/louvre.test.mjs`.
 
@@ -61,7 +71,7 @@ Construit par `tools/lieux/commun/louvre.py` (plan, sol, aires, pose, statues, v
 - Frontons des croisées tous triangulaires, comme sur les photos de la cour (et non alternés).
 - Reste : reliefs des frontons et cariatides dessinés, pas copiés des vrais ; candélabres un peu simples ; ailes de la place sans statues ni reliefs ; dehors des guichets peint ; pyramide inversée en cuvette de 40 cm (le sol du jeu n'a pas de trou) ; foule limitée à 150 passants par le moteur, loin de celle des photos ; nuit et temps d'image non regardés.
 
-## État de la rue de Rivoli (T502, étape 2 ; hors jeu)
+## État de la rue de Rivoli (T502, étape 2)
 
 `tools/lieux/commun/rivoli.py` (plan, sol, mobilier, aires : les deux lieux), `rue_arcades.py` (îlot à arcades, hôtel d'angle, aile du palais, guichets), `atlas_rivoli.py`, `jeanne.py`. Repère commun : (584,2 ; 187,89), cap -0,302° ; y vers l'est, x vers le jardin, 0 au nu des arcades. Essai : `t502.test.mjs`.
 
@@ -76,7 +86,7 @@ Construit par `tools/lieux/commun/louvre.py` (plan, sol, aires, pose, statues, v
 - Supposés : hauteurs des façades, dessins des vitrines, nom de quelques boutiques illisibles. Simplifiés : l'escalier du métro est peint (pas de creux), rues de traverse fermées à 6 m, suite de la rue à plat au-delà de 20 m de la porte.
 - **Reste (B876)** : hôtel Saint-Florentin au relevé (soubassement grillé, balustrade sur consoles), colonne Vendôme au bout de Castiglione et façade de Saint-Roch (dessinées puis retirées : l'îlot du lointain ferme les deux rues vers 100 m et les cachait), nuit des vitrines à regarder. Pas de kiosque : aucun vu sur les photos. Pas d'abri de bus au nord : le trottoir n'a qu'un mètre.
 
-## État des quais (T503, étape 2, à relire ; hors jeu)
+## État des quais (T503, étape 2, à relire)
 
 `tools/lieux/commun/quais.py` (plan, sol, parapet, bouquinistes, aires : les deux lieux), `facade_quais.py` (terrasse, Grande Galerie, Flore, guichets, ponts, péniches), `rive_gauche.py` (Légion d'honneur, Orsay, Caisse des dépôts, quais Voltaire et Malaquais, Institut), `atlas_quais.py`, `figures_quais.py`. Plan écrit dans le repère du jeu. Essai : `t503.test.mjs`. Mesures : `PROGRESS.md`, T503 étape 2.
 

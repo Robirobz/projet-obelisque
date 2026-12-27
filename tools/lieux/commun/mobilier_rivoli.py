@@ -66,11 +66,9 @@ def lettres(R, x, y, texte='BUS', h=1.7, l=0.62):
         for a, b in G[c]: p = lambda q: (x - (i - (len(texte) - 1) / 2) * (l + 0.24) + l / 2 - q[0] * l, y - q[1] * h); R.traits.append((p(a), p(b), 0.075, False))
 
 
-def velos(R, x, y0, n, c=((70, 150, 130), (60, 130, 170))):
-    """Station de vélos : bornettes basses et cycles rangés de biais, sans marque."""
-    D = MR.deux_roues(R.F)
-    for i in range(n): y = y0 + i * 1.1; R.F.bloc(x - 0.95, y - 0.09, x - 0.72, y + 0.09, 0, 0.74, (92, 98, 100)); D.velo(x, y, False, c[i % 3 == 0])
-    R.solide(x, y0 + (n - 1) * 0.55, 1.1, (n - 1) * 0.55 + 0.35, 'zone-velos', 1.0)
+def velos(R, x, y0, n):
+    """Station de vélos : bornettes basses, et les places des cycles, que le jeu pose, dessine et laisse conduire (T563)."""
+    for i in range(n): y = y0 + i * 1.1; R.F.bloc(x - 0.95, y - 0.09, x - 0.72, y + 0.09, 0, 0.74, (92, 98, 100)); R.solide(x - 0.835, y, 0.115, 0.09, 'zone-velos', 0.74); R.velos.append((x, y, 0.0))
 
 
 def drapeaux(R, F, S, z=6.6):

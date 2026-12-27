@@ -28,6 +28,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 |---|---|---|---|---|
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
+| T504 | **Louvre, delivery 2: the loop** place, Rivoli, Rohan, courtyard, quays: `louvre.md` | review | builder-visual | Open both ways, on foot and (not under Rohan) by car. Not seen: iPhone, frame time. Left: B876, B882, B883 |
 | T505 | **Louvre: fixes of review 1**: `louvre.md`; left: the tree (B874) | review | builder-visual | |
 | T551 | **Boulevard finishing**: visible barrier, ghost building, leaf shreds, cut signs, dresses | doing | builder-visual | Review of 26 Dec |
 | T556 | Split `royale` at the Madeleine | doing | builder | Before its shops |
@@ -219,6 +220,8 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B876 | `louvre.md` | todo |
 | B870 | (T490) Louvre notables marked B870 in `tools/lieux/*/notables.json`: Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
 | B878 | T503 rest | todo |
+| B882 | (T504) `louvre` to `galerie`: the barrier holds 1.2 to 1.4 s because the Carrousel, still in view, keeps the second slot; needs a third pack in memory | todo |
+| B883 | (T504) Closed gate of `quai`: terrace wall and road paler and smoother than the open place; `carrousel` and `carree` still cut from `louvre` v4 | todo |
 | B818 | (T481) Bassins des Tuileries, bandes de solides qui se chevauchent : un corps posé dedans (ballon, à vérifier) reste debout sur l'eau | todo |
 
 ## For later: multiplayer and server deployment

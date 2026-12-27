@@ -7354,3 +7354,14 @@ Paquets `carree`, `louvre`, `carrousel` en v4. Au pire, avant puis après : `car
 - **Asphalte** : le flou venait du bruit au texel (16 cm) étiré, de ± 5 %, et des plaques de 2,6 m ; ramenés à ± 1,8 % et retirées.
 - **Appels** : `mur-dos` de `rohan` n'est plus coupé en deux, pour payer un des deux appels des boutiques.
 - **Une caméra collée au pignon** d'un îlot passe au travers et montre l'intérieur d'une devanture : déjà vrai à l'étape 1 (`camera-coupe`, sous 40 pour mille).
+
+## T504 : le Louvre, livraison 2, la boucle ouverte (26-27 déc., builder-visual)
+
+- **Paquets** : `rivoli` v3 1 040 588 octets, 41 126 triangles, 32 appels ; `rohan` v3 1 303 820, 56 401, 36 ; `louvre` v5 1 863 940, 59 828, 40, 24,0 Mio ; `galerie` v3 1 428 128, 45 634, 34 ; `quai` v3 839 116, 16 728, 28. Aucun plafond relevé, niveau serveur 8 inchangé, `zones.ts` et `portes.ts` intacts.
+- **`quai` et `galerie` ne se construisaient plus** après T502 (`RI.candelabre` parti, `self.galerie` qui masquait la méthode des quais, `za_` nul) : corrigé, seules les barrières changeaient dans les paquets.
+- **Vues par les guichets** : `par_les_guichets` garde les triangles vus à travers les arches ; pièces à l'ombre fondues dans un matériau au soleil, normale tournée dos au soleil. Première version sans le front nord de la rue (seuil de 60 px) ni la Seine : vue à la caméra, refaite (36 px et 30 px, eau et arbres compris).
+- **Défauts trouvés en jouant, corrigés** : toile de fond d'arbres vue par la tranche aux portes 3 et 4 (`lisiere`) ; herbe de fond de la place (`aplats`, 170 m) qui dépassait le parapet du quai et se lisait comme une dalle verte sur l'eau (arrêtée à y = -181) ; **mur invisible pour les voitures vers x = 910 sur le quai**, tranches de l'aire larges de 3,5 m tous les 2,3 m, trop justes pour un rayon de 1 m.
+- **Mesures** (page construite, rendu logiciel, paquet des personnages non chargé pour la boucle) : boucle aux flèches dans les deux sens, 114 appels et 251 000 triangles au plus, deux lieux dessinés au plus. Tours de huit caps : 128 appels et 272 000 triangles au plus (place vers le sud-est, Rivoli et quais ouverts) ; porte de Rohan 78 et 146 000 ; `galerie` 82 et 143 000 ; cour Napoléon 63 et 120 000. Place de la Madeleine, y 620 à 660 : 118 et 272 000 ; l'obélisque se voit du parvis sud, l'église le cache au nord.
+- **La sonde aux flèches s'est arrêtée** vers l'ouest à (846 ; -162), contre une façade où elle avait dérivé ; l'essai vitest fait ce tronçon dans les deux sens sans arrêt.
+- **Essais** : `t504-boucle.test.mjs` (17), banc partagé `lieu/chaine-reelle.mjs` tiré de `t499-chaine`. Témoin : paquet de Rohan absent, la porte tient. Vu en échec avant correction : quai en voiture aux trois vitesses.
+- **Non fait** : hôtel Saint-Florentin (B876). **Non lancé** : suites de rendu, temps d'image, iPhone.
