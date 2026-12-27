@@ -71,7 +71,7 @@ A zone with a `parent` opens from inside it; `liens` adds gates to other zones (
 **Buildings, sculpture, furniture**
 - Bright dots under a dissolved wall (`DEVANT.ras`): start walls 1.6 cm up.
 - Flat dark shop fronts: real recesses (0.3 to 0.45 m), frames in relief (9 cm), cut-out bays with glazing on a second panel.
-- Beige plates over upper floors: no gable over a façade (`pignons.py`).
+- Beige plates on upper floors: no gable over façades (`pignons.py`).
 - Statues like chess pieces, flowers like cones: 1,000 smooth triangles, a baked core for far off (`statues_carrousel.py`); flowers as cut-out cards.
 
 **Ground, colour, shade**
