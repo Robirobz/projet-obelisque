@@ -1,13 +1,13 @@
 {
   "//": {
     "releve": "T620 : docs/details-garnier.md. `aire` calculée de l'emprise des immeubles du relevé, à 14 m des axes du tour",
-    "porte": "bout nord de la rue Scribe ; une seule porte : un lien vers le parent est refusé (chaine.mjs). `opera` n'a pas encore le bras d'aire qui y mène : exception du contrôle, à lever au raccord (T625)",
+    "porte": "bout nord de la rue Scribe ; une seule porte : un lien vers le parent est refusé (chaine.mjs). T625 : `opera` y mène par un bras d'aire de 14 m de large, de la largeur de la barrière (`style.barriere`) ; `style.limite` dit la ligne qui départage les deux paquets (commun/limite.py), la même dans la fiche d'`opera`",
     "palais": "volume `garnier` (commun/garnier.py) : emprise et parties du relevé, arrière d'`opera.py` ; `ceinture` : balustrade à candélabres au lieu de potelets",
     "aire": "tenue à la main depuis T620 : deux boîtes qui ne font que se toucher ne se franchissent pas (trois retirées) ; au nord, la bande passe devant la grille de la cour de l'administration (place Diaghilev) ; T624 : une boîte tournée longe la devanture du café de la place (de 0,35 à 3,4 m du mur, sur le trottoir seul) pour que sa terrasse se joigne"
   },
   "rang": 16,
   "paquet": {
-    "version": 4,
+    "version": 5,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -176,7 +176,7 @@
         [
           -12.0,
           -7.5,
-          -0.7,
+          -4.7,
           2.5
         ],
         [
@@ -445,6 +445,83 @@
             935
           ]
         ]
+      },
+      "barriere": [
+        -4.7,
+        9.3
+      ],
+      "limite": {
+        "repere": [
+          -15.1,
+          1018.6,
+          14.2
+        ],
+        "ligne": [
+          [
+            -1000,
+            38
+          ],
+          [
+            305.6,
+            38
+          ],
+          [
+            305.61,
+            29.5
+          ],
+          [
+            373.7,
+            29.5
+          ],
+          [
+            432.5,
+            63.5
+          ],
+          [
+            432.9,
+            58
+          ],
+          [
+            440.5,
+            52
+          ],
+          [
+            444,
+            28
+          ],
+          [
+            446,
+            22
+          ],
+          [
+            447.6,
+            18
+          ],
+          [
+            448.6,
+            16
+          ],
+          [
+            1000,
+            16
+          ]
+        ],
+        "sol": [
+          [
+            305.6,
+            38
+          ],
+          [
+            448.6,
+            29.5
+          ],
+          [
+            10000,
+            16
+          ]
+        ],
+        "cote": "sud",
+        "pre": "repli"
       }
     }
   },
@@ -452,7 +529,7 @@
     "octetsMax": 2097152,
     "fermeture": "barriere",
     "porte": -2,
-    "proto": 4,
+    "proto": 9,
     "pietons": true,
     "x": 299.5,
     "y": 1059.0,
@@ -621,9 +698,9 @@
         14.2
       ],
       [
-        305.043,
-        1062.981,
-        5.65,
+        306.982,
+        1063.472,
+        3.65,
         5.0,
         14.2
       ],
@@ -703,7 +780,30 @@
         ]
       }
     ],
-    "remplace": []
-  },
-  "horsJeu": "T620 : palais en volumes, sans raccord avec `opera` (bras d'aire rue Scribe, barrière, vues lointaines : T625)"
+    "remplace": [
+      "zone-opera-loin-garnier-sol",
+      "zone-opera-loin-garnier-bordure-10",
+      "zone-opera-loin-garnier-peinture-10",
+      "zone-opera-loin-garnier-bordure-20",
+      "zone-opera-loin-garnier-peinture-20",
+      "zone-opera-loin-garnier-mur",
+      "zone-opera-loin-garnier-mur-dos",
+      "zone-opera-loin-garnier-vitrine",
+      "zone-opera-loin-garnier-est-ombre",
+      "zone-opera-loin-garnier-est-vitrines",
+      "zone-opera-loin-garnier-est-soleil",
+      "zone-opera-loin-garnier-volumes",
+      "zone-opera-opera-opera"
+    ],
+    "repli": [
+      "repli-sol",
+      "repli-bordure-00",
+      "repli-peinture-00",
+      "repli-bordure-10",
+      "repli-mur",
+      "repli-mur-dos",
+      "repli-feuilles",
+      "repli-volumes"
+    ]
+  }
 }

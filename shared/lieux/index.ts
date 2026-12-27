@@ -24,6 +24,7 @@ export const LIEUX: ZoneCat[] = [
   carrousel,
   champs,
   galerie,
+  garnier,
   haussmann,
   havre,
   louvre,
@@ -35,8 +36,4 @@ export const LIEUX: ZoneCat[] = [
   royale,
   tronchet,
   tuileries,
-].sort((a, b) => a.rang - b.rang).map(l => l.zone);
-
-export const HORS_JEU: ZoneCat[] = [
-  garnier,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);

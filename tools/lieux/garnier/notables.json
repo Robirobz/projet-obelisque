@@ -17,7 +17,7 @@
     "OpenStreetMap, 27 déc. 2026",
     "docs/details-garnier.md"
    ],
-   "tache": "T623",
+   "tache": "T620",
    "cout": "façades, groupes et Apollon faits (T623, commun/garnier.py) ; reste à cocher la coupole et le pignon sur une capture de loin (T625)"
   },
   {
@@ -36,7 +36,7 @@
     "OpenStreetMap, 27 déc. 2026",
     "docs/details-garnier.md"
    ],
-   "tache": "T625",
+   "tache": "T620",
    "cout": "fait dans `opera` (siege_banque.py) ; ici son dos, rue Gluck, par le raccord"
   },
   {
@@ -83,7 +83,7 @@
     "OpenStreetMap, 27 déc. 2026",
     "docs/details-garnier.md"
    ],
-   "piece": "tools/lieux/commun/boutiques_garnier.py"
+   "piece": "tools/lieux/commun/boutiques_garnier.py calmer"
   },
   {
    "osm": "n12139277959",
@@ -101,7 +101,7 @@
     "OpenStreetMap, 27 déc. 2026",
     "docs/details-garnier.md"
    ],
-   "piece": "tools/lieux/commun/boutiques_garnier.py"
+   "piece": "tools/lieux/commun/boutiques_garnier.py calmer"
   },
   {
    "osm": "n1650221896",
@@ -119,7 +119,7 @@
     "OpenStreetMap, 27 déc. 2026",
     "docs/details-garnier.md"
    ],
-   "piece": "tools/lieux/commun/boutiques_garnier.py"
+   "piece": "tools/lieux/commun/boutiques_garnier.py calmer"
   },
   {
    "osm": "n5313859512",
@@ -129,16 +129,15 @@
    "rang": 2,
    "etat": "fait",
    "traits": [
-    "fonte verte",
-    "candélabres en tige",
-    "panneau jaune",
-    "forme et place supposées, de mémoire (T622)"
+    "entourage de fonte verte à écussons",
+    "deux candélabres en tige à lampe rouge",
+    "panneau jaune sans inscription"
    ],
    "sources": [
     "OpenStreetMap, 27 déc. 2026",
     "docs/details-garnier.md"
    ],
-   "piece": "tools/lieux/commun/garnier_tour.py"
+   "piece": "tools/lieux/commun/garnier_tour.py guimard"
   },
   {
    "osm": "n3702669825",
@@ -184,7 +183,7 @@
     "OpenStreetMap, 27 déc. 2026",
     "docs/details-garnier.md"
    ],
-   "tache": "T624",
+   "tache": "T620",
    "cout": "une façade lointaine"
   },
   {
@@ -215,7 +214,7 @@
    "sources": [
     "Panoramax da293bcf, 21 juin 2025, CC BY-SA 4.0"
    ],
-   "piece": "tools/lieux/commun/boutiques_garnier.py"
+   "piece": "tools/lieux/commun/boutiques_garnier.py calmer"
   },
   {
    "nom": "Monument à Charles Garnier",
@@ -224,15 +223,14 @@
    "rang": 2,
    "etat": "fait",
    "traits": [
-    "buste doré",
-    "socle de pierre",
-    "plan gravé",
-    "forme et place supposées, de mémoire (T622)"
+    "stèle à buste doré",
+    "plaque et deux figures assises",
+    "deux colonnes rostrales à lanterne"
    ],
    "sources": [
     "de mémoire, à vérifier"
    ],
-   "piece": "tools/lieux/commun/garnier_tour.py"
+   "piece": "tools/lieux/commun/garnier_tour.py monument"
   }
  ]
 }

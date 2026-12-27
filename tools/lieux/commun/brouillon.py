@@ -26,6 +26,7 @@ import atlas_magasins as AM
 import fermetures as FR
 import boutiques_garnier  # noqa: F401  (T622 : ses lignes entrent dans `BOUTIQUES`)
 import garnier as GAR
+import limite as LM
 import garnier_tour as GT
 import gare as GA
 import grand_magasin as GM
@@ -836,13 +837,14 @@ class Brouillon:
         p = self.p; dans = lambda x, y: any(PLN.dans_boite(b, x, y) for b in self.aire); c = PLN.coins(boite)
         # T385, T389 : à la porte d'un lieu en biais ou d'un voisin, c'est la barrière du raccord qui ferme
         porte = lambda x, y: self.rl and abs((x - self.porte[0]) * self.porte[2] + (y - self.porte[1]) * self.porte[3]) < 4.5 or self.passe(x, y) or any(abs(b) < 9 and abs(a) < 18 for v in self.voisins() if v.get('front_ici') for a, b in [VS.Porte(v['nom']).lieu(*self.rl.jeu(x, y))])      # T455 : ou le front que ce voisin dessine jusqu'à la porte
+        ouverte = lambda x, y: any(a < x < c and b < y < e for a, b, c, e in self.st.get('sans_fermeture', []))      # T625 : la porte d'un enfant au bout d'un bras de l'aire, que sa barrière ferme
         loin = lambda x, y: self.rl or p.profondeur(x, y) > 6
         mure = lambda x, y: any(dist((x, y), m[:2], m[2:4]) < (0.8 if self.rl else 0.75 if self.fronts else 0.5) for m in self.murs_sol) or any(u - 0.85 <= x <= w + 0.85 and v - 0.85 <= y <= z + 0.85 for u, v, w, z in p.hub)
         for a, b in zip(c, c[1:] + c[:1]):
             L = math.dist(a, b); n = ((b[1] - a[1]) / L, -(b[0] - a[0]) / L); m = max(1, int(L / 0.25)); deb = der = None
             for i in range(m + 1):
                 q = (a[0] + (b[0] - a[0]) * (i + 0.5) / m, a[1] + (b[1] - a[1]) * (i + 0.5) / m); o = (q[0] + n[0] * 0.5, q[1] + n[1] * 0.5)
-                v = i < m and not dans(*o) and not mure(*q) and loin(*o) and not porte(*o) and not any(math.dist(o, k) < 0.9 for k in self.barres)
+                v = i < m and not dans(*o) and not mure(*q) and loin(*o) and not porte(*o) and not ouverte(*o) and not any(math.dist(o, k) < 0.9 for k in self.barres)
                 if v and deb is None: deb = q
                 if not v and deb is not None:
                     if math.dist(deb, der) > 0.4:
@@ -933,6 +935,7 @@ class Brouillon:
             if 'parent' in self.fiche['catalogue']:                               # la barrière de la porte, 45 cm avant l'aire (docs/lieux/moteur.md)
                 q = self.fiche['catalogue']; B = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); g = self.s['gorge']
                 RA.barriere(Repere(B, q['x'] - q['nx'] * 3.45, q['y'] - q['ny'] * 3.45, math.atan2(q['ny'], q['nx']) - math.pi / 2), *self.st.get('barriere', [-g, g]), 0.0); mailles.append(dict(nom='porte', mat='vcFlat', m=B))
+        if 'limite' in self.st: mailles = LM.partager(self.st['limite'], mailles, copies, self.solides, lambda: ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4), self.rl.jeu)      # T625 : ce qui est chez le parent, dans la vue de retour
         if 'parent' in self.fiche['catalogue']: VS.elaguer(nom, mailles); mailles = [e for e in mailles if e['m'].tri()]
         for e in mailles:
             e['plans'] = 1; f = e['mat'] in ('z-ajoure', 'z-feuilles'); pas = {'position': 64 if f else 512, 'normal': 128, 'uv': 2048 if f else 8192, 'color': 64 if f else 256}

@@ -1,0 +1,70 @@
+"""Deux lieux en chaîne qui se voient par-dessus leur porte (T625, docs/lieux/garnier.md) : le tour de l'Opéra longe le boulevard sur 150 m, et
+chacun des deux paquets dessine ce qui est chez l'autre (le dos de la banque, l'arrière du palais, le sol, les platanes). Une ligne les départage.
+Chaque paquet garde sous son nom ce qui est de son côté, et range le reste dans une vue de l'autre (`loin-<enfant>-*` chez le parent, `repli-*`
+chez l'enfant), que le moteur cache quand l'autre lieu est montré : rien n'est dessiné deux fois à la même place, rien ne manque.
+
+`style.limite` { `repere` [x, y, cap] : le repère où la ligne est dite ; `ligne` [[y, x], …] : la limite, x en fonction de y, y croissant ;
+`sol` [[y jusqu'où, x], …] : la même en marches droites, pour tailler le sol ; `cote` : "sud" (ce lieu est du côté des x plus grands) ou "nord" ;
+`pre` : le préfixe de la vue ; `entiers` : matériaux dont le maillage reste entier sous son nom (l'autre lieu le nomme dans `remplace`) ; `barriere` [x0, x1] : celle de la porte de l'enfant, dans le repère de cette porte }. Les deux fiches disent la même ligne."""
+import math
+
+import numpy as np
+
+from repere import RepereLieu
+from voisin import joindre
+from zones_madeleine import morceau
+from zones_outils import Maille, trancher
+
+AU_SOL = ('z-sol', 'z-bordure', 'z-peinture')
+PLEIN = ('vcFlat', 'vcFlatP')                                                     # dans un lieu, le même matériau : un seul lot pour la vue
+
+
+class Limite:
+    def __init__(self, l):
+        self.l = l; self.r = RepereLieu(*l['repere']); self.retour = RepereLieu(*self.r.lieu(0, 0), 90.0 - math.degrees(self.r.a)); self.sens = 1 if l['cote'] == 'sud' else -1
+        self.Y, self.X = np.array(l['ligne'], float).T
+
+    def chez_moi(self, x, y):
+        """Ces points du jeu sont-ils de ce côté-ci de la ligne ?"""
+        a, b = self.r.lieu(np.asarray(x, float), np.asarray(y, float)); return (a - np.interp(b, self.Y, self.X)) * self.sens > 0
+
+    def sol(self, m):
+        """(chez moi, chez l'autre) d'un maillage posé au sol, taillé le long des marches `sol` : ses triangles sont trop grands pour être triés entiers."""
+        self.retour.maille(m); moi, lui, reste = Maille(m.attrs, m.fixes), Maille(m.attrs, m.fixes), m
+        for y, x in self.l['sol']:
+            tranche, reste = trancher(reste, 'y', y); nord, sud = trancher(tranche, 'x', x)
+            joindre(moi, sud if self.sens > 0 else nord); joindre(lui, nord if self.sens > 0 else sud)
+        self.r.maille(moi); self.r.maille(lui); return moi, lui
+
+    def volumes(self, m, troncs=None):
+        """(chez moi, chez l'autre) par le milieu de chaque triangle ; un houppier suit son tronc (`troncs` : x, y du jeu)."""
+        if not m.tri(): return m, Maille(m.attrs, m.fixes)
+        c = np.asarray(m.a['position'], float).reshape(-1, 3)[np.array(m.idx).reshape(-1, 3)].mean(1); x, y = c[:, 0], -c[:, 2]
+        if troncs is not None and len(troncs):
+            q = np.concatenate([((x[k:k + 512, None] - troncs[None, :, 0]) ** 2 + (y[k:k + 512, None] - troncs[None, :, 1]) ** 2).argmin(1) for k in range(0, len(x), 512)]); x, y = troncs[q, 0], troncs[q, 1]
+        g = self.chez_moi(x, y); return morceau(m, g), morceau(m, ~g)
+
+
+def partager(l, mailles, copies, solides, relief, jeu=lambda x, y: (x, y), troncs=None):
+    """Les maillages du lieu (repère du jeu), ce qui est chez l'autre rangé dans la vue `pre-*`, un lot par matériau. Les arbres de l'autre côté
+    quittent les copies : tronc en prisme et houppier dans la vue. Les solides de l'autre côté s'en vont (`solides`, `copies` : en place)."""
+    L = Limite(l); pre = l['pre']; r, vue = [], {}; F = relief(); platanes = [c for c in copies if c.get('modele') == 'platane']
+    if troncs is None: troncs = np.array([q for c in platanes for q in c['poses']], float).reshape(-1, 5)
+    T = np.stack([troncs[:, 0], -troncs[:, 2]], 1) if len(troncs) else None
+    for e in mailles:
+        if e.get('modele') or e['nom'].startswith(('porte', 'repli', 'loin-')) or e['mat'] in l.get('entiers', ()): r.append(e); continue
+        moi, lui = L.sol(e['m']) if e['mat'].startswith(AU_SOL) else L.volumes(e['m'], T if e['mat'] == 'z-feuilles' else None)
+        if moi.tri(): r.append(dict(e, m=moi))
+        if not lui.tri(): continue
+        if e['mat'] in PLEIN: joindre(F, lui)
+        elif e['mat'] in vue: joindre(vue[e['mat']]['m'], lui)
+        else: vue[e['mat']] = dict(e, nom='%s-%s' % (pre, e['mat'][2:]), m=lui)
+    for c in platanes:
+        p = np.array(c['poses'], float).reshape(-1, 5); g = L.chez_moi(p[:, 0], -p[:, 2]); c['poses'] = [round(float(v), 4) for v in p[g].reshape(-1)]
+        for x, _, z, _, ech in p[~g]: F.prisme(x, -z, 0.24 * ech, 0.16 * ech, 0, 5.6 * ech, 4, (158, 150, 130))
+    vides = [c for c in platanes if not c['poses']]; copies[:] = [c for c in copies if c not in vides]; sert = {n for c in copies for n in (c.get('modele'), *(k[0] for k in c.get('niveaux') or []))}
+    r = [e for e in r if not e.get('modele') or e['nom'] in sert or not vides]
+    solides[:] = [s for s in solides if bool(L.chez_moi(*jeu(s['x'], s['y'])))]
+    if F.tri(): vue['vcFlat'] = dict(nom=pre + '-volumes', mat='vcFlat', m=F)
+    print('limite, %s : %s' % (pre, ', '.join('%s %d' % (e['nom'], e['m'].tri()) for e in vue.values())))
+    return r + list(vue.values())
