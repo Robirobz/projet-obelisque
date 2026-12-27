@@ -71,7 +71,7 @@ def elaguer(nom, mailles, genres=('vcFlat', 'z-mur', 'z-magasin', 'z-eglise', 'z
     voisins dans la chaîne : dessus des corniches, dos des souches. On ne vole pas dans une zone ; la caméra reste sous 8 m et à 9 m de l'aire.
     `aussi` : les lieux qui le voient par une autre porte (T504)."""
     F = fiches.fiches(); soi = [nom, *(k for k, f in F.items() if f['paquet'].get('releve_de') == nom)]      # T559 : les deux bouts d'un lieu partagé
-    parent, enfants = F[nom]['catalogue'].get('parent'), [k for k, f in F.items() if f['catalogue'].get('parent') == nom and not f.get('horsJeu')]
+    parent, enfants = F[nom]['catalogue'].get('parent'), [k for k, f in F.items() if f['catalogue'].get('parent') == nom and (not f.get('horsJeu') or F[nom].get('horsJeu'))]      # T664 : une chaîne tout entière hors du jeu se taille comme elle ouvrira
     def yeux_de(lieux):
         r = []
         for x, y, a, b, *t in (q for k in lieux if k in F for q in F[k]['catalogue']['aire']):
@@ -88,17 +88,17 @@ def elaguer(nom, mailles, genres=('vcFlat', 'z-mur', 'z-magasin', 'z-eglise', 'z
         g = idx[vu]; s, inv = np.unique(g, return_inverse=True); m.idx = [int(i) for i in inv.reshape(-1)]; m.a = {k: np.asarray(m.a[k], float).reshape(len(p), -1)[s].reshape(-1).tolist() for k in m.a}
 
 
-def au_loin(nom, zone, yeux, murs, pixels, coupe, q=None, fin=None, avec_repli=False, avec_loin=False):
+def au_loin(nom, zone, yeux, murs, pixels, coupe, q=None, fin=None, avec_repli=False, avec_loin=False, relief=False):
     """[(nom de maillage de l'enfant, matériau, Maille)] : les triangles du paquet de l'enfant `nom`, dans `zone` (x0, y0, x1, y1), qu'on voit
     d'au moins un des `yeux` (`pixels` au moins, tous yeux compris), `murs` [(x0, y0, x1, y1, haut)] du parent cachant le reste. Avant `coupe` (y), les façades seules : un objet y serait sans solide.
     `q` : tout cela dans le repère de cette porte ; `fin` (x, y, hauteur, rayon) : là, tout ce qui se voit est gardé (un cadran) ; `avec_repli` : ce que l'autre
-    dessine de son propre parent en est (T402) ; `avec_loin` : ce qu'il montre de son propre enfant aussi (T442)."""
+    dessine de son propre parent en est (T402) ; `avec_loin` : ce qu'il montre de son propre enfant aussi (T442) ; `relief` : le relief de ses devantures aussi (T664 : une rue droite, vue en enfilade)."""
     P = Paquet(nom); fiche = fiches.fiches()[nom]; repli = fiche['catalogue'].get('repli', []); L, T = [], []
     suite = tuple('loin-%s-' % k for k, f in fiches.fiches().items() if f['paquet'].get('releve_de') == nom) or ('-',)          # T559 : l'autre bout d'un lieu partagé se voit comme s'il était d'un seul tenant
     for x0, y0, x1, y1, h in murs: a, b, c, d = (x0, y0, 0), (x1, y1, 0), (x1, y1, h), (x0, y0, h); T += [(a, b, c), (a, c, d)]
     n0 = len(T); T = [np.array(T, float).reshape(-1, 3, 3)]
     for m in P.doc['mailles']:
-        if m.get('modele') and not m['nom'].startswith('du-voisin-') or m['nom'].endswith('-verre') or '-boutiques-' in m['nom'] or avec_repli < (m['nom'] in repli) or m['nom'].startswith('porte') or (m['nom'].startswith('loin-') and not m['nom'].startswith(suite)) > avec_loin or 'bordures' in m['nom'] or 'peinture' in m['nom'] or m['nom'].endswith('-sol'): continue
+        if m.get('modele') and not m['nom'].startswith('du-voisin-') or m['nom'].endswith('-verre') or '-boutiques-' in m['nom'] and not (relief and m['nom'].endswith('-boutiques-relief')) or avec_repli < (m['nom'] in repli) or m['nom'].startswith('porte') or (m['nom'].startswith('loin-') and not m['nom'].startswith(suite)) > avec_loin or 'bordures' in m['nom'] or 'peinture' in m['nom'] or m['nom'].endswith('-sol'): continue
         A, idx = P.maille(m['nom']); p = A['position']; X, Y = q.lieu(p[:, 0].astype(float), -p[:, 2].astype(float)) if q else (p[:, 0], -p[:, 2]); t = np.stack([X, Y, p[:, 1]], 1)[idx].reshape(-1, 3, 3).astype(float); c = t.mean(1)
         g = np.flatnonzero((c[:, 0] > zone[0]) & (c[:, 0] < zone[2]) & (c[:, 1] > zone[1]) & (c[:, 1] < zone[3]) & ((c[:, 1] > coupe) | (np.abs(c[:, 0]) > 13.6)))
         if len(g): L.append((m, A, idx.reshape(-1, 3)[g])); T.append(t[g])
@@ -163,6 +163,11 @@ def rue_derriere(nom, O, Fe, rl, porte, rebond, arbres_depuis):
     return [dict(nom='repli-' + n, mat=mat, m=m, **k) for n, mat, m, k in [(n, mat, getattr(FA, k), {}) for n, mat, k in RA.VOLETS] + [('arbres', 'z-feuilles', garde, {}), ('eglise', 'vcFlat', W, {}), ('sol', 'z-sol', sol, dict(ombre=1))] if m.tri()]
 
 
+def tourne(x, y, cx, cy, deg):
+    """(x, y) tourné de `deg` degrés autour de (cx, cy) : une boîte de fiche à cinq nombres (T664, `fronts_au_voisin` le long d'une porte en biais)."""
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg)); return cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c
+
+
 class Porte(RepereLieu):
     """Repère de la porte du lieu `nom` : origine à la porte, y vers le dedans, x à sa droite ; `sens` -1 : vue du dedans, y vers le dehors."""
     def __init__(self, nom, sens=1):
@@ -206,16 +211,17 @@ def raccorder(B, mailles, textures, mats, nom, porte, pre, sens, r):
     """Dans le lieu `B` (déjà dans le repère du jeu), son voisin `nom` vu à travers la porte de `porte`, tiré du paquet du voisin. `sens` 1 : l'enfant
     vu du parent. `r` : { zone, sol [x0, y0, x1, y1] dans le repère de la porte, y vers le voisin ; `pixels` ; `yeux` [près, loin, écart] : le
     joueur est partout dans l'aire, à cette distance de la porte et à moins de `écart` m de l'axe ; `fin` (`au_loin`) ; `facades` : prendre son atlas ;
-    `fondre` { matériau : matériau } : les verser dans un autre lot, un appel de moins ; `demi` : ses textures absentes d'ici à demi-taille (T455) }."""
+    `relief` : le relief des devantures du voisin (`au_loin`) ; `sans_arbres` : ni feuillage ni tronc (T664 : un appel de moins, quand aucun arbre du voisin ne se voit de la rue) ; `portee_arbres` : le feuillage n'est dessiné qu'à cette distance (T664 : des arbres qu'on ne voit que du carrefour) ; `fondre` { matériau : matériau } : les verser dans un autre lot, un appel de moins ; `demi` : ses textures absentes d'ici à demi-taille (T455) }."""
     q, P = Porte(porte, sens), Paquet(nom); j = B.rl.jeu; V = lambda x, y: q.lieu(*j(x, y)); N = {n['nom']: n for n in P.doc['mats']}; T = {t['nom']: t for t in P.doc['tex']}
     murs = [(*V(*m[:2]), *V(*m[2:4]), 22.0) for m in B.murs_sol]; murs = [m for m in murs if (m[1] + m[3]) / 2 < 0.5]
     pres, loin, ecart = r['yeux']; X = [b[k] for b in B.aire for k in (0, 2)]; Y = [b[k] for b in B.aire for k in (1, 3)]; pts = [(x, y) for x in np.arange(min(X) - 9, max(X) + 9, 6.0) for y in np.arange(min(Y) - 9, max(Y) + 9, 6.0) if any(dans_boite(b, x, y) for b in B.aire)]
     yeux = [(x, y, z) for x, y in (V(*p) for p in pts) for z in (2.2, 3.4) if -loin < y < -pres and abs(x) < ecart]
     F = ReliefRenvoi(B.O, (1, 1, 1), RENVOI, 0.4); lots = {}
-    for n, mat, m in au_loin(nom, r['zone'], yeux, murs, r['pixels'], r['zone'][1], q, r.get('fin'), sens < 0):
+    for n, mat, m in au_loin(nom, r['zone'], yeux, murs, r['pixels'], r['zone'][1], q, r.get('fin'), sens < 0, relief=bool(r.get('relief'))):
+        if mat == 'z-feuilles' and r.get('sans_arbres'): continue
         if mat in ('vcFlat', 'vcFlatP'): joindre(F, m)
         else: vers = r.get('fondre', {}).get(mat, mat); joindre(lots.setdefault(vers, Maille(m.attrs)), m, 'ombre' in mat and vers.endswith('-dos') and lots[vers].n() > 0)
-    for i in P.doc.get('inst', []):                                               # troncs des arbres du voisin, sans leur modèle
+    for i in [] if r.get('sans_arbres') else P.doc.get('inst', []):               # troncs des arbres du voisin, sans leur modèle
         for a, b, _, ech in copies(nom, i['nom']):
             x, y = q.lieu(a, b)
             if r['zone'][0] < x < r['zone'][2] and r['zone'][1] < y < r['zone'][3]: F.prisme(a, b, 0.24 * ech, 0.16 * ech, 0, 5.6 * ech, 4, (158, 150, 130))
@@ -225,7 +231,7 @@ def raccorder(B, mailles, textures, mats, nom, porte, pre, sens, r):
             if t['nom'] in ('facade', 'facade-m'): t.update({k: v for k, v in T[t['nom']].items() if k != 'o'}, data=P.octets(T[t['nom']]))
     la = {t['nom'] for t in textures}
     for n, m in lots.items():
-        mailles.append(dict(nom='%s-%s' % (pre, n[2:]), mat=n, m=m))
+        mailles.append(dict(nom='%s-%s' % (pre, n[2:]), mat=n, m=m, **({'portee': r['portee_arbres']} if n == 'z-feuilles' and r.get('portee_arbres') else {})))
         if all(k['nom'] != n for k in mats): mats.append(N[n])
         for t in N[n]['tex'].values():
             if t not in la: la.add(t); textures.append(_demi(P, T[t]) if r.get('demi') else {**{k: v for k, v in T[t].items() if k != 'o'}, 'data': P.octets(T[t])})

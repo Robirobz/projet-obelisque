@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 6,
+  "version": 7,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -1026,8 +1026,53 @@
      -5.25,
      373.5
     ]
+   ],
+   "voisin": {
+    "nom": "clichy",
+    "zone": [
+     -80,
+     0,
+     60,
+     520
+    ],
+    "sol": [
+     -13,
+     7,
+     13,
+     420
+    ],
+    "pixels": 700,
+    "yeux": [
+     5,
+     330,
+     7
+    ],
+    "barriere": [
+     -5.6,
+     5.6,
+     0.65
+    ],
+    "fondre": {
+     "z-mur-ombre": "z-mur-dos"
+    },
+    "portee_arbres": 70
+   },
+   "fronts_au_voisin": [
+    [
+     -392.69,
+     1603.77,
+     -232.69,
+     1673.77,
+     24.82
+    ]
+   ],
+   "ouverts": [
+    [
+     0,
+     425
+    ]
    ]
   }
  },
- "sha256": "a729fb4fd4173a594f4a1f88aa773f4db93852bcded8feaffa5fa6411598f4e3"
+ "sha256": "9ba0a77f75781680fde4c2e74e623ba22ac1fb87cea97e70eb2c1cbf44b05d3c"
 }

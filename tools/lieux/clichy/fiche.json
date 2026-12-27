@@ -1,9 +1,9 @@
 {
-  "//": "Rue d'Amsterdam, de la rue de Liège à la place de Clichy, et la place (T617, docs/details-clichy.md). `repere` : la rue, en biais, est l'axe y, la porte l'origine. Hors du jeu : à la fusion, `parent` \"amsterdam\", `fermeture` \"barriere\", `porte` -2.",
+  "//": "Rue d'Amsterdam, de la rue de Liège à la place de Clichy, et la place (T617, docs/details-clichy.md). `repere` : la rue, en biais, est l'axe y, la porte l'origine. Enfant de `amsterdam` (T664, `repli`) ; hors du jeu tant que celui-ci n'est pas raccordé à `havre`.",
   "rang": 25,
-  "horsJeu": "raccord au lieu amsterdam (T616) à faire ; positions au-delà de 2 000 m : T611",
+  "horsJeu": "s'ouvre avec amsterdam, quand celui-ci sera raccordé à havre ; positions au-delà de 2 000 m : T611",
   "paquet": {
-    "version": 5,
+    "version": 6,
     "constructeur": "clichy",
     "releve": {
       "bbox": [
@@ -50,7 +50,7 @@
       "aire": [
         [
           -5.6,
-          -2,
+          -3,
           5.6,
           70
         ],
@@ -528,13 +528,53 @@
           -490.41,
           2058.73
         ]
+      ],
+      "repli": {
+        "nom": "amsterdam",
+        "zone": [
+          -45,
+          -4,
+          45,
+          440
+        ],
+        "sol": [
+          -13,
+          -7,
+          13,
+          80
+        ],
+        "pixels": 700,
+        "yeux": [
+          12,
+          400,
+          7
+        ],
+        "fondre": {
+          "z-mur-ombre": "z-mur-dos"
+        },
+        "facades": true,
+        "relief": true,
+        "sans_arbres": true
+      },
+      "barriere": [
+        -5.6,
+        5.6
+      ],
+      "fronts_au_voisin": [
+        [
+          -363.31,
+          1540.23,
+          -203.31,
+          1610.23,
+          24.82
+        ]
       ]
     }
   },
   "catalogue": {
     "octetsMax": 2097152,
-    "fermeture": "grille",
-    "porte": -1,
+    "fermeture": "barriere",
+    "porte": -2,
     "proto": 11,
     "x": -298.0,
     "y": 1607.0,
@@ -542,10 +582,10 @@
     "ny": 0.907609,
     "aire": [
       [
-        -311.964,
-        1638.0,
+        -311.759,
+        1637.544,
         5.6,
-        36.0,
+        36.5,
         24.25
       ],
       [
@@ -633,6 +673,20 @@
         ]
       ]
     },
-    "remplace": []
+    "remplace": [
+      "zone-amsterdam-loin-clichy-sol",
+      "zone-amsterdam-loin-clichy-volumes",
+      "zone-amsterdam-loin-clichy-mur",
+      "zone-amsterdam-loin-clichy-mur-dos",
+      "zone-amsterdam-loin-clichy-feuilles"
+    ],
+    "parent": "amsterdam",
+    "sansPlace": 0,
+    "repli": [
+      "repli-sol",
+      "repli-volumes",
+      "repli-mur",
+      "repli-mur-dos"
+    ]
   }
 }

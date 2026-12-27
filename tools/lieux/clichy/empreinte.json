@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 5,
+  "version": 6,
   "constructeur": "clichy",
   "releve": {
    "bbox": [
@@ -47,7 +47,7 @@
    "aire": [
     [
      -5.6,
-     -2,
+     -3,
      5.6,
      70
     ],
@@ -525,8 +525,48 @@
      -490.41,
      2058.73
     ]
+   ],
+   "repli": {
+    "nom": "amsterdam",
+    "zone": [
+     -45,
+     -4,
+     45,
+     440
+    ],
+    "sol": [
+     -13,
+     -7,
+     13,
+     80
+    ],
+    "pixels": 700,
+    "yeux": [
+     12,
+     400,
+     7
+    ],
+    "fondre": {
+     "z-mur-ombre": "z-mur-dos"
+    },
+    "facades": true,
+    "relief": true,
+    "sans_arbres": true
+   },
+   "barriere": [
+    -5.6,
+    5.6
+   ],
+   "fronts_au_voisin": [
+    [
+     -363.31,
+     1540.23,
+     -203.31,
+     1610.23,
+     24.82
+    ]
    ]
   }
  },
- "sha256": "6b61ff5321df81375c5935a9dc8628cc24932bd41f38e9d62e51ac124195650c"
+ "sha256": "abc90f74db9f2fc802187084e541a615042499c5387a33210a26df6ce8fc0303"
 }

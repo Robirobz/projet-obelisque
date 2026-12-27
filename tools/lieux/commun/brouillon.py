@@ -218,7 +218,7 @@ class Brouillon:
         if self.rl: FA.pignon = lambda a, b: all(p.lire(p.bati, a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k) for k in (0.25, 0.5, 0.75, 0.98))   # T402 : à un angle aigu, un pignon sortait par le front d'en face
         self.fronts_de(G)
         # T389 : fronts que le voisin dessine (milieu dans une boîte du jeu)
-        j = self.rl.jeu if self.rl else lambda x, y: (x, y); au_voisin = lambda g: any(a < x < c and b < y < e for a, b, c, e in self.st.get('fronts_au_voisin', []) for x, y in [j((g[0] + g[2]) / 2, (g[1] + g[3]) / 2)])
+        j = self.rl.jeu if self.rl else lambda x, y: (x, y); au_voisin = lambda g: any(a < x < c and b < y < e for a, b, c, e, *t in self.st.get('fronts_au_voisin', []) for x, y in [VS.tourne(*j((g[0] + g[2]) / 2, (g[1] + g[3]) / 2), (a + c) / 2, (b + e) / 2, -t[0]) if t else j((g[0] + g[2]) / 2, (g[1] + g[3]) / 2)])
         for q in {q for g in G for _, _, q in g[8]}:                              # ombre de chaque immeuble, par bandes de 4 m
             c = p.immeubles[q][0]; h = FC.haut_maison(max(2, min(7, self.etages(q)))) if not any(q in [m[2] for m in g[8]] and g[6] != 'N' for g in G) else 16.0
             if q in self.tenus: h = 8.0                                       # T384 : ses maisons portent leur ombre, chacune à sa hauteur
