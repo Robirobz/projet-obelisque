@@ -7530,3 +7530,8 @@ Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici,
 ## T627 : étude de la rue de Maubeuge (27 déc., builder-gameplay, branche `claude/charming-gauss-d1gxvh`)
 
 Résultat dans `docs/lieux/maubeuge.md`. Aucun code de jeu. Méthode : 23 tuiles de 0,0028° (api.openstreetmap.org, 27 Mo, hors dépôt), repère de `tools/map/concorde.json` ; chemins par plus court trajet sur les rues nommées ; largeurs par un rayon perpendiculaire tous les 5 ou 10 m vers les contours de bâtiments ; coupes cherchées à un changement d'immeuble des deux côtés. Scripts jetables, hors dépôt.
+## T628 : relevé de la rue de Maubeuge, moitié sud (27 déc. 2026)
+- Livré : `docs/details-maubeuge-sud.md`, section « Maubeuge sud » de `docs/lieux/commerces.md` (147 lignes, tirées de 151 points OSM).
+- Sources lues : API OSM (6 tuiles, non commitées), opendata.paris.fr, index Panoramax (images refusées par le proxy, `data.geopf.fr` aussi).
+- Non vérifié : aspect des façades et devantures, hauteurs, homonymes des noms de jeu (aucune recherche), notice PA00088960, date de mort qui règle la protection du 14 rue d'Abbeville.
+- Rien en jeu, aucun essai de rendu.
