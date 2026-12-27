@@ -98,7 +98,11 @@ class RondPoint(B.Brouillon):
         """T630 : le sol peint rend flou le bord des pelouses (texel de 0,25 à 0,4 m). Sur chaque côté de leur contour, une bande du
         sol de 1 m, 2 cm plus haut, lit sa texture 1,15 m plus loin, où les dalles sont franches : le bord de l'herbe est une arête."""
         sol = super().mailler_sol(); garder = lambda x, y: any(a - 0.5 < x < c + 0.5 and b - 0.5 < y < d + 0.5 for a, b, c, d, *_ in self.aire)
-        self.nb_bordures = JA.bordures(sol, self.Fe.uv, self.bords, garder, SL.SLAB_H + 0.02); return sol
+        self.nb_bordures = JA.bordures(sol, self.Fe.uv, self.bords, garder, SL.SLAB_H + 0.02)
+        # T688 : dos au bord nord, la caméra sort du cadre et voyait un sol sans dessin (T423) ; une bande de 4,5 m y relit en miroir le sol qui la
+        # précède, 3 cm plus bas que les fonds de façade qu'elle croise
+        x0, x1, _, y1 = self.p.cadre; P = [(x0, y1), (x1, y1), (x1, y1 + 4.5), (x0, y1 + 4.5)]
+        sol.face([(x, y, -0.03) for x, y in P], (0, 0, 1), uv=[self.Fe.uv(x, 2 * y1 - y) for x, y in P]); return sol
 
     def theatre(self, c):
         """Solides au contour du relevé, un par pan ; le dessin (`rondpoint_theatre.py`) le suit à moins de 0,6 m."""

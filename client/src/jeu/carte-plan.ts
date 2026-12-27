@@ -71,14 +71,17 @@ export function surLieu(L: readonly Lieu[], e: number, n: number): boolean {
 
 /** Vue : centre (est, nord) et échelle k (pixels par mètre). */
 export interface Vue { e: number; n: number; k: number }
-/** Ce que les boutons et la légende couvrent en haut, à droite, en bas et à gauche du cadre d'ouverture (px, encoches en plus). */
-export const BORDS = [22, 60, 54, 60];
+/** Ce que les boutons et la légende couvrent en haut, à droite, en bas et à gauche du cadre d'ouverture (px, encoches en plus) ; puis (T688)
+ *  ce que la légende prend encore à droite et en bas, laissé libre seulement s'il reste de la place : les noms du Louvre passaient dessous. */
+export const BORDS = [22, 60, 54, 60, 92, 16];
 /** La vue la plus proche qui montre tous ces points dans l'écran, `bords` [haut, droite, bas, gauche] (px) gardés libres. */
-export function cadrer(pts: readonly Pt[], w: number, h: number, [ht, dr, ba, ga]: readonly number[]): Vue {
+export function cadrer(pts: readonly Pt[], w: number, h: number, [ht, dr, ba, ga, lx = 0, ly = 0]: readonly number[]): Vue {
   let e0 = Infinity, e1 = -Infinity, n0 = Infinity, n1 = -Infinity;
   for (const [e, n] of pts) { e0 = Math.min(e0, e); e1 = Math.max(e1, e); n0 = Math.min(n0, n); n1 = Math.max(n1, n); }
   const k = Math.min((w - ga - dr) / (e1 - e0), (h - ht - ba) / (n1 - n0));
-  return { e: (e0 + e1) / 2 + (dr - ga) / 2 / k, n: (n0 + n1) / 2 + (ht - ba) / 2 / k, k };
+  // T688 : `lx`, `ly` élargissent le bord droit et le bas tant que l'échelle n'y perd rien
+  const jx = Math.min(lx, w - ga - dr - (e1 - e0) * k), jy = Math.min(ly, h - ht - ba - (n1 - n0) * k);
+  return { e: (e0 + e1) / 2 + (dr + jx - ga) / 2 / k, n: (n0 + n1) / 2 + (ht - ba - jy) / 2 / k, k };
 }
 /** Entre deux vues (s de 0 à 1) : l'échelle va d'un facteur constant, et le point commun aux deux ne bouge pas à l'écran. */
 export function entre(a: Vue, b: Vue, s: number): Vue {
@@ -86,6 +89,13 @@ export function entre(a: Vue, b: Vue, s: number): Vue {
   return { e: a.e + (b.e - a.e) * q, n: a.n + (b.n - a.n) * q, k };
 }
 
+/** Où un nom peut s'écrire (T688) : l'écran d'ouverture [est, nord, est, nord], puis ce qu'y couvrent le bouton de la carte, celui qui ferme
+ *  et la légende (index.html ; `marge` : les encoches, haut, droite, bas, gauche). En mètres, donc fixe sur le plan quand on glisse ou pince.
+ *  Le plan va de l'Étoile à la cour Carrée : cadré au plus juste, un nom écrit à côté de son lieu sortait de l'écran ou passait sous un bouton. */
+export function champLibre(v: Vue, w: number, h: number, [ht, dr, ba, ga]: readonly number[] = [0, 0, 0, 0]): number[][] {
+  const m = ([a, b, c, d]: number[]) => [v.e + (a - w / 2) / v.k, v.n - (d - h / 2) / v.k, v.e + (c - w / 2) / v.k, v.n - (b - h / 2) / v.k];
+  return [[1, 1, w - 1, h - 1], [55 + ga, 3 + ht, 105 + ga, 53 + ht], [w - 55 - dr, 5 + ht, w - 9 - dr, 51 + ht], [w - 143 - dr, h - 53 - ba, w - 9 - dr, h - 7 - ba]].map(m);
+}
 /** x, y, w : le nom (bord gauche, milieu, largeur), c : son côté (-1 : pas écrit). r : le rond d'un repère. Un trait les relie au vrai point. */
 export interface Pose { nom: Nom; x: number; y: number; w: number; c: number; r?: Pt }
 /** Taille (px) d'un texte de la carte ; rayons d'un repère, de ma flèche et de la pastille d'un joueur (index.html). */
@@ -98,20 +108,24 @@ export type Choix = Map<Nom, { c: number; s: number }>;
  *  Un repère dont le point est pris va à côté, au bout d'un trait. `serre` (tout Paris) : les lieux se touchent, leurs noms se rangent
  *  en deux colonnes, à l'ouest et à l'est, du nord au sud, chacun au bout d'un trait ; pas de repère. `gens` [x, y, rayon] : ma flèche, puis les
  *  autres joueurs ; aucun rond dessous, aucun nom sous ma flèche. x, y : pixels depuis l'origine de la carte (donc inchangés quand on glisse) ; `gene(e, n)` : vrai là où un nom cacherait
- *  un lieu : le côté qui y touche le moins est préféré, et la place d'avant gardée tant qu'elle va (rien ne saute en pinçant). */
-export function placer(noms: readonly Nom[], v: Vue, large: (n: Nom) => number, avant: Choix, gene: (e: number, n: number) => boolean, gens: readonly number[][] = [], serre = false): Pose[] {
+ *  un lieu : le côté qui y touche le moins est préféré, et la place d'avant gardée tant qu'elle va (rien ne saute en pinçant).
+ *  `champ` (`champLibre`) : aucun nom de lieu hors de l'écran d'ouverture ni sous un de ses boutons. */
+export function placer(noms: readonly Nom[], v: Vue, large: (n: Nom) => number, avant: Choix, gene: (e: number, n: number) => boolean, gens: readonly number[][] = [], serre = false, champ?: readonly number[][]): Pose[] {
   const k = v.k, out: Pose[] = [], pris: number[][] = [], prendre = (x: number, y: number, r: number) => pris.push([x - r, y - r, x + r, y + r]), ronds = [...gens], traits: number[][] = [];
   const libre = (b: number[], m = 0) => pris.every(p => b[2] < p[0] - m || b[0] > p[2] + m || b[3] < p[1] || b[1] > p[3]);
+  const permis = ([X, Y, Z, T]: number[]) => !champ || champ.every(([a, b, c, d], i) => (i ? Z < a * k || X > c * k || -T > d * k || -Y < b * k : X >= a * k && Z <= c * k && -T >= b * k && -Y <= d * k));
   const loin = (x: number, y: number, r: number, R = ronds) => R.every(q => hypot(q[0] - x, q[1] - y) >= q[2] + r);
   const cache = ([x0, y0, x1, y1]: number[]): number => { let c = 0; for (let i = 0; i < 24; i++) if (gene((x0 + (x1 - x0) * (i >> 1) / 11) / k, -(i & 1 ? y1 : y0) / k)) c++; return c; };
   const signes = noms.filter(n => n.signe), villes = noms.filter(n => !n.signe && !n.gris);
   const nommer = (nom: Nom, s = 0, r?: Pt): void => {
     const [x, y] = r ?? [nom.p[0] * k, -nom.p[1] * k], w = large(nom), h = corps(nom) * 0.62, a = avant.get(nom)?.c, d = r ? ROND + 4 : nom.demi * k + 6;
-    const boite = (c: number): number[] => { const X = c === 1 ? x + d : c === 2 ? x - d - w : x - w / 2, Y = c === 3 ? y + d : c === 4 ? y - d - 2 * h : y - h; return [X, Y, X + w, Y + 2 * h]; };
+    // 1 à 4 : à droite, à gauche, dessous, dessus ; 5 à 8 (T688) : les quatre coins, quand aucun côté ne va
+    const boite = (c: number): number[] => { const X = c === 1 || c === 5 || c === 7 ? x + (c > 4 ? d * 0.7 : d) : c === 2 || c === 6 || c === 8 ? x - (c > 4 ? d * 0.7 : d) - w : x - w / 2, Y = c === 3 || c === 5 || c === 6 ? y + (c > 4 ? d * 0.7 : d) : c === 4 || c === 7 || c === 8 ? y - (c > 4 ? d * 0.7 : d) - 2 * h : y - h; return [X, Y, X + w, Y + 2 * h]; };
     // 3 px de plus pour prendre une place que pour la garder
-    const va = ([X, Y, Z, T]: number[], q: number, m = a === undefined || q === a ? 0 : 3) => libre([X - m, Y - m / 2, Z + m, T + m / 2], 5);
+    const va = ([X, Y, Z, T]: number[], q: number, m = a === undefined || q === a ? 0 : 3) => libre([X - m, Y - m / 2, Z + m, T + m / 2], 5) && (nom.gris || permis([X, Y, Z, T]));
     let c = -1, mieux = Infinity;
-    for (const q of nom.gris || (!r && nom.demi * k > w * (a === 0 ? 0.2 : 0.22) && va(boite(0), 0)) ? [0] : [1, 2, 3, 4]) {
+    for (const q of nom.gris || (!r && nom.demi * k > w * (a === 0 ? 0.2 : 0.22) && va(boite(0), 0)) ? [0] : [1, 2, 3, 4, 5, 6, 7, 8]) {
+      if (q === 5 && mieux < Infinity) break;
       const b = boite(q), m = va(b, q) ? cache(b) - (q === a ? 9 : 0) : Infinity; if (m < mieux) { mieux = m; c = q; }
     }
     // un nom sans place le note aussi : sans cela il revenait sans marge, et clignotait avec ses voisins sous un doigt qui tremble

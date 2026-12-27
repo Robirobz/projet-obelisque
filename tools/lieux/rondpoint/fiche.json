@@ -2,7 +2,7 @@
   "//": "Brouillon de lieu.py --nouveau : `aire`, `voile`, `coiffes`, `ecran` sont réécrits à chaque construction, sauf ceux que nomme `style.main`.",
   "rang": 20,
   "paquet": {
-    "version": 9,
+    "version": 10,
     "constructeur": "rondpoint",
     "releve": {
       "bbox": [
@@ -443,14 +443,9 @@
     "carte": {
       "noms": [
         [
-          "Rond-Point des Champs-Élysées",
+          "Rond-Point",
           -820,
           -2
-        ],
-        [
-          "Théâtre du Rond-Point",
-          -782,
-          -101
         ]
       ],
       "jardin": false
