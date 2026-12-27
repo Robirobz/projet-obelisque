@@ -1,14 +1,16 @@
 // Personnage à pied : cercle 2D, déplacement direct, collisions avec le décor et les voitures.
 import * as det from './maths';
 import { AIRES, borner, revAires } from './zones';
-import { CAR_CIRCLE_OFF, CAR_CIRCLE_R, ecartV, enHauteur, rayonV, type CarState } from './car';
-import { boxU, boxV, halfX, halfY, revSolides, STATICS, turnX, turnY, WORLD, type BoxShape, type StaticShape } from './world';
+import { CAR_CIRCLE_OFF, CAR_CIRCLE_R, ecartV, enHauteur, HAUT_AUTO, rayonV, type CarState } from './car';
+import { boxU, boxV, halfX, halfY, revSolides, STATICS, staticZ, turnX, turnY, WORLD, type BoxShape, type SolidShape, type StaticShape } from './world';
+import { estPente, hauteurPente, survole } from './pentes';
 import { avancerGlisse, type Glisse } from './glisse';
 
 export interface WalkerConfig { speed: number; accel: number; glisse?: Glisse | null; freine?: number }   // glisse : patins ou skis aux pieds (glisse.ts) ; freine : force du freinage de ce pas (0 à 1)
 export const DEFAULT_WALKER: WalkerConfig = { speed: 6.2, accel: 34 };
 
-export interface WalkerState { x: number; y: number; h: number; vx: number; vy: number }
+/** `z` (T594) : sa hauteur ; sa présence dit qu'il monte sur les pentes (le joueur), les autres en font le tour. */
+export interface WalkerState { x: number; y: number; h: number; vx: number; vy: number; z?: number }
 export const WALKER_R = 0.42;
 
 export function makeWalker(x: number, y: number, h: number): WalkerState { return { x, y, h, vx: 0, vy: 0 }; }
@@ -50,7 +52,7 @@ export function horsVoitures(s: WalkerState, cars: readonly CarState[]): void {
   for (let i = 0; i < cars.length; i++) {
     const k = cars[i];
     if (Math.abs(s.x - k.x) > CAR_FAR || Math.abs(s.y - k.y) > CAR_FAR) continue;      // hors de portée des trois cercles
-    if (enHauteur(k)) continue;                                                        // elle passe au-dessus (B221)
+    if (s.z ? Math.abs((k.z ?? 0) - s.z) > HAUT_AUTO : enHauteur(k)) continue;          // elle passe au-dessus (B221), ou dessous (T594)
     const cx = det.cos(k.h) * ecartV(k), cy = det.sin(k.h) * ecartV(k), r = rayonV(k) - 0.05;
     pushFromCircle(s, k.x + cx, k.y + cy, r);
     pushFromCircle(s, k.x, k.y, r);
@@ -74,6 +76,7 @@ function pushStatics(s: WalkerState, list: readonly number[] | null): void {
   const n = list ? list.length : STATICS.length;
   for (let k = 0; k < n; k++) {
     const sh = STATICS[list ? list[k] : k];
+    if (s.z !== undefined && (estPente(sh.tag) || survole(s.z, (sh as Partial<SolidShape>).z ?? staticZ(sh)))) continue;
     // rejet rapide, sans effet sur le résultat : au-delà de cette marge, la poussée ci-dessous ne ferait rien
     if (sh.kind === 'circle') { const rr = sh.r + WALKER_R + 1e-6; if (Math.abs(s.x - sh.x) > rr || Math.abs(s.y - sh.y) > rr) continue; pushFromCircle(s, sh.x, sh.y, sh.r); }
     else if (sh.ca !== undefined) pushFromTurned(s, sh);
@@ -148,6 +151,8 @@ export function crosses(sh: StaticShape, x0: number, y0: number, x1: number, y1:
 }
 // Vrai si un élément fixe du décor coupe le segment (x0, y0) → (x1, y1) : on ne frappe pas quelqu'un à travers un obstacle.
 export function sightBlocked(x0: number, y0: number, x1: number, y1: number): boolean {
-  for (let i = 0; i < STATICS.length; i++) if (crosses(STATICS[i], x0, y0, x1, y1)) return true;
+  // on se voit d'un point à l'autre d'une même pyramide : son solide n'est pas un mur pour qui est dessus (T594)
+  const dessus = hauteurPente(x0, y0) > 0 || hauteurPente(x1, y1) > 0;
+  for (let i = 0; i < STATICS.length; i++) if (!(dessus && estPente(STATICS[i].tag)) && crosses(STATICS[i], x0, y0, x1, y1)) return true;
   return false;
 }
