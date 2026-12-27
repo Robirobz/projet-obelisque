@@ -7399,3 +7399,13 @@ Paquet `tuileries` v21 ; décision, sources, mesures et limites : `docs/lieux/tu
 - **Raccord du tronc et de la maîtresse branche.** Deux tubes bout à bout laissaient une marche ; le dernier anneau du tronc rentre maintenant dans la branche.
 - **Le compte des statues ne bouge pas** : la place de l'œuvre garde son rang dans la distribution des figures, donc les autres statues sont les mêmes.
 - **Essayé, retiré** : fougères en couronne autour de la souche (432 triangles, l'air de plantes en pot).
+
+## T569 : l'est du boulevard Haussmann, siège de banque, Maison et commerces (27 déc., builder-visual, branche `t569-opera`)
+
+Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites : `docs/lieux/opera.md`, T569 ; relevé et sources : `docs/details-haussmann.md`, section 8.
+
+- **Fiche de l'enfant.** `partage.entiere` ajoute à la fiche du boulevard les `volumes` et `commerces_est` d'`opera` : deux branches travaillent sur le même boulevard sans éditer la même fiche.
+- **Pan coupé.** `Maisons.rangee` passe un front de moins de 7 m au dessin plat, qui ouvre le rez-de-chaussée sans remplir `vides` ; `poser` recevait alors les vides du front d'avant. Vu à la capture (un carré de ciel dans l'angle), corrigé seulement quand `commerces_est` existe, pour ne pas changer les autres paquets.
+- **Verre de la banque.** Rugosité 60 et métal 120 viraient au bleu du ciel : 120 et 50, vitres peintes plus sombres.
+- **Noms du carrefour.** À leur taille, 4 pixels de haut depuis la barrière : panneaux de 1 à 1,5 m en plus.
+- **Vérifié sans être livré** : `haussmann` rebâti sur place puis remis : `t559-raccord` passe en entier (8 essais) ; 1 768 036 octets (+58 140), 50 178 triangles au pire (+1 495), 38 appels et 21,6 Mio comme avant. C'est ce qui attend T570 à la fusion.

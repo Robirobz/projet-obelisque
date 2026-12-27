@@ -54,6 +54,8 @@ En **gras** : cherché sur le web et au registre des sociétés, aucun commerce 
 | Voisin | Voisinage | Monoprix | **Monoprune** | Maison de la Literie | Maison de la Couette |
 | Slowear | Le Temps Lent | Louis Pion | Pivoinet | Luca Faloni | Lucien Falaise |
 | Café Lapérouse | Café des Amiraux | Smith&Son | Smythe & Daughter | Galeries Lafayette Gourmet | Galeries Fayolette Gourmet |
+| Société Générale | **Société Généreuse** | Galeries Lafayette Maison | Galeries Fayolette Maison | H&M | **Henri & Mila** |
+| Sephora | **Séphirine** | Bottega Veneta | Bottega Laguna | Uniqlo | **Unikoto** |
 
 Même commerce, même nom partout (Paulino et Prêt à Grignoter servent deux fois). Les indépendants, et les maisons au nom d'une personne peu connue, ont un nom inventé, donné dans les tableaux et cherché au registre des sociétés seulement. Banques et pharmacies : « Banque », « Pharmacie ».
 Écartés, car déjà pris : Herbemont, Herbelune, Payotine, Bolinette, Morgane, Tempora, Maillon, Kenzou, La Malletterie, Damaris, Clerks, Burger Baron, Heima, Prêt à Goûter, Prêt à Croquer, Le Comptoir du Malt, Mariella, L'Échappée, L'Arceau, Le Mirador.
@@ -68,6 +70,7 @@ Même commerce, même nom partout (Paulino et Prêt à Grignoter servent deux fo
 - **`madeleine`**. Vitrine profonde : Tesselia, Faucheval, La Kaspienne, Heptathlon. Enseigne propre : Le Sculpteur de Cacao, Moutardes Corvisart, Faucheval, Prunelier, Maison Truffier, Leroy Mage, Café Mirandole, Le Londinium, Figarolle, Oyshana. Le reste en devanture teintée.
 - **`tronchet`**. Vitrine profonde : Petit Voilier, Roi Artus, Étamine, Madurelle, Le Chaudron, Rosa Clarence. Enseigne propre : Café de la Colonnade, Cluzeraie, Saint-Jacques, Kozème, Jacadabra, Le Dimanche, Sérénade, Pierrot et Violine, Comptoir des Lainiers, Marionnette, Pain d'Épice, Érénie, Pierre Vaudelin, Carélise, Falconetta, La Sacocherie, Le Village du Temple, Palais des Tisanes, Bolivelle, Natalune, Éden Square, Venchetto. Le reste en devanture teintée.
 - **`haussmann`**. Vitrine profonde : Zarabelle, Jadis Sports, Pop Martin. Enseigne propre : Les Thés de Rosalie, Bosquet, Manguier, Paulino, Adelias, Galeries Fayolette Gourmet. Le reste en devanture teintée.
+- **`opera`** (fait, T569). Vitrine profonde : Fayolette Maison, Fayolette Gourmet. Enseigne propre : Henri & Mila, Étamine, Séphirine. Le reste en devanture teintée. Siège de banque : Société Généreuse.
 - **`havre`**. Vitrine profonde : Helmia, Le Lynx Volant, Krispy Crumb, Frénac, Burger Marquis. Enseigne propre : Paulino, Carolombe, Morganelle, Mandarine, Frénac, Buffet du Havre, À la Ville d'Alençon, Verres & Co, Grande Pharmacie, Brasserie Morillard, Starbrick Coffee. Le reste en devanture teintée.
 - **`augustin`**. Vitrine profonde : Aroma-Sphère, Nicodème, La Compagnie des Songes, Renaudot, Caves Anselme. Enseigne propre : Damarine, Grand'Optique, Bomperche, Le Major Poivre, Le Chien Bleu, Brasserie Réglisse, Le Grand Triolet, Affleury, L'Arche Rousse, Maison de l'Anneau, Voisinage, Café de la Caserne, Monoprune, Maison de la Couette, L'Escampille, Pharmacie. Le reste en devanture teintée.
 
@@ -85,7 +88,7 @@ Compté avec les pièces de l'essai (P 380 triangles, E 135, T 12), une enseigne
 | `royale` (fait) | 8 / 11 / 15 | voir `royale.md` | 1024 | 2.7 | 313 ko | 23 724, 10, 1.5, 481 924 (T566) |
 | `madeleine` (fait) | 5 / 12 / 13 | voir `madeleine.md` | 1024 | 2.6 | 335 ko | 3 967, 1, 2.6, 108 628 (T566, boulevard et dôme compris) |
 | `tronchet` (fait) | 6 / 22 / 24 | voir `tronchet.md` | 624 | 3.3 | 139 ko | 9 163, 1, 0.4, 320 592 |
-| `haussmann` et `opera` | 3 / 6 / 10 | 2 070 | 160 | 0.8 | 84 ko | ouest 11 317, 2, 2.4, 387 256 ; est 30 618, 18, 4.0, 611 360 (T559) |
+| `haussmann` et `opera` | 3 / 6 / 10 | 2 070 | 160 | 0.8 | 84 ko | ouest 11 317, 2, 2.4, 387 256 ; est 20 078, 15, 0.9, 431 108 (T569, fait ; siège de banque et Maison compris) |
 | `havre` (fait) | 5 / 11 / 13 | voir `havre.md` | 416 | 2,3 | 107 ko | 279, 4, 4,1, 307 428 |
 | `augustin` | 5 / 16 / 17 | 4 264 | 512 | 2.7 | 199 ko | 2 873, 7, 3.2, 142 960 |
 | **Total** | | **23 120** | | | **1 059 ko** | |

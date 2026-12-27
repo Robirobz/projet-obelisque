@@ -28,7 +28,8 @@ beforeAll(async () => { [T, H, R, O] = (await Promise.all(['tronchet', 'haussman
 
 describe('T442 : décor du trajet vers la gare', () => {
   it('l’angle arrondi du boulevard a ses façades', () => {
-    const oeil = [328, 1091, 2.6], vus = caps(-14, 14).map(a => rayon(O, oeil, a, 25)), murs = vus.filter(r => /murs/.test(r?.nom ?? '')).length;
+    // T569 : l'angle est la rotonde du siège ; à 25° de hausse on ne voyait que le dessous de son balcon (8,3 m)
+    const oeil = [328, 1091, 2.6], vus = caps(-14, 14).map(a => rayon(O, oeil, a, 28)), murs = vus.filter(r => /murs|-est-/.test(r?.nom ?? '')).length;
     expect(vus.filter(nu).length).toBeLessThan(vus.length * 0.35); expect(murs).toBeGreaterThan(vus.length * 0.6);
   });
   it('porte du boulevard fermée : ni fente de ciel vers la rue du Havre, ni pan nu à l’angle de l’est', () => {

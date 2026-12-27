@@ -71,8 +71,8 @@ describe('T559 : le boulevard et l’Opéra', () => {
     expect(en(e, 425, 1130)).not.toBe(2); expect(en(e, ...jeu(25, 60))).not.toBe(2);
   });
   it('de la place dans chacun pour la suite : les chiffres de la coupe', () => {
-    // [triangles, appels, Mio de texture, octets] à garder libres : siège de banque, troisième magasin et commerces à l'est, commerces à l'ouest
-    for (const [z, b] of [[est, [6000, 4, 3, 300e3]], [ouest, [3000, 2, 1, 100e3]]]) {
+    // [triangles, appels, Mio de texture, octets] à garder libres : à l'est, un peu de marge (T569 y a mis le siège de banque, la Maison et ses commerces) ; à l'ouest, ses commerces
+    for (const [z, b] of [[est, [6000, 4, 0.5, 300e3]], [ouest, [3000, 2, 1, 100e3]]]) {
       const p = z.paquet, tri = p.mailles.reduce((t, m) => t + (m.modele ? 0 : m.tri), 0), appels = p.mailles.filter(m => !m.modele).length;
       expect(tri + b[0], z.cat.nom).toBeLessThan(60000); expect(appels + b[1], z.cat.nom).toBeLessThanOrEqual(40); expect(p.gpu / 1048576 + b[2], z.cat.nom).toBeLessThanOrEqual(24); expect(p.octets + b[3], z.cat.nom).toBeLessThan(2097152);
     }
