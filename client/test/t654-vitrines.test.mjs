@@ -1,7 +1,7 @@
 // B980 : les vitrines de `maubeuge2` montrent le métier du relevé (`docs/lieux/commerces.md`, « Maubeuge sud ») et non plus celui d'un voisin
 // (un fleuriste garni comme un bazar, un vendeur de motos comme un marchand de meubles) ; les métiers neufs existent dans `pieces_vitrine.py` ;
 // deux maisons qui se touchent n'ont jamais le même dessin, d'un front au suivant aussi (`voisines_distinctes` : "fronts") ; « à » s'écrit en
-// bas de casse. Échoue sur la fiche et le paquet v3 : 18 métiers faux, 13 métiers absents, une paire de maisons pareilles, pas de « à ».
+// bas de casse. Sur la fiche, le paquet v3 et les outils d'avant, les cinq cas échouent (27 déc.).
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
@@ -61,10 +61,10 @@ describe('B980 : vitrines des métiers de quartier dans `maubeuge2`', () => {
 
   it('deux maisons qui se touchent n’ont jamais le même dessin, d’un front au suivant aussi', () => {
     const P = paires(), memes = P.filter(([i, a, j, b]) => !recente(R[i], a) && !recente(R[j], b) && R[i][7][a][3] === R[j][7][b][3]);
-    expect(style.voisines_distinctes).toBe('fronts');
     expect(P.length).toBeGreaterThan(60);
     expect(P.filter(([i, , j]) => i !== j).length).toBeGreaterThan(10);
     expect(memes.map(([i, a, j, b]) => `rangées ${i} (${a}) et ${j} (${b})`)).toEqual([]);
+    expect(style.voisines_distinctes).toBe('fronts');
   });
 
   it('« à » s’écrit en bas de casse sur une enseigne', () => {
