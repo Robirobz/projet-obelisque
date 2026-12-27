@@ -119,7 +119,7 @@ Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le bou
 
 ## Maubeuge nord (`maubeuge3`, T629, 27 déc.)
 
-Source : OpenStreetMap (date du dernier passage), numéros rapprochés de la base d'adresses de la ville (à un numéro près). **Aucune devanture vue** : teintes et enseignes à relever sur photos. Noms : recherche web faite pour Carrousel City et Francprime seulement (aucun homonyme relevé) ; **tous les autres à vérifier**, registre et INPI compris. Frénac vient du tableau ci-dessus.
+Source : OpenStreetMap (date du dernier passage), numéros rapprochés de la base d'adresses de la ville (à un numéro près). **Aucune devanture vue** : teintes et enseignes à relever sur photos. Noms : Croisette Ville et Parisette viennent de « Maubeuge sud » ; **tous les autres à vérifier**, registre et INPI compris. Frénac vient du tableau ci-dessus.
 
 | N° | Position, côté | Activité, donnée | Réel | Jeu | Doute |
 |---|---|---|---|---|---|
@@ -127,9 +127,170 @@ Source : OpenStreetMap (date du dernier passage), numéros rapprochés de la bas
 | 85 | (1335, 2535) O | restaurant, 2026-08 | Le Bouquet du Nord | Aux Deux Quais | à vérifier |
 | 89 | (1350, 2574) O | code de la route, 2026-03 | Pointcode | La Salle du Code | à vérifier |
 | 91 | (1356, 2587) O | auto-école, 2026-03 | Libre Conduite | Conduite du Viaduc | à vérifier |
-| 104 | (1363, 2524) E | supérette, 2026-08 | Carrefour City | Carrousel City | proche à l'oreille ; même nom partout |
+| 104 | (1363, 2524) E | supérette, 2026-08 | Carrefour City | Croisette Ville | nom repris de « Maubeuge sud » |
 | 104 | (1361, 2539) E | électroménager, 2026-03 | (indépendant) | Dépannage Ménager | nom de métier |
 | 104–106 | (1365, 2549) E | garde d'enfants, 2026-11 | Kinougarde | Garde d'enfants | neutre |
 | 110 | (1402, 2788) E | location de voitures, 2023-12 | Enterprise | Entrevoie Location | donnée ancienne |
 | 112 | gare | café de librairie (annuaire) | Fnac Café | Café Frénac | non confirmé ; face rue ? |
-| 112 | gare | supérette (annuaire) | Franprix | Francprime | non confirmé ; face rue ? |
+| 112 | gare | supérette (annuaire) | Franprix | Parisette | non confirmé ; face rue ? |
+
+## Maubeuge sud (T628, 27 décembre 2026)
+
+Source : OpenStreetMap (chargé le 27 déc. ; dates de vérification de 2024 à 2026, beaucoup de points sans date) et adresses de la Ville. **Aucune photo vue** (serveurs refusés) : teintes et façades à relever avant de dessiner. Position = numéro et (x, y) du jeu ; pairs côté sud-est, impairs côté nord-ouest ; le numéro est le plus proche du point. Noms de jeu comparés aux sons à l’œil (au moins une syllabe d’écart), **ni cherchés sur le web ni au registre**. `~` : nom douteux. Cabinets et praticiens écartés ; indépendants à nom de personne : métier seul.
+
+### `maubeuge1` (de Châteaudun à La Tour d’Auvergne)
+
+| N° (x, y) | Métier | Réel | Jeu |
+|---|---|---|---|
+| 1 (728,1658) | kiosque | Le Kiosque de Paris | Kiosque |
+| 1 (740,1678) | café | Café M | Café N |
+| 2 (767,1670) | supérette, chaîne | Carrefour City | Croisette Ville |
+| 6 (782,1709) | soins, chaîne | Body Minute | Corps Express |
+| 6 (789,1718) | restaurant | Au Bercail | À la Bergerie |
+| 5 (766,1734) | plombier-électricien | (artisan) | Fil & Tuyau |
+| 5 (770,1733) | fleuriste, chaîne | Monceau Fleurs | Parterre Fleurs |
+| 8 (792,1726) | restaurant | Pristine | L’Assiette Claire |
+| 8 (796,1732) | pharmacie | (pharmacie) | Pharmacie |
+| 7 (783,1756) | laverie | Laverie Éclat | Laverie Brillance |
+| 10 (805,1747) | caviste | Fro Paris Est | Le Tonnelet |
+| 10 (808,1750) | serrurier | Serrurerie | Serrurerie |
+| 7 (787,1763) (doublon probable du 8) | pharmacie | (pharmacie) | Pharmacie |
+| 10 (815,1753) | opticien | Autre Vue | Regard Neuf |
+| 7 (790,1771) | coiffeur, chaîne | Biguine | Bigoudi |
+| 7b (796,1779) | agence immobilière | La Tour Immo | Donjon Immo |
+| 12 (817,1772) | restaurant | Creime | La Jatte |
+| 7b (799,1787) | CBD | GreenClub CBD | Feuillage |
+| 12 (823,1778) | hôtel | Beige | Hôtel Sable |
+| 14 (823,1788) | restauration rapide | Thym Sauvage | Origan Fou |
+| 14 (827,1796) | massage, ongles | Détente et Nails | Pause & Vernis |
+| 16 (829,1800) | beauté, chaîne | L'Atelier du Sourcil | La Fabrique du Regard |
+| 9 (813,1812) | audioprothèse, chaîne | Amplifon | Ouïe Plus |
+| 16 (833,1805) | bar | Chez Sab | Le Zinc |
+| 16 (835,1808) | restauration rapide | Restaurant MBH Iris | La Gamelle |
+| 18 (838,1816) | beauté | Rêve d'Orient | Jardin du Levant |
+| 9b (823,1833) | immobilier, chaîne | Century 21 | Époque 22 |
+| 9b (822,1843) | immobilier, chaîne | Foncia | Terralia |
+| 20 (848,1836) | mobilier ergonomique | La Boutique du Dos | L’Assise Droite |
+| 20 (852,1841) | téléphonie | MBG Mobile | Allô Mobile |
+| 22 (855,1847) | agence immobilière | AGC | Agence |
+| 22 (861,1854) | pressing | Pressing - Laverie | Pressing |
+| 24 (860,1858) | primeur | Primeur Éthique | Le Potager |
+| 11 (838,1872) | épicerie bio, chaîne | Biocoop | Terre & Panier |
+| 24 (865,1859) | librairie | La Petite Découverte | La Grande Trouvaille |
+| 11 (849,1878) | immobilier | Moriss Immobilier | Logis du Nord |
+| 26 (873,1876) | voyages, chaîne | Selectour | Prêt-à-Partir |
+| 11b (854,1886) | animalerie | C4V | La Gamelle à Poils |
+| 11b (856,1887) | téléphonie | Repaire Phone | Atelier Mobile |
+| 13 (862,1897) | vêtements | Le Sourire Multicolore | Arc-en-Joie |
+| 26 (878,1891) | immobilier | Gemalia | Pierre & Clef |
+| 13 (865,1904) | vêtements | Bouncewear | Rebond |
+| 28 (885,1900) | beauté | Néo-Image | Reflet |
+| 15 (867,1910) | confiserie | La Varenne Versailles | La Dragée Royale |
+| 28 (885,1905) | cordonnier | Passion Souliers | Le Bon Talon |
+| 30 (890,1910) | vêtements | Conjuguez vos Envies | Accordez vos Goûts |
+| 15 (871,1920) | opticien | (opticien) | Opticien |
+| 32 (899,1928) | boutique solidaire : ni nom ni emblème | Croix-Rouge | Friperie solidaire |
+| 17 (881,1939) | restaurant | Fama | La Tablée |
+| 17 (886,1945) | restaurant | Phô Neuf | Bol Fumant |
+| 19 (887,1948) | pâtisserie | Pâtisserie Rayonnance | Pâtisserie Soleil |
+| 29 (924,2012) | bar | Le Chauve qui rit | Le Moustachu |
+| 44 (953,2015) | restauration rapide | Snack Attack | En-Cas |
+| 44 (950,2018) | café | Le Disque Bleu | Le Palet Vert |
+| 31 (934,2031) | boulangerie | Pâtisserie Hubert | Boulangerie du Coin |
+| 33 (941,2051) | supermarché, chaîne | Carrefour Market | Croisette Marché |
+| 46 (966,2042) | pharmacie | (pharmacie) | Pharmacie |
+| 46 (978,2062) | café | Odette & Aimé | Lucette & Léon |
+| 35 (964,2080) | soin | Centre dentaire Smile Only | Centre dentaire |
+| 35 (977,2096) | billards, baby-foot | René Pierre | Jean Caillou |
+| 50 (995,2084) | immobilier | César & Brutus | Auguste & Néron |
+| 52 (999,2089) | restaurant | Sushi Boubou | Maki Dodu |
+| 52 (1003,2093) | couture | Au fil d'Asie | La Bobine de Soie |
+| 54 (1005,2097) | assurance, chaîne | MMA | Trois Toits |
+
+### `maubeuge2` (jusqu’à Magenta)
+
+| N° (x, y) | Métier | Réel | Jeu |
+|---|---|---|---|
+| 54 (1008,2101) | local sans nom au relevé | — | (devanture sans enseigne) |
+| 37 (998,2118) | restaurant | Delices du Sahel | Saveurs des Dunes |
+| 54 (1013,2108) | téléphonie, services | Petros Multi Service | Multi Services |
+| 37 (998,2125) | hôtel | Hôtel de Paris | Hôtel de la Butte |
+| 56 (1017,2112) | assurance, chaîne | Gan Assurances | Morganelle |
+| 39 (1011,2133) | fleuriste | Sidney Fleurs | Fleurs du Sud |
+| 41 (1022,2148) | maroquinerie | Ohso | La Besace |
+| 43 (1026,2154) | restaurant | Bella Luna | Chiaro di Sole |
+| 58 (1046,2140) | pharmacie | (pharmacie) | Pharmacie |
+| 43 (1031,2161) | restaurant | Tibet Kitchen | Cuisine des Cimes |
+| 60 (1053,2153) | intérim | BGI | Emploi |
+| 45 (1039,2166) | publicité (bureau) | Publi Provence | (plaque discrète) |
+| 60 (1065,2162) | supermarché, chaîne | Franprix | Parisette |
+| 47 (1048,2178) | caviste, table | Taverna Baraonda | Osteria Tumulto |
+| 47 (1054,2185) | quincaillerie | Au Forum du Bâtiment | Au Chantier |
+| 49 (1057,2190) | immobilier | Providence Immobilier | Bonne Étoile |
+| 62 (1082,2189) | motos | City Bikes | Deux Roues Urbaines |
+| 51 (1072,2208) | beauté | L'Atelier de Beauté | Le Salon Doré |
+| 62 (1088,2196) | intérim | Sopratec | Intérim |
+| 53 (1078,2215) | intérim, chaîne | Sirius Interim | Véga Emploi |
+| 74 (1096,2205) | restauration rapide | Gang Nam | Kimchi Club |
+| 55 (1085,2222) | coiffeur | Hoji | Mèche Folle |
+| 74 (1101,2211) | épicerie | Saisonniers | Les Quatre Récoltes |
+| 55 (1089,2226) | intérim | SPI Interim | Intérim |
+| 76 (1106,2215) | boucherie au relevé, métier à vérifier | Aux Cloches Vertes | ~Aux Grelots |
+| 76 (1108,2219) | intérim | GEM France | Emploi |
+| 57 (1093,2233) | jeu d’évasion | You have Sixty Minutes | Une Heure Chrono |
+| 78 (1112,2223) | café | Léandrés | Café du Lion |
+| 57 (1097,2238) | plombier | Le Plombier Royal | Le Robinet d’Or |
+| 78 (1115,2229) | restauration rapide | Açai & You | Baies & Bols |
+| 59 (1102,2242) | caviste | Âme et Esprit du Vin | Cœur de Cave |
+| 80 (1121,2232) | restaurant | Bistrot Paco | Bistrot Pablo |
+| 80 (1129,2238) | banque : nom neutre | Banque Populaire | Banque |
+| 59 (1107,2256) | audioprothèse, chaîne | VivaSon | ~Bel Écho |
+| 61 (1139,2296) | restaurant | Sao Mai | Étoile du Matin |
+| 82 (1164,2283) | restaurant | 82 | La Table du Numéro |
+| 61 (1147,2302) | pharmacie | Pharmacie Centrale | Pharmacie |
+| 61 (1154,2305) | immobilier | Agence du Faubourg | Agence des Faubourgs Neufs |
+| 82 (1172,2295) | restaurant | Yamadaya | Sakura |
+| 63 (1157,2312) | pressing | Pressing Harmony | Pressing Cadence |
+| 84 (1178,2301) | fleuriste | Le Studio Adonis Paris | L’Atelier Pivoine |
+| 63 (1163,2317) | beauté | Paris 09 | Neuvième Ciel |
+| 65 (1165,2321) | coiffeur | (salon) | Coiffure Mauve |
+| 84 (1183,2307) | boulangerie, chaîne (Banette) | Ammy | Le Fournil (~Baguette d’Or) |
+| 65 (1169,2324) | boucherie | Boucherie Charcuterie | Boucherie |
+| 65 (1170,2327) | confiserie | Sous les Amandiers | Sous les Noisetiers |
+| 65 (1176,2333) | café | L'Energie | L’Élan |
+| 84 (1199,2318) | pharmacie | (pharmacie) | Pharmacie |
+| 67 (1191,2356) | coiffeur, chaîne | Frank Provost | ~Franck Prévôt, trop proche : Salon Provence |
+| 86 (1211,2342) | immobilier | Atlanthe Immobilier | Archipel Immo |
+| 67 (1199,2359) | ongles | Mini Nail | Petit Vernis |
+| 86 (1218,2343) | restauration rapide | Bellucci | Bella Pizza |
+| 86 (1217,2346) | local sans nom au relevé | — | (devanture sans enseigne) |
+| 69 (1204,2367) | restaurant | Ehden | Le Cèdre |
+| 69 (1207,2370) | intérim, chaîne | Proman | Orvia Emploi |
+| 69 (1210,2372) | cycles | Milano-San Remo | Turin-Nice |
+| 88 (1231,2359) | hôtel | Maison du Pré | Maison du Verger |
+| 69 (1215,2376) | intérim, chaîne | Proman | Orvia Emploi |
+| 71 (1219,2386) | intérim | Morgan Services | Intérim |
+| 90 (1241,2379) | restaurant | Vidji | Épices |
+| 90 (1246,2383) | téléphonie | Mobile Store | Espace Mobile |
+| 92 (1248,2386) | téléphonie | TS Telecom | Allô Réseau |
+| 73 (1236,2403) | épicerie bio, chaîne | Naturalia | Sylvestria |
+| 92 (1253,2392) | beauté | Priya Indienne Esthétique | Lotus |
+| 92 (1259,2399) | restaurant | Wiloo | La Marmite |
+| 94 (1274,2407) | supérette | Shalu City Market | Marché du Quartier |
+| 75 (1250,2428) | logistique (bureau) | ManPro | (plaque discrète) |
+| 94 (1275,2415) | coiffeur | Miss Fairouz | Mademoiselle Jasmin |
+| 94 (1279,2422) | intérim | SPI Travail Temporaire | Intérim |
+| 77 (1265,2439) | intérim | Vox Spi Intérim | Intérim |
+| 96 (1287,2430) | intérim | Technic MCM Intérim | Intérim Technique |
+| 77 (1271,2447) | restaurant | Goût Prospère | Bon Appétit |
+| 79 (1278,2454) | hôtel | Hôtel de Maubeuge | Hôtel du Nord-Est |
+| 100 (1302,2448) | intérim | Mapil Intérim | Intérim |
+| 81 (1285,2461) | massage | Nadis Spa | Spa des Sources |
+| 100 (1307,2455) | pressing | Koala Pressing | Pressing du Panda |
+| 81 (1291,2469) | local sans nom au relevé | — | (devanture sans enseigne) |
+| 102 (1312,2462) | coiffeur | Makéda | Reine de Saba |
+| 83 (1296,2477) | immobilier | Rew Immobilier | Clef de Voûte |
+| 83 (1299,2481) | local sans nom au relevé | — | (devanture sans enseigne) |
+| 102 (1317,2468) | pharmacie | (pharmacie) | Pharmacie |
+| 83 (1304,2486) | boulangerie | Ô Grain | À l’Épi |
+| 102 (1326,2473) | café-tabac | Le Balto | Le Celtique |
