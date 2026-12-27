@@ -7571,3 +7571,7 @@ Paquet v2, constructeur `tools/lieux/commun/pepiniere.py`, commerces `boutiques_
 - Paquet v2 (`lieu.mjs`) : 1 656 432 octets, 1 236 771 téléchargés, 52 428 triangles au pire, 20 appels (21 au brouillon), textures 22,3 Mio (16,1 au brouillon) : le plafond de 20 Mio du carrefour n'est pas tenu, chiffres et proposition dans `docs/lieux/vignon.md`.
 - Vues du jeu (logiciel, 12 poses, avant → après) : 26 à 51 appels → 28 à 53 ; 47 000 à 82 000 triangles → 70 000 à 129 000.
 - Contrôle : `npm run check -- --lieu vignon` vert (tsc, docs, lieu, zones 235 essais). Non lancés : vitest entier, toute suite de rendu, temps d'image. Rien vu sur un vrai iPhone.
+
+## T596 : boulevard Malesherbes, fin du dessin et portes préparées (27 déc.)
+
+Détail : `docs/lieux/malesherbes.md`, « T596 ». Paquet `malesherbes` v3, toujours `horsJeu` : 1 719 096 octets, 40 338 triangles, 37 appels, 23,6 Mio. Constructions : 3,5 min (`malesherbes`), 7 min (`augustin`). Champs neufs : `paves_lieu`, `voisin.large`, `style.place` ; `voisin.raccorder` prend une `Porte` déjà posée. Essai de porte dans `augustin` retiré : 105 % des octets, 110 % des triangles, 41 appels. Piège rencontré : un commentaire ajouté au milieu d'une ligne Python à points-virgules a avalé la suite de la ligne (`NameError` à la construction).
