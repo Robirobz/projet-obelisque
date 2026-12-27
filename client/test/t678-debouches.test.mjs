@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
-import { garer } from '@shared/comportements/vie-zones';
+import { garer, passagesPeints } from '@shared/comportements/vie-zones';
 import { PARKED_R } from '@shared/world';
 import { boiteAire, dansZone, nomPaquet, PLACE, PORTES, ZONES } from '@shared/zones';
 
@@ -18,7 +18,7 @@ const BARRIERE = PARKED_R + 0.3;
 
 const PAQUETS = {};
 for (const z of ZONES) if (!z.pietons) PAQUETS[z.nom] = lirePaquet(await decompresser(deBase64(readFileSync(new URL(`../public/zones/${nomPaquet(z)}`, import.meta.url), 'utf8'))), z);
-const garees = (nom, trottoirs) => { const p = PAQUETS[nom]; return p ? garer({ ...p.sim, solides: [...p.sim.solides], trottoirs: trottoirs ?? p.sim.trottoirs }, p.vie, ZONES.find(z => z.nom === nom)) : []; };
+const garees = (nom, trottoirs) => { const p = PAQUETS[nom]; return p ? garer({ ...p.sim, solides: [...p.sim.solides], trottoirs: trottoirs ?? p.sim.trottoirs }, p.vie, ZONES.find(z => z.nom === nom), passagesPeints(p.mailles)) : []; };
 const GAREES = Object.fromEntries(Object.keys(PAQUETS).map(n => [n, garees(n)]));
 const nomDe = k => (k < 0 ? 'place' : ZONES[k].nom);
 

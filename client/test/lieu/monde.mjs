@@ -10,7 +10,7 @@ import * as Lieux from '@shared/lieux';
 import { boxU, boxV, fermerZone, GRILLE, halfX, halfY, ouvrirZone, PORTE_MIN, staticGap, STATICS, stepClosures } from '@shared/world';
 import { WALKER_R } from '@shared/walker';
 import { asseoir } from '@shared/comportements/assis';
-import { garer, peupler } from '@shared/comportements/vie-zones';
+import { garer, passagesPeints, peupler } from '@shared/comportements/vie-zones';
 import { siegesDe } from '@shared/siege';
 import { OSM_REF } from '@shared/map-data';
 import { deBase64, decompresser, lirePaquet, MODELES_PLACE } from '../../src/zones/paquet';
@@ -102,7 +102,7 @@ export function monter(cat, paquet) {
   const sim = paquet.sim;
   const sieges = siegesDe(sim, paquet.vie, paquet.inst), assis = asseoir(sim, paquet.vie, paquet.inst);
   const solidesPaquet = sim.solides.slice();
-  const garees = garer(sim, paquet.vie, cat);
+  const garees = garer(sim, paquet.vie, cat, passagesPeints(paquet.mailles));
   const peuple = peupler(sim, paquet.vie, cat);
   ouvrirZone(sim, cat.porte); for (let i = 0; i < 90; i++) stepClosures([], DT);
   // copies : les lisses et le portail changent leurs boîtes en se refermant

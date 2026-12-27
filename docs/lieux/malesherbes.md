@@ -121,3 +121,13 @@ Relevé, teintes et commerces : `docs/details-malesherbes.md`. Plan des quatre l
 **Reste.** Glaces de l'immeuble de verre d'un cyan trop vif, sans reflet (teintes à plat, à assourdir) ; hall nu (un fond gris, une banque d'accueil) ; pan coupé de la banque resté en pierre à refends ; arcades répétées du front nord-est en retrait ; marche à 4 m tous les 25 m ; annexes des voisins.
 
 **Non vérifié** : iPhone, temps d'image, suite de rendu, vitest entier, nuit, les toits et pignons de près et en biais, le mur de verre quand la caméra passe derrière (décor qui s'ouvre), la vue au-delà de 200 m (le hall perd alors son fond).
+
+## T680 (27 déc.) : voitures garées sur les rues en diagonale ; boucle roulée en voiture, à fond et à moto
+
+**Cause.** `garer` (`vie-zones.ts`) partait toujours du coin (x min, y min) du bord de trottoir. Sur un bord où x monte quand y descend (tous ceux du boulevard, cap 141°), les voitures tombaient sur l'autre diagonale : 20 voitures, plusieurs en pleine voie. Seul `malesherbes` change (20 → 47 voitures) ; les 13 autres lieux à voitures gardent positions, ordre et `cle` au centimètre (comparés avant et après). Sur ce boulevard une voiture ne se pose pas non plus sur un passage piéton peint (`passagesPeints` : triangles de plus de 3 m² des maillages `z-peinture`) ; 5 places retirées. Cette règle ne joue que sur les bords « en travers » : ailleurs, des voitures sur des passages n'ont pas été cherchées. Essai `t680-bordures.test.mjs` (tous les lieux, rouge sur l'ancien code).
+
+**Roulé aux commandes** (manche tactile, pilote à poursuite pure, rendu logiciel, `zones=1&proches=0&hd=0`) : rue Royale → place → boulevard → Saint-Augustin → demi-tour → retour → rue Tronchet → demi-tour → rue Royale. Boulevard à 54 puis 123 km/h, à moto 224 km/h : **0 arrêt, 0 choc, 0 attente à une barrière**, aller et retour. Les arrêts rencontrés venaient du pilote : départ à contresens rue Royale ; trajet tracé sur le terre-plein de la Madeleine (bouche de métro, bancs, en (-45 ; 615)) ; demi-tour rue Tronchet contre une voiture garée (-6 ; 705). Un choc léger rue Royale en (5 ; 351), voiture seulement, sans arrêt : objet non identifié. Au plus 144 appels et 314 504 triangles (retour de la rue Tronchet). 0 erreur de page.
+
+**À pied** (un sens, rue Royale → Madeleine → trottoir du boulevard → Saint-Augustin) : arrivé, 0 attente à une barrière ; 5 arrêts contre du mobilier du trottoir (le pilote va tout droit), levés par un pas de côté. Au plus 129 appels et 188 827 triangles. Le retour à pied n'a pas été refait.
+
+**Non vérifié** : iPhone, temps d'image, suite de rendu, vitest entier, nuit, deux téléphones.
