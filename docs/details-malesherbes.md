@@ -20,7 +20,7 @@ Entrée de `tools/lieux/malesherbes/fiche.json`. **Repère** : origine au débou
 
 ## Édifices notables
 
-Liste : `tools/lieux/malesherbes/notables.json`. Rang 1 : l'église Saint-Augustin au fond nord-ouest, la Madeleine au fond sud-est. Rang 2 : hôtel Sédille (n° 28, Paul Sédille, 1877, monument historique [P]) : côté nord-est, y 363 à 383, pierre blonde à bossages, porte de chêne sous un encadrement sculpté, baies à grilles, balcon de fer sur consoles, frontons, quatre niveaux (photo 2025-04) ; dessiné (T584), sur sa propre parcelle, plus bas que ses voisins, sous un brisis de zinc (T674). Immeubles protégés des n° 84 à 90 : au-delà de la place Saint-Augustin, hors lieu [P].
+Liste : `tools/lieux/malesherbes/notables.json`. Rang 1 : l'église Saint-Augustin au fond nord-ouest, la Madeleine au fond sud-est. Rang 2 : hôtel Sédille (n° 28, Paul Sédille, 1877, monument historique [P]) : côté nord-est, y 364,5 à 381,7 (front de 17,2 m au relevé [R]), pierre blonde, quatre niveaux, cinq travées (photo 2025-04, relue pour T681) : soubassement et premier étage à refends, porte de chêne à impostes grillées au milieu, entre deux pilastres sous un entablement, quatre baies à grilles et soupiraux ; au premier, croisées à appuis de fer, deux cartouches sculptés ; au deuxième, long balcon de fer sur quatre consoles devant les trois travées du milieu, portes-fenêtres à frontons triangulaires ; attique bas, corniche à modillons, comble bas à lucarnes, souche au nord. Dessiné (T584), sur sa propre parcelle, plus bas que ses voisins (T674), baies en creux et étages refaits (T681). Immeubles protégés des n° 84 à 90 : au-delà de la place Saint-Augustin, hors lieu [P].
 
 ## Commerces
 
@@ -63,12 +63,13 @@ Position = côté et milieu de la devanture dans le repère de la rue ; longueur
 | SO 434 | 4 | opticien | Adam Vision | Optique Pomme d'Ève | blanc, noir | montures | OSM 06/25 ; non lu en photo |
 | SO 444 | 11 | boulangerie | Paul | Paulino | noir, stores noirs, terrasse | pains | photo 2025-04 |
 | NE 22 | 20 | hôtel (n° 4) | Fauchon L'Hôtel | Hôtel Faucheval | pierre, bandeau cuivre, lettres roses sur noir | hall | à l'estime (OSM) ; front en retrait, x 29, caché par les arbres du terre-plein en photo 2024-11 |
+| NE 38, 45, 77, 84, 91 | 6,5 ; 6,5 ; 6 ; 6,5 ; 5 | vêtements (trois au relevé, y 75 à 87), le reste à l'estime | (noms non lus : front caché par les arbres) | Prêt-à-porter, Retouches, Mode, Chemisier, Cordonnerie : des métiers, pas des noms (T681) | bleu nuit à store ; bordeaux, or ; pierre claire, noir ; vert sombre à store, or ; brun, crème | mannequins, vestes, souliers | à l'estime (OSM) : ce front en retrait alignait des arcades toutes pareilles |
 | NE 110 | 12 | voitures électriques | VinFast | Vinvolt | sombre, lettres blanches | une voiture | photo 2025-06 (de loin) |
 | NE 128 | 14 | agence aérienne | Air China | Air Cimes | blanc, rouge | valises | à l'estime (OSM, aucune photo) |
 | NE 146 | 12 | banque | BNP Paribas | Banque | vert noir, blanc | guichets | à l'estime (OSM, aucune photo) |
 | NE 159 | 9 | hôtel | Hôtel Florida | Hôtel Floralie | store sombre, or | hall | photo 2025-06 (de loin) |
 | NE 171 | 11 | restaurant italien | Nepita | Menthella | stores sombres, plantes, terrasse | tables | photo 2025-06 |
-| NE 206 | 16 | mutuelle | AG2R La Mondiale (remplace Viasanté) | Mutuelle | bandeau blanc, lettres bleues, habillage gris, emblème bleu | vitrage | photo 2025-04 |
+| NE 206 | 14,5 (16 en vrai : au-delà de 15 m le nom s'écrivait deux fois, T681) | mutuelle | AG2R La Mondiale (remplace Viasanté) | Mutuelle | bandeau blanc, lettres bleues, habillage gris, emblème bleu | vitrage | photo 2025-04 |
 | NE 226 | 13 | bureaux partagés | Wojo | bureaux partagés | habillage gris clair, vitrage à cercles bleus | hall | photo 2025-04 |
 | NE 264 | 12 | supérette | Franprix | franc panier | bandeau blanc, lettres orange #e24a1e | rayons, fruits | photo 2025-04 |
 | NE 314 | 13 | hôtel | (marquise de verre, nom non lu) | Hôtel | noir, store sombre, buis en pots | hall | photo 2025-04 |

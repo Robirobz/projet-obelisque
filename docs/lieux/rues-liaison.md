@@ -230,3 +230,9 @@ Les annexes tirées du paquet d'un voisin changé sont refaites à la fusion. Le
 `malesherbes.md`, « T674 ». Immeuble de verre des n° 21-23, soubassement moderne de la banque (immeuble haussmannien au-dessus : les photos le disent) et hôtel Sédille sur leurs propres parcelles (`style.volumes`, `parcelle`), `malesherbes` v7. Leçon pour les autres rues : un immeuble posé devant une façade de l'atlas est traversé par son relief ; il lui faut sa parcelle, et sa géométrie dans le relief des façades (sans portée), pas dans celui des boutiques (200 m). Annexes des voisins à refaire à la fusion.
 
 **T680** : voitures garées posées sur la mauvaise diagonale quand un trottoir descend vers la droite (`garer`), puis la fin du parcours en voiture. **T681** : `malesherbes`, hôtel Sédille (étages presque nus), glaces des nos 21-23, enseigne « MUTUELLE » double, arcades répétées ; puis les annexes de `madeleine` et d'`augustin` refaites. Ensuite la relecture, puis la PR.
+
+## T681
+
+`malesherbes.md`, « T681 ». `malesherbes` v8 : hôtel Sédille aux baies en creux, glaces sombres et hall meublé des n° 21-23, pan coupé de la banque, « Mutuelle » dite une fois, arcades variées (devantures neutres, `maisons_fixes`) ; annexes v4 de `madeleine` et d'`augustin`. Leçons pour les autres rues : un mur percé prend l'ombre cuite face par face (le bas peut passer à l'ombre) ; le dessin 0 de l'atlas est celui des arcades, `maisons_fixes` le change front par front ; une devanture de plus de 15 m dit son nom deux fois ; `--annexes` récrit le paquet principal du voisin (le comparer, garder le fichier versé si le document est le même).
+
+**T683** : `malesherbes`, angle de la banque (n° à l'angle du boulevard, vers (-192 ; 596)) : murs aveugles au-dessus du soubassement et sur le retour de la rue de côté. **T684** : fusion de `main` (zone `lazare`, `garnier` v7, `opera` v6, `havre` v14, moteur) avec les rues de liaison ; `havre` a été recoupé des deux côtés.

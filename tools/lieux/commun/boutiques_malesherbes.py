@@ -49,6 +49,8 @@ ER.RUE.update({
     'm-partages': E('bureaux partagés', (222, 226, 228), (30, 60, 110), 'baton', 0.17, 0.18), 'm-francpanier': E('franc panier', (244, 242, 236), (226, 74, 30), 'baton', 0.24, 0.16), 'm-hotel': E('HÔTEL', (24, 24, 26), CREME, 'plume', 0.2, 0.5),
     'm-capeline': E('Capeline', (240, 238, 232), (24, 24, 26), 'plume', 0.18, 0.2), 'm-copie': E('COPIE ÉCLAIR', (214, 36, 40), BLANC, 'baton', 0.22, 0.2), 'm-gerance': E('GÉRANCE', (22, 22, 24), BLANC, 'baton', 0.17, 0.4),
     'm-koali': E('KOALI VOYAGES', (132, 138, 132), (236, 238, 240), 'baton', 0.18, 0.3), 'm-agence': E('AGENCE IMMOBILIÈRE', (206, 196, 174), (120, 96, 50), 'plume', 0.17, 0.3), 'm-tabac': E('TABAC', (40, 30, 28), (236, 64, 52), 'baton', 0.22, 0.4),
+    'm-ne-pret': E('PRÊT-À-PORTER', (34, 40, 62), BLANC, 'baton', 0.17, 0.3), 'm-ne-retouches': E('Retouches', (112, 38, 44), CREME, 'plume'), 'm-ne-mode': E('MODE', (236, 232, 224), (26, 26, 28), 'baton', 0.2, 0.6),
+    'm-ne-chemisier': E('Chemisier', (30, 62, 50), OR, 'plume'), 'm-ne-cordonnerie': E('CORDONNERIE', (62, 46, 38), CREME, 'baton', 0.18, 0.3),
     'm-nacre': E('La Nacre Noire', (20, 20, 22), OR, 'plume'), 'm-roddys': E('RODRIGUE PASDELOUP', (226, 220, 206), (26, 26, 28), 'baton', 0.2, 0.3), 'm-cedre': E('Cèdre Royal', (26, 26, 28), BLANC, 'plume'), 'm-comptoir': E('Comptoir du Boulevard', (236, 232, 222), (26, 26, 28), 'plume')})
 
 BO.BOUTIQUES.update({
@@ -76,30 +78,112 @@ BO.BOUTIQUES.update({
     'm-copie': B('envois', 'T', (214, 36, 40), 'm-copie', cadre=(214, 36, 40), bas=0.4), 'm-gerance': B('banque', 'T', (24, 24, 26), 'm-gerance', bas=0.5, fond='f-lames'),
     'm-koali': B('voyages', 'E', (132, 138, 132), 'm-koali', cadre=(170, 176, 170), bas=0.5),
     'm-agence': B('banque', 'T', (50, 44, 40), 'm-agence', pierre=True, cadre=(60, 50, 44), bas=0.6, fond='f-blanc'), 'm-tabac': B('cafe', 'T', (40, 30, 28), 'm-tabac', cadre=(170, 40, 36)),
+    # T681 : le front nord-est en retrait (y 10 à 94) alignait des arcades toutes pareilles ; le relevé y dit des boutiques de vêtements, sans nom lisible : métiers en toutes lettres
+    'm-ne-pret': B('mode', 'E', (34, 40, 62), 'm-ne-pret', 2, store=(34, 40, 62), cadre=(70, 80, 120)), 'm-ne-retouches': B('homme', 'T', (112, 38, 44), 'm-ne-retouches', cadre=OR, bas=0.5),
+    'm-ne-mode': B('mode', 'E', (236, 232, 224), 'm-ne-mode', 4, pierre=True, cadre=(40, 40, 42), bas=0.2, fond='f-blanc'), 'm-ne-chemisier': B('homme', 'E', (30, 62, 50), 'm-ne-chemisier', 1, store=(30, 62, 50), cadre=OR),
+    'm-ne-cordonnerie': B('chaussures', 'T', (62, 46, 38), 'm-ne-cordonnerie', cadre=(150, 110, 76), bas=0.5),
     'm-nacre': B('brasserie', 'P', (20, 20, 20), 'm-nacre', store=(20, 20, 22), cadre=OR, terrasse=(0.75, 2.05)), 'm-roddys': B('chaussures', 'E', (226, 220, 206), 'm-roddys', 1, pierre=True, cadre=(30, 30, 32), bas=0.4, fond='f-sable'),
     'm-cedre': B('tables', 'T', (22, 22, 24), 'm-cedre', store=(26, 26, 28), cadre=(47, 91, 58), pieces=('table2',)), 'm-comptoir': B('cafe', 'E', (40, 36, 34), 'm-comptoir', store=(236, 232, 222), cadre=(58, 42, 34), terrasse=(0.75,))})
 
 H_SEDILLE = (5.0, 8.4, 12.0, 14.6)                                                 # planchers et corniche de l'hôtel, lus sur la photo d'avril 2025 (à 0,5 m près)
+GLACE_S, VOILAGE, HUISSERIE = (62, 72, 80), (202, 204, 190), (226, 222, 212)
+
+
+def _mur(F, L, bandes, T, W=0.0):
+    """Un mur percé : `bandes` [(z0, z1, teinte)] de bas en haut, `T` les baies [(s0, s1, z0, z1)] ; chaque bande est coupée aux bords des baies qu'elle croise."""
+    for za, zb, c in bandes:
+        Z = sorted({za, zb, *(z for _, _, u, v in T for z in (u, v) if za < z < zb)})
+        for z0, z1 in zip(Z, Z[1:]):
+            zm = (z0 + z1) / 2; bords = [0.0] + [x for a, b, u, v in sorted(T) if u < zm < v for x in (a, b)] + [L]
+            for a, b in zip(bords[::2], bords[1::2]):
+                if b - a > 0.01 and z1 - z0 > 0.004: F.pan(a, b, z0, z1, W, c)
+
+
+def _baie(F, a, b, z0, z1, r, mur, glace=GLACE_S, W=0.0, voilage=0.0, croisee=0.0):
+    """Une baie en creux de `r` m : glace en deux tons (le bas sombre, le haut au ciel), tableaux, voussure, appui ; `voilage` : part de la hauteur tendue de voilages clairs ;
+    `croisee` : hauteur relative de la traverse d'une croisée à montant central (0 : aucune)."""
+    zm = z0 + (z1 - z0) * 0.55; F.pan(a, b, z0, zm, W - r, glace, 0.78); F.pan(a, b, zm, z1, W - r, tuple(int(v * 0.6 + s * 0.4) for v, s in zip(glace, (150, 176, 198))), 1.1)
+    F.joue(a, W - r, W, z0, z1, mur, 1, 0.74); F.joue(b, W - r, W, z0, z1, mur, -1, 0.86); F.plat(a, b, W - r, W, z1, mur, False, 0.56); F.plat(a, b, W - r, W, z0, mur, True, 1.04)
+    if voilage:
+        for u, v in ((a + 0.07, (a + b) / 2 - 0.1), ((a + b) / 2 + 0.1, b - 0.07)): F.pan(u, v, z0 + 0.06, z0 + (z1 - z0) * voilage, W - r + 0.008, VOILAGE, 0.92)
+    if croisee:
+        zt = z0 + (z1 - z0) * croisee; F.pan((a + b) / 2 - 0.035, (a + b) / 2 + 0.035, z0, zt, W - r + 0.02, HUISSERIE); F.pan(a, b, zt - 0.035, zt + 0.035, W - r + 0.02, HUISSERIE)
+        for u, v in ((a, a + 0.05), (b - 0.05, b)): F.pan(u, v, z0, z1, W - r + 0.02, HUISSERIE)
+        F.pan(a, b, z0, z0 + 0.07, W - r + 0.02, HUISSERIE); F.pan(a, b, z1 - 0.05, z1, W - r + 0.02, HUISSERIE)
+
+
+def _appui_fer(F, a, b, z, W=0.0, d=0.17, h=0.88):
+    """Garde-corps de fer d'une croisée : dalle de pierre mince, deux lisses, barreaux."""
+    F.bloc(a - 0.1, b + 0.1, W, W + d + 0.04, z - 0.1, z, teinte(BLOND, 1.07), 'fgdhb'); n = max(5, round((b - a) / 0.15))
+    for u, v in ((z + 0.05, z + 0.09), (z + h - 0.04, z + h)): F.pan(a - 0.04, b + 0.04, u, v, W + d, FONTE)
+    for i in range(n + 1): s = a + (b - a) * i / n; F.pan(s - 0.013, s + 0.013, z + 0.09, z + h - 0.04, W + d - 0.004, FONTE)
+    for s, g in ((a - 0.04, -1), (b + 0.04, 1)): F.joue(s, W, W + d, z + h - 0.04, z + h, FONTE, g)
+
+
+def _chambranle(F, a, b, z0, z1, c, W=0.0, e=0.16, d=0.09):
+    """Encadrement d'une baie, en relief de `d` : deux montants et un linteau à crossettes."""
+    F.bloc(a - e, a, W, W + d, z0, z1, c, 'fg'); F.bloc(b, b + e, W, W + d, z0, z1, c, 'fd'); F.bloc(a - e - 0.06, b + e + 0.06, W, W + d + 0.02, z1, z1 + e, c, 'fgdhb')
 
 
 def sedille(F, s0, s1, H, pierre):
-    """Hôtel Sédille (n° 28, monument historique) : quatre niveaux de pierre blonde à bossages, porte de chêne au milieu sous un encadrement sculpté, baies à
-    grilles, long balcon à consoles sous des croisées à frontons, attique bas. T674 : dessiné sur sa propre parcelle (`v_sedille`), sans immeuble derrière lui."""
-    m, L = (s0 + s1) / 2, s1 - s0; z1, z2, z3, zc = H_SEDILLE; ombre, clair, vitre = teinte(BLOND, 0.62), teinte(BLOND, 1.07), (104, 116, 124)
-    F.pan(s0, s1, 0.0, zc, 0.05, BLOND); F.pan(s0, s1, 0.0, 0.55, 0.08, teinte(BLOND, 0.9)); [F.pan(s0, s1, z, z + 0.07, 0.056, ombre) for z in [0.55 + 0.48 * k for k in range(1, 17)] if z < z2 - 0.3]
-    for z, d, h in ((z1 - 0.2, 0.16, 0.2), (z2 - 0.24, 0.72, 0.2), (z3 - 0.18, 0.14, 0.18), (zc - 0.3, 0.42, 0.3)): F.bloc(s0, s1, 0.05, d, z, z + h, clair, 'fhb')
-    F.bloc(m - 1.45, m + 1.45, 0.05, 0.24, 0.0, 3.7, clair, 'fgd'); F.bloc(m - 1.75, m + 1.75, 0.05, 0.4, 3.7, 3.98, clair, 'fgdhb'); F.pan(m - 1.0, m + 1.0, 0.0, 3.3, 0.25, CHENE)
-    for g in (-1, 1): [F.pan(m + g * 0.5 - 0.36, m + g * 0.5 + 0.36, a, b, 0.26, teinte(CHENE, k)) for a, b, k in ((0.25, 1.0, 0.82), (1.15, 2.2, 1.14), (2.35, 3.15, 0.5))]
-    F.pan(m - 0.02, m + 0.02, 0.0, 3.3, 0.262, teinte(CHENE, 0.5)); n = max(2, round((L / 2 - 2.6) / 3.2)); pas = (L / 2 - 2.2) / n; X = [m + g * (2.2 + pas * (k + 0.5)) for g in (-1, 1) for k in range(n)]
-    for x in X:
-        F.pan(x - 0.6, x + 0.6, 1.25, 3.1, 0.058, vitre); [F.pan(x + u - 0.03, x + u + 0.03, 1.25, 3.1, 0.07, FONTE) for u in (-0.4, -0.2, 0.0, 0.2, 0.4)]; [F.pan(x - 0.6, x + 0.6, z, z + 0.06, 0.07, FONTE) for z in (1.6, 2.2, 2.8)]; F.bloc(x - 0.78, x + 0.78, 0.05, 0.13, 3.1, 3.3, clair, 'fgdhb'); F.bloc(x - 0.74, x + 0.74, 0.05, 0.16, 1.1, 1.25, clair, 'fgdh')
-        F.pan(x - 0.62, x + 0.62, z1 + 0.9, z1 + 2.9, 0.058, vitre); [F.pan(x - 0.62, x + 0.62, z, z + 0.05, 0.075, FONTE) for z in (z1 + 0.95, z1 + 1.3)]; F.bloc(x - 0.8, x + 0.8, 0.05, 0.14, z1 + 2.9, z1 + 3.05, clair, 'fb')
-        F.pan(x - 0.66, x + 0.66, z2, z2 + 2.5, 0.058, vitre); F.bloc(x - 0.9, x + 0.9, 0.05, 0.2, z2 + 2.55, z2 + 2.7, clair, 'fhb'); F.E.rel([F.q(x - 0.9, 0.12, z2 + 2.7), F.q(x + 0.9, 0.12, z2 + 2.7), F.q(x, 0.12, z2 + 3.15)], (*F.n, 0), clair, 1.0)
-        F.pan(x - 0.5, x + 0.5, z3 + 0.7, z3 + 1.9, 0.058, vitre); [F.bloc(x + g * 0.95 - 0.12, x + g * 0.95 + 0.12, 0.05, 0.62, z2 - 0.7, z2 - 0.24, clair, 'fgd') for g in (-1, 1)]
-    for a, b in zip(sorted(X), sorted(X)[1:]):
-        if b - a < pas + 0.1: c = (a + b) / 2; F.bloc(c - 0.3, c + 0.3, 0.05, 0.13, z1 + 1.5, z1 + 2.5, clair, 'fgdhb')
-    k = max(8, round(L / 0.22)); [F.pan(s0 + L * (i + 0.5) / k - 0.014, s0 + L * (i + 0.5) / k + 0.014, z2, z2 + 0.95, 0.7, FONTE) for i in range(k)]; [F.pan(s0, s1, z, z + 0.05, 0.705, FONTE) for z in (z2 + 0.08, z2 + 0.92)]
-
+    """Hôtel Sédille (n° 28, monument historique), d'après la photo d'avril 2025 : cinq travées. Soubassement et premier étage à refends, porte de chêne à impostes grillées entre
+    deux pilastres sous un entablement, quatre baies à grilles ; au premier, croisées à appuis de fer et deux cartouches ; au deuxième, long balcon de fer sur quatre consoles devant
+    les trois travées du milieu, portes-fenêtres à frontons ; attique bas à tables, corniche à modillons. T681 : baies en creux de 0,3 à 0,45 m, encadrements en relief (le mur de T674
+    était un seul pan, ses fenêtres des plaques à 8 mm). Sur sa propre parcelle (`v_sedille`), sans immeuble derrière lui."""
+    m, L = (s0 + s1) / 2, s1 - s0; z1, z2, z3, zc = H_SEDILLE; W = 0.0; ombre, clair, joint = teinte(BLOND, 0.62), teinte(BLOND, 1.07), teinte(BLOND, 0.72)
+    p = L / 5.3; X = [m + (i - 2) * p for i in range(5)]; C = [m + (i - 1.5) * p for i in range(4)]; hw = 0.64; q = F.q
+    R = [(x - hw, x + hw, 1.35, 3.4) for x in X if abs(x - m) > 1]; E1 = [(x - hw, x + hw, z1 + 0.55, z1 + 2.8) for x in X]; E2 = [(x - 0.68, x + 0.68, z2 + 0.05, z2 + 2.6) for x in X]; E3 = [(x - 0.52, x + 0.52, z3 + 0.5, z3 + 1.65) for x in X]
+    porte = (m - 1.25, m + 1.25, 0.0, 3.9); assises = []; z = 0.75; i = 0
+    while z < z2 - 0.25: h = min(0.5, z2 - 0.2 - z); assises += [(z, z + 0.045, joint), (z + 0.045, z + h, teinte(BLOND, 1.0 if i % 2 else 0.965))]; z += h; i += 1
+    _mur(F, L, [(0.0, 0.75, teinte(BLOND, 0.88)), *assises, (z2 - 0.2, z3, teinte(BLOND, 1.02)), (z3, zc, teinte(BLOND, 0.98))], [porte, *R, *E1, *E2, *E3], W)
+    # --- soubassement : socle saillant à soupiraux, porte, baies à grilles
+    for a, b in ((0.0, m - 1.75), (m + 1.75, L)): F.bloc(a, b, W, W + 0.08, 0.0, 0.75, teinte(BLOND, 0.9), 'fh')
+    a, b, _, zp = porte; F.pan(a, b, 0.0, zp, W - 0.45, teinte(CHENE, 0.9)); F.joue(a, W - 0.45, W, 0.0, zp, clair, 1, 0.7); F.joue(b, W - 0.45, W, 0.0, zp, clair, -1, 0.82); F.plat(a, b, W - 0.45, W, zp, clair, False, 0.55)
+    F.pan(m - 0.025, m + 0.025, 0.0, zp, W - 0.43, teinte(CHENE, 0.45)); F.pan(a, b, 3.5, 3.62, W - 0.42, teinte(CHENE, 0.7))
+    for g in (-1, 1):
+        c = m + g * 0.63; [F.pan(c - 0.47, c + 0.47, u, v, W - 0.44, teinte(CHENE, k)) for u, v, k in ((0.22, 1.05, 0.74), (1.18, 1.9, 1.12))]; F.pan(c - 0.47, c + 0.47, 2.05, 3.4, W - 0.44, (40, 46, 50))
+        [F.pan(c + u - 0.014, c + u + 0.014, 2.05, 3.4, W - 0.43, FONTE) for u in (-0.3, -0.1, 0.1, 0.3)]; [F.pan(c - 0.47, c + 0.47, u, u + 0.028, W - 0.43, FONTE) for u in (2.4, 2.85, 3.2)]
+        F.pan(m + g * 0.09 - 0.03, m + g * 0.09 + 0.03, 1.5, 1.72, W - 0.425, (196, 170, 96))
+        e = m + g * 1.5; F.bloc(e - 0.25, e + 0.25, W, W + 0.16, 0.0, zp, clair, 'fgd'); F.bloc(e - 0.29, e + 0.29, W, W + 0.22, 0.0, 0.55, clair, 'fgdh'); F.bloc(e - 0.29, e + 0.29, W, W + 0.22, zp - 0.3, zp, clair, 'fgdb')
+        l = m + g * 2.1; F.bloc(l - 0.09, l + 0.09, W + 0.02, W + 0.2, 2.85, 3.25, FONTE, 'fgdhb'); F.pan(l - 0.06, l + 0.06, 2.92, 3.18, W + 0.204, (250, 232, 176), 1.2)
+    F.bloc(m - 1.85, m + 1.85, W, W + 0.24, zp, zp + 0.42, clair, 'fgdb'); F.bloc(m - 2.05, m + 2.05, W, W + 0.5, zp + 0.42, zp + 0.6, clair, 'fgdhb'); F.bloc(m - 0.26, m + 0.26, W + 0.24, W + 0.36, zp - 0.12, zp + 0.42, teinte(BLOND, 1.12), 'fgdhb')
+    F.bloc(m - 1.4, m + 1.4, W, W + 0.3, 0.0, 0.1, (176, 170, 158), 'fgdh')
+    for a, b, u, v in R:
+        x = (a + b) / 2; _baie(F, a, b, u, v, 0.36, clair, (50, 54, 56)); _chambranle(F, a, b, u, v, clair); F.bloc(x - 0.13, x + 0.13, W + 0.11, W + 0.17, v - 0.04, v + 0.2, clair, 'fgdhb'); F.bloc(a - 0.22, b + 0.22, W, W + 0.17, u - 0.15, u, clair, 'fgdhb')
+        [F.pan(x + k * (b - a) / 6 - 0.016, x + k * (b - a) / 6 + 0.016, u, v, W - 0.12, FONTE) for k in (-2, -1, 0, 1, 2)]; [F.pan(a, b, t, t + 0.035, W - 0.115, FONTE) for t in (u + 0.3, (u + v) / 2, v - 0.33)]
+        [F.pan(x + k - 0.17, x + k + 0.17, 0.2, 0.46, W + 0.084, (22, 22, 24)) for k in (-0.3, 0.3)]
+    # --- premier étage : bandeau, croisées à appuis de fer, cartouches sous les deux consoles du milieu
+    F.bloc(0.0, L, W, W + 0.16, z1 - 0.26, z1, clair, 'fhb')
+    for a, b, u, v in E1:
+        _baie(F, a, b, u, v, 0.33, clair, voilage=0.7, croisee=0.74); _chambranle(F, a, b, u, v, clair); F.bloc(a - 0.3, b + 0.3, W, W + 0.2, v + 0.18, v + 0.28, clair, 'fgdhb'); _appui_fer(F, a, b, u)
+    for c in C[1:3]:
+        F.bloc(c - 0.24, c + 0.24, W, W + 0.1, z1 + 1.55, z1 + 2.2, clair, 'fgdh'); F.rel([q(c - 0.24, W + 0.1, z1 + 1.55), q(c + 0.24, W + 0.1, z1 + 1.55), q(c, W + 0.1, z1 + 1.15)], (*F.n, 0), clair)
+        F.pan(c - 0.13, c + 0.13, z1 + 1.62, z1 + 2.08, W + 0.104, teinte(BLOND, 0.86))
+    # --- deuxième étage : balcon sur consoles, portes-fenêtres à frontons
+    b0, b1, zb = C[0] - 0.42, C[3] + 0.42, z2 - 0.2
+    for c in C: [F.bloc(c - e, c + e, W, W + d, u, v, clair, 'fgdb') for e, d, u, v in ((0.17, 0.74, zb - 0.34, zb), (0.14, 0.44, zb - 0.68, zb - 0.34), (0.11, 0.2, zb - 1.0, zb - 0.68))]
+    F.bloc(b0, b1, W, W + 0.86, zb, z2, clair, 'fgdhb'); F.bloc(0.0, b0, W, W + 0.14, zb, z2, clair, 'fhb'); F.bloc(b1, L, W, W + 0.14, zb, z2, clair, 'fhb'); n = round((b1 - b0) / 0.15)
+    for u, v in ((z2 + 0.05, z2 + 0.1), (z2 + 0.26, z2 + 0.29), (z2 + 0.96, z2 + 1.02)): F.pan(b0, b1, u, v, W + 0.8, FONTE); [F.joue(s, W, W + 0.8, u, v, FONTE, g) for s, g in ((b0, -1), (b1, 1))]
+    for i in range(n + 1): s = b0 + (b1 - b0) * i / n; e = 0.03 if i % 8 == 0 else 0.013; F.pan(s - e, s + e, z2 + 0.1, z2 + 0.96, W + 0.796, FONTE)
+    for s, g in ((b0, -1), (b1, 1)): [F.joue(s, W + 0.16 * k - 0.014, W + 0.16 * k + 0.014, z2 + 0.1, z2 + 0.96, FONTE, g) for k in range(1, 5)]
+    for i, (a, b, u, v) in enumerate(E2):
+        x = (a + b) / 2; _baie(F, a, b, u, v, 0.36, clair, voilage=0.62, croisee=0.78); _chambranle(F, a, b, u, v, clair); F.bloc(a - 0.24, b + 0.24, W, W + 0.1, v + 0.16, v + 0.36, clair, 'fgd')
+        F.bloc(a - 0.34, b + 0.34, W, W + 0.26, v + 0.36, v + 0.46, clair, 'fgdhb'); zf, za = v + 0.46, v + 0.86; e = b - a + 0.68
+        F.rel([q(x - e / 2, W + 0.2, zf), q(x + e / 2, W + 0.2, zf), q(x, W + 0.2, za)], (*F.n, 0), clair); F.rel([q(x - e / 2 + 0.3, W + 0.204, zf + 0.06), q(x + e / 2 - 0.3, W + 0.204, zf + 0.06), q(x, W + 0.204, za - 0.12)], (*F.n, 0), teinte(BLOND, 0.9))
+        for g in (-1, 1): F.rel([q(x + g * e / 2, W, zf), q(x + g * e / 2, W + 0.26, zf), q(x, W + 0.26, za + 0.04), q(x, W, za + 0.04)], (F.t[0] * g * 0.45, F.t[1] * g * 0.45, 0.89), clair)
+        if i in (0, 4): _appui_fer(F, a, b, u)
+    # --- attique : bandeau, petites baies, tables entre elles ; chaînes d'angle harpées des deux étages lisses
+    F.bloc(0.0, L, W, W + 0.14, z3 - 0.15, z3, clair, 'fhb')
+    for a, b, u, v in E3: _baie(F, a, b, u, v, 0.3, clair, (54, 64, 72)); _chambranle(F, a, b, u, v, clair, e=0.13, d=0.07); F.bloc(a - 0.18, b + 0.18, W, W + 0.12, u - 0.1, u, clair, 'fgdhb')
+    for c in C: F.bloc(c - 0.62, c + 0.62, W, W + 0.04, z3 + 0.42, z3 + 1.72, teinte(BLOND, 1.05), 'fgdhb')
+    k = 0; z = z2 + 0.05
+    while z < zc - 1.0:
+        w = 0.78 if k % 2 else 0.5
+        if not z3 - 0.6 < z < z3: F.bloc(0.0, w, W, W + 0.04, z + 0.03, z + 0.44, clair, 'fd'); F.bloc(L - w, L, W, W + 0.04, z + 0.03, z + 0.44, clair, 'fg')
+        z += 0.47; k += 1
+    # --- corniche à modillons
+    F.bloc(0.0, L, W, W + 0.16, zc - 0.62, zc - 0.44, clair, 'fhb'); n = round(L / 0.62); F.bloc(0.0, L, W, W + 0.62, zc - 0.24, zc, clair, 'fgdhb')
+    for i in range(n): s = L * (i + 0.5) / n; F.bloc(s - 0.1, s + 0.1, W, W + 0.46, zc - 0.44, zc - 0.24, clair, 'fgdb')
 
 
 def construire(nom, fiche):
@@ -144,7 +228,8 @@ def place(B, mailles, textures, mats, r):
 
 BLANC_M, ZINC_M, FER_GRIS, ROUX = (234, 234, 228), (128, 136, 144), (112, 116, 120), (134, 66, 46)
 # glaces de l'immeuble de verre (photo 2025-04) : ciel reflété, sombre, store vert, clair, store gris rosé, vert sombre
-VERRES = ((132, 166, 176), (92, 122, 132), (104, 150, 132), (156, 186, 192), (168, 164, 166), (84, 128, 118))
+# T681 : verre sombre (les teintes de T674, à plat, étaient d'un cyan trop vif) ; s'y mêle ce qu'il reflète : le front d'en face en bas de l'immeuble, le ciel en haut
+VERRES = ((70, 92, 104), (52, 70, 82), (62, 88, 84), (88, 108, 118), (106, 100, 104), (50, 76, 72)); EN_FACE, CIEL_V = (98, 92, 82), (134, 166, 194)
 
 
 def _cote(P, y, garde):
@@ -211,6 +296,7 @@ class Malesherbes(C.Croisee):
         for s, g in ((e, 1), (L - e, -1)): D.joue(s, fond, -0.3, 0.02, zt, (128, 120, 108), g, 0.8, True)
         D.bloc(L / 2 - 1.7, L / 2 + 1.7, fond + 0.6, fond + 1.2, 0.02, 1.1, (120, 84, 60), 'fgdh', 1.0, True); F.pan(e, L - e, 0.0, 0.12, -0.28, FER_GRIS); F.bloc(e, L - e, -0.3, -0.22, 3.7, 3.8, FER_GRIS, 'fhb')
         for k in range(nb + 1): s = min(L - e - 0.05, max(e + 0.05, e + wb * k)); F.bloc(s - 0.05, s + 0.05, -0.3, -0.22, 0.0, zt, FER_GRIS, 'fgd')
+        self._hall(D, e, L - e, fond, zt)
         for k in range(nb):
             D.verre(e + wb * k, e + wb * (k + 1), 0.12, zt, -0.3, False); sc = e + wb * (k + 0.5)
             if k % 2:                                                              # une porte à deux vantaux de bois roux
@@ -219,15 +305,33 @@ class Malesherbes(C.Croisee):
                 for x in (sc - 0.16, sc + 0.1): D.pan(x, x + 0.06, 0.95, 1.6, -0.19, (190, 180, 150))
         # les rangs de glaces
         for k in range(m):
-            z0 = r + hr * k; z1 = z0 + 0.26; zm = z1 + (hr - 0.26) * 0.55; F.bloc(e, L - e, 0.0, 0.14, z0, z1, BLANC_M, 'fhb')
+            z0 = r + hr * k; z1 = z0 + 0.26; hb = (hr - 0.26) / 4; F.bloc(e, L - e, 0.0, 0.14, z0, z1, BLANC_M, 'fhb')
             for i in range(n):
-                s = e + w * i; t = VERRES[(i * 7 + k * 5 + (i * k) % 3) % len(VERRES)]; F.pan(s, s + w, z1, zm, 0.0, t, 0.82); F.pan(s, s + w, zm, z0 + hr, 0.0, t, 1.06)
+                s = e + w * i; t = VERRES[(i * 7 + k * 5 + (i * k) % 3) % len(VERRES)]
+                for j in range(4):                                                 # quatre bandes par glace : le reflet monte du front d'en face au ciel, chaque glace plus claire vers le haut
+                    f = min(1.0, max(0.0, ((k + (j + 0.5) / 4) / m - 0.25) / 0.5)); f = f * f * (3 - 2 * f); F.pan(s, s + w, z1 + hb * j, z1 + hb * (j + 1), 0.0, tuple(int(0.5 * a + 0.5 * (u + (v - u) * f)) for a, u, v in zip(t, EN_FACE, CIEL_V)), 0.84 + 0.08 * j)
                 if i: F.bloc(s - 0.05, s + 0.05, 0.0, 0.1, z1, z0 + hr, BLANC_M, 'fgd')
                 if (i + 2 * k) % 3: u = s + w * (0.36 if (i + k) % 2 else 0.64); F.pan(u - 0.025, u + 0.025, z1, z0 + hr, 0.012, BLANC_M)
         # le haut : nez blanc, garde-corps de verre, étage en retrait
         F.bloc(e, L - e, 0.0, 0.16, H, H + 0.28, BLANC_M, 'fhb'); F.pan(e, L - e, H + 0.28, H + 1.25, -0.08, (188, 208, 214)); F.pan(e, L - e, H + 1.25, H + 1.3, -0.07, (70, 74, 78))
         F.pan(e, L - e, H, H + 2.5, -2.6, (86, 112, 122)); F.bloc(e, L - e, -2.6, -2.3, H + 2.5, H + 2.95, (120, 156, 180), 'fb')
         for s, g in ((e, 1), (L - e, -1)): F.joue(s, -9.0, -2.6, H, H + 2.95, BLANC_M, g)
+        F.plat(e, L - e, -2.6, 0.0, H + 0.28, (170, 168, 160)); F.plat(e, L - e, -9.0, -2.3, H + 2.95, (150, 152, 152)); [F.bloc(u, u + 1.6, -7.0, -5.2, H + 2.95, H + 3.9, (176, 178, 176), 'fgdh') for u in (e + 1.5, L - e - 4.2)]      # T681 : terrasse, toit et ses caissons, pour la vue d'en haut
+
+    def _hall(self, D, s0, s1, fond, zt):
+        """T681 : le hall meublé (il n'avait qu'un fond gris et une banque d'accueil) : mur de lattes de bois derrière la banque, son plateau clair et ses écrans, deux ascenseurs,
+        un tableau, un canapé et sa table basse, deux plantes, des suspensions, les portes de la galerie haute. Dans le relief des boutiques : s'efface à 200 m avec lui."""
+        m = (s0 + s1) / 2; bois, acier, lampe = (128, 92, 60), (156, 160, 164), (255, 240, 204)
+        D.pan(m - 2.7, m + 2.7, 0.02, 2.9, fond + 0.03, bois, 1.0, True); [D.pan(m - 2.7 + 0.45 * k, m - 2.62 + 0.45 * k, 0.02, 2.9, fond + 0.04, teinte(bois, 0.62), 1.0, True) for k in range(13)]
+        D.bloc(m - 1.8, m + 1.8, fond + 0.55, fond + 1.26, 1.1, 1.16, (228, 224, 214), 'fgdh', 1.0, True); [D.bloc(m + g * 0.8 - 0.22, m + g * 0.8 + 0.22, fond + 0.8, fond + 0.86, 1.16, 1.5, (30, 32, 36), 'fgdh', 1.0, True) for g in (-1, 1)]
+        for a in (s0 + 0.7, s0 + 1.95):                                             # ascenseurs : deux vantaux d'acier, voyant au-dessus
+            D.pan(a, a + 1.0, 0.02, 2.3, fond + 0.02, acier, 1.0, True); D.pan(a + 0.49, a + 0.51, 0.02, 2.3, fond + 0.03, teinte(acier, 0.5), 1.0, True); D.pan(a - 0.08, a + 1.08, 2.3, 2.42, fond + 0.02, teinte(acier, 0.6), 1.0, True); D.pan(a + 0.42, a + 0.58, 2.5, 2.6, fond + 0.02, (250, 150, 60), 1.4, True)
+        a = s1 - 3.5; D.pan(a, a + 2.6, 0.85, 2.55, fond + 0.02, (34, 58, 108), 1.0, True); D.pan(a + 0.3, a + 1.3, 1.2, 2.2, fond + 0.03, (200, 66, 46), 1.0, True); D.pan(a + 1.5, a + 2.3, 1.05, 1.75, fond + 0.03, (228, 186, 72), 1.0, True)
+        D.bloc(a - 0.1, a + 2.3, fond + 0.9, fond + 1.65, 0.02, 0.44, (60, 72, 86), 'fgdh', 1.0, True); D.bloc(a - 0.1, a + 2.3, fond + 0.75, fond + 0.9, 0.02, 0.84, (50, 62, 76), 'fgdh', 1.0, True); D.bloc(a + 0.5, a + 1.7, fond + 2.0, fond + 2.5, 0.02, 0.36, (196, 176, 140), 'fgdh', 1.0, True)
+        for c in (s0 + 0.45, s1 - 0.45):                                            # plantes en pot contre les joues
+            D.bloc(c - 0.24, c + 0.24, -1.5, -1.02, 0.02, 0.55, (64, 60, 56), 'fgdh', 1.0, True); D.bloc(c - 0.36, c + 0.36, -1.62, -0.9, 0.55, 1.35, (48, 92, 56), 'fgdh', 1.0, True); D.bloc(c - 0.25, c + 0.25, -1.5, -1.0, 1.35, 1.95, (64, 112, 66), 'fgdh', 1.0, True)
+        for k in range(5): c = s0 + (s1 - s0) * (k + 0.5) / 5; D.bloc(c - 0.16, c + 0.16, -1.9, -1.58, 4.15, 4.3, lampe, 'fgdb', 1.5, True); D.pan(c - 0.012, c + 0.012, 4.3, zt, -1.74, (60, 60, 62), 1.0, True)
+        D.pan(s0, s1, 4.02, 4.08, fond + 0.14, (62, 62, 66), 1.0, True); [D.pan(s0 + 1.2 + 2.6 * k, s0 + 2.1 + 2.6 * k, 3.15, 5.15, fond + 0.02, (96, 84, 70), 1.0, True) for k in range(int((s1 - s0 - 2.4) / 2.6) + 1)]
 
     def v_banque(self, v):
         """Banque du sud-ouest (photo 2025-06) : un immeuble haussmannien dont le soubassement, haut de deux niveaux, est moderne. Piles lisses de pierre blanche sur un socle à grilles, baies
@@ -248,12 +352,21 @@ class Malesherbes(C.Croisee):
         for x, k in ((p0, 1), (p1, -1)): F.joue(x, -0.25, 0.02, 0.0, 3.7, blanc, k, 0.8)
         for x in (p0 + 0.2, mi + 0.12): [F.pan(x, x + (p1 - p0) / 2 - 0.32, z0, z1, -0.235, teinte(bleu, q)) for z0, z1, q in ((0.3, 1.1, 0.85), (1.3, 2.5, 1.15), (2.7, 3.5, 0.85))]
         F.pan(mi - 0.6, mi + 0.6, 4.3, 5.5, 0.03, noir); F.pan(mi - 0.52, mi + 0.52, 4.38, 5.42, 0.035, vitre, 1.1)
+        if 'pan' in v:                                                             # T681 : le pan coupé (`pan` [x0, y0, x1, y1], la rue à droite) était resté en pierre à refends : le même soubassement, en applique devant le mur de l'atlas
+            G = Pan(self.FA.P, tuple(v['pan'][:2]), tuple(v['pan'][2:])); l = G.L; u, w = 0.8, l - 0.8
+            for s0, s1 in ((0.0, u), (w, l)): G.bloc(s0, s1, 0.0, 0.2, 0.5, zc - 0.35, blanc, 'fgd'); G.bloc(s0, s1, 0.0, 0.25, 0.0, 0.5, socle, 'fgdh')
+            G.bloc(0.0, l, 0.0, 0.24, zc - 0.35, zc, blanc, 'fgdhb'); G.pan(u, w, 0.0, 0.3, 0.1, noir); G.pan(u, w, 0.3, zb, 0.1, vitre, 0.7); G.pan(u, w, zb, zb + 0.3, 0.12, noir); G.pan(u, w, zb + 0.3, 5.05, 0.1, vitre, 0.85); G.pan(u, w, 5.05, zc - 0.35, 0.1, vitre, 1.3)
+            for k in range(4): x = min(w - 0.04, max(u + 0.04, u + (w - u) * k / 3)); G.bloc(x - 0.04, x + 0.04, 0.1, 0.16, 0.3, zc - 0.35, noir, 'fgd')
 
     def v_sedille(self, v):
         """Hôtel Sédille (n° 28) sur sa parcelle : sa façade (`sedille`), un brisis de zinc bas au-dessus de la corniche, et de chaque côté le pignon enduit du voisin, plus haut que lui
         (`voisins` : la corniche de chacun, dans le sens du front), comme sur la photo d'avril 2025."""
         (a, b), c = self._front(v); F = Pan(self.FA.P, a, b); L, zc = F.L, H_SEDILLE[3]; self.masse(c, zc + 2.0); self.murs_sol.append((*a, *b, *F.n)); sedille(F, 0.0, L, None, None)
-        F.rel([F.q(0.0, 0.3, zc), F.q(L, 0.3, zc), F.q(L, -1.7, zc + 2.3), F.q(0.0, -1.7, zc + 2.3)], (F.n[0] * 0.75, F.n[1] * 0.75, 0.66), ZINC_M); F.plat(0.0, L, -9.0, -1.7, zc + 2.3, teinte(ZINC_M, 0.9))
+        F.rel([F.q(0.0, 0.5, zc), F.q(L, 0.5, zc), F.q(L, -1.7, zc + 2.3), F.q(0.0, -1.7, zc + 2.3)], (F.n[0] * 0.75, F.n[1] * 0.75, 0.66), ZINC_M); F.plat(0.0, L, -9.0, -1.7, zc + 2.3, teinte(ZINC_M, 0.9))
+        for i in range(5):                                                         # T681 : cinq lucarnes de pierre à l'aplomb des travées, coiffées de zinc
+            x = L / 2 + (i - 2) * L / 5.3; F.bloc(x - 0.56, x + 0.56, -1.4, -0.08, zc + 0.3, zc + 1.72, teinte(BLOND, 1.02), 'fgd'); F.bloc(x - 0.68, x + 0.68, -1.5, 0.02, zc + 1.72, zc + 1.84, teinte(ZINC_M, 0.78), 'fgdhb')
+            F.pan(x - 0.36, x + 0.36, zc + 0.66, zc + 1.5, -0.074, (50, 60, 68), 0.8); F.pan(x - 0.36, x + 0.36, zc + 1.22, zc + 1.5, -0.07, (96, 120, 140)); F.pan(x - 0.02, x + 0.02, zc + 0.66, zc + 1.5, -0.066, HUISSERIE)
+        F.bloc(0.25, 1.5, -3.4, -2.5, zc + 1.2, zc + 4.1, (198, 188, 172), 'fgdh'); [F.bloc(0.4 + 0.36 * k, 0.62 + 0.36 * k, -3.1, -2.8, zc + 4.1, zc + 4.5, (168, 104, 78), 'fgdh') for k in range(3)]
         for s, g, z in ((0.03, 1, v['voisins'][0]), (L - 0.03, -1, v['voisins'][1])): F.joue(s, -12.0, 0.0, zc - 0.5, z, (226, 220, 206), g)
 
     def fermer_rue(self, u, w):
