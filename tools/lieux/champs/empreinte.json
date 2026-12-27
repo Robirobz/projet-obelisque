@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 8,
+  "version": 9,
   "constructeur": "champs",
   "releve": {
    "bbox": [
@@ -29,7 +29,7 @@
    ],
    "allege": 1,
    "bancs_copies": [
-    100,
+    85,
     2
    ],
    "pages_utiles": [
@@ -52,6 +52,14 @@
     [
      "champs-mobilier2",
      "champs-mobilier3"
+    ],
+    [
+     "champs-mobilier1",
+     "champs-mobilier3"
+    ],
+    [
+     "champs-pierre2",
+     "champs-pierre1"
     ]
    ],
    "main": [
@@ -116,5 +124,5 @@
    ]
   }
  },
- "sha256": "437323e4c8f9ffc5095a7abef6299508c842c9c576c18049b9c5e7e852a6d980"
+ "sha256": "f7a912254dee26312b90e3265537f29e088dbccdc3a9c836dde9af69d4a6634d"
 }

@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 6,
+  "version": 7,
   "constructeur": "rondpoint",
   "releve": {
    "bbox": [
@@ -254,6 +254,10 @@
      -68
     ]
    ],
+   "porte_large": [
+    -40.0,
+    37.0
+   ],
    "raccord_ouest": {
     "nom": "elysees",
     "sol": [
@@ -303,5 +307,5 @@
    }
   }
  },
- "sha256": "86e68bb8663ce1385c99ee0b3a9a7b26d2f9f7559d69007215bd532e5f61023c"
+ "sha256": "55c35f5b2ab9c82cea06d9839af23960fbaf79576362963460af3e996e949d95"
 }

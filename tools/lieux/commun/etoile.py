@@ -10,7 +10,9 @@ import croisee as C
 import facades as FC
 import hittorff as HI
 import zones_royale_platanes as PL
+from copies import modele
 from repere import Repere, bandes, dedans
+from sol_jardin import GRAIN_SABLE
 from zones_outils import VERS_SOLEIL
 
 BRONZE, FEU, DALLE = (70, 66, 56), (255, 150, 50), (86, 82, 80)
@@ -22,6 +24,14 @@ PELOUSE, GRAVIER, FER_NOIR, BAHUT, BORNE, BORNE_HAUT = (88, 102, 62), (194, 184,
 # rectangles des touffes où aucun pixel n'est troué (x0, y0, x1, y1 en pixels) : trois pour la face, pris tour à tour (une demi-plage
 # de 3,5 m chacun, soit 20 à 25 pixels par mètre), un pour le dessus.
 HAIE, HAIE_FACE, HAIE_DESSUS = (0.5, 0.66, 0.56), ((99, 120, 187, 148), (300, 64, 370, 88), (48, 153, 123, 181)), (59, 184, 186, 192)
+# T683, la ceinture d'arbres (docs/details-etoile-photos.md §3). Le relevé de la Ville a 498 arbres, en rangs autour de l'anneau (85, 94 et
+# 103 m de l'Arc) et le long des avenues ; 82 étaient plantés, un sur cinq. La chaussée du plan est plus large que la vraie : le rang de
+# 85 m y tombe (53 arbres), il n'est pas planté. `CEINTURE` : jusqu'à ce rayon, tous ceux qui sont sur le trottoir (les rangs de 94 et de
+# 103 m) ; au-delà, un sur `RESTE`. `STABILISE` : la bande de sol stabilisé sous ces rangs (rayons), sa teinte sur les dalles.
+CEINTURE, RESTE, STABILISE, SABLE = 105.5, 5, (83.2, 106.5), (1.03, 0.975, 0.89)
+# T683 : les barreaux des grilles en copies, par panneaux de `PANNEAU` barreaux, montrés à moins de `VUE_BARREAUX` mètres (2,6 cm de large :
+# moins d'un demi-pixel au-delà) ; le pas du mobilier le long des bordures, par pièce (son pas dans `Brouillon.meubler_rue`), 3 sinon
+PANNEAU, VUE_BARREAUX, H_GRILLE, PAS_MOBILIER = 7, 45, 1.8, {26.0: 1.5, 19.0: 0.75}
 PAS_GRILLE = 0.36                                          # un barreau tous les 36 cm, tous tournés vers la place
 PRES = 15.0                                                # une baie de front se perce si le joueur passe à moins de tant de mètres
 # tours du fond de l'axe ouest, sans modèle réel : [écart à l'axe, distance après le fond, largeur, profondeur, hauteur]
@@ -35,11 +45,12 @@ def construire(nom, fiche):
 
 class Etoile(C.Croisee):
     p_grille = A.Augustin.p_grille
+    PAS_BARRIERE = 3.8                                         # T683 : un poteau de barrière de ville tous les 3,8 m (1,9 m : 6 000 triangles au bord de l'aire)
 
     def __init__(self, nom, fiche, d):
         """T620 : le plan refait pour un boulevard bâti (`Brouillon`) oublie les immeubles dessinés à part (`volumes`) : ils lui sont redits.
         Les quatre pelouses du relevé débordaient de 8 m devant les grilles, floues, sur le sol où l'on marche : ôtées, `v_marechal` pose la sienne."""
-        super().__init__(nom, fiche, d); p = self.p; cx, cy = next((q['x'], q['y']) for q in self.st['pieces'] if q['genre'] == 'arc')
+        super().__init__(nom, fiche, d); self.barreaux = []; p = self.p; cx, cy = next((q['x'], q['y']) for q in self.st['pieces'] if q['genre'] == 'arc')
         p.herbe &= np.hypot(p.X[None, :] - cx, p.Y[:, None] - cy) > 140.0
         p.exclus = {q for q, (c, _) in enumerate(p.immeubles) if any(dedans(c, *v) for g in self.st.get('volumes', []) for v in g['dans'])}; self.rangs = p.rangees()
 
@@ -58,6 +69,29 @@ class Etoile(C.Croisee):
             if av: self.fuites.append((av, b[:2], b[2:4], (cx, cy)))
             else: garde.append(b)
         return garde
+
+    def arbres(self):
+        """T683 : la ceinture d'arbres. Les arbres du relevé à leur place et à leur grandeur (`arbres_releve`) : tous jusqu'à `CEINTURE`, les
+        deux rangs qui bordent l'anneau, qui s'ouvrent d'eux-mêmes devant chaque avenue (l'Arc reste dégagé depuis les axes) ; un sur
+        `RESTE` au-delà, pris dans l'ordre des caps. Comme avant, aucun hors du sol libre du plan."""
+        cx, cy = next((q['x'], q['y']) for q in self.st['pieces'] if q['genre'] == 'arc'); V = self.d.setdefault('ville', {}); tous = V.get('arbres', [])
+        r = lambda a: math.hypot(a['p'][0] - cx, a['p'][1] - cy); libres = [a for a in tous if self.ok(*a['p'], 0.5, bord=1.0)]
+        loin = sorted((a for a in libres if r(a) >= CEINTURE), key=lambda a: (round(math.atan2(a['p'][1] - cy, a['p'][0] - cx), 2), r(a)))
+        V['arbres'] = [a for a in libres if r(a) < CEINTURE] + loin[::RESTE]
+        try: self.arbres_releve(-1e9, 1e9, -1e9, 1e9)
+        finally: V['arbres'] = tous
+        # `arbres_releve` ne donne un solide qu'aux troncs du sol jouable du plan ; l'aire déborde ce sol par endroits (bouts d'avenue) : trois
+        # troncs s'y traversaient (`marche-corps`)
+        J = self.p.elargir(self.p.jouable, 1.0)
+        for x, y, _ in self.troncs:
+            if not self.p.lire(J, x, y) and any(C.B.PLN.dans_boite(b, x, y, 0.5) for b in self.aire): self.solide(x, y, 0.3, 0.3, 'zone-arbre', 3.0)
+
+    def peindre_sol(self):
+        """T683 : sous les rangs de la ceinture, hors chaussée, le sol est stabilisé : grain de sable du jeu (`GRAIN_SABLE`, sans la grille
+        des dalles) et teinte chaude posée en produit, pour garder les ombres déjà cuites."""
+        super().peindre_sol(); Fe, p = self.Fe, self.p; cx, cy = next((q['x'], q['y']) for q in self.st['pieces'] if q['genre'] == 'arc'); r = np.hypot(Fe.x - cx, Fe.y - cy)
+        q = (r > STABILISE[0]) & (r < STABILISE[1]) & ~Fe.lire(p, p.elargir(p.chaussee, 1.2)) & Fe.lire(p, p.jouable) & (Fe.rgb[..., 0] != 128)
+        Fe.masque[q] = (0, 0, GRAIN_SABLE, 0); Fe.rgb[q] *= np.array(SABLE)
 
     def immeubles_pierre(self):
         super().immeubles_pierre(); self.FA.vitrines, self.FA.coin, self.FA.isole, self.FA.nu = [], False, True, None
@@ -112,7 +146,12 @@ class Etoile(C.Croisee):
             for z in (0.36, h - 0.2): bande(z, z + 0.05, FER_NOIR, 0.02)
             n = max(1, round(L / 2.5)); m = max(1, round(L / PAS_GRILLE)); m0 = max(1, round(L / 0.6))
             for k in range(n + 1): x = L * k / n; bande(0.28, h, FER_NOIR, 0.03, x - 0.035, x + 0.035); R.plan([(x - 0.065, s * 0.03, h), (x + 0.065, s * 0.03, h), (x, s * 0.03, h + 0.22)], FER_NOIR, N)
-            for k in range(m): x = L * (k + 0.5) / m; R.plan([(x - 0.013, 0, 0.28), (x + 0.013, 0, 0.28), (x, 0, h + 0.1)], FER_NOIR, N)
+            # T683 : par panneaux entiers, les barreaux sont des copies (le modèle tourne sa face vers -y : posé au bout `b` et retourné si
+            # l'Arc est de l'autre côté), à l'échelle du pas de ce segment ; le reste du segment, moins d'un panneau, est cuit comme avant
+            np_ = m // PANNEAU if h == H_GRILLE else 0; e = L / m / PAS_GRILLE; t = math.atan2(b[1] - a[1], b[0] - a[0])
+            for k in range(np_):
+                o = R.p(L * k * PANNEAU / m, 0) if s < 0 else R.p(L - L * k * PANNEAU / m, 0); self.barreaux += [round(o[0], 3), 0.0, round(-o[1], 3), round(t if s < 0 else t + math.pi, 4), round(e, 4)]
+            for k in range(np_ * PANNEAU, m): x = (L * (k + 0.5) / m) if s < 0 else L - L * (k + 0.5) / m; R.plan([(x - 0.013, 0, 0.28), (x + 0.013, 0, 0.28), (x, 0, h + 0.1)], FER_NOIR, N)
             if solide: R.solide(L / 2, 0, L / 2, 0.06, 'zone-borne', h)
             self.barres += [(a[0] + (b[0] - a[0]) * k / m0, a[1] + (b[1] - a[1]) * k / m0) for k in range(m0 + 1)]
 
@@ -127,8 +166,8 @@ class Etoile(C.Croisee):
             mx, my = sum(q[0] for q in c) / len(c) - cx, sum(q[1] for q in c) / len(c) - cy; er = (mx / math.hypot(mx, my), my / math.hypot(mx, my)); et = (er[1], -er[0])
             Q = [((x - cx) * et[0] + (y - cy) * et[1], (x - cx) * er[0] + (y - cy) * er[1]) for x, y in c]; r0, r1 = min(q[1] for q in Q), max(q[1] for q in Q)
             av, ar = [q[0] for q in Q if q[1] < r0 + 7], [q[0] for q in Q if q[1] > r1 - 7]; W = lambda t, r: (cx + et[0] * t + er[0] * r, cy + et[1] * t + er[1] * r)
-            K = [W(min(av), r0), W(max(av), r0), W(max(ar), r1), W(min(ar), r1)]; Ko = [W(min(av) + 2.3, r0 + 2.3), W(max(av) - 2.3, r0 + 2.3), W(max(ar) - 2.3, r1 - 2.3), W(min(ar) + 2.3, r1 - 2.3)]; self.ombre_poly(K, 17.0)
-            for xm, y0, y1 in bandes(Ko, 4.0, min(q[0] for q in Ko), max(q[0] for q in Ko)): self.O.boite(xm - 2, y0, xm + 2, y1, 0, 17.0)
+            K = [W(min(av), r0), W(max(av), r0), W(max(ar), r1), W(min(ar), r1)]; Ko = [W(min(av) + 2.3, r0 + 2.3), W(max(av) - 2.3, r0 + 2.3), W(max(ar) - 2.3, r1 - 2.3), W(min(ar) + 2.3, r1 - 2.3)]; self.ombre_poly(K, 19.0)
+            for xm, y0, y1 in bandes(Ko, 4.0, min(q[0] for q in Ko), max(q[0] for q in Ko)): self.O.boite(xm - 2, y0, xm + 2, y1, 0, 19.0)
             for k, (a, b) in enumerate(zip(K, K[1:] + K[:1])):
                 L = math.dist(a, b); q = HI.facade(self.FA, a, b, 'fcdc'[k], pres, g * 3 + k); nb = [nb[0] + q[0], nb[1] + q[1]]
                 self.murs_sol.append((*a, *b, (b[1] - a[1]) / L, -(b[0] - a[0]) / L)); self.perces.add(self.murs_sol[-1])
@@ -178,10 +217,11 @@ class Etoile(C.Croisee):
         return super().mailler_sol()
 
     def le_long(self, pas, retrait, dec=0.0, mini=14.0, principal=True):
-        """Douze avenues et deux anneaux de bordures : le mobilier de rue est espacé, l'Arc et ses reliefs prendront les triangles."""
+        """Douze avenues et deux anneaux de bordures : le mobilier de rue est espacé, l'Arc et ses reliefs prendront les triangles.
+        T683 : candélabres et bancs, posés en copies (`style.mobilier_copies`), sont deux et quatre fois plus serrés (`PAS_MOBILIER`)."""
         # un candélabre debout dans l'aire mais hors du sol jouable du plan serait dessiné sans arrêter : il n'est pas posé
         J = self.p.elargir(self.p.jouable, 0.5)
-        return [q for q in super().le_long(pas * 3.0, retrait, dec, mini, principal) if self.p.lire(J, q[0], q[1]) or not any(C.B.PLN.dans_boite(b, q[0], q[1], -0.4) for b in self.aire)]
+        return [q for q in super().le_long(pas * PAS_MOBILIER.get(pas, 3.0), retrait, dec, mini, principal) if self.p.lire(J, q[0], q[1]) or not any(C.B.PLN.dans_boite(b, q[0], q[1], -0.4) for b in self.aire)]
 
     def p_arc(self, q):
         """L'Arc (`arc_etoile.py`) : ses deux maillages sur l'atlas, piles et piédestaux solides où la caméra n'entre pas (`zone-palais`)."""
@@ -199,6 +239,9 @@ class Etoile(C.Croisee):
 
     def _matieres(self, mailles, textures, mats, copies):
         super()._matieres(mailles, textures, mats, copies)
+        if self.barreaux:
+            mailles.append(modele('barreaux', 'vcFlat', lambda m: [m.plan([(x - 0.013, 0, 0.28), (x + 0.013, 0, 0.28), (x, 0, H_GRILLE + 0.1)], FER_NOIR, (0, -1, 0)) for x in ((k + 0.5) * PAS_GRILLE for k in range(PANNEAU))]))
+            copies.append(dict(nom='i-barreaux', modele='barreaux', mat='vcFlat', niveaux=[['', VUE_BARREAUX]], poses=self.barreaux))
         if getattr(self, 'arc', None): mailles += [dict(nom=self.nom + '-arc', mat='z-arc', m=self.arc.soleil), dict(nom=self.nom + '-arc-dos', mat='z-arc-dos', m=self.arc.dos)]; textures += AE.textures(); mats += AE.mats()
 
     def p_tombe(self, q):

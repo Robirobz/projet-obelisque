@@ -34,14 +34,23 @@ def avant(nom):
     return lire(nom) if os.path.exists(fichier(nom)) else {'rangees': [], 'arbres': []}
 
 
-def barriere(F, x0, x1, y):
+def barriere_large(F, y, g, y0, y1):
+    """T684 : une porte qui prend la chaussée (`y` ± `g`) et les promenades (de `y0` à `y1`), dans un repère couché le long d'elle : barrières
+    entières sur la chaussée, plus longues (4,2 m) et sans barreaux sur les promenades."""
+    if y - g - y0 > 0.5: barriere(F, y0 - y, -g, 0.0, False, 4.2)
+    barriere(F, max(y0 - y, -g), min(y1 - y, g), 0.0)
+    if y1 - y - g > 0.5: barriere(F, g, y1 - y, 0.0, False, 4.2)
+
+
+def barriere(F, x0, x1, y, barreaux=True, pas=2.8):
     """Barrières de ville en travers de la rue, de x0 à x1, sans inscription ; elles s'enfoncent à l'ouverture. T551 : une planche rouge et blanche en haut
-    à la place de la lisse et de deux barreaux (grises, elles se perdaient à 35 m sur un passage piéton) ; autant de triangles qu'avant."""
-    n = max(1, round((x1 - x0) / 2.8)); l = (x1 - x0) / n
+    à la place de la lisse et de deux barreaux (grises, elles se perdaient à 35 m sur un passage piéton) ; autant de triangles qu'avant.
+    T684 : sans `barreaux` (2,4 cm de large, perdus à 10 m), 36 triangles par barrière au lieu de 52 ; `pas` : longueur visée d'une barrière."""
+    n = max(1, round((x1 - x0) / pas)); l = (x1 - x0) / n
     for i in range(n):
         a, b = x0 + i * l + 0.06, x0 + (i + 1) * l - 0.06; F.bloc(a, y - 0.025, b, y + 0.025, 0.22, 0.27, METAL, 'hsn')
         for x in (a, b): F.bloc(x - 0.025, y - 0.03, x + 0.025, y + 0.03, 0, 1.06, METAL, 'sn')
-        for k in range(1, 5):
+        for k in range(1, 5 if barreaux else 1):
             x = a + (b - a) * k / 5
             for s in (-1, 1): F.plan([(x - 0.012, y, 0.27), (x + 0.012, y, 0.27), (x + 0.012, y, 0.7), (x - 0.012, y, 0.7)], METAL, (0, s, 0))
         u = lambda k, haut: a + (b - a) * k / 4 + (0.09 if haut else -0.09) * (0 < k < 4)
