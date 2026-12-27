@@ -7556,3 +7556,6 @@ Base `claude/dazzling-shannon-8m43oy` (d95cd3d7). Règles et coûts : `docs/doma
 
 ## T616 (27 déc. 2026) : Champs-Élysées, hauteurs réelles et commerces
 Paquet `elysees` v2 : 36 fronts à leur hauteur, rez-de-chaussée de 5,6 m, 42 commerces à enseigne, platanes à la hauteur du relevé. 59 692 triangles au pire : la réserve demandée n'est pas tenue. Détail, limites et ce qui reste : `docs/lieux/elysees.md`.
+
+## T624 (27 déc. 2026) : `georgev`, hauteurs réelles, commerces et trottoirs larges (v3)
+Paquet `georgev` v3 par la méthode d'`elysees` : 30 fronts à leur hauteur, rez-de-chaussée de 5,6 m, 42 commerces à enseigne (`commun/boutiques_georgev.py`), trottoirs larges, plus de stationnement sur l'avenue, `caches.txt`. 49 342 triangles au pire (objectif 48 000 non tenu), 28 appels, 1 323 012 octets, textures 20,1 Mio. B927 non résolu (13 cases en exception). Détail, vues et limites : `docs/lieux/georgev.md`.

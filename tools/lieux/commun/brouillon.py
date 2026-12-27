@@ -13,6 +13,7 @@ import boutiques as BO
 import caches as CA
 import boutiques_boulevard as BL
 import boutiques_avenue  # noqa: F401  (T616 : les commerces de l'avenue entrent dans `boutiques` et `enseignes_rue`)
+import boutiques_georgev  # noqa: F401  (T624 : ceux du lieu `georgev`)
 import boutiques_est as BE
 import devantures as DV
 import maisons as MA
