@@ -7602,3 +7602,10 @@ Cause : l'essai, pas le jeu ni T611. T194 comparait « le prochain instantané r
 - Détail et mesures : `docs/lieux/champs.md`, « T629 ». 1 956 176 octets (127 624 de moins), 1 460 230 téléchargés (95 997 de moins), 56 591 triangles au pire (3 392 de moins sur 3 500 demandés), 38 appels (1 de moins sur 8 demandés).
 - Fait : bancs en copies par jeu de faces à l'ombre (`style.bancs_copies`), blocs fondus (`style.fondus`), pages `route-ij` réduites à ce que lisent bordures et peinture (`style.pages_utiles`), dans `tools/lieux/commun/champs.py`.
 - Non fait : 7 appels ; les six des bordures et de la peinture demandent du code dans la page.
+
+## T630 (27 déc. 2026) : Rond-Point, plates-bandes, bordure des pelouses, théâtre sur l'atlas, fontaine en filets (rondpoint v4)
+- Détail, mesures et limites : `docs/lieux/rondpoint.md`, « T630 ». 47 524 → 46 923 triangles au pire, 29 appels, 1 730 012 → 1 694 148 octets, textures 19,5 Mio. Toujours `horsJeu`.
+- La v3 a été redonnée à l'octet avant tout changement (relevé recopié d'un autre arbre de travail).
+- Nouveau : `commun/rondpoint_jardin.py` ; `rondpoint/caches.txt` ; `client/test/t630.test.mjs`. `commun/brouillon.py` : `style.bord_herbe` (flou du bord des pelouses, 1,0 d'office : rien ne change sans la clef ; autres paquets non rebâtis, non vérifié à l'octet).
+- Trouvé : hors des chaussées le sol est à `SLAB_H` (0,10 m), ce qu'on pose à moins est dessous sans que rien le dise ; `caches.py` ne rend ici que 1 027 triangles (1 023 sur la v3), trois fois moins que sur `elysees` ; un bord net demande de la géométrie des deux côtés du dégradé, pas un liseré posé dessus.
+- Non vérifié : iPhone, temps d'image, suites de rendu, vitest entier ; encadrements des baies du théâtre non faits.

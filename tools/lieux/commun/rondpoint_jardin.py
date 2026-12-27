@@ -1,6 +1,6 @@
 """T630 : les jardins du Rond-Point. Plates-bandes de fleurs près des bassins (bordure de pierre, terre, coussin de feuillage,
 fleurs en cartes découpées basses lues dans l'atlas des houppiers : ni appel de dessin ni texture de plus) et bordure nette au
-bord des pelouses, que la texture du sol (un texel de 0,25 à 0,4 m) rendait floues."""
+bord des pelouses, que la texture du sol (un texel de 0,25 à 0,4 m) rendait floues. Tout est posé sur le sol des dalles (`SLAB_H`)."""
 import math
 import random
 
@@ -9,7 +9,7 @@ from jardin import TERRE
 from repere import aire_s, oreilles
 from zones_outils import VERS_SOLEIL, lin
 
-BORDURE, COUSSIN, BLANC, ROUGE, ROSE = (204, 198, 184), (50, 78, 40), (240, 236, 226), (198, 36, 48), (228, 104, 138)
+BORDURE, COUSSIN, BLANC, ROUGE, ROSE = (196, 190, 176), (50, 78, 40), (240, 236, 226), (198, 36, 48), (228, 104, 138)
 PROFIL = ((0.15, 0.10), (0.7, 0.42), (1.2, 0.56))                                 # le talus de fleurs : (retrait depuis la bordure, hauteur)
 DEMI, CARTE = 1.3, 2.6                                                           # demi-largeur d'une plate-bande ; longueur d'une carte (les quatre gerbes de l'atlas)
 
@@ -43,16 +43,16 @@ def carte(H, P, long, c, r):
     H.face(P, n, uv=[(u0, v0), (u0, v1), (u1, v1), (u1, v0)], color=[[q * w * (0.72 if k < 2 else 1.06) for q, w in zip(lin(c), t)] for k in range(4)])
 
 
-def massif(F, H, P, couleur, graine):
+def massif(F, H, P, z0, couleur, graine):
     """Une plate-bande de contour `P` (sens direct) : bordure de pierre en chanfrein de 12 cm, terre, coussin de feuillage et deux
     rangs de fleurs en talus, blanc au bord, `couleur` au faîte. Rend le nombre de cartes."""
     n = len(P); ext = retrait(P, -0.12); r = random.Random(graine); cartes = 0
-    for i in range(n): j = (i + 1) % n; F.plan([(*ext[i], 0.0), (*ext[j], 0.0), (*P[j], 0.12), (*P[i], 0.12)], BORDURE, (0, 0, 1))
+    for i in range(n): j = (i + 1) % n; F.plan([(*ext[i], z0), (*ext[j], z0), (*P[j], z0 + 0.12), (*P[i], z0 + 0.12)], BORDURE, (0, 0, 1))
     for Q, z, c in ((P, 0.1, TERRE), (retrait(P, 0.45), 0.3, COUSSIN)):
-        for t in oreilles(Q): F.plan([(*Q[k], z) for k in t], c, (0, 0, 1))
+        for t in oreilles(Q): F.plan([(*Q[k], z0 + z) for k in t], c, (0, 0, 1))
     R = [retrait(P, d) for d, _ in PROFIL]
     for k, c in ((0, BLANC), (1, couleur)):
-        A, B, za, zb = R[k], R[k + 1], PROFIL[k][1], PROFIL[k + 1][1]
+        A, B, za, zb = R[k], R[k + 1], z0 + PROFIL[k][1], z0 + PROFIL[k + 1][1]
         for i in range(n):
             j = (i + 1) % n; L = math.dist(A[i], A[j]); m = max(1, math.ceil(L / (CARTE * (1.8 if k else 1.0))))      # le rang du faîte, plus loin de l'œil : une carte par côté
             if L < 0.25: continue
@@ -61,14 +61,13 @@ def massif(F, H, P, couleur, graine):
     return cartes
 
 
-def bordures(F, contours, garder, ton):
-    """Bordure nette des pelouses : sur chaque côté du contour (pelouse à gauche), une bande de pierre de 28 cm posée à plat, 3 cm
-    au-dessus du sol, à cheval sur le bord peint. `ton(x, y)` : sa clarté, d'après l'ombre peinte dans le sol. Rend leur nombre."""
+def bordures(sol, uv, contours, garder, z):
+    """Bordure nette des pelouses : sur chaque côté du contour (pelouse à gauche), une bande du sol de 1 m vers le dehors, à `z`,
+    qui lit la texture du sol de 1,15 à 2,05 m du bord, là où les dalles ne sont plus mêlées d'herbe. Rend leur nombre."""
     nb = 0
     for c in contours:
-        for a, b in zip(c, c[1:] + c[:1]):
-            L = math.dist(a, b); m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
-            if L < 0.3 or not garder(*m): continue
-            ux, uy = (b[0] - a[0]) / L, (b[1] - a[1]) / L; nx, ny = uy, -ux; a, b = (a[0] - ux * 0.08, a[1] - uy * 0.08), (b[0] + ux * 0.08, b[1] + uy * 0.08)
-            F.plan([(q[0] + nx * d, q[1] + ny * d, 0.03) for q, d in ((a, -0.08), (b, -0.08), (b, 0.2), (a, 0.2))], BORDURE, (0, 0, 1), ton(m[0] + nx * 0.5, m[1] + ny * 0.5)); nb += 1
+        c = [p for i, p in enumerate(c) if math.dist(p, c[i - 1]) > 0.3]; A, U, V = (retrait(c, -d) for d in (1.0, 1.15, 2.05))
+        for i in range(len(c)):
+            j = (i + 1) % len(c)
+            if garder((c[i][0] + c[j][0]) / 2, (c[i][1] + c[j][1]) / 2): sol.face([(*c[i], z), (*c[j], z), (*A[j], z), (*A[i], z)], (0, 0, 1), uv=[uv(*U[i]), uv(*U[j]), uv(*V[j]), uv(*V[i])]); nb += 1
     return nb
