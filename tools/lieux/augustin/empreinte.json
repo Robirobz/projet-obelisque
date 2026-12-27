@@ -19,7 +19,7 @@
   "annexes": [
    {
     "voisin": "malesherbes",
-    "version": 4,
+    "version": 5,
     "coupe": {
      "large": 19.5,
      "marge": 0
@@ -1190,6 +1190,6 @@
  },
  "sha256": "57374e4de09b1f7bc5f638d0e36f8f51a7cd806414f384973f1cdef99b34832e",
  "annexes": {
-  "augustin-malesherbes-v4.txt": "441ae3b7ffe6a325a9eb352d4951964a3ee2939cf5b565a3508a4b02fdf6167a"
+  "augustin-malesherbes-v5.txt": "8084998155c8686cf43b2326918cfa00cf9786a74402cece0449945c98e2c8d4"
  }
 }
