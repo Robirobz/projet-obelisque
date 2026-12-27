@@ -7592,6 +7592,6 @@ Cause : l'essai, pas le jeu ni T611. T194 comparait « le prochain instantané r
 - Pas fait : hôtel de la Païva (côté sud, front bas de y 68,1 à 85,2 du lieu), B938, B944. Aucune suite de rendu ; vitest entier non lancé.
 
 ## T629 (27 déc. 2026) : champs v7, place rendue pour la vue lointaine de rondpoint (objectif tenu à moitié)
-- Détail et mesures : `docs/lieux/champs.md`, « T629 ». 1 956 220 octets (127 580 de moins), 1 460 428 téléchargés (95 799 de moins), 56 589 triangles au pire (3 394 de moins sur 3 500 demandés), 38 appels (1 de moins sur 8 demandés).
+- Détail et mesures : `docs/lieux/champs.md`, « T629 ». 1 956 176 octets (127 624 de moins), 1 460 230 téléchargés (95 997 de moins), 56 591 triangles au pire (3 392 de moins sur 3 500 demandés), 38 appels (1 de moins sur 8 demandés).
 - Fait : bancs en copies par jeu de faces à l'ombre (`style.bancs_copies`), blocs fondus (`style.fondus`), pages `route-ij` réduites à ce que lisent bordures et peinture (`style.pages_utiles`), dans `tools/lieux/commun/champs.py`.
 - Non fait : 7 appels ; les six des bordures et de la peinture demandent du code dans la page.
