@@ -31,6 +31,11 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T651 | `fayette`: fiche, pack; volumes, façades, link | review | builder | T627. v3, step 3 (`fayette.md`): 30 surveyed shops, B942 done; 1.45 MB, 27.7k tri, 25 calls. Left: B943, B948, B949, notables, life, link |
 | T650 | Server beyond 2,000 m (B913): `PORTEE_M` 3,500 (positions, climbs), `ZONES_PROTO` 9; Maubeuge fiches need `proto: 9`. Remains: redeploy the server once the places are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T627 |
 | T652 | `peletier`: first pack, `horsJeu` (`docs/lieux/peletier.md`); left: facades, stand-ins | review | builder | T627 |
+| B943 | `fayette`: 5 m bare wall at the Pillet-Will corner | doing | | T651 |
+| B948 | Shop names of the Maubeuge places: search homonyms, replace the common ones | doing | builder | T627 |
+| B949 | Common glazed office façade, missing shop trades, repeated ground floors | doing | builder-visual | T651 |
+| B952 | `maubeuge2`: façades, shops, small square, notables | todo | | T654 |
+| B953 | `maubeuge2`: markings after the bend; roadway 6.1 m, parked cars bite the lane | todo | | T654 |
 | T653 | `maubeuge1`: first pack, `horsJeu` (`docs/lieux/maubeuge1.md`); left: facades, link | review | builder | T627 |
 | T654 | `maubeuge2` v1 hors jeu ; reste façades, raccord | review | builder | T627 |
 | T655 | `maubeuge3` : 1er paquet, hors jeu | review | builder | T627 |
