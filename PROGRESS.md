@@ -7555,3 +7555,10 @@ Premier jet hors du jeu : fiche `croisee` en repère tourné, paquet `clichy-v1`
 ## T619 : place de Clichy, volumes, lumière et sol (27 déc. 2026)
 
 Paquet `clichy-v2`, constructeur `clichy` (`tools/lieux/commun/clichy.py`). Sol de la place regrisé et marqué (anneau à trois files, piste cyclable), îlots gris à bordure claire, trois causes de pans aveugles traitées (`etages`, `epaisseur` des îlots minces, `batis` au bord du cadre), `etages_max` 8, monument Moncey porté à 14 m et groupe refait. Mesuré par `lieu.mjs` : 955 004 octets (974 956 avant), 22 589 triangles au pire (21 123), 24 appels (24). `npm run check -- --lieu clichy` vert. Non fait : hauteur du monument recoupée en ligne (réseau refusé), essai du marquage, pan nu au fond de la rue de Saint-Pétersbourg, suites de rendu, vitest entier. Détail : `docs/lieux/clichy.md`.
+
+## T621 : place de Clichy, façades, édifices et commerces (27 déc. 2026)
+Paquet `clichy-v3`. Détail : `docs/lieux/clichy.md` (T621), `docs/details-clichy.md` (Façades et édifices), `docs/lieux/commerces.md`.
+- Fronts bas du relevé à leur hauteur (`fronts_bas`), immeuble de derrière à sa place ; véranda de la brasserie, socles modernes, boutiques avancées.
+- Façades : deux voisines jamais pareilles (`habiller`), immeubles imposés (`immeubles`), 33 commerces posés (place et rue au-dessus de 185 m), entourages du métro, entrée du cinéma.
+- Mesuré (`node test/lieu.mjs clichy`) : 1 322 340 octets, 41 272 triangles au pire, 28 appels, 17,8 Mio de textures. Le budget de triangles du sujet (38 000) est dépassé de 3 272.
+- Non fait : pan nu de la rue de Saint-Pétersbourg ; 30 commerces du bas de la rue ; immeuble de brique non situé ; trame du cinéma. Aucune suite de rendu.

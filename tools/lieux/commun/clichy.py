@@ -6,8 +6,11 @@ import json, math, os
 import numpy as np
 from PIL import Image, ImageFilter
 
+import boutiques as BT
 import brouillon as B
 import croisee as CR
+import enseignes_rue as ER
+import facades as FC
 import plan_lieu as PLN
 from mobilier_rue import rue
 
@@ -18,6 +21,72 @@ ENROBE, GRANIT = (0.875, 0.862, 0.835), (0.875, 0.855, 0.81)
 BOUT = 9.5                                        # profondeur, depuis le bord du cadre, des immeubles qui ferment les voies
 CANDELABRES = [(-6.1, -5.3), (6.1, -5.3), (6.1, 5.3), (-6.1, 5.3)]
 
+# ------------------------------------------------------------------ commerces (T621) : noms de jeu, docs/lieux/commerces.md
+ROUGE, BRUN, VERT, NUIT = (176, 30, 34), (110, 72, 48), (40, 76, 58), (28, 30, 44)
+# clef : (métier, rang, bois de la devanture, nom, genre des lettres, options de boutiques.B)
+ENSEIGNES = {
+    'cy-vauplaine': ('brasserie', 'P', (112, 26, 30), 'BRASSERIE VAUPLAINE', 'plume', dict(store=ROUGE, bas=0.5)),
+    'cy-burger': ('grill', 'E', (156, 28, 30), 'BURGER DARE-DARE', 'baton', dict(bas=0.3)), 'cy-librairie': ('culture', 'E', (36, 62, 52), 'LIBRAIRIE DES DEUX RIVES', 'plume', {}),
+    'cy-recre': ('cafe', 'T', (40, 60, 90), 'LA RÉCRÉ TARDIVE', 'baton', {}), 'cy-tempo': ('vide', 'T', (30, 30, 34), 'STUDIOS TEMPO', 'baton', dict(pieces=())),
+    'cy-roxane': ('cafe', 'E', (66, 40, 30), 'LA ROXANE', 'plume', dict(store=BRUN)), 'cy-cailloux': ('cafe', 'E', (34, 48, 40), 'AUX SEPT CAILLOUX', 'plume', dict(store=VERT)),
+    'cy-sicile': ('tables', 'E', (150, 40, 34), 'PETITE SICILE', 'plume', dict(store=VERT)), 'cy-rose': ('beaute', 'E', (222, 150, 170), None, 'baton', dict(cadre=(238, 190, 204))),
+    'cy-cercle': ('vide', 'T', NUIT, 'CERCLE DE LA BUTTE', 'plume', dict(pieces=(), fond='f-rideau')), 'cy-tabac': ('bazar', 'T', (118, 30, 30), 'TABAC DE LA TRINIDAD', 'baton', {}),
+    'cy-mangoustan': ('grill', 'T', (212, 56, 116), 'MANGOUSTAN', 'baton', {}), 'cy-donuts': ('beignets', 'T', (232, 108, 40), 'DUNKERQUE DONUTS', 'baton', {}),
+    'cy-cinema': ('vide', 'E', (24, 24, 28), 'CINÉMA', 'baton', dict(pieces=(), bas=0.12, fond='f-rideau')),
+    # la rue, côté droit en montant
+    'cy-futur': ('mode', 'T', (60, 64, 92), 'FUTUR ANTÉRIEUR', 'baton', {}), 'cy-comptoir': ('tables', 'T', (92, 44, 36), 'LE COMPTOIR ROND', 'plume', {}), 'cy-toutdememe': ('grill', 'T', (232, 196, 60), 'TOUT DE MÊME', 'baton', {}),
+    'cy-croisillon': ('bazar', 'T', (40, 110, 70), 'CROISILLON MINUTE', 'baton', {}), 'cy-troispas': ('mode', 'T', (226, 222, 212), 'TROIS PAS MENUS', 'baton', {}), 'cy-ruche': ('cafe', 'T', (222, 170, 50), 'LA RUCHE À TASSES', 'baton', {}),
+    'cy-verre': ('mode', 'T', (52, 84, 130), 'VERRE BLEU', 'baton', {}), 'cy-nadege': ('mode', 'T', (30, 29, 31), 'NADÈGE R', 'plume', {}), 'cy-pinson': ('mode', 'T', (150, 60, 70), 'ATELIER PINSON', 'plume', {}),
+    'cy-aubepine': ('mode', 'T', (222, 210, 200), 'MAISON AUBÉPINE', 'plume', {}), 'cy-bambou': ('tables', 'T', (36, 70, 50), 'LE BAMBOU DORÉ', 'baton', {}), 'cy-franche': ('tables', 'T', (36, 40, 56), 'LA TABLE FRANCHE', 'plume', {}),
+    'cy-wagon': ('bazar', 'T', (30, 60, 50), 'AU WAGON-LIT', 'plume', {}), 'cy-perle': ('the', 'T', (238, 226, 206), 'PERLE DE LUNE', 'baton', {}), 'cy-lotus': ('beaute', 'T', (120, 70, 110), 'LOTUS PAISIBLE', 'baton', {}),
+    'cy-brioche': ('grill', 'T', (236, 150, 60), 'LA BRIOCHE RONDE', 'baton', {}), 'cy-imparfait': ('culture', 'T', (110, 34, 40), "L'IMPARFAIT", 'plume', {}), 'cy-violette': ('cafe', 'T', (104, 70, 130), 'LA VIOLETTE', 'plume', dict(store=(104, 70, 130))),
+    'cy-leon': ('pain', 'T', (196, 150, 90), 'LÉON SOUS LA FARINE', 'baton', {}), 'cy-repar': ('telephones', 'T', (40, 120, 190), "RÉPAR'MOBILE", 'baton', {}), 'cy-vernis': ('beaute', 'T', (236, 190, 200), 'LE VERNIS GAI', 'baton', {}),
+    'cy-emploi': ('vide', 'T', (44, 78, 140), 'GARE EMPLOI', 'baton', {}), 'cy-koala': ('enfant', 'T', (240, 150, 40), 'KOALA GARDES', 'baton', {}), 'cy-perd': ('bazar', 'T', (90, 150, 80), 'RIEN NE SE PERD', 'baton', {}),
+    'cy-huit': ('cafe', 'T', (30, 28, 34), 'LE CERCLE HUIT', 'baton', {}), 'cy-plume': ('bazar', 'T', (40, 80, 160), 'PLUME & TROMBONE', 'baton', {}), 'cy-lou': ('cafe', 'T', (70, 100, 90), 'CAFÉ LOU', 'plume', dict(store=(70, 100, 90))),
+    'cy-delta': ('grill', 'T', (60, 110, 70), 'DELTA BOL', 'baton', {}), 'cy-braise': ('tables', 'T', (30, 28, 28), 'BRAISE NIPPONE', 'baton', {}),
+    # côté gauche
+    'cy-canon': ('cafe', 'T', (36, 50, 44), 'BRASSERIE DU CANON', 'plume', dict(store=(36, 50, 44))), 'cy-allo': ('telephones', 'T', (226, 60, 50), 'ALLÔ RÉPARATION', 'baton', {}), 'cy-bulle': ('tables', 'T', (200, 150, 50), 'LA BULLE CATALANE', 'baton', {}),
+    'cy-pin': ('tables', 'T', (40, 84, 60), 'LE PIN VERT', 'baton', {}), 'cy-nouilles': ('tables', 'T', (170, 40, 36), 'CHEZ NOUS NOUILLES', 'baton', {}), 'cy-lunettes': ('optique', 'T', (40, 50, 110), "LUNETTES D'OR", 'baton', {}),
+    'cy-verriere': ('hotel', 'T', (56, 50, 48), 'HÔTEL DE LA VERRIÈRE', 'plume', {}), 'cy-syndic': ('vide', 'T', (70, 90, 110), 'LE SYNDIC AIMABLE', 'baton', {}), 'cy-natale': ('tables', 'T', (190, 80, 40), 'TERRE NATALE', 'baton', {}),
+    'cy-timbale': ('grill', 'T', (40, 40, 44), 'LA GRANDE TIMBALE', 'baton', {}), 'cy-odette': ('coiffure', 'T', (238, 236, 230), 'COIFFURE ODETTE', 'plume', {}), 'cy-pourquoi': ('cafe', 'T', (130, 60, 40), 'CAFÉ POURQUOI PAS', 'baton', {}),
+    'cy-simples': ('beaute', 'T', (44, 84, 60), 'HERBORISTERIE DES SIMPLES', 'plume', {}), 'cy-portes': ('meubles', 'T', (226, 190, 40), 'PORTES & CROISÉES', 'baton', {}), 'cy-pret': ('vide', 'T', (236, 120, 30), 'LE BON PRÊT', 'baton', {}),
+    'cy-orme': ('vide', 'T', (60, 70, 80), 'CABINET ORME', 'baton', {}), 'cy-bal': ('vide', 'T', (30, 24, 40), 'LE BAL MINUIT', 'plume', dict(pieces=(), fond='f-rideau'))}
+RUE_DROITE = [(10, 'banque2'), (18, 'cy-futur'), (24, 'cy-comptoir'), (28, 'cy-toutdememe'), (32, 'cy-croisillon'), (37, 'cy-troispas'), (47, 'cy-ruche'), (55, 'cy-verre'), (60, 'cy-nadege'), (65, 'cy-pinson'), (71, 'cy-aubepine'), (76, 'cy-bambou'),
+              (106, 'cy-franche'), (119, 'cy-wagon'), (128, 'cy-perle'), (132, 'cy-lotus'), (140, 'cy-brioche'), (146, 'cy-imparfait'), (173, 'cy-violette'), (189, 'cy-leon'), (196, 'cy-repar'), (203, 'cy-vernis'), (227, 'cy-emploi'), (231, 'cy-koala'),
+              (244, 'cy-perd'), (293, 'cy-huit'), (302, 'cy-plume'), (330, 'cy-lou'), (338, 'cy-delta'), (359, 'cy-braise')]
+RUE_GAUCHE = [(13, 'cy-canon'), (16, 'cy-allo'), (28, 'cy-bulle'), (33, 'cy-pin'), (38, 'cy-nouilles'), (46, 'cy-lunettes'), (60, 'cy-verriere'), (117, 'cy-syndic'), (164, 'cy-natale'), (170, 'cy-timbale'), (173, 'cy-odette'), (259, 'cy-pourquoi'),
+              (296, 'cy-simples'), (332, 'cy-portes'), (340, 'cy-pret'), (352, 'cy-orme'), (374, 'banque'), (386, 'cy-bal')]
+LARGE = 5.2                                       # devanture d'un commerce de la rue ; deux voisins se poussent de 0,4 m
+BAS_DE_RUE = 185.0                                # sous cette cote les commerces de la rue ne sont pas posés : les maillages de boutiques ne sont pas coupés en blocs, tout compterait partout
+for _cle, (_m, _r, _c, _nom, _g, _plus) in ENSEIGNES.items():
+    _f = _plus.get('store') or _c; _clair = _f[0] * 0.3 + _f[1] * 0.59 + _f[2] * 0.11 > 150
+    if _nom: ER.RUE[_cle] = ER.E(_nom, _f, (44, 38, 36) if _clair else (250, 242, 224), _g, 0.2 if _g == 'plume' else 0.18, 0.26)
+    BT.BOUTIQUES[_cle] = BT.B(_m, _r, _c, _cle if _nom else None, **_plus)
+
+# fronts bas d'un niveau (T621) : (mur, toit) ; vitrage ; fonte et lampes de l'entourage du métro
+TEINTES = {'veranda': ((104, 30, 32), (150, 168, 172)), 'blanc': ((226, 228, 222), (150, 148, 142)), 'creme': ((214, 203, 180), (150, 148, 142))}
+VERRE, FONTE, LAMPE, PANNEAU = (70, 86, 92), (52, 92, 66), (226, 96, 40), (236, 224, 168)
+HABITS = [('h', 0), ('l', 1), ('r', 2), ('h', 1), ('r', 0), ('l', 2), ('h', 2), ('l', 0), ('r', 1)]
+
+
+def _simple(c):
+    """Le contour sans ses sommets alignés : un front du relevé coupé de points intermédiaires redevient un seul segment."""
+    r = []
+    for i, q in enumerate(c):
+        a, b = c[i - 1], c[(i + 1) % len(c)]; u, v = (q[0] - a[0], q[1] - a[1]), (b[0] - q[0], b[1] - q[1]); lu, lv = math.hypot(*u), math.hypot(*v)
+        if lu < 0.05 or (lv > 0.05 and abs(u[0] * v[1] - u[1] * v[0]) / (lu * lv) < 0.14 and u[0] * v[0] + u[1] * v[1] > 0): continue
+        r.append(q)
+    return r
+
+
+def rue_commerces():
+    L = []
+    for cote, T in ((1, RUE_DROITE), (-1, RUE_GAUCHE)):
+        fin = -1e9
+        for y, cle in T:
+            if y >= BAS_DE_RUE: a = max(y - LARGE / 2, fin + 0.4); fin = a + LARGE; L.append([cote, round(a, 1), round(fin, 1), cle])
+    return L
+
 
 def construire(nom, fiche):
     f = os.path.join(B.DONNEES, nom + '.json')
@@ -27,7 +96,8 @@ def construire(nom, fiche):
 
 class Clichy(CR.Croisee):
     def __init__(self, nom, fiche, d):
-        super().__init__(nom, fiche, d); vu, ep = self.p.se_voit, self.p.epaisseur; self.p.se_voit = lambda r: vu(r) or self.vu_de_la_place(r)
+        d, auto = self.relever_bas(fiche['paquet']['style'], d)
+        super().__init__(nom, fiche, d); self.st = {**self.st, 'commerces': self.st.get('commerces', []) + rue_commerces() + auto}; self.habiller(); vu, ep = self.p.se_voit, self.p.epaisseur; self.p.se_voit = lambda r: vu(r) or self.vu_de_la_place(r)
         # un front de plus de 6 m sur un îlot mince (7 m au plus : la pointe entre deux rues) restait un mur nu sous son toit
         self.p.epaisseur = lambda *r: max(ep(*r), 7.2) if math.dist(r[:2], r[2:4]) > 6 and self.vu_de_la_place(r) else ep(*r)
 
@@ -43,6 +113,129 @@ class Clichy(CR.Croisee):
                 L = math.dist(a, b)
                 if L < 150 and (b[0] - a[0]) * r[4] + (b[1] - a[1]) * r[5] > 0.15 * L and not any(p.lire(p.bati, a[0] + (b[0] - a[0]) * k / L, a[1] + (b[1] - a[1]) * k / L) for k in np.arange(0.0, L, 1.5)): return True
         return False
+
+    # ------------------------------------------------------------------ T621 : fronts bas, façades variées, métro
+    def relever_bas(self, st, d):
+        """`fronts_bas` [[x, y, haut, genre, [clefs]]] : les constructions d'un niveau du relevé (véranda, socles, boutiques avancées) sortent
+        du plan (l'immeuble de derrière retrouve son front, à sa place) et sont dessinées à leur hauteur, leurs commerces sur le plus long côté libre."""
+        R = B.RepereLieu(*st['repere']); tous = [[tuple(q) for q in b['s']] for b in d['batiments'] if len(b.get('s', ())) > 2]; self.bas, pris, auto = [], [], []
+        for x, y, haut, genre, cles in st.get('fronts_bas', []):
+            c = next((c for c in tous if CR.dedans(c, *R.jeu(x, y))), None)
+            if c is None: raise SystemExit('front bas (%s, %s) : aucun bâtiment du relevé' % (x, y))
+            pris.append(c); k = _simple([tuple(R.lieu(*q)) for q in (c[:-1] if c[0] == c[-1] else c)]); E = []
+            for a, b in zip(k, k[1:] + k[:1]):
+                L = math.dist(a, b)
+                if L < 0.6: continue
+                t = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); n = (t[1], -t[0]); m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+                if CR.dedans(k, m[0] + n[0] * 0.3, m[1] + n[1] * 0.3): a, b, n = b, a, (-n[0], -n[1])
+                if not any(CR.dedans(v, *R.jeu(m[0] + n[0] * 1.0, m[1] + n[1] * 1.0)) for v in tous if v is not c): E.append([a, b, n, L, []])
+            if cles and E:
+                e = max(E, key=lambda e: e[3]); a, b, n, L, _ = e; w = (L - 0.3 * (len(cles) + 1)) / len(cles)
+                for i, cle in enumerate(cles):
+                    s0 = 0.3 + i * (w + 0.3); e[4].append((s0, s0 + w, cle)); s = s0 + w / 2; auto.append([[round(a[0] + (b[0] - a[0]) * s / L, 2), round(a[1] + (b[1] - a[1]) * s / L, 2)], round(w, 2), cle])
+            self.bas.append((k, haut, genre, E))
+        if 'cinema' in st: x0, y0, x1, y1 = st['cinema']; auto.append([[(x0 + x1) / 2, (y0 + y1) / 2], 9.0, 'cy-cinema'])
+        return {**d, 'batiments': [b for b in d['batiments'] if [tuple(q) for q in b.get('s', ())] not in pris]}, auto
+
+    def habiller(self):
+        """Deux maisons voisines n'ont jamais le même dessin ni le même ton ; `immeubles` [[x, y, genre, ton]] impose ceux d'un immeuble
+        (moderne 'v', cinéma) ; ce qui ferme une rue au bord du cadre garde des croisées au lieu d'un mur nu."""
+        FA, p = self.FA, self.p; rangee, front = FA.rangee, FA.front; self.habits = {}
+        de = lambda x, y: next((k for k, (c, _) in enumerate(p.immeubles) if CR.dedans(c, x, y)), None)
+        force = {de(x, y): (g, t) for x, y, g, t in self.st.get('immeubles', [])}
+        if None in force: raise SystemExit('immeubles : un point hors de tout immeuble')
+        ici = lambda x0, y0, x1, y1, nx, ny, a, b: (lambda L, s: de(x0 + (x1 - x0) * s / L - nx * 2.0, y0 + (y1 - y0) * s / L - ny * 2.0))(math.dist((x0, y0), (x1, y1)), (a + b) / 2)
+
+        def varie(x0, y0, x1, y1, nx, ny, maisons, toit, graine, coupes=(0, 0), fixe=False):
+            M, avant, vus = [], ('', -1), {}
+            for a, b, h, ne, genre, ton in maisons:
+                q = ici(x0, y0, x1, y1, nx, ny, a, b)
+                if q in force: genre, ton = force[q]
+                elif genre in 'hlr':
+                    cle = (q, vus.get(q, 0)); vus[q] = vus.get(q, 0) + 1; k = ((q or 0) * 5 + cle[1] * 3 + graine) % len(HABITS)
+                    if q is None or cle not in self.habits: self.habits[cle] = next(v for v in HABITS[k:] + HABITS[:k] if v[0] != avant[0] and v[1] != avant[1])
+                    genre, ton = self.habits[cle]
+                M.append((a, b, h, ne, genre, ton)); avant = (genre, ton)
+            # un commerce au pied d'un immeuble moderne n'a pas de vide dans son rez vitré : `front` ne le reçoit pas
+            tenu = FA.vitrines; FA.vitrines = [v for v in tenu if not any(g == 'v' and m0 < v[1] - 0.3 and m1 > v[0] + 0.3 for m0, m1, _, _, g, _ in M)]
+            try: return front(x0, y0, x1, y1, nx, ny, M, toit, graine, coupes, fixe)
+            finally: FA.vitrines = tenu
+
+        def rangee_(x0, y0, x1, y1, nx, ny, genre, relief, graine, coupes=(0, 0), maisons=None, toit=FC.TOIT):
+            if relief == 0 and not maisons and math.dist((x0, y0), (x1, y1)) > 8: relief = 1
+            if maisons and genre == 'N' and relief and any(ici(x0, y0, x1, y1, nx, ny, m[0], m[1]) in force for m in maisons):
+                return varie(x0, y0, x1, y1, nx, ny, [(a, b, h, max(1, round((h - FC.A.RDC) / FC.A.ETAGE)), 'hlr'[int(e)], int(e)) for a, b, h, e in maisons], toit, graine, coupes, True)
+            for i in range(1, len(maisons or [])):                                 # à plat aussi, deux voisines n'ont pas le même dessin
+                if int(maisons[i][3]) == int(maisons[i - 1][3]): maisons = [*maisons[:i], (*maisons[i][:3], (int(maisons[i][3]) + 1) % 3), *maisons[i + 1:]]
+            return rangee(x0, y0, x1, y1, nx, ny, genre, relief, graine, coupes, maisons, toit)
+        FA.front, FA.rangee = varie, rangee_
+
+    def immeubles_pierre(self):
+        super().immeubles_pierre(); V = self.V
+        for c, haut, genre, E in self.bas:
+            teinte, toit = TEINTES[genre]; H = min(haut - 0.45, 3.95)
+            for a, b, n, L, spans in E:
+                t = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); N = (n[0], n[1], 0); P = lambda s, z, d=0.0: (a[0] + t[0] * s + n[0] * d, a[1] + t[1] * s + n[1] * d, z)
+                def mur(s0, s1, z0, z1, k=1.0, d=0.0, col=teinte):
+                    if s1 - s0 > 0.02 and z1 - z0 > 0.02: V.plan([P(s0, z0, d), P(s1, z0, d), P(s1, z1, d), P(s0, z1, d)], col, N, k)
+                u = 0.0
+                for s0, s1, _ in spans: mur(u, s0, 0.016, H); u = s1
+                mur(u, L, 0.016, H); mur(0, L, H, haut - 0.3); mur(-0.15, L + 0.15, haut - 0.3, haut, 1.06, 0.2)          # bandeau, puis corniche saillante
+                for z, vers, col, k in ((haut - 0.3, -1, teinte, 0.8), (haut, 1, toit, 1.0)): V.plan([P(-0.15, z, 0.2), P(L + 0.15, z, 0.2), P(L + 0.15, z), P(-0.15, z)], col, (0, 0, vers), k)
+                if spans: self.BO.poser((*a, *b, *n), [(s0, s1, H, cle) for s0, s1, cle in spans], lambda s0, s1, z0, z1: mur(s0, s1, z0, z1))
+                elif genre == 'veranda' and L > 1.5:                                 # flancs vitrés de la terrasse couverte
+                    mur(0.15, L - 0.15, 0.7, H - 0.25, 1.0, 0.03, VERRE); [mur(s, s + 0.07, 0.7, H - 0.25, 1.0, 0.05) for s in np.arange(0.15, L - 0.1, 1.5)]
+                if genre == 'blanc' and haut > 5.5:                                  # bandeau vitré du socle moderne
+                    mur(0.3, L - 0.3, 4.5, haut - 0.9, 1.0, 0.03, VERRE); [mur(s, s + 0.08, 4.5, haut - 0.9, 0.95, 0.05) for s in np.arange(0.3, L - 0.3, 1.7)]
+                self.murs_sol.append((*a, *b, *n))
+            for tr in B.oreilles(c): V.plan([(*c[i], haut - 0.02) for i in tr], toit, (0, 0, 1))
+            self.masse(c, haut)
+        if 'cinema' in self.st:                                                      # entrée sombre et nom du cinéma, devant le rez vitré de l'immeuble moderne
+            x0, y0, x1, y1 = self.st['cinema']; L = math.dist((x0, y0), (x1, y1)); n = ((y1 - y0) / L, -(x1 - x0) / L)
+            self.BO.poser((x0 + n[0] * 0.12, y0 + n[1] * 0.12, x1 + n[0] * 0.12, y1 + n[1] * 0.12, *n), [(L / 2 - 4.5, L / 2 + 4.5, 3.95, 'cy-cinema')], lambda *a: None)
+
+    def p_guimard(self, q):
+        """Entourage Guimard d'une bouche de métro (1900, domaine public) : garde-corps de fonte verte à écussons sur trois côtés, deux tiges
+        qui se recourbent vers des lampes orangées, panneau « Métropolitain » entre elles. x vers l'entrée, la trémie derrière. Non vu sur photo."""
+        V = self.V; c, s = math.cos(math.radians(q['cap'])), math.sin(math.radians(q['cap'])); l, w = q.get('l', 5.2) / 2, q.get('w', 3.0) / 2
+        # la bouche du relevé tombe parfois sur la chaussée du jeu (îlot que le sol n'a pas) : l'entourage va au trottoir libre le plus proche
+        def libre(x, y, cap):
+            c, s = math.cos(math.radians(cap)), math.sin(math.radians(cap)); return self.ok(x, y, 0.5) and not any(self.p.lire(self.p.chaussee, x + u * c - v * s, y + u * s + v * c) for u in (-l, 0, l) for v in (-w, 0, w))
+        x, y, cap = next(((x, y, cap) for r in np.arange(0.0, 20.1, 1.0) for a in np.arange(0.0, math.tau, math.pi / 8) for cap in (q['cap'], q['cap'] + 45, q['cap'] - 45, q['cap'] + 90)
+                          for x, y in [(q['x'] + r * math.cos(a), q['y'] + r * math.sin(a))] if libre(x, y, cap)), (None, None, None))
+        if x is None: raise SystemExit('entourage du métro (%s, %s) : aucun trottoir libre à 20 m' % (q['x'], q['y']))
+        q = {**q, 'x': round(float(x), 2), 'y': round(float(y), 2), 'cap': cap}; c, s = math.cos(math.radians(cap)), math.sin(math.radians(cap)); self.metros = getattr(self, 'metros', []) + [(q['x'], q['y'], cap)]; print('  entourage du métro :', self.metros[-1])
+        W = lambda x, y, z: (q['x'] + x * c - y * s, q['y'] + x * s + y * c, z); D = lambda x, y: (x * c - y * s, x * s + y * c, 0)
+        def boite(x0, y0, x1, y1, z0, z1, col, k=1.0):
+            for pts, vers in (([(x0, y0), (x1, y0)], (0, -1)), ([(x1, y0), (x1, y1)], (1, 0)), ([(x1, y1), (x0, y1)], (0, 1)), ([(x0, y1), (x0, y0)], (-1, 0))):
+                V.plan([W(*pts[0], z0), W(*pts[1], z0), W(*pts[1], z1), W(*pts[0], z1)], col, D(*vers), k)
+            V.plan([W(x0, y0, z1), W(x1, y0, z1), W(x1, y1, z1), W(x0, y1, z1)], col, (0, 0, 1), k)
+        V.plan([W(-l, -w, 0.03), W(l, -w, 0.03), W(l, w, 0.03), W(-l, w, 0.03)], (34, 34, 38), (0, 0, 1))                    # la trémie, ses marches qui s'enfoncent
+        for i in range(6): x = l - 0.5 - i * 0.62; V.plan([W(x - 0.3, -w + 0.1, 0.04), W(x, -w + 0.1, 0.04), W(x, w - 0.1, 0.04), W(x - 0.3, w - 0.1, 0.04)], (150, 146, 138), (0, 0, 1), 0.9 - 0.14 * i)
+        for y in (-w, w):
+            boite(-l, y - 0.09, l, y + 0.09, 0, 0.14, (160, 156, 146)); boite(-l, y - 0.025, l, y + 0.025, 0.14, 0.98, FONTE); boite(-l, y - 0.05, l, y + 0.05, 0.98, 1.04, FONTE, 0.8)
+            for x in np.arange(-l, l + 0.01, 2 * l / 5): boite(x - 0.05, y - 0.05, x + 0.05, y + 0.05, 0.14, 1.12, FONTE, 0.7)
+            for x in np.arange(-l, l - 0.01, 2 * l / 5):                                 # écussons, sur les deux faces
+                for e in (-0.032, 0.032): V.plan([W(x + 0.28, y + e, 0.36), W(x + 2 * l / 5 - 0.28, y + e, 0.36), W(x + 2 * l / 5 - 0.2, y + e, 0.84), W(x + 0.2, y + e, 0.84)], FONTE, D(0, e), 1.3)
+            ye = y - 0.42 * (1 if y > 0 else -1)                                         # la tige, son coude, la lampe en bouton
+            V.prisme(*W(l, y, 0)[:2], 0.085, 0.055, 0, 2.9, 6, FONTE)
+            for e in (-1, 1): V.plan([W(l - 0.05, y, 2.85), W(l + 0.05, y, 2.85), W(l + 0.05, ye, 3.95), W(l - 0.05, ye, 3.95)], FONTE, (D(0, e)[0], D(0, e)[1], 0.4), 0.85)
+            for e in (-1, 1): V.plan([W(l, y - 0.05, 2.85), W(l, y + 0.05, 2.85), W(l, ye + 0.05, 3.95), W(l, ye - 0.05, 3.95)], FONTE, D(e, 0), 0.9)
+            V.prisme(*W(l, ye, 0)[:2], 0.03, 0.13, 3.78, 3.98, 6, LAMPE); V.prisme(*W(l, ye, 0)[:2], 0.13, 0.0, 3.98, 4.3, 6, LAMPE)
+        boite(-l - 0.09, -w, -l + 0.09, w, 0, 0.14, (160, 156, 146)); boite(-l - 0.025, -w, -l + 0.025, w, 0.14, 0.98, FONTE); boite(-l - 0.05, -w, -l + 0.05, w, 0.98, 1.04, FONTE, 0.8)
+        boite(l - 0.09, -w, l + 0.09, w, 0, 0.14, (160, 156, 146)); boite(l - 0.025, -w, l + 0.025, w, 0.14, 0.9, FONTE, 1.15)       # grille basse fermée : on ne descend pas, et l'arrêt se voit
+        y0, y1, z0, z1 = -w + 0.22, w - 0.22, 2.72, 3.24; texte = 'MÉTROPOLITAIN'
+        for e in (-1, 1):
+            V.plan([W(l + e * 0.02, y0, z0), W(l + e * 0.02, y1, z0), W(l + e * 0.02, y1, z1), W(l + e * 0.02, y0, z1)], PANNEAU, D(e, 0)); u = [ER.glyphe(ch)[0] for ch in texte]; k = min(0.3, (y1 - y0 - 0.3) / (sum(u) + 0.2 * (len(u) - 1))); v = -(sum(u) + 0.2 * (len(u) - 1)) * k / 2
+            for ch, wl in zip(texte, u) if e > 0 else []:                          # le nom se lit du côté de l'entrée seulement
+                for Q in ER.glyphe(ch)[1]:
+                    pas = max(1, len(Q) // 5); Q = Q[::pas] + ([Q[-1]] if (len(Q) - 1) % pas else [])
+                    for a, b in zip(Q, Q[1:]):
+                        ya, za, yb, zb = e * (v + a[0] * k), z0 + 0.11 + a[1] * k, e * (v + b[0] * k), z0 + 0.11 + b[1] * k; L = math.hypot(yb - ya, zb - za) or 1.0; ey, ez = -(zb - za) / L * 0.016, (yb - ya) / L * 0.016
+                        V.plan([W(l + e * 0.03, ya - ey, za - ez), W(l + e * 0.03, yb - ey, zb - ez), W(l + e * 0.03, yb + ey, zb + ez), W(l + e * 0.03, ya + ey, za + ez)], (40, 72, 52), D(e, 0))
+                v += (wl + 0.2) * k
+        for z in (z0 - 0.05, z1): boite(l - 0.03, y0 - 0.1, l + 0.03, y1 + 0.1, z, z + 0.05, FONTE, 0.8)
+        self.solide(q['x'], q['y'], l + 0.1, w + 0.1, 'zone-kiosque', 1.1, c, s); self.prendre(q['x'], q['y'], l + 1.2); self.ombre(q['x'], q['y'], l, w, 1.0, 0.4)
 
     def voirie(self):
         """Marquage de la place : files de l'anneau en tirets, piste cyclable à ligne discontinue et doubles chevrons."""
