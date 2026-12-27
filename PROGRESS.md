@@ -7612,3 +7612,6 @@ Recherches web une par nom ; détail dans `docs/details-vignon.md` (« T603 ») 
 ## T604 : fin de la recherche des noms de commerces (27 déc.)
 
 Recherche web nom par nom terminée pour `vignon`, `pepiniere`, `mathurins`, `malesherbes`. Noms pris et remplaçants : `docs/lieux/rues-liaison.md`, « T604 ». Aucun code ni paquet changé. `node client/test/docs.mjs` passe.
+## T602 : rue des Mathurins, pierre de la rive nord, portes, retours (27 déc.)
+
+Paquet `mathurins` v4 (990 880 octets, 19 appels, 25 306 triangles, 18,2 Mio). Cause de la pierre noire : rue dans l'axe du soleil, normale · soleil +0,047 au nord et −0,049 au sud pour un seuil de 0,02 ; la rive nord comptait « au soleil », sans retour chaud, et 884,8 m² de ses murs étaient sur `z-mur-ombre` (teinte d'ombre portée d'un mur plein ouest). `style.rasant` 0,1 relève le seuil pour ce lieu (`zones_outils.DOS`, `raser`, lus par `facades.py` et `maisons.py`) ; `vignon` rebâti avec l'outil modifié : paquet identique. Pierre nord à la caméra du jeu : (33, 26, 24) → (158, 139, 118). Portes cochères à vantaux moulurés (`vantaux`), porte de garage devant le mur de fond, retours de devanture rues Greffulhe et de l'Arcade par des commerces posés au point. Test : `t602-rasant.test.mjs`, rouge sans `rasant`. Non lancés : suites de rendu, vitest entier. Détail : `docs/lieux/mathurins.md`.

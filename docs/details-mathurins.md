@@ -59,6 +59,6 @@ Nom du jeu : cherchés sur le web le 27 déc. (T598) : aucun commerce trouvé so
 | 177,4–186,6 N | hôtel 3 étoiles (50) | Best Western Sydney Opéra | Hôtel Canberra Opéra | immeuble blanc, marquise de verre, drapeaux, topiaires | lettres | hall | photo 2018-05 ; OSM (5/24) |
 | 187–204 N | sans commerce | sans objet | sans objet | pierre, fenêtres à grille, porte cochère bleu-gris | sans objet | sans objet | photo 2018-05, 2024-06 |
 | rue de l'Arcade, s = 174, d = -13 | nouilles, thé à bulles (37 Arcade) | MIAN BAR | Nouilles et Perles | noir, rose | bandeau | comptoir | OSM (9/26) ; en 2018-05 une agence de voyages : [E] |
-| rue de l'Arcade, s = 164, d = -19 | papeterie (38 Arcade) | Plume & Bille | (non posé) | [E] | [E] | [E] | OSM (12/26) ; face est de la rue de l'Arcade hors de ce que bâtit le lieu |
+| rue de l'Arcade, s = 164, d = -19 | papeterie (38 Arcade) | Plume & Bille | L'Encrier | [E] | [E] | [E] | OSM (12/26) ; posé en T602 sur la face est de la rue de l'Arcade (teintes à l'estime, pas vu en capture) |
 
 Hors du lieu : le café du no 47 et la brasserie de l'angle Pasquier (au-delà de l'aire, vus en 2025-07 et 2018-05), le square Louis XVI (arbres et grille au nord-ouest de la rue Pasquier, photo 2018-05).
