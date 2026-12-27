@@ -7645,3 +7645,9 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - T665, paquets v8 et v7. Deux causes trouvées dans `tools/lieux/commun/voisin.py` : (1) `raccorder` posait un tronc sous toute copie du voisin (223 potelets) : option `troncs` ; (2) le fond uni de `_feuille` lisait la feuille par un ajustement affine faussé (résidu de 300 à 600 texels) et tombait sur une dalle : option `fond_reel`. Trouvé en cachant les maillages un à un dans le jeu (seul `repli-sol` dessine ce sol), puis en relisant le texel dans le paquet. `haussmann`–`havre` : même ajustement faussé (102 x 117 texels), fond sur de l'enrobé par chance, non touché.
 - Témoins : les deux cas T665 de `t664-raccord.test.mjs` échouent sur les paquets v7 et v6 (remis par `git stash`), passent sur v8 et v7. Les onze cas de T664 n'ont pas été rejoués sur un ancien paquet ici.
 - Ouverts : fente de la rue de Liège, écart de clarté de 7 % à la ligne de partage, portée des troncs, `bordures-10`, moto, arrêt de voiture de T664 non reproduit. La construction a tenté trois fois de joindre un hôte de textures refusé par le réseau de la session ; les paquets sortent identiques sur trois tours.
+
+## T667 : le serveur jusqu'à la place de Clichy (branche lieu-clichy)
+
+- Repris de T611 par `cherry-pick -x` (6930f62f et 988815d0, sans son journal) : `BORNE_M` 2 500 (`shared/zones.ts`), bornes du serveur et de `lireGrimpe` ; `ZONES_PROTO` 11.
+- Relu dans le code : instantanés en centimètres entiers (limite 1e9), grille des marcheurs étendue à toutes les aires ouvertes (+ 40 m), un bit par lieu (31 au plus), `controle.mjs` autour de (20, -40), records sans coordonnées, gestes relayés bornés à ±1e4 ou ramenés par `admettre`. Rien d'autre ne coupe avant y = 2 100 dans ce qui a été cherché. Coût de la grille à Clichy non mesuré.
+- `t667.test.mjs` échoue sur l'ancien code (position, geste, niveau). Ni rendu ni `multi`, serveur non déployé.
