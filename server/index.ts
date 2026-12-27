@@ -7,7 +7,7 @@ import { batte, BATTE_CD_NET, BATTE_R_NET, carrosserie, CAISSE_L, CAISSE_l, FIXE
 import { BOOM_CD, BOOM_CD_NET, BOOM_HOLD, BOOM_RAFALE, BOOM_VOLANT, boomDoublon, CHOC_FORT_V, CHOC_HOLD, estHS, gravite, suitDegats, type Degats } from '../shared/explosion';
 import { AUCUN, H_PIEDS_MAX, lireGrimpe, makeGrimpe, msgGrimpe } from '../shared/escalade';
 import { histoire, tourDiffusion, type Histoire, type Suivi } from './diffusion';
-import { AI_CARS, CAR_SLOTS, CAR_SPAWNS, HUG_MS, MAX_PLAYERS, MIN_LAP_S, pickSpare, PROTO, SEND_HZ, ST_FRAIS_MS, VOIES, ZONES_PROTO } from '../shared/proto';
+import { AI_CARS, CAR_SLOTS, CAR_SPAWNS, HUG_MS, MAX_PLAYERS, MIN_LAP_S, pickSpare, PORTEE_M, PROTO, SEND_HZ, ST_FRAIS_MS, VOIES, ZONES_PROTO } from '../shared/proto';
 import { randomBytes } from 'node:crypto';
 import { lignes, rangerTout, tableau } from '../shared/records';
 import { ACTES, BOUGE_M, cadence, envoyer, LIMITES } from './garde';
@@ -49,8 +49,8 @@ const RIXE_LOIN = 60;                  // m : du joueur à la bagarre qu'il anno
 const num = (v: unknown, lo: number, hi: number, d = 0) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d);
 // T190 : une position est admise telle quelle sur la place ou dans l'aire d'une zone du catalogue (shared/zones.ts : le serveur ne
 // charge aucun paquet et ne sait pas quelles zones sont ouvertes chez qui), sinon ramenée sur la place comme avant.
-const LIEU = { x: 0, y: 0 }, LOIN = 2000;   // T494 : les lieux du Louvre vont jusqu'à 1 500 m de l'obélisque et au-delà
-const lieu = (vx: unknown, vy: unknown, dx = 0, dy = 0, voiture = false) => { admettre(num(vx, -LOIN, LOIN, dx), num(vy, -LOIN, LOIN, dy), LIEU, voiture); return LIEU; };
+const LIEU = { x: 0, y: 0 };
+const lieu = (vx: unknown, vy: unknown, dx = 0, dy = 0, voiture = false) => { admettre(num(vx, -PORTEE_M, PORTEE_M, dx), num(vy, -PORTEE_M, PORTEE_M, dy), LIEU, voiture); return LIEU; };
 /** Une voiture libre laissée dans une zone revient à sa place au bout de ce délai, compté tant que personne n'est dans cette zone. */
 const RAPPEL_MS = Number(process.env.RAPPEL_MS) || 60000;
 

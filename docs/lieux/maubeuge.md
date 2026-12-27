@@ -6,7 +6,7 @@ Aucun code de jeu écrit. Repère du jeu en mètres. Tracés : relevé api.opens
 
 | Sujet | Verdict | Preuve ; correction |
 |---|---|---|
-| Contrôles du serveur | **à corriger** | `server/index.ts:52-53` : `LOIN = 2000`, x et y y sont bornés ; le joueur est faux au nord de y = 2000 (dès `maubeuge2`). `LOIN = 3500`, `ZONES_PROTO` 9 (`shared/proto.ts:58`), `proto: 9` aux lieux, redéploiement à la main (B913) |
+| Contrôles du serveur | corrigé (T650) | `PORTEE_M` 3 500 (`shared/proto.ts`) : positions et escalade (bornée à 1 200 m jusque-là). `ZONES_PROTO` 9 : `proto: 9` aux six lieux. Redéployer le serveur à la main une fois les lieux sur `main` |
 | Instantané réseau | tient | `shared/instantane.ts` : centimètres en entiers de longueur variable, borne 1e9 (`VALEUR_MAX`) |
 | Grille des marcheurs | tient | `shared/walker.ts:112-130` suit les aires ouvertes. Vers 470 × 830 = 390 000 cases ; créer le tableau : 1,7 à 5,3 ms (Node). Reconstruction entière non chronométrée |
 | Flottants, ombres | tient, sauf grain à regarder | maillages en flottants 32 bits : pas de 0,25 mm entre 2 048 et 4 096 m ; ombres et air relatifs à la caméra (`moteur.md`, « Limits looked for »). Grain du sol en `fract(sin(…))` (`client/src/decor/sol.ts:97,120`) : émulé en JS, pas de perte nette à 3 200 m ; iPhone non vérifié |
@@ -51,6 +51,6 @@ Six lieux. La porte est celle par où l'on entre ; la normale va du parent vers 
 
 - Ouverts aux voitures, avec voitures garées (règle `garer`), `sansPlace` hérité.
 - Ordre : `fayette` à `maubeuge4`. À chaque lieu : enfant, puis parent (`porte-<enfant>`, vue lointaine). `fayette` fait aussi rebâtir `opera`, partagé avec `haussmann`, puis `augustin`.
-- Serveur (B913) avant d'ouvrir `maubeuge2`.
+- Serveur (T650) à redéployer pour ouvrir ces lieux en ligne (B925).
 - Coût : 6 paquets neufs de 2 Mio au plus, chargés à l'approche ; page inchangée ; au plus 150 appels et 350 000 triangles par vue (à mesurer).
 - Risques : `maubeuge3` et `maubeuge4` (longs ; gare du Nord et ses annexes le long de la rue) ; si un paquet déborde, couper en deux avant tout détail. Relevés T628 (`maubeuge1`, `maubeuge2`) et T629 à recaler sur ce découpage.
