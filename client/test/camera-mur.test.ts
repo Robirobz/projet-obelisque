@@ -1,7 +1,7 @@
 // Caméra contre une façade et terrasses, étals, grilles solides de la rue Royale (T281).
 import { describe, expect, it } from 'vitest';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
-import { BRAS, brasCamera, dansBoite, dansUnMur, ECART_MUR, glisseMur, PRES_MIN, type Mur } from '../src/zones/camera-mur';
+import { dansBoite, dansUnMur, ECART_MUR, glisseMur, PRES_MIN, suivi, TAGS_MUR, tenirCamera, type Mur } from '../src/zones/camera-mur';
 import { dehors, immeuble } from '../src/decor/devant';
 import { fermerZone, ouvrirZone } from '@shared/world';
 import { collideStatics } from '@shared/walker';
@@ -60,16 +60,24 @@ describe('murs, terrasses, étals et grilles sont solides', () => {
   });
 });
 
-describe('terrasses du jardin : la caméra se rapproche au lieu d’y entrer', () => {
-  const mur: Mur = { tag: 'zone-terrasse', x: 0, y: -5, hw: 20, hh: 5, z: 4.3 }, jamais = () => false, o: [number, number] = [0, 0];
-  const bras = (x: number, y: number, yaw: number, murs: Mur[] = [mur]) => brasCamera(murs, jamais, x, y, Math.cos(yaw), Math.sin(yaw), 6, 2.9, o);
-  it('jamais dans le mur, quel que soit le regard ; bras entier au large', () => {
-    for (const y of [0.31, 0.5, 1, 2, 4]) for (let k = 0; k < 72; k++) { const a = k / 36 * Math.PI, d = bras(1, y, a); expect(d).toBeGreaterThanOrEqual(BRAS.min); expect(d).toBeLessThanOrEqual(6); expect(dansUnMur([mur], 1 - Math.cos(a) * d + o[0], y - Math.sin(a) * d + o[1]), `y ${y}, regard ${k * 5}°`).toBe(false); }
-    expect(bras(0, 12, Math.PI / 2)).toBe(6); expect(Math.hypot(o[0], o[1])).toBe(0); expect(bras(1, 1, -Math.PI / 2)).toBe(6);
+describe('terrasses du jardin : la caméra longe le mur et monte au lieu d’y entrer (T573)', () => {
+  const mur: Mur = { tag: 'zone-terrasse', x: 0, y: -5, hw: 20, hh: 5, z: 4.3 }, aire = [{ x: 0, y: 0, hw: 100, hh: 100 }];
+  const pose = (x: number, y: number, yaw: number, murs: Mur[] = [mur], m = suivi(), dt = 1) => { const cx = Math.cos(yaw), cy = Math.sin(yaw), c = { x: x - cx * 6, y: 2.9, z: -(y - cy * 6) }, v = { x: x + cx * 2, y: 1.5, z: -(y + cy * 2) };
+    const tenue = tenirCamera(m, murs, TAGS_MUR, aire, false, c, v, x, y, cx, cy, dt); return { tenue, x: c.x, y: -c.z, z: c.y, recul: Math.hypot(c.x - x, -c.z - y), loin: Math.hypot(c.x - x, -c.z - y, c.y - 1.1), vise: v }; };
+  it('jamais dans le mur ni collée au joueur, quel que soit le regard ; à sa place au large', () => {
+    for (const y of [0.31, 0.5, 1, 2, 4]) for (let k = 0; k < 72; k++) { const p = pose(1, y, k / 36 * Math.PI); expect(p.loin, `y ${y}, regard ${k * 5}°`).toBeGreaterThan(2.8); expect(dansUnMur([mur], p.x, p.y), `y ${y}, regard ${k * 5}°`).toBe(false); }
+    for (const p of [pose(0, 12, Math.PI / 2), pose(1, 1, -Math.PI / 2)]) { expect(p.tenue).toBe(false); expect(p.recul).toBeCloseTo(6, 9); expect(p.z).toBe(2.9); }
+    // dos au mur : au-dessus de lui, le regard vers le bas
+    const p = pose(0, 0.4, Math.PI / 2); expect(p.recul).toBeLessThan(0.5); expect(p.z).toBeGreaterThan(4); expect(p.vise.y).toBeLessThan(1);
   });
-  it('le bras varie sans saut quand le joueur s’approche ; un muret ou un arbre ne compte pas', () => {
-    let a = bras(0, 9, Math.PI / 2); for (let y = 9; y > 1.2; y -= 0.05) { const b = bras(0, y, Math.PI / 2); expect(Math.abs(b - a)).toBeLessThan(0.3); a = b; }
-    expect(bras(0, 1, Math.PI / 2, [{ ...mur, z: 0.7 }])).toBe(6); expect(bras(0, 1, Math.PI / 2, [{ ...mur, tag: 'zone-arbre' }])).toBe(6);
+  it('elle monte sans saut quand le joueur recule vers le mur ; un muret ou un arbre ne compte pas', () => {
+    let a = pose(0, 9, Math.PI / 2); for (let y = 9; y > 0.4; y -= 0.05) { const b = pose(0, y, Math.PI / 2); expect(Math.hypot(b.recul - a.recul, b.z - a.z)).toBeLessThan(0.3); a = b; }
+    expect(pose(0, 1, Math.PI / 2, [{ ...mur, z: 0.7 }]).tenue).toBe(false); expect(pose(0, 1, Math.PI / 2, [{ ...mur, tag: 'zone-arbre' }]).tenue).toBe(false);
+  });
+  it('le mur disparu (lieu refermé), elle reprend sa place en douceur, puis rien ne la tient', () => {
+    const m = suivi(); let a = pose(0, 0.4, Math.PI / 2, [mur], m), n = 0; expect(a.tenue).toBe(true);
+    for (; a.tenue && n < 200; n++) { const b = pose(0, 0.4, Math.PI / 2, [], m, 1 / 60); expect(Math.abs(b.recul - a.recul)).toBeLessThan(0.3); a = b; }
+    expect(a.recul).toBeCloseTo(6, 9); expect(n).toBeLessThan(120);
   });
 });
 
