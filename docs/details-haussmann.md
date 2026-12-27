@@ -241,5 +241,33 @@ Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, bud
 | s 172–182 | 10 | mode | & Other Stories | & Other Tales | non vue | mannequins | T | OSM 01/26 |
 | s 190–213 | 23 | sport | Adidas | Adelias | panneaux blanc grisé `#c8cec9`, baies noires, sigle blanc au-dessus des portes | mannequins, écran | E | photo 02/25, OSM 12/25 |
 | s 213–223 | 10 | boulangerie | Chez Meunier | Chez Moulin | granit, vitrine noire, capitales crème larges | pains | T | photo 02/25 |
-| s 223–290 | 67 | épicerie du grand magasin | Galeries Lafayette Gourmet | Galeries Fayolette Gourmet | granit brun, cadres noirs, lettres dorées, touches rouges | étals éclairés | E | photo 02/25, OSM 12/26 |
-| s 430–448 | 18 | banque | Société Générale | Banque | pierre, rouge et noir | aucune | T | OSM 08/26 |
+| s 223–290 | 67 | épicerie du grand magasin | Galeries Lafayette Gourmet | voir section 8 (T569) | granit brun, cadres noirs, lettres dorées, touches rouges | étals éclairés | E | photo 02/25, OSM 12/26 |
+| s 430–448 | 18 | banque | Société Générale | voir section 8 (T569) | pierre, rouge et noir | aucune | T | OSM 08/26 |
+
+## 8. Le bout est du boulevard (T569, 27 décembre 2026)
+
+Relevé : OpenStreetMap (données du 26 décembre 2026), photos de rue Panoramax (contributeur « amicklew », 19 février 2025, CC BY-SA 4.0 ; « immergis », 22 juillet 2025, Licence Ouverte), toutes regardées, aucune copiée ni gardée. Wikimedia Commons a refusé la recherche (trop de demandes) : non utilisé cette fois. Mètres de l'axe (`s`) et mur (`x`) du repère de `haussmann` ; longueurs à ±2 m, hauteurs à l'œil sur photo, ±10 %.
+
+### Le siège de la banque (s 363 à 448, sud)
+Jacques Hermant, 1906–1912, en partie inscrit. De l'ouest à l'est : rotonde (rayon 5,8 m), aile de neuf travées dont une de distributeurs (s 378), pavillon d'entrée de trois portes en avant de 90 cm (s 399 à 413), aile de dix travées, rotonde (rayon 5 m, l'agence).
+- Soubassement lisse 2,25 m ; arcades à refends jusqu'à 7,75 ; balcon continu 8,5 ; deux étages sous un entablement à 17,25 ; attique jusqu'à 21,6 ; comble d'ardoise, 25 m. Pavillon : fronton sculpté (24 à 28 m), figures de femmes à l'attique, haut toit carré, 34,5 m.
+- Portes noires à médaillons de bronze ; plaques noires à lettres blanches ; carré rouge et noir. Dans le jeu : « Société Généreuse », carré partagé en biais, rouge en haut, noir en bas, un trait blanc entre les deux.
+- La coupole de verre du hall ne se voit pas de la rue : non dessinée.
+
+### Les commerces
+
+| s | m | Métier | Réel | Jeu | Devanture, enseigne | Vitrine | Rang | Source |
+|---|---|---|---|---|---|---|---|---|
+| s 224–252, sud | 28 | épicerie de grand magasin | Galeries Lafayette Gourmet | Fayolette Gourmet | pierre, baies de fonte noire, lettres grises, marquise plate de fer et de verre | mur rouge, trois lampes rondes, étals | P | photo 02/25, OSM 12/26 |
+| s 252–297, sud et retour rue Scribe | 31 + 22 | maison, décoration | Galeries Lafayette Maison (35 bd Haussmann) | Fayolette Maison | la même ; écriture blanche au pinceau sur rouge à l'angle ; bannières rouges | meubles, vaisselle, tissus | P | photo 02/25 et 07/25, OSM 12/26 |
+| s 302, x 52 (17 rue Scribe) | 10 | mode | Uniqlo | Unikoto | blanc, carré rouge | portants | T | OSM 05/26 |
+| s 430–448, sud | 18 | banque, agence | Société Générale | Société Généreuse | rotonde du siège | aucune | — | OSM 08/26 |
+| s 461–495, x -36 (1-3 rue La Fayette) | 29 | mode | H&M | Henri & Mila | grand nom rouge manuscrit | mannequins | E | photo 02/25 |
+| s 472–477, x 22 à 43 | 26 | lingerie | Etam | Étamine | bandeau et cadres rouges | mannequins | E | photo 02/25 |
+| s 492–515, x 14 à 18 | 19 | beauté | Sephora | Séphirine | noir, capitales blanches | flacons | E | photo 02/25 |
+| s 492, x -18 (pointe) | 5 | fermé (chaussures) | Minelli, fermé | — | rideau | aucune | T | photo 07/25 |
+| s 504–512, x -16 | 9 | maroquinerie | Bottega Veneta | Bottega Laguna | vert sombre, capitales crème | sacs | T | OSM 12/26 |
+| s 505–514, x -33 | 9 | bar | Flores | Bar de l'Églantier | grenat, store | tables | T | OSM |
+
+Relevés, pas dessinés : France Chaussures (525), Haussmann à Paris (539), Ulla Popken (545), Exki (509) : hors de vue de ce qu'on atteint ; Il Gelato del Marchese, Chanel, Panasia, Lafayette Café : dans les magasins, sans devanture sur rue.
+Recherche des noms sur le web, le 27 décembre : aucun commerce trouvé sous « Société Généreuse », « Séphirine », « Henri & Mila », « Bottega Laguna », « Unikoto », « Bar de l'Églantier » (voisins : Grace & Mila, L'Églantine). INPI : à vérifier à la main.

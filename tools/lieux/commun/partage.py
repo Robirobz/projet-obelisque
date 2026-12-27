@@ -4,7 +4,7 @@ n'est pas chargé : les mêmes triangles et la même feuille de sol, donc rien n
 
 Fiche du lieu entier : `style.partage` { `enfant`, `y` : la porte, `murs` [x, y] : les murs à gauche de x sont coupés à cet y (la limite de deux
 immeubles) }. Fiche de l'enfant : `constructeur` "partage", `releve_de`. Bâtir les deux à tout changement de l'un."""
-import io, json, math, os
+import copy, io, json, math, os
 
 import numpy as np
 from PIL import Image
@@ -20,11 +20,12 @@ from zones_madeleine import dallage, morceau, vus
 from zones_outils import KERB_H, Maille, ReliefRenvoi, lin, trancher, webp
 
 RECOUVRE, PRES, PIXELS = 3.0, 34.0, 14                                            # recouvrement des aires ; troncs du voisin en vraies copies ; plus petit triangle gardé, toutes vues comprises
-VIDE = (1184, 1384)                                                               # rangs de l'atlas des façades (2048, du pied vers le haut) qu'aucune façade de l'enfant ne lit
+VIDE = ((1496, 1576), (1168, 1396))                                                               # rangs de l'atlas des façades (2048, du pied vers le haut) qu'aucune façade de l'enfant ne lit
 AU_SOL = ('z-sol', 'z-bordure', 'z-peinture')
 # les tons à moins d'un appel : une ombre portée passe au ton des murs dos au soleil (T455)
 TONS = {'z-mur-ombre': 'z-mur-dos', 'z-mur-b': 'z-mur', 'z-mur-ombre-b': 'z-mur-dos', 'z-mur-dos-b': 'z-mur-dos', 'z-magasin-ombre': 'z-magasin'}
 
+CUITS = {'z-mur-opera': ('opera', 1.0), 'z-est-ombre': ('est', 1.35), 'z-est-vitrines': ('est', 0.84), 'z-est-soleil': ('est', 1.35)}      # T569 : vues de l'autre bout, ces pièces n'ont plus de texture ; éclat de leur matériau
 PIERRE = {'vcFlatP': 'vcFlat'}                                                    # le même matériau dans un lieu, sans la photo de la place
 
 
@@ -41,8 +42,16 @@ def vues(porte, x, sens):
     return r
 
 
+def entiere(entier):
+    """La fiche de la rue entière : celle du parent, plus ce que l'enfant dit de son bout (T569 : `volumes`, `commerces_est`), pour que chacun garde ses listes."""
+    f = copy.deepcopy(F.fiches()[entier]); st = f['paquet']['style']; e = F.fiches()[st['partage']['enfant']]['paquet']['style']
+    for k in ('volumes', 'commerces_est'):
+        if k in e: st[k] = [*st.get(k, []), *e[k]]
+    return f
+
+
 def construire(nom, fiche):
-    entier = fiche['paquet'].get('releve_de', nom); f = F.fiches()[entier]; B = Entier(entier, f, json.load(open(os.path.join(DONNEES, entier + '.json'), encoding='utf-8')))
+    entier = fiche['paquet'].get('releve_de', nom); f = entiere(entier); B = Entier(entier, f, json.load(open(os.path.join(DONNEES, entier + '.json'), encoding='utf-8')))
     sim, vie, mailles, textures, mats, comptes, copies = B.rendre(); p = f['paquet']['style']['partage']; ici = 0 if nom == entier else 1; Y = p['y']; rl = B.rl
     retour = RepereLieu(*rl.lieu(0, 0), 90.0 - math.degrees(rl.a)); poses = np.array(next(c for c in copies if c['nom'] == 'platanes')['poses'], float).reshape(-1, 5)
     A = np.array([(*rl.lieu(q[0], -q[2]), q[4]) for q in poses]); parts = ([], [])
@@ -108,7 +117,7 @@ def lointain(B, moi, lui, pre, Y, sens, A, textures, mats):
     for e, g in zip(bati, gardes):
         k = TONS.get(e['mat'], e['mat'])
         if k == 'z-magasin-soleil' and g.sum() < 60: k = 'z-magasin'
-        if k == 'z-mur-opera': cuire(V, morceau(e['m'], g), textures, mats)
+        if k in CUITS: cuire(V, morceau(e['m'], g), textures, *CUITS[k])
         elif g.any(): joindre(V if k in ('vcFlat', 'vcFlatP') else L.setdefault(k, Maille(e['m'].attrs)), morceau(e['m'], g), 'ombre' in e['mat'] and k != e['mat'] and L[k].n() > 0)
     for a, b, ech in A:
         if (b - Y) * sens > PRES: V.prisme(a, b, 0.24 * ech, 0.16 * ech, 0, 5.6 * ech, 4, (158, 150, 130))
@@ -130,34 +139,35 @@ def lointain(B, moi, lui, pre, Y, sens, A, textures, mats):
     return [dict(nom=pre + '-sol', mat='z-sol', m=S, ombre=1), dict(nom=pre + '-volumes', mat='vcFlat', m=V)] + [dict(nom=pre + k[1:], mat=k, m=m) for k, m in L.items() if m.tri()]
 
 
-def cuire(V, m, textures, mats):
+def cuire(V, m, textures, feuille, gain):
     """Une pièce lointaine sans sa texture : chaque triangle à la teinte moyenne de ce qu'il en montrait. Pour l'aile de l'Opéra, à 110 m et plus : un appel et 1,8 Mio de moins."""
     if not m.tri(): return
-    im = np.asarray(Image.open(io.BytesIO(next(t for t in textures if t['nom'] == 'opera')['data'])).convert('RGB'), float) / 255; im = np.where(im <= 0.04045, im / 12.92, ((im + 0.055) / 1.055) ** 2.4); H, W, _ = im.shape
+    im = np.asarray(Image.open(io.BytesIO(next(t for t in textures if t['nom'] == feuille)['data'])).convert('RGB'), float) / 255; im = np.where(im <= 0.04045, im / 12.92, ((im + 0.055) / 1.055) ** 2.4); H, W, _ = im.shape
     p, uv, n = (np.array(m.a[k]).reshape(-1, c) for k, c in (('position', 3), ('uv', 2), ('normal', 3))); K = [np.array(q) for q in ((0.8, 0.1, 0.1), (0.1, 0.8, 0.1), (0.1, 0.1, 0.8), (0.34, 0.33, 0.33), (0.45, 0.45, 0.1), (0.1, 0.45, 0.45), (0.45, 0.1, 0.45))]
     for t in np.array(m.idx).reshape(-1, 3):
-        c = np.mean([im[int(np.clip(q[1] * H, 0, H - 1)), int(np.clip(q[0] * W, 0, W - 1))] for q in (k @ uv[t] for k in K)], 0); V.plan([(a, -b, z) for a, z, b in p[t]], c.tolist(), (n[t[0]][0], -n[t[0]][2], n[t[0]][1]))
+        c = np.mean([im[int(np.clip(q[1] * H, 0, H - 1)), int(np.clip(q[0] * W, 0, W - 1))] for q in (k @ uv[t] for k in K)], 0); V.plan([(a, -b, z) for a, z, b in p[t]], (c * gain).tolist(), (n[t[0]][0], -n[t[0]][2], n[t[0]][1]))
 
 
 def matieres(tout, textures, mats, resserrer):
     """Les textures et matériaux que ces maillages emploient ; `resserrer` : l'atlas des grands magasins réduit aux carreaux d'ici, ceux de la vue lointaine à moitié."""
-    if resserrer: textures = facade(tout, magasins(tout, textures))
+    if resserrer: textures = facade(tout, magasins(tout, textures), VIDE)
     m = [k for k in mats if any(e['mat'] == k['nom'] for e in tout) or k['nom'] in ('z-sol', 'z-platane')]; la = {t for k in m for t in k['tex'].values()}
     return [t for t in textures if t['nom'] in la], m
 
 
-def facade(tout, textures):
-    """L'atlas des façades sans les rangs `VIDE` (1 Mio)."""
-    a, b = VIDE; H = 2048
-    for e in tout:
-        if not e['mat'].startswith('z-mur') or e['mat'] == 'z-mur-opera': continue
-        uv = np.array(e['m'].a['uv'], float).reshape(-1, 2); v = uv[:, 1] * H; T = v[np.array(e['m'].idx).reshape(-1, 3)]; assert ((T.max(1) < a - 4) | (T.min(1) > b + 4)).all(), e['nom']
-        uv[:, 1] = np.where(v > b, v - (b - a), v) / (H - b + a); e['m'].a['uv'] = uv.reshape(-1).tolist()
-    def couper(t):
-        k = H // t['h']; n = lambda v: np.concatenate([v[:a // k], v[b // k:]])
-        if t['c']: return dict(t, h=t['h'] - (b - a) // k, data=n(np.frombuffer(bytes(t['data']), np.uint8).reshape(t['h'], t['l'], t['c'])).tobytes())
-        return dict(t, h=t['h'] - (b - a) // k, data=webp(np.ascontiguousarray(n(np.asarray(Image.open(io.BytesIO(t['data'])).convert('RGB')))), 90))
-    return [couper(t) if t['nom'] in ('facade', 'facade-m') else t for t in textures]
+def facade(tout, textures, vides, H=2048):
+    """L'atlas des façades sans les rangs `vides` [(du pied, au haut)], du plus haut au plus bas (1,6 Mio)."""
+    for a, b in vides:
+        for e in tout:
+            if not e['mat'].startswith('z-mur') or e['mat'] == 'z-mur-opera': continue
+            uv = np.array(e['m'].a['uv'], float).reshape(-1, 2); v = uv[:, 1] * H; T = v[np.array(e['m'].idx).reshape(-1, 3)]; assert ((T.max(1) < a - 4) | (T.min(1) > b + 4)).all(), e['nom']
+            uv[:, 1] = np.where(v > b, v - (b - a), v) / (H - b + a); e['m'].a['uv'] = uv.reshape(-1).tolist()
+        def couper(t):
+            k = H // t['h']; n = lambda v: np.concatenate([v[:a // k], v[b // k:]])
+            if t['c']: return dict(t, h=t['h'] - (b - a) // k, data=n(np.frombuffer(bytes(t['data']), np.uint8).reshape(t['h'], t['l'], t['c'])).tobytes())
+            return dict(t, h=t['h'] - (b - a) // k, data=n(t['data'] if isinstance(t['data'], np.ndarray) else np.asarray(Image.open(io.BytesIO(t['data'])).convert('RGB'))))
+        textures = [couper(t) if t['nom'] in ('facade', 'facade-m') else t for t in textures]; H -= b - a
+    return [dict(t, data=webp(np.ascontiguousarray(t['data']), 90)) if t['nom'] == 'facade' else t for t in textures]
 
 
 def magasins(tout, textures):

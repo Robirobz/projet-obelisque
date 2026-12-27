@@ -31,7 +31,7 @@ def bande_maisons(T):
 
 
 class Maisons(FC.Facades):
-    def __init__(self, *a, **k): super().__init__(*a, **k); self.fronts = 0; self.perces = 2; self.second_ton = self.souche_fine = False; self.balcons = ((1, 4),); self.civils = set(); self.vitrines, self.vides = [], []
+    def __init__(self, *a, **k): super().__init__(*a, **k); self.fronts = 0; self.perces = 2; self.second_ton = self.souche_fine = False; self.balcons = ((1, 4),); self.civils = set(); self.vitrines, self.vides, self.coin = [], [], False
 
     def mats(self):
         # le second ton reste au catalogue des matières : le repli d'un lieu voisin (raccord.py) le lit
@@ -55,7 +55,7 @@ class Maisons(FC.Facades):
 
     def rangee(self, x0, y0, x1, y1, nx, ny, genre, relief, graine, coupes=(0, 0), maisons=None, toit=FC.TOIT):
         """T451 : une rangée d'immeubles ordinaires ('N', relief 2) prend le dessin des fronts : baies percées, consoles, balcons, devantures."""
-        if genre != 'N' or relief != 2 or math.dist((x0, y0), (x1, y1)) < 7 and not self.vitrines: return super().rangee(x0, y0, x1, y1, nx, ny, genre, math.ceil(relief), graine, coupes, maisons, toit)
+        if genre != 'N' or relief != 2 or math.dist((x0, y0), (x1, y1)) < 7 and not self.coin: return super().rangee(x0, y0, x1, y1, nx, ny, genre, math.ceil(relief), graine, coupes, maisons, toit)
         L = math.hypot(x1 - x0, y1 - y0); M = maisons or FC.maisons_tirees(L, graine)
         self.front(x0, y0, x1, y1, nx, ny, [(a, b, h, max(1, round((h - A.RDC) / A.ETAGE)), 'c' if graine in self.civils else 'hlr'[int(d)], int(d)) for a, b, h, d in M], toit, graine, coupes, True)
 
