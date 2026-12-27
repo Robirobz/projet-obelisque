@@ -1,8 +1,6 @@
 // T654, étape 5 (B982) : les portes `peletier`/`maubeuge1` et `maubeuge1`/`maubeuge2` passées en voiture à 8 et 14 m/s, dans les deux sens :
-// le lieu d'après est ouvert avant la voiture, aucune barrière ne la freine, aucun choc, deux lieux chargés au plus. Les lieux encore hors jeu
-// sont versés au catalogue pour l'essai seulement. Témoin : avec un téléchargement de 20 s, la barrière fermée retient la voiture.
+// le lieu d'après est ouvert avant la voiture, aucune barrière ne la freine, aucun choc, deux lieux chargés au plus. Témoin : avec un téléchargement de 20 s, la barrière fermée retient la voiture.
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-vi.mock('@shared/lieux', async o => { const m = await o(), rue = ['fayette', 'peletier', 'maubeuge1', 'maubeuge2']; return { ...m, LIEUX: [...m.LIEUX, ...m.HORS_JEU.filter(z => rue.includes(z.nom))] }; });
 vi.mock('../src/zones/inst', async o => ({ ...(await o()), monterCopies: () => ({ mailles: [], geometries: [], maj() {} }) }));
 // décompresser une fois chaque paquet
 vi.mock('../src/zones/paquet', async o => { const m = await o(), vus = new Map(); return { ...m, decompresser: async f => { const k = f.length + ':' + f[9]; if (!vus.has(k)) vus.set(k, await m.decompresser(f)); return vus.get(k); } }; });

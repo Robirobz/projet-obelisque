@@ -1,9 +1,7 @@
 // T655, étape 5 (B987) : les portes `maubeuge2`/`maubeuge3` et `maubeuge3`/`maubeuge4` passées en voiture à 8 et 14 m/s, dans les deux sens,
 // au milieu de la file : le lieu d'après est ouvert avant la voiture, aucune barrière ne la freine, aucun choc, deux lieux chargés au plus,
-// et aucune façade de vue lointaine (couleurs de sommet) n'est dessinée à moins de 35 m, image par image, pas plus à 4 m/s (un coureur). Les lieux encore hors
-// jeu sont versés au catalogue pour l'essai seulement. Témoin : avec un téléchargement de 20 s, la barrière fermée retient la voiture.
+// et aucune façade de vue lointaine (couleurs de sommet) n'est dessinée à moins de 35 m, image par image, pas plus à 4 m/s (un coureur). Témoin : avec un téléchargement de 20 s, la barrière fermée retient la voiture.
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-vi.mock('@shared/lieux', async o => { const m = await o(), rue = ['fayette', 'peletier', 'maubeuge1', 'maubeuge2', 'maubeuge3', 'maubeuge4']; return { ...m, LIEUX: [...m.LIEUX, ...m.HORS_JEU.filter(z => rue.includes(z.nom))] }; });
 vi.mock('../src/zones/inst', async o => ({ ...(await o()), monterCopies: () => ({ mailles: [], geometries: [], maj() {} }) }));
 // décompresser une fois chaque paquet
 vi.mock('../src/zones/paquet', async o => { const m = await o(), vus = new Map(); return { ...m, decompresser: async f => { const k = f.length + ':' + f[9]; if (!vus.has(k)) vus.set(k, await m.decompresser(f)); return vus.get(k); } }; });

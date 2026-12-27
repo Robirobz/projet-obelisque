@@ -26,7 +26,7 @@
    "nom": "Grande Synagogue de la Victoire",
    "x": 532,
    "y": 1483,
-   "rang": 1,
+   "rang": 3,
    "etat": "pas visible",
    "traits": [],
    "sources": [
@@ -78,7 +78,7 @@
    "nom": "younited-credit",
    "x": 631,
    "y": 1587,
-   "rang": 2,
+   "rang": 3,
    "etat": "rien de particulier",
    "traits": [],
    "sources": [
@@ -92,7 +92,7 @@
    "nom": "Trainline",
    "x": 583,
    "y": 1504,
-   "rang": 2,
+   "rang": 3,
    "etat": "pas visible",
    "traits": [],
    "sources": [
@@ -106,7 +106,7 @@
    "nom": "Hôtel Bélanger",
    "x": 567,
    "y": 1500,
-   "rang": 2,
+   "rang": 3,
    "etat": "pas visible",
    "traits": [],
    "sources": [
@@ -120,7 +120,7 @@
    "nom": "Institut Pratique de Journalisme",
    "x": 577,
    "y": 1521,
-   "rang": 2,
+   "rang": 3,
    "etat": "pas visible",
    "traits": [],
    "sources": [

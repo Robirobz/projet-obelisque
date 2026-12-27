@@ -9,13 +9,13 @@ import { cars, el, walker } from './monde';
 import { driving, mode } from './voiture';
 import { remotes } from './reseau';
 import { REPERES } from './carte-data';
-import { BORDS, cadrer, coins, corps, decoder, ecarter, entre, FLECHE, lieux, PASTILLE, placer, ROND, serrer, SIGNES, surLieu, versAngle, versNord, type Choix, type Lieu, type Nom, type Pose, type Pt, type Vue } from './carte-plan';
+import { BORDS, cadrer, coins, corps, decoder, ecarter, entre, FLECHE, lieux, ordonner, ouvrirSur, PASTILLE, placer, ROND, serrer, SIGNES, surLieu, versAngle, versNord, type Choix, type Lieu, type Nom, type Pose, type Pt, type Vue } from './carte-plan';
 
 const boite = el('carte'), toile = boite.querySelector('canvas')!, pions = el('pions'), bouton = el('plan'), ville = el('carteVille');
 const ENCRE = '#2a2233', PAPIER = '#fff6e2', DUREE = 480;
 interface Fond { contour: Path2D; eau: Path2D; verts: Path2D; avenues: Path2D; ilots: Path2D; place: Path2D; signes: Record<string, Path2D>; bord: Pt[]; police: string }
 let fond: Fond | null = null, ouverte = false, sale = false;
-let L: Lieu[] = [], noms: Nom[] = [], points: Pt[] = [];
+let L: Lieu[] = [], noms: Nom[] = [];
 // `pres` (l'ouverture) et `tout` (Paris) suivent la taille de l'écran ; `vue` est l'un des deux objets tant qu'aucun doigt n'a touché la carte
 const pres = {} as Vue, tout = {} as Vue;
 let boucle = 0, serre = false;
@@ -37,13 +37,16 @@ function preparer(): Fond {
     bord: contour.flat(), police: getComputedStyle(document.body).fontFamily,
   };
 }
+// l'ouverture : les lieux du cœur, ou là où je suis s'ils sont trop loin de moi
+let marge = [0, 0, 0, 0];
+const cadrerPres = (): void => { const s = moiMeme(); Object.assign(pres, ouvrirSur(L, versNord(s.x, s.y), w, h, BORDS.map((b, i) => b + marge[i]))); };
 const plume = (n: Nom) => `${n.gris ? 600 : 700} ${corps(n)}px ${fond!.police}`;
 function mesurer(): void {
   // les encoches : le remplissage de #pions les porte (index.html)
-  const s = getComputedStyle(pions), marge = [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft].map(parseFloat);
+  const s = getComputedStyle(pions); marge = [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft].map(parseFloat);
   w = boite.clientWidth; h = boite.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2);
   toile.width = Math.round(w * dpr); toile.height = Math.round(h * dpr);
-  Object.assign(pres, cadrer(points, w, h, BORDS.map((b, i) => b + marge[i]))); Object.assign(tout, cadrer(fond!.bord, w, h, [12, 12, 12, 12])); sale = true;
+  cadrerPres(); Object.assign(tout, cadrer(fond!.bord, w, h, [12, 12, 12, 12])); sale = true;
 }
 
 // Le passage secret, un autre monde et un manège n'ont pas de carte (leur bouton est caché par index.html et actions/foire.ts)
@@ -51,9 +54,8 @@ const interdite = () => ['passage', 'ailleurs', 'manege'].some(c => document.bod
 export function ouvrirCarte(): void {
   if (ouverte || interdite()) return;
   ouverte = true; fond ??= preparer(); g ??= toile.getContext('2d', { alpha: false })!;
-  L = lieux(ZONES, z => !net.online || net.niveauZones >= z.proto); points = L.flatMap(l => (l.ouvert ? l.boites.flatMap(coins) : []));
-  const des = (f: (n: Nom, i: number) => boolean) => L.flatMap(l => l.noms.filter(f).map(n => ({ ...n, gris: !l.ouvert })));
-  noms = [...des((n, i) => !n.signe && i === 0), ...des((n, i) => !n.signe && i > 0), ...des(n => !!n.signe), ...REPERES.map(([t, e, n]): Nom => ({ t, p: [e, n], demi: 0, gris: true }))];
+  L = lieux(ZONES, z => !net.online || net.niveauZones >= z.proto);
+  noms = [...ordonner(L), ...REPERES.map(([t, e, n]): Nom => ({ t, p: [e, n], demi: 0, gris: true }))];
   largeurs.clear(); cotes.clear(); doigts.clear(); vol = null;
   for (const n of noms) { g.font = plume(n); largeurs.set(n, g.measureText(n.t).width); }
   boite.classList.add('on'); bouton.classList.add('on'); mesurer(); vue = pres; serre = false; dire();
@@ -194,5 +196,6 @@ const touche = (e: HTMLElement, f: () => void) => {
 touche(bouton, basculerCarte); touche(el('carteFin'), fermerCarte);
 touche(ville, () => {
   // « Réduire les animations » : le vol est déjà fini à l'image suivante
+  if (loin()) cadrerPres();
   vol = { a: { ...vue }, b: loin() ? pres : tout, t: matchMedia('(prefers-reduced-motion:reduce)').matches ? -1e9 : 0 }; dire();
 });

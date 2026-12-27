@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ZONES, type ZoneCat } from '@shared/zones';
 import * as Lieux from '@shared/lieux';
 import { CABINES } from '@shared/passage';
-import { BORDS, cadrer, coins, corps, decoder, ecarter, entre, FLECHE, lieux, PASTILLE, placer, ROND, serrer, SIGNES, surLieu, versAngle, versNord, type Choix, type Nom, type Pt, type Vue } from '../src/jeu/carte-plan';
+import { BORDS, cadrer, coins, corps, decoder, ecarter, entre, FLECHE, lieux, ordonner, ouvrirSur, PASTILLE, placer, ROND, serrer, SIGNES, surLieu, versAngle, versNord, type Choix, type Nom, type Pt, type Vue } from '../src/jeu/carte-plan';
 import { REPERES } from '../src/jeu/carte-data';
 
 // T455 : le catalogue n'écrit cette liste que si un lieu attend encore ; aucun depuis l'ouverture d'`augustin`
@@ -17,8 +17,10 @@ const dedans = (p: Pt[], [e, n]: Pt): boolean => {
 };
 // largeur d'un texte, un peu large (police système : 0,58 em de moyenne en gras)
 const large = (n: Nom) => n.t.length * corps(n) * 0.58;
-const tri = (L: ReturnType<typeof lieux>) => [...L.flatMap(l => l.noms.filter((n, i) => !n.signe && i === 0)), ...L.flatMap(l => l.noms.filter((n, i) => !n.signe && i > 0)), ...L.flatMap(l => l.noms.filter(n => n.signe))];
-const ouverture = (zones: ZoneCat[], w: number, h: number) => { const L = lieux(zones); return { L, v: cadrer(L.flatMap(l => l.boites.flatMap(coins)), w, h, BORDS) }; };
+const tri = ordonner;
+const ouverture = (zones: ZoneCat[], w: number, h: number) => { const L = lieux(zones); return { L, v: ouvrirSur(L, [0, 0], w, h, BORDS) }; };
+// T652 : passé la rue La Fayette, les lieux sont hors du cadre d'ouverture : on les découvre en glissant, ou de là-bas
+const DEHORS = ['peletier', 'maubeuge1', 'maubeuge2', 'maubeuge3', 'maubeuge4'], COEUR_ZONES = ZONES.filter(z => !DEHORS.includes(z.nom));
 const boite = (p: { nom: Nom; x: number; y: number; w: number }) => [p.x, p.y - corps(p.nom) * 0.62, p.x + p.w, p.y + corps(p.nom) * 0.62];
 const ECRANS = [[568, 320], [667, 311], [667, 375], [844, 390], [932, 430]];
 
@@ -38,28 +40,48 @@ describe('le fond et le jeu se superposent', () => {
 });
 
 describe('les lieux viennent du catalogue', () => {
-  // T652 : la carte va maintenant jusqu'au viaduc de la rue de Maubeuge (1,9 km de plus vers le nord-est) : à l'ouverture son échelle est presque
-  // moitié moindre, et ces noms-ci, eux seuls, peuvent attendre qu'on agrandisse la carte (B989, B996). Mesuré : 8, 9, 6, 5 et 1 absents sur les cinq écrans.
-  const ATTENDENT = ['Rue du Havre', 'Cour Napoléon', 'Cour Carrée', 'Rue de Rivoli', 'Place des Pyramides', 'Quai François-Mitterrand', 'Quai des Tuileries', 'Opéra Garnier', 'Rue La Fayette', 'Rue Le Peletier', 'Rue de Maubeuge', 'Grand Palais'];
-  it.each(ECRANS)('à l\'ouverture (%i × %i) : nommés, sauf des noms désignés qui attendent qu\'on agrandisse la carte (9 au plus), dans l\'écran, sans se toucher ni passer sous un bouton', (w, h) => {
-    const { L, v } = ouverture(ZONES, w, h), noms = tri(L).filter(n => !n.signe), P = placer(noms, v, large, new Map(), (e, n) => surLieu(L, e, n));
-    // un nom par entrée du catalogue (« Rue de Maubeuge » y est quatre fois), plus la place
-    expect(noms.length).toBe(1 + ZONES.reduce((n, z) => n + z.carte.noms.length, 0));
-    const absents = noms.filter(n => !P.some(p => p.nom === n)).map(n => n.t); expect(P.length).toBe(noms.length - absents.length);
-    expect(absents.filter(t => !ATTENDENT.includes(t)), absents.join()).toEqual([]); expect(absents.length, absents.join()).toBeLessThanOrEqual(h < 340 ? 9 : 6);
-    const ecran = P.map(boite).map(([a, b, c, d]) => [a + w / 2 - v.e * v.k, b + h / 2 + v.n * v.k, c + w / 2 - v.e * v.k, d + h / 2 + v.n * v.k]);
+  const noms1 = (L: ReturnType<typeof lieux>) => tri(L).filter(n => !n.signe), dansEcran = (b: number[], w: number, h: number) => b[0] >= 0 && b[1] >= 0 && b[2] <= w && b[3] <= h;
+  const ecrire = (L: ReturnType<typeof lieux>, v: Vue, w: number, h: number) => { const N = noms1(L), P = placer(N, v, large, new Map(), (e, n) => surLieu(L, e, n));
+    return { N, P, ecran: P.map(boite).map(([a, b, c, d]) => [a + w / 2 - v.e * v.k, b + h / 2 + v.n * v.k, c + w / 2 - v.e * v.k, d + h / 2 + v.n * v.k]) }; };
+  const separes = (b: number[], o: number[]) => b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3];
+  it.each(ECRANS)('à l\'ouverture (%i × %i) : nommés (un absent au plus sous 340 px de haut), dans l\'écran, sans se toucher ni passer sous un bouton', (w, h) => {
+    const { L, v } = ouverture(ZONES, w, h), { N, P, ecran } = ecrire(L, v, w, h), duCoeur = new Set(COEUR_ZONES.flatMap(z => z.carte.noms.map(([t, x, y]) => `${t} ${versNord(x, y)}`)).concat(`Place de la Concorde ${versNord(0, 0)}`));
+    // T504 : dix-huit noms ; sur les deux écrans les plus bas, un nom au plus attend qu'on agrandisse la carte. T652 : les noms des lieux au-delà du
+    // cadre (la rue de Maubeuge) ne comptent pas ici : ils peuvent manquer ou sortir de l'écran, pas toucher un autre nom
+    const estCoeur = (n: Nom) => duCoeur.has(`${n.t} ${n.p}`), tous = N.filter(estCoeur), absents = tous.filter(t => !P.some(p => p.nom === t)).map(n => n.t);
+    expect(tous.length).toBe(duCoeur.size); expect(duCoeur.size).toBeGreaterThan(18);
+    // T651 : dix-neuvième nom, « Rue La Fayette », sous « Boulevard Haussmann » à cette échelle : lui seul attend en plus qu'on agrandisse la carte (essai suivant)
+    expect(absents.filter(t => t !== 'Rue La Fayette').length, absents.join()).toBeLessThanOrEqual(h < 340 ? 1 : 0);
     const boutons = [[56, 4, 104, 52], [w - 54, 6, w - 10, 50], [w - 142, h - 52, w - 10, h - 8]];
     // T499 : la carte va de Saint-Augustin à la cour Carrée ; sur les deux écrans les plus bas (moins de 340 px), un nom au plus passe sous un bouton
-    const dessous = P.filter((_p, i) => boutons.some(o => !(ecran[i][2] < o[0] || ecran[i][0] > o[2] || ecran[i][3] < o[1] || ecran[i][1] > o[3]))); expect(dessous.length, dessous.map(p => p.nom.t).join()).toBeLessThanOrEqual(h < 340 ? 1 : 0);
+    const dessous = P.filter((p, i) => estCoeur(p.nom) && boutons.some(o => !separes(ecran[i], o))); expect(dessous.length, dessous.map(p => p.nom.t).join()).toBeLessThanOrEqual(h < 340 ? 1 : 0);
     ecran.forEach((b, i) => {
-      expect(b[0] >= 0 && b[1] >= 0 && b[2] <= w && b[3] <= h, P[i].nom.t).toBe(true);
-      for (const o of ecran.slice(i + 1)) expect(b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3], P[i].nom.t).toBe(true);
+      if (estCoeur(P[i].nom)) expect(dansEcran(b, w, h), P[i].nom.t).toBe(true);
+      for (const o of ecran.slice(i + 1)) expect(separes(b, o), P[i].nom.t).toBe(true);
     });
   });
-  it.each(ECRANS)('T651, T652 (%i × %i) : agrandie deux fois, seul « Rue La Fayette » peut encore attendre ; trois fois, tout nom est écrit (témoin : à l\'ouverture, « Rue La Fayette » ne l\'est pas)', (w, h) => {
-    const { L, v } = ouverture(ZONES, w, h), noms = tri(L).filter(n => !n.signe), gene = (e: number, n: number) => surLieu(L, e, n);
-    const absents = (f: number) => { const P = placer(noms, { ...v, k: v.k * f }, large, new Map(), gene); return noms.filter(n => !P.some(p => p.nom === n)).map(n => n.t); };
-    expect(absents(1)).toContain('Rue La Fayette'); expect(absents(2).filter(t => t !== 'Rue La Fayette')).toEqual([]); expect(absents(3)).toEqual([]);
+  it.each(ECRANS)('T652 (%i × %i) : ouvrir la rue de Maubeuge ne change ni l\'échelle ni un seul nom d\'avant (témoin : tout cadrer rétrécit la carte d\'un quart au moins)', (w, h) => {
+    const avant = ouverture(COEUR_ZONES, w, h), apres = ouverture(ZONES, w, h); expect(apres.v).toEqual(avant.v);
+    const ecrits = (o: typeof avant) => ecrire(o.L, o.v, w, h).P.map(p => p.nom.t), A = ecrits(avant), B = ecrits(apres);
+    expect(A.filter(t => !B.includes(t))).toEqual([]); expect(A.length).toBeGreaterThan(16);
+    const tout = cadrer(apres.L.flatMap(l => l.boites.flatMap(coins)), w, h, BORDS); expect(tout.k).toBeLessThan(avant.v.k * 0.75);
+  });
+  it.each(ECRANS)('T652 (%i × %i) : ouverte de la rue Le Peletier ou de la rue de Maubeuge, la carte garde son échelle, me montre hors des boutons et écrit le nom de la rue', (w, h) => {
+    const { L, v } = ouverture(ZONES, w, h), [ht, dr, ba, ga] = BORDS; let suivies = 0;
+    for (const z of ZONES.filter(q => DEHORS.includes(q.nom))) for (const [x, y] of z.aire) {
+      const moi = versNord(x, y), u = ouvrirSur(L, moi, w, h, BORDS), sx = w / 2 + (moi[0] - u.e) * u.k, sy = h / 2 - (moi[1] - u.n) * u.k, ici = `${z.nom} ${x}, ${y}`;
+      expect(u.k, ici).toBe(v.k); expect(sx, ici).toBeGreaterThanOrEqual(ga - 1e-6); expect(sx, ici).toBeLessThanOrEqual(w - dr + 1e-6); expect(sy, ici).toBeGreaterThanOrEqual(ht - 1e-6); expect(sy, ici).toBeLessThanOrEqual(h - ba + 1e-6);
+      const { P, ecran } = ecrire(L, u, w, h), vus = P.filter((_p, i) => dansEcran(ecran[i], w, h)).map(p => p.nom.t);
+      expect(vus.some(t => z.carte.noms.some(n => n[0] === t)), `${ici} : ${vus.join()}`).toBe(true); suivies++;
+    }
+    expect(suivies).toBeGreaterThanOrEqual(DEHORS.length);
+    // au cœur, où que je sois, le cadre ne bouge pas
+    for (const z of COEUR_ZONES) expect(ouvrirSur(L, versNord(z.aire[0][0], z.aire[0][1]), w, h, BORDS)).toEqual(v);
+  });
+  it.each(ECRANS)('T651 (%i × %i) : « Rue La Fayette » s\'écrit dès que la carte est agrandie deux fois, pas avant (témoin : à l\'ouverture, non)', (w, h) => {
+    // T652 : la rue La Fayette continue dans `peletier`, où son second nom a la place sur le plus grand écran
+    const { L, v } = ouverture(ZONES, w, h), noms = tri(L).filter(n => !n.signe), gene = (e: number, n: number) => surLieu(L, e, n), ecrit = (k: number) => placer(noms, { ...v, k }, large, new Map(), gene).some(p => p.nom.t === 'Rue La Fayette');
+    expect([ecrit(v.k), ecrit(v.k * 2)]).toEqual([w === 932, true]);
   });
   it('chaque nom et chaque repère est sur son lieu, chaque signe existe', () => {
     for (const z of ZONES) {
@@ -134,6 +156,8 @@ describe('vues et noms', () => {
     const L = lieux(ZONES), v = cadrer(decoder('contour')[0], w, h, [12, 12, 12, 12]), noms = [...tri(L), ...REPERES.map(([t, x, y]): Nom => ({ t, p: [x, y], demi: 0, gris: true }))];
     const [e, n] = versNord(27.8, -58), P = placer(noms, v, large, new Map(), (a, b) => surLieu(L, a, b), [[e * v.k, -n * v.k, FLECHE]], true).filter(p => p.c >= 0), B = P.map(boite);
     for (const l of L) expect(P.map(p => p.nom.t)).toContain(l.noms[0].t);
+    // T652 : la rue de Maubeuge, quatre lieux, n'est écrite qu'une fois
+    expect(P.filter(p => p.nom.t === 'Rue de Maubeuge').length).toBe(1);
     B.forEach((b, i) => { for (const o of B.slice(i + 1)) expect(b[2] < o[0] || b[0] > o[2] || b[3] <= o[1] || b[1] >= o[3], P[i].nom.t).toBe(true); });
   });
 });

@@ -102,3 +102,7 @@ Toujours **hors jeu**. Clefs de la fiche : `fiche.md`, « Angles, immeuble réce
 - **Limites** (B988, `maubeuge.md`) : le sol du carrefour (celui d'`opera`, plus clair et plus chaud) change de teinte à la ligne ; porte fermée, le sol passé la ligne est celui d'`opera` et devient celui de `fayette` à l'ouverture ; à droite la façade d'`opera` finit en plein immeuble à 92,8 m, avec un pan de mur nu visible à la couture ; trois points de bordure sur 25 n'ont pas la même hauteur à la ligne ; deux commerces non posés (ci-dessus).
 
 **Pas vérifié** : nuit ; temps d'image ; taille de page avant et après ; iPhone ; en ligne. Aucune suite de rendu lancée ; vitest entier non lancé (GitHub).
+
+## T652 : raccord à `peletier` (27 déc., paquet v8)
+
+`peletier.md`, « étape 5 ». `fayette` s'arrête à la porte (s 311) et montre `peletier` au loin ; `retourA` 170 puis 195, parce que `peletier` ouvert derrière soi retardait le retour d'`opera`. Le dernier trait du zigzag est retaillé par la porte. `opera` v6 n'a plus sa façade de fermeture en travers de la rue (97 m après le carrefour).

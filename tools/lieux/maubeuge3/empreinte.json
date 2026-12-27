@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 5,
+  "version": 6,
   "constructeur": "magenta",
   "releve": {
    "bbox": [
@@ -2012,9 +2012,13 @@
     [
      0,
      -35
+    ],
+    [
+     -29.5,
+     470
     ]
    ]
   }
  },
- "sha256": "06ea540904ef06b048d14dfce74e3991bf98b823faa006b2c2e2a5d8caaeba83"
+ "sha256": "9da4672e371f5bb5bf575128eef4f73bf5133e6ee4a96dd8e420d036591d75f4"
 }

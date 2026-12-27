@@ -10,7 +10,7 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 16, zone: {
   proto: 9,
   parent: "opera",
   sansPlace: 0,
-  retourA: 170,
+  retourA: 195,
   x: 411.2,
   y: 1127.5,
   nx: 0.969445,

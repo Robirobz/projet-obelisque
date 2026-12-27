@@ -23,6 +23,14 @@
     1018.6,
     14.2
    ],
+   "sans_fermeture": [
+    [
+     -66,
+     520.5,
+     -39,
+     540
+    ]
+   ],
    "volumes": [
     {
      "dans": [
@@ -195,5 +203,5 @@
    "sel": 3
   }
  },
- "sha256": "36ab8a910c45dc4f099cc1c3a90ecec86d9a54ba782ed15b760ee66e45b270c4"
+ "sha256": "d10dc85e758caab57d44a227da0cace62768a70556c0a2ee931b4d534a352fac"
 }

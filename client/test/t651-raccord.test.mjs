@@ -46,10 +46,10 @@ beforeAll(async () => { [O, F] = await Promise.all(['opera', 'fayette'].map(char
 const murs = p => lot(p, q => !/^(loin|repli|porte)/.test(q)).filter(m => /^z-(mur|est|magasin)/.test(m.mat));
 
 describe('T651 : le boulevard, côté Opéra, et la rue La Fayette', () => {
-  it('chaîne : fayette est en jeu derrière opera, peletier encore hors jeu ; les aires se recouvrent à la porte, même largeur des deux côtés', () => {
+  it('chaîne : fayette est en jeu derrière opera, peletier derrière fayette (T652) ; les aires se recouvrent à la porte, même largeur des deux côtés', () => {
     const z = ZONES.find(q => q.nom === 'fayette'); expect(z, 'fayette dans ZONES').toBeTruthy();
     expect([z.parent, z.porte, z.fermeture]).toEqual(['opera', -2, 'barriere']); expect(z.proto).toBeGreaterThanOrEqual(O.cat.proto);
-    const hors = HORS_JEU.map(q => q.nom ?? q); expect(hors).not.toContain('fayette'); expect(hors).toContain('peletier');
+    expect(HORS_JEU.map(q => q.nom ?? q)).not.toContain('fayette'); expect(ZONES.find(q => q.nom === 'peletier')?.parent).toBe('fayette');
     for (const t of [-13.5, -7, 0, 7, 13.5]) {
       expect(dans(O.cat.aire, jeu(t, -0.5)), `opera ${t}`).toBe(true); expect(dans(O.cat.aire, jeu(t, 1.2)), `opera ${t}`).toBe(false);
       expect(dans(F.cat.aire, jeu(t, -2.5)), `fayette ${t}`).toBe(true); expect(dans(F.cat.aire, jeu(t, -3.6)), `fayette ${t}`).toBe(false);

@@ -79,3 +79,19 @@ Toujours **hors jeu** (raccord à `fayette` à faire). Détail et essai : `maube
 ## T654, étape 5 : paquet v6 (27 déc.)
 
 Rebâti parce que `maubeuge1` change (v5) : la vue lointaine lit son paquet, et `percer` retaille les grandes pièces du sol (`maubeuge1.md`). 1 374 012 puis 1 374 028 octets, 33 523 triangles au pire, 31 appels, 17,9 Mio : rien d'autre ne change. La porte vers `maubeuge1` est passée en voiture et à pied (`maubeuge2.md`, `maubeuge1.md`). Le raccord à `fayette` rebâtira ce paquet : partir de la v6.
+
+## T652, étape 5 : raccord à `fayette`, la rue ouverte jusqu'au viaduc (27 déc., paquet v7)
+
+**En jeu**, avec `maubeuge1` à `maubeuge4` : on va du boulevard Haussmann au viaduc de la rue de Maubeuge, à pied et en voiture. `fayette` v8, `peletier` v7, `maubeuge1` v6, `opera` v6, `maubeuge3` v6, `maubeuge4` v4 ; `maubeuge2` inchangé.
+
+- **Raccord** : `fayette` montre `peletier` en couleurs de sommet (`style.voisin`), `peletier` montre `fayette` de même (`style.repli`) ; fronts coupés à la porte des deux côtés (`fronts_net`). Clefs neuves de `voisin.py` : `large` (largeur du sol percé à la porte), `fond` (où commence le dessous couleur de chaussée).
+- **Façades en travers de la rue** : `opera`, `maubeuge3` et `maubeuge4` fermaient encore la rue par une façade au bord de leur cadre, à 35 à 97 m de la porte ; le lieu d'à côté ouvert, on la voyait barrer la rue et on la traversait. Vu sur la planche de marche, pas par le contrôle. Ôtées (`ouverts` ; `sans_fermeture` pour `opera`, dont le sol doit rester celui de `haussmann` à l'octet). Essai `t652-raccord.test.mjs`, rouge sur `opera` et `maubeuge3` d'avant.
+- **Retour de `peletier` à `opera` d'une traite** : `peletier` gardait la seconde place jusqu'à 150 m de sa porte, `opera` ne se rouvrait qu'à 118 m de la sienne à 14 m/s et sa façade lointaine passait à 15 m de la voiture. Clef neuve au catalogue, `cedeA` 120 (`peletier`) et `retourA` 195 (`fayette`) : 44 m à 14 m/s, 45 m à 8 m/s. Le prix : les voitures garées de `peletier` disparaissent à 120 m au lieu de 150, vues seulement si l'on se retourne.
+- **En voiture** (`t652-portes.test.mjs`) : la rue entière à 8 et 14 m/s (8 aux carrefours tournants), aller et retour, d'une traite : aucun choc, aucun frein, deux lieux au plus ; façade lointaine la plus proche à 39 m (`maubeuge1`, au retour).
+- **La file** de La Fayette est à 1,8 m à droite de l'axe : à gauche, les refuges de la piste cyclable portent feux et potelets jusqu'à 0,2 m de l'axe.
+- **Notables** : quatre bâtiments « pas visible » et un « rien de particulier » passés au rang 3, que l'essai demande une fois le lieu en jeu ; cinq candidats de `maubeuge1` ajoutés au rang 3.
+- **À pied** (sonde aux flèches, rendu logiciel, 844 × 390, trois trajets) : voir « Mesures » ci-dessous.
+
+**Mesures** (sonde) : `opera` à `peletier` 608 m et retour 618 m, `peletier` à `maubeuge2` 639 m, `maubeuge1` au viaduc 1 258 m et retour 1 342 m : aucune image noire, aucune erreur de page, deux lieux au plus, 27 à 97 appels et 47 000 à 157 000 triangles (sans les gens proches ni les photos) ; façade lointaine à 38 m au plus près ; caméra 1,15 m au plus par image pour 0,83 m de marche. Aucun paquet de lieu demandé au démarrage. Page : 4 288,48 puis 4 289,18 ko (+0,7 ko).
+
+**Pas vérifié** : le retour `maubeuge2` à `peletier` à pied sur les derniers paquets (sonde bloquée au carrefour de Châteaudun ; faite entière, 684 m, sur les paquets d'avant la correction des façades, qui ne touche pas ces lieux) ; la voiture au jeu (banc seulement) ; nuit ; temps d'image ; iPhone ; en ligne (serveur à redéployer pour ouvrir ces lieux à plusieurs).

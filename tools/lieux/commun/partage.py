@@ -50,14 +50,24 @@ def entiere(entier):
     return f
 
 
+def percer(m, x0, y0, x1, y1):
+    """T652 : ôte du maillage (repère du dessin) les triangles contenus dans ce rectangle, sauf ceux posés au sol (le mur de fond des façades est du matériau du sol)."""
+    p = np.asarray(m.a['position'], float).reshape(-1, 3); t = np.asarray(m.idx, int).reshape(-1, 3); d = (p[:, 0] > x0) & (p[:, 0] < x1) & (-p[:, 2] > y0) & (-p[:, 2] < y1); t = t[~(d[t].all(1) & (p[:, 1][t].max(1) > 0.5))]
+    s, inv = np.unique(t, return_inverse=True); m.idx = [int(i) for i in inv.reshape(-1)]; m.a = {k: np.asarray(v, float).reshape(len(p), -1)[s].reshape(-1).tolist() for k, v in m.a.items()}
+
+
 def construire(nom, fiche):
     entier = fiche['paquet'].get('releve_de', nom); f = entiere(entier); B = Entier(entier, f, json.load(open(os.path.join(DONNEES, entier + '.json'), encoding='utf-8')))
-    sim, vie, mailles, textures, mats, comptes, copies = B.rendre(); p = f['paquet']['style']['partage']; ici = 0 if nom == entier else 1; Y = p['y']; rl = B.rl
+    sim, vie, mailles, textures, mats, comptes, copies = B.rendre()
+    p = f['paquet']['style']['partage']; ici = 0 if nom == entier else 1; Y = p['y']; rl = B.rl
     retour = RepereLieu(*rl.lieu(0, 0), 90.0 - math.degrees(rl.a)); poses = np.array(next(c for c in copies if c['nom'] == 'platanes')['poses'], float).reshape(-1, 5)
     A = np.array([(*rl.lieu(q[0], -q[2]), q[4]) for q in poses]); parts = ([], [])
     for e in mailles:
         if e.get('modele') and not e['nom'].startswith('du-voisin-'): continue
         m = e['m']; retour.maille(m)
+        # T652 : la façade qui ferme le bord du cadre là où la rue de l'enfant continue ; ôtée après coup, sol et ombres restent les mêmes à l'octet dans les deux lieux
+        if ici == 1:
+            for r in fiche['paquet']['style'].get('sans_fermeture', []): percer(m, *r)
         if e.get('modele'):                                                        # T570 : les commerces en plat, pour les lieux d'à côté ; l'enfant les voit ainsi au loin
             parts[0].append(e if ici == 0 else {**e, 'modele': False}); continue
         if e['nom'] == entier + '-platanes':                                       # un houppier reste d'un seul tenant, avec son arbre

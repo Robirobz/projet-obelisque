@@ -385,8 +385,8 @@ function situer(k: number): void {
   E.lien = PORTES[porteVers(k, ici)]; E.ici = k === ici; E.retour = ici >= 0 && (PARENT[ici] === k || venue === k); E.hors = !E.ici && !touche(k); E.large = sansMurs(k) || (ici >= 0 && ouvert(ici)); E.pres = ici >= 0 && PARENT[ici] === k ? ZONES[ici].retourA : undefined;
 }
 const loinLien = (k: number) => distancePorte(PORTES[porteVers(k, ici)], joueurX, joueurY);
-/** La zone k peut être retirée sans que mon joueur le voie. */
-const cacheeDici = (k: number) => loinLien(k) > VUE_M || !porteEnVue(joueurX, joueurY, PORTES[porteVers(k, ici)]);
+/** La zone k peut être retirée sans que mon joueur le voie. T652 : l'enfant d'une rue trop courte pour deux fois VUE_M cède plus tôt (`cedeA`), sa vue lointaine la remplace. */
+const cacheeDici = (k: number) => loinLien(k) > (PARENT[k] === ici ? ZONES[k].cedeA ?? VUE_M : VUE_M) || !porteEnVue(joueurX, joueurY, PORTES[porteVers(k, ici)]);
 /** Deux zones dessinées au plus : la mienne et une voisine, qui ne change que hors de vue. Une troisième, tenue ouverte par quelque
  *  chose de mobile, reste dans la simulation sans rien coûter à l'image ; une voisine à plus de LOIN_M aussi (elle revient à VUE_M). */
 function dessiner(): void {

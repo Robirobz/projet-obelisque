@@ -15,9 +15,10 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 17, zone: {
   nx: 0.676251,
   ny: 0.736672,
   aire: [[687.683, 1426.856, 9.4, 99.5, -42.55], [750.453, 1547.29, 6.9, 51.95, 10.1]],
-  carte: {"noms": [["Rue Le Peletier", 636, 1545], ["Rue La Fayette", 668, 1405]]},
+  carte: {"noms": [["Rue Le Peletier", 748, 1560], ["Rue La Fayette", 668, 1405]]},
   remplace: ["zone-fayette-loin-peletier-sol", "zone-fayette-loin-peletier-volumes", "zone-fayette-loin-peletier-feuilles"],
   repli: ["repli-sol", "repli-volumes"],
   retourA: 170,
+  cedeA: 120,
   velos: [[686.16, 1414.95, -0.72], [684.18, 1412.7, -0.72]],
 } };

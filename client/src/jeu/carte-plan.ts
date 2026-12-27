@@ -80,6 +80,24 @@ export function cadrer(pts: readonly Pt[], w: number, h: number, [ht, dr, ba, ga
   const k = Math.min((w - ga - dr) / (e1 - e0), (h - ht - ba) / (n1 - n0));
   return { e: (e0 + e1) / 2 + (dr - ga) / 2 / k, n: (n0 + n1) / 2 + (ht - ba) / 2 / k, k };
 }
+/** T652 : jusqu'où va le cadre d'ouverture (m de l'obélisque). Un lieu qui dépasse ne le rétrécit pas : la rue de Maubeuge, 1,9 km plus loin,
+ *  divisait presque l'échelle par deux et effaçait des noms. On le découvre en glissant, ou en ouvrant la carte de là-bas. */
+export const COEUR = 1600;
+const points = (l: Lieu): Pt[] => l.boites.flatMap(coins), proche = (l: Lieu): boolean => points(l).every(p => hypot(p[0], p[1]) < COEUR);
+/** Les noms dans l'ordre où ils prennent leur place : ceux du cœur (le premier de chaque lieu, puis les autres), ceux des lieux lointains, les repères. */
+export function ordonner(L: readonly Lieu[]): Nom[] {
+  const des = (l: Lieu[], f: (n: Nom, i: number) => boolean) => l.flatMap(q => q.noms.filter(f).map(n => ({ ...n, gris: !q.ouvert })));
+  return [...[L.filter(proche), L.filter(l => !proche(l))].flatMap(l => [...des(l, (n, i) => !n.signe && i === 0), ...des(l, (n, i) => !n.signe && i > 0)]), ...des([...L], n => !!n.signe)];
+}
+/** La vue d'ouverture : les lieux ouverts du cœur ; si je suis dans un lieu plus lointain, la même échelle, glissée jusqu'à moi sans montrer plus que nécessaire du gris passé le dernier lieu. */
+export function ouvrirSur(L: readonly Lieu[], moi: Pt, w: number, h: number, bords: readonly number[]): Vue {
+  const O = L.filter(l => l.ouvert), pres = O.filter(proche), v = cadrer(pres.flatMap(points), w, h, bords);
+  if (surLieu(pres, ...moi) || !surLieu(O, ...moi)) return v;
+  const [ht, dr, ba, ga] = bords, tous = O.flatMap(points), glisser = (i: 0 | 1, demi: number): number => {
+    const a = Math.min(...tous.map(p => p[i])) + demi, b = Math.max(...tous.map(p => p[i])) - demi; return Math.max(a, Math.min(b, moi[i]));
+  };
+  return { e: glisser(0, (w - ga - dr) / 2 / v.k) + (dr - ga) / 2 / v.k, n: glisser(1, (h - ht - ba) / 2 / v.k) + (ht - ba) / 2 / v.k, k: v.k };
+}
 /** Entre deux vues (s de 0 à 1) : l'échelle va d'un facteur constant, et le point commun aux deux ne bouge pas à l'écran. */
 export function entre(a: Vue, b: Vue, s: number): Vue {
   const k = a.k * (b.k / a.k) ** s, q = Math.abs(b.k / a.k - 1) < 1e-3 ? s : (1 - a.k / k) / (1 - a.k / b.k);
@@ -121,7 +139,8 @@ export function placer(noms: readonly Nom[], v: Vue, large: (n: Nom) => number, 
   };
   if (gens[0]) prendre(gens[0][0], gens[0][1], FLECHE - 3);
   if (serre) {
-    const N = villes.sort((a, b) => a.p[0] - b.p[0]), demi = Math.ceil(N.length / 2);
+    // une rue en plusieurs lieux n'y est écrite qu'une fois
+    const N = villes.filter((n, i) => villes.findIndex(q => q.t === n.t) === i).sort((a, b) => a.p[0] - b.p[0]), demi = Math.ceil(N.length / 2);
     for (const c of [-1, 1]) {
       const col = (c < 0 ? N.slice(0, demi) : N.slice(demi)).sort((a, b) => b.p[1] - a.p[1]), bord = c * (Math.max(...N.map(n => c * n.p[0] + n.demi)) * k + 22);
       col.forEach((nom, i) => {

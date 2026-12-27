@@ -100,3 +100,7 @@ Toujours **hors jeu** (ouverture après `fayette`, `peletier`, `maubeuge1` et `m
 **Pas vérifié** : le plus grand déplacement de la caméra par image (9,2 m entre deux lectures espacées d'une seconde environ : ne dit rien) ; les valeurs de la distance tenue (l'essai dit plus de 30 m) ; les essais neufs rouges sur les paquets d'avant (pendant la mise au point, les cas des fronts, de la façade en travers et de la file ont échoué tant que les fiches étaient incomplètes) ; les mitoyens de près ; la voiture au jeu ; nuit ; temps d'image ; iPhone ; suites de rendu et vitest entier non lancés.
 
 **Reste** (`maubeuge.md`, « Restes ») : B992, B993.
+
+## T652 : en jeu, façade de fermeture ôtée (27 déc., paquet v6)
+
+La façade qui fermait le bord du cadre en travers de la rue (460 m dans le repère du lieu) se voyait et se traversait une fois le voisin ouvert : un point de plus dans `style.ouverts`. Reste identique. `peletier.md`, « étape 5 ».
