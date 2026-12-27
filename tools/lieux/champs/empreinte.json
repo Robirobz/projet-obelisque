@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 6,
+  "version": 7,
   "constructeur": "champs",
   "releve": {
    "bbox": [
@@ -28,6 +28,28 @@
     125.0
    ],
    "allege": 1,
+   "bancs_copies": [
+    100,
+    2
+   ],
+   "pages_utiles": [
+    4,
+    8
+   ],
+   "fondus": [
+    [
+     "champs-pierre3",
+     "champs-pierre2"
+    ],
+    [
+     "champs-feuillage1",
+     "champs-feuillage2"
+    ],
+    [
+     "champs-mobilier2",
+     "champs-mobilier3"
+    ]
+   ],
    "main": [
     "voile"
    ],
@@ -90,5 +112,5 @@
    ]
   }
  },
- "sha256": "e5b716ebad4c705b16acced88d2d3202fe9a486cd43605bc685ab9776faea852"
+ "sha256": "ea0f30e926a4821ad286004717ee5107c7b63774bee5f3124c1f3cbb52aa78b8"
 }
