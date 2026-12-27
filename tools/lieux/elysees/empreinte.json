@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 5,
+  "version": 6,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -45,6 +45,10 @@
     [
      "elysees-volumes1",
      "elysees-boutiques-relief"
+    ],
+    [
+     "elysees-murs-ombre-a",
+     "elysees-murs-ombre-b"
     ]
    ],
    "blocs_mobilier": 2,
@@ -782,8 +786,9 @@
     -12.7,
     15.1,
     1.0
-   ]
+   ],
+   "barrieres_copies": true
   }
  },
- "sha256": "ddca6836b778ce06e20ec27eb78cf571b99884db75614b0768713a6d69bd0c4b"
+ "sha256": "6a673e85d7e4a0e2303e83e50bd4967bb2328e90c60ce5961004269eb2abef9c"
 }
