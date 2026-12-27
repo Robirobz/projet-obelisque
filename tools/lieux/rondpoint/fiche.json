@@ -2,7 +2,7 @@
   "//": "Brouillon de lieu.py --nouveau : `aire`, `voile`, `coiffes`, `ecran` sont réécrits à chaque construction, sauf ceux que nomme `style.main`.",
   "rang": 20,
   "paquet": {
-    "version": 5,
+    "version": 6,
     "constructeur": "rondpoint",
     "releve": {
       "bbox": [
@@ -255,6 +255,10 @@
           -976,
           -68
         ]
+      ],
+      "porte_large": [
+        -40.0,
+        37.0
       ]
     }
   },
@@ -312,9 +316,9 @@
       ],
       [
         -660.225,
-        -78.55,
+        -78.5,
         48.475,
-        13.55
+        13.5
       ],
       [
         -798.5,
@@ -378,9 +382,9 @@
       ],
       [
         -606.0,
-        -3.0,
+        -1.5,
         9.0,
-        11.0
+        38.5
       ]
     ],
     "carte": {
@@ -406,6 +410,7 @@
       "champs-massifs",
       "champs-chaussee",
       "zone-champs-loin-rondpoint-mur",
+      "zone-champs-loin-rondpoint-mur-dos",
       "zone-champs-loin-rondpoint-volumes",
       "zone-champs-loin-rondpoint-sol",
       "zone-champs-loin-rondpoint-feuilles"
