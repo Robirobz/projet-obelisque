@@ -131,7 +131,8 @@ Ordre et position d'après OSM ; « vue MM/AA » : lu sur une photo (T618, vues 
 | y | Réel | Jeu | Source |
 |---|---|---|---|
 | 0 | Grand hôtel de Normandie | Grand Hôtel de Neustrie | OSM seul |
-| 14 | La Poste | La Poste (bureau, sans logo) | OSM seul |
+| -9 | La Ville d'Argentan (brasserie) | À la Ville d'Alençon | photo 10/26 de `details-havre.md` ; passée de `havre` à ce lieu (T668b), le mur étant à lui |
+| 14 | La Poste | La Postille | OSM seul ; T668b : le vrai nom et ses couleurs étaient à l'écran. Jaune paille et bleu ardoise, aucun logo ; recherche web du 27 déc. : aucun commerce de ce nom trouvé, registre INPI à vérifier à la main |
 | 26 | Okaïdi | Okili | vue 07/26 |
 | 37 | King Jouet | Roi Joujou | vue 07/26 |
 | 42 | Deskeo | Burelio (bureaux) | OSM seul |

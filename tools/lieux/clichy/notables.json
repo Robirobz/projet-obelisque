@@ -231,10 +231,8 @@
    "nom": "Brasserie Wepler",
    "x": -455,
    "y": 2050,
-   "etat": "à faire",
+   "etat": "fait",
    "rang": 1,
-   "tache": "T617",
-   "cout": "une pièce à part",
    "traits": [
     "longs stores rouges à médaillons blancs",
     "terrasse sur le trottoir",
@@ -243,8 +241,10 @@
    "sources": [
     "OpenStreetMap, relevé du 27 déc. 2026",
     "Panoramax (instance OSM France) a637d124, 599e867b, e591c8b3 ; cinéma et édicule non vus",
-    "T661 : nom de jeu sur un bandeau au-dessus de la véranda, tables devant le store du milieu ; ni médaillons ni banc d'huîtres"
-   ]
+    "T661 : nom de jeu sur un bandeau au-dessus de la véranda, tables devant le store du milieu ; ni médaillons ni banc d'huîtres",
+    "T668b : vue à la caméra du jeu depuis la place, à 27 m (-445 ; 2025, cap 112) : devanture rouge sur toute la longueur, bandeau au nom du jeu (non relu lettre à lettre à cette taille), stores, terrasse ; se reconnaît comme la grande brasserie de la place. Toujours ni médaillons ni banc d'huîtres"
+   ],
+   "piece": "tools/lieux/commun/clichy.py def immeubles_pierre"
   },
   {
    "nom": "Immeubles d'angle de la place",

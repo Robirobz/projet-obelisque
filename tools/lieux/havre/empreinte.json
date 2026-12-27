@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 16,
+  "version": 17,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -1201,22 +1201,6 @@
     ],
     [
      [
-      29.07,
-      173
-     ],
-     6.6,
-     "alencon"
-    ],
-    [
-     [
-      35.68,
-      209
-     ],
-     6,
-     "okili"
-    ],
-    [
-     [
       -51.5,
       132.53
      ],
@@ -1389,8 +1373,17 @@
     "atlas_ici": true,
     "portee_fin": 120,
     "mobilier_hors_aire": true
-   }
+   },
+   "pans": [
+    [
+     -113.41,
+     1212.43,
+     -111.5,
+     1208.9
+    ]
+   ],
+   "lazare": true
   }
  },
- "sha256": "179b8edf982cf9b84355268c02ed94f98ab0ffca4d0091a72de44d5165838cc3"
+ "sha256": "f38f7c51e1c516093b94ef8927cb8f9b9327edfdcb0611302c40a07c7feb847b"
 }

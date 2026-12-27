@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 8,
+  "version": 9,
   "constructeur": "clichy",
   "releve": {
    "bbox": [
@@ -566,8 +566,31 @@
      1610.23,
      24.82
     ]
+   ],
+   "fonds": [
+    [
+     -23.3,
+     -0.3,
+     -25.5,
+     3.9,
+     5
+    ],
+    [
+     -25.5,
+     3.9,
+     -72.1,
+     37.6,
+     5
+    ],
+    [
+     -72.1,
+     37.6,
+     -72.4,
+     53.7,
+     5
+    ]
    ]
   }
  },
- "sha256": "e84e1ccca9d8011c71361c4df72af9b2ab17cff1e7e6cabbe427df92e8d389c6"
+ "sha256": "ea1bbd78f5cafb4efddfe3cb0ceb4376ff081293aeb19f1b8d130da9939373c2"
 }
