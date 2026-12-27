@@ -3,6 +3,7 @@
 // traitées à part (contacts.ts), le joueur et le promeneur à pied restent des cercles (walker.ts, pushFromProps).
 import * as det from './maths';
 import { collideStatics, fixesPres, WALKER_R } from './walker';
+import { hauteurPente } from './pentes';
 import { boxU, boxV, halfX, halfY, leveesLisses, mobilierPres, propNearest, pushFromProps, staticGap, revSolides, STATICS, turnX, turnY, type Prop, type StaticShape } from './world';
 import type { Ped } from './peds';
 import { bornerCorps, dansAire } from './zones';
@@ -132,7 +133,8 @@ function pose(p: Ped, r: Pose): void {
 /** Le corps allongé (tilt > 0) sort de ce qu'il traverse : il recule, et s'il n'a pas la place, pivote pour se ranger à côté. Coincé entre
  *  deux obstacles qui le renvoient l'un vers l'autre, il s'arrête à la meilleure place trouvée. */
 export function degage(p: Ped, props: Prop[] | undefined, dt: number): void {
-  if (p.tilt <= 0 || p.duo !== 0 || auRepos(p)) return;
+  // T594 : tombé sur une pente, il y reste : le solide de son pied ne le chasse pas
+  if (p.tilt <= 0 || p.duo !== 0 || auRepos(p) || p.st.z !== undefined && hauteurPente(p.st.x, p.st.y) > 0) return;
   const s = p.st, r = poses.get(p); if (!r) return;
   // titube ou se fend en se relevant : le pas n'est pas celui d'un corps à terre, il recule seulement
   if (!r.neuf) { releve(s.x, s.y, props); recule(p, props, dt); return; }
