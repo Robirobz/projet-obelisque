@@ -17,6 +17,7 @@ import raccord as RA
 import raccord_loin as RL
 import rondpoint_jardin as JA
 import rondpoint_theatre as TH
+import rue_loin as RU
 import sol_lieu as SL
 import vue_lointaine as VL
 from jardin import massif_solide
@@ -81,8 +82,13 @@ class RondPoint(B.Brouillon):
             for a, b in zip(m, m[1:]): a[1] = b[0]
             self.fronts[i] = [tuple(v) for v in m]
 
+    def bouts(self):
+        """T689 : une bouche de `style.fuites` ne finit pas sur une façade au bord du cadre : la rue ou le jardin y file (`rue_loin.py`)."""
+        return [b for b in super().bouts() if not RU.ferme(self.st.get('fuites', []), b)]
+
     def immeubles_pierre(self):
         super().immeubles_pierre()
+        for q in self.st.get('fuites', []): RU.poser(self, q)
         self.theatre(self.p.immeubles[self.a_part['theatre']][0])
         for q in self.p.bassins:
             xs, ys = [v[0] for v in q], [v[1] for v in q]; w, h = max(xs) - min(xs), max(ys) - min(ys); long = max(w, h) > 1.5 * min(w, h)
@@ -102,7 +108,7 @@ class RondPoint(B.Brouillon):
         # T688 : dos au bord nord, la caméra sort du cadre et voyait un sol sans dessin (T423) ; une bande de 4,5 m y relit en miroir le sol qui la
         # précède, 3 cm plus bas que les fonds de façade qu'elle croise
         x0, x1, _, y1 = self.p.cadre; P = [(x0, y1), (x1, y1), (x1, y1 + 4.5), (x0, y1 + 4.5)]
-        sol.face([(x, y, -0.03) for x, y in P], (0, 0, 1), uv=[self.Fe.uv(x, 2 * y1 - y) for x, y in P]); return sol
+        sol.face([(x, y, -0.03) for x, y in P], (0, 0, 1), uv=[self.Fe.uv(x, 2 * y1 - y) for x, y in P]); RU.miroirs(self.st.get('fuites', []), sol, self.Fe.uv); return sol
 
     def theatre(self, c):
         """Solides au contour du relevé, un par pan ; le dessin (`rondpoint_theatre.py`) le suit à moins de 0,6 m."""

@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 11,
+  "version": 12,
   "constructeur": "champs",
   "releve": {
    "bbox": [
@@ -124,5 +124,5 @@
    ]
   }
  },
- "sha256": "2af6d87ce7d097705f5f5bee926675da7f81af2f81e373299c45d55ddbd09d1c"
+ "sha256": "58ca773ac50cccefee1ece462972c83ed5a0811d24fd9108ade78d021c862c21"
 }
