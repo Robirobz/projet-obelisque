@@ -62,7 +62,7 @@ def batir(B, G, graine):
     """Dessine l'immeuble ; rend les rangs de `G` qu'il a pris, que le brouillon ne dessine plus."""
     st = B.st['angle_deco']; coin, H, ne = st['coin'], st['haut'], st.get('etages', 6); V = B.V; n0 = len(V.idx)
     pris = [i for i, g in enumerate(G) if g[6] == 'N' and min(math.dist(coin, g[:2]), math.dist(coin, g[2:4])) < st.get('rayon', 5.0)]
-    rangs = {tuple(G[i][:6]): i for i in pris}; murs = _chaine(list(rangs)); rangs = [rangs[m] for m in murs]; k = min(range(len(murs) - 1), key=lambda k: math.dist(coin, [(murs[k][2] + murs[k + 1][0]) / 2, (murs[k][3] + murs[k + 1][1]) / 2]))
+    rangs = {tuple(G[i][:6]): i for i in pris}; murs = _chaine(list(rangs)); rangs = [rangs[m] for m in murs]; leves = list(murs); k = min(range(len(murs) - 1), key=lambda k: math.dist(coin, [(murs[k][2] + murs[k + 1][0]) / 2, (murs[k][3] + murs[k + 1][1]) / 2]))
     # --- rez-de-chaussée : chaque mur à refends, ouvert à ses commerces ; le coin arrondi du relevé en arête vive
     a, b = murs[k][2:4], murs[k + 1][:2]
     if math.dist(a, b) > 0.6:                                                     # les deux murs prolongés jusqu'à leur rencontre : l'aire passe à 0,5 m de l'arête, pas à 1,4 m d'un pan en retrait
@@ -73,7 +73,7 @@ def batir(B, G, graine):
         if vit:
             [c.poser(g, None, mur) for c in B.commerces]; [mur(u, v, 0.0, H_VIT) for u, v in trous([(u, v, H_VIT, c) for u, v, c in vit], L)]; B.profonds.append(g)
         else: mur(0.0, L, 0.0, H_VIT)
-        B.murs_sol.append(g); B.rangees.append((*g, graine[rangs[murs.index(g)]], [(0.0, L, H, 0)], 3.4))      # `rangees.json` : les essais et les voisins y lisent les murs
+        B.murs_sol.append(g); j = murs.index(g); B.rangees.append((*leves[j], graine[rangs[j]], [(0.0, math.dist(leves[j][:2], leves[j][2:4]), H, 0)], 3.4))      # `rangees.json` : les essais et les voisins y lisent les murs, tels que le relevé les donne (le rang garde son numéro)
     # --- bandeau au-dessus des commerces, d'un seul jet autour de l'angle (onglets)
     z1 = B.st.get('rdc', 5.6) + 0.35; zf, zc = H - 1.5, H - 0.55; pts = [murs[0][:2]]; nors = [m[4:6] for m in murs]
     for m, o in zip(murs, murs[1:]): pts.append(((m[2] + o[0]) / 2, (m[3] + o[1]) / 2))
