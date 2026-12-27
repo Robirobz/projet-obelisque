@@ -56,7 +56,7 @@ describe('T256 — mur des Tuileries et grille : tracés du seul côté de la pl
     mur.geometry.computeBoundingBox(); expect(mur.geometry.boundingBox!.max.x).toBeGreaterThan(1.5);
   });
   it('la grille n\'a qu\'une face, et elle regarde la place : vue du jardin elle n\'est pas tracée', () => {
-    const grilles = d.scene.children.filter(o => (o as THREE.Mesh).isMesh && ((o as THREE.Mesh).material as THREE.MeshBasicMaterial).alphaTest === 0.4 && o.position.x < -WORLD.halfW) as THREE.Mesh[];
+    const grilles = d.scene.children.filter(o => (o as THREE.Mesh).isMesh && ((o as THREE.Mesh).material as THREE.MeshBasicMaterial).alphaTest === 0.4 && Math.abs(o.position.x + WORLD.halfW) < 1) as THREE.Mesh[];   // T558 : pas celle de l'ambassade
     expect(grilles.length).toBe(2);
     for (const g of grilles) { expect((g.material as THREE.Material).side).toBe(THREE.FrontSide);
       const n = new THREE.Vector3().fromBufferAttribute(g.geometry.attributes.normal, 0).applyQuaternion(g.quaternion);

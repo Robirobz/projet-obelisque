@@ -123,6 +123,8 @@ Le code et les visuels faits dans ce dépôt sont sous licence MIT (`LICENSE`). 
 
 **Œuvres représentées, gare Saint-Lazare (T453)** — « L'Heure de tous » et « Consigne à vie », Arman, 1985 : œuvres protégées, © leurs ayants droit, redessinées par le code de ce dépôt (`tools/lieux/commun/oeuvres.py`) sans fichier de tiers ; la licence MIT ne couvre pas ces deux œuvres.
 
+**Œuvre représentée, jardin des Tuileries (T568)** — « L'Arbre des voyelles », Giuseppe Penone, 1999 : œuvre protégée, © l'artiste, redessinée par le code de ce dépôt (`tools/lieux/commun/arbre_voyelles.py`) sans fichier de tiers ; la licence MIT ne couvre pas cette œuvre.
+
 **Tout le reste** (textures, sculptures, voitures, musique, sons) est généré par le code de ce dépôt.
 
 **Logo et visuels** (`docs/marketing/`) : dessinés et composés par le code de ce dépôt, à partir de captures du jeu (on y voit donc aussi les photos et les personnes créditées plus haut) ; lettrage du logo tracé à la main, sans police.
