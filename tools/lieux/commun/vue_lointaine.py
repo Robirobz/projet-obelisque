@@ -40,11 +40,12 @@ def vus(T, poses, murs=()):
     return part
 
 
-def poser(mailles, textures, mats, nom, pre, poses, k=4, murs=(), sans=(), zone=None, sol=None, k_sol=4, modeles=(), plus=None, en='', uni=None, entiers=()):
+def poser(mailles, textures, mats, nom, pre, poses, k=4, murs=(), sans=(), zone=None, sol=None, k_sol=4, modeles=(), plus=None, en='', uni=None, entiers=(), tout=None, a_part=()):
     """Ajoute aux listes du paquet d'ici la vue du voisin `nom`, en maillages `<pre>-*`. `sans` : débuts des noms de maillages laissés ; `zone` :
     (x0, y0, x1, y1) à prendre ; `sol` : (x0, x1), le sol du voisin entre ces deux plans ; `modeles` : [(modèle, copies)] cuits à leur place, sans
     leur matériau ; `en` : un matériau qui prend aussi les faces des siens de même image (un appel au lieu de trois), chacune à la clarté qui domine, et avec `uni` (u, v) les volumes, à la teinte de ce point (ou { matériau : point }) ; `plus` : volumes joints ;
-    `entiers` : maillages gardés tels quels (deux verres au même plan se cachent l'un l'autre). Rend le nombre de triangles."""
+    `entiers` : maillages gardés tels quels (deux verres au même plan se cachent l'un l'autre) ; `tout` (x0, y0, x1, y1) : là, chaque triangle est gardé, vu ou non (on y marche autour) ;
+    `a_part` : matériaux que `en` ne prend pas (leur teinte est la leur). Rend le nombre de triangles."""
     P = V.Paquet(nom); L, T = [], []; ici = {m['nom']: m for m in P.doc['mats']}; tex = {t['nom']: t for t in P.doc['tex']}; lots = {}; total = 0
     for m in P.doc['mailles']:
         n = m['nom']
@@ -59,6 +60,7 @@ def poser(mailles, textures, mats, nom, pre, poses, k=4, murs=(), sans=(), zone=
             L.append(({'nom': n, 'mat': 'vcFlat', 'ordre': 0}, B, idx.reshape(-1, 3))); T.append(np.stack([p[:, 0], -p[:, 2], p[:, 1]], 1)[idx].reshape(-1, 3, 3))
     if plus: lots['vcFlat'] = [plus, 0]
     v = vus(np.concatenate(T), poses, murs); o = 0
+    if tout: c = np.concatenate(T).mean(1); v[(c[:, 0] > tout[0]) & (c[:, 1] > tout[1]) & (c[:, 0] < tout[2]) & (c[:, 1] < tout[3])] = 1.0
     def verser(mat, A, idx, ordre):
         s, inv = np.unique(idx.reshape(-1), return_inverse=True); q = Maille({a: b.shape[1] for a, b in A.items()}); q.a = {a: b[s].reshape(-1).tolist() for a, b in A.items()}; q.idx = [int(i) for i in inv.reshape(-1)]
         V.joindre(lots.setdefault(mat, [Maille(q.attrs), ordre])[0], q)
@@ -67,7 +69,7 @@ def poser(mailles, textures, mats, nom, pre, poses, k=4, murs=(), sans=(), zone=
         if teinte: n = len(A['position']); A, m = {'position': A['position'], 'normal': A['normal'] if 'normal' in A else np.tile(np.array([[0, 1, 0]], 'f4'), (n, 1)), 'uv': np.full((n, 2), teinte, 'f4'), 'aFen': np.zeros((n, 4), 'f4')}, {**m, 'mat': en}
         g = idx if m['nom'] in entiers else idx[v[o:o + len(idx)] >= 1]; o += len(idx); total += len(g)
         if en and m['mat'].endswith('-ombre') and not en.endswith(('-dos', '-ombre')): A = {**A, 'normal': np.tile(np.array([[-VERS_SOLEIL[0], 0, VERS_SOLEIL[1]]], 'f4'), (len(A['position']), 1))}     # à l'ombre dans un matériau au soleil : dos au soleil
-        if len(g): verser('vcFlat' if m['mat'] == 'vcFlatP' else en if en and ici.get(m['mat'], {}).get('tex') == ici[en]['tex'] else m['mat'], A, g, m['ordre'])
+        if len(g): verser('vcFlat' if m['mat'] == 'vcFlatP' else en if en and m['mat'] not in a_part and ici.get(m['mat'], {}).get('tex') == ici[en]['tex'] else m['mat'], A, g, m['ordre'])
     if sol:
         A, idx = P.maille(nom + '-sol'); m = Maille({a: b.shape[1] for a, b in A.items()}); m.a = {a: b.reshape(-1).tolist() for a, b in A.items()}; m.idx = idx.tolist()
         lots['z-sol'] = [trancher(trancher(m, 'x', sol[0])[1], 'x', sol[1])[0], 0]

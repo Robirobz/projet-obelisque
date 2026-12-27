@@ -107,3 +107,11 @@ Demandé : 3 500 triangles, 8 appels, 90 000 octets et 60 000 téléchargés de 
 - **Payé par** `platane-moyen` et `lampe-loin` ôtés, et `champs-feuillage2` fondu dans `-feuillage3`. **Mesures v8** : 2 076 492 octets (reste 20 660), 1 550 542 téléchargés, 59 949 triangles au pire, 40 appels : plus aucune marge.
 - **Limites** : façades dos au soleil de la vue lointaine plus froides que les vraies (il faudrait un cinquième appel) ; sol lointain à 3,1 m par texel, sans peinture ; trottoirs fermés hors de la gorge. Détail : `PROGRESS.md`, « T680 — La porte ».
 
+## T684, la porte prend les promenades (27 déc.), paquet v9
+
+- **Porte entière** : `style.porte_large` de la fiche du Rond-Point, y -40 à 37 (77 m). Au relevé : axe de la chaussée à y -1,4, « Promenade des Champs-Élysées » d'axes y -24,0 et 22,3, rangées d'arbres extérieures vers y -38 et 34. `hors_porte` n'y laisse ni haie ni bac ; hors d'elle le bord ouest garde sa haie.
+- **Barrière `porte-rondpoint`** (`raccord.barriere_large`) : entière sur les 22 m de chaussée, plus longue (4,2 m) et sans barreaux sur les promenades : 884 triangles (416 avant, sur la chaussée seule).
+- **Teinte des façades lointaines** : cinquième appel `loin-rondpoint-mur-dos` (`vue_lointaine.poser`, `a_part`), le matériau `z-mur-dos` du Rond-Point avec son gain (2,3 ; 1,95 ; 1,6). Non comparé au pixel porte fermée contre ouverte.
+- **Payé par** : `champs-mobilier1` fondu dans `-mobilier3` et `champs-pierre2` dans `-pierre1` (un bloc fondu se dessine dès qu'une de ses moitiés est en vue : jusqu'à 16 537 triangles de pierre de plus dans une vue tournée vers la place, non mesuré en temps d'image) ; mobilier au pas de 1/128 m, vue lointaine au pas de 1/64 m et seuil `PIXELS` 50 (1 429 triangles, 1 874 avant) ; troncs : prisme à 28 m (32), plus rien à 115 m (130) ; bancs en copies jusqu'à 85 m (100).
+- **Mesures v9** (`node test/lieu.mjs champs`) : 2 035 988 octets (reste 61 164), 1 520 378 téléchargés, 59 444 triangles au pire, 39 appels, 16 matériaux dérivés. La marge visée (38 appels, 59 000 triangles) n'est pas atteinte ; le propriétaire a relevé les plafonds pour cette PR (69 000 triangles, 46 appels), sans qu'une exception soit nécessaire.
+- **Vues** (une sonde, rendu logiciel) : porte fermée 42 à 45 appels, 81 590 à 82 507 triangles ; ouverte 66 à 71 appels, 120 197 à 122 302.
