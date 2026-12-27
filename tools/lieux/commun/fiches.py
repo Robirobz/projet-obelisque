@@ -21,6 +21,11 @@ def nom_paquet(nom, fiche):
     return '%s-v%d.txt' % (nom, fiche['paquet']['version'])
 
 
+def noms_annexes(nom, fiche):
+    """T600 : les fichiers des paquets annexes d'un lieu."""
+    return ['%s-%s%s-v%d.txt' % (nom, a['voisin'], '-' + a['porte'] if a.get('porte') else '', a['version']) for a in fiche['paquet'].get('annexes', [])]
+
+
 def engins(nom, fiche):
     """T563 : les places des vélos et des scooters du paquet construit (`vie.velos`, `vie.scooters`), pour le catalogue : le jeu les connaît dès le départ."""
     f = os.path.join(SORTIE, nom_paquet(nom, fiche))
@@ -72,6 +77,8 @@ def generer():
     for nom, f in tous.items():
         zone = {'nom': nom, 'version': f['paquet']['version'], **f['catalogue']}
         zone.update(engins(nom, f))
+        # T600 : les paquets annexes des passages, d'après la recette de la fiche
+        if f['paquet'].get('annexes'): zone['annexes'] = [{k: a[k] for k in ('voisin', 'porte', 'version', 'portee') if k in a} for a in f['paquet']['annexes']]
         t = ENTETE % ('tools/lieux/%s/fiche.json' % nom) + "import type { ZoneCat } from '../zones';\n\n"
         for cle, e in f.get('exports', {}).items():
             t += '/** %s */\nexport const %s: %s = %s;\n' % (e['note'], cle, e['type'], _js(e['valeur']))
@@ -94,6 +101,7 @@ def generer():
 
 def empreinte(nom, fiche):
     """Note, à côté de la fiche, de quoi le paquet a été construit : la vérification (client/test/lieux.test.mjs) la compare."""
-    octets = open(os.path.join(SORTIE, nom_paquet(nom, fiche)), 'rb').read()
+    sha = lambda f: hashlib.sha256(open(os.path.join(SORTIE, f), 'rb').read()).hexdigest()
+    annexes = {f: sha(f) for f in noms_annexes(nom, fiche) if os.path.exists(os.path.join(SORTIE, f))}
     open(os.path.join(LIEUX, nom, 'empreinte.json'), 'w', encoding='utf-8').write(
-        json.dumps({'paquet': fiche['paquet'], 'sha256': hashlib.sha256(octets).hexdigest()}, ensure_ascii=False, indent=1) + '\n')
+        json.dumps({'paquet': fiche['paquet'], 'sha256': sha(nom_paquet(nom, fiche)), **({'annexes': annexes} if annexes else {})}, ensure_ascii=False, indent=1) + '\n')

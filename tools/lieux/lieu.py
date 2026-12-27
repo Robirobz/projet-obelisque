@@ -3,6 +3,7 @@
 
   python3 tools/lieux/lieu.py <nom> [--releve]          # reconstruit le paquet et shared/lieux/ (--releve : retélécharge d'abord)
   python3 tools/lieux/lieu.py <nom> --nouveau --style rue|boulevard|jardin --cadre x0,x1,y0,y1 [--porte x,y,nx,ny] [--releve]
+  python3 tools/lieux/lieu.py <nom> --annexes            # T600 : ne refait que les annexes, sur le paquet déjà construit
   python3 tools/lieux/lieu.py --catalogue               # ne refait que shared/lieux/ (aucun relevé)
   python3 tools/lieux/lieu.py <nom>|concorde --notables # édifices notables du relevé brut (docs/lieux/notables.md) ; ne bâtit rien
 
@@ -71,7 +72,7 @@ def lancer(*args):
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument('nom', nargs='?'); a.add_argument('--releve', action='store_true'); a.add_argument('--nouveau', action='store_true'); a.add_argument('--catalogue', action='store_true'); a.add_argument('--notables', action='store_true')
+    a.add_argument('nom', nargs='?'); a.add_argument('--releve', action='store_true'); a.add_argument('--nouveau', action='store_true'); a.add_argument('--catalogue', action='store_true'); a.add_argument('--notables', action='store_true'); a.add_argument('--annexes', action='store_true')
     liste = lambda s: [float(v) for v in s.split(',')]
     a.add_argument('--cadre', type=liste); a.add_argument('--porte', type=liste); a.add_argument('--hauteur', type=float, default=20.0); a.add_argument('--style', choices=('rue', 'boulevard', 'jardin'), default='rue')
     o = a.parse_args()
@@ -90,7 +91,7 @@ def main():
         if 'osm_bbox' in fiche['paquet']: lancer('zones.py', o.nom, '--fetch')
         elif 'releve_de' in fiche['paquet']: lancer('zones.py', fiche['paquet']['releve_de'], '--fetch')   # T556 : la Madeleine lit l'extrait de la rue
         else: lancer('releves.py', o.nom, '--dossier', os.path.join(CARTE, 'data'), '--fetch')
-    lancer('zones.py', o.nom)
+    if not o.annexes: lancer('zones.py', o.nom)
     if o.nouveau:                                                                  # un premier jet laisse un quart des octets et des triangles aux passes de détail
         for allege in range(1, 5):
             part, quoi = part_prise(o.nom, F.fiches()[o.nom])
@@ -99,6 +100,7 @@ def main():
             f = os.path.join(F.LIEUX, o.nom, 'fiche.json'); d = json.load(open(f, encoding='utf-8')); d['paquet']['style']['allege'] = allege
             open(f, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n'); lancer('zones.py', o.nom)
         print('premier jet : %d %% du plafond (%s), %d %% visés' % (100 * part_prise(o.nom, F.fiches()[o.nom])[0], part_prise(o.nom, F.fiches()[o.nom])[1], 100 * PREMIER_JET))
+    if F.fiches()[o.nom]['paquet'].get('annexes'): lancer(os.path.join(ICI, 'commun', 'annexe.py'), o.nom)     # T600 : découpe du bout fermé, paquets annexes
     F.generer()
     paquet = os.path.join(F.SORTIE, F.nom_paquet(o.nom, fiche))
     n, plafond = os.path.getsize(paquet), fiche['catalogue']['octetsMax']
