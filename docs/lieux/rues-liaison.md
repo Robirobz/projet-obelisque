@@ -79,3 +79,16 @@ Donc les pièces d'un passage (barrière, vue lointaine de la rue voisine, leurs
 - À dire au propriétaire : le téléchargement et la mémoire d'un lieu montent d'autant ; le temps d'image n'est pas mesuré.
 
 T600 : moteur, outil et contrôle, éprouvés sur `augustin`–`malesherbes`. T601 : les deux portes de `malesherbes` finies, puis PR.
+
+## T603
+
+Noms du jeu cherchés sur le web (27 déc., une requête par nom ; ni INPI ni registre). `vignon` : fait (`docs/details-vignon.md`). Pour les trois autres, **à appliquer par qui tient leur code et leur paquet** :
+
+| Lieu | Ancien nom | Nouveau nom | Pourquoi |
+|---|---|---|---|
+| `mathurins` | Kochi | Kochibo | des restaurants « Kochi » et « Yaki Kochi » à Paris |
+| `mathurins` | Nusa | Nusalira | « Le Nusa », restaurant indonésien à Paris |
+
+- `mathurins`, cherchés, aucun : Frank Provence, The Wicket, Hôtel Ophélie, Hôtel des Trinitaires, Écrins d'Argent, Allure Course, Bol et Baguettes (un « Bol & Baguettes Sushi » à Montréal). Avec ceux de T598 (Café des Coulisses, Piada Nostra, Chrysope). Les autres : non cherchés un par un.
+- `malesherbes`, cherchés, aucun : Octave Germain, Pintade, Capeline, Hôtel Floralie, Stanbrook, Cèdre Royal, Brogan, Menfort, La Belle Fermière. Avec les dix de T596. Les autres : non cherchés.
+- `pepiniere` : aucun cherché ici ; seulement les recherches groupées de T586 et T597, à reprendre nom par nom.

@@ -37,7 +37,7 @@ Sources : « OSM aa-mm » = dernière modification du nœud (pas une visite) ; �
 | 47 | 5 | café | Le Select Vignon | Le Choisi | G s | terrasse, comptoir | P OSM 25-11, terrasse |
 | 52 | 5 | chaussures | Paraboot | Parabotte | D b | chaussures sur bois | E OSM 25-11 |
 | 57 | 4 | agence | Cabinet Debayle | Cabinet Immobilier | K b | annonces | O OSM 25-11 |
-| 61 | 5 | charcuterie basque | Pierre Oteiza | Chez Peio | G b+s | jambons pendus | P OSM 25-11, terrasse |
+| 61 | 5 | charcuterie basque | Pierre Oteiza | Chez Piarrot | G b+s | jambons pendus | P OSM 25-11, terrasse |
 | 67 | 7 | bols | Midi Bowl | Le Bol de Midi | N b | comptoir | T OSM 25-11 |
 | 75 | 6 | bijoux | 58 Facettes | Les Cent Facettes | B p | présentoirs | T OSM 25-11 |
 | 80 | 4 | couverts | Sabre | Le Fleuret | E b | couverts de couleur | E OSM 25-11 |
@@ -52,7 +52,7 @@ Sources : « OSM aa-mm » = dernière modification du nœud (pas une visite) ; �
 | 140 | 4 | barbier | Barber Vignon | Le Barbier | A b+d | fauteuils, enseigne tournante | T OSM 24-11 |
 | 145 | 5 | nouilles | Little Shao | Petit Dragon | J b | tables, lanternes | T OSM 26-01, terrasse |
 | 150 | 7 | coréen | Le Kimbap | Riz Roulé | K b | comptoir | T OSM 24-09, terrasse |
-| 159 | 8 | bar | Le Cristal | Le Diamant | G s | comptoir, terrasse | E OSM 25-11, terrasse |
+| 159 | 8 | bar | Le Cristal | Le Brillantin | G s | comptoir, terrasse | E OSM 25-11, terrasse |
 | 166 | 10 | mobilier (grande baie) | Bolia | Bolivelle | A p | canapés, lampes | P OSM 25-11 |
 | 178 | 8 | hôtel | Chavanel | Hôtel Chavignol | F p+m | porte vitrée, marquise | E OSM 26-07 |
 | 182 | 4 | vacant | (vacant) | (aucun) | K - | vitres blanchies | O OSM 24-09 |
@@ -93,9 +93,9 @@ Sources : « OSM aa-mm » = dernière modification du nœud (pas une visite) ; �
 | 250 | 6 | bébé | Natalys | Natalune | E b | layette | T OSM 25-11 |
 | 255 | 6 | mode homme | Eden Park | Éden Square | F b | polos | E OSM 25-11 |
 | **Rue de Sèze, côté nord** | | | | | | | |
-| -6 | 12 | centre d'exposition | Europa Expérience | Expérience Europe | F b | écrans, grandes glaces | E OSM 26-11 |
+| -6 | 12 | centre d'exposition | Europa Expérience | Exposition | F b | écrans, grandes glaces | E OSM 26-11 |
 | 27 | 12 | pharmacie | Pharmacie LeClerc | Pharmacie | M b+d | rayons, croix verte | E OSM 25-11 |
-| 39 | 11 | hôtel | Hôtel de Sèze | Hôtel de la Sèze | D p+m | porte, marquise | E OSM 26-07 |
+| 39 | 11 | hôtel | Hôtel de Sèze | Hôtel Orvaline | D p+m | porte, marquise | E OSM 26-07 |
 | 49 | 12 | grillades japonaises | Yaki Kobe | Braises de Kyoto | C b | tables, noren | T OSM 26-09 |
 | 77 | 12 | institut de beauté | Guinot | Institut de Beauté | E b | soins | T OSM 24-07 |
 | **Rue de Sèze, côté sud** | | | | | | | |
@@ -103,7 +103,7 @@ Sources : « OSM aa-mm » = dernière modification du nœud (pas une visite) ; �
 | 34 | 12 | sandwichs | Pret A Manger | Prêt à Grignoter | I b | comptoir | E OSM 25-11 |
 | **Rue Godot-de-Mauroy, côté ouest** | | | | | | | |
 | 10 | 12 | chaussures | Finsbury | Finchley | F b | chaussures | E OSM 26-10 |
-| 32 | 10 | restaurant | Gallika | La Gauloise | F b | tables | T OSM 22-11 |
+| 32 | 10 | restaurant | Gallika | La Galliquette | F b | tables | T OSM 22-11 |
 | 37 | 6 | soupes vietnamiennes | PHO 7 | Pho Sept Lunes | J b | tables, bols | T OSM 25-08 |
 | 43 | 6 | café | Cafe Neuf | Café Tout Frais | N s | comptoir | T OSM 26-04 |
 | 49 | 10 | asiatique | Madame Piment | Dame Paprika | J b+s | tables | T OSM 22-11 |
@@ -115,7 +115,7 @@ Sources : « OSM aa-mm » = dernière modification du nœud (pas une visite) ; �
 | 179 | 12 | restaurant | NÜTI | Noisette | N b | tables | T OSM 26-04 |
 | 200 | 12 | italien | Come Prima | Comme Avant | D s | tables, bouteilles | T OSM 25-10 |
 | 207 | 10 | consigne | City-Locker | Consigne | K b | casiers | O OSM 25-07 |
-| 219 | 10 | restaurant | Toto’ | Chez Titi | G b | tables | T OSM 25-07 |
+| 219 | 10 | restaurant | Toto’ | Chez Tatave | G b | tables | T OSM 25-07 |
 | 226 | 7 | coréen | The Rice Bar | Le Comptoir du Riz | N b | comptoir | T OSM 25-07 |
 | 233 | 8 | crémerie italienne | Latte Cisternino | Laiterie des Pouilles | E s | fromages, bocaux | E OSM 25-07 |
 | 241 | 10 | supérette | Franprix | Franc Panier | L b | rayons, fruits | E OSM 26-08 |
@@ -143,7 +143,7 @@ Sources : « OSM aa-mm » = dernière modification du nœud (pas une visite) ; �
 | 214 | 8 | vacant | (vacant) | (aucun) | K - | vitres blanchies | O OSM 25-10 |
 | 221 | 6 | traiteur italien | Novettino | Nonna Nove | D s | pâtes, bocaux | E OSM 25-10 |
 | 225 | 4 | ongles | L'Onglerie | Atelier des Cuticules | G b | postes | T OSM 26-10 |
-| 230 | 6 | marocain | Casablanca | La Médina | G s | tajines, lanternes | T OSM 25-07 |
+| 230 | 6 | marocain | Casablanca | La Médina Bleue | G s | tajines, lanternes | T OSM 25-07 |
 | 238 | 10 | italien | Più Più | Encore Encore | D b | comptoir | T OSM 25-07 |
 | 250 | 12 | sushis | Genji Sushi | Sushi Hikaru | A b | comptoir | T OSM 26-09 |
 | 261 | 12 | pâtisserie | Odette | Choux d'Églantine | E s | pyramides de choux | E OSM 25-07 |
@@ -165,7 +165,7 @@ Sources : « OSM aa-mm » = dernière modification du nœud (pas une visite) ; �
 | Godot G, n° 26, s 143 | 4 | restaurant | RANIA | La Reinette | G s | tables | T terrasse |
 | Godot G, n° 32, s 112 | 4 | sandwichs | BIM'S | Bim Bam | J b | comptoir | T terrasse |
 | Vignon G, n° 15, s 66 | 5 | restaurant | CASA ZUR | Maison Azur | F s | tables | T terrasse |
-| Godot G, n° 34, s 74 | 4 | japonais | IKIDO | Ikiru | C b | tables | T terrasse |
+| Godot G, n° 34, s 74 | 4 | japonais | IKIDO | Ikisaki | C b | tables | T terrasse |
 | Vignon D, n° 28, s 152 | 4 | asiatique | JIANGHE | Rivière Claire | J b | tables | T terrasse |
 | Vignon D, n° 30, s 157 | 3 | serrurier | COMPTOIR DES SERRURIERS | Serrurerie du Comptoir | F b | clefs | T terrasse |
 | Vignon D, n° 34B, s 188 | 4 | cuisine épicée | SPICED | Poivre et Sel | G b | tables | T terrasse |
@@ -181,7 +181,7 @@ Noms du jeu à vérifier à la main (INPI et recherche web non faits un par un).
 - **Places** : le tableau plaçait les commerces 4 à 8 m trop au nord rue Vignon et rue Godot-de-Mauroy ; les `s` de `LISTE` sont ceux des photos.
 - **Teintes vues (photo 2025-06), à la place de l'estime** : Le Select Vignon, bandeau et store orange sur devanture noire ; Pierre Oteiza, bandeau blanc à lettres rouges ; Midi Bowl, vert sombre et or ; 58 Facettes, ivoire ; Sabre, gris pâle ; Mak Thaï, bleu nuit à store ; Shinko, noir à doubles stores, terrasse ; Little Shao, vert acide ; Le Cristal, store rouge, terrasse à parasols ; Optic St. Honoré, ardoise ; La Maison du Miel, boiseries bleu canard, lettres et abeille dorées, petits stores bleus ; Belle Fleur, rose pâle ; Durance, gris taupe sous une guirlande de fleurs ; Tasty Burger, orange ; La Roue Liber, vert sombre ; Le Roi du Pot-au-Feu, store rouge à lettres blanches ; Vignon retail, crème et or ; la poste, granit gris et jaune ; PHO 7, noir à lettres rouges ; Madame Piment, bandeau orange ; DOMA, brun sombre à grandes lettres blanches ; Le Basile, anthracite ; Scarlett, bandeau bleu roi ; Come Prima, store et devanture rouges ; City-Locker, turquoise ; Toto’, gris à lettres orange ; The Rice Bar, bandeau vert acide ; Latte Cisternino, vert sombre à lettres crème ; Franprix, bandeau brun ; Bonne Table, bleu vif à lettres orange ; Jean Bonbeurre, blanc à lettres noires ; Pique-Poule, jaune ; Mongoo, bandeau vert acide ; BIM'S, brun à lettres orange ; Espace et Mobilier, rouge ; Novettino, bleu roi et or ; L'Onglerie, blanc et rose ; Casablanca, noir et or ; Più Più, bleu canard à lettres jaunes ; Odette, pierre à lettres fines ; Le Carré d'Encre, soubassement anthracite et stores rouges sur 30 m ; pharmacie, noir à lettres vertes ; Hôtel de Sèze, noir à lettres blanches ; Yaki Kobe, noir à lettres rouges ; Oysho, cube noir ; Pret A Manger, noir ; George Sand, store beige ; Nodus, bleu vif ; Europa Expérience, rez-de-chaussée blanc à lettres bleues.
 - **Ancienne confiserie du n° 18** (photo 2025-06) : placage de marbre gris veiné, deux baies en plein cintre de part et d'autre d'une porte à grille, sans nom.
-- **Vus sur la photo, absents du tableau** (réel → jeu) : Cigarium → La Civette Dorée (Godot O, s 11) ; Tonegawa → Le Grand Fleuve (Godot E, 22) ; World Express → Aux Quatre Vents (27) ; Charly → Comptoir Charlot (34) ; Babilou → Crèche (38) ; atelier au 107 → Atelier Clémence ; Rania → Le Cèdre (150) ; Lubie → Caprice (Godot O, 73) ; Butcher → Le Billot (82) ; Bangkok District → Quartier Siam (95) ; Popotes → Tambouille (101) ; Cabinet Dollfus → Agence immobilière (110) ; restaurant chinois du 115 → Pagode Rouge ; club de rugby du 125 → La Mêlée ; 1871 → La Reinette (137) ; Cantine Mandarine → Cantine Clémentine (146) ; spok → toque (152) ; Gants Hélion → Gants Hélie (Vignon O, 179) ; maroquinier du 46 → Atelier du Cuir (Vignon E) ; Maison Orphée, au rez-de-chaussée de l'hôtel Le Vignon → Hôtel des Vignes (Vignon O, 123) ; brasserie à store rouge des Mathurins → Sans Remords.
+- **Vus sur la photo, absents du tableau** (réel → jeu) : Cigarium → La Civette Dorée (Godot O, s 11) ; Tonegawa → Le Grand Fleuve (Godot E, 22) ; World Express → Aux Quatre Vents (27) ; Charly → Comptoir Charlot (34) ; Babilou → Crèche (38) ; atelier au 107 → Atelier Clémence ; Rania → Le Cèdre d'Argent (150) ; Lubie → Caprice (Godot O, 73) ; Butcher → Le Hachoir d'Or (82) ; Bangkok District → Quartier Siam (95) ; Popotes → Tambouille à Malices (101) ; Cabinet Dollfus → Agence immobilière (110) ; restaurant chinois du 115 → Pagode Rouge ; club de rugby du 125 → La Mêlée ; 1871 → La Reinette (137) ; Cantine Mandarine → Cantine Clémentine (146) ; spok → toque (152) ; Gants Hélion → Gants Hélie (Vignon O, 179) ; maroquinier du 46 → Atelier du Cuir (Vignon E) ; Maison Orphée, au rez-de-chaussée de l'hôtel Le Vignon → Hôtel des Vignes (Vignon O, 123) ; brasserie à store rouge des Mathurins → Sans Remords.
 - **Renommés** : Nœud Coulant → Cravates Nodier, L'Arbre à Vœux → L'Arbre à Souhaits, Boîte à Bols → Bols en Boîte (lettres absentes de l'alphabet des enseignes) ; Coiffure Elsa → Coiffure Hélice et Hôtel Chavignol → Hôtel Céladon (noms déjà pris par `tronchet` pour les mêmes commerces).
 - **Retirés** : Dream Café (remplacé par Grainette → La Graine), Mahatna, Le comptoir du Cachemire, Touch'in Paris (remplacé par L'Atoll), Guinot (hors de l'aire), Natalys et Eden Park (rue Tronchet), et les autorisations de terrasse seules que la photo ne montre pas. Rosa Clarence, Welline et Coiffure Hélice sont sur la placette, dans le paquet `tronchet`.
 - **Non vérifié** : aucun nom du jeu n'a été cherché sur le web ni à l'INPI (à vérifier à la main, tous) ; les vitrines sont celles du métier, pas celles de la photo.
@@ -194,3 +194,12 @@ Noms du jeu à vérifier à la main (INPI et recherche web non faits un par un).
 - **Façades vues** : côté ouest de la rue Vignon, une suite de maisons à enduit peint en blanc et persiennes, coupée par une maison de pierre à long balcon (s 90) et un immeuble de 1900 à balcons en encorbellement (s 103) ; côté est, pierre blonde et enduit en alternance, pierre à refends au s 199, la poste (béton gris, années 1930) au s 212, immeuble haussmannien à l'angle de la placette. Rue Godot-de-Mauroy : mêmes maisons de 1830 à persiennes, blanches ou blondes, immeuble à bow-window au s 38 côté est, deux immeubles récents au bout nord côté ouest (s 263 et 285).
 - **Lanternes** : éclairage public de la Ville (jeu « eclairage-public », ODbL) : 35 consoles sur les quatre tronçons (Godot 18, Vignon 10, Sèze 5, Mathurins 2), trois candélabres laissés aux lieux voisins. Sur les photos : une vasque plate au bout d'un bras droit, à hauteur du deuxième étage ; pas une lanterne à quatre glaces.
 - **À l'estime** : le dessin des maisons de la rue de Sèze et de la rue des Mathurins ; la hauteur des lanternes (7,2 m) ; les maisons sous échafaudage en juin 2025 (Godot est s 163, ouest s 222).
+
+## T603 : noms du jeu cherchés sur le web (27 déc.)
+
+Une requête par nom (recherche web limitée aux résultats que le moteur rend ; ni INPI ni registre des sociétés). « Aucun » veut dire : aucun commerce du même métier sous ce nom dans les résultats.
+- **Cherchés, aucun** : Oyshana, Au Rucher d'Antan, Parabotte, Lunettes Lafontaine, Finchley, Le Bol de Midi, Les Cent Facettes, Le Lotus Doré, Le Phare d'Orient, Fourrures Aubrac, La Nouille qui Valse, Lueurs d'Antan, Au Prince de la Marmite, Hôtel de l'Équerre d'Or, Hôtel de la Romancière, La Poule Pressée, Le Carré d'Azur, Atelier Aldara, Saveurs du Gange, Point Pasta, Pain Dodu, Orfèvrerie Lisandre, Les Senteurs de l'Ubaye, La Roue Folle, Vestiaire Hartmann, Braises de Kyoto, Pho Sept Lunes, Dame Paprika, Nonna Nove, Quatre Chemins, Franc Panier, Le Choisi, Sans Remords, La Reinette, Maison Garance, Hôtel Sylvestre, Encore Encore (des restaurants « Encore », aucun italien), Le Dramaturge, La Bergerie d'Alta, Choux d'Églantine, Dragon de Mer, Maison Azur, L'Atoll, Petit Dragon, La Figuette, La Mangouste.
+- **Cherché, gardé avec réserve** : « Hôtel des Vignes » (un hôtel de ce nom à Juliénas, aucun à Paris).
+- **Pris, remplacés** (les remplaçants cherchés, aucun) : La Gauloise, Hôtel de la Sèze, Chez Peio (« Etxe Peio », charcuterie basque), Ikiru, La Médina, Le Diamant, Chez Titi, Tambouille, Le Billot, Le Cèdre. Expérience Europe, retournement du nom d'un lieu public, devient « Exposition » (non cherché).
+- **Non cherchés** : tous les autres noms de `LISTE` et du tableau.
+- **Commerces vus sur aucune photo** : ni le tableau ni `LISTE` n'en désignent un à un, et aucune image ne leur est rattachée ; rien ouvert ni changé à ce titre.

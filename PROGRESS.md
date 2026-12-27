@@ -7604,3 +7604,7 @@ Paquet `mathurins` v3 (976 480 octets, 19 appels, 23 478 triangles, 18,1 Mio). P
 
 Paquet v3, `horsJeu`. `boutiques_vignon.py` enveloppe `FA.rangee` : 84 maisons aux largeurs et étages des volumes bâtis de la Ville, dessin par maison d'après les panoramas de juin 2025, deuxième ton de l'atlas en enduit blanc ; rez-de-chaussée de pierre dans les vides de 6 m et plus ; 29 lanternes en console sur 35 ; angle nu de l'îlot de la rue de Sèze habillé (la dalle de la vue 12). `lieu.mjs` : 56 386 triangles au pire, 20 appels, 22,3 Mio, 1 694 656 octets. Trois essais sans effet avant de trouver la dalle (pan coupé de l'îlot est, flanc de 53 m, sens de parcours) : c'était le noyau d'immeuble à un angle arrondi sans front. Non fait : recherche des noms sur le web. Détail : `docs/lieux/vignon.md`.
 
+
+## T603 — noms des commerces des rues de liaison
+
+Recherches web une par nom ; détail dans `docs/details-vignon.md` (« T603 ») et `docs/lieux/rues-liaison.md` (« T603 »). `vignon` : `boutiques_vignon.py` changé, paquet v4. Relevé brut absent d'un worktree neuf : copié d'un autre worktree le temps de construire. Poly Haven refusé par le réseau : l'écorce de platane est relue dans le paquet de la rue Royale (repli prévu). Non cherchés : la plupart des noms ; aucune image Panoramax ouverte.
