@@ -119,6 +119,8 @@ describe('T553, T557 : les noms', () => {
     const avenue = lire('docs/details-elysees.md').split('\n').filter(l => /^\|-\d+ [NS]\|/.test(l)).map(l => l.split('|').slice(2, 4).map(v => v.trim())); expect(avenue.length).toBeGreaterThanOrEqual(42); table.push(...avenue);
     // T624 : celui de `georgev` (`docs/details-georgev.md`, | x | Côté | Métier | Réel | Jeu | m | Teintes |)
     const georgev = lire('docs/details-georgev.md').split('\n').filter(l => /^\| -\d+ \| [NS] \|/.test(l)).map(l => l.split('|').slice(4, 6).map(v => v.trim())); expect(georgev.length).toBeGreaterThanOrEqual(39); table.push(...georgev);
+    // T625 : le tableau du Rond-Point (`docs/details-rondpoint.md`, | x ; y | Métier | Réel | Jeu | Date |)
+    const rond = lire('docs/details-rondpoint.md').split('\n').filter(l => /^\| -\d+ ; -?\d+/.test(l)).map(l => l.split('|').slice(3, 5).map(v => v.trim())); expect(rond.length).toBeGreaterThanOrEqual(22); table.push(...rond);
     const nu = s => s.normalize('NFD').replace(/[^A-Za-z0-9]/g, '').toLowerCase();
     const ecart = (a, b) => { let L = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const M = [i]; for (let j = 1; j <= b.length; j++) M[j] = Math.min(L[j] + 1, M[j - 1] + 1, L[j - 1] + (a[i - 1] !== b[j - 1])); L = M; } return L[b.length]; };
     for (const [vrai, jeu] of table) expect(ecart(nu(vrai), nu(jeu)), `${vrai} / ${jeu}`).toBeGreaterThanOrEqual(2);
@@ -127,7 +129,7 @@ describe('T553, T557 : les noms', () => {
     for (const [vrai, jeu] of table) expect(ecart(son(vrai), son(jeu)), `à l'oreille, ${vrai} / ${jeu} : ${son(vrai)} / ${son(jeu)}`).toBeGreaterThanOrEqual(2);
     for (const [a, b] of [['Gérard Darel', 'Gérard Dorelle'], ['Krispy Kreme', 'Krispy Crumb'], ['Petit Bateau', 'Petit Bato'], ['Saint James', 'Saint-Jacques'], ['Pop Mart', 'Pop Martin']]) expect(ecart(son(a), son(b)), b).toBeLessThan(2);
     expect(ecart('fnac', 'fnoc')).toBe(1);
-    const code = ['enseignes_rue', 'boutiques', 'pieces_vitrine', 'enseignes_luxe', 'boutiques_luxe', 'pieces_luxe', 'malesherbes', 'boutiques_boulevard', 'boutiques_avenue', 'boutiques_georgev'].map(f => lire(`tools/lieux/commun/${f}.py`)).join('\n'), fiches = Object.values(FICHES).concat(['royale', 'madeleine', 'elysees', 'georgev'].map(n => JSON.parse(lire(`tools/lieux/${n}/fiche.json`)).paquet.style.commerces)).map(f => JSON.stringify(f)).join('\n');
+    const code = ['enseignes_rue', 'boutiques', 'pieces_vitrine', 'enseignes_luxe', 'boutiques_luxe', 'pieces_luxe', 'malesherbes', 'boutiques_boulevard', 'boutiques_avenue', 'boutiques_georgev', 'boutiques_rondpoint'].map(f => lire(`tools/lieux/commun/${f}.py`)).join('\n'), fiches = Object.values(FICHES).concat(['royale', 'madeleine', 'elysees', 'georgev', 'rondpoint'].map(n => JSON.parse(lire(`tools/lieux/${n}/fiche.json`)).paquet.style.commerces)).map(f => JSON.stringify(f)).join('\n');
     // les mots courants (« Orange », « Paul ») ne sont cherchés que comme texte d'enseigne
     const enseignes = [...code.matchAll(/\bE\((['"])(.+?)\1, /g)].map(m => nu(m[2])); expect(enseignes.length).toBeGreaterThan(60);
     // le vrai nom en entier, pas au début d'un nom plus long (« L'Éclusette »)

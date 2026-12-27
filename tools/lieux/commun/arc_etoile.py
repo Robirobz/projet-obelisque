@@ -22,6 +22,7 @@ PANNEAU = (4.5, 25.4, 29.34)                                # bas-relief : demi-
 GROUPES = {'depart': (1, -1), 'triomphe': (-1, -1), 'paix': (1, 1), 'resistance': (-1, 1)}
 GN, GM = 28, 52                                             # nappe d'un groupe : mailles en largeur et en hauteur
 PIERRE = (211, 197, 169)
+CREUX = 0.55                                                # T620 : exposant des ombres cuites des sculptures (1 : celles de T617, trop sombres face à la pierre au soleil)
 
 
 def uv(nom, a, b):
@@ -47,6 +48,8 @@ def atlas():
     s, X, Z = appareil('haut', 0.6, 1.5); l = X.shape[1]; v = np.asarray(Image.fromarray((r.rand(1, l // 6 + 2) * 255).astype(np.uint8)).resize((l, 1), Image.BICUBIC), float)[0] / 255
     T[s] *= (1 - 0.3 * (np.clip(1.6 * v - 0.5, 0, 1)[None, :] * np.clip((Z - 1.2) / 1.8, 0, 1))[..., None] * np.array([0.9, 0.95, 1.0]))
     for nom, c in (('creux', 0.93), ('modillons', 0.95), ('relief-a', 1.03), ('relief-b', 1.03), ('frise', 1.02)): x, y, l, h = R.ZONES[nom]; T[y:y + h, x:x + l] *= c
+    for nom in ('g-depart', 'g-triomphe', 'g-resistance', 'g-paix', 'renommee', 'frise', 'relief-a', 'relief-b'):      # T620 : les sculptures gardent le ton de la pierre, leurs creux seuls restent sombres (1 reste 1 : aucun bord ne se voit)
+        x, y, l, h = R.ZONES[nom]; z = g[y:y + h, x:x + l]; g[y:y + h, x:x + l] = np.where(z < 1, z ** CREUX, z)
     a = T * np.clip(g, 0.05, 1.6)[..., None] ** 1.05; creux = np.clip(1 - g, 0, 1)[..., None]; a = a * (1 - creux * np.array([0.0, 0.04, 0.10])) * (1 + 0.10 * grand + 0.08 * moyen + 0.05 * fin)[..., None]
     return np.ascontiguousarray(np.clip(a + r.randn(R.H, R.L, 1) * 2.0, 0, 255).astype(np.uint8)[::-1])
 

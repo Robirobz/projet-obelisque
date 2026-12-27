@@ -476,8 +476,8 @@ class Brouillon:
         SR.caniveaux(Fe, self.aretes)
         if self.st.get('couvert'): self.user_sol(Fe, ch)
         for m in self.murs_sol: SR.pied(Fe, *m)
-        herbe = L(p.herbe); raies = 1 + 0.05 * np.sign(np.sin((Fe.x * self.s['ny'] + Fe.y * self.s['nx']) * math.pi / 1.6)); q = gris(herbe, 1.0)
-        Fe.rgb += (np.asarray(HERBE, float)[None, None, :] * raies[..., None] - Fe.rgb) * q[..., None]; Fe.masque[herbe] = (0, 0, 255, 0)
+        herbe = L(p.herbe); raies = 1 + self.st.get('tonte', 0.05) * np.sign(np.sin((Fe.x * self.s['ny'] + Fe.y * self.s['nx']) * math.pi / 1.6)); q = gris(herbe, 1.0)
+        Fe.rgb += (np.asarray(self.st.get('herbe', HERBE), float)[None, None, :] * raies[..., None] - Fe.rgb) * q[..., None]; Fe.masque[herbe] = (0, 0, 255, 0)
         if not rue_:
             pl = np.clip(q + gris(L(p.bati | p.eau), 1.0), 0, 1); Fe.peindre(np.clip(gris(pl, 2.2) * 2.2, 0, 1) * (1 - pl) * sable, (158, 146, 120), 0.45)
         fl = Fe.part(p.fleurs)
@@ -504,7 +504,13 @@ class Brouillon:
             for x, y, _ in self.troncs: Fe.trainee(d2, Fe.px(x, y), Fe.px(x, y), 5.5)
             # le soleil perce aussi au pied des arbres que les immeubles ombrent, plus faible
             Fe.ombre *= 1 - 0.5 * np.asarray(sous.filter(ImageFilter.GaussianBlur(2)), float) / 255 * np.roll(trou, 37, 0)
-        Fe.ombre = np.maximum(Fe.ombre, np.asarray(im.filter(ImageFilter.GaussianBlur(1.6)), float) / 255 * np.clip(taches, 0, 1)); Fe.ombres_mobilier(self.ombres)
+        Fe.ombre = np.maximum(Fe.ombre, np.asarray(im.filter(ImageFilter.GaussianBlur(self.st.get('flou_arbres', 1.6))), float) / 255 * np.clip(taches, 0, 1)); Fe.ombres_mobilier(self.ombres)
+        if 'pied' in self.st:                                                     # T626, `style.pied` [force, mètres] : l'ombre de contact au pied des fronts, au soleil comme à l'ombre
+            f, m = self.st['pied']; e = math.dist(Fe.px(0, 0, 2), Fe.px(0, 1, 2)); im = Image.new('L', (Fe.W * 2, Fe.H * 2), 0); dr = ImageDraw.Draw(im)
+            for c, _ in self.ombres_poly: dr.polygon([Fe.px(x, y, 2) for x, y in c], fill=255)
+            Fe.ombre = np.maximum(Fe.ombre, f * np.clip(np.asarray(im.filter(ImageFilter.GaussianBlur(m * e / 2)).resize((Fe.W, Fe.H), Image.BOX), float) / 255 * 2, 0, 1))
+        # T626, `style.ombre_chaude` [r, v, b] : sans couvert, le sol à l'ombre des arbres et des fronts reçoit la même chaleur (il tirait au gris bleu sur les dalles, au lilas sur l'enrobé)
+        if 'ombre_chaude' in self.st and not self.st.get('couvert'): Fe.rgb *= 1 + (gris(np.clip(Fe.ombre, 0, 1), 1.5) * np.where(ch, 0.6, 1.0) * self.seuil(Fe))[..., None] * np.array(self.st['ombre_chaude'])
         if self.st.get('couvert'): Fe.rgb *= 1 + (gris(np.clip(Fe.ombre, 0, 1), 5) * np.where(ch, 0.6, 1.0) * self.seuil(Fe))[..., None] * np.array([0.13, 0.03, -0.12])
         if not rue_: Fe.rgb *= 1 + (gris(np.clip(Fe.ombre, 0, 1), 7) * ~ch)[..., None] * np.array([0.09, 0.02, -0.12])
         Fe.ombre = np.round(np.clip(Fe.ombre, 0, 1) * 24) / 24; Fe.ombre[~util] = 0; Fe.rgb[~util] = 128
@@ -838,7 +844,8 @@ class Brouillon:
     def fermer_rue(self, u, w):
         """T386 : barrières basses et potelets de u à w, pas de haies en bacs."""
         if self.st.get('barrieres_basses'): GA.barriere(Repere(self.F, *u, math.atan2(w[1] - u[1], w[0] - u[0]), self.solide), math.dist(u, w), pas=2.6); return      # T455 : quatre fois moins de triangles, et la même fermeture que rue du Havre
-        FR.fermer(self.F, self.solide, lambda x, y: self.p.lire(self.p.chaussee, x, y), u, w, lambda x, y: self.poses.setdefault('potelet', []).extend([round(x, 2), 0.0, round(-y, 2), 0.0, 1.0]), self.FERMETURE_LEGERE)
+        FR.fermer(self.F, self.solide, lambda x, y: self.p.lire(self.p.chaussee, x, y), u, w, lambda x, y: self.poses.setdefault('potelet', []).extend([round(x, 2), 0.0, round(-y, 2), 0.0, 1.0]), self.FERMETURE_LEGERE,
+                  (lambda x, y, c, g: self.poses.setdefault('barriere', []).extend([round(x, 2), 0.0, round(-y, 2), round(c, 4), round(g, 3)])) if self.st.get('barrieres_copies') else None)
 
     def _barrer(self, boite):
         """Bouts d'une boîte de rue qui ne sont ni un mur ni une autre boîte : une rangée de jardinières juste dehors."""
@@ -1046,7 +1053,8 @@ class Brouillon:
         if 'arbre' in P: copies.append(dict(nom='arbres-pres', modele='arbre', poses=pose('arbre')))
         MOD = {'tronc': ('bois-arbre', [('tronc', tronc), ('tronc-moyen', tronc_moyen), ('tronc-loin', tronc_loin)], [['tronc-moyen', 14], ['tronc-loin', 32], ['', 130]]),
                'lampe': ('vcFlat-efface', [('lampe', lampe), ('lampe-loin', lampe_loin)], [['lampe-loin', 45]]), 'chaise': ('vcFlat', [('chaise', chaise), ('chaise-loin', chaise_loin)], [['chaise-loin', 20], ['', 80]]),
-               'potelet': ('vcFlat', [('potelet', FR.potelet)], [['', 40]])}
+               'potelet': ('vcFlat', [('potelet', FR.potelet)], [['', 40]]),
+               'barriere': ('vcFlat', [('barriere', FR.barriere_copie)], FR.NIVEAUX_BARRIERE)}
         def a_l_ombre(e, cap):
             """T622 : l'ombre propre que `Moules.cuire` aurait posée sur la pièce cuite, ses copies ayant toutes le cap `cap`."""
             m = e['m']; N, C = m.a['normal'], m.a['color']; c, s = math.cos(cap), math.sin(cap)
