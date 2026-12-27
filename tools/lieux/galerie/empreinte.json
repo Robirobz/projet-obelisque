@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 3,
+  "version": 4,
   "constructeur": "quais",
   "releve": {
    "bbox": [
@@ -28,5 +28,5 @@
    ]
   }
  },
- "sha256": "5d2a7b275bbff12050c2bde09536a92cd146eb4eb2727c27f3f6f7e64cd03cf4"
+ "sha256": "7e2ceaa6386d5d6de8a6b73376e81d54bca63c238f90416ea478862756e0db18"
 }

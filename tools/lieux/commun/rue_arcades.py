@@ -130,11 +130,12 @@ class Rue(PA.Palais):
                 self.lame(F, s, t, ZC, -FOND, ZC + 0.001, -PILE, 'plafond', (0, 0, 1, 1), 'dos', (0, 0, -1), F.g)
             self.croisees(F, s, t, case, () if not r else (0, 1) if r > 1 else (0,)); self.comble(F, s, t, simple=r < 1)
             if r: self.saillies(F, s, t, case)
+            else: self.lame(F, s, t, ZC, 0, ZE, 0, 'console', (0, 0.05, 1, 1))           # à plat, le bandeau du balcon : sans lui on voyait le ciel (T506)
             if 0 < i < n - 1 or not (F.avant or F.apres): self.lucarnes(F, c, r > 0, r > 0)
             if (i + graine) % 5 == 2 and r: self.souche(F, s)
         if e:
             for a, b, u0, u1, g0, g1 in ((0, e, 0, e / W, ga, e), (F.L - e, F.L, 1 - e / W, 1, F.L - e, gb)):
-                q = relief(F.P((a + b) / 2, 0)[:2]); self.lame(F, a, b, 0, 0, ZC, 0, 'arc', (u0, 0, u1, 1)); self.lame(F, a, b, ZE, 0, ZH, 0, 'etage', (u0, 0, u1, 1)); self.comble(F, a, b, u0, u1, q < 1)
+                q = relief(F.P((a + b) / 2, 0)[:2]); self.lame(F, a, b, 0, 0, ZC, 0, 'arc', (u0, 0, u1, 1)); self.lame(F, a, b, ZE, 0, ZH, 0, 'etage', (u0, 0, u1, 1)); self.comble(F, a, b, u0, u1, q < 1); q or self.lame(F, a, b, ZC, 0, ZE, 0, 'console', (u0, 0.05, u1, 1))
                 if q:
                     self.saillies(F, a, b, 'etage', u0, u1); self.lame(F, a, b, 0, -PILE, ZC, -PILE, 'nu', (0, 0, 0.2, 1), 'dos', F.v(0, -1), F.g); self.lame(F, a, b, ZC, -FOND, ZC + 0.001, -PILE, 'plafond', (0, 0, 0.2, 1), 'dos', (0, 0, -1), F.g)
                     if g1 - g0 > 0.05: self.pan(F, g0, 0, g1, ZC, -FOND, 'nu', (0, 0, min(1, (g1 - g0) / 3.6), 1), 'ombre')
@@ -172,17 +173,33 @@ class Rue(PA.Palais):
 
     # --------------------------------------------------------------- hôtel d'angle, aile du Louvre
     def hotel(self, F, relief=True):
-        """Hôtel de Saint-Florentin : travées de 4,3 m, deux étages de baies en creux, corniche forte et balustrade."""
-        n = round(F.L / 4.3); w = F.L / n; H = 17.35; V = lambda z: z / 17.6; B = ((1.2, 3.1, 0.9, 3.5), (1.37, 2.93, 6.3, 9.9), (1.45, 2.85, 12.0, 13.9))
+        """Hôtel de Saint-Florentin, d'après photo (T506) : travées de 4,3 m à quatre rangs de baies en creux ; au milieu, un avant-corps de trois travées entre deux chaînes, grand
+        balcon de pierre sur consoles et frontons ; corniche, balustrade, souches de brique, aucun comble visible."""
+        n = round(F.L / 4.3); w = F.L / n; H = 17.6; V = lambda z: z / H; k = w / 4.3; m0 = (n - 3) // 2; B = AR.HOTEL
         for i in range(n):
-            s = i * w; Q = lambda a, za, b, zb, r=0.0: self.lame(F, s + a * w / 4.3, s + b * w / 4.3, za, -r, zb, -r, 'hotel', (a / 4.3, V(za), b / 4.3, V(zb)))
-            if not relief: Q(0, 0, 4.3, H)
+            s = i * w; c = s + w / 2; milieu = relief and m0 <= i < m0 + 3; d = 0.25 if milieu else 0.0; Q = lambda a, za, b, zb, r=0.0: self.lame(F, s + a * k, s + b * k, za, d - r, zb, d - r, 'hotel', (a / 4.3, V(za), b / 4.3, V(zb)))
+            if not relief: Q(0, 0, 4.3, 16.72)
             else:
-                Q(0, 0, 1.37, H); Q(2.93, 0, 4.3, H); z = 0.0
-                for x0, x1, y0, y1 in B[1:]: Q(1.37, z, 2.93, y0); Q(1.37, y0, 2.93, y1, 0.28); [self.flanc(F, s + x * w / 4.3, 0, -0.28, y0, y1, k, 'nu', (0, 0, 0.08, 1)) for x, k in ((1.37, 1), (2.93, -1))]; z = y1
-                Q(1.37, z, 2.93, H)
-            for za, zb, d in ((5.5, 5.82, 0.22), (15.0, 15.6, 0.55)): self.lame(F, s, s + w, za, 0.02, zb - 0.2, d, 'hotel', (0, V(za), 1, V(zb - 0.2))); self.lame(F, s, s + w, zb - 0.2, d, zb, d, 'hotel', (0, V(zb - 0.2), 1, V(zb)))
-            self.lame(F, s, s + w, 17.3, -2.2, 20.4, -6.0, 'zinc', (0, 0, 1, 0.6))
+                x0, x1 = 1.4, 2.9; Q(0, 0, x0, 16.72); Q(x1, 0, 4.3, 16.72); z = 0.0
+                for _, _, y0, y1 in B:
+                    Q(x0, z, x1, y0); Q(x0, y0, x1, y1, 0.3); [self.flanc(F, s + x * k, d, d - 0.3, y0, y1, g, 'nu', (0, 0, 0.08, 1)) for x, g in ((x0, 1), (x1, -1))]; self.plat(F, s + x0 * k, s + x1 * k, d - 0.3, d, y1, -1, 'nu', (0, 0, 0.4, 0.08), 'ombre'); self.plat(F, s + x0 * k, s + x1 * k, d - 0.3, d, y0, 1, 'nu', (0, 0, 0.4, 0.08)); z = y1
+                Q(x0, z, x1, 16.72)
+                # garde-corps de fer et tablettes, en vraie saillie
+                self.bloc(F, c - 1.1 * k, c + 1.1 * k, d, d + 0.3, 3.85, 4.05, 'nu', (0, 0, 0.6, 0.06), dessous=True); self.bloc(F, c - 1.25 * k, c + 1.25 * k, d, d + 0.28, 12.75, 12.95, 'nu', (0, 0, 0.7, 0.06), dessous=True)
+                if milieu:                                                     # fronton triangulaire
+                    P = [F.P(c - 1.3 * k, 12.95, d + 0.28), F.P(c + 1.3 * k, 12.95, d + 0.28), F.P(c, 13.6, d + 0.28)]; self.face(P, F.v(0, 1), [AR.uv('nu', *q) for q in ((0, 0), (0.7, 0), (0.35, 0.18))]); [self.face([F.P(a, 12.95, d + 0.4), F.P(c, 13.72, d + 0.4), F.P(c, 13.72, d), F.P(a, 12.95, d)], F.v(q, 0, 2.0), [AR.uv('nu', *q_) for q_ in ((0, 0), (0.4, 0), (0.4, 0.1), (0, 0.1))]) for a, q in ((c - 1.42 * k, -1), (c + 1.42 * k, 1))]
+                else: self.bloc(F, c - 1.25 * k, c + 1.25 * k, d, d + 0.16, 8.5, 9.42, 'hotel', (0.2, V(8.5), 0.8, V(9.42)))
+            for za, zb, e in ((8.1, 8.5, 0.3), (16.25, 16.72, 0.62)): self.lame(F, s, s + w, za, d + 0.02, zb - 0.2, d + e, 'hotel', (0, V(za), 1, V(zb - 0.2))); self.lame(F, s, s + w, zb - 0.2, d + e, zb, d + e, 'hotel', (0, V(zb - 0.2), 1, V(zb))); self.lame(F, s, s + w, zb, d + e, zb + 0.001, 0, 'nu', (0, 0, 1, 0.1), vers=(0, 0, 1))
+            self.lame(F, s, s + w, 16.72, d + 0.2, H, d + 0.2, 'hotel', (0, V(16.72), 1, 1)); self.lame(F, s, s + w, H, d + 0.2, H + 0.001, -0.3, 'nu', (0, 0, 1, 0.1), vers=(0, 0, 1)); self.lame(F, s, s + w, 17.3, -0.3, 18.1, -6.0, 'zinc', (0, 0, 1, 0.6))
+        for s in [F.L * v for v in (0.2, 0.4, 0.62, 0.8)]: self.bloc(F, s - 0.8, s + 0.8, -4.6, -3.4, 17.4, 20.4, 'souche', dos=True)
+        if not relief: return
+        a, b = m0 * w, (m0 + 3) * w; d = 0.25; [self.flanc(F, s, d, 0, 0, H, g, 'nu', (0, 0, 0.1, 1)) for s, g in ((a, -1), (b, 1))]
+        for s in (a, b - 0.8):                                                 # chaînes à refends du sol à la corniche
+            for j in range(4): self.bloc(F, s, s + 0.8, d, d + 0.12, 4.0 * j + 0.3, 4.0 * j + 4.05, 'chaine', dessus=False)
+        self.bloc(F, a + 0.1, b - 0.1, d, d + 1.0, 8.2, 8.5, 'nu', (0, 0, 1, 0.08), dessous=True)                                                  # grand balcon
+        for j in range(3): self.pan(F, a + 0.1 + j * (w - 0.066), 8.5, a + 0.1 + (j + 1) * (w - 0.066), 9.42, d + 0.95, 'hotel', (0, V(16.72), 1, 1))
+        self.plat(F, a + 0.1, b - 0.1, d + 0.7, d + 1.0, 9.42, 1, 'nu', (0, 0, 1, 0.08)); [self.flanc(F, s, d + 0.95, d, 8.5, 9.42, g, 'nu', (0, 0, 0.2, 0.2)) for s, g in ((a + 0.1, -1), (b - 0.1, 1))]
+        for j in range(4): s = a + 0.55 + j * (b - a - 1.1) / 3; self.bloc(F, s - 0.28, s + 0.28, d, d + 0.8, 7.35, 8.2, 'nu', (0, 0, 0.2, 0.2), dessous=True); self.bloc(F, s - 0.24, s + 0.24, d, d + 0.4, 6.7, 7.35, 'nu', (0, 0, 0.2, 0.2), dessous=True, dessus=False)
 
     def aile_rivoli(self, F, relief=lambda p: True, case='aile', bas=0.0, garnies=lambda p: False, comble=True):
         """Aile de Rivoli, au relevé des photos : travées de 7,1 m, grande baie cintrée et niche au rez-de-chaussée, croisée et niche à l'étage, soupirail au
@@ -198,9 +215,9 @@ class Rue(PA.Palais):
                 q(2.3, z, 4.8, H)
                 # niches, à cheval sur deux travées : une moitié de chaque côté
                 bons = [Q[c] for c in ('niche', 'niche2') if Q[c][2] >= bas]; plein = garnies(p)
-                for a, b in ((0.0, e), (L - e, L)):
+                for a, b, seul in ((0.0, e, i == 0), (L - e, L, i == n - 1)):               # au bout de l'aile, pas de voisine : la demi-niche est murée (T506 : un trou sur le ciel)
                     z = bas
-                    for _, _, y0, y1 in bons: q(a, z, b, y0); q(a, y0, b, y1) if not 0 < i < n else None; z = y1
+                    for _, _, y0, y1 in bons: q(a, z, b, y0); q(a, y0, b, y1) if seul else None; z = y1
                     q(a, z, b, H)
                 if 0 < i < n:
                     for j, (_, _, y0, y1) in enumerate(bons): c = 'niche0' if not plein else 'niche2' if (i + j) % 2 else 'niche'; self.lame(F, s - e * k, s + e * k, y0, 0.02, y1, 0.02, c)

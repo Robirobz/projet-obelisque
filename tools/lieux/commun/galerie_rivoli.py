@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 import atlas_rivoli as AR
 import boutiques as BO
+import enseignes_luxe  # noqa: F401  (l'enseigne « Ladorinette », partagée avec la rue Royale depuis T566)
 import enseignes_rue as ER
 from facades import RENVOI
 from repere import Repere

@@ -2,9 +2,11 @@
 fonte, arrêts de bus, vélos en libre service, bornes et chaînes de Jeanne d'Arc, drapeaux de l'hôtel, trémie de l'avenue."""
 import math
 
+import atlas_rivoli as AR
 import boutiques as BO
 import enseignes_rue as ER
 import mobilier_rue as MR
+import rue_arcades as RU
 from repere import Repere
 from silhouettes import teinte
 from zones_outils import SLAB_H
@@ -94,15 +96,32 @@ def chaines(R, cx, cy):
         for a, b in zip(P, P[1:]): [F.plan([(*a[:2], a[2] - 0.03), (*b[:2], b[2] - 0.03), (*b[:2], b[2] + 0.03), (*a[:2], a[2] + 0.03)], (54, 52, 50), tuple(g * w for w in n)) for g in (1, -1)]
 
 
+def pierre(R, a, b, z0, z1, z=None):
+    """Mur de pierre appareillée de a à b, le dehors à droite de la marche, par panneaux de 3,6 m ; `z(p)` : bas du mur au point p (rampe)."""
+    P = R.P; F = RU.Pan(a, b); n = max(1, round(F.L / 3.6)); w = F.L / n
+    for i in range(n):
+        s, t = i * w, i * w + w; u, v = (z(F.P(q, 0)) if z else z0 for q in (s, t)); h = max(3.6, z1 - min(u, v))
+        P.face([F.P(s, u), F.P(t, v), F.P(t, z1), F.P(s, z1)], F.v(0, 1), [AR.uv('nu', *q) for q in ((0, 1 - (z1 - u) / h), (1, 1 - (z1 - v) / h), (1, 1), (0, 1))])
+
+
+def balustrade(R, x, y0, y1):
+    """Balustrade basse de pierre au pied de l'hôtel d'angle, autour de sa cour anglaise (photo, T506)."""
+    V = 16.72 / 17.6
+    for a, b in (((x, y0), (x, y1)), ((0.0, y0), (x, y0)), ((x, y1), (0.0, y1))):
+        F = RU.Pan(a, b); n = max(1, round(F.L / 4.0)); w = F.L / n; [R.P.bloc(F, i * w, i * w + w, -0.3, 0.0, 0.0, 1.15, 'hotel', (0, V, w / 4.3 if w < 4.3 else 1, 1), dos=True) for i in range(n)]
+    R.solide(x / 2, (y0 + y1) / 2, x / 2, (y1 - y0) / 2, 'zone-balustrade', 1.15); R.ombres.append(('b', x / 2, (y0 + y1) / 2, x / 2, (y1 - y0) / 2, 1.1, 0.5))
+
+
 def tremie(R):
     """L'avenue qui plonge sous la terrasse : vraie rampe sous le niveau du sol, murs de soutènement, garde-corps, bouche noire et son linteau."""
     F = R.F; x0, y0, x1, y1 = TREMIE; X = x1 + 9.0; z = lambda x: -(x - x0) * PENTE; n = 5
     for i in range(n):
         a, b = x0 + (X - x0) * i / n, x0 + (X - x0) * (i + 1) / n; k = 1 if b < x1 else 0.45 if a < x1 + 3 else 0.2
         F.plan([(a, y0, z(a)), (b, y0, z(b)), (b, y1, z(b)), (a, y1, z(a))], teinte((96, 96, 98), k), (0, 0, 1)); h = 0.0 if a < x1 else -0.2
-        for y, s in ((y0, 1), (y1, -1)): F.plan([(a, y, z(a)), (b, y, z(b)), (b, y, h), (a, y, h)], teinte((168, 160, 142), k), (0, s, 0))
+        if a >= x1: [F.plan([(a, y, z(a)), (b, y, z(b)), (b, y, h), (a, y, h)], teinte((168, 160, 142), k), (0, s, 0)) for y, s in ((y0, 1), (y1, -1))]
         F.plan([(a + 0.6, (y0 + y1) / 2 - 0.07, z(a + 0.6) + 0.02), (b - 0.6, (y0 + y1) / 2 - 0.07, z(b - 0.6) + 0.02), (b - 0.6, (y0 + y1) / 2 + 0.07, z(b - 0.6) + 0.02), (a + 0.6, (y0 + y1) / 2 + 0.07, z(a + 0.6) + 0.02)], teinte((226, 224, 214), k), (0, 0, 1))
+    bas = lambda p: z(p[0]); xm = x0 + (X - x0) * math.ceil((x1 - x0) / (X - x0) * n) / n; pierre(R, (xm, y0), (x0, y0), 0, 0.0, bas); pierre(R, (x0, y1), (xm, y1), 0, 0.0, bas)       # murs de soutènement en pierre (T506 : du béton uni)
     F.plan([(X, y0, z(X)), (X, y1, z(X)), (X, y1, 0.2), (X, y0, 0.2)], (14, 14, 15), (-1, 0, 0)); F.plan([(x1, y0, -0.02), (X, y0, -0.02), (X, y1, -0.02), (x1, y1, -0.02)], (40, 38, 36), (0, 0, -1))
-    F.bloc(x1 - 0.5, y0 - 0.5, x1 + 0.1, y1 + 0.5, -0.35, 1.0, PIERRE, 'ohbsn'); F.bloc(x1 - 0.62, y0 - 0.6, x1 + 0.1, y1 + 0.6, 1.0, 1.18, (214, 207, 188), 'ohb')
+    F.bloc(x1 - 0.5, y0 - 0.5, x1 + 0.1, y1 + 0.5, -0.35, 1.0, PIERRE, 'hbsn'); pierre(R, (x1 - 0.5, y1 + 0.5), (x1 - 0.5, y0 - 0.5), -0.35, 1.0); F.bloc(x1 - 0.62, y0 - 0.6, x1 + 0.1, y1 + 0.6, 1.0, 1.18, (214, 207, 188), 'ohb')
     for y, s in ((y0, -1), (y1, 1)): F.bloc(x0 + 0.4, min(y, y + s * 0.3), x1, max(y, y + s * 0.3), 0, 0.42, PIERRE, 'ohsn'); R.G.bande((x0 + 0.4, y + s * 0.15), (x1, y + s * 0.15), 0.42, 1.42, 'balcon', [0.9] * 3, dos=[0.8] * 3)
 

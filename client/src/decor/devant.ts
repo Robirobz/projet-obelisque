@@ -103,9 +103,17 @@ function entreeRayon(s: SolidShape, c: P3, dx: number, dy: number, dz: number, m
   }
   return t0 <= t1 ? t0 : Infinity;
 }
+/** T506 : un long mur de rue (terrasse, grille, façade) que la caméra et le joueur longent du même côté remplit la moitié de l'image sans rien
+ *  cacher : ouvert, il laissait voir le vide derrière lui sur tout le quai. `LONG` : demi-longueur à partir de laquelle c'est un mur. */
+const LONG = 6;
+function longe(s: SolidShape, cam: P3, sujet: P3): boolean {
+  if (s.kind !== 'box' || !s.tag?.startsWith('zone-') || Math.max(s.hw, s.hh) < LONG) return false;
+  const enU = s.hw < s.hh, h = enU ? s.hw : s.hh, a = enU ? boxU(s, cam.x, cam.y) : boxV(s, cam.x, cam.y), b = enU ? boxU(s, sujet.x, sujet.y) : boxV(s, sujet.x, sujet.y);
+  return Math.abs(a) > h && Math.abs(b) > h && a > 0 === b > 0;
+}
 /** La caméra est-elle dans un objet, ou un objet plus large que le cadre en remplit-il une grande part, avant la profondeur de vue
  *  `loin` (le dos du joueur) ? Un fût, un panneau, un camion entier dans l'image n'y suffisent pas. `tenu` : tout est déjà ouvert. */
-export function envahit(cam: P3, vue: Vue, loin: number, listes: readonly (readonly SolidShape[])[], tenu: boolean): boolean {
+export function envahit(cam: P3, vue: Vue, loin: number, listes: readonly (readonly SolidShape[])[], tenu: boolean, sujet: P3 | null = null): boolean {
   if (loin <= 0) return false;
   // une fois ouvert, les solides sont grossis : marge en mètres en plus de la marge en rayons
   const m = tenu ? DEVANT.sortie : 0;
@@ -116,7 +124,7 @@ export function envahit(cam: P3, vue: Vue, loin: number, listes: readonly (reado
   let n = 0;
   for (let k = 0; k < listes.length; k++) { const l = listes[k];
     for (let i = 0; i < l.length; i++) { const s = l[i], r = portee + (s.kind === 'circle' ? s.r : s.hw + s.hh);
-      if (Math.abs(s.x - cam.x) <= r && Math.abs(s.y - cam.y) <= r && !SANS.has(s.tag) && (mure || !TAGS_MUR.has(s.tag))) PRES[n++] = s;
+      if (Math.abs(s.x - cam.x) <= r && Math.abs(s.y - cam.y) <= r && !SANS.has(s.tag) && (mure || !TAGS_MUR.has(s.tag)) && !(sujet && longe(s, cam, sujet))) PRES[n++] = s;
     }
   }
   const nx = DEVANT.rayons[0], ny = DEVANT.rayons[1]; let pris = 0, gauche = 0, droite = 0, bas = 0;
@@ -448,7 +456,7 @@ export function regarderDevant(camera: THREE.PerspectiveCamera, dt: number, larg
   // profondeur de vue du joueur ; rien n'est rejeté plus loin que son dos
   const d = -centre.z, loin = d - CORPS[1] * DEVANT.dos, e = camera.projectionMatrix.elements, w = camera.matrixWorld.elements;
   axe(VUE.f, w, 8, -1); axe(VUE.r, w, 0, 1); axe(VUE.u, w, 4, 1); VUE.tx = 1 / e[0]; VUE.ty = 1 / e[5];
-  envahi = s.sujet.w > 0 && (envahit(CAM, VUE, loin, LISTES, envahi) || obstrue(CAM, SUJ, CORPS, LISTES, envahi, true));
+  envahi = s.sujet.w > 0 && (envahit(CAM, VUE, loin, LISTES, envahi, SUJ) || obstrue(CAM, SUJ, CORPS, LISTES, envahi, true));
   facade = s.sujet.w > 0 && immeuble(CAM, SUJ, facade);
   // l'ellipse aussi : entre la façade ouverte et lui, une barrière ou une enseigne n'est pas dans les obstacles
   bouche = envahi || facade || (s.sujet.w > 0 && (dehors(CAM, SUJ, bouche) || obstrue(CAM, SUJ, CORPS, LISTES, bouche)));

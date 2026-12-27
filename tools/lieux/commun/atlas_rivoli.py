@@ -18,7 +18,7 @@ R_ARC, Z_ARC, Z_CONSOLE, Z_ETAGE, Z_CORNICHE = 1.27, 3.5, 5.3, 6.05, 17.6    # d
 FEN = ((1.16, 2.44, 0.1, 3.05), (1.16, 2.44, 4.45, 6.95), (1.2, 2.4, 8.3, 10.55))
 COMMUN = dict(arc=(W, 5.3, 78), etage=(W, 11.55, 74), etage2=(W, 11.55, 74), console=(W, 0.75, 84), vitrine=(W, 5.3, 70), vitrine2=(W, 5.3, 70), vitrine3=(W, 5.3, 70), nu=(3.6, 3.6, 40), zinc=(2.4, 6.0, 44), lucarne=(1.7, 2.3, 84),
               lucarne2=(1.3, 1.5, 70), souche=(2.2, 3.0, 44), plafond=(3.6, 3.7, 30), sombre=(0.8, 1.0, 20), dehors=(6, 6, 22))
-PLUS = {'rivoli': dict(hotel=(4.3, 17.6, 50)), 'rohan': dict(aile=(7.1, 17.2, 50), niche=(1.3, 3.5, 60), niche2=(1.3, 3.5, 60), niche0=(1.3, 3.5, 36), rohan=(7.1, 17.2, 30), ardoise=(5, 4, 30), porte=(4.0, 6.0, 26))}
+PLUS = {'rivoli': dict(hotel=(4.3, 17.6, 56), chaine=(0.8, 4.0, 44)), 'rohan': dict(aile=(7.1, 17.2, 50), niche=(1.3, 3.5, 60), niche2=(1.3, 3.5, 60), niche0=(1.3, 3.5, 36), rohan=(7.1, 17.2, 30), ardoise=(5, 4, 30), porte=(4.0, 6.0, 26))}
 PIERRE, CLAIR, OCRE = np.array([230, 216, 190.0]), np.array([242, 231, 208.0]), np.array([226, 202, 162.0])
 VERRE, BLANC, ZINC, ARDOISE = np.array([66, 72, 78.0]), np.array([226, 224, 214.0]), np.array([146, 154, 160.0]), np.array([92, 96, 104.0])
 PIECES, ZONES = {}, {}
@@ -123,16 +123,29 @@ def plafond():
     c = Champ('plafond', 12, np.array([222, 212, 188.0])); c.pan(0, 0, W, 0.22, 8, CLAIR); c.pan(0, 0.22, W, 0.3, 4, CLAIR); c.pan(0, 3.48, W, 3.7, 8, CLAIR); c.pan(0, 3.4, W, 3.48, 4, CLAIR); c.pan(0, 0, 0.36, 3.7, 6, CLAIR); c.pan(W - 0.36, 0, W, 3.7, 6, CLAIR); c.usure(0.16); return c.fin()
 
 
+HOTEL = ((1.4, 2.9, 0.95, 2.95), (1.4, 2.9, 4.1, 7.35), (1.4, 2.9, 9.0, 12.3), (1.5, 2.8, 13.95, 15.6))   # baies d'une travée de l'hôtel : x0, x1, bas, haut
+
+
 def hotel():
-    """Hôtel de Saint-Florentin (1769) : rez-de-chaussée à refends, bel étage à frontons sur consoles, attique, corniche et balustrade."""
-    c = Champ('hotel', 30); w = 4.3; m = w / 2; c.mur(0.46, 1.2, 1.0, 0.3); q = c.y < 5.6; z = c.z.copy(); c.assises(0.52, 1.5, 3.0, 4, 0.03, ou=q); c.pan(0, 0, w, 0.8, 5, PIERRE * 0.9); r = c.dist(m, 3.5); h = c.y >= 3.5
-    c.met(h & (r >= 0.95) & (r < 1.3) & q, 7, CLAIR); c.cintre(m, 0.95, 0.9, 3.5, 2, 3); c.pan(m - 1.15, 0.72, m + 1.15, 0.9, 9, CLAIR); c.moulures(((5.5, 5.62, 7), (5.62, 5.82, 13)))
-    for x0, x1, y0, y1, k in ((m - 0.78, m + 0.78, 6.3, 9.9, 4), (m - 0.7, m + 0.7, 12.0, 13.9, 3)): c.cadre(x0, y0, x1, y1, 0.16, 6, CLAIR); c.croisee(x0, y0, x1, y1, 2, k)
-    c.pan(m - 1.1, 5.84, m + 1.1, 6.2, 3, PIERRE * 0.7); [c.bosse(m - 0.95 + 0.27 * k, 6.02, 0.08, 0.17, 7) for k in range(8)]; c.pan(m - 1.2, 6.18, m + 1.2, 6.3, 10, CLAIR); c.consoles(m, 1.1, 10.55, 0.6); c.pan(m - 1.4, 10.55, m + 1.4, 10.72, 13, CLAIR)
-    t = (c.y > 10.72) & (c.y < 11.35 - np.abs(c.x - m) * 0.45); c.met(t, 4, PIERRE * 0.9); c.met((c.y > 10.72) & (np.abs(c.y - 11.35 + np.abs(c.x - m) * 0.45) < 0.06), 12, CLAIR); c.pan(m - 1.0, 11.8, m + 1.0, 11.95, 8, CLAIR)
-    c.moulures(((14.6, 14.75, 6),)); c.pan(0, 14.75, w, 15.15, -4, PIERRE * 0.66); [c.pan(0.08 + 0.43 * k, 14.8, 0.3 + 0.43 * k, 15.15, 8, CLAIR) for k in range(10)]; c.moulures(((15.15, 15.3, 10), (15.3, 15.6, 15), (15.6, 15.95, 5))); c.pan(0, 15.95, w, 17.1, -9, PIERRE * 0.5)
-    for k in range(13): x = 0.55 + 0.27 * k; c.pan(x - 0.04, 15.95, x + 0.04, 17.1, 1, CLAIR); c.bosse(x, 16.3, 0.095, 0.26, 7)
-    c.pan(0, 15.95, 0.42, 17.1, 6, CLAIR); c.pan(w - 0.42, 15.95, w, 17.1, 6, CLAIR); c.pan(0, 17.1, w, 17.35, 10, CLAIR); c.usure(0.1); c.coulures(14.6, 9, 0.12); return c.fin()
+    """Hôtel de Saint-Florentin, d'après photo (T506) : fenêtres basses grillées, porte-fenêtres à garde-corps de fer, étage noble à balustres de pierre et tablette, petites
+    croisées d'attique, corniche à modillons et balustrade. Ni refends ni arcades ; frontons, grand balcon et chaînes sont en volume (`rue_arcades.hotel`)."""
+    c = Champ('hotel', 30); w = 4.3; m = w / 2; c.mur(0.46, 1.3, 0.8, 0.22); c.pan(0, 0, w, 0.85, 6, PIERRE * 0.88); fer = np.array([40, 44, 42.0])
+    for (x0, x1, y0, y1), k, s in zip(HOTEL, (2, 4, 4, 2), (0, 0, 0.0, 0.3)): c.cadre(x0, y0, x1, y1, 0.2, 5, CLAIR); c.cadre(x0 - 0.2, y0, x1 + 0.2, y1 + 0.2, 0.05, 8, CLAIR); c.croisee(x0, y0, x1, y1, 2, k, store=s)
+    (x0, x1, a, b) = HOTEL[0]; [c.pan(x0 + 0.1 * k - 0.014, a, x0 + 0.1 * k + 0.014, b, 7, fer) for k in range(1, 15)]; [c.pan(x0, z, x1, z + 0.03, 8, fer) for z in (a + 0.2, a + 1.0, b - 0.2)]; c.pan(x0 - 0.3, a - 0.16, x1 + 0.3, a, 9, CLAIR)
+    [c.pan(m + d - 0.16, 3.2, m + d + 0.16, 3.85, 9, CLAIR) for d in (-0.8, 0.8)]; c.pan(x0 - 0.35, 3.85, x1 + 0.35, 4.05, 13, CLAIR)            # consoles et tablette du balcon de fer
+    a, b = x0 - 0.12, x1 + 0.12; [c.pan(a + (b - a) * k / 18 - 0.013, 4.1, a + (b - a) * k / 18 + 0.013, 5.05, 9, fer) for k in range(19)]; [c.pan(a, z, b, z + 0.045, 10, fer) for z in (4.18, 4.42, 4.86, 5.03)]
+    for k in range(6): c.met(np.abs(np.hypot(c.x - a - (b - a) * (k + 0.5) / 6, c.y - 4.64) - 0.1) < 0.018, 9, fer)
+    c.moulures(((7.95, 8.1, 6), (8.1, 8.35, 11), (8.35, 8.5, 15)))
+    c.pan(m - 1.25, 8.5, m + 1.25, 9.4, -5, PIERRE * 0.55, ou=np.abs(c.x - m) < 1.05); [(c.pan(x - 0.035, 8.6, x + 0.035, 9.25, 3, CLAIR), c.bosse(x, 8.82, 0.08, 0.17, 7)) for x in (m - 0.9 + 0.225 * k for k in range(9))]; c.pan(m - 1.25, 9.25, m + 1.25, 9.42, 11, CLAIR); [c.pan(m + d - 0.13, 8.5, m + d + 0.13, 9.3, 8, CLAIR) for d in (-1.12, 1.12)]
+    c.consoles(m, 1.0, 12.75, 0.4); c.pan(m - 1.25, 12.75, m + 1.25, 12.95, 13, CLAIR); c.moulures(((13.3, 13.42, 5),)); c.pan(1.3, 13.78, 3.0, 13.93, 8, CLAIR)
+    c.pan(0, 15.95, w, 16.25, -3, PIERRE * 0.7); [c.pan(0.06 + 0.43 * k, 15.98, 0.27 + 0.43 * k, 16.25, 8, CLAIR) for k in range(10)]; c.moulures(((16.25, 16.4, 9), (16.4, 16.65, 15), (16.65, 16.72, 5)))
+    c.pan(0, 16.72, w, 17.45, -8, PIERRE * 0.5); [(c.pan(x - 0.04, 16.72, x + 0.04, 17.45, 2, CLAIR), c.bosse(x, 16.96, 0.09, 0.2, 7)) for x in (0.55 + 0.245 * k for k in range(14))]; c.pan(0, 16.72, 0.4, 17.45, 7, CLAIR); c.pan(w - 0.4, 16.72, w, 17.45, 7, CLAIR); c.pan(0, 17.42, w, 17.6, 11, CLAIR)
+    c.usure(0.1); c.coulures(15.95, 9, 0.12); c.coulures(8.0, 7, 0.09); return c.fin()
+
+
+def chaine():
+    """Chaîne de pierre à refends d'un avant-corps : quatre assises épaisses."""
+    c = Champ('chaine', 31, CLAIR); c.met((c.y / 0.5) % 1 < 0.12, -7, PIERRE * 0.6); c.usure(0.12); return c.fin()
 
 
 def louvre():
@@ -196,7 +209,7 @@ def dehors():
 
 
 FAB = dict(arc=arc, etage=lambda: etage('etage', 3, (0, 0.35, 0)), etage2=lambda: etage('etage2', 6, (0.3, 0, 0.6)), console=console, vitrine=lambda: vitrine('vitrine', 51, (46, 58, 52), (238, 206, 150)), vitrine2=lambda: vitrine('vitrine2', 52, (92, 40, 36), (232, 214, 184)), vitrine3=lambda: vitrine('vitrine3', 53, (40, 44, 54), (214, 220, 226)),
-           nu=nu, zinc=zinc, lucarne=lucarne, lucarne2=lucarne2, souche=souche, plafond=plafond, hotel=hotel, louvre=louvre, louvre2=louvre2, aile=aile, rohan=lambda: aile('rohan', 0.3), niche=lambda: niche('niche', 1), niche2=lambda: niche('niche2', 2), niche0=lambda: niche('niche0', 0), ardoise=ardoise, porte=porte, sombre=sombre, dehors=dehors)
+           nu=nu, zinc=zinc, lucarne=lucarne, lucarne2=lucarne2, souche=souche, plafond=plafond, hotel=hotel, chaine=chaine, louvre=louvre, louvre2=louvre2, aile=aile, rohan=lambda: aile('rohan', 0.3), niche=lambda: niche('niche', 1), niche2=lambda: niche('niche2', 2), niche0=lambda: niche('niche0', 0), ardoise=ardoise, porte=porte, sombre=sombre, dehors=dehors)
 MATS = dict(ardoise=Toile.MAT, dehors=Toile.MAT, sombre=Toile.MAT, zinc=Toile.ZINC, lucarne=Toile.MAT, lucarne2=Toile.MAT)
 
 
