@@ -7668,3 +7668,7 @@ Détail et suite : `docs/lieux/havre.md`, « T666 ». Paquets inchangés (`havre
 - Mesuré : `havre` 59 453 triangles au pire, 37 appels, 2 017 672 octets, 1 508 116 téléchargés, 21,4 Mio ; `amsterdam` 49 364, 35, 1 637 120 ; sonde de travail : au pire 85 appels et 177 038 triangles sur 26 vues.
 - Traversée : à pied, les deux portes dans les deux sens, sans arrêt ; en voiture, un aller jusqu'à 22 m dans `clichy` où le joueur s'est retrouvé à pied (cause non établie, sonde à 340 ms par image), retour non fait. `notables.test.mjs` : `clichy` échoue tant que PLAN.md ne nomme pas T617 (trois édifices « à faire »), fichier hors de la portée de cette tâche.
 - Non fait : suite de rendu, `multi`, coût par image, iPhone ; vitrage en aplat porte fermée non jugé de près ; relevé `caches.py havre` ; marche de la rue entière.
+
+## T669 (27 déc. 2026) : arrêt de la voiture dans `clichy`
+
+Défaut de la sonde de T668, pas du jeu : ligne droite à 1,6 m à droite de l'axe, trois chocs (potelets, corbeilles, voitures garées), épave. Sur un couloir libre, aller et retour entiers et moto sans dégât. Détail : `docs/lieux/clichy.md`, section T669.

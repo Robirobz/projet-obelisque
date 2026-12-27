@@ -69,3 +69,9 @@ Défauts vus sur v1 : sol en grande nappe brun gris lue comme un dallage, sans v
 ## T668 (27 déc. 2026) : paquet v8
 
 Rebâti parce que `amsterdam` a désormais un `repli` (sa vue de retour vers `havre`), que la vue de retour d'ici reprend : 1 500 660 octets (1 500 320 en v7), 44 243 triangles au pire et 35 appels, inchangés. `horsJeu` retiré : le lieu s'ouvre derrière `amsterdam`.
+
+## T669 (27 déc. 2026) : la voiture arrêtée à 22 m de la porte, un défaut de la sonde
+
+- **Cause** : la sonde de T668 visait des points alignés à 1,6 m à droite de l'axe, sur des centaines de mètres. Elle heurtait des potelets, des corbeilles et la file garée (à 2,9 m de l'axe après la rue de Liège : le centre d'une auto doit rester à moins de 0,95 m). Au troisième choc la voiture est une épave (`IMPACTS_HS`), elle explose et le conducteur finit à pied. C'est la règle du jeu : aucun solide en trop, aucun code du jeu changé, aucun paquet.
+- **Preuves** (rendu logiciel) : le code de T668 rejoué en entier abîme la voiture dès la cour du Havre et la perd au troisième choc (cette fois rue d'Amsterdam, (-232 ; 1462), conducteur à pied). Sur un couloir libre des statiques : aller rue du Havre → place de Clichy et retour, au clavier, cap tenu par la sonde, **0 dégât, aucun arrêt, 53 à 61 km/h** aux images relevées, deux portes passées ; moto sur la porte de `clichy` à 52 km/h, 0 dégât. Au pire sur les images : 78 appels, 155 897 triangles, 0 erreur de page.
+- **Non fait** : conduite à la main, iPhone. La barrière de 3 m d'`amsterdam` au bord de la cour du Havre reste : elle sort des barrières de bord de `brouillon.py`, sans option de fiche pour l'ôter (il faudrait du code et un paquet neuf).
