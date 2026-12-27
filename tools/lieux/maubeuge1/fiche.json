@@ -577,7 +577,7 @@
           "genre": "main"
         },
         "croisette": {
-          "metier": "bazar",
+          "metier": "epicerie",
           "rang": "E",
           "c": [
             238,
@@ -661,7 +661,7 @@
           ]
         },
         "coude": {
-          "metier": "bain",
+          "metier": "outils",
           "rang": "T",
           "c": [
             34,
@@ -676,7 +676,7 @@
           ]
         },
         "parterre": {
-          "metier": "savon",
+          "metier": "fleurs",
           "rang": "E",
           "c": [
             22,
@@ -692,7 +692,7 @@
           "genre": "main"
         },
         "hublot": {
-          "metier": "rideaux",
+          "metier": "laverie",
           "rang": "T",
           "c": [
             36,
@@ -760,7 +760,7 @@
           "genre": "main"
         },
         "tonnelet": {
-          "metier": "the",
+          "metier": "cave",
           "rang": "E",
           "c": [
             96,
@@ -792,7 +792,7 @@
           "drapeau": "dr-besicles"
         },
         "serrurerie": {
-          "metier": "couteaux",
+          "metier": "cles",
           "rang": "T",
           "c": [
             150,
@@ -901,7 +901,7 @@
             40,
             30
           ],
-          "nom": "LE ZINC À RAYURES",
+          "nom": "Le Zinc à Rayures",
           "store": [
             190,
             40,
@@ -1006,7 +1006,7 @@
           "rang0": 1
         },
         "pressing": {
-          "metier": "rideaux",
+          "metier": "laverie",
           "rang": "T",
           "c": [
             236,
@@ -1031,7 +1031,7 @@
           ]
         },
         "radis": {
-          "metier": "the",
+          "metier": "primeur",
           "rang": "T",
           "c": [
             60,
@@ -1064,7 +1064,7 @@
           "genre": "plume"
         },
         "valise": {
-          "metier": "image",
+          "metier": "voyages",
           "rang": "T",
           "c": [
             232,
@@ -1079,7 +1079,7 @@
           ]
         },
         "colombage": {
-          "metier": "banque",
+          "metier": "agence",
           "rang": "T",
           "c": [
             60,
@@ -1110,7 +1110,7 @@
           "genre": "plume"
         },
         "talon": {
-          "metier": "bottines",
+          "metier": "cles",
           "rang": "T",
           "c": [
             70,
@@ -1166,7 +1166,7 @@
           "rang0": 1
         },
         "epoque": {
-          "metier": "banque",
+          "metier": "agence",
           "rang": "T",
           "c": [
             30,
@@ -1182,7 +1182,7 @@
           "graisse": 0.2
         },
         "porche": {
-          "metier": "banque",
+          "metier": "agence",
           "rang": "T",
           "c": [
             0,
@@ -1198,7 +1198,7 @@
           "rang0": 1
         },
         "panier": {
-          "metier": "the",
+          "metier": "epicerie",
           "rang": "E",
           "c": [
             120,
@@ -1214,7 +1214,7 @@
           "genre": "main"
         },
         "girouette": {
-          "metier": "banque",
+          "metier": "agence",
           "rang": "T",
           "c": [
             150,
@@ -1229,7 +1229,7 @@
           ]
         },
         "moustache": {
-          "metier": "bebe",
+          "metier": "animaux",
           "rang": "T",
           "c": [
             22,
@@ -1353,7 +1353,7 @@
           "rang0": 1
         },
         "serrurier": {
-          "metier": "couteaux",
+          "metier": "cles",
           "rang": "T",
           "c": [
             40,
@@ -1947,7 +1947,8 @@
           200,
           500
         ]
-      ]
+      ],
+      "traits_entiers": true
     }
   },
   "catalogue": {

@@ -34,7 +34,9 @@ function rubans(P, vers) {
 describe('T652 : profil des rues La Fayette et Le Peletier', () => {
   it('la bordurette de la piste longe la rue La Fayette à gauche, à 7 cm, et ne tourne pas dans la rue Le Peletier', async () => {
     const { paquet: P } = await charger('peletier'), V = [];
-    for (const m of P.mailles.filter(q => /-bordures/.test(q.nom))) { const p = m.att.position.a; for (let i = 0; i < p.length; i += 3) if (Math.abs(p[i + 1] - 0.07) < 0.002) V.push(lieu(p[i], -p[i + 2])); }
+    // T653, étape 5 : le dessus de la bordurette seul (trois sommets à 7 cm) ; la coupe du sol à la porte de `maubeuge1` laisse sur les tranches des bordures des sommets à toute hauteur
+    for (const m of P.mailles.filter(q => /-bordures/.test(q.nom))) { const p = m.att.position.a, haut = i => Math.abs(p[3 * i + 1] - 0.07) < 0.002;
+      for (let k = 0; k < m.idx.length; k += 3) { const t = [m.idx[k], m.idx[k + 1], m.idx[k + 2]]; if (t.every(haut)) for (const i of t) V.push(lieu(p[3 * i], -p[3 * i + 2])); } }
     expect(V.length).toBeGreaterThan(0);
     const xs = V.map(q => q[0]), ys = V.map(q => q[1]), large = Math.max(...xs) - Math.min(...xs);
     // la rive bouge de 0,5 m d'un tronçon à l'autre (mesuré : -6,25 à -5,75) : la bordurette tient dans sa largeur plus cet écart

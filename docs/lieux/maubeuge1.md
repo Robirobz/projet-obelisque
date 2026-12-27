@@ -57,3 +57,22 @@ Toujours **hors jeu**. Relevé et état des noms : `commerces.md`, « Maubeuge s
 **Reste** : `variantes`, `angles_arrondis` et les deux commerces du côté Châteaudun (B974) ; glyphes et métiers manquants, store côté soleil (B975) ; B958 ; notables, vie, raccord.
 
 **Pas vérifié** : lecture des noms autrement que sur des vignettes de 592 pixels : 28 noms sur 47 sont sur les vues, 16 lus entiers, 12 coupés par le cadre, un tronc, un mât ou un feu du trottoir ; les 19 autres (Croisette Ville, Le Coude de Cuivre, Le Parterre d'Églantine, la laverie, Le Tonnelet Volant, Lorgnon & Compagnie, Serrurerie, La Jatte Ébréchée, Hôtel Ficelle, La Lanterne de Samarcande, Le Marque-Page Égaré, La Valise Bouclée, Accordez vos Goûts, Le Tympan Gai, Époque 22, Porche & Tilleul, Le Panier Moussu, Logis Girouette, Opticien) ne sont sur aucune vue, l'essai mesure leur fond et leur nom ; un mât à moins de 1,5 m d'un nom (`t553-commerces` ne couvre pas ce lieu) ; le store rouge du bar vu de face au soleil ; nuit ; temps d'image ; iPhone ; suite de rendu.
+
+## T653, étape 5 : raccord à `peletier` (27 déc., paquet v4)
+
+Toujours **hors jeu** (ouverture après `fayette` et `peletier`). Essai : `client/test/t653-raccord.test.mjs` (7 cas ; **non montré rouge** sur les paquets d'avant : ils n'ont ni `repli-*`, ni `loin-maubeuge1-*`, ni `porte-maubeuge1`, que l'essai lit, mais il n'y a pas été exécuté).
+
+- **Coupe des fronts aux mitoyens** (`fronts_net`, repère du lieu) : côté pair à 1,87 m avant la porte, côté impair à 0,42 m après. Avant, les deux lieux dessinaient les mêmes 60 m de façades, et une façade de fermeture barrait la rue Le Peletier 31 m avant la porte (`ouverts`).
+- **Vue de retour** (`style.repli`, `voisin.py`) : `repli-sol`, `-volumes`, `-mur`, `-mur-dos`, tirés du paquet de `peletier` ; le sol change de paquet 7 m après la porte ; feuille de sol reprise sur 22 × 47 m (elle pesait 1,2 Mo sur 44 × 77 m).
+- **Carrefour de Châteaudun et place Kossuth (B951)** : ils étaient dans le cadre de ce lieu ; c'est `peletier` qui ne les montrait pas. Les quatre commerces de `peletier` passés la porte (Le Calque Pressé, Cases en Cascade, La Croque Rieuse, Les Besicles d'Oscar) suivent leur mur ici ; Cuisine de Quartier et Optique Belle-Mirette posés sur le mur sud de la rue de Châteaudun (B974) : 53 devantures.
+- `variantes` et `angles_arrondis` allumés (B974). B980 : 17 clefs changent de métier (les 16 de la liste, relues contre `commerces.md` après application, plus `serrurier`), Le Zinc à Rayures en bas de casse.
+- **Notre-Dame-de-Lorette** : pierre (204, 182, 154) et zinc du relevé, comme dans `peletier`.
+- `style.traits_entiers` (`fiche.md`) : la coupe du sol à la porte ne retaille que les pièces qu'elle traverse.
+
+**Mesuré** (`lieu.mjs maubeuge1 --neuf`, tout OK), v3 puis v4 : 1 551 148 puis 1 744 636 octets (83 % ; 1 303 160 téléchargés) ; 43 513 puis 46 197 triangles au pire (77 %) ; 27 puis 32 appels (80 %) ; 20,0 puis 21,6 Mio de textures (90 %). Quatre ATTENTION (seuils de 75 % d'un premier paquet). Deux tours enfant puis parent identiques à l'octet. **Réserve de `maubeuge2`** : 13 803 triangles libres (3 000 demandés), mais **8 appels libres pour 11 réservés** ; la même vue lointaine, dans `peletier`, a coûté 6 appels (B983).
+
+**En jeu** (rendu logiciel, 844 × 390, flèches du clavier, les deux lieux ouverts seulement dans la sonde, paquets d'avant B980) : de 105 m avant la porte à 43 m après, puis retour jusqu'à 61 m avant : 20 vues, 45 à 83 appels, 64 000 à 157 000 triangles, aucune erreur de page, aucune image noire ; `maubeuge1` en charge à 56 m, ouvert à 42 m ; plus grand déplacement de la caméra entre deux images : 1,00 m sur 146 et 132 images (0,7 m en moyenne : images longues du rendu logiciel).
+
+**Reste** : B982, B983 ; B958 non touché (`portee` gardée à 47 m).
+
+**Pas vérifié** : la porte en voiture à 8 et 14 m/s (la sonde a échoué deux fois, B982) ; la barrière vue de près, fermée ; la vue de retour sans le parent chargé (elle ne se voit que pendant un chargement) ; les planches « avant » n'ont pas été regardées ; les vues lointaines n'ont pas de devantures (`au_loin` les écarte) ; ombres au sol à la porte (B970) vues sur vignettes seulement ; nuit ; temps d'image ; iPhone ; suite de rendu ; vitest entier.

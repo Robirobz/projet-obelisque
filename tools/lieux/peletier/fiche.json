@@ -180,11 +180,6 @@
           5
         ],
         [
-          -100.9,
-          262.0,
-          6
-        ],
-        [
           -15.2,
           175.4,
           6
@@ -203,11 +198,6 @@
           20.3,
           67.1,
           8
-        ],
-        [
-          -93.0,
-          257.0,
-          6
         ]
       ],
       "profil": {
@@ -243,7 +233,7 @@
       ],
       "boutiques": {
         "salamandre": {
-          "metier": "banque",
+          "metier": "agence",
           "rang": "E",
           "c": [
             22,
@@ -329,7 +319,7 @@
           "rang0": 1
         },
         "mutuelle": {
-          "metier": "banque",
+          "metier": "agence",
           "rang": "T",
           "c": [
             0,
@@ -416,7 +406,7 @@
             50,
             104
           ],
-          "nom": "LE DÉ À COUDRE BLEU",
+          "nom": "Le Dé à Coudre Bleu",
           "lettres": [
             240,
             238,
@@ -467,7 +457,7 @@
             18,
             20
           ],
-          "nom": "LE RADEAU À MAKIS",
+          "nom": "Le Radeau à Makis",
           "fond": [
             22,
             22,
@@ -597,7 +587,7 @@
           "rang0": 2
         },
         "tarif": {
-          "metier": "bazar",
+          "metier": "epicerie",
           "rang": "P",
           "c": [
             200,
@@ -825,7 +815,8 @@
           -70.62,
           259
         ]
-      ]
+      ],
+      "traits_entiers": true
     }
   },
   "catalogue": {

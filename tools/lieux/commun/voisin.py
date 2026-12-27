@@ -169,8 +169,26 @@ class Porte(RepereLieu):
     def __init__(self, nom, sens=1):
         c = fiches.fiches()[nom]['catalogue']; super().__init__(c['x'], c['y'], math.degrees(math.atan2(c['ny'] * sens, c['nx'] * sens))); self.retour = RepereLieu(*self.lieu(0, 0), 90.0 - math.degrees(self.a))
 
-    def percer(self, m, large=None, y=0.0):
-        """Le maillage (repère du jeu) sans ce qui passe la porte (de `y` m), ou seulement ce qui la passe à moins de `large` m de l'axe."""
+    def percer(self, m, large=None, y=0.0, entiers=False):
+        """Le maillage (repère du jeu) sans ce qui passe la porte (de `y` m), ou seulement ce qui la passe à moins de `large` m de l'axe.
+        `entiers` (T653, `style.traits_entiers`) : seules les pièces d'un seul tenant que la coupe traverse sont retaillées ; les autres gardent
+        leurs sommets dans l'ordre (un trait de peinture reste quatre sommets de suite, ce que lisent les essais des profils de rue)."""
+        if entiers and m.n():
+            n = m.n(); p = np.array(m.a['position'], float).reshape(-1, 3); X, Y = self.lieu(p[:, 0], -p[:, 2]); hors = (Y > y) & ((np.abs(X) < large) if large else True)
+            idx = np.array(m.idx, int).reshape(-1, 3); chef = list(range(n))
+            def racine(i):
+                while chef[i] != i: chef[i] = chef[chef[i]]; i = chef[i]
+                return i
+            for u, v, w in idx.tolist():
+                ru = racine(u)
+                for k in (v, w):
+                    rk = racine(k)
+                    if rk != ru: chef[rk] = ru
+            c = np.array([racine(i) for i in range(n)]); ch = np.zeros(n, bool); cd = np.zeros(n, bool); np.logical_or.at(ch, c, hors); np.logical_or.at(cd, c, ~hors); t = c[idx[:, 0]]
+            def sous(g): s, inv = np.unique(idx[g], return_inverse=True); q = Maille(m.attrs); q.idx = [int(i) for i in inv.reshape(-1)]; q.a = {k: np.asarray(m.a[k], float).reshape(n, -1)[s].reshape(-1).tolist() for k in m.a}; return q
+            r = sous(~ch[t]); coupe = ch[t] & cd[t]
+            if coupe.any(): joindre(r, self.percer(sous(coupe), large, y))
+            return r
         self.retour.maille(m); a, b = trancher(m, 'y', y)
         if large:
             for x, k in ((-large, 0), (large, 1)): c = trancher(b, 'x', x); joindre(a, c[k]); b = c[1 - k]
