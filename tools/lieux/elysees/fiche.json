@@ -3,7 +3,7 @@
   "horsJeu": "raccord à rondpoint (parent) non fait",
   "rang": 21,
   "paquet": {
-    "version": 9,
+    "version": 10,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -188,7 +188,7 @@
         -33,
         35,
         2,
-        462
+        465
       ],
       "clarte": 1.24,
       "terrasses": 4,
@@ -848,7 +848,83 @@
         0.04,
         -0.1
       ],
-      "sel": 3
+      "sel": 3,
+      "voisin": {
+        "nom": "georgev",
+        "sol": [
+          425,
+          0
+        ],
+        "barriere": [
+          -30.3,
+          35.2,
+          0.45
+        ],
+        "large": 36,
+        "vue": {
+          "x": [
+            -1030,
+            -1150,
+            -1270,
+            -1370,
+            -1430,
+            -1462
+          ],
+          "y": [
+            -25,
+            -3,
+            20
+          ],
+          "caps": [
+            -10,
+            0,
+            10
+          ],
+          "pixels": 10,
+          "pres": 20,
+          "plafond": 3200,
+          "sans": [
+            "georgev-peinture",
+            "georgev-boutiques-verre"
+          ],
+          "fondre": [
+            [
+              "mur-ombre",
+              "mur-dos"
+            ],
+            [
+              "etoile-arc",
+              "etoile-arc-dos"
+            ]
+          ],
+          "modeles": [
+            [
+              "platane-loin",
+              "platanes"
+            ]
+          ],
+          "aussi": [
+            {
+              "nom": "etoile",
+              "zone": [
+                -2152,
+                -32,
+                -2098,
+                26
+              ],
+              "sans": [
+                "etoile-mobilier",
+                "etoile-volumes",
+                "etoile-pierre",
+                "etoile-murs",
+                "etoile-platanes",
+                "etoile-peinture"
+              ],
+              "pixels": 0.3
+            }
+          ]
+        }
+      }
     }
   },
   "catalogue": {
@@ -991,7 +1067,9 @@
         ]
       ]
     },
-    "remplace": [],
+    "remplace": [
+      "arc-loin"
+    ],
     "voile": [
       {
         "recul": 120,

@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 9,
+  "version": 10,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -185,7 +185,7 @@
     -33,
     35,
     2,
-    462
+    465
    ],
    "clarte": 1.24,
    "terrasses": 4,
@@ -845,8 +845,84 @@
     0.04,
     -0.1
    ],
-   "sel": 3
+   "sel": 3,
+   "voisin": {
+    "nom": "georgev",
+    "sol": [
+     425,
+     0
+    ],
+    "barriere": [
+     -30.3,
+     35.2,
+     0.45
+    ],
+    "large": 36,
+    "vue": {
+     "x": [
+      -1030,
+      -1150,
+      -1270,
+      -1370,
+      -1430,
+      -1462
+     ],
+     "y": [
+      -25,
+      -3,
+      20
+     ],
+     "caps": [
+      -10,
+      0,
+      10
+     ],
+     "pixels": 10,
+     "pres": 20,
+     "plafond": 3200,
+     "sans": [
+      "georgev-peinture",
+      "georgev-boutiques-verre"
+     ],
+     "fondre": [
+      [
+       "mur-ombre",
+       "mur-dos"
+      ],
+      [
+       "etoile-arc",
+       "etoile-arc-dos"
+      ]
+     ],
+     "modeles": [
+      [
+       "platane-loin",
+       "platanes"
+      ]
+     ],
+     "aussi": [
+      {
+       "nom": "etoile",
+       "zone": [
+        -2152,
+        -32,
+        -2098,
+        26
+       ],
+       "sans": [
+        "etoile-mobilier",
+        "etoile-volumes",
+        "etoile-pierre",
+        "etoile-murs",
+        "etoile-platanes",
+        "etoile-peinture"
+       ],
+       "pixels": 0.3
+      }
+     ]
+    }
+   }
   }
  },
- "sha256": "4ec7b7f4c770610aaebf5177fcb1e5d4d9792f3eebab36c34d4fcd7e089d3542"
+ "sha256": "e1fc9bd8165eaa4f5043d96d116a1b7e5a386bbcfea87daf5403e9a9f4e5cf3c"
 }

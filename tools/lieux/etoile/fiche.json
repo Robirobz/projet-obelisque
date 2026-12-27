@@ -2,7 +2,7 @@
   "//": "Place de l'Étoile (T615, docs/details-arc.md). Repère : origine à la porte, y vers l'Arc (cap 180°), x vers le nord ; toutes les cotes de `style` y sont.",
   "rang": 23,
   "paquet": {
-    "version": 6,
+    "version": 7,
     "constructeur": "etoile",
     "releve": {
       "bbox": [
@@ -975,6 +975,5 @@
       "repli-feuilles",
       "repli-sol"
     ]
-  },
-  "horsJeu": "parent `georgev` lui-même hors jeu ; raccord avec `georgev` fait (T681), décor de l'Arc à finir (T615)"
+  }
 }
