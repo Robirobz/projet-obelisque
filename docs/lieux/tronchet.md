@@ -90,3 +90,7 @@ Paquet v16.
 - **Locaux vides** (`commun/vitrines_vides.py`) : toits de Paris la nuit (« Ouverture prochaine »), papier kraft (« Travaux en cours »), rideau roulant peint, feuillage (« Bientôt ici »). Plus d'affiches rouges et bleues, plus de baies blanches.
 - **Bambin Baleine** remplace l'ancien nom de y 762 à 771 : baleine, phare, plus aucun bateau.
 - **Mesuré** (`lieu.mjs`, v14, v15 de T570, puis v16) : 1 769 700, 1 766 800, 1 785 036 octets ; v16 : 49 862 triangles au pire, 39 appels, 23,9 Mio. **Textures pleines.**
+
+## T574 (27 déc.)
+
+Paquet v17 : Saint-Corentin remplace l'ancien nom de y 701 à 711, à un son de son modèle. 1 785 252 octets ; triangles, appels et textures inchangés.

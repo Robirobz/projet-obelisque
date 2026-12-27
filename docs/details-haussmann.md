@@ -236,7 +236,7 @@ Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, bud
 | rue Tronchet, (41 ; -14) | 8 | literie | Tempur | Tempérance | noir gris, capitales blanches | un lit | T | photo 10/26, OSM 07/26 |
 | rue Tronchet, (49 ; -14) | 8 | mode | Ilva | Ilvanelle | noir, capitales claires à empattements | mannequins | T | photo 10/26, OSM 02/26 |
 | angle de la rue Tronchet, (27 ; 31) à (44 ; 19) | 31 | sport | JD Sports | Jadis Sports | angle de deux niveaux, montants noirs, traits de néon jaune vif, lettres blanches | mur de chaussures | P | photo 10/26, OSM 07/26 |
-| s 64–97 | 32 | jouets | Pop Mart | Pop Martin | ouvert en septembre 2026, 800 m² sur trois niveaux d'un ancien hall de banque : arcades de pierre de deux étages à glaces noires, enseigne rouge et blanche | grosses figurines rondes, à nous | P | paris-friendly.fr, OSM 09/26 |
+| s 64–97 | 32 | jouets | Pop Mart | Pop Kermesse | ouvert en septembre 2026, 800 m² sur trois niveaux d'un ancien hall de banque : arcades de pierre de deux étages à glaces noires, enseigne rouge et blanche | grosses figurines rondes, à nous | P | paris-friendly.fr, OSM 09/26 |
 | s 90–165 | 75 | en travaux | — | — | hauts jours noirs entre piliers de pierre | aucune | T | photo 02/25 |
 | s 172–182 | 10 | mode | & Other Stories | & Other Tales | non vue | mannequins | T | OSM 01/26 |
 | s 190–213 | 23 | sport | Adidas | Adelias | panneaux blanc grisé `#c8cec9`, baies noires, sigle blanc au-dessus des portes | mannequins, écran | E | photo 02/25, OSM 12/25 |
