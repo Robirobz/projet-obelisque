@@ -69,7 +69,7 @@ Façades, théâtre et enseignes sans photo ; luminaires des bassins non dessin�
 ## T684, la porte de `champs` prend les promenades (27 déc.), paquet v6
 
 - **`style.porte_large` [-40, 37]** : la boîte de la porte va de y -40 à 37 (elle allait de -14 à 8), le muret du bord est ne reste qu'au-delà, la barrière `porte` (884 triangles) couvre toute la largeur. `gorge` 11 reste la demi-largeur de la chaussée.
-- **Grand Palais** : son emprise est mise à part (`GRAND_PALAIS`, comme Marigny) : les immeubles posés dessus dépassaient l'aile que `champs` dessine (le pan beige vu vers (-640 ; -95), pignons ôtés par T571). L'aile de `champs` s'arrête à x -661 ; l'emprise va jusqu'à x -677 puis tourne au sud : ce bout et le mur de retour ne sont dessinés par personne.
+- **Grand Palais** : son emprise est mise à part (`GRAND_PALAIS`, comme Marigny) : les immeubles posés dessus dépassaient l'aile que `champs` dessine (le pan beige vu vers (-640 ; -95), pignons ôtés par T571). T687 (v7) : `champs` v10 ferme tout le tour de l'emprise (`pan_nu`, `docs/lieux/champs.md`) ; l'image `repli-volumes` le prend en entier (2 870 triangles, 2 155 avant).
 - **Image de `champs` (`repli-volumes`, 2 155 triangles, 1 584 avant)** : tout ce que `champs` dessine à l'ouest de x -606 y est entier (`poser`, `tout`), vu ou non des poses : Marigny et l'aile du Grand Palais, autour desquels on marche. L'éclat clair vu de (-850 ; 40) était trois triangles du toit de Marigny restés seuls (teinte 1,41) ; non regardé à nouveau de près.
 - **Arceau à vélos** en (-605,9 ; -16,4), passé l'ancien bord : pas de dessin, son solide est ôté (`rendre`).
 - **Mesures v6** : 1 884 532 octets, 1 408 515 téléchargés, 49 060 triangles au pire, 34 appels. Vues : 57 à 108 appels, 107 967 à 222 028 triangles.

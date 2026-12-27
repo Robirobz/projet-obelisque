@@ -234,6 +234,7 @@ class Champs(B.Brouillon):
             n_ = ((q[1] - p[1]) / L, (p[0] - q[0]) / L); vu = any(self.p.ici(*v, -40) for v in (p, q)) and not CB.cache(p, q, n_, h)
             if vu: PA.mur(R, 0, L, 0, h - 1.4, 0.0, [((i + 0.5) * L / n, 2.2, 3.4, h - 5.0, True) for i in range(n)], 0.4, CB.FOND if n_[1] > 0.3 else PA.PIERRE, nb=4); R.bloc(-0.3, -0.5, L + 0.3, 0.5, h - 1.4, h, PA.CLAIRE, 'hbnoe')
             if vu and n and n_[1] > 0.3: CB.travees(R, L, n, h)
+            if not vu and h > 16: CB.pan_nu(R, L, h, CB.FOND if n_[1] > 0.3 else PA.PIERRE)      # T687 : le tour du Grand Palais est fermé, vu aussi du Rond-Point
             R.solide(L / 2, -0.4, L / 2, 0.45, 'zone-pavillon', h)
         for t in oreilles(c): self.T.plan([(*c[i], h - 0.4) for i in t], (142, 148, 150), (0, 0, 1))
 
