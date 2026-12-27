@@ -13,4 +13,6 @@ export const EXCEPTIONS = [
   { zone: 'madeleine', regle: 'camera-coupe', max: 47.1, raison: 'troncs et bord des façades des deux derniers mètres de la rue, au début de la place : 39,2 pour mille quand la rue était dans le même lieu' },
   { zone: 'madeleine', regle: 'raccord', max: 50, raison: 'maison d\'angle de l\'ouest (443 à 455), quatre étages au relevé, sous le faîte moyen du lointain : un seul mur commun ici, 3 % quand la rue était dans le même lieu' },
   { zone: 'pepiniere', regle: 'vie-autos', max: 3, raison: 'T585 : la rue de la Pépinière est à couloirs de bus, sans stationnement ; voitures garées rue de Rome et rue de l\'Arcade seulement' },
+  // T587 : au carrefour du bout de la rue Tronchet (T582), la porte est en face de celle du boulevard ; hors jeu jusqu'au raccord
+  { zone: 'mathurins', regle: 'catalogue', max: 1, raison: 'porte à 23 m de celle de haussmann : carrefour à plusieurs voisins, l\'affaire du moteur (T582) et du raccord (T591)' },
 ];

@@ -10,6 +10,7 @@ import { lieu as havre } from './havre';
 import { lieu as louvre } from './louvre';
 import { lieu as madeleine } from './madeleine';
 import { lieu as malesherbes } from './malesherbes';
+import { lieu as mathurins } from './mathurins';
 import { lieu as opera } from './opera';
 import { lieu as pepiniere } from './pepiniere';
 import { lieu as quai } from './quai';
@@ -41,4 +42,5 @@ export const LIEUX: ZoneCat[] = [
 export const HORS_JEU: ZoneCat[] = [
   malesherbes,
   pepiniere,
+  mathurins,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);
