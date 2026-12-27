@@ -35,7 +35,7 @@ describe('T302 : place de la Madeleine, troisième partie', () => {
       l: Math.hypot(P[i * 3 + 3] - P[i * 3], P[i * 3 + 5] - P[i * 3 + 2]), tuile: Math.floor(U[i * 2 + 5] * 4), c: [C[i * 3 + 6], C[i * 3 + 7], C[i * 3 + 8]].map(v => Math.round(v * 20)).join() });
     return r; };
   it('B652 : les fleurs sont des cartes découpées sur la feuille des platanes, plus larges que l\u2019écart des seaux, de quatre variétés', () => {
-    const t = paquet.tex.find(q => q.nom === 'feuilles'); expect([t.l, t.h]).toEqual([512, 256]); expect(paquet.tex.length).toBe(9); expect(paquet.mailles.filter(m => !/^(loin|porte)-/.test(m.nom)).length).toBe(21);
+    const t = paquet.tex.find(q => q.nom === 'feuilles'); expect([t.l, t.h]).toEqual([512, 256]); expect(paquet.tex.length).toBe(12); expect(paquet.mailles.filter(m => !/^(loin|porte)-/.test(m.nom)).length).toBe(24);   // T566 : les trois maillages et textures des commerces
     // aucune carte de fleurs dans la rue ni à l'ouest hors des parterres : les touffes des arbres ne débordent pas sur la colonne des gerbes
     expect(gerbes('royale-platanes').length).toBe(0); expect(gerbes('royale-platanes-no').every(g => g.y < 506 && g.x > -18)).toBe(true);
     const est = gerbes('royale-platanes-ne');

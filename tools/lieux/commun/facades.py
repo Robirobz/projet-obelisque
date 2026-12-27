@@ -44,6 +44,18 @@ def maisons_tirees(L, graine, larg=(18.4, 13.8, 20.7, 16.1, 23.0, 11.5), et=(6, 
     return r
 
 
+H_VIT, VIDE = 4.16, 5.8                            # T566 : bas du mur au-dessus des commerces ; vide entre deux commerces à partir duquel l'immeuble garde son rez-de-chaussée dessiné
+
+
+def trous(vitrines, L):
+    """Les vides de plus de `VIDE` m laissés le long d'un front de L m par ses commerces."""
+    r, s = [], 0.0
+    for u, v, *_ in [*sorted(vitrines), (L, L)]:
+        if u - s >= VIDE: r.append((s, u))
+        s = max(s, v)
+    return r
+
+
 class Facades:
     """`O` : occulteurs (Ombres), à remplir avant ; `F` : relief du mobilier (bannes, souches, fers) ; `ordre` : corniche, faîte et recul
     du comble de l'ordonnance 'S' ; `comble` : recul et hauteur du comble des immeubles 'N' ; `porte` : place de la première porte cochère."""
@@ -54,6 +66,7 @@ class Facades:
         self.P = ReliefRenvoi(O, PIERRE_SOLEIL, RENVOI, rebond)
         self.M = M = Murs(O, A.AL, A.AH)
         self.balcons = BALCONS
+        self.vitrines, self.baies, self.bois = [], [], None                        # T566 : commerces du front en cours [(s0, s1, clef, lieu)] ; baies laissées ouvertes [(milieu, arc ?, clef)] ; façades de bois continues : (clefs, haut)
         self.souches_une = 0                                                      # T554 : une souche par immeuble au lieu de deux jusqu'à ce relief
         self.souche_fine = True                                                   # couronnement et mitron des souches
         self.second_ton = True                                                    # deux tons de pierre pour les genres 'N' (trois appels)
@@ -111,16 +124,31 @@ class Facades:
             c = p(sum(q[0] for q in pts) / len(pts), 0.06, sum(q[1] for q in pts) / len(pts))
             m = M.ombre if soleil and bool(O.a_l_ombre(*c)) else M.soleil
             m.face([p(s_, -rec, z) for s_, z in pts], (nx, ny, 0), uv=[((u0 + s_) / AL, (za + z) / AH) for s_, z in pts])
-        def baie_arc(sc, ray=1.3, zs=4.5, n=9):
+        chez = lambda sc: next((q[2] for q in self.vitrines if q[0] <= sc <= q[1]), None)
+        continu = [(q[0], q[1]) for q in self.vitrines if self.bois and q[2] in self.bois[0]]
+        def bas(sa, sb):
+            """Le mur entre deux baies, ôté derrière une façade de bois continue (T566)."""
+            for u, v in continu:
+                if u < sb and v > sa:
+                    a, b = max(sa, u), min(sb, v)
+                    if a - sa > 0.02: pan(sa, a, 0.0, Z_RDC)
+                    pan(a, b, self.bois[1], Z_RDC)
+                    if sb - b > 0.02: pan(b, sb, 0.0, Z_RDC)
+                    return
+            pan(sa, sb, 0.0, Z_RDC)
+        def baie_arc(sc, ray=1.3, zs=4.5, n=9, vide=0.0, du=0.0):
             """Baie en plein cintre renfoncée de REC_ARC (T282) : le mur est ouvert, le fond relit la porte ou la boutique de l'atlas."""
             C = [(sc - math.cos(math.pi * k / n) * ray, zs + math.sin(math.pi * k / n) * ray) for k in range(n + 1)]; G, D = (sc - ray, Z_RDC), (sc + ray, Z_RDC); m = n // 2 + 1
             fond([G] + C[:m + 1] + [D], 0.0); fond([D] + C[m:], 0.0)
-            fond([(sc - ray, 0.0), (sc + ray, 0.0)] + C[::-1], REC_ARC)
+            if vide:                                                             # T566 : seule la demi-lune relit l'atlas, `du` plus loin ; la vitrine se loge dessous
+                M.soleil.face([p(s_, -REC_ARC, z) for s_, z in [(sc - ray, vide), (sc + ray, vide)] + C[::-1]], (nx, ny, 0), uv=[((u0 + s_ + du) / AL, (za + z) / AH) for s_, z in [(sc - ray, vide), (sc + ray, vide)] + C[::-1]])
+            else: fond([(sc - ray, 0.0), (sc + ray, 0.0)] + C[::-1], REC_ARC)
             archivolte(sc, ray, zs, u0, za, rec=REC_ARC)
             for s_, v in ((sc - ray, (tx, ty, 0)), (sc + ray, (-tx, -ty, 0))): P.plan([p(s_, -REC_ARC, 0), p(s_, 0, 0), p(s_, 0, 0.66), p(s_, -REC_ARC, 0.66)], PIERRE, v, 0.9)
-        def baie_droite(sc, w=1.1, zt=3.55):
+        def baie_droite(sc, w=1.1, zt=3.55, vide=False):
             """Devanture droite renfoncée de REC_DROITE (T282) sous son linteau : tableaux et sous-face de pierre."""
-            fond([(sc - w, 0.0), (sc + w, 0.0), (sc + w, zt), (sc - w, zt)], REC_DROITE); pan(sc - w, sc + w, zt, Z_RDC)
+            if not vide: fond([(sc - w, 0.0), (sc + w, 0.0), (sc + w, zt), (sc - w, zt)], REC_DROITE)
+            pan(sc - w, sc + w, zt, Z_RDC)
             for s_, v in ((sc - w, (tx, ty, 0)), (sc + w, (-tx, -ty, 0))): P.plan([p(s_, -REC_DROITE, 0), p(s_, 0, 0), p(s_, 0, zt), p(s_, -REC_DROITE, zt)], PIERRE, v, 0.9)
             P.plan([p(sc - w, -REC_DROITE, zt), p(sc + w, -REC_DROITE, zt), p(sc + w, 0, zt), p(sc - w, 0, zt)], PIERRE, (0, 0, -1), 0.9)
         droit = min(abs(nx), abs(ny)) < 1e-3
@@ -179,8 +207,12 @@ class Facades:
             for i in range(int((L + u0) / A.TRAVEE) + 1):
                 sc = (i + 0.5) * A.TRAVEE - u0; hz = (i * 7919 + graine * 104729) % 97 / 97.0; dedans = 1.6 < sc < L - 1.6
                 if relief == 2 and dedans:                                        # T282 : baies renfoncées, le mur du rez-de-chaussée entre elles
-                    w = 1.3 if i % 2 == 0 else 1.1; pan(bord, sc - w, 0.0, Z_RDC); bord = sc + w
-                    if i % 2 == 0: baie_arc(sc)
+                    w = 1.3 if i % 2 == 0 else 1.1; bas(bord, sc - w); bord = sc + w
+                    if cle := chez(sc):
+                        self.baies.append((sc, i % 2 == 0, cle)); large_ = any(a < sc < b for a, b in continu)
+                        if i % 2 == 0: baie_arc(sc, vide=self.bois[1] if large_ else 3.72, du=2 * A.TRAVEE if i % 6 == 2 else 0.0)
+                        else: baie_droite(sc, zt=self.bois[1] if large_ else 3.35, vide=True)
+                    elif i % 2 == 0: baie_arc(sc)
                     else:
                         baie_droite(sc)
                         if hz < 0.6: store(sc, 3.9, TOILES[(i * 5 + graine) % len(TOILES)], 1.2)
@@ -194,7 +226,7 @@ class Facades:
                     quad(a, b, pr0, z0, pr0, z1, u0 + a, u0 + b, A.Z_ARDOISE + 0.1, A.Z_ARDOISE + 2.84)
                     for s_, v in ((a, (-tx, -ty, 0)), (b, (tx, ty, 0))): F.plan([p(s_, pr0, z0), p(s_, pr0, z1 - 0.5), p(s_, pr1, z1 - 0.5)], ARDOISE, v, 0.9)
                     F.plan([p(a + 0.1, pr0, z1 - 0.55), p(b - 0.1, pr0, z1 - 0.55), p(b - 0.1, pr1, z1 - 0.5), p(a + 0.1, pr1, z1 - 0.5)], PLOMB, (0, 0, 1))
-            if relief == 2: pan(bord, L, 0.0, Z_RDC)
+            if relief == 2: bas(bord, L)
             comble(0.0, L, h, f, rec, coupes[0], coupes[1], True, u0, u0 + L); souches(coupes[0] * rec, L, f, rec, AL / 2, (AL / 2 - u0) % (AL / 2))
             return
         for im, (sa, sb, h, d) in enumerate(maisons or maisons_tirees(L, graine)):
@@ -203,7 +235,15 @@ class Facades:
             M.soleil = (MUR_SOLEIL_B if soleil else MUR_DOS_B) if ton_b else (MUR_SOLEIL if soleil else MUR_DOS); M.ombre = OMBRE_B if ton_b else OMBRE_A
             pi, pc = (PIERRE_B, PIERRE_CB) if ton_b else (PIERRE, PIERRE_C)
             for c in range(0, n, nb):                                            # le dessin de l'immeuble, répété sur sa largeur
-                m = min(nb, n - c); quad(sa + c * wb, sa + (c + m) * wb, 0, 0, 0, h, ux, ux + m * bay, A.Z_NORD, A.Z_NORD + h)
+                m = min(nb, n - c); quad(sa + c * wb, sa + (c + m) * wb, 0, z0 := H_VIT if self.vitrines else 0, 0, h, ux, ux + m * bay, A.Z_NORD + z0, A.Z_NORD + h)
+            if self.vitrines:                                                    # T566 : rez-de-chaussée ouvert ; le dessin de l'immeuble n'y reste que sur les travées entières des longs vides
+                for ga, gb in trous(self.vitrines, L):
+                    for b in range(n):
+                        a_, b_ = sa + b * wb, sa + (b + 1) * wb
+                        if a_ > ga - 0.05 and b_ < gb + 0.05: quad(a_, b_, 0, 0, 0, H_VIT, ux + b % nb * bay, ux + (b % nb + 1) * bay, A.Z_NORD, A.Z_NORD + H_VIT)
+                        else:
+                            x_, y_ = max(a_, ga), min(b_, gb)
+                            if y_ - x_ > 0.02: P.plan([p(x_, 0, 0), p(y_, 0, 0), p(y_, 0, H_VIT), p(x_, 0, H_VIT)], pi, (nx, ny, 0))
             if genre == 'P': continue
             if relief:
                 fb = 'hb' + (bouts if sa == 0 or sb == L else '')
@@ -220,6 +260,7 @@ class Facades:
                               v0=(A.Z_FER + 0.02) / AH, v1=(A.Z_FER + 0.97) / AH)
                 for b in range(n):                                               # devantures en applique et stores des boutiques droites
                     sc = sa + (b + 0.5) * wb; hz = (b * 7919 + (im + graine) * 104729) % 97 / 97.0; bd = b % nb
+                    if self.vitrines and not any(ga - 0.05 < sc - wb / 2 and sc + wb / 2 < gb + 0.05 for ga, gb in trous(self.vitrines, L)): continue
                     if d == 1 and bd == 0: applique(sc - 1.45 * wb / bay, sc + 1.45 * wb / bay, 3.6, ux + 0.5 * bay - 1.45, ux + 0.5 * bay + 1.45, A.Z_NORD, DEVANTURES[(b * 3 + im * 5 + graine) % len(DEVANTURES)])
                     if (d == 2 or (d == 1 and bd == 0)) and hz < 0.55: store(sc, 3.95, TOILES[(b * 5 + im + graine) % len(TOILES)], 1.5)
                     elif d == 0 and hz < 0.3: store(sc, 3.3, TOILES[(b * 5 + im + graine) % len(TOILES)], 1.2, 0.9)
@@ -227,13 +268,13 @@ class Facades:
             comble(sa, sb, h, h + self.comble[1], self.comble[0], coupes[0] if sa == 0 else 0, coupes[1] if sb == L else 0, d != 1, 0.0, nd * A.TRAVEE if d != 1 else sb - sa)
             if relief: souches(sa, sb, h + self.comble[1], self.comble[0], max(6.0, (sb - sa) / (2 if relief > self.souches_une else 1)), 0.6)
 
-    def fonds(self, sol, uv, x0, y0, x1, y1, nx, ny):
+    def fonds(self, sol, uv, x0, y0, x1, y1, nx, ny, rec=FOND_MUR[0]):
         """T284 : mur de fond derrière une façade. Quand le décor se trame entre la caméra et le joueur adossé à une devanture
         (decor/devant.ts), on voyait par les trous le vide clair derrière le mur. Ce fond est dans le maillage du sol, dont le
         matériau ne se trame jamais (zones.ts) ; il lit un texel du sol (`uv`), sort sombre dans le jeu (constaté sur capture, cause non cherchée) et ne se voit que de la rue (une seule face)."""
         L = math.hypot(x1 - x0, y1 - y0)
         if L < 3: return
-        ux, uy = (x1 - x0) / L, (y1 - y0) / L; a = (x0 + ux * 0.6 - nx * FOND_MUR[0], y0 + uy * 0.6 - ny * FOND_MUR[0]); b = (x1 - ux * 0.6 - nx * FOND_MUR[0], y1 - uy * 0.6 - ny * FOND_MUR[0])
+        ux, uy = (x1 - x0) / L, (y1 - y0) / L; a = (x0 + ux * 0.6 - nx * rec, y0 + uy * 0.6 - ny * rec); b = (x1 - ux * 0.6 - nx * rec, y1 - uy * 0.6 - ny * rec)
         if uy * nx - ux * ny < 0: a, b = b, a
         sol.face([(a[0], a[1], 0.0), (b[0], b[1], 0.0), (b[0], b[1], FOND_MUR[1]), (a[0], a[1], FOND_MUR[1])], (0, 0, 1), uv=[uv] * 4)
 
