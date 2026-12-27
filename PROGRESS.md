@@ -7608,3 +7608,7 @@ Paquet v3, `horsJeu`. `boutiques_vignon.py` enveloppe `FA.rangee` : 84 maisons a
 ## T603 — noms des commerces des rues de liaison
 
 Recherches web une par nom ; détail dans `docs/details-vignon.md` (« T603 ») et `docs/lieux/rues-liaison.md` (« T603 »). `vignon` : `boutiques_vignon.py` changé, paquet v4. Relevé brut absent d'un worktree neuf : copié d'un autre worktree le temps de construire. Poly Haven refusé par le réseau : l'écorce de platane est relue dans le paquet de la rue Royale (repli prévu). Non cherchés : la plupart des noms ; aucune image Panoramax ouverte.
+
+## T604 : fin de la recherche des noms de commerces (27 déc.)
+
+Recherche web nom par nom terminée pour `vignon`, `pepiniere`, `mathurins`, `malesherbes`. Noms pris et remplaçants : `docs/lieux/rues-liaison.md`, « T604 ». Aucun code ni paquet changé. `node client/test/docs.mjs` passe.
