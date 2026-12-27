@@ -13,7 +13,8 @@ const X = -2299, LIEUX = path.resolve(import.meta.dirname, '../../shared/lieux/i
 const ESSAI = `{ nom: 'essai-loin', version: 1, octetsMax: 1, fermeture: 'lisses', porte: 0, proto: 1, x: -1890, y: 0, nx: -1, ny: 0, aire: [[-2095, 0, 205, 70]], remplace: [], carte: { noms: [] } }`;
 const catalogue = {
   name: 'lieu-d-essai',
-  setup(b) { b.onLoad({ filter: /shared[\\/]lieux[\\/]index\.ts$/ }, () => ({ contents: fs.readFileSync(LIEUX, 'utf8').replace('export const LIEUX: ZoneCat[] = [', m => `${m}\n  ${ESSAI},`), loader: 'ts', resolveDir: path.dirname(LIEUX) })); },
+  // ajouté au bout : les rangs des vrais lieux ne bougent pas
+  setup(b) { b.onLoad({ filter: /shared[\\/]lieux[\\/]index\.ts$/ }, () => ({ contents: `${fs.readFileSync(LIEUX, 'utf8').replace('export const LIEUX', 'const VRAIS')}\nexport const LIEUX: ZoneCat[] = [...VRAIS, ${ESSAI}];\n`, loader: 'ts', resolveDir: path.dirname(LIEUX) })); },
 };
 const geste = { t: 'grimpe', mv: 1, d: 0.6, h: 1, z: 0, x: X, y: 3, dx: -1, dy: 0 };
 
