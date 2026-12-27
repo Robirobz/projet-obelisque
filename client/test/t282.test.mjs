@@ -1,4 +1,5 @@
 // T282 (docs/domaines/zones.md) : la rue Royale après la revue 2. Lu dans le paquet publié, sans navigateur.
+import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { derriere } from '../src/zones/inst';
@@ -44,8 +45,10 @@ describe('T282 : rue Royale après la revue 2', () => {
     const xs = [...new Set(T.flatMap(t => t.map(q => r2(q[0]))))].sort((a, b) => a - b);
     expect(xs.length).toBe(4); expect(xs[1] - xs[0]).toBeCloseTo(0.12, 2); expect(xs[2] - xs[1]).toBeCloseTo(0.3, 2); expect(xs[3] - xs[2]).toBeCloseTo(0.12, 2);
     const a = x => T.filter(t => t.every(q => r2(q[0]) === x)), arcs = a(xs[0]), droites = a(xs[1]), mur = a(xs[2]);
-    // un fond d'arc : 10 triangles ; une devanture droite : 2. Autant de baies de chaque sorte, à une près (les bouts de rangée)
-    expect(droites.length / 2).toBeGreaterThanOrEqual(15); expect(arcs.length % 10).toBe(0); expect(Math.abs(arcs.length / 10 - droites.length / 2)).toBeLessThanOrEqual(1);
+    // un fond d'arc : 10 triangles, demi-lune seule au-dessus d'un commerce ; une devanture droite : 2. T566 : une baie droite tenue par un commerce n'a plus de fond peint
+    const tenues = JSON.parse(fs.readFileSync(new URL('../../tools/lieux/royale/fiche.json', import.meta.url), 'utf8')).paquet.style.commerces.filter(c => c[0] === 'o' && c[1] < 350);
+    const baies = Array.from({ length: 60 }, (_, i) => ({ y: 199.5 + 0.234 + 3.8333 * i, i })).filter(b => b.i % 2 && b.y < 347.5), libres = baies.filter(b => !tenues.some(c => b.y > c[1] && b.y < c[2]));
+    expect(baies.length).toBeGreaterThan(17); expect(droites.length / 2).toBe(libres.length); expect(arcs.length % 10).toBe(0); expect(Math.abs(arcs.length / 10 - baies.length)).toBeLessThanOrEqual(1);
     const dedans = (y, z, t) => { const s = (i, j) => (t[j][1] - t[i][1]) * (z - t[i][2]) - (t[j][2] - t[i][2]) * (y - t[i][1]), d = [s(0, 1), s(1, 2), s(2, 0)]; return d.every(v => v >= -1e-6) || d.every(v => v <= 1e-6); };
     // témoin : le milieu d'un trumeau est bien couvert par le mur ; le milieu de chaque fond renfoncé ne l'est pas
     for (const t of [...arcs, ...droites]) { const y = (t[0][1] + t[1][1] + t[2][1]) / 3, z = (t[0][2] + t[1][2] + t[2][2]) / 3; expect(mur.some(q => dedans(y, z, q)), `mur devant (${y.toFixed(1)} ; ${z.toFixed(1)})`).toBe(false); }
@@ -53,7 +56,7 @@ describe('T282 : rue Royale après la revue 2', () => {
     expect(mur.some(q => dedans(trumeau, 1.5, q))).toBe(true);
   });
   it('contre-allées de l\u2019église : cônes et chaînes dans le solide de leur groupe, peinture à la hauteur de la dalle', () => {
-    const groupes = paquet.sim.solides.filter(s => s.tag === 'zone-borne' && s.hh > 4);
+    const groupes = paquet.sim.solides.filter(s => s.tag === 'zone-borne' && s.hh > 4 && Math.abs(s.x) < 40);
     expect(groupes.length).toBe(16); for (const s of groupes) { expect(Math.abs(s.x)).toBeGreaterThan(28.6); expect(Math.abs(s.x)).toBeLessThan(29.1); expect(s.z).toBeGreaterThan(0.7); }
     // tout sommet du mobilier bas au bord de la contre-allée (cônes, chaînes) est dans un de ces solides : rien ne se traverse
     const P = reunir(paquet, 'royale-mobilier').att.position.a; let n = 0;

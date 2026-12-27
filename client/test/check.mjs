@@ -118,7 +118,7 @@ const argLieu = process.argv.indexOf('--lieu');
 const lieu = typeof opt.lieu === 'string' ? opt.lieu : argLieu > 0 ? process.argv[argLieu + 1] : opt.resume ? readState()?.lieu : undefined;
 if (argLieu > 0 && !lieu) { console.error('--lieu attend le nom d\'un lieu (tools/lieux/<nom>/)'); process.exit(2); }
 // les essais anciens propres aux deux premiers lieux ; un nouveau lieu nomme les siens `<nom>*.test.*`
-const ESSAIS_LIEU = { royale: ['t260', 't271', 't282', 't284', 't302', 't556'], madeleine: ['t260', 't271', 't282', 't284', 't302', 't322', 't383', 't556'], tuileries: ['t285', 't287'] };
+const ESSAIS_LIEU = { royale: ['t260', 't271', 't282', 't284', 't302', 't556'], madeleine: ['t260', 't271', 't282', 't284', 't302', 't322', 't383', 't556'], tuileries: ['t285', 't287'], haussmann: ['t389', 't530', 't559'], opera: ['t452', 't530', 't551', 't559'] };
 if (lieu) STEPS.push(
   { name: 'lieu', cmd: ['node', ['test/lieu.mjs', lieu]], lieu: true },
   { name: 'zones', cmd: ['npx', ['vitest', 'run', 'zones', 'place-loin', 'camera-mur', 'vie-zones', 'assis', 'lieux', 'notables', 't286', 'relais', `${lieu}.`, ...(ESSAIS_LIEU[lieu] ?? [])]], lieu: true },

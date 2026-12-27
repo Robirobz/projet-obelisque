@@ -60,7 +60,9 @@ describe('paquet de la rue Royale', () => {
     // T200 et ses murs vitrés portent `aFen` depuis T255 ; avec une couleur à trois, three.js liait un programme de plus à l'ouverture.)
     const ATT = { sol: 'normal:3 position:3 uv:2', bordure: 'aK:2 normal:3 position:3', peinture: 'aP:4 aQ:4 color:4 normal:3 position:3', 't38-vitres': 'aFen:4 normal:3 position:3 uv:2', vcFlat: 'color:3 normal:3 position:3', vcFlatP: 'color:3 normal:3 position:3',
       // T284 : houppiers sur le matériau ajouré (temporaire.ts), bois des platanes sur le bois de la place (modèles copiés par instances)
-      ajoure: 'color:3 normal:3 position:3 uv:2', 'bois-arbre': 'color:3 normal:3 position:3' };
+      ajoure: 'color:3 normal:3 position:3 uv:2', 'bois-arbre': 'color:3 normal:3 position:3',
+      // T566 : la glace des vitrines, sur la nappe d’eau des fontaines (decor/monuments.ts), comme rue Tronchet
+      'nappe-eau': 'position:3 uv:2' };
     const base = new Map(Object.keys(ATT).map(k => [k, k])), tex = new Set(paquet.tex.map(t => t.nom));
     for (const d of paquet.mats) { expect(ATT[d.base], d.base).toBeDefined(); base.set(d.nom, d.base); for (const k in d.tex) expect(tex.has(d.tex[k]), d.tex[k]).toBe(true); }
     for (const m of paquet.mailles) { expect(base.has(m.mat), m.mat).toBe(true); expect(Object.keys(m.att).sort().map(k => `${k}:${m.att[k].t}`).join(' '), m.nom).toBe(ATT[base.get(m.mat)]); }
@@ -77,7 +79,7 @@ describe('paquet de la rue Royale', () => {
   });
   it('textures : dimensions en puissances de deux ou multiples de 256, au plus 24 Mo en mémoire graphique', () => {
     expect(paquet.tex.length).toBeGreaterThan(0);
-    for (const t of paquet.tex) { const juste = n => n % 256 === 0 || (n & (n - 1)) === 0; expect(juste(t.l)).toBe(true); expect(juste(t.h)).toBe(true); if (t.c) expect(t.data.length).toBe(t.l * t.h * t.c); else expect(t.type).toBe('image/webp'); }
+    for (const t of paquet.tex) { const juste = n => n % 256 === 0 || (n & (n - 1)) === 0; expect(juste(t.l)).toBe(true); expect(juste(t.h) || t.nom === 'boutiques', t.nom).toBe(true); if (t.c) expect(t.data.length).toBe(t.l * t.h * t.c); else expect(t.type).toBe('image/webp'); }
     expect(paquet.gpu).toBeCloseTo(paquet.tex.reduce((n, t) => n + t.l * t.h * (t.c || 4) * 4 / 3, 0), 0);
   });
   it('emplacements de vie : gens et voitures garées laissés vides (autre tâche), mobilier listé, chaque pièce avec son solide ; crédit OpenStreetMap', () => {

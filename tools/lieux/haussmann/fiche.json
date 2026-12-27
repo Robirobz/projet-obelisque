@@ -1,9 +1,9 @@
 {
-  "//": "Boulevard Haussmann (T385, docs/details-haussmann.md). Dessiné dans son repère : y le long du boulevard vers l'est (cap 14,2°), x vers le sud ; toutes les cotes de `style` y sont, sauf `passerelles` et `silhouettes`, en mètres du jeu.",
+  "//": "Boulevard Haussmann (T385, docs/details-haussmann.md). Dessiné dans son repère : y le long du boulevard vers l'est (cap 14,2°), x vers le sud ; toutes les cotes de `style` y sont, sauf `passerelles` et `silhouettes`, en mètres du jeu. Depuis T559, `partage` en fait deux lieux : celui-ci à l'ouest de la porte, `opera` à l'est ; `style.aire` est celle de la rue entière.",
   "rang": 4,
   "paquet": {
-    "version": 12,
-    "constructeur": "brouillon",
+    "version": 13,
+    "constructeur": "partage",
     "releve": {
       "bbox": [
         2.3252,
@@ -889,7 +889,19 @@
         ]
       ],
       "terrasses": 2,
-      "pas_sol": 4
+      "pas_sol": 4,
+      "partage": {
+        "enfant": "opera",
+        "y": 223.9,
+        "murs": [
+          -13.2,
+          236.6
+        ],
+        "barriere": [
+          -14.75,
+          14.4
+        ]
+      }
     }
   },
   "catalogue": {
@@ -910,38 +922,10 @@
         14.2
       ],
       [
-        229.157,
-        1080.587,
-        53.0,
+        189.846,
+        1070.64,
+        12.45,
         14.575,
-        14.2
-      ],
-      [
-        301.798,
-        1099.252,
-        25.0,
-        14.85,
-        14.2
-      ],
-      [
-        347.172,
-        1111.533,
-        25.0,
-        14.075,
-        14.2
-      ],
-      [
-        378.842,
-        1119.881,
-        10.75,
-        13.75,
-        14.2
-      ],
-      [
-        398.22,
-        1124.218,
-        13.4,
-        14.3,
         14.2
       ],
       [
@@ -990,8 +974,8 @@
       "noms": [
         [
           "Boulevard Haussmann",
-          404,
-          1126
+          186,
+          1070
         ]
       ]
     },

@@ -1,5 +1,7 @@
 # Boulevard Haussmann (lieu `haussmann`)
 
+**Depuis T559 (26 déc.), l'est du boulevard est le lieu `opera`** (`opera.md`) : Galeries Fayolette, Gourmet et Opéra y sont ; ce qui suit a été écrit quand tout tenait en un seul lieu.
+
 ## T385, le brouillon (25 déc.)
 
 Bout droit de la rue Tronchet (x ±14, y 957 à 1016), puis 440 m de boulevard au cap 14,2°. Cotes : `docs/details-haussmann.md` ; champs de la fiche : `fiche.md`, « Lieu en biais ».

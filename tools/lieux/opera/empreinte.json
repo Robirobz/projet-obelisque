@@ -1,0 +1,29 @@
+{
+ "paquet": {
+  "version": 1,
+  "constructeur": "partage",
+  "releve_de": "haussmann",
+  "releve": {
+   "bbox": [
+    2.3252,
+    48.8709,
+    2.3348,
+    48.8758
+   ],
+   "cadre": [
+    -105,
+    512,
+    930,
+    1215
+   ]
+  },
+  "style": {
+   "repere": [
+    -15.1,
+    1018.6,
+    14.2
+   ]
+  }
+ },
+ "sha256": "1465a7f84c9539a6db4f0bab2c31754731ae74cbd78a64fa14c6d47c8bd8e920"
+}

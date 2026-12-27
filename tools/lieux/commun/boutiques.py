@@ -82,12 +82,14 @@ class Devanture(GM.Front):
         for x, g in ((a, 1), (b, -1)): self.E.rel([q(x, -prof, z0), q(x, 0.06, z0), q(x, 0.06, z1), q(x, -prof, z1)], (self.t[0] * g, self.t[1] * g, 0), mur, (0.56, 0.92, 0.92, 0.56), lampe=True)
         self.plat(a + l * 0.06, b - l * 0.06, -prof * 0.4, -prof * 0.4 + 0.08, z1 - 0.015, DV.BLANC, False, 4.5, lampe=True)
 
+    aere = 1.0                                                                             # au-delà de 1, une vitrine de luxe : peu de pièces, un seul rang
+
     def etaler(self, a, b, z, prof, P, rang, k0):
         """Les pièces côte à côte, à leur largeur, sur deux profondeurs ; une vitrine de rang P en a un second rang, au fond."""
         if not P: return k0
-        rangs = [(-min(0.3, prof * 0.42), 1.0, 0.0)] + ([(-0.86, 0.94, 0.5)] if rang == 'P' and b - a > 2.0 else [])
+        rangs = [(-min(0.3, prof * 0.42), 1.0, 0.0)] + ([(-0.86, 0.94, 0.5)] if rang == 'P' and b - a > 2.0 and self.aere == 1.0 else [])
         for d, e, dec in rangs:
-            L, x = [], 0.0; serre = 1.12 if rang == 'T' else 0.98 if dec == 0.0 else 1.25
+            L, x = [], 0.0; serre = (1.12 if rang == 'T' else 0.98 if dec == 0.0 else 1.25) * self.aere
             while True:
                 n = P[(k0 + len(L)) % len(P)]; l = self.R.coins[n][2] * e
                 if x + l > b - a - 0.06: break
@@ -190,7 +192,7 @@ class Boutiques:
             q = BOUTIQUES[cle]; fond, _, _, P = garnir(q)
             for n in [fond, *P, *(('f-mosaique', 'f-mer') if q['faste'] else ())] if cle not in arcades else (): T[n] = toutes[n]
             if q['dr']: T[q['dr']] = np.asarray(ER.drapeau(q['dr'], COTE_DR)), 0.6, 0.6, None
-            if q['ens']: h = H_ENS if q['rang'] != 'T' else H_ENS_T; T['ens-' + q['ens']] = np.asarray(ER.peindre(q['ens'], h, round(h * min(self.prop(cle), (b - a - self.marge(cle)) / (0.44 if q['store'] else 0.62))))), 1, 1, None
+            if q['ens']: h = H_ENS if q['rang'] != 'T' else H_ENS_T; T['ens-' + q['ens']] = np.asarray(ER.peindre(q['ens'], h, round(h * self.rapport(cle, a, b)))), 1, 1, None
         if passage: T['guirlande'] = toutes['guirlande']; T.update({n: toutes[n] for n in ('f-galerie', 'f-rayons', 'f-livres', 'f-beignets')}); T['ens-passage'] = np.asarray(ER.peindre('passage', 30, 400)), 1, 1, None
         # 2 texels de bord recopiés, 5 aux deux bouts d'une enseigne : de loin, un carreau prenait la couleur de son voisin, et le fond tiré jusqu'aux piles se rayait
         self.images = {n: (np.pad(q[0], ((2, 2), (b, b), (0, 0)), 'edge') if q[3] is None else q[0], (b, 2) if q[3] is None else (0, 0)) for n, q in T.items() for b in (5 if n[:4] == 'ens-' else 2,)}; self.coins = {n: (oreilles(q[3]), q[3], q[1], q[2]) for n, q in T.items() if q[3]}; self.h = 256
@@ -200,6 +202,10 @@ class Boutiques:
 
     @staticmethod
     def prop(cle): return ER.prop(BOUTIQUES[cle]['ens'])
+
+    def rapport(self, cle, a, b):
+        """Largeur sur hauteur de l'enseigne peinte, pour un commerce long de `b - a`."""
+        return min(self.prop(cle), (b - a - self.marge(cle)) / (0.44 if BOUTIQUES[cle]['store'] else 0.62))
 
     def large(self, cle, L, hf): return min(self.prop(cle) * hf, L - self.marge(cle))
 
