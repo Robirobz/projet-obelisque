@@ -2,7 +2,7 @@
   "//": "Brouillon de lieu.py --nouveau : `aire`, `voile`, `coiffes`, `ecran` sont réécrits à chaque construction, sauf ceux que nomme `style.main`.",
   "rang": 7,
   "paquet": {
-    "version": 7,
+    "version": 8,
     "constructeur": "champs",
     "releve": {
       "bbox": [
@@ -46,6 +46,10 @@
         [
           "champs-feuillage1",
           "champs-feuillage2"
+        ],
+        [
+          "champs-feuillage2",
+          "champs-feuillage3"
         ],
         [
           "champs-mobilier2",
@@ -234,7 +238,10 @@
     "remplace": [
       "champs-loin",
       "champs-massifs",
-      "champs-chaussee"
+      "champs-chaussee",
+      "rondpoint-loin",
+      "rondpoint-massifs",
+      "rondpoint-chaussee"
     ],
     "voile": [
       {
