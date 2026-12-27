@@ -7525,3 +7525,7 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 - Sans `carrefour` au catalogue (le jeu d'aujourd'hui), aucune zone n'entre dans ces branches ; les essais de chaîne existants passent sans changement.
 - Contrôle : `lieu/chaine.mjs` (paires, carrefour, `defautsCarrefour`), `fiches.py`, barrières nommées dans `regles.mjs`. Détail, plafonds et mesures : `docs/lieux/moteur.md`.
 - Non vérifié : rendu (aucun navigateur ouvert, aucun lieu réel à montrer), temps d'image à quatre lieux, iPhone, en ligne avec un vrai serveur.
+
+## T586 : dessin du lieu `pepiniere` (27 déc. 2026)
+
+Paquet v2, constructeur `tools/lieux/commun/pepiniere.py`, commerces `boutiques_pepiniere.py`. 65 commerces du relevé posés, front du Cercle redessiné dans le paquet avec dix commerces à son pied, couloir de bus peint, 17 consoles d'éclairage, entourage du métro. Contrôle OK : 1 591 268 octets (76 %), 52 585 triangles (88 %), 25 appels, 21,5 Mio de textures (89 %). Aucune photo obtenue (hôte de stockage de Panoramax refusé par le réseau, Commons 429) : tout reste à l'estime. Suite, réserve de triangles et consignes pour T591 : `docs/lieux/pepiniere.md`.
