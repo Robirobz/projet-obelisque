@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFilter
 import facade_gare as FG
 import facades as FC
 import boutiques as BO
+import caches as CA
 import boutiques_boulevard as BL
 import boutiques_avenue  # noqa: F401  (T616 : les commerces de l'avenue entrent dans `boutiques` et `enseignes_rue`)
 import boutiques_est as BE
@@ -57,7 +58,7 @@ VOILE = [{'recul': 120, 'noms': ['t163-peinture', 't244-traces', 'ombres-mobilie
 def construire(nom, fiche):
     f = os.path.join(DONNEES, nom + '.json')
     if not os.path.exists(f): raise SystemExit('relevé absent : python3 tools/lieux/lieu.py %s --releve' % nom)
-    return Brouillon(nom, fiche, json.load(open(f, encoding='utf-8'))).rendre()
+    sim, vie, mailles, *reste = Brouillon(nom, fiche, json.load(open(f, encoding='utf-8'))).rendre(); return (sim, vie, CA.retirer(nom, mailles), *reste)      # T619 : sans les faces qu'on ne voit de nulle part (`<lieu>/caches.txt`, caches.py)
 
 
 class Brouillon:
@@ -86,6 +87,8 @@ class Brouillon:
             p.tenir_aire(st['aire']); p.portee = st.get('portee', 30.0); p.exclus = {q for q, (c_, _) in enumerate(p.immeubles) if any(dedans(c_, *v) for g in st.get('volumes', []) for v in g['dans'])}
             p.fronts_net, p.fronts_par_immeuble = st.get('fronts_net'), st.get('fronts_par_immeuble', False)      # T455
             if 'bordures_depuis' in st: p.chaussee = p.chaussee_aux_bordures(*st['bordures_depuis'])
+            if 'bordures_tenues' in st:                                             # T619 : le relevé des bordures s'interrompt au coin de rues de côté et la chaussée débordait par là sur tout le trottoir : hors de la bande [x0, x1] de l'avenue, elle ne vaut que sur le ruban des rues de côté, élargi de `marge`
+                x0, x1, marge = st['bordures_tenues']; p.chaussee = p.chaussee & (((p.X >= x0) & (p.X <= x1))[None, :] | p.elargir(p.ruban([(r['l'], p.largeur(r)) for r in p.rues if r.get('highway') != 'primary']), marge))
         self.tenir_chaussee()
         self.r = np.random.RandomState(363); self.solides, self.mobilier, self.pris, self.ombres, self.velos = [], [], [], [], []
         self.O = SL.Occulteurs(); self.allege = 0.72 ** st.get('allege', 0)
@@ -966,9 +969,17 @@ class Brouillon:
         s, p = self.s, self.p; axes = [(s['nx'], s['ny'])] + ([self.porte[2:]] if self.rl else [])   # T385 : la rue, et le bout droit derrière la porte
         if self.fiche['catalogue'].get('pietons') or not self.st.get('garees') and max(p.profondeur(b[k], b[k + 1]) for b in self.aire for k in (0, 2)) < 300: return []
         dans = lambda x, y: any(PLN.dans_boite(b, x, y, 1) for b in self.aire); L = []
+        rues = self.st.get('garees') == 'rues'                                   # T619 : une avenue sans stationnement ; une voiture par bordure des rues de côté, tournée vers l'avenue
         for x0, y0, x1, y1, nx, ny in self.aretes:
             l = math.dist((x0, y0), (x1, y1)); u = ((x1 - x0) / l, (y1 - y0) / l)
             axe = next((a for a in axes if abs(u[0] * a[0] + u[1] * a[1]) >= 0.98), None)
+            if rues:
+                if axe or l < 7: continue
+                k = -1 if u[0] * (x0 + x1) / 2 > 0 else 1; h = math.atan2(u[1] * k, u[0] * k)
+                for q in np.arange(2.6, l - 2.5, 0.8):
+                    x, y = x0 + u[0] * q + nx * 1.05, y0 + u[1] * q + ny * 1.05
+                    if abs(x) > self.st.get('fronts_large', 16.0) - 5.5 and all(dans(x + u[0] * e, y + u[1] * e) and p.lire(p.chaussee, x + nx * 0.3 + u[0] * e, y + ny * 0.3 + u[1] * e) for e in (-2.4, 0, 2.4, 5.0 * k)) and all(math.dist((x, y), g[1:3]) > 5.5 for g in L): L.append((p.profondeur(x, y), x, y, h)); break
+                continue
             if l < 12 or not axe: continue
             m = ((x0 + x1) / 2, (y0 + y1) / 2); o = self.porte if axe is not axes[0] else (s['x'], s['y']); travers = lambda x, y: (x - o[0]) * axe[1] - (y - o[1]) * axe[0]; T = travers(*m)
             if self.rl and abs(T) < 4.5: continue                                  # la bordure d'un terre-plein
@@ -977,6 +988,7 @@ class Brouillon:
             for q in np.arange(5.0, l - 5, 7.4):
                 x, y = x0 + u[0] * q + nx * 1.05, y0 + u[1] * q + ny * 1.05; P = p.profondeur(x, y)
                 if (P > 30 or self.rl) and all(dans(x + u[0] * e, y + u[1] * e) and p.lire(p.chaussee, x + nx * 0.3 + u[0] * e, y + ny * 0.3 + u[1] * e) for e in (-2.2, 0, 2.2, 5.0 * k)) and all(math.dist((x, y), g) > 9 for g in self.passages): L.append((P, x, y, h))
+        if not L: return []
         L.sort(); n = min(44, len(L)); L = [L[int((i + 0.5) * len(L) / n)] for i in range(n)]
         return [[round(x, 2), round(y, 2), round(h, 4), int(i * 7 % 2), GARE[(i * 5) % len(GARE)]] for i, (_, x, y, h) in enumerate(L)]
 
