@@ -196,6 +196,7 @@ def main():
         if 'repere' in z.get('style', {}):                                        # T385 : lieu dessiné dans son repère tourné
             import zones_outils; from repere import RepereLieu
             zones_outils.tourner_soleil(RepereLieu(*z['style']['repere']).a)
+            if 'rasant' in z['style']: zones_outils.raser(z['style']['rasant'])       # T602 : rue dans l'axe du soleil
         import importlib; module = importlib.import_module(z.get('constructeur', 'brouillon'))   # `brouillon`, ou `croisee` (T387)
         globals()[nom] = lambda s, P: module.construire(nom, zones[nom])
     sim, vie, mailles, textures, mats, releve, *reste = globals()[nom](src, projection())

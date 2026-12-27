@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 3,
+  "version": 4,
   "constructeur": "boutiques_mathurins",
   "releve": {
    "bbox": [
@@ -48,6 +48,7 @@
    "clarte": 1.24,
    "couvert": false,
    "ombre_fronts": 0.25,
+   "rasant": 0.1,
    "aire": [
     [
      -4.65,
@@ -490,6 +491,62 @@
      "mt-wicket"
     ],
     [
+     [
+      -10.35,
+      78.4
+     ],
+     6.6,
+     "mt-greville"
+    ],
+    [
+     [
+      -5.9,
+      76.05
+     ],
+     2.6,
+     "mt-greville"
+    ],
+    [
+     [
+      -10.75,
+      91.0
+     ],
+     6.6,
+     "mt-ophelie"
+    ],
+    [
+     [
+      -6.1,
+      90.9
+     ],
+     2.6,
+     "mt-ophelie"
+    ],
+    [
+     [
+      -9.95,
+      162.5
+     ],
+     6.0,
+     "mt-ecrins"
+    ],
+    [
+     [
+      -5.85,
+      160.85
+     ],
+     2.6,
+     "mt-ecrins"
+    ],
+    [
+     [
+      -18.95,
+      163.9
+     ],
+     3.4,
+     "mt-encrier"
+    ],
+    [
      1,
      34.2,
      48.8,
@@ -570,5 +627,5 @@
    ]
   }
  },
- "sha256": "6be089c4067f5217a0744f6ca0333ce66a967859f9a2ae91dbf5dc367b82c9fd"
+ "sha256": "f52b85ac59363fbea689308eb293d96b878fb088649584b96d7251aee1e770cb"
 }

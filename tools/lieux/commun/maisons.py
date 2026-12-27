@@ -9,7 +9,7 @@ import numpy as np
 import facade_relief as FR
 import facades as FC
 import zones_royale_facades as A
-from zones_outils import VERS_SOLEIL, Maille, ReliefRenvoi, trancher
+from zones_outils import DOS, VERS_SOLEIL, Maille, ReliefRenvoi, trancher
 
 AL, AH = A.AL, A.AH
 Z_TON, H_TON, H_CLAIR = A.Z_SUD, 1.5, 1.22                                       # cinq tons de pierre : 1,5 m d'atlas pour un étage, le haut à l'ombre
@@ -61,7 +61,7 @@ class Maisons(FC.Facades):
 
     def refends(self, x0, y0, x1, y1, nx, ny):
         """T570 : (s0, s1, z0, z1) -> un mur de pierre à refends de l'atlas sur ce front, sans la façade percée de `front`."""
-        L = math.dist((x0, y0), (x1, y1)); t = ((x1 - x0) / L, (y1 - y0) / L); M = self.soleil if nx * VERS_SOLEIL[0] + ny * VERS_SOLEIL[1] > 0.02 else self.dos; q = lambda s, z: (x0 + t[0] * s, y0 + t[1] * s, z)
+        L = math.dist((x0, y0), (x1, y1)); t = ((x1 - x0) / L, (y1 - y0) / L); M = self.soleil if nx * VERS_SOLEIL[0] + ny * VERS_SOLEIL[1] > DOS else self.dos; q = lambda s, z: (x0 + t[0] * s, y0 + t[1] * s, z)
         def mur(a, b, z0, z1):
             n = max(1, round((z1 - z0) / 2.1))
             for k in range(n): u, v = (z0 + (z1 - z0) * i / n for i in (k, k + 1)); M.face([q(a, u), q(b, u), q(b, v), q(a, v)], (nx, ny, 0), uv=[(s / A.AL, (Z_REFEND + e) / A.AH) for s, e in ((a % 9, 0.01), (a % 9 + b - a, 0.01), (a % 9 + b - a, 1.29), (a % 9, 1.29))])
@@ -80,7 +80,7 @@ class Maisons(FC.Facades):
         leurs baies percées, leurs consoles, appuis et corniches en vraie géométrie, ceux du haut sont un seul panneau, balcons en plus.
         `coupes` : comme `rangee` ; `fixe` : garder le dessin du ton donné. Rend le dessin (0-2) de chaque maison."""
         self.fronts += 1; L = math.hypot(x1 - x0, y1 - y0); t = ((x1 - x0) / L, (y1 - y0) / L); O, M, P, F = self.O, self.M, self.P, self.F
-        soleil = nx * VERS_SOLEIL[0] + ny * VERS_SOLEIL[1] > 0.02; M.soleil, M.ombre = (self.soleil if soleil else self.dos), self.ombre
+        soleil = nx * VERS_SOLEIL[0] + ny * VERS_SOLEIL[1] > DOS; M.soleil, M.ombre = (self.soleil if soleil else self.dos), self.ombre
         porte_ombre = soleil and not fixe                                         # un front ordinaire ne reçoit pas d'ombre portée (comme `rangee`), un front de la fiche si
         p = lambda s, pr, z: (x0 + t[0] * s + nx * pr, y0 + t[1] * s + ny * pr, z); N = (nx, ny, 0); G, D = (t[0], t[1], 0), (-t[0], -t[1], 0)
         noir = lambda s, z, pr=0.06: porte_ombre and bool(O.a_l_ombre(*p(s, pr, z)))

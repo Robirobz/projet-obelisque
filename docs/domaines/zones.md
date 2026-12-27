@@ -45,12 +45,12 @@ A `parent` zone opens from inside it; `liens` adds gates. Two loaded and drawn a
 | Build slice | under 30 ms (not held for a large texture in software, B442) |
 | After closing | no solid, mesh or area left |
 
-## Traps (each came back on a real place; symptom: rule)
+## Traps (each from a real place; symptom: rule)
 
 **Draw calls and pack room**
 - Looking back at the square: measure it from the far end and mid-zone on the first build; declare `ecran` if walled.
 - A 280 m mesh behind the camera was drawn: cut baked meshes and lots into blocks (`trancher`, `couper`).
-- Later passes found the pack full: leave room at the first build. Cheap savings: ground luminance and tint in steps of 3 (290 and 120 kB), foliage vertices at 1/64 m, `plans` storage.
+- Later passes found the pack full: leave room at first. Cheap savings: ground luminance and tint in steps of 3 (290 and 120 kB), foliage vertices at 1/64 m, `plans` storage.
 
 **Hand-over at the gate**
 - Far street and temple changed shape and colour at opening: far (hub) and near share one plan and one baked light; compare screen colours closed against open at the same pose.
@@ -78,6 +78,7 @@ A `parent` zone opens from inside it; `liens` adds gates. Two loaded and drawn a
 
 **Ground, colour, shade**
 - Stone in shade read slate blue: warm gain on a separate mesh (`RENVOI`); the wall material has no vertex colour. It must go out at night (`renvoyer`).
+- Wall grazed by the sun read black: `style.rasant`.
 - Asphalt in shade read navy (34, 35, 52): return light (`ROYALE_REBOND` 0.4). Flat colour reads lilac: add patches and grain.
 - Sand looked like soft pebbles or a blur: mask B = 176 (`GRAIN_SABLE`). A hard grey shade band: blur it 2.4 m and tint it warm.
 - A mesh of the ground with height needs `userData.devant = false`, or two more programs link; `plein: 1`: same.
@@ -91,7 +92,7 @@ A `parent` zone opens from inside it; `liens` adds gates. Two loaded and drawn a
 
 **Process**
 - No survey in a fresh worktree: `python3 tools/map/zones.py <nom> --fetch` first.
-- The pack's base64 can spell a forbidden name by chance (`docs.mjs` red): change the material's salt `SEL`.
+- The pack's base64 can spell a forbidden name (`docs.mjs` red): change the material's salt `SEL`.
 
 ## How to add a zone
 
@@ -126,6 +127,6 @@ The place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Nota
 Vitest (`client/test/`), explained in `docs/lieux/` (grep).
 
 - Places, all of them: `notables.test.mjs`, `lieu.test.mjs` (`docs/lieux/controle.md`), `lieu/` (its rules), `lieux.test.mjs` (fiche, generated catalogue and packs agree), `lieu.mjs` (command line; `--court`, `--vue`, `--images`; `--neuf` warns above 75 % of a budget).
-- Engine: `t582-carrefour.test.mjs` (catalogue `t582-essai.mjs`), `zones.test.mjs` (pack against catalogue, budgets, hub names), `zones-moteur.test.mjs` (gate leaves, on foot, levels, two zones), `zones-cycle.test.ts`, `zones-mobiles.test.mjs`, `t494.test.mjs`, `zones-chaine`, `zones-boucle` (`.test.mjs`), `t383-raccord`, `t389-`, `t402-`, `t455-raccord`, `t499-chaine`, `t504-boucle`, `t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans` (`.test.mjs`), `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-porte`, `t441-rues`, `t550-portes`, `t551-finitions`, `t571-pignons`, `t571-rues` (`.test.mjs`), `relais.test.mjs`.
+- Engine: `t582-carrefour.test.mjs` (catalogue `t582-essai.mjs`), `zones.test.mjs` (pack against catalogue, budgets, hub names), `zones-moteur.test.mjs` (gate leaves, on foot, levels, two zones), `zones-cycle.test.ts`, `zones-mobiles.test.mjs`, `t494.test.mjs`, `zones-chaine`, `zones-boucle` (`.test.mjs`), `t383-raccord`, `t389-`, `t402-`, `t455-raccord`, `t499-chaine`, `t504-boucle`, `t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans` (`.test.mjs`), `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-porte`, `t441-rues`, `t550-portes`, `t551-finitions`, `t571-pignons`, `t571-rues`, `t602-rasant` (`.test.mjs`), `relais.test.mjs`.
 - Places, older checks: `havre`, `tuileries.test.mjs`, `t285`, `t287` (garden); `t260`, `t271`, `t282`, `t284`, `t302` (rue Royale) (`.test.mjs`).
 - `client/test/zones.mjs` (browser probe, owner's yes).

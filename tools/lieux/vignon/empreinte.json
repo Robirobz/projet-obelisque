@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 2,
+  "version": 4,
   "constructeur": "boutiques_vignon",
   "releve": {
    "bbox": [
@@ -1208,5 +1208,5 @@
    ]
   }
  },
- "sha256": "1969ae25b4c8c75a6c819d961ffa229d5ae1fd24d76f9ba9c9cbd170fb82f2fc"
+ "sha256": "f3bdbe2120bc82251c661ef1342956598eaafa5b563f04ce21881e2a62a7269e"
 }

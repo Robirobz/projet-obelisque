@@ -79,3 +79,72 @@ Donc les pièces d'un passage (barrière, vue lointaine de la rue voisine, leurs
 - À dire au propriétaire : le téléchargement et la mémoire d'un lieu montent d'autant ; le temps d'image n'est pas mesuré.
 
 T600 : moteur, outil et contrôle, éprouvés sur `augustin`–`malesherbes`. T601 : les deux portes de `malesherbes` finies, puis PR.
+
+## T603
+
+Noms du jeu cherchés sur le web (27 déc., une requête par nom ; ni INPI ni registre). `vignon` : fait (`docs/details-vignon.md`). Pour les trois autres, **à appliquer par qui tient leur code et leur paquet** :
+
+| Lieu | Ancien nom | Nouveau nom | Pourquoi |
+|---|---|---|---|
+| `mathurins` | Kochi | Kochibo | des restaurants « Kochi » et « Yaki Kochi » à Paris |
+| `mathurins` | Nusa | Nusalira | « Le Nusa », restaurant indonésien à Paris |
+
+- `mathurins`, cherchés, aucun : Frank Provence, The Wicket, Hôtel Ophélie, Hôtel des Trinitaires, Écrins d'Argent, Allure Course, Bol et Baguettes (un « Bol & Baguettes Sushi » à Montréal). Avec ceux de T598 (Café des Coulisses, Piada Nostra, Chrysope). Les autres : non cherchés un par un.
+- `malesherbes`, cherchés, aucun : Octave Germain, Pintade, Capeline, Hôtel Floralie, Stanbrook, Cèdre Royal, Brogan, Menfort, La Belle Fermière. Avec les dix de T596. Les autres : non cherchés.
+- `pepiniere` : aucun cherché ici ; seulement les recherches groupées de T586 et T597, à reprendre nom par nom.
+
+## T604
+
+Fin de la recherche des noms du jeu (27 déc. ; recherche web, une requête par nom avec son métier ; ni INPI ni registre : à vérifier à la main). Documents seulement : **rien n'est appliqué**, à faire par qui tient le code et le paquet de chaque lieu. « Pris » : un commerce du même métier ou d'un métier voisin, en France, porte le nom ou un nom presque pareil.
+
+### `vignon` (noms dessinés, `boutiques_vignon.py`)
+
+| Ancien nom | Nouveau nom | Pourquoi |
+|---|---|---|
+| Optique des Faubourgs | Optique des Ondines | un opticien « Optique du Faubourg » à Strasbourg |
+| Noisette | Noisillon | des restaurants « Noisette » à Paris |
+| Comme Avant | Nonna Jadis | un restaurant « Comme Avant » |
+| La Barque | La Gabarre Blonde | un restaurant « La Barque » à La Ciotat |
+| Aux Quatre Vents | Aux Neuf Alizés | un restaurant « Aux Quatre Vents » |
+| La Civette Dorée | La Civette aux Grelots | un tabac « La Civette Dorée » à Paris |
+| Le Logis | Le Gîte aux Grives | un restaurant « Le Logis » |
+| Comptoir Charlot | Chez Barnabé Lune | « Café Charlot », bistrot connu à Paris |
+| La Semoule d'Or | La Semoule de Zahira | un couscous « La Semoule d'Or » à Strasbourg |
+| Au Parapluie | Au Pépin Voyageur | « Au Parapluie d'Aurillac » |
+| Institut Lazuli | Institut Lazurine | « Lazuli Beauté », institut |
+| Art et Parure | Parure et Pirouette | « L'Art Parure », bijouterie à Paris |
+| Hôtel Céladon (boutique partagée `celadon`) | Hôtel Céruléen | chambres d'hôtes « Le Céladon » en Vendée et table « Le Céladon » d'un hôtel à Paris |
+
+### `pepiniere`
+
+| Ancien nom | Nouveau nom | Pourquoi |
+|---|---|---|
+| Hôtel Atlantelle | Hôtel Atlantoise | un hôtel « L'Atlantel » près de Nantes |
+| Le Trianou | Le Trigodon | des brasseries « Le Trianon » |
+
+### `mathurins`
+
+Aucun nouveau pris. Les remplaçants de T603, Kochibo et Nusalira, sont libres.
+
+### `malesherbes`
+
+| Ancien nom | Nouveau nom | Pourquoi |
+|---|---|---|
+| Optique Ève | Optique Pomme d'Ève | « Eve Optique » aux Lilas |
+| Rodolphe | Rodrigue Pasdeloup | un magasin « Rodolphe Chaussures » près de Montpellier |
+
+Tous les remplaçants ci-dessus ont été cherchés : aucun commerce trouvé sous ces noms.
+
+### Cherchés, libres
+
+- `vignon` : Gants Hélie, Maman Bol, L'Arbre à Souhaits, Atelier du Cuir, Bols en Boîte, Galerie Dorée, Fleur de Lune, Douceurs Sakuya, Angèle, Café Tout Frais, Caprice, La Graine, Quartier Siam, Pagode Rouge, La Mêlée, Cantine Clémentine (un bistrot « Clémentine » à Paris), La Métairie, Carmine, Comptoir du Riz, Laiterie des Pouilles, Petit Pinson, La Belle Assiette, Au Jambon Beurré, Le Grand Fleuve, Atelier Clémence, Coiffure Delcourt, Les Grains d'Or, Bol Fumant, La Souche, Bim Bam, Espace Siège, Atelier des Cuticules, Sushi Hikaru, Cravates Nodier, Aymeric Théry, Le Fleuret, Optique Jonas, Riz Roulé.
+- Repris d'autres lieux : Bolivelle, Prêt à Grignoter, Café Lin, Bleu Clairière, Éden Square, Natalune, Rosa Clarence, Welline, Cachemire Isaure, Tesselia, Samsonnet, Paulino, Hôtel Faucheval, Comptoir des Lainiers, Marionnette.
+- `pepiniere` : Midorel, Vivarola, La Blague Dorée, Zestine, Le Club Sans Cendre, Sushi Velours, Ongles d'Opale, La Part Ronde, Optique Centrale, Belvalon, Ordinaire, Coupons Saint-Paulin, Pétille VR, Croisée Ville, Hôtel Diamantine, Bonne Gazette, Starbrick, Le Quai des Adieux, L'Établi du Tailleur, Renaudot, Tournure, TB Mer, Éclair Danse, Cosmétique de Séoul, Oeil Neuf, Le Parvis de Rome, L'Atelier du Balancier, Copie-Comète, Finsbridge, Franc Lecteur, Clarkelin, Nicodème, Chocolats du Tourier, KAOU, Via Lointaine, La Cape de Laine, Petit Rinaldo, Le Doux Sentiment, Coutellerie des Burons, Chai des Cinq Mers, Coiffure Jofane, L'Arche du Boulevard.
+- `mathurins` : Le Gréville, Ventes Tavan, Hôtel Canberra Opéra, Nouilles et Perles.
+- `malesherbes` : Société Généreuse, Café du Boulevard, Régence Bureaux, Consenza, Maison Bel (un restaurant « Belle Maison » à Paris), Jérémie Mallet, La Cave Neuve, Assemble, Air Cimes, Copie Éclair, Comptoir du Boulevard, Matin Salades.
+
+### Restes
+
+- Noms propres encore non cherchés dans ces quatre lieux : 0. Les mots de métier seuls (Pharmacie, Banque, Optique, Serrurerie, Ongles, Barbier…) ne l'ont pas été.
+- Le tableau de `details-vignon.md` porte des noms qui ne sont plus dessinés (cherchés quand même) : L'Atelier des Ongles et Coiffure Elsa sont portés par des salons (à ne pas reprendre), Serrurerie du Comptoir est trop proche d'un serrurier réel ; La Touche, Boîte à Bols, L'Arbre à Vœux, Nœud Coulant, Café Songe, Ajo, Ikisaki, Rivière Claire et Hôtel Chavignol sont libres.
+- `vignon` dessine « La Poste », nom réel d'un service public : à décider (`pepiniere` écrit « Poste »).

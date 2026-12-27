@@ -7600,3 +7600,18 @@ Détail : `docs/lieux/malesherbes.md`, « T596 ». Paquet `malesherbes` v3, touj
 ## T598 : rue des Mathurins d'après photos (27 déc.)
 
 Paquet `mathurins` v3 (976 480 octets, 19 appels, 23 478 triangles, 18,1 Mio). Photos : index `api.panoramax.xyz/api/search` par tuiles (une seule requête est tronquée à 1 000), 181 images dans la rue ; les panoramas de 2018 se redressent face aux façades (azimut du nord de la rue : 6°), les prises de 2024 longent le trottoir nord et ne montrent bien que la rive sud. `boutiques_mathurins.py` devient le constructeur du lieu (`Mathurins(Brouillon)`) : `le_long` vide pour les bornes, potelets, terrasses, consoles, horloge et solides du portail posés dans `meubler_rue`, `garees` filtré. Les rez-de-chaussée sans commerce sont des entrées `mt-rdc` de `style.commerces`, dessinées par `Boutiques.rdc`. Pierre de la rive nord à l'ombre : toujours sombre, mesures et pistes écartées dans `docs/lieux/mathurins.md`.
+## T599 : vignon, maisons, lanternes, bouts (27 déc.)
+
+Paquet v3, `horsJeu`. `boutiques_vignon.py` enveloppe `FA.rangee` : 84 maisons aux largeurs et étages des volumes bâtis de la Ville, dessin par maison d'après les panoramas de juin 2025, deuxième ton de l'atlas en enduit blanc ; rez-de-chaussée de pierre dans les vides de 6 m et plus ; 29 lanternes en console sur 35 ; angle nu de l'îlot de la rue de Sèze habillé (la dalle de la vue 12). `lieu.mjs` : 56 386 triangles au pire, 20 appels, 22,3 Mio, 1 694 656 octets. Trois essais sans effet avant de trouver la dalle (pan coupé de l'îlot est, flanc de 53 m, sens de parcours) : c'était le noyau d'immeuble à un angle arrondi sans front. Non fait : recherche des noms sur le web. Détail : `docs/lieux/vignon.md`.
+
+
+## T603 — noms des commerces des rues de liaison
+
+Recherches web une par nom ; détail dans `docs/details-vignon.md` (« T603 ») et `docs/lieux/rues-liaison.md` (« T603 »). `vignon` : `boutiques_vignon.py` changé, paquet v4. Relevé brut absent d'un worktree neuf : copié d'un autre worktree le temps de construire. Poly Haven refusé par le réseau : l'écorce de platane est relue dans le paquet de la rue Royale (repli prévu). Non cherchés : la plupart des noms ; aucune image Panoramax ouverte.
+
+## T604 : fin de la recherche des noms de commerces (27 déc.)
+
+Recherche web nom par nom terminée pour `vignon`, `pepiniere`, `mathurins`, `malesherbes`. Noms pris et remplaçants : `docs/lieux/rues-liaison.md`, « T604 ». Aucun code ni paquet changé. `node client/test/docs.mjs` passe.
+## T602 : rue des Mathurins, pierre de la rive nord, portes, retours (27 déc.)
+
+Paquet `mathurins` v4 (990 880 octets, 19 appels, 25 306 triangles, 18,2 Mio). Cause de la pierre noire : rue dans l'axe du soleil, normale · soleil +0,047 au nord et −0,049 au sud pour un seuil de 0,02 ; la rive nord comptait « au soleil », sans retour chaud, et 884,8 m² de ses murs étaient sur `z-mur-ombre` (teinte d'ombre portée d'un mur plein ouest). `style.rasant` 0,1 relève le seuil pour ce lieu (`zones_outils.DOS`, `raser`, lus par `facades.py` et `maisons.py`) ; `vignon` rebâti avec l'outil modifié : paquet identique. Pierre nord à la caméra du jeu : (33, 26, 24) → (158, 139, 118). Portes cochères à vantaux moulurés (`vantaux`), porte de garage devant le mur de fond, retours de devanture rues Greffulhe et de l'Arcade par des commerces posés au point. Test : `t602-rasant.test.mjs`, rouge sans `rasant`. Non lancés : suites de rendu, vitest entier. Détail : `docs/lieux/mathurins.md`.
