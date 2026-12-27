@@ -14,7 +14,9 @@ export const DT = 1 / 60;
 export const H = { t: 100, images: 75, prix: 0.1, cout: 0, reseau: 0.5, ips: 30, enVol: 0, frein: true, roule: true, demandes: [] };
 export const zone = nom => etatZones().find(z => z.nom === nom);
 /** Étapes du chantier de chaque paquet (le compte de ses `yield`, à peu près) : le prix de chacune fait durer le chantier `H.images` images. */
-const ETAPES = { royale: 2170, madeleine: 2190, tuileries: 5230, tronchet: 1510, haussmann: 1980, opera: 1910, havre: 2380, augustin: 1240, garnier: 2350 };
+const ETAPES = { royale: 2170, madeleine: 2190, tuileries: 5230, tronchet: 1510, haussmann: 1980, opera: 1910, havre: 2380, augustin: 1240, garnier: 2350,
+  // T690 : les lieux des Champs, non comptés ; 2 000 est le compte que leurs essais prenaient jusqu'ici
+  champs: 2000, rondpoint: 2000, elysees: 2000, georgev: 2000, etoile: 2000 };
 // T625 : un lieu sans compte donnait un prix NaN, donc un chantier sans fin : `garnier` n'ouvrait jamais et l'essai ne voyait pas qu'il tenait la seconde place
 const prix = () => { const z = etatZones().find(q => q.etat === 'chantier'); if (z && !ETAPES[z.nom]) throw new Error(`t550-conduite : pas de compte d'étapes pour ${z.nom}`); return z ? 4 * H.images / ETAPES[z.nom] : 0.1; };
 const souffler = async () => { for (let i = 0; i < 3; i++) await new Promise(r => setImmediate(r)); };

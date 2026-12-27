@@ -7957,3 +7957,13 @@ Détail : `docs/lieux/garnier.md`, « T626 ». Périmètre resserré par l'orche
 - **Sonde** `lieu.mjs --seul` ; `notables.json` (`LIGNES`) ; crédit dans `README.md`.
 - **Non fait** : B934 (banque rue Gluck, `repli-*` taillé dans `opera`), B935 (points 5 et 6 de la relecture). `PLAN.md` est à 8 octets de sa limite : les deux lignes de backlog sont dans le rapport, pas dans le fichier.
 - **Non lancé** : aucune suite de rendu (pas d'accord du propriétaire) ; seules deux sondes de vues (`lieu.mjs --vue`), avant et après.
+
+## T690 (Champs) — carte ouverte près du joueur, fusion de main, papiers (27 déc. 2026, branche `claude/dazzling-shannon-8m43oy`)
+
+- **Numéro en double** : main a aussi un T690 (place Vendôme, `t690-vendome.test.mjs`) et a pris B1005. Aucun identifiant de fond de tâches créé ici.
+- **Carte** : `carte-plan.ts`, `ouvrir` : le plan entier quand tous les noms tiennent, sinon de plus en plus près (pas de 8 %), centré sur le joueur, arrêté aux bords du plan. Le champ (dedans, hors des boutons) ne vaut que pour les noms dont le point est à l'écran ; les autres se posent aussi et s'atteignent en glissant. `surLieu` range les boîtes par cases de 64 m : sans cela l'ouverture prenait 244 à 376 ms en Node, ensuite 2 à 66 ms ; dans le jeu (rendu logiciel, avant la fusion) 10 à 51 ms.
+- **Essai** : ouverture essayée depuis chaque nom de lieu et l'Étoile sur 5 écrans ; sans le resserrement, 6 cas rouges.
+- **Regardé** (avant la fusion, 568 × 320 et 932 × 430, Concorde et Étoile) : le petit écran serre autour du joueur, le grand montrait tout le plan. Depuis les lieux de main, le grand écran serre aussi (essai seul, pas regardé).
+- **Fusion de main** (Opéra, Saint-Lazare, Vendôme) : places de noms de T688 (coins 5 à 8) puis de T693 (9 et 10) ; `brouillon.py` garde les deux ; `t550-conduite.mjs` compte 2 000 étapes pour les cinq lieux des Champs (17 cas rouges sans cela). Aucun paquet commun aux deux côtés.
+- **Niveau serveur** : voir `docs/lieux/champs-reste.md`.
+- **Non lancé** : suites de rendu, vitest entier, iPhone.
