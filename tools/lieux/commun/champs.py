@@ -80,6 +80,15 @@ def _au_pas(m, pas):
         if k in pas: m.a[k] = (np.round(np.asarray(v) * pas[k]) / pas[k]).tolist()
 
 
+SUD_RONDPOINT = -130.0
+
+
+def joindre(m, autre):
+    """Verse les triangles d'`autre` dans `m` (mêmes attributs)."""
+    n = m.n(); m.idx += [i + n for i in autre.idx]
+    for k in m.a: m.a[k] += autre.a[k]
+
+
 class Champs(B.Brouillon):
     def faire_aire(self):
         super().faire_aire(); self.aire.append(CB.boite())
@@ -246,7 +255,10 @@ class Champs(B.Brouillon):
         T684 : un cinquième, `-mur-dos`, les façades dos au soleil avec leur gain chaud (versées dans `-mur`, elles viraient au froid) ; la porte prend les promenades."""
         x, y, g, y0, y1 = self.porte_ouest(); nom = self.nom
         for e in mailles:
-            if e['nom'].startswith(tuple(nom + '-' + k for k in ('sol', 'bordures', 'peinture'))): e['m'] = trancher(e['m'], 'x', x)[1]
+            if e['nom'].startswith(tuple(nom + '-' + k for k in ('sol', 'bordures', 'peinture'))):
+                ouest, e['m'] = trancher(e['m'], 'x', x)
+                # T688 : au sud du cadre de `rondpoint` (y -130) personne d'autre ne dessine ce sol, vu dos au bord ouest (T423)
+                if e['nom'] == nom + '-sol': joindre(e['m'], trancher(ouest, 'y', SUD_RONDPOINT)[0])
         mailles[:] = [e for e in mailles if e['m'].tri() and e['nom'] not in self.SANS_NIVEAU]
         for c in copies:
             if c.get('niveaux'):

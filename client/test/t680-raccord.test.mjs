@@ -44,7 +44,10 @@ describe('T680 : des Champs-Élysées au Rond-Point', () => {
 
   it('les deux sols s’arrêtent à la porte, la vue lointaine de chacun commence où l’autre finit (témoin : les paquets d’avant, sol jusqu’à x -606 et -599)', async () => {
     const c = (await charger('champs')).paquet, r = (await charger('rondpoint')).paquet, AU_SOL = n => [`${n}-sol`, `${n}-bordures`, `${n}-peinture`];
-    expect(Math.min(...xs(c, ...AU_SOL('champs')))).toBeCloseTo(PORTE.x, 2); expect(Math.max(...xs(r, ...AU_SOL('rondpoint')))).toBeCloseTo(PORTE.x, 2);
+    // T688 : au sud du cadre de `rondpoint` (y -130) lui ne dessine rien : le sol des Champs y continue jusqu'à leur cadre (x -606), et nulle part ailleurs
+    const SUD = -130, auSol = c.mailles.filter(m => AU_SOL('champs').includes(m.nom)).flatMap(m => { const p = m.att.position.a; return Array.from({ length: p.length / 3 }, (_, i) => [p[i * 3], -p[i * 3 + 2]]); });
+    expect(Math.min(...auSol.filter(q => q[1] > SUD + 0.005).map(q => q[0]))).toBeCloseTo(PORTE.x, 2); expect(Math.max(...auSol.filter(q => q[0] < PORTE.x - 0.005).map(q => q[1]))).toBeCloseTo(SUD, 2);
+    expect(Math.min(...auSol.map(q => q[0]))).toBeCloseTo(-606, 2); expect(Math.max(...xs(r, ...AU_SOL('rondpoint')))).toBeCloseTo(PORTE.x, 2);
     expect(Math.max(...xs(c, 'loin-rondpoint-sol'))).toBeCloseTo(PORTE.x, 2); expect(Math.min(...xs(r, 'repli-sol'))).toBeCloseTo(PORTE.x, 2);
     // le théâtre Marigny (x -722 à -600) est dessiné par les Champs : il est dans leur image, sinon il disparaîtrait du Rond-Point avec eux (témoin : image prise à l'est de la porte seulement)
     expect(Math.min(...xs(c, 'champs-pierre'))).toBeLessThan(-700); expect(Math.min(...xs(r, 'repli-volumes'))).toBeLessThan(-660);
