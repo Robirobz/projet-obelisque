@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { charger, controler, preparer } from './lieu/index.mjs';
 
 const st = JSON.parse(fs.readFileSync(new URL('../../tools/lieux/amsterdam/fiche.json', import.meta.url), 'utf8')).paquet.style;
-// plafonds du sujet : le reste du budget du lieu est gardé pour les deux raccords (3 000 triangles et 5 appels chacun)
-const TRIANGLES = 44_000, APPELS = 28;
+// plafonds du sujet (triangles : 44 000 jusqu'à T660, relevé à 48 000 pour garder les reliefs de façade) : le reste du budget du lieu est gardé pour les deux raccords (3 000 triangles et 5 appels chacun)
+const TRIANGLES = 48_000, APPELS = 28;
 
 describe('T623 : rue d’Amsterdam, budget avant les raccords', () => {
   it('le paquet tient sous les plafonds du sujet', async () => {

@@ -95,6 +95,7 @@ BOUTIQUES.update({
     'am-leonce': B('tables', 'E', (30, 58, 50), 'am-leonce', store=(30, 58, 50)),
     'am-marquisam': B('grill', 'E', (60, 30, 24), 'marquis', dr='dr-burger'),
     'am-okiliam': B('enfant', 'E', (232, 232, 226), 'okili'),
+    'am-grignoter': B('tables', 'T', (120, 24, 40), 'am-grignoter'),
     'am-pecule': B('vide', 'T', (200, 30, 36), 'am-pecule', fond='f-toits'),
     'am-marche': B('bazar', 'E', (40, 110, 60), 'am-marche', store=(40, 110, 60)),
     'am-vapeurs': B('ecran', 'T', (26, 25, 27), 'am-vapeurs'),

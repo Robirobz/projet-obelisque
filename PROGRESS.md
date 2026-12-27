@@ -7590,3 +7590,7 @@ Paquet `clichy-v3`. Détail : `docs/lieux/clichy.md` (T621), `docs/details-clich
 ## Contrôle des noms interdits et paquets de lieux (27 déc.)
 
 `docs.mjs` a refusé `amsterdam-v5.txt` : le base64 brut, coupé à ses « + » et « / », donnait par hasard un mot interdit. Il décode maintenant chaque paquet de `client/public/zones/` et lit son JSON ; un paquet illisible arrête le contrôle. Témoins joués à la main : 18 paquets lus, un mot placé dans un paquet est vu, un paquet sain passe.
+
+## T660 : rue d'Amsterdam, rues de côté, commerces des immeubles modernes, bancs (paquet v6)
+- `brouillon.py` : `fonds` (maisons en travers au bout des fronts dessinés, mur à plat de 6 ou 7 niveaux, ombre portée), `relief_cote` (rangées coupées à ces boîtes, dessin des fronts, `perces` 0, dessin 0 écarté). `maisons.py` : le rez du genre `v` s'ouvre aux `vitrines`, même ordre de pièces quand il n'y en a pas (les autres lieux à genre `v` ne changent pas ; non rebâtis).
+- Mesuré : 43 682 → 46 709 triangles au pire, 27 appels, 1 470 784 → 1 520 628 octets, 20,4 → 20,5 Mio. Détail, essais écartés et ce qui reste : `docs/lieux/amsterdam.md`.
