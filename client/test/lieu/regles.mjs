@@ -40,9 +40,12 @@ const enPoints = (G, l, unite = ' cases') => l.slice(0, 5).map(([n, c]) => pt(G.
 const dansPolygone = (p, x, y) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < p[i][0] + (y - p[i][1]) * (p[j][0] - p[i][0]) / (p[j][1] - p[i][1])) c = !c; return c; };
 
 // ---------------------------------------------------------------- marche
+// T625 : ce que dessinent les vues `repli-*` d'un paquet, comptées par la règle des arrêts seulement (les vues `loin-*` le sont déjà, avec le reste)
+const REPLIS = new WeakMap();
+const replis = k => { if (!REPLIS.has(k.paquet)) REPLIS.set(k.paquet, dessiner(k.G, k.cat, k.paquet, k.monde, true)); return REPLIS.get(k.paquet); };
 function arrets(k) {
-  const { G, g, d, cat } = k, R = Math.ceil(1.2 / PAS), pres = new Uint8Array(G.n);
-  for (let c = 0; c < G.n; c++) if (d[c] & BAS) { const i = c % G.L, j = (c - i) / G.L;
+  const { G, g, d, cat } = k, r = cat.repli?.length ? replis(k) : null, R = Math.ceil(1.2 / PAS), pres = new Uint8Array(G.n);
+  for (let c = 0; c < G.n; c++) if ((d[c] | (r ? r[c] : 0)) & BAS) { const i = c % G.L, j = (c - i) / G.L;
     for (let b = Math.max(0, j - R); b <= Math.min(G.H - 1, j + R); b++) for (let a = Math.max(0, i - R); a <= Math.min(G.L - 1, i + R); a++) if (Math.hypot(a - i, b - j) * PAS <= 1.2) pres[b * G.L + a] = 1; }
   // à moins de 5 m de la porte, c'est la grille ou les lisses de la place
   const l = amas(G, c => g[c] !== 2 && !pres[c] && profondeur(cat, G.x(c), G.y(c)) > 5 && (g[c - 1] === 2 || g[c + 1] === 2 || g[c - G.L] === 2 || g[c + G.L] === 2));

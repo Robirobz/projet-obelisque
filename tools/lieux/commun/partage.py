@@ -11,6 +11,7 @@ from PIL import Image
 
 import atlas_magasins as AM
 import fiches as F
+import limite as LM
 import raccord as RA
 from brouillon import DONNEES, Brouillon
 from facades import RENVOI
@@ -45,7 +46,7 @@ def vues(porte, x, sens):
 def entiere(entier):
     """La fiche de la rue entière : celle du parent, plus ce que l'enfant dit de son bout (T569 : `volumes`, `commerces_est`), pour que chacun garde ses listes."""
     f = copy.deepcopy(F.fiches()[entier]); st = f['paquet']['style']; e = F.fiches()[st['partage']['enfant']]['paquet']['style']
-    for k in ('volumes', 'commerces_est'):
+    for k in ('volumes', 'commerces_est', 'aire', 'sans_fermeture'):                # T625 : et le bras d'aire qui mène à la porte de son propre enfant
         if k in e: st[k] = [*st.get(k, []), *e[k]]
     return f
 
@@ -91,6 +92,12 @@ def construire(nom, fiche):
     for e in tout:
         e['plans'] = 1; v = np.asarray(e['m'].a['position']); e['m'].a['position'] = (np.round(v * 1024) / 1024).tolist()
     d = (A[:, 1] - Y) * (1 if ici else -1); copies = [dict(c, poses=poses[d > -PRES].reshape(-1).tolist()) if c['nom'] == 'platanes' else c for c in copies]
+    L = F.fiches()[nom]['paquet']['style'].get('limite') if ici else None
+    if L:                                                                         # T625 : la porte de l'enfant de ce bout, sa barrière, et ce qui est chez lui rangé dans `loin-<enfant>-*`
+        g = F.fiches()[L['enfant']]['catalogue']; P = ReliefRenvoi(B.O, (1, 1, 1), RENVOI, 0.4)
+        RA.barriere(Repere(P, g['x'] + g['nx'] * 0.45, g['y'] + g['ny'] * 0.45, math.atan2(g['ny'], g['nx']) - math.pi / 2), *L['barriere'], 0.0); tout.append(dict(nom='porte-' + L['enfant'], mat='vcFlat', m=P, plans=1))
+        tout = LM.partager(L, tout, copies, solides, lambda: ReliefRenvoi(B.O, (1, 1, 1), RENVOI, 0.4), troncs=poses)
+        for e in tout: e['plans'] = 1
     ff = os.path.join(F.LIEUX, nom, 'fiche.json'); j = json.load(open(ff, encoding='utf-8')); j['catalogue']['aire'] = aire; open(ff, 'w', encoding='utf-8').write(json.dumps(j, ensure_ascii=False, indent=2) + '\n')
     return {'aire': aire, 'solides': solides, 'trottoirs': trottoirs}, vie, tout + [e for e in mailles if e.get('modele') and not e['nom'].startswith('du-voisin-')], textures, mats, {**comptes, 'solides': len(solides), 'arbres': int((d > 0).sum())}, copies
 

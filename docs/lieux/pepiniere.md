@@ -2,7 +2,7 @@
 
 ## T585 (27 déc. 2026) : relevé et brouillon
 
-Relevé : `docs/details-pepiniere.md`. Fiche : `tools/lieux/pepiniere/` (constructeur `croisee`, `proto` 9, voitures admises, `parent` `augustin`, `horsJeu`).
+Relevé : `docs/details-pepiniere.md`. Fiche : `tools/lieux/pepiniere/` (constructeur `croisee`, `proto` 10, voitures admises, `parent` `augustin`, `horsJeu`).
 
 **Contrôle** (`node test/lieu.mjs pepiniere`) : paquet 1 103 508 octets (53 %), 822 512 téléchargés (51 %), 35 192 triangles au pire (59 %), 22 appels, 16,3 Mio de textures. Une exception (`exceptions.mjs`) : voitures garées absentes des trois premiers cinquièmes, la Pépinière étant à couloirs de bus.
 

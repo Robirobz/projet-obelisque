@@ -1,19 +1,19 @@
 // Fichier généré par `python3 tools/lieux/lieu.py` depuis tools/lieux/pepiniere/fiche.json : ne pas modifier à la main.
 import type { ZoneCat } from '../zones';
 
-export const lieu: { rang: number; zone: ZoneCat } = { rang: 17, zone: {
+export const lieu: { rang: number; zone: ZoneCat } = { rang: 19, zone: {
   nom: "pepiniere",
   version: 7,
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
-  proto: 9,
+  proto: 10,
   x: -508.1,
   y: 920.3,
   nx: 0.8377,
   ny: 0.5461,
   aire: [[-477.358, 942.203, 42.7, 9.6, 34.7], [-397.141, 993.66, 55.5, 9.8, 31.4], [-328.285, 1035.443, 27.0, 9.6, 31.7], [-293.702, 1056.555, 16.5, 9.0, 33.1], [-267.714, 1075.287, 18.5, 10.5, 33.1], [-187.553, 1045.893, 83.0, 9.5, -21.3], [-109.092, 1005.005, 8.5, 15.0, 33.1], [-207.29, 1017.389, 5.0, 39.0, 29.1]],
-  carte: {"noms": [["Rue de la Pépinière", -415, 981], ["Rue de Rome", -190, 1048], ["Rue de l'Arcade", -217, 1027]]},
+  carte: {"noms": [["Rue de la Pépinière", -358, 1025], ["Rue de Rome", -127, 1024]]},
   remplace: [],
   voile: [{"recul": 120, "noms": ["t163-peinture", "t244-traces", "ombres-mobilier", "bordure", "eau-bassin", "t111-quai", "t38-seine"]}, {"recul": 200, "noms": ["t64-mosaique", "t64-cabines", "t64-porte", "noel-porte-cabine", "d5-balpierre", "d5-balustres", "d5-drapeaux", "ouv-lisses", "moto-bequille"]}],
   ecran: {"haut": 17, "baies": [[2.2, 5.0], [24, 5.0]]},

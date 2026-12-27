@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 16,
+  "version": 17,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -1516,10 +1516,18 @@
    [
     "havre-murs-a",
     "havre-murs-b"
+   ],
+   [
+    "havre-murs-dos-a",
+    "havre-murs-dos-b"
+   ],
+   [
+    "havre-boutiques-relief",
+    "havre-volumes2"
    ]
   ]
  },
- "sha256": "83971aab4595aacc1c25ae55729164bb61912adea91c165b75f8c8b5a5d5050e",
+ "sha256": "21097210467515971a3f53d2eaef405d27e5e8a2043bde1a0be12523b51a9478",
  "annexes": {
   "havre-pepiniere-v3.txt": "ecc67ea6b8c3efab37a82c2e4e3bcc21268da234e2c403de84546175c0e58a68"
  }

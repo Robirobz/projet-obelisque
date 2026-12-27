@@ -128,6 +128,20 @@ Vue entière à la pose de la photo, (-297,0 ; 1134,7) cap -62,3 : 63 appels et 
 
 **Limites.** 194 triangles et 111 Ko libres : le prochain ajout doit en ôter. Dos au verre, la caméra passe dans la bulle : léger voile et arcs devant l'image. Combles à lucarnes rondes et balcons de la photo non faits (B909). Temps d'image non mesuré (deux couches de verre et le dallage couvrent beaucoup d'écran), rien sur iPhone, jamais de nuit.
 
+## Raccord avec `lazare` (intérieurs de la gare, 27 déc.)
+
+Paquet v14, dérivé directement de `havre-v13.txt` via `tools/lieux/commun/raccord_lazare.py` (relevé brut OSM `tools/map/data/havre.json` non disponible hors ligne ; toutes les autres mailles et textures, dont `facade` et `facade-m`, restent identiques à l'octet pour `t402-raccord.test.mjs`).
+
+- **Vitrages déplacés** : les 21 triangles de porte des travées 6, 7 et 8 (`d = -0,75`) et le panneau de reflet d'immeuble (`d = 17,50`, 2 triangles) sortent de `havre-verre` vers `loin-lazare-verre`, masqué par `lazare` dès son ouverture. Porte fermée, la cour de Rome garde exactement le même aspect qu'en v13.
+- **Barrière** : `porte-lazare` (3 barrières rouges et blanches de `3,5 m`, 156 triangles, `vcFlat`) posée au seuil des trois embrasures (`y_local = 0,08` dans le repère de `lazare`).
+
+| | Octets | Triangles au pire | Appels | Mio de textures |
+|---|---|---|---|---|
+| v13 | 1 985 824 | 59 806 | 38 | 21,2 |
+| v14 | 2 003 524 | 59 962 | 40 | 21,2 |
+
+**Limites.** `havre` v14 atteint le plafond d'appels de dessin (40/40) et laisse 38 triangles libres : tout ajout futur devra libérer de la place.
+
 ## T606, la porte de la cour de Rome vers `pepiniere` (27 déc.)
 
 Paquet v14 et annexe `havre-pepiniere-v1`. Le lien est déclaré par `pepiniere` (`pepiniere.md`, « T606 »), qui reste `horsJeu` : tant qu'il l'est, rien n'est téléchargé et le bout fermé d'aujourd'hui (barrières, deux autocars, façades à l'estime) se dessine comme avant.
@@ -153,3 +167,11 @@ Paquet v16 et annexe `havre-pepiniere-v3`, découpés du paquet v13 entier (aucu
 - **La face ouest de la pointe (29,6 m) et son comble restent à ce paquet, porte fermée comme ouverte** : la découpe en cachait la moitié sud à l'ouverture, où `pepiniere` dessinait la sienne (relief et lucarnes : le comble changeait au milieu de la face). `annexes[pepiniere].oter` : le sixième contour (tout ce qui est au sud du bord nord de la rue de Rome) est remplacé par trois, qui laissent la maison : à l'ouest de 1,2 m devant la face, à l'est de 8,6 m derrière, et entre les deux au sud d'une ligne 25 cm après son pignon sud. `pepiniere` ôte sa moitié et dessine l'angle sud en pan coupé (`pepiniere.md`, « T675 »).
 - **Mesuré** (`node test/lieu.mjs havre`) : OK ; 59 760 triangles au pire sur 60 000 (59 735 en v15), 40 appels sur 40, 1 986 264 octets ; bout fermé 2 717 triangles ; annexe 98 536 octets (99 708), 0,54 Mio, 2 421 triangles.
 - **Limites** : 240 triangles de libres, aucun appel. Porte fermée et `pepiniere` à portée, vu de la cour de Rome : l'angle sud de la pointe (le pan de `pepiniere`) manque à la vue lointaine et un triangle flotte à sa droite ; cause et piste dans `pepiniere.md`, « T675 ».
+
+## T684, fusion de `main` : paquet v17 (27 déc.)
+
+`main` (v14, raccord `lazare`) et les rues de liaison (v14 à v16, porte vers `pepiniere`) partaient tous deux du v13. **v17 = le v14 de `main`, redécoupé par les annexes** (`lieu.py havre --annexes`) : les deux raccords sont là. Deux fontes de plus (`murs-dos-a` dans `-b`, `boutiques-relief` dans `volumes2`) rendent les deux appels que `lazare` a pris ; `annexe.py` perdait la première fonte quand un maillage en recevait deux (corrigé). La section « Raccord avec `lazare` » ci-dessous donne les chiffres du v14.
+
+- **Mesuré** (`check --lieu havre`, puis `lieu.mjs havre`) : OK ; 1 984 360 octets (95 %), 40 appels sur 40, 59 916 triangles sur 60 000 (84 de libres), 21,2 Mio ; annexe `havre-pepiniere-v3` inchangée (98 536 octets).
+- **Limites** : plus un appel ni, à 84 près, un triangle de libre. Pas regardé en image ni sur iPhone. `raccord_lazare.py` lit un v13 qui n'est plus au dépôt : trace seulement.
+

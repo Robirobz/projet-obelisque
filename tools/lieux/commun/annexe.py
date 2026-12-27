@@ -158,6 +158,7 @@ def decouper(nom, fiche, F, chemin):
         if a['mat'] != b['mat'] or sorted(a['att']) != sorted(b['att']) or any(a.get(k) != b.get(k) for k in ('ombre', 'ordre', 'portee', 'modele')): raise SystemExit('%s : %s et %s ne se fondent pas' % (nom, de, vers))
         lus = []
         for m in (b, a):
+            if m['nom'] in neufs: lus.append(neufs[m['nom']]); continue          # T684 : déjà reçu une fonte, ne pas la perdre
             pl = bool(m.get('plans')); size = 4 if m['u32'] else 2
             lus.append(({k: tableau(binaire, o, n, '<f4', 4 * c if pl else 0).reshape(-1, c) for k, (o, n, c) in m['att'].items()}, tableau(binaire, *m['idx'], '<u%d' % size, size if pl else 0).astype(int).reshape(-1, 3)))
         n0 = len(lus[0][0]['position']); neufs[vers] = ({k: np.concatenate([lus[0][0][k], lus[1][0][k]]) for k in b['att']}, np.concatenate([lus[0][1], lus[1][1] + n0])); doc['mailles'].remove(a)
