@@ -7526,3 +7526,7 @@ Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici,
 - **Détail à portée** : seules les copies (`inst`) sortent du compte au pire endroit ; la `portee` d'un maillage est comptée quand même par `lieu.mjs`.
 - **Ton cuit face par face** : l'ombre de la gare découpait le cercle clair en morceaux bleus et beiges ; il a un ton fixe.
 - **Rebâtir** : le relevé demande api.openstreetmap.org et opendata.paris.fr ; un environnement à réseau limité doit les autoriser.
+
+## T627 : étude de la rue de Maubeuge (27 déc., builder-gameplay, branche `claude/charming-gauss-d1gxvh`)
+
+Résultat dans `docs/lieux/maubeuge.md`. Aucun code de jeu. Méthode : 23 tuiles de 0,0028° (api.openstreetmap.org, 27 Mo, hors dépôt), repère de `tools/map/concorde.json` ; chemins par plus court trajet sur les rues nommées ; largeurs par un rayon perpendiculaire tous les 5 ou 10 m vers les contours de bâtiments ; coupes cherchées à un changement d'immeuble des deux côtés. Scripts jetables, hors dépôt.

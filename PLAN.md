@@ -29,7 +29,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 |---|---|---|---|---|
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
 | T581 | (owner, 27 Dec, his photo) `havre`: glass bubble, pit, granite slabs of the cour de Rome | review | builder-visual | `havre.md`, T581; frame time not measured |
-| T627 | **Rue de Maubeuge, whole street** (owner, 27 Dec): 1.5 km, 1.8 to 3.3 km from the obelisk, so chained places: link from `opera` (about 600 m), then `maubeuge1` to (1000, 2108), `maubeuge2` to (1320, 2490), `maubeuge3` to (1366, 2956). First: engine limits at 3.3 km, route of the link | doing | builder-gameplay | Branch `claude/charming-gauss-d1gxvh`; then one question to the owner |
+| T627 | **Rue de Maubeuge, whole street** (owner, 27 Dec): study done, `docs/lieux/maubeuge.md`. Holds at 3.3 km but the server clamp at 2,000 (B913). Link: La Fayette then Le Peletier; 6 places `fayette`, `peletier`, `maubeuge1`-`4`. Not seen in game or on iPhone | review | builder-gameplay | Branch `claude/charming-gauss-d1gxvh`; then one question to the owner |
 | T628 | Survey `maubeuge1` and `maubeuge2`: details, notables, shops | doing | builder | T627 |
 | T629 | Survey `maubeuge3` and the link: details, notables, shops | doing | builder | T627 |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
@@ -292,3 +292,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B908 | (T575) Sit on the six `Salon` seats | todo |
 | B901 | (T570) `caches.py` for other full packs (`champs` done) | todo |
 | B898 | (T569) `brouillon.py`: shop on a wall under 7 m opens a hole (`vides` stale), fixed for `commerces_est` only | todo |
+| B913 | T627: `server/index.ts` clamps positions at 2,000 m (`LOIN`); raise to 3,500 with `ZONES_PROTO` 9 and redeploy before `maubeuge2` opens | todo |
+| B914 | T627: no way to jump to a far place; ask the owner whether a menu "go to" is wanted (2.2 km from `opera`'s gate to the end of rue de Maubeuge) | todo |
