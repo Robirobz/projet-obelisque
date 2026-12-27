@@ -1,13 +1,13 @@
 // Fichier généré par `python3 tools/lieux/lieu.py` depuis tools/lieux/malesherbes/fiche.json : ne pas modifier à la main.
 import type { ZoneCat } from '../zones';
 
-export const lieu: { rang: number; zone: ZoneCat } = { rang: 19, zone: {
+export const lieu: { rang: number; zone: ZoneCat } = { rang: 24, zone: {
   nom: "malesherbes",
   version: 9,
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
-  proto: 11,
+  proto: 12,
   x: -446.82,
   y: 826.74,
   nx: 0.774172,

@@ -274,7 +274,7 @@ class Facades:
             comble(sa, sb, h, h + self.comble[1], self.comble[0], coupes[0] if sa == 0 else 0, coupes[1] if sb == L else 0, d != 1, 0.0, nd * A.TRAVEE if d != 1 else sb - sa)
             if relief: souches(sa, sb, h + self.comble[1], self.comble[0], max(6.0, (sb - sa) / (2 if relief > self.souches_une else 1)), 0.6)
 
-    def fonds(self, sol, uv, x0, y0, x1, y1, nx, ny, rec=FOND_MUR[0]):
+    def fonds(self, sol, uv, x0, y0, x1, y1, nx, ny, rec=FOND_MUR[0], haut=FOND_MUR[1]):
         """T284 : mur de fond derrière une façade. Quand le décor se trame entre la caméra et le joueur adossé à une devanture
         (decor/devant.ts), on voyait par les trous le vide clair derrière le mur. Ce fond est dans le maillage du sol, dont le
         matériau ne se trame jamais (zones.ts) ; il lit un texel du sol (`uv`), sort sombre dans le jeu (constaté sur capture, cause non cherchée) et ne se voit que de la rue (une seule face)."""
@@ -282,7 +282,7 @@ class Facades:
         if L < 3: return
         ux, uy = (x1 - x0) / L, (y1 - y0) / L; a = (x0 + ux * 0.6 - nx * rec, y0 + uy * 0.6 - ny * rec); b = (x1 - ux * 0.6 - nx * rec, y1 - uy * 0.6 - ny * rec)
         if uy * nx - ux * ny < 0: a, b = b, a
-        sol.face([(a[0], a[1], 0.0), (b[0], b[1], 0.0), (b[0], b[1], FOND_MUR[1]), (a[0], a[1], FOND_MUR[1])], (0, 0, 1), uv=[uv] * 4)
+        sol.face([(a[0], a[1], 0.0), (b[0], b[1], 0.0), (b[0], b[1], haut), (a[0], a[1], haut)], (0, 0, 1), uv=[uv] * 4)
 
     def mailles(self, nom):
         return [dict(nom=nom + k, mat=m, m=q) for k, m, q in (('-murs', 'z-mur', self.soleil), ('-murs-dos', 'z-mur-dos', self.dos), ('-murs-ombre', 'z-mur-ombre', self.ombre), ('-murs-b', 'z-mur-b', self.soleil_b),

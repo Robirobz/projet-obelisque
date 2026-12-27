@@ -70,3 +70,12 @@ def enrobe_grenu_ici(Fe, enr, teinte=ENROBE, chaude=ENROBE_Z, force=(0.32, 0.09)
     rs = np.random.RandomState(282); eh, ew = Fe.x.shape
     plaques = np.asarray(Image.fromarray((rs.rand(eh // 20 + 2, ew // 20 + 2) * 255).astype(np.uint8)).resize((ew, eh), Image.BICUBIC), float) / 255 - 0.5
     Fe.rgb[enr] = np.clip(Fe.rgb * (np.array(chaude, float) / np.array(teinte, float)) * (1 + force[0] * plaques + force[1] * rs.normal(size=(eh, ew)))[..., None], 0, 255)[enr]
+
+
+def dalles_grises(Fe, p, lire, ch, opt):
+    """T682, `style.dalles_grises` {ton, bandes} : trottoirs de granit gris clair au lieu de la dalle beige, à bandes plus sombres qui suivent
+    la bordure. `bandes` : [[de, à (mètres de la chaussée), clarté]]. Par la couleur de la feuille du sol seule : ni maillage ni appel de plus.
+    `lire` porte un masque du plan sur la feuille ; `ch` : la chaussée sur la feuille."""
+    ton = np.asarray(opt['ton'], float); Fe.rgb[~ch] = ton
+    for d0, d1, k in opt.get('bandes', []):
+        Fe.rgb[lire(p.elargir(p.chaussee, d1)) & ~lire(p.elargir(p.chaussee, d0)) & ~ch] = ton * k

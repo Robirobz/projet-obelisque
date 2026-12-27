@@ -8,6 +8,7 @@ import numpy as np
 
 import facade_relief as FR
 import facades as FC
+import hotel_paiva as HP
 import zones_royale_facades as A
 from zones_outils import DOS, VERS_SOLEIL, Maille, ReliefRenvoi, trancher
 
@@ -30,8 +31,24 @@ def bande_maisons(T):
     FR.pieces(T, L_CROISEE, (Z_CROISEE, Z_GARDE), L_VITRINE, Z_VITRINE, Z_REFEND, H_REFEND)
 
 
+def fonds_coupes(m, retraits):
+    """T682 : le mur de fond d'une rangée `m` (x0, y0, x1, y1, …, `Facades.fonds`), coupé là où un front n'a qu'un corps bas sur l'alignement
+    (genre 'p', `Maisons.retraits`) : [(x0, y0, x1, y1, hauteur)]. Sans retrait sur la rangée : le mur d'un seul tenant, à sa hauteur ordinaire."""
+    x0, y0, x1, y1 = m[:4]; L = math.hypot(x1 - x0, y1 - y0); H = FC.FOND_MUR[1]; S = []
+    if L < 3: return [(x0, y0, x1, y1, H)]
+    u = ((x1 - x0) / L, (y1 - y0) / L); pt = lambda t: (x0 + u[0] * t, y0 + u[1] * t)
+    for a, b, h in retraits:
+        sa, sb = sorted((q[0] - x0) * u[0] + (q[1] - y0) * u[1] for q in (a, b))
+        if all(abs((q[0] - x0) * u[1] - (q[1] - y0) * u[0]) < 1.0 for q in (a, b)) and sb > 0 and sa < L: S.append((max(0.0, sa), min(L, sb), min(H, h - 0.1)))
+    if not S: return [(x0, y0, x1, y1, H)]
+    R = []; s = 0.0
+    for sa, sb, h in sorted(S): R += [(s, sa, H), (sa, sb, h)]; s = sb
+    # `fonds` rogne 0,6 m à chaque bout : les coupes intérieures sont rallongées d'autant, pour que les morceaux se touchent
+    return [(*pt(a - 0.6 * (a > 0)), *pt(b + 0.6 * (b < L)), h) for a, b, h in R + [(s, L, H)] if b - a > 0.01]
+
+
 class Maisons(FC.Facades):
-    def __init__(self, *a, **k): super().__init__(*a, **k); self.fronts = 0; self.perces = 2; self.second_ton = self.souche_fine = False; self.balcons = ((1, 4),); self.civils = set(); self.vitrines, self.vides, self.coin = [], [], False
+    def __init__(self, *a, **k): super().__init__(*a, **k); self.fronts = 0; self.perces = 2; self.second_ton = self.souche_fine = False; self.balcons = ((1, 4),); self.civils = set(); self.vitrines, self.vides, self.coin = [], [], False; self.rdc_haut = None; self.hotel = False      # T616 : entablement du rez-de-chaussée (m) quel que soit le genre, `style.rdc`
 
     def mats(self):
         # le second ton reste au catalogue des matières : le repli d'un lieu voisin (raccord.py) le lit
@@ -42,7 +59,8 @@ class Maisons(FC.Facades):
         return T.rendre()
 
     def pieces(self, T):
-        """Pièces de plus d'un lieu, peintes sur les tons qu'il n'emploie pas (facade_gare.py) ; aucune ici."""
+        """Pièces de plus d'un lieu, peintes sur les tons qu'il n'emploie pas (facade_gare.py) ; T628 : celles d'un hôtel particulier, s'il y en a un (genre 'p')."""
+        if self.hotel: HP.peindre(T)
 
     def mailles(self, nom, coupe=None):
         """Les maillages, taillés en deux au plan y = `coupe` : la moitié derrière la caméra n'est pas dessinée."""
@@ -135,6 +153,11 @@ class Maisons(FC.Facades):
         avant = -1; dessins = []; tenus = P.o, F.o; hauts = []
         if fixe: P.o = F.o = None
         for im, (sa, sb, h, ne, genre, ton) in enumerate(maisons):
+            # T628, genre 'p' : hôtel particulier dont la façade entière est une pièce de l'atlas (hotel_paiva.py)
+            if genre == 'p':
+                # T682 : l'étage est en retrait ; le mur de fond de la rangée s'arrête ici au corps bas (`fonds_coupes`)
+                self.retraits = getattr(self, 'retraits', []) + [(p(sa, 0, 0)[:2], p(sb, 0, 0)[:2], HP.H_RDC * h / HP.H_REF)]
+                self.hotel = True; dessins.append(0); hauts.append((sa, sb, HP.H_RDC)); HP.monter(face, P, p, N, G, D, sa, sb, h, toit); continue
             r = np.random.RandomState(graine * 101 + im * 17 + 5); l = sb - sa; ordre = {'h': (0, 2, 1), 'a': (0, 1, 2), 'l': (1, 0, 2), 'r': (2, 0, 1), 't': (2, 0, 1), 'c': (0, 2, 1), 'm': (0, 2, 1)}[genre]; d = int(ton) if fixe else next(q for q in ordre if q != avant); avant = d; dessins.append(d)
             ux, nb, bay = A.DESSINS[d]; n = max(1, round(l / bay)); w = l / n; ech = w / bay; wf, fen = FR.FEN[d]; demi = wf * ech; arcs = genre in 'at' or (genre != 'c' and fixe and d == 0 and (im + graine) % 3 == 0); pi, pc = FR.TONS[d], tuple(min(255, v + 9) for v in FR.TONS[d])
             U = lambda s, g: ux + (s - sa) / ech - g * nb * bay; groupes = [(g, sa + g * nb * w, min(sb, sa + (g + 1) * nb * w)) for g in range((n + nb - 1) // nb)]
@@ -143,7 +166,7 @@ class Maisons(FC.Facades):
                 for g, a, b in groupes: pan(a, b, z0, z1, U(a, g) + 0.005, U(b, g) - 0.005, va, vb)
             # l'étage de l'atlas que lit chaque étage : le noble en deuxième, l'attique en dernier, un étage courant répété s'il en faut sept
             lus = {1: [1], 2: [0, 5], 3: [0, 1, 5], 4: [0, 1, 2, 5], 5: [0, 1, 2, 4, 5], 6: [0, 1, 2, 3, 4, 5], 7: [0, 1, 2, 3, 3, 4, 5]}[max(1, min(7, ne))]; ne = len(lus)
-            rdc = 6.1 if genre == 'm' else 4.3 if fixe else {'t': 5.0, 'r': 4.4, 'h': 4.3, 'l': 4.0, 'a': 5.0}[genre] + 0.3 * r.rand(); haut_ = h - 0.95 - rdc; bas = 0 if genre == 'm' else min(self.perces, ne); q = min(1.16, 1.0 + 0.05 * bas) if ne > 3 else 1.0; e = haut_ / (bas * q + ne - bas) if ne > bas else haut_ / bas
+            rdc = 6.1 if genre == 'm' else 4.3 if fixe else (self.rdc_haut or {'t': 5.0, 'r': 4.4, 'h': 4.3, 'l': 4.0, 'a': 5.0}[genre]) + 0.3 * r.rand(); haut_ = h - 0.95 - rdc; bas = 0 if genre == 'm' else min(self.perces, ne); q = min(1.16, 1.0 + 0.05 * bas) if ne > 3 else 1.0; e = haut_ / (bas * q + ne - bas) if ne > bas else haut_ / bas
             Z = [rdc]; [Z.append(Z[-1] + e * (q if k < bas and ne > bas else 1.0)) for k in range(ne)]; porte = r.randint(n); toile = FC.TOILES[r.randint(len(FC.TOILES))] if r.rand() < 0.6 else None; bois = r.randint(6)
             # --- rez-de-chaussée : refends, devantures ou arcades, entablement
             haut = rdc - 0.72

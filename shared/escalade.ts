@@ -26,9 +26,8 @@
 // Pendant un geste et debout là-haut, p.lock > 0 : ni coup donné, ni câlin ou plaquage reçu. Un coup reçu près du sol, une
 // voiture, une prise au sol, un ballon ou un câlin interrompt : le corps sort de tout obstacle et retombe (p.z).
 import * as det from './maths';
-import { dansAire } from './zones';
+import { BORNE_M, dansAire } from './zones';
 // T190 : un geste relayé peut venir d'une zone ; le serveur vérifie qu'il est à 5 m du joueur
-const PORTEE_XY = 1200;
 import { avancer, stepWalker, WALKER_R, type WalkerConfig, type WalkerState } from './walker';
 import { estPente } from './pentes';
 import { PARKED, PARKED_R, PK, halfX, halfY, propNearest, pushFromProps, staticGap, staticZ, revSolides, STATICS, STATICS_UP, type Prop, type SolidShape, type StaticShape } from './world';
@@ -800,7 +799,7 @@ export function lireGrimpe(g: Grimpe, m: Record<string, unknown>): boolean {
   const n = (v: unknown, a: number, b: number) => (typeof v === 'number' && v >= a && v <= b ? v : NaN);
   const mv = n(m.mv, AUCUN, DESCENDRE);
   if (mv === AUCUN) { g.mv = AUCUN; g.t = 0; return true; }
-  const d = n(m.d, 0.1, 2), h = n(m.h, 0, H_PIEDS_MAX), z = n(m.z, 0, H_PIEDS_MAX), x = n(m.x, -PORTEE_XY, PORTEE_XY), y = n(m.y, -PORTEE_XY, PORTEE_XY), dx = n(m.dx, -1.01, 1.01), dy = n(m.dy, -1.01, 1.01);
+  const d = n(m.d, 0.1, 2), h = n(m.h, 0, H_PIEDS_MAX), z = n(m.z, 0, H_PIEDS_MAX), x = n(m.x, -BORNE_M, BORNE_M), y = n(m.y, -BORNE_M, BORNE_M), dx = n(m.dx, -1.01, 1.01), dy = n(m.dy, -1.01, 1.01);
   if (!Number.isInteger(mv) || Number.isNaN(d + h + z + x + y + dx + dy)) return false;
   g.mv = mv; g.t = 0; g.dur = d; g.h = h; g.z1 = z; g.ex = x; g.ey = y; g.dx = dx; g.dy = dy;
   // pour la pose (T56c) : le départ se déduit de l'arrivée ; la longueur du chemin ne voyage pas, valeur courante

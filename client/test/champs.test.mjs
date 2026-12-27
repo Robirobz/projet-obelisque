@@ -143,3 +143,19 @@ describe('T572 : porche ouvert, pont en vue, bosquets ronds', () => {
     for (const [x, y, ca, sa] of seuls) expect([x, y, pans(/^champs-feuillage/, (a, b) => Math.hypot(a - x, b - y) < 0.5).some(f => Math.abs(f[3] * ca + f[4] * sa) > 0.97)]).toEqual([x, y, true]);
   });
 });
+
+describe('T687 : le tour du Grand Palais est fermé, vu aussi du Rond-Point', () => {
+  // pans de l'emprise relevée que personne ne dessinait (bout nord-ouest de l'aile, retour, mur ouest, palais d'Antin) : p vers q, le dehors à gauche
+  const PANS = [[-667.6, -114.4, -648.2, -99.7], [-674.6, -135.9, -678.7, -125.3], [-656.9, -175.3, -672.5, -135.1], [-682.0, -185.1, -656.9, -175.3], [-668.1, -291.4, -715.1, -198.1], [-715.1, -198.1, -689.9, -188.2]];
+  it('chaque pan a son mur de pierre, tourné vers le dehors, du soubassement à la corniche', () => {
+    for (const [px, py, qx, qy] of PANS) {
+      const L = Math.hypot(qx - px, qy - py), ux = (qx - px) / L, uy = (qy - py) / L, nx = -uy, ny = ux;
+      const mur = pans(/^champs-pierre/, (x, y) => { const s = (x - px) * ux + (y - py) * uy; return s > 0 && s < L && Math.abs((x - px) * nx + (y - py) * ny) < 0.3; }).filter(f => f[3] * nx + f[4] * ny > 0.95);
+      // soubassement (sous 2,3 m), mur nu (jusqu'à 17,6 m), deux triangles chacun au moins
+      expect([px, mur.filter(f => f[5] < 2.4).length >= 2, mur.filter(f => f[2] > 2.4 && f[5] > 17.5 && f[5] < 17.7).length >= 2]).toEqual([px, true, true]);
+    }
+  });
+  it('aucun solide de plus : ceux du tour étaient déjà là, un par pan', () => {
+    for (const [px, py, qx, qy] of PANS) expect([px, k.monde.statics.filter(s => s.tag === 'zone-palais' && Math.hypot(s.x - (px + qx) / 2, s.y - (py + qy) / 2) < 1).length]).toEqual([px, 1]);
+  });
+});
