@@ -9,12 +9,15 @@ import json, math, os
 
 import brouillon as B
 import colonne_vendome as CV
+import copies as CO
 import croisee as CR
 import facade_gare as FG
 import facades as FC
 import gare as GA
 import numpy as np
+import mobilier_rue as MR
 import vendome_decor as VD
+import vendome_mobilier as VM
 import vendome_vitrines as VV
 from repere import Repere, RepereLieu, dedans
 
@@ -28,7 +31,8 @@ CLAIR_V, PIERRE_V = (236, 220, 186), (226, 208, 172)                            
 FER_NOIR, TRICOLORE, MARQUISE, LISERE, TAPIS, BUIS = (46, 42, 40), ((38, 66, 150), (240, 240, 236), (196, 44, 48)), (34, 30, 32), (226, 220, 204), (128, 26, 34), (50, 84, 46)      # T660 (Vendôme) : entrées de la Chancellerie et de l'hôtel
 TRAVEES = {'L': (11, 5, 11), 'C': (1, 3, 1), 'D': (9, 0, 0)}                       # grand côté, pan coupé, demi petit côté : aile, avant-corps, aile
 SAILLIE = {'L': (0.8, 0.5), 'C': (0.0, 0.5), 'D': (0.0, 0.0)}                     # avant-corps, puis ses trois travées sous fronton
-ARDOISE, GRANIT, TRAPPE, VITRE = (86, 82, 84), (150, 144, 136), (58, 56, 54), (66, 63, 62)
+ARDOISE, GRANIT, TRAPPE, VITRE = (128, 134, 150), (150, 144, 136), (58, 56, 54), (66, 63, 62)      # T691 : ardoise gris-bleu ; (86, 82, 84) se lisait noire
+VITRE_TOIT = (52, 56, 66)                                                            # T691 : vitres des lucarnes, en relief
 
 
 def construire(nom, fiche):
@@ -174,7 +178,7 @@ class Ordre:
         face du mur, qui lit un coin uni de la pièce peinte (pas le ton des murs : aucun mur uni au-dessus de la frise, t658) : le triangle uni posé là jusqu'en v5 ne se voyait pas, on lisait une bande noire et le ciel sous la pièce peinte."""
         R, D, m, z = self.R, self.D, (x0 + x1) / 2, Z_EGOUT; h = (x1 - x0) * 0.21; a, b, f = x0 - 0.5, x1 + 0.5, d - 0.4; u, zt, l, ht = VD.TYMPAN; e, g = 0.4, f - 0.45
         U = lambda s, zz: (u + 0.05 + (s - a - 1.6) * (l - 0.1) / (b - a - 3.2), zt + 0.05 + (zz - z - 0.3) * (ht - 0.1) / (h - 0.9))
-        D.face([(a, z), (b, z), (m, z + h)], [(u + 0.2, zt + 1.9), (u + 0.9, zt + 1.9), (u + 0.55, zt + 2.3)], f); D.face([(a + 1.6, z + 0.3), (b - 1.6, z + 0.3), (m, z + h - 0.6)], [U(a + 1.6, z + 0.3), U(b - 1.6, z + 0.3), U(m, z + h - 0.6)], f - 0.02)
+        D.face([(a, z), (b, z), (m, z + h)], [(u + 0.2, zt + 1.9), (u + 0.9, zt + 1.9), (u + 0.55, zt + 2.3)], f); R.plan(_vers([(a, f, z - 0.45), (b, f, z - 0.45), (b, f, z), (a, f, z)], (0, -1, 0)), FG.PIERRE, (0, -1, 0)); D.face([(a + 1.6, z + 0.3), (b - 1.6, z + 0.3), (m, z + h - 0.6)], [U(a + 1.6, z + 0.3), U(b - 1.6, z + 0.3), U(m, z + h - 0.6)], f - 0.02)
         for s, sg in ((a, 1), (b, -1)):
             R.plan(_vers([(s, g, z), (m, g, z + h), (m, g, z + h + e), (s, g, z + e)], (0, -1, 0)), FG.CLAIR, (0, -1, 0))
             R.plan(_vers([(s, g, z), (s, f, z), (m, f, z + h), (m, g, z + h)], (sg * 0.4, 0, -0.9)), FG.PIERRE, (sg * 0.4, 0, -0.9), 0.62)
@@ -195,8 +199,12 @@ class Ordre:
             A = [(x - w - 0.12, zt), (x + w + 0.12, zt), (x + w * 0.62, zt + 0.36), (x, zt + 0.5), (x - w * 0.62, zt + 0.36)]; R.plan([(s, f - 0.1, zz) for s, zz in A], FG.CLAIR, (0, -1, 0))
             for (s0, z0), (s1, z1) in zip(A[1:], A[2:] + A[:1]): n = (z1 - z0, 0, s0 - s1); R.plan(_vers([(s0, f - 0.1, z0), (s1, f - 0.1, z1), (s1, f + 1.9, z1), (s0, f + 1.9, z0)], n), ARDOISE, n)
             for sg in (-1, 1): R.plan(_vers([(x + sg * w, f, zb), (x + sg * (w + 0.55), f, zb), (x + sg * w, f, zb + t * 0.5)], (0, -1, 0)), FG.CLAIR, (0, -1, 0))
-            if oeil: D.face([(x - 0.62, zb + 0.2), (x + 0.62, zb + 0.2), (x + 0.62, zt - 0.05), (x - 0.62, zt - 0.05)], _uv(VD.OEIL), f - 0.03)
-            else: q, v = FG.croisee((i * 3 + self.rang) % 16); D.piece(x - 0.52, x + 0.52, zb + 0.3, zt - 0.2, q, f - 0.03, v)
+            # T691 : la baie en relief (vitre sombre, petits bois de pierre), plus de pièce peinte sur la matière vitrée des murs
+            g = f - 0.03; c = zb + t * 0.55
+            if oeil: R.plan(_vers([(x + 0.42 * math.cos(math.pi * (j + 0.5) / 4), g, c + 0.56 * math.sin(math.pi * (j + 0.5) / 4)) for j in range(8)], (0, -1, 0)), VITRE_TOIT, (0, -1, 0))
+            else:
+                R.plan(_vers([(x - 0.5, g, zb + 0.45), (x + 0.5, g, zb + 0.45), (x + 0.5, g, zt - 0.25), (x - 0.5, g, zt - 0.25)], (0, -1, 0)), VITRE_TOIT, (0, -1, 0))
+                for s0, s1, z0, z1 in ((x - 0.04, x + 0.04, zb + 0.45, zt - 0.25), (x - 0.5, x + 0.5, zb + 1.3, zb + 1.38)): R.plan(_vers([(s0, g - 0.02, z0), (s1, g - 0.02, z0), (s1, g - 0.02, z1), (s0, g - 0.02, z1)], (0, -1, 0)), FG.CLAIR, (0, -1, 0))
 
 
 def front_de_rue(FA, R, L, haut, rang, cases=None, cle=None):
@@ -282,6 +290,48 @@ class Vendome(CR.Croisee):
         """T660 (Vendôme) : la colonne, deux pièces à copier et leur modèle de loin (colonne_vendome.py), sur la matière des murs sans le gain de la pierre blonde."""
         super()._matieres(mailles, textures, mats, copies); M = {m['nom']: m for m in FG.Monuments.mats(self.FA)}
         a, b, c, d = CV.pieces(self.FA.soleil, M['z-mur'], M['z-mur-dos'], self.st['ordonnance']['centre']); mailles += a; textures += b; mats += c; copies += d
+        if 'candelabre' in self.poses:                                             # T691 : les candélabres du relevé, copiés, leur modèle de loin au-delà de la portée
+            mailles += [CO.modele('candelabre', 'vcFlat-efface', VM.candelabre), CO.modele('candelabre-loin', 'vcFlat-efface', VM.candelabre_loin)]
+            copies.append(dict(nom='i-candelabre', modele='candelabre', mat='vcFlat-efface', niveaux=[['candelabre-loin', VM.PORTEE]], poses=self.poses['candelabre']))
+
+    # --------------------------------------------------------------- T691 : mobilier du relevé, gens placés
+    def le_long(self, *a, **k):
+        """Pendant la pose du mobilier, aucune pièce générique le long des bordures (candélabres de rue, bornes de pierre, corbeilles, kiosque, colonne) : celui du relevé seul."""
+        return [] if self.sans_generique else super().le_long(*a, **k)
+
+    sans_generique = False
+
+    def meubler_rue(self):
+        self.sans_generique = True; super().meubler_rue(); self.sans_generique = False; p = self.p; ici = lambda x, y: any(B.PLN.dans_boite(b, x, y) for b in self.aire); n = {'candelabres': 0, 'bornes': 0, 'corbeilles': 0, 'sans place': 0}
+        for q in self.d.get('lampes', []):
+            x, y = B.PLN.points(q)[0]
+            if not ici(x, y): continue                                             # les lanternes des arcades de la rue sont au nu des façades, hors de l'aire
+            if p.lire(p.chaussee, x, y) or not self.ok(x, y, 0.3): n['sans place'] += 1; continue
+            self.poser('candelabre', x, y, 0.0, 0.3, VM.HAUT, 'zone-reverbere', genre='reverbere', ombre=(0.1, 0.1, VM.HAUT, 0.6)); n['candelabres'] += 1
+        for q in self.d.get('potelets', []):
+            x, y = B.PLN.points(q)[0]
+            if not ici(x, y): continue
+            if not self.ok(x, y, 0.2): n['sans place'] += 1; continue
+            self.F.prisme(x, y, 0.11, 0.11, 0, 0.6, 6, VM.ACIER, True); self.solide(x, y, 0.13, 0.13, 'zone-borne', 0.6); self.prendre(x, y, 0.2); self.mobilier.append(['borne', round(x, 2), round(y, 2), 0]); n['bornes'] += 1
+        for q in self.d.get('corbeilles', []):
+            x, y = B.PLN.points(q)[0]
+            if ici(x, y) and self.ok(x, y, 0.4): F, s, m = self.boite(0.0)(x, y); MR.rue(F, s, m).corbeille(0.0, 0.0); self.prendre(x, y, 0.4); n['corbeilles'] += 1
+        print('vendome, mobilier du relevé : ' + ', '.join('%d %s' % (v, k) for k, v in n.items()))
+
+    def rendre(self):
+        """Les gens placés (`vie.gens`, debout) : le portier devant l'entrée de l'hôtel, tourné vers la place, et deux personnes devant une
+        vitrine sur trois, tournées vers elle. Le jeu écarte de lui-même ceux qui tomberaient dans un solide (`peupler`)."""
+        r = super().rendre(); o = self.st['ordonnance']; G = []
+
+        def debout(rang, travee, avance, vers_mur):
+            (x, y), t = self._devant(rang, travee, avance); n = (-t[1], t[0]) if vers_mur else (t[1], -t[0]); X, Y = self.rl.jeu(x, y); G.append([round(X, 2), round(Y, 2), round(math.atan2(n[1], n[0]) + self.rl.a, 2)])
+        rang, j0, j1 = o['hotel']; debout(rang, (j0 + j1) / 2 + 0.45, sum(SAILLIE[o['fronts'][rang][4]]) + 3.0, False)
+        vitrines = sorted(k for k, v in self.cases.items() if k[0] < len(o['fronts']) and v[0] and v[0].get('nom') and k[0] != rang)
+        for k, i in vitrines[1::3]:
+            g = o['fronts'][k][4]; a, c, _ = TRAVEES[g]; av = (sum(SAILLIE[g]) if a < i < a + c - 1 else SAILLIE[g][0] if a <= i < a + c else 0.0) + 1.7
+            debout(k, i - 0.12, av, True); debout(k, i + 0.12, av + 0.25, True)
+        r[1]['gens'] = G; print('vendome, gens placés : %d' % len(G))
+        return r
 
     def _devant(self, rang, travee, avance):
         """Point du sol devant le milieu d'une travée d'un front de la place, à `avance` mètres du nu du mur, et le sens du front."""

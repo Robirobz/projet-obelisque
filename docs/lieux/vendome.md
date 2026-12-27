@@ -9,7 +9,7 @@ Demande du propriétaire, 27 décembre 2026 : « Et mettre en place place Vendô
 | T659 | Façades de Hardouin-Mansart, vitrines et enseignes inventées | fait, à relire |
 | T660 (Vendôme) | Colonne et bas-reliefs, autres notables | fait, à relire |
 | T690 | Seconde passe des façades : ombres, bronze, stores, vitrines en volume ; puis recompte sur photo, étages, lucarnes, frontons, B933 | fait, à relire ; reste : fente au pied des frontons (B998), noms à chercher un par un (B999) |
-| T691 | Vie : passants, voitures garées, mobilier | à faire |
+| T691 | Vie : passants, voitures garées, mobilier ; toits (B998) | en partie, à relire ; reste : voitures garées et tour en voiture, fente des frontons à regarder de près, essai `t658` rouge |
 | T692 | Raccord à `rivoli`, ouverture | à faire |
 | T693 | Relecture unique, puis corrections | à faire |
 
@@ -168,3 +168,37 @@ Constructeur `vendome` (`tools/lieux/commun/vendome.py`, sous-classe de la crois
 - B997 : `zones.md` est plein ; le piège des boîtes d'ombre n'est écrit que dans ce fichier.
 - B998 : fente bleue au pied des frontons, cause à trouver (pistes : bandeau à denticules de la corniche, dessous des toitures du fronton).
 - B999 : noms inventés à chercher un par un, puis au registre des marques à la main.
+
+## T691 : toits, mobilier du relevé, gens placés (27 déc.)
+
+`tools/lieux/commun/vendome_mobilier.py` (neuf : le candélabre et son modèle de loin), `vendome.py` (`comble`, `fronton`, `le_long`, `meubler_rue`, `rendre`, `_matieres`), fiche (version 7), `client/test/lieu/exceptions.mjs`. Essai : `client/test/t691-vendome.test.mjs` (5 essais). Sur le paquet d'avant (`vendome-v6`, même essai lancé dans une copie de travail du commit précédent) : `❯ test/t691-vendome.test.mjs (5 tests / 4 failed) 486ms`. Passe arrêtée à la limite d'appels : trois points de la commande sur six ne sont pas faits, listés plus bas.
+
+- **Carrés bleus sous les lucarnes (B998, en partie)** : ce n'est pas un trou. Une sonde à rayons (premier essai de `t691`, quatre points de vue par point visé, de 0,05 à 2 m au-dessus de l'égout, tous les 0,25 m) trouve une face tournée vers l'œil derrière chaque rayon, déjà sur `vendome-v6` : cet essai-là passe donc aussi sur l'ancien paquet. Les carrés étaient les pièces peintes des lucarnes (croisée et œil-de-bœuf), posées sur la matière vitrée des murs (`t38-vitres`) ; elles sont remplacées par une baie en relief (vitre sombre, petits bois de pierre). Sur la planche d'après (600 points par vue), plus aucun carré bleu ne se voit sous les lucarnes ; pas regardé de plus près, et la raison pour laquelle ces pièces se lisaient bleues n'est pas établie (l'image et le masque de l'atlas y sont de la pierre sous la vitre).
+- **Fente au pied des frontons** : une bande de pierre ferme le dessous du tympan (de 20,05 à 20,5 m, au nu du tympan). Non vérifiée : à 600 points par vue on ne distingue pas le pied des frontons. Le fond du tympan reste une face de l'atlas (le passer en relief faisait tomber `t658`).
+- **Ardoise** : (86, 82, 84) devient (128, 134, 150). Sur capture elle reste très sombre, bleu nuit plutôt que noire ; non mesurée, pas comparée au `#4d4744` de la photo.
+- **Candélabres** : modèle noir de 5,9 m à cinq lanternes (une en tête, quatre en croix), copié sur `vcFlat-efface` aux points lumineux du relevé qui tombent dans l'aire : 44 copies, chacune avec son solide `zone-reverbere` de 0,3 m et son ombre ; modèle de loin au-delà de 45 m (fût à trois pans, mêmes lanternes aux mêmes places, 74 triangles au lieu de 128). Les 55 points du relevé de la rue de Castiglione sont au nu des façades (lanternes des arcades), hors de l'aire : non dessinés.
+- **Bornes** : 65 cylindres d'acier gris de 0,6 m aux potelets du relevé, solide de 0,13 m ; les bornes de pierre à boule noire, les candélabres de rue, les corbeilles, le kiosque et la colonne d'affichage génériques ne sont plus posés (`le_long` rend une liste vide pendant la pose du mobilier). Une corbeille, celle du relevé. 9 points du relevé sans place (sur la chaussée ou trop près d'une autre pièce). Potelets à chaîne de la Chancellerie : ceux de T660 (Vendôme), inchangés. Aucun arbre, aucun banc.
+- **Gens placés** (`vie.gens`, 17) : un portier devant l'entrée de l'hôtel, tourné vers la place, et deux personnes devant une vitrine sur trois, tournées vers elle. Les passants automatiques tenaient déjà toute la profondeur (règle `vie-gens`).
+- **Exceptions** `marche-corps` et `marche-genou` : 839 et 683 cases (808 et 660 avant). Ce sont les mêmes blocs `lointain-ville` ; cause supposée, non prouvée : les cases libérées par le kiosque et les bornes ôtés.
+
+| Mesure du paquet | v6 (T690) | v7 (T691) | Plafond de l'étape |
+|---|---|---|---|
+| Octets | 1 152 000 | 1 131 696 | 1 450 000 |
+| Téléchargés | 857 051 | 842 328 | 1 080 000 |
+| Triangles au pire | 38 656 | 40 702 | 46 000 |
+| Maillages (appels) | 13 | 15 | 19 |
+| Textures | 19,6 Mio | 19,6 Mio | 21 |
+
+**Non fait**
+- **Voitures garées et tour en voiture** : le catalogue dit `pietons`, et `garer` ne pose alors aucune voiture. Il faut passer la zone en zone à voitures, poser les berlines (`garees_lignes` ou les bords de trottoir), puis conduire par script autour de la colonne dans les deux sens. Rien de cela n'est commencé.
+- **Bordures** : gardées. Le moteur lie la hauteur du sol aux polygones `trottoirs` (`shared/world.ts`, T190) ; sans eux les passants prennent toute l'aire, chaussée comprise. Un sol à niveau demande un changement du moteur.
+- **Nuit** : rien de fait, rien regardé. Aucun halo de lanterne pour un paquet n'a été trouvé dans `client/src/zones/` (recherche rapide, non concluante).
+- **`t658`, « une seule corniche à l'égout mesuré »** : rouge sur les quatre demi petits côtés (2 sommets comptés à 20,5 m, 4 attendus). Il passait sur `vendome-v6` : cassé par cette passe, cause non trouvée.
+
+**Limites**
+- Lanternes : le verre se lit sombre sur capture, pas clair. Bascule du candélabre à 45 m non regardée image par image (marge de 2 m du moteur). Corbeille : le modèle vert générique.
+- Captures logicielles de 600 points par vue, blocs `lointain-ville` masqués à la main (non commis). Aucun temps d'image, rien sur iPhone, aucune suite de rendu, vitest entier non lancé.
+
+**À numéroter**
+- B1000 : sol à niveau sur une place sans marche (drapeau de zone pour des dalles sans hauteur).
+- B1001 : lanternes des arcades de la rue de Castiglione (55 points au relevé).
