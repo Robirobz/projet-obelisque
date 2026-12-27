@@ -42,7 +42,7 @@ class Etoile(C.Croisee):
         """Douze avenues et deux anneaux de bordures : le mobilier de rue est espacé, l'Arc et ses reliefs prendront les triangles."""
         # un candélabre debout dans l'aire mais hors du sol jouable du plan serait dessiné sans arrêter : il n'est pas posé
         J = self.p.elargir(self.p.jouable, 0.5)
-        return [q for q in super().le_long(pas * 2.4, retrait, dec, mini, principal) if self.p.lire(J, q[0], q[1]) or not any(C.B.PLN.dans_boite(b, q[0], q[1], -0.4) for b in self.aire)]
+        return [q for q in super().le_long(pas * 3.0, retrait, dec, mini, principal) if self.p.lire(J, q[0], q[1]) or not any(C.B.PLN.dans_boite(b, q[0], q[1], -0.4) for b in self.aire)]
 
     def p_arc(self, q):
         R = Repere(self.V, q['x'], q['y'], 0.0, self.solide)
