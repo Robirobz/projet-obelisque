@@ -18,7 +18,7 @@
     "docs/details-garnier.md"
    ],
    "tache": "T623",
-   "cout": "volumes faits (commun/garnier.py) ; sculpture, statues et lampadaires : environ 15 000 triangles et une feuille"
+   "cout": "façades, groupes et Apollon faits (T623, commun/garnier.py) ; reste à cocher la coupole et le pignon sur une capture de loin (T625)"
   },
   {
    "osm": "r1085369",

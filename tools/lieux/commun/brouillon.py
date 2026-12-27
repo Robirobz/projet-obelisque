@@ -1004,6 +1004,7 @@ class Brouillon:
         if self.BO: a, b, c = self.BO.rendre(nom, not self.rl); mailles += a; textures += b; mats += c      # T553
         if self.BE: a, b, c = self.BE.rendre(nom); mailles += a; textures += b; mats += c      # T569
         if self.OP: mailles.append(dict(nom=nom + '-opera', mat='z-mur-opera', m=self.OP.M)); textures += OP.textures(); mats += OP.MATS      # T452
+        if getattr(self, 'GAR', None): mailles.append(dict(nom=nom + '-palais', mat='z-mur-garnier', m=self.GAR.M)); textures += GAR.textures(); mats += GAR.MATS      # T623
         if self.EA.eau.tri():
             mailles.append(dict(nom=nom + '-eau', mat='z-eau', m=self.EA.eau)); mats.append(dict(nom='z-eau', base='eau-bassin', tex={}, coul=[round(v, 4) for v in lin((70, 92, 78))], opac=0.38 if self.genre == 'jardin' else 0.7))
         if self.EA.jet.tri(): mailles.append(dict(nom=nom + '-jet', mat='nappe-eau', m=self.EA.jet, ordre=1))

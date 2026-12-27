@@ -26,11 +26,12 @@ Rue Scribe (ouest), place de l'Opéra (sud-est, devant la façade), rue Halévy 
 ## La façade sud (photo de juin 2025, et de mémoire)
 - **Vu sur la photo** : sept arcades au rez-de-chaussée, des statues entre elles ; deux avant-corps aux bouts, chacun une porte cintrée, deux colonnes jumelées de chaque côté d'une baie, un fronton courbe à médaillon ; un perron de quelques marches ; pierre beige chaude, colonnes plus rosées. En juin 2025 la loggia était cachée par une bâche de chantier à publicité : le jeu dessine la façade nue, sans affiche.
 - Candélabre à trois lanternes sur le refuge central ; en face, l'hôtel à stores verts et sa brasserie (drapeaux au balcon filant).
-- **De mémoire, à vérifier sur photo avant T623** : loggia de seize colonnes jumelées, balcons à balustres verts, bustes dorés dans des œils-de-bœuf ; attique à masques dorés ; deux groupes dorés aux angles (Gumery), Apollon au faîte de la scène (Millet) ; coupole de cuivre vert-de-gris ; côté Scribe, pavillon de l'Empereur à double rampe en fer à cheval, colonnes rostrales et monument à Garnier (1903) ; côté Halévy, pavillon des abonnés ; autour, balustrade de pierre à candélabres de bronze et lampadaires à figures de femmes.
-- **« La Danse »** : original de Carpeaux (mort en 1875, domaine public) ; en place, une copie de Paul Belmondo (mort en 1982, protégé) : de mémoire, **non vérifié sur source** cette fois. Défaut gardé : dessiner d'après l'original de Carpeaux.
+- **T623, photos cherchées de nouveau** : six Panoramax ouvertes (CC BY-SA 4.0 : `88da79d3`, `922f2371`, juin 2025 ; `e8523c3e`, `eeec5586`, janv. 2021 ; `22af67e8`, `e6cd05f1`). Aucune ne montre de près la loggia ni un pavillon ; rue Halévy on voit le mur à refends et un candélabre sur dé. Photos de l'IGN (hébergeur refusé) et Commons (429) : rien.
+- **Reste supposé, de mémoire** : sept travées en tout, cinq à loggia entre deux avant-corps (le relevé donne 57 m et des avant-corps de 10,4 m) ; seize colonnes jumelées, balustres verts, bustes dorés en œil-de-bœuf, masques dorés de l'attique, groupes dorés (Gumery), Apollon (Millet), coupole et dômes vert-de-gris, double rampe du pavillon de l'Empereur (ouest), pavillon des abonnés (est), femmes-lampadaires de la balustrade. Colonnes rostrales, monument à Garnier : ni vérifiés ni dessinés.
+- **« La Danse »** : original de Carpeaux (mort en 1875, domaine public) ; en place, copie de Paul Belmondo (mort en 1982, protégé) : toujours de mémoire. Le jeu dessine la composition de Carpeaux, à l'avant-corps de droite.
 
-## Dans le jeu (paquet v1, hors jeu)
-Volumes simples, `tools/lieux/commun/garnier.py` : emprise à 26 m, corps à 31 m et comble, tambour, calotte et lanterne, deux rotondes à dôme, pignon de la scène, façade à sept arcades, loggia, attique et deux groupes dorés ; arrière d'`opera.py`. Le bord de l'aire est une balustrade à dés et candélabres, à environ 5 m du bord du trottoir : les cours de côté et la double rampe ne sont ni dessinées ni ouvertes (T623).
+## Dans le jeu (paquet v2, hors jeu)
+`tools/lieux/commun/garnier.py` : façades sur l'atlas en relief `garnier` (T623) ; histoire, mesures et limites : `docs/lieux/garnier.md`.
 
 ## Commerces du tour (OSM, dates de la donnée ; noms du jeu : `docs/lieux/commerces.md`)
 | Où | Métier | Réel | Jeu | Rang |

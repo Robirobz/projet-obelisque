@@ -7547,3 +7547,13 @@ Relevé, choix de la porte, mesures et brouillon de fiche : `docs/details-garnie
 - `notables.json` : 14 lignes (2 de rang 1, 7 de rang 2 à faire, 5 de rang 3). Quinze noms de jeu dans `commerces.md`, essayés par `t553-commerces` ; aucun cherché sur le web.
 - Largeurs de chaussée et de trottoirs mesurées sur les bordures de la Ville ; une photo Panoramax regardée ; Commons et Wikipédia n'ont pas répondu : le statut de « La Danse » reste de mémoire.
 - Non fait : bras d'aire d'`opera` (T625), détail sculpté (T623), commerces dessinés (T624). Aucune suite de rendu, ni le vitest entier.
+
+## T623 Façades du palais Garnier (27 déc., builder-visual, branche `claude/intelligent-lamport-r873gd`)
+
+Paquet `garnier` v2, toujours hors jeu. Histoire, mesures et limites : `docs/lieux/garnier.md` ; ce qui reste supposé : `docs/details-garnier.md`.
+- `tools/lieux/commun/garnier.py` réécrit : atlas `garnier` (dix carreaux bâtis avec `OP.Relief`), classe `Palais(OP.Opera)` (arcade percée, colonne, groupe, perron, rotonde, rampe, façade), `_dores` (Apollon, groupes), `ceinture` (figures, bornes à chaîne). Une ligne dans `brouillon.py` (`B.GAR` : maillage `-palais`, textures, matière). `opera.py` intact.
+- Repère du palais : origine (338,08 ; 1043,05) du jeu, x vers l'ouest (-0,745 ; -0,666), y vers le sud (0,666 ; -0,745) ; front à y 137,2 (avant-corps 138,9), murs de côté à x ±33,5, rotondes en (±42,4 ; 70,4).
+- Pièges trouvés : tout pied rendu par `batir` reçoit un mur de fond en matière de sol (le « mur moucheté ») ; une `building:part` peut déborder l'emprise (perron) ; `lieu.mjs --vue` ne garde que la planche ; relevé absent d'un arbre neuf : `python3 tools/map/releves.py garnier --dossier tools/map/data --fetch`.
+- Mesuré : 1 414 448 octets, 1 055 514 téléchargés, 42 575 triangles au pire, 19 appels, 19,4 Mio ; maillage du palais 1088 triangles ; v1 : 1 316 556, 39 005, 18, 17,6.
+- Essai `t623-garnier.test.mjs` : 6 sur 6 en échec avec la fiche et le paquet v1, 6 sur 6 verts en v2.
+- Non lancé : vitest entier, toute suite de rendu ; pas de temps d'image. Regardé : treize vues `lieu.mjs --vue`, avant et après.

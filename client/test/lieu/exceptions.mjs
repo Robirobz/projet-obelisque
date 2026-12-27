@@ -14,6 +14,4 @@ export const EXCEPTIONS = [
   { zone: 'madeleine', regle: 'raccord', max: 50, raison: 'maison d\'angle de l\'ouest (443 à 455), quatre étages au relevé, sous le faîte moyen du lointain : un seul mur commun ici, 3 % quand la rue était dans le même lieu' },
   // T620 : `garnier` est hors jeu ; `opera` s'arrête 23,5 m avant sa porte, le bras d'aire vient avec le raccord (T625)
   { zone: 'garnier', regle: 'catalogue', max: 1, raison: 'porte hors de l\'aire de opera tant que le lieu est hors jeu : bras d\'aire rue Scribe et barrière au raccord (T625)' },
-  { zone: 'garnier', regle: 'marche-corps', max: 11, raison: 'une pièce de 0,7 m² dessinée sans solide en (296,4 ; 1041,1), trottoir ouest de la rue Scribe, près d\'un feu : cause non trouvée, à corriger avant l\'ouverture' },
-  { zone: 'garnier', regle: 'marche-genou', max: 10, raison: 'la même pièce, à hauteur de genou' },
 ];
