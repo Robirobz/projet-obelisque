@@ -7344,6 +7344,17 @@ Décisions, coûts et limites : `docs/lieux/havre.md`, T557. Paquet `havre` v9, 
 - Exception `camera-masse` de la rue Royale : 24,2 à 24,3 pour mille (16 poses de plus entre les arceaux, mesuré avec et sans).
 - Mesures (sonde SwiftShader, vrais touchers MONTER et DESCENDRE rue Royale et sur la place, aucune erreur de page) : page 4 218 168 à 4 218 994 o ; devant les arceaux rue Royale 36 à 37 appels et 54 327 à 59 301 triangles, sur la place 73 à 74 appels et 107 219 à 111 893.
 - Pas faits : tests de rendu, temps d'image, iPhone, multijoueur en navigateur (la reconnaissance par genre et place n'a pas changé).
+## T558 — édifices notables vus de la place : Orsay, ambassade des États-Unis, dôme des Invalides (26 déc.)
+
+- Relevé : OSM (façades, baies et pavillons d'Orsay ; terrain et corps de l'ambassade), hauteurs lues sur des vues Panoramax redressées (quai des Tuileries, avenue Gabriel, avenue Winston-Churchill). Commons a répondu 429 à toutes les demandes. Chiffres et teintes retenus : fin de `docs/details-concorde.md`.
+- Cause trouvée en jeu : Orsay restait invisible de la place après la première version. L'anneau de toits peints à 640 m, transparent donc dessiné après la ville, passait devant lui (680 à 790 m de l'obélisque). Pans 2 et 3 ôtés ; `t558.test.ts` lance des rayons depuis cinq points de la place.
+- Cartes vraies : les sommets partent à l'image suivante (Three.js envoie les attributs avant `onBeforeRender`), soit une image de retard, moins de 0,02° à pied.
+- Triangles : Orsay 1 034, ambassade 896 (première version : 1 181 et 1 051). Page, contre `main` a3df21fe (avec PR #252 et #260) : 4 251 183 → 4 262 468 octets ; gzip 2 222 444 → 2 227 172. Aucun plafond relevé.
+- `t256.test.ts` ne compte plus que les deux grilles du bord de la place (celle de l'ambassade regarde l'avenue Gabriel).
+- Vérifiés et laissés : palais Bourbon (douze colonnes, fronton), Madeleine. La tour Eiffel n'a changé que de place apparente.
+- Le maillage d'Orsay est à part (`orsay-loin`) et suit `rive-loin` (PR #260), l'interrupteur que `quai` et `galerie` remplacent : `riveMontree` lit son état à chaque image. Ses voisins du quai (x 430 à 527 et 717 à 800), dans `lointain-ville`, tiennent dans `RIVE_LOIN` et se replient avec le front ; `reunirLieux` le dessine avec les autres pièces lointaines, sans appel de plus.
+- Captures seulement, en rendu logiciel : place, avenue, jardin, berge, de jour, de nuit et à Noël. Suites de rendu non lancées ; temps d'image non mesuré.
+
 - **Édifices notables** (PR 251) : listes de `carrousel`, `louvre` et `carree` remplies d'après la documentation du dépôt, sans nouvelle photo. À faire (B870) : vasque olympique, Mort de Laïs, cariatides, frontons, et deux œuvres d'artistes protégés. Une trentaine de statues du Carrousel sont des figures originales, dites telles. `rivoli`, `rohan`, `quai`, `galerie` (hors jeu) : liste à faire avant leur ouverture.
 - **Carte du joueur** : avec les Champs-Élysées et le Louvre, « Grand Palais » n'avait plus de place à l'ouverture sur deux petits écrans : son nom est posé au nord du palais (-575 ; -75). « Cour Napoléon » passe au sud de la pyramide (1189 ; -20), hors des boutons. Un nom sans place n'était pas noté : il revenait sans marge et faisait clignoter les repères voisins sous un doigt qui tremble (`carte-plan.ts`) ; il l'est, et la marge passe de 2 à 3 px.
 
@@ -7355,6 +7366,9 @@ Le détail, les raisons et les chiffres : `docs/lieux/opera.md`. Méthode de T55
 - **Seuils d'essai changés** : `t425` haussmann couvert 11 → 12,5 pour mille (mesuré 11,8 : les stores du Printanier ne sont plus dilués par l'est) ; `t530` compte six décors à l'ouest et quatre à l'est, chacun entre eux (l'atlas de l'est est rangé autrement) ; `t550-conduite`, étapes du chantier de `haussmann` 770 → 1980 et `opera` 1910 (compte relevé ; le chantier dure toujours 75 images, l'hypothèse d'avant ; le peuplement passe de 104 à 82 ms dans Node). Les autres essais lisent `opera`, ou les deux réunis (`boulevard()`, `blocs-zone.mjs`), sans changer de seuil.
 - **Passants** : `t441-rues` joue aussi `haussmann` vers `opera` ; un corps à moins de 1 m à plat de la caméra n'y compte plus comme vu (il est sous l'image, le tirage de `haussmann` en a placé un là). `t482` peuple chaque lieu à part, comme le jeu ; son seuil est inchangé.
 - **Carte** : les deux noms sont près de la porte, (186 ; 1070) et (235 ; 1082) : plus à l'est, « Opéra Garnier » ne tenait pas à l'ouverture sur les cinq écrans de l'essai.
+## T566 : commerces de la rue Royale et de la Madeleine, dôme de Saint-Augustin (26 déc., builder-visual, branche `t566-royale`)
+
+`royale` v25, `madeleine` v3, deux constructions identiques. Détail, mesures et limites : `docs/lieux/royale.md` et `docs/lieux/madeleine.md`, sections T566 ; sources : `docs/details-royale-tuileries.md`. Méthode du bout de rue : une projection centrée sur le point de vue (`malesherbes.rapprocher`), appliquée aux sommets après `Facades.rangee`, ramène 735 m de boulevard dans 330 m sans changer l'image. Appels aux vues de la place, avant puis après : (-60 ; 526) 51 et 55, (-57 ; 487) 41 et 47, (-56 ; 503) 50 et 54. Vitest entier en deux lots, puis les quatre fichiers corrigés seuls. Non lancés : regression, multi, ab, perf.
 ## T505 : le Louvre, passe de correction de la relecture 1 (26 déc., builder-visual)
 
 Paquets `carree`, `louvre`, `carrousel` en v4. Au pire, avant puis après : `carree` 48 921 → 49 085 triangles, 21 → 22 appels, 1 410 284 → 1 411 352 octets ; `louvre` 52 555 → 59 451, 40 → 40, 1 657 976 → 1 703 240, textures 23,2 → 23,3 Mio ; `carrousel` 55 528 → 59 825, 38 → 40, 2 027 520 → 2 086 736. Aucun programme de plus. Temps d'image non mesuré, rien vu sur un iPhone.
@@ -7369,3 +7383,13 @@ Paquets `carree`, `louvre`, `carrousel` en v4. Au pire, avant puis après : `car
 - **Bancs.** `lignesDe` accepte `banc-pierre` : 12 bancs, sans dossier. Ceux du Carrousel donnaient déjà leurs places ; l'essai aborde chacun des 52 de devant.
 - **Non corrigé : l'arbre (990 ; -60).** C'est l'ouverture commune à tout le jeu (`devant.ts`) : elle troue le tronc entre la caméra et le joueur, pas la couronne. Déplacer cet arbre n'aurait rien réglé pour les autres (B874).
 - Les nouveaux essais de `louvre.test.mjs` et de `siege.test.ts` ont été vus en échec sur l'ancien paquet et l'ancien `siege.ts`.
+
+## T568 : « L'Arbre des voyelles », l'arbre de bronze couché des Tuileries (26 déc., builder-visual, branche `t568-arbre`)
+
+Paquet `tuileries` v21 ; décision, sources, mesures et limites : `docs/lieux/tuileries.md`, T568.
+
+- **Mesure d'abord.** Le pire endroit du jardin (293 ; 63) est à 225 m : il ne voit pas l'arbre. À moins de 30 m de lui, le pire était de 57 473 triangles, une statue de 1 100 triangles comprise. Rien à reprendre ailleurs ; pire du lieu 59 563 → 59 505. Rebâti avec `ARBRE_VOYELLES = None` : 1 968 380 octets, comme v20, et quatre des cinq essais échouent (le cinquième lit les crédits).
+- **Repère du bois.** `boisSousImage` étire ce qui dépasse 3 m dans le repère du modèle : l'arbre, haut de 3,6 m, est modelé à 1/1,3 et posé à l'échelle 1,3.
+- **Raccord du tronc et de la maîtresse branche.** Deux tubes bout à bout laissaient une marche ; le dernier anneau du tronc rentre maintenant dans la branche.
+- **Le compte des statues ne bouge pas** : la place de l'œuvre garde son rang dans la distribution des figures, donc les autres statues sont les mêmes.
+- **Essayé, retiré** : fougères en couronne autour de la souche (432 triangles, l'air de plantes en pot).

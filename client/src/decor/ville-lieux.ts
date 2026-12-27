@@ -5,8 +5,9 @@ import * as THREE from 'three';
 import { suivreRenvois } from '../soleil';
 import { fenetrer } from './fenetre';
 
-/** `coupe` : premier indice de la fin de la pièce, dessinée seulement quand `pres` le dit (baies du Louvre). */
-export interface PieceLoin { m: THREE.Mesh; coupe?: number; pres?: () => boolean }
+/** `coupe` : premier indice de la fin de la pièce, dessinée seulement quand `pres` le dit (baies du Louvre). `si` : condition de plus
+ *  pour la montrer, relue à chaque image (T558 : le musée d'Orsay suit le front de la rive gauche). */
+export interface PieceLoin { m: THREE.Mesh; coupe?: number; pres?: () => boolean; si?: () => boolean }
 
 const coller = (l: readonly THREE.BufferAttribute[]): THREE.BufferAttribute => {
   const out = new Float32Array(l.reduce((n, a) => n + a.array.length, 0)); let o = 0;
@@ -35,7 +36,7 @@ export function reunirLieux(scene: THREE.Scene, pieces: readonly PieceLoin[]): T
   g.setIndex(idx);
   const loin = new THREE.Mesh(g, pieces[0].m.material); loin.name = 'lieux-loin'; loin.matrixAutoUpdate = false; loin.frustumCulled = false; scene.add(loin);
   // `zc` : raisons pour lesquelles une zone la retire de la couche dessinée (`couche`, zones/zones.ts)
-  fenetrer(loin, coupes, Infinity, k => { const [{ m, pres }, fin] = parts[k]; return m.visible && !m.userData.zc && (!fin || pres!()); });
+  fenetrer(loin, coupes, Infinity, k => { const [{ m, pres, si }, fin] = parts[k]; return m.visible && !m.userData.zc && (!fin || pres!()) && (!si || si()); });
   const taire = () => { for (const { m } of pieces) m.layers.mask = 0; }, prev = scene.onBeforeRender;
   scene.onBeforeRender = (...a) => { prev.apply(scene, a); taire(); }; taire();
   return loin;

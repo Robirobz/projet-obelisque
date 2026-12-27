@@ -12,6 +12,8 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 27 Dec: T566, rue Royale and Madeleine: 64 real shopfronts, 1900 restaurant, tea room; bd Malesherbes open on Saint-Augustin's dome; packs `royale` v25, `madeleine` v3 (full); frame time and iPhone not verified.
+- 27 Dec: T558 (first half), gold Invalides dome, US embassy, musée d'Orsay seen from the square; Rivoli and Saint-Florentin left. T568, bronze tree in the Tuileries (`tuileries` v21, artist credited). Frame time and iPhone not verified.
 - 26 Dec: T562, `champs` v2: Grand Palais porch, pont Alexandre III, théâtre Marigny, grille du Coq, Clemenceau, de Gaulle (own figure, easy to remove), three basins; pack nearly full; frame time and iPhone not verified.
 - 26 Dec: T557, rue du Havre: 29 real shopfronts, brasserie, passage entrance, lycée Condorcet on two levels; packs `havre` v9, `haussmann` v11, `tronchet` v13; frame time and iPhone not verified.
 - 26 Dec: T556, `royale` split: `madeleine` is its child and the parent of `tronchet`, gate at y 443; church unchanged from the street; packs `royale` v24, `madeleine` v1, `tronchet` v12; frame time and iPhone not verified.

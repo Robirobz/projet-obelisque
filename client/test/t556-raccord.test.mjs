@@ -53,7 +53,9 @@ describe('T556 : la rue Royale et la Madeleine', () => {
     expect(vPlace.length).toBeGreaterThan(5000); expect(vRue.length).toBeGreaterThan(3500);
     // seuls ajouts : les troncs de loin, un prisme au pied de chaque arbre de l'autre lieu
     const poses = paquet.inst[0].poses, auTronc = t => { const [x, , z] = milieu(t); for (let i = 0; i < poses.length; i += 5) if (Math.hypot(poses[i] - x, poses[i + 2] - z) < 0.4) return true; return false; };
-    for (const [v, r] of [[vPlace, rPlace], [vRue, rRue]]) { const m = manquants(v, r); expect(m.length).toBeLessThan(v.length * 0.15); expect(m.filter(t => t.mat !== 'vcFlat' || !auTronc(t))).toEqual([]); }
+    // T566 : un commerce de l'autre lieu y tient en deux aplats, une glace de 0 à 3 m et un bandeau de 3 à 3,6 m
+    const aplat = t => t.v.every(s => [0, 3, 3.6].some(z => Math.abs(s[1] - z) < 0.005));
+    for (const [v, r] of [[vPlace, rPlace], [vRue, rRue]]) { const m = manquants(v, r); expect(m.length).toBeLessThan(v.length * 0.15); expect(m.filter(t => t.mat !== 'vcFlat' || !(auTronc(t) || aplat(t)))).toEqual([]); }
     expect(absents(vPlace, rRue)).toBeGreaterThan(0.9);
   });
   it('le sol est la même feuille des deux côtés de la porte : rien n\'y change en passant', () => {
@@ -61,16 +63,17 @@ describe('T556 : la rue Royale et la Madeleine', () => {
     for (const n of ['z-sol', 'z-peinture', 'z-bordure', 'z-mur', 'z-mur-dos']) { const m = p => p.mats.find(q => q.nom === n); expect(m(rue.paquet), n).toEqual(m(place.paquet)); }
   });
   it('rien de perdu : solides, arbres et mobilier du lieu d\'avant (v22), chacun d\'un seul côté', () => {
-    expect([paquet.sim.solides.length, paquet.inst[0].poses.length / 5, paquet.vie.mobilier.length]).toEqual([272, 86, 147]);   // T563 : six boîtes d'arceau au lieu d'une (+5)
+    expect([paquet.sim.solides.length, paquet.inst[0].poses.length / 5, paquet.vie.mobilier.length]).toEqual([283, 86, 146]);   // T563 : six boîtes d'arceau au lieu d'une (+5)
     const compte = tag => paquet.sim.solides.filter(s => s.tag === tag).length;
-    expect(['zone-banc', 'zone-kiosque', 'zone-terrasse', 'zone-reverbere', 'zone-feu', 'zone-arbre'].map(compte)).toEqual([7, 12, 4, 38, 10, 86]);
-    expect(rue.paquet.sim.solides.length + place.paquet.sim.solides.length).toBe(272);
+    expect(['zone-banc', 'zone-kiosque', 'zone-terrasse', 'zone-reverbere', 'zone-feu', 'zone-arbre'].map(compte)).toEqual([7, 12, 3, 38, 10, 86]);
+    // T566 : une terrasse de moins, deux haies devant chacun de trois commerces, six longueurs de chaîne au boulevard Malesherbes
+    expect(compte('zone-haie')).toBe(6); expect(paquet.sim.solides.filter(s => s.tag === 'zone-borne' && s.x < -64 && s.y > 493 && s.y < 563).length).toBe(6);
+    expect(rue.paquet.sim.solides.length + place.paquet.sim.solides.length).toBe(283);
   });
-  it('de la place pour les boutiques et un édifice notable dans chacun (docs/lieux/commerces.md)', () => {
-    // [triangles, appels, Mio, octets] des boutiques, plus 900 triangles, 1 appel, 0,1 Mio et 250 ko pour le dôme de Saint-Augustin ou un autre
-    for (const [z, b] of [[rue, [4705, 3, 2.5, 208e3]], [place, [3002, 3, 2.2, 148e3]]]) {
+  it('boutiques et dôme posés (T566), chaque lieu tient sous ses plafonds', () => {
+    for (const z of [rue, place]) {
       const p = z.paquet, tri = p.mailles.reduce((t, m) => t + (m.modele ? 0 : m.tri), 0), appels = p.mailles.filter(m => !m.modele).length;
-      expect(tri + b[0] + 900).toBeLessThan(60000); expect(appels + b[1] + 1).toBeLessThanOrEqual(40); expect(p.gpu / 1048576 + b[2] + 0.1).toBeLessThan(24); expect(p.octets + b[3] + 250e3).toBeLessThan(2097152);
+      expect(tri).toBeLessThan(60000); expect(appels).toBeLessThanOrEqual(40); expect(p.gpu / 1048576).toBeLessThan(24); expect(p.octets).toBeLessThan(2097152);
     }
     expect(EXCEPTIONS.some(e => /^budget/.test(e.regle) && ['royale', 'madeleine'].includes(e.zone))).toBe(false);
   });
