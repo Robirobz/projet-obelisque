@@ -7554,3 +7554,5 @@ Base `claude/dazzling-shannon-8m43oy` (d95cd3d7). Règles et coûts : `docs/doma
 - **À ajouter par les autres lieux** : `elysees` et `georgev` peuvent nommer `rondpoint-loin`, `rondpoint-massifs`, `rondpoint-chaussee` dans `remplace` (ou les laisser à `sansPlace`) ; `etoile` : `arc-loin`. `champs` : rien.
 - **Non fait, non mesuré** : aucune suite de rendu (ni `regression`, ni `ab`, ni `demarrage`) ; temps d'image non mesuré (rien par pixel, deux lectures de témoins par image, 12 sommets écrits quand la caméra bouge de 0,15 m à l'ouest de la place) ; la chaîne `champs` → `rondpoint` → … n'est pas ouverte, donc ni le passage de la butte au sol à l'apparition de `rondpoint`, ni les appels vers la place avec `champs` à côté ne sont vus en jeu ; rien sur iPhone.
 
+## T616 (27 déc. 2026) : Champs-Élysées, hauteurs réelles et commerces
+Paquet `elysees` v2 : 36 fronts à leur hauteur, rez-de-chaussée de 5,6 m, 42 commerces à enseigne, platanes à la hauteur du relevé. 59 692 triangles au pire : la réserve demandée n'est pas tenue. Détail, limites et ce qui reste : `docs/lieux/elysees.md`.
