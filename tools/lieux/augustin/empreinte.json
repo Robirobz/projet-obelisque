@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 11,
+  "version": 12,
   "constructeur": "augustin",
   "releve": {
    "bbox": [
@@ -98,6 +98,162 @@
      18.8,
      0.27,
      -2.41
+    ]
+   },
+   {
+    "voisin": "pepiniere",
+    "version": 1,
+    "portee": 60,
+    "garde": true,
+    "coupe": {
+     "depuis": 17.5,
+     "murs": 17.5,
+     "large": 16,
+     "large_murs": 16,
+     "long": 400,
+     "marge": 0
+    },
+    "retirer": [
+     [
+      -502.408425,
+      927.591475,
+      8.75,
+      13.0,
+      33.10049151461345
+     ]
+    ],
+    "ferme": [
+     [
+      -506.48,
+      916.36,
+      5.53,
+      0.45,
+      104.18
+     ]
+    ],
+    "barrieres": [
+     [
+      -505.14,
+      911.07,
+      -507.81,
+      921.64
+     ]
+    ]
+   },
+   {
+    "voisin": "pepiniere",
+    "porte": "arcade",
+    "version": 1,
+    "portee": 60,
+    "garde": true,
+    "coupe": {
+     "depuis": 0,
+     "large": 46,
+     "long": 150,
+     "murs": 13.5,
+     "large_murs": 46,
+     "marge": 0
+    },
+    "oter": [
+     [
+      [
+       -196.08,
+       990.18
+      ],
+      [
+       -201.71,
+       999.81
+      ],
+      [
+       -203.69,
+       998.64
+      ],
+      [
+       -198.06,
+       989.02
+      ]
+     ],
+     [
+      [
+       -186.87,
+       990.17
+      ],
+      [
+       -193.17,
+       1000.91
+      ],
+      [
+       -191.19,
+       1002.07
+      ],
+      [
+       -184.89,
+       991.33
+      ]
+     ]
+    ],
+    "ferme": [
+     [
+      -189.60843,
+      989.07294,
+      0.4,
+      5.6,
+      104.2002271571308
+     ]
+    ],
+    "barriere": [
+     -4.5,
+     6.8,
+     0.7
+    ]
+   },
+   {
+    "voisin": "pepiniere",
+    "porte": "rome",
+    "version": 1,
+    "portee": 60,
+    "garde": true,
+    "coupe": {
+     "depuis": 0,
+     "large": 36,
+     "long": 150,
+     "murs": 13.5,
+     "large_murs": 36,
+     "marge": 0
+    },
+    "oter": [
+     [
+      [
+       -129.01,
+       1014.36
+      ],
+      [
+       -137.11,
+       1017.4
+      ],
+      [
+       -137.92,
+       1015.25
+      ],
+      [
+       -129.82,
+       1012.2
+      ]
+     ]
+    ],
+    "ferme": [
+     [
+      -110.64718,
+      1009.48164,
+      0.4,
+      9.6,
+      104.2002271571308
+     ]
+    ],
+    "barriere": [
+     -9.6,
+     9.6,
+     0.6
     ]
    }
   ],
@@ -1188,8 +1344,11 @@
    ]
   }
  },
- "sha256": "57374e4de09b1f7bc5f638d0e36f8f51a7cd806414f384973f1cdef99b34832e",
+ "sha256": "22e195a8f9e9274b134f839f41081fce2bee5abf8d342939dc7098dfb476ab9b",
  "annexes": {
-  "augustin-malesherbes-v3.txt": "1732b8f5607fbe149171b32e5910e9d26814dda6b51d2ae5a657caffddbc3d11"
+  "augustin-malesherbes-v3.txt": "1732b8f5607fbe149171b32e5910e9d26814dda6b51d2ae5a657caffddbc3d11",
+  "augustin-pepiniere-v1.txt": "abd0c423e8669ebc14500816997cbe2d8df52f4cebaf3a39da05b5e66c7696fe",
+  "augustin-pepiniere-arcade-v1.txt": "8ff3031ebd8d2576c5d21280d12cac9a419336934498688ab1c9016e7a707424",
+  "augustin-pepiniere-rome-v1.txt": "570c0eb54980038f51a2964211da848b2b4a537a669d214807e9bd78703ed37c"
  }
 }

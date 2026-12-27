@@ -18,5 +18,5 @@ export const EXCEPTIONS = [
   { zone: 'madeleine', regle: 'budget-appels', max: 46, raison: '39 maillages et lots du paquet, 7 de l\'annexe du boulevard Malesherbes ; les vues de remplacement de la rue Tronchet (7) et de la rue Royale (8) ne se dessinent pas quand ces rues sont là' },
   // T673 (`rues-liaison.md`, « sansPlace à la porte ») : vu des deux côtés de la porte, en (-60 ; 514,3) et (-70,3 ; 522,8), tourné vers la rue Royale
   { zone: 'malesherbes', regle: 'catalogue', max: 1, raison: 'sansPlace de madeleine à la porte du lien : vers la rue Royale, les façades de la place de la Madeleine ferment la vue des deux côtés de la porte, rien de la Concorde ne s\'y voit paraître ni partir (112 puis 84 appels) ; reste la grue de l\'horizon de la place, au-dessus du boulevard' },
-  { zone: 'augustin', regle: 'budget-appels', max: 42, raison: '36 du paquet, 6 de l\'annexe du boulevard Malesherbes, dont ses houppiers et ses troncs (2) : sans eux le boulevard lointain était nu' },
+  { zone: 'augustin', regle: 'budget-appels', max: 43, raison: '36 du paquet, 6 de l\'annexe du boulevard Malesherbes, dont ses houppiers et ses troncs (2) : sans eux le boulevard lointain était nu ; T679 : 1 pour la barrière de la rue de la Pépinière, à moins de 43 m de sa porte' },
 ];

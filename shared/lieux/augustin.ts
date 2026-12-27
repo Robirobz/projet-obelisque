@@ -3,7 +3,7 @@ import type { ZoneCat } from '../zones';
 
 export const lieu: { rang: number; zone: ZoneCat } = { rang: 6, zone: {
   nom: "augustin",
-  version: 11,
+  version: 12,
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
@@ -20,5 +20,5 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 6, zone: {
   repli: ["repli-sol", "repli-volumes", "repli-mur", "repli-mur-dos", "repli-magasin", "repli-magasin-soleil", "repli-feuilles"],
   carrefour: ["haussmann", "pepiniere"],
   velos: [[-302.43, 935.53, 4.96], [-247.33, 950.2, 3.21]],
-  annexes: [{"voisin": "malesherbes", "version": 3}],
+  annexes: [{"voisin": "malesherbes", "version": 3}, {"voisin": "pepiniere", "version": 1, "portee": 40}, {"voisin": "pepiniere", "porte": "arcade", "version": 1, "portee": 60}, {"voisin": "pepiniere", "porte": "rome", "version": 1, "portee": 60}],
 } };
