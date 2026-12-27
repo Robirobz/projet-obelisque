@@ -1,6 +1,6 @@
-# Relevé : rue de la Pépinière, rue de Rome, rue de l'Arcade (T585, 27 déc. 2026)
+# Relevé : rue de la Pépinière, rue de Rome, rue de l'Arcade (T585, repris d'après photos T597, 27 déc. 2026)
 
-Entrée de la fiche `pepiniere`. **Repère** : origine (-501 ; 925) du jeu, y le long de la rue de la Pépinière vers la gare (cap 33,1°), x vers le sud-est. Marques : **[R]** relevé (OpenStreetMap, Ville de Paris), **[E]** estimé. Aucune photo : Wikimedia Commons et Panoramax refusés par le réseau de la séance (403) ; ni Google Maps ni Street View. **Toutes les teintes, enseignes et vitrines sont donc à vérifier sur photo.**
+Entrée de la fiche `pepiniere`. **Repère** : origine (-501 ; 925) du jeu, y le long de la rue de la Pépinière vers la gare (cap 33,1°), x vers le sud-est. Marques : **[R]** relevé (OpenStreetMap, Ville de Paris), **[E]** estimé. Photos depuis T597 : Panoramax, 3 443 images dans le cadre, presque toutes de la Ville de Paris (licence Etalab 2.0, juin 2024 à août 2025), regardées en planches hors du dépôt, jamais versées ni décalquées ; ni Google Maps ni Street View. Ce qui porte « photo » a été vu, le reste est à l'estime.
 
 ## Voies [R]
 
@@ -21,103 +21,109 @@ Entrée de la fiche `pepiniere`. **Repère** : origine (-501 ; 925) du jeu, y le
 Liste : `tools/lieux/pepiniere/notables.json`. Rang 1 : caserne et Cercle (dessinés par `augustin`, côté nord y < 67), gare Saint-Lazare au bout de la rue (dessinée par `havre`, vue à faire T591), édicule Guimard (posé, à juger T586). Mérimée PA00088852 (126 rue de Provence) est derrière l'îlot nord de Rome, pas sur ces rues.
 
 ## Commerces
-x;y : point du relevé dans le repère (se donne tel quel à `style.commerces`, `[[x, y], L, clef]`, après l'avoir ramené au mur) ; L : longueur de devanture en mètres, **[E]** d'après l'écart des voisins. Source : « C » teintes de la charte connue de la marque (de mémoire), « C (lieu) » reprises d'un autre lieu, « E » inventées, « O » relevé seul ; la date est celle du dernier passage OpenStreetMap. Un astérisque marque un nom neuf **non cherché** sur le web ni au registre ; les autres noms neufs non plus, sauf ceux repris de `commerces.md` (Starbrick Coffee, Renaudot, Clarkelin, Nicodème).
+x;y : point dans le repère (tel que posé, `style.commerces`) ; L : longueur de devanture en mètres, à l'estime. Source : « photo aaaa-mm » vu sur photo (teintes et lettres lues sur l'image, pas mesurées), « E » à l'estime, « O » relevé OpenStreetMap seul. Les noms du jeu ont été cherchés sur le web par lots le 27 déc. (aucun résultat) ; registre INPI : à vérifier à la main.
 
-### Pépinière, côté nord (à gauche en allant à la gare ; y < 67 : sous la façade de la caserne, dessinée par `augustin`)
+### Pépinière, côté nord (y < 79 : pied du Cercle, entre ses travées géantes, dans l'ordre vu)
 
-| x;y | L | Métier | Réel | Jeu | Devanture, store, lettres, lumière | Enseigne | Vitrine | Source, date |
+| x;y | L | Métier | Réel | Jeu | Devanture, store, lettres | Enseigne | Vitrine | Source |
 |---|---|---|---|---|---|---|---|---|
-| -12;0 | 6 | restaurant | Vivaio | La Pousse* | bois clair, store écru, vert, chaude | bandeau | tables, plantes | E 2023-07 |
-| -13;-8 | 6 | restauration rapide | Midoré | Midoria* | vert d'eau, sans, blanc, neutre | bandeau bas de casse | bols, étals | E 2024-04 |
-| -13;8 | 6 | café-tabac | Le Pot à Tabac | La Blague Dorée* | bordeaux, store bordeaux, or, chaude | bandeau + carotte rouge | comptoir, présentoirs | E 2022-06 |
-| -13;18 | 7 | centre médico-dentaire | Centre médico-dentaire Pépinière | Centre Dentaire | blanc, sans, bleu, froide | bandeau + croix | verre dépoli | E 2025-04 |
-| -13;26 | 7 | cigarette électronique | No Smoking Club | Le Club Sans Cendre | noir, sans, blanc, froide | bandeau | fioles en rangées | E 2026-12 |
-| -13;32 | 6 | pressing | Maison Le Marois | Pressing Valmarin* | bleu nuit, store bleu, blanc, neutre | bandeau empattements | chemises sur cintres | E 2024-10 |
-| -13;38 | 8 | sushi | Sushi Lounge | Sushi Hanabi* | noir, sans, blanc et rouge, chaude | bandeau | comptoir, plateaux | E 2024-08 |
-| -13;47 | 8 | opticien | Optique St Augustin | Optique | gris anthracite, sans, blanc, froide | bandeau + drapeau lunettes | montures en lignes | E 2024-10 |
-| -15;54 | 6 | onglerie | One Nails | Ongles d'Opale* | rose pâle, store rose, noir, froide | bandeau | flacons, tables | E 2025-04 |
-| -15;60 | 10 | pizza (parts) | Slice Pizza Club | La Part Ronde | rouge tomate, store rouge, crème, chaude | bandeau gras | four, parts | E 2025-01 |
-| -14;73 | 12 | pizza, même maison | Slice Pizza Club | La Part Ronde | idem | drapeau | idem | E 2025-01 |
-| -14;104 | 12 | opticien (chaîne) | Optical Center | Optique Centrale | blanc, sans, rouge et noir, froide | bandeau large | murs de montures | C 2024-07 |
-| -13;123 | 12 | restaurant | Le Belleval | Le Bellevue d'Augustin* | bordeaux, store bordeaux, or, chaude | store + bandeau, terrasse | banquettes, lampes | E 2026-07 |
-| -11;134 | 12 | assurance (marque) | Maaf | Assurance | blanc, sans, vert et rouge, neutre | caisson | affiches neutres | C 2024-08 |
-| -12;157 | 12 | bazar (chaîne) | Normal | Ordinaire | blanc et turquoise, sans, noir, froide | bandeau long | rayons serrés | C 2026-09 |
-| -15;175 | 12 | tissus | Modes et Travaux | Fils et Fuseaux* | vert sombre, sans, crème, chaude | bandeau empattements | rouleaux de tissu | E 2026-07 |
-| -13;203 | 12 | supérette (chaîne) | Carrefour City | Croisée Ville | blanc et vert, sans, blanc, froide | caisson large | rayons, fruits | C 2025-08 |
-| -20;218 | 11 | hôtel | Best Western Premier Opéra Diamond | Hôtel Diamantine* | pierre, auvent noir, or, chaude | lettres dorées + drapeaux | hall, porte vitrée | E 2025-08 |
-| -9;226 | 9 | café | GoodNews | Bonne Gazette | bleu pétrole, store écru, blanc, chaude | bandeau | comptoir, tasses | E 2025-08 |
-| -27;236 | 6 | brasserie (angle Saint-Lazare) | Le Départ | Le Quai des Adieux* | rouge sombre, store rouge, or, chaude | store, terrasse | tables | E 2026-07 |
-| -20;237 | 4 | café (chaîne) | Starbucks | Starbrick Coffee | vert sombre, stores à lames écrues, crème, chaude | grandes capitales, emblème comète | fauteuils | C (havre) 2025-06 |
+| -13;-8 | 6,5 | boulangerie, restauration | Midoré | Midorel | noire, store noir, lettres blanches | lambrequin | pains | photo 2025-07 |
+| -13;0 | 6,5 | restaurant | Vivaio | Vivarola | sombre, sans store, blanc | bandeau (en vrai : drapeau noir) | tables | photo 2025-07 |
+| -13;8 | 6,5 | café-tabac | Le Pot à Tabac | La Blague Dorée | bordeaux, store bordeaux, or | store + losange rouge | comptoir | photo 2025-07 (store vu, nom non lu) |
+| -13;15 | 6,5 | habillement femme | Lemon | Zestine | blanche, sans, script noir | bandeau | robes sur bustes | photo 2025-07 |
+| -13;22 | 6,5 | centre médico-dentaire | Centre médico-dentaire Pépinière | Centre Dentaire | noire, sans, capitales blanches | bandeau | verre dépoli | photo 2025-07 |
+| -13;30 | 6,5 | cigarette électronique | No Smoking Club | Le Club Sans Cendre | panneau blanc à filet orangé, lettres rouge orangé | bandeau | fioles | photo 2025-07 |
+| -13;37 | 6,5 | pressing | Maison Le Marois (l'enseigne dit « Pressing ») | Pressing | bois gris-bleu, sans, capitales blanches espacées | bandeau | chemises | photo 2025-07 |
+| -13;45 | 6,5 | sushi | Sushi Lounge | Sushi Velours | noire, sans, blanc et pastille rouge | bandeau | comptoir | photo 2025-07 |
+| -13;52 | 6,5 | opticien (deux baies) | Optique St Augustin | Optique | noire, sans, blanc | bandeau + drapeau lunettes | montures, portrait | photo 2025-07 |
+| -15;60 | 6,5 | onglerie | One Nails | Ongles d'Opale | sombre, store rouge orangé, blanc | lambrequin | tables | photo 2025-07 |
+| -15;67 | 6,5 | pizza | Slice Pizza Club | La Part Ronde | cadres rouge orangé, sans, crème | bandeau | comptoir | photo 2025-07 (nom non lu) |
+| -14;75 | 6,5 | traiteur asiatique | (traiteur asiatique, nom non lu) | Traiteur Asiatique | bandeau taupe, store crème, script noir et pastille rouge | bandeau | comptoir | photo 2025-07 |
+| -12;84 | 8 | local à louer | (vacant, « boutique à louer ») | — | sombre, rideau | aucune | rideau | photo 2025-07 |
+| -12;93 | 6 | salon (métier non lu) | (emblème « B » blanc, nom non lu) | (sans nom) | gris sombre | aucune | fauteuils | photo 2025-07 |
+| -12;104 | 12 | opticien (chaîne) | Optical Center | Optique Centrale | bandeau noir, capitales blanches grasses, intérieur blanc | bandeau large | murs de montures | photo 2025-07 |
+| -11;123 | 12 | hôtel, restaurant, bar | Belleval | Belvalon | bois vert très sombre à petits bois, capitales blanches | bandeau (en vrai aussi bannière verticale) | banquettes | photo 2025-07 |
+| -11;135 | 12 | assurance (marque) | Maaf | Assurance | gris clair, filet bleu canard | bandeau | affiches neutres | photo 2025-07 |
+| -10;157 | 12 | bazar (chaîne) | Normal | Ordinaire | anthracite, cartouche vert d'eau à lettres noires | cartouche | rayons serrés | photo 2025-07 |
+| -10;168 | 9 | tissus, mercerie | Les Coupons de Saint-Pierre | Coupons Saint-Paulin | blanche, lettres rouges | bandeau | rouleaux | photo 2025-07 |
+| -9;190 | 8 | réalité virtuelle | Sparkling VR | Pétille VR | noire, capitales blanches | bandeau | écrans | photo 2025-07 |
+| -8;203 | 12 | supérette (chaîne) | Carrefour City | Croisée Ville | gris clair, bandeau blanc, lettres vertes | bandeau | rayons | photo 2025-07 |
+| -8;218 | 11 | hôtel | Best Western Premier Opéra Diamond | Hôtel Diamantine | noire, marquise noire, or | lettres dorées | hall | photo 2025-08 |
+| -8;228 | 9 | café | GoodNews | Bonne Gazette | sombre, sans, blanc | bandeau | comptoir | photo 2025-07 (devanture sombre vue, nom non lu) |
+| -20;241 | 4 | café (chaîne) | Starbucks | Starbrick Coffee | sombre, emblème rond vert | capitales, emblème comète | fauteuils | photo 2025-08 |
+| -30;237 | 6 | brasserie (angle Saint-Lazare) | Le Départ | Le Quai des Adieux | rouge sombre, store rouge, or | store, terrasse | tables | E 2026-07 |
 
 ### Pépinière, côté sud
 
-| x;y | L | Métier | Réel | Jeu | Devanture, store, lettres, lumière | Enseigne | Vitrine | Source, date |
+| x;y | L | Métier | Réel | Jeu | Devanture, store, lettres | Enseigne | Vitrine | Source |
 |---|---|---|---|---|---|---|---|---|
-| 12;19 | 9 | opticien | Optique de la pépinière | Optique | bois foncé, sans, blanc, neutre | bandeau | montures | E 2024-08 |
-| 10;28 | 11 | habillement homme | Les Nouveaux Ateliers | L'Établi du Tailleur | bleu nuit, sans, blanc, chaude | bandeau fin | bustes, chemises | E 2024-10 |
-| 11;40 | 12 | automobile (vitrine) | Renault | Renaudot | jaune et noir, sans, noir, froide | bandeau, emblème à nous | une voiture | C (augustin) 2026-08 |
-| 10;68 | 12 | assurance (marque) | Macif | Assurance | blanc et bleu, sans, bleu, neutre | caisson | affiches neutres | C 2026-12 |
-| 10;81 | 12 | habillement | Attitude Diffusion | Allure* | noir, sans, blanc, chaude | bandeau | mannequins | E 2024-10 |
-| 13;115 | 12 | chaussures (chaîne) | TBS | TB Mer | bleu marine, store bleu, blanc, neutre | bandeau | bottines, cordages | C 2023-11 |
-| 11;120 | 8 | avocats (bureaux) | Axial Avocats | (aucune enseigne : plaque) | porte d'immeuble | plaque laiton | rideaux | E 2026-04 |
-| 11;130 | 10 | consulat | Consulat général de Côte d'Ivoire | Consulat | porte cochère, plaque | plaque, hampe sans drapeau copié | fermé | E 2026-04 |
-| 19;140 | 12 | hôtel | Océanic | Hôtel Les Embruns* | bleu et pierre, auvent bleu, blanc, chaude | auvent, drapeau | hall | E 2023-07 |
-| 11;154 | 8 | opticien | New Regard | Oeil Neuf* (les lettres du jeu n'ont pas de Œ) | blanc, sans, noir, froide | bandeau | montures | E 2024-10 |
-| 11;157 | 7 | fleuriste | Fleurs St Lazare | Fleurs de la Gare* | vert bouteille, store vert, crème, neutre | store + bandeau | seaux de fleurs sur le trottoir | E 2025-08 |
-| 13;168 | 12 | centre médical (marque) | Centre Médical Ramsay Santé | Centre Médical | blanc, sans, bleu, froide | bandeau + croix | verre dépoli | E 2026-07 |
-| 13;188 | 12 | opticien | Centre Optique Saint Lazare | Optique | gris, sans, blanc, froide | bandeau | montures | E 2024-08 |
-| 16;225 | 12 | poste | La Poste St Lazare | Poste | jaune, sans, bleu nuit, froide | caisson jaune | automates, comptoirs | C 2025-08 |
-| 15;237 | 12 | esthétique médicale | Laser Médical et Esthétique Pasquier | Soins Laser | blanc, sans, gris, froide | bandeau | verre dépoli | E 2026-02 |
-| 17;255 | 12 | café (pointe) | La Cour de Rome | Le Parvis de Rome* | rouge sombre, store rouge, or, chaude | store sur l'arrondi, terrasse | tables rondes | E 2025-04 |
+| 9;18 | 9 | opticien | Optique de la pépinière | Optique | noire, sans, blanc | bandeau + drapeau lunettes | montures, portrait | photo 2025-07 |
+| 9;28 | 11 | habillement homme | Les Nouveaux Ateliers | L'Établi du Tailleur | pierre, baies sombres, capitales noires fines sur la pierre | lettres sur pierre | bustes | photo 2025-07 |
+| 9;40 | 12 | automobile (vitrine) | Renault | Renaudot | pierre, panneaux noirs, emblème blanc (le nôtre : `renaudot`, jaune, repris d'`augustin`) | bandeau | une voiture | photo 2025-07 |
+| 8;65 | 12 | assurance (marque) | Macif | Assurance | pierre, baies sombres, lettres bleues | lettres sur pierre | affiches neutres | photo 2025-07 |
+| 8;81 | 12 | habillement | Attitude Diffusion | Tournure | pierre, script noir sur la pierre | lettres sur pierre | mannequins | photo 2025-07 |
+| 8;108 | 12 | chaussures, vêtements (chaîne) | TBS | TB Mer | bandeau blanc, lettres bleues penchées, store bleu | bandeau | bottines | photo 2025-07 |
+| 9;118 | 8 | porte d'immeuble (avocats) | Axial Avocats | (plaque) | porte de chêne | plaque | — | photo 2025-07 (porte vue) |
+| 9;128 | 7 | consulat | Consulat général de Côte d'Ivoire | Consulat | porte sombre, plaque ; drapeau au balcon non dessiné | plaque | fermé | photo 2025-07 |
+| 9;135 | 5 | articles de danse | FlashDance | Éclair Danse | bandeau beige, lettres brunes | bandeau | tenues | photo 2025-07 |
+| 9;140 | 6 | hôtel | Océanic | Hôtel Atlantelle | marquise grise, enseigne verticale « hôtel » en vrai | auvent | hall | photo 2025-07 |
+| 10;146 | 4,6 | cosmétiques | Korean Cosmetic | Cosmétique de Séoul | bandeau bleu, capitales blanches | bandeau | flacons | photo 2025-07 |
+| 10;152 | 6,6 | opticien | New Regard | Oeil Neuf | bandeau blanc, capitales noires, intérieur très clair | bandeau | montures | photo 2025-07 |
+| 10;158 | 4,2 | fleuriste | Fleurs St Lazare | Fleurs | store jaune, lettres noires | store | feuillages | photo 2025-07 |
+| 10;166 | 12 | centre médical (marque) | Centre Médical Saint-Lazare, Ramsay Santé | Centre Médical | toute en verre dépoli gris-bleu | lettres sur le verre | verre dépoli | photo 2025-07 |
+| 11;186 | 5,4 | opticien | Centre Optique Saint Lazare | Optique | noire, blanc, emblème lunettes | bandeau + drapeau | montures | photo 2025-08 |
+| 11;192 | 5,4 | audioprothèse, même maison | Centre Audition | Audition | bandeau noir, capitales blanches | bandeau | verre dépoli | photo 2025-08 |
+| 12;225 | 12 | poste | La Poste St Lazare | Poste | portail de pierre, enseigne en drapeau jaune (en travaux, palissade blanche) | lettres sur pierre + drapeau | automates | photo 2025-07 |
+| 14;242 | 9 | esthétique médicale | Laser Médical et Esthétique Pasquier | Soins Laser | panneaux blancs, verre dépoli | bandeau | verre dépoli | photo 2025-07 (devanture vue, nom non lu) |
+| 15;253 | 4 | café (pointe) | La Cour de Rome | Le Parvis de Rome | sombre, stores rouge orangé, terrasse | store | tables | photo 2025-07 |
 
 ### Rue de Rome, côté sud (de la gare vers Haussmann)
 
-| x;y | L | Métier | Réel | Jeu | Devanture, store, lettres, lumière | Enseigne | Vitrine | Source, date |
+| x;y | L | Métier | Réel | Jeu | Devanture, store, lettres | Enseigne | Vitrine | Source |
 |---|---|---|---|---|---|---|---|---|
-| 18;271 | 12 | assurance (marque) | GMF (2 points) | Assurance | blanc, sans, vert, neutre | caisson | affiches neutres | C 2024-02 |
-| 70;312 | 12 | banque | LCL | Banque | bleu nuit et jaune, sans, blanc, froide | caisson + drapeau | automates | C 2026-09 |
-| 77;320 | 9 | horloger | Atelier R. de Febres | L'Atelier du Balancier | bois sombre, sans, or, chaude | bandeau empattements | cadrans, établi | E 2025-07 |
-| 82;325 | 12 | reprographie (chaîne) | Copy-Top | Copie-Comète | blanc et rouge, sans, blanc, froide | bandeau | photocopieurs | C 2023-03 |
-| 98;333 | 12 | chaussures (chaîne) | Finsbury | Finsbridge | vert anglais, sans, or, chaude | empattements dorés | souliers en rangs | C 2023-08 |
-| 102;337 | 9 | audioprothèse (marque de soin) | Amplifon | Audition | blanc et rouge, sans, rouge, froide | caisson | verre, affiches neutres | C 2023-08 |
-| 112;343 | 11 | librairie, club (à vérifier : sans doute fermé, donnée 2020) | France Loisirs | (rideau baissé, sans nom) | devanture grise | aucune | rideau | E 2020-07 |
-| 129;338 | 10 | chaussures (face Haussmann) | Clarks | Clarkelin | bois clair, sans, noir, neutre | bandeau | souliers | C (augustin) 2025-08 |
-| 132;348 | 7 | caviste (face Haussmann) | Nicolas | Nicodème | rouge lie-de-vin, sans, crème, chaude | bandeau, drapeau grappe | bouteilles | C (augustin) 2026-09 |
-| 133;357 | 6 | brasserie (arrondi Haussmann) | Triadou Haussmann | Le Troubadour* | vert sombre, store vert, or, chaude | store courbe, terrasse | banquettes | E 2026-07 |
+| 14;269 | 12 | assurance (marque) | GMF | Assurance | pierre, baie à cadre bleu ; immeuble sous échafaudage en 2024 et 2025 | lettres sur pierre | affiches neutres | photo 2024-06 |
+| 67;314 | 6 | banque | LCL | Banque | pierre à grilles, pas de devanture, drapeau bleu en vrai | lettres sur pierre | grilles | photo 2024-12 |
+| 73;318 | 9 | horloger | Atelier R. de Febres | L'Atelier du Balancier | rideau gris baissé, script | bandeau | rideau | photo 2024-12 |
+| 82;325 | 12 | reprographie (chaîne) | Copy-Top | Copie-Comète | noire, caisson rouge orangé, blanc | bandeau | écrans | photo 2025-07 |
+| 92;332 | 12 | chaussures (chaîne) | Finsbury | Finsbridge | noire, store noir, crème | lambrequin | souliers | photo 2025-07 |
+| 101;339 | 9 | audioprothèse (marque de soin) | Amplifon | Audition | bandeau rouge, blanc | bandeau | verre | photo 2025-07 |
+| 109;344 | 7 | librairie, club (ouvert en déc. 2024) | France Loisirs | Franc Lecteur | bandeau bleu gris, pastille orange, blanc | bandeau | livres | photo 2024-12 |
+| 114;348 | 4 | papeterie | (enseigne verticale « papeterie », nom non lu) | Papeterie | bois brun | bandeau | livres | photo 2024-12 |
+| 131;337 | 10 | chaussures (face Haussmann) | Clarks | Clarkelin | noire, script blanc | bandeau | souliers | photo 2024-06 |
+| 134;347 | 7 | caviste (face Haussmann) | Nicolas | Nicodème | rouge lie-de-vin, crème | bandeau | bouteilles | C (augustin) |
+| 136;353 | 4 | brasserie (arrondi Haussmann) | Triadou Haussmann | Le Trianou | sombre, stores rouge orangé fleuris, script or | store, terrasse | banquettes | photo 2024-07 |
 
 ### Rue de Rome, côté nord
 
-| x;y | L | Métier | Réel | Jeu | Devanture, store, lettres, lumière | Enseigne | Vitrine | Source, date |
+| x;y | L | Métier | Réel | Jeu | Devanture, store, lettres | Enseigne | Vitrine | Source |
 |---|---|---|---|---|---|---|---|---|
-| 26;329 | 12 | habillement femme (cour de Rome) | Miss Coquines | Mademoiselle Malice* | fuchsia, sans, blanc, froide | bandeau penché | mannequins | E 2024-05 |
-| 49;331 | 12 | chocolatier (angle) | Les chocolats Yves Thuriès | Chocolats du Tourier | brun chocolat, store brun, or, chaude | bandeau empattements | pyramides de boîtes | C 2026-12 |
-| 50;338 | 12 | cabinet médical | (sans nom) | Cabinet Médical | porte, plaque | plaque | verre dépoli | E 2025-07 |
-| 89;357 | 12 | intérim (angle) | i-men | Intérim | blanc, sans, noir, froide | bandeau | affichettes | E 2025-07 |
-| 95;362 | 8 | compléments alimentaires | KOT | KAOU | blanc et vert tendre, sans, noir, froide | bandeau | pots, sachets | C 2025-07 |
-| 102;367 | 8 | chaussures | Via International | Via Lointaine* | noir, sans, blanc, chaude | bandeau | souliers | E 2022-09 |
-| 107;372 | 8 | vêtements de loden | Maison du Loden | La Cape de Laine* | vert loden, sans, crème, chaude | bandeau empattements | manteaux verts | E 2025-07 |
-| 114;377 | 11 | restaurant italien | Little Romeo | Petit Rinaldo* | terre cuite, store rayé, crème, chaude | bandeau, terrasse | nappes à carreaux | E 2026-02 |
-| 125;385 | 10 | restaurant | Le Saint Amour | Le Doux Sentiment* | bordeaux, store bordeaux, or, chaude | store + terrasse | banquettes | E 2026-07 |
-| 126;401 | 6 | banque (rue de côté) | Tejarat | Banque | blanc, sans, bleu, froide | caisson | fermé | E 2024-07 |
-| 127;394 | 6 | coutellerie (rue de côté) | Laguiole en Aubrac | Coutellerie des Burons* | bois, sans, crème, chaude | bandeau | couteaux en éventail | E 2026-07 |
-| 147;401 | 6 | cave et dégustation (pointe est) | Global Spirits & Wine Experience Center | Chai du Monde* | noir, sans, cuivre, chaude | bandeau | bouteilles | E 2026-07 |
+| 25;327 | 12 | habillement femme (cour de Rome) | Miss Coquines | — | rideau gris baissé | aucune | rideau | photo 2024-07 |
+| 53;334 | 12 | chocolatier (angle) | Les chocolats Yves Thuriès | Chocolats du Tourier | brun presque noir, stores noirs, script or | store | boîtes | photo 2024-12 |
+| 54;347 | 12 | cabinet médical | (sans nom) | Cabinet Médical | pierre à grille, plaque | plaque | verre dépoli | photo 2025-07 |
+| 90;356 | 10 | intérim (angle) | i-men | Intérim | bandeau gris, vitrage sombre toute hauteur, lettres bleu canard en vrai (claires ici, pour se lire) | bandeau | affichettes | photo 2025-07 |
+| 97;361 | 7 | compléments alimentaires | KOT | KAOU | grise, lettre rouge orangé | bandeau | pots | photo 2024-07 |
+| 103;365 | 7 | chaussures | Via International | Via Lointaine | noire, blanc | bandeau | souliers | E (devanture sombre vue) |
+| 109;369 | 7 | vêtements de loden | Maison du Loden | La Cape de Laine | vert loden, crème | bandeau | manteaux | E |
+| 116;374 | 9 | restaurant italien | Little Romeo | Petit Rinaldo | sombre, stores vert sombre à emblème crème, terrasse en rotin | store | nappes | photo 2024-12 |
+| 123;380 | 8 | restaurant (angle) | Le Saint Amour | Le Doux Sentiment | sombre, stores rouge orangé fleuris | store, terrasse | banquettes | photo 2024-07 (nom non lu) |
+| 130;394 | 6 | coutellerie (rue de côté) | Laguiole en Aubrac | Coutellerie des Burons | bois, crème | bandeau | couteaux | E |
+| 130;401 | 6 | banque (rue de côté) | Tejarat | Banque | blanc, bleu | caisson | fermé | E |
+| 143;405 | 6 | cave et dégustation (pointe est) | Global Spirits & Wine Experience Center | Chai des Cinq Mers | noir, cuivre | bandeau | bouteilles | E |
 
-### Rue de l'Arcade, côté ouest
+### Rue de l'Arcade (côté ouest, y vers 292 ; côté est, y vers 302)
 
-| x;y | L | Métier | Réel | Jeu | Devanture, store, lettres, lumière | Enseigne | Vitrine | Source, date |
+| x;y | L | Métier | Réel | Jeu | Devanture, store, lettres | Enseigne | Vitrine | Source |
 |---|---|---|---|---|---|---|---|---|
-| 28;284 | 12 | conseil-formation (angle) | Prévéam - Centre Rome | Centre Conseil | blanc, sans, bleu, neutre | bandeau | bureaux | E 2025-11 |
-| 47;290 | 12 | coiffeur | Joffo | Coiffure Joseph* | noir, sans, blanc, chaude | bandeau | fauteuils, miroirs | E 2023-07 |
-| 56;289 | 6 | intérim | LIP Intérim & Recrutement | Intérim | blanc et orange, sans, blanc, froide | bandeau | affichettes | E 2025-04 |
-| 59;291 | 4 | local vide | (vacant) | — | devanture grise, rideau baissé | aucune | rideau | O 2024-03 |
+| 27;285 | 12 | conseil-formation (angle) | Prévéam - Centre Rome | Centre Conseil | blanc, bleu | bandeau | bureaux | E |
+| 44;293 | 12 | coiffeur | Joffo | Coiffure Jofane | cadres noirs, bandeau blanc, lettres rouges | bandeau | fauteuils | photo 2024-07 |
+| 54;292 | 6 | grill | Grill Saint Lazare (à la place de l'agence d'intérim du relevé) | Grill | sombre, lettres dorées | bandeau | grill | photo 2024-07 |
+| 59;292 | 4 | local vide | (vacant) | — | grise, rideau | aucune | rideau | O 2024-03 |
+| 81;302 | 12 | intérim (bureaux) | Groupe ergalis | Intérim | bandeau blanc à point orangé, verre dépoli | bandeau | bureaux | photo 2024-06 |
+| 95;301 | 8 | bureaux (le café du relevé n'est pas vu) | Ozincontournables au relevé | (sans nom) | métal sombre, verre dépoli | aucune | verre | photo 2024-06 |
+| 106;301 | 6 | tapis | (« L'Arcade… », lavage et restauration de tapis, nom non lu en entier) | Tapis | bandeau blanc, capitales noires | bandeau | tapis | photo 2025-07 |
+| 121;308 | 12 | café (angle Haussmann) | L'Arcade Haussmann | L'Arche du Boulevard | bois bleu nuit presque noir, store noir, blanc | store | tables | photo 2025-07 |
 
-### Rue de l'Arcade, côté est
-
-| x;y | L | Métier | Réel | Jeu | Devanture, store, lettres, lumière | Enseigne | Vitrine | Source, date |
-|---|---|---|---|---|---|---|---|---|
-| 81;305 | 12 | intérim (bureaux) | Groupe ergalis | Intérim | blanc, sans, bleu, neutre | bandeau | bureaux | E 2024-03 |
-| 95;304 | 12 | café | Ozincontournables | Le Comptoir des Vins* | zinc et bois, store gris, blanc, chaude | bandeau | zinc, ardoise | E 2022-11 |
-| 116;306 | 12 | café (angle Haussmann) | L'Arcade Haussmann | Le Café des Voûtes* | vert sombre, store vert, or, chaude | store, terrasse | tables | E 2025-08 |
+Le reste de la rue de l'Arcade est un mur de pierre à refends et à grilles (banque) : pas de commerce à y poser.
 
 ## Écartés
 Hors des trois rues (faces Haussmann, Saint-Lazare, Isly ou rues de côté fermées) : Saint-Augustin (café), un centre dentaire, Voisin, Chez Le Crêpier, eba, FedEx, Centre Optical, Chez Haki, La Pause Libanaise, Gobuns, Aime la vie, happy bò-bún, Miyabi Matcha, et deux points d'opticien sans nom (doublons probables de New Regard).
@@ -131,3 +137,16 @@ Hors des trois rues (faces Haussmann, Saint-Lazare, Isly ou rues de côté ferm�
 - **Couloir de bus** : une ligne continue à 3,3 m de la rive droite (en allant à la gare), de y 10 à 226, coupée aux passages, et le mot BUS au sol quatre fois. Le côté, la largeur et la piste à contresens du relevé ne sont pas vérifiés ; la piste n'est pas dessinée.
 - **Consoles d'éclairage** : 17, en quinconce tous les 30 m sur les trois rues, potence de 1,25 m et lanterne à 6,2 m. Forme à l'estime.
 - **Métro** : l'édicule de verre du brouillon est remplacé par un entourage de fonte (socle de pierre, balustrade à écussons, deux candélabres à bouton orangé, enseigne jaune entre eux, sans lettres). C'est le type courant de ces entrées de 1900, dessiné de mémoire : **non comparé à la vraie**, ni sa place ni son sens.
+
+## T597 (27 déc. 2026) : repris d'après photos
+
+Photos : Panoramax, surtout les prises de la Ville de Paris de juin 2024 à août 2025, vues vers l'avant depuis la chaussée (une tous les 2,5 m), recadrées en planches par côté de rue. Limites : une façade se lit de biais, entre 10 et 30 m devant l'appareil ; aucune vue de face du côté nord de la Pépinière ; lettres lisibles à partir de 30 cm de haut environ.
+
+- **Commerces** : 75 posés. 66 lignes du tableau portent « photo ». Changés par rapport au relevé : la plupart des teintes à l'estime (les devantures de la Pépinière sont surtout noires, les stores rouge orangé), six commerces absents du relevé ajoutés (habillement, traiteur asiatique, réalité virtuelle, danse, cosmétiques, papeterie), le second point de pizza remplacé par un local à louer, le club de livres rouvert, la boutique de la cour de Rome fermée. Sur la pierre (côté sud, y 28 à 85, immeuble plus récent et plus plat) les enseignes sont des lettres posées sur le mur, sans bandeau : `pierre=True`.
+- **Pied du Cercle** : le rez-de-chaussée est bien tout en boutiques entre les travées, avec deux portes à grille ; douze commerces dans l'ordre vu.
+- **Couloir de bus** : vu à droite en allant à la gare (côté sud), séparé de la chaussée par une bordure basse claire d'environ 0,5 m, de y 5 à 160 environ, puis lignes peintes ; la bordure est une bande de 0,45 m à 3,4 m de la rive (plate : pas de relief). Le mot BUS au sol n'est pas vu sur les photos (zébras en vrai) : laissé.
+- **Consoles d'éclairage** : vues sur trois façades (y 36 et 97 au nord, 183 au sud), bras court et lanterne vers le haut du premier étage ; nombre, pas et hauteur exacte non mesurés, inchangés.
+- **Métro** : la notice Mérimée PA00088872 dit « entourage de l'accès à l'angle de la rue de Rome et de la rue de l'Arcade » (inscrit le 12 février 2016) : un entourage, pas un édicule vitré, à la place du relevé. Sur les photos de 2024 et 2025 ce trottoir est couvert de vélos attachés à une rambarde basse ; ni candélabres ni enseigne ne s'y lisent. Forme et place gardées, sens de la descente non vérifié.
+- **Hauts des façades** : immeubles de pierre à balcons filants aux deuxième et cinquième étages, combles de zinc et d'ardoise : conforme au brouillon. Non refait : l'immeuble plus plat du côté sud (y 28 à 85), les échafaudages, l'hôtel à lettres sur balcon au bout de la rue (hors de l'aire).
+- **Bout de la rue, côté gare** (`havre` v13) : la bulle de verre est à (-50 ; 281) de ce repère, à 50 m à gauche de l'axe ; son parvis dallé couvre x -76 à 0, y 260 à 338, donc une bande de 9 m sur 34 de notre aire (x -9 à 0, y 262 à 296), que ce paquet dessine en trottoir clair. Rien ne se contredit tant que `havre` dessine son dallage par-dessus ; la vue de la cour sans `havre` chargé (bulle, gare) reste à tirer de son paquet (T591).
+- **Noms** : 38 noms neufs cherchés sur le web en sept lots le 27 déc., aucun commerce trouvé ; « Optique Centrale » et « Ordinaire » (T586) ne l'ont pas été ; le moteur de recherche ne garantit pas les requêtes à plusieurs noms : INPI et recherche nom par nom à faire à la main.

@@ -7571,3 +7571,13 @@ Paquet v2, constructeur `tools/lieux/commun/pepiniere.py`, commerces `boutiques_
 - Paquet v2 (`lieu.mjs`) : 1 656 432 octets, 1 236 771 téléchargés, 52 428 triangles au pire, 20 appels (21 au brouillon), textures 22,3 Mio (16,1 au brouillon) : le plafond de 20 Mio du carrefour n'est pas tenu, chiffres et proposition dans `docs/lieux/vignon.md`.
 - Vues du jeu (logiciel, 12 poses, avant → après) : 26 à 51 appels → 28 à 53 ; 47 000 à 82 000 triangles → 70 000 à 129 000.
 - Contrôle : `npm run check -- --lieu vignon` vert (tsc, docs, lieu, zones 235 essais). Non lancés : vitest entier, toute suite de rendu, temps d'image. Rien vu sur un vrai iPhone.
+
+## T597 : `pepiniere` repris d'après photos, paquet v3 (27 déc., builder-visual, branche `t597-pepiniere`)
+
+- **Photos** : liste Panoramax par pavés (`/api/search?limit=1000&bbox=…`, 12 pavés, 3 443 images), positions ramenées au repère du lieu par `projection` ; sur ces rues presque tout vient d'un véhicule de la Ville (Etalab 2.0, 2024-06 à 2025-08) qui regarde **vers l'avant** : pas de vue de face des façades. Recette qui marche : une image tous les 12 m, moitié gauche et moitié droite recadrées entre 24 et 60 % de la hauteur, trois colonnes de 520 px ; on lit une enseigne à partir de 30 cm de lettres. Rien n'est versé.
+- **Commerces** : 75 posés (`style.commerces`), tableau refait (`docs/details-pepiniere.md`) ; pied du Cercle : 12 commerces dans l'ordre vu.
+- **Triangles** : `caches.py pepiniere` (1 min 34 s, 7 016 yeux) ôte 2 042 triangles jamais vus sur 49 518 ; `CA.retirer` branché dans `pepiniere.py construire`. Pire vue 52 585 → 49 310.
+- **Textures** : atlas du Cercle à 70 % (717 × 468) : 21,6 → 21,4 Mio (89 %).
+- **Mesures v3** : 1 588 624 octets, 1 186 025 téléchargés, 25 appels. Six vues `--vue`, avant → après : 27 appels (inchangé), 64 888 → 64 261 triangles devant le Cercle ; 71 appels, 187 159 → 185 245 côté sud ; 47 appels, 106 029 → 103 969 rue de Rome ; 43 → 41 appels, 81 787 → 78 685 au bout de la rue.
+- **Contrôle** : `npm run check -- --lieu pepiniere` : tsc, lieu, zones (233) verts ; `docs` rouge sur `mathurins-v2.txt` seul (T598).
+- **Non fait, non vérifié** : `docs/lieux/pepiniere.md`, « T597 ». Aucun test de rendu, pas de vitest entier.

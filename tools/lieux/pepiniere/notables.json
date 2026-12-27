@@ -48,21 +48,21 @@
    ]
   },
   {
-   "nom": "Édicule Guimard, métro Saint-Lazare",
+   "nom": "Entourage Guimard, métro Saint-Lazare",
    "x": -210,
    "y": 1045,
    "rang": 1,
-   "etat": "à faire",
-   "tache": "T586",
-   "cout": "entourage de fonte dessiné (tools/lieux/commun/pepiniere.py, p_guimard) d'après le type, sans photo : forme, place et sens à comparer à la vraie",
+   "etat": "fait",
    "traits": [
-    "verrière en éventail",
-    "montants de fonte vert bronze",
-    "enseigne en lettres Art nouveau (à nous)"
+    "balustrade de fonte à écussons, vert bronze",
+    "deux candélabres à bouton orangé",
+    "enseigne jaune entre eux (sans lettres)"
    ],
    "sources": [
-    "Mérimée PA00088872 (étiquette OpenStreetMap)"
-   ]
+    "Mérimée PA00088872 (entourage, angle rue de Rome et rue de l'Arcade)",
+    "photos Panoramax 2024-06 à 2025-07 (rambarde basse vue, candélabres non lus)"
+   ],
+   "piece": "tools/lieux/commun/pepiniere.py def p_guimard"
   },
   {
    "nom": "Gare Saint-Lazare, au bout de la rue de la Pépinière",

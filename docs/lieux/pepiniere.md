@@ -32,3 +32,21 @@ Constructeur propre `tools/lieux/commun/pepiniere.py` (sous-classe de `croisee`)
 - Gare au bout de la rue, ouvertures et liens vers `havre` et `haussmann` : inchangé depuis T585.
 
 **Non vérifié** : tout ce qui dépend d'une photo (voir le relevé) ; noms neufs non cherchés sur le web ; nuit ; temps d'image ; iPhone. Aucun test de rendu lancé ; six vues regardées (`--vue`).
+
+## T597 (27 déc. 2026) : repris d'après photos, paquet v3
+
+Détail, sources et limites : `docs/details-pepiniere.md`, « T597 ».
+
+**Contrôle** (`npm run check -- --lieu pepiniere`) : tsc, lieu (pepiniere v3 : OK) et zones (233 essais) verts ; `docs` échoue sur `mathurins-v2.txt` seulement (T598). Paquet 1 588 624 octets (76 %), 1 186 025 téléchargés (74 %), 49 310 triangles au pire (82 %), 25 appels, 21,4 Mio de textures (89 %). v2 : 1 591 268, 52 585, 25, 21,5.
+
+**Réserve sous 90 %** : 4 690 triangles, 298 Ko, 11 appels. Payé par `caches.py` (2 042 triangles jamais vus, `tools/lieux/pepiniere/caches.txt`, à refaire si le bâti change) et l'atlas du Cercle à 70 % (717 × 468).
+
+**Fait** : 75 commerces d'après photos (66 lignes vues), bordure du couloir de bus, deux enseignes de la rue de Rome éclaircies pour se lire à 8 m.
+
+**Restent**
+- Vue de la cour de Rome sans `havre` chargé (bulle, gare), front du Cercle en `repli`, café peint du Cercle d'`augustin` : T591, inchangé.
+- Immeuble plat du côté sud (y 28 à 85) dessiné comme ses voisins ; drapeau du consulat, bannières verticales (hôtels, fleuriste) et enseignes en drapeau des banques non dessinés.
+- Métro : candélabres, enseigne et sens de la descente non vus sur photo.
+- Noms : INPI et recherche nom par nom, à la main.
+
+**Non vérifié** : nuit, temps d'image, iPhone ; aucun test de rendu ni vitest entier lancé ; six vues regardées à 4 et 8 m.
