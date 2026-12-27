@@ -167,7 +167,8 @@ export function dessiner(G, cat, paquet, monde) {
     const base = baseDe(paquet, m.mat);
     if (EAU.includes(base)) { const p = m.att.position.a; for (let k = 0; k < m.idx.length; k += 3) {
       const [ax, ay, bx, by, cx, cy] = [0, 1, 2].flatMap(q => [p[m.idx[k + q] * 3], -p[m.idx[k + q] * 3 + 2]]), s = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay);
-      if (Math.abs(s) < 1e-6) continue;
+      // T581 : une nappe tournée vers le bas est un dallage posé sur le sol (bulle.py), pas de l'eau
+      if (s < 1e-6) continue;
       G.autour((ax + bx + cx) / 3, (ay + by + cy) / 3, Math.max(Math.hypot(bx - ax, by - ay), Math.hypot(cx - ax, cy - ay)), c => { const x = G.x(c), y = G.y(c), u = ((x - ax) * (cy - ay) - (cx - ax) * (y - ay)) / s, v = ((bx - ax) * (y - ay) - (x - ax) * (by - ay)) / s; if (u >= 0 && v >= 0 && u + v <= 1) d[c] |= EAUX; });
     } }
     if (!PLAT.includes(base)) echantillons(m.att.position.a, m.idx, poser, 0.15, rect);

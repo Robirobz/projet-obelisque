@@ -86,6 +86,17 @@ Construit par `tools/lieux/commun/louvre.py` (plan, sol, aires, pose, statues, v
 - Frontons des croisées tous triangulaires, comme sur les photos de la cour (et non alternés).
 - Reste : reliefs des frontons et cariatides dessinés, pas copiés des vrais ; candélabres un peu simples ; ailes de la place sans statues ni reliefs ; dehors des guichets peint ; pyramide inversée en cuvette de 40 cm (le sol du jeu n'a pas de trou) ; foule limitée à 150 passants par le moteur, loin de celle des photos ; nuit et temps d'image non regardés.
 
+## Angles est de la cour Napoléon fermés (T593, 27 déc., `louvre` v6)
+
+Demande du propriétaire (capture) : « léger bug au coin de la place intérieure du Louvre ». C'était la cour Napoléon, pas la cour Carrée : vu du pied de l'aile Sully vers le nord, du ciel entre le bout de l'aile Richelieu (après le pavillon Colbert) et l'aile Sully.
+
+- **Cause** (`palais_louvre.py`, `Palais.aile`) : une aile à galerie dessine ses étages 5 m derrière ses arcades (`GALERIE`), de son premier à son dernier pilier. Aux deux angles rentrants de l'est, les arcades des deux ailes se touchaient, mais chaque mur d'étage s'arrêtait au bout de son aile : un carré de 5 m restait ouvert de la terrasse au comble (7 m de ciel en diagonale), sans toit non plus. Au sol, l'aile Sully commençait 0,6 m après le nu de l'autre : une fente du pavé à la terrasse.
+- **Correction** : `Palais.coin(F, s, G)`, appelé pour chaque aile des deux angles (`louvre.py`, `palais`) : une travée d'étage de plus jusqu'au nu reculé de l'autre aile (vraie baie et fronton, comme ses voisines), corniche, socle et ardoise coupés d'onglet (la noue), et le pilier d'angle au sol. Quatre masses d'ombre pour le bloc de chaque angle. Les angles de l'ouest étaient déjà fermés par les flancs des pavillons Turgot et Mollien (regardés, inchangés).
+- **Coût** : 136 triangles (58 495 à 58 634 dans le paquet, dont 3 du quai lointain rafraîchi) ; au pire 59 967 sur 60 000 (59 828 avant). Faces entières dans `coin` (pas de coupe au bord des ombres, `Palais.coupes`) : avec les coupes il en fallait 198 et le plafond était dépassé de 41. Appels (40), textures, solides, aire et vie inchangés (`sim` et `vie` identiques octet pour octet) ; paquet 1 867 696 octets (1 863 940 avant). La page ne change pas.
+- **Essai** : `louvre.test.mjs`, « T593 » : 36 rayons partis de la cour vers les deux trous (étages à 12, 15 et 18 m, pilier à 1, 4 et 7 m) doivent toucher un mur à moins de 9 m derrière ; sur un paquet construit sans `coin`, les 36 traversent.
+- **Reconstruire `louvre`** rafraîchit aussi sa vue lointaine du quai (`loin-galerie-rue-dos`, 477 à 480 triangles : `galerie` avait changé depuis) ; le reste du paquet sort identique, et deux constructions de suite donnent le même fichier.
+- **Limites** : forme de la travée d'angle supposée (aucune photo de l'angle regardée) ; ses ombres suivent les faces entières ; la vue lointaine de `louvre` dans `carrousel` n'est pas reconstruite (B909) ; rien vu sur un iPhone ; aucun essai de rendu lancé, temps d'image non mesuré (136 triangles, aucun matériau ni appel de plus).
+
 ## État de la rue de Rivoli (T502, étape 2)
 
 `tools/lieux/commun/rivoli.py` (plan, sol, mobilier, aires : les deux lieux), `rue_arcades.py` (îlot à arcades, hôtel d'angle, aile du palais, guichets), `atlas_rivoli.py`, `jeanne.py`. Repère commun : (584,2 ; 187,89), cap -0,302° ; y vers l'est, x vers le jardin, 0 au nu des arcades. Essai : `t502.test.mjs`.

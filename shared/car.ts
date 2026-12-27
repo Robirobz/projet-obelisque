@@ -3,7 +3,9 @@ import * as det from './maths';
 import { AIRES_V, horsAire, versAire } from './zones';
 const VERS = { x: 0, y: 0 };
 import { spareHidden } from './proto';
-import { boxU, boxV, KNOCK_SPEED, PROP_DRAG, propNearest, staticGap, STATICS, turnX, turnY, WORLD, type Prop, type StaticShape } from './world';
+import { boxU, boxV, KNOCK_SPEED, PROP_DRAG, propNearest, staticGap, staticZ, STATICS, turnX, turnY, WORLD, type Prop, type SolidShape, type StaticShape } from './world';
+import { G } from './looping';
+import { estPente, gradientPente, pasRelief, rebondir, volAuDessus, type Gradient, type Relief } from './pentes';
 
 export interface CarConfig {
   maxSpeed: number;        // m/s
@@ -55,7 +57,8 @@ export interface CarState {
   hit: number;                       // intensité du dernier choc (0 si aucun ce pas)
   fin?: boolean;                     // moto : étroite, d'où des cercles de collision plus petits (rayonV, ecartV)
   ax?: number; ay?: number;          // position avant le dernier stepCar : chemin essayé contre le mobilier (carVsProps)
-  z?: number;                        // hauteur dans le looping, tenue par le jeu (pas de simulation) : enHauteur
+  z?: number;                        // hauteur (looping, pente, envol), tenue par le jeu : enHauteur
+  vol?: boolean;                     // en l'air au-dessus d'une pente : seul cas où elle passe par-dessus des obstacles bas (T670)
 }
 
 export interface CarInput { steer: number; throttle: number; brake: number; handbrake: boolean }
@@ -138,7 +141,7 @@ function avance(s: CarState, c: CarConfig, dt: number): void {
     const m = ecartV(s) + rayonV(s) + d + 0.5;
     proches.length = 0;
     for (let i = 0; i < STATICS.length; i++) {
-      const sh = STATICS[i]; if (sh.horsVoitures) continue;
+      const sh = STATICS[i]; if (passe(s, sh)) continue;
       const e = m + (sh.kind === 'circle' ? sh.r : Math.max(sh.hw, sh.hh) * 1.5);
       if (Math.abs(s.x - sh.x) <= e && Math.abs(s.y - sh.y) <= e) proches.push(i);
     }
@@ -169,7 +172,7 @@ function enfonce(s: CarState, x: number, y: number, h: number): number {
     const off = k === 0 ? O : k === 1 ? -O : 0, px = x + cos * off, py = y + sin * off;
     if (k < 2) m = Math.max(m, horsAire(px, py, R, AIRES_V));
     for (let i = 0; i < STATICS.length; i++) {
-      const sh = STATICS[i]; if (sh.horsVoitures || k === 2 && !fin(sh)) continue;
+      const sh = STATICS[i]; if (passe(s, sh) || k === 2 && !fin(sh)) continue;
       const e = R + (sh.kind === 'circle' ? sh.r : Math.max(sh.hw, sh.hh) * 1.5);
       if (Math.abs(px - sh.x) > e || Math.abs(py - sh.y) > e) continue;
       m = Math.max(m, R - staticGap(sh, px, py) + (sh.kind === 'circle' && sh.rv !== undefined ? sh.rv - sh.r : 0));
@@ -227,13 +230,46 @@ function collideCircleShape(s: CarState, c: CarConfig, px: number, py: number, s
  *  une moto ; le milieu de la voiture l'arrête aussi. */
 const fin = (sh: StaticShape) => (sh.kind === 'circle' ? sh.r : Math.min(sh.hw, sh.hh)) <= 0.35;
 
+/** Ce que la voiture ne touche pas : les grilles des piétons, le pied d'une pente (elle y monte, T594), et en vol ce qui est plus bas qu'elle. */
+const passe = (s: CarState, sh: StaticShape): boolean => sh.horsVoitures === true || estPente(sh.tag) || s.vol === true && volAuDessus(s.z, (sh as Partial<SolidShape>).z ?? staticZ(sh));
+
+/** T594 : en vol, ni moteur ni volant : elle poursuit sur son élan, arrêtée par ce qui monte jusqu'à elle et par les bords du monde. */
+export function planer(s: CarState, c: CarConfig, dt: number): void {
+  s.hit = 0; s.steer = 0; s.ax = s.x; s.ay = s.y; s.vol = true;
+  avance(s, c, dt);
+  s.vf = s.vx * det.cos(s.h) + s.vy * det.sin(s.h); s.slip = 0;
+}
+/** Part de la pesanteur qui freine sur une pente : assez douce pour monter les 50° d'une pyramide à la vitesse d'un pouce. */
+const PENTE_AUTO = 0.7;
+const gp: Gradient = { gx: 0, gy: 0 };
+/** Après stepCar, les roues au sol : la pente retient à la montée, entraîne à la descente. */
+export function freinePente(s: CarState, dt: number): void {
+  gradientPente(s.x, s.y, gp);
+  const k = G * PENTE_AUTO * dt / (1 + gp.gx * gp.gx + gp.gy * gp.gy);
+  s.vx -= gp.gx * k; s.vy -= gp.gy * k;
+}
+/** T594 : après le pas d'une voiture parti de (x0, y0), sa hauteur sur une pente ou en l'air (`r`, recopiée dans s.z) ; `menee` : la
+ *  pente la retient. Vrai au pas où elle retombe. */
+export function reliefAuto(s: CarState, r: Relief, x0: number, y0: number, menee: boolean, dt: number): boolean {
+  const volait = r.air;
+  pasRelief(r, s, x0, y0, true, dt);
+  s.z = r.z; s.vol = r.air;
+  const pose = volait && !r.air;
+  // retombée dans un solide (un bassin) : elle rebondit jusqu'à la place libre
+  if (pose && rebondir(r, s, enfonce(s, s.x, s.y, s.h) <= RENTRE, (x, y) => enfonce(s, x, y, s.h) <= COINCE)) s.vol = true;
+  if (!r.air && menee && r.z > 0.3) freinePente(s, dt);
+  return pose;
+}
+/** Enfoncement (m) qu'une retombée résout par les poussées ordinaires, sans rebond. */
+const RENTRE = 0.25;
+
 /** liste : les seuls objets fixes à essayer (null : tous). */
 function collide(s: CarState, c: CarConfig, liste: readonly number[] | null = null): void {
   const R = rayonV(s), O = ecartV(s), cos = det.cos(s.h), sin = det.sin(s.h), n = liste ? liste.length : STATICS.length;
   for (let k = 0; k < 3; k++) {
     const off = k === 0 ? O : k === 1 ? -O : 0;
     for (let i = 0; i < n; i++) {
-      const sh = STATICS[liste ? liste[i] : i]; if (sh.horsVoitures || k === 2 && !fin(sh)) continue;
+      const sh = STATICS[liste ? liste[i] : i]; if (passe(s, sh) || k === 2 && !fin(sh)) continue;
       collideCircleShape(s, c, s.x + cos * off, s.y + sin * off, sh);
     }
     if (k === 2) break;

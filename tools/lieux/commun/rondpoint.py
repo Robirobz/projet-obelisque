@@ -10,9 +10,13 @@ import numpy as np
 
 import boutiques_rondpoint  # noqa: F401  (ses commerces entrent dans `BOUTIQUES`)
 import brouillon as B
+import caches as CA
 import facades as FC
 import raccord as RA
+import rondpoint_jardin as JA
 import rondpoint_theatre as TH
+import sol_lieu as SL
+from jardin import massif_solide
 from repere import Repere, dedans
 from zones_outils import ReliefRenvoi
 
@@ -24,7 +28,7 @@ GENRES = 'hlrat'                                                                
 def construire(nom, fiche):
     f = os.path.join(B.DONNEES, nom + '.json')
     if not os.path.exists(f): raise SystemExit('relevé absent : python3 tools/lieux/lieu.py %s --releve' % nom)
-    return RondPoint(nom, fiche, json.load(open(f, encoding='utf-8'))).rendre()
+    sim, vie, mailles, *reste = RondPoint(nom, fiche, json.load(open(f, encoding='utf-8'))).rendre(); return (sim, vie, CA.retirer(nom, mailles), *reste)      # T630 : sans les faces qu'on ne voit de nulle part (`rondpoint/caches.txt`)
 
 
 class RondPoint(B.Brouillon):
@@ -37,14 +41,19 @@ class RondPoint(B.Brouillon):
         for x0, y0, x1, y1 in self.st.get('fronts_en_plus', []):                 # T625 : un mur que le plan ne rend pas et qu'on voit du rond-point, entre deux rangées
             a = min((r[2:4] for r in self.rangs), key=lambda q: math.dist(q, (x0, y0))); b = min((r[:2] for r in self.rangs), key=lambda q: math.dist(q, (x1, y1))); L = math.dist(a, b); ux, uy = (b[0] - a[0]) / L, (b[1] - a[1]) / L
             self.rangs.append([*a, *b, uy, -ux, [(0.0, L, next(k for k, (c, _) in enumerate(self.p.immeubles) if dedans(c, (a[0] + b[0]) / 2 - uy * 2, (a[1] + b[1]) / 2 + ux * 2)))]])
+        # T630 : des six grands massifs du relevé, près des bassins, il reste une plate-bande étroite ; le reste, et les deux petits, sont de la pelouse.
+        # Pelouses au contour simplifié (1 m), le même pour la peinture du sol et pour sa bordure ; la peinture déborde de 0,5 m : au bord vrai le sol est vert franc, et la bordure couvre le dégradé
+        p = self.p; self.massifs = sorted((JA.emprise(g) for g in p.fleurs if abs(JA.aire_s(g)) > 100), key=lambda P: math.atan2(P[0][1] + 2, P[0][0] + 896)); p.fleurs = []; C = p.contours(p.herbe, 1.0, 12.0)
+        p.herbe = p.elargir(p.masque([c for c, _ in C]) & ~p.masque([t for _, T in C for t in T]), 0.5); self.bords = [q for c, T in C for q in [c] + T]
 
-    PAS_ARBRES = 11.0
+    PAS_ARBRES = 11.8
 
     def arbres_releve(self, x0, x1, y0, y1):
         """Un arbre du relevé sur plusieurs : à moins de `PAS_ARBRES` d'un autre, il est laissé (les 811 passent quatre fois le budget)."""
         pris, garde = {}, []
         for a in sorted(self.d['ville']['arbres'], key=lambda a: (a['p'][1], a['p'][0])):
             x, y = a['p']; k = (int(x // self.PAS_ARBRES), int(y // self.PAS_ARBRES))
+            if not any(u - 8 < x < w + 8 and v - 8 < y < z + 8 for u, v, w, z, *_ in self.aire): continue      # T630 : à plus de 8 m de l'aire, derrière les fronts
             if any(math.dist((x, y), q) < self.PAS_ARBRES for i in (-1, 0, 1) for j in (-1, 0, 1) for q in pris.get((k[0] + i, k[1] + j), ())): continue
             pris.setdefault(k, []).append((x, y)); garde.append(a)
         tous, self.d['ville']['arbres'] = self.d['ville']['arbres'], garde
@@ -79,13 +88,13 @@ class RondPoint(B.Brouillon):
             if math.dist((cx, cy), CIRQUE) < 3: TH.cirque(Repere(self.F, cx, cy, 0.0, self.solide), self.EA.jet, cx, cy, zw); continue
             self.EA.jet_eau(cx, cy, zw, 4.2 if w > 8 else 3.4)
             if w > 8 and not long: TH.jets(self.EA.jet, cx, cy, zw, 2.9, 5)           # les six bassins du rond-point : une couronne de cinq petits jets
+        for k, P in enumerate(self.massifs): JA.massif(self.F, self.H, P, SL.SLAB_H, (JA.ROUGE, JA.ROSE)[k % 2], k); massif_solide(self.solide, P)      # T630 : on ne les traverse plus
 
-    def peindre_sol(self):
-        """T625 : les massifs du relevé, autour des bassins, peints dans le sol en plages de fleurs d'une même teinte : aucun triangle
-        (des plaques posées sur un tapis vert se lisaient comme des cartes à jouer, et le paquet n'a pas de matière découpée)."""
-        super().peindre_sol(); Fe = self.Fe; r = np.random.RandomState(7); T = np.asarray(TH.FLEURS, float)
-        plage = (np.floor(Fe.x * 0.45 + 1.3 * np.sin(Fe.y * 0.5)) + np.floor(Fe.y * 0.4 + 1.1 * np.sin(Fe.x * 0.6))).astype(int) % len(T)
-        fleur = (Fe.part(self.p.fleurs) > 0.5) & (r.rand(Fe.H, Fe.W) < 0.72); Fe.rgb[fleur] = T[plage[fleur]] * (0.8 + 0.3 * r.rand(int(fleur.sum())))[:, None]
+    def mailler_sol(self):
+        """T630 : le sol peint rend flou le bord des pelouses (texel de 0,25 à 0,4 m). Sur chaque côté de leur contour, une bande du
+        sol de 1 m, 2 cm plus haut, lit sa texture 1,15 m plus loin, où les dalles sont franches : le bord de l'herbe est une arête."""
+        sol = super().mailler_sol(); garder = lambda x, y: any(a - 0.5 < x < c + 0.5 and b - 0.5 < y < d + 0.5 for a, b, c, d, *_ in self.aire)
+        self.nb_bordures = JA.bordures(sol, self.Fe.uv, self.bords, garder, SL.SLAB_H + 0.02); return sol
 
     def theatre(self, c):
         """Solides au contour du relevé, un par pan ; le dessin (`rondpoint_theatre.py`) le suit à moins de 0,6 m."""
@@ -93,7 +102,7 @@ class RondPoint(B.Brouillon):
             L = math.dist(a, b)
             if L < 0.3: continue
             ux, uy = (b[0] - a[0]) / L, (b[1] - a[1]) / L; self.solide((a[0] + b[0]) / 2 - uy * 0.4, (a[1] + b[1]) / 2 + ux * 0.4, L / 2, 0.45, 'zone-pavillon', 6.5, ux, uy)
-        TH.theatre(self.F); self.remplir(c, 6.5); self.ombre_poly(c, 9.0); self.dessines.append(c)
+        TH.theatre(self.F, self.FA); self.remplir(c, 6.5); self.ombre_poly(c, 9.0); self.dessines.append(c)
         cx, cy = TH.CENTRE; self.ombre_poly([(cx + 9 * math.cos(k * math.pi / 4), cy + 9 * math.sin(k * math.pi / 4)) for k in range(8)], 15.0)
 
     def _bacs(self, a, b, n):

@@ -17,7 +17,7 @@ CLAIR, PIERRE, OMBRE, SOCLE = (232, 224, 206), (221, 214, 199), (120, 112, 98), 
 Z0, H = MA.Z_TON + 3 * MA.H_TON, 3.0
 PORTE, VERRIERE, BAIE, CANNELE, BALUSTRE, DENTS = (0, 3.0), (3.0, 6.0), (6.0, 7.8), (8.0, 8.8), (9.0, 15.0), (9.0, 15.0)   # u des pièces, de Z0 à Z0 + 3
 CADRANS = [(15.88 + 1.42 * (k % 5), Z0 + 0.75 + 1.46 * (k // 5), 1.36) for k in range(10)]   # T453 : dix cadrans (centre, côté), et un verre nu
-GLACE = (22.65, Z0 + 1.5)
+GLACE = (22.65, Z0 + 1.5)                       # le verre de l'ancien dôme : plus lu depuis T581, gardé parce que l'atlas doit rester celui du paquet `haussmann` (t402-raccord)
 FACE = (3.5, 2.9, 2.2)                          # le relief est à facettes : sa normale vraie tourne le dos au soleil, son gain rejoint la pierre du mur
 
 
@@ -34,7 +34,6 @@ class Monuments(MA.Maisons):
 
     def cadran_neuf(self, pts, n, uv): self.lisse(pts, [n] * len(pts), uv)
 
-    def glace(self, pts, normales): self.lisse(pts, normales, [GLACE] * len(pts))
 
     def cadrans(self, T):
         """T453 : cadrans clairs sans marque, à chiffres, à traits romains ou à points, chacun à son heure ; et un carré de verre nu."""
@@ -199,7 +198,7 @@ def gare(FA, R, v):
     D = Dessin(FA, R); H_, h = v['haut'], v['haut_centre']; c0, c1, av = v['centre']; est, ouest = v['pavillons']; nb = v['baies']; p = (c1 - c0) / nb; pieds = [(c0, -av, c1, -av)]
     for a, b in (est, ouest): pavillon(D, a, b, H_); pieds.append((a, 0, b, 0))
     d = -av; D.trame(c0, c1, nb, 0, 6.3, d, D.refend, l=3.5, seuil=0.0, haut=5.55, q=lambda i: VT.HALL if 4 <= i <= 10 and i != 7 else VT.FERMEE, creux=0.5); D.corniche(c0, c1, 6.3, 0.6, 0.5, d)
-    D.trame(c0, c1, nb, 6.9, 12.4, d, l=3.0, seuil=7.9, haut=11.5, q=VT.VERRIERE, creux=0.5); D.corniche(c0, c1, 12.4, 0.4, 0.35, d); D.trame(c0, c1, nb, 12.8, h - 0.7, d, l=1.9, seuil=13.15, haut=14.95, q=BAIE, creux=0.45, n=4, cle=False, cadre=0)
+    D.trame(c0, c1, nb, 6.9, 12.4, d, l=3.0, seuil=7.9, haut=11.5, q=VT.VERRIERE, creux=0.5); D.corniche(c0, c1, 12.4, 0.4, 0.35, d); D.trame(c0, c1, nb, 12.8, h - 0.7, d, l=1.9, seuil=13.15, haut=14.95, q=BAIE, creux=0, n=4, cle=False, cadre=0)
     for i in range(nb + 1):
         x = min(max(c0 + i * p, c0 + 0.45), c1 - 0.45); D.pilastre(x, 0.85, 6.9, 12.4, d)
         if i % 2 == 0: D.medaillon(x, 14.0, 0.62, d)
@@ -208,7 +207,7 @@ def gare(FA, R, v):
     R.plan([(c0, -av, h), (c1, -av, h), (c1, 7, h), (c0, 7, h)], GA.ZINC, (0, 0, 1)); R.plan([(c0, 7, h), (c1, 7, h), (c1, 24, h + 6.5), (c0, 24, h + 6.5)], GA.VERRE_CLAIR, (0, -0.4, 1))
     for i in range(nb + 1): x = c0 + i * p; R.plan([(x - 0.12, 7, h + 0.1), (x + 0.12, 7, h + 0.1), (x + 0.12, 24, h + 6.6), (x - 0.12, 24, h + 6.6)], GA.METAL, (0, -0.4, 1))
     for a, b in ((c1, est[0]), (ouest[1], c0)):
-        e = v['retrait']; D.trame(a, b, 3, 0, 6.5, e, D.refend, l=3.5, seuil=0.0, haut=5.5, q=VT.FERMEE, creux=0.5); D.corniche(a, b, 6.5, 0.5, 0.35, e); D.trame(a, b, 3, 7.0, 13.0, e, l=2.2, seuil=8.1, haut=12.0, q=VT.VERRIERE); D.trame(a, b, 3, 13.0, h + 1.2, e, l=1.8, seuil=13.6, haut=h, q=BAIE, cle=False, cadre=0.16)
+        e = v['retrait']; D.trame(a, b, 3, 0, 6.5, e, D.refend, l=3.5, seuil=0.0, haut=5.5, q=VT.FERMEE, creux=0.5); D.corniche(a, b, 6.5, 0.5, 0.35, e); D.trame(a, b, 3, 7.0, 13.0, e, l=2.2, seuil=8.1, haut=12.0, q=VT.VERRIERE); D.trame(a, b, 3, 13.0, h + 1.2, e, l=1.8, seuil=13.6, haut=h, q=BAIE, creux=0, cle=False, cadre=0)
         D.corniche(a, b, h + 1.2, 0.7, 0.7, e, True); D.balustrade(a, b, h + 1.9, 3, e - 0.3); pieds.append((a, e, b, e)); R.plan([(a, e, h + 2), (b, e, h + 2), (b, 20, h + 4), (a, 20, h + 4)], GA.ZINC, (0, -0.1, 1))
     for x, y0, y1, k, sg in ((c0, -av, 7, h, -1), (c1, -av, 7, h, 1), (est[0], 0, 16, H_, -1), (ouest[1], 0, 16, H_, 1)): R.plan([(x, y0, 0), (x, y1, 0), (x, y1, k), (x, y0, k)], PIERRE, (sg, 0, 0))
     for a, b in (est, ouest): FA.VT.miroir(D, a - 22, b + 22, 40.0, 0.55, 5.0 * (a < 0))   # T453 : de loin en près, les reflets des façades d'en face

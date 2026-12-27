@@ -18,7 +18,7 @@
 ## Ailes (Richelieu au nord, façade à v +63 ; Denon au sud, v −64) [O]
 Travée type [P], de bas en haut (hauteurs [A], à lire sur les planches) : arcades en plein cintre sur piliers (0 à 7 m, travée 4,5 à 5 m), corniche ; étage noble de hautes fenêtres à fronton entre pilastres (8 à 15 m) ; attique à petites fenêtres carrées et sculpture (16 à 19 m) ; comble d'ardoise à lucarnes (20 à 26 m).
 Pavillons (saillie ~2 à 3 m, noms attribués [A]) : centraux **Richelieu** et **Denon** à u −20 à +30 (face à v +60 et −62), ~40 m de large ; **Colbert** et **Daru** aux angles est (u +95 à +120) ; **Turgot** et **Mollien** à l'ouest (u ~−60 à −90). Pavillon : deux niveaux de colonnes, groupes sculptés, fronton, **dôme carré** d'ardoise bombé avec lucarne à 40 m [P][A].
-Est : aile Sully, pavillon de l'Horloge à u +125 à +130 (`details-louvre-carree.md`).
+Est : aile Sully, pavillon de l'Horloge à u +125 à +130 (`details-louvre-carree.md`). Les deux angles de l'est (Richelieu-Sully, Denon-Sully) sont fermés : les étages en retrait des deux ailes se rejoignent derrière la terrasse, toit continu [A, forme de la travée d'angle] (T593).
 
 Vu [P] : hautes souches de cheminée sculptées et crêtes de toit, clef de chaque arcade sculptée, bancs de pierre et candélabres le long des arcades.
 
