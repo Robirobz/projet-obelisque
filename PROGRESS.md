@@ -7591,6 +7591,9 @@ Détail et mesures : `docs/lieux/fayette.md`. Neuf : `tools/lieux/commun/profil_
 
 Détail et mesures : `docs/lieux/peletier.md`. Genre de volume neuf `eglise_loin` (`commun/croisee.py`), sans effet sur les autres lieux (`lieux.test.mjs`). Vérifié : `npm run check -- --lieu peletier`. Vitest entier et suites de rendu non lancés.
 
+## T651, étape 3 : rue La Fayette, façades et commerces (27 déc., paquet `fayette` v3)
+
+Détail et mesures : `docs/lieux/fayette.md`. Neuf : `tools/lieux/commun/commerces_fiche.py` (clef `style.boutiques` : les commerces d'un lieu décrits dans sa fiche, inscrits dans `BOUTIQUES` et `RUE` le temps de la construction ; rien pour les lieux sans cette clef), option `voisines_distinctes` du brouillon. `fronts_par_immeuble` et `etages` règlent B942 ; B943 reste. Paquet : 1 446 388 octets (+266 696), 27 679 triangles au pire (+9 479), 25 appels (+4), 19,3 Mio (+2,6). `t651-commerces.test.mjs` : 5 essais ; sans `commerces`, `boutiques` ni `voisines_distinctes` dans la fiche, 4 échouent (le cinquième, « aucun vrai nom », passe alors à vide). Huit noms cherchés sur le web, un changé. Non lancés : vitest entier, suites de rendu.
 ## T653 : début de la rue de Maubeuge, fiche et premier paquet (27 déc., branche `claude/charming-gauss-d1gxvh`)
 
 Lieu `maubeuge1`, hors jeu (`docs/lieux/maubeuge1.md`). `croisee.py` : option `chevet` de `eglise_loin` (paquet `peletier` non rebâti, inchangé par défaut). `lieu.mjs maubeuge1 --neuf` OK : 1 199 404 octets, 32 282 triangles, 23 appels, 16,5 Mio. Église non reconnue sur les vues. Suite de rendu et vitest entier non lancés.
@@ -7606,3 +7609,6 @@ Histoire et mesures : `docs/lieux/maubeuge3.md`. Aucun outil commun modifié. Ho
 ## T656 : lieu maubeuge4, fiche et premier paquet (27 déc.)
 
 Histoire et mesures : `docs/lieux/maubeuge4.md`. Constructeur neuf `commun/chapelle.py` (sous-classe de la croisée, aucun outil commun modifié). Hors jeu jusqu'au raccord avec `maubeuge3`.
+## B948, noms de jeu de la rue de Maubeuge (27 déc.)
+
+36 noms marqués cherchés sur le web (marques dans `commerces.md`), 30 noms de métier, 135 pas cherchés (B962, surtout sud et `peletier`). `fayette` v4 : 12 noms changés dans la fiche, 1 447 608 octets (1 080 501 téléchargés), 27 679 triangles au pire, 25 appels. `t651-commerces` retire la marque d’état avant de comparer. `relais` (zones, T190) a échoué une fois sur trois passages du contrôle, sans lien avec le paquet trouvé. INPI non accessible. Aucun test de rendu ; noms non relus en jeu.

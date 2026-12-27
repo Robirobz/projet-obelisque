@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 2,
+  "version": 4,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -104,6 +104,16 @@
      18.4,
      336.9,
      8
+    ],
+    [
+     -18.0,
+     215.0,
+     6
+    ],
+    [
+     -18.0,
+     178.0,
+     6
     ]
    ],
    "grain_route": [
@@ -127,8 +137,716 @@
      298,
      308
     ]
-   }
+   },
+   "terrasses": 0,
+   "fronts_par_immeuble": true,
+   "boutiques": {
+    "julespauline": {
+     "metier": "cafe",
+     "rang": "E",
+     "c": [
+      38,
+      54,
+      44
+     ],
+     "nom": "Jules et Pauline",
+     "lettres": [
+      246,
+      234,
+      210
+     ],
+     "genre": "plume",
+     "part": 0.68
+    },
+    "fournilarmand": {
+     "metier": "pain",
+     "rang": "E",
+     "c": [
+      150,
+      98,
+      44
+     ],
+     "nom": "FOURNIL ARMAND",
+     "fond": [
+      232,
+      220,
+      196
+     ],
+     "lettres": [
+      120,
+      70,
+      30
+     ]
+    },
+    "sacoche": {
+     "metier": "sacs",
+     "rang": "T",
+     "c": [
+      70,
+      46,
+      34
+     ],
+     "nom": "La Fayelle",
+     "lettres": [
+      214,
+      172,
+      92
+     ],
+     "genre": "main",
+     "drapeau": "dr-sac"
+    },
+    "regent": {
+     "metier": "brasserie",
+     "rang": "E",
+     "c": [
+      104,
+      28,
+      32
+     ],
+     "nom": "LE ROYAUMIN",
+     "lettres": [
+      240,
+      222,
+      180
+     ],
+     "genre": "plume"
+    },
+    "poiredemie": {
+     "metier": "pain",
+     "rang": "T",
+     "c": [
+      196,
+      150,
+      60
+     ],
+     "nom": "Poire de Mie",
+     "fond": [
+      238,
+      232,
+      214
+     ],
+     "lettres": [
+      150,
+      84,
+      30
+     ],
+     "genre": "main",
+     "rang0": 1
+    },
+    "ricochet": {
+     "metier": "the",
+     "rang": "E",
+     "c": [
+      30,
+      30,
+      32
+     ],
+     "nom": "COMPTOIRS RICOCHET",
+     "lettres": [
+      228,
+      196,
+      120
+     ],
+     "part": 0.6
+    },
+    "jasmin": {
+     "metier": "tables",
+     "rang": "T",
+     "c": [
+      150,
+      60,
+      40
+     ],
+     "nom": "Le Gange Joli",
+     "fond": [
+      128,
+      44,
+      34
+     ],
+     "lettres": [
+      250,
+      214,
+      120
+     ],
+     "genre": "plume"
+    },
+    "douzeheures": {
+     "metier": "grill",
+     "rang": "T",
+     "c": [
+      52,
+      70,
+      90
+     ],
+     "nom": "MIDI DOUZETTE",
+     "fond": [
+      236,
+      232,
+      224
+     ],
+     "lettres": [
+      40,
+      56,
+      76
+     ]
+    },
+    "alloportable": {
+     "metier": "telephones",
+     "rang": "T",
+     "c": [
+      26,
+      62,
+      140
+     ],
+     "nom": "Vibreur Mobile",
+     "fond": [
+      24,
+      70,
+      160
+     ],
+     "lettres": [
+      246,
+      246,
+      242
+     ],
+     "graisse": 0.22
+    },
+    "portevoisine": {
+     "metier": "tables",
+     "rang": "E",
+     "c": [
+      60,
+      66,
+      52
+     ],
+     "nom": "Porte Voisine",
+     "lettres": [
+      232,
+      226,
+      212
+     ],
+     "genre": "main",
+     "rang0": 1
+    },
+    "saintaubin": {
+     "metier": "homme",
+     "rang": "P",
+     "c": [
+      28,
+      34,
+      52
+     ],
+     "nom": "Benoît Saint-Aubin",
+     "lettres": [
+      236,
+      226,
+      200
+     ],
+     "genre": "plume",
+     "part": 0.6
+    },
+    "findeserie": {
+     "metier": "bazar",
+     "rang": "T",
+     "c": [
+      206,
+      40,
+      44
+     ],
+     "nom": "GRIFFES EN STOCK",
+     "fond": [
+      250,
+      222,
+      40
+     ],
+     "lettres": [
+      200,
+      30,
+      36
+     ],
+     "graisse": 0.24
+    },
+    "coffret-salons": {
+     "metier": "tables",
+     "rang": "E",
+     "c": [
+      40,
+      34,
+      36
+     ],
+     "nom": "Le Coffret",
+     "fond": [
+      168,
+      34,
+      38
+     ],
+     "lettres": [
+      250,
+      240,
+      220
+     ],
+     "genre": "plume",
+     "store": [
+      168,
+      34,
+      38
+     ],
+     "rang0": 2
+    },
+    "coffret": {
+     "metier": "hotel",
+     "rang": "E",
+     "c": [
+      40,
+      34,
+      36
+     ],
+     "nom": "HÔTEL COFFRET",
+     "fond": [
+      168,
+      34,
+      38
+     ],
+     "lettres": [
+      250,
+      240,
+      220
+     ],
+     "part": 0.6
+    },
+    "henrimila": {
+     "metier": "mode",
+     "rang": "P",
+     "c": [
+      236,
+      232,
+      224
+     ],
+     "nom": "Henri & Mila",
+     "fond": [
+      238,
+      234,
+      226
+     ],
+     "lettres": [
+      206,
+      28,
+      44
+     ],
+     "genre": "main",
+     "graisse": 0.2,
+     "ecart": 0.12,
+     "pente": 0.28,
+     "part": 0.72,
+     "cadre": [
+      72,
+      76,
+      80
+     ],
+     "bas": 0.12,
+     "vitrine": "f-blanc"
+    },
+    "cascatelle": {
+     "metier": "tables",
+     "rang": "E",
+     "c": [
+      24,
+      60,
+      70
+     ],
+     "nom": "La Tivolette",
+     "lettres": [
+      246,
+      234,
+      210
+     ],
+     "genre": "plume"
+    },
+    "eminence": {
+     "metier": "hotel",
+     "rang": "E",
+     "c": [
+      30,
+      30,
+      34
+     ],
+     "nom": "HÔTEL ÉMINENCE",
+     "lettres": [
+      214,
+      172,
+      92
+     ],
+     "part": 0.6
+    },
+    "casenoire": {
+     "metier": "culture",
+     "rang": "T",
+     "c": [
+      20,
+      20,
+      22
+     ],
+     "nom": "LA CASE NOIRE",
+     "fond": [
+      240,
+      238,
+      230
+     ],
+     "lettres": [
+      20,
+      20,
+      22
+     ],
+     "graisse": 0.24
+    },
+    "tablee": {
+     "metier": "cafe",
+     "rang": "E",
+     "c": [
+      176,
+      120,
+      40
+     ],
+     "nom": "Le Familier",
+     "lettres": [
+      250,
+      244,
+      230
+     ],
+     "genre": "main",
+     "store": [
+      196,
+      140,
+      48
+     ],
+     "rang0": 1
+    },
+    "monoprune-rue": {
+     "metier": "bazar",
+     "rang": "E",
+     "c": [
+      206,
+      36,
+      42
+     ],
+     "ens": "monoprune",
+     "rang0": 1
+    },
+    "marmite": {
+     "metier": "grill",
+     "rang": "T",
+     "c": [
+      190,
+      40,
+      30
+     ],
+     "nom": "Marmite Piquante",
+     "lettres": [
+      255,
+      220,
+      90
+     ],
+     "genre": "main",
+     "rang0": 1
+    },
+    "galettiere": {
+     "metier": "beignets",
+     "rang": "T",
+     "c": [
+      40,
+      70,
+      120
+     ],
+     "nom": "La Krépaille",
+     "fond": [
+      238,
+      236,
+      228
+     ],
+     "lettres": [
+      40,
+      70,
+      120
+     ],
+     "genre": "plume"
+    },
+    "cagette": {
+     "metier": "bazar",
+     "rang": "E",
+     "c": [
+      62,
+      110,
+      54
+     ],
+     "nom": "Mon Maraîchin",
+     "lettres": [
+      250,
+      240,
+      200
+     ],
+     "genre": "main",
+     "store": [
+      88,
+      140,
+      60
+     ],
+     "rang0": 2
+    },
+    "interimsante": {
+     "metier": "banque",
+     "rang": "T",
+     "c": [
+      232,
+      232,
+      228
+     ],
+     "nom": "RAPPEL MÉDIC",
+     "fond": [
+      240,
+      240,
+      236
+     ],
+     "lettres": [
+      0,
+      120,
+      130
+     ],
+     "cadre": [
+      72,
+      76,
+      80
+     ],
+     "pierre": true
+    },
+    "rondeval": {
+     "metier": "banque",
+     "rang": "T",
+     "c": [
+      30,
+      60,
+      130
+     ],
+     "nom": "rondeval",
+     "fond": [
+      26,
+      70,
+      150
+     ],
+     "lettres": [
+      246,
+      246,
+      242
+     ],
+     "graisse": 0.2,
+     "rang0": 1
+    },
+    "loggia": {
+     "metier": "tables",
+     "rang": "E",
+     "c": [
+      120,
+      36,
+      30
+     ],
+     "nom": "Il Palafitto",
+     "fond": [
+      236,
+      228,
+      208
+     ],
+     "lettres": [
+      120,
+      36,
+      30
+     ],
+     "genre": "plume",
+     "rang0": 3
+    }
+   },
+   "commerces": [
+    [
+     1,
+     54.5,
+     62.5,
+     "ferme2"
+    ],
+    [
+     1,
+     76.5,
+     84.0,
+     "julespauline"
+    ],
+    [
+     1,
+     88.5,
+     95.5,
+     "fournilarmand"
+    ],
+    [
+     1,
+     96.0,
+     101.9,
+     "sacoche"
+    ],
+    [
+     1,
+     103.0,
+     110.5,
+     "regent"
+    ],
+    [
+     1,
+     111.0,
+     118.5,
+     "pharmacie"
+    ],
+    [
+     1,
+     119.9,
+     125.9,
+     "poiredemie"
+    ],
+    [
+     1,
+     126.4,
+     132.0,
+     "ricochet"
+    ],
+    [
+     1,
+     133.0,
+     138.8,
+     "jasmin"
+    ],
+    [
+     1,
+     139.3,
+     145.0,
+     "douzeheures"
+    ],
+    [
+     1,
+     152.5,
+     158.0,
+     "alloportable"
+    ],
+    [
+     1,
+     159.0,
+     167.5,
+     "portevoisine"
+    ],
+    [
+     1,
+     168.0,
+     176.0,
+     "saintaubin"
+    ],
+    [
+     1,
+     176.5,
+     181.0,
+     "findeserie"
+    ],
+    [
+     1,
+     221.0,
+     238.8,
+     "coffret-salons"
+    ],
+    [
+     1,
+     239.6,
+     257.6,
+     "coffret"
+    ],
+    [
+     -1,
+     50.0,
+     75.8,
+     "henrimila"
+    ],
+    [
+     -1,
+     133.0,
+     138.0,
+     "cascatelle"
+    ],
+    [
+     -1,
+     138.5,
+     144.0,
+     "eminence"
+    ],
+    [
+     -1,
+     145.0,
+     151.0,
+     "casenoire"
+    ],
+    [
+     -1,
+     151.5,
+     159.5,
+     "tablee"
+    ],
+    [
+     -1,
+     170.0,
+     189.0,
+     "monoprune-rue"
+    ],
+    [
+     -1,
+     205.0,
+     209.0,
+     "pharmacie"
+    ],
+    [
+     -1,
+     209.5,
+     214.5,
+     "marmite"
+    ],
+    [
+     -1,
+     215.0,
+     219.5,
+     "galettiere"
+    ],
+    [
+     -1,
+     221.0,
+     226.0,
+     "pharmacie"
+    ],
+    [
+     -1,
+     249.3,
+     257.3,
+     "cagette"
+    ],
+    [
+     -1,
+     263.0,
+     270.6,
+     "interimsante"
+    ],
+    [
+     -1,
+     271.1,
+     278.5,
+     "rondeval"
+    ],
+    [
+     -1,
+     287.5,
+     296.8,
+     "loggia"
+    ]
+   ],
+   "voisines_distinctes": true
   }
  },
- "sha256": "fe7a2c1a8c204371b9f55a6ce47e151bfe9866b5cb10f94029663df4cd273dff"
+ "sha256": "c2ecb0485ff0c451427e44e4237bb5164af10b803966e2929d750fd7e48ac4f7"
 }

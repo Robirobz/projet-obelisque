@@ -28,9 +28,14 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
 | T581 | (owner, 27 Dec, his photo) `havre`: glass bubble, pit, granite slabs of the cour de Rome | review | builder-visual | `havre.md`, T581; frame time not measured |
 | T627 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places, one after the other): `docs/lieux/maubeuge.md` | doing | orchestrator | Branch `claude/charming-gauss-d1gxvh`. Flat, cars, no Invader, Lariboisière finished, no train |
-| T651 | `fayette`: fiche, pack; volumes, façades, link | doing | builder | T627. v2, step 2 done (off game, `fayette.md`): lanes, ground, IGN heights; 1.18 MB, 18.2k tri, 21 calls; left: façades (B942, B943), life, link |
+| T651 | `fayette`: fiche, pack; volumes, façades, link | review | builder | T627. v3, step 3 (`fayette.md`): 30 surveyed shops, B942 done; 1.45 MB, 27.7k tri, 25 calls. Left: B943, B948, B949, notables, life, link |
 | T650 | Server beyond 2,000 m (B913): `PORTEE_M` 3,500 (positions, climbs), `ZONES_PROTO` 9; Maubeuge fiches need `proto: 9`. Remains: redeploy the server once the places are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T627 |
 | T652 | `peletier`: first pack, `horsJeu` (`docs/lieux/peletier.md`); left: facades, stand-ins | review | builder | T627 |
+| B943 | `fayette`: 5 m bare wall at the Pillet-Will corner | doing | | T651 |
+| B948 | Shop names of the Maubeuge places: search homonyms, replace the common ones | review | builder | T627. `fayette` v4: names searched, 12 changed; 135 of sud and `peletier` unsearched (B962). INPI not reachable. |
+| B949 | Common glazed office façade, missing shop trades, repeated ground floors | doing | builder-visual | T651 |
+| B952 | `maubeuge2`: façades, shops, small square, notables | todo | | T654 |
+| B953 | `maubeuge2`: markings after the bend; roadway 6.1 m, parked cars bite the lane | todo | | T654 |
 | T653 | `maubeuge1`: first pack, `horsJeu` (`docs/lieux/maubeuge1.md`); left: facades, link | review | builder | T627 |
 | T654 | `maubeuge2` v1 hors jeu ; reste façades, raccord | review | builder | T627 |
 | T655 | `maubeuge3` : 1er paquet, hors jeu | review | builder | T627 |
@@ -302,3 +307,4 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B921 | (T631) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 9 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
 | B956 | (T656) `maubeuge4`: detail (Gare du Nord arches, letters, gate, glass roof; Lariboisière; shop fronts; Magenta-side markings), widths against the survey, then the joining to `maubeuge3` | todo |
+| B962 | Maubeuge shop names still unsearched (unmarked in `commerces.md`, mostly sud and `peletier`): search and replace before those packs | todo | | B948 |
