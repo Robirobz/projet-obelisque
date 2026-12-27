@@ -7535,3 +7535,6 @@ Chaîne prévue : champs → rondpoint → elysees → georgev → etoile (rangs
 
 **Non vérifié.** Aucun essai de rendu ; précision des nuanceurs à 2 300 m de l'origine ; la carte avec 24 noms.
 - Après fusion avec T611 : le même check échoue 2 fois sur 2 sur `relais` T194 (1624.5 au lieu de -1) ; `relais.test.mjs` seul passe 19/19 deux fois : sensible à la charge, à reprendre.
+
+## T616 (27 déc. 2026) : Champs-Élysées, hauteurs réelles et commerces
+Paquet `elysees` v2 : 36 fronts à leur hauteur, rez-de-chaussée de 5,6 m, 42 commerces à enseigne, platanes à la hauteur du relevé. 59 692 triangles au pire : la réserve demandée n'est pas tenue. Détail, limites et ce qui reste : `docs/lieux/elysees.md`.

@@ -11,6 +11,7 @@ import facade_gare as FG
 import facades as FC
 import boutiques as BO
 import boutiques_boulevard as BL
+import boutiques_avenue  # noqa: F401  (T616 : les commerces de l'avenue entrent dans `boutiques` et `enseignes_rue`)
 import boutiques_est as BE
 import devantures as DV
 import maisons as MA
@@ -93,7 +94,7 @@ class Brouillon:
         long = sum(math.dist(r[:2], r[2:4]) for r in self.rangs if p.lire(route, (r[0] + r[2]) / 2, (r[1] + r[3]) / 2)); x0, x1, y0, y1 = p.cadre; rives = 2 * ((x1 - x0) if c['nx'] else (y1 - y0))
         self.jeu = 'pierre' if self.genre == 'rue' or (self.genre == 'boulevard' and long > 0.2 * rives) else 'parc'
         if self.jeu == 'pierre' and self.genre != 'rue': self.p = p = PLN.Plan(d, p.cadre, self.s, 'rue'); self.rangs = p.rangees()   # bâti dense : l'aire d'une rue, pas une grande boîte
-        if self.jeu == 'pierre': self.F = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, rebond); self.F.rv = FC.RENVOI; self.FA = MA.Maisons(self.O, self.F, rebond)
+        if self.jeu == 'pierre': self.F = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, rebond); self.F.rv = FC.RENVOI; self.FA = MA.Maisons(self.O, self.F, rebond); self.FA.rdc_haut = self.st.get('rdc')
         else: self.T, self.F, self.G = Volumes(), Volumes(rv=(1.75, 1.6, 1.35)), FE.Feuillage()
         self.R = rue(self.F, self.solide, self.mobilier); self.CO = Commerces(self.F, self.solide, self.mobilier)
         self.H = PL.Houppiers(self.O); self.moules = Moules(); self.poses = {}
@@ -432,8 +433,11 @@ class Brouillon:
             # T389 : un arbre de l'autre côté de la porte est au voisin ; ici, il ne fait que porter son ombre
             if self.passe(x, y) or self.rl and (x - self.porte[0]) * self.porte[2] + (y - self.porte[1]) * self.porte[3] < 0: self.troncs_voisins.append((x, y, 'platane')); continue
             h = (int(x * 7.3) * 31 + int(y * 5.1) * 17) % 100 / 100; rot, ech = round(h * 6.283, 3), round(0.7 + (a.get('haut') or 14) / 36, 3); ess = None
+            if 'arbres_haut' in self.st: ech = round(min(1.2, max(0.55, (a.get('haut') or 12) / self.st['arbres_haut'])), 3)      # T616 : à la hauteur du relevé, `arbres_haut` étant celle du modèle
+            n0 = len(self.H.a['position'])
             if self.st.get('essences') and a.get('genre') != 'Platanus': ess = ESSENCES.get(a.get('genre'), ESSENCES['']); ech = round(min(1.2, max(0.55, (a.get('haut') or 6) / 14)), 3)      # T455 : un petit arbre reste petit
             self.poses.setdefault('platane', []).extend([round(x, 2), 0.0, round(-y, 2), rot, ech]); self.H.arbre(round(x, 2), round(y, 2), rot, ech, ess)
+            if 'rideau' in self.st: P = self.H.a['position']; f = min(1.0, self.st['rideau'] / (5.3 * ech)); P[n0::3] = [round(x + (v - x) * f, 3) for v in P[n0::3]]      # T616 : houppier resserré en travers de l'avenue (taille en rideau), `rideau` : demi-largeur
             self.troncs.append((x, y, 'platane')); self.prendre(x, y, 0.45)
             if self.p.lire(jouable, x, y): self.solide(x, y, 0.3, 0.3, 'zone-arbre', 3.0)
 
@@ -620,7 +624,9 @@ class Brouillon:
         # terrasses de café avant le reste : contre un front, là où le trottoir garde 1,8 m de passage
         for g, a, b, cle in self.BO.liste if self.BO else []:                      # T553 : la terrasse d'un café du relevé, à la profondeur de ses rangs de tables
             if rangs := BO.BOUTIQUES[cle]['terrasse']:
-                m = next(m for m in self.G_ if m[4] * g < -0.9 and min(m[1], m[3]) < (a + b) / 2 < max(m[1], m[3]) and abs(m[0]) < 20); x = (m[0] + m[2]) / 2; F, s, q = self.boite(math.pi if g < 0 else 0.0)(x, (a + b) / 2); Commerces(F, s, q).terrasse(0.0, 1, -(b - a) / 2 + 0.7, (b - a) / 2 - 0.7, None, rangs); self.pris += [(x - g * 1.4, k, 1.5) for k in np.arange(a, b + 0.1, 1.5)]
+                m = next((m for m in self.G_ if m[4] * g < -0.9 and min(m[1], m[3]) < (a + b) / 2 < max(m[1], m[3]) and abs(m[0]) < self.st.get('fronts_large', 16.0) + 4), None)
+                if m is None: continue      # T616 : pas de front droit derrière ce café (pan coupé d'une rue de côté)
+                x = (m[0] + m[2]) / 2; F, s, q = self.boite(math.pi if g < 0 else 0.0)(x, (a + b) / 2); Commerces(F, s, q).terrasse(0.0, 1, -(b - a) / 2 + 0.7, (b - a) / 2 - 0.7, None, rangs); self.pris += [(x - g * 1.4, k, 1.5) for k in np.arange(a, b + 0.1, 1.5)]
         for x, y, nx, ny, l, rangs in self.BO.tables if self.BO else []: F, s, q = self.boite(math.atan2(-ny, -nx))(x, y); Commerces(F, s, q).terrasse(0.0, 1, -l / 2 + 0.7, l / 2 - 0.7, None, rangs); self.pris += [(x - ny * k + nx * 1.4, y + nx * k + ny * 1.4, 1.5) for k in np.arange(-l / 2, l / 2 + 0.1, 1.5)]     # T557
         for x, y, nx, ny, a, b in self.BO.etals if self.BO else []: self.solide(x, y, a, b, 'zone-kiosque', 1.1, -ny, nx); self.prendre(x, y, a)
         n_t = 0; cafes = [PLN.points(t)[0] for t in self.d.get('terrasses_cafe', []) if PLN.points(t)]
@@ -878,6 +884,8 @@ class Brouillon:
         self.V = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); self.EM, self.profonds = GM.Etal(self.V, self.O), []
         self.BO = (BL if self.st.get('boulevard') else BO).Boutiques(ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4) if self.rl else self.F, self.O, self.st['commerces'], any(v['genre'] == 'passage' for v in self.st.get('volumes', [])), [q[-1] for v in self.st.get('volumes', []) for q in v.get('arcades', [])]) if 'commerces' in self.st else None      # T557 : un lieu en biais garde leur relief à part, son parent ne le reprend pas (voisin.py)
         if self.jeu == 'pierre': self.FA.BO = self.BO                             # un parc n'a pas de maisons
+        if self.BO and 'glace' in self.st: self.BO.glace = self.st['glace']
+        if self.BO and 'fronts_large' in self.st: self.BO.axe_max = self.st['fronts_large'] + 4      # T616 : sur une avenue, les fronts sont à plus de 32 m de l'axe      # T616 : glaces plus hautes sous un rez-de-chaussée haut
         self.BE = BE.Est(ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4), self.O, self.st['commerces_est'], self.EM) if 'commerces_est' in self.st else None; self.commerces = [b for b in (self.BO, self.BE) if b]      # T569
         self.EA = Bassins(self.T if self.jeu == 'parc' else self.F, self.solide)
         self.faire_aire(); self.voirie()

@@ -1,0 +1,46 @@
+"""Commerces de l'avenue des Champs-Élysées (T616, `docs/details-elysees.md`) : une ligne par commerce dans `BOUTIQUES`, une par enseigne
+dans `RUE`. Pièces, fonds et métiers sont ceux de `pieces_vitrine.py` et de `boutiques_boulevard.py` ; rien n'est dessiné ici. Les noms sont
+ceux du tableau, essayés aux sons par `t553-commerces.test.mjs`. Un lieu ne met dans sa feuille que les commerces de sa fiche : les
+autres paquets ne changent pas."""
+import boutiques as BO
+import boutiques_boulevard  # noqa: F401  (ses métiers entrent dans `pieces_vitrine`)
+import enseignes_rue as ER
+from boutiques import ACIER, BLANC, NOIR, B
+from enseignes_rue import CREME, IVOIRE, OR, E
+
+ROUGE, VERT, NUIT, PERLE, ORANGE, BRUN, TILLEUL, VIEIL_OR = (190, 30, 38), (20, 78, 50), (24, 30, 58), (168, 166, 164), (220, 118, 38), (78, 50, 34), (176, 206, 180), (150, 112, 40)
+
+ER.RUE.update({
+    'bachabouche': E('Bacha-Bouche Café', ORANGE, (252, 224, 150), 'plume', 0.17, 0.16), 'galerie28': E('GALERIE VINGT-HUIT', (214, 204, 182), (24, 22, 24)), 'comptoiruni': E('COMPTOIR UNI', (24, 22, 24), BLANC, 'baton', 0.2, 0.2),
+    'piedaterre': E('PIED À TERRE', (22, 22, 24), (236, 52, 50), 'baton', 0.24, 0.2), 'louloucitron': E('Loulou Citron', (244, 244, 240), (200, 36, 46), 'baton', 0.2, 0.16), 'salamandre': E('SALAMANDRE', (24, 24, 26), BLANC, 'baton', 0.22, 0.24),
+    'alvincleon': E('Alvin Cléon', (244, 244, 240), (24, 22, 24), 'baton', 0.17, 0.2), 'levrier': E('LÉVRIER JEANS', ROUGE, BLANC, 'baton', 0.24, 0.18), 'lacotiere': E('LA COTIÈRE', VERT, BLANC, 'baton', 0.2, 0.22),
+    'lanterne': E('LANTERNE', (22, 20, 22), OR, 'plume', 0.17, 0.26), 'belvedere': E('Belvédère', (182, 142, 96), (26, 22, 20), 'plume', 0.18, 0.18), 'diaurel': E('DIAUREL', PERLE, BLANC, 'plume', 0.18, 0.3),
+    'chanterel': E('CHANTEREL', (20, 20, 22), BLANC, 'baton', 0.22, 0.3), 'tiphaine': E('TIPHAINE & FILS', (150, 208, 200), BLANC, 'plume', 0.18, 0.24), 'montboisseau': E('MONT BOISSEAU', (22, 22, 24), BLANC, 'plume', 0.17, 0.24),
+    'lesoixante': E('LE SOIXANTE', (26, 24, 26), BLANC, 'baton', 0.18, 0.26), 'guirlande': E('GUIRLANDE', (20, 18, 20), OR, 'plume', 0.18, 0.28), 'sephirine': E('SÉPHIRINE', (18, 18, 20), BLANC, 'baton', 0.2, 0.28),
+    'tisserand': E('TISSERAND', ROUGE, BLANC, 'baton', 0.2, 0.26), 'micheblonde': E('La Miche Blonde', BRUN, (246, 200, 62), 'main', 0.2, 0.14, 0.2), 'heraldine': E('HÉRALDINE', ORANGE, (88, 48, 28), 'plume', 0.19, 0.3),
+    'traineau': E('PAPETERIE TRAINEAU', IVOIRE, (26, 24, 24), 'plume', 0.17, 0.2), 'quatrevingts': E('Le Quatre-Vingts', TILLEUL, VIEIL_OR, 'plume', 0.19, 0.16), 'onikawa': E('ONIKAWA', (240, 196, 40), (22, 22, 24), 'baton', 0.24, 0.22),
+    'cafefontaines': E('Café des Fontaines', (150, 40, 36), CREME, 'plume', 0.17, 0.16), 'mauve': E('MAUVE', (244, 244, 240), (24, 22, 24), 'baton', 0.17, 0.34), 'cigogne': E('La Cigogne', (140, 30, 34), CREME, 'plume', 0.19, 0.18),
+    'cinqcomperes': E('CINQ COMPÈRES', (206, 30, 38), BLANC, 'baton', 0.26, 0.18), 'vestale': E('BOTTIER VESTALE', (24, 48, 38), OR, 'plume', 0.17, 0.22), 'ambre': E("ESSENCES D'AMBRE", BRUN, OR, 'plume', 0.17, 0.22),
+    'pabloruban': E('PABLO RUBAN', (176, 178, 182), (22, 22, 24), 'baton', 0.18, 0.26), 'allure': E('ALLURE PARIS', (244, 244, 240), (24, 22, 24), 'baton', 0.22, 0.2), 'rolvix': E('ROLVIX', VERT, OR, 'plume', 0.2, 0.3),
+    'dubosquet': E('DUBOSQUET', NUIT, OR, 'plume', 0.18, 0.26), 'horlogernord': E('HORLOGER DU NORD', (22, 22, 24), BLANC, 'baton', 0.18, 0.2), 'oienord': E('OIE DU GRAND NORD', (244, 244, 240), (200, 30, 36), 'baton', 0.2, 0.18),
+    'ladorinette': E('Ladorinette', TILLEUL, VIEIL_OR, 'plume', 0.19, 0.18)})
+
+BO.BOUTIQUES.update({
+    # côté nord, de la porte vers l'Étoile
+    'bachabouche': B('salonthe', 'E', ORANGE, 'bachabouche', cadre=(206, 170, 92), bas=0.5), 'galerie28': B('mode', 'T', (200, 190, 170), 'galerie28', 1, pierre=True, cadre=ACIER, bas=0.15, fond='f-blanc'),
+    'comptoiruni': B('mode', 'E', NOIR, 'comptoiruni', 2, bas=0.2, fond='f-penderie', pieces=('maille1', 'manteau1', 'robe2', 'tailleur1')), 'piedaterre': B('baskets', 'P', NOIR, 'piedaterre', pierre=True, cadre=(40, 38, 40), bas=0.22),
+    'louloucitron': B('sport', 'E', (236, 234, 228), 'louloucitron', cadre=(60, 58, 60), bas=0.2), 'salamandre': B('sport', 'T', NOIR, 'salamandre', 1, bas=0.25, porte=0.85), 'alvincleon': B('mode', 'E', (236, 234, 228), 'alvincleon', 3, cadre=NOIR, bas=0.15, fond='f-blanc'),
+    'levrier': B('mode', 'P', (160, 28, 34), 'levrier', 4, cadre=(236, 230, 222), bas=0.3, fond='f-plis', pieces=('maille2', 'manteau2', 'maille1', 'robe3')), 'lacotiere': B('maille', 'E', VERT, 'lacotiere', cadre=(236, 232, 224), bas=0.25),
+    'lanterne': B('beaute', 'T', NOIR, 'lanterne', cadre=(196, 156, 88), bas=0.5, porte=0.85), 'belvedere': B('restaurant', 'T', (120, 84, 56), 'belvedere', porte=0.15), 'diaurel': B('couture', 'P', PERLE, 'diaurel', pierre=True, cadre=(236, 234, 230), bas=0.12),
+    'chanterel': B('couture', 'P', NOIR, 'chanterel', 1, cadre=(236, 234, 230), bas=0.12, porte=0.8), 'tiphaine': B('joaillerie', 'E', (150, 208, 200), 'tiphaine', cadre=(236, 240, 238), bas=0.75), 'montboisseau': B('joaillerie', 'T', NOIR, 'montboisseau', 1, bas=0.75, porte=0.15),
+    'lesoixante': B('mode', 'E', (34, 32, 34), 'lesoixante', 5, bas=0.2, fond='f-sable', pieces=('robe1', 'tailleur2', 'manteau1')), 'guirlande': B('beaute', 'P', NOIR, 'guirlande', 1, pierre=True, cadre=(206, 170, 92), bas=0.4),
+    'sephirine': B('beaute', 'P', NOIR, 'sephirine', cadre=(236, 234, 230), bas=0.2, porte=0.5), 'tisserand': B('horlogerie', 'E', ROUGE, 'tisserand', cadre=(236, 230, 222), bas=0.7, porte=0.86),
+    'micheblonde': B('pain', 'E', BRUN, 'micheblonde', store=(232, 184, 60), cadre=(176, 138, 84), porte=0.8), 'heraldine': B('sacs', 'P', ORANGE, 'heraldine', cadre=(96, 58, 36), bas=0.45), 'traineau': B('bazar', 'T', (226, 218, 202), 'traineau', cadre=(60, 56, 54), bas=0.5, porte=0.85),
+    'quatrevingts': B('salonthe', 'E', TILLEUL, 'quatrevingts', 1, cadre=(206, 170, 92), bas=0.5, terrasse=(0.75, 2.05)),
+    # côté sud
+    'onikawa': B('baskets', 'E', (232, 188, 40), 'onikawa', 1, cadre=NOIR, bas=0.22, porte=0.2), 'cafefontaines': B('cafe', 'E', (112, 40, 34), 'cafefontaines', store=(170, 44, 40), terrasse=(0.75, 2.05)), 'mauve': B('mode', 'T', (236, 234, 228), 'mauve', 1, cadre=NOIR, bas=0.15, pieces=('robe1', 'robe3')),
+    'cigogne': B('brasserie', 'P', (132, 30, 34), 'cigogne', store=(150, 34, 36), cadre=(214, 168, 86), bas=0.55, porte=0.62, terrasse=(0.75, 2.05)), 'cinqcomperes': B('grill', 'E', (190, 28, 36), 'cinqcomperes', cadre=(236, 230, 222), pieces=('table2', 'hamburger'), porte=0.85),
+    'vestale': B('bottines', 'E', (86, 58, 40), 'vestale', cadre=(24, 48, 38), bas=0.4, porte=0.15), 'ambre': B('beaute', 'E', BRUN, 'ambre', 1, cadre=(206, 170, 92), bas=0.5), 'pabloruban': B('mode', 'T', (176, 178, 182), 'pabloruban', 2, cadre=ACIER, bas=0.15, fond='f-noir'),
+    'allure': B('sport', 'T', (236, 234, 228), 'allure', 1, cadre=NOIR, bas=0.2, porte=0.85), 'rolvix': B('horlogerie', 'P', VERT, 'rolvix', pierre=True, cadre=(206, 170, 92), bas=0.75, porte=0.5), 'dubosquet': B('horlogerie', 'E', NUIT, 'dubosquet', 1, cadre=(206, 170, 92), bas=0.75, porte=0.14),
+    'horlogernord': B('montres', 'T', NOIR, 'horlogernord', bas=0.7, porte=0.8), 'oienord': B('mode', 'T', (236, 234, 228), 'oienord', 3, cadre=(190, 30, 36), bas=0.2, pieces=('manteau1', 'manteau2')),
+    'ladorinette': B('salonthe', 'P', TILLEUL, 'ladorinette', cadre=(206, 170, 92), bas=0.55, porte=0.5, terrasse=(0.75,))})
