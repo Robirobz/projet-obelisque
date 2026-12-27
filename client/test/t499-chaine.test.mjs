@@ -15,6 +15,7 @@ import { car as REGLAGE } from '../src/tuning';
 import { SPRINT } from '@shared/sprint';
 import { brancherZones, etatZones, gareesOuvertes, imageZones, pasZones } from '../src/zones/zones';
 import { zoneOccupee } from '../src/jeu/zones-mobiles';
+import { REGLES } from '../src/zones/cycle';
 import { aller, B, dessine, DT, E, jardin, paquetDe, pas, rang, rester, souffler, toutes, vues } from './lieu/chaine-reelle.mjs';
 
 const CHAINE = ['tuileries', 'carrousel', 'louvre', 'carree'], [T, C, L, K] = CHAINE.map(rang);
@@ -86,6 +87,20 @@ describe('du jardin à la cour Carrée', () => {
 });
 
 /** Chaque voiture garée, conduite au hasard une minute et demie : jusqu'où elles vont [ouest, est, sud, nord], et aucune ne reste coincée vingt secondes. */
+// T626 : la règle de T625 (un lieu à pied longé en voiture ne se charge pas) ne joue que derrière des murs. Dans la chaîne ouverte du Louvre, le
+// voisin prend la place de son image en pleine vue : il se demande au même endroit, qu'on conduise ou non. Sans `!e.large` dans `approche`,
+// la cour Carrée n'était demandée qu'à moins de 60 m de sa porte.
+it('T626 : lancé à 8 m/s dans la cour Napoléon, la cour Carrée se demande au même endroit qu\'on conduise ou non, bien avant PRES', async () => {
+  const demande = async roule => {
+    B.roule = false; const s = await jardin(); await aller(s, TRAJET.slice(1, 13), 14); let d = -1;
+    B.roule = roule; B.voir = () => { if (d < 0 && E(K).etat !== 'repos') d = Math.hypot(s.x - ZONES[K].x, s.y - ZONES[K].y); };
+    try { await aller(s, TRAJET.slice(13), 8); } finally { B.roule = false; B.voir = null; }
+    return d;
+  };
+  const pied = await demande(false), auto = await demande(true);
+  expect(pied).toBeGreaterThan(REGLES.PRES + 20); expect(auto).toBe(pied);
+}, 60000);
+
 async function rouler() {
   const s = await jardin(); await aller(s, TRAJET.slice(1, 13), 14); const P = gareesOuvertes(); expect(P.length).toBe(6);
   let r = 1; const alea = () => (r = (r * 16807) % 2147483647) / 2147483647; const bornes = [Infinity, -Infinity, Infinity, -Infinity];

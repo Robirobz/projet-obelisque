@@ -33,7 +33,7 @@ it('les portes du centre de la gare sont renfoncées de 0,45 m ou plus dans des 
   // repère de la façade : pied en (0,5 ; 214,4) du lieu, tourné de 1,84° ; le centre avance de 1,25 m
   const a = (34.7 + 1.84) * Math.PI / 180, c0 = 34.7 * Math.PI / 180, X = -43 + 0.5 * Math.cos(c0) - 214.4 * Math.sin(c0), Y = 1063 + 0.5 * Math.sin(c0) + 214.4 * Math.cos(c0);
   const plans = new Map();
-  for (const m of paquet.mailles.filter(m => /^havre-(murs|verre)/.test(m.nom))) {
+  for (const m of paquet.mailles.filter(m => /^(havre-(murs|verre)|loin-lazare-verre)/.test(m.nom))) {
     const v = m.att.position.a;
     for (let i = 0; i < v.length; i += 3) {
       const x = v[i] - X, y = -v[i + 2] - Y, s = x * Math.cos(a) + y * Math.sin(a), d = y * Math.cos(a) - x * Math.sin(a);
@@ -67,7 +67,7 @@ it('par les portes du centre, on voit l\'image de l\'immeuble d\'en face 18 m de
   const a = (34.7 + 1.84) * Math.PI / 180, d = [-Math.sin(a), Math.cos(a)], b = 1.84 * Math.PI / 180;
   for (const i of [2, 7, 12]) {
     const s = -119.5 + (i + 0.5) * 75.1 / 15, x = 0.5 + (s + 0.3) * Math.cos(b) + 3 * Math.sin(b), y = 214.4 + (s + 0.3) * Math.sin(b) - 3 * Math.cos(b), o = [...lieu(x, y), 2];
-    const verre = percees(m => m.nom === 'havre-verre', o, d), murs = percees(m => m.nom !== 'havre-verre', o, d);
+    const verre = percees(m => m.nom === 'havre-verre' || m.nom === 'loin-lazare-verre', o, d), murs = percees(m => m.nom !== 'havre-verre' && m.nom !== 'loin-lazare-verre', o, d);
     expect(verre.length, `baie ${i}`).toBeGreaterThanOrEqual(2);
     expect(verre[0]).toBeCloseTo(2.25, 1); expect(verre[1] - verre[0]).toBeCloseTo(18.25, 1);
     expect(murs.filter(t => t < verre[1])).toEqual([]);

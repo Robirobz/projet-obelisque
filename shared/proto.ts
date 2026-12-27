@@ -54,8 +54,8 @@ export const PROTO = 1;
 // T190 : un serveur qui admet les positions dans les zones du catalogue (shared/zones.ts) le dit dans `welcome` (champ `z`). PROTO
 // ne bouge pas : le serveur en ligne n'est redéployé qu'à la main, une page plus récente que lui doit toujours pouvoir se connecter.
 // Sans ce champ (serveur d'avant T190), la page en ligne garde toutes les sorties fermées et ne charge aucune zone.
-// 7 (T490) : les Champs-Élysées ; 8 (T499) : les lieux du Louvre, au-delà de 1 500 m ;
-// 9 : rues de liaison ou Maubeuge ; 10 (T611) : positions et gestes jusqu'à 2 500 m (`BORNE_M`), lieux jusqu'à l'Étoile ;
+// 7 (T490) : les Champs-Élysées ; 8 (T499) : les lieux du Louvre, au-delà de 1 500 m ; 9 (T625) : le tour de l'Opéra Garnier ;
+// 9 aussi : rues de liaison ou Maubeuge ; 10 (T611) : positions et gestes jusqu'à 2 500 m (`BORNE_M`), lieux jusqu'à l'Étoile ;
 // 11 (T667) : la rue d'Amsterdam et la place de Clichy (y jusqu'à 2 075 m)
 export const ZONES_PROTO = 11;
 // T194 : les voies de la circulation que page et serveur connaissent (champ `vo` de `hello` et de `welcome`). 2 : la rue Royale tourne

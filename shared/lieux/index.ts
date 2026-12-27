@@ -7,8 +7,10 @@ import { lieu as carrousel } from './carrousel';
 import { lieu as champs } from './champs';
 import { lieu as clichy } from './clichy';
 import { lieu as galerie } from './galerie';
+import { lieu as garnier } from './garnier';
 import { lieu as haussmann } from './haussmann';
 import { lieu as havre } from './havre';
+import { lieu as lazare } from './lazare';
 import { lieu as louvre } from './louvre';
 import { lieu as madeleine } from './madeleine';
 import { lieu as opera } from './opera';
@@ -27,8 +29,10 @@ export const LIEUX: ZoneCat[] = [
   champs,
   clichy,
   galerie,
+  garnier,
   haussmann,
   havre,
+  lazare,
   louvre,
   madeleine,
   opera,

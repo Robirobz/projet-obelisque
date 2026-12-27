@@ -109,6 +109,8 @@ Le code et les visuels faits dans ce dépôt sont sous licence MIT (`LICENSE`). 
 
 **Bas des Champs-Élysées et avenue Winston-Churchill (T490)** — plan, bâtiments, voies et mobilier : © les contributeurs d'OpenStreetMap (ODbL) et © Ville de Paris, opendata.paris.fr (ODbL) ; le relevé brut n'est pas versionné.
 
+**Tour de l'Opéra Garnier (T620)** — plan, emprise et parties du palais, bâtiments, voies et mobilier : © les contributeurs d'OpenStreetMap (ODbL) ; arbres, bordures, kiosques, murs et portes : © Ville de Paris, opendata.paris.fr (ODbL) ; le relevé brut n'est pas versionné.
+
 **Boulevard Haussmann vers l'ouest et place Saint-Augustin (T454, T470)** — hauteurs des immeubles et des monuments : © IGN, BD TOPO®, Licence Ouverte 2.0 (https://geoservices.ign.fr/bdtopo) ; le relevé brut n'est pas versionné.
 
 **Hauteurs d'égout des immeubles des lieux neufs (T633)** — carte : [OpenCities](https://opencities.dev), © [les contributeurs d'OpenStreetMap](https://www.openstreetmap.org/copyright), données sous licence [ODbL](https://opendatacommons.org/licenses/odbl/1-0/) ; hauteurs : © IGN, BD TOPO® (https://geoservices.ign.fr/bdtopo), Licence Ouverte 2.0. Seuls les nombres sont lus (`tools/map/opencities.py`, `docs/lieux/opencities.md`) : ni leurs modèles ni leurs façades ; les fichiers téléchargés ne sont ni versionnés ni livrés.

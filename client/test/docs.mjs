@@ -29,6 +29,7 @@ import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { garde, REMEDE } from './garde-public.mjs';
 
@@ -40,6 +41,13 @@ let fails = 0; const check = (n, ok, d = '') => { console.log(ok ? 'ok  ' : 'ÉC
 
 // fichiers générés (données) : exclus des contrôles de code
 const GENERES = /(^|\/)(humans|anim|crowd|far|map|marks|furniture)-data\.ts$/;
+// T625 : un paquet de lieu est du base64 (`ZON1` compressé) : des lettres y tombent par hasard sur un nom interdit sans que rien de lisible le porte
+// (opera-v5, 27 déc.). Son texte brut n'est donc pas lu ; son nom de fichier l'est, et son JSON décodé (noms de maillages, de textures, crédits) aussi.
+const PAQUETS = /^client\/public\/zones\/[^/]+\.txt$/;
+/** Le JSON d'un paquet `ZON1`, ou null si le fichier n'en est pas un (il est alors lu comme un texte ordinaire). */
+function jsonPaquet(chemin) {
+  try { const brut = zlib.inflateSync(Buffer.from(fs.readFileSync(chemin, 'latin1'), 'base64').subarray(4)); return brut.subarray(8, 8 + brut.readUInt32LE(4)).toString('utf8'); } catch { return null; }
+}
 
 // ---- 9. Licence MIT lisible dans la page
 { const plat = t => t.replace(/<!--|-->/g, ' ').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(), lic = plat(lire('tools/humans/proches/LICENCE-Rocketbox-MIT.md'));
@@ -185,6 +193,7 @@ function texteDe(f, buf) {
   for (const f of git('ls-files').split('\n').filter(Boolean)) {
     if (interdit(f)) { touches.push(f + ' (nom)'); continue; }
     if (GENERES.test(f) || f.endsWith('.ktx2.txt')) continue;   // données encodées (base64)
+    if (PAQUETS.test(f)) { const doc = jsonPaquet(path.join(TOP, f)); if (doc !== null) { if (interdit(doc)) touches.push(f + ' (contenu décodé)'); continue; } }
     let buf; try { buf = fs.readFileSync(path.join(TOP, f)); } catch { continue; }
     if (buf.length > 4e6 || buf.subarray(0, 8000).includes(0)) continue;   // binaires et grosses données encodées
     if (interdit(texteDe(f, buf))) touches.push(f);

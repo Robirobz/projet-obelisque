@@ -192,3 +192,18 @@ Paquet v15. **But donné** : au plus 54 000 triangles au pire, sans changement v
 - **Défauts vus, non corrigés** : une barrière de ville de 3 m d'`amsterdam` reste seule au bord de la cour du Havre, porte ouverte (à 6,2 m à l'ouest de l'axe, 6 m après la porte ; elle a son solide) ; devantures, passants, potelets en copies et voitures garées de la rue n'apparaissent qu'à l'ouverture ; porte fermée, le rez-de-chaussée de l'est est un pan sombre ; au retour, `havre` libéré, le bout de la rue à 60 m n'a pas été regardé de près ; la vue « retour 150 m, `havre` libéré » a été prise 4 images après la pose, caméra non posée : à refaire.
 - **Options des modules communs** : `fiche.md`, « Raccord à une porte en biais ». Les options de T666 que personne n'employait (`portee` { m, depuis, pixels }) sont retirées.
 - **Limites** : rien sur iPhone ; aucune suite de rendu, coût par image non mesuré ; `multi` non lancé ; en ligne les deux lieux restent fermés tant que le serveur n'est pas redéployé au niveau 11 (T667).
+
+## Raccord avec `lazare` (intérieurs de la gare, 27 déc.)
+
+*Section venue de la branche principale : son « v14 » est un autre paquet que le v14 de T662 ci-dessus, tiré du v13 hors de la chaîne de construction. Repris dans la chaîne par T668b, plus bas.*
+
+Paquet v14, dérivé directement de `havre-v13.txt` via `tools/lieux/commun/raccord_lazare.py` (relevé brut OSM `tools/map/data/havre.json` non disponible hors ligne ; toutes les autres mailles et textures, dont `facade` et `facade-m`, restent identiques à l'octet pour `t402-raccord.test.mjs`).
+
+- **Vitrages déplacés** : les 21 triangles de porte des travées 6, 7 et 8 (`d = -0,75`) et le panneau de reflet d'immeuble (`d = 17,50`, 2 triangles) sortent de `havre-verre` vers `loin-lazare-verre`, masqué par `lazare` dès son ouverture. Porte fermée, la cour de Rome garde exactement le même aspect qu'en v13.
+- **Barrière** : `porte-lazare` (3 barrières rouges et blanches de `3,5 m`, 156 triangles, `vcFlat`) posée au seuil des trois embrasures (`y_local = 0,08` dans le repère de `lazare`).
+
+| | Octets | Triangles au pire | Appels | Mio de textures |
+|---|---|---|---|---|
+| v14 | 2 003 524 | 59 962 | 40 | 21,2 |
+
+**Limites.** `havre` v14 atteint le plafond d'appels de dessin (40/40) et laisse 38 triangles libres : tout ajout futur devra libérer de la place.
