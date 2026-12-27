@@ -3,7 +3,7 @@ import type { ZoneCat } from '../zones';
 
 export const lieu: { rang: number; zone: ZoneCat } = { rang: 17, zone: {
   nom: "pepiniere",
-  version: 5,
+  version: 6,
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
@@ -20,5 +20,5 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 17, zone: {
   parent: "augustin",
   liens: [{"avec": "havre", "x": -260.6, "y": 1082.15, "nx": -0.8225, "ny": -0.5688}],
   velos: [[-285.26, 1075.15, 0.72], [-283.28, 1072.9, 0.72]],
-  annexes: [{"voisin": "havre", "version": 1}],
+  annexes: [{"voisin": "havre", "version": 2}],
 } };

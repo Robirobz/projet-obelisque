@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 5,
+  "version": 6,
   "constructeur": "pepiniere",
   "releve": {
    "bbox": [
@@ -810,12 +810,28 @@
      9.0,
      "p-laser"
     ]
+   ],
+   "pans": [
+    [
+     -315.7,
+     1098.6,
+     -331.81,
+     1114.64
+    ]
+   ],
+   "fronts_au_voisin": [
+    [
+     -318.4,
+     1099.3,
+     -316.4,
+     1101.3
+    ]
    ]
   },
   "annexes": [
    {
     "voisin": "havre",
-    "version": 1,
+    "version": 2,
     "coupe": {
      "long": 0,
      "depuis": 0
@@ -922,6 +938,24 @@
        -441.6,
        1320.04
       ]
+     ],
+     [
+      [
+       -307.55,
+       1092.61
+      ],
+      [
+       -371.36,
+       1156.06
+      ],
+      [
+       -330.12,
+       1197.54
+      ],
+      [
+       -266.31,
+       1134.09
+      ]
      ]
     ],
     "zone": [
@@ -968,8 +1002,8 @@
    }
   ]
  },
- "sha256": "92e161174638c869d7aeb7dab0b9ef1c0131772bb50cc87b94e2549199fb158f",
+ "sha256": "0dc0cb6ceb2740565ff057bb759db34cc534b2435060040379405141abdebe27",
  "annexes": {
-  "pepiniere-havre-v1.txt": "dff10605a16da3d6f8c04ff775973e269a2e32df58bf38f3c5fb01c0a06910b4"
+  "pepiniere-havre-v2.txt": "21accbe4f12b40fc6bdb2ff6a63ad1e38e0f04809d05ed855e722608a5fc9fb5"
  }
 }

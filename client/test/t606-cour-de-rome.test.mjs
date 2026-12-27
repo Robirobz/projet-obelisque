@@ -76,3 +76,41 @@ it('catalogue : le lien passe la règle des chaînes, et pas s\'il est reculé d
     expect(tous([...c, recule]).join(' | ')).toMatch(/dépasse sa porte/);
   });
 });
+
+// T671 : l'îlot au nord de la rue du Rocher, vu de la cour. `pepiniere` n'y dessinait que son bout de 8 m et un pignon nu ; `havre` y gardait
+// les deux tiers d'une maison. Repère du front sur la rue de Rome : origine à l'angle, `s` le long du front, `d` vers la cour.
+const ANGLE = [-315.7, 1098.6], FRONT = [-0.709, 0.705], MAISON = 22.7;
+/** Triangles debout d'un paquet : [s, d, bas, haut, aire, vers la cour (-1 à 1), matériau, maillage], au centre du triangle. */
+function debout(paquet) {
+  const r = [];
+  for (const m of paquet.mailles) {
+    if (m.modele || !m.att.position) continue;
+    const p = m.att.position.a;
+    for (let k = 0; k < m.idx.length; k += 3) {
+      const [a, b, c] = [0, 1, 2].map(j => { const i = m.idx[k + j]; return [p[i * 3], -p[i * 3 + 2], p[i * 3 + 1]]; });
+      const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+      const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...n);
+      if (l < 1e-6 || Math.abs(n[2]) > 0.05 * l) continue;
+      const x = (a[0] + b[0] + c[0]) / 3 - ANGLE[0], y = (a[1] + b[1] + c[1]) / 3 - ANGLE[1];
+      r.push([x * FRONT[0] + y * FRONT[1], x * FRONT[1] - y * FRONT[0], Math.min(a[2], b[2], c[2]), Math.max(a[2], b[2], c[2]), l / 2, (n[0] * FRONT[1] - n[1] * FRONT[0]) / l, m.mat, m.nom]);
+    }
+  }
+  return r;
+}
+const somme = L => L.reduce((n, t) => n + t[4], 0);
+/** Aire de façade peinte tournée vers la cour, entre `s0` et `s1` du front (murs et fonds de baies, à 1,2 m du plan) ; `loin` : celle de la vue lointaine, sinon celle du lieu. */
+const facade = (paquet, s0, s1, loin = false) => somme(debout(paquet).filter(t => t[6].startsWith('z-mur') && t[7].startsWith('loin-') === loin && t[0] > s0 && t[0] < s1 && Math.abs(t[1]) < 1.2 && t[5] > 0.9));
+
+it('T671 : vu de la cour, l\'îlot au nord de la rue du Rocher a une façade, vue lointaine comprise, et `havre` n\'y laisse pas une maison coupée', () => {
+  // la mesure vient de la scène : la même maison telle que `havre` la dessine porte fermée (son paquet entier)
+  const temoin = facade(HE, 0, MAISON);
+  expect(temoin).toBeGreaterThan(150);
+  // en relief chez nous (baies ouvertes sur un vitrage d'un autre matériau), à plat chez `havre` : plus de la moitié de son aire
+  expect(facade(P.paquet, 0, MAISON)).toBeGreaterThan(0.5 * temoin);
+  // `havre` montré avec nous : cette maison part entière, la suivante reste entière
+  expect(facade(H.paquet, 0, MAISON)).toBe(0);
+  expect(facade(H.paquet, MAISON, 2 * MAISON)).toBeCloseTo(facade(HE, MAISON, 2 * MAISON), 3);
+  expect(facade(H.paquet, MAISON, 2 * MAISON)).toBeGreaterThan(150);
+  // porte fermée, la vue lointaine de `havre` porte cette façade (son pignon entre deux maisons y flottait seul)
+  expect(facade(H.paquet, 0, MAISON, true)).toBeGreaterThan(0.5 * temoin);
+});
