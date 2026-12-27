@@ -86,7 +86,10 @@ export function garer(sim: ZoneSim, vie: Vie, porte: Porte): Garee[] {
     // on roule à droite : chaque côté est garé dans son sens
     const s = (ax - porte.x) * porte.ny - (ay - porte.y) * porte.nx > 0 ? 1 : -1;
     if ((ux * porte.nx + uy * porte.ny) * s < 0) { ux = -ux; uy = -uy; }
-    const h = det.atan2(uy, ux), x0 = Math.min(ax, bx), y0 = Math.min(ay, by), sx = Math.abs(bx - ax) / L, sy = Math.abs(by - ay) / L;
+    // T680 : depuis le bout du bord au plus petit x, vers son autre bout ; y descend sur un bord « en travers » (rues en diagonale),
+    // où partir du plus petit y rangeait les voitures sur l'autre diagonale, en pleine chaussée. Les autres bords : au bit près comme avant.
+    const h = det.atan2(uy, ux), tombe = (bx - ax) * (by - ay) < 0 ? -1 : 1;
+    const x0 = Math.min(ax, bx), y0 = tombe < 0 ? Math.max(ay, by) : Math.min(ay, by), sx = Math.abs(bx - ax) / L, sy = tombe * Math.abs(by - ay) / L;
     for (let d = 4 + r() * 6; d < L - 3; d += 6.2 + (r() < 0.35 ? 6 + r() * 12 : r())) {
       const x = x0 + sx * d + px * 1.05, y = y0 + sy * d + py * 1.05;
       const loin = (x - porte.x) * porte.nx + (y - porte.y) * porte.ny, model = r() < 0.5 ? 0 : 1, color = COULEURS[Math.floor(r() * COULEURS.length)];
