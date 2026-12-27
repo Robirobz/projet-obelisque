@@ -7666,3 +7666,12 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - **Vérifié** : `npx tsc --noEmit`, `npx vitest run test/t633-opencities.test.mjs test/carte.test.ts test/lieux.test.mjs`, `node test/docs.mjs`. **Non lancé** : le vitest entier, toute suite de rendu ; deux sondes courtes `lieu.mjs --vue` (41 s chacune) pour la planche avant/après.
 - **Non vérifié** : l'exactitude des hauteurs (même source que notre tableau Haussmann) ; `docs/domaines/decor.md`, `tests.md` et `jeu.md` lus par sections seulement.
 - **Reste** : B929, dessiner la corniche à la hauteur mesurée, avec le vrai nombre d'étages, au lieu d'étages fixes de 3,1 m.
+
+## T634 — Repères des Champs-Élysées et de l'Étoile comparés à des photos (27 déc. 2026, recherche seule)
+
+- **Livré** : `docs/details-etoile-photos.md` (neuf corrections classées, vu sur photo séparé du supposé). Aucun code, aucun paquet, aucune image dans le dépôt.
+- **Source** : Panoramax (`api.panoramax.xyz/api/search?bbox=`), 20 photos, CC BY-SA 4.0 et Licence Ouverte Etalab 2.0. Wikimedia Commons : 429 au seul nouvel essai, abandonné.
+- **Méthode** : le point du jeu est converti en longitude et latitude (origine 48,865477 ; 2,321128, rotation 25,8°, formules de `tools/map/extract.py`) ; la vue à 360° la plus proche est reprojetée en vue droite vers la cible, redressée par `pers:roll` et `pers:pitch` (signes vérifiés sur une photo penchée de 20°). Pièges : `view:azimuth` des vues de juin 2020 est faux de 180° ; les photos sont prises de la chaussée, les arbres d'été cachent les façades ; sur la photo lointaine les voitures cachent le pied de l'Arc, et l'échelle tirée de la position GPS diffère de 12 % de celle tirée de la hauteur totale : les hauteurs sont données en parts de la hauteur totale, en fourchette.
+- **Mesuré sur l'Arc** (deux photos, à 72 m et 161 m) : dessus de la grande corniche à 83,4 % (photo proche, pied visible) et 83,5 à 85,3 % (photo lointaine, selon l'échelle retenue) de la hauteur totale, contre 74,8 % en jeu (37,05 m) ; dessous de l'entablement à 66,4 % et 69,5 à 72,8 %, contre 64,4 % ; imposte et clef du jeu dans la marge de lecture (±2 points).
+- **Sans photo** : le théâtre du Rond-Point (caché par les arbres à 95 m). Vus de trop loin pour le détail : hôtels des Maréchaux (pilastres, frontons), avenue Foch (une seule vue).
+- **Vérifié** : `node test/docs.mjs`. **Non lancé** : tsc, vitest (aucun code touché), toute suite de rendu. **Non vérifié** : toute cote en mètres tirée des photos.
