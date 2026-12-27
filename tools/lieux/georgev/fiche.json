@@ -159,8 +159,8 @@
   },
   "catalogue": {
     "octetsMax": 2097152,
-    "fermeture": "lisses",
-    "porte": -1,
+    "fermeture": "barriere",
+    "porte": -2,
     "proto": 10,
     "x": -1465.0,
     "y": -3.0,
@@ -317,7 +317,9 @@
           36.0
         ]
       ]
-    }
+    },
+    "parent": "elysees",
+    "sansPlace": 0
   },
-  "horsJeu": "brouillon (T614) : en attente du raccord au lieu `elysees` (parent) et des passes de détail"
+  "horsJeu": "brouillon (T614) : en attente de la vue de chaque lieu dans l'autre (`voisin`, `repli`) et des passes de détail"
 }

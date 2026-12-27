@@ -5,8 +5,8 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 22, zone: {
   nom: "georgev",
   version: 1,
   octetsMax: 2097152,
-  fermeture: "lisses",
-  porte: -1,
+  fermeture: "barriere",
+  porte: -2,
   proto: 10,
   x: -1465.0,
   y: -3.0,
@@ -17,5 +17,7 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 22, zone: {
   remplace: [],
   voile: [{"recul": 120, "noms": ["t163-peinture", "t244-traces", "ombres-mobilier", "bordure", "eau-bassin", "t111-quai", "t38-seine"]}, {"recul": 200, "noms": ["t64-mosaique", "t64-cabines", "t64-porte", "noel-porte-cabine", "d5-balpierre", "d5-balustres", "d5-drapeaux", "ouv-lisses", "moto-bequille"]}],
   ecran: {"haut": 17, "baies": [[2.2, 5.0], [36.8, 36.0]]},
+  parent: "elysees",
+  sansPlace: 0,
   velos: [[-1621.0, 46.0, 5.94], [-1754.82, 42.7, 3.13]],
 } };
