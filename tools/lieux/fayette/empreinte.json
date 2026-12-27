@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 6,
+  "version": 7,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -571,7 +571,7 @@
      "genre": "plume"
     },
     "cagette": {
-     "metier": "bazar",
+     "metier": "primeur",
      "rang": "E",
      "c": [
       62,
@@ -762,12 +762,6 @@
     ],
     [
      -1,
-     50.0,
-     75.8,
-     "henrimila"
-    ],
-    [
-     -1,
      133.0,
      138.0,
      "cascatelle"
@@ -868,8 +862,64 @@
      52
     ]
    },
+   "repli": {
+    "nom": "opera",
+    "zone": [
+     -75,
+     -115,
+     75,
+     230
+    ],
+    "sol": [
+     -64,
+     -130,
+     64,
+     90
+    ],
+    "pixels": 700,
+    "yeux": [
+     45,
+     265,
+     180
+    ],
+    "cuit": true,
+    "clarte": 1.2,
+    "ligne": 60.0,
+    "fronts": true,
+    "pas": 3.0
+   },
+   "volumes": [
+    {
+     "genre": "voisin",
+     "dans": [
+      [
+       -119.4,
+       -13.9
+      ]
+     ],
+     "haut": 28.0
+    },
+    {
+     "genre": "voisin",
+     "dans": [
+      [
+       -4.2,
+       -40.6
+      ]
+     ],
+     "haut": 25.0
+    }
+   ],
+   "fronts_au_voisin": [
+    [
+     300,
+     1000,
+     404,
+     1210
+    ]
+   ],
    "enrobe_lisse": true
   }
  },
- "sha256": "bc30e61d71a0d07bc4ed68e630134f44673fc2b7c5449e02c8765ac2bd7fb8ae"
+ "sha256": "b3ab2b729d44ffa191c6b05cfe85978eabd7eab93c8012182ff7439821e0dccf"
 }

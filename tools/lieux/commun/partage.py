@@ -45,7 +45,7 @@ def vues(porte, x, sens):
 def entiere(entier):
     """La fiche de la rue entière : celle du parent, plus ce que l'enfant dit de son bout (T569 : `volumes`, `commerces_est`), pour que chacun garde ses listes."""
     f = copy.deepcopy(F.fiches()[entier]); st = f['paquet']['style']; e = F.fiches()[st['partage']['enfant']]['paquet']['style']
-    for k in ('volumes', 'commerces_est'):
+    for k in ('volumes', 'commerces_est', 'voisin', 'fronts_au_voisin'):                          # T651 : et la porte de son propre enfant
         if k in e: st[k] = [*st.get(k, []), *e[k]]
     return f
 
@@ -125,7 +125,7 @@ def lointain(B, moi, lui, pre, Y, sens, A, textures, mats):
         if not raye or ((a[1] + b[1]) / 2 - Y) * sens <= 0: continue
         l = math.dist(a, b); u = ((b[0] - a[0]) / l, (b[1] - a[1]) / l); n = int(l + 0.5); s0 = (l - n + 0.5) / 2; P = lambda s, t: (a[0] + u[0] * s - u[1] * t, a[1] + u[1] * s + u[0] * t, 0.03)
         for i in range(n): V.plan([P(s0 + i, -demi), P(s0 + i + 0.5, -demi), P(s0 + i + 0.5, demi), P(s0 + i, demi)], (214, 212, 204), (0, 0, 1))
-    S = Maille({'position': 3, 'normal': 3, 'uv': 2}); [joindre(S, e['m']) for e in lui if e['mat'] == 'z-sol' and e['nom'].endswith(B.nom + '-sol')]
+    S = Maille({'position': 3, 'normal': 3, 'uv': 2}); [joindre(S, e['m']) for e in lui if e['mat'] == 'z-sol' and e['nom'].endswith('-sol')]
     def poser(P, N):                                                             # une face de plus dans le sol, lue dans la feuille à l'endroit où elle est
         B.Fe.cote = int(sum(q[1] for q in P) / len(P) >= B.Fe.pli); n = S.n(); S.idx += [n, n + 1, n + 2]
         for q, k in zip(P, N): S.a['position'] += [q[0], q[2], -q[1]]; S.a['normal'] += k; S.a['uv'] += B.Fe.uv(q[0], q[1])

@@ -32,10 +32,10 @@ describe('T559 : le boulevard et l’Opéra', () => {
     for (const z of ZONES) if (z !== P && ['haussmann', 'havre', 'augustin', 'tronchet'].includes(z.nom)) expect(Math.hypot(z.x - P.x, z.y - P.y), z.nom).toBeGreaterThan(210);
   });
   it('rien de perdu du lieu d’avant (v12) : solides, arbres, mobilier, voitures garées, vélos, compte par compte', () => {
-    // T570 : deux terrasses inventées de moins (2 meubles, 2 solides)
-    expect([paquet.sim.solides.length, paquet.inst[0].poses.length / 5, paquet.vie.mobilier.length, paquet.vie.garees.length, paquet.vie.velos.length]).toEqual([271, 78, 139, 44, 6]);
+    // T570 : deux terrasses inventées de moins (2 meubles, 2 solides) ; T651 : la borne plantée au milieu de la chaussée, au bout fermé d'avant, s'en va, la rue La Fayette s'y ouvre (1 solide)
+    expect([paquet.sim.solides.length, paquet.inst[0].poses.length / 5, paquet.vie.mobilier.length, paquet.vie.garees.length, paquet.vie.velos.length]).toEqual([270, 78, 139, 44, 6]);
     const compte = tag => paquet.sim.solides.filter(s => s.tag === tag).length;
-    expect(['arbre', 'borne', 'potelet', 'feu', 'reverbere', 'terrasse', 'corbeille', 'kiosque'].map(k => compte(`zone-${k}`))).toEqual([73, 79, 52, 14, 37, 0, 15, 1]);
+    expect(['arbre', 'borne', 'potelet', 'feu', 'reverbere', 'terrasse', 'corbeille', 'kiosque'].map(k => compte(`zone-${k}`))).toEqual([73, 78, 52, 14, 37, 0, 15, 1]);
   });
   it('un magasin n’est jamais coupé : ceux de l’ouest finissent avant la porte, ceux de l’est commencent après', () => {
     const s = p => triangles(lot(p, n => /-magasins$/.test(n) && !/^(loin|repli)-/.test(n))).map(t => abscisse(t)[1]);

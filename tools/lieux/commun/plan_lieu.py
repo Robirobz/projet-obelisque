@@ -289,7 +289,8 @@ class Plan:
         """Ce qui reste d'un mur une fois ôté ce que la place dessine déjà, ce qui sort du cadre et ce qu'un voisin cache."""
         n = max(2, int(math.dist(a, b) / 0.25)); r, deb = [], None
         net = getattr(self, 'fronts_net', None)                                    # T455 : boîtes où ce lieu dessine les fronts, le reste est à son voisin
-        chez = lambda x, y: net is None or any(u <= x <= w and v <= y <= z for u, v, w, z in net)
+        pris = getattr(self, 'murs_voisin', None)                                  # T651 : là où le paquet du voisin a déjà une façade
+        chez = lambda x, y: (net is None or any(u <= x <= w and v <= y <= z for u, v, w, z in net)) and not (pris and pris(x, y))
         bon = lambda t: chez(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) and self.ici(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) and not any(u - 0.8 <= a[0] + (b[0] - a[0]) * t <= w + 0.8 and v - 3 <= a[1] + (b[1] - a[1]) * t <= z + 0.1 for u, v, w, z in self.hub)
         for i in range(n + 1):
             v = bon(i / n) and (i in (0, n) or vu(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n))

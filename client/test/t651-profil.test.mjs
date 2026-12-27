@@ -44,7 +44,8 @@ describe('T651 : profil de la rue La Fayette', () => {
     expect(B.length).toBeGreaterThan(40); expect(T.length).toBeGreaterThan(B.length);
     // la rive gauche : le pied de la bordure du trottoir, dont les sommets sont aux bouts du tronçon (s 55 et 106)
     const gauche = Math.min(...bordures(P, 0).filter(([x, y]) => Math.abs(x) < 9 && y > 50 && y < 110).map(q => q[0]));
-    for (const [x, y] of B.filter(q => q[1] < 100)) { expect(x).toBeGreaterThan(gauche + PISTE - 0.05); expect(x).toBeLessThan(gauche + PISTE + BORDURETTE + 0.05); }
+    // étape 5 : la coupe du sol à la porte laisse des sommets à mi-hauteur sur les bordures qu'elle tranche, hors de la rue
+    for (const [x, y] of B.filter(q => q[1] < 100 && Math.abs(q[0]) < 10)) { expect(x).toBeGreaterThan(gauche + PISTE - 0.05); expect(x).toBeLessThan(gauche + PISTE + BORDURETTE + 0.05); }
     const zebres = rubans(P).filter(r => r.raye && r.x0 < -4 && r.x1 > -4 && r.s0 > fiche.de && r.s1 < fiche.a); expect(zebres.length).toBeGreaterThan(2);
     for (const z of zebres) expect(B.filter(([, y]) => y > z.s0 - 1 && y < z.s1 + 1).length).toBe(0);
     expect(Math.min(...B.map(q => q[1]))).toBeGreaterThan(fiche.de); expect(Math.max(...B.map(q => q[1]))).toBeLessThan(fiche.a);
