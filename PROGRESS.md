@@ -7716,3 +7716,7 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - Sonde aux touches (rendu logiciel, une fois) : à pied Concorde → Madeleine → boulevard → Saint-Augustin → retour → rue Tronchet → rue Royale, aucune attente à une barrière, 137 appels et 330 960 triangles au plus, 0 erreur de page. En voiture : arrêt en (-56,5 ; 509,5) contre deux voitures garées de la place, en travers du débouché ; le reste n'a pas été roulé.
 - `npm run check -- --lieu malesherbes madeleine augustin royale` : vert (4 étapes, 293 essais sur 293). Au premier passage, `relais.test.mjs` (T194, voies) a échoué une fois, machine chargée, puis est passé seul (19 sur 19) et au second passage : non expliqué.
 - Détail, vues, grue de l'horizon et reste : `docs/lieux/malesherbes.md`, « T673 ».
+
+## T674 : boulevard Malesherbes, immeubles modernes (27 déc.)
+
+Détail : `docs/lieux/malesherbes.md`, « T674 ». `malesherbes` v7 : trois parcelles sorties des rangées haussmanniennes (`parcelles`, `v_verre`, `v_banque`, `v_sedille`, classe `Pan` dans `tools/lieux/commun/boutiques_malesherbes.py`), `fronts_par_immeuble`. 1 787 020 octets, 42 490 triangles au pire, 38 appels, textures 23,5 Mio. Test `t674-malesherbes.test.mjs`. Rendu regardé sur 62 vues de marche et 9 vues avant/après ; aucune suite de rendu, vitest entier non lancé.
