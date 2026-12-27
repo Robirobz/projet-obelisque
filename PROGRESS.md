@@ -7525,3 +7525,20 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 - Sans `carrefour` au catalogue (le jeu d'aujourd'hui), aucune zone n'entre dans ces branches ; les essais de chaîne existants passent sans changement.
 - Contrôle : `lieu/chaine.mjs` (paires, carrefour, `defautsCarrefour`), `fiches.py`, barrières nommées dans `regles.mjs`. Détail, plafonds et mesures : `docs/lieux/moteur.md`.
 - Non vérifié : rendu (aucun navigateur ouvert, aucun lieu réel à montrer), temps d'image à quatre lieux, iPhone, en ligne avec un vrai serveur.
+## T593 — Cour Napoléon : les deux angles de l'est fermés (27 déc., builder-visual, branche `claude/hopeful-thompson-umjq28-t593`)
+
+- Capture du propriétaire : cour Napoléon (`louvre`), vue vers le nord depuis le pied de l'aile Sully ; pavillon Colbert au milieu, ciel entre le bout de l'aile Richelieu et l'aile Sully. Retrouvée à (1300,7 ; 33,1) cap 95°. Sa flèche désigne l'aile Richelieu, celle dont les étages s'arrêtaient avant l'angle : rien d'autre d'anormal vu sur cette aile.
+- Cause : `Palais.aile` recule les étages de `GALERIE` (5 m) derrière les arcades, du premier au dernier pilier de l'aile. Aux angles rentrants (125,2 ; 63,3) et (131,4 ; -64,3) du repère du palais, les murs d'étage finissaient à (125,2 ; 68,3) et (130,2 ; 63,0) au nord, (131,4 ; -69,3) et (136,4 ; -63,4) au sud : 7 m ouverts en diagonale, de 8,2 m au faîte. Au sol, fente de 0,6 m (l'aile Sully commence à s = 0,6).
+- `Palais.coin(F, s, G)` (`tools/lieux/commun/palais_louvre.py`) : travée d'étage jusqu'au croisement des nus reculés (4,69 et 5,29 m au nord, 5,30 et 5,90 m au sud), corniche, socle, ardoise en onglet, pilier d'angle. `Palais.coupes` : `coin` pose des faces entières (198 triangles avec les coupes d'ombre, 132 sans ; plafond dépassé de 41 avec). Quatre masses d'ombre (`louvre.py`).
+- Paquet `louvre` v5 → v6 : 58 495 → 58 634 triangles (palais +136, dont 4 pour les deux piliers ; quai lointain +3), au pire 59 828 → 59 967 sur 60 000, 40 appels, 1 863 940 → 1 867 696 octets, textures 24,0 Mio ; `sim` et `vie` identiques ; `shared/lieux/louvre.ts` : la version seule. Reconstruit deux fois : même fichier (sha256 a8d475ed…). Relevé retéléchargé (`--releve`) : palais, sol et mobilier identiques à v5 hors des angles.
+- Essai `louvre.test.mjs` « T593 » : 36 rayons, 0 traverse ; sur un paquet construit sans `coin` : 36 traversent, 0 masqué.
+- Vues lointaines : du jardin (x 600 à 860, y -120 à 140, yeux à 1,7 et 8 m), 606 rayons sur 18 144 arrivaient à l'ancien trou sans rien toucher (dans la cour, x 1270 à 1300 : 1 087 sur 2 688) ; `carrousel` non reconstruit (B909). `carree` ne voit la cour que par le passage de l'Horloge : angles hors de vue (raisonné, non mesuré).
+- Regardé dans le jeu (rendu logiciel, 844 × 390) : six poses avant et après (les deux angles de l'est du point de vue du propriétaire et de près, les deux pavillons de l'ouest), puis quatre vues à 2 px par point. 0 erreur de page. Non fait : essais de rendu (`regression`, `ab`, `perf`), vitest entier, iPhone.
+## T581 : la bulle de verre et le parvis de la cour de Rome (27 déc., builder-visual, branche `claude/t581-cour-de-rome`)
+
+Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici, ce qui a coûté.
+
+- **Triangles** : le premier jet dépassait de 2 163. Percer un maillage par quatre plans entiers coupait tout le sol (+178) : `percer` ne taille que les triangles qui touchent la trémie. Le dallage coupé triangle par triangle en faisait 590, bande par bande 217.
+- **Détail à portée** : seules les copies (`inst`) sortent du compte au pire endroit ; la `portee` d'un maillage est comptée quand même par `lieu.mjs`.
+- **Ton cuit face par face** : l'ombre de la gare découpait le cercle clair en morceaux bleus et beiges ; il a un ton fixe.
+- **Rebâtir** : le relevé demande api.openstreetmap.org et opendata.paris.fr ; un environnement à réseau limité doit les autoriser.

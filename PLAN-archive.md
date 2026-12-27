@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 27 Dec: T593, both east corners of the Cour Napoléon closed (`louvre` v6): the upper floors stopped 5 m short of the corner. Zone at 59,967 of 60,000 triangles. Not seen on iPhone; far view left in B909.
 - 27 Dec: T504, T506, Louvre delivery 2 (PR 265): Rivoli, Rohan, quays and gallery open, fixes of review 2, CI tests in three lots; what is left is T580.
 - 27 Dec: T575, two works in the Champs gardens, artists credited in `README.md`: « Bouquet of Tulips » (Jeff Koons) and « Salon » (Alison Saar), `champs` v5 (almost full); hidden from the avenue by the groves. Credits leave the start screen (PR #270). iPhone, frame time not verified.
 - 27 Dec: T505, Louvre fixes of review 1 (PR 260): Horloge passage, roofs, south gallery, quadriga, benches (`louvre.md`); the tree crown left is B874.
@@ -463,6 +464,7 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 - T26 « camion » view stays ≈ +8 % frame time after the fixes: accepted. The truck itself costs ~0; the extra is 4–5 far-detail people gathered in that one view (same crowd size; the island view got 6 % cheaper). The perf guard still thins the crowd if needed.
 
 ## Tâches terminées
+| T593 | **Louvre courtyard: gap at the corner of the wings** (owner's capture, 27 Dec) | done | builder-visual | `louvre` v6, `louvre.md` |
 | T360 | `zones.md` court, histoire dans `docs/lieux/` | done | builder | À la fusion : Files et Checks de T361/T362 ; chemins `zones*.py` si déplacés |
 | T361 | Contrôle d'un lieu | done | t351 | `node test/lieu.mjs <nom>` (PROGRESS) |
 | T443 | **Concert stage and festival props that hold up close** (look of 26 Dec, n° 7 and 10) | done | builder-visual | Built stage back, curtains, hung speakers; pale mosaic back; festival audience with crowd bodies, solid cyclists, soft elephant shadows. +1 call at most beside the robot stage; page +4.9 kB. Frame time, `regression`, iPhone: not verified. |
@@ -646,6 +648,7 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 
 ## Backlog clos
 
+- B68 (27 déc., toujours ouverte, texte complet déplacé ici pour la place) : (T123: not settled. B307 first: no modelling shows on black metal. Then sculpt offline: code figures have 8 cm cells, faces and hands need about 3 cm; pack weight not measured. Horses are boxes in `bords.ts`) Statues, Marly horses and fountain figures are smooth forms with no faces, hands or drapery; from far they read as hooded blobs. Sculpt them offline (baked meshes, like the characters) if the owner wants monuments at close range
 - B204 (26 déc.) : réglé par T156. Le message `null` ne fait plus tomber le serveur (`server/prises.ts`, analyse du message).
 - B641, B670 (25 déc.) : devenues T350. B643 : devenue T351. B680 : devenue T352 (demande du propriétaire : « implémente-les tous »).
 - B552, B556 (25 déc.) : devenues T310, attitudes de la foule (demande du propriétaire).
