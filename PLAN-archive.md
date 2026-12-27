@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 27 Dec: T504, T506, Louvre delivery 2 (PR 265): Rivoli, Rohan, quays and gallery open, fixes of review 2, CI tests in three lots; what is left is T580.
 - 27 Dec: T575, two works in the Champs gardens, artists credited in `README.md`: « Bouquet of Tulips » (Jeff Koons) and « Salon » (Alison Saar), `champs` v5 (almost full); hidden from the avenue by the groves. Credits leave the start screen (PR #270). iPhone, frame time not verified.
 - 27 Dec: T505, Louvre fixes of review 1 (PR 260): Horloge passage, roofs, south gallery, quadriga, benches (`louvre.md`); the tree crown left is B874.
 - 27 Dec: T573, camera against a palace or a garden wall: it slides along the wall then rises, the player never leaves the picture (`tenirCamera`; sliver of sky left, B906). T574, « Saint-Corentin » and « Pop Kermesse » (`tronchet` v17, `haussmann` v16), no exemption left in the sound test. iPhone not verified.
@@ -551,6 +552,8 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
+| T504 | **Louvre, delivery 2: the loop** place, Rivoli, Rohan, courtyard, quays: `louvre.md` | done | builder-visual | Not seen: iPhone, frame time. Left: B876, B882, B883 |
+| T506 | **Louvre: fixes of review 2** (14 points): `louvre.md` | done | builder-visual | Not seen: iPhone, frame time, night. Left: B876, B886 |
 | T410 | **The crêpe queue stops standing body to body** (B639) | done | builder-gameplay | 1.35 m ± 0.15, offset, heading, move up in turn; closest standing 0.70 → 1.13 m. Not seen on iPhone; no rendering suite. B780 |
 | T411 | **The hero brakes instead of freezing upright** (B628) | done | builder-visual | Pose layer `freinage.ts`, controls unchanged, by speed lost, everyone. Left: his iPhone; the run stop is subtle at the game camera; no rendering suite |
 | T412 | **Strollers walk to a free seat, sit, get up** (B633) | done | builder-gameplay | Done: PROGRESS. Zone sitters turn over, seats of those seated at load only. Vitest, one look in the garden; rue Royale not looked at; no rendering suite, no iPhone |
