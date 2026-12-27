@@ -12,6 +12,7 @@ import contresens as CS
 import facades as FC
 import facade_gare as FG
 import gare as GA
+import impasse as IM
 import grand_magasin as GM
 import oeuvres as OE
 import plan_lieu as PLN
@@ -184,6 +185,8 @@ class Croisee(B.Brouillon):
         super().remettre(mailles, copies); [(e['m'].a.pop('normal'), e['m'].attrs.pop('normal')) for e in mailles if e['mat'] == 'z-verre']      # les nappes de la place n'ont pas de normales
 
     def _place(self, q, cible=None): return Repere(cible or self.F, q['x'], q['y'], math.radians(q.get('cap', 0.0)), self.solide)
+
+    def p_impasse(self, q): IM.poser(self, q)
 
     def p_passerelle(self, q): GA.passerelle_fer(self.V, q)
 

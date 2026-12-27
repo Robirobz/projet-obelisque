@@ -57,7 +57,7 @@ Six lieux. La porte est celle par où l'on entre ; la normale va du parent vers 
 
 ## Restes
 
-- B952 : `maubeuge2`: façades, shops, small square, notables
+- B952 : `maubeuge2`: façades and shops done (step 3, pack v3); left: notables (plaques) not looked at in game
 - B969 : `peletier`: third building of row 19 at the default 23.0 m since `fronts_par_immeuble` (no floors in the survey), rows 16, 26, 27 re-cut too: check against BD TOPO; lower-case « à » missing in `enseignes_rue.py` (two names in capitals)
 - B962 : Unsearched Maubeuge shop names (`commerces.md`)
 - B956 : (T656) `maubeuge4`: detail (Gare du Nord arches, letters, gate, glass roof; Lariboisière; shop fronts; Magenta-side markings), widths against the survey, then the joining to `maubeuge3`
@@ -66,4 +66,6 @@ Six lieux. La porte est celle par où l'on entre ; la normale va du parent vers 
 - B958 : `maubeuge1`, pan clair sous la tour au bout de la rue Lamartine ; arêtes sans façade au-delà de 47 m. Dépassement de 509 triangles à l'étape 2 accepté (34 791 sur 60 000).
 - B959 : `profil_rue.py`, « BUS » peint, croix de livraison, zigzag d'un arrêt à gauche.
 - B970 : without `fronts_par_immeuble` a row names one building only, so its neighbours cast no ground shadow (`maubeuge2` v1: 150 m of street sunlit by omission; a 16.8 m wall shades 17.8 m across). Check `peletier`, `maubeuge1`, `maubeuge3`, `maubeuge4`
-- B971 : `maubeuge2`: square de Maubeuge (chain instead of barriers, cars inside, white gable), letters in the bays and the bus lane, two-wheeler bays on the odd side (pavement 5 m for 3)
+- B971 : `maubeuge2`: square de Maubeuge done at step 3 (chain, cars, white gable; its side walls keep painted arcades, cars are plain boxes); left: letters in the bays and the bus lane, two-wheeler bays on the odd side (pavement 5 m for 3)
+- B980 : `pieces_vitrine.py` has no florist, grocery or supermarket, motorbike, locksmith, dentist or temp agency trade: `maubeuge2` uses `bazar`, `meubles`, `couteaux`, `banque` instead (13 shops); `maubeuge1` has the same trades
+- B981 : `maubeuge2` step 3 went over its share (+415,316 bytes for 380,000; +18,401 triangles for 13,000; zone limits held at 73 % and 70 %): decide to keep or trim; 2 of 59 neighbouring houses share a design (`voisines_distinctes` has no effect with `fronts_par_immeuble`); lampposts or trunks in front of three names from the roadway; terraces of s 505 to 550 not drawn
