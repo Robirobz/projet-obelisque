@@ -1,4 +1,4 @@
-# Les rues de liaison (T581, 27 déc.)
+# Les rues de liaison (T595, 27 déc.)
 
 Demande du propriétaire, plan de Paris annoté à l'appui : relier les espaces déjà faits « pour donner un sentiment de plénitude de possibilités ». Seulement les rues qu'il a tracées en rouge, **avec assez de détail pour ne pas avoir à y repasser, commerces calqués sur la réalité compris** (`enseignes.md`). Son tracé a été recalé sur OpenStreetMap (échelle 0,4587 px/m, erreur sous 2 px) : ce sont les rues ci-dessous, pas d'autres.
 
@@ -30,7 +30,7 @@ Ordre : `malesherbes` d'abord (ses portes sont loin des autres, il n'attend pas 
 
 | ID | Sujet | Backlog réservé |
 |---|---|---|
-| T582 | moteur : passages multiples et carrefour, sur catalogue d'essai | B909, B910 |
+| T582 | moteur : passages multiples et carrefour, sur catalogue d'essai | B923, B910 |
 | T583, T584 | `malesherbes` : relevé et brouillon ; dessin | B911, B912 |
 | T585, T586 | `pepiniere` : relevé et brouillon ; dessin | B913, B914 |
 | T587, T588 | `mathurins` : relevé et brouillon ; dessin | B915, B916 |
@@ -59,3 +59,11 @@ Les relevés T583 à T589 ont été faits **sans photo** : leurs teintes, enseig
 4. Noms du jeu cherchés sur le web (aucun commerce ne doit les porter).
 
 Rangs : `malesherbes` 16, `pepiniere` 17, `mathurins` 18, `vignon` 19.
+
+## Suite, 27 déc. au soir (T595 : cette tâche s'est appelée T581, numéro pris le même jour par la cour de Rome)
+
+Le stockage des images de Panoramax (`panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net`) était refusé pendant T584 à T590 : il est ouvert depuis, essayé (200). Pépinière et Mathurins, dessinées sans photo, sont à reprendre d'après photos ; Malesherbes de même entre y -40 et 117.
+
+- T596 `malesherbes` : fin du dessin et raccords à `augustin` et `madeleine`, puis PR.
+- T597 `pepiniere`, T598 `mathurins`, T599 `vignon` : passe d'après photos et finitions, sans les portes. Raccords ensuite, un lieu à la fois.
+- Textures au carrefour Tronchet : garder tous les commerces de `vignon` lisibles. Sa part passe à 22,5 Mio, celle de `mathurins` à 18,5 ; si la somme réelle des quatre dépasse 88 Mio, le plafond `CARREFOUR.textures` monte à la somme mesurée, 92 au plus.

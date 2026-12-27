@@ -25,7 +25,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T581 | **PRIORITY (owner, 27 Dec): connecting streets**, one PR per street, final detail. T582 to T592: `docs/lieux/rues-liaison.md` | doing | orchestrator | |
+| T595 | **PRIORITY (owner, 27 Dec): connecting streets**, one PR per street, final detail. T582 to T592: `docs/lieux/rues-liaison.md` | doing | orchestrator | |
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
 | T581 | (owner, 27 Dec, his photo) `havre`: glass bubble, pit, granite slabs of the cour de Rome | review | builder-visual | `havre.md`, T581; frame time not measured |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
