@@ -88,8 +88,8 @@ describe('T284 : platanes de la rue Royale', () => {
   });
   it('chaque platane a son houppier : feuilles au-dessus de la tête, charpentières dedans, fût dessous ; lumière cuite', () => {
     const pres = maille('platane');
-    // quinze faces de quatre sommets par arbre
-    expect(FEUILLES.length).toBe(lot.poses.length / 5 * 60);
+    // quinze faces de quatre sommets par arbre ; T566 : huit houppiers de plus au loin, boulevard Malesherbes, sans copie du modèle
+    expect(FEUILLES.length).toBe((lot.poses.length / 5 + 8) * 60);
     for (let k = 0; k < lot.poses.length; k += 5) {
       const x = lot.poses[k], y = -lot.poses[k + 2], f = autour(x, y, 5.5); expect(f.length, `arbre ${k / 5}`).toBeGreaterThanOrEqual(40);
       const z = f.map(q => q[2]), bas = Math.min(...z), haut = Math.max(...z);
@@ -108,13 +108,16 @@ describe('T284 : platanes de la rue Royale', () => {
     for (const c of soleil) expect(c[1] - c[2]).toBeGreaterThan(0.08);
   });
   it('budget : moins de 60 000 triangles à l\u2019endroit le plus chargé, copies comprises à leur niveau, et au plus 40 appels de dessin', () => {
-    const fixes = paquet.mailles.filter(m => !m.modele).reduce((n, m) => n + m.tri, 0), S = lot.niveaux.map(v => v[1]), T = [lot.modele, ...lot.niveaux.map(v => v[0])].map(n => maille(n).tri);
+    // T566 : lieu par lieu, chacun avec sa vue de l'autre ; réunis, ils ne sont plus un paquet
+    for (const { cat, paquet } of [rue, place]) {
+    const lot = paquet.inst[0], maille = n => paquet.mailles.find(m => m.nom === n), fixes = paquet.mailles.filter(m => !m.modele).reduce((n, m) => n + m.tri, 0), S = lot.niveaux.map(v => v[1]), T = [lot.modele, ...lot.niveaux.map(v => v[0])].map(n => maille(n).tri);
     // le pire : chaque copie au niveau le plus fin que sa marge permet (le joueur s'en éloigne)
     const ici = (x, y) => { let t = 0; for (let k = 0; k < lot.poses.length; k += 5) { const d = Math.hypot(lot.poses[k] - x, -lot.poses[k + 2] - y); t += T[d < S[0] + MARGE_MODELE ? 0 : d < S[1] + MARGE_MODELE ? 1 : 2]; } return t; };
     let pire = 0, loin = 1e9;
-    for (const [cx, cy, hw, hh] of CAT.aire) for (let x = cx - hw; x <= cx + hw; x += 2) for (let y = cy - hh; y <= cy + hh; y += 2) { const t = ici(x, y); pire = Math.max(pire, t); loin = Math.min(loin, t); }
-    expect(fixes + pire).toBeLessThan(60000); expect(pire).toBeGreaterThan(loin * 3);
-    expect(paquet.mailles.filter(m => !m.modele).length + T.length).toBeLessThanOrEqual(40);
+    for (const [cx, cy, hw, hh] of cat.aire) for (let x = cx - hw; x <= cx + hw; x += 2) for (let y = cy - hh; y <= cy + hh; y += 2) { const t = ici(x, y); pire = Math.max(pire, t); loin = Math.min(loin, t); }
+    expect(fixes + pire, cat.nom).toBeLessThan(60000); expect(pire, cat.nom).toBeGreaterThan(loin * 3);
+    expect(paquet.mailles.filter(m => !m.modele).length, cat.nom).toBeLessThanOrEqual(40);
+    }
   });
   it('feuille de sol : luminance par pas de 3 (le grain de l\u2019enrobé ne se comprime pas autrement), paquet sous 2 Mo', () => {
     const t = paquet.tex.find(q => q.nom === 'sol'); expect(t.c).toBe(2);
@@ -143,9 +146,9 @@ describe('T284 : platanes de la rue Royale', () => {
       fonds.push({ x: (P[a * 3] + P[b * 3] + P[c * 3]) / 3, y: -(P[a * 3 + 2] + P[b * 3 + 2] + P[c * 3 + 2]) / 3, nx: n.x, ny: -n.z, haut: Math.max(...h) }); }
     expect(fonds.length).toBeGreaterThanOrEqual(20);
     const aire = (x, y) => CAT.aire.some(q => Math.abs(x - q[0]) <= q[2] && Math.abs(y - q[1]) <= q[3]);
-    // rue au sud du carrefour : 1,2 m devant le fond on est dans la rue, 1,2 m derrière on n'y est pas (témoin) ; il est derrière le mur de 0,5 m au moins
+    // rue au sud du carrefour (T566 : le fond est à 1,75 m derrière le mur, au dos des vitrines) : 2,4 m devant lui on est dans la rue, 1,2 m derrière on n'y est pas (témoin) ; il est derrière le mur de 0,5 m au moins
     const rue = fonds.filter(f => f.y > 205 && f.y < 340 && Math.abs(f.ny) < 0.1); expect(rue.length).toBeGreaterThanOrEqual(4);
-    for (const f of rue) { expect(aire(f.x + 1.2 * f.nx, f.y)).toBe(true); expect(aire(f.x - 1.2 * f.nx, f.y)).toBe(false); expect(f.haut).toBeGreaterThan(6);
+    for (const f of rue) { expect(aire(f.x + 2.4 * f.nx, f.y)).toBe(true); expect(aire(f.x - 1.2 * f.nx, f.y)).toBe(false); expect(f.haut).toBeGreaterThan(6);
       expect(Math.abs(f.x)).toBeGreaterThan((f.x < 0 ? ROYALE_MURS[0][2] : ROYALE_MURS[0][3]) + 0.5); }
   });
 });

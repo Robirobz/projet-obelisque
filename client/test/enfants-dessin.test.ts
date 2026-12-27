@@ -17,12 +17,12 @@ import { B } from '../src/personnages/squelette';
 import { META } from '../src/humans-data';
 import { banc, type Banc } from './banc-pose';
 // @ts-expect-error : module d'essai sans types
-import { charger } from './lieu/monde.mjs';
+import { boulevard } from './blocs-zone.mjs';
 
 const NEAR = 4, SLOT = 1 + NEAR, c = reserver(addAmbient(makeCrowd(), makeProps())), cam = new THREE.PerspectiveCamera(60, 844 / 390, 0.1, 1500);
 let b: Banc, vue: ConcertView;
 beforeAll(async () => {
-  ouvrirZone((await charger('haussmann')).paquet.sim as ZoneSim, -1); poserVitrines(c, 'haussmann', true);
+  ouvrirZone((await boulevard()).paquet.sim as ZoneSim, -1); for (const z of ['haussmann', 'opera']) poserVitrines(c, z, true);
   b = await banc(SLOT + 2); vue = buildConcertView(b.P, c, b.P.crowd(c.n), 0, 1, NEAR);
 });
 const image = (t: number) => { b.P.commit(cam.position.x, cam.position.z, cam); vue.update(t, cam, c.n0, 100 + t); };

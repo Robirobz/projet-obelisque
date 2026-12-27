@@ -1,7 +1,7 @@
 {
  "paquet": {
-  "version": 12,
-  "constructeur": "brouillon",
+  "version": 13,
+  "constructeur": "partage",
   "releve": {
    "bbox": [
     2.3252,
@@ -887,8 +887,20 @@
     ]
    ],
    "terrasses": 2,
-   "pas_sol": 4
+   "pas_sol": 4,
+   "partage": {
+    "enfant": "opera",
+    "y": 223.9,
+    "murs": [
+     -13.2,
+     236.6
+    ],
+    "barriere": [
+     -14.75,
+     14.4
+    ]
+   }
   }
  },
- "sha256": "0cfaba291bd2593c79ee264bfff4c4b1e67528dda49d79b456ced1fdee1739ab"
+ "sha256": "cee3c318fa51ad375a6e7942cdd7ff88f9ef666fcca5544027d03cb8b4db3f0d"
 }

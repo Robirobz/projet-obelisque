@@ -739,6 +739,7 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   const V = new Maille(lum), royale = new Maille(lum), r = rng(2026);
   const fond = (x0: number, y0: number, x1: number, y1: number, h: number, o: Parameters<typeof bloc>[8] = {}, m = V) => bloc(m, r, (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0, 0, h + (r() - 0.5) * 4, { souches: 2, ...o });
   const fondDe = (m: Maille) => (x0: number, y0: number, x1: number, y1: number, h: number, o: Parameters<typeof bloc>[8] = {}) => fond(x0, y0, x1, y1, h, o, m);
+  const fondR = fondDe(royale);   // T566 : trois îlots fermaient le boulevard Malesherbes et cachaient son église ; ils partent avec les toits de la rue Royale
   // T558 : un bloc ou une voûte retiré est tiré dans un maillage perdu, sans fenêtres de nuit : le reste de la ville ne bouge pas
   const perdu = fondDe(new Maille(lum)), tire = (...a: Parameters<typeof perdu>) => { const n = FACADES_LOIN.length; perdu(...a); FACADES_LOIN.length = n; };
   // T210 : les massifs sont des images d'arbres (liste `CARTES_MASSIFS`), sauf sous `?feuilles=0`
@@ -771,7 +772,7 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   bloc(royale, r, 0, 682, 132, 36, 0, 22 + (r() - 0.5) * 4, { souches: 2 });
   for (const s of [-1, 1]) {
     fond(s > 0 ? 46 : -122, 204, s > 0 ? 122 : -46, 330, 21, { souches: 4 });           // derrière chaque palais
-    fond(s > 0 ? 46 : -122, 340, s > 0 ? 122 : -46, 440, 22); fond(s > 0 ? 76 : -122, 450, s > 0 ? 122 : -76, 540, 22); fond(s > 0 ? 76 : -122, 550, s > 0 ? 122 : -76, 640, 22);
+    fond(s > 0 ? 46 : -122, 340, s > 0 ? 122 : -46, 440, 22); (s > 0 ? fond : fondR)(s > 0 ? 76 : -122, 450, s > 0 ? 122 : -76, 540, 22); (s > 0 ? fond : fondR)(s > 0 ? 76 : -122, 550, s > 0 ? 122 : -76, 640, 22);
   }
   // rue de Rivoli, côté nord. T495 : les façades au relevé (elles étaient à y = 176) ; mêmes dimensions, donc mêmes tirages
   // T502 : îlots, rues de traverse et corniche (18 m) de ses deux lieux ; semés à part, les tirages d'avant sont rendus à la suite de la ville
@@ -783,7 +784,7 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   tire(-232, 180, -134, 262, 18, { souches: 3 });                                      // l'îlot que l'ambassade remplace (T558) : tiré sans être dessiné
   arbres(-600, 186, -430, 292); arbres(-420, 186, -245, 292);                          // jardins au nord de l'avenue Gabriel
   ambassade(V, cartes);
-  for (const [x0, x1] of [[-330, -134], [-530, -340], [-760, -545]]) for (const [y0, y1] of [[302, 345], [355, 440], [450, 540], [550, 640]]) if (Math.hypot(x0, y0) < 900) fond(x0, y0, x1, y1, 21);
+  for (const [x0, x1] of [[-330, -134], [-530, -340], [-760, -545]]) for (const [y0, y1] of [[302, 345], [355, 440], [450, 540], [550, 640]]) if (Math.hypot(x0, y0) < 900) (x0 === -330 && y0 === 550 ? fondR : fond)(x0, y0, x1, y1, 21);
   // T495 : la chaussée au relevé, du trottoir du jardin (T271 : rien de la rue sur le sol du jardin ouvert) à la galerie des arcades
   // jusqu'à x = 160 elle s'évase vers la place, au pied du mur du jardin, et reçoit la rue du nord (x 106 à 132)
   // T501 : la chaussée, ses trottoirs et leurs bords sont dans decor/sorties-est.ts, comme le quai (`quai-loin`)

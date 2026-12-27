@@ -57,7 +57,8 @@ describe('T260 : rue Royale et Madeleine aux cotes du relevé', () => {
       // (à 14 m des bouts : les toits des immeubles en retour ont des sommets dans ce plan)
       const mur = Q.filter(p => Math.abs(p[0] - x) < 0.005 && p[1] > ya + 14 && p[1] < yb - 14);
       expect(mur.length).toBeGreaterThan(8);
-      const hauts = [...new Set(mur.filter(p => p[2] > 1).map(p => +p[2].toFixed(2)))].sort((a, b) => a - b), toit = Q.filter(p => Math.sign(p[0]) === Math.sign(x) && Math.abs(p[0]) > Math.abs(x) + 0.2 && Math.abs(p[0]) < Math.abs(x) + 13 && p[1] > ya + 6 && p[1] < yb - 6);
+      // (4,16 m : le bas du mur au-dessus des commerces, T566)
+      const hauts = [...new Set(mur.filter(p => p[2] > 5).map(p => +p[2].toFixed(2)))].sort((a, b) => a - b), toit = Q.filter(p => Math.sign(p[0]) === Math.sign(x) && Math.abs(p[0]) > Math.abs(x) + 0.2 && Math.abs(p[0]) < Math.abs(x) + 13 && p[1] > ya + 6 && p[1] < yb - 6);
       if (k === 0) {
         // une seule ordonnance, et le comble en retrait jusqu'au faîte
         // (les sommets plus bas sont ceux de la ligne d'ombre taillée dans le mur)
