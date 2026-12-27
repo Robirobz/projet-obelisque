@@ -7407,5 +7407,5 @@ Détail et mesures : `docs/lieux/tronchet.md`, `havre.md`, `madeleine.md`, `roya
 - **Piège de mesure** : à 1 000 m de l'origine, comparer « le long du mur » de deux plans tournés d'un degré décale de 17 m ; tout se projette sur le plan du pignon, dans l'outil comme dans l'essai. Première version de l'essai : 25 faux défauts, et des vrais manqués.
 - **Verre** : la matière `nappe-eau` est double face et ses champs de paquet n'ont pas de côté ; on ne pouvait qu'éclaircir la vitre.
 - **Potelets du passage** : posés par `_barrer` là où le bord d'une boîte de l'aire n'est à 80 cm d'aucun mur connu.
-- **Essai des noms** : il compare aussi une écriture des sons. Il a trouvé « Saint-Jacques » à un son de son modèle : laissé, à trancher.
+- **Essai des noms** : il compare aussi une écriture des sons. Il a trouvé « Saint-Jacques » et « Pop Martin » à un son de leur modèle : laissés, exemptés dans l'essai (`aTrancher`), au propriétaire de trancher.
 - **Essai de construction** de `haussmann` (non livré) : le pan de la rue de côté a disparu, la rue se ferme sur une façade à fenêtres.
