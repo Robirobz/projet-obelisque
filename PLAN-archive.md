@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 27 Dec: T563, all bikes and parked scooters ridable; after review: a ride left from a place closed on the other phone shows there, no pop back to the rack, Madeleine scooters ride (`madeleine` v3). Not seen: iPhone, frame time, two phones.
 - 26 Dec: T556, `royale` split: `madeleine` is its child and the parent of `tronchet`, gate at y 443; church unchanged from the street; packs `royale` v24, `madeleine` v1, `tronchet` v12; frame time and iPhone not verified.
 - 26 Dec: T551, findings of the boulevard review fixed: red and white gate barriers, bare gable behind the ghost building, leaf shreds, cut signs, dresses, Opera fence, skirt; five packs rebuilt; frame time and iPhone not verified.
 - 26 Dec: T554, Cercle national des armées and Pépinière barracks drawn from photos (`cercle.py`, `augustin` v4: 58,878 triangles, 23.0 MiB); statues estimated; frame time and iPhone not verified.
@@ -1472,3 +1473,4 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | ID | Tâche | Statut | Qui | Branche |
 |---|---|---|---|---|
 | T560 | **Flou de route à grande vitesse** : sol étiré dans le sens du mouvement, sans passe plein écran | abandonnée par le propriétaire (26 déc., « Blur is useless. Let's not add it ») après images, clip et copie d'essai | builder-visual | code dans la PR #250, fermée sans fusion (bb9ea1c9) ; temps d'image jamais mesuré |
+| T563 | **All bikes ridable** (owner, 26 Dec) | done | builder-gameplay | See `jeu.md`. Not seen: iPhone, frame time |

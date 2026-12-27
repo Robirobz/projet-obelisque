@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 2,
+  "version": 3,
   "constructeur": "zones_madeleine",
   "releve_de": "royale",
   "releve": {
@@ -18,5 +18,5 @@
    ]
   }
  },
- "sha256": "f8ba759d9010c4eead1a098f013e24b7b97a06e2dc6c5152e47ed77e67b7ef32"
+ "sha256": "8abf3c2a522f5ffba0cfce28f4f58e16120692865a4d6743f35e18b24f9afa81"
 }
