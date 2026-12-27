@@ -16,11 +16,11 @@ describe('T609 : boulevard Malesherbes, vues lointaines des deux portes', () => 
   it('les potelets du boulevard ne sont pas des arbres : aucun tronc lointain à leur pied, un à chaque platane en vue', async () => {
     const { paquet: rue } = await charger('malesherbes'), { paquet: place } = await charger('madeleine');
     const potelets = poses(rue.inst.find(i => i.nom === 'i-potelet')), platanes = poses(rue.inst.find(i => i.nom === 'platanes'));
-    // le lot existe et il est gros : sans la règle, la vue lointaine comptait un tronc par potelet (5 424 triangles au lieu de moins de 1 000)
-    expect(potelets.length).toBeGreaterThan(500);
+    // le lot existe (T706 : 158 copies, 538 avant que les files au pied des vitrines partent) : sans la règle, la vue lointaine comptait un tronc par potelet (5 424 triangles au lieu de moins de 1 000)
+    expect(potelets.length).toBeGreaterThan(100);
     const loin = place.mailles.find(m => m.nom.endsWith('loin-malesherbes-volumes')), F = futs(loin);
     const seuls = potelets.filter(q => !pres(platanes, q, 1.5));
-    expect(seuls.length).toBeGreaterThan(400);
+    expect(seuls.length).toBeGreaterThan(100);
     expect(seuls.filter(q => pres(F, q, 0.6)).length).toBe(0);
     // les troncs des platanes, eux, y sont toujours (ceux que la zone de l'annexe prend : plus de la moitié du boulevard)
     expect(platanes.filter(q => pres(F, q, 0.6)).length).toBeGreaterThan(platanes.length / 2);
