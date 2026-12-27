@@ -7602,3 +7602,7 @@ Détail et mesures : `docs/lieux/maubeuge2.md`.
 ## T655 : lieu maubeuge3, fiche et premier paquet (27 déc.)
 
 Histoire et mesures : `docs/lieux/maubeuge3.md`. Aucun outil commun modifié. Hors jeu jusqu'au raccord avec `maubeuge2`.
+
+## T656 : lieu maubeuge4, fiche et premier paquet (27 déc.)
+
+Histoire et mesures : `docs/lieux/maubeuge4.md`. Constructeur neuf `commun/chapelle.py` (sous-classe de la croisée, aucun outil commun modifié). Hors jeu jusqu'au raccord avec `maubeuge3`.

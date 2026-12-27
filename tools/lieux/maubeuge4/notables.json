@@ -1,0 +1,148 @@
+{
+ "//": "Tenu à la main (docs/lieux/notables.md)",
+ "liste": [
+  {
+   "osm": "w63195471",
+   "nom": "Gare du Nord",
+   "x": 1514,
+   "y": 2575,
+   "rang": 1,
+   "etat": "à faire",
+   "traits": [
+    "longue façade de pierre claire à grandes arches le long de la rue",
+    "halles en retrait derrière un parvis",
+    "verrière en plein cintre sous fronton"
+   ],
+   "sources": [
+    "docs/details-maubeuge-nord.md",
+    "OpenStreetMap"
+   ],
+   "tache": "B956",
+   "cout": "non chiffré"
+  },
+  {
+   "osm": "n3090733718",
+   "nom": "Paris Gare du Nord",
+   "x": 1512,
+   "y": 2575,
+   "rang": 1,
+   "etat": "à faire",
+   "traits": [
+    "longue façade de pierre claire à grandes arches le long de la rue",
+    "halles en retrait derrière un parvis",
+    "verrière en plein cintre sous fronton"
+   ],
+   "sources": [
+    "docs/details-maubeuge-nord.md",
+    "OpenStreetMap"
+   ],
+   "tache": "B956",
+   "cout": "non chiffré"
+  },
+  {
+   "osm": "n13394733636",
+   "nom": "Paris Gare du Nord",
+   "x": 1616,
+   "y": 2698,
+   "rang": 1,
+   "etat": "à faire",
+   "traits": [
+    "longue façade de pierre claire à grandes arches le long de la rue",
+    "halles en retrait derrière un parvis",
+    "verrière en plein cintre sous fronton"
+   ],
+   "sources": [
+    "docs/details-maubeuge-nord.md",
+    "OpenStreetMap"
+   ],
+   "tache": "B956",
+   "cout": "non chiffré"
+  },
+  {
+   "osm": "w24026124",
+   "nom": "Hôpital Lariboisière",
+   "x": 1276,
+   "y": 2773,
+   "rang": 2,
+   "etat": "à faire",
+   "traits": [
+    "pierre et béton clairs",
+    "trame de fenêtres carrées",
+    "haute aile vitrée à hélistation"
+   ],
+   "sources": [
+    "docs/details-maubeuge-nord.md",
+    "OpenStreetMap"
+   ],
+   "tache": "B956",
+   "cout": "non chiffré"
+  },
+  {
+   "nom": "Métro aérien ligne 2",
+   "x": 1366,
+   "y": 2990,
+   "rang": 1,
+   "etat": "fait",
+   "traits": [
+    "deux poutres à treillis",
+    "colonnes à socle de pierre",
+    "grand pylône de pierre à chapiteau"
+   ],
+   "sources": [
+    "docs/details-maubeuge-nord.md",
+    "OpenStreetMap"
+   ],
+   "piece": "tools/lieux/commun/chapelle.py p_viaduc"
+  },
+  {
+   "nom": "Passerelle de la gare",
+   "x": 1375,
+   "y": 2628,
+   "rang": 2,
+   "etat": "fait",
+   "traits": [
+    "pont fermé crème au-dessus de la rue",
+    "deux niveaux d'arcades vitrées",
+    "dessous à 6 m, sommet à 13 m"
+   ],
+   "sources": [
+    "docs/details-maubeuge-nord.md",
+    "OpenStreetMap"
+   ],
+   "piece": "tools/lieux/commun/chapelle.py p_pont"
+  },
+  {
+   "osm": "n1036512812",
+   "nom": "FGO-Barbara",
+   "x": 1250,
+   "y": 2929,
+   "rang": 2,
+   "etat": "à faire",
+   "traits": [
+    "salle de concert au pied d'un immeuble",
+    "rue de Fleury, hors de l'axe",
+    "façade non relevée"
+   ],
+   "sources": [
+    "docs/details-maubeuge-nord.md",
+    "OpenStreetMap"
+   ],
+   "tache": "B956",
+   "cout": "non chiffré"
+  },
+  {
+   "osm": "w232589074",
+   "nom": "Bibliothèque Goutte d’Or",
+   "x": 1272,
+   "y": 2951,
+   "rang": 3,
+   "etat": "pas visible",
+   "traits": [],
+   "sources": [
+    "docs/details-maubeuge-nord.md",
+    "OpenStreetMap"
+   ],
+   "raison": "au-delà du boulevard, hors de l'aire"
+  }
+ ]
+}
