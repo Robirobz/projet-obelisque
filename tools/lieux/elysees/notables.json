@@ -7,17 +7,18 @@
    "x": -1075,
    "y": -67,
    "rang": 1,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
-    "hôtel particulier en retrait derrière une grille",
-    "façade Renaissance à arcades au rez-de-chaussée",
-    "statues en niches"
+    "rez-de-chaussée à refends et cinq arcades en plein cintre, porte de chêne au milieu",
+    "étage noble à six colonnes engagées, baies cintrées, médaillons aux écoinçons, niches à statue aux deux bouts",
+    "avant-corps de trois travées à balcon, entablement à modillons et balustrade, comble d'ardoise en retrait"
    ],
    "sources": [
-    "https://fr.wikipedia.org/wiki/Avenue_des_Champs-%C3%89lys%C3%A9es (de mémoire, non relu)"
+    "de mémoire, sans photo relue (les sites de photos libres ne sont pas joignables depuis l'atelier) : à comparer à une photo"
    ],
-   "tache": "T613",
-   "cout": "4 000 triangles (estimé)"
+   "tache": "T628",
+   "cout": "948 triangles, 0 appel, 0 Mio (pièces peintes dans l'atlas des façades)",
+   "piece": "tools/lieux/commun/hotel_paiva.py def monter"
   },
   {
    "osm": "w372826821",

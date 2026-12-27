@@ -13,6 +13,7 @@ import boutiques as BO
 import caches as CA
 import boutiques_boulevard as BL
 import boutiques_avenue  # noqa: F401  (T616 : les commerces de l'avenue entrent dans `boutiques` et `enseignes_rue`)
+import boutiques_georgev  # noqa: F401  (T624 : ceux du lieu `georgev`)
 import boutiques_est as BE
 import devantures as DV
 import maisons as MA
@@ -475,8 +476,8 @@ class Brouillon:
         SR.caniveaux(Fe, self.aretes)
         if self.st.get('couvert'): self.user_sol(Fe, ch)
         for m in self.murs_sol: SR.pied(Fe, *m)
-        herbe = L(p.herbe); raies = 1 + 0.05 * np.sign(np.sin((Fe.x * self.s['ny'] + Fe.y * self.s['nx']) * math.pi / 1.6)); q = gris(herbe, 1.0)
-        Fe.rgb += (np.asarray(HERBE, float)[None, None, :] * raies[..., None] - Fe.rgb) * q[..., None]; Fe.masque[herbe] = (0, 0, 255, 0)
+        herbe = L(p.herbe); raies = 1 + self.st.get('tonte', 0.05) * np.sign(np.sin((Fe.x * self.s['ny'] + Fe.y * self.s['nx']) * math.pi / 1.6)); q = gris(herbe, 1.0)
+        Fe.rgb += (np.asarray(self.st.get('herbe', HERBE), float)[None, None, :] * raies[..., None] - Fe.rgb) * q[..., None]; Fe.masque[herbe] = (0, 0, 255, 0)
         if not rue_:
             pl = np.clip(q + gris(L(p.bati | p.eau), 1.0), 0, 1); Fe.peindre(np.clip(gris(pl, 2.2) * 2.2, 0, 1) * (1 - pl) * sable, (158, 146, 120), 0.45)
         fl = Fe.part(p.fleurs)
@@ -503,7 +504,7 @@ class Brouillon:
             for x, y, _ in self.troncs: Fe.trainee(d2, Fe.px(x, y), Fe.px(x, y), 5.5)
             # le soleil perce aussi au pied des arbres que les immeubles ombrent, plus faible
             Fe.ombre *= 1 - 0.5 * np.asarray(sous.filter(ImageFilter.GaussianBlur(2)), float) / 255 * np.roll(trou, 37, 0)
-        Fe.ombre = np.maximum(Fe.ombre, np.asarray(im.filter(ImageFilter.GaussianBlur(1.6)), float) / 255 * np.clip(taches, 0, 1)); Fe.ombres_mobilier(self.ombres)
+        Fe.ombre = np.maximum(Fe.ombre, np.asarray(im.filter(ImageFilter.GaussianBlur(self.st.get('flou_arbres', 1.6))), float) / 255 * np.clip(taches, 0, 1)); Fe.ombres_mobilier(self.ombres)
         if 'pied' in self.st:                                                     # T626, `style.pied` [force, mètres] : l'ombre de contact au pied des fronts, au soleil comme à l'ombre
             f, m = self.st['pied']; e = math.dist(Fe.px(0, 0, 2), Fe.px(0, 1, 2)); im = Image.new('L', (Fe.W * 2, Fe.H * 2), 0); dr = ImageDraw.Draw(im)
             for c, _ in self.ombres_poly: dr.polygon([Fe.px(x, y, 2) for x, y in c], fill=255)
@@ -668,6 +669,8 @@ class Brouillon:
         elif self.genre == 'rue':
             for x, y, rot, nx, ny in self.le_long(self.st.get('pas_bornes', 2 * A.TRAVEE), 0.45, 2.0):
                 if ici(x, y) and self.ok(x, y, 0.2): poser(x, y, rot, 0.22, 'borne')
+        # T628, `style.bornes_plus` [[x, y] du jeu] : une borne posée à la main, là où l'aire s'arrête sans rien de dessiné
+        for q in self.st.get('bornes_plus', []): poser(*(self.rl.lieu(*q) if self.rl else q), 0.0, 0.22, 'borne')
         DR = 0
         for b in self.d.get('velos', []):                                          # arceaux à vélos : en épi, perpendiculaires à la voie la plus proche
             x, y = PLN.points(b)[0]; w = self.voie(x, y)

@@ -7557,6 +7557,19 @@ Base `claude/dazzling-shannon-8m43oy` (d95cd3d7). Règles et coûts : `docs/doma
 ## T616 (27 déc. 2026) : Champs-Élysées, hauteurs réelles et commerces
 Paquet `elysees` v2 : 36 fronts à leur hauteur, rez-de-chaussée de 5,6 m, 42 commerces à enseigne, platanes à la hauteur du relevé. 59 692 triangles au pire : la réserve demandée n'est pas tenue. Détail, limites et ce qui reste : `docs/lieux/elysees.md`.
 
+## T623 (27 déc. 2026) : paquets haussmann et georgev non reproduits
+
+Cause pour `haussmann` : `boutiques_avenue.py` (T616) récrivait des clefs déjà prises de `BOUTIQUES` et `RUE` (`guirlande` dans `haussmann` ; `diaurel`, `chanterel`, `rolvix`, `ladorinette` servent aussi `royale` ou `madeleine`). Ces clefs de l'avenue portent `-av` ; son `sephirine`, jamais lu (`boutiques_est.py` passe après), est ôté ; l'import s'arrête sur une clef en double, et un test de `t553-commerces` lit les fichiers. Avec les mêmes relevés (retéléchargés sauf haussmann), outils corrigés : `haussmann` v16, `augustin` v9, `havre` v12, `tronchet` v17, `elysees` (v3, puis v7 après fusion de T622 et T626) redonnent les octets du dépôt (`empreinte.json` d'`elysees` suit les clefs). `champs` v6 et `georgev` v1 diffèrent du dépôt, mais à l'octet comme avec les outils de `origin/main` : innocents (relevé ou photo d'écorce inaccessible, cause non cherchée). `royale`, `madeleine`, `opera` non rebâtis. Hors T623 : `origin/main` a `havre` v13 (T581) que `haussmann` v16 n'a pas relu : avec les paquets de `main`, `haussmann` sort différent.
+## T624 (27 déc. 2026) : `georgev`, hauteurs réelles, commerces et trottoirs larges (v3)
+Paquet `georgev` v3 par la méthode d'`elysees` : 30 fronts à leur hauteur, rez-de-chaussée de 5,6 m, 42 commerces à enseigne (`commun/boutiques_georgev.py`), trottoirs larges, plus de stationnement sur l'avenue, `caches.txt`. 49 342 triangles au pire (objectif 48 000 non tenu), 28 appels, 1 323 012 octets, textures 20,1 Mio. B927 non résolu (13 cases en exception). Détail, vues et limites : `docs/lieux/georgev.md`.
+## T625 — le Rond-Point : théâtre, fontaine du Cirque, fronts, commerces, bassins, pelouses (27 déc.)
+
+- Détail et limites : `docs/lieux/rondpoint.md`, « T625 ». Paquet `rondpoint` v3, toujours `horsJeu`.
+- Mesuré (`node test/lieu.mjs rondpoint`) : v2 1 458 016 octets, 31 931 triangles au pire, 20 appels, 17,5 Mio ; v3 1 730 012 octets, 47 524 triangles, 29 appels, 19,5 Mio. Étapes : premier jet des fronts percés sur deux étages 61 245 triangles et 1 926 420 octets ; `perces` 1 et `terrasses` 0 : 56 256 ; `perces` 0, copies, bord versé au mobilier : 46 957 ; mur ajouté et massifs peints : 47 524.
+- Ce qui pèse dans le mobilier (mesuré par étape du constructeur, avant les copies) : devantures 5 648, mobilier de rue 4 907, bassins et fontaine 2 778, théâtre 2 043, bacs des rues barrées 1 260.
+- Trouvé : `building=roof` du relevé dessiné en immeuble (B935) ; un mur d'immeuble absent des rangées au sud-ouest ; la boîte d'aire d'une rue en biais qui entre dans ses fronts (cases traversables à hauteur de corps dès que le front a du relief) ; en jeu « pierre » le brouillon ne rend pas les massifs de fleurs (`G.bordure` n'est versé qu'en « parc »).
+- `tools/lieux/commun/brouillon.py` : trois options à défaut inchangé (`herbe`, `tonte`, `flou_arbres`). Autres paquets non rebâtis (non vérifié à l'octet).
+- Non vérifié : iPhone, temps d'image, suites de rendu, vitest entier ; noms ni cherchés sur le web ni au registre.
 ## T621 (27 déc. 2026) : `relais.test.mjs` sous charge
 Cause : l'essai, pas le jeu ni T611. T194 comparait « le prochain instantané reçu » de quatre prises, qui sur une machine chargée ne viennent pas du même tour du serveur (messages : 1,54 m au lieu de moins de 1,5 ; 0,6 ou 1625,5 au lieu de -1 à y = 302). `origin/main` seul : 4 échecs sur 10 passes des essais de zones avec 6 boucles actives sur 4 cœurs. Correction : A envoie un record, diffusé à tous, et le premier instantané reçu après lui est comparé (le même tour partout, tolérance resserrée de 1,5 à 0,11 m) ; zones (T190) et le reste attendent un tour du serveur (`Phone.tour()`) au lieu de 200 ms ; saut d'horloge jamais abandonné en silence ; attentes d'événement au délai de garde par défaut. Après : 10 passes sur 10 (233/233) sous la même charge. Témoins : +0,3 m aux pages d'avant fait tomber T194, rappel des voitures retiré fait tomber T190. T190 lui-même n'a pas été vu échouer. Aucun essai de rendu.
 ## T622 (27 déc. 2026) : Champs-Élysées, mobilier en copies, vitrines selon le métier (elysees v5, inachevée)
@@ -7565,6 +7578,13 @@ Cause : l'essai, pas le jeu ni T611. T194 comparait « le prochain instantané r
 - `test/lieu.mjs` compte les maillages fixes en entier quelle que soit leur `portee` : seuls les lots de copies à niveaux baissent le compte au pire.
 - Pas fait : teinte des ombres, B937, B938, barrières et terrasses en copies. Aucune suite de rendu ; vitest entier non lancé.
 
+## T627 : hôtels des Maréchaux de l'Étoile sur l'atlas des façades (27 déc. 2026)
+
+- Paquet `etoile` v4, toujours `horsJeu`. Détail, mesures et limites : `docs/lieux/etoile.md`, section T627.
+- `tools/lieux/commun/hittorff.py` (neuf) : façades et comble montés avec `facade_gare.Dessin` sur les pièces de l'atlas ; `etoile.py` : `v_marechal`, `jardin`, `_grille` propre au lieu (faces vers l'Arc), bornes à six pans. Rien de changé dans les fichiers communs.
+- Mesuré : 51 004 → 52 873 triangles au pire (plafond 53 000), 22 → 23 appels, 1 548 964 → 1 627 772 octets, textures 19,8 Mio. 76 portes-fenêtres de front percées, 137 baies de flanc et tous les étages à plat : percer aussi les étages des fronts et les flancs à 6 m donnait 57 278.
+- Le paquet v3 ne se refaisait plus à l'octet sur la base (fiche de `georgev` changée par T618) ; identique avec les outils de 971fa48a.
+- Lancé : `npm run check -- --lieu etoile` (tsc, docs, lieu, zones 248/248), `t627-hotels`, `t620-etoile`, `t617-arc` (27 essais). Non lancé : vitest entier, toute suite de rendu ; six vues `lieu.mjs --vue` avant et après, en 600 × 303.
 ## T626 (27 déc. 2026) : Champs-Élysées, barrières en copies, ombres tièdes, sansPlace (elysees v7, inachevée)
 - Détail et mesures : `docs/lieux/elysees.md`, « T626 ». 53 619 → 52 839 triangles au pire, 29 appels, 1 371 880 octets.
 - `commun/fermetures.py` : `barriere_copie`, `fermer(..., copie=)` ; `commun/brouillon.py` : `style.barrieres_copies`, `style.pied`, `style.ombre_chaude`. Sans ces clefs, rien ne change.

@@ -8,6 +8,7 @@ import numpy as np
 
 import facade_relief as FR
 import facades as FC
+import hotel_paiva as HP
 import zones_royale_facades as A
 from zones_outils import VERS_SOLEIL, Maille, ReliefRenvoi, trancher
 
@@ -31,7 +32,7 @@ def bande_maisons(T):
 
 
 class Maisons(FC.Facades):
-    def __init__(self, *a, **k): super().__init__(*a, **k); self.fronts = 0; self.perces = 2; self.second_ton = self.souche_fine = False; self.balcons = ((1, 4),); self.civils = set(); self.vitrines, self.vides, self.coin = [], [], False; self.rdc_haut = None      # T616 : entablement du rez-de-chaussée (m) quel que soit le genre, `style.rdc`
+    def __init__(self, *a, **k): super().__init__(*a, **k); self.fronts = 0; self.perces = 2; self.second_ton = self.souche_fine = False; self.balcons = ((1, 4),); self.civils = set(); self.vitrines, self.vides, self.coin = [], [], False; self.rdc_haut = None; self.hotel = False      # T616 : entablement du rez-de-chaussée (m) quel que soit le genre, `style.rdc`
 
     def mats(self):
         # le second ton reste au catalogue des matières : le repli d'un lieu voisin (raccord.py) le lit
@@ -42,7 +43,8 @@ class Maisons(FC.Facades):
         return T.rendre()
 
     def pieces(self, T):
-        """Pièces de plus d'un lieu, peintes sur les tons qu'il n'emploie pas (facade_gare.py) ; aucune ici."""
+        """Pièces de plus d'un lieu, peintes sur les tons qu'il n'emploie pas (facade_gare.py) ; T628 : celles d'un hôtel particulier, s'il y en a un (genre 'p')."""
+        if self.hotel: HP.peindre(T)
 
     def mailles(self, nom, coupe=None):
         """Les maillages, taillés en deux au plan y = `coupe` : la moitié derrière la caméra n'est pas dessinée."""
@@ -135,6 +137,8 @@ class Maisons(FC.Facades):
         avant = -1; dessins = []; tenus = P.o, F.o; hauts = []
         if fixe: P.o = F.o = None
         for im, (sa, sb, h, ne, genre, ton) in enumerate(maisons):
+            # T628, genre 'p' : hôtel particulier dont la façade entière est une pièce de l'atlas (hotel_paiva.py)
+            if genre == 'p': self.hotel = True; dessins.append(0); hauts.append((sa, sb, HP.H_RDC)); HP.monter(face, P, p, N, G, D, sa, sb, h, toit); continue
             r = np.random.RandomState(graine * 101 + im * 17 + 5); l = sb - sa; ordre = {'h': (0, 2, 1), 'a': (0, 1, 2), 'l': (1, 0, 2), 'r': (2, 0, 1), 't': (2, 0, 1), 'c': (0, 2, 1), 'm': (0, 2, 1)}[genre]; d = int(ton) if fixe else next(q for q in ordre if q != avant); avant = d; dessins.append(d)
             ux, nb, bay = A.DESSINS[d]; n = max(1, round(l / bay)); w = l / n; ech = w / bay; wf, fen = FR.FEN[d]; demi = wf * ech; arcs = genre in 'at' or (genre != 'c' and fixe and d == 0 and (im + graine) % 3 == 0); pi, pc = FR.TONS[d], tuple(min(255, v + 9) for v in FR.TONS[d])
             U = lambda s, g: ux + (s - sa) / ech - g * nb * bay; groupes = [(g, sa + g * nb * w, min(sb, sa + (g + 1) * nb * w)) for g in range((n + nb - 1) // nb)]

@@ -19,6 +19,20 @@ Cotes, commerces, œuvres : `docs/details-rondpoint.md`. Enfant de `champs` (por
 - **Contrôle** : les deux exceptions du lointain (5 714 et 2 926 cases) sont ôtées ; il reste une case à hauteur de corps en (-815,6 ; -40,4), qu'elles cachaient, en exception (B935).
 - **Mesures v2** (`lieu.mjs`) : 1 458 016 octets, 31 931 triangles au pire, 20 appels. Vues (lieu seul, rendu logiciel) : vers l'ouest 46, 38 et 25 appels à x -640, -800, -975 ; vers la place 80 et 89 appels à x -900 et -700 (195 000 et 204 000 triangles), sans `champs` à côté, qui en ajoutera jusqu'à 39.
 
+## T625, théâtre, fontaine, fronts, commerces, bassins, pelouses (27 déc.), paquet v3
+
+- **Théâtre du Rond-Point** (`commun/rondpoint_theatre.py`), d'après les parties du relevé : rotonde à seize pans (socle, grande baie cintrée en retrait de 35 cm entre deux piles, bandeau, attique, corniche), comble conique vert-de-gris à verrière annulaire, lanternon, flèche à 26 m ; à l'ouest la barre de l'entrée (35 m, trois portes cintrées sous un avant-corps, comble à deux pentes), à l'est le portique à quatre colonnes et son fronton. 2 043 triangles. Solides au contour du relevé, comme avant. Aucun nom sur le bâtiment.
+- **Fontaine du Cirque** : fonte sombre, pied à huit pans, quatre enfants adossés au fût, grande vasque d'où l'eau tombe en nappe, petite vasque et pomme de pin. Bassin à la taille du relevé (5,7 m).
+- **Fronts** : `fronts_de` du constructeur donne à chaque mur d'au moins 5 m la hauteur de son immeuble (niveaux du relevé moins rez-de-chaussée et comble, 3,2 m par étage, `rdc` 5 m, `glace` 3,4 m) et le coupe en maisons de 20 m dont le genre change de l'une à l'autre : corniches de 9,3 à 28,5 m. `style.publics` : deux hôtels particuliers sans boutique. `fronts_en_plus` : le mur du sud-ouest que le plan ne rendait pas (on voyait le ciel à travers l'immeuble depuis T612). Les pavillons d'un ou deux niveaux restent au brouillon.
+- **20 commerces** (`commun/boutiques_rondpoint.py`, tableau de `details-rondpoint.md`), posés par point sur leur mur ; noms passés par `t553-commerces.test.mjs`. Les avenues qui partent du rond-point sont hors de l'aire : on les voit du rond-point, à 15 m et plus.
+- **Six bassins** : margelle de 55 cm, jet central de 4,2 m, couronne de cinq petits jets. **Massifs** du relevé peints dans le sol en plages de fleurs (aucun triangle ; des plaques posées sur un tapis vert se lisaient comme des cartes à jouer). Luminaires-fontaines et `Headstand` : pas dessinés.
+- **Jardins** : pelouse (136, 152, 84) sans raies de tonte (`herbe`, `tonte`), ombre des arbres adoucie (`flou_arbres` 4, `ombrage`), arbres à la hauteur du relevé (`arbres_haut` 15,5).
+- **B935 réglé** : l'immeuble de 20 m en travers du jardin sud (x -816 à -764, y -43) était un `building=roof` du relevé, un abri sans murs ; il n'est plus un immeuble. Exception `marche-corps` ôtée.
+- **Rue en biais** (`rues_etroites`) : la boîte droite de la rue du nord entrait de 1,1 m dans ses fronts ; elle est resserrée de 1,3 m de chaque côté.
+- **Payé par** : `perces` 0 (étages à plat, balcons en volume), `terrasses` 0 (trois terrasses de commerces restent), candélabres, potelets et corbeilles en copies (`mobilier_copies`), bord est versé dans le mobilier, `pas` et `pas_sol`.
+- **Mesures v3** (`lieu.mjs`) : 1 730 012 octets (82 %), 1 291 801 téléchargés, 47 524 triangles au pire (budget de la tâche 48 000), 29 appels, textures 19,5 Mio. Vues (lieu seul, rendu logiciel, poses de l'avant) : 34 à 85 appels, 56 000 à 180 000 triangles avec la place.
+- **Limites** : rien d'après photo (teintes, baies, lettres) ; massifs plats et flous de près (texel de 0,4 à 0,8 m) ; les massifs se traversent ; l'eau de la grande vasque cache les enfants ; étages des fronts plats à moins de 10 m ; la réserve de triangles sous 48 000 est de 476 : `commun/caches.py` (non lancé) en rendrait. Aucune suite de rendu, rien sur iPhone.
+
 ## Raccord, ce qui manque
 
 1. **`champs` se ferme** au bord ouest : bacs solides à x -600,7 en travers de l'avenue. Il faut les ôter et poser `porte-rondpoint` ; il est plein (59 983 triangles sur 60 000, 39 appels) : retirer d'abord environ 3 000 triangles.
@@ -29,8 +43,8 @@ Cotes, commerces, œuvres : `docs/details-rondpoint.md`. Enfant de `champs` (por
 
 ## Limites
 
-Façades du Rond-Point et théâtre : de série ou de premier jet, sans photo ; aucune enseigne ; luminaires des bassins non dessinés. Voiture non conduite dans la sonde. iPhone et temps d'image non mesurés.
+Façades, théâtre et enseignes sans photo ; luminaires des bassins non dessinés. Voiture non conduite dans la sonde. iPhone et temps d'image non mesurés.
 
 ## Essais
 
-`npm run check -- --lieu rondpoint` ; `client/test/t618.test.ts` (rien de la ville lointaine dans l'aire, témoins des pièces remplacées, carte de l'Arc).
+`npm run check -- --lieu rondpoint` ; `client/test/t625.test.mjs` (théâtre, fronts, mur ajouté, abri ôté) ; `t553-commerces.test.mjs` (noms) ; `client/test/t618.test.ts` (rien de la ville lointaine dans l'aire, témoins des pièces remplacées, carte de l'Arc).
