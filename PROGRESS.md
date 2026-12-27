@@ -7517,3 +7517,7 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 - Choix, mesures et limites : `docs/lieux/champs.md` ; cotes : `docs/details-champs.md`. Paquet `champs` v6, module `petit_palais.py`.
 - Un Grand Palais d'après photos avait aussi été dessiné sur cette branche ; celui de T562, fusionné entre-temps, est gardé.
 - Trouvé en route : le mur percé du tour (`_flancs`) passait devant les ailes, en retrait de 2,7 m.
+
+## T614 (T584) : lieu `georgev`, premier brouillon (27 déc. 2026)
+
+Bâti, `horsJeu`, sans parent ; mesures et limites : `docs/lieux/georgev.md`. `npm run check -- --lieu georgev` : OK, 230/230. Rendu non lancé. PLAN.md non touché (plafond) : à porter par l'orchestrateur, avec B927 (coins de l'avenue George-V) et B928 (façades, commerces, notables à dessiner).
