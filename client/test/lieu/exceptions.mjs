@@ -14,4 +14,6 @@ export const EXCEPTIONS = [
   // T556 : les mêmes poses qu'avant le découpage (919 en tout contre 932), rapportées aux seules poses de la place
   { zone: 'madeleine', regle: 'camera-coupe', max: 47.1, raison: 'troncs et bord des façades des deux derniers mètres de la rue, au début de la place : 39,2 pour mille quand la rue était dans le même lieu' },
   { zone: 'madeleine', regle: 'raccord', max: 50, raison: 'maison d\'angle de l\'ouest (443 à 455), quatre étages au relevé, sous le faîte moyen du lointain : un seul mur commun ici, 3 % quand la rue était dans le même lieu' },
+  { zone: 'georgev', regle: 'marche-mur-invisible', max: 3, raison: 'T614, brouillon : une case isolée à trois endroits des coins de l\'avenue George-V (angle arrondi que l\'aire en boîtes ne suit pas), B927' },
+  { zone: 'elysees', regle: 'marche-mur-invisible', max: 1, raison: 'T613 : une case de 25 cm au coin de la bouche de la rue du Colisée (-1157, 33), à reprendre au détail' },
 ];
