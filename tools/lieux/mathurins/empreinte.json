@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 4,
+  "version": 5,
   "constructeur": "boutiques_mathurins",
   "releve": {
    "bbox": [
@@ -625,7 +625,36 @@
      "mt-rdc"
     ]
    ]
-  }
+  },
+  "annexes": [
+   {
+    "voisin": "tronchet",
+    "version": 1,
+    "garde": true,
+    "coupe": {
+     "murs": -1.0,
+     "large": 7.5,
+     "long": 80
+    },
+    "retirer": [
+     [
+      -15.0,
+      700,
+      400,
+      934.3
+     ],
+     [
+      -15.0,
+      946.0,
+      400,
+      1100
+     ]
+    ]
+   }
+  ]
  },
- "sha256": "f52b85ac59363fbea689308eb293d96b878fb088649584b96d7251aee1e770cb"
+ "sha256": "5887004bb953ba3cd867f8cb203ad069f3cf72a893fe0d753fc0d20341a326d7",
+ "annexes": {
+  "mathurins-tronchet-v1.txt": "928d10660c4d00f984c304d9d7e7c0c38bf9a3c0d75c32d8f80ad6fb70723065"
+ }
 }

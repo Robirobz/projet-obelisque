@@ -48,7 +48,7 @@ Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, bud
 | 803–812 | 9 | hôtel, café | Masséna | Hôtel du Maréchal | stores noirs, écriture blanche penchée | tables | T | photo 10/26 |
 | 812–815 | 3 | mode | Indies | Robes Embruline | boiserie vert vif `#5a6d56` | robe | T | photo 10/26 |
 | 823–834 | 11 | meubles | Bolia | Bolivelle | gris pâle `#91938d`, lettres de bois | lampes, fauteuil | E | photo 10/26 |
-| 834–841 | 7 | hôtel | Chavanel | Hôtel Céladon | porte blanche ajourée, verre | hall | T | photo 10/26 |
+| 834–841 | 7 | hôtel | Chavanel | Hôtel Céruléen | porte blanche ajourée, verre | hall | T | photo 10/26 |
 | 841–853 | 12 | collants | Bleu Forêt | Bleu Clairière | boiserie gris bleu | jambes, chaussettes | T | photo 10/26 |
 | 853–872 | 19 | en travaux | — | — | étais rouges, filet blanc : ne pas les dessiner | aucune | T | photo 10/26 |
 | 885–893 | 8 | robes de mariée | Rosa Clará | Rosa Clarence | blanc gris, petites capitales, porte arrondie | robes blanches à traîne | P | photo 10/26 |

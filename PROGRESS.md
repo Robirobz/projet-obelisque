@@ -7643,3 +7643,13 @@ Moteur, outil (`tools/lieux/commun/annexe.py`), contrôle et publication ; épro
 ## T608 (27 déc.) : la Madeleine et ses quatre voisines, moteur
 
 Règle et mesures : `docs/lieux/moteur.md`, « Four neighbours, three loaded ». Essai `t608-carrefour.test.mjs`. Restent rouges, comme sur la base 22e42f19 (géométrie et catalogue de `malesherbes`, T609) : `lieu.test` (`madeleine`, `malesherbes`), trois cas de `t455-raccord`, `t571-pignons`. Harnais de T550 : les annexes de T600 n'étaient pas servies ; élan pris dans l'aire à la porte du boulevard Malesherbes.
+
+## T607 : carrefour de la rue Tronchet (27 déc.)
+
+- Moteur : `GARDE` et `boutsCaches` (`client/src/zones/annexes.ts`), `Annexe.parti` (`zones.ts`) : la part d'un bout fermé sous la clé `<cle>/voisin` reste dessinée à portée et ne part qu'avec le voisin montré. Essai : `t600-annexes.test.mjs`, cas « voisin montré » (six triangles gardés dans `essai-t`).
+- Outil `tools/lieux/commun/annexe.py` : `garde`, `ferme`, `boutiques`, `coupe.murs`, `coupe.large_murs`, `coupe.au_dela`, boîtes tournées, sol taillé sur les bords des boîtes (près d'elles seulement : taillé sur toute la nappe, `vignon` prenait 1 172 triangles), barrière facultative ou tournée, copies au-delà d'une porte ôtées, lot vidé retiré avec ses modèles.
+- Fiches : `tronchet` (`carrefour`, `blocs` 1, trois annexes), `vignon` (`liens`, deux annexes), `mathurins` (une annexe). `CARREFOUR.textures` 88 → 88,5 Mio (88,38 mesurés). Exceptions `catalogue` de `mathurins` et `vignon` retirées.
+- Coutures : à l'est, le sol au plan x = 13,5 des deux portes de `vignon`, les murs à x = 14,7 ; à l'ouest, le plan de la porte en biais de `mathurins`, les murs 1 m au-delà, et x > -15 hors de la bouche.
+- Essai : `lieu.test.mjs`, « T607 » : la somme de chaque carrefour avec les vrais paquets, voisins hors du jeu compris (le cas de `t582-carrefour.test.mjs` cherchait les vrais lieux dans le catalogue d'essai et n'avait jamais tourné).
+- Sonde hors dépôt (catalogue ouvert le temps de la sonde) : chiffres dans `docs/lieux/rues-liaison.md`, « T607 ». Premier essai : un panneau de devanture restait à l'angle de la bouche de la rue Vignon (coupé au nu du mur) : `boutiques`.
+- Non fait : suite vitest entière, essais de rendu (`regression`, `ab`, `perf`, `multi`), mesure du temps d'image, iPhone.

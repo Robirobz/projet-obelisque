@@ -5,7 +5,15 @@
 Deux choses, depuis le paquet principal tel qu'il est : ses triangles au-delà de la porte sont rangés à la fin de leurs indices
 (`coupes`, que le moteur ne dessine plus quand l'annexe les remplace : même image, pas un appel de plus) ; puis l'annexe
 `<nom>-<voisin>-v<n>.txt` est écrite : barrière, vue lointaine du voisin tirée de son paquet, et les seules textures que le paquet
-principal n'a pas déjà. Relancer refait la même découpe. Le paquet du voisin doit être construit."""
+principal n'a pas déjà. Relancer refait la même découpe. Le paquet du voisin doit être construit.
+
+T607 (carrefour de la rue Tronchet) : `garde` : le bout fermé sert lui-même de vue lointaine (rue de côté déjà dessinée) ; seul ce qui
+ferme le passage (`ferme`, des boîtes, 1,6 m de haut au plus) est remplacé à portée par la barrière, le reste ne part qu'avec le
+voisin montré (clé suivie de `GARDE`). `coupe.murs`, `coupe.large_murs` : `depuis` et `large` des maillages autres que le sol (le sol
+se partage au plan de la porte, les murs un peu derrière le nu des façades). Boîtes de `retirer` : droites [x0, y0, x1, y1] ou
+tournées [x, y, demi-long, demi-large, degrés], au-delà du plan seulement avec `coupe.au_dela` ; avec `garde`, le sol est taillé sur leurs bords.
+`boutiques` : boîtes où tout ce qui n'est ni mur ni sol part sous 4,5 m, sans ce plan (une devanture coupée au nu du mur laissait un panneau). Sans `barriere` : aucune barrière (celle du paquet principal sert). Les copies (arbres, potelets)
+au-delà d'une porte et hors de l'aire s'en vont comme les solides : le voisin a les siennes."""
 import base64, json, math, os, struct, sys, zlib
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -21,7 +29,14 @@ from zones_outils import Ombres, ReliefRenvoi
 from facades import RENVOI
 
 OCTETS, TEXTURES = 400_000, 4 * 1024 * 1024                                       # plafonds d'une fiche, toutes annexes comprises
+GARDE, HAUT_FERME, HAUT_BOUTIQUE = '/voisin', 1.6, 4.5                                                  # `GARDE` : comme client/src/zones/annexes.ts
 SOL = ('z-sol', 'z-bordure', 'z-peinture')                                        # coupés au plan de la porte ; le reste part triangle par triangle
+
+
+def centree(b):
+    """Une boîte droite [x0, y0, x1, y1] ou tournée [x, y, demi-long, demi-large, degrés], en (x, y, demi-long, demi-large, cos, sin)."""
+    if len(b) == 4: return (b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2, (b[3] - b[1]) / 2, 1.0, 0.0
+    return b[0], b[1], b[2], b[3], math.cos(math.radians(b[4])), math.sin(math.radians(b[4]))
 
 
 def cle(a): return a['voisin'] + ('-' + a['porte'] if a.get('porte') else '')
@@ -80,8 +95,8 @@ def tableau(binaire, o, n, fmt, plans):
     return (v.reshape(plans, -1).T.reshape(-1) if plans else v).copy().view(fmt)
 
 
-def ecrire(doc, ancien, neufs, chemin):
-    """Réécrit le paquet : les tableaux des maillages de `neufs` {nom: (attributs, indices)}, les autres octets tels quels."""
+def ecrire(doc, ancien, neufs, chemin, poses={}):
+    """Réécrit le paquet : les tableaux des maillages de `neufs` {nom: (attributs, indices)} et les poses des lots de `poses`, les autres octets tels quels."""
     out = bytearray()
     def poser(data):
         o = len(out); out.extend(data); out.extend(b'\0' * (-len(data) % 4)); return o
@@ -97,7 +112,7 @@ def ecrire(doc, ancien, neufs, chemin):
             for k, (o, n, c) in m['att'].items(): m['att'][k] = [poser(ancien[o:o + 4 * n]), n, c]
             o, n = m['idx']; m['idx'] = [poser(ancien[o:o + large * n]), n]
     for t in doc['tex']: o, n = t['o']; t['o'] = [poser(ancien[o:o + n]), n]
-    for i in doc.get('inst', []): o, n = i['poses']; i['poses'] = [poser(ancien[o:o + 4 * n]), n]
+    for i in doc.get('inst', []): o, n = i['poses']; v = poses[i['nom']].astype('<f4').tobytes() if i['nom'] in poses else ancien[o:o + 4 * n]; i['poses'] = [poser(v), len(v) // 4]
     j = json.dumps(doc, separators=(',', ':'), ensure_ascii=False).encode('utf-8'); j += b' ' * (-len(j) % 4)
     brut = b'ZON1' + struct.pack('<I', len(j)) + j + bytes(out)
     b64 = base64.b64encode(struct.pack('<I', len(brut)) + zlib.compress(brut, 9)); open(chemin, 'wb').write(b64); return len(b64)
@@ -128,11 +143,14 @@ def couper_plan(A, tris, d):
 def decouper(nom, fiche, F, chemin):
     """Range à la fin de chaque maillage ce que chaque annexe remplace. Rend le document écrit."""
     doc, binaire = lire(chemin); neufs = {}
-    portes = [(cle(a), passage(nom, a, F), {'depuis': a.get('sol', (0, 0))[1], **a.get('coupe', {})}, a.get('retirer', []), a.get('contours'), a.get('oter', [])) for a in fiche['paquet']['annexes']]
-    def dedans(q, porte):
-        _, (gx, gy, nx, ny), c, boites, *_ = porte; d = (q[..., 0] - gx) * nx + (q[..., 1] - gy) * ny; l = (q[..., 1] - gy) * nx - (q[..., 0] - gx) * ny
-        r = (d > c['depuis']) & (d < c.get('long', 150.0)) & (np.abs(l) < c.get('large', 16.0))
-        for x0, y0, x1, y1 in boites: r |= (q[..., 0] >= x0) & (q[..., 0] <= x1) & (q[..., 1] >= y0) & (q[..., 1] <= y1)
+    portes = [(cle(a), passage(nom, a, F), {'depuis': a.get('sol', (0, 0))[1], **a.get('coupe', {})}, [centree(b) for b in a.get('retirer', [])], a) for a in fiche['paquet']['annexes']]
+    def dans_boite(q, b): x, y, hw, hh, c, s = b; dx, dy = q[..., 0] - x, q[..., 1] - y; return (np.abs(dx * c + dy * s) <= hw) & (np.abs(dy * c - dx * s) <= hh)
+    def dedans(q, porte, sol=True):
+        _, (gx, gy, nx, ny), c, boites, a = porte; d = (q[..., 0] - gx) * nx + (q[..., 1] - gy) * ny; l = (q[..., 1] - gy) * nx - (q[..., 0] - gx) * ny
+        au_dela = d > (c['depuis'] if sol else c.get('murs', c['depuis']))
+        r = au_dela & (d < c.get('long', 150.0)) & (np.abs(l) < (c.get('large', 16.0) if sol else c.get('large_murs', c.get('large', 16.0))))
+        for b in boites: r |= dans_boite(q, b) & au_dela if c.get('au_dela') else dans_boite(q, b)
+        for b in a.get('ferme', []): r |= dans_boite(q, centree(b))
         return r
     for de, vers in fiche['paquet'].get('fondre_mailles', []):                    # T606 : deux maillages du même matériau n'en font qu'un, un appel de moins pour l'annexe
         a, b = (next((m for m in doc['mailles'] if m['nom'] == n), None) for n in (de, vers))
@@ -154,9 +172,9 @@ def decouper(nom, fiche, F, chemin):
         segments, reste, change = [], idx, False
         for porte in portes:
             q = jeu(A['position']); gx, gy, nx, ny = porte[1]; gx, gy = gx + nx * porte[2]['depuis'], gy + ny * porte[2]['depuis']
-            if m['mat'].startswith(SOL) and porte[4] is not None:                 # T606 : le sol suit des contours, coupé net sur leurs côtés
+            if m['mat'].startswith(SOL) and porte[4].get('contours') is not None:                 # T606 : le sol suit des contours, coupé net sur leurs côtés
                 n0 = len(A['position']); pris = []
-                for poly in porte[4]: A, g, reste = couper_contour(A, reste, poly); pris.append(g)
+                for poly in porte[4]['contours']: A, g, reste = couper_contour(A, reste, poly); pris.append(g)
                 pris = np.concatenate(pris) if pris else reste[:0]; change |= len(A['position']) > n0
                 if len(pris): segments.append((porte[0], pris)); change = True
                 continue
@@ -164,8 +182,22 @@ def decouper(nom, fiche, F, chemin):
                 d = (q[:, 0] - gx) * nx + (q[:, 1] - gy) * ny; pres = dedans(q[reste].mean(1), porte) | dedans(q, porte)[reste].any(1)
                 if pres.any():
                     n0 = len(A['position']); A, coupes = couper_plan(A, reste[pres], d); reste = np.concatenate([reste[~pres], coupes]); change |= len(A['position']) > n0; q = jeu(A['position'])
-            ici = dedans(q[reste].mean(1), porte) | (False if m['mat'].startswith(SOL) else dans_poly(q[reste].mean(1), porte[5]))
-            if ici.any(): segments.append((porte[0], reste[ici])); reste = reste[~ici]; change = True
+                for x, y, hw, hh, c, s in [centree(b) for b in porte[4].get('retirer', [])] if porte[4].get('garde') else []:        # T607 : et sur les bords des boîtes, pour que le tri par centre soit net ; avec `garde` seulement (sans, `augustin` prend 1 391 triangles)
+                    for u, v, w in ((c, s, hw), (-c, -s, hw), (-s, c, hh), (s, -c, hh)):
+                        d = (q[:, 0] - x) * u + (q[:, 1] - y) * v - w; T = q[reste]; e = abs(hw * c) + abs(hh * s) + 1, abs(hw * s) + abs(hh * c) + 1         # seulement près de la boîte
+                        pres = (d[reste].min(1) < -1e-3) & (d[reste].max(1) > 1e-3) & (T[..., 0].min(1) < x + e[0]) & (T[..., 0].max(1) > x - e[0]) & (T[..., 1].min(1) < y + e[1]) & (T[..., 1].max(1) > y - e[1])
+                        if pres.any(): A, coupes = couper_plan(A, reste[pres], d); reste = np.concatenate([reste[~pres], coupes]); change = True; q = jeu(A['position'])
+            ici = dedans(q[reste].mean(1), porte, m['mat'].startswith(SOL))
+            if porte[4].get('boutiques') and not m['mat'].startswith(SOL) and not m['nom'].startswith((nom + '-murs', nom + '-pierre')):       # devantures, leur relief et le mobilier du pied de façade
+                ici |= (A['position'][:, 1][reste].max(1) < HAUT_BOUTIQUE) & np.any([dans_boite(q[reste].mean(1), centree(b)) for b in porte[4]['boutiques']], axis=0)
+            if porte[4].get('oter') and not m['mat'].startswith(SOL): ici |= dans_poly(q[reste].mean(1), porte[4]['oter'])              # T606 : tout sauf le sol, par polygones
+            if not ici.any(): continue
+            change = True
+            if porte[4].get('garde'):                                             # T607 : seul ce qui ferme le passage cède à la barrière ; le reste attend le voisin
+                c = q[reste].mean(1); barre = ici & (A['position'][:, 1][reste].max(1) < HAUT_FERME) & (not m['mat'].startswith(SOL)) & np.any([dans_boite(c, centree(b)) for b in porte[4].get('ferme', [])] or [np.zeros(len(c), bool)], axis=0)
+                segments += [(k, reste[w]) for k, w in ((porte[0] + GARDE, ici & ~barre), (porte[0], barre)) if w.any()]
+            else: segments.append((porte[0], reste[ici]))
+            reste = reste[~ici]
         if change:
             neufs[m['nom']] = (A, np.concatenate([reste, *(s for _, s in segments)]))
             if segments: m['coupes'] = [[k, len(s)] for k, s in segments]
@@ -178,10 +210,18 @@ def decouper(nom, fiche, F, chemin):
             if abs(u) <= a + marge and abs(v) <= b + marge: return True
         return False
     avant = len(doc['sim']['solides'])
-    doc['sim']['solides'] = [s for s in doc['sim']['solides'] if marche(s) or not any(dedans(np.array([s['x'], s['y']]), p) or dans_poly(np.array([s['x'], s['y']]), p[5]) for p in portes)]
+    doc['sim']['solides'] = [s for s in doc['sim']['solides'] if marche(s) or not any(dedans(np.array([s['x'], s['y']]), p) or dans_poly(np.array([s['x'], s['y']]), p[4].get('oter', [])) for p in portes)]
+    poses = {}
+    for i in doc.get('inst', []):                                                 # T607 : les copies au-delà d'une porte, hors de l'aire
+        o, n = i['poses']; v = np.frombuffer(binaire, '<f4', n, o).reshape(-1, 5); garde = np.array([marche({'x': x, 'y': y}) or not any(dedans(np.array([x, y]), p) for p in portes) for x, y in zip(v[:, 0], -v[:, 2])], bool)
+        if not garde.all(): poses[i['nom']] = v[garde].reshape(-1)
+    vides = {i['nom'] for i in doc.get('inst', []) if not len(poses.get(i['nom'], [0] * i['poses'][1]))}                     # un lot sans copie ne coûte plus ses appels, ni ses modèles
+    if vides:
+        doc['inst'] = [i for i in doc['inst'] if i['nom'] not in vides]; utiles = {n for i in doc['inst'] for n in [i['modele'], *(v[0] for v in i.get('niveaux', []))]}
+        doc['mailles'] = [m for m in doc['mailles'] if not m.get('modele') or m['nom'] in utiles]
     doc['version'] = fiche['paquet']['version']
-    octets = ecrire(doc, binaire, neufs, os.path.join(fiches.SORTIE, fiches.nom_paquet(nom, fiche)))
-    print('%s : %d octets ; triangles coupés %s ; %d solides ôtés au-delà d\'une porte' % (nom, octets, {p[0]: sum(n for m in doc['mailles'] for k, n in m.get('coupes', []) if k == p[0]) for p in portes}, avant - len(doc['sim']['solides'])))
+    octets = ecrire(doc, binaire, neufs, os.path.join(fiches.SORTIE, fiches.nom_paquet(nom, fiche)), poses)
+    print('%s : %d octets ; triangles coupés %s ; %d solides ôtés au-delà d\'une porte' % (nom, octets, {k: sum(n for m in doc['mailles'] for c, n in m.get('coupes', []) if c == k) for p in portes for k in (p[0], p[0] + GARDE)}, avant - len(doc['sim']['solides'])) + ''.join(' ; %s : %d copies gardées' % (k, len(v) // 5) for k, v in poses.items()))
     return doc, lire(os.path.join(fiches.SORTIE, fiches.nom_paquet(nom, fiche)))[1]
 
 
@@ -216,7 +256,7 @@ def annexe(nom, fiche, F, a, principal):
             e['m'].a = {n: v.reshape(-1).tolist() for n, v in A.items()}; e['m'].idx = np.concatenate(pris).reshape(-1).tolist() if pris else []
         mailles = [e for e in mailles if e['nom'][len(pre) + 1:] not in a.get('sans', [])]           # pièces laissées pour tenir les appels et les triangles
     P = ReliefRenvoi(Ombres(), (1, 1, 1), RENVOI, 0.4)
-    if 'barriere' in a: RA.barriere(Repere(P, q.x, q.y, q.a), *a['barriere'])
+    if 'barriere' in a: RA.barriere(Repere(P, q.x, q.y, q.a + math.radians(a['barriere'][3] if len(a['barriere']) > 3 else 0.0)), *a['barriere'][:3])        # un quatrième nombre la tourne (degrés) : porte en biais, barrière le long du mur
     for xa, ya, xb, yb in a.get('barrieres', []): RA.barriere(Repere(P, xa, ya, math.atan2(yb - ya, xb - xa)), 0.0, math.hypot(xb - xa, yb - ya), 0.0)     # T606 : l'aire du voisin entre par un coin
     mailles.append(dict(nom='porte-' + k, mat='vcFlat', m=P))
     mailles = [e for e in mailles if e['m'].tri()]

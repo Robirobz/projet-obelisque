@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 5,
+  "version": 6,
   "constructeur": "boutiques_vignon",
   "releve": {
    "bbox": [
@@ -1206,7 +1206,56 @@
      "ferme2"
     ]
    ]
-  }
+  },
+  "annexes": [
+   {
+    "voisin": "tronchet",
+    "version": 1,
+    "garde": true,
+    "coupe": {
+     "murs": -1.2,
+     "large": 400,
+     "long": 80
+    },
+    "retirer": [
+     [
+      13.4,
+      600,
+      14.35,
+      867.2
+     ],
+     [
+      13.4,
+      921.6,
+      14.35,
+      947.0
+     ],
+     [
+      13.4,
+      957.9,
+      14.35,
+      1000
+     ]
+    ]
+   },
+   {
+    "voisin": "tronchet",
+    "porte": "vignon",
+    "version": 1,
+    "coupe": {
+     "long": 0
+    },
+    "barriere": [
+     -12.8,
+     13.6,
+     0.2
+    ]
+   }
+  ]
  },
- "sha256": "bf3dc31bd7bff1b3c672e0df3687629b3de0a9cae7ed3e510bc8244b98ef50c7"
+ "sha256": "b9b8c7c43e78cc027110870d6655273e2f2cde3b492b8a007b7e717000c1f306",
+ "annexes": {
+  "vignon-tronchet-v1.txt": "f2ddbc06e45f008c22663d7ad5c39094b9955ffdd12f619c590c41c72f089019",
+  "vignon-tronchet-vignon-v1.txt": "117f581ba57e1da400fc0f6c2caf2601d1f4dffc58f079b7ea2ed2fb31d7b462"
+ }
 }
