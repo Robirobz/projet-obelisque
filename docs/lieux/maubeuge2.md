@@ -106,4 +106,4 @@ Toujours **hors jeu**. Détail, mesures, voiture et vues : `maubeuge3.md`, même
 - `voisin` : `loin-maubeuge3-*` (sol, volumes, mur, mur-dos, feuilles) tirés du paquet de `maubeuge3` v5 sur 200 m, `porte-maubeuge3` 0,3 m au-delà de l'aire ; 6 appels, 37 sur 40.
 - `fronts_net` : quatre boîtes (la rue tourne de 11,6 degrés dans le repère) ; les fronts s'arrêtent 4,87 m après la porte à gauche, 0,80 m avant à droite. `ouverts` [50 ; 400] : plus de façade de fermeture 34 à 37 m après la porte.
 - Les 48 commerces restent ici (le dernier, Intérim, finit 4,0 m après la porte, avant le mitoyen).
-- **Mesuré**, v5 puis v6 : 1 535 360 puis 1 543 068 octets (part de B980 tenue : `t654-vitrines`) ; 40 695 puis 41 171 triangles au pire ; 31 puis 37 appels ; 20,3 puis 20,4 Mio de textures. `style.sel` non.
+- **Mesuré**, v5 puis v6 : 1 535 360 puis 1 543 068 octets (part de B980 tenue : `t654-vitrines`) ; 40 695 puis 41 171 triangles au pire ; 31 puis 37 appels ; 20,3 puis 20,4 Mio de textures. Aire : bord sud à -3,04 m (`maubeuge3.md`).
