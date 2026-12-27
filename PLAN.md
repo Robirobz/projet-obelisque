@@ -31,7 +31,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T581 | (owner, 27 Dec, his photo) `havre`: glass bubble, pit, granite slabs of the cour de Rome | review | builder-visual | `havre.md`, T581; frame time not measured |
 | T627 | **Rue de Maubeuge, whole street** (owner, 27 Dec): 1.5 km, 1.8 to 3.3 km from the obelisk, so chained places: link from `opera` (about 600 m), then `maubeuge1` to (1000, 2108), `maubeuge2` to (1320, 2490), `maubeuge3` to (1366, 2956). First: engine limits at 3.3 km, route of the link | doing | builder-gameplay | Branch `claude/charming-gauss-d1gxvh`; then one question to the owner |
 | T628 | Survey `maubeuge1` and `maubeuge2`: details, notables, shops | doing | builder | T627 |
-| T629 | Survey `maubeuge3` and the link: details, notables, shops | doing | builder | T627 |
+| T629 | Survey `maubeuge3` (nord) : `docs/details-maubeuge-nord.md`, `commerces.md` « Maubeuge nord ». Link not surveyed (route: T627). Limits: no photo seen (hosts blocked), appearance estimated; shop names unchecked | review | builder | T627 ; B917 |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
 | B886 | Rivoli railings: bars dashed from 6 m (alpha) | todo | | T580 |
@@ -291,4 +291,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B900 | (T570) Shops left out: Café Grenat, rue Auber, works at s 110–165 | todo |
 | B908 | (T575) Sit on the six `Salon` seats | todo |
 | B901 | (T570) `caches.py` for other full packs (`champs` done) | todo |
+| B917 | (T629) Photo pass on rue de Maubeuge nord (façades, shop fronts, heights): needs Panoramax picture storage or Commons reachable | todo |
 | B898 | (T569) `brouillon.py`: shop on a wall under 7 m opens a hole (`vides` stale), fixed for `commerces_est` only | todo |

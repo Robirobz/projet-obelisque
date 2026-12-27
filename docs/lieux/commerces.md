@@ -116,3 +116,20 @@ Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le bou
 2. **Havre** : fait (T557).
 3. **Royale et Madeleine** : faits (T566). Aucune photo plus récente trouvée.
 4. **Haussmann** (ouest) et **Augustin** : faits (T570) ; l'est du boulevard est T569, dans `opera`.
+
+## Maubeuge nord (`maubeuge3`, T629, 27 déc.)
+
+Source : OpenStreetMap (date du dernier passage), numéros rapprochés de la base d'adresses de la ville (à un numéro près). **Aucune devanture vue** : teintes et enseignes à relever sur photos. Noms : recherche web faite pour Carrousel City et Francprime seulement (aucun homonyme relevé) ; **tous les autres à vérifier**, registre et INPI compris. Frénac vient du tableau ci-dessus.
+
+| N° | Position, côté | Activité, donnée | Réel | Jeu | Doute |
+|---|---|---|---|---|---|
+| 83 | (1297, 2494) O | café, 2025-10 | Le Cheval Noir | Le Relais des Voies | « Relais » très courant |
+| 85 | (1335, 2535) O | restaurant, 2026-08 | Le Bouquet du Nord | Aux Deux Quais | à vérifier |
+| 89 | (1350, 2574) O | code de la route, 2026-03 | Pointcode | La Salle du Code | à vérifier |
+| 91 | (1356, 2587) O | auto-école, 2026-03 | Libre Conduite | Conduite du Viaduc | à vérifier |
+| 104 | (1363, 2524) E | supérette, 2026-08 | Carrefour City | Carrousel City | proche à l'oreille ; même nom partout |
+| 104 | (1361, 2539) E | électroménager, 2026-03 | (indépendant) | Dépannage Ménager | nom de métier |
+| 104–106 | (1365, 2549) E | garde d'enfants, 2026-11 | Kinougarde | Garde d'enfants | neutre |
+| 110 | (1402, 2788) E | location de voitures, 2023-12 | Enterprise | Entrevoie Location | donnée ancienne |
+| 112 | gare | café de librairie (annuaire) | Fnac Café | Café Frénac | non confirmé ; face rue ? |
+| 112 | gare | supérette (annuaire) | Franprix | Francprime | non confirmé ; face rue ? |

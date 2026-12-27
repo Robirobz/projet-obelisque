@@ -7526,3 +7526,7 @@ Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici,
 - **Détail à portée** : seules les copies (`inst`) sortent du compte au pire endroit ; la `portee` d'un maillage est comptée quand même par `lieu.mjs`.
 - **Ton cuit face par face** : l'ombre de la gare découpait le cercle clair en morceaux bleus et beiges ; il a un ton fixe.
 - **Rebâtir** : le relevé demande api.openstreetmap.org et opendata.paris.fr ; un environnement à réseau limité doit les autoriser.
+
+## T629 — relevé « Maubeuge nord » (27 déc., branche `claude/charming-gauss-d1gxvh`)
+
+Documents seulement : `docs/details-maubeuge-nord.md` et la section « Maubeuge nord » de `docs/lieux/commerces.md`. Refusés par le réseau de la session : stockage des images Panoramax, data.geopf.fr, query.wikidata.org, www.paris.fr ; Wikimedia Commons en 429. La pente vient des repères de nivellement de la ville. Aucune devanture ni façade vue.
