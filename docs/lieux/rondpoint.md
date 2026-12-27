@@ -7,15 +7,24 @@ Cotes, commerces, œuvres : `docs/details-rondpoint.md`. Enfant de `champs` (por
 - **Constructeur** `rondpoint` (`tools/lieux/commun/rondpoint.py`) : le brouillon `boulevard`, plus huit bassins avec jet, la vasque de la fontaine du Cirque, le théâtre du Rond-Point à son emprise (volume, baies, comble). Marigny est dessiné par `champs` : son emprise reste vide ici.
 - **Allégé** : un arbre du relevé sur plusieurs (11 m), un banc sur trois, une lampe sur deux, relief 1,5, un seul bac par rue barrée (408 bacs coûtaient environ 9 000 triangles).
 - **Mesures v1** (`lieu.mjs`) : 1 458 412 octets (70 %), 1 087 345 téléchargés (68 %), 31 989 triangles au pire (53 %), 20 appels sur 40, textures 17,5 Mio (73 %). Reste pour la vue lointaine de `elysees` : 28 000 triangles et 20 appels.
-- **Vues** (rendu logiciel) : dans la chaîne (`horsJeu` ôté le temps de la sonde) l'avenue est nette ; seul (`--court`, `--vue`), le sol montant du lointain de la place recouvre tout à l'ouest de x -706.
-- **Exceptions** du contrôle (`marche-corps`, `marche-genou`) : ce même lointain (`lointain-ville`), qu'au-delà de `sansPlace` le jeu ne dessine plus. À ôter au raccord.
+- **Vues** (rendu logiciel) : dans la chaîne (`horsJeu` ôté le temps de la sonde) l'avenue est nette ; seul, le lointain de la place recouvrait tout à l'ouest de x -706 : réglé par T618, ci-dessous.
+
+## T618, le lointain de la place découpé (27 déc.), paquet v2
+
+- **Le lointain de la place ne traverse plus le lieu.** Ce que `lointain.ts` posait dans le cadre (chaussée qui monte de 8 m vers l'Arc, trottoirs, alignements, deux îlots, trois massifs) est dans `rondpoint-loin` et `rondpoint-massifs` ; la chaussée grise de `bords.ts` (x -706 à -606) dans `rondpoint-chaussee`. Les trois sont dans `remplace` (`docs/domaines/decor.md`, « The west cut »). C'est cette chaussée grise, posée sur le sol du paquet, qui faisait l'enrobé près de la porte : le sol du paquet y était déjà pavé (relevé : `sett` de x -583 à -878).
+- **`sansPlace` 410** (il était à 90) : plus que la profondeur de l'aire (393,75 m), ce qui dit que la place se voit de partout (`moteur.md`, T556) : elle reste dessinée dans tout le lieu, l'obélisque se voit dans l'axe, pâle dans la brume à 700 et 900 m. Le contrôle exige une valeur dans une chaîne. `elysees` en hérite : sans `sansPlace` à lui, la place sortirait du dessin 10 m après sa porte, d'un coup, en vue.
+- **Exception `raccord`** : les îlots lointains que le lieu remplace ne suivent pas ses fronts (5,25 m en plan, 9,1 m au faîte) ; ils sont tirés tels quels de la ville, pour que rien ne change vu de la place (B936).
+- **Plus d'immeuble en travers de l'avenue** au bord ouest : `sans_bout` "o" (le bout que le brouillon pose au bord du cadre). L'aire y reste fermée par son bac et sa haie.
+- **L'Arc** se voit dans l'axe depuis la porte ; sa carte vient de l'horizon peint de la place, à sa vraie place et à sa vraie taille (`poserArc`).
+- **Contrôle** : les deux exceptions du lointain (5 714 et 2 926 cases) sont ôtées ; il reste une case à hauteur de corps en (-815,6 ; -40,4), qu'elles cachaient, en exception (B935).
+- **Mesures v2** (`lieu.mjs`) : 1 458 016 octets, 31 931 triangles au pire, 20 appels. Vues (lieu seul, rendu logiciel) : vers l'ouest 46, 38 et 25 appels à x -640, -800, -975 ; vers la place 80 et 89 appels à x -900 et -700 (195 000 et 204 000 triangles), sans `champs` à côté, qui en ajoutera jusqu'à 39.
 
 ## Raccord, ce qui manque
 
 1. **`champs` se ferme** au bord ouest : bacs solides à x -600,7 en travers de l'avenue. Il faut les ôter et poser `porte-rondpoint` ; il est plein (59 983 triangles sur 60 000, 39 appels) : retirer d'abord environ 3 000 triangles.
-2. **Vue lointaine** du Rond-Point dans `champs` (`loin-rondpoint`) et de `champs` ici (`repli`, `remplace`) : aucune.
-3. **Lointain de la place** : découper dans `lointain.ts` ce qui est à l'ouest de x -696 (sol montant, massifs).
-4. **`sansPlace` 90** : au-delà, l'obélisque et la place disparaissent quand on regarde vers l'est. À remplacer par la découpe et une valeur plus grande.
+2. **Vue lointaine** du Rond-Point dans `champs` (`loin-rondpoint`) et de `champs` ici (`repli`, `remplace`) : aucune. `champs-loin` garde 13 sommets dans l'aire (le bord x -606 de ses trottoirs, un coin du Grand Palais lointain vers (-680 ; -110)) : à voir alors.
+3. **Appels de dessin vers la place avec `champs` dessiné à côté** : à mesurer dans la chaîne (plafond 150) ; si c'est trop, `ecran` ou un `sansPlace` au-delà de l'aire.
+4. **Bout ouest** : derrière la haie, l'horizon peint seul tant que `elysees` n'est pas chaîné.
 5. **Serveur** : `proto` 10, à redéployer à la main à l'ouverture.
 
 ## Limites
@@ -24,4 +33,4 @@ Façades du Rond-Point et théâtre : de série ou de premier jet, sans photo ; 
 
 ## Essais
 
-`npm run check -- --lieu rondpoint` (aucun essai propre au lieu).
+`npm run check -- --lieu rondpoint` ; `client/test/t618.test.ts` (rien de la ville lointaine dans l'aire, témoins des pièces remplacées, carte de l'Arc).

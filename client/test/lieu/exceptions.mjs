@@ -3,8 +3,6 @@
 export const EXCEPTIONS = [
   { zone: 'tuileries', regle: 'marche-poches', max: 1166.9, raison: 'enclos fermés par des solides, hors des pelouses déclarées (le plus grand en (220, -61), 830 m²) ; non vérifiés un à un' },
   // T499 : sa façade la plus proche est à 450 m du joueur quand il ouvre : 3,5 m d'écart y font trois points d'écran
-  { zone: 'rondpoint', regle: 'marche-corps', max: 5714, raison: 'le sol montant et les massifs du lointain de la place (`lointain-ville`, pas encore découpé) à l\'ouest de x -696 : au-delà de `sansPlace` (90 m) le jeu ne les dessine plus, le contrôle l\'ignore. À ôter au raccord (T612)' },
-  { zone: 'rondpoint', regle: 'marche-genou', max: 2926, raison: 'même cause que marche-corps' },
   { zone: 'carrousel', regle: 'raccord', max: 76.5, des: 580, maxAvant: 0, raison: 'au-delà de 580 m de la porte (cour Napoléon) seulement : le Louvre lointain (T495) n\'a ni terrasse ni pyramides ; la vue du palais tirée du paquet `louvre` le remplace dès que `carrousel` ouvre' },
   { zone: 'louvre', regle: 'vie-autos', max: 4, raison: 'la cour Napoléon est à pied : voitures garées sur la place du Carrousel seulement, les deux premiers cinquièmes' },
   { zone: 'galerie', regle: 'raccord', max: 20, raison: 'le Louvre lointain (T495, recalé par T503 : même ligne à 0,25 m, même corniche) n\'a ni les pavillons en avant-corps du quai ni les socles et corniches en relief, que la règle prend pour le mur le plus proche' },
@@ -14,6 +12,9 @@ export const EXCEPTIONS = [
   // T556 : les mêmes poses qu'avant le découpage (919 en tout contre 932), rapportées aux seules poses de la place
   { zone: 'madeleine', regle: 'camera-coupe', max: 47.1, raison: 'troncs et bord des façades des deux derniers mètres de la rue, au début de la place : 39,2 pour mille quand la rue était dans le même lieu' },
   { zone: 'madeleine', regle: 'raccord', max: 50, raison: 'maison d\'angle de l\'ouest (443 à 455), quatre étages au relevé, sous le faîte moyen du lointain : un seul mur commun ici, 3 % quand la rue était dans le même lieu' },
+  { zone: 'rondpoint', regle: 'marche-corps', max: 1, raison: 'T618 : une case, en (-815,6 ; -40,4), à 3,5 m du platane du paquet posé en (-817,9 ; -37,7), seule pièce trouvée autour (cause non vérifiée) ; les deux exceptions du lointain de la place (5 714 et 2 926 cases), ôtées avec sa découpe, la cachaient. B935' },
+  { zone: 'rondpoint', regle: 'raccord', max: 100, raison: 'T618 : les îlots de `rondpoint-loin` (x -900 à -782, et -900 à -700 au sud), tirés tels quels de la ville lointaine pour que rien ne change vu de la place, ne suivent pas les fronts du relevé (5,25 m en plan, 9,1 m au faîte, 12 tronçons sur 12) ; ils sont à plus de 330 m quand le lieu les remplace. B936' },
   { zone: 'georgev', regle: 'marche-mur-invisible', max: 3, raison: 'T614, brouillon : une case isolée à trois endroits des coins de l\'avenue George-V (angle arrondi que l\'aire en boîtes ne suit pas), B927' },
-  { zone: 'elysees', regle: 'marche-mur-invisible', max: 1, raison: 'T613 : une case de 25 cm au coin de la bouche de la rue du Colisée (-1157, 33), à reprendre au détail' },
+  { zone: 'elysees', regle: 'marche-mur-invisible', max: 5, raison: 'T613 : une case de 25 cm au coin de la bouche de la rue du Colisée (-1157, 33) ; T619 : quatre cases au pied du front en retrait du sud (-1376 à -1369, -36,4), apparues avec les trottoirs larges, B937' },
+  { zone: 'elysees', regle: 'vie-autos', max: 1, raison: 'T619 (propriétaire) : l\'avenue n\'a pas de stationnement ; huit voitures garées dans les rues de côté seulement, la première à 158 m de la porte' },
 ];

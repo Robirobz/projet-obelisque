@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFilter
 import facade_gare as FG
 import facades as FC
 import boutiques as BO
+import caches as CA
 import boutiques_boulevard as BL
 import boutiques_avenue  # noqa: F401  (T616 : les commerces de l'avenue entrent dans `boutiques` et `enseignes_rue`)
 import boutiques_est as BE
@@ -36,7 +37,7 @@ from commerces import TOILES_CAFE, Commerces
 from copies import Moules, chaise_loin, modele, socle_statue
 from jardin import GRAVIER, HERBE, TERRE, Bassins, Volumes, arceaux, buis, buvette, haie_basse, massif_solide, mur_balustre, pavillon
 from mobilier_jardin import banc, caisse, chaise, corbeille, lampe, lampe_loin
-from mobilier_rue import deux_roues, rue
+from mobilier_rue import COPIES_RUE, deux_roues, rue
 from repere import Repere, RepereLieu, aire_s, bandes, dedans, net, oreilles
 from sol_jardin import GRAIN_SABLE, sol_perce
 from troncs import tronc, tronc_loin, tronc_moyen
@@ -57,7 +58,7 @@ VOILE = [{'recul': 120, 'noms': ['t163-peinture', 't244-traces', 'ombres-mobilie
 def construire(nom, fiche):
     f = os.path.join(DONNEES, nom + '.json')
     if not os.path.exists(f): raise SystemExit('relevé absent : python3 tools/lieux/lieu.py %s --releve' % nom)
-    return Brouillon(nom, fiche, json.load(open(f, encoding='utf-8'))).rendre()
+    sim, vie, mailles, *reste = Brouillon(nom, fiche, json.load(open(f, encoding='utf-8'))).rendre(); return (sim, vie, CA.retirer(nom, mailles), *reste)      # T619 : sans les faces qu'on ne voit de nulle part (`<lieu>/caches.txt`, caches.py)
 
 
 class Brouillon:
@@ -86,6 +87,8 @@ class Brouillon:
             p.tenir_aire(st['aire']); p.portee = st.get('portee', 30.0); p.exclus = {q for q, (c_, _) in enumerate(p.immeubles) if any(dedans(c_, *v) for g in st.get('volumes', []) for v in g['dans'])}
             p.fronts_net, p.fronts_par_immeuble = st.get('fronts_net'), st.get('fronts_par_immeuble', False)      # T455
             if 'bordures_depuis' in st: p.chaussee = p.chaussee_aux_bordures(*st['bordures_depuis'])
+            if 'bordures_tenues' in st:                                             # T619 : le relevé des bordures s'interrompt au coin de rues de côté et la chaussée débordait par là sur tout le trottoir : hors de la bande [x0, x1] de l'avenue, elle ne vaut que sur le ruban des rues de côté, élargi de `marge`
+                x0, x1, marge = st['bordures_tenues']; p.chaussee = p.chaussee & (((p.X >= x0) & (p.X <= x1))[None, :] | p.elargir(p.ruban([(r['l'], p.largeur(r)) for r in p.rues if r.get('highway') != 'primary']), marge))
         self.tenir_chaussee()
         self.r = np.random.RandomState(363); self.solides, self.mobilier, self.pris, self.ombres, self.velos = [], [], [], [], []
         self.O = SL.Occulteurs(); self.allege = 0.72 ** st.get('allege', 0)
@@ -598,7 +601,14 @@ class Brouillon:
         def tourne(x, y, rot, f):
             """La pièce le long d'une rue de cap `rot` (les pièces sont droites le long de y)."""
             a = (rot - math.pi / 2 + math.pi / 2) % math.pi - math.pi / 2; f(*self.boite(0.0 if abs(a) < 0.02 else a)(x, y))
-        poser = lambda x, y, rot, ray, nom, *k: (tourne(x, y, rot, lambda F, s, m: getattr(rue(F, s, m), nom)(0.0, 0.0, *k)), self.prendre(x, y, ray))
+        CP = self.st.get('mobilier_copies', ())
+        def poser(x, y, rot, ray, nom, *k):
+            """La pièce cuite dans le mobilier ; T622, `style.mobilier_copies` : une copie à niveaux de distance (`_matieres`), même solide, même place."""
+            if nom in CP:
+                a = rot % math.pi - math.pi / 2; a = 0.0 if abs(a) < 0.02 else a; _, s, m = self.boite(a)(x, y)
+                getattr(rue(Volumes(local=True), s, m), nom)(0.0, 0.0, *k); self.poses.setdefault(nom, []).extend([round(x, 2), 0.0, round(-y, 2), round(a, 4), 1.0])
+            else: tourne(x, y, rot, lambda F, s, m: getattr(rue(F, s, m), nom)(0.0, 0.0, *k))
+            self.prendre(x, y, ray)
         for b in self.d.get('bouches', []) if self.rl else []:                     # T385 : les bouches d'abord (posées en dernier, 6 sur 10 ne trouvaient plus leur place), glissées de 6 m au plus entre deux arbres
             x, y = PLN.points(b)[0]
             q = next(((x + dx, y + dy) for dy in (0, 1.5, -1.5, 3, -3, 4.5, -4.5, 6, -6) for dx in (0, 0.5, -0.5) if ici(x + dx, y + dy) and all(self.ok(x + dx, y + dy + k, 1.0) for k in (-1.8, 0, 1.8))), None)
@@ -827,7 +837,8 @@ class Brouillon:
     def fermer_rue(self, u, w):
         """T386 : barrières basses et potelets de u à w, pas de haies en bacs."""
         if self.st.get('barrieres_basses'): GA.barriere(Repere(self.F, *u, math.atan2(w[1] - u[1], w[0] - u[0]), self.solide), math.dist(u, w), pas=2.6); return      # T455 : quatre fois moins de triangles, et la même fermeture que rue du Havre
-        FR.fermer(self.F, self.solide, lambda x, y: self.p.lire(self.p.chaussee, x, y), u, w, lambda x, y: self.poses.setdefault('potelet', []).extend([round(x, 2), 0.0, round(-y, 2), 0.0, 1.0]), self.FERMETURE_LEGERE)
+        FR.fermer(self.F, self.solide, lambda x, y: self.p.lire(self.p.chaussee, x, y), u, w, lambda x, y: self.poses.setdefault('potelet', []).extend([round(x, 2), 0.0, round(-y, 2), 0.0, 1.0]), self.FERMETURE_LEGERE,
+                  (lambda x, y, c, g: self.poses.setdefault('barriere', []).extend([round(x, 2), 0.0, round(-y, 2), round(c, 4), round(g, 3)])) if self.st.get('barrieres_copies') else None)
 
     def _barrer(self, boite):
         """Bouts d'une boîte de rue qui ne sont ni un mur ni une autre boîte : une rangée de jardinières juste dehors."""
@@ -966,9 +977,17 @@ class Brouillon:
         s, p = self.s, self.p; axes = [(s['nx'], s['ny'])] + ([self.porte[2:]] if self.rl else [])   # T385 : la rue, et le bout droit derrière la porte
         if self.fiche['catalogue'].get('pietons') or not self.st.get('garees') and max(p.profondeur(b[k], b[k + 1]) for b in self.aire for k in (0, 2)) < 300: return []
         dans = lambda x, y: any(PLN.dans_boite(b, x, y, 1) for b in self.aire); L = []
+        rues = self.st.get('garees') == 'rues'                                   # T619 : une avenue sans stationnement ; une voiture par bordure des rues de côté, tournée vers l'avenue
         for x0, y0, x1, y1, nx, ny in self.aretes:
             l = math.dist((x0, y0), (x1, y1)); u = ((x1 - x0) / l, (y1 - y0) / l)
             axe = next((a for a in axes if abs(u[0] * a[0] + u[1] * a[1]) >= 0.98), None)
+            if rues:
+                if axe or l < 7: continue
+                k = -1 if u[0] * (x0 + x1) / 2 > 0 else 1; h = math.atan2(u[1] * k, u[0] * k)
+                for q in np.arange(2.6, l - 2.5, 0.8):
+                    x, y = x0 + u[0] * q + nx * 1.05, y0 + u[1] * q + ny * 1.05
+                    if abs(x) > self.st.get('fronts_large', 16.0) - 5.5 and all(dans(x + u[0] * e, y + u[1] * e) and p.lire(p.chaussee, x + nx * 0.3 + u[0] * e, y + ny * 0.3 + u[1] * e) for e in (-2.4, 0, 2.4, 5.0 * k)) and all(math.dist((x, y), g[1:3]) > 5.5 for g in L): L.append((p.profondeur(x, y), x, y, h)); break
+                continue
             if l < 12 or not axe: continue
             m = ((x0 + x1) / 2, (y0 + y1) / 2); o = self.porte if axe is not axes[0] else (s['x'], s['y']); travers = lambda x, y: (x - o[0]) * axe[1] - (y - o[1]) * axe[0]; T = travers(*m)
             if self.rl and abs(T) < 4.5: continue                                  # la bordure d'un terre-plein
@@ -977,6 +996,7 @@ class Brouillon:
             for q in np.arange(5.0, l - 5, 7.4):
                 x, y = x0 + u[0] * q + nx * 1.05, y0 + u[1] * q + ny * 1.05; P = p.profondeur(x, y)
                 if (P > 30 or self.rl) and all(dans(x + u[0] * e, y + u[1] * e) and p.lire(p.chaussee, x + nx * 0.3 + u[0] * e, y + ny * 0.3 + u[1] * e) for e in (-2.2, 0, 2.2, 5.0 * k)) and all(math.dist((x, y), g) > 9 for g in self.passages): L.append((P, x, y, h))
+        if not L: return []
         L.sort(); n = min(44, len(L)); L = [L[int((i + 0.5) * len(L) / n)] for i in range(n)]
         return [[round(x, 2), round(y, 2), round(h, 4), int(i * 7 % 2), GARE[(i * 5) % len(GARE)]] for i, (_, x, y, h) in enumerate(L)]
 
@@ -991,11 +1011,11 @@ class Brouillon:
 
     def _matieres(self, mailles, textures, mats, copies):
         nom = self.nom
-        def couper(m, base, mat, **k):
-            """En deux ou trois blocs le long de l'axe : ce qui est derrière la caméra n'est plus dessiné."""
+        def couper(m, base, mat, nb=None, **k):
+            """En deux ou trois blocs le long de l'axe : ce qui est derrière la caméra n'est plus dessiné. T622, `nb` : le nombre de blocs d'un maillage devenu léger."""
             from zones_outils import trancher
             if not m.tri(): return
-            axe, long = ('x', self.p.x1 - self.p.x0) if self.s['nx'] else ('y', self.p.y1 - self.p.y0); o = self.p.x0 if axe == 'x' else self.p.y0; reste = m; nb = self.st.get('blocs', 3 if long > 300 else 2)
+            axe, long = ('x', self.p.x1 - self.p.x0) if self.s['nx'] else ('y', self.p.y1 - self.p.y0); o = self.p.x0 if axe == 'x' else self.p.y0; reste = m; nb = nb or self.st.get('blocs', 3 if long > 300 else 2)
             for i in range(1, nb): a, reste = trancher(reste, axe, o + long * i / nb); mailles.append(dict(nom='%s-%s%d' % (nom, base, i), mat=mat, m=a, **k)) if a.tri() else None
             if reste.tri(): mailles.append(dict(nom='%s-%s%d' % (nom, base, nb), mat=mat, m=reste, **k))
         if self.jeu == 'pierre': mailles += self.FA.mailles(nom, (self.p.y0 + self.st.get('rangees_jusqu', self.p.y1)) / 2) if self.fronts else self.FA.mailles(nom); textures += self.FA.textures(); mats += self.FA.mats()
@@ -1005,7 +1025,7 @@ class Brouillon:
         if self.EM.rasant.tri():                                                  # T386 : grands magasins ; leur relief et le mobilier dans les mêmes blocs, trois appels de moins
             n = self.F.n(); self.F.idx += [i + n for i in self.V.idx]; [v.extend(self.V.a[k]) for k, v in self.F.a.items()]; couper(self.F, 'volumes', 'vcFlat')
             couper(self.EM.rasant, 'magasins', 'z-magasin'); mailles += [dict(nom=nom + k, mat='z' + k, m=m) for k, m in (('-magasin-soleil', self.EM.soleil), ('-magasin-ombre', self.EM.ombre)) if m.tri()]; textures += [*AM.textures(), DV.texture()]; mats += [*GM.mats(), DV.MATIERE]; mailles.append(dict(nom=nom + '-verre', mat='z-vitrine', m=self.EM.verre, ordre=1))
-        else: couper(self.F, 'mobilier', 'vcFlat', portee=200); couper(self.V, 'volumes', 'vcFlat')
+        else: couper(self.F, 'mobilier', 'vcFlat', self.st.get('blocs_mobilier'), portee=200); couper(self.V, 'volumes', 'vcFlat', self.st.get('blocs_volumes'))
         if self.BO: a, b, c = self.BO.rendre(nom, not self.rl); mailles += a; textures += b; mats += c      # T553
         if self.BE: a, b, c = self.BE.rendre(nom); mailles += a; textures += b; mats += c      # T569
         if self.OP: mailles.append(dict(nom=nom + '-opera', mat='z-mur-opera', m=self.OP.M)); textures += OP.textures(); mats += OP.MATS      # T452
@@ -1026,7 +1046,19 @@ class Brouillon:
         if 'arbre' in P: copies.append(dict(nom='arbres-pres', modele='arbre', poses=pose('arbre')))
         MOD = {'tronc': ('bois-arbre', [('tronc', tronc), ('tronc-moyen', tronc_moyen), ('tronc-loin', tronc_loin)], [['tronc-moyen', 14], ['tronc-loin', 32], ['', 130]]),
                'lampe': ('vcFlat-efface', [('lampe', lampe), ('lampe-loin', lampe_loin)], [['lampe-loin', 45]]), 'chaise': ('vcFlat', [('chaise', chaise), ('chaise-loin', chaise_loin)], [['chaise-loin', 20], ['', 80]]),
-               'potelet': ('vcFlat', [('potelet', FR.potelet)], [['', 40]])}
+               'potelet': ('vcFlat', [('potelet', FR.potelet)], [['', 40]]),
+               'barriere': ('vcFlat', [('barriere', FR.barriere_copie)], FR.NIVEAUX_BARRIERE)}
+        def a_l_ombre(e, cap):
+            """T622 : l'ombre propre que `Moules.cuire` aurait posée sur la pièce cuite, ses copies ayant toutes le cap `cap`."""
+            m = e['m']; N, C = m.a['normal'], m.a['color']; c, s = math.cos(cap), math.sin(cap)
+            for i in range(0, len(N), 3):
+                nr = (N[i] * c + N[i + 2] * s, N[i + 1], -N[i] * s + N[i + 2] * c)
+                if nr[0] * VERS_SOLEIL[0] - nr[2] * VERS_SOLEIL[1] + nr[1] * VERS_SOLEIL[2] < 0.05 and abs(nr[1]) < 0.5: C[i:i + 3] = [v * f for v, f in zip(C[i:i + 3], m.rv)]
+            return e
+        for k in self.st.get('mobilier_copies', ()):                              # T622 : les pièces de `mobilier_rue` posées en copies, à leurs niveaux de distance (`COPIES_RUE`)
+            if k not in P: continue
+            piece = lambda m, k=k: getattr(rue(m, lambda *a: None, []), k)(0.0, 0.0, *COPIES_RUE[k][0]); caps = P[k][3::5]; cap = max(set(caps), key=caps.count)
+            mailles += [a_l_ombre(modele(n, 'vcFlat', f), cap) for n, f in [(k, piece)] + [(k + '-loin', f) for f in COPIES_RUE[k][1]]]; copies.append(dict(nom='i-' + k, modele=k, mat='vcFlat', niveaux=COPIES_RUE[k][2], poses=pose(k))); P = {q: v for q, v in P.items() if q != k}
         for k, (mat, L, niv) in MOD.items():
             if k in P: mailles += [modele(n, mat, f) for n, f in L]; copies.append(dict(nom='i-' + k, modele=k, mat=mat, niveaux=niv, poses=pose(k), tons=[0.85, 1.6] if k == 'tronc' else None))
         st = [k for k in P if k.startswith('st-')]

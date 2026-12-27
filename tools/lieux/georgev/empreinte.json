@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 1,
+  "version": 2,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -141,19 +141,15 @@
     422
    ],
    "garees": true,
-   "paves": [
-    -12,
-    425
-   ],
    "sol": [
     576,
     1408
    ],
-   "sans_bout": "",
+   "sans_bout": "n",
    "allege": 1,
    "terrasses": 3,
    "pas_bornes": 12
   }
  },
- "sha256": "2712f5d1141de76ded55fb59ddcf36f93e85e8f915052588413834c50996d4f5"
+ "sha256": "e16c5db18ecf0d7f413eb5893b4915724a2e2dfe8cbe6a5adde586f0069fb4c5"
 }
