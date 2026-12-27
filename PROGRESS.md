@@ -7616,3 +7616,7 @@ Détail et limites : `docs/lieux/vendome.md`, même titre ; relevé : `docs/deta
 - Non fait : bande bleue des frontons, et sa prise de près en double définition ; cause des six cases ; lecture par faces de la corniche sur les fronts à avant-corps. Aucune suite de rendu, vitest entier non lancé, rien sur iPhone.
 - À numéroter (B1002) : six cases traversables à hauteur de corps au bout nord de la rue de la Paix. (B1003) : berlines devant la porte de l'hôtel, sur le dallage (demande le sol à niveau, B1000).
 
+
+## T692 (seconde moitié) : la place Vendôme raccordée à la rue de Rivoli (27 déc.)
+
+Détail : `docs/lieux/vendome.md`, « T692, seconde moitié ». `rivoli` v5 monte la rue de Castiglione jusqu'à la porte (422 ; 242), deux boîtes d'aire, `porte-vendome`, image `loin-vendome-*` tirée du paquet de `vendome` (6 161 triangles), `vendome-loin` replié aussi par `rivoli` ; `vendome` v9 : `repli-*` tiré du paquet de `rivoli`, `proto` 9, en jeu. `ZONES_PROTO` 9 : fermé en ligne jusqu'au redéploiement du serveur. Mesures : `rivoli` 1 243 336 octets, 48 868 triangles, 38 appels, 22,6 Mio ; `vendome` 1 203 724, 41 429, 20, 20,4 Mio. Essai `t692-raccord` (8). Restes : arcades de Castiglione fermées au marcheur (exception, 26 cases), dix mètres de rue à plat, bande bleue des frontons non tentée.

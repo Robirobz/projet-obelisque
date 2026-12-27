@@ -5,6 +5,7 @@ de leur égout mesuré. Sol : pavés partout où l'on roule, emprise de la colon
 docs/details-vendome.md. T659 : pierre blonde (gain des matières des murs, renvoi chaud à l'ombre), refends fins, fonds d'arcade peints par métier, traverse, enseigne
 et store en relief, agrafes, chapiteaux, garde-corps, œils-de-bœuf et tympans peints (vendome_decor.py), renfoncement profond sous les arcades des rues.
 Tout passe par `Ordre` et `arcades`, travée par travée."""
+import vue_lointaine as VL
 import json, math, os
 
 import brouillon as B
@@ -345,8 +346,16 @@ class Vendome(CR.Croisee):
         for k, i in vitrines[1::3]:
             g = o['fronts'][k][4]; a, c, _ = TRAVEES[g]; av = (sum(SAILLIE[g]) if a < i < a + c - 1 else SAILLIE[g][0] if a <= i < a + c else 0.0) + 1.7
             debout(k, i - 0.12, av, True); debout(k, i + 0.12, av + 0.25, True)
-        r[1]['gens'] = G; print('vendome, gens placés : %d' % len(G))
+        r[1]['gens'] = G; print('vendome, gens placés : %d' % len(G)); self.replier(r[2], r[3], r[4], r[6])
         return r
+
+    def replier(self, mailles, textures, mats, copies):
+        """T692 : la rue de Rivoli et la lisière du jardin au bas de la rue de Castiglione, quand `rivoli` est fermé (on est alors à plus de 150 m de
+        la porte : sur la place). Triangles du paquet de `rivoli` vus du haut de la rue (`vue_lointaine.py`) ; ses arbres en images."""
+        q = self.fiche['catalogue']; n = (q['nx'], q['ny']); cap = math.degrees(math.atan2(-n[1], -n[0])); P = lambda d, l: (q['x'] + n[0] * d + n[1] * l, q['y'] + n[1] * d - n[0] * l)
+        nb = VL.poser(mailles, textures, mats, 'rivoli', 'repli', [(*P(d, l), cap + s, 8) for d in (150, 200, 250, 300) for l in (-9, 0, 9) for s in (-4, 0, 4)], k=4, sans=('rivoli-peinture', 'rivoli-boutiques'), zone=(385.0, 140.0, 462.0, 246.0), sol=(385.0, 462.0), k_sol=8, en='z-rue')
+        a = VL.arbres_loin('rivoli', 'arbres-fond', 'repli-arbres'); p = [a['poses'][i:i + 5] for i in range(0, len(a['poses']), 5)]; a['poses'] = [v for e in p if 385 < e[0] < 462 for v in e]; copies.append(a)
+        print('vendome, repli : %d triangles, %d arbres' % (nb, len(a['poses']) // 5))
 
     def _devant(self, rang, travee, avance):
         """Point du sol devant le milieu d'une travée d'un front de la place, à `avance` mètres du nu du mur, et le sens du front."""

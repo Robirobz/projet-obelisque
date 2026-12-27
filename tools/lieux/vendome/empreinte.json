@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 8,
+  "version": 9,
   "constructeur": "vendome",
   "releve": {
    "bbox": [
@@ -55,7 +55,6 @@
    "mats": [],
    "bancs": [],
    "main": [
-    "ecran",
     "voile"
    ],
    "aire": [
@@ -282,5 +281,5 @@
    ]
   }
  },
- "sha256": "0f4fd29968216a4d2b4f2080f0c72d39444946ae70840664bac4cd381cdba83d"
+ "sha256": "58e8a18756cd1796e5cbe40c660907a454eb2221e42882a04bf9df40f1273076"
 }

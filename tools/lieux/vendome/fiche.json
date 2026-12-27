@@ -2,7 +2,7 @@
   "//": "T658 : place ordonnancée (`commun/vendome.py`). `style.aire` et `style.ordonnance` sont tenus à la main, dans le repère du lieu (origine à la porte, y vers la rue de la Paix) ; mesures : docs/details-vendome.md.",
   "rang": 17,
   "paquet": {
-    "version": 8,
+    "version": 9,
     "constructeur": "vendome",
     "releve": {
       "bbox": [
@@ -57,7 +57,6 @@
       "mats": [],
       "bancs": [],
       "main": [
-        "ecran",
         "voile"
       ],
       "aire": [
@@ -288,7 +287,7 @@
     "octetsMax": 2097152,
     "fermeture": "barriere",
     "porte": -2,
-    "proto": 8,
+    "proto": 9,
     "x": 422.0,
     "y": 242.0,
     "nx": 0.1369,
@@ -367,7 +366,11 @@
     },
     "remplace": [
       "vendome-loin",
-      "rivoli-loin"
+      "rivoli-loin",
+      "zone-rivoli-loin-vendome-mur",
+      "zone-rivoli-loin-vendome-colonne",
+      "zone-rivoli-loin-vendome-volumes",
+      "zone-rivoli-loin-vendome-sol"
     ],
     "voile": [
       {
@@ -397,21 +400,14 @@
         ]
       }
     ],
-    "ecran": {
-      "haut": 17,
-      "baies": [
-        [
-          2.2,
-          5.0
-        ],
-        [
-          24,
-          5.0
-        ]
-      ]
-    },
     "parent": "rivoli",
-    "sansPlace": 0
-  },
-  "horsJeu": "T657 : brouillon, ouvert au raccord à `rivoli` (T662)"
+    "sansPlace": 0,
+    "repli": [
+      "repli-rue",
+      "repli-ajoure",
+      "repli-volumes",
+      "repli-sol",
+      "repli-arbres"
+    ]
+  }
 }

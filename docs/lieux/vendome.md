@@ -10,7 +10,7 @@ Demande du propriétaire, 27 décembre 2026 : « Et mettre en place place Vendô
 | T660 (Vendôme) | Colonne et bas-reliefs, autres notables | fait, à relire |
 | T690 | Seconde passe des façades : ombres, bronze, stores, vitrines en volume ; puis recompte sur photo, étages, lucarnes, frontons, B933 | fait, à relire ; reste : fente au pied des frontons (B998), noms à chercher un par un (B999) |
 | T691 | Vie : passants, voitures garées, mobilier ; toits (B998) | en partie, à relire ; reste : voitures garées et tour en voiture, fente des frontons à regarder de près, essai `t658` rouge |
-| T692 | Première moitié : lointain découpé (`vendome-loin`), lieu à voitures, ardoise, essai `t658` ; seconde moitié : raccord à `rivoli`, ouverture | première moitié à relire, bande bleue des frontons non corrigée ; seconde à faire |
+| T692 | Première moitié : lointain découpé (`vendome-loin`), lieu à voitures, ardoise, essai `t658` ; seconde moitié : raccord à `rivoli`, ouverture | à relire ; lieu en jeu ; bande bleue des frontons non corrigée (non tentée en seconde moitié) ; restes : B1004, B1005 |
 | T693 | Relecture unique, puis corrections | à faire |
 
 ## T657 : brouillon (27 déc.)
@@ -233,3 +233,34 @@ Constructeur `vendome` (`tools/lieux/commun/vendome.py`, sous-classe de la crois
 - `vendome` : `repli` (la rue de Rivoli et le jardin vus du haut de la rue de Castiglione, car `rivoli-loin` est caché même quand `rivoli` est fermé), `sansPlace` à revoir, retirer `horsJeu` et l'exception `catalogue`.
 - Porte : barrière (`fermeture: "barriere"`, `porte: -2`), à plus de 210 m de celle de `rohan` ou cachée d'elle ; l'essai à y 194 avait été refusé.
 - Serveur : `proto` 8 dans la fiche, à comparer à `ZONES_PROTO` et au `proto` de `rivoli` ; un lieu à voitures derrière `rivoli` (à voitures) ne demande pas la règle T494. Les coordonnées vont à y 557 (sous la borne de 2 000 m).
+
+## T692, seconde moitié : raccord à `rivoli`, ouverture (27 déc.)
+
+`tools/lieux/commun/rivoli.py` (`castiglione`, `vers_vendome`, `loin_vendome`, `porte-vendome`), `rue_arcades.py` (`rue_profonde` : un bout par rang), `vendome.py` (`replier`), les deux fiches (`rivoli` v5, `vendome` v9), `shared/proto.ts` (`ZONES_PROTO` 9), `tools/map/releves.py`. Essai : `client/test/t692-raccord.test.mjs` (8 essais). Ordre de construction : `vendome`, `rivoli`, `vendome` ; deux tours de suite rendent les mêmes octets (vérifié).
+
+- **Aire de `rivoli`** : deux boîtes de plus. La rue de Castiglione, de la rue de Rivoli au début du sol de `vendome` (8 m avant la porte), à 0,2 m des deux rangs d'arcades ; puis un goulet tourné comme la porte, jusqu'à 0,9 m passé elle. L'aire de `vendome` commence 3 m avant (inchangée). La barrière qui fermait la rue à 6 m est ôtée, ses deux bouts restent sous les galeries.
+- **Les deux relevés ne s'accordent qu'à un mètre près** : à la porte, le rang ouest de `rivoli` est à 9,82 m du milieu, celui de `vendome` à 10,7 ; à l'est 12,25 contre 11,85. Le rang ouest de `rivoli` file donc un mètre passé la porte, devant celui de `vendome` ; un retour de pierre ferme chaque décrochement et un solide tient le marcheur de `vendome` hors du mètre caché. À l'est les deux aires ont le même bord à la porte (aucun ressaut, essai) ; à l'ouest l'aire de `rivoli` est plus étroite de 0,9 m, devant un mur dessiné.
+- **Porte** : `porte-vendome` dans `rivoli` (1,35 m passé la porte, du rang ouest au bord est), `porte` dans `vendome` (inchangée). Porte de `rohan` à 174 m, cachée par les bords de l'aire (règle `catalogue` verte).
+- **Vue porte fermée** : `loin-vendome-mur`, `-volumes`, `-colonne`, `-sol` (6 161 triangles, 4 appels), tirés du paquet de `vendome` par `vue_lointaine.poser` (yeux dans la rue de Castiglione et à son débouché, 12 points au moins ; colonne gardée entière ; textures au quart). `vendome` les cite dans `remplace`. `rivoli` cite aussi `vendome-loin` : sans cela les îlots du lointain fermaient la rue à y 272 et cachaient la colonne (vu sur capture, puis corrigé).
+- **`repli` de `vendome`** : `repli-rue`, `-ajoure`, `-volumes`, `-sol`, `-arbres` (548 triangles et 10 arbres en image), tirés du paquet de `rivoli` (bas de la rue de Castiglione, rue de Rivoli, lisière du jardin). `ecran` retiré (aucun dans une chaîne), `sansPlace` 0 gardé, `horsJeu` et l'exception `catalogue` retirés.
+- **Serveur** : `proto` 9 dans la fiche, `ZONES_PROTO` 9, `PROTO` 1. En ligne la place reste fermée tant que le serveur n'est pas redéployé à la main (non fait). `LANES` et `AI_CARS` non touchés.
+- **Édifices notables** : `vendome` entre dans le jeu, l'essai `notables` s'applique. Les quinze lignes « à faire » sous T658 et T659 (tâches closes, absentes de PLAN.md) passent à « fait », pièce `vendome.py Ordonnance` ou `fronton` : jugement du bâtisseur, à confirmer à la relecture. Deux rangs 2 sans rien de particulier passent au rang 3. `rivoli` : `--notables` relancé (l'aire a grandi de 48 m), aucune ligne neuve.
+- **`releves.py`** : la fiche de `lazare` n'a pas de `releve` ; l'outil plantait pour tous les lieux, il l'ignore maintenant.
+- **Relevé de `rivoli` retéléchargé** (absent du dossier de travail) : avant tout changement le paquet rebâti différait déjà de v4 (1 062 400 octets contre 1 053 064). Écart non regardé pièce par pièce.
+
+| Paquet | Octets | Téléchargés | Triangles au pire | Appels | Textures |
+|---|---|---|---|---|---|
+| `rivoli` v5 | 1 243 336 (59 %) | 918 299 | 48 868 (81 %) | 38 sur 40 (95 %) | 22,6 Mio (94 %) |
+| `vendome` v9 | 1 203 724 (57 %) | 896 942 | 41 429 (69 %) | 20 sur 40 | 20,4 Mio (85 %) |
+
+Vues mesurées (`lieu.mjs --vue`, rendu logiciel) : `rivoli` seul, de la rue de Rivoli à la porte, 43 à 63 appels et 71 278 à 97 222 triangles ; les deux lieux, montée et regard en arrière, 47 à 58 appels et 97 416 à 123 133 triangles.
+
+**Essai `t692-raccord`** : catalogue ; bords des deux aires à la porte et rue sans trou tous les 25 cm (témoin : sans les deux boîtes neuves, la rue de Rivoli ne monte pas) ; barrières et images dans les deux paquets, accordées au catalogue ; à pied et en sprint de la place de la Concorde à la colonne et retour (aucun saut, moins de 2,5 s d'arrêt, deux lieux au plus, aucun retrait en vue) ; à chaque image la vraie place ou son image, jamais les deux ; en voiture à 6 et 8 m/s jusqu'au tour de la colonne et retour.
+
+**Limites**
+- **Les arcades de la rue de Castiglione ne sont pas ouvertes au marcheur** (celles de la rue de Rivoli le sont) : l'aire s'arrête au nu des piles. Exception `marche-mur-invisible` de `rivoli`, 26 cases. À ouvrir : B1004.
+- De y 224 à y 234 les deux rangs sont à plat (arcs peints) et la chaussée est un enrobé uni sans trottoir, d'un autre ton que la feuille de sol : une bande se voit (capture). Les 8 derniers mètres avant la porte sont l'image de `vendome` au quart de sa définition tant qu'il n'est pas chargé. À refaire en volume : B1005.
+- Captures : la colonne et la barrière se voient de la rue de Rivoli porte fermée ; les vues de près (y 215 et 236) ont pu être prises porte ouverte (la sonde charge le voisin à l'approche) : barrière fermée de près non prouvée. `repli` jamais vu sur capture. Aucune vue de biais ni de nuit.
+- L'essai ne vérifie pas la place du maillage `porte-vendome` (il était d'abord bâti dans le mauvais repère : vu sur capture seulement).
+- En voiture au-delà de 8 m/s le demi-tour au nord de la colonne échoue dans l'essai (12 m/s : arrêt en (454 ; 531)) ; pilote de l'essai trop simple ou obstacle, non cherché.
+- Bande bleue des frontons : non tentée. Aucun temps d'image, rien sur iPhone, aucune suite de rendu, vitest entier non lancé. `rohan` non rebâti (son code de construction n'est pas touché ; contrôle vert).
