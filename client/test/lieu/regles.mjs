@@ -147,7 +147,7 @@ function camera(k) {
     for (let h = 0; h < 8; h++) {
       const cx = Math.cos(h * Math.PI / 4), cy = Math.sin(h * Math.PI / 4);
       // T572 : contre un palais au milieu du lieu, le bras se raccourcit et rien ne glisse (`jeu/camera-mur.ts`)
-      const bras = cat.pietons ? foot.camDist : brasCamera(monde.statics, () => false, x, y, cx, cy, foot.camDist, foot.camHeight, out, TAGS_PALAIS), court = bras < foot.camDist || out[0] !== 0 || out[1] !== 0;
+      const bras = cat.pietons ? foot.camDist : brasCamera(monde.statics, () => false, x, y, cx, cy, foot.camDist, foot.camHeight, out, TAGS_PALAIS), court = !cat.pietons && (bras < foot.camDist || out[0] !== 0 || out[1] !== 0);
       let px = x - cx * bras, py = y - cy * bras;
       if (!court) (k.glisse ?? glisseMur)(z, px, py, cx, cy, out); px += out[0]; py += out[1]; poses++;
       if (!court && Math.hypot(px - x, py - y) < PRES_MIN - 1e-6) pres.push(pt(x, y, `cap ${h * 45}, caméra à ${arrondi(Math.hypot(px - x, py - y))} m`));

@@ -13,6 +13,7 @@ from repere import Repere, oreilles
 FACADE, PARVIS, BERGE = ((-591.1, -92.7), (-516.8, -282.7)), (86.0, 139.4, 0.0, 12.6), -182.0
 # bosquets : le bloc de feuilles reste bas, les houppiers ronds en sortent ; tons rapprochés de ceux des arbres du lointain
 BOSQUET, TON, TON_PLATANE = (3.7, 7.0, 0.0, 2.6, True, 10.0), (0.72, 0.78, 0.8), (0.72, 0.78, 0.85)
+RECUL = 7.5
 BAS, VITRAGE, MENEAU, FOND = 0.85, (52, 62, 72), (196, 190, 174), (202, 191, 168)
 
 
@@ -20,21 +21,24 @@ def repere(cible, poser=None): (ax, ay), (bx, by) = FACADE; return Repere(cible,
 
 
 def boite():
+    # au sud, l'aire passe le muret de `RECUL` m, pleins (`parapet`) : la caméra, qui recule au-delà, reste dedans, et l'aile ne s'efface pas à côté du joueur
     """Le parvis en boîte de l'aire : [x0, y0, x1, y1, angle en degrés], tournée autour de son centre."""
-    s0, s1, d0, d1 = PARVIS; R = repere(None); x, y = R.p((s0 + s1) / 2, (d0 + d1) / 2); hw, hh = (s1 - s0) / 2, (d1 - d0) / 2
+    s0, s1, d0, d1 = PARVIS; s1 += RECUL; R = repere(None); x, y = R.p((s0 + s1) / 2, (d0 + d1) / 2); hw, hh = (s1 - s0) / 2, (d1 - d0) / 2
     return [round(x - hw, 2), round(y - hh, 2), round(x + hw, 2), round(y + hh, 2), round(math.degrees(R.rot), 3)]
 
 
 def sol(L, M):
     """Le sol du parvis au sud de la berge du jeu : la feuille s'arrête là, on y relit en miroir celui qui la précède (pas de couture)."""
-    R = repere(None); s1, d1 = PARVIS[1] + 0.6, PARVIS[3] + 0.6; bord = lambda d: (R.y + d * R.c - BERGE) / -R.s
-    P = [R.p(s, d) for s, d in ((bord(0.0), 0.0), (s1, 0.0), (s1, d1), (bord(d1), d1))]
+    # plus large que le parvis : dos au mur ou au muret, la caméra en sort et voit le sol autour (T423) ; le reste est sous le palais et sous la culée
+    R = repere(None); s1, d0, d1 = PARVIS[1] + RECUL + 7.0, -7.0, PARVIS[3] + 7.0; bord = lambda d: (R.y + d * R.c - BERGE) / -R.s
+    P = [R.p(s, d) for s, d in ((bord(d0), d0), (s1, d0), (s1, d1), (bord(d1), d1))]
     M.face([(x, y, 0.0) for x, y in P], (0, 0, 1), uv=[L.Fe.uv(x, 2 * BERGE - y) for x, y in P])
 
 
 def parapet(L):
     """Muret de pierre à dés qui ferme le parvis, côté culée et au bout du massif sud. Il ne dépasse pas la taille."""
-    s1, d = PARVIS[1], PARVIS[3] + 0.18; R = repere(L.T)
+    s1, d = PARVIS[1], PARVIS[3] + 0.18; R = repere(L.T, L.solide)
+    R.solide(s1 + RECUL / 2, (1.0 + d) / 2, RECUL / 2, (d - 1.0) / 2, 'zone-borne', BAS)
     def mur(R, a, b, faces):
         R.bloc(a, -0.12, b, 0.12, 0, BAS - 0.14, PIERRE, faces); R.bloc(a, -0.19, b, 0.19, BAS - 0.14, BAS, CLAIRE, 'h' + faces)
         n = max(1, round((b - a) / 6.5))
