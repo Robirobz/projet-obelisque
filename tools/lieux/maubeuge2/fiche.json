@@ -425,7 +425,8 @@
           342.7
         ]
       ],
-      "fronts_par_immeuble": true
+      "fronts_par_immeuble": true,
+      "angles_arrondis": true
     }
   },
   "catalogue": {

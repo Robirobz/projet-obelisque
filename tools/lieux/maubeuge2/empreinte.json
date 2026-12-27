@@ -422,8 +422,9 @@
      342.7
     ]
    ],
-   "fronts_par_immeuble": true
+   "fronts_par_immeuble": true,
+   "angles_arrondis": true
   }
  },
- "sha256": "47e521db6dee2193c371539b4ca4f859ece25c26bc465af1c2b1e733a246096c"
+ "sha256": "63dce5568a704c385a58e47221b0290fc10826ed3c80f421366c337189042c4d"
 }

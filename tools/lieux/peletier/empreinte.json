@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 2,
+  "version": 3,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -184,6 +184,11 @@
      20.3,
      67.1,
      8
+    ],
+    [
+     -93.0,
+     257.0,
+     6
     ]
    ],
    "profil": {
@@ -216,8 +221,656 @@
      ],
      "demi": 4.2
     }
-   ]
+   ],
+   "boutiques": {
+    "salamandre": {
+     "metier": "banque",
+     "rang": "E",
+     "c": [
+      22,
+      50,
+      108
+     ],
+     "nom": "La Salamandre Assurances",
+     "lettres": [
+      246,
+      246,
+      240
+     ],
+     "graisse": 0.2
+    },
+    "dentelure": {
+     "metier": "image",
+     "rang": "T",
+     "c": [
+      24,
+      58,
+      46
+     ],
+     "nom": "La Dentelure",
+     "lettres": [
+      222,
+      186,
+      110
+     ],
+     "genre": "plume"
+    },
+    "gazette": {
+     "metier": "cafe",
+     "rang": "P",
+     "c": [
+      26,
+      48,
+      38
+     ],
+     "nom": "La Bonne Gazette",
+     "lettres": [
+      244,
+      236,
+      212
+     ],
+     "genre": "main"
+    },
+    "frisquet": {
+     "metier": "coiffure",
+     "rang": "T",
+     "c": [
+      30,
+      30,
+      34
+     ],
+     "nom": "Basile Frisquet",
+     "lettres": [
+      244,
+      244,
+      240
+     ],
+     "genre": "plume"
+    },
+    "verdurine": {
+     "metier": "pain",
+     "rang": "T",
+     "c": [
+      64,
+      116,
+      58
+     ],
+     "nom": "Verdurine",
+     "fond": [
+      240,
+      238,
+      226
+     ],
+     "lettres": [
+      52,
+      104,
+      48
+     ],
+     "genre": "main",
+     "rang0": 1
+    },
+    "mutuelle": {
+     "metier": "banque",
+     "rang": "T",
+     "c": [
+      0,
+      96,
+      112
+     ],
+     "nom": "MUTUELLE",
+     "fond": [
+      244,
+      244,
+      240
+     ],
+     "lettres": [
+      0,
+      96,
+      112
+     ],
+     "rang0": 1
+    },
+    "tourteau": {
+     "metier": "tables",
+     "rang": "E",
+     "c": [
+      232,
+      230,
+      222
+     ],
+     "nom": "Le Tourteau Rieur",
+     "fond": [
+      244,
+      242,
+      236
+     ],
+     "lettres": [
+      204,
+      56,
+      40
+     ],
+     "genre": "main",
+     "cadre": [
+      60,
+      62,
+      66
+     ]
+    },
+    "encheres": {
+     "metier": "meubles",
+     "rang": "E",
+     "c": [
+      70,
+      24,
+      30
+     ],
+     "nom": "ENCHÈRES MARTEAU-PLUME",
+     "lettres": [
+      226,
+      190,
+      112
+     ],
+     "part": 0.6
+    },
+    "framboisine": {
+     "metier": "tables",
+     "rang": "T",
+     "c": [
+      134,
+      30,
+      64
+     ],
+     "nom": "Framboisine",
+     "lettres": [
+      250,
+      236,
+      226
+     ],
+     "genre": "plume",
+     "rang0": 1
+    },
+    "decoudre": {
+     "metier": "homme",
+     "rang": "T",
+     "c": [
+      28,
+      50,
+      104
+     ],
+     "nom": "LE DÉ À COUDRE BLEU",
+     "lettres": [
+      240,
+      238,
+      228
+     ]
+    },
+    "estampille": {
+     "metier": "rotisserie",
+     "rang": "E",
+     "c": [
+      150,
+      40,
+      34
+     ],
+     "nom": "FERME ESTAMPILLE",
+     "fond": [
+      240,
+      230,
+      206
+     ],
+     "lettres": [
+      150,
+      40,
+      34
+     ]
+    },
+    "perluche": {
+     "metier": "pain",
+     "rang": "T",
+     "c": [
+      34,
+      34,
+      38
+     ],
+     "nom": "Maison Perluche",
+     "lettres": [
+      222,
+      186,
+      110
+     ],
+     "genre": "plume"
+    },
+    "radeau": {
+     "metier": "grill",
+     "rang": "T",
+     "c": [
+      18,
+      18,
+      20
+     ],
+     "nom": "LE RADEAU À MAKIS",
+     "fond": [
+      22,
+      22,
+      24
+     ],
+     "lettres": [
+      250,
+      238,
+      226
+     ],
+     "graisse": 0.2,
+     "part": 0.74
+    },
+    "cordonnier": {
+     "metier": "bottines",
+     "rang": "T",
+     "c": [
+      112,
+      78,
+      36
+     ],
+     "nom": "CORDONNIER",
+     "fond": [
+      244,
+      204,
+      44
+     ],
+     "lettres": [
+      30,
+      30,
+      32
+     ],
+     "graisse": 0.22
+    },
+    "mezze": {
+     "metier": "grill",
+     "rang": "T",
+     "c": [
+      26,
+      92,
+      110
+     ],
+     "nom": "Le Mezzé Baladeur",
+     "lettres": [
+      246,
+      244,
+      236
+     ],
+     "genre": "main",
+     "rang0": 1
+    },
+    "nonna": {
+     "metier": "tables",
+     "rang": "T",
+     "c": [
+      40,
+      92,
+      52
+     ],
+     "nom": "Four de Nonna Zita",
+     "fond": [
+      238,
+      230,
+      208
+     ],
+     "lettres": [
+      172,
+      40,
+      30
+     ],
+     "genre": "plume",
+     "rang0": 2
+    },
+    "cadran": {
+     "metier": "cafe",
+     "rang": "T",
+     "c": [
+      206,
+      164,
+      56
+     ],
+     "nom": "La Pause Cadran",
+     "fond": [
+      250,
+      240,
+      210
+     ],
+     "lettres": [
+      60,
+      44,
+      30
+     ],
+     "genre": "main",
+     "rang0": 1
+    },
+    "teinte": {
+     "metier": "beaute",
+     "rang": "T",
+     "c": [
+      196,
+      56,
+      118
+     ],
+     "nom": "Teinte Toujours",
+     "lettres": [
+      250,
+      246,
+      240
+     ],
+     "genre": "main"
+    },
+    "papaye": {
+     "metier": "grill",
+     "rang": "T",
+     "c": [
+      236,
+      136,
+      40
+     ],
+     "nom": "La Papaye Songeuse",
+     "lettres": [
+      64,
+      32,
+      20
+     ],
+     "genre": "main",
+     "rang0": 2
+    },
+    "tarif": {
+     "metier": "bazar",
+     "rang": "P",
+     "c": [
+      200,
+      30,
+      40
+     ],
+     "nom": "TARIF PIROUETTE",
+     "fond": [
+      250,
+      214,
+      40
+     ],
+     "lettres": [
+      200,
+      30,
+      40
+     ],
+     "graisse": 0.24
+    },
+    "calque": {
+     "metier": "image",
+     "rang": "T",
+     "c": [
+      236,
+      118,
+      30
+     ],
+     "nom": "Le Calque Pressé",
+     "lettres": [
+      250,
+      248,
+      240
+     ],
+     "graisse": 0.22,
+     "rang0": 1
+    },
+    "cases": {
+     "metier": "culture",
+     "rang": "T",
+     "c": [
+      198,
+      40,
+      40
+     ],
+     "nom": "CASES EN CASCADE",
+     "fond": [
+      250,
+      222,
+      54
+     ],
+     "lettres": [
+      30,
+      30,
+      34
+     ],
+     "graisse": 0.22
+    },
+    "croque": {
+     "metier": "pain",
+     "rang": "T",
+     "c": [
+      228,
+      120,
+      50
+     ],
+     "nom": "La Croque Rieuse",
+     "lettres": [
+      255,
+      246,
+      222
+     ],
+     "genre": "main",
+     "rang0": 2
+    },
+    "besicles": {
+     "metier": "optique",
+     "rang": "E",
+     "c": [
+      20,
+      50,
+      120
+     ],
+     "nom": "Les Besicles d'Oscar",
+     "fond": [
+      244,
+      244,
+      240
+     ],
+     "lettres": [
+      20,
+      50,
+      120
+     ],
+     "drapeau": "dr-besicles"
+    }
+   },
+   "commerces": [
+    [
+     1,
+     -1.6,
+     5.6,
+     "salamandre"
+    ],
+    [
+     1,
+     6.2,
+     11.8,
+     "dentelure"
+    ],
+    [
+     1,
+     17.0,
+     25.6,
+     "gazette"
+    ],
+    [
+     1,
+     27.4,
+     33.4,
+     "frisquet"
+    ],
+    [
+     [
+      13.2,
+      63.5
+     ],
+     7.0,
+     "banque"
+    ],
+    [
+     [
+      16.9,
+      71.7
+     ],
+     7.0,
+     "verdurine"
+    ],
+    [
+     [
+      -17.2,
+      21.9
+     ],
+     7.0,
+     "mutuelle"
+    ],
+    [
+     -1,
+     123.5,
+     130.0,
+     "tourteau"
+    ],
+    [
+     -1,
+     130.6,
+     138.6,
+     "encheres"
+    ],
+    [
+     -1,
+     149.0,
+     156.4,
+     "framboisine"
+    ],
+    [
+     -1,
+     157.2,
+     164.6,
+     "ferme2"
+    ],
+    [
+     1,
+     205.4,
+     211.0,
+     "decoudre"
+    ],
+    [
+     [
+      -24.1,
+      203.0
+     ],
+     6.5,
+     "estampille"
+    ],
+    [
+     [
+      -22.8,
+      208.6
+     ],
+     4.1,
+     "perluche"
+    ],
+    [
+     [
+      -26.8,
+      211.6
+     ],
+     5.2,
+     "radeau"
+    ],
+    [
+     [
+      -30.4,
+      214.4
+     ],
+     3.4,
+     "cordonnier"
+    ],
+    [
+     [
+      -15.4,
+      221.0
+     ],
+     4.6,
+     "mezze"
+    ],
+    [
+     [
+      -19.2,
+      224.3
+     ],
+     4.6,
+     "nonna"
+    ],
+    [
+     [
+      -23.2,
+      227.7
+     ],
+     5.2,
+     "cadran"
+    ],
+    [
+     [
+      -25.2,
+      236.9
+     ],
+     6.0,
+     "teinte"
+    ],
+    [
+     [
+      -29.5,
+      251.0
+     ],
+     6.4,
+     "papaye"
+    ],
+    [
+     [
+      -49.2,
+      247.6
+     ],
+     10.0,
+     "tarif"
+    ],
+    [
+     [
+      -81.2,
+      272.1
+     ],
+     7.2,
+     "calque"
+    ],
+    [
+     [
+      -87.2,
+      276.8
+     ],
+     6.4,
+     "cases"
+    ],
+    [
+     [
+      -89.6,
+      259.9
+     ],
+     6.0,
+     "croque"
+    ],
+    [
+     [
+      -95.4,
+      264.3
+     ],
+     7.0,
+     "besicles"
+    ]
+   ],
+   "voisines_distinctes": true,
+   "fronts_par_immeuble": true,
+   "terrasses": 0
   }
  },
- "sha256": "51d96ddc919f32618edeb81f217b54f417644bc1d44c273e242c1a9a16511149"
+ "sha256": "79f1384d89906f1396a10794f5648d64c347380c4168b6fc4e05a3539ccc5e12"
 }
