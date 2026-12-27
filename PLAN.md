@@ -39,7 +39,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T653 | `maubeuge1`: first pack, `horsJeu` (`docs/lieux/maubeuge1.md`); left: facades, link | review | builder | T627 |
 | T654 | `maubeuge2` v1 hors jeu ; reste façades, raccord | review | builder | T627 |
 | T655 | `maubeuge3` : 1er paquet, hors jeu | review | builder | T627 |
-| T656 | `maubeuge4`: same steps | doing | builder | T627 |
+| T656 | `maubeuge4` : fiche et paquet v1, hors jeu (`horsJeu`), `lieu.mjs --neuf` sans ATTENTION. Reste : raccord avec `maubeuge3`, détail (B956). Ni iPhone ni rendu (`docs/lieux/maubeuge4.md`) | review | builder | T627 |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
 | B886 | Rivoli railings: bars dashed from 6 m (alpha) | todo | | T580 |
@@ -307,3 +307,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B921 | (T631) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 9 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
 | B962 | Maubeuge shop names still unsearched in `commerces.md`: search and replace before those packs | review | builder | 112 common names changed, 30 searched (✓). 107 still unmarked (search budget): search before drawing. `fayette` fiche still says the old name of one (Le Cintre Malin in `commerces.md`). INPI and company registry not reachable. | B948 |
+| B956 | (T656) `maubeuge4`: detail (Gare du Nord arches, letters, gate, glass roof; Lariboisière; shop fronts; Magenta-side markings), widths against the survey, then the joining to `maubeuge3` | todo |
+| B962 | Maubeuge shop names still unsearched (unmarked in `commerces.md`, mostly sud and `peletier`): search and replace before those packs | todo | | B948 |
