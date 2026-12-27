@@ -97,7 +97,7 @@ Relevé T552, 26 décembre 2026, **mis à jour et posé par T570 le 27** ; règl
 | s 389–398 | 9 | restaurant | Ïnouï | Trattoria Bellacqua | store rouge `#714140` | tables | T | photo 02/25 |
 | s 403–413 | 10 | banque | BNP Paribas | Banque | bandeau vert noir `#32373a`, panneaux blancs | guichets | T | photo 02/25, OSM 10/26 |
 | **Nord (x 14,2)** | | | | | | | | |
-| s 46–53 et l'angle | 8 | brasserie | Triadou Haussmann | Le Grand Triolet | l'angle du boulevard et de la rue de l'Arcade : stores lie-de-vin, lettres dorées ; le reste de sa façade est hors de vue | tables | E | photo 02/25, OSM 07/26 |
+| l'angle, s 46–50 | 5 | brasserie | Triadou Haussmann | Le Grand Triolet | l'angle du boulevard et de la rue de l'Arcade : stores lie-de-vin, lettres dorées ; le reste de sa façade est hors de vue | tables | E | photo 02/25, OSM 07/26 |
 | s 52–60 | 8 | vins | Nicolas | Nicodème | boiserie lie-de-vin `#260b0f` à l'ombre, écriture jaune | bouteilles, affiches | P | photo 02/25, OSM 09/26 |
 | s 61–71 | 10 | chaussures | Clarks | Clarkelin | noir, écriture blanche | souliers | T | photo 02/25, OSM 08/25 |
 | s 71–80, 88–92 | 13 | opticien | Afflelou | Affleury | pierre beige, capitales blanches penchées, serrées | lunettes | E | photo 02/25, OSM 08/26 |

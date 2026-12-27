@@ -7405,9 +7405,11 @@ Paquet `tuileries` v21 ; décision, sources, mesures et limites : `docs/lieux/tu
 Ce qui est posé, les mesures et les limites : `docs/lieux/haussmann.md` et `docs/lieux/augustin.md`, sections T570. Ici, ce qui a coûté.
 
 - **Première construction d'`augustin` : 72 240 triangles, 25,8 Mio, 2 349 316 octets.** Un front à commerces passait en relief 2 (T557) : 156 m de vitrines en volume pour cinq commerces. À plat hors des commerces, barrières à une face, relief ôté au fond des rues : 63 355. Contours des silhouettes simplifiés à 3 pixels et triangles jamais vus : 59 208.
-- **`caches.c`** : tampon de profondeur en C, 400 x 400 pixels, quatre vues de 90 degrés par œil, faces avant seules comme dans le jeu. 18 716 yeux, 51 295 triangles, 94 s sur quatre cœurs. La clef d'un triangle est la somme de contrôle de ses neuf coordonnées au 1/128 m.
+- **`caches.c`** : tampon de profondeur en C, 400 x 400 pixels, quatre vues de 90 degrés par œil, faces avant seules comme dans le jeu. 18 716 yeux, 51 130 triangles, environ trois minutes avec la construction. La clef d'un triangle est la somme de contrôle de ses neuf coordonnées au 1/128 m.
 - **Paquet au-dessus du plafond : le lieu ne s'ouvre pas du tout** (`octetsMax`), et `lieu.mjs --vue` rend l'ancienne planche sans le dire dans sa sortie normale : effacer la planche avant.
 - **Les autres lieux ne bougent pas** : `havre`, `tronchet` et `madeleine` rebâtis avec les outils d'avant et d'après, mêmes voisins : mêmes octets. `havre` v10 et `tronchet` v14 du dépôt étaient déjà en retard d'un tour sur leurs voisins, avant cette tâche.
+- **`caches.py` a montré un vrai défaut** : il disait jamais vus les fonds peints des vitrines d'`augustin`. Ils l'étaient : le mur de fond des façades (T284) est à 55 cm, devant eux. Corrigé dans `croisee.py`, donc aussi dans `havre` v11.
+- **Fusion de T569** : `opera` v3, puis `havre` v11 et `tronchet` v15, rebâtis parce que leur vue du boulevard était périmée (`t389-raccord`, `t402-raccord`). La copie du bas de l'immeuble du nord, dans `opera`, emportait la feuille des commerces de l'ouest (25,4 Mio) : ces commerces y sont en plat.
 - **Essai de T553 étendu** aux deux lieux ; il a trouvé un nom étiré de 44 % (Aux Hirondelles, peint pour 12 m et posé sur 4,6) et un store qui passait devant un nom à l'angle du Grand Triolet.
 ## T569 : l'est du boulevard Haussmann, siège de banque, Maison et commerces (27 déc., builder-visual, branche `t569-opera`)
 

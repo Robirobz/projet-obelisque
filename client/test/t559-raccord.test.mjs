@@ -32,9 +32,10 @@ describe('T559 : le boulevard et l’Opéra', () => {
     for (const z of ZONES) if (z !== P && ['haussmann', 'havre', 'augustin', 'tronchet'].includes(z.nom)) expect(Math.hypot(z.x - P.x, z.y - P.y), z.nom).toBeGreaterThan(210);
   });
   it('rien de perdu du lieu d’avant (v12) : solides, arbres, mobilier, voitures garées, vélos, compte par compte', () => {
-    expect([paquet.sim.solides.length, paquet.inst[0].poses.length / 5, paquet.vie.mobilier.length, paquet.vie.garees.length, paquet.vie.velos.length]).toEqual([273, 78, 141, 44, 6]);
+    // T570 : deux terrasses inventées de moins (2 meubles, 2 solides)
+    expect([paquet.sim.solides.length, paquet.inst[0].poses.length / 5, paquet.vie.mobilier.length, paquet.vie.garees.length, paquet.vie.velos.length]).toEqual([271, 78, 139, 44, 6]);
     const compte = tag => paquet.sim.solides.filter(s => s.tag === tag).length;
-    expect(['arbre', 'borne', 'potelet', 'feu', 'reverbere', 'terrasse', 'corbeille', 'kiosque'].map(k => compte(`zone-${k}`))).toEqual([73, 79, 52, 14, 37, 2, 15, 1]);
+    expect(['arbre', 'borne', 'potelet', 'feu', 'reverbere', 'terrasse', 'corbeille', 'kiosque'].map(k => compte(`zone-${k}`))).toEqual([73, 79, 52, 14, 37, 0, 15, 1]);
   });
   it('un magasin n’est jamais coupé : ceux de l’ouest finissent avant la porte, ceux de l’est commencent après', () => {
     const s = p => triangles(lot(p, n => /-magasins$/.test(n) && !/^(loin|repli)-/.test(n))).map(t => abscisse(t)[1]);
@@ -71,8 +72,8 @@ describe('T559 : le boulevard et l’Opéra', () => {
     expect(en(e, 425, 1130)).not.toBe(2); expect(en(e, ...jeu(25, 60))).not.toBe(2);
   });
   it('de la place dans chacun pour la suite : les chiffres de la coupe', () => {
-    // [triangles, appels, Mio de texture, octets] à garder libres : à l'est, un peu de marge (T569 y a mis le siège de banque, la Maison et ses commerces) ; à l'ouest, ses commerces
-    for (const [z, b] of [[est, [6000, 4, 0.5, 300e3]], [ouest, [3000, 2, 1, 100e3]]]) {
+    // [triangles, appels, Mio de texture, octets] à garder libres : à l'est, un peu de marge (T569 y a mis le siège de banque, la Maison et ses commerces) ; à l'ouest, ce que ses commerces ont laissé (T570 : 5 288 triangles, 1 appel, 0,1 Mio, 155 ko)
+    for (const [z, b] of [[est, [6000, 4, 0.5, 300e3]], [ouest, [3000, 1, 0.05, 100e3]]]) {
       const p = z.paquet, tri = p.mailles.reduce((t, m) => t + (m.modele ? 0 : m.tri), 0), appels = p.mailles.filter(m => !m.modele).length;
       expect(tri + b[0], z.cat.nom).toBeLessThan(60000); expect(appels + b[1], z.cat.nom).toBeLessThanOrEqual(40); expect(p.gpu / 1048576 + b[2], z.cat.nom).toBeLessThanOrEqual(24); expect(p.octets + b[3], z.cat.nom).toBeLessThan(2097152);
     }

@@ -77,3 +77,7 @@ Paquet v10. 50 des 52 façades du relevé (`details-tronchet.md`) ; les deux aut
 - **Pièges** : sans retour en bois entre la pile et le mur, un filet noir en pointillé longe la devanture ; le fond d'une enseigne se tire depuis son dernier texel, plus loin on attrape la première lettre ; un front d'une rue de côté peut prendre les commerces de la rue (filtrer par côté de l'axe).
 - **Coût** (`lieu.mjs`, avant → après) : 47 759 → 50 837 triangles au pire, 37 → 39 appels sur 40 (le mobilier passe de trois blocs à deux), 1 541 168 → 1 776 560 octets, 20,0 → 23,6 Mio sur 24. Aucun programme de plus. **Les textures sont au plafond.**
 - **Limites** : la rue vue du boulevard ou de la Madeleine, quand le paquet n'est pas chargé, garde ses façades peintes ordinaires. Rue Vignon, les cinq commerces se voient par-dessus la haie. Temps d'image non mesuré, rien vu sur un vrai iPhone.
+
+## T570 (27 déc.)
+
+v15 : rien de neuf dans la rue ; le boulevard s'y voit avec ses vrais commerces. 1 766 800 octets, 49 745 triangles au pire, 39 appels, 23,6 Mio.

@@ -43,4 +43,18 @@ describe('T570 : commerces du boulevard vers l’ouest et de la place', () => {
   it('les panneaux plats faits pour les lieux voisins sont dans le paquet et ne coûtent aucun appel ici', () => {
     for (const [nom, P] of Object.entries(LIEUX)) { const m = P.mailles.find(q => q.nom === 'du-voisin-commerces'); expect(m?.modele, nom).toBeTruthy(); expect(P.inst.some(i => i.modele === m.nom), nom).toBe(false); }
   });
+  it('le mur sombre qui ferme les façades (T284) passe derrière l’intérieur des vitrines, jamais devant son fond peint', () => {
+    // la glace de devant couvre toute la largeur de son image, celle du reflet, 75 cm derrière, la moitié
+    const cote = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]), croise = (a, b, c, d) => cote(a, b, c) * cote(a, b, d) < 0 && cote(c, d, a) * cote(c, d, b) < 0;
+    const triangles = m => Array.from({ length: m.idx.length / 3 }, (_, i) => [0, 1, 2].map(j => { const v = m.idx[3 * i + j], p = m.att.position.a; return [p[3 * v], -p[3 * v + 2], p[3 * v + 1]]; }));
+    for (const [nom, P] of Object.entries(LIEUX)) {
+      const murs = P.mailles.filter(m => m.nom === `${nom}-sol`).flatMap(triangles).filter(T => Math.max(...T.map(q => q[2])) > 3).map(T => T.filter(q => q[2] < 0.1)).filter(T => T.length === 2); expect(murs.length, nom).toBeGreaterThan(20);
+      const glaces = P.mailles.filter(m => m.nom === `${nom}-boutiques-verre` || m.nom === `${nom}-verre`).flatMap(m => triangles(m).filter((_, i) => { const u = [0, 1, 2].map(j => m.att.uv.a[2 * m.idx[3 * i + j]]); return Math.max(...u) - Math.min(...u) > 0.9; })).filter(T => Math.max(...T.map(q => q[2])) < 3.3 && Math.min(...T.map(q => q[2])) < 1); expect(glaces.length, nom).toBeGreaterThan(40);
+      const devant = glaces.filter(([a, b, c]) => {
+        const n = [(b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]), (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2])], l = Math.hypot(...n), m = [0, 1].map(k => (a[k] + b[k] + c[k]) / 3), o = [0, 1].map(k => m[k] - n[k] / l * 0.85);
+        return murs.some(([u, v]) => croise(m, o, u, v));
+      });
+      expect(devant.length, nom).toBe(0);
+    }
+  });
 });

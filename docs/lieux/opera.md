@@ -19,6 +19,8 @@ Relevé, vrais noms et sources : `details-haussmann.md`, section 8.
 
 À la caméra du jeu, huit vues avant puis après : 31 à 78 appels devenus 34 à 79, 67 000 à 145 000 triangles devenus 73 000 à 149 000 ; 128 programmes dans les huit vues d'après.
 
+**v3 (T570)** : même lieu ; vue de l'ouest avec ses vrais commerces, en plat. 1 658 776 octets, 39 087 triangles au pire, 25 appels, 23,4 Mio.
+
 **Vérifié** : deux constructions identiques à l'octet ; `t569-siege.test.mjs` (sept essais, qui échouent avec le paquet v1) ; aucun programme de shader nouveau.
 **À refaire à la fusion** : `haussmann`, dont la vue d'ici et la feuille de sol (ombres du siège et de la marquise) sont périmées, puis `augustin`. D'ici là, deux essais de `t559-raccord` échouent.
 **Limites** : platanes devant la façade : de la chaussée, le fronton ne se voit qu'entre deux arbres ; les figures du fronton sont peintes, pas sculptées ; l'intérieur de la banque est un fond peint ; pas vérifié sur un iPhone, temps d'image non mesuré.

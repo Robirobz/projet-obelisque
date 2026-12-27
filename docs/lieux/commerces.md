@@ -89,11 +89,11 @@ Compté avec les pièces de l'essai (P 380 triangles, E 135, T 12), une enseigne
 |---|---|---|---|---|---|---|
 | `royale` (fait) | 8 / 11 / 15 | voir `royale.md` | 1024 | 2.7 | 313 ko | 23 724, 10, 1.5, 481 924 (T566) |
 | `madeleine` (fait) | 5 / 12 / 13 | voir `madeleine.md` | 1024 | 2.6 | 335 ko | 3 967, 1, 2.6, 108 628 (T566, boulevard et dôme compris) |
-| `tronchet` (fait) | 6 / 22 / 24 | voir `tronchet.md` | 624 | 3.3 | 139 ko | 9 163, 1, 0.4, 320 592 |
-| `haussmann` (fait) | 3 / 8 / 10 | voir `haussmann.md` | @H@
+| `tronchet` (fait) | 6 / 22 / 24 | voir `tronchet.md` | 624 | 3.3 | 139 ko | 10 255, 1, 0.4, 330 352 (v15) |
+| `haussmann` (fait) | 3 / 8 / 10 | voir `haussmann.md` | 384 | — | — | 5 289, 1, 0,1, 155 184 |
 | `opera` (fait) | 2 / 3 / 1 | voir `opera.md` | — | — | — | 20 078, 15, 0.9, 431 108 (T569, siège de banque et Maison compris) |
-| `havre` (fait) | 5 / 11 / 13 | voir `havre.md` | 416 | 2,3 | 107 ko | 279, 4, 4,1, 307 428 |
-| `augustin` (fait) | 5 / 14 / 14 | voir `augustin.md` | @A@
+| `havre` (fait) | 5 / 11 / 13 | voir `havre.md` | 416 | 2,3 | 107 ko | 1 192, 5, 4,1, 312 680 (v11) |
+| `augustin` (fait) | 5 / 14 / 14 | voir `augustin.md` | 496 | — | — | 523, 4, 1,0, 25 732 (T570) |
 
 Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le boulevard, où tout entre dans les maillages de T530. **Aucun programme nouveau.**
 

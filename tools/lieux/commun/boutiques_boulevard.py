@@ -175,6 +175,9 @@ BO.BOUTIQUES.update({
     'pharmacie-s': B('beaute', 'E', (150, 142, 158), 'pharmacie-s', dr='dr-croix', cadre=(206, 200, 210)), 'anselme': B('cavistes', 'P', (44, 34, 30), 'anselme', store=(30, 29, 33), cadre=(150, 104, 62), bas=0.4)})
 
 
+def rayon(w): return min(1.72, w / 2 - 0.55)                                        # d'une arcade de Pop Martin, pour des travées de `w`
+
+
 class Devanture(BO.Devanture):
     def entree(self, a, b, pierre):
         """Entre deux commerces : la pierre, et la porte de l'immeuble quand elle tient."""
@@ -200,7 +203,7 @@ class Devanture(BO.Devanture):
 
     def r_popmartin(self, s0, s1, H, pierre):
         """Ancien hall de banque : des arcades de deux étages à glaces noires, une traverse à mi-hauteur qui porte le nom, une porte au milieu, une grosse figurine par baie."""
-        b = BO.BOUTIQUES['popmartin']; fond, sol, mur, P = BO.garnir(b); n = max(3, round((s1 - s0) / 5.2)); w = (s1 - s0) / n; r = min(1.72, w / 2 - 0.55); zs, zh, zt, zn, noir = 0.42, 3.0, 3.62, 4.7, b['cadre']; k0 = 0; av = 0.07; l = min(self.R.prop('popmartin') * 0.52, 2 * r - 0.12); bord = s0
+        b = BO.BOUTIQUES['popmartin']; fond, sol, mur, P = BO.garnir(b); n = max(3, round((s1 - s0) / 5.2)); w = (s1 - s0) / n; r = rayon(w); zs, zh, zt, zn, noir = 0.42, 3.0, 3.62, 4.7, b['cadre']; k0 = 0; av = 0.07; l = self.R.rapport('popmartin', s0, s1) * (zt - zh); bord = s0
         for k in range(n):
             m = s0 + w * (k + 0.5); a, c = m - r, m + r; pierre(bord, a, 0.0, H); bord = c; milieu = k == n // 2
             if milieu: self.porte(m - 0.65, m + 0.65, zh, noir, fond, sol, mur)
@@ -235,7 +238,10 @@ FACADES = {k[2:]: v for k, v in vars(Devanture).items() if k.startswith('r_')}
 class Boutiques(BO.Boutiques):
     def __init__(self, V, O, liste, *a): SI.SOBRES.update({n: max(3.0, SI.SOBRES.get(n, 0)) for n in PV.PIECES}); PV.pieces.cache_clear(); super().__init__(V, O, liste, *a); self.loin = ReliefRenvoi(O, (1, 1, 1), RENVOI, 0.4)
 
-    def rapport(self, cle, a, b): return super().rapport(cle, a, a + 4.6 if cle == 'hirondelles' else b)      # son nom n'est que sur l'arc
+    def rapport(self, cle, a, b):
+        """Les Hirondelles : le nom n'est que sur l'arc ; Pop Martin : sur chaque traverse, entre deux piles."""
+        if cle == 'popmartin': return min(self.prop(cle), (2 * rayon((b - a) / max(3, round((b - a) / 5.2))) - 0.12) / 0.62)
+        return super().rapport(cle, a, a + 4.6 if cle == 'hirondelles' else b)
 
     def poser(self, g, vides, pierre):
         """`vides` None : le front est resté à plat (`style.rdc_plat`), ouvert de `H_VIT` à ses commerces ; ce qui reste de court entre eux est de pierre, avec une porte."""

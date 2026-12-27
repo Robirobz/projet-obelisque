@@ -67,8 +67,8 @@ def construire(nom, fiche):
             d = (Maille(m.attrs, m.fixes), Maille(m.attrs, m.fixes)); xm, ym = p['murs']
             for lot, y in zip(trancher(m, 'x', xm), (ym, Y)):
                 for a, b in zip(d, trancher(lot, 'y', y)): joindre(a, b)
-                # l'immeuble du nord, tout au parent, est aussi dans l'enfant là où l'on passe à son pied : mêmes faces, mêmes teintes, rien ne se voit quand les deux sont là
-                if y > Y: joindre(d[1], trancher(trancher(lot, 'y', Y - RECOUVRE)[1], 'y', y)[0])
+                # l'immeuble du nord, tout au parent, est aussi dans l'enfant là où l'on passe à son pied : mêmes faces, mêmes teintes, rien ne se voit quand les deux sont là ; ses commerces y ont leur relief, et du plat pour leurs images, qui voudraient leur feuille (T570)
+                if y > Y and not e['nom'].endswith(('-boutiques-ombre', '-boutiques-verre')): joindre(d[1], trancher(trancher(lot, 'y', Y - RECOUVRE)[1], 'y', y)[0])
         for k in (0, 1):
             if d[k].tri(): parts[k].append(dict(e, m=d[k]))
     moi, lui = parts[ici], parts[1 - ici]; pre = 'loin-' + p['enfant'] if ici == 0 else 'repli'

@@ -7,7 +7,7 @@ const lire = f => fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8'
 /** Commerces sans enseigne : fermés, à louer, ou derrière une façade de pierre. */
 const MUETS = ['ferme1', 'ferme2', 'gris', 'louer'];
 /** Lieu : [commerces, dont ceux à enseigne]. */
-const LIEUX = { tronchet: [50, 46], havre: [26, 26], haussmann: [25, 25], augustin: [37, 37] };
+const LIEUX = { tronchet: [50, 46], havre: [26, 26], haussmann: [25, 25], augustin: [36, 36] };
 /** Un mur à commerces hors de `rangees.json`, repère du lieu [x0, y0, x1, y1] : le pied des maisons du grand magasin de l'est du boulevard. */
 const AUSSI = { haussmann: [[-15.2, 207.3, -15.4, 296]] };
 const FICHES = Object.fromEntries(Object.keys(LIEUX).map(nom => [nom, JSON.parse(lire(`tools/lieux/${nom}/fiche.json`)).paquet.style]));

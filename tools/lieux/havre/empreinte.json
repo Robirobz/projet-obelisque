@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 10,
+  "version": 11,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -1236,5 +1236,5 @@
    ]
   }
  },
- "sha256": "7fac1e19d1252f046d490a5fcc271372bd4013879376a332d8cba910d889450a"
+ "sha256": "db36402385937f5811f51a3408b6af59953fce1c4a5c05f59cd4d9f2b8281ab1"
 }
