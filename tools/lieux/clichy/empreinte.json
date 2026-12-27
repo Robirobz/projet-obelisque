@@ -310,9 +310,9 @@
      4.3,
      "veranda",
      [
+      "cy-vauplaine-s",
       "cy-vauplaine",
-      "cy-vauplaine",
-      "cy-vauplaine"
+      "cy-vauplaine-s"
      ]
     ],
     [
@@ -528,5 +528,5 @@
    ]
   }
  },
- "sha256": "3319e3eef5d4b72ccbf37cbb1eae83b78d5c88b0659f84a52cd74de54b7ac859"
+ "sha256": "6b61ff5321df81375c5935a9dc8628cc24932bd41f38e9d62e51ac124195650c"
 }

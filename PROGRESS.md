@@ -7598,3 +7598,6 @@ Paquet `clichy-v4`. Détail : `docs/lieux/clichy.md` (T624), `docs/lieux/control
 - Mesuré (`node test/lieu.mjs clichy`) : 39 642 triangles au pire, 30 appels, 1 384 368 octets (1 033 695 téléchargés), 18,1 Mio. Avec les 30 commerces du bas : 42 852. L'étape « sous 36 000 avant d'ajouter » n'a pas été mesurée à part.
 - Pan beige de la vue 4 : `clichy-volumes`, noyau sans façade de l'immeuble de fermeture de l'est (façades limitées à 45 m de l'aire) ; non corrigé.
 - Non fait : cinéma, brique, angle arrondi, recherche des noms, `t553-commerces`, arbres et vie. Aucune suite de rendu ; vitest entier non lancé.
+
+## T661 : place de Clichy, murs nus, brasserie, immeuble blanc, cinéma, commerces (27 déc. 2026)
+Détail : `docs/lieux/clichy.md`, « T661 ». Paquet `clichy-v5` : 44 525 triangles au pire, 30 appels, 1 454 660 octets, textures 18,1 Mio (`node test/lieu.mjs clichy`). Fiche : `portee` 100, neuf `pans`. Constructeur (`tools/lieux/commun/clichy.py`) : `_arrondi`, `ecrire`, `COULOIR`, cinéma, bandeau de la brasserie, `BAS_POSES` 100. Essais rejoués : `t553-commerces`, `t619-`, `t621-`, `t624-clichy`, `lieux`, `notables`. Aucune suite de rendu ; vitest entier non lancé ; aucun essai nouveau. Reste : métro (aucune photo qui montre la fonte), arbres, bancs, feux, 19 commerces, immeubles modernes.

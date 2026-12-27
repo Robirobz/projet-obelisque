@@ -25,33 +25,36 @@ CANDELABRES = [(-6.1, -5.3), (6.1, -5.3), (6.1, 5.3), (-6.1, 5.3)]
 # ------------------------------------------------------------------ commerces (T621) : noms de jeu, docs/lieux/commerces.md
 ROUGE, BRUN, VERT, NUIT = (176, 30, 34), (110, 72, 48), (40, 76, 58), (28, 30, 44)
 # clef : (métier, rang, bois de la devanture, nom, genre des lettres, options de boutiques.B)
+E = lambda nom, genre: (nom, genre)                # T661 : le nom d'une enseigne, écrit E('…', ) comme dans les modules communs : `t553-commerces` les lit ainsi
 ENSEIGNES = {
-    'cy-vauplaine': ('brasserie', 'P', (112, 26, 30), 'BRASSERIE VAUPLAINE', 'plume', dict(store=ROUGE, bas=0.5)),
-    'cy-burger': ('grill', 'E', (156, 28, 30), 'BURGER DARE-DARE', 'baton', dict(bas=0.3)), 'cy-librairie': ('culture', 'E', (36, 62, 52), 'LIBRAIRIE DES DEUX RIVES', 'plume', {}),
-    'cy-recre': ('cafe', 'T', (40, 60, 90), 'LA RÉCRÉ TARDIVE', 'baton', {}), 'cy-tempo': ('vide', 'T', (30, 30, 34), 'STUDIOS TEMPO', 'baton', dict(pieces=())),
-    'cy-roxane': ('cafe', 'E', (66, 40, 30), 'LA ROXANE', 'plume', dict(store=BRUN)), 'cy-cailloux': ('cafe', 'E', (34, 48, 40), 'AUX SEPT CAILLOUX', 'plume', dict(store=VERT)),
-    'cy-sicile': ('tables', 'E', (150, 40, 34), 'PETITE SICILE', 'plume', dict(store=VERT)), 'cy-rose': ('beaute', 'E', (222, 150, 170), None, 'baton', dict(cadre=(238, 190, 204))),
-    'cy-cercle': ('vide', 'T', NUIT, 'CERCLE DE LA BUTTE', 'plume', dict(pieces=(), fond='f-rideau')), 'cy-tabac': ('bazar', 'T', (118, 30, 30), 'TABAC DE LA TRINIDAD', 'baton', {}),
-    'cy-mangoustan': ('grill', 'T', (212, 56, 116), 'MANGOUSTAN', 'baton', {}), 'cy-donuts': ('beignets', 'T', (232, 108, 40), 'DUNKERQUE DONUTS', 'baton', {}),
-    'cy-cinema': ('vide', 'E', (24, 24, 28), 'CINÉMA', 'baton', dict(pieces=(), bas=0.12, fond='f-rideau')),
+    'cy-vauplaine': ('brasserie', 'P', (112, 26, 30), *E('VAUPLAINE', 'plume'), dict(store=ROUGE, bas=0.5, terrasse=(0.75,))),
+    # T661 : tables et chaises devant le store du milieu seulement : devant les trois, le lieu passait à 45 915 triangles au pire
+    'cy-vauplaine-s': ('brasserie', 'P', (112, 26, 30), *E('VAUPLAINE', 'plume'), dict(store=ROUGE, bas=0.5)),
+    'cy-burger': ('grill', 'E', (156, 28, 30), *E('BURGER DARE-DARE', 'baton'), dict(bas=0.3)), 'cy-librairie': ('culture', 'E', (36, 62, 52), *E('LIBRAIRIE DES DEUX RIVES', 'plume'), {}),
+    'cy-recre': ('cafe', 'T', (40, 60, 90), *E('LA RÉCRÉ TARDIVE', 'baton'), {}), 'cy-tempo': ('vide', 'T', (30, 30, 34), *E('STUDIOS TEMPO', 'baton'), dict(pieces=())),
+    'cy-roxane': ('cafe', 'E', (66, 40, 30), *E('LA ROXANE', 'plume'), dict(store=BRUN)), 'cy-cailloux': ('cafe', 'E', (34, 48, 40), *E('AUX SEPT CAILLOUX', 'plume'), dict(store=VERT)),
+    'cy-sicile': ('tables', 'E', (150, 40, 34), *E('PETITE SICILE', 'plume'), dict(store=VERT)), 'cy-rose': ('beaute', 'E', (222, 150, 170), None, 'baton', dict(cadre=(238, 190, 204))),
+    'cy-cercle': ('vide', 'T', NUIT, *E('CERCLE DE LA BUTTE', 'plume'), dict(pieces=(), fond='f-rideau')), 'cy-tabac': ('bazar', 'T', (118, 30, 30), *E('TABAC DE LA TRINIDAD', 'baton'), {}),
+    'cy-mangoustan': ('grill', 'T', (212, 56, 116), *E('MANGOUSTAN', 'baton'), {}), 'cy-donuts': ('beignets', 'T', (232, 108, 40), *E('DUNKERQUE DONUTS', 'baton'), {}),
+    'cy-cinema': ('vide', 'E', (24, 24, 28), *E('CINÉMA', 'baton'), dict(pieces=(), bas=0.12, fond='f-rideau')),
     # la rue, côté droit en montant
-    'cy-futur': ('mode', 'T', (60, 64, 92), 'FUTUR ANTÉRIEUR', 'baton', {}), 'cy-comptoir': ('tables', 'T', (92, 44, 36), 'LE COMPTOIR ROND', 'plume', {}), 'cy-toutdememe': ('grill', 'T', (232, 196, 60), 'TOUT DE MÊME', 'baton', {}),
-    'cy-croisillon': ('bazar', 'T', (40, 110, 70), 'CROISILLON MINUTE', 'baton', {}), 'cy-troispas': ('mode', 'T', (226, 222, 212), 'TROIS PAS MENUS', 'baton', {}), 'cy-ruche': ('cafe', 'T', (222, 170, 50), 'LA RUCHE À TASSES', 'baton', {}),
-    'cy-verre': ('mode', 'T', (52, 84, 130), 'VERRE BLEU', 'baton', {}), 'cy-nadege': ('mode', 'T', (30, 29, 31), 'NADÈGE R', 'plume', {}), 'cy-pinson': ('mode', 'T', (150, 60, 70), 'ATELIER PINSON', 'plume', {}),
-    'cy-aubepine': ('mode', 'T', (222, 210, 200), 'MAISON AUBÉPINE', 'plume', {}), 'cy-bambou': ('tables', 'T', (36, 70, 50), 'LE BAMBOU DORÉ', 'baton', {}), 'cy-franche': ('tables', 'T', (36, 40, 56), 'LA TABLE FRANCHE', 'plume', {}),
-    'cy-wagon': ('bazar', 'T', (30, 60, 50), 'AU WAGON-LIT', 'plume', {}), 'cy-perle': ('the', 'T', (238, 226, 206), 'PERLE DE LUNE', 'baton', {}), 'cy-lotus': ('beaute', 'T', (120, 70, 110), 'LOTUS PAISIBLE', 'baton', {}),
-    'cy-brioche': ('grill', 'T', (236, 150, 60), 'LA BRIOCHE RONDE', 'baton', {}), 'cy-imparfait': ('culture', 'T', (110, 34, 40), "L'IMPARFAIT", 'plume', {}), 'cy-violette': ('cafe', 'T', (104, 70, 130), 'LA VIOLETTE', 'plume', dict(store=(104, 70, 130))),
-    'cy-leon': ('pain', 'T', (196, 150, 90), 'LÉON SOUS LA FARINE', 'baton', {}), 'cy-repar': ('telephones', 'T', (40, 120, 190), "RÉPAR'MOBILE", 'baton', {}), 'cy-vernis': ('beaute', 'T', (236, 190, 200), 'LE VERNIS GAI', 'baton', {}),
-    'cy-emploi': ('vide', 'T', (44, 78, 140), 'GARE EMPLOI', 'baton', {}), 'cy-koala': ('enfant', 'T', (240, 150, 40), 'KOALA GARDES', 'baton', {}), 'cy-perd': ('bazar', 'T', (90, 150, 80), 'RIEN NE SE PERD', 'baton', {}),
-    'cy-huit': ('cafe', 'T', (30, 28, 34), 'LE CERCLE HUIT', 'baton', {}), 'cy-plume': ('bazar', 'T', (40, 80, 160), 'PLUME & TROMBONE', 'baton', {}), 'cy-lou': ('cafe', 'T', (70, 100, 90), 'CAFÉ LOU', 'plume', dict(store=(70, 100, 90))),
-    'cy-delta': ('grill', 'T', (60, 110, 70), 'DELTA BOL', 'baton', {}), 'cy-braise': ('tables', 'T', (30, 28, 28), 'BRAISE NIPPONE', 'baton', {}),
+    'cy-futur': ('mode', 'T', (60, 64, 92), *E('FUTUR ANTÉRIEUR', 'baton'), {}), 'cy-comptoir': ('tables', 'T', (92, 44, 36), *E('LE COMPTOIR ROND', 'plume'), {}), 'cy-toutdememe': ('grill', 'T', (232, 196, 60), *E('TOUT DE MÊME', 'baton'), {}),
+    'cy-croisillon': ('bazar', 'T', (40, 110, 70), *E('CROISILLON MINUTE', 'baton'), {}), 'cy-troispas': ('mode', 'T', (226, 222, 212), *E('TROIS PAS MENUS', 'baton'), {}), 'cy-ruche': ('cafe', 'T', (222, 170, 50), *E('LA RUCHE À TASSES', 'baton'), {}),
+    'cy-verre': ('mode', 'T', (52, 84, 130), *E('VERRE BLEU', 'baton'), {}), 'cy-nadege': ('mode', 'T', (30, 29, 31), *E('NADÈGE R', 'plume'), {}), 'cy-pinson': ('mode', 'T', (150, 60, 70), *E('ATELIER PINSON', 'plume'), {}),
+    'cy-aubepine': ('mode', 'T', (222, 210, 200), *E('MAISON AUBÉPINE', 'plume'), {}), 'cy-bambou': ('tables', 'T', (36, 70, 50), *E('LE BAMBOU DORÉ', 'baton'), {}), 'cy-franche': ('tables', 'T', (36, 40, 56), *E('LA TABLE FRANCHE', 'plume'), {}),
+    'cy-wagon': ('bazar', 'T', (30, 60, 50), *E('AU WAGON-LIT', 'plume'), {}), 'cy-perle': ('the', 'T', (238, 226, 206), *E('PERLE DE LUNE', 'baton'), {}), 'cy-lotus': ('beaute', 'T', (120, 70, 110), *E('LOTUS PAISIBLE', 'baton'), {}),
+    'cy-brioche': ('grill', 'T', (236, 150, 60), *E('LA BRIOCHE RONDE', 'baton'), {}), 'cy-imparfait': ('culture', 'T', (110, 34, 40), *E("L'IMPARFAIT", 'plume'), {}), 'cy-violette': ('cafe', 'T', (104, 70, 130), *E('LA VIOLETTE', 'plume'), dict(store=(104, 70, 130))),
+    'cy-leon': ('pain', 'T', (196, 150, 90), *E('LÉON SOUS LA FARINE', 'baton'), {}), 'cy-repar': ('telephones', 'T', (40, 120, 190), *E("RÉPAR'MOBILE", 'baton'), {}), 'cy-vernis': ('beaute', 'T', (236, 190, 200), *E('LE VERNIS GAI', 'baton'), {}),
+    'cy-emploi': ('vide', 'T', (44, 78, 140), *E('GARE EMPLOI', 'baton'), {}), 'cy-koala': ('enfant', 'T', (240, 150, 40), *E('KOALA GARDES', 'baton'), {}), 'cy-perd': ('bazar', 'T', (90, 150, 80), *E('RIEN NE SE PERD', 'baton'), {}),
+    'cy-huit': ('cafe', 'T', (30, 28, 34), *E('LE CERCLE HUIT', 'baton'), {}), 'cy-plume': ('bazar', 'T', (40, 80, 160), *E('PLUME & TROMBONE', 'baton'), {}), 'cy-lou': ('cafe', 'T', (70, 100, 90), *E('CAFÉ LOU', 'plume'), dict(store=(70, 100, 90))),
+    'cy-delta': ('grill', 'T', (60, 110, 70), *E('DELTA BOL', 'baton'), {}), 'cy-braise': ('tables', 'T', (30, 28, 28), *E('BRAISE NIPPONE', 'baton'), {}),
     # côté gauche
-    'cy-canon': ('cafe', 'T', (36, 50, 44), 'BRASSERIE DU CANON', 'plume', dict(store=(36, 50, 44))), 'cy-allo': ('telephones', 'T', (226, 60, 50), 'ALLÔ RÉPARATION', 'baton', {}), 'cy-bulle': ('tables', 'T', (200, 150, 50), 'LA BULLE CATALANE', 'baton', {}),
-    'cy-pin': ('tables', 'T', (40, 84, 60), 'LE PIN VERT', 'baton', {}), 'cy-nouilles': ('tables', 'T', (170, 40, 36), 'CHEZ NOUS NOUILLES', 'baton', {}), 'cy-lunettes': ('optique', 'T', (40, 50, 110), "LUNETTES D'OR", 'baton', {}),
-    'cy-verriere': ('hotel', 'T', (56, 50, 48), 'HÔTEL DE LA VERRIÈRE', 'plume', {}), 'cy-syndic': ('vide', 'T', (70, 90, 110), 'LE SYNDIC AIMABLE', 'baton', {}), 'cy-natale': ('tables', 'T', (190, 80, 40), 'TERRE NATALE', 'baton', {}),
-    'cy-timbale': ('grill', 'T', (40, 40, 44), 'LA GRANDE TIMBALE', 'baton', {}), 'cy-odette': ('coiffure', 'T', (238, 236, 230), 'COIFFURE ODETTE', 'plume', {}), 'cy-pourquoi': ('cafe', 'T', (130, 60, 40), 'CAFÉ POURQUOI PAS', 'baton', {}),
-    'cy-simples': ('beaute', 'T', (44, 84, 60), 'HERBORISTERIE DES SIMPLES', 'plume', {}), 'cy-portes': ('meubles', 'T', (226, 190, 40), 'PORTES & CROISÉES', 'baton', {}), 'cy-pret': ('vide', 'T', (236, 120, 30), 'LE BON PRÊT', 'baton', {}),
-    'cy-orme': ('vide', 'T', (60, 70, 80), 'CABINET ORME', 'baton', {}), 'cy-bal': ('vide', 'T', (30, 24, 40), 'LE BAL MINUIT', 'plume', dict(pieces=(), fond='f-rideau'))}
+    'cy-canon': ('cafe', 'T', (36, 50, 44), *E('BRASSERIE DU CANON', 'plume'), dict(store=(36, 50, 44))), 'cy-allo': ('telephones', 'T', (226, 60, 50), *E('ALLÔ RÉPARATION', 'baton'), {}), 'cy-bulle': ('tables', 'T', (200, 150, 50), *E('LA BULLE CATALANE', 'baton'), {}),
+    'cy-pin': ('tables', 'T', (40, 84, 60), *E('LE PIN VERT', 'baton'), {}), 'cy-nouilles': ('tables', 'T', (170, 40, 36), *E('CHEZ NOUS NOUILLES', 'baton'), {}), 'cy-lunettes': ('optique', 'T', (40, 50, 110), *E("LUNETTES D'OR", 'baton'), {}),
+    'cy-verriere': ('hotel', 'T', (56, 50, 48), *E('HÔTEL DE LA VERRIÈRE', 'plume'), {}), 'cy-syndic': ('vide', 'T', (70, 90, 110), *E('LE SYNDIC AIMABLE', 'baton'), {}), 'cy-natale': ('tables', 'T', (190, 80, 40), *E('TERRE NATALE', 'baton'), {}),
+    'cy-timbale': ('grill', 'T', (40, 40, 44), *E('LA GRANDE TIMBALE', 'baton'), {}), 'cy-odette': ('coiffure', 'T', (238, 236, 230), *E('COIFFURE ODETTE', 'plume'), {}), 'cy-pourquoi': ('cafe', 'T', (130, 60, 40), *E('CAFÉ POURQUOI PAS', 'baton'), {}),
+    'cy-simples': ('beaute', 'T', (44, 84, 60), *E('HERBORISTERIE DES SIMPLES', 'plume'), {}), 'cy-portes': ('meubles', 'T', (226, 190, 40), *E('PORTES & CROISÉES', 'baton'), {}), 'cy-pret': ('vide', 'T', (236, 120, 30), *E('LE BON PRÊT', 'baton'), {}),
+    'cy-orme': ('vide', 'T', (60, 70, 80), *E('CABINET ORME', 'baton'), {}), 'cy-bal': ('vide', 'T', (30, 24, 40), *E('LE BAL MINUIT', 'plume'), dict(pieces=(), fond='f-rideau'))}
 RUE_DROITE = [(10, 'banque2'), (18, 'cy-futur'), (24, 'cy-comptoir'), (28, 'cy-toutdememe'), (32, 'cy-croisillon'), (37, 'cy-troispas'), (47, 'cy-ruche'), (55, 'cy-verre'), (60, 'cy-nadege'), (65, 'cy-pinson'), (71, 'cy-aubepine'), (76, 'cy-bambou'),
               (106, 'cy-franche'), (119, 'cy-wagon'), (128, 'cy-perle'), (132, 'cy-lotus'), (140, 'cy-brioche'), (146, 'cy-imparfait'), (173, 'cy-violette'), (189, 'cy-leon'), (196, 'cy-repar'), (203, 'cy-vernis'), (227, 'cy-emploi'), (231, 'cy-koala'),
               (244, 'cy-perd'), (293, 'cy-huit'), (302, 'cy-plume'), (330, 'cy-lou'), (338, 'cy-delta'), (359, 'cy-braise')]
@@ -59,7 +62,7 @@ RUE_GAUCHE = [(13, 'cy-canon'), (16, 'cy-allo'), (28, 'cy-bulle'), (33, 'cy-pin'
               (296, 'cy-simples'), (332, 'cy-portes'), (340, 'cy-pret'), (352, 'cy-orme'), (374, 'banque'), (386, 'cy-bal')]
 LARGE = 5.2                                       # devanture d'un commerce de la rue ; deux voisins se poussent de 0,4 m
 BLOC, PORTEE = 80.0, (90.0, 200.0)                # T624 : mobilier et relief des devantures en blocs de 80 m le long de la rue, dessinés à 90 m ; celui de la place à 200 m
-BAS_POSES = 125.0                                 # T624 : sous cette cote, les commerces de la rue (22 lignes prêtes) ne sont pas posés : le budget de triangles du lieu est plein
+BAS_POSES = 100.0                                 # T661 : sous cette cote, les commerces de la rue (19 lignes prêtes) ne sont pas posés (T624 : 125 m) ; posés tous, le lieu passait à 46 155 triangles au pire
 BAS_DE_RUE = 176.0                                # T624 : sous cette cote, les devantures de la rue sont un maillage à part, dessiné à 200 m : de la place, il ne l'est plus
 COULOIR = 20.0                                    # T661 : demi-largeur de ce qu'un bloc de la rue garde, dans son avant-dernier bloc (m)
 TERRASSE = 6.5                                    # T624 : largeur du trottoir rendu devant la terrasse couverte de la brasserie
@@ -70,7 +73,11 @@ for _cle, (_m, _r, _c, _nom, _g, _plus) in ENSEIGNES.items():
 
 # fronts bas d'un niveau (T621) : (mur, toit) ; vitrage ; fonte et lampes de l'entourage du métro
 TEINTES = {'veranda': ((104, 30, 32), (150, 168, 172)), 'blanc': ((226, 228, 222), (150, 148, 142)), 'creme': ((214, 203, 180), (150, 148, 142))}
-VERRE, FONTE, LAMPE, PANNEAU, AUVENT = (70, 86, 92), (52, 92, 66), (226, 96, 40), (236, 224, 168), (52, 48, 46)
+VERRE, FONTE, LAMPE, PANNEAU = (70, 86, 92), (52, 92, 66), (226, 96, 40), (236, 224, 168)
+# T661 : le nom entier de la brasserie sur un bandeau au-dessus de la véranda ; le cinéma (nom de jeu), ses panneaux, sa marquise, ses cadres d'affiches sans image
+NOM_BRASSERIE, NOM_CINEMA, CREME = 'BRASSERIE VAUPLAINE', 'PÉNOMBRE', (244, 232, 204)
+PANNEAUX, JOINT, MARQUISE, FILET = (222, 222, 216), (170, 170, 166), (30, 30, 36), (252, 232, 160)
+AFFICHES = [((52, 84, 130), (226, 190, 60)), ((150, 40, 44), (236, 226, 206)), ((40, 96, 76), (232, 140, 60)), ((60, 50, 92), (222, 120, 150))]
 HABITS = [('h', 0), ('l', 1), ('r', 2), ('h', 1), ('r', 0), ('l', 2), ('h', 2), ('l', 0), ('r', 1)]
 
 
@@ -82,6 +89,17 @@ def _simple(c):
         if lu < 0.05 or (lv > 0.05 and abs(u[0] * v[1] - u[1] * v[0]) / (lu * lv) < 0.14 and u[0] * v[0] + u[1] * v[1] > 0): continue
         r.append(q)
     return r
+
+
+def _arrondi(k, libre, r=1.6, n=3):
+    """T661 : les angles saillants d'un socle moderne, entre deux côtés libres de plus de 3 m, deviennent un arc de `n` cordes (photo 7f218fd6)."""
+    sens = 1 if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(k, k[1:] + k[:1])) > 0 else -1; R = []
+    for i, q in enumerate(k):
+        a, b = k[i - 1], k[(i + 1) % len(k)]; u, v = (q[0] - a[0], q[1] - a[1]), (b[0] - q[0], b[1] - q[1]); lu, lv = math.hypot(*u), math.hypot(*v)
+        if lu < 3 or lv < 3 or (u[0] * v[1] - u[1] * v[0]) * sens <= 0.3 * lu * lv or not (libre(a, q) and libre(q, b)): R.append(q); continue
+        d = min(r, 0.4 * lu, 0.4 * lv); p0, p1 = (q[0] - u[0] / lu * d, q[1] - u[1] / lu * d), (q[0] + v[0] / lv * d, q[1] + v[1] / lv * d)
+        R += [((1 - t) ** 2 * p0[0] + 2 * t * (1 - t) * q[0] + t * t * p1[0], (1 - t) ** 2 * p0[1] + 2 * t * (1 - t) * q[1] + t * t * p1[1]) for t in (j / n for j in range(n + 1))]
+    return R
 
 
 def rue_commerces():
@@ -168,6 +186,10 @@ class Clichy(CR.Croisee):
             c = next((c for c in tous if CR.dedans(c, *R.jeu(x, y))), None)
             if c is None: raise SystemExit('front bas (%s, %s) : aucun bâtiment du relevé' % (x, y))
             pris.append(c); k = _simple([tuple(R.lieu(*q)) for q in (c[:-1] if c[0] == c[-1] else c)]); E = []
+            def libre(a, b, k=k, c=c):
+                m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); L = math.dist(a, b); n = ((b[1] - a[1]) / L, -(b[0] - a[0]) / L); n = (-n[0], -n[1]) if CR.dedans(k, m[0] + n[0] * 0.3, m[1] + n[1] * 0.3) else n
+                return not any(CR.dedans(v, *R.jeu(m[0] + n[0], m[1] + n[1])) for v in tous if v is not c)
+            if genre == 'blanc': k = _arrondi(k, libre)
             for a, b in zip(k, k[1:] + k[:1]):
                 L = math.dist(a, b)
                 if L < 0.6: continue
@@ -231,18 +253,46 @@ class Clichy(CR.Croisee):
                 elif genre != 'veranda' and L > 2.4:                                 # T624 : un côté sans commerce n'est plus un cube aveugle
                     k = max(1, round(L / 2.6)); w = L / k; z1 = H - 0.5 if genre == 'creme' else 3.25; mur(0, L, 0.016, 0.5, 0.7, 0.02)
                     for i in range(k): mur(i * w + 0.3, (i + 1) * w - 0.3, 0.5, z1, 1.0, 0.03, VERRE); mur(i * w + 0.3, (i + 1) * w - 0.3, z1, z1 + 0.1, 0.75, 0.06)
-                    if genre == 'blanc':                                             # auvent sombre du pied de l'immeuble moderne (photo 7f218fd6)
-                        mur(0.1, L - 0.1, 3.45, 3.85, 1.0, 0.5, AUVENT); V.plan([P(0.1, 3.45, 0.5), P(L - 0.1, 3.45, 0.5), P(L - 0.1, 3.45), P(0.1, 3.45)], AUVENT, (0, 0, -1), 0.7); V.plan([P(0.1, 3.85, 0.5), P(L - 0.1, 3.85, 0.5), P(L - 0.1, 3.85), P(0.1, 3.85)], AUVENT, (0, 0, 1))
                 elif genre == 'veranda' and L > 1.5:                                 # flancs vitrés de la terrasse couverte
                     mur(0.15, L - 0.15, 0.7, H - 0.25, 1.0, 0.03, VERRE); [mur(s, s + 0.07, 0.7, H - 0.25, 1.0, 0.05) for s in np.arange(0.15, L - 0.1, 1.5)]
-                if genre == 'blanc' and haut > 5.5:                                  # bandeau vitré du socle moderne
-                    mur(0.3, L - 0.3, 4.5, haut - 0.9, 1.0, 0.03, VERRE); [mur(s, s + 0.08, 4.5, haut - 0.9, 0.95, 0.05) for s in np.arange(0.3, L - 0.3, 1.7)]
+                if genre == 'blanc' and haut > 5.5:                                  # bandeau vitré du socle moderne, stores bruns baissés d'un tiers ; d'un seul tenant sur les cordes d'un angle arrondi
+                    e = 0.3 if L > 2.4 else 0.0; mur(e, L - e, 4.5, haut - 0.9, 1.0, 0.03, VERRE); mur(e, L - e, haut - 1.35, haut - 0.9, 1.0, 0.045, BRUN); [mur(s, s + 0.08, 4.5, haut - 0.9, 0.95, 0.05) for s in np.arange(0.3, L - 0.3, 1.7) if e]
+                if genre == 'veranda' and spans:                                     # T661 : le nom entier, au-dessus des stores et des troncs
+                    w = min(L - 2.0, 15.0); z = haut + 0.02; mur(L / 2 - w / 2, L / 2 + w / 2, z, z + 1.15, 1.0, 0.12)
+                    V.plan([P(L / 2 - w / 2, z + 1.15, 0.12), P(L / 2 + w / 2, z + 1.15, 0.12), P(L / 2 + w / 2, z + 1.15), P(L / 2 - w / 2, z + 1.15)], teinte, (0, 0, 1), 0.8)
+                    self.ecrire(NOM_BRASSERIE, lambda u, v: P(L / 2 + u, z + 0.22 + v, 0.14), 0.72, w - 1.0, CREME, N)
                 self.murs_sol.append((*a, *b, *n))
             for tr in B.oreilles(c): V.plan([(*c[i], haut - 0.02) for i in tr], toit, (0, 0, 1))
             self.masse(c, haut)
         if 'cinema' in self.st:                                                      # entrée sombre et nom du cinéma, devant le rez vitré de l'immeuble moderne
             x0, y0, x1, y1 = self.st['cinema']; L = math.dist((x0, y0), (x1, y1)); n = ((y1 - y0) / L, -(x1 - x0) / L)
             self.BO.poser((x0 + n[0] * 0.12, y0 + n[1] * 0.12, x1 + n[0] * 0.12, y1 + n[1] * 0.12, *n), [(L / 2 - 4.5, L / 2 + 4.5, 3.95, 'cy-cinema')], lambda *a: None)
+            # T661 : grande façade de panneaux gris pâle presque sans fenêtres (photo 3b14099f), marquise au-dessus de l'entrée, nom de jeu, cadres d'affiches sans image
+            q = next((i for i, (c, _) in enumerate(self.p.immeubles) if CR.dedans(c, (x0 + x1) / 2 - n[0] * 2, (y0 + y1) / 2 - n[1] * 2)), None); Hc = FC.haut_maison(max(2, min(self.st['etages_max'], self.etages(q)))) - 0.9 if q is not None else 17.0
+            t = ((x1 - x0) / L, (y1 - y0) / L); N = (n[0], n[1], 0); P = lambda s, z, d=0.0: (x0 + t[0] * s + n[0] * d, y0 + t[1] * s + n[1] * d, z); m0, m1 = L / 2 - 6.5, L / 2 + 6.5
+            def pan(s0, s1, z0, z1, d, col, k=1.0): V.plan([P(s0, z0, d), P(s1, z0, d), P(s1, z1, d), P(s0, z1, d)], col, N, k)
+            def dessus(s0, s1, z, d0, d1, col, vers=1, k=1.0): V.plan([P(s0, z, d1), P(s1, z, d1), P(s1, z, d0), P(s0, z, d0)], col, (0, 0, vers), k)
+            def joue(s_, z0, z1, d0, d1, col, e): V.plan([P(s_, z0, d0), P(s_, z0, d1), P(s_, z1, d1), P(s_, z1, d0)], col, (t[0] * e, t[1] * e, 0), 0.85)
+            pan(0, L, 4.4, Hc, 0.4, PANNEAUX); dessus(0, L, Hc, 0.0, 0.4, PANNEAUX, 1, 0.9); joue(0, 4.4, Hc, 0.0, 0.4, PANNEAUX, -1); joue(L, 4.4, Hc, 0.0, 0.4, PANNEAUX, 1)
+            for s_ in np.arange(3.0, L - 0.5, 3.0): pan(s_ - 0.03, s_ + 0.03, 4.4, Hc, 0.41, JOINT)
+            for z in np.arange(6.5, Hc - 0.5, 2.1): pan(0, L, z - 0.03, z + 0.03, 0.41, JOINT)
+            pan(m0, m1, 3.75, 4.4, 1.7, MARQUISE); dessus(m0, m1, 4.4, 0.1, 1.7, MARQUISE, 1, 0.8); dessus(m0, m1, 3.75, 0.1, 1.7, CREME, -1); joue(m0, 3.75, 4.4, 0.1, 1.7, MARQUISE, -1); joue(m1, 3.75, 4.4, 0.1, 1.7, MARQUISE, 1)
+            pan(m0 + 0.15, m1 - 0.15, 3.79, 3.85, 1.71, FILET); self.ecrire('CINÉMA', lambda u, v: P(L / 2 + u, 3.94 + v, 1.72), 0.36, 6.0, CREME, N); self.ecrire(NOM_CINEMA, lambda u, v: P(L / 2 + u, 5.35 + v, 0.43), 1.7, L - 5.0, ROUGE, N)
+            for i, s_ in enumerate(np.arange(1.0, L - 2.2, 2.4)):
+                if abs(s_ + 0.8 - L / 2) < 5.3: continue
+                c1, c2 = AFFICHES[i % len(AFFICHES)]; pan(s_, s_ + 1.6, 0.9, 3.1, 0.45, CREME); pan(s_ + 0.1, s_ + 1.5, 1.0, 3.0, 0.46, c1); pan(s_ + 0.1, s_ + 1.5, 1.0, 1.7, 0.47, c2)
+            self.ombre((x0 + x1) / 2 + n[0] * 0.9, (y0 + y1) / 2 + n[1] * 0.9, 6.5, 0.8, 3.75, 0.5)
+
+    def ecrire(self, texte, P, haut, large, col, N, gras=0.055, pas=5):
+        """T661 : un nom en lettres de volume (traits des glyphes des enseignes), centré en u = 0, pied en v = 0 ; `P(u, v)` rend le point."""
+        G = [(0.5, []) if ch == ' ' else ER.glyphe(ch) for ch in texte]; k = min(haut, large / (sum(g[0] for g in G) + 0.2 * (len(G) - 1))); x = -(sum(g[0] for g in G) + 0.2 * (len(G) - 1)) * k / 2; e = gras * k
+        for wl, traits in G:
+            for Q in traits:
+                p_ = max(1, len(Q) // pas); Q = Q[::p_] + ([Q[-1]] if (len(Q) - 1) % p_ else [])
+                for a, b in zip(Q, Q[1:]):
+                    ua, va, ub, vb = x + a[0] * k, a[1] * k, x + b[0] * k, b[1] * k; l = math.hypot(ub - ua, vb - va) or 1.0; du, dv = -(vb - va) / l * e, (ub - ua) / l * e
+                    self.V.plan([P(ua - du, va - dv), P(ub - du, vb - dv), P(ub + du, vb + dv), P(ua + du, va + dv)], col, N)
+            x += (wl + 0.2) * k
 
     def p_guimard(self, q):
         """Entourage Guimard d'une bouche de métro (1900, domaine public) : garde-corps de fonte verte à écussons sur trois côtés, deux tiges
