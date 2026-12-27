@@ -136,7 +136,28 @@ Source : OpenStreetMap (date du dernier passage), numéros rapprochés de la bas
 
 ## Maubeuge sud (T628, 27 décembre 2026)
 
-Source : OpenStreetMap (chargé le 27 déc. ; dates de vérification de 2024 à 2026, beaucoup de points sans date) et adresses de la Ville. **Aucune photo vue** (serveurs refusés) : teintes et façades à relever avant de dessiner. Position = numéro et (x, y) du jeu ; pairs côté sud-est, impairs côté nord-ouest ; le numéro est le plus proche du point. Noms de jeu comparés aux sons à l’œil (au moins une syllabe d’écart), **ni cherchés sur le web ni au registre**. `~` : nom douteux. Cabinets et praticiens écartés ; indépendants à nom de personne : métier seul.
+Source : OpenStreetMap (chargé le 27 déc. ; dates de vérification de 2024 à 2026, beaucoup de points sans date) et adresses de la Ville. Devantures regardées en partie sur photos (T630, liste plus bas) ; les autres restent à voir avant de dessiner. Position = numéro et (x, y) du jeu ; pairs côté sud-est, impairs côté nord-ouest ; le numéro est le plus proche du point. Noms de jeu comparés aux sons à l’œil (au moins une syllabe d’écart), **ni cherchés sur le web ni au registre, sauf mention**. `~` : nom douteux. Cabinets et praticiens écartés ; indépendants à nom de personne : métier seul.
+
+### Vu sur photos (T630, 2024-2025 ; s de l'axe)
+
+« Aux Grelots » et « Bel Écho » : une recherche web chacun, aucun homonyme trouvé ; INPI à vérifier à la main.
+
+Confirmés, avec teintes : Café M (n° 1, store vert amande, menuiserie noire, jardinières à l'étage) ; Monceau Fleurs (bâche marine, étal sur le trottoir) ; Carrefour City (façade blanche, lettres vertes) ; L'Atelier du Sourcil et Détente et Nails (bandeaux noirs, lettres claires et or) ; Rêve d'Orient (beige) ; Chez Sab (store rouge « Happy Hour ») ; Selectour (orange) ; animalerie 11b (noir) ; Repaire Phone (noir) ; PharmaVance (n° vers 46, blanc et bleu) ; Carrefour Market (noir et rouge) ; MMA (gris) ; Sushi Boubou (rouge) ; César & Brutus (noir) ; Petros Multi Service (bandeau bleu) ; pharmacie du 58 (bardage bois) ; Franprix (noir, lettres blanches, filet rouge) ; Au Forum du Bâtiment (bleu) ; Providence Immobilier (taupe).
+
+Vus et absents du tableau :
+
+| s, côté | Métier | Vu | Jeu |
+|---|---|---|---|
+| -23, impair | brasserie d'angle, store jaune et brique | bois brun | Brasserie du Coin |
+| -23, impair | opticien, chaîne (carré bleu) | gris clair | Clairevue |
+| 320, pair | hôtel | crème, lettres noires | Hôtel du Palmier |
+| 320, impair | opticien, soins, massage | blanc, bordeaux | Lunettes, Massage |
+| 355, pair | chauffage et plomberie, chaîne | bandeau marine | Robinet Service |
+| 395, pair | hôtel ou résidence, club de sport | marine | Résidence, Gymnase |
+| 425, impair | brasserie | bleu roi | La Terrasse |
+| 425, impair | coiffeur | noir, lettres blanches | Coiffure Saïda |
+| 430, pair | studio photo | blanc, lettres cursives | Atelier Photo |
+| 470, rue pavée d'angle | serrurier, institut | rouge sombre, bois | Serrurerie, Beauté Bois |
 
 ### `maubeuge1` (de Châteaudun à La Tour d’Auvergne)
 
@@ -204,7 +225,7 @@ Source : OpenStreetMap (chargé le 27 déc. ; dates de vérification de 2024 à 
 | 35 (977,2096) | billards, baby-foot | René Pierre | Jean Caillou |
 | 50 (995,2084) | immobilier | César & Brutus | Auguste & Néron |
 | 52 (999,2089) | restaurant | Sushi Boubou | Maki Dodu |
-| 52 (1003,2093) | couture | Au fil d'Asie | La Bobine de Soie |
+| 52 (1003,2093) | couture | Au Fil d'Amel (broderie, vu) | La Bobine Brodée |
 | 54 (1005,2097) | assurance, chaîne | MMA | Trois Toits |
 
 ### `maubeuge2` (jusqu’à Magenta)
@@ -235,7 +256,7 @@ Source : OpenStreetMap (chargé le 27 déc. ; dates de vérification de 2024 à 
 | 55 (1085,2222) | coiffeur | Hoji | Mèche Folle |
 | 74 (1101,2211) | épicerie | Saisonniers | Les Quatre Récoltes |
 | 55 (1089,2226) | intérim | SPI Interim | Intérim |
-| 76 (1106,2215) | boucherie au relevé, métier à vérifier | Aux Cloches Vertes | ~Aux Grelots |
+| 76 (1106,2215) | boucherie au relevé, métier à vérifier | Aux Cloches Vertes | Aux Grelots |
 | 76 (1108,2219) | intérim | GEM France | Emploi |
 | 57 (1093,2233) | jeu d’évasion | You have Sixty Minutes | Une Heure Chrono |
 | 78 (1112,2223) | café | Léandrés | Café du Lion |
@@ -244,7 +265,7 @@ Source : OpenStreetMap (chargé le 27 déc. ; dates de vérification de 2024 à 
 | 59 (1102,2242) | caviste | Âme et Esprit du Vin | Cœur de Cave |
 | 80 (1121,2232) | restaurant | Bistrot Paco | Bistrot Pablo |
 | 80 (1129,2238) | banque : nom neutre | Banque Populaire | Banque |
-| 59 (1107,2256) | audioprothèse, chaîne | VivaSon | ~Bel Écho |
+| 59 (1107,2256) | audioprothèse, chaîne | VivaSon | Bel Écho |
 | 61 (1139,2296) | restaurant | Sao Mai | Étoile du Matin |
 | 82 (1164,2283) | restaurant | 82 | La Table du Numéro |
 | 61 (1147,2302) | pharmacie | Pharmacie Centrale | Pharmacie |
@@ -254,12 +275,12 @@ Source : OpenStreetMap (chargé le 27 déc. ; dates de vérification de 2024 à 
 | 84 (1178,2301) | fleuriste | Le Studio Adonis Paris | L’Atelier Pivoine |
 | 63 (1163,2317) | beauté | Paris 09 | Neuvième Ciel |
 | 65 (1165,2321) | coiffeur | (salon) | Coiffure Mauve |
-| 84 (1183,2307) | boulangerie, chaîne (Banette) | Ammy | Le Fournil (~Baguette d’Or) |
+| 84 (1183,2307) | boulangerie, chaîne (Banette) | Ammy | Le Fournil |
 | 65 (1169,2324) | boucherie | Boucherie Charcuterie | Boucherie |
 | 65 (1170,2327) | confiserie | Sous les Amandiers | Sous les Noisetiers |
 | 65 (1176,2333) | café | L'Energie | L’Élan |
 | 84 (1199,2318) | pharmacie | (pharmacie) | Pharmacie |
-| 67 (1191,2356) | coiffeur, chaîne | Frank Provost | ~Franck Prévôt, trop proche : Salon Provence |
+| 67 (1191,2356) | coiffeur, chaîne | Frank Provost | Salon Provence |
 | 86 (1211,2342) | immobilier | Atlanthe Immobilier | Archipel Immo |
 | 67 (1199,2359) | ongles | Mini Nail | Petit Vernis |
 | 86 (1218,2343) | restauration rapide | Bellucci | Bella Pizza |

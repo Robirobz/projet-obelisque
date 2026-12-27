@@ -1,49 +1,44 @@
-# Relevé : rue de Maubeuge, moitié sud (T628, 27 déc. 2026)
+# Relevé : rue de Maubeuge, moitié sud (T628, photos et hauteurs T630, 27 déc. 2026)
 
-Futurs `maubeuge1` (carrefour de Châteaudun (735, 1648) à la rue de La Tour d'Auvergne (1000, 2108)) et `maubeuge2` (jusqu'à Magenta (1320, 2490)). Repère du jeu, mètres ; s = distance le long de l'axe depuis Châteaudun (1 042 m). **[S]** relevé, **[E]** estimé. Commerces : `docs/lieux/commerces.md`, « Maubeuge sud ». **Aucune photo vue** : le stockage de Panoramax est refusé, Commons n'a pas répondu ; hauteurs IGN refusées.
+`maubeuge1` (s -50 à 304) et `maubeuge2` (s 304 à 678) ; coupes dans `docs/lieux/maubeuge.md`. Repère du jeu en mètres, s le long de l'axe depuis Châteaudun. Commerces : `docs/lieux/commerces.md`, « Maubeuge sud ». **[I]** IGN BD TOPO (Licence ouverte), **[P]** vu sur photo (Panoramax, immergis, juil. 2024 à août 2025), **[O]** OSM ou Ville, **[E]** estimé.
 
-## Géométrie [S]
-- Axe : s 0 (738,1648), 119 (797,1756), 404 (929,2004), 528 (999,2106), 742 (1137,2269), 819 (1186,2329), 935 (1261,2417), 1042 (1331,2499).
-- **16 m entre façades** (8 de chaque côté), élargi aux carrefours. Sens unique vers le sud (vers Châteaudun), couloir bus + vélo à droite (nord-ouest), 30 km/h, asphalte.
-- s 0 à 840 : chaussée 6 m, bordures à ±3 ; baies de stationnement d'environ 2 m prises sur le trottoir (±5), trottoirs d'environ 3 m.
-- s 840 à 1042 : chaussée 10 m (bordures à ±5), trottoirs 3 m.
-- **Pente réelle** (repères de nivellement) : environ 34 m à s 0, 42,5 à s 312, 49 à s 532, 50 à s 665, 52 à s 933, 54 à s 1042, soit **20 m de montée**, 2,8 % sur les 300 premiers mètres. Le jeu est plat.
-
-## Carrefours [S]
-Feux à s 6-18, 119, 457, 742, 819, 935. Depuis le sud : Châteaudun, Faubourg-Montmartre (s 0-27) ; Lamartine (119) ; Hippolyte-Lebas (176), Claude-Rodier (202) ; Choron (250, piétonne, pavés) ; Rochechouart, Bellefond (pavés) (457) ; La Tour d'Auvergne (528) ; square de Maubeuge (578, pavé, à droite en montant) ; Chantilly (639, pavés) ; Condorcet, Pierre-Semard (pavés), Abbeville (742) ; Faubourg-Poissonnière, Belzunce (819) ; Rocroy (935) ; Dunkerque, Saint-Vincent-de-Paul, Magenta (1042, quatre voies).
+## Géométrie [O]
+- Axe : s 0 (738,1648), 119 (797,1756), 404 (929,2004), 528 (999,2106), 742 (1137,2269), 1042 (1331,2499).
+- **16 m entre façades**, élargi aux carrefours. Sens unique vers le sud, couloir bus + vélo côté impair (nord-ouest), 30 km/h. Chaussée 6 m, baies de 2 m, trottoirs d'environ 3 m.
+- Pente [I] : sol à 33 m (s 0), 39 (s 200), 44 (s 300), 48 (s 500), 50 (s 690) : **17 m de montée**. Le jeu est plat.
+- Carrefours : feux à s 6-18, 119, 457 ; Lamartine (119), Hippolyte-Lebas (176), Claude-Rodier (202), Choron (250), Rochechouart et Bellefond (457), La Tour d'Auvergne (528), Chantilly (639, pavés).
 
 ## Immeubles
-- [S] 97 emprises en front, 85 avec étages OSM : **7 étages** en grande majorité, quelques 5, 6 et 8. Front continu.
-- [E] Haussmannien : corniche vers 20 m, toit zinc ou ardoise jusqu'à 24 m, rez-de-chaussée commercial de 4 m, balcons filants aux 2e et 5e, portes cochères, volets métalliques clairs.
-- [S] Côté pair, s 775-1013 : immeubles de 1867-1870 (architectes au relevé : Bérault, de Lalande, Touret, H. David, Morchoine) ; 1893 (Thion) à s 645.
-- Teintes [E] : pierre `#d8ccb4`, ombre `#b7ab94`, zinc `#737b83`, ferronnerie `#24262a`, chaussée `#4a4b4e`, trottoir `#6c6b69`.
+Hauteur à la gouttière en mètres [I], tranche en s ; 7 niveaux au fichier sauf mention ; tranches de moins de 8 m omises.
+- **Pair** (sud-est) : -50--26 19,7 ; -26--16 20,3 ; 32-52 20,4 ; 52-69 20,4 ; 69-87 20,6 ; 88-102 20,6 ; 102-119 19,7 ; 143-156 18,4 ; 157-172 18,7 ; 173-191 19,7 ; 192-206 20,2 ; 207-224 21,4 ; 225-241 20,9 ; 241-256 24,2 ; 260-283 22,2 ; 283-303 22 (8 niv.) ; 303-313 21,6 (6 niv.) ; 314-328 22,3 ; 329-342 23,5 ; 342-355 20,1 ; 355-373 19,6 ; 373-386 18,8 ; 387-410 18,9 ; 410-424 22,1 ; 451-462 29,8 (8 niv.) ; 490-501 16,9 ; 501-512 16,9 ; 512-522 19,2 ; 523-544 19 ; 544-561 20,9 ; 581-595 21,9 ; 596-622 20,1 ; 640-666 20,1 ; 666-677 20 ; 678-689 19,7.
+- **Impair** (nord-ouest) : -50--32 19 ; 32-59 18 ; 60-74 19,7 (8 niv.) ; 74-90 19,5 ; 109-134 20 ; 134-154 21,4 (8 niv.) ; 177-188 16,6 ; 189-200 17,4 ; 249-260 14,7 ; 260-272 17,3 ; 273-289 17,1 ; 289-304 16,7 ; 304-320 17,2 ; 320-336 17,3 ; 337-349 17,4 ; 350-365 16,3 ; 365-381 15,4 (8 niv.) ; 382-400 17,4 ; 401-416 19,5 (8 niv.) ; 417-433 21,7 ; 485-510 19,8 ; 535-547 16,7 (6 niv.) ; 548-563 17,8 ; 564-579 19 ; 579-596 18,9 ; 597-612 20,2 ; 613-628 19,4 ; 629-646 19,2 ; 646-659 18,4 ; 659-670 18,4 ; 671-684 18,4.
+- [I] Dates 1865 à 1914, quelques 1950 et 1990 ; murs en pierre, toits de zinc, parfois d'ardoise et zinc.
+- [P] Haussmannien continu : rez-de-chaussée d'environ 4 m, 5 étages de pierre crème à bandeaux, **balcons filants en fer noir aux 2e et 5e** (autres étages : garde-corps), consoles sculptées, volets métalliques blancs ; au-dessus, mansarde de zinc à lucarnes ou étage en retrait. Angles en pan coupé. Portes cochères cintrées sur deux niveaux, bois brun, bleu nuit ou vert. Immeubles récents blancs et lisses vers s 380-400, pair.
+- Devantures [P] : bois ou métal sombre (noir, marine, vert), quelques claires ; stores rouge, turquoise, marine, jaune orangé.
+- Teintes [P], caméra à balance chaude, ciel couvert, corrigées à l'œil : pierre claire `#d5c9bb`, à l'ombre `#a19484`, zinc `#9a9896`, chaussée `#7f7973`, trottoir `#9a8d82`, porte en bois `#523026` ; ferronnerie `#24262a` [E].
 
 ## Rue
-- **Arbres** [S] : 28 côté impair, 36 côté pair, micocouliers surtout (quelques sophoras, chênes), jeunes, 4 à 13 m, un tous les 17 m environ, par tronçons ; **aucun après s 765**.
-- **Éclairage** [S] : 57 points, surtout des consoles en façade, LED 3000 K, en quinconce tous les 25 à 30 m ; quelques candélabres de 7 m.
-- **Mobilier** [S] : abribus s 140, 408, 701 ; arrêt sans abri à 969 ; vélos en libre service à 469 ; 17 parcs à vélos ; kiosque au carrefour sud. Pas de bouche de métro sur la rue. Potelets et corbeilles [E].
-- **Stationnement** [S], places : pair 28 payantes, 15 livraison, 5 handicapés, 38 deux-roues ; impair surtout deux-roues (113), 9 livraison, 8 autres, aucune payante.
-- **Marquages** : passages à s 0-18, 120, 170, 210, 259, 430-480, 530-575, 625, 730-755, 805-840, 935, 1030 [S] ; zébra, lignes de feu, « BUS » et vélo au sol [E].
+- Arbres [P] : couronnes denses de s 60 à 480, jusqu'aux 3e et 4e étages, grilles rondes, presque jointives vers s 300-430 ; aucun de s -50 à 40. Compte [O] : 28 impair, 36 pair jusqu'à s 765.
+- Placette plantée [P] côté impair vers s 200-250 : sol surélevé à marches, bancs, lanterne sur mât.
+- Éclairage : consoles en façade [O] ; au carrefour de Châteaudun [P] un candélabre gris à crosse et des mâts noirs droits.
+- [P] Potelets noirs minces tous les 2 à 4 m, arceaux à vélos, rangs de scooters et vélos, bacs verts, porte-sacs en fil, terrasses à claustras (s 505-550), kiosque au carrefour sud.
+- Marquages [P] : tirets blancs entre voie et couloir, « BUS » en grand, chevrons et vélos peints, zébras, zigzags jaunes (arrêt), croix jaunes (livraison), « PAYANT » dans les baies ; îlots à balises blanches au carrefour sud.
+- Stationnement [O] : pair 28 payantes, 15 livraison, 5 handicapés, 38 deux-roues ; impair surtout deux-roues (113).
 
 ## Notables et œuvres
-| Quoi | Où, taille | Droit |
-|---|---|---|
-| Notre-Dame-de-Lorette (rang 1) | (642,1673), 41 × 69 m ; vue du carrefour sud, à l'ouest | domaine public (XIXe) |
-| Saint-Vincent-de-Paul (rang 1) | (1377,2350), 51 × 93 m, tours d'environ 54 m [E] ; vue en partie de s 800 à 1042 et par Belzunce | domaine public (Hittorff) |
-| 14 rue d'Abbeville, Art nouveau classé, grès vert de Bigot (rang 2) | (1229,2292), 19 × 29 m ; vu de s 730-740 | Autant père et fils ; **peut-être protégé** (mort du fils à vérifier) |
-| Immeuble inscrit PA00088960 (rang 2) | (758,1720), 19 × 26 m, côté impair ; vu de s 0 à 510 ; notice non lue | ancien, à vérifier |
-| Square de Maubeuge | (1032,2144), entrée à droite en montant | aspect à relever |
-| Mosaïque d'Invader | (806,1751), petite | **protégée** : ne pas reproduire |
-| Plaque Kossuth (bronze, 25 × 40 cm) | (776,1677), rue de Châteaudun | plaque lisse, sans texte copié |
-| Plaque Louis de Funès | (936,2001), côté pair | idem |
+| Quoi | Vu |
+|---|---|
+| Notre-Dame-de-Lorette (642,1673), rang 1, domaine public | [P] côté chevet : masse aveugle de pierre brun sombre à fronton, haute comme 4 étages ; tour carrée en retrait, d'un tiers environ de sa largeur, une grande baie cintrée à claustra par face, la dépassant d'autant. De la rue : la tour au fond vers le sud depuis s 70-110. Façade à portique non vue |
+| Square de Maubeuge, s 561-581, pair | [P] pas un jardin : impasse pavée, chaîne à l'entrée, voitures, immeubles de même pierre à balcons noirs, pignon aveugle blanc ; pharmacie bardée de bois à l'angle (n° 58) |
+| Immeuble inscrit PA00088960 (758,1720), impair | **non identifié avec certitude** ; candidat s 70-90 : porte cintrée bleu nuit sur deux niveaux à encadrement sculpté, balcon sur consoles |
+| Mosaïque d'Invader (806,1751) | protégée, ne pas reproduire ; non vue |
+| Plaques Kossuth (776,1677) et de Funès (936,2001) | non vues ; plaques lisses |
+| Pour `maubeuge3` : 14 rue d'Abbeville (1229,2292, Art nouveau, grès vert, droits à vérifier), Saint-Vincent-de-Paul (1377,2350, tours d'environ 54 m [E]) | non regardés ici |
 
-Liste à repasser par `lieu.py --notables` quand les lieux existent. Sacré-Cœur : visibilité non établie.
-
-## Questions au propriétaire (défaut proposé)
-1. La rue monte de 20 m, le jeu est plat : **on la fait plate** ?
-2. Aucune photo accessible : **premier jet aux teintes estimées**, ou autoriser le stockage de Panoramax (`panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net`) et `data.geopf.fr` ? Défaut : les autoriser.
-3. **Voitures** dans ces deux lieux, sens unique comme en vrai ? Défaut : piétons d'abord, voitures ensuite.
-4. Mosaïque d'Invader : **rien à sa place** ?
+## Incertain
+- Étages comptés à l'œil sur vues obliques, pas immeuble par immeuble ; hauteur au faîte absente.
+- Peu de vues de face : devantures non vues pour une bonne part des lignes de commerces.
+- Rien vu en jeu ni sur iPhone. Questions au propriétaire : rue plate (défaut oui), piétons d'abord puis voitures, rien à la place de la mosaïque.
 
 ## Sources
-OpenStreetMap (ODbL), API 0.6 du 27 déc. ; opendata.paris.fr : plan de voirie, repères de nivellement, arbres, éclairage, stationnement, adresses, plaques. 14 rue d'Abbeville : [Monumentum](https://monumentum.fr/monument-historique/pa00086503/paris-10e-arrondissement-immeuble), [Universalis](https://www.universalis.fr/encyclopedie/alexandre-bigot/). Vue des édifices : calcul à plat, sans hauteurs ni arbres.
+OpenStreetMap (ODbL) ; opendata.paris.fr (voirie, nivellement, arbres, éclairage, stationnement) ; IGN BD TOPO par data.geopf.fr (Licence ouverte) ; Panoramax (Licence ouverte, et CC BY-SA pour une vue), photos regardées, non commitées ; [Monumentum](https://monumentum.fr/monument-historique/pa00086503/paris-10e-arrondissement-immeuble).
