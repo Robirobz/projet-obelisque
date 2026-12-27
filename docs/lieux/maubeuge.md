@@ -54,3 +54,13 @@ Six lieux. La porte est celle par où l'on entre ; la normale va du parent vers 
 - Serveur (T650) à redéployer pour ouvrir ces lieux en ligne (B925).
 - Coût : 6 paquets neufs de 2 Mio au plus, chargés à l'approche ; page inchangée ; au plus 150 appels et 350 000 triangles par vue (à mesurer).
 - Risques : `maubeuge3` et `maubeuge4` (longs ; gare du Nord et ses annexes le long de la rue) ; si un paquet déborde, couper en deux avant tout détail. Relevés T628 (`maubeuge1`, `maubeuge2`) et T629 à recaler sur ce découpage.
+
+## Restes
+
+- B952 : `maubeuge2`: façades, shops, small square, notables
+- B953 : `maubeuge2`: markings after the bend; roadway 6.1 m, parked cars bite the lane
+- B950 : `peletier`: two fronts off their BD TOPO floors (rows 19, 20), try `fronts_par_immeuble`
+- B962 : Unsearched Maubeuge shop names (`commerces.md`)
+- B956 : (T656) `maubeuge4`: detail (Gare du Nord arches, letters, gate, glass roof; Lariboisière; shop fronts; Magenta-side markings), widths against the survey, then the joining to `maubeuge3`
+- B962 : Maubeuge shop names still unsearched (unmarked in `commerces.md`, mostly sud and `peletier`): search and replace before those packs
+- B951 : `peletier` / `maubeuge1`, place Kossuth hors du cadre et du relevé ; à fermer au raccord. La pierre de Notre-Dame-de-Lorette diffère entre les deux lieux : prendre celle du relevé.

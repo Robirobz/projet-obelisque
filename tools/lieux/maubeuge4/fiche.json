@@ -1,0 +1,421 @@
+{
+  "//": "T656. Fin de la rue de Maubeuge, de la porte de `maubeuge3` au boulevard de la Chapelle (non compris) : flanc de la gare du Nord, passerelle, Lariboisière, viaduc du métro au bout. Dessin dans le repère de la porte (y = le cap de la rue, x vers l'est) ; la rue tourne de 28 degrés à gauche au carrefour Ambroise-Paré (y 120).",
+  "horsJeu": "T656 : pas encore raccordé à `maubeuge3` (étape à part)",
+  "rang": 23,
+  "paquet": {
+    "version": 1,
+    "constructeur": "chapelle",
+    "releve": {
+      "bbox": [
+        2.3517,
+        48.88,
+        2.3573,
+        48.8848
+      ],
+      "cadre": [
+        1290.0,
+        1480.0,
+        2520.0,
+        3000.0
+      ]
+    },
+    "style": {
+      "genre": "rue",
+      "repere": [
+        1355.4,
+        2558.6,
+        68.7
+      ],
+      "cadre": [
+        -180,
+        50,
+        -35,
+        425
+      ],
+      "gorge": 8.0,
+      "hauteur": 20.0,
+      "maisons": true,
+      "etages_max": 8,
+      "portee": 35.0,
+      "sol": [
+        512,
+        1536
+      ],
+      "grain_route": [
+        0.08,
+        0.07
+      ],
+      "aire": [
+        [
+          -7.2,
+          -3.0,
+          8.5,
+          139.0
+        ],
+        [
+          -69.4,
+          118.6,
+          -54.2,
+          383.6,
+          27.6
+        ]
+      ],
+      "bordures_depuis": [
+        0,
+        40
+      ],
+      "arbres_releve": [
+        -180,
+        50,
+        -35,
+        425
+      ],
+      "barriere": [
+        -7.2,
+        8.5
+      ],
+      "retirer": [
+        [
+          17.7,
+          98.7
+        ],
+        [
+          0.0,
+          74.2
+        ]
+      ],
+      "ouverts": [
+        [
+          -128.7,
+          378.1
+        ]
+      ],
+      "etages": [
+        [
+          19.2,
+          -17.7,
+          6
+        ],
+        [
+          -13.4,
+          -22.7,
+          6
+        ],
+        [
+          -11.9,
+          -6.1,
+          6
+        ],
+        [
+          -15.3,
+          7.9,
+          6
+        ],
+        [
+          -18.2,
+          22.7,
+          6
+        ],
+        [
+          -20.2,
+          37.5,
+          7
+        ],
+        [
+          -23.9,
+          85.2,
+          7
+        ]
+      ],
+      "axe": [
+        [
+          0,
+          -30
+        ],
+        [
+          0,
+          106
+        ],
+        [
+          -8,
+          141
+        ],
+        [
+          -128.7,
+          378.1
+        ]
+      ],
+      "volumes": [
+        {
+          "genre": "sobre",
+          "dans": [
+            [
+              29.9,
+              36.4
+            ]
+          ],
+          "haut": 17.6,
+          "mur": [
+            214,
+            202,
+            178
+          ],
+          "rdc": 6.6,
+          "etage": 3.6,
+          "travee": 3.4,
+          "large": 1.5,
+          "arches": true
+        },
+        {
+          "genre": "sobre",
+          "dans": [
+            [
+              20.0,
+              160.0
+            ]
+          ],
+          "haut": 15.0,
+          "mur": [
+            216,
+            204,
+            180
+          ],
+          "rdc": 7.0,
+          "etage": 3.8,
+          "travee": 5.2,
+          "large": 3.2,
+          "arches": true,
+          "pignon": true
+        },
+        {
+          "genre": "sobre",
+          "dans": [
+            [
+              40.0,
+              130.0
+            ]
+          ],
+          "haut": 15.5,
+          "mur": [
+            210,
+            200,
+            178
+          ],
+          "rdc": 7.0,
+          "etage": 4.0,
+          "travee": 5.0,
+          "large": 3.0
+        },
+        {
+          "genre": "sobre",
+          "dans": [
+            [
+              -32.3,
+              159.5
+            ]
+          ],
+          "haut": 20.4,
+          "mur": [
+            212,
+            206,
+            192
+          ],
+          "rdc": 4.4,
+          "etage": 3.2,
+          "travee": 2.9,
+          "large": 1.5
+        },
+        {
+          "genre": "sobre",
+          "dans": [
+            [
+              -62.8,
+              204.4
+            ]
+          ],
+          "haut": 25.0,
+          "mur": [
+            196,
+            200,
+            204
+          ],
+          "rdc": 4.6,
+          "etage": 3.4,
+          "travee": 1.8,
+          "large": 1.35
+        },
+        {
+          "genre": "sobre",
+          "dans": [
+            [
+              -126.9,
+              284.8
+            ]
+          ],
+          "haut": 24.5,
+          "mur": [
+            206,
+            202,
+            192
+          ],
+          "rdc": 4.6,
+          "etage": 3.9,
+          "travee": 3.6,
+          "large": 2.2
+        },
+        {
+          "genre": "sobre",
+          "dans": [
+            [
+              -35.8,
+              228.0
+            ]
+          ],
+          "haut": 6.7,
+          "mur": [
+            190,
+            178,
+            156
+          ],
+          "rdc": 4.8,
+          "etage": 3.0,
+          "travee": 3.0,
+          "large": 1.6,
+          "arches": true
+        },
+        {
+          "genre": "sobre",
+          "dans": [
+            [
+              -79.5,
+              341.2
+            ]
+          ],
+          "haut": 23.0,
+          "mur": [
+            168,
+            176,
+            180
+          ],
+          "rdc": 4.2,
+          "etage": 3.1,
+          "travee": 0
+        }
+      ],
+      "profil": {
+        "de": 6,
+        "a": 104,
+        "piste": [
+          1.8,
+          0
+        ],
+        "file": 3.0,
+        "bus": [
+          0.15,
+          0,
+          0
+        ]
+      },
+      "garees_lignes": [
+        [
+          4.4,
+          42,
+          4.4,
+          100
+        ],
+        [
+          -112.4,
+          355.0,
+          -50.7,
+          237.1
+        ],
+        [
+          -112.0,
+          340.5,
+          -61.0,
+          243.0
+        ],
+        [
+          -49.2,
+          226.7,
+          -14.4,
+          160.2
+        ]
+      ],
+      "taxis": [
+        4.4
+      ],
+      "pieces": [
+        {
+          "genre": "pont",
+          "a": [
+            -7.4,
+            74.6
+          ],
+          "b": [
+            8.6,
+            74.6
+          ],
+          "large": 4.0,
+          "z0": 6.0,
+          "z1": 13.0
+        },
+        {
+          "genre": "viaduc",
+          "a": [
+            -174.5,
+            343.4
+          ],
+          "b": [
+            -101.4,
+            438.5
+          ],
+          "pas": 19.0,
+          "pylone": 66.0
+        }
+      ],
+      "main": [
+        "ecran",
+        "voile"
+      ]
+    }
+  },
+  "catalogue": {
+    "octetsMax": 2097152,
+    "fermeture": "barriere",
+    "porte": -2,
+    "proto": 9,
+    "parent": "maubeuge3",
+    "sansPlace": 0,
+    "x": 1355.4,
+    "y": 2558.6,
+    "nx": 0.3632,
+    "ny": 0.9317,
+    "aire": [
+      [
+        1380.707,
+        2621.719,
+        7.85,
+        71.0,
+        -21.3
+      ],
+      [
+        1389.034,
+        2814.997,
+        7.6,
+        132.5,
+        6.3
+      ]
+    ],
+    "carte": {
+      "noms": [
+        [
+          "Rue de Maubeuge",
+          1390,
+          2803
+        ]
+      ]
+    },
+    "remplace": []
+  }
+}
