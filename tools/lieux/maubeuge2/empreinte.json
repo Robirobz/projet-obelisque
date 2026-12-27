@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 4,
+  "version": 5,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -68,8 +68,8 @@
     362
    ],
    "barriere": [
-    -8.0,
-    6.4
+    -8.2,
+    7.3
    ],
    "main": [
     "ecran",
@@ -1706,8 +1706,55 @@
      }
     }
    ],
-   "sel": 3
+   "sel": 3,
+   "repli": {
+    "nom": "maubeuge1",
+    "zone": [
+     -45,
+     -4,
+     45,
+     200
+    ],
+    "sol": [
+     -12,
+     -7,
+     12,
+     45
+    ],
+    "pixels": 400,
+    "yeux": [
+     3,
+     110,
+     12
+    ],
+    "demi": true
+   },
+   "fronts_net": [
+    [
+     -200,
+     -2.69,
+     0,
+     500
+    ],
+    [
+     0,
+     -4.68,
+     200,
+     500
+    ]
+   ],
+   "ouverts": [
+    [
+     0,
+     -35
+    ],
+    [
+     -27,
+     -35
+    ]
+   ],
+   "traits_entiers": true
   }
  },
- "sha256": "fe0dd62e30e6ab0863aec6f4d1a83ba530dabcbec4147a3a7710ef70a39a8aa1"
+ "sha256": "44e41e4d6343f17ad5787202765db167519228ea0e7dbd175c9a084e1f32fd4f"
 }

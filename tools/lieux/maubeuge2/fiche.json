@@ -1,9 +1,9 @@
 {
   "//": "T654. Rue de Maubeuge, de la porte de `maubeuge1` (s 304) à celle de `maubeuge3` (s 678). Dessin dans le repère de la porte (y = le cap de `maubeuge1`, x vers le sud-est) ; la rue s'infléchit à droite de 6 puis 12 degrés.",
-  "horsJeu": "T654 : pas encore raccordé à `maubeuge1` (étape à part)",
+  "horsJeu": "T654 : raccordé à `maubeuge1` (étape 5) ; ouvert après `fayette`, `peletier` et `maubeuge1`",
   "rang": 21,
   "paquet": {
-    "version": 4,
+    "version": 5,
     "constructeur": "croisee",
     "releve": {
       "bbox": [
@@ -71,8 +71,8 @@
         362
       ],
       "barriere": [
-        -8.0,
-        6.4
+        -8.2,
+        7.3
       ],
       "main": [
         "ecran",
@@ -1709,7 +1709,54 @@
           }
         }
       ],
-      "sel": 3
+      "sel": 3,
+      "repli": {
+        "nom": "maubeuge1",
+        "zone": [
+          -45,
+          -4,
+          45,
+          200
+        ],
+        "sol": [
+          -12,
+          -7,
+          12,
+          45
+        ],
+        "pixels": 400,
+        "yeux": [
+          3,
+          110,
+          12
+        ],
+        "demi": true
+      },
+      "fronts_net": [
+        [
+          -200,
+          -2.69,
+          0,
+          500
+        ],
+        [
+          0,
+          -4.68,
+          200,
+          500
+        ]
+      ],
+      "ouverts": [
+        [
+          0,
+          -35
+        ],
+        [
+          -27,
+          -35
+        ]
+      ],
+      "traits_entiers": true
     }
   },
   "catalogue": {
@@ -1748,6 +1795,19 @@
         ]
       ]
     },
-    "remplace": []
+    "remplace": [
+      "zone-maubeuge1-loin-maubeuge2-sol",
+      "zone-maubeuge1-loin-maubeuge2-volumes",
+      "zone-maubeuge1-loin-maubeuge2-mur",
+      "zone-maubeuge1-loin-maubeuge2-mur-dos",
+      "zone-maubeuge1-loin-maubeuge2-feuilles"
+    ],
+    "repli": [
+      "repli-sol",
+      "repli-volumes",
+      "repli-mur",
+      "repli-mur-dos",
+      "repli-feuilles"
+    ]
   }
 }

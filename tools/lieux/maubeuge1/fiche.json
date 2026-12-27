@@ -1,9 +1,9 @@
 {
   "//": "T653. Rue Le Peletier (fin, depuis la porte de `peletier`), carrefour de Châteaudun puis rue de Maubeuge jusqu'à la porte de `maubeuge2` (s 304). Dessin dans le repère de la rue de Maubeuge (y = la rue vers le nord-est, x vers le sud-est) ; Le Peletier arrive à 33 degrés.",
-  "horsJeu": "T653 : raccordé à `peletier` (étape 5) ; ouvert après `fayette` et `peletier`",
+  "horsJeu": "T653 : raccordé à `peletier` et à `maubeuge2` (étape 5) ; ouvert après `fayette` et `peletier`",
   "rang": 18,
   "paquet": {
-    "version": 4,
+    "version": 5,
     "constructeur": "croisee",
     "releve": {
       "bbox": [
@@ -135,6 +135,10 @@
         [
           20,
           -24
+        ],
+        [
+          -27,
+          370
         ]
       ],
       "pieces": [
@@ -1932,23 +1936,57 @@
         [
           -200,
           -60,
+          -27.0,
+          347.81
+        ],
+        [
+          -27.0,
+          -60,
           -5.97,
-          500
+          346.085
         ],
         [
           -5.97,
           0,
           7.08,
-          500
+          346.085
         ],
         [
           7.08,
           10,
           200,
-          500
+          346.085
         ]
       ],
-      "traits_entiers": true
+      "traits_entiers": true,
+      "voisin": [
+        {
+          "nom": "maubeuge2",
+          "zone": [
+            -45,
+            -3,
+            70,
+            200
+          ],
+          "sol": [
+            -12,
+            7,
+            12,
+            90
+          ],
+          "pixels": 400,
+          "yeux": [
+            4,
+            110,
+            12
+          ],
+          "barriere": [
+            -8.2,
+            7.3,
+            0.3
+          ]
+        }
+      ]
     }
   },
   "catalogue": {

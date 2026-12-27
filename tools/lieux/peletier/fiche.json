@@ -3,7 +3,7 @@
   "horsJeu": "T652 : pas encore raccordé à `fayette` (étape à part)",
   "rang": 17,
   "paquet": {
-    "version": 5,
+    "version": 6,
     "constructeur": "croisee",
     "releve": {
       "bbox": [

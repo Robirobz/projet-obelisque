@@ -185,6 +185,8 @@ class Porte(RepereLieu):
                     rk = racine(k)
                     if rk != ru: chef[rk] = ru
             c = np.array([racine(i) for i in range(n)]); ch = np.zeros(n, bool); cd = np.zeros(n, bool); np.logical_or.at(ch, c, hors); np.logical_or.at(cd, c, ~hors); t = c[idx[:, 0]]
+            # T654 : une grande pièce du sol passe la coupe sans y avoir de sommet (bande de `large` m entre ses coins) : la boîte de chaque triangle compte
+            np.logical_or.at(ch, t, (Y[idx].max(1) > y) & (((X[idx].min(1) < large) & (X[idx].max(1) > -large)) if large else True))
             def sous(g): s, inv = np.unique(idx[g], return_inverse=True); q = Maille(m.attrs); q.idx = [int(i) for i in inv.reshape(-1)]; q.a = {k: np.asarray(m.a[k], float).reshape(n, -1)[s].reshape(-1).tolist() for k in m.a}; return q
             r = sous(~ch[t]); coupe = ch[t] & cd[t]
             if coupe.any(): joindre(r, self.percer(sous(coupe), large, y))
