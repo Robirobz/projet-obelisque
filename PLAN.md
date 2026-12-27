@@ -29,8 +29,7 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
 | T505 | **Louvre: fixes of review 1**: `louvre.md`; left: the tree (B874) | review | builder-visual | |
-| T569 | `opera`: Société générale seat, « Maison », real shops | doing | builder-visual | |
-| T570 | Real shops: `haussmann` (west), `augustin` | doing | builder-visual | |
+| T571 | Review of 27 Dec, streets: bare gables, passage, dull shopfronts, 3 names | doing | builder-visual | |
 | T558 | **Notables around the square**: Rivoli front, Saint-Florentin left | doing | other session | With T504 (B876) |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Adjust, no rewrite, stay on WebGL2. Owner's limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Done: people (T73–T78, T83, T89), trees and sky (T80, T88), ground (T81), façades (T84). Since: light, stone, far trees (T91–T95, T141), night city, far people (T250–T262), nothing hides the player (T263, T290), hero stance, ground, groups (T272, T291–T297). Now: T295 (daylight), an independent look at the people |
 
@@ -204,13 +203,14 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B825 | (T474) Original materials of the photos: 17 programs, 10 %, only if photos are withdrawn | todo |
 | B839 | (T531) `lieu`: 1.2 s waits for a barrier nobody sees | todo |
 | B840 | (T531) Open the sound before JOUER's tap | todo |
-| B856 | (T555) Notables to draw first: Assumption (`royale`), bank seat, third store (`haussmann`, full), Rivoli, Saint-Florentin (hub) | todo |
+| B856 | (T555) Notables to draw first: Assumption (`royale`), Rivoli, Saint-Florentin (hub) | todo |
 | B857 | (T555) Then the rank 2 ones marked B857 in `tools/lieux/*/notables.json`: belfry, theatres, statues | todo |
 | B896 | (T568) Ferns round the bronze tree | todo |
 | B864 | (T561) `champs`, first: Grand Palais porch, gilded bridge, Coq gate, Marigny (false block there), Clemenceau, de Gaulle | todo |
 | B866 | (T563) Parent and child packs read each other: a new version needs a copy first | todo |
 | B867 | (T563) Racks show before bikes behind a barrier | todo |
-| B865 | (T561) `champs`, then: four garden pavilions, Jean Moulin (399 triangles left); tulips and `Salon` only if the owner agrees | todo |
+| B865 | (T561) `champs`, then: four garden pavilions, Jean Moulin (1,027 triangles left); tulips and `Salon` only if the owner agrees | todo |
+| B904 | (T572) `champs`: climb the steps of the two palaces up to the doors (flat world: a raised floor or a gesture) | todo |
 | B874 | (T505) Un arbre devant la caméra : son tronc s'ouvre, sa couronne reste en l'air (`devant.ts`, tout le jeu) | todo |
 | B870 | (T490) Louvre notables marked B870 in `tools/lieux/*/notables.json`: Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
 | B878 | T503 rest | todo |
@@ -278,3 +278,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B575 | Found in T260, tree part done by T271 (narrow copies): windows in relief north of the crossing (after B580) |
 | B595 | Zones: rue Royale railing at x 27.4 (y 560–600) and lamp at (−60.2, 596) said to cross the hero; not reproduced (T290, captures) | later |
 | B819 | (T510) Christmas with the people pack not measured (400k triangles); hatched rink snow bank; grey stadium side walls; biathlon knock-down while aiming not handled | todo |
+| B900 | (T570) Shops left out: Café Grenat, rue Auber, works at s 110–165 | todo |
+| B901 | (T570) `caches.py` for other full packs: 6 % of `augustin` never seen | todo |
+| B898 | (T569) `brouillon.py`: shop on a wall under 7 m opens a hole (`vides` stale); fixed for `commerces_est` only, check the other places | todo |

@@ -11,7 +11,7 @@ import { baseDe, HORS_JEU, place } from './monde.mjs';
 import { contoursLointains } from '../../src/decor/sol';
 import { etatDevant, partDevant, regarderDevant } from '../../src/decor/devant';
 import { viserSujet } from '../../src/decor/efface';
-import { brasCamera, dansBoite, glisseMur } from '../../src/zones/camera-mur';
+import { brasCamera, dansBoite, glisseMur, TAGS_PALAIS } from '../../src/zones/camera-mur';
 import { solPlat } from '../../src/zones/paquet';
 import { foot } from '../../src/tuning';
 
@@ -115,7 +115,7 @@ export function ouvrir(z, voisin = null) {
 function viser(o, x, y, h, dt) {
   const cx = Math.cos(h), cy = Math.sin(h), out = [0, 0], jardin = o.l.cat?.pietons; let d = foot.camDist, haut = foot.camHeight;
   if (jardin) { d = brasCamera(o.solides, (a, b, m) => !dansAire(a, b, m), x, y, cx, cy, d, haut, out); haut += (Math.min(haut, 2.05) - haut) * (1 - d / foot.camDist) + 0.35 * Math.max(0, Math.min(1, 1.6 - d)); }
-  else if (o.l.cat) glisseMur(o.z, x - cx * d, y - cy * d, cx, cy, out);
+  else if (o.l.cat) { d = brasCamera(o.solides, () => false, x, y, cx, cy, d, haut, out, TAGS_PALAIS); if (d === foot.camDist && !out[0] && !out[1]) glisseMur(o.z, x - cx * d, y - cy * d, cx, cy, out); }
   // le jeu amène l'écart au mur en douceur (`ecarterDuMur`)
   const k = Math.min(1, dt * 8), va = 2 + (jardin ? 3 * Math.max(0, Math.min(1, 1.6 - d)) : 0), mx = ecart[0] += (out[0] - ecart[0]) * k, my = ecart[1] += (out[1] - ecart[1]) * k;
   camera.position.set(x - cx * d + mx, haut, -(y - cy * d + my)); camera.lookAt(x + cx * va + mx, 1.5, -(y + cy * va + my)); camera.updateMatrixWorld();
