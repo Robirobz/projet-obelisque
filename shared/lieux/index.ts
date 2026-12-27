@@ -19,6 +19,7 @@ import { lieu as rohan } from './rohan';
 import { lieu as royale } from './royale';
 import { lieu as tronchet } from './tronchet';
 import { lieu as tuileries } from './tuileries';
+import { lieu as vignon } from './vignon';
 
 export const LIEUX: ZoneCat[] = [
   augustin,
@@ -43,4 +44,5 @@ export const HORS_JEU: ZoneCat[] = [
   malesherbes,
   pepiniere,
   mathurins,
+  vignon,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);

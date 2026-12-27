@@ -15,4 +15,6 @@ export const EXCEPTIONS = [
   { zone: 'pepiniere', regle: 'vie-autos', max: 3, raison: 'T585 : la rue de la Pépinière est à couloirs de bus, sans stationnement ; voitures garées rue de Rome et rue de l\'Arcade seulement' },
   // T587 : au carrefour du bout de la rue Tronchet (T582), la porte est en face de celle du boulevard ; hors jeu jusqu'au raccord
   { zone: 'mathurins', regle: 'catalogue', max: 1, raison: 'porte à 23 m de celle de haussmann : carrefour à plusieurs voisins, l\'affaire du moteur (T582) et du raccord (T591)' },
+  // T589, hors du jeu : le carrefour du bout de la rue Tronchet attend le moteur (T582) ; retirer la ligne au raccord (T591)
+  { zone: 'vignon', regle: 'catalogue', max: 1, raison: 'porte de la rue des Mathurins à 16 m de celle du boulevard Haussmann' },
 ];
