@@ -7555,3 +7555,10 @@ Premier jet hors du jeu : fiche `croisee` en repère tourné, paquet `clichy-v1`
 ## T619 : place de Clichy, volumes, lumière et sol (27 déc. 2026)
 
 Paquet `clichy-v2`, constructeur `clichy` (`tools/lieux/commun/clichy.py`). Sol de la place regrisé et marqué (anneau à trois files, piste cyclable), îlots gris à bordure claire, trois causes de pans aveugles traitées (`etages`, `epaisseur` des îlots minces, `batis` au bord du cadre), `etages_max` 8, monument Moncey porté à 14 m et groupe refait. Mesuré par `lieu.mjs` : 955 004 octets (974 956 avant), 22 589 triangles au pire (21 123), 24 appels (24). `npm run check -- --lieu clichy` vert. Non fait : hauteur du monument recoupée en ligne (réseau refusé), essai du marquage, pan nu au fond de la rue de Saint-Pétersbourg, suites de rendu, vitest entier. Détail : `docs/lieux/clichy.md`.
+
+## T622 : `amsterdam`, façades, flanc de la gare et commerces (27 déc. 2026)
+- Paquet v4. `maisons.py` : option `verre` (`style.verre_gare`), pièce de vitrage peinte par `pieces()` sur les tons 3 et 4 de l'atlas (`Z_VERRE`, `C_VERRE`, `VERRE_GARE`), lue par les arcades du genre `g` et par le rez-de-chaussée et les bandeaux du genre `v` ; portes, pilastres, corniche du flanc de gare. Sans l'option, les deux genres se dessinent comme avant (non rebâti ailleurs : aucun autre lieu ne porte ces genres dans ce dossier).
+- `enseignes_rue.py` et `boutiques.py` : 60 enseignes et 63 lignes `am-…` ; fiche : 58 `commerces`. Cinq lignes prêtes mais non posées (immeubles modernes, copies).
+- Mesures : v3 1 207 824 octets, 40 137 triangles, 26 appels, 16,9 Mio ; v4 1 480 504 octets, 45 002 triangles, 30 appels, 20,4 Mio. Construction : 14 s.
+- Damier de T618 : non reproduit, cause non trouvée (`docs/lieux/amsterdam.md`).
+- Vérifié : `npm run check -- --lieu amsterdam` (4 étapes OK), `t622-amsterdam`, `t620-amsterdam`, `lieux`, `zones` (44 tests). Non lancé : vitest entier, toute suite de rendu. Détail, limites et reste : `docs/lieux/amsterdam.md`.

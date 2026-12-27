@@ -16,6 +16,8 @@ Z_TON, H_TON, H_CLAIR = A.Z_SUD, 1.5, 1.22                                      
 Z_CROISEE, Z_GARDE, H_CROISEE, L_CROISEE = 31.5, 33.5, 2.0, 1.35                # croisées sans et avec garde-corps
 Z_VITRINE, H_VITRINE, L_VITRINE = 35.5, 3.4, AL / 8                              # cinq vitrines, un café, une porte cochère, une porte d'immeuble
 Z_REFEND, H_REFEND = 38.9, 1.3
+VERRE_GARE = (0, 60, 170)                                                        # verre ancien : moins miroir que celui des croisées (rugosité, métal), le ciel n'y est pas bleu vif
+Z_VERRE, C_VERRE = Z_TON + 3 * H_TON, AL / 44                                         # T622 : vitrage peint sur les tons 3 et 4, carreaux de gare de 52 cm
 TONS = [(214, 203, 180), (221, 214, 199), (203, 191, 167), (209, 194, 164), (197, 190, 176)]
 
 
@@ -31,6 +33,8 @@ def bande_maisons(T):
 
 
 class Maisons(FC.Facades):
+    verre = False                                                                 # T622, `style.verre_gare` : vitrages lus dans l'atlas (verre miroir), portes et pilastres du flanc de gare
+
     def __init__(self, *a, **k): super().__init__(*a, **k); self.fronts = 0; self.perces = 2; self.second_ton = self.souche_fine = False; self.balcons = ((1, 4),); self.civils = set(); self.genres = {}; self.vitrines, self.vides, self.coin = [], [], False
 
     def mats(self):
@@ -42,7 +46,23 @@ class Maisons(FC.Facades):
         return T.rendre()
 
     def pieces(self, T):
-        """Pièces de plus d'un lieu, peintes sur les tons qu'il n'emploie pas (facade_gare.py) ; aucune ici."""
+        """Pièces de plus d'un lieu, peintes sur les tons qu'il n'emploie pas (facade_gare.py). T622, `verre` : sur les tons 3 et 4, le vitrage des arcades
+        de gare (petits carreaux de verre miroir, un ton par carreau, la pierre d'en face en bas, le ciel en haut) et celui des immeubles modernes
+        (travées de 1,7 m : trottoir clair, intérieur sombre à lampes, ciel). Le masque `VERRE` y fait jouer le reflet du ciel de la place."""
+        if not self.verre: return
+        r = np.random.RandomState(622); z0 = Z_VERRE; zm = Z_VERRE + 1.95
+        for i in range(44):
+            for j in range(10):
+                v = r.randint(-9, 10); c = ((124, 116, 98) if not (i % 4 == 1 and j) else (46, 52, 50)) if j < 3 else tuple(int(a + (b - a) * (j - 3) / 6) for a, b in ((40, 104), (48, 120), (46, 114)))
+                T.R(i * C_VERRE, z0 + j * 0.19, (i + 1) * C_VERRE, z0 + (j + 1) * 0.19, tuple(q + v for q in c), VERRE_GARE)
+        for i in range(45): T.R(i * C_VERRE - 0.015, z0, i * C_VERRE + 0.03, z0 + 1.9, (36, 42, 40), T.MAT)
+        for j in range(11): T.R(0, z0 + j * 0.19 - 0.008, AL, z0 + j * 0.19 + 0.016, (36, 42, 40), T.MAT)
+        for i in range(14):
+            v = r.randint(-8, 9); xa, xb = i * 1.7, min(AL, (i + 1) * 1.7)
+            for j in range(21):
+                t = j / 20; c = (136, 128, 110) if t < 0.22 else (52, 58, 58) if t < 0.5 else tuple(int(a + (b - a) * (t - 0.5) * 2) for a, b in ((84, 150), (104, 172), (110, 178)))
+                T.R(xa, zm + j * 0.05, xb, zm + (j + 1) * 0.05, tuple(q + v for q in c), T.VERRE)
+            if i % 3 != 2: T.R(xa + 0.3, zm + 0.27, xb - 0.3, zm + 0.44, (150 + v, 124 + v, 84 + v), T.MAT)
 
     def mailles(self, nom, coupe=None):
         """Les maillages, taillés en deux au plan y = `coupe` : la moitié derrière la caméra n'est pas dessinée."""
@@ -138,15 +158,20 @@ class Maisons(FC.Facades):
         if fixe: P.o = F.o = None
         for im, (sa, sb, h, ne, genre, ton) in enumerate(maisons):
             r = np.random.RandomState(graine * 101 + im * 17 + 5); l = sb - sa; ordre = {'h': (0, 2, 1), 'a': (0, 1, 2), 'l': (1, 0, 2), 'r': (2, 0, 1), 't': (2, 0, 1), 'c': (0, 2, 1), 'm': (0, 2, 1), 'g': (0, 2, 1), 'v': (0, 2, 1)}[genre]; d = int(ton) if fixe else next(q for q in ordre if q != avant); avant = d; dessins.append(d)
+            if self.verre and genre == 'g': d = avant = dessins[-1] = 1                     # T622 : la pierre ravalée, celle de la gare du lieu voisin
             ux, nb, bay = A.DESSINS[d]; n = max(1, round(l / bay)); w = l / n; ech = w / bay; wf, fen = FR.FEN[d]; demi = wf * ech; arcs = genre in 'at' or (genre != 'c' and fixe and d == 0 and (im + graine) % 3 == 0); pi, pc = FR.TONS[d], tuple(min(255, v + 9) for v in FR.TONS[d])
             if genre == 'v':
                 # T620 : immeuble moderne : rez sombre à piles claires, bandeaux blancs et vitrages en long, montants fins, toit plat
                 e = (h - 4.4) / max(1, ne); blanc, verre, sombre = (226, 228, 222), (126, 160, 164), (62, 72, 76)
-                F.plan([p(sa, 0, 0), p(sb, 0, 0), p(sb, 0, 4.0), p(sa, 0, 4.0)], sombre, N); boite(F, sa, sb, 4.0, 4.4, 0.35, blanc, 'bj'); boite(F, sa, sb, 0, 0.35, 0.06, (120, 122, 118), 'h'); boite(F, sa, sb, 3.05, 3.17, 0.05, (168, 170, 164), 'bh')
+                def vitre(a, b_, z0, z1, v0, v1):
+                    """T622 : un vitrage lu dans l'atlas, par tranches de cinq travées."""
+                    for q in np.arange(a, b_ - 0.01, 8.5): w_ = min(b_, q + 8.5); u = (int(q / 8.5) % 2) * 8.5 + 0.02; face([(q, z0), (w_, z0), (w_, z1), (q, z1)], [(u, Z_VERRE + v0), (u + w_ - q, Z_VERRE + v0), (u + w_ - q, Z_VERRE + v1), (u, Z_VERRE + v1)], 0.0, False)
+                vitre(sa, sb, 0.35, 4.0, 1.97, 2.98) if self.verre else F.plan([p(sa, 0, 0), p(sb, 0, 0), p(sb, 0, 4.0), p(sa, 0, 4.0)], sombre, N)
+                boite(F, sa, sb, 4.0, 4.4, 0.35, blanc, 'bj'); boite(F, sa, sb, 0, 0.35, 0.06, (120, 122, 118), 'h'); boite(F, sa, sb, 3.05, 3.17, 0.05, (168, 170, 164), 'bh')
                 for s in np.linspace(sa, sb - 0.07, max(2, round(l / 1.7) + 1)): F.plan([p(s, 0.04, 0.35), p(s + 0.07, 0.04, 0.35), p(s + 0.07, 0.04, 4.0), p(s, 0.04, 4.0)], (168, 170, 164), N, 0.9)
                 for s in np.linspace(sa, sb - 0.3, max(2, round(l / 3.4) + 1)): boite(F, s, s + 0.3, 0, 4.0, 0.1, (168, 170, 164), 'j')
                 for k in range(max(1, ne)):
-                    z = 4.4 + k * e; F.plan([p(sa, 0, z), p(sb, 0, z), p(sb, 0, z + e - 1.0), p(sa, 0, z + e - 1.0)], verre, N, 1.0 - 0.07 * (k % 2)); boite(F, sa, sb, z + e - 1.0, z + e, 0.14, blanc, 'bhj')
+                    z = 4.4 + k * e; vitre(sa, sb, z, z + e - 1.0, 2.5, 2.98) if self.verre else F.plan([p(sa, 0, z), p(sb, 0, z), p(sb, 0, z + e - 1.0), p(sa, 0, z + e - 1.0)], verre, N, 1.0 - 0.07 * (k % 2)); boite(F, sa, sb, z + e - 1.0, z + e, 0.14, blanc, 'bhj')
                 for s in np.linspace(sa, sb - 0.09, max(2, round(l / 1.7) + 1)): F.plan([p(s, 0.05, 4.4), p(s + 0.09, 0.05, 4.4), p(s + 0.09, 0.05, h - 1.0), p(s, 0.05, h - 1.0)], blanc, N, 0.92)
                 self.soleil.face([p(sa, 0, h), p(sb, 0, h), p(sb, -toit, h), p(sa, -toit, h)], (0, 0, 1), uv=[(0, A.Z_ZINC / AH), (l / AL, A.Z_ZINC / AH), (l / AL, (A.Z_ZINC + A.H_ZINC) / AH), (0, (A.Z_ZINC + A.H_ZINC) / AH)])
                 for s, v in ((sa, D), (sb, G)):
@@ -180,15 +205,26 @@ class Maisons(FC.Facades):
                 if not k: pile(u, v)
             if genre == 'g':
                 # T620 : flanc de gare : hautes arcades vitrées (menuiseries de métal sombre) sur deux niveaux, allège de pierre, aucune boutique
-                na = max(1, n // 2); wa_ = l / na; ray = min(2.1, wa_ / 2 - 0.6); zs = haut - ray - 0.6; za = 1.15; fer, glace = (104, 110, 102), (50, 58, 58)
+                na = max(1, n // 2); wa_ = l / na; ray = min(2.1, wa_ / 2 - 0.6); zs = haut - ray - 0.6; za = 1.15; fer, glace = ((44, 52, 48) if self.verre else (104, 110, 102)), (50, 58, 58)
+                if self.verre: boite(P, sa, sb, rdc, rdc + 0.22, 0.3, pc, 'bhj'); boite(P, sa, sb, haut - 0.08, haut + 0.1, 0.1, pc, 'bj')      # T622 : corniche et bandeau de l'étage des arcades
                 for j in range(na):
-                    sc = sa + (j + 0.5) * wa_; pile(deb, sc - ray); pan(sc - ray, sc + ray, 0, za, sc % 9, sc % 9 + 2 * ray, Z_REFEND + 0.01, Z_REFEND + za)
+                    sc = sa + (j + 0.5) * wa_; pile(deb, sc - ray); dq = ray / 2 if self.verre and j % 3 == 1 else 0.0      # T622 : une porte dans une arcade sur trois, l'allège s'y ouvre
+                    for a_, b_ in ((sc - ray, sc - dq), (sc + dq, sc + ray)) if dq else ((sc - ray, sc + ray),): pan(a_, b_, 0, za, a_ % 9, a_ % 9 + b_ - a_, Z_REFEND + 0.01, Z_REFEND + za); P.plan([p(a_, -0.4, za), p(b_, -0.4, za), p(b_, 0, za), p(a_, 0, za)], pc, (0, 0, 1))
                     cintre(sc, ray, zs, za, haut, lambda z: Z_REFEND + 0.01 + max(0.0, z - zs) * 1.28 / (haut - zs), None, 0.4, pc, n=9)
-                    P.plan([p(sc - ray, -0.4, za), p(sc + ray, -0.4, za), p(sc + ray, 0, za), p(sc - ray, 0, za)], pc, (0, 0, 1))
                     arc = [(sc - ray, za)] + [(sc - math.cos(math.pi * i / 9) * ray, zs + math.sin(math.pi * i / 9) * ray) for i in range(10)] + [(sc + ray, za)]
-                    F.plan([p(s, -0.4, z) for s, z in arc], glace, N)
+                    if self.verre:
+                        top = zs + ray; k0 = (j % 5) * 8 * C_VERRE; zl = za + (top - za) * 0.3; vert = (38, 58, 48)
+                        face(arc, [(k0 + (s - sc + ray) * 4 * C_VERRE / ray, Z_VERRE + 0.02 + (z - za) / (top - za) * 1.86) for s, z in arc], -0.4, False)
+                        if j: boite(P, sc - wa_ / 2 - 0.36, sc - wa_ / 2 + 0.36, 0.5, haut - 0.34, 0.14, pc, 'j'); boite(P, sc - wa_ / 2 - 0.46, sc - wa_ / 2 + 0.46, haut - 0.34, haut - 0.08, 0.2, pc, 'bj')
+                        if dq:
+                            for s, v, k in ((sc - dq, G, 0.6), (sc + dq, D, 0.9)): P.plan([p(s, -0.4, 0), p(s, 0, 0), p(s, 0, za), p(s, -0.4, za)], pc, v, k)
+                            F.plan([p(sc - dq, -0.33, 0.02), p(sc + dq, -0.33, 0.02), p(sc + dq, -0.33, zl), p(sc - dq, -0.33, zl)], vert, N)
+                            for e_ in (-1, 1):
+                                for zc, zd in ((0.3, 1.05), (1.25, zl - 0.25)): a_, b_ = sorted((sc + e_ * 0.12, sc + e_ * (dq - 0.12))); F.plan([p(a_, -0.31, zc), p(b_, -0.31, zc), p(b_, -0.31, zd), p(a_, -0.31, zd)], tuple(int(q * 0.7) for q in vert), N)
+                            F.plan([p(sc - 0.02, -0.3, 0.02), p(sc + 0.02, -0.3, 0.02), p(sc + 0.02, -0.3, zl), p(sc - 0.02, -0.3, zl)], (20, 30, 26), N); boite(P, sc - dq - 0.1, sc + dq + 0.1, 0, 0.12, 0.2, (150, 146, 136), 'h')
+                    else: F.plan([p(s, -0.4, z) for s, z in arc], glace, N)
                     for s in (sc - ray * 0.5, sc, sc + ray * 0.5): zt = zs + math.sqrt(ray * ray - (s - sc) ** 2); F.plan([p(s - 0.06, -0.36, za), p(s + 0.06, -0.36, za), p(s + 0.06, -0.36, zt), p(s - 0.06, -0.36, zt)], fer, N)
-                    for z in [*np.arange(za + 1.25, zs - 0.6, 1.25), zs]: F.plan([p(sc - ray, -0.36, z - 0.06), p(sc + ray, -0.36, z - 0.06), p(sc + ray, -0.36, z + 0.06), p(sc - ray, -0.36, z + 0.06)], fer, N)
+                    for z in ([za + (zs + ray - za) * f for f in (0.3, 0.6)] if self.verre else [*np.arange(za + 1.25, zs - 0.6, 1.25), zs]): F.plan([p(sc - ray, -0.36, z - 0.06), p(sc + ray, -0.36, z - 0.06), p(sc + ray, -0.36, z + 0.06), p(sc - ray, -0.36, z + 0.06)], fer, N)
                     deb = sc + ray
                 b = n
             while b < n:
