@@ -7646,3 +7646,12 @@ Le brief demandait d'abord de rebâtir `haussmann` et `opera` sans rien changer 
 - **Constructions** : relevés et dossiers `*-ville` recopiés du worktree de la première passe (mêmes entrées que v5) ; `dl.polyhaven.org` est refusé ici, l'écorce vient du paquet `royale` comme avant. `garnier` 30 s, `opera` 4 min 30, deux fois chacun (la seconde d'`opera` dans une copie de l'arbre), identiques à l'octet.
 - **Non fait** : la même maison des deux côtés (vues `repli-*` à tailler dans `opera`), le pan diagonal de (392 ; 1062), la marquise vue de dessous, l'angle de la terrasse, la porte fermée en capture, `haussmann` et `augustin`. Aucune suite de rendu, ni le vitest entier. PLAN.md et zones.md non touchés (à leur limite).
 
+## T626 Corrections après relecture du tour de l'Opéra Garnier (27 déc., builder-visual, branche `claude/intelligent-lamport-r873gd`)
+
+Détail : `docs/lieux/garnier.md`, « T626 ». Périmètre resserré par l'orchestrateur en cours de route.
+- **Carte** : `garnier` ne garde qu'un nom, « Place de l'Opéra » (406 ; 913) ; `carte.test.ts` 6 rouges, puis 33 verts. Huit jeux de noms essayés aux cinq tailles d'écran (essai jetable, retiré).
+- **Pan en l'air du palais** : murs du corps haut descendus au sol (`garnier.py`, 60 triangles). `garnier` v7, 1 617 972 octets, 49 789 triangles au pire, 29 appels, 21,3 Mio ; deux constructions identiques à l'octet.
+- **Règle `roule`** (`client/src/zones/cycle.ts`) : `!e.large` ajouté. Mesuré au vrai moteur (`t499-chaine.test.mjs`, essai neuf) : à 8 m/s dans la cour Napoléon, la cour Carrée était demandée à 45,5 m de sa porte en conduisant, 139,8 m sinon ; 139,8 m dans les deux cas après. L'essai échoue sans la correction (vu). `chaine-reelle.mjs` : `B.roule`.
+- **Sonde** `lieu.mjs --seul` ; `notables.json` (`LIGNES`) ; crédit dans `README.md`.
+- **Non fait** : B934 (banque rue Gluck, `repli-*` taillé dans `opera`), B935 (points 5 et 6 de la relecture). `PLAN.md` est à 8 octets de sa limite : les deux lignes de backlog sont dans le rapport, pas dans le fichier.
+- **Non lancé** : aucune suite de rendu (pas d'accord du propriétaire) ; seules deux sondes de vues (`lieu.mjs --vue`), avant et après.

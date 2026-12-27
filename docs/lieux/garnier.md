@@ -97,3 +97,23 @@ Le lieu est dans le jeu (`horsJeu` retiré), à pied : `parent` `opera`, `proto`
 - Porte fermée (paquet de `garnier` absent) : toujours pas regardée sur une capture, la sonde charge les deux lieux.
 - `haussmann` v16 et `augustin` ne sont pas rebâtis. Le tour reste `pietons` : la barrière arrête les voitures au bout du bras (non essayé avec une voiture).
 - Nuit, temps d'image, iPhone, suite de rendu, partie à deux : rien.
+
+## T626, corrections après relecture (27 déc., v7)
+
+Périmètre resserré en route (le propriétaire veut finir vite) : carte, mur en l'air, règle des voitures ; le reste au backlog.
+
+- **Carte** (`client/test/carte.test.ts`, six essais rouges) : le lieu avait quatre noms, dont trois (rues Scribe, Halévy, Gluck) ne trouvaient pas de place à l'ouverture sur les cinq tailles d'écran, et « Place de l'Opéra » (407 ; 905) tombait hors de l'aire. Il n'en garde qu'un, « Place de l'Opéra » en (406 ; 913), sur la boîte du trottoir devant le perron. Huit jeux de noms essayés : chaque rue de plus reste sans place sur trois tailles au moins ; « Opéra Garnier » ramené d'`opera` (235 ; 1082) vers le palais chasse « Place de l'Opéra » sur trois à quatre tailles (les deux noms font 300 m de large à l'échelle d'ouverture). Il reste donc sur le boulevard, à `opera`. Aucun seuil changé ; 33 essais verts.
+- **Pan en l'air** (`commun/garnier.py`, `batir`) : le corps haut (foyer et salle, 57 m de large) n'avait ses deux longs murs que de 26 à 31 m. Le tour du relevé, plus large, ne ferme pas partout dessous : l'épaule du nord (arêtes au nord de `FOND`, non dessinées) et les abords des rotondes laissent voir l'intérieur, donc le ciel sous le mur. Chaque long côté reçoit le mur du tour (`Palais.cote`, travées de 5 m, de 0 à 26 m), du pignon de la scène (60,9) au front (136), 15 cm en retrait du mur haut pour ne jamais être dans le plan d'un mur du relevé. 60 triangles, dans `garnier-palais` : ni appel, ni texture, ni matière de plus.
+- **Voitures** : `docs/lieux/moteur.md`, « Gates reached by car » (règle limitée aux chaînes fermées par des murs ; la cour Carrée ne change plus).
+- **`notables.json`** : quatre lignes nommaient `calmer`, qui ne dessine rien ; elles nomment `LIGNES`, la table des devantures. **`README.md`** : crédit du relevé du tour (OpenStreetMap, Ville de Paris).
+- **Sonde** : `node test/lieu.mjs <nom> --seul --vue x,y,cap` monte le lieu sans son parent (catalogue d'essai, comme pour un lieu hors jeu) : ses vues `repli-*` se voient enfin.
+
+**Mesuré** (`node test/lieu.mjs garnier`) : v7 1 617 972 octets (v6 : 1 617 404), 1 208 022 téléchargés, 49 789 triangles au pire (+ 60), 29 appels, 21,3 Mio de textures. Deux constructions identiques à l'octet. `opera` (v6) et `haussmann` non rebâtis : aucun de leurs fichiers ne change. Aucun programme de shader nouveau (aucune matière ni texture ajoutée).
+
+**Vu** (planche avant et après, mêmes points, les deux lieux montés) : de (392 ; 1062) cap 284 la barre claire entre la rotonde et l'aile a disparu, un mur à travées ferme l'intervalle ; de (317 ; 1000) cap 315 et (309 ; 990) cap 0 le trait en travers du ciel a disparu ; (312 ; 1024) cap 330 : rien à voir avant comme après. Appels inchangés (53, 40, 46, 45).
+
+**Non fait, au backlog.**
+- **B934, échange de la banque rue Gluck.** Confirmé par la sonde `--seul` : sans `opera`, de (400 ; 1058) cap 100 et (347 ; 1072) cap 60, on voit un immeuble ordinaire à boutiques là où `opera` dessine le dos de la banque (arcades sombres). Pas tenté : `voisin.au_loin('opera', …)` rend bien les triangles de la banque, mais avec les matières d'`opera`, qui lisent sa feuille peinte ; `garnier` n'a pas cette texture (2,7 Mio de reste) et le brouillon ne sait pas la cuire en couleurs de sommet (`CUITS` n'existe que dans `partage.py`). Autre voie, non pesée : garder `opera` monté tant qu'on est dans le tour (43 à 57 appels au lieu de 36 à 38).
+- **B935, points 5 et 6 de la relecture.** Flanc nu du perron au coin ouest, (404,5 ; 916) cap 70 ; fenêtre blanche à l'est, (444 ; 995) et (461 ; 990) cap 180 ; soubassement nu de la banque rue Gluck, (400 ; 1058) cap 100 (c'est `siege_banque.py` : rebâtir `opera`) ; exceptions `marche-mur-invisible` gardées telles quelles (terrasse, 10 cases ; `opera`, 1).
+
+**Limites** : le mur neuf n'a été vu qu'à la caméra du jeu, de quatre points, de jour ; pas de près, pas d'en haut (il n'y a toujours pas de terrasse à 26 m entre le tour et le corps haut : invisible du sol). Porte fermée (`opera --seul`) : option faite, vue non prise. Temps d'image, iPhone, nuit, suite de rendu : rien.
