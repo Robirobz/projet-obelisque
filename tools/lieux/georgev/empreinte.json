@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 4,
+  "version": 5,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -744,8 +744,15 @@
      14.0,
      "louisvoyageur-b"
     ]
-   ]
+   ],
+   "angle_deco": {
+    "coin": [
+     -35.1,
+     192.2
+    ],
+    "haut": 25.9
+   }
   }
  },
- "sha256": "f2ddb6d3e95b35d5c9e6b9a68b9dcb63ab6d75c28889d0d86d5ceae559f2dc89"
+ "sha256": "34e22560b6c11bf90b92619f1305dfcae21dc062696ae88ab5f6ed3a20acf938"
 }
