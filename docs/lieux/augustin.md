@@ -71,3 +71,7 @@ Teintes et formes d'arbres par genre à l'estime ; lampadaires à lanternes remp
 ## T451 (26 déc.)
 
 Façades de l'atlas sculpté, `relief` plafonné à 1,5 : 48 162 triangles (51 718 avant). À relief 2 partout, 77 573 : hors budget. T455 peut monter à 2 les fronts proches de la porte.
+
+## T571 (27 déc.)
+
+Paquet v9. Pignons taillés (`tronchet.md`, T571). Le dos des deux abris d'arrêt (y 139 et 284) était un panneau gris plein devant une vitrine ; c'est la glace des vitrines, déjà chargée : la vitre claire du Havre aurait coûté une texture (1 Mio) et 45 ko, au-dessus des deux plafonds. `caches.txt` refait. 2 073 056 octets (24 096 libres), 59 490 triangles au pire (510 libres), 36 appels, 23,0 Mio.

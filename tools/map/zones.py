@@ -200,6 +200,8 @@ def main():
         globals()[nom] = lambda s, P: module.construire(nom, zones[nom])
     sim, vie, mailles, textures, mats, releve, *reste = globals()[nom](src, projection())
     inst = reste[0] if reste else []
+    from pignons import degager
+    print('pignons nus ôtés devant une façade : %.0f m²' % degager(nom, mailles, mats))
     b64, brut = paquet(nom, z['version'], sim, vie, mailles, textures, mats, inst)
     os.makedirs(F.SORTIE, exist_ok=True); dest = os.path.join(F.SORTIE, F.nom_paquet(nom, zones[nom]))
     open(dest, 'wb').write(b64); F.empreinte(nom, zones[nom])

@@ -4,10 +4,10 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { charger } from './lieu/index.mjs';
 
 const lire = f => fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
-/** Commerces sans enseigne : fermés, à louer, ou derrière une façade de pierre. */
-const MUETS = ['ferme1', 'ferme2', 'gris', 'louer'];
+/** Commerces sans enseigne : un rideau de fer baissé (T571 : les autres locaux vides annoncent leur ouverture). */
+const MUETS = ['ferme2'];
 /** Lieu : [commerces, dont ceux à enseigne]. */
-const LIEUX = { tronchet: [50, 46], havre: [26, 26], haussmann: [25, 25], augustin: [36, 36] };
+const LIEUX = { tronchet: [50, 49], havre: [26, 26], haussmann: [25, 25], augustin: [36, 36] };
 /** Un mur à commerces hors de `rangees.json`, repère du lieu [x0, y0, x1, y1] : le pied des maisons du grand magasin de l'est du boulevard. */
 const AUSSI = { haussmann: [[-15.2, 207.3, -15.4, 296]] };
 const FICHES = Object.fromEntries(Object.keys(LIEUX).map(nom => [nom, JSON.parse(lire(`tools/lieux/${nom}/fiche.json`)).paquet.style]));
@@ -118,6 +118,12 @@ describe('T553, T557 : les noms', () => {
     const nu = s => s.normalize('NFD').replace(/[^A-Za-z0-9]/g, '').toLowerCase();
     const ecart = (a, b) => { let L = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const M = [i]; for (let j = 1; j <= b.length; j++) M[j] = Math.min(L[j] + 1, M[j - 1] + 1, L[j - 1] + (a[i - 1] !== b[j - 1])); L = M; } return L[b.length]; };
     for (const [vrai, jeu] of table) expect(ecart(nu(vrai), nu(jeu)), `${vrai} / ${jeu}`).toBeGreaterThanOrEqual(2);
+    // T571 : et de deux sons, à peu près : « Gérard Dorelle » et « Krispy Crumb » différaient assez à l'œil, pas à l'oreille
+    const son = v => nu(v).replace(/in$/, '5').replace(/eaux?|aux?/g, 'o').replace(/ou|oo/g, 'u').replace(/ph/g, 'f').replace(/qu|ck|c(?![eiyh])|q/g, 'k').replace(/c(?=[eiy])/g, 's').replace(/y/g, 'i').replace(/h|(?<=m)b$/g, '').replace(/ai|ei/g, 'e').replace(/ee/g, 'i').replace(/(.)\1+/g, '$1').replace(/e?s?$/, '');
+    // à un seul son de leur modèle, laissés en attendant l'avis du propriétaire (T571) : « Saint-Jacques » et « Pop Martin »
+    const aTrancher = ['Saint James', 'Pop Mart'];
+    for (const [vrai, jeu] of table.filter(q => !aTrancher.includes(q[0]))) expect(ecart(son(vrai), son(jeu)), `à l'oreille, ${vrai} / ${jeu} : ${son(vrai)} / ${son(jeu)}`).toBeGreaterThanOrEqual(2);
+    for (const [a, b] of [['Gérard Darel', 'Gérard Dorelle'], ['Krispy Kreme', 'Krispy Crumb'], ['Petit Bateau', 'Petit Bato']]) expect(ecart(son(a), son(b)), b).toBeLessThan(2);
     expect(ecart('fnac', 'fnoc')).toBe(1);
     const code = ['enseignes_rue', 'boutiques', 'pieces_vitrine', 'enseignes_luxe', 'boutiques_luxe', 'pieces_luxe', 'malesherbes', 'boutiques_boulevard'].map(f => lire(`tools/lieux/commun/${f}.py`)).join('\n'), fiches = Object.values(FICHES).concat(['royale', 'madeleine'].map(n => JSON.parse(lire(`tools/lieux/${n}/fiche.json`)).paquet.style.commerces)).map(f => JSON.stringify(f)).join('\n');
     // les mots courants (« Orange », « Paul ») ne sont cherchés que comme texte d'enseigne

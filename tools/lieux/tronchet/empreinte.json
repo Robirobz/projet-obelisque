@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 15,
+  "version": 16,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -24,6 +24,7 @@
    },
    "pas_sol": 4,
    "genre": "rue",
+   "sel": 2,
    "gorge": 14.0,
    "hauteur": 22.0,
    "maisons": true,
@@ -664,7 +665,7 @@
      -1,
      761.6,
      770.9,
-     "petitvoilier"
+     "baleine"
     ],
     [
      -1,
@@ -922,5 +923,5 @@
    "blocs": 2
   }
  },
- "sha256": "22f23bf8ac55cb671a0732d802fd7b142f133ab4b662dd984e9d641b767e9995"
+ "sha256": "cbd1b838b6d655c5245ceb24a61ce32705e3ed87c80d5f92199c4eba3f5ca179"
 }
