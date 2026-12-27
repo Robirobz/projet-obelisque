@@ -8,7 +8,7 @@ Cotes : `docs/details-arc.md`, `docs/details-etoile.md`. Parent `georgev` (chaî
 - **Aire** : six boîtes tournées de 30° (disque de 127,5 à 132 m), la boîte des Champs, onze bouts d'avenue de 14 m fermés. Grilles des jardins sur les côtés du polygone. Là où une boîte mord un front, le mur devient un solide.
 - **L'Arc** : volume simple au brouillon, refait par T617 (plus bas).
 - **Sol** : une feuille de 512 × 736. Circulation automatique : aucune (voies communes à toute la carte), voitures garées en épis sur l'anneau (T683 : plus aucune dans les axes de l'Arc, voir plus bas).
-- **Pour le raccord** : `voisin` chez `georgev`, `repli` ici, puis ôter `horsJeu`, puis `lieu.py --catalogue`. `ZONES_PROTO` à 10. Serveur : `LOIN` à porter à 2 500 (`details-etoile.md`).
+- **Pour le raccord** : `voisin` chez `georgev`, `repli` ici, puis ôter `horsJeu`, puis `lieu.py --catalogue`. `ZONES_PROTO` à 11 (T695). Serveur : `LOIN` à porter à 2 500 (`details-etoile.md`).
 - **Notables** : rangs 1 et 2 « à faire » (T615) : l'Arc, les hôtels des Maréchaux, la tombe, l'hôtel Landolfo-Carcano, le cinéma.
 - **Reste** : façades de Hittorff, commerces, candélabres propres à la place (espacés 3 fois plus qu'en rue pour tenir le budget), écorce reprise du paquet `royale` (Poly Haven hors réseau).
 

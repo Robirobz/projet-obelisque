@@ -13,7 +13,7 @@ Un lieu tient dans 250 × 500 m environ. Chaque porte tombe entre deux rues de c
 | 3 | `georgev` | -1465 à -1890 | 425 m | rue | rues de Berri, Bauchart, Washington, Bassano, Balzac, Galilée ; avenue George-V |
 | 4 | `etoile` | -1890 à -2300 | 410 m | à écrire | rue Arsène-Houssaye, l'Arc, l'anneau, douze avenues, hôtels d'angle |
 
-**Décidé (propriétaire, 27 déc.)** : les quatre d'affilée, jusqu'à l'Arc. À la suite de `champs` v6 (Petit Palais refait, PR #274). Rangs 20 à 23, `proto` 10 : 16 à 19 et 9 sont aux rues de liaison.
+**Décidé (propriétaire, 27 déc.)** : les quatre d'affilée, jusqu'à l'Arc. À la suite de `champs` v6 (Petit Palais refait, PR #274). Rangs 20 à 23, `proto` 11 (T695) : 16 à 19 et 9 sont aux rues de liaison.
 
 Chacun ne s'ouvre que depuis le précédent : l'ordre de fabrication est 1, 2, 3, 4.
 
@@ -49,7 +49,7 @@ Anneau autour de (-896 ; -2), rayon 18 m ; contre-allées jusqu'à 78 m. Six bas
 - **Douze avenues**, dans l'ordre : Champs-Élysées, Friedland, Hoche, Wagram, Mac-Mahon, Carnot, Grande-Armée, Foch, Victor-Hugo, Kléber, Iéna, Marceau. 62 feux, 296 bornes.
 - Les hôtels d'angle ferment la place à 130-140 m du centre, derrière Tilsitt (nord) et Presbourg (sud).
 
-## Ce qui bloque (à jour, T690)
+## Ce qui bloque (à jour, T694)
 
 Réglé : les lieux sont en jeu jusqu'à l'Arc ; la borne des positions est à 2 500 m (`BORNE_M`), à redéployer à la main ; `champs` a sa vue lointaine ; l'Arc est bâti en triangles dans `etoile`, avec une vue lointaine dans `georgev`.
 

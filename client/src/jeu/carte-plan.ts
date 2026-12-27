@@ -63,7 +63,7 @@ export function lieux(zones: readonly ZoneCat[], ouvre: (z: ZoneCat) => boolean 
   ...zones.map(z => ({ boites: z.aire, jardin: !!z.carte.jardin, ouvert: ouvre(z), dessin: z.carte.dessin ?? [], noms: [...z.carte.noms.map(nom(z.aire)), ...(z.carte.reperes ?? []).map(signe)] }))];
 }
 
-/** Vrai si ce point (est, nord) est dans un de ces lieux. Les boîtes sont rangées par cases de 64 m au premier appel (T690 : l'ouverture
+/** Vrai si ce point (est, nord) est dans un de ces lieux. Les boîtes sont rangées par cases de 64 m au premier appel (T694 : l'ouverture
  *  le demande des centaines de milliers de fois, sur plus de 300 boîtes). */
 export function surLieu(L: readonly Lieu[], e: number, n: number): boolean {
   const x = e * CR - n * SR, y = e * SR + n * CR, cle = (i: number, j: number) => i * 4096 + j;
@@ -95,7 +95,7 @@ export function cadrer(pts: readonly Pt[], w: number, h: number, [ht, dr, ba, ga
   const jx = Math.min(lx, w - ga - dr - (e1 - e0) * k), jy = Math.min(ly, h - ht - ba - (n1 - n0) * k);
   return { e: (e0 + e1) / 2 + (dr + jx - ga) / 2 / k, n: (n0 + n1) / 2 + (ht - ba - jy) / 2 / k, k };
 }
-/** La vue d'ouverture (T690) : tous les lieux ouverts (`pts`) quand leurs noms tiennent ; sinon de plus en plus près, centrée sur
+/** La vue d'ouverture (T694) : tous les lieux ouverts (`pts`) quand leurs noms tiennent ; sinon de plus en plus près, centrée sur
  *  `moi` sans sortir du plan, jusqu'à ce que chaque nom dont le point est à l'écran y tienne (un peut manquer sous 340 px de haut).
  *  Les autres noms s'atteignent en faisant glisser. */
 export function ouvrir(pts: readonly Pt[], noms: readonly Nom[], moi: Pt, w: number, h: number, large: (n: Nom) => number, gene: (e: number, n: number) => boolean, marge: readonly number[] = [0, 0, 0, 0]): Vue {
@@ -120,7 +120,7 @@ export function entre(a: Vue, b: Vue, s: number): Vue {
   return { e: a.e + (b.e - a.e) * q, n: a.n + (b.n - a.n) * q, k };
 }
 
-/** Où peut s'écrire le nom d'un lieu de l'écran d'ouverture (T688, T690) : cet écran [est, nord, est, nord], puis ce qu'y couvrent le bouton de la carte, celui qui ferme
+/** Où peut s'écrire le nom d'un lieu de l'écran d'ouverture (T688, T694) : cet écran [est, nord, est, nord], puis ce qu'y couvrent le bouton de la carte, celui qui ferme
  *  et la légende (index.html ; `marge` : les encoches, haut, droite, bas, gauche). En mètres, donc fixe sur le plan quand on glisse ou pince.
  *  Le plan va de l'Étoile à la cour Carrée : cadré au plus juste, un nom écrit à côté de son lieu sortait de l'écran ou passait sous un bouton. */
 export function champLibre(v: Vue, w: number, h: number, [ht, dr, ba, ga]: readonly number[] = [0, 0, 0, 0]): number[][] {

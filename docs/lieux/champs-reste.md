@@ -1,4 +1,4 @@
-# Champs-Élysées jusqu'à l'Étoile : fond de tâches (T611 à T690)
+# Champs-Élysées jusqu'à l'Étoile : fond de tâches (T611 à T694)
 
 Lieux `champs`, `rondpoint`, `elysees`, `georgev`, `etoile`. Détail : `docs/lieux/<nom>.md`. Une ligne par point ; rayé = réglé.
 
@@ -25,5 +25,5 @@ Sans numéro :
 - Du Rond-Point, (-846 ; 129,4) cap 0 : la bouche d'avenue du nord donne sur un grand vide bleu pâle.
 - Porte x -600 fermée : bande d'horizon ; fond de rue du sud-ouest.
 - Porte x -1000 : ressaut des boîtes d'aire (y 32,9 contre 33,25).
-- Niveau serveur : `ZONES_PROTO` 10 sert à la fois à `vendome` (main, sans les 2 500 m) et aux lieux des Champs. Un serveur déployé depuis main avant cette PR ouvrirait ces derniers en ligne et y arrêterait le joueur. Redéployer depuis main après la fusion ; monter à 11 sinon (fiches).
+- Niveau serveur : ces quatre lieux ont `proto` 11 (T695 ; `vendome` reste à 10, qu'un serveur de `main` annonce en s'arrêtant à 2 000 m). Le serveur en ligne est à redéployer après la fusion, sinon ils restent fermés en ligne, barrière dressée.
 - Jamais lancé : suites de rendu, temps d'image, iPhone.

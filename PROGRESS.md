@@ -7958,12 +7958,18 @@ Détail : `docs/lieux/garnier.md`, « T626 ». Périmètre resserré par l'orche
 - **Non fait** : B934 (banque rue Gluck, `repli-*` taillé dans `opera`), B935 (points 5 et 6 de la relecture). `PLAN.md` est à 8 octets de sa limite : les deux lignes de backlog sont dans le rapport, pas dans le fichier.
 - **Non lancé** : aucune suite de rendu (pas d'accord du propriétaire) ; seules deux sondes de vues (`lieu.mjs --vue`), avant et après.
 
-## T690 (Champs) — carte ouverte près du joueur, fusion de main, papiers (27 déc. 2026, branche `claude/dazzling-shannon-8m43oy`)
+## T694 (Champs) — carte ouverte près du joueur, fusion de main, papiers (27 déc. 2026, branche `claude/dazzling-shannon-8m43oy`)
 
-- **Numéro en double** : main a aussi un T690 (place Vendôme, `t690-vendome.test.mjs`) et a pris B1005. Aucun identifiant de fond de tâches créé ici.
+- **Numéro en double** : cette tâche portait le numéro 690, que `main` a donné à la place Vendôme (`t690-vendome.test.mjs`) ; renommée T694 (T695). B1005 est à `main`.
 - **Carte** : `carte-plan.ts`, `ouvrir` : le plan entier quand tous les noms tiennent, sinon de plus en plus près (pas de 8 %), centré sur le joueur, arrêté aux bords du plan. Le champ (dedans, hors des boutons) ne vaut que pour les noms dont le point est à l'écran ; les autres se posent aussi et s'atteignent en glissant. `surLieu` range les boîtes par cases de 64 m : sans cela l'ouverture prenait 244 à 376 ms en Node, ensuite 2 à 66 ms ; dans le jeu (rendu logiciel, avant la fusion) 10 à 51 ms.
 - **Essai** : ouverture essayée depuis chaque nom de lieu et l'Étoile sur 5 écrans ; sans le resserrement, 6 cas rouges.
 - **Regardé** (avant la fusion, 568 × 320 et 932 × 430, Concorde et Étoile) : le petit écran serre autour du joueur, le grand montrait tout le plan. Après la fusion, regardé de nouveau : 932 × 430 montre encore tout le plan en jeu (l'essai, à police plus large, y serre).
 - **Fusion de main** (Opéra, Saint-Lazare, Vendôme) : places de noms de T688 (coins 5 à 8) puis de T693 (9 et 10) ; `brouillon.py` garde les deux ; `t550-conduite.mjs` compte 2 000 étapes pour les cinq lieux des Champs (17 cas rouges sans cela). Aucun paquet commun aux deux côtés.
 - **Niveau serveur** : voir `docs/lieux/champs-reste.md`.
 - **Non lancé** : suites de rendu, vitest entier, iPhone.
+
+## T695 — niveau serveur 11 pour les Champs, comptes d'étapes (27 déc. 2026, branche `claude/dazzling-shannon-8m43oy`)
+
+- `ZONES_PROTO` 11 ; `proto` 11 pour `rondpoint`, `elysees`, `georgev`, `etoile` (catalogue régénéré, aucun paquet rebâti) ; `vendome` reste à 10. Raison : un serveur déployé depuis `main` dit 10 et arrête les positions à 2 000 m.
+- Essai `t695-niveau.test.mjs` (vrais paquets, vrai moteur) : à 10, `vendome` s'ouvre, `rondpoint` reste au repos, sa barrière visible ; à 11 les deux s'ouvrent. Le relais lui-même n'est pas dans cet essai (`relais.test.mjs` vérifie `z`).
+- Comptes d'étapes de `t550-conduite` : une étape par image (`imageZones(true)`), lieu seul au catalogue, images comptées pendant l'état `chantier`. Mesurés : champs 3 765, rondpoint 3 389, elysees 1 101, georgev 1 092, etoile 1 677, rivoli 2 071, vendome 2 103 ; même mesure sur `garnier` : 2 270 (table : 2 350). Essai de mesure jetable, non gardé.

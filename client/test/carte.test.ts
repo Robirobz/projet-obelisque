@@ -18,7 +18,7 @@ const dedans = (p: Pt[], [e, n]: Pt): boolean => {
 // largeur d'un texte, un peu large (police système : 0,58 em de moyenne en gras)
 const large = (n: Nom) => n.t.length * corps(n) * 0.58;
 const tri = (L: ReturnType<typeof lieux>) => [...L.flatMap(l => l.noms.filter((n, i) => !n.signe && i === 0)), ...L.flatMap(l => l.noms.filter((n, i) => !n.signe && i > 0)), ...L.flatMap(l => l.noms.filter(n => n.signe))];
-// l'ouverture du jeu (T690) : `moi`, ma position sur le plan
+// l'ouverture du jeu (T694) : `moi`, ma position sur le plan
 const ouverture = (zones: ZoneCat[], w: number, h: number, moi: Pt = [0, 0]) => { const L = lieux(zones); return { L, v: ouvrir(L.flatMap(l => l.boites.flatMap(coins)), tri(L), moi, w, h, large, (e, n) => surLieu(L, e, n)) }; };
 const boite = (p: { nom: Nom; x: number; y: number; w: number }) => [p.x, p.y - corps(p.nom) * 0.62, p.x + p.w, p.y + corps(p.nom) * 0.62];
 const ECRANS = [[568, 320], [667, 311], [667, 375], [844, 390], [932, 430]];
@@ -39,7 +39,7 @@ describe('le fond et le jeu se superposent', () => {
 });
 
 describe('les lieux viennent du catalogue', () => {
-  // T690 : le cadre d'ouverture suit le joueur ; les règles d'avant valent pour tout nom dont le point est à l'écran
+  // T694 : le cadre d'ouverture suit le joueur ; les règles d'avant valent pour tout nom dont le point est à l'écran
   const centres = () => [versNord(0, 0), ...ZONES.flatMap(z => z.carte.noms.map(([, x, y]) => versNord(x, y))), versNord(-1890, 0)];
   it.each(ECRANS)('à l\'ouverture (%i × %i), où que je sois : je me vois, les noms du cadre et ceux d\'à côté tiennent, sans se toucher ni passer sous un bouton', (w, h) => {
     const boutons = [[56, 4, 104, 52], [w - 54, 6, w - 10, 50], [w - 142, h - 52, w - 10, h - 8]], tolere = h < 340 ? 1 : 0;
