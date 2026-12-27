@@ -7540,3 +7540,11 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 - Vélo décalé et roulé : roulis de la face appliqué à l'engin seul, et en vol. Une seule règle (`jeu/assiette.ts`) pour l'engin et le pilote ; deux roues d'aplomb en travers, pilote cabré avec l'engin.
 - Au pied d'une face les roues entraient dans le verre : cabré pris sous les deux trains, hauteur `appui`.
 - Vu en capture (moto de la place, vélo, trottinette, moto de course ; face, sommet, vol, retombée) : pilote sur l'engin. Reste : après la retombée en trottinette le pilote est tombé, couché à plat sur la face (B911) ; une roue de vélo semble mordre le pavé à la jonction.
+## T581 : la bulle de verre et le parvis de la cour de Rome (27 déc., builder-visual, branche `claude/t581-cour-de-rome`)
+
+Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici, ce qui a coûté.
+
+- **Triangles** : le premier jet dépassait de 2 163. Percer un maillage par quatre plans entiers coupait tout le sol (+178) : `percer` ne taille que les triangles qui touchent la trémie. Le dallage coupé triangle par triangle en faisait 590, bande par bande 217.
+- **Détail à portée** : seules les copies (`inst`) sortent du compte au pire endroit ; la `portee` d'un maillage est comptée quand même par `lieu.mjs`.
+- **Ton cuit face par face** : l'ombre de la gare découpait le cercle clair en morceaux bleus et beiges ; il a un ton fixe.
+- **Rebâtir** : le relevé demande api.openstreetmap.org et opendata.paris.fr ; un environnement à réseau limité doit les autoriser.
