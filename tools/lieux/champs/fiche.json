@@ -2,7 +2,7 @@
   "//": "Brouillon de lieu.py --nouveau : `aire`, `voile`, `coiffes`, `ecran` sont réécrits à chaque construction, sauf ceux que nomme `style.main`.",
   "rang": 7,
   "paquet": {
-    "version": 1,
+    "version": 3,
     "constructeur": "champs",
     "releve": {
       "bbox": [
@@ -32,6 +32,51 @@
       "allege": 1,
       "main": [
         "voile"
+      ],
+      "pieces": [
+        {
+          "piece": "marcheur",
+          "x": -594.4,
+          "y": -39.4,
+          "cap": 12
+        },
+        {
+          "piece": "clemenceau",
+          "x": -522.2,
+          "y": -53.6,
+          "cap": 135
+        },
+        {
+          "piece": "coq",
+          "x": -533.1,
+          "y": 109.8,
+          "cap": 0,
+          "cote": 12.0
+        },
+        {
+          "piece": "marigny",
+          "x": -646.7,
+          "y": 86.9,
+          "cap": 0
+        },
+        {
+          "piece": "vasque",
+          "x": -296.98,
+          "y": 87.25,
+          "cap": -90
+        },
+        {
+          "piece": "vasque",
+          "x": -296.86,
+          "y": -88.84,
+          "cap": 90
+        },
+        {
+          "piece": "vasque",
+          "x": -559.33,
+          "y": 87.46,
+          "cap": -90
+        }
       ]
     }
   },

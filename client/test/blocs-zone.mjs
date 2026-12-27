@@ -37,6 +37,6 @@ export async function boulevard() {
   for (const m of [...P.mailles.filter(q => !/^(loin-|porte-)opera/.test(q.nom)), ...Q.mailles.filter(q => !q.modele && !/^(repli-|porte$)/.test(q.nom)).map(q => ({ ...q, nom: q.nom.replace(/^opera-/, 'haussmann-') }))]) noms.set(m.nom, noms.has(m.nom) ? reunir({ mailles: [noms.get(m.nom), m] }, m.nom) : m);
   const poses = new Map(); for (const p of [P.inst[0].poses, Q.inst[0].poses]) for (let i = 0; i < p.length; i += 5) poses.set(JSON.stringify([...p.slice(i, i + 5)]), [...p.slice(i, i + 5)]);
   const deux = k => [...P.vie[k], ...Q.vie[k]], paquet = { ...P, mailles: [...noms.values()], mats: [...new Map([...P.mats, ...Q.mats].map(m => [m.nom, m])).values()], inst: [{ ...P.inst[0], poses: Float32Array.from([...poses.values()].flat()) }],
-    sim: { ...P.sim, aire: [...P.sim.aire, ...Q.sim.aire], solides: union(P.sim.solides, Q.sim.solides), trottoirs: [...P.sim.trottoirs, ...Q.sim.trottoirs] }, vie: { ...P.vie, garees: deux('garees'), mobilier: deux('mobilier') } };
+    sim: { ...P.sim, aire: [...P.sim.aire, ...Q.sim.aire], solides: union(P.sim.solides, Q.sim.solides), trottoirs: [...P.sim.trottoirs, ...Q.sim.trottoirs] }, vie: { ...P.vie, garees: deux('garees'), mobilier: deux('mobilier'), velos: deux('velos') } };
   return { paquet, ouest, est };
 }

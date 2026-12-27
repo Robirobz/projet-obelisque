@@ -12,6 +12,8 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 26 Dec: T562, `champs` v2: Grand Palais porch, pont Alexandre III, théâtre Marigny, grille du Coq, Clemenceau, de Gaulle (own figure, easy to remove), three basins; pack nearly full; frame time and iPhone not verified.
+- 26 Dec: T557, rue du Havre: 29 real shopfronts, brasserie, passage entrance, lycée Condorcet on two levels; packs `havre` v9, `haussmann` v11, `tronchet` v13; frame time and iPhone not verified.
 - 26 Dec: T556, `royale` split: `madeleine` is its child and the parent of `tronchet`, gate at y 443; church unchanged from the street; packs `royale` v24, `madeleine` v1, `tronchet` v12; frame time and iPhone not verified.
 - 26 Dec: T551, findings of the boulevard review fixed: red and white gate barriers, bare gable behind the ghost building, leaf shreds, cut signs, dresses, Opera fence, skirt; five packs rebuilt; frame time and iPhone not verified.
 - 26 Dec: T554, Cercle national des armées and Pépinière barracks drawn from photos (`cercle.py`, `augustin` v4: 58,878 triangles, 23.0 MiB); statues estimated; frame time and iPhone not verified.

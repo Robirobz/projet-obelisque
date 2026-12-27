@@ -2,7 +2,7 @@
 // joueurs (reconnus à la hauteur de leur genre, shared/montures.ts), les gens qu'on heurte, et ce que le dessin lit.
 import { hypot } from '@shared/maths';
 import { G_SCOOTER, GENRES, genreDe } from '@shared/montures';
-import { chezElle, descendre, ecartee, lacher, M_MONTE, M_RIEN, makeDeuxRoues, makeMonture, makeParc, makeTrotts, monter, pasTrott, placeLibre, poidsTrott, prendre, rendre, trottProche, veillerZone, type Autour, type Pose2 } from '@shared/trottinette';
+import { chezElle, descendre, ecartee, lacher, M_MONTE, M_RIEN, makeDeuxRoues, makeMonture, makeParc, makeTrotts, makeVelos, monter, pasTrott, placeLibre, poidsTrott, prendre, rendre, trottProche, veillerZone, type Autour, type Pose2 } from '@shared/trottinette';
 import { floorPed, memeNiveau, staggerPed } from '@shared/punch';
 import { free } from '@shared/actor';
 import { BODY_R, knockPed } from '@shared/peds';
@@ -26,7 +26,7 @@ import { jeSuisAssis } from './siege';
 import { enTir } from './biathlon';
 
 const RUE = makeDeuxRoues(world.props);
-export const trotts = [...makeTrotts(), ...makeParc(), ...RUE], maTrott = makeMonture();
+export const trotts = [...makeTrotts(), ...makeParc(), ...makeVelos(), ...RUE], maTrott = makeMonture();
 roues.liste = trotts;
 /** Heurter quelqu'un : au-delà de V_HEURT on titube tous les deux, au-delà de V_TOMBE on tombe (m/s). */
 export const V_HEURT = 3, V_TOMBE = 5;

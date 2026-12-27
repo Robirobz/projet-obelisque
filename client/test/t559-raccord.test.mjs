@@ -31,8 +31,8 @@ describe('T559 : le boulevard et l’Opéra', () => {
     expect([P.parent, P.proto, P.porte]).toEqual(['haussmann', ouest.cat.proto, -2]);
     for (const z of ZONES) if (z !== P && ['haussmann', 'havre', 'augustin', 'tronchet'].includes(z.nom)) expect(Math.hypot(z.x - P.x, z.y - P.y), z.nom).toBeGreaterThan(210);
   });
-  it('rien de perdu du lieu d’avant (v10) : solides, arbres, mobilier, voitures garées, compte par compte', () => {
-    expect([paquet.sim.solides.length, paquet.inst[0].poses.length / 5, paquet.vie.mobilier.length, paquet.vie.garees.length]).toEqual([273, 78, 141, 44]);
+  it('rien de perdu du lieu d’avant (v12) : solides, arbres, mobilier, voitures garées, vélos, compte par compte', () => {
+    expect([paquet.sim.solides.length, paquet.inst[0].poses.length / 5, paquet.vie.mobilier.length, paquet.vie.garees.length, paquet.vie.velos.length]).toEqual([273, 78, 141, 44, 6]);
     const compte = tag => paquet.sim.solides.filter(s => s.tag === tag).length;
     expect(['arbre', 'borne', 'potelet', 'feu', 'reverbere', 'terrasse', 'corbeille', 'kiosque'].map(k => compte(`zone-${k}`))).toEqual([73, 79, 52, 14, 37, 2, 15, 1]);
   });
