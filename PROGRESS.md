@@ -7539,3 +7539,7 @@ Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici,
 ## T617 : lieu `clichy` (rue d'Amsterdam haute et place de Clichy), 27 déc. 2026
 
 Premier jet hors du jeu : fiche `croisee` en repère tourné, paquet `clichy-v1`, monument Moncey (`commun/moncey.py`, pièce `moncey`, d'après la vue Panoramax a637d124), voitures garées, `notables.json`, `docs/details-clichy.md`, commerces dans `commerces.md`. `lieu.mjs clichy` OK. Suites de rendu et vitest entier non lancés. Reste : Wepler, cinéma, édicule, immeuble moderne et angle rose, commerces dessinés, raccord à `amsterdam`, T611.
+
+## T619 : place de Clichy, volumes, lumière et sol (27 déc. 2026)
+
+Paquet `clichy-v2`, constructeur `clichy` (`tools/lieux/commun/clichy.py`). Sol de la place regrisé et marqué (anneau à trois files, piste cyclable), îlots gris à bordure claire, trois causes de pans aveugles traitées (`etages`, `epaisseur` des îlots minces, `batis` au bord du cadre), `etages_max` 8, monument Moncey porté à 14 m et groupe refait. Mesuré par `lieu.mjs` : 955 004 octets (974 956 avant), 22 589 triangles au pire (21 123), 24 appels (24). `npm run check -- --lieu clichy` vert. Non fait : hauteur du monument recoupée en ligne (réseau refusé), essai du marquage, pan nu au fond de la rue de Saint-Pétersbourg, suites de rendu, vitest entier. Détail : `docs/lieux/clichy.md`.
