@@ -1,6 +1,6 @@
 // T381 : ce qu'un lieu doit déclarer pour s'ouvrir derrière un autre (docs/domaines/zones.md, « Chained zones »). Lu par la règle
 // `catalogue` du contrôle des lieux et par zones-chaine.test.mjs.
-import { boiteAire, LOIN_M, sansMurs } from '@shared/zones';
+import { boiteAire, CARREFOUR_MAX, LOIN_M, sansMurs } from '@shared/zones';
 
 /** Distance entre deux portes d'une même zone au-delà de laquelle l'une part sans qu'on le voie quand l'autre charge (VUE_M +
  *  REGLES.PRES). Plus près, elles doivent se cacher l'une à l'autre, à SEPAREES m au moins (sinon aucune des deux zones ne cède). */
@@ -17,10 +17,23 @@ export const liens = zones => zones.flatMap(b => (b.liens ?? []).map(l => ({ ...
 /** Deux boîtes d'aire ont-elles un point commun (à 2 m près, par points) ? */
 const recouvre = (z, q) => q.aire.some(([x, y, hw, hh, a = 0]) => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180), n = Math.ceil(hw), m = Math.ceil(hh);
   for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) { const u = hw * (2 * i / n - 1), v = hh * (2 * j / m - 1); if (dans(z, x + u * c - v * s, y + u * s + v * c, 0)) return true; } return false; });
+/** T582 : ce qu'un carrefour (sa zone et ses voisines) dessine au plus, somme des pires endroits de chaque paquet (bornes prudentes : la vue
+ *  n'en voit jamais autant). Restent 20 appels et 110 000 triangles de la vue pour les gens, les voitures et le ciel. */
+export const CARREFOUR = { appels: 130, triangles: 240_000, textures: 88 * 1024 * 1024 };
+/** `mesures` : { nom: { appels, triangles, textures } }, les valeurs des règles `budget-*` des lieux du groupe. */
+export function defautsCarrefour(zone, mesures) {
+  const noms = [zone.nom, ...zone.carrefour ?? []].filter(n => mesures[n]);
+  return Object.entries(CARREFOUR).flatMap(([cle, max]) => { const s = noms.reduce((t, n) => t + mesures[n][cle], 0);
+    return s > max ? [`${zone.nom} : carrefour ${noms.join(', ')} : ${cle} ${Math.round(s)} au-delà de ${max}`] : []; });
+}
 /** `garees(nom)` : vrai si le lieu a des voitures garées prenables. */
 export function defautsChaine(zones, garees = () => false) {
   const faux = [], dire = (z, t) => faux.push(`${z.nom} : ${t}`), LIENS = liens(zones);
   const parente = z => zones.find(q => q.nom === z.parent), portesDe = z => [...LIENS.filter(l => l.a && (l.a === z || l.b === z)), ...zones.filter(q => q.parent !== undefined && (q === z || q.parent === z.nom))];
+  /** T582 : deux portes d'une même paire, ou d'un même carrefour, n'ont pas à être loin : leurs lieux se chargent ensemble. */
+  const bouts = d => (d.nom !== undefined && d.aire ? [d.nom, d.parent] : [d.a.nom, d.b.nom]);
+  const ensemble = (d, q) => { const [a, b] = bouts(d), [c, e] = bouts(q);
+    return (a === c && b === e) || (a === e && b === c) || zones.some(h => [[a, b], [c, e]].every(p => p.includes(h.nom) && h.carrefour?.includes(p[0] === h.nom ? p[1] : p[0]))); };
   /** La porte `d`, de la zone p vers la zone z. */
   const porte = (z, p, d) => {
     if (Math.abs(Math.hypot(d.nx, d.ny) - 1) > 1e-4) dire(z, 'direction de porte non normée');
@@ -29,9 +42,12 @@ export function defautsChaine(zones, garees = () => false) {
     if (dans(p, d.x, d.y)) dire(z, `l'aire de ${p.nom} dépasse sa porte de plus d'un mètre : on y entrerait la barrière dressée`);
     if (!dans(z, d.x - d.nx * 1.5, d.y - d.ny * 1.5) || !dans(z, d.x + d.nx * 2, d.y + d.ny * 2)) dire(z, 'porte hors de son aire (3 m de recouvrement en deçà de la porte)');
   };
-  const ecart = (z, d, q, nom) => { const e = Math.hypot(q.x - d.x, q.y - d.y);
+  const ecart = (z, d, q, nom) => { if (ensemble(d, q)) return; const e = Math.hypot(q.x - d.x, q.y - d.y);
     if (e < SEPAREES || (e < ENTRE_PORTES && (enVue(zones, d, q) || enVue(zones, q, d)))) dire(z, `porte à ${Math.round(e)} m de celle de ${nom} : ${ENTRE_PORTES} m, ou ${SEPAREES} m et cachées l'une à l'autre`); };
   zones.forEach((z, k) => {
+    const c = z.carrefour ?? [];
+    if (c.length > CARREFOUR_MAX) dire(z, `carrefour de ${c.length} voisines : ${CARREFOUR_MAX} au plus`);
+    for (const n of c) { const q = zones.find(y => y.nom === n); if (q && !(q.parent === z.nom || z.parent === n || LIENS.some(l => l.a && ((l.a === z && l.b === q) || (l.a === q && l.b === z))))) dire(z, `carrefour : ${n} n'a pas de porte vers elle`); }
     if (sansMurs(z) && !z.repli?.length) dire(z, `sansPlace ${z.sansPlace} (${LOIN_M} ou plus : aucun mur) sans repli : la place et ${z.parent} partiraient sans rien à leur place`);
     if (z.parent === undefined) { if (z.fermeture === 'barriere') dire(z, 'fermeture barriere sans parent'); return; }
     const p = parente(z);
@@ -52,12 +68,14 @@ export function defautsChaine(zones, garees = () => false) {
     const { a, b } = l;
     if (!a) { dire(b, `lien vers ${l.avec}, absent du catalogue`); return; }
     if (a === b) { dire(b, 'lien vers elle-même'); return; }
-    if (a.parent === b.nom || b.parent === a.nom || LIENS.some((q, j) => j < i && ((q.a === a && q.b === b) || (q.a === b && q.b === a)))) { dire(b, `plus d'une porte avec ${a.nom}`); return; }
+    const avant = LIENS.filter((q, j) => j < i && ((q.a === a && q.b === b) || (q.a === b && q.b === a)));
+    const deja = a.parent === b.nom || b.parent === a.nom || avant.some(q => !q.nom);
+    if (l.nom === undefined ? deja || avant.length : avant.some(q => q.nom === l.nom)) { dire(b, `plus d'une porte avec ${a.nom} : la première sans \`nom\`, chacune des autres avec le sien`); return; }
     porte(b, a, l);
     for (const z of [a, b]) {
-      for (const q of portesDe(z)) if (q !== l) ecart(b, l, q, q.nom ?? `${q.a.nom} et ${q.b.nom}`);
+      for (const q of portesDe(z)) if (q !== l) ecart(b, l, q, q.aire ? q.nom : `${q.a.nom} et ${q.b.nom}`);
       if (!sansPlaceA(z, l)) dire(b, `sansPlace de ${z.nom} : la place doit être sortie du dessin à la porte du lien`);
-      for (const q of zones) if (q !== z && !portesDe(z).some(d => (d.nom ? [d, parente(d)] : [d.a, d.b]).includes(q)) && recouvre(z, q)) dire(b, `les aires de ${z.nom} et de ${q.nom} se recouvrent sans porte : on y passerait`);
+      for (const q of zones) if (q !== z && !portesDe(z).some(d => (d.aire ? [d, parente(d)] : [d.a, d.b]).includes(q)) && recouvre(z, q)) dire(b, `les aires de ${z.nom} et de ${q.nom} se recouvrent sans porte : on y passerait`);
     }
   });
   return faux;

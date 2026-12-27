@@ -278,7 +278,7 @@ function catalogue(k) {
   if (cat.parent) for (const n of ['porte', ...cat.repli ?? []]) if (!paquet.mailles.some(m => m.nom === n) && !paquet.inst.some(i => i.nom === n)) faux.push(`maillage ${n} absent du paquet`);
   for (const e of ZONES) if (e.parent === cat.nom && !paquet.mailles.some(m => m.nom === `porte-${e.nom}`)) faux.push(`barrière porte-${e.nom} absente du paquet`);
   // T500 : à la porte d'un lien, chacun des deux paquets dessine sa barrière au nom de l'autre
-  for (const { a, b } of liens(tous)) if (a && (a.nom === cat.nom || b.nom === cat.nom)) { const n = `porte-${(a.nom === cat.nom ? b : a).nom}`; if (!paquet.mailles.some(m => m.nom === n)) faux.push(`barrière ${n} absente du paquet`); }
+  for (const { a, b, nom } of liens(tous)) if (a && (a.nom === cat.nom || b.nom === cat.nom)) { const n = `porte-${(a.nom === cat.nom ? b : a).nom}${nom ? `-${nom}` : ''}`; if (!paquet.mailles.some(m => m.nom === n)) faux.push(`barrière ${n} absente du paquet`); }
   for (const n of cat.remplace) if (!n.startsWith('zone-') && !noms.has(n)) faux.push(`pièce remplacée ${n} introuvable sur la place`);
   for (const n of cat.horizon ?? []) if (!noms.has(n)) faux.push(`pièce d'horizon ${n} introuvable sur la place`);
   return { valeur: faux.length, ok: !faux.length, mesure: faux.join(' ; ') || `${cat.nom} v${cat.version}, aire identique (${cat.aire.length} boîtes), ${cat.remplace.length} pièces remplacées vues`, points: [], aide: 'recopier l\'aire et la version affichées par tools/map/zones.py dans ZONES' };

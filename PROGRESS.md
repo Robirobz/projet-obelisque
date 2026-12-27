@@ -7517,3 +7517,11 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 - Choix, mesures et limites : `docs/lieux/champs.md` ; cotes : `docs/details-champs.md`. Paquet `champs` v6, module `petit_palais.py`.
 - Un Grand Palais d'après photos avait aussi été dessiné sur cette branche ; celui de T562, fusionné entre-temps, est gardé.
 - Trouvé en route : le mur percé du tour (`_flancs`) passait devant les ailes, en retrait de 2,7 m.
+
+## T582 : moteur des lieux, passages multiples et carrefour (27 déc.)
+
+- `shared/zones.ts` : `liens[].nom`, `carrefour`, `PAIRE`, `porteProche`, `CARREFOURS`, `CARREFOUR_MAX` 3, `CHARGES_MAX` 4 ; `ZONES_PROTO` 9 (`t494.test.mjs` : « 8 au moins » au lieu de « 8 »).
+- `client/src/zones/zones.ts` : `choisirCarrefour` (90 m, gardé à 180 m), voisines voulues d'emblée et dessinées, un chantier par image, barrière enfoncée avant l'aire, rues toutes peuplées ; liste des voitures garées refaite pour plus de deux rues (le cache ne regardait que les deux premières).
+- Sans `carrefour` au catalogue (le jeu d'aujourd'hui), aucune zone n'entre dans ces branches ; les essais de chaîne existants passent sans changement.
+- Contrôle : `lieu/chaine.mjs` (paires, carrefour, `defautsCarrefour`), `fiches.py`, barrières nommées dans `regles.mjs`. Détail, plafonds et mesures : `docs/lieux/moteur.md`.
+- Non vérifié : rendu (aucun navigateur ouvert, aucun lieu réel à montrer), temps d'image à quatre lieux, iPhone, en ligne avec un vrai serveur.

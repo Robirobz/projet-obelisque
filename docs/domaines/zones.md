@@ -1,10 +1,10 @@
 # Domain: zones beyond the square
 
-To ADD a place: the orchestrator follows the skill `.claude/skills/ajouter-un-lieu/SKILL.md`. 16,000 bytes at most (`docs.mjs`): dated passes, measurements and limits go to `docs/lieux/` (`grep`): `moteur.md` (engine), one per place. A new rule: one line here, its story there.
+To ADD a place: skill `.claude/skills/ajouter-un-lieu/SKILL.md`. 16,000 bytes at most (`docs.mjs`): passes, measurements and limits go to `docs/lieux/` (`moteur.md`, one per place). A new rule: one line here, its story there.
 
 ## What a zone is
 
-More ground in the square's own frame (origin = obelisk), behind one exit of the square: an entry in `ZONES` (its fiche `tools/lieux/<nom>/fiche.json` generates `shared/lieux/`, gathered by `shared/zones.ts`, for page and server) and a pack `client/public/zones/<nom>-v<n>.txt` fetched on approach. `horsJeu`: not in the game. Open: rue Royale, Madeleine, Champs-Élysées (cars), rue Tronchet, boulevard Haussmann (two), rue du Havre, place Saint-Augustin (chained), the Tuileries, the Louvre (on foot, chained), Rivoli, Rohan, quai, galerie (cars). Owner: start-up unchanged, no black screen, exits closed until ready, a budget per zone, never a cost in fluidity.
+More ground in the square's own frame (origin = obelisk), behind one exit of the square: an entry in `ZONES` (its fiche `tools/lieux/<nom>/fiche.json` generates `shared/lieux/`, gathered by `shared/zones.ts`, for page and server) and a pack `client/public/zones/<nom>-v<n>.txt` fetched on approach. `horsJeu`: not in the game. Open: the streets and gardens of `shared/lieux/`. Owner: start-up unchanged, no black screen, exits closed until ready, a budget per zone, never a cost in fluidity.
 
 ## Engine rules
 
@@ -27,7 +27,9 @@ More ground in the square's own frame (origin = obelisk), behind one exit of the
 
 ## Chained zones (T381 to T500)
 
-A zone with a `parent` opens from inside it; `liens` adds gates to other zones (a loop); `PORTES` lists every gate. Two loaded, two drawn at most. Declared: `moteur.md`, "Chained zones", checked by `lieu.mjs` (rule `catalogue`). Stand-ins reuse the neighbour's façades and trees (`raccord.py`), or triangles cut from its own pack (`voisin.py`): **build the child, then the parent**.
+A `parent` zone opens from inside it; `liens` adds gates. Two loaded and drawn at most, except at a crossroads. Declare as `moteur.md`, "Chained zones", "Several openings, crossroads" (rule `catalogue`).
+- T582: a pair of zones may have several openings: each after the first is a `liens` entry with a `nom`, barriers `porte-<other>-<nom>`.
+- T582: `carrefour` (3 neighbours at most, of one zone) loads them together within 90 m: 4 zones, their packs summed within 130 calls, 240,000 triangles, 88 MiB. Stand-ins: `raccord.py` or `voisin.py`; **build the child, then the parent**.
 
 ## Budgets
 
@@ -102,7 +104,6 @@ The place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Nota
 4. Control from the first pack, before any detail pass: `node test/lieu.mjs <nom>` (from `client/`; no name means every zone). Failing rules name the fix; an accepted defect goes in `client/test/lieu/exceptions.mjs`.
 5. `lieux.test.mjs` (in `--fast`) fails if the generated catalogue or a pack does not follow its fiche. `lieu.test.mjs` runs the same control in vitest.
 6. Looking at your own work is free (`CLAUDE.md` §7), test suites are not: `node test/lieu.mjs <nom> --court` (5 views, under 1 min) or `--vue x,y,cap` (yours, repeatable); `--images` is all 12 (over 2 min). `npm run check -- --lieu <nom>` is the loop (under 1 min). `deploy/publication.mjs` lists the packs itself.
-7. History: `docs/lieux/<nom>.md`, not here.
 
 ## Limits true for any zone
 
@@ -125,6 +126,6 @@ The place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Nota
 Vitest (`client/test/`), explained in `docs/lieux/` (grep).
 
 - Places, all of them: `notables.test.mjs`, `lieu.test.mjs` (`docs/lieux/controle.md`), `lieu/` (its rules), `lieux.test.mjs` (fiche, generated catalogue and packs agree), `lieu.mjs` (command line; `--court`, `--vue`, `--images`; `--neuf` warns above 75 % of a budget).
-- Engine: `zones.test.mjs` (pack against catalogue, budgets, hub names), `zones-moteur.test.mjs` (gate leaves, on foot, levels, two zones), `zones-cycle.test.ts`, `zones-mobiles.test.mjs`, `t494.test.mjs`, `zones-chaine`, `zones-boucle` (`.test.mjs`), `t383-raccord`, `t389-`, `t402-`, `t455-raccord`, `t499-chaine`, `t504-boucle`, `t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans` (`.test.mjs`), `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-porte`, `t441-rues`, `t550-portes`, `t551-finitions`, `t571-pignons`, `t571-rues` (`.test.mjs`), `relais.test.mjs`.
+- Engine: `t582-carrefour.test.mjs` (catalogue `t582-essai.mjs`), `zones.test.mjs` (pack against catalogue, budgets, hub names), `zones-moteur.test.mjs` (gate leaves, on foot, levels, two zones), `zones-cycle.test.ts`, `zones-mobiles.test.mjs`, `t494.test.mjs`, `zones-chaine`, `zones-boucle` (`.test.mjs`), `t383-raccord`, `t389-`, `t402-`, `t455-raccord`, `t499-chaine`, `t504-boucle`, `t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans` (`.test.mjs`), `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-porte`, `t441-rues`, `t550-portes`, `t551-finitions`, `t571-pignons`, `t571-rues` (`.test.mjs`), `relais.test.mjs`.
 - Places, older checks: `havre`, `tuileries.test.mjs`, `t285`, `t287` (garden); `t260`, `t271`, `t282`, `t284`, `t302` (rue Royale) (`.test.mjs`).
 - `client/test/zones.mjs` (browser probe, owner's yes).

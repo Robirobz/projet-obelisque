@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import * as det from '@shared/maths';
 import { GENS, poserVitrines, VITRINES } from '@shared/comportements/enfants';
-import { zoneOuverte } from '@shared/zones';
+import { CHARGES_MAX, zoneOuverte } from '@shared/zones';
 import { accorder, fermer, haltes, installer, placer, rangsDe, tenue, ZGAREES_PAR, ZGENS_N, type Garee, type Peuple } from '@shared/comportements/vie-zones';
 import { rangsGarees, viesOuvertes } from '../zones/zones';
 import { AI_N, cars, concertView, crowd, DT, fleet, fleetColors, parked } from './monde';
@@ -18,7 +18,7 @@ import type { Pose } from '../personnages/couche';
 
 /** En vue, personne ne paraît à moins de APPARAIT_D m de la caméra ; au-delà il sort du sol en MONTEE s (le fondu de T193). */
 export const APPARAIT_D = 45, MONTEE = 1.2;
-/** Les rues dont les passants sont posés (deux au plus, T441). */
+/** Les rues dont les passants sont posés (deux, T441 ; celles d'un carrefour, T582). */
 const la: Peuple[] = [];
 /** 1 : pas encore paru. */
 const attente = new Uint8Array(ZGENS_N);
@@ -60,7 +60,7 @@ export const ACTIFS = 75, DORT_M = 165, MARGE_M = 8;
 export const MONTRES = 90;
 /** Une voiture garée se dissout sur les FONDU_M derniers mètres de la portée : AUTO_M, ou moins quand les places d'un modèle sont prises. */
 export const AUTO_M = 190, FONDU_M = 20;
-const loin = new Float64Array(ZGENS_N), tri = new Float64Array(2 * ZGENS_N), pose = [new Uint8Array(ZGENS_N), new Uint8Array(ZGENS_N)], loinDe = [new Float64Array(ZGENS_N), new Float64Array(ZGENS_N)];
+const loin = new Float64Array(ZGENS_N), tri = new Float64Array((CHARGES_MAX + 2) * ZGENS_N), pose = Array.from({ length: CHARGES_MAX + 1 }, () => new Uint8Array(ZGENS_N)), loinDe = pose.map(() => new Float64Array(ZGENS_N));
 /** T441 : la place de réserve à donner à un passant sans place : une vide, sinon celle du dormeur le plus loin au-delà de `lim` ; -1 : aucune.
  *  Jamais celle de qui est assis ou a quitté un siège. */
 function placeLibre(lim: number): number {

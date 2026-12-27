@@ -33,3 +33,12 @@ Ce qu'il faut obtenir : au carrefour, le joueur prend la rue qu'il veut sans att
 | T592 | relecture unique, puis une correction | B921, B922 |
 
 Budgets au départ : premier paquet à 75 % au plus ; garder 3 000 triangles, 11 appels et 150 Ko par porte pour les vues lointaines des voisins. Priorité : commerces et rez-de-chaussée, puis façades et notables, puis vie.
+
+## T582 : passages multiples et carrefour (27 déc.)
+
+Fait, sur catalogue d'essai. Format à suivre et plafonds : `moteur.md`, « Several openings, crossroads ».
+
+- Deuxième passage d'une paire : `"liens": [{ "avec": "tronchet", "nom": "mathurins", "x": 14, "y": 951, "nx": 1, "ny": 0 }]` ; barrières `porte-vignon-mathurins` (paquet `tronchet`) et `porte-tronchet-mathurins` (paquet `vignon`).
+- Carrefour, dans la fiche du lieu d'où partent les portes : `"carrefour": ["vignon", "mathurins", "haussmann"]` (`tronchet`) ; aussi `madeleine` `["tronchet", "vignon"]` et `haussmann` `["augustin", "pepiniere"]`.
+- `"proto": 9` pour les quatre nouveaux lieux (serveur à redéployer à la main). `vignon` et `mathurins` : 26 appels et 20 Mio au plus.
+- Reste à vérifier avec les vrais lieux : temps d'image à quatre lieux dessinés, attente en voiture depuis la Madeleine, bornes du carrefour à `haussmann`.

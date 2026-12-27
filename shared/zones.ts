@@ -25,9 +25,13 @@ export interface ZoneCat {
   /** T381 : zone derrière laquelle celle-ci s'ouvre (nom) ; absent : la place. Sa porte est sur le bord de l'aire de cette zone. */
   parent?: string;
   /** T500 : portes de plus, vers d'autres zones (`avec` : leur nom) que la parente : les zones forment alors un graphe. Même convention que
-   *  `x, y, nx, ny` : la direction va de `avec` vers celle-ci. Une seule porte par paire de zones, déclarée d'un seul côté, toujours fermée par
-   *  une barrière. Une zone peut tenir à la place (`porte` ≥ -1) et porter des liens. */
-  liens?: ({ avec: string } & Passage)[];
+   *  `x, y, nx, ny` : la direction va de `avec` vers celle-ci. Déclarée d'un seul côté, toujours fermée par une barrière. Une zone peut tenir à
+   *  la place (`porte` ≥ -1) et porter des liens. T582 : une paire de zones (parente comprise) peut avoir plusieurs portes ; la première est sans
+   *  `nom`, chacune des autres en a un, qui nomme ses deux barrières (`porte-<autre>-<nom>`). */
+  liens?: ({ avec: string; nom?: string } & Passage)[];
+  /** T582, carrefour : noms des voisines de cette zone dont les portes, au même endroit, chargent ensemble (`CARREFOUR_MAX` au plus). Un nom
+   *  absent du catalogue est ignoré (lieu pas encore construit). */
+  carrefour?: string[];
   /** Fermeture de la sortie : lisses levantes (`porte` : rang dans `GATES`, world.ts), grille dont le portail s'ouvre (T192, `porte` = -1),
    *  ou, entre deux zones (T381, `porte` = -2), une barrière dessinée par les deux paquets, qui s'enfonce dans le sol. */
   fermeture: 'lisses' | 'grille' | 'barriere'; porte: number;
@@ -195,13 +199,25 @@ export const PARENT: number[] = ZONES.map(z => (z.parent === undefined ? -1 : ZO
 export const NIVEAU: number[] = ZONES.map((_, k) => { let n = 1; for (let p = PARENT[k]; p >= 0 && n < ZONES.length; p = PARENT[p]) n++; return n; });
 /** T500, la table unique des portes : celle qui mène à chaque zone depuis sa parente (même rang que la zone dans `ZONES`), puis les liens. On va
  *  de `a` (-1 : la place) vers `b` dans le sens de (nx, ny). Un lien vers une zone absente du catalogue n'existe pas. */
-export interface Porte extends Passage { a: number; b: number }
+export interface Porte extends Passage { a: number; b: number; nom?: string }
 export const PORTES: Porte[] = ZONES.map((z, k) => ({ a: PARENT[k], b: k, x: z.x, y: z.y, nx: z.nx, ny: z.ny }));
-ZONES.forEach((z, b) => { for (const l of z.liens ?? []) { const a = ZONES.findIndex(q => q.nom === l.avec); if (a >= 0) PORTES.push({ a, b, x: l.x, y: l.y, nx: l.nx, ny: l.ny }); } });
+ZONES.forEach((z, b) => { for (const l of z.liens ?? []) { const a = ZONES.findIndex(q => q.nom === l.avec); if (a >= 0) PORTES.push({ a, b, x: l.x, y: l.y, nx: l.nx, ny: l.ny, nom: l.nom }); } });
+/** T582 : par porte, toutes celles de la même paire de zones (elle comprise). */
+export const PAIRE: number[][] = PORTES.map(p => PORTES.flatMap((q, j) => ((q.a === p.a && q.b === p.b) || (q.a === p.b && q.b === p.a) ? [j] : [])));
+/** T582 : de la paire de la porte `i`, la plus proche de (x, y). */
+export function porteProche(i: number, x: number, y: number): number {
+  const l = PAIRE[i]; if (l.length < 2) return i;
+  let r = i, d = Infinity; for (let k = 0; k < l.length; k++) { const p = PORTES[l[k]], e = (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y); if (e < d) { d = e; r = l[k]; } }
+  return r;
+}
 /** Vrai si un lien touche la zone. */
 export const LIEE: boolean[] = ZONES.map((_, k) => PORTES.some((p, i) => i >= ZONES.length && (p.a === k || p.b === k)));
 /** Rang dans `PORTES` de la porte commune à deux zones (-1 : la place), ou -1. */
 export const porteEntre = (i: number, j: number): number => PORTES.findIndex(p => (p.a === i && p.b === j) || (p.a === j && p.b === i));
+/** T582 : au plus CARREFOUR_MAX voisines par carrefour, et CHARGES_MAX zones chargées autour de lui (la zone du carrefour comprise). */
+export const CARREFOUR_MAX = 3, CHARGES_MAX = 4;
+/** Par zone, les rangs de ses voisines en carrefour (vide : pas de carrefour). */
+export const CARREFOURS: number[][] = ZONES.map((z, h) => (z.carrefour ?? []).map(n => ZONES.findIndex(q => q.nom === n)).filter(m => m >= 0 && porteEntre(h, m) >= 0));
 /** Pour chaque départ (la place d'abord), la porte par où le plus court chemin entre dans chaque zone (parcours en largeur, le rang départage). */
 const VERS: number[][] = [-1, ...ZONES.keys()].map(ici => {
   const v = ZONES.map((_, k) => k), vus = new Set([ici]), file = [ici];
@@ -213,7 +229,7 @@ export const porteVers = (k: number, ici: number): number => VERS[ici + 1][k];
 /** La zone k, qui contient (x, y), le partage-t-elle avec une voisine dont la porte dit que l'on est de l'autre côté ? */
 function delaPorte(k: number, x: number, y: number, avant: number): boolean {
   for (let i = 0; i < PORTES.length; i++) {
-    const p = PORTES[i], autre = p.a === k ? p.b : p.b === k ? p.a : -1; if (autre < 0) continue;
+    const p = PORTES[i], autre = p.a === k ? p.b : p.b === k ? p.a : -1; if (autre < 0 || porteProche(i, x, y) !== i) continue;
     if (((x - p.x) * p.nx + (y - p.y) * p.ny > (avant === p.b ? -1 : 0)) !== (k === p.b) && dansZone(x, y, 0, BOITES[autre])) return true;
   }
   return false;
