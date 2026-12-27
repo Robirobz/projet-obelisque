@@ -40,7 +40,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
-| T611–T695 | **Champs-Élysées jusqu'à l'Étoile** : en jeu, serveur au niveau 11 (à redéployer). Restes : `docs/lieux/champs-reste.md` ; à faire : T612, T615. Rendu, iPhone non essayés | review | | |
+| T611–T695, T700–T705 | **Champs-Élysées jusqu'à l'Étoile** : en jeu, serveur à redéployer (niveau 11). La suite, dans l'ordre : `docs/lieux/champs-reste.md` ; à faire : T612, T615 | todo | | |
 | T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
 | T558 | **Notables around the square**: Rivoli front, Saint-Florentin done (T506) | doing | other session | With T504 (B876) |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
