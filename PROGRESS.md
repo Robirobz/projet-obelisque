@@ -7525,3 +7525,11 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 - Sans `carrefour` au catalogue (le jeu d'aujourd'hui), aucune zone n'entre dans ces branches ; les essais de chaîne existants passent sans changement.
 - Contrôle : `lieu/chaine.mjs` (paires, carrefour, `defautsCarrefour`), `fiches.py`, barrières nommées dans `regles.mjs`. Détail, plafonds et mesures : `docs/lieux/moteur.md`.
 - Non vérifié : rendu (aucun navigateur ouvert, aucun lieu réel à montrer), temps d'image à quatre lieux, iPhone, en ligne avec un vrai serveur.
+
+## T588 — rue des Mathurins : commerces et théâtres (27 déc.)
+
+- **Photos : non lues.** `api.panoramax.xyz` répond (1 000 images dans le cadre, 158 dans l'axe de la rue), mais renvoie vers un hôte de fichiers que le réseau de la session refuse (403) ; `commons.wikimedia.org` : recherche 429 puis « too busy », catégorie lue une fois, vignettes refusées (403). Le dessin vient donc du relevé T587 et des notices ; les théâtres restent « à faire » dans `notables.json`.
+- **Fichiers** : `tools/lieux/commun/boutiques_mathurins.py` (20 commerces `mt-…`, 23 enseignes, fond `f-affiches`, classe `Boutiques` : `mathurins`, `michel`, `console`, `affiche`) ; `brouillon.py` : `style.boutiques` (module chargé par `importlib`) et `style.blocs` = 1 étendu aux façades ; fiche v2 (`commerces`, 24 lignes).
+- **Mesures** (`node test/lieu.mjs mathurins --neuf`) : v1 841 324 octets, 19 107 triangles, 22 appels, 15,7 Mio → v2 982 536 octets, 21 487 triangles, 19 appels, 18,3 Mio. Feuille des boutiques 1024 × 416. Construction : 17 s.
+- **Vu** : planche avant/après à la caméra du jeu (théâtres à 8 et 4 m, enfilade, rive sud à 8 et 4 m, bout Pasquier, banque, salle des ventes). Noms lisibles à 8 m ; le nom du no 36 passé de 0,36 à 0,52 m de haut après la première planche.
+- **Non fait** : terrasses d'été, horloge, bornes, plaques, retours de devanture des rues de côté, fond Pasquier ; recherche des noms sur le web ; aucun essai propre à la part de 20 appels du carrefour ; temps d'image.
