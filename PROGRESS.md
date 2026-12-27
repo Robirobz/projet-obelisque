@@ -7742,3 +7742,12 @@ Détail : `docs/lieux/malesherbes.md`, « T674 ». `malesherbes` v7 : trois parc
 ## T681 : boulevard Malesherbes, dernière passe avant relecture (27 déc.)
 
 Détail : `docs/lieux/malesherbes.md`, « T681 ». `malesherbes` v8 (1 826 296 octets, 45 962 triangles au pire, 38 appels, 23,5 Mio, 838 solides). Hôtel Sédille redessiné d'après la photo : mur percé (`_mur`), 19 baies en creux de 0,30 à 0,36 m (`_baie`), encadrements, balcon sur consoles, frontons, attique, corniche à modillons, lucarnes ; glaces de l'immeuble de verre assombries et dégradées (0,18 du blanc contre 0,34), hall meublé (`_hall`), toit ; pan coupé de la banque au soubassement moderne (`pan`), ses étages et le retour sur la rue de côté restés murs nus (pas fini) ; mutuelle ramenée à 14,5 m (nom dit une fois) ; cinq devantures neutres sur le front nord-est en retrait et `maisons_fixes` sur 12 fronts des rues de côté. Annexes `madeleine-malesherbes-v4` (344 552 octets) et `augustin-malesherbes-v4` (283 832 octets), paquets principaux des voisins inchangés. Écarts expliqués : 862 à 838 solides = 24 potelets de pied de façade côté sud-ouest ; 39 à 48 appels à la même pose = passants et voitures de la prise (41 et 41 sur v8). Test `t681-malesherbes.test.mjs`. Non vérifié : iPhone, temps d'image, suite de rendu, vitest entier, nuit, immeuble de verre vu de derrière et d'en haut.
+
+## T682 : `pepiniere` prêt pour sa revue, `augustin` v14 (27 déc.)
+
+Détail : `docs/lieux/pepiniere.md`, « T682 ». Repris d'un agent arrêté en route, après fusion de T681 (`malesherbes` v8).
+
+- **Paquets** : `augustin` v14 (annexes `malesherbes` v5, `pepiniere` v3, `arcade` et `rome` v2), `pepiniere` v12 (annexes `augustin` v3, `rome` v2 ; `havre` v3 et `arcade` v1 inchangées). `pepiniere` reste `horsJeu`. Moteur, `havre`, `malesherbes`, `madeleine` : non touchés. Outil commun : `voisin.py`, `demi` peut être une table.
+- **Leçon des portes sur une même ligne** : deux portes d'une paire dont les plans sont parallèles mais décalés laissent une bande sans sol, et les contours `oter` de l'une mordent sur la rue de l'autre. À voir par le plan des triangles gardés des deux paquets, pas par des captures réduites : T679 avait regardé ces vues et noté « ni trou ni mur flottant ».
+- **Sonde** (hors du dépôt, rendu logiciel) : huit sens en voiture sans arrêt, 0 erreur de page ; vues fermées et ouvertes des trois bouches, T677 de la cour de Rome.
+- **Essai** : `t682-bouches.test.mjs`, 3 cas, tous en échec sur `augustin` v12 et `pepiniere` v8.

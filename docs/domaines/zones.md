@@ -82,7 +82,7 @@ A `parent` zone opens from inside it; `liens` adds gates. Two loaded and drawn a
 - Wall grazed by the sun read black: `style.rasant`.
 - Asphalt in shade read navy (34, 35, 52): return light (`ROYALE_REBOND` 0.4). Flat colour reads lilac: add patches and grain.
 - Sand looked like soft pebbles or a blur: mask B = 176 (`GRAIN_SABLE`). A hard grey shade band: blur it 2.4 m and tint it warm.
-- A mesh of the ground with height needs `userData.devant = false`, or two more programs link; `plein: 1`: same.
+- A mesh of the ground with height needs `userData.devant = false`, or two programs link; `plein: 1`: same.
 - A hub road or grass showed over or under the zone: pierce or stop everything the hub lays there (a hole crossing the dodecagon's edge is silently lost).
 - Constants shared by a builder and `lointain.ts` (`ROYALE_REBOND`, `GARDE_PLACE`, `GARDE_QUAI`) change together.
 
@@ -100,7 +100,7 @@ A `parent` zone opens from inside it; `liens` adds gates. Two loaded and drawn a
 The place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Notable buildings (`notables.md`); look-alike shop signs (`enseignes.md`).**
 
 0. Facts first: a details document like `docs/details-royale-tuileries.md`; raw downloads never committed. Licences, credits: `CLAUDE.md` §3. No name, sign or poster.
-1. New place: `python3 tools/lieux/lieu.py <nom> --nouveau --cadre x0,x1,y0,y1 --porte x,y,nx,ny --releve` writes a draft `tools/lieux/<nom>/fiche.json` (survey, ground, buildings, furniture; `opencities.md`). Then edit it (door, area, height, `vie.pelouses`).
+1. New place: `python3 tools/lieux/lieu.py <nom> --nouveau --cadre x0,x1,y0,y1 --porte x,y,nx,ny --releve` writes a draft `tools/lieux/<nom>/fiche.json` (survey, ground, buildings, furniture; `opencities.md`). Then edit it (door, area, `vie.pelouses`).
 2. Build: `python3 tools/lieux/lieu.py <nom>` writes the pack `client/public/zones/<nom>-v<n>.txt`, the generated `shared/lieux/<nom>.ts` and the report. After a fiche change outside the pack: `python3 tools/lieux/lieu.py --catalogue` (no survey). Bump `paquet.version` at each pack change.
 3. Never edit `shared/zones.ts` or `shared/lieux/` by hand: the first only gathers the generated entries (`ZONES`, `ROYALE_MURS`).
 4. Control from the first pack, before any detail pass: `node test/lieu.mjs <nom>` (from `client/`; no name: every zone). Failing rules name the fix; an accepted defect goes in `client/test/lieu/exceptions.mjs`.
@@ -128,6 +128,6 @@ The place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Nota
 Vitest (`client/test/`).
 
 - All places: `notables.test.mjs`, `lieu.test.mjs` (`docs/lieux/controle.md`), `lieu/` (its rules), `lieux.test.mjs` (fiche, catalogue and packs agree), `lieu.mjs` (command line; `--neuf` warns above 75 % of a budget).
-- Engine: `t582-carrefour` (`t582-essai.mjs`), `t608-carrefour` (`.test.mjs`), `zones.test.mjs` (pack against catalogue, budgets, hub names), `zones-moteur.test.mjs` (gate leaves, on foot, levels, two zones), `zones-cycle.test.ts`, `zones-mobiles.test.mjs`, `t494.test.mjs`, `zones-chaine`, `zones-boucle` (`.test.mjs`), `t383-raccord`, `t389-`, `t402-`, `t455-raccord`, `t499-chaine`, `t504-boucle`, `t600-annexes`, `t606-cour-de-rome`, `t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans`, `t633-opencities` (`.test.mjs`), `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-porte`, `t441-rues`, `t550-portes`, `t551-finitions`, `t571-pignons`, `t571-rues`, `t602-rasant`, `t678-debouches`, `t680-bordures` (`.test.mjs`), `relais.test.mjs`.
-- Older: `havre`, `tuileries`, `t285`, `t287` (garden); `t260`, `t271`, `t282`, `t284`, `t302` (rue Royale).
+- Engine: `t582-carrefour` (`t582-essai.mjs`), `t608-carrefour` (`.test.mjs`), `zones.test.mjs` (pack against catalogue, budgets, hub names), `zones-moteur.test.mjs` (gate leaves, on foot, levels, two zones), `zones-cycle.test.ts`, `zones-mobiles.test.mjs`, `t494.test.mjs`, `zones-chaine`, `zones-boucle` (`.test.mjs`), `t383-raccord`, `t389-`, `t402-`, `t455-raccord`, `t499-chaine`, `t504-boucle`, `t600-annexes`, `t606-cour-de-rome`, `t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans`, `t633-opencities` (`.test.mjs`), `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-porte`, `t441-rues`, `t550-portes`, `t551-finitions`, `t571-pignons`, `t571-rues`, `t602-rasant`, `t678-debouches`, `t680-bordures`, `t682-bouches` (`.test.mjs`), `relais.test.mjs`.
+- Old: `havre`, `tuileries`, `t285`, `t287` (garden); `t260`, `t271`, `t282`, `t284`, `t302` (rue Royale).
 - `client/test/zones.mjs` (probe, owner's yes).

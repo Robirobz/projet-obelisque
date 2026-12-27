@@ -139,3 +139,28 @@ Détail et limites : `docs/details-pepiniere.md`, « T605 ». Noms de T604, hach
 - Pas de `carrefour` dans `pepiniere` : non éprouvé en arrivant de `havre` vers `augustin`.
 
 **Non vérifié** : nuit, temps d'image, iPhone, deux téléphones ; aucune suite de rendu ni vitest entier.
+
+## T682 (27 déc. 2026) : bouches ouvertes, paquet v12 (`augustin` v14)
+
+**Bouche de la rue de la Pépinière.** L'aire d'`augustin` a une boîte de plus et la bouche s'ouvre sur toute la chaussée ; une barrière rouge et blanche de 19 m la ferme. De notre côté, les bordures du relevé s'arrêtaient 10 m avant la porte : la chaussée, cherchée de proche en proche entre les bordures, débordait et tout y était d'enrobé, trottoirs compris. `style.bordures` reprend les 14 lignes qui manquaient dans le relevé d'`augustin` : les deux trottoirs vont jusqu'à la porte. Le revêtement change encore à la porte (enrobé chez nous, pavés chez `augustin`).
+
+**Vraie vue lointaine de Saint-Augustin** (`annexes[augustin]`, plus de `garde`) : la place, ses arbres et ses fronts viennent du paquet d'`augustin`, textures de façade au quart, les autres à demi (`demi` peut être une table { texture : diviseur }, `voisin.py`). 289 308 octets, 2,47 Mio, 2 826 triangles. L'église y est, mais de la rue le Cercle militaire la cache : elle ne se voit qu'une fois sur la place.
+
+**Cinq défauts trouvés en marchant et en roulant, que T679 n'avait pas vus :**
+- *Une bande de sol manquait* (0,51 m, le ciel à travers) sur toute la largeur des passages `arcade` et `rome`. Les plans des deux portes sont parallèles mais décalés de 0,515 m, et chaque découpe (`large` 200) prenait le sol au-delà de l'un **ou** de l'autre. `coupe.depuis` 0,515 à la porte `rome` : les deux plans n'en font qu'un.
+- *La moitié des fronts de la rue de l'Arcade sur 25 m n'était à personne* (on voyait les noyaux nus) : les contours `oter` de la porte `rome` couraient jusqu'à la rue de l'Arcade. Arrêtés à 4 m du coin.
+- *Quatre angles sans façade* : `style.pans`, six pans (pointe Arcade / Rome, angle Rome / boulevard, îlot mince de la place, coin est de l'Arcade).
+- *Neuf potelets posés par la fiche barraient la rue de l'Arcade* au débouché de la rue de Rome (ils bouchaient un bord d'aire) : c'est là que la voiture de T679 s'était coincée. Ôtés (deux restent au coin du trottoir) et la boîte de l'aire allongée de 5,5 m.
+- L'autre arrêt de T679, (-472 ; 893,9) sur le boulevard, est la rangée d'arbres du trottoir : la route du pilote passait dedans.
+
+**En voiture, manche tactile, poursuite pure, catalogue ouvert le temps d'une construction** : les huit sens des quatre portes, **0 arrêt**. Au plus 130 appels et 242 621 triangles (demi-tour Rome / Arcade, en (-211 ; 1025)). Un premier essai du trajet boulevard vers l'Arcade a fini en explosion : cinq chocs avec la circulation du boulevard en (-263 ; 950), sans rapport avec les portes ; repris depuis (-222 ; 959).
+
+**À pied** : 89 vues tous les 25 m, à 4 et 8 m des fronts, des deux côtés des trois rues (rue de Rome sur la v9), puis 14 vues des endroits repris.
+
+**Mesuré** : `pepiniere` v12 1 607 528 octets ; `augustin` v14 2 079 076 octets, 59 996 triangles au pire sur 60 000, 43 appels. Essai : `t682-bouches.test.mjs` (sol, fronts, passage d'une voiture), qui échoue sur les trois cas avec les paquets de T679.
+
+**Limites.**
+- Porte fermée, vu du boulevard : une bande beige de 2,6 m au coin est de l'Arcade (noyau d'`augustin`, à qui il reste 4 triangles). Porte ouverte, notre pan la couvre.
+- Le triangle de trottoir entre la rue et le boulevard, devant l'îlot mince, n'est pas praticable : `augustin` le borde de clôtures noires, dont un bout isolé de 3 m vers (-505 ; 910).
+- À l'ouverture, les fronts du boulevard changent encore de dessin : pas repris, faute de triangles chez `augustin`.
+- Non vérifié : nuit, temps d'image, iPhone, deux téléphones ; aucune suite de rendu ni vitest entier.
