@@ -168,3 +168,5 @@ T608 : le moteur. T609 : la géométrie, les budgets, les traversées. Ensuite l
 ## T606
 
 Porte de la cour de Rome entre `pepiniere` et `havre` : faite, par annexes (`pepiniere.md`, `havre.md`). **Erreur du plan corrigée** : le bout sud de la rue de Rome ne touche pas `haussmann` mais `augustin` (15,2 m d'écart mesurés) ; `pepiniere` a donc trois passages vers `augustin` et aucun vers `haussmann`, et le `carrefour` prévu dans `haussmann` va dans `augustin` (`["haussmann", "pepiniere"]`). `pepiniere` reste `horsJeu` jusqu'à ces trois passages.
+
+**`sansPlace` à la porte `madeleine`–`malesherbes`** (à trancher après T608) : la Concorde ne doit ni apparaître ni partir en vue. À vérifier par captures des deux côtés de la porte, tournées vers la rue Royale : si les façades la cachent, exception écrite avec ces poses ; sinon la porte recule dans le boulevard.

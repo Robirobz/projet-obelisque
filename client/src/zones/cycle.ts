@@ -45,6 +45,8 @@ export const bordPlace = (z: ZoneCat): number => (z.nx ? PLACE.halfW : PLACE.hal
 export const REGLES = {
   /** Charge à moins de PRES m de la porte… */ PRES: 60, /** T499 : …de LARGE dans une chaîne sans murs (10 m sous FERME_D : rien ne clignote). */ LARGE: 140,
   /** T582 : un carrefour charge toutes ses voisines à moins de CARREFOUR m d'une de ses portes, et les garde jusqu'à LOIN_M. */ CARREFOUR: 90,
+  /** T608 : au carrefour plein, une voisine vide à plus de CEDE m de sa porte peut céder sa place à celle dont la règle d'approche joue ; la
+   *  différence avec PRES est la marge sans laquelle deux voisines se chasseraient. */ CEDE: 80,
   /** …ou si le joueur l'atteindrait en moins de TEMPS s à la vitesse dont il s'en approche, à moins de PORTEE m. */ TEMPS: 6, PORTEE: 260,
   /** T550 : …ou, au-dessus de VITE m/s, si son chemin (`chemin`) y mène en moins de TEMPS_V s : le paquet, le chantier et la barrière en prennent 4 à 7. */ TEMPS_V: 9, VITE: 6,
   /** Ferme après FERME_S s passées à plus de FERME_D m de la porte sans que la règle d'approche ne joue et sans rien de mobile dans la zone.

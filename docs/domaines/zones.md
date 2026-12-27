@@ -30,7 +30,7 @@ More ground in the square's own frame (origin = obelisk), behind one exit of the
 A `parent` zone opens from inside it; `liens` adds gates. Two loaded and drawn at most, except at a crossroads. Declare as `moteur.md`, "Chained zones", "Several openings, crossroads" (rule `catalogue`).
 - T582: a pair of zones may have several openings: each after the first is a `liens` entry with a `nom`, barriers `porte-<other>-<nom>`.
 - T600: gate pieces may ship as annex packs (`paquet.annexes`): `moteur.md`, "Gate annexes".
-- T582: `carrefour` (3 neighbours at most, of one zone) loads them together within 90 m: 4 zones, their packs summed within 130 calls, 240,000 triangles, 88 MiB. Stand-ins: `raccord.py` or `voisin.py`; **build the child, then the parent**.
+- T582, T608: `carrefour` (4 neighbours at most) loads them within 90 m, 4 zones kept, an empty one beyond 80 m yielding in view; drawn sum within 130 calls, 240,000 triangles, 92 MiB. Stand-ins: `raccord.py`, `voisin.py`; **build child, then parent**.
 
 ## Budgets
 
@@ -111,7 +111,7 @@ The place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Nota
 
 - Not on iPhone.
 - At night the pack keeps its day textures (B570) and takes no photo pack. No reflection pass, no climbing onto terraces, nothing knocked over.
-- Each phone draws its own zones, crowd and fade: another player in an unloaded zone shows in the far scenery.
+- Each phone draws its own zones: a player in an unloaded one shows in the far scenery.
 - Never measured: opening at high speed; textures alternating with photos (B549).
 
 ## Files
@@ -127,7 +127,13 @@ The place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Nota
 
 Vitest (`client/test/`); see `docs/lieux/`.
 
+<<<<<<< HEAD
 - All places: `notables.test.mjs`, `lieu.test.mjs` (`docs/lieux/controle.md`), `lieu/` (its rules), `lieux.test.mjs` (fiche, catalogue and packs agree), `lieu.mjs` (command line; `--court`, `--vue`, `--images`; `--neuf` warns above 75 % of a budget).
 - Engine: `t582-carrefour.test.mjs` (catalogue `t582-essai.mjs`), `zones.test.mjs` (pack against catalogue, budgets, hub names), `zones-moteur.test.mjs` (gate leaves, on foot, levels, two zones), `zones-cycle.test.ts`, `zones-mobiles.test.mjs`, `t494.test.mjs`, `zones-chaine`, `zones-boucle` (`.test.mjs`), `t383-raccord`, `t389-`, `t402-`, `t455-raccord`, `t499-chaine`, `t504-boucle`, `t600-annexes`, `t606-cour-de-rome`, `t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans` (`.test.mjs`), `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-porte`, `t441-rues`, `t550-portes`, `t551-finitions`, `t571-pignons`, `t571-rues`, `t602-rasant` (`.test.mjs`), `relais.test.mjs`.
 - Older checks: `havre`, `tuileries.test.mjs`, `t285`, `t287` (garden); `t260`, `t271`, `t282`, `t284`, `t302` (rue Royale) (`.test.mjs`).
+=======
+- Places, all of them: `notables.test.mjs`, `lieu.test.mjs` (`docs/lieux/controle.md`), `lieu/` (its rules), `lieux.test.mjs` (fiche, generated catalogue and packs agree), `lieu.mjs` (command line; `--court`, `--vue`, `--images`; `--neuf` warns above 75 % of a budget).
+- Engine: `t582-carrefour` (`t582-essai.mjs`), `t608-carrefour` (`.test.mjs`), `zones.test.mjs` (pack against catalogue, budgets, hub names), `zones-moteur.test.mjs` (gate leaves, on foot, levels, two zones), `zones-cycle.test.ts`, `zones-mobiles.test.mjs`, `t494.test.mjs`, `zones-chaine`, `zones-boucle` (`.test.mjs`), `t383-raccord`, `t389-`, `t402-`, `t455-raccord`, `t499-chaine`, `t504-boucle`, `t600-annexes`, `t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans` (`.test.mjs`), `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-porte`, `t441-rues`, `t550-portes`, `t551-finitions`, `t571-pignons`, `t571-rues`, `t602-rasant` (`.test.mjs`), `relais.test.mjs`.
+- Places, older checks: `havre`, `tuileries.test.mjs`, `t285`, `t287` (garden); `t260`, `t271`, `t282`, `t284`, `t302` (rue Royale) (`.test.mjs`).
+>>>>>>> t608-moteur
 - `client/test/zones.mjs` (probe, owner's yes).

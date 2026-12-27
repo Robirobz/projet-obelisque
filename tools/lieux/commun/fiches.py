@@ -61,8 +61,8 @@ def verifier_chaine(tous):
             if not f.get('horsJeu') and tous[a].get('horsJeu'): raise SystemExit('%s : lien vers %s, qui est hors du jeu' % (nom, a))
         # T582 : le carrefour, voisines qui chargent ensemble (une voisine pas encore construite est permise)
         g = c.get('carrefour', [])
-        if not isinstance(g, list) or len(g) > 3 or len(set(g)) < len(g) or nom in g or not all(isinstance(x, str) for x in g):
-            raise SystemExit('%s : `carrefour` est une liste de 3 noms de lieux voisins au plus : %s' % (nom, g))
+        if not isinstance(g, list) or len(g) > 4 or len(set(g)) < len(g) or nom in g or not all(isinstance(x, str) for x in g):
+            raise SystemExit('%s : `carrefour` est une liste de 4 noms de lieux voisins au plus : %s' % (nom, g))
         if p is None: continue
         if p not in tous: raise SystemExit('%s : parent inconnu : %s' % (nom, p))
         if f['rang'] <= tous[p]['rang']: raise SystemExit('%s : `rang` doit suivre celui de son parent %s (%d)' % (nom, p, tous[p]['rang']))
