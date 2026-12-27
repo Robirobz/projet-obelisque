@@ -12,19 +12,24 @@ import facade_recente as FRC
 import facade_trame as FT
 import gare as GA
 import gare_nord as GN
+import magenta as MG
 from repere import Repere, aire_s, dedans, dist_seg, oreilles
 from volumes import contour
 
+# Jusqu'où le mur d'un volume ferme seul le bord de l'aire : la règle `marche-mur-invisible` veut un dessin à 1,2 m du milieu de la case d'arrêt, elle-même en deçà du bord.
+MUR_PRES = 0.6
+# Au-delà de cette distance à la médiane, un front d'immeuble récent est dessiné sans creux ni lames.
+LOIN_PLAT = 22.0
 FER, SOCLE, CREME, TERRASSE = (70, 76, 84), (176, 166, 146), (212, 202, 180), (136, 136, 134)
 # Un style par immeuble récent (`facade` et `tranches` de la fiche) : `outil` dit qui le dessine, `nu` la teinte de ses murs qu'on ne longe pas.
 STYLES = {
     'vitre_blanc': {'outil': 'recente', 'nu': (222, 222, 218), 'trame': 1.8, 'etage': 3.3, 'rdc': 4.4, 'verre': (104, 124, 140), 'metal': (226, 228, 228), 'panneau': (196, 202, 204), 'bande': (232, 232, 228), 'attique': 0.0, 'stores': 0.2},
-    'heliport': {'outil': 'recente', 'nu': (200, 202, 202), 'trame': 2.7, 'etage': 3.4, 'rdc': 4.6, 'verre': (96, 112, 132), 'metal': (150, 154, 158), 'panneau': (120, 126, 132), 'bande': (214, 214, 210), 'attique': 3.0, 'stores': 0.1},
+    'heliport': {'outil': 'recente', 'nu': (200, 202, 202), 'trame': 2.7, 'etage': 3.4, 'rdc': 4.6, 'verre': (114, 132, 152), 'metal': (172, 176, 178), 'panneau': (148, 154, 160), 'bande': (214, 214, 210), 'attique': 3.0, 'stores': 0.1},
     'sobre': {'outil': 'trame', 'nu': (226, 222, 212), 'travee': 4.5, 'etage': 3.9, 'rdc': 4.6, 'large': 2.6, 'haut': 2.1, 'prof': 0.35, 'mur': (226, 222, 212), 'verre': (120, 138, 154), 'chassis': (52, 54, 58), 'socle': (150, 146, 138), 'joints': True, 'meneaux': 0, 'stores': 0.3, 'bloc': 33.0},
-    'grille70': {'outil': 'trame', 'nu': (156, 158, 160), 'travee': 1.8, 'etage': 3.2, 'rdc': 4.2, 'prof': 0.0, 'mur': (156, 158, 160), 'verre': (84, 100, 116), 'chassis': (48, 50, 54), 'pied': 'pilotis', 'ailettes': [0.5, 0.22, (146, 148, 150)], 'bandeau': 0.12, 'stores': 0.2},
-    'beige30': {'outil': 'trame', 'nu': (204, 190, 160), 'travee': 4.2, 'etage': 3.3, 'rdc': 4.0, 'large': 3.0, 'haut': 2.1, 'allege': 0.9, 'prof': 0.22, 'mur': (204, 190, 160), 'verre': (64, 74, 84), 'chassis': (226, 222, 212), 'pied': 'plein', 'meneaux': 2, 'bandeau': 0.08, 'stores': 0.25},
+    'grille70': {'outil': 'trame', 'nu': (182, 182, 178), 'travee': 1.8, 'etage': 3.2, 'rdc': 4.2, 'prof': 0.0, 'mur': (182, 182, 178), 'verre': (108, 126, 142), 'chassis': (48, 50, 54), 'pied': 'pilotis', 'ailettes': [0.5, 0.22, (170, 170, 166)], 'bandeau': 0.12, 'stores': 0.2},
+    'beige30': {'outil': 'trame', 'nu': (204, 190, 160), 'travee': 4.2, 'etage': 3.3, 'rdc': 4.0, 'large': 3.0, 'haut': 2.1, 'allege': 0.9, 'prof': 0.22, 'mur': (204, 190, 160), 'verre': (98, 110, 120), 'chassis': (226, 222, 212), 'pied': 'plein', 'meneaux': 2, 'bandeau': 0.08, 'stores': 0.25},
     'atelier': {'outil': 'trame', 'nu': (214, 206, 184), 'travee': 4.6, 'etage': 3.2, 'rdc': 3.2, 'large': 3.8, 'haut': 1.9, 'allege': 0.8, 'prof': 0.15, 'mur': (214, 206, 184), 'verre': (110, 124, 132), 'chassis': (92, 96, 92), 'pied': 'plein', 'meneaux': 3, 'stores': 0.0, 'acrotere': 0.3},
-    'bandes': {'outil': 'trame', 'nu': (130, 136, 144), 'travee': 3.0, 'etage': 3.1, 'rdc': 4.2, 'prof': 0.0, 'allege': 1.0, 'mur': (130, 136, 144), 'verre': (120, 142, 164), 'chassis': (40, 42, 46), 'pied': 'pilotis', 'bandeau': 0.1, 'stores': 0.06, 'acrotere': 0.5},
+    'bandes': {'outil': 'trame', 'nu': (160, 166, 172), 'travee': 3.0, 'etage': 3.1, 'rdc': 4.2, 'prof': 0.0, 'allege': 1.0, 'mur': (160, 166, 172), 'verre': (138, 160, 180), 'chassis': (40, 42, 46), 'pied': 'pilotis', 'bandeau': 0.1, 'stores': 0.06, 'acrotere': 0.5},
 }
 
 
@@ -34,8 +39,9 @@ def construire(nom, fiche):
     return Chapelle(nom, fiche, json.load(open(f, encoding='utf-8'))).rendre()
 
 
-class Chapelle(C.Croisee):
+class Chapelle(MG.Magenta):
     murs_volumes = []
+    murs_pleins = []
 
     def _vers_rue(self, m):
         """Le point de la ligne médiane (`style.axe`) le plus proche de `m`, et sa distance."""
@@ -47,7 +53,9 @@ class Chapelle(C.Croisee):
         de `loin` mètres (75 ; un mur plus long s'arrête là), ou désignés par un point de `aussi` ; le reste est tracé nu."""
         p = self.p; h = v['haut']; c = contour(p.immeubles[next(i for i in sorted(p.exclus) if dedans(p.immeubles[i][0], *v['dans'][0]))][0]); vus = []
         if aire_s(c) < 0: c = c[::-1]
-        self.masse(c, h); self.murs_volumes += list(zip(c, c[1:] + c[:1]))
+        self.masse(c, h); self.murs_volumes += list(zip(c, c[1:] + c[:1])); S = [STYLES[k] for k in [v.get('facade')] + [t[2] for t in v.get('tranches', [])] if k]
+        # un rez-de-chaussée plein jusqu'au sol : arcades à piles dans le plan du mur, halle, immeuble à trame sans pilotis ; ailleurs (pilotis, trame vitrée, piliers) rien n'est dessiné sous 2 m
+        if v['genre'] in ('arcades', 'halle') or S and all(q['outil'] == 'trame' and q.get('pied') != 'pilotis' for q in S): self.murs_pleins += list(zip(c, c[1:] + c[:1]))
         for a, b in zip(c, c[1:] + c[:1]):
             L = math.dist(a, b)
             if L < 0.6: continue
@@ -70,7 +78,7 @@ class Chapelle(C.Croisee):
             Fr = FT.Front(self.V, a, b); ya, yb = a[1], b[1]; S = sorted({0.0, L} | {L * (y - ya) / (yb - ya) for t in T for y in t[:2] if min(ya, yb) < y < max(ya, yb)})
             for k, (sa, sb) in enumerate(zip(S, S[1:])):
                 ym = ya + (yb - ya) * (sa + sb) / 2 / L; q = STYLES[next((t[2] for t in T if t[0] <= ym < t[1]), v['facade'])]; g = 31 * i + 7 * k + int(abs(a[0]) * 3)
-                loin = self._vers_rue(Fr.p((sa + sb) / 2, 0, 0)[:2])[1] > 14.0       # un front qu'on ne longe pas : le même immeuble, sans creux ni lames
+                loin = self._vers_rue(Fr.p((sa + sb) / 2, 0, 0)[:2])[1] > LOIN_PLAT       # un front qu'on ne longe pas : le même immeuble, sans creux ni lames
                 if q['outil'] == 'recente' and loin: FT.trame(Fr, sa, sb, h, {'travee': 2 * q['trame'], 'etage': q['etage'], 'rdc': q['rdc'], 'prof': 0.0, 'mur': q['bande'], 'verre': q['verre'], 'chassis': q['metal'], 'stores': q['stores'], 'acrotere': 0.5}, g, True)
                 elif q['outil'] == 'recente': FRC.dessiner(self.V, Fr.p, Fr.N, Fr.G, sa, sb, h, 12.0, g, q)
                 else: FT.blocs(Fr, sa, sb, h, q, g, loin)
@@ -110,13 +118,14 @@ class Chapelle(C.Croisee):
         GN.halle(self.V, c, h)
 
     def fermer_rue(self, u, w):
-        """Ce qui ferme le bord de l'aire, par tronçons : des potelets devant le mur d'un volume à moins de 1,5 m (la règle
-        `marche-mur-invisible` veut un dessin à 1,2 m de chaque arrêt, et le mur seul n'y suffit pas), une barrière basse en travers d'une
+        """Ce qui ferme le bord de l'aire, par tronçons : rien devant le mur plein d'un volume à moins de `MUR_PRES` ; des potelets
+        devant un volume à moins de 1,5 m dont le pied est ouvert ou en retrait (la règle `marche-mur-invisible` veut un dessin sous
+        2 m de haut à 1,2 m de chaque arrêt : pilotis, trame vitrée et piliers n'en donnent pas), une barrière basse en travers d'une
         chaussée (rue de côté), une grille de fer ailleurs (terrains de l'hôpital) et dans les boîtes `grilles` [x0, y0, x1, y1] (cour des taxis de la gare)."""
         L = math.dist(u, w); rot = math.atan2(w[1] - u[1], w[0] - u[0]); P = lambda s: (u[0] + (w[0] - u[0]) * s / L, u[1] + (w[1] - u[1]) * s / L); n = max(1, round(L / 0.5)); deb = 0
         G = self.st.get('grilles', []); M = [P(L * (i + 0.5) / n) for i in range(n)]
-        D = [min((dist_seg(m, a, b) for a, b in self.murs_volumes), default=9.0) for m in M]
-        quoi = ['potelets' if d < 1.5 else 'grille' if any(x0 <= m[0] <= x1 and y0 <= m[1] <= y1 for x0, y0, x1, y1 in G) or not self.p.lire(self.p.chaussee, *m) else 'barriere' for m, d in zip(M, D)]
+        D = [min((dist_seg(m, a, b) for a, b in self.murs_volumes), default=9.0) for m in M]; DP = [min((dist_seg(m, a, b) for a, b in self.murs_pleins), default=9.0) for m in M]
+        quoi = ['mur' if dp < MUR_PRES else 'potelets' if d < 1.5 else 'grille' if any(x0 <= m[0] <= x1 and y0 <= m[1] <= y1 for x0, y0, x1, y1 in G) or not self.p.lire(self.p.chaussee, *m) else 'barriere' for m, d, dp in zip(M, D, DP)]
         for i in range(1, n + 1):
             if i < n and quoi[i] == quoi[deb]: continue
             s0, s1 = L * deb / n, L * i / n; R = Repere(self.F, *P(s0), rot, self.solide); m = P((s0 + s1) / 2)
