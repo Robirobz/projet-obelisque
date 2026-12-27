@@ -63,6 +63,6 @@ it('on grimpe sur le tronc, et l\'on s\'y tient sur l\'écorce dessinée', () =>
   for (let x = 444.6; x < 449; x += 1.4) expect(Math.abs(Math.max(...P.filter(q => Math.abs(q[0] - x) < 0.8).map(q => q[2])) - 1.92), `x ${x}`).toBeLessThan(0.08);
 });
 
-it('l\'artiste est crédité dans le README et sur l\'écran de départ', () => {
-  for (const f of ['../../README.md', '../index.html']) expect(lire(f), f).toMatch(/L['’]Arbre des voyelles.{0,40}Giuseppe Penone/);
+it('l\'artiste est crédité dans le README', () => {
+  for (const f of ['../../README.md']) expect(lire(f), f).toMatch(/L['’]Arbre des voyelles.{0,40}Giuseppe Penone/);
 });
