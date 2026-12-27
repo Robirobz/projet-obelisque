@@ -170,7 +170,7 @@ Paquet v16 et annexe `havre-pepiniere-v3`, découpés du paquet v13 entier (aucu
 
 ## T677, la pointe vue de la cour de Rome, porte fermée (27 déc., avec T679)
 
-Annexe `havre-pepiniere-v4` : `garder` (contour autour du pan coupé de l'angle sud de la pointe, que les yeux de la vue lointaine ne voient pas) et `ecarter` (le triangle de noyau du bout ouest du front sud de la rue de Rome, vers (-205 ; 1037), qui flottait à droite de la pointe) ; `fondre` verse le mur d'ombre du pan dans le lot des murs. 101 088 octets, 0,55 Mio, 2 506 triangles (2 421 avant) ; `havre` v16 inchangé à l'octet, 59 845 triangles au pire, 40 appels. Regardé par T682, porte fermée, de trois poses de la cour ((-272 ; 1143), (-256 ; 1112), (-252 ; 1098)) : le pan est là, plus de triangle flottant. Ces trois vues sont celles de `havre` v16. Reste, pour la prochaine découpe de `havre` : le bout de la rue de Rome est vide dans la vue lointaine (bande d'horizon pâle au ras du sol entre les îlots).
+Annexe `havre-pepiniere-v4` : `garder` (contour autour du pan coupé de l'angle sud de la pointe, que les yeux de la vue lointaine ne voient pas) et `ecarter` (le triangle de noyau du bout ouest du front sud de la rue de Rome, vers (-205 ; 1037), qui flottait à droite de la pointe) ; `fondre` verse le mur d'ombre du pan dans le lot des murs. 101 088 octets, 0,55 Mio, 2 506 triangles (2 421 avant) ; `havre` v16 inchangé à l'octet, 59 845 triangles au pire, 40 appels. Regardé par T682, porte fermée, de trois poses de la cour ((-272 ; 1143), (-256 ; 1112), (-252 ; 1098)) : le pan est là, plus de triangle flottant. Ces trois vues sont celles de `havre` v16, revues sur la v18. Reste, pour la prochaine découpe de `havre` : le bout de la rue de Rome est vide dans la vue lointaine (horizon pâle au ras du sol, bien visible de (-262 ; 1100)).
 
 ## T684, fusion de `main` : paquet v17 (27 déc.)
 
@@ -181,4 +181,4 @@ Annexe `havre-pepiniere-v4` : `garder` (contour autour du pan coupé de l'angle 
 
 ## T682 : paquet v18 (27 déc.)
 
-La v17 de T684 gardait l'annexe `havre-pepiniere-v3`, sans la correction de T677. **v18 = v17 redécoupée**, annexe `havre-pepiniere-v5` tirée de `pepiniere` v12 (110 276 octets, 0,66 Mio, 2 505 triangles). Contrôle : OK ; 1 984 368 octets, 40 appels sur 40, **60 000 triangles au pire sur 60 000 : plus un seul de libre**. Pas regardé en image depuis la fusion.
+La v17 de T684 gardait l'annexe `havre-pepiniere-v3`, sans la correction de T677. **v18 = v17 redécoupée**, annexe `havre-pepiniere-v5` tirée de `pepiniere` v12 (110 244 octets, 0,66 Mio, 2 504 triangles) ; `ecarter` élargi à toute la pointe Arcade / Rome, dont le nouveau pan de façade laissait une lame flottante dans le ciel. Regardé porte fermée, quatre poses de la cour : rien ne flotte. Contrôle : OK ; 1 984 368 octets, 40 appels sur 40, **59 999 triangles au pire sur 60 000**.
