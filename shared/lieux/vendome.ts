@@ -1,13 +1,13 @@
 // Fichier généré par `python3 tools/lieux/lieu.py` depuis tools/lieux/vendome/fiche.json : ne pas modifier à la main.
 import type { ZoneCat } from '../zones';
 
-export const lieu: { rang: number; zone: ZoneCat } = { rang: 17, zone: {
+export const lieu: { rang: number; zone: ZoneCat } = { rang: 18, zone: {
   nom: "vendome",
   version: 9,
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
-  proto: 9,
+  proto: 10,
   x: 422.0,
   y: 242.0,
   nx: 0.1369,

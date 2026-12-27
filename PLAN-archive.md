@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 27 Dec: T620 to T626, on-foot tour of the Opéra Garnier: `garnier` (rank 17), child of `opera`, gate in rue Scribe; packs `garnier` v7, `opera` v6. Left: B934 (bank seen from rue Gluck changes when `opera` mounts), B935 (steps flank, bright window, bank base, two invisible-wall exceptions). Online: server to redeploy. iPhone, frame time, rendering tests not run.
 - 27 Dec: T670, review fixes of the Louvre pyramids (T594; commits say T657): no car thrown through a basin, steady climb, loop-the-loop drawn right again, roll on a face, camera, B911. Not run: rendering tests, frame time, two phones, iPhone. Left: B930, B912, a near edge hides the car's bottom downhill.
 - T633 (27 Dec): new places start with OpenCities / IGN eaves heights and a pre-filled shop list (`docs/lieux/opencities.md`).
 - 27 Dec: T594, the four Louvre pyramids can be walked, driven and used as ramps (`shared/pentes.ts`, `jeu.md`); no protocol change. Not run: rendering tests, frame time, two phones, iPhone. Left: B911, B912.
