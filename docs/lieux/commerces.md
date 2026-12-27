@@ -116,3 +116,84 @@ Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le bou
 2. **Havre** : fait (T557).
 3. **Royale et Madeleine** : faits (T566). Aucune photo plus récente trouvée.
 4. **Haussmann** (ouest) et **Augustin** : faits (T570) ; l'est du boulevard est T569, dans `opera`.
+
+## amsterdam (T616, 27 déc.) : relevé et noms proposés, rien de dessiné
+
+OSM seul (dates de 2024 à 2026 quand elles existent), aucune photo vue : ordre et position à revoir avant de dessiner, commerces manquants probables. y en mètres depuis la porte côté gare (repère de `details-amsterdam.md`). Noms : au moins deux sons d'écart à l'oreille, jugés à la main (pas par `t553-commerces`) ; homonymes non cherchés, registre non consulté. Même nom qu'ailleurs pour les chaînes déjà nommées.
+
+**Côté pair (nord-est)**
+
+| y | Réel | Jeu |
+|---|---|---|
+| 0 | Grand hôtel de Normandie | Grand Hôtel de Neustrie |
+| 14 | La Poste | La Poste (bureau, sans logo) |
+| 26 | Okaïdi | Okili |
+| 37 | King Jouet | Roi Joujou |
+| 42 | Deskeo | Burelio (bureaux) |
+| 54 | La Caravelle | La Goélette |
+| 75 | Grand Hôtel du Havre | Grand Hôtel de l'Estuaire |
+| 81 | Pita Kebab | Broche du Coin |
+| 89 | Hôtel du Calvados | Hôtel du Bocage |
+| 97 | Hôtel de Dieppe | Hôtel des Falaises |
+| 100 | Mélodie | La Ritournelle |
+| 107 | Hôtel Phileas | Hôtel Passepartout |
+| 114 | Austin's Saint-Lazare | Hôtel Winston |
+| 120 | L'Atlantique | Le Grand Large |
+| 124 | Éphèse, ERA | Milet, Agence Ligérienne |
+| 183 | Pret A Manger (place, en retrait) | Prêt à Grignoter |
+| 196 | Kiosque à journaux | Journaux |
+| 205 | Hôtel de Genève (en retrait) | Hôtel du Léman |
+| 214 | Les Hirondelles (en retrait) | Les Martinets |
+| 232 | Maison Dujardin | Maison Duverger |
+| 234 | GrandOptical ; Hainque-Perrin | Grand'Optique ; Copies Perrault |
+| 243 | Hôtel Opéra Deauville | Hôtel Lyrique Cabourg |
+| 250 | Ultra | Extrême |
+| 262 | Maxi destockage | Grand Déstock |
+| 302 | Krys | Kristal Optique |
+| 323 | La Belle Quille | La Jolie Quille |
+| 326 | Pixou | Mobile Pixel |
+| 330 | Melina M Styliste | Coiffure Malina |
+| 333 | Mikä | Lunettes Nika |
+| 343 | Tim Pouce (deux vitrines) | Petit Poucet |
+| 378 | Land&Monkeys | Terre et Singes |
+| 392 | Saga des marques | La Geste des Griffes |
+| 396 | Stock Griffes | Réserve Couture |
+| 405 | R & S | Seigle et Raisin |
+| 407 | La Dinette de Louis (angle de Liège) | La Table de Léon |
+
+**Côté impair (la gare, puis sud-ouest)**
+
+| y | Réel (et numéro) | Jeu |
+|---|---|---|
+| 16 | 13 Dunkin' | Dunkerque Donuts |
+| 36 | Aux Merveilleux | Aux Meringués |
+| 57 | Starbucks | Starbrick Coffee |
+| 122 | Avis et Budget | Avril et Pécule (location) |
+| 168 | Mini Market | Petit Marché |
+| 179 | Club des Vapoteurs | Cercle des Vapeurs |
+| 191 | 21 Pacha Kebab | Sultan Grill |
+| 195 | Pharmacie d'Amsterdam | Pharmacie |
+| 235 | Midoré | Mie Dorée |
+| 247 | Bro's | Les Frangins |
+| 251 | Bai Wei | Jardin de Jade |
+| 257 | Europe Audition | Audition Continentale |
+| 273 | Europe Vision | Optique Continentale |
+| 279 | Hôtel Exe Paris Centre | Hôtel Axe |
+| 294 | 31 Pharmacie de l'Europe | Pharmacie |
+| 311 | Sergio Bossi | Coiffure Silvio |
+| 318 | Optical Service | Service Lunettes |
+| 323 | Yapoké | Poké Yama |
+| 328 | Urbano Café | Café Citadin |
+| 334 | Frichti | Fricot |
+| 341 | La Bonbonnerie | La Dragéerie |
+| 347 | 39 La Gavotte | La Bourrée |
+| 355 | Saga Des Marques | La Geste des Griffes |
+| 362 | Promotion 7 | Rabais 9 |
+| 370 | Poké'up | Bol Levant |
+| 379 | Entier | Complet |
+| 384 | Mister Garden | Monsieur Potager |
+| 389 | Howard's | Edward's |
+| 392 | Millions Bijoux | Mille Éclats |
+| 395 | cordonnier (sans nom) | Cordonnerie |
+| 399 | Tabac Le Liège ; Demain Peut être (angle) | Tabac le Bouchon ; À la Saint-Glinglin |
+| 411 | Le Kiosque de Paris | Journaux |

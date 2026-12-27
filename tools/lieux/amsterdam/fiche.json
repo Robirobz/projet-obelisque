@@ -1,0 +1,137 @@
+{
+  "//": "Rue d'Amsterdam, du bout de la gare Saint-Lazare à la rue de Liège (T616, docs/details-amsterdam.md). Repère : y le long de la rue vers la place de Clichy (cap 114,3°), x vers le côté pair ; les cotes de `style` y sont. Pas encore raccordée à `havre`.",
+  "horsJeu": "pas de raccord avec havre (ni vue lointaine ni porte ouverte chez lui) : tâche à part",
+  "rang": 24,
+  "paquet": {
+    "version": 1,
+    "constructeur": "brouillon",
+    "releve": {
+      "bbox": [
+        2.323,
+        48.875,
+        2.3309,
+        48.8805
+      ],
+      "cadre": [
+        -400,
+        -20,
+        1180,
+        1650
+      ]
+    },
+    "style": {
+      "genre": "rue",
+      "repere": [
+        -127,
+        1228,
+        114.3
+      ],
+      "cadre": [
+        -40,
+        60,
+        -20,
+        425
+      ],
+      "gorge": 6.0,
+      "hauteur": 20.0,
+      "maisons": true,
+      "etages_max": 8,
+      "aire": [
+        [
+          -5.6,
+          -3.0,
+          5.6,
+          416.0
+        ],
+        [
+          2.9,
+          134.0,
+          30.0,
+          196.0
+        ]
+      ],
+      "bordures_depuis": [
+        0,
+        60
+      ],
+      "arbres_releve": [
+        3,
+        32,
+        136,
+        196
+      ],
+      "chaussee": 3.55,
+      "paves": [
+        133,
+        230
+      ],
+      "passages": [
+        6,
+        128,
+        208,
+        308,
+        408
+      ],
+      "garees": true,
+      "terrasses": 0,
+      "sol": [
+        640,
+        1280
+      ],
+      "clarte": 1.24,
+      "pas": {
+        "position": 128,
+        "normal": 64,
+        "color": 64
+      },
+      "pas_sol": 4,
+      "barriere": [
+        -6,
+        6
+      ],
+      "main": [
+        "ecran",
+        "voile"
+      ]
+    }
+  },
+  "catalogue": {
+    "octetsMax": 2097152,
+    "fermeture": "barriere",
+    "porte": -2,
+    "proto": 11,
+    "pietons": true,
+    "x": -127.0,
+    "y": 1228.0,
+    "nx": -0.41126,
+    "ny": 0.91152,
+    "aire": [
+      [
+        -211.978,
+        1416.205,
+        5.6,
+        209.5,
+        24.3
+      ],
+      [
+        -179.907,
+        1385.151,
+        13.55,
+        31.0,
+        24.3
+      ]
+    ],
+    "carte": {
+      "noms": [
+        [
+          "Rue d'Amsterdam",
+          -200,
+          1392
+        ]
+      ]
+    },
+    "remplace": [],
+    "parent": "havre",
+    "sansPlace": 0
+  }
+}

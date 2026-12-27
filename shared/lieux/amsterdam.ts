@@ -1,0 +1,21 @@
+// Fichier généré par `python3 tools/lieux/lieu.py` depuis tools/lieux/amsterdam/fiche.json : ne pas modifier à la main.
+import type { ZoneCat } from '../zones';
+
+export const lieu: { rang: number; zone: ZoneCat } = { rang: 24, zone: {
+  nom: "amsterdam",
+  version: 1,
+  octetsMax: 2097152,
+  fermeture: "barriere",
+  porte: -2,
+  proto: 11,
+  pietons: true,
+  x: -127.0,
+  y: 1228.0,
+  nx: -0.41126,
+  ny: 0.91152,
+  aire: [[-211.978, 1416.205, 5.6, 209.5, 24.3], [-179.907, 1385.151, 13.55, 31.0, 24.3]],
+  carte: {"noms": [["Rue d'Amsterdam", -200, 1392]]},
+  remplace: [],
+  parent: "havre",
+  sansPlace: 0,
+} };
