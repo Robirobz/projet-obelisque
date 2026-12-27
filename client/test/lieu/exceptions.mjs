@@ -3,6 +3,8 @@
 export const EXCEPTIONS = [
   { zone: 'tuileries', regle: 'marche-poches', max: 1166.9, raison: 'enclos fermés par des solides, hors des pelouses déclarées (le plus grand en (220, -61), 830 m²) ; non vérifiés un à un' },
   // T499 : sa façade la plus proche est à 450 m du joueur quand il ouvre : 3,5 m d'écart y font trois points d'écran
+  { zone: 'rondpoint', regle: 'marche-corps', max: 5714, raison: 'le sol montant et les massifs du lointain de la place (`lointain-ville`, pas encore découpé) à l\'ouest de x -696 : au-delà de `sansPlace` (90 m) le jeu ne les dessine plus, le contrôle l\'ignore. À ôter au raccord (T612)' },
+  { zone: 'rondpoint', regle: 'marche-genou', max: 2926, raison: 'même cause que marche-corps' },
   { zone: 'carrousel', regle: 'raccord', max: 76.5, des: 580, maxAvant: 0, raison: 'au-delà de 580 m de la porte (cour Napoléon) seulement : le Louvre lointain (T495) n\'a ni terrasse ni pyramides ; la vue du palais tirée du paquet `louvre` le remplace dès que `carrousel` ouvre' },
   { zone: 'louvre', regle: 'vie-autos', max: 4, raison: 'la cour Napoléon est à pied : voitures garées sur la place du Carrousel seulement, les deux premiers cinquièmes' },
   { zone: 'galerie', regle: 'raccord', max: 20, raison: 'le Louvre lointain (T495, recalé par T503 : même ligne à 0,25 m, même corniche) n\'a ni les pavillons en avant-corps du quai ni les socles et corniches en relief, que la règle prend pour le mur le plus proche' },

@@ -1,0 +1,41 @@
+{
+ "paquet": {
+  "version": 1,
+  "constructeur": "rondpoint",
+  "releve": {
+   "bbox": [
+    2.3079,
+    48.8667,
+    2.3147,
+    48.8706
+   ],
+   "cadre": [
+    -1000.0,
+    -600.0,
+    -130.0,
+    130.0
+   ]
+  },
+  "style": {
+   "genre": "boulevard",
+   "gorge": 11.0,
+   "hauteur": 20.0,
+   "maisons": true,
+   "allege": 0,
+   "arbres_releve": [
+    -1000,
+    -600,
+    -130,
+    130
+   ],
+   "sol": [
+    1024,
+    1024
+   ],
+   "pas_bornes": 20,
+   "terrasses": 3,
+   "relief": 1.5
+  }
+ },
+ "sha256": "cb763c80be8791d8cf7a4d8e8757e605f312ca742e413e0bbb3c8395bb4d1f14"
+}
