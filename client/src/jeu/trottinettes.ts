@@ -3,7 +3,9 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { groundAt } from '@shared/world';
+import { DR_SCOOTER } from '@shared/deux-roues';
 import { G_VELO } from '@shared/montures';
+import { gabarits } from '../decor/deux-roues';
 import { TACHE, taches, teinteTache } from '../contact';
 import { GUIDON, PLATEAU_Y } from '../personnages/trottinette';
 import { DESSINS } from './montures-geo';
@@ -38,6 +40,16 @@ export function trottGeo(): THREE.BufferGeometry {
   ])!;
 }
 
+/** T563 : le scooter de la place (decor/deux-roues.ts, niveau proche), pour ceux des zones : sa carrosserie, repérée en magenta, en blanc pour la teinte. */
+export function scooterGeo(): THREE.BufferGeometry {
+  const [g] = gabarits()[DR_SCOOTER], col = new Float32Array(g.n * 3), geo = new THREE.BufferGeometry();
+  for (let i = 0; i < g.n; i++) { const r = g.col[i * 4], v = g.col[i * 4 + 1], b = g.col[i * 4 + 2], teinte = r === 1 && v === 0 && b === 1; col.set(teinte ? [1, 1, 1] : [r, v, b], i * 3); }
+  geo.setAttribute('position', new THREE.BufferAttribute(g.pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(g.nor, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.setIndex(new THREE.BufferAttribute(g.idx, 1));
+  return geo;
+}
+const SCOOTER = { geo: scooterGeo, teintes: [0x363a40, 0x962828, 0xd4d0c6], tache: [2, 0.55], boule: 1.2 };
+
 /** Au-delà, un engin posé ne se dessine plus (m) : il est derrière les arbres. */
 export const PORTEE = 90;
 export interface Trottinettes {
@@ -55,7 +67,7 @@ export function buildTrottinettes(scene: THREE.Scene): Trottinettes {
   mat.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\n\tif ( min( color.r, min( color.g, color.b ) ) < 0.99 ) vColor.rgb = color.rgb;'); };
   mat.customProgramCacheKey = () => 'monture';
   const C = new THREE.Color(), total = PLACES_DESSIN * 2 + PLACES_VELO, t = taches(total), teinte = teinteTache(null);
-  const l = [{ geo: trottGeo, teintes: TEINTES, tache: [1.15, 0.5], boule: 1.2 }, ...DESSINS.slice(1).map(d => d!)].map((d, k) => {
+  const l = [{ geo: trottGeo, teintes: TEINTES, tache: [1.15, 0.5], boule: 1.2 }, ...DESSINS.slice(1).map(d => d!), SCOOTER].map((d, k) => {
     const max = k === G_VELO ? PLACES_VELO : PLACES_DESSIN;
     const im = new THREE.InstancedMesh(d.geo(), mat, max);
     im.name = `monture-${k}`; im.frustumCulled = false; im.castShadow = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);

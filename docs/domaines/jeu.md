@@ -115,14 +115,15 @@ Read in full before editing the paths that the table of `CLAUDE.md` sends here. 
 - Sound: the car's engine voice at two other pitches (motocross, quad); nobody has listened to it. Never tried on an iPhone.
 - Checks: `montures.test.ts` (places against the real pack and the funfair, closed garden, ride, wall, getting off, pose on ten bodies), `trottinette-jeu.test.ts`, browser step `parc` (`test/parc.mjs`: real touches for sprint, MONTER, stick, DESCENDRE).
 
-## Street bikes (T563, owner, 26 Dec: « they should all be ridable. Where ever they are »)
+## Street bikes and parked scooters (T563, owner, 26 Dec: « they should all be ridable. Where ever they are »)
 
-- **No bike is scenery.** A bike is a `G_VELO` ride, same rules as the garden's six. A place builder never draws one: it keeps the rack and lists `[x, y, heading]` in the pack's `vie.velos` (`brouillon.py`: a rack in two gets one, halfway to the next hoop; Madeleine: `VELOS` in `zones_royale.py`); `lieu.py` copies them into the catalogue (`ZoneCat.velos`), so a new place needs nothing by hand. The square: three a rack on the side away from the scooters (`VELOS_PLACE`, `world.ts`).
-- **All listed at load** (`makeVelos`, before the parked scooters in `trotts`), neither solid, drawn nor offered until their ground is open (`veillerZone`), absent again when it closes; ridden elsewhere, a bike goes home at that moment. The Christmas world has none.
-- **Online, unchanged:** no index is sent; a rider's bike is matched by kind and nearest free place, so more bikes shift nothing, an older page only sees someone walking on their baked bike.
+- **No bike is scenery.** A bike is a `G_VELO` ride, same rules as the garden's six. A place builder never draws one: it keeps the rack and lists `[x, y, heading]` in the pack's `vie.velos` (`brouillon.py`: a rack in two gets one, halfway to the next hoop; Madeleine: `VELOS` in `zones_royale.py`); parked motor scooters the same way in `vie.scooters` (`SCOOTERS` there: the three of the Madeleine, `makeScooters`, drawn by `trottinettes.ts` with the square scooter's near mesh); `lieu.py` copies them into the catalogue (`ZoneCat.velos`), so a new place needs nothing by hand. The square: three a rack on the side away from the scooters (`VELOS_PLACE`, `world.ts`).
+- **All listed at load** (`makeVelos`, `makeScooters`, before the square's scooters in `trotts`), neither solid, drawn nor offered until their ground is open (`veillerZone`). The Christmas world has none.
+- **A ride is where it was left** (every kind): on ground not open on this phone it waits there, neither solid nor drawn, and shows there when the ground opens. It goes home only once the player is more than `LOIN_RACK` (105 m, past the 90 m it is drawn) from its home, so it never pops into its rack in view; until then the rack stays empty.
+- **Online, protocol unchanged:** no index is sent; a rider's ride is matched by kind and nearest free place, closed places included. If none matches (joined while they were riding), one is borrowed when they get off (`emprunter`: nearest home among those absent here, else among those out of sight), so it is never in two places on one phone. An older page only sees someone walking on their baked bike or scooter.
 - **Drawing:** the garden's instanced mesh (one call for all bikes), up to `PLACES_VELO` (48); any ride now shrinks to nothing over the last `FONDU_M` (8 m) of its 90 m instead of popping.
-- **Limits:** a chained street whose barrier has not lowered yet shows its racks before its bikes; bikes are drawn within 90 m only; the four park tints replace the street ones; riderless bikes of the night festival are not these.
-- Check: `velos.test.mjs` (each bike of each place mounted from a walked spot against the real solids and ridden away, close and reopen, square racks and scooters, no baked bike left, fade).
+- **Limits:** where rides were left is not shared: a phone that joins later sees them at home, and a borrowed one may not be the one actually taken; a ride left on ground closed here may go home on this phone while it stays there on the other. The zone scooters use one matte material, not the square's paint. Rue du Havre: one rack (-249.5 ; 1104.6) has no room for its bike (`brouillon.py` says so). A chained street whose barrier has not lowered yet shows its racks before its bikes; bikes are drawn within 90 m only; the four park tints replace the street ones; riderless bikes of the night festival are not these.
+- Check: `trottinette-jeu.test.ts` (closed place: left on the square, borrowed, left on closed ground), `velos.test.mjs` (each bike and scooter of each place mounted from a walked spot against the real solids and ridden away, close and reopen, square racks and scooters, no baked bike or scooter left, fade).
 
 ## Climbing (T56a)
 
@@ -168,7 +169,7 @@ One rule for every body in `shared/escalade.ts` (deterministic, no rendering): `
 
 - resume (T481): `jeu/lieu-memoire.ts` (pure: encoding, free point, when to write), `jeu/souvenir.ts` (storage, start)
 - kick scooters (T326): `trottinette.ts` (in `shared/`: rules; in `jeu/`: the game side), `jeu/trottinettes.ts` (their mesh), `jeu/actions/trottinette.ts` (the MONTER use)
-- street and square bikes (T563): `makeVelos` in `trottinette.ts`, test `velos.test.mjs`
+- street and square bikes, zone scooters (T563): `makeVelos`, `makeScooters` in `trottinette.ts`, test `velos.test.mjs`
 - park rides: `montures.ts` in `shared/` (kinds and places), `jeu/montures-geo.ts` (their meshes), `personnages/selle.ts` (seated pose)
 - `client/src/jeu/emus.ts` (T401: who was just hugged or had an emote bubble, so starts no scuffle).
 - `client/src/jeu/rixe.ts` (T401: rare scuffles between passers-by, never on a player; rules in `comportements.md`).

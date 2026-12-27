@@ -7,7 +7,7 @@
   },
   "rang": 1,
   "paquet": {
-    "version": 2,
+    "version": 3,
     "constructeur": "zones_madeleine",
     "releve_de": "royale",
     "releve": {"bbox": [2.3215, 48.8685, 2.328, 48.8722], "cadre": [-115, 115, 440, 665]}

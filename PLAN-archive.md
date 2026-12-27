@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 27 Dec: T563, all bikes and parked scooters ridable; after review: a ride left from a place closed on the other phone shows there, no pop back to the rack, Madeleine scooters ride (`madeleine` v3). Not seen: iPhone, frame time, two phones.
 - 27 Dec: T558 (first half), gold Invalides dome, US embassy, musée d'Orsay seen from the square; Rivoli and Saint-Florentin left. T568, bronze tree in the Tuileries (`tuileries` v21, artist credited). Frame time and iPhone not verified.
 - 26 Dec: T562, `champs` v2: Grand Palais porch, pont Alexandre III, théâtre Marigny, grille du Coq, Clemenceau, de Gaulle (own figure, easy to remove), three basins; pack nearly full; frame time and iPhone not verified.
 - 26 Dec: T557, rue du Havre: 29 real shopfronts, brasserie, passage entrance, lycée Condorcet on two levels; packs `havre` v9, `haussmann` v11, `tronchet` v13; frame time and iPhone not verified.
@@ -1475,3 +1476,4 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | ID | Tâche | Statut | Qui | Branche |
 |---|---|---|---|---|
 | T560 | **Flou de route à grande vitesse** : sol étiré dans le sens du mouvement, sans passe plein écran | abandonnée par le propriétaire (26 déc., « Blur is useless. Let's not add it ») après images, clip et copie d'essai | builder-visual | code dans la PR #250, fermée sans fusion (bb9ea1c9) ; temps d'image jamais mesuré |
+| T563 | **All bikes ridable** (owner, 26 Dec) | done | builder-gameplay | See `jeu.md`. Not seen: iPhone, frame time |

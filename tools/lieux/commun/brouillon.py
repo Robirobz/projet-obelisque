@@ -646,6 +646,7 @@ class Brouillon:
                 # T563 : à mi-chemin de l'arceau suivant, parallèle à celui-ci, à 0,4 m de chacun (un conducteur y tient)
                 a = cap if abs(math.sin(2 * cap)) > 0.03 else round(cap / (math.pi / 2)) * math.pi / 2; v = (q[0] + 0.5 * math.cos(a), q[1] + 0.5 * math.sin(a))
                 if self.ok(*v, 0.35): self.velos.append([*v, a + math.pi / 2])
+                else: X, Y = self.rl.jeu(*q) if self.rl else q; print('  vélo sans place : arceau (%.1f ; %.1f), rien à mi-chemin de l’arceau suivant' % (X, Y))   # T563 : il se dit, il ne disparaît pas sans un mot
                 self.prendre(*q, 0.45)
         for x, y, _ in self.velos: self.prendre(x, y, 0.45)                        # après les rangées : un vélo ne chasse pas l'arceau voisin
         for b in [] if self.rl else self.d.get('bouches', []):                                        # bouches de métro du relevé, là où il y a la place
