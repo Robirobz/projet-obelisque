@@ -2,7 +2,7 @@
 
 ## T559, `haussmann` coupé en deux (26 déc.)
 
-`haussmann` v10 était plein (203 triangles, aucun appel, 0,3 Mio). L'ouest garde le nom `haussmann` (v11 : Le Printanier, portes de `tronchet`, `havre` et `augustin`) ; l'est devient `opera` (v1 : Galeries Fayolette, leur Gourmet, l'arrière de l'Opéra, le futur siège de banque), enfant de `haussmann`. L'histoire d'avant : `haussmann.md`.
+`haussmann` était plein (v10 : 203 triangles, aucun appel, 0,3 Mio ; v12, sans les vélos cuits : 0,3 Mio). L'ouest garde le nom `haussmann` (v13 : Le Printanier, portes de `tronchet`, `havre` et `augustin`) ; l'est devient `opera` (v1 : Galeries Fayolette, leur Gourmet, l'arrière de l'Opéra, le futur siège de banque), enfant de `haussmann`. L'histoire d'avant : `haussmann.md`.
 
 **La porte est à 223,9 m de l'origine du boulevard, (201,96 ; 1073,52)**, barrière basse rouge et blanche d'un trottoir à l'autre.
 - Aucun grand magasin n'est coupé : au nord un immeuble ordinaire (205,1 à 236,6) entre Le Printanier (fini à 193) et les Fayolette ; au sud la boulangerie finit et le Gourmet commence (223).
@@ -15,10 +15,10 @@
 - Le sol est la même feuille entière des deux côtés. L'aile de l'Opéra vue de l'ouest est cuite en couleurs de sommet (pas de texture `opera` dans `haussmann`).
 - `vcFlatP` est versé dans `vcFlat` : dans un lieu, c'est le même matériau sans la photo de la place. Un maillage par matière.
 - `opera` a son atlas de grands magasins, 1024 × 624 (ce qui ne sert qu'au loin y est à moitié), et un atlas de façades sans les rangs vides.
-- `opera` a `releve_de: "haussmann"` ; `augustin` (v6) voit `loin-opera-*` comme le reste du boulevard (`voisin.py`).
-- **Bâtir** `haussmann`, `opera`, puis `augustin` à tout changement du boulevard. `havre` v8 et `tronchet` v12 n'ont pas été rebâtis : leurs vues du boulevard ne changent que par la découpe de quelques triangles.
+- `opera` a `releve_de: "haussmann"` ; `augustin` (v7) voit `loin-opera-*` comme le reste du boulevard (`voisin.py`).
+- **Bâtir** `haussmann`, `opera`, puis `augustin` à tout changement du boulevard. `havre` v10 et `tronchet` v14 n'ont pas été rebâtis : leurs vues du boulevard ne changent que par la découpe de quelques triangles.
 
-**Rien de perdu** (`t559-raccord`) : 273 solides, 78 arbres, 141 meubles, 44 voitures garées (24 + 20), comme en v10. `LANES` et `AI_CARS` inchangés. Vitrines à enfants : six à l'ouest, quatre à l'est (`enfants.ts`, `PORTE_X`). Une partie enregistrée à l'est reprend dans `opera` : on garde la position, pas le lieu.
+**Rien de perdu** (`t559-raccord`) : 273 solides, 78 arbres, 141 meubles, 44 voitures garées (24 + 20) et 6 vélos à conduire (3 + 3, T563), comme en v12. `LANES` et `AI_CARS` inchangés. Vitrines à enfants : six à l'ouest, quatre à l'est (`enfants.ts`, `PORTE_X`). Une partie enregistrée à l'est reprend dans `opera` : on garde la position, pas le lieu.
 
 **En ligne** : `proto` 4, comme `haussmann` ; `ZONES_PROTO` ne bouge pas. Un relais en place connaît ces positions par l'ancienne aire de `haussmann`.
 
@@ -27,12 +27,12 @@
 | | Octets | Triangles au pire | Appels | Textures |
 |---|---|---|---|---|
 | `haussmann` v10 | 1 897 928 (reste 199 224) | 59 797 (203) | 40 (0) | 23,7 Mio (0,3) |
-| `haussmann` v11 | 1 712 744 (384 408) | 49 227 (10 773) | 38 (2) | 21,6 Mio (2,4) |
-| `opera` v1 | 1 489 300 (607 852) | 29 862 (30 138) | 22 (18) | 20,0 Mio (4,0) |
+| `haussmann` v13 | 1 709 896 (387 256) | 48 683 (11 317) | 38 (2) | 21,6 Mio (2,4) |
+| `opera` v1 | 1 485 792 (611 360) | 29 382 (30 618) | 22 (18) | 20,0 Mio (4,0) |
 
-Téléchargé, en plus de la limite par lieu (1 600 000) : 1 279 846 et 1 114 070.
+Téléchargé, en plus de la limite par lieu (1 600 000) : 1 277 959 et 1 111 183.
 
-**À la caméra du jeu, les deux lieux ouverts près de la porte** (six vues, avant puis après) : 36 à 72 appels devenus 38 à 83, 73 000 à 122 000 triangles devenus 64 000 à 133 000. Temps d'image non mesuré.
+**À la caméra du jeu, les deux lieux ouverts près de la porte** (six vues, v10 puis v11 et `opera`, avant l'arrivée des vélos) : 36 à 72 appels devenus 38 à 83, 73 000 à 122 000 triangles devenus 64 000 à 133 000. Temps d'image non mesuré.
 
 **Vite** (`t550-portes`) : à 8 et 14 m/s, dans les deux sens, de Tronchet, du Havre et de l'ouest, la porte est ouverte à temps, deux lieux au plus.
 

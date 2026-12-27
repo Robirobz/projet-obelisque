@@ -7353,6 +7353,7 @@ Le détail, les raisons et les chiffres : `docs/lieux/opera.md`. Méthode de T55
 
 - **Trois appels à gagner à l'ouest** (41 après la première coupe) : pierre versée dans les volumes, feuilles lointaines de l'Opéra et de `augustin` versées avec celles d'ici.
 - **Seuils d'essai changés** : `t425` haussmann couvert 11 → 12,5 pour mille (mesuré 11,8 : les stores du Printanier ne sont plus dilués par l'est) ; `t530` compte six décors à l'ouest et quatre à l'est, chacun entre eux (l'atlas de l'est est rangé autrement) ; `t550-conduite`, étapes du chantier de `haussmann` 770 → 1980 et `opera` 1910 (compte relevé ; le chantier dure toujours 75 images, l'hypothèse d'avant ; le peuplement passe de 104 à 82 ms dans Node). Les autres essais lisent `opera`, ou les deux réunis (`boulevard()`, `blocs-zone.mjs`), sans changer de seuil.
+- **Passants** : `t441-rues` joue aussi `haussmann` vers `opera` ; un corps à moins de 1 m à plat de la caméra n'y compte plus comme vu (il est sous l'image, le tirage de `haussmann` en a placé un là). `t482` peuple chaque lieu à part, comme le jeu ; son seuil est inchangé.
 - **Carte** : les deux noms sont près de la porte, (186 ; 1070) et (235 ; 1082) : plus à l'est, « Opéra Garnier » ne tenait pas à l'ouverture sur les cinq écrans de l'essai.
 ## T505 : le Louvre, passe de correction de la relecture 1 (26 déc., builder-visual)
 

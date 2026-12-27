@@ -57,7 +57,7 @@ let horloge = 1e6, me: Ped, peds: Ped[], minds: Mind[], crowd: AmbCrowd;
 const world = { props: makeProps() }, BASE = addAmbient(makeCrowd(), world.props);
 // foule.ts lit l'emprise de la foule et le mobilier à son chargement
 Object.assign(M, { crowd: BASE, world });
-const { paquet, ouest: { cat } } = await boulevard();
+const { paquet, ouest, est } = await boulevard();
 ouvrirZone(paquet.sim as ZoneSim, -1);
 const { step } = await import('../src/jeu/pas');
 const { impacts, punch, kick } = await import('../src/jeu/coups');
@@ -156,7 +156,8 @@ describe('les places', () => {
     expect(GENS.filter(estEnfant).length).toBeGreaterThan(GENS.length / 2);
   });
   it('le trottoir reste libre : aucun passant du boulevard ne passe à moins de 55 cm d\'eux, et il reste 2 m entre eux et ce qui borde la chaussée', () => {
-    const marcheurs = peupler(paquet.sim, paquet.vie, cat).liste.filter(q => q.kind); expect(marcheurs.length).toBeGreaterThan(50); let pire = 9;
+    // T559 : chaque lieu peuple le sien
+    const marcheurs = [ouest, est].flatMap(z => peupler(z.paquet.sim as ZoneSim, z.paquet.vie, z.cat!).liste.filter(q => q.kind)); expect(marcheurs.length).toBeGreaterThan(50); let pire = 9;
     for (const q of marcheurs) for (const p of GENS) { const s = Math.max(0, Math.min(q.len, (p.x - q.x) * q.ux + (p.y - q.y) * q.uy)); pire = Math.min(pire, Math.hypot(q.x + q.ux * s - p.x, q.y + q.uy * s - p.y)); }
     console.log('passants', marcheurs.length, 'au plus près', pire.toFixed(2)); expect(pire).toBeGreaterThan(0.55);
     for (const p of GENS) { const c = Math.cos(VITRINES[p.v].h), n = Math.sin(VITRINES[p.v].h); for (let d = 0.8; d <= 2.8; d += 0.25) expect(jeuDe(p.x - c * d, p.y - n * d), `derrière ${p.n}, ${d} m`).toBeGreaterThan(0); }
