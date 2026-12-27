@@ -13,7 +13,10 @@ from zones_royale_eglise import Sculpte
 
 # demi-largeur, demi-profondeur, demi-ouvertures, clefs ; naissances des cintres
 L2, P2, G2, K2, HG, HK = 22.41, 11.105, 7.31, 4.22, 29.19, 18.68
-ZI, ZK, Z_ARCHI, Z_SOCLE = HG - G2, HK - K2, 31.9, 3.0
+ZI, ZK, Z_MUR, Z_SOCLE = HG - G2, HK - K2, 31.9, 3.0
+# T683, d'après les photos (docs/details-etoile-photos.md §2) : le mur monte encore de 1,4 m au-dessus des écoinçons, l'entablement va de
+# 33,3 à 41 m (15 % de la hauteur, 10 % avant), l'attique à boucliers de 41 à 48 m (les 7 m de sa pièce : plus d'étirement), puis une bande.
+Z_ARCHI, Z_CORNICHE, Z_ATTIQUE = 33.3, 41.0, 48.0
 NG, NK = 24, 15                                             # pans des cintres : trois par caisson
 PILE_X, PILE_Y = (G2 + L2) / 2, (K2 + P2) / 2               # milieu d'une pile
 PIED_L, PIED_P, PIED_H = 3.3, 2.0, 5.9                      # piédestal d'un groupe : demi-largeur, saillie, hauteur
@@ -21,7 +24,7 @@ PANNEAU = (4.5, 25.4, 29.34)                                # bas-relief : demi-
 # groupe : pile (signe en x), face (signe en y) ; Rude au nord-est, Cortot au sud-est (côté Champs-Élysées, y < 0), Étex derrière
 GROUPES = {'depart': (1, -1), 'triomphe': (-1, -1), 'paix': (1, 1), 'resistance': (-1, 1)}
 GN, GM = 28, 52                                             # nappe d'un groupe : mailles en largeur et en hauteur
-PIERRE = (211, 197, 169)
+PIERRE = (207, 203, 194)                                    # T683 : gris clair (211, 197, 169 : jaune sable face aux photos)
 CREUX = 0.55                                                # T620 : exposant des ombres cuites des sculptures (1 : celles de T617, trop sombres face à la pierre au soleil)
 
 
@@ -147,9 +150,9 @@ def construire(S):
         n = (0, sy, 0)
         for sx in (-1, 1):
             P = lambda u, z, sx=sx: (sx * u, sy * P2, z); S.pan(P, n, G2, L2, 0.016, Z_SOCLE, 'socle', mu=(L2 - G2) / 5); S.pan(P, n, G2, L2, Z_SOCLE, ZI, 'pierre', mu=(L2 - G2) / 3, mv=(ZI - Z_SOCLE) / 3)
-            S.ecoincon(P, n, G2, ZI, Z_ARCHI, PILE_X - pd, 'renommee', NG, 10.5, 10.0)
-            S.une(P, n, PILE_X - pd, PILE_X + pd, *ph, 'relief-a' if sx * sy > 0 else 'relief-b'); S.pan(P, n, PILE_X - pd, PILE_X + pd, ZI, ph[0], 'pierre'); S.pan(P, n, PILE_X - pd, PILE_X + pd, ph[1], Z_ARCHI, 'haut')
-            S.pan(P, n, PILE_X + pd, L2, ZI, Z_ARCHI, 'pierre', mv=(Z_ARCHI - ZI) / 2)
+            S.ecoincon(P, n, G2, ZI, Z_MUR, PILE_X - pd, 'renommee', NG, 10.5, 10.0)
+            S.une(P, n, PILE_X - pd, PILE_X + pd, *ph, 'relief-a' if sx * sy > 0 else 'relief-b'); S.pan(P, n, PILE_X - pd, PILE_X + pd, ZI, ph[0], 'pierre'); S.pan(P, n, PILE_X - pd, PILE_X + pd, ph[1], Z_MUR, 'pierre')
+            S.pan(P, n, PILE_X + pd, L2, ZI, Z_MUR, 'pierre', mv=(Z_MUR - ZI) / 2)
         Q = lambda u, z: (u, sy * (P2 + 0.06), z); S.archivolte(Q, n, G2, 1.25, ZI, NG)
         S.anneau(-0.6, sy * (P2 + 0.3) - 0.3, 0.6, sy * (P2 + 0.3) + 0.3, [(0.0, HG - 0.35, 0.0, HG + 2.0, 'moulure')], cotes=(1, 3, 0 if sy < 0 else 2))
     # --- petites faces (x = ±L2) et faces intérieures de la grande arche (x = ±G2) : jambages, écoinçons, archivolte ; noms gravés dedans
@@ -163,8 +166,8 @@ def construire(S):
                 S.pan(P, n, K2, P2, ZK, ZI, 'pierre', o, mu=P2 - K2, mv=ZI - ZK); S.ecoincon(P, n, K2, ZK, ZI, K2, 'pierre', NK, 6.0, ZI - ZK, o)
             S.archivolte(lambda u, z: (x + sn * 0.06, u, z), n, K2, 0.8, ZK, NK, o)
             if dedans: continue
-            P = lambda u, z: (x, u, z); S.une(P, n, -pd, pd, *ph, 'relief-b' if sx > 0 else 'relief-a'); S.pan(P, n, -pd, pd, ZI, ph[0], 'pierre'); S.pan(P, n, -pd, pd, ph[1], Z_ARCHI, 'haut')
-            for sy in (-1, 1): S.pan(lambda u, z, sy=sy: (x, sy * u, z), n, pd, P2, ZI, Z_ARCHI, 'pierre', mu=P2 - pd, mv=(Z_ARCHI - ZI) / 2)
+            P = lambda u, z: (x, u, z); S.une(P, n, -pd, pd, *ph, 'relief-b' if sx > 0 else 'relief-a'); S.pan(P, n, -pd, pd, ZI, ph[0], 'pierre'); S.pan(P, n, -pd, pd, ph[1], Z_MUR, 'pierre')
+            for sy in (-1, 1): S.pan(lambda u, z, sy=sy: (x, sy * u, z), n, pd, P2, ZI, Z_MUR, 'pierre', mu=P2 - pd, mv=(Z_MUR - ZI) / 2)
         # passage transversal : murs à noms gravés, voûte
         for sy in (-1, 1):
             P = lambda u, z, sy=sy: (sx * u, sy * K2, z); n = (0, -sy, 0); S.pan(P, n, G2, L2, 0.016, Z_SOCLE, 'socle', True, mu=(L2 - G2) / 5); S.pan(P, n, G2, L2, Z_SOCLE, 8.65, 'noms', True, mu=(L2 - G2) / 3); S.pan(P, n, G2, L2, 8.65, ZK, 'pierre', True, mu=(L2 - G2) / 3)
@@ -178,8 +181,15 @@ def construire(S):
             S.anneau(x0, y0, x1, y1, [(0.16, 0.016, 0.16, 0.85, 'moulure'), (0.16, 0.85, 0.0, 1.0, 'moulure'), (0.0, 1.0, 0.0, 5.1, 'socle'), (0.0, 5.1, 0.2, 5.35, 'moulure'), (0.2, 5.35, 0.25, PIED_H, 'corniche')], cotes=c)
     # --- grande voûte, entablement, attique, couronnement
     S.voute(lambda t, v: (G2 * math.cos(t), v, ZI + G2 * math.sin(t)), lambda t: (-math.cos(t), 0, -math.sin(t)), G2, NG, 3, -P2, P2, 7)
-    S.anneau(-L2, -P2, L2, P2, [(0.14, Z_ARCHI, 0.2, 33.4, 'architrave'), (0.02, 33.4, 0.02, 35.6, 'frise'), (0.02, 35.6, 0.45, 36.15, 'moulure'), (0.45, 36.15, 1.4, 36.25, 'modillons'), (1.4, 36.25, 1.5, 37.05, 'corniche'),
-                                (-0.35, 37.05, -0.35, 45.9, 'bouclier'), (-0.35, 45.9, 0.2, 46.2, 'moulure'), (0.2, 46.2, 0.3, 47.0, 'corniche'), (-0.45, 47.0, -0.45, 49.54, 'couronne')])
+    # T683 : le haut du mur, sous l'architrave, tout autour : le haut de la pièce `haut` (ses coulures), sans l'étirer
+    f = 1 - (Z_ARCHI - Z_MUR) / R.METRES['haut'][1]
+    for demi, P, n in ((L2, lambda u: (u, -P2), (0, -1, 0)), (L2, lambda u: (u, P2), (0, 1, 0)), (P2, lambda u: (L2, u), (1, 0, 0)), (P2, lambda u: (-L2, u), (-1, 0, 0))):
+        k = round(2 * demi / R.METRES['haut'][0])
+        for i in range(k): u0, u1 = demi * (2 * i / k - 1), demi * (2 * (i + 1) / k - 1); S.face([(*P(u0), Z_MUR), (*P(u1), Z_MUR), (*P(u1), Z_ARCHI), (*P(u0), Z_ARCHI)], n, 'haut', [(0, f), (1, f), (1, 1), (0, 1)])
+    # entablement : architrave, frise (2,2 m comme avant), lit de moulures, soffite à modillons, larmier ; attique ; bande du couronnement
+    S.anneau(-L2, -P2, L2, P2, [(0.14, Z_ARCHI, 0.2, 34.9, 'architrave'), (0.02, 34.9, 0.02, 37.1, 'frise'), (0.02, 37.1, 0.3, 37.9, 'moulure'), (0.3, 37.9, 0.5, 38.75, 'corniche'), (0.5, 38.75, 1.4, 38.9, 'modillons'),
+                                (1.4, 38.9, 1.5, 39.9, 'corniche'), (1.5, 39.9, 1.25, Z_CORNICHE - 0.25, 'moulure'),
+                                (-0.35, Z_CORNICHE, -0.35, Z_ATTIQUE, 'bouclier'), (-0.35, Z_ATTIQUE, 0.15, Z_ATTIQUE + 0.3, 'moulure'), (0.15, Z_ATTIQUE + 0.3, 0.25, Z_ATTIQUE + 1.0, 'corniche'), (-0.45, Z_ATTIQUE + 1.0, -0.45, 49.54, 'moulure')])
     S.face([(-L2, -P2, 49.54), (L2, -P2, 49.54), (L2, P2, 49.54), (-L2, P2, 49.54)], (0, 0, 1), 'creux', [(0, 0), (1, 0), (1, 1), (0, 1)])
     # --- les quatre groupes
     for i, nom in enumerate(R.GROUPES): S.groupe(nom, D[:, i * 256:(i + 1) * 256], *GROUPES[nom])

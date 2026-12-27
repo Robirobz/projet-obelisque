@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 10,
+  "version": 11,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -845,7 +845,7 @@
     0.04,
     -0.1
    ],
-   "sel": 3,
+   "sel": 10,
    "voisin": {
     "nom": "georgev",
     "sol": [
@@ -924,5 +924,5 @@
    }
   }
  },
- "sha256": "e1fc9bd8165eaa4f5043d96d116a1b7e5a386bbcfea87daf5403e9a9f4e5cf3c"
+ "sha256": "f101562e3a7a1f2a90c6de0a82d0323a53988e8c2cf843a4b0f1dc46b93b4590"
 }

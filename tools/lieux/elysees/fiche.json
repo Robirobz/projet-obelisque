@@ -3,7 +3,7 @@
   "horsJeu": "raccord à rondpoint (parent) non fait",
   "rang": 21,
   "paquet": {
-    "version": 10,
+    "version": 11,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -848,7 +848,7 @@
         0.04,
         -0.1
       ],
-      "sel": 3,
+      "sel": 10,
       "voisin": {
         "nom": "georgev",
         "sol": [

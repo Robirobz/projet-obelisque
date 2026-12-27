@@ -2,7 +2,7 @@
   "//": "Brouillon de lieu.py --nouveau : `aire`, `voile`, `coiffes`, `ecran` sont réécrits à chaque construction, sauf ceux que nomme `style.main`.",
   "rang": 22,
   "paquet": {
-    "version": 8,
+    "version": 9,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -1090,5 +1090,6 @@
       "repli-feuilles",
       "repli-sol"
     ]
-  }
+  },
+  "horsJeu": "raccordé à `elysees` (T686) et à `etoile` (T681) ; s'ouvre avec `elysees`, son parent, encore hors jeu : ôter cette ligne en même temps que la sienne"
 }

@@ -22,6 +22,7 @@ from repere import Repere, dedans
 from zones_outils import ReliefRenvoi, trancher
 
 MARIGNY, THEATRE, CIRQUE = (-638.0, 84.0), (-782.0, -101.0), (-709.0, 87.0)       # un point dans chaque emprise du relevé
+GRAND_PALAIS = (-640.0, -120.0)                                                      # T684 : son aile nord-ouest est dessinée par `champs` ; des immeubles posés sur son emprise la dépassaient
 PIERRE = (208, 198, 176)
 GENRES = 'hlrat'                                                                  # d'une maison à sa voisine, jamais deux fois le même
 
@@ -37,7 +38,7 @@ class RondPoint(B.Brouillon):
         # premier jet : sous les budgets ; T625 : un `building=roof` du relevé est un abri sans murs, pas un immeuble de 20 m dans le jardin (B935)
         d = {**d, 'bancs': d['bancs'][::3], 'lampes': d['lampes'][::2], 'batiments': [b for b in d['batiments'] if b.get('building') != 'roof']}
         super().__init__(nom, fiche, d)
-        self.a_part = {k: i for k, pt in (('marigny', MARIGNY), ('theatre', THEATRE)) for i, (c, _) in enumerate(self.p.immeubles) if dedans(c, *pt)}
+        self.a_part = {k: i for k, pt in (('marigny', MARIGNY), ('theatre', THEATRE), ('palais', GRAND_PALAIS)) for i, (c, _) in enumerate(self.p.immeubles) if dedans(c, *pt)}
         self.p.exclus = set(self.a_part.values()); self.rangs = self.p.rangees()
         for x0, y0, x1, y1 in self.st.get('fronts_en_plus', []):                 # T625 : un mur que le plan ne rend pas et qu'on voit du rond-point, entre deux rangées
             a = min((r[2:4] for r in self.rangs), key=lambda q: math.dist(q, (x0, y0))); b = min((r[:2] for r in self.rangs), key=lambda q: math.dist(q, (x1, y1))); L = math.dist(a, b); ux, uy = (b[0] - a[0]) / L, (b[1] - a[1]) / L
@@ -123,14 +124,20 @@ class RondPoint(B.Brouillon):
         # de là on voit de biais le théâtre Marigny, que `champs` dessine à l'ouest de la porte
         poses = [(px, py, a, q) for px, q in ((x - 2, 4 * self.PIXELS), (x - 40, self.PIXELS), (x - 110, self.PIXELS)) for py in (y - 30, y - 8, y + 8, y + 30) for a in (-22, 0, 22)]
         poses += [(px, py, a, self.PIXELS) for px in (x - 150, x - 200, x - 270, x - 350) for py in (y - 60, y - 8, y + 35, y + 85) for a in (-40, -20, 0, 20, 40)]
-        n = VL.poser(mailles, textures, mats, 'champs', 'repli', poses, k=4, sans=('champs-peinture', 'champs-eau', 'champs-jet'), zone=(x - 130, -230, -100, 140), sol=(x, -100), k_sol=6, modeles=[('tronc-loin', 'i-tronc')])
+        n = VL.poser(mailles, textures, mats, 'champs', 'repli', poses, k=4, sans=('champs-peinture', 'champs-eau', 'champs-jet'), zone=(x - 130, -230, -100, 140), sol=(x, -100), k_sol=6, modeles=[('tronc-loin', 'i-tronc')], tout=(x - 130, -230, x - 6.0, 140))
         copies.append(VL.arbres_loin('champs', 'houppiers', 'repli-arbres')); print('vue lointaine de champs : %d triangles' % n)
+
+    def porte_large(self):
+        """T684 : la porte prend l'avenue entière, chaussée et promenades : (y0, y1), `style.porte_large`."""
+        y, g = self.s['y'], self.s['gorge']; return tuple(self.st.get('porte_large', (y - g, y + g)))
 
     def rendre(self):
         sim, vie, mailles, *reste = super().rendre()
         x, y, g = self.s['x'], self.s['y'], self.s['gorge']
         F = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4)
-        RA.barriere(Repere(F, x + 3.45, y, math.pi / 2), -g, g, 0.0); mailles.append(dict(nom='porte', mat='vcFlat', m=F, plans=1))
+        RA.barriere_large(Repere(F, x + 3.45, y, math.pi / 2), y, g, *self.porte_large()); mailles.append(dict(nom='porte', mat='vcFlat', m=F, plans=1))
+        # T684 : un arceau à vélos passé l'ancien bord (x -606), dans la porte élargie, n'a pas de dessin : son solide arrêtait sans rien montrer
+        sim['solides'] = [q for q in sim['solides'] if not (q['tag'] == 'zone-borne' and q['hw'] == 0.1 and q['x'] > x - 6.0)]
         return (sim, vie, mailles, *reste)
 
     def bord_est(self):
@@ -143,12 +150,12 @@ class RondPoint(B.Brouillon):
 
     def faire_aire(self):
         super().faire_aire()
-        x, y, g = self.s['x'], self.s['y'], self.s['gorge']
+        x, (y0, y1) = self.s['x'], self.porte_large()
         for b in self.aire: b[2] = min(b[2], x - 6.0)                           # un seul bord du côté de `champs` ; on n'en sort que par la porte
-        self.aire.append([x - 15.0, y - g, x + 3.0, y + g])                      # jusqu'à la porte, 3 m dans `champs`
+        self.aire.append([x - 15.0, y0, x + 3.0, y1])                      # jusqu'à la porte, 3 m dans `champs`
         for px, py, e in self.st.get('rues_etroites', []):                        # T625 : une rue en biais dans une boîte droite : la boîte entrait de 1,1 m dans ses fronts
             for b in self.aire:
                 if b[0] < px < b[2] and b[1] < py < b[3] and b[2] - b[0] < 14: b[0] += e; b[2] -= e
         for a, b in self.bord_est():                                             # hors de la porte, le bord vers `champs` est barré (dans le mobilier : un appel de moins)
-            for u, v in ((a, min(b, y - g)), (max(a, y + g), b)):
+            for u, v in ((a, min(b, y0)), (max(a, y1), b)):
                 if v - u > 1: self.F.bloc(x - 6.0, u, x - 5.7, v, 0.0, 0.9, PIERRE, 'hsnoe'); self.solide(x - 5.85, (u + v) / 2, 0.15, (v - u) / 2, 'zone-borne', 0.9)

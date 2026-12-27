@@ -74,6 +74,12 @@ def construire(nom, fiche):
     sim, vie, mailles, *reste = Champs(nom, fiche, json.load(open(f, encoding='utf-8'))).rendre(); return (sim, vie, CA.retirer(nom, mailles), *reste)      # T575 : sans les faces qu'on ne voit de nulle part
 
 
+def _au_pas(m, pas):
+    """Les sommets de `m` arrondis au pas donné par attribut (1 / `pas`) : `Brouillon` arrondit ensuite plus fin, sans rien y changer."""
+    for k, v in m.a.items():
+        if k in pas: m.a[k] = (np.round(np.asarray(v) * pas[k]) / pas[k]).tolist()
+
+
 class Champs(B.Brouillon):
     def faire_aire(self):
         super().faire_aire(); self.aire.append(CB.boite())
@@ -87,13 +93,14 @@ class Champs(B.Brouillon):
     def arbres(self): n, f = self.G.n(), self.H.n(); super().arbres(); CB.teinter(self.G, n, CB.TON); CB.teinter(self.H, f, CB.TON_PLATANE); CB.houppiers(self, [t[:2] for t in self.troncs if t[2] == 'masse'])
 
     def porte_ouest(self):
-        """T680 : la porte de `rondpoint` dans le bord ouest : (x, y, demi-largeur), lus dans sa fiche."""
-        q = fiches.fiches()['rondpoint']; return q['catalogue']['x'], q['catalogue']['y'], q['paquet']['style']['gorge']
+        """T680 : la porte de `rondpoint` dans le bord ouest, lue dans sa fiche : (x, y, demi-largeur de la chaussée, et T684 : y0, y1 de la porte entière,
+        chaussée et promenades)."""
+        q = fiches.fiches()['rondpoint']; y, st = q['catalogue']['y'], q['paquet']['style']; g = st['gorge']; return (q['catalogue']['x'], y, g, *st.get('porte_large', (y - g, y + g)))
 
     def hors_porte(self, a, b, n):
         """T680 : ce qui reste d'un tronçon du bord ouest une fois la porte de `rondpoint` ouverte (rien n'y barre plus l'avenue)."""
         if n != (1, 0): return [(a, b)]
-        _, y, g = self.porte_ouest(); bas, haut = sorted((a[1], b[1])); R = [(u, v) for u, v in ((bas, min(haut, y - g)), (max(bas, y + g), haut)) if v - u > 0.6]
+        *_, y0, y1 = self.porte_ouest(); bas, haut = sorted((a[1], b[1])); R = [(u, v) for u, v in ((bas, min(haut, y0)), (max(bas, y1), haut)) if v - u > 0.6]
         return [((a[0], v), (a[0], u)) if a[1] > b[1] else ((a[0], u), (a[0], v)) for u, v in R]
 
     def rideau(self, a, b, n, h):
@@ -234,27 +241,34 @@ class Champs(B.Brouillon):
 
     def vers_rondpoint(self, mailles, textures, mats, copies):
         """T680 : le raccord à `rondpoint`. Le sol s'arrête à la porte, la barrière est 0,45 m plus loin, et tant que `rondpoint` n'est pas là, ses
-        triangles mêmes, vus de l'avenue, tiennent sa place (`loin-rondpoint-*`, quatre appels) : payés par deux niveaux de détail ôtés (`SANS_NIVEAU`)."""
-        x, y, g = self.porte_ouest(); nom = self.nom
+        triangles mêmes, vus de l'avenue, tiennent sa place (`loin-rondpoint-*`, quatre appels) : payés par deux niveaux de détail ôtés (`SANS_NIVEAU`).
+        T684 : un cinquième, `-mur-dos`, les façades dos au soleil avec leur gain chaud (versées dans `-mur`, elles viraient au froid) ; la porte prend les promenades."""
+        x, y, g, y0, y1 = self.porte_ouest(); nom = self.nom
         for e in mailles:
             if e['nom'].startswith(tuple(nom + '-' + k for k in ('sol', 'bordures', 'peinture'))): e['m'] = trancher(e['m'], 'x', x)[1]
         mailles[:] = [e for e in mailles if e['m'].tri() and e['nom'] not in self.SANS_NIVEAU]
         for c in copies:
             if c.get('niveaux'):
-                c['niveaux'] = [v for v in c['niveaux'] if v[0] not in self.SANS_NIVEAU]
+                c['niveaux'] = [[v[0], self.SEUILS.get(v[0], v[1]) if c['nom'] == 'i-tronc' else v[1]] for v in c['niveaux'] if v[0] not in self.SANS_NIVEAU]
                 if not c['niveaux']: del c['niveaux']
-        F = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); RA.barriere(Repere(F, x - 0.45, y, math.pi / 2), -g, g, 0.0); mailles.append(dict(nom='porte-rondpoint', mat='vcFlat', m=F, plans=1))
+        F = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); RA.barriere_large(Repere(F, x - 0.45, y, math.pi / 2), y, g, y0, y1); mailles.append(dict(nom='porte-rondpoint', mat='vcFlat', m=F, plans=1))
         poses = [(px, py, 180 + a, q) for px, q in ((x + 4, 4 * self.PIXELS), (x + 30, self.PIXELS), (x + 90, self.PIXELS), (x + 200, self.PIXELS)) for py in (y - 30, y - 8, y + 8, y + 30) for a in (-22, 0, 22)]
         n = VL.poser(mailles, textures, mats, 'rondpoint', 'loin-rondpoint', poses, k=4, sans=('rondpoint-peinture', 'rondpoint-eau', 'rondpoint-jet', 'rondpoint-boutiques-verre'), zone=(x - 410, -140, x + 6, 140), sol=(x - 410, x), k_sol=8,
-                     modeles=[('platane-loin', 'platanes')], en='z-mur', uni={'z-boutique-ombre': VL._point(VL.V.Paquet('rondpoint'), 'z-mur', (58, 54, 50))})
+                     modeles=[('platane-loin', 'platanes')], en='z-mur', a_part=('z-mur-dos',), uni={'z-boutique-ombre': VL._point(VL.V.Paquet('rondpoint'), 'z-mur', (58, 54, 50))})
         # le sol de là-bas sans ses bordures de pelouse (des bandes 2 cm plus haut, sur la feuille qui continue dessous) : à cette finesse elles ne montrent rien
         m = next(e['m'] for e in mailles if e['nom'] == 'loin-rondpoint-sol'); P = np.asarray(m.a['position'], float).reshape(-1, 3); idx = np.asarray(m.idx).reshape(-1, 3); g = idx[P[idx][:, :, 1].max(1) < P[:, 1].min() + 0.01]
         s, inv = np.unique(g, return_inverse=True); nv = m.n(); m.a = {k: np.asarray(v, float).reshape(nv, -1)[s].reshape(-1).tolist() for k, v in m.a.items()}; m.idx = [int(i) for i in inv.reshape(-1)]
         for t in textures:                                                       # même pas de 4 niveaux que la feuille d'ici
             if t['nom'] in ('loin-rondpoint-sol', 'loin-rondpoint-sol-c'): t['data'] = t['data'].translate(bytes(min(255, (v + 2) // 4 * 4) for v in range(256)))
         print('vue lointaine de rondpoint : %d triangles, dont %d de sol' % (n - len(idx) + len(g) + len(idx), len(g)))
+        for e in mailles:                                                        # T684 : vue de 6 m et plus, au pas de 1,6 cm (58 ko de moins dans le paquet)
+            if e['nom'].startswith('loin-rondpoint-') and not e['nom'].endswith('-sol'): _au_pas(e['m'], self.PAS_LOIN)
 
-    PIXELS = 40
+    PIXELS = 50
+    # T684 : triangles rendus pour la barrière des promenades : le tronc passe à son prisme à 28 m (32), disparaît à 115 m (130)
+    SEUILS = {'tronc-loin': 28, '': 115}
+    PAS_LOIN = {'position': 64, 'normal': 32, 'color': 32, 'uv': 2048}
+    PAS_MOBILIER = {'position': 128, 'normal': 64, 'color': 64}                # T684 : le mobilier au pas de celui du Rond-Point (8 mm)
 
     def _matieres(self, mailles, textures, mats, copies):
         bancs = self._bancs() if 'bancs_copies' in self.st else []
@@ -262,6 +276,8 @@ class Champs(B.Brouillon):
         for e, c in bancs: mailles.append(e); copies.append(c)
         for a, b in self.st.get('fondus', []):                                   # T629 : deux blocs voisins d'un même maillage coupé rendus en un appel ; mêmes triangles, la coupe reste où elle était
             K = {e['nom']: e for e in mailles}; assert K[a]['mat'] == K[b]['mat'] and K[a].get('portee') == K[b].get('portee'), (a, b); B.VS.joindre(K[b]['m'], K[a]['m']); mailles.remove(K[a])
+        for e in mailles:
+            if e['nom'].startswith(self.nom + '-mobilier'): _au_pas(e['m'], self.PAS_MOBILIER)
         mailles.append(dict(nom='champs-palais-fin', mat='vcFlatP', m=self.PF, portee=230)); copies.append(dict(nom='houppiers', modele='arbre-loin', poses=self.poses['houppier']))
         if not any(m['nom'] == 'z-statue' for m in mats): mats.append(dict(nom='z-statue', base='bois-arbre', tex={'uEcorce': 'grain'})); textures.append(dict(nom='grain', l=256, h=256, c=1, data=ST.grain(), rep=1, aniso=2))
         for k, fab in getattr(self, 'bronzes', {}).items(): mailles.append(modele('b-' + k, 'z-statue', lambda m, fab=fab: SC.bronze(m, fab))); copies.append(dict(nom='i-b-' + k, modele='b-' + k, mat='z-statue', niveaux=[['', 110.0]], poses=self.poses['b-' + k]))

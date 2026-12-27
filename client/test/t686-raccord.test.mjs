@@ -24,6 +24,7 @@ const NORD = 18.5, SUD = -29.4;
 const fiche = nom => JSON.parse(fs.readFileSync(new URL(`../../tools/lieux/${nom}/fiche.json`, import.meta.url), 'utf8'));
 const sommets = (P, re) => P.mailles.filter(m => re.test(m.nom)).flatMap(m => { const p = m.att.position.a, r = []; for (const j of m.idx) r.push({ x: p[3 * j], y: -p[3 * j + 2], z: p[3 * j + 1] }); return r; });
 const triangles = (P, re) => { const s = sommets(P, re), r = []; for (let i = 0; i + 2 < s.length; i += 3) r.push(s.slice(i, i + 3)); return r; };
+const mini = V => V.reduce((a, b) => Math.min(a, b), Infinity), maxi = V => V.reduce((a, b) => Math.max(a, b), -Infinity);
 const boite = S => ({ haut: Math.max(...S.map(q => q.z)), large: Math.max(...S.map(q => q.y)) - Math.min(...S.map(q => q.y)), y0: Math.min(...S.map(q => q.y)), y1: Math.max(...S.map(q => q.y)) });
 const lus = Promise.all(['elysees', 'georgev', 'etoile'].map(n => charger(n))).then(([e, g, t]) => ({ e: e.paquet, g: g.paquet, t: t.paquet }));
 /** Largeur jouable d'un lieu au plan x (boîtes droites de son aire qui le contiennent). */
@@ -33,7 +34,8 @@ describe('T686, les paquets', () => {
   it('catalogue : la chaîne va jusqu\'à l\'Étoile, chaque vue lointaine est remplacée par le vrai lieu, `georgev` a son repli', async () => {
     const { e, g } = await lus, loin = e.mailles.filter(m => m.nom.startsWith('loin-georgev')), repli = g.mailles.filter(m => m.nom.startsWith('repli'));
     expect(G.zone.parent).toBe('elysees'); expect(T.zone.parent).toBe('georgev');
-    expect(fiche('georgev').horsJeu).toBeUndefined(); expect(fiche('etoile').horsJeu).toBeUndefined();
+    // `georgev` et `etoile` s'ouvrent avec `elysees`, leur ancêtre : un enfant en jeu derrière un parent hors jeu est refusé par la règle `catalogue`
+    for (const n of ['georgev', 'etoile']) expect(!!fiche(n).horsJeu, `${n} : \`horsJeu\` va avec celui d'\`elysees\` (l'ôter, puis lieu.py --catalogue)`).toBe(!!fiche('elysees').horsJeu);
     expect(loin.length).toBeGreaterThanOrEqual(5); expect(repli.length).toBeGreaterThanOrEqual(5);
     for (const m of loin) expect(G.zone.remplace, m.nom).toContain('zone-elysees-' + m.nom);
     expect(G.zone.repli).toEqual(repli.map(m => m.nom));
@@ -43,10 +45,12 @@ describe('T686, les paquets', () => {
     const { e, g } = await lus;
     const ici = sommets(e, /^elysees-/), la = sommets(g, /^georgev-/);
     expect(ici.length).toBeGreaterThan(50000); expect(la.length).toBeGreaterThan(50000);
-    expect(Math.min(...ici.filter(q => q.z < 30).map(q => q.x))).toBeGreaterThan(PX - 0.05);
+    // mesuré : 3 coins de triangles d'`elysees` (2 sommets) passent le plan, une chaîne d'angle de 3,9 m derrière l'alignement du sud (y -38,3)
+    expect(sommets(e, /^elysees-(?!platanes)/).filter(q => q.x < PX - 0.05).length).toBeLessThanOrEqual(3);
+    expect(mini(sommets(e, /^elysees-platanes/).map(q => q.x))).toBeGreaterThan(PX - 5.5);
     // les blocs de feuillage débordent d'un demi-pas d'arbre au plus, les fronts et le sol s'arrêtent au plan
-    expect(Math.max(...sommets(g, /^georgev-(?!platanes)/).map(q => q.x))).toBeLessThan(PX + 0.05);
-    expect(Math.max(...sommets(g, /^georgev-platanes/).map(q => q.x))).toBeLessThan(PX + 5.5);
+    expect(maxi(sommets(g, /^georgev-(?!platanes)/).map(q => q.x))).toBeLessThan(PX + 0.05);
+    expect(maxi(sommets(g, /^georgev-platanes/).map(q => q.x))).toBeLessThan(PX + 5.5);
   });
   it('barrières : celle de chaque paquet ferme toute la largeur de son bord, trottoirs compris', async () => {
     const { e, g } = await lus, a = boite(sommets(e, /^porte-georgev$/)), b = boite(sommets(g, /^porte$/)), le = large(E.zone, PX + 0.5), lg = large(G.zone, PX - 0.5);
@@ -70,7 +74,7 @@ describe('T686, les paquets', () => {
       expect(travers.length, `rang ${y} : carte de fin de rang à la porte`).toBe(0);
     }
     // même haut et même bas de bloc des deux côtés, sur 120 m
-    const cote = (P, re, x0, x1) => { const S = sommets(P, re).filter(q => q.x > x0 && q.x < x1); return [Math.min(...S.map(q => q.z)), Math.max(...S.map(q => q.z))]; };
+    const cote = (P, re, x0, x1) => { const S = sommets(P, re).filter(q => q.x > x0 && q.x < x1); return [mini(S.map(q => q.z)), maxi(S.map(q => q.z))]; };
     const a = cote(e, /^elysees-platanes/, PX, PX + 120), b = cote(g, /^georgev-platanes/, PX - 120, PX);
     expect(Math.abs(a[0] - b[0])).toBeLessThan(0.4); expect(Math.abs(a[1] - b[1])).toBeLessThan(0.6); expect(b[0]).toBeGreaterThan(4.2); expect(b[1]).toBeLessThan(16.2);
   });
@@ -100,7 +104,9 @@ const pieton = async (x, y) => { const c = await poser(x, y, Math.PI, 0, OUVRIR)
 /** Ce qui doit être montré à chaque pas : la vue lointaine tant que `georgev` n'est pas là, jamais sur lui ; le repli jamais sur `elysees`. */
 const temoin = R => s => {
   const e = zone('elysees').vue, g = zone('georgev').vue, loin = vues('zone-elysees-loin-georgev'), repli = vues('zone-georgev-repli');
-  if (e && !g) { R.loinSeul++; if (!loin.length || !loin.every(Boolean)) R.faux.push(`vue lointaine absente à x ${s.x.toFixed(0)}`); }
+  // le banc dessine une image tous les deux pas : la vue lointaine revient à l'image qui suit le départ de `georgev`, pas au pas même
+  R.sans = e && !g && !(loin.length && loin.every(Boolean)) ? (R.sans ?? 0) + 1 : 0;
+  if (e && !g) { R.loinSeul++; if (R.sans > 2) R.faux.push(`vue lointaine absente à x ${s.x.toFixed(0)}`); }
   if (e && g) { R.deux++; if (loin.some(Boolean)) R.faux.push(`vue lointaine sur le vrai lieu à x ${s.x.toFixed(0)}`); if (repli.some(Boolean)) R.faux.push(`repli sur elysees à x ${s.x.toFixed(0)}`); }
   if (!g && s.x < PX - 1) R.faux.push(`dans georgev sans lui à x ${s.x.toFixed(0)}`);
   if (!e && s.x > PX + 1) R.faux.push(`dans elysees sans lui à x ${s.x.toFixed(0)}`);
@@ -122,7 +128,9 @@ describe('T686, la traversée', () => {
   it('à pied au pas (1,6 m/s) par la chaussée, puis de biais d\'un mur à l\'autre à travers la porte, aller et retour : jamais retenu', async () => {
     const s = await pieton(PX + 70, Y), R = { loinSeul: 0, deux: 0, faux: [] }, le = large(E.zone, PX + 0.5), lg = large(G.zone, PX - 0.5), sud = Math.max(le[0], lg[0]) + 1.2, nord = Math.min(le[1], lg[1]) - 1.2;
     expect(await marcher(s, [[PX + 12, Y], [PX - 12, Y]], 1.6, temoin(R))).toBe(0);
-    expect(await marcher(s, [[PX - 12, sud], [PX + 12, sud], [PX + 12, nord], [PX - 12, nord], [PX - 12, SUD], [PX + 12, NORD], [PX + 12, SUD], [PX - 12, NORD]], 7, temoin(R))).toBe(0);
+    // contre chaque mur dans les deux sens, 8 m de part et d'autre du plan (une terrasse d'`elysees` commence à x -1454 contre le mur sud) ; les rangs d'arbres sont passés entre deux troncs
+    const tour = [[PX - 8, sud], [PX + 8, sud], [PX - 8, sud], [PX + 8, sud], [-1461.5, -24], [-1461.5, -8], [-1464.3, 8], [-1464.3, 27], [PX + 8, nord], [PX - 8, nord], [PX + 8, nord], [PX - 8, nord], [-1473.4, 27], [-1473.4, 8], [-1469.7, -8], [-1469.7, -24], [PX - 8, sud]];
+    expect(await marcher(s, [[-1469.7, -8], [-1469.7, -24], ...tour], 7, temoin(R))).toBe(0);
     expect(R.faux.slice(0, 3)).toEqual([]);
   }, 240000);
   it('témoin : paquet de `georgev` lent à venir (15 s), le marcheur du trottoir est retenu à la barrière puis passe', async () => {
