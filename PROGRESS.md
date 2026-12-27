@@ -7535,3 +7535,9 @@ Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici,
 - **Détail à portée** : seules les copies (`inst`) sortent du compte au pire endroit ; la `portee` d'un maillage est comptée quand même par `lieu.mjs`.
 - **Ton cuit face par face** : l'ombre de la gare découpait le cercle clair en morceaux bleus et beiges ; il a un ton fixe.
 - **Rebâtir** : le relevé demande api.openstreetmap.org et opendata.paris.fr ; un environnement à réseau limité doit les autoriser.
+
+## T618 — `amsterdam` corrigé d'après photos (27 déc.)
+
+- 75 vues Panoramax (instance OSM France) regardées, aucune embarquée : détail par tronçon dans `docs/details-amsterdam.md`, enseignes vues ou seulement OSM dans `docs/lieux/commerces.md`.
+- Fiche, paquet v2 : flanc de la gare 7,5 → 19,9 m (le `building:levels` OSM l'emportait sur la Ville) et sans boutiques, pavés y 125–214, passages y 12, 112, 216, 300, 408, `essences`. `lieu.mjs amsterdam` : 1 119 036 octets, 32 381 triangles au pire, 22 appels, 16,9 Mio. Une capture à la caméra du jeu regardée ; aucune suite de rendu ni vitest entier.
+- Pas vu : hauteurs, hauts d'immeubles de y 232 à 400, impasse d'Amsterdam.

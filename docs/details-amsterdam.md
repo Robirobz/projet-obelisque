@@ -1,35 +1,41 @@
-# Rue d'Amsterdam, de la gare Saint-Lazare à la rue de Liège (`amsterdam`, T616)
+# Rue d'Amsterdam, de la gare Saint-Lazare à la rue de Liège (`amsterdam`, T616, T618)
 
-Relevé le 27 déc. 2026. Repère du lieu : origine (-127, 1228) du jeu (bout de l'aire de `havre`), y le long de la rue vers la place de Clichy (cap 114,3°), x vers le côté pair (nord-est). La rue est droite à 0,5 m près sur 416 m.
+Relevé du 27 déc. 2026, corrigé d'après photos (T618). Repère : origine (-127, 1228) du jeu, y vers la place de Clichy (cap 114,3°), x vers le côté pair (nord-est). Positions des vues à 5 m près.
 
-**Aucune photo regardée** : les images de Panoramax sont chez un hôte refusé par le réseau, Commons répondait 429. Formes, teintes, matières et enseignes sont à l'estime.
+## Vues
+Panoramax, instance d'OpenStreetMap France, CC BY-SA : regardées, ni commitées ni embarquées. Lots : **V26** (31 juil. 2026, vélo roulant vers la gare, y 409 à -35 : surtout rez-de-chaussée et 1er étage), **P25** (17 juil. 2025, 360°, parvis de Budapest et rue d'Athènes), **V23** (15 sept. 2023, vélo vers le nord, y -5, 46, 73, 172), **L26** (18 avr. 2026, carrefour de Liège).
 
-## Cotes mesurées
-- De mur à mur : 12,0 m (6,0 de chaque côté de l'axe), de y 40 à 125 et de 240 à 400 (OSM, bâtiments).
-- Chaussée : 7,1 m, bordures à -3,4 et +3,7 m ; trottoirs 2,6 m (impair) et 2,3 m (pair) (Ville, plan de voirie).
-- Étages (Ville, volumes bâtis, 3 m derrière le front) : 5 à 6 le plus souvent, de 4 à 8. Hauteur en mètres : non mesurée.
-- Longueur jouable : 416 m, de la porte à la porte de `clichy` (-298, 1607).
-- **Pente réelle** (Ville, repères de nivellement, IGN69, côté impair) : 35,4 m à y 32, 39,3 à y 116, 41,9 à y 187, 44,8 à y 315. La rue monte de 9,4 m en 283 m (3,3 %) vers le nord. Le jeu reste plat.
+## Mesuré (non revu sur photo)
+De mur à mur 12,0 m ; chaussée 7,1 m (bordures -3,4 et +3,7) ; trottoirs 2,6 m (impair) et 2,3 m (pair) ; longueur 416 m (Ville, plan de voirie ; OSM). La rue monte de 9,4 m en 283 m (repères de nivellement) ; le jeu reste plat.
 
-## Flanc est de la gare (côté impair, y 0 à 135)
-Front continu de 6 niveaux (8 vers y 130) avec boutiques (13 rue d'Amsterdam). OSM y note un bâtiment d'un niveau : écarté au profit des volumes de la Ville. Impasse d'Amsterdam (accès à la gare, voie cyclable) à y 139, fermée dans le jeu. Murs, grilles et portes de la gare : non vus, à vérifier sur photo.
+## Tronçon par tronçon
+Les étages comptés sur vue sont dits « vu » ; les autres viennent de la Ville.
 
-## Carrefours et places
-| y | Quoi |
-|---|---|
-| 135 à 196 | Place de Budapest, côté pair : parvis piéton de 30 m de profondeur, jouable ; trois rangs de févier (à x 8, 15, 23), 12 à 17 m de haut, 24 arbres |
-| 216 | Rue de Londres (vers l'est) et rue d'Athènes (vers l'ouest), fermées par des barrières |
-| 313 | Rue de Milan, côté pair, fermée |
-| 416 | Rue de Liège : bout de l'aire |
+| y | Côté | Ce qu'on voit | Vues |
+|---|---|---|---|
+| 0–30 | impair | Cour du Havre : parvis, grille verte, arbre en bac, sculpture d'horloges, pavillon bas vitré (pierre et métal, 1 à 2 niveaux) | ea3923ad, 8be98261, ebb12869 |
+| 30–130 | impair | **Flanc de la gare** : pierre de taille gris beige, soubassement, hautes arcades en plein cintre et grandes baies à menuiseries métalliques sombres, grilles, portes vert sombre ; étages nombreux au-dessus (Ville : 6) ; **aucune boutique sur la rue** ; panneau d'affichage vers y 90 | 6f9f6c4e, 6065a97d, d7e8785a, 086db884, 7cb58d28 |
+| 120–160 | impair | Angle en verre (boutique, avancée de pierre), puis immeuble moderne clair à bandeaux vitrés, rez sombre, station de taxis | c3f5fef3, 7310ed99 |
+| 160–198 | impair | Haussmann de pierre crème, 5 à 6 niveaux (vu), deux balcons filants noirs, grande porte en arc ; épicerie, kebab, pharmacie d'angle | 73da6771, e9e83d04, 0fea4f38 |
+| 0–124 | pair | Immeubles de 5 à 7 niveaux, pierre crème, garde-corps noirs ; vers y 25–45 un immeuble à grandes baies métalliques horizontales ; devantures hautes et colorées | ebb12869, 7cb58d28, 8be98261, c3f5fef3 |
+| 135–196 | pair | **Place de Budapest** : parvis d'enrobé clair, jardinières maçonnées à arbustes, arbres hauts au feuillage fin, kiosque vert, édicule gris, potelets, arceaux à vélos ; au fond, **grand immeuble de verre courbe**, bleu vert pâle à bandeaux blancs, environ 7 niveaux | 7310ed99, c392dee9, deb208b6, f49c1fec |
+| 214–232 | pair | Angle : café à store rouge et blanc, jardinières au 1er ; immeuble enduit blanc, volets blancs, rez + 3 étages et comble de zinc à lucarnes (vu) | 0fea4f38, 8b102379 |
+| 232–400 | deux | Immeubles de 5 à 6 niveaux, pierre crème ou enduit blanc, garde-corps noirs, combles de zinc ; devantures sombres ou pierre ; porte cochère bordeaux vers y 345 (impair) | 6af98acd, 4d9faa18, af4a9515, 88e08d23, 026a47b8 |
+| 400–424 | deux | Carrefour de Liège : angles de pierre crème, 6 niveaux et comble (vu), balcons filants aux 2e et 5e, café à store crème, kiosque vert, boîte jaune, **bouche de métro** à M jaune | dfff47fd, 57b7e18a, 9c6a2c29, b7b8d302 |
 
 ## Chaussée
-Sens unique (OSM) : vers la gare au sud de la rue d'Athènes, vers Clichy au nord. Une à deux voies, bande cyclable côté impair. Pavés (`surface=sett`) d'environ y 133 à 230, enrobé ailleurs. Passages piétons du jeu à y 6, 128, 208, 308, 408 (à l'estime).
+- **Pavés en arcs** d'environ y 125 à 214 (V26, P25), enrobé ailleurs. Passages vus vers y 12, 112, 216, 300 et 408.
+- Vélos à contresens des autos au nord d'Athènes, figurines vélo peintes ; côté et largeur de la bande **non tranchés** (OSM : impair). Mot « BUS » peint rue d'Athènes.
+- **Stationnement** : voitures et taxis le long de la gare (y 45–130), camionnettes vers y 95 (pair) et 355 (impair), autos côté pair vers y 260–290. Le jeu n'en gare aucune (catalogue `pietons`).
 
-## Mobilier
-Du relevé OSM et de la Ville : bancs, corbeilles, mâts, kiosques, terrasses (terrasses ôtées pour le budget). Les févier sont dessinés en platanes (pas de modèle propre).
+## Mobilier et arbres
+Potelets noirs fins, mâts, panneaux d'affichage, bacs à couvercle vert, kiosques vert sombre, stations de vélos (angle d'Athènes). Arbres : Budapest seulement (la Ville : févier, 12 à 17 m, 24) ; aucun alignement dans la rue.
 
-## Teintes (à l'estime)
-Pierre de taille claire, ferronneries et menuiseries sombres, zinc gris : les teintes communes du brouillon.
+## Teintes (à l'œil, non mesurées)
+Gare : pierre gris beige, menuiseries gris vert très sombre. Courant : crème, ou blanc cassé ; ferronneries noires, zinc gris bleu. Verre de Budapest : bleu vert pâle. Stores : rouge et blanc (angle y 214), crème (Liège), sombres ailleurs.
+
+## Ce qu'aucune vue ne montre
+Hauteurs en mètres et nombre d'étages exact du flanc de la gare et de la plupart des immeubles de y 232 à 400 (cadrage bas) ; impasse d'Amsterdam ; façade sud de la gare côté cour ; combles côté gare ; teintes à midi au soleil.
 
 ## Sources
-© les contributeurs d'OpenStreetMap (ODbL) ; Ville de Paris, opendata.paris.fr (ODbL) : arbres, plan de voirie, volumes bâtis, repères de nivellement. Commerces : `docs/lieux/commerces.md`, « amsterdam ».
+© les contributeurs d'OpenStreetMap (ODbL) ; Ville de Paris, opendata.paris.fr (ODbL) ; vues Panoramax (CC BY-SA), regardées seulement. Commerces : `docs/lieux/commerces.md`, « amsterdam ».
