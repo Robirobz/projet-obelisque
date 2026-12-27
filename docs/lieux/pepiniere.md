@@ -13,3 +13,22 @@ Relevé : `docs/details-pepiniere.md`. Fiche : `tools/lieux/pepiniere/` (constru
 - T591 : côté nord de y 0 à 67, la façade du Cercle et de la caserne n'est pas dans ce paquet (ombre seule, `volumes` `voisin`) : doublure à tirer d'`augustin` (`voisin.py`, `style.repli`). Les commerces réels sous cette façade (lignes à y < 67 du tableau) sont à poser dans `augustin` ou dans la doublure : à décider. Gare au bout de la rue, ouvertures et liens vers `havre` et `haussmann`.
 
 **Non vérifié** : aucune photo (hôtes refusés par le réseau), donc teintes, enseignes et hauteurs à l'estime ; longueurs de devanture ; France Loisirs sans doute fermé ; noms neufs non cherchés ; iPhone.
+
+## T586 (27 déc. 2026) : dessin, paquet v2
+
+Constructeur propre `tools/lieux/commun/pepiniere.py` (sous-classe de `croisee`), commerces dans `boutiques_pepiniere.py` (62 clefs `p-…`, 54 enseignes). Détail et sources : `docs/details-pepiniere.md`, « T586 ».
+
+**Contrôle** (`node test/lieu.mjs pepiniere`, v2) : OK. Paquet 1 591 268 octets (76 %), 1 187 751 téléchargés (74 %), 52 585 triangles au pire (88 %), 25 appels, 21,5 Mio de textures (89 %). Brouillon v1 : 53 %, 51 %, 59 %, 22 appels, 16,3 Mio.
+
+**Choix**
+- Le front du Cercle est dans ce paquet, maillage `pepiniere-cercle` (un appel, ton des murs dos au soleil), sur l'atlas des monuments réduit aux rangées lues puis aux trois quarts (768 × 501 au lieu de 1024 × 928 : 24,3 Mio de textures sans cela).
+- Les commerces du pied du Cercle sont des commerces de ce lieu, dans ses maillages `pepiniere-boutiques-*`, toujours dessinés.
+- Le relief des volumes tient en un maillage (`pepiniere-volumes`) : deux appels de moins.
+
+**Pour T591**
+- `pepiniere-cercle` double le front que dessine `augustin` : à mettre dans `catalogue.repli`, pour qu'il s'efface quand `augustin` est montré.
+- Le Cercle d'`augustin` garde son café peint (`c-cafe`) au nu du mur, devant nos vitrines en retrait : à ôter chez lui le long de la rue (y -24 à 79 du repère d'ici), et lui donner nos commerces en panneaux (`du-voisin-commerces`).
+- Réserve : il reste 11 appels sous 90 % et plus de 150 Ko, mais **1 415 triangles seulement sous 90 %, pas 3 000**. À reprendre avant le raccord : triangles jamais vus (`caches.py`, comme `augustin`), ou le relief des 65 devantures (11 500 triangles).
+- Gare au bout de la rue, ouvertures et liens vers `havre` et `haussmann` : inchangé depuis T585.
+
+**Non vérifié** : tout ce qui dépend d'une photo (voir le relevé) ; noms neufs non cherchés sur le web ; nuit ; temps d'image ; iPhone. Aucun test de rendu lancé ; six vues regardées (`--vue`).

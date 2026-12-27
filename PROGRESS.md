@@ -7551,3 +7551,7 @@ Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici,
 - Piège : à 8 m d'une façade côté sud-ouest, une sonde `--vue` tombe dans la file des voitures garées ; la caméra dans la voiture montre des « arcades » sombres (ses vitres).
 - Piège : les points OSM des commerces ne tombent pas tous sur un front (rues de côté en biais plus larges que les boîtes de l'aire) ; une terrasse sans front arrête la construction (`StopIteration` dans `meubler_rue`). Lister d'abord les fronts (`self.G_`).
 - Détail, reste et limites : `docs/lieux/malesherbes.md`.
+
+## T586 : dessin du lieu `pepiniere` (27 déc. 2026)
+
+Paquet v2, constructeur `tools/lieux/commun/pepiniere.py`, commerces `boutiques_pepiniere.py`. 65 commerces du relevé posés, front du Cercle redessiné dans le paquet avec dix commerces à son pied, couloir de bus peint, 17 consoles d'éclairage, entourage du métro. Contrôle OK : 1 591 268 octets (76 %), 52 585 triangles (88 %), 25 appels, 21,5 Mio de textures (89 %). Aucune photo obtenue (hôte de stockage de Panoramax refusé par le réseau, Commons 429) : tout reste à l'estime. Suite, réserve de triangles et consignes pour T591 : `docs/lieux/pepiniere.md`.

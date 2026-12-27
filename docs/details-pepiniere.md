@@ -42,7 +42,7 @@ x;y : point du relevé dans le repère (se donne tel quel à `style.commerces`, 
 | -13;123 | 12 | restaurant | Le Belleval | Le Bellevue d'Augustin* | bordeaux, store bordeaux, or, chaude | store + bandeau, terrasse | banquettes, lampes | E 2026-07 |
 | -11;134 | 12 | assurance (marque) | Maaf | Assurance | blanc, sans, vert et rouge, neutre | caisson | affiches neutres | C 2024-08 |
 | -12;157 | 12 | bazar (chaîne) | Normal | Ordinaire | blanc et turquoise, sans, noir, froide | bandeau long | rayons serrés | C 2026-09 |
-| -15;175 | 12 | tissus | Modes et Travaux | Fils et Façons* | vert sombre, sans, crème, chaude | bandeau empattements | rouleaux de tissu | E 2026-07 |
+| -15;175 | 12 | tissus | Modes et Travaux | Fils et Fuseaux* | vert sombre, sans, crème, chaude | bandeau empattements | rouleaux de tissu | E 2026-07 |
 | -13;203 | 12 | supérette (chaîne) | Carrefour City | Croisée Ville | blanc et vert, sans, blanc, froide | caisson large | rayons, fruits | C 2025-08 |
 | -20;218 | 11 | hôtel | Best Western Premier Opéra Diamond | Hôtel Diamantine* | pierre, auvent noir, or, chaude | lettres dorées + drapeaux | hall, porte vitrée | E 2025-08 |
 | -9;226 | 9 | café | GoodNews | Bonne Gazette | bleu pétrole, store écru, blanc, chaude | bandeau | comptoir, tasses | E 2025-08 |
@@ -58,11 +58,11 @@ x;y : point du relevé dans le repère (se donne tel quel à `style.commerces`, 
 | 11;40 | 12 | automobile (vitrine) | Renault | Renaudot | jaune et noir, sans, noir, froide | bandeau, emblème à nous | une voiture | C (augustin) 2026-08 |
 | 10;68 | 12 | assurance (marque) | Macif | Assurance | blanc et bleu, sans, bleu, neutre | caisson | affiches neutres | C 2026-12 |
 | 10;81 | 12 | habillement | Attitude Diffusion | Allure* | noir, sans, blanc, chaude | bandeau | mannequins | E 2024-10 |
-| 13;115 | 12 | chaussures (chaîne) | TBS | T.B.Mer | bleu marine, store bleu, blanc, neutre | bandeau | bottines, cordages | C 2023-11 |
+| 13;115 | 12 | chaussures (chaîne) | TBS | TB Mer | bleu marine, store bleu, blanc, neutre | bandeau | bottines, cordages | C 2023-11 |
 | 11;120 | 8 | avocats (bureaux) | Axial Avocats | (aucune enseigne : plaque) | porte d'immeuble | plaque laiton | rideaux | E 2026-04 |
 | 11;130 | 10 | consulat | Consulat général de Côte d'Ivoire | Consulat | porte cochère, plaque | plaque, hampe sans drapeau copié | fermé | E 2026-04 |
 | 19;140 | 12 | hôtel | Océanic | Hôtel Les Embruns* | bleu et pierre, auvent bleu, blanc, chaude | auvent, drapeau | hall | E 2023-07 |
-| 11;154 | 8 | opticien | New Regard | Œil Neuf* | blanc, sans, noir, froide | bandeau | montures | E 2024-10 |
+| 11;154 | 8 | opticien | New Regard | Oeil Neuf* (les lettres du jeu n'ont pas de Œ) | blanc, sans, noir, froide | bandeau | montures | E 2024-10 |
 | 11;157 | 7 | fleuriste | Fleurs St Lazare | Fleurs de la Gare* | vert bouteille, store vert, crème, neutre | store + bandeau | seaux de fleurs sur le trottoir | E 2025-08 |
 | 13;168 | 12 | centre médical (marque) | Centre Médical Ramsay Santé | Centre Médical | blanc, sans, bleu, froide | bandeau + croix | verre dépoli | E 2026-07 |
 | 13;188 | 12 | opticien | Centre Optique Saint Lazare | Optique | gris, sans, blanc, froide | bandeau | montures | E 2024-08 |
@@ -80,7 +80,7 @@ x;y : point du relevé dans le repère (se donne tel quel à `style.commerces`, 
 | 82;325 | 12 | reprographie (chaîne) | Copy-Top | Copie-Comète | blanc et rouge, sans, blanc, froide | bandeau | photocopieurs | C 2023-03 |
 | 98;333 | 12 | chaussures (chaîne) | Finsbury | Finsbridge | vert anglais, sans, or, chaude | empattements dorés | souliers en rangs | C 2023-08 |
 | 102;337 | 9 | audioprothèse (marque de soin) | Amplifon | Audition | blanc et rouge, sans, rouge, froide | caisson | verre, affiches neutres | C 2023-08 |
-| 112;343 | 11 | librairie, club (à vérifier : sans doute fermé, donnée 2020) | France Loisirs | Loisirs d'Antan* | bleu, sans, blanc, neutre | bandeau | livres | E 2020-07 |
+| 112;343 | 11 | librairie, club (à vérifier : sans doute fermé, donnée 2020) | France Loisirs | (rideau baissé, sans nom) | devanture grise | aucune | rideau | E 2020-07 |
 | 129;338 | 10 | chaussures (face Haussmann) | Clarks | Clarkelin | bois clair, sans, noir, neutre | bandeau | souliers | C (augustin) 2025-08 |
 | 132;348 | 7 | caviste (face Haussmann) | Nicolas | Nicodème | rouge lie-de-vin, sans, crème, chaude | bandeau, drapeau grappe | bouteilles | C (augustin) 2026-09 |
 | 133;357 | 6 | brasserie (arrondi Haussmann) | Triadou Haussmann | Le Troubadour* | vert sombre, store vert, or, chaude | store courbe, terrasse | banquettes | E 2026-07 |
@@ -121,3 +121,13 @@ x;y : point du relevé dans le repère (se donne tel quel à `style.commerces`, 
 
 ## Écartés
 Hors des trois rues (faces Haussmann, Saint-Lazare, Isly ou rues de côté fermées) : Saint-Augustin (café), un centre dentaire, Voisin, Chez Le Crêpier, eba, FedEx, Centre Optical, Chez Haki, La Pause Libanaise, Gobuns, Aime la vie, happy bò-bún, Miyabi Matcha, et deux points d'opticien sans nom (doublons probables de New Regard).
+
+## T586 (27 déc. 2026) : ce qui est dessiné, et d'après quoi
+
+**Toujours aucune photo.** Panoramax donne bien la liste (1 000 images dans le cadre, 2024 et 2025 surtout), mais 972 sont rangées sur un hôte de stockage que le réseau de la séance refuse ; les 28 autres suivent le boulevard Haussmann ou sont hors des trois rues. Wikimedia Commons a répondu 429 deux fois, à dix minutes d'écart. **Aucune ligne du tableau ne passe donc à « photo » : teintes, enseignes, vitrines et longueurs restent à l'estime**, et les noms neufs ne sont toujours pas cherchés sur le web. À refaire dès que l'hôte des images est admis : `tools/lieux/commun/boutiques_pepiniere.py` se corrige ligne par ligne.
+
+- **Commerces** : 65 lignes posées sur leur front (`style.commerces`), dont les dix du pied du Cercle, deux par groupe de baies entre ses travées géantes, dans l'ordre du relevé. Non posé : le second opticien gris du côté sud (y 188), son front de 3 m étant plein. Le club de livres de 2020 est dessiné rideau baissé. Deux assurances et trois agences d'intérim portent le même mot neutre, à des teintes différentes.
+- **Front du Cercle** (côté nord, y -24 à 79) : celui d'`augustin` (`cercle.py`), redessiné ici de l'angle arrondi au bout de la rue, sans son café ni ses stores bordeaux le long de la rue, remplacés par les commerces du relevé. À l'estime : que ce rez-de-chaussée soit bien tout en boutiques.
+- **Couloir de bus** : une ligne continue à 3,3 m de la rive droite (en allant à la gare), de y 10 à 226, coupée aux passages, et le mot BUS au sol quatre fois. Le côté, la largeur et la piste à contresens du relevé ne sont pas vérifiés ; la piste n'est pas dessinée.
+- **Consoles d'éclairage** : 17, en quinconce tous les 30 m sur les trois rues, potence de 1,25 m et lanterne à 6,2 m. Forme à l'estime.
+- **Métro** : l'édicule de verre du brouillon est remplacé par un entourage de fonte (socle de pierre, balustrade à écussons, deux candélabres à bouton orangé, enseigne jaune entre eux, sans lettres). C'est le type courant de ces entrées de 1900, dessiné de mémoire : **non comparé à la vraie**, ni sa place ni son sens.
