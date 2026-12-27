@@ -7525,3 +7525,11 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 - Sans `carrefour` au catalogue (le jeu d'aujourd'hui), aucune zone n'entre dans ces branches ; les essais de chaîne existants passent sans changement.
 - Contrôle : `lieu/chaine.mjs` (paires, carrefour, `defautsCarrefour`), `fiches.py`, barrières nommées dans `regles.mjs`. Détail, plafonds et mesures : `docs/lieux/moteur.md`.
 - Non vérifié : rendu (aucun navigateur ouvert, aucun lieu réel à montrer), temps d'image à quatre lieux, iPhone, en ligne avec un vrai serveur.
+
+## T590 : dessin de `vignon` d'après photos, 135 devantures (27 déc., builder-visual, branche `t590-vignon`)
+
+- Photos : 83 panoramas Panoramax de juin 2025 (instance OpenStreetMap France), recadrés par façade hors du dépôt ; l'autre hôte d'images est refusé par le réseau. Corrections au relevé : `docs/details-vignon.md`, section « T590 ».
+- `tools/lieux/commun/boutiques_vignon.py` : table `LISTE`, cinq objets de vitrine, arcs de marbre de l'ancienne confiserie, classe `Boutiques` (un maillage texturé en deux blocs à portée) et constructeur `construire` (croisée de rues dont volumes et relief des devantures vont dans le mobilier). Aucun fichier commun modifié.
+- Paquet v2 (`lieu.mjs`) : 1 656 432 octets, 1 236 771 téléchargés, 52 428 triangles au pire, 20 appels (21 au brouillon), textures 22,3 Mio (16,1 au brouillon) : le plafond de 20 Mio du carrefour n'est pas tenu, chiffres et proposition dans `docs/lieux/vignon.md`.
+- Vues du jeu (logiciel, 12 poses, avant → après) : 26 à 51 appels → 28 à 53 ; 47 000 à 82 000 triangles → 70 000 à 129 000.
+- Contrôle : `npm run check -- --lieu vignon` vert (tsc, docs, lieu, zones 235 essais). Non lancés : vitest entier, toute suite de rendu, temps d'image. Rien vu sur un vrai iPhone.
