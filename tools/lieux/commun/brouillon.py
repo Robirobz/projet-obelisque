@@ -24,7 +24,9 @@ import sol_rue as SR
 import voirie as V
 import atlas_magasins as AM
 import fermetures as FR
+import boutiques_garnier  # noqa: F401  (T622 : ses lignes entrent dans `BOUTIQUES`)
 import garnier as GAR
+import garnier_tour as GT
 import gare as GA
 import grand_magasin as GM
 import volumes as VO
@@ -240,7 +242,7 @@ class Brouillon:
             for sa, sb, q in M:
                 e = max(2, min(bas, self.etages(q))); n = max(1, round((sb - sa) / 24.0))
                 m += [(sa + (sb - sa) * k / n, sa + (sb - sa) * (k + 1) / n, FC.haut_maison(e), (q * 7 + k * 5 + graine[i]) % 3) for k in range(n)]
-            a = dessins.get(i) or []; return [(*v[:3], int(w[3])) for v, w in zip(m, a)] if len(a) == len(m) and all(abs(p_ - q_) < 0.05 for v, w in zip(m, a) for p_, q_ in zip(v[:3], w[:3])) else m
+            a = dessins.get(i) or []; m = [(*v[:3], int(w[3])) for v, w in zip(m, a)] if len(a) == len(m) and all(abs(p_ - q_) < 0.05 for v, w in zip(m, a) for p_, q_ in zip(v[:3], w[:3])) else m; return GT.ordonner(self, G[i], m) if 'ordonnance' in self.st else m
         N = {i: maisons_de(i) for i, g in enumerate(G) if i not in self.fronts and g[6] == 'N' and not au_voisin(g)}
         def onglet(i, bout):
             """T442 : là où deux façades de même hauteur se touchent à un angle saillant, leurs combles se rejoignent sur la bissectrice, sans pignon."""
@@ -272,7 +274,7 @@ class Brouillon:
                 FA.rangee(x0, y0, x1, y1, nx, ny, 'N', relief if toit > 7 or FA.vitrines else 0, graine[i], K, maisons=m or None, toit=toit); FA.nu = None
                 FA.perces = tenu
                 if plat: FA.vides = None
-                self.rangees.append((x0, y0, x1, y1, nx, ny, graine[i], m, toit))
+                self.rangees.append((x0, y0, x1, y1, nx, ny, graine[i], m, toit)); GT.pilastres(self, G[i][:6], m, relief) if 'ordonnance' in self.st else None      # T622
             self.murs_sol.append((x0, y0, x1, y1, nx, ny))
             if self.BE and FA.vitrines and not FA.coin and L < 7:                                 # T569 : un pan coupé reste à plat, sans vides : sa boutique y est posée entre deux piles de pierre nue
                 FA.vides = [(u, v, FC.H_VIT, k) for u, v, k in FA.vitrines]; t = ((x1 - x0) / L, (y1 - y0) / L); FA.mur_nu = lambda a, b, z0, z1, x0=x0, y0=y0, t=t, n=(nx, ny, 0): b > a and self.V.plan([(x0 + t[0] * u, y0 + t[1] * u, z) for u, z in ((a, z0), (b, z0), (b, z1), (a, z1))], FC.PIERRE, n)
@@ -600,7 +602,7 @@ class Brouillon:
         for b in self.d.get('bouches', []) if self.rl else []:                     # T385 : les bouches d'abord (posées en dernier, 6 sur 10 ne trouvaient plus leur place), glissées de 6 m au plus entre deux arbres
             x, y = PLN.points(b)[0]
             q = next(((x + dx, y + dy) for dy in (0, 1.5, -1.5, 3, -3, 4.5, -4.5, 6, -6) for dx in (0, 0.5, -0.5) if ici(x + dx, y + dy) and all(self.ok(x + dx, y + dy + k, 1.0) for k in (-1.8, 0, 1.8))), None)
-            if q: F, s, _ = self.boite(0.0)(*q); V.bouche_metro(F, s, 0.0, 0.0); self.pris += [(q[0], q[1] + k, 1.1) for k in (-1.8, 0, 1.8)]
+            if q: F, s, _ = self.boite(0.0)(*q); (GT.guimard if GT.est_guimard(self, x, y) else V.bouche_metro)(F, s, 0.0, 0.0); self.pris += [(q[0], q[1] + k, 1.1) for k in (-1.8, 0, 1.8)]
         for a, b, _, raye in self.traits:
             if not raye: continue
             u = np.array(b) - np.array(a); l = np.hypot(*u); u = u / l; v = np.array([-u[1], u[0]])

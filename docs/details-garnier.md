@@ -30,8 +30,10 @@ Rue Scribe (ouest), place de l'Opéra (sud-est, devant la façade), rue Halévy 
 - **Reste supposé, de mémoire** : sept travées en tout, cinq à loggia entre deux avant-corps (le relevé donne 57 m et des avant-corps de 10,4 m) ; seize colonnes jumelées, balustres verts, bustes dorés en œil-de-bœuf, masques dorés de l'attique, groupes dorés (Gumery), Apollon (Millet), coupole et dômes vert-de-gris, double rampe du pavillon de l'Empereur (ouest), pavillon des abonnés (est), femmes-lampadaires de la balustrade. Colonnes rostrales, monument à Garnier : ni vérifiés ni dessinés.
 - **« La Danse »** : original de Carpeaux (mort en 1875, domaine public) ; en place, copie de Paul Belmondo (mort en 1982, protégé) : toujours de mémoire. Le jeu dessine la composition de Carpeaux, à l'avant-corps de droite.
 
-## Dans le jeu (paquet v2, hors jeu)
-`tools/lieux/commun/garnier.py` : façades sur l'atlas en relief `garnier` (T623) ; histoire, mesures et limites : `docs/lieux/garnier.md`.
+## Dans le jeu (paquet v3, hors jeu)
+`tools/lieux/commun/garnier.py` : façades sur l'atlas en relief `garnier` (T623) ; `garnier_tour.py`, `boutiques_garnier.py` : rues du tour (T622) ; histoire, mesures et limites : `docs/lieux/garnier.md`.
+
+**T622, ce qui vient d'une source et ce qui est supposé.** Source : places et métiers des commerces, bouches du métro et mention « Édicule Guimard » (OpenStreetMap), bordures (Ville). Supposé, de mémoire : la forme de l'entourage Guimard (garde-corps à écussons, deux candélabres en tige, panneau jaune), le monument à Garnier au pied de la rampe côté Scribe et sa composition (stèle, buste doré, plaque, deux figures), les deux colonnes rostrales et leur place, l'ordre de pilastres de la place, les teintes des devantures. Restaurants de la rue Auber, noms inventés choisis : « Le Rideau Rouge » en (371 ; 901), « Les Trois Coups » en (413 ; 890) ; opticien de l'angle : « Optique du Foyer ». Aucun de ces noms n'a été cherché sur le web ni à l'INPI : à vérifier à la main.
 
 ## Commerces du tour (OSM, dates de la donnée ; noms du jeu : `docs/lieux/commerces.md`)
 | Où | Métier | Réel | Jeu | Rang |

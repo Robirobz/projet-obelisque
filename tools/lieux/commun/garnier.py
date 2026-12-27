@@ -7,6 +7,7 @@ import math
 import numpy as np
 
 import fermetures as FR
+import garnier_tour as GT
 import opera as OP
 import plan_lieu as PLN
 from repere import Repere
@@ -293,7 +294,7 @@ def batir(B, v, c):
         if L < 0.05 or (a[1] + b[1]) / 2 <= FOND or min(a[1], b[1]) > Y_FRONT: continue
         n = (sg * (b[1] - a[1]) / L, -sg * (b[0] - a[0]) / L); pieds.append((*R.p(*a), *R.p(*b), *R.v(*n)))
         if not (max(abs(a[0]), abs(b[0])) > rx + 4.1 and all(abs(q[1] - ry) < 9.2 for q in (a, b))): P.cote(a, b, n)
-    xc = (min(q[0] for q in E if q[1] > Y_FRONT) + max(q[0] for q in E if q[1] > Y_FRONT)) / 2; ye = P.facade(xc); [P.rotonde(s) for s in (-1, 1)]; B.solide(*R.p(xc, (Y_FRONT + ye) / 2), 2.5 * TRAVEE + AVANT + 0.8, (ye - Y_FRONT) / 2, 'zone-pavillon', PERRON, R.c, R.s); B.rampe_m = P.rampe(B.aire)
+    xc = (min(q[0] for q in E if q[1] > Y_FRONT) + max(q[0] for q in E if q[1] > Y_FRONT)) / 2; ye = P.facade(xc); [P.rotonde(s) for s in (-1, 1)]; B.solide(*R.p(xc, (Y_FRONT + ye) / 2), 2.5 * TRAVEE + AVANT + 0.8, (ye - Y_FRONT) / 2, 'zone-pavillon', PERRON, R.c, R.s); B.rampe_m = P.rampe(B.aire); B.emprise_g = list(c); GT.monument(B, R, ROTONDE, B.rampe_m)
     # la cage de scène côté salle : le pignon d'`opera.py`, en miroir, et son bandeau rampant
     ax, zc = 28.2, lambda x: 56.7 - 0.445 * x
     for s in (-1, 1):
@@ -312,11 +313,13 @@ def batir(B, v, c):
 
 
 def ceinture(B, u, w):
-    """La balustrade de pierre qui ceint le palais, ses dés et ses candélabres de bronze, de `u` à `w` ; un dé sur trois porte une figure de
-    femme qui lève ses lanternes. Barrière de ville sur la chaussée ; devant la grille de la cour, des bornes à chaîne qui la laissent voir."""
+    """Le bord de l'aire, de `u` à `w`. Du côté du palais (`GT.vers_palais`), sa balustrade de pierre à dés : un candélabre de
+    fonte par dé, un dé sur huit porte une figure de bronze qui lève trois lanternes. Devant les immeubles (T622 : la balustrade y cachait les
+    commerces), des bornes à lisse et les mêmes candélabres au sol, au même pas. Barrière de ville sur la chaussée ; devant la grille de la cour,
+    des bornes à chaîne qui la laissent voir."""
     O = B.OP.R; cour = lambda p: abs((p[0] - O.x) * O.c + (p[1] - O.y) * O.s) < 14.0 and -(p[0] - O.x) * O.s + (p[1] - O.y) * O.c < -22.0
     L = math.dist(u, w); m = max(1, round(L / 0.5)); P = lambda s: (u[0] + (w[0] - u[0]) * s / L, u[1] + (w[1] - u[1]) * s / L); deb = 0
-    r = [1 if B.p.lire(B.p.chaussee, *P(L * (i + 0.5) / m)) else 2 if cour(P(L * (i + 0.5) / m)) else 0 for i in range(m)]
+    cote = 0 if GT.vers_palais(B, u, w) else 3; r = [1 if B.p.lire(B.p.chaussee, *q) else 2 if cour(q) else cote for q in (P(L * (i + 0.5) / m) for i in range(m))]
     for i in range(1, m + 1):
         if i < m and r[i] == r[deb]: continue
         a, b = P(L * deb / m), P(L * i / m); l = math.dist(a, b); genre = r[deb]; deb = i
@@ -326,13 +329,13 @@ def ceinture(B, u, w):
             n = max(1, round(l / 2.2)); R.bloc(0, -0.02, l, 0.02, 0.6, 0.66, BRONZE, 'hsn')
             for k in range(n + 1): R.prisme(l * k / n, 0, 0.1, 0.075, 0.0, 0.86, 6, BRONZE); R.prisme(l * k / n, 0, 0.11, 0.0, 0.86, 1.0, 6, BRONZE)
             continue
-        R.bloc(0, -0.22, l, 0.22, 0.0, 0.24, PIERRE, 'hsnoe'); R.bloc(0, -0.14, l, 0.14, 0.24, 0.92, ATTIQUE, 'sn'); R.bloc(0, -0.24, l, 0.24, 0.92, 1.08, PIERRE, 'hbsnoe')
+        if genre == 0: R.bloc(0, -0.22, l, 0.22, 0.0, 0.24, PIERRE, 'hsnoe'); R.bloc(0, -0.14, l, 0.14, 0.24, 0.92, ATTIQUE, 'sn'); R.bloc(0, -0.24, l, 0.24, 0.92, 1.08, PIERRE, 'hbsnoe')
+        lampes = []
         for k in range(max(1, round(l / 6.5))):
             s = l * (k + 0.5) / max(1, round(l / 6.5))
             if l < 1.2 or any(PLN.dans_boite(q, *R.p(s + i, j)) for q in B.aire for i in (-0.5, 0.5) for j in (-0.5, 0.5)): continue      # jamais un dé dans le passage
-            R.bloc(s - 0.42, -0.42, s + 0.42, 0.42, 0.0, 1.5, PIERRE, 'hsnoe'); B.des = getattr(B, 'des', 0) + 1
-            if B.des % 4: R.prisme(s, 0, 0.16, 0.07, 1.5, 3.9, 6, BRONZE); R.prisme(s, 0, 0.3, 0.3, 3.9, 4.5, 6, GLOBE, True); continue
-            R.prisme(s, 0, 0.26, 0.13, 1.5, 2.6, 6, VERDI); R.prisme(s, 0, 0.13, 0.2, 2.6, 3.08, 6, VERDI, True); R.prisme(s, 0, 0.1, 0.09, 3.1, 3.4, 5, VERDI, True); R.prisme(s, 0, 0.05, 0.05, 3.75, 4.02, 4, VERDI)
-            for sg in (-1, 1):
-                for v in (-1, 1): R.plan([(s + sg * 0.22, 0, 3.0), (s + sg * 0.13, 0, 3.0), (s + sg * 0.03, 0, 3.8), (s + sg * 0.1, 0, 3.8)], VERDI, (0, v, 0))
-            for dx, dz in ((-0.22, 0.0), (0.0, 0.26), (0.22, 0.0)): R.prisme(s + dx, 0, 0.15, 0.15, 4.0 + dz, 4.32 + dz, 4, GLOBE, True)
+            lampes.append(s); B.des = getattr(B, 'des', 0) + 1
+            if genre == 3: GT.candelabre(R, s, 0.0, 3.3, True); continue
+            R.bloc(s - 0.42, -0.42, s + 0.42, 0.42, 0.0, 1.5, PIERRE, 'hsnoe'); B.des_palais = getattr(B, 'des_palais', 0) + 1
+            (GT.candelabre if B.des_palais % GT.PORTEUSE else GT.porteuse)(R, s, 1.5)
+        if genre == 3: GT.chaine(R, l, lampes); B.bornes = getattr(B, 'bornes', 0.0) + l
