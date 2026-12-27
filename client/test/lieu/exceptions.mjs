@@ -14,7 +14,6 @@ export const EXCEPTIONS = [
   // T556 : les mêmes poses qu'avant le découpage (919 en tout contre 932), rapportées aux seules poses de la place
   { zone: 'madeleine', regle: 'camera-coupe', max: 47.1, raison: 'troncs et bord des façades des deux derniers mètres de la rue, au début de la place : 39,2 pour mille quand la rue était dans le même lieu' },
   { zone: 'madeleine', regle: 'raccord', max: 50, raison: 'maison d\'angle de l\'ouest (443 à 455), quatre étages au relevé, sous le faîte moyen du lointain : un seul mur commun ici, 3 % quand la rue était dans le même lieu' },
-  // T657 : brouillon hors du jeu, non raccordé ; tout se règle au raccord (T692, `docs/lieux/vendome.md`), lignes à retirer alors
+  // T692 : la rue de Castiglione entre la rue de Rivoli et la porte de `vendome` (`docs/lieux/vendome.md`)
   { zone: 'rivoli', regle: 'marche-mur-invisible', max: 26, raison: 'T692 : rue de Castiglione, les arcades des deux côtés ne sont pas ouvertes au marcheur (aire au nu des piles) ; au milieu de chaque arc, deux cases sont à plus de 1,2 m d\'une pile. Galeries à ouvrir : B1004' },
-  { zone: 'vendome', regle: 'marche-corps', max: 1, raison: 'T692 : six cases isolées au bout nord de la rue de la Paix (y 555 à 557), cause non prouvée ; les 839 cases des îlots de `lointain-ville` sont parties avec `vendome-loin`' },
 ];

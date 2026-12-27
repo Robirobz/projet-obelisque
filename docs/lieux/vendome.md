@@ -11,7 +11,7 @@ Demande du propriétaire, 27 décembre 2026 : « Et mettre en place place Vendô
 | T690 | Seconde passe des façades : ombres, bronze, stores, vitrines en volume ; puis recompte sur photo, étages, lucarnes, frontons, B933 | fait, à relire ; reste : fente au pied des frontons (B998), noms à chercher un par un (B999) |
 | T691 | Vie : passants, voitures garées, mobilier ; toits (B998) | en partie, à relire ; reste : voitures garées et tour en voiture, fente des frontons à regarder de près, essai `t658` rouge |
 | T692 | Première moitié : lointain découpé (`vendome-loin`), lieu à voitures, ardoise, essai `t658` ; seconde moitié : raccord à `rivoli`, ouverture | à relire ; lieu en jeu ; bande bleue des frontons non corrigée (non tentée en seconde moitié) ; restes : B1004, B1005 |
-| T693 | Relecture unique, puis corrections | à faire |
+| T693 | Relecture unique, puis corrections | corrections faites, à relire ; restes : B1006 (ressaut de l'aire à y 233), B1007 (bande bleue des frontons), B1008 (feu et borne de la rue de la Paix), B1009 (noms de la carte) |
 
 ## T657 : brouillon (27 déc.)
 
@@ -265,3 +265,28 @@ Vues mesurées (`lieu.mjs --vue`, rendu logiciel) : `rivoli` seul, de la rue de 
 - L'essai ne vérifie pas la place du maillage `porte-vendome` (il était d'abord bâti dans le mauvais repère : vu sur capture seulement).
 - En voiture au-delà de 8 m/s le demi-tour au nord de la colonne échoue dans l'essai (12 m/s : arrêt en (454 ; 531)) ; pilote de l'essai trop simple ou obstacle, non cherché.
 - Bande bleue des frontons : non tentée. Aucun temps d'image, rien sur iPhone, aucune suite de rendu, vitest entier non lancé. `rohan` non rebâti (son code de construction n'est pas touché ; contrôle vert).
+
+## T693 : corrections avant la fusion (27 déc.)
+
+Paquets : `vendome` v11 (1 214 280 octets, 58 % ; v10 poussée entre-temps avec les noms seuls), `rivoli` v6 (1 243 436 octets, 59 %). Ordre : `vendome`, `rivoli`, `vendome` ; deux tours de suite rendent les mêmes octets (vérifié). Pour monter les deux versions à la fois, chaque constructeur cherche le paquet de l'autre à sa version neuve : copier l'ancien paquet du voisin sous son nom neuf, bâtir, puis rebâtir le voisin.
+
+**Fait**
+- **Essais de niveau serveur** (`t625-raccord`, `t692-raccord`) : le niveau d'un lieu est le sien (9 pour `garnier`, 10 pour `vendome`), au plus `ZONES_PROTO`. L'égalité avec `ZONES_PROTO` cassait au lieu suivant.
+- **Carte du joueur** : « Rue de Castiglione » retirée de `carte.noms` (aucune place sur aucun écran). « Place Vendôme » ne tenait sur aucun de ses quatre côtés aux deux écrans bas, quel que soit son point dans l'aire (323 points essayés, croisés avec 229 points pour « Rue de Rivoli » : aucune solution) : les bandes libres entre « Rue Royale », « Place de la Madeleine » et « Place de la Concorde » font 15,0 px pour un nom de 16,1 px. `placer` (`client/src/jeu/carte-plan.ts`) essaie maintenant, pour un nom de lieu sans côté libre, 20 px plus loin à droite puis à gauche, au bout d'un trait (côtés 5 et 6, `jeu.md`). Résultat mesuré à l'ouverture : « Place Vendôme » nommée sur les cinq écrans de l'essai (au bout d'un trait à 568 × 320 et 667 × 311, à sa place ordinaire sur les trois autres) ; « Rue de Rivoli » absente à 667 × 311 seulement, comme sans `vendome` (mesuré en retirant le lieu : même absence). L'essai `carte.test.ts` n'est pas touché.
+- **Notables** : l'hôtel de France et de Choiseul (385 ; 323) est à 36 m hors de l'aire : rang 3, « pas visible », comme son voisin (328 ; 349). Les deux avant-corps à fronton des grands côtés, regardés à 60 m à la caméra du jeu : fronton à rampants lisible au milieu de chaque côté, saillie et pilastres à peine lisibles ; restent « fait », la capture et la bande bleue notées dans leurs sources.
+- **Noms** (donnés par la relecture, qui a cherché les anciens sur le web) : Grand Hôtel Vauclerc (enseigne), Maison Ormeval (table seule : hors de l'aire, non posé), Lunetier Brumaire, Maison Alisier. Les quatre noms neufs n'ont pas été recherchés dans cette passe.
+- **`repli`** : vus de la place seulement (150 à 300 m), les murs entre les pilastres du bas de la rue de Castiglione étaient cachés par eux et manquaient dès qu'on descendait la rue, `rivoli` pas encore chargé. Neuf yeux de plus de 20 à 100 m de la porte (`PRES`, 40 pixels demandés : les grandes faces). Murs en travers de la rue entre y 196 et y 246 : 1 465 m² avant, 1 809 m² après, sur 2 412 m² dans le paquet de `rivoli` (toutes faces) ; `repli` : 548 triangles avant, 1 012 après, mêmes appels. Capture `--seul` à 20 m et 80 m de la porte : façades pleines des deux côtés (61 appels et 130 246 triangles, 80 appels et 173 950 triangles).
+- **Bout nord de la rue de la Paix** : la boîte de l'aire s'arrête 2 m plus tôt (y local 316 au lieu de 318) ; le brouillon y pose donc sa barrière basse de ville et son solide (176 solides au lieu de 175). L'exception `marche-corps` (six cases) est retirée : contrôle vert sans elle. Non regardé sur capture.
+- **Construction** : depuis la fusion de `main`, `garnier_tour._ordonne` lisait `style.ordonnance.boites`, clef que `vendome` n'a pas (même nom de clef, autre forme) : la construction de `vendome` plantait. La lecture tolère l'absence ; `garnier` n'est pas rebâti (son contrôle n'est pas relancé dans cette passe).
+- Commentaire périmé d'`exceptions.mjs` corrigé.
+
+**Tenté, abandonné**
+- **Bande bleue des frontons (B1007)** : fond du tympan en deux plans à quatre points au lieu du triangle : la bande se voit toujours à 60 m sous les frontons des pans coupés et du milieu (capture) ; changement retiré. Le triangle n'est donc pas la cause ; reste la pièce peinte qui commence 0,3 m au-dessus de la corniche, et ce qu'il y a derrière.
+
+**Restes**
+- **B1006** : ressaut de l'aire de `rivoli` où ses deux boîtes neuves se rejoignent (y 233). Mesuré dans le repère de la porte : bord ouest −9,72 m puis −9,52 m (0,20 m), bord est 12,04 m puis 11,64 m (0,40 m, au retour de pierre dessiné entre les deux relevés). Deux rectangles de largeurs différentes ne peuvent pas se suivre sans marche : il faut une boîte en biais de chaque côté, ou accorder les deux relevés. Non tenté.
+- **B1008** : feu et borne à l'angle de la rue de la Paix (solides du relevé), non regardés.
+- **B1009** : carte du joueur : « Rue de Rivoli » toujours absente à 667 × 311 ; « Rue de Castiglione » sans nom.
+- Galeries de la rue de Castiglione (B1004), relief de y 224 à 242 (B1005), nuit : inchangés.
+
+**Non vérifié** : aucune suite de rendu, aucun temps d'image, rien sur iPhone ; vitest entier non lancé (129 fichiers ciblés, 1 429 essais verts) ; la barrière de la rue de la Paix et le trait de la carte non vus sur capture ; triangles au pire, octets téléchargés et textures des deux paquets non remesurés.

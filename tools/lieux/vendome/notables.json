@@ -418,14 +418,15 @@
       "rang": 1,
       "etat": "fait",
       "traits": [
-        "fronton triangulaire sculpté",
+        "fronton triangulaire à rampants en relief, tympan peint",
         "colonnes ou pilastres sur la hauteur des deux niveaux",
         "saillie au milieu du grand côté"
       ],
       "sources": [
         "docs/details-vendome.md",
         "OpenStreetMap (étiquettes du relevé)",
-        "Panoramax, immergis, 06/2024 et 11/2024"
+        "Panoramax, immergis, 06/2024 et 11/2024",
+        "capture du 27/12/2026 à 60 m, caméra du jeu (T693) : fronton à rampants lisible au milieu du grand côté ; saillie et pilastres à peine lisibles à cette distance ; bande bleue au pied du fronton non corrigée (B1007)"
       ],
       "piece": "tools/lieux/commun/vendome.py fronton"
     },
@@ -436,14 +437,15 @@
       "rang": 1,
       "etat": "fait",
       "traits": [
-        "fronton triangulaire sculpté",
+        "fronton triangulaire à rampants en relief, tympan peint",
         "colonnes ou pilastres sur la hauteur des deux niveaux",
         "saillie au milieu du grand côté"
       ],
       "sources": [
         "docs/details-vendome.md",
         "OpenStreetMap (étiquettes du relevé)",
-        "Panoramax, immergis, 06/2024 et 11/2024"
+        "Panoramax, immergis, 06/2024 et 11/2024",
+        "capture du 27/12/2026 à 60 m, caméra du jeu (T693) : fronton à rampants lisible au milieu du grand côté ; saillie et pilastres à peine lisibles à cette distance ; bande bleue au pied du fronton non corrigée (B1007)"
       ],
       "piece": "tools/lieux/commun/vendome.py fronton"
     }
