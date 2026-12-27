@@ -487,7 +487,7 @@ class Brouillon:
                 tx, ty = (b[0] - a[0]) / l, (b[1] - a[1]) / l; s = (Fe.x - a[0]) * tx + (Fe.y - a[1]) * ty; t = -(Fe.x - a[0]) * ty + (Fe.y - a[1]) * tx
                 SR.roues(Fe, ch & (s >= 0) & (s < l) & (np.abs(t) < p.largeur(r) / 2), t, [(i - (n - 1) / 2) * p.largeur(r) / n for i in range(n)])
         SR.caniveaux(Fe, self.aretes)
-        if self.profil: self.profil.user(Fe, ch)
+        if self.profil and not self.st.get('enrobe_lisse'): self.profil.user(Fe, ch)
         if self.st.get('couvert'): self.user_sol(Fe, ch)
         for m in self.murs_sol: SR.pied(Fe, *m)
         herbe = L(p.herbe); raies = 1 + 0.05 * np.sign(np.sin((Fe.x * self.s['ny'] + Fe.y * self.s['nx']) * math.pi / 1.6)); q = gris(herbe, 1.0)
@@ -523,6 +523,9 @@ class Brouillon:
         if not rue_: Fe.rgb *= 1 + (gris(np.clip(Fe.ombre, 0, 1), 7) * ~ch)[..., None] * np.array([0.09, 0.02, -0.12])
         Fe.ombre = np.round(np.clip(Fe.ombre, 0, 1) * 24) / 24; Fe.ombre[~util] = 0; Fe.rgb[~util] = 128
         SR.enrobe_grenu_ici(Fe, ch & ~pave, force=self.st.get('grain_route', (0.32, 0.09)))
+        if self.st.get('enrobe_lisse'):                                           # T651 : le grain peint au texel faisait de grandes taches (T388) ; l'usure du profil vient après
+            SR.lisser_enrobe(Fe, ch)
+            if self.profil: self.profil.user(Fe, ch)
 
     def seuil(self, Fe):
         """0 à la porte, 1 à 12 m : l'usure et la chaleur propres au lieu n'y font pas de marche avec le sol du voisin."""
@@ -947,9 +950,9 @@ class Brouillon:
             self.remettre(mailles, copies)
             au_sol = lambda e: e['nom'].startswith(tuple(nom + '-' + k for k in ('sol', 'bordures', 'peinture')))
             if self.st.get('repli') == 'tronchet': mailles = VS.couper(mailles, self.fiche['catalogue']['y'], 1, [nom + '-' + k for k in ('sol', 'bordures', 'peinture')])   # T389 : avant la porte, le sol est celui du parent
-            elif 'repli' in self.st: mailles = [dict(e, m=VS.Porte(nom, -1).percer(e['m'], y=self.st['repli']['sol'][1])) if au_sol(e) else e for e in mailles]; VS.raccorder(self, mailles, textures, mats, self.st['repli']['nom'], nom, 'repli', -1, self.st['repli'])
+            elif 'repli' in self.st: mailles = [dict(e, m=VS.Porte(nom, -1).percer(e['m'], y=self.st['repli']['sol'][1], entiers=self.st.get('traits_entiers', False))) if au_sol(e) else e for e in mailles]; VS.raccorder(self, mailles, textures, mats, self.st['repli']['nom'], nom, 'repli', -1, self.st['repli'])
             for v in self.voisins():                                              # T402 : porte en biais vers un enfant
-                mailles = [dict(e, m=VS.Porte(v['nom']).percer(e['m'], 13.0, v['sol'][1])) if au_sol(e) else e for e in mailles]; VS.raccorder(self, mailles, textures, mats, v['nom'], v['nom'], 'loin-' + v['nom'], 1, v)
+                mailles = [dict(e, m=VS.Porte(v['nom']).percer(e['m'], 13.0, v['sol'][1], entiers=self.st.get('traits_entiers', False))) if au_sol(e) else e for e in mailles]; VS.raccorder(self, mailles, textures, mats, v['nom'], v['nom'], 'loin-' + v['nom'], 1, v)
                 B = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); q = VS.Porte(v['nom']); RA.barriere(Repere(B, q.x, q.y, q.a), *v['barriere']); mailles.append(dict(nom='porte-' + v['nom'], mat='vcFlat', m=B))
                 self.solides = [s for s in self.solides if not self.passe(s['x'], s['y'])]; self.mobilier = [m for m in self.mobilier if not self.passe(m[1], m[2])]; self.velos = [q for q in self.velos if not self.passe(q[0], q[1])]
             for a, b in self.st.get('fondre', []):                                # T455 : un petit maillage versé dans un voisin de ton (un appel de moins)

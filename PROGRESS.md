@@ -7648,3 +7648,9 @@ Détail et mesures : `docs/lieux/maubeuge2.md`, étape 3. Paquet v3 : 48 devantu
 
 Détail et mesures : `docs/lieux/maubeuge2.md`, section B980. `pieces_vitrine.py` : 21 objets, 3 fonds (`f-vert`, `f-cave`, `f-laverie`), 13 métiers, genre `bouteilles` d'`etagere` ; `enseignes_rue.py` : « à » ; `brouillon.py` : `voisines_distinctes` "fronts" (maisons au bout de deux fronts qui se touchent, écart de moins de 1 m, normales à plus de 0,5). `maubeuge2` : 18 métiers changés, 1 525 492 → 1 533 200 octets, 40 497 → 40 343 triangles, 26 appels, textures 20,0 → 20,3 Mo. `peletier` rebâti identique à l'octet. Clefs à changer dans les autres lieux : `docs/lieux/maubeuge.md`, « Restes » (B980 ; B984, B985 ouverts). Essai `t654-vitrines.test.mjs`. Aucune suite de rendu ; trois sondes `lieu.mjs --vue`.
 
+
+## T651, étape 5 : rue La Fayette, chaussée lissée ; raccord à `opera` pas livré (27 déc., paquet `fayette` v6)
+
+- Marbrure : le brouillon ne lissait pas l'enrobé après le grain, la croisée si (T388). `style.enrobe_lisse`, `sol_rue.lisser_enrobe`. Écart médian de clarté à 2 m sur clarté médiane, trois files : v5 0,0686 à 0,0723 ; v6 0,0199 ; 0,0199 ; 0,0199 ; `peletier` 0,0178. Paquet 1 458 348 puis 1 322 680 octets.
+- Raccord : branche locale `t651-etape5-wip` (`0b5eec34`), non poussée ; mesures et neuf points bloquants dans `docs/lieux/fayette.md`, étape 5 (B973).
+- Lancé : `npm run check -- --lieu fayette` (OK, 4 étapes, 235/235), `tsc`, `docs.mjs`, `t651-chaussee`, `t651-profil`, `t651-angles`, `t651-commerces`, `lieux.test.mjs`. Pas lancé : vitest entier, toute suite de rendu.
