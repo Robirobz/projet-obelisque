@@ -84,14 +84,25 @@ class Croisee(B.Brouillon):
         def toit(h, w0, w1, z0, z1, mur, ton):
             for w in (w0, w1): face([(-h, w, z0), (h, w, z0), (0, w, z1)], mur)
             for u in (-h, h): face([(u, w0, z0), (u, w1, z0), (0, w1, z1), (0, w0, z1)], ton)
-        # T652, étape 2 : pierre et zinc du relevé (`details-fayette.md`), l'église lisait blanche au bout de la rue
-        pierre, ombre, sombre, zinc = (204, 182, 154), (160, 142, 120), (86, 74, 64), (115, 123, 131)
+        pierre, ombre, sombre, zinc = (216, 204, 180), (176, 164, 142), (86, 74, 64), (132, 138, 146)
         if 'rue' in v:
-            # le sol s'arrêtait au cadre (une bande claire au pied de l'église) : la rue qui y mène et la rue en travers du portail,
-            # d'un seul ton d'enrobé, sous le niveau du sol du lieu (rien ne se recouvre à plat). `rue` [demi-largeur, longueur]
-            d, l = v['rue']; enrobe = (88, 84, 86)
+            # T652, étape 2 : pierre et zinc du relevé (`details-fayette.md`), l'église lisait blanche au bout de la rue ; et le sol, qui
+            # s'arrêtait au cadre (une bande claire à son pied) : la rue qui y mène et la rue en travers du portail, d'un seul ton
+            # d'enrobé, sous le niveau du sol du lieu (rien ne se recouvre à plat). `rue` [demi-largeur, longueur]
+            pierre, ombre, zinc = (204, 182, 154), (160, 142, 120), (115, 123, 131); d, l = v['rue']; enrobe = (88, 84, 86)
             def vers(pts, ton, n): self.V.plan([P(*q) for q in pts], ton, n)
             vers([(-d, -l, -0.05), (d, -l, -0.05), (d, 0, -0.05), (-d, 0, -0.05)], enrobe, (0, 0, 1)); vers([(-40, -14, -0.06), (40, -14, -0.06), (40, 0.5, -0.06), (-40, 0.5, -0.06)], enrobe, (0, 0, 1))
+        bloc(-18, 18, 6, 56, 0, 11, pierre); bloc(-10, 10, 6, 54, 11, 16, pierre); toit(10, 6, 54, 16, 20, pierre, zinc)
+        bloc(-10, 10, 0, 6, 0, 1.2, ombre); bloc(-10, 10, 0, 6, 12, 14, pierre); toit(10, 0, 6, 14, 18.2, pierre, zinc)
+        for u in (-8.4, -2.9, 2.9, 8.4): bloc(u - 0.8, u + 0.8, 0.6, 2.2, 1.2, 12, pierre)
+        bloc(-2.2, 2.2, 5.6, 6, 1.2, 8, sombre)
+        for u, z in ((-9.6, 14), (0, 18.2), (9.6, 14)): bloc(u - 0.5, u + 0.5, 0.2, 1.2, z, z + 2.6, ombre)
+        if not v.get('chevet'): bloc(-3, 3, 56, 62, 0, 24, pierre); toit(3, 56, 62, 24, 27, pierre, zinc); return
+        # T653 : vu de derrière, un mur aveugle à fronton, et la tour carrée en retrait, au tiers de sa largeur, qui le dépasse d'autant
+        brun = (122, 104, 86); bloc(-18, 18, 56, 58, 0, 16, brun); toit(18, 56, 58, 16, 21, brun, zinc)
+        bloc(-6, 6, 42, 54, 16, 34, brun); toit(6, 42, 54, 34, 37, brun, zinc)
+        for u, w, du, dw in ((0, 54.05, 1, 0), (0, 41.95, 1, 0), (6.05, 48, 0, 1), (-6.05, 48, 0, 1)):
+            face([(u + a * du, w + a * dw, z) for a, z in ((-2.4, 22), (2.4, 22), (2.4, 28), (1.6, 30), (0, 30.8), (-1.6, 30), (-2.4, 28))], sombre)
 
     def v_voisin(self, v):
         """Grand volume que dessine le lieu voisin : ici, son ombre seule (T402)."""

@@ -1,17 +1,29 @@
 """T652 : double sens cyclable d'une rue à sens unique sans bordurette (rue Le Peletier), dans un axe quelconque du lieu : la rue
 tourne dans le repère de sa voisine, `profil_rue` ne la lit pas. `style.contresens` [{ `de`, `a` (l'axe, dans le sens des vélos),
 `bande` [près, loin] (mètres à droite de l'axe), `demi` (demi-largeur de l'enrobé repris) }] : une ligne de tirets côté voitures,
-interrompue aux passages, le pictogramme de `profil_rue` et sa flèche au début de chaque tronçon ; et les mêmes reprises de tranchées."""
+interrompue aux passages, le pictogramme vélo et sa flèche au début de chaque tronçon ; et les mêmes reprises de tranchées."""
 import math
 
 import numpy as np
 
-import profil_rue as PR
+ROUE, TRAIT = 0.24, 0.035
+
+
+def moins(ya, yb, trous, garde):
+    """[ya, yb] privé de ± `garde` autour de chaque trou."""
+    out = [(ya, yb)]
+    for t in sorted(trous): out = [k for a, b in out for k in ((a, min(b, t - garde)), (max(a, t + garde), b)) if k[1] - k[0] > 1.0]
+    return out
 
 
 def _picto():
-    """Les rubans du pictogramme de `profil_rue`, autour de (0, 0), flèche vers -y."""
-    P = PR.Profil.__new__(PR.Profil); P.traits = []; P.p = type('Partout', (), {'chaussee': None, 'lire': staticmethod(lambda *a: True)})(); P.picto(0.0, 0.0); return P.traits
+    """Vélo vu de côté et sa flèche, autour de (0, 0) : rubans [(a, b, demi-largeur)], x en travers, flèche vers -y (le dessin de `profil_rue`)."""
+    ar, av, out = (-0.4, 0.0), (0.4, 0.0), []
+    for cx, cy in (ar, av):
+        c = [(cx + ROUE * math.cos(k * math.pi / 3), cy + ROUE * math.sin(k * math.pi / 3)) for k in range(6)]; out += [(a, b, TRAIT) for a, b in zip(c, c[1:] + c[:1])]
+    selle, ped, guidon = (-0.16, 0.48), (-0.04, 0.02), (0.27, 0.5)
+    out += [(a, b, TRAIT) for a, b in ((ar, selle), (selle, ped), (ped, ar), (ped, guidon), (selle, guidon), (guidon, av), ((-0.28, 0.52), (-0.06, 0.52)), ((0.18, 0.6), (0.38, 0.56)))]
+    return out + [(a, b, 0.05) for a, b in (((0.0, -1.1), (0.0, -2.4)), ((0.0, -2.4), (-0.3, -2.0)), ((0.0, -2.4), (0.3, -2.0)))]
 
 
 class Axe:
@@ -30,11 +42,11 @@ def traits(p, q, passages):
         a, b = A.lieu(*a), A.lieu(*b)
         if p.lire(p.chaussee, *a) and p.lire(p.chaussee, *b): out.append((a, b, demi, False, False))
     ps = sorted(u for u, v in (A.uv(x, y) for x, y in passages) if abs(v) < 7 and -5 < u < A.L + 5)
-    for a, b in PR.moins(0.0, A.L, ps, 4.5):
+    for a, b in moins(0.0, A.L, ps, 4.5):
         u = a + 0.5
         while u + 3.0 <= b: trait((u, v0), (u + 3.0, v0), 0.06); u += 6.5
         if b - a > 9:
-            for g, h, demi, *_ in _picto(): trait((a + 4.0 - g[1], (v0 + v1) / 2 + g[0]), (a + 4.0 - h[1], (v0 + v1) / 2 + h[0]), demi)
+            for g, h, demi in _picto(): trait((a + 4.0 - g[1], (v0 + v1) / 2 + g[0]), (a + 4.0 - h[1], (v0 + v1) / 2 + h[0]), demi)
     return out
 
 

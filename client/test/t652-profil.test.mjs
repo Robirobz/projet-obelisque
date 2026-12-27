@@ -78,4 +78,21 @@ describe('T652 : profil des rues La Fayette et Le Peletier', () => {
       expect(m.d, `${x}, ${y}`).toBeLessThan(8.5); expect(m.h, `${x}, ${y}`).toBeCloseTo(4.4 + 3.1 * (n - 1), 1);
     }
   });
+
+  it('Notre-Dame-de-Lorette est dessinée au bout de la rue Laffitte, et l’enrobé va du cadre à son portail', async () => {
+    const { paquet: P } = await charger('peletier'), [ex, ey, cap] = st.volumes[0].axe, [demi, long] = st.volumes[0].rue, k = cap * Math.PI / 180;
+    // dans le repère de l'église : w le long de la nef depuis le portail, u en travers
+    const eglise = (x, y) => [(x - ex) * Math.sin(k) - (y - ey) * Math.cos(k), (x - ex) * Math.cos(k) + (y - ey) * Math.sin(k)];
+    let murs = 0, sol = 0, faite = 0;
+    for (const m of P.mailles.filter(q => /^peletier-/.test(q.nom))) {
+      const p = m.att.position.a;
+      for (let i = 0; i < p.length; i += 3) {
+        const [u, w] = eglise(p[i], -p[i + 2]), h = p[i + 1];
+        if (Math.abs(u) < 20 && w > -1 && w < 64 && h > 10) { murs++; faite = Math.max(faite, h); }
+        if (Math.abs(u) < demi + 0.1 && w > -long - 0.1 && w < 0.1 && h < -0.02 && h > -0.09) sol++;
+      }
+    }
+    // faîte de la nef à 20 m, campanile au-dessus (`v_eglise_loin`) ; hors du cadre, rien d'autre n'est dessiné là ni sous le sol
+    expect(murs).toBeGreaterThan(0); expect(faite).toBeGreaterThan(19.9); expect(sol).toBeGreaterThanOrEqual(4);
+  });
 });
