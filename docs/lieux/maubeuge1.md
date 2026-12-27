@@ -76,3 +76,17 @@ Toujours **hors jeu** (ouverture après `fayette` et `peletier`). Essai : `clien
 **Reste** : B982, B983 ; B958 non touché (`portee` gardée à 47 m).
 
 **Pas vérifié** : la porte en voiture à 8 et 14 m/s (la sonde a échoué deux fois, B982) ; la barrière vue de près, fermée ; la vue de retour sans le parent chargé (elle ne se voit que pendant un chargement) ; les planches « avant » n'ont pas été regardées ; les vues lointaines n'ont pas de devantures (`au_loin` les écarte) ; ombres au sol à la porte (B970) vues sur vignettes seulement ; nuit ; temps d'image ; iPhone ; suite de rendu ; vitest entier.
+
+## T654, étape 5 : raccord à `maubeuge2` (27 déc., paquet v5)
+
+Toujours **hors jeu**. Détail, essais et vues : `maubeuge2.md`, même titre.
+
+- `style.voisin` : `loin-maubeuge2-sol`, `-volumes`, `-mur`, `-mur-dos`, `-feuilles` tirés du paquet de `maubeuge2` sur 200 m (2 476 triangles), et la barrière `porte-maubeuge2` 0,3 m après la porte. `fronts_net` coupe aussi les fronts aux mitoyens de cette porte ; la façade de fermeture, 19 m après, est ôtée (`ouverts`).
+- **Sol percé (`voisin.py`, `percer`)** : avec `traits_entiers`, une grande pièce du sol sans sommet dans la bande de 13 m n'était pas retaillée : le sol du lieu restait sous celui tiré du voisin, au même niveau, de 7 à 19,5 m après la porte (deux sols, clarté 169 contre 145). La boîte de chaque triangle compte maintenant. `peletier` rebâti : 16 octets de plus.
+- **B983** : la vue lointaine coûte 6 appels (5 lots et la barrière) : 38 sur 40. `mur` et `mur-dos` ne se regroupent pas : même base et mêmes textures, mais une teinte de matériau différente, et le matériau des murs n'a pas de couleur de sommet.
+
+**Mesuré** (`lieu.mjs maubeuge1 --neuf`, tout OK), v4 puis v5 : 1 744 636 puis 1 785 544 octets (85 % ; 1 334 007 téléchargés) ; 46 197 puis 47 259 triangles au pire (79 %) ; 32 puis 38 appels (95 %) ; 21,6 puis 21,8 Mio de textures (91 %). Quatre ATTENTION (seuils de 75 %). Restent 2 appels et 12 741 triangles.
+
+**Porte de `peletier` reprise à pied** (mêmes conditions que dans `maubeuge2.md`) : de 90 m avant à 43 m après, de biais, retour jusqu'à 27 m avant : 11 vues, 43 à 75 appels, 63 635 à 140 945 triangles ; `maubeuge1` en chantier à 57 m, ouvert à 39 m ; aucune image noire (au plus 2,7 % de pixels sous 12). `t653-raccord` montré rouge sur les paquets d'avant l'étape 5 (`maubeuge1` v3, `peletier` v4) : 7 cas sur 7.
+
+**Pas vérifié** : comme `maubeuge2.md` ; l'église vue de la rue Laffitte (une vue prise, non regardée : B982).

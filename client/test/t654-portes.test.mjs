@@ -11,15 +11,16 @@ import { halte, JUSQU_A_OPERA, passer } from './porte-voiture.mjs';
 beforeAll(() => brancher(vi)); afterAll(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 /** La rue La Fayette tourne 20 m après sa porte : l'arrêt est au milieu de sa seconde boîte. */
-const RUE = [...JUSQU_A_OPERA, [521.5, 1245.5, 'fayette', 26], ...halte('peletier', 40)], MAUBEUGE1 = halte('maubeuge1', 103.8, 46);
+const RUE = [...JUSQU_A_OPERA, [521.5, 1245.5, 'fayette', 26], ...halte('peletier', 40)], MAUBEUGE1 = halte('maubeuge1', 166.6, 95.6);
 /** Le virage du carrefour de Châteaudun, 36 à 65 m après la porte de `maubeuge1` : de la rue Le Peletier à la file de la rue de Maubeuge
  *  (x = -28,2 dans le repère du lieu, entre le couloir et les voitures garées). */
-const CHATEAUDUN = [[36, -1.7], [64.6, 15.1], [103.8, 46]];
-/** Par porte : la file libre (entre le couloir de gauche et les voitures garées à droite), à l'aller puis au retour. */
+const CHATEAUDUN = [[36, -1.7], [64.6, 15.1], [103.8, 46], [166.6, 95.6]];
+/** Par porte : la file libre (entre le couloir de gauche et les voitures garées à droite), à l'aller puis au retour. Le retour part à plus
+ *  de 150 m de la porte, d'où le lieu d'avant s'est fermé (après le coude dans `maubeuge2`). */
 // à l'aller la première porte s'arrête avant le virage : à 14 m/s la voiture du banc en sort trop large (un choc à 3,4 m/s contre le mobilier, 80 m après la porte)
 const PORTES = [
   { nom: 'maubeuge1', de: 'peletier', coude: true, aller: [[-95, -1.7], [40, -1.7]], retour: [...CHATEAUDUN].reverse().concat([[-95, -1.7]]), avant: [...RUE.slice(0, -2), 'peletier'], apres: [...RUE, 'maubeuge1'] },
-  { nom: 'maubeuge2', de: 'maubeuge1', aller: [[-140, -1.2], [100, -1.2]], retour: [[110, -1.2], [-110, -1.2]], avant: [...RUE, 'maubeuge1'], apres: [...RUE, ...MAUBEUGE1, 'maubeuge2'] },
+  { nom: 'maubeuge2', de: 'maubeuge1', aller: [[-140, -1.2], [100, -1.2]], retour: [[188.9, 5.7], [150, -2.2], [110, -1.2], [-110, -1.2]], avant: [...RUE, 'maubeuge1'], apres: [...RUE, ...MAUBEUGE1, 'maubeuge2'] },
 ];
 
 describe('T654 : les portes de la rue de Maubeuge en voiture', () => {
@@ -27,6 +28,7 @@ describe('T654 : les portes de la rue de Maubeuge en voiture', () => {
     for (const [sens, points, chaine, vers] of [['aller', p.aller, p.avant, p.nom], ['retour', p.retour, p.apres, p.de]]) {
       const r = await passer({ nom: p.nom, vers, chaine, points, v }), ou = `${p.nom} ${sens} à ${v} m/s`;
       console.log(`${ou} : ouverte à ${r.ouverte?.toFixed(0)} m de la porte, vitesse la plus basse près d'elle ${r.vmin.toFixed(1)} m/s`);
+      expect(r.deja, `${ou} : lieu d'arrivée déjà ouvert au départ`).toBe(false);
       expect([ou, r.chocs, r.arrive]).toEqual([ou, [], true]);
       expect(r.frein, ou).toBe(1); expect(r.attente, ou).toBe(0); expect(r.lieux, ou).toBeLessThanOrEqual(2);
       // ouverte avant que la voiture y soit : il lui reste au moins une seconde de route

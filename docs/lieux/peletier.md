@@ -75,3 +75,7 @@ Toujours **hors jeu** (raccord à `fayette` à faire). Détail et essai : `maube
 **Mesuré** (`lieu.mjs peletier --neuf`, tout OK), v4 puis v5 : 1 322 704 puis 1 374 012 octets (66 % ; 1 027 035 téléchargés) ; 33 421 puis 33 523 triangles au pire (56 %) ; 25 puis 31 appels (78 %, un ATTENTION) ; 17,7 puis 17,9 Mio de textures.
 
 **Pas vérifié** : l'église détaillée n'a été regardée sur aucune vue ; le reste comme `maubeuge1.md`.
+
+## T654, étape 5 : paquet v6 (27 déc.)
+
+Rebâti parce que `maubeuge1` change (v5) : la vue lointaine lit son paquet, et `percer` retaille les grandes pièces du sol (`maubeuge1.md`). 1 374 012 puis 1 374 028 octets, 33 523 triangles au pire, 31 appels, 17,9 Mio : rien d'autre ne change. La porte vers `maubeuge1` est passée en voiture et à pied (`maubeuge2.md`, `maubeuge1.md`). Le raccord à `fayette` rebâtira ce paquet : partir de la v6.

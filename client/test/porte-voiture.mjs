@@ -15,17 +15,17 @@ export const cat = nom => { const z = ZONES.find(q => q.nom === nom); if (!z) th
 /** Un point à `s` m après la porte du lieu `nom` et `d` m à droite de sa normale, en mètres du jeu. */
 export const depuis = (nom, s, d) => { const c = cat(nom); return [c.x + c.nx * s + c.ny * d, c.y + c.ny * s - c.nx * d]; };
 /** Roule `points` ([s, d] depuis la porte de `nom`, le premier est le départ) à `v` m/s ; `chaine` : les lieux à ouvrir avant, le dernier est
- *  celui du départ. Rend ce que mesure `rouler`, plus `ouverte` : à combien de mètres de la porte était la voiture quand le lieu d'arrivée
+ *  celui du départ. Rend ce que mesure `rouler`, plus `deja` (le lieu d'arrivée était déjà ouvert au départ : l'essai ne dit alors rien du chargement), `ouverte` : à combien de mètres de la porte était la voiture quand le lieu d'arrivée
  *  (`vers`) s'est ouvert (négatif : elle l'avait déjà passée), et `attente` : le temps passé sous 1 m/s. */
 export async function passer({ nom, vers, chaine, points, v, reseau = 0.5 }) {
   const P = points.map(([s, d]) => depuis(nom, s, d)), c = cat(nom), sens = points[1][0] > points[0][0] ? 1 : -1;
   const h = Math.atan2(P[1][1] - P[0][1], P[1][0] - P[0][0]), s = await poser(...P[0], h, v, [...chaine.slice(0, -1), [...depuis(chaine.at(-1), 20, 0), chaine.at(-1)], [...P[0], chaine.at(-1), 26]]);
-  H.reseau = reseau;
+  H.reseau = reseau; const deja = zoneOuverte(vers);
   let ouverte = null, attente = 0;
   const r = await rouler(s, P.slice(1), v, { porte: [c.x, c.y], apres: q => {
     if (ouverte === null && zoneOuverte(vers)) ouverte = -sens * ((q.x - c.x) * c.nx + (q.y - c.y) * c.ny);
     if (Math.hypot(q.vx, q.vy) < 1) attente += 1 / 60;
   } });
   H.reseau = 0.5;
-  return { ...r, ouverte, attente };
+  return { ...r, deja, ouverte, attente };
 }
