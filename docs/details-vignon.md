@@ -13,7 +13,7 @@ Mesurées sur les bordures de la Ville et les emprises OpenStreetMap (médianes,
 | Mathurins | (12 ; 951) → (62 ; 968) | 9,8 | 6,5 | 1,75 et 1,5 | 7 | ~23 |
 | Sèze | (61 ; 668) → (131 ; 668) | 10,0 | 5,9 | 2,0 et 2,1 | 6,5 (6 à 7) | ~22 |
 
-- **Lampadaires** (Ville, éclairage public) : des lanternes sur consoles en façade : Godot 14, Vignon 10 (et 1 candélabre), Mathurins 9 (rue entière dans le cadre), Sèze 6. Pas encore dessinées.
+- **Lampadaires** (Ville, éclairage public) : des lanternes sur consoles en façade : Godot 14, Vignon 10 (et 1 candélabre), Mathurins 9 (rue entière dans le cadre), Sèze 6. Dessinées par T599 (section « T599 »).
 - **Potelets** le long des bordures (ceux du brouillon, à l'estime). Arbres : ceux du relevé de la Ville. Sens unique partout (OSM), voitures garées d'un côté (à l'estime).
 - **Teintes** : pierre de taille blonde des tons du brouillon ; chaussée d'asphalte ; à l'estime.
 - **Fermé** : les bouts au-delà de la boucle (place de la Madeleine, rue Tronchet, boulevard) sur quelques mètres.
@@ -185,3 +185,12 @@ Noms du jeu à vérifier à la main (INPI et recherche web non faits un par un).
 - **Renommés** : Nœud Coulant → Cravates Nodier, L'Arbre à Vœux → L'Arbre à Souhaits, Boîte à Bols → Bols en Boîte (lettres absentes de l'alphabet des enseignes) ; Coiffure Elsa → Coiffure Hélice et Hôtel Chavignol → Hôtel Céladon (noms déjà pris par `tronchet` pour les mêmes commerces).
 - **Retirés** : Dream Café (remplacé par Grainette → La Graine), Mahatna, Le comptoir du Cachemire, Touch'in Paris (remplacé par L'Atoll), Guinot (hors de l'aire), Natalys et Eden Park (rue Tronchet), et les autorisations de terrasse seules que la photo ne montre pas. Rosa Clarence, Welline et Coiffure Hélice sont sur la placette, dans le paquet `tronchet`.
 - **Non vérifié** : aucun nom du jeu n'a été cherché sur le web ni à l'INPI (à vérifier à la main, tous) ; les vitrines sont celles du métier, pas celles de la photo.
+
+## T599 : maisons, lanternes, bouts (27 déc.)
+
+- **Photos du second hôte de Panoramax, ouvert depuis T590** : la liste a été triée, les images n'ont pas été ouvertes. 805 vues de juin 2024 prises dans l'axe des rues (plus anciennes que les panoramas de juin 2025 de T590), 31 de décembre 2024 hors des quatre rues, 47 panoramas de 2018, et 25 panoramas d'octobre 2026 qui suivent la rue Tronchet, à 50 m : aucune image plus récente que juin 2025 dans ces rues. **Le tableau des commerces n'a donc pas changé** ; les commerces « non vus » de T590 le restent.
+- **Étages** : planches recadrées vers le haut dans les 83 panoramas de juin 2025 (rue Vignon et rue Godot-de-Mauroy regardées, une vignette tous les 12 à 14 m par côté ; planche de la rue de Sèze et de la rue des Mathurins faite, non regardée). Les vignettes coupent à environ 20 m : les étages n'y sont pas comptés.
+- **Largeurs et hauteurs des maisons** : volumes bâtis de la Ville (opendata.paris.fr, ODbL), une maison par volume de plus de 25 m² posé sur le nu de la façade, 84 maisons sur les huit côtés, de 4 à 7 étages au-dessus du rez-de-chaussée. Le relevé OpenStreetMap n'avait qu'un seul immeuble pour tout le côté est de la rue Vignon (209 m en neuf tranches égales de 19,9 m de haut).
+- **Façades vues** : côté ouest de la rue Vignon, une suite de maisons à enduit peint en blanc et persiennes, coupée par une maison de pierre à long balcon (s 90) et un immeuble de 1900 à balcons en encorbellement (s 103) ; côté est, pierre blonde et enduit en alternance, pierre à refends au s 199, la poste (béton gris, années 1930) au s 212, immeuble haussmannien à l'angle de la placette. Rue Godot-de-Mauroy : mêmes maisons de 1830 à persiennes, blanches ou blondes, immeuble à bow-window au s 38 côté est, deux immeubles récents au bout nord côté ouest (s 263 et 285).
+- **Lanternes** : éclairage public de la Ville (jeu « eclairage-public », ODbL) : 35 consoles sur les quatre tronçons (Godot 18, Vignon 10, Sèze 5, Mathurins 2), trois candélabres laissés aux lieux voisins. Sur les photos : une vasque plate au bout d'un bras droit, à hauteur du deuxième étage ; pas une lanterne à quatre glaces.
+- **À l'estime** : le dessin des maisons de la rue de Sèze et de la rue des Mathurins ; la hauteur des lanternes (7,2 m) ; les maisons sous échafaudage en juin 2025 (Godot est s 163, ouest s 222).

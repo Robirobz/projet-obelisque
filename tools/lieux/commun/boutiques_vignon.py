@@ -19,6 +19,8 @@ from pieces_vitrine import BOIS, Toile
 from repere import RepereLieu
 from silhouettes import teinte
 from zones_outils import VERS_SOLEIL, trancher
+import facade_relief as FR
+import facades as FC
 
 PORTEE = 200.0                                                                     # des deux blocs texturés, comme le mobilier
 MARBRE = (150, 150, 148)
@@ -179,6 +181,75 @@ def places(repere):
     return r
 
 
+# --- T599 : maisons, lanternes (docs/details-vignon.md, « T599 »)
+# Par côté de rue, (fin de la maison le long de l'axe, façade vue sur les photos de juin 2025, étages au-dessus du rez-de-chaussée d'après les volumes bâtis de la Ville).
+# Façades : b pierre blonde à balcons filants, p enduit peint en blanc à persiennes, g pierre grise à refends.
+MAISONS = {
+    'VO': ((33, 'g', 6), (45, 'p', 6), (59, 'p', 5), (73, 'p', 6), (86, 'p', 6), (102, 'b', 6), (115, 'g', 7), (129, 'p', 6), (143, 'p', 5), (156, 'b', 6), (169, 'p', 6), (179, 'p', 6), (190, 'p', 6), (999, 'p', 6)),
+    'VE': ((15, 'b', 5), (27, 'p', 5), (38, 'b', 6), (52, 'g', 5), (73, 'p', 5), (88, 'p', 5), (101, 'b', 5), (119, 'b', 5), (136, 'g', 5), (151, 'p', 5), (161, 'p', 5), (172, 'b', 5), (182, 'p', 6), (195, 'p', 6), (205, 'g', 5), (217, 'g', 6), (999, 'b', 5)),
+    'GE': ((19, 'b', 6), (32, 'b', 4), (43, 'g', 5), (59, 'p', 6), (70, 'p', 6), (86, 'p', 5), (104, 'b', 5), (120, 'b', 5), (134, 'p', 5), (149, 'p', 5), (162, 'p', 5), (176, 'g', 5), (189, 'b', 5), (199, 'b', 5), (213, 'g', 6), (232, 'b', 6), (253, 'b', 5), (266, 'p', 7), (282, 'p', 5), (999, 'b', 5)),
+    'GO': ((28, 'p', 5), (43, 'p', 5), (55, 'b', 5), (70, 'g', 5), (78, 'p', 6), (91, 'p', 5), (105, 'b', 5), (119, 'b', 5), (132, 'p', 6), (143, 'g', 4), (154, 'g', 4), (168, 'p', 5), (182, 'p', 5), (197, 'b', 6), (209, 'p', 5), (222, 'p', 5), (235, 'p', 5), (248, 'b', 5), (260, 'b', 5), (271, 'g', 6), (288, 'g', 6), (999, 'g', 5)),
+    'SN': ((36, 'b', 5), (48, 'p', 5), (999, 'b', 5)), 'SS': ((15, 'b', 6), (999, 'g', 6)),
+    'MN': ((25, 'b', 6), (35, 'p', 5), (999, 'b', 5)), 'MS': ((16, 'b', 6), (35, 'p', 6), (999, 'b', 7))}
+DESSIN = {'b': ('h', 0), 'p': ('l', 1), 'g': ('r', 2)}
+PEINT = (238, 235, 228)                                                            # l'enduit peint des maisons de 1830 : le deuxième ton de l'atlas, pour ce lieu
+PLEIN = 6.0                                                                        # entre deux commerces de la liste, à partir de cette longueur : un rez-de-chaussée de pierre à croisées et sa porte
+# Lanternes en console de l'éclairage public (Ville de Paris, ODbL), repère de la place ; les candélabres de la placette et de la place sont aux lieux voisins.
+CONSOLES = ((135.9, 672.7), (131.2, 692.5), (123.4, 728.2), (114.7, 770.2), (105.4, 814.0), (96.6, 854.3), (87.8, 895.5), (80.5, 929.6), (72.4, 967.0), (125.6, 673.0), (118.1, 708.8), (109.3, 748.2), (102.1, 782.8), (99.3, 796.9), (91.2, 831.4), (83.3, 870.5), (75.1, 909.5), (66.5, 948.7), (18.6, 948.1), (59.7, 962.8), (64.5, 662.3), (97.1, 662.8), (122.3, 662.9), (69.0, 672.2), (108.6, 672.8), (81.5, 688.7), (71.0, 724.9), (59.8, 763.3), (47.5, 804.9), (37.4, 840.1), (65.0, 702.7), (53.9, 740.7), (42.0, 781.8), (29.3, 825.2), (21.0, 854.0))
+# Angles d'immeuble hors des fronts du relevé, qu'on voit pourtant de l'aire : (de, à, corniche, dessin), le dehors à droite du sens, repère de la place.
+# L'angle arrondi de l'îlot au sud de la rue de Sèze, sur le débouché vers la place de la Madeleine, n'avait pas de front : le noyau de l'immeuble s'y voyait
+# nu, une dalle beige unie de 20 m de haut depuis (70 ; 668) en regardant vers l'est. Deux pans d'une travée percée, à la corniche du front voisin.
+FLANCS = (((96.1, 662.9), (92.6, 662.6), 19.9, 2), ((92.6, 662.6), (90.3, 659.6), 19.9, 2))
+Z_LANTERNE, FER, LAMPE = 7.2, (58, 60, 64), (250, 240, 214)
+
+
+def le_long(nom, x, y):
+    """(s, écart) d'un point de la place le long de l'axe de la rue `nom` ; l'écart est positif à gauche du sens de `s`."""
+    axe = RUES[nom][0]; r = None; s0 = 0.0
+    for (x0, y0), (x1, y1) in zip(axe, axe[1:]):
+        l = math.dist((x0, y0), (x1, y1)); dx, dy = (x1 - x0) / l, (y1 - y0) / l; s = (x - x0) * dx + (y - y0) * dy; e = max(0.0, -s, s - l)
+        if r is None or e < r[0]: r = (e, s0 + s, (y - y0) * dx - (x - x0) * dy)
+        s0 += l
+    return r[1:]
+
+
+def rue_de(x, y):
+    """Rue et côté ('VO', 'GE', …) d'un point de la place posé sur un nu de façade, None à plus de 3 m de tous."""
+    r = (3.0, None)
+    for nom, (axe, lg, ld) in RUES.items():
+        s, d = le_long(nom, x, y); e = abs(abs(d) - (lg if d > 0 else ld)) + max(0.0, -s, s - sum(math.dist(a, b) for a, b in zip(axe, axe[1:])))
+        if e < r[0]: r = (e, nom + ('OE' if nom in 'VG' else 'NS')[d <= 0])
+    return r[1]
+
+
+def maisons_de(cote, sa, sb, L, avant, vitrines):
+    """Les maisons d'un front de `L` mètres qui va de `sa` à `sb` le long de sa rue : [(début, fin, corniche, étages, genre, dessin)] pour `Maisons.front`.
+    Largeurs et étages de `MAISONS`, jamais sous la corniche du relevé (`avant` : le noyau de l'immeuble dépasserait) ; un vide d'au moins `PLEIN` entre
+    deux commerces (`vitrines`) devient une maison de genre 'c' : pierre, croisées, une porte."""
+    u = lambda s: (s - sa) / (sb - sa) * L; r = []; s0 = -999.0
+    for fin, code, etages in MAISONS[cote]:
+        a, b = sorted((u(max(s0, min(sa, sb))), u(min(fin, max(sa, sb))))) if fin > min(sa, sb) and s0 < max(sa, sb) else (0.0, 0.0); s0 = fin
+        if b - a > 0.05: r.append([max(0.0, a), min(L, b), code, etages])
+    r.sort()
+    while len(r) > 1 and r[0][1] - r[0][0] < 3.0: r[1][0] = r[0][0]; del r[0]
+    while len(r) > 1 and r[-1][1] - r[-1][0] < 3.0: r[-2][1] = r[-1][1]; del r[-1]
+    r[0][0], r[-1][1] = 0.0, L; m = []
+    for a, b, code, etages in r:
+        h = max([FC.haut_maison(etages + 1)] + [q[2] for q in avant if q[0] <= (a + b) / 2 < q[1]]); genre, d = DESSIN[code]; pris = sorted((max(a, v[0]), min(b, v[1])) for v in vitrines if v[0] < b - 0.3 and v[1] > a + 0.3); c = [a]
+        for g0, g1 in zip([a] + [q[1] for q in pris], [q[0] for q in pris] + [b]):
+            if g1 - g0 >= PLEIN: c += [g0 + 0.25 * (g0 > a), g1 - 0.25 * (g1 < b)]
+        c = sorted(set(c + [b]))
+        for p0, p1 in zip(c, c[1:]):
+            if p1 - p0 > 0.05: m.append((p0, p1, h, max(1, round((h - FC.A.RDC) / FC.A.ETAGE)), genre if any(q[0] < p1 - 0.3 and q[1] > p0 + 0.3 for q in pris) else 'c', d))
+    return m
+
+
+def lanterne(F, s):
+    """Luminaire de façade des quatre rues (photos de 2025) : platine au mur, bras droit de 1,5 m, vasque plate éclairée par-dessous. La rue n'a pas de mâts."""
+    z = Z_LANTERNE; F.bloc(s - 0.09, s + 0.09, 0.0, 0.06, z - 0.35, z + 0.25, FER, 'fgd'); F.bloc(s - 0.03, s + 0.03, 0.06, 1.5, z, z + 0.06, FER, 'gdb')
+    F.bloc(s - 0.27, s + 0.27, 1.3, 1.84, z - 0.12, z - 0.02, FER, 'fgdh'); F.plat(s - 0.24, s + 0.24, 1.33, 1.81, z - 0.125, LAMPE, False, 2.6, lampe=True)
+
+
 class Boutiques(BL.Boutiques):
     """Les commerces du lieu : un seul maillage texturé pour l'ombre et le soleil (`boutiques_boulevard`), coupé en deux blocs à portée."""
     coupe = None
@@ -220,10 +291,30 @@ def construire(nom, fiche):
     import croisee as CR
 
     class Lieu(CR.Croisee):
+        def __init__(self, *a):
+            super().__init__(*a); FA = self.FA; nue = FA.rangee; J = self.rl.jeu; self.posees = set(); self.flancs = list(FLANCS)
+
+            def rangee(x0, y0, x1, y1, nx, ny, genre, relief, graine, coupes=(0, 0), maisons=None, toit=FC.TOIT):
+                """T599 : les maisons de `MAISONS` à la place de celles du relevé sur les fronts des quatre rues, les lanternes de la Ville sur tous."""
+                while self.flancs:
+                    (xa, ya), (xb, yb), h, d = self.flancs.pop(); u, v = self.rl.lieu(xa, ya), self.rl.lieu(xb, yb); l = math.dist(u, v); n = ((v[1] - u[1]) / l, (u[0] - v[0]) / l)
+                    # même sens de parcours que les fronts du relevé, sinon la face tourne le dos à la rue
+                    if (x1 - x0) * ny - (y1 - y0) * nx > 0: u, v = v, u
+                    garde = FA.vitrines, FA.vides, getattr(FA, 'mur_nu', None); FA.vitrines = []; FA.front(*u, *v, *n, [(0.0, l, h, max(1, round((h - FC.A.RDC) / FC.A.ETAGE)), 'c', d)], FC.TOIT, 7, (0, 0), True); FA.vitrines, FA.vides, FA.mur_nu = garde
+                L = math.dist((x0, y0), (x1, y1)); a, b = J(x0, y0), J(x1, y1); cote = rue_de((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); F = None
+                for k, (x, y) in enumerate(CONSOLES):
+                    s = ((x - a[0]) * (b[0] - a[0]) + (y - a[1]) * (b[1] - a[1])) / L
+                    if k in self.posees or not 0.6 < s < L - 0.6 or abs((x - a[0]) * (b[1] - a[1]) - (y - a[1]) * (b[0] - a[0])) / L > 2.5: continue
+                    F = F or BL.Devanture(self.BO.E[1 if nx * VERS_SOLEIL[0] + ny * VERS_SOLEIL[1] > 0.3 else -1], (x0, y0), (x1, y1), self.BO); lanterne(F, s); self.posees.add(k)
+                if genre != 'N' or relief != 2 or not cote or not maisons or L < 7 and not FA.coin:
+                    return nue(x0, y0, x1, y1, nx, ny, genre, relief, graine, coupes, maisons, toit)
+                return FA.front(x0, y0, x1, y1, nx, ny, maisons_de(cote, le_long(cote[0], *a)[0], le_long(cote[0], *b)[0], L, maisons, FA.vitrines), toit, graine, coupes, True)
+            FA.rangee = rangee
+
         def rendre(self):
-            garde, BR.BL = BR.BL, sys.modules[__name__]
+            garde, BR.BL = BR.BL, sys.modules[__name__]; ton, FR.TONS[1] = FR.TONS[1], PEINT
             try: return super().rendre()
-            finally: BR.BL = garde
+            finally: BR.BL = garde; FR.TONS[1] = ton; print('lanternes posées : %d sur %d' % (len(self.posees), len(CONSOLES)))
 
         def _matieres(self, mailles, textures, mats, copies):
             # volumes et relief des devantures dans les blocs du mobilier : quatre appels de moins
