@@ -190,7 +190,7 @@ class Galerie:
         if 'B' in dits: plus['H'] = PORTES['H'](), 1, 1, None; plus['ens-brighthelm'] = np.asarray(ER.peindre('brighthelm', 26, round(2.7 * 58))), 1, 1, None
         for k, l, h in (('metro', 1.67, 0.48), ('bus', 0.64, 0.35)): plus['ens-' + k] = np.asarray(ER.peindre(k, round(h * 60), round(l * 60))), 1, 1, None
         for q in {q[1] for L in self.rangs.values() for q in L if len(q) > 1}: plus['bache-' + q] = bache(q), 1, 1, None
-        self.BO = BO.Boutiques(V, O, [(-1, 0.0, X1 - X0, k) for k in sorted(dits) if k in C], plus)
+        self.BO = BO.Boutiques(V, O, [(-1, 0.0, X1 - X0, k) for k in sorted(dits) if k in C], plus=plus)
 
     def devant(self, F):
         """Le front des boutiques, au fond de la galerie de `F`."""

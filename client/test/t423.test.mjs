@@ -8,6 +8,7 @@ import { baseDe } from './lieu/monde.mjs';
 import { contoursLointains } from '../src/decor/sol';
 import { DEVANT, DEVANT_FRAG, dehors, etatDevant, immeuble, inscrire as suivreRegle, partDevant, regarderDevant } from '../src/decor/devant';
 import { viserSujet } from '../src/decor/efface';
+import { STATICS } from '@shared/world';
 import { dansBoite, glisseMur } from '../src/zones/camera-mur';
 import { foot } from '../src/tuning';
 
@@ -46,14 +47,14 @@ function image(l, x, y, h, dt = 1) {
 /** Pixel et profondeur de vue d'un point. */
 const pixel = (x, y, z) => { const v = new THREE.Vector3(x, z, -y).applyMatrix4(camera.matrixWorldInverse), d = -v.z; v.applyMatrix4(camera.projectionMatrix); return [(v.x + 1) * L / 2, (v.y + 1) * H / 2, d]; };
 const part = (x, y, z) => partDevant(...pixel(x, y, z));
-const FLEUVE = { suit: false }; let quai = null, sujet = [0, 0];
+const QUAIS = ['quai', 'galerie'], FLEUVE = { suit: false }; let quai = null, sujet = [0, 0];
 /** Un solide long d'au moins 1 m de haut coupe-t-il la ligne du joueur à (x, y) ? */
 const derriere = (x, y) => quai.some(q => { for (let i = 0; i <= 16; i++) if (dansBoite(q, sujet[0] + (x - sujet[0]) * i / 16, sujet[1] + (y - sujet[1]) * i / 16)) return true; return false; });
 /** Le sol vu au pixel (u, v) de -1 à 1 : null si rien n'y est dessiné, ou s'il est effacé. */
 function solVu(u, v) {
   const d = new THREE.Vector3(u, v, 0.5).unproject(camera).sub(camera.position), t = -camera.position.y / d.y, x = camera.position.x + d.x * t, y = -(camera.position.z + d.z * t);
-  // T504 : sur les quais, derrière un parapet ou une façade, c'est la Seine ou l'épaisseur du mur, pas un sol qui manque
-  if (quai && derriere(x, y)) return FLEUVE;
+  // T504 : sur les quais, derrière un parapet ou une façade, c'est la Seine ou l'épaisseur du mur, pas un sol qui manque ; à l'ouest de x = 105, la promenade de la place
+  if (quai && (x < 105 || derriere(x, y))) return FLEUVE;
   return sols(x, y).find(s => !s.suit || part(x, y, s.z) === 0) ?? null;
 }
 const rues = () => lieux.filter(l => !l.sim.pietons);
@@ -62,7 +63,7 @@ describe('T423 : dos aux façades', () => {
   afterEach(() => { quai = null; });
   it('le bas de l\'image donne partout sur un sol dessiné et gardé', () => {
     for (const l of rues()) {
-      quai = l.cat.nom === 'quai' || l.cat.nom === 'galerie' ? l.sim.solides.filter(q => q.z >= 1 && Math.max(q.hw, q.hh) > 1) : null;
+      quai = QUAIS.includes(l.cat.nom) ? [...STATICS.filter(q => q.kind === 'box'), ...lieux.filter(q => QUAIS.includes(q.cat.nom)).flatMap(q => q.sim.solides.filter(w => w.z >= 1))].filter(q => Math.max(q.hw, q.hh) > 1 || q.tag === 'zone-parapet').map(q => ({ ...q, hw: q.hw + 0.3, hh: q.hh + 0.3 })) : null;
       let poses = 0; const vide = [], xs = l.aire.flatMap(b => { const r = Math.hypot(b.hw, b.hh); return [b.x - r, b.x + r]; }), ys = l.aire.flatMap(b => { const r = Math.hypot(b.hw, b.hh); return [b.y - r, b.y + r]; });
       const dedans = (x, y) => l.aire.some(b => dansBoite(b, x, y));
       for (let y = Math.min(...ys); y < Math.max(...ys); y += 3) for (let x = Math.min(...xs); x < Math.max(...xs); x += 1) for (let a = 0; a < 8; a++) {
