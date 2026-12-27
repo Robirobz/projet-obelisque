@@ -2,7 +2,7 @@
   "//": "Brouillon de lieu.py --nouveau : `aire`, `voile`, `coiffes`, `ecran` sont réécrits à chaque construction, sauf ceux que nomme `style.main`.",
   "rang": 22,
   "paquet": {
-    "version": 6,
+    "version": 7,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -753,6 +753,61 @@
           192.2
         ],
         "haut": 25.9
+      },
+      "voisin": {
+        "nom": "etoile",
+        "sol": [
+          300,
+          0
+        ],
+        "barriere": [
+          -30,
+          30,
+          0.45
+        ],
+        "large": 30,
+        "vue": {
+          "x": [
+            -1480,
+            -1600,
+            -1700,
+            -1790,
+            -1840,
+            -1886
+          ],
+          "y": [
+            -28,
+            -3,
+            22
+          ],
+          "caps": [
+            -14,
+            0,
+            14
+          ],
+          "pixels": 10,
+          "pres": 20,
+          "plafond": 3000,
+          "sans": [
+            "etoile-peinture"
+          ],
+          "fondre": [
+            [
+              "mur-ombre",
+              "mur-dos"
+            ],
+            [
+              "arc",
+              "arc-dos"
+            ]
+          ],
+          "modeles": [
+            [
+              "platane-loin",
+              "platanes"
+            ]
+          ]
+        }
       }
     }
   },
@@ -896,7 +951,9 @@
         ]
       ]
     },
-    "remplace": [],
+    "remplace": [
+      "arc-loin"
+    ],
     "voile": [
       {
         "recul": 120,
@@ -941,5 +998,5 @@
     "parent": "elysees",
     "sansPlace": 0
   },
-  "horsJeu": "brouillon (T614) : en attente de la vue de chaque lieu dans l'autre (`voisin`, `repli`) et des passes de détail"
+  "horsJeu": "brouillon (T614) : raccordé à `etoile` (T681) ; reste la vue de chaque lieu dans l'autre du côté d'`elysees`, lui-même hors jeu, et les passes de détail"
 }

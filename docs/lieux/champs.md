@@ -99,3 +99,11 @@ Demandé : 3 500 triangles, 8 appels, 90 000 octets et 60 000 téléchargés de 
 - **Écarté** : les six appels des bordures et de la peinture (trois pages lues par la position repliée : les fondre demande du code dans la page) ; `palais-fin` versé dans `pierre1` (le Petit Palais changerait passé 230 m) ; réverbères en copies (1 900 triangles de moins, deux appels de plus).
 - **Leviers restants, non faits** : un troisième lot de bancs (triangles tenus, un appel de plus) ; `platane-moyen` ôté (un appel, quelques centaines de triangles de plus) ; `lampe-loin` ôté (un appel, jusqu'à 1 032 triangles de plus) ; `mobilier` en un seul bloc (un appel, 10 000 triangles toujours dessinés) ; `caches.py` non refait (le bâti n'a pas changé).
 - **Non vérifié** : iPhone, temps d'image, aucune suite de rendu ; la sortie des bancs à 100 m image par image ; l'égalité des couleurs des copies et des bancs cuits (même formule, non comparée en jeu).
+
+## T680, la porte vers le Rond-Point (27 déc.), paquet v8
+
+- **Bord ouest ouvert dans la gorge** (y -14 à 8) : plus de bacs ni de haie en travers de l'avenue ; barrière `porte-rondpoint` à x -600,45 ; hors de la gorge, haie basse (1,25 m). Sol coupé à x -600.
+- **`loin-rondpoint-*`** (4 appels, 1 874 triangles, `Champs.vers_rondpoint`) : le Rond-Point tant que son paquet n'est pas là, tiré de ce paquet par `vue_lointaine.poser` ; `rondpoint` les nomme dans son `remplace`. `remplace` d'ici : aussi `rondpoint-loin`, `-massifs`, `-chaussee`.
+- **Payé par** `platane-moyen` et `lampe-loin` ôtés, et `champs-feuillage2` fondu dans `-feuillage3`. **Mesures v8** : 2 076 492 octets (reste 20 660), 1 550 542 téléchargés, 59 949 triangles au pire, 40 appels : plus aucune marge.
+- **Limites** : façades dos au soleil de la vue lointaine plus froides que les vraies (il faudrait un cinquième appel) ; sol lointain à 3,1 m par texel, sans peinture ; trottoirs fermés hors de la gorge. Détail : `PROGRESS.md`, « T680 — La porte ».
+

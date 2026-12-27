@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 4,
+  "version": 5,
   "constructeur": "rondpoint",
   "releve": {
    "bbox": [
@@ -256,5 +256,5 @@
    ]
   }
  },
- "sha256": "ec89a1097d6b1264cd85c6f854213d8615d31b5fd66a569fda21f316f4370b3f"
+ "sha256": "a99e3b866d9cee29b869dba86e2a1107b03126ca4b2bd9023ef2466b54137cb0"
 }

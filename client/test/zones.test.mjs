@@ -248,6 +248,8 @@ describe('catalogue lu par le serveur', () => {
     admettre(40, 300, o); expect(o).toEqual({ x: 40, y: 172 });
     admettre(0, 1500, o); expect(o).toEqual({ x: 0, y: 172 });
     admettre(-300, -20, o); expect(o).toEqual({ x: -300, y: -20 }); // T490 : les Champs-Élysées, jusqu'à x -606
-    admettre(-700, -20, o); expect(o).toEqual({ x: -106.5, y: -20 });
+    // T680 : le Rond-Point est dans le jeu, on y est admis ; passé son bout ouest (x -990), plus aucune zone
+    admettre(-700, -20, o); expect(o).toEqual({ x: -700, y: -20 });
+    admettre(-1100, -20, o); expect(o).toEqual({ x: -106.5, y: -20 });
   });
 });

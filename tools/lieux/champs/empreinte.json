@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 7,
+  "version": 8,
   "constructeur": "champs",
   "releve": {
    "bbox": [
@@ -44,6 +44,10 @@
     [
      "champs-feuillage1",
      "champs-feuillage2"
+    ],
+    [
+     "champs-feuillage2",
+     "champs-feuillage3"
     ],
     [
      "champs-mobilier2",
@@ -112,5 +116,5 @@
    ]
   }
  },
- "sha256": "af9ae938b65ec4722b2953fbcdb577dde53719c32416269f77af709ce27eea1e"
+ "sha256": "437323e4c8f9ffc5095a7abef6299508c842c9c576c18049b9c5e7e852a6d980"
 }
