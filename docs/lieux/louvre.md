@@ -36,6 +36,7 @@ Lecture retenue : les vraies œuvres (pyramide, arc, chevaux, cavalier, statues)
 | T502 | **Étapes 1 et 2 à relire** (`review`). `rivoli` (de la place à la rue d'Alger) et `rohan` (jusqu'aux guichets), en jeu depuis T504 : volumes, commerces, palais, rue : « État de la rue de Rivoli ». Reste B876 |
 | T503 | **Étape 2 à relire.** `quai` (de la place à mi-terrasse du Bord de l'Eau) et `galerie` (jusqu'aux guichets du Carrousel), en jeu depuis T504 : volumes, lumière, sol et façades : « État des quais » |
 | T504 | **À relire.** Raccords de la boucle, mesures, **livraison 2** : « Livraison 2 » |
+| T506 | **À relire.** Passe de correction de la relecture 2 : « Correction de la relecture 2 » |
 
 T494 : fait (`t494.test.mjs`). Le serveur en ligne est à redéployer pour ouvrir les lieux du Louvre ; ils sont au niveau 8 (`ZONES_PROTO`), `champs` au 7, `augustin` au 6.
 
@@ -53,13 +54,27 @@ T494 : fait (`t494.test.mjs`). Le serveur en ligne est à redéployer pour ouvri
 
 ## Livraison 2, la boucle (T504)
 
-Place → `rivoli` v3 → `rohan` v3 → `louvre` v5 → `galerie` v3 → `quai` v3 → place, dans les deux sens, et du jardin à la rue par la cour. Portes de la place au rang 3 et 4 de `GATES`, liens `louvre`-`rohan` et `louvre`-`galerie` au bout des guichets. Niveau serveur 8, inchangé.
+Place → `rivoli` v4 → `rohan` v4 → `louvre` v5 → `galerie` v4 → `quai` v4 → place, dans les deux sens, et du jardin à la rue par la cour. Portes de la place au rang 3 et 4 de `GATES`, liens `louvre`-`rohan` et `louvre`-`galerie` au bout des guichets. Niveau serveur 8, inchangé.
 
 - **Vue porte fermée** : `loin-rohan` et `loin-galerie` (paquet `louvre`), `loin-louvre` (paquets `rohan` et `galerie`), découpés dans le paquet voisin par ce que l'on voit à travers les arches : `VL.par_les_guichets`, `VL.Baies` (`vue_lointaine.py`). Reconstruire les voisins d'abord, `louvre` ensuite.
 - **Place faite dans `louvre`** : une seule copie lointaine de toutes les statues (`statues-loin`, au cinquième, tirée à l'échelle 5). Il n'y reste rien : 40 appels, 59 828 triangles, 24,0 Mio.
 - **Voitures** : Rivoli, les quais et les guichets du Carrousel se roulent ; pas ceux de Rohan (arches de 3,2 à 3,9 m), un potelet devant chacune le montre. Les tranches de l'aire des quais se recouvrent de 2,2 m : à moins de 2 m, une voiture s'arrête entre deux, un piéton non.
 - **Attente** : dans la cour, le Carrousel ouvert occupe la seconde place et reste en vue ; `galerie` ne charge qu'à l'entrée des guichets du sud. Sa barrière tient alors 1,2 à 1,4 s (essai, paquet reçu en 0,3 s). Lever cela demande un troisième lieu en mémoire (B882).
 - Essai : `client/test/t504-boucle.test.mjs`.
+
+### Correction de la relecture 2 (T506)
+
+Paquets v4 : `quai` 843 764 octets, 17 500 triangles environ, 29 appels ; `galerie` 1 432 676, 46 000, 35 ; `rivoli` 1 053 064, 33 appels ; `rohan` 1 315 292, 57 875 triangles sur 60 000, 37 appels sur 40. Chiffres exacts : `node test/lieu.mjs <nom>`.
+
+- **Image du voisin** (`loin-*`) : les arbres qu'on voit de la porte sont un lot à part (`loin-<voisin>-arbres`), cité par `remplace` et `repli` ; mêlés à `arbres-fond`, ils restaient dessinés par-dessus les vrais. Les rues de traverse y sont bouchées d'une façade à 1,5 m du front (`traverses`) : vues en enfilade elles montraient le ciel. Le jardin y a sa haie et sa lisière.
+- **Bouts est** : chaussée, trottoirs et fronts à plat jusqu'à y local 800 (`suite`, `rivoli.py`) et jusqu'à x = 1 420 (`quais.py`). **Un sol de paquet va jusqu'au fond visible, pas jusqu'à la barrière.**
+- **Feuillage découpé** : derrière une `haie` ou une `lisiere`, un plan vert sombre (`fond_vert`) ; sans lui, le ciel y fait des points blancs.
+- **Raccord de la place** (x = 105) : les dalles partent du blanc de la place et rejoignent leur ton en 16 m, une bande de granit et une pile de pierre séparent les deux appareils.
+- **Hôtel Saint-Florentin**, refait d'après deux photos de Panoramax (Ville de Paris, Licence Ouverte 2.0 ; vues seulement) : neuf travées, fenêtres basses grillées, garde-corps de fer, étage à balustres, avant-corps entre deux chaînes avec grand balcon sur consoles et frontons, balustrade, souches. Sur la rue de Mondovi, à plat : la caméra y passe dans l'immeuble, et des tableaux en relief restaient en l'air.
+- Péniches : bande claire à hublots, timonerie vitrée, mât, pavillon, taud. Depuis le trottoir, le parapet cache celles du quai nord ; on voit celles d'en face, à 150 m.
+- Le vrai nom d'un commerce n'est plus écrit par `notables.py` : métier et adresse seulement (`commerce`).
+- `louvre` (plein) garde ses images des voisins, découpées dans leurs v3.
+- Essais : `t506-devant`, `t506-chaine`, `t506-lieux-louvre`, `t506-lieux`.
 
 ## État de `louvre` (T497, étape 2 : façades, sculptures, guichets, hall, vie)
 
@@ -84,7 +99,7 @@ Construit par `tools/lieux/commun/louvre.py` (plan, sol, aires, pose, statues, v
 - La rue du lointain est sortie de `lointain-ville` dans `rivoli-loin` (`lointain.ts`), au même plan et à la même corniche que les deux lieux, qui la remplacent.
 - Au raccord (T501, T504) : porte de `rivoli` au rang 3 de `GATES` ; `louvre` doit remplacer `zone-rohan-loin-louvre` et dessiner `porte-rohan` et `loin-rohan` au bout de ses guichets de Rohan ; exception `raccord` de `rohan` (dômes du Louvre lointain) ; `sansPlace` 0 à régler.
 - Supposés : hauteurs des façades, dessins des vitrines, nom de quelques boutiques illisibles. Simplifiés : l'escalier du métro est peint (pas de creux), rues de traverse fermées à 6 m, suite de la rue à plat au-delà de 20 m de la porte.
-- **Reste (B876)** : hôtel Saint-Florentin au relevé (soubassement grillé, balustrade sur consoles), colonne Vendôme au bout de Castiglione et façade de Saint-Roch (dessinées puis retirées : l'îlot du lointain ferme les deux rues vers 100 m et les cachait), nuit des vitrines à regarder. Pas de kiosque : aucun vu sur les photos. Pas d'abri de bus au nord : le trottoir n'a qu'un mètre.
+- **Reste (B876)** : colonne Vendôme au bout de Castiglione et façade de Saint-Roch (dessinées puis retirées : l'îlot du lointain ferme les deux rues vers 100 m et les cachait), nuit des vitrines à regarder. Pas de kiosque : aucun vu sur les photos. Pas d'abri de bus au nord : le trottoir n'a qu'un mètre.
 
 ## État des quais (T503, étape 2, à relire)
 

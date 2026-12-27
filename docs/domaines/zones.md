@@ -4,7 +4,7 @@ To ADD a place: the orchestrator follows the skill `.claude/skills/ajouter-un-li
 
 ## What a zone is
 
-More ground in the square's own frame (origin = obelisk), behind one exit of the square: an entry in `ZONES` (its fiche `tools/lieux/<nom>/fiche.json` generates `shared/lieux/`, gathered by `shared/zones.ts`, for page and server) and a pack `client/public/zones/<nom>-v<n>.txt` fetched on approach. `horsJeu`: not in the game. Open: rue Royale, Madeleine, Champs-Élysées (cars), rue Tronchet, boulevard Haussmann (two), rue du Havre, place Saint-Augustin (chained), the Tuileries, the Louvre's garden and courts (on foot, chained). Owner: start-up unchanged, small slices, no black screen, exits closed until ready, a budget per zone, never a cost in fluidity.
+More ground in the square's own frame (origin = obelisk), behind one exit of the square: an entry in `ZONES` (its fiche `tools/lieux/<nom>/fiche.json` generates `shared/lieux/`, gathered by `shared/zones.ts`, for page and server) and a pack `client/public/zones/<nom>-v<n>.txt` fetched on approach. `horsJeu`: not in the game. Open: rue Royale, Madeleine, Champs-Élysées (cars), rue Tronchet, boulevard Haussmann (two), rue du Havre, place Saint-Augustin (chained), the Tuileries, the Louvre (on foot, chained), Rivoli, Rohan, quai, galerie (cars). Owner: start-up unchanged, no black screen, exits closed until ready, a budget per zone, never a cost in fluidity.
 
 ## Engine rules
 

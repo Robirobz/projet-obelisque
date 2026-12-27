@@ -7423,3 +7423,19 @@ Paquet `tuileries` v21 ; décision, sources, mesures et limites : `docs/lieux/tu
 - **Raccord du tronc et de la maîtresse branche.** Deux tubes bout à bout laissaient une marche ; le dernier anneau du tronc rentre maintenant dans la branche.
 - **Le compte des statues ne bouge pas** : la place de l'œuvre garde son rang dans la distribution des figures, donc les autres statues sont les mêmes.
 - **Essayé, retiré** : fougères en couronne autour de la souche (432 triangles, l'air de plantes en pot).
+
+## T506 : le Louvre, passe de correction de la relecture 2 (27 déc., builder-visual)
+
+Base f5c92acf. Règles : `decor.md` (T506, deux entrées), `moteur.md` (« No ping-pong »), `louvre.md` (« Correction de la relecture 2 »). Mesuré par les essais nommés, dans node.
+
+- **1, 2. Mur qui disparaît.** Cause : `envahit` compte les rayons arrêtés par le mur qu'on longe (≥ 40 % et une colonne de bord), puis tout le premier plan s'ouvre. Règle `longe`. Le témoin de `t506-devant` rejoue l'ancienne règle sur les mêmes poses, le long de chaque long mur des quatre lieux. Restent moins de 1 % des poses : un angle de façade et un socle à la fois devant l'objectif. Les poses de la relecture à y > -157 (x = 500) et y < 168,7 à 169,6 sont hors de l'aire : le joueur ne peut pas y aller.
+- **3. Marsan.** `rue_arcades.py` ne remplissait la demi-niche que pour la première travée. Rayons tous les 50 cm, sept hauteurs, de x = 826,5 à 1 050 : plus un trou.
+- **5. Fentes blanches.** Deux causes : une bande jamais dessinée entre l'arcade et l'étage des fronts à plat, et les traverses de l'image du voisin, ouvertes sur le ciel.
+- **6. Porte des Lions.** Le retour est d'équerre avec la porte, l'aile est de biais : 17 cm de ciel. Rallonger le retour n'y faisait rien (essayé) ; un pan derrière le joint le ferme. Les linteaux des fenêtres avaient aussi leur dessous vide.
+- **7. Blocs noirs.** Deux causes, trouvées en éteignant les maillages un à un sur le pixel : les images d'arbres du voisin restaient par-dessus les vrais arbres ; et le départ de tronc peint dans l'image restait quand le vrai tronc s'efface devant le joueur (`MOIGNON`).
+- **8. Chargements.** Rien au repos ni en marchant : il faut courir (7 à 11 m/s), parce qu'au-dessus de 6 m/s la porte voulue dépend du cap, et un téléchargement d'au moins 1,5 s. Huit allers-retours : 96, 16, 16 et 17 chargements avant, 2 ou 3 après. Une marge de distance seule ne suffisait pas : c'est la zone qui vient de céder qui ne doit pas revenir tout de suite.
+- **10. Piliers.** Une boîte par pilier sautait de l'un à l'autre en marchant : c'est la rangée qui s'ouvre. À 120 images par seconde, la part effacée d'un pilier ne change jamais de plus d'un pas de fondu.
+- **13. Hôtel.** L'interface de Wikimedia Commons a refusé la première demande (trop d'appels) : abandonnée. Panoramax a répondu : cinq photos regardées, aucune gardée. Des tableaux de fenêtre en relief sur la rue de Mondovi restaient en l'air quand la caméra passe dans l'immeuble : ce côté est à plat.
+- **14. Anneau des troncs.** Ce n'était pas l'écorce mais une fente entre deux tubes de pente différente.
+- **Trouvé en route** : `rivoli` ne se construisait plus depuis T566 (l'enseigne `ladorinette`, partagée avec la rue Royale, a changé de fichier) ; `galerie_rivoli.py` importe maintenant `enseignes_luxe.py`.
+- **Non lancé** : aucune suite de rendu, aucun temps d'image, aucune nuit, aucun iPhone.
