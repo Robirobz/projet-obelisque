@@ -7568,3 +7568,12 @@ Paquet `clichy-v3`. Détail : `docs/lieux/clichy.md` (T621), `docs/details-clich
 - Façades : deux voisines jamais pareilles (`habiller`), immeubles imposés (`immeubles`), 33 commerces posés (place et rue au-dessus de 185 m), entourages du métro, entrée du cinéma.
 - Mesuré (`node test/lieu.mjs clichy`) : 1 322 340 octets, 41 272 triangles au pire, 28 appels, 17,8 Mio de textures. Le budget de triangles du sujet (38 000) est dépassé de 3 272.
 - Non fait : pan nu de la rue de Saint-Pétersbourg ; 30 commerces du bas de la rue ; immeuble de brique non situé ; trame du cinéma. Aucune suite de rendu.
+
+## T624 : place de Clichy, allègement, trottoir, métro (27 déc. 2026)
+Paquet `clichy-v4`. Détail : `docs/lieux/clichy.md` (T624), `docs/lieux/controle.md` (maillages à portée).
+- Mobilier et relief des devantures en six blocs à `portee` (90 m dans la rue, 200 m sur la place), devantures peintes du bas de la rue à part, volumes en un maillage. Les lots de copies ne conviennent pas à des blocs : boîte de 8 m autour de la pose.
+- `regles.mjs` compte un maillage à `portee` là où le moteur le dessine (tous les lieux ; les autres non remesurés).
+- Trottoir rendu devant la terrasse couverte, îlot sous l'entourage du métro de l'est (à sa place), baies sur les côtés aveugles des fronts bas, 8 commerces de plus (22 lignes restent).
+- Mesuré (`node test/lieu.mjs clichy`) : 39 642 triangles au pire, 30 appels, 1 384 368 octets (1 033 695 téléchargés), 18,1 Mio. Avec les 30 commerces du bas : 42 852. L'étape « sous 36 000 avant d'ajouter » n'a pas été mesurée à part.
+- Pan beige de la vue 4 : `clichy-volumes`, noyau sans façade de l'immeuble de fermeture de l'est (façades limitées à 45 m de l'aire) ; non corrigé.
+- Non fait : cinéma, brique, angle arrondi, recherche des noms, `t553-commerces`, arbres et vie. Aucune suite de rendu ; vitest entier non lancé.

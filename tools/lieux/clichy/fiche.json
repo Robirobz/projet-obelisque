@@ -3,7 +3,7 @@
   "rang": 25,
   "horsJeu": "raccord au lieu amsterdam (T616) à faire ; positions au-delà de 2 000 m : T611",
   "paquet": {
-    "version": 3,
+    "version": 4,
     "constructeur": "clichy",
     "releve": {
       "bbox": [
