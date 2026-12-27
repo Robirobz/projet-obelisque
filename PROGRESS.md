@@ -7571,3 +7571,7 @@ Paquet v2, constructeur `tools/lieux/commun/pepiniere.py`, commerces `boutiques_
 - Paquet v2 (`lieu.mjs`) : 1 656 432 octets, 1 236 771 téléchargés, 52 428 triangles au pire, 20 appels (21 au brouillon), textures 22,3 Mio (16,1 au brouillon) : le plafond de 20 Mio du carrefour n'est pas tenu, chiffres et proposition dans `docs/lieux/vignon.md`.
 - Vues du jeu (logiciel, 12 poses, avant → après) : 26 à 51 appels → 28 à 53 ; 47 000 à 82 000 triangles → 70 000 à 129 000.
 - Contrôle : `npm run check -- --lieu vignon` vert (tsc, docs, lieu, zones 235 essais). Non lancés : vitest entier, toute suite de rendu, temps d'image. Rien vu sur un vrai iPhone.
+
+## T598 : rue des Mathurins d'après photos (27 déc.)
+
+Paquet `mathurins` v3 (976 480 octets, 19 appels, 23 478 triangles, 18,1 Mio). Photos : index `api.panoramax.xyz/api/search` par tuiles (une seule requête est tronquée à 1 000), 181 images dans la rue ; les panoramas de 2018 se redressent face aux façades (azimut du nord de la rue : 6°), les prises de 2024 longent le trottoir nord et ne montrent bien que la rive sud. `boutiques_mathurins.py` devient le constructeur du lieu (`Mathurins(Brouillon)`) : `le_long` vide pour les bornes, potelets, terrasses, consoles, horloge et solides du portail posés dans `meubler_rue`, `garees` filtré. Les rez-de-chaussée sans commerce sont des entrées `mt-rdc` de `style.commerces`, dessinées par `Boutiques.rdc`. Pierre de la rive nord à l'ombre : toujours sombre, mesures et pistes écartées dans `docs/lieux/mathurins.md`.

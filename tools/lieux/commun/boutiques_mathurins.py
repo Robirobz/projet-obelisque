@@ -92,11 +92,6 @@ class Boutiques(BO.Boutiques):
         V.renvoi = tuple(v * RENVOI_RUE for v in FC.RENVOI)
         super().__init__(V, O, liste, passage, arcades, {**(plus or {}), 'f-affiches': PV.pieces()['f-affiches'], **{'ens-' + n: (np.asarray(ER.peindre(n, h)), 1, 1, None) for n, h in GRANDES.items()}})
 
-    def sur(self, x0, y0, x1, y1, nx, ny):
-        r = super().sur(x0, y0, x1, y1, nx, ny)
-        if os.environ.get('T598_MURS'): print('mur %.1f %.1f %.1f %.1f  n %.2f %.2f  %s' % (x0, y0, x1, y1, nx, ny, [q[2] for q in r]))
-        return r
-
     def poser(self, g, vides, pierre):
         super().poser(g, [q for q in vides if q[3] not in PROPRES], pierre); x0, y0, x1, y1, nx, ny = g
         F = BO.Devanture(self.E[1 if nx * BO.VERS_SOLEIL[0] + ny * BO.VERS_SOLEIL[1] > 0.3 else -1], (x0, y0), (x1, y1), self); t = (y1 - y0) / F.L; self.ouest = 1 if t > 0 else -1
