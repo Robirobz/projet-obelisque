@@ -199,11 +199,21 @@ class PorteLien(VS.Porte):
     def __init__(self, x, y, nx, ny): RepereLieu.__init__(self, x, y, math.degrees(math.atan2(ny, nx))); self.retour = RepereLieu(*self.lieu(0, 0), 90.0 - math.degrees(self.a))
 
 
-def _moitie(P, t):
-    """Une texture du paquet voisin à demi-taille, même de hauteur impaire (`voisin._demi` veut des côtés pairs)."""
-    r = {**{k: v for k, v in t.items() if k != 'o'}, 'l': t['l'] // 2, 'h': t['h'] // 2}
-    if t['c']: v = P.image(t)[:r['h'] * 2, :r['l'] * 2].astype(float); r['data'] = np.round((v[::2, ::2] + v[1::2, ::2] + v[::2, 1::2] + v[1::2, 1::2]) / 4).astype(np.uint8).tobytes(); return r
-    s = io.BytesIO(); Image.open(io.BytesIO(P.octets(t))).resize((r['l'], r['h']), Image.BOX).save(s, 'WEBP', quality=88, method=6); r['data'] = s.getvalue(); return r
+def _sans_bande(P, noms, mailles):
+    """T706 : les textures `noms` du voisin `P` (la première donne la hauteur) sans leur plus longue bande de lignes que ces maillages ne lisent pas, 16 lignes gardées de chaque côté ; leurs lectures suivent."""
+    T = {t['nom']: t for t in P.doc['tex']}; H = T[noms[0]]['h']; lu = np.zeros(H + 1, bool)
+    for e in mailles:
+        for v in np.array(e['m'].a['uv']).reshape(-1, 2)[np.array(e['m'].idx).reshape(-1, 3)][:, :, 1]: lu[max(0, int(v.min() * H) - 16):int(v.max() * H) + 17] = True
+    k = np.flatnonzero(lu); i = int(np.argmax(np.diff(k))); a, b = (int(k[i]) + 16) // 16 * 16, int(k[i + 1]) // 16 * 16; n = max(0, b - a)
+    for e in mailles if n else ():
+        w = np.array(e['m'].a['uv']).reshape(-1, 2); y = w[:, 1] * H; w[:, 1] = (y - n * (y > a)) / (H - n); e['m'].a['uv'] = w.reshape(-1).tolist()
+    r = []
+    for t in (T[q] for q in noms):
+        d = H // t['h']; im = P.image(t) if t['c'] else np.asarray(Image.open(io.BytesIO(P.octets(t))).convert('RGB')); im = np.delete(im, np.s_[a // d:(a + n) // d], 0); h = im.shape[0] // 2; q = {**{k: v for k, v in t.items() if k != 'o'}, 'l': t['l'] // 2, 'h': h}
+        if t['c']: v = im[:h * 2].astype(float); q['data'] = np.round((v[::2, ::2] + v[1::2, ::2] + v[::2, 1::2] + v[1::2, 1::2]) / 4).astype(np.uint8).tobytes()
+        else: s = io.BytesIO(); Image.fromarray(im).resize((q['l'], h), Image.BOX).save(s, 'WEBP', quality=88, method=6); q['data'] = s.getvalue()
+        r.append({**q, 'nom': 'place-' + t['nom']})
+    return r
 
 
 def place(B, mailles, textures, mats, r):
@@ -215,13 +225,13 @@ def place(B, mailles, textures, mats, r):
     # T601 : le coin de trottoir devant le pan coupé du sud, hors du cadre d'ici et que la place ne dessine plus quand ce lieu est montré : au ton du sol le plus proche
     sol = next(e['m'] for e in mailles if e['nom'] == B.nom + '-sol'); P = np.array(sol.a['position']).reshape(-1, 3); i = int(np.argmin(np.hypot(P[:, 0] - r['coin'][0][0], -P[:, 2] - r['coin'][0][1]) + 1e3 * (np.abs(P[:, 1]) > 0.05)))
     sol.face([(x, y, 0.0) for x, y in r['coin']], (0, 0, 1), uv=[tuple(sol.a['uv'][2 * i:2 * i + 2])] * len(r['coin']))
-    VS.raccorder(B, mailles, textures, mats, 'madeleine', q, 'loin-madeleine', 1, r); P = VS.Paquet('madeleine'); T = {t['nom']: t for t in P.doc['tex']}; N = {m['nom']: m for m in P.doc['mats']}
+    VS.raccorder(B, mailles, textures, mats, 'madeleine', q, 'loin-madeleine', 1, r); P = VS.Paquet('madeleine'); N = {m['nom']: m for m in P.doc['mats']}
     for e in mailles[n:]:
         if e['mat'].startswith('z-mur'):
             k = 'z-place-' + e['mat'][2:]
             if all(m['nom'] != k for m in mats): mats.append({**N[e['mat']], 'nom': k, 'tex': {a: 'place-' + t for a, t in N[e['mat']]['tex'].items()}})
             e['mat'] = k
-    textures += [{**_moitie(P, T[t]), 'nom': 'place-' + t} for t in ('facade', 'facade-m')]; mailles[:] = [e for e in mailles if e['m'].tri()]
+    textures += _sans_bande(P, ('facade', 'facade-m'), [e for e in mailles[n:] if e['mat'].startswith('z-place-')]); mailles[:] = [e for e in mailles if e['m'].tri()]
     # T601 : la barrière du lien, contre le bord de l'aire d'ici (2,5 m passé la porte) ; elle s'enfonce quand la place est là
     W = ReliefRenvoi(B.O, (1, 1, 1), RENVOI, 0.4); RA.barriere(Repere(W, q.x, q.y, q.a), *r['barriere']); mailles.append(dict(nom='porte-madeleine', mat='vcFlat', m=W))
 
@@ -388,6 +398,16 @@ class Malesherbes(C.Croisee):
             gx, gy, nx, ny = r['porte']; a, b = self.rl.jeu(*u), self.rl.jeu(*w)
             if all(abs((x - gx) * nx + (y - gy) * ny) < 4.5 for x, y in (a, b)) and abs((b[0] - a[0]) * nx + (b[1] - a[1]) * ny) < 0.3 * math.dist(a, b): return
         super().fermer_rue(u, w)
+
+    def p_abri(self, q):
+        """T706 : l'abri d'arrêt a un vrai banc (`siege.ts`) : une assise de lattes à 0,46 m, son solide à elle, le dos de verre seul derrière ; la chaussée devant, et le devant gardé libre."""
+        R = self._place(q); lattes, fer = (120, 104, 82), (84, 88, 92); glace = lambda P: self.BO.E[1].verre.face(P, (0, 0, 1), uv=[(0.01, 0.51), (0.99, 0.51), (0.99, 0.99), (0.01, 0.99)])
+        glace([(*R.p(x, 0.62), z) for x, z in ((-2.05, 0.25), (2.05, 0.25), (2.05, 2.4), (-2.05, 2.4))]); R.bloc(-2.3, -0.8, 2.3, 0.8, 2.68, 2.8, fer, 'hbsnoe')
+        for x in (-2.1, 0.0, 2.1): R.bloc(x - 0.05, 0.55, x + 0.05, 0.65, 0, 2.68, fer, 'snoe')
+        for y in (0.05, 0.21, 0.37): R.bloc(-0.95, y - 0.07, 0.95, y + 0.07, 0.42, 0.46, lattes, 'hsnoe')
+        for x in (-0.8, 0.8): R.bloc(x - 0.03, 0.02, x + 0.03, 0.4, 0.0, 0.42, fer, 'snoe')
+        R.solide(0, 0.6, 2.15, 0.08, 'zone-pavillon', 2.8); x, y = (round(v, 2) for v in R.p(0.0, 0.21)); h = math.radians(q.get('cap', 0.0)) - math.pi / 2; c, s = abs(math.cos(h)), abs(math.sin(h))
+        self.solide(x, y, 0.22 * c + 0.95 * s, 0.22 * s + 0.95 * c, 'zone-banc', 0.9); self.mobilier.append(['banc', x, y, round(h, 2)]); self.prendre(q['x'], q['y'], 2.4); self.degager(x, y, h, 0.95); self.ombre(q['x'], q['y'], 2.0, 0.8, 2.4, 0.5)
 
     def _matieres(self, mailles, textures, mats, copies):
         """T596 : le relief des boutiques et les volumes rejoignent les blocs du mobilier, taillés aux mêmes plans (même matière, même portée) : quatre appels de moins,

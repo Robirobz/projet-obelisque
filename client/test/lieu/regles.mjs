@@ -137,7 +137,9 @@ function annexes(k) {
 }
 function textures(k) {
   const gpu = k.paquet.gpu - (k.paquet.annexes ?? []).reduce((n, a) => n + a.gpu, 0);
-  return { valeur: Math.round(gpu), taux: gpu / PLAFONDS.textures, ok: gpu <= PLAFONDS.textures, mesure: `textures ${(gpu / 1048576).toFixed(1)} Mio sur 24 (${part(gpu, PLAFONDS.textures)})`, points: [], aide: 'réduire une feuille (dimensions, canaux)' };
+  // T706 : une texture sans un point (coupe à côté de la feuille) peint son maillage d'une couleur au hasard, sans erreur
+  const vides = k.paquet.tex.filter(t => !(t.l > 0 && t.h > 0 && t.data.byteLength > 0)).map(t => t.nom);
+  return { valeur: Math.round(gpu), taux: gpu / PLAFONDS.textures, ok: gpu <= PLAFONDS.textures && !vides.length, mesure: `textures ${(gpu / 1048576).toFixed(1)} Mio sur 24 (${part(gpu, PLAFONDS.textures)})${vides.length ? ` ; vides : ${vides.join(', ')}` : ''}`, points: [], aide: vides.length ? 'refaire la coupe de ces textures (`voisin._feuille`, `_demi`)' : 'réduire une feuille (dimensions, canaux)' };
 }
 function materiaux(k) {
   const { paquet } = k, faux = [], tex = new Set(paquet.tex.map(t => t.nom));

@@ -680,6 +680,7 @@ class Brouillon:
             if rangs := BO.BOUTIQUES[cle]['terrasse']:
                 m = next((m for m in self.G_ if m[4] * g < -0.9 and min(m[1], m[3]) < (a + b) / 2 < max(m[1], m[3]) and abs(m[0]) < self.st.get('fronts_large', 16.0) + 4), None)
                 if m is None: continue      # T616 : pas de front droit derrière ce café (pan coupé d'une rue de côté)
+                if self.st.get('sieges'): GAR.GT.terrasse(self, (m[0] + m[2]) / 2, (a + b) / 2, -g, 0.0, b - a, rangs); continue      # T706 : chaises en vrais sièges
                 x = (m[0] + m[2]) / 2; F, s, q = self.boite(math.pi if g < 0 else 0.0)(x, (a + b) / 2); Commerces(F, s, q).terrasse(0.0, 1, -(b - a) / 2 + 0.7, (b - a) / 2 - 0.7, None, rangs); self.pris += [(x - g * 1.4, k, 1.5) for k in np.arange(a, b + 0.1, 1.5)]
         for x, y, nx, ny, l, rangs in self.BO.tables if self.BO else []:
             if self.st.get('sieges'): GAR.GT.terrasse(self, x, y, nx, ny, l, rangs); continue      # T624 : chaises en vrais sièges
@@ -896,7 +897,7 @@ class Brouillon:
         porte = lambda x, y: self.rl and abs((x - self.porte[0]) * self.porte[2] + (y - self.porte[1]) * self.porte[3]) < 4.5 or self.passe(x, y) or any(abs(b) < 9 and abs(a) < 18 for v in self.voisins() if v.get('front_ici') for a, b in [VS.Porte(v['nom']).lieu(*self.rl.jeu(x, y))])      # T455 : ou le front que ce voisin dessine jusqu'à la porte
         ouverte = lambda x, y: any(a < x < c and b < y < e for a, b, c, e in self.st.get('sans_fermeture', []))      # T625 : la porte d'un enfant au bout d'un bras de l'aire, que sa barrière ferme
         loin = lambda x, y: self.rl or p.profondeur(x, y) > 6
-        mure = lambda x, y: any(dist((x, y), m[:2], m[2:4]) < (0.8 if self.rl else 0.75 if self.fronts else 0.5) for m in self.murs_sol) or any(u - 0.85 <= x <= w + 0.85 and v - 0.85 <= y <= z + 0.85 for u, v, w, z in p.hub)
+        mure = lambda x, y: any(dist((x, y), m[:2], m[2:4]) < (self.st.get('mure', 0.8) if self.rl else 0.75 if self.fronts else 0.5) for m in self.murs_sol) or any(u - 0.85 <= x <= w + 0.85 and v - 0.85 <= y <= z + 0.85 for u, v, w, z in p.hub)
         for a, b in zip(c, c[1:] + c[:1]):
             L = math.dist(a, b); n = ((b[1] - a[1]) / L, -(b[0] - a[0]) / L); m = max(1, int(L / 0.25)); deb = der = None
             for i in range(m + 1):

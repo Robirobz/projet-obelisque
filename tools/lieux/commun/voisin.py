@@ -185,24 +185,33 @@ def _feuille(P, q, zone, fond, pre):
     nom = P.doc['nom']; sol = Maille({'position': 3, 'normal': 3, 'uv': 2})
     A, idx = P.maille(nom + '-sol'); sol.a = {k: v.reshape(-1).tolist() for k, v in A.items()}; sol.idx = idx.tolist(); q.retour.maille(sol)
     for axe, v, k in (('x', zone[0], 1), ('x', zone[2], 0), ('y', zone[1], 1), ('y', zone[3], 0)): sol = trancher(sol, axe, v)[k]
-    p = np.array(sol.a['position']).reshape(-1, 3); uv = np.array(sol.a['uv']).reshape(-1, 2); bas = p[:, 1] < 1; M, *_ = np.linalg.lstsq(np.c_[p[bas][:, [0, 2]], np.ones(bas.sum())], uv[bas], rcond=None)
+    p = np.array(sol.a['position']).reshape(-1, 3); uv = np.array(sol.a['uv']).reshape(-1, 2); X = np.c_[p[:, [0, 2]], np.ones(len(p))]; tri = np.array(sol.idx).reshape(-1, 3); aire = np.abs(np.linalg.det(X[tri])); g = tri[aire.argmax()]; M = np.linalg.solve(X[g], uv[g])
+    # T706 : une place a des bouts de sol lus ailleurs dans la feuille, sous un autre angle (`plis`) ; ils sont recopiés à leur place dans la coupe, et tout le sol se lit d'un seul tenant
+    plis = [(X[k], np.linalg.solve(X[k], uv[k])) for k, s in zip(tri, aire) if s > 0.02 and np.abs(X[k] @ M - uv[k]).max() > 2e-3]
+    if plis: sol.a['uv'] = (X @ M).reshape(-1).tolist()
     for m in P.doc['mailles']:                                                   # la tranche des trottoirs, à la couleur du sol qu'elle borde
         if 'bordures' not in m['nom']: continue
         B, k = P.maille(m['nom']); t = Maille({'position': 3, 'normal': 3}); t.a = {n: B[n].reshape(-1).tolist() for n in t.attrs}; t.idx = k.tolist(); q.retour.maille(t); b = np.array(t.a['position']).reshape(-1, 3); c = b[k.reshape(-1, 3)].mean(1)
         g = k.reshape(-1, 3)[(c[:, 0] > zone[0]) & (c[:, 0] < zone[2]) & (-c[:, 2] > zone[1]) & (-c[:, 2] < zone[3])]
-        if len(g): s, inv = np.unique(g, return_inverse=True); n0 = sol.n(); sol.idx += [n0 + int(i) for i in inv.reshape(-1)]; sol.a['position'] += b[s].reshape(-1).tolist(); sol.a['normal'] += np.array(t.a['normal']).reshape(-1, 3)[s].reshape(-1).tolist(); sol.a['uv'] += (np.c_[b[s][:, [0, 2]], np.ones(len(s))] @ M).reshape(-1).tolist()
+        if len(g): s, inv = np.unique(g, return_inverse=True); n0 = sol.n(); sol.idx += [n0 + int(i) for i in inv.reshape(-1)]; sol.a['position'] += b[s].reshape(-1).tolist(); sol.a['normal'] += np.array(t.a['normal']).reshape(-1, 3)[s].reshape(-1).tolist(); sol.a['uv'] += (np.c_[np.clip(b[s][:, 0], zone[0], zone[2]), np.clip(b[s][:, 2], -zone[3], -zone[1]), np.ones(len(s))] @ M).reshape(-1).tolist()
     x0, y0, x1, y1 = fond; sol.face([(x0, y0, -0.15), (x1, y0, -0.15), (x1, y1, -0.15), (x0, y1, -0.15)], (0, 0, 1), uv=[tuple((np.array([0.0, -25.0, 1.0]) @ M).tolist())] * 4)     # dessous, la chaussée jusqu'au bout de la vue : pas de vide au pied des façades du fond
-    T = {t['nom']: t for t in P.doc['tex']}; W, H = T['sol']['l'], T['sol']['h']; uv = np.array(sol.a['uv']).reshape(-1, 2); a = np.maximum(0, np.floor((uv.min(0) * (W, H) - 2) / 4) * 4).astype(int); z = np.minimum((W, H), np.ceil((uv.max(0) * (W, H) + 2) / 4) * 4).astype(int)
+    T = {t['nom']: t for t in P.doc['tex']}; W, H = T['sol']['l'], T['sol']['h']; uv = np.array(sol.a['uv']).reshape(-1, 2); a, z = (np.floor((uv.min(0) * (W, H) - 2) / 4) * 4).astype(int), (np.ceil((uv.max(0) * (W, H) + 2) / 4) * 4).astype(int)
+    if not T['sol'].get('rep'): a, z = np.maximum(0, a), np.minimum((W, H), z)      # T706 : une feuille qui se répète se lit au-delà de 1 (la place de la Madeleine, de 1,59 à 2,42) : bornée à la feuille, la coupe avait 0 ligne et le sol sortait bleu
     sol.a['uv'] = ((uv * (W, H) - a) / (z - a)).reshape(-1).tolist(); tex = []
     for n in ('sol', 'sol-c', 'sol-m'):
-        t = T[n]; r = W // t['l']; v = P.image(t)[a[1] // r:z[1] // r, a[0] // r:z[0] // r]; tex.append({**{k: w for k, w in t.items() if k != 'o'}, 'nom': pre + n, 'l': v.shape[1], 'h': v.shape[0], 'data': v.tobytes()})
+        t = T[n]; r = W // t['l']; v = P.image(t)[np.arange(a[1] // r, z[1] // r) % t['h']][:, np.arange(a[0] // r, z[0] // r) % t['l']].copy()
+        gx, gy = np.meshgrid((np.arange(v.shape[1]) + a[0] // r + 0.5) / t['l'], (np.arange(v.shape[0]) + a[1] // r + 0.5) / t['h']); q3 = np.linalg.inv(np.c_[M, [0, 0, 1]]); G = np.stack([gx, gy, np.ones_like(gx)], 2) @ q3 if plis else None
+        for S, N in plis:
+            ok = (G @ np.linalg.inv(S) >= -0.02).all(2); w = G[ok] @ N; v[ok] = P.image(t)[np.floor(w[:, 1] * t['h']).astype(int) % t['h'], np.floor(w[:, 0] * t['l']).astype(int) % t['l']]
+        tex.append({**{k: w for k, w in t.items() if k != 'o'}, 'nom': pre + n, 'l': v.shape[1], 'h': v.shape[0], 'data': v.tobytes()})
     m = next(m for m in P.doc['mats'] if m['nom'] == 'z-sol'); q.maille(sol); return sol, tex, {**m, 'nom': 'z-' + pre + 'sol', 'tex': {k: pre + v for k, v in m['tex'].items()}}
 
 
 def _demi(P, t):
-    """Une texture du voisin à demi-taille : de sa rue, on ne la voit qu'à plus de 60 m."""
+    """Une texture du voisin à demi-taille, même de hauteur impaire : de sa rue, on ne la voit qu'à plus de 60 m. T706 : celle d'un seul point reste entière (sa moitié n'a pas de point)."""
+    if min(t['l'], t['h']) < 2: return {**{k: v for k, v in t.items() if k != 'o'}, 'data': P.octets(t)}
     r = {**{k: v for k, v in t.items() if k != 'o'}, 'l': t['l'] // 2, 'h': t['h'] // 2}
-    if t['c']: v = P.image(t).astype(float); r['data'] = np.round((v[::2, ::2] + v[1::2, ::2] + v[::2, 1::2] + v[1::2, 1::2]) / 4).astype(np.uint8).tobytes(); return r
+    if t['c']: v = P.image(t)[:r['h'] * 2, :r['l'] * 2].astype(float); r['data'] = np.round((v[::2, ::2] + v[1::2, ::2] + v[::2, 1::2] + v[1::2, 1::2]) / 4).astype(np.uint8).tobytes(); return r
     s = io.BytesIO(); Image.open(io.BytesIO(P.octets(t))).resize((r['l'], r['h']), Image.BOX).save(s, 'WEBP', quality=88, method=6); r['data'] = s.getvalue(); return r
 
 

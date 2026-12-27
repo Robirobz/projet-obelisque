@@ -82,6 +82,8 @@ describe('chaque règle échoue sur une copie abîmée', () => {
     echoue(paquet(K, { mailles: [...K.paquet.mailles, { ...m, tri: 60_000 }] }), 'budget-triangles');
     echoue(paquet(K, { mailles: [...K.paquet.mailles, ...Array(20).fill({ ...m, tri: 0 })] }), 'budget-appels');
     echoue(paquet(K, { gpu: 24 * 1048576 + 1 }), 'budget-textures');
+    // T706 : une texture vide
+    echoue(paquet(K, { tex: K.paquet.tex.map((t, i) => (i ? t : { ...t, h: 0, data: t.data.subarray(0, 0) })) }), 'budget-textures');
     echoue(paquet(K, { annexes: [{ cle: 'x', x: 0, y: 0, portee: 150, octets: 400_001, gpu: 0 }] }), 'budget-annexes');
     echoue(paquet(K, { annexes: [{ cle: 'x', x: 0, y: 0, portee: 150, octets: 0, gpu: 5 * 1048576 }], gpu: K.paquet.gpu + 5 * 1048576 }), 'budget-annexes');
     const { color, ...att } = m.att; expect(color).toBeTruthy();
