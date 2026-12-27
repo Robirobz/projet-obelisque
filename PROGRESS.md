@@ -7541,3 +7541,12 @@ Résultat dans `docs/lieux/maubeuge.md`. Aucun code de jeu. Méthode : 23 tuiles
 
 ## T631 : photos et hauteurs IGN de Maubeuge nord (27 déc. 2026)
 `docs/details-maubeuge-nord.md` refait et étendu à (1095, 2221). BD TOPO : 1 039 bâtiments dans la boîte ; Panoramax : 1 368 images listées ; orthophoto IGN en WMS (`data.geopf.fr`). Couverture : rien de lisible entre y 2540 et 2650, juin 2020 seulement entre 2650 et 2950 ; les images `hd` sont refusées (403), `sd` passe. Teintes lues à l'œil. B917 clos. Aucun essai de rendu, rien en jeu.
+## T632 : relevé de la liaison La Fayette, Le Peletier (27 déc.)
+- `docs/details-fayette.md`, section « La Fayette et Le Peletier » de `docs/lieux/commerces.md`. Aucun code.
+- Sources : OSM 0.6, opendata.paris.fr, BD TOPO, Panoramax (La Fayette seulement ; Commons refusé, 429). Bruts hors dépôt.
+- Coupes : `maubeuge1` au droit d'un mitoyen ; `peletier` à 35 m du carrefour de Provence (37 voulus) ; porte de `fayette` à 31° de la rue.
+- Noms du jeu neufs non cherchés sur le web ni au registre.
+## T630 : photos et hauteurs, Maubeuge sud (27 déc. 2026)
+- Panoramax : 1 555 images à moins de 9 m de l'axe (s -50 à 690), une trentaine regardées en planches ; BD TOPO : hauteur et matière par immeuble. Rien commité d'autre que le texte.
+- `details-maubeuge-sud.md` refait, `commerces.md` (devantures vues), `maubeuge.md` (coupes 3 et 4 déplacées sur des mitoyens).
+- Non vérifié : façade de Lorette à portique, immeuble PA00088960, mosaïque et plaques, la plupart des devantures, homonymes (3 noms cherchés seulement). Aucun essai de rendu.

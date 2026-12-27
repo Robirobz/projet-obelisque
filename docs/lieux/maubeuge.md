@@ -38,15 +38,15 @@ Paquet `opera` v4 : il reste 435 700 octets sur 2 097 152, environ 352 000 tél�
 
 La rue de Maubeuge fait 1 504 m depuis la place Kossuth, 16 m de large partout. **Trois lieux de 500 m sont trop longs** (`augustin` et `champs` remplissent déjà 2 Mio) : quatre. Les coupes prévues à (1000, 2108) et (1320, 2490) tombaient sur des carrefours.
 
-Six lieux. La porte est celle par où l'on entre ; la normale va du parent vers l'enfant. Chaque coupe (sauf la première) a des mitoyens des deux côtés, à 37 m au moins d'un carrefour. « Ordinaire » reste à confirmer au relevé.
+Six lieux. La porte est celle par où l'on entre ; la normale va du parent vers l'enfant. Chaque coupe (sauf la première) a des mitoyens des deux côtés, à 37 m au moins d'un carrefour. Coupes 3 et 4 recalées sur des mitoyens des deux côtés (BD TOPO, T630 : s -50 et 304, immeubles ordinaires). La coupe 5 (s 678) a un mitoyen côté pair mais entame de 6 m un immeuble impair : à voir avec `maubeuge3`.
 
 | Ordre | Lieu (parent) | Porte x ; y | Normale | Longueur | De la porte précédente |
 |---|---|---|---|---|---|
 | 1 | `fayette` (`opera`) | 411,2 ; 1127,5 | 0,969 ; 0,245 | 320 m | 216 m |
 | 2 | `peletier` (`fayette`) | 623,7 ; 1354,4 | 0,705 ; 0,709 | 295 m | 311 m |
-| 3 | `maubeuge1` (`peletier`) | 740,1 ; 1595,1 | -0,175 ; 0,985 | 370 m | 267 m |
-| 4 | `maubeuge2` (`maubeuge1`) | 886,5 ; 1927,2 | 0,474 ; 0,881 | 360 m | 363 m |
-| 5 | `maubeuge3` (`maubeuge2`) | 1095,3 ; 2220,7 | 0,640 ; 0,769 | 435 m | 360 m |
+| 3 | `maubeuge1` (`peletier`) | 739,9 ; 1598 | -0,038 ; 0,999 | 354 m | 270 m |
+| 4 | `maubeuge2` (`maubeuge1`) | 882,7 ; 1917 | 0,470 ; 0,883 | 374 m | 350 m |
+| 5 | `maubeuge3` (`maubeuge2`) | 1095,3 ; 2220,7 | 0,640 ; 0,769 | 435 m | 371 m |
 | 6 | `maubeuge4` (`maubeuge3`) | 1354,4 ; 2559,5 | 0,363 ; 0,932 | 420 m, jusqu'à la Chapelle | 427 m |
 
 - Ouverts aux voitures, avec voitures garées (règle `garer`), `sansPlace` hérité.
