@@ -11,6 +11,7 @@ import bulle as BU
 import facades as FC
 import facade_gare as FG
 import gare as GA
+import moncey as MC
 import grand_magasin as GM
 import oeuvres as OE
 import plan_lieu as PLN
@@ -154,6 +155,8 @@ class Croisee(B.Brouillon):
             if self.ok(u, v, 0.4): poses += [u, SL.SLAB_H, -v, 0.0, 1.0]; self.solide(u, v, 0.3, 0.3, 'zone-corbeille', 1.0); self.prendre(u, v, 0.8); self.ombre(u, v, 0.25, 0.25, 0.9, 0.6); self.mobilier.append(['corbeille', u, v, 0])
         self.modeles.append(('corbeille-fil', BU.corbeille(), poses, 24.0)); p = self.p; x0, y0, x1, y1 = q['parvis']
         self.parvis = ~p.elargir(p.chaussee, 0.4) & ~p.bati & p.masque([[(x0, y0), (x1, y0), (x1, y1), (x0, y1)]]); self.dalles_bulle = [PLN.ponter(e, t) for e, t in p.contours(self.parvis, 0.9, 30.0)]
+
+    def p_moncey(self, q): MC.monument(self, q)
 
     def p_hotel(self, q): self.FA.VT.enseigne(q['a'], q['b'], q['z'], q['haut'])
 

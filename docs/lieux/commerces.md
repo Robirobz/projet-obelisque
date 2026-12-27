@@ -116,3 +116,88 @@ Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le bou
 2. **Havre** : fait (T557).
 3. **Royale et Madeleine** : faits (T566). Aucune photo plus récente trouvée.
 4. **Haussmann** (ouest) et **Augustin** : faits (T570) ; l'est du boulevard est T569, dans `opera`.
+
+## Rue d'Amsterdam haute et place de Clichy (T617)
+
+OSM, relevé du 27 décembre 2026. **Façades et enseignes non relevées une à une** (brasserie et banques aperçues sur Panoramax). Noms proposés, non cherchés sur le web ni au registre, non passés à `t553-commerces` ; aucun n'est encore dessiné. Mètres depuis la rue de Liège.
+
+### Droite en montant, depuis la rue de Liège
+
+| Où | Métier | Réel | Jeu |
+|---|---|---|---|
+| 10 | banque | Crédit Agricole | Banque |
+| 18 | vêtements | Passé Simple | Futur Antérieur |
+| 24 | restaurant | Au 62 | Le Comptoir Rond |
+| 24 | restauration rapide | Enfin ! | Tout de Même |
+| 32 | épicerie | Carrefour Express | Croisillon Minute |
+| 37 | vêtements | 1Pas2plus | Trois Pas Menus |
+| 47 | café de travail | Hubsy | La Ruche à Tasses |
+| 55 | vêtements | Crystal'S | Verre Bleu |
+| 60 | vêtements | Sonia L | Nadège R |
+| 65 | vêtements | Jay Collection | Atelier Pinson |
+| 71 | vêtements | SV Collection | Maison Aubépine |
+| 76 | restaurant | Chonbou | Le Bambou Doré |
+| 106 | restaurant | Loyal | La Table Franche |
+| 119 | maquettes | Au Pullman | Au Wagon-Lit |
+| 128 | salon de thé | Xing Fu Tang | Perle de Lune |
+| 132 | soins | Mïsa Thaï | Lotus Paisible |
+| 140 | restauration rapide | O bun's | La Brioche Ronde |
+| 146 | livres | Le Passé Composé | L'Imparfait |
+| 173 | café | Le Parme | La Violette |
+| 189 | boulangerie | Gabin dans le Pétrin | Léon sous la Farine |
+| 196 | informatique | OrdiPhone Services | Répar'Mobile |
+| 203 | ongles | Bar À Ongles | Le Vernis Gai |
+| 227 | intérim | Saint-Lazare Intérim | Gare Emploi |
+| 231 | garde d'enfants | Kangourou kids | Koala Gardes |
+| 244 | épicerie | NOUS anti-gaspi | Rien ne se Perd |
+| 293 | bar | Infinity Club | Le Cercle Huit |
+| 302 | papeterie | Bureau Vallée | Plume & Trombone |
+| 330 | café | Mia café | Café Lou |
+| 338 | restauration rapide | Pleiku | Delta Bol |
+| 359 | restaurant | Yakiochi | Braise Nippone |
+
+### Gauche en montant
+
+| Où | Métier | Réel | Jeu |
+|---|---|---|---|
+| 13 | bar | Brasserie Jaja | Brasserie du Canon |
+| 16 | téléphones | PRC | Allô Réparation |
+| 28 | restaurant | Cava | La Bulle Catalane |
+| 33 | restaurant | Mitsumi | Le Pin Vert |
+| 38 | restaurant | Mi Jia | Chez Nous Nouilles |
+| 46 | opticien | Optic 2000 | Lunettes d'Or |
+| 60 | hôtel | New Hotel Saint-Lazare | Hôtel de la Verrière |
+| 117 | syndic | La boutique de copropriétés | Le Syndic Aimable |
+| 164 | restaurant | Mi Tierra | Terre Natale |
+| 170 | restauration rapide | ByCaliceAlto | La Grande Timbale |
+| 173 | coiffeur | Sylvie | Coiffure Odette |
+| 259 | café | Lets | Café Pourquoi Pas |
+| 296 | herboristerie | Herboristerie de la Place Clichy | Herboristerie des Simples |
+| 332 | menuiserie | Lapeyre | Portes & Croisées |
+| 340 | courtier | Meilleurtaux | Le Bon Prêt |
+| 352 | conseil | Aremis | Cabinet Orme |
+| 374 | banque | CIC | Banque |
+| 389 | boîte de nuit | La Fête | Le Bal Minuit |
+
+### Autour de la place, du nord-est par le nord, puis l'ouest, le sud et l'est
+
+| Où | Métier | Réel | Jeu |
+|---|---|---|---|
+| NE | kiosque | Kiosque de Paris | Kiosque |
+| NE | journaux | (sans nom) | Journaux |
+| N | brasserie | Brasserie Wepler | Brasserie Vauplaine |
+| N | banque | LCL | Banque |
+| N | journaux | (sans nom) | Journaux |
+| NO | restauration rapide | Quick | Rapido Burger |
+| NO | bar | Break Time | L'Entracte |
+| NO | livres | Librairie de Paris | Librairie des Deux Rives |
+| NO | studios de sport | Episod | Studios Tempo |
+| O | café | Le Cyrano | La Roxane |
+| O | café | Le Petit Poucet | Le Chat Botté |
+| O | restaurant | Little Italy | Petite Sicile |
+| S | banque | BNP Paribas | Banque |
+| SE | jeux | Club Montmartre | Cercle de la Butte |
+| E | restauration rapide | Pitaya | Mangoustan |
+| E | restauration rapide | Dunkin' | Beignets Dodu |
+| E | tabac | La Havane | Tabac de la Trinidad |
+| E | pharmacie | Pharmacie Européenne | Pharmacie |

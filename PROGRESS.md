@@ -7526,3 +7526,7 @@ Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici,
 - **Détail à portée** : seules les copies (`inst`) sortent du compte au pire endroit ; la `portee` d'un maillage est comptée quand même par `lieu.mjs`.
 - **Ton cuit face par face** : l'ombre de la gare découpait le cercle clair en morceaux bleus et beiges ; il a un ton fixe.
 - **Rebâtir** : le relevé demande api.openstreetmap.org et opendata.paris.fr ; un environnement à réseau limité doit les autoriser.
+
+## T617 : lieu `clichy` (rue d'Amsterdam haute et place de Clichy), 27 déc. 2026
+
+Premier jet hors du jeu : fiche `croisee` en repère tourné, paquet `clichy-v1`, monument Moncey (`commun/moncey.py`, pièce `moncey`, d'après la vue Panoramax a637d124), voitures garées, `notables.json`, `docs/details-clichy.md`, commerces dans `commerces.md`. `lieu.mjs clichy` OK. Suites de rendu et vitest entier non lancés. Reste : Wepler, cinéma, édicule, immeuble moderne et angle rose, commerces dessinés, raccord à `amsterdam`, T611.
