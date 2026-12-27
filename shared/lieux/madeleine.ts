@@ -13,7 +13,7 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 1, zone: {
   nx: 0,
   ny: 1,
   parent: "royale",
-  carrefour: ["royale", "malesherbes"],
+  carrefour: ["royale", "tronchet", "malesherbes", "vignon"],
   sansPlace: 225,
   aire: [[0, 449, 21.4, 9], [-0.15, 558.5, 64.65, 103.5]],
   carte: {"noms": [["Place de la Madeleine", 0, 558]], "dessin": [["bati", 0, 561.7, 21.84, 51.5]]},

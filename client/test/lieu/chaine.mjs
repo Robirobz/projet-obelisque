@@ -1,14 +1,15 @@
 // T381 : ce qu'un lieu doit déclarer pour s'ouvrir derrière un autre (docs/domaines/zones.md, « Chained zones »). Lu par la règle
 // `catalogue` du contrôle des lieux et par zones-chaine.test.mjs.
-import { boiteAire, CARREFOUR_MAX, LOIN_M, sansMurs } from '@shared/zones';
+import { boiteAire, CARREFOUR_MAX, CHARGES_MAX, LOIN_M, sansMurs, VUE_M } from '@shared/zones';
 
 /** Distance entre deux portes d'une même zone au-delà de laquelle l'une part sans qu'on le voie quand l'autre charge (VUE_M +
  *  REGLES.PRES). Plus près, elles doivent se cacher l'une à l'autre, à SEPAREES m au moins (sinon aucune des deux zones ne cède). */
 export const ENTRE_PORTES = 210, SEPAREES = 70;
-/** Vrai si un joueur à la porte de a voit celle de b (celle-ci sur 8 m de part et d'autre), les bords des aires étant des murs. */
+/** Vrai si un joueur à la porte de a voit celle de b (celle-ci sur 8 m de part et d'autre), les bords des aires étant des murs ; comme le
+ *  moteur (T608), rien n'est en vue à VUE_M ou plus. */
 function enVue(zones, a, b) {
   const px = a.x - a.nx * 1.5, py = a.y - a.ny * 1.5;
-  return [0, 8, -8].some(k => { const dx = b.x - b.ny * k - px, dy = b.y + b.nx * k - py, n = Math.ceil(Math.hypot(dx, dy) / 2);
+  return [0, 8, -8].some(k => { const dx = b.x - b.ny * k - px, dy = b.y + b.nx * k - py, n = Math.ceil(Math.hypot(dx, dy) / 2); if (Math.hypot(dx, dy) >= VUE_M) return false;
     for (let i = 1; i < n; i++) if (!zones.some(z => dans(z, px + dx * i / n, py + dy * i / n, 0))) return false; return true; });
 }
 const dans = (z, x, y, m = 1) => z.aire.map(boiteAire).some(b => { const dx = x - b.x, dy = y - b.y, c = b.ca ?? 1, s = b.sa ?? 0; return Math.abs(dx * c + dy * s) <= b.hw - m && Math.abs(dy * c - dx * s) <= b.hh - m; });
@@ -17,13 +18,24 @@ export const liens = zones => zones.flatMap(b => (b.liens ?? []).map(l => ({ ...
 /** Deux boîtes d'aire ont-elles un point commun (à 2 m près, par points) ? */
 const recouvre = (z, q) => q.aire.some(([x, y, hw, hh, a = 0]) => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180), n = Math.ceil(hw), m = Math.ceil(hh);
   for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) { const u = hw * (2 * i / n - 1), v = hh * (2 * j / m - 1); if (dans(z, x + u * c - v * s, y + u * s + v * c, 0)) return true; } return false; });
-/** T582 : ce qu'un carrefour (sa zone et ses voisines) dessine au plus, somme des pires endroits de chaque paquet (bornes prudentes : la vue
- *  n'en voit jamais autant). Restent 20 appels et 110 000 triangles de la vue pour les gens, les voitures et le ciel. */
-export const CARREFOUR = { appels: 130, triangles: 240_000, textures: 88 * 1024 * 1024 };
-/** `mesures` : { nom: { appels, triangles, textures } }, les valeurs des règles `budget-*` des lieux du groupe. */
+/** T582 : ce qu'un carrefour (sa zone et les CHARGES_MAX - 1 voisines gardées) dessine au plus, somme des pires endroits de chaque paquet
+ *  (bornes prudentes : la vue n'en voit jamais autant). Restent 20 appels et 110 000 triangles de la vue pour les gens, les voitures et le
+ *  ciel. T608 : 92 Mio de textures (88 avant), la borne écrite dans rues-liaison.md, pour les paquets réels. */
+export const CARREFOUR = { appels: 130, triangles: 240_000, textures: 92 * 1024 * 1024 };
+/** Ce que le paquet du lieu `cat` dessine quand les lieux `charges` sont montrés avec lui (la règle de `accorder` et `reglerAnnexes`,
+ *  zones.ts) : ni ses barrières (enfoncées), ni ce qu'ils remplacent, ni son `repli` sous son parent, ni ses annexes vers eux. */
+export function sousCarrefour(cat, paquet, charges) {
+  const cache = new Set(charges.flatMap(z => z.remplace)), parent = charges.some(z => z.nom === cat.parent);
+  const parties = new Set((paquet.annexes ?? []).filter(a => charges.some(z => z.nom === a.voisin)).map(a => a.cle));
+  return { ...paquet, annexes: (paquet.annexes ?? []).filter(a => !parties.has(a.cle)), mailles: paquet.mailles.filter(m => m.modele || !(
+    parties.has(m.annexe) || cache.has(`zone-${cat.nom}-${m.nom}`) || (parent && cat.repli?.includes(m.nom)) || m.nom === 'porte' || m.nom.startsWith('porte-')))
+    .map(m => (m.otes ? { ...m, tri: m.tri - [...parties].reduce((n, c) => n + (m.otes[c] ?? 0), 0), otes: Object.fromEntries(Object.entries(m.otes).filter(([c]) => !parties.has(c))) } : m)) };
+}
+/** `mesures` : { nom: { appels, triangles, textures } }, les valeurs des règles `budget-*` des lieux du groupe. À quatre voisines, les trois
+ *  plus chères de chaque mesure. */
 export function defautsCarrefour(zone, mesures) {
-  const noms = [zone.nom, ...zone.carrefour ?? []].filter(n => mesures[n]);
-  return Object.entries(CARREFOUR).flatMap(([cle, max]) => { const s = noms.reduce((t, n) => t + mesures[n][cle], 0);
+  const voisines = (zone.carrefour ?? []).filter(n => mesures[n]), noms = [zone.nom, ...voisines].filter(n => mesures[n]);
+  return Object.entries(CARREFOUR).flatMap(([cle, max]) => { const s = [...voisines].sort((a, b) => mesures[b][cle] - mesures[a][cle]).slice(0, CHARGES_MAX - 1).reduce((t, n) => t + mesures[n][cle], mesures[zone.nom]?.[cle] ?? 0);
     return s > max ? [`${zone.nom} : carrefour ${noms.join(', ')} : ${cle} ${Math.round(s)} au-delà de ${max}`] : []; });
 }
 /** `garees(nom)` : vrai si le lieu a des voitures garées prenables. */

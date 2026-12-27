@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { DEFAULT_CAR, ecartV, heurt, makeCar, rayonV, stepCar } from '@shared/car';
 import { partPermise, surBarriere } from '@shared/portes';
 import { stepClosures } from '@shared/world';
-import { nomPaquet, zoneOuverte, ZONES } from '@shared/zones';
+import { nomPaquet, paquetAnnexe, zoneOuverte, ZONES } from '@shared/zones';
 import * as Z from '../src/zones/zones';
 
 const { brancherZones, etatZones, imageZones, pasZones } = Z, portesFermees = () => Z.portesFermees();
@@ -20,7 +20,9 @@ const souffler = async () => { for (let i = 0; i < 3; i++) await new Promise(r =
 /** À appeler dans beforeAll, `vi` de l'essai. */
 export function brancher(vi) {
   vi.stubGlobal('location', { search: '?zonebase=http://essai/', protocol: 'http:' }); vi.stubGlobal('document', { baseURI: 'http://essai/', addEventListener() {} });
-  const packs = new Map(ZONES.map(z => [nomPaquet(z), readFileSync(new URL('../public/zones/' + nomPaquet(z), import.meta.url), 'latin1')]));
+  // T608 : les annexes aussi (T600), sinon leur porte reste close
+  const paquets = ZONES.flatMap(z => [nomPaquet(z), ...(z.annexes ?? []).map(a => nomPaquet(paquetAnnexe(z.nom, a)))]);
+  const packs = new Map(paquets.map(n => [n, readFileSync(new URL('../public/zones/' + n, import.meta.url), 'latin1')]));
   vi.stubGlobal('fetch', async u => { const nom = u.split('/').pop(), pret = H.t + H.reseau; H.demandes.push(nom); H.enVol++; while (H.t < pret) await new Promise(r => setImmediate(r)); H.enVol--; return new Response(packs.get(nom)); });
   vi.stubGlobal('DecompressionStream', undefined);
   vi.stubGlobal('createImageBitmap', async () => ({ width: 4, height: 4, close() {} }));
@@ -29,7 +31,7 @@ export function brancher(vi) {
   for (const nom of ['sol', 'bordure', 'peinture', 't38-vitres', 'ajoure', 'bois-arbre', 'nappe-eau', 'eau-bassin', 'vcFlat', 'vcFlatP', 'vcFlat-efface', 'mur-royale', 'zinc']) {
     const mat = new THREE.MeshBasicMaterial(); mat.name = nom; scene.add(new THREE.Mesh(new THREE.BufferGeometry(), mat));
   }
-  H.camera = new THREE.PerspectiveCamera();
+  H.camera = new THREE.PerspectiveCamera(); H.scene = scene;
   brancherZones({ scene, renderer: { initTexture() {}, compileAsync: async () => {} }, camera: H.camera, veille() {} });
 }
 let n = 0;

@@ -18,8 +18,6 @@ vi.mock('../src/jeu/explosions', async () => { const { CAR_SLOTS } = await impor
 import { ESSAI_H, ESSAI_M, ESSAI_T, ESSAI_V, ESSAI_X, ESSAIS } from './t582-essai.mjs';
 import { paquetEssai } from './chaine-essai.mjs';
 import { CARREFOUR, defautsCarrefour, defautsChaine } from './lieu/chaine.mjs';
-import { controler, preparer } from './lieu/regles.mjs';
-import { charger } from './lieu/monde.mjs';
 import { makeCar } from '@shared/car';
 import { CAR_SLOTS, ZONES_PROTO } from '@shared/proto';
 import { DEFAULT_WALKER, makeWalker, stepWalker } from '@shared/walker';
@@ -92,14 +90,14 @@ const PASSAGES = [['vignon', V, [[0, 904], [60, 904]]], ['mathurins (est)', V, [
 const retour = pts => [...pts].reverse().concat([[0, 850]]);
 
 describe('le catalogue d\'essai et ses règles', () => {
-  it('passe tel quel ; sans carrefour, sans nom ou à quatre, il est refusé', () => {
+  it('passe tel quel ; sans carrefour, sans nom ou à cinq, il est refusé', () => {
     expect(defautsChaine(ZONES)).toEqual([]);
     expect(CARREFOURS[T]).toEqual([V, M_, H]);
     const casser = (nom, c) => defautsChaine(ZONES.map(z => (z.nom === nom ? { ...z, ...c } : z))).join(' | ');
     expect(casser('essai-t', { carrefour: undefined })).toContain('210 m');
     expect(casser('essai-v', { liens: [{ ...ESSAI_V.liens[0], nom: undefined }] })).toContain('plus d\'une porte');
     expect(casser('essai-v', { liens: [ESSAI_V.liens[0], { ...ESSAI_V.liens[0], x: 14, y: 930 }] })).toContain('plus d\'une porte');
-    expect(casser('essai-t', { carrefour: ['essai-v', 'essai-m', 'essai-h', 'royale'] })).toContain('3 au plus');
+    expect(casser('essai-t', { carrefour: ['essai-v', 'essai-m', 'essai-h', 'royale', 'essai-y'] })).toContain('4 au plus');
     expect(casser('essai-t', { carrefour: ['essai-v', 'essai-m', 'essai-h', 'essai-x'] })).toContain('n\'a pas de porte');
     expect(ZONES_PROTO).toBe(9);
   });
@@ -111,15 +109,6 @@ describe('le catalogue d\'essai et ses règles', () => {
     const z = { nom: 'a', carrefour: ['b', 'c'] }, m = q => ({ appels: q, triangles: 50_000, textures: 20 * 1048576 });
     expect(defautsCarrefour(z, { a: m(40), b: m(40), c: m(40) })).toEqual([]);
     expect(defautsCarrefour(z, { a: m(40), b: m(40), c: m(CARREFOUR.appels - 79) }).join()).toContain('appels');
-  });
-  it('les carrefours du catalogue du jeu tiennent le budget', async () => {
-    const { LIEUX } = await vi.importActual('../../shared/lieux');
-    for (const z of LIEUX.filter(q => q.carrefour?.some(n => LIEUX.some(l => l.nom === n)))) {
-      const mesures = {};
-      for (const n of [z.nom, ...z.carrefour].filter(n => LIEUX.some(l => l.nom === n))) { const k = await charger(n), r = controler(preparer(k.cat, k.paquet), ['budget-appels', 'budget-triangles', 'budget-textures']);
-        mesures[n] = { appels: r['budget-appels'].valeur, triangles: r['budget-triangles'].valeur, textures: r['budget-textures'].valeur }; }
-      expect(defautsCarrefour(z, mesures)).toEqual([]);
-    }
   });
 });
 

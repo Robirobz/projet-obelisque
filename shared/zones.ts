@@ -225,8 +225,9 @@ export function porteProche(i: number, x: number, y: number): number {
 export const LIEE: boolean[] = ZONES.map((_, k) => PORTES.some((p, i) => i >= ZONES.length && (p.a === k || p.b === k)));
 /** Rang dans `PORTES` de la porte commune à deux zones (-1 : la place), ou -1. */
 export const porteEntre = (i: number, j: number): number => PORTES.findIndex(p => (p.a === i && p.b === j) || (p.a === j && p.b === i));
-/** T582 : au plus CARREFOUR_MAX voisines par carrefour, et CHARGES_MAX zones chargées autour de lui (la zone du carrefour comprise). */
-export const CARREFOUR_MAX = 3, CHARGES_MAX = 4;
+/** T582 : au plus CARREFOUR_MAX voisines par carrefour, et CHARGES_MAX zones chargées autour de lui (la zone du carrefour comprise) : T608,
+ *  à quatre voisines l'une reste close, et une vide cède sa place à celle dont on s'approche (`REGLES.CEDE`, zones/cycle.ts). */
+export const CARREFOUR_MAX = 4, CHARGES_MAX = 4;
 /** Par zone, les rangs de ses voisines en carrefour (vide : pas de carrefour). */
 export const CARREFOURS: number[][] = ZONES.map((z, h) => (z.carrefour ?? []).map(n => ZONES.findIndex(q => q.nom === n)).filter(m => m >= 0 && porteEntre(h, m) >= 0));
 /** Pour chaque départ (la place d'abord), la porte par où le plus court chemin entre dans chaque zone (parcours en largeur, le rang départage). */

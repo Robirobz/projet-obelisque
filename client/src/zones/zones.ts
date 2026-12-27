@@ -384,8 +384,10 @@ function accorder(): void {
     const a = zones[k], p = zones[PARENT[k]] as Active | undefined, soi = `zone-${a.cat.nom}-`;
     for (const o of a.mailles) {
       const n = o.name.slice(soi.length);
-      o.userData.tue = !!o.userData.eteint || zones.some(z => z.montree && z.cat.remplace.includes(o.name)) || (!!p?.montree && !!a.cat.repli?.includes(n)) || n === 'porte' || n.startsWith('porte-');
-      if (o.userData.tue) o.visible = false;
+      const tue = !!o.userData.eteint || zones.some(z => z.montree && z.cat.remplace.includes(o.name)) || (!!p?.montree && !!a.cat.repli?.includes(n)) || n === 'porte' || n.startsWith('porte-');
+      // T608 : ce que cachait un lieu parti reparaît dans la même image, sans attendre la prochaine
+      if (tue) o.visible = false; else if (o.userData.tue && a.montree) o.visible = true;
+      o.userData.tue = tue;
     }
   }
 }
@@ -566,7 +568,7 @@ function montrer(a: Active, on: boolean): void {
   // les arbres de la place restent cachés dans toutes les zones montrées (T280 : elles peuvent être deux)
   a.montree = on && a.paquet !== null; PLUS.get(a.cat.nom)?.montrer(a.montree);
   if (CHAINE) accorder();
-  if (a.montree) reglerAnnexes(a);
+  for (const z of zones) if (z.montree) reglerAnnexes(z);
   releverFixes();
   const vues = zones.filter(z => z.montree);
   masque = !vues.length ? AUCUNE : vues.length === 1 ? vues[0].paquet!.sim.aire : vues.flatMap(z => z.paquet!.sim.aire); masquer();
@@ -594,6 +596,7 @@ export function pasZones(t: number, x: number, y: number, vx: number, vy: number
   }
   E.t = t; E.x = x; E.y = y; E.vx = vx; E.vy = vy; E.doitFermer = doitFermer;
   if (CHAINE) { if (vise < 0) choisirCarrefour(); else carrefour = -1; }
+  repartir(niveau, peutCharger, mobiles);
   // la place et une zone à la fois : tant qu'une zone n'est pas au repos, les autres n'ont pas le droit de charger. T280 : sauf une zone
   // ouverte qui ne peut pas se fermer (quelque chose de mobile dedans : voiture laissée, promeneur, autre joueur) ; elle reste et
   // l'autre ouvre à côté d'elle, pour que mon joueur entre toujours sans que rien ne saute ni ne disparaisse.
@@ -616,12 +619,14 @@ export function pasZones(t: number, x: number, y: number, vx: number, vy: number
     const auCarrefour = k !== ici && groupe(k);
     // T196 : voulue mais retenue par une garde (jamais par une autre zone en cours) : signe à la porte, SIGNE_S s au plus
     if (retenue(cycle, cat, E)) { if (a.retenue < 0) a.retenue = t; } else a.retenue = -1;
-    E.peutCharger = permis && (vise < 0 || E.vise) && (enChaine(k) ? !E.hors && libre(k, mobiles) : !prise || prise === a) && (vise >= 0 || k === voulue || auCarrefour || cycle.etat !== 'repos'); E.paquet = a.etatPaquet; E.chantierFini = a.fini; E.occupee = (mobiles & (1 << k)) !== 0;
+    E.peutCharger = permis && (vise < 0 || E.vise) && (enChaine(k) ? !E.hors && libre(k, mobiles) : !prise || prise === a) && (vise >= 0 || (auCarrefour ? k === prochaine : k === voulue) || cycle.etat !== 'repos'); E.paquet = a.etatPaquet; E.chantierFini = a.fini; E.occupee = (mobiles & (1 << k)) !== 0;
     // T192 : la zone ouverte cède sa place à celle vers laquelle je me dirige (jamais avec quelque chose de mobile dedans). T280 : à
     // deux zones, celle qui s'est vidée se ferme dès que sa porte est la plus lointaine et à plus de VUE_M (rien ne part en vue).
     E.ceder = false;
     // avant le départ (T481), la règle d'approche de `vise` vaudrait pour toutes les portes : on ne la consulte pas
-    if (vise >= 0 || auCarrefour) { /* rien ne cède */ }
+    // T608 : la voisine qui rend sa place au carrefour, même en vue
+    if (k === cede) { E.ceder = E.hors = true; E.vise = false; }
+    else if (vise >= 0 || auCarrefour) { /* rien ne cède */ }
     else if (cycle.etat === 'ouverte' && enChaine(k)) { E.ceder = k !== ici && cacheeDici(k) && (attendu(k) || relayee(k, niveau, peutCharger)); situer(k); }
     else if (cycle.etat === 'ouverte' && peutCharger) for (let j = 0; j < zones.length; j++) {
       const b = zones[j]; if (j === k || NIVEAU[j] > 1) continue;
@@ -653,9 +658,29 @@ export function pasZones(t: number, x: number, y: number, vx: number, vy: number
  *  quelque chose de mobile. */
 function libre(k: number, mobiles: number): boolean {
   // T582 : au carrefour, CHARGES_MAX zones au plus ; celle dont je touche presque la porte charge même au-delà (quelque chose de mobile en retient une)
-  if (groupe(k)) return zones.reduce((n, a, j) => n + +(j !== k && active(a)), 0) < CHARGES_MAX || loinLien(k) < BARRIERE;
+  if (groupe(k)) return chargees(k) < CHARGES_MAX || (cede < 0 && loinLien(k) < BARRIERE);
   for (let j = 0; j < zones.length; j++) if (j !== k && j !== ici && active(zones[j]) && !(zones[j].cycle.etat === 'ouverte' && (mobiles & (1 << j)))) return false;
   return true;
+}
+const chargees = (sauf: number) => zones.reduce((n, a, j) => n + +(j !== sauf && active(a)), 0);
+// T608, carrefour : `prochaine` est la voisine close (ou sa zone, d'abord) au plus court chemin, la seule qui puisse charger dans ce pas ;
+// `cede` est la voisine qui lui rend sa place, -1 : aucune.
+let prochaine = -1, cede = -1;
+/** Le carrefour n'a que CHARGES_MAX places. Plein, et la règle d'approche jouant pour `prochaine`, la voisine vide dont le chemin est le plus
+ *  long la lui laisse, à plus de CEDE m de sa porte : sa barrière se referme et sa vue lointaine la remplace, même en vue. */
+function repartir(niveau: number, peutCharger: boolean, mobiles: number): void {
+  prochaine = cede = -1; if (carrefour < 0) return;
+  let court = Infinity;
+  for (const k of [carrefour, ...CARREFOURS[carrefour]]) {
+    if (k === ici || zones[k].cycle.etat !== 'repos') continue;
+    situer(k);
+    if (close(porteDe(k)) || !(E.retour || (peutCharger && zones[k].cycle.echecs < REGLES.ECHECS && niveau >= zones[k].cat.proto))) continue;
+    const c = k === carrefour ? -1 : resteA(k); if (c < court) { court = c; prochaine = k; }
+  }
+  if (prochaine < 0 || chargees(prochaine) < CHARGES_MAX || tropTot(prochaine)) return;
+  situer(prochaine); E.vise = E.hors = false; if (!approche(zones[prochaine].cat, E)) return;
+  let loin = resteA(prochaine) + REGLES.CEDE - REGLES.PRES;
+  for (const k of CARREFOURS[carrefour]) if (k !== ici && active(zones[k]) && !(mobiles & (1 << k)) && loinLien(k) > REGLES.CEDE && resteA(k) > loin) { loin = resteA(k); cede = k; }
 }
 /** T441 : la zone k charge encore alors que mon joueur va vers une autre porte, fermée et plus proche (MARGE_CEDE m de marge : entre deux
  *  portes, rien ne bat). Rien d'elle n'est dessiné : elle s'arrête sans que rien ne se voie. */
