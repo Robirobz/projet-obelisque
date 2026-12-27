@@ -30,8 +30,6 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
 | T505 | **Louvre: fixes of review 1**: `louvre.md`; left: the tree (B874) | review | builder-visual | |
 | T566 | Real shops: rue Royale, Madeleine; dome (`docs/lieux/madeleine.md`) | review | builder-visual | not on iPhone |
-| T558 | **Notables around the square** (T555): US embassy, Rivoli front, Saint-Florentin, Orsay, Invalides | doing | builder-visual | East corners after PR #252 |
-| T566 | Real shops: rue Royale and Madeleine (`docs/lieux/commerces.md`) | doing | builder-visual | |
 | T558 | **Notables around the square**: Rivoli front, Saint-Florentin left | todo | builder-visual | |
 | T559 | **Split `haussmann`**, then Société générale seat, Lafayette Maison | doing | builder | |
 | T562 | **`champs`: Grand Palais porch, bridge, Marigny, statues** (B864) | doing | builder-visual | |
@@ -208,9 +206,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B825 | (T474) Original materials of the photos: 17 programs, 10 %, only if photos are withdrawn | todo |
 | B839 | (T531) `lieu`: 1.2 s waits for a barrier nobody sees | todo |
 | B840 | (T531) Open the sound before JOUER's tap | todo |
-| B856 | (T555) Notables to draw first: Assumption (`royale`), bank seat, third store (`haussmann`, full), Rivoli, Saint-Florentin, US embassy (hub) | todo |
-| B857 | (T555) Then the rank 2 ones marked B857 in `tools/lieux/*/notables.json`: belfry, theatres, statues, Orsay, Invalides | todo |
-| B856 | (T555) Notables to draw first: Saint-Augustin's dome down bd Malesherbes, Assumption (`royale`), bank seat, third store (`haussmann`, full), Rivoli, Saint-Florentin (hub) | todo |
+| B856 | (T555) Notables to draw first: Assumption (`royale`), bank seat, third store (`haussmann`, full), Rivoli, Saint-Florentin (hub) | todo |
 | B857 | (T555) Then the rank 2 ones marked B857 in `tools/lieux/*/notables.json`: belfry, theatres, statues | todo |
 | B896 | (T568) Ferns round the bronze tree | todo |
 | B864 | (T561) `champs`, first: Grand Palais porch, gilded bridge, Coq gate, Marigny (false block there), Clemenceau, de Gaulle | todo |
