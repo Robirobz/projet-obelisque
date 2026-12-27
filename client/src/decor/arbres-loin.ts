@@ -82,6 +82,9 @@ const BROUILLARD_CARTE = `#ifdef USE_FOG
  *  trouée (du feuillage à l'ombre, vu entre les feuilles). */
 export const ECRAN = { recul: 0.3, ombre: 0.42 } as const;
 const RECUL_CARTE = 0.4;
+/** T506 — le départ de tronc peint au bas de l'image (sous `sous`, m du modèle), que le vrai bois recouvre : près du joueur il est coupé. Un tronc entre la caméra
+ *  et le joueur s'efface (`efface.ts`), pas ce bout-là : il restait en l'air, un bloc noir coupé droit. Entre `de` et `a` m, il revient sans saut. */
+export const MOIGNON = { sous: 4.3, de: 14, a: 22 } as const;
 /** T392 — dessous sombre et cime claire de chaque couronne, le jour (m) : la cime d'un arbre se détache sur le bas de celui de derrière. */
 export const RELIEF = { bas: 0.62, haut: 1.18, de: 5, a: 11, /** part gardée près du joueur, qui n'en voit que le dessous */ pres: 0.4 } as const;
 /** T233 — part de la lumière des lampadaires (`LUM.lampes`, la nuit) que prend une image : les arbres proches, qui la recevaient
@@ -102,6 +105,8 @@ export function matriceMassif(m: THREE.Matrix4, x: number, y: number, hs: number
 
 /** Nombres par image dans la liste des massifs (`lointain.ts`) : x, y (simulation), échelle verticale, échelle horizontale, ton. */
 export const CARTE_N = 5;
+/** Hauteur et largeur (m) qu'aucune image de massif ne dépasse à l'échelle 1. */
+const CIME_MASSIF = 16;
 /** T392 : part de la largeur donnée par la liste (les images neuves emplissent mieux leur cadre ; moins de surface tramée). */
 const ETROIT_MASSIF = 0.82;
 let materiau: THREE.Material | null = null;
@@ -126,8 +131,23 @@ export function massifsJardin(scene: THREE.Scene, liste: readonly number[], gard
   if (wm) { wm.name = 'tuileries-massifs'; wm.userData.garde = garde; }
   return wm;
 }
-/** T490 : de même, ceux du bas des Champs-Élysées. */
-export function massifsChamps(scene: THREE.Scene, liste: readonly number[]): THREE.InstancedMesh | null { const wm = cartesMassifs(scene, liste); if (wm) wm.name = 'champs-massifs'; return wm; }
+/** Images d'arbres dans leur propre maillage, que des lieux remplacent. Écartées par le champ ;
+ *  leurs bornes sont posées ici : le drapeau `MASSIF_DRAPEAU` de leurs matrices fausserait celles que Three.js calcule. */
+function massifsBornes(scene: THREE.Scene, liste: readonly number[]): THREE.InstancedMesh | null {
+  const wm = cartesMassifs(scene, liste); if (!wm) return null;
+  wm.boundingBox = bornesMassifs(liste); wm.boundingSphere = wm.boundingBox.getBoundingSphere(new THREE.Sphere());
+  wm.frustumCulled = true; return wm;
+}
+/** T490 : ceux du bas des Champs-Élysées. */
+export function massifsChamps(scene: THREE.Scene, liste: readonly number[]): void { const wm = massifsBornes(scene, liste); if (wm) wm.name = 'champs-massifs'; }
+/** T495 : ceux de la fin du jardin et du Carrousel, que les lieux de l'est remplacent. */
+export function massifsLouvre(scene: THREE.Scene, liste: readonly number[]): void { const wm = massifsBornes(scene, liste); if (wm) wm.name = 'louvre-massifs'; }
+/** Boîte (repère de rendu) où tiennent toutes les images d'une liste, tournées comme on veut autour de leur axe. */
+export function bornesMassifs(liste: readonly number[]): THREE.Box3 {
+  const b = new THREE.Box3(), p = new THREE.Vector3();
+  for (let k = 0; k < liste.length; k += CARTE_N) { const l = liste[k + 3] * CIME_MASSIF / 2; for (const s of [-1, 1]) b.expandByPoint(p.set(liste[k] + s * l, s < 0 ? 0 : liste[k + 2] * CIME_MASSIF, s * l - liste[k + 1])); }
+  return b;
+}
 
 export interface ArbresLoin {
   /** Vrai quand la caméra a changé d'étage (sol ou ballon) : les listes sont à refaire sans attendre 4 m de marche. */
@@ -170,6 +190,8 @@ varying vec3 vCG; varying vec3 vCD; varying vec3 vCC; varying vec3 vCB; varying 
 	vec2 hp = vec2( dot( aX, hsel ), dot( aY, hsel ) );
 	#ifdef OMBRE
 	  hp = mix( hp, vec2( 0.0, ${f(CADRE.cy)} ), ${f(COQUE.serre.part)} * smoothstep( ${f(COQUE.serre.de)}, ${f(COQUE.serre.a)}, hdj ) );
+	#else
+	  hp.y = max( hp.y, mix( ${f(MOIGNON.sous)}, 0.0, max( instanceMatrix[0].w, smoothstep( ${f(MOIGNON.de)}, ${f(MOIGNON.a)}, hdj ) ) ) );
 	#endif
 	#ifdef USE_MAP
 	  vMapUv = ( vec2( mod( hq, 2.0 ), floor( hq * 0.5 ) ) + ( hp - vec2( ${f(CADRE.x0)}, ${f(CADRE.y0)} ) ) / ${f(CADRE.cote)} ) * 0.5;

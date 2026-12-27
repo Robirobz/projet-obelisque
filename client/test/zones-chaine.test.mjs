@@ -3,7 +3,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three';
 
-vi.mock('../../shared/lieux', async original => { const { ESSAIS } = await import('./chaine-essai.mjs'); return { LIEUX: [...(await original()).LIEUX.filter(z => z.nom === 'royale' || z.nom === 'tuileries'), ...ESSAIS] }; });
+vi.mock('../../shared/lieux', async original => { const { avecEssais } = await import('./chaine-essai.mjs'); return { LIEUX: avecEssais((await original()).LIEUX) }; });
 const M = vi.hoisted(() => {
   // jeu/zones.ts lit l'adresse de la page à son chargement : sans elle les zones sont coupées. Pas de `?zones=1` : comme en vrai.
   globalThis.location = { search: '?zonebase=http://essai/', protocol: 'http:' };
@@ -328,7 +328,9 @@ describe('loin de l\'obélisque', () => {
     ouvrirZone({ nom: 'oblique', aire: [{ kind: 'box', x: 196.5, y: 1105.6, hw: 152, hh: 10, tag: 'zone-aire', ca: 0.5, sa: Math.sqrt(0.75) }], solides: [], trottoirs: [] }, -2);
     try { const w = makeWalker(196.5, 1105.6, 0); for (let i = 0; i < 300; i++) stepWalker(w, 1, 0, DEFAULT_WALKER, [], DT);
       const v = (w.y - 1105.6) * 0.5 - (w.x - 196.5) * Math.sqrt(0.75); expect(v).toBeCloseTo(-10 + WALKER_R, 3); expect(dansAire(w.x, w.y, WALKER_R - 1e-3)).toBe(true);
-      const c = { x: 230, y: 1105.6, vx: 5, vy: 0 }; borner(c, 1); expect(c.vx).toBe(0);
+      const c = { x: 230, y: 1105.6, vx: 5, vy: 0 }; borner(c, 1);
+      // T499 : la part qui sort du mur est ôtée, celle qui le longe reste (5 m/s à 60° du mur : 2,5 m/s)
+      expect(c.vx * -Math.sqrt(0.75) + c.vy * 0.5).toBeCloseTo(0, 6); expect(c.vx * 0.5 + c.vy * Math.sqrt(0.75)).toBeCloseTo(2.5, 6);
     } finally { fermerZone('oblique', -2); }
   });
 });

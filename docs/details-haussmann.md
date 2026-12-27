@@ -214,7 +214,7 @@ Read on recent free street photos, straightened onto the plane of the front by a
 
 ## 7. Commerces du boulevard, hors grands magasins
 
-Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, budgets et ordre : `lieux/commerces.md`. Rang **P** = vitrine profonde, **E** = enseigne et teintes propres, **T** = devanture teintée. Positions au nu du mur, en mètres ; longueurs à ±2 m, déduites des points du relevé et des photos. Teintes prises sur la photo, donc salies par son jour : à éclaircir au dessin. « charte » = façade non vue, couleurs connues de la marque. Repère du lieu : s vers l'est, x- au nord. **Aucune photo utilisable du côté sud entre s 290 et 440** : devantures ordinaires en attendant. Sources : OpenStreetMap (ODbL, date du dernier passage), Panoramax (Ville de Paris / Immergis et nassigny, Licence Ouverte ; amicklew et benoitdd, CC BY-SA), photos regardées, aucune gardée.
+Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, budgets et ordre : `lieux/commerces.md`. Rang **P** = vitrine profonde, **E** = enseigne et teintes propres, **T** = devanture teintée. Positions au nu du mur, en mètres ; longueurs à ±2 m, déduites des points du relevé et des photos. Teintes prises sur la photo, donc salies par son jour : à éclaircir au dessin. « charte » = façade non vue, couleurs connues de la marque. Repère du lieu : s vers l'est, x- au nord. **Mis à jour le 27 décembre (T570)**, ces commerces sont posés : photos sphériques d'octobre 2026 au carrefour de la rue Tronchet, OSM de 2026 ailleurs. **Aucune photo utilisable du côté sud entre s 290 et 440** : devantures ordinaires en attendant. Sources : OpenStreetMap (ODbL, date du dernier passage), Panoramax (Ville de Paris / Immergis et nassigny, Licence Ouverte ; amicklew et benoitdd, CC BY-SA), photos regardées, aucune gardée.
 
 | s | m | Métier | Réel | Jeu | Devanture, store, enseigne | Vitrine | Rang | Source |
 |---|---|---|---|---|---|---|---|---|
@@ -225,18 +225,49 @@ Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, bud
 | s -34 à -20 | 14 | chaussures | Bocage | Bosquet | angle arrondi blanc, bandes de néon jaunes, glaces | souliers sur gradins | E | photo 02/25, OSM 07/26 |
 | s -34 à -26 | 8 | banque | BRED | Banque | blanc, vert d'eau | aucune | T | OSM 09/26 |
 | **Nord, entre les magasins** | | | | | | | | |
-| s 179–194 | 15 | pâtisserie | Michalak | Pâtisserie Mirliton | pierre, porte sculptée | gâteaux | T | OSM 12/26 |
-| s 195–216 | 21 | mode | Zara | Zarabelle | pierre à hauts jours noirs, petites capitales blanches à empattements | mannequins, lumière orangée | P | photo 02/25, OSM 09/26 |
+| s 179–194 | 15 | pâtisserie | Michalak | Pâtisserie Mirliton | dans le grand magasin : pas de devanture à elle, non dessinée | gâteaux | — | OSM 12/26 |
+| s 207–216 | 9 | mode | Zara | Zarabelle | pierre à hauts jours noirs, petites capitales blanches à empattements | mannequins, lumière orangée | P | photo 02/25, OSM 09/26 |
 | s 216–230 | 14 | mode | Mango | Manguier | pierre grise, capitales blanches larges | mannequins | E | photo 02/25, OSM 09/26 |
 | **Sud (x 14,6)** | | | | | | | | |
 | s -52 à -42 | 10 | voyages | EluxTravel | Voyages Alizé | noir `#271f1d`, capitales blanches | affiches | T | photo 02/25, OSM 04/25 |
 | s -40 à -28 | 12 | immeuble ancien à enseigne gravée | Aux Tortues | Aux Hirondelles | arc de pierre sculpté, lettres gravées | grille | T | photo 07/25 |
-| s -24 à -12 | 12 | boulangerie | Paul | Paulino | boiserie noire, store noir, capitales blanches à empattements | pains, viennoiseries | E | OSM 09/26, façade vue rue du Havre |
-| s 10 à 34 | 24 | sport | JD Sports | Jadis Sports | angle de deux niveaux, montants noirs, traits de néon jaune vif, lettres blanches | mur de chaussures | P | photo 02/25, OSM 07/26 |
-| s 72–82 | 10 | jouets | Pop Mart | Pop Martin | non vue, charte : rouge et blanc | figurines rondes | P | OSM 09/26 |
+| s -26 à -19, l'angle et 8 m de la rue Tronchet | 20 | boulangerie | Paul | Paulino | boiserie noire, store noir, capitales blanches à empattements | pains, viennoiseries | E | photo 10/26, OSM 09/26 |
+| rue Tronchet, (32 ; -15) | 8 | parfums | Guerlain | Guirlande | noir, capitales blanches espacées, « PARFUMEUR » | flacons | E | photo 10/26, OSM 02/26 |
+| rue Tronchet, (41 ; -14) | 8 | literie | Tempur | Tempérance | noir gris, capitales blanches | un lit | T | photo 10/26, OSM 07/26 |
+| rue Tronchet, (49 ; -14) | 8 | mode | Ilva | Ilvanelle | noir, capitales claires à empattements | mannequins | T | photo 10/26, OSM 02/26 |
+| angle de la rue Tronchet, (27 ; 31) à (44 ; 19) | 31 | sport | JD Sports | Jadis Sports | angle de deux niveaux, montants noirs, traits de néon jaune vif, lettres blanches | mur de chaussures | P | photo 10/26, OSM 07/26 |
+| s 64–97 | 32 | jouets | Pop Mart | Pop Kermesse | ouvert en septembre 2026, 800 m² sur trois niveaux d'un ancien hall de banque : arcades de pierre de deux étages à glaces noires, enseigne rouge et blanche | grosses figurines rondes, à nous | P | paris-friendly.fr, OSM 09/26 |
 | s 90–165 | 75 | en travaux | — | — | hauts jours noirs entre piliers de pierre | aucune | T | photo 02/25 |
 | s 172–182 | 10 | mode | & Other Stories | & Other Tales | non vue | mannequins | T | OSM 01/26 |
 | s 190–213 | 23 | sport | Adidas | Adelias | panneaux blanc grisé `#c8cec9`, baies noires, sigle blanc au-dessus des portes | mannequins, écran | E | photo 02/25, OSM 12/25 |
 | s 213–223 | 10 | boulangerie | Chez Meunier | Chez Moulin | granit, vitrine noire, capitales crème larges | pains | T | photo 02/25 |
-| s 223–290 | 67 | épicerie du grand magasin | Galeries Lafayette Gourmet | Galeries Fayolette Gourmet | granit brun, cadres noirs, lettres dorées, touches rouges | étals éclairés | E | photo 02/25, OSM 12/26 |
-| s 430–448 | 18 | banque | Société Générale | Banque | pierre, rouge et noir | aucune | T | OSM 08/26 |
+| s 223–290 | 67 | épicerie du grand magasin | Galeries Lafayette Gourmet | voir section 8 (T569) | granit brun, cadres noirs, lettres dorées, touches rouges | étals éclairés | E | photo 02/25, OSM 12/26 |
+| s 430–448 | 18 | banque | Société Générale | voir section 8 (T569) | pierre, rouge et noir | aucune | T | OSM 08/26 |
+
+## 8. Le bout est du boulevard (T569, 27 décembre 2026)
+
+Relevé : OpenStreetMap (données du 26 décembre 2026), photos de rue Panoramax (contributeur « amicklew », 19 février 2025, CC BY-SA 4.0 ; « immergis », 22 juillet 2025, Licence Ouverte), toutes regardées, aucune copiée ni gardée. Wikimedia Commons a refusé la recherche (trop de demandes) : non utilisé cette fois. Mètres de l'axe (`s`) et mur (`x`) du repère de `haussmann` ; longueurs à ±2 m, hauteurs à l'œil sur photo, ±10 %.
+
+### Le siège de la banque (s 363 à 448, sud)
+Jacques Hermant, 1906–1912, en partie inscrit. De l'ouest à l'est : rotonde (rayon 5,8 m), aile de neuf travées dont une de distributeurs (s 378), pavillon d'entrée de trois portes en avant de 90 cm (s 399 à 413), aile de dix travées, rotonde (rayon 5 m, l'agence).
+- Soubassement lisse 2,25 m ; arcades à refends jusqu'à 7,75 ; balcon continu 8,5 ; deux étages sous un entablement à 17,25 ; attique jusqu'à 21,6 ; comble d'ardoise, 25 m. Pavillon : fronton sculpté (24 à 28 m), figures de femmes à l'attique, haut toit carré, 34,5 m.
+- Portes noires à médaillons de bronze ; plaques noires à lettres blanches ; carré rouge et noir. Dans le jeu : « Société Généreuse », carré partagé en biais, rouge en haut, noir en bas, un trait blanc entre les deux.
+- La coupole de verre du hall ne se voit pas de la rue : non dessinée.
+
+### Les commerces
+
+| s | m | Métier | Réel | Jeu | Devanture, enseigne | Vitrine | Rang | Source |
+|---|---|---|---|---|---|---|---|---|
+| s 224–252, sud | 28 | épicerie de grand magasin | Galeries Lafayette Gourmet | Fayolette Gourmet | pierre, baies de fonte noire, lettres grises, marquise plate de fer et de verre | mur rouge, trois lampes rondes, étals | P | photo 02/25, OSM 12/26 |
+| s 252–297, sud et retour rue Scribe | 31 + 22 | maison, décoration | Galeries Lafayette Maison (35 bd Haussmann) | Fayolette Maison | la même ; écriture blanche au pinceau sur rouge à l'angle ; bannières rouges | meubles, vaisselle, tissus | P | photo 02/25 et 07/25, OSM 12/26 |
+| s 302, x 52 (17 rue Scribe) | 10 | mode | Uniqlo | Unikoto | blanc, carré rouge | portants | T | OSM 05/26 |
+| s 430–448, sud | 18 | banque, agence | Société Générale | Société Généreuse | rotonde du siège | aucune | — | OSM 08/26 |
+| s 461–495, x -36 (1-3 rue La Fayette) | 29 | mode | H&M | Henri & Mila | grand nom rouge manuscrit | mannequins | E | photo 02/25 |
+| s 472–477, x 22 à 43 | 26 | lingerie | Etam | Étamine | bandeau et cadres rouges | mannequins | E | photo 02/25 |
+| s 492–515, x 14 à 18 | 19 | beauté | Sephora | Séphirine | noir, capitales blanches | flacons | E | photo 02/25 |
+| s 492, x -18 (pointe) | 5 | fermé (chaussures) | Minelli, fermé | — | rideau | aucune | T | photo 07/25 |
+| s 504–512, x -16 | 9 | maroquinerie | Bottega Veneta | Bottega Laguna | vert sombre, capitales crème | sacs | T | OSM 12/26 |
+| s 505–514, x -33 | 9 | bar | Flores | Bar de l'Églantier | grenat, store | tables | T | OSM |
+
+Relevés, pas dessinés : France Chaussures (525), Haussmann à Paris (539), Ulla Popken (545), Exki (509) : hors de vue de ce qu'on atteint ; Il Gelato del Marchese, Chanel, Panasia, Lafayette Café : dans les magasins, sans devanture sur rue.
+Recherche des noms sur le web, le 27 décembre : aucun commerce trouvé sous « Société Généreuse », « Séphirine », « Henri & Mila », « Bottega Laguna », « Unikoto », « Bar de l'Églantier » (voisins : Grace & Mila, L'Églantine). INPI : à vérifier à la main.

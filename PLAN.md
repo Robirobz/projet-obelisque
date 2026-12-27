@@ -1,13 +1,13 @@
 # Projet Obélisque — shared plan
 
-The single place where every agent reads what is open and who is on it. `CLAUDE.md` and `docs/domaines/` explain why. What is finished (done list, log, closed backlog, past decisions) is in `PLAN-archive.md`. `PROGRESS.md` is the technical log of each pass.
+The single place where every agent reads what is open and who is on it. `CLAUDE.md` and `docs/domaines/` explain why. What is finished (done list, log, closed backlog, past decisions) is in `PLAN-archive.md`.
 
 ## How to use this file
 
 1. **Read** `CLAUDE.md`, then only your task's row: `grep -n '^| T18 ' PLAN.md`, then the `docs/domaines/` files of the paths you will touch (table in `CLAUDE.md`). Do not read the whole file.
-2. **Claim** a task before starting: set `Status` to `doing` and put your name in `Owner`. Commit that change first, so two agents never take the same task.
+2. **Claim** a task before starting: set `Status` to `doing` and put your name in `Owner`. Commit that first.
 3. **One task, one owner.** If you need a piece of someone else's task, add a note under it instead of editing their work.
-4. **Finish** by setting `Status` to `review` or `blocked` (`docs.mjs` refuses a `done` row here), with `Result` in at most 600 characters (state, what remains, limits), and add a line to the top of "Log" in `PLAN-archive.md` (never here). Never paste long results in a row: the detail goes to the task's section of `PROGRESS.md`.
+4. **Finish** by setting `Status` to `review` or `blocked` (`docs.mjs` refuses a `done` row here), with `Result` in at most 600 characters (state, what remains, limits), and add a line to the top of "Log" in `PLAN-archive.md` (never here). The detail goes to the task's section of `PROGRESS.md`.
 5. When a task is merged, the orchestrator (or the merger) moves its row to "Tâches terminées" in `PLAN-archive.md` and adds one line at the top of "Done" there; nothing about it stays in this file. A backlog row that is settled moves to "Backlog clos" there with its reason; if an idea remains, a short row keeps it here under the same ID. `node test/docs.mjs` fails above 50,000 bytes.
 6. **New ideas** go in the backlog (one line, at most 200 characters) under an ID reserved for you in your brief; never pick one yourself (the orchestrator gives them out, `CLAUDE.md` §9). No reserved ID left: put the line in your report instead. Do not start them unless the owner or the orchestrator ordered them into "Next".
 7. **Never mark `done` on trust.** `done` means the checks in `CLAUDE.md` section 7 ran and passed. If something was only checked in emulation, say so.
@@ -19,6 +19,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | What | Since |
 |---|---|---|
 | H7 | The game publishes itself at https://guillim.github.io/projet-obelisque/ (live since 23 Dec): try it on his iPhone. The card on his blog's `/about` opens that address; the old copy at `/products/obelisque/` stays online, unlinked | 23 Dec |
+| H8 | Louvre: redeploy the Render server (cuts games; closed online until then)? `ab` run? Try it on his iPhone (arc, pyramid, quays) | 27 Dec |
 
 ## Next (ordered)
 
@@ -26,14 +27,16 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
+| T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
+| B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
+| B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
+| B886 | Rivoli railings: bars dashed from 6 m (alpha) | todo | | T580 |
+| B883 | Closed gate of `quai`: wall and road paler than open; `carrousel`, `carree` still cut from `louvre` v4 | todo | | T580 |
+| B878 | Quays: flat left-bank wall, repeated façades, small barges | todo | | T580 |
+| B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
-| T551 | **Boulevard finishing**: visible barrier, ghost building, leaf shreds, cut signs, dresses | doing | builder-visual | Review of 26 Dec |
-| T556 | Split `royale` at the Madeleine | doing | builder | Before its shops |
-| T557 | Real shops: Havre, then the other places | todo | builder-visual | |
-| T558 | **Notables around the square** (T555): US embassy, Rivoli front, Saint-Florentin, Orsay, Invalides | todo | builder-visual | East corners after PR #252 |
-| T559 | **Split `haussmann`**, then Société générale seat, Lafayette Maison | todo | builder | After T551 |
-| T562 | **`champs`: Grand Palais porch, bridge, Marigny, statues** (B864) | doing | builder-visual | |
-| T563 | **All bikes ridable, wherever they are** (owner, 26 Dec) | todo | builder-gameplay | As the garden's 6 (`G_VELO`, `montures.ts`): those drawn in every street pack (`velo`: take them out of the pack's mesh and solids, pack version up) and new ones in the square's empty `RACKS`; a new place's bikes too |
+| T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
+| T558 | **Notables around the square**: Rivoli front, Saint-Florentin done (T506) | doing | other session | With T504 (B876) |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Adjust, no rewrite, stay on WebGL2. Owner's limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Done: people (T73–T78, T83, T89), trees and sky (T80, T88), ground (T81), façades (T84). Since: light, stone, far trees (T91–T95, T141), night city, far people (T250–T262), nothing hides the player (T263, T290), hero stance, ground, groups (T272, T291–T297). Now: T295 (daylight), an independent look at the people |
 
 ## Backlog (not ordered, not started)
@@ -48,17 +51,17 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B741 | After T392: give the zones' trees a chosen look (`poserAllure`) and redraw the baked tree shadows on the new outlines |
 | B531 | Found in T250: the railing of the east garden gate (by the Tuileries terrace wall, another mesh than the west fence of `bords.ts`) still has fat matte-yellow pyramid tips; give it the slender gilded spearheads of T250 (`GRILLE`) |
 | B283 | After T111: the loggia glass mask (1024 × 512) could be stored at half width (about −1.4 MB of GPU memory) if soft glass edges on the pavilions hold up close; each pavilion flank repeats one bay variant three times. |
-| B249 | Climbing (T56c): relay the path length and the edge's normal with a gesture (a relayed player's pose assumes 1.1 m; hands are set along the perpendicular of the gesture, off the edge line on oblique approaches). Since 23 Dec also the post's centre and radius and the edge share of a jump down (`px`, `py`, `pr`, `b`): a relayed player's bollard move is drawn as the one-hand vault, not the leapfrog. |
+| B249 | Climbing (T56c): relay the path length and the edge's normal with a gesture (the pose assumes 1.1 m; hands sit off the edge line on oblique approaches). Since 23 Dec also the post's centre and radius and the edge share of a jump down (`px`, `py`, `pr`, `b`): a relayed bollard move is drawn as the one-hand vault, not the leapfrog. |
 | B492 | Server (T221, B247): gestures between two people on top. `server/index.ts`: feet within 0.35 m of each other (`memeNiveau`) instead of `low`, height carried in `take`, `npc`, `guard`; then lift the online limits (`niveauDistant`, `findTake`, `npcTarget`) and send the friend message from a top. Detail: `PLAN-archive.md` |
 | B362 | After T146: within 0.3 m of a kerb the standing height is a ramp (`groundSmooth`), so soles float or sink by 2.5 to 7 cm there; seen in close-up only. Fix: a step up in time or a height per foot. Detail: `PLAN-archive.md` |
 | B2 | Battle-royale style mode, the owner's second gameplay option after free roam |
 | B10 | Kerbs: the island and the 8 corner areas are flat paint, cars drive over them freely; decide whether kerbs should slow or block cars |
 | B14 | (T119: add each clip with the feature that plays it) The pack also has `Consume`, `Interact`, `PickUp_Table`, `Sitting_*`, `Idle_TalkingPhone_Loop` (B4) and `Driving_Loop` (driver visible in the car, B19). Add them to `CLIPS` in `tools/anim/retarget.py`, about 3 to 6 KB each |
-| B25 | (bus shelter redone by T252) (partly in T123: obelisk cabinet, LED masts, stored barrier stacks; what is left and why: `decor.md`, T123) Details of the real square not built, or only approximate: small furniture, signal boxes, lane separators, planters, plaques, stickers, LED masts, lowered kerbs, kerb line, event layer. Lists: rows B12, B24, B25, B29, B30, B32, B36 of "Triage of 23 Dec" in `PLAN-archive.md` |
+| B25 | (partly in T123, T252: obelisk cabinet, LED masts, stored barrier stacks; what is left and why: `decor.md`, T123) Details of the real square not built, or only approximate: small furniture, signal boxes, lane separators, planters, plaques, stickers, LED masts, lowered kerbs, kerb line, event layer. Lists: rows B12, B24, B25, B29, B30, B32, B36 of "Triage of 23 Dec" in `PLAN-archive.md` |
 | B28 | Pedestrians' answers to emotes are decided on each phone and not relayed, so two players can see the same pedestrian answer differently (the gestures themselves were done in T119) |
 | B31 | After T21: **same rules for everyone**: pedestrians should also stop an AI car by standing in its way, take it, drive off and leave it. Looked at in T121, not started: needs a driving mind for NPCs and a server that knows them. Detail: `PLAN-archive.md` |
 | B54 | Performance lead (T7 review): opaque objects are sorted by material before depth, so the ground shader runs under most things. `ground.renderOrder` tried twice (1, then 0.5) without a gain: no third try without a measured frame time. Detail: `PLAN-archive.md` |
-| B68 | (T123: not settled. Do B307 first: no modelling shows on black metal. Then sculpt offline: the code figures are 0.9–1.4k triangles at 8 cm cells, faces and hands need about 3 cm; pack weight not measured. Horses are boxes in `bords.ts`) Statues, Marly horses and fountain figures are smooth forms with no faces, hands or drapery; from far they read as hooded blobs. Sculpt them offline (baked meshes, like the characters) if the owner wants monuments at close range |
+| B68 | (T123: not settled. B307 first: no modelling shows on black metal. Then sculpt offline: code figures have 8 cm cells, faces and hands need about 3 cm; pack weight not measured. Horses are boxes in `bords.ts`) Statues, Marly horses and fountain figures are smooth forms with no faces, hands or drapery; from far they read as hooded blobs. Sculpt them offline (baked meshes, like the characters) if the owner wants monuments at close range |
 | B77 | After T8, cars: metallic flake in the paint; tint of the far-side windows; draw the supermini at the collision length or give each model its own collision length in `shared/car.ts` (a sim change, needs the owner's agreement); send a brake flag so other players' brake lights do not rely on an estimate |
 | B72 | (T130 did the fall forward and the prone get-up) Still open: a real pivot clip, start/stop clips. Neither pack has them: write them with `Body` of `tools/anim/prise.py` (PROGRESS, T129). A forward fall must still raise `tilt` (T116 reads it in `guet.ts`). |
 | B102 | (T123: not reached) T40: lay the far blocks out from OpenStreetMap building footprints (today hand-laid from the real plan), and bend the Seine west of the bridge as in reality once T38 shows the water (the pylon bridge sits on a straight river). |
@@ -74,7 +77,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B424 | T184: with 47 players in view the lightest bodies left are 114,886 triangles (1,348 for h1, 3,216 for f1 of which 828 hair cards) and the frame is 356,994 over 350,000; draw a far player who stands or walks beyond about 14 m as his model's crowd body (750 / 300 / 110 triangles; needs the player's jacket in the crowd shader), and fewer or batched name labels (8 draw calls, 146 in that view) | todo |
 | B425 | T184: a change of detail level is still a pop per person (the dissolve of `matFondu` only serves a change of body); give level changes caused by the load the same screen-door dissolve (per-instance `trame`, both levels drawn 0.3 s), and look at the passage frame by frame in a browser | todo |
 | B130 | `t5` needs ~20–25 min (renders every frame on purpose; cap 40 min since T57): make it cheaper (the 30 s page-load limit was fixed by T85) |
-| B259 | T99 turns the drawn body to a heading set by a gesture (strike, hit reaction, hug, bat swing) at 20 rad/s instead of in one image; in vitest the body is on target before contact, but no browser step was rerun: check that fists, feet, hug arms and the bat still land (`punch`, `kick`, `t44`, `calin`, `t5`, `casse`, `batte-personnes`), and look at a staggered person turning to face the attacker (found in T99) |
+| B259 | T99 turns the drawn body to a heading set by a gesture (strike, hit reaction, hug, bat swing) at 20 rad/s instead of in one image; on target before contact in vitest, no browser step rerun: check that fists, feet, hug arms and the bat still land (`punch`, `kick`, `t44`, `calin`, `t5`, `casse`, `batte-personnes`), and look at a staggered person turning to face the attacker (found in T99) |
 | B260 | After a browser run of `marche` and `anim` on T99: give « demi-tour » a ceiling in `test/marche-seuils.json`, lower « arret sprint pieds » (0.22) and « arret marche pieds » (0.08) to the new measures, and look at « depart sprint mains » from each standing arm stance (9.0 cm on the vitest bench against a 9.5 ceiling) (found in T99) |
 | B163 | People pack (T74 review, point 5; hair and skin part done in T100): h3 still has no hair variant and f1 keeps light streaks at the temple under a dark tint; the frame-by-frame look at the level switches (13 m, 30 m), at the swap in view beyond 22 m and at car entry and exit with pack models is not done |
 | B172 | Shadows beyond the ground and kerbs (T81): lawns, gardens, far ground, cars, people and barriers do not receive the dynamic shadow; none is nearly free (T115). Whole text in `PLAN-archive.md` |
@@ -153,10 +156,10 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B624 | T296: time the Christmas fir on a phone (alpha-tested palms fill the screen at 5 m); add the view to `test/ab.mjs`. |
 | B619 | T297: digger cab panes are dark mirrors (seat seen from the front only); coach and van glazing shows nothing inside |
 | B640 | T340: at the game camera only the speaker's moving arm reads; lever left: a closer or lower camera by a group |
-| B500 | T231, seen in the Christmas world before and after it: the greenery drapes over the Tuileries wall (`verdureMur`, `lointain.ts`) read as teal faceted crystals beside the white trees (east side at the game camera); give them the frost tone of the far masses |
-| B504 | After T233, T250: the tree atlas holds 3.9 cm per texel and the pictures stay whole at any distance from the ground (T250's bowl only covers their foot, with the leaf tile at 2.7 cm), so the enlarged soft leaves remain within about 11 m; a 1024 px atlas (about +200 KB in the page, or in the optional pack, B352) or a fine leaf grain multiplied near the camera (one more texture read on crown pixels: measure it) |
+| B500 | T231, Christmas world: the greenery on the Tuileries wall (`verdureMur`, `lointain.ts`) reads as teal faceted crystals beside the white trees (east side); use the frost tone |
+| B504 | After T233, T250: the tree atlas holds 3.9 cm per texel and the pictures stay whole at any distance from the ground (T250's bowl only covers their foot, with the leaf tile at 2.7 cm), so soft leaves remain within about 11 m; a 1024 px atlas (about +200 KB, or in the optional pack, B352) or a fine leaf grain near the camera (one more texture read: measure it) |
 | B537 | Found in T253: Christmas world, game camera at (36, 14) facing north: a flat dark green triangle fills mid-frame, before and after T253 (`planches/T253/4-nuit-noel-avant-apres.jpg`, last row). | todo | builder-visual | |
-| B554 | Left from T263 (was in T256): the plain grey strip behind the Tuileries wall when the camera is in the garden (gravel or planted border, nearly free), and the wall's top floating like a slab seen from a balloon at (118, 45), 12 m up | later |
+| B554 | T263: the plain grey strip behind the Tuileries wall when the camera is in the garden (gravel or planted border, nearly free), and the wall's top floating like a slab seen from a balloon at (118, 45), 12 m up | later |
 | B555 | T263: a parked car hides the player behind it (28 % at (−92.9, −49.1, π)); should parked cars follow `decor/devant.ts`? (dark stage and mosaic: done, T290) | later |
 | B600 | T281: AI lanes stop at y = 302. |
 | B646 | T341: a rim sitter who cannot get down straight ahead still drifts down; a rim pair seemed to hug while seated (seen once, not reproduced) |
@@ -198,7 +201,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B790 | (T432) Inside the concert audience, (72, −72) at 90° and 135°: 368,000 to 408,000 triangles, some 175,000 of them people. Idea: far shapes for `ornements` |
 | B748 | T402 : `haussmann` à 40 appels sur 40 et 97 % des triangles : réunir des feuilles de peinture avant tout ajout | todo |
 | B714 | Église, terrasses à massifs et semis de statues encore hors de la bibliothèque des lieux (T363) | todo |
-| B716 | T363 : avant un lieu au sud, découper le lointain de la rive gauche (`lointain-ville`, `t210-massifs`) en pièces remplaçables ; l'ouest est fait (T490) | todo |
+| B716 | T363 : avant un lieu au sud, découper le lointain rive gauche (`lointain-ville`, `t210-massifs`) en pièces remplaçables | todo |
 | B717 | T363 : brouillon `rue` autour d'une place à monument : façades et voitures manquent derrière | todo |
 | B722 | T371: re-bake the 300-triangle crowd bodies: their switch shows (h4) | todo |
 | B816 | (T444) `hd.mjs` décrit encore l'ancien départ ; finesse au minimum, les photos lient 19 programmes en jeu | todo |
@@ -206,11 +209,17 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B825 | (T474) Original materials of the photos: 17 programs, 10 %, only if photos are withdrawn | todo |
 | B839 | (T531) `lieu`: 1.2 s waits for a barrier nobody sees | todo |
 | B840 | (T531) Open the sound before JOUER's tap | todo |
-| B856 | (T555) Notables to draw first: Saint-Augustin's dome down bd Malesherbes, Assumption (`royale`), bank seat, third store (`haussmann`, full), Rivoli, Saint-Florentin, US embassy (hub) | todo |
-| B857 | (T555) Then the rank 2 ones marked B857 in `tools/lieux/*/notables.json`: belfry, theatres, statues, Orsay, Invalides | todo |
+| B856 | (T555) Notables to draw first: Assumption (`royale`) | todo |
+| B857 | (T555) Then the rank 2 ones marked B857 in `tools/lieux/*/notables.json`: belfry, theatres, statues | todo |
+| B896 | (T568) Ferns round the bronze tree | todo |
 | B864 | (T561) `champs`, first: Grand Palais porch, gilded bridge, Coq gate, Marigny (false block there), Clemenceau, de Gaulle | todo |
-| B865 | (T561) `champs`, then: four garden pavilions, three basins, Jean Moulin; tulips and `Salon` only if the owner agrees | todo |
-| B818 | (T481) Les bassins des Tuileries sont remplis de bandes de solides qui se chevauchent : un corps posé dedans (atterrissage au ballon, à vérifier) y reste, debout sur l'eau, le repoussement ayant un point fixe entre deux bandes | todo |
+| B866 | (T563) Parent and child packs read each other: a new version needs a copy first | todo |
+| B867 | (T563) Racks show before bikes behind a barrier | todo |
+| B865 | (T561) `champs`, then: four garden pavilions, Jean Moulin (1,000 triangles left) | todo |
+| B904 | (T572) `champs`: climb the palace steps (flat world: raised floor or gesture) | todo |
+| B906 | (T573) `champs`: Petit Palais porch, (-481 ; -140) heading 225: the raised camera sees sky through missing faces of the pack | todo |
+| B870 | (T490) Louvre notables marked B870 in `tools/lieux/*/notables.json`: Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
+| B818 | (T481) Bassins des Tuileries, bandes de solides qui se chevauchent : un corps posé dedans (ballon, à vérifier) reste debout sur l'eau | todo |
 
 ## For later: multiplayer and server deployment
 
@@ -236,7 +245,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B90 | Pseudo (T35): no bad-word filter on typed names; decide with the owner before a public server (T9, T10) | later |
 | B92 | Multiplayer: a remote player's name label texture (256×64) is created when they join, a first-use upload in play (T34 covers solo only): pool the labels or use one atlas | later |
 | B105 | Running hug between two players: the goal is frozen on the other's delayed position, so under load they can stop farther apart than planned (0.84 m seen; end of gesture at 0.60 m once in three runs). `multi.mjs` tolerates it, the cause remains | later |
-| B106 | T39 review: AI traffic is server-owned, so one idle player standing under a lifted gate holds a whole lane for everyone (the car behind waits for the walker, the gate stays up). Needs a rule: the car goes around, or the gate ignores a player idle for more than a few seconds. | later |
+| B106 | T39 review: AI traffic is server-owned, so one idle player standing under a lifted gate holds a whole lane for everyone (the gate stays up). Needs a rule: the car goes around, or the gate ignores an idle player. | later |
 | B111 | T49: another player's car smoke is deduced from its position only (state carries no speed); add a `multi` check with a sliding remote car seen from the second client. | later |
 | B179 | Un serveur qui répond à une demande de voiture après 1,5 s : la réponse est ignorée par le client, la voiture reste au nom du joueur (déjà sur main). | later |
 | B202 | `multi.mjs` hung for 20 min on 22 Dec, cause not found (T86 stopped optimising it). Before T9: bound every wait with a message saying what was awaited. | later |
@@ -247,7 +256,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B378 | Carried things in a hug or a hold (T158): they fade out for both people instead of being avoided; make the partner's hands land on the backpack (the hug's trunk template of `calin.ts` grown by the bag) so the bag can stay |
 | B379 | Patterns and carried things on the ten fallback profiles (T158: pack bodies only; without the pack nobody has a pattern or an object, nor the player his jersey) |
 | B382 | Multiplayer server: joining and leaving in a loop starves it (each entry replays up to 406 messages; at 189 entries/s from one address an honest phone gets 1.6 snapshots/s instead of 15; memory stays flat and it recovers when the script stops). Fix: a cadence on `bonjour` in `server/prises.ts`, or send the knocked props as one message | T156 review, 24 Dec |
-| B383 | Multiplayer server: the 24 h traffic guard (`server/garde.ts`) also counts HTTP answers, so a loop of plain `GET /health` can lock players out for 24 h. Fix: count sockets only. The month (5 GB) is not held by it: 500 MB a day is 15 GB a month; `TRAFIC_PLEIN` can be lowered in Render without code | T156 review, 24 Dec |
+| B383 | Multiplayer server: the 24 h traffic guard (`server/garde.ts`) also counts HTTP answers, so a loop of plain `GET /health` can lock players out for 24 h. Fix: count sockets only. 500 MB a day is 15 GB a month, over the 5 GB: `TRAFIC_PLEIN` can be lowered in Render without code | T156 review, 24 Dec |
 | B627 | T316: reserve passers-by of a zone and seated people who saw a blow do not step away | later |
 | B664 | A person who talks, at the 14/16 m body swap: a hand moves up to 11 cm in the swap frame at some instants of the talk loop (same on the base without T304; bench, two people) | later |
 | B690 | T350: zone passers-by given loop 4 (`vie-zones.ts`) keep one frozen image beyond 14 m: give them a turn of talk |
@@ -264,7 +273,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B784 | T412: zone strollers only use the seats of those seated at load (28, 8), other chairs stay empty; no walker spawns near the Madeleine, so the same sitters return in a long session | later |
 | B786 | Rue du Havre is asked for only once the gate of rue Tronchet is out of sight: up to 7 s of wait at its barrier | todo |
 | B792 | MONTER shows for half a second when sprinting past a car (T433) | later |
-| B380 | After T159: the pediments' tympana are flat triangles with a baked shadow; the real ones carry sculpted groups. At the game camera a tympanum is about ten pixels high, so try a relief painted in a small texture or in vertex colours on a finer mesh, judged at 30 m and from the square; no new draw call. |
+| B380 | After T159: the pediments' tympana are flat triangles with a baked shadow; the real ones carry sculpted groups. About ten pixels high at the game camera: try a relief painted in a small texture or vertex colours, judged at 30 m; no new draw call. |
 | B381 | After T159: the greenery drapes on the Tuileries wall (`verdureMur`) and the garden masses right behind it keep polygonal outlines at 25 m. A leaf fringe on their outline as for the first tree rows (T88) would soften them; alpha-tested, so to be timed on the wall view (`t111-mur`) first. |
 | B386 | `check --fast` under 1 min: still about 52 s on the Mac, 2m20 to 4m40 on GitHub. Left: computation (`alloc-nuit`, `noel-foule`, `sosies`, `chute-avant`, `alloc-noel`) and imports (8 %). `--isolate=false` on the whole suite hangs (T223); options: pure files only, fewer frames in `jauge-alloc` once the profiler's own objects are filtered out, shards in CI. | |
 | B541 | Found at the merge of T244 and T251: `camion-porte.test.ts` (T240) takes about 40 s alone and its longest case has a 60 s limit, so it fails in `--fast` when two or three agents run checks at the same time (24 Dec: red here at a load of 16, green alone and on GitHub, same commit). Make the simulated runs shorter or split them; do not raise the limit first |
@@ -274,3 +283,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B575 | Found in T260, tree part done by T271 (narrow copies): windows in relief north of the crossing (after B580) |
 | B595 | Zones: rue Royale railing at x 27.4 (y 560–600) and lamp at (−60.2, 596) said to cross the hero; not reproduced (T290, captures) | later |
 | B819 | (T510) Christmas with the people pack not measured (400k triangles); hatched rink snow bank; grey stadium side walls; biathlon knock-down while aiming not handled | todo |
+| B900 | (T570) Shops left out: Café Grenat, rue Auber, works at s 110–165 | todo |
+| B908 | (T575) Sit on the six `Salon` seats | todo |
+| B901 | (T570) `caches.py` for other full packs (`champs` done) | todo |
+| B898 | (T569) `brouillon.py`: shop on a wall under 7 m opens a hole (`vides` stale), fixed for `commerces_est` only | todo |

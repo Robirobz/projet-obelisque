@@ -2,7 +2,7 @@
 // sol sur tous les téléphones. Rien ici n'est solide : décor pur, la simulation l'ignore. Rendu : `sol-vivant.ts`.
 // Rien n'est semé également : les feuilles s'amassent au pied des bordures, des poteaux et des clôtures puis filent dans le vent, les
 // gobelets et les tracts restent où l'on s'arrête (camion, concert, corbeilles), l'eau dort dans les creux et le long des caniveaux.
-import { BINS, CHANTIERS, groundAt, HERAS_LINES, inWorld, KERB_H, METRO, MORRIS_COLS, SHELTERS, STATICS, staticGap, surfaceAt } from '@shared/world';
+import { BINS, CHANTIERS, groundAt, HERAS_LINES, inWorld, KERB_H, METRO, MORRIS_COLS, SHELTERS, STATICS, staticGap, surfaceSansSorties as surfaceAt } from '@shared/world';
 import { RAISED } from '../marks';
 import { SH } from '../soleil';
 import { bruit, FLAQUES } from './sol-humide';

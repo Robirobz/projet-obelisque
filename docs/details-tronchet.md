@@ -10,11 +10,11 @@ Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, bud
 | 672–687 | 15 | café | Café Madeleine | Café de la Colonnade | grand store rouge `#cd665b`, lettres dorées sur le lambrequin | terrasse serrée | E | photo 10/26 |
 | 687–692 | 5 | mode | Kujten | Kujtali | pierre, capitales noires posées dessus | mailles | T | photo 10/26 |
 | 693–701 | 8 | chocolat | Michel Cluizel | Cluzeraie | store et bandeau noir vert `#060807` | boîtes | E | photo 10/26 |
-| 701–711 | 10 | marine | Saint James | Saint-Jacques | stores bleu nuit `#131118`, bois brun | tricots rayés | E | photo 10/26 |
+| 701–711 | 10 | marine | Saint James | Saint-Corentin | stores bleu nuit `#131118`, bois brun | tricots rayés | E | photo 10/26 |
 | 711–716 | 5 | opticien | Centrale d'Optique | Optique Belleroche | boiserie brune, capitales dorées | lunettes | T | photo 10/26 |
 | 743–754 | 11 | mode | COS | Kozème | grande glace à montants d'acier, pierre | mannequins sobres | E | photo 10/26 |
 | 754–761 | 7 | couteaux | La Grande Coutellerie | Au Fil d'Acier | noir, plafond de lampes rondes | couteaux | T | photo 10/26 |
-| 762–771 | 9 | mode enfant | Petit Bateau | Petit Voilier | devanture blanc cassé `#75746d` à l'ombre, capitales bleu marine | petits cirés, bateaux | P | photo 10/26 |
+| 762–771 | 9 | mode enfant | Petit Bateau | Bambin Baleine | devanture blanc cassé `#75746d` à l'ombre, capitales bleu marine | petits cirés, bateaux | P | photo 10/26 |
 | 771–789 | 18 | fermé, à louer | — | — | deux devantures noires | affiches | T | photo 10/26 |
 | 790–800 | 10 | mode enfant | Ikks Junior | Iksolo Junior | gris très clair, deux stores blancs | mannequins | T | photo 10/26 |
 | 801–814 | 13 | mode enfant | Jacadi | Jacadabra | ardoise bleutée `#1c201f`, cursive blanche, baie blanche à l'étage | petits habits | E | photo 10/26 |

@@ -66,8 +66,8 @@ describe('T322 : la Madeleine et ses platanes, vus de la place', () => {
     expect(m.i.length / 3).toBeLessThan(500);
   });
   it('rien ne dépasse de l\'église de la zone, qui l\'enveloppe quand la rue est ouverte (le témoin : 0,4 m plus au sud, il dépasse)', async () => {
-    const C = ZONES.find(z => z.nom === 'royale')!, t: string = readFileSync('public/zones/' + nomPaquet(C), 'utf8'), Z = lirePaquet(await decompresser(deBase64(t)), C, t.length), eglise = new THREE.Group();
-    for (const q of Z.mailles.filter(q => q.nom.startsWith('royale-eglise'))) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(q.att.position.a), 3)); g.setIndex([...q.idx!]); eglise.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }))); }
+    const C = ZONES.find(z => z.nom === 'madeleine')!, t: string = readFileSync('public/zones/' + nomPaquet(C), 'utf8'), Z = lirePaquet(await decompresser(deBase64(t)), C, t.length), eglise = new THREE.Group();
+    for (const q of Z.mailles.filter(q => q.nom.startsWith('madeleine-eglise'))) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(q.att.position.a), 3)); g.setIndex([...q.idx!]); eglise.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }))); }
     eglise.updateMatrixWorld(true);
     const m = new Maille(lumiere), r = new THREE.Raycaster(), n = new THREE.Vector3(), d = new THREE.Vector3(); madeleine(m);
     const dehors = (sud: number): number => { let k = 0; for (const o of [[3, 6, -440], [-15, 6, -460], [28, 6, -470]].map(p => new THREE.Vector3(...p))) for (let i = 0; i < m.i.length; i += 3) {

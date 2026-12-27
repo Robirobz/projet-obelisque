@@ -4,9 +4,9 @@ import * as det from './maths';
 import { ecartV, enHauteur, rayonV, type CarState } from './car';
 import { collideStatics, crosses, horsVoitures, makeWalker, WALKER_R, type WalkerState } from './walker';
 import { DEUX_ROUES, DR_MOTO } from './deux-roues';
-import { G_MOTO, G_SCOOTER, GENRES, PARC, rondsParc } from './montures';
-import { boxU, boxV, deplacerRond, poserRonds, propNearest, pushFromProps, SCOOTER_R, SCOOTERS, STATICS, type Prop, type StaticShape } from './world';
-import { borner, dansAire } from './zones';
+import { G_MOTO, G_SCOOTER, G_VELO, GENRES, PARC, rondsDe } from './montures';
+import { boxU, boxV, deplacerRond, poserRonds, propNearest, pushFromProps, SCOOTER_R, SCOOTERS, STATICS, VELOS_PLACE, type Prop, type StaticShape } from './world';
+import { borner, dansAire, ZONES } from './zones';
 
 // Conduite et cotes de chaque genre d'engin : montures.ts (la trottinette est le genre 0 : 7,2 m/s, 26 km/h).
 export const FY_TROTT = GENRES[0].fy, V_TROTT = GENRES[0].v, FREIN_TROTT = GENRES[0].frein;
@@ -42,19 +42,41 @@ export function makeTrotts(): Trott[] {
     return { x: rond.x, y: rond.y, h, x0: rond.x, y0: rond.y, h0: h, prise: false, rond, genre: 0, absente: false, garee: null };
   });
 }
+type Place = readonly [number, number, number, number];
+const garer = (l: readonly Place[]): Trott[] => rondsDe(l).map((rond, i) => { const [genre, x, y, h] = l[i]; return { x, y, h, x0: x, y0: y, h0: h, prise: false, rond, genre, absente: true, garee: null }; });
 /** Les engins du parc, absents tant que le jardin est fermé (`veillerZone`). */
-export const makeParc = (): Trott[] => rondsParc().map((rond, i) => { const [genre, x, y, h] = PARC[i]; return { x, y, h, x0: x, y0: y, h0: h, prise: false, rond, genre, absente: true, garee: null }; });
+export const makeParc = (): Trott[] => garer(PARC);
+/** T563 : les autres vélos, ceux des arceaux de la place puis ceux de chaque zone du catalogue, présents avec leur sol. */
+export const makeVelos = (): Trott[] => garer([VELOS_PLACE, ...ZONES.map(z => z.velos ?? [])].flat().map(([x, y, h]): Place => [G_VELO, x, y, h]));
+/** T563 : les scooters garés dans les zones du catalogue, de même. */
+export const makeScooters = (): Trott[] => garer(ZONES.flatMap(z => z.scooters ?? []).map(([x, y, h]): Place => [G_SCOOTER, x, y, h]));
 /** Les scooters et motos garés de la place, dans l'ordre de DEUX_ROUES (les derniers de `props`) : pris une première fois, chacun devient un engin comme ceux du parc. */
 export function makeDeuxRoues(props: readonly Prop[]): Trott[] {
   const base = props.length - DEUX_ROUES.length, ronds = DEUX_ROUES.map((d): StaticShape => ({ kind: 'circle', x: d.x, y: d.y, r: GENRES[G_MOTO].r, tag: 'monture' }));
   poserRonds(ronds, false);
   return DEUX_ROUES.map((d, i) => ({ x: d.x, y: d.y, h: d.h, x0: d.x, y0: d.y, h0: d.h, prise: false, rond: ronds[i], genre: d.modele === DR_MOTO ? G_MOTO : G_SCOOTER, absente: false, garee: props[base + i] }));
 }
-/** Un engin posé dont la zone s'ouvre paraît à sa place (`ferme` : le jardin d'hiver n'en a pas) ; elle se ferme : il y rentre, ou s'en va si sa place est dedans. */
-export function veillerZone(t: Trott, ferme = false): void {
-  if (t.prise || t.garee || (!ferme && !t.absente && dansAire(t.x, t.y, 0))) return;
-  const ici = !ferme && dansAire(t.x0, t.y0, 0);
-  if (ici) { t.absente = false; rendre(t, chezElle(t)); } else if (!t.absente) { t.absente = true; poserRonds([t.rond], false); }
+/** À plus de cette distance de sa place (m), personne ne voit un engin y reparaître : il n'est dessiné qu'à 90 m de la caméra (trottinettes.ts). */
+export const LOIN_RACK = 105;
+/** Sa place et son rond suivent le sol ouvert : présent dessus, absent (ni dessiné, ni solide, ni à prendre) ailleurs, `ferme` compris (le
+ *  jardin d'hiver n'en a pas). Absent loin de chez lui, il y rentre quand (vx, vy), qui regarde, en est assez loin. */
+export function veillerZone(t: Trott, vx = Infinity, vy = 0, ferme = false): void {
+  if (t.prise || t.garee) return;
+  if (!ferme && dansAire(t.x, t.y, 0)) { if (t.absente) { t.absente = false; poserRonds([t.rond], true); } return; }
+  if (!t.absente) { t.absente = true; poserRonds([t.rond], false); }
+  if (!ferme && (t.x !== t.x0 || t.y !== t.y0) && det.hypot(t.x0 - vx, t.y0 - vy) > LOIN_RACK) rendre(t, chezElle(t));
+}
+/** Celui qu'un autre joueur vient de poser en (x, y) sans qu'on l'ait vu le prendre : le libre du même genre dont la place est la plus
+ *  proche, parmi les absents d'ici, sinon parmi ceux que (vx, vy) ne voit pas ; -1 : aucun. Il n'est ainsi jamais à deux endroits. */
+export function emprunter(l: readonly Trott[], genre: number, x: number, y: number, vx: number, vy: number): number {
+  let best = -1, bd = Infinity;
+  for (let i = 0; i < l.length; i++) {
+    const t = l[i];
+    if (t.prise || t.genre !== genre || (!t.absente && det.hypot(t.x - vx, t.y - vy) <= LOIN_RACK)) continue;
+    const d = det.hypot(t.x0 - x, t.y0 - y) + (t.absente ? 0 : 1e6);
+    if (d < bd) { bd = d; best = i; }
+  }
+  return best;
 }
 const TOURS = SCOOTERS.map(s => s[2]);
 
@@ -84,7 +106,11 @@ export function trottProche(l: readonly Trott[], x: number, y: number): number {
   return best;
 }
 export function prendre(t: Trott): void { if (t.garee) { t.garee.down = t.garee.pris = true; t.garee = null; } t.prise = true; poserRonds([t.rond], false); }
-export function rendre(t: Trott, p: Pose2): void { t.prise = false; t.x = p.x; t.y = p.y; t.h = p.h; deplacerRond(t.rond, p.x, p.y); }
+export function rendre(t: Trott, p: Pose2): void {
+  t.prise = false; t.x = p.x; t.y = p.y; t.h = p.h; deplacerRond(t.rond, p.x, p.y);
+  // posé sur un sol qui n'est pas ouvert ici : il y attend, ni solide ni dessiné
+  t.absente = !dansAire(p.x, p.y, 0); if (t.absente) poserRonds([t.rond], false);
+}
 export const chezElle = (t: Trott): Pose2 => ({ x: t.x0, y: t.y0, h: t.h0 });
 export function monter(m: Monture, l: readonly Trott[], k: number, x = l[k].x, y = l[k].y): void {
   const t = l[k]; prendre(t);

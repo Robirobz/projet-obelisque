@@ -1,0 +1,33 @@
+{
+ "paquet": {
+  "version": 5,
+  "constructeur": "louvre",
+  "releve": {
+   "bbox": [
+    2.33141,
+    48.8583,
+    2.33973,
+    48.86374
+   ],
+   "cadre": [
+    940,
+    1400,
+    -210,
+    240
+   ]
+  },
+  "style": {
+   "repere": [
+    1189.2,
+    23.4,
+    95.0
+   ],
+   "gorge": 13.5,
+   "sol": [
+    1088,
+    992
+   ]
+  }
+ },
+ "sha256": "dc81bdea5e528c41e4d3b64435076aeefaef5e0b09b09ee2ac9d84db65d978fa"
+}

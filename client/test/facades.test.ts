@@ -173,7 +173,8 @@ describe('câblage dans la scène (T111)', () => {
   it('B53, B235 : quai et pont sur le matériau à joints, teinté au soleil, aux teintes pâles, créé avant celui du fleuve', () => {
     const s = decor(), ciel = fauxCanevas(); ciel.width = 64; ciel.height = 16; s.skyTex = new THREE.CanvasTexture(ciel as never); s.sunDir = new THREE.Vector3(-0.6, 0.5, 0.6).normalize(); sud(s);
     const quai = maillages(s).filter(m => m.material.name === 't111-quai'), fleuve = s.scene.getObjectByName('t38-seine') as Maillage;
-    expect(quai.length).toBe(3); expect(new Set(quai.map(m => m.material)).size).toBe(1);
+    // T503 : quatre, la berge à l'est de la porte du quai est à part (`quai-est`), pour que le lieu `quai` la remplace
+    expect(quai.length).toBe(4); expect(quai.filter(m => m.name === 'quai-est').length).toBe(1); expect(new Set(quai.map(m => m.material)).size).toBe(1);
     const sh = compiler(quai[0].material);
     expect(sh.fragmentShader).toContain('diffuseColor.rgb *= mix( vec3( 1.0 ), stoneSurf( stoneLibre( stoneBoxUv( vSP, vSN ) * 0.800 ), 0.75 ), abs( vSN.y ) > 0.5 ? 0.45 : 1.0 );');
     expect(sh.uniforms.pierreSoleil).toBe(PIERRE_SOLEIL);

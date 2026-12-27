@@ -14,6 +14,7 @@ import fiches
 import raccord as RA
 import zones_royale_eglise as G
 import zones_royale_platanes as PL
+import atlas_serre as AS
 from facades import RENVOI, Facades
 from plan_lieu import dans_boite
 from repere import Repere, RepereLieu
@@ -25,7 +26,7 @@ ECRAN = (1100, 520, 700.0)                                                      
 class Paquet:
     """Un paquet `ZON1` relu : maillages, copies."""
     def __init__(self, nom):
-        f = fiches.fiches()[nom]; brut = zlib.decompress(base64.b64decode(open(os.path.join(fiches.SORTIE, fiches.nom_paquet(nom, f))).read())[4:])
+        f = fiches.fiches()[nom]; self.vide = f['paquet'].get('style', {}).get('atlas_vide'); brut = zlib.decompress(base64.b64decode(open(os.path.join(fiches.SORTIE, fiches.nom_paquet(nom, f))).read())[4:])
         n = struct.unpack('<I', brut[4:8])[0]; self.doc, self.bin = json.loads(brut[8:8 + n]), brut[8 + n:]
 
     def lire(self, o, n, fmt, plans):
@@ -39,7 +40,9 @@ class Paquet:
 
     def maille(self, nom):
         m = next(q for q in self.doc['mailles'] if q['nom'] == nom); pl = m.get('plans'); t = 4 if m['u32'] else 2
-        return {k: self.lire(o, n, '<f4', 4 * c if pl else 0).reshape(-1, c) for k, (o, n, c) in m['att'].items()}, self.lire(*m['idx'], '<u%d' % t, t if pl else 0).astype(int)
+        A = {k: self.lire(o, n, '<f4', 4 * c if pl else 0).reshape(-1, c) for k, (o, n, c) in m['att'].items()}
+        if self.vide and AS.mur(m['mat']): A['uv'] = AS.rendre(A['uv'], self.vide)      # T570
+        return A, self.lire(*m['idx'], '<u%d' % t, t if pl else 0).astype(int)
 
 
 def _voir(T, yeux, n0, vise=False):
@@ -63,10 +66,12 @@ def _voir(T, yeux, n0, vise=False):
     return vus
 
 
-def elaguer(nom, mailles):
+def elaguer(nom, mailles, genres=('vcFlat', 'z-mur', 'z-magasin', 'z-eglise', 'z-monument'), aussi=()):
     """T442 : retire des volumes bâtis (repère du jeu) les triangles qui tournent le dos à tout endroit où peut être la caméra, d'ici et des lieux
-    voisins dans la chaîne : dessus des corniches, dos des souches. On ne vole pas dans une zone ; la caméra reste sous 8 m et à 9 m de l'aire."""
-    F = fiches.fiches(); parent, enfants = F[nom]['catalogue'].get('parent'), [k for k, f in F.items() if f['catalogue'].get('parent') == nom and not f.get('horsJeu')]
+    voisins dans la chaîne : dessus des corniches, dos des souches. On ne vole pas dans une zone ; la caméra reste sous 8 m et à 9 m de l'aire.
+    `aussi` : les lieux qui le voient par une autre porte (T504)."""
+    F = fiches.fiches(); soi = [nom, *(k for k, f in F.items() if f['paquet'].get('releve_de') == nom)]      # T559 : les deux bouts d'un lieu partagé
+    parent, enfants = F[nom]['catalogue'].get('parent'), [k for k, f in F.items() if f['catalogue'].get('parent') == nom and not f.get('horsJeu')]
     def yeux_de(lieux):
         r = []
         for x, y, a, b, *t in (q for k in lieux if k in F for q in F[k]['catalogue']['aire']):
@@ -74,9 +79,9 @@ def elaguer(nom, mailles):
             r += [(x + u * co - v * si, y + u * si + v * co, z) for u in U for v in V for z in (0.3, 8.0)]
         return np.array(r)
     # une vue de retour ne se voit pas du parent (il est alors là, et elle cachée), ni une vue lointaine de l'enfant
-    Y = {'repli-': yeux_de([nom, *enfants]), 'loin-': yeux_de([nom, parent]), '': yeux_de([nom, parent, *enfants])}
+    Y = {'repli-': yeux_de([nom, *enfants]), 'loin-': yeux_de([*soi, parent]), '': yeux_de({nom, parent, *enfants, *aussi})}
     for e in mailles:
-        if e.get('modele') or not (e['mat'].startswith(('vcFlat', 'z-mur', 'z-magasin', 'z-eglise', 'z-monument'))) or e['nom'].startswith('porte'): continue
+        if e.get('modele') or not e['mat'].startswith(genres) or e['nom'].startswith('porte'): continue
         yeux = next(v for k, v in Y.items() if e['nom'].startswith(k)); m = e['m']; p = np.array(m.a['position']).reshape(-1, 3); idx = np.array(m.idx).reshape(-1, 3); T = p[idx]; T = np.stack([T[..., 0], -T[..., 2], T[..., 1]], 2); n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
         vu = np.zeros(len(T), bool)
         for k in range(0, len(yeux), 256): vu |= (n @ yeux[k:k + 256].T).max(1) > (n * T[:, 0]).sum(1) + 1e-6
@@ -89,10 +94,11 @@ def au_loin(nom, zone, yeux, murs, pixels, coupe, q=None, fin=None, avec_repli=F
     `q` : tout cela dans le repère de cette porte ; `fin` (x, y, hauteur, rayon) : là, tout ce qui se voit est gardé (un cadran) ; `avec_repli` : ce que l'autre
     dessine de son propre parent en est (T402) ; `avec_loin` : ce qu'il montre de son propre enfant aussi (T442)."""
     P = Paquet(nom); fiche = fiches.fiches()[nom]; repli = fiche['catalogue'].get('repli', []); L, T = [], []
+    suite = tuple('loin-%s-' % k for k, f in fiches.fiches().items() if f['paquet'].get('releve_de') == nom) or ('-',)          # T559 : l'autre bout d'un lieu partagé se voit comme s'il était d'un seul tenant
     for x0, y0, x1, y1, h in murs: a, b, c, d = (x0, y0, 0), (x1, y1, 0), (x1, y1, h), (x0, y0, h); T += [(a, b, c), (a, c, d)]
     n0 = len(T); T = [np.array(T, float).reshape(-1, 3, 3)]
     for m in P.doc['mailles']:
-        if m.get('modele') and not m['nom'].startswith('du-voisin-') or m['nom'].endswith('-verre') or avec_repli < (m['nom'] in repli) or m['nom'].startswith('porte') or m['nom'].startswith('loin-') > avec_loin or 'bordures' in m['nom'] or 'peinture' in m['nom'] or m['nom'].endswith('-sol'): continue
+        if m.get('modele') and not m['nom'].startswith('du-voisin-') or m['nom'].endswith('-verre') or '-boutiques-' in m['nom'] or avec_repli < (m['nom'] in repli) or m['nom'].startswith('porte') or (m['nom'].startswith('loin-') and not m['nom'].startswith(suite)) > avec_loin or 'bordures' in m['nom'] or 'peinture' in m['nom'] or m['nom'].endswith('-sol'): continue
         A, idx = P.maille(m['nom']); p = A['position']; X, Y = q.lieu(p[:, 0].astype(float), -p[:, 2].astype(float)) if q else (p[:, 0], -p[:, 2]); t = np.stack([X, Y, p[:, 1]], 1)[idx].reshape(-1, 3, 3).astype(float); c = t.mean(1)
         g = np.flatnonzero((c[:, 0] > zone[0]) & (c[:, 0] < zone[2]) & (c[:, 1] > zone[1]) & (c[:, 1] < zone[3]) & ((c[:, 1] > coupe) | (np.abs(c[:, 0]) > 13.6)))
         if len(g): L.append((m, A, idx.reshape(-1, 3)[g])); T.append(t[g])

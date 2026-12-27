@@ -5,7 +5,7 @@ import { deflateSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import { MARGE_VOILE, reculDe, voilee } from '../src/zones/recul';
 import * as THREE from 'three';
-import { admettre, AIRES, AIRES_V, boiteAire, nomPaquet, PLACE, ZONES } from '@shared/zones';
+import { admettre, AIRES, AIRES_V, boiteAire, nomPaquet, PLACE, sansMurs, ZONES } from '@shared/zones';
 import { BORNES_GRILLE, fermerZone, GRILLE, ouvrirZone, SOLIDS, STATICS, stepClosures } from '@shared/world';
 import { DEFAULT_WALKER, makeWalker, stepWalker } from '@shared/walker';
 import { spawnPoint } from '@shared/proto';
@@ -180,11 +180,12 @@ describe('moteur', () => {
     brancherZones({ scene, renderer: { initTexture() {}, compileAsync: async () => {} }, camera: new THREE.PerspectiveCamera(), veille() {} });
     let t = 0;
     let mobiles = 0;
+    const OCCUPEES = 1 | (1 << ZONES.indexOf(T));
     const jouer = async (x, y, niveau, n = 60, envoi = false) => { for (let i = 0; i < n; i++) { t += DT; pasZones(t, x, y, 0, 0, true, false, mobiles, niveau); imageZones(envoi); stepClosures([], DT); await new Promise(r => setTimeout(r, 1)); } };
     const etat = nom => etatZones().find(z => z.nom === nom).etat;
     // serveur d'avant (niveau 1) : le jardin reste fermé, la rue Royale ouvre
     await jouer(60, 0, 1, 20); expect(etat('tuileries')).toBe('repos'); expect(GRILLE.levee).toBe(0);
-    await jouer(60, 0, Infinity, 150); expect([etat('tuileries'), etatZones()[1].raison]).toEqual(['ouverte', '']);
+    await jouer(60, 0, Infinity, 150); expect([etat('tuileries'), etatZones().find(z => z.nom === 'tuileries').raison]).toEqual(['ouverte', '']);
     const z = n => scene.getObjectByName(`zone-tuileries-${n}`);
     expect([z('bois').count, z('bois-loin').count, z('images').count, z('bosquet').count, z('fond').count, z('bancs').count]).toEqual([0, 2, 1, 2, 1, 2]);
     expect(z('bancs').material.name).toBe('vcFlatP'); expect(z('troncs').material).toBe(scene.getObjectByName('t36-bois').material); expect(z('troncs').count).toBe(1); expect(z('ecrans').instanceMatrix).toBe(z('images').instanceMatrix);
@@ -207,7 +208,7 @@ describe('moteur', () => {
     expect(marcher()).toBeGreaterThan(125);
     // les passants : au jardin une fois la porte de la rue à plus de 150 m ; rien ne bascule tant qu'on reste à moins de 150 m
     // de la porte de la zone qui les a
-    mobiles = 3; const jardin = viesOuvertes()[0]; await jouer(20, 25, Infinity, 2); expect(viesOuvertes()[0] === jardin, 'jardin 1').toBe(true);
+    mobiles = OCCUPEES; const jardin = viesOuvertes()[0]; await jouer(20, 25, Infinity, 2); expect(viesOuvertes()[0] === jardin, 'jardin 1').toBe(true);
     await jouer(0, 150, Infinity, 2); const rue = viesOuvertes()[0]; expect(rue !== jardin, "rue").toBe(true);
     await jouer(20, 40, Infinity, 2); expect(viesOuvertes()[0] === rue, "rue").toBe(true);
     await jouer(100, 0, Infinity, 2); expect(viesOuvertes()[0] === jardin, 'jardin 2').toBe(true);
@@ -219,6 +220,23 @@ describe('moteur', () => {
     expect(scene.getObjectByName('royale-murs').visible).toBe(true);
     vi.unstubAllGlobals();
   });
+  it('T556 : la rue Royale et la Madeleine remplacent les mêmes pièces de la place : elles ne reviennent que quand les deux sont parties', async () => {
+    const R = ZONES[0], M = ZONES.find(z => z.nom === 'madeleine'), scene = place(), packs = { [nomPaquet(R)]: paquet(R, []), [nomPaquet(M)]: paquet(M, []) };
+    vi.stubGlobal('location', { search: '?zonebase=http://essai/', protocol: 'http:' }); vi.stubGlobal('document', { baseURI: 'http://essai/' });
+    vi.stubGlobal('fetch', async u => (packs[u.split('/').pop()] ? new Response(packs[u.split('/').pop()]) : new Response('', { status: 404 })));
+    brancherZones({ scene, renderer: { initTexture() {}, compileAsync: async () => {} }, camera: new THREE.PerspectiveCamera(), veille() {} });
+    let t = 0; const mur = () => scene.getObjectByName('royale-murs').visible, vus = new Set();
+    const jouer = async (y, n) => { for (let i = 0; i < n; i++) { t += DT; pasZones(t, 0, y, 0, 0, true, false, 0, Infinity); imageZones(false); vus.add(mur()); stepClosures([], DT); await new Promise(r => setTimeout(r, 1)); } };
+    const etats = () => ['royale', 'madeleine'].map(n => etatZones().find(z => z.nom === n).etat);
+    await jouer(140, 100); await jouer(425, 100); expect(etats()).toEqual(['dedans', 'ouverte']); expect(mur()).toBe(false);
+    // au nord de la place, la rue est libérée : la Madeleine, elle, est toujours là, et la rue lointaine de la place reste cachée
+    // `sansPlace` y est au-delà de l'aire : la place ne part pas avec la rue, comme elle le ferait dans une chaîne sans murs (T500)
+    expect(ZONES.filter(sansMurs).map(z => z.nom)).toEqual(['carrousel', 'galerie']);
+    const socle = new THREE.Mesh(new THREE.BoxGeometry(4, 4, 4), new THREE.MeshBasicMaterial()); socle.name = 'socle-essai'; scene.add(socle); scene.updateMatrixWorld(true);
+    vus.clear(); await jouer(600, 60); expect(socle.layers.isEnabled(0)).toBe(true); await jouer(660, 100); expect(socle.layers.isEnabled(0)).toBe(true); expect(etats()).toEqual(['repos', 'dedans']); expect([...vus]).toEqual([false]);
+    pasZones(t += DT, 0, 0, 0, 0, false, true, 0); expect(mur()).toBe(true);
+    vi.unstubAllGlobals();
+  }, 20000);
   it('T288 : dans la rue, ce que ses murs cachent de la place sort de la couche dessinée, et y revient', async () => {
     const R = ZONES[0], scene = place(), camera = new THREE.PerspectiveCamera();
     const piece = (nom, x, y, h) => { const m = new THREE.Mesh(new THREE.BoxGeometry(4, h, 4).translate(0, h / 2, 0), new THREE.MeshBasicMaterial()); m.name = nom; m.position.set(x, 0, -y); scene.add(m); return m; };

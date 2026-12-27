@@ -25,7 +25,8 @@ describe('fiches des lieux', () => {
   });
   it.each(NOMS)('%s : catalogue généré et paquet à jour de la fiche', async nom => {
     const f = json(`tools/lieux/${nom}/fiche.json`), z = TOUS.find(c => c.nom === nom);
-    expect(z).toEqual({ nom, version: f.paquet.version, ...f.catalogue });
+    // T563 : `velos` et `scooters` viennent du paquet (velos.test.mjs le compare)
+    expect(z).toEqual({ nom, version: f.paquet.version, ...f.catalogue, ...(z.velos ? { velos: z.velos } : {}), ...(z.scooters ? { scooters: z.scooters } : {}) });
     const module = await import(`../../shared/lieux/${nom}.ts`);
     for (const [cle, e] of Object.entries(f.exports ?? {})) expect(module[cle]).toEqual(e.valeur);
     const e = json(`tools/lieux/${nom}/empreinte.json`);

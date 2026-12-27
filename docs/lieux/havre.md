@@ -71,3 +71,37 @@ Paquet v6 : immeubles ordinaires de la rue redessinés (`haussmann.md`, T451). G
 ## T480, les vitres blanches (26 déc.)
 
 Paquet v6 inchangé : la cause n'était ni la gare (T453) ni l'atlas. Les baies du lycée ont les mêmes UV, la même matière et le même masque en v4 et en v6. T438, réuni à T453 par la même fusion (PR #227), a doté `t38-vitres` du calcul des vitres des palais (pièce, colonnes et plafond, en coordonnées de la place) ; les murs des lieux dérivent du premier matériau de ce nom, celui de la loggia, et en héritaient. **Corrigé dans la page** (`vitreSansPalais`, `decor/vitrages.ts`), donc pour toutes les vitres peintes de `royale`, `tronchet`, `haussmann`, `augustin` et `havre`, sans rebâtir. Les verres de T453 (`nappe-eau`) n'étaient pas touchés. Essai : `t480.test.mjs`.
+
+## T557, les vrais commerces (26 déc.)
+
+Paquet v9. Les 29 façades du relevé (`details-havre.md`) : 26 devantures dans `style.commerces`, Morganelle en deux morceaux parce qu'elle tourne l'angle, et 4 commerces sous les arcades de l'hôtel. Outils de T553 (`tronchet.md`), avec trois ajouts dans `boutiques.py` :
+- **Une rue qui croise l'axe** : `[[x, y], longueur, clef]` dans la fiche, projeté sur le mur à moins de 2 m (`Boutiques.sur`). La feuille « soleil » ou « ombre » se choisit au soleil reçu par le mur (plus de 0,3), et non plus au côté de l'axe.
+- **Arcades** (`arcades`) : le verre et la salle de T453 restent, un store ou un panneau au nom s'ajoute dans chaque arcade ; croix verte de la pharmacie, de face et de profil.
+- **Passage** (`entree`) : « LE GRAND PASSAGE » (nom inventé) en arc sur l'archivolte, guirlande de fleurs de papier, deux vitrines allumées de chaque côté, cloison de verre sur une galerie peinte en perspective à la place de l'ancien fond.
+- **Brasserie Morillard** (`faste`) : bois bordeaux, lettres d'or, piles de mosaïque, marquise de verre et de fer au-dessus du nom, banc d'huîtres (un solide). Décor d'après la description ; **aucune photo nette de sa façade n'a été trouvée**.
+- **Lycée** (`facade_gare.py`, `front_bas`), d'après photo : deux niveaux au lieu de trois, neuf travées, arcades à grilles, médaillons à tête sans portrait, porte bleue à colonnes et fronton, deux drapeaux, attique à horloge et clocheton. Il ne tient plus que de y 42 à 79 : deux maisons ordinaires, dont celle de Mandarine, prennent le reste. L'attique et le clocheton se voient d'en bas de la rue, pas du trottoir d'en face.
+- **Positions corrigées** : Croquignole à 91–101 et Le Lynx Volant à 79–90 (relevé 100–108 et 82–100), parce que l'arche du passage de T388 est à 101–110. Deux mâts d'éclairage glissés entre deux boutiques, ils cachaient Helmia et Burger Marquis.
+
+**Ce qui paie les vitrines**, pris sur ce qui ne se voit pas de près : étages de l'hôtel au-dessus de l'arcade à fleur de mur (`creux` 0), ses flancs sans archivolte, un seul étage percé (au lieu de deux) sur la rue Saint-Lazare et la rue d'Amsterdam (`perces`), rangées coupées à leurs immeubles à commerces (`relief_rdc`), vue lointaine du boulevard allégée (`repli.pixels` 400, textures de moitié : 21,6 Mio à 19,9). La rue du Havre garde ses deux étages percés.
+
+| | Octets | Triangles au pire | Appels | Mio de textures |
+|---|---|---|---|---|
+| v8 | 1 650 172 | 56 379 | 32 | 21,6 |
+| v9 | 1 789 724 | 59 721 | 36 | 19,9 |
+
+**Toit des abribus** (paquet v10) : il était entre 2,30 et 2,42 m depuis T387, juste à la hauteur de la caméra à pied (2,35 m). Quand elle passait dans son épaisseur, il n'en restait que la tranche, une plaque sombre qui flottait sur la chaussée. Il est à 2,68 m (`gare.py`, `abri`), même nombre de triangles ; `havre.test.mjs` refuse un toit à moins de 30 cm de la caméra. `haussmann` v11 en montre encore l'ancienne hauteur de loin, porte fermée.
+
+**Limites.** 279 triangles libres : le prochain ajout doit en ôter. `haussmann` passe à v11 et `tronchet` à v13 pour montrer le nouveau lycée porte fermée, l'un reprenant la vue de l'autre ; à l'angle du lycée et de la maison de Mandarine, un joint de quelques pixels laissait voir le ciel à 177 m : le mur de fond de `tronchet` (`fonds`) est allongé de 8 m. Porte fermée, les rez-de-chaussée y restent les anciennes façades peintes : `havre` les garde dans les modèles `du-voisin-*` (des octets, jamais dessinés chez lui) et `voisin.py` saute les maillages `-boutiques-`. Vitrines de pharmacie, Okili et Verres & Co d'après la charte seulement.
+
+## T570 (27 déc.)
+
+v11 : le mur sombre qui ferme les façades passe derrière l'intérieur des vitrines (il cachait leur fond peint, `augustin.md`), et le boulevard s'y voit avec ses vrais commerces. 1 784 472 octets, 58 808 triangles au pire, 35 appels, 19,9 Mio.
+
+## T571, relecture du 27 décembre
+
+Paquet v12.
+- **Passage** : ses portes de verre passent du fond (7 m) à l'entrée (0,6 m, `PORTES` de `boutiques.py`). Dans le couloir, la caméra sortait par les murs et montrait le vide ; on s'arrête maintenant devant les portes et on voit la galerie au travers. Le mur de droite montre ses deux vitrines (elles étaient dessinées à l'envers). Les potelets fermaient le bord de l'aire, que rien ne bornait : un mur déclaré aux portes les ôte.
+- **Verre clair** (`vitrage.py`, `_claire`) : environ trois fois moins opaque ; derrière le pavillon du parvis, tout l'écran se voilait de blanc. Il reste un léger voile.
+- **Abribus** : le dos est la glace des vitrines, déjà chargée ; c'était un panneau gris plein.
+- Pignons taillés (`tronchet.md`, T571). « Croquignole » remplace l'ancien nom de l'enseigne aux beignets.
+- **Mesuré** (`lieu.mjs`) : 1 793 780 octets, 59 561 triangles au pire (439 libres), 35 appels, 19,9 Mio.

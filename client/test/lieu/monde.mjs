@@ -3,6 +3,7 @@
 import { foot } from '../../src/tuning';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import * as THREE from 'three';
 import { nomPaquet, ZONES } from '@shared/zones';
 import * as Lieux from '@shared/lieux';
@@ -14,6 +15,7 @@ import { siegesDe } from '@shared/siege';
 import { OSM_REF } from '@shared/map-data';
 import { deBase64, decompresser, lirePaquet, MODELES_PLACE } from '../../src/zones/paquet';
 import { buildLointain } from '../../src/lointain';
+import { riveLoin } from '../../src/decor/rive-loin';
 import { Decor } from '../../src/decor/contexte';
 import { materiauxPalais, palais } from '../../src/decor/palais';
 import { SH } from '../../src/soleil';
@@ -30,11 +32,12 @@ export async function charger(nom) {
   const fichier = path.join(DOSSIER, nomPaquet(cat));
   const texte = fs.readFileSync(fichier, 'utf8');
   const brut = await decompresser(deBase64(texte));
-  return { cat, paquet: lirePaquet(brut.slice(), cat, texte.length), relire: () => lirePaquet(brut.slice(), cat, texte.length) };
+  // `gzip` : ce que le téléphone télécharge, le site servant ces fichiers de texte compressés (niveau 6, celui d'un serveur ordinaire)
+  return { cat, paquet: Object.assign(lirePaquet(brut.slice(), cat, texte.length), { gzip: zlib.gzipSync(texte, { level: 6 }).length }), relire: () => lirePaquet(brut.slice(), cat, texte.length) };
 }
 
 // faux canevas : le lointain et les palais de la place se construisent sans navigateur (leurs textures ne sont pas lues ici)
-function faussePage() {
+export function faussePage() {
   const g = new Proxy({}, { get: (_t, k) => k === 'getImageData' || k === 'createImageData' ? (_x, _y, w = 1, h = 1) => ({ data: new Uint8ClampedArray(Math.max(4, w * h * 4)) })
     : k === 'createLinearGradient' || k === 'createRadialGradient' || k === 'createPattern' ? () => ({ addColorStop() {} }) : k === 'measureText' ? () => ({ width: 1 }) : () => {}, set: () => true });
   return { createElement: () => ({ width: 0, height: 0, style: {}, getContext: () => g, addEventListener() {} }) };
@@ -55,7 +58,7 @@ export function place() {
   globalThis.document = faussePage(); globalThis.location = { search: '' };
   try {
     const scene = new THREE.Scene();
-    buildLointain(scene, SH, 0xc4d4e4, OSM_REF.south.bankY, OSM_REF.south.farBankY);
+    buildLointain(scene, SH, 0xc4d4e4, OSM_REF.south.bankY, OSM_REF.south.farBankY); riveLoin(scene);
     const d = new Decor(new THREE.Scene(), null);
     d.skyTex = new THREE.CanvasTexture(document.createElement('canvas')); d.sunDir = new THREE.Vector3(-0.6, 0.5, 0.6).normalize();
     materiauxPalais(d); palais(d);
@@ -63,8 +66,8 @@ export function place() {
     noms = new Set();
     for (const s of [scene, d.scene]) { s.updateMatrixWorld(true); s.traverse(o => {
       noms.add(o.name);
-      // le panorama peint n'est pas une pièce posée au sol
-      if (!o.isMesh || o.isInstancedMesh || o.name === 'lointain-panorama') return;
+      // le panorama peint n'est pas une pièce posée au sol ; `lieux-loin` redit les pièces remplaçables, déjà là sous leur nom
+      if (!o.isMesh || o.isInstancedMesh || o.name === 'lointain-panorama' || o.name === 'lieux-loin') return;
       pieces.push({ nom: o.name, geo: o.matrixWorld.equals(new THREE.Matrix4()) ? o.geometry : o.geometry.clone().applyMatrix4(o.matrixWorld) });
     }); }
   } finally { Object.assign(globalThis, avant); }

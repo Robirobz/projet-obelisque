@@ -344,6 +344,132 @@ def image(c, s):
     return t
 
 
+# ------------------------------------------------------------------ rues de gare (T557) : bazars, beignets, disques et livres, restauration, téléphones
+GAI = [(238, 96, 72), (250, 200, 66), (70, 160, 168), (244, 160, 176), (96, 150, 92), (250, 246, 236), (92, 96, 168), (240, 138, 50)]
+
+
+def piles(C, m):
+    """Bazar : cageots de couleur empilés, tasses et bougies posées dessus."""
+    t = Toile(1.4, 1.6); k = 0
+    for x, w, n in ((0.03, 0.44, 3), (0.49, 0.42, 4), (0.93, 0.44, 2)):
+        for j in range(n): z = 0.27 * j; c = C[(k * 3 + m) % len(C)]; k += 1; t.rect(x, z, x + w, z + 0.255, c, 0.015); t.rect(x + 0.03, z + 0.2, x + w - 0.03, z + 0.235, teinte(c, 0.72)); [t.ell(x + 0.07 + (w - 0.14) * q / 3, z + 0.1, 0.042, 0.055, teinte(C[(k + q) % len(C)], 0.96)) for q in range(4)]
+        z = 0.27 * n; c = C[(k + m + 2) % len(C)]
+        if n == 3: [(t.rect(x + 0.03 + 0.14 * q, z, x + 0.14 + 0.14 * q, z + 0.14, C[(q + m) % len(C)], 0.02), t.rect(x + 0.05 + 0.14 * q, z + 0.05, x + 0.12 + 0.14 * q, z + 0.09, BLANC)) for q in range(3)]
+        elif n == 4: t.poly([(x + 0.06, z), (x + 0.36, z), (x + 0.4, z + 0.18), (x + 0.02, z + 0.18)], c); t.poly(courbe([(x + 0.04, z + 0.17), (x + 0.1, z + 0.42), (x + 0.32, z + 0.42), (x + 0.38, z + 0.17)]), teinte(c, 1.2)); t.ell(x + 0.21, z + 0.36, 0.035, 0.035, BLANC)
+        else: [t.rect(x + 0.05 + 0.13 * q, z, x + 0.13 + 0.13 * q, z + 0.2 + 0.09 * (q % 2 + m % 2), GAI[(q + 5 + m) % 8], 0.01) for q in range(3)]
+    return t
+
+
+def papiers(C):
+    """Boules, éventails et fleurs de papier plissé sur leur mât : décor de fête."""
+    t = Toile(1.2, 2.0); t.rect(0.56, 0.0, 0.62, 1.7, BOIS); t.rect(0.3, 0.0, 0.88, 0.07, BOIS, 0.02)
+    for (x, z, r), c in zip(((0.33, 1.5, 0.27), (0.86, 1.62, 0.29), (0.6, 1.08, 0.27), (0.9, 0.84, 0.23), (0.32, 0.66, 0.25)), C):
+        t.ligne([(x, z), (0.59, z - 0.16)], BOIS, 0.03); t.ell(x, z, r, r, c); [t.poly([(x, z), (x + r * math.cos(a), z + r * math.sin(a)), (x + r * math.cos(a + 0.2), z + r * math.sin(a + 0.2))], teinte(c, 0.82 if q % 2 else 1.16)) for q in range(16) for a in (q * math.pi / 8,)]; t.ell(x, z, r * 0.24, r * 0.24, teinte(C[0], 1.3))
+    return t
+
+
+def anneau(t, x, z, r, pate, nappe, graines, k=0):
+    """Un beignet vu de face, son glaçage à bord coulant, ses éclats de sucre."""
+    t.ell(x, z, r, r, pate); t.poly([(x + r * (0.87 + 0.055 * math.sin(5 * a + k)) * math.cos(a), z + r * (0.87 + 0.055 * math.sin(5 * a + k)) * math.sin(a)) for a in (2 * math.pi * q / 40 for q in range(40))], nappe)
+    q = random.Random(k)
+    if graines: [t.ligne([(x + u * r * math.cos(a), z + u * r * math.sin(a)), (x + u * r * math.cos(a) + 0.09 * r * math.cos(b), z + u * r * math.sin(a) + 0.09 * r * math.sin(b))], graines[i % len(graines)], r * 0.05) for i in range(22) for a, u, b in ((i * 0.93, 0.44 + 0.34 * q.random(), 6.3 * q.random()),)]
+    t.d.arc([*t.p(x - r * 0.72, z + r * 0.72), *t.p(x + r * 0.72, z - r * 0.72)], 200, 280, fill=teinte(nappe, 1.3), width=max(1, int(r * 0.07 * t.k))); t.ell(x, z, r * 0.36, r * 0.36, teinte(pate, 0.9)); t.ell(x, z, r * 0.29, r * 0.29, (52, 40, 36))
+
+
+ROSE, CACAO, SUCRE, PATE = (246, 142, 172), (92, 50, 34), (250, 236, 214), (224, 160, 86)
+SUCRES = [(250, 216, 80), (92, 180, 200), BLANC, (238, 92, 84), (128, 190, 110)]
+
+
+def beignet(nappe, graines, k):
+    """Beignet géant de vitrine, debout sur son pied."""
+    t = Toile(1.2, 1.55); t.rect(0.3, 0.0, 0.9, 0.08, BLANC, 0.02); t.rect(0.54, 0.05, 0.66, 0.45, BLANC); anneau(t, 0.6, 0.94, 0.58, PATE, nappe, graines, k); return t
+
+
+def plateaux():
+    """Présentoir de beignets à trois étages."""
+    t = Toile(1.15, 1.5); t.rect(0.54, 0.0, 0.61, 1.3, LAITON); t.ell(0.575, 1.36, 0.05, 0.05, LAITON); t.rect(0.02, 0.0, 1.13, 0.2, (30, 84, 58), 0.02); k = 0
+    for z, n in ((0.2, 5), (0.62, 4), (1.02, 3)):
+        l = 0.108 * n; t.rect(0.575 - l, z, 0.575 + l, z + 0.04, BLANC, 0.015)
+        for i in range(n): x = 0.575 + (i - (n - 1) / 2) * 0.21; c = (ROSE, CACAO, SUCRE)[k % 3]; k += 1; anneau(t, x, z + 0.145, 0.103, PATE, c, SUCRES if k % 2 else None, k)
+    return t
+
+
+def livres(C, m):
+    """Table de librairie : piles à plat, couvertures debout."""
+    t = Toile(1.5, 1.35); t.rect(0.02, 0.0, 1.48, 0.46, (58, 50, 48), 0.01); t.rect(0.0, 0.43, 1.5, 0.49, (92, 78, 70), 0.01); r = random.Random(m)
+    for i in range(4):
+        x = 0.04 + 0.365 * i; n = 3 + (i * 3 + m) % 4
+        for j in range(n): d = 0.02 * r.random(); z = 0.49 + 0.058 * j; t.rect(x + d, z, x + 0.32 + d, z + 0.053, C[(i * 2 + j + m) % len(C)]); t.rect(x + 0.27 + d, z + 0.01, x + 0.315 + d, z + 0.043, IVOIRE)
+        z = 0.49 + 0.058 * n; c = C[(i * 3 + m + 1) % len(C)]; t.rect(x + 0.05, z, x + 0.28, z + 0.34, c, 0.005); t.rect(x + 0.08, z + 0.2, x + 0.25, z + 0.27, IVOIRE); t.ell(x + 0.165, z + 0.11, 0.05, 0.05, teinte(c, 1.5))
+    return t
+
+
+def casques(C):
+    """Trois casques d'écoute sur leur buste, disques debout devant."""
+    t = Toile(1.4, 1.5); t.rect(0.02, 0.0, 1.38, 0.42, (40, 40, 46), 0.01); t.rect(0.02, 0.38, 1.38, 0.43, (238, 170, 44))
+    for x, c in zip((0.27, 0.7, 1.13), C): t.rect(x - 0.05, 0.42, x + 0.05, 0.72, (206, 202, 196)); t.ell(x, 0.96, 0.14, 0.2, (226, 222, 216)); t.d.arc([*t.p(x - 0.2, 1.24), *t.p(x + 0.2, 0.82)], 180, 360, fill=c, width=int(0.055 * t.k)); [t.rect(x + g * 0.19 - 0.05, 0.84, x + g * 0.19 + 0.05, 1.08, teinte(c, 1.25), 0.04) for g in (-1, 1)]
+    for k, x in enumerate((0.1, 0.49, 0.92)): c = GAI[(k * 3) % 8]; t.rect(x, 0.42, x + 0.26, 0.68, c); t.ell(x + 0.13, 0.55, 0.1, 0.1, (32, 30, 34)); t.ell(x + 0.13, 0.55, 0.035, 0.035, teinte(c, 1.3))
+    return t
+
+
+def telephones():
+    """Téléphones géants inclinés sur leurs socles blancs, écrans allumés sans dessin de marque."""
+    t = Toile(1.4, 1.5)
+    for (x, h), c in zip(((0.26, 0.5), (0.7, 0.72), (1.14, 0.42)), ((255, 140, 46), (92, 172, 210), (236, 110, 150))): socle(t, x - 0.22, x + 0.22, h, (232, 232, 230)); t.rect(x - 0.17, h, x + 0.17, h + 0.68, (30, 30, 34), 0.045); t.rect(x - 0.145, h + 0.03, x + 0.145, h + 0.65, c, 0.03); t.ell(x + 0.03, h + 0.24, 0.12, 0.12, teinte(c, 1.3)); t.rect(x - 0.1, h + 0.52, x + 0.1, h + 0.56, BLANC); [t.rect(x - 0.1 + 0.075 * q, h + 0.07, x - 0.05 + 0.075 * q, h + 0.12, BLANC, 0.01) for q in range(3)]
+    return t
+
+
+def hamburger():
+    """Hamburger géant sur son socle, cornet de frites à côté."""
+    t = Toile(1.9, 1.6); t.rect(0.02, 0.0, 1.88, 0.3, (70, 40, 30), 0.01); t.rect(0.0, 0.26, 1.9, 0.32, (196, 74, 52), 0.01); x = 0.68
+    t.poly(courbe([(x - 0.6, 0.52), (x - 0.62, 0.3), (x + 0.62, 0.3), (x + 0.6, 0.52)]), (214, 142, 70)); t.rect(x - 0.6, 0.44, x + 0.6, 0.56, (224, 156, 82), 0.05); t.rect(x - 0.63, 0.55, x + 0.63, 0.72, (92, 50, 34), 0.07); t.poly([(x - 0.62, 0.74), (x + 0.62, 0.74), (x + 0.4, 0.62), (x + 0.2, 0.72), (x - 0.1, 0.58), (x - 0.34, 0.72)], (250, 190, 60)); t.rect(x - 0.6, 0.74, x + 0.6, 0.83, (206, 52, 44), 0.03)
+    [t.ell(x - 0.56 + 0.16 * k, 0.86, 0.11, 0.06, (112, 172, 70) if k % 2 else (142, 196, 88)) for k in range(8)]; t.poly([(x - 0.62, 0.9)] + courbe([(x - 0.62, 0.9), (x - 0.6, 1.58), (x + 0.6, 1.58), (x + 0.62, 0.9)]) + [(x + 0.62, 0.9)], (222, 146, 70)); t.trait([(x - 0.48, 1.06), (x - 0.36, 1.3), (x - 0.1, 1.36)], (246, 190, 120), 0.05); r = random.Random(4); [t.ell(x - 0.42 + 0.84 * r.random(), 1.1 + 0.22 * r.random(), 0.028, 0.016, (250, 232, 190)) for _ in range(24)]
+    for k in range(7): t.ligne([(1.44 + 0.055 * k, 0.6), (1.4 + 0.07 * k, 1.02 + 0.1 * (k * 3 % 4) / 3)], (250, 206, 96) if k % 2 else (240, 184, 72), 0.05)
+    t.poly([(1.36, 0.82), (1.84, 0.82), (1.76, 0.32), (1.44, 0.32)], (196, 52, 40)); t.ell(1.6, 0.56, 0.1, 0.1, (250, 236, 210)); return t
+
+
+def broche():
+    """La broche verticale devant sa rôtissoire rouge, piments et tomates au comptoir."""
+    t = Toile(1.4, 1.6); t.rect(0.02, 0.0, 1.38, 0.5, (150, 152, 154), 0.01); t.rect(0.0, 0.46, 1.4, 0.52, (206, 208, 208)); t.rect(0.72, 0.52, 1.32, 1.5, (70, 66, 66), 0.02); [t.rect(0.78, 0.6 + 0.22 * k, 1.26, 0.74 + 0.22 * k, (250, 112, 40), 0.03) for k in range(4)]
+    t.rect(0.42, 0.5, 0.46, 1.56, (190, 190, 190)); t.poly(courbe([(0.3, 0.6), (0.06, 1.0), (0.1, 1.4), (0.24, 1.42)]) + courbe([(0.64, 1.42), (0.78, 1.4), (0.82, 1.0), (0.58, 0.6)]), (164, 92, 50)); [t.ligne([(0.18 + 0.02 * (k % 2), 0.72 + 0.095 * k), (0.68, 0.7 + 0.095 * k)], (208, 136, 78) if k % 2 else (126, 66, 38), 0.035) for k in range(8)]; [t.ell(0.12 + 0.12 * k, 0.56, 0.055, 0.05, ((206, 48, 40), (96, 150, 60))[k % 2]) for k in range(3)]; return t
+
+
+def table(nappe, chaud):
+    """Table dressée : nappe, verres, pot fleuri ou tarte sur sa planche, et une chaise cannée."""
+    t = Toile(1.6, 1.4); t.rect(1.18, 0.0, 1.23, 0.95, (124, 78, 48)); t.rect(1.5, 0.0, 1.55, 0.46, (124, 78, 48)); t.rect(1.16, 0.43, 1.57, 0.49, (206, 170, 108), 0.02); t.rect(1.14, 0.52, 1.27, 1.0, (190, 62, 50), 0.04)
+    t.rect(0.5, 0.0, 0.6, 0.7, (48, 46, 48)); t.rect(0.3, 0.0, 0.8, 0.05, (48, 46, 48), 0.02); t.poly([(0.06, 0.74), (1.06, 0.74), (1.0, 0.46), (0.84, 0.52), (0.66, 0.44), (0.44, 0.52), (0.24, 0.44), (0.12, 0.5)], nappe); t.rect(0.03, 0.72, 1.09, 0.77, teinte(nappe, 1.1), 0.02)
+    for x in (0.18, 0.92): t.poly([(x - 0.055, 1.05), (x + 0.055, 1.05), (x + 0.035, 0.92), (x - 0.035, 0.92)], (150, 40, 56)); t.rect(x - 0.01, 0.77, x + 0.01, 0.93, (226, 232, 232)); t.rect(x - 0.05, 0.765, x + 0.05, 0.785, (226, 232, 232))
+    if chaud: t.rect(0.3, 0.77, 0.82, 0.81, BOIS); t.ell(0.56, 0.85, 0.24, 0.055, (232, 180, 100)); [t.ell(0.42 + 0.07 * k, 0.875, 0.028, 0.02, (176, 84, 60)) for k in range(5)]
+    else: t.rect(0.5, 0.77, 0.62, 0.93, (62, 98, 130), 0.02); [t.ell(0.56 + u, 1.02 + v, 0.065, 0.06, c) for u, v, c in ((-0.09, 0, (92, 132, 78)), (0.09, 0.01, (92, 132, 78)), (0, 0.09, (236, 110, 100)), (-0.05, 0.03, (250, 206, 90)), (0.06, 0.05, (240, 150, 160)))]
+    return t
+
+
+def brodequins(C):
+    """Bottines à lacets sur trois caisses de bois."""
+    t = Toile(1.4, 1.35)
+    for x, h, c in zip((0.05, 0.5, 0.95), (0.42, 0.7, 0.3), C):
+        t.rect(x, 0.0, x + 0.42, h, (150, 108, 70)); [t.rect(x, z, x + 0.42, z + 0.02, (108, 74, 48)) for z in (0.13, 0.27, 0.41, 0.55) if z < h]; u, z = x + 0.08, h
+        t.poly([(u, z + 0.56), (u + 0.19, z + 0.56), (u + 0.18, z + 0.24), (u + 0.32, z + 0.16), (u + 0.33, z + 0.05), (u - 0.02, z + 0.05), (u - 0.02, z + 0.2)], c); t.rect(u - 0.03, z, u + 0.34, z + 0.06, teinte(c, 0.45), 0.01); t.ligne([(u - 0.01, z + 0.07), (u + 0.32, z + 0.07)], (246, 208, 84), 0.018); [t.ligne([(u + 0.12, z + 0.26 + 0.065 * k), (u + 0.18, z + 0.29 + 0.065 * k)], BLANC, 0.014) for k in range(4)]
+    return t
+
+
+def guichet(c):
+    """Borne d'une banque, écran allumé ; à côté, un cadre au graphique qui monte."""
+    t = Toile(1.4, 1.75); t.rect(0.04, 0.0, 0.6, 1.5, (206, 208, 210), 0.03); t.rect(0.04, 1.3, 0.6, 1.5, c, 0.03); t.rect(0.12, 0.86, 0.52, 1.2, (40, 74, 110), 0.01); t.rect(0.16, 1.04, 0.42, 1.09, BLANC); t.rect(0.16, 0.94, 0.34, 0.98, (160, 200, 226)); t.rect(0.16, 0.66, 0.48, 0.76, (96, 98, 102), 0.01); t.rect(0.2, 0.5, 0.44, 0.54, (40, 40, 44))
+    t.rect(0.6, 0.0, 0.8, 0.05, (150, 150, 150)); t.rect(0.78, 0.0, 0.84, 1.7, (120, 122, 126)); t.rect(0.76, 0.5, 1.38, 1.72, BLANC, 0.01); t.rect(0.81, 0.55, 1.33, 1.67, teinte(c, 0.95)); [t.rect(0.87 + 0.11 * k, 0.66, 0.95 + 0.11 * k, 0.8 + 0.13 * k, IVOIRE) for k in range(4)]; t.rect(0.87, 1.46, 1.27, 1.54, IVOIRE); return t
+
+
+def guirlande():
+    """Fleurs géantes de papier et leurs feuilles, en arc : l'entrée du passage."""
+    t = SI.Toile(5.0, 2.1, 34); r = random.Random(9); arc = lambda a, k=1.0: (2.5 + 2.2 * k * math.cos(a), 0.05 + 1.75 * k * math.sin(a))
+    for i in range(34): a = math.pi * (i + 0.5) / 34; x, z = arc(a, 0.86 + 0.12 * r.random()); b = 6.3 * r.random(); u, v = math.cos(b), math.sin(b); t.poly(courbe([(x, z), (x + 0.2 * u - 0.16 * v, z + 0.2 * v + 0.16 * u), (x + 0.46 * u, z + 0.46 * v)]) + courbe([(x + 0.46 * u, z + 0.46 * v), (x + 0.2 * u + 0.16 * v, z + 0.2 * v - 0.16 * u), (x, z)]), ((58, 132, 74), (96, 170, 84), (40, 118, 112))[i % 3])
+    for i in range(15):
+        a = math.pi * (i + 0.5) / 15; x, z = arc(a, 0.92 + 0.07 * (-1) ** i); q = 0.27 + 0.08 * (i * 3 % 4) / 3; c = ((236, 84, 130), (250, 196, 60), (146, 92, 190), (244, 122, 56), (250, 150, 180), (70, 150, 200))[i % 6]
+        for k in range(7): b = 2 * math.pi * k / 7 + i; t.ell(x + q * 0.62 * math.cos(b), z + q * 0.62 * math.sin(b), q * 0.42, q * 0.42, teinte(c, 0.88 if k % 2 else 1.06))
+        t.ell(x, z, q * 0.38, q * 0.38, (252, 226, 110) if i % 6 != 1 else (150, 84, 50))
+    return t
+
+
 B, K, R, V, J, O_ = (46, 62, 108), (40, 38, 44), (188, 48, 52), (64, 104, 84), (240, 194, 74), (232, 120, 50)
 PIECES = {
     'manteau1': lambda: manteau((200, 156, 104), (58, 56, 64), (120, 56, 44)), 'manteau2': lambda: manteau((72, 92, 86), (214, 202, 184)), 'tailleur1': lambda: tailleur((58, 66, 96), BLANC), 'tailleur2': lambda: tailleur((196, 184, 166), (250, 240, 226)), 'costume': lambda: tailleur((70, 72, 80), (226, 234, 244), True),
@@ -357,7 +483,9 @@ PIECES = {
     'cocottes1': lambda: cocottes([(206, 60, 24), (228, 88, 32), (240, 116, 44), (248, 148, 62), (252, 186, 98)]), 'cocottes2': lambda: cocottes([(34, 84, 128), (62, 122, 160), (120, 168, 184), (196, 214, 206), (240, 226, 190)]), 'canape': lambda: canape((228, 176, 60), (52, 96, 112)), 'lampe1': lambda: lampe((252, 232, 190)), 'lampe2': lambda: lampe((222, 124, 78), K), 'fauteuil': lambda: fauteuil((92, 122, 110)), 'tissus': lambda: tissus([(200, 84, 60), (62, 104, 118), (236, 220, 188), (150, 108, 70), (120, 136, 92)]),
     'bijoux': lambda: bijoux((222, 214, 206), (246, 242, 236)), 'montres': lambda: montres((40, 40, 52), [(206, 70, 52), (56, 104, 168), (238, 234, 226)]), 'coffrets': lambda: coffrets([(132, 60, 44), (232, 214, 184), (64, 44, 40), (222, 158, 88), (150, 44, 52)], OR), 'macarons': lambda: macarons([(240, 176, 186), (186, 206, 150), (232, 190, 120), (176, 140, 110), (206, 186, 222)]), 'boites': lambda: boites([(38, 58, 110), (170, 50, 46), (48, 102, 82), (222, 164, 72)]), 'pains': pains,
     'flacons1': lambda: flacons([(244, 196, 130), (226, 140, 150), (150, 196, 206)], BLANC), 'flacons2': lambda: flacons([(92, 150, 116), (250, 224, 150), (176, 146, 196)], (70, 130, 96)), 'bocaux': bocaux, 'coiffes': lambda: coiffes([(74, 46, 34), (214, 168, 98), (150, 58, 40)]), 'lunettes': lambda: lunettes([K, (150, 92, 52), R, B, (206, 160, 90), V, (120, 64, 90), K], (96, 66, 46)), 'lames': lames, 'berceau': berceau, 'comptoir': lambda: comptoir((104, 58, 42)),
-    'drap': lambda: image((58, 57, 58), 'drap'), 'ecus': lambda: image((36, 48, 92), 'or'), 'volute': lambda: image((40, 34, 72), 'volute'), 'louer1': lambda: image((176, 52, 48), 'louer'), 'louer2': lambda: image((52, 84, 128), 'louer'), 'voilier': SI.voilier}
+    'drap': lambda: image((58, 57, 58), 'drap'), 'ecus': lambda: image((36, 48, 92), 'or'), 'volute': lambda: image((40, 34, 72), 'volute'), 'piles1': lambda: piles(GAI, 0), 'piles2': lambda: piles([(206, 52, 50), (250, 246, 236), (240, 172, 60), (90, 140, 160)], 1), 'papiers': lambda: papiers([(250, 196, 70), (238, 92, 92), (86, 170, 178), (244, 150, 180), (120, 176, 100)]),
+    'beignet1': lambda: beignet(ROSE, SUCRES, 1), 'beignet2': lambda: beignet(CACAO, SUCRES, 2), 'plateaux': plateaux, 'livres1': lambda: livres([(44, 74, 122), (196, 62, 50), (238, 180, 60), (70, 120, 100), (232, 222, 200), (120, 70, 110)], 0), 'livres2': lambda: livres([(230, 120, 54), (52, 60, 70), (236, 226, 204), (170, 44, 58), (92, 150, 170)], 2), 'casques': lambda: casques([(196, 48, 46), (44, 44, 50), (60, 110, 160)]), 'telephones': telephones, 'hamburger': hamburger, 'broche': broche,
+    'table1': lambda: table((236, 230, 218), False), 'table2': lambda: table((186, 60, 48), True), 'brodequins': lambda: brodequins([(96, 32, 34), (38, 36, 38), (170, 116, 62)]), 'guichet1': lambda: guichet((190, 40, 44)), 'guichet2': lambda: guichet((206, 48, 44)), 'guirlande': guirlande, 'louer1': lambda: image((176, 52, 48), 'louer'), 'louer2': lambda: image((52, 84, 128), 'louer'), 'voilier': SI.voilier}
 
 
 # ------------------------------------------------------------------ fonds : 3,5 × 2,3 m
@@ -389,6 +517,7 @@ def etagere(genre, bois, C, graine):
             while x < 3.3:
                 c = C[r.randrange(len(C))]
                 if genre == 'plis': w = 0.34; [t.rect(x, z + 0.075 * k, x + w - 0.04, z + 0.075 * k + 0.066, C[(r.randrange(len(C)))], 0.02) for k in range(4 + r.randrange(2))]
+                elif genre == 'livres': w, h = 0.035 + 0.04 * r.random(), 0.26 + 0.13 * r.random(); t.rect(x, z, x + w, z + h, c); t.rect(x, z + h * 0.7, x + w, z + h * 0.78, IVOIRE); w += 0.006
                 elif genre == 'flacons': w, h = 0.1 + 0.07 * r.random(), 0.16 + 0.16 * r.random(); t.rect(x, z, x + w, z + h, c, 0.015); t.rect(x + w * 0.35, z + h, x + w * 0.65, z + h + 0.06, LAITON); w += 0.04
                 else: w, h = 0.15 + 0.17 * r.random(), 0.17 + 0.2 * r.random(); t.rect(x, z, x + w, z + h, c); t.rect(x, z + h * 0.72, x + w, z + h, teinte(c, 1.18)); w += 0.03
                 x += w
@@ -405,7 +534,8 @@ def f_penderie(t):
 
 def f_marine(t):
     t.rect(0, 0, 3.5, 0.85, (92, 158, 190)); [t.rect(0.35 * k, 0, 0.35 * k + 0.175, 0.3, (236, 240, 238)) for k in range(10)]; r = random.Random(2); [t.ligne([(x, z), (x + 0.22, z)], (190, 220, 228), 0.014) for x, z in ((r.random() * 3.2, 0.36 + r.random() * 0.45) for _ in range(20))]
-    for x, k, c in ((0.6, 1.0, (250, 248, 240)), (1.75, 0.7, (240, 196, 80)), (2.8, 1.15, (222, 92, 76))): z = 0.8; t.poly([(x - 0.3 * k, z), (x + 0.3 * k, z), (x + 0.2 * k, z - 0.13 * k), (x - 0.22 * k, z - 0.13 * k)], (60, 78, 116)); t.poly([(x - 0.02, z + 0.04), (x - 0.02, z + 0.8 * k), (x - 0.32 * k, z + 0.04)], c); t.poly([(x + 0.03, z + 0.04), (x + 0.03, z + 0.6 * k), (x + 0.26 * k, z + 0.04)], teinte(c, 0.9))
+    t.poly([(1.62, 0.72), (1.92, 0.72), (1.86, 1.72), (1.68, 1.72)], (250, 248, 240)); [t.rect(1.655, z, 1.885, z + 0.18, (222, 92, 76)) for z in (0.86, 1.22, 1.52)]; t.rect(1.66, 1.72, 1.88, 1.9, (250, 214, 110)); t.poly([(1.62, 1.9), (1.92, 1.9), (1.77, 2.08)], (60, 78, 116))      # un phare
+    for x, k in ((0.7, 1.0), (2.85, 0.8)): t.poly(courbe([(x - 0.42 * k, 0.78), (x - 0.2 * k, 0.78 + 0.3 * k), (x + 0.3 * k, 0.78)]) + [(x - 0.42 * k, 0.78)], (60, 92, 136)); t.poly([(x + 0.36 * k, 0.78), (x + 0.44 * k, 0.78 + 0.24 * k), (x + 0.3 * k, 0.78 + 0.34 * k), (x + 0.46 * k, 0.78 + 0.31 * k), (x + 0.6 * k, 0.78 + 0.37 * k), (x + 0.52 * k, 0.78 + 0.22 * k), (x + 0.48 * k, 0.78)], (60, 92, 136)); [t.ligne([(x - 0.16 * k, 0.8 + 0.3 * k), (x - 0.16 * k + g * 0.09, 0.8 + 0.5 * k)], (244, 250, 250), 0.03) for g in (-1, 1)]      # deux baleines
 
 
 def f_fete(t):
@@ -445,10 +575,58 @@ def f_hall(t):
 def f_noir(t): [t.rect(0.3 + 0.62 * k, 0.4, 0.34 + 0.62 * k, 2.3, (52, 50, 54)) for k in range(6)]; spots(t, (255, 236, 200), 4)
 
 
+def f_beignets(t):
+    """Mur vert sombre semé de beignets géants."""
+    [t.rect(x + 0.2 * (j % 2), z, x + 0.04 + 0.2 * (j % 2), z + 0.012, SUCRES[(i + j) % 5]) for i, x in enumerate((0.1, 0.55, 1.05, 1.5, 1.95, 2.4, 2.9, 3.3)) for j, z in enumerate((0.2, 0.7, 1.2, 1.65, 2.15))]
+    for k, (x, z, r) in enumerate(((0.42, 1.78, 0.36), (1.32, 1.2, 0.4), (2.2, 1.82, 0.34), (3.02, 1.32, 0.4), (0.5, 0.62, 0.3), (2.16, 0.56, 0.34))): anneau(t, x, z, r, PATE, (ROSE, CACAO, SUCRE)[k % 3], SUCRES if k % 3 < 2 else None, k)
+
+
+def f_grill(t):
+    """Carreaux bruns, trois tableaux de menu allumés, sans texte ni prix."""
+    [t.rect(0.29 * i + 0.008, 0.16 * j + 0.006, 0.29 * i + 0.282, 0.16 * j + 0.154, ((112, 62, 42), (126, 72, 48), (104, 56, 40))[(i * 3 + j) % 3]) for i in range(13) for j in range(15)]
+    for k in range(3): x = 0.1 + 1.14 * k; t.rect(x, 1.3, x + 1.02, 2.1, (36, 26, 24), 0.02); t.rect(x + 0.03, 1.33, x + 0.99, 2.07, ((250, 232, 200), (206, 64, 44), (250, 206, 110))[k]); t.ell(x + 0.32, 1.72, 0.2, 0.16, (206, 130, 62)); t.rect(x + 0.12, 1.66, x + 0.52, 1.72, (96, 52, 34)); [t.rect(x + 0.6, 1.5 + 0.15 * q, x + 0.9, 1.55 + 0.15 * q, ((120, 70, 50), (250, 236, 210), (120, 70, 50))[k]) for q in range(3)]
+
+
+def f_mosaique(t):
+    """Mosaïque dorée de 1900 : grands iris et tiges en coup de fouet entre deux bordures turquoise."""
+    r = random.Random(12); n = 70; [t.rect(3.5 * i / n, 0.05 * j, 3.5 * (i + 1) / n - 0.006, 0.05 * j + 0.044, teinte((222, 178, 92), 0.82 + 0.34 * r.random())) for i in range(n) for j in range(46)]
+    for z in (0.06, 2.1): [t.rect(0.1 * i, z, 0.1 * i + 0.09, z + 0.13, ((38, 122, 124), (60, 156, 150), (236, 222, 184))[i % 3]) for i in range(35)]
+    for k in range(4):
+        x = 0.44 + 0.875 * k; t.trait([(x, 0.2), (x - 0.34, 0.9), (x + 0.3, 1.2), (x, 1.62)], (52, 110, 72), 0.045); t.trait([(x, 0.2), (x + 0.36, 0.7), (x + 0.32, 1.3), (x + 0.1, 1.1)], (76, 136, 84), 0.035); t.trait([(x, 0.2), (x - 0.4, 0.5), (x - 0.4, 1.1), (x - 0.2, 1.2)], (76, 136, 84), 0.035); c = ((120, 76, 160), (196, 72, 60))[k % 2]
+        for g in (-1, 1): t.poly(courbe([(x, 1.6), (x + g * 0.36, 1.66), (x + g * 0.34, 1.98), (x + g * 0.05, 1.86)]), teinte(c, 1.2)); t.poly(courbe([(x, 1.62), (x + g * 0.3, 1.6), (x + g * 0.24, 1.3), (x + g * 0.06, 1.42)]), c)
+        t.poly(courbe([(x - 0.06, 1.6), (x - 0.16, 1.92), (x, 2.04), (x + 0.16, 1.92), (x + 0.06, 1.6)]), teinte(c, 1.4)); t.ell(x, 1.62, 0.05, 0.07, (250, 214, 90))
+
+
+def f_mer(t):
+    """Banc d'huîtres : glace pilée, coquilles, citrons, deux homards."""
+    r = random.Random(5); [t.poly([(x, z), (x + 0.12, z + 0.05), (x + 0.07, z + 0.12)], ((250, 252, 252), (206, 224, 232), (232, 240, 244))[k % 3]) for k in range(420) for x, z in ((3.5 * r.random(), 2.3 * r.random()),)]
+    for i in range(9):
+        for j in range(4): x, z = 0.2 + 0.39 * i + 0.1 * (j % 2), 0.3 + 0.55 * j; t.ell(x, z, 0.16, 0.12, (96, 98, 96)); t.ell(x, z, 0.13, 0.095, (222, 224, 214)); t.ell(x + 0.02, z, 0.075, 0.05, (176, 178, 162))
+    [t.ell(0.4 + 0.62 * k, 0.56 + 1.1 * (k % 2), 0.09, 0.075, (250, 216, 70)) for k in range(6)]
+    for x in (0.95, 2.7): t.trait([(x - 0.4, 1.1), (x, 1.24), (x + 0.36, 1.06)], (206, 62, 40), 0.2); [t.ell(x - 0.5, 1.12 + g * 0.17, 0.15, 0.09, (222, 74, 46)) for g in (-1, 1)]
+
+
+def f_galerie(t):
+    """Le passage couvert en perspective : verrière, arcades, boutiques allumées, dallage ; peint pour une baie de 5,4 m."""
+    X, Z, u, v = 1.75, 1.0, 0.3, 0.26; p = lambda x, z, k: (X + (x - X) * (1 - k * (1 - u)), Z + (z - Z) * (1 - k * (1 - v)))
+    q = lambda c, *L: t.poly([p(*e) for e in L], c)
+    q((214, 206, 190), (0, 0, 0), (3.5, 0, 0), (3.5, 0, 1), (0, 0, 1)); q((196, 220, 232), (0, 1.7, 0), (0.9, 2.3, 0), (2.6, 2.3, 0), (3.5, 1.7, 0), (3.5, 1.7, 1), (2.6, 2.3, 1), (0.9, 2.3, 1), (0, 1.7, 1))
+    K = [0.0, 0.3, 0.52, 0.69, 0.82, 0.92, 1.0]
+    for j, (a, b) in enumerate(zip(K, K[1:])):
+        q((186, 176, 158) if j % 2 else (226, 218, 202), (0.3, 0, a), (3.2, 0, a), (3.2, 0, b), (0.3, 0, b))
+        for g in (0, 1):
+            x = 3.5 * g; c = ((250, 220, 160), (246, 196, 130), (252, 236, 200))[(j + g) % 3]; q((236, 226, 206), (x, 0, a), (x, 0, b), (x, 1.72, b), (x, 1.72, a)); m = (b - a) * 0.12; q((58, 44, 38), (x, 0, a + m), (x, 0, b - m), (x, 1.3, b - m), (x, 1.3, a + m)); q(c, (x, 0.2, a + 2 * m), (x, 0.2, b - 2 * m), (x, 1.05, b - 2 * m), (x, 1.05, a + 2 * m)); q(GAI[(j * 2 + g * 3) % 8], (x, 1.12, a + 2 * m), (x, 1.12, b - 2 * m), (x, 1.26, b - 2 * m), (x, 1.26, a + 2 * m)); q(GAI[(j * 3 + g) % 8], (x, 0.2, a + 3 * m), (x, 0.2, b - 3 * m), (x, 0.55, b - 3 * m), (x, 0.55, a + 3 * m))
+        for w in (a, (a + b) / 2): t.d.line([t.p(*p(x, z, w)) for x, z in ((0, 1.7), (0.9, 2.3), (2.6, 2.3), (3.5, 1.7))], fill=(64, 78, 84), width=max(1, int(0.045 * t.k * (1 - w * 0.7))))
+        x, z = p(1.75, 1.72, a + 0.06); e = 0.09 * (1 - 0.7 * a); t.ell(x, z, e, e, (255, 244, 206))
+    for x in (0.9, 1.75, 2.6): t.ligne([p(x, 2.3, 0), p(x, 2.3, 1)], (64, 78, 84), 0.02)
+    q((246, 236, 206), (0, 0, 1), (3.5, 0, 1), (3.5, 1.7, 1), (0, 1.7, 1)); q((120, 160, 180), (0.7, 0, 1), (2.8, 0, 1), (2.8, 1.5, 1), (0.7, 1.5, 1))
+
+
 MODE = [(222, 206, 180), (90, 104, 140), (190, 96, 74), (236, 230, 218), (120, 132, 106), (60, 58, 66)]
 FONDS = {'f-blanc': ((226, 222, 212), (200, 194, 182), panneaux((218, 213, 202))), 'f-sable': ((236, 218, 190), (214, 190, 158), spots), 'f-rose': ((250, 216, 210), (238, 186, 184), panneaux((246, 208, 204), 3)), 'f-prune': ((92, 34, 54), (60, 24, 40), velours((106, 38, 60))), 'f-nuit': ((40, 50, 88), (26, 32, 60), velours((46, 58, 100))), 'f-noir': ((40, 38, 42), (58, 54, 56), f_noir),
          'f-penderie': ((232, 222, 206), (214, 200, 180), f_penderie), 'f-plis': ((200, 170, 130), (170, 136, 98), etagere('plis', (196, 160, 118), MODE, 3)), 'f-boites': ((90, 60, 44), (70, 46, 34), etagere('boites', (112, 74, 50), [(222, 164, 72), (232, 214, 184), (150, 44, 52), (48, 102, 82), (38, 58, 110), (196, 110, 70)], 5)), 'f-flacons': ((240, 236, 228), (226, 220, 210), etagere('flacons', (232, 228, 220), [(244, 196, 130), (226, 140, 150), (150, 196, 206), (120, 170, 130), (190, 160, 206), (250, 230, 170)], 7)),
-         'f-marine': ((206, 228, 238), (240, 244, 240), f_marine), 'f-fete': ((186, 216, 226), (228, 238, 236), f_fete), 'f-rideaux': ((240, 230, 212), (226, 212, 190), f_rideaux), 'f-cuisine': ((214, 210, 198), (206, 200, 188), f_cuisine), 'f-bistro': ((196, 176, 140), (170, 148, 112), f_bistro), 'f-hall': ((222, 206, 176), (206, 188, 156), f_hall)}
+         'f-marine': ((206, 228, 238), (240, 244, 240), f_marine), 'f-fete': ((186, 216, 226), (228, 238, 236), f_fete), 'f-rideaux': ((240, 230, 212), (226, 212, 190), f_rideaux), 'f-cuisine': ((214, 210, 198), (206, 200, 188), f_cuisine), 'f-bistro': ((196, 176, 140), (170, 148, 112), f_bistro), 'f-hall': ((222, 206, 176), (206, 188, 156), f_hall),
+         'f-rayons': ((244, 240, 230), (222, 216, 204), etagere('boites', (244, 240, 232), GAI, 9)), 'f-livres': ((90, 72, 60), (70, 56, 48), etagere('livres', (150, 116, 84), [(44, 74, 122), (196, 62, 50), (238, 180, 60), (70, 120, 100), (232, 222, 200), (120, 70, 110), (40, 40, 46)], 11)), 'f-beignets': ((30, 58, 48), (24, 46, 38), f_beignets), 'f-grill': ((96, 52, 38), (70, 40, 30), f_grill), 'f-mosaique': ((196, 150, 74), (120, 62, 44), f_mosaique), 'f-mer': ((226, 236, 240), (206, 220, 228), f_mer), 'f-galerie': ((226, 218, 202), (206, 198, 182), f_galerie)}
 
 # métier : (fonds, sol, joues, pièces dans l'ordre où elles se suivent) ; une boutique part de son rang dans les deux listes, ou donne les siennes
 METIERS = {
@@ -460,6 +638,8 @@ METIERS = {
     'rideaux': (('f-rideaux',), (176, 128, 88), (236, 222, 196), ('canape', 'lampe1', 'tissus', 'fauteuil', 'lampe2')), 'meubles': (('f-blanc', 'f-sable'), (190, 160, 124), (232, 228, 218), ('fauteuil', 'lampe2', 'canape', 'lampe1')), 'bijoux': (('f-blanc', 'f-nuit'), (226, 220, 212), (236, 232, 226), ('bijoux',)), 'montres': (('f-nuit', 'f-noir'), (52, 54, 72), (44, 50, 80), ('montres',)),
     'chocolat': (('f-boites',), (120, 82, 58), (112, 74, 52), ('coffrets', 'macarons')), 'the': (('f-boites',), (110, 78, 56), (96, 66, 48), ('boites', 'coffrets')), 'pain': (('f-bistro',), (190, 150, 104), (206, 176, 130), ('pains', 'macarons')), 'beaute': (('f-flacons',), (232, 226, 216), (240, 236, 228), ('flacons1', 'flacons2')), 'savon': (('f-flacons',), (190, 156, 118), (222, 206, 180), ('bocaux', 'flacons1')),
     'coiffure': (('f-blanc',), (206, 226, 224), (226, 238, 236), ('coiffes',)), 'optique': (('f-flacons', 'f-sable'), (150, 112, 80), (206, 180, 146), ('lunettes',)), 'cafe': (('f-bistro',), (130, 86, 60), (170, 140, 104), ('comptoir',)), 'hotel': (('f-hall',), (150, 110, 78), (222, 206, 176), ()), 'ecran': (('f-nuit',), (60, 60, 84), (52, 58, 92), ('volute',)), 'or': (('f-nuit',), (60, 60, 84), (52, 58, 92), ('ecus',)), 'image': (('f-noir',), (80, 76, 78), (62, 60, 64), ('drap',)),
+    'bazar': (('f-rayons',), (214, 206, 190), (240, 236, 226), ('piles1', 'papiers', 'piles2')), 'beignets': (('f-beignets',), (222, 214, 200), (34, 66, 54), ('beignet1', 'plateaux', 'beignet2')), 'culture': (('f-livres',), (96, 82, 72), (64, 58, 60), ('livres1', 'casques', 'livres2')), 'telephones': (('f-noir',), (206, 204, 200), (60, 58, 62), ('telephones',)), 'grill': (('f-grill',), (120, 84, 64), (104, 58, 42), ('hamburger', 'table2')), 'rotisserie': (('f-grill',), (150, 146, 140), (96, 54, 40), ('broche', 'table2')),
+    'tables': (('f-bistro',), (130, 86, 60), (170, 140, 104), ('table1', 'comptoir', 'table2')), 'brasserie': (('f-mosaique',), (120, 72, 48), (196, 150, 82), ('table1', 'comptoir')), 'banque': (('f-blanc',), (176, 176, 174), (222, 220, 214), ('guichet1',)), 'bottines': (('f-noir', 'f-boites'), (120, 92, 66), (62, 56, 54), ('brodequins',)),
     'vide': (('f-blanc',), (170, 166, 158), (206, 202, 194), ('louer1', 'louer2'))}
 
 
