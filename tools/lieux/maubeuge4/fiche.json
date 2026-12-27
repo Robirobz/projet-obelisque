@@ -3,7 +3,7 @@
   "horsJeu": "T656 : pas encore raccordé à `maubeuge3` (étape à part)",
   "rang": 23,
   "paquet": {
-    "version": 1,
+    "version": 2,
     "constructeur": "chapelle",
     "releve": {
       "bbox": [
@@ -147,7 +147,7 @@
       ],
       "volumes": [
         {
-          "genre": "sobre",
+          "genre": "arcades",
           "dans": [
             [
               29.9,
@@ -155,19 +155,12 @@
             ]
           ],
           "haut": 17.6,
-          "mur": [
-            214,
-            202,
-            178
-          ],
           "rdc": 6.6,
-          "etage": 3.6,
-          "travee": 3.4,
-          "large": 1.5,
-          "arches": true
+          "etages": 2,
+          "pas": 6.5
         },
         {
-          "genre": "sobre",
+          "genre": "gare_nord",
           "dans": [
             [
               20.0,
@@ -175,20 +168,19 @@
             ]
           ],
           "haut": 15.0,
-          "mur": [
-            216,
-            204,
-            180
-          ],
           "rdc": 7.0,
-          "etage": 3.8,
-          "travee": 5.2,
-          "large": 3.2,
-          "arches": true,
-          "pignon": true
+          "colonnade": [
+            10.2,
+            160.2
+          ],
+          "pignon": [
+            25.8,
+            123.2
+          ],
+          "loin": 60.0
         },
         {
-          "genre": "sobre",
+          "genre": "halle",
           "dans": [
             [
               40.0,
@@ -196,18 +188,10 @@
             ]
           ],
           "haut": 15.5,
-          "mur": [
-            210,
-            200,
-            178
-          ],
-          "rdc": 7.0,
-          "etage": 4.0,
-          "travee": 5.0,
-          "large": 3.0
+          "loin": 190.0
         },
         {
-          "genre": "sobre",
+          "genre": "immeuble",
           "dans": [
             [
               -32.3,
@@ -215,18 +199,16 @@
             ]
           ],
           "haut": 20.4,
-          "mur": [
-            212,
-            206,
-            192
-          ],
-          "rdc": 4.4,
-          "etage": 3.2,
-          "travee": 2.9,
-          "large": 1.5
+          "facade": "vitre_blanc",
+          "aussi": [
+            [
+              -37.5,
+              153.3
+            ]
+          ]
         },
         {
-          "genre": "sobre",
+          "genre": "immeuble",
           "dans": [
             [
               -62.8,
@@ -234,18 +216,11 @@
             ]
           ],
           "haut": 25.0,
-          "mur": [
-            196,
-            200,
-            204
-          ],
-          "rdc": 4.6,
-          "etage": 3.4,
-          "travee": 1.8,
-          "large": 1.35
+          "facade": "heliport",
+          "helistation": true
         },
         {
-          "genre": "sobre",
+          "genre": "immeuble",
           "dans": [
             [
               -126.9,
@@ -253,18 +228,10 @@
             ]
           ],
           "haut": 24.5,
-          "mur": [
-            206,
-            202,
-            192
-          ],
-          "rdc": 4.6,
-          "etage": 3.9,
-          "travee": 3.6,
-          "large": 2.2
+          "facade": "sobre"
         },
         {
-          "genre": "sobre",
+          "genre": "immeuble",
           "dans": [
             [
               -35.8,
@@ -272,19 +239,16 @@
             ]
           ],
           "haut": 6.7,
-          "mur": [
-            190,
-            178,
-            156
-          ],
-          "rdc": 4.8,
-          "etage": 3.0,
-          "travee": 3.0,
-          "large": 1.6,
-          "arches": true
+          "facade": "atelier",
+          "aussi": [
+            [
+              -16.1,
+              189.5
+            ]
+          ]
         },
         {
-          "genre": "sobre",
+          "genre": "immeuble",
           "dans": [
             [
               -79.5,
@@ -292,14 +256,19 @@
             ]
           ],
           "haut": 23.0,
-          "mur": [
-            168,
-            176,
-            180
-          ],
-          "rdc": 4.2,
-          "etage": 3.1,
-          "travee": 0
+          "facade": "bandes",
+          "tranches": [
+            [
+              272.0,
+              318.0,
+              "grille70"
+            ],
+            [
+              318.0,
+              345.0,
+              "beige30"
+            ]
+          ]
         }
       ],
       "profil": {
@@ -320,6 +289,12 @@
         [
           4.4,
           42,
+          4.4,
+          68
+        ],
+        [
+          4.4,
+          82,
           4.4,
           100
         ],
@@ -357,8 +332,8 @@
             74.6
           ],
           "large": 4.0,
-          "z0": 6.0,
-          "z1": 13.0
+          "haut": 10.0,
+          "nom": "GARE DU NORD"
         },
         {
           "genre": "viaduc",
@@ -372,11 +347,38 @@
           ],
           "pas": 19.0,
           "pylone": 66.0
+        },
+        {
+          "genre": "voies",
+          "a": [
+            68.0,
+            217.0
+          ],
+          "b": [
+            -47.0,
+            416.0
+          ],
+          "large": 130.0,
+          "files": 9
         }
       ],
       "main": [
         "ecran",
         "voile"
+      ],
+      "grilles": [
+        [
+          8.0,
+          95.0,
+          60.0,
+          140.2
+        ],
+        [
+          -19.0,
+          141.0,
+          6.0,
+          186.0
+        ]
       ]
     }
   },

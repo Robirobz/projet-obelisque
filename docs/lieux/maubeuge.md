@@ -60,11 +60,15 @@ Six lieux. La porte est celle par où l'on entre ; la normale va du parent vers 
 - B952 : `maubeuge2`: façades and shops done (step 3, pack v3); left: notables (plaques) not looked at in game
 - B969 : `peletier`: third building of row 19 at the default 23.0 m since `fronts_par_immeuble` (no floors in the survey), rows 16, 26, 27 re-cut too: check against BD TOPO; lower-case « à » missing in `enseignes_rue.py` (two names in capitals)
 - B962 : Unsearched Maubeuge shop names (`commerces.md`)
-- B956 : (T656) `maubeuge4`: detail (Gare du Nord arches, letters, gate, glass roof; Lariboisière; shop fronts; Magenta-side markings), widths against the survey, then the joining to `maubeuge3`
+- B956 : (T656) `maubeuge4`: étape 2 faite (gare, immeubles récents, passerelle, viaduc : `maubeuge4.md`) ; reste marquages et largeurs contre le relevé, devantures ouest, hauteurs en jeu, puis le raccord à `maubeuge3`
+- B976 : `maubeuge4`, passerelle : pile au milieu de la chaussée (photo de 2020) ; au raccord, vérifier marquages, voitures IA et caméra sous les arches
+- B977 : `zones.md` est à 15 999 octets sur 16 000 : `chapelle.py`, `gare_nord.py`, `facade_trame.py` et `t656-edifices.test.mjs` n'y sont pas listés (ils le sont dans `fiche.md`)
 - B962 : Maubeuge shop names still unsearched (unmarked in `commerces.md`, mostly sud and `peletier`): search and replace before those packs
 - B951 : `peletier` / `maubeuge1`, place Kossuth hors du cadre et du relevé ; à fermer au raccord. La pierre de Notre-Dame-de-Lorette diffère entre les deux lieux : prendre celle du relevé.
 - B958 : `maubeuge1`, pan clair sous la tour au bout de la rue Lamartine ; arêtes sans façade au-delà de 47 m. Dépassement de 509 triangles à l'étape 2 accepté (34 791 sur 60 000).
 - B959 : `profil_rue.py`, « BUS » peint, croix de livraison, zigzag d'un arrêt à gauche.
+- B978 : `maubeuge3` v3, non posés : fleuriste et cycles (aucune pièce de vitrine), agences d'emploi, café du n° 65 (aucun front vers l'axe), six autres (`commerces.md`) ; théâtre hors du cadre ; panneau du refuge sud-est, kiosque de s 84, « BUS » peint ; deux mâts à crosse refusés rive nord, aucun n'a de lueur la nuit ; milieu du carrefour nu.
+- B979 : `maubeuge3` v3 à 801 triangles au-dessus du budget de l'étape (46 567 au pire) : accepter, ou éteindre `fronts_par_immeuble` (1 463) ou `variantes` (1 573) ; hauteurs à recomparer à l'IGN ; gain d'enrobé à reprendre dans `maubeuge2` et `maubeuge4` (il s'annule aux portes).
 - B974 : `maubeuge1`, `variantes` (1 748 triangles) et `angles_arrondis` (un appel de plus) non allumés, Optique Belle-Mirette et Cuisine de Quartier non posés (1 270 triangles), faute de budget à l'étape 3 ; aucune vitrine à 1,3 m.
 - B975 : `enseignes_rue.py`, « à », « ç » et les chiffres 0, 3 à 8 absents ; `pieces_vitrine.py`, pas de fleuriste, laverie, primeur, caviste, animalerie, voyages ; un nom sur le lambrequin d'un store côté soleil ne se lit pas à 8 m. B980 : « à » et ces métiers sont faits ; restent « ç », les chiffres et le lambrequin.
 - B970 : without `fronts_par_immeuble` a row names one building only, so its neighbours cast no ground shadow (`maubeuge2` v1: 150 m of street sunlit by omission; a 16.8 m wall shades 17.8 m across). Check `peletier`, `maubeuge1`, `maubeuge3`, `maubeuge4`
