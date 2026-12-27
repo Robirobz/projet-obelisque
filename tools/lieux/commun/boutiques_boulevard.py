@@ -35,7 +35,7 @@ ER.RUE.update({
     # boulevard Haussmann, à l'ouest, et haut de la rue Tronchet
     'bultenhof': E('bultenhof', (206, 196, 174), N_LETTRES, 'baton', 0.18, 0.16, part=0.7), 'chai': E('Le Chai de la Butte', GRENAT, (186, 206, 232), 'main', 0.17, 0.14, 0.18, part=0.68, emb=grappe), 'rosalie': E('Les Thés de Rosalie', (176, 60, 44), CREME, 'plume', 0.17, 0.16, part=0.66), 'bosquet': E('BOSQUET', (206, 220, 208), (44, 56, 52), 'baton', 0.18, 0.4),
     'hirondelles': E('AUX HIRONDELLES', (178, 158, 126), (92, 74, 54), 'plume', 0.2, 0.3, emb=hirondelle), 'alize': E('VOYAGES ALIZÉ', (30, 24, 22), B_LETTRES, 'baton', 0.17, 0.4, part=0.6), 'guirlande': E('GUIRLANDE PARFUMEUR', (24, 23, 26), B_LETTRES, 'baton', 0.17, 0.26, part=0.6), 'temperance': E('TEMPÉRANCE', (34, 34, 38), B_LETTRES, 'baton', 0.2, 0.28), 'ilvanelle': E('ILVANELLE', (30, 28, 28), (226, 206, 170), 'plume', 0.17, 0.34),
-    'jadis': E('JADIS SPORTS', (18, 18, 20), B_LETTRES, 'baton', 0.24, 0.18, 0.1, emb=sablier, ce=NEON), 'venchetto': E('Venchetto', (24, 22, 24), (246, 230, 196), 'main', 0.17, 0.14, 0.26, part=0.7), 'grignoter': E('PRÊT À GRIGNOTER', (30, 34, 34), B_LETTRES, 'baton', 0.22, 0.2, part=0.6, emb=etoile), 'popmartin': E('POP MARTIN', ROUGE_VIF, B_LETTRES, 'baton', 0.26, 0.18, emb=bonnet),
+    'jadis': E('JADIS SPORTS', (18, 18, 20), B_LETTRES, 'baton', 0.24, 0.18, 0.1, emb=sablier, ce=NEON), 'venchetto': E('Venchetto', (24, 22, 24), (246, 230, 196), 'main', 0.17, 0.14, 0.26, part=0.7), 'grignoter': E('PRÊT À GRIGNOTER', (30, 34, 34), B_LETTRES, 'baton', 0.22, 0.2, part=0.6, emb=etoile), 'popkermesse': E('POP KERMESSE', ROUGE_VIF, B_LETTRES, 'baton', 0.26, 0.18, emb=bonnet),
     'othertales': E('& Other Tales', (232, 230, 224), N_LETTRES, 'main', 0.17, 0.14, 0.12, part=0.68), 'moulin': E('CHEZ MOULIN', (26, 24, 24), (246, 230, 196), 'baton', 0.2, 0.26), 'manguier': E('MANGUIER', (60, 58, 58), B_LETTRES, 'baton', 0.24, 0.34),
     # boulevard vers Saint-Augustin
     'beauvisage': E('OPTIQUE BEAUVISAGE', (22, 22, 26), (250, 100, 88), 'baton', 0.2, 0.22), 'fastex': E('fastex', (24, 23, 28), (190, 160, 240), 'baton', 0.24, 0.14, part=0.72), 'damarine': E('DAMARINE', (214, 206, 190), N_LETTRES, 'baton', 0.24, 0.24), 'payolette': E('PAYOLETTE', (242, 242, 240), (112, 112, 118), 'baton', 0.17, 0.5), 'grandoptique': E("grand'optique", (20, 20, 22), B_LETTRES, 'baton', 0.2, 0.16, part=0.7, emb=pastille, ce=(130, 206, 60)),
@@ -161,7 +161,7 @@ ST = dict(pierre=True, cadre=ACIER)
 BO.BOUTIQUES.update({
     'bultenhof': B('cuisine', 'T', (40, 38, 36), 'bultenhof', 1, bas=0.2, fond='f-noir', **ST), 'chai': B('cavistes', 'T', GRENAT, 'chai', 1, dr='dr-grappe', cadre=(96, 116, 142)), 'rosalie': B('the', 'E', (92, 46, 34), 'rosalie', store=(176, 60, 44), cadre=(206, 160, 92), porte=0.2), 'bosquet': B('chaussures', 'E', (214, 226, 214), 'bosquet', dr='dr-soulier', bas=0.3, cadre=(250, 250, 244), fond='f-blanc', porte=0.14), 'banque-b': B('banque', 'T', (226, 230, 226), 'banque-b', bas=0.7, porte=0.85, cadre=(70, 130, 130)),
     'hirondelles': B('hotel', 'T', (178, 158, 126), 'hirondelles', pierre=True, cadre=(84, 66, 48), fond='f-hall', porte=0.5), 'alize': B('voyages', 'T', (32, 26, 24), 'alize', bas=0.35, porte=0.85), 'guirlande': B('beaute', 'E', (26, 25, 28), 'guirlande', dr='dr-flacon', cadre=(196, 160, 92), porte=0.15), 'temperance': B('literie', 'T', (34, 34, 38), 'temperance', pieces=('lit2',), fond='f-sable', bas=0.2, porte=0.86), 'ilvanelle': B('mode', 'T', (32, 29, 28), 'ilvanelle', 2, cadre=LAITON, bas=0.2, fond='f-plis', pieces=('robe2', 'manteau1')),
-    'jadis': B('baskets', 'P', (22, 22, 24), 'jadis', dr='dr-sablier', bas=0.22, cadre=(66, 68, 72), porte=0.5), 'venchetto': B('chocolat', 'E', (26, 24, 26), 'venchetto', dr=None, cadre=(206, 164, 86), bas=0.5, porte=0.85), 'grignoter': B('cafe', 'T', (32, 36, 36), 'grignoter', cadre=(84, 90, 90), pieces=('comptoir', 'plateaux'), porte=0.62), 'popmartin': B('figurines', 'P', (226, 218, 202), 'popmartin', dr='dr-bonnet', cadre=(24, 23, 25), bas=0.3), 'othertales': B('mode', 'T', (232, 230, 224), 'othertales', 1, fond='f-blanc', bas=0.22, cadre=(40, 40, 42), pieces=('robe1', 'maille1', 'tailleur2')),
+    'jadis': B('baskets', 'P', (22, 22, 24), 'jadis', dr='dr-sablier', bas=0.22, cadre=(66, 68, 72), porte=0.5), 'venchetto': B('chocolat', 'E', (26, 24, 26), 'venchetto', dr=None, cadre=(206, 164, 86), bas=0.5, porte=0.85), 'grignoter': B('cafe', 'T', (32, 36, 36), 'grignoter', cadre=(84, 90, 90), pieces=('comptoir', 'plateaux'), porte=0.62), 'popkermesse': B('figurines', 'P', (226, 218, 202), 'popkermesse', dr='dr-bonnet', cadre=(24, 23, 25), bas=0.3), 'othertales': B('mode', 'T', (232, 230, 224), 'othertales', 1, fond='f-blanc', bas=0.22, cadre=(40, 40, 42), pieces=('robe1', 'maille1', 'tailleur2')),
     'adelias': B('baskets', 'E', (214, 220, 214), 'adelias', 1, bas=0.22, cadre=(30, 30, 32), fond='f-gris', pieces=('survet3', 'baskets2', 'survet1', 'ballons')), 'moulin': B('pain', 'T', (40, 38, 38), 'moulin', cadre=(150, 116, 70), porte=0.2), 'zarabelle': B('mode', 'P', (206, 196, 174), 'zarabelle', bas=0.22, porte=0.5, fond='f-sable', pieces=('manteau1', 'robe2', 'tailleur1', 'robe1'), pierre=True, cadre=(44, 38, 34)), 'manguier': B('mode', 'E', (170, 164, 152), 'manguier', bas=0.22, fond='f-plis', pieces=('robe3', 'manteau2', 'maille2', 'tailleur2'), cadre=(66, 64, 62), porte=0.86),
     # boulevard vers Saint-Augustin, côté sud puis côté nord
     'beauvisage': B('optique', 'T', (26, 25, 28), 'beauvisage', cadre=(120, 44, 42)), 'fastex': B('envois', 'T', (30, 28, 32), 'fastex', porte=0.8), 'damarine': B('mode', 'E', (206, 198, 182), 'damarine', 1, fond='f-rose', cadre=(112, 30, 40), bas=0.2, porte=0.88, pieces=('robe1', 'maille1', 'dessous1')), 'payolette': B('beaute', 'T', (238, 238, 234), 'payolette', 1, porte=0.8), 'grandoptique': B('optique', 'E', (24, 23, 25), 'grandoptique', dr='dr-pastille', fond='f-sable', cadre=(110, 176, 60)), 'banque-i': B('banque', 'T', (206, 196, 174), 'banque2', pierre=True, bas=0.8, cadre=(120, 90, 60), porte=0.15),
@@ -175,7 +175,7 @@ BO.BOUTIQUES.update({
     'pharmacie-s': B('beaute', 'E', (150, 142, 158), 'pharmacie-s', dr='dr-croix', cadre=(206, 200, 210)), 'anselme': B('cavistes', 'P', (44, 34, 30), 'anselme', store=(30, 29, 33), cadre=(150, 104, 62), bas=0.4)})
 
 
-def rayon(w): return min(1.72, w / 2 - 0.55)                                        # d'une arcade de Pop Martin, pour des travées de `w`
+def rayon(w): return min(1.72, w / 2 - 0.55)                                        # d'une arcade de Pop Kermesse, pour des travées de `w`
 
 
 class Devanture(BO.Devanture):
@@ -201,16 +201,16 @@ class Devanture(BO.Devanture):
             if k == g: h = min(0.95, (b - a - 0.5) / self.R.prop('jadis')); l = self.R.prop('jadis') * h; m = (a + b) / 2 - 0.1; self.mur(m - l / 2, m + l / 2, 5.3, 5.3 + h, 0.445, 'ens-jadis')
         for s in (s0 + 0.1, s1 - 0.1): self.neon(s, 0.2, 2.7, 0.13)
 
-    def r_popmartin(self, s0, s1, H, pierre):
+    def r_popkermesse(self, s0, s1, H, pierre):
         """Ancien hall de banque : des arcades de deux étages à glaces noires, une traverse à mi-hauteur qui porte le nom, une porte au milieu, une grosse figurine par baie."""
-        b = BO.BOUTIQUES['popmartin']; fond, sol, mur, P = BO.garnir(b); n = max(3, round((s1 - s0) / 5.2)); w = (s1 - s0) / n; r = rayon(w); zs, zh, zt, zn, noir = 0.42, 3.0, 3.62, 4.7, b['cadre']; k0 = 0; av = 0.07; l = self.R.rapport('popmartin', s0, s1) * (zt - zh); bord = s0
+        b = BO.BOUTIQUES['popkermesse']; fond, sol, mur, P = BO.garnir(b); n = max(3, round((s1 - s0) / 5.2)); w = (s1 - s0) / n; r = rayon(w); zs, zh, zt, zn, noir = 0.42, 3.0, 3.62, 4.7, b['cadre']; k0 = 0; av = 0.07; l = self.R.rapport('popkermesse', s0, s1) * (zt - zh); bord = s0
         for k in range(n):
             m = s0 + w * (k + 0.5); a, c = m - r, m + r; pierre(bord, a, 0.0, H); bord = c; milieu = k == n // 2
             if milieu: self.porte(m - 0.65, m + 0.65, zh, noir, fond, sol, mur)
             for x, y in ((a, m - 0.65), (m + 0.65, c)) if milieu else ((a, c),):
                 self.pan(x, y, 0.0, zs, 0.03, teinte(PIERRE, 0.85)); self.boite(x, y, zs, zh, 1.3, fond, sol, mur); self.verre(x, y, zs, zh, 0.0, True, 1.3); k0 = self.etaler(x, y, zs, 1.3, P, 'E', k0); [self.pan(q - 0.04, q + 0.04, zs, zh, 0.045, noir) for q in ((x + 0.04, y - 0.04) if milieu else (x + 0.04, (x + y) / 2, y - 0.04))]
             for x, g in ((a, 1), (c, -1)): self.joue(x, -0.02, av + 0.04, 0.0, zh, PIERRE, g, 0.8)
-            self.noms(a, c, zh, zt, 0.12, 'popmartin', l); self.bloc(a, c, 0.0, 0.12, zh, zt, ROUGE_VIF, 'hb')
+            self.noms(a, c, zh, zt, 0.12, 'popkermesse', l); self.bloc(a, c, 0.0, 0.12, zh, zt, ROUGE_VIF, 'hb')
             Q = [(m + r * math.cos(math.pi * i / 10), zn + r * math.sin(math.pi * i / 10)) for i in range(11)]; q = lambda s, d, z: self.q(s, d, z); V = lambda T, d, co, kk=1.0: self.E.rel([q(s, d, z) for s, z in T], (*self.n, 0), co, kk)
             V([(a, zt), (c, zt), *Q], av, (32, 38, 42)); V([(m, zt), (c, zt), *Q[:4]], av + 0.004, (58, 70, 78)); [self.pan(x - 0.04, x + 0.04, zt, z1, av + 0.012, noir) for x, z1 in ((a + 0.04, zn), (m, zn + r - 0.02), (c - 0.04, zn))]; self.pan(a, c, zn - 0.05, zn + 0.05, av + 0.012, noir)
             G = [(m + (r + 0.32) * math.cos(math.pi * i / 10), zn + (r + 0.32) * math.sin(math.pi * i / 10)) for i in range(11)]
@@ -239,8 +239,8 @@ class Boutiques(BO.Boutiques):
     def __init__(self, V, O, liste, *a): SI.SOBRES.update({n: max(3.0, SI.SOBRES.get(n, 0)) for n in PV.PIECES}); PV.pieces.cache_clear(); super().__init__(V, O, liste, *a); self.loin = ReliefRenvoi(O, (1, 1, 1), RENVOI, 0.4)
 
     def rapport(self, cle, a, b):
-        """Les Hirondelles : le nom n'est que sur l'arc ; Pop Martin : sur chaque traverse, entre deux piles."""
-        if cle == 'popmartin': return min(self.prop(cle), (2 * rayon((b - a) / max(3, round((b - a) / 5.2))) - 0.12) / 0.62)
+        """Les Hirondelles : le nom n'est que sur l'arc ; Pop Kermesse : sur chaque traverse, entre deux piles."""
+        if cle == 'popkermesse': return min(self.prop(cle), (2 * rayon((b - a) / max(3, round((b - a) / 5.2))) - 0.12) / 0.62)
         return super().rapport(cle, a, a + 4.6 if cle == 'hirondelles' else b)
 
     def poser(self, g, vides, pierre):

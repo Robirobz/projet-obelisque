@@ -7437,3 +7437,7 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 - Corrigé en route : le sol du parvis s'arrêtait au ras du muret, la caméra dos au bord voyait le vide (`t423`) ; il déborde de 7 m.
 - Vu à la caméra du joueur en rendu logiciel (captures courtes). De la place (-60 ; -3) cap 180 : 81 appels et 124 166 triangles avant, 83 et 125 862 après ; sept autres vues, de -1 à +3 appels et de +296 à +2 010 triangles, passants compris.
 - Suites de rendu non lancées, aucun iPhone.
+
+## T574, deux noms à un son du vrai (27 déc.)
+
+« Saint-Corentin » (tricots marins) et « Pop Kermesse » (figurines) ; plus d'exemption dans l'essai des sons, et les deux anciens noms y servent de témoins. Cherchés sur le web et au registre des sociétés : « Pop Kermesse » n'y est pas ; « Saint-Corentin » est un lieu courant (1 694 réponses, aucune maison de vêtements parmi les 25 premières). INPI à voir à la main. Seuls `tronchet` v17 et `haussmann` v16 changent : deux tours de construction, les cinq voisins ressortent identiques à l'octet.
