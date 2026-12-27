@@ -15,7 +15,7 @@
       ["o", 563.6, 576, "cafefaucheval"], ["o", 576.4, 583, "faucheval"], ["o", 583.4, 589.8, "eclusette"], ["o", 590.2, 597.4, "prunelier"], ["o", 597.8, 607.6, "kaspienne"],
       ["o", 608, 611.4, "cousins"], ["o", 611.8, 629, "truffier"], ["o", 640.4, 659, "eldelo"], ["n", -62, -50, "dartigo"], ["n", -48, -20.4, "mage"],
       ["e", 459, 467, "castelmont"], ["e", 469.4, 477, "falaise"], ["e", 490, 501, "kenzaro"], ["e", 510, 545, "heptathlon"], ["e", 562, 580, "mirandole"],
-      ["e", 582, 600, "londinium"], ["e", 600.4, 607.8, "marellina"], ["e", 608.2, 621, "figarolle"], ["e", 626, 634, "banque"], ["e", 641, 661.6, "oyshana"]
+      ["e", 582, 600, "londinium"], ["e", 600.4, 607.8, "marellina"], ["e", 608.2, 621, "figarolle"], ["e", 626, 634, "banque-m"], ["e", 641, 661.6, "oyshana"]
     ]},
     "releve_de": "royale",
     "releve": {"bbox": [2.3215, 48.8685, 2.328, 48.8722], "cadre": [-115, 115, 440, 665]}
