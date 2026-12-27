@@ -54,7 +54,7 @@ Défauts vus sur v1 : sol en grande nappe brun gris lue comme un dallage, sans v
 - Aucune suite de rendu ; rien vu sur iPhone ; teintes à l'œil sur captures logicielles.
 
 ## T664 (27 déc. 2026) : raccord à `amsterdam` (paquet v6)
-- **Catalogue** : `parent` "amsterdam", `fermeture` "barriere", `porte` -2, `sansPlace` 0, `proto` 11 ; l'aire commence 3 m avant la porte (-298 ; 1607). Toujours `horsJeu` : s'ouvre avec `amsterdam`, quand celui-ci sera raccordé à `havre`.
+- **Catalogue** : `parent` "amsterdam", `fermeture` "barriere", `porte` -2, `sansPlace` 0, `proto` 12 ; l'aire commence 3 m avant la porte (-298 ; 1607). Toujours `horsJeu` : s'ouvre avec `amsterdam`, quand celui-ci sera raccordé à `havre`.
 - **Vue de retour** (`style.repli`, `raccorder`) : `repli-sol`, `repli-volumes`, `repli-mur`, `repli-mur-dos` tirés du paquet `amsterdam` v7, sommet pour sommet, relief de ses devantures compris (`relief`), sans ses arbres (`sans_arbres` : ceux de la place de Budapest, à plus de 200 m) ; sol : la feuille d'`amsterdam` sur 80 m (au-delà sa feuille est repliée sur une autre colonne), puis une chaussée unie. Barrière `porte` 0,45 m avant l'aire. `remplace` : les cinq `loin-clichy-*` d'`amsterdam`.
 - **Partage** : rien de ce paquet avant la porte, ni front, ni potelet, ni solide ; son sol commence 7 m après elle (le carrefour de Liège est au parent). Atlas des façades : celui d'`amsterdam` (`facades`), octet pour octet.
 - **Mesuré** (`npm run check -- --lieu amsterdam clichy`) : 44 214 triangles au pire (44 525 avant), 35 appels (30, +5), 1 500 328 octets (+45 668 ; 1 118 971 téléchargés), 18,9 Mio de textures (18,1).

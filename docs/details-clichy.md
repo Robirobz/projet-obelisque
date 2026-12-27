@@ -37,5 +37,5 @@ Pièce `commun/moncey.py` (T619). **Hauteur : 14 m, soit 7,6 m de piédestal et 
 - **Un seul paquet suffit** : 1 454 660 octets sur 2 097 152, au pire 44 525 triangles sur 60 000 et 30 appels sur 40 (`lieu.mjs`, T661, maillages à portée comptés là où ils sont dessinés).
 - **Trottoir de la brasserie** (T624) : le relevé de la Ville laisse ouverte la bordure devant la terrasse couverte ; une bande de 6,5 m y est rendue au trottoir, largeur à l'estime.
 - Hors du jeu (`horsJeu`). À la fusion avec `amsterdam` : `parent: "amsterdam"`, `fermeture: "barriere"`, `porte: -2` (porte (-298, 1607), direction (-0,4198, 0,9076), pas de `pietons`), retirer `horsJeu`, puis `lieu.py --catalogue` et les vues lointaines (`voisin`/`repli`).
-- y jusqu'à 2 075 m : `BORNE_M` (T611). `proto` 11 : `ZONES_PROTO` non changé.
+- y jusqu'à 2 075 m : `BORNE_M` (T611). `proto` 12, comme `ZONES_PROTO` (11 est aux Champs-Élysées).
 - Voies fermées au bord du cadre par des immeubles de six niveaux (`batis`), sans vue travaillée ; leurs façades sont dessinées jusqu'à 100 m de l'aire (T661).

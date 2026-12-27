@@ -160,9 +160,9 @@ class Rue(PA.Palais):
         n = max(1, round(F.L / W)); w = F.L / n
         for i in range(n): s = i * w; self.pan(F, s, 0, s + w, ZC, 0, VITRINES[i % 3]); self.croisees(F, s, s + w, ('etage', 'etage2')[i % 2], ()); self.saillies(F, s, s + w, 'etage'); self.comble(F, s, s + w, simple=True)
 
-    def rue_profonde(self, y0, y1, pente, x0, x1, fin=None):
+    def rue_profonde(self, y0, y1, pente, x0, x1, x1b=None):
         """Une rue de traverse dont l'enfilade se voit (Castiglione, Saint-Roch) : ses deux rangs d'immeubles à plat, de x0 à x1, qui partent de biais (`pente`)."""
-        d = lambda x: (x0 - x) * pente; A = Pan((x0, y0), (x1, y0 + d(x1))); B = Pan((x1, y1 + d(x1)), (x0, y1))
+        d = lambda x: (x0 - x) * pente; x1b = x1 if x1b is None else x1b; A = Pan((x0, y0), (x1, y0 + d(x1))); B = Pan((x1b, y1 + d(x1b)), (x0, y1))
         for F in (A, B):
             n = max(1, round(F.L / (2 * W))); w = F.L / n
             for i in range(n):

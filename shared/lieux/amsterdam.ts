@@ -7,7 +7,7 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 24, zone: {
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
-  proto: 11,
+  proto: 12,
   x: -127.0,
   y: 1228.0,
   nx: -0.41126,

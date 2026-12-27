@@ -22,7 +22,7 @@ beforeAll(async () => { [A, C] = await Promise.all(['amsterdam', 'clichy'].map(c
 
 describe('T664 : la rue d’Amsterdam jusqu’à la place de Clichy', () => {
   it('le catalogue : clichy derrière amsterdam, barrière, porte -2, place jamais vue, même niveau de serveur, tous deux dans le jeu (T668)', () => {
-    expect(C.cat).toMatchObject({ parent: 'amsterdam', fermeture: 'barriere', porte: -2, sansPlace: 0, proto: 11 }); expect(A.cat).toMatchObject({ parent: 'havre', fermeture: 'barriere', porte: -2, sansPlace: 0, proto: 11 });
+    expect(C.cat).toMatchObject({ parent: 'amsterdam', fermeture: 'barriere', porte: -2, sansPlace: 0, proto: 12 }); expect(A.cat).toMatchObject({ parent: 'havre', fermeture: 'barriere', porte: -2, sansPlace: 0, proto: 12 });
     expect(Math.abs(Math.hypot(...n) - 1)).toBeLessThan(1e-4);
     for (const k of [A, C]) { expect(ZONES.map(z => z.nom)).toContain(k.cat.nom); expect(HORS_JEU.map(z => z.nom)).not.toContain(k.cat.nom); }
   });

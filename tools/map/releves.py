@@ -24,7 +24,7 @@ from fiches import fiches  # noqa: E402  (zones.py ajoute tools/lieux/commun au 
 import opencities as OC  # noqa: E402
 
 # bbox du téléchargement (degrés) et cadre gardé (mètres du jeu : x0, x1, y0, y1) : dans la fiche de chaque lieu
-LIEUX = {n: f['paquet']['releve'] for n, f in fiches().items()}
+LIEUX = {n: f['paquet']['releve'] for n, f in fiches().items() if 'releve' in f['paquet']}
 # Louvre (T491) : relevés avant les fiches
 for n, b, c in [('carrousel', [2.32687, 48.86003, 2.33452, 48.86483], [560, 1000, -190, 190]),
                 ('louvre', [2.33141, 48.8583, 2.33973, 48.86374], [940, 1400, -210, 240]),

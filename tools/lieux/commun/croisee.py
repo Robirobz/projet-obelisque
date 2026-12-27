@@ -48,7 +48,7 @@ def construire(nom, fiche):
 
 
 class Croisee(B.Brouillon):
-    FEUILLE, FERMETURE_LEGERE = FeuilleCroisee, True
+    FEUILLE, FERMETURE_LEGERE, PAS_BARRIERE = FeuilleCroisee, True, 1.9      # `PAS_BARRIERE` : d'un poteau à l'autre des barrières de ville (`_bacs`)
 
     def __init__(self, nom, fiche, d):
         st = fiche['paquet']['style']; j = RepereLieu(*st['repere']).jeu
@@ -104,7 +104,7 @@ class Croisee(B.Brouillon):
     # --------------------------------------------------------------- ce qui ferme, ce qui est garé
     def _bacs(self, a, b, n):
         L = math.dist(a, b); pres = self.p.elargir(self.p.bati, 0.75)                # contre un mur ou dedans, c'est lui qui arrête
-        if L > 0.5 and not all(self.p.lire(pres, a[0] + (b[0] - a[0]) * k / 8, a[1] + (b[1] - a[1]) * k / 8) for k in range(9)): GA.barriere(Repere(self.F, *a, math.atan2(b[1] - a[1], b[0] - a[0]), self.solide), L)
+        if L > 0.5 and not all(self.p.lire(pres, a[0] + (b[0] - a[0]) * k / 8, a[1] + (b[1] - a[1]) * k / 8) for k in range(9)): GA.barriere(Repere(self.F, *a, math.atan2(b[1] - a[1], b[0] - a[0]), self.solide), L, pas=self.PAS_BARRIERE)
 
     def garees(self):
         """Voitures le long des lignes `garees_lignes` [x0, y0, x1, y1], dans leur sens, 5 m libres devant chacune (T300)."""

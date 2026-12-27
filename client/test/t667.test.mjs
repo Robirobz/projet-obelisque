@@ -38,7 +38,9 @@ describe('T667 : jusqu’à la place de Clichy', () => {
     for (const z of lieux) expect(niveauZones(A.a('welcome'))).toBeGreaterThanOrEqual(z.proto);
   });
 
-  it('un serveur d’avant (niveaux 8 à 10) garde les deux lieux fermés', () => {
-    for (const z of lieux) { expect(z.proto).toBeGreaterThan(10); expect(z.proto).toBeLessThanOrEqual(ZONES_PROTO); }
+  it('un serveur d’avant (niveaux 8 à 11) garde les deux lieux fermés', () => {
+    expect(lieux.length).toBe(2);
+    // 11 ouvre les Champs-Élysées jusqu'à l'Étoile (T695), pas la rue d'Amsterdam
+    for (const z of lieux) { expect(niveauZones({ t: 'welcome', z: 11 })).toBeLessThan(z.proto); expect(z.proto).toBeLessThanOrEqual(ZONES_PROTO); }
   });
 });

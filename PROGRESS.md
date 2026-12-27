@@ -7518,6 +7518,112 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 - Un Grand Palais d'après photos avait aussi été dessiné sur cette branche ; celui de T562, fusionné entre-temps, est gardé.
 - Trouvé en route : le mur percé du tour (`_flancs`) passait devant les ailes, en retrait de 2,7 m.
 
+## T615 : place de l’Étoile, premier brouillon (27 déc. 2026)
+
+Lieu `etoile` (rang 23, proto 10, `horsJeu`) : constructeur `commun/etoile.py`, Arc en volume simple, `docs/details-arc.md`, détail dans `docs/lieux/etoile.md`. Parent `georgev` déclaré ; vues lointaines (`voisin`, `repli`) non faites. PLAN.md non touché (plafond).
+## T614 (T584) : lieu `georgev`, premier brouillon (27 déc. 2026)
+
+Bâti, `horsJeu`, parent `elysees` sans raccord visuel ; mesures et limites : `docs/lieux/georgev.md`. `npm run check -- --lieu georgev` : OK, 231/231. Rendu non lancé. PLAN.md non touché (plafond) : à porter par l'orchestrateur, avec B927 (coins de l'avenue George-V) et B928 (façades, commerces, notables à dessiner).
+## T613 — Champs-Élysées, avenue basse : relevé et premier brouillon (27 déc.)
+- Lieu `elysees` (rang 21, `proto` 10, `horsJeu` faute de `rondpoint`) ; détail et suite dans `docs/lieux/elysees.md`, relevé dans `docs/details-elysees.md`.
+- Vérifié : `npm run check -- --lieu elysees` (OK, 4 étapes, zones 230/230) ; une sonde `lieu.mjs --court`. Aucune suite de rendu, vitest entier non lancé, rien sur iPhone.
+## T611 — le moteur et le serveur jusqu'à l'Étoile (27 déc.)
+
+Chaîne prévue : champs → rondpoint → elysees → georgev → etoile (rangs 20 à 23, `proto` 10, jusqu'à x = -2 300).
+
+**Corrigé.** Deux bornes, réunies en `BORNE_M` = 2 500 (`shared/zones.ts`) : le serveur (`LOIN`, 2 000 m) et `lireGrimpe` (`PORTEE_XY`, 1 200 m : un geste d'escalade au-delà n'était relayé à personne, déjà le cas dans les lieux lointains du Louvre). `ZONES_PROTO` 8 → 10 (9 pris par les rues de liaison) : sans cela un lieu `proto` 10 resterait fermé en ligne. `PROTO` inchangé. Serveur à redéployer à la main, une fois les lieux fusionnés.
+
+**Lu dans le code sans défaut trouvé** (rien regardé à l'écran) : trame compacte (entiers en centimètres, borne 1e9) et gestes empaquetés ; rappel des voitures ; grille des marcheurs (suit les aires ouvertes) ; grille de l'escalade (clé unique jusqu'à ±32 km) ; ciel et horizon (suivent la caméra, plan lointain 1 600 m) ; carte du joueur (déplacement borné à e -7 200, x = -2 300 donne e ≈ -2 070) ; lieu retenu (±5 000 m) ; cars masquées au-delà de 2 000 m de la caméra, pas de l'origine ; masques d'un bit par lieu (`zones-mobiles.ts`, 31 lieux au plus, 24 visés) ; profondeur de chaîne 5 (`NIVEAU`, sans borne fixe).
+
+**Mesuré.** Refonte de la grille des marcheurs à l'ouverture d'un lieu, Node sur cette machine, moyenne de 20 : 15 ms avec une aire vers x = -1 000, 38 ms avec en plus l'aire jusqu'à x = -2 300 (les lisses de la rue Royale sont rangées dans toutes les cases). Une image ou deux à l'ouverture ; non mesuré sur iPhone, non corrigé.
+
+**Essai** `t611.test.mjs` : avec les anciennes bornes, 2 des 3 cas échouent ; avec les nouvelles, 3 passent. `lien-outils.mjs` : `construire` accepte des greffons esbuild.
+
+**Non vérifié.** Aucun essai de rendu ; précision des nuanceurs à 2 300 m de l'origine ; la carte avec 24 noms.
+- Après fusion avec T611 : le même check échoue 2 fois sur 2 sur `relais` T194 (1624.5 au lieu de -1) ; `relais.test.mjs` seul passe 19/19 deux fois : sensible à la charge, à reprendre.
+
+## T618 — le lointain de l'ouest découpé jusqu'à l'Étoile, l'Arc à sa vraie place (27 déc.)
+
+Base `claude/dazzling-shannon-8m43oy` (d95cd3d7). Règles et coûts : `docs/domaines/decor.md` (« The west cut », « The Arc grows ») ; lieux : `docs/lieux/rondpoint.md`, `georgev.md`.
+
+- **Découpe.** Dans `lointain.ts`, le maillage `W` (`rondpoint-loin`, dans `lieux-loin`) reçoit ce qui était dans le cadre de `rondpoint` : chaussée qui monte et ses trottoirs (x -905 à -606), morceaux d'alignements à l'ouest de x -614 (`masse`, paramètre `au`), les deux îlots de x -900 à -782, l'îlot (-900 ; -190) à (-700 ; -110), trois massifs. 148 sommets de la pièce sont dans l'aire du lieu, 0 de `lointain-ville` ; 52 images dans `rondpoint-massifs`, 346 dans `champs-massifs`. Au sud du quai (y < -150) et au nord (y > 200) rien n'a bougé : hors de l'aire.
+- **Aucun maillage de plus.** Premier essai : deux maillages (`rondpoint-massifs`, `rondpoint-chaussee`), `t390` à 104 pour 102. Deuxième : la chaussée réunie à `champs-chaussee`, 27 à 347 pixels changés de 2 à 8 niveaux vus de la place (les aplats lisent l'ombre des nuages par pixel, un maillage Lambert seul non). Gardé : des témoins sans dessin (`Object3D` nommés), le bloc de la feuille `aplats` replié par `ecrireBloc`, les images réunies dans `ouest-massifs`.
+- **Vu de la place, mesuré** : sonde de l'auteur, page figée `#test`, 844 × 390, rendu logiciel, 8 vues (axe à 35° et 8° de champ depuis x 20 et x -100, deux biais, une vue de haut, l'est). Base contre base : 0 pixel. Base contre T618 : 0 pixel sur les 8 ; appels 70, 54, 46, 44, 50, 36, 41, 69 des deux côtés ; triangles égaux sur 6, 43 065 → 42 001 et 100 301 → 100 093 sur 2. Page 4 280 755 → 4 282 682 octets à ce moment, 4 282 764 à la fin (+2 009, avec le catalogue des deux lieux). Deux mutations essayées, `t618` rouge sur chacune : la chaussée qui monte remise dans la ville ; les coins de la carte appariés de travers.
+- **L'Arc.** `poserArc` (`decor/notables-loin.ts`) : carte de la place inchangée (sommets relus dans `t618`), fondu de 200 m à l'ouest, puis vraie place, vraie taille ; `carteVraie` reçoit `pied` et ne rapproche plus une carte à moins de 890 m (dôme et tour : mêmes nombres, ils sont toujours plus loin). Butte de 15 m tant que la chaussée qui monte est dessinée et que la caméra est à l'est de x -706. Regardé : dans `champs` à x -125, -250, -400, -585 (il dépasse la crête de la chaussée), dans `rondpoint` et `georgev` (planches). Le repli par `arc-loin` est essayé dans `t618`, jamais vu contre le vrai Arc : `etoile` est hors jeu.
+- **Paquets** : `rondpoint` v2 (`remplace`, `sansPlace` 90 → 410, au-delà de l'aire, `sans_bout` "o" ; exceptions `raccord` et une case de `marche-corps`), `georgev` v2 (`sans_bout` "n", `paves` ôté). Aucun changement dans `tools/lieux/commun/`.
+- **À ajouter par les autres lieux** : `elysees` et `georgev` peuvent nommer `rondpoint-loin`, `rondpoint-massifs`, `rondpoint-chaussee` dans `remplace` (ou les laisser à `sansPlace`) ; `etoile` : `arc-loin`. `champs` : rien.
+- **Non fait, non mesuré** : aucune suite de rendu (ni `regression`, ni `ab`, ni `demarrage`) ; temps d'image non mesuré (rien par pixel, deux lectures de témoins par image, 12 sommets écrits quand la caméra bouge de 0,15 m à l'ouest de la place) ; la chaîne `champs` → `rondpoint` → … n'est pas ouverte, donc ni le passage de la butte au sol à l'apparition de `rondpoint`, ni les appels vers la place avec `champs` à côté ne sont vus en jeu ; rien sur iPhone.
+
+## T616 (27 déc. 2026) : Champs-Élysées, hauteurs réelles et commerces
+Paquet `elysees` v2 : 36 fronts à leur hauteur, rez-de-chaussée de 5,6 m, 42 commerces à enseigne, platanes à la hauteur du relevé. 59 692 triangles au pire : la réserve demandée n'est pas tenue. Détail, limites et ce qui reste : `docs/lieux/elysees.md`.
+
+## T623 (27 déc. 2026) : paquets haussmann et georgev non reproduits
+
+Cause pour `haussmann` : `boutiques_avenue.py` (T616) récrivait des clefs déjà prises de `BOUTIQUES` et `RUE` (`guirlande` dans `haussmann` ; `diaurel`, `chanterel`, `rolvix`, `ladorinette` servent aussi `royale` ou `madeleine`). Ces clefs de l'avenue portent `-av` ; son `sephirine`, jamais lu (`boutiques_est.py` passe après), est ôté ; l'import s'arrête sur une clef en double, et un test de `t553-commerces` lit les fichiers. Avec les mêmes relevés (retéléchargés sauf haussmann), outils corrigés : `haussmann` v16, `augustin` v9, `havre` v12, `tronchet` v17, `elysees` (v3, puis v7 après fusion de T622 et T626) redonnent les octets du dépôt (`empreinte.json` d'`elysees` suit les clefs). `champs` v6 et `georgev` v1 diffèrent du dépôt, mais à l'octet comme avec les outils de `origin/main` : innocents (relevé ou photo d'écorce inaccessible, cause non cherchée). `royale`, `madeleine`, `opera` non rebâtis. Hors T623 : `origin/main` a `havre` v13 (T581) que `haussmann` v16 n'a pas relu : avec les paquets de `main`, `haussmann` sort différent.
+## T624 (27 déc. 2026) : `georgev`, hauteurs réelles, commerces et trottoirs larges (v3)
+Paquet `georgev` v3 par la méthode d'`elysees` : 30 fronts à leur hauteur, rez-de-chaussée de 5,6 m, 42 commerces à enseigne (`commun/boutiques_georgev.py`), trottoirs larges, plus de stationnement sur l'avenue, `caches.txt`. 49 342 triangles au pire (objectif 48 000 non tenu), 28 appels, 1 323 012 octets, textures 20,1 Mio. B927 non résolu (13 cases en exception). Détail, vues et limites : `docs/lieux/georgev.md`.
+## T625 — le Rond-Point : théâtre, fontaine du Cirque, fronts, commerces, bassins, pelouses (27 déc.)
+
+- Détail et limites : `docs/lieux/rondpoint.md`, « T625 ». Paquet `rondpoint` v3, toujours `horsJeu`.
+- Mesuré (`node test/lieu.mjs rondpoint`) : v2 1 458 016 octets, 31 931 triangles au pire, 20 appels, 17,5 Mio ; v3 1 730 012 octets, 47 524 triangles, 29 appels, 19,5 Mio. Étapes : premier jet des fronts percés sur deux étages 61 245 triangles et 1 926 420 octets ; `perces` 1 et `terrasses` 0 : 56 256 ; `perces` 0, copies, bord versé au mobilier : 46 957 ; mur ajouté et massifs peints : 47 524.
+- Ce qui pèse dans le mobilier (mesuré par étape du constructeur, avant les copies) : devantures 5 648, mobilier de rue 4 907, bassins et fontaine 2 778, théâtre 2 043, bacs des rues barrées 1 260.
+- Trouvé : `building=roof` du relevé dessiné en immeuble (B935) ; un mur d'immeuble absent des rangées au sud-ouest ; la boîte d'aire d'une rue en biais qui entre dans ses fronts (cases traversables à hauteur de corps dès que le front a du relief) ; en jeu « pierre » le brouillon ne rend pas les massifs de fleurs (`G.bordure` n'est versé qu'en « parc »).
+- `tools/lieux/commun/brouillon.py` : trois options à défaut inchangé (`herbe`, `tonte`, `flou_arbres`). Autres paquets non rebâtis (non vérifié à l'octet).
+- Non vérifié : iPhone, temps d'image, suites de rendu, vitest entier ; noms ni cherchés sur le web ni au registre.
+## T621 (27 déc. 2026) : `relais.test.mjs` sous charge
+Cause : l'essai, pas le jeu ni T611. T194 comparait « le prochain instantané reçu » de quatre prises, qui sur une machine chargée ne viennent pas du même tour du serveur (messages : 1,54 m au lieu de moins de 1,5 ; 0,6 ou 1625,5 au lieu de -1 à y = 302). `origin/main` seul : 4 échecs sur 10 passes des essais de zones avec 6 boucles actives sur 4 cœurs. Correction : A envoie un record, diffusé à tous, et le premier instantané reçu après lui est comparé (le même tour partout, tolérance resserrée de 1,5 à 0,11 m) ; zones (T190) et le reste attendent un tour du serveur (`Phone.tour()`) au lieu de 200 ms ; saut d'horloge jamais abandonné en silence ; attentes d'événement au délai de garde par défaut. Après : 10 passes sur 10 (233/233) sous la même charge. Témoins : +0,3 m aux pages d'avant fait tomber T194, rappel des voitures retiré fait tomber T190. T190 lui-même n'a pas été vu échouer. Aucun essai de rendu.
+## T622 (27 déc. 2026) : Champs-Élysées, mobilier en copies, vitrines selon le métier (elysees v5, inachevée)
+- Détail et mesures : `docs/lieux/elysees.md`, « T622 ». Triangles au pire 56 276, puis 53 619 (objectif 50 000 non tenu), 29 appels, 1 370 148 octets.
+- `commun/brouillon.py` : `style.mobilier_copies` (pièces de `mobilier_rue.COPIES_RUE` posées en copies, modèle ombré au cap des copies), `blocs_mobilier`, `blocs_volumes` ; sans ces clefs, rien ne change (`tronchet` identique à l'octet). `commun/mobilier_rue.py` : `reverbere_loin`, `COPIES_RUE`.
+- `test/lieu.mjs` compte les maillages fixes en entier quelle que soit leur `portee` : seuls les lots de copies à niveaux baissent le compte au pire.
+- Pas fait : teinte des ombres, B937, B938, barrières et terrasses en copies. Aucune suite de rendu ; vitest entier non lancé.
+
+## T627 : hôtels des Maréchaux de l'Étoile sur l'atlas des façades (27 déc. 2026)
+
+- Paquet `etoile` v4, toujours `horsJeu`. Détail, mesures et limites : `docs/lieux/etoile.md`, section T627.
+- `tools/lieux/commun/hittorff.py` (neuf) : façades et comble montés avec `facade_gare.Dessin` sur les pièces de l'atlas ; `etoile.py` : `v_marechal`, `jardin`, `_grille` propre au lieu (faces vers l'Arc), bornes à six pans. Rien de changé dans les fichiers communs.
+- Mesuré : 51 004 → 52 873 triangles au pire (plafond 53 000), 22 → 23 appels, 1 548 964 → 1 627 772 octets, textures 19,8 Mio. 76 portes-fenêtres de front percées, 137 baies de flanc et tous les étages à plat : percer aussi les étages des fronts et les flancs à 6 m donnait 57 278.
+- Le paquet v3 ne se refaisait plus à l'octet sur la base (fiche de `georgev` changée par T618) ; identique avec les outils de 971fa48a.
+- Lancé : `npm run check -- --lieu etoile` (tsc, docs, lieu, zones 248/248), `t627-hotels`, `t620-etoile`, `t617-arc` (27 essais). Non lancé : vitest entier, toute suite de rendu ; six vues `lieu.mjs --vue` avant et après, en 600 × 303.
+## T626 (27 déc. 2026) : Champs-Élysées, barrières en copies, ombres tièdes, sansPlace (elysees v7, inachevée)
+- Détail et mesures : `docs/lieux/elysees.md`, « T626 ». 53 619 → 52 839 triangles au pire, 29 appels, 1 371 880 octets.
+- `commun/fermetures.py` : `barriere_copie`, `fermer(..., copie=)` ; `commun/brouillon.py` : `style.barrieres_copies`, `style.pied`, `style.ombre_chaude`. Sans ces clefs, rien ne change.
+- Fiche : `sansPlace` 180, une boîte d'aire au front en retrait du sud (B937 : 5 cases → 1, exception à 1).
+- Pas fait : hôtel de la Païva (côté sud, front bas de y 68,1 à 85,2 du lieu), B938, B944. Aucune suite de rendu ; vitest entier non lancé.
+
+## T628 (27 déc. 2026) : Champs-Élysées, hôtel de la Païva, pan de Pierre-Charron, dernière case d'arrêt (elysees v8)
+- Détail : `docs/lieux/elysees.md`, section T626, bloc T628. Paquet v8, toujours `horsJeu`.
+- Hôtel de la Païva : genre `p` de `style.fronts`, `tools/lieux/commun/hotel_paiva.py` (pièces peintes dans la bande 27 à 35,5 m de l'atlas des façades, que la sonde des uv montre non lue ; géométrie par `Maisons.front`). 921 triangles, aucun appel ni texture de plus. Dessiné de mémoire, sans photo.
+- B938 : le mur nu était le noyau de l'îlot vu par un pan coupé sans rangée du relevé ; `style.pans` l'habille. B952 : `style.bornes_plus`, exception `marche-mur-invisible` du lieu ôtée (règle : 0 case avec la borne, 1 sans).
+- Mesuré : 1 349 592 octets, 53 621 triangles au pire, 29 appels, 19,4 Mio. `caches.txt` refait en dernier (3 116 sur 44 580). `tronchet` v17 identique à l'octet après les changements de `commun/`.
+- Pas fait, non vérifié : comparaison à une photo ; colonnes et médaillons peu lisibles du terre-plein ; aucune suite de rendu, vitest entier non lancé, rien sur iPhone.
+
+## T629 (27 déc. 2026) : champs v7, place rendue pour la vue lointaine de rondpoint (objectif tenu à moitié)
+- Détail et mesures : `docs/lieux/champs.md`, « T629 ». 1 956 176 octets (127 624 de moins), 1 460 230 téléchargés (95 997 de moins), 56 591 triangles au pire (3 392 de moins sur 3 500 demandés), 38 appels (1 de moins sur 8 demandés).
+- Fait : bancs en copies par jeu de faces à l'ombre (`style.bancs_copies`), blocs fondus (`style.fondus`), pages `route-ij` réduites à ce que lisent bordures et peinture (`style.pages_utiles`), dans `tools/lieux/commun/champs.py`.
+- Non fait : 7 appels ; les six des bordures et de la peinture demandent du code dans la page.
+## T632 : hôtels des Maréchaux, murs pleins, corniche, vitres sombres, haie de feuillage (27 déc. 2026)
+
+- Paquet `etoile` v5 (v4 ôté), toujours `horsJeu`. Détail, sonde, mesures et limites : `docs/lieux/etoile.md`, section T632. La v4 a d'abord été refaite à l'octet avec le relevé recopié.
+- `tools/lieux/commun/hittorff.py` : mur des étages d'un seul tenant (il était coupé à chaque baie percée : trois trous sur le ciel par porte, 76 portes) ; porte-fenêtre = croisée sombre de l'atlas sous l'imposte mate de `BAIE` ; face de la corniche en pierre de l'atlas (`pignons.degager` taillait l'aplat, sur les 42 façades) ; trumeaux et bandeau de refends. `tools/lieux/commun/etoile.py` : `_haie`, la haie dans les houppiers (`z-feuilles`). Fiche : version 5, `sel` 2. Rien de changé dans les fichiers communs aux autres lieux.
+- Pans de comble : `voisin.elaguer` ôte le pan de dos de huit hôtels (16 triangles), à raison ; aucun changement.
+- Mesuré : 52 873 → 52 853 triangles au pire (plafond 53 000), 23 appels, 1 627 772 → 1 624 868 octets, textures 19,8 Mio.
+- Piège à retenir : un aplat debout de plus de 6 m², au-dessus de 8 m et à moins d'un mètre d'une façade de l'atlas est taillé par `pignons.degager` ; une corniche en aplat d'un autre lieu peut avoir disparu de même (non vérifié ailleurs).
+- Lancé : `npm run check -- --lieu etoile` (tsc, docs, lieu, zones 248/248), `t632-hotels`, `t627-hotels`, `t620-etoile`, `t617-arc`, `lieux` (52 essais). Non lancé : vitest entier, toute suite de rendu ; captures faites à la main (13 vues, 844 × 390 à deviceScaleFactor 2, finesse 2).
+
+## T631 (27 déc. 2026) : George-V, bouche de l'avenue George-V, immeuble d'angle Art déco, triangles (georgev v6)
+- B948 : trois boîtes tournées de l'aire jusqu'aux murs de la bouche ; `marche-mur-invisible` 13 → 0, exception ôtée ; `t631-georgev.test.mjs` (marche réelle, témoin sans les boîtes).
+- `commun/angle_deco.py` (`style.angle_deco`) : immeuble d'angle du maroquinier, 882 triangles, tourelle à dôme ; ligne d'appel dans `brouillon.py`, sans effet sans la clef.
+- B947 : un rang de tables à la brasserie (-812 triangles au pire), pièce taillée de 1 144 à 882.
+- Mesuré (v6) : 48 883 triangles au pire, 28 appels, 1 323 824 octets, textures 20,1 Mio ; `caches.txt` refait en dernier (1 295 sur 40 734).
+- Détail, limites et non vérifié : `docs/lieux/georgev.md`, section T631. Aucune suite de rendu ; vitest entier non lancé.
+
+## T630 (27 déc. 2026) : Rond-Point, plates-bandes, bordure des pelouses, théâtre sur l'atlas, fontaine en filets (rondpoint v4)
+- Détail, mesures et limites : `docs/lieux/rondpoint.md`, « T630 ». 47 524 → 46 923 triangles au pire, 29 appels, 1 730 012 → 1 694 148 octets, textures 19,5 Mio. Toujours `horsJeu`.
+- La v3 a été redonnée à l'octet avant tout changement (relevé recopié d'un autre arbre de travail).
+- Nouveau : `commun/rondpoint_jardin.py` ; `rondpoint/caches.txt` ; `client/test/t630.test.mjs`. `commun/brouillon.py` : `style.bord_herbe` (flou du bord des pelouses, 1,0 d'office : rien ne change sans la clef ; autres paquets non rebâtis, non vérifié à l'octet).
+- Trouvé : hors des chaussées le sol est à `SLAB_H` (0,10 m), ce qu'on pose à moins est dessous sans que rien le dise ; `caches.py` ne rend ici que 1 027 triangles (1 023 sur la v3), trois fois moins que sur `elysees` ; un bord net demande de la géométrie des deux côtés du dégradé, pas un liseré posé dessus.
+- Non vérifié : iPhone, temps d'image, suites de rendu, vitest entier ; encadrements des baies du théâtre non faits.
 ## T594 : pyramides du Louvre en tremplin (27 déc.)
 
 - `shared/pentes.ts` (surface en donnée, hauteur, pente, pas vertical), `car.ts` (`planer`, `freinePente`, `reliefAuto`, `reposer`), `walker.ts` (`z`), `trottinette.ts` (`rel`), `client/src/jeu/relief.ts` (moi, voitures, dessin, caméra). Choix et limites : `docs/domaines/jeu.md`. Aucun paquet régénéré, aucun message ni champ nouveau.
@@ -7702,6 +7808,7 @@ Détail et suite : `docs/lieux/havre.md`, « T666 ». Paquets inchangés (`havre
 ## T668b : corrections groupées, `lazare` dans la chaîne (27 déc. 2026)
 
 - Paquets `havre` v17, `amsterdam` v10, `clichy` v9, `haussmann` v18, `augustin` v10. Détail, mesures et limites : `docs/lieux/havre.md`, « T668b ».
+- Fusion de `main` (Champs-Élysées, Vendôme) : `main` a pris le niveau 11, `amsterdam` et `clichy` passent à `proto` 12, `ZONES_PROTO` 12. Carte : règles de `main` d'abord (cadre T694, coins, 20 px), nos anneaux (T669) en dernier recours, côté 11, qui ne comptent pas comme « tenus » pour le cadre. Rebâtis hors arbre : `amsterdam` aux mêmes octets ; `clichy` a 18 sommets de plus dans `repli-volumes`, déjà avant la fusion (paquet bâti avant le dernier `amsterdam`) : paquet gardé.
 - Défaut trouvé par le vrai moteur : `lazare`, en vue de tout le nord de la cour du Havre, ne cédait jamais et la rue d'Amsterdam restait fermée. `ZoneCat.rasante`, `deBiais` (`shared/zones.ts`), lus aussi par `lieu/chaine.mjs` ; essai `t668b-portes`.
 - Options `potelets_seuls`, `sans_potelets` (`brouillon.py`), `voisin.fin`, `style.lazare` : `docs/lieux/fiche.md`.
 - `docs.mjs` ne démarrait plus depuis la fusion (deux `import zlib`) : corrigé.
@@ -7710,6 +7817,213 @@ Détail et suite : `docs/lieux/havre.md`, « T666 ». Paquets inchangés (`havre
 
 Défaut de la sonde de T668, pas du jeu : ligne droite à 1,6 m à droite de l'axe, trois chocs (potelets, corbeilles, voitures garées), épave. Sur un couloir libre, aller et retour entiers et moto sans dégât. Détail : `docs/lieux/clichy.md`, section T669.
 
+## T634 — Repères des Champs-Élysées et de l'Étoile comparés à des photos (27 déc. 2026, recherche seule)
+
+- **Livré** : `docs/details-etoile-photos.md` (neuf corrections classées, vu sur photo séparé du supposé). Aucun code, aucun paquet, aucune image dans le dépôt.
+- **Source** : Panoramax (`api.panoramax.xyz/api/search?bbox=`), 20 photos, CC BY-SA 4.0 et Licence Ouverte Etalab 2.0. Wikimedia Commons : 429 au seul nouvel essai, abandonné.
+- **Méthode** : le point du jeu est converti en longitude et latitude (origine 48,865477 ; 2,321128, rotation 25,8°, formules de `tools/map/extract.py`) ; la vue à 360° la plus proche est reprojetée en vue droite vers la cible, redressée par `pers:roll` et `pers:pitch` (signes vérifiés sur une photo penchée de 20°). Pièges : `view:azimuth` des vues de juin 2020 est faux de 180° ; les photos sont prises de la chaussée, les arbres d'été cachent les façades ; sur la photo lointaine les voitures cachent le pied de l'Arc, et l'échelle tirée de la position GPS diffère de 12 % de celle tirée de la hauteur totale : les hauteurs sont données en parts de la hauteur totale, en fourchette.
+- **Mesuré sur l'Arc** (deux photos, à 72 m et 161 m) : dessus de la grande corniche à 83,4 % (photo proche, pied visible) et 83,5 à 85,3 % (photo lointaine, selon l'échelle retenue) de la hauteur totale, contre 74,8 % en jeu (37,05 m) ; dessous de l'entablement à 66,4 % et 69,5 à 72,8 %, contre 64,4 % ; imposte et clef du jeu dans la marge de lecture (±2 points).
+- **Sans photo** : le théâtre du Rond-Point (caché par les arbres à 95 m). Vus de trop loin pour le détail : hôtels des Maréchaux (pilastres, frontons), avenue Foch (une seule vue).
+- **Vérifié** : `node test/docs.mjs`. **Non lancé** : tsc, vitest (aucun code touché), toute suite de rendu. **Non vérifié** : toute cote en mètres tirée des photos.
+## T680 (étude) — Champs-Élysées, `champs` → `rondpoint` → `elysees` : fusion faite, raccord étudié, **rien de bâti** (27 déc., builder-visual, branche `claude/dazzling-shannon-8m43oy`)
+
+Étude écrite sous le numéro T633, déjà pris sur `main` (OpenCities, ci-dessus) : renumérotée T680 ; la porte est bâtie plus bas (« T680 — La porte »).
+
+- **Fait** : `origin/main` (6b45b961) fusionné. `docs/domaines/zones.md` : union des deux listes de `tools/lieux/commun/` ; 15 982 octets (titre « Chained zones » sans ses numéros, options de `lieu.mjs` dites une seule fois). `PLAN.md` : la ligne T72 était en double après l'union, une seule gardée sans sa phrase « Done: … » ; 49 998 octets. `tsc`, `docs.mjs`, `lieux.test.mjs` (21 cas) verts.
+- **`haussmann` et `havre` v13** : `main` a tranché (`docs/lieux/havre.md`, « Relevé ») : rebâti, `haussmann` ne changeait que par la découpe du sol lointain, non livré, il reste en v16. Rien à faire.
+- **Relevés** : `rondpoint`, `elysees`, `champs` copiés ; `rondpoint` v4 rebâti sans rien changer est identique à l'octet (38 s).
+- **Arrêt** : plafond d'appels de l'agent atteint après la lecture ; aucun paquet, fiche ni code changé. `rondpoint` et `elysees` restent `horsJeu`, le bord ouest de `champs` reste fermé.
+
+**Ce que la lecture a établi, pour qui reprend (étape 1, `champs` ↔ `rondpoint`)**
+- Ni `champs.py` ni `rondpoint.py` n'ont de `repere` : le raccord du brouillon (`voisin`, `repli`, `VS.raccorder`) est sous `if self.rl` et ne s'applique pas. L'outil qui convient est `vue_lointaine.poser` (comme `louvre.py`, lignes 363 à 365), appelé à la fin de `Champs._matieres` et d'un `RondPoint._matieres` à écrire.
+- **Bord ouest de `champs`** : il est fermé par `Brouillon` (boucle des `cotes` de `self.aire[1]`, côté `n == (1, 0)`) : `_bacs` sur la chaussée, `rideau` ailleurs, que `Champs` surcharge déjà. Il suffit d'y découper la gorge de `rondpoint` (porte y -3, `gorge` 11, soit y -14 à 8) ; le reste du bord garde sa haie, et `rondpoint` a déjà son muret de 0,9 m à x -606 hors de la gorge (`faire_aire`).
+- **Barrières** : `rondpoint` a déjà `porte` (416 triangles, x -596,55). Il manque `porte-rondpoint` dans `champs`, à 0,45 m passé son bord (x -600,45), par `RA.barriere`.
+- **Sol** : `champs-sol`, `-bordures-*`, `-peinture-*` vont jusqu'à x -606 et `rondpoint-sol` jusqu'à -599 : à couper tous deux à x -600 (`trancher(m, 'x', -600)`), avant `pages_utiles` dans `champs`, sinon deux sols au même plan sur 7 m.
+- **Ce qui se voit aujourd'hui passé x -606** : les pièces de la ville lointaine `rondpoint-loin`, `rondpoint-massifs`, `rondpoint-chaussee` (T618 : chaussée qui monte de 8 m, îlots, alignements), faites pour être vues de la place. `champs` doit les mettre dans son `remplace` et dessiner `loin-rondpoint-*` à leur place, que `rondpoint` ajoute à son `remplace` (`zone-champs-loin-rondpoint-*`). Pas de `portee` possible sur ces maillages : du bout est de `champs` on voit l'avenue jusqu'au bout.
+- **Appels** : la vue lointaine demande quatre maillages, pas deux : façades (`en='z-mur'` fond `z-mur`, `-dos`, `-ombre`), volumes (`vcFlat` : toits et pierre gardent leur teinte par sommet ; les verser dans `z-mur` par `uni` leur donnerait une seule teinte, toits compris), sol, feuillage (`z-feuilles`). Ils ne peuvent pas rejoindre un maillage de `champs`, puisqu'ils doivent disparaître quand `rondpoint` se montre. Avec 38 appels, il faut donc ôter `platane-moyen` ET `lampe-loin` (T629 : jusqu'à environ 1 900 triangles de plus), ou renoncer aux volumes. Troncs : `modeles=[('platane-loin', 'platanes')]` les cuit dans les volumes.
+- **Triangles** : 56 591 (v7) + 416 (barrière) - 156 (bacs ôtés, chiffre de T629) laissent 3 149 avant les niveaux ôtés. Non mesuré : ce que `poser` garde selon `pixels`.
+- **Trois pignons vers (-640 ; -95)** : `pignons.py` les taille parce que les façades de `rondpoint` sont devant ; ils reviennent dans la vue lointaine si sa `zone` couvre x -700 à -600. Non regardé.
+- **Côté `rondpoint`** : `repli-*` tiré de `champs` par `poser` (ses immeubles sont en `vcFlatP`, pas d'atlas de façades : `repli-volumes`), arbres par `VL.arbres_loin('champs', 'houppiers', 'repli-arbres')` ; ajouter `champs-loin`, `champs-massifs`, `champs-chaussee` à son `remplace`, sinon la ville lointaine se dessine sur le repli quand `champs` est rendu. Le muret ne fait que 0,9 m : tout le jardin se voit de `rondpoint`.
+- **Ordre** : `rondpoint`, `champs`, `rondpoint`, `champs` (chacun lit le paquet de l'autre ; `poser` saute `loin-*`, `repli*`, `porte*`), versions 5 et 8.
+
+**Étape 2 (`rondpoint` ↔ `elysees`)** : `elysees` a un `repere`, le raccord du brouillon s'y applique (`style.repli`, `barriere`), `rondpoint` non. Catalogue d'`elysees` : `parent` "rondpoint", `fermeture` "barriere", `porte` -2. Avec `sansPlace` 180 atteint dans son aire (465 m), `chaine.mjs` le tient pour « sans murs » et exige un `repli` qui peigne la place ET `rondpoint` ; sans `sansPlace` à lui, la place sortirait 10 m après sa porte (410 hérité). À trancher en regardant : 180 avec repli, ou plus que 465 (la place toujours dessinée : 93 à 102 appels vers l'est d'après `elysees.md`, plus `rondpoint`).
+
+**Non fait** : étapes 1 à 6 du brief. **Non lancé** : `npm run check -- --lieu`, toute suite de rendu, le vitest entier (GitHub seul). `docs/domaines/performance.md` non lu en entier (aucun maillage changé).
+
+## T682 — `elysees` v9 : rideau de platanes taillés, dalles grises, Païva à corps bas (27 déc. 2026, builder-visual, branche `claude/dazzling-shannon-8m43oy`)
+- Détail et mesures : `docs/lieux/elysees.md`, « T682 ». Fichiers : `tools/lieux/commun/rideau_taille.py` (neuf), `hotel_paiva.py` (réécrit), `sol_rue.py` (`dalles_grises`), `brouillon.py`, `maisons.py` (`fonds_coupes`), `volumes.py` (`_coupes`), `facades.py` (`fonds(haut=)`), fiche et paquet v9, `client/test/t682-rideau.test.mjs`.
+- Chiffres : 53 621 → 49 284 triangles au pire, 29 appels, 1 331 980 octets, textures 19,4 Mio ; feuillage 6 510 → 2 744 triangles ; feuillage à l'écran (calcul) 2,82 → 2,51 écrans sur quatre vues, +0,04 dans l'axe.
+- L'essai échoue sur la v8 (5 sur 5 : part couverte 0,04, faces droites 0,30, feuille à 3,64 m, 30 triangles par arbre, étage à l'alignement) et a trouvé un défaut du premier jet : le signe de l'axe d'un rang changeait d'un arbre à l'autre, 160 bouts de rang au lieu de 30.
+- Non fait ici : `docs/domaines/zones.md` (« Files ») ne cite pas `rideau_taille.py` (consigne : ne pas l'éditer). Aucune suite de rendu. Vitest entier non lancé (GitHub).
+## T680 — La porte des Champs-Élysées vers le Rond-Point s'ouvre (`champs` v8, `rondpoint` v5 ; 27 déc., builder-visual, branche `claude/dazzling-shannon-8m43oy`)
+
+Une seule porte, `champs` → `rondpoint` à x -600 ; `rondpoint` → `elysees` reste à faire (étude ci-dessus, étape 2). `rondpoint` n'est plus `horsJeu`.
+
+- **Outil** : `vue_lointaine.poser` des deux côtés (ni l'un ni l'autre n'a de `repere`), appelé dans `Champs.vers_rondpoint` et `RondPoint._matieres`. Zones élargies au-delà de la porte : `champs` dessine le théâtre Marigny à l'ouest de x -600 (`champs-pierre1`, 1 013 triangles), son image est donc prise jusqu'à x -730, sinon il disparaissait du Rond-Point avec `champs`.
+- **Bord ouest de `champs`** : `hors_porte` ôte de la gorge (y -14 à 8) ce que `Brouillon` y posait (bacs sur la chaussée, haie) ; hors de la gorge le bord garde sa haie, à 1,25 m partout (elle était à 3,4 m au sud) pour qu'on voie l'avenue continuer. Un réverbère et un banc restent sur le trottoir sud dans la gorge (y -11,2 et -13,7). Barrière `porte-rondpoint` à x -600,45 (416 triangles).
+- **Sol** : `champs-sol`, `-bordures-*`, `-peinture-*` coupés à x -600 (ils allaient à -606), ceux de `rondpoint` aussi (ils allaient à -599).
+- **`loin-rondpoint-*` dans `champs`, 4 appels, 1 874 triangles** : `-mur` (les trois matériaux de façades versés dans `z-mur`, vitrines à l'ombre en teinte unie), `-volumes` (`vcFlat`, troncs `platane-loin` cuits), `-feuilles`, `-sol` (2 triangles : la feuille sans ses 1 164 triangles de bordures de pelouse ; texture 128 × 128, soit 3,1 m par texel). Seuil `PIXELS` 40 : à 30 la vue faisait 2 139 triangles et le lieu 60 214.
+- **Payé par** : `platane-moyen` et `lampe-loin` ôtés (`SANS_NIVEAU`), et, ce que la décision ne prévoyait pas, **`champs-feuillage2` fondu dans `champs-feuillage3`** (`style.fondus`) : sans lui 41 appels. Un bloc fondu se dessine aussi quand sa moitié est derrière la caméra (jusqu'à 4 195 triangles de plus dans une vue, non mesuré en temps d'image).
+- **Octets** : avec le sol lointain à 256 × 256 le paquet faisait 2 180 940 octets (plafond 2 097 152) ; à 170 : 2 102 344 ; à 128, pas de 4 niveaux sur la clarté et la teinte : 2 076 492. **Il reste 20 660 octets dans `champs`.**
+- **`repli-*` dans `rondpoint`, 5 appels** : `-volumes` 1 584, `-ajoure` 342, `-feuilles` 340, `-sol` 129 triangles, `-arbres` (250 images `arbre-loin`). Yeux : contre la barrière et dans l'avenue, puis de 150 à 350 m de la porte sur toute la largeur du rond-point, en éventail de 80°.
+- **Catalogue** : `champs.remplace` + `rondpoint-loin`, `-massifs`, `-chaussee` ; `rondpoint.remplace` + `champs-loin`, `-massifs`, `-chaussee` et les quatre `zone-champs-loin-rondpoint-*` ; `rondpoint.repli` : les cinq `repli-*`. `sansPlace` 410 gardé.
+- **Mesures** (`node test/lieu.mjs`) : `champs` v8 : 2 076 492 octets (1 550 542 téléchargés), 59 949 triangles au pire, 40 appels. `rondpoint` v5 : 1 898 656 octets, 49 320 triangles, 34 appels. Deux tours de construction de suite rendent les mêmes octets (sha1 `771ff48b…` et `9685da56…`).
+- **Vues** (une sonde, rendu logiciel, `--vue`) : porte fermée, de `champs` : 39 à 72 appels, 68 115 à 129 112 triangles ; ouverte : 61 à 70 appels, 108 529 à 116 137 ; du Rond-Point vers la place : 112 appels et 223 557 triangles au plus (x -640, -820, -850, -860). Plafonds 150 et 350 000.
+- **Essai** `client/test/t680-raccord.test.mjs` (8 cas, vrai moteur, vraies aires et solides) : sols arrêtés à la porte, barrière, catalogue, traversée à pied aller et retour (12 m/s et 1,6 m/s, de biais d'un bord à l'autre de la gorge), en voiture pleins gaz aller et retour (aucun choc, moins de 0,5 m d'écart à l'axe), chaque lieu ou son image à chaque pas, témoin du paquet refusé (la barrière tient, puis s'ouvre en moins d'une minute). Vu échouer : sur la première construction (image de `champs` sans Marigny), sur le sol et la barrière avant réglage des seuils. Le banc ne lève pas les lisses de la place : les trajets partent de x -150 (`zones-moteur.test.mjs` couvre la porte de la place). `zones.test.mjs` : (-700 ; -20) est maintenant admis, le point hors zone est (-1100 ; -20).
+- **Défauts vus sur les planches, non corrigés** :
+  1. Porte fermée, les façades dos au soleil (côté sud de l'avenue) de la vue lointaine sont plus froides que les vraies : versées dans `z-mur`, elles perdent le gain chaud `coul` = `RENVOI` de `z-mur-dos`. Correction exacte : un cinquième appel `loin-rondpoint-mur-dos` (à payer par un autre bloc fondu, `mobilier1` dans `mobilier3`), ou un atlas à trois tons (environ 50 ko que `champs` n'a pas).
+  2. Vers (-640 ; -95), un pan beige au-dessus de l'aile du Grand Palais, porte fermée comme ouverte, plus large porte ouverte : les pignons. Non regardé de près.
+  3. Du Rond-Point à 250 m de la porte (x -850, y 40, vers l'est), un petit éclat clair au-dessus des arbres dans l'image de `champs` : non identifié.
+  4. Hors de la gorge de 22 m, les trottoirs de l'avenue restent fermés par la haie basse : on passe par la chaussée. Élargir la porte aux trottoirs change `gorge`, l'aire et le muret des deux lieux.
+  5. Le sol lointain du Rond-Point est flou de près (3,1 m par texel) et sans sa peinture (passages piétons) : on ne le voit que si le paquet tarde.
+  6. Pièces de `champs-pierre1` entre x -722 et -669 absentes de l'image de `champs` (cachées ou trop petites des yeux choisis) : non regardé.
+- **Non fait, non vérifié** : aucune suite de rendu (`regression`, `ab`, `perf`, `multi`, `zones.mjs`) ; vitest entier (GitHub seul) ; temps d'image ; iPhone ; comparaison de couleurs d'écran porte fermée contre ouverte au pixel ; l'Arc lointain regardé seulement sur les planches (même place porte fermée et ouverte à 600 px de large) ; `docs/domaines/zones.md` et `PLAN.md` non édités (consigne) : la liste « Open » et « Checks » de `zones.md` attendent `rondpoint` et `t680-raccord`.
+
+## T681 (27 déc. 2026) : `georgev` → `etoile`, la porte à x -1890 (builder-visual, branche `claude/dazzling-shannon-8m43oy`)
+
+- **Départ** : `georgev` v6 et `etoile` v5 rebâtis avec les relevés copiés : identiques à l'octet.
+- **Outil** : `tools/lieux/commun/raccord_loin.py`, une entrée de même forme que `voisin.raccorder` ; `brouillon.py` l'appelle aux deux endroits du raccord T402 (deux lignes), elle rend la main à l'ancienne voie quand la fiche n'a pas de clef `vue`. Les deux lieux ont un `repere` : le perçage du sol, la barrière `porte-<enfant>` et le retrait des solides du passage sont ceux du brouillon. `passe` lit `voisin.large` (16 m sinon).
+- **`georgev` v7** : `loin-etoile-*`, 6 maillages, 2 994 triangles (plafond 3 000 tenu par `pixels`), l'Arc compris ; `remplace` : `arc-loin`. **`etoile` v6** : mur de 158 m ôté, `repli-*` (6 maillages, 3 717 triangles), `remplace` : `arc-loin` et les six `zone-georgev-loin-etoile-*`. Détail et mesures : `docs/lieux/georgev.md`, `docs/lieux/etoile.md`.
+- **Ce que les planches ont fait changer** : la carte peinte de l'Arc (blanche, plus petite) contre le vrai (beige) à l'ouverture : l'Arc lointain est fait des triangles du vrai ; façades lointaines bleu ardoise avec `en` : ôté.
+- **Avenue aux jardins** : 120 m passé le cadre (`etoile.py`, `avenue_loin`).
+- **Essai** `t681-raccord.test.mjs` (8 cas, les deux lieux seuls au catalogue, vrais paquets, vrai moteur) : plafonds et noms du catalogue ; Arc lointain sous-ensemble du vrai ; aucun mur en travers ; rangs à 60 m de l'axe ; à pied (7 m/s) de x -1480 à x -2060 et retour sans être retenu, vue lointaine puis vrai lieu, repli seulement `georgev` parti ; témoin : paquet lent de 15 s, le marcheur est retenu à la barrière ; en voiture à 8 et 14 m/s aller et retour, aucun choc, barrière ouverte, vitesse tenue à plus de 90 %. `t550-conduite.mjs` : prix du chantier par défaut pour un lieu sans compte d'étapes, `H.scene`.
+- **Deux tours** (`etoile`, `georgev`, deux fois) : mêmes octets (sha256 2801cfd7… et 02b41ca7…).
+- **Non fait, non vérifié** : aucun essai montré en échec sur les anciens paquets, sauf le témoin de la barrière ; l'arrêt à x -2069,7 dans l'axe ; gros plans (couture du sol, Arc lointain de près) ; teinte de l'Arc à la porte de `georgev` ; aucune suite de rendu, vitest entier non lancé (GitHub seul) ; rien sur iPhone.
+
+## T685 — La porte du Rond-Point vers l'avenue s'ouvre (`rondpoint` v8, `elysees` v10 ; 27 déc. 2026, builder-visual, branche `claude/dazzling-shannon-8m43oy`)
+
+Une seule porte, `rondpoint` → `elysees` à x -1000 ; `elysees` n'est plus `horsJeu`. Bout est de `rondpoint` et bout ouest d'`elysees` non touchés (T684, T686).
+
+- **Outil** : `raccord_loin.raccorder` des deux côtés. `elysees` a un `repere` : `style.repli` suffit (sol percé à la porte, barrière `porte`, mobilier d'avant la porte laissé au parent). `rondpoint` n'en a pas : `RondPoint.vers_elysees` appelle la même entrée avec `style.raccord_ouest` (la clef `voisin` du brouillon lit `self.rl`, absent ici) et pose `porte-elysees`.
+- **Porte large de toute l'avenue** (y -36,7 à 32,9, lus dans la fiche d'`elysees`) : boîte d'aire de x -1000 à -990,5 dans `rondpoint`, cases du plan rendues jouables (sans cela trois pièces dessinées sans solide : deux arbres et un réverbère, règles `marche-corps` et `marche-genou`), bac à haie ôté de la porte. Ressaut de 2,3 m au sud (aire du Rond-Point plus large) : le bout de bac qui reste y est dessiné, toutes faces.
+- **`raccord_loin.py`** : clef `sol_plat`. Sans elle le sol du Rond-Point (1 168 triangles, dont 1 164 de bordures de pelouse) mangeait le plafond de 4 000 et le seuil montait à 27,8 pixels ; avec, 15,9.
+- **Fusion de T684** (porte est élargie, `rondpoint` v6 de son côté) : fiche et code des deux côtés gardés, `rondpoint` passe en v7, puis en v8 à la fusion de T687 (`rondpoint` v7 de son côté), les deux paquets rebâtis chaque fois. **Mesures après la dernière fusion** : `rondpoint` v8 : 2 072 332 octets, 54 008 triangles, 41 appels (exception bornée, accord du propriétaire du 27 déc.). `elysees` v10 : 1 503 968 octets, 54 377 triangles, 36 appels. Deux tours (`rondpoint`, `elysees`, deux fois) : mêmes octets (sha1 `403bbfe3…` et `2d023347…`). Vue de retour mesurée sur la v7 (une sonde) : 99 appels et 213 836 triangles de (-985 ; 20) vers l'est. Édifices « à faire » d'`elysees` (`notables.json`) : leur tâche T613 n'est écrite nulle part dans `PLAN.md` (ligne « T611–T615 ») et `notables.test.mjs` échouait dès le lieu dans le jeu ; rattachés à T611, premier numéro de cette ligne (`PLAN.md` non édité, consigne). `georgev` (T614) aura le même échec à son entrée dans le jeu.
+- **`sansPlace` d'`elysees` : 480** (plus que l'aire) : la place reste dessinée. Vues mesurées avant la fusion de T684 : 81 appels et 138 112 triangles au plus (x -1012, vers l'est, les deux lieux dessinés), plafonds 150 et 350 000.
+- **Essai** `client/test/t685-raccord.test.mjs` (10 cas, les deux lieux seuls au catalogue, vrais paquets, vrai moteur) : catalogue ; vue lointaine (6 maillages, 4 000 triangles au plus, `remplace`) ; rideau taillé (des deux côtés, jusqu'à 300 m, sommets du vrai) ; barrières d'un mur à l'autre, aucun solide de plus de 1 m en travers, sols joints à x -1000 ; à pied (7 m/s) par le trottoir sud (y -25), la chaussée et le trottoir nord (y 26) de x -650 à -1440 et retour, jamais retenu, vue lointaine puis vrai lieu, repli seulement `rondpoint` parti ; témoin : paquet lent de 15 s, retenu à la barrière ; en voiture à 8 et 14 m/s aller et retour, aucun choc, vitesse tenue à plus de 90 %. Changement de voie de (-960 ; -3) à (-984 ; y) : entre (-978) un potelet du Rond-Point retenait le marcheur 11 pas. `zones.test.mjs` : (-1100 ; -20) est admis, le point hors zone est (-2400 ; -20).
+- **Vu en échec** : le cas des paquets, en ôtant la boîte de la porte du catalogue généré. **Non vu en échec** : les traversées sur les anciens paquets (l'aire vient du paquet ; seul le témoin du paquet lent prouve qu'un arrêt est compté).
+- **Défauts vus sur les planches, non corrigés** : le bout de bac à haie contre la façade sud, sur le trottoir ; vue lointaine de l'avenue sans passages piétons ; passé x -1465 rien n'est dessiné vu du Rond-Point (T686).
+- **Non fait, non vérifié** : aucune suite de rendu (`regression`, `ab`, `perf`, `multi`, `zones.mjs`) ; vitest entier (GitHub seul) ; temps d'image ; iPhone ; comparaison au pixel porte fermée contre ouverte à la même pose (une seule vue fermée, à x -960) ; le repli du Rond-Point regardé seulement à 600 px de large, de 140 à 440 m ; l'Arc regardé sur les planches seulement ; `docs/domaines/zones.md` et `PLAN.md` non édités (consigne) : « Open », « Checks » de `zones.md` attendent `elysees` et `t685-raccord`.
+## T683 (27 déc. 2026) : Étoile, sous l'Arc à pied, proportions de l'Arc, ceinture d'arbres, combles (etoile v7, georgev v8)
+
+- **Départ** : relevés copiés, `georgev` v7 et `etoile` v6 rebâtis à l'octet (sha256 02b41ca7… et 2801cfd7…).
+- **B987** : l'arrêt à x -2069,7 venait de deux voitures garées en travers de l'axe (lignes `garees_lignes` de l'anneau, à 54 m du centre, sommets sur les quatre axes). Lignes ôtées, six au bord extérieur de l'anneau entre les axes. Exception `vie-autos` pour `etoile` (cinquième de l'Arc sans voiture).
+- **Arc** : `arc_etoile.py`, `Z_MUR` 31,9 (haut des écoinçons, inchangé), `Z_ARCHI` 33,3, `Z_CORNICHE` 41, `Z_ATTIQUE` 48 ; pierre (207, 203, 194).
+- **Hôtels** : `hittorff.py`, ton 1, plus de balustrade, `comble` refait (brisis d'ardoise à lucarnes peintes, terrasson, souches). Le ton 4 de l'atlas n'est pas libre (pièces de `facade_gare`) : pris d'abord, il posait des morceaux de baie sur les murs ; `t632-hotels` l'a vu (434 triangles dans la pièce BAIE pour 426 portes).
+- **Ceinture** : `Etoile.arbres` (rangs de 94 et 103 m du relevé, un sur cinq au-delà : 82 → 141 arbres), `Etoile.peindre_sol` (bande stabilisée), `mobilier_copies` `reverbere` et `banc`, barreaux des grilles en copies, `Croisee.PAS_BARRIERE`.
+- **Piège** : `arbres_releve` ne donne un solide qu'aux troncs du sol jouable du plan ; l'aire le déborde aux bouts d'avenue (trois troncs traversables, `marche-corps`). Autre : une hauteur de 30 m au relevé donnait une échelle de 1,53 (`arbres_haut` la borne à 1,2).
+- **Mesuré** : `etoile` 1 729 640 octets, 55 011 triangles au pire, 30 appels ; `georgev` 1 500 540 octets, 52 950 triangles au pire, 35 appels. Détail : `docs/lieux/etoile.md`, `docs/lieux/georgev.md`.
+- **Non fait, non vérifié** : aucune suite de rendu (pas d'accord du propriétaire), vitest entier non lancé (GitHub seul) ; essais non rejoués sur les anciens paquets ; l'Arc lointain non regardé depuis `georgev` ; ni nuit, ni temps d'image, ni iPhone.
+
+## T684 — La porte des Champs vers le Rond-Point prend trottoirs et promenades (`champs` v9, `rondpoint` v6 ; 27 déc., builder-visual, branche `claude/dazzling-shannon-8m43oy`)
+
+- **Largeur** : 77 m, y -40 à 37 (`rondpoint`, `style.porte_large`), lue au relevé : axe de la chaussée y -1,4, promenades d'axes y -24,0 et 22,3, rangées d'arbres extérieures vers y -38 et 34. La fiche du Rond-Point la donne aux deux constructeurs (`Champs.porte_ouest`, `RondPoint.porte_large`) : haie et bacs ôtés côté `champs`, muret ôté et boîte de porte élargie côté `rondpoint`, barrières des deux côtés (`raccord.barriere_large`, 884 triangles chacune).
+- **Construction croisée après un changement de version** : chaque constructeur lit le paquet de l'autre à sa version de fiche ; renommer d'abord les deux paquets (`git mv`), puis `rondpoint`, `champs`, `rondpoint`. Un tour de plus rend les mêmes octets (sha1 `3021a800…` et `c99b165c…`). Le relevé copié d'un autre arbre a d'abord redonné les v8 et v5 à l'octet.
+- **Pan beige vers (-640 ; -95)** : c'étaient les immeubles que `rondpoint` posait sur l'emprise du Grand Palais (un `building=yes` de 223 points au relevé) ; emprise mise à part. Vérifié sur planche de (-575 ; -45), cap 222.
+- **Pièces absentes et éclat clair** : `vue_lointaine.poser(tout=…)` garde entier ce que `champs` dessine à l'ouest de x -606. Les « pièces entre x -722 et -669 » de la note T680 sont cinq grands triangles de toit et de sol ; les murs de l'aile finissent à x -661.
+- **Teinte froide** : `loin-rondpoint-mur-dos`, cinquième appel (`a_part`).
+- **Budgets `champs`** : 59 444 triangles (59 949), 39 appels (40), reste 61 164 octets (20 660). Détail des leviers dans `docs/lieux/champs.md`. Plafonds relevés par le propriétaire pour cette PR (69 000, 46) : pas d'exception écrite, le paquet tient sous les plafonds d'avant.
+- **Essai** `t680-raccord.test.mjs`, 10 cas : depuis la place (lisses levées, passage sous la lisse nord à y -1,2 : dans l'axe exact c'est l'îlot `ouv-ilot` qui arrête, et non les lisses comme l'écrivait T680), six lignes droites (bords et axes des promenades, deux trottoirs, décalées de 3 m au plus pour passer à 0,8 m des solides des deux paquets), aller et retour à 1,6 m/s : écart à la ligne sous 1 cm, aucun pas ralenti ; témoins : à y -45 et 42 le marcheur est arrêté au bord ; paquet refusé, la barrière tient à y -37 et 22,3 et se voit, puis s'ouvre. Vu échouer : avant l'arrêt du marcheur en début de ligne (0,33 m d'élan), et sur l'axe y -3,3 (îlot).
+- **Défauts connus** : bout ouest de l'aile du Grand Palais (x -677 à -661) et son mur de retour dessinés par personne ; promenade nord du Rond-Point en herbe ; marge de `champs` sous l'objectif premier (1 appel et 505 triangles rendus) ; teinte non comparée au pixel.
+- **Non fait, non vérifié** : aucune suite de rendu (`regression`, `ab`, `perf`, `multi`, `zones.mjs`) ; vitest entier (GitHub seul) ; temps d'image ; iPhone ; `PLAN.md` et `docs/domaines/zones.md` non édités (consigne).
+
+## T686 (27 déc. 2026) : `elysees` → `georgev`, la porte à x -1465 ; rideau et dalles de `georgev` ; la chaîne en jeu jusqu'à l'Étoile (builder-visual, branche `claude/dazzling-shannon-8m43oy`)
+
+- **Paquets** : `elysees` v11, `georgev` v9, `etoile` v8, `rondpoint` v10 (rebâti sur la fiche de T688 : sa vue lointaine d'`elysees` suit le bout ouest du rideau). Fusion de T683, T684, T685, T687, T688 : versions en conflit passées à la suivante, paquets rebâtis. Détail et mesures : `docs/lieux/elysees.md` et `docs/lieux/georgev.md`, « T686 » ; clefs de fiche : `docs/lieux/fiche.md`.
+- **Outils** : `brouillon.py` (`repli.net` : tout le bâti de l'enfant coupé au plan de la porte, feuillage excepté ; `arbres_voisins` : les arbres taillés du voisin lus dans son paquet), `rideau_taille.py` (`voisins` : ils comptent dans les rangs sans être dessinés).
+- **Trouvé en bâtissant** : `georgev` dessinait ses fronts 12 m avant sa porte, au même plan que ceux d'`elysees` (493 triangles) ; la coupe `net` taillait aussi le dernier bloc de feuillage (jour de 2,5 m au rang du bord sud, vu par l'essai) ; deux arbres du relevé à moins de 1,5 m de la porte n'étaient plantés par aucun des deux lieux.
+- **En jeu** : `horsJeu` ôté de `georgev` et d'`etoile`. Ce que l'entrée en jeu a demandé : édifices de `georgev` rattachés à T611 (`notables.test`) ; `t423` (sol sous la caméra dos au bord) : deux boîtes de la bouche George-V raccourcies de 3,2 m, bouts d'avenue sud et nord d'`etoile` de 1,5 et 1 m ; noms de carte en double ôtés (« Avenue des Champs-Élysées » dans `georgev` et `etoile`) ; `t618.test.ts` n'importe plus `HORS_JEU`, que le catalogue n'exporte pas quand aucun lieu n'est hors jeu.
+- **L'Arc (B988), non réglé** : des triangles du vrai Arc dans `elysees` (`vue.aussi`) ont été bâtis puis ôtés avec leur code : `t685-raccord` veut la carte peinte des deux côtés de la porte x -1000. Le saut carte peinte → triangles reste à l'ouverture de `georgev`.
+- **Mesures** (`node test/lieu.mjs`) : `elysees` 1 677 220 octets, 58 413 triangles, 43 appels (exception bornée à 43) ; `georgev` 1 639 704, 53 347, 39 ; `etoile` 1 727 484 octets, 30 appels ; `rondpoint` 2 072 316 octets, 41 appels (exception de T685).
+- **Rouge restant** (après la fusion de T688, `rondpoint` v10 rebâti) : `carte.test.ts`, 3 écrans sur 5. Le cadre d'ouverture de la carte suit les aires de tous les lieux en jeu : il va maintenant jusqu'à l'Étoile (3 400 m au lieu de 2 565), l'échelle baisse et des noms de l'est ne tiennent plus (568 × 320 et 667 × 375 : « Place des Pyramides », « Quai des Tuileries », « Quai François-Mitterrand » absents ; 667 × 311 : « Rue de Rivoli » et « Place de l'Étoile »). Les noms de `georgev` et d'`etoile` sont dans une boîte de leur aire ; la règle commune du cadre reste à adapter. Remettre `horsJeu` rendrait `t423` rouge au bout ouest d'`elysees` (pas de sol derrière la porte).
+- **Non fait, non vérifié** : porte ouverte regardée (les deux lieux dessinés ensemble) ; un dernier tour complet pour prouver les mêmes octets ; `etoile` non rebâti après le dernier `georgev` (son repli n'en lit que des maillages inchangés : raisonné, pas mesuré) ; aucune suite de rendu, vitest entier non lancé (GitHub seul) ; rien sur iPhone.
+
+## T687 — Le tour du Grand Palais est fermé, vu aussi du Rond-Point (`champs` v10, `rondpoint` v7 ; 27 déc., builder-visual, branche `claude/dazzling-shannon-8m43oy`)
+
+- **Défaut (B993)** : du Rond-Point, vers (-660 ; -60) cap 300, on voyait au travers du palais : toit plat et nef en l'air, piles seules, quadrige de l'autre bout vu par le vide. `_flancs` (`champs.py`) ne dessinait que les pans tournés au nord dont un bout est à moins de 40 m du cadre de `champs` (x ≥ -646) ; `cache` ôtait le dos et le sud, jamais vus des Champs.
+- **Correction** : tout pan de l'emprise relevée non dessiné par `_flancs` reçoit `champs_bords.pan_nu` : soubassement (2,3 m), mur nu dans la pierre du palais, corniche du tour ; 10 triangles par pan, sans baie ni décor. Le toit plat et la nef existants sont alors posés. Solides inchangés (1 859 pour `champs`, 889 pour `rondpoint`, comme avant) : aucun mur invisible de plus.
+- **Teinte** : le pan nord-ouest (24 m, normale (-0,6 ; 0,8), soleil à 0,21) sortait gris entre ses voisins à l'ombre que `Volumes` réchauffe ; `pan_nu` lui donne une part du renvoi, décroissante jusqu'à 0,45, réglée à l'estime sur une capture (non comparée au pixel).
+- **Ordre de construction** : paquets renommés, puis `rondpoint`, `champs`, `rondpoint` (note T684) ; l'image `repli-volumes` de `rondpoint` prend le tour entier : 2 870 triangles (2 155).
+- **Budgets mesurés** (`lieu.mjs`) : `champs` 59 936 triangles (59 444), 39 appels, 2 043 364 octets (2 035 988) ; `rondpoint` 49 044 triangles, 34 appels, 1 883 068 octets. Sous les plafonds d'avant : aucune exception écrite. Vues du Rond-Point (rendu logiciel) : 51 à 57 appels, 110 000 à 117 000 triangles près de l'aile ; 107 appels et 225 000 triangles de (-760 ; -40).
+- **Essai** : `champs.test.mjs`, « T687 » : six pans relevés (bout nord-ouest, retour, mur ouest, palais d'Antin) ont leur mur tourné vers le dehors, soubassement et mur nu ; un solide par pan, pas plus. Vu échouer sur le paquet v9.
+- **Limites** : le palais d'Antin et le dos n'ont que ce mur nu (aucune façade relevée) ; vue du Rond-Point au-delà de 150 m non regardée de près (arbres devant).
+- **Non fait, non vérifié** : aucune suite de rendu (`regression`, `ab`, `perf`, `multi`, `zones.mjs`) ; vitest entier (GitHub seul) ; temps d'image ; iPhone ; `PLAN.md` et `docs/domaines/zones.md` non édités (consigne).
+
+## T688 — Corrections avant PR : carte et sol sans dessin de `champs` et `rondpoint` (`champs` v11, `rondpoint` v9 ; 27 déc. 2026, builder-visual, branche `claude/dazzling-shannon-8m43oy`)
+
+- **Carte, cause** : le plan va maintenant jusqu'à l'avenue (x -1570), le cadre d'ouverture se décale vers l'ouest et les noms du Louvre passaient sous la légende ; « Rond-Point des Champs-Élysées » (218 px) sortait de l'écran ; « Théâtre du Rond-Point » était hors de l'aire.
+- **Carte, correction** : `rondpoint` garde un seul nom, « Rond-Point ». `carte-plan.ts` : `champLibre` (l'écran d'ouverture et ses trois boutons, en mètres, donc fixe quand on glisse) que `placer` reçoit en dernier argument : aucun nom de lieu dehors ni sous un bouton ; quatre places de coin (5 à 8) quand aucun côté ne va ; `BORDS` prend deux nombres de plus (92 et 16 px), le bord de la légende, laissé libre seulement tant que l'échelle n'y perd rien (`cadrer`). `carte.ts` passe ce champ au jeu.
+- **Essai `carte.test.ts`** : 33 sur 33. Deux retouches : l'essai d'ouverture passe `champLibre(v, w, h)` à `placer`, comme le jeu (les défauts « hors écran » et « sous un bouton » deviennent des noms absents, que l'essai compte toujours) ; le lieu d'essai va de (-500 ; 300), où passe maintenant l'avenue, à (-500 ; -400).
+- **Carte, limite mesurée (sonde, non gardée en essai)** : avec `georgev` et `etoile` ouverts (25 noms), les écrans de 844 × 390 et 932 × 430 passent ; à 568 × 320, 667 × 311 et 667 × 375 il manque 2 ou 3 noms (Quai des Tuileries, Quai François-Mitterrand, Avenue George-V, Rue de Rivoli). Ôter les deux « Avenue des Champs-Élysées » de `georgev` et `etoile` ne suffit pas. Un recadrage qui fait entrer les noms a été essayé et rejeté : l'échelle tombait de 0,133 à 0,074 px/m à 568 × 320 et 8 noms disparaissaient.
+- **Sol, `champs`** : `vers_rondpoint` coupait tout le sol à l'ouest de x -600 ; au sud du cadre de `rondpoint` (y -130) personne ne le dessinait. Le sol y est gardé jusqu'au cadre (x -606) : 4 triangles (59 940, 59 936 avant), 39 appels, 2 043 544 octets (2 043 364).
+- **Sol, `rondpoint`** : une bande de 4,5 m au nord du cadre (y 130 à 134,5), 3 cm sous le sol, texture relue en miroir : 54 010 triangles, 41 appels (exception T685), 2 072 380 octets (2 072 332).
+- **Essais** : `t423`, boucle limitée aux deux lieux : 0 position sans sol (195 et 34 avant). L'essai entier reste rouge sur `elysees` (278 positions sur 770), lieu de T686, non touché. `t680-raccord` : le sol de `champs` s'arrête à la porte pour y > -130, et ce qui la dépasse s'arrête à y -130 et x -606.
+- **Ordre de construction** : paquets renommés, `rondpoint`, `champs`, `rondpoint` ; le dernier tour rend les mêmes octets (sha1 `e68f5e43…`). Relevé de `champs` copié d'un autre arbre (cinq copies identiques, sha1 `6ed1a6d3…`).
+- **Défaut vu, non corrigé** : de (-846 ; 129,4) cap 0, à la caméra du jeu, la bouche d'avenue du nord donne sur un grand vide bleu pâle (ni sol ni fond de rue au-delà de y 134,5) ; la bande ne règle que le bas de l'image. Même famille que la bouche du sud-ouest.
+- **Non fait** : bande d'horizon de la porte x -600 fermée ; fond de rue du sud-ouest ; ressaut de la porte x -1000 (cause relevée : la boîte de porte finit à y 32,9, sa voisine `[-799,875 ; -2,875 ; 193,875 ; 36,125]` à y 33,25, de x -993,75).
+- **Non vérifié** : la carte dans le jeu (aucune capture, essai seul) ; aucune suite de rendu (`regression`, `ab`, `perf`, `multi`, `zones.mjs`) ; vitest entier (GitHub seul) ; temps d'image ; iPhone ; `PLAN.md` et `docs/domaines/zones.md` non édités (consigne).
+
+## T689 — Rond-Point : les bouches de rue et l'horizon de la porte des Champs finissent sur du bâti (`rondpoint` v11, `champs` v12 ; 27 déc. 2026, builder-visual, branche `claude/dazzling-shannon-8m43oy`)
+
+- **Bouches** : `style.fuites` et `tools/lieux/commun/rue_loin.py`. Nord : jardin en miroir sur 70 m, trois rangs de platanes, front au fond. Sud-ouest : rue de 150 m entre deux fronts, fond bâti. Aucun solide hors du cadre. Regardées à la caméra du jeu : (-846 ; 129) cap 0, (-938 ; -26) cap 180, (-930 ; -10) cap 225, et (-975 ; 26) cap 180, (-860 ; 60) cap 100, (-900 ; -60) cap 270 : plus de vide.
+- **Horizon de la porte x -600 fermée** : un tir de rayons depuis (-535 ; -3) a montré la cause : `vue_lointaine` ne gardait aucune façade du rond-point au-delà de 350 m (triangles de relief trop petits à l'écran). Baisser le seuil de pixels (50 à 15) coûtait 1 385 triangles sans fermer les trous ; `_fronts_lointains` pose un pan et un brisis par maison du relevé. Façades de l'avenue reprises de `loin-elysees-mur*` (`au_dela`). Reste ouvert le cap 187 (1°).
+- **Porte x -1000, mur nord** : les boîtes d'aire qui finissaient à y 33,25 finissent à 32,9. Une boîte de biais, essayée d'abord, arrêtait encore le marcheur au bout.
+- **Mesures** (`node test/lieu.mjs`) : `rondpoint` v11 : 2 094 248 octets, 56 059 triangles, 42 appels (exception portée de 41 à 42). `champs` v12 : 2 050 896 octets, 60 308 triangles (exception bornée à la mesure), 39 appels. Vues (une sonde, rendu logiciel) : 93 appels et 198 605 triangles au plus. Le rond-point n'a plus que 2 904 octets sous `octetsMax`.
+- **Construction** : `rondpoint`, `champs`, deux fois : mêmes octets (sha1 `7fbb6cde…` et `3f4be568…`). `elysees` v11 n'est pas rebâti : son repli du rond-point est celui de la v10, sans les bouches lointaines.
+- **Essai** `client/test/t689-bouches.test.mjs` (3 cas), vu échouer sur `champs` v11 et `rondpoint` v10. Vérifié : tsc, `docs.mjs`, `npm run check -- --lieu` pour les deux, `t423`, `t680`, `t685` et `t686-raccord`, `lieux`, `zones`, `champs`, `t618`, `t625`.
+- **Limites** : contre la haie du bord nord, la caméra efface le bout de haie le plus proche et le reste semble flotter ; à l'ouverture de la porte x -600, les fronts plats cèdent aux vrais (0,6 m d'écart en plan), passage non regardé image par image.
+- **Non fait, non vérifié** : aucune suite de rendu (`regression`, `ab`, `perf`, `multi`, `zones.mjs`) ; vitest entier (GitHub seul) ; temps d'image ; nuit ; iPhone ; `PLAN.md` et `docs/domaines/zones.md` non édités (consigne).
+## T657 — place Vendôme : relevé et premier brouillon `horsJeu` (27 déc., builder)
+
+`docs/details-vendome.md`, `docs/details-vendome-commerces.md`, `tools/lieux/vendome/` (fiche enfant de `rivoli`, notables), paquet `vendome-v1` (chiffres et restes au raccord : `docs/lieux/vendome.md`). Porte et cadre de T633 gardés (cadre commencé à y 232). `rivoli` non touché, aucune porte ouverte. Vu au jeu : rien (brouillon hors du catalogue). Non lancés : suite vitest entière, essais de rendu.
+
+## T658 : place Vendôme, volumes, lumière, sol (27 déc.)
+
+- Constructeur `vendome` (`tools/lieux/commun/vendome.py`) : l'ordonnance sur les dix fronts de l'octogone du relevé (110 travées de 4,0 m, corniche à 20,5 m, comble brisé, frontons nus), fronts à arcades sur la rue de Castiglione et le départ de la rue de la Paix, pavés, emprise de la colonne et trémies fermées. Fiche : `repere`, `aire` à la main, `ordonnance`. Détail, mesures et limites : `docs/lieux/vendome.md`, `docs/details-vendome.md`.
+- `vendome-v2` : 866 076 octets, 25 686 triangles, 10 maillages, 15,6 Mio de textures (v1 : 809 360, 20 522, 9, 16,0).
+- Contrôle `lieu.mjs vendome` : la barrière de porte existe ; `marche-mur-invisible` passé de 464 cases (premier jet de l'étape) à 3 en ramenant l'aire à 0,3 m des murs et en allongeant les boîtes des pans coupés ; reste 3 cases à l'angle nord-ouest (exception, B933).
+- Non fait, non vérifié : aucun essai de rendu ni vitest entier ; vues regardées en rendu logiciel seulement ; l'essai n'a pas été montré en échec sur le paquet v1.
+
+## T659 : place Vendôme, façades, vitrines et enseignes (27 déc.)
+
+- `tools/lieux/commun/vendome_decor.py` (neuf) : pièces peintes dans la moitié basse de l'atlas des murs (fonds d'arcade par métier, refends fins, enseignes, chapiteau, agrafe, fer, œil-de-bœuf, tympan, plaque) et liste des commerces aux noms inventés ; `vendome.py` : `Ordonnance` (gain chaud des matières `z-mur*`, `tasser`), `arcades`, `vitrage`, `attribuer`. Détail et limites : `docs/lieux/vendome.md`.
+- `vendome-v3` : 836 396 octets, 621 316 téléchargés, 28 404 triangles, 10 maillages, 15,6 Mio de textures (v2 : 866 076, 643 637, 25 686, 10, 15,6).
+- Essayé et retiré : renfoncement de 1,5, 0,75 et 0,5 m sous les arcades des rues (`marche-mur-invisible` : 142, 127 et 22 cases ; en reculant le mur de fond, le brouillon pose des barrières basses devant les arcades).
+- Essais : `t659-vendome` (3 échecs sur 4 sur `vendome-v2`) ; `t658-vendome` : le tympan peint n'est plus compté comme un mur, le budget passe à `t659`.
+- Noms : dix cherchés sur le web (aucun commerce trouvé), quatre changés ; les autres non cherchés.
+
+
+## T690 : place Vendôme, seconde passe des façades (27 déc.)
+
+`vendome-v5` (1 122 912 octets, 835 858 téléchargés, 36 125 triangles, 13 appels, 19,6 Mio). Détail et limites : `docs/lieux/vendome.md`.
+- Dents de scie du pan coupé nord-est (B990) : les boîtes d'ombre d'un immeuble (bandes de 4 m, `masse`) dépassaient du nu des murs en biais ; `Vendome.degager` les recoupe hors d'un couloir de 0,35 m derrière à 10 m devant chaque front. Le grand côté est était éteint sur 77 % de sa longueur par la même cause. Le même défaut peut exister dans tout lieu bâti par `brouillon.py` (non cherché).
+- Vitrines : `vendome_vitrines.py`, niches en relief coloré derrière une pièce peinte découpée en quatre ; le mur de fond des façades recule par `profonds` (sans cela il masque la niche : vu sur capture).
+- Stores : un plan dont la normale monte à plus de 0,75 est un « dessus » pour `ReliefRenvoi` et ne reçoit pas le renvoi : pente raidie à 0,73.
+- Bronze terne, rampe de l'image par centiles. Essai `t690-vendome.test.mjs`, rouge 4 sur 4 sur `vendome-v4`.
+- Non faits : étages et frontons (B992), recompte (B934), noms sur le web, lisibilité à 8 m, B933.
+
+## T690 (seconde moitié) : place Vendôme, étages recomptés sur photo, lucarnes, frontons, B933 (27 déc.)
+
+Détail et limites : `docs/lieux/vendome.md`, même titre ; relevé : `docs/details-vendome.md`, « Recompte ». `vendome-v6` : 1 152 000 octets, 857 051 téléchargés, 38 656 triangles au pire, 13 appels, 19,6 Mio de textures.
+- Niveaux recalés sur une vue à 360° redressée (9 travées au demi petit côté, croisées de 8,1 à 12,5 m et de 14,0 à 16,9 m, chapiteaux à 17,7 m) ; balcons de 2,6 m, lucarnes de pierre à fronton cintré, frontons à rampants en relief et écu aux armes de France.
+- Trouvé en route : le fond uni des frontons (`R.plan` à trois sommets) ne se voyait pas depuis T658, une bande noire passait sous la pièce peinte ; remplacé par une face du mur. Il reste une fente bleue de 0,3 m au pied (B998).
+- B933 : poche entre deux boîtes de l'aire, bord ouest de la boîte des petits côtés reculé à -47,6 m, exception retirée (0 case).
+- Essai `t690b-vendome.test.mjs` (3) ; `npm run check -- --lieu vendome`. Aucune suite de rendu, vitest entier non lancé.
+
+## T692 (première moitié) : place Vendôme, lointain découpé, voitures, fronton, ardoise, essai t658 (27 déc.)
+
+- `vendome-loin` : interrupteur sans triangle (`decor/vendome-loin.ts`), repli commun dans `decor/rive-loin.ts` (`plierVille`, `PLIS`) ; le contrôle des lieux (`test/lieu/monde.mjs`) retire de `lointain-ville` ce qu'une pièce de `remplace` fait replier. `vendome` : `remplace` = `vendome-loin`, `rivoli-loin`.
+- `marche-corps` : 839 cases, puis 7 (relief du mur est de la rue de la Paix, boîte à 0,15 m du mur), puis 1 après recul de la boîte à 10,45 m ; six cases isolées restent (y 555 à 557), cause non prouvée. `marche-genou` : 0.
+- Lieu à voitures : `pietons` ôté, 19 berlines sombres (`style.garees_bords`, `Vendome.garees`), tour conduit par script dans `t692-vendome.test.mjs` (quatre trajets, un témoin arrêté par la colonne).
+- Fond du tympan en relief (`FOND_TYMPAN`) : la bande bleue au pied des frontons reste (hypothèse du fond vitré écartée ; piste : face avant de la corniche de l'avant-corps, absente de la lecture par faces au-delà de 5,44 m sur un pan coupé). Ardoise (104, 98, 94), lue gris sombre sur planche ; `t691` (ardoise) retourné.
+- `t658` : compte de sommets faux sur les demi petits côtés (une seule suite) ; lecture de la face avant de la corniche sur ces quatre fronts, rouge sur une corniche raccourcie de 6 m (« corniche jusqu'à 30,08 m »).
+- Paquet `vendome-v8` : 1 134 180 octets, 844 199 téléchargés, 40 861 triangles au pire, 15 appels, 19,6 Mio de textures.
+- Non fait : bande bleue des frontons, et sa prise de près en double définition ; cause des six cases ; lecture par faces de la corniche sur les fronts à avant-corps. Aucune suite de rendu, vitest entier non lancé, rien sur iPhone.
+- À numéroter (B1002) : six cases traversables à hauteur de corps au bout nord de la rue de la Paix. (B1003) : berlines devant la porte de l'hôtel, sur le dallage (demande le sol à niveau, B1000).
+
+
+## T692 (seconde moitié) : la place Vendôme raccordée à la rue de Rivoli (27 déc.)
+
+Détail : `docs/lieux/vendome.md`, « T692, seconde moitié ». `rivoli` v5 monte la rue de Castiglione jusqu'à la porte (422 ; 242), deux boîtes d'aire, `porte-vendome`, image `loin-vendome-*` tirée du paquet de `vendome` (6 161 triangles), `vendome-loin` replié aussi par `rivoli` ; `vendome` v9 : `repli-*` tiré du paquet de `rivoli`, `proto` 10, en jeu. `ZONES_PROTO` 10 : fermé en ligne jusqu'au redéploiement du serveur. Mesures : `rivoli` 1 243 336 octets, 48 868 triangles, 38 appels, 22,6 Mio ; `vendome` 1 203 724, 41 429, 20, 20,4 Mio. Essai `t692-raccord` (8). Restes : arcades de Castiglione fermées au marcheur (exception, 26 cases), dix mètres de rue à plat, bande bleue des frontons non tentée.
 ## T624 Vie et retouches du tour de l'Opéra Garnier (27 déc., builder-visual, branche `claude/intelligent-lamport-r873gd`)
 
 Paquet `garnier` v4, toujours `horsJeu`. Détail et limites : `docs/lieux/garnier.md`, « T624 ».
@@ -7771,3 +8085,19 @@ Détail : `docs/lieux/garnier.md`, « T626 ». Périmètre resserré par l'orche
 
 - `carte.test.ts` : 4 cas rouges depuis l'ouverture (33 verts sur 8c72b552 et sur origin/main). La carte va jusqu'à y = 2 075, les noms du sud ne tenaient plus. Ouverture inchangée (tout le monde à l'écran) : un nom sans place, ou qu'un rond effaçait, va au plus proche libre au bout d'un trait (`placer`, côté 5), case gardée d'une image à l'autre. 33 verts, aussi dans une fusion jetable avec origin/main (06c24e2e : `lazare`, `garnier`). Vu à 844 × 390 et 568 × 320 (rendu logiciel). « Rue d'Amsterdam » est écrit deux fois (un nom dans chacune des fiches `amsterdam` et `clichy`).
 - `t550-portes` : mur invisible réel, porte fermée. La porte d'`amsterdam` est en biais : l'aire de `havre` finit à 0 m d'un côté de l'axe et à 3,45 m de l'autre ; le frein visait 3,45 et le coin de la voiture tapait avant. `shared/portes.ts` mesure le bord sur 1 m de chaque côté (seule porte changée, mesuré sur toutes). Le témoin sans frein de cette porte n'est qu'un choc de biais (7,7 m/s) : seuil 6 pour elle seule, 20 pour les autres.
+
+## T694 (Champs) — carte ouverte près du joueur, fusion de main, papiers (27 déc. 2026, branche `claude/dazzling-shannon-8m43oy`)
+
+- **Numéro en double** : cette tâche portait le numéro 690, que `main` a donné à la place Vendôme (`t690-vendome.test.mjs`) ; renommée T694 (T695). B1005 est à `main`.
+- **Carte** : `carte-plan.ts`, `ouvrir` : le plan entier quand tous les noms tiennent, sinon de plus en plus près (pas de 8 %), centré sur le joueur, arrêté aux bords du plan. Le champ (dedans, hors des boutons) ne vaut que pour les noms dont le point est à l'écran ; les autres se posent aussi et s'atteignent en glissant. `surLieu` range les boîtes par cases de 64 m : sans cela l'ouverture prenait 244 à 376 ms en Node, ensuite 2 à 66 ms ; dans le jeu (rendu logiciel, avant la fusion) 10 à 51 ms.
+- **Essai** : ouverture essayée depuis chaque nom de lieu et l'Étoile sur 5 écrans ; sans le resserrement, 6 cas rouges.
+- **Regardé** (avant la fusion, 568 × 320 et 932 × 430, Concorde et Étoile) : le petit écran serre autour du joueur, le grand montrait tout le plan. Après la fusion, regardé de nouveau : 932 × 430 montre encore tout le plan en jeu (l'essai, à police plus large, y serre).
+- **Fusion de main** (Opéra, Saint-Lazare, Vendôme) : places de noms de T688 (coins 5 à 8) puis de T693 (9 et 10) ; `brouillon.py` garde les deux ; `t550-conduite.mjs` compte 2 000 étapes pour les cinq lieux des Champs (17 cas rouges sans cela). Aucun paquet commun aux deux côtés.
+- **Niveau serveur** : voir `docs/lieux/champs-reste.md`.
+- **Non lancé** : suites de rendu, vitest entier, iPhone.
+
+## T695 — niveau serveur 11 pour les Champs, comptes d'étapes (27 déc. 2026, branche `claude/dazzling-shannon-8m43oy`)
+
+- `ZONES_PROTO` 11 ; `proto` 11 pour `rondpoint`, `elysees`, `georgev`, `etoile` (catalogue régénéré, aucun paquet rebâti) ; `vendome` reste à 10. Raison : un serveur déployé depuis `main` dit 10 et arrête les positions à 2 000 m.
+- Essai `t695-niveau.test.mjs` (vrais paquets, vrai moteur) : à 10, `vendome` s'ouvre, `rondpoint` reste au repos, sa barrière visible ; à 11 les deux s'ouvrent. Le relais lui-même n'est pas dans cet essai (`relais.test.mjs` vérifie `z`).
+- Comptes d'étapes de `t550-conduite` : une étape par image (`imageZones(true)`), lieu seul au catalogue, images comptées pendant l'état `chantier`. Mesurés : champs 3 765, rondpoint 3 389, elysees 1 101, georgev 1 092, etoile 1 677, rivoli 2 071, vendome 2 103 ; même mesure sur `garnier` : 2 270 (table : 2 350). Essai de mesure jetable, non gardé.
