@@ -7598,3 +7598,13 @@ Paquet `clichy-v4`. Détail : `docs/lieux/clichy.md` (T624), `docs/lieux/control
 - Mesuré (`node test/lieu.mjs clichy`) : 39 642 triangles au pire, 30 appels, 1 384 368 octets (1 033 695 téléchargés), 18,1 Mio. Avec les 30 commerces du bas : 42 852. L'étape « sous 36 000 avant d'ajouter » n'a pas été mesurée à part.
 - Pan beige de la vue 4 : `clichy-volumes`, noyau sans façade de l'immeuble de fermeture de l'est (façades limitées à 45 m de l'aire) ; non corrigé.
 - Non fait : cinéma, brique, angle arrondi, recherche des noms, `t553-commerces`, arbres et vie. Aucune suite de rendu ; vitest entier non lancé.
+
+## T662 : `havre`, de la place pour le raccord à l'est (27 déc. 2026)
+
+- Paquet `havre` v14 : `style.fondre` de la fiche verse cinq maillages dans leur voisin de même matériau (`boutiques-relief` et `mobilier1` dans `mobilier2`, `murs-a`, `murs-dos-a`, `volumes1` dans leur moitié b). Aucun code changé. 38 appels au pire à 33 ; 59 806 triangles au pire inchangés ; 1 985 824 octets à 1 969 452 ; textures 21,2 Mio inchangées.
+- Preuve d'égalité : par matériau, ordre et modèle, les triangles des deux paquets sont les mêmes un à un (positions comparées après tri), les 21 textures identiques à l'octet, `sim`, `vie`, `mats` et les lots identiques.
+- But des triangles (53 500) et des octets (1 800 000) non atteint : raisons et pistes dans `docs/lieux/havre.md`, « T662 ». Les blocs à portée de T624 ne séparent pas les deux cours : la portée ignore ce que l'hôtel cache.
+- Coût : 2 809 triangles ne sont plus écartés quand la rue est derrière la caméra. Dans les 17 vues, une constante de 1 208 triangles de moins reste inexpliquée (non vérifié : une seconde passe sur v13 donnerait le bruit de la sonde).
+- Essais : `havre.test.mjs`, deux cas T662. `haussmann` non rebâti (v16).
+- Non lancé : toute suite de rendu, `--fast`, vitest entier. Temps d'image non mesuré.
+

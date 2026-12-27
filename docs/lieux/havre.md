@@ -127,3 +127,31 @@ Paquet v13. **Mots du propriétaire** : « Voici une photo que je viens de prend
 Vue entière à la pose de la photo, (-297,0 ; 1134,7) cap -62,3 : 63 appels et 111 752 triangles (57 et 108 663 avant). Essais : `t581-bulle.test.mjs` (cinq cas, tous échouent sur v12).
 
 **Limites.** 194 triangles et 111 Ko libres : le prochain ajout doit en ôter. Dos au verre, la caméra passe dans la bulle : léger voile et arcs devant l'image. Combles à lucarnes rondes et balcons de la photo non faits (B909). Temps d'image non mesuré (deux couches de verre et le dallage couvrent beaucoup d'écran), rien sur iPhone, jamais de nuit.
+
+
+## T662, de la place pour le raccord à l'est (27 déc.)
+
+Paquet v14. **But donné** : au plus 53 500 triangles, 33 appels, 1 800 000 octets, sans changement visible, avant d'ouvrir le lieu sur `amsterdam`. **Atteint : les appels seulement.**
+
+- **Fait** : cinq petits maillages versés dans leur voisin de même matériau (`fondre` de la fiche, aucun code) : relief des boutiques et mobilier de la rue dans `mobilier2`, `murs-a`, `murs-dos-a`, `volumes1` dans leur moitié b. Les triangles dessinés sont les mêmes un à un, par matériau et par ordre, et les 21 textures sont identiques à l'octet (comparé sur les deux paquets). `pierre` et `murs-ombre` restent coupés en deux.
+- **Ce que cela coûte** : ces quatre moitiés (2 809 triangles) ne sont plus écartées quand la rue est derrière la caméra. Mesuré sur 17 vues (rendu logiciel, une passe avant, une après) : 1 à 6 appels de moins dans chacune ; face à la gare, dos à la rue, jusqu'à 2 809 triangles de plus que dans les vues de la rue. **Non expliqué** : les vues de la rue comptent toutes 1 208 triangles de moins qu'avant, alors que les deux paquets dessinent les mêmes triangles ; sans doute des copies (voitures, passants) qui diffèrent d'une passe à l'autre, non vérifié.
+- **La boîte du mobilier couvre tout le lieu** : sa portée de 200 m n'ôte plus rien nulle part (avant, le mobilier de la rue n'était plus dessiné au fond de la rue d'Amsterdam).
+
+| | Octets | Triangles au pire | Appels | Mio de textures |
+|---|---|---|---|---|
+| v13 | 1 985 824 | 59 806 | 38 | 21,2 |
+| v14 | 1 969 452 | 59 806 | 33 | 21,2 |
+
+**Pourquoi les blocs à portée (T624) n'ôtent rien ici.** Le pire endroit est la cour de Rome, près des valises (-165 ; 172) : la bulle, les valises et les corbeilles y sont dessinées de près. Une portée se mesure à la boîte, sans tenir compte de ce que l'hôtel cache. Or tout ce qui entoure la cour du Havre se voit de l'enfilade jusqu'à 216 m, et la rue elle-même se voit du pied de la gare à 121 m : sa portée ne peut pas descendre sous 152 m (le rétrécissement prend le dernier cinquième), alors que le coin sud-est de la cour de Rome n'en est qu'à 142 m (distances calculées à la main sur les positions du paquet). Aucune portée ne sépare donc les deux cours sans qu'une pièce rétrécisse en vue. Un bloc « rue » à 152 m ne retirerait que 400 triangles environ au pire (estimé, non bâti) et coûterait des appels.
+
+**Pistes pour les triangles et les octets, non faites** (aucune sans risque à l'image ou sans toucher au boulevard) :
+- les murs texturés (14 104 triangles) sont découpés pour l'ombre portée triangle par triangle : refondre les triangles coplanaires de même ton ;
+- un relevé de ce qui n'est jamais vu de l'aire (rendu des numéros de triangle depuis les cases atteintes) ; rien de tel n'existe ;
+- les normales des reliefs à facettes (`vcFlat`, `vcFlatP`), qui ne comptent pas dans l'éclairage (T388) : 21 Ko comprimés, à vérifier image contre image ;
+- les modèles `du-voisin-*`, jamais dessinés ici : 21 Ko comprimés, à sortir du paquet quand `voisin.py` saura les lire ailleurs ;
+- poids comprimé du paquet : textures 870 Ko (atlas des façades 316, verre 166, boutiques 107, sol 104), maillages 590 Ko (dont positions des reliefs et du mobilier 160).
+- **Bouts de vue de la rue d'Amsterdam** que le raccord remplacera (barrière basse, autocar et façades nues de T387) : laissés en place, leur poids n'a pas été mesuré.
+
+**`haussmann`** (v16, non rebâti) : sa vue lointaine est faite de triangles copiés de ce paquet ; ils n'ont pas bougé, seul leur rangement par maillage change. Le rebâtir donnerait la même vue, à la découpe du sol près déjà notée par T581. `voisin.py` ne lit que les préfixes `-sol`, `-bordures`, `-peinture`, `-mobilier`, qui existent toujours ; non rebâti pour le vérifier.
+
+**Limites.** Comparaison d'images : 3,45 % des pixels diffèrent de plus de 24/255 entre les deux planches, personnages, voitures et pose du héros compris ; la sonde n'est pas répétable au pixel et son bruit d'une passe à l'autre n'a pas été mesuré. Temps d'image non mesuré, rien sur iPhone. Essais : `havre.test.mjs` (deux cas, tous deux échouent sur v13).

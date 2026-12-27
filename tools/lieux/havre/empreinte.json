@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 13,
+  "version": 14,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -1235,6 +1235,28 @@
      "starbrick"
     ]
    ],
+   "fondre": [
+    [
+     "havre-boutiques-relief",
+     "havre-mobilier2"
+    ],
+    [
+     "havre-mobilier1",
+     "havre-mobilier2"
+    ],
+    [
+     "havre-murs-a",
+     "havre-murs-b"
+    ],
+    [
+     "havre-murs-dos-a",
+     "havre-murs-dos-b"
+    ],
+    [
+     "havre-volumes1",
+     "havre-volumes2"
+    ]
+   ],
    "souches_une": 1.5,
    "perces": 1,
    "relief_rdc": [
@@ -1259,5 +1281,5 @@
    ]
   }
  },
- "sha256": "b69aa1f2b20cf75fa63ebe47efacf5a657d852e3a4f1ccad504d2d2f9f3acdc6"
+ "sha256": "7dff2a9900ae152fdb13dccf65b3e5d1314a39533bdfdd63ab645e4383b79278"
 }

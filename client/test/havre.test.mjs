@@ -1,7 +1,7 @@
 // T387 : la gare et l'hôtel du lieu `havre`, sur le paquet livré. Les règles communes sont dans `lieu.test.mjs`.
 import { expect, it } from 'vitest';
 import { foot } from '../src/tuning';
-import { charger, preparer } from './lieu/index.mjs';
+import { charger, controler, preparer } from './lieu/index.mjs';
 
 const { cat, paquet } = await charger('havre'), { G, g } = preparer(cat, paquet);
 /** Point de la rue : `s` m après la porte le long de son axe, `t` m à droite. */
@@ -100,4 +100,26 @@ it('aucun toit d\'abri à la hauteur de la caméra à pied : elle entrerait dans
     }
   }
   expect(toits).toBe(24); expect(bas).toEqual([]);
+});
+
+// T662 : de la place pour le raccord à l'est. Cinq petits maillages sont versés dans leur voisin de même matériau (`fondre` de la fiche) :
+// les mêmes triangles, cinq appels de moins. Le paquet v13 échoue aux deux cas (38 appels ; murs, murs-dos, volumes et relief des boutiques à part).
+it('T662 : un seul maillage par matériau, ordre et portée, hors les deux que leur poids garde coupés derrière la caméra', () => {
+  const lots = new Map();
+  for (const m of paquet.mailles.filter(m => !m.modele && !/^(repli-|porte$)/.test(m.nom))) { const k = `${m.mat}/${m.ordre}/${m.portee ?? 0}`; lots.set(k, [...(lots.get(k) ?? []), m]); }
+  const coupes = [...lots.values()].filter(l => l.length > 1);
+  expect(coupes.map(l => l.map(m => m.nom).sort().join('+')).sort()).toEqual(['havre-murs-ombre-a+havre-murs-ombre-b', 'havre-pierre-a+havre-pierre-b']);
+  // une moitié gardée à part pèse plus que toutes celles qu'on a versées (la plus lourde : 1 065 triangles)
+  for (const l of coupes) for (const m of l) expect(m.tri, m.nom).toBeGreaterThan(1065);
+  // le mobilier est d'un seul tenant et sa boîte couvre le lieu : sa portée de 200 m n'en ôte rien nulle part où l'on marche
+  const mob = paquet.mailles.filter(m => /^havre-mobilier/.test(m.nom)); expect(mob.map(m => m.nom)).toEqual(['havre-mobilier2']);
+  const P = mob[0].att.position.a, b = [Infinity, -Infinity, Infinity, -Infinity];
+  for (let i = 0; i < P.length; i += 3) { b[0] = Math.min(b[0], P[i]); b[1] = Math.max(b[1], P[i]); b[2] = Math.min(b[2], -P[i + 2]); b[3] = Math.max(b[3], -P[i + 2]); }
+  let loin = 0;
+  for (let c = 0; c < g.length; c++) if (g[c] === 2) loin = Math.max(loin, Math.hypot(Math.max(b[0] - G.x(c), 0, G.x(c) - b[1]), Math.max(b[2] - G.y(c), 0, G.y(c) - b[3])));
+  expect(loin).toBeLessThan(0.8 * mob[0].portee);
+});
+it('T662 : 33 appels au pire endroit, sept de libres pour le raccord (38 en v13)', () => {
+  const r = controler(preparer(cat, paquet), ['budget-appels'])['budget-appels'];
+  expect(r.valeur).toBeLessThanOrEqual(33);
 });
