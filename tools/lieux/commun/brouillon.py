@@ -35,6 +35,7 @@ from commerces import TOILES_CAFE, Commerces
 from copies import Moules, chaise_loin, modele, socle_statue
 from jardin import GRAVIER, HERBE, TERRE, Bassins, Volumes, arceaux, buis, buvette, haie_basse, massif_solide, mur_balustre, pavillon
 from mobilier_jardin import banc, caisse, chaise, corbeille, lampe, lampe_loin
+import mobilier_rue as MR
 from mobilier_rue import deux_roues, rue
 from repere import Repere, RepereLieu, aire_s, bandes, dedans, net, oreilles
 from sol_jardin import GRAIN_SABLE, sol_perce
@@ -93,7 +94,7 @@ class Brouillon:
         long = sum(math.dist(r[:2], r[2:4]) for r in self.rangs if p.lire(route, (r[0] + r[2]) / 2, (r[1] + r[3]) / 2)); x0, x1, y0, y1 = p.cadre; rives = 2 * ((x1 - x0) if c['nx'] else (y1 - y0))
         self.jeu = 'pierre' if self.genre == 'rue' or (self.genre == 'boulevard' and long > 0.2 * rives) else 'parc'
         if self.jeu == 'pierre' and self.genre != 'rue': self.p = p = PLN.Plan(d, p.cadre, self.s, 'rue'); self.rangs = p.rangees()   # bâti dense : l'aire d'une rue, pas une grande boîte
-        if self.jeu == 'pierre': self.F = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, rebond); self.F.rv = FC.RENVOI; self.FA = MA.Maisons(self.O, self.F, rebond); self.FA.verre = bool(st.get('verre_gare'))
+        if self.jeu == 'pierre': self.F = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, rebond); self.F.rv = FC.RENVOI; self.FA = MA.Maisons(self.O, self.F, rebond); self.FA.verre = bool(st.get('verre_gare')); self.FA.leger = MR.LEGER = bool(st.get('leger'))
         else: self.T, self.F, self.G = Volumes(), Volumes(rv=(1.75, 1.6, 1.35)), FE.Feuillage()
         self.R = rue(self.F, self.solide, self.mobilier); self.CO = Commerces(self.F, self.solide, self.mobilier)
         self.H = PL.Houppiers(self.O); self.moules = Moules(); self.poses = {}

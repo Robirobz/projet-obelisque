@@ -3,7 +3,7 @@
   "horsJeu": "pas de raccord avec havre (ni vue lointaine ni porte ouverte chez lui) : tâche à part",
   "rang": 24,
   "paquet": {
-    "version": 4,
+    "version": 5,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -521,6 +521,21 @@
       ],
       "route_neutre": 0.6,
       "verre_gare": true,
+      "leger": true,
+      "fondre": [
+        [
+          "amsterdam-volumes1",
+          "amsterdam-mobilier1"
+        ],
+        [
+          "amsterdam-volumes2",
+          "amsterdam-mobilier2"
+        ],
+        [
+          "amsterdam-volumes3",
+          "amsterdam-mobilier3"
+        ]
+      ],
       "commerces": [
         [
           1,

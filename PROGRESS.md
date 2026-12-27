@@ -7562,3 +7562,9 @@ Paquet `clichy-v2`, constructeur `clichy` (`tools/lieux/commun/clichy.py`). Sol 
 - Mesures : v3 1 207 824 octets, 40 137 triangles, 26 appels, 16,9 Mio ; v4 1 480 504 octets, 45 002 triangles, 30 appels, 20,4 Mio. Construction : 14 s.
 - Damier de T618 : non reproduit, cause non trouvée (`docs/lieux/amsterdam.md`).
 - Vérifié : `npm run check -- --lieu amsterdam` (4 étapes OK), `t622-amsterdam`, `t620-amsterdam`, `lieux`, `zones` (44 tests). Non lancé : vitest entier, toute suite de rendu. Détail, limites et reste : `docs/lieux/amsterdam.md`.
+
+## T623 : `amsterdam`, budget et verre moderne (27 déc. 2026)
+- Paquet v5. Fiche : `fondre` (volumes dans le mobilier), `leger`. `maisons.py` : `VERRE_MODERNE` (pièce des immeubles modernes repeinte, sous `verre`), souches sans dos ni mitre sous `leger` ; `mobilier_rue.py` : `LEGER`, candélabre à 80 triangles ; `brouillon.py` pose les deux d'après `style.leger`. Aucun autre lieu ne porte `verre_gare` ni `leger` ; aucun autre paquet rebâti.
+- Mesures (`lieu.mjs amsterdam`) : v4 1 480 504 octets, 45 002 triangles, 30 appels ; v5 1 470 784 octets (1 095 175 téléchargés), 43 682 triangles, 27 appels, 20,4 Mio. Cible de 41 000 triangles non atteinte. Construction : 14 s.
+- Barre noire du pavillon : cause non trouvée, pas retirée. Damier de T618 : pas cherché. Façades restantes, arbres et vie : non faits. Détail et répartition des triangles : `docs/lieux/amsterdam.md`.
+

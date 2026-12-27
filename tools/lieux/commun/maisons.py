@@ -17,6 +17,7 @@ Z_CROISEE, Z_GARDE, H_CROISEE, L_CROISEE = 31.5, 33.5, 2.0, 1.35                
 Z_VITRINE, H_VITRINE, L_VITRINE = 35.5, 3.4, AL / 8                              # cinq vitrines, un café, une porte cochère, une porte d'immeuble
 Z_REFEND, H_REFEND = 38.9, 1.3
 VERRE_GARE = (0, 60, 170)                                                        # verre ancien : moins miroir que celui des croisées (rugosité, métal), le ciel n'y est pas bleu vif
+VERRE_MODERNE = (0, 120, 70)                                                     # T623 : verre gris vert des immeubles modernes, à peine miroir : ni ciel bleu vif ni tache de soleil
 Z_VERRE, C_VERRE = Z_TON + 3 * H_TON, AL / 44                                         # T622 : vitrage peint sur les tons 3 et 4, carreaux de gare de 52 cm
 TONS = [(214, 203, 180), (221, 214, 199), (203, 191, 167), (209, 194, 164), (197, 190, 176)]
 
@@ -33,6 +34,7 @@ def bande_maisons(T):
 
 
 class Maisons(FC.Facades):
+    leger = False                                                                 # T623, `style.leger` : souches sans dos ni mitre
     verre = False                                                                 # T622, `style.verre_gare` : vitrages lus dans l'atlas (verre miroir), portes et pilastres du flanc de gare
 
     def __init__(self, *a, **k): super().__init__(*a, **k); self.fronts = 0; self.perces = 2; self.second_ton = self.souche_fine = False; self.balcons = ((1, 4),); self.civils = set(); self.genres = {}; self.vitrines, self.vides, self.coin = [], [], False
@@ -48,7 +50,7 @@ class Maisons(FC.Facades):
     def pieces(self, T):
         """Pièces de plus d'un lieu, peintes sur les tons qu'il n'emploie pas (facade_gare.py). T622, `verre` : sur les tons 3 et 4, le vitrage des arcades
         de gare (petits carreaux de verre miroir, un ton par carreau, la pierre d'en face en bas, le ciel en haut) et celui des immeubles modernes
-        (travées de 1,7 m : trottoir clair, intérieur sombre à lampes, ciel). Le masque `VERRE` y fait jouer le reflet du ciel de la place."""
+        (travées de 1,7 m, gris vert d'après photo, plus sombre au rez-de-chaussée ; T623 : masque `VERRE_MODERNE`, à peine miroir). Le masque de verre y fait jouer le reflet du ciel de la place."""
         if not self.verre: return
         r = np.random.RandomState(622); z0 = Z_VERRE; zm = Z_VERRE + 1.95
         for i in range(44):
@@ -60,9 +62,8 @@ class Maisons(FC.Facades):
         for i in range(14):
             v = r.randint(-8, 9); xa, xb = i * 1.7, min(AL, (i + 1) * 1.7)
             for j in range(21):
-                t = j / 20; c = (136, 128, 110) if t < 0.22 else (52, 58, 58) if t < 0.5 else tuple(int(a + (b - a) * (t - 0.5) * 2) for a, b in ((84, 150), (104, 172), (110, 178)))
-                T.R(xa, zm + j * 0.05, xb, zm + (j + 1) * 0.05, tuple(q + v for q in c), T.VERRE)
-            if i % 3 != 2: T.R(xa + 0.3, zm + 0.27, xb - 0.3, zm + 0.44, (150 + v, 124 + v, 84 + v), T.MAT)
+                t = j / 20; c = tuple(int(a + (b - a) * t * 2) for a, b in ((62, 80), (72, 94), (68, 90))) if t < 0.5 else tuple(int(a + (b - a) * (t - 0.5) * 2) for a, b in ((104, 138), (124, 158), (118, 150)))
+                T.R(xa, zm + j * 0.05, xb, zm + (j + 1) * 0.05, tuple(q + v for q in c), VERRE_MODERNE)
 
     def mailles(self, nom, coupe=None):
         """Les maillages, taillés en deux au plan y = `coupe` : la moitié derrière la caméra n'est pas dessinée."""
@@ -300,8 +301,10 @@ class Maisons(FC.Facades):
                 if not c and self.pignon(p(s, 0, 0), p(s, -toit, 0)): P.plan([p(s, 0, 12.0), p(s, 0, h), p(s, -rec, f + 0.25), p(s, -toit, f + 0.25), p(s, -toit, 12.0)], pi, v, 0.94)
             for s in (sa + 0.5 + c0 * rec, sb - 0.5 - c1 * rec):
                 hs = f + 1.4 + 1.3 * r.rand(); ql = [p(s - 0.4, -rec - 0.3, 0), p(s + 0.4, -rec - 0.3, 0), p(s + 0.4, -rec - 3.0, 0), p(s - 0.4, -rec - 3.0, 0)]; teinte = FC.BRIQUE if r.rand() < 0.6 else pi
-                for i, v in enumerate((N, G, (-nx, -ny, 0), D)): F.plan([(*ql[i][:2], f - 0.6), (*ql[(i + 1) % 4][:2], f - 0.6), (*ql[(i + 1) % 4][:2], hs), (*ql[i][:2], hs)], teinte, v)
-                c = p(s, -rec - 1.1, 0); F.prisme(c[0], c[1], 0.2, 0.15, hs, hs + 0.6, 3, (172, 124, 100))
+                for i, v in enumerate((N, G, (-nx, -ny, 0), D)):
+                    if self.leger and i == 2: continue                               # T623, `style.leger` : pas de dos de souche (jamais vu de la rue) ni de mitre
+                    F.plan([(*ql[i][:2], f - 0.6), (*ql[(i + 1) % 4][:2], f - 0.6), (*ql[(i + 1) % 4][:2], hs), (*ql[i][:2], hs)], teinte, v)
+                if not self.leger: c = p(s, -rec - 1.1, 0); F.prisme(c[0], c[1], 0.2, 0.15, hs, hs + 0.6, 3, (172, 124, 100))
         self.vides = [(u, v, min(h for a, b, h in hauts if a < v - 0.3 and b > u + 0.3), cle) for u, v, cle in self.vitrines]      # T553 : une boutique à cheval sur deux maisons s'arrête sous l'entablement le plus bas, le mur de chacune monte au-dessus
         for u, v, h, _ in self.vides: [pan(max(a, u), min(b, v), h, k, 0.0, min(b, v) - max(a, u), Z_REFEND + 0.01, Z_REFEND + 0.01 + min(1.28, k - h)) for a, b, k in hauts if a < v - 0.3 and b > u + 0.3 and k - h > 0.03]
         self.mur_nu = lambda a, b, z0, z1: [pan(a, b, z, min(z1, z + 1.3), a % 9, a % 9 + b - a, Z_REFEND + 0.01, Z_REFEND - 0.01 + min(1.3, z1 - z)) for z in np.arange(z0, z1 - 0.02, 1.3)]
