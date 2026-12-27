@@ -133,3 +133,39 @@ describe('la pose debout sur la trottinette', () => {
     expect(Math.max(...im.map(i => i.mains))).toBeGreaterThan(0.005);
   });
 });
+
+describe('un lieu fermé sur ce téléphone (T563)', () => {
+  const VELO = { id: 7, m: 0, h: 0, fy: GENRES[1].fy, tilt: 0 };
+  // le premier vélo de la Madeleine, et un coin de son parvis : aucune zone n'est ouverte ici
+  const madeleine = () => T.trotts.findIndex(t => t.genre === 1 && t.x0 < -40 && t.y0 > 620);
+  const rouler = (de: { x: number; y: number }, a: { x: number; y: number }) => {
+    const r = { ...VELO, ...de }; H.remotes = [r]; T.pasTrotts(); r.x = a.x; r.y = a.y; T.pasTrotts(); r.fy = 0; T.pasTrotts();
+  };
+
+  it('pris là-bas et posé sur la place : présent et solide, plus à sa place', async () => {
+    const { STATICS } = await import('../../shared/world'), t = T.trotts[madeleine()];
+    T.pasTrotts(); expect(t.absente).toBe(true);
+    rouler({ x: t.x0 + 0.5, y: t.y0 }, O);
+    expect([t.absente, t.prise, t.x, t.y]).toEqual([false, false, O.x, O.y]); expect(STATICS).toContain(t.rond);
+    expect(T.trotts.filter(q => q.genre === 1 && !q.absente && Math.hypot(q.x - O.x, q.y - O.y) < 1)).toEqual([t]);
+  });
+  it('arrivé en cours de route : un des absents est emprunté à la pose', async () => {
+    const { STATICS } = await import('../../shared/world');
+    T.pasTrotts(); const caches = T.trotts.filter(q => q.genre === 1 && q.absente);
+    rouler(O, { x: O.x + 1, y: O.y });
+    const poses = caches.filter(q => !q.absente);
+    expect(poses.length).toBe(1); expect([poses[0].x, poses[0].y]).toEqual([O.x + 1, O.y]); expect(STATICS).toContain(poses[0].rond);
+  });
+  it('laissé sur un sol fermé : ni solide ni dessiné, et il ne rentre que hors de vue', async () => {
+    const { STATICS } = await import('../../shared/world'), { LOIN_RACK } = await import('../../shared/trottinette');
+    const t = T.trotts.find(q => q.genre === 1 && !q.absente)!;
+    const loin = { x: -40, y: 700 };
+    moi.st.x = t.x0; moi.st.y = t.y0 - 5;
+    rouler({ x: t.x0, y: t.y0 }, loin);
+    expect([t.absente, t.x, t.y]).toEqual([true, loin.x, loin.y]); expect(STATICS).not.toContain(t.rond);
+    for (let i = 0; i < 30; i++) T.pasTrotts();
+    expect([t.x, t.y], 'on regarde sa place').toEqual([loin.x, loin.y]);
+    moi.st.y = t.y0 - LOIN_RACK - 1; T.pasTrotts();
+    expect([t.absente, t.x, t.y]).toEqual([false, t.x0, t.y0]); expect(STATICS).toContain(t.rond);
+  });
+});

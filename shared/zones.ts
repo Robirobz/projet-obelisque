@@ -18,6 +18,8 @@ export interface ZoneCat {
   nom: string; version: number;
   /** T563 : vélos garés du paquet, [x, y, cap] (généré) : des engins que le jeu pose tant que la zone est ouverte. */
   velos?: [number, number, number][];
+  /** T563 : de même pour les scooters (`vie.scooters`). */
+  scooters?: [number, number, number][];
   /** Octets au plus du paquet (base64) : au-delà il est refusé avant décodage. */
   octetsMax: number;
   /** T381 : zone derrière laquelle celle-ci s'ouvre (nom) ; absent : la place. Sa porte est sur le bord de l'aire de cette zone. */

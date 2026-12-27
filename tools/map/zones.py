@@ -123,7 +123,8 @@ def royale(src, P, nom='royale'):
     solides, trott, mailles, textures, mats, mobilier, inst = M.partager(nom, R.construire(S))
     sim = {'aire': boites, 'solides': solides, 'trottoirs': trott}
     vie = {'gens': [], 'garees': [], 'mobilier': mobilier}
-    if velos := [v for v in R.VELOS if (v[1] < M.PORTE_Y) == (nom == 'royale')]: vie['velos'] = velos
+    for cle, places in (('velos', R.VELOS), ('scooters', R.SCOOTERS)):
+        if ici := [v for v in places if (v[1] < M.PORTE_Y) == (nom == 'royale')]: vie[cle] = ici
     return sim, vie, mailles, textures, mats, {'ouest': w, 'est': e, 'carrefour': [t0, t1], 'fin': fin}, inst
 
 

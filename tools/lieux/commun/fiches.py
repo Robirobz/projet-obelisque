@@ -21,12 +21,13 @@ def nom_paquet(nom, fiche):
     return '%s-v%d.txt' % (nom, fiche['paquet']['version'])
 
 
-def velos(nom, fiche):
-    """T563 : les places des vélos du paquet construit (`vie.velos`), pour le catalogue : le jeu les connaît dès le départ."""
+def engins(nom, fiche):
+    """T563 : les places des vélos et des scooters du paquet construit (`vie.velos`, `vie.scooters`), pour le catalogue : le jeu les connaît dès le départ."""
     f = os.path.join(SORTIE, nom_paquet(nom, fiche))
-    if not os.path.exists(f): return []
+    if not os.path.exists(f): return {}
     d = zlib.decompress(base64.b64decode(open(f, 'rb').read())[4:])
-    return json.loads(d[8:8 + int.from_bytes(d[4:8], 'little')])['vie'].get('velos', [])
+    vie = json.loads(d[8:8 + int.from_bytes(d[4:8], 'little')])['vie']
+    return {cle: vie[cle] for cle in ('velos', 'scooters') if vie.get(cle)}
 
 
 def _js(v):
@@ -64,7 +65,7 @@ def generer():
     verifier_chaine(tous)
     for nom, f in tous.items():
         zone = {'nom': nom, 'version': f['paquet']['version'], **f['catalogue']}
-        if v := velos(nom, f): zone['velos'] = v
+        zone.update(engins(nom, f))
         t = ENTETE % ('tools/lieux/%s/fiche.json' % nom) + "import type { ZoneCat } from '../zones';\n\n"
         for cle, e in f.get('exports', {}).items():
             t += '/** %s */\nexport const %s: %s = %s;\n' % (e['note'], cle, e['type'], _js(e['valeur']))

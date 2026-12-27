@@ -3,15 +3,15 @@
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
-import { G_VELO } from '@shared/montures';
-import { descendre, M_RIEN, makeMonture, makeTrotts, makeVelos, monter, PORTEE_TROTT, pasTrott, rendre, trottProche, veillerZone } from '@shared/trottinette';
+import { G_SCOOTER, G_VELO } from '@shared/montures';
+import { descendre, M_RIEN, makeMonture, makeScooters, makeTrotts, makeVelos, monter, PORTEE_TROTT, pasTrott, rendre, trottProche, veillerZone } from '@shared/trottinette';
 import { makeWalker } from '@shared/walker';
 import { fermerZone, GRILLE, makeProps, ouvrirZone, PORTE_MIN, poserRonds, RACKS, SCOOTERS, STATICS, VELOS_PLACE } from '@shared/world';
 import { ZONES } from '@shared/zones';
 import { buildTrottinettes, FONDU_M, PORTEE } from '../src/jeu/trottinettes';
 import { charger, grille, HORS_JEU, marcher, monter as monterZone, PAS } from './lieu/monde.mjs';
 
-const DT = 1 / 60, AVEC = [...ZONES, ...HORS_JEU].filter(z => z.velos?.length);
+const DT = 1 / 60, AVEC = [...ZONES, ...HORS_JEU].filter(z => z.velos?.length || z.scooters?.length);
 const source = f => readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8');
 
 /** Un endroit atteint (case 2) d'où le bouton MONTER désigne l'engin `k`. */
@@ -42,31 +42,34 @@ function rouler(l, k, [x, y], props) {
 
 describe('vélos des lieux (T563)', () => {
   it('le catalogue donne les places des paquets, et les rues en ont', async () => {
-    for (const z of [...ZONES, ...HORS_JEU]) expect(z.velos ?? [], z.nom).toEqual((await charger(z.nom)).paquet.vie.velos ?? []);
+    for (const z of [...ZONES, ...HORS_JEU]) { const { vie } = (await charger(z.nom)).paquet; expect([z.velos ?? [], z.scooters ?? []], z.nom).toEqual([vie.velos ?? [], vie.scooters ?? []]); }
+    expect(ZONES.find(z => z.nom === 'madeleine').scooters).toHaveLength(3);
     expect(AVEC.map(z => z.nom)).toEqual(expect.arrayContaining(['madeleine', 'tronchet', 'haussmann', 'havre', 'augustin']));
   });
-  it('plus un vélo cuit dans un paquet ni dans un outil qui dessine', async () => {
-    expect(source('tools/lieux/commun/mobilier_rue.py')).not.toMatch(/def velo\b/);
-    for (const f of ['tools/lieux/commun/brouillon.py', 'tools/map/zones_royale.py']) expect(source(f), f).not.toMatch(/\bvelo\(/);
-    // l'ancien vélo cuit portait une boîte de 0,4 × 1,7 m, à hauteur 1 ; les trois de la rue Royale tenaient dans une de 2 × 6 m
+  it('plus un vélo ni un scooter cuit dans un paquet ni dans un outil qui dessine', async () => {
+    expect(source('tools/lieux/commun/mobilier_rue.py')).not.toMatch(/def (velo|scooter)\b/);
+    for (const f of ['tools/lieux/commun/brouillon.py', 'tools/map/zones_royale.py']) expect(source(f), f).not.toMatch(/\b(velo|scooter)\(/);
+    // l'ancien vélo cuit portait une boîte de 0,4 × 1,7 m, à hauteur 1 ; les trois de la rue Royale tenaient dans une de 2 × 6 m, les scooters de la Madeleine dans une de 1,8 × 2,6 m
     for (const z of [...ZONES, ...HORS_JEU]) for (const q of (await charger(z.nom)).paquet.sim.solides) {
       const [a, b] = [q.hw, q.hh].sort((u, v) => u - v);
-      expect(q.tag === 'zone-borne' && ((a === 0.2 && b === 0.85) || (a === 1 && b === 3)), `${z.nom} (${q.x} ; ${q.y})`).toBe(false);
+      expect(q.tag === 'zone-borne' && ((a === 0.2 && b === 0.85) || (a === 1 && b === 3) || (a === 0.9 && b === 1.3 && Math.abs(q.y - 634.25) < 1)), `${z.nom} (${q.x} ; ${q.y})`).toBe(false);
     }
   });
-  for (const z of AVEC) it(`${z.nom} : chaque vélo se prend depuis la rue et roule`, async () => {
+  for (const z of AVEC) it(`${z.nom} : chaque vélo et chaque scooter se prend depuis la rue et roule`, async () => {
     const { cat, paquet } = await charger(z.nom), sim = paquet.sim;
     // tout ce qui arrête un marcheur, zone ouverte et lisses levées (voitures garées comprises)
     const fixes = monterZone(cat, paquet).statics;
-    const velos = makeVelos(), siens = velos.map((t, k) => k).filter(k => cat.velos.some(([x, y]) => velos[k].x0 === x && velos[k].y0 === y));
+    const places = [...cat.velos ?? [], ...cat.scooters ?? []];
+    const velos = [...makeVelos(), ...makeScooters()], siens = velos.map((t, k) => k).filter(k => places.some(([x, y]) => velos[k].x0 === x && velos[k].y0 === y));
     // une zone du catalogue absente du jeu : ses vélos ne sont pas dans la liste, on les y met
-    expect(siens.length, 'dans la liste du jeu').toBe(HORS_JEU.includes(z) ? 0 : cat.velos.length);
+    expect(siens.length, 'dans la liste du jeu').toBe(HORS_JEU.includes(z) ? 0 : places.length);
+    expect(siens.filter(k => velos[k].genre === G_SCOOTER)).toHaveLength(HORS_JEU.includes(z) ? 0 : cat.scooters?.length ?? 0);
     ouvrirZone(sim, cat.porte);
     try {
       for (const t of velos) veillerZone(t);
       const G = grille(cat, sim), g = marcher(G, cat, sim, [...fixes, ...velos.filter(t => !t.absente).map(t => ({ ...t.rond }))]);
       for (const k of siens) {
-        const ou = doù(G, g, velos, k), nom = `vélo (${velos[k].x0} ; ${velos[k].y0})`;
+        const ou = doù(G, g, velos, k), nom = `engin (${velos[k].x0} ; ${velos[k].y0})`;
         expect(ou, `${nom} : MONTER depuis un endroit atteint`).not.toBeNull();
         expect(rouler(velos, k, ou, []), `${nom} : il part`).toBeGreaterThan(3);
       }
