@@ -39,7 +39,7 @@ Toujours **hors jeu**. Champs : `fiche.md`, « Profil d'une rue à sens unique �
 
 **Pas vérifié** : la planche finale `apres.jpg`, refaite après ce rétablissement et la fusion, n'a pas été regardée (les vues de près regardées datent d'avant) ; teinte des ombres portées au sol (zones de mesure mal choisies) ; le pictogramme de la rue Le Peletier de près ; l'essai neuf n'a pas été montré rouge sur le paquet v1 ; l'essai `relais` T194 a échoué une fois sur un délai (1,66 s pour 1,5), vert à la relance ; temps d'image ; iPhone.
 
-## T652, étape 3 : façades et commerces (27 déc., paquet v3)
+## T652, étape 3 : façades et commerces (27 déc., paquets v3 puis v4)
 
 Toujours **hors jeu**. Relevé et état des noms : `commerces.md`, « La Fayette et Le Peletier ».
 
@@ -51,10 +51,12 @@ Toujours **hors jeu**. Relevé et état des noms : `commerces.md`, « La Fayette
 - **Deux voisines jamais pareilles** : `voisines_distinctes` ; deux commerces qui se touchent n'ont ni la même clef ni le même métier sous le même bois (essai).
 - **B950, réglé** : `fronts_par_immeuble` et une ligne d'`etages`. Rangée 20, immeuble du milieu : 23,0 puis 26,1 m (IGN 25,0) ; rangée 19, dernier immeuble : 16,8 puis 19,9 m (IGN 19,0). Le pas d'étage de 3,1 m ne permet pas mieux. Six rangées sont recoupées par immeuble (16, 19, 20, 26, 27, 30) ; hors B950, quatre immeubles changent de hauteur d'après les étages du relevé, sans comparaison à l'IGN : rangée 16, 19,9 puis 23,0 m sur 9 m ; rangée 26, 23,0 puis 13,7 et 16,8 m ; rangée 27, 23,0 puis 19,9 m sur 16 m ; rangée 19, troisième immeuble (B969).
 
-**Mesuré** (`lieu.mjs`), v2 puis v3 : 1 122 848 puis 1 324 676 octets (+201 828 ; 989 806 téléchargés) ; 26 621 puis 32 883 triangles au pire (+6 262) ; 20 puis 24 appels ; 15,5 puis 17,7 Mio de textures ; 16 matériaux dérivés, 0 écart. Douze vues à la caméra du jeu, les mêmes avant et après ; les dix dans le lieu : 30 à 38 appels devenus 35 à 43, 51 802 à 68 448 triangles devenus 56 918 à 73 591 ; les deux vers la place : 97 et 85 appels devenus 102 et 90, 189 296 et 128 265 triangles devenus 194 565 et 133 593. Deux constructions de suite, avant et après la fusion de la branche, identiques à l'octet. Restent libres 27 117 triangles et 16 appels (réserves de `maubeuge1` et de l'église tenues).
+**Étages et rez-de-chaussée sans commerce (v4)** : les dessins communs de B949 (`fayette.md`, étape 3 bis), poussés en fin d'étape, sont allumés dans la fiche : `variantes` (hauts), `rdc_sobre` (croisées, baies de bureaux à glace sombre et portes d'immeuble au lieu des arcades et devantures répétées, sur les fronts qu'on longe), `angles_arrondis` (cinq pans neufs, rangées 114 à 118). Rien de dessiné ici pour ce point.
+
+**Mesuré** (`lieu.mjs`), v2, v3 (commerces) puis v4 (dessins communs) : 1 122 848, 1 324 676 puis 1 322 704 octets (+199 856 sur v2 ; 988 453 téléchargés) ; 26 621, 32 883 puis 33 421 triangles au pire (+6 800) ; 20, 24 puis 25 appels ; 15,5 puis 17,7 Mio de textures ; 16 matériaux dérivés, 0 écart. Douze vues à la caméra du jeu, les mêmes en v2 et en v4 ; les dix dans le lieu : 30 à 38 appels devenus 35 à 44, 51 802 à 68 448 triangles devenus 62 104 à 78 781 ; les deux vers la place : 97 et 85 appels devenus 102 et 90, 189 296 et 128 265 triangles devenus 199 873 et 139 035. Trois constructions de v3 et deux de v4 identiques à l'octet. Restent libres 26 579 triangles et 15 appels (réserves de `maubeuge1` et de l'église tenues).
 
 **Reste** :
-- Étages et rez-de-chaussée sans commerce : rien de fait, B949 (dessins communs, sur `fayette`) n'était pas poussé ; les rez-de-chaussée sans commerce au relevé gardent arcades et devantures vertes ou brunes répétées.
+- Les retours sur les rues de côté gardent arcades et devantures peintes (B961, comme `fayette`).
 - B969 : rangée 19, troisième immeuble (26 à 45 m après le virage, côté G) : 23,0 m depuis `fronts_par_immeuble`, aucun étage au relevé ; hauteur de l'IGN non consultée.
 - Hors du cadre : Le Rocher Princier, Cuisine de Quartier, Serrurier (s 635 à 637, G), à poser par `maubeuge1`. L'administration de s 586 (G) n'a pas de plaque.
 

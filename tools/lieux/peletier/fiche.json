@@ -3,7 +3,7 @@
   "horsJeu": "T652 : pas encore raccordé à `fayette` (étape à part)",
   "rang": 17,
   "paquet": {
-    "version": 3,
+    "version": 4,
     "constructeur": "croisee",
     "releve": {
       "bbox": [
@@ -872,7 +872,10 @@
       ],
       "voisines_distinctes": true,
       "fronts_par_immeuble": true,
-      "terrasses": 0
+      "terrasses": 0,
+      "angles_arrondis": true,
+      "variantes": true,
+      "rdc_sobre": true
     }
   },
   "catalogue": {

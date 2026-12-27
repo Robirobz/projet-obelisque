@@ -58,8 +58,6 @@ Six lieux. La porte est celle par où l'on entre ; la normale va du parent vers 
 ## Restes
 
 - B952 : `maubeuge2`: façades, shops, small square, notables
-- B953 : `maubeuge2`: markings after the bend; roadway 6.1 m, parked cars bite the lane
-- B968 : `fayette`: `t651-commerces` red on the branch: the survey table says « Le Cintre Malin » at s 181, the fiche still paints the older name
 - B969 : `peletier`: third building of row 19 at the default 23.0 m since `fronts_par_immeuble` (no floors in the survey), rows 16, 26, 27 re-cut too: check against BD TOPO; lower-case « à » missing in `enseignes_rue.py` (two names in capitals)
 - B962 : Unsearched Maubeuge shop names (`commerces.md`)
 - B956 : (T656) `maubeuge4`: detail (Gare du Nord arches, letters, gate, glass roof; Lariboisière; shop fronts; Magenta-side markings), widths against the survey, then the joining to `maubeuge3`
@@ -69,3 +67,5 @@ Six lieux. La porte est celle par où l'on entre ; la normale va du parent vers 
 - B959 : `profil_rue.py`, « BUS » peint, croix de livraison, zigzag d'un arrêt à gauche.
 - B974 : `maubeuge1`, `variantes` (1 748 triangles) et `angles_arrondis` (un appel de plus) non allumés, Optique Belle-Mirette et Cuisine de Quartier non posés (1 270 triangles), faute de budget à l'étape 3 ; aucune vitrine à 1,3 m.
 - B975 : `enseignes_rue.py`, « à », « ç » et les chiffres 0, 3 à 8 absents ; `pieces_vitrine.py`, pas de fleuriste, laverie, primeur, caviste, animalerie, voyages ; un nom sur le lambrequin d'un store côté soleil ne se lit pas à 8 m.
+- B970 : without `fronts_par_immeuble` a row names one building only, so its neighbours cast no ground shadow (`maubeuge2` v1: 150 m of street sunlit by omission; a 16.8 m wall shades 17.8 m across). Check `peletier`, `maubeuge1`, `maubeuge3`, `maubeuge4`
+- B971 : `maubeuge2`: square de Maubeuge (chain instead of barriers, cars inside, white gable), letters in the bays and the bus lane, two-wheeler bays on the odd side (pavement 5 m for 3)
