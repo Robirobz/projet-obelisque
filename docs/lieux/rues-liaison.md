@@ -154,3 +154,13 @@ Tous les remplaçants ci-dessus ont été cherchés : aucun commerce trouvé sou
 Remplacements de T604 appliqués dans `vignon` (paquet v5) et `pepiniere` (paquet v4), 27 déc. Restent à appliquer : `malesherbes` (deux noms de T604) et `mathurins` (deux noms de T603), par qui tient leur code.
 
 **Boutique partagée `celadon` (`boutiques.py`, `enseignes_rue.py`)** : `vignon` ne la lit plus, son hôtel a sa propre clef `ceruleen` au nouveau nom. `tronchet` la dessine encore sous l'ancien nom : à changer à son raccord, dans la boutique partagée (que plus aucun autre lieu ne lira alors) ou par une clef propre, avec un nouveau numéro de paquet.
+
+## Décision après T601 : la Madeleine et ses quatre voisines (T608, T609)
+
+La Madeleine touchera `royale`, `tronchet`, `malesherbes` et `vignon`. Les charger toutes (cinq lieux) coûterait plus de 110 Mio de textures : non.
+
+- **Un carrefour accepte quatre voisines, mais n'en garde que trois chargées** avec le lieu où l'on est (quatre lieux en tout, plafond inchangé). Une voisine vide, à plus de **80 m** de sa porte, cède sa place à celle dont on s'approche, **même en vue** : sa barrière se ferme et sa vue lointaine la remplace. C'est l'échange que le jeu fait déjà en vue à l'ouverture, à 60 m ; la vue lointaine est taillée dans le même paquet. Jamais avec quelqu'un ou une voiture dedans. 20 m de marge entre charger et céder.
+- **Appels** : un lieu à passages multiples peut dépasser 40 appels au pire endroit (exception écrite et chiffrée, 55 au plus), à condition que chaque vue mesurée à ses portes reste sous 150 appels et 350 000 triangles, le plafond du propriétaire. Le plafond de 60 000 triangles par lieu reste.
+- La règle des 210 m entre portes ne vaut plus entre membres d'un même carrefour.
+
+T608 : le moteur. T609 : la géométrie, les budgets, les traversées. Ensuite la PR de `malesherbes`.
