@@ -17,6 +17,7 @@ import { cris } from '../audio-foire';
 import { look, readStick, touchesTenues } from '../input';
 import { body, camera, crepes, DT, el, fx, meBody, minds, PED_AMB, peds, shown, walker } from './monde';
 import { ballesRestantes, dire, duree, enTir, geler, monPouls, placer, sEntrainer, serie, setCourse, setPression } from './biathlon';
+import { absolu, noter, poserMien } from './records';
 import { bloquer, chausser, courseGlace, equip, F, setBalises, setTenue, souffler } from './noel';
 import { footYaw, nowMs, setShake, shake } from './etat';
 import { mode } from './voiture';
@@ -27,7 +28,7 @@ let e: Epreuve | null = null, decompte = 0, fini = 0, aspi = 0, schuss = 0, poud
 let sortie: Trace | null = null, so = 0, soT = 0, soFin = 0;
 /** Rang du promeneur qui prête son corps à l'adversaire k, puis aux spectateurs ; −1 : aucun. */
 const corps: number[] = [], role = new Int8Array(PED_AMB).fill(-1);
-let records: Record<string, Record_> = {}; try { records = lireRecords(localStorage.getItem('obelisque.stade.2')); } catch { /* ignoré */ }
+let records: Record<string, Record_> = {}; try { records = lireRecords(localStorage.getItem('obelisque.stade.2')); for (const q of [...EPREUVES, VITESSE]) if (records[q.id]) poserMien(q.id, records[q.id].t); } catch { /* ignoré */ }
 
 export const enStade = () => e !== null && moi.ph !== 'non';
 export const enCourseStade = () => enStade() && moi.ph !== 'fini';
@@ -85,9 +86,12 @@ export function ouvrirMenu(): void {
   if (!enNoel() || enTir() || enCourseStade()) return;
   if (!menu) { menu = document.createElement('div'); menu.id = 'epreuves'; document.body.append(menu); menu.addEventListener('click', ev => { const b = (ev.target as HTMLElement).closest('button'); if (!b) return; fermerMenu(); const k = Number(b.dataset.k); if (k < 3) lancer(k); else if (k === 3) sEntrainer(); else if (k === 5) lancer(3); }); }
   const rec = (i: number) => { const r = records[EPREUVES[i].id]; return r ? `${r.place ? `${rang(r.place)} · ` : ''}${duree(r.t)}` : 'à battre'; };
-  menu.innerHTML = `<h2>BIATHLON DES TUILERIES</h2><div>${EPREUVES.map((q, i) => `<button data-k="${i}"><b>${q.nom}</b><i>${TRACES[q.trace].nom} · ${Math.round(TRACES[q.trace].L)} m</i><span>${q.regle}</span><em>${q.coureurs > 1 ? 'Meilleure place' : 'Record'} : ${rec(i)}</em></button>`).join('')}</div><footer><button data-k="3">S’entraîner au tir</button><button data-k="5">Patinage de vitesse</button><button data-k="4">Fermer</button></footer>`;
+  const abs = (id: Epreuve['id']) => { const a = absolu(id); return a ? `<em class="abs">Record absolu : ${duree(a.t)} · ${propre(a.nom)}</em>` : ''; };
+  menu.innerHTML = `<h2>BIATHLON DES TUILERIES</h2><div>${EPREUVES.map((q, i) => `<button data-k="${i}"><b>${q.nom}</b><i>${TRACES[q.trace].nom} · ${Math.round(TRACES[q.trace].L)} m</i><span>${q.regle}</span><em>${q.coureurs > 1 ? 'Meilleure place' : 'Ton record'} : ${rec(i)}</em>${abs(q.id)}</button>`).join('')}<button data-k="3"><b>ENTRAÎNEMENT AU TIR</b><i>Au stand, sans courir</i><span>Couché ou debout, au calme ou essoufflé. Les plaques se relèvent toutes seules, autant de séries que tu veux.</span></button></div><footer><button data-k="5">Patinage de vitesse</button><button data-k="4">Fermer</button></footer>`;
   menu.classList.add('on');
 }
+/** Un pseudo dans du HTML (cleanName n'y laisse déjà ni balise ni guillemet). */
+const propre = (t: string) => t.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 export const rang = (n: number) => (n === 1 ? '1er' : `${n}e`);
 const Q: Pt = { x: 0, y: 0, h: 0 }, place = { x: 0, y: 0 };
 export function lancer(k: number): void {
@@ -162,9 +166,10 @@ function terminer(): void {
   if (!e) return; courirChronos(60 * 900); if (chronos.length) { classe = 1; for (const r of chronos) if (r.total < moi.total) classe++; } const rec = records[e.id], groupe = e.coureurs > 1; let place = 1; for (const r of rivaux) if (r.ph === 'fini') place++;
   const mieux = groupe ? !rec || place < (rec.place ?? 9) || (place === rec.place && moi.total < rec.t) : !rec || moi.total < rec.t;
   if (mieux) { records[e.id] = { t: +moi.total.toFixed(2), passages: moi.passages.map(x => +x.toFixed(2)), ...(groupe ? { place } : {}) }; try { localStorage.setItem('obelisque.stade.2', JSON.stringify(records)); } catch { /* ignoré */ } }
+  battuAbsolu = noter(e.id, +moi.total.toFixed(2));
   ding(true); cris(0.5); dire(groupe ? (place === 1 ? 'VICTOIRE !' : place < 4 ? `${rang(place)} : PODIUM !` : rang(place)) : 'ARRIVÉE', groupe ? 5 : 2.4, groupe ? duree(moi.total) : `${duree(moi.total)} · le classement arrive…`); fini = 0; nouveau = mieux;
 }
-let nouveau = false;
+let nouveau = false, battuAbsolu = false;
 
 // --- Mes skis en relief ---
 /** En course, le stick vers l'avant suit la piste, et ses côtés décalent la trajectoire : au pouce, un virage à 50 km/h ne tiendrait pas autrement. Écrit la direction voulue dans `d`, rend faux si rien ne change. */
@@ -226,6 +231,13 @@ const O: Pt = { x: 0, y: 0, h: 0 }; const projeterMoi = (t: (typeof TRACES)[numb
 let hudE: HTMLElement | null = null, resultat: HTMLElement | null = null, pousserB: HTMLElement | null = null, libelle = '', page = '';
 /** Les nœuds de l'affichage, cherchés une seule fois. */
 const noeuds: Record<string, HTMLElement> = {}, q = (c: string) => noeuds[c] ??= hudE!.querySelector(c) as HTMLElement, mettre = (x: HTMLElement, t: string) => { if (x.textContent !== t) x.textContent = t; };
+/** Un voile plein écran : hors de la page tant qu'il ne se voit pas, sinon le téléphone le compose pour rien par-dessus le jeu. */
+function voir(x: HTMLElement, o: number): void { const t = o < 0.02 ? 'none' : 'block'; if (x.style.display !== t) x.style.display = t; if (t === 'block') x.style.opacity = o.toFixed(2); }
+/** Les traits du vent, peints une fois dans une petite image : un masque CSS plein écran était recalculé à chaque image, et la finesse du jeu en faisait les frais. */
+function peindreVent(c: HTMLCanvasElement): void {
+  const g = c.getContext('2d'); if (!g) return; const x = 160, y = 83, R = 200, d = g.createRadialGradient(x, y, 62, x, y, 150); d.addColorStop(0, 'rgba(255,255,255,0)'); d.addColorStop(1, 'rgba(255,255,255,.3)'); g.fillStyle = d;
+  for (let i = 0; i < 28; i++) { const a = i * 2 * Math.PI / 28, e = 0.011 + 0.006 * (i % 3); g.beginPath(); g.moveTo(x, y); g.lineTo(x + R * Math.cos(a - e), y + R * Math.sin(a - e)); g.lineTo(x + R * Math.cos(a + e), y + R * Math.sin(a + e)); g.fill(); }
+}
 /** Le classement et le tableau d'arrivée ne sont recomposés que quatre fois par seconde. */
 let listeA = 0;
 export function hudStade(): void {
@@ -235,23 +247,24 @@ export function hudStade(): void {
 #stade .tab{position:absolute;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(10,24,58,.66);padding:7px 15px;border-radius:15px;text-align:center;white-space:nowrap;font-size:14px}#stade .tab b{font-size:21px;font-variant-numeric:tabular-nums;margin-right:9px}#stade .tab i{font-style:normal;color:#ffd23a}#stade .tab .d,#stade .tab .c{margin-left:9px}#stade .tab .c{color:#ff9a8c;font-variant-numeric:tabular-nums}#stade .tab .c.bas{color:#6dffab}#stade .tab .d.moins{color:#6dffab}#stade .tab .d.plus{color:#ff9a8c}
 #stade ol{position:absolute;right:calc(12px + var(--sr));top:calc(12px + env(safe-area-inset-top));margin:0;padding:7px 12px;list-style:none;background:rgba(10,24,58,.6);border-radius:13px;font-size:12.5px;line-height:1.5;font-weight:700}#stade ol:empty{display:none}#stade li.moi{color:#ffd23a}#stade li u{text-decoration:none;opacity:.75;margin-left:7px;font-weight:600}
 #stade .bon{position:absolute;left:50%;bottom:calc(26px + var(--sb));transform:translateX(-50%);display:flex;gap:9px}#stade .bon span{padding:6px 13px;border-radius:99px;font-size:14px;background:rgba(26,142,92,.92);display:none}#stade .bon span.on{display:block}#stade .bon .a{background:rgba(40,110,220,.94)}#stade .bon .m{background:rgba(214,130,20,.95)}
-#stade .bon .p{background:rgba(206,32,48,.95)}body.vise #stade .bon{bottom:calc(58px + var(--sb))}#stade .duel{position:absolute;inset:0;opacity:0;transition:opacity .3s;box-shadow:inset 0 0 22vmin rgba(214,20,40,.75)}
-#stade .vent{position:absolute;inset:0;opacity:0;transition:opacity .25s;background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,255,255,0) 0 5deg,rgba(255,255,255,.2) 5.4deg 5.9deg,rgba(255,255,255,0) 6.4deg 13deg);-webkit-mask:radial-gradient(circle at 50% 46%,transparent 34%,#000 78%);mask:radial-gradient(circle at 50% 46%,transparent 34%,#000 78%)}
+#stade .bon .p{background:rgba(206,32,48,.95)}body.vise #stade .bon{bottom:calc(58px + var(--sb))}#stade .duel{position:absolute;inset:0;display:none;box-shadow:inset 0 0 22vmin rgba(214,20,40,.75)}
+#stade .vent{position:absolute;inset:0;width:100%;height:100%;display:none}
 body.stade #biathlon .msg{top:calc(84px + env(safe-area-inset-top));font-size:clamp(22px,7vmin,42px)}body.stade #tag,body.stade #coins{display:none}
 #epreuves,#resultat{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(6,14,36,.66);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px calc(10px + var(--sb));box-sizing:border-box}#epreuves.on,#resultat.on{display:flex}#epreuves h2,#resultat h2{margin:0;font-size:20px;letter-spacing:.04em}
-#epreuves div{display:flex;gap:10px;width:100%;max-width:800px}#epreuves div button{flex:1;display:flex;flex-direction:column;gap:5px;text-align:left;padding:13px;border:0;border-radius:16px;background:linear-gradient(160deg,#2a4f9e,#17305f);color:#fff;font:inherit;font-size:13px}#epreuves div button:nth-child(2){background:linear-gradient(160deg,#a43a4a,#5f1c2b)}#epreuves div button:nth-child(3){background:linear-gradient(160deg,#c07a1c,#6b3c0c)}#epreuves b{font-size:18px}#epreuves i{font-style:normal;opacity:.85;font-size:12px}#epreuves em{font-style:normal;font-weight:800;color:#ffe08a;margin-top:auto}
-#epreuves footer,#resultat footer{display:flex;gap:10px}#epreuves footer button,#resultat footer button{border:0;border-radius:99px;padding:10px 18px;min-height:44px;background:rgba(255,255,255,.17);color:#fff;font:inherit;font-weight:700;font-size:14px}#resultat footer button:first-child{background:#1a8e5c}
+#epreuves div{display:flex;gap:10px;width:100%;max-width:940px}#epreuves div button{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;text-align:left;padding:13px;border:0;border-radius:16px;background:linear-gradient(160deg,#2a4f9e,#17305f);color:#fff;font:inherit;font-size:13px}#epreuves div button:nth-child(2){background:linear-gradient(160deg,#a43a4a,#5f1c2b)}#epreuves div button:nth-child(3){background:linear-gradient(160deg,#c07a1c,#6b3c0c)}#epreuves b{font-size:17px}#epreuves i{font-style:normal;opacity:.85;font-size:12px}#epreuves em{font-style:normal;font-weight:800;color:#ffe08a;margin-top:auto}
+#epreuves div button:nth-child(4){background:linear-gradient(160deg,#1f8a63,#0d4633)}#epreuves em+em{margin-top:0;color:#fff}#epreuves footer,#resultat footer{display:flex;gap:10px}#epreuves footer button,#resultat footer button{border:0;border-radius:99px;padding:10px 18px;min-height:44px;background:rgba(255,255,255,.17);color:#fff;font:inherit;font-weight:700;font-size:14px}#resultat footer button:first-child{background:#1a8e5c}
 #resultat{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:18px;background:rgba(8,18,46,.88);padding:16px 22px;min-width:270px;max-height:94vh}#resultat table{font-size:14px;border-spacing:9px 1px}#resultat td:nth-child(3){font-variant-numeric:tabular-nums;text-align:right}#resultat tr.moi{color:#ffd23a;font-weight:800}#resultat p{margin:0;font-size:13px;opacity:.85}#resultat .voile{opacity:0;animation:devoile .4s ease-out forwards}@keyframes devoile{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (orientation:portrait){#epreuves div{flex-direction:column;max-width:360px}#stade ol{top:calc(74px + env(safe-area-inset-top))}}`;
-    document.head.append(st); hudE = document.createElement('div'); hudE.id = 'stade'; hudE.innerHTML = '<div class="vent"></div><div class="duel"></div><div class="tab"><b></b><i></i><span class="c"></span><span class="d"></span></div><ol></ol><div class="bon"><span class="s">SCHUSS</span><span class="m">CÔTE : PETITS PAS RAPIDES</span><span class="a">ASPIRATION</span><span class="p">PRESSION</span></div>'; document.body.append(hudE);
+    document.head.append(st); hudE = document.createElement('div'); hudE.id = 'stade'; hudE.innerHTML = '<canvas class="vent" width="320" height="180"></canvas><div class="duel"></div><div class="tab"><b></b><i></i><span class="c"></span><span class="d"></span></div><ol></ol><div class="bon"><span class="s">SCHUSS</span><span class="m">CÔTE : PETITS PAS RAPIDES</span><span class="a">ASPIRATION</span><span class="p">PRESSION</span></div>'; document.body.append(hudE);
     resultat = document.createElement('div'); resultat.id = 'resultat'; document.body.append(resultat); resultat.addEventListener('click', ev => { const b = (ev.target as HTMLElement).closest('button'); if (!b || !e) return; const k = TOUTES.indexOf(e); abandonnerStade(); if (b.dataset.k === '0') lancer(k); else if (b.dataset.k === '1') ouvrirMenu(); });
+    peindreVent(hudE.querySelector('canvas')!);
     pousserB = el('pousser').querySelector('b');
   }
   const crs = enCourseStade(), tir = enTir(), due = nowMs >= listeA || nowMs < listeA - 250; if (due) listeA = nowMs + 250; hudE.classList.toggle('on', on); body.classList.toggle('stade', enStade()); if (!on) return;
-  const v = hypot(walker.vx, walker.vy); (q('.vent')).style.opacity = tir || (equip !== SKIS && !glace()) || mode !== 'foot' ? '0' : String(Math.max(0, Math.min(0.9, (v - 11) / 6 + aspi * 0.3)).toFixed(2));
+  const v = hypot(walker.vx, walker.vy); voir(q('.vent'), tir || (equip !== SKIS && !glace()) || mode !== 'foot' ? 0 : Math.max(0, Math.min(0.9, (v - 11) / 6 + aspi * 0.3)));
   q('.bon .s').classList.toggle('on', schuss > 0.5 && !tir && !glace()); q('.bon .a').classList.toggle('on', aspi > 0.25 && !tir);
   const cote = !tir && equip === SKIS && mode === 'foot' && surStade() && v > 1.5 && F.cadence < 0.8; q('.bon .m').classList.toggle('on', cote);
-  q('.bon .p').classList.toggle('on', tir && presse > 0.25); q('.duel').style.opacity = tir ? (presse * (0.75 + 0.25 * Math.sin(nowMs / 130))).toFixed(2) : '0';
+  q('.bon .p').classList.toggle('on', tir && presse > 0.25); voir(q('.duel'), tir ? presse * (0.75 + 0.25 * Math.sin(nowMs / 130)) : 0);
   const descend = surStade() && equip === SKIS && v > 4 && pente(walker.x, walker.y, walker.h) < -0.05, l = descend ? 'TIENS :\nSCHUSS' : cote ? 'PLUS\nVITE !' : 'POUSSER'; if (pousserB && l !== libelle) { libelle = l; pousserB.innerHTML = l.replace('\n', '<br>'); }
   q('.tab').style.display = crs && !tir ? '' : 'none'; const liste = q('ol');
   if (!e || !crs) { if (liste.childElementCount) liste.textContent = ''; }
@@ -262,9 +275,9 @@ body.stade #biathlon .msg{top:calc(84px + env(safe-area-inset-top));font-size:cl
     if (due && rivaux.length) { const m0 = chemin(moi, e), l2 = rivaux.map(r => ({ n: r.p.nom, m: r.ph === 'fini' ? 1e6 - r.total : chemin(r, e!), a: r.ph === 'tir' ? 'au tir' : r.ph === 'anneau' ? 'anneau' : '' })).concat({ n: 'Toi', m: m0, a: '' }).sort((a, b) => b.m - a.m), p = l2.map((x, i) => `<li${x.n === 'Toi' ? ' class="moi"' : ''}>${i + 1} ${x.n}<u>${x.a || (x.n === 'Toi' || x.m > 1e5 ? '' : `${x.m > m0 ? '+' : '−'}${Math.abs(Math.round(x.m - m0))} m`)}</u></li>`).join(''); if (p !== page) { page = p; liste.innerHTML = p; } }
   }
   if (due && e && moi.ph === 'fini' && fini > 2.2 && resultat) {
-    const clm = chronos.length > 0, tous = clm ? chronos : rivaux, L = [...tous.filter(r => r.ph === 'fini').map(r => ({ n: r.p.nom, t: r.total, f: r.fautes })), { n: 'Toi', t: moi.total, f: moi.fautes }].sort((a, b) => a.t - b.t), reste = tous.filter(r => r.ph !== 'fini').sort((a, b) => chemin(b, e!) - chemin(a, e!)), rec = records[e.id];
+    const clm = chronos.length > 0, tous = clm ? chronos : rivaux, L = [...tous.filter(r => r.ph === 'fini').map(r => ({ n: r.p.nom, t: r.total, f: r.fautes })), { n: 'Toi', t: moi.total, f: moi.fautes }].sort((a, b) => a.t - b.t), reste = tous.filter(r => r.ph !== 'fini').sort((a, b) => chemin(b, e!) - chemin(a, e!)), rec = records[e.id], a = absolu(e.id);
     // contre la montre, le classement se dévoile du dernier au premier, puis ma place
-    const h = `<h2${clm ? ` class="voile" style="animation-delay:${0.3 + L.length * 0.38}s"` : ''}>${clm ? `${rang(classe)} SUR ${L.length}` : e.nom}${nouveau ? ' · RECORD' : ''}</h2><table>${L.map((x, i) => `<tr class="${x.n === 'Toi' ? 'moi ' : ''}${clm ? 'voile' : ''}"${clm ? ` style="animation-delay:${((L.length - 1 - i) * 0.38).toFixed(2)}s"` : ''}><td>${i + 1}</td><td>${x.n}</td><td>${i ? `+${(x.t - L[0].t).toFixed(1)}` : duree(x.t)}</td><td>${glace() ? '' : x.f ? `${x.f} faute${x.f > 1 ? 's' : ''}` : 'sans faute'}</td></tr>`).join('')}${reste.map(r => `<tr><td></td><td>${r.p.nom}</td><td>en piste</td><td></td></tr>`).join('')}</table>${clm ? `<p>${e.nom} · ton temps ${duree(moi.total)}${rec && !nouveau ? ` · record ${duree(rec.t)}` : ''}</p>` : ''}<footer><button data-k="0">Recommencer</button><button data-k="1">Autre épreuve</button><button data-k="2">Fermer</button></footer>`;
+    const h = `<h2${clm ? ` class="voile" style="animation-delay:${0.3 + L.length * 0.38}s"` : ''}>${clm ? `${rang(classe)} SUR ${L.length}` : e.nom}${battuAbsolu ? ' · RECORD ABSOLU !' : nouveau ? ' · RECORD' : ''}</h2><table>${L.map((x, i) => `<tr class="${x.n === 'Toi' ? 'moi ' : ''}${clm ? 'voile' : ''}"${clm ? ` style="animation-delay:${((L.length - 1 - i) * 0.38).toFixed(2)}s"` : ''}><td>${i + 1}</td><td>${x.n}</td><td>${i ? `+${(x.t - L[0].t).toFixed(1)}` : duree(x.t)}</td><td>${glace() ? '' : x.f ? `${x.f} faute${x.f > 1 ? 's' : ''}` : 'sans faute'}</td></tr>`).join('')}${reste.map(r => `<tr><td></td><td>${r.p.nom}</td><td>en piste</td><td></td></tr>`).join('')}</table>${clm ? `<p>${e.nom} · ton temps ${duree(moi.total)}${rec && !nouveau ? ` · record ${duree(rec.t)}` : ''}</p>` : ''}${a ? `<p>Record absolu : ${duree(a.t)} · ${propre(a.nom)}</p>` : ''}<footer><button data-k="0">Recommencer</button><button data-k="1">Autre épreuve</button><button data-k="2">Fermer</button></footer>`;
     if (h !== resultat.dataset.h) { resultat.dataset.h = h; resultat.innerHTML = h; } resultat.classList.add('on');
   }
 }

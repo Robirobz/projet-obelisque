@@ -27,7 +27,7 @@ const POSTE = { x: tapis(TIR.moi), y: TIR.y0 };
 let retour: ((manque: number) => void) | null = null, course: () => boolean = () => false;
 /** Dit si une course est en cours (jeu/stade.ts). */
 export const setCourse = (f: () => boolean) => { course = f; };
-export const peutTirer = () => debout() && !T.on && !course() && Math.abs(walker.x - POSTE.x) < 2.6 && Math.abs(walker.y - POSTE.y) < 3.2;
+export const peutTirer = () => debout() && !T.on && !course() && walker.x > tapis(0) - 2 && walker.x < tapis(TIR.n - 1) + 2 && walker.y > POSTE.y - 9 && walker.y < POSTE.y + 2;   // devant n'importe quel tapis
 export function dire(t: string, s = 2.4, bas = ''): void { msg = t; msgT = s; sous = bas; }
 /** Entraînement au tir : séries sans fin, posture et souffle au choix. */
 export const E = { on: false, souffle: false, tirs: 0, touches: 0 };

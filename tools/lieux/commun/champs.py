@@ -1,4 +1,4 @@
-"""Bas des Champs-Élysées et avenue Winston-Churchill (T490, T562) : le plan et le mobilier du brouillon, plus les deux palais (`palais.py`,
+"""Bas des Champs-Élysées et avenue Winston-Churchill (T490, T562) : le plan et le mobilier du brouillon, plus les deux palais (`petit_palais.py`,
 `grand_palais.py`) à l'emprise du relevé, et les notables de la liste `style.pieces`. Cotes : docs/details-champs.md. Constructeur `champs`."""
 import json
 import math
@@ -12,17 +12,19 @@ import jardins_champs as JC
 import marcheur as MA
 import oeuvres_champs as OC
 import palais as PA
+import petit_palais as PP
 import sculptures as SC
 import zones_tuileries_feuil as FE
 import zones_tuileries_statues as ST
 from copies import modele
+from jardin import Volumes
 from repere import Repere, bandes, dedans, oreilles
 from zones_outils import SLAB_H, VERS_SOLEIL
 from zones_tuileries_feuil import _simplifier
 
 # façades du relevé : point de départ, point d'arrivée (l'avenue est à gauche en allant de l'un à l'autre), pièce, point intérieur du bâtiment
 SOL_CLAIR = {'tulipes': 5.6, 'salon': OC.RAYON}
-PALAIS = [((-450.2, -214.1), (-494.3, -101.9), PA.petit, (-430.0, -150.0), 14.9), ((-591.1, -92.7), (-516.8, -282.7), GP.grand, (-610.0, -200.0), 19.0)]
+PALAIS = [((-450.2, -214.1), (-494.3, -101.9), PP.petit, (-430.0, -150.0), 14.9), ((-591.1, -92.7), (-516.8, -282.7), GP.grand, (-610.0, -200.0), 19.0)]
 
 
 def construire(nom, fiche):
@@ -102,11 +104,12 @@ class Champs(B.Brouillon):
     def p_vasque(self, q): R = self.place(q); JC.vasque(R); SC.verser_dans(R, SC.assise(1), 0, 0, 2.75, 0, 0.95, SC.VERDET); R.solide(0, 0, 0.9, 0.9, 'zone-pavillon', 3.0)
 
     def immeubles_parc(self):
+        self.PF = Volumes()                                                      # détails du Petit Palais : leur propre maillage, à portée
         for q in self.st.get('pieces', []): getattr(self, 'p_' + q['piece'])(q)
         tous = self.p.immeubles; palais = [next(i for i, (c, _) in enumerate(tous) if dedans(c, *q[3])) for q in PALAIS]
         # sans la tourelle de l'angle nord-est du Grand Palais (3 m) : ses redents gardaient une poche où l'on butait sur rien
         for (a, b, piece, _, h), i in zip(PALAIS, palais):
-            c = [v for v in tous[i][0] if not (-606 < v[0] < -596 and v[1] > -97)]; R = Repere(self.T, *a, math.atan2(b[1] - a[1], b[0] - a[0]), self.solide); piece(R, R.solide, math.dist(a, b)); self._emplir(self._derriere(self._net(c), a, b)); self.ombre_poly(c, 18.0); self.dessines.append(c); self._flancs(c, a, b, h)
+            c = [v for v in tous[i][0] if not (-606 < v[0] < -596 and v[1] > -97)]; R = Repere(self.T, *a, math.atan2(b[1] - a[1], b[0] - a[0]), self.solide); R.fin = Repere(self.PF, *a, R.rot); piece(R, R.solide, math.dist(a, b)); self._emplir(self._derriere(self._net(c), a, b)); self.ombre_poly(c, 18.0); self.dessines.append(c); self._flancs(c, a, b, h)
         for x0, y0, x1, y1 in ((-500, -222, -374, -182.2), (-722, -330, -508, -182.2)): self.T.bloc(x0, y0, x1, y1, -4.0, -0.03, PA.SOCLE, 'hsoe')      # la berge du jeu est droite : un quai de pierre sous ce qui la passe
         self.p.immeubles = [q for i, q in enumerate(tous) if i not in palais]
         super().immeubles_parc(); self.p.immeubles = tous; CB.parapet(self)
@@ -146,7 +149,7 @@ class Champs(B.Brouillon):
         c = self._net(c)
         for p, q in zip(c, c[1:] + c[:1]):
             L = math.dist(p, q); m = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
-            if L < 0.5 or self._avance(m, a, b) > -2.5: continue
+            if L < 0.5 or self._avance(m, a, b) > (-3.2 if h < 16 else -2.5): continue      # les ailes du Petit Palais sont en retrait de 2,7 m : le mur du tour les cachait
             R = Repere(self.T, *q, math.atan2(p[1] - q[1], p[0] - q[0]), self.solide); n = int(L / 7.0)          # contour direct : le dehors est à gauche de q vers p
             n_ = ((q[1] - p[1]) / L, (p[0] - q[0]) / L); vu = any(self.p.ici(*v, -40) for v in (p, q)) and not CB.cache(p, q, n_, h)
             if vu: PA.mur(R, 0, L, 0, h - 1.4, 0.0, [((i + 0.5) * L / n, 2.2, 3.4, h - 5.0, True) for i in range(n)], 0.4, CB.FOND if n_[1] > 0.3 else PA.PIERRE, nb=4); R.bloc(-0.3, -0.5, L + 0.3, 0.5, h - 1.4, h, PA.CLAIRE, 'hbnoe')
@@ -155,7 +158,7 @@ class Champs(B.Brouillon):
         for t in oreilles(c): self.T.plan([(*c[i], h - 0.4) for i in t], (142, 148, 150), (0, 0, 1))
 
     def _matieres(self, mailles, textures, mats, copies):
-        super()._matieres(mailles, textures, mats, copies); copies.append(dict(nom='houppiers', modele='arbre-loin', poses=self.poses['houppier']))
+        super()._matieres(mailles, textures, mats, copies); mailles.append(dict(nom='champs-palais-fin', mat='vcFlatP', m=self.PF, portee=230)); copies.append(dict(nom='houppiers', modele='arbre-loin', poses=self.poses['houppier']))
         if not any(m['nom'] == 'z-statue' for m in mats): mats.append(dict(nom='z-statue', base='bois-arbre', tex={'uEcorce': 'grain'})); textures.append(dict(nom='grain', l=256, h=256, c=1, data=ST.grain(), rep=1, aniso=2))
         for k, fab in getattr(self, 'bronzes', {}).items(): mailles.append(modele('b-' + k, 'z-statue', lambda m, fab=fab: SC.bronze(m, fab))); copies.append(dict(nom='i-b-' + k, modele='b-' + k, mat='z-statue', niveaux=[['', 110.0]], poses=self.poses['b-' + k]))
         for k, fab, seuil, portee, pose in getattr(self, 'oeuvres', []): mailles += [fab('o-' + k, 1), fab('o-' + k + '-loin', 0)]; copies.append(dict(nom='i-o-' + k, modele='o-' + k, mat='vcMetal', niveaux=[['o-' + k + '-loin', seuil], ['', portee]], poses=pose))

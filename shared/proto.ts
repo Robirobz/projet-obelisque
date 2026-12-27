@@ -28,6 +28,7 @@
 //   { t:'claimed', i, ok, k? }   k : réponse à claimAi, i est alors la place de réserve attribuée
 //   (dans 's' : c[j][4] = k * 1000 + gen pour une place de réserve, la voiture automatique d'origine et sa teinte ; a[k] = -1 si partie ; g : teintes)
 //   { t:'board', l:[[name,time]...] }
+//   { t:'rec', l:[[épreuve,pseudo,secondes]...] }   records absolus (shared/records.ts), à l'arrivée et à chaque changement ; même message du client : ceux qu'il connaît
 //   { t:'tag', it }   jeu du chat : identifiant du chat (-1 s'il n'y a pas assez de joueurs)
 //   { t:'prop', i, dx, dy }   mobilier renversé (aussi envoyé par le client qui le renverse)
 //   { t:'hit', vx, vy }   je viens d'être percuté par une voiture

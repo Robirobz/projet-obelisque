@@ -7326,6 +7326,13 @@ Liste reçue (bruit, cartes de relief, rugosité, occlusion d'écran, soleil bas
 Déjà là, non refaits : relief du sol par la pente du détail et rugosité par matière (T370), pierre mouillée et reflets des lampes la nuit (T395), vernis des voitures (T38, T439 ; le `clearcoat` de Three.js mesuré à 5–7 % et écarté).
 Non faits : soleil bas à 14° (les ombres du sol sont cuites pour la direction de `SH`, et la lune de nuit la reprend exprès) ; occlusion d'écran, reflets plans, flou de mouvement, brume volumétrique et vrai « bloom » (passes plein écran, hors budget iPhone) ; ACES (la courbe de tons maison vaut aussi pour le jour).
 
+
+## Records partagés, netteté et entraînement au tir (26 déc., demande de Paul)
+
+- **Records** : meilleur tour en voiture gardé sur le téléphone ; records absolus par épreuve, tenus par le serveur et rendus par les téléphones après un redémarrage (`shared/records.ts`, `docs/domaines/reseau.md`). À faire par le propriétaire : redéployer le serveur, sinon rien d'« absolu » ne s'affiche.
+- **Flou du biathlon** : le stade n'est pas plus lourd que la place ; le garde-fou de fluidité baissait la finesse et la laissait au plus grossier même quand cela ne rendait aucune image. Il la rend désormais (`finesse.ts`). Voiles plein écran de la page allégés. Non vérifié sur un vrai téléphone.
+- **Entraînement au tir** : quatrième carte du menu, et bouton le long des huit tapis.
+- **Mâts d'éclairage** du stade : deux étaient au milieu d'une piste, trois au bord ; écartés, avec un test.
 ## T557 : commerces de la rue du Havre et de la gare (26 déc.)
 
 Décisions, coûts et limites : `docs/lieux/havre.md`, T557. Paquet `havre` v9, branche `t557-havre`.
@@ -7504,3 +7511,9 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 - Pièges : le sol des jardins est à 10 cm (`SLAB_H`), un modèle posé à 0 y perd ses pieds ; un creux au bout d'une fleur demande une avancée qui revient en arrière, sommets partagés compris.
 - Essai `t575-oeuvres.test.mjs` : cinq cas, chaque arrêt avec son témoin sans les solides de l'œuvre.
 - Vu à la caméra du joueur en rendu logiciel, captures courtes. Suites de rendu non lancées, aucun iPhone.
+
+## Champs-Élysées : Petit Palais refait d'après photos (27 déc., demande de Paul)
+
+- Choix, mesures et limites : `docs/lieux/champs.md` ; cotes : `docs/details-champs.md`. Paquet `champs` v6, module `petit_palais.py`.
+- Un Grand Palais d'après photos avait aussi été dessiné sur cette branche ; celui de T562, fusionné entre-temps, est gardé.
+- Trouvé en route : le mur percé du tour (`_flancs`) passait devant les ailes, en retrait de 2,7 m.
