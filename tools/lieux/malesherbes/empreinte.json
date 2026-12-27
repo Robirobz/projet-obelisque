@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 6,
+  "version": 7,
   "constructeur": "boutiques_malesherbes",
   "releve": {
    "bbox": [
@@ -377,14 +377,26 @@
     ],
     [
      -1,
-     126.5,
-     136.5,
+     127.2,
+     130.7,
+     "m-genereuse0"
+    ],
+    [
+     -1,
+     132.1,
+     135.6,
      "m-genereuse"
     ],
     [
      -1,
-     137,
-     146,
+     137.0,
+     140.5,
+     "m-genereuse"
+    ],
+    [
+     -1,
+     141.9,
+     145.4,
      "m-genereuse2"
     ],
     [
@@ -422,12 +434,6 @@
      226,
      240,
      "m-regence"
-    ],
-    [
-     -1,
-     249.5,
-     266,
-     "m-avocats"
     ],
     [
      -1,
@@ -614,12 +620,6 @@
      358.5,
      362.5,
      "m-gerance"
-    ],
-    [
-     1,
-     363.5,
-     382.5,
-     "m-sedille"
     ],
     [
      1,
@@ -837,8 +837,71 @@
       497.2
      ]
     ]
-   }
+   },
+   "volumes": [
+    {
+     "genre": "banque",
+     "parcelle": [
+      -1,
+      125.8,
+      149.2
+     ],
+     "dans": [
+      [
+       -24,
+       137.5
+      ]
+     ],
+     "haut": 23.0,
+     "etages": 5,
+     "porte": [
+      20.4,
+      22.9
+     ]
+    },
+    {
+     "genre": "verre",
+     "parcelle": [
+      -1,
+      251.5,
+      266.0
+     ],
+     "dans": [
+      [
+       -24,
+       258.75
+      ]
+     ],
+     "haut": 20.9,
+     "rdc": 6.0,
+     "travees": 9,
+     "rangs": 5,
+     "voisins": [
+      19.4,
+      19.4
+     ]
+    },
+    {
+     "genre": "sedille",
+     "parcelle": [
+      1,
+      363.5,
+      382.5
+     ],
+     "dans": [
+      [
+       21,
+       373.0
+      ]
+     ],
+     "voisins": [
+      23.0,
+      19.9
+     ]
+    }
+   ],
+   "fronts_par_immeuble": true
   }
  },
- "sha256": "e36d3a991e867fbaf35ec54fb1afe989d70dd33a47bd81388859bdd3fdee837c"
+ "sha256": "2a9b9fc691329f7814aef43e36481f058a5fb5cb7e927679dcfbc60130a82f6a"
 }

@@ -7725,3 +7725,6 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - **`t556-raccord`** : pignon du nord du débouché admis par son plan (détail : `docs/lieux/madeleine.md`, « T678 »).
 - **Contrôle** : `npm run check -- --lieu madeleine malesherbes royale tronchet` : tsc, docs, lieu (4 lieux OK), zones 290/290 essais. Ni suite de rendu ni vitest entier.
 - **Sonde** : entrée du boulevard en voiture sans arrêt ; arrêt en (-347,2 ; 752,8) dans `malesherbes`, voiture renvoyée à (27 ; -44) ; le reste de la boucle n'a pas été roulé.
+## T674 : boulevard Malesherbes, immeubles modernes (27 déc.)
+
+Détail : `docs/lieux/malesherbes.md`, « T674 ». `malesherbes` v7 : trois parcelles sorties des rangées haussmanniennes (`parcelles`, `v_verre`, `v_banque`, `v_sedille`, classe `Pan` dans `tools/lieux/commun/boutiques_malesherbes.py`), `fronts_par_immeuble`. 1 787 020 octets, 42 490 triangles au pire, 38 appels, textures 23,5 Mio. Test `t674-malesherbes.test.mjs`. Rendu regardé sur 62 vues de marche et 9 vues avant/après ; aucune suite de rendu, vitest entier non lancé.
