@@ -726,7 +726,7 @@ export interface Fleet {
   // steer : braquage (estimé du lacet si absent) ; roll, pitch : caisse. La vitesse (rotation des roues, feux stop) est déduite des positions.
   set(i: number, x: number, y: number, h: number, steer?: number, roll?: number, pitch?: number): void;
   /** voiture dans le looping (shared/looping.ts, PoseTour) : hauteur des roues, cabré, lacet dans le plan de la piste ; 0, 0, 0 au sol */
-  tour(i: number, z: number, p: number, l: number, r?: number): void;
+  tour(i: number, z: number, p: number, l: number, r: number): void;
   /** Vitesse (m/s) des roues arrière qui patinent sur place, en plus de l'allure de la voiture. */
   patine(i: number, v: number): void;
   /** la moto sur une roue (shared/cabre.ts) : angle, positif roue avant en l'air ; elle pivote sur l'axe de la roue posée */
@@ -1043,7 +1043,7 @@ export function buildFleet(scene: THREE.Scene, models: number[], colors: number[
       const gp = ((gFR + gFL) - (gRR + gRL)) / 2 / (sp.axF - sp.axR) - ((sFR + sFL) - (sRR + sRL)) / 2 / (sp.axF - sp.axR), gr = ((gFL + gRL) - (gFR + gRR) - (sFL + sRL) + (sFR + sRR)) / 4 / w;
       p.set(c.x, (gFR + gFL + gRR + gRL) / 4, -c.y); q.setFromAxisAngle(up, c.h); base.compose(p, q, c.ech < 1 ? echV.setScalar(c.ech) : i >= stillFrom ? gareeV : one); solM.copy(base);   // solM : au sol, pour les ombres
       const boucle = c.oz !== 0 || c.op !== 0;   // dans le looping ou sur une pente : hauteur, cabré, lacet dans le plan de la piste, roulis
-      if (boucle) { p.set(0, c.oz, 0); q.setFromEuler(eb.set(c.or, c.ol, c.op, c.or ? 'ZYX' : 'XYZ')); base.multiply(tmp.compose(p, q, one)); }
+      if (boucle) { p.set(0, c.oz, 0); q.setFromEuler(eb.set(c.or, c.ol, c.op)); base.multiply(tmp.compose(p, q, one)); }
       if (c.cab !== 0) { q.setFromAxisAngle(axeZ, c.cab); sz.set(c.cab > 0 ? sp.axR : sp.axF, sp.wr, 0); p.copy(sz).applyQuaternion(q).negate().add(sz); base.multiply(tmp.compose(p, q, one)); }
       if (c.z > 0 || c.rx !== 0 || c.rz !== 0) {
         // choc (T67) : la voiture entière, roues comprises, se lève en pivotant sur la ligne des roues restées au sol (l'essieu
@@ -1101,7 +1101,7 @@ export function buildFleet(scene: THREE.Scene, models: number[], colors: number[
   return {
     lod: i => st[i].hd ? 3 : st[i].hid ? -1 : st[i].lod, suivie(i) { suivie = i; }, figees(on) { figees = on; },
     set(i, x, y, h, steer, roll = 0, pitch = 0) { const c = st[i]; c.x = x; c.y = y; c.h = h; c.roll = roll; c.pitch = pitch; c.est = steer === undefined; if (steer !== undefined) c.steer = steer; },
-    tour(i, z, p, l, r = 0) { const c = st[i]; c.oz = z; c.op = p; c.ol = l; c.or = r; }, conduit(i, qui) { const c = st[i]; if (c.qui === qui) return; c.qui = qui; c.casse[7] = etatEpave(c.suie, c.roue, qui); }, cabre(i, a) { st[i].cab = a; }, pilote: corps.pose,
+    tour(i, z, p, l, r) { const c = st[i]; c.oz = z; c.op = p; c.ol = l; c.or = r; }, conduit(i, qui) { const c = st[i]; if (c.qui === qui) return; c.qui = qui; c.casse[7] = etatEpave(c.suie, c.roue, qui); }, cabre(i, a) { st[i].cab = a; }, pilote: corps.pose,
     boum(i, s, suie) { const c = st[i]; c.z = s ? s.z : 0; c.rx = s ? s.rx : 0; c.rz = s ? s.rz : 0; c.cx = s ? s.cx : 0; c.cz = s ? s.cz : 0; c.ton = !!s && s.tonneau; c.suie = suie; c.casse[7] = etatEpave(suie, c.roue, c.qui); },
     degats(i, m, roue = -1) {
       // les roues d'ici : droite puis gauche

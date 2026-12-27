@@ -7604,3 +7604,21 @@ Paquet `clichy-v4`. Détail : `docs/lieux/clichy.md` (T624), `docs/lieux/control
 - Mesuré : 43 682 → 46 709 triangles au pire, 27 appels, 1 470 784 → 1 520 628 octets, 20,4 → 20,5 Mio. Détail, essais écartés et ce qui reste : `docs/lieux/amsterdam.md`.
 ## T661 : place de Clichy, murs nus, brasserie, immeuble blanc, cinéma, commerces (27 déc. 2026)
 Détail : `docs/lieux/clichy.md`, « T661 ». Paquet `clichy-v5` : 44 525 triangles au pire, 30 appels, 1 454 660 octets, textures 18,1 Mio (`node test/lieu.mjs clichy`). Fiche : `portee` 100, neuf `pans`. Constructeur (`tools/lieux/commun/clichy.py`) : `_arrondi`, `ecrire`, `COULOIR`, cinéma, bandeau de la brasserie, `BAS_POSES` 100. Essais rejoués : `t553-commerces`, `t619-`, `t621-`, `t624-clichy`, `lieux`, `notables`. Aucune suite de rendu ; vitest entier non lancé ; aucun essai nouveau. Reste : métro (aucune photo qui montre la fonte), arbres, bancs, feux, 19 commerces, immeubles modernes.
+## T670 : relecture des pyramides (T594), corrections (27 déc.)
+
+- Voiture jetée à travers un bassin ou coincée : au-dessus de 0,6 m de haut elle ignorait les margelles, qui surgissaient sous elle plus bas. Elles ne se survolent plus qu'en vol ; une retombée dedans rebondit jusqu'à la place libre.
+- Alternance sol et vol à la montée : vitesse verticale prise sur la marche du pied, puis sur la vitesse demandée. Elle vient maintenant de la pente du chemin fait.
+- Looping : ordre d'angles `ZYX` rétabli ; roulis de la voiture passé au dessin. Entrée au pied sans sursaut ; caméra à pied ; reprise d'une voiture en travers ; corps à terre couché sur la face (B911).
+- B930 : au coin d'un bassin de la cour Napoléon, un coin de caisse d'un engin le fait passer à travers la margelle mince (1,18 m en un pas, avec ou sans pente).
+- Limite : la chute d'un autre joueur du porche se voit au sol aussitôt (il faudrait un champ de protocole).
+## T633 — OpenCities dans l'outil de brouillon : égouts mesurés et commerces préremplis (27 déc., builder, branche `claude/beautiful-fermat-kr9m0u`)
+
+Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
+
+- **Fait.** `tools/map/opencities.py` (téléchargement figé au commit `13e46f74`, conversion demi-mètres → repère du jeu, jointure par identifiant OSM puis par position, règle de bon sens, tableau des commerces). `releves.py` : option de fiche `paquet.releve.opencities`, écrite par `lieu.py --nouveau`, absente des lieux existants. `brouillon.py` : `etages` lit `egout` d'abord. Crédit : README seulement (propriétaire, 27 déc.).
+- **Lieux existants inchangés, mesuré** : `python3 tools/lieux/lieu.py augustin --releve` avec l'outil modifié (relevé retéléchargé) rend `augustin-v9.txt` au même sha256 (`aaf26548…`), `git status` sans paquet ni catalogue touché. Les autres lieux n'ont pas été rebâtis.
+- **Essai place Vendôme** (`LIEUX_RACINE`, rien de versionné) : 75 bâtiments sur 76 joints par identifiant, 0 par position, 0 refusé ; 58 immeubles sur 75 changent d'étages ; écart corniche dessinée / égout mesuré de 4,43 m à 0,78 m en moyenne. Paquet 910 800 octets (913 420 sans). Commerces : 75 préremplis, tous nommés, 15 avec adresse, 7 datés.
+- **Essai qui peut échouer** : `t633-opencities.test.mjs`, 7 cas ; trois casses volontaires le font échouer (montée non retirée : 2 cas ; jointure par identifiant coupée : 1 ; demi-mètres : 1).
+- **Vérifié** : `npx tsc --noEmit`, `npx vitest run test/t633-opencities.test.mjs test/carte.test.ts test/lieux.test.mjs`, `node test/docs.mjs`. **Non lancé** : le vitest entier, toute suite de rendu ; deux sondes courtes `lieu.mjs --vue` (41 s chacune) pour la planche avant/après.
+- **Non vérifié** : l'exactitude des hauteurs (même source que notre tableau Haussmann) ; `docs/domaines/decor.md`, `tests.md` et `jeu.md` lus par sections seulement.
+- **Reste** : B929, dessiner la corniche à la hauteur mesurée, avec le vrai nombre d'étages, au lieu d'étages fixes de 3,1 m.
