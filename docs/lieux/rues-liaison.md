@@ -195,3 +195,7 @@ Carrefour de la rue Tronchet (27 déc. au soir) : tout est posé, `mathurins` et
 Noms de T604 appliqués dans `malesherbes` (paquet v5). État des deux portes du boulevard : `malesherbes.md`, « T609 » (celle de Saint-Augustin est encore barrée par une clôture d'`augustin`).
 
 **Décidé après T609** : `augustin` a droit à la même exception d'appels que `madeleine` (lieu à plusieurs passages, 42 aujourd'hui, 55 au plus, mêmes conditions). **T673** : rendre `malesherbes` traversable aux deux bouts (clôture de Saint-Augustin, `t556-raccord`, `sansPlace`, à pied et en voiture). **T674** : immeuble de verre (21-23) et banque moderne, avec les corrections de la relecture, avant la PR.
+
+## T673
+
+`malesherbes.md`, « T673 ». À pied, les deux portes du boulevard se passent sans attente (clôture d'`augustin` rangée dans la coupe, fermeture du brouillon ôtée du débouché de la Madeleine) ; `t556-raccord` vert ; `sansPlace` : exception écrite, poses dans `exceptions.mjs`. **En voiture, le débouché de la Madeleine est encore barré par des voitures garées de la place : pas de PR avant.** Piège pour les autres rues : le brouillon ferme tout bout d'aire sans mur, porte d'un lien comprise (`_barrer` ne connaît que la porte du lieu et `style.voisin`) ; et `garer` aligne des voitures le long d'un trottoir qui passe devant un débouché. Marcher et rouler chaque porte aux touches : une pose ne le voit pas.
