@@ -13,6 +13,7 @@ import boutiques as BO
 import caches as CA
 import boutiques_boulevard as BL
 import boutiques_avenue  # noqa: F401  (T616 : les commerces de l'avenue entrent dans `boutiques` et `enseignes_rue`)
+import boutiques_georgev  # noqa: F401  (T624 : ceux du lieu `georgev`)
 import boutiques_est as BE
 import devantures as DV
 import maisons as MA
@@ -668,6 +669,8 @@ class Brouillon:
         elif self.genre == 'rue':
             for x, y, rot, nx, ny in self.le_long(self.st.get('pas_bornes', 2 * A.TRAVEE), 0.45, 2.0):
                 if ici(x, y) and self.ok(x, y, 0.2): poser(x, y, rot, 0.22, 'borne')
+        # T628, `style.bornes_plus` [[x, y] du jeu] : une borne posée à la main, là où l'aire s'arrête sans rien de dessiné
+        for q in self.st.get('bornes_plus', []): poser(*(self.rl.lieu(*q) if self.rl else q), 0.0, 0.22, 'borne')
         DR = 0
         for b in self.d.get('velos', []):                                          # arceaux à vélos : en épi, perpendiculaires à la voie la plus proche
             x, y = PLN.points(b)[0]; w = self.voie(x, y)

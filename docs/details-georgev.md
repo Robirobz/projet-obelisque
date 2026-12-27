@@ -10,7 +10,7 @@ Suite de `details-etoile.md`. **[R]** relevé (OpenStreetMap, Ville de Paris) ; 
 - Teintes [E] : pierre de taille crème à blond, combles de zinc gris, balcons de fer noir, stores rouges aux brasseries d'angle.
 
 ## Commerces
-Qui est là : [R]. Longueur de façade : écart aux voisins, plafonné [E]. Teintes : [E], **aucune photo regardée**. Nom de jeu essayé aux sons (une syllabe au moins diffère ou mot traduit) ; **ni web ni INPI : à vérifier à la main**. Repris tels quels de `commerces.md` : Affleury, Grand'Optique, Bambin Baleine, Macadam's, Samsonnet (à confirmer pour ce métier).
+Qui est là : [R]. Longueur de façade : écart aux voisins, plafonné [E]. Teintes : [E], **aucune photo regardée**. Nom de jeu essayé aux sons (une syllabe au moins diffère ou mot traduit) ; **ni web ni INPI : à vérifier à la main**. Repris tels quels de `commerces.md` : Affleury, Grand'Optique, Bambin Baleine, Macadam's, Samsonnet (à confirmer pour ce métier). T624 : un même vrai commerce porte le même nom partout : Tiphaine & Fils (comme dans `elysees`), Maximo Duetti et Jadis Sports (comme dans `commerces.md`) remplacent les noms essayés ici.
 
 | x | Côté | Métier | Réel | Jeu | m | Teintes |
 |---|---|---|---|---|---|---|
@@ -21,7 +21,7 @@ Qui est là : [R]. Longueur de façade : écart aux voisins, plafonné [E]. Tein
 | -1483 | N | opticien | Solaris | Soleillet | 6 | blanc, noir |
 | -1493 | N | vêtements de sport | Alo | Olé Yoga | 10 | beige, noir |
 | -1503 | S | sport | Nike | Victoire | 24 | noir, blanc |
-| -1524 | N | bijoux | Tiffany & Co | Tiphérine | 19 | bleu-vert pâle, blanc |
+| -1524 | N | bijoux | Tiffany & Co | Tiphaine & Fils | 19 | bleu-vert pâle, blanc |
 | -1526 | S | banque | SG | BANQUE | 12 | blanc, rouge, noir |
 | -1540 | S | vêtements | Sandro | Santoro | 11 | noir, blanc |
 | -1543 | N | maroquinerie | Lancaster | Lansquenet | 5 | noir, or |
@@ -38,11 +38,11 @@ Qui est là : [R]. Longueur de façade : écart aux voisins, plafonné [E]. Tein
 | -1632 | N | électronique | Apple Store | Le Verger | 35 | pierre nue, verre, blanc |
 | -1657 | N | enfants | Petit Bateau | Bambin Baleine | 8 | blanc, bleu marine |
 | -1659 | S | malletier | Louis Vuitton | Louis Voyageur | 40 | pierre claire, brun, or |
-| -1668 | N | vêtements | Massimo Dutti | Massimiliano Duvel | 17 | noir, crème |
-| -1691 | N | sport | JD Sports | JB Sprint | 18 | noir, blanc |
+| -1668 | N | vêtements | Massimo Dutti | Maximo Duetti | 17 | noir, crème |
+| -1691 | N | sport | JD Sports | Jadis Sports | 18 | noir, blanc |
 | -1704 | N | horloger | Panerai | Panorama | 9 | brun, crème |
 | -1713 | N | café | Café Georges V | Café Georgette | 8 | rouge, or |
-| -1721 | N | restauration rapide | Quick | Vif | 20 | rouge, blanc |
+| -1721 | N | restauration rapide | Quick | Vif Burger | 20 | rouge, blanc |
 | -1773 | N | joaillier | Bvlgari | Vulcani | 18 | bronze, noir |
 | -1781 | S | vêtements | Hugo Boss | Victor Bosco | 20 | noir, blanc |
 | -1796 | N | opticien | GrandOptical | Grand'Optique | 20 | noir, blanc, vert |
@@ -50,7 +50,7 @@ Qui est là : [R]. Longueur de façade : écart aux voisins, plafonné [E]. Tein
 | -1826 | S | vêtements | Moncler | Haute Cime | 14 | noir, blanc |
 | -1832 | N | restaurant | Flora Danica | Flore du Nord | 10 | blanc, vert sombre |
 | -1842 | N | bijoux | Pandora | Pandorine | 8 | blanc, rose pâle |
-| -1842 | S | couture | Saint Laurent | Saint-Florent | 14 | noir, blanc |
+| -1842 | S | couture | Saint Laurent | Saint-Laurier | 14 | noir, blanc |
 | -1854 | S | joaillier | Dinh Van | Linh Dao | 10 | blanc, noir |
 | -1875 | S | électronique | Samsung | Samsonnet | 25 | blanc, bleu nuit |
 
