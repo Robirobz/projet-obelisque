@@ -7399,3 +7399,11 @@ Paquet `tuileries` v21 ; décision, sources, mesures et limites : `docs/lieux/tu
 - **Raccord du tronc et de la maîtresse branche.** Deux tubes bout à bout laissaient une marche ; le dernier anneau du tronc rentre maintenant dans la branche.
 - **Le compte des statues ne bouge pas** : la place de l'œuvre garde son rang dans la distribution des figures, donc les autres statues sont les mêmes.
 - **Essayé, retiré** : fougères en couronne autour de la souche (432 triangles, l'air de plantes en pot).
+
+## T572 — Champs-Élysées : corrections de la relecture du 27 déc. (builder-visual, branche `t572-champs`)
+
+- Fait, chiffres, piège et limites : `docs/lieux/champs.md`, section T572. Paquet v4, deux tours de construction identiques.
+- Essais : cinq cas de plus dans `client/test/champs.test.mjs` (marches longées, limite basse, caméra hors des palais, taille des houppiers contre le lointain, bouts des haies) ; tous échouent avec le paquet v3. `lieu/regles.mjs` et `lieu/cadre.mjs` posent la caméra comme le jeu contre un palais.
+- `brasCamera` : son écart de côté pouvait poser la caméra dans un mur mince, à un angle (6 poses autour du Petit Palais) ; le point d'arrivée est vérifié, pour le jardin aussi.
+- Vu à la caméra du joueur en rendu logiciel (captures courtes). De la place (-60 ; -3) cap 180 : 81 appels et 124 166 triangles avant, 83 et 125 862 après ; sept autres vues, de -1 à +3 appels et de +296 à +2 010 triangles, passants compris.
+- Suites de rendu non lancées, aucun iPhone.

@@ -1,8 +1,8 @@
 {
- "//": "Écrit par lieu.py champs --notables : ne pas modifier. © les contributeurs d'OpenStreetMap (ODbL)", "emprise": [-600, -176, -103, 119],
+ "//": "Écrit par lieu.py champs --notables : ne pas modifier. © les contributeurs d'OpenStreetMap (ODbL)", "emprise": [-600, -223, -103, 119],
  "liste": [
-  {"osm": "w56185523", "nom": "Grand Palais", "genre": "musée", "x": -585, "y": -248, "dist": 0, "vu": "oui", "facade": 434, "rang": 1, "aussi": ["Galeries nationales du Grand Palais"]},
-  {"osm": "r2778854", "nom": "Petit Palais, Musée des beaux-arts de la Ville de Paris", "genre": "musée", "x": -447, "y": -148, "dist": 0, "vu": "oui", "facade": 410, "rang": 1, "aussi": ["La Chute", "Maquette du \"Triomphe de la République\"", "Une Victime des Borgia"]},
+  {"osm": "w56185523", "nom": "Grand Palais", "genre": "musée", "x": -585, "y": -248, "dist": 0, "vu": "oui", "facade": 435, "rang": 1, "aussi": ["Galeries nationales du Grand Palais"]},
+  {"osm": "r2778854", "nom": "Petit Palais, Musée des beaux-arts de la Ville de Paris", "genre": "musée", "x": -447, "y": -148, "dist": 0, "vu": "oui", "facade": 414, "rang": 1, "aussi": ["La Chute", "Maquette du \"Triomphe de la République\"", "Une Victime des Borgia"]},
   {"osm": "w67028579", "nom": "Pavillon Gabriel", "genre": "connu", "x": -374, "y": 107, "dist": 0, "vu": "oui", "facade": 172, "rang": 1, "aussi": ["Studio Gabriel"]},
   {"osm": "w108191689", "nom": "Pavillon Ledoyen", "genre": "enseigne", "x": -340, "y": -86, "dist": 0, "vu": "oui", "facade": 137, "rang": 1},
   {"osm": "w67028565", "nom": "Théâtre de la Concorde", "genre": "théâtre", "x": -255, "y": 115, "dist": 0, "vu": "oui", "facade": 118, "rang": 1},
@@ -26,18 +26,18 @@
   {"osm": "n13124751946", "nom": "Salon", "genre": "œuvre", "x": -170, "y": -83, "dist": 0, "vu": "oui", "facade": 1, "rang": 2},
   {"osm": "n6864791894", "nom": "Bouquet of Tulips", "genre": "œuvre", "x": -326, "y": -161, "dist": 0, "vu": "oui", "facade": 1, "rang": 2},
   {"osm": "w92316083", "nom": "Albert Ier de Belgique", "genre": "monument", "x": -145, "y": -179, "dist": 1, "vu": "oui", "facade": 14, "rang": 2},
-  {"osm": "w200435077", "nom": "Port des Champs-Élysées", "genre": "connu", "x": -277, "y": -287, "dist": 6, "vu": "oui", "facade": 1066, "rang": 2},
+  {"osm": "w200435077", "nom": "Port des Champs-Élysées", "genre": "connu", "x": -277, "y": -287, "dist": 6, "vu": "oui", "facade": 1105, "rang": 2},
   {"osm": "w67028573", "nom": "Théâtre Marigny", "genre": "théâtre", "x": -641, "y": 85, "dist": 19, "vu": "oui", "facade": 123, "rang": 2},
   {"osm": "w172459085", "nom": "fontaine", "genre": "fontaine", "x": -532, "y": 147, "dist": 20, "vu": "oui", "facade": 40, "rang": 2},
   {"osm": "r1059776", "nom": "Square de Berlin - Willy Brandt", "genre": "jardin", "x": -681, "y": -83, "dist": 27, "vu": "oui", "facade": 341, "rang": 2},
   {"osm": "w67029487", "nom": "Square Jean Perrin", "genre": "jardin", "x": -694, "y": -154, "dist": 57, "vu": "oui", "facade": 292, "rang": 2},
   {"osm": "w67106966", "nom": "Hôtel de Hirsch", "genre": "classé", "x": -452, "y": 204, "dist": 68, "vu": "oui", "facade": 62, "rang": 2},
-  {"osm": "w733722507", "nom": "Jardin de la Nouvelle-France", "genre": "jardin", "x": -642, "y": -323, "dist": 97, "vu": "oui", "facade": 122, "rang": 2},
+  {"osm": "w733722507", "nom": "Jardin de la Nouvelle-France", "genre": "jardin", "x": -642, "y": -323, "dist": 93, "vu": "oui", "facade": 122, "rang": 2},
   {"osm": "w188108997", "nom": "Palais de la découverte", "genre": "musée", "x": -720, "y": -251, "dist": 114, "vu": "oui", "facade": 167, "rang": 2},
   {"osm": "n5311758420", "nom": "Stèle à Jean Perrin", "genre": "monument", "x": -720, "y": -176, "dist": 120, "vu": "oui", "facade": 1, "rang": 2},
   {"osm": "w203344194", "nom": "Port Alexandre III", "genre": "connu", "x": -277, "y": -428, "dist": 144, "vu": "oui", "facade": 451, "rang": 2},
   {"osm": "w107807294", "nom": "Théâtre du Rond-Point", "genre": "théâtre", "x": -783, "y": -101, "dist": 154, "vu": "oui", "facade": 73, "rang": 2},
-  {"osm": "w183620685", "nom": "Pont Alexandre III", "genre": "classé", "x": -405, "y": -427, "dist": 168, "vu": "oui", "facade": 154, "rang": 2},
+  {"osm": "w183620685", "nom": "Pont Alexandre III", "genre": "classé", "x": -405, "y": -427, "dist": 161, "vu": "oui", "facade": 154, "rang": 2},
   {"osm": "n2871805621", "nom": "Grille du Coq", "genre": "curiosité", "x": -533, "y": 110, "dist": 0, "vu": "oui", "facade": 1, "rang": 3},
   {"osm": "n6053950795", "nom": "Marché aux Timbres", "genre": "curiosité", "x": -599, "y": 117, "dist": 0, "vu": "oui", "facade": 1, "rang": 3}
  ]

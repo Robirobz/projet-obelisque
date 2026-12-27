@@ -55,7 +55,7 @@ A zone with a `parent` opens from inside it; `liens` adds gates to other zones (
 - Covering the hub with coplanar walls flickers: hide it (`remplace`), do not cover. Hub tree pictures that stay true must stay drawn (`massifsJardin` `garde`).
 
 **Camera and dissolve**
-- Façades cut or hid the hero: the camera stays 0.85 m off the edge, 3 m from him (`camera-mur.ts`); thin flanks go in `ZoneCat.murs`.
+- Façades cut or hid the hero: the camera stays 0.85 m off the edge, 3 m from him (`camera-mur.ts`); thin flanks go in `ZoneCat.murs`; a palace inside the area: tag `zone-palais` (T572).
 - Pack furniture does not dissolve (baked meshes, trunks on `vcFlat`): use `vcFlat-efface` or the wood material; overhead things need `coiffes` (every solid tagged `zone-table` gets a canopy).
 - The dissolve opened on the void behind a shop front: a backing wall 0.55 m behind every façade, on a `sol`-derived material.
 
@@ -65,13 +65,13 @@ A zone with a `parent` opens from inside it; `liens` adds gates to other zones (
 - "Invisible wall": a reviewer had teleported: walk.
 
 **Trees and trunks**
-- Six-sided prisms filled the screen; tree pictures seen from below made a black ceiling: pack trunks on `bois-arbre`, smooth normals, clipped leaf curtains.
+- Tree pictures seen from below made a black ceiling: pack trunks on `bois-arbre`, smooth normals, clipped leaf curtains.
 - The square's wood shader stretches a model above 3 m towards chestnut crowns: compute heights backwards (`vers_modele`); non-trees stay under 2.9 m; `uEcHaut` fades the bark at the fork.
 - Bark took three tries: hard-edged plates and long unbroken fissures; random tones per vertex smear, stacked courses read as scales.
 
 **Buildings, sculpture, furniture**
 - Bright dots under a dissolved wall (`DEVANT.ras`): start walls 1.6 cm up.
-- Flat dark shop fronts and boxy pavilions: real recesses (0.3 to 0.45 m), frames in relief (9 cm), cut-out bays with glazing on a second panel.
+- Flat dark shop fronts: real recesses (0.3 to 0.45 m), frames in relief (9 cm), cut-out bays with glazing on a second panel.
 - Statues like chess pieces, flowers like cones: 1,000 smooth triangles, a baked core for far off (`statues_carrousel.py`); flowers as cut-out cards.
 
 **Ground, colour, shade**

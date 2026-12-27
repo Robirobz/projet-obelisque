@@ -20,7 +20,7 @@ def decoupe(R, pts, y0, y1, c, tranche):
 def massif(R, x0, x1, solide):
     """Massif : haute fenêtre entre deux colonnes engagées, groupe sculpté au pied, attique à médaillon, renommée au faîte."""
     m, y = (x0 + x1) / 2, 5.3; mur(R, x0, x1, BASE, CHAPITEAU, y, [(m, 2.9, 9.4, 13.4, False)], 0.7, nb=2); cotes(R, x0, x1, -6, y, 0, FAITE)
-    R.bloc(x0 - 0.2, y - 0.3, x1 + 0.2, y + 0.55, 0, BASE - 0.5, SOCLE, 'nsoe'); R.bloc(x0 - 0.35, y - 0.3, x1 + 0.35, y + 0.75, BASE - 0.5, BASE, CLAIRE, 'hbnoe')
+    R.bloc(x0, y, x1, y + 0.55, 0, BASE - 0.5, SOCLE, 'noe'); R.bloc(x0 - 0.35, y - 0.3, x1 + 0.35, y + 0.75, BASE - 0.5, BASE, CLAIRE, 'hbnoe')
     R.bloc(m - 2.1, y, m + 2.1, y + 0.3, 13.6, 14.2, CLAIRE, 'hbnoe'); R.bloc(m - 1.0, y, m + 1.0, y + 0.45, 14.6, 17.0, CLAIRE, 'hbnoe'); R.bloc(m - 2.0, y, m + 2.0, y + 0.4, 8.7, 9.2, CLAIRE, 'hbnoe')      # fenêtre, cartouche
     for x in (x0 + 1.25, x1 - 1.25): colonne(R, x, y + 0.45, BASE, CHAPITEAU, 0.72)
     entablement(R, x0 - 0.1, x1 + 0.1, -6, y + 1.3, CHAPITEAU, CORNICHE - CHAPITEAU, 0.9); R.bloc(x0 + 0.5, -6, x1 - 0.5, y + 0.6, CORNICHE, FAITE, PIERRE, 'snoe'); R.bloc(x0 + 0.2, -6, x1 - 0.2, y + 0.9, FAITE - 0.5, FAITE, CLAIRE, 'hbsnoe')
