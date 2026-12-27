@@ -30,12 +30,10 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T627 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places, one after the other): `docs/lieux/maubeuge.md` | doing | orchestrator | Branch `claude/charming-gauss-d1gxvh`. Flat, cars, no Invader, Lariboisière finished, no train |
 | T651 | `fayette`: fiche, pack; volumes, façades, link | review | builder | T627. v3, step 3 (`fayette.md`): 30 surveyed shops, B942 done; 1.45 MB, 27.7k tri, 25 calls. Left: B943, B948, B949, notables, life, link |
 | T650 | Server beyond 2,000 m (B913): `PORTEE_M` 3,500 (positions, climbs), `ZONES_PROTO` 9; Maubeuge fiches need `proto: 9`. Remains: redeploy the server once the places are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T627 |
-| T652 | `peletier`: first pack, `horsJeu` (`docs/lieux/peletier.md`); left: facades, stand-ins | review | builder | T627 |
+| T652 | `peletier` v3: ground, heights, 26 surveyed shops done (`peletier.md`); left: upper floors and shopless ground floors (after B949), notables, link | review | builder | T627. Step 3: 18 names searched, 2 replaced; B950 done; 1.32 MB, 32.9k tri, 24 calls. Not run: rendering suites, whole vitest |
 | T653 | `maubeuge1` v2, `horsJeu` (`docs/lieux/maubeuge1.md`): heights per building vs BD TOPO (mean gap 0.70 m, was 3.44), bus and bike corridor, placette, bare corner wall given a facade, church tower redone from a photo, seen from s 116-134 (real, computed: 108-134). 34,791 triangles: 509 over the step's 2,000 (orchestrator decides: keep, or `portee` back to 35). Left: facades, shops, notables, life, link; raised placette floor, "BUS" paint | review | builder | T627 |
-| T652 | `peletier` v2: ground, heights done (`peletier.md`); left: façades, notables, link | doing | builder | T627 |
 | T653 | `maubeuge1`: same steps | doing | builder | T627 |
 | T654 | then T655, T656: `maubeuge2` to `maubeuge4` | todo | builder-visual | T653 |
-| T652 | `peletier` v2: ground, heights done (`peletier.md`); left: façades, notables, link | doing | builder | T627 |
 | B943 | `fayette`: 5 m bare wall at the Pillet-Will corner | doing | | T651 |
 | B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | todo | | T627 |
 | B949 | Common glazed office façade, missing shop trades, repeated ground floors | doing | builder-visual | T651 |

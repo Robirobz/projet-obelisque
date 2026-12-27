@@ -7622,3 +7622,7 @@ Histoire et mesures : `docs/lieux/maubeuge4.md`. Constructeur neuf `commun/chape
 ## B962, noms de jeu de Maubeuge, suite (27 déc.)
 
 112 noms courants changés sur les sections Maubeuge et Peletier de `commerces.md`, dont Café Amédée et Griffes en Stock ; 30 noms cherchés sur le web (✓). 107 noms sans marque : à chercher avant de dessiner ces paquets (Parisette, mot ordinaire, est à trancher : repris d’un lieu à l’autre). `fayette` : la fiche garde l’ancien nom de la boutique de déstockage (Le Cintre Malin dans `commerces.md`), à reporter à sa prochaine construction. Registre des sociétés refusé par le réseau de la session, INPI non accessible. Aucun test de rendu.
+
+## T652, étape 3 : rue Le Peletier, façades et commerces (27 déc., paquet `peletier` v3)
+
+Détail : `docs/lieux/peletier.md`. 26 commerces du relevé posés depuis la fiche (`style.boutiques`, 24 décrits, 2 clefs communes), 18 noms cherchés sur le web (20 recherches), 2 remplacés ; `voisines_distinctes`, `fronts_par_immeuble` (B950 réglé, six rangées recoupées). v2 puis v3 : 1 122 848 puis 1 324 676 octets, 26 621 puis 32 883 triangles au pire, 20 puis 24 appels, 15,5 puis 17,7 Mio. Essai `t652-commerces` (7 cas), 6 rouges sur la fiche et le paquet v2. Aucun outil commun touché. Étages et rez-de-chaussée sans commerce : attendent B949. Suites de rendu et vitest entier non lancés.
