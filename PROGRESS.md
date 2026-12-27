@@ -7564,3 +7564,10 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 ## T657 — place Vendôme : relevé et premier brouillon `horsJeu` (27 déc., builder)
 
 `docs/details-vendome.md`, `docs/details-vendome-commerces.md`, `tools/lieux/vendome/` (fiche enfant de `rivoli`, notables), paquet `vendome-v1` (chiffres et restes au raccord : `docs/lieux/vendome.md`). Porte et cadre de T633 gardés (cadre commencé à y 232). `rivoli` non touché, aucune porte ouverte. Vu au jeu : rien (brouillon hors du catalogue). Non lancés : suite vitest entière, essais de rendu.
+
+## T658 : place Vendôme, volumes, lumière, sol (27 déc.)
+
+- Constructeur `vendome` (`tools/lieux/commun/vendome.py`) : l'ordonnance sur les dix fronts de l'octogone du relevé (110 travées de 4,0 m, corniche à 20,5 m, comble brisé, frontons nus), fronts à arcades sur la rue de Castiglione et le départ de la rue de la Paix, pavés, emprise de la colonne et trémies fermées. Fiche : `repere`, `aire` à la main, `ordonnance`. Détail, mesures et limites : `docs/lieux/vendome.md`, `docs/details-vendome.md`.
+- `vendome-v2` : 866 076 octets, 25 686 triangles, 10 maillages, 15,6 Mio de textures (v1 : 809 360, 20 522, 9, 16,0).
+- Contrôle `lieu.mjs vendome` : la barrière de porte existe ; `marche-mur-invisible` passé de 464 cases (premier jet de l'étape) à 3 en ramenant l'aire à 0,3 m des murs et en allongeant les boîtes des pans coupés ; reste 3 cases à l'angle nord-ouest (exception, B933).
+- Non fait, non vérifié : aucun essai de rendu ni vitest entier ; vues regardées en rendu logiciel seulement ; l'essai n'a pas été montré en échec sur le paquet v1.

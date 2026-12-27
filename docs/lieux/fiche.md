@@ -33,6 +33,8 @@ Champs de `style` propres à un brouillon tenu à la main (T382, `tronchet`) : `
 **`catalogue.liens`** (T500) : portes de plus, `[{ "avec": "louvre", "x", "y", "nx", "ny" }]`, direction de `avec` vers ce lieu ; une par paire, déclarée d'un seul côté. Maillages et `remplace` à prévoir des deux côtés : `docs/lieux/moteur.md`, « Gates as a graph ».
 **Cour fermée (T498, `carree`)** : `constructeur` "cour_carree" (`commun/cour_carree.py` : ordres, arcades, pavillons, ombres découpées ; `commun/atlas_carree.py` : sculptures à hauteur, feuille 2048 × 1024). `style` : `repere`, `sol` (taille de la feuille), `clarte`, `bancs` [[x, y]]. Test : `t498.test.mjs`.
 
+**Place ordonnancée (T658, `vendome`)** : `constructeur` "vendome" (`commun/vendome.py`, sous-classe de la croisée). `style.ordonnance` : `centre` [x, y], `colonne` (demi-côté de l'emprise pleine laissée au monument), `rampes` [[x, y, demi-largeur, demi-longueur]] (trémies fermées), `fronts` [[x0, y0, x1, y1, genre, bouts]] dans le repère du lieu, la place à droite du sens ; genre `L`, `C`, `D` (comptes de travées dans `TRAVEES`), bouts `o` ou `r` par extrémité. Les rangées du relevé qui regardent la place ou bordent l'axe sont remplacées. Test : `t658-vendome.test.mjs`.
+
 **`horsJeu`** (à la racine, avec la raison) : le lieu est bâti, contrôlé (`lieu.mjs`, `check --lieu`, `lieu.test.mjs`) et regardé (`--vue` l'ouvre seul, sans son parent), mais `shared/lieux/index.ts` le range dans `HORS_JEU` et non dans `LIEUX` : le jeu et le serveur l'ignorent. L'enlever, puis `lieu.py --catalogue`, l'ouvre.
 
 ## Commandes

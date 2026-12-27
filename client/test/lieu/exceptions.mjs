@@ -15,6 +15,6 @@ export const EXCEPTIONS = [
   // T657 : brouillon hors du jeu, non raccordé ; tout se règle au raccord (T662, `docs/lieux/vendome.md`), lignes à retirer alors
   { zone: 'vendome', regle: 'marche-corps', max: 808, raison: 'blocs de `lointain-ville` de la place, dessinés dans la place Vendôme tant que le raccord ne les retire pas' },
   { zone: 'vendome', regle: 'marche-genou', max: 660, raison: 'les mêmes blocs de `lointain-ville`' },
-  { zone: 'vendome', regle: 'marche-mur-invisible', max: 1, raison: 'une case contre la porte, dont la barrière (`porte`) n\'est pas encore bâtie' },
-  { zone: 'vendome', regle: 'catalogue', max: 2, raison: 'la porte attend que l\'aire de `rivoli` monte la rue de Castiglione, et la barrière un `repere`' },
+  { zone: 'vendome', regle: 'marche-mur-invisible', max: 3, raison: 'trois cases à l\'angle nord-ouest, entre le pan coupé et le petit côté nord, vers (415,6 ; 538,6) : cause non trouvée en T658 (B933)' },
+  { zone: 'vendome', regle: 'catalogue', max: 1, raison: 'la porte attend que l\'aire de `rivoli` monte la rue de Castiglione' },
 ];

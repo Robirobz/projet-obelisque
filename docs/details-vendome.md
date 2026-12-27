@@ -6,7 +6,7 @@ Repère du jeu (mètres). Sources : OpenStreetMap (© les contributeurs), IGN BD
 - Octogone : un rectangle à quatre pans coupés, grand axe au cap 82° (du sud au nord). Entre façades : **122 m** en large, **139 m** en long (M). S : 124 × 213 m (Structurae) contredit le plan pour la longueur ; le relevé fait foi.
 - Pans coupés : environ **22 m** chacun, à 45° ; ils mangent 15 m de chaque côté et de chaque bout (M).
 - Colonne : (452 ; 465), au centre.
-- Sud : rue de Castiglione (largeur de façade à façade environ 17 m, M sur le plan), de la rue de Rivoli (y 185) à la place (y 405), coupée par la rue du Mont-Thabor (y 261) et la rue Saint-Honoré (y 345). Nord : rue de la Paix (quatre voies au relevé), départ à y 540.
+- Sud : rue de Castiglione (de façade à façade **22,5 m**, M au relevé en T658 : 22,2 à 22,9 ; les 17 m notés en T657 étaient faux ; l'arcade est sous les immeubles), de la rue de Rivoli (y 185) à la place (y 405), coupée par la rue du Mont-Thabor (y 261) et la rue Saint-Honoré (y 345). Nord : rue de la Paix (quatre voies au relevé, **22,7 m** de façade à façade, M), départ à y 540.
 - Passages et portes cochères : 29 au relevé de la Ville.
 
 ## Façades (ordonnance de Jules Hardouin-Mansart, 1699)
@@ -15,7 +15,9 @@ Repère du jeu (mètres). Sources : OpenStreetMap (© les contributeurs), IGN BD
 - Corniche à l'égout : **20,5 à 23,5 m** (M, BD TOPO, place elle-même) ; hôtel de l'ouest jusqu'à 24,5 m, un corps à 14 m.
 - Comble d'ardoise raide, **lucarnes** et œils-de-bœuf, souches de cheminée (S, photos).
 - **Frontons** sculptés sur les pans coupés et au milieu des grands côtés (photos).
-- Nombre de travées par front et hauteur de chaque niveau : **non relevés** (à compter en T658, B929). Le brouillon dessine des étages de 3,1 m, trop nombreux.
+- **Travées (T658).** Pas de **4,0 m** (M : longueur du front au relevé divisée par le compte). Grand côté, 108 m : **27** = 11 + 5 + 11 ; les 11 d'une aile comptées sur photo (fenêtres et lucarnes, Panoramax 11/2024), l'avant-corps de 5 lu au relevé (saillie de 0,8 m sur 20 m, puis 0,5 m de plus sur les 12 m du milieu, sous le fronton). Pan coupé, 21,6 m : **5** = 1 + 3 sous fronton + 1 (photo). Demi petit côté, 35,5 m : **9** (E : longueur divisée par le pas, non comptées sur photo). En tout 110.
+- **Niveaux (T658, E sauf la corniche).** Arcade : clef à 6,3 m, bandeau à 7,2 m. Premier étage : croisées de 8,1 à 11,9 m. Second : de 13,4 à 16,0 m. Pilastres de 7,5 à 17,2 m, entablement jusqu'à la corniche, dont le dessus est à **20,5 m** (M, égout le plus fréquent de la BD TOPO sur la place). Brisis d'ardoise de 4,3 m, reculé de 1,6 m ; lucarnes cintrées et œils-de-bœuf alternés (photo). Les hauteurs intermédiaires sont des proportions lues sur deux photos obliques : à recaler sur une vue de face en T659.
+- Pans coupés au relevé, dans le repère du lieu (origine à la porte, cap 82,13°) : droites à 45° à 0,5° près ; les grands côtés tournent de 0,24° par rapport à l'axe.
 
 ## Colonne
 - Hauteur **44,3 m** (M, OSM ; S : 43 à 44 m). Socle au plan : environ **7 × 7 m** (M). Diamètre du fût : **3,6 m** (E). Piédestal : 10 m de haut environ (E).
