@@ -4,14 +4,14 @@
 import { liens } from './chaine.mjs';
 import * as THREE from 'three';
 import { SOLIDS, WORLD } from '@shared/world';
-import { dansAire, desinscrire, inscrire, ZONES } from '@shared/zones';
+import { AIRES, dansAire, desinscrire, inscrire, ZONES } from '@shared/zones';
 import { charger } from './index.mjs';
 import { preparer } from './regles.mjs';
 import { baseDe, HORS_JEU, place } from './monde.mjs';
 import { contoursLointains } from '../../src/decor/sol';
 import { etatDevant, partDevant, regarderDevant } from '../../src/decor/devant';
 import { viserSujet } from '../../src/decor/efface';
-import { brasCamera, dansBoite, glisseMur, TAGS_PALAIS } from '../../src/zones/camera-mur';
+import { dansBoite, glisseMur, suivi, TAGS_MUR, TAGS_PALAIS, tenirCamera } from '../../src/zones/camera-mur';
 import { solPlat } from '../../src/zones/paquet';
 import { foot } from '../../src/tuning';
 
@@ -105,25 +105,27 @@ function scene(z, voisin) {
 }
 /** Le segment entre-t-il dans l'aire de plus de 0,3 m ? */
 const entre = (ax, ay, bx, by) => { const n = Math.ceil(Math.hypot(bx - ax, by - ay) / 0.5); for (let k = 1; k <= n; k++) if (dansAire(ax + (bx - ax) * k / n, ay + (by - ay) * k / n, 0.3)) return true; return false; };
-const camera = new THREE.PerspectiveCamera(62, L / H, 0.5, 900), VIDE = { cat: { x: 0, y: 0, nx: 0, ny: 0 }, aire: [] };
+export const camera = new THREE.PerspectiveCamera(62, L / H, 0.5, 900), VIDE = { cat: { x: 0, y: 0, nx: 0, ny: 0 }, aire: [] };
 /** Inscrit les aires de `z` et du voisin, et rend ce qu'il faut pour y poser la caméra. */
 export function ouvrir(z, voisin = null) {
   for (const l of lieux.values()) if (l.sim) desinscrire(l.nom);
   const l = lieux.get(z), v = voisin && lieux.get(voisin); if (l.sim) inscrire(l.sim); if (v?.sim) inscrire(v.sim);
   return { l, solides: [...SOLIDS, ...(l.sim?.solides ?? [])], z: l.cat ? { cat: l.cat, aire: v?.sim ? [...l.sim.aire, ...v.sim.aire] : l.sim.aire } : VIDE, arbres: scene(z, voisin) };
 }
-function viser(o, x, y, h, dt) {
-  const cx = Math.cos(h), cy = Math.sin(h), out = [0, 0], jardin = o.l.cat?.pietons; let d = foot.camDist, haut = foot.camHeight;
-  if (jardin) { d = brasCamera(o.solides, (a, b, m) => !dansAire(a, b, m), x, y, cx, cy, d, haut, out); haut += (Math.min(haut, 2.05) - haut) * (1 - d / foot.camDist) + 0.35 * Math.max(0, Math.min(1, 1.6 - d)); }
-  else if (o.l.cat) { d = brasCamera(o.solides, () => false, x, y, cx, cy, d, haut, out, TAGS_PALAIS); if (d === foot.camDist && !out[0] && !out[1]) glisseMur(o.z, x - cx * d, y - cy * d, cx, cy, out); }
-  // le jeu amène l'écart au mur en douceur (`ecarterDuMur`)
-  const k = Math.min(1, dt * 8), va = 2 + (jardin ? 3 * Math.max(0, Math.min(1, 1.6 - d)) : 0), mx = ecart[0] += (out[0] - ecart[0]) * k, my = ecart[1] += (out[1] - ecart[1]) * k;
-  camera.position.set(x - cx * d + mx, haut, -(y - cy * d + my)); camera.lookAt(x + cx * va + mx, 1.5, -(y + cy * va + my)); camera.updateMatrixWorld();
+export function viser(o, x, y, h, dt) {
+  // comme `ecarterDuMur` (jeu/camera-mur.ts)
+  const cx = Math.cos(h), cy = Math.sin(h), out = [0, 0], jardin = !!o.l.cat?.pietons, c = camera.position.set(x - cx * foot.camDist, foot.camHeight, -(y - cy * foot.camDist)), k = Math.min(1, dt * 8);
+  vise.set(x + cx * 2, 1.5, -(y + cy * 2));
+  if (o.l.cat && !jardin) glisseMur(o.z, c.x, -c.z, cx, cy, out);
+  const mx = ecart[0] += (out[0] - ecart[0]) * k, my = ecart[1] += (out[1] - ecart[1]) * k;
+  c.x += mx; c.z -= my; vise.x += mx; vise.z -= my;
+  tenirCamera(tenue, o.l.cat ? o.solides : [], jardin ? TAGS_MUR : TAGS_PALAIS, [PLACE, ...AIRES], jardin, c, vise, x, y, cx, cy, dt);
+  camera.lookAt(vise); camera.updateMatrixWorld();
   viserSujet(x, 0, -y, 0.3, 0.3);
 }
-const ecart = [0, 0];
+const ecart = [0, 0], tenue = suivi(), vise = new THREE.Vector3(), PLACE = { x: 0, y: 0, hw: WORLD.halfW, hh: WORLD.halfH };
 /** La caméra du jeu à pied, une fois posée, et l'ouverture finie. */
-export function poser(o, x, y, h) { viser(o, x, y, h, 1); for (let k = 0; k < 3; k++) regarderDevant(camera, 1, L, H); }
+export function poser(o, x, y, h) { tenue.x = 1e9; viser(o, x, y, h, 1); for (let k = 0; k < 3; k++) regarderDevant(camera, 1, L, H); }
 const NX = 16, NY = 8, vus = new Float64Array(NX * NY * 2 * 4);
 /** T426 : l'image suivante du jeu, `dt` s plus tard, et la part de l'image qui y change d'état (0 à 1) : ce que montraient `NX` × `NY` rayons de l'image d'avant
  *  (la première face, effacée ou non, et la première face dessinée), même point du décor, part effacée d'une image à l'autre. */
@@ -187,3 +189,5 @@ export function voisinDe(z, x, y) {
   for (const q of lieux.values()) { if (!q.cat || HORS_JEU.includes(q.cat)) continue; const porte = q.cat.parent === z ? q.cat : l.cat.parent === q.nom ? l.cat : liens(ZONES).find(k => k.a && [[k.a.nom, k.b.nom], [k.b.nom, k.a.nom]].some(([a, b]) => a === z && b === q.nom)) ?? null; if (!porte) continue; const e = Math.hypot(x - porte.x, y - porte.y); if (e < d) { d = e; v = q.nom; } }
   return v;
 }
+/** T573 : distance (m), depuis (x, y, z), de la première face dessinée vue de face vers (a, b, c), si elle est avant ; sinon null. */
+export function faceEntre(o, x, y, z, a, b, c) { const L = Math.hypot(a - x, b - y, c - z); return rayon(o.arbres, x, y, z, (a - x) / L, (b - y) / L, (c - z) / L, L, () => true) ? touche.t : null; }

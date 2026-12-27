@@ -6,7 +6,7 @@ import { fermerZone, ouvrirZone, stepClosures } from '@shared/world';
 import { DEFAULT_CAR, IDLE_INPUT, makeCar, stepCar } from '@shared/car';
 import { OSM_REF } from '@shared/map-data';
 import { buildLointain, CHAMPS_ZONE, MASSIFS_CHAMPS } from '../src/lointain';
-import { brasCamera, dansUnMur, TAGS_PALAIS } from '../src/zones/camera-mur';
+import { dansUnMur, suivi, TAGS_PALAIS, tenirCamera } from '../src/zones/camera-mur';
 import { foot } from '../src/tuning';
 import { SH } from '../src/soleil';
 import { PONT_OR, PONT_PRES, surPont } from '../src/decor/pont-or';
@@ -124,10 +124,10 @@ describe('T572 : porche ouvert, pont en vue, bosquets ronds', () => {
     const F = pans(/^champs-(feuillage|mobilier|pierre)/, (x, y) => x > -544 && x < -467 && y < -175.8 && y > -178); expect(F.length).toBeGreaterThan(20); expect(Math.max(...F.map(f => f[5]))).toBeLessThan(1.2);
   });
   it('la caméra à pied n\'entre jamais dans un palais ; avec les murs d\'avant (ordinaires), si', () => {
-    const palais = k.monde.statics.filter(s => TAGS_PALAIS.has(s.tag)), murs = palais.map(s => ({ ...s, tag: 'zone-terrasse' })), out = [0, 0]; let poses = 0, dedans = 0, avant = 0;
+    const palais = k.monde.statics.filter(s => TAGS_PALAIS.has(s.tag)), murs = palais.map(s => ({ ...s, tag: 'zone-terrasse' })); let poses = 0, dedans = 0, avant = 0;
     for (const [x0, y0, x1, y1] of [[-565, -176, -538, -150], [-500, -176, -480, -130], [-490, -100, -400, -84]]) for (let x = x0; x <= x1; x += 1.5) for (let y = y0; y <= y1; y += 1.5) { if (!atteint(x, y)) continue;
-      for (let h = 0; h < 12; h++) { const cx = Math.cos(h * Math.PI / 6), cy = Math.sin(h * Math.PI / 6), d = brasCamera(palais, () => false, x, y, cx, cy, foot.camDist, foot.camHeight, out, TAGS_PALAIS); poses++;
-        if (dansUnMur(murs, x - cx * d + out[0], y - cy * d + out[1])) dedans++; if (dansUnMur(murs, x - cx * foot.camDist, y - cy * foot.camDist)) avant++; } }
+      for (let h = 0; h < 12; h++) { const cx = Math.cos(h * Math.PI / 6), cy = Math.sin(h * Math.PI / 6), c = { x: x - cx * foot.camDist, y: foot.camHeight, z: -(y - cy * foot.camDist) }; poses++;
+        if (dansUnMur(murs, c.x, -c.z)) avant++; tenirCamera(suivi(), palais, TAGS_PALAIS, k.monde.sim.aire, false, c, { x: x + cx * 2, y: 1.5, z: -(y + cy * 2) }, x, y, cx, cy, 1); if (dansUnMur(murs, c.x, -c.z)) dedans++; } }
     expect(poses).toBeGreaterThan(5000); expect(dedans).toBe(0); expect(avant).toBeGreaterThan(100);
   });
   it('bosquets : les houppiers ronds du paquet ont la taille de ceux que le lointain montrait, et dépassent le bloc de feuilles', () => {

@@ -7484,3 +7484,15 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 - Corrigé en route : le sol du parvis s'arrêtait au ras du muret, la caméra dos au bord voyait le vide (`t423`) ; il déborde de 7 m.
 - Vu à la caméra du joueur en rendu logiciel (captures courtes). De la place (-60 ; -3) cap 180 : 81 appels et 124 166 triangles avant, 83 et 125 862 après ; sept autres vues, de -1 à +3 appels et de +296 à +2 010 triangles, passants compris.
 - Suites de rendu non lancées, aucun iPhone.
+
+## T574, deux noms à un son du vrai (27 déc.)
+
+« Saint-Corentin » (tricots marins) et « Pop Kermesse » (figurines) ; plus d'exemption dans l'essai des sons, et les deux anciens noms y servent de témoins. Cherchés sur le web et au registre des sociétés : « Pop Kermesse » n'y est pas ; « Saint-Corentin » est un lieu courant (1 694 réponses, aucune maison de vêtements parmi les 25 premières). INPI à voir à la main. Seuls `tronchet` v17 et `haussmann` v16 changent : deux tours de construction, les cinq voisins ressortent identiques à l'octet.
+## T573 — Dos à un palais, le joueur sortait de l'image (builder-gameplay, branche `t573-camera`)
+
+- Règle, chiffres et limites : `docs/lieux/moteur.md`, « Against a full wall inside a place ». `brasCamera` (T572 et jardin) est remplacée par `tenirCamera`, une seule règle pour les palais et pour les murs du jardin, qui avaient le même défaut.
+- Essayé sur l'ancien code avec le même essai : 5 898 poses hors du cadre sur 40 920 aux Champs-Élysées, 4 823 sur 30 624 au jardin ; saut de 4,45 m en une image. Rues Tronchet et boulevard Haussmann : aucune pose hors du cadre, caméra à 3 m au moins ; règle inchangée, un essai la garde.
+- Pièges : aller droit au point le plus proche sautait de 5 m quand un coin passait à 30 cm du joueur (d'où `revoir`) ; dans un recoin, les murs se renvoyaient la caméra (écart borné à 0,9 m) ; `glisseMur` la poussait dans un palais au bord de l'aire (il passe maintenant avant).
+- `lieu/cadre.mjs` et `lieu/regles.mjs` appellent la vraie fonction du jeu au lieu d'en recopier le calcul. Plafond `cache` du jardin dans `t425` : 0,5 à 0,6 pour mille (une pose, auvent du kiosque de l'entrée).
+- Essayé avec la branche de la PR #265 fusionnée à part : sans conflit, ses essais `t506*` passent avec cette caméra.
+- Vu à la caméra du joueur en rendu logiciel, neuf poses avant et après. Suites de rendu non lancées, aucun iPhone.

@@ -55,7 +55,7 @@ A zone with a `parent` opens from inside it; `liens` adds gates to other zones (
 - Covering the hub with coplanar walls flickers: hide it (`remplace`), do not cover. Hub tree pictures that stay true must stay drawn (`massifsJardin` `garde`).
 
 **Camera and dissolve**
-- Façades cut or hid the hero: the camera stays 0.85 m off the edge, 3 m from him (`camera-mur.ts`); thin flanks go in `ZoneCat.murs`; a palace inside the area: tag `zone-palais` (T572).
+- Façades cut or hid the hero: camera 0.85 m off the edge, 3 m from him (`camera-mur.ts`); thin flanks: `ZoneCat.murs`; palace inside the area: tag `zone-palais`, it slides, rises (T573).
 - Pack furniture does not dissolve (baked meshes, trunks on `vcFlat`): use `vcFlat-efface` or the wood material; overhead things need `coiffes` (every solid tagged `zone-table` gets a canopy).
 - The dissolve opened on the void behind a shop front: a backing wall 0.55 m behind every façade, on a `sol`-derived material.
 
