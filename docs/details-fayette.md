@@ -5,6 +5,7 @@ Futurs `fayette` et `peletier`, de la porte d'`opera` (411, 1127) à la place Ko
 ## Géométrie et rue
 - [S] Axe : (411,1127), (495,1212), (597,1324), (650,1382), (741,1481), virage (758,1501) à s 510, (749,1555), (740,1595), (736,1648) à s 659. Plat : sol à 34,7 m (La Fayette), 33,4 à 33,6 (Le Peletier).
 - **La Fayette** [S] : environ 20 m entre façades (12 à G, 7,5 à D de l'axe), chaussée 12 m, trottoirs 3,5 à 4 m. Sens unique vers le nord-est ; [S, P] piste cyclable à contresens à G, bordurette ; couloir bus à pointillés jaunes au début [P].
+- [S, bordures de la Ville, T651] Entre bordures : 13,75 m de s 55 à 194 (trottoir G 2,5 m, D 3,75 m), 12,25 m de s 206 à 326 (G 4 m) ; refuges aux passages de s 199-206, 257-268, 326-336. Les « 12 m » ci-dessus ne valent donc qu'après la rue Taitbout.
 - **Le Peletier** [S] : 14,7 m entre façades, chaussée 10 m, trottoirs 2,3 m, de s 570 à 610. Sens unique **vers le sud**, vélos à contresens, 30 km/h.
 
 ## Carrefours [S]

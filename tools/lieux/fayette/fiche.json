@@ -3,7 +3,7 @@
   "horsJeu": "T651 : pas encore raccordé à `opera` (étape à part)",
   "rang": 16,
   "paquet": {
-    "version": 1,
+    "version": 2,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -76,7 +76,61 @@
       "main": [
         "ecran",
         "voile"
-      ]
+      ],
+      "etages": [
+        [
+          15.6,
+          62.9,
+          7
+        ],
+        [
+          22.5,
+          139.2,
+          7
+        ],
+        [
+          -18.9,
+          140.1,
+          6
+        ],
+        [
+          31.8,
+          200.9,
+          7
+        ],
+        [
+          15.3,
+          320.1,
+          8
+        ],
+        [
+          18.4,
+          336.9,
+          8
+        ]
+      ],
+      "grain_route": [
+        0.08,
+        0.07
+      ],
+      "profil": {
+        "de": 50,
+        "a": 338,
+        "piste": [
+          1.8,
+          0.36
+        ],
+        "file": 2.75,
+        "bus": [
+          3.2,
+          72,
+          88
+        ],
+        "zigzag": [
+          298,
+          308
+        ]
+      }
     }
   },
   "catalogue": {

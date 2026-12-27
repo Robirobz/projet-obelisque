@@ -21,6 +21,7 @@ import raccord as RA
 import voisin as VS
 import sol_lieu as SL
 import sol_rue as SR
+import profil_rue as PR
 import voirie as V
 import atlas_magasins as AM
 import fermetures as FR
@@ -86,7 +87,7 @@ class Brouillon:
             p.fronts_net, p.fronts_par_immeuble = st.get('fronts_net'), st.get('fronts_par_immeuble', False)      # T455
             if 'bordures_depuis' in st: p.chaussee = p.chaussee_aux_bordures(*st['bordures_depuis'])
         self.tenir_chaussee()
-        self.r = np.random.RandomState(363); self.solides, self.mobilier, self.pris, self.ombres, self.velos = [], [], [], [], []
+        self.profil = None; self.r = np.random.RandomState(363); self.solides, self.mobilier, self.pris, self.ombres, self.velos = [], [], [], [], []
         self.O = SL.Occulteurs(); self.allege = 0.72 ** st.get('allege', 0)
         rebond = 0.4
         self.rangs = p.rangees(); self.rangs = [r for r in self.rangs if max(r[1], r[3]) < st.get('rangees_jusqu', 1e9)]; route = p.elargir(p.chaussee, 22.0)     # une avenue est bâtie si des façades bordent sa chaussée sur un cinquième de ses deux rives
@@ -466,6 +467,7 @@ class Brouillon:
                 tx, ty = (b[0] - a[0]) / l, (b[1] - a[1]) / l; s = (Fe.x - a[0]) * tx + (Fe.y - a[1]) * ty; t = -(Fe.x - a[0]) * ty + (Fe.y - a[1]) * tx
                 SR.roues(Fe, ch & (s >= 0) & (s < l) & (np.abs(t) < p.largeur(r) / 2), t, [(i - (n - 1) / 2) * p.largeur(r) / n for i in range(n)])
         SR.caniveaux(Fe, self.aretes)
+        if self.profil: self.profil.user(Fe, ch)
         if self.st.get('couvert'): self.user_sol(Fe, ch)
         for m in self.murs_sol: SR.pied(Fe, *m)
         herbe = L(p.herbe); raies = 1 + 0.05 * np.sign(np.sin((Fe.x * self.s['ny'] + Fe.y * self.s['nx']) * math.pi / 1.6)); q = gris(herbe, 1.0)
@@ -881,6 +883,8 @@ class Brouillon:
         self.BE = BE.Est(ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4), self.O, self.st['commerces_est'], self.EM) if 'commerces_est' in self.st else None; self.commerces = [b for b in (self.BO, self.BE) if b]      # T569
         self.EA = Bassins(self.T if self.jeu == 'parc' else self.F, self.solide)
         self.faire_aire(); self.voirie()
+        if 'profil' in self.st:                                                    # T651 : files, piste et couloir à la place des tirets de l'axe
+            self.profil = PR.Profil(self.p, self.st['profil'], self.passages); self.traits = [t for t in self.traits if t[3] or not self.profil.dans(*t[0])]
         if self.st.get('repli') == 'madeleine':
             import zones_royale_eglise as G                                        # T383 : l'église porte aussi son ombre sur le bout de la rue
             G.occulteurs(self.O)
@@ -891,8 +895,9 @@ class Brouillon:
         if self.aretes: self.meubler_rue()
         if self.jeu == 'parc': self.meubler_parc()
         self.traits += [((x, y0), (x, y1), 2.0, True) for x, y0, y1 in self.st.get('passages_axe', [])]   # T383 : le long de la rue, vers un refuge
+        if self.profil: self.traits += self.profil.traits
         self.peindre_sol(); sol = self.mailler_sol()
-        mailles, textures, mats = SL.rendre_sol(nom, self.Fe, sol, self.aretes, self.traits, [m for m in self.plaques()])
+        mailles, textures, mats = SL.rendre_sol(nom, self.Fe, sol, self.aretes, self.traits, [m for m in self.plaques()], self.profil.bordurettes if self.profil else ())
         mats[0]['sel'] = self.st.get('sel', 1)                                     # à changer quand le base64 du paquet écrit par hasard un nom refusé (zones.md)
         if eaux := (self.EA.plans if self.genre == 'jardin' else []):
             n0 = len(self.G.idx)
@@ -968,7 +973,7 @@ class Brouillon:
             k = 1 if (u[0] * axe[0] + u[1] * axe[1]) * (1 if self.st.get('sens_unique') else T) > 0 else -1; h = math.atan2(u[1] * k, u[0] * k)
             for q in np.arange(5.0, l - 5, 7.4):
                 x, y = x0 + u[0] * q + nx * 1.05, y0 + u[1] * q + ny * 1.05; P = p.profondeur(x, y)
-                if (P > 30 or self.rl) and all(dans(x + u[0] * e, y + u[1] * e) and p.lire(p.chaussee, x + nx * 0.3 + u[0] * e, y + ny * 0.3 + u[1] * e) for e in (-2.2, 0, 2.2, 5.0 * k)) and all(math.dist((x, y), g) > 9 for g in self.passages): L.append((P, x, y, h))
+                if (P > 30 or self.rl) and all(dans(x + u[0] * e, y + u[1] * e) and p.lire(p.chaussee, x + nx * 0.3 + u[0] * e, y + ny * 0.3 + u[1] * e) for e in (-2.2, 0, 2.2, 5.0 * k)) and all(math.dist((x, y), g) > 9 for g in self.passages) and not (self.profil and self.profil.reserve(x, y)): L.append((P, x, y, h))
         L.sort(); n = min(self.st.get('garees_max', 44), len(L)); L = [L[int((i + 0.5) * len(L) / n)] for i in range(n)]
         return [[round(x, 2), round(y, 2), round(h, 4), int(i * 7 % 2), GARE[(i * 5) % len(GARE)]] for i, (_, x, y, h) in enumerate(L)]
 

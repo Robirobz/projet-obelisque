@@ -7583,6 +7583,9 @@ Détail et mesures : `docs/lieux/fayette.md`. Deux options neuves du brouillon (
 - Compatibilité : ancienne page et serveur neuf, mêmes messages ; page neuve et ancien serveur, les lieux `proto: 9` restent fermés.
 - `t650.test.mjs` : 6 essais, tous rouges avec l'ancien code. `t494.test.mjs` accepte le niveau 8 ou plus.
 - Limite (B925) : le serveur n'admet que les lieux du catalogue avec lequel il a été construit. Rien n'est redéployé.
+## T651, étape 2 : rue La Fayette, volumes, lumière, sol (27 déc., paquet `fayette` v2)
+
+Détail et mesures : `docs/lieux/fayette.md`. Neuf : `tools/lieux/commun/profil_rue.py` (champ `style.profil` : piste, bordurette, files, couloir, zigzag, usure de l'enrobé), branché sur le brouillon ; `rendre_sol` accepte des rubans jaunes et des bordurettes (`Bordures.bord(h, top)`), sans effet sur les autres lieux (`lieux.test.mjs` vert : aucun autre paquet ne bouge). Hauteurs recalées sur la BD TOPO par `etages`. Paquet : 1 179 692 octets (-9 620), 18 200 triangles (+532), 21 appels, 16,7 Mio. Vérifié : `npm run check -- --lieu fayette` (4 étapes), `t651-profil`, `lieux`, `lieu`, `zones`, `notables` (85 essais). Non lancés : vitest entier, suites de rendu. À numéroter au backlog : B942 (fronts par immeuble côté G), B943 (mur nu à l'angle Pillet-Will).
 
 ## T652 : rue Le Peletier, fiche et premier paquet (27 déc., branche `claude/charming-gauss-d1gxvh`)
 
