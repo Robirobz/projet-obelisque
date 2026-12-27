@@ -30,8 +30,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
 | B886 | Rivoli railings: bars dashed from 6 m (alpha) | todo | | T580 |
 | B909 | (T593) `carrousel`: rebuild its far view of `louvre` after T594, then `tuileries` | todo | | T580 |
-| B911 | (T594) Body lying on a pyramid drawn flat | todo | | T580 |
-| B912 | (T594) Basin rims: three faces closed to wheels | todo | | Owner's choice |
+| B930 | Thin basin rim crossed at its corner (`louvre`) | todo | | T580 |
+| B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
 | B883 | Closed gate of `quai`: wall and road paler than open; `carrousel`, `carree` still cut from `louvre` v4 | todo | | T580 |
 | B878 | Quays: flat left-bank wall, repeated façades, small barges | todo | | T580 |
 | B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |

@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 27 Dec: T670, review fixes of the Louvre pyramids (T594; commits say T657): no car thrown through a basin, steady climb, loop-the-loop drawn right again, roll on a face, camera, B911. Not run: rendering tests, frame time, two phones, iPhone. Left: B930, B912, a near edge hides the car's bottom downhill.
 - T633 (27 Dec): new places start with OpenCities / IGN eaves heights and a pre-filled shop list (`docs/lieux/opencities.md`).
 - 27 Dec: T594, the four Louvre pyramids can be walked, driven and used as ramps (`shared/pentes.ts`, `jeu.md`); no protocol change. Not run: rendering tests, frame time, two phones, iPhone. Left: B911, B912.
 - 27 Dec: T593, both east corners of the Cour Napoléon closed (`louvre` v6): the upper floors stopped 5 m short of the corner. Zone at 59,967 of 60,000 triangles. Not seen on iPhone; far view left in B909.
@@ -468,6 +469,7 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 - T26 « camion » view stays ≈ +8 % frame time after the fixes: accepted. The truck itself costs ~0; the extra is 4–5 far-detail people gathered in that one view (same crowd size; the island view got 6 % cheaper). The perf guard still thins the crowd if needed.
 
 ## Tâches terminées
+| T670 | **Louvre pyramids: fixes** (+ B911) | done | builder-gameplay | PROGRESS T670 |
 | T633 | **OpenCities data in the draft tool** (owner, 27 Dec) | done | builder | `docs/lieux/opencities.md`; B929 open |
 | T581 | (owner, 27 Dec, his photo) `havre`: glass bubble, pit, granite slabs of the cour de Rome | done | builder-visual | `havre.md`, T581; frame time not measured |
 | T594 | **Louvre pyramids: walk, drive, ramp** (owner, 27 Dec) | done | builder-gameplay | PROGRESS T594 |
