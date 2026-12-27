@@ -32,7 +32,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B883 | Closed gate of `quai`: wall and road paler than open; `carrousel`, `carree` still cut from `louvre` v4 | todo | | T580 |
 | B878 | Quays: flat left-bank wall, repeated façades, small barges | todo | | T580 |
 | B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |
-| T593 | **Louvre courtyard: gap at the corner of the wings** (owner's capture, 27 Dec) | doing | builder-visual | |
+| T593 | **Louvre courtyard: gap at the corner of the wings** (owner's capture, 27 Dec) | review | builder-visual | East corners closed, `louvre` v6; left: B909 |
 | T594 | **Louvre pyramids: walk, drive, ramp** (owner, 27 Dec) | doing | builder-gameplay | |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
