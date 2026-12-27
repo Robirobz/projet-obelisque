@@ -37,6 +37,11 @@ function preparer(): Fond {
     bord: contour.flat(), police: getComputedStyle(document.body).fontFamily,
   };
 }
+// un nom écarté reste dans l'écran, hors des boutons (celui de la carte, la croix, TOUT PARIS) et de la légende
+function vu([x0, y0, x1, y1]: number[]): boolean {
+  const [a, b, c, d] = [x0 + ox, y0 + oy, x1 + ox, y1 + oy];
+  return a >= 4 && b >= 4 && c <= w - 4 && d <= h - 4 && [[56, 0, 104, 52], [w - 54, 0, w, 50], [w - 142, h - 52, w, h], [0, h - 40, 340, h]].every(([g0, h0, g1, h1]) => c < g0 || a > g1 || d < h0 || b > h1);
+}
 const plume = (n: Nom) => `${n.gris ? 600 : 700} ${corps(n)}px ${fond!.police}`;
 function mesurer(): void {
   // les encoches : le remplissage de #pions les porte (index.html)
@@ -119,9 +124,11 @@ function dessiner(): void {
   // noms et repères, en pixels
   g.setTransform(dpr, 0, 0, dpr, ox * dpr, oy * dpr); g.textBaseline = 'middle';
   serre = serrer(k, pres.k, tout.k, serre); vus = gens;
-  poses = placer(noms, vue, n => largeurs.get(n)!, cotes, (e, n) => surLieu(L, e, n), gens, serre);
-  g.beginPath(); for (const p of poses) if (p.r || (serre && !p.nom.gris)) {
-    const x = p.nom.p[0] * k, y = -p.nom.p[1] * k, [X, Y] = p.r ?? [p.x > x ? p.x - 3 : p.x + p.w + 3, p.y];
+  poses = placer(noms, vue, n => largeurs.get(n)!, cotes, (e, n) => surLieu(L, e, n), gens, serre, vu);
+  g.beginPath(); for (const p of poses) if (p.r || p.c === 5 || (serre && !p.nom.gris)) {
+    const x = p.nom.p[0] * k, y = -p.nom.p[1] * k;
+    // vers un nom, le trait arrive sur son flanc, ou au-dessus et au-dessous quand le point est en face
+    const [X, Y] = p.r ?? (x > p.x && x < p.x + p.w ? [x, p.y + (y > p.y ? 9 : -9)] : [p.x > x ? p.x - 3 : p.x + p.w + 3, p.y]);
     g.moveTo(x, y); g.arc(x, y, 1.2, 0, 7); g.lineTo(X, Y);
   }
   g.lineWidth = 3.6; g.strokeStyle = PAPIER; g.stroke(); g.lineWidth = 1.4; g.strokeStyle = ENCRE; g.stroke();

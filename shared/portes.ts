@@ -13,11 +13,15 @@ export const V_BARRIERE = 1.5;
 const LARGE = 15, JEU = 0.4;
 
 const BOITES = ZONES.map(z => z.aire.map(boiteAire));
-/** Le bord de l'aire du lieu `k` (-1 : la place) devant la porte `p`, en allant vers (nx, ny). */
+/** Le bord de l'aire du lieu `k` (-1 : la place) devant la porte `p`, en allant vers (nx, ny) : le plus proche sur la largeur d'une
+ *  voiture (1 m de chaque côté de l'axe). Une porte en biais (`amsterdam`) finit d'un côté 3,45 m avant l'autre : mesuré sur l'axe seul,
+ *  le coin de la voiture tapait ce bord avant que le frein l'ait arrêtée. */
 function bord(k: number, p: Porte, nx: number, ny: number): number {
-  const dans = (s: number) => { const x = p.x + nx * s, y = p.y + ny * s; return k < 0 ? Math.abs(x) <= PLACE.halfW && Math.abs(y) <= PLACE.halfH : dansZone(x, y, 0, BOITES[k]); };
-  let s = -12; while (s < 6 && dans(s + 0.05)) s += 0.05;
-  return s;
+  return Math.min(...[-1, 0, 1].map(t => {
+    const dans = (s: number) => { const x = p.x + nx * s - ny * t, y = p.y + ny * s + nx * t; return k < 0 ? Math.abs(x) <= PLACE.halfW && Math.abs(y) <= PLACE.halfH : dansZone(x, y, 0, BOITES[k]); };
+    let s = -12; while (s < 6 && dans(s + 0.05)) s += 0.05;
+    return s;
+  }));
 }
 /** Par porte (même rang que `PORTES`) : vue de son lieu `a` (0) et de son lieu `b` (1 ; aucune barrière du côté de la place). Les lisses
  *  levantes sont en deçà du bord de la place. */

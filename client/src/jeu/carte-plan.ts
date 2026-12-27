@@ -91,6 +91,8 @@ export interface Pose { nom: Nom; x: number; y: number; w: number; c: number; r?
 /** Taille (px) d'un texte de la carte ; rayons d'un repère, de ma flèche et de la pastille d'un joueur (index.html). */
 export const corps = (n: Nom): number => n.gris || n.signe ? 11 : 13;
 export const ROND = 10, FLECHE = 14, PASTILLE = 6;
+/** Anneaux (de 13 px) essayés pour un nom écarté au bout d'un trait. */
+const LOIN = 9;
 /** Les colonnes de `serre` : à mi-chemin des deux échelles, avec une marge pour qu'un doigt qui tremble n'y bascule pas. */
 export const serrer = (k: number, pres: number, tout: number, avant: boolean): boolean => k < Math.sqrt(pres * tout) * (avant ? 1.04 : 0.96);
 export type Choix = Map<Nom, { c: number; s: number }>;
@@ -99,7 +101,7 @@ export type Choix = Map<Nom, { c: number; s: number }>;
  *  en deux colonnes, à l'ouest et à l'est, du nord au sud, chacun au bout d'un trait ; pas de repère. `gens` [x, y, rayon] : ma flèche, puis les
  *  autres joueurs ; aucun rond dessous, aucun nom sous ma flèche. x, y : pixels depuis l'origine de la carte (donc inchangés quand on glisse) ; `gene(e, n)` : vrai là où un nom cacherait
  *  un lieu : le côté qui y touche le moins est préféré, et la place d'avant gardée tant qu'elle va (rien ne saute en pinçant). */
-export function placer(noms: readonly Nom[], v: Vue, large: (n: Nom) => number, avant: Choix, gene: (e: number, n: number) => boolean, gens: readonly number[][] = [], serre = false): Pose[] {
+export function placer(noms: readonly Nom[], v: Vue, large: (n: Nom) => number, avant: Choix, gene: (e: number, n: number) => boolean, gens: readonly number[][] = [], serre = false, vu: (b: number[]) => boolean = () => true): Pose[] {
   const k = v.k, out: Pose[] = [], pris: number[][] = [], prendre = (x: number, y: number, r: number) => pris.push([x - r, y - r, x + r, y + r]), ronds = [...gens], traits: number[][] = [];
   const libre = (b: number[], m = 0) => pris.every(p => b[2] < p[0] - m || b[0] > p[2] + m || b[3] < p[1] || b[1] > p[3]);
   const loin = (x: number, y: number, r: number, R = ronds) => R.every(q => hypot(q[0] - x, q[1] - y) >= q[2] + r);
@@ -115,7 +117,8 @@ export function placer(noms: readonly Nom[], v: Vue, large: (n: Nom) => number, 
       const b = boite(q), m = va(b, q) ? cache(b) - (q === a ? 9 : 0) : Infinity; if (m < mieux) { mieux = m; c = q; }
     }
     // un nom sans place le note aussi : sans cela il revenait sans marge, et clignotait avec ses voisins sous un doigt qui tremble
-    avant.set(nom, { c, s }); if (c < 0 && !r) return;
+    // pour un nom, `s` retient sa case de la seconde passe (+1 ; 0 : aucune), même quand un côté est repris entre-temps
+    avant.set(nom, { c, s: r ? s : avant.get(nom)?.s ?? 0 }); if (c < 0 && !r) return;
     const b = c < 0 ? [x, y, x, y] : boite(c); if (c >= 0) pris.push(b);
     out.push({ nom, x: b[0], y: (b[1] + b[3]) / 2, w: b[2] - b[0], c, r });
   };
@@ -154,6 +157,24 @@ export function placer(noms: readonly Nom[], v: Vue, large: (n: Nom) => number, 
       for (const t of [0, 0.2, 0.4, 0.6, 0.8, 1]) traits.push([x + X * t, y + Y * t, 6]);
       return [nom, s, r];
     }).forEach(q => nommer(...q));
+    // T669 : la carte va jusqu'à la place de Clichy, les lieux se touchent. Un nom sans place (ou qu'un rond a effacé) va au plus près qui soit
+    // libre, au bout d'un trait (côté 5) ; après les repères, qui gardent ainsi la leur.
+    villes.filter(n => !out.some(p => p.nom === n)).forEach(nom => {
+      const x = nom.p[0] * k, y = -nom.p[1] * k, w = large(nom), h = corps(nom) * 0.62, a = avant.get(nom)!;
+      // seize directions, de plus en plus loin, l'ouest et le haut d'abord (les lieux montent vers l'ouest ; le bas à droite est au bouton)
+      const boite = (i: number): number[] => {
+        const q = i % 16, t = Math.PI + (q & 1 ? (q + 1) / 2 : -q / 2) * Math.PI / 8, r = 18 + 13 * Math.floor(i / 16), c = Math.cos(t), X = x + r * c - w * (c > 0.3 ? 0 : c < -0.3 ? 1 : 0.5), Y = y + r * Math.sin(t) - h;
+        return [X, Y, X + w, Y + 2 * h];
+      };
+      const va = (b: number[], m: number) => libre([b[0] - m, b[1] - m / 2, b[2] + m, b[3] + m / 2], 5) && ronds.every(q => hypot(q[0] - Math.max(b[0], Math.min(b[2], q[0])), q[1] - Math.max(b[1], Math.min(b[3], q[1]))) >= q[2]);
+      // la case tenue se garde jusqu'à 2 px de recouvrement : un doigt qui tremble ne la fait pas changer
+      let s = a.s && va(boite(a.s - 1), -2) ? a.s - 1 : -1;
+      // à l'écran et hors des boutons si possible (`vu`)
+      for (let i = 0; s < 0 && i < 24 * LOIN; i++) if (va(boite(i), 3) && vu(boite(i))) s = i;
+      for (let i = 0; s < 0 && i < 16 * LOIN; i++) if (va(boite(i), 3)) s = i;
+      avant.set(nom, { c: s < 0 ? -1 : 5, s: s + 1 }); if (s < 0) return;
+      const b = boite(s); pris.push(b); out.push({ nom, x: b[0], y: (b[1] + b[3]) / 2, w, c: 5 });
+    });
   }
   noms.forEach(n => { if (n.gris) nommer(n); });
   return out;
