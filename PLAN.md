@@ -31,9 +31,6 @@ The owner's current direction (22 Dec): realistic people first, then the square 
 | T504 | **Louvre, delivery 2: the loop** place, Rivoli, Rohan, courtyard, quays: `louvre.md` | review | builder-visual | Not seen: iPhone, frame time. Left: B876, B882, B883 |
 | T506 | **Louvre: fixes of review 2** (14 points): `louvre.md` | review | builder-visual | Not seen: iPhone, frame time, night. Left: B876, B886 |
 | T558 | **Notables around the square**: Rivoli front, Saint-Florentin done (T506) | doing | other session | With T504 (B876) |
-| T574 | Two shop names one sound from the real ones: « Saint-Jacques », « Pop Martin »; no exemption left in the test | doing | builder-visual | |
-| T505 | **Louvre: fixes of review 1**: `louvre.md`; left: the tree (B874) | review | builder-visual | |
-| T558 | **Notables around the square**: Rivoli front, Saint-Florentin left | doing | other session | With T504 (B876) |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Adjust, no rewrite, stay on WebGL2. Owner's limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Done: people (T73–T78, T83, T89), trees and sky (T80, T88), ground (T81), façades (T84). Since: light, stone, far trees (T91–T95, T141), night city, far people (T250–T262), nothing hides the player (T263, T290), hero stance, ground, groups (T272, T291–T297). Now: T295 (daylight), an independent look at the people |
 
 ## Backlog (not ordered, not started)
@@ -213,13 +210,10 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B866 | (T563) Parent and child packs read each other: a new version needs a copy first | todo |
 | B867 | (T563) Racks show before bikes behind a barrier | todo |
 | B865 | (T561) `champs`, then: four garden pavilions, Jean Moulin (1,027 triangles left); tulips and `Salon` only if the owner agrees | todo |
-| B888 | (T572) `champs`: back against a palace, he leaves the picture (-385 ; -168 ; 0) | todo |
 | B904 | (T572) `champs`: climb the palace steps (flat world: raised floor or gesture) | todo |
 | B874 | (T505) Arbre devant la caméra : le tronc s'ouvre, la couronne reste (`devant.ts`) | todo |
 | B876 | `louvre.md` | todo |
 | B906 | (T573) `champs`: Petit Palais porch, (-481 ; -140) heading 225: the raised camera sees sky through missing faces of the pack | todo |
-| B904 | (T572) `champs`: climb the steps of the two palaces up to the doors (flat world: a raised floor or a gesture) | todo |
-| B874 | (T505) Un arbre devant la caméra : son tronc s'ouvre, sa couronne reste en l'air (`devant.ts`, tout le jeu) | todo |
 | B870 | (T490) Louvre notables marked B870 in `tools/lieux/*/notables.json`: Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
 | B878 | T503 rest | todo |
 | B886 | (T506) Grille de Rivoli : barreaux en tirets dès 6 m (alpha) | todo |
