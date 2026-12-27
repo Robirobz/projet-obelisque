@@ -240,6 +240,8 @@ class Brouillon:
             for sa, sb, q in M:
                 e = max(2, min(bas, self.etages(q))); n = max(1, round((sb - sa) / 24.0))
                 m += [(sa + (sb - sa) * k / n, sa + (sb - sa) * (k + 1) / n, FC.haut_maison(e), (q * 7 + k * 5 + graine[i]) % 3) for k in range(n)]
+            for fx, fy, tenues in self.st.get('maisons_fixes', []):               # T672 : les maisons d'un front du relevé tenues à la main (milieu du front à 2 m près, repère du jeu) : celles que le voisin dessine au même endroit
+                if math.dist((fx, fy), j((x0 + x1) / 2, (y0 + y1) / 2)) < 2.0: return [(float(a_), float(b_), float(h_), int(d_)) for a_, b_, h_, d_ in tenues]
             a = dessins.get(i) or []; return [(*v[:3], int(w[3])) for v, w in zip(m, a)] if len(a) == len(m) and all(abs(p_ - q_) < 0.05 for v, w in zip(m, a) for p_, q_ in zip(v[:3], w[:3])) else m
         N = {i: maisons_de(i) for i, g in enumerate(G) if i not in self.fronts and g[6] == 'N' and not au_voisin(g)}
         def onglet(i, bout):

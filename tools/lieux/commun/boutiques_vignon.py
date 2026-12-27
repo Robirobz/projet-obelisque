@@ -201,6 +201,9 @@ CONSOLES = ((135.9, 672.7), (131.2, 692.5), (123.4, 728.2), (114.7, 770.2), (105
 # L'angle arrondi de l'îlot au sud de la rue de Sèze, sur le débouché vers la place de la Madeleine, n'avait pas de front : le noyau de l'immeuble s'y voyait
 # nu, une dalle beige unie de 20 m de haut depuis (70 ; 668) en regardant vers l'est. Deux pans d'une travée percée, à la corniche du front voisin.
 FLANCS = (((96.1, 662.9), (92.6, 662.6), 19.9, 2), ((92.6, 662.6), (90.3, 659.6), 19.9, 2))
+# T672 : le front est de la placette, sur la rue Tronchet, s'écarte de l'axe de la rue Vignon de plus de 3 m : `rue_de` ne le reconnaissait pas et il gardait
+# deux maisons tirées au sort (dont une d'enduit blanc) ; son milieu, repère de la place. Il suit `MAISONS` : l'immeuble d'angle blond, puis la poste.
+PLACETTE = (21.25, 895.6)
 Z_LANTERNE, FER, LAMPE = 7.2, (58, 60, 64), (250, 240, 214)
 
 
@@ -302,7 +305,7 @@ def construire(nom, fiche):
                     # même sens de parcours que les fronts du relevé, sinon la face tourne le dos à la rue
                     if (x1 - x0) * ny - (y1 - y0) * nx > 0: u, v = v, u
                     garde = FA.vitrines, FA.vides, getattr(FA, 'mur_nu', None); FA.vitrines = []; FA.front(*u, *v, *n, [(0.0, l, h, max(1, round((h - FC.A.RDC) / FC.A.ETAGE)), 'c', d)], FC.TOIT, 7, (0, 0), True); FA.vitrines, FA.vides, FA.mur_nu = garde
-                L = math.dist((x0, y0), (x1, y1)); a, b = J(x0, y0), J(x1, y1); cote = rue_de((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); F = None
+                L = math.dist((x0, y0), (x1, y1)); a, b = J(x0, y0), J(x1, y1); cote = rue_de((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) or ('VE' if math.dist(PLACETTE, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) < 2.0 else None); F = None
                 for k, (x, y) in enumerate(CONSOLES):
                     s = ((x - a[0]) * (b[0] - a[0]) + (y - a[1]) * (b[1] - a[1])) / L
                     if k in self.posees or not 0.6 < s < L - 0.6 or abs((x - a[0]) * (b[1] - a[1]) - (y - a[1]) * (b[0] - a[0])) / L > 2.5: continue
