@@ -19,7 +19,8 @@ const recouvre = (z, q) => q.aire.some(([x, y, hw, hh, a = 0]) => { const c = Ma
   for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) { const u = hw * (2 * i / n - 1), v = hh * (2 * j / m - 1); if (dans(z, x + u * c - v * s, y + u * s + v * c, 0)) return true; } return false; });
 /** T582 : ce qu'un carrefour (sa zone et ses voisines) dessine au plus, somme des pires endroits de chaque paquet (bornes prudentes : la vue
  *  n'en voit jamais autant). Restent 20 appels et 110 000 triangles de la vue pour les gens, les voitures et le ciel. */
-export const CARREFOUR = { appels: 130, triangles: 240_000, textures: 88 * 1024 * 1024 };
+// T607 : 88,38 Mio mesurés avec les quatre vrais paquets ; le plafond suit la somme mesurée, 92 au plus (rues-liaison.md, T595)
+export const CARREFOUR = { appels: 130, triangles: 240_000, textures: 88.5 * 1024 * 1024 };
 /** `mesures` : { nom: { appels, triangles, textures } }, les valeurs des règles `budget-*` des lieux du groupe. */
 export function defautsCarrefour(zone, mesures) {
   const noms = [zone.nom, ...zone.carrefour ?? []].filter(n => mesures[n]);

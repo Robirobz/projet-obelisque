@@ -18,8 +18,6 @@ vi.mock('../src/jeu/explosions', async () => { const { CAR_SLOTS } = await impor
 import { ESSAI_H, ESSAI_M, ESSAI_T, ESSAI_V, ESSAI_X, ESSAIS } from './t582-essai.mjs';
 import { paquetEssai } from './chaine-essai.mjs';
 import { CARREFOUR, defautsCarrefour, defautsChaine } from './lieu/chaine.mjs';
-import { controler, preparer } from './lieu/regles.mjs';
-import { charger } from './lieu/monde.mjs';
 import { makeCar } from '@shared/car';
 import { CAR_SLOTS, ZONES_PROTO } from '@shared/proto';
 import { DEFAULT_WALKER, makeWalker, stepWalker } from '@shared/walker';
@@ -112,15 +110,7 @@ describe('le catalogue d\'essai et ses règles', () => {
     expect(defautsCarrefour(z, { a: m(40), b: m(40), c: m(40) })).toEqual([]);
     expect(defautsCarrefour(z, { a: m(40), b: m(40), c: m(CARREFOUR.appels - 79) }).join()).toContain('appels');
   });
-  it('les carrefours du catalogue du jeu tiennent le budget', async () => {
-    const { LIEUX } = await vi.importActual('../../shared/lieux');
-    for (const z of LIEUX.filter(q => q.carrefour?.some(n => LIEUX.some(l => l.nom === n)))) {
-      const mesures = {};
-      for (const n of [z.nom, ...z.carrefour].filter(n => LIEUX.some(l => l.nom === n))) { const k = await charger(n), r = controler(preparer(k.cat, k.paquet), ['budget-appels', 'budget-triangles', 'budget-textures']);
-        mesures[n] = { appels: r['budget-appels'].valeur, triangles: r['budget-triangles'].valeur, textures: r['budget-textures'].valeur }; }
-      expect(defautsCarrefour(z, mesures)).toEqual([]);
-    }
-  });
+  // T607 : la somme des vrais paquets est jugée dans lieu.test.mjs (ici le catalogue est celui de l'essai : `charger` n'y trouve aucun vrai lieu)
 });
 
 describe('au carrefour, à pied', () => {

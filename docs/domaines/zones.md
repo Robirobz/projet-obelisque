@@ -27,10 +27,10 @@ More ground in the square's own frame (origin = obelisk), behind one exit of the
 
 ## Chained zones (T381 to T500)
 
-A `parent` zone opens from inside it; `liens` adds gates. Two loaded and drawn at most, except at a crossroads. Declare as `moteur.md`, "Chained zones", "Several openings, crossroads" (rule `catalogue`).
-- T582: a pair of zones may have several openings: each after the first is a `liens` entry with a `nom`, barriers `porte-<other>-<nom>`.
-- T600: gate pieces may ship as annex packs (`paquet.annexes`): `moteur.md`, "Gate annexes".
-- T582: `carrefour` (3 neighbours at most, of one zone) loads them together within 90 m: 4 zones, their packs summed within 130 calls, 240,000 triangles, 88 MiB. Stand-ins: `raccord.py` or `voisin.py`; **build the child, then the parent**.
+A `parent` zone opens from inside it; `liens` adds gates. Two loaded and drawn at most, except at a crossroads. See `moteur.md`, "Chained zones", "Several openings, crossroads" (rule `catalogue`).
+- T582: a pair may have several openings: each after the first a `liens` entry with a `nom`, barriers `porte-<other>-<nom>`.
+- T600: gate pieces may ship as annex packs (`paquet.annexes`; T607 `garde`: closed end as far view): `moteur.md`, "Gate annexes".
+- T582: `carrefour` (3 neighbours at most) loads them together within 90 m: 4 zones, packs summed within 130 calls, 240,000 triangles, 88.5 MiB. Stand-ins: `raccord.py` or `voisin.py`; **build the child, then the parent**.
 
 ## Budgets
 

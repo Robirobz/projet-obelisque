@@ -46,3 +46,7 @@ Noms de T604 appliqués (27 déc.), paquet v5 : treize enseignes renommées, la 
 
 - **Coût** (`npm run check -- --lieu vignon pepiniere`, v4 → v5) : 1 695 600 → 1 697 144 octets (81 %), 1 266 532 téléchargés (79 %), 56 386 triangles au pire (94 %) et 20 appels inchangés, textures 22,4 Mio (93 % ; 22,3 en v3, plafond du lieu 22,5).
 - **Non vérifié** : dix des treize enseignes renommées non regardées en jeu ; nuit, temps d'image, iPhone ; aucun test de rendu ni vitest entier lancé.
+
+## T607
+
+Paquet v6, toujours `horsJeu` (lien `madeleine` à faire). Deuxième passage `vignon` à la bouche de la rue Vignon (13,5 ; 887,8) ; annexes `vignon-tronchet` (vide : 1 701 triangles de la rue Tronchet partent quand `tronchet` est montré, 12 solides ôtés) et `vignon-tronchet-vignon` (barrière). Le lot de platanes, 16 copies toutes dans la rue Tronchet ou le boulevard, est parti avec ses modèles : 18 appels. Mesuré : 1 687 624 octets, 57 398 triangles au pire (96 %), 22,4 Mio. Reste dans le paquet : le matériau `z-platane` et sa texture (0,08 Mio), plus lus. Détail et limites : `rues-liaison.md`, « T607 ».

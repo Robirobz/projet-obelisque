@@ -2,6 +2,7 @@
 // Puis chaque règle est montrée en défaut sur une copie abîmée : d'un lieu déjà monté, on change une pièce (paquet, solides, dessin).
 import { describe, expect, it } from 'vitest';
 import { BAS, charger, controler, EAUX, EXCEPTIONS, HORS_JEU, juger, marcher, OEIL, PAS, preparer, ZONES } from './lieu/index.mjs';
+import { defautsCarrefour } from './lieu/chaine.mjs';
 
 const lieux = new Map();
 for (const z of [...ZONES, ...HORS_JEU]) { const { cat, paquet } = await charger(z.nom); lieux.set(z.nom, preparer(cat, paquet)); }
@@ -37,6 +38,17 @@ function vide(k, x0, y0, r = 2) {
 }
 /** Copie dont les murs dessinés entre `x0` et `x1` sont écartés de l'axe de `d` m. */
 const ecarter = (k, x0, x1, d) => paquet(k, { mailles: k.paquet.mailles.map(m => { const a = Float32Array.from(m.att.position.a); for (let i = 0; i < a.length; i += 3) if (a[i] > x0 && a[i] < x1) a[i + 2] += Math.sign(a[i + 2]) * d; return { ...m, att: { ...m.att, position: { ...m.att.position, a } } }; }) });
+it('T607 : chaque carrefour du catalogue tient son budget avec les vrais paquets, voisins hors du jeu compris', () => {
+  const vus = [];
+  for (const z of [...ZONES, ...HORS_JEU].filter(q => q.carrefour?.length)) {
+    const mesures = {};
+    for (const n of [z.nom, ...z.carrefour].filter(n => lieux.has(n))) { const r = controler(lieux.get(n), ['budget-appels', 'budget-triangles', 'budget-textures']);
+      mesures[n] = { appels: r['budget-appels'].valeur, triangles: r['budget-triangles'].valeur, textures: r['budget-textures'].valeur }; }
+    expect(defautsCarrefour(z, mesures), z.nom).toEqual([]); vus.push(`${z.nom} ${Object.keys(mesures).length}`);
+  }
+  // celui du bout de la rue Tronchet est bien jugé à quatre lieux, pas ignoré faute de voisins
+  expect(vus).toContain('tronchet 4');
+});
 it('T505 : l\'exception de `carrousel` sur le Louvre lointain ne couvre pas l\'arc', () => {
   const k = lieux.get('carrousel'), seul = q => juger('carrousel', controler(q, ['raccord']), EXCEPTIONS).raccord;
   expect(seul(k).connu).toBeTruthy(); expect(seul(ecarter(k, 930, 990, 3)).ok).toBe(false);
