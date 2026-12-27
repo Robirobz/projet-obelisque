@@ -7639,3 +7639,9 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - `caches.py` (T570) réglé par `style.caches` de la fiche : 48 632 yeux, 26 min, 405 triangles jamais vus sur 54 277 ; contre-épreuve par 42 000 caméras libres (`caches_epreuve.c`) : 3 gardés, 402 ôtés. v15 = v14 moins ces 402 triangles, textures et reste identiques (comparé).
 - Murs coplanaires : 46 triangles à gagner, non fait. Au-delà de la porte d'`amsterdam` : environ 2 460 triangles, aucun appel.
 - Essais : `havre.test.mjs`, deux cas T663 (échouent sans le relevé). `npm run check -- --lieu havre` : OK, 4 étapes. Non lancé : suites de rendu, `--fast`, vitest entier. `haussmann` non rebâti.
+
+## T664, T665 : raccord `amsterdam`–`clichy` (27 déc.)
+- T664 : porte (-298 ; 1607), vues lointaines tirées du paquet voisin, paquets v7 et v6 (`docs/lieux/amsterdam.md`, `clichy.md`).
+- T665, paquets v8 et v7. Deux causes trouvées dans `tools/lieux/commun/voisin.py` : (1) `raccorder` posait un tronc sous toute copie du voisin (223 potelets) : option `troncs` ; (2) le fond uni de `_feuille` lisait la feuille par un ajustement affine faussé (résidu de 300 à 600 texels) et tombait sur une dalle : option `fond_reel`. Trouvé en cachant les maillages un à un dans le jeu (seul `repli-sol` dessine ce sol), puis en relisant le texel dans le paquet. `haussmann`–`havre` : même ajustement faussé (102 x 117 texels), fond sur de l'enrobé par chance, non touché.
+- Témoins : les deux cas T665 de `t664-raccord.test.mjs` échouent sur les paquets v7 et v6 (remis par `git stash`), passent sur v8 et v7. Les onze cas de T664 n'ont pas été rejoués sur un ancien paquet ici.
+- Ouverts : fente de la rue de Liège, écart de clarté de 7 % à la ligne de partage, portée des troncs, `bordures-10`, moto, arrêt de voiture de T664 non reproduit. La construction a tenté trois fois de joindre un hôte de textures refusé par le réseau de la session ; les paquets sortent identiques sur trois tours.

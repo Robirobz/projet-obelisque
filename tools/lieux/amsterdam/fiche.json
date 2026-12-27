@@ -3,7 +3,7 @@
   "horsJeu": "pas de raccord avec havre (ni vue lointaine ni porte ouverte chez lui) : tâche à part",
   "rang": 24,
   "paquet": {
-    "version": 7,
+    "version": 8,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -1058,6 +1058,10 @@
         "fondre": {
           "z-mur-ombre": "z-mur-dos"
         },
+        "fond_reel": true,
+        "troncs": [
+          "platanes"
+        ],
         "portee_arbres": 70
       },
       "fronts_au_voisin": [

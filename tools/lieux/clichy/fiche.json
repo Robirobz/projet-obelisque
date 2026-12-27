@@ -3,7 +3,7 @@
   "rang": 25,
   "horsJeu": "s'ouvre avec amsterdam, quand celui-ci sera raccordé à havre ; positions au-delà de 2 000 m : T611",
   "paquet": {
-    "version": 6,
+    "version": 7,
     "constructeur": "clichy",
     "releve": {
       "bbox": [
@@ -554,7 +554,8 @@
         },
         "facades": true,
         "relief": true,
-        "sans_arbres": true
+        "sans_arbres": true,
+        "fond_reel": true
       },
       "barriere": [
         -5.6,

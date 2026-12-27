@@ -102,6 +102,31 @@ describe('T664 : la rue d’Amsterdam jusqu’à la place de Clichy', () => {
     expect(pa.filter(([, s]) => s > -40 && s < 0).length).toBeGreaterThan(0); expect(pc.filter(([, s]) => s > COUPE && s < 47).length).toBeGreaterThan(0);
     for (const [t, s] of pa) for (const [u, v] of pc) expect(Math.hypot(t - u, s - v), `${t.toFixed(1)} ${s.toFixed(1)}`).toBeGreaterThan(1);
   });
+  it('T665 : passé son morceau de feuille, chaque vue lointaine pose de l’enrobé à la clarté de la vraie chaussée, pas une dalle de trottoir (témoin : le trottoir se lit dalle, plus claire)', () => {
+    // le fond uni lisait la feuille par un ajustement affine faussé (pieds de mur, feuille repliée) : une dalle, clarté 230 contre 178 pour la chaussée
+    const mediane = v => v.sort((a, b) => a - b)[v.length >> 1];
+    // la référence est celle de l'outil (`_feuille`, `reel`) : la chaussée du voisin au-delà du morceau, tous les 4 m ; s'il n'y en a pas dans l'axe (la place de Clichy), celle du morceau
+    for (const [p, f, fond, q, vrai, sens, au_dela, morceau] of [[C.paquet, 'repli-sol', [-100, -200, -300], A.paquet, 'amsterdam-sol', -1, [82, 440], [1, 79]]]) {
+      // non tenu de l'autre côté (`loin-clichy-sol`, passé 420 m) : le fond y lit encore une dalle, l'outil comptant la feuille sous les îlots de la place (docs/lieux/amsterdam.md)
+      const releve = ([a, b]) => { const r = []; for (let s = a; s < b; s += 4) for (const t of [-2, 0, 2]) { const v = lire(q, [vrai], t, s * sens); if (v && Math.abs(v.h) < 0.05) r.push(v); } return r; };
+      let pts = releve(au_dela); if (!pts.length) pts = releve(morceau);
+      // la matière attendue est celle du vrai sol au-delà : de l'enrobé (2) dans la rue d'Amsterdam, le sol de la place de Clichy passé 420 m
+      const loin = pts.map(v => v.clarte), genre = [0, 1, 2].sort((a, b) => pts.filter(v => v.matiere === b).length - pts.filter(v => v.matiere === a).length)[0];
+      expect(genre).toBe(2);
+      // mesuré : 17 points de chaussée dans l'axe passé 420 m côté clichy, bien plus côté amsterdam
+      expect(loin.length, f).toBeGreaterThan(10);
+      for (const s of fond) { const r = lire(p, [f], 0, s, f); expect(r.h, `${f} ${s}`).toBeCloseTo(-0.15, 2); expect(r.matiere, `${f} ${s}`).toBe(genre); expect(Math.abs(r.clarte / mediane(loin) - 1), `${f} ${s} : ${r.clarte} contre ${mediane(loin)}`).toBeLessThan(0.1); }
+      // 0,1 : mesuré 0,072 côté `repli` (178 contre 166 : l'outil compte aussi la feuille sous le plateau pavé d'amsterdam, que cet essai ne voit pas), 0,386 avec l'ancien paquet (230)
+    }
+    const trottoir = lire(A.paquet, ['amsterdam-sol'], 4.8, -30), route = lire(A.paquet, ['amsterdam-sol'], 0, -30);
+    expect(trottoir.matiere).toBe(1); expect(route.matiere).toBe(2); expect(trottoir.clarte / route.clarte).toBeGreaterThan(1.1);
+  });
+  it('T665 : dans la vue lointaine, un tronc sous les arbres de clichy et sous eux seuls : ni potelet ni monument en poteau de 5,6 m (témoin : les platanes en ont)', () => {
+    const V = sommets(A.paquet, /^loin-clichy-volumes$/).filter(v => v[2] > 1.6), pres = ([t, s]) => V.some(v => Math.hypot(v[0] - t, v[1] - s) < 0.26);
+    const zone = ([t, s]) => t > -80 && t < 60 && s > 0 && s < 520;
+    for (const lot of ['i-potelet', 'i-moncey']) { const l = copies(C.paquet, lot).filter(zone); expect(l.length, lot).toBeGreaterThan(0); expect(l.filter(pres).length, lot).toBe(0); }
+    expect(copies(C.paquet, 'platanes').filter(zone).filter(pres).length).toBeGreaterThan(5);
+  });
   it('on passe la porte à pied et en voiture sur toute la largeur de l’aire, aucun solide en travers (témoin : derrière un front, non)', () => {
     const a = preparer(A.cat, A.paquet), c = preparer(C.cat, C.paquet), en = (k, t, s) => k.g[k.G.c(...jeu(t, s))];
     for (const t of [-5, -3, 0, 3, 5]) { expect(en(a, t, -1), `parent ${t}`).toBe(2); expect(en(c, t, 1), `enfant ${t}`).toBe(2); }
