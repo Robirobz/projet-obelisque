@@ -33,6 +33,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B909 | (T593) `carrousel`: rebuild its far view of `louvre` after T594, then `tuileries` | todo | | T580 |
 | T657 | **Pyramid fixes** (B911) | review | builder-gameplay | PROGRESS |
 | B912 | (T594) Basin rims: three faces closed to wheels | todo | | Owner's choice |
+| T657 | **Louvre pyramids: fixes** (+ B911) | doing | builder-gameplay | |
+| B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
 | B883 | Closed gate of `quai`: wall and road paler than open; `carrousel`, `carree` still cut from `louvre` v4 | todo | | T580 |
 | B878 | Quays: flat left-bank wall, repeated façades, small barges | todo | | T580 |
 | B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |
