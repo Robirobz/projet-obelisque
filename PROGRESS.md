@@ -7671,3 +7671,12 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - **Vérifié** : `npx tsc --noEmit`, `npx vitest run test/t633-opencities.test.mjs test/carte.test.ts test/lieux.test.mjs`, `node test/docs.mjs`. **Non lancé** : le vitest entier, toute suite de rendu ; deux sondes courtes `lieu.mjs --vue` (41 s chacune) pour la planche avant/après.
 - **Non vérifié** : l'exactitude des hauteurs (même source que notre tableau Haussmann) ; `docs/domaines/decor.md`, `tests.md` et `jeu.md` lus par sections seulement.
 - **Reste** : B929, dessiner la corniche à la hauteur mesurée, avec le vrai nombre d'étages, au lieu d'étages fixes de 3,1 m.
+## T609 : boulevard Malesherbes, règles rouges des deux portes (27 déc., pas fini)
+
+- Détail, mesures et reste : `docs/lieux/malesherbes.md` et `madeleine.md`, « T609 » ; `moteur.md`, « Gate annexes ».
+- `tools/lieux/commun/voisin.py`, `raccorder` : les lots de copies `i-…` ne donnent plus de tronc lointain (602 potelets du boulevard en avaient un : 5 424 triangles de volumes dans l'annexe de la Madeleine, 849 après) ; champ `troncs_plats`.
+- `malesherbes` v5 : aire du débouché (trois boîtes), barrière du lien au bord de l'aire (recul 2,8), deux noms de T604. `marche-corps` 257 → 0, `marche-mur-invisible` 9 → 0. Reste rouge : `catalogue` (T608).
+- Annexes v2 : `madeleine` 61 129 → 56 548 triangles, `marche-corps` 3 → 0, 46 appels (exception) ; `augustin` avec houppiers (211 triangles) et troncs, 59 572 triangles, 42 appels (exception). `pixels` 400 → 2000 dans l'annexe d'`augustin` pour tenir les triangles : ses murs lointains passent de 404 à 229 triangles, pas de trou vu sur les deux vues fermées.
+- Trouvé, pas corrigé : clôture pleine d'`augustin` en travers de sa porte du boulevard (solide de 23,8 m, 1 m de haut). Étages des n° 21-23 et de la banque moderne : pas faits.
+- Essais : `t609-malesherbes.test.mjs` (neuf), `t601-malesherbes.test.mjs` (barrière au bord de l'aire). Sonde de 9 vues aux deux portes : 39 à 87 appels, 55 131 à 165 864 triangles, 0 erreur de page. Non lancés : suite de rendu, vitest entier.
+- `t556-raccord.test.mjs` suivait l'état d'avant T601 : 276 solides (six boîtes de chaînes parties avec la coupe), les triangles de sol que la vue lointaine de `royale` garde au-delà de la porte du boulevard, et l'exception d'appels de la place (seule exception de budget admise, 55 au plus). `royale` n'a pas été rebâti : sa vue de la place date d'avant la coupe.

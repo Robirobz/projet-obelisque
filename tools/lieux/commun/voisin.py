@@ -211,7 +211,8 @@ def raccorder(B, mailles, textures, mats, nom, porte, pre, sens, r):
     vu du parent. `r` : { zone, sol [x0, y0, x1, y1] dans le repère de la porte, y vers le voisin ; `pixels` ; `yeux` [près, loin, écart] : le
     joueur est partout dans l'aire, à cette distance de la porte et à moins de `écart` m de l'axe ; `fin` (`au_loin`) ; `facades` : prendre son atlas ;
     T596 : `porte` peut être une `Porte` déjà posée (un lien). `fondre` { matériau : matériau } : les verser dans un autre lot, un appel de moins ; `demi` : ses textures absentes d'ici à demi-taille (T455) ;
-    T601 : `repli` : ce que le voisin montre de son propre parent en est aussi (une église au bout de la rue) }."""
+    T601 : `repli` : ce que le voisin montre de son propre parent en est aussi (une église au bout de la rue) ;
+    T609 : `troncs_plats` (m depuis la porte) : au-delà, les troncs sont une face au lieu d'un prisme }."""
     q, P = porte if isinstance(porte, Porte) else Porte(porte, sens), Paquet(nom); j = B.rl.jeu; V = lambda x, y: q.lieu(*j(x, y)); N = {n['nom']: n for n in P.doc['mats']}; T = {t['nom']: t for t in P.doc['tex']}
     murs = [(*V(*m[:2]), *V(*m[2:4]), 22.0) for m in B.murs_sol]; murs = [m for m in murs if (m[1] + m[3]) / 2 < 0.5]
     pres, loin, ecart = r['yeux']; X = [b[k] for b in B.aire for k in (0, 2)]; Y = [b[k] for b in B.aire for k in (1, 3)]; pts = [(x, y) for x in np.arange(min(X) - 9, max(X) + 9, 6.0) for y in np.arange(min(Y) - 9, max(Y) + 9, 6.0) if any(dans_boite(b, x, y) for b in B.aire)]
@@ -220,10 +221,15 @@ def raccorder(B, mailles, textures, mats, nom, porte, pre, sens, r):
     for n, mat, m in au_loin(nom, r['zone'], yeux, murs, r['pixels'], r.get('avant', r['zone'][1]), q, r.get('fin'), sens < 0 or bool(r.get('repli')), sans_bout=r.get('sans_bout')):
         if mat in ('vcFlat', 'vcFlatP'): joindre(F, m)
         else: vers = r.get('fondre', {}).get(mat, mat); joindre(lots.setdefault(vers, Maille(m.attrs)), m, 'ombre' in mat and vers.endswith('-dos') and lots[vers].n() > 0)
-    for i in (P.doc.get('inst', []) if r.get('troncs', True) else []):            # troncs des arbres du voisin, sans leur modèle (T606 : `troncs` faux, ses copies ne sont pas des arbres)
+    plat = r.get('troncs_plats'); o = q.jeu(0, 0); ux, uy = (c - d for c, d in zip(q.jeu(1, 0), o)); vx, vy = (c - d for c, d in zip(q.jeu(0, 1), o))
+    for i in (P.doc.get('inst', []) if r.get('troncs', True) else []):                                               # troncs des arbres du voisin, sans leur modèle
+        if i['nom'].startswith('i-'): continue                                    # T609 : le mobilier en copies (602 potelets du boulevard) n'est pas un arbre : il sortait en troncs de 5,6 m
         for a, b, _, ech in copies(nom, i['nom']):
             x, y = q.lieu(a, b)
-            if r['zone'][0] < x < r['zone'][2] and r['zone'][1] < y < r['zone'][3]: F.prisme(a, b, 0.24 * ech, 0.16 * ech, 0, 5.6 * ech, 4, (158, 150, 130))
+            if not (r['zone'][0] < x < r['zone'][2] and r['zone'][1] < y < r['zone'][3]): continue
+            if plat is None or y < plat: F.prisme(a, b, 0.24 * ech, 0.16 * ech, 0, 5.6 * ech, 4, (158, 150, 130)); continue
+            # T609 : au-delà de `troncs_plats`, un tronc est une seule face tournée vers la porte, deux triangles au lieu de huit ; on ne le voit que de là
+            F.plan([(a + ux * k * w * ech, b + uy * k * w * ech, z * ech) for k, w, z in ((-1, 0.22, 0), (1, 0.22, 0), (1, 0.15, 5.6), (-1, 0.15, 5.6))], (158, 150, 130), (-vx, -vy, 0.0))
     sol, tex, mat = _feuille(P, q, r['sol'], [r['zone'][0], 0.0, *r['zone'][2:]], pre + '-'); textures += tex; mats.append(mat); mailles += [dict(nom=pre + '-sol', mat=mat['nom'], m=sol, ombre=1), dict(nom=pre + '-volumes', mat='vcFlat', m=F)]
     if r.get('facades'):                                                          # l'atlas du voisin, quand il contient les pièces de celui d'ici
         for t in textures:

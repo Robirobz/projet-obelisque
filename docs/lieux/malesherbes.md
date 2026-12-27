@@ -60,3 +60,23 @@ Relevé, teintes et commerces : `docs/details-malesherbes.md`. Plan des quatre l
 5. Noms de T604 (Optique Pomme d'Ève, Rodrigue Pasdeloup), étages des n° 21-23 : pas faits.
 
 **Non vérifié** : iPhone, temps d'image, suite de rendu, vitest entier, deux téléphones.
+
+## T609 (27 déc.) : règles rouges des deux portes, vues ; PAS FINI (la porte de Saint-Augustin est barrée)
+
+**État : `malesherbes` v5. Le contrôle n'a plus de rouge que `catalogue` (2 défauts de carrefour, à T608) ; `madeleine` et `augustin` passent avec une exception d'appels chacun. Mais une clôture pleine d'`augustin` barre encore la porte de Saint-Augustin : ne pas fusionner avant le point 1 de « Reste ».**
+
+- **`marche-corps` 257 cases** : c'était la barrière `porte-madeleine`, posée 0,5 m en deçà du bord de l'aire, dans des cases où l'on marche. `style.place.barriere` recul 2,3 → 2,8 : sur le bord (x -61,5). `t601-malesherbes.test.mjs` voulait l'ancienne place : corrigé.
+- **`marche-mur-invisible` 9 cases** : deux coins des boîtes du débouché sans mur à 1,2 m. Boîte droite du sud élargie vers l'ouest jusqu'au mur (x -72,4), boîte du trottoir nord-est à x 28,05 (mur à 28,3), grande boîte du débouché montée à y 562,85 (mur à 563,0). 0 case.
+- **Potelets pris pour des arbres** (`voisin.raccorder`) : la vue lointaine d'un voisin plantait un tronc de 5,6 m à chaque copie de chaque lot, donc aux 602 potelets du boulevard. Les lots `i-…` (mobilier, statues) n'en donnent plus. L'annexe de la Madeleine passe de 5 424 à 849 triangles de volumes, et le tronc qui tombait dans l'aire de la place (3 cases de `marche-corps`) a disparu. Les autres lieux qui lisent un voisin à lots `i-` (`havre`, `vignon`, `pepiniere`, la statue de Saint-Augustin vue d'ici) changeront à leur prochaine construction.
+- **Noms de T604** : Optique Pomme d'Ève, Rodrigue Pasdeloup (enseignes et tableau).
+- **Mesuré** (`node test/lieu.mjs malesherbes`) : 1 743 616 octets (83 %), 1 302 284 téléchargés (81 %), 42 228 triangles au pire (70 %), 38 appels, textures 23,6 Mio (98 %), 0 case d'arrêt sans dessin, 0 case traversable à hauteur de corps.
+- **Vues** (sonde de 9 poses, rendu logiciel, 0 erreur de page ; planche hors du dépôt) : place de la Madeleine porte ouverte, de face 87 appels et 140 367 triangles, en biais 86 et 124 459 ; du boulevard vers la place à 35 et 67 m, 84 appels et 165 864 triangles au plus ; vers Saint-Augustin porte fermée à 80 m, 39 et 55 131, ouverte à 20 m, 59 et 103 799 ; de Saint-Augustin vers le boulevard ouvert 85 et 142 413, fermé (annexe, à 75 m et en biais) 58 à 61 appels, 113 953 triangles au plus. Porte fermée vue de la place (`lieu.mjs madeleine --vue`, 4 poses) : 76 à 110 appels, 269 252 triangles au plus. **Le mur d'arcades sombres n'est sur aucune des vues** (boulevard ouvert, vers la place, à 35 et 67 m). Pas vu de trou de ciel, de mur flottant ni de façade en double à cette taille d'image ; non regardé de près.
+
+**Reste, dans l'ordre.**
+1. **La porte de Saint-Augustin est barrée.** Le paquet `augustin` garde, à sa porte du boulevard, sa clôture basse d'avant T600 : un solide `zone-borne` en (-444,82 ; 828,59), 23,8 m en travers, 1 m de haut, et son dessin à une seule face, qu'on voit de Saint-Augustin porte ouverte (vue 07 de la planche). L'annexe ne la range pas : sa coupe commence 7 m passé la porte (`coupe.depuis`, défaut `sol[1]`), et le centre du solide est à 0,55 m de l'aire, gardé par `coupe.marge` 0,5. À faire dans l'annexe d'`augustin` : `coupe.marge` 0 et la clôture dans la coupe (`coupe.depuis` avant elle, ou `retirer`), sans trouer le sol entre la porte et 7 m ; nouvelle version du paquet `augustin` (99 % des octets), puis ses annexes, puis `malesherbes` (sa vue `repli-volumes` a pris cette clôture) et l'annexe de la Madeleine. Puis traverser à pied et en voiture : jamais fait.
+2. **Étages des n° 21-23 (verre vert) et de la banque moderne** : pas faits. Le moteur des façades n'a pas d'immeuble moderne ; un rideau de verre posé devant laisserait passer les balcons du relief (`brouillon.immeubles_pierre` : il faut couper la rangée à l'immeuble et lui ôter son relief, `relief_nu` ne prend qu'une rangée entière). Textures à 98 %.
+3. `catalogue` : porte à 163 m de celle de `tronchet`, `sansPlace` de `madeleine` (T608).
+4. `lieu.mjs malesherbes --vue` et `augustin --vue` échouent tant que la rue Tronchet ne s'ouvre pas depuis la place (T608) : les vues ci-dessus viennent d'une sonde qui passe par la porte de la Madeleine.
+5. Une silhouette de grue se voit au-dessus du boulevard depuis le sud de la place, porte ouverte ou fermée : non identifiée.
+
+**Non vérifié** : iPhone, temps d'image, suite de rendu, vitest entier, traversée à pied et en voiture, nuit, les vues de près.

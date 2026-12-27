@@ -13,4 +13,8 @@ export const EXCEPTIONS = [
   { zone: 'madeleine', regle: 'camera-coupe', max: 47.1, raison: 'troncs et bord des façades des deux derniers mètres de la rue, au début de la place : 39,2 pour mille quand la rue était dans le même lieu' },
   { zone: 'madeleine', regle: 'raccord', max: 50, raison: 'maison d\'angle de l\'ouest (443 à 455), quatre étages au relevé, sous le faîte moyen du lointain : un seul mur commun ici, 3 % quand la rue était dans le même lieu' },
   { zone: 'pepiniere', regle: 'vie-autos', max: 3, raison: 'T585 : la rue de la Pépinière est à couloirs de bus, sans stationnement ; voitures garées rue de Rome et rue de l\'Arcade seulement' },
+  // T609 (`docs/lieux/rues-liaison.md`, « Décision après T601 ») : un lieu à plusieurs portes peut passer 40 appels au pire endroit, 55 au plus, tant que chaque vue
+  // mesurée à ses portes reste sous 150 appels et 350 000 triangles. La règle additionne les vues lointaines de tous ses voisins, que le jeu ne dessine pas avec leurs lieux
+  { zone: 'madeleine', regle: 'budget-appels', max: 46, raison: '39 maillages et lots du paquet, 7 de l\'annexe du boulevard Malesherbes ; les vues de remplacement de la rue Tronchet (7) et de la rue Royale (8) ne se dessinent pas quand ces rues sont là' },
+  { zone: 'augustin', regle: 'budget-appels', max: 42, raison: '36 du paquet, 6 de l\'annexe du boulevard Malesherbes, dont ses houppiers et ses troncs (2) : sans eux le boulevard lointain était nu' },
 ];

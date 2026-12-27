@@ -55,7 +55,9 @@ describe('T556 : la rue Royale et la Madeleine', () => {
     const poses = paquet.inst[0].poses, auTronc = t => { const [x, , z] = milieu(t); for (let i = 0; i < poses.length; i += 5) if (Math.hypot(poses[i] - x, poses[i + 2] - z) < 0.4) return true; return false; };
     // T566 : un commerce de l'autre lieu y tient en deux aplats, une glace de 0 à 3 m et un bandeau de 3 à 3,6 m
     const aplat = t => t.v.every(s => [0, 3, 3.6].some(z => Math.abs(s[1] - z) < 0.005));
-    for (const [v, r] of [[vPlace, rPlace], [vRue, rRue]]) { const m = manquants(v, r); expect(m.length).toBeLessThan(v.length * 0.15); expect(m.filter(t => t.mat !== 'vcFlat' || !(auTronc(t) || aplat(t)))).toEqual([]); }
+    // T601 : la place range dans la coupe de son annexe ce qui passe la porte du boulevard Malesherbes (x -64,3) et y taille son sol ; la vue de la rue, bâtie avant, garde là ses triangles entiers
+    const passeBoulevard = t => t.v.some(q => q[0] < -64.29 && -q[2] > 493 && -q[2] < 563.5);
+    for (const [v, r] of [[vPlace, rPlace], [vRue, rRue]]) { const m = manquants(v, r); expect(m.length).toBeLessThan(v.length * 0.15); expect(m.filter(t => !passeBoulevard(t) && (t.mat !== 'vcFlat' || !(auTronc(t) || aplat(t))))).toEqual([]); }
     expect(absents(vPlace, rRue)).toBeGreaterThan(0.9);
   });
   it('le sol est la même feuille des deux côtés de la porte : rien n\'y change en passant', () => {
@@ -63,7 +65,8 @@ describe('T556 : la rue Royale et la Madeleine', () => {
     for (const n of ['z-sol', 'z-peinture', 'z-bordure', 'z-mur', 'z-mur-dos']) { const m = p => p.mats.find(q => q.nom === n); expect(m(rue.paquet), n).toEqual(m(place.paquet)); }
   });
   it('rien de perdu : solides, arbres et mobilier du lieu d\'avant (v22), chacun d\'un seul côté', () => {
-    expect([paquet.sim.solides.length, paquet.inst[0].poses.length / 5, paquet.vie.mobilier.length]).toEqual([282, 86, 146]);   // T563 : six boîtes d'arceau au lieu d'une (+5), plus de boîte des scooters (-1)
+    expect([paquet.sim.solides.length, paquet.inst[0].poses.length / 5, paquet.vie.mobilier.length]).toEqual([276, 86, 146]);   // T601 : les six boîtes des chaînes en travers du boulevard Malesherbes parties avec la coupe de l'annexe (-6)
+    //   // T563 : six boîtes d'arceau au lieu d'une (+5), plus de boîte des scooters (-1)
     const compte = tag => paquet.sim.solides.filter(s => s.tag === tag).length;
     expect(['zone-banc', 'zone-kiosque', 'zone-terrasse', 'zone-reverbere', 'zone-feu', 'zone-arbre'].map(compte)).toEqual([7, 12, 3, 38, 10, 86]);
     // T566 : une terrasse de moins, deux haies devant chacun de trois commerces, six longueurs de chaîne au boulevard Malesherbes
@@ -75,6 +78,8 @@ describe('T556 : la rue Royale et la Madeleine', () => {
       const p = z.paquet, tri = p.mailles.reduce((t, m) => t + (m.modele ? 0 : m.tri), 0), appels = p.mailles.filter(m => !m.modele).length;
       expect(tri).toBeLessThan(60000); expect(appels).toBeLessThanOrEqual(40); expect(p.gpu / 1048576).toBeLessThan(24); expect(p.octets).toBeLessThan(2097152);
     }
-    expect(EXCEPTIONS.some(e => /^budget/.test(e.regle) && ['royale', 'madeleine'].includes(e.zone))).toBe(false);
+    // T609 (`rues-liaison.md`, « Décision après T601 ») : la place, lieu à plusieurs portes, a une exception d'appels, 55 au plus ; aucune autre exception de budget
+    const budgets = EXCEPTIONS.filter(e => /^budget/.test(e.regle) && ['royale', 'madeleine'].includes(e.zone));
+    expect(budgets.map(e => [e.zone, e.regle])).toEqual([['madeleine', 'budget-appels']]); expect(budgets[0].max).toBeLessThanOrEqual(55);
   });
 });

@@ -19,7 +19,7 @@
   "annexes": [
    {
     "voisin": "malesherbes",
-    "version": 1,
+    "version": 2,
     "coupe": {
      "large": 19.5
     },
@@ -73,7 +73,7 @@
      22,
      150
     ],
-    "pixels": 400,
+    "pixels": 2000,
     "yeux": [
      4,
      110,
@@ -83,10 +83,8 @@
     "fondre": {
      "z-mur-ombre": "z-mur-dos"
     },
-    "sans": [
-     "volumes",
-     "feuilles"
-    ],
+    "sans": [],
+    "troncs_plats": 40,
     "barriere": [
      -15.0,
      18.8,
@@ -1183,6 +1181,6 @@
  },
  "sha256": "64880cbe5837f60477ebf74d9eaa2c2c35dc0f4d7e39f460bdf770fe1af831d3",
  "annexes": {
-  "augustin-malesherbes-v1.txt": "41c54aeebdfddff7aa61e77cd2eaabf3c437af1770ada3a205821605d950b972"
+  "augustin-malesherbes-v2.txt": "6f844bb061111ab7355f558211ff7c050923bccee2c311842506d407eeaec53a"
  }
 }

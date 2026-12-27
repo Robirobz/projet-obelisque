@@ -189,3 +189,9 @@ Carrefour de la rue Tronchet (27 déc. au soir) : tout est posé, `mathurins` et
 - **T671** : `pepiniere`, pignon aveugle au nord-est du bloc nord-ouest, vu de la cour de Rome (T606), puis les deux annexes refaites.
 - **T672** : bouche de la rue Vignon sur la rue Tronchet (T607) : mur de fond nu à l'angle, commerces et façades qui changent à l'ouverture, toits en double.
 - Restent après `malesherbes` : trois passages `pepiniere`–`augustin` (avec `carrefour` dans `augustin`), `mathurins`–`augustin`, `vignon`–`madeleine`.
+
+## T609
+
+Noms de T604 appliqués dans `malesherbes` (paquet v5). État des deux portes du boulevard : `malesherbes.md`, « T609 » (celle de Saint-Augustin est encore barrée par une clôture d'`augustin`).
+
+**Décidé après T609** : `augustin` a droit à la même exception d'appels que `madeleine` (lieu à plusieurs passages, 42 aujourd'hui, 55 au plus, mêmes conditions). **T673** : rendre `malesherbes` traversable aux deux bouts (clôture de Saint-Augustin, `t556-raccord`, `sansPlace`, à pied et en voiture). **T674** : immeuble de verre (21-23) et banque moderne, avec les corrections de la relecture, avant la PR.

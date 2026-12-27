@@ -60,7 +60,7 @@ Position = côté et milieu de la devanture dans le repère de la rue ; longueur
 | SO 393 | 9 | vêtements homme | Anthony Garçon | Octave Germain | noir, blanc, vitrines blanches ; porte cochère bleue à côté (y 386) | costumes | photo 2025-04 |
 | SO 405 | 6 | restauration fermière | Label Ferme | La Belle Fermière | bois clair, vert | cageots | OSM 06/25 ; devanture sombre en photo 2025-04 |
 | SO 429 | 6 | chaussures homme | Finsbury | Finchley | bleu nuit, or | souliers | photo 2025-04 |
-| SO 434 | 4 | opticien | Adam Vision | Optique Ève | blanc, noir | montures | OSM 06/25 ; non lu en photo |
+| SO 434 | 4 | opticien | Adam Vision | Optique Pomme d'Ève | blanc, noir | montures | OSM 06/25 ; non lu en photo |
 | SO 444 | 11 | boulangerie | Paul | Paulino | noir, stores noirs, terrasse | pains | photo 2025-04 |
 | NE 22 | 20 | hôtel (n° 4) | Fauchon L'Hôtel | Hôtel Faucheval | pierre, bandeau cuivre, lettres roses sur noir | hall | à l'estime (OSM) ; front en retrait, x 29, caché par les arbres du terre-plein en photo 2024-11 |
 | NE 110 | 12 | voitures électriques | VinFast | Vinvolt | sombre, lettres blanches | une voiture | photo 2025-06 (de loin) |
@@ -79,6 +79,6 @@ Position = côté et milieu de la devanture dans le repère de la rue ; longueur
 | NE 415 | 7 | agence immobilière (n° 32) | Largier (remplace Agence des Ambassades) | Agence immobilière | pierre, cadres bruns, or | fiches | photo 2025-04 |
 | NE 422 | 4 | tabac | (tabac) | Tabac | brun, rouge | comptoir | photo 2025-04 |
 | NE 426 | 4 | brasserie | La Perle Noire | La Nacre Noire | noir, stores noirs, or, terrasse | tables | photo 2025-04 |
-| NE 450 | 7 | chaussures homme | Rudy's | Rodolphe | bandeau de pierre claire, lettres noires | souliers | photo 2025-04 |
+| NE 450 | 7 | chaussures homme | Rudy's | Rodrigue Pasdeloup | bandeau de pierre claire, lettres noires | souliers | photo 2025-04 |
 | NE 457 | 5 | restaurant libanais | Royal Liban | Cèdre Royal | noir, store noir | tables | photo 2025-04 |
 | NE 464 | 8 | bar | Comptoir Malesherbes | Comptoir du Boulevard | store crème (le vrai est rayé noir et blanc), lettres noires, terrasse | zinc | photo 2025-04 |
