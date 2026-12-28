@@ -30,9 +30,10 @@ const DOSSIER = path.resolve(import.meta.dirname, '../../public/zones');
 /** Catalogue et paquet d'un lieu, lus comme la page les lit. `avecAnnexes` faux (T684) : le paquet principal entier, comme le jeu le
  *  dessine tant qu'aucun voisin n'est montré (les devantures qu'un voisin redessine y sont encore). */
 export async function charger(nom, avecAnnexes = true, autre) {
-  // `autre` (T716) : { fichier, version } d'un paquet hors du dossier publié, une ancienne version sortie de Git par exemple
+  // `autre` (T716) : { fichier, version } d'un paquet hors du dossier publié, une ancienne version sortie de Git par exemple ;
+  // les essais écrivent `[…].map(charger)`, qui passe ici le tableau : sans `fichier`, il est ignoré
   let cat = [...ZONES, ...HORS_JEU].find(z => z.nom === nom);
-  if (cat && autre) cat = { ...cat, version: autre.version };
+  if (cat && autre?.fichier) cat = { ...cat, version: autre.version };
   if (!cat) throw new Error(`lieu inconnu : ${nom} (catalogue : ${[...ZONES, ...HORS_JEU].map(z => z.nom).join(', ')})`);
   const fichier = autre?.fichier ?? path.join(DOSSIER, nomPaquet(cat));
   const texte = fs.readFileSync(fichier, 'utf8');
