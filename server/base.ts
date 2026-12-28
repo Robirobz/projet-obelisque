@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto';
 import pg from 'pg';
 import { RECORDS_N } from '../shared/records';
+import { TABLES } from './schema';
 
 export const empreinte = (s: string): string => createHash('sha256').update(s).digest('hex');
 
@@ -53,14 +54,6 @@ export function baseMemoire(temps: Rangee[] = []): Base {
   };
 }
 
-const TABLES = `
-create table if not exists leaderboard (id bigserial primary key, epreuve text not null, pseudo text not null, cle text not null,
-  secondes double precision not null, cree_le timestamptz not null default now(), annule boolean not null default false,
-  trace text not null, version text not null default '');
-create table if not exists pseudos (cle text primary key, pseudo text not null, empreinte text not null, code text not null,
-  cree_le timestamptz not null default now());
-alter table leaderboard add column if not exists empreinte text not null default '';
-create index if not exists leaderboard_empreinte on leaderboard (empreinte);`;
 // T727. L'empreinte des lignes qui n'en ont pas (écrites par un serveur d'avant), toujours avant d'effacer une trace ; puis l'effacement. Rejouables.
 const MENAGE = `
 update leaderboard set empreinte = encode(sha256(convert_to(trace, 'UTF8')), 'hex') where empreinte = '' and trace <> '';

@@ -10,7 +10,7 @@
 // origin/main ; carte dans test/impact.mjs ; le rendu ou un fichier sans règle demande toute la passe profonde).
 // --vues : captures du banc chaud (qa/chaud/).
 // Options : --fast (tsc, vitest, build) · --lot=i/n (vitest : une part des fichiers, pour la CI) · --only=a,b (toutes passes) · --profond · --impact[=réf] · --vues · --skip=a,b · --seq=nom[,nom] (anim) · --jobs=N (1 = à la suite) · --paquet (étapes d'actions avec les personnes du paquet T74)
-//           --lieu <nom> [<nom>…] (T364 : le temps de faire un lieu, sous la minute : son contrôle, les essais des zones, tsc, docs ; `--fast` en entier une fois à la fin)
+//           --lieu <nom> [<nom>…] (T364 : le temps de faire un lieu, sous la minute : son contrôle, les essais des zones, tsc, docs, garde de la base ; `--fast` en entier une fois à la fin)
 //           --resume (même code exigé : commit, diff et fichiers non suivis identiques) · --keepGoing · --lockWait=<min> (défaut 45)
 // Ports : MULTI_PORT (multi, défaut 2599) ; HD_PORT (hd) vaut MULTI_PORT + 100 si MULTI_PORT est donné et HD_PORT non ; de même
 // PROCHES_PORT (proches) vaut MULTI_PORT + 200, T83_PORT (t83) MULTI_PORT + 300.
@@ -36,6 +36,7 @@ const node = f => ['node', [`test/${f}.mjs`]];
 // deux fois : personnes de base, puis personnes du paquet (T74), dont le squelette est ajouté après la création des poses
 const deuxCorps = f => ['sh', ['-c', `node test/${f}.mjs && node --import ./test/avec-paquet.mjs test/${f}.mjs`]];
 const STEPS = [
+  { name: 'base', cmd: ['node', ['test/garde-base.mjs']], fast: true },   // T728 : structure de la base hors de server/schema.ts
   { name: 'tsc', cmd: ['npx', ['tsc', '--noEmit']], fast: true },
   { name: 'vitest', cmd: ['npx', ['vitest', 'run', '--reporter=default', '--reporter=json', '--outputFile.json=../qa/.logs/vitest.json', '--reporter=./test/durees.mjs', ...(typeof opt.lot === 'string' ? [`--shard=${opt.lot}`] : [])]], fast: true },
   { name: 'build', cmd: ['npx', ['vite', 'build']], fast: true },
@@ -141,7 +142,7 @@ if (opt.impact && !opt.profond && !opt.only) {
   console.log(`impact (${ref}) : ${files.length} fichier(s) ; ${tout ? `passe profonde entière (rendu ou sans règle : ${parRendu.slice(0, 4).join(', ')}${parRendu.length > 4 ? '…' : ''})` : `étapes profondes : ${STEPS.filter(s => !s.rapide && etapes.has(s.name)).map(s => s.name).join(', ') || 'aucune'}`}`);
 }
 if (opt.fast) steps = STEPS.filter(s => s.fast);
-if (lieu) steps = STEPS.filter(s => s.lieu || s.name === 'tsc' || s.name === 'docs').map(s => ({ ...s, fast: false }));
+if (lieu) steps = STEPS.filter(s => s.lieu || s.name === 'base' || s.name === 'tsc' || s.name === 'docs').map(s => ({ ...s, fast: false }));
 if (opt.only) steps = steps.filter(s => list(opt.only).includes(s.name));
 if (opt.skip) steps = steps.filter(s => !list(opt.skip).includes(s.name));
 // --paquet : les étapes d'actions jouent avec les personnes du paquet (T74, avec-paquet.mjs) ; --impact le prend de lui-même
