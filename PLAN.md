@@ -1,6 +1,6 @@
 # Projet Obélisque — shared plan
 
-The single place where every agent reads what is open and who is on it. `CLAUDE.md` and `docs/domaines/` explain why. What is finished (done list, log, closed backlog, past decisions) is in `PLAN-archive.md`.
+What is open and who is on it. `CLAUDE.md` and `docs/domaines/` explain why. What is finished (done list, log, closed backlog, past decisions) is in `PLAN-archive.md`.
 
 ## How to use this file
 
@@ -18,8 +18,9 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | What | Since |
 |---|---|---|
-| H7 | The game publishes itself at https://guillim.github.io/projet-obelisque/ (live since 23 Dec): try it on his iPhone. The card on his blog's `/about` opens that address; the old copy at `/products/obelisque/` stays online, unlinked | 23 Dec |
+| H7 | The game publishes itself at https://guillim.github.io/projet-obelisque/ (live since 23 Dec): try it on his iPhone. The card on his blog's `/about` opens that address | 23 Dec |
 | H8 | Louvre: redeploy the Render server (cuts games; closed online until then)? `ab` run? Try it on his iPhone (arc, pyramid, quays) | 27 Dec |
+| H9 | List of allowed real people: turn on "Require review from Code Owners" and add himself to the bypass list (`livraison.md`) | 28 Dec |
 
 ## Next (ordered)
 
@@ -27,7 +28,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|---|---|
 | T595 | **Connecting streets** (priority): `rues-liaison.md` | doing | orchestrator | |
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
-| T722 | **Shop names closer to the real ones** (owner, 28 Dec; includes T721, Carrouf): brands 1–2 letters away or a pun, one table in `docs/lieux/commerces.md`; small independents under their real name | review | builder-visual | 28 packs rebuilt, signs only. Left: names not searched on the web or INPI; six streets seen in game, the others only in the atlas; Carrouf Express is in the table but its stretch of rue d'Amsterdam (`BAS_POSES`, `clichy.py`) has no shops drawn yet |
+| T722 | **Shop names closer to the real ones** (owner, 28 Dec; includes T721, Carrouf): brands 1–2 letters away or a pun, one table in `docs/lieux/commerces.md`; small independents under their real name | review | builder-visual | 28 packs rebuilt, signs only. Left: names not searched on the web or INPI; six streets seen in game, the rest in the atlas; Carrouf Express's stretch of rue d'Amsterdam (`BAS_POSES`, `clichy.py`) has no shops yet |
 | T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places): `docs/lieux/maubeuge.md` | review | builder-visual | Branch `claude/charming-gauss-d1gxvh`, level with `main` (PR #289). Open from boulevard Haussmann to the viaduct, one row per place below. Last pass 28 Dec: no player pocket left at the junctions, far views of the neighbours up to date, walked both ways. Left: « Restes »; redeploy the server for level 14. Not run: rendering suites, whole vitest, iPhone |
 | T720b | `npm run raccord -- <parent> <child>`: builds, judges the join (`controle.md`) | review | builder | 15 to 31 s without building; blocks, or only advises |
 | T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | review | builder-visual | T710 |
@@ -288,7 +289,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B378 | Carried things in a hug or a hold (T158): they fade out for both people instead of being avoided; make the partner's hands land on the backpack (the hug's trunk template of `calin.ts` grown by the bag) so the bag can stay |
 | B379 | Patterns and carried things on the ten fallback profiles (T158: pack bodies only; without the pack nobody has a pattern or an object, nor the player his jersey) |
 | B382 | Server: joining and leaving in a loop starves it: a cadence on `bonjour`, or props in one message (full text: `PLAN-archive.md`) | T156 review, 24 Dec |
-| B383 | Multiplayer server: the 24 h traffic guard (`server/garde.ts`) also counts HTTP answers, so a loop of plain `GET /health` can lock players out for 24 h. Fix: count sockets only. 500 MB a day is 15 GB a month, over the 5 GB: `TRAFIC_PLEIN` can be lowered in Render without code | T156 review, 24 Dec |
+| B383 | Server: the 24 h traffic guard counts HTTP answers too, so a `GET /health` loop can lock players out: count sockets only (full text: `PLAN-archive.md`) | T156 review, 24 Dec |
 | B627 | T316: reserve passers-by of a zone and seated people who saw a blow do not step away | later |
 | B664 | A person who talks, at the 14/16 m body swap: a hand moves up to 11 cm in the swap frame at some instants of the talk loop (same on the base without T304; bench, two people) | later |
 | B690 | T350: zone passers-by given loop 4 (`vie-zones.ts`) keep one frozen image beyond 14 m: give them a turn of talk |
