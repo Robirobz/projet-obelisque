@@ -22,7 +22,7 @@ export class AppuiLong {
     this.depart.x = x; this.depart.y = y;
     this.minuteur = setTimeout(() => { this.minuteur = null; this.fait(this.depart.x, this.depart.y); }, APPUI_MS);
   }
-  bouger(id: number, x: number, y: number): void { if (this.doigts.has(id) && Math.hypot(x - this.depart.x, y - this.depart.y) > TOLERANCE) this.abandonner(); }
+  bouger(id: number, x: number, y: number): void { if (this.doigts.has(id) && det.hypot(x - this.depart.x, y - this.depart.y) > TOLERANCE) this.abandonner(); }
   lever(id: number): void { if (this.doigts.delete(id)) this.abandonner(); }
   oublier(): void { this.doigts.clear(); this.abandonner(); }
   private abandonner(): void { if (this.minuteur !== null) clearTimeout(this.minuteur); this.minuteur = null; }
@@ -44,7 +44,7 @@ export function viser(L: readonly Lieu[], x: number, y: number, R: number): { x:
     const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180), u = (x - bx) * c + (y - by) * s, v = (y - by) * c - (x - bx) * s;
     const m = (t: number, demi: number) => Math.max(-demi + WALKER_R + 0.05, Math.min(demi - WALKER_R - 0.05, t)), cu = m(u, w), cv = m(v, h);
     // déjà dedans (même au bord) : le point reste le sien
-    const dedans = Math.abs(u) <= w && Math.abs(v) <= h, q = dedans && dansAire(x, y, WALKER_R) ? 0 : Math.hypot(cu - u, cv - v);
+    const dedans = Math.abs(u) <= w && Math.abs(v) <= h, q = dedans && dansAire(x, y, WALKER_R) ? 0 : det.hypot(cu - u, cv - v);
     if (q <= d) { d = q; best = q === 0 ? { x, y } : { x: bx + cu * c - cv * s, y: by + cu * s + cv * c }; }
   }
   return best;
@@ -53,7 +53,7 @@ export function viser(L: readonly Lieu[], x: number, y: number, R: number): { x:
 export function nomDe(L: readonly Lieu[], x: number, y: number): string {
   const [e, n] = versNord(x, y), ici = L.filter(l => l.ouvert && surLieu([l], e, n));
   let t = '', d = Infinity;
-  for (const l of ici.length ? ici : L) for (const q of l.noms) if (!q.signe) { const r = Math.hypot(q.p[0] - e, q.p[1] - n); if (r < d) { d = r; t = q.t; } }
+  for (const l of ici.length ? ici : L) for (const q of l.noms) if (!q.signe) { const r = det.hypot(q.p[0] - e, q.p[1] - n); if (r < d) { d = r; t = q.t; } }
   return t;
 }
 /** Le repère d'une entrée secrète sous le doigt (rond ou nom), le plus proche ; null sinon. `x`, `y` : pixels de la carte. */
@@ -61,7 +61,7 @@ export function entreeSous(poses: readonly Pose[], x: number, y: number): string
   let s: string | null = null, d = ROND + 12;
   for (const p of poses) {
     if (!p.r || !porteDe(p.nom.signe ?? '')) continue;
-    const surNom = p.c >= 0 && x >= p.x - 4 && x <= p.x + p.w + 4 && Math.abs(y - p.y) <= 11, q = surNom ? 0.5 * ROND : Math.hypot(x - p.r[0], y - p.r[1]);
+    const surNom = p.c >= 0 && x >= p.x - 4 && x <= p.x + p.w + 4 && Math.abs(y - p.y) <= 11, q = surNom ? 0.5 * ROND : det.hypot(x - p.r[0], y - p.r[1]);
     if (q < d) { d = q; s = p.nom.signe!; }
   }
   return s;
