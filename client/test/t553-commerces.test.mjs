@@ -126,6 +126,8 @@ describe('T553, T557 : les noms', () => {
     const nu = s => s.normalize('NFD').replace(/[^A-Za-z0-9]/g, '').toLowerCase();
     const ecart = (a, b) => { let L = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const M = [i]; for (let j = 1; j <= b.length; j++) M[j] = Math.min(L[j] + 1, M[j - 1] + 1, L[j - 1] + (a[i - 1] !== b[j - 1])); L = M; } return L[b.length]; };
     for (const [vrai, jeu] of table) expect(ecart(nu(vrai), nu(jeu)), `${vrai} / ${jeu}`).toBeGreaterThanOrEqual(2);
+    // T714 : le théâtre de la rue des Mathurins (`docs/details-mathurins.md`, | s | Métier | Réel | Jeu | …) portait son vrai nom
+    const salle = lire('docs/details-mathurins.md').split('\n').filter(l => /^\| [\d,–]+ N \| théâtre \(36\)/.test(l)).map(l => l.split('|').slice(3, 5).map(v => v.trim())); expect(salle.length).toBe(1); table.push(...salle);
     // T571 : et de deux sons, à peu près : « Gérard Dorelle » et « Krispy Crumb » différaient assez à l'œil, pas à l'oreille
     const son = v => nu(v).replace(/in$/, '5').replace(/eaux?|aux?/g, 'o').replace(/ou|oo/g, 'u').replace(/ph/g, 'f').replace(/qu|ck|c(?![eiyh])|q/g, 'k').replace(/c(?=[eiy])/g, 's').replace(/y/g, 'i').replace(/h|(?<=m)b$/g, '').replace(/ai|ei/g, 'e').replace(/ee/g, 'i').replace(/(.)\1+/g, '$1').replace(/e?s?$/, '');
     for (const [vrai, jeu] of table) expect(ecart(son(vrai), son(jeu)), `à l'oreille, ${vrai} / ${jeu} : ${son(vrai)} / ${son(jeu)}`).toBeGreaterThanOrEqual(2);

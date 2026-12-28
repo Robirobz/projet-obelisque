@@ -252,7 +252,7 @@ Les trois passages `pepiniere`–`augustin` (rue de la Pépinière, rue de l'Arc
 
 ## T710 : `mathurins`–`augustin` (28 déc.)
 
-Quatrième et dernier passage de la rue des Mathurins : par la rue Pasquier, à la bouche du boulevard Haussmann (détail : `mathurins.md`, « T710 »). `carrefour` d'`augustin` : `haussmann`, `pepiniere`, `mathurins`. Reste `horsJeu` jusqu'à la relecture.
+Quatrième et dernier passage de la rue des Mathurins : par la rue Pasquier, à la bouche du boulevard Haussmann (détail : `mathurins.md`, « T710 »). `carrefour` d'`augustin` : `haussmann`, `pepiniere`, `mathurins`. Au catalogue depuis T714 (`mathurins.md`) ; `vignon` reste `horsJeu`.
 
 - **Leçon du raccord plein** : quand le voisin n'a plus de place, le lieu qui en a prend la rue de liaison entière et la porte se met à son bout ; le voisin garde son dessin en `garde`, retiré quand l'autre est montré.
 - **Porte en biais** : `t550-portes` mesurait le jeu depuis le bord le plus proche ; à la porte de la rue Tronchet (20 degrés) la voiture touche 0,8 m plus loin, sans traverser la barrière dessinée. Le jeu se mesure maintenant entre le cercle avant et le bord de l'aire.

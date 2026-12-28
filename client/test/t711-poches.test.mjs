@@ -3,9 +3,10 @@
 // couvre pas. Puis, avec le mobilier du paquet, la traversée du carrefour de Châteaudun à pied, dans les deux sens.
 import { afterEach, describe, expect, it } from 'vitest';
 import { boiteAire, desinscrire, inscrire, ZONES } from '@shared/zones';
-import { boxU, boxV, fermerZone, ouvrirZone, staticGap } from '@shared/world';
-import { DEFAULT_WALKER, makeWalker, stepWalker, WALKER_R } from '@shared/walker';
+import { boxU, boxV, fermerZone, ouvrirZone } from '@shared/world';
+import { WALKER_R } from '@shared/walker';
 import { charger, monter } from './lieu/monde.mjs';
+import { libre, plageLibre, pousser } from './lieu/passage.mjs';
 
 const RUE = ['fayette', 'peletier', 'maubeuge1', 'maubeuge2', 'maubeuge3', 'maubeuge4'], cat = n => ZONES.find(z => z.nom === n);
 /** Les boîtes où l'on marche, dans l'ordre où on les longe : [nom, boîte, cap de la rue], du carrefour La Fayette au viaduc. Le cap de la première boîte d'un lieu est celui de sa porte
@@ -14,8 +15,6 @@ const PAN = 4.05, axe = (c, i) => (i ? (90 + (c.aire[i][4] ?? 0)) * Math.PI / 18
 const BOITES = RUE.flatMap(n => cat(n).aire.map((a, i) => [`${n} ${i + 1}`, boiteAire(a), axe(cat(n), i)]).filter(([, b]) => Math.min(b.hw, b.hh) > PAN));
 /** Les aires de la rue, et celle d'`opera` où l'on rentre au retour. */
 const ouvrirRue = () => { for (const n of ['opera', ...RUE]) { inscrire({ nom: n, aire: cat(n).aire.map(boiteAire), solides: [], trottoirs: [] }); ouverts.push(() => desinscrire(n)); } };
-/** Marche `s` secondes au cap `h` sans lâcher, et rend l'état. */
-function pousser(x, y, h, s) { const w = makeWalker(x, y, h); for (let i = 0; i < s * 60; i++) stepWalker(w, Math.cos(h), Math.sin(h), DEFAULT_WALKER, [], 1 / 60); return w; }
 
 const ouverts = []; afterEach(() => { for (const f of ouverts.splice(0)) f(); });
 
@@ -77,15 +76,11 @@ describe('T711 : aucune poche aux jonctions de la rue', () => {
 describe('T711 (B996) : les voitures garées de `maubeuge4` sont au bord du trottoir', () => {
   it('au moins 4,9 m de chaussée libre d\'un seul tenant tout le long de la seconde boîte', async () => {
     const { cat: c, paquet } = await charger('maubeuge4'), { sim } = monter(c, paquet), b = sim.aire[1];
-    const dansPoly = (p, x, y) => { let d = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < p[i][0] + (y - p[i][1]) * (p[j][0] - p[i][0]) / (p[j][1] - p[i][1])) d = !d; return d; };
+    const bon = libre([{ ...sim, aire: [b] }]);
     const pres = [];
     // du carrefour (22 m après le bas de la boîte) à 6 m du bout
     for (let v = -b.hh + 22; v < b.hh - 6; v += 1) {
-      let l = 0, max = 0;
-      for (let u = -b.hw; u <= b.hw; u += 0.1) {
-        const x = b.x + u * b.ca - v * b.sa, y = b.y + u * b.sa + v * b.ca, bon = !sim.trottoirs.some(p => dansPoly(p, x, y)) && !sim.solides.some(s => Math.abs(s.x - x) < 9 && Math.abs(s.y - y) < 9 && staticGap(s, x, y) < 0);
-        l = bon ? l + 0.1 : 0; max = Math.max(max, l);
-      }
+      const { max } = plageLibre(bon, b.x - v * b.sa, b.y + v * b.ca, b.ca, b.sa, -b.hw, b.hw);
       if (max < 4.9) pres.push(`(${(b.x - v * b.sa).toFixed(0)} ; ${(b.y + v * b.ca).toFixed(0)}) : ${max.toFixed(1)} m`);
     }
     expect(pres).toEqual([]);

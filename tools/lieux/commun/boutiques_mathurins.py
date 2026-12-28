@@ -67,8 +67,8 @@ ER.RUE.update({
     'mt-pharmacie': E('PHARMACIE', (44, 58, 50), BLANC, 'baton', 0.2, 0.3), 'mt-canberra': E('HÔTEL CANBERRA OPÉRA', (232, 226, 212), (40, 44, 60), 'baton', 0.16, 0.24, part=0.6),
     # rue de l'Arcade
     'mt-encrier': E("L'Encrier", (36, 98, 106), (240, 230, 204), 'main', 0.18, 0.14, 0.16, part=0.68), 'mt-nouilles': E('NOUILLES & PERLES', (24, 22, 24), (244, 130, 170), 'baton', 0.18, 0.2, part=0.6),
-    # les théâtres : le monument garde son nom, l'autre n'a que son métier ; la plaque de rue
-    'th-mathurins': E('Les Mathurins', ENDUIT, CUIVRE, 'main', 0.2, 0.14, 0.24, part=0.74), 'th-lame': E('MATHURINS', TERRE, BLANC, 'baton', 0.24, 0.34, part=0.7),
+    # les théâtres : le premier a un nom de jeu (T714), l'autre n'a que son métier ; la plaque de rue
+    'th-mathurins': E('Les Tambourins', ENDUIT, CUIVRE, 'main', 0.2, 0.14, 0.24, part=0.74), 'th-lame': E('TAMBOURINS', TERRE, BLANC, 'baton', 0.24, 0.34, part=0.7),
     'th-michel': E('THÉÂTRE', FRISE, BLANC, 'plume', 0.2, 0.6, part=0.7), 'th-bande': E('THÉÂTRE', ROUGE, BLANC, 'baton', 0.24, 0.34, part=0.7), 'mt-plaque': E('RUE DES MATHURINS', (24, 52, 128), BLANC, 'baton', 0.2, 0.2, part=0.6)})
 BO.BOUTIQUES.update({
     'mt-provence': B('coiffure', 'E', PIERRE, 'mt-provence', pierre=True, cadre=(70, 70, 74), bas=0.3), 'mt-piada': B('tables', 'E', NOIR, 'mt-piada', cadre=(64, 62, 62), porte=0.25),
@@ -78,7 +78,7 @@ BO.BOUTIQUES.update({
     'mt-tavan': B('meubles', 'P', (214, 202, 180), 'mt-tavan', pierre=True, bas=0.9, fond='f-blanc', cadre=(120, 112, 100), porte=0.5), 'mt-ecrins': B('orfevre', 'E', (84, 92, 120), 'mt-ecrins', cadre=(196, 200, 208), bas=0.6, porte=0.85),
     'mt-wicket': B('cafe', 'E', NOIR, 'mt-wicket', 2, cadre=(206, 170, 92), bas=0.9), 'mt-trinitaires': B('hotel', 'E', (198, 198, 192), 'mt-trinitaires', 1, pierre=True, cadre=(40, 40, 44), dr='dr-lune', bas=0.3),
     'mt-allure': B('sport', 'E', NOIR, 'mt-allure', bas=0.25, pieces=('sport1', 'souliers1', 'sport2', 'souliers2')),
-    'mt-chrysope': B('orfevre', 'T', (190, 124, 48), 'mt-chrysope', 1, cadre=(226, 170, 84), bas=0.9, porte=0.85), 'mt-pharmacie': B('savon', 'T', (150, 196, 62), 'mt-pharmacie', dr='dr-croix', cadre=(236, 240, 232), fond='f-flacons', porte=0.8),
+    'mt-chrysope': B('orfevre', 'T', (190, 124, 48), 'mt-chrysope', 1, cadre=(226, 170, 84), bas=0.9, porte=0.85), 'mt-pharmacie': B('savon', 'T', (150, 196, 62), 'mt-pharmacie', cadre=(236, 240, 232), fond='f-flacons', porte=0.8),
     'mt-canberra': B('hotel', 'E', (226, 220, 206), 'mt-canberra', 2, pierre=True, cadre=(60, 60, 64), bas=0.3),
     'mt-encrier': B('bazar', 'T', (36, 98, 106), 'mt-encrier', cadre=(232, 222, 196), pieces=('papiers', 'piles1')), 'mt-nouilles': B('tables', 'T', NOIR, 'mt-nouilles', 3, cadre=(236, 120, 160)),
     'th-mathurins': B('hotel', 'P', (132, 44, 36)), 'th-michel': B('hotel', 'P', (92, 26, 30), rang0=1)})
@@ -92,7 +92,7 @@ class Boutiques(BO.Boutiques):
     """Les commerces de la rue et ses deux théâtres, sur la feuille des boutiques."""
     def __init__(self, V, O, liste, passage=False, arcades=(), plus=None):
         V.renvoi = tuple(v * RENVOI_RUE for v in FC.RENVOI)
-        super().__init__(V, O, liste, passage, arcades, {**(plus or {}), 'f-affiches': PV.pieces()['f-affiches'], **{'ens-' + n: (np.asarray(ER.peindre(n, h)), 1, 1, None) for n, h in GRANDES.items()}})
+        super().__init__(V, O, liste, passage, arcades, {**(plus or {}), 'dr-croix': (np.asarray(ER.drapeau('dr-croix', BO.COTE_DR)), 0.6, 0.6, None), 'f-affiches': PV.pieces()['f-affiches'], **{'ens-' + n: (np.asarray(ER.peindre(n, h)), 1, 1, None) for n, h in GRANDES.items()}})
 
     def poser(self, g, vides, pierre):
         super().poser(g, [q for q in vides if q[3] not in PROPRES], pierre); x0, y0, x1, y1, nx, ny = g

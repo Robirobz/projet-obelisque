@@ -36,13 +36,16 @@ function vues(k) {
 /** Vues de `--court`, prises dans celles de `vues`. */
 const COURT = ['porte, de la place', 'axe, 15 %', 'axe, 50 %', 'fond', 'regard vers la place'];
 
-export async function planche(racine, k, { court = false, libres = [], chemin = [k.cat], horsJeu = false } = {}) {
+/** T720b : `fermees` ([nom, x, y, cap en radians]) : vues prises avant d'ouvrir le dernier lieu de `chemin`, par sa porte `porte` si ce n'est pas celle du catalogue ;
+ *  un quatrième champ d'une vue libre est son nom ; `seuls` : le catalogue
+ *  d'essai, ces lieux-là en chaîne et aucun autre (le premier s'ouvre sans ses parents : bien plus vite au bout d'une longue chaîne). */
+export async function planche(racine, k, { court = false, libres = [], chemin = [k.cat], horsJeu = false, fermees = [], porte = null, seuls = horsJeu ? [k.cat.nom] : null } = {}) {
   const { cat, G, g } = k, nuit = !court && !libres.length, dist = path.join(racine, 'dist'), qa = path.resolve(racine, '../qa/lieu'), t0 = Date.now();
   // toujours reconstruit : une planche d'un `dist/` d'avant ferait juger un autre lieu
   // T385 : un lieu hors du jeu s'ouvre seul, sans son parent, dans un catalogue d'essai écrit le temps de cette construction
   const index = path.resolve(racine, '../shared/lieux/index.ts'), livre = fs.readFileSync(index, 'utf8');
-  if (horsJeu) fs.writeFileSync(index, `import type { ZoneCat } from '../zones';\nimport { lieu } from './${cat.nom}';\nexport const LIEUX: ZoneCat[] = [{ ...lieu.zone, parent: undefined }];\n`);
-  try { execFileSync('npx', ['vite', 'build'], { cwd: racine, stdio: 'ignore' }); } finally { if (horsJeu) fs.writeFileSync(index, livre); }
+  if (seuls) fs.writeFileSync(index, `import type { ZoneCat } from '../zones';\n${seuls.map((n, i) => `import { lieu as l${i} } from './${n}';\n`).join('')}const garde = (z: ZoneCat, parent?: string): ZoneCat => ({ ...z, parent${seuls.length > 1 ? ', liens: undefined, carrefour: undefined' : ''} });\nexport const LIEUX: ZoneCat[] = [${seuls.map((n, i) => `garde(l${i}.zone${i ? `, '${seuls[i - 1]}'` : ''})`).join(', ')}];\n`);
+  try { execFileSync('npx', ['vite', 'build'], { cwd: racine, stdio: 'ignore' }); } finally { if (seuls) fs.writeFileSync(index, livre); }
   fs.mkdirSync(qa, { recursive: true });
   const srv = http.createServer((q, r) => {
     const u = new URL(q.url, 'http://x').pathname, f = u === '/' ? path.join(dist, 'index.html') : /^\/(tex|zones)\/[\w.-]+$/.test(u) ? path.join(dist, u) : null;
@@ -71,7 +74,9 @@ export async function planche(racine, k, { court = false, libres = [], chemin = 
     };
     // approcher chaque porte, de la place jusqu'au lieu (T383 : les zones qu'on traverse s'ouvrent d'abord), et l'attendre ouverte
     const etats = () => p.evaluate(() => window.__game.zones());
-    for (const z of chemin) {
+    for (const c of chemin) {
+      const dernier = c === chemin.at(-1), z = dernier && porte ? { ...c, ...porte, nom: c.nom } : c;
+      if (dernier) for (const [nom, x, y, h] of fermees) { await poser(x, y, h); await prendre(nom); }
       await poser(z.x - z.nx * 20, z.y - z.ny * 20, Math.atan2(z.ny, z.nx));
       const prete = async () => (await etats()).zones.some(q => q.nom === z.nom && ['ouverte', 'dedans'].includes(q.etat));
       for (const fin = Date.now() + 90_000; Date.now() < fin && !await prete();) await avancer(4);
@@ -80,9 +85,9 @@ export async function planche(racine, k, { court = false, libres = [], chemin = 
       if (z.parent) await avancer(90);
     }
     await avancer(20);
-    const L = libres.length ? libres.map(([x, y, deg]) => [`vue ${x} ${y} ${deg}`, x, y, deg * Math.PI / 180]) : vues(k).filter(([nom]) => !court || COURT.includes(nom));
+    const L = libres.length ? libres.map(([x, y, deg, nom]) => [nom ?? `vue ${x} ${y} ${deg}`, x, y, deg * Math.PI / 180]) : vues(k).filter(([nom]) => !court || COURT.includes(nom));
     // une pose libre hors de ce qu'on atteint montre souvent l'intérieur d'un solide : le dire plutôt que de la faire juger
-    for (const [x, y] of libres) if (g[G.c(x, y)] !== 2) console.log(`  ATTENTION vue (${x}, ${y}) : hors de ce qu'on atteint en marchant`);
+    for (const [x, y, , nom] of libres) if (!nom && g[G.c(x, y)] !== 2) console.log(`  ATTENTION vue (${x}, ${y}) : hors de ce qu'on atteint en marchant`);
     for (const [nom, x, y, h] of L) { await poser(x, y, h); await prendre(nom); }
     if (nuit) {
       // la nuit de fête, sur une page neuve au temps tenu à la main (comme `nuit.mjs`), devant la sortie

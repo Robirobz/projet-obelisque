@@ -1,9 +1,8 @@
 {
-  "//": "Rue des Mathurins (T587 brouillon, T588 dessin, T598 d'après photos ; docs/details-mathurins.md) : tenu à la main, hors jeu jusqu'au raccord (T591).",
+  "//": "Rue des Mathurins (T587 brouillon, T588 dessin, T598 d'après photos, T710 rue Pasquier, T714 ouverture ; docs/details-mathurins.md) : tenu à la main.",
   "rang": 28,
-  "horsJeu": "brouillon : porte pas encore ouverte dans la rue Tronchet (T591)",
   "paquet": {
-    "version": 7,
+    "version": 8,
     "constructeur": "boutiques_mathurins",
     "releve": {
       "bbox": [
@@ -650,26 +649,26 @@
         ],
         [
           [
-            68.35,
-            199.14
+            67.11,
+            199.26
           ],
-          14.2,
+          16.7,
           "mt-arome1"
         ],
         [
           [
-            53.62,
-            200.51
+            53.07,
+            200.56
           ],
-          14.4,
+          10.5,
           "mt-arome2"
         ],
         [
           [
-            38.78,
-            201.89
+            39.53,
+            201.82
           ],
-          14.2,
+          15.7,
           "mt-arome3"
         ],
         [
@@ -759,6 +758,26 @@
             ]
           ]
         ]
+      ],
+      "corbeilles_cote": 1,
+      "sans_potelets": [
+        [
+          81.0,
+          208.5,
+          0.6
+        ],
+        [
+          80.1,
+          199.2,
+          0.5
+        ]
+      ],
+      "sans_feux": [
+        [
+          79.35,
+          208.95,
+          0.6
+        ]
       ]
     },
     "annexes": [
@@ -826,7 +845,7 @@
       },
       {
         "voisin": "augustin",
-        "version": 1,
+        "version": 2,
         "portee": 320,
         "coupe": {
           "long": 0,
@@ -1218,7 +1237,7 @@
             840
           ]
         ],
-        "paires": true,
+        "paires": 2,
         "sans_murs": [
           [
             -257.831,
@@ -1251,6 +1270,46 @@
             953.141,
             -226.403,
             946.258
+          ]
+        ],
+        "net": [
+          [
+            [
+              -226.757,
+              947.046
+            ],
+            [
+              -226.466,
+              947.119
+            ],
+            [
+              -228.036,
+              953.323
+            ],
+            [
+              -228.327,
+              953.25
+            ]
+          ]
+        ],
+        "ecarter": [
+          [
+            [
+              -229.4,
+              949.1
+            ],
+            [
+              -228.6,
+              949.1
+            ],
+            [
+              -228.6,
+              949.9
+            ],
+            [
+              -229.4,
+              949.9
+            ]
           ]
         ]
       }
@@ -1323,7 +1382,7 @@
         ]
       ]
     },
-    "remplace": [],
+    "remplace": ["zone-haussmann-repli-murs-dos"],
     "parent": "tronchet",
     "sansPlace": 0,
     "voile": [

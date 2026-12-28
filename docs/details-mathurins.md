@@ -25,7 +25,7 @@ Entrée du dessin (T588). Repère du lieu : `s` = mètres depuis la porte (nu ou
 
 ## Commerces
 
-Nom du jeu : cherchés sur le web le 27 déc. (T598) : aucun commerce trouvé sous « Café des Coulisses » (plusieurs « Les Coulisses », sans le mot café), « Piada Nostra » ni « Chrysope » ; les autres n'ont eu qu'une requête groupée, sans résultat probant : à vérifier à la main, INPI compris. Même commerce, même nom qu'ailleurs : « Comptoir des Lainiers » et « Marionnette » (`lieux/commerces.md`). Théâtre des Mathurins garde son nom (monument) ; l'autre n'a que « THÉÂTRE ». Positions : celles de `style.commerces` (limites d'immeubles du relevé de la Ville). `OSM` = relevé du 27 déc., `T` = registre des terrasses de la Ville, `R` = annuaires.
+Nom du jeu : cherchés sur le web le 27 déc. (T598) : aucun commerce trouvé sous « Café des Coulisses » (plusieurs « Les Coulisses », sans le mot café), « Piada Nostra » ni « Chrysope » ; les autres n'ont eu qu'une requête groupée, sans résultat probant : à vérifier à la main, INPI compris. Même commerce, même nom qu'ailleurs : « Comptoir des Lainiers » et « Marionnette » (`lieux/commerces.md`). Le théâtre du no 36 s'appelle « Les Tambourins » depuis T714 (une salle en activité, pas seulement un monument ; une recherche web du 28 déc. n'a trouvé aucun théâtre parisien de ce nom, INPI à vérifier à la main) ; l'autre n'a que « THÉÂTRE ». Positions : celles de `style.commerces` (limites d'immeubles du relevé de la Ville). `OSM` = relevé du 27 déc., `T` = registre des terrasses de la Ville, `R` = annuaires.
 
 | s (m), rive | Métier | Nom réel | Nom du jeu | Devanture, store, lettres | Enseigne | Vitrine | Source |
 |---|---|---|---|---|---|---|---|
@@ -50,7 +50,7 @@ Nom du jeu : cherchés sur le web le 27 déc. (T598) : aucun commerce trouvé so
 | 0–7,4 N | parfums, angle Tronchet | Marionnaud | Marionnette | pierre, soubassement de bois prune (2018) | bandeau | flacons | photo 2018-05 ; OSM (11/25) |
 | 20–30 N | course à pied (32) | i-Run | Allure Course | noir, rideau noir, lettres blanches et jaunes | bandeau | chaussures | photo 2024-06 ; OSM |
 | 34–63 N | no 34, sans commerce | sans objet | sans objet | pierre crème, hautes fenêtres à grille, entrée de parc de stationnement (s = 42) | sans objet | sans objet | photo 2018-05 (échafaudage), 2024-06 |
-| 63,3–74,7 N | théâtre (36) | Théâtre des Mathurins | Théâtre des Mathurins | voir ci-dessus | nom en façade, bannière | affiches inventées | photo 2018-05, 2024-06 ; Mérimée |
+| 63,3–74,7 N | théâtre (36) | Théâtre des Mathurins | Les Tambourins | voir ci-dessus | nom en façade, bannière | affiches inventées | photo 2018-05, 2024-06 ; Mérimée |
 | 75,3–86,7 N | théâtre (38) | Théâtre Michel | « Théâtre » | voir ci-dessus | frise, bannière | affiches inventées | photo 2018-05, 2024-06 |
 | 87–97 N | porte cochère noire, mur | sans objet | sans objet | pierre | sans objet | sans objet | photo 2018-05, 2024-06 ; le coiffeur relevé [R] au no 40 (Atelier Persona) n'y est pas : retiré |
 | 97,4–103 N | orfèvre, arts de la table | Chrysalia | Chrysope | devanture de bois, rouge en 2018, ocre miel en 2024, lettres or | bandeau de bois | argenterie | photo 2018-05, 2024-06 |
@@ -69,7 +69,7 @@ Repère : `v` = mètres depuis la bouche du boulevard, vers le sud. Sens unique 
 
 | v (m), rive | Métier | Nom réel | Nom du jeu | Devanture | Source |
 |---|---|---|---|---|---|
-| 0–45 E | cosmétiques à préparer soi-même | Aroma-Zone | Aroma-Sphère | bois bleu nuit continu sur trois vitrines, lettres blanches, alvéoles de flacons | photo 2025-07 |
+| 0–45 E | cosmétiques à préparer soi-même | Aroma-Zone | Aroma-Sphère | bois bleu nuit continu sur trois vitrines, lettres blanches, alvéoles de flacons ; en jeu, trois devantures différentes (T714, inventé) : l'enseigne, « Atelier des Mélanges », « Savons et Bougies » | photo 2025-07 |
 | 45–69 E | maroquinier, bureaux | Lancel | Lancelot | immeuble de pierre blanche, fenêtres à grille, portail sombre vers 50 m, bannière noire | photo 2024-11 |
 | angle Mathurins, S-E | traiteur japonais | sans nom lu | Hakomidi | voir ci-dessus | photo 2025-07 |
 | angle Mathurins, S-O | brasserie | Le Louis XVI | Le Roi Serrurier | devanture rouge, stores bleu nuit, terrasse d'une rangée | photo 2024-11, 2025-07 |

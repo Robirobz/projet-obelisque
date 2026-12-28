@@ -24,9 +24,10 @@ PORTES = ((50.2, 'cochere', 1.3, (26, 24, 28)), (66.0, 'grille', 0.8, None))    
 ER.RUE.update({
     'mt-hako': E('HAKOMIDI', (236, 226, 206), (196, 40, 44), 'baton', 0.22, 0.24, part=0.62), 'mt-serrurier': E('LE ROI SERRURIER', (28, 38, 74), (240, 236, 224), 'baton', 0.2, 0.3, part=0.66),
     'mt-lancelot': E('LANCELOT', (20, 20, 22), BLANC, 'plume', 0.2, 0.4, part=0.7), 'mt-plaque-p': E('RUE PASQUIER', (24, 52, 128), BLANC, 'baton', 0.2, 0.2, part=0.6)})
+ER.RUE.update({'mt-arome2': E('ATELIER DES MÉLANGES', BLEU, BLANC, 'baton', 0.18, 0.2, part=0.6), 'mt-arome3': E('SAVONS ET BOUGIES', (52, 70, 116), (246, 226, 178), 'plume', 0.18, 0.24, part=0.62)})
 BO.BOUTIQUES.update({
-    'mt-arome1': B('huiles', 'E', BLEU, 'arome', dr='dr-comete', cadre=(90, 104, 150), porte=0.2), 'mt-arome2': B('huiles', 'E', BLEU, 'arome', 1, cadre=(90, 104, 150), porte=0.5, pieces=('flacons1', 'bocaux', 'flacons2')),
-    'mt-arome3': B('huiles', 'E', BLEU, 'arome', 2, cadre=(90, 104, 150), porte=0.85, pieces=('coffrets', 'bocaux', 'flacons1')),
+    'mt-arome1': B('huiles', 'E', BLEU, 'arome', dr='dr-comete', cadre=(90, 104, 150), porte=0.2), 'mt-arome2': B('savon', 'P', BLEU, 'mt-arome2', cadre=(222, 226, 232), bas=0.75, porte=0.5, pieces=('flacons1', 'flacons2')),
+    'mt-arome3': B('huiles', 'E', (52, 70, 116), 'mt-arome3', fond='f-boites', cadre=(196, 164, 104), bas=0.35, porte=0.85, pieces=('coffrets', 'pots', 'bocaux')),
     'mt-hako': B('tables', 'T', (232, 150, 124), 'mt-hako', 1, cadre=(236, 226, 206), porte=0.2), 'mt-hako2': B('tables', 'T', (232, 150, 124), 'mt-hako', 2, cadre=(236, 226, 206), porte=None),
     'mt-serrurier': B('brasserie', 'E', (150, 30, 30), 'mt-serrurier', store=(28, 38, 74), cadre=(196, 60, 50), bas=0.6, porte=0.3, terrasse=(0.75,)),
     'mt-serrurier2': B('brasserie', 'T', (150, 30, 30), 'mt-serrurier', 1, store=(28, 38, 74), cadre=(196, 60, 50), bas=0.6, porte=0.5)})

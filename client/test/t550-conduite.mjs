@@ -11,7 +11,7 @@ import * as Z from '../src/zones/zones';
 const { brancherZones, etatZones, imageZones, pasZones } = Z, portesFermees = () => Z.portesFermees();
 
 export const DT = 1 / 60;
-export const H = { t: 100, images: 75, prix: 0.1, cout: 0, reseau: 0.5, ips: 30, enVol: 0, frein: true, roule: true, demandes: [], mobiles: [], niveau: Infinity };
+export const H = { t: 100, images: 75, prix: 0.1, cout: 0, reseau: 0.5, ips: 30, enVol: 0, frein: true, roule: true, demandes: [], mobiles: [], niveau: Infinity, etapes: 0 };
 export const zone = nom => etatZones().find(z => z.nom === nom);
 /** Étapes du chantier de chaque paquet (le compte de ses `yield`, à peu près) : le prix de chacune fait durer le chantier `H.images` images. */
 const ETAPES = { royale: 2170, madeleine: 2190, tuileries: 5230, tronchet: 2030, haussmann: 1980, opera: 1910, havre: 2516, augustin: 1421, garnier: 2350, fayette: 1730, malesherbes: 2300, vignon: 2258, pepiniere: 2428, mathurins: 1960,
@@ -23,7 +23,8 @@ const ETAPES = { royale: 2170, madeleine: 2190, tuileries: 5230, tronchet: 2030,
   // même mesure à la fusion du 27 déc. (elle redonne 2 270, 2 103 et 1 677 à `garnier`, `vendome` et `etoile`)
   peletier: 2177, maubeuge1: 2348, maubeuge2: 2389, maubeuge3: 2700, maubeuge4: 1416 };
 // T625 : un lieu sans compte donnait un prix NaN, donc un chantier sans fin : `garnier` n'ouvrait jamais et l'essai ne voyait pas qu'il tenait la seconde place
-const prix = () => { const z = etatZones().find(q => q.etat === 'chantier'); if (z && !ETAPES[z.nom]) throw new Error(`t550-conduite : pas de compte d'étapes pour ${z.nom}`); return z ? 4 * H.images / ETAPES[z.nom] : 0.1; };
+// T720b : `H.etapes` : le compte admis pour un lieu pas encore compté (`npm run raccord`) ; à 0, l'essai refuse
+const prix = () => { const z = etatZones().find(q => q.etat === 'chantier'); if (z && !(ETAPES[z.nom] ?? H.etapes)) throw new Error(`t550-conduite : pas de compte d'étapes pour ${z.nom}`); return z ? 4 * H.images / (ETAPES[z.nom] ?? H.etapes) : 0.1; };
 const souffler = async () => { for (let i = 0; i < 3; i++) await new Promise(r => setImmediate(r)); };
 /** À appeler dans beforeAll, `vi` de l'essai. */
 export function brancher(vi) {
@@ -36,7 +37,7 @@ export function brancher(vi) {
   vi.stubGlobal('createImageBitmap', async () => ({ width: 4, height: 4, close() {} }));
   vi.spyOn(performance, 'now').mockImplementation(() => { H.cout += H.prix; return H.t * 1000 + H.cout; });
   const scene = new THREE.Scene();
-  for (const nom of ['sol', 'bordure', 'peinture', 't38-vitres', 'ajoure', 'bois-arbre', 'nappe-eau', 'eau-bassin', 'vcFlat', 'vcFlatP', 'vcFlat-efface', 'mur-royale', 'zinc']) {
+  for (const nom of ['sol', 'bordure', 'peinture', 't38-vitres', 'ajoure', 'bois-arbre', 'nappe-eau', 'eau-bassin', 'vcFlat', 'vcFlatP', 'vcFlat-efface', 'vcMetal', 't111-quai', 't38-seine', 'mur-royale', 'zinc']) {
     const mat = new THREE.MeshBasicMaterial(); mat.name = nom; scene.add(new THREE.Mesh(new THREE.BufferGeometry(), mat));
   }
   H.camera = new THREE.PerspectiveCamera(); H.scene = scene;
@@ -56,7 +57,7 @@ export async function poser(x, y, h, v, noms) {
   Object.assign(s, makeCar(x, y, h), { vx: Math.cos(h) * v, vy: Math.sin(h) * v, vf: v }); H.demandes.length = 0;
   return s;
 }
-/** Suit `points` à la vitesse v ; relève les chocs qui comptent, la vitesse la plus basse à moins de 25 m de la porte, le plus fort frein
+/** Suit `points` à la vitesse v (ou à celle du point, son troisième nombre) ; relève les chocs qui comptent, la vitesse la plus basse à moins de 25 m de la porte, le plus fort frein
  *  d'une barrière fermée (1 : aucun) et le nombre de lieux
  *  chargés à la fois. Les deux lignes de `H.frein` sont celles de jeu/pas.ts. */
 export async function rouler(s, points, v, { porte, config = DEFAULT_CAR, apres = () => {} }) {
@@ -66,7 +67,7 @@ export async function rouler(s, points, v, { porte, config = DEFAULT_CAR, apres 
     if (d < Math.max(4, v * 0.25)) { i++; continue; }
     let e = Math.atan2(dy, dx) - s.h; e = Math.atan2(Math.sin(e), Math.cos(e));
     // en virage serré, on lève le pied
-    const veut = Math.min(v, Math.abs(e) > 0.35 ? 9 : v), k = Math.max(-1, Math.min(1, (veut - s.vf) * 0.8));
+    const veut = Math.min(points[i][2] ?? v, Math.abs(e) > 0.35 ? 9 : v), k = Math.max(-1, Math.min(1, (veut - s.vf) * 0.8));
     if (H.frein) { const f = partPermise(s.x, s.y, s.vx, s.vy, ecartV(s) + rayonV(s), portesFermees(), DT); r.frein = Math.min(r.frein, f); s.vx *= f; s.vy *= f; }
     stepCar(s, { steer: Math.max(-1, Math.min(1, e * 2.5)), throttle: Math.max(0, k), brake: Math.max(0, -k), handbrake: false }, config, DT);
     if (s.hit > 0 && !(H.frein && surBarriere(heurt.x, heurt.y, portesFermees()))) r.chocs.push({ v: +s.hit.toFixed(1), x: +heurt.x.toFixed(1), y: +heurt.y.toFixed(1) });
