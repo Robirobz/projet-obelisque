@@ -107,3 +107,7 @@ Paquet v8 (fusion du 27 déc.) : rebâti sur `fayette` v9 ; seules les teintes d
 ## T710, suites : rien n'accroche (28 déc., paquet v12)
 
 Redan du carrefour (766 ; 1498) en pan coupé ; poteaux à 0,95 m ; rangées garées ramenées dans la chaussée, la voiture de (756 ; 1533), à 0,90 m sur une avancée de trottoir, ôtée (20 puis 19). 41 222 puis 40 448 triangles. Essai : `t710-suites.test.mjs` ; détail : `maubeuge.md`, « Restes ».
+
+## Mobilier remis (B1050, 28 déc., paquet v13)
+
+Un réverbère et une corbeille revenus (21 et 7, comme avant T710). Restent ôtées : une borne sans passage de 0,95 m et la voiture à 0,90 m sur le trottoir. Causes et règle : `maubeuge.md`, « Restes ».

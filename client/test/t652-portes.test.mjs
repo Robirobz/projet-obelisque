@@ -7,7 +7,7 @@ vi.mock('../src/zones/inst', async o => ({ ...(await o()), monterCopies: () => (
 // décompresser une fois chaque paquet
 vi.mock('../src/zones/paquet', async o => { const m = await o(), vus = new Map(); return { ...m, decompresser: async f => { const k = f.length + ':' + f[9]; if (!vus.has(k)) vus.set(k, await m.decompresser(f)); return vus.get(k); } }; });
 import { brancher, H, poser, rouler } from './t550-conduite.mjs';
-import { borneLoin, cat, depuis, facadeLointaine, JUSQU_A_OPERA, passer } from './porte-voiture.mjs';
+import { cat, depuis, facadeLointaine, JUSQU_A_OPERA, passer } from './porte-voiture.mjs';
 beforeAll(() => brancher(vi)); afterAll(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 /** Le milieu de la file libre de la rue La Fayette, 1,8 m à droite de l'axe : les potelets et les feux de la piste cyclable vont jusqu'à 0,2 m à
@@ -67,7 +67,7 @@ describe('T652 : la porte de la rue Le Peletier en voiture', () => {
       for (let i = 1; i < R.length; i++) { const r = await rouler(s, [R[i]], Q[i].vif && Q[i - 1].vif ? v : 8, { porte: [0, 0] }); bilan.chocs.push(...r.chocs); bilan.lieux = Math.max(bilan.lieux, r.lieux); bilan.frein = Math.min(bilan.frein, r.frein); bilan.arrive &&= r.arrive; }
       H.image = null; console.log(`RUE ${sens} à ${v} m/s ${JSON.stringify(bilan)} ${JSON.stringify(pres)}`);
       expect([sens, bilan]).toEqual([sens, { chocs: [], lieux: 2, frein: 1, arrive: true }]);
-      expect(Object.keys(pres).length, sens).toBe(lieux.length); for (const n of lieux) expect(pres[n].d, `${sens} ${n} ${pres[n].quoi}`).toBeGreaterThan(borneLoin(n, sens));
+      expect(Object.keys(pres).length, sens).toBe(lieux.length); for (const n of lieux) expect(pres[n].d, `${sens} ${n} ${pres[n].quoi}`).toBeGreaterThan(35);
     }
   }, 600000);
 });

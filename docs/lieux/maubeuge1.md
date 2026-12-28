@@ -103,3 +103,7 @@ Fusion du 27 déc. : les clefs `lorgnon`, `lanterne` et `porche` de `style.bouti
 ## T710, suites : rien n'accroche (28 déc., paquet v10)
 
 Redans de (844 ; 1829) et (728 ; 1645) en pan coupé ; poteaux à 0,95 m ; rangées garées qui passaient la bordure de 0,32 m au plus remises sur la chaussée (25 voitures avant et après). 45 272 puis 43 799 triangles ; la feuille du sol lointain de `maubeuge2` passe de 480 à 308 lignes, à la même finesse (coupe plus courte). Essai : `t710-suites.test.mjs` ; détail : `maubeuge.md`, « Restes ».
+
+## Mobilier remis (B1050, 28 déc., paquet v11)
+
+Un réverbère et une corbeille revenus (22 et 10, comme avant T710), la corbeille à 5,2 m de sa place. Restent ôtées : deux bornes sans passage de 0,95 m. Causes et règle : `maubeuge.md`, « Restes ».

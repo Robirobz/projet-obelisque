@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 7,
+  "version": 8,
   "constructeur": "chapelle",
   "releve": {
    "bbox": [
@@ -731,10 +731,16 @@
     ],
     "demi": true
    },
+   "ombre_voisin": [
+    [
+     -14,
+     -6
+    ]
+   ],
    "fronts_net": [
     [
      -180,
-     -7.0,
+     0.5,
      0.5,
      425
     ],
@@ -747,5 +753,5 @@
    ]
   }
  },
- "sha256": "eca32066c0a2375313b02d4a63fbd25e66aa7a03db7c73c8a7d94cc7161f38b1"
+ "sha256": "47c6148484da619e82778ca96630f87a1fbac6883affe986cf80f5f26df9d817"
 }

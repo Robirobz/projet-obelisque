@@ -8658,7 +8658,11 @@ Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/perso
 - **Regardé** (rendu logiciel, x2, caméra de jeu, ancien et nouveau) : 6, 12, 25 m, en rasant, passage `rivoli`-`rohan`, balcons. Joueur déplacé de 3 cm en 3 cm, quatre images : variation moyenne d'une case de 20 px, 0,57 puis 0,36 à 12 m, 1,22 puis 0,83 à 25 m ; à 6 m 0,66 puis 0,79 et en rasant 6,50 puis 6,28 (les barreaux, désormais visibles, défilent).
 - **Limite.** À partir du niveau 5 les bandes de la feuille se mêlent : l'opacité moyenne passe de 0,19 à 0,31 au dernier niveau.
 - `louvre.py` et `vendome.py` laissent les nouveaux maillages hors de leurs vues lointaines à la prochaine construction ; leurs paquets ne sont pas rebâtis.
-- Non vérifié : iPhone, temps d'image, suites de rendu, vitest entier.
+- Non vérifié : iPhone, suites de rendu (sauf l'`ab` ci-dessous), vitest entier.
+- **Temps d'image mesuré (28 déc., accord du propriétaire pour cet `ab` seul).** `274a374a` contre son parent, chaque build avec ses paquets (`rivoli-v8`/`v9`, vérifié aux requêtes), joueur dans `rivoli` (zone « dedans »). `ab.mjs` ne prend pas les vues d'une zone : script jetable hors Git sur le même harnais (paires appariées, 6 images par mesure), `?zones=1&hd=0&proches=0`, 844 × 390 à x1, boucle gelée à la mesure, SwiftShader, sous le verrou. Deux passes de 16 paires, ordre inversé ; écart apparié médian après contre avant (passe 1 / passe 2) : grille à 2 m +0,6 / −0,2 % ; grille plein cadre (caméra fixe à 2 m) +2,5 / +1,1 % ; en rasant −3,8 / +1,8 % ; milieu de la rue −0,4 / −0,2 % ; témoin sans fer ni balcon +1,1 / +0,1 %. Images de 520 à 860 ms, charge 1 à 15. Appels : + 1 à + 2 par vue, témoin égal. **Sous la limite de 5 % partout ; aucune économie à faire.**
+- **Vue rasante perturbée.** En passe 2, ses 9 premières paires sautaient dans les deux sens (quartile haut +20,6 %) ; les 7 dernières tiennent à 4 % près. Reprise seule, 16 paires, charge 1,6 à 2,3 : 539,1 puis 546,8 ms, +1,3 % (quartiles −0,2 / +3,1).
+- **Portée.** Rendu logiciel : il compte le remplissage du processeur, pas un GPU d'iPhone (mélange, tuiles) ; sans paquets photo ni personnes proches. Images de l'iPhone non mesurées.
+
 ## B882 : sans attendre à la barrière de `galerie` (28 déc.)
 
 Cause mesurée (vrai moteur, vrai catalogue, sans rendu) : de la cour vers le sud, `carrousel` sort de vue vers y -100 (31 m de la barrière) mais ne cédait pas tant que sa règle d'approche jouait (140 m de sa porte), soit jusqu'à y -122 : `galerie` commençait à charger à 9 m. S'y ajoutaient la descente de la barrière (1,2 s) et le paquet demandé d'avance, jeté au bout de 5 s. Sans troisième lieu : `presse` (`relayee`, `cycle.ts`) et `la` (`devancer`). Attentes avant / après (s) : 1,5 m/s, paquet 5 s : 1,53 / ≤ 0,15 ; 3,2 m/s, 2 s : 1,62 ; 5 s : 4,62 ; 10 m/s, 2 s : 3,48 ; 14 m/s, 0,3 s : 2,08 ; après : toutes ≤ 0,15. `t882-attente.test.mjs` : 7 essais, 7 rouges sans le correctif. 32 fichiers d'essais des zones, 307 essais verts (avant la fusion d'origin). Sonde logicielle (7,7 images/s) : `galerie` réseau 0,5 s, décodage 1,5 s, chantier 1,55 s. Non mesuré : iPhone, essais de rendu, une vraie voiture dans les guichets.
@@ -8741,3 +8745,112 @@ Autres lieux (sonde jetable, sans rien rebâtir) : à pied vers chaque boîte `z
 - `t727.test.mjs`, comme `leaderboard.test.mjs`, crée et efface des tables sur une base jetable : exempté.
 - Essayé : une violation réelle posée dans `server/intrus.ts` (SQL sur deux lignes, import de `pg`) fait échouer la garde, l'étape `base` et l'essai « le dépôt passe », puis retirée. `garde-base`, `garde-public`, `leaderboard`, `t727` : 72 réussis, 6 sautés (sans Postgres, avant les derniers ajouts de documentation). tsc et construction du serveur : propres.
 - Non vérifié : la règle GitHub une fois les cases cochées (Code Owners, fusion par les agents du propriétaire, Dependabot), Postgres réel, CI. Non lancé : vitest entier, rendu.
+
+## T580 / B883 : `carree` v5 (28 déc., builder-visual)
+
+**Dérive (B1041)** : `carree` rebâti sans rien changer ne bouge que par ce qu'il prend à `louvre`. Bâti directement. **v4 vers v5** : `sim`, `vie` et 28 entrées identiques (tout le lieu, passage de l'Horloge compris) ; ne changent que `repli-*`.
+
+**Ce qui sautait** : le dallage du passage (`louvre-sol` recouvre `carree-sol` jusqu'à 2,55 m de la porte, 10 cm plus haut), l'épaisseur de l'arcade et le plafond du porche (coupés à x = 1311), les losanges de la pyramide, les arbres et l'arc derrière elle. Écart moyen entre fermée et ouverte, même image, **dans l'arche** (rendu logiciel 633 × 292, niveaux sur 255), et part des pixels à plus de 24 :
+
+| Vue (mètres de la porte, côté cour) | v4 | v5 |
+|---|---|---|
+| 60 m, axe | 1,98 ; 2,5 % | 0,35 ; 0,9 % |
+| 40 m, axe | 2,26 ; 3,0 % | 0,42 ; 0,6 % |
+| 14 m, dans le passage | 9,64 ; 12,0 % | 1,42 ; 1,1 % |
+| 4 m, axe | 14,15 ; 16,3 % | 3,26 ; 3,5 % |
+| 4 m, de biais à gauche | 14,10 ; 15,7 % | 2,38 ; 2,3 % |
+| 4 m, de biais à droite | 13,00 ; 15,1 % | 1,82 ; 1,5 % |
+
+Le reste à 4 m comprend le joueur, qui bouge entre les deux images. Image entière, de biais à 34 m : 0,59 et 1,31 à 0,36 et 0,28. Côté Napoléon, c'est `louvre` qui montre sa copie de `carree`, non touchée : 0,99 à 1,24 à 55 et 60 m sur v4, 0,70 à 2,20 sur v5 (passants compris) ; à 4 m 10,58 et 11,15, passage plus pâle et plafond noir (B1056), mais `carree` s'ouvre à 119 m en marchant.
+
+**Matières** : un premier essai rangeait les murs au soleil dans `z-palais-dos` (teinte 2,75 contre 0,86) : le montant droit de l'arcade blanchissait. Ils gardent leur matière (`a_part`), un essai le tient.
+
+**Grilles** (est et nord, 1688 × 780) : barreaux de 3,6 cm en volume, continus à 6, 12, 25 m et en rasant. B886 sans objet. La grille sud, même code, n'a pas été regardée.
+
+**Coût** : 1 534 660 octets (1 411 352), 51 465 triangles (49 085), 29 maillages (22) et un lot d'arbres. `louvre` fermé : 34 à 44 appels à 60 m, 28 à 39 à 4 m, 2 300 à 2 500 triangles de plus ; ouvert : 62 appels, inchangé. Temps d'image non mesuré.
+
+**Raccord** `louvre` et `carree` (sans rebâtir) : 12 sur 12, 1 avis. **Essais** : six de plus dans `t498`, tous en échec sur v4 ; le plafond de maillages y passe de 26 à 29, la place gardée pour ce repli étant prise.
+
+**Piège de mesure** : dans une image « fermée » simulée, remettre à chaque objet sa visibilité d'avant, pas l'inverse de celle qu'on a forcée : les pièces déjà cachées (`louvre-horloge`, `loin-carree-*`) restaient sinon affichées dans toutes les vues « ouvertes » suivantes. Le script de mesure de `carrousel` v5 avait ce défaut : son tableau ci-dessous est à prendre avec réserve.
+
+## T580 / B909, B883, B1039 : `carrousel` v5 (28 déc., builder-visual)
+
+**Dérive (B1041)** : `carrousel` rebâti sans rien changer ne dérive pas comme `louvre`. `sim`, `vie` et les matières sont identiques, 123 entrées aussi ; ne bougent que les morceaux pris à ses voisins : palais, dos, ombre et sol de `louvre` (v4 vers v7), feuillage de `tuileries`. Bâti directement.
+
+**v4 vers v5, entrée par entrée** : `sim` et `vie` identiques, 120 entrées identiques. Changent : atlas (bande de fer ôtée, 1 280 lignes à 1 216 ; coupe des feuillages identique au pixel, couleurs à 1,2 à 3,5 niveaux sur 255 près, compression), texture `fer`, matière `z-fer`, `carrousel-grille` (152 triangles), deux feuillages réunis (8 874 à 8 798), quatre maillages pris à `louvre`, feuillage de `tuileries` (1 139 à 1 141).
+
+**Porte du Louvre.** Ce qui sautait n'était pas la façade mais le sol : `louvre-sol` recouvre une bande de `carrousel` (x 979 à 1 004), que la copie coupait à la porte. Écart moyen entre fermée et ouverte, même image (844 × 390, rendu logiciel, niveaux sur 255), et part des pixels à plus de 24 :
+
+| Vue | v4 | v5 |
+|---|---|---|
+| à 6 m de la porte | 10,24 ; 23,6 % | 7,29 ; 9,6 % |
+| de biais, 25 m | 2,77 ; 2,8 % | 2,25 ; 1,9 % |
+| au nord, 30 m | 5,58 ; 4,5 % | 5,92 ; 4,0 % |
+| à 140 m (là où elle s'ouvre), axe | 1,92 ; 1,0 % | 2,02 ; 1,2 % |
+| à 140 m, nord | 2,27 ; 0,9 % | 2,40 ; 0,8 % |
+
+À 140 m rien n'est gagné à la mesure : l'écart y était déjà faible, le reste tient au mobilier de la place, absent de la copie. Porte des Tuileries : 1,17 à 1,03 (180 m), 1,54 à 1,48 (210 m). La « fermée » est simulée : les maillages du lieu cachés, la copie montrée, dans la même image.
+
+**Grilles** : vu dans le jeu sur v4, les barreaux disparaissent dès 6 m et ne laissent que deux lisses en pointillé. Continus sur v5 à 6, 12 et 25 m et en vue rasante. 38 demi-panneaux, deux côtés.
+
+**Coût** : 40 appels sur 40 et 59 991 triangles sur 60 000 au pire (40 ; 59 825), 2 090 720 octets sur 2 097 152 (2 086 736), 1 559 444 téléchargés sur 1 600 000. Aux cinq vues de la porte du Louvre, +1 appel et +1 518 à 1 670 triangles (page de v4 prise avant la fusion de #314 : écart non décomposé), au plus 69 appels et 127 000 triangles. Temps d'image non mesuré ici ; rue de Rivoli, même matière : sous 5 % (section B886).
+
+**Raccord** : `tuileries` et `carrousel` 12 sur 12, 1 avis, mêmes lignes que sur v4 ; `carrousel` et `louvre` 12 sur 12, 2 déjà là sur `main`, 1 avis. `carrousel > rohan` quitte les cas connus de `t715-murs` : le vieux mur a disparu.
+
+**Essais** : quatre de plus dans `t496-carrousel`, tous en échec sur v4. **Piège** : une ombre de nuage passe (`nuages.ts`) ; à la même place, un socle va de 177 à 120 en quelques secondes. Ne comparer des tons que dans la même image.
+
+**Restes** : B1045, `louvre.py` doit écarter `carrousel-grille` de son `repli` à son prochain bâti (un appel de trop sinon). B1046, arceaux bas des pelouses encore sur la matière coupée, en tirets de loin ; la feuille de fer n'a pas leur dessin et le paquet est plein.
+
+## B1047, B1049, B1050 : suites de T710, rue de Maubeuge (28 déc., builder-visual)
+
+**Causes.** (1) B1049 : `au_large` faisait glisser une borne avant la pose des arceaux ; dans `maubeuge4`, celle de (1398,75 ; 2747,80) prenait la place de l'arceau de (1398,06 ; 2749,29). Poser les arceaux d'abord ne suffit pas : dans `maubeuge2`, un arceau gagné en tête de liste touchait le plafond de 12 et faisait tomber le dernier groupe. L'ordre est gardé, tout poteau se tient à 0,95 m des arceaux à venir (`rang`, `hors_rang`), et `style.arceaux` règle le plafond. (2) B1050 : `degage` comptait les chaînes de potelets posées 0,55 m au-delà de l'aire (`dehors` les écarte, sauf devant une porte), et un réverbère ou une corbeille ne glissait que de 2 m (`GLISSE_LOIN`). Un poteau sans place s'écrit maintenant au rapport de bâti. (3) B1047 : la coupe ouest de `fronts_net` tombait au milieu d'un immeuble ; le mitoyen du relevé est 0,5 m après la porte.
+
+**Mobilier, avant T710 → après T710 → maintenant** (solides des paquets) : `maubeuge3` feux 9 → 8 → 9, corbeilles 13 → 7 → 13, réverbères 27 → 25 → 27 ; `fayette`, `peletier`, `maubeuge1` un réverbère revenu chacun ; `peletier`, `maubeuge1`, `maubeuge2` une corbeille. Arceaux : `fayette` 0 → 0 → 1, `peletier` 4, `maubeuge1` 12, `maubeuge2` 15 → 15 → 16, `maubeuge3` 7 → 7 → 8, `maubeuge4` 6 → 5 → 8. Vélos de `maubeuge4` : 3 → 1 → 3. Restent ôtées, à raison : dix bornes (moins de 0,95 m de passage) et quatre voitures (B1018).
+
+**Vue lointaine de `maubeuge4`, à l'aller** (banc `t655-portes`) : 47 m à 4 et 8 m/s, 54 m à 14 m/s, contre 33,9 m (29 à pied). `npm run raccord` : 48 m en voiture, 40 m à pied. Marge éprouvée en faussant le compte d'étapes du banc (1 100 au lieu de 1 541) : 44 m à 4 m/s, 41 m à 14 m/s. `borneLoin` est ôté. **Piège** : l'immeuble laissé au voisin ne portait plus d'ombre ici, une bande de soleil barrait la rue à la porte (vue à la capture) ; `ombre_voisin` la rend, la chaussée est au ton de la v7 ; essai dans `t656-raccord`.
+
+**Essais** : `t710-suites` couvre les arceaux et seize pièces remises ; sur les paquets d'avant, 21 échecs sur 47.
+
+**Autres lieux.** `brouillon.py` est commun : dix-huit lieux de ville rebâtis hors du dépôt avec l'ancien puis le nouveau code (rien de livré). Le paquet change à cause de cette règle pour douze : `tronchet`, `amsterdam`, `garnier`, `havre`, `augustin`, `malesherbes`, `vignon`, `pepiniere`, `georgev`, `elysees`, `etoile`, `rondpoint` ; pareil pour `haussmann`, `opera`, `mathurins`, `clichy`, `vendome`, `champs`. Seul `opera` se rebâtit à l'identique du paquet livré ; les dix-sept autres en différaient déjà avec l'ancien code. Les autres (`louvre`, `carree`, `carrousel`, `tuileries`, `rivoli`, `rohan`, `quai`, `galerie`, `lazare`, `madeleine`, `royale`) ont un constructeur qui n'appelle pas ce mobilier. Au prochain bâti d'un de ces lieux, relire son mobilier.
+
+**Coût** (B1047, B1049, B1050 ; `lieu.mjs`, triangles au pire, avant → après) : `fayette` 44 097 → 44 189, `peletier` 41 042 → 41 177, `maubeuge1` 45 449 → 45 582, `maubeuge2` 38 648 → 38 691, `maubeuge3` 44 607 → 44 914, `maubeuge4` 48 968 → 48 741. Paquets : +2,4 Ko au plus (`peletier`), −1 Ko pour `maubeuge4`. Pas de matière ni de shader nouveau ; temps d'image non mesuré.
+
+## B1051 : au repos, un arbre est entier ou parti (28 déc.)
+
+- **Cause** : B874 donnait à la couronne une part gardée selon son écart au couloir caméra-joueur, sans état. Debout en (992,6 ; -58,9), la caméra entre 18° et 46°, l'arbre du Carrousel (échelle 0,45) restait ouvert de 10 à 90 %, au-dessus d'un tronc en pointillé.
+- **Règle** (`decor/ouvre.ts`) : une décision par image et par arbre voisin, à deux seuils (0,5 et 1,1 m), et un fondu dans le temps (0,22 s, 0,3 s). Le shader lit la part dans `uOuvre` (16 places) ; le bois se dissout avec la couronne (`partirAvec`). Un jeune arbre part dès que son tronc commence à s'effacer.
+- **Où sont les arbres** : les instances des maillages de couronnes dessinés à l'image d'avant (`onBeforeRender`). Place, lieux et massifs, sans liste à tenir.
+- **Mesuré** (`b874.test.ts`, jumeau du shader, vraies matières) : à toute orientation de 2° en 2°, entier ou parti 0,35 s après la rotation, puis immobile ; sur place l'arbre manque sur 147° de tour en arrivant entier, 201° en étant parti. Aucune jeune couronne entière au-dessus d'un tronc entamé, à pied, en trottinette et en voiture (échelles 0,42 à 0,7). Plus grand pas par image : 0,113 en marchant et à 6,2 m/s, 0,181 à 11 m/s, 0,324 en voiture à 20 m/s ; à 120 Hz 0,057, 0,091 et 0,166. B874 donnait 0,34 au sprint et 0,58 en voiture. Au plus 11 arbres partis à la fois (ballon à 6 et 8 m).
+- **Pièges** : à l'ancien réglage, le tronc debout raccourcissait les seuils même au ballon : 589 poses avec une couronne entière sur le joueur. En l'air, le tronc ne compte plus. Un arbre derrière la caméra ne doit pas rester parti : il réapparaîtrait en se tournant.
+- **Coût** : 0,002 ms par image, 0,05 ms quand on relève 3 040 instances (machine chargée) ; 125 programmes avant et après ; appels et triangles identiques aux mêmes vues (63 et 121 697) ; page + 1 674 octets.
+- **Fondu vu image par image** (jeu figé, 1/60 s par image) : de 110° à 32°, plus rien à l'image 13 ; de retour à 110°, entier à l'image 19.
+- **Regardé** (rendu logiciel, caméra de jeu, avant et après) : (992,6 ; -58,9) à 10, 24, 32, 60 et 110°, (990 ; -60,5) et (994 ; -56) à 45°.
+- **Limites** : l'ombre au sol reste ; tout près d'un jeune arbre, il manque sur une bonne partie du tour.
+- Non vérifié : iPhone, temps d'image, `regression`, `ab`, `perf`, `multi`, vitest entier. `decor.md` lu par sections, pas en entier.
+
+## B1052 : la vue porte fermée du quai, sans blocs blancs (28 déc., `louvre` v8)
+
+Antérieur à la PR #314 (géométrie et teintes de `loin-galerie` identiques à l'octet dans v6 et v7). Une seule teinte pour les volumes, prise sur une feuille au gain de 3,2 : juste à l'ombre, brûlée au soleil. Deux points de feuille désormais (`_teintes`, `au_soleil`), 71 sommets retouchés dans le paquet v7 sans rebâtir (B1041), sans triangle ni appel de plus. Détail, qui le voit et ce qui reste : `docs/lieux/louvre.md`. `louvre.test.mjs` : un essai de plus, en échec sur v7 (44 sommets).
+## T580 / B909 : `tuileries` v22, arceaux fondus, porte de l'est regardée (28 déc., builder-visual)
+
+**Porte de l'est : pas de défaut, pas de rebâti.** Le paquet du jardin ne copie ni `carrousel` ni `louvre` : au-delà de x 600 on voit le lointain de la page, que `carrousel` remplace en s'ouvrant. `carrousel` s'ouvre avec le joueur à x 467, 488 et 515 (3,2, 7 et 12 m/s, rendu logiciel, porte à x 589). Écart moyen fermée / ouverte, même image, 844 × 390, niveaux sur 255, et part des pixels à plus de 24 :
+
+| Joueur | Écart |
+|---|---|
+| x 450, axe ; nord | 0,82 ; 0,8 % ; puis 0,62 ; 0,9 % |
+| x 475, axe | 1,14 ; 1,3 % |
+| x 500, axe ; sud ; y 100 | 1,50 ; 1,5 % ; puis 0,67 ; 0,8 % ; puis 0,51 ; 0,6 % |
+| x 525 et 550, axe | 4,03 ; 4,4 % ; puis 4,24 ; 4,8 % |
+| x 582, axe | 11,70 ; 12,1 % |
+
+Les gens qui bougent sont compris. **Limite** : si le paquet arrive tard (réseau lent) et que le joueur est déjà à moins de 65 m, le saut se voit (arbres, pavillons, parterres) : c'est un autre dessin, pas une dérive de `carrousel` v5 ou `louvre` v7.
+
+**Dérive (B1041)** : aucune. Code inchangé, v21 se rebâtit à l'octet près.
+
+**Arceaux.** Finesse x2 : crénelés à 6 et 12 m, tirets à 25 m et au bout d'une vue rasante ; finesse x0,75 : points à 6 m, plus rien à 12 m. Sur v22, entiers à 6 m et une bande continue à 12 et 25 m, aux deux finesses. Au loin ils sont plus pâles qu'avant : un tube fin se fond, d'où 3 cm au lieu de 2,6. Les barreaux verts de la porte (x 589,4) sont des volumes, déjà continus.
+
+**v21 vers v22, relu par le lecteur du jeu** : `sim`, `vie`, `inst` et les six textures identiques ; les deux feuillages ont les mêmes triangles, moins les 392 des arceaux, passés dans `tuileries-arceaux`.
+
+**Coût** : 33 à 34 appels, 59 505 triangles au pire inchangés, 2 024 040 à 2 026 900 octets, +1 appel aux quatre vues regardées (59 à 64 appels). Temps d'image non mesuré.
+
+**Essais** : deux de plus dans `t580-grilles`, en échec sur v21. `t287` (témoin des haies basses) comptait les arceaux dans le feuillage : il les ôte maintenant aussi ; `tuileries.test` connaît la feuille `fer`.
