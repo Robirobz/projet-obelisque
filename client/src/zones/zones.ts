@@ -295,7 +295,6 @@ function* chantier(a: Active): Generator<true | void, void, void> {
   yield* chauffer(a.mailles);
 }
 function liberer(a: Active): void {
-  for (const p of DEVANTURES) if (p.a === a) rendrePres(p);
   fermerZone(a.cat.nom, a.cat.porte); a.inscrite = false; montrer(a, false);
   for (const o of a.mailles) { o.removeFromParent(); if (o instanceof THREE.InstancedMesh) o.dispose(); }
   for (const g of a.geometries) g.dispose();
@@ -442,7 +441,7 @@ function montrerPres(p: Devanture, on: boolean): void {
   p.montree = on; for (const o of p.mailles) { o.userData.eteint = o.userData.tue = !on; o.visible = on; }
   recouper(p.a, coupePres(p.cat.cle));
 }
-/** Rend tout, où qu'elle en soit : transfert, chantier, dessin, mémoire. */
+/** Rend tout, où qu'elle en soit : transfert, chantier, dessin, mémoire. Le lieu fermé, la règle le demande dans la même image (distance infinie). */
 function rendrePres(p: Devanture): void {
   if (p.montree) montrerPres(p, false);
   p.coupe?.abort(); p.coupe = null; fermer(p.recue); p.recue = null; p.chantier = null; p.etat = 'repos'; p.raison = '';

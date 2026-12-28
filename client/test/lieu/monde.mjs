@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import * as THREE from 'three';
-import { ANNEXE, cleAnnexe, nomPaquet, paquetAnnexe, ZONES } from '@shared/zones';
+import { ANNEXE, cleAnnexe, nomPaquet, paquetAnnexe, paquetPres, ZONES } from '@shared/zones';
 import * as Lieux from '@shared/lieux';
 import { boxU, boxV, fermerZone, GRILLE, halfX, halfY, ouvrirZone, PORTE_MIN, staticGap, STATICS, stepClosures } from '@shared/world';
 import { WALKER_R } from '@shared/walker';
@@ -41,9 +41,14 @@ export async function charger(nom, avecAnnexes = true, autre) {
   // `gzip` : ce que le téléphone télécharge, le site servant ces fichiers de texte compressés (niveau 6, celui d'un serveur ordinaire)
   // T600 : avec ses annexes (voisins au catalogue ou hors du jeu), tel qu'il est dessiné à leur portée
   const annexes = await Promise.all(((avecAnnexes && cat.annexes) || []).filter(a => [...ZONES, ...HORS_JEU].some(z => z.nom === a.voisin)).map(a => lireAnnexe(cat, a)));
+  // T736 : ses devantures en haute définition, à part : elles ne comptent pas dans les budgets du lieu
+  const pres = await Promise.all((cat.pres ?? []).map(async c => {
+    const paq = paquetPres(cat.nom, c), f = path.join(DOSSIER, nomPaquet(paq)); if (!fs.existsSync(f)) return { cle: c.cle, absent: nomPaquet(paq) };
+    const t = fs.readFileSync(f, 'utf8'); return { cle: c.cle, octets: t.length, octetsMax: paq.octetsMax, paquet: lirePaquet(await decompresser(deBase64(t)), paq, t.length) };
+  }));
   const joindre = () => {
     const p = lirePaquet(brut.slice(), cat, texte.length);
-    p.annexes = annexes.map(x => ({ ...x.info }));
+    p.annexes = annexes.map(x => ({ ...x.info })); p.pres = pres;
     for (const x of annexes) joindreAnnexe(p, x.info.cle, x.relire());
     // les bouts fermés que les annexes remplacent ne sont pas dessinés à leur portée
     const la = new Set(annexes.map(x => x.info.cle));

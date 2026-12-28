@@ -26,7 +26,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | doing | builder-visual | Owner's go 28 Dec; merge once ready (owner) |
-| T736 | HD shop fronts near the player: engine (`docs/lieux/devantures-hd.md`) | doing | builder | - |
+| T736 | HD shop fronts near the player: engine (`docs/lieux/devantures-hd.md`) | review | builder | - |
 | T737 | HD shop fronts: three shops of `havre`, before/after | doing | builder-visual | T736 |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
 | T730 | Clichy ground (`clichy.md`) | review | builder-visual | - |
