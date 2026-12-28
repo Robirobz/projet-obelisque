@@ -88,3 +88,5 @@ Façades, théâtre et enseignes sans photo ; luminaires des bassins non dessin�
 - **`style.fuites`** (`tools/lieux/commun/rue_loin.py`), hors du cadre, sans solide : au nord (y 130, x -847,5 à -606) le jardin continue 70 m, sol relu en miroir, trois rangs de platanes, front de cinq étages au fond ; au sud-ouest (x -1000, y -57 à -106,5) la rue file 150 m au cap 243,4 entre deux fronts à plat jusqu'à un fond bâti. `RondPoint.bouts` n'y pose plus de façade nue.
 - **Mur nord de la porte d'`elysees`** : les boîtes de l'aire qui finissaient à y 33,25 finissent à 32,9, la hauteur de la porte : plus d'arrêt à (-993 ; 33).
 - **Mesures** (`node test/lieu.mjs`) : dans `PROGRESS.md`, « T689 ». Il reste moins de 3 ko sous `octetsMax`. Essai : `client/test/t689-bouches.test.mjs`.
+
+Paquet v12 (fusion du 27 déc.) : rebâti avec les outils communs, qui savent maintenant écrire « à » et « û » en bas de casse. Seule la feuille des devantures change. 2 094 668 octets : 2,4 ko sous `octetsMax`.

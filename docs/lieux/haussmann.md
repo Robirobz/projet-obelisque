@@ -218,3 +218,5 @@ Paquet v16 : Pop Kermesse remplace l'ancien nom des six arcades, à un son de so
 ## T668 (27 déc.)
 
 Paquet v17 : sa vue de `havre` prend aussi ce que `havre` montre de la rue d'Amsterdam (`voisin.avec_loin`), sans quoi le ciel se voyait au bout de cette rue. Ses 35 maillages propres sont identiques à ceux de v16, octet pour octet (relevé rechargé dans un arbre de travail neuf) ; seuls `loin-havre-*` changent.
+
+Paquet v19 (fusion du 27 déc., T710) : v17 et v18 de `main`, plus la vue lointaine de l'Opéra d'`opera`, rebâtie.

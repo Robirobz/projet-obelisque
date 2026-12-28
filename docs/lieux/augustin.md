@@ -76,6 +76,8 @@ Façades de l'atlas sculpté, `relief` plafonné à 1,5 : 48 162 triangles (51 7
 
 Paquet v9. Pignons taillés (`tronchet.md`, T571). Le dos des deux abris d'arrêt (y 139 et 284) était un panneau gris plein devant une vitrine ; c'est la glace des vitrines, déjà chargée : la vitre claire du Havre aurait coûté une texture (1 Mio) et 45 ko, au-dessus des deux plafonds. `caches.txt` refait. 2 073 056 octets (24 096 libres), 59 490 triangles au pire (510 libres), 36 appels, 23,0 Mio.
 
+Paquet v10 (fusion du 27 déc.) : rebâti sur `haussmann` v17 ; trois triangles du repli en moins. 2 073 012 octets.
+
 ## T679 (27 déc.) : trois passages vers `pepiniere`, paquet v12
 
 `carrefour` `["haussmann", "pepiniere"]` (`pepiniere`, `horsJeu`, est ignoré jusqu'à son ouverture). Trois annexes `garde` vers `pepiniere` (porte du parent, `arcade`, `rome`) : le bout fermé d'aujourd'hui reste la vue lointaine, la clôture grise du brouillon en travers de chaque bouche cède à une barrière (`ferme`, `barriere`), le reste part quand `pepiniere` est montré. Partage des fronts : `pepiniere.md`, « T679 ». Paquet découpé depuis la v11 (`--annexes`), pas rebâti.
