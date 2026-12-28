@@ -85,12 +85,13 @@ export function approche(zone: ZoneCat, e: Entree): boolean {
   // T626 : seulement derrière des murs. Dans une chaîne sans murs (`large` : le Louvre), le voisin remplace son image en pleine vue : il se
   // charge à LARGE qu'on conduise ou non (sans cela la cour Carrée n'était demandée qu'à 45,5 m de sa porte à 8 m/s, au lieu de 139,8).
   const d = distancePorte(z, e.x, e.y), vite = hypot(e.vx, e.vy);
-  if (d < (e.pres ?? (e.large ? REGLES.LARGE : REGLES.PRES)) && !(e.roule && e.lien && !e.large && zone.pietons && vite > REGLES.VITE)) return true;
+  if (d < (e.pres ?? (e.large ? REGLES.LARGE : REGLES.PRES)) && !(e.roule && e.lien && !e.large && (zone.pietons || zone.aCote) && vite > REGLES.VITE)) return true;
   if (d >= REGLES.PORTEE) return false;
   const v = ((z.x - e.x) * e.vx + (z.y - e.y) * e.vy) / d;   // vitesse de rapprochement
-  if (v > 0 && d < v * REGLES.TEMPS) return true;
-  // pas vers un jardin où l'on n'entre pas en voiture
-  return vite > REGLES.VITE && !zone.pietons && chemin(z, e.x, e.y, e.vx, e.vy) < vite * REGLES.TEMPS_V;
+  // une porte sur le côté (`aCote`) n'est jamais sur ma route avant le dernier virage : on la demande de plus loin à qui s'en rapproche en voiture
+  if (v > 0 && d < v * (e.roule && zone.aCote ? REGLES.TEMPS_V : REGLES.TEMPS)) return true;
+  // pas vers un jardin où l'on n'entre pas en voiture, ni vers une porte sur le côté (règle d'au-dessus)
+  return vite > REGLES.VITE && !zone.pietons && !zone.aCote && chemin(z, e.x, e.y, e.vx, e.vy) < vite * REGLES.TEMPS_V;
 }
 
 /** T196 : la zone est voulue (la règle d'approche joue) mais retenue par une garde qui peut se lever d'elle-même (finesse au

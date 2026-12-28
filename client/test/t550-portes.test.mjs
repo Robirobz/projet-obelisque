@@ -123,7 +123,7 @@ function aLaMain(sim, vie, cat, x, y) {
   if (!sim.trottoirs.length && Math.abs(prof - 0.4) < 0.5) return null;   // une boîte droite se remplit case entière
   return prof >= 0.4 && (!sim.trottoirs.length || sim.trottoirs.some(dans)) && !(vie.pelouses ?? []).some(dans) && sim.solides.every(q => staticGap(q, x, y) >= 0.55);
 }
-// T625 : `garnier` (à pied seulement) a sa porte à 24 m du trottoir du boulevard. Une voiture qui passait le chargeait : il prenait la seconde place, en vue.
+// T625 : `garnier` (à pied seulement jusqu'au 28 déc., `aCote` depuis) a sa porte à 24 m du trottoir du boulevard. Une voiture qui passait le chargeait : il prenait la seconde place, en vue.
 it('T625 : en voiture, longer la porte du tour de l\'Opéra ne le charge pas, et la porte du boulevard ouvre plus tôt', async () => {
   const k = ZONES.findIndex(z => z.nom === 'garnier'), g = ZONES[k], lien = PORTES.find(p => p.b === k), T = TRAJETS.find(t => t.nom === 'ouest, par le boulevard'), [x, y, h] = T.depart;
   const e = (v, cap, roule, large = false) => approche(g, { x, y, vx: v * Math.cos(cap), vy: v * Math.sin(cap), lien, roule, large });

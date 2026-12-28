@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 11,
+  "version": 12,
   "constructeur": "partage",
   "releve_de": "haussmann",
   "releve": {
@@ -169,6 +169,12 @@
      319.6
     ]
    ],
+   "bornes": [
+    [
+     284.65,
+     1079.45
+    ]
+   ],
    "sans_fermeture": [
     [
      37.0,
@@ -310,5 +316,5 @@
    "sel": 3
   }
  },
- "sha256": "ea29a54824c97bd005ff866ed6973d84e86da2e0aaff8c85867d6d57ccd32c1f"
+ "sha256": "ccbc53f080e1187c63bb2259c37fb5d0a1da61c75a8de33dcb94900b23b7472e"
 }

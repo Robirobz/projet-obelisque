@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter
 import atlas_magasins as AM
 import enseignes_rue as ER
 from silhouettes import teinte
+from zones_outils import VERS_SOLEIL
 
 SUR = AM.SUR
 CLAIRE, BLONDE, SOCLE, ARDOISE, FER, OR = (222, 213, 194), (214, 201, 170), (214, 203, 188), (108, 112, 124), (34, 35, 40), (196, 156, 70)      # relief ; la feuille est peinte à K, son matériau la remonte
@@ -247,6 +248,12 @@ def masques(): return {n: m for n, (_, m, _, _) in _dalles().items() if m.any()}
 
 # ------------------------------------------------------------------ le relief
 
+def hors_soleil(n):
+    """T729 : la normale d'une face à l'ombre portée, couchée jusqu'à ne plus rien prendre du soleil. Le matériau de l'ombre est monté pour des murs qui lui
+    tournent le dos ; un mur tourné vers lui recevait en plus le vrai soleil : pierre saturée, joints effacés, une travée sur deux rue Gluck."""
+    k = sum(a * b for a, b in zip(n, VERS_SOLEIL)); p = [a - k * b for a, b in zip(n, VERS_SOLEIL)]; l = math.hypot(*p) or 1.0; return tuple(v / l for v in p)
+
+
 class Nu:
     """Un mur vu de dehors, droit ou courbe : `s` le long de la ligne `P`, `d` vers la rue, `z`. Sur une courbe, tout se plie à ses sommets et l'ombrage est lisse."""
     def __init__(self, E, R, P, courbe=False):
@@ -267,6 +274,7 @@ class Nu:
         P = [self.q(*v) for v in Q]; p, n = self.lieu(sum(v[0] for v in Q) / len(Q)); w = vers or (0, 1, 0); t = (-n[1], n[0]); w = (n[0] * w[1] + t[0] * w[0], n[1] * w[1] + t[1] * w[0], w[2]); lisse = [(*self.lieu(v[0])[1], 0) for v in Q] if self.courbe and not vers else None
         if c: self.E.rel(P, w, c, k, lisse); return
         N = self.E._normale(P, w); nl, om = self.E.eclat(N, [sum(p[i] for p in P) / len(P) for i in range(3)]); a, b, e, f = self.R.uv(nom, 0, 1, 0, 1)
+        if om: N = hors_soleil(N); lisse = lisse and [hors_soleil(v) for v in lisse]
         self.E._verser(self.E.soleil if nl > 0.2 and not om else self.E.rasant, P, N, lisse, uv=[(a + (b - a) * u, e + (f - e) * v) for u, v in uv])
 
     def pan(self, s0, s1, z0, z1, d, x, u=(0, 1), v=(0, 1), k=1.0):
