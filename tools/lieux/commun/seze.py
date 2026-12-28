@@ -34,7 +34,7 @@ def pieds():
 # deux devantures vertes sans nom, que `vignon` dessine avec ses maisons du relevé : (x, y, largeur, clef de `aplats.SANS_NOM`)
 VERTES = ((51.0, FOND, 3.8, 'verte1'), (55.3, FOND, 3.8, 'verte2'))
 # les enseignes lues de la barrière, ajoutées à la feuille des boutiques de la place : (clef de `vignon`, largeur)
-ENSEIGNES = (('europe', 12.0), ('oyshana-v', 16.0), ('pharmacie-v', 7.0), ('seze', 11.0))
+ENSEIGNES = (('europe', 12.0), ('oyshana-v', 16.0))                                      # les autres sont à 28 m et plus derrière la barrière : 16 rangs de feuille de trop pour le carrefour
 PIECES = ('f-nuit', 'f-prune', 'volute')                                             # et les fonds et objets de leurs vitrines que la place n'avait pas
 
 

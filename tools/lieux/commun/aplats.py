@@ -46,8 +46,9 @@ def vignon(cle):
 
 
 def enseignes(cles, pieces=()):
-    """{nom: image} à ajouter à la feuille d'un lieu (`plus` de `boutiques.Boutiques`) : les enseignes des devantures qu'on y voit de près, et leurs `pieces` ou fonds de vitrine."""
-    toutes = BO.PV.pieces(); r = {n: toutes[n] for n in pieces}
+    """{nom: image} à ajouter à la feuille d'un lieu (`plus` de `boutiques.Boutiques`) : les enseignes des devantures qu'on y voit de près, et leurs `pieces` ; les
+    fonds (`f-`) à demi-taille, ce sont des dégradés et la feuille compte par rangs de 16."""
+    toutes = BO.PV.pieces(); r = {n: (toutes[n][0][::2, ::2].copy(), *toutes[n][1:]) if n.startswith('f-') else toutes[n] for n in pieces}
     for cle, l in cles: b = vignon(cle); h = BO.H_ENS if b['rang'] != 'T' else BO.H_ENS_T; r['ens-' + b['ens']] = np.asarray(ER.peindre(b['ens'], h, round(h * min(ER.prop(b['ens']), (l - 0.3) / 0.62)))), 1, 1, None
     return r
 

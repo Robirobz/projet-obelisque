@@ -57,19 +57,29 @@ Paquet v7, toujours `horsJeu`. Le front est de la placette suit `MAISONS` (`PLAC
 
 ## T709 (28 déc.) : la porte de la rue de Sèze, sur la place de la Madeleine
 
-**État : `vignon` v8, `madeleine` v8, `tronchet` v21, `royale` v27. Pas encore prêt pour la relecture : voir « Reste » ; `vignon` reste `horsJeu`.**
+**État : `vignon` v8, `madeleine` v8, `tronchet` v21, `royale` v27. Repris par T711 (plus bas) ; `vignon` reste `horsJeu`.**
 
 - **Où elle est.** Le brief donnait (63,6 ; 655) : c'est la façade nord que la place dessinait droite, en y 662. Le relevé (cadastre et bordures de la Ville) met le front nord-est en y 672,7 et l'angle du front est en (64,5 ; 662,6) : la rue sort entre les deux. Porte en (64,5 ; 667,4), vers l'est.
 - **La place change** (`tools/lieux/commun/seze.py`, appelé par `zones_royale.py`) : la dernière maison du front nord recule de dix mètres, de x 38,7 à la rue. La maison d'avant (x 14,2 à 38,7) garde son avancée en y 662 : le relevé la met aussi en y 672,7, mais la reculer rouvre la rue Tronchet (son front est commence en y 662). Traversée du nord et ses feux décalés de 8,5 m vers l'ouest ; traversée neuve à l'entrée de la rue.
 - **Un propriétaire par morceau.** La place : le front jusqu'à x 48,5 (limite de maison des deux côtés) et le sol jusqu'au plan de la porte. `vignon` : tout le reste. Porte fermée, la place montre la rue avec ses propres façades (bout fermé, `garde`, aucune texture), au dessin 2 de son atlas : ses maisons blondes n'ont pas les balcons filants de `vignon`.
-- **Commerces aux bouts fermés** (`aplats.py`) : panneau, glace et bandeau à la couleur de la vraie devanture, à sa place. Rue de Sèze depuis la place ; rue Vignon au sud de la couture depuis `tronchet` (`style.aplats_voisin`, 26 commerces), la limite connue de T672. Sans enseigne lisible.
+- **Commerces aux bouts fermés** (`aplats.py`, refait par T711) : panneau, glace et bandeau à la couleur de la vraie devanture, à sa place. Rue de Sèze depuis la place ; rue Vignon au sud de la couture depuis `tronchet` (`style.aplats_voisin`, 26 commerces), la limite connue de T672. Sans enseigne lisible.
 - **Vue de la place depuis la rue**, place non chargée : annexe `vignon-madeleine` (239 008 octets, 3,57 Mio, 2 384 triangles, 7 maillages) avec le front ouest, l'église et les arbres. `voisin.py` : le bout fermé d'un voisin en `garde` n'entre plus dans sa vue lointaine.
 - **Bouche** : `debouches` de la place sur les plans x 61 et x 41 ; boîtes d'aire du coin ; `style.mure` 1 et boîtes au pied des murs, la file de potelets devant les façades de la rue de Sèze est partie (79 potelets copiés, puis 39). `style.sieges` : les chaises des terrasses servent ; une terrasse de plus, celle du relevé rue Godot-de-Mauroy.
 - **Au catalogue ouvert** (`horsJeu` ôté le temps des essais, puis remis) : le frein des barrières (`bord`, `shared/portes.ts`) cherchait le bord de l'aire en partant de 12 m derrière la porte, déjà dans les façades pour les deux portes de la rue Tronchet vues de `vignon` : la voiture tapait la barrière à 16 m/s. Il part maintenant du premier point de la rue ; les 30 autres portes ne bougent pas. Trois voitures garées de `tronchet` barraient la rue Vignon : `style.debouches`.
 - **Une quatrième voisine à la Madeleine** : trois places seulement (T608), donc un paquet peut être demandé deux fois dans un trajet (`t550-portes` l'admet pour deux lieux au plus, un avant).
 - **Masque** (`moteur.md`, « What is outside the picture ») : du coin nord-est, `tronchet` n'est plus dessiné.
-- **Reste.**
-  - `t550-portes`, catalogue fermé, trajet « Tronchet, retour » à 14 m/s : la voiture est freinée de 1,7 % à la porte, depuis que les voitures garées devant la rue Vignon sont parties. Le chantier de `tronchet` compte 1 325 étapes contre 1 194 avant (même mesure) ; cause non trouvée, `ETAPES` laissé tel quel.
-  - `t550-portes`, catalogue ouvert, porte (13,5 ; 887,8) vue de `vignon` : la rue y arrive à 65 degrés, la voiture sort par le bord nord de la boîte d'aire et tape à 10,6 m/s avant la barrière. C'est un mur invisible : la boîte est à reprendre.
-  - Porte de la rue de Sèze fermée, vue de face : les commerces en aplat (bleu, vert) se lisent comme des panneaux nus à moins de 10 m.
-  - Non remesurés : les 153 appels vus en voiture en (60 ; 667) avant le masque ; le trajet en voiture de Tronchet à la place. Les deux portes de la rue Tronchet n'ont pas été regardées fermées puis ouvertes.
+- **Reste** : les cinq points laissés (devantures en aplat, bord d'aire invisible rue Vignon, frein à 1,7 %, trajets et vues non faits) sont traités ci-dessous.
+
+## T711 (28 déc.) : bouts fermés, bouche de la rue Vignon, barrières
+
+Mêmes numéros de paquets que T709 (jamais publiés) : `vignon` v8, `madeleine` v8, `tronchet` v21, `royale` v27. `vignon` reste `horsJeu`.
+
+- **Devantures vraies aux bouts fermés** (`aplats.py`) : les commerces de `vignon` vus porte fermée sont construits par le même code que les autres (`Bout`, une `Devanture` appliquée sur le mur : soubassement, montants, porte, vitrine de la toile du lieu, reflet, enseigne). Les cinq de la rue de Sèze ont leur enseigne et leurs fonds dans la toile de `madeleine` (`SZ.ENSEIGNES`, `SZ.PIECES`, 464 → 496 rangs) ; de la rue Tronchet, quatre enseignes lisibles à la barrière (`style.enseignes_voisin`), les autres sans nom. Entre deux commerces, des croisées de pierre au lieu des rectangles bleus (`rez`).
+- **Bouche de la rue Vignon** : l'aire est en huit boîtes qui vont jusqu'aux murs et à la barrière ; la placette au nord de la bouche se parcourt. Le bord que la voiture tapait à 10,6 m/s n'existe plus.
+- **Ce que la barrière remplace** : les boîtes `ferme` de l'annexe `vignon-vignon` suivent les bacs et s'arrêtent au ras des vitrines (Éden Square) ; trop larges, elles emportaient le bas des vitrines, trop étroites, elles laissaient des éclats de haie en travers.
+- **`t550-portes`, l'élan en biais** : au plus petit angle qui donne 20 m, et la liste des portes en biais est vérifiée : `vignon` 12 degrés rue des Mathurins et 50 rue Vignon (la rue y arrive à 65), `pepiniere` 6 et 8 vers Saint-Augustin. Les autres, droit devant. Le témoin sans frein suit la vitesse le long de la normale (18 m/s au lieu de 20 à 50 degrés).
+- **`bord` (`shared/portes.ts`)** : part de la porte, recule jusqu'à la rue, puis va au bord, à 20 m au plus au lieu de 6. L'essai tombait déjà sur la branche d'intégration depuis l'ouverture de `pepiniere`, dont l'aire avance de 8 à 17 m chez ses voisins (choc à 2,8 m/s). Les autres portes bougent de 5 cm au plus.
+- **Frein de 1,7 %, « Tronchet, retour »** : la table des étapes était vieille. Le chantier de `tronchet` compte 2 030 étapes, dont environ 1 900 tirages au hasard pour placer 150 passants ; ce compte va de 1 205 à 1 956 selon la seule graine, pour les mêmes 34 maillages. `ETAPES` dit maintenant ce qui est mesuré (`tronchet` 2 030, `vignon` 2 258, `pepiniere` 2 364).
+- **Masque** : vérifié par lancer de rayons sur les triangles livrés, aux bords et au milieu de la boîte, caméra à 1,5, 4, 5, 8, 9 et 14 m, porte fermée et ouverte : aucun point de la rue Tronchet n'est visible de là. Seule sa barrière l'est, et le masque ne la touche pas.
+- **Essai** : `client/test/t711-bouts.test.mjs` (les quatre tombent avec les paquets et l'aire d'avant).
+@@MESURES@@
