@@ -19,7 +19,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | What | Since |
 |---|---|---|
 | H7 | The game publishes itself at https://guillim.github.io/projet-obelisque/ (live since 23 Dec): try it on his iPhone. The card on his blog's `/about` opens that address | 23 Dec |
-| H8 | Louvre: redeploy the Render server (cuts games; closed online until then)? `ab` run? Try it on his iPhone (arc, pyramid, quays) | 27 Dec |
+| H8 | Louvre, Malesherbes, Pépinière, Mathurins, Vignon: redeploy Render once (cuts games; closed online until then)? `ab` run (rues Pasquier, de Sèze)? iPhone, night, two phones | 27 Dec |
 | H9 | List of allowed real people: turn on "Require review from Code Owners" and add himself to the bypass list (`livraison.md`) | 28 Dec |
 
 ## Next (ordered)
@@ -326,6 +326,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1027 | T720b: 10 joins of 30 blocked (`PROGRESS.md`): `pepiniere` (-351 ; 1025) a car sticks; `haussmann`, `augustin`, `havre`, `opera`/`garnier`, `louvre` with `rohan`, `carrousel` | todo |
 | B1028 | T720b: **`havre-verre` shuts rue d'Amsterdam** at (-156 ; 1295): a façade picture you walk through, seen in the game; `pepiniere-sol` (-154 ; 1162): not seen | todo |
 | B1031 | T715: walls of a neighbour inside an open place, 27 pairs named in `t715-murs`; worst: `rohan`→`tuileries`, `royale`→`malesherbes`, `rivoli`→`carrousel`, `augustin`→`havre` | todo |
-| B1032 | T726: 151 draw calls at (58 ; 659), one pass for shop glass would save about 3; rebuild `havre` (18 old vertices, `t402`); bare horizon at the end of rue Saint-Lazare while `havre` is not loaded | todo |
+| B1032 | T726: 151 draw calls at (58 ; 659), one pass for shop glass would save about 3; rebuild `havre` (18 old vertices, `t402`); bare horizon at the end of rue Saint-Lazare while `havre` is not loaded; a tight car turn out of rue Tronchet hits the lamp-post (8.1 ; 889) | todo |
 | B921 | (T714) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
