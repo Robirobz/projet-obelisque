@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 28 Dec: T721, secret teleport from the map (long press, confirmation) and the entrances « Concorde Playa » and « Concorde on Ice » on it (PR #293). Not run: rendering tests, iPhone, two phones online. Review by fresh eyes to come after the merge.
 - 28 Dec: T717, several places built at once, `--tours`, hidden-face survey 41 min to 1 min, same bytes; its C loop gave way to T720's Rust one (`fiche.md`, « Commandes »). On this machine `main` does not rebuild the published bytes of at least 7 places (far ground taken from a neighbour).
 - 28 Dec: T716, `lieu.mjs --raccord`: room left for a link, before any drawing (`controle.md`).
 - 28 Dec: T718, orchestration after the Saint-Lazare to Clichy logs: model by task, size of a brief, waits under 3 min 30, compaction near 200k (`docs/lieux/modeles.md`).
@@ -481,6 +482,7 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 - T26 « camion » view stays ≈ +8 % frame time after the fixes: accepted. The truck itself costs ~0; the extra is 4–5 far-detail people gathered in that one view (same crowd size; the island view got 6 % cheaper). The perf guard still thins the crowd if needed.
 
 ## Tâches terminées
+| T721 | **Secret teleport from the map, and the two entrances on it** (owner, 28 Dec): long press, confirmation; « Concorde Playa » and « Concorde on Ice » badges. `jeu.md`, « Secret teleport » | done | builder-gameplay | PR #293. tsc, targeted vitest; looked at in software Chrome (667 × 375). Left: iPhone; two phones online; no rendering suite run. Pin of a not yet loaded zone is approximate |
 | T657 (Vendôme) | **Place Vendôme**, child of `rivoli` (owner, 27 Dec); steps T657 to T660, T690 to T693 | done | orchestrator | `docs/lieux/vendome.md` |
 | T670 | **Louvre pyramids: fixes** (+ B911) | done | builder-gameplay | PROGRESS T670 |
 | T633 | **OpenCities data in the draft tool** (owner, 27 Dec) | done | builder | `docs/lieux/opencities.md`; B929 open |
