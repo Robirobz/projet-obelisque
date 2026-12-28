@@ -29,7 +29,7 @@ More ground behind an exit of the square: an entry in `ZONES` (its fiche `tools/
 
 A `parent` zone opens from inside it; `liens` adds gates. Two loaded and drawn at most, except at a crossroads. Declare as `moteur.md`, "Chained zones", "Several openings, crossroads" (rule `catalogue`).
 - T582: several openings per pair: a `liens` entry with a `nom` each, barriers `porte-<other>-<nom>`.
-- T600: gate pieces may ship as annex packs (`paquet.annexes`, `garde`): `moteur.md`, "Gate annexes". T736: HD shop fronts (`paquet.pres`): `devantures-hd.md`.
+- T600: gate pieces may ship as annex packs (`paquet.annexes`, `garde`): `moteur.md`, "Gate annexes". T736: HD shops (`paquet.pres`): `devantures-hd.md`.
 - T582, T608: `carrefour` (4 neighbours) loads within 90 m, 4 zones kept, an empty one past 80 m yields; drawn: 130 calls, 240,000 triangles, 92 MiB. Stand-ins: `raccord.py`, `voisin.py`; **build child, then parent**.
 
 ## Budgets
