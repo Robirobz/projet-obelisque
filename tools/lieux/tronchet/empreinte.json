@@ -928,6 +928,24 @@
      896
     ]
    ],
+   "enseignes_voisin": [
+    [
+     "poste",
+     8.0
+    ],
+    [
+     "agence",
+     7.0
+    ],
+    [
+     "hartmann",
+     5.0
+    ],
+    [
+     "faubourgs",
+     7.0
+    ]
+   ],
    "aplats_voisin": [
     "vignon",
     [
@@ -1149,12 +1167,12 @@
       13.9,
       873.2,
       15.3,
-      902.7
+      918
      ]
     ],
     "barriere": [
      -14.9,
-     14.6,
+     28.6,
      0.65
     ],
     "oter": [
@@ -1180,10 +1198,10 @@
    }
   ]
  },
- "sha256": "3f2f39ab122d869025e2930cc00d59cf7d5c54eb4765cbee057e3807eb480802",
+ "sha256": "00f0f07250d946b820788072e4583d1ae213704184d7a9c516148935aa1ccd64",
  "annexes": {
   "tronchet-mathurins-v1.txt": "466ae4fc9027b806626696f819ff1d62cc4f26d38cf93095a634a05494f4508c",
   "tronchet-vignon-v1.txt": "760ed783b911b3696a62538a264568af79a261bbfce59308497bb224e566921e",
-  "tronchet-vignon-vignon-v1.txt": "52a4e80d8f4cfd5f9e576f903c1b8424fd6a7865ed63a049abf4c933fea46740"
+  "tronchet-vignon-vignon-v1.txt": "71863a90acc5bc84a1812368a33648ab7d459f3808764c43e82935d25b96ba57"
  }
 }

@@ -848,7 +848,7 @@ class Brouillon:
             if 'aplats_voisin' in self.st:                                      # T709 : les commerces d'un voisin, au bout fermé qu'on dessine de sa rue
                 import aplats
                 if self.rl: raise SystemExit('style.aplats_voisin : repère du jeu seulement')
-                print('commerces du voisin en aplats : %d' % aplats.poser(self.F, *self.st['aplats_voisin']))
+                print('commerces du voisin, porte fermée : %d' % aplats.poser(self.BO, *self.st['aplats_voisin']))
             for u, w in self.jointes(self.a_fermer): self.fermer_rue(u, w)
             if self.rl:                                                           # T386 : un passage que la fermeture couperait n'est pas peint, ni ses feux : personne ne le traverse
                 self.traits = [t for t in self.traits if not (t[3] and any(dist(q, t[0], t[1]) < 0.6 for q in self.barres))]
@@ -963,10 +963,14 @@ class Brouillon:
         else: B[0] = gorge
         self.aire = [[round(v, 2) for v in b] for b in B]
 
+    def enseignes_voisin(self):
+        import aplats                                                               # T711 : les enseignes d'un voisin lues de sa porte fermée
+        return aplats.enseignes(self.st['enseignes_voisin'])
+
     def rendre(self):
         nom = self.nom; self.avant = RA.avant(nom); self.civils = set(); self.forces = {}; self.OP = None; self.dessines = []; self.rangees = []; self.troncs_voisins = []; self.murs_sol, self.ombres_poly, self.barres, self.vertes, self.G_, self.socles = [], [], [], [], [], {}
         self.V = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); self.EM, self.profonds = GM.Etal(self.V, self.O), []
-        self.BO = (importlib.import_module(self.st['boutiques']) if 'boutiques' in self.st else BL if self.st.get('boulevard') else BO).Boutiques(ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4) if self.rl else self.F, self.O, self.st['commerces'], any(v['genre'] == 'passage' for v in self.st.get('volumes', [])), [q[-1] for v in self.st.get('volumes', []) for q in v.get('arcades', [])]) if 'commerces' in self.st else None      # T557 : un lieu en biais garde leur relief à part, son parent ne le reprend pas (voisin.py)
+        self.BO = (importlib.import_module(self.st['boutiques']) if 'boutiques' in self.st else BL if self.st.get('boulevard') else BO).Boutiques(ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4) if self.rl else self.F, self.O, self.st['commerces'], any(v['genre'] == 'passage' for v in self.st.get('volumes', [])), [q[-1] for v in self.st.get('volumes', []) for q in v.get('arcades', [])], *((self.enseignes_voisin(),) if 'enseignes_voisin' in self.st else ())) if 'commerces' in self.st else None      # T557 : un lieu en biais garde leur relief à part, son parent ne le reprend pas (voisin.py)
         if 'vitrines' in self.st: boutiques_garnier.calmer(self.BO, *self.st['vitrines'])      # T624
         if self.jeu == 'pierre': self.FA.BO = self.BO                             # un parc n'a pas de maisons
         if self.BO and 'glace' in self.st: self.BO.glace = self.st['glace']

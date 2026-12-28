@@ -79,7 +79,7 @@ def arbres_place():
 
 def commerces(FACADES, poser_solide, O):
     """T566 : les commerces des fiches de `royale` et de `madeleine`, et le front de chacun : [(façade, ses commerces)]. Un porche ouvre son front."""
-    R = BL.Rue(O, {n: F_.fiches()[n]['paquet']['style']['commerces'] for n in ('royale', 'madeleine')}, REBOND, poser_solide, (199.0, 352.0)); r = []
+    R = BL.Rue(O, {n: F_.fiches()[n]['paquet']['style']['commerces'] for n in ('royale', 'madeleine')}, REBOND, poser_solide, (199.0, 352.0), {'madeleine': aplats.enseignes(SZ.ENSEIGNES)}); r = []
     for q in FACADES:
         x0, y0, x1, y1, nx, ny = q[:6]; cote = 'm' if (x0, y0) == MB.DEPART else '' if len(q) > 8 and q[8] in SZ.MAISONS else '' if max(abs(x0), abs(x1)) > 65 or q[6] == 'P' else 'e' if nx < -0.9 else 'o' if nx > 0.9 else 's' if ny > 0.9 and y0 > 400 else 'n' if ny < -0.9 and y0 > 600 else ''
         r.append(R.sur(cote, x0, y0, x1, y1) if cote else [])
@@ -336,8 +336,7 @@ def construire(S):
         rot, ech = port(x, y); HOUP['-no'].arbre(x, y, rot, ech); F.prisme(x, y, 0.26 * ech, 0.16 * ech, 0, 5.6 * ech, 5, (158, 150, 130))
     V.chaines(F, solide, cone, -PLACE_X[0] - 0.3, MB.OUVERT[0] + 0.6, MB.OUVERT[1], 3.6, 0.6); MB.eglise(F)
     for q in SZ.pieds(): aplats.rez(F, *q)
-    for k, a, b in SZ.VERTES: x, y = SZ.X0 + 9.8 + a, SZ.FOND; aplats.vitre(F, x, y, b - a, (22, 58, 44))
-    aplats.poser(F, 'vignon', [(65.5, 661.0, 130.0, 675.0), (58.0, 672.0, 72.0, 674.0)])      # T709 : les commerces de la rue de Sèze, porte fermée
+    print('commerces de la rue de Sèze, porte fermée : %d' % aplats.poser(BQ.lieux['madeleine'], 'vignon', [(65.5, 661.0, 130.0, 675.0), (58.0, 672.0, 72.0, 674.0)], [q[:6] for q in SZ.fronts()], SZ.VERTES))      # T709, T711
     BOIS = PL.bois()
 
     # T383 : la rue Tronchet vue de loin, tant que son paquet n'est pas dessiné, et la barrière de sa porte. Son sol relit la rue Royale au

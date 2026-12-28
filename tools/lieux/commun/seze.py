@@ -31,8 +31,10 @@ def pieds():
     return [q[:6] for q in fronts() if q[8] in (32, 33, 35, 36, 38, 39, 43)]
 
 
-# deux devantures vertes sans nom, que `vignon` dessine avec ses maisons du relevé : (front, début, fin)
-VERTES = ((32, 0.6, 4.4), (32, 4.9, 8.7))
+# deux devantures vertes sans nom, que `vignon` dessine avec ses maisons du relevé : (x, y, largeur, clef de `aplats.SANS_NOM`)
+VERTES = ((51.0, FOND, 3.8, 'verte1'), (55.3, FOND, 3.8, 'verte2'))
+# les enseignes lues de la barrière, ajoutées à la feuille des boutiques de la place : (clef de `vignon`, largeur)
+ENSEIGNES = (('europe', 12.0), ('oyshana-v', 16.0), ('pharmacie-v', 7.0), ('seze', 11.0))
 
 
 def rect(x0, y0, x1, y1): return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
