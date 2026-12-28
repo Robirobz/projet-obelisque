@@ -328,9 +328,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1047 | `maubeuge4` far view: fronts cut at the party wall, swapped at 47 m or more, bound back to 35 (`maubeuge.md`) | review |
 | B1049 | Posts keep off future rack spots: `maubeuge4` has 8 racks, 3 bikes; racks in `t710-suites` | review |
 | B1050 | Maubeuge furniture back (1 light, 5 lamps, 9 bins); 10 bollards, 4 cars rightly out | review |
-| B1047 | T710: driving into `maubeuge4`, its far view is swapped at 33.9 m (29 on foot), not 35; test bound 33 too tight: cut its fronts nearer the gate (`maubeuge.md`) | doing |
-| B1049 | T710: `brouillon.py` slides bollards before racks: `maubeuge4` lost a rack, two bikes | doing |
-| B1050 | T710: street furniture lost on Maubeuge (`maubeuge3`: 6 bins, a traffic light, 2 lamps; others 1 or 2) | doing |
 | B1054 | B909: next `carrousel` build must also copy `tuileries-arceaux` (`vue_lointaine.py`), or its view of the garden loses the hoops | todo |
 | B1055 | B909: thin dotted white line on the ground by the garden's east gate, seen from (583 ; 60); cause unknown | todo |
 | B1028 | `havre`→`amsterdam`: far façades at 7–14 m; `pepiniere-sol` (-154 ; 1162): not seen | todo |

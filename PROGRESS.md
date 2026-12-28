@@ -8812,6 +8812,9 @@ Le reste à 4 m comprend le joueur, qui bouge entre les deux images. Image enti�
 **Essais** : `t710-suites` couvre les arceaux et seize pièces remises ; sur les paquets d'avant, 21 échecs sur 47.
 
 **Autres lieux.** `brouillon.py` est commun : dix-huit lieux de ville rebâtis hors du dépôt avec l'ancien puis le nouveau code (rien de livré). Le paquet change à cause de cette règle pour douze : `tronchet`, `amsterdam`, `garnier`, `havre`, `augustin`, `malesherbes`, `vignon`, `pepiniere`, `georgev`, `elysees`, `etoile`, `rondpoint` ; pareil pour `haussmann`, `opera`, `mathurins`, `clichy`, `vendome`, `champs`. Seul `opera` se rebâtit à l'identique du paquet livré ; les dix-sept autres en différaient déjà avec l'ancien code. Les autres (`louvre`, `carree`, `carrousel`, `tuileries`, `rivoli`, `rohan`, `quai`, `galerie`, `lazare`, `madeleine`, `royale`) ont un constructeur qui n'appelle pas ce mobilier. Au prochain bâti d'un de ces lieux, relire son mobilier.
+
+**Coût** (B1047, B1049, B1050 ; `lieu.mjs`, triangles au pire, avant → après) : `fayette` 44 097 → 44 189, `peletier` 41 042 → 41 177, `maubeuge1` 45 449 → 45 582, `maubeuge2` 38 648 → 38 691, `maubeuge3` 44 607 → 44 914, `maubeuge4` 48 968 → 48 741. Paquets : +2,5 Ko au plus (`maubeuge3`), −1 Ko pour `maubeuge4`. Pas de matière ni de shader nouveau ; temps d'image non mesuré.
+
 ## B1051 : au repos, un arbre est entier ou parti (28 déc.)
 
 - **Cause** : B874 donnait à la couronne une part gardée selon son écart au couloir caméra-joueur, sans état. Debout en (992,6 ; -58,9), la caméra entre 18° et 46°, l'arbre du Carrousel (échelle 0,45) restait ouvert de 10 à 90 %, au-dessus d'un tronc en pointillé.
