@@ -49,12 +49,12 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B874 | Tree before the camera: crown stays | review | | T580. It opens (`ouvre.ts`). Left: `ab`, iPhone |
 | B886 | Rivoli railings: bars dashed from 6 m (alpha) | review | | T580. Done: iron blended, `rivoli` v9 (40/40 calls), `rohan` v6: `louvre.md`. Frame time (`ab`, software): under 5 % on all views |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | review | | T580. Done: a hidden neighbour yields when a closed barrier is within 40 m (`presse`); still 2 zones. Vitest: no wait at 1.5 to 14 m/s (was 1.5 to 4.6 s). iPhone, rendering tests, real car through the guichets: not verified |
-| B909 | (T593) `carrousel`: rebuild its far view of `louvre` after T594, then `tuileries` | doing | | T580 |
+| B909 | (T593) `carrousel` v5 à relire : porte du Louvre et grilles. **Ouvert : `tuileries`** | review | | T580 |
 | B930 | Basin rims (`louvre`) | review | `louvre` v7 | T580 |
 | T729 | Opéra : B934, B935 (`garnier.md`) | review | | `garnier` v10, `opera` v12, with PR #302. Left: iPhone, frame time |
 | B1035 | `fayette` v13 rebuilt differs (far views): v14 | todo | | |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
-| B883 | `quai` à relire : la copie fermée (`quai-loin`, dans la page) a le tracé et les tons du lieu ouvert. Limite : bout du mur côté pile plus clair de biais ; nuit, iPhone non vus. **Ouverts : `carrousel`, `carree`** (découpés de `louvre` v4, à refaire sur la v7) | review | | T580 |
+| B883 | `quai` à relire : la copie fermée (`quai-loin`, dans la page) a le tracé et les tons du lieu ouvert. Limite : bout du mur côté pile plus clair de biais ; nuit, iPhone non vus. **Ouvert : `carree`** (découpé de `louvre` v4, à refaire sur la v7) | review | | T580 |
 | B878 | Quays: flat left-bank wall, repeated façades, small barges | todo | | T580 |
 | B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
@@ -331,6 +331,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1028 | `havre`→`amsterdam`: far façades at 7–14 m; `pepiniere-sol` (-154 ; 1162): not seen | todo |
 | B1031 | T715: walls of a neighbour inside an open place, 27 pairs named in `t715-murs`; worst: `rohan`→`tuileries`, `royale`→`malesherbes`, `rivoli`→`carrousel`, `augustin`→`havre` | todo |
 | B1032 | T726: 151 draw calls at (58 ; 659), one pass for shop glass would save about 3; rebuild `havre` (18 old vertices, `t402`); bare horizon at the end of rue Saint-Lazare while `havre` is not loaded; a tight car turn out of rue Tronchet hits the lamp-post (8.1 ; 889) | todo |
-| B1039 | C'était `galerie`, pas `quai` : grille de Flore fondue comme B886 (v5, +1 appel), à relire. **Ouvert : `carrousel`** (code lu, pas vu) | review |
+| B1039 | C'était `galerie`, pas `quai` : grille de Flore fondue comme B886 (v5, +1 appel), à relire. `carrousel` v5 aussi | review |
 | B921 | (T714) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |

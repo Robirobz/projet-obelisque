@@ -8745,3 +8745,31 @@ Autres lieux (sonde jetable, sans rien rebâtir) : à pied vers chaque boîte `z
 - `t727.test.mjs`, comme `leaderboard.test.mjs`, crée et efface des tables sur une base jetable : exempté.
 - Essayé : une violation réelle posée dans `server/intrus.ts` (SQL sur deux lignes, import de `pg`) fait échouer la garde, l'étape `base` et l'essai « le dépôt passe », puis retirée. `garde-base`, `garde-public`, `leaderboard`, `t727` : 72 réussis, 6 sautés (sans Postgres, avant les derniers ajouts de documentation). tsc et construction du serveur : propres.
 - Non vérifié : la règle GitHub une fois les cases cochées (Code Owners, fusion par les agents du propriétaire, Dependabot), Postgres réel, CI. Non lancé : vitest entier, rendu.
+
+## T580 / B909, B883, B1039 : `carrousel` v5 (28 déc., builder-visual)
+
+**Dérive (B1041)** : `carrousel` rebâti sans rien changer ne dérive pas comme `louvre`. `sim`, `vie` et les matières sont identiques, 123 entrées aussi ; ne bougent que les morceaux pris à ses voisins : palais, dos, ombre et sol de `louvre` (v4 vers v7), feuillage de `tuileries`. Bâti directement.
+
+**v4 vers v5, entrée par entrée** : `sim` et `vie` identiques, 120 entrées identiques. Changent : atlas (bande de fer ôtée, 1 280 lignes à 1 216 ; coupe des feuillages identique au pixel, couleurs à 1,2 à 3,5 niveaux sur 255 près, compression), texture `fer`, matière `z-fer`, `carrousel-grille` (152 triangles), deux feuillages réunis (8 874 à 8 798), quatre maillages pris à `louvre`, feuillage de `tuileries` (1 139 à 1 141).
+
+**Porte du Louvre.** Ce qui sautait n'était pas la façade mais le sol : `louvre-sol` recouvre une bande de `carrousel` (x 979 à 1 004), que la copie coupait à la porte. Écart moyen entre fermée et ouverte, même image (844 × 390, rendu logiciel, niveaux sur 255), et part des pixels à plus de 24 :
+
+| Vue | v4 | v5 |
+|---|---|---|
+| à 6 m de la porte | 10,24 ; 23,6 % | 7,29 ; 9,6 % |
+| de biais, 25 m | 2,77 ; 2,8 % | 2,25 ; 1,9 % |
+| au nord, 30 m | 5,58 ; 4,5 % | 5,92 ; 4,0 % |
+| à 140 m (là où elle s'ouvre), axe | 1,92 ; 1,0 % | 2,02 ; 1,2 % |
+| à 140 m, nord | 2,27 ; 0,9 % | 2,40 ; 0,8 % |
+
+À 140 m rien n'est gagné à la mesure : l'écart y était déjà faible, le reste tient au mobilier de la place, absent de la copie. Porte des Tuileries : 1,17 à 1,03 (180 m), 1,54 à 1,48 (210 m). La « fermée » est simulée : les maillages du lieu cachés, la copie montrée, dans la même image.
+
+**Grilles** : vu dans le jeu sur v4, les barreaux disparaissent dès 6 m et ne laissent que deux lisses en pointillé. Continus sur v5 à 6, 12 et 25 m et en vue rasante. 38 demi-panneaux, deux côtés.
+
+**Coût** : 40 appels sur 40 et 59 991 triangles sur 60 000 au pire (40 ; 59 825), 2 090 720 octets sur 2 097 152 (2 086 736), 1 559 444 téléchargés sur 1 600 000. Aux cinq vues de la porte du Louvre, +1 appel et +1 518 à 1 670 triangles (page de v4 prise avant la fusion de #314 : écart non décomposé), au plus 69 appels et 127 000 triangles. Temps d'image non mesuré ici ; rue de Rivoli, même matière : sous 5 % (section B886).
+
+**Raccord** : `tuileries` et `carrousel` 12 sur 12, 1 avis, mêmes lignes que sur v4 ; `carrousel` et `louvre` 12 sur 12, 2 déjà là sur `main`, 1 avis. `carrousel > rohan` quitte les cas connus de `t715-murs` : le vieux mur a disparu.
+
+**Essais** : quatre de plus dans `t496-carrousel`, tous en échec sur v4. **Piège** : une ombre de nuage passe (`nuages.ts`) ; à la même place, un socle va de 177 à 120 en quelques secondes. Ne comparer des tons que dans la même image.
+
+**Restes** : B1045, `louvre.py` doit écarter `carrousel-grille` de son `repli` à son prochain bâti (un appel de trop sinon). B1046, arceaux bas des pelouses encore sur la matière coupée, en tirets de loin ; la feuille de fer n'a pas leur dessin et le paquet est plein.
