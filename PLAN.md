@@ -26,7 +26,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | doing | builder-visual | Owner's go 28 Dec; merge once ready (owner) |
-| T732 | Godot-de-Mauroy, no. 8 only, like the photos (owner, 28 Dec; `vignon.md`): iPhone; other nine not started | review | builder-visual | - |
+| T732 | Godot-de-Mauroy, no. 8 only (owner, 28 Dec; `vignon.md`), v13: both shopfronts redrawn like the photo; left: iPhone; other nine not started | review | builder-visual | - |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
 | T730 | Clichy ground (`clichy.md`) | review | builder-visual | - |
 | T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | review | builder-visual | T710 |
@@ -324,9 +324,9 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B914 | T710: no way to jump to a far place; ask the owner whether a menu "go to" is wanted (2.2 km from `opera`'s gate to the end of rue de Maubeuge) | todo |
 | B1021 | T710: between `opera` and `garnier`, seen from (415 ; 1055) towards 40°, a dark façade slab whose foot is cut on the slant stands in front of the corner building (already there before the merge) | todo |
 | B1027 | T720b: 10 joins of 30 blocked (`PROGRESS.md`): `pepiniere` (-351 ; 1025) a car sticks; `haussmann`, `augustin`, `havre`, `opera`/`garnier`, `louvre` with `rohan`, `carrousel` | todo |
-| B1047 | T710: driving into `maubeuge4`, its far view is swapped at 33.9 m, not 35: cut its fronts nearer the gate (`maubeuge.md`) | todo |
 | B1057 | Godot south of Sèze: nos. 1–4 out of reach, bare corner (`vignon.md`) | todo |
 | B1058 | Godot shops misplaced, Grainette (`vignon.md`) | todo |
+| B1059 | Beside Godot no. 8: nos. 6, 10 and its door unlike the photo (`vignon.md`) | todo |
 | B1047 | `maubeuge4` far view: fronts cut at the party wall, swapped at 47 m or more, bound back to 35 (`maubeuge.md`) | review |
 | B1049 | Posts keep off future rack spots: `maubeuge4` has 8 racks, 3 bikes; racks in `t710-suites` | review |
 | B1050 | Maubeuge furniture back (1 light, 5 lamps, 9 bins); 10 bollards, 4 cars rightly out | review |

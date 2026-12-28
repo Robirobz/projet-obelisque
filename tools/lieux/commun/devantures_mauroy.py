@@ -97,6 +97,8 @@ def images():
     r['mauroy-beckett'] = b.fini()
     c = Panneau(0.64, 0.64, 92, PALE); [c.rect(*q, (52, 54, 58)) for q in ((0, 0, 0.64, 0.02), (0, 0.62, 0.64, 0.64), (0, 0, 0.02, 0.64), (0.62, 0, 0.64, 0.64))]
     c.baton(0.13, 0.29, 0.27, 0.26, 'N', ENCRE, 0.09); c.baton(0.325, 0.385, 0.46, 0.06, 'O', ENCRE, 0.2); c.baton(0.41, 0.54, 0.27, 0.26, '8', ENCRE, 0.09); c.baton(0.13, 0.53, 0.14, 0.07, 'LE BECKETT', ENCRE, 0.16, 0.0, 0.5); r['mauroy-drapeau-b'] = c.fini()
+    # la plaque bleue du 8, sur le jambage de la porte : peinte, car en pavés superposés le chiffre se défaisait de biais
+    n = Panneau(0.2, 0.28, 160, (240, 240, 236)); n.rect(0.01, 0.01, 0.19, 0.27, (30, 60, 130)); n.baton(0.055, 0.145, 0.055, 0.17, '8', (244, 244, 240), 0.16); r['mauroy-huit'] = n.fini()
     # rideaux de fer baissés : lames fines à gauche, larges et plus claires à droite, le montant entre les deux
     v = Panneau(L_R, H_R, 44, LAME); f = lambda q, k: tuple(min(255, int(x * k)) for x in q); n = round(H_R / 0.09)
     for k in range(n): z = k * 0.09; v.rect(0, z, 2.9, z + 0.034, f(LAME, 0.62)); v.rect(0, z + 0.066, 2.9, z + 0.09, f(LAME, 1.16))
@@ -134,7 +136,6 @@ def tonegawa(F, s0, s1, H):
     # le bois, percé des deux fenêtres et de l'entrée
     for a, b, c, d in ((0, 1.52, 0.35, 0.92), (3.22, 5.4, 4.27, 4.98)):
         p(a, b, 0, bas, 0.1, NOIR); p(a, c, bas, haut, 0.1, NOIR); p(d, b, bas, haut, 0.1, NOIR); p(a, b, haut, lint, 0.1, NOIR); creux(F, X(c), X(d), bas, haut, 0.3, NOIR2, FOND); F.plat(X(c), X(d), -0.3, 0.12, bas, NOIR2); F.verre(X(c), X(d), bas, haut, 0.03, False)
-        boite(F, X(a), X(b), 0.1, 0.13, 0, z + 0.2, NOIR2, 'fh')
     p(0, 5.4, lint, H - 0.25, 0.1, NOIR); F.joue(s0, -0.03, 0.1, 0, H - 0.2, NOIR, -1); F.joue(s1, -0.03, 0.1, 0, H - 0.2, NOIR, 1)
     # entrée : deux portes au fond, le poteau noir entre elles, seuils clairs
     creux(F, X(1.52), X(3.22), 0, lint, 0.6, NOIR, FOND); boite(F, X(2.12), X(2.44), -0.6, 0.1, 0, lint, NOIR)
@@ -148,7 +149,7 @@ def tonegawa(F, s0, s1, H):
     # panneau, corniche et ses lampes, lanternes, potence
     a, b = X(2.63) - L_T * k / 2, X(2.63) + L_T * k / 2; F.mur(a, b, 2.7, 2.7 + H_T, 0.15, 'mauroy-tonegawa'); F.bloc(a, b, 0.1, 0.15, 2.7, 2.7 + H_T, (206, 204, 198), 'gdb')
     F.plat(s0, s1, 0.1, 0.3, H - 0.24, NOIR2, False, 1.0, z1=H - 0.13); F.bloc(s0, s1, 0.0, 0.3, H - 0.13, H, (92, 90, 84), 'fgdh')
-    for m in (0.5, 1.95, 3.4, 4.9): boite(F, X(m) - 0.07, X(m) + 0.07, 0.2, 0.36, H - 0.25, H - 0.17, (150, 148, 140), 'fgdb')
+    for m in (0.5, 1.95, 3.4, 4.9): boite(F, X(m) - 0.07, X(m) + 0.07, 0.2, 0.36, H - 0.25, H - 0.17, (150, 148, 140), 'fb')
     for m in (1.12, 3.82): boite(F, X(m) - 0.07, X(m) + 0.07, 0.1, 0.24, 2.5, 2.74, (58, 62, 60), 'fgdb'); p(m - 0.035, m + 0.035, 2.56, 2.68, 0.245, (240, 226, 190))
     drapeau(F, s1 - 0.07, 2.95, 'mauroy-drapeau-t', 0.6, 1.06, (196, 198, 198))
 
@@ -156,12 +157,13 @@ def tonegawa(F, s0, s1, H):
 def beckett(F, s0, s1, H):
     """Large bandeau gris-vert en saillie au-dessus de deux rideaux de fer baissés entre des piles gris-bleu ; petite enseigne carrée au nord, près de la porte."""
     k = (s1 - s0) / 5.5; X = lambda m: s0 + m * k; zb = H - 0.05 - H_B
-    F.mur(X(0.3), X(4.95), SLAB_H, zb, -0.04, 'mauroy-rideaux'); F.joue(X(0.3), -0.04, 0.1, 0, zb, PILE, 1); F.joue(X(4.95), -0.04, 0.1, 0, zb, PILE, -1); F.pan(X(0.3), X(4.95), 0, SLAB_H, 0.0, (70, 70, 68)); boite(F, X(3.2), X(3.32), -0.04, 0.02, SLAB_H, zb, LAME2)
+    F.mur(X(0.3), X(4.95), SLAB_H, zb, -0.04, 'mauroy-rideaux'); F.joue(X(0.3), -0.04, 0.1, 0, zb, PILE, 1); F.joue(X(4.95), -0.04, 0.1, 0, zb, PILE, -1); F.pan(X(0.3), X(4.95), 0, SLAB_H, 0.0, (70, 70, 68))
     for a, b in ((0, 0.3), (4.95, 5.5)): aplat(F, X(a), X(b), 0, zb, 0.1, PILE)
     F.joue(s0, -0.03, 0.1, 0, H, PILE, -1); F.joue(s1, -0.03, 0.1, 0, H, PILE, 1)
     a, b = X(2.35) - L_B / 2, X(2.35) + L_B / 2; [F.mur(x, y, zb, zb + H_B, 0.26, 'mauroy-beckett', u) for x, y, u in ((s0, a, (0.0, 0.003)), (a, b, (0, 1)), (b, s1, (0.997, 1.0)))]; F.plat(s0, s1, -0.04, 0.26, zb, (120, 122, 114), False); F.bloc(s0, s1, 0.0, 0.29, H - 0.05, H, (112, 116, 116), 'fhgd')
     for s, g in ((s0, -1), (s1, 1)): F.joue(s, 0.0, 0.26, zb, H - 0.05, PILE, g)
-    for a in (0.75, 2.05, 3.55): boite(F, X(a) - 0.11, X(a) + 0.11, 0.26, 0.44, H - 0.16, H - 0.06, (236, 236, 230), 'gdb'); aplat(F, X(a) - 0.11, X(a) + 0.11, H - 0.16, H - 0.06, 0.44, BLANC)
+    for a in (0.75, 2.05, 3.55): boite(F, X(a) - 0.11, X(a) + 0.11, 0.26, 0.44, H - 0.16, H - 0.06, (236, 236, 230), 'b'); aplat(F, X(a) - 0.11, X(a) + 0.11, H - 0.16, H - 0.06, 0.44, BLANC)
+    F.mur(s0 - 0.38, s0 - 0.18, 2.16, 2.44, 0.115, 'mauroy-huit')
     drapeau(F, s0 + 0.07, 3.02, 'mauroy-drapeau-b', 0.64, 0.64, (52, 54, 58), 0.34)
 
 

@@ -78,8 +78,7 @@ def monter(face, P, p, N, G, D, sa, sb, h, toit):
     e0, e1 = d0 - JAMBES[0] + 0.02, d1 + JAMBES[1]
     for a, b in ((e0, d0), (d1, e1)): boite(a, b, 0.0, H_PORTE, 0.09, JAMBAGE); boite(a - 0.03, b + 0.03, H_PORTE, H_PORTE + 0.14, 0.14, JAMBAGE)
     boite(e0, e1, H_PORTE + 0.14, H_PORTE + 0.3, 0.12, JAMBAGE); pan(e0, e1, H_PORTE + 0.3, H_RDC - 0.1, 0.05, teinte(USE, 1.12))
-    # la plaque bleue du numéro, sur le jambage du sud : un 8 fait d'un pavé blanc et de deux jours, décollés de 2,5 cm chacun (à 5 mm ils se mêlaient et le 8 se lisait « E »)
-    x, z = d1 + JAMBES[1] / 2, 2.3; pan(x - 0.1, x + 0.1, z - 0.14, z + 0.14, 0.1, (30, 60, 130)); pan(x - 0.06, x + 0.06, z - 0.105, z + 0.105, 0.125, (244, 244, 240)); [pan(x - 0.025, x + 0.025, z + e, z + e + 0.055, 0.15, (30, 60, 130)) for e in (-0.075, 0.02)]
+    # la plaque du numéro est peinte avec la devanture voisine (`devantures_mauroy.py`)
     boite(sa, sb, H_RDC, H_RDC + 0.16, 0.22, USE); z = H_RDC + 0.16
 
     # --- trois étages percés de 22 cm, puis l'attique à plat au-dessus de la corniche

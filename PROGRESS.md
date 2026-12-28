@@ -8753,6 +8753,10 @@ Autres lieux (sonde jetable, sans rien rebâtir) : à pied vers chaque boîte `z
 - Dérive au rebâti : v11 rebâti avec les outils de son commit est identique à l'octet ; avec ceux d'aujourd'hui, des bornes glissent (T710), sans la maison comme avec elle.
 - Contrôles : `check --lieu vignon` (5 étapes, 282 essais), dix fichiers d'essais du lieu et des commerces (101 essais), `t732-godot` (3, tombent sur v11).
 - Non vérifié : iPhone, temps d'image, vitest entier, `regression`, `multi`.
+- **Passe 2 (T732, v13)**, après le refus du propriétaire (« police, couleurs, grosse maille de la vitrine ») : `tools/lieux/commun/devantures_mauroy.py`, tableau par devanture dans `docs/lieux/vignon.md`. Bâti deux fois : au premier essai, poteaux taupe (122, 106, 99), bandeau du Beckett bleuté (133, 139, 137) et rideaux trop sombres (43, 45, 52) ; teintes recalculées d'après ces mesures et prises dans la feuille au lieu des sommets.
+- Regardé en jeu : quatre vues sur v12 et v13, puis de près et des deux sens de la rue. Contrôles : `check --lieu vignon` (5 étapes, 282 essais), tsc, six fichiers d'essais du lieu et des commerces (120 essais) ; `t732-godot` : quatre de ses six cas tombent sur v12.
+- Non vérifié : iPhone, temps d'image, vitest entier, `regression`, `multi`.
+
 ## T580 / B883 : `carree` v5 (28 déc., builder-visual)
 
 **Dérive (B1041)** : `carree` rebâti sans rien changer ne bouge que par ce qu'il prend à `louvre`. Bâti directement. **v4 vers v5** : `sim`, `vie` et 28 entrées identiques (tout le lieu, passage de l'Horloge compris) ; ne changent que `repli-*`.
