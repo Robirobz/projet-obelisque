@@ -51,7 +51,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T729 | Opéra : B934, B935 (`garnier.md`) | review | | `garnier` v10, `opera` v12, with PR #302. Left: iPhone, frame time |
 | B1035 | `fayette` v13 rebuilt differs (far views): v14 | todo | | |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
-| B883 | `quai` à relire : la copie fermée (`quai-loin`, dans la page) a le tracé et les tons du lieu ouvert. Limite : bout du mur côté pile plus clair de biais ; nuit, iPhone non vus. **Ouvert : `carree`** (découpé de `louvre` v4, à refaire sur la v7) | doing | | T580 |
+| B883 | `carree` v5 à relire : vue lointaine recoupée dans `louvre` v7 (dallage, pyramide, arbres, arcade) ; fermée ou ouverte, l'arche est la même (`louvre.md`, `PROGRESS.md`). Grilles sans tirets. `quai` à relire aussi (`quai-loin`). Limites : nuit, iPhone non vus | review | | T580 |
+| B1056 | Passage de l'Horloge vu de la cour Napoléon, `carree` fermée : pierre plus pâle et plafond noir (copie dans `louvre`) ; visible de près si le paquet tarde | todo | | T580 |
 | B878 | Quays: flat left-bank wall, repeated façades, small barges | todo | | T580 |
 | B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
