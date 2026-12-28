@@ -37,12 +37,13 @@ def jeu(u, v): c, s = math.cos(CAP), math.sin(CAP); return G[0] + u * c - v * s,
 
 def uv(x, y): x, y, c, s = x - G[0], y - G[1], math.cos(CAP), math.sin(CAP); return x * c + y * s, y * c - x * s
 
-COUPEES = [[[-245.104, 861.703], [-252.345, 858.849]]]     # le trottoir sud du square, coupé par le bord du relevé
+# deux bordures coupées par le bord du relevé (x -245) : le trottoir sud du square, celui de la brasserie
+COUPEES = [[[-245.104, 861.703], [-252.345, 858.849]], [[-226.795, 861.098], [-246.811, 853.287]]]
 
 
 def trier(d):
-    """Le relevé sans ce que dessine `augustin` : le square, sa chapelle, ses arbres, et l'autre côté du boulevard. Une bordure
-    coupée au bord du relevé se prolonge (`COUPEES`) : sans elle la chaussée prenait tout le square."""
+    """Le relevé sans ce que dessine `augustin` : le square, sa chapelle, ses arbres, et l'autre côté du boulevard. Les bordures
+    coupées au bord du relevé se prolongent (`COUPEES`) : sans elles la chaussée prenait tout le square."""
     u0, u1, v0, v1 = CARRE; la = lambda p: u0 < p[0] < u1 and v0 < p[1] < v1 or p[1] > 0.5
     def dehors(o):
         q = o.get('p') or (o.get('s') or [None])[0]

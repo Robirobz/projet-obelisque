@@ -210,6 +210,12 @@ def decouper(nom, fiche, F, chemin):
                 segments += [(k, reste[w]) for k, w in ((porte[0] + GARDE, ici & ~barre), (porte[0], barre)) if w.any()]
             else: segments.append((porte[0], reste[ici]))
             reste = reste[~ici]
+            for poly, dx, dy in porte[4].get('recule', []) if m['nom'].startswith(nom + '-pierre') else []:      # T708 : un pan nu gardé (`GARDE`) au ras d'une façade du voisin : en retrait de (dx, dy) m, sur des points à lui
+                for k, (c_, tri) in enumerate(segments):
+                    w = dans_poly(jeu(A['position'])[tri].mean(1), [poly])
+                    if not c_.startswith(porte[0]) or not w.any(): continue
+                    v = np.unique(tri[w]); n0 = len(A['position']); A = {n: np.concatenate([x, x[v]]) for n, x in A.items()}; A['position'][n0:] += np.array([dx, 0, -dy], A['position'].dtype)
+                    tri = tri.copy(); tri[w] = n0 + np.searchsorted(v, tri[w]); segments[k] = (c_, tri)
         if change:
             neufs[m['nom']] = (A, np.concatenate([reste, *(s for _, s in segments)]))
             if segments: m['coupes'] = [[k, len(s)] for k, s in segments]

@@ -2,7 +2,7 @@
   "//": "Boulevard Haussmann vers l'ouest et place Saint-Augustin (T454, docs/details-augustin.md). Dessiné dans son repère : y le long du boulevard vers l'ouest (cap 194,2°), x vers le nord ; toutes les cotes de `style` y sont.",
   "rang": 6,
   "paquet": {
-    "version": 16,
+    "version": 17,
     "constructeur": "augustin",
     "releve": {
       "bbox": [
@@ -112,7 +112,7 @@
       },
       {
         "voisin": "pepiniere",
-        "version": 4,
+        "version": 5,
         "portee": 30,
         "garde": true,
         "coupe": {
@@ -153,7 +153,7 @@
       {
         "voisin": "pepiniere",
         "porte": "arcade",
-        "version": 3,
+        "version": 4,
         "portee": 60,
         "garde": true,
         "coupe": {
@@ -230,15 +230,39 @@
           ]
         ],
         "barriere": [
-          -4.5,
-          6.8,
+          -2.0,
+          9.3,
           0.7
+        ],
+        "recule": [
+          [
+            [
+              [
+                -159.4,
+                1046.1
+              ],
+              [
+                -147.0,
+                1041.4
+              ],
+              [
+                -146.6,
+                1040.2
+              ],
+              [
+                -159.0,
+                1044.9
+              ]
+            ],
+            0.124,
+            0.327
+          ]
         ]
       },
       {
         "voisin": "pepiniere",
         "porte": "rome",
-        "version": 3,
+        "version": 4,
         "portee": 60,
         "garde": true,
         "coupe": {
@@ -279,9 +303,33 @@
           ]
         ],
         "barriere": [
-          -9.6,
-          9.6,
+          -7.6,
+          11.6,
           0.6
+        ],
+        "recule": [
+          [
+            [
+              [
+                -159.4,
+                1046.1
+              ],
+              [
+                -147.0,
+                1041.4
+              ],
+              [
+                -146.6,
+                1040.2
+              ],
+              [
+                -159.0,
+                1044.9
+              ]
+            ],
+            0.124,
+            0.327
+          ]
         ]
       },
       {
