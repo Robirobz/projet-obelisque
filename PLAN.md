@@ -45,7 +45,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | todo | | T710 |
 | T684 | `main` into the linking streets (`rues-liaison.md`) | review | builder | |
 | T616, T617 | `amsterdam.md` | doing | | |
-| T706 | **Leaderboard in Postgres, solo too**: `docs/leaderboard.md` | todo | | Owner's go |
+| T706 | **Leaderboard in Postgres, solo too**: `docs/leaderboard.md` | doing | builder | |
 | T620 | Opéra : B934, B935 (`garnier.md`) | todo | | |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |

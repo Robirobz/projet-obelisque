@@ -1,13 +1,14 @@
 # Leaderboard en base (T706) : plan
 
 Propriétaire, 27 et 28 déc. : une vraie base pour les records absolus ; la table s'appelle `leaderboard` ; le solo compte aussi ;
-on repart de zéro, sans reprise de l'historique. Rien n'est encore codé. Une fois fait, les règles passent dans
+on repart de zéro, sans reprise de l'historique. Neon, la trace, l'origine stricte et le pseudo réservé :
+accord du propriétaire le 28 déc. Une fois fait, les règles passent dans
 `docs/domaines/reseau.md` et ce fichier est supprimé.
 
 **Pourquoi.** Le tableau actuel (`shared/records.ts`) vit dans la mémoire du serveur, perdue à chaque sommeil ou redémarrage. Les
 téléphones le lui rendent : absents, les records manquent ; et chacun peut y glisser un faux temps au nom d'un autre, ineffaçable.
 
-**Base.** Postgres chez Neon, offre gratuite, Francfort (proposé, à confirmer) : elle s'endort mais garde ses données. Écartés :
+**Base.** Postgres chez Neon, offre gratuite, Francfort : elle s'endort mais garde ses données. Écartés :
 Postgres gratuit de Render (supprimé après 30 jours, plus 14 de grâce), Supabase (en pause après une semaine calme), fichier ou SQLite
 (pas de disque sur l'offre gratuite de Render). Paquet `pg` ordinaire, pour pouvoir déménager.
 
@@ -34,7 +35,7 @@ remonter le suivant. Ni adresse IP ni compte.
 **Départ à zéro.** Table vide ; `obelisque.absolus` est effacé des téléphones et les anciens records personnels, toujours affichés, ne
 sont pas envoyés.
 
-**Contre la triche (proposé le 28 déc., à confirmer) : la trace.** Le temps seul ne se vérifie pas, le trajet si.
+**Contre la triche : la trace.** Le temps seul ne se vérifie pas, le trajet si.
 - Pendant une épreuve, le téléphone note sa position deux fois par seconde, en mémoire. La trace (1 à 2 Ko, estimé) part avec le temps,
   après l'arrivée, et seulement s'il peut entrer au tableau : rien de plus pendant le jeu.
 - Le serveur la relit avec les règles de `shared/` : départ, passages dans l'ordre (tour complet et ligne, étoiles, tours de piste),
@@ -49,7 +50,7 @@ sont pas envoyés.
 - Écartés : rejouer toute la partie sur le serveur (circulation, passants, version exacte du jeu : lourd et fragile) ; un ticket daté au
   départ (n'impose au tricheur que d'attendre, et pénalise le hors-ligne) ; cacher une clé dans la page (elle est publique).
 
-**Contre l'usurpation (proposé, à confirmer) : le pseudo réservé.** Table `pseudos` : `cle` (unique), `pseudo`, `empreinte`, `cree_le`.
+**Contre l'usurpation : le pseudo réservé.** Table `pseudos` : `cle` (unique), `pseudo`, `empreinte`, `cree_le`.
 - Au premier temps qui entre au tableau, le pseudo est réservé au téléphone, qui garde une clé secrète tirée au sort ; la base n'en garde
   que l'empreinte. Un autre téléphone doit choisir un autre pseudo, au tableau comme en multi (sauf base en panne : on laisse entrer).
 - `cle` ignore majuscules, accents, espaces, tirets et lettres jumelles : « paul » ou « Pàul » ne passent pas pour « Paul ».
