@@ -27,6 +27,13 @@ describe('louvre', () => {
     expect(Math.abs(haut - 21.6)).toBeLessThan(0.3);
     for (const [u, v] of [[0, 45.6], [0, -45.6], [45.8, 0]]) expect(V.some(p => Math.hypot(p[0] - u, p[1] - v) < 0.3 && p[2] > 3), `pyramidion ${u}, ${v}`).toBe(true);
   });
+  it('quai vu porte fermée : une teinte pour les faces de volume au soleil, une autre pour celles à l\'ombre (B1052 : une seule, elles sortaient blanches)', () => {
+    const m = paquet.mailles.find(q => q.nom === 'loin-galerie-rue-dos'), n = m.att.normal.a, uv = m.att.uv.a, t = {};
+    // les volumes : tous leurs sommets au même point de la feuille ; au soleil : le dessus, ou tourné vers lui
+    for (let i = 0; i < n.length / 3; i++) { const q = t[`${uv[i * 2]} ${uv[i * 2 + 1]}`] ??= { soleil: 0, ombre: 0 }; if (n[i * 3 + 1] > 0.5) q.soleil++; else if (Math.abs(n[i * 3 + 1]) < 0.5) q.ombre++; }
+    const [clair] = Object.values(t).sort((a, b) => b.soleil + b.ombre - a.soleil - a.ombre);
+    expect(clair.ombre).toBeGreaterThan(100); expect(clair.soleil).toBe(0);
+  });
   it('dôme de l\'Horloge à la cote de `carree`, seul dans ses maillages', async () => {
     const h = n => Math.max(...sommets(n).map(p => p[2]));
     // T505 : la crête du vrai pavillon, lue dans le paquet de `carree` : il ne change pas de forme quand la cour s'ouvre

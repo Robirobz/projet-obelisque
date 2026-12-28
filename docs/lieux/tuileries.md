@@ -13,6 +13,7 @@ Reference, not to be read in full: find the passage with `grep -n` and read that
 - The Tuileries garden: sculpted statues, seats recorded (T320, 25 Dec)
 - Bark from a photo on every trunk (T302, 25 Dec)
 - The bronze tree lying in the grass (T568, 26 Dec)
+- Lawn hoops blended (B909, 28 Dec)
 - The next zone: the Tuileries garden (T192), checked against this design
 - Limits of the Tuileries garden
 - Checks of the Tuileries garden
@@ -199,6 +200,15 @@ Pack version 21. « L'Arbre des voyelles », Giuseppe Penone, 1999, in the south
 - **Solid and climbable.** The trunk carries the tag `bloc`, the square's stone blocks, which `shared/escalade.ts` already lets one climb: no page code. Top at 1.92 m, the drawn bark within 8 cm. Roots and branches stop the walker (`zone-bronze`), except where one passes under with 1.85 m of headroom. One can walk all round without leaving the lawn; between the roots and the low hoops on the west side there is just enough room.
 - **Limits.** The undergrowth of the photos (ferns, shrubs) is not drawn: ferns were tried, cost 432 triangles and read as potted plants (B896). Matte bronze, no highlight. The five trees of the photos are the ordinary trees of the garden. Never seen on a phone.
 - Checks: `client/test/t568-arbre.test.mjs`.
+
+## Lawn hoops blended (B909, 28 Dec)
+
+Pack version 22. The low iron hoops round the lawns were on the cut foliage sheet (`z-ajoure`, cut at 0.5): jagged at 6 and 12 m, dashes at 25 m at full sharpness (x2); at x0.75, dots at 6 m and nothing at 12 m. Same cure as the Rivoli railings (B886, `louvre.md`): one mesh `tuileries-arceaux` on `z-fer` (base `grille-fer`, blended, no new program), own sheet `fer` 256 × 64 in raw bytes, four hoops per 1.25 m, tube 3 cm (2.6 before: blended, it pales far away).
+
+- `arceaux(..., fer=)` in `tools/lieux/commun/jardin.py` takes an `Arceaux` mesh; without it the hoops stay on the foliage sheet, so `carrousel` and `brouillon.py` build as before. The unused band stays in the garden's atlas: removing it would recompress every leaf.
+- Cost: 33 → 34 calls of 40, worst place 59,505 triangles unchanged, pack 2,024,040 → 2,026,900 bytes, textures 15.2 → 15.3 MiB. Frame time not measured.
+- **East gate looked at, not rebuilt:** the pack holds no copy of `carrousel` or `louvre`; past x 600 the page's own far scenery shows until `carrousel` opens. It opens 74 to 122 m before the gate (3.2 to 12 m/s), where closed and open differ by 0.5 to 1.5 levels of 255. Limit: a pack arriving when the player is already within about 65 m (slow network) shows a clear jump, 4 levels at 40 to 65 m, 12 at 8 m.
+- Checks: `client/test/t580-grilles.test.mjs`.
 
 ## The next zone: the Tuileries garden (T192), checked against this design
 

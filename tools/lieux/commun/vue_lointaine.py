@@ -30,6 +30,17 @@ def _point(P, mat, rgb):
     b = a[:h * 16, :l * 16].reshape(h, 16, l, 16, 3); e = np.abs(b.mean((1, 3)) - rgb).sum(-1) + 2 * b.std((1, 3)).sum(-1); i, j = np.unravel_index(e.argmin(), e.shape); return ((j + 0.5) / l * (l * 16 / a.shape[1]), (i + 0.5) / h * (h * 16 / a.shape[0]))
 
 
+def _teintes(P, mat, rgb):
+    """Les deux points de `rgb` : à l'ombre et au soleil. Un matériau de façades au dos du soleil porte un gain (`coul`, 3,2) : une face au soleil sur la même feuille sortait blanche (B1052)."""
+    c = np.array(rgb) / 255; g = np.array(next(m for m in P.doc['mats'] if m['nom'] == mat).get('coul') or (1, 1, 1)); v = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4) / g
+    return _point(P, mat, rgb), _point(P, mat, 255 * np.where(v <= 0.0031308, v * 12.92, 1.055 * v ** (1 / 2.4) - 0.055))
+
+
+def au_soleil(N):
+    """Les normales `N` (n, 3) tournées vers le soleil : le dessus d'un volume, ou sa face au soleil."""
+    return (N[:, 1] > 0.5) | (N[:, 0] * VERS_SOLEIL[0] - N[:, 2] * VERS_SOLEIL[1] > 0.2)
+
+
 def vus(T, poses, murs=()):
     """Pour chaque triangle, ses pixels à la pose qui le montre le mieux, rapportés à ce qu'elle demande : gardé à 1 ou plus. `poses` :
     [(x, y, cap en degrés, pixels)] ; `murs` : quadrilatères (quatre points) d'ici, qui cachent."""
@@ -68,7 +79,8 @@ def poser(mailles, textures, mats, nom, pre, poses, k=4, murs=(), sans=(), zone=
         V.joindre(lots.setdefault(mat, [Maille(q.attrs), ordre])[0], q)
     for m, A, idx in L:
         teinte = uni.get(m['mat']) if isinstance(uni, dict) else uni if m['mat'] in ('vcFlat', 'vcFlatP') else None
-        if teinte: n = len(A['position']); A, m = {'position': A['position'], 'normal': A['normal'] if 'normal' in A else np.tile(np.array([[0, 1, 0]], 'f4'), (n, 1)), 'uv': np.full((n, 2), teinte, 'f4'), 'aFen': np.zeros((n, 4), 'f4')}, {**m, 'mat': en}
+        if teinte: n = len(A['position']); A, m = {'position': A['position'], 'normal': A['normal'] if 'normal' in A else np.tile(np.array([[0, 1, 0]], 'f4'), (n, 1)), 'uv': np.full((n, 2), teinte[0] if np.ndim(teinte) == 2 else teinte, 'f4'), 'aFen': np.zeros((n, 4), 'f4')}, {**m, 'mat': en}
+        if teinte and np.ndim(teinte) == 2: A['uv'][au_soleil(A['normal'])] = teinte[1]
         g = idx if m['nom'] in entiers else idx[v[o:o + len(idx)] >= 1]; o += len(idx); total += len(g)
         if en and m['mat'].endswith('-ombre') and not en.endswith(('-dos', '-ombre')): A = {**A, 'normal': np.tile(np.array([[-VERS_SOLEIL[0], 0, VERS_SOLEIL[1]]], 'f4'), (len(A['position']), 1))}     # à l'ombre dans un matériau au soleil : dos au soleil
         if len(g): verser('vcFlat' if m['mat'] == 'vcFlatP' else en if en and m['mat'] not in a_part and ici.get(m['mat'], {}).get('tex') == ici[en]['tex'] else m['mat'], A, g, m['ordre'])
@@ -169,7 +181,7 @@ def par_les_guichets(mailles, textures, mats, nom, pre, q, prof, haut, zone, en,
     """Le lieu `nom` vu au travers des guichets `q` (`Baies`) : façades et volumes d'un appel (`en`, `uni` { matériau : teinte }), sol d'un autre, sa feuille coupée à ce qu'on en voit.
     `zone` [x0, y0, x1, y1] dans le repère des guichets ; `fond` : les façades vues plus loin, jusqu'à ce y ; `nez` : façades avancées d'autant vers nous, devant le même front du lointain de la place."""
     C = [q.jeu(x, y) for x in (zone[0] - fond / 6, zone[2] + fond / 6) for y in (zone[1], max(zone[3], fond))]; X, Y = [c[0] for c in C], [c[1] for c in C]; n0 = len(mailles)
-    n = poser(mailles, textures, mats, nom, pre, q.poses(prof, px), k, q.ecran(0.0, haut) + q.ecran(-prof, haut + 1.0), (nom + '-peinture', *sans), (min(X), min(Y), max(X), max(Y)), en=en, uni={m: _point(V.Paquet(nom), en, c) for m, c in uni.items()})
+    n = poser(mailles, textures, mats, nom, pre, q.poses(prof, px), k, q.ecran(0.0, haut) + q.ecran(-prof, haut + 1.0), (nom + '-peinture', *sans), (min(X), min(Y), max(X), max(Y)), en=en, uni={m: _teintes(V.Paquet(nom), en, c) for m, c in uni.items()})
     for e in mailles[n0:]:
         P = np.array(e['m'].a['position']).reshape(-1, 3); d = q.jeu(0, 0), q.jeu(0, 1); P += [(d[0][0] - d[1][0]) * nez, 0, -(d[0][1] - d[1][1]) * nez]; e['m'].a['position'] = P.reshape(-1).tolist()
     sol, tex, mat = V._feuille(V.Paquet(nom), q, zone, [0, 0, 0, 0], pre + '-')

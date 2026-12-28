@@ -7,6 +7,7 @@ import { treeWood, tuftTexture, VENT, ventFeuillage } from '../saison';
 import { arbresLoin, CADRES_MASSIF, eventail, matriceMassif } from './arbres-loin';
 import { allures, poserAllure } from './allure';
 import { effacer } from './efface';
+import { partirAvec } from './ouvre';
 import { boisSousImage, cartes, couronne, JOUEUR, matFeuillage, piedFeuillage, VENT_ARBRES, VOUTE, voute, sansFeuilles } from './feuillage';
 import { EDGE_LAMPS, groundAt, SCENERY_LAMPS, WORLD } from '@shared/world';
 import { buildJardins } from '../sol-vie';
@@ -69,6 +70,7 @@ export function arbres(d: Decor): void {
     const tons = TREES.map((t, i) => ALLURES[i].ton.map((v, k) => v * (0.75 + 0.25 * t.tint[k])));
     // T141 : au loin, une image d'arbre à la place du cœur et des touffes (`arbres-loin.ts`) ; `null` sous `?feuilles=0`
     const cl = arbresLoin(scene, loin[0], N), ton = new THREE.Color(); if (cl) boisSousImage(boisMat);
+    partirAvec(boisMat);   // B1051 : l'arbre part et revient entier
     // T250 : la voûte fixe des arbres voisins du joueur (dessous et bas des flancs), avec le bois détaillé ; au-delà, le tronc seul
     const vout = cl ? mk(voute(), voutMat, 't250-voute') : null, voisin = new Uint8Array(N);
     const at = { x: 1e9, y: 1e9 }, proche = new Uint8Array(N); let masque = 0;
