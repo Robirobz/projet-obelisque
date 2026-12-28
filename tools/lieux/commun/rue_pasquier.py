@@ -41,7 +41,7 @@ def uv(x, y): x, y, c, s = x - G[0], y - G[1], math.cos(CAP), math.sin(CAP); ret
 COUPEES = [[[-245.104, 861.703], [-252.345, 858.849]], [[-226.795, 861.098], [-246.811, 853.287]]]
 
 # repère du lieu : l'angle de 60 cm entre la façade de la rue de l'Arcade et celle d'ici, trop court pour une maison ; le ciel passait au travers
-PAN = ((4.94, 160.18), (4.85, 159.59)); PIERRE = (210, 207, 197)
+PAN = ((4.94, 160.18), (4.85, 159.59)); PIERRE = (224, 206, 172)
 
 def trier(d):
     """Le relevé sans ce que dessine `augustin` : le square, sa chapelle, ses arbres, et l'autre côté du boulevard. Les bordures

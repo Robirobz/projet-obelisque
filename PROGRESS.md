@@ -8294,3 +8294,12 @@ Détail : `docs/lieux/rues-liaison.md` et `havre.md`, « T684 ». Moteur : le se
 
 `main` fusionné dans la branche des rues de liaison. Moteur : les blocs à `portee` (`main`) et les annexes / `cadrerZones` (nous) sont gardés tous deux, dans le jeu et dans `test/lieu/regles.mjs`. Rangs 26 à 29, `ZONES_PROTO` 13. Paquets : `augustin` v12, `tronchet` v20, `havre` = v17 de `main` (porte vers `pepiniere` laissée : 43 appels au lieu de 38 ; `t606-cour-de-rome` retiré, dans l'historique à 6d704ee6). `cadrerZones` passe avant `regarderDevant` dans `jeu/rendu.ts` (`t263` l'exige juste avant le tracé ; il échouait déjà sur la branche). Sonde (rendu logiciel, `zones=1&proches=0&hd=0`) à huit endroits de la Madeleine à la cour de Rome : 33 à 136 appels, aucune erreur de page. Non vérifié : iPhone, temps d'image, `multi`, `regression`.
 
+
+## T710 — La rue des Mathurins ouverte jusqu'au boulevard par la rue Pasquier (28 déc. 2026, builder-visual, branche locale `t710-mathurins`)
+
+`mathurins` v7 et `augustin` v17 (par-dessus le v16 de T708). Détail : `docs/lieux/mathurins.md`, « T710 » ; clés d'annexe `coupe.juste` et `sans_murs` : `docs/lieux/moteur.md`.
+
+- La place dans `augustin` vient de `coupe.juste` (198 triangles de coupe au lieu de 548), pas d'un plafond relevé.
+- Porte fermée, trois causes différentes de ciel au travers : le bout provisoire de la rue cachait la vue lointaine à son propre calcul (`sans_murs`), des panneaux de façade à moitié gardés (`paires`), un pan de 60 cm trop court pour une maison (`PAN` dans `rue_pasquier.py`).
+- Une bordure du relevé coupée au bord du cadre laisse la chaussée remplir ce qu'elle fermait : la prolonger (`COUPEES`), +282 Ko sinon.
+- Essais catalogue ouvert : 91 fichiers sur 91. Un premier passage, machine chargée, en avait donné quatre en échec par dépassement de temps : relancer avant de corriger (`--maxWorkers=3`).
