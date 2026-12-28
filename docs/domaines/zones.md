@@ -103,11 +103,11 @@ A place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Notabl
 
 0. Facts first: a details document like `docs/details-royale-tuileries.md`; raw downloads never committed. Licences, credits: `CLAUDE.md` §3. No name, sign or poster.
 1. New place: `python3 tools/lieux/lieu.py <nom> --nouveau --cadre x0,x1,y0,y1 --porte x,y,nx,ny --releve` writes a draft `tools/lieux/<nom>/fiche.json` (survey; `opencities.md`). Then edit it (door, area, height, `vie.pelouses`).
-2. Build (with `rustc`, else far slower: `moteur.md`, "Build speed"): `python3 tools/lieux/lieu.py <nom>` writes the pack `client/public/zones/<nom>-v<n>.txt`, the generated `shared/lieux/<nom>.ts` and the report. After a fiche change outside the pack: `python3 tools/lieux/lieu.py --catalogue` (no survey). Bump `paquet.version` at each pack change.
+2. Build (with `rustc`, else slow: `moteur.md`, "Build speed"): `python3 tools/lieux/lieu.py <nom>` writes the pack `client/public/zones/<nom>-v<n>.txt`, the generated `shared/lieux/<nom>.ts` and the report. After a fiche change outside the pack: `python3 tools/lieux/lieu.py --catalogue` (no survey). Bump `paquet.version` at each pack change.
 3. Never edit `shared/zones.ts` or `shared/lieux/` by hand: the first only gathers the generated entries (`ZONES`, `ROYALE_MURS`).
 4. Control from the first pack, before any detail pass: `node test/lieu.mjs <nom>` (from `client/`; no name: every zone). Accepted defects: `client/test/lieu/exceptions.mjs`.
 5. `lieux.test.mjs` (in `--fast`) fails if catalogue or pack does not follow its fiche; `lieu.test.mjs` is the control in vitest.
-6. Look (test suites: §7): `node test/lieu.mjs <nom> --court` (5 views), `--vue x,y,cap` (repeatable), `--images`: 12. `npm run check -- --lieu <nom>` is the loop.
+6. Look (test suites: §7): `node test/lieu.mjs <nom> --court` (5 views), `--vue x,y,cap`, `--images`: 12. `npm run check -- --lieu <nom>` is the loop.
 7. History: `docs/lieux/<nom>.md`.
 
 ## Limits true for any zone

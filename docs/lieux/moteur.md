@@ -407,7 +407,7 @@ Measured in vitest on the real packs: 0 pose out of the frame or inside a wall; 
 
 ## Build speed (T720, 28 Dec)
 
-Offline tools only: "No Rust/WASM" (`CLAUDE.md` §4) is a rule for the game. All 29 places, four at a time: 3,320 s of builds before, 638 s after, every pack and annex identical byte for byte (table: `PROGRESS.md`, T720).
+Offline tools only: "No Rust/WASM" (`CLAUDE.md` §4) is a rule for the game. All 35 places, four at a time: 3,773 s of builds before, 746 s after, every pack and annex identical byte for byte (table: `PROGRESS.md`, T720).
 
 - **`voisin._voir`** (which triangles of a neighbour are seen from the street) was 69 % of the time. Its triangle loop is `tools/lieux/commun/voir.rs`, called through ctypes by `voir.py`. `rustc` alone, no cargo, no crate; bounds checks kept, a panic stops the program (`panic=abort`).
 - Compiled at first use into `~/.cache/projet-obelisque/` (or `XDG_CACHE_HOME`), named by a hash of the source, the flags and the rustc version, put in place by an atomic rename: parallel builds are safe, nothing to clean after a change.
