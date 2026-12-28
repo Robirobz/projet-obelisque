@@ -226,11 +226,11 @@ class Bordures(Maille):
     def __init__(self):
         super().__init__({'position': 3, 'normal': 3, 'aK': 2}); self.s = 0.0
 
-    def bord(self, x0, y0, x1, y1, nx, ny):
-        """Arête de trottoir de (x0, y0) à (x1, y1) ; (nx, ny) : vers la chaussée."""
+    def bord(self, x0, y0, x1, y1, nx, ny, h=KERB_H, top=KERB_TOP):
+        """Arête de trottoir de (x0, y0) à (x1, y1) ; (nx, ny) : vers la chaussée. `h`, `top` (T651) : une bordurette, plus basse."""
         L = math.hypot(x1 - x0, y1 - y0); s0 = self.s; self.s += L; s1 = self.s
-        self.face([(x0, y0, 0), (x1, y1, 0), (x1, y1, KERB_H), (x0, y0, KERB_H)], (nx, ny, 0), aK=[(s0, 0), (s1, 0), (s1, 1), (s0, 1)])
-        self.face([(x0, y0, KERB_H), (x1, y1, KERB_H), (x1 - nx * KERB_TOP, y1 - ny * KERB_TOP, KERB_H), (x0 - nx * KERB_TOP, y0 - ny * KERB_TOP, KERB_H)], (0, 0, 1), aK=[(s0, 1), (s1, 1), (s1, 2), (s0, 2)])
+        self.face([(x0, y0, 0), (x1, y1, 0), (x1, y1, h), (x0, y0, h)], (nx, ny, 0), aK=[(s0, 0), (s1, 0), (s1, 1), (s0, 1)])
+        self.face([(x0, y0, h), (x1, y1, h), (x1 - nx * top, y1 - ny * top, h), (x0 - nx * top, y0 - ny * top, h)], (0, 0, 1), aK=[(s0, 1), (s1, 1), (s1, 2), (s0, 2)])
 
     def plaque(self, x, y, r, z=0.0):
         q = [(-1, -1), (1, -1), (1, 1), (-1, 1)]
@@ -256,6 +256,13 @@ class Peinture(Maille):
                 self.a['position'] += [x + nx * v, PEINTURE_H, -(y + ny * v)]; self.a['normal'] += [0, 1, 0]; self.a['color'] += [*c, 1.0]
                 self.a['aP'] += [s + bout, v, L, (1 if raye else 0) + 2 * round(pli * 2)]; self.a['aQ'] += [-demi, -demi, demi, demi]
         self.idx += [k, k + 2, k + 1, k + 2, k + 3, k + 1]
+
+
+def bande(v, a, b):
+    """T720 : la tranche des rangs où `v`, trié dans un sens ou dans l'autre, est entre `a` et `b`, une case de plus de chaque côté : de quoi ne pas
+    calculer un petit motif sur toute l'image."""
+    if v[0] > v[-1]: v, a, b = -v, -b, -a
+    return slice(max(0, int(np.searchsorted(v, a)) - 1), int(np.searchsorted(v, b, 'right')) + 1)
 
 
 class Feuille:

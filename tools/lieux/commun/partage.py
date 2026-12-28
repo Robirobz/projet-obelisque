@@ -46,19 +46,29 @@ def vues(porte, x, sens):
 def entiere(entier):
     """La fiche de la rue entière : celle du parent, plus ce que l'enfant dit de son bout (T569 : `volumes`, `commerces_est`), pour que chacun garde ses listes."""
     f = copy.deepcopy(F.fiches()[entier]); st = f['paquet']['style']; e = F.fiches()[st['partage']['enfant']]['paquet']['style']
-    for k in ('volumes', 'commerces_est', 'aire', 'sans_fermeture'):                # T625 : et le bras d'aire qui mène à la porte de son propre enfant
+    for k in ('volumes', 'commerces_est', 'voisin', 'fronts_au_voisin', 'aire', 'sans_fermeture'):      # T625, T651 : et le bras d'aire, la vue et la porte de son propre enfant
         if k in e: st[k] = [*st.get(k, []), *e[k]]
     return f
 
 
+def percer(m, x0, y0, x1, y1):
+    """T652 : ôte du maillage (repère du dessin) les triangles contenus dans ce rectangle, sauf ceux posés au sol (le mur de fond des façades est du matériau du sol)."""
+    p = np.asarray(m.a['position'], float).reshape(-1, 3); t = np.asarray(m.idx, int).reshape(-1, 3); d = (p[:, 0] > x0) & (p[:, 0] < x1) & (-p[:, 2] > y0) & (-p[:, 2] < y1); t = t[~(d[t].all(1) & (p[:, 1][t].max(1) > 0.5))]
+    s, inv = np.unique(t, return_inverse=True); m.idx = [int(i) for i in inv.reshape(-1)]; m.a = {k: np.asarray(v, float).reshape(len(p), -1)[s].reshape(-1).tolist() for k, v in m.a.items()}
+
+
 def construire(nom, fiche):
     entier = fiche['paquet'].get('releve_de', nom); f = entiere(entier); B = Entier(entier, f, json.load(open(os.path.join(DONNEES, entier + '.json'), encoding='utf-8')))
-    sim, vie, mailles, textures, mats, comptes, copies = B.rendre(); p = f['paquet']['style']['partage']; ici = 0 if nom == entier else 1; Y = p['y']; rl = B.rl
+    sim, vie, mailles, textures, mats, comptes, copies = B.rendre()
+    p = f['paquet']['style']['partage']; ici = 0 if nom == entier else 1; Y = p['y']; rl = B.rl
     retour = RepereLieu(*rl.lieu(0, 0), 90.0 - math.degrees(rl.a)); poses = np.array(next(c for c in copies if c['nom'] == 'platanes')['poses'], float).reshape(-1, 5)
     A = np.array([(*rl.lieu(q[0], -q[2]), q[4]) for q in poses]); parts = ([], [])
     for e in mailles:
         if e.get('modele') and not e['nom'].startswith('du-voisin-'): continue
         m = e['m']; retour.maille(m)
+        # T652 : la façade qui ferme le bord du cadre là où la rue de l'enfant continue ; ôtée après coup, sol et ombres restent les mêmes à l'octet dans les deux lieux
+        if ici == 1:
+            for r in fiche['paquet']['style'].get('sans_fermeture', []): percer(m, *r)
         if e.get('modele'):                                                        # T570 : les commerces en plat, pour les lieux d'à côté ; l'enfant les voit ainsi au loin
             parts[0].append(e if ici == 0 else {**e, 'modele': False}); continue
         if e['nom'] == entier + '-platanes':                                       # un houppier reste d'un seul tenant, avec son arbre
@@ -86,6 +96,8 @@ def construire(nom, fiche):
     vie = {**vie, **{k: [m for m in vie[k] if (V(*m[i:i + 2]) < Y) == (ici == 0)] for k, i in (('garees', 0), ('mobilier', 1), ('velos', 0))}}
     k = next(e for e in moi if e['mat'] == 'z-feuilles'); [joindre(k['m'], e['m']) for e in far if e['mat'] == 'z-feuilles']; far = [e for e in far if e['mat'] != 'z-feuilles']
     tout = moi + far; textures, mats = matieres(tout, textures, mats, ici)
+    # T651 : le sel du lieu enfant est le sien (`style.sel` de sa fiche), pas celui du lieu entier : on le change quand le base64 de son paquet écrit par hasard un nom refusé
+    if ici and 'sel' in F.fiches()[nom]['paquet']['style']: mats[0]['sel'] = F.fiches()[nom]['paquet']['style']['sel']
     for e in tout: rl.maille(e['m'])
     q = f['catalogue'] if ici == 0 else F.fiches()[nom]['catalogue']; P = ReliefRenvoi(B.O, (1, 1, 1), RENVOI, 0.4); C = F.fiches()[p['enfant']]['catalogue']; cap = math.atan2(C['ny'], C['nx']) - math.pi / 2; x0, x1 = p['barriere']; d = 0.45 if ici == 0 else -RECOUVRE - 0.45
     RA.barriere(Repere(P, C['x'] + C['nx'] * d, C['y'] + C['ny'] * d, cap), x0, x1, 0.0); tout.append(dict(nom='porte-' + p['enfant'] if ici == 0 else 'porte', mat='vcFlat', m=P))
@@ -98,7 +110,7 @@ def construire(nom, fiche):
         RA.barriere(Repere(P, g['x'] + g['nx'] * 0.45, g['y'] + g['ny'] * 0.45, math.atan2(g['ny'], g['nx']) - math.pi / 2), *L['barriere'], 0.0); tout.append(dict(nom='porte-' + L['enfant'], mat='vcFlat', m=P, plans=1))
         tout = LM.partager(L, tout, copies, solides, lambda: ReliefRenvoi(B.O, (1, 1, 1), RENVOI, 0.4), troncs=poses)
         for e in tout: e['plans'] = 1
-    ff = os.path.join(F.LIEUX, nom, 'fiche.json'); j = json.load(open(ff, encoding='utf-8')); j['catalogue']['aire'] = aire; open(ff, 'w', encoding='utf-8').write(json.dumps(j, ensure_ascii=False, indent=2) + '\n')
+    ff = os.path.join(F.LIEUX, nom, 'fiche.json'); j = json.load(open(ff, encoding='utf-8')); j['catalogue']['aire'] = aire; F.ecrire(ff, json.dumps(j, ensure_ascii=False, indent=2) + '\n')
     return {'aire': aire, 'solides': solides, 'trottoirs': trottoirs}, vie, tout + [e for e in mailles if e.get('modele') and not e['nom'].startswith('du-voisin-')], textures, mats, {**comptes, 'solides': len(solides), 'arbres': int((d > 0).sum())}, copies
 
 
@@ -132,7 +144,7 @@ def lointain(B, moi, lui, pre, Y, sens, A, textures, mats):
         if not raye or ((a[1] + b[1]) / 2 - Y) * sens <= 0: continue
         l = math.dist(a, b); u = ((b[0] - a[0]) / l, (b[1] - a[1]) / l); n = int(l + 0.5); s0 = (l - n + 0.5) / 2; P = lambda s, t: (a[0] + u[0] * s - u[1] * t, a[1] + u[1] * s + u[0] * t, 0.03)
         for i in range(n): V.plan([P(s0 + i, -demi), P(s0 + i + 0.5, -demi), P(s0 + i + 0.5, demi), P(s0 + i, demi)], (214, 212, 204), (0, 0, 1))
-    S = Maille({'position': 3, 'normal': 3, 'uv': 2}); [joindre(S, e['m']) for e in lui if e['mat'] == 'z-sol' and e['nom'].endswith(B.nom + '-sol')]
+    S = Maille({'position': 3, 'normal': 3, 'uv': 2}); [joindre(S, e['m']) for e in lui if e['mat'] == 'z-sol' and e['nom'].endswith('-sol')]
     def poser(P, N):                                                             # une face de plus dans le sol, lue dans la feuille à l'endroit où elle est
         B.Fe.cote = int(sum(q[1] for q in P) / len(P) >= B.Fe.pli); n = S.n(); S.idx += [n, n + 1, n + 2]
         for q, k in zip(P, N): S.a['position'] += [q[0], q[2], -q[1]]; S.a['normal'] += k; S.a['uv'] += B.Fe.uv(q[0], q[1])

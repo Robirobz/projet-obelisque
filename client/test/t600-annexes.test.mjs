@@ -51,7 +51,7 @@ afterAll(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 const souffler = async () => { for (let i = 0; i < 3; i++) await new Promise(r => setImmediate(r)); };
 function pas(x, y) {
   t += DT; ici = rangEn(x, y, ici);
-  pasZones(t, x, y, 0, 0, true, force, 0, Infinity);
+  pasZones(t, x, y, 0, 0, true, force, [], Infinity);
   camera.position.set(x, 2.9, -y); camera.lookAt(x, 2, -y - 10); camera.updateMatrixWorld(); scene.updateMatrixWorld(); imageZones(false); stepClosures([], DT);
 }
 /** Reste en (x, y) pendant `s` secondes de jeu. */

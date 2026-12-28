@@ -61,8 +61,14 @@ describe('les lieux viennent du catalogue', () => {
         for (const o of ecran.slice(i + 1)) expect(b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3], `${P[i].nom.t} ${ici}`).toBe(true);
       });
       // chaque nom s'atteint en faisant glisser à l'échelle d'ouverture : il est posé sur le plan (la place ne dépend pas du centre)
-      const hors = noms.filter(n => !P.some(p => p.nom === n)); expect(hors.length, `${hors.map(n => n.t)} ${ici}`).toBeLessThanOrEqual(tolere);
+      // T651 (B989) : « Rue La Fayette » (`fayette`, et second nom de `peletier`) attend qu'on agrandisse la carte (essai suivant) ; fusion du 27 déc. :
+      // six lieux de plus, deux noms hors de l'écran au lieu d'un attendent de même sous 340 px de haut (vu à 568 × 320, depuis la rue de Maubeuge)
+      const hors = noms.filter(n => n.t !== 'Rue La Fayette' && !P.some(p => p.nom === n)); expect(hors.length, `${hors.map(n => n.t)} ${ici}`).toBeLessThanOrEqual(tolere * 2);
     }
+  });
+  it.each(ECRANS)('T651 (%i × %i) : « Rue La Fayette » s\'écrit au plus tard quand la carte est agrandie deux fois', (w, h) => {
+    const { L, v } = ouverture(ZONES, w, h), noms = tri(L).filter(n => !n.signe);
+    expect(placer(noms, { ...v, k: v.k * 2 }, large, new Map(), (e, n) => surLieu(L, e, n)).some(p => p.nom.t === 'Rue La Fayette')).toBe(true);
   });
   it('le cadre ne serre que s\'il le faut : peu de lieux tiennent tous, en entier ; sinon je suis au milieu', () => {
     const peu = ZONES.slice(0, 3), pts = lieux(peu).flatMap(l => l.boites.flatMap(coins));

@@ -17,6 +17,6 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 17, zone: {
   carte: {"noms": [["Place de l'Opéra", 406, 913]], "reperes": []},
   parent: "opera",
   voile: [{"recul": 120, "noms": ["t163-peinture", "t244-traces", "ombres-mobilier", "bordure", "eau-bassin", "t111-quai", "t38-seine"]}, {"recul": 200, "noms": ["t64-mosaique", "t64-cabines", "t64-porte", "noel-porte-cabine", "d5-balpierre", "d5-balustres", "d5-drapeaux", "ouv-lisses", "moto-bequille"]}],
-  remplace: ["zone-opera-loin-garnier-sol", "zone-opera-loin-garnier-bordure-10", "zone-opera-loin-garnier-peinture-10", "zone-opera-loin-garnier-bordure-20", "zone-opera-loin-garnier-peinture-20", "zone-opera-loin-garnier-mur", "zone-opera-loin-garnier-mur-dos", "zone-opera-loin-garnier-vitrine", "zone-opera-loin-garnier-est-ombre", "zone-opera-loin-garnier-est-soleil", "zone-opera-loin-garnier-volumes", "zone-opera-opera-opera"],
+  remplace: ["zone-opera-loin-garnier-sol", "zone-opera-loin-garnier-bordure-10", "zone-opera-loin-garnier-peinture-10", "zone-opera-loin-garnier-bordure-20", "zone-opera-loin-garnier-peinture-20", "zone-opera-loin-garnier-mur", "zone-opera-loin-garnier-mur-dos", "zone-opera-loin-garnier-est-ombre", "zone-opera-loin-garnier-volumes", "zone-opera-opera-opera"],
   repli: ["repli-sol", "repli-bordure-00", "repli-peinture-00", "repli-bordure-10", "repli-mur", "repli-mur-dos", "repli-feuilles", "repli-volumes"],
 } };

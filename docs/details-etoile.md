@@ -51,7 +51,7 @@ Anneau autour de (-896 ; -2), rayon 18 m ; contre-allées jusqu'à 78 m. Six bas
 
 ## Ce qui bloque (à jour, T694)
 
-Réglé : les lieux sont en jeu jusqu'à l'Arc ; la borne des positions est à 2 500 m (`BORNE_M`), à redéployer à la main ; `champs` a sa vue lointaine ; l'Arc est bâti en triangles dans `etoile`, avec une vue lointaine dans `georgev`.
+Réglé : les lieux sont en jeu jusqu'à l'Arc ; la borne des positions est à 2 500 m (`BORNE_M`, 3 500 depuis T650), à redéployer à la main ; `champs` a sa vue lointaine ; l'Arc est bâti en triangles dans `etoile`, avec une vue lointaine dans `georgev`.
 
 Reste : monde plat (la vraie avenue monte vers l'Arc [E]) ; pas de circulation automatique sur l'avenue ni l'anneau (voies des voitures IA communes à la carte, `zones.md`) ; le niveau serveur et les autres points de `docs/lieux/champs-reste.md`.
 

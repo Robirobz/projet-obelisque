@@ -34,7 +34,7 @@ def mur(nom, g, lierre):
     c = Champ(nom, g, PIERRE * 0.9); c.assises(0.44, 1.35, 1.6, 2.2, 0.05); r = c.r; k = r.rand(64, 64)[(c.y / 0.44).astype(int) % 64, (c.x / 1.35 + 0.5 * ((c.y / 0.44).astype(int) % 2)).astype(int) % 64]; c.t *= (0.86 + 0.26 * k)[..., None]
     c.pan(0, 0, 8, 0.62, 7, PIERRE * 0.82); c.pan(0, 0.62, 8, 0.72, 10, CLAIR * 0.92); c.pan(0, 3.98, 8, 4.12, 6, CLAIR); c.pan(0, 4.12, 8, 4.4, 11, CLAIR); c.usure(0.2); c.coulures(4.0, 26, 0.2); c.coulures(0.7, 12, 0.18)
     for x, w, h in lierre:
-        for _ in range(int(900 * w * h)): u = r.rand() ** 1.5; X, Y = x + (r.rand() + r.rand() - 1) * w * (0.35 + 0.9 * u) + 0.25 * math.sin(u * 9 + x), 4.4 - u * h * (0.75 + 0.25 * math.sin(7 * x + 11 * r.rand())); e = 0.022 + 0.034 * r.rand(); c.met(((c.x - X) / e) ** 2 + ((c.y - Y) / (e * 1.1)) ** 2 < 1, 3 + 3 * r.rand(), np.array([74, 86, 50.0]) * (0.62 + 0.6 * r.rand()))
+        for _ in range(int(900 * w * h)): u = r.rand() ** 1.5; X, Y = x + (r.rand() + r.rand() - 1) * w * (0.35 + 0.9 * u) + 0.25 * math.sin(u * 9 + x), 4.4 - u * h * (0.75 + 0.25 * math.sin(7 * x + 11 * r.rand())); e = 0.022 + 0.034 * r.rand(); o = c.fenetre(X - e, Y - e * 1.1, X + e, Y + e * 1.1); m = ((c.x[o] - X) / e) ** 2 + ((c.y[o] - Y) / (e * 1.1)) ** 2 < 1; c.z[o][m] = 3 + 3 * r.rand(); c.t[o][m] = np.array([74, 86, 50.0]) * (0.62 + 0.6 * r.rand())
     q = np.clip(1 - c.y / 1.1, 0, 1)[..., None] * (0.35 + 0.35 * np.sin(c.x * 2.3 + 1.5 * np.sin(c.x * 5.1)))[..., None].clip(0, 1); c.t = c.t * (1 - q * 0.6) + MOUSSE * q * 0.6 * c.t.mean() / 170; c.t *= (0.84 + 0.16 * np.clip(c.y / 0.5, 0, 1))[..., None]; return c.fin()
 
 

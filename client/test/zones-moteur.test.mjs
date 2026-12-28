@@ -179,8 +179,8 @@ describe('moteur', () => {
     vi.stubGlobal('fetch', async u => new Response(packs[u.split('/').pop()]));
     brancherZones({ scene, renderer: { initTexture() {}, compileAsync: async () => {} }, camera: new THREE.PerspectiveCamera(), veille() {} });
     let t = 0;
-    let mobiles = 0;
-    const OCCUPEES = 1 | (1 << ZONES.indexOf(T));
+    let mobiles = [];
+    const OCCUPEES = ZONES.map((z, k) => k === 0 || z === T ? 1 : 0);
     const jouer = async (x, y, niveau, n = 60, envoi = false) => { for (let i = 0; i < n; i++) { t += DT; pasZones(t, x, y, 0, 0, true, false, mobiles, niveau); imageZones(envoi); stepClosures([], DT); await new Promise(r => setTimeout(r, 1)); } };
     const etat = nom => etatZones().find(z => z.nom === nom).etat;
     // serveur d'avant (niveau 1) : le jardin reste fermé, la rue Royale ouvre
@@ -198,10 +198,10 @@ describe('moteur', () => {
     expect(z('bois')).toBeUndefined(); expect(GRILLE.cible).toBe(0);
     // B548 : la pièce de la place est cachée, le maillage de la zone du même nom ne l'est pas
     expect(scene.getObjectByName('royale-murs').visible).toBe(false); expect(scene.getObjectByName('zone-royale-royale-murs').visible).toBe(true);
-    pasZones(t += DT, 0, 0, 0, 0, false, true, 0); expect(scene.children.length).toBe(avant);
+    pasZones(t += DT, 0, 0, 0, 0, false, true, []); expect(scene.children.length).toBe(avant);
     // T280 : la rue occupée (voiture laissée, promeneur, autre joueur) ne peut pas se fermer : le jardin ouvre quand même, à côté
     await jouer(0, 140, Infinity, 150); expect(etat('royale')).toBe('ouverte');
-    mobiles = 1; await jouer(75, 0, Infinity, 150);
+    mobiles = [1]; await jouer(75, 0, Infinity, 150);
     expect([etat('royale'), etat('tuileries')]).toEqual(['ouverte', 'ouverte']);
     expect(GRILLE.cible).toBe(1); expect(z('royale-murs').visible).toBe(true); expect(scene.getObjectByName('royale-murs').visible).toBe(false);
     for (let i = 0; i < 90; i++) stepClosures([], DT);
@@ -213,10 +213,10 @@ describe('moteur', () => {
     await jouer(20, 40, Infinity, 2); expect(viesOuvertes()[0] === rue, "rue").toBe(true);
     await jouer(100, 0, Infinity, 2); expect(viesOuvertes()[0] === jardin, 'jardin 2').toBe(true);
     // témoin : la rue vide cède, ses maillages partent et le jardin reste
-    mobiles = 0; await jouer(75, 0, Infinity, 3);
+    mobiles = []; await jouer(75, 0, Infinity, 3);
     expect([etat('royale'), etat('tuileries')]).toEqual(['repos', 'ouverte']); expect(viesOuvertes()[0] === jardin, 'jardin 3').toBe(true);
     expect(scene.getObjectByName('royale-murs').visible).toBe(true);
-    pasZones(t += DT, 0, 0, 0, 0, false, true, 0); expect(scene.children.length).toBe(avant);
+    pasZones(t += DT, 0, 0, 0, 0, false, true, []); expect(scene.children.length).toBe(avant);
     expect(scene.getObjectByName('royale-murs').visible).toBe(true);
     vi.unstubAllGlobals();
   });
@@ -228,7 +228,7 @@ describe('moteur', () => {
     // sans le carrefour : il garderait la rue Royale tant que la porte de la rue Tronchet est proche (T608), et ce cas est la rue partie seule
     const groupe = CARREFOURS[ZONES.indexOf(M)].splice(0);
     let t = 0; const mur = () => scene.getObjectByName('royale-murs').visible, vus = new Set();
-    const jouer = async (y, n) => { for (let i = 0; i < n; i++) { t += DT; pasZones(t, 0, y, 0, 0, true, false, 0, Infinity); imageZones(false); vus.add(mur()); stepClosures([], DT); await new Promise(r => setTimeout(r, 1)); } };
+    const jouer = async (y, n) => { for (let i = 0; i < n; i++) { t += DT; pasZones(t, 0, y, 0, 0, true, false, [], Infinity); imageZones(false); vus.add(mur()); stepClosures([], DT); await new Promise(r => setTimeout(r, 1)); } };
     const etats = () => ['royale', 'madeleine'].map(n => etatZones().find(z => z.nom === n).etat);
     await jouer(140, 100); await jouer(425, 100); expect(etats()).toEqual(['dedans', 'ouverte']); expect(mur()).toBe(false);
     // au nord de la place, la rue est libérée : la Madeleine, elle, est toujours là, et la rue lointaine de la place reste cachée
@@ -236,7 +236,7 @@ describe('moteur', () => {
     expect(ZONES.filter(sansMurs).map(z => z.nom)).toEqual(['carrousel', 'galerie']);
     const socle = new THREE.Mesh(new THREE.BoxGeometry(4, 4, 4), new THREE.MeshBasicMaterial()); socle.name = 'socle-essai'; scene.add(socle); scene.updateMatrixWorld(true);
     vus.clear(); await jouer(600, 60); expect(socle.layers.isEnabled(0)).toBe(true); await jouer(660, 100); expect(socle.layers.isEnabled(0)).toBe(true); expect(etats()).toEqual(['repos', 'dedans']); expect([...vus]).toEqual([false]);
-    pasZones(t += DT, 0, 0, 0, 0, false, true, 0); expect(mur()).toBe(true);
+    pasZones(t += DT, 0, 0, 0, 0, false, true, []); expect(mur()).toBe(true);
     vi.unstubAllGlobals();
     CARREFOURS[ZONES.indexOf(M)].push(...groupe);
   }, 20000);
@@ -250,7 +250,7 @@ describe('moteur', () => {
     vi.stubGlobal('fetch', async () => new Response(paquet(R, [])));
     brancherZones({ scene, renderer: { initTexture() {}, compileAsync: async () => {} }, camera, veille() {} });
     let t = 1000;
-    const jouer = async (x, y, n, ferme = false) => { for (let i = 0; i < n; i++) { t += DT; pasZones(t, x, y, 0, 0, !ferme, ferme, 0, Infinity); imageZones(false); await new Promise(r => setTimeout(r, 1)); } };
+    const jouer = async (x, y, n, ferme = false) => { for (let i = 0; i < n; i++) { t += DT; pasZones(t, x, y, 0, 0, !ferme, ferme, [], Infinity); imageZones(false); await new Promise(r => setTimeout(r, 1)); } };
     const vues = () => [loin, mobile, axe, haute].map(m => m.layers.test(camera.layers));
     camera.position.set(0, 2.9, -100); await jouer(0, 140, 150);
     expect(etatZones()[0].etat).toBe('ouverte'); expect(ecranZones().fixes).toBeGreaterThanOrEqual(4);

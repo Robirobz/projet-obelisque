@@ -7662,6 +7662,115 @@ Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici,
 - **Ton cuit face par face** : l'ombre de la gare découpait le cercle clair en morceaux bleus et beiges ; il a un ton fixe.
 - **Rebâtir** : le relevé demande api.openstreetmap.org et opendata.paris.fr ; un environnement à réseau limité doit les autoriser.
 
+## T712 — relevé « Maubeuge nord » (27 déc., branche `claude/charming-gauss-d1gxvh`)
+
+Documents seulement : `docs/details-maubeuge-nord.md` et la section « Maubeuge nord » de `docs/lieux/commerces.md`. Refusés par le réseau de la session : stockage des images Panoramax, data.geopf.fr, query.wikidata.org, www.paris.fr ; Wikimedia Commons en 429. La pente vient des repères de nivellement de la ville. Aucune devanture ni façade vue.
+## T710 : étude de la rue de Maubeuge (27 déc., builder-gameplay, branche `claude/charming-gauss-d1gxvh`)
+
+Résultat dans `docs/lieux/maubeuge.md`. Aucun code de jeu. Méthode : 23 tuiles de 0,0028° (api.openstreetmap.org, 27 Mo, hors dépôt), repère de `tools/map/concorde.json` ; chemins par plus court trajet sur les rues nommées ; largeurs par un rayon perpendiculaire tous les 5 ou 10 m vers les contours de bâtiments ; coupes cherchées à un changement d'immeuble des deux côtés. Scripts jetables, hors dépôt.
+## T711 : relevé de la rue de Maubeuge, moitié sud (27 déc. 2026)
+- Livré : `docs/details-maubeuge-sud.md`, section « Maubeuge sud » de `docs/lieux/commerces.md` (147 lignes, tirées de 151 points OSM).
+- Sources lues : API OSM (6 tuiles, non commitées), opendata.paris.fr, index Panoramax (images refusées par le proxy, `data.geopf.fr` aussi).
+- Non vérifié : aspect des façades et devantures, hauteurs, homonymes des noms de jeu (aucune recherche), notice PA00088960, date de mort qui règle la protection du 14 rue d'Abbeville.
+- Rien en jeu, aucun essai de rendu.
+
+## T714 : photos et hauteurs IGN de Maubeuge nord (27 déc. 2026)
+`docs/details-maubeuge-nord.md` refait et étendu à (1095, 2221). BD TOPO : 1 039 bâtiments dans la boîte ; Panoramax : 1 368 images listées ; orthophoto IGN en WMS (`data.geopf.fr`). Couverture : rien de lisible entre y 2540 et 2650, juin 2020 seulement entre 2650 et 2950 ; les images `hd` sont refusées (403), `sd` passe. Teintes lues à l'œil. B917 clos. Aucun essai de rendu, rien en jeu.
+## T715 : relevé de la liaison La Fayette, Le Peletier (27 déc.)
+- `docs/details-fayette.md`, section « La Fayette et Le Peletier » de `docs/lieux/commerces.md`. Aucun code.
+- Sources : OSM 0.6, opendata.paris.fr, BD TOPO, Panoramax (La Fayette seulement ; Commons refusé, 429). Bruts hors dépôt.
+- Coupes : `maubeuge1` au droit d'un mitoyen ; `peletier` à 35 m du carrefour de Provence (37 voulus) ; porte de `fayette` à 31° de la rue.
+- Noms du jeu neufs non cherchés sur le web ni au registre.
+## T713 : photos et hauteurs, Maubeuge sud (27 déc. 2026)
+- Panoramax : 1 555 images à moins de 9 m de l'axe (s -50 à 690), une trentaine regardées en planches ; BD TOPO : hauteur et matière par immeuble. Rien commité d'autre que le texte.
+- `details-maubeuge-sud.md` refait, `commerces.md` (devantures vues), `maubeuge.md` (coupes 3 et 4 déplacées sur des mitoyens).
+- Non vérifié : façade de Lorette à portique, immeuble PA00088960, mosaïque et plaques, la plupart des devantures, homonymes (3 noms cherchés seulement). Aucun essai de rendu.
+
+## T651 : rue La Fayette, fiche et premier paquet (27 déc., branche `claude/charming-gauss-d1gxvh`)
+
+Détail et mesures : `docs/lieux/fayette.md`. Deux options neuves du brouillon (`garees_max`, `sens_unique`), sans effet ailleurs. Normale de porte reprise d'`opera` (0,969445 ; 0,245307) : arrondie au millième, la règle `catalogue` la refusait. Vérifié : `npm run check -- --lieu fayette` ; `lieux`, `notables` et `lieu.test.mjs` (61 essais). Vitest entier et suites de rendu non lancés.
+## T650 : positions au-delà de 2 000 m (B913)
+
+- `PORTEE_M` = 3 500 (`shared/proto.ts`) remplace `LOIN` (2 000, `server/index.ts`) et `PORTEE_XY` (1 200, `shared/escalade.ts`, borne trouvée en plus : `lireGrimpe` refusait toute escalade au-delà, côté serveur et page). `ZONES_PROTO` 9 ; `PROTO` inchangé.
+- Regardés, sans borne à relever : instantané et gestes (entiers de longueur variable, `VALEUR_MAX` 1e9), retour des voitures (par zone), `lieu-memoire.ts` (5 000), réserves hors du monde (3 100, 4 000), `cars.ts` (2 000 m comptés depuis la caméra).
+- Compatibilité : ancienne page et serveur neuf, mêmes messages ; page neuve et ancien serveur, les lieux `proto: 9` restent fermés.
+- `t650.test.mjs` : 6 essais, tous rouges avec l'ancien code. `t494.test.mjs` accepte le niveau 8 ou plus.
+- Limite (B925) : le serveur n'admet que les lieux du catalogue avec lequel il a été construit. Rien n'est redéployé.
+## T651, étape 2 : rue La Fayette, volumes, lumière, sol (27 déc., paquet `fayette` v2)
+
+Détail et mesures : `docs/lieux/fayette.md`. Neuf : `tools/lieux/commun/profil_rue.py` (champ `style.profil` : piste, bordurette, files, couloir, zigzag, usure de l'enrobé), branché sur le brouillon ; `rendre_sol` accepte des rubans jaunes et des bordurettes (`Bordures.bord(h, top)`), sans effet sur les autres lieux (`lieux.test.mjs` vert : aucun autre paquet ne bouge). Hauteurs recalées sur la BD TOPO par `etages`. Paquet : 1 179 692 octets (-9 620), 18 200 triangles (+532), 21 appels, 16,7 Mio. Vérifié : `npm run check -- --lieu fayette` (4 étapes), `t651-profil`, `lieux`, `lieu`, `zones`, `notables` (85 essais). Non lancés : vitest entier, suites de rendu. À numéroter au backlog : B942 (fronts par immeuble côté G), B1010 (mur nu à l'angle Pillet-Will).
+
+## T652 : rue Le Peletier, fiche et premier paquet (27 déc., branche `claude/charming-gauss-d1gxvh`)
+
+Détail et mesures : `docs/lieux/peletier.md`. Genre de volume neuf `eglise_loin` (`commun/croisee.py`), sans effet sur les autres lieux (`lieux.test.mjs`). Vérifié : `npm run check -- --lieu peletier`. Vitest entier et suites de rendu non lancés.
+
+## T652, étape 2 : rue Le Peletier, volumes, lumière, sol (27 déc., paquet `peletier` v2)
+
+Détail et mesures : `docs/lieux/peletier.md`. Neuf : `tools/lieux/commun/contresens.py` (champ `style.contresens` : double sens cyclable d'une rue tournée, reprises de tranchées), branché sur `croisee` ; `croisee.peindre_sol` peint l'usure de `profil` et de `contresens` après son lissage (sans effet sur les lieux sans ces champs : `lieux.test.mjs` vert, aucun autre paquet ne bouge) ; `eglise_loin` prend la pierre du relevé et un sol (`rue`). Hauteurs : 12 immeubles recalés sur la BD TOPO par `etages`, écart moyen absolu de 45 façades 2,77 m puis 1,05 m. Paquet après fusion : 1 122 848 octets (+14360), 26 621 triangles (+691), 20 appels, 15,5 Mio. Incident : corps de `v_eglise_loin` supprimé par erreur aux commits 82bda0c4 et 33de36df (poussés, à ne pas reprendre), rétabli ; `contresens.py` ne dépend plus de `profil_rue` (sa classe a changé à l'étape 3 de T651). Vérifié : `npm run check -- --lieu peletier` (4 étapes, 231 essais), `t652-profil` (5 essais), `t651-profil`, `lieux`, `notables`. Non lancés : vitest entier, suites de rendu. Backlog : B950 (deux fronts hors étiquette), B951 (place Kossuth, hors cadre).
+## T651, étape 3 : rue La Fayette, façades et commerces (27 déc., paquet `fayette` v3)
+
+Détail et mesures : `docs/lieux/fayette.md`. Neuf : `tools/lieux/commun/commerces_fiche.py` (clef `style.boutiques` : les commerces d'un lieu décrits dans sa fiche, inscrits dans `BOUTIQUES` et `RUE` le temps de la construction ; rien pour les lieux sans cette clef), option `voisines_distinctes` du brouillon. `fronts_par_immeuble` et `etages` règlent B942 ; B1010 reste. Paquet : 1 446 388 octets (+266 696), 27 679 triangles au pire (+9 479), 25 appels (+4), 19,3 Mio (+2,6). `t651-commerces.test.mjs` : 5 essais ; sans `commerces`, `boutiques` ni `voisines_distinctes` dans la fiche, 4 échouent (le cinquième, « aucun vrai nom », passe alors à vide). Huit noms cherchés sur le web, un changé. Non lancés : vitest entier, suites de rendu.
+## T653 : début de la rue de Maubeuge, fiche et premier paquet (27 déc., branche `claude/charming-gauss-d1gxvh`)
+
+Lieu `maubeuge1`, hors jeu (`docs/lieux/maubeuge1.md`). `croisee.py` : option `chevet` de `eglise_loin` (paquet `peletier` non rebâti, inchangé par défaut). `lieu.mjs maubeuge1 --neuf` OK : 1 199 404 octets, 32 282 triangles, 23 appels, 16,5 Mio. Église non reconnue sur les vues. Suite de rendu et vitest entier non lancés.
+
+## T654, `maubeuge2`, fiche et premier paquet
+
+Détail et mesures : `docs/lieux/maubeuge2.md`.
+
+## T655 : lieu maubeuge3, fiche et premier paquet (27 déc.)
+
+Histoire et mesures : `docs/lieux/maubeuge3.md`. Aucun outil commun modifié. Hors jeu jusqu'au raccord avec `maubeuge2`.
+
+## T653, étape 2 : `maubeuge1`, volumes, lumière, sol (27 déc., paquet v2)
+
+Détail et mesures : `docs/lieux/maubeuge1.md`. Fiche : `etages` (56 immeubles, gouttière BD TOPO), `fronts_par_immeuble`, `portee` 47, `profil` (couloir bus et vélo côté impair), `grain_route` 0,08, placette (`trottoirs_aussi`, `calepins`, `bancs_cap`, `mats_cap`). Outils communs : `profil_rue.py` lit `profil.x` (0 d'office : `fayette` et `maubeuge2` inchangés par construction, non rebâtis) ; `croisee.py`, branche `chevet` d'`eglise_loin` seule (tour de 9 m à 31,2 m, pierre claire ; `peletier` n'a pas `chevet`). Fronts contre l'IGN : écart moyen 0,70 m (v1 3,44). Église : visible en vrai de s 104 à 134 par la rue Lamartine (calcul BD TOPO, photo Panoramax à s 122), dans le jeu de s 116 à 134. Paquet : 1 238 416 octets (+35 548), 34 791 triangles au pire (+2 509, 509 au-dessus des 2 000 de l'étape), 23 appels, 16,5 Mio. Essai `t653-etape2.test.mjs` : 4 cas rouges sur la v1 (catalogue, rangées et paquet v1 remis le temps d'un passage), verts sur la v2. Non lancés : vitest entier, suites de rendu. À numéroter au backlog : B958 (`maubeuge1` : pan clair sous la tour au bout de la rue Lamartine et 48 arêtes sans façade, au-delà de 47 m ou à l'est du cadre) ; B959 (`profil_rue.py` : « BUS » peint, croix de livraison, zigzag d'un arrêt à gauche).
+## T656 : lieu maubeuge4, fiche et premier paquet (27 déc.)
+
+Histoire et mesures : `docs/lieux/maubeuge4.md`. Constructeur neuf `commun/chapelle.py` (sous-classe de la croisée, aucun outil commun modifié). Hors jeu jusqu'au raccord avec `maubeuge3`.
+## B1011, noms de jeu de la rue de Maubeuge (27 déc.)
+
+36 noms marqués cherchés sur le web (marques dans `commerces.md`), 30 noms de métier, 135 pas cherchés (B962, surtout sud et `peletier`). `fayette` v4 : 12 noms changés dans la fiche, 1 447 608 octets (1 080 501 téléchargés), 27 679 triangles au pire, 25 appels. `t651-commerces` retire la marque d’état avant de comparer. `relais` (zones, T190) a échoué une fois sur trois passages du contrôle, sans lien avec le paquet trouvé. INPI non accessible. Aucun test de rendu ; noms non relus en jeu.
+
+## T655, étape 2 : maubeuge3, volumes, lumière, sol (27 déc.)
+
+Détail et mesures : `docs/lieux/maubeuge3.md`. Constructeur neuf `commun/magenta.py` (sous-classe de la croisée, aucun outil commun modifié) : refuges en granit et leurs poteaux, peinture du carrefour, traversée verte, usure, fosses plantées, colonne. Paquet v2 : 1 277 420 octets (+19 456), 32 766 triangles au pire (+689), 22 appels. Six immeubles recalés sur la BD TOPO ; écart absolu moyen des fronts 2,46 m en v1, 2,06 m en v2. Saint-Vincent-de-Paul : calcul oui, photo non, pas de volume. Aucun test de rendu, pas de vitest entier.
+## B962, noms de jeu de Maubeuge, suite (27 déc.)
+
+112 noms courants changés sur les sections Maubeuge et Peletier de `commerces.md`, dont Café Amédée et Griffes en Stock ; 30 noms cherchés sur le web (✓). 107 noms sans marque : à chercher avant de dessiner ces paquets (Parisette, mot ordinaire, est à trancher : repris d’un lieu à l’autre). `fayette` : la fiche garde l’ancien nom de la boutique de déstockage (Le Cintre Malin dans `commerces.md`), à reporter à sa prochaine construction. Registre des sociétés refusé par le réseau de la session, INPI non accessible. Aucun test de rendu.
+
+## T654, étape 2 : `maubeuge2`, volumes, lumière, sol (27 déc.)
+
+Détail et mesures : `docs/lieux/maubeuge2.md`. Outils communs : `profil_rue.py` (`suit_axe`, `droite`, `fond`, `baies`) et `croisee.py` (baies creusées dans la chaussée), sans effet sans ces champs. Paquet v2 : 1 110 172 octets, 23 716 triangles au pire, 22 appels. Trouvé en route : sans `fronts_par_immeuble`, les immeubles qu'aucune rangée ne nomme ne portent pas d'ombre au sol (B970). Aucune suite de rendu, vitest entier non lancé.
+## T652, étape 3 : rue Le Peletier, façades et commerces (27 déc., paquet `peletier` v3)
+## T652, étape 3 : rue Le Peletier, façades et commerces (27 déc., paquet `peletier` v4)
+
+Détail : `docs/lieux/peletier.md`. 26 commerces du relevé posés depuis la fiche (`style.boutiques`, 24 décrits, 2 clefs communes), 18 noms cherchés sur le web (20 recherches), 2 remplacés ; `voisines_distinctes`, `fronts_par_immeuble` (B950 réglé, six rangées recoupées) ; v4 : dessins communs de B949 allumés (`variantes`, `rdc_sobre`, `angles_arrondis`). v2, v3 puis v4 : 1 122 848, 1 324 676 puis 1 322 704 octets, 26 621, 32 883 puis 33 421 triangles au pire, 20, 24 puis 25 appels, 15,5 puis 17,7 Mio. Essai `t652-commerces` (7 cas), 6 rouges sur la fiche et le paquet v2. Aucun outil commun touché. Suites de rendu et vitest entier non lancés.
+## T651, étape 3 bis : rue La Fayette, angles arrondis, immeuble récent, hauts variés (27 déc., paquet `fayette` v5)
+
+Détail et mesures : `docs/lieux/fayette.md`. B1010 : la cause est dans `Plan.rangees` (aucun front pour un angle arrondi fait de murs de moins de 2,2 m) ; corrigée par `tools/lieux/commun/angles.py` (clef `style.angles_arrondis`), à allumer dans les fiches de `maubeuge1` à `maubeuge4` (B960). B949 : `tools/lieux/commun/facade_recente.py` (clefs `recents`, `recente`), dessin 3 des maisons, remis à 0 dans `rangees.json` pour la vue lointaine du parent. `maisons.py` : clefs `variantes` et `rdc_sobre`. Sans ces clefs le code suit le chemin d'avant : `maubeuge3` rebâti identique à l'octet, `maubeuge2` identique avec et sans le changement (mais pas au paquet commité). Paquet : 1 458 348 octets (+10 740 sur v4), 29 169 triangles au pire (+1 490), 26 appels (+1), 19,3 Mio. `t651-angles.test.mjs` : 3 essais ; sur le paquet v4, B1010 et B949 échouent (trame : 0 sommet contre 392). Non lancés : vitest entier, suites de rendu. Taches de la chaussée : non traitées.
+
+## T655, étape 3 : maubeuge3, façades, commerces, fin du carrefour (27 déc., paquet v3)
+
+Détail et mesures : `docs/lieux/maubeuge3.md`. 33 noms cherchés sur le web (41 recherches), 7 remplacés ; 41 devantures depuis la fiche ; clefs de T651 allumées ; B966 réglé par trois points d'`etages` ; `commun/magenta.py` : flèches, vélos peints, mâts à crosse, arceaux, disques réduits, gain d'enrobé (1,05 ; 1,05 ; 1,0 : au soleil la chaussée était déjà à la teinte du relevé, 1,42 effaçait la peinture). Paquet : 1 607 848 octets (+330 428), 46 567 triangles au pire (+13 801, 801 au-dessus du budget de l'étape), 26 appels (+4), 19,8 Mio (+3,1). Essais `t655-commerces` (6 cas) et `t655-carrefour` (2 cas de plus) : 6 rouges sur 11 avec la fiche, les rangées et le paquet v2. Théâtre du carrefour et Saint-Vincent-de-Paul non dessinés (`notables.json`). Non lancés : vitest entier, suites de rendu. Restes : B978, B979 (`docs/lieux/maubeuge.md`).
+## T654, étape 3 : `maubeuge2`, façades, commerces, square de Maubeuge (27 déc.)
+
+Détail et mesures : `docs/lieux/maubeuge2.md`, étape 3. Paquet v3 : 48 devantures de la fiche (`style.boutiques`), `variantes`, `rdc_sobre`, `recents` ; `tools/lieux/commun/impasse.py` (`style.chaines`, pièce `impasse`) ; essai `client/test/t654-commerces.test.mjs` (6 cas sur 7 rouges sur v2). 1 110 172 puis 1 525 492 octets, 23 716 puis 42 117 triangles au pire, 22 puis 26 appels, 16,7 puis 20,0 Mio : au-delà de la part de l'étape pour les octets et les triangles (B981). Noms : 25 cherchés, aucun homonyme (`docs/lieux/commerces.md`).
+
+## B980 — vitrines des métiers de quartier, `maubeuge2` v4 (27 déc.)
+
+Détail et mesures : `docs/lieux/maubeuge2.md`, section B980. `pieces_vitrine.py` : 21 objets, 3 fonds (`f-vert`, `f-cave`, `f-laverie`), 13 métiers, genre `bouteilles` d'`etagere` ; `enseignes_rue.py` : « à » ; `brouillon.py` : `voisines_distinctes` "fronts" (maisons au bout de deux fronts qui se touchent, écart de moins de 1 m, normales à plus de 0,5). `maubeuge2` : 18 métiers changés, 1 525 492 → 1 533 200 octets, 40 497 → 40 343 triangles, 26 appels, textures 20,0 → 20,3 Mo. `peletier` rebâti identique à l'octet. Clefs à changer dans les autres lieux : `docs/lieux/maubeuge.md`, « Restes » (B980 ; B984, B985 ouverts). Essai `t654-vitrines.test.mjs`. Aucune suite de rendu ; trois sondes `lieu.mjs --vue`.
+
+
+## T651, étape 5 : rue La Fayette, chaussée lissée ; raccord à `opera` pas livré (27 déc., paquet `fayette` v6)
+
+- Marbrure : le brouillon ne lissait pas l'enrobé après le grain, la croisée si (T388). `style.enrobe_lisse`, `sol_rue.lisser_enrobe`. Écart médian de clarté à 2 m sur clarté médiane, trois files : v5 0,0686 à 0,0723 ; v6 0,0199 ; 0,0199 ; 0,0199 ; `peletier` 0,0178. Paquet 1 458 348 puis 1 322 680 octets.
+- Raccord : branche locale `t651-etape5-wip` (`0b5eec34`), non poussée ; mesures et neuf points bloquants dans `docs/lieux/fayette.md`, étape 5 (B973).
+- Lancé : `npm run check -- --lieu fayette` (OK, 4 étapes, 235/235), `tsc`, `docs.mjs`, `t651-chaussee`, `t651-profil`, `t651-angles`, `t651-commerces`, `lieux.test.mjs`. Pas lancé : vitest entier, toute suite de rendu.
+
+## T651, étape 5 (B973) : `fayette` raccordé à `opera`, en jeu (27 déc.)
+
+Découpage inverse : le carrefour reste à `opera` (v5, 1 755 284 octets), `fayette` (v7, 1 672 896 octets) commence en travers de sa rue. Outils : `voisin.py` (`Ligne`, `fendre`, `rubans`, `murs_du_voisin`, `cuire`), `brouillon.py` (`passe` avec `garde`, `repli.fronts`, `ligne`, `clarte`), `plan_lieu.py`, `partage.py` (sel propre au lieu enfant). Moteur : `retourA` au catalogue (`shared/zones.ts`), `pres` dans `client/src/zones/cycle.ts`, rempli par `zones.ts` : `opera` refermé est redemandé à 170 m de la porte au retour (ouvert à 154,8 m à 5 m/s, 127,4 m à 14 m/s ; sans la clef 44,9 et 82,5 m, ses fronts étant à 104,8 et 92,8 m). Essais : `t651-raccord`, `t651-portes` (aller, retour, retour `opera` refermé), `t651-commerces` (un seul lieu par commerce, deux non posés nommés), `ETAPES.fayette` dans `t550-conduite.mjs` ; attendus changés dans `t559-raccord` (270 solides) et `carte.test.ts` (un nom excepté, écrit à l'échelle double) ; `notables.json` de `fayette` : deux rangs 2 « rien de particulier » passés au rang 3. Contrôles : `npm run check -- --lieu fayette` et `--lieu opera` verts (4 étapes chacun, 236 et 255 essais de zones). Sonde au jeu, à pied et en voiture, aller et retour : deux lieux au plus, aucune erreur de page. Détail, mesures et limites : `docs/lieux/fayette.md`, étape 5 ; restes B1014 et B989 dans `docs/lieux/maubeuge.md`. Non lancés : suites de rendu, vitest entier. Rien n'est vérifié sur iPhone.
 ## T584 : boulevard Malesherbes dessiné d'après photos (27 déc., builder-visual, branche `t584-malesherbes`)
 
 - Photos Panoramax d'avril et juin 2025 du nord de y 117 (19 panoramas à 360°) ; le sud sans photo (hébergeur refusé). Relevé corrigé : `docs/details-malesherbes.md`.
@@ -8294,3 +8403,72 @@ Détail : `docs/lieux/rues-liaison.md` et `havre.md`, « T684 ». Moteur : le se
 
 `main` fusionné dans la branche des rues de liaison. Moteur : les blocs à `portee` (`main`) et les annexes / `cadrerZones` (nous) sont gardés tous deux, dans le jeu et dans `test/lieu/regles.mjs`. Rangs 26 à 29, `ZONES_PROTO` 13. Paquets : `augustin` v12, `tronchet` v20, `havre` = v17 de `main` (porte vers `pepiniere` laissée : 43 appels au lieu de 38 ; `t606-cour-de-rome` retiré, dans l'historique à 6d704ee6). `cadrerZones` passe avant `regarderDevant` dans `jeu/rendu.ts` (`t263` l'exige juste avant le tracé ; il échouait déjà sur la branche). Sonde (rendu logiciel, `zones=1&proches=0&hd=0`) à huit endroits de la Madeleine à la cour de Rome : 33 à 136 appels, aucune erreur de page. Non vérifié : iPhone, temps d'image, `multi`, `regression`.
 
+
+## T720 : constructions des lieux plus rapides, une boucle en Rust (28 déc. 2026)
+
+Mesure de départ (échantillonnage de 25 lieux, 3 730 s) : `voisin._voir` 69 %, `sol_rue.roues` 5,7 %, `fiches.fiches` 3,1 %, `atlas_quais.mur` 2,1 %, `opera.bosse` 1,9 %, `atlas_monuments.assises` 1,7 %.
+
+- **Rust** : la boucle des triangles de `_voir` (`voir.rs`, chargée par `voir.py`), mêmes opérations dans le même ordre. Décision, cache et repli : `docs/lieux/moteur.md`, « Build speed ».
+- **Python** : `roues` ne lit et n'écrit que les texels de son masque ; `bosse`, `assises` et le lierre de `mur` ne calculent que leur fenêtre ; mêmes tirages, dans le même ordre.
+- **`fiches()` n'est pas touchée** : presque tous ses appels venaient de `brouillon.passe`, qui recréait la porte du voisin, donc relisait toutes les fiches, à chaque point. Elle garde ses portes, et personne ne partage un objet de fiche modifiable.
+- **Preuve** : les 35 lieux construits (outils de `main` après la PR #290, avec et sans T720) avec l'ancien outil puis le nouveau, une copie jetable par construction, toutes parties des mêmes paquets commités, 4 à la fois, `OPENBLAS_NUM_THREADS=1`. Mêmes sha256 pour les 51 fichiers de paquet écrits (annexes comprises), `shared/lieux/`, les fiches et les empreintes ; mêmes journaux. Avant cette fusion : 29 lieux et 45 fichiers identiques aussi, et `champs` sans `rustc`, identique en 29 s. Photo d'écorce refusée ici : les deux côtés ont pris le repli de l'outil. Ces paquets ne sont pas comparés à ceux du dépôt.
+- **Essai** `t720-voir.test.mjs` : échoue si `voir.rs` prend `>=` au lieu de `>`, regroupe `1 - u - v` autrement, ou perd la marge de 1e-6. Sauté sans numpy (la CI n'en installe pas) ou sans `rustc`.
+- **Restent les plus longs** : `madeleine` (82 s) et `royale` (65 s), dont le temps est ailleurs.
+
+Secondes par lieu (4 constructions à la fois, 4 cœurs, une seule mesure) :
+
+| Lieu | avant | après | fois |
+|---|---|---|---|
+| haussmann | 447 | 40 | 11,2 |
+| opera | 423 | 40 | 10,5 |
+| augustin | 369 | 42 | 8,7 |
+| elysees | 224 | 22 | 10,2 |
+| madeleine | 223 | 82 | 2,7 |
+| amsterdam | 215 | 21 | 10,5 |
+| havre | 211 | 32 | 6,7 |
+| malesherbes | 171 | 23 | 7,5 |
+| clichy | 163 | 22 | 7,3 |
+| fayette | 157 | 23 | 6,9 |
+| georgev | 137 | 17 | 8,0 |
+| peletier | 99 | 17 | 5,8 |
+| rondpoint | 91 | 20 | 4,6 |
+| maubeuge3 | 89 | 18 | 4,8 |
+| royale | 83 | 65 | 1,3 |
+| pepiniere | 77 | 22 | 3,5 |
+| etoile | 63 | 16 | 3,9 |
+| maubeuge2 | 55 | 15 | 3,7 |
+| maubeuge1 | 55 | 16 | 3,5 |
+| champs | 49 | 12 | 4,0 |
+| quai | 45 | 9 | 5,0 |
+| maubeuge4 | 40 | 14 | 2,8 |
+| carrousel | 37 | 11 | 3,3 |
+| louvre | 36 | 16 | 2,3 |
+| garnier | 35 | 19 | 1,8 |
+| rivoli | 34 | 12 | 2,8 |
+| rohan | 24 | 13 | 1,8 |
+| tronchet | 24 | 14 | 1,7 |
+| vignon | 22 | 15 | 1,5 |
+| galerie | 21 | 12 | 1,7 |
+| vendome | 16 | 10 | 1,6 |
+| mathurins | 13 | 9 | 1,4 |
+| carree | 13 | 11 | 1,2 |
+| tuileries | 10 | 11 | 0,9 |
+| lazare | 2 | 4 | 0,6 |
+| **total** | **3773** | **746** | **5,1** |
+
+## T710 : fusion de `main` (PR #288 et #285) dans la rue de Maubeuge (28 déc., branche `claude/charming-gauss-d1gxvh`)
+
+- **Niveau** : `main` a pris 12 puis 13 ; les six lieux de la rue passent à 14, rangs 30 à 35. Serveur à redéployer pour eux.
+- **Nombre de lieux** : `zones-mobiles.ts` rend un `Uint8Array` d'une case par rang (préalloué) au lieu d'un masque de bits ; `zones.ts` le lit par rang. `t710-rangs.test.mjs` : `royale` derrière 33 lieux factices, au rang 33. Autres masques vus (`server/index.ts`, `instantane.ts`, `trottoir.ts`, `ami.ts`, `dommages.ts`) : aucun ne compte des lieux.
+- **Paquets** : `haussmann` v19, `opera` v9, `fayette` v10. `augustin` reste celui de `main` (v12, annexe v5) : rebâti, il ne changeait pas par le boulevard mais par la dérive du relevé et de `malesherbes`, et l'annexe y perdait un muret (2 cases d'arrêt sans dessin) ; la reconstruction depuis `main` seul donne la même chose.
+- **Contrôle** : `test/lieu/cadre.mjs` range à part la vue lointaine de chaque enfant : ouvrir `fayette` y cachait aussi `loin-garnier-*`, d'où un faux trou de sol en (412,8 ; 1115,3), rouge aussi sur 3511548b.
+- **Reste** : `haussmann.md` et `opera.md` ; couture avec `fayette` : `fayette.md`, étape 6. Non lancé : suites de rendu, vitest entier, iPhone.
+
+## T710 : dernière passe sur la rue de Maubeuge (28 déc., branche `claude/charming-gauss-d1gxvh`)
+
+- **Paquets** : `fayette` v11, `peletier` v9, `maubeuge2` v7, `maubeuge3` v7 (détail dans leurs fichiers, « Dernière passe »). Deux tours de suite identiques à l'octet, l'enfant et le parent rebâtis l'un après l'autre. L'écorce des platanes vient du paquet `royale` (photo injoignable d'ici), comme aux constructions précédentes.
+- **B1023** : `t711-poches.test.mjs` n'a plus d'exception ; `opera` y est inscrite, le cap de la première boîte d'un lieu est celui de sa porte, un essai de plus longe chaque mur au cap exact de la rue à six jonctions, dans les deux sens. Le témoin échoue sur les boîtes d'avant de `fayette`, `peletier`, `maubeuge1` et `maubeuge4`. Un redan de 2 cm suffit : le pas d'un marcheur est de 10 cm, il s'arrête quand il dépasse le bout de moins que le décalage.
+- **B1024** : vues lointaines des voisins à jour, vues portes fermées avant et après (rendu logiciel) : même rue, moins de détails invisibles de loin (`loin-maubeuge3-volumes` 1 529 puis 164 triangles : seuil des faces de T668).
+- **Marche, flèches tenues** (sonde hors dépôt, rendu logiciel, 844 × 390, `proches=0&hd=0`), quatre tronçons qui se recouvrent, trois navigateurs au plus : `opera` à `peletier` 629 m et retour 616, `peletier` à `maubeuge2` 655 et 642, `maubeuge1` à `maubeuge3` 720 et 720 (dont `maubeuge2` de sa porte à (965 ; 2075) et au-delà), `maubeuge3` au viaduc et à son bout 642 et 644. 34 à 92 appels, 60 444 à 165 342 triangles, aucun blocage, image noire ou erreur de page, deux lieux au plus. Quatre passes avant celles-ci ont buté : contre des bornes prises de face, entre une borne et une corbeille (B1026), entre une borne et une voiture garée ; le pilote de la sonde, qui tournait trop large ou reculait mal, a été corrigé, pas le mobilier.
+- **Fusion de `main`** (PR #289, `pepiniere`, `augustin` v16, `havre` v19) après la marche : conflits de texte et `voisin.py` (paramètres des deux côtés gardés) ; `maubeuge2` et `peletier` rebâtis avec l'outil réuni, identiques à l'octet.
+- **Non vérifié** : appels et triangles avec les gens proches et les photos ; nuit ; temps d'image ; iPhone ; en ligne (serveur à redéployer). Non lancé : suites de rendu, vitest entier.
