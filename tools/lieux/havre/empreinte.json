@@ -1387,7 +1387,7 @@
   "annexes": [
    {
     "voisin": "pepiniere",
-    "version": 6,
+    "version": 7,
     "coupe": {
      "long": 0,
      "depuis": 0
@@ -1684,6 +1684,6 @@
  },
  "sha256": "4fbabdabca55d411beeb393b11fe8e6c1e0cfdb736e63f128c51f184de3e059c",
  "annexes": {
-  "havre-pepiniere-v6.txt": "9a1849b0355e959403c2d53911834888ae2ecdbce1e27bab7dfbee6a27e1d2ca"
+  "havre-pepiniere-v7.txt": "a1e6f7401e7a5bb6cde9b3e9ae421e9eec099c9de817bc0c1fd5ab5ea3fb28e5"
  }
 }

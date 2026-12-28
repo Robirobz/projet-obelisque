@@ -186,3 +186,11 @@ Détail et limites : `docs/details-pepiniere.md`, « T605 ». Noms de T604, hach
 - Porte de `havre` fermée, le bout de la rue Saint-Lazare montre un horizon nu, vu du biais nord.
 - Un seul siège a été offert à la sonde ; elle n'a pas dit pourquoi les autres ne l'étaient pas (des passants assis en occupaient plusieurs).
 - Non vérifié : nuit, temps d'image, iPhone, deux téléphones ; aucune suite de rendu ni vitest entier.
+
+### T708, suite : essais de portes et de pignons rouges sur GitHub, paquet v14 (`augustin` v16, annexe `havre-pepiniere` v7)
+
+- **Pan nu sur une façade** (`t571-pignons`) : la bande de pierre du brouillon d'`augustin`, de 23 à 26,3 m, rue de Rome vers (-150 ; 1042), était 17 à 27 cm devant nos lucarnes. Elle porte la clé `/voisin` : elle reste porte fermée et part quand nous sommes montrés. Elle recule de 35 cm (`recule`, champ d'annexe : [polygone, dx, dy], pans de pierre seulement) ; rien n'est ôté.
+- **Voiture au-delà de la barrière** (`t550-portes`) : `portes.ts` cherche le bord de l'aire jusqu'à 6 m derrière le point de la porte. Notre aire allait à 8,8 m côté `havre` et à 20 m rue de Rome : le frein visait 6 m, et une voiture tapait le bord de l'aire à pleine vitesse rue de Rome (choc de 13,2). Le message « 2,8 m » est un dépassement, pas un arrêt trop tôt. L'aire finit maintenant à 5,65 m côté `havre` et à 5,8 m rue de Rome, où une boîte tournée à 14,2° met le bout parallèle à la porte.
+- **Points des portes** glissés le long du même plan pour garder 20 m d'élan : `arcade` (-193,02 ; 987,48), `rome` (-112,43 ; 1008,41).
+- **Barrières de ville du bout côté `havre`** : reculées avec l'aire, elles restaient porte ouverte ; le contour `oter` les suit. `t606` lit ce bout au catalogue au lieu de le tenir en dur.
+- **Comptes d'étapes** de `t550-conduite`, mesurés : `pepiniere` 2 428, `augustin` 1 421 (1 240 avant), `havre` 2 516 (2 380 avant).
