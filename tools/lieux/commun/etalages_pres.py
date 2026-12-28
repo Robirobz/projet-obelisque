@@ -96,7 +96,10 @@ def piece(A, prof, haut, sol, mur, plafond, linteau, tuiles=1, lattes=0.0, dalle
 
 
 # ---------------------------------------------------------------- marchandises
-def baguette(A, p, q, mat='croute', r=0.034): A.fuseau(p, q, r, mat, 6, 4, 0.85, 0.5)
+def baguette(A, p, q, mat='croute', r=0.034):
+    """Une baguette de `p` (cachée au fond du panier) à `q`, trois coups de lame clairs vers la rue."""
+    A.fuseau(p, q, r, mat, 5, 4, 0.9, 0.34); p, q = np.array(p, float), np.array(q, float); w = q - p; l = np.linalg.norm(w); w /= l; c = np.cross(w, (0, 1, 0)); c /= np.linalg.norm(c); f = np.cross(c, w); f *= 1 if f[1] > 0 else -1
+    for t in (0.48, 0.65, 0.81): o = p + w * l * t + f * r * (1.04 if t < 0.8 else 0.96); A.face([o - c * r * 0.42 - w * 0.03, o - c * r * 0.18 - w * 0.034, o + c * r * 0.42 + w * 0.03, o + c * r * 0.18 + w * 0.034], 'c-mie', f)
 def miche(A, s, d, z, r, mat='croute', k=0.62):
     """Une miche ronde, trois coups de lame farinés sur la face vue de la rue."""
     A.tour(s, d, z, [(r * 0.82, 0), (r, r * 0.24), (r * 0.8, r * k * 0.8), (0, r * k * 1.05)], mat, 9); w = 0.07 * r

@@ -184,7 +184,7 @@ class Atelier:
         def pt(i, j): x = 2 * math.pi * j / n; v = a * math.cos(x) + b * math.sin(x) * plat; return p + w * l * S[i] + v * R[i], a * math.cos(x) + b * math.sin(x) / plat
         for i in range(m):
             for j in range(n): C = [pt(i, j), pt(i + 1, j), pt(i + 1, j + 1), pt(i, j + 1)]; self.face([c[0] for c in C], mat, np.mean([c[1] for c in C], 0), normales=[c[1] for c in C], u=[S[i] * l, S[i + 1] * l, S[i + 1] * l, S[i] * l] if self.mat[mat][3] else None)
-    def lettres(self, texte, s, z, d, h, mat, tranche, e=0.18, esp=0.3, genre='baton', ep=0.03, ombre=None):
+    def lettres(self, texte, s, z, d, h, mat, tranche, e=0.18, esp=0.3, genre='baton', ep=0.03, ombre=None, k=1.0):
         """Un nom en relief, centré en `s`, pied à `z`, capitales de `h` : traits d'`enseignes_rue.py` (aucune police), épais de `ep` devant `d`."""
         x = s - ER.large(texte, esp, e) * h / 2; s0 = x
         for ch in texte:
@@ -200,7 +200,7 @@ class Atelier:
                 O = lambda v, dd: (x + v[0] * h, dd, z + v[1] * h)
                 if ombre: [self.face([O(a[0], d + 0.004), O(b[0], d + 0.004), O(b[1], d + 0.004), O(a[1], d + 0.004)], ombre, (0, 1, 0)) for a, b in zip([(g0 + (0.05, -0.07), g1 + (0.05, -0.07)) for g0, g1 in G], [(g0 + (0.05, -0.07), g1 + (0.05, -0.07)) for g0, g1 in G][1:])]
                 for a, b in zip(G, G[1:]):
-                    self.face([O(a[0], d + ep), O(b[0], d + ep), O(b[1], d + ep), O(a[1], d + ep)], mat, (0, 1, 0))
+                    self.face([O(a[0], d + ep), O(b[0], d + ep), O(b[1], d + ep), O(a[1], d + ep)], mat, (0, 1, 0), k=k)
                     for i in (0, 1): v = (a[i] + b[i]) / 2 - (a[1 - i] + b[1 - i]) / 2; self.face([O(a[i], d), O(b[i], d), O(b[i], d + ep), O(a[i], d + ep)], tranche, (v[0], 0, v[1]))
                 if not ferme: [self.face([O(g[0], d), O(g[1], d), O(g[1], d + ep), O(g[0], d + ep)], tranche, (v[0], 0, v[1])) for g, v in ((G[0], -D[0]), (G[-1], D[-1]))]
                 if genre == 'plume':
