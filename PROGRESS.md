@@ -8886,3 +8886,24 @@ Paquets corrigés en place, sans rebâtir (B1041) : `louvre` v9, `tuileries` v23
 - **B1054** : sur le jardin d'aujourd'hui, l'ancien générateur donnait 1 086 triangles et aucun arceau, le nouveau 1 141 et 62, comme le paquet publié : pas de reconstruction.
 - **B1065** : `test/lieu/reference.mjs` prend le parent quand la référence contient déjà la branche, et chaque message nomme la référence et son commit.
 - Essais, tous en échec sur les anciens paquets remis à la version attendue (six échecs) ou sur `carrousel` privé de ses arceaux : `louvre.test.mjs` (deux), `t580-grilles.test.mjs` (quatre), `b1065-reference.test.mjs`. Aucun essai de rendu lancé ; temps d'image non mesuré ; rien vu sur un iPhone.
+
+## B876 : Saint-Roch, colonne Vendôme, La Foule, Force et Tendresse (28 déc., builder-visual)
+
+Paquets `rohan` v7 et `carrousel` v7. Règles et décision sur les œuvres : `docs/lieux/louvre.md`.
+
+**Ce qui se voit.** Saint-Roch : de Rivoli, seul le coin ouest de la façade, au bout de la rue Saint-Roch. Colonne : au bout de Castiglione, déjà là depuis T692, regardée de (404 ; 182) et (404 ; 200) ; du jardin, les arbres la cachent sauf sur la bande nord près de la porte de Castiglione, où elle manque (B1072). La Foule : sa vraie place (665,0 ; -133,1) est derrière le mur de la terrasse, qui n'a pas d'escalier chez nous ; posée en (665,0 ; -128,55). Pierres : (783,2 ; 121,3), leur vraie place.
+
+| | `rohan` v6 → v7 | `carrousel` v6 → v7 |
+|---|---|---|
+| Octets | 1 321 600 → 1 341 864 | 2 090 756 → 2 096 624 (plafond 2 097 152) |
+| Téléchargés | 989 540 en v7 | 1 559 474 → 1 563 560 |
+| Triangles au pire | 57 901 → 59 044 | 59 991 → 59 223 |
+| Appels au pire | 39 → 39 | 40 → 40 |
+
+**Payer la place dans `carrousel`.** Louvre lointain : triangles d'au moins dix pixels au lieu de huit, 7 355 → 6 359 triangles de palais ; statues au pas de 8 mm au lieu de 4 : 14,6 Ko. Neuf pixels ne suffisaient pas (2 106 840 octets). Rien ne reste pour une pièce de plus sans enlever ailleurs.
+
+**Pièges.** Une foule d'une pièce réduite à 330 triangles tombe en éclats : un groupe de trois répété quatre fois tient à 210 triangles par copie. Une dalle de 9 cm fait échouer `marche-mur-invisible` (8 cases) : 16 cm. La reconstruction reprend le Louvre v9 : quatre points de `loin-louvre-palais-dos` tombent dans l'aire de `carree`, cas ajouté à `t715-murs` (`louvre` est entre les deux et les remplace).
+
+**Essai.** `b876.test.mjs`, huit cas ; sept échouent sur les anciens paquets, le huitième garde la colonne de `rivoli`, inchangé.
+
+**Pas vérifié.** iPhone, temps d'image, tests de rendu, nuit. Aucune photo des deux œuvres du jardin trouvée sur les hôtes permis.

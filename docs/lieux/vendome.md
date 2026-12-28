@@ -20,7 +20,7 @@ Relevé : `docs/details-vendome.md`, commerces : `docs/details-vendome-commerces
 **Reste au raccord (T692)**
 - Porte (422 ; 242) : plus au sud, à moins de 210 m et en vue de celle de `rohan`. Il faut que l'aire de `rivoli` monte la rue de Castiglione jusque-là (version de `rivoli` à monter). Essai avec une porte à y 194 : refusée.
 - Fait en T692 (première moitié) : les îlots de `lointain-ville` partent avec `vendome-loin`, et `rivoli-loin` est dans `remplace`. Restent la porte, la vue lointaine de la colonne depuis `rivoli` et le repli (plus bas).
-- La rue de Castiglione est aussi fermée vers 100 m de Rivoli par un îlot du lointain (`rivoli-loin`, `louvre.md`, B876) : à mettre dans `catalogue.remplace` de `vendome`, et la colonne à montrer depuis `rivoli` (vue lointaine tirée du paquet enfant).
+- La rue de Castiglione est aussi fermée vers 100 m de Rivoli par un îlot du lointain (`rivoli-loin`) : fait en T692, la colonne se voit de `rivoli`, regardé de nouveau en B876.
 - D'où quatre lignes `vendome` dans `client/test/lieu/exceptions.mjs`, à retirer au raccord.
 
 ## T658 : volumes, lumière, sol (27 déc.)
@@ -41,7 +41,6 @@ Constructeur `vendome` (`tools/lieux/commun/vendome.py`, sous-classe de la crois
 | Textures | 16,0 Mio | 15,6 Mio | 18 |
 
 **Limites**
-- Les blocs peints `lointain-ville` de la place restent dessinés au milieu de la place Vendôme et au bout de la rue (T692, B876) : vues du centre masquées, d'où les exceptions `marche-corps` et `marche-genou`.
 - Vitrage des arcades : un aplat sombre en v2 ; devantures peintes en T659.
 - Niveaux intermédiaires estimés (voir le relevé) ; demi petits côtés non comptés sur photo.
 - Trémies : position prise au bout des deux voies « Accès Parking » du relevé, forme à l'estime, jamais comparée à une photo. Bordures de trottoir du brouillon gardées (pas de sol à niveau).
