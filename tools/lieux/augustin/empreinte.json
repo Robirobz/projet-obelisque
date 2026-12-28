@@ -198,6 +198,24 @@
        -184.89,
        991.33
       ]
+     ],
+     [
+      [
+       -366.0,
+       1081.0
+      ],
+      [
+       -264.0,
+       1106.5
+      ],
+      [
+       -264.0,
+       1112.5
+      ],
+      [
+       -366.0,
+       1088.0
+      ]
      ]
     ],
     "ferme": [
@@ -1354,7 +1372,7 @@
    ]
   }
  },
- "sha256": "a8bfb03e3a7c09aebfda073479e522ae68c7090d2ec737ec0af9c35dcef652cb",
+ "sha256": "56d16c7dc7ebc01d70445c90f2752a2246ec2472b8323c677b03d556407e0531",
  "annexes": {
   "augustin-malesherbes-v7.txt": "b103d3b8a2520e4c88ef1d205ba084c52b12558598897f9d270e2859c95a2eab",
   "augustin-pepiniere-v4.txt": "750d8d0f314aaa81799d277448d41aa824e9ac0558123b2c3daf0a709a783d0a",

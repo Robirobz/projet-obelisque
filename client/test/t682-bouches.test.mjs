@@ -5,7 +5,8 @@ import { expect, it } from 'vitest';
 import fs from 'node:fs';
 import { lieu as A } from '@shared/lieux/augustin';
 import { lieu as P } from '@shared/lieux/pepiniere';
-import { nomPaquet } from '@shared/zones';
+import { lieu as HV } from '@shared/lieux/havre';
+import { CARREFOURS, nomPaquet, ZONES } from '@shared/zones';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
 
 const lire = async cat => { const t = fs.readFileSync(new URL(`../public/zones/${nomPaquet(cat)}`, import.meta.url), 'utf8'); return lirePaquet(await decompresser(deBase64(t)), cat, t.length); };
@@ -59,4 +60,43 @@ it('rue de l\'Arcade : une voiture passe de la rue de Rome à la rue de l\'Arcad
   const rangee = [...Array(9)].map((_, k) => ({ x: -227.13 + 1.129 * k, y: 1051.49 - 0.519 * k, hw: 0.07, hh: 0.07 }));
   expect(arrets([...PP.sim.solides, ...rangee], p.aire).length).toBeGreaterThan(3);
   expect(arrets(PP.sim.solides, [...p.aire.slice(0, -1), [-207.29, 1017.389, 5, 39, 29.1]]).length).toBeGreaterThan(0);
+});
+
+// ------------------------------------------------------------------ T708, corrections de la relecture
+const C = p.annexes.find(x => x.voisin === 'havre'), HA = HV.zone, PH = await lire(HA);
+const annexe = async (nom, v) => { const t = fs.readFileSync(new URL(`../public/zones/${nom}-v${v}.txt`, import.meta.url), 'utf8'); return lirePaquet(await decompresser(deBase64(t)), { nom, version: v }, t.length); };
+/** Aire de mur debout (m²) à moins de `m` m du segment [x0, y0, x1, y1], centres pris entre ses bouts. */
+const long = (T, [x0, y0, x1, y1], m = 1.2) => { const L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L; let s = 0;
+  for (const [q, w, z] of T) { const cx = (q[0] + w[0] + z[0]) / 3 - x0, cy = (q[1] + w[1] + z[1]) / 3 - y0, t = cx * ux + cy * uy, d = cx * uy - cy * ux; if (t < 0 || t > L || Math.abs(d) > m) continue;
+    const e1 = w.map((k, i) => k - q[i]), e2 = z.map((k, i) => k - q[i]); s += Math.abs((e1[1] * e2[2] - e1[2] * e2[1]) * uy - (e1[2] * e2[0] - e1[0] * e2[2]) * ux) / 2; }
+  return s; };
+const mur = m => m.mat.startsWith('z-mur');
+
+it('T708 : le front sud de la rue de Rome reste entier jusqu\'à son angle quand le boulevard est montré, et l\'angle a une façade dans les deux états', () => {
+  const FRONT = [-139, 1016.9, -129.5, 1013.3], entier = long(triangles(PP, mur), FRONT);
+  expect(entier).toBeGreaterThan(100);
+  expect(long(triangles(PP, mur, 'augustin'), FRONT) / entier).toBeGreaterThan(0.98);
+  // porte fermée, notre pan coupé ; ouverte, celui du boulevard : l'angle est nu si l'un des deux manque
+  const ANGLE = [-127.8, 1005, -127.8, 1011];
+  expect(long(triangles(PP, mur), ANGLE, 1.8)).toBeGreaterThan(60);
+  expect(long([...triangles(PP, mur, 'augustin'), ...triangles(PA, mur, 'pepiniere')], ANGLE, 1.8)).toBeGreaterThan(60);
+});
+
+it('T708 : `augustin` montré avec nous ne laisse aucun mur en travers de la cour de Rome', () => {
+  const FOND = [-317, 1097, -268, 1109];
+  expect(long(triangles(PA, mur, 'pepiniere'), FOND)).toBe(0);
+  expect(long(triangles(PA, mur), FOND)).toBeGreaterThan(500);
+});
+
+it('T708 : porte de `havre` fermée, la gare est là, et le sol de la place à l\'est de la rue de Rome ne part pas avec le bout fermé', async () => {
+  const GARE = [-316.1, 1127.5, -276.4, 1157], vraie = long(triangles(PH, mur, 'pepiniere'), GARE, 3), loin = triangles(await annexe('pepiniere-havre', C.version), m => m.nom.startsWith('loin-havre-mur'));
+  expect(vraie).toBeGreaterThan(500);
+  expect(long(loin, GARE, 3) / vraie).toBeGreaterThan(0.8);
+  const sol = triangles(PP, m => m.nom === 'pepiniere-sol', 'havre').filter(t => t.every(q => Math.abs(q[2]) < 1));
+  for (const [x, y] of [[-95, 1022], [-100, 1026], [-90, 1030]]) expect(sol.some(t => dedans(t, x, y)), `${x} ${y}`).toBe(true);
+});
+
+it('T708 : `havre` et `augustin` se chargent ensemble autour de nous (sans cela la gare n\'était demandée qu\'à 22 m de sa porte)', () => {
+  const nous = CARREFOURS[ZONES.findIndex(z => z.nom === 'pepiniere')].map(k => ZONES[k].nom);
+  expect(nous.sort()).toEqual(['augustin', 'havre']);
 });

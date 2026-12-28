@@ -1288,7 +1288,8 @@
       -262,
       1150
      ]
-    ]
+    ],
+    "paires": true
    },
    {
     "voisin": "augustin",
@@ -1602,7 +1603,7 @@
  },
  "sha256": "39423519d4012b29de099e07372ee2c11dbdb2716032b89925e19bbc8e38ad9d",
  "annexes": {
-  "pepiniere-havre-v5.txt": "b94ffc8f58e7c4c736f123e2c08594b420e7212513a53dbb95d0361fb8a0d12d",
+  "pepiniere-havre-v5.txt": "d8999d72ac96b2aee27fb682f7780db9671f3eb791830fc2719690cc3adafc14",
   "pepiniere-augustin-v4.txt": "4c8ed67eb4400791e58782c91270220d33940734d9f12da0ce52bf3d159be14d",
   "pepiniere-augustin-arcade-v2.txt": "73e886c3661ffb169385871ea5f011df1c6b8c8ab78262d16ca71bddcb17a729",
   "pepiniere-augustin-rome-v3.txt": "fc1527cd8039f35aeeb4d589d54ccf5b1e4eada8c412192d928ff6715f0d9ba5"

@@ -1290,7 +1290,8 @@
             -262,
             1150
           ]
-        ]
+        ],
+        "paires": true
       },
       {
         "voisin": "augustin",

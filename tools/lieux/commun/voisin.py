@@ -100,7 +100,7 @@ def _dans_contours(c, contours):
     return r
 
 
-def au_loin(nom, zone, yeux, murs, pixels, coupe, q=None, fin=None, avec_repli=False, avec_loin=False, relief=False, partage=None, leger=None, ici=None, sans_bout=None, garder=None, ecarter=None):
+def au_loin(nom, zone, yeux, murs, pixels, coupe, q=None, fin=None, avec_repli=False, avec_loin=False, relief=False, partage=None, leger=None, ici=None, sans_bout=None, garder=None, ecarter=None, paires=False):
     """[(nom de maillage de l'enfant, matériau, Maille)] : les triangles du paquet de l'enfant `nom`, dans `zone` (x0, y0, x1, y1), qu'on voit
     d'au moins un des `yeux` (`pixels` au moins, tous yeux compris), `murs` [(x0, y0, x1, y1, haut)] du parent cachant le reste. Avant `coupe` (y), les façades seules : un objet y serait sans solide.
     `q` : tout cela dans le repère de cette porte ; `fin` (x, y, hauteur, rayon) : là, tout ce qui se voit est gardé (un cadran) ; `avec_repli` : ce que l'autre
@@ -131,7 +131,10 @@ def au_loin(nom, zone, yeux, murs, pixels, coupe, q=None, fin=None, avec_repli=F
     for m, A, idx, force, ote in L:
         seuil = np.full(len(idx), pixels)
         if fin: seuil[np.linalg.norm(T[o:o + len(idx)].mean(1) - fin[:3], axis=1) < fin[3]] = 1
-        garde = ((vus[o:o + len(idx)] >= seuil) | force) & ~ote; loin = de_loin[o:o + len(idx)] if partage else None; o += len(idx)
+        assez = vus[o:o + len(idx)] >= seuil
+        if paires and m['mat'].startswith('z-mur') and len(idx) > 1:                  # T708 : un panneau de façade entier dès qu'un de ses deux triangles se voit (des moitiés de fenêtres laissaient passer le ciel)
+            soeur = np.array([len(set(x) & set(y)) == 2 for x, y in zip(idx[:-1].tolist(), idx[1:].tolist())]); assez = assez | np.append(soeur & assez[1:], False) | np.append(False, soeur & assez[:-1])
+        garde = (assez | force) & ~ote; loin = de_loin[o:o + len(idx)] if partage else None; o += len(idx)
         for pres, g in ((0, idx[garde & loin]), (1, idx[garde & ~loin])) if partage else ((0, idx[garde]),):
             if not len(g): continue
             s, inv = np.unique(g.reshape(-1), return_inverse=True); k = Maille({k: v.shape[1] for k, v in A.items()}); k.idx = [int(v) for v in inv.reshape(-1)]; k.a = {n: v[s].reshape(-1).tolist() for n, v in A.items()}; r.append((m['nom'], m['mat'], k, pres) if partage else (m['nom'], m['mat'], k))
@@ -308,7 +311,7 @@ def raccorder(B, mailles, textures, mats, nom, porte, pre, sens, r):
     T596 : `porte` peut être une `Porte` déjà posée (un lien). `fondre` { matériau : matériau } : les verser dans un autre lot, un appel de moins ; `demi` : ses textures absentes d'ici à demi-taille (T455), ou { texture : diviseur } (T682 : 4, au quart ; 2 pour les autres) ;
     T601 : `repli` : ce que le voisin montre de son propre parent en est aussi (une église au bout de la rue) ;
     T609 : `troncs_plats` (m depuis la porte) : au-delà, les troncs sont une face au lieu d'un prisme.
-    T708 : `yeux_aussi` [[x, y, vers x, vers y]] (mètres du jeu) : des yeux de plus, où qu'ils soient ;
+    T708 : `yeux_aussi` [[x, y, vers x, vers y]] (mètres du jeu) : des yeux de plus, où qu'ils soient ; `paires` : un panneau de façade entier dès qu'une moitié se voit ;
     `relief` : le relief des devantures du voisin (`au_loin`) ; `sans_arbres` : ni feuillage ni tronc (T664 : un appel de moins, quand aucun arbre du voisin ne se voit de la rue) ; `portee_arbres` : le feuillage n'est dessiné qu'à cette distance (T664 : des arbres qu'on ne voit que du carrefour) ; `troncs` : les lots de copies qui sont des arbres, seuls à recevoir un tronc (T665) ; `fond_reel` : voir `_feuille` (T665) ; `fondre` { matériau : matériau } : les verser dans un autre lot, un appel de moins ; `demi` : ses textures absentes d'ici à demi-taille (T455) ;
     T666 : `fonds` [[x0, y0, x1, y1, haut]] : pans sombres derrière les rangées, jamais à portée, pour que les petites pièces
     tombées ou hors de portée ne laissent pas voir le ciel ; `avec_loin` : ce que le voisin montre de son propre enfant en est aussi. ;
@@ -319,7 +322,7 @@ def raccorder(B, mailles, textures, mats, nom, porte, pre, sens, r):
     yeux = [(x, y, z) for x, y in (V(*p) for p in pts) for z in (2.2, 3.4) if -loin < y < -pres and abs(x) < ecart]
     yeux += [(*q.lieu(x, y), 2.6, *q.lieu(a, b)) for x, y, a, b in r.get('yeux_aussi', [])]                         # T708 : des yeux nommés, hors du couloir de la porte ou au-delà de son plan (une place vue de biais, d'une rue de côté)
     F = ReliefRenvoi(B.O, (1, 1, 1), RENVOI, 0.4); lots = {}; po = r.get('portee_fin'); Fp = ReliefRenvoi(B.O, (1, 1, 1), RENVOI, 0.4)
-    for n, mat, m, *p in au_loin(nom, r['zone'], yeux, murs, r['pixels'], r.get('avant', r['zone'][1]), q, r.get('fin'), sens < 0 or bool(r.get('repli')), bool(r.get('avec_loin')), sans_bout=r.get('sans_bout'), garder=r.get('garder'), ecarter=r.get('ecarter'), relief=bool(r.get('relief')), partage=bool(po), leger=r.get('leger'), ici=(lambda x, y: any(dans_boite(b, *B.rl.lieu(*q.jeu(x, y))) for b in B.aire)) if r.get('mobilier_hors_aire') else None):
+    for n, mat, m, *p in au_loin(nom, r['zone'], yeux, murs, r['pixels'], r.get('avant', r['zone'][1]), q, r.get('fin'), sens < 0 or bool(r.get('repli')), bool(r.get('avec_loin')), sans_bout=r.get('sans_bout'), garder=r.get('garder'), ecarter=r.get('ecarter'), paires=bool(r.get('paires')), relief=bool(r.get('relief')), partage=bool(po), leger=r.get('leger'), ici=(lambda x, y: any(dans_boite(b, *B.rl.lieu(*q.jeu(x, y))) for b in B.aire)) if r.get('mobilier_hors_aire') else None):
         if r.get('atlas_ici') and N.get(mat, {}).get('tex', {}).get('map') == 'facade': _atlas_ici(m, P, T, textures)
         if mat == 'z-feuilles' and r.get('sans_arbres'): continue
         if mat in ('vcFlat', 'vcFlatP'): joindre(Fp if p and p[0] else F, m)
