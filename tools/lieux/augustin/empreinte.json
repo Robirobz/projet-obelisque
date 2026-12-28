@@ -1758,10 +1758,17 @@
       ]
      ]
     ]
+   ],
+   "sans_potelets": [
+    [
+     -14.54,
+     167.66,
+     0.5
+    ]
    ]
   }
  },
- "sha256": "2158adab75750f58a4a8a0bd07bf7555d85ae83a179cbbc11c8f32ae5964c6e0",
+ "sha256": "762225b3d746f119a0968f7c82375f5d025932c955a2d27b9923a9269a09791d",
  "annexes": {
   "augustin-malesherbes-v7.txt": "b103d3b8a2520e4c88ef1d205ba084c52b12558598897f9d270e2859c95a2eab",
   "augustin-pepiniere-v5.txt": "d1a3f0215a0f1af163b830cf656b04e5997a958674e01758baf27952eae3e5ce",

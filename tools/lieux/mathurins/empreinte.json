@@ -1286,9 +1286,9 @@
    }
   ]
  },
- "sha256": "49f836e5c61880a20fa98a32c1a907db5bc8f4cbe83281584a6e12debb0ec9af",
+ "sha256": "5b7b330eb1783fe28cc54cee853d91e4d1867b80a5f8e919392fe14a9b79e3bd",
  "annexes": {
   "mathurins-tronchet-v1.txt": "928d10660c4d00f984c304d9d7e7c0c38bf9a3c0d75c32d8f80ad6fb70723065",
-  "mathurins-augustin-v2.txt": "5aaeda26cf20e580551720eb37c58e9c2d3b5bb8aaf4284cd7a66c1618adb962"
+  "mathurins-augustin-v2.txt": "aa80111c1cadff1952d684cff10a6e660b01e81809ddfe1da1f124f4157aa1aa"
  }
 }

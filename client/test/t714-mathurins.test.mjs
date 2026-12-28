@@ -101,11 +101,11 @@ describe('T714 : porte fermée, les mêmes immeubles et les mêmes commerces', (
 });
 
 describe('T714 : à pied', () => {
-  afterEach(() => { fermerZone('mathurins', -2); });
+  afterEach(() => { for (const n of ['mathurins', 'augustin']) fermerZone(n, -2); });
   const autos = P.mathurins.seul.vie.garees.map(([x, y, h]) => ({ kind: 'box', x, y, hw: 2.25, hh: 1, ca: Math.cos(h), sa: Math.sin(h), z: 1.5 }));
   /** Marche droit d'un point à l'autre, le manche poussé vers le but ; rend la distance restante. */
-  const aller = ([x, y], [a, b], plus = []) => {
-    fermerZone('mathurins', -2); ouvrirZone({ ...P.mathurins.seul.sim, solides: [...P.mathurins.seul.sim.solides, ...autos, ...plus] }, -2);
+  const aller = ([x, y], [a, b], plus = [], avec = []) => {
+    for (const n of ['mathurins', 'augustin']) fermerZone(n, -2); for (const n of avec) ouvrirZone(P[n].seul.sim, -2); ouvrirZone({ ...P.mathurins.seul.sim, solides: [...P.mathurins.seul.sim.solides, ...autos, ...plus] }, -2);
     const w = makeWalker(x, y, Math.atan2(b - y, a - x)); for (let i = 0; i < 60 * 30 && Math.hypot(a - w.x, b - w.y) > 0.5; i++) { const h = Math.atan2(b - w.y, a - w.x); stepWalker(w, Math.cos(h), Math.sin(h), DEFAULT_WALKER, [], 1 / 60); }
     return Math.hypot(a - w.x, b - w.y);
   };
@@ -118,8 +118,12 @@ describe('T714 : à pied', () => {
   it('le trottoir de la grille, au coin du boulevard, est sans accroc ; et plus de barrière de côté une fois `augustin` montré', () => {
     const T = triangles(P.mathurins.seul, m => m.nom.includes('mobilier'), 'augustin'), cote = (x, y, z) => { const [u, v] = uv(x, y); return u > 4.4 && u < 4.8 && v > -1.6 && v < 4.6 && z > 0.2 && z < 1.1; };
     expect(T.filter(t => touche(t, cote)).length).toBe(0); expect(triangles(P.mathurins.seul, m => m.nom.includes('mobilier')).filter(t => touche(t, cote)).length).toBeGreaterThan(5);
+    // du boulevard, le manche droit le long de la grille : un potelet d'`augustin` rejetait vers le bord de l'aire, sans issue
+    const coin = plus => [-6.9, -6.3, -5.9, -5.5].map(u => { const r = aller(pasquier(u, 8), pasquier(-6, -20), plus, ['augustin']); return r < 0.5; });
+    expect(coin([])).toEqual([true, true, true, true]);
+    const [px, py] = [-238.05, 947.18]; expect(coin([{ kind: 'box', x: px, y: py, hw: 0.07, hh: 0.07, ca: C, sa: S, z: 1 }])).toContain(false);
     // les deux paquets posaient chacun leur potelet, à 15 cm l'un de l'autre
-    const bornes = n => P[n].seul.sim.solides.filter(s => s.tag === 'zone-potelet').map(s => uv(s.x, s.y)).filter(([u, v]) => Math.abs(u) < 9 && Math.abs(v) < 3), A = bornes('augustin'); expect(A.length).toBeGreaterThan(1);
+    const bornes = n => P[n].seul.sim.solides.filter(s => s.tag === 'zone-potelet').map(s => uv(s.x, s.y)).filter(([u, v]) => Math.abs(u) < 9 && Math.abs(v) < 3), A = bornes('augustin'); expect(A.length).toBeGreaterThan(0);
     for (const [u, v] of bornes('mathurins')) expect(Math.min(...A.map(([a, b]) => Math.hypot(a - u, b - v)))).toBeGreaterThan(1.3);
   });
 });
