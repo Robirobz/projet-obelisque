@@ -20,8 +20,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|
 | H7 | The game publishes itself at https://guillim.github.io/projet-obelisque/ (live since 23 Dec): try it on his iPhone. The card on his blog's `/about` opens that address | 23 Dec |
 | H8 | Render at level 14 (28 Dec); `garnier` needs 15: redeploy. Louvre, Malesherbes, Pépinière, Mathurins, Vignon: `ab` run (rues Pasquier, de Sèze)? iPhone, night, two phones | 27 Dec |
-| H9 | "main protection": tick "Require review from Code Owners" and "Dismiss stale pull request approvals" (T728) | 28 Dec |
-| H8 | Render redeployed by him, level 14 (28 Dec). Louvre, Malesherbes, Pépinière, Mathurins, Vignon: `ab` run (rues Pasquier, de Sèze)? iPhone, night, two phones | 27 Dec |
 
 ## Next (ordered)
 
@@ -45,7 +43,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B1012 | `maubeuge2`: notables and plaques never seen in the game, plaque of no. 45 missing (rest done, T654) | todo | | T654 |
 | B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | todo | | T710 |
 | T616, T617 | `amsterdam.md` | doing | | |
-| B1051 | T580: on foot, young tree crown half open while he stands still (`ouvre.ts`) | review | | Now whole or gone (two thresholds, timed fade), trunk with it. Left: the shadow stays. Not run: iPhone, frame time |
+| B1051 | T580: on foot, young tree crown half open while he stands still (`ouvre.ts`) | review | | Now whole or gone (two thresholds, timed fade), trunk with it. Left: the shadow stays. iPhone not seen; `ab`: owner says no need |
 | B1052 | T580: closed `galerie` seen from the Louvre: white blocks | review | | `louvre` v8, not rebuilt; older than PR #314. Left: plain road up close, slow network only (`louvre.md`) |
 | B909 | (T593) `carrousel` v5, `tuileries` v22: garden hoops blended, no longer dashes. East gate: no jump where it opens, not rebuilt. Frame time not measured | review | | T580 |
 | T729 | Opéra : B934, B935 (`garnier.md`) | review | | `garnier` v10, `opera` v12, with PR #302. Left: iPhone, frame time |
