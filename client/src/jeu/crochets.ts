@@ -11,6 +11,7 @@ import { WORLD } from '@shared/world';
 import { helloMsg } from './accueil';
 import './actions/index';
 import { crochetsActions } from './actions';
+import { etatSaut } from './teleport';
 import { type CarState } from '@shared/car';
 import { A_HUG, A_KICK, A_PUNCH, A_TAKE } from '@shared/npc';
 import { GATE_LIFT, surfaceAt } from '@shared/world';
@@ -154,6 +155,7 @@ if (TEST || BOUCLE) {
     SLOT_SINGER,
     SLOT_SPEC,
     devant: etatDevant,
+    saut: etatSaut,
     npcCalm: (on: boolean) => { for (const m of minds) { m.calm = on; if (on) Object.assign(m, { mode: 0, act: 0, cd: 0 }); } },
     camera,
   };

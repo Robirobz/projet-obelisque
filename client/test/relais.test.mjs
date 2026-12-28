@@ -155,6 +155,16 @@ describe('relais multijoueur (serveur réel, clients Node)', () => {
         B.at(-3, 20);
         await C.voit(B);
     });
+    // T721 : après une téléportation, la page renvoie sa nouvelle position à chaque instantané : acceptée au cinquième, sans glissé
+    it('un saut qui persiste (téléportation depuis la carte) est accepté au cinquième envoi, d\'un coup', async () => {
+        B.at(-3, 21);
+        B.at(1055, 13, {}, 4);
+        expect((await C.voit(B)).slice(2, 4)).toEqual([-3, 21]);
+        B.at(1055, 13, {}, 1);
+        expect((await C.voit(B)).slice(2, 4)).toEqual([1055, 13]);
+        B.at(-3, 20);
+        await C.voit(B);
+    });
     it('zones (T190) : position dans la rue Royale relayée telle quelle, hors de toute aire ramenée sur la place ; une voiture laissée libre dans la zone revient à sa place 60 s après le départ du dernier joueur de la zone, pas avant, et pas tant qu\'il y reste', async () => {
         // le serveur neuf se dit capable de zones dans son `welcome`, au même numéro de protocole : une page d'avant T190 ignore ce champ
         const w = A.log.find(o => o.t === 'welcome');
