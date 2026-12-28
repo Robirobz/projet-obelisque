@@ -14,13 +14,14 @@ import atlas_carree as A
 import raccord as RA
 import sol_rue as SR
 import vue_lointaine as VL
+import voisin as VO
 import zones_outils as ZO
 from facades import RENVOI
 from jardin import Bassins
 from palais_louvre import DOME_HORLOGE, FAITE_HORLOGE
 from repere import RepereLieu, Repere, oreilles
 from sol_jardin import PAS_TEINTE, FeuilleJardin, sol_perce
-from zones_outils import Maille, ReliefRenvoi, lin
+from zones_outils import Maille, ReliefRenvoi, lin, trancher
 
 MUR, AIRE = 61.35, 60.55
 SEUIL, FOND, COLONNES, LAMPE = 0.4, -5.2, (-0.35, -1.5, -3.3, -4.45), -2.4                           # vestibule des pavillons : dedans de la façade, mur du fond, colonnes
@@ -406,6 +407,22 @@ def lanterne(G, x, y, z, k):
         t = math.pi / 3 * i; c, s = math.cos(t), math.sin(t); u = 0.022 * k; Q = [(x + c * a - s * b, y + s * a + c * b, h) for a, b, h in ((0.215 * k, -u, z - 0.42 * k), (0.215 * k, u, z - 0.42 * k), (0.305 * k, u, z + 0.30 * k), (0.305 * k, -u, z + 0.30 * k))]; G.plan(Q, FER, (c, s, 0))
 
 
+PYRAMIDE = ('louvre-eau', 'louvre-ossature', 'louvre-verre', 'louvre-chassis')
+X_REPLI, D_DALLES = 1316.5, 2.55                      # la cour Napoléon fermée s'arrête là ; ouvert, son dallage s'avance dans le passage jusqu'à 2,55 m de la porte
+
+
+def dalles_passage(m, cat):
+    """Le dallage de `louvre` recouvre celui d'ici sur 6 m de passage : coupé à la porte (v4), le pavé sombre s'éclaircissait d'un coup à l'ouverture (B883, comme B909).
+    À 2 cm du sol là où l'on marche (les pieds n'y entrent pas), remonté à sa hauteur sur les 50 cm d'avant la barrière."""
+    P = VO.Paquet('louvre'); A, idx = P.maille('louvre-sol'); q = Maille({a: b.shape[1] for a, b in A.items()}); q.a = {a: b.reshape(-1).tolist() for a, b in A.items()}; q.idx = idx.tolist()
+    c, s = cat['nx'], cat['ny']
+    for e in trancher(trancher(q, 'x', X_REPLI)[1], 'x', X_REPLI + 0.5):
+        p = np.array(e.a['position']).reshape(-1, 3); x, y = p[:, 0] - cat['x'], -p[:, 2] - cat['y']; e.a['position'] = np.stack([x * c + y * s, p[:, 1], x * s - y * c], 1).reshape(-1).tolist()      # repère de la porte
+        for axe_, v, cote in (('x', D_DALLES, 0), ('z', -2.6, 1), ('z', 2.6, 0)): e = trancher(e, axe_, v)[cote]
+        p = np.array(e.a['position']).reshape(-1, 3); x = cat['x'] + p[:, 0] * c + p[:, 2] * s; z = p[:, 1] + (0.02 - p[:, 1]) * np.clip((x - X_REPLI) / 0.5, 0, 1)
+        e.a['position'] = np.stack([x, z, p[:, 2] * c - p[:, 0] * s - cat['y']], 1).reshape(-1).tolist(); VO.joindre(m, e)
+
+
 def passage(f, G, vue):
     """Passage voûté sous un pavillon : caissons, puis murs au-delà du vestibule, grille dorée fermée et la vue derrière. À l'ouest (vue None) il traverse tout."""
     vestibule(f, G); r, zs, fin = 2.42, 5.3, -DEDANS if vue else -20.6; p0 = SEUIL; n = max(3, round((p0 - fin) / 2.6)); L = [p0 + (FOND - p0) * i / 2 for i in range(3)]; L += [FOND + (fin - FOND) * i / (n - 2) for i in range(1, n - 1)]
@@ -596,11 +613,17 @@ def construire(nom, fiche):
             if k_ in pas: e['m'].a[k_] = (np.round(np.asarray(v) * pas[k_]) / pas[k_]).tolist()
     # T499 : la cour Napoléon par le passage, le temps que `louvre` arrive (reprise au dernier lieu)
     a = math.degrees(math.atan2(cat['ny'], cat['nx'])); P = lambda d, l: (cat['x'] + cat['nx'] * d - cat['ny'] * l, cat['y'] + cat['ny'] * d + cat['nx'] * l)
-    VL.poser(mailles, textures, mats, 'louvre', 'repli', [(*P(d, l), 180 + a + s, 12) for d, l, s in ((3, 0, 0), (3, 0, 25), (3, 0, -25), (18, 0, 0), (50, 7, 8), (50, -7, -8), (110, 0, 0))], murs=VL.porche(cat['x'], cat['y'], cat['nx'], cat['ny'], 2.45, 5.6) + VL.porche(*P(-6, 0), cat['nx'], cat['ny'], 2.45, 5.6), en='z-palais-dos', sans=('louvre-jets', 'louvre-ossature', 'louvre-eau', 'louvre-horloge', 'louvre-haies', 'louvre-chassis'), zone=(960, -160, 1311, 180), sol=(1100, 1316.5))
+    ecrans = VL.porche(cat['x'], cat['y'], cat['nx'], cat['ny'], 2.45, 5.6) + VL.porche(*P(-6, 0), cat['nx'], cat['ny'], 2.45, 5.6)
+    vues = [(*P(d, l), 180 + a + s, 4) for d, l, s in ((3, 0, 0), (3, 1.3, 0), (3, -1.3, 0), (3, 0, 25), (3, 0, -25), (18, 0, 0), (50, 7, 8), (50, -7, -8), (110, 0, 0))]
+    VL.poser(mailles, textures, mats, 'louvre', 'repli', vues, murs=ecrans, en='z-palais-dos', sans=('louvre-jets', 'louvre-horloge', 'louvre-haies', *PYRAMIDE), zone=(-20, -190, 1320, 190), sol=(979, X_REPLI), modeles=[('lampadaire-loin', 'i-lampadaire')], a_part=('z-palais', 'z-palais-ombre'), au_dela={'repli-volumes': 'vcFlat'})
+    dalles_passage(next(m for m in mailles if m['nom'] == 'repli-sol')['m'], cat)
+    # la pyramide d'un bloc (verre, châssis, charpente, bassins), à sa finesse : sans ses losanges, elle changeait de dessin à la bascule
+    VL.poser(mailles, textures, mats, 'louvre', 'repli', vues, k=1, murs=ecrans, sans=('louvre-mur', 'louvre-pierre', 'louvre-horloge', 'louvre-jets', 'louvre-haies'), zone=(960, -160, 1311, 180), entiers=PYRAMIDE)
+    VL.poser(mailles, textures, mats, 'louvre', 'repli', vues, k=1, murs=ecrans, sans=('louvre',), au_dela={'repli-ajoure': 'z-repli-ajoure', 'repli-arc-dos': 'z-repli-arc-dos'}, entiers=('repli-arc-dos',))      # les ailes et l'arc, au-delà de la pyramide
     for b, w in zip(cat['aire'], aire()): assert max(abs(i - j) for i, j in zip(b, rl.boite(w))) < 0.02, ('aire de la fiche', rl.boite(w))
     tr = [[round(v, 2) for v in rl.jeu(*q)] for q in ((-AIRE, -AIRE), (AIRE, -AIRE), (AIRE, AIRE), (-AIRE, AIRE))]
     vie = {'gens': [], 'garees': [], 'mobilier': [[g, *(round(v, 2) for v in rl.jeu(x, y)), round(h + rl.a, 2)] for g, x, y, h in mobilier], 'pelouses': []}
-    return {'aire': cat['aire'], 'solides': [rl.solide(s) for s in solides], 'trottoirs': [tr]}, vie, mailles, textures, mats, {'bancs': len(bancs), 'solides': len(solides)}, []
+    return {'aire': cat['aire'], 'solides': [rl.solide(s) for s in solides], 'trottoirs': [tr]}, vie, mailles, textures, mats, {'bancs': len(bancs), 'solides': len(solides)}, [VL.arbres_loin('louvre', 'repli-arbres', 'repli-arbres')]
 
 
 # le passage de l'ouest a la largeur de l'arcade côté Napoléon (`louvre`) : une boîte plus large y laissait une marche où le joueur s'arrêtait (T499)

@@ -2,7 +2,7 @@
   "//": "Cour Carrée du Louvre (T498, docs/details-louvre-carree.md). Repère de la cour : centre et cap mesurés sur le contour intérieur du palais dans OpenStreetMap ; bancs du relevé.",
   "rang": 10,
   "paquet": {
-    "version": 4,
+    "version": 5,
     "constructeur": "cour_carree",
     "releve": {
       "bbox": [
@@ -185,6 +185,14 @@
       "repli-palais-dos",
       "repli-volumes",
       "repli-verre",
+      "repli-chassis",
+      "repli-ossature",
+      "repli-eau",
+      "repli-repli-ajoure",
+      "repli-repli-arc-dos",
+      "repli-palais",
+      "repli-palais-ombre",
+      "repli-arbres",
       "repli-sol"
     ]
   }

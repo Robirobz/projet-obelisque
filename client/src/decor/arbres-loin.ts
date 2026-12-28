@@ -15,7 +15,7 @@
 import { trierInstances } from './fenetre';
 import * as THREE from 'three';
 import { ATLAS, CADRE, CADRES, ECRANS, ENVELOPPES } from './arbres-loin-data';
-import { GLSL_OUVRE, ouvrir } from './ouvre';
+import { GLSL_OUVRE, ouvrir, suivreCouronnes } from './ouvre';
 import { BAS, CARTE_LOIN, GAIN_LOIN, GIVRE, givreImage, glslClair, HAUT, JOUEUR, LUM, sansFeuilles, VENT_ARBRES, VOUTE } from './feuillage';
 import { allure, GLSL_DOME, GLSL_EVASE, GLSL_PORT, poserAllure } from './allure';
 import { VENT, ventBloc } from '../saison';
@@ -269,7 +269,7 @@ varying vec3 vCG; varying vec3 vCD; varying vec3 vCC; varying vec3 vCB; varying 
   matEcran.defines = { ...mat.defines, RECUL: f(ECRAN.recul), OMBRE: `${f(ECRAN.ombre)} * OMBRE_GIVRE` };
   mat.customProgramCacheKey = () => 't141-cartes'; matEcran.customProgramCacheKey = () => 't212-ecrans';
   mat.userData.eclaire = mat.userData.givre = matEcran.userData.eclaire = matEcran.userData.givre = true;
-  mat.userData.devant = matEcran.userData.devant = false;   // B874 : la couronne s'ouvre d'elle-même (ouvre.ts), pas en trame (devant.ts)
+  mat.userData.devant = matEcran.userData.devant = false; suivreCouronnes(mat);   // B874 : la couronne s'ouvre d'elle-même (ouvre.ts), pas en trame (devant.ts)
   const w = new THREE.InstancedMesh(eventail(ENVELOPPES), mat, n);
   w.setColorAt(0, new THREE.Color()); w.frustumCulled = false; w.name = 't141-cartes'; w.renderOrder = 1; w.count = 0; scene.add(w);
   // les écrans : mêmes arbres que les images, dans le même ordre (mêmes tampons d'instances)

@@ -12,6 +12,8 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 28 Dec: second batch of T580 and T710 follow-ups: `carrousel` v5, `carree` v5, `tuileries` v22, `louvre` v8 (B883, B909, B1052), trees near the camera whole or gone (B1051), Maubeuge furniture, racks and far view (B1047, B1049, B1050). To review. Not run: rendering tests (`ab` on the Carrousel trees: owner said not needed), iPhone.
+- 28 Dec: T710 and T580 follow-ups (PR #314): rue de Maubeuge « suites », barriers (B882, B883), railings (B886, B1039), tree before the camera (B874), basin rims (B930). Rivoli `ab` under 5 %. T710 reviewed: no blocker, B1047, B1049, B1050 left; Louvre reviewed: no blocker, B1051, B1052 left; `carrousel` v5 in the batch above. Not run: other rendering tests, iPhone.
 - 28 Dec: T728, the database structure changes only with the owner's approval (PR #312): tables alone in `server/schema.ts`, guard `garde-base.mjs` in CI, CODEOWNERS; the two boxes of "main protection" ticked by the owner and read back through GitHub's API (H9). Not seen yet: a contributor's PR actually held; no fresh-eyes review.
 - 28 Dec: T727, at most 100 leaderboard writes per address (IPv6 /64) per 24 h, no global cap; traces of times off the board erased, duplicates still refused by SHA-256; table upgraded by itself. Tried on a local Postgres 16, not on Neon; not run: whole vitest, `multi`, rendering tests
 - 28 Dec: T706, leaderboard in Postgres, solo included, with traces and reserved pseudos (PR #306, reviewed; the review's fixes: blocked storage, pooler, « Plus tard », returns to the track, reload overlapping a write). Not tried on Neon or on phones; not run: whole vitest
@@ -1558,6 +1560,12 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | T714 | Survey `maubeuge3`/`4` from photos and IGN (nord doc); 2540–2950 photos old or none | done | builder | T710 |
 | T713 | Photos, IGN heights: `maubeuge1`, `maubeuge2` | done | builder | T710 |
 | T715 | Survey `fayette`, `peletier`: `docs/details-fayette.md`, shops in `commerces.md`. No photo of Le Peletier; no fiche, pack | done | builder | T710 |
+| T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec): `docs/lieux/maubeuge.md` | done | builder-visual | Branch `claude/beautiful-volta-w5jxll`. Open to the viaduct. 28 Dec, « suites »: `opera` and the six places rebuilt, nothing stops a walker (walls, posts), no parked car over the kerb. Left: « Restes », B1047, B1012. Not run: rendering suites, whole vitest, iPhone, fresh review |
+| B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | done | | T580. Done: a hidden neighbour yields when a closed barrier is within 40 m (`presse`); still 2 zones. Vitest: no wait at 1.5 to 14 m/s (was 1.5 to 4.6 s). iPhone, rendering tests, real car through the guichets: not verified |
+| B886 | Rivoli railings: bars dashed from 6 m (alpha) | done | | T580. Done: iron blended, `rivoli` v9 (40/40 calls), `rohan` v6: `louvre.md`. Frame time (`ab`, software): under 5 % on all views |
+| B874 | Tree before the camera: crown stays | done | | T580. It opens (`ouvre.ts`). Left: `ab`, iPhone |
+| B930 | Basin rims (`louvre`) | done | `louvre` v7 | T580 |
+| B1039 | C'était `galerie`, pas `quai` : grille de Flore fondue comme B886 (v5, +1 appel), à relire. `carrousel` v5 aussi | done |
 
 ## Lignes raccourcies ou fermées (27 déc., lot Maubeuge, texte entier)
 

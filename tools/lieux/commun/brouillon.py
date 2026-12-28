@@ -77,6 +77,7 @@ def construire(nom, fiche):
 
 
 PASSE_CORPS, GLISSE = 0.95, (0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.6, -1.6, 2.0, -2.0)      # T710 : ce qu'un corps (0,84 m) demande entre deux poteaux ; de combien un poteau glisse le long de son trottoir pour le laisser
+GLISSE_LOIN = GLISSE + tuple(k * s for k in (2.4, 2.8, 3.2, 3.6, 4.0, 4.4, 4.8, 5.2, 5.6, 6.0, 6.4) for s in (1, -1))      # B1050 : un réverbère ou une corbeille, posés tous les 26 et 48 m, peuvent aller plus loin
 
 
 class Brouillon:
@@ -171,10 +172,18 @@ class Brouillon:
         """T710 : entre un poteau de demi-côté `demi` posé là et chacun des poteaux déjà posés (arbres compris), ou à venir (`autres` : bornes en (x, y)), un corps passe."""
         coin = passe + demi * math.sqrt(2)
         for s in self.solides:
-            if max(s.get('hw', 9), s.get('hh', 9)) > 0.5: continue
+            if max(s.get('hw', 9), s.get('hh', 9)) > 0.5 or self.dehors(s): continue
             c, z, dx, dy = s.get('ca', 1.0), s.get('sa', 0.0), x - s['x'], y - s['y']
             if math.hypot(max(0, abs(dx * c + dy * z) - s['hw']), max(0, abs(dy * c - dx * z) - s['hh'])) < coin: return False
         return all(math.dist((x, y), q) >= coin + 0.2 * math.sqrt(2) for q in autres)
+
+    def dehors(self, s):
+        """B1050 : ce poteau est-il tout entier hors de l'aire tenue à la main (`style.aire`) ? Le bord de l'aire est un mur, personne ne passe entre lui et une chaîne posée au-delà.
+        Derrière une porte, l'aire continue chez le voisin : il compte."""
+        if 'aire' not in self.st: return False
+        x, y, m = s['x'], s['y'], max(s['hw'], s['hh'])
+        if any(PLN.dans_boite(b, x, y, -m) for b in self.aire) or (x - self.porte[0]) * self.porte[2] + (y - self.porte[1]) * self.porte[3] < 0: return False
+        return not self.passe(x, y)
 
     def ombre(self, x, y, hw, hh, h, c=0.8): self.ombres.append(('b', x, y, hw, hh, h, c))
 
@@ -261,7 +270,10 @@ class Brouillon:
         self.fronts_de(G)
         # T389 : fronts que le voisin dessine (milieu dans une boîte du jeu)
         j = self.rl.jeu if self.rl else lambda x, y: (x, y); au_voisin = lambda g: any(a < x < c and b < y < e for a, b, c, e, *t in self.st.get('fronts_au_voisin', []) for x, y in [VS.tourne(*j((g[0] + g[2]) / 2, (g[1] + g[3]) / 2), (a + c) / 2, (b + e) / 2, -t[0]) if t else j((g[0] + g[2]) / 2, (g[1] + g[3]) / 2)])
-        for q in {q for g in G for _, _, q in g[8]}:                              # ombre de chaque immeuble, par bandes de 4 m
+        # B1047, `style.ombre_voisin` [[x, y], …] du lieu : un immeuble du relevé que le voisin dessine, mais dont l'ombre tombe ici
+        de_loin = {k for d in self.st.get('ombre_voisin', []) for k, (c, _) in enumerate(p.immeubles) if dedans(c, *d)}
+        if len(de_loin) < len(self.st.get('ombre_voisin', [])): raise SystemExit('ombre_voisin : un point n’est dans aucun immeuble du relevé')
+        for q in {q for g in G for _, _, q in g[8]} | de_loin:                    # ombre de chaque immeuble, par bandes de 4 m
             c = p.immeubles[q][0]; h = FC.haut_maison(max(2, min(7, self.etages(q)))) if not any(q in [m[2] for m in g[8]] and g[6] != 'N' for g in G) else 16.0
             if q in self.tenus: h = 8.0                                       # T384 : ses maisons portent leur ombre, chacune à sa hauteur
             xs = [v[0] for v in c]
@@ -737,16 +749,24 @@ class Brouillon:
             q = next(((x + dx, y + dy) for dy in (0, 1.5, -1.5, 3, -3, 4.5, -4.5, 6, -6) for dx in (0, 0.5, -0.5) if ici(x + dx, y + dy) and all(self.ok(x + dx, y + dy + k, 1.0) for k in (-1.8, 0, 1.8))), None)
             if q: F, s, _ = self.boite(0.0)(*q); (GT.guimard if GT.est_guimard(self, x, y) else V.bouche_metro)(F, s, 0.0, 0.0); self.pris += [(q[0], q[1] + k, 1.1) for k in (-1.8, 0, 1.8)]
         plus = [self.rl.lieu(*q) if self.rl else tuple(q) for q in self.st.get('bornes_plus', [])]
-        def au_large(x, y, rot, ray, demi, bon=lambda x, y: True, long=GLISSE):
-            """T710 : le point où le poteau laisse passer un corps à côté de tous les autres, glissé le long du trottoir s'il le faut ; None : il n'y en a pas."""
+        arceaux = lambda b, cap: [(PLN.points(b)[0][0] + math.cos(cap) * k, PLN.points(b)[0][1] + math.sin(cap) * k) for k in (-1.5, -0.5, 0.5, 1.5)]
+        rang = [(q, w[1]) for b in self.d.get('velos', []) for w in [self.voie(*PLN.points(b)[0])] if w for q in arceaux(b, w[1]) if ici(*q) and self.ok(*q, 0.42)]
+        def hors_rang(x, y, demi):
+            """B1049 : un corps passe-t-il entre ce poteau et chaque arceau à venir (0,2 sur 0,8 m, en travers de `cap`) ?"""
+            return all(math.hypot(max(0.0, abs((x - q[0]) * math.cos(c) + (y - q[1]) * math.sin(c)) - 0.1), max(0.0, abs((y - q[1]) * math.cos(c) - (x - q[0]) * math.sin(c)) - 0.4)) >= PASSE_CORPS + demi for q, c in rang)
+        def au_large(x, y, rot, ray, demi, bon=lambda x, y: True, long=GLISSE, quoi=''):
+            """T710 : le point où le poteau laisse passer un corps à côté de tous les autres, glissé le long du trottoir s'il le faut ; None : il n'y en a pas (dit au compte rendu si la pièce est nommée par `quoi`, B1050)."""
             tient = lambda a, b: ici(a, b) and bon(a, b) and self.ok(a, b, ray)
-            return next(((a, b) for a, b in ((x + math.cos(rot) * k, y + math.sin(rot) * k) for k in long) if tient(a, b) and self.degage(a, b, demi, plus)), None) if tient(x, y) else None      # une place refusée pour une autre raison le reste
+            if not tient(x, y): return None      # une place refusée pour une autre raison le reste
+            q = next(((a, b) for a, b in ((x + math.cos(rot) * k, y + math.sin(rot) * k) for k in long) if tient(a, b) and self.degage(a, b, demi, plus) and hors_rang(a, b, demi)), None)
+            if q is None and quoi: print('  %s sans place : (%.1f ; %.1f)' % (quoi, *(self.rl.jeu(x, y) if self.rl else (x, y))))
+            return q
         libre = lambda x, y: not any(math.hypot(x - a, y - b) < r for a, b, r in self.st.get('sans_potelets', []))      # T668b : `sans_potelets` [[x, y, rayon]] du lieu : pas de potelet là (deux potelets et un feu à 0,8 m l'un de l'autre, on s'y coinçait)
         for a, b, _, raye in self.traits:
             if not raye: continue
             u = np.array(b) - np.array(a); l = np.hypot(*u); u = u / l; v = np.array([-u[1], u[0]])
             for bout, s in ((np.array(a), -1), (np.array(b), 1)):
-                q = bout + u * s * 1.0 + v * 2.9 * s; q = au_large(*q, math.atan2(v[1], v[0]), 0.3, 0.1)
+                q = bout + u * s * 1.0 + v * 2.9 * s; q = au_large(*q, math.atan2(v[1], v[0]), 0.3, 0.1, quoi='feu')
                 if q and all(math.dist(q, z[:2]) > z[2] for z in self.st.get('sans_feux', [])): poser(*q, math.atan2(v[1], v[0]), 0.3, 'feu', 1); self.ombre(*q, 0.08, 0.08, 3.4, 0.6)
                 for k in (-1.2, 1.2):
                     q = bout + u * s * 0.75 + v * k
@@ -759,7 +779,7 @@ class Brouillon:
             for x, y in [q for q in (PLN.points(b)[0] for b in self.d.get('bancs', [])) if x0 < q[0] < x1 and y0 < q[1] < y1 and ici(*q)][::pas]:
                 w = self.voie(x, y); self.banc_simple(x, y, math.atan2(w[0][1], w[0][0]) if w else 0.0)
         for x, y, rot, *_ in [] if 'mats' in self.st else self.le_long(26.0, 0.9):
-            q = au_large(x, y, rot, 0.25, 0.18, lambda a, b: p.ici(a, b, 1)) if ici(x, y) else (x, y) if self.ok(x, y, 0.25) and p.ici(x, y, 1) else None      # hors de l'aire, un décor : il reste où il est
+            q = au_large(x, y, rot, 0.25, 0.18, lambda a, b: p.ici(a, b, 1), GLISSE_LOIN, 'réverbère') if ici(x, y) else (x, y) if self.ok(x, y, 0.25) and p.ici(x, y, 1) else None      # hors de l'aire, un décor : il reste où il est
             if q: x, y = q; poser(x, y, rot, 0.3, 'reverbere', True, ici(x, y)); self.ombre(x, y, 0.08, 0.08, 5.2, 0.6)
         # terrasses de café avant le reste : contre un front, là où le trottoir garde 1,8 m de passage
         for g, a, b, cle in self.BO.liste if self.BO else []:                      # T553 : la terrasse d'un café du relevé, à la profondeur de ses rangs de tables
@@ -782,7 +802,7 @@ class Brouillon:
             if not all(ici(x + t[0] * a + nx * b, y + t[1] * a + ny * b) and not p.lire(p.chaussee, x + t[0] * a + nx * b, y + t[1] * a + ny * b) and self.ok(x + t[0] * a + nx * min(b, 2.6), y + t[1] * a + ny * min(b, 2.6), 0.05) for a in np.linspace(-lg / 2 - 0.6, lg / 2 + 0.6, 7) for b in (0.5, 2.6, 4.6)): continue
             F, s, m = self.boite(math.atan2(-ny, -nx))(x, y); Commerces(F, s, m).terrasse(0.0, 1, -lg / 2, lg / 2, TOILES_CAFE[n_t % 2]); n_t += 1; self.pris += [(x + t[0] * a + nx * 1.4, y + t[1] * a + ny * 1.4, 1.6) for a in np.arange(-lg / 2, lg / 2 + 0.1, 1.6)]
         for i, (x, y, rot, nx, ny) in enumerate(self.le_long(48.0, self.st.get('corbeilles_retrait', 1.6), 9.0)):      # T715 : sur un trottoir de 2 m, 1,6 m de la bordure est contre les façades, au milieu du passage
-            q = au_large(x, y, rot, 0.4, 0.26) if x * self.st.get('corbeilles_cote', 0) >= 0 else None
+            q = au_large(x, y, rot, 0.4, 0.26, long=GLISSE_LOIN, quoi='corbeille') if x * self.st.get('corbeilles_cote', 0) >= 0 else None
             if q: poser(*q, rot, 0.4, 'corbeille')      # T714 : `corbeilles_cote` (-1 ou 1) : d'un seul côté de l'axe, l'autre trottoir est trop étroit devant des voitures garées
         for i, (x, y, rot, nx, ny) in enumerate(self.le_long(70.0, 2.4, 22.0)):
             if i < 4 and ici(x, y) and self.ok(x, y, 2.1) and all(ici(x - nx * k, y - ny * k) for k in (2.6, 3.6)): poser(x, y, rot, 2.2, 'kiosque' if i % 2 else 'colonne'); self.ombre(x, y, 1.0, 1.0, 3.2, 0.7)
@@ -802,11 +822,10 @@ class Brouillon:
         for q in plus: poser(*q, 0.0, 0.22, 'borne')
         DR = 0
         for b in self.d.get('velos', []):                                          # arceaux à vélos : en épi, perpendiculaires à la voie la plus proche
-            x, y = PLN.points(b)[0]; w = self.voie(x, y)
-            if DR >= 12 * self.allege or not w: continue
-            cap = w[1]; T = lambda k: (x + math.cos(cap) * 1.0 * k, y + math.sin(cap) * 1.0 * k)
-            for k in (-1.5, -0.5, 0.5, 1.5):
-                q = T(k)
+            w = self.voie(*PLN.points(b)[0])
+            if DR >= self.st.get('arceaux', 12) * self.allege or not w: continue
+            cap = w[1]
+            for q in arceaux(b, cap):
                 if not ici(*q) or not self.ok(*q, 0.42): continue
                 F, s, m = self.boite(cap if abs(math.sin(2 * cap)) > 0.03 else round(cap / (math.pi / 2)) * math.pi / 2)(*q); D2 = deux_roues(F); D2.arceau(0.0, 0.0, True); DR += 1
                 s(0.0, 0.0, 0.1, 0.4, 'zone-borne', 0.9)

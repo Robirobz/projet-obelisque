@@ -126,3 +126,7 @@ Paquet v9 (fusion du 27 déc.) : rebâti avec les outils et `opera` v7 réunis ;
 ## T710, suites : rien n'accroche (28 déc., paquet v14)
 
 Mobilier seulement : poteaux à 0,95 m au moins les uns des autres. 43 322 puis 43 173 triangles. Essai : `t710-suites.test.mjs` ; détail : `maubeuge.md`, « Restes ».
+
+## Mobilier remis (B1050, 28 déc., paquet v15)
+
+Un réverbère revenu (18, comme avant T710), glissé de moins de 3 m ; un arceau et un vélo à prendre, qu’un poteau empêchait, vers (586 ; 1318). Causes et règle : `maubeuge.md`, « Restes ».
