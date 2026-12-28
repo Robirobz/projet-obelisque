@@ -8753,7 +8753,7 @@ Autres lieux (sonde jetable, sans rien rebâtir) : à pied vers chaque boîte `z
 - Course : 7 concurrents en voiture ordinaire, `stepCar` + `collideCars`. En simulation seule, les 8 voitures pilotées par la conduite automatique finissent les 3 tours en 60,4 à 69,4 s, meilleurs tours 19,5 à 21,9 s.
 - Client (`jeu/gp.ts`, `decor/gp.ts`) : les concurrents occupent les 7 premières voitures de la circulation ; circulation, voitures partagées et foule sur la piste mises de côté. Premier jet poussé (b29d082f) : le jeu ne démarrait pas (cycle d'import), corrigé par ec165be6 (`brancherGp`).
 - Regard en rendu logiciel (844×390) : entrée, grille, feux, écran de course, retour à Paris, aucune erreur de page. Draw calls au départ 104, 186 646 triangles (au retour à Paris : 50). L'écran des résultats n'a pas été vu (le joueur n'a pas fini).
-- Page : 4 353,53 Ko après.
+- Page : mesurée après fusion de `main` (voir le rapport).
 - Limites : pas de multijoueur ; la course attend le joueur tant qu'il n'a pas fini (bouton retour) ; pas de dégâts en course. Non lancé : vitest entier, `multi`, `regression`, `ab`, `perf`.
 ## T580 / B883 : `carree` v5 (28 déc., builder-visual)
 
