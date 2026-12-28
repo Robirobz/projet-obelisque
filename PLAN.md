@@ -51,7 +51,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | review | | T580. Done: a hidden neighbour yields when a closed barrier is within 40 m (`presse`); still 2 zones. Vitest: no wait at 1.5 to 14 m/s (was 1.5 to 4.6 s). iPhone, rendering tests, real car through the guichets: not verified |
 | B886 | Rivoli railings: bars dashed from 6 m (alpha) | doing | | T580 |
 | B909 | (T593) `carrousel`: rebuild its far view of `louvre` after T594, then `tuileries` | todo | | T580 |
-| B930 | Thin basin rim crossed at its corner (`louvre`) | todo | | T580 |
+| B930 | Thin basin rim crossed at its corner (`louvre`) | doing | | T580 |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
 | B883 | Closed gate of `quai`: wall and road paler than open; `carrousel`, `carree` still cut from `louvre` v4 | todo | | T580 |
 | B878 | Quays: flat left-bank wall, repeated façades, small barges | todo | | T580 |
