@@ -41,6 +41,11 @@ sont pas envoyés.
   arrivée, ni saut ni vitesse au-delà de ce que permet le véhicule, les skis ou la course, durée égale au temps annoncé (pénalités du
   biathlon à part). Marges à régler sur de vraies parties : un joueur honnête ne doit jamais être refusé.
 - Trace gardée avec la ligne (colonne `trace`) pour juger un temps douteux ; jamais publiée ; identique à une autre, refusée.
+- Origine stricte (idée du propriétaire, 28 déc.) : en ligne, seule la page `guillim.github.io` peut envoyer un temps. Le navigateur écrit
+  l'en-tête `Origin` lui-même : une copie du jeu publiée ailleurs est refusée. `origineAdmise` laisse aussi passer les pages locales, même
+  sur Render : le leaderboard a besoin de sa propre règle. Un script hors navigateur peut forger l'en-tête : la trace reste nécessaire.
+- La version du jeu part avec le temps (colonne `version`) : pas une preuve (un tricheur la recopie), mais de quoi annuler d'un coup les
+  temps d'une version boguée. Une empreinte de la page ne prouverait rien de plus.
 - Écartés : rejouer toute la partie sur le serveur (circulation, passants, version exacte du jeu : lourd et fragile) ; un ticket daté au
   départ (n'impose au tricheur que d'attendre, et pénalise le hors-ligne) ; cacher une clé dans la page (elle est publique).
 
