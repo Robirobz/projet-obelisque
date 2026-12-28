@@ -23,6 +23,7 @@ Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la 
 - 28 Dec: T716, `lieu.mjs --raccord`: room left for a link, before any drawing (`controle.md`).
 - 28 Dec: T718, orchestration after the Saint-Lazare to Clichy logs: model by task, size of a brief, waits under 3 min 30, compaction near 200k (`docs/lieux/modeles.md`).
 - 27 Dec: T616, T617 (to T624, T660 to T669), rue d'Amsterdam and place de Clichy, on foot and by car from the gare Saint-Lazare (PR #288). Closed online until the server is redeployed. Not run: rendering tests, frame time, iPhone. Left: `docs/lieux/amsterdam.md`, `docs/lieux/clichy.md`.
+- 28 Dec: T720b, `npm run raccord -- <parent> <child>`: builds both places and judges the join (`controle.md`); 15 to 31 s without building.
 - 28 Dec: T720, place builds 5 times faster (35 places: 3,773 s to 746 s), packs identical byte for byte: the triangle loop of `voisin._voir` in Rust (`voir.rs`, Python loop kept without `rustc`), four Python tools that only compute their window or mask, `brouillon.passe` keeps its gates. Nothing changes in the game.
 
 - 27 Dec: T711 to T715, surveys of rue de Maubeuge and its link, documents only (`docs/details-maubeuge-*.md`, `details-fayette.md`).
@@ -488,6 +489,8 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 - T26 « camion » view stays ≈ +8 % frame time after the fixes: accepted. The truck itself costs ~0; the extra is 4–5 far-detail people gathered in that one view (same crowd size; the island view got 6 % cheaper). The perf guard still thins the crowd if needed.
 
 ## Tâches terminées
+| T720b | `npm run raccord -- <parent> <child>`: builds, judges the join (`controle.md`) | done | builder | 15 to 31 s without building; blocks, or only advises |
+| T684 | `main` into the linking streets (`rues-liaison.md`) | done | builder | |
 | T721 | **Secret teleport from the map, and the two entrances on it** (owner, 28 Dec): long press, confirmation; « Concorde Playa » and « Concorde on Ice » badges. `jeu.md`, « Secret teleport » | done | builder-gameplay | PR #293. tsc, targeted vitest; looked at in software Chrome (667 × 375). Left: iPhone; two phones online; no rendering suite run. Pin of a not yet loaded zone is approximate |
 | T722 | **Shop names closer to the real ones** (owner, 28 Dec; Carrouf included): brands 1–2 letters away or a pun, one table in `docs/lieux/commerces.md`; small independents under their real name | done | builder-visual | PR #296, reviewed; then 22 more names corrected, 12 packs rebuilt, signs only. Left: names not checked at the INPI; Carrouf Express is in the table but its stretch of rue d'Amsterdam (`BAS_POSES`, `clichy.py`) has no shops drawn yet |
 | T657 (Vendôme) | **Place Vendôme**, child of `rivoli` (owner, 27 Dec); steps T657 to T660, T690 to T693 | done | orchestrator | `docs/lieux/vendome.md` |
@@ -1595,3 +1598,6 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 - B1025 (redans qui arrêtent le joueur) et B1026 (corbeille et borne trop proches), rue de Maubeuge et `opera` : faits, `docs/lieux/maubeuge.md`, « Restes » ; les autres lieux prennent la règle des poteaux à leur prochaine reconstruction.
 - B953 (`maubeuge2`, marquage après le coude, chaussée) : fait en T654, étape 2 (6,0 m entre bordures, onze baies de stationnement) ; la ligne était restée ouverte.
 
+## Backlog fermé le 28 déc. (T731)
+
+- B1033 : reflet ouest de la gare, 14 m hors du flanc vers la rue de Rome. Invisible : derrière la façade qui ferme la rue, là où personne ne marche (`docs/lieux/havre.md`, T731).

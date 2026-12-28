@@ -7,7 +7,7 @@
   },
   "rang": 15,
   "paquet": {
-    "version": 12,
+    "version": 13,
     "constructeur": "partage",
     "releve_de": "haussmann",
     "releve": {
@@ -262,6 +262,12 @@
         [
           389.76,
           1107.96
+        ]
+      ],
+      "bornes": [
+        [
+          284.65,
+          1079.45
         ]
       ],
       "sans_fermeture": [

@@ -46,7 +46,7 @@ def vues(porte, x, sens):
 def entiere(entier):
     """La fiche de la rue entière : celle du parent, plus ce que l'enfant dit de son bout (T569 : `volumes`, `commerces_est`), pour que chacun garde ses listes."""
     f = copy.deepcopy(F.fiches()[entier]); st = f['paquet']['style']; e = F.fiches()[st['partage']['enfant']]['paquet']['style']
-    for k in ('volumes', 'commerces_est', 'voisin', 'fronts_au_voisin', 'aire', 'sans_fermeture', 'bornes_plus'):      # T625, T651 : et le bras d'aire, la vue et la porte de son propre enfant ; T710 : ses bornes au pied des pans coupés
+    for k in ('volumes', 'commerces_est', 'voisin', 'fronts_au_voisin', 'aire', 'sans_fermeture', 'bornes', 'bornes_plus'):      # T625, T651 : et le bras d'aire, la vue et la porte de son propre enfant ; T710 : ses bornes au pied des pans coupés
         if k in e: st[k] = [*st.get(k, []), *e[k]]
     return f
 
@@ -58,7 +58,10 @@ def percer(m, x0, y0, x1, y1):
 
 
 def construire(nom, fiche):
-    entier = fiche['paquet'].get('releve_de', nom); f = entiere(entier); B = Entier(entier, f, json.load(open(os.path.join(DONNEES, entier + '.json'), encoding='utf-8')))
+    entier = fiche['paquet'].get('releve_de', nom); f = entiere(entier)
+    # T729 : la borne de l'enfant ne va que dans son paquet ; le parent est rendu sans elle
+    if nom == entier: f['paquet']['style']['bornes'] = F.fiches()[entier]['paquet']['style'].get('bornes', [])
+    B = Entier(entier, f, json.load(open(os.path.join(DONNEES, entier + '.json'), encoding='utf-8')))
     sim, vie, mailles, textures, mats, comptes, copies = B.rendre()
     p = f['paquet']['style']['partage']; ici = 0 if nom == entier else 1; Y = p['y']; rl = B.rl
     retour = RepereLieu(*rl.lieu(0, 0), 90.0 - math.degrees(rl.a)); poses = np.array(next(c for c in copies if c['nom'] == 'platanes')['poses'], float).reshape(-1, 5)
