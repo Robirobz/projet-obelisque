@@ -458,4 +458,4 @@ class Quais:
 
     def catalogue(self, aire):
         import fiches
-        f = os.path.join(fiches.LIEUX, self.nom, 'fiche.json'); d = json.load(open(f, encoding='utf-8')); d['catalogue'].update(aire=aire, voile=[{**VOILE[0], 'noms': [n for n in VOILE[0]['noms'] if not n.startswith('t111') and not n.startswith('t38')]}, VOILE[1]]); open(f, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
+        f = os.path.join(fiches.LIEUX, self.nom, 'fiche.json'); d = json.load(open(f, encoding='utf-8')); d['catalogue'].update(aire=aire, voile=[{**VOILE[0], 'noms': [n for n in VOILE[0]['noms'] if not n.startswith('t111') and not n.startswith('t38')]}, VOILE[1]]); fiches.ecrire(f, json.dumps(d, ensure_ascii=False, indent=2) + '\n')

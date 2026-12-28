@@ -31,7 +31,7 @@ Limites : le dessin est échantillonné par cases de 25 cm, les faces transparen
 
 Depuis `client/` : `npm run raccord -- <parent> <enfant> [--sans-bati] [--images] [--ref=<git>]`. Ne pas réécrire de script de raccord : un contrôle qui manque s'ajoute à `client/test/lieu/passage.mjs`, avec son défaut injecté dans `t720b-raccord.test.mjs`. Tout est lu du catalogue et des paquets ; l'ordre des noms est libre, toutes les portes de la paire (`parent` et `liens`) sont jugées. Code 0 : bon ; 1 : un contrôle a échoué ; 2 : l'outil n'a pas pu juger.
 
-1. **Bâtit** l'enfant puis le parent, trois tours au plus, et nomme les maillages qui oscillent encore. Il faut les relevés (`lieu.py <nom> --releve`). `versions` : un paquet qui diffère de `origin/main` (ou `--ref`) sous le même nom doit monter de version.
+1. **Bâtit** l'enfant et le parent jusqu'à ce que rien ne bouge (`lieu.py --tours`), et nomme les maillages qui oscillent encore. Il faut les relevés (`lieu.py <nom> --releve`). `versions` : un paquet qui diffère de `origin/main` (ou `--ref`) sous le même nom doit monter de version.
 2. **Juge**, une ligne par contrôle, avec l'endroit et quoi corriger :
 
 | Contrôle | Refuse |
@@ -45,6 +45,18 @@ Depuis `client/` : `npm run raccord -- <parent> <enfant> [--sans-bati] [--images
 
 3. **`--images`** : `qa/raccord/<parent>-<enfant>.jpg`, huit vues (porte fermée et ouverte, face, biais, retour), une seule sonde ; la planche d'avant devient `-avant.jpg` et les deux sont mises l'une sous l'autre. Les deux lieux sont seuls au catalogue (sauf porte d'un lien) : leurs autres voisins n'y sont pas.
 
-Mesuré sur 4 cœurs, trois processus à la fois : 15 à 22 s sans bâtir (31 s pour trois portes), 49 s en bâtissant `maubeuge3` et `maubeuge4`, 132 s `opera` et `fayette` (deux tours), environ 70 s de plus avec `--images`.
+Mesuré sur 4 cœurs, trois processus à la fois : 15 à 22 s sans bâtir (31 s pour trois portes), 48 s en bâtissant `maubeuge3` et `maubeuge4`, 95 s `opera` et `fayette`, environ 70 s de plus avec `--images`.
 
 Limites : l'outil ne voit ni trou de ciel ni pan en l'air, regarder la planche ; un seul chemin par porte et par mode, au plus large ; un `déjà ouvert au départ` ne juge pas l'ouverture ; pas de trafic au banc ; un lieu `horsJeu` est refusé (retirer le champ, puis `lieu.py --catalogue`). Aucune exception admise : un défaut accepté se dit au rapport.
+
+## Avant de dessiner un raccord (T716)
+`node test/lieu.mjs --raccord <parent> [--porte x,y,nx,ny] [<enfant>]`, **avant tout dessin** (5 s, sans navigateur). Il dit ce qui reste au pire point sous chaque plafond (triangles, appels, octets, téléchargés, textures), l'écart d'atlas de façades (python3, numpy, Pillow), les deux voisins à moins de 210 m de la porte, la marge à `BORNE_M` et `ZONES_PROTO`. Dernière ligne et sortie : `POSSIBLE` (0), `À ALLÉGER D'ABORD` (1, combien), `IMPOSSIBLE` (3, pourquoi) ; 2 : erreur. `--paquet <…-vN.txt>` juge une ancienne version du parent sortie de Git (sans ses annexes).
+
+Réserve demandée, médianes des raccords publiés le 28 déc. (`RESERVE`, `test/lieu/raccord-avant.mjs`) :
+
+| | Triangles | Appels | Fichier | Téléchargé | Textures |
+|---|---|---|---|---|---|
+| Parent (20 raccords : 179 à 8 161 triangles, 2 à 13 appels) | 4 000 | 6 | 62 000 | 47 000 | 0,5 Mio |
+| Enfant (sa vue du parent) | 2 400 | 5 | 55 000 | 42 000 | - |
+
+Limites : une médiane, pas un minimum (un raccord serré tient dessous : `havre` vers la rue d'Amsterdam, 2 576 triangles). La part de sol d'où un voisin reste en vue ne change pas le verdict ; rien ne remplace la marche à la porte.

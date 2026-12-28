@@ -9,7 +9,7 @@ import { createServer } from 'vite';
 
 const ICI = fileURLToPath(import.meta.url), racine = path.resolve(import.meta.dirname, '..'), depot = path.resolve(racine, '..'), PAQUETS = path.join(racine, 'public/zones');
 const args = process.argv.slice(2), option = n => args.includes(n), valeur = (n, d) => args.find(a => a.startsWith(n + '='))?.slice(n.length + 1) ?? d;
-const VITESSES = [8, 14], ENSEMBLE = 3, TOURS = 3;
+const VITESSES = [8, 14], ENSEMBLE = 3;
 
 /** Charge un module d'essai comme vitest le charge ; `banc` : sans monter les copies (elles veulent une carte graphique), chaque paquet décompressé une fois. */
 async function ouvrir(banc = false) {
@@ -78,23 +78,20 @@ const fiche = n => JSON.parse(fs.readFileSync(path.join(depot, 'tools/lieux', n,
 /** Les paquets vivants d'un lieu : le sien et ses annexes, à la version de la fiche : { fichier: contenu }. */
 const paquets = n => { const f = fiche(n), noms = new Set([`${n}-v${f.version}.txt`, ...(f.annexes ?? []).map(a => `${n}-${a.voisin}${a.porte ? `-${a.porte}` : ''}-v${a.version}.txt`)]); return Object.fromEntries(fs.readdirSync(PAQUETS).filter(q => tirets(n).test(q) && noms.has(q)).map(q => [q, fs.readFileSync(path.join(PAQUETS, q), 'latin1')])); };
 
-// 1. rebâtir, l'enfant d'abord, jusqu'à ce qu'un tour ne change plus rien
+// 1. rebâtir, l'enfant d'abord, jusqu'à ce que plus rien ne bouge (`lieu.py --tours`, T717)
 if (!option('--sans-bati')) {
-  const etat = () => ({ ...paquets(A), ...paquets(B) }), depart = etat(); let avant = depart;
-  for (let tour = 1; tour <= TOURS; tour++) {
-    for (const n of [B, A]) { const t = Date.now(), q = spawnSync('python3', [path.join(depot, 'tools/lieux/lieu.py'), n], { cwd: depot, encoding: 'utf8', maxBuffer: 1 << 28 });
-      if (q.status) await arreter(`FAIL bâti ${n}, tour ${tour} :\n${(q.stdout + q.stderr).trim().split('\n').slice(-6).join('\n').slice(-1200)}\nPas de relevé dans ce dossier de travail ? python3 tools/lieux/lieu.py ${n} --releve ; déjà bâti : --sans-bati`, 1);
-      console.log(`tour ${tour} : ${n} bâti en ${Math.round((Date.now() - t) / 1000)} s`); }
-    const apres = etat(), change = Object.keys(apres).filter(f => apres[f] !== avant[f]), neufs = Object.keys(apres).filter(f => apres[f] !== depart[f]);
-    // le parent, bâti en dernier, est celui que l'enfant vient de lire : l'enfant ne changera plus
-    if (!change.some(f => paquets(A)[f])) { bilan.push(['bâti', { ok: true, mesure: `stable au tour ${tour} ; ${neufs.length ? `changés : ${neufs.join(', ')}` : 'aucun paquet changé'}`, points: [] }]); break; }
-    if (tour === TOURS) {
-      const P = await vite.ssrLoadModule('/src/zones/paquet.ts'), lire = async (t, f) => P.lirePaquet(await P.decompresser(P.deBase64(t)), { nom: f.replace(/-v\d+\.txt$/, ''), version: +f.match(/-v(\d+)\.txt$/)[1] }), points = [];
-      for (const f of change) points.push(`${f} : ${avant[f] ? M.ecartsPaquet(await lire(avant[f], f), await lire(apres[f], f)).slice(0, 12).join(', ') : 'nouveau'}`);
-      bilan.push(['bâti', { ok: false, mesure: `change encore au tour ${TOURS}`, points, aide: 'chaque côté copie ces maillages dans l\'autre : figer la zone copiée (`voisin`, `repli`) d\'un des deux' }]);
-    }
-    avant = apres;
+  const etat = () => ({ ...paquets(A), ...paquets(B) }), changes = (a, b) => Object.keys(b).filter(f => a[f] !== b[f]), t = Date.now(), depart = etat();
+  const batir = (...o) => { const q = spawnSync('python3', [path.join(depot, 'tools/lieux/lieu.py'), B, A, ...o], { cwd: depot, encoding: 'utf8', maxBuffer: 1 << 28 }); return { code: q.status, texte: (q.stdout + q.stderr).trim() }; };
+  const q = batir('--tours'), finis = etat(), neufs = changes(depart, finis), instable = q.texte.includes('à refaire');
+  // au-dessus du plafond d'octets : `budgets` le dira
+  if (q.code && !instable && !q.texte.includes('AU-DESSUS DU PLAFOND')) await arreter(`FAIL bâti :\n${q.texte.split('\n').slice(-6).join('\n').slice(-1200)}\nPas de relevé dans ce dossier de travail ? python3 tools/lieux/lieu.py ${B} ${A} --releve ; déjà bâti : --sans-bati`, 1);
+  const points = [], mesure = `${neufs.length ? `changés : ${neufs.join(', ')}` : 'aucun paquet changé'}, en ${Math.round((Date.now() - t) / 1000)} s`;
+  if (instable) {
+    // un bâti de plus : ce qui bouge encore est ce qui oscille
+    batir(); const apres = etat(), P = await vite.ssrLoadModule('/src/zones/paquet.ts'), lire = async (x, f) => P.lirePaquet(await P.decompresser(P.deBase64(x)), { nom: f.replace(/-v\d+\.txt$/, ''), version: +f.match(/-v(\d+)\.txt$/)[1] });
+    for (const f of changes(finis, apres)) points.push(`${f} : ${finis[f] ? M.ecartsPaquet(await lire(finis[f], f), await lire(apres[f], f)).slice(0, 12).join(', ') : 'nouveau'}`);
   }
+  bilan.push(['bâti', { ok: !instable, mesure: instable ? `ne se stabilise pas ; ${mesure}` : `stable ; ${mesure}`, points, aide: 'chaque côté copie ces maillages dans l\'autre : figer la zone copiée (`voisin`, `repli`) d\'un des deux' }]);
 }
 // 2. un paquet publié sous un nom ne change plus : comparé à la branche de référence
 { const ref = valeur('--ref', 'origin/main'), connue = git('rev-parse', '-q', '--verify', ref).status === 0, points = [];
