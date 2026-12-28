@@ -17,7 +17,7 @@ export const halte = (nom, s, d = 0) => [[...depuis(nom, 20, 0), nom], [...depui
 export const cat = nom => { if (typeof nom === 'object') return nom; const z = ZONES.find(q => q.nom === nom); if (!z) throw new Error(`lieu absent du catalogue : ${nom}`); return z; };
 /** Un point à `s` m après la porte du lieu `nom` et `d` m à droite de sa normale, en mètres du jeu. */
 export const depuis = (nom, s, d) => { const c = cat(nom); return [c.x + c.nx * s + c.ny * d, c.y + c.ny * s - c.nx * d]; };
-/** À combien de mètres, au moins, une façade lointaine reste de la voiture : 35 partout, 33 à l'aller de `maubeuge4` (T710, B1033) : ses fronts commencent 14 m
+/** À combien de mètres, au moins, une façade lointaine reste de la voiture : 35 partout, 33 à l'aller de `maubeuge4` (T710, B1047) : ses fronts commencent 14 m
  *  avant la porte, et un chantier de 75 images, étapes comptées juste, y laisse la vue lointaine jusqu'à 33,9 m (33 avec les paquets d'avant T710). */
 export const borneLoin = (nom, sens) => (nom === 'maubeuge4' && sens === 'aller' ? 33 : 35);
 /** T655 : la distance de (x, y) à la plus proche façade DESSINÉE d'une vue lointaine de la porte du lieu `nom` (`loin-<nom>-*` du parent,

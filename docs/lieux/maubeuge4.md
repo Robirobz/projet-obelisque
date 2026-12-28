@@ -79,4 +79,4 @@ Essai : `client/test/t711-poches.test.mjs`.
 
 ## T710, suites : rien n'accroche (28 déc., paquet v7)
 
-Poteaux à 0,95 m ; rangées garées remises sur la chaussée (jusqu'à 0,42 m de débord), aucune au milieu de la rue (déjà réglé par T711), 35 voitures avant et après ; un vélo attaché au lieu de trois (tirage au hasard décalé). 49 502 puis 48 344 triangles. Au banc, la vue lointaine de ce lieu reste dessinée jusqu'à 33,9 m de la voiture à l'aller (B1033). Essai : `t710-suites.test.mjs` ; détail : `maubeuge.md`, « Restes ».
+Poteaux à 0,95 m ; rangées garées remises sur la chaussée (jusqu'à 0,42 m de débord), aucune au milieu de la rue (déjà réglé par T711), 35 voitures avant et après ; un vélo attaché au lieu de trois (tirage au hasard décalé). 49 502 puis 48 344 triangles. Au banc, la vue lointaine de ce lieu reste dessinée jusqu'à 33,9 m de la voiture à l'aller (B1047). Essai : `t710-suites.test.mjs` ; détail : `maubeuge.md`, « Restes ».

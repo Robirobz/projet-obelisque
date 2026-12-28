@@ -8666,7 +8666,7 @@ Cause mesurée (vrai moteur, vrai catalogue, sans rendu) : de la cour vers le su
 - **B1018** : aucune voiture au milieu de la rue dans `maubeuge4`, aucune entièrement sur le trottoir dans `maubeuge3` ; des flancs au-delà de la bordure de 0,08 à 0,90 m, plus rien au-delà de 5 cm. Quatre voitures ôtées.
 - **Essai** : `t710-suites.test.mjs` (27 cas, témoins compris) ; sur les paquets d'avant, 22 échouent.
 - **Dérive qui n'est pas de cette tâche** : une reconstruction sans changement donne déjà des vues lointaines plus légères (`maubeuge1` 43 964 triangles au lieu de 45 272, `maubeuge4` 48 365 au lieu de 49 502) : celles d'avant sortaient de paquets voisins plus anciens.
-- **Banc des portes** : `t550-conduite.mjs` répartit 75 images de chantier sur un compte d'étapes écrit à la main, périmé pour ces lieux (`maubeuge4` 1 416 au lieu de 1 038, puis 1 305 avec le nouveau paquet). Recompté. Avec le vrai compte, les paquets d'avant laissent la façade lointaine de `maubeuge4` à 33 m et les nouveaux à 33,9 m, sous les 35 m de `t652` et `t655` : la borne de cette seule arrivée passe à 33 (`borneLoin`), le défaut est noté B1033.
+- **Banc des portes** : `t550-conduite.mjs` répartit 75 images de chantier sur un compte d'étapes écrit à la main, périmé pour ces lieux (`maubeuge4` 1 416 au lieu de 1 038, puis 1 305 avec le nouveau paquet). Recompté. Avec le vrai compte, les paquets d'avant laissent la façade lointaine de `maubeuge4` à 33 m et les nouveaux à 33,9 m, sous les 35 m de `t652` et `t655` : la borne de cette seule arrivée passe à 33 (`borneLoin`), le défaut est noté B1047.
 
 ## B930 : margelles des bassins du Louvre (28 déc.)
 
