@@ -1540,8 +1540,8 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T711 | Survey, south half: `docs/details-maubeuge-sud.md` | done | builder | T713 |
-| T712 | Survey, north half: `docs/details-maubeuge-nord.md` | done | builder | T706 | **Leaderboard in Postgres, solo too**, traces, reserved pseudos (`reseau.md`) | done | builder | Not tried on Neon or phones; owner: `livraison.md` |
-| T714 |
+| T712 | Survey, north half: `docs/details-maubeuge-nord.md` | done | builder | T714 |
+| T706 | **Leaderboard in Postgres, solo too**, traces, reserved pseudos (`reseau.md`) | done | builder | Not tried on Neon or phones; owner: `livraison.md` |
 | T714 | Survey `maubeuge3`/`4` from photos and IGN (nord doc); 2540–2950 photos old or none | done | builder | T710 |
 | T713 | Photos, IGN heights: `maubeuge1`, `maubeuge2` | done | builder | T710 |
 | T715 | Survey `fayette`, `peletier`: `docs/details-fayette.md`, shops in `commerces.md`. No photo of Le Peletier; no fiche, pack | done | builder | T710 |
