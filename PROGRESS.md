@@ -8649,3 +8649,24 @@ Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/perso
 ## B882 : sans attendre à la barrière de `galerie` (28 déc.)
 
 Cause mesurée (vrai moteur, vrai catalogue, sans rendu) : de la cour vers le sud, `carrousel` sort de vue vers y -100 (31 m de la barrière) mais ne cédait pas tant que sa règle d'approche jouait (140 m de sa porte), soit jusqu'à y -122 : `galerie` commençait à charger à 9 m. S'y ajoutaient la descente de la barrière (1,2 s) et le paquet demandé d'avance, jeté au bout de 5 s. Sans troisième lieu : `presse` (`relayee`, `cycle.ts`) et `la` (`devancer`). Attentes avant / après (s) : 1,5 m/s, paquet 5 s : 1,53 / ≤ 0,15 ; 3,2 m/s, 2 s : 1,62 ; 5 s : 4,62 ; 10 m/s, 2 s : 3,48 ; 14 m/s, 0,3 s : 2,08 ; après : toutes ≤ 0,15. `t882-attente.test.mjs` : 7 essais, 7 rouges sans le correctif. 32 fichiers d'essais des zones, 307 essais verts (avant la fusion d'origin). Sonde logicielle (7,7 images/s) : `galerie` réseau 0,5 s, décodage 1,5 s, chantier 1,55 s. Non mesuré : iPhone, essais de rendu, une vraie voiture dans les guichets.
+
+## T580 / B883 et B1039 : quai fermé et grille de Flore (28 déc.)
+
+**B883, cause.** Porte fermée, ce qu'on voit du quai depuis la place n'est ni la brume, ni le paquet, ni une découpe périmée : c'est `quai-loin`, maillage de la page (`sorties-est.ts`) dont les teintes et les formes étaient celles de la rue de Rivoli (mur lisse à pilastres, balustrade, trottoirs sur une autre ligne, parapet presque noir). Le lieu ouvert a un mur en blocs surmonté d'une lisse, des dalles claires et une chaussée brune.
+
+**Remède.** Mêmes lignes de trottoir que `quai-sol` (écart sous 0,15 m, essai), mur en cinq assises de blocs tonés jusqu'à x 230, piles et lisse à 5,5 m, haie derrière, promenade qui part du blanc de la place et rejoint le ton du quai en 30 m, parapet en pierre avec une lumière d'appoint côté rue. La géométrie de la rue de Rivoli est identique octet pour octet (694 triangles, comparée à l'ancienne).
+
+**Mesures** (médianes à l'écran, fermé puis ouvert, 844 × 390, rendu logiciel) :
+
+| Zone | Avant, fermé (moyenne) | Fermé | Ouvert |
+|---|---|---|---|
+| Mur, de face | 155/148/137 | @MUR | 132/122/109 |
+| Promenade, de biais | 97/95/94 | @PROM | 188/184/178 |
+| Parapet, de face | presque noir | @PARA | 120/115/109 |
+| Chaussée, de face | | @ROUTE | 91/85/79 |
+
+Limites : de biais, les 12 premiers mètres du mur restent plus clairs que l'ouvert (@BIAIS contre 116/108/95) ; ni joints ni taches dans les blocs. De la porte intérieure (`galerie` vers `quai` fermé), aucun saut visible : le grand écart relevé d'abord venait d'une capture prise trop tôt.
+
+**B1039.** La grille en tirets n'est pas dans `quai` (aucun fer découpé) mais dans `galerie`, le long des fossés de Flore (x 852 à 915). Même remède que B886. `galerie` v5 : 36 appels sur 40 au plus (35 avant), octets 69 % du budget (68), triangles 77 % et textures 77 % inchangés. `quai` rebâti avec le nouveau `quais.py` est identique octet pour octet : pas de nouvelle version. Rebâtir `galerie` a aussi recoupé le sol du Louvre vu par les guichets sur le paquet `louvre` courant (écart médian nul) ; à refaire après B930.
+
+**Coût** : porte fermée, @COUT. Temps d'image non mesuré.

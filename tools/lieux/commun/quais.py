@@ -83,7 +83,7 @@ HABITS = (('ete', 0, (0.05, 0.07, 0.14), (0.62, 0.6, 0.55), (0.06, 0.04, 0.03)),
 
 class Quais:
     def __init__(self, nom, fiche, d):
-        self.nom, self.fiche, self.st, self.d = nom, fiche, fiche['paquet']['style'], d; self.rl = RepereLieu(*self.st['repere']); self.quai = nom == 'quai'; AQ.preparer(nom); FE.BANDES, FE.H_AT = RI.BANDES, RI.H_AT
+        self.nom, self.fiche, self.st, self.d = nom, fiche, fiche['paquet']['style'], d; self.rl = RepereLieu(*self.st['repere']); self.quai = nom == 'quai'; AQ.preparer(nom); FE.BANDES, FE.H_AT = (RI.BANDES, RI.H_AT) if self.quai else (RI.VERDURE, RI.H_VERDURE); self.fer = RI.Fer()
         self.O = SL.Occulteurs(); self.P, self.L = FQ.Palais(self.O), FQ.Palais(self.O); f = lambda: ReliefRenvoi(self.O, (1, 1, 1), (2.0, 1.75, 1.45), 0.4); self.F, self.Q, self.LF = f(), f(), f(); self.neuf = f; self.G = FE.Feuillage(); self.LG = FE.Feuillage() if self.quai else self.G
         self.solides, self.ombres, self.aretes, self.traits, self.dalles, self.nappes, self.arbres, self.arbres_loin, self.lampes, self.troncs = ([] for _ in range(10)); self.cadre = CADRES[nom]; self.X0, self.X1 = (105.0, 590.0) if self.quai else (587.4, FIN_EST)
 
@@ -393,9 +393,9 @@ class Quais:
         self.solide(839.55, -162.6, 5.85, 0.95, 'zone-facade', 17.0)                # avant-corps de Flore
         B_ = [v for u, r_ in PASSAGES for v in (u - r_, u + r_)]
         for u, v in zip(B_[1::2], B_[2::2]): a, b_ = LOUVRE.jeu(u, BOUT + 1.95), LOUVRE.jeu(v, BOUT + 1.95); m_ = ((a[0] + b_[0]) / 2, (a[1] + b_[1]) / 2); self.solide(*m_, math.dist(a, b_) / 2, 3.0, 'zone-facade', 9.0, math.atan2(b_[1] - a[1], b_[0] - a[0]))
-        # fossé de l'aile de Flore : muret et grille basse
-        C = [(852.5, -162.3), (859.8, -163.2), (914.3, -157.4), (914.7, -146.8)]
-        for a, b in zip(C, C[1:]): R = Repere(F, *J(*a), math.atan2(J(*b)[1] - J(*a)[1], J(*b)[0] - J(*a)[0])); l = math.dist(a, b); R.bloc(0, -0.2, l, 0.2, 0, 0.5, PIERRE, 'sn'); R.bloc(0, -0.24, l, 0.24, 0.5, 0.6, PALE, 'hsn'); G.bande(J(*a), J(*b), 0.6, 1.7, 'grille', [0.95, 0.97, 0.95], dos=[0.78] * 3); self.cloison(a, b, 0.22, 'zone-grille', 1.7)
+        # fossé de l'aile de Flore : muret et grille basse, sur la matière mélangée de la grille du jardin (B886, B1039) : coupée, elle partait en tirets
+        C = [(852.5, -162.3), (859.8, -163.2), (914.3, -157.4), (914.7, -146.8)]; u0 = 0.0
+        for a, b in zip(C, C[1:]): R = Repere(F, *J(*a), math.atan2(J(*b)[1] - J(*a)[1], J(*b)[0] - J(*a)[0])); l = math.dist(a, b); R.bloc(0, -0.2, l, 0.2, 0, 0.5, PIERRE, 'sn'); R.bloc(0, -0.24, l, 0.24, 0.5, 0.6, PALE, 'hsn'); p, q = J(*a), J(*b); self.fer.cloture(p, q, 0.6, 1.7, ((q[1] - p[1]) / l, (p[0] - q[0]) / l), u0, True); u0 += l; self.cloison(a, b, 0.22, 'zone-grille', 1.7)
         # bouquinistes sur le parapet, devant la Grande Galerie
         for a, b in zip(PAR_G, PAR_G[1:]):
             g = RU.Pan(J(*b), J(*a)); g.n = (-g.n[0], -g.n[1]) if g.n[0] > 0 else g.n; n = int((g.L - 3) // 9.8)
@@ -437,8 +437,8 @@ class Quais:
         for base, mat, m in (('mur', 'z-rue', P.soleil), ('mur-dos', 'z-rue-dos', P.dos), ('mur-ombre', 'z-rue-ombre', P.ombre)):
             for q, e in (('', m),): mailles.append(dict(nom='%s-%s%s' % (nom, base, q), mat=mat, m=e))
         mailles += [dict(nom=l, mat='z-rue', m=L.soleil), dict(nom=l + '-dos', mat='z-rue-dos', m=RI.souder(L.dos, L.ombre)), dict(nom=l + '-sol', mat='vcFlat', m=self.LF)] + ([dict(nom=l + '-fer', mat='z-ajoure', m=self.LG)] if self.quai else [])
-        mailles += [dict(nom=nom + '-verdure', mat='z-ajoure', m=self.G), dict(nom=nom + '-pierre', mat='vcFlat', m=F), dict(nom=nom + '-parapet', mat='t111-quai', m=self.Q), dict(nom=nom + '-seine', mat='t38-seine', m=self.eau())]
-        textures += AR.textures() + [dict(nom='atlas', l=1024, h=RI.H_AT, c=0, data=RI.atlas(), rep=1, aniso=4, srgb=1, type='image/webp')]; mats += RU.mats() + [dict(nom='z-ajoure', base='ajoure', tex={'map': 'atlas'})]; mailles += [modele('candelabre', 'vcFlat-efface', candelabre), modele('candelabre-loin', 'vcFlat-efface', lambda m: candelabre(m, True))]
+        mailles += ([] if self.quai else [dict(nom='galerie-grille', mat='z-fer', m=self.fer)]) + [dict(nom=nom + '-verdure', mat='z-ajoure', m=self.G), dict(nom=nom + '-pierre', mat='vcFlat', m=F), dict(nom=nom + '-parapet', mat='t111-quai', m=self.Q), dict(nom=nom + '-seine', mat='t38-seine', m=self.eau())]
+        textures += AR.textures() + [dict(nom='atlas', l=1024, h=FE.H_AT, c=0, data=RI.atlas(FE.BANDES, FE.H_AT), rep=1, aniso=4, srgb=1, type='image/webp')] + ([] if self.quai else [dict(nom='fer', l=1024, h=RI.H_FER, c=4, data=RI.feuille_fer(), rep=1, aniso=4, srgb=1)]); mats += RU.mats() + [dict(nom='z-ajoure', base='ajoure', tex={'map': 'atlas'})] + ([] if self.quai else [dict(nom='z-fer', base='grille-fer', tex={'map': 'fer'})]); mailles += [modele('candelabre', 'vcFlat-efface', candelabre), modele('candelabre-loin', 'vcFlat-efface', lambda m: candelabre(m, True))]
         copies = [dict(nom='i-candelabre', modele='candelabre', mat='vcFlat-efface', niveaux=[['candelabre-loin', 22]], poses=[v for x, y in self.lampes for v in (x, SLAB_H, -y, 0.0, 1.0)]), dict(nom='arbres-pres', modele='arbre', poses=self.arbres), dict(nom='arbres-fond', modele='arbre-loin', poses=self.arbres_loin), dict(nom=l + '-arbres', modele='arbre-loin', poses=self.arbres_voisin)]
         for n, fab, (x, y), d in self.oeuvres: mailles += [modele(n, 'vcFlat', fab(0)), modele(n + '-loin', 'vcFlat', fab(1))]; copies.append(dict(nom='i-' + n, modele=n, mat='vcFlat', niveaux=[[n + '-loin', d]], poses=[x, 0.0, -y, 0.0, 1.0]))
         mailles += portes
