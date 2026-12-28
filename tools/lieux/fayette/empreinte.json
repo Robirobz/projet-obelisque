@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 9,
+  "version": 10,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -141,6 +141,51 @@
    "terrasses": 0,
    "fronts_par_immeuble": true,
    "boutiques": {
+    "pauline": {
+     "metier": "cafe",
+     "rang": "E",
+     "c": [
+      44,
+      74,
+      70
+     ],
+     "nom": "Jules et Pauline",
+     "lettres": [
+      244,
+      232,
+      204
+     ],
+     "genre": "main",
+     "store": [
+      48,
+      84,
+      80
+     ],
+     "rang0": 0
+    },
+    "armand": {
+     "metier": "pain",
+     "rang": "E",
+     "c": [
+      92,
+      58,
+      38
+     ],
+     "nom": "Fournil Armand",
+     "fond": [
+      92,
+      58,
+      38
+     ],
+     "lettres": [
+      244,
+      214,
+      150
+     ],
+     "genre": "plume",
+     "rang0": 0,
+     "porte": 0.82
+    },
     "sacoche": {
      "metier": "sacs",
      "rang": "T",
@@ -597,6 +642,18 @@
    "commerces": [
     [
      1,
+     83.6,
+     88.6,
+     "pauline"
+    ],
+    [
+     1,
+     89.4,
+     95.2,
+     "armand"
+    ],
+    [
+     1,
      96.0,
      101.9,
      "sacoche"
@@ -796,7 +853,16 @@
      180
     ],
     "cuit": true,
-    "clarte": 1.2,
+    "clarte": [
+     1.245,
+     1.205,
+     1.175
+    ],
+    "clarte_trottoir": [
+     1.127,
+     1.097,
+     1.1
+    ],
     "ligne": 60.0,
     "fronts": true,
     "pas": 3.0
@@ -891,5 +957,5 @@
    ]
   }
  },
- "sha256": "49dd434cf338c445df5fc92e39b35b277f5f9c977167b5a027e2e794a418dacf"
+ "sha256": "d2d761df3105c4ce155968aff26d8d8cdaf955eb7c6f403f9c8d579b4e300242"
 }

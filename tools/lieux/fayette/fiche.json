@@ -2,7 +2,7 @@
   "//": "T651. Rue La Fayette, d'`opera` à la coupe de `peletier` (s 311). Dessin dans le repère de la rue (y = la rue, x vers le sud-est). `aire` se règle dans `style.aire`.",
   "rang": 30,
   "paquet": {
-    "version": 9,
+    "version": 10,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -143,6 +143,51 @@
       "terrasses": 0,
       "fronts_par_immeuble": true,
       "boutiques": {
+        "pauline": {
+          "metier": "cafe",
+          "rang": "E",
+          "c": [
+            44,
+            74,
+            70
+          ],
+          "nom": "Jules et Pauline",
+          "lettres": [
+            244,
+            232,
+            204
+          ],
+          "genre": "main",
+          "store": [
+            48,
+            84,
+            80
+          ],
+          "rang0": 0
+        },
+        "armand": {
+          "metier": "pain",
+          "rang": "E",
+          "c": [
+            92,
+            58,
+            38
+          ],
+          "nom": "Fournil Armand",
+          "fond": [
+            92,
+            58,
+            38
+          ],
+          "lettres": [
+            244,
+            214,
+            150
+          ],
+          "genre": "plume",
+          "rang0": 0,
+          "porte": 0.82
+        },
         "sacoche": {
           "metier": "sacs",
           "rang": "T",
@@ -599,6 +644,18 @@
       "commerces": [
         [
           1,
+          83.6,
+          88.6,
+          "pauline"
+        ],
+        [
+          1,
+          89.4,
+          95.2,
+          "armand"
+        ],
+        [
+          1,
           96.0,
           101.9,
           "sacoche"
@@ -798,7 +855,16 @@
           180
         ],
         "cuit": true,
-        "clarte": 1.2,
+        "clarte": [
+          1.245,
+          1.205,
+          1.175
+        ],
+        "clarte_trottoir": [
+          1.127,
+          1.097,
+          1.1
+        ],
         "ligne": 60.0,
         "fronts": true,
         "pas": 3.0

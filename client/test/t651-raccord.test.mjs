@@ -78,6 +78,13 @@ describe('T651 : le boulevard, côté Opéra, et la rue La Fayette', () => {
     const hauts = f.filter(t => centre(t)[2] > 4), double = poses(hauts, d), posee = poses(repli, d); MESURES.push(`façades : opera ${d.length} triangles passé la porte, fayette ${f.length} ; part de fayette posée sur opera ${double.toFixed(4)}, de sa vue de repli ${posee.toFixed(3)} (${repli.length} triangles)`);
     expect(d.length).toBeGreaterThan(1500); expect(f.length).toBeGreaterThan(1500); expect(double).toBeLessThan(0.01); expect(repli.length).toBeGreaterThan(300); expect(posee).toBeGreaterThan(0.5);
   });
+  it('T710 : à droite, la façade de fayette commence où finit celle d’opera (témoin : une case de 0,5 m laissait 1,02 m de mur nu)', () => {
+    // le long de la rue, les murs du front de droite de chaque côté de la couture
+    const s = p => triangles(murs(p)).flat().filter(([x, y, z]) => { const a = x - ORIGINE[0], b = y - ORIGINE[1], t = a * Math.sin(RUE) - b * Math.cos(RUE); return t > 9 && t < 11 && z > 1 && z < 22; }).map(([x, y]) => (x - ORIGINE[0]) * Math.cos(RUE) + (y - ORIGINE[1]) * Math.sin(RUE)).filter(v => v > 75 && v < 90);
+    const fin = Math.max(...s(O.paquet)), debut = Math.min(...s(F.paquet)); MESURES.push(`couture de droite : opera finit à ${fin.toFixed(2)}, fayette commence à ${debut.toFixed(2)}`);
+    expect(debut - fin).toBeGreaterThan(-0.05); expect(debut - fin).toBeLessThan(0.35);
+  });
+
   it('la rue vue d’opera : aucune feuille de fayette, des couleurs de sommet posées sur ses vrais murs (témoin : décalées de 10 cm, non)', () => {
     const loin = lot(O.paquet, q => q.startsWith('loin-fayette-')), siens = new Set(lot(O.paquet, q => q.startsWith('opera-')).map(m => m.mat));
     expect(loin.map(m => 'zone-opera-' + m.nom).sort()).toEqual([...F.cat.remplace].sort());

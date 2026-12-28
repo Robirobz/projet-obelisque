@@ -22,9 +22,8 @@ const POSES_OP = (OP.commerces_est ?? []).filter(q => Array.isArray(q[0])).map((
   const [t, m] = lieu(BD[0] + u * Math.cos(AB) + x * Math.sin(AB), BD[1] + u * Math.sin(AB) - x * Math.cos(AB));
   return { g: Math.sign(t), t, a: m - w / 2, b: m + w / 2, cle, nom: NOMS_OP[cle] ?? (cle === 'a-louer' ? COMMUNES.ferme2 : undefined) };
 }).filter(p => p.b > 0 && Math.abs(p.t) < 20);
-/** Commerces du relevé posés nulle part (docs/lieux/maubeuge.md, « Restes », B1014) : l'essai échoue dès qu'un autre manque, ou que l'un d'eux est posé. Tous deux
- *  sont à droite, à 82 et 91 m, sur le front gardé par `opera` (façade sans commerce de 80 à 93 m, après le Bar de l'Églantier) : c'est là qu'ils sont à poser. */
-const NON_POSES = ['Jules et Pauline', 'Fournil Armand'];
+/** Commerces du relevé posés nulle part : l'essai échoue dès que l'un d'eux manque (T710 : les deux derniers, à 83 et 92 m, sont sur le premier immeuble de `fayette`). */
+const NON_POSES = [];
 
 /** Les lignes du tableau du relevé pour ce lieu : { s0, s1, liste, cote, reels, jeux }. */
 function tableau() {

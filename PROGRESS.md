@@ -8384,3 +8384,10 @@ Détail : `docs/lieux/rues-liaison.md` et `havre.md`, « T684 ». Moteur : le se
 
 `main` fusionné dans la branche des rues de liaison. Moteur : les blocs à `portee` (`main`) et les annexes / `cadrerZones` (nous) sont gardés tous deux, dans le jeu et dans `test/lieu/regles.mjs`. Rangs 26 à 29, `ZONES_PROTO` 13. Paquets : `augustin` v12, `tronchet` v20, `havre` = v17 de `main` (porte vers `pepiniere` laissée : 43 appels au lieu de 38 ; `t606-cour-de-rome` retiré, dans l'historique à 6d704ee6). `cadrerZones` passe avant `regarderDevant` dans `jeu/rendu.ts` (`t263` l'exige juste avant le tracé ; il échouait déjà sur la branche). Sonde (rendu logiciel, `zones=1&proches=0&hd=0`) à huit endroits de la Madeleine à la cour de Rome : 33 à 136 appels, aucune erreur de page. Non vérifié : iPhone, temps d'image, `multi`, `regression`.
 
+## T710 : fusion de `main` (PR #288 et #285) dans la rue de Maubeuge (28 déc., branche `claude/charming-gauss-d1gxvh`)
+
+- **Niveau** : `main` a pris 12 puis 13 ; les six lieux de la rue passent à 14, rangs 30 à 35. Serveur à redéployer pour eux.
+- **Nombre de lieux** : `zones-mobiles.ts` rend un `Uint8Array` d'une case par rang (préalloué) au lieu d'un masque de bits ; `zones.ts` le lit par rang. `t710-rangs.test.mjs` : `royale` derrière 33 lieux factices, au rang 33. Autres masques vus (`server/index.ts`, `instantane.ts`, `trottoir.ts`, `ami.ts`, `dommages.ts`) : aucun ne compte des lieux.
+- **Paquets** : `haussmann` v19, `opera` v9, `fayette` v10. `augustin` reste celui de `main` (v12, annexe v5) : rebâti, il ne changeait pas par le boulevard mais par la dérive du relevé et de `malesherbes`, et l'annexe y perdait un muret (2 cases d'arrêt sans dessin) ; la reconstruction depuis `main` seul donne la même chose.
+- **Contrôle** : `test/lieu/cadre.mjs` range à part la vue lointaine de chaque enfant : ouvrir `fayette` y cachait aussi `loin-garnier-*`, d'où un faux trou de sol en (412,8 ; 1115,3), rouge aussi sur 3511548b.
+- **Reste** : `haussmann.md` et `opera.md` ; couture avec `fayette` : `fayette.md`, étape 6. Non lancé : suites de rendu, vitest entier, iPhone.

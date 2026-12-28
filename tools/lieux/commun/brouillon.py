@@ -598,7 +598,9 @@ class Brouillon:
             if self.profil: self.profil.user(Fe, ch)
         if isinstance(self.st.get('repli'), dict) and 'clarte' in self.st['repli']:      # T651 : à la ligne où le sol change de paquet, la clarté de celui du parent ; la sienne 30 m plus loin
             d = Fe.y - self.st['repli']['ligne'] if 'ligne' in self.st['repli'] else (Fe.x - self.s['x']) * self.s['nx'] + (Fe.y - self.s['y']) * self.s['ny'] - 7
-            Fe.rgb[util] *= (1 + (self.st['repli']['clarte'] - 1) * np.clip(1 - d / 30, 0, 1))[util][:, None]
+            # T710 : la chaussée et le trottoir chacun à la teinte du voisin (nombre ou [r, v, b]) ; le même facteur pour les deux laissait un trottoir blanc contre le sien
+            k = self.st['repli']; k = np.where(ch[..., None], k['clarte'], k.get('clarte_trottoir', k['clarte']))
+            Fe.rgb[util] *= (1 + (k - 1) * np.clip(1 - d / 30, 0, 1)[..., None])[util]
 
     def seuil(self, Fe):
         """0 à la porte, 1 à 12 m : l'usure et la chaleur propres au lieu n'y font pas de marche avec le sol du voisin."""

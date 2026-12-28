@@ -27,7 +27,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|---|---|
 | T595 | **Connecting streets** (priority): `rues-liaison.md` | doing | orchestrator | |
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
-| T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places, one after the other): `docs/lieux/maubeuge.md` | doing | orchestrator | Branch `claude/charming-gauss-d1gxvh`. Flat, cars, no Invader, Lariboisière finished, no train |
+| T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places): `docs/lieux/maubeuge.md` | review | builder-visual | Branch `claude/charming-gauss-d1gxvh`, `main` merged up to PR #285. No 31-place limit any more. `opera` 39 calls of 40; two missing shops, bare wall and ground hue at the La Fayette seam done (`fayette` v10). Server must be redeployed for level 14. Left: ground past the line changes when the gate opens (B1014). Not run: rendering suites, whole vitest, iPhone |
 | T651 | `fayette` in play, linked to `opera` (`fayette.md`, step 5); leftovers: « Restes » of `maubeuge.md` | review | builder-visual | T710. Fusion of main: `opera` v7 |
 | T652 | `peletier` in play; street open from boulevard Haussmann to the viaduct (`peletier.md`) | review | builder-visual | T710 |
 | T653 | `maubeuge1` in play (`maubeuge1.md`) | review | builder-visual | T710 |
