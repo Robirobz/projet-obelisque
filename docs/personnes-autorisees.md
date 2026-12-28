@@ -6,8 +6,7 @@ Règle (`CLAUDE.md` §3) : aucune personne réelle dans le jeu, même seulement 
 
 | Qui (sans nom) | Où dans le jeu | Ce qui est permis | Accord du propriétaire |
 |---|---|---|---|
-
-Aucune exception pour l'instant.
+| Le pilote de la moto de course | `client/src/cars-moto.ts` | Couleurs et numéro seulement : numéro 20 orange, moto noire et bleue, casque, gants et jambières rouges | 28 déc., en demandant la fusion de la PR 275. La personne n'a pas été consultée. Au retrait : livrée de T170 (émeraude, numéro 75) |
 
 Pour chaque exception :
 
