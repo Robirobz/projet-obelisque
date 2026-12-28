@@ -720,7 +720,7 @@ class Brouillon:
             u = np.array(b) - np.array(a); l = np.hypot(*u); u = u / l; v = np.array([-u[1], u[0]])
             for bout, s in ((np.array(a), -1), (np.array(b), 1)):
                 q = bout + u * s * 1.0 + v * 2.9 * s
-                if ici(*q) and self.ok(*q, 0.3): poser(*q, math.atan2(v[1], v[0]), 0.3, 'feu', 1); self.ombre(*q, 0.08, 0.08, 3.4, 0.6)
+                if ici(*q) and self.ok(*q, 0.3) and all(math.dist(q, z[:2]) > z[2] for z in self.st.get('sans_feux', [])): poser(*q, math.atan2(v[1], v[0]), 0.3, 'feu', 1); self.ombre(*q, 0.08, 0.08, 3.4, 0.6)
                 for k in (-1.2, 1.2):
                     q = bout + u * s * 0.75 + v * k
                     if ici(*q) and self.ok(*q, 0.1, bord=1) and libre(*q): poser(*q, 0.0, 0.12, 'potelet')
@@ -754,7 +754,7 @@ class Brouillon:
             if not all(ici(x + t[0] * a + nx * b, y + t[1] * a + ny * b) and not p.lire(p.chaussee, x + t[0] * a + nx * b, y + t[1] * a + ny * b) and self.ok(x + t[0] * a + nx * min(b, 2.6), y + t[1] * a + ny * min(b, 2.6), 0.05) for a in np.linspace(-lg / 2 - 0.6, lg / 2 + 0.6, 7) for b in (0.5, 2.6, 4.6)): continue
             F, s, m = self.boite(math.atan2(-ny, -nx))(x, y); Commerces(F, s, m).terrasse(0.0, 1, -lg / 2, lg / 2, TOILES_CAFE[n_t % 2]); n_t += 1; self.pris += [(x + t[0] * a + nx * 1.4, y + t[1] * a + ny * 1.4, 1.6) for a in np.arange(-lg / 2, lg / 2 + 0.1, 1.6)]
         for i, (x, y, rot, nx, ny) in enumerate(self.le_long(48.0, 1.6, 9.0)):
-            if ici(x, y) and self.ok(x, y, 0.4): poser(x, y, rot, 0.4, 'corbeille')
+            if ici(x, y) and self.ok(x, y, 0.4) and x * self.st.get('corbeilles_cote', 0) >= 0: poser(x, y, rot, 0.4, 'corbeille')      # T714 : `corbeilles_cote` (-1 ou 1) : d'un seul côté de l'axe, l'autre trottoir est trop étroit devant des voitures garées
         for i, (x, y, rot, nx, ny) in enumerate(self.le_long(70.0, 2.4, 22.0)):
             if i < 4 and ici(x, y) and self.ok(x, y, 2.1) and all(ici(x - nx * k, y - ny * k) for k in (2.6, 3.6)): poser(x, y, rot, 2.2, 'kiosque' if i % 2 else 'colonne'); self.ombre(x, y, 1.0, 1.0, 3.2, 0.7)
         if self.genre == 'boulevard':
@@ -887,6 +887,10 @@ class Brouillon:
         if self.jeu == 'pierre':
             self.a_fermer = []
             for b in self.aire: self._barrer(b)
+            if 'aplats_voisin' in self.st:                                      # T709 : les commerces d'un voisin, au bout fermé qu'on dessine de sa rue
+                import aplats
+                if self.rl: raise SystemExit('style.aplats_voisin : repère du jeu seulement')
+                print('commerces du voisin, porte fermée : %d' % len(aplats.poser(self.BO, *self.st['aplats_voisin'])))
             for u, w in self.jointes(self.a_fermer): self.fermer_rue(u, w)
             if self.rl:                                                           # T386 : un passage que la fermeture couperait n'est pas peint, ni ses feux : personne ne le traverse
                 self.traits = [t for t in self.traits if not (t[3] and any(dist(q, t[0], t[1]) < 0.6 for q in self.barres))]
@@ -1009,12 +1013,16 @@ class Brouillon:
         else: B[0] = gorge
         self.aire = [[round(v, 2) for v in b] for b in B]
 
+    def enseignes_voisin(self):
+        import aplats                                                               # T711 : les enseignes d'un voisin lues de sa porte fermée
+        return aplats.enseignes(self.st['enseignes_voisin'])
+
     def rendre(self):
         nom = self.nom; self.avant = RA.avant(nom); self.civils = set(); self.forces = {}; self.OP = None; self.dessines = []; self.rangees = []; self.troncs_voisins = []; self.arbres_parent = [c[:2] for c in VS.copies(self.st['repli']['nom'], 'platanes')] if isinstance(self.st.get('repli'), dict) and self.st['repli'].get('fronts') else []; self.murs_sol, self.ombres_poly, self.barres, self.vertes, self.G_, self.socles = [], [], [], [], [], {}
         self.V = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); self.EM, self.profonds = GM.Etal(self.V, self.O), []
         bt = self.st.get('boutiques')                                            # T651 : les commerces que la fiche décrit elle-même (table) ; T586 : ou le module du lieu (nom)
         if isinstance(bt, dict): CF.inscrire(bt)
-        self.BO = (importlib.import_module(bt) if isinstance(bt, str) else BL if self.st.get('boulevard') else BO).Boutiques(ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4) if self.rl else self.F, self.O, self.st['commerces'], any(v['genre'] == 'passage' for v in self.st.get('volumes', [])), [q[-1] for v in self.st.get('volumes', []) for q in v.get('arcades', [])]) if 'commerces' in self.st else None      # T557 : un lieu en biais garde leur relief à part, son parent ne le reprend pas (voisin.py)
+        self.BO = (importlib.import_module(bt) if isinstance(bt, str) else BL if self.st.get('boulevard') else BO).Boutiques(ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4) if self.rl else self.F, self.O, self.st['commerces'], any(v['genre'] == 'passage' for v in self.st.get('volumes', [])), [q[-1] for v in self.st.get('volumes', []) for q in v.get('arcades', [])], *((self.enseignes_voisin(),) if 'enseignes_voisin' in self.st else ())) if 'commerces' in self.st else None      # T557 : un lieu en biais garde leur relief à part, son parent ne le reprend pas (voisin.py)
         if 'vitrines' in self.st: boutiques_garnier.calmer(self.BO, *self.st['vitrines'])      # T624
         if self.jeu == 'pierre': self.FA.BO = self.BO                             # un parc n'a pas de maisons
         if self.BO and 'glace' in self.st: self.BO.glace = self.st['glace']
@@ -1142,6 +1150,7 @@ class Brouillon:
                 x, y = x0 + u[0] * q + nx * 1.05, y0 + u[1] * q + ny * 1.05; P = p.profondeur(x, y)
                 if (P > 30 or self.rl) and all(dans(x + u[0] * e, y + u[1] * e) and p.lire(p.chaussee, x + nx * 0.3 + u[0] * e, y + ny * 0.3 + u[1] * e) for e in (-2.2, 0, 2.2, 5.0 * k)) and all(math.dist((x, y), g) > 9 for g in self.passages) and (not R or any(c * x > 0 and a <= y <= b for c, a, b in R)) and not (self.profil and self.profil.reserve(x, y)): L.append((P, x, y, h))
         L += [(y, x, y, -math.pi / 2) for x, y in self.st.get('garees_plus', [])]        # T587 : places du relevé après la dernière bordure lue
+        L = [g for g in L if not any(g[1] * X > 0 and y0 <= g[2] <= y1 for X, y0, y1 in self.st.get('debouches', []))]      # T709 : aucune en travers d'une rue qui débouche de ce côté
         if not L: return []
         L.sort(); n = min(self.st.get('garees_max', 44), len(L)); L = [L[int((i + 0.5) * len(L) / n)] for i in range(n)]
         return [[round(x, 2), round(y, 2), round(h, 4), int(i * 7 % 2), GARE[(i * 5) % len(GARE)]] for i, (_, x, y, h) in enumerate(L)]

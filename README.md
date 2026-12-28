@@ -109,7 +109,11 @@ Le code et les visuels faits dans ce dépôt sont sous licence MIT (`LICENSE`). 
 
 **Boulevard Malesherbes (T583)** — plan, bâtiments, voies et mobilier : © les contributeurs d'OpenStreetMap (ODbL) ; arbres, bordures, kiosques, murs et portes : © Ville de Paris, opendata.paris.fr (ODbL) ; le relevé brut n'est pas versionné.
 
+**Rues Vignon, des Mathurins, Godot-de-Mauroy et de Sèze (T589)** — plan, bâtiments, voies, commerces et mobilier : © les contributeurs d'OpenStreetMap (ODbL) ; volumes bâtis, arbres, bordures, kiosques, murs et portes : © Ville de Paris, opendata.paris.fr (ODbL) ; le relevé brut n'est pas versionné.
+
 **Rue de la Pépinière, rue de Rome et rue de l'Arcade (T585)** — plan, bâtiments, voies, commerces et mobilier : © les contributeurs d'OpenStreetMap (ODbL) ; volumes bâtis, bordures, kiosques, murs et portes : © Ville de Paris, opendata.paris.fr (ODbL) ; le relevé brut n'est pas versionné.
+
+**Rue des Mathurins et rue Pasquier (T587, T710)** — plan, bâtiments, voies, commerces et mobilier : © les contributeurs d'OpenStreetMap (ODbL) ; volumes bâtis, bordures, arbres, murs et portes : © Ville de Paris, opendata.paris.fr (ODbL) ; le relevé brut n'est pas versionné.
 
 **Bas des Champs-Élysées et avenue Winston-Churchill (T490)** — plan, bâtiments, voies et mobilier : © les contributeurs d'OpenStreetMap (ODbL) et © Ville de Paris, opendata.paris.fr (ODbL) ; le relevé brut n'est pas versionné.
 

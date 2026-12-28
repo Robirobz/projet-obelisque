@@ -25,7 +25,7 @@ Entrée du dessin (T588). Repère du lieu : `s` = mètres depuis la porte (nu ou
 
 ## Commerces
 
-Nom du jeu : cherchés sur le web le 27 déc. (T598) : aucun commerce trouvé sous « Café des Coulisses » (plusieurs « Les Coulisses », sans le mot café), « Piada Nostra » ni « Chrysope » ; les autres n'ont eu qu'une requête groupée, sans résultat probant : à vérifier à la main, INPI compris. Même commerce, même nom qu'ailleurs : « Comptoir des Lainiers » et « Marionnette » (`lieux/commerces.md`). Théâtre des Mathurins garde son nom (monument) ; l'autre n'a que « THÉÂTRE ». Positions : celles de `style.commerces` (limites d'immeubles du relevé de la Ville). `OSM` = relevé du 27 déc., `T` = registre des terrasses de la Ville, `R` = annuaires.
+Nom du jeu : règle du 28 déc. (T722, `lieux/enseignes.md`), posée sur la rue par T724 : une marque porte le nom de la table unique (`lieux/commerces.md`), un petit indépendant le sien, marqué « (réel) » ; un nom non lu reste inventé. Le théâtre du no 36 reprend donc le sien (T714 l'avait appelé « Les Tambourins ») ; celui du no 38 n'a que « THÉÂTRE ». INPI à vérifier à la main. Positions : celles de `style.commerces` (limites d'immeubles du relevé de la Ville). `OSM` = relevé du 27 déc., `T` = registre des terrasses de la Ville, `R` = annuaires.
 
 | s (m), rive | Métier | Nom réel | Nom du jeu | Devanture, store, lettres | Enseigne | Vitrine | Source |
 |---|---|---|---|---|---|---|---|
@@ -46,11 +46,11 @@ Nom du jeu : cherchés sur le web le 27 déc. (T598) : aucun commerce trouvé so
 | 150,5–159,6 S | orfèvrerie, porcelaine, angle Arcade (39) | Ercuis, Raynaud | Ercuit, Raynaut | gris-bleu ardoise, lettres claires, retour rue de l'Arcade | bandeau | couverts, assiettes | photo 2024-06 ; OSM |
 | 172,4–181,6 S | pub anglais, angle Arcade (41) | The Cricketer | The Cricketer (réel) | noir, lettres or à empattements, ardoises | bandeau | bar | photo 2018-05 (sous échafaudage) ; OSM (11/25), T |
 | 184–197 S | hôtel 4 étoiles (43) | Hôtel Le Mathurin | Hôtel Le Mathurin (réel) | pierre, lanternes noires, marquise noire, jardinières rouges, drapeau sombre | lettres, drapeau | salon | photo 2025-07 ; OSM (7/25) |
-| 199,5–207,5 S | restauration rapide, angle Pasquier (45) | sans nom | Sandwichs | pierre crème, glaces à affiches | bandeau | comptoir | photo 2025-07 (de loin) ; OSM (7/26) |
+| 199,5–207,5 S | traiteur japonais, angle Pasquier (45) | sans nom lu | Hakomidi | deux baies à cadre saumon, bandeau crème, lettres rouges ; retour rue Pasquier | bandeau | comptoir, barquettes | photo 2025-07 ; T710 : remplace « Sandwichs » (T598), lu de loin |
 | 0–7,4 N | parfums, angle Tronchet | Marionnaud | Marionneau | pierre, soubassement de bois prune (2018) | bandeau | flacons | photo 2018-05 ; OSM (11/25) |
 | 20–30 N | course à pied (32) | i-Run | i-Rune | noir, rideau noir, lettres blanches et jaunes | bandeau | chaussures | photo 2024-06 ; OSM |
 | 34–63 N | no 34, sans commerce | sans objet | sans objet | pierre crème, hautes fenêtres à grille, entrée de parc de stationnement (s = 42) | sans objet | sans objet | photo 2018-05 (échafaudage), 2024-06 |
-| 63,3–74,7 N | théâtre (36) | Théâtre des Mathurins | Théâtre des Mathurins | voir ci-dessus | nom en façade, bannière | affiches inventées | photo 2018-05, 2024-06 ; Mérimée |
+| 63,3–74,7 N | théâtre (36) | Théâtre des Mathurins | Théâtre des Mathurins (réel) | voir ci-dessus | nom en façade, bannière | affiches inventées | photo 2018-05, 2024-06 ; Mérimée |
 | 75,3–86,7 N | théâtre (38) | Théâtre Michel | « Théâtre » | voir ci-dessus | frise, bannière | affiches inventées | photo 2018-05, 2024-06 |
 | 87–97 N | porte cochère noire, mur | sans objet | sans objet | pierre | sans objet | sans objet | photo 2018-05, 2024-06 ; le coiffeur relevé [R] au no 40 (Atelier Persona) n'y est pas : retiré |
 | 97,4–103 N | orfèvre, arts de la table | Chrysalia | Chrysalia (réel) | devanture de bois, rouge en 2018, ocre miel en 2024, lettres or | bandeau de bois | argenterie | photo 2018-05, 2024-06 |
@@ -61,4 +61,15 @@ Nom du jeu : cherchés sur le web le 27 déc. (T598) : aucun commerce trouvé so
 | rue de l'Arcade, s = 174, d = -13 | nouilles, thé à bulles (37 Arcade) | MIAN BAR | MIAN BAR (réel) | noir, rose | bandeau | comptoir | OSM (9/26) ; en 2018-05 une agence de voyages : [E] |
 | rue de l'Arcade, s = 164, d = -19 | papeterie (38 Arcade) | Plume & Bille | Plume & Bille (réel) | [E] | [E] | [E] | OSM (12/26) ; posé en T602 sur la face est de la rue de l'Arcade (teintes à l'estime, pas vu en capture) |
 
-Hors du lieu : le café du no 47 et la brasserie de l'angle Pasquier (au-delà de l'aire, vus en 2025-07 et 2018-05), le square Louis XVI (arbres et grille au nord-ouest de la rue Pasquier, photo 2018-05).
+Hors du lieu : le café du no 47.
+
+## Rue Pasquier (T710), du carrefour au boulevard Haussmann
+
+Repère : `v` = mètres depuis la bouche du boulevard, vers le sud. Sens unique vers le sud, une file, stationnement à l'est ; à l'ouest, le square Louis XVI derrière sa grille de fonte sur socle de pierre, arbres et buissons au-dessus. Photos Panoramax de 2024-11 et 2025-07, aucune copiée. Noms du jeu : même règle (T724) ; « Hakomidi » reste inventé, l'enseigne n'est pas lisible.
+
+| v (m), rive | Métier | Nom réel | Nom du jeu | Devanture | Source |
+|---|---|---|---|---|---|
+| 0–45 E | cosmétiques à préparer soi-même | Aroma-Zone | Aroma-Zen | bois bleu nuit continu sur trois vitrines, lettres blanches, alvéoles de flacons ; en jeu, trois devantures différentes (T714, inventé) : l'enseigne, « Atelier des Mélanges », « Savons et Bougies » | photo 2025-07 |
+| 45–69 E | maroquinier, bureaux | Lancel | Lancelot | immeuble de pierre blanche, fenêtres à grille, portail sombre vers 50 m, bannière noire | photo 2024-11 |
+| angle Mathurins, S-E | traiteur japonais | sans nom lu | Hakomidi | voir ci-dessus | photo 2025-07 |
+| angle Mathurins, S-O | brasserie | Le Louis XVI | Le Louis XVI (réel) | devanture rouge, stores bleu nuit, terrasse d'une rangée | photo 2024-11, 2025-07 |

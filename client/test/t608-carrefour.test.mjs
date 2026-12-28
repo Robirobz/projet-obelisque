@@ -1,15 +1,12 @@
 // T608 : la Madeleine et ses quatre voisines, trois chargées (docs/lieux/rues-liaison.md). Vrai catalogue, vrais paquets, vrai moteur ; seule
-// addition : `vignon`, encore hors du jeu, avec la porte de la rue de Sèze qu'il aura (63,6 ; 655), pour jouer les quatre voisines.
+// addition : `vignon`, encore hors du jeu, tel que sa fiche le décrit (porte de la rue de Sèze comprise, T709), pour jouer les quatre voisines.
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three';
 
-const SEZE = vi.hoisted(() => ({ avec: 'madeleine', nom: 'seze', x: 63.6, y: 655, nx: 1, ny: 0 }));
 vi.mock('../../shared/lieux', async original => { const m = await original(), v = m.HORS_JEU.find(z => z.nom === 'vignon');
-  return { ...m, HORS_JEU: m.HORS_JEU.filter(z => z !== v), LIEUX: [...m.LIEUX, ...(v ? [{ ...v, aire: [...v.aire, [79, 655, 19, 4]], liens: [...v.liens ?? [], SEZE] }] : [])] }; });
+  return { ...m, HORS_JEU: m.HORS_JEU.filter(z => z !== v), LIEUX: [...m.LIEUX, ...(v ? [v] : [])] }; });
 vi.mock('../src/zones/inst', async o => ({ ...(await o()), monterCopies: () => ({ mailles: [], geometries: [], maj() {} }) }));
-vi.mock('../src/zones/paquet', async o => { const m = await o(), vus = new Map(); return { ...m, decompresser: async f => { const k = f.length + ':' + f[9]; if (!vus.has(k)) vus.set(k, await m.decompresser(f)); return vus.get(k); },
-  // l'aire du paquet de `vignon` reçoit la même boîte que sa fiche d'essai : c'est elle que le jeu inscrit
-  lirePaquet: (b, z, t) => { const p = m.lirePaquet(b, z, t); if (z.nom === 'vignon') p.sim.aire = [...p.sim.aire, { kind: 'box', x: 79, y: 655, hw: 19, hh: 4, tag: 'zone-aire' }]; return p; } }; });
+vi.mock('../src/zones/paquet', async o => { const m = await o(), vus = new Map(); return { ...m, decompresser: async f => { const k = f.length + ':' + f[9]; if (!vus.has(k)) vus.set(k, await m.decompresser(f)); return vus.get(k); } }; });
 import { stepClosures } from '@shared/world';
 import { AIRES, CARREFOURS, CHARGES_MAX, PAIRE, porteEntre, porteProche, PORTES, versAire, zoneOuverte, ZONES } from '@shared/zones';
 import { REGLES } from '../src/zones/cycle';
@@ -68,7 +65,7 @@ async function depart(reseau = 1.5) {
 }
 /** Chaque rue, depuis le milieu de la place, et retour : au-delà de sa porte, puis on revient. */
 const CENTRE = [0, 560];
-const RUES = [['tronchet', [[0, 645], [0, 740]]], ['vignon', [[45, 655], [90, 655]]], ['malesherbes', [[-45, 512], [-75, 522], [-125, 563]]], ['royale', [[0, 480], [0, 380]]]];
+const RUES = [['tronchet', [[0, 645], [0, 740]]], ['vignon', [[45, 655], [57, 667.4], [90, 667.4]]], ['malesherbes', [[-45, 512], [-75, 522], [-125, 563]]], ['royale', [[0, 480], [0, 380]]]];
 const tour = async (s, v, ordre = RUES) => { for (const [n, points] of ordre) { await aller(s, points, v); expect(zoneOuverte(n), n).toBe(true); await aller(s, [...points].reverse().slice(1).concat([CENTRE]), v); } };
 // les textures des paquets, annexes à part (la règle `budget-textures` ; chaque annexe a son plafond de 4 Mio, `budget-annexes`)
 const textures = k => controler(preparer(k.cat, k.paquet), ['budget-textures'])['budget-textures'].valeur;

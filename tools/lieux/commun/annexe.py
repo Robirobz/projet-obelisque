@@ -12,7 +12,7 @@ ferme le passage (`ferme`, des boîtes, 1,6 m de haut au plus) est remplacé à 
 voisin montré (clé suivie de `GARDE`). `coupe.murs`, `coupe.large_murs` : `depuis` et `large` des maillages autres que le sol (le sol
 se partage au plan de la porte, les murs un peu derrière le nu des façades). Boîtes de `retirer` : droites [x0, y0, x1, y1] ou
 tournées [x, y, demi-long, demi-large, degrés], au-delà du plan seulement avec `coupe.au_dela` ; avec `garde`, le sol est taillé sur leurs bords.
-`boutiques` : boîtes où tout ce qui n'est ni mur ni sol part sous 4,5 m, sans ce plan (une devanture coupée au nu du mur laissait un panneau). Sans `barriere` : aucune barrière (celle du paquet principal sert). Les copies (arbres, potelets)
+`boutiques` : boîtes où tout ce qui n'est ni mur ni sol part sous 4,5 m, sans ce plan (une devanture coupée au nu du mur laissait un panneau). `net` : contours convexes où tout sauf le sol part, taillé sur leurs côtés (T714 : un pan de mur à cheval sur la porte). Sans `barriere` : aucune barrière (celle du paquet principal sert). Les copies (arbres, potelets)
 au-delà d'une porte et hors de l'aire s'en vont comme les solides : le voisin a les siennes."""
 import base64, json, math, os, struct, sys, zlib
 
@@ -20,6 +20,7 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [ICI, os.path.join(ICI, '..', '..', 'map')]
 import numpy as np
 
+import bande as BA
 import fiches
 import raccord as RA
 import voisin as VS
@@ -58,6 +59,16 @@ def bords(poly):
     """T606 : les côtés d'un polygone convexe (mètres du jeu, sens quelconque) : [(point, normale vers le dedans)]."""
     p = np.array(poly, float); s = 1.0 if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(p, np.roll(p, -1, 0))) > 0 else -1.0
     return [(a, s * np.array([a[1] - b[1], b[0] - a[0]]) / np.linalg.norm(b - a)) for a, b in zip(p, np.roll(p, -1, 0))]
+
+
+def touche_boite(T, x, y, hw, hh, c, s):
+    """T710, `coupe.juste` : les triangles `T` (n, 3, 2) qui entrent vraiment dans la boîte (axes séparateurs), au lieu de leurs rectangles : les
+    grands triangles du sol passent au large d'une boîte tournée, et chacun était partagé pour rien (`augustin` : 548 triangles de plus, 198 ainsi)."""
+    L = np.stack([(T[..., 0] - x) * c + (T[..., 1] - y) * s, (T[..., 1] - y) * c - (T[..., 0] - x) * s], -1); r = np.ones(len(T), bool)
+    for k, h in ((0, hw), (1, hh)): r &= (L[..., k].min(1) < h) & (L[..., k].max(1) > -h)
+    for k in range(3):
+        e = L[:, (k + 1) % 3] - L[:, k]; n = np.stack([-e[:, 1], e[:, 0]], 1); p = (L * n[:, None]).sum(-1); q = np.abs(n[:, 0]) * hw + np.abs(n[:, 1]) * hh; r &= (p.min(1) < q - 1e-3) & (p.max(1) > -q + 1e-3)
+    return r
 
 
 def dans_poly(q, polys):
@@ -145,12 +156,12 @@ def decouper(nom, fiche, F, chemin):
     doc, binaire = lire(chemin); neufs = {}
     portes = [(cle(a), passage(nom, a, F), {'depuis': a.get('sol', (0, 0))[1], **a.get('coupe', {})}, [centree(b) for b in a.get('retirer', [])], a) for a in fiche['paquet']['annexes']]
     def dans_boite(q, b): x, y, hw, hh, c, s = b; dx, dy = q[..., 0] - x, q[..., 1] - y; return (np.abs(dx * c + dy * s) <= hw) & (np.abs(dy * c - dx * s) <= hh)
-    def dedans(q, porte, sol=True):
+    def dedans(q, porte, sol=True, bas=True):
         _, (gx, gy, nx, ny), c, boites, a = porte; d = (q[..., 0] - gx) * nx + (q[..., 1] - gy) * ny; l = (q[..., 1] - gy) * nx - (q[..., 0] - gx) * ny
         au_dela = d > (c['depuis'] if sol else c.get('murs', c['depuis']))
         r = au_dela & (d < c.get('long', 150.0)) & (np.abs(l) < (c.get('large', 16.0) if sol else c.get('large_murs', c.get('large', 16.0))))
         for b in boites: r |= dans_boite(q, b) & au_dela if c.get('au_dela') else dans_boite(q, b)
-        for b in a.get('ferme', []): r |= dans_boite(q, centree(b))
+        for b in a.get('ferme', []): r |= dans_boite(q, centree(b)) & bas          # T724 : `bas` : avec `garde` et sans `bande`, pas ce qui est tout entier au-dessus du bac (un demi-panneau d'enseigne et de façade partait avec lui)
         return r
     for de, vers in fiche['paquet'].get('fondre_mailles', []):                    # T606 : deux maillages du même matériau n'en font qu'un, un appel de moins pour l'annexe
         a, b = (next((m for m in doc['mailles'] if m['nom'] == n), None) for n in (de, vers))
@@ -187,15 +198,24 @@ def decouper(nom, fiche, F, chemin):
                     for u, v, w in ((c, s, hw), (-c, -s, hw), (-s, c, hh), (s, -c, hh)):
                         d = (q[:, 0] - x) * u + (q[:, 1] - y) * v - w; T = q[reste]; e = abs(hw * c) + abs(hh * s) + 1, abs(hw * s) + abs(hh * c) + 1         # seulement près de la boîte
                         pres = (d[reste].min(1) < -1e-3) & (d[reste].max(1) > 1e-3) & (T[..., 0].min(1) < x + e[0]) & (T[..., 0].max(1) > x - e[0]) & (T[..., 1].min(1) < y + e[1]) & (T[..., 1].max(1) > y - e[1])
+                        if porte[2].get('juste'): pres &= touche_boite(T, x, y, hw, hh, c, s)
                         if pres.any(): A, coupes = couper_plan(A, reste[pres], d); reste = np.concatenate([reste[~pres], coupes]); change = True; q = jeu(A['position'])
-            ici = dedans(q[reste].mean(1), porte, m['mat'].startswith(SOL))
+            net = [] if m['mat'].startswith(SOL) else porte[4].get('net', [])       # T714 : les murs aussi, taillés sur ces contours
+            for poly in net:
+                n0 = len(A['position']); A, g, hors = couper_contour(A, reste, poly); reste = np.concatenate([hors, g]) if len(g) else reste
+                change |= len(A['position']) > n0; q = jeu(A['position'])
+            ici = dedans(q[reste].mean(1), porte, m['mat'].startswith(SOL), not porte[4].get('garde') or 'bande' in porte[4] or A['position'][:, 1][reste].min(1) < HAUT_FERME)
+            if net: ici |= dans_poly(q[reste].mean(1), net)
             if porte[4].get('boutiques') and not m['mat'].startswith(SOL) and not m['nom'].startswith((nom + '-murs', nom + '-pierre')):       # devantures, leur relief et le mobilier du pied de façade
                 ici |= (A['position'][:, 1][reste].max(1) < HAUT_BOUTIQUE) & np.any([dans_boite(q[reste].mean(1), centree(b)) for b in porte[4]['boutiques']], axis=0)
             if porte[4].get('oter') and not m['mat'].startswith(SOL): ici |= dans_poly(q[reste].mean(1), porte[4]['oter'])              # T606 : tout sauf le sol, par polygones
+            if porte[4].get('paires') == 2 and m['nom'].endswith(VS.FEUILLAGE) and len(reste) > 1: ici = VS.en_paires(reste, ici)          # T714 : une carte de feuillage part entière
             if not ici.any(): continue
             change = True
             if porte[4].get('garde'):                                             # T607 : seul ce qui ferme le passage cède à la barrière ; le reste attend le voisin
                 c = q[reste].mean(1); barre = ici & (A['position'][:, 1][reste].max(1) < HAUT_FERME) & (not m['mat'].startswith(SOL)) & np.any([dans_boite(c, centree(b)) for b in porte[4].get('ferme', [])] or [np.zeros(len(c), bool)], axis=0)
+                if 'bande' in porte[4] and not m['mat'].startswith(SOL) and not m['nom'].startswith((nom + '-murs', nom + '-pierre')):       # T714 : les devantures d'ici sous la bande peinte
+                    barre |= ici & (A['position'][:, 1][reste].max(1) < HAUT_BOUTIQUE) & np.any([dans_boite(c, centree(b)) for b in porte[4]['bande'].get('efface', [])] or [np.zeros(len(c), bool)], axis=0)
                 segments += [(k, reste[w]) for k, w in ((porte[0] + GARDE, ici & ~barre), (porte[0], barre)) if w.any()]
             else: segments.append((porte[0], reste[ici]))
             reste = reste[~ici]
@@ -245,7 +265,7 @@ class _Porte(VS.Porte):
 class _Lieu:
     """Ce que `voisin.raccorder` lit d'un lieu en construction, repris de la fiche : repère du jeu, aire, façades connues, ombres."""
     def __init__(self, nom, fiche):
-        self.rl = type('R', (), {'jeu': staticmethod(lambda x, y: (x, y))})(); self.O = Ombres()
+        self.rl = type('R', (), {'jeu': staticmethod(lambda x, y: (x, y)), 'lieu': staticmethod(lambda x, y: (x, y))})(); self.O = Ombres()
         self.aire = [[x - a, y - b, x + a, y + b, *t] for x, y, a, b, *t in fiche['catalogue']['aire']]
         self.murs_sol = [r[:4] for r in RA.avant(nom)['rangees']]
 
@@ -265,6 +285,7 @@ def annexe(nom, fiche, F, a, principal):
             for poly in a['contours']: A, g, reste = couper_contour(A, reste, poly); pris.append(g)
             e['m'].a = {n: v.reshape(-1).tolist() for n, v in A.items()}; e['m'].idx = np.concatenate(pris).reshape(-1).tolist() if pris else []
         mailles = [e for e in mailles if e['nom'][len(pre) + 1:] not in a.get('sans', [])]           # pièces laissées pour tenir les appels et les triangles
+    if 'bande' in a: m_, t_, n_, _ = BA.poser(a['voisin'], k, a['bande']); mailles += m_; textures += t_; mats += n_      # T714 : ses rez-de-chaussée peints devant le bout fermé
     P = ReliefRenvoi(Ombres(), (1, 1, 1), RENVOI, 0.4)
     if 'barriere' in a: RA.barriere(Repere(P, q.x, q.y, q.a + math.radians(a['barriere'][3] if len(a['barriere']) > 3 else 0.0)), *a['barriere'][:3])        # un quatrième nombre la tourne (degrés) : porte en biais, barrière le long du mur
     for xa, ya, xb, yb in a.get('barrieres', []): RA.barriere(Repere(P, xa, ya, math.atan2(yb - ya, xb - xa)), 0.0, math.hypot(xb - xa, yb - ya), 0.0)     # T606 : l'aire du voisin entre par un coin

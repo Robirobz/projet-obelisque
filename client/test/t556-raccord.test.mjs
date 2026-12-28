@@ -85,7 +85,7 @@ describe('T556 : la rue Royale et la Madeleine', () => {
     for (const n of ['z-sol', 'z-peinture', 'z-bordure', 'z-mur', 'z-mur-dos']) { const m = p => p.mats.find(q => q.nom === n); expect(m(rue.paquet), n).toEqual(m(place.paquet)); }
   });
   it('rien de perdu : solides, arbres et mobilier du lieu d\'avant (v22), chacun d\'un seul côté', () => {
-    expect([paquet.sim.solides.length, paquet.inst[0].poses.length / 5, paquet.vie.mobilier.length]).toEqual([276, 86, 146]);   // T601 : les six boîtes des chaînes en travers du boulevard Malesherbes parties avec la coupe de l'annexe (-6)
+    expect([paquet.sim.solides.length, paquet.inst[0].poses.length / 5, paquet.vie.mobilier.length]).toEqual([278, 86, 148]);   // T709 : deux potelets de plus à la traversée de la rue de Sèze ; T601 : les six boîtes des chaînes en travers du boulevard Malesherbes parties avec la coupe de l'annexe (-6)
     //   // T563 : six boîtes d'arceau au lieu d'une (+5), plus de boîte des scooters (-1)
     const compte = tag => paquet.sim.solides.filter(s => s.tag === tag).length;
     expect(['zone-banc', 'zone-kiosque', 'zone-terrasse', 'zone-reverbere', 'zone-feu', 'zone-arbre'].map(compte)).toEqual([7, 12, 3, 38, 10, 86]);
@@ -94,7 +94,7 @@ describe('T556 : la rue Royale et la Madeleine', () => {
     // T601, T673 : ce débouché est une porte ; ces six solides la barraient, elle ouverte. Les chaînes restent dessinées dans le bout fermé (`coupes`), et rien ne se tient plus en travers
     expect(paquet.sim.solides.filter(s => s.x < -64 && s.y > 493 && s.y < 563)).toEqual([]);
     expect(place.paquet.mailles.filter(m => m.coupes?.some(c => c[0] === 'malesherbes')).map(m => m.nom)).toContain('madeleine-mobilier');
-    expect(rue.paquet.sim.solides.length + place.paquet.sim.solides.length).toBe(276);
+    expect(rue.paquet.sim.solides.length + place.paquet.sim.solides.length).toBe(278);
   });
   it('boutiques et dôme posés (T566), chaque lieu tient sous ses plafonds', () => {
     for (const z of [rue, place]) {

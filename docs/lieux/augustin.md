@@ -95,3 +95,7 @@ Boîte d'aire de plus [-516,229, 915,426, 8,5, 9,6, 33,1] : le passage prend tou
 Annexe `arcade` : un `oter` de plus retire le front de brouillon de (-317 ; 1097) à (-269 ; 1109), qui barrait la cour de Rome quand `pepiniere` est là. Annexe `malesherbes` v7 pour `malesherbes` v10, avec une petite barrière en (-437 ; 838). 59 965 triangles au pire, 42 appels. Détail : `pepiniere.md`, T708.
 
 **v16** : la bande de pierre de la rue de Rome vers (-150 ; 1042) recule de 35 cm (`recule`), les barrières des portes `arcade` et `rome` suivent leur nouveau point. 59 967 triangles au pire. Détail : `pepiniere.md`, T708, suite.
+
+## T710 : paquet v17, porte vers la rue Pasquier (28 déc.)
+
+La rue Pasquier au sud du boulevard et l'est de la rue des Mathurins restent dessinées ici tant que `mathurins` n'est pas montré, puis partent (annexe `augustin-mathurins`, `garde`). Place trouvée sans toucher aux plafonds : relevé des triangles jamais vus repris des yeux des lieux voisins et ajouté à l'ancien, vue de repli du boulevard à 300 pixels au lieu de 180, `coupe.juste`. Les deux théâtres de la rue des Mathurins sont « faits » : c'est `mathurins` qui les dessine. 59 510 triangles au pire (59 967 en v16), 2 070 852 octets.

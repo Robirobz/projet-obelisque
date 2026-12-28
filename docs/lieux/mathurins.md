@@ -58,3 +58,45 @@ Paquet v5, toujours `horsJeu` (lien `augustin` à faire). Kochibo et Nusalira (T
 ## T672
 
 Paquet v6 : les toits et murs de fond des copies des façades de la rue Tronchet partent quand `tronchet` est montré (`oter` de l'annexe) ; 998 232 octets, 25 414 triangles au pire, 19 appels. Les maisons du bout fermé de `tronchet` ne suivent pas encore celles du lieu (`rues-liaison.md`, « T672 »).
+
+## T710 : la rue Pasquier, jusqu'au boulevard (28 déc.)
+
+Paquet v7. Le lieu continue par la rue Pasquier et ouvre sur `augustin` à la bouche du boulevard Haussmann (-231,5 ; 947,65), à pied et en voiture, et non au bout de la rue des Mathurins.
+
+- **Pourquoi là.** `augustin` était à 59 965 triangles sur 60 000 et à 99 % de ses octets : il ne pouvait rien recevoir. La rue Pasquier, sa façade est, la grille du square et les deux angles sud passent à `mathurins` (58 % de triangles libres) ; `augustin` n'y perd que ce qu'il dessinait déjà, et seulement quand `mathurins` est montré.
+- **Partage** (repère de la porte, u vers l'est, v vers le boulevard) : à `mathurins`, la chaussée et les trottoirs entre u -7,85 et la façade est, le carrefour, la brasserie jusqu'à son mur mitoyen (u -33,86), l'îlot des nos 43 à 50 au sud de la ligne x = 30 du lieu. À `augustin`, le square, l'angle Haussmann, la rue de l'Arcade au nord de cette ligne. Une seule façade par endroit, fermé ou ouvert (`t710-mathurins.test.mjs`).
+- **Rue Pasquier** (`tools/lieux/commun/rue_pasquier.py`) : commerces d'après photos (`details-mathurins.md`), grille de fonte sur socle, lanternes, huit voitures garées à l'est, terrasse de la brasserie. Terrasses de la rue : de vraies chaises (`sieges`, 17 places au devant libre).
+- **Deux bordures coupées au bord du relevé** (`COUPEES`) : sans le prolongement de celle du square, la chaussée prenait tout le square et la feuille du sol pesait 280 Ko de plus.
+- **Voitures garées** contre la bordure sud (x -2,05) ; deux d'entre elles, entre 130 et 152 m, tenaient la seule file là où le trottoir avance jusqu'à x -1,3 : une voiture s'y coinçait (vu à la sonde), retirées.
+- **Vue lointaine** (annexe `mathurins-augustin`) : le square, la chapelle, ses arbres et le boulevard, vingt-deux yeux nommés, panneaux entiers (`paires`) et le bout provisoire de la rue qui ne cache plus rien (`sans_murs`) : la chapelle était à moitié dessinée et le côté sud du square donnait sur le ciel.
+- **`augustin`, l'économie** : triangles jamais vus relevés à neuf en plus de l'ancien relevé (`caches.txt`, +84), vue de repli du boulevard à 300 pixels au lieu de 180, découpe qui ne partage que les triangles entrant vraiment dans la boîte (`coupe.juste`, `moteur.md`).
+- **Angle de la rue de l'Arcade** : un pan de 60 cm, trop court pour une maison, laissait voir le ciel entre deux façades ; fermé par un panneau de pierre (`PAN`), gardé par `t710-mathurins`.
+- **Mesuré** (`lieu.mjs`, rendu logiciel) : `mathurins` v7 1 164 284 octets (56 %), 866 874 téléchargés, 40 472 triangles au pire (67 %), 26 appels, 19,1 Mio ; annexes 278 244 octets et 1,73 Mio. `augustin` v17 2 070 852 octets, 1 548 467 téléchargés, 59 510 triangles au pire (59 967 en v16), 42 appels (exception écrite, inchangée).
+- **Sondes** (rendu logiciel, 844 × 390, photos et personnages chargés, catalogue ouvert le temps de la sonde) : aller et retour par les deux portes, à pied au manche et au volant, sans choc ni arrêt en voiture ; au pire 146 appels (-231 ; 934) et 246 487 triangles ; aucune erreur de page.
+- **Limites** : rien sur iPhone, temps d'image non mesuré ; la rue des Mathurins à l'ouest du square et la rue Pasquier au sud du carrefour restent fermées par des barrières ; le côté est de la rue Pasquier n'a que deux occupants dessinés (c'est ainsi sur les photos) ; noms du jeu de la rue Pasquier pas cherchés un par un ; porte fermée, les arbres du square sont des feuillages sur des troncs plats ; de nuit, non regardé.
+
+## T714 : correction après relecture, au catalogue (28 déc.)
+
+Paquets `mathurins` v8, `augustin` v18, `tronchet` v22 ; annexes `mathurins-augustin` v2, `augustin-mathurins` v2, `tronchet-mathurins` v2, `tronchet-vignon` v2. `horsJeu` ôté. `vignon` garde le sien.
+
+- **Façades d'`augustin` sur nos commerces** tant qu'`augustin` n'est pas montré : l'annexe v1 avait été bâtie avant la dernière coupe d'`augustin` et gardait ses façades de brouillon. Rebâtie après lui (`lieu.py tronchet augustin mathurins --tours`). Essai : le lieu montré seul.
+- **Bouche Tronchet** : boîte tournée de `retirer` sur toute la rue (le sol n'était trié que par centre de triangle), et `net` pour le pan de mur à cheval sur la porte, 30 cm devant Marionnette. Un sol et un seul de 0 à 40 m.
+- **Porte fermée, les mêmes immeubles** : `maisons_fixes` d'`augustin` et de `tronchet` reprises de nos rangées (et de celles de `vignon`), et une `bande` peinte de nos rez-de-chaussée (`moteur.md`). La façade de la rue Pasquier seule pèse environ 3 000 triangles ; `augustin` en a 440 de libres : la bande en prend 14. Elle est plate : les balcons filants, les drapeaux et l'épaisseur des devantures n'arrivent qu'à l'ouverture. Le milieu du sud du carrefour garde ses arcades. `portee` 90 dans `augustin` (à 100, 44 appels en (-331 ; 924) pour une exception de 43).
+- **`tronchet`** : le pan d'`haussmann` en travers de la rue des Mathurins est ne passe plus dans sa vue lointaine (`voisin.ecarter`). À l'ouest, aucun mur d'un voisin ne coupe la rue quand ses lieux sont montrés ; reste, dans `haussmann` v19, `repli-murs-dos` en travers à s 25 à 28 (le bout fermé d'avant), dessiné quand `haussmann` est montré sans `tronchet`.
+- **Trottoir sud** : plus de corbeille (`corbeilles_cote` 1), le relevé n'en a qu'au nord.
+- **Coin du boulevard** : deux potelets en double ôtés et un d'`augustin` qui rejetait le marcheur vers le bord de l'aire, sans issue, en (-238,6 ; 946,3) ; le feu du même trottoir aussi (`sans_feux`), qu'on ne contournait que par la chaussée ; la barrière provisoire du trottoir est laissait une moitié de ses lisses en biais (`net`).
+- **Feuillages du square** : 95 demi-cartes de la vue lointaine et 6 du lieu, d'où les bords droits ; cartes entières (`paires` 2).
+- **Enseignes** : « Les Tambourins » au no 36 ; « PHARMACIE » entière (sa croix en drapeau, sur une devanture de 3,6 m, passait devant) ; Aroma-Sphère en trois devantures (l'enseigne, « Atelier des Mélanges », « Savons et Bougies »).
+- **Voile gris dos à une vitrine** : le même dans `main`, rue Tronchet (dos aux deux rives, vers y 780 et 853) : la glace entre la caméra et le joueur ne s'efface pas. Moteur, pas touché.
+- **Mesuré** (`lieu.mjs`) : `mathurins` 40 352 triangles au pire, 26 appels, 1 175 472 octets, 19,2 Mio ; `augustin` 59 560, 42 appels, 2 071 448 octets, annexes 3,97 Mio sur 4 ; `tronchet` 55 334, 39 appels, 1 827 524 octets, 23,9 Mio.
+- **Sondes** (rendu logiciel, 844 × 390) : à pied et au volant, aller et retour, sans arrêt ni choc ; au plus 129 appels en trajet (retour en voiture, (-199 ; 875)) et 236 517 triangles.
+- **Essai** : `t714-mathurins.test.mjs`, neuf cas ; huit échouent sur les paquets d'avant. `lieu/cadre.mjs` (caméra, T425) ôte maintenant ce qu'un voisin montré remplace, comme le jeu : il dessinait nos copies de la rue Tronchet par-dessus elle.
+- **Limites** : rien sur iPhone, temps d'image non mesuré ; la bande de `vignon` dans `tronchet` n'est chargée qu'une fois `vignon` au catalogue, pas vue en jeu.
+
+## T724 : enseignes à la règle du 28 déc., fusion de `main` (28 déc.)
+
+Paquets `mathurins` v9, `augustin` v20, `tronchet` v24 ; annexes `mathurins-augustin`, `augustin-mathurins`, `tronchet-mathurins` v3, `tronchet-vignon` v4.
+
+- **Noms** (tableaux de `details-mathurins.md`) : ceux de T722 sur la rue ; au no 36 le théâtre reprend son nom (« Les Mathurins ») ; rue Pasquier, Aroma-Zen (table unique ; « Atelier des Mélanges » et « Savons et Bougies » restent les deux autres vitrines du même magasin), Lancelot, la brasserie Le Louis XVI (réel) ; Hakomidi reste inventé (enseigne non lue).
+- **Porte fermée** : les bandes peintes d'`augustin` et de `tronchet` sont refaites depuis ce paquet, donc les mêmes noms des deux côtés.
+- **Écarts avec v8** : les devantures (largeur des enseignes) et leur feuille, 1024 × 448 au lieu de 480 ; tout le reste est identique.

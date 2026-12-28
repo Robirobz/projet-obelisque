@@ -8423,6 +8423,21 @@ Détail : `docs/lieux/rues-liaison.md` et `havre.md`, « T684 ». Moteur : le se
 `main` fusionné dans la branche des rues de liaison. Moteur : les blocs à `portee` (`main`) et les annexes / `cadrerZones` (nous) sont gardés tous deux, dans le jeu et dans `test/lieu/regles.mjs`. Rangs 26 à 29, `ZONES_PROTO` 13. Paquets : `augustin` v12, `tronchet` v20, `havre` = v17 de `main` (porte vers `pepiniere` laissée : 43 appels au lieu de 38 ; `t606-cour-de-rome` retiré, dans l'historique à 6d704ee6). `cadrerZones` passe avant `regarderDevant` dans `jeu/rendu.ts` (`t263` l'exige juste avant le tracé ; il échouait déjà sur la branche). Sonde (rendu logiciel, `zones=1&proches=0&hd=0`) à huit endroits de la Madeleine à la cour de Rome : 33 à 136 appels, aucune erreur de page. Non vérifié : iPhone, temps d'image, `multi`, `regression`.
 
 
+## T710 — La rue des Mathurins ouverte jusqu'au boulevard par la rue Pasquier (28 déc. 2026, builder-visual, branche locale `t710-mathurins`)
+
+`mathurins` v7 et `augustin` v17 (par-dessus le v16 de T708). Détail : `docs/lieux/mathurins.md`, « T710 » ; clés d'annexe `coupe.juste` et `sans_murs` : `docs/lieux/moteur.md`.
+
+- La place dans `augustin` vient de `coupe.juste` (198 triangles de coupe au lieu de 548), pas d'un plafond relevé.
+- Porte fermée, trois causes différentes de ciel au travers : le bout provisoire de la rue cachait la vue lointaine à son propre calcul (`sans_murs`), des panneaux de façade à moitié gardés (`paires`), un pan de 60 cm trop court pour une maison (`PAN` dans `rue_pasquier.py`).
+- Une bordure du relevé coupée au bord du cadre laisse la chaussée remplir ce qu'elle fermait : la prolonger (`COUPEES`), +282 Ko sinon.
+- Essais catalogue ouvert : 91 fichiers sur 91. Un premier passage, machine chargée, en avait donné quatre en échec par dépassement de temps : relancer avant de corriger (`--maxWorkers=3`).
+## T709 — la rue Vignon reliée à la place de la Madeleine (28 déc.)
+
+Détail, mesures et reste à faire : `docs/lieux/vignon.md`, « T709 ». Outils neufs : `tools/lieux/commun/seze.py`, `aplats.py`, `style.debouches` et `style.aplats_voisin` dans `brouillon.py`, `masque` au catalogue. Essai neuf : `client/test/t709-seze.test.mjs`.
+
+## T711 — rue Vignon : bouts fermés, bouche de la rue Tronchet, barrières (28 déc.)
+
+Détail et mesures : `docs/lieux/vignon.md`, « T711 ». `aplats.py` construit les commerces d'un bout fermé avec le code des vraies devantures ; `style.enseignes_voisin` ; `bord` de `shared/portes.ts` part de la porte ; `ETAPES` de `t550-conduite.mjs` recompté au chantier ; essai neuf `client/test/t711-bouts.test.mjs`. `vignon` reste `horsJeu`.
 ## T720 : constructions des lieux plus rapides, une boucle en Rust (28 déc. 2026)
 
 Mesure de départ (échantillonnage de 25 lieux, 3 730 s) : `voisin._voir` 69 %, `sol_rue.roues` 5,7 %, `fiches.fiches` 3,1 %, `atlas_quais.mur` 2,1 %, `opera.bosse` 1,9 %, `atlas_monuments.assises` 1,7 %.
@@ -8492,6 +8507,13 @@ Secondes par lieu (4 constructions à la fois, 4 cœurs, une seule mesure) :
 - **Fusion de `main`** (PR #289, `pepiniere`, `augustin` v16, `havre` v19) après la marche : conflits de texte et `voisin.py` (paramètres des deux côtés gardés) ; `maubeuge2` et `peletier` rebâtis avec l'outil réuni, identiques à l'octet.
 - **Non vérifié** : appels et triangles avec les gens proches et les photos ; nuit ; temps d'image ; iPhone ; en ligne (serveur à redéployer). Non lancé : suites de rendu, vitest entier.
 
+## T714 — `mathurins` corrigé après relecture et mis au catalogue (28 déc. 2026, builder-visual, branche locale `t714-mathurins`)
+
+Détail, mesures et limites : `docs/lieux/mathurins.md`, « T714 ». Clés neuves : `net`, `bande`, `paires` 2 (annexes, `docs/lieux/moteur.md`), `corbeilles_cote`, `voisin.ecarter` (`fiche.md`). Outil neuf : `tools/lieux/commun/bande.py`.
+
+- Une annexe bâtie avant la dernière coupe de son voisin est fausse sans qu'aucun essai ne le voie : `--tours` (T717) la refait. Regarder aussi chaque lieu montré seul.
+- Un maillage trié par centre de triangle laisse une moitié de panneau dès qu'un bord le traverse : quatre des défauts de la relecture (mur, barrière, sol, feuillages) viennent de là.
+- Pour vérifier qu'un essai échoue sur l'ancien paquet : le renommer et réécrire son numéro de version dans son en-tête, sinon la lecture le refuse avant l'essai.
 ## T721, T722 : noms des enseignes, plus proches des vrais (28 déc. 2026)
 
 Demande : « Carrouf » partout, puis une ou deux lettres d'écart au plus pour chaque marque, sauf bon jeu de mots ; les petits indépendants sous leur vrai nom. Fixés par le propriétaire : Décathlan, Burger Kinq, Quik, Oranje, Leroy Mage, Carrouf.
@@ -8502,6 +8524,18 @@ Demande : « Carrouf » partout, puis une ou deux lettres d'écart au plus pour 
 - **Tailles** : de -29 452 octets (`vignon`) à +2 560 (`rohan`) ; aucun appel de dessin en plus.
 - **Essais** : `client/test/lieu/marques.mjs` lit la table ; `t553-commerces`, bloc « T722 », avec ses cas faux (nom identique, trop loin, deux noms pour une marque). `t502`, `t569-siege`, `t622`, `t651` à `t656`, `t706` ne gardent plus de noms ni de version en dur.
 - **Non fait** : INPI non consulté, noms non cherchés sur le web pour la plupart ; à une ou deux lettres le risque de contestation est plus fort qu'avant.
+## T724 : la rue des Mathurins et les noms d'enseignes de T722 réunis (28 déc. 2026, branche locale `t716-mathurins`)
+
+Fusion de `main` (T721, T722) dans la branche de T709 à T714. Sources résolues à la main, paquets rebâtis, jamais fusionnés.
+
+- **Paquets** : `mathurins` v9, `augustin` v19, `tronchet` v23, `madeleine` v9, `royale` v28, `vignon` v9 (toujours `horsJeu`) ; annexes `mathurins-augustin`, `augustin-mathurins`, `tronchet-mathurins`, `tronchet-vignon` v3, `tronchet-vignon-vignon`, `vignon-tronchet-vignon`, `madeleine-vignon`, `vignon-madeleine` v2. Tous les autres paquets sont ceux de `main`, au bit près.
+- **Contre la branche d'avant, maillage par maillage** : changent les devantures, leur feuille et les bandes peintes. `royale-mobilier` (160 triangles) : ce sont les caissons des enseignes, à la largeur du nom ; l'écart que T722 n'expliquait pas. Deux écarts sans enseigne, déjà là en rebâtissant les sources d'avant la fusion : l'ordre des triangles de `vignon-sol` et `vignon-bordures-00`, et 8 triangles de plus dans `loin-tronchet-murs` et `-murs-b` de `madeleine` (T714 avait changé les maisons de `tronchet` sans rebâtir la place).
+- **Un demi-panneau d'enseigne partait avec le bac de la rue Vignon** (Éden Parc, vu par `t553-commerces` et `t672-bouches`) : une boîte `ferme` prenait aussi ce qui est au-dessus du bac, dès que le voisin est montré ; le nom plus court y a fait tomber un triangle. `annexe.py` : avec `garde` et sans `bande`, un triangle tout entier au-dessus de 1,6 m n'est plus pris par `ferme` ; reviennent aussi dix demi-panneaux de corniche, de mur et de pierre de la même maison.
+- **`npm run raccord`** (paquets livrés) : `tronchet`–`mathurins` et `augustin`–`mathurins`, trois contrôles bloquants chacun, tous « déjà là » contre la branche d'avant (`--ref=t714-mathurins`), aucun pire.
+- **Au pire par lieu** (`lieu.mjs`) : triangles `mathurins` 40 352, `augustin` 59 560, `tronchet` 55 334, `madeleine` 59 512, `royale` 36 556, `vignon` 58 485 ; appels inchangés (26, 42, 39, 47, 30, 27) ; aucun plafond relevé.
+- **Vu en jeu** (sonde, rendu logiciel, photos et personnages chargés), bouche Tronchet et carrefour Pasquier, porte fermée puis ouverte : mêmes noms dans les deux états, 94 appels et 207 396 triangles au plus sur dix-sept vues. Restent, déjà là avant la fusion : la bande peinte est plus claire que la vraie devanture au nord de la bouche Tronchet ; porte ouverte, le bandeau blanc de Marionneau s'arrête au bout du nom, 1,4 m avant l'angle (coupe de `mathurins` sous `tronchet`).
+- **Non lancé** : suites de rendu, vitest entier. **Non vérifié** : iPhone, temps d'image, nuit ; le bout fermé de `vignon` dans `tronchet`, en jeu.
+- **Suite, même jour** : fusion de la reprise de T722 (22 noms de plus, fa3cf022). `augustin` v20, `vignon` v10, `tronchet` v24 (les enseignes de `vignon` lues de sa porte fermée) et `tronchet-vignon` v4 ; `mathurins`, `madeleine`, `royale` rebâtis sans un octet d'écart. Enseignes seules.
 ### T722, reprise après relecture (28 déc. 2026)
 
 - **Noms** : 22 noms à une ou deux lettres du vrai (19 marqués « (réel) » à tort, La Poste absente de la table, Pitaya et Nicolas dont le premier nom de jeu disait autre chose). La table passe de 415 à 435 paires ; 410 lignes « (réel) » restent. Liste : table unique de `docs/lieux/commerces.md`.

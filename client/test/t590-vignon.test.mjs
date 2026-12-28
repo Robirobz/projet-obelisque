@@ -21,7 +21,7 @@ describe('T590 : commerces de vignon', () => {
     expect(blocs.length).toBe(2);
     for (const b of blocs) { expect(b.portee).toBe(200); expect(b.tri).toBeGreaterThan(1000); }
     expect(noms.filter(n => n.includes('boutiques-verre')).length).toBe(1);
-    expect(noms.filter(n => n.includes('boutiques-soleil') || n.includes('boutiques-relief') || n.includes('-volumes')).length).toBe(0);
+    expect(noms.filter(n => !n.startsWith('loin-')).filter(n => n.includes('boutiques-soleil') || n.includes('boutiques-relief') || n.includes('-volumes')).length).toBe(0);
     expect(paquet.tex.some(t => t.nom === 'boutiques' && t.l === 1024)).toBe(true);
   });
 });

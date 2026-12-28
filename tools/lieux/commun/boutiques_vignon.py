@@ -146,7 +146,7 @@ LISTE = [
     ('GE', 183, 3.6, 'bimbam', "BIM'S", 'grill', 'T', 'C', dict(c=(70, 44, 30), l=(240, 150, 50))), ('GE', 190, 4.6, 'parure', 'ART & FASHION', 'bijoux', 'T', 'A', {}),
     ('GE', 195.5, 6, 'siege', 'ESPACE ET MOBILIER', 'meubles', 'T', 'J', dict(c=(176, 40, 36), l=BLANC)), ('GE', 201, 4, 'louer', None, 0, 0, 0, {}),
     ('GE', 208, 4, 'nonna', 'Novettino', 'bio', 'E', 'F', dict(c=(30, 50, 120), l=OR, g='main', pieces=('bocaux', 'pains'))), ('GE', 213, 4, 'cuticules', "L'ANGLERIE", 'beaute', 'T', 'E', dict(c=(240, 240, 238), l=(226, 80, 130))),
-    ('GE', 222, 6, 'medina', 'Casablanca', 'tables', 'T', 'B', dict(g='main')), ('GE', 230.5, 8, 'encore', 'PIÙ PIÙ', 'tables', 'T', 'D', dict(c=(20, 120, 130), l=(240, 206, 70))),
+    ('GE', 222, 6, 'medina', 'Casablanca', 'tables', 'T', 'B', dict(t=(0.75,), g='main')), ('GE', 230.5, 8, 'encore', 'PIÙ PIÙ', 'tables', 'T', 'D', dict(c=(20, 120, 130), l=(240, 206, 70))),
     ('GE', 243, 5, 'hikaru', 'GENJI SUSHI', 'comptoir-japonais', 'T', 'K', dict(c=(110, 104, 96), l=BLANC)), ('GE', 257, 8, 'eglantine', "ODETTA", 'chocolat', 'E', 'E', dict(p=True, l=(50, 46, 44), g='plume', pieces=('macarons2', 'plateaux', 'macarons'))),
     ('GE', 284, 30, 'carreazur', "Le Carré d'Ancre", 'vide', 'P', 'K', dict(c=(62, 62, 64), st=(206, 40, 40), l=BLANC, g='main', pieces=('timbres', 'papiers'), fond='f-gris', bas=0.5)),
     # --- rue de Sèze, côté nord puis côté sud

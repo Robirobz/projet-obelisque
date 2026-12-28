@@ -4,7 +4,7 @@ To ADD a place: skill `.claude/skills/ajouter-un-lieu/SKILL.md`. 16,000 bytes at
 
 ## What a zone is
 
-More ground behind an exit of the square: an entry in `ZONES` (its fiche `tools/lieux/<nom>/fiche.json` generates `shared/lieux/`, for page and server) and a pack `client/public/zones/<nom>-v<n>.txt` fetched on approach. `horsJeu`: not in the game. Open: rue Royale, Madeleine, the Champs-Élysées to the Arc (`champs`, `rondpoint`, `elysees`, `georgev`, `etoile`: cars), rue Tronchet, bd Haussmann and Malesherbes, Opéra, La Fayette, Le Peletier, Maubeuge to the viaduct, rue du Havre, rue d'Amsterdam, place de Clichy, Saint-Augustin (chained), Tuileries, Louvre (on foot, chained), Rivoli, Rohan, quai, galerie, Vendôme (cars). Owner: start-up unchanged, no black screen, exits closed until ready, a budget per zone, no cost in fluidity.
+More ground behind an exit of the square: an entry in `ZONES` (its fiche `tools/lieux/<nom>/fiche.json` generates `shared/lieux/`, for page and server) and a pack `client/public/zones/<nom>-v<n>.txt` fetched on approach. `horsJeu`: not in the game. Open: rue Royale, Madeleine, the Champs-Élysées to the Arc (`champs`, `rondpoint`, `elysees`, `georgev`, `etoile`: cars), rue Tronchet, bd Haussmann and Malesherbes, Opéra, La Fayette, Le Peletier, Maubeuge to the viaduct, Mathurins, rue du Havre, rue d'Amsterdam, place de Clichy, Saint-Augustin (chained), Tuileries, Louvre (on foot, chained), Rivoli, Rohan, quai, galerie, Vendôme (cars). Owner: start-up unchanged, no black screen, exits closed until ready, a budget per zone, fluidity kept.
 
 ## Engine rules
 
@@ -127,9 +127,9 @@ A place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Notabl
 
 ## Checks
 
-Vitest (`client/test/`; see `docs/lieux/`).
+Vitest (`client/test/`).
 
 - `notables.test.mjs`, `lieu.test.mjs` (`controle.md`), `lieu/` (its rules), `lieux.test.mjs` (fiche, catalogue, packs), `lieu.mjs` (`--court`, `--vue`, `--images`; `--neuf` warns above 75 % of a budget).
-- Engine: `zones.test.mjs` (pack, budgets, hub names), `zones-moteur.test.mjs` (gate, levels, two zones), `zones-cycle.test.ts`, `zones-mobiles`, `t494`, `t710-rangs` (`.test.mjs`), `zones-chaine`, `zones-boucle` (`.test.mjs`), `t383-`, `t389-`, `t402-`, `t455-raccord`, `t499-chaine`, `t504-boucle`, `t695-niveau`, `t582-carrefour` (`t582-essai.mjs`), `t608-carrefour`, `t600-annexes`, `t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans`, `t633-opencities`, `t625-raccord`, `t680-`, `t681-`, `t685-`, `t686-raccord`, `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-`, `t550-portes`, `t668b-portes`, `t551-finitions`, `t571-pignons`, `t571-rues`, `t602-rasant`, `t651-` to `t656-`, `t678-debouches`, `t720-voir`, `t606-`, `t682-`, `t680-bordures` (`.test.mjs`), `relais.test.mjs`.
+- Engine: `zones.test.mjs` (pack, budgets, hub names), `zones-moteur.test.mjs` (gate, levels, two zones), `zones-cycle.test.ts`, `zones-mobiles`, `t494`, `t710-rangs` (`.test.mjs`), `zones-chaine`, `zones-boucle` (`.test.mjs`), `t383-`, `t389-`, `t402-`, `t455-raccord`, `t499-chaine`, `t709-seze`, `t504-boucle`, `t695-niveau`, `t582-carrefour` (`t582-essai.mjs`), `t608-carrefour`, `t600-annexes`, `t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans`, `t633-opencities`, `t625-raccord`, `t680-`, `t681-`, `t685-`, `t686-raccord`, `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-`, `t550-portes`, `t668b-portes`, `t551-finitions`, `t571-pignons`, `t571-rues`, `t602-rasant`, `t651-` to `t656-`, `t678-debouches`, `t720-voir`, `t606-`, `t682-`, `t680-bordures` (`.test.mjs`), `relais.test.mjs`.
 - Places: `t6*-amsterdam`, `t6*-clichy`, `havre`, `tuileries.test.mjs`, `t285`, `t287` (garden); `t260`, `t271`, `t282`, `t284`, `t302` (rue Royale) (`.test.mjs`).
 - `zones.mjs` (browser).
