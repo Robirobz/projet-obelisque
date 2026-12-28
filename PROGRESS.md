@@ -8635,3 +8635,12 @@ Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/perso
 - Premier passage à six : cinq lots en 3 à 4 min 30, le cinquième en 15 min 45. `lieu.test.mjs` y contrôlait les 35 lieux en se chargeant, temps que le rapport JSON de vitest ne compte pas ; `durees.mjs` le compte désormais.
 - 98 % de ce temps : `boiteAire` rappelée pour chaque point dans `client/test/lieu/chaine.mjs`. Boîtes gardées (valeurs relues, un essai peut les abîmer sur place) et aires hors de portée écartées d'emblée : 554 s à 75 s ici. Mêmes défauts que l'ancienne version sur 24 catalogues, 23 abîmés au hasard.
 - Suites de rendu non lancées (aucun code du jeu touché).
+
+## T727 : quota d'écritures et traces effacées (28 déc., branche `claude/confident-thompson-t4sq1d`)
+
+- Règles, limites et essais : `docs/domaines/reseau.md`. Le propriétaire a écarté un plafond global et l'écriture du seul top 3.
+- `deposer` lit tout (pseudo, doublon, meilleur temps) avant la première écriture : c'est ce qui permet de refuser sans rien écrire et de ne compter que ce qui s'écrit.
+- Trouvé en route et corrigé : un temps annulé, renvoyé par son auteur, revenait au tableau en mémoire jusqu'à la relecture suivante (5 min).
+- Page : un 429 arrêtait la boucle d'envoi, les épreuves suivantes n'étaient pas essayées ; elles le sont maintenant.
+- Essais : `t727.test.mjs`, 13 sur 13 avec un Postgres 16 local (12 échouent sur les sources d'avant, le treizième, l'effacement manqué sur Postgres, y passe : il n'y avait rien à effacer) ; `leaderboard.test.mjs`, 16 sur 16 sur la même base.
+- Non vérifié : Neon, TLS, serveur en ligne, iPhone. Non lancé : vitest entier, `multi`, rendu.
