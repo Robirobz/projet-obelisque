@@ -8854,3 +8854,35 @@ Les gens qui bougent sont compris. **Limite** : si le paquet arrive tard (résea
 **Coût** : 33 à 34 appels, 59 505 triangles au pire inchangés, 2 024 040 à 2 026 900 octets, +1 appel aux quatre vues regardées (59 à 64 appels). Temps d'image non mesuré.
 
 **Essais** : deux de plus dans `t580-grilles`, en échec sur v21. `t287` (témoin des haies basses) comptait les arceaux dans le feuillage : il les ôte maintenant aussi ; `tuileries.test` connaît la feuille `fer`.
+
+## T580 / B878 : rive gauche des quais, `quai` v5 et `galerie` v6 (28 déc., builder-visual)
+
+**Cause.** Le mur d'en face plongeait dans l'eau au ras des façades : le quai bas, large de 20 à 30 m, manquait. Les deux péniches étaient donc contre le mur, à 147 m du joueur, et le mur était un plan d'une couleur. Trois images de maison servaient à toute la rive.
+
+**Fait.** `tools/lieux/commun/berge_gauche.py` : mur en deux images de 16 × 8 m (contreforts et gargouilles ; baies cintrées à grille), coupées par le bas ; quais bas, bordures, volées, boîtes de bouquinistes, promeneurs en prismes, 22 bateaux, arbres de la Ville à leur hauteur. `rive_gauche.py` : six modèles de maison, Tessé, Beaux-Arts, bouts de rue percés. Les images de la rive passent de 17-19 à 12-14 px/m : l'échelle de l'atlas monte de 0,878 à 1,005 (`quai`) et de 0,754 à 0,766 (`galerie`), donc rien de proche ne perd en netteté.
+
+| | `quai` v4 → v5 | `galerie` v5 → v6 |
+|---|---|---|
+| Octets | 843 764 → 975 136 | 1 437 780 → 1 553 940 |
+| Téléchargés | 624 410 → 722 533 | 1 070 086 → 1 156 691 |
+| Triangles | 17 510 → 27 076 | 46 076 → 57 398 |
+| Appels du lieu | 29 → 29 | 36 → 36 |
+
+À l'écran, mêmes poses (rendu logiciel) : appels égaux ou +1 (gens compris), triangles +6 800 à +15 900 (le plus : x 700, 77 534 → 93 412). Temps d'image non mesuré.
+
+**Pièges.** Un arbre du voisin hors de `loin-<voisin>-arbres` serait dessiné deux fois une fois l'autre lieu ouvert (`t506-lieux-louvre`, 7). La pente de l'eau casse à x 110 et 330 : le quai bas a un sommet à ces deux abscisses, sinon il s'écarte de 25 cm.
+
+**Essai.** `t580-rive-gauche.test.mjs` : quai bas présent en onze points, bateaux (nombre, longueur, hauteur, distance, mêmes des deux côtés), maisons voisines différentes. Ses trois cas échouent sur les paquets d'avant.
+
+**Porte.** Le quai fermé vu de la place (x 20) montre encore la rive de la page ; à l'ouverture, arbres et bateaux d'en face apparaissent à 190 m environ. `quai-loin` ne dessine que la rive droite, inchangée : pas de retouche.
+
+## T580 / B1056, B1055, B1054, B1065 : passage de l'Horloge, ligne blanche, arceaux, `raccord` (28 déc., builder-visual)
+
+Paquets corrigés en place, sans rebâtir (B1041) : `louvre` v9, `tuileries` v23, `carrousel` v6. Règles : `docs/lieux/louvre.md`, `tuileries.md`, `controle.md`.
+
+- **B1056** : écart moyen dans l'arche, porte fermée contre ouverte, avant puis après : 60 m 25,1 → 19,2 niveaux, 30 m 42,3 → 19,7, 14 m 29,0 → 8,3, 6 m 28,9 → 6,7, 4 m à gauche 40,8 → 11,1, à droite 39,3 → 9,0 (mesuré avant la dernière retouche de la lanterne). Triangles 58 634 → 58 653 dans le paquet (hors modèles posés) ; image du palais 192 996 → 220 562 octets, même taille en mémoire.
+- **Copie du quai (`loin-galerie`)** : 79 triangles à l'ombre et 25 de fonte changent de point de feuille ; écart 25 m 1,3 → 1,0 % des pixels, 12 m 2,5 → 1,9, 12 m en biais 4,0 → 2,9, 5 m 4,9 → 3,4, 5 m en biais 5,6 → 4,2. Le reste est la rive gauche de `galerie` v6 : B1066.
+- **B1055** : cause, le cylindre de ciel que reflètent les bassins (rayon + 12 m, enterré), dont le bord haut était à zéro tout rond, au plan du sol. Bord descendu à -6 cm : 104 sommets dans `tuileries`, 154 dans `carrousel`, 45 dans `louvre`. Pixels clairs isolés du sol devant (583 ; 60) : 52 → 0, 74 → 0, 54 → 1, 10 → 6 aux quatre caps regardés.
+- **B1054** : sur le jardin d'aujourd'hui, l'ancien générateur donnait 1 086 triangles et aucun arceau, le nouveau 1 141 et 62, comme le paquet publié : pas de reconstruction.
+- **B1065** : `test/lieu/reference.mjs` prend le parent quand la référence contient déjà la branche, et chaque message nomme la référence et son commit.
+- Essais, tous en échec sur les anciens paquets remis à la version attendue (six échecs) ou sur `carrousel` privé de ses arceaux : `louvre.test.mjs` (deux), `t580-grilles.test.mjs` (quatre), `b1065-reference.test.mjs`. Aucun essai de rendu lancé ; temps d'image non mesuré ; rien vu sur un iPhone.
