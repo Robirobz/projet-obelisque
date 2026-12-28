@@ -28,7 +28,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|---|---|
 | T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec): `docs/lieux/maubeuge.md` | review | builder-visual | Branch `claude/beautiful-volta-w5jxll`. Open to the viaduct. 28 Dec, « suites »: `opera` and the six places rebuilt, nothing stops a walker (walls, posts), no parked car over the kerb. Left: « Restes », B1047, B1012. Not run: rendering suites, whole vitest, iPhone, fresh review |
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | doing | builder-visual | Owner's go 28 Dec; merge once ready (owner) |
-| T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places): `docs/lieux/maubeuge.md` | review | builder-visual | Branch `claude/charming-gauss-d1gxvh`, level with `main` (PR #289). Open from boulevard Haussmann to the viaduct, one row per place below. Last pass 28 Dec: no player pocket left at the junctions, far views of the neighbours up to date, walked both ways. Left: « Restes ». Not run: rendering suites, whole vitest, iPhone |
 | T728 | Database structure needs @guillim (`livraison.md`) | review | builder | After H9 |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
 | T730 | Clichy ground (`clichy.md`) | review | builder-visual | - |
