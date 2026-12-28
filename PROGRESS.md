@@ -8513,6 +8513,9 @@ Secondes par lieu (4 constructions à la fois, 4 cœurs, une seule mesure) :
 - Mesuré : page 4 319,40 → 4 327,99 ko (+8,6 ko ; gzip 2 254,46 → 2 258,52) ; traces simulées : tour 158 caractères, étoiles 470, patinage 725, sprint 1 638, mass start 2 374, individuelle 2 939 ; aucun appel de dessin ajouté.
 - Postgres essayé contre un Postgres 16 local (tables, redémarrage, annulation en SQL, base injoignable) ; TLS et Neon non essayés. Carte du pseudo vue en capture à 844 × 390 et 667 × 210 (hauteur avec clavier), pas sur iPhone.
 - `relais.test.mjs` : le repère de synchronisation T194 est une bulle au lieu d'un `rec`, désormais ignoré.
+- **Suite de la relecture (28 déc.)** : stockage bloqué, pseudo et code tenus en mémoire, « Plus tard » tenu jusqu'à la page suivante, 422 dit au joueur, requête abandonnée sans `AbortSignal.timeout`, `statement_timeout` retiré, `v` contrôlé avant toute écriture, lecture qui chevauche une écriture. Onze essais échouent avec les sources d'avant.
+- Retours en piste : courses simulées à douze sorties par tour, 41 à 69 sauts (18 admis avant au sprint, 24 à l'individuelle et à la mass start, 12 sur la glace). Projeter le point de sortie sur toute la piste ne suffit pas : à 9 m du bord, une autre branche est souvent plus proche ; l'abscisse est donc suivie de point en point.
+- `multi.mjs` : Bob posé à x 30 (à x 34, trois personnes de la foule sont plus près de Chloé que lui). Non vérifié : Neon, TLS, iPhone ; non lancé par cette tâche : `multi`, rendu, vitest entier, Postgres local.
 ## T714 — `mathurins` corrigé après relecture et mis au catalogue (28 déc. 2026, builder-visual, branche locale `t714-mathurins`)
 
 Détail, mesures et limites : `docs/lieux/mathurins.md`, « T714 ». Clés neuves : `net`, `bande`, `paires` 2 (annexes, `docs/lieux/moteur.md`), `corbeilles_cote`, `voisin.ecarter` (`fiche.md`). Outil neuf : `tools/lieux/commun/bande.py`.

@@ -56,9 +56,10 @@ export function basePostgres(adresse: string): Base {
   const local = /^(localhost|127\.|\[::1\])/.test(url.hostname) || url.hostname === '';
   // les réglages TLS de l'adresse passeraient devant les nôtres : retirés, le certificat d'une base distante est toujours vérifié
   for (const k of ['sslmode', 'sslcert', 'sslkey', 'sslrootcert', 'uselibpqcompat']) url.searchParams.delete(k);
+  // pas de `statement_timeout` : il part à la connexion, et un pooler (l'adresse « pooled » de Neon) peut la refuser pour cela
   const pool = new pg.Pool({
     connectionString: url.toString(), ssl: local ? false : { rejectUnauthorized: true }, max: 3,
-    connectionTimeoutMillis: 10_000, query_timeout: 10_000, statement_timeout: 10_000, idleTimeoutMillis: 30_000,
+    connectionTimeoutMillis: 10_000, query_timeout: 10_000, idleTimeoutMillis: 30_000,
   });
   // une connexion au repos coupée par la base qui s'endort : sans écouteur, l'erreur arrêterait le serveur
   pool.on('error', () => {});

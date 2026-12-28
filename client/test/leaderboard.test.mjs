@@ -1,7 +1,7 @@
 // Le leaderboard (T706) de bout en bout sans navigateur : les envois de la page (jeu/envois.ts) contre les routes du serveur (server/leaderboard.ts),
 // en mémoire, et contre une vraie base Postgres quand LEADERBOARD_PG en donne une (vide) ; sinon ce bloc est sauté. En `.mjs` pour que tsc ne suive pas
 // les imports du serveur (ses types de Node gagneraient tous les essais).
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it, vi } from "vitest";
 import { baseMemoire, basePostgres } from "../../server/base";
 import { origineTemps, ouvrirLeaderboard } from "../../server/leaderboard";
 import { serveurHttp } from "../../server/page";
@@ -27,7 +27,7 @@ const memoire = () => {
 let graine = 1;
 /** Un téléphone ; `reseau.coupe` : hors ligne. */
 function telephone(url, m = memoire()) {
-  const reseau = { coupe: false }, vu = { demandes: [], codes: [], attentes: [] }, g = graine++;
+  const reseau = { coupe: false }, vu = { demandes: [], codes: [], attentes: [], refus: 0 }, g = graine++;
   const e = creerEnvois({
     api: url,
     memoire: m,
@@ -36,7 +36,8 @@ function telephone(url, m = memoire()) {
     aller: (u, o) => reseau.coupe ? Promise.reject(new Error("hors ligne")) : fetch(u, o),
     plusTard: (f) => vu.attentes.push(f),
     demander: (p) => vu.demandes.push(p),
-    reserve: (n, c) => vu.codes.push([n, c])
+    reserve: (n, c) => vu.codes.push([n, c]),
+    refuse: () => vu.refus++
   });
   return { e, m, reseau, vu };
 }
@@ -73,7 +74,7 @@ describe("solo", () => {
   it("sans serveur (artefact) : ni envoi, ni carte, ni record absolu", () => {
     const vu = [], e = creerEnvois({ api: null, memoire: memoire(), version: "", alea: (n) => new Uint8Array(n), aller: () => {
       throw new Error("jamais");
-    }, plusTard: () => vu.push(1), demander: () => vu.push(2), reserve: () => vu.push(3) });
+    }, plusTard: () => vu.push(1), demander: () => vu.push(2), reserve: () => vu.push(3), refuse: () => vu.push(4) });
     void e.ouvrir();
     expect(e.noter("tour", tour.s, tour.tr)).toBe(false);
     expect(e.absolu("tour")).toBeNull();
@@ -89,6 +90,83 @@ describe("solo", () => {
     t.e.noter("tour", tour.s, tour.tr);
     await jusqua(() => t.vu.attentes.length > 0);
     expect(t.m.getItem("obelisque.envois")).toContain("tour");
+  });
+});
+describe("téléphone difficile", () => {
+  it("stockage bloqué : nommer le navigateur lève une erreur, le module des records se charge quand même", async () => {
+    const avant = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+    Object.defineProperty(globalThis, "localStorage", { configurable: true, get() {
+      throw new DOMException("bloqué", "SecurityError");
+    } });
+    try {
+      vi.resetModules();
+      const { envois } = await import("../src/jeu/records");
+      expect(envois.cle()).toMatch(/^[0-9a-f]{32}$/);
+    } finally {
+      if (avant) Object.defineProperty(globalThis, "localStorage", avant);
+      else delete globalThis.localStorage;
+    }
+  });
+  it("stockage qui n'écrit rien, avec ou sans erreur : le pseudo et le code tiennent en mémoire, les temps partent", async () => {
+    for (const setItem of [() => {}, () => {
+      throw new Error("plein");
+    }]) {
+      const s = await serveur(baseMemoire()), t = telephone(s.url, { getItem: () => null, setItem, removeItem: () => {} });
+      await t.e.ouvrir();
+      t.e.noter("tour", tour.s, tour.tr);
+      expect(t.vu.demandes).toEqual([null]);
+      t.e.nommer("Paul");
+      await jusqua(() => s.lb.lignes()?.length === 1);
+      await jusqua(() => t.vu.codes.length === 1);
+      t.e.noter("sprint", sprint.s, sprint.tr);
+      await jusqua(() => s.lb.lignes()?.length === 2);
+      await t.e.envoyer();
+      expect([t.e.pseudo(), t.vu.codes.length, t.vu.demandes.length]).toEqual(["Paul", 1, 1]);
+    }
+  });
+  it("« Plus tard » tient : la carte ne revient pas d'elle-même, le temps attend, un autre pseudo le fait partir, une page neuve redemande", async () => {
+    const s = await serveur(baseMemoire()), a = telephone(s.url), b = telephone(s.url);
+    a.e.nommer("Paul");
+    a.e.noter("tour", lent.s, lent.tr);
+    await jusqua(() => a.vu.codes.length > 0);
+    b.e.nommer("Paul");
+    b.e.noter("tour", tour.s, tour.tr);
+    await jusqua(() => b.vu.demandes.length > 0);
+    for (let i = 0; i < 3; i++) await b.e.envoyer();
+    expect(b.vu.demandes).toEqual(["Paul"]);
+    expect(b.m.getItem("obelisque.envois")).toContain("tour");
+    const c = telephone(s.url, b.m);
+    await c.e.ouvrir();
+    expect(c.vu.demandes).toEqual(["Paul"]);
+    c.e.nommer("Paul");
+    await jusqua(() => c.vu.demandes.length === 2);
+    c.e.nommer("Anna");
+    await jusqua(() => s.lb.lignes()?.length === 2);
+  });
+  it("temps refusé pour de bon : retiré, et le joueur est prévenu", async () => {
+    const s = await serveur(baseMemoire()), t = telephone(s.url);
+    t.e.nommer("Paul");
+    t.e.noter("tour", tour.s - 2, tour.tr);
+    await jusqua(() => t.vu.refus === 1);
+    expect(t.m.getItem("obelisque.envois")).toBe("{}");
+  });
+  it("sans AbortSignal.timeout, une requête sans réponse est abandonnée et la file repart", async () => {
+    const natif = AbortSignal.timeout, attentes = [];
+    vi.useFakeTimers();
+    AbortSignal.timeout = void 0;
+    try {
+      const m = memoire();
+      m.setItem("obelisque.name", "Paul");
+      const e = creerEnvois({ api: "http://x", memoire: m, version: "", alea: (n) => new Uint8Array(n), plusTard: (f) => attentes.push(f), demander() {}, reserve() {}, refuse() {}, aller: (_u, o) => new Promise((_r, non) => o.signal?.addEventListener("abort", () => non(new Error("abandon")))) });
+      e.noter("tour", tour.s, tour.tr);
+      await vi.advanceTimersByTimeAsync(99e3);
+      expect(attentes.length).toBe(0);
+      await vi.advanceTimersByTimeAsync(2e3);
+      expect(attentes.length).toBe(1);
+    } finally {
+      AbortSignal.timeout = natif;
+      vi.useRealTimers();
+    }
   });
 });
 describe("pseudo réservé", () => {
@@ -132,6 +210,15 @@ describe("ce que le serveur refuse", () => {
       expect(r, JSON.stringify(quoi).slice(0, 60)).toBe(etat);
     }
     expect(s.lb.lignes() ?? []).toEqual([]);
+  });
+  it("version mal formée : 422, et le pseudo n'est pas réservé", async () => {
+    const s = await serveur(baseMemoire());
+    for (const v of [{ toString: 1 }, "a\u0000b", 4, ["x"]]) {
+      const r = await poster(s.url, depot({ v }));
+      expect([r.status, await r.json()], JSON.stringify(v)).toEqual([422, { why: "refuse" }]);
+    }
+    expect(s.lb.admis("Paul", "z".repeat(32))).toBe(true);
+    expect((await poster(s.url, depot({ v: void 0 }))).status).toBe(200);
   });
   it("une trace déjà envoyée par un autre, ou redonnée avec un autre temps", async () => {
     const s = await serveur(baseMemoire());
@@ -180,6 +267,32 @@ async function tient(ouvre, annuler) {
   await neuf.lb.finir();
 }
 describe("base", () => {
+  it("une lecture qui chevauche une écriture ne cache ni le temps ni le pseudo", async () => {
+    const b = baseMemoire(), portes = {};
+    let lente = false;
+    const porte = (k) => new Promise((r) => portes[k] = r);
+    const s = await serveur({ ...b, charger: async () => {
+      const d = await b.charger(), photo = { temps: [...d.temps], pseudos: [...d.pseudos] };
+      if (lente) await porte("lecture");
+      return photo;
+    }, memeTrace: async (t) => {
+      if (lente) await porte("ecriture");
+      return b.memeTrace(t);
+    } });
+    await s.lb.charger();
+    lente = true;
+    const envoi = poster(s.url, depot());
+    await jusqua(() => portes.ecriture);
+    s.horloge.t += 4e5;
+    const lecture = s.lb.charger();
+    await jusqua(() => portes.lecture);
+    portes.ecriture();
+    expect((await envoi).status).toBe(200);
+    portes.lecture();
+    await lecture;
+    expect(s.lb.lignes()).toEqual([["tour", "Paul", tour.s]]);
+    expect(s.lb.admis("Paul", "z".repeat(32))).toBe(false);
+  });
   it("en mémoire : redémarrage du service, panne puis retour ; une panne au démarrage ne donne pas un tableau vide", async () => {
     const b = baseMemoire();
     let n = 0;

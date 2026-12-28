@@ -110,7 +110,8 @@ check('T64 : puis la voiture se libère chez les autres', await C.evaluate(i => 
 // B154 : la voiture qu'Alice vient de lâcher s'arrête à un endroit qui dépend du rythme de la machine (elle roule, heurte la suivante), parfois
 // contre Bob : pas la place d'aller au sol, ni de reculer. Le câlin et les coups se jouent donc à un endroit libre et fixe : dans x 24 à 38,
 // y -16 à -1, ni décor ni mobilier à moins de 1,5 m, aucune voie de circulation à moins de 3 m ; les voitures, elles, se vérifient ici.
-await B.evaluate(() => window.__game.setWalker({ x: 34, y: -13, vx: 0, vy: 0 })); await sleep(700);
+// À x 30, la foule d'ambiance est loin aussi : 2,5 m de Chloé au plus près ; à x 34, trois personnes sont plus près d'elle que Bob (T706).
+await B.evaluate(() => window.__game.setWalker({ x: 30, y: -13, vx: 0, vy: 0 })); await sleep(700);
 const autour = await B.evaluate(() => { const g = window.__game, w = g.walker; return Math.min(...[...g.cars, ...g.ai.map(c => c.st)].map(c => Math.hypot(c.x - w.x, c.y - w.y))); });
 check('Bob posé à un endroit libre : aucune voiture à moins de 9 m', autour > 9, autour.toFixed(1) + ' m');
 // Câlin : Chloé rejoint Bob et le câline ; Bob est en léthargie 5 s, Alice voit les cœurs.

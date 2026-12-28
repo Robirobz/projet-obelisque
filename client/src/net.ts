@@ -56,7 +56,7 @@ export const net = {
 // perdu : la liaison est tombée, la partie continue seule et on rappelle ; retrouve ; abandon : introuvable depuis DELAIS.retour ;
 // les autres : le serveur ne veut plus de nous
 // quota : le serveur a atteint sa limite de trafic du jour ; pseudo : réservé par un autre téléphone (T706)
-export type Avis = 'perdu' | 'retrouve' | 'abandon' | Refus;
+export type Avis = 'perdu' | 'retrouve' | 'abandon' | 'temps' | Refus;
 // complet ; recharge : la page est plus ancienne que le serveur ; ancien : l'inverse ; absent : pas bougé depuis 10 min
 export type Refus = 'complet' | 'recharge' | 'ancien' | 'absent' | 'quota' | 'pseudo';
 // ms. rejoindre : première connexion, le temps qu'un serveur endormi se réveille (local : il est là ou pas) ; reveil : au-delà, on dit

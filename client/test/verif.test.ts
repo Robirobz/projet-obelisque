@@ -21,9 +21,9 @@ describe('courses honnêtes', () => {
     for (const [v, reach, pause] of [[30, 2.4, 0], [10, 1.3, 0], [62, 2.4, 0], [30, 2.4, 40]]) { const q = courseEtoiles(v, reach, pause); expect(verifier('etoiles', q.s, q.tr), `${v} m/s`).toBeNull(); }
   });
   for (const e of STADE) it(`${e.nom} : lente, rapide, sans faute, avec fautes et sortie de piste`, () => {
-    for (const [v, fautes, egare] of [[5.5, 0, false], [9, 2, false], [14, 5, false], [9, 1, true]] as const) {
-      const q = courseStade(e, v, fautes, egare);
-      expect(verifier(e.id, q.s, q.tr), `${v} m/s, ${fautes} fautes${egare ? ', égaré' : ''}`).toBeNull();
+    for (const [v, fautes, egares] of [[5.5, 0, 0], [9, 2, 0], [14, 5, 0], [9, 1, 1], [9, 5, 12]] as const) {
+      const q = courseStade(e, v, fautes, egares);
+      expect(verifier(e.id, q.s, q.tr), `${v} m/s, ${fautes} fautes, ${egares} sorties par tour`).toBeNull();
     }
   });
 });
@@ -53,6 +53,13 @@ describe('traces trafiquées', () => {
     expect(verifier('tour', tour.s, trou(tour.tr, 0.2, 0.8))).toBe('tour');
     expect(verifier('sprint', sprint.s, trou(sprint.tr, 0.3, 0.7))).not.toBeNull();
     expect(verifier('vitesse', glace.s, trou(glace.tr, 0.2, 0.5))).not.toBeNull();
+  });
+  it('des sauts en avant, même petits et au bord de la piste, restent comptés', () => {
+    const l = lire(sprint.tr)!, n = l.filter(q => q.k === 2).length;
+    // un point ordinaire sur deux devient l'arrivée d'un saut : environ 4,5 m en avant chacun
+    const bonds = retoucher(sprint.tr, p => p.map((q, i) => (i % 2 && q.k === 0 ? { ...q, k: 2 } : q)));
+    expect(lire(bonds)!.filter(q => q.k === 2).length).toBeGreaterThan(n + 18);
+    expect(verifier('sprint', sprint.s, bonds)).toBe('saut');
   });
   it('passage manqué : une étoile, un tour de piste, un tir', () => {
     expect(verifier('etoiles', etoiles.s, retoucher(etoiles.tr, l => l.map(q => (Math.hypot(q.x - COINS[6][0], q.y - COINS[6][1]) < 4 ? { ...q, k: 0 } : q))))).toBe('etoile');
