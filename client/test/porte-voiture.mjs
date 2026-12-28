@@ -50,7 +50,7 @@ async function arpenter(s, points, { apres }) {
  *  `pied` : en marchant (T720b). `fin` : où l'on s'est arrêté ; `trop` : plus de deux lieux chargés
  *  (quatre si l'un est un carrefour), lesquels. */
 export async function passer({ nom, vers, chaine, points, v, reseau = 0.5, pied = false }) {
-  const P = points.map(([s, d, w]) => [...depuis(nom, s, d), w]), c = cat(nom), sens = points[1][0] > points[0][0] ? 1 : -1;
+  const P = points.map(([s, d, w]) => [...depuis(nom, s, d), w]), c = cat(nom), sens = points.at(-1)[0] > points[0][0] ? 1 : -1;
   const h = Math.atan2(P[1][1] - P[0][1], P[1][0] - P[0][0]), s = await poser(P[0][0], P[0][1], h, v, [...chaine.slice(0, -1), [...depuis(chaine.at(-1), 20, 0), chaine.at(-1)], [P[0][0], P[0][1], chaine.at(-1), 26]]);
   H.reseau = reseau; const deja = zoneOuverte(vers);
   let ouverte = null, attente = 0, pres = Infinity, presDe = '', trop = '';

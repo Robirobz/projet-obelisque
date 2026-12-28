@@ -28,6 +28,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T595 | **Connecting streets** (priority): `rues-liaison.md` | doing | orchestrator | |
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
 | T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places): `docs/lieux/maubeuge.md` | review | builder-visual | Branch `claude/charming-gauss-d1gxvh`, level with `main` (PR #289). Open from boulevard Haussmann to the viaduct, one row per place below. Last pass 28 Dec: no player pocket left at the junctions, far views of the neighbours up to date, walked both ways. Left: « Restes »; redeploy the server for level 14. Not run: rendering suites, whole vitest, iPhone |
+| T720b | `npm run raccord -- <parent> <child>`: builds, judges the join (`controle.md`) | review | builder | 15 to 31 s without building; no exceptions list |
 | T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | review | builder-visual | T710 |
 | T652 | `peletier` v9, in play, linked to `fayette` and `maubeuge1` (`peletier.md`) | review | builder-visual | T710 |
 | T653 | `maubeuge1` v7, in play; left: B1025 (`maubeuge1.md`) | review | builder-visual | T710 |
@@ -323,5 +324,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1021 | T710: between `opera` and `garnier`, seen from (415 ; 1055) towards 40°, a dark façade slab whose foot is cut on the slant stands in front of the corner building (already there before the merge) | todo |
 | B1025 | T710: steps of 0.35 to 0.55 m stop a player hugging the wall in `maubeuge1` (844 ; 1829) and `opera` (389 ; 1108): next rebuild of each (`maubeuge.md`) | todo |
 | B1026 | T710: bin and bollard 0.72 m apart stop a player walking between them (needs 0.84 m), 29 pairs in rue de Maubeuge, same street furniture elsewhere: widen in `brouillon.py`, apply at each rebuild (`maubeuge.md`) | todo |
+| B1027 | T720b: joins the tool refuses, 27 pairs of 30 (`PROGRESS.md`): first `pepiniere` (-351 ; 1025), a car sticks between two boxes; `haussmann`/`havre`, `augustin` open 2 m from the car | todo |
+| B1028 | T720b: walls across the street to look at: `pepiniere-sol` (-154 ; 1162), `havre-verre` (-156 ; 1295) | todo |
 | B921 | (T714) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |

@@ -26,3 +26,25 @@ Limites : le dessin est échantillonné par cases de 25 cm, les faces transparen
 
 ## Maillages à portée (T624)
 `budget-triangles` et `budget-appels` ne comptent un maillage qui a une `portee` que là où le moteur le dessine : à moins de cette distance de sa boîte (`enPortee` de `regles.mjs`, même calcul que `aPortee` de `client/src/zones/zones.ts`). Les lots de copies étaient déjà comptés ainsi.
+
+## Raccord de deux lieux (T720b)
+
+Depuis `client/` : `npm run raccord -- <parent> <enfant> [--sans-bati] [--images] [--ref=<git>]`. Ne pas réécrire de script de raccord : un contrôle qui manque s'ajoute à `client/test/lieu/passage.mjs`, avec son défaut injecté dans `t720b-raccord.test.mjs`. Tout est lu du catalogue et des paquets ; l'ordre des noms est libre, toutes les portes de la paire (`parent` et `liens`) sont jugées. Code 0 : bon ; 1 : un contrôle a échoué ; 2 : l'outil n'a pas pu juger.
+
+1. **Bâtit** l'enfant puis le parent, trois tours au plus, et nomme les maillages qui oscillent encore. Il faut les relevés (`lieu.py <nom> --releve`). `versions` : un paquet qui diffère de `origin/main` (ou `--ref`) sous le même nom doit monter de version.
+2. **Juge**, une ligne par contrôle, avec l'endroit et quoi corriger :
+
+| Contrôle | Refuse |
+|---|---|
+| `porte` | barrière d'un des deux paquets absente, hors de son créneau (parent : -1 à 2 m de la porte du catalogue ; enfant : -4,5 à -2,2 m), ou décalée de l'autre de plus de 2,5 m en travers |
+| `passage`, `facade` | aucun chemin de 40 m de chaque côté ; un mur coupé à 1,5 m et à 3 m de haut par ce chemin (158 m de part et d'autre), vues lointaines remplacées exclues |
+| `largeur` | moins de 4,9 m de chaussée libre d'un seul tenant, à 60 m de la porte |
+| `poches` | arrêt net avant la porte en poussant droit, de 8 et 15 m, sur l'ouverture et un mètre de plus ; les aires seules |
+| `voiture 8 m/s`, `14 m/s`, `à pied`, chaque sens | choc, arrêt, barrière encore fermée, plus de deux lieux chargés (quatre à un carrefour), façade lointaine dessinée à 35 m ou moins ; vrai moteur, vrais paquets (`porte-voiture.mjs`) |
+| `budgets`, `lieu` | les règles ci-dessus pour les deux lieux, exceptions connues comprises |
+
+3. **`--images`** : `qa/raccord/<parent>-<enfant>.jpg`, huit vues (porte fermée et ouverte, face, biais, retour), une seule sonde ; la planche d'avant devient `-avant.jpg` et les deux sont mises l'une sous l'autre. Les deux lieux sont seuls au catalogue (sauf porte d'un lien) : leurs autres voisins n'y sont pas.
+
+Mesuré sur 4 cœurs, trois processus à la fois : 15 à 22 s sans bâtir (31 s pour trois portes), 49 s en bâtissant `maubeuge3` et `maubeuge4`, 132 s `opera` et `fayette` (deux tours), environ 70 s de plus avec `--images`.
+
+Limites : l'outil ne voit ni trou de ciel ni pan en l'air, regarder la planche ; un seul chemin par porte et par mode, au plus large ; un `déjà ouvert au départ` ne juge pas l'ouverture ; pas de trafic au banc ; un lieu `horsJeu` est refusé (retirer le champ, puis `lieu.py --catalogue`). Aucune exception admise : un défaut accepté se dit au rapport.

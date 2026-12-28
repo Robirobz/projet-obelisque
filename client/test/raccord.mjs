@@ -54,7 +54,7 @@ const TRAVAUX = {
       for (const v of pied ? [6] : VITESSES) {
         const A = pied ? L.map(() => v) : M.allures(L, v), pts = L.slice(0, rang + 51).map((q, i) => [...M.versPorte(p, ...q), A[i]]).filter((_, i) => i % 2 === 0), id = `${pied ? 'à pied' : `voiture ${v} m/s`}, ${de} → ${vers}`;
         const t = await V.passer({ nom: p, vers, chaine, points: pts, v: pied ? v : A[0], pied }), points = M.jugerTrajet(t, v);
-        sortie[id] = { ok: !points.length, points, mesure: `${t.deja ? `${vers} déjà ouvert au départ, à ${Math.hypot(...pts[0].slice(0, 2)).toFixed(0)} m : ouverture non jugée` : `ouvert à ${t.ouverte?.toFixed(0)} m de la porte`}, façade lointaine ${Number.isFinite(t.pres) ? `à ${t.pres.toFixed(0)} m au plus près` : 'jamais dessinée'}, ${t.lieux} lieux chargés`,
+        sortie[id] = { ok: !points.length, points, mesure: `${t.deja ? `${vers} déjà ouvert au départ, à ${Math.hypot(...pts[0].slice(0, 2)).toFixed(0)} m : ouverture non jugée` : (t.ouverte === null ? 'jamais ouvert' : `ouvert à ${t.ouverte.toFixed(0)} m de la porte`)}, façade lointaine ${Number.isFinite(t.pres) ? `à ${t.pres.toFixed(0)} m au plus près` : 'jamais dessinée'}, ${t.lieux} lieux chargés`,
           aide: 'choc ou arrêt : dégager ce point ; ouvert trop tard ou façade proche : `retourA`, `cedeA` au catalogue, ou reculer la coupe des fronts (fiche.md, « Raccord à une porte en biais »)' };
       }
     }
@@ -99,7 +99,7 @@ if (!option('--sans-bati')) {
 // 2. un paquet publié sous un nom ne change plus : comparé à la branche de référence
 { const ref = valeur('--ref', 'origin/main'), connue = git('rev-parse', '-q', '--verify', ref).status === 0, points = [];
   for (const f of [...Object.keys(paquets(A)), ...Object.keys(paquets(B))]) { const q = git('rev-parse', '-q', '--verify', `${ref}:client/public/zones/${f}`); if (q.status === 0 && q.stdout.trim() !== git('hash-object', `client/public/zones/${f}`).stdout.trim()) points.push(f); }
-  bilan.push(['versions', connue ? { ok: !points.length, points, mesure: points.length ? `${points.length} paquets différents de ${ref} sous le même nom` : `aucun paquet de ${ref} changé sous le même nom`, aide: 'monter `paquet.version` (ou `version` de l\'annexe) dans la fiche, puis rebâtir' } : { ok: null, mesure: `${ref} inconnue ici`, points: [] }]); }
+  bilan.push(['versions', connue ? { ok: !points.length, points, mesure: points.length ? `même nom que sur ${ref}, contenu différent : ${points.length}` : `aucun paquet de ${ref} changé sous le même nom`, aide: 'monter `paquet.version` (ou `version` de l\'annexe) dans la fiche, puis rebâtir' } : { ok: null, mesure: `${ref} inconnue ici`, points: [] }]); }
 
 // 3. les contrôles, chacun dans son processus, trois à la fois
 const taches = [...portes.flatMap(p => [['porte', p.cle], ['trajet', p.cle, 'aller'], ['trajet', p.cle, 'retour']]), ['lieu', A], ['lieu', B]], rendus = [], durees = []; let suivante = 0;

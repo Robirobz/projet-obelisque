@@ -53,6 +53,8 @@ export function chemin(p, sims, pied = false, loin = 158) {
     const D = PAS * Math.SQRT2, voir = (c, v, d) => { if (v >= 0 && v < N * N) large[c] = Math.min(large[c], large[v] + d); };
     for (let c = 0; c < N * N; c++) { voir(c, c - 1, PAS); voir(c, c - N, PAS); voir(c, c - N - 1, D); voir(c, c - N + 1, D); }
     for (let c = N * N - 1; c >= 0; c--) { voir(c, c + 1, PAS); voir(c, c + N, PAS); voir(c, c + N + 1, D); voir(c, c + N - 1, D); }
+    // un corps se tient dans une boîte rétrécie de son rayon : deux boîtes qui se recouvrent moins ne se passent pas
+    const r = pied ? WALKER_R : 0.85; for (let c = 0; c < N * N; c++) if (large[c] && !sim.aire.some(b => Math.abs(boxU(b, px(c), py(c))) <= b.hw - r && Math.abs(boxV(b, px(c), py(c))) <= b.hh - r)) large[c] = 0;
     return large;
   });
   // le départ : au seuil, la case la plus au large, commune aux deux lieux
