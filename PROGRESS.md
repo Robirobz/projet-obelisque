@@ -8644,3 +8644,11 @@ Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/perso
 - Page : un 429 arrêtait la boucle d'envoi, les épreuves suivantes n'étaient pas essayées ; elles le sont maintenant.
 - Essais : `t727.test.mjs`, 13 sur 13 avec un Postgres 16 local (12 échouent sur les sources d'avant, le treizième, l'effacement manqué sur Postgres, y passe : il n'y avait rien à effacer) ; `leaderboard.test.mjs`, 16 sur 16 sur la même base.
 - Non vérifié : Neon, TLS, serveur en ligne, iPhone. Non lancé : vitest entier, `multi`, rendu.
+
+## T728 : la façade en travers de la rue d'Amsterdam (28 déc., B1028)
+
+- Cause : le reflet du pavillon est de la gare (`havre-verre`, 92,5 m de long, de (-225,6 ; 1244,2) à (-151,3 ; 1299,3)) sortait par le flanc. Il se replie maintenant le long de celui-ci (`Vitrages.retour`).
+- Paquet `havre` v21, 2 015 724 octets (v20 : 2 015 432), greffé : comparé maille par maille à la v20, seule `havre-verre` change (974 → 980 triangles). Pourquoi une greffe : `docs/lieux/havre.md`, T728.
+- `npm run raccord -- havre amsterdam --sans-bati --ref=aucune` : `facade` passe ; 4 contrôles bloquants sur 16 (5 avant), tous des façades lointaines à 7–14 m (`loin-amsterdam-fin`, `amsterdam-repli-volumes`) : autre cause, B1028.
+- Regardé en jeu, avant et après : la rue aux quatre mêmes points, dans les deux sens ; les verrières en quatre vues, porte ouverte et fermée, sans différence vue.
+- Non vérifié : iPhone, temps d'image, vitest entier, rendu.

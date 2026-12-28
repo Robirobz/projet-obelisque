@@ -265,3 +265,11 @@ La v17 de T684 gardait l'annexe `havre-pepiniere-v3`, sans la correction de T677
 ## T708 : paquet v19 (28 déc.)
 
 v19 = v17 de `main` avec la porte, l'ouverture et l'annexe `pepiniere` (v6, 89 552 octets). 44 appels et 59 781 triangles au pire, les trois raccords compris (39 et 59 622 sans `pepiniere`). Détail : `pepiniere.md`, T708.
+
+## T728 : paquet v21, le reflet qui barrait la rue d'Amsterdam (28 déc.)
+
+- **Cause.** `havre-verre` contient les reflets posés derrière les verrières (`Vitrages.miroir`). Celui du pavillon est, 40 m derrière la façade, débordait de 22 m de chaque côté pour les vues de biais : son bout sortait d'environ 15 m par le flanc de la gare et faisait une façade de 12,6 m de haut en travers de la rue, vers (-156 ; 1295).
+- **Correction.** Le reflet s'arrête 0,8 m avant le flanc, puis se replie le long de son intérieur (`Vitrages.retour`, `vitrage.py` ; appel dans `facade_gare.py`), l'image projetée depuis un œil 14 m devant : on voit la même chose à travers les vitres. 6 triangles de plus (59 787 au pire, sur 60 000), aucun appel de plus.
+- **Paquet greffé.** Reconstruire `havre` sans rien changer ne rend pas la v20 (`repli-sol`, `repli-mur`, `repli-mur-dos`, `loin-amsterdam-sol` diffèrent ; les deux `repli-mur` à cause de `haussmann` reconstruit depuis, les autres sans cause établie). La v21 est donc la v20 avec la seule maille `havre-verre` reconstruite. La prochaine reconstruction complète apportera ces écarts : les regarder.
+- **Limite.** Le reflet du pavillon ouest est construit de la même façon et dépasse d'environ 13 m vers la rue de Rome, par le calcul ; non regardé en jeu (B1033).
+- Test : `t728-verre.test.mjs`, trois essais, tous rouges sur la v20.
