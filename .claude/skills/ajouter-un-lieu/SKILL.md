@@ -9,7 +9,7 @@ Les agents n'ont pas cette compétence : tout passe par le brief. `<nom>` : un m
 ## Règles du lot
 - Une branche `lieu-<nom>`, une seule PR à la fin, `origin/main` fusionné juste avant (`PLAN*.md` et `PROGRESS.md` en union). Les agents se suivent, jamais deux à la fois sur ce lieu ; deux lieux voisins : en parallèle, chacun sa branche.
 - Une tâche par étape, deux numéros de backlog par brief.
-- Budgets donnés au départ : premier paquet à 75 % au plus des octets, triangles et textures (`lieu.mjs --neuf`). Du reste : moitié aux notables, un tiers au sol et aux façades, un sixième aux arbres et à la vie ; jamais plus de 95 %. Si une rue doit suivre, garder 3 000 triangles et 11 appels pour sa vue lointaine.
+- Budgets donnés au départ : premier paquet à 75 % au plus des octets, triangles et textures (`lieu.mjs --neuf`). Du reste : moitié aux notables, un tiers au sol et aux façades, un sixième aux arbres et à la vie ; jamais plus de 95 %. Si une rue doit suivre, garder 4 000 triangles, 6 appels, 62 Ko pour sa vue.
 - Un brief, un livrable. Modèle, taille, attente : `docs/lieux/modeles.md`, à lire avant le premier brief.
 - Après chaque étape : fusionner `origin/main`, écrire l'état dans les fichiers, proposer `/compact`.
 
