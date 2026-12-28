@@ -12,17 +12,17 @@ from enseignes_rue import CREME, OR, E
 NUIT, BRUN, CLAIR, ENCRE, DORE = (24, 30, 58), (78, 50, 34), (244, 244, 240), (24, 22, 24), (206, 170, 92)
 
 ER.RUE.update({
-    'capfoot': E('CAPITALE FOOTBALL', NUIT, BLANC, 'baton', 0.22, 0.18), 'tribunes': E('Café des Tribunes', NUIT, BLANC, 'plume', 0.17, 0.16), 'soleillet': E('SOLEILLET', CLAIR, ENCRE, 'baton', 0.18, 0.28),
-    'oleyoga': E('OLÉ YOGA', (214, 204, 182), ENCRE, 'baton', 0.17, 0.3), 'lansquenet': E('LANSQUENET', (22, 20, 22), OR, 'plume', 0.17, 0.24), 'jeandegand': E('Jean de Gand', BRUN, CREME, 'plume', 0.19, 0.16),
-    'eveclocher': E('ÈVE CLOCHER', (34, 104, 64), BLANC, 'baton', 0.18, 0.22), 'menubazar': E('MENU BAZAR', (200, 34, 40), BLANC, 'baton', 0.24, 0.18), 'tactheure': E('TACT & HEURE', (22, 22, 24), (60, 170, 100), 'baton', 0.2, 0.24),
-    'swooch': E('swooch', CLAIR, (200, 36, 40), 'baton', 0.24, 0.2), 'verger': E('LE VERGER', (214, 206, 188), (60, 60, 62), 'baton', 0.17, 0.34), 'duetti': E('MAXIMO DUETTI', (22, 22, 24), CREME, 'plume', 0.17, 0.26),
-    'panorama': E('PANORAMA', BRUN, CREME, 'baton', 0.18, 0.3), 'georgette': E('Café Georgette', (170, 40, 38), OR, 'plume', 0.18, 0.16), 'vif': E('VIF BURGER', (200, 30, 36), BLANC, 'baton', 0.26, 0.2),
-    'vulcani': E('VULCANI', (26, 24, 22), (176, 138, 84), 'plume', 0.19, 0.34), 'macadams-g': E("MACADAM'S", CLAIR, ENCRE, 'baton', 0.26, 0.16), 'florenord': E('Flore du Nord', CLAIR, (24, 70, 48), 'plume', 0.18, 0.16),
-    'pandorine': E('PANDORINE', CLAIR, (60, 56, 58), 'plume', 0.17, 0.28), 'trouville': E('Le Trouville', (130, 28, 32), OR, 'plume', 0.19, 0.16), 'grandpre': E('GRANDPRÉ', (232, 224, 206), BRUN, 'plume', 0.18, 0.28),
-    'victoire': E('VICTOIRE', (20, 20, 22), BLANC, 'baton', 0.26, 0.2, 0.2), 'santoro': E('SANTORO', (22, 22, 24), BLANC, 'baton', 0.18, 0.32), 'alphatemps': E('ALPHA TEMPS', CLAIR, (130, 24, 30), 'plume', 0.18, 0.24),
-    'tandems': E('THE TANDEMS', (22, 22, 24), BLANC, 'plume', 0.17, 0.26), 'oasis': E("PARFUMS DE L'OASIS", (22, 20, 22), OR, 'plume', 0.17, 0.2), 'fouquin': E('LE FOUQUIN', (176, 26, 32), OR, 'plume', 0.2, 0.3),
-    'louisvoyageur': E('LOUIS VOYAGEUR', (84, 56, 38), OR, 'plume', 0.19, 0.3), 'bosco': E('VICTOR BOSCO', (22, 22, 24), BLANC, 'baton', 0.2, 0.3), 'hautecime': E('HAUTE CIME', (22, 22, 24), BLANC, 'baton', 0.18, 0.26),
-    'saintlaurier': E('SAINT-LAURIER', (20, 20, 22), BLANC, 'baton', 0.17, 0.3), 'linhdao': E('LINH DAO', CLAIR, ENCRE, 'baton', 0.17, 0.34), 'samsonnet': E('SAMSONNET', CLAIR, NUIT, 'baton', 0.24, 0.24)})
+    'capfoot': E('BOUTIQUE PSJ', NUIT, BLANC, 'baton', 0.22, 0.18), 'tribunes': E('PSJ Café', NUIT, BLANC, 'plume', 0.17, 0.16), 'soleillet': E('SOLARIX', CLAIR, ENCRE, 'baton', 0.18, 0.28),
+    'oleyoga': E('ALLO', (214, 204, 182), ENCRE, 'baton', 0.17, 0.3), 'lansquenet': E('LANCASTRE', (22, 20, 22), OR, 'plume', 0.17, 0.24), 'jeandegand': E('Jeff de Bourges', BRUN, CREME, 'plume', 0.19, 0.16),
+    'eveclocher': E('YVES ROCKER', (34, 104, 64), BLANC, 'baton', 0.18, 0.22), 'menubazar': E('MINI SOUS', (200, 34, 40), BLANC, 'baton', 0.24, 0.18), 'tactheure': E('TAG HEURE', (22, 22, 24), (60, 170, 100), 'baton', 0.2, 0.24),
+    'swooch': E('smatch', CLAIR, (200, 36, 40), 'baton', 0.24, 0.2), 'verger': E('APPEL STORE', (214, 206, 188), (60, 60, 62), 'baton', 0.17, 0.34), 'duetti': E('MASSIMO TUTTI', (22, 22, 24), CREME, 'plume', 0.17, 0.26),
+    'panorama': E('PANERAIL', BRUN, CREME, 'baton', 0.18, 0.3), 'georgette': E('Café Georges VI', (170, 40, 38), OR, 'plume', 0.18, 0.16), 'vif': E('QUIK', (200, 30, 36), BLANC, 'baton', 0.26, 0.2),
+    'vulcani': E('BULGARIE', (26, 24, 22), (176, 138, 84), 'plume', 0.19, 0.34), 'macadams-g': E("MCDONARD'S", CLAIR, ENCRE, 'baton', 0.26, 0.16), 'florenord': E('Flora Danika', CLAIR, (24, 70, 48), 'plume', 0.18, 0.16),
+    'pandorine': E('PANDORE', CLAIR, (60, 56, 58), 'plume', 0.17, 0.28), 'trouville': E('Le Deauville', (130, 28, 32), OR, 'plume', 0.19, 0.16), 'grandpre': E('LONGCHANT', (232, 224, 206), BRUN, 'plume', 0.18, 0.28),
+    'victoire': E('MIKE', (20, 20, 22), BLANC, 'baton', 0.26, 0.2, 0.2), 'santoro': E('SANDRA', (22, 22, 24), BLANC, 'baton', 0.18, 0.32), 'alphatemps': E('HOMEGA', CLAIR, (130, 24, 30), 'plume', 0.18, 0.24),
+    'tandems': E('THE COUPLES', (22, 22, 24), BLANC, 'plume', 0.17, 0.26), 'oasis': E('AL-JAZEERA PARFUM', (22, 20, 22), OR, 'plume', 0.17, 0.2), 'fouquin': E("LE BOUQUET'S", (176, 26, 32), OR, 'plume', 0.2, 0.3),
+    'louisvoyageur': E('LOUIS HUITTON', (84, 56, 38), OR, 'plume', 0.19, 0.3), 'bosco': E('HUGO BOSSE', (22, 22, 24), BLANC, 'baton', 0.2, 0.3), 'hautecime': E('MONCLAIR', (22, 22, 24), BLANC, 'baton', 0.18, 0.26),
+    'saintlaurier': E('SAINT LAURÈNE', (20, 20, 22), BLANC, 'baton', 0.17, 0.3), 'linhdao': E('DINH VENT', CLAIR, ENCRE, 'baton', 0.17, 0.34), 'samsonnet': E('SAMSING', CLAIR, NUIT, 'baton', 0.24, 0.24)})
 
 BO.BOUTIQUES.update({
     # côté nord, de la porte vers l'Étoile

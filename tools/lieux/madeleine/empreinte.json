@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 7,
+  "version": 8,
   "constructeur": "zones_madeleine",
   "style": {
    "debouches": [
@@ -278,7 +278,7 @@
    ]
   }
  },
- "sha256": "b83dc0fa396a54513899f50f2590bfafb09ddab026e9bef72a016d55bf048124",
+ "sha256": "a39b314983e4a3bb876a1fcee8c85254a2994d6b5b71d97f7ed64ea5b9f21669",
  "annexes": {
   "madeleine-malesherbes-v6.txt": "4eafafdad6700f26122c1857f28d3b86590a121515d8ff7a60d23d66521922b8"
  }

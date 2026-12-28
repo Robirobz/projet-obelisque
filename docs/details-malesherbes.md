@@ -24,62 +24,62 @@ Liste : `tools/lieux/malesherbes/notables.json`. Rang 1 : l'église Saint-August
 
 ## Commerces
 
-Position = côté et milieu de la devanture dans le repère de la rue ; longueur telle que dessinée (`style.commerces` de la fiche), calée sur les fronts réels et sur les photos, à 2 m près. Les vrais noms ne sont que dans ce tableau. **Noms du jeu (T596)** : dix cherchés sur le web le 27 déc., aucun commerce trouvé sous ces noms : Vinvolt, Menthella, Cristalune, Pinson et Pinson, Maison Mesurier, Bertram et Barnes, Comète Sushi, Koali Voyages, Maison Rozier, La Nacre Noire. Quatre remplacés parce qu'une entreprise réelle les porte (énergie, restauration, verre, vêtements d'enfant) : ce sont les trois premiers de la liste et « Sandwichs ». Repris d'autres lieux : Tesselia, Samsonnet, Nicodème, Paulino, Faucheval. **Les autres noms n'ont pas été cherchés** (faute d'appels), et aucun ne l'a été à l'INPI, qui refuse les robots : à vérifier à la main. Relevés par OSM mais ni vus ni dessinés : coiffeur, salle de sport, intérim, conseil en patrimoine et « b. garbo » de la rue de côté nord-est (y 439 à 454) ; Monoprix (n° 47), au-delà de la porte.
+Position = côté et milieu de la devanture dans le repère de la rue ; longueur telle que dessinée (`style.commerces` de la fiche), calée sur les fronts réels et sur les photos, à 2 m près. Les vrais noms ne sont que dans ce tableau. Noms du jeu : table unique de `lieux/commerces.md` (T722) ; ni web ni INPI. Relevés par OSM mais ni vus ni dessinés : coiffeur, salle de sport, intérim, conseil en patrimoine et « b. garbo » de la rue de côté nord-est (y 439 à 454) ; Monoprix (n° 47), au-delà de la porte.
 
 | Côté, y | m | Métier | Réel | Jeu | Devanture, store, lettres | Vitrine | Source |
 |---|---|---|---|---|---|---|---|
-| SO -15 | 9 | voitures | Tesla | Tesselia | pierre, hautes glaces, nom blanc sur panneau sombre ; le vrai a aussi des drapeaux rouges verticaux, non dessinés | une voiture | photo 2024-11 |
-| SO -5 | 10 | téléphones | Samsung | Samsonnet | pierre, bandeau noir, blanc ; grande affiche lumineuse en vitrine | écrans | photo 2024-11 |
-| SO 20 | 15 | maroquinerie, malles | Pinel & Pinel | Pinson et Pinson | devanture sombre, stores anthracite, capitales blanches sans empattement | sacs, vitrine éclairée | photo 2024-11 |
+| SO -15 | 9 | voitures | Tesla | Testa | pierre, hautes glaces, nom blanc sur panneau sombre ; le vrai a aussi des drapeaux rouges verticaux, non dessinés | une voiture | photo 2024-11 |
+| SO -5 | 10 | téléphones | Samsung | Samsing | pierre, bandeau noir, blanc ; grande affiche lumineuse en vitrine | écrans | photo 2024-11 |
+| SO 20 | 15 | maroquinerie, malles | Pinel & Pinel | Pinel & Pinelle | devanture sombre, stores anthracite, capitales blanches sans empattement | sacs, vitrine éclairée | photo 2024-11 |
 | SO 62 | 10 | banque | Crédit Mutuel | Banque | blanc, bandeau rouge #c8102e | guichets | à l'estime (OSM) ; en photo 2024-11 ce front n'est vu que de loin, derrière une palissade de chantier (y 60 à 75) |
-| SO 76 | 14 | tailleur | Mettez | Maison Mesurier | vert sombre, store vert, or | vestes | à l'estime (OSM) ; en photo 2024-11 ce front n'est vu que de loin, derrière une palissade de chantier (y 60 à 75) |
-| SO 87 | 5 | chaussures homme | Bowen | Brogan | brun noir, blanc cassé | souliers | à l'estime (OSM) ; en photo 2024-11 ce front n'est vu que de loin, derrière une palissade de chantier (y 60 à 75) |
-| SO 93 | 6 | chaussures | Manfield | Menfort | store brun rouge #963e2c, lettres claires | souliers | photos 2024-11 et 2025-06 |
-| SO 99 | 6 | vêtements homme | Stanbridge | Stanbrook | gris ardoise #3a3c46, store bleu marine, blanc | mannequins, fond blanc | photo 2025-06 |
+| SO 76 | 14 | tailleur | Mettez | Mettez (réel) | vert sombre, store vert, or | vestes | à l'estime (OSM) ; en photo 2024-11 ce front n'est vu que de loin, derrière une palissade de chantier (y 60 à 75) |
+| SO 87 | 5 | chaussures homme | Bowen | Rowen | brun noir, blanc cassé | souliers | à l'estime (OSM) ; en photo 2024-11 ce front n'est vu que de loin, derrière une palissade de chantier (y 60 à 75) |
+| SO 93 | 6 | chaussures | Manfield | Mainfield | store brun rouge #963e2c, lettres claires | souliers | photos 2024-11 et 2025-06 |
+| SO 99 | 6 | vêtements homme | Stanbridge | Stonebridge | gris ardoise #3a3c46, store bleu marine, blanc | mannequins, fond blanc | photo 2025-06 |
 | SO 137 | 23 | banque | Société Générale | Société Généreuse | immeuble haussmannien à soubassement moderne haut de deux niveaux (T674) : piles lisses de pierre blanche, quatre baies noires de 3,5 m, le nom sur le bandeau noir des deux du milieu, vitrage sombre au-dessus, porte cochère bleue au bout nord | guichets ; lames noires dans la dernière baie | photo 2025-06 |
 | SO 153 | 7 | bureaux à louer | Cabinet Courtois (vide) | ici bientôt | gris sombre | vitrage nu | photo 2025-06 |
-| SO 165 | 9 | salades | Jour | Matin Salades | blanc, store vert d'eau #289682, blanc | cageots, terrasse | photo 2025-06 |
-| SO 175 | 9 | champagne | Louis Roederer | Maison Rozier | pierre, cadres dorés, lettres or sur pierre, sans store, angle arrondi | bouteilles | photo 2025-06 |
-| SO 208 | 6 | sandwicherie | Lina's | Sandwichs | vert sombre, store vert #1e543c, crème | comptoir, terrasse | photo 2025-04 |
-| SO 216 | 8 | café | Le Malesherbes | Café du Boulevard | boiserie brune, store crème #e2d6b8, lettres brunes | terrasse | photo 2025-04 |
-| SO 233 | 14 | bureaux partagés | Regus | Régence Bureaux | noir, blanc ; porte cochère bleue à côté (y 222) | hall | photo 2025-04 |
+| SO 165 | 9 | salades | Jour | Jours | blanc, store vert d'eau #289682, blanc | cageots, terrasse | photo 2025-06 |
+| SO 175 | 9 | champagne | Louis Roederer | Louis Rôderer | pierre, cadres dorés, lettres or sur pierre, sans store, angle arrondi | bouteilles | photo 2025-06 |
+| SO 208 | 6 | sandwicherie | Lina's | Lino's | vert sombre, store vert #1e543c, crème | comptoir, terrasse | photo 2025-04 |
+| SO 216 | 8 | café | Le Malesherbes | Le Malesherbes (réel) | boiserie brune, store crème #e2d6b8, lettres brunes | terrasse | photo 2025-04 |
+| SO 233 | 14 | bureaux partagés | Regus | Rébus | noir, blanc ; porte cochère bleue à côté (y 222) | hall | photo 2025-04 |
 | SO 259 | 14,5 | cabinet d'avocats | Willkie Farr & Gallagher | (aucune enseigne, comme sur la photo) | immeuble de verre des n° 21-23 (T674), de y 251,5 à 266 : hall vitré sur deux niveaux, deux portes de bois roux, cinq rangs de neuf glaces entre deux joues blanches, étage en retrait | hall | photo 2025-04 ; bords visés depuis deux panoramas, à 2 m près |
-| SO 273 | 8 | thés | Betjeman & Barton | Bertram et Barnes | noir, store rouge #b02826, blanc | boîtes à thé | photo 2025-04 |
+| SO 273 | 8 | thés | Betjeman & Barton | Betjeman & Carton | noir, store rouge #b02826, blanc | boîtes à thé | photo 2025-04 |
 | SO 282 | 7 | fermé | (rideau vert d'eau, nom illisible) | ici bientôt | rideau baissé | rideau | photo 2025-04 |
 | SO 289 | 6 | vide | (local vacant) | travaux | rideau gris | rideau | photo 2025-04 |
-| SO 298 | 11 | plans de travail | Cosentino | Consenza | noir, blanc espacé | cuisine | photo 2025-04 |
-| SO 312 | 10 | vêtements homme | Pinto | Pintade | noir, capitales blanches espacées | chemises, fond blanc | photo 2025-04 |
+| SO 298 | 11 | plans de travail | Cosentino | Consentino | noir, blanc espacé | cuisine | photo 2025-04 |
+| SO 312 | 10 | vêtements homme | Pinto | Pinto (réel) | noir, capitales blanches espacées | chemises, fond blanc | photo 2025-04 |
 | SO 324 | 4 | vêtements | (bleu marine, nom illisible) | indigo | bleu marine #1e2454, cursive blanche | robes | photo 2025-04 |
-| SO 330 | 8 | restaurant | Maison Bes | Maison Bel | bois, store rouge vif #d6342c, blanc | tables, terrasse close | photo 2025-04 |
-| SO 338 | 6 | vêtements | Jordan Malka | jérémie mallet | blanc, minuscules noires | mannequins | photo 2025-04 |
-| SO 346 | 7 | cave à vins | La New Cave | La Cave Neuve | noir, stores noirs | bouteilles | photo 2025-04 |
+| SO 330 | 8 | restaurant | Maison Bes | Maison Bes (réel) | bois, store rouge vif #d6342c, blanc | tables, terrasse close | photo 2025-04 |
+| SO 338 | 6 | vêtements | Jordan Malka | Jordan Malka (réel) | blanc, minuscules noires | mannequins | photo 2025-04 |
+| SO 346 | 7 | cave à vins | La New Cave | La New Cave (réel) | noir, stores noirs | bouteilles | photo 2025-04 |
 | SO 358 | 8 | verrerie (métier supposé) | Sklo (lecture incertaine) | Cristalune | vert sombre #183a34, or | verres | photo 2025-04 |
-| SO 366 | 6 | cave à vins | Nicolas | Nicodème | lie-de-vin, jaune | bouteilles | photo 2025-04 |
-| SO 373 | 6 | salades | Compose | Assemble | store gris, capitales blanches | cageots | photo 2025-04 |
-| SO 380 | 7 | sushis | Planet Sushi | Comète Sushi | noir, store sombre, emblème rose | lanternes | photo 2025-04 |
-| SO 393 | 9 | vêtements homme | Anthony Garçon | Octave Germain | noir, blanc, vitrines blanches ; porte cochère bleue à côté (y 386) | costumes | photo 2025-04 |
-| SO 405 | 6 | restauration fermière | Label Ferme | La Belle Fermière | bois clair, vert | cageots | OSM 06/25 ; devanture sombre en photo 2025-04 |
-| SO 429 | 6 | chaussures homme | Finsbury | Finchley | bleu nuit, or | souliers | photo 2025-04 |
-| SO 434 | 4 | opticien | Adam Vision | Optique Pomme d'Ève | blanc, noir | montures | OSM 06/25 ; non lu en photo |
-| SO 444 | 11 | boulangerie | Paul | Paulino | noir, stores noirs, terrasse | pains | photo 2025-04 |
-| NE 22 | 20 | hôtel (n° 4) | Fauchon L'Hôtel | Hôtel Faucheval | pierre, bandeau cuivre, lettres roses sur noir | hall | à l'estime (OSM) ; front en retrait, x 29, caché par les arbres du terre-plein en photo 2024-11 |
+| SO 366 | 6 | cave à vins | Nicolas | Ricolas | lie-de-vin, jaune | bouteilles | photo 2025-04 |
+| SO 373 | 6 | salades | Compose | Compote | store gris, capitales blanches | cageots | photo 2025-04 |
+| SO 380 | 7 | sushis | Planet Sushi | Plante Sushi | noir, store sombre, emblème rose | lanternes | photo 2025-04 |
+| SO 393 | 9 | vêtements homme | Anthony Garçon | Anthony Garson | noir, blanc, vitrines blanches ; porte cochère bleue à côté (y 386) | costumes | photo 2025-04 |
+| SO 405 | 6 | restauration fermière | Label Ferme | La Belle Ferme | bois clair, vert | cageots | OSM 06/25 ; devanture sombre en photo 2025-04 |
+| SO 429 | 6 | chaussures homme | Finsbury | Finsberry | bleu nuit, or | souliers | photo 2025-04 |
+| SO 434 | 4 | opticien | Adam Vision | Adam Vision (réel) | blanc, noir | montures | OSM 06/25 ; non lu en photo |
+| SO 444 | 11 | boulangerie | Paul | Paulo | noir, stores noirs, terrasse | pains | photo 2025-04 |
+| NE 22 | 20 | hôtel (n° 4) | Fauchon L'Hôtel | Hôtel Faucon | pierre, bandeau cuivre, lettres roses sur noir | hall | à l'estime (OSM) ; front en retrait, x 29, caché par les arbres du terre-plein en photo 2024-11 |
 | NE 38, 45, 77, 84, 91 | 6,5 ; 6,5 ; 6 ; 6,5 ; 5 | vêtements (trois au relevé, y 75 à 87), le reste à l'estime | (noms non lus : front caché par les arbres) | Prêt-à-porter, Retouches, Mode, Chemisier, Cordonnerie : des métiers, pas des noms (T681) | bleu nuit à store ; bordeaux, or ; pierre claire, noir ; vert sombre à store, or ; brun, crème | mannequins, vestes, souliers | à l'estime (OSM) : ce front en retrait alignait des arcades toutes pareilles |
-| NE 110 | 12 | voitures électriques | VinFast | Vinvolt | sombre, lettres blanches | une voiture | photo 2025-06 (de loin) |
-| NE 128 | 14 | agence aérienne | Air China | Air Cimes | blanc, rouge | valises | à l'estime (OSM, aucune photo) |
+| NE 110 | 12 | voitures électriques | VinFast | VinFaste | sombre, lettres blanches | une voiture | photo 2025-06 (de loin) |
+| NE 128 | 14 | agence aérienne | Air China | Air Chine | blanc, rouge | valises | à l'estime (OSM, aucune photo) |
 | NE 146 | 12 | banque | BNP Paribas | Banque | vert noir, blanc | guichets | à l'estime (OSM, aucune photo) |
-| NE 159 | 9 | hôtel | Hôtel Florida | Hôtel Floralie | store sombre, or | hall | photo 2025-06 (de loin) |
-| NE 171 | 11 | restaurant italien | Nepita | Menthella | stores sombres, plantes, terrasse | tables | photo 2025-06 |
+| NE 159 | 9 | hôtel | Hôtel Florida | Hôtel Florida (réel) | store sombre, or | hall | photo 2025-06 (de loin) |
+| NE 171 | 11 | restaurant italien | Nepita | Nepita (réel) | stores sombres, plantes, terrasse | tables | photo 2025-06 |
 | NE 206 | 14,5 (16 en vrai : au-delà de 15 m le nom s'écrivait deux fois, T681) | mutuelle | AG2R La Mondiale (remplace Viasanté) | Mutuelle | bandeau blanc, lettres bleues, habillage gris, emblème bleu | vitrage | photo 2025-04 |
-| NE 226 | 13 | bureaux partagés | Wojo | bureaux partagés | habillage gris clair, vitrage à cercles bleus | hall | photo 2025-04 |
-| NE 264 | 12 | supérette | Franprix | franc panier | bandeau blanc, lettres orange #e24a1e | rayons, fruits | photo 2025-04 |
+| NE 226 | 13 | bureaux partagés | Wojo | Mojo | habillage gris clair, vitrage à cercles bleus | hall | photo 2025-04 |
+| NE 264 | 12 | supérette | Franprix | Franpris | bandeau blanc, lettres orange #e24a1e | rayons, fruits | photo 2025-04 |
 | NE 314 | 13 | hôtel | (marquise de verre, nom non lu) | Hôtel | noir, store sombre, buis en pots | hall | photo 2025-04 |
-| NE 344 | 12 | vêtements homme | Capel | Capeline | enduit blanc (n° 26), empattements noirs | mannequins, fond blanc | photo 2025-04 |
-| NE 355 | 6 | reprographie | Copy-Top | Copie Éclair | rouge #d62428, blanc (et non jaune) | colis | photo 2025-04 |
+| NE 344 | 12 | vêtements homme | Capel | Chapel | enduit blanc (n° 26), empattements noirs | mannequins, fond blanc | photo 2025-04 |
+| NE 355 | 6 | reprographie | Copy-Top | Copy-Stop | rouge #d62428, blanc (et non jaune) | colis | photo 2025-04 |
 | NE 360 | 4 | gestion immobilière | Sedelka | Gérance | noir, blanc | stores à lames | photo 2025-04 |
-| NE 388 | 6 | agence de voyages | Kuoni | Koali Voyages | boiserie gris vert #848a84, lettres claires | valises | photo 2025-04 |
-| NE 415 | 7 | agence immobilière (n° 32) | Largier (remplace Agence des Ambassades) | Agence immobilière | pierre, cadres bruns, or | fiches | photo 2025-04 |
+| NE 388 | 6 | agence de voyages | Kuoni | Kuona | boiserie gris vert #848a84, lettres claires | valises | photo 2025-04 |
+| NE 415 | 7 | agence immobilière (n° 32) | Largier (remplace Agence des Ambassades) | Largier (réel) | pierre, cadres bruns, or | fiches | photo 2025-04 |
 | NE 422 | 4 | tabac | (tabac) | Tabac | brun, rouge | comptoir | photo 2025-04 |
-| NE 426 | 4 | brasserie | La Perle Noire | La Nacre Noire | noir, stores noirs, or, terrasse | tables | photo 2025-04 |
-| NE 450 | 7 | chaussures homme | Rudy's | Rodrigue Pasdeloup | bandeau de pierre claire, lettres noires | souliers | photo 2025-04 |
-| NE 457 | 5 | restaurant libanais | Royal Liban | Cèdre Royal | noir, store noir | tables | photo 2025-04 |
-| NE 464 | 8 | bar | Comptoir Malesherbes | Comptoir du Boulevard | store crème (le vrai est rayé noir et blanc), lettres noires, terrasse | zinc | photo 2025-04 |
+| NE 426 | 4 | brasserie | La Perle Noire | La Perle Noire (réel) | noir, stores noirs, or, terrasse | tables | photo 2025-04 |
+| NE 450 | 7 | chaussures homme | Rudy's | Ruby's | bandeau de pierre claire, lettres noires | souliers | photo 2025-04 |
+| NE 457 | 5 | restaurant libanais | Royal Liban | Royal Liban (réel) | noir, store noir | tables | photo 2025-04 |
+| NE 464 | 8 | bar | Comptoir Malesherbes | Comptoir Malesherbes (réel) | store crème (le vrai est rayé noir et blanc), lettres noires, terrasse | zinc | photo 2025-04 |

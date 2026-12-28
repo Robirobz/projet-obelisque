@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { charger } from './lieu/index.mjs';
+import { cite, marqueDe } from './lieu/marques.mjs';
 
 const lire = c => fs.readFileSync(new URL('../../' + c, import.meta.url), 'utf8');
 const FICHE = JSON.parse(lire('tools/lieux/garnier/fiche.json')).paquet, F = FICHE.style, [RX, RY, RC] = F.repere, CAP = (RC - 90) * Math.PI / 180;
@@ -41,14 +42,15 @@ describe('T622 : le tour du palais Garnier', () => {
     for (const a of B) for (const b of B) if (a !== b && a.cle === b.cle && a.cle !== 'entente') expect(Math.hypot(a.C[0] - b.C[0], a.C[1] - b.C[1]), a.cle).toBeGreaterThan((a.L + b.L) / 2 + 1.5);
     expect(B.filter(b => b.cle === 'entente').length).toBe(2);
   });
-  it('aucun vrai nom du tableau des commerces dans les enseignes ni dans la fiche', () => {
+  it('aucune marque du tableau des commerces sous son vrai nom, ni dans les enseignes ni dans la fiche', () => {
     // T624 : sans commerces dans la fiche (v2), l'essai passait à tort : il ne lisait que le fichier des enseignes
     expect(F.commerces.length).toBeGreaterThanOrEqual(20);
     const lignes = DETAILS.slice(DETAILS.indexOf('## Commerces du tour')).split('\n').filter(l => l.startsWith('|')).slice(2);
-    const reels = lignes.flatMap(l => l.split('|')[3].split(/[,;]/)).map(s => s.replace(/\(.*?\)/g, '').trim().toLowerCase()).filter(s => s.length >= 3 && !/^\d/.test(s));
-    expect(reels.length).toBeGreaterThanOrEqual(20);
-    const texte = (lire('tools/lieux/commun/boutiques_garnier.py') + JSON.stringify(F.commerces)).toLowerCase();
-    for (const n of reels) expect(new RegExp('(^|[^a-zà-ÿ])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-zà-ÿ]|$)').test(texte), n).toBe(false);
+    // T722 : un petit indépendant garde son vrai nom ; seules les marques de la table unique sont cherchées
+    const reels = lignes.flatMap(l => l.split('|')[3].split(/[,;]/)).map(s => s.replace(/\(.*?\)/g, '').trim()).filter(s => marqueDe(s));
+    expect(reels.length).toBeGreaterThanOrEqual(12);
+    const texte = lire('tools/lieux/commun/boutiques_garnier.py') + JSON.stringify(F.commerces);
+    for (const n of reels) expect(cite(texte, n), n).toBe(false);
   });
   it('la bouche du métro relevée comme édicule Guimard a ses deux candélabres en tige, à 1,9 m l\'un de l\'autre', () => {
     const [, x, y] = DETAILS.match(/édicule Guimard \((\d+) ; (\d+)\)/).map(Number);

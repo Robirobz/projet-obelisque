@@ -77,14 +77,14 @@ describe('T656 : raccord de maubeuge4 à maubeuge3', () => {
     expect(pot.filter(([x, y]) => y > 0 && y < 70 && Math.abs(x - 8.55) < 1.6).length).toBe(0);
   });
 
-  it('les commerces des deux lieux portent un nom vérifié ou un nom de métier', () => {
+  it('les commerces des deux lieux portent un nom marqué au tableau : cherché, repris de la table des marques, réel ou de métier', () => {
     const releve = texte('docs/lieux/commerces.md');
     for (const [F, attendus] of [[F4, ['triangle', 'herisson']], [F3, ['renoncule', 'orvia', 'interim', 'technique']]]) {
       const B = F.paquet.style.boutiques, poses = new Set(F.paquet.style.commerces.map(q => q.at(-1)));
       for (const k of attendus) {
         expect(poses.has(k), k).toBe(true);
         const nom = B[k].nom.replace('\'', '’');
-        expect(releve.includes(`${nom} ✓`) || releve.includes(`${nom} (métier)`), nom).toBe(true);
+        expect(['✓', '(métier)', '(repris)', '(réel)'].some(m => releve.includes(`${nom} ${m}`)), nom).toBe(true);
       }
     }
     // B980 : les métiers de quartier remplacent les pièces d'emprunt

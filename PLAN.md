@@ -1,6 +1,6 @@
 # Projet Obélisque — shared plan
 
-The single place where every agent reads what is open and who is on it. `CLAUDE.md` and `docs/domaines/` explain why. What is finished (done list, log, closed backlog, past decisions) is in `PLAN-archive.md`.
+What is open and who is on it. `CLAUDE.md` and `docs/domaines/` explain why. What is finished (done list, log, closed backlog, past decisions) is in `PLAN-archive.md`.
 
 ## How to use this file
 
@@ -18,8 +18,9 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | What | Since |
 |---|---|---|
-| H7 | The game publishes itself at https://guillim.github.io/projet-obelisque/ (live since 23 Dec): try it on his iPhone. The card on his blog's `/about` opens that address; the old copy at `/products/obelisque/` stays online, unlinked | 23 Dec |
+| H7 | The game publishes itself at https://guillim.github.io/projet-obelisque/ (live since 23 Dec): try it on his iPhone. The card on his blog's `/about` opens that address | 23 Dec |
 | H8 | Louvre: redeploy the Render server (cuts games; closed online until then)? `ab` run? Try it on his iPhone (arc, pyramid, quays) | 27 Dec |
+| H9 | List of allowed real people: turn on "Require review from Code Owners" and add himself to the bypass list (`livraison.md`) | 28 Dec |
 
 ## Next (ordered)
 
@@ -27,12 +28,14 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|---|---|
 | T595 | **Connecting streets** (priority): `rues-liaison.md` | doing | orchestrator | |
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
+| T722 | **Shop names closer to the real ones** (owner, 28 Dec; includes T721, Carrouf): brands 1–2 letters away or a pun, one table in `docs/lieux/commerces.md`; small independents under their real name | review | builder-visual | 28 packs rebuilt, signs only. Left: names not searched on the web or INPI; six streets seen in game, the rest in the atlas; Carrouf Express's stretch of rue d'Amsterdam (`BAS_POSES`, `clichy.py`) has no shops yet |
 | T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places): `docs/lieux/maubeuge.md` | review | builder-visual | Branch `claude/charming-gauss-d1gxvh`, level with `main` (PR #289). Open from boulevard Haussmann to the viaduct, one row per place below. Last pass 28 Dec: no player pocket left at the junctions, far views of the neighbours up to date, walked both ways. Left: « Restes »; redeploy the server for level 14. Not run: rendering suites, whole vitest, iPhone |
+| T720b | `npm run raccord -- <parent> <child>`: builds, judges the join (`controle.md`) | review | builder | 15 to 31 s without building; blocks, or only advises |
 | T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | review | builder-visual | T710 |
-| T652 | `peletier` v9, in play, linked to `fayette` and `maubeuge1` (`peletier.md`) | review | builder-visual | T710 |
-| T653 | `maubeuge1` v7, in play; left: B1025 (`maubeuge1.md`) | review | builder-visual | T710 |
-| T654 | `maubeuge2` v7, in play, linked to `maubeuge1` and `maubeuge3` (`maubeuge2.md`) | review | builder-visual | T710 |
-| T655 | `maubeuge3` v7, in play, linked to `maubeuge2` and `maubeuge4` (`maubeuge3.md`) | review | builder-visual | T710 |
+| T652 | `peletier` v10, in play, linked to `fayette` and `maubeuge1` (`peletier.md`) | review | builder-visual | T710 |
+| T653 | `maubeuge1` v8, in play; left: B1025 (`maubeuge1.md`) | review | builder-visual | T710 |
+| T654 | `maubeuge2` v8, in play, linked to `maubeuge1` and `maubeuge3` (`maubeuge2.md`) | review | builder-visual | T710 |
+| T655 | `maubeuge3` v8, in play, linked to `maubeuge2` and `maubeuge4` (`maubeuge3.md`) | review | builder-visual | T710 |
 | T656 | `maubeuge4` v5, in play, up to the viaduct (`maubeuge4.md`) | review | builder-visual | T710 |
 | T650 | Server beyond 2,000 m (B913): `BORNE_M` 3,500 (positions, climbs), `ZONES_PROTO` 14, the six places at `proto` 14. Remains: redeploy the server once they are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T710 |
 | B1010 | `fayette`: bare corner wall (`angles_arrondis`) | review | | T651 |
@@ -100,7 +103,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B533 | T251: crash smoke still cuts on walls, posts and other cars (flat squares; the soft alpha only hides part of it): a clip plane per puff, written at birth from the nearest static, would fade it (3 floats per vertex). Puffs take no cast shadow. |
 | B112 | T49: baked crown shadows stay still while the crowns sway. T115 tried a shimmer in the ground shader and took it out (it cannot tell tree shade from lamp-post shadows); ways to tell them apart, none nearly free: `PLAN-archive.md`. `sol.test.ts` fails if the ground shader modulates the baked shade. |
 | B109 | (T114: fine up to 2.2 m/s) Open: a body coming straight from behind at 2.5 m/s or more still shoves an ambient walker; walkers ignore each other (their segments are disjoint by construction). |
-| B117 | T46 follow-up: sharp specks (butts, caps, leaves, grit) and hairline cracks near the camera need about 20 scalar operations per ground pixel (one speck per 1.2 × 0.6 m cell, from the slab hash); not in the bake (11 cm/texel) nor the 2.4 m tile (repeats). Also terraces and lawn shade. Detail: `PLAN-archive.md` | todo | builder-visual | |
+| B117 | T46 follow-up: sharp specks (butts, caps, leaves, grit) and hairline cracks near the camera need about 20 scalar operations per ground pixel (one speck per 1.2 × 0.6 m cell, from the slab hash). Also terraces and lawn shade. Detail: `PLAN-archive.md` | todo | builder-visual | |
 | B108 | (hull done in T112) The east half of the square has roadway only in the north-east, so no parked car stands elsewhere there. |
 | B284 | T112: outline of parked cars at the 75/80 m switch; the hull could also serve AI and shared cars beyond 120 m; needs the frame-time run. Whole text in `PLAN-archive.md` |
 | B323 | T129: the river side of the south pavement is no quay spot: a walking zone on the promenade (full text: `PLAN-archive.md`) | todo |
@@ -146,7 +149,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B591 | (T272) Stance: asymmetric feet, a step at each leg change; bake in `retarget.py` |
 | B592 | (T272) Women of the crowd stand at 33 cm between 14 and 30 m (`attitudes.ts`) and at 27 cm on the pack bodies inside 14 m: give the crowd the per-body spacing (`ecartDe`) and look at the swap |
 | B593 | (T272) After a hug both people take two small steps back to their spread: sample every frame in a browser, and look at standing pedestrians close under several profiles (one seen) |
-| B441 | (T190) Standby of the square by distance: from the street looking back, the whole square is drawn (up to 140 draw calls, 338,000 triangles in the emulator). Fade out by distance what cannot be read from 150 m (pedestrians, crowds, small furniture), never a switch at a line; needed before a zone that uses its 40 draw calls (T192) |
+| B441 | (T190) Standby of the square by distance: from the street looking back, the whole square is drawn. Fade out by distance what cannot be read from 150 m (people, small furniture), never a switch at a line; needed before a zone that uses its 40 draw calls (T192) |
 | B449 | (T195) Forced closing (passage, bench) leaves a pedestrian in the street to the square's clamp (found at the gate, out of view); the walkers' grid does not cover a zone west or south of the square |
 | B496 | (T230) Winged groups of the garden gate: the rider is hidden between wing and neck and does not read as a person from the square, and the wing reads as a blade, not as feathers; remodel both (rider higher and clear of the wing, feathered edge), within the T230 triangle budget |
 | B497 | (T230) Seen from outside a pair at about 35° off its pedestal's axis, a horse group is head-on and reads as a narrow column; give the head-on view a silhouette (forelegs spread sideways, croup and shoulders at different yaws) |
@@ -286,7 +289,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B378 | Carried things in a hug or a hold (T158): they fade out for both people instead of being avoided; make the partner's hands land on the backpack (the hug's trunk template of `calin.ts` grown by the bag) so the bag can stay |
 | B379 | Patterns and carried things on the ten fallback profiles (T158: pack bodies only; without the pack nobody has a pattern or an object, nor the player his jersey) |
 | B382 | Server: joining and leaving in a loop starves it: a cadence on `bonjour`, or props in one message (full text: `PLAN-archive.md`) | T156 review, 24 Dec |
-| B383 | Multiplayer server: the 24 h traffic guard (`server/garde.ts`) also counts HTTP answers, so a loop of plain `GET /health` can lock players out for 24 h. Fix: count sockets only. 500 MB a day is 15 GB a month, over the 5 GB: `TRAFIC_PLEIN` can be lowered in Render without code | T156 review, 24 Dec |
+| B383 | Server: the 24 h traffic guard counts HTTP answers too, so a `GET /health` loop can lock players out: count sockets only (full text: `PLAN-archive.md`) | T156 review, 24 Dec |
 | B627 | T316: reserve passers-by of a zone and seated people who saw a blow do not step away | later |
 | B664 | A person who talks, at the 14/16 m body swap: a hand moves up to 11 cm in the swap frame at some instants of the talk loop (same on the base without T304; bench, two people) | later |
 | B690 | T350: zone passers-by given loop 4 (`vie-zones.ts`) keep one frozen image beyond 14 m: give them a turn of talk |
@@ -322,5 +325,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1021 | T710: between `opera` and `garnier`, seen from (415 ; 1055) towards 40°, a dark façade slab whose foot is cut on the slant stands in front of the corner building (already there before the merge) | todo |
 | B1025 | T710: steps of 0.35 to 0.55 m stop a player hugging the wall in `maubeuge1` (844 ; 1829) and `opera` (389 ; 1108): next rebuild of each (`maubeuge.md`) | todo |
 | B1026 | T710: bin and bollard 0.72 m apart stop a player walking between them (needs 0.84 m), 29 pairs in rue de Maubeuge, same street furniture elsewhere: widen in `brouillon.py`, apply at each rebuild (`maubeuge.md`) | todo |
+| B1027 | T720b: 10 joins of 30 blocked (`PROGRESS.md`): `pepiniere` (-351 ; 1025) a car sticks; `haussmann`, `augustin`, `havre`, `opera`/`garnier`, `louvre` with `rohan`, `carrousel` | todo |
+| B1028 | T720b: **`havre-verre` shuts rue d'Amsterdam** at (-156 ; 1295): a façade picture you walk through, seen in the game; `pepiniere-sol` (-154 ; 1162): not seen | todo |
 | B921 | (T714) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |

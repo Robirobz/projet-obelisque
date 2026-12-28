@@ -54,18 +54,18 @@ def f_affiches(t):
 PV.FONDS.update({'f-affiches': ((236, 228, 208), (236, 228, 208), f_affiches)})
 ER.RUE.update({
     # rive sud, de la rue Tronchet vers la rue Pasquier
-    'mt-provence': E('FRANK PROVENCE', ER.PIERRE, (124, 96, 52), 'plume', 0.17, 0.3, part=0.6), 'mt-piada': E('Piada Nostra', (26, 25, 27), (236, 228, 206), 'plume', 0.18, 0.18, part=0.68),
-    'mt-kochi': E('KOCHIBO', (26, 24, 24), (240, 228, 200), 'baton', 0.2, 0.44, part=0.62), 'mt-coulisses': E('Café des Coulisses', (226, 218, 200), (60, 48, 40), 'plume', 0.17, 0.16),
-    'mt-nusa': E('NUSALIRA', (222, 112, 36), BLANC, 'baton', 0.24, 0.3), 'mt-bol': E('Bol et Baguettes', (58, 62, 68), BLANC, 'main', 0.18, 0.16, 0.14, part=0.66),
-    'mt-greville': E('LE GRÉVILLE', (24, 23, 25), (226, 188, 104), 'plume', 0.18, 0.3, part=0.64), 'mt-ophelie': E('HÔTEL OPHÉLIE', ER.PIERRE, (120, 92, 48), 'plume', 0.18, 0.3, part=0.62),
-    'mt-tavan': E('VENTES TAVAN', (214, 202, 180), (52, 48, 46), 'plume', 0.16, 0.4, part=0.6), 'mt-tavan-dr': E('TAVAN', ROUGE, BLANC, 'plume', 0.22, 0.4, part=0.7),
-    'mt-ecrins': E("ÉCRINS D'ARGENT", (84, 92, 120), (228, 230, 234), 'plume', 0.17, 0.3, part=0.6), 'mt-wicket': E('THE WICKET', (26, 25, 27), (214, 176, 96), 'plume', 0.19, 0.3),
-    'mt-trinitaires': E('HÔTEL DES TRINITAIRES', (214, 214, 208), (52, 52, 58), 'baton', 0.16, 0.26, part=0.6), 'mt-sandwichs': E('SANDWICHS', (228, 218, 196), (150, 40, 36), 'baton', 0.22, 0.24),
+    'mt-provence': E('FRANCK PRÉVOST', ER.PIERRE, (124, 96, 52), 'plume', 0.17, 0.3, part=0.6), 'mt-piada': E('Spezia Piadina', (26, 25, 27), (236, 228, 206), 'plume', 0.18, 0.18, part=0.68),
+    'mt-kochi': E('SHIKOKU', (26, 24, 24), (240, 228, 200), 'baton', 0.2, 0.44, part=0.62), 'mt-coulisses': E('Café du Théâtre', (226, 218, 200), (60, 48, 40), 'plume', 0.17, 0.16),
+    'mt-nusa': E('DJAVA', (222, 112, 36), BLANC, 'baton', 0.24, 0.3), 'mt-bol': E('Bobun', (58, 62, 68), BLANC, 'main', 0.18, 0.16, 0.14, part=0.66),
+    'mt-greville': E('LE GREFFULHE', (24, 23, 25), (226, 188, 104), 'plume', 0.18, 0.3, part=0.64), 'mt-ophelie': E('CORDELIA', ER.PIERRE, (120, 92, 48), 'plume', 0.18, 0.3, part=0.62),
+    'mt-tavan': E('TRAJAN', (214, 202, 180), (52, 48, 46), 'plume', 0.16, 0.4, part=0.6), 'mt-tavan-dr': E('TAVAN', ROUGE, BLANC, 'plume', 0.22, 0.4, part=0.7),
+    'mt-ecrins': E('ERCUIT, RAYNAUT', (84, 92, 120), (228, 230, 234), 'plume', 0.17, 0.3, part=0.6), 'mt-wicket': E('THE CRICKETER', (26, 25, 27), (214, 176, 96), 'plume', 0.19, 0.3),
+    'mt-trinitaires': E('HÔTEL LE MATHURIN', (214, 214, 208), (52, 52, 58), 'baton', 0.16, 0.26, part=0.6), 'mt-sandwichs': E('SANDWICHS', (228, 218, 196), (150, 40, 36), 'baton', 0.22, 0.24),
     # rive nord
-    'mt-allure': E('ALLURE COURSE', (22, 22, 24), BLANC, 'baton', 0.22, 0.2, 0.14, emb=ER.comete, ce=(250, 212, 40)), 'mt-chrysope': E('Chrysope orfèvre', (190, 124, 48), (252, 228, 164), 'plume', 0.18, 0.2, part=0.66),
-    'mt-pharmacie': E('PHARMACIE', (44, 58, 50), BLANC, 'baton', 0.2, 0.3), 'mt-canberra': E('HÔTEL CANBERRA OPÉRA', (232, 226, 212), (40, 44, 60), 'baton', 0.16, 0.24, part=0.6),
+    'mt-allure': E('I-RUNE', (22, 22, 24), BLANC, 'baton', 0.22, 0.2, 0.14, emb=ER.comete, ce=(250, 212, 40)), 'mt-chrysope': E('Chrysalia', (190, 124, 48), (252, 228, 164), 'plume', 0.18, 0.2, part=0.66),
+    'mt-pharmacie': E('PHARMACIE', (44, 58, 50), BLANC, 'baton', 0.2, 0.3), 'mt-canberra': E('REST WESTERN', (232, 226, 212), (40, 44, 60), 'baton', 0.16, 0.24, part=0.6),
     # rue de l'Arcade
-    'mt-encrier': E("L'Encrier", (36, 98, 106), (240, 230, 204), 'main', 0.18, 0.14, 0.16, part=0.68), 'mt-nouilles': E('NOUILLES & PERLES', (24, 22, 24), (244, 130, 170), 'baton', 0.18, 0.2, part=0.6),
+    'mt-encrier': E("Plume & Bille", (36, 98, 106), (240, 230, 204), 'main', 0.18, 0.14, 0.16, part=0.68), 'mt-nouilles': E('MIAN BAR', (24, 22, 24), (244, 130, 170), 'baton', 0.18, 0.2, part=0.6),
     # les théâtres : le monument garde son nom, l'autre n'a que son métier ; la plaque de rue
     'th-mathurins': E('Les Mathurins', ENDUIT, CUIVRE, 'main', 0.2, 0.14, 0.24, part=0.74), 'th-lame': E('MATHURINS', TERRE, BLANC, 'baton', 0.24, 0.34, part=0.7),
     'th-michel': E('THÉÂTRE', FRISE, BLANC, 'plume', 0.2, 0.6, part=0.7), 'th-bande': E('THÉÂTRE', ROUGE, BLANC, 'baton', 0.24, 0.34, part=0.7), 'mt-plaque': E('RUE DES MATHURINS', (24, 52, 128), BLANC, 'baton', 0.2, 0.2, part=0.6)})

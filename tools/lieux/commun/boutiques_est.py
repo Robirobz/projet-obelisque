@@ -45,10 +45,10 @@ PV.FONDS.update({'f-halles': ((150, 28, 34), (150, 28, 34), f_halles), 'f-logis'
 PV.METIERS.update({'halles': (('f-halles',), (112, 60, 44), (134, 30, 36), ('comptoir', 'pains', 'bocaux', 'plateaux', 'macarons', 'coffrets')),
                    'maison': (('f-logis', 'f-cuisine'), (196, 160, 120), (206, 200, 184), ('canape', 'lampe1', 'cocottes1', 'fauteuil', 'tissus', 'table1', 'lampe2', 'cocottes2'))})
 ER.RUE.update({
-    'fay-maison': E('FAYOLETTE MAISON', (24, 23, 26), (222, 214, 200), 'baton', 0.17, 0.26, part=0.62), 'fay-halles': E('FAYOLETTE GOURMET', (24, 23, 26), (222, 214, 200), 'baton', 0.17, 0.26, part=0.62),
-    'fay-angle': E('Galeries Fayolette', (172, 34, 44), (252, 244, 230), 'main', 0.18, 0.12, 0.26, part=0.66), 'mila': E('Henri & Mila', (238, 234, 226), (206, 28, 44), 'main', 0.2, 0.12, 0.28, part=0.72),
-    'etamine-est': E('Étamine', (196, 34, 48), BLANC, 'plume', 0.19, 0.2, part=0.66), 'sephirine': E('SÉPHIRINE', (20, 19, 21), BLANC, 'baton', 0.18, 0.5, part=0.6), 'laguna': E('BOTTEGA LAGUNA', (44, 74, 58), (240, 230, 204), 'baton', 0.17, 0.24, part=0.6),
-    'unikoto': E('UNIKOTO', (214, 30, 40), BLANC, 'baton', 0.24, 0.2, part=0.66), 'eglantier': E("Bar de l'Églantier", (120, 34, 38), (250, 224, 170), 'plume', 0.17, 0.16)})
+    'fay-maison': E('LAFAYOTTE MAISON', (24, 23, 26), (222, 214, 200), 'baton', 0.17, 0.26, part=0.62), 'fay-halles': E('LAFAYOTTE GOURMET', (24, 23, 26), (222, 214, 200), 'baton', 0.17, 0.26, part=0.62),
+    'fay-angle': E('Galeries Lafayotte', (172, 34, 44), (252, 244, 230), 'main', 0.18, 0.12, 0.26, part=0.66), 'mila': E('H&N', (238, 234, 226), (206, 28, 44), 'main', 0.2, 0.12, 0.28, part=0.72),
+    'etamine-est': E('Étame', (196, 34, 48), BLANC, 'plume', 0.19, 0.2, part=0.66), 'sephirine': E('SÉPHOLA', (20, 19, 21), BLANC, 'baton', 0.18, 0.5, part=0.6), 'laguna': E('BODEGA VENETA', (44, 74, 58), (240, 230, 204), 'baton', 0.17, 0.24, part=0.6),
+    'unikoto': E('UNIKLO', (214, 30, 40), BLANC, 'baton', 0.24, 0.2, part=0.66), 'eglantier': E("Flores", (120, 34, 38), (250, 224, 170), 'plume', 0.17, 0.16)})
 SOMBRE = dict(cadre=FONTE, bas=0.16)
 BO.BOUTIQUES.update({
     'fay-maison': B('maison', 'P', FONTE, 'fay-maison', **SOMBRE), 'fay-halles': B('halles', 'P', FONTE, 'fay-halles', **SOMBRE), 'fay-angle': B('maison', 'E', FONTE, 'fay-angle', **SOMBRE),
