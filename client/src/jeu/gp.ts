@@ -2,7 +2,7 @@
 // en queue de grille. Les sept concurrents empruntent les premières voitures de la circulation (mêmes modèles, même rendu : aucun
 // draw call de plus) ; le reste de la circulation et les voitures partagées sont mis de côté, puis rendus à la sortie.
 import { DEFAULT_CAR, collideCars, stepCar, type CarInput, type CarState } from '@shared/car';
-import { BARRIERE, BARRIERES, classement, grille, nouvelleCourse, piloter, PISTE, pose, projeter, stepCourse, TOURS, type Course } from '@shared/gp';
+import { BARRIERE, BARRIERES, classement, feuxAllumes, grille, nouvelleCourse, piloter, PISTE, pose, projeter, stepCourse, TOURS, type Course } from '@shared/gp';
 import { COURSE, devantPorte, ARRET, TOUTES_CABINES } from '@shared/passage';
 import { STATICS } from '@shared/world';
 import { decorGp, type DecorGp } from '../decor/gp';
@@ -33,7 +33,11 @@ function degager(): void {
     if (!shown(i)) continue;
     const st = peds[i].st, n = projeter(st.x, st.y);
     if (Math.abs(n.ecart) > BARRIERE + 0.8) continue;
-    const q = pose(n.s, (n.ecart < 0 ? -1 : 1) * (BARRIERE + 1.4)); st.x = q.x; st.y = q.y;
+    const cote = (n.ecart < 0 ? -1 : 1) * (BARRIERE + 1.4);
+    // entre les deux bras des Champs, le côté le plus proche peut tomber sur l'autre bras : on prend alors l'autre
+    let q = pose(n.s, cote);
+    if (Math.abs(projeter(q.x, q.y).ecart) <= BARRIERE + 0.8) q = pose(n.s, -cote);
+    st.x = q.x; st.y = q.y;
   }
 }
 
@@ -63,6 +67,7 @@ function partir(): void {
     if (k === 0) { const c = cars[mienne]; poser(c.s, g.x, g.y, g.h); c.px = g.x; c.py = g.y; c.ph = g.h; }
     else poser(ai[k - 1].st, g.x, g.y, g.h);
   });
+  decor.allumer(0);
   auVolant(mienne);
 }
 
@@ -78,6 +83,7 @@ export function stepGp(libre: boolean): void {
   // mêmes chocs de carrosserie pour tous ; ni dégâts ni explosion en course
   for (let a = 0; a < autos.length; a++) for (let b = a + 1; b < autos.length; b++) collideCars(autos[a], autos[b], DEFAULT_CAR);
   stepCourse(c, autos, DT);
+  decor.allumer(feuxAllumes(c));
   afficher(c);
 }
 
@@ -86,11 +92,13 @@ const ordinal = (n: number) => n === 1 ? '1er' : `${n}e`;
 let dernier = '';
 function afficher(c: Course): void {
   const moi = c.pilotes[0], ordre = classement(c), pos = ordre.indexOf(0) + 1;
-  const feu = c.ph === 'feux' ? String(Math.min(3, Math.ceil(-c.t))) : c.t < 1.2 ? 'PARTEZ' : moi.fini !== Infinity && c.ph !== 'fini' ? ordinal(pos) : '';
-  const n = Math.min(TOURS, moi.tour + 1), chrono = moi.fini !== Infinity ? moi.fini : Math.max(0, c.t);
-  const cle = `${feu}|${n}|${pos}|${c.ph}|${Math.floor(chrono * 10)}`;
+  const feu = c.ph !== 'feux' && c.t < 1.2 ? 'PARTEZ' : moi.fini !== Infinity && c.ph !== 'fini' ? ordinal(pos) : '';
+  const n = Math.min(TOURS, moi.tour + 1), chrono = moi.fini !== Infinity ? moi.fini : Math.max(0, c.t), rouges = feuxAllumes(c);
+  const cle = `${feu}|${n}|${pos}|${c.ph}|${Math.floor(chrono * 10)}|${rouges}`;
   if (cle === dernier) return;
-  if (feu !== dernier.split('|')[0] && feu) ding(feu === 'PARTEZ');
+  // un bip par feu qui s'allume, un autre au vert
+  const avant = dernier.split('|');
+  if (rouges > Number(avant[5] ?? 0)) ding(false); else if (feu !== avant[0] && feu) ding(feu === 'PARTEZ');
   dernier = cle;
   feux.textContent = feu; tour.textContent = `TOUR ${n}/${TOURS}`; rangEl.textContent = `${ordinal(pos)} / ${c.pilotes.length}`;
   temps.textContent = fmtTime(chrono) + (moi.meilleur !== Infinity ? ` · meilleur ${fmtTime(moi.meilleur)}` : '');

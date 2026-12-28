@@ -8,23 +8,40 @@ import type { StaticShape } from './world';
 /** Demi-largeur de la piste, axe des barrières de chaque côté et leur demi-épaisseur (m). */
 export const PISTE_DEMI = 5, BARRIERE = 5.6, BARRIERE_EP = 0.25;
 export const TOURS = 3, PILOTES = 8;
-/** Feux de départ : secondes de décompte avant le vert. */
-export const DECOMPTE = 4;
+/** Feux de départ : secondes de décompte avant le vert (les cinq feux s'allument un à un, un par seconde, puis s'éteignent). */
+export const DECOMPTE = 6, FEUX = 5;
 /** Le joueur arrivé, la course se clôt au plus tard tant de secondes après son drapeau. */
 export const ATTENTE_FIN = 20;
 
-// Un stade allongé autour de l'île (axe x = CX), deux lignes droites de 150 m et deux demi-cercles, avec une chicane douce sur
-// chacune des droites. Sens trigonométrique : on monte la droite est vers le nord et on redescend la droite ouest.
+// Un stade allongé autour de l'île (axe x = CX) dont la droite ouest fait un doigt dans l'axe des Champs-Élysées : on le descend
+// par le côté sud, épingle au pied de l'avenue (à la hauteur de la cabine orange), et on revient par le côté nord, où sont la
+// ligne et la grille (vers l'obélisque). Puis on monte la droite ouest, on passe le demi-cercle nord, on descend la droite est
+// (chicane douce) et le demi-cercle sud. Les deux bras du doigt sont à ±BRAS de l'axe : leurs barrières tiennent dans les 27 m
+// libres entre les réverbères (y = ±15) et laissent la cabine (y = 14) dehors.
 const CX = -5, R = 27, DROITE = 75;
+/** Demi-écart des deux bras (et rayon de l'épingle), rayon des deux virages qui les raccordent, centre de l'épingle. */
+const BRAS = 6.5, COUDE = 8, EPINGLE = -92;
 const bosse = (y: number, y0: number, demi: number, a: number) => Math.abs(y - y0) < demi ? a * det.cos(Math.PI / 2 * (y - y0) / demi) ** 2 : 0;
 
 export interface Point { x: number; y: number }
 function trace(): Point[] {
-  const dense: Point[] = [], pas = 0.1;
-  for (let y = -DROITE; y < DROITE; y += pas) dense.push({ x: CX + R + bosse(y, -40, 35, 8), y });
-  for (let a = 0; a < Math.PI; a += pas / R) dense.push({ x: CX + R * det.cos(a), y: DROITE + R * det.sin(a) });
-  for (let y = DROITE; y > -DROITE; y -= pas) dense.push({ x: CX - R + bosse(y, 0, 35, -6), y });
-  for (let a = Math.PI; a < 2 * Math.PI; a += pas / R) dense.push({ x: CX + R * det.cos(a), y: -DROITE + R * det.sin(a) });
+  const dense: Point[] = [], pas = 0.1, OUEST = CX - R, XJ = OUEST - COUDE;
+  const arc = (cx: number, cy: number, r: number, de: number, a: number) => {
+    const n = Math.ceil(Math.abs(a - de) * r / pas);
+    for (let k = 0; k < n; k++) { const t = de + (a - de) * k / n; dense.push({ x: cx + r * det.cos(t), y: cy + r * det.sin(t) }); }
+  };
+  // bras nord des Champs, vers l'obélisque, puis le virage qui remonte la droite ouest
+  for (let x = EPINGLE; x < XJ; x += pas) dense.push({ x, y: BRAS });
+  arc(XJ, BRAS + COUDE, COUDE, 1.5 * Math.PI, 2 * Math.PI);
+  for (let y = BRAS + COUDE; y < DROITE; y += pas) dense.push({ x: OUEST, y });
+  arc(CX, DROITE, R, Math.PI, 0);
+  for (let y = DROITE; y > -DROITE; y -= pas) dense.push({ x: CX + R + bosse(y, -40, 35, 8), y });
+  arc(CX, -DROITE, R, 0, -Math.PI);
+  for (let y = -DROITE; y < -BRAS - COUDE; y += pas) dense.push({ x: OUEST, y });
+  // le virage vers les Champs, le bras sud et l'épingle
+  arc(XJ, -BRAS - COUDE, COUDE, 0, Math.PI / 2);
+  for (let x = XJ; x > EPINGLE; x -= pas) dense.push({ x, y: -BRAS });
+  arc(EPINGLE, 0, BRAS, 1.5 * Math.PI, Math.PI / 2);
   // un point tous les mètres d'arc (à 10 cm près)
   let total = 0; const cumul = dense.map((p, i) => { const q = dense[(i + 1) % dense.length], c = total; total += det.hypot(q.x - p.x, q.y - p.y); return c; });
   const n = Math.round(total), out: Point[] = [];
@@ -57,11 +74,12 @@ export function projeter(x: number, y: number, indice = -1, out: Projection = { 
   return out;
 }
 
-/** La ligne de départ et d'arrivée, sur la droite est (y = 30) ; la grille est derrière elle. */
-export const DEPART_S = projeter(CX + R, 30).s;
-/** Case de départ du rang k (0 : la pole) : deux colonnes en quinconce, 5 m entre les rangs. */
+/** La ligne de départ et d'arrivée, en travers du bras nord des Champs-Élysées ; la grille est derrière elle, près de la cabine. */
+export const DEPART_S = projeter(-67, BRAS).s;
+/** Case de départ du rang k (0 : la pole, côté intérieur du premier virage) : en quinconce comme en Formule 1, chaque voiture
+ *  3 m derrière la précédente, de l'autre côté ; 6 m entre deux voitures d'une même file. */
 export function grille(k: number): Pose {
-  return pose(DEPART_S - 4 - Math.floor(k / 2) * 5 - (k % 2) * 1.6, k % 2 ? -2.2 : 2.2);
+  return pose(DEPART_S - 4 - k * 3, k % 2 ? -2.4 : 2.4);
 }
 
 /** Les barrières : une chaîne de boîtes de chaque côté, jointives (rien ne passe entre deux). */
@@ -115,6 +133,9 @@ export function stepCourse(c: Course, autos: CarState[], dt: number): void {
   const moi = c.pilotes[0];
   if (c.ph === 'course' && moi.fini !== Infinity && (c.pilotes.every(p => p.fini !== Infinity) || c.t - moi.fini >= ATTENTE_FIN)) c.ph = 'fini';
 }
+
+/** Nombre de feux rouges allumés au portique : 0 puis un de plus par seconde jusqu'à cinq, tous éteints au vert. */
+export const feuxAllumes = (c: Course): number => c.ph === 'feux' ? Math.max(0, Math.min(FEUX, Math.floor(c.t + DECOMPTE))) : 0;
 
 /** Les indices des pilotes, du premier au dernier : les arrivés par leur temps, puis les autres par mètres courus. */
 export function classement(c: Course): number[] {

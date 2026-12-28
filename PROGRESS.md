@@ -8755,6 +8755,11 @@ Autres lieux (sonde jetable, sans rien rebâtir) : à pied vers chaque boîte `z
 - Regard en rendu logiciel (844×390) : entrée, grille, feux, écran de course, retour à Paris, aucune erreur de page. Draw calls au départ 104, 186 646 triangles (au retour à Paris : 50). L'écran des résultats n'a pas été vu (le joueur n'a pas fini).
 - Page : mesurée après fusion de `main` (voir le rapport).
 - Limites : pas de multijoueur ; la course attend le joueur tant qu'il n'a pas fini (bouton retour) ; pas de dégâts en course. Non lancé : vitest entier, `multi`, `regression`, `ab`, `perf`.
+
+**Grille de F1 sur les Champs-Élysées (28 déc., demande du propriétaire).** La droite ouest du stade fait un doigt dans l'axe de l'avenue : bras à y = ±6,5 (virages de 8 m, épingle de 6,5 m de rayon à x = -92), ligne à x = -67, grille derrière elle vers l'obélisque (quinconce : 3 m d'une voiture à la suivante, cases peintes), cinq feux au portique (un par seconde, `DECOMPTE` 6). La cabine n'a pas bougé (le propriétaire le permettait) : elle est déjà à la hauteur du fond de grille ; au-delà de x = -106, l'avenue est le lieu `champs`, chargé à l'approche seulement.
+- Essais : `test/gp.test.ts`, 11 sur 11 ; en simulation seule, les 8 voitures finissent les 3 tours en 91,5 à 101,1 s, meilleurs tours 29,2 à 32,7 s.
+- Regard en rendu logiciel (844 × 390) : grille, feux, départ, vue de dessus, aucune erreur de page ; 111 à 112 draw calls et 264 à 269 k triangles sur la grille (premier jet : 104 et 187 k au départ, autre vue). Page 4 356 570 octets. Temps d'image non mesuré ; pas d'iPhone ni de suite de rendu.
+
 ## T580 / B883 : `carree` v5 (28 déc., builder-visual)
 
 **Dérive (B1041)** : `carree` rebâti sans rien changer ne bouge que par ce qu'il prend à `louvre`. Bâti directement. **v4 vers v5** : `sim`, `vie` et 28 entrées identiques (tout le lieu, passage de l'Horloge compris) ; ne changent que `repli-*`.

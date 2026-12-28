@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { collideCars, DEFAULT_CAR, makeCar, stepCar, type CarInput, type CarState } from '@shared/car';
-import { BARRIERES, classement, DEPART_S, grille, LONGUEUR, nouvelleCourse, piloter, PILOTES, PISTE, PISTE_DEMI, pose, projeter, stepCourse, TOURS } from '@shared/gp';
+import { BARRIERE, BARRIERE_EP, BARRIERES, classement, DECOMPTE, DEPART_S, feuxAllumes, grille, LONGUEUR, nouvelleCourse, piloter, PILOTES, PISTE, PISTE_DEMI, pose, projeter, stepCourse, TOURS } from '@shared/gp';
 import { laneDist, LANES, makeProps, staticGap, STATICS } from '@shared/world';
 import { ARRET, COURSE, devantPorte, GIVREE, presPorte, SECRETE, TOUTES_CABINES } from '@shared/passage';
 
@@ -40,18 +40,32 @@ describe('grand prix : le circuit', () => {
       }
     } finally { for (const b of BARRIERES) STATICS.splice(STATICS.indexOf(b), 1); }
   });
-  it('huit cases de départ distinctes, toutes derrière la ligne', () => {
-    const g = Array.from({ length: PILOTES }, (_, k) => grille(k));
+  it('la grille est sur l\'avenue des Champs-Élysées, à la hauteur de la cabine, en quinconce derrière la ligne', () => {
+    const g = Array.from({ length: PILOTES }, (_, k) => grille(k)), cab = TOUTES_CABINES[COURSE];
     g.forEach((a, i) => {
-      expect(DEPART_S - projeter(a.x, a.y).s).toBeGreaterThan(3);
-      for (const b of g.slice(i + 1)) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(4.5);
+      // dans l'axe de l'avenue (|y| < 13), à l'ouest de la place, tournée vers l'obélisque
+      expect(Math.abs(a.y)).toBeLessThan(13); expect(a.x).toBeLessThan(-60); expect(Math.abs(a.h)).toBeLessThan(0.02);
+      expect(DEPART_S - projeter(a.x, a.y).s).toBeCloseTo(4 + i * 3, 0);
+      expect(Math.sign(projeter(a.x, a.y).ecart)).toBe(i % 2 ? -1 : 1);
+      for (const b of g.slice(i + 1)) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(5.5);
     });
+    expect(Math.min(...g.map(a => Math.abs(a.x - cab.x)))).toBeLessThan(6);
+  });
+  it('les barrières laissent la cabine dehors', () => {
+    for (const b of BARRIERES) expect(staticGap(b, cab.x, cab.y)).toBeGreaterThan(0.6);
+    expect(Math.abs(projeter(cab.x, cab.y).ecart)).toBeGreaterThan(BARRIERE + BARRIERE_EP + 0.6);
   });
 });
+const cab = TOUTES_CABINES[COURSE];
 
 describe('grand prix : la course', () => {
+  it('les cinq feux s\'allument un à un puis s\'éteignent au vert', () => {
+    const c = nouvelleCourse(), g = c.grille.map(r => grille(r)), autos = g.map(p => makeCar(p.x, p.y, p.h)), vus = [feuxAllumes(c)];
+    for (let i = 0; i < (DECOMPTE + 1) / DT; i++) { stepCourse(c, autos, DT); const n = feuxAllumes(c); if (n !== vus[vus.length - 1]) vus.push(n); }
+    expect(vus).toEqual([0, 1, 2, 3, 4, 5, 0]); expect(c.ph).toBe('course');
+  });
   it('rien ne bouge avant le vert', () => {
-    const { autos } = courir(3.9);
+    const { autos } = courir(DECOMPTE - 0.1);
     autos.forEach((a, k) => { const g = grille(nouvelleCourse().grille[k]); expect(Math.hypot(a.x - g.x, a.y - g.y)).toBeLessThan(0.01); });
   });
   it('les concurrents bouclent les trois tours sans sortir de la piste, dans le désordre de leur adresse', () => {
