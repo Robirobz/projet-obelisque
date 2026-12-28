@@ -12,7 +12,7 @@ U0, L_CASE, V0, H_CASE, V_UNI = 3.12, 2.02, 24.04, 3.9, 28.0                    
 LX, LZ, DEMI, BAS, HAUT = 2.3, 3.0, 0.52, 0.3, 2.45                                # une case montre une travée d'un étage ; sa baie
 MUR, CLAIR, USE, PERS, FER, BOIS = (238, 212, 160), (246, 230, 194), (172, 146, 108), (240, 236, 226), (36, 36, 38), (242, 240, 234)
 JAMBAGE, PORTE = (232, 222, 196), (44, 38, 34)
-PORTE_S, H_PORTE = (23.4, 24.5), 2.85
+PORTE_S, H_PORTE, JAMBES = (25.16, 26.36), 2.85, (0.26, 0.56)                       # la porte ; ses jambages, au nord (contre Tonegawa) et au sud
 ETAGES = ((3.05, (1,)), (2.75, ()), (2.35, (3, 4)))                       # hauteur, travées à persiennes closes
 JARDINIERES = (2, 3, 4)                                                            # travées fleuries du deuxième
 teinte = lambda c, k: tuple(min(255, int(v * k)) for v in c)
@@ -75,10 +75,11 @@ def monter(face, P, p, N, G, D, sa, sb, h, toit):
     nu(x, sb, 0, H_RDC); nu(d0, d1, H_PORTE, H_RDC); tableaux(d0, d1, 0.0, H_PORTE, 0.24, JAMBAGE); pan(d0, d1, 0, H_PORTE, -0.24, PORTE)
     for a, b in ((d0, m), (m, d1)): pan(a + 0.08, b - 0.08, 0.2, 0.95, -0.22, teinte(PORTE, 1.5)); pan(a + 0.08, b - 0.08, 1.1, 2.2, -0.22, (70, 74, 80)); pan(a + 0.08, b - 0.08, 2.35, H_PORTE - 0.08, -0.22, (92, 100, 108))
     pan(m - 0.015, m + 0.015, 0, 2.28, -0.21, (18, 16, 15)); pan(m + 0.05, m + 0.1, 1.0, 1.16, -0.2, (196, 168, 104))
-    for a, b in ((d0 - 0.26, d0), (d1, d1 + 0.26)): boite(a, b, 0.0, H_PORTE, 0.09, JAMBAGE); boite(a - 0.03, b + 0.03, H_PORTE, H_PORTE + 0.14, 0.14, JAMBAGE)
-    boite(d0 - 0.26, d1 + 0.26, H_PORTE + 0.14, H_PORTE + 0.3, 0.12, JAMBAGE); pan(d0 - 0.26, d1 + 0.26, H_PORTE + 0.3, H_RDC - 0.1, 0.05, teinte(USE, 1.12))
-    # la plaque bleue du numéro, sur le jambage du sud : un 8 fait d'un pavé blanc et de deux jours
-    x, z = d1 + 0.13, 2.3; pan(x - 0.1, x + 0.1, z - 0.14, z + 0.14, 0.1, (30, 60, 130)); pan(x - 0.05, x + 0.05, z - 0.1, z + 0.1, 0.105, (244, 244, 240)); [pan(x - 0.02, x + 0.02, z + e, z + e + 0.055, 0.11, (30, 60, 130)) for e in (-0.075, 0.02)]
+    e0, e1 = d0 - JAMBES[0] + 0.02, d1 + JAMBES[1]
+    for a, b in ((e0, d0), (d1, e1)): boite(a, b, 0.0, H_PORTE, 0.09, JAMBAGE); boite(a - 0.03, b + 0.03, H_PORTE, H_PORTE + 0.14, 0.14, JAMBAGE)
+    boite(e0, e1, H_PORTE + 0.14, H_PORTE + 0.3, 0.12, JAMBAGE); pan(e0, e1, H_PORTE + 0.3, H_RDC - 0.1, 0.05, teinte(USE, 1.12))
+    # la plaque bleue du numéro, sur le jambage du sud : un 8 fait d'un pavé blanc et de deux jours, décollés de 2,5 cm chacun (à 5 mm ils se mêlaient et le 8 se lisait « E »)
+    x, z = d1 + JAMBES[1] / 2, 2.3; pan(x - 0.1, x + 0.1, z - 0.14, z + 0.14, 0.1, (30, 60, 130)); pan(x - 0.06, x + 0.06, z - 0.105, z + 0.105, 0.125, (244, 244, 240)); [pan(x - 0.025, x + 0.025, z + e, z + e + 0.055, 0.15, (30, 60, 130)) for e in (-0.075, 0.02)]
     boite(sa, sb, H_RDC, H_RDC + 0.16, 0.22, USE); z = H_RDC + 0.16
 
     # --- trois étages percés de 22 cm, puis l'attique à plat au-dessus de la corniche

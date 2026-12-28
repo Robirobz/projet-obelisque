@@ -32,7 +32,48 @@ describe('la maison jaune du 8, rue Godot-de-Mauroy (T732)', () => {
     expect(trous).toEqual([]);
   });
   it('ni les deux vitrines ni la porte ne sont murées, le mur les entoure', () => {
-    for (const s of [20, 21.2, 22.4, 23.95, 25.8, 28.3, 31]) expect(couvre(s, 1.5), `s ${s}`).toBe(false);
-    expect(couvre(23.15, 1.5), 'témoin : le jambage').toBe(true);
+    for (const s of [20, 21.9, 24.4, 25.76, 27, 29.3, 31.6]) expect(couvre(s, 1.5), `s ${s}`).toBe(false);
+    expect(couvre(24.85, 1.5), 'témoin : le jambage').toBe(true);
+  });
+});
+
+/** Rectangles texturés des devantures du 8 : { s, d, z : bornes ; l, h : texels lus ; sens : +1 si le dessin va de gauche à droite vu de la chaussée ; rentre : +1 s'il va vers le mur }. */
+const plaques = (() => {
+  const tex = paquet.tex.find(t => t.nom === 'boutiques'), r = [];
+  for (const m of paquet.mailles.filter(k => /-boutiques-ombre\d$/.test(k.nom))) {
+    const p = m.att.position.a, u = m.att.uv.a;
+    for (let i = 0; i + 5 < m.idx.length; i += 3) {
+      const a = m.idx[i]; if (new Set(m.idx.slice(i, i + 6)).size !== 4 || Math.max(...m.idx.slice(i, i + 6)) !== a + 3) continue;
+      const Q = [0, 1, 2, 3].map(k => [...axe(p[3 * (a + k)], -p[3 * (a + k) + 2]), p[3 * (a + k) + 1]]), b = k => [Math.min(...Q.map(q => q[k])), Math.max(...Q.map(q => q[k]))]; i += 3;
+      if (b(0)[0] < 18.9 || b(0)[1] > 32.1 || b(1)[0] < 3) continue;
+      // une façade se lit de la chaussée : la droite va vers le sud (`s` décroît). Une potence se lit de chaque côté : du sud, la droite rentre vers le mur (`d` croît) ; du nord, l'inverse
+      const du = u[2 * a + 2] - u[2 * a], ds = Q[1][0] - Q[0][0], dd = Q[1][1] - Q[0][1];
+      r.push({ s: b(0), d: b(1), z: b(2), l: Math.abs(du) * tex.l, h: Math.abs(u[2 * a + 7] - u[2 * a + 1]) * tex.h, sens: Math.sign(-ds * du), rentre: Math.sign(dd * du) });
+    }
+  }
+  return r;
+})();
+const milieu = q => (q.s[0] + q.s[1]) / 2, etendue = b => b[1] - b[0];
+
+describe('les deux devantures du 8 (T732, passe 2)', () => {
+  // un nom peint à moins de 35 texels par mètre se brouille à 8 m
+  const noms = plaques.filter(q => etendue(q.d) < 0.05 && etendue(q.s) > 2 && q.l > 100 && q.z[0] > 2.5);
+  it('le panneau blanc de Tonegawa et le bandeau du Beckett portent leur nom, à l\'endroit, sans étirement, chacun sur sa boutique', () => {
+    expect(noms.length).toBe(2); const [b, t] = noms.sort((x, y) => milieu(x) - milieu(y));
+    expect(b.s[0]).toBeGreaterThan(19.1); expect(b.s[1]).toBeLessThan(24.6); expect(etendue(b.s)).toBeCloseTo(2.5, 1);
+    expect(t.s[0]).toBeGreaterThan(26.6); expect(t.s[1]).toBeLessThan(32); expect(etendue(t.s)).toBeCloseTo(4.7, 1);
+    for (const q of noms) { expect(q.sens).toBe(1); expect(q.l / etendue(q.s)).toBeGreaterThan(80); expect(q.l / etendue(q.s) / (q.h / etendue(q.z))).toBeCloseTo(1, 1); }
+  });
+  it('chaque boutique a son enseigne en potence, lisible dans les deux sens de la rue, au-dessus des têtes et sans toucher la chaussée', () => {
+    const P = plaques.filter(q => etendue(q.s) < 0.02 && etendue(q.d) > 0.4); expect(P.length).toBe(4);
+    for (const [s, l, h] of [[24.53, 0.64, 0.64], [26.67, 0.6, 1.06]]) {
+      const F = P.filter(q => Math.abs(milieu(q) - s) < 0.1); expect(F.length, `s ${s}`).toBe(2);
+      F.sort((x, y) => milieu(x) - milieu(y)); expect(F.map(q => q.rentre)).toEqual([1, -1]);
+      for (const q of F) { expect(etendue(q.d)).toBeCloseTo(l, 1); expect(etendue(q.z)).toBeCloseTo(h, 1); expect(q.z[0]).toBeGreaterThan(2.7); expect(5.1 - q.d[0]).toBeLessThan(1.1); }
+    }
+  });
+  it('les rideaux de fer du Beckett ferment ses baies jusqu\'au trottoir', () => {
+    const R = plaques.filter(q => etendue(q.d) < 0.05 && etendue(q.z) > 2.5 && etendue(q.s) > 4); expect(R.length).toBe(1);
+    expect(milieu(R[0])).toBeCloseTo(21.95, 0); expect(R[0].z[0]).toBeLessThan(0.2);
   });
 });

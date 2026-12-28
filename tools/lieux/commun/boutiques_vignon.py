@@ -10,6 +10,7 @@ if __name__ == '__main__': sys.path[:0] = [os.path.dirname(os.path.abspath(__fil
 
 import boutiques as BO
 import boutiques_boulevard as BL
+import devantures_mauroy as DM
 import enseignes_rue as ER
 import grand_magasin as GM
 import maisons_mauroy as MZ
@@ -146,7 +147,7 @@ LISTE = [
     ('GO', 262, 5, 'jambon', 'Jean Bonbeurre', 'pain', 'E', 'E', dict(c=(238, 238, 234), g='main')), ('GO', 292, 14, 'chemins', 'CARROUF CITY', 'bio', 'E', 'D', dict(c=(29, 122, 69), l=BLANC, fond='f-rayons')),
     # --- rue Godot-de-Mauroy, côté est
     ('GE', 7.5, 6, 'equerre', "Hôtel du Triangle d'Or", 'hotel', 'E', 'K', dict(c=(58, 58, 62), g='plume', fond='f-hall', porte=0.5)),
-    ('GE', 21.15, 3.7, 'dramaturge', 'LE BECKETT', 'cafe', 'T', 'E', dict(c=(178, 182, 178), l=(48, 48, 52))), ('GE', 28.3, 6.6, 'fleuve', 'TONEGAWA', 'comptoir-japonais', 'T', 'A', dict(f=(236, 236, 232), l=N_)),
+    ('GE', 21.85, 5.5, 'dramaturge', 'LE BECKETT', 'cafe', 'T', 'E', dict(c=(178, 182, 178), l=(48, 48, 52))), ('GE', 29.3, 5.4, 'fleuve', 'TONEGAWA', 'comptoir-japonais', 'T', 'A', dict(f=(236, 236, 232), l=N_)),
     ('GE', 33.8, 3, 'vents', 'WORLD EXPRESS', 'voyages', 'T', 'C', dict(c=(110, 80, 84), l=BLANC, g='plume')), ('GE', 40.9, 3.6, 'charlot', 'Charly', 'or', 'T', 'E', dict(c=(200, 200, 196), f=(40, 60, 150), l=BLANC, g='main')),
     ('GE', 45.05, 2.7, 'creche', 'CRÈCHE', 'bebe', 'T', 'E', dict(c=(238, 240, 240), l=(40, 110, 190))), ('GE', 50, 6, 'garance', 'MARIE AKANEYA', 'comptoir-japonais', 'T', 'K', dict(p=True, l=(60, 56, 52), g='plume')),
     ('GE', 96, 6, 'semoule', "L'ATELIER DU KOUSKOUS", 'tables', 'T', 'C', {}), ('GE', 107, 5, 'clemence', 'Atelier Clémence', 'salonthe', 'T', 'G', dict(c=(90, 30, 64), l=BLANC, g='main')),
@@ -185,8 +186,8 @@ LETTRES = {'baton': (0.2, 0.22, 0.0, 0.64), 'plume': (0.18, 0.26, 0.0, 0.64), 'm
 for i, (_, _, _, cle, texte, metier, rang, tn, o) in enumerate(LISTE):
     if texte is None: assert cle in BO.BOUTIQUES, cle; continue
     c0, st0, l0 = T[tn]; c = o.get('c', c0); store = st0 if o.get('st') is True else o.get('st'); pierre = o.get('p', False); genre = o.get('g', ('baton', 'plume')[i % 2])
-    if texte: ER.RUE[cle] = E(texte, o.get('f', store or (ER.PIERRE if pierre else c)), o.get('l', l0), genre, *LETTRES[genre], emb=o.get('emb'))
-    BO.BOUTIQUES[cle] = B(metier, rang, c, cle if texte else None, i, o.get('porte', (0.5, 0.15, 0.85)[i % 3]), pierre, store, o.get('dr'), o.get('bas', (0.42, 0.3, 0.55)[i % 3]), o.get('cadre'), o.get('pieces'), o.get('fond'), None, o.get('t'))
+    if texte and cle not in DM.FACADES: ER.RUE[cle] = E(texte, o.get('f', store or (ER.PIERRE if pierre else c)), o.get('l', l0), genre, *LETTRES[genre], emb=o.get('emb'))
+    BO.BOUTIQUES[cle] = B(metier, rang, c, cle if texte and cle not in DM.FACADES else None, i, o.get('porte', (0.5, 0.15, 0.85)[i % 3]), pierre, store, o.get('dr'), o.get('bas', (0.42, 0.3, 0.55)[i % 3]), o.get('cadre'), o.get('pieces'), o.get('fond'), None, o.get('t'))
 
 
 def places(repere):
@@ -288,13 +289,15 @@ class Boutiques(BL.Boutiques):
     """Les commerces du lieu : un seul maillage texturé pour l'ombre et le soleil (`boutiques_boulevard`), coupé en deux blocs à portée."""
     coupe = None
 
-    def __init__(self, V, O, liste, passage=False, arcades=(), plus=None): super().__init__(V, O, liste, passage, arcades, {**(plus or {}), 'mosaique-abeilles': (PV.pieces()['mosaique-abeilles'][0], 1, 1, None)}); self.vus = set()
+    def __init__(self, V, O, liste, passage=False, arcades=(), plus=None): super().__init__(V, O, liste, passage, arcades, {**(plus or {}), 'mosaique-abeilles': (PV.pieces()['mosaique-abeilles'][0], 1, 1, None), **DM.images()}); self.vus = set()
 
     def poser(self, g, vides, pierre):
         """Comme au boulevard, sans son rez-de-chaussée à plat ; une boutique sans enseigne (fermée, ou la confiserie) donne sa teinte au panneau des lieux voisins."""
         x0, y0, x1, y1, nx, ny = g; F = BL.Devanture(self.E[1 if nx * VERS_SOLEIL[0] + ny * VERS_SOLEIL[1] > 0.3 else -1], (x0, y0), (x1, y1), self); G = BL.Devanture(GM.Etal(self.loin, self.E[-1].O), (x0, y0), (x1, y1), self); en_place = {q[-1] for q in self.places}
         for s0, s1, h, cle in vides:
-            b = BO.BOUTIQUES[cle]; F.boutique(s0, s1, h, cle, pierre); self.vus.add(cle)
+            b = BO.BOUTIQUES[cle]; self.vus.add(cle)
+            if cle in DM.FACADES: DM.FACADES[cle](F, s0, s1, h); DM.loin(G, s0, s1, h, cle); continue
+            F.boutique(s0, s1, h, cle, pierre)
             if cle == 'marbre': self.arcs(F, s0, s1, h)
             if cle in ABRIS: self.abri(F, s0, s1, h, *ABRIS[cle])
             if cle == 'rucher': self.seuil(F, s0, s1)
