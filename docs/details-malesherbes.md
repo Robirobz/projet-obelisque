@@ -24,7 +24,7 @@ Liste : `tools/lieux/malesherbes/notables.json`. Rang 1 : l'église Saint-August
 
 ## Commerces
 
-Position = côté et milieu de la devanture dans le repère de la rue ; longueur telle que dessinée (`style.commerces` de la fiche), calée sur les fronts réels et sur les photos, à 2 m près. Les vrais noms ne sont que dans ce tableau. **Noms du jeu (T596)** : dix cherchés sur le web le 27 déc., aucun commerce trouvé sous ces noms : Vinvolt, Menthella, Cristalune, Pinson et Pinson, Maison Mesurier, Bertram et Barnes, Comète Sushi, Koali Voyages, Maison Rozier, La Nacre Noire. Quatre remplacés parce qu'une entreprise réelle les porte (énergie, restauration, verre, vêtements d'enfant) : ce sont les trois premiers de la liste et « Sandwichs ». Repris d'autres lieux : Tesselia, Samsonnet, Nicodème, Paulino, Faucheval. **Les autres noms n'ont pas été cherchés** (faute d'appels), et aucun ne l'a été à l'INPI, qui refuse les robots : à vérifier à la main. Relevés par OSM mais ni vus ni dessinés : coiffeur, salle de sport, intérim, conseil en patrimoine et « b. garbo » de la rue de côté nord-est (y 439 à 454) ; Monoprix (n° 47), au-delà de la porte.
+Position = côté et milieu de la devanture dans le repère de la rue ; longueur telle que dessinée (`style.commerces` de la fiche), calée sur les fronts réels et sur les photos, à 2 m près. Les vrais noms ne sont que dans ce tableau. Noms du jeu : table unique de `lieux/commerces.md` (T722) ; ni web ni INPI. Relevés par OSM mais ni vus ni dessinés : coiffeur, salle de sport, intérim, conseil en patrimoine et « b. garbo » de la rue de côté nord-est (y 439 à 454) ; Monoprix (n° 47), au-delà de la porte.
 
 | Côté, y | m | Métier | Réel | Jeu | Devanture, store, lettres | Vitrine | Source |
 |---|---|---|---|---|---|---|---|

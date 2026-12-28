@@ -11,7 +11,7 @@ Relevé : OpenStreetMap et Ville de Paris (arbres, mâts, bordures ; ODbL), le 2
 - Teintes des immeubles [E] : pierre de taille crème à blond, zinc gris-bleu aux combles, devantures sombres.
 
 ## Commerces
-x et côté (N, S) du relevé. **L** : longueur de façade en mètres [E], écart au voisin borné à 5-20. **Teintes** [E] (store ou fond, lettres). Noms de jeu : écartés d'au moins une syllabe du vrai ; repris de `commerces.md` s'ils existent. **Ni web ni registre consultés pour les nouveaux : à vérifier.** Source du métier : OSM (`details-etoile-commerces.md`). Enseignes et vitrines à relever sur photos avant de les dessiner.
+x et côté (N, S) du relevé. **L** : longueur de façade en mètres [E], écart au voisin borné à 5-20. **Teintes** [E] (store ou fond, lettres). Noms de jeu : table unique de `lieux/commerces.md` (T722) ; ni web ni INPI. Source du métier : OSM (`details-etoile-commerces.md`). Enseignes et vitrines à relever sur photos avant de les dessiner.
 
 |x|Réel|Jeu|L|Teintes|
 |---|---|---|---|---|

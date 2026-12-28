@@ -27,13 +27,13 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|---|---|
 | T595 | **Connecting streets** (priority): `rues-liaison.md` | doing | orchestrator | |
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
-| T722 | **Shop names closer to the real ones** (owner, 28 Dec; includes T721, Carrouf): brands 1–2 letters away or a pun, one table in `docs/lieux/commerces.md`; small independents under their real name | doing | builder-visual | Table, rule, README done. Then signs, packs, tests |
+| T722 | **Shop names closer to the real ones** (owner, 28 Dec; includes T721, Carrouf): brands 1–2 letters away or a pun, one table in `docs/lieux/commerces.md`; small independents under their real name | review | builder-visual | 28 packs rebuilt, signs only. Left: names not searched on the web or INPI; `CLAUDE.md` §3 line to update by the owner |
 | T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places): `docs/lieux/maubeuge.md` | review | builder-visual | Branch `claude/charming-gauss-d1gxvh`, level with `main` (PR #289). Open from boulevard Haussmann to the viaduct, one row per place below. Last pass 28 Dec: no player pocket left at the junctions, far views of the neighbours up to date, walked both ways. Left: « Restes »; redeploy the server for level 14. Not run: rendering suites, whole vitest, iPhone |
 | T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | review | builder-visual | T710 |
-| T652 | `peletier` v9, in play, linked to `fayette` and `maubeuge1` (`peletier.md`) | review | builder-visual | T710 |
-| T653 | `maubeuge1` v7, in play; left: B1025 (`maubeuge1.md`) | review | builder-visual | T710 |
-| T654 | `maubeuge2` v7, in play, linked to `maubeuge1` and `maubeuge3` (`maubeuge2.md`) | review | builder-visual | T710 |
-| T655 | `maubeuge3` v7, in play, linked to `maubeuge2` and `maubeuge4` (`maubeuge3.md`) | review | builder-visual | T710 |
+| T652 | `peletier` v10, in play, linked to `fayette` and `maubeuge1` (`peletier.md`) | review | builder-visual | T710 |
+| T653 | `maubeuge1` v8, in play; left: B1025 (`maubeuge1.md`) | review | builder-visual | T710 |
+| T654 | `maubeuge2` v8, in play, linked to `maubeuge1` and `maubeuge3` (`maubeuge2.md`) | review | builder-visual | T710 |
+| T655 | `maubeuge3` v8, in play, linked to `maubeuge2` and `maubeuge4` (`maubeuge3.md`) | review | builder-visual | T710 |
 | T656 | `maubeuge4` v5, in play, up to the viaduct (`maubeuge4.md`) | review | builder-visual | T710 |
 | T650 | Server beyond 2,000 m (B913): `BORNE_M` 3,500 (positions, climbs), `ZONES_PROTO` 14, the six places at `proto` 14. Remains: redeploy the server once they are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T710 |
 | B1010 | `fayette`: bare corner wall (`angles_arrondis`) | review | | T651 |

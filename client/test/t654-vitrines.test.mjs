@@ -4,12 +4,13 @@
 // bas de casse. Sur la fiche, le paquet v3 et les outils d'avant, les cinq cas échouent (27 déc.).
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { MARQUE } from './lieu/marques.mjs';
 
 const lire = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
 const fiche = JSON.parse(lire('../../tools/lieux/maubeuge2/fiche.json')), style = fiche.paquet.style, B = style.boutiques ?? {};
 const PIECES = lire('../../tools/lieux/commun/pieces_vitrine.py') + lire('../../tools/lieux/commun/vitrines_vides.py');
 const METIERS = new Set([...PIECES.slice(PIECES.indexOf('\nMETIERS = {'), PIECES.indexOf('\ndef rogner')).matchAll(/'([a-z-]+)': \(\(/g)].map(m => m[1]));
-const bas = t => t.toLocaleLowerCase('fr').replace(/’/g, '\''), propre = t => t.replace(/ (✓|\(métier\)|\(repris\))$/, '').trim();
+const bas = t => t.toLocaleLowerCase('fr').replace(/’/g, '\''), propre = t => t.replace(MARQUE, '').trim();
 const SECTION = (() => { const md = lire('../../docs/lieux/commerces.md'), t = md.slice(md.indexOf('## Maubeuge sud')), k = t.indexOf('\n## ', 4); return k < 0 ? t : t.slice(0, k); })();
 /** Nom du jeu → métier du relevé, pour les tableaux à quatre colonnes de la section (le métier en deuxième, le nom du jeu en dernier). */
 const RELEVE = new Map(SECTION.split('\n').filter(l => l.startsWith('|')).map(l => l.split('|').slice(1, -1).map(t => t.trim())).filter(t => t.length === 4).map(t => [bas(propre(t[3])), bas(t[1])]));

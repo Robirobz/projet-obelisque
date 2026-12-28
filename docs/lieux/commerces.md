@@ -558,7 +558,7 @@ Futurs `fayette` (jusqu'à s 311) et `peletier`. Qui est là : OpenStreetMap du 
 
 ## amsterdam (T616, T618, T622, 27 déc.) : relevé ; 58 commerces dessinés (T622)
 
-Ordre et position d'après OSM ; « vue MM/AA » : lu sur une photo (T618, vues de `details-amsterdam.md`), « OSM seul » : non vu. y en mètres depuis la porte côté gare. Noms : au moins deux sons d'écart à l'oreille, jugés à la main ; homonymes non cherchés, registre non consulté. Même nom qu'ailleurs pour les chaînes déjà nommées.
+Ordre et position d'après OSM ; « vue MM/AA » : lu sur une photo (T618, vues de `details-amsterdam.md`), « OSM seul » : non vu. y en mètres depuis la porte côté gare. Noms : règle de T722 (table unique) ; homonymes non cherchés, registre non consulté. Même nom qu'ailleurs pour les chaînes déjà nommées.
 
 **Côté pair (nord-est)**
 
@@ -642,13 +642,9 @@ Ordre et position d'après OSM ; « vue MM/AA » : lu sur une photo (T618, vues 
 
 **Sans boutique** : aucune devanture vue sur le flanc de la gare (y 30–130) : les trois enseignes OSM y 16, 36, 57 sont sans doute à l'intérieur, à ne pas dessiner.
 
-**Noms trop proches d'une grande marque, à changer (proposés, pas appliqués ; partout à la fois)** : Starbrick Coffee → « Le Grain Voyageur » ; Prêt à Grignoter → « Croque-Pressé » ; Grand'Optique → « Lunettes Grand Angle » ; Dunkerque Donuts → « Les Beignets du Phare » ; Roi Joujou → « La Toupie Folle ». Les trois premiers sont déjà en jeu ou retenus au `havre` et à `tronchet`.
-
 **Dessiné (T622, `amsterdam.md`)** : 58 devantures de la fiche, 30 côté pair et 28 côté impair, dans l'ordre du tableau, réparties dans la maison qui les porte (les largeurs ne sont pas mesurées). **Pas dessinés** : les commerces des deux immeubles modernes (pair y 24–44, impair y 122 : leurs lignes de `BOUTIQUES` existent, le genre `v` ne les perce pas), l'agence et les copies (place prise), ceux de la place de Budapest en retrait, les kiosques, la banque de l'angle de Liège, les trois enseignes de l'intérieur de la gare.
 
-**Noms changés par T622** (24, colonne « Jeu » ci-dessus à jour) : ceux qu'un commerce du même genre porte très probablement ailleurs (jugé de mémoire, non prouvé), remplacés par des noms plus inventés. Recherche web du 27 déc. sur 24 noms nouveaux, en quatre requêtes groupées : aucun commerce trouvé à ces noms ; une brasserie réelle à une lettre près a fait écarter un premier choix. La recherche groupée est peu fiable, les 34 autres noms n'ont pas été cherchés, le registre des marques non plus : **à vérifier à la main**. « Starbrick Coffee », « Prêt à Grignoter », « Grand'Optique », « Roi Joujou » et « Dunkerque Donuts » restent (décision de l'orchestrateur, T622).
-
-**T660** : posés en plus Okili, Roi Joujou (pair y 25–41), Avril et Pécule (impair y 123,5–131,5) sous les immeubles modernes, et Prêt à Grignoter sous l'immeuble courbe de la place de Budapest : 62 devantures. Restent non dessinés : Burelio, Copies Perrault, l'hôtel et le café de l'îlot au nord de la place, les kiosques, la banque de l'angle de Liège.
+**T660** : posées en plus quatre devantures (pair y 25–41, impair y 123,5–131,5) sous les immeubles modernes, et Prêt à Ranger sous l'immeuble courbe de la place de Budapest : 62 devantures. Restent non dessinés : Burelio, Copies Perrault, l'hôtel et le café de l'îlot au nord de la place, les kiosques, la banque de l'angle de Liège.
 
 ## Rue d'Amsterdam haute et place de Clichy (T617)
 

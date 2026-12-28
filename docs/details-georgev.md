@@ -10,7 +10,7 @@ Suite de `details-etoile.md`. **[R]** relevé (OpenStreetMap, Ville de Paris) ; 
 - Teintes [E] : pierre de taille crème à blond, combles de zinc gris, balcons de fer noir, stores rouges aux brasseries d'angle.
 
 ## Commerces
-Qui est là : [R]. Longueur de façade : écart aux voisins, plafonné [E]. Teintes : [E], **aucune photo regardée**. Nom de jeu essayé aux sons (une syllabe au moins diffère ou mot traduit) ; **ni web ni INPI : à vérifier à la main**. Repris tels quels de `commerces.md` : Affleury, Grand'Optique, Bambin Baleine, Macadam's, Samsonnet (à confirmer pour ce métier). T624 : un même vrai commerce porte le même nom partout : Tiphaine & Fils (comme dans `elysees`), Maximo Duetti et Jadis Sports (comme dans `commerces.md`) remplacent les noms essayés ici.
+Qui est là : [R]. Longueur de façade : écart aux voisins, plafonné [E]. Teintes : [E], **aucune photo regardée**. Noms de jeu : table unique de `lieux/commerces.md` (T722) ; ni web ni INPI.
 
 | x | Côté | Métier | Réel | Jeu | m | Teintes |
 |---|---|---|---|---|---|---|

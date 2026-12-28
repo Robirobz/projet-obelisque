@@ -270,4 +270,4 @@ Jacques Hermant, 1906–1912, en partie inscrit. De l'ouest à l'est : rotonde (
 | s 505–514, x -33 | 9 | bar | Flores | Flores (réel) | grenat, store | tables | T | OSM |
 
 Relevés, pas dessinés : France Chaussures (525), Haussmann à Paris (539), Ulla Popken (545), Exki (509) : hors de vue de ce qu'on atteint ; Il Gelato del Marchese, Chanel, Panasia, Lafayette Café : dans les magasins, sans devanture sur rue.
-Recherche des noms sur le web, le 27 décembre : aucun commerce trouvé sous « Société Généreuse », « Séphirine », « Henri & Mila », « Bottega Laguna », « Unikoto », « Bar de l'Églantier » (voisins : Grace & Mila, L'Églantine). INPI : à vérifier à la main.
+Noms de T722 : ni web ni INPI consultés.

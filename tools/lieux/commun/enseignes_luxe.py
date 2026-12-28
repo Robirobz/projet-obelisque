@@ -8,7 +8,7 @@ BRONZE, FONCE, MARBRE, CREMEUX = (92, 70, 42), (72, 48, 20), (232, 226, 212), (2
 ER.RUE.update({
     # rue Royale, au sud
     'maximin': E("Maxime's", (206, 64, 46), CREMEUX, 'main', 0.19, 0.16, 0.26, part=0.72), 'belleroche4': E('COPINES', PIERRE, BRONZE, 'plume', part=0.6), 'minimin': E("Minime's", (30, 58, 44), OR, 'main', 0.17, 0.14, 0.26, part=0.68),
-    'miralune': E('J.L COQUETTE', MARBRE, (70, 78, 96), 'plume', 0.17, 0.36), 'christorelle': E('Christophe', (112, 92, 78), (255, 240, 208), 'main', 0.2, 0.13, 0.24, part=0.7), 'laliane': E('LAÏQUE', (222, 212, 192), (116, 78, 26), 'plume', 0.18, 0.44),
+    'miralune': E('COQUETTE', MARBRE, (70, 78, 96), 'plume', 0.17, 0.36), 'christorelle': E('Christophe', (112, 92, 78), (255, 240, 208), 'main', 0.2, 0.13, 0.24, part=0.7), 'laliane': E('LAÏQUE', (222, 212, 192), (116, 78, 26), 'plume', 0.18, 0.44),
     'bernardouin': E('BERNARDEAU', (208, 190, 166), BRONZE, 'plume', 0.18, 0.24), 'lothaire': E('SAINT-LOUP', PIERRE, BRONZE, 'plume', 0.17, 0.26), 'pompon': E('Rondpoint', (150, 112, 92), (255, 250, 240), 'main', 0.18, 0.13, 0.2, part=0.7),
     'breitwald': E('BREITLONG', (216, 204, 180), (116, 78, 26), 'baton', 0.19, 0.3), 'marliane': E('MARLIN', PIERRE, (116, 78, 26), 'plume', 0.17, 0.36), 'audemont': E('AUDEMARS PIQUET', PIERRE, (116, 78, 26), 'plume', 0.17, 0.24),
     'valombre': E('ARTHUR-BERTRAND', (36, 52, 60), OR, 'plume', part=0.6), 'avilonne': E('Daim & Haviland', PIERRE, FONCE, 'plume', 0.2, 0.18, part=0.62), 'herberine': E('HERBERLIN', PIERRE, NOIR, 'baton', 0.16, 0.34), 'montclar': E('ÉMILE LÉON', (224, 212, 190), FONCE, 'plume', 0.2, 0.25, part=0.62),
