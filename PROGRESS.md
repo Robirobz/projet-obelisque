@@ -8741,3 +8741,11 @@ Autres lieux (sonde jetable, sans rien rebâtir) : à pied vers chaque boîte `z
 - `t727.test.mjs`, comme `leaderboard.test.mjs`, crée et efface des tables sur une base jetable : exempté.
 - Essayé : une violation réelle posée dans `server/intrus.ts` (SQL sur deux lignes, import de `pg`) fait échouer la garde, l'étape `base` et l'essai « le dépôt passe », puis retirée. `garde-base`, `garde-public`, `leaderboard`, `t727` : 72 réussis, 6 sautés (sans Postgres, avant les derniers ajouts de documentation). tsc et construction du serveur : propres.
 - Non vérifié : la règle GitHub une fois les cases cochées (Code Owners, fusion par les agents du propriétaire, Dependabot), Postgres réel, CI. Non lancé : vitest entier, rendu.
+
+## T732 : la maison jaune du 8, rue Godot-de-Mauroy (28 déc.)
+
+- Détail, coût, pièges et reste : `docs/lieux/vignon.md`, T732. Un seul numéro, à la demande du propriétaire ; les neuf autres ne sont pas commencés dans le dépôt.
+- Regardé en jeu, avant (v11) et après (v12) : deux vues à hauteur de marche devant le 8 ; après seulement, la rue vue de ses deux bouts, où la façade entière se voit (28 à 40 appels, 73 000 à 116 000 triangles à l'image).
+- Dérive au rebâti : v11 rebâti avec les outils de son commit est identique à l'octet ; avec ceux d'aujourd'hui, des bornes glissent (T710), sans la maison comme avec elle.
+- Contrôles : `check --lieu vignon` (5 étapes, 282 essais), dix fichiers d'essais du lieu et des commerces (101 essais), `t732-godot` (3, tombent sur v11).
+- Non vérifié : iPhone, temps d'image, vitest entier, `regression`, `multi`.
