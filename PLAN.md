@@ -47,7 +47,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T616, T617 | `amsterdam.md` | doing | | |
 | B1051 | T580: on foot, young tree crown half open, afloat, while he stands still (`ouvre.ts`) | doing |
 | B1052 | T580: closed `galerie` seen from the Louvre: bare brown ground, white blocks | doing |
-| B909 | (T593) `carrousel` v5 à relire : porte du Louvre et grilles. **Ouvert : `tuileries`** | doing | | T580 |
+| B909 | (T593) `carrousel` v5, `tuileries` v22: garden hoops blended, no longer dashes. East gate: no jump where it opens, not rebuilt. Frame time not measured | review | | T580 |
 | T729 | Opéra : B934, B935 (`garnier.md`) | review | | `garnier` v10, `opera` v12, with PR #302. Left: iPhone, frame time |
 | B1035 | `fayette` v13 rebuilt differs (far views): v14 | todo | | |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
@@ -327,6 +327,8 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1047 | T710: driving into `maubeuge4`, its far view is swapped at 33.9 m (29 on foot), not 35; test bound 33 too tight: cut its fronts nearer the gate (`maubeuge.md`) | doing |
 | B1049 | T710: `brouillon.py` slides bollards before racks: `maubeuge4` lost a rack, two bikes | doing |
 | B1050 | T710: street furniture lost on Maubeuge (`maubeuge3`: 6 bins, a traffic light, 2 lamps; others 1 or 2) | doing |
+| B1054 | B909: next `carrousel` build must also copy `tuileries-arceaux` (`vue_lointaine.py`), or its view of the garden loses the hoops | todo |
+| B1055 | B909: thin dotted white line on the ground by the garden's east gate, seen from (583 ; 60); cause unknown | todo |
 | B1028 | `havre`→`amsterdam`: far façades at 7–14 m; `pepiniere-sol` (-154 ; 1162): not seen | todo |
 | B1031 | T715: walls of a neighbour inside an open place, 27 pairs named in `t715-murs`; worst: `rohan`→`tuileries`, `royale`→`malesherbes`, `rivoli`→`carrousel`, `augustin`→`havre` | todo |
 | B1032 | T726: 151 draw calls at (58 ; 659), one pass for shop glass would save about 3; rebuild `havre` (18 old vertices, `t402`); bare horizon at the end of rue Saint-Lazare while `havre` is not loaded; a tight car turn out of rue Tronchet hits the lamp-post (8.1 ; 889) | todo |

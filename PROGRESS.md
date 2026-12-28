@@ -8773,3 +8773,27 @@ Autres lieux (sonde jetable, sans rien rebâtir) : à pied vers chaque boîte `z
 **Essais** : quatre de plus dans `t496-carrousel`, tous en échec sur v4. **Piège** : une ombre de nuage passe (`nuages.ts`) ; à la même place, un socle va de 177 à 120 en quelques secondes. Ne comparer des tons que dans la même image.
 
 **Restes** : B1045, `louvre.py` doit écarter `carrousel-grille` de son `repli` à son prochain bâti (un appel de trop sinon). B1046, arceaux bas des pelouses encore sur la matière coupée, en tirets de loin ; la feuille de fer n'a pas leur dessin et le paquet est plein.
+
+## T580 / B909 : `tuileries` v22, arceaux fondus, porte de l'est regardée (28 déc., builder-visual)
+
+**Porte de l'est : pas de défaut, pas de rebâti.** Le paquet du jardin ne copie ni `carrousel` ni `louvre` : au-delà de x 600 on voit le lointain de la page, que `carrousel` remplace en s'ouvrant. `carrousel` s'ouvre avec le joueur à x 467, 488 et 515 (3,2, 7 et 12 m/s, rendu logiciel, porte à x 589). Écart moyen fermée / ouverte, même image, 844 × 390, niveaux sur 255, et part des pixels à plus de 24 :
+
+| Joueur | Écart |
+|---|---|
+| x 450, axe ; nord | 0,82 ; 0,8 % ; puis 0,62 ; 0,9 % |
+| x 475, axe | 1,14 ; 1,3 % |
+| x 500, axe ; sud ; y 100 | 1,50 ; 1,5 % ; puis 0,67 ; 0,8 % ; puis 0,51 ; 0,6 % |
+| x 525 et 550, axe | 4,03 ; 4,4 % ; puis 4,24 ; 4,8 % |
+| x 582, axe | 11,70 ; 12,1 % |
+
+Les gens qui bougent sont compris. **Limite** : si le paquet arrive tard (réseau lent) et que le joueur est déjà à moins de 65 m, le saut se voit (arbres, pavillons, parterres) : c'est un autre dessin, pas une dérive de `carrousel` v5 ou `louvre` v7.
+
+**Dérive (B1041)** : aucune. Code inchangé, v21 se rebâtit à l'octet près.
+
+**Arceaux.** Finesse x2 : crénelés à 6 et 12 m, tirets à 25 m et au bout d'une vue rasante ; finesse x0,75 : points à 6 m, plus rien à 12 m. Sur v22, entiers à 6 m et une bande continue à 12 et 25 m, aux deux finesses. Au loin ils sont plus pâles qu'avant : un tube fin se fond, d'où 3 cm au lieu de 2,6. Les barreaux verts de la porte (x 589,4) sont des volumes, déjà continus.
+
+**v21 vers v22, relu par le lecteur du jeu** : `sim`, `vie`, `inst` et les six textures identiques ; les deux feuillages ont les mêmes triangles, moins les 392 des arceaux, passés dans `tuileries-arceaux`.
+
+**Coût** : 33 à 34 appels, 59 505 triangles au pire inchangés, 2 024 040 à 2 026 900 octets, +1 appel aux quatre vues regardées (59 à 64 appels). Temps d'image non mesuré.
+
+**Essais** : deux de plus dans `t580-grilles`, en échec sur v21. `t287` (témoin des haies basses) comptait les arceaux dans le feuillage : il les ôte maintenant aussi ; `tuileries.test` connaît la feuille `fer`.
