@@ -54,7 +54,7 @@ Position = côté et milieu de la devanture dans le repère de la rue ; longueur
 | SO 338 | 6 | vêtements | Jordan Malka | Jordan Malka (réel) | blanc, minuscules noires | mannequins | photo 2025-04 |
 | SO 346 | 7 | cave à vins | La New Cave | La New Cave (réel) | noir, stores noirs | bouteilles | photo 2025-04 |
 | SO 358 | 8 | verrerie (métier supposé) | Sklo (lecture incertaine) | Cristalune | vert sombre #183a34, or | verres | photo 2025-04 |
-| SO 366 | 6 | cave à vins | Nicolas | Ricolas | lie-de-vin, jaune | bouteilles | photo 2025-04 |
+| SO 366 | 6 | cave à vins | Nicolas | Vinicolas | lie-de-vin, jaune | bouteilles | photo 2025-04 |
 | SO 373 | 6 | salades | Compose | Compote | store gris, capitales blanches | cageots | photo 2025-04 |
 | SO 380 | 7 | sushis | Planet Sushi | Plante Sushi | noir, store sombre, emblème rose | lanternes | photo 2025-04 |
 | SO 393 | 9 | vêtements homme | Anthony Garçon | Anthony Garson | noir, blanc, vitrines blanches ; porte cochère bleue à côté (y 386) | costumes | photo 2025-04 |

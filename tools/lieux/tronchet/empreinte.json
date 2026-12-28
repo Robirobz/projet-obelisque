@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 23,
+  "version": 24,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -1294,7 +1294,7 @@
    },
    {
     "voisin": "vignon",
-    "version": 3,
+    "version": 4,
     "garde": true,
     "coupe": {
      "murs": 1.2,
@@ -1449,10 +1449,10 @@
    }
   ]
  },
- "sha256": "0bc9e0a6661a520ad5904c96ece116ee7a93025f31c10d3324fdef333fc07fa9",
+ "sha256": "cfdfec5947c8af2a2ee6f897722a34081c59a04adc9a5b70eb6fde205eb7f6ab",
  "annexes": {
   "tronchet-mathurins-v3.txt": "14afcce8b1473ec483c447ec55ee216fcb0350f629840676483775e41e09cda9",
-  "tronchet-vignon-v3.txt": "f6724121c288147f35a061f97272fe857d8eab25c38f0e2df386584b49a162f5",
+  "tronchet-vignon-v4.txt": "0ea19a421778fc52c6f2f3547926f879af3793e4cf66952c7dd6944114b9060b",
   "tronchet-vignon-vignon-v2.txt": "9c03a62fd6ef416c684925b6aff030c5882bb088096fc0e8aa8eaec65ddb5b2d"
  }
 }

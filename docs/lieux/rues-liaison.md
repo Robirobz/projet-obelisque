@@ -147,7 +147,7 @@ Tous les remplaçants ci-dessus ont été cherchés : aucun commerce trouvé sou
 
 - Noms propres encore non cherchés dans ces quatre lieux : 0. Les mots de métier seuls (Pharmacie, Banque, Optique, Serrurerie, Ongles, Barbier…) ne l'ont pas été.
 - Le tableau de `details-vignon.md` porte des noms qui ne sont plus dessinés (cherchés quand même) : L'Atelier des Ongles et Coiffure Elsa sont portés par des salons (à ne pas reprendre), Serrurerie du Comptoir est trop proche d'un serrurier réel ; La Touche, Boîte à Bols, L'Arbre à Vœux, Nœud Coulant, Café Songe, Ajo, Ikisaki, Rivière Claire et Hôtel Chavignol sont libres.
-- `vignon` dessine « La Poste », nom réel d'un service public : à décider (`pepiniere` écrit « Poste »).
+- La poste se lit « LA POSTA » partout (`vignon`, `pepiniere`, `amsterdam`) : table unique de `commerces.md`.
 
 ## T605
 

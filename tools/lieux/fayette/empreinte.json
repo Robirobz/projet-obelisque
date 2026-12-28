@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 12,
+  "version": 13,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -306,7 +306,7 @@
       62,
       140
      ],
-     "nom": "Vivre Mobile",
+     "nom": "Vivre Immobile",
      "fond": [
       24,
       70,
@@ -361,7 +361,7 @@
       40,
       44
      ],
-     "nom": "DÉGRIF DES STOCKS",
+     "nom": "DÉGRIF DES SOCKS",
      "fond": [
       250,
       222,
@@ -969,5 +969,5 @@
    ]
   }
  },
- "sha256": "0fd05cc22cf20abc0b700d84dd761c368ce1c852d4511b6f704b20c87f201510"
+ "sha256": "c2e7a62f1e1f10107d9c5b03b29d751a992b14ade0a8c6b616440db50349a7e3"
 }

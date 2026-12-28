@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 9,
+  "version": 10,
   "constructeur": "boutiques_vignon",
   "releve": {
    "bbox": [
@@ -1463,7 +1463,7 @@
    }
   ]
  },
- "sha256": "49c4b604ec26bf783e42d4696fdaabdcca0f6e36e2515bf63e790d9cb29a8d71",
+ "sha256": "c321297da1fab443db965bae011b87da5d45749a272ca7466f3710e525dde2a3",
  "annexes": {
   "vignon-tronchet-v1.txt": "f2ddbc06e45f008c22663d7ad5c39094b9955ffdd12f619c590c41c72f089019",
   "vignon-tronchet-vignon-v2.txt": "0af4fc9a78be92da4178442807e4effd5b8587ef3aa4483c32a8329ecf514f9c",

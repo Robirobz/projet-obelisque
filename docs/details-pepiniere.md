@@ -73,7 +73,7 @@ x;y : point dans le repère (tel que posé, `style.commerces`) ; L : longueur de
 | 10;166 | 12 | centre médical (marque) | Centre Médical Saint-Lazare, Ramsay Santé | Centre Médical | toute en verre dépoli gris-bleu | lettres sur le verre | verre dépoli | photo 2025-07 |
 | 11;186 | 5,4 | opticien | Centre Optique Saint Lazare | Centre Optique Saint Lazare (réel) | noire, blanc, emblème lunettes | bandeau + drapeau | montures | photo 2025-08 |
 | 11;192 | 5,4 | audioprothèse, même maison | Centre Audition | Audition | bandeau noir, capitales blanches | bandeau | verre dépoli | photo 2025-08 |
-| 12;225 | 12 | poste | La Poste St Lazare | Poste | portail de pierre, enseigne en drapeau jaune (en travaux, palissade blanche) | lettres sur pierre + drapeau | automates | photo 2025-07 |
+| 12;225 | 12 | poste | La Poste St Lazare | La Posta | portail de pierre, enseigne en drapeau jaune (en travaux, palissade blanche) | lettres sur pierre + drapeau | automates | photo 2025-07 |
 | 14;242 | 9 | esthétique médicale | Laser Médical et Esthétique Pasquier | Soins Laser | panneaux blancs, verre dépoli | bandeau | verre dépoli | photo 2025-07 (devanture vue, nom non lu) |
 | 15;253 | 4 | café (pointe) | La Cour de Rome | La Cour de Rome (réel) | sombre, stores rouge orangé, terrasse | store | tables | photo 2025-07 |
 
@@ -90,7 +90,7 @@ x;y : point dans le repère (tel que posé, `style.commerces`) ; L : longueur de
 | 109;344 | 7 | librairie, club (ouvert en déc. 2024) | France Loisirs | France Plaisirs | bandeau bleu gris, pastille orange, blanc | bandeau | livres | photo 2024-12 |
 | 114;348 | 4 | papeterie | (enseigne verticale « papeterie », nom non lu) | Papeterie | bois brun | bandeau | livres | photo 2024-12 |
 | 131;337 | 10 | chaussures (face Haussmann) | Clarks | Clarke | noire, script blanc | bandeau | souliers | photo 2024-06 |
-| 134;347 | 7 | caviste (face Haussmann) | Nicolas | Ricolas | rouge lie-de-vin, crème | bandeau | bouteilles | C (augustin) |
+| 134;347 | 7 | caviste (face Haussmann) | Nicolas | Vinicolas | rouge lie-de-vin, crème | bandeau | bouteilles | C (augustin) |
 | 136;353 | 4 | brasserie (arrondi Haussmann) | Triadou Haussmann | Triadou Haussmann (réel) | sombre, stores rouge orangé fleuris, script or | store, terrasse | banquettes | photo 2024-07 |
 
 ### Rue de Rome, côté nord

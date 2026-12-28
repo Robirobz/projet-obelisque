@@ -42,7 +42,7 @@ Noms du jeu cherchés sur le web (27 déc.) : liste dans `docs/details-vignon.md
 
 ## T605
 
-Noms de T604 appliqués (27 déc.), paquet v5 : treize enseignes renommées, la poste en « POSTE », l'hôtel partagé avec `tronchet` passé sur une clef propre (`ceruleen`). Détail : `docs/details-vignon.md`, « T605 ».
+Noms de T604 appliqués (27 déc.), paquet v5 : treize enseignes renommées, la poste en « POSTE » (« LA POSTA » depuis T722), l'hôtel partagé avec `tronchet` passé sur une clef propre (`ceruleen`). Détail : `docs/details-vignon.md`, « T605 ».
 
 - **Coût** (`npm run check -- --lieu vignon pepiniere`, v4 → v5) : 1 695 600 → 1 697 144 octets (81 %), 1 266 532 téléchargés (79 %), 56 386 triangles au pire (94 %) et 20 appels inchangés, textures 22,4 Mio (93 % ; 22,3 en v3, plafond du lieu 22,5).
 - **Non vérifié** : dix des treize enseignes renommées non regardées en jeu ; nuit, temps d'image, iPhone ; aucun test de rendu ni vitest entier lancé.
