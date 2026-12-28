@@ -20,7 +20,7 @@ import vue_lointaine as VL
 from brouillon import DONNEES, GARE, VOILE
 from copies import modele
 from croisee import FeuilleCroisee
-from repere import Repere, RepereLieu, aire_s, bandes, oreilles
+from repere import Repere, RepereLieu, aire_s, oreilles
 from zones_outils import SH, Maille, ReliefRenvoi, trancher
 from zones_tuileries_statues import grain
 
@@ -238,18 +238,30 @@ class Louvre:
         if solide: self.solide(*m, L / 2 + 0.2, e, 'zone-haie', h, *t)
 
     def bassin(self, poly):
-        """Bassin triangulaire : margelle basse de granit poli à arêtes vives, eau à fleur, jets fins ; solide le long de chaque bord et au cœur."""
+        """Bassin triangulaire : margelle basse de granit poli à arêtes vives, eau à fleur, jets fins ; solide plein, pointes comprises."""
         from volumes import retrait
         if aire_s(poly) < 0: poly = poly[::-1]
         H, large, F, V = 0.52, 0.55, self.F, self.V; int_ = retrait(poly, large); zw = H - 0.09; cx, cy = sum(p[0] for p in poly) / 3, sum(p[1] for p in poly) / 3
         for (a, b), (c, d) in zip(zip(poly, poly[1:] + poly[:1]), zip(int_, int_[1:] + int_[:1])):
             n = (b[1] - a[1], a[0] - b[0], 0); F.plan([(*a, 0), (*b, 0), (*b, H), (*a, H)], GRANIT, n); F.plan([(*a, H), (*b, H), (*d, H), (*c, H)], GRANIT_C, (0, 0, 1)); F.plan([(*c, H), (*d, H), (*d, zw - 0.02), (*c, zw - 0.02)], (84, 86, 84), (-n[0], -n[1], 0))
-            L = math.dist(a, b); t = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); e = 0.28; self.solide((a[0] + b[0]) / 2 - t[1] * e, (a[1] + b[1]) / 2 + t[0] * e, L / 2 - 0.3, e, 'zone-bassin', H, *t)
         V.eau.face([(*p, zw) for p in int_], (0, 0, 1), uv=[(p[0] / 17 + p[1] / 41, p[1] / 17 - p[0] / 41) for p in int_])
-        ext = retrait(poly, 0.4)
-        for xm, u, v in bandes(ext, 1.0, min(p[0] for p in poly), max(p[0] for p in poly)): self.solide(xm, (u + v) / 2, 0.5, (v - u) / 2 - 0.1, 'zone-bassin', H)
+        self.solides_bassin(poly, H)
         for k, h in zip(range(3), (2.6, 1.7, 1.7)): p = (int_[k][0] * 0.42 + cx * 0.58, int_[k][1] * 0.42 + cy * 0.58); V.jet_fin(*p, zw, h)
         V.jet_fin(cx, cy, zw, 3.4 if abs(aire_s(poly)) > 400 else 2.6)
+
+    def solides_bassin(self, poly, H):
+        """B930 : des rectangles inscrits posés sur chaque côté (poly en sens direct), de plus en plus profonds. Le bassin est plein,
+        chaque pointe est couverte, et un corps entré est toujours rendu du côté du bord, jamais à travers la margelle."""
+        S = abs(aire_s(poly)); long = max(math.dist(poly[k], poly[(k + 1) % 3]) for k in range(3)); R = []
+        for a, b, c in ((poly[k], poly[(k + 1) % 3], poly[(k + 2) % 3]) for k in range(3)):
+            L = math.dist(a, b); t = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); h = 2 * S / L; w = (c[0] - a[0]) * t[0] + (c[1] - a[1]) * t[1]
+            # sur le plus long côté un escalier tous les mètres ; sur les deux autres, ce qui en couvre les marches
+            D = [0.06, 0.18, 0.56] + ([float(k) for k in range(1, int(h) + 1)] if L == long else [1.6, 4.5, 8.0])
+            for d in (v for v in D if v < 0.97 * h):
+                u0, u1 = d * w / h, L - d * (L - w) / h; m = (u0 + u1) / 2
+                R.append((d, a[0] + t[0] * m - t[1] * d / 2, a[1] + t[1] * m + t[0] * d / 2, (u1 - u0) / 2, t))
+        # tous côtés confondus, les moins profonds d'abord : la poussée d'un plus profond l'emporte
+        for d, x, y, hw, t in sorted(R): self.solide(x, y, hw, d / 2, 'zone-bassin', H, *t)
 
     def poser(self):
         F, V = self.F, self.V

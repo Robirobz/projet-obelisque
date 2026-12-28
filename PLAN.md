@@ -51,7 +51,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | review | | T580. Done: a hidden neighbour yields when a closed barrier is within 40 m (`presse`); still 2 zones. Vitest: no wait at 1.5 to 14 m/s (was 1.5 to 4.6 s). iPhone, rendering tests, real car through the guichets: not verified |
 | B886 | Rivoli railings: bars dashed from 6 m (alpha) | doing | | T580 |
 | B909 | (T593) `carrousel`: rebuild its far view of `louvre` after T594, then `tuileries` | todo | | T580 |
-| B930 | Thin basin rim crossed at its corner (`louvre`) | doing | | T580 |
+| B930 | Thin basin rim crossed at its corner (`louvre`) | review | `louvre` v7 : bassins pleins jusqu'aux pointes, géométrie visible de v6 ; `t930-bassins.test.mjs`. Essais à navigateur non lancés, rien sur iPhone. `docs/lieux/louvre.md` | T580 |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
 | B883 | Closed gate of `quai`: wall and road paler than open; `carrousel`, `carree` still cut from `louvre` v4 | todo | | T580 |
 | B878 | Quays: flat left-bank wall, repeated façades, small barges | todo | | T580 |
@@ -242,6 +242,8 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B840 | (T531) Open the sound before JOUER's tap | todo |
 | B856 | (T555) Notables to draw first: Assumption (`royale`) | todo |
 | B857 | (T555) Then the rank 2 ones marked B857 in `tools/lieux/*/notables.json`: belfry, theatres, statues | todo |
+| B1041 | (B930) `lieu.py louvre` sans rien changer donne d'autres lointains `loin-rohan-sol*` et `loin-galerie-sol*` que le paquet publié (textures 138x140 → 132x132 et 152x146 → 152x144) : à comprendre avant la prochaine reconstruction | todo |
+| B1042 | (B930) `carrousel`, `rondpoint` : un corps posé au milieu d'un bassin peut y rester (bandes qui s'annulent, `jardin.clore`, comme B818) ; `Louvre.solides_bassin` montre le remède | todo |
 | B896 | (T568) Ferns round the bronze tree | todo |
 | B864 | (T561) `champs`, first: Grand Palais porch, gilded bridge, Coq gate, Marigny (false block there), Clemenceau, de Gaulle | todo |
 | B866 | (T563) Parent and child packs read each other: a new version needs a copy first | todo |
