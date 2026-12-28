@@ -154,7 +154,7 @@ Never wrap the whole check in `flock`: it takes the measurement lock itself, aro
 - He wants long autonomous stretches of work, not questions. If a choice truly changes the outcome, ask one A/B question; otherwise pick the sensible default and say so in one line.
 - Replies are read on a phone: lead with the result, keep it short.
 - Be honest: say what is not photoreal, what is untested, what is blocked.
-- Do not leave abandoned code or infrastructure behind.
+- Leave no abandoned code or infrastructure behind.
 
 ## 9. Working mode: one orchestrator, many short-lived workers
 
