@@ -12,6 +12,7 @@ import boutiques as BO
 import boutiques_boulevard as BL
 import enseignes_rue as ER
 import grand_magasin as GM
+import maisons_mauroy as MZ
 import pieces_vitrine as PV
 from boutiques import B
 from enseignes_rue import E, cercle, trait
@@ -145,9 +146,9 @@ LISTE = [
     ('GO', 262, 5, 'jambon', 'Jean Bonbeurre', 'pain', 'E', 'E', dict(c=(238, 238, 234), g='main')), ('GO', 292, 14, 'chemins', 'CARROUF CITY', 'bio', 'E', 'D', dict(c=(29, 122, 69), l=BLANC, fond='f-rayons')),
     # --- rue Godot-de-Mauroy, côté est
     ('GE', 7.5, 6, 'equerre', "Hôtel du Triangle d'Or", 'hotel', 'E', 'K', dict(c=(58, 58, 62), g='plume', fond='f-hall', porte=0.5)),
-    ('GE', 14.5, 6, 'dramaturge', 'LE BECKETT', 'cafe', 'T', 'E', dict(p=True, l=(70, 70, 74))), ('GE', 22, 5, 'fleuve', 'TONEGAWA', 'comptoir-japonais', 'T', 'A', dict(f=(236, 236, 232), l=N_)),
-    ('GE', 27, 4.6, 'vents', 'WORLD EXPRESS', 'voyages', 'T', 'C', dict(c=(110, 80, 84), l=BLANC, g='plume')), ('GE', 34, 4, 'charlot', 'Charly', 'or', 'T', 'E', dict(c=(200, 200, 196), f=(40, 60, 150), l=BLANC, g='main')),
-    ('GE', 38.5, 4.6, 'creche', 'CRÈCHE', 'bebe', 'T', 'E', dict(c=(238, 240, 240), l=(40, 110, 190))), ('GE', 50, 6, 'garance', 'MARIE AKANEYA', 'comptoir-japonais', 'T', 'K', dict(p=True, l=(60, 56, 52), g='plume')),
+    ('GE', 21.15, 3.7, 'dramaturge', 'LE BECKETT', 'cafe', 'T', 'E', dict(c=(178, 182, 178), l=(48, 48, 52))), ('GE', 28.3, 6.6, 'fleuve', 'TONEGAWA', 'comptoir-japonais', 'T', 'A', dict(f=(236, 236, 232), l=N_)),
+    ('GE', 33.8, 3, 'vents', 'WORLD EXPRESS', 'voyages', 'T', 'C', dict(c=(110, 80, 84), l=BLANC, g='plume')), ('GE', 40.9, 3.6, 'charlot', 'Charly', 'or', 'T', 'E', dict(c=(200, 200, 196), f=(40, 60, 150), l=BLANC, g='main')),
+    ('GE', 45.05, 2.7, 'creche', 'CRÈCHE', 'bebe', 'T', 'E', dict(c=(238, 240, 240), l=(40, 110, 190))), ('GE', 50, 6, 'garance', 'MARIE AKANEYA', 'comptoir-japonais', 'T', 'K', dict(p=True, l=(60, 56, 52), g='plume')),
     ('GE', 96, 6, 'semoule', "L'ATELIER DU KOUSKOUS", 'tables', 'T', 'C', {}), ('GE', 107, 5, 'clemence', 'Atelier Clémence', 'salonthe', 'T', 'G', dict(c=(90, 30, 64), l=BLANC, g='main')),
     ('GE', 113, 4.6, 'gris', None, 0, 0, 0, {}), ('GE', 121.5, 6, 'parapluie', 'SMARTI', 'vide', 'E', 'E', dict(p=True, st=(226, 212, 170), l=(120, 90, 40), pieces=('parapluies',), fond='f-sable')),
     ('GE', 127.5, 5, 'delcourt', 'Cédric Delacourt', 'coiffure', 'T', 'E', dict(c=(214, 214, 212), l=(90, 90, 94), g='baton')), ('GE', 137, 5, 'lazuli', 'LAZEN PARIS', 'beaute', 'T', 'A', dict(st=(28, 28, 30))),
@@ -269,6 +270,14 @@ def maisons_de(cote, sa, sb, L, avant, vitrines):
     return m
 
 
+def maison_jaune(cote, sa, sb, L, maisons):
+    """T732 : le n° 8, rue Godot-de-Mauroy (`maisons_mauroy`), à sa place parmi celles de `maisons_de`, coupées à ses deux murs mitoyens."""
+    if cote != MZ.COTE or not min(sa, sb) < MZ.DEBUT < MZ.FIN < max(sa, sb): return maisons
+    a, b = sorted((s - sa) / (sb - sa) * L for s in (MZ.DEBUT, MZ.FIN)); r = [(a, b, MZ.CORNICHE, 4, 'p', 0)]
+    for m in maisons: r += [(x, y, *m[2:]) for x, y in ((m[0], min(m[1], a)), (max(m[0], b), m[1])) if y - x > 0.05]
+    return sorted(r)
+
+
 def lanterne(F, s):
     """Luminaire de façade des quatre rues (photos de 2025) : platine au mur, bras droit de 1,5 m, vasque plate éclairée par-dessous. La rue n'a pas de mâts."""
     z = Z_LANTERNE; F.bloc(s - 0.09, s + 0.09, 0.0, 0.06, z - 0.35, z + 0.25, FER, 'fgd'); F.bloc(s - 0.03, s + 0.03, 0.06, 1.5, z, z + 0.06, FER, 'gdb')
@@ -351,13 +360,14 @@ def construire(nom, fiche):
                     F = F or BL.Devanture(self.BO.E[1 if nx * VERS_SOLEIL[0] + ny * VERS_SOLEIL[1] > 0.3 else -1], (x0, y0), (x1, y1), self.BO); lanterne(F, s); self.posees.add(k)
                 if genre != 'N' or relief != 2 or not cote or not maisons or L < 7 and not FA.coin:
                     return nue(x0, y0, x1, y1, nx, ny, genre, relief, graine, coupes, maisons, toit)
-                return FA.front(x0, y0, x1, y1, nx, ny, maisons_de(cote, le_long(cote[0], *a)[0], le_long(cote[0], *b)[0], L, maisons, FA.vitrines), toit, graine, coupes, True)
-            FA.rangee = rangee
+                sa, sb = (le_long(cote[0], *q)[0] for q in (a, b))
+                return FA.front(x0, y0, x1, y1, nx, ny, maison_jaune(cote, sa, sb, L, maisons_de(cote, sa, sb, L, maisons, FA.vitrines)), toit, graine, coupes, True)
+            FA.rangee = rangee; pieces = FA.pieces; FA.pieces = lambda T: (pieces(T), MZ.peindre(T)); MZ.VITRINES = lambda: FA.vitrines
 
         def rendre(self):
-            garde, BR.BL = BR.BL, sys.modules[__name__]; ton, FR.TONS[1] = FR.TONS[1], PEINT
+            garde, BR.BL = BR.BL, sys.modules[__name__]; ton, FR.TONS[1] = FR.TONS[1], PEINT; hotel, BR.MA.HP = BR.MA.HP, MZ
             try: return super().rendre()
-            finally: BR.BL = garde; FR.TONS[1] = ton; print('lanternes posées : %d sur %d' % (len(self.posees), len(CONSOLES)))
+            finally: BR.BL = garde; FR.TONS[1] = ton; BR.MA.HP = hotel; print('lanternes posées : %d sur %d' % (len(self.posees), len(CONSOLES)))
 
         def _matieres(self, mailles, textures, mats, copies):
             # volumes et relief des devantures dans les blocs du mobilier : quatre appels de moins

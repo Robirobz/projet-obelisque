@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 11,
+  "version": 12,
   "constructeur": "boutiques_vignon",
   "releve": {
    "bbox": [
@@ -155,42 +155,42 @@
     ],
     [
      [
-      53.96,
-      0.51
+      54.45,
+      7.14
      ],
-     6.0,
+     3.7,
      "dramaturge"
     ],
     [
      [
-      54.51,
-      7.96
+      54.98,
+      14.27
      ],
-     4.95,
+     6.6,
      "fleuve"
     ],
     [
      [
-      54.89,
-      13.0
+      55.39,
+      19.75
      ],
-     4.55,
+     3.0,
      "vents"
     ],
     [
      [
-      55.4,
-      19.93
+      55.91,
+      26.84
      ],
-     3.95,
+     3.6,
      "charlot"
     ],
     [
      [
-      55.73,
-      24.47
+      56.21,
+      30.97
      ],
-     4.55,
+     2.7,
      "creche"
     ],
     [
@@ -1247,6 +1247,11 @@
    "corbeilles_retrait": 0.5,
    "sans_potelets": [
     [
+     54.7,
+     103.34,
+     1.3
+    ],
+    [
      66.69,
      288.01,
      0.6
@@ -1542,7 +1547,7 @@
    }
   ]
  },
- "sha256": "c8a074c6fa5fdc38144725713c0908b9d7f35db8947efb7d42c44e53832586d7",
+ "sha256": "b544dd336398515f6f829ff51176b3c05c82624066e95bc509f8da15c2f45451",
  "annexes": {
   "vignon-tronchet-v1.txt": "f2ddbc06e45f008c22663d7ad5c39094b9955ffdd12f619c590c41c72f089019",
   "vignon-tronchet-vignon-v2.txt": "0af4fc9a78be92da4178442807e4effd5b8587ef3aa4483c32a8329ecf514f9c",
