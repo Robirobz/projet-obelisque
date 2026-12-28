@@ -106,7 +106,7 @@ def au_loin(nom, zone, yeux, murs, pixels, coupe, q=None, fin=None, avec_repli=F
         if m.get('modele') and not m['nom'].startswith('du-voisin-') or m['nom'].endswith('-verre') or '-boutiques-' in m['nom'] and not (relief and m['nom'].endswith('-boutiques-relief')) or avec_repli < (m['nom'] in repli) or m['nom'].startswith('porte') or (m['nom'].startswith('loin-') and not m['nom'].startswith(suite)) > avec_loin or 'bordures' in m['nom'] or 'peinture' in m['nom'] or m['nom'].endswith('-sol'): continue
         A, idx = P.maille(m['nom']); idx = idx.reshape(-1, 3)
         for k, n in reversed(m.get('coupes', [])):                               # T606 : sans le bout fermé qu'il cache quand le lieu d'ici est montré (`sans_bout` : la clef de son annexe)
-            if k == sans_bout: idx = np.concatenate([idx[:len(idx) - n], idx[len(idx):]]); break
+            if k in (sans_bout, '%s/voisin' % sans_bout): idx = np.concatenate([idx[:len(idx) - n], idx[len(idx):]]); break
             idx = np.concatenate([idx[len(idx) - n:], idx[:len(idx) - n]])
         idx = idx.reshape(-1); p = A['position']; X, Y = q.lieu(p[:, 0].astype(float), -p[:, 2].astype(float)) if q else (p[:, 0], -p[:, 2]); t = np.stack([X, Y, p[:, 1]], 1)[idx].reshape(-1, 3, 3).astype(float); c = t.mean(1)
         g = np.flatnonzero((c[:, 0] > zone[0]) & (c[:, 0] < zone[2]) & (c[:, 1] > zone[1]) & (c[:, 1] < zone[3]) & ((c[:, 1] > coupe) | (np.abs(c[:, 0]) > 13.6)))

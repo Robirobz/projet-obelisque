@@ -121,6 +121,7 @@ def royale(src, P, nom='royale'):
     y1 = coupes[1]
     S = dict(y1=y1, t0=t0, t1=t1, fin=fin, sw=-front(w, t0 - 2), se=front(e, t0 - 2), nw=-front(w, fin - 2), ne=front(e, fin - 2))
     solides, trott, mailles, textures, mats, mobilier, inst = M.partager(nom, R.construire(S))
+    boites += [list(b) for b in F.fiches()[nom]['catalogue']['aire'][len(boites):]]                                  # T709 : les boîtes de plus, écrites dans la fiche (le coin de la rue de Sèze)
     sim = {'aire': boites, 'solides': solides, 'trottoirs': trott}
     vie = {'gens': [], 'garees': [], 'mobilier': mobilier}
     for cle, places in (('velos', R.VELOS), ('scooters', R.SCOOTERS)):

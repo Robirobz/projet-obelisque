@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 7,
+  "version": 8,
   "constructeur": "zones_madeleine",
   "style": {
    "debouches": [
@@ -8,6 +8,16 @@
      -64.3,
      497.4,
      562.9
+    ],
+    [
+     61,
+     648,
+     676
+    ],
+    [
+     41,
+     662.5,
+     676
     ]
    ],
    "commerces": [
@@ -260,6 +270,98 @@
      50.8,
      0.8
     ]
+   },
+   {
+    "voisin": "vignon",
+    "version": 1,
+    "garde": true,
+    "coupe": {
+     "depuis": 0,
+     "long": 120,
+     "large": 5.2,
+     "large_murs": 0
+    },
+    "retirer": [
+     [
+      66.5,
+      640,
+      170,
+      662.2
+     ],
+     [
+      66.5,
+      672.6,
+      170,
+      700
+     ],
+     [
+      48.5,
+      672.8,
+      64.6,
+      674.5
+     ]
+    ],
+    "oter": [
+     [
+      [
+       64.5,
+       662.55
+      ],
+      [
+       170,
+       662.55
+      ],
+      [
+       170,
+       700
+      ],
+      [
+       64.5,
+       700
+      ]
+     ],
+     [
+      [
+       68.5,
+       630
+      ],
+      [
+       170,
+       630
+      ],
+      [
+       170,
+       663
+      ],
+      [
+       68.5,
+       663
+      ]
+     ],
+     [
+      [
+       48.5,
+       671.2
+      ],
+      [
+       64.6,
+       671.2
+      ],
+      [
+       64.6,
+       700
+      ],
+      [
+       48.5,
+       700
+      ]
+     ]
+    ],
+    "barriere": [
+     -4.7,
+     5.1,
+     0.7
+    ]
    }
   ],
   "releve_de": "royale",
@@ -278,8 +380,9 @@
    ]
   }
  },
- "sha256": "b83dc0fa396a54513899f50f2590bfafb09ddab026e9bef72a016d55bf048124",
+ "sha256": "1fdd2ee3f068acc085827726bb2cab2569d38f1a185a6d024beb7f50afc687da",
  "annexes": {
-  "madeleine-malesherbes-v6.txt": "4eafafdad6700f26122c1857f28d3b86590a121515d8ff7a60d23d66521922b8"
+  "madeleine-malesherbes-v6.txt": "4eafafdad6700f26122c1857f28d3b86590a121515d8ff7a60d23d66521922b8",
+  "madeleine-vignon-v1.txt": "3b95faa31e9797462ee0237b502b9b740ae753ff0825eb803a2e78169df1428e"
  }
 }
