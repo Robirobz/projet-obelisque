@@ -9,10 +9,10 @@ Les agents n'ont pas cette compétence : tout passe par le brief. `<nom>` : un m
 ## Règles du lot
 - **Une PR par lieu, dès qu'il est prêt et raccordé** (propriétaire, 28 déc.), jamais une chaîne entière ; `origin/main` fusionné juste avant. Branche `lieu-<nom>`, un agent à la fois ; deux voisins avancent en parallèle, puis se raccordent.
 - **Tableau « Rues en cours » de `PLAN.md`** : avant tout, lire les lignes de toutes les branches (commande sur place), pousser la sienne, la tenir à chaque étape. Une porte inscrite ne bouge plus sans prévenir la voisine.
-- Une tâche par étape, deux numéros de backlog par brief.
+- Une tâche et deux numéros B par étape.
 - Budgets donnés au départ : premier paquet à 75 % au plus des octets, triangles et textures (`lieu.mjs --neuf`). Du reste : 1/2 notables, 1/3 sol et façades, 1/6 arbres et vie ; 95 % au plus. Si une rue doit suivre, garder 3 000 triangles et 11 appels pour sa vue lointaine.
 - Au plafond, l'agent pousse et rend la suite à un neuf.
-- Modèles : `sonnet` pour le relevé ; `builder-visual` pour le reste, `model: opus` si le sien est à sa limite. **Raccord, fusion, correction : `effort: "low"`** (essai, 28 déc. ; si mauvais, `medium` et le noter ici).
+- Modèles : `sonnet` pour le relevé ; `builder-visual` pour le reste, `model: opus` si le sien est à sa limite. **Raccord, fusion, correction : `effort: "low"`** (essai ; si mauvais, `medium` et le noter ici).
 
 ## a. Faisabilité (l'orchestrateur, 2 min, 10 k jetons)
 Entrée : le nom.
