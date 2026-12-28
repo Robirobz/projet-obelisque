@@ -5,7 +5,7 @@ chez l'enfant), que le moteur cache quand l'autre lieu est montré : rien n'est 
 
 `style.limite` { `repere` [x, y, cap] : le repère où la ligne est dite ; `ligne` [[y, x], …] : la limite, x en fonction de y, y croissant ;
 `sol` [[y jusqu'où, x], …] : la même en marches droites, pour tailler le sol ; `cote` : "sud" (ce lieu est du côté des x plus grands) ou "nord" ;
-`pre` : le préfixe de la vue ; `entiers` : matériaux dont le maillage reste entier sous son nom (l'autre lieu le nomme dans `remplace`) ; `barriere` [x0, x1] : celle de la porte de l'enfant, dans le repère de cette porte }. Les deux fiches disent la même ligne."""
+`pre` : le préfixe de la vue ; `entiers` : matériaux dont le maillage reste entier sous son nom (l'autre lieu le nomme dans `remplace`) ; `sans` : matériaux qui ne vont pas dans la vue (T710 : trois glaces de vitrine, un appel ; la vitrine peinte reste derrière) ; `barriere` [x0, x1] : celle de la porte de l'enfant, dans le repère de cette porte }. Les deux fiches disent la même ligne."""
 import math
 
 import numpy as np
@@ -59,7 +59,7 @@ def partager(l, mailles, copies, solides, relief, jeu=lambda x, y: (x, y), tronc
         if e.get('modele') or e['nom'].startswith(('porte', 'repli', 'loin-')) or e['mat'] in l.get('entiers', ()): r.append(e); continue
         moi, lui = L.sol(e['m']) if e['mat'].startswith(AU_SOL) else L.volumes(e['m'], T if e['mat'] == 'z-feuilles' else None)
         if moi.tri(): r.append(dict(e, m=moi))
-        if not lui.tri(): continue
+        if not lui.tri() or e['mat'] in l.get('sans', ()): continue
         if e['mat'] in PLEIN: joindre(F, lui)
         elif e['mat'] in vue: joindre(vue[e['mat']]['m'], lui)
         else: vue[e['mat']] = dict(e, nom='%s-%s' % (pre, e['mat'][2:]), m=lui)

@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 6,
+  "version": 9,
   "constructeur": "partage",
   "releve_de": "haussmann",
   "releve": {
@@ -175,6 +175,12 @@
      305.0,
      40.0,
      320.2
+    ],
+    [
+     -66,
+     520.5,
+     -39,
+     540
     ]
    ],
    "limite": {
@@ -263,10 +269,46 @@
      9.3
     ],
     "entiers": [
-     "z-mur-opera"
+     "z-mur-opera",
+     "z-est-soleil"
+    ],
+    "sans": [
+     "z-vitrine"
     ]
-   }
+   },
+   "voisin": [
+    {
+     "nom": "fayette",
+     "zone": [
+      -200,
+      0,
+      70,
+      280
+     ],
+     "sol": [
+      0,
+      7,
+      0,
+      0
+     ],
+     "pixels": 600,
+     "yeux": [
+      3,
+      215,
+      16
+     ],
+     "cuit": true,
+     "sol_ici": true,
+     "barriere": [
+      -14.3,
+      14.3,
+      0.55
+     ],
+     "ligne": 60.0
+    }
+   ],
+   "sel": 3
   }
  },
- "sha256": "de30d5f8815bafa72e02697d6a7b2a2f40ed4020330e8a19795b45a8f0d41fc9"
+ "sha256": "d8709fe6cf41a962ccbd9629ef2158917bff2d8500888242ac9197a51122c0be"
 }

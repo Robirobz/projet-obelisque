@@ -160,15 +160,16 @@ export function placer(noms: readonly Nom[], v: Vue, large: (n: Nom) => number, 
     // 1 à 4 : à droite, à gauche, dessous, dessus ; 5 à 8 (T688) : les quatre coins ; 9 et 10 (T693) : plus loin à droite ou à gauche
     const boite = (c: number): number[] => { const coin = c > 4 && c < 9, D = coin ? d * 0.7 : c > 8 ? d + ECART : d, est = c === 1 || c === 5 || c === 7 || c === 9, ouest = c === 2 || c === 6 || c === 8 || c === 10, sud = c === 3 || c === 5 || c === 6, nord = c === 4 || c === 7 || c === 8;
       const X = est ? x + D : ouest ? x - D - w : x - w / 2, Y = sud ? y + D : nord ? y - D - 2 * h : y - h; return [X, Y, X + w, Y + 2 * h]; };
-    // 3 px de plus pour prendre une place que pour la garder
-    const va = ([X, Y, Z, T]: number[], q: number, m = a === undefined || q === a ? 0 : 3) => libre([X - m, Y - m / 2, Z + m, T + m / 2], 5) && (nom.gris || !borne || permis([X, Y, Z, T]));
+    // 3 px de plus pour prendre une place que pour la garder ; 6 pour y revenir d'un trait (T710 : avec six lieux de plus au nord-est, le Jardin des
+    // Tuileries y revenait sous un doigt qui tremble, et la Fête foraine changeait deux fois de rond), et vers un vrai côté seulement
+    const va = ([X, Y, Z, T]: number[], q: number, m = a === undefined || q === a ? 0 : a === ANNEAU ? 6 : 3) => libre([X - m, Y - m / 2, Z + m, T + m / 2], 5) && (nom.gris || !borne || permis([X, Y, Z, T]));
     let c = -1, mieux = Infinity;
     const choisir = (essais: number[]): void => { for (const q of essais) { const b = boite(q), m = va(b, q) ? cache(b) - (q === a ? 9 : 0) : Infinity; if (m < mieux) { mieux = m; c = q; } } };
     choisir(nom.gris || (!r && nom.demi * k > w * (a === 0 ? 0.2 : 0.22) && va(boite(0), 0)) ? [0] : [1, 2, 3, 4]);
     // T688 : aucun côté ne va, un coin
-    if (c < 0 && !nom.gris) choisir([5, 6, 7, 8]);
+    if (c < 0 && !nom.gris && (r || a !== ANNEAU)) choisir([5, 6, 7, 8]);
     // T693 : aucun coin non plus (place Vendôme entre trois noms) : plus loin à droite ou à gauche, au bout d'un trait
-    if (c < 0 && !r && !nom.gris) choisir([9, 10]);
+    if (c < 0 && !r && !nom.gris && a !== ANNEAU) choisir([9, 10]);
     // un nom sans place le note aussi : sans cela il revenait sans marge, et clignotait avec ses voisins sous un doigt qui tremble
     // pour un nom, `s` retient sa case de la seconde passe (+1 ; 0 : aucune), même quand un côté est repris entre-temps
     avant.set(nom, { c, s: r ? s : avant.get(nom)?.s ?? 0 }); if (c < 0 && !r) return;
@@ -177,7 +178,8 @@ export function placer(noms: readonly Nom[], v: Vue, large: (n: Nom) => number, 
   };
   if (gens[0]) prendre(gens[0][0], gens[0][1], FLECHE - 3);
   if (serre) {
-    const N = villes.sort((a, b) => a.p[0] - b.p[0]), demi = Math.ceil(N.length / 2);
+    // une rue en plusieurs lieux n'y est écrite qu'une fois
+    const N = villes.filter((n, i) => villes.findIndex(q => q.t === n.t) === i).sort((a, b) => a.p[0] - b.p[0]), demi = Math.ceil(N.length / 2);
     for (const c of [-1, 1]) {
       const col = (c < 0 ? N.slice(0, demi) : N.slice(demi)).sort((a, b) => b.p[1] - a.p[1]), bord = c * (Math.max(...N.map(n => c * n.p[0] + n.demi)) * k + 22);
       col.forEach((nom, i) => {

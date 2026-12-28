@@ -69,3 +69,5 @@ Même méthode et mêmes clefs de fiche que `elysees` (T616, T619, T622).
 - **L'Arc** : `elysees` garde la carte peinte (comme `rondpoint`, T685), `georgev` la remplace par les triangles du vrai (T681) : le changement de taille et de teinte à l'ouverture de `georgev` (B988) reste, à 720 m de l'Arc. Des triangles de l'Arc dans `elysees` ont été bâtis puis ôtés : ils déplaçaient le saut à la porte x -1000, ce que `t685-raccord` refuse.
 - **Mesuré** (`node test/lieu.mjs georgev`) : 1 639 704 octets, 53 347 triangles au pire, 39 appels sur 40. Vues logicielles, lieu seul et encore hors jeu (la place se dessinait derrière) : 89 appels et 181 522 triangles à x -1500 vers l'est, 55 et 85 080 à (-1560 ; 20) vers l'ouest, 88 et 187 383 à (-1475 ; -24).
 - **Limites** : porte ouverte, les deux lieux dessinés ensemble : pas regardé ; ressaut de 0,7 m entre les deux aires au mur nord et de 3,8 m au mur sud (véranda d'`elysees`), où celui qui longe le mur doit s'écarter ; le repli n'a ni réverbères ni passants.
+
+Paquet v10 (fusion du 27 déc.) : rebâti avec les outils communs, qui savent maintenant écrire « à » et « û » en bas de casse. Seule la feuille des devantures change.

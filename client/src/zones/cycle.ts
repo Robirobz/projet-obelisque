@@ -26,6 +26,7 @@ export interface Entree {
   /** T481 : voulue d'emblée (le joueur va y être posé) : la règle d'approche joue où qu'il soit. */ vise?: boolean;
   /** T499 : rien ne cache la porte (chaîne sans murs) : la voisine prend la place de son image de loin (LARGE m), pas à PRES m, en pleine vue. */ large?: boolean;
   /** Le chemin du retour : la zone s'ouvre quel que soit le nombre d'échecs, sans attendre REPRISE. */ retour?: boolean;
+  /** T651 : distance d'approche propre à ce passage (m), à la place de PRES et de LARGE : le `retourA` du lieu où est mon joueur, pour sa parente. */ pres?: number;
   /** T625 : mon joueur conduit une voiture (un lieu `pietons` d'une chaîne, derrière des murs, ne charge pas à son seul passage). */ roule?: boolean;
 }
 /** Règles (m, s). Chaque seuil d'entrée a son seuil de sortie : rien ne clignote autour d'une distance. */
@@ -83,7 +84,7 @@ export function approche(zone: ZoneCat, e: Entree): boolean {
   // T626 : seulement derrière des murs. Dans une chaîne sans murs (`large` : le Louvre), le voisin remplace son image en pleine vue : il se
   // charge à LARGE qu'on conduise ou non (sans cela la cour Carrée n'était demandée qu'à 45,5 m de sa porte à 8 m/s, au lieu de 139,8).
   const d = distancePorte(z, e.x, e.y), vite = hypot(e.vx, e.vy);
-  if (d < (e.large ? REGLES.LARGE : REGLES.PRES) && !(e.roule && e.lien && !e.large && zone.pietons && vite > REGLES.VITE)) return true;
+  if (d < (e.pres ?? (e.large ? REGLES.LARGE : REGLES.PRES)) && !(e.roule && e.lien && !e.large && zone.pietons && vite > REGLES.VITE)) return true;
   if (d >= REGLES.PORTEE) return false;
   const v = ((z.x - e.x) * e.vx + (z.y - e.y) * e.vy) / d;   // vitesse de rapprochement
   if (v > 0 && d < v * REGLES.TEMPS) return true;

@@ -37,7 +37,7 @@ afterAll(() => { vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals()
 /** `s` secondes de jeu en (x, y) ; s'arrête dès que `fini` rend vrai et rend le temps passé. */
 async function jouer(s, x, y, fini = () => false, ferme = false) {
   for (let i = 0; i < s / DT; i++) {
-    t += DT; pasZones(t, x, y, 0, 0, !ferme, ferme, 0); imageZones(false); stepClosures([], DT); vi.advanceTimersByTime(DT * 1000);
+    t += DT; pasZones(t, x, y, 0, 0, !ferme, ferme, []); imageZones(false); stepClosures([], DT); vi.advanceTimersByTime(DT * 1000);
     if (i % 6 === 0) for (let k = 0; k < 3; k++) await new Promise(r => setImmediate(r));
     if (fini()) return i * DT;
   }
