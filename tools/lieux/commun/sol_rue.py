@@ -72,6 +72,21 @@ def enrobe_grenu_ici(Fe, enr, teinte=ENROBE, chaude=ENROBE_Z, force=(0.32, 0.09)
     Fe.rgb[enr] = np.clip(Fe.rgb * (np.array(chaude, float) / np.array(teinte, float)) * (1 + force[0] * plaques + force[1] * rs.normal(size=(eh, ew)))[..., None], 0, 255)[enr]
 
 
+def lisser_enrobe(Fe, ch):
+    """T388, T651 : au pas de 0,4 m, le grain de l'enrobé peint texel par texel devient de grandes taches sombres. Sur la chaussée `ch`, il ne reste
+    que son usure lente (35 % de l'écart à la médiane, lissé sur 2,5 texels) et un dixième du grain ; le grain fin vient du shader. Rive assombrie."""
+    util = Fe.rgb[..., 0] != 128
+    def lisse(a, k):
+        g = np.exp(-0.5 * (np.arange(-int(3 * k + 1), int(3 * k + 2)) / k) ** 2); g /= g.sum()
+        for axe in (0, 1): a = np.apply_along_axis(np.convolve, axe, np.asarray(a, float), g, 'same')
+        return a
+    w = lisse(ch * 1.0, 2.5) + 1e-3; m = ch & util
+    if m.any():
+        moy = np.median(Fe.rgb[m], 0)
+        for k in range(3): v = lisse(np.where(ch, Fe.rgb[..., k], 0), 2.5) / w; Fe.rgb[..., k] = np.where(m, moy[k] + (v - moy[k]) * 0.35 + (Fe.rgb[..., k] - v) * 0.1, Fe.rgb[..., k])
+    Fe.rgb[m & (lisse(ch * 1.0, 0.8) < 0.8)] *= 0.86
+
+
 def dalles_grises(Fe, p, lire, ch, opt):
     """T682, `style.dalles_grises` {ton, bandes} : trottoirs de granit gris clair au lieu de la dalle beige, à bandes plus sombres qui suivent
     la bordure. `bandes` : [[de, à (mètres de la chaussée), clarté]]. Par la couleur de la feuille du sol seule : ni maillage ni appel de plus.
