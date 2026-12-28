@@ -21,6 +21,7 @@ from repere import Repere, RepereLieu
 from zones_outils import SLAB_H, Maille, ReliefRenvoi, trancher
 
 MASSE = 0.9                                                                      # T668 : en deçà, une face de volume est un détail (corniche, balcon, barreau)
+FEUILLAGE = ('-platanes', '-feuilles')                                        # maillages de cartes de feuillage
 ECRAN = (1100, 520, 700.0)                                                       # image d'essai : largeur, hauteur, focale en pixels
 
 
@@ -101,6 +102,11 @@ def _dans_contours(c, contours):
     return r
 
 
+def en_paires(idx, pris):
+    """`pris` étendu à l'autre moitié de chaque panneau (deux triangles qui se suivent et partagent une diagonale)."""
+    soeur = np.array([len(set(x) & set(y)) == 2 for x, y in zip(idx[:-1].tolist(), idx[1:].tolist())], bool); return pris | np.append(soeur & pris[1:], False) | np.append(False, soeur & pris[:-1])
+
+
 def au_loin(nom, zone, yeux, murs, pixels, coupe, q=None, fin=None, avec_repli=False, avec_loin=False, relief=False, partage=None, leger=None, ici=None, sans_bout=None, garder=None, ecarter=None, paires=False, boutiques=False):
     """[(nom de maillage de l'enfant, matériau, Maille)] : les triangles du paquet de l'enfant `nom`, dans `zone` (x0, y0, x1, y1), qu'on voit
     d'au moins un des `yeux` (`pixels` au moins, tous yeux compris), `murs` [(x0, y0, x1, y1, haut)] du parent cachant le reste. Avant `coupe` (y), les façades seules : un objet y serait sans solide.
@@ -133,8 +139,8 @@ def au_loin(nom, zone, yeux, murs, pixels, coupe, q=None, fin=None, avec_repli=F
         seuil = np.full(len(idx), pixels)
         if fin: seuil[np.linalg.norm(T[o:o + len(idx)].mean(1) - fin[:3], axis=1) < fin[3]] = 1 if m['mat'].startswith('z-') or len(fin) < 5 else fin[4]      # T708 : un cinquième nombre, le seuil de ce qui n'est pas mur (corniches, balcons)
         assez = vus[o:o + len(idx)] >= seuil
-        if paires and m['mat'].startswith('z-mur') and len(idx) > 1:                  # T708 : un panneau de façade entier dès qu'un de ses deux triangles se voit (des moitiés de fenêtres laissaient passer le ciel)
-            soeur = np.array([len(set(x) & set(y)) == 2 for x, y in zip(idx[:-1].tolist(), idx[1:].tolist())]); assez = assez | np.append(soeur & assez[1:], False) | np.append(False, soeur & assez[:-1])
+        if paires and (m['mat'].startswith('z-mur') or paires == 2 and m['nom'].endswith(FEUILLAGE)) and len(idx) > 1:      # T714 : `paires` 2 : les cartes de feuillage aussi (à moitié gardées, un bord droit en plein houppier). T708 : un panneau de façade entier dès qu'un de ses deux triangles se voit (des moitiés de fenêtres laissaient passer le ciel)
+            assez = en_paires(idx, assez)
         garde = (assez | force) & ~ote; loin = de_loin[o:o + len(idx)] if partage else None; o += len(idx)
         for pres, g in ((0, idx[garde & loin]), (1, idx[garde & ~loin])) if partage else ((0, idx[garde]),):
             if not len(g): continue
@@ -417,7 +423,7 @@ def raccorder(B, mailles, textures, mats, nom, porte, pre, sens, r):
     yeux += [(*q.lieu(x, y), 2.6, *q.lieu(a, b)) for x, y, a, b in r.get('yeux_aussi', [])]                         # T708 : des yeux nommés, hors du couloir de la porte ou au-delà de son plan (une place vue de biais, d'une rue de côté)
     F = ReliefRenvoi(B.O, (1, 1, 1), RENVOI, 0.4); lots = {}; po = r.get('portee_fin'); Fp = ReliefRenvoi(B.O, (1, 1, 1), RENVOI, 0.4)
     cuit = r.get('cuit', [])
-    for n, mat, m, *p in au_loin(nom, r['zone'], yeux, murs, r['pixels'], r.get('avant', r['zone'][1]), q, r.get('fin'), sens < 0 or bool(r.get('repli')), bool(r.get('avec_loin')), sans_bout=r.get('sans_bout'), garder=r.get('garder'), ecarter=r.get('ecarter'), paires=bool(r.get('paires')), relief=bool(r.get('relief')), partage=bool(po), leger=r.get('leger'), boutiques=cuit is True, ici=(lambda x, y: any(dans_boite(b, *B.rl.lieu(*q.jeu(x, y))) for b in B.aire)) if r.get('mobilier_hors_aire') else None):
+    for n, mat, m, *p in au_loin(nom, r['zone'], yeux, murs, r['pixels'], r.get('avant', r['zone'][1]), q, r.get('fin'), sens < 0 or bool(r.get('repli')), bool(r.get('avec_loin')), sans_bout=r.get('sans_bout'), garder=r.get('garder'), ecarter=r.get('ecarter'), paires=r.get('paires', False), relief=bool(r.get('relief')), partage=bool(po), leger=r.get('leger'), boutiques=cuit is True, ici=(lambda x, y: any(dans_boite(b, *B.rl.lieu(*q.jeu(x, y))) for b in B.aire)) if r.get('mobilier_hors_aire') else None):
         if r.get('atlas_ici') and N.get(mat, {}).get('tex', {}).get('map') == 'facade': _atlas_ici(m, P, T, textures)
         if mat == 'z-feuilles' and r.get('sans_arbres'): continue
         if mat in ('vcFlat', 'vcFlatP'): joindre(Fp if p and p[0] else F, m)
@@ -477,7 +483,7 @@ def poser_au_loin(B, mailles, v):
     murs = [(*r[:4], min(q[2] for q in r[7]) if r[7] else 20.0) for r in B.rangees]
     yeux = [(x, y - d, z) for d, z, X in ((5, 2.2, (-12, -6, 0, 6, 12)), (22, 2.6, (-12, -4, 4, 12)), (45, 2.6, (-11, 0, 11)), (90, 3.0, (-10, 0, 10)), (180, 3.0, (0,))) for x in X]
     F = ReliefRenvoi(B.O, (1, 1, 1), RENVOI, 0.4); lots = {}
-    for n, mat, m in au_loin(nom, v['zone'], yeux, murs, v.get('pixels', 20), v['coupe'], avec_loin=True):
+    for n, mat, m in au_loin(nom, v['zone'], yeux, murs, v.get('pixels', 20), v['coupe'], avec_loin=True, ecarter=v.get('ecarter')):
         if mat in ('vcFlat', 'vcFlatP'): joindre(F, m)
         else: joindre(lots.setdefault('z-mur-dos' if mat == 'z-mur-dos-b' else mat, Maille(m.attrs)), m)      # T442 : 18 triangles d'un ton voisin ne valent pas un appel
     for a, b, _, ech in copies(nom, 'platanes'):

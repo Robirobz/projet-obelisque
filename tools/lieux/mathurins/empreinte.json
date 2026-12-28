@@ -763,6 +763,11 @@
      81.0,
      208.5,
      0.6
+    ],
+    [
+     80.1,
+     199.2,
+     0.5
     ]
    ]
   },
@@ -1223,7 +1228,7 @@
       840
      ]
     ],
-    "paires": true,
+    "paires": 2,
     "sans_murs": [
      [
       -257.831,
@@ -1257,13 +1262,33 @@
       -226.403,
       946.258
      ]
+    ],
+    "net": [
+     [
+      [
+       -226.757,
+       947.046
+      ],
+      [
+       -226.466,
+       947.119
+      ],
+      [
+       -228.036,
+       953.323
+      ],
+      [
+       -228.327,
+       953.25
+      ]
+     ]
     ]
    }
   ]
  },
- "sha256": "0dffb6f4149427dae4f5b847d7b033de686c04b5e270de58915d38c2de6784c8",
+ "sha256": "49f836e5c61880a20fa98a32c1a907db5bc8f4cbe83281584a6e12debb0ec9af",
  "annexes": {
   "mathurins-tronchet-v1.txt": "928d10660c4d00f984c304d9d7e7c0c38bf9a3c0d75c32d8f80ad6fb70723065",
-  "mathurins-augustin-v2.txt": "3bc29cfbd8abfba71d8f9834200d4d3e346b7daee9514c0190f8dd3279cf91b2"
+  "mathurins-augustin-v2.txt": "5aaeda26cf20e580551720eb37c58e9c2d3b5bb8aaf4284cd7a66c1618adb962"
  }
 }

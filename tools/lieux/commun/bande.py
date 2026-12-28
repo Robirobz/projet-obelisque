@@ -11,7 +11,7 @@ from PIL import Image
 import voisin as VS
 from zones_outils import VERS_SOLEIL, Maille
 
-DEVANT, DERRIERE = 1.7, 1.6                                                        # épaisseur prise de part et d'autre du nu des façades
+DEVANT, DERRIERE, MOBILIER = 1.7, 1.6, 0.5                                                        # épaisseur prise de part et d'autre du nu des façades
 GENRES = ('z-mur', 'z-boutique', 'vcFlat')
 
 
@@ -21,22 +21,22 @@ def _srgb(v): v = np.clip(v, 0, 1); return np.where(v <= 0.0031308, v * 12.92, 1
 
 def _pieces(P, nom):
     """[(points du jeu [n, 3, 3], teinte linéaire par point ou None, feuille, coordonnées, gain)] des façades du voisin."""
-    N = {n['nom']: n for n in P.doc['mats']}; F = {}
+    N = {n['nom']: n for n in P.doc['mats']}; F = {}; relief = any(m['nom'].endswith('-boutiques-relief') for m in P.doc['mailles'])      # sinon, le relief des devantures est rangé avec le mobilier
     for m in P.doc['mailles']:
-        if m.get('modele') or not m['nom'].startswith(nom + '-') or not m['mat'].startswith(GENRES) or 'mobilier' in m['nom']: continue
+        if m.get('modele') or not m['nom'].startswith(nom + '-') or not m['mat'].startswith(GENRES) or 'mobilier' in m['nom'] and relief: continue
         A, idx = P.maille(m['nom']); idx = idx.reshape(-1, 3); p = A['position'][idx].astype(float); T = np.stack([p[..., 0], -p[..., 2], p[..., 1]], -1)
-        if m['mat'].startswith('vcFlat'): yield T, A['color'][idx][..., :3].astype(float), None, None, None; continue
+        if m['mat'].startswith('vcFlat'): yield T, A['color'][idx][..., :3].astype(float), None, None, None, MOBILIER if 'mobilier' in m['nom'] else DEVANT; continue
         t = next(t for t in P.doc['tex'] if t['nom'] == N[m['mat']]['tex']['map'])
         if t['nom'] not in F: F[t['nom']] = _lin((P.image(t)[..., :3] if t['c'] else np.asarray(Image.open(io.BytesIO(P.octets(t))).convert('RGB'))).astype(float))
-        yield T, None, F[t['nom']], A['uv'][idx].astype(float), np.array(N[m['mat']].get('coul') or [1, 1, 1], float)
+        yield T, None, F[t['nom']], A['uv'][idx].astype(float), np.array(N[m['mat']].get('coul') or [1, 1, 1], float), DEVANT
 
 
 def _vue(pieces, ligne, haut, W, H, dos):
     """Le front `ligne` vu de la rue, en W × H points : clartés linéaires rapportées à celles du mur (`dos` : son gain à l'ombre)."""
     x0, y0, x1, y1 = ligne; L = math.dist((x0, y0), (x1, y1)); t = np.array([x1 - x0, y1 - y0]) / L; n = np.array([t[1], -t[0]]); Z = np.full((H, W), -9.0); im = np.zeros((H, W, 3))
-    for T, C, F, U, gain in pieces:
+    for T, C, F, U, gain, devant in pieces:
         q = T[..., :2] - (x0, y0); a, d, z = (q @ t) * W / L, q @ n, (1 - T[..., 2] / haut) * H
-        for i in np.flatnonzero((a.max(1) > 0) & (a.min(1) < W) & (z.max(1) > 0) & (z.min(1) < H) & (d.max(1) < DEVANT) & (d.min(1) > -DERRIERE)):
+        for i in np.flatnonzero((a.max(1) > 0) & (a.min(1) < W) & (z.max(1) > 0) & (z.min(1) < H) & (d.max(1) < devant) & (d.min(1) > -DERRIERE)):
             ax, zy = a[i], z[i]; s = (zy[1] - zy[2]) * (ax[0] - ax[2]) + (ax[2] - ax[1]) * (zy[0] - zy[2]); c0, c1, r0, r1 = max(0, int(ax.min())), min(W, int(ax.max()) + 1), max(0, int(zy.min())), min(H, int(zy.max()) + 1)
             if abs(s) < 1e-9 or c1 <= c0 or r1 <= r0: continue
             px, py = np.arange(c0, c1)[None] + 0.5, np.arange(r0, r1)[:, None] + 0.5; u = ((zy[1] - zy[2]) * (px - ax[2]) + (ax[2] - ax[1]) * (py - zy[2])) / s; v = ((zy[2] - zy[0]) * (px - ax[2]) + (ax[0] - ax[2]) * (py - zy[2])) / s; w = 1 - u - v

@@ -209,10 +209,13 @@ def decouper(nom, fiche, F, chemin):
             if porte[4].get('boutiques') and not m['mat'].startswith(SOL) and not m['nom'].startswith((nom + '-murs', nom + '-pierre')):       # devantures, leur relief et le mobilier du pied de façade
                 ici |= (A['position'][:, 1][reste].max(1) < HAUT_BOUTIQUE) & np.any([dans_boite(q[reste].mean(1), centree(b)) for b in porte[4]['boutiques']], axis=0)
             if porte[4].get('oter') and not m['mat'].startswith(SOL): ici |= dans_poly(q[reste].mean(1), porte[4]['oter'])              # T606 : tout sauf le sol, par polygones
+            if porte[4].get('paires') == 2 and m['nom'].endswith(VS.FEUILLAGE) and len(reste) > 1: ici = VS.en_paires(reste, ici)          # T714 : une carte de feuillage part entière
             if not ici.any(): continue
             change = True
             if porte[4].get('garde'):                                             # T607 : seul ce qui ferme le passage cède à la barrière ; le reste attend le voisin
                 c = q[reste].mean(1); barre = ici & (A['position'][:, 1][reste].max(1) < HAUT_FERME) & (not m['mat'].startswith(SOL)) & np.any([dans_boite(c, centree(b)) for b in porte[4].get('ferme', [])] or [np.zeros(len(c), bool)], axis=0)
+                if 'bande' in porte[4] and not m['mat'].startswith(SOL) and not m['nom'].startswith((nom + '-murs', nom + '-pierre')):       # T714 : les devantures d'ici sous la bande peinte
+                    barre |= ici & (A['position'][:, 1][reste].max(1) < HAUT_BOUTIQUE) & np.any([dans_boite(c, centree(b)) for b in porte[4]['bande'].get('efface', [])] or [np.zeros(len(c), bool)], axis=0)
                 segments += [(k, reste[w]) for k, w in ((porte[0] + GARDE, ici & ~barre), (porte[0], barre)) if w.any()]
             else: segments.append((porte[0], reste[ici]))
             reste = reste[~ici]
