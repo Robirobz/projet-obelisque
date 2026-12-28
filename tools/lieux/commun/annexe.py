@@ -60,6 +60,16 @@ def bords(poly):
     return [(a, s * np.array([a[1] - b[1], b[0] - a[0]]) / np.linalg.norm(b - a)) for a, b in zip(p, np.roll(p, -1, 0))]
 
 
+def touche_boite(T, x, y, hw, hh, c, s):
+    """T710, `coupe.juste` : les triangles `T` (n, 3, 2) qui entrent vraiment dans la boîte (axes séparateurs), au lieu de leurs rectangles : les
+    grands triangles du sol passent au large d'une boîte tournée, et chacun était partagé pour rien (`augustin` : 548 triangles de plus, 198 ainsi)."""
+    L = np.stack([(T[..., 0] - x) * c + (T[..., 1] - y) * s, (T[..., 1] - y) * c - (T[..., 0] - x) * s], -1); r = np.ones(len(T), bool)
+    for k, h in ((0, hw), (1, hh)): r &= (L[..., k].min(1) < h) & (L[..., k].max(1) > -h)
+    for k in range(3):
+        e = L[:, (k + 1) % 3] - L[:, k]; n = np.stack([-e[:, 1], e[:, 0]], 1); p = (L * n[:, None]).sum(-1); q = np.abs(n[:, 0]) * hw + np.abs(n[:, 1]) * hh; r &= (p.min(1) < q - 1e-3) & (p.max(1) > -q + 1e-3)
+    return r
+
+
 def dans_poly(q, polys):
     """Vrai pour les points `q` (..., 2) pris dans l'un des polygones convexes."""
     r = np.zeros(q.shape[:-1], bool)
@@ -187,6 +197,7 @@ def decouper(nom, fiche, F, chemin):
                     for u, v, w in ((c, s, hw), (-c, -s, hw), (-s, c, hh), (s, -c, hh)):
                         d = (q[:, 0] - x) * u + (q[:, 1] - y) * v - w; T = q[reste]; e = abs(hw * c) + abs(hh * s) + 1, abs(hw * s) + abs(hh * c) + 1         # seulement près de la boîte
                         pres = (d[reste].min(1) < -1e-3) & (d[reste].max(1) > 1e-3) & (T[..., 0].min(1) < x + e[0]) & (T[..., 0].max(1) > x - e[0]) & (T[..., 1].min(1) < y + e[1]) & (T[..., 1].max(1) > y - e[1])
+                        if porte[2].get('juste'): pres &= touche_boite(T, x, y, hw, hh, c, s)
                         if pres.any(): A, coupes = couper_plan(A, reste[pres], d); reste = np.concatenate([reste[~pres], coupes]); change = True; q = jeu(A['position'])
             ici = dedans(q[reste].mean(1), porte, m['mat'].startswith(SOL))
             if porte[4].get('boutiques') and not m['mat'].startswith(SOL) and not m['nom'].startswith((nom + '-murs', nom + '-pierre')):       # devantures, leur relief et le mobilier du pied de façade

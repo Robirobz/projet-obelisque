@@ -19,5 +19,5 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 28, zone: {
   sansPlace: 0,
   voile: [{"recul": 120, "noms": ["t163-peinture", "t244-traces", "ombres-mobilier", "bordure", "eau-bassin", "t111-quai", "t38-seine"]}, {"recul": 200, "noms": ["t64-mosaique", "t64-cabines", "t64-porte", "noel-porte-cabine", "d5-balpierre", "d5-balustres", "d5-drapeaux", "ouv-lisses", "moto-bequille"]}],
   liens: [{"avec": "augustin", "x": -231.5, "y": 947.65, "nx": 0.2454, "ny": -0.9694}],
-  annexes: [{"voisin": "tronchet", "version": 1}],
+  annexes: [{"voisin": "tronchet", "version": 1}, {"voisin": "augustin", "version": 1, "portee": 320}],
 } };

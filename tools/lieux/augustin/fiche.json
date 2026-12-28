@@ -2,7 +2,7 @@
   "//": "Boulevard Haussmann vers l'ouest et place Saint-Augustin (T454, docs/details-augustin.md). Dessiné dans son repère : y le long du boulevard vers l'ouest (cap 194,2°), x vers le nord ; toutes les cotes de `style` y sont.",
   "rang": 6,
   "paquet": {
-    "version": 15,
+    "version": 16,
     "constructeur": "augustin",
     "releve": {
       "bbox": [
@@ -282,6 +282,93 @@
           -9.6,
           9.6,
           0.6
+        ]
+      },
+      {
+        "voisin": "mathurins",
+        "version": 1,
+        "portee": 60,
+        "garde": true,
+        "coupe": {
+          "long": 0,
+          "depuis": 0,
+          "marge": 0,
+          "juste": true
+        },
+        "retirer": [
+          [
+            -220.999,
+            898.731,
+            6.025,
+            50.0,
+            14.2061
+          ],
+          [
+            -226.066,
+            857.218,
+            9.075,
+            11.0,
+            14.2061
+          ],
+          [
+            -98.132,
+            895.476,
+            45.0,
+            114.5,
+            109.8
+          ]
+        ],
+        "oter": [
+          [
+            [
+              -202.887,
+              851.739
+            ],
+            [
+              -201.724,
+              852.033
+            ],
+            [
+              -225.603,
+              946.358
+            ],
+            [
+              -226.766,
+              946.063
+            ]
+          ],
+          [
+            [
+              -211.541,
+              890.81
+            ],
+            [
+              -201.265,
+              893.411
+            ],
+            [
+              -212.799,
+              938.974
+            ],
+            [
+              -223.075,
+              936.373
+            ]
+          ]
+        ],
+        "ferme": [
+          [
+            -233.4,
+            946.6,
+            8.0,
+            0.5,
+            14.2061
+          ]
+        ],
+        "barriere": [
+          -4.6,
+          9.6,
+          0.55
         ]
       }
     ],
@@ -1574,7 +1661,8 @@
     ],
     "carrefour": [
       "haussmann",
-      "pepiniere"
+      "pepiniere",
+      "mathurins"
     ]
   }
 }

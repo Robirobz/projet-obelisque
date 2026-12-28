@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 15,
+  "version": 16,
   "constructeur": "augustin",
   "releve": {
    "bbox": [
@@ -280,6 +280,93 @@
      -9.6,
      9.6,
      0.6
+    ]
+   },
+   {
+    "voisin": "mathurins",
+    "version": 1,
+    "portee": 60,
+    "garde": true,
+    "coupe": {
+     "long": 0,
+     "depuis": 0,
+     "marge": 0,
+     "juste": true
+    },
+    "retirer": [
+     [
+      -220.999,
+      898.731,
+      6.025,
+      50.0,
+      14.2061
+     ],
+     [
+      -226.066,
+      857.218,
+      9.075,
+      11.0,
+      14.2061
+     ],
+     [
+      -98.132,
+      895.476,
+      45.0,
+      114.5,
+      109.8
+     ]
+    ],
+    "oter": [
+     [
+      [
+       -202.887,
+       851.739
+      ],
+      [
+       -201.724,
+       852.033
+      ],
+      [
+       -225.603,
+       946.358
+      ],
+      [
+       -226.766,
+       946.063
+      ]
+     ],
+     [
+      [
+       -211.541,
+       890.81
+      ],
+      [
+       -201.265,
+       893.411
+      ],
+      [
+       -212.799,
+       938.974
+      ],
+      [
+       -223.075,
+       936.373
+      ]
+     ]
+    ],
+    "ferme": [
+     [
+      -233.4,
+      946.6,
+      8.0,
+      0.5,
+      14.2061
+     ]
+    ],
+    "barriere": [
+     -4.6,
+     9.6,
+     0.55
     ]
    }
   ],
@@ -1372,11 +1459,12 @@
    ]
   }
  },
- "sha256": "56d16c7dc7ebc01d70445c90f2752a2246ec2472b8323c677b03d556407e0531",
+ "sha256": "cc29a52b548b8c25488b08ff48267a46f0c77808654462248b7b9dbb8fd80acc",
  "annexes": {
   "augustin-malesherbes-v7.txt": "b103d3b8a2520e4c88ef1d205ba084c52b12558598897f9d270e2859c95a2eab",
   "augustin-pepiniere-v4.txt": "750d8d0f314aaa81799d277448d41aa824e9ac0558123b2c3daf0a709a783d0a",
   "augustin-pepiniere-arcade-v3.txt": "9ee4aae58ae0db9f44f256bf6afc67986520b0f0f8a8bc7afcbb6c325e92d202",
-  "augustin-pepiniere-rome-v3.txt": "074a1315ccb066bc4c9d49f396dd4a2df5e777ee868fdcd1ff9b46e9bdfbec51"
+  "augustin-pepiniere-rome-v3.txt": "074a1315ccb066bc4c9d49f396dd4a2df5e777ee868fdcd1ff9b46e9bdfbec51",
+  "augustin-mathurins-v1.txt": "acf5ac189e0e0708f867321ffa32f5a2e62b55c3f0cea595a4c604831cc92fe2"
  }
 }
