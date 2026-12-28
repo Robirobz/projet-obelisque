@@ -110,3 +110,7 @@ La façade qui fermait le bord du cadre en travers de la rue (460 m dans le rep�
 - **Porte de `maubeuge4`** : la troisième boîte prend sa largeur (15,7 m au lieu de 14,2) et son axe ; `porte-maubeuge4` élargie à [-7,2 ; 8,5]. La façade de droite est à 0,1 m du bord, comme dans `maubeuge4`.
 - **Carrefour Magenta** : pan coupé au coin sud-ouest, de (-13 ; 357) à (-7,1 ; 343) ; au nord-est, le bord suit celui de la troisième boîte au lieu de laisser un coin fermé de 4,5 m sur 13 m sur le trottoir, où l'on se plantait en suivant la rue tout droit. Cinq boîtes : les deux dernières de la liste (bande de droite, pan coupé) ne sont pas des étapes de la rue.
 - **Vues lointaines** de `maubeuge4` v5 (rez-de-chaussée en pierre) et `maubeuge2` v7. 1 654 452 octets, 45 066 triangles au pire, 36 appels.
+
+## T710, suites : rien n'accroche (28 déc., paquet v10)
+
+Poteaux à 0,95 m ; rangées garées remises sur la chaussée (neuf voitures dépassaient de 0,24 à 0,28 m, une de 0,66), trois voitures ôtées en bout de rang (33 puis 30). 43 506 puis 43 047 triangles. Essai : `t710-suites.test.mjs` ; détail : `maubeuge.md`, « Restes ».
