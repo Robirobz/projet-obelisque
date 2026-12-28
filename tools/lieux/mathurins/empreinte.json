@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 6,
+  "version": 7,
   "constructeur": "boutiques_mathurins",
   "releve": {
    "bbox": [
@@ -691,7 +691,7 @@
    }
   ]
  },
- "sha256": "88d95996e301707d51cfbd4d88ddeb5c21688e115d05b6df5c6c36b468e2745c",
+ "sha256": "fc238a5eda8d30fd698ecc303eb9f5b8ca3d4f84ec09a99b4ce6b16477db08b4",
  "annexes": {
   "mathurins-tronchet-v1.txt": "928d10660c4d00f984c304d9d7e7c0c38bf9a3c0d75c32d8f80ad6fb70723065"
  }

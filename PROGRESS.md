@@ -8492,6 +8492,16 @@ Secondes par lieu (4 constructions à la fois, 4 cœurs, une seule mesure) :
 - **Fusion de `main`** (PR #289, `pepiniere`, `augustin` v16, `havre` v19) après la marche : conflits de texte et `voisin.py` (paramètres des deux côtés gardés) ; `maubeuge2` et `peletier` rebâtis avec l'outil réuni, identiques à l'octet.
 - **Non vérifié** : appels et triangles avec les gens proches et les photos ; nuit ; temps d'image ; iPhone ; en ligne (serveur à redéployer). Non lancé : suites de rendu, vitest entier.
 
+## T721, T722 : noms des enseignes, plus proches des vrais (28 déc. 2026)
+
+Demande : « Carrouf » partout, puis une ou deux lettres d'écart au plus pour chaque marque, sauf bon jeu de mots ; les petits indépendants sous leur vrai nom. Fixés par le propriétaire : Décathlan, Burger Kinq, Quik, Oranje, Leroy Mage, Carrouf.
+
+- **Table unique** : `docs/lieux/commerces.md`, « Les marques : table unique », 415 paires en 18 rayons. Une marque a le même nom dans tous les lieux. Les colonnes « Jeu » des relevés la suivent ; marques de fin : ✓, (repris), (métier), (réel).
+- **Enseignes** : `enseignes_rue.py`, `enseignes.py`, `enseignes_luxe.py`, les `boutiques_*.py`, `lazare.py`, `clichy.py`, `galerie_rivoli.py`, `vendome_decor.py` et les fiches. Clés et noms de fichier inchangés. Lettres ajoutées aux alphabets au trait (chiffres, ç, ù, î, û, trémas). La baleine devient un gâteau.
+- **28 paquets rebâtis** (26 rues, puis `etoile` et `rohan`, qui recopient les enseignes de leurs voisins), version +1 chacun. Comparés maille par maille et texture par texture à ceux de `main` : seules les enseignes, leur atlas (partagé avec des murs à `opera` et `vendome`, dont les coordonnées de texture bougent) et les lettres en volume (`clichy-volumes`, `opera-volumes`, `vendome-pierre`) changent. Reconstruire faisait aussi dériver des vues lointaines sans enseigne (voisins changés depuis) : ces mailles-là sont reprises telles quelles de l'ancien paquet. Deux écarts laissés, non expliqués par une enseigne visible : `royale-mobilier` (320 valeurs de position, 0,81 m au plus, mêmes triangles) et `loin-haussmann-mur-ombre` (ordre des indices).
+- **Tailles** : de -29 452 octets (`vignon`) à +2 560 (`rohan`) ; aucun appel de dessin en plus.
+- **Essais** : `client/test/lieu/marques.mjs` lit la table ; `t553-commerces`, bloc « T722 », avec ses cas faux (nom identique, trop loin, deux noms pour une marque). `t502`, `t569-siege`, `t622`, `t651` à `t656`, `t706` ne gardent plus de noms ni de version en dur.
+- **Non fait** : INPI non consulté, noms non cherchés sur le web pour la plupart ; à une ou deux lettres le risque de contestation est plus fort qu'avant.
 ## T723 : ombres cuites calculées d'un coup (28 déc. 2026)
 
 - **Avant** : `Ombres.a_l_ombre` (`tools/map/zones_outils.py`) comparait un point aux boîtes une par une. Jusqu'à 4 points, elle prend maintenant toutes les boîtes d'un coup (`peu`) ; au-delà, la boucle d'avant.

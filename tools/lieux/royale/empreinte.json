@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 26,
+  "version": 27,
   "constructeur": "zones_royale",
   "style": {
    "commerces": [
@@ -226,5 +226,5 @@
   },
   "osm_bbox": "2.3195,48.8668,2.3275,48.8716"
  },
- "sha256": "e072a9f9b6c716d71f8e47dfe0d768c7f84ffc458758f312c6913a3ec8c70528"
+ "sha256": "4077ff2a74cbc59cc625c297eecef811a989f3291b024a510438b65a1450d4cb"
 }

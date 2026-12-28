@@ -82,49 +82,49 @@ Relevé T552, 26 décembre 2026, **mis à jour et posé par T570 le 27** ; règl
 | s ou (x, y) | m | Métier | Réel | Jeu | Devanture, store, enseigne | Vitrine | Rang | Source |
 |---|---|---|---|---|---|---|---|---|
 | **Sud (x -15,8)** | | | | | | | | |
-| s 22–32 | 10 | opticien | Vision Prime | Optique Beauvisage | bandeau noir, capitales blanches et rouges | lunettes | T | photo 02/25 |
-| s 32–42 | 10 | envois | FedEx | Fastex | noir | aucune | T | photo 02/25, OSM 11/26 |
-| s 60–71 | 11 | mode | Damart | Damarine | panneaux beiges `#7b7264`, porte rouge sombre `#2e0e11`, capitales noires | robes, fond rosé | E | photo 02/25, OSM 09/26 |
-| s 73–79 | 6 | beauté | Payot | Payolette | blanc, capitales grises espacées | pots | T | photo 02/25 |
-| s 88–101 | 13 | opticien | GrandOptical | Grand'Optique | noir, minuscules blanches, un rond vert | lunettes | E | photo 02/25, OSM 01/26 |
+| s 22–32 | 10 | opticien | Vision Prime | Vision Prime (réel) | bandeau noir, capitales blanches et rouges | lunettes | T | photo 02/25 |
+| s 32–42 | 10 | envois | FedEx | FedOx | noir | aucune | T | photo 02/25, OSM 11/26 |
+| s 60–71 | 11 | mode | Damart | Damarre | panneaux beiges `#7b7264`, porte rouge sombre `#2e0e11`, capitales noires | robes, fond rosé | E | photo 02/25, OSM 09/26 |
+| s 73–79 | 6 | beauté | Payot | Pavot | blanc, capitales grises espacées | pots | T | photo 02/25 |
+| s 88–101 | 13 | opticien | GrandOptical | GrandOptimal | noir, minuscules blanches, un rond vert | lunettes | E | photo 02/25, OSM 01/26 |
 | s 111–128 | 17 | banque | ICBC | Banque | pierre blonde, lettres sombres | stores | T | photo 02/25, OSM 10/26 |
-| s 137–153 | 16 | huiles et soins | Aroma-Zone | Aroma-Sphère | boiserie bleu nuit `#151728`, capitales blanches espacées | alvéoles, flacons | P | photo 02/25 |
-| s 254–272 | 18 | cachemire | Éric Bompard | Bomperche | pierre `#a68c73`, stores noirs droits, capitales noires | pulls en dégradé | E | photo 07/25, OSM 02/26 |
-| s 338–352 | 14 | produits bio | La Vie Claire | La Vie Verte | noir, lettres blanches, soleil jaune, vert vif | cageots | T | photo 02/25, OSM 07/26 |
-| s 353–368 | 15 | café | Le Colonel Moutarde | Le Major Poivre | longs stores moutarde `#a18555`, guirlandes | terrasse | E | photo 02/25, OSM 07/26 |
-| s 368–373 | 5 | chocolat | Le Chat Bleu | Le Chien Bleu | store rayé bleu et blanc, lettres blanches | boîtes bleues | E | photo 02/25, OSM 07/26 |
-| s 374–389 | 15 | brasserie | Brasserie Pastis | Brasserie Réglisse | store vert noir `#312c23`, capitales dorées, brique | tables cannées | E | photo 02/25, OSM 12/26 |
-| s 389–398 | 9 | restaurant | Ïnouï | Trattoria Bellacqua | store rouge `#714140` | tables | T | photo 02/25 |
+| s 137–153 | 16 | huiles et soins | Aroma-Zone | Aroma-Zen | boiserie bleu nuit `#151728`, capitales blanches espacées | alvéoles, flacons | P | photo 02/25 |
+| s 254–272 | 18 | cachemire | Éric Bompard | Éric Bombard | pierre `#a68c73`, stores noirs droits, capitales noires | pulls en dégradé | E | photo 07/25, OSM 02/26 |
+| s 338–352 | 14 | produits bio | La Vie Claire | La Vie Éclaire | noir, lettres blanches, soleil jaune, vert vif | cageots | T | photo 02/25, OSM 07/26 |
+| s 353–368 | 15 | café | Le Colonel Moutarde | Le Colonel Moutarde (réel) | longs stores moutarde `#a18555`, guirlandes | terrasse | E | photo 02/25, OSM 07/26 |
+| s 368–373 | 5 | chocolat | Le Chat Bleu | Le Chat Bleuté | store rayé bleu et blanc, lettres blanches | boîtes bleues | E | photo 02/25, OSM 07/26 |
+| s 374–389 | 15 | brasserie | Brasserie Pastis | Brasserie Pastis (réel) | store vert noir `#312c23`, capitales dorées, brique | tables cannées | E | photo 02/25, OSM 12/26 |
+| s 389–398 | 9 | restaurant | Ïnouï | Ïnouï (réel) | store rouge `#714140` | tables | T | photo 02/25 |
 | s 403–413 | 10 | banque | BNP Paribas | Banque | bandeau vert noir `#32373a`, panneaux blancs | guichets | T | photo 02/25, OSM 10/26 |
 | **Nord (x 14,2)** | | | | | | | | |
-| l'angle, s 46–50 | 5 | brasserie | Triadou Haussmann | Le Grand Triolet | l'angle du boulevard et de la rue de l'Arcade : stores lie-de-vin, lettres dorées ; le reste de sa façade est hors de vue | tables | E | photo 02/25, OSM 07/26 |
-| s 52–60 | 8 | vins | Nicolas | Nicodème | boiserie lie-de-vin `#260b0f` à l'ombre, écriture jaune | bouteilles, affiches | P | photo 02/25, OSM 09/26 |
-| s 61–71 | 10 | chaussures | Clarks | Clarkelin | noir, écriture blanche | souliers | T | photo 02/25, OSM 08/25 |
-| s 71–80, 88–92 | 13 | opticien | Afflelou | Affleury | pierre beige, capitales blanches penchées, serrées | lunettes | E | photo 02/25, OSM 08/26 |
+| l'angle, s 46–50 | 5 | brasserie | Triadou Haussmann | Triadou Haussmann (réel) | l'angle du boulevard et de la rue de l'Arcade : stores lie-de-vin, lettres dorées ; le reste de sa façade est hors de vue | tables | E | photo 02/25, OSM 07/26 |
+| s 52–60 | 8 | vins | Nicolas | Ricolas | boiserie lie-de-vin `#260b0f` à l'ombre, écriture jaune | bouteilles, affiches | P | photo 02/25, OSM 09/26 |
+| s 61–71 | 10 | chaussures | Clarks | Clarke | noir, écriture blanche | souliers | T | photo 02/25, OSM 08/25 |
+| s 71–80, 88–92 | 13 | opticien | Afflelou | Affleloup | pierre beige, capitales blanches penchées, serrées | lunettes | E | photo 02/25, OSM 08/26 |
 | s 80–88 | 8 | soins | DJG Beauté | — | façade ordinaire | aucune | — | OSM 12/26 |
-| s 92–108 | 16 | café | L'Arcade | L'Arche Rousse | stores noirs à bord blanc, angle | terrasse | E | photo 02/25, OSM 08/25 |
+| s 92–108 | 16 | café | L'Arcade | L'Arcade (réel) | stores noirs à bord blanc, angle | terrasse | E | photo 02/25, OSM 08/25 |
 | s 112–158 | 46 | en travaux | — | — | façade ordinaire | aucune | — | OSM 02/26 |
 | s 177–184 | 7 | à louer | — | — | façade ordinaire | aucune | — | OSM 02/26 |
-| s 255–278 | 23 | literie | La Compagnie du Lit | La Compagnie des Songes | bandeaux bleu vif, capitales blanches, lune jaune, bande bleue sur les glaces | lits | P | photo 02/25, OSM 08/24 |
-| s 280–287 | 7 | soins | Dépil Tech | Institut Hélianthe | blanc, volets noirs | aucune | T | photo 02/25 |
+| s 255–278 | 23 | literie | La Compagnie du Lit | La Compagnie du Nid | bandeaux bleu vif, capitales blanches, lune jaune, bande bleue sur les glaces | lits | P | photo 02/25, OSM 08/24 |
+| s 280–287 | 7 | soins | Dépil Tech | Dépil Teck | blanc, volets noirs | aucune | T | photo 02/25 |
 | s 297–306 | 9 | banque | CIC | Banque | pierre, tringles bleues | aucune | T | photo 02/25 |
-| s 307–320 | 13 | alliances | Maison du Diamant, Maison de l'Alliance | Maison de l'Anneau | pierre, capitales de bronze, baies noires | écrins éclairés | E | photo 02/25 |
-| s 322–336 | 14 | restaurant japonais | Kokuban | Ardoise et Nori | bois noir, signe blanc | tables | T | photo 02/25 |
-| s 367–385 | 18 | voitures | Renault | Renaudot | noir, jaune vif, minuscules grasses | une petite voiture jaune | P | photo 02/25, OSM 08/26 |
-| s 385–395 | 10 | costumes | Les Nouveaux Ateliers | Maison Dormois | noir, lettres blanches | costumes | T | photo 02/25 |
-| s 399–408 | 9 | chocolat | Voisin | Voisinage | store orange `#a25437`, grande écriture blanche | torréfacteur, papillotes | E | photo 02/25, OSM 07/26 |
-| s 405–418 | 13 | café | Café Saint-Augustin | Café Augustelle | angle, store bordeaux, lettres dorées : à l'estime | tables | E | OSM 07/26, façade non vue |
+| s 307–320 | 13 | alliances | Maison du Diamant, Maison de l'Alliance | Maison du Diamant (réel) | pierre, capitales de bronze, baies noires | écrins éclairés | E | photo 02/25 |
+| s 322–336 | 14 | restaurant japonais | Kokuban | Kokuban (réel) | bois noir, signe blanc | tables | T | photo 02/25 |
+| s 367–385 | 18 | voitures | Renault | Renaud | noir, jaune vif, minuscules grasses | une petite voiture jaune | P | photo 02/25, OSM 08/26 |
+| s 385–395 | 10 | costumes | Les Nouveaux Ateliers | Les Nouveaux Râteliers | noir, lettres blanches | costumes | T | photo 02/25 |
+| s 399–408 | 9 | chocolat | Voisin | Voisine | store orange `#a25437`, grande écriture blanche | torréfacteur, papillotes | E | photo 02/25, OSM 07/26 |
+| s 405–418 | 13 | café | Café Saint-Augustin | Café Saint-Augustin (réel) | angle, store bordeaux, lettres dorées : à l'estime | tables | E | OSM 07/26, façade non vue |
 | **Place Saint-Augustin** | | | | | | | | |
-| (35, 452) | 14 | café | La Pépinière | Brasserie | au pied du Cercle : ses stores bordeaux de T554, d'après des photos d'octobre 2026 plus récentes que le store vert de 02/25 ; inchangé | terrasse | E | photo 10/26, OSM 04/24 |
-| (-41, 468) | 20 | supermarché | Monoprix | Monoprune | pierre blanche, grandes capitales rouges `#a15150` | mannequins | E | photo 04/25, OSM 12/26 |
+| (35, 452) | 14 | café | La Pépinière | La Pépinière (réel) | au pied du Cercle : ses stores bordeaux de T554, d'après des photos d'octobre 2026 plus récentes que le store vert de 02/25 ; inchangé | terrasse | E | photo 10/26, OSM 04/24 |
+| (-41, 468) | 20 | supermarché | Monoprix | Monopris | pierre blanche, grandes capitales rouges `#a15150` | mannequins | E | photo 04/25, OSM 12/26 |
 | (-49, 499) | 10 | banque | CCF | Banque | blanc, lettres noires | aucune | T | photo 04/25 |
-| (-20, 522) | 10 | sandwichs | Pret A Manger | Prêt à Grignoter | noir, prune | comptoir | T | photo 02/25, OSM 12/26 |
-| s 506–522 nord | 16 | literie | Maison de la Literie | Maison de la Couette | angle brun olive `#8c7f64`, capitales blanches | lits | E | photo 02/25, OSM 09/26 |
-| (33, 524) | 8 | biscuits | Puffy Cookies | Biscuits Pompon | beige `#685546`, lettres rondes | biscuits | T | photo 07/25, OSM 02/26 |
-| (35, 528) | 16 | restaurant | L'évasion | L'Escampille | bandeau brun rouge `#4b3630`, minuscules blanches | bouteilles | E | photo 07/25 |
+| (-20, 522) | 10 | sandwichs | Pret A Manger | Prêt à Ranger | noir, prune | comptoir | T | photo 02/25, OSM 12/26 |
+| s 506–522 nord | 16 | literie | Maison de la Literie | Maison de la Loterie | angle brun olive `#8c7f64`, capitales blanches | lits | E | photo 02/25, OSM 09/26 |
+| (33, 524) | 8 | biscuits | Puffy Cookies | Puffy Cookies (réel) | beige `#685546`, lettres rondes | biscuits | T | photo 07/25, OSM 02/26 |
+| (35, 528) | 16 | restaurant | L'évasion | L'évasion (réel) | bandeau brun rouge `#4b3630`, minuscules blanches | bouteilles | E | photo 07/25 |
 | s 525–540 nord | 15 | pharmacie | Pharmacie Rogé Cavaillès | Pharmacie | boiserie gris lilas, lettres vertes, croix | présentoirs | E | photo 02/25 |
-| s 540–558 nord | 18 | vins | Augé | Caves Anselme | longs stores noirs `#1c1b1f`, lettres blanches, bois sombre, tonneaux | bouteilles jusqu'au plafond | P | photo 02/25, OSM 11/25 |
-| s 584–590 nord | 6 | café | Noir | Café Grenat | panneau blanc sculpté, capitales noires ; au-delà de la barrière, non dessiné | comptoir | — | photo 02/25, OSM 09/26 |
+| s 540–558 nord | 18 | vins | Augé | Augé (réel) | longs stores noirs `#1c1b1f`, lettres blanches, bois sombre, tonneaux | bouteilles jusqu'au plafond | P | photo 02/25, OSM 11/25 |
+| s 584–590 nord | 6 | café | Noir | Noire | panneau blanc sculpté, capitales noires ; au-delà de la barrière, non dessiné | comptoir | — | photo 02/25, OSM 09/26 |
 
 ## Sources (lues le 26 déc. 2026)
 

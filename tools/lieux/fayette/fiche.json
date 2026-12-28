@@ -2,7 +2,7 @@
   "//": "T651. Rue La Fayette, d'`opera` à la coupe de `peletier` (s 311). Dessin dans le repère de la rue (y = la rue, x vers le sud-est). `aire` se règle dans `style.aire`.",
   "rang": 30,
   "paquet": {
-    "version": 11,
+    "version": 12,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -151,7 +151,7 @@
             74,
             70
           ],
-          "nom": "Jules et Pauline",
+          "nom": "Paul Et Julienne",
           "lettres": [
             244,
             232,
@@ -173,7 +173,7 @@
             58,
             38
           ],
-          "nom": "Fournil Armand",
+          "nom": "Ernest & Valentine",
           "fond": [
             92,
             58,
@@ -196,7 +196,7 @@
             46,
             34
           ],
-          "nom": "La Fayelle",
+          "nom": "Maroquinerie Lafayette",
           "lettres": [
             214,
             172,
@@ -213,7 +213,7 @@
             28,
             32
           ],
-          "nom": "LE ROYAUMIN",
+          "nom": "LE ROYAL",
           "lettres": [
             240,
             222,
@@ -229,7 +229,7 @@
             150,
             60
           ],
-          "nom": "Poire de Mie",
+          "nom": "Paume de Pain",
           "fond": [
             238,
             232,
@@ -251,7 +251,7 @@
             30,
             32
           ],
-          "nom": "COMPTOIRS RICOCHET",
+          "nom": "COMPTOIRS RICHARDE",
           "lettres": [
             228,
             196,
@@ -267,7 +267,7 @@
             60,
             40
           ],
-          "nom": "Le Gange Joli",
+          "nom": "Gandhi Jis",
           "fond": [
             128,
             44,
@@ -288,7 +288,7 @@
             70,
             90
           ],
-          "nom": "MIDI DOUZETTE",
+          "nom": "MIDI 12",
           "fond": [
             236,
             232,
@@ -308,7 +308,7 @@
             62,
             140
           ],
-          "nom": "Vibreur Mobile",
+          "nom": "Vivre Mobile",
           "fond": [
             24,
             70,
@@ -329,7 +329,7 @@
             66,
             52
           ],
-          "nom": "Porte Voisine",
+          "nom": "À Côté",
           "lettres": [
             232,
             226,
@@ -346,7 +346,7 @@
             34,
             52
           ],
-          "nom": "Benoît Saint-Aubin",
+          "nom": "Bruno Saint-Hilare",
           "lettres": [
             236,
             226,
@@ -363,7 +363,7 @@
             40,
             44
           ],
-          "nom": "LE CINTRE MALIN",
+          "nom": "DÉGRIF DES STOCKS",
           "fond": [
             250,
             222,
@@ -384,7 +384,7 @@
             34,
             36
           ],
-          "nom": "Le Coffret",
+          "nom": "Hôtel Banko",
           "fond": [
             168,
             34,
@@ -411,7 +411,7 @@
             34,
             36
           ],
-          "nom": "HÔTEL COFFRET",
+          "nom": "HÔTEL BANKO",
           "fond": [
             168,
             34,
@@ -432,7 +432,7 @@
             60,
             70
           ],
-          "nom": "La Tivolette",
+          "nom": "Tivoli",
           "lettres": [
             246,
             234,
@@ -448,7 +448,7 @@
             30,
             34
           ],
-          "nom": "HÔTEL ÉMINENCE",
+          "nom": "HÔTEL EXCELSIOR",
           "lettres": [
             214,
             172,
@@ -464,7 +464,7 @@
             20,
             22
           ],
-          "nom": "LA CASE NOIRE",
+          "nom": "LE DAMIER DE L'OPÉRA",
           "fond": [
             240,
             238,
@@ -485,7 +485,7 @@
             120,
             40
           ],
-          "nom": "Le Familier",
+          "nom": "The Family",
           "lettres": [
             250,
             244,
@@ -507,7 +507,19 @@
             36,
             42
           ],
-          "ens": "monoprune",
+          "nom": "MONOPO'",
+          "fond": [
+            238,
+            236,
+            230
+          ],
+          "lettres": [
+            212,
+            34,
+            40
+          ],
+          "graisse": 0.22,
+          "ecart": 0.2,
           "rang0": 1
         },
         "marmite": {
@@ -518,7 +530,7 @@
             40,
             30
           ],
-          "nom": "Marmite Piquante",
+          "nom": "Malatang Chenpanpan",
           "lettres": [
             255,
             220,
@@ -535,7 +547,7 @@
             70,
             120
           ],
-          "nom": "La Krépaille",
+          "nom": "Krêp",
           "fond": [
             238,
             236,
@@ -556,7 +568,7 @@
             110,
             54
           ],
-          "nom": "Mon Maraîchin",
+          "nom": "Ton-marché.fr",
           "lettres": [
             250,
             240,
@@ -578,7 +590,7 @@
             232,
             228
           ],
-          "nom": "RAPPEL MÉDIC",
+          "nom": "RAPPEL MÉDICAL",
           "fond": [
             240,
             240,
@@ -604,7 +616,7 @@
             60,
             130
           ],
-          "nom": "rondeval",
+          "nom": "randstade",
           "fond": [
             26,
             70,
@@ -626,7 +638,7 @@
             36,
             30
           ],
-          "nom": "Il Palafitto",
+          "nom": "Il Palazzo",
           "fond": [
             236,
             228,

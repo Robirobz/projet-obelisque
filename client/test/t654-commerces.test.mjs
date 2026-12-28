@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { charger } from './lieu/index.mjs';
+import { fauteLigne, MARQUE } from './lieu/marques.mjs';
 
 const lire = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
 const style = JSON.parse(lire('../../tools/lieux/maubeuge2/fiche.json')).paquet.style, B = style.boutiques ?? {}, AXE = style.profil.axe;
@@ -36,18 +37,17 @@ const POSES = (style.commerces ?? []).map(([[x, y], l, cle]) => {
   return f ? { cle, nom: nomDe(cle), m: f.m, u0: f.u - l / 2, u1: f.u + l / 2, milieu: [x, y] } : { cle, nom: nomDe(cle) };
 });
 const SECTION = (() => { const md = lire('../../docs/lieux/commerces.md'), t = md.slice(md.indexOf('## Maubeuge sud')); return t.slice(0, t.indexOf('\n## ', 4) < 0 ? undefined : t.indexOf('\n## ', 4)); })();
-const propre = t => t.replace(/ (✓|\(métier\)|\(repris\))$/, '').trim();
+const propre = t => t.replace(MARQUE, '').trim();
 /** Les lignes du relevé le long de ce lieu : { p (repère du lieu), reel, jeu }. */
 function tableau() {
   return SECTION.split('\n').map(l => l.match(/^\| \S+ \((\d+),\s*(\d+)\)[^|]*\|[^|]*\|([^|]*)\|([^|]*)\|/)).filter(Boolean)
-    .map(m => ({ p: lieu(+m[1], +m[2]), reel: m[3].trim(), jeu: propre(m[4].trim()) })).filter(l => l.p[1] >= 0 && l.p[1] <= Y_FIN && Math.abs(l.p[0] - axe(l.p[1])) < 16);
+    .map(m => ({ p: lieu(+m[1], +m[2]), reel: m[3].trim(), jeu: propre(m[4].trim()), brut: m[4].trim() })).filter(l => l.p[1] >= 0 && l.p[1] <= Y_FIN && Math.abs(l.p[0] - axe(l.p[1])) < 16);
 }
 /** Les commerces vus sur photo, placés par leur s : { y, pair, noms }. */
 function vus() {
   return SECTION.split('\n').map(l => l.match(/^\| (-?\d+), (pair|impair|rue[^|]*?)\s*\|[^|]*\|[^|]*\|([^|]*)\|/)).filter(Boolean)
     .map(m => ({ y: +m[1] - S_PORTE, pair: m[2].trim() !== 'impair', noms: propre(m[3].trim()).split(', ').map(t => t.trim()) })).filter(l => l.y >= 0 && l.y <= Y_FIN);
 }
-const ecart = (a, b) => { let L = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const M = [i]; for (let j = 1; j <= b.length; j++) M[j] = Math.min(L[j] + 1, M[j - 1] + 1, L[j - 1] + (a[i - 1] !== b[j - 1])); L = M; } return L[b.length]; };
 
 describe('T654 : commerces de la rue de Maubeuge dans `maubeuge2`', () => {
   it('chaque commerce de la fiche tient sur un mur du lieu', () => {
@@ -77,12 +77,13 @@ describe('T654 : commerces de la rue de Maubeuge dans `maubeuge2`', () => {
     expect((style.recents ?? []).some(([, y]) => Math.abs(y - (395 - S_PORTE)) < 15), 'immeuble récent vers s 395').toBe(true);
   });
 
-  it('aucun vrai nom dans la fiche, et chaque nom du jeu en diffère de deux lettres au moins', () => {
+  it('aucune marque sous son vrai nom dans la fiche, et chaque nom du jeu suit la règle de T722', () => {
     const texte = bas(JSON.stringify(style)), T = tableau().filter(l => !/^[(—]/.test(l.reel)); expect(T.length).toBeGreaterThan(25);
     for (const l of T) {
+      expect(fauteLigne(l.reel, l.brut), `${l.reel} / ${l.brut}`).toBeNull();
+      if (/ \(réel\)$/.test(l.brut)) continue;
       expect(texte.includes(`"${bas(l.reel)}"`), l.reel).toBe(false);
       expect(POSES.some(p => bas(p.nom ?? '') === bas(l.reel)), l.reel).toBe(false);
-      if (!/^\(/.test(l.jeu)) expect(ecart(bas(l.reel), bas(l.jeu)), `${l.reel} / ${l.jeu}`).toBeGreaterThanOrEqual(2);
     }
   });
 

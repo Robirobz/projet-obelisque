@@ -274,8 +274,8 @@ Relevé T552, 26 décembre 2026 ; règle : `lieux/enseignes.md` ; noms, tri, bud
 | (x, y) | m | Métier | Réel | Jeu | Devanture, store, enseigne | Vitrine | Rang | Source |
 |---|---|---|---|---|---|---|---|---|
 | **Vus de la place** | | | | | | | | |
-| (44, 172) | 8 | café | Café Lapérouse | Café des Amiraux | sous l'arcade de l'hôtel de l'est : lettres dorées, lauriers en bac, parasols | tables | E | OSM 04/26, façade non vue |
-| (224, 186) | 12 | librairie | Smith&Son | Smythe & Daughter | sous les arcades de la rue de Rivoli, bois vert sombre | livres | T | OSM 09/26, façade non vue |
+| (44, 172) | 8 | café | Café Lapérouse | Café Lapérousse | sous l'arcade de l'hôtel de l'est : lettres dorées, lauriers en bac, parasols | tables | E | OSM 04/26, façade non vue |
+| (224, 186) | 12 | librairie | Smith&Son | Smith&Sun | sous les arcades de la rue de Rivoli, bois vert sombre | livres | T | OSM 09/26, façade non vue |
 | (173 à 258, 186) | 85 | cafés, mode | Le Marly, Hilditch and Key et d'autres | (sans nom) | mêmes arcades, stores et fonds teintés | ordinaire | T | OSM 2023 à 2026 |
 
 ## Rive gauche et angle nord-ouest : ce que le jeu retient (T558, 26 déc.)

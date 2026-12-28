@@ -2,7 +2,7 @@
 (0 à 24 m) : seuls les bouts de façade isolés la lisent ici, `tasser` réduit leur dessin de moitié dans un coin et `Ordonnance.tasser` fait
 suivre leurs coordonnées. Donc aucune texture ni aucun appel de plus :
 six fonds d'arcade (menuiserie vernie sombre, baie fermée de six façons depuis T690, châssis de l'entresol à petits bois dans le cintre),
-refends fins, enseignes, chapiteau corinthien, agrafe, garde-corps de fer, œil-de-bœuf, tympan sculpté, plaque. Les noms sont inventés
+refends fins, enseignes, chapiteau corinthien, agrafe, garde-corps de fer, œil-de-bœuf, tympan sculpté, plaque. Les noms des marques sont déformés
 (docs/details-vendome-commerces.md ; les vrais noms ne sont écrits que là) ; les lettres sont dessinées ici, sans logo ni motif."""
 import math
 import unicodedata
@@ -29,25 +29,25 @@ STORE_BLANC, STORE_ROUGE = (244, 234, 212), (124, 22, 30)                       
 # (x, y du jeu, nom du jeu, métier, rang, fond de l'enseigne, lettres, genre de lettres, store) ; rang P : deux arcades, store, enseigne sur chacune
 B = lambda x, y, nom, metier, rang, fond, lettres, genre='fines', store=None: dict(x=x, y=y, nom=nom, metier=metier, rang=rang, fond=fond, lettres=lettres, genre=genre, store=store)
 BOUTIQUES = [
-    B(375, 414, 'Courlis', 'joaillerie claire', 'M', CREME, (150, 118, 60)), B(379, 423, 'Rolvix', 'montres', 'P', (22, 52, 40), OR, 'grasses', STORE_BLANC),
-    B(384, 413, 'Jasmin-Lacourt', 'montres', 'M', NOIR, ARGENT, 'espacees'), B(391, 404, 'Séquoia & Cie', 'montres', 'M', (22, 30, 56), ARGENT),
-    B(393, 525, 'Gravelin', 'joaillerie', 'M', NOIR, BLANC), B(401, 535, 'Atelier Lorient', 'joaillerie claire', 'M', (230, 222, 204), (120, 90, 54)),
-    B(409, 540, 'Dalmiane', 'joaillerie', 'M', (20, 34, 70), OR), B(423, 542, 'Duquai', 'joaillerie', 'M', NOIR, OR),
-    B(437, 540, 'Quartelier', 'joaillerie', 'P', (110, 16, 26), OR, 'penchees', STORE_ROUGE), B(450, 553, 'Balgarelli', 'joaillerie claire', 'P', (226, 220, 208), (140, 104, 52), 'espacees', STORE_BLANC),
-    B(481, 565, 'Charmoy', 'chemises', 'M', (236, 234, 228), NOIR), B(482, 535, 'Bouclerin', 'joaillerie', 'P', NOIR, (220, 200, 150), 'espacees', STORE_BLANC),
-    B(502, 532, 'Valclair & Alpin', 'joaillerie claire', 'P', (196, 212, 190), (140, 110, 54), 'fines', STORE_BLANC), B(519, 519, 'blanchebrise', 'montres', 'M', BLANC, (110, 114, 122), 'minuscules'),
-    B(523, 489, 'Chanterel', 'joaillerie', 'P', BLANC, NOIR, 'grasses', STORE_BLANC), B(520, 478, 'Pinson', 'joaillerie', 'M', (24, 50, 130), OR),
-    B(515, 432, 'Chaumerie', 'joaillerie', 'P', (22, 30, 56), OR, 'espacees', STORE_BLANC), B(515, 411, 'Gemmes du Dix', 'joaillerie', 'M', NOIR, ARGENT),
-    B(513, 416, 'Patrice & Philémon', 'montres', 'P', (232, 222, 200), (84, 54, 34), 'grasses', STORE_BLANC), B(511, 406, 'Lucarne', 'montres', 'M', (34, 34, 36), BLANC, 'grasses'),
-    B(506, 395, 'Mikadori', 'joaillerie claire', 'M', (196, 196, 194), (70, 70, 74)), B(497, 389, 'Diaurel', 'mode', 'P', (150, 150, 152), BLANC, 'grasses', STORE_BLANC),
-    B(477, 388, 'Brelouet', 'montres', 'M', (92, 40, 28), OR, 'penchees'), B(455, 376, 'Maison Voiturin', 'maroquinerie', 'P', (58, 38, 26), OR, 'espacees', STORE_BLANC),
-    B(467, 358, 'Guirlande', 'parfums', 'P', NOIR, BLANC, 'espacees', STORE_BLANC), B(481, 354, 'Atelier Serrano', 'mode', 'M', CREME, (60, 52, 46)),
-    B(489, 352, 'Goyave & Fils', 'maroquinerie', 'M', (26, 56, 40), (222, 190, 80), 'grasses'), B(497, 350, 'Parfums Primerose', 'parfums', 'M', BLANC, NOIR),
-    B(505, 349, 'pomarine', 'joaillerie', 'M', (92, 40, 76), BLANC, 'minuscules'), B(424, 364, 'Chopinet', 'joaillerie claire', 'P', BLANC, (150, 118, 60), 'espacees', STORE_BLANC),
-    B(412, 344, 'Gravelin', 'joaillerie', 'M', NOIR, BLANC), B(448, 329, 'Gucielli', 'mode', 'P', (214, 204, 184), (120, 92, 56), 'espacees', STORE_BLANC),
-    B(410, 276, 'Lunetier Brumaire', 'opticien', 'M', (92, 40, 28), OR), B(473, 334, 'Goyave & Fils', 'maroquinerie', 'M', (26, 56, 40), (222, 190, 80), 'grasses'),
-    B(484, 332, 'Zibeline', 'chaussures', 'M', NOIR, OR), B(492, 311, 'Chocolaterie Aubanel', 'chocolat', 'M', (74, 48, 32), CREME, 'penchees'),
-    B(492, 330, 'Maison Alisier', 'joaillerie', 'M', (56, 30, 70), (220, 210, 226)),
+    B(375, 414, 'Courbette', 'joaillerie claire', 'M', CREME, (150, 118, 60)), B(379, 423, 'Relax', 'montres', 'P', (22, 52, 40), OR, 'grasses', STORE_BLANC),
+    B(384, 413, 'Jaeger-LeCoudre', 'montres', 'M', NOIR, ARGENT, 'espacees'), B(391, 404, 'Grand Seika', 'montres', 'M', (22, 30, 56), ARGENT),
+    B(393, 525, 'Agraffe', 'joaillerie', 'M', NOIR, BLANC), B(401, 535, 'Lorenz Baume', 'joaillerie claire', 'M', (230, 222, 204), (120, 90, 54)),
+    B(409, 540, 'Damiano', 'joaillerie', 'M', (20, 34, 70), OR), B(423, 542, 'Dubaï', 'joaillerie', 'M', NOIR, OR),
+    B(437, 540, 'Quartier', 'joaillerie', 'P', (110, 16, 26), OR, 'penchees', STORE_ROUGE), B(450, 553, 'Bulgarie', 'joaillerie claire', 'P', (226, 220, 208), (140, 104, 52), 'espacees', STORE_BLANC),
+    B(481, 565, 'Charret', 'chemises', 'M', (236, 234, 228), NOIR), B(482, 535, 'Bûcheron', 'joaillerie', 'P', NOIR, (220, 200, 150), 'espacees', STORE_BLANC),
+    B(502, 532, 'Van Clef & Arpels', 'joaillerie claire', 'P', (196, 212, 190), (140, 110, 54), 'fines', STORE_BLANC), B(519, 519, 'Blancbain', 'montres', 'M', BLANC, (110, 114, 122), 'minuscules'),
+    B(523, 489, 'Chenal', 'joaillerie', 'P', BLANC, NOIR, 'grasses', STORE_BLANC), B(520, 478, 'Piageot', 'joaillerie', 'M', (24, 50, 130), OR),
+    B(515, 432, 'Calumet', 'joaillerie', 'P', (22, 30, 56), OR, 'espacees', STORE_BLANC), B(515, 411, 'KARAT Diamant Gemme', 'joaillerie', 'M', NOIR, ARGENT),
+    B(513, 416, 'Patak Philippe', 'montres', 'P', (232, 222, 200), (84, 54, 34), 'grasses', STORE_BLANC), B(511, 406, 'Hulot', 'montres', 'M', (34, 34, 36), BLANC, 'grasses'),
+    B(506, 395, 'Mikimoko', 'joaillerie claire', 'M', (196, 196, 194), (70, 70, 74)), B(497, 389, "D'or", 'mode', 'P', (150, 150, 152), BLANC, 'grasses', STORE_BLANC),
+    B(477, 388, 'Briquet', 'montres', 'M', (92, 40, 28), OR, 'penchees'), B(455, 376, 'Louis Huitton', 'maroquinerie', 'P', (58, 38, 26), OR, 'espacees', STORE_BLANC),
+    B(467, 358, 'Guerlaine', 'parfums', 'P', NOIR, BLANC, 'espacees', STORE_BLANC), B(481, 354, 'Avidis', 'mode', 'M', CREME, (60, 52, 46)),
+    B(489, 352, 'Goyave', 'maroquinerie', 'M', (26, 56, 40), (222, 190, 80), 'grasses'), B(497, 350, 'Ex Nihilou', 'parfums', 'M', BLANC, NOIR),
+    B(505, 349, 'Pommelato', 'joaillerie', 'M', (92, 40, 76), BLANC, 'minuscules'), B(424, 364, 'Léopard', 'joaillerie claire', 'P', BLANC, (150, 118, 60), 'espacees', STORE_BLANC),
+    B(412, 344, 'Agraffe', 'joaillerie', 'M', NOIR, BLANC), B(448, 329, 'Glucci', 'mode', 'P', (214, 204, 184), (120, 92, 56), 'espacees', STORE_BLANC),
+    B(410, 276, 'E B Meyerowitz', 'opticien', 'M', (92, 40, 28), OR), B(473, 334, 'Goyave', 'maroquinerie', 'M', (26, 56, 40), (222, 190, 80), 'grasses'),
+    B(484, 332, 'Giuseppe Zenotti', 'chaussures', 'M', NOIR, OR), B(492, 311, 'Jean-Paul Levain', 'chocolat', 'M', (74, 48, 32), CREME, 'penchees'),
+    B(492, 330, 'Lydia Corneille', 'joaillerie', 'M', (56, 30, 70), (220, 210, 226)),
 ]
 HOTEL = dict(nom='Grand Hôtel Vauclerc', fond=(40, 38, 40), lettres=OR, genre='espacees')
 CHANCELLERIE = dict(nom='Chancellerie', fond=(28, 30, 36), lettres=OR, genre='espacees')    # plaque publique : le nom du métier, sans rien d'autre

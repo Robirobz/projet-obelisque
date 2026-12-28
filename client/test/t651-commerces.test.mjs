@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { charger } from './lieu/index.mjs';
+import { cite, fauteLigne, MARQUE } from './lieu/marques.mjs';
 
 const lire = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
 const style = JSON.parse(lire('../../tools/lieux/fayette/fiche.json')).paquet.style, B = style.boutiques ?? {}, FIN = 311;
@@ -12,7 +13,7 @@ const lieu = (x, y) => [(x - OX) * c + (y - OY) * s, (y - OY) * c - (x - OX) * s
 const bas = t => t.toLocaleLowerCase('fr');
 // les clefs communes n'ont pas leur texte dans la fiche
 const COMMUNES = { pharmacie: 'Pharmacie', ferme2: 'rideau baissé' };
-const POSES = (style.commerces ?? []).filter(q => q.length === 4).map(([g, a, b, cle]) => ({ g, a, b, cle, nom: B[cle]?.nom ?? (B[cle]?.ens === 'monoprune' ? 'Monoprune' : COMMUNES[cle]) })).sort((p, q) => p.g - q.g || p.a - q.a);
+const POSES = (style.commerces ?? []).filter(q => q.length === 4).map(([g, a, b, cle]) => ({ g, a, b, cle, nom: B[cle]?.nom ?? COMMUNES[cle] })).sort((p, q) => p.g - q.g || p.a - q.a);
 
 // T651, étape 5 : les fronts du carrefour restent à `opera` (docs/lieux/fayette.md) ; ses commerces de l'est (`commerces_est`, au repère du boulevard, celui
 // de `haussmann`) sont ramenés ici au repère de la rue. Leurs noms sont ceux de `boutiques_est.py` ; son local à louer est le « rideau baissé » du relevé.
@@ -30,10 +31,9 @@ function tableau() {
   const md = lire('../../docs/lieux/commerces.md'), sec = md.slice(md.indexOf('## La Fayette et Le Peletier')).split('\n## ')[0];
   return sec.split('\n').filter(l => /^\| \d/.test(l)).map(l => l.split('|').slice(1, -1).map(t => t.trim())).map(([pos, , , reel, jeu]) => {
     const m = pos.match(/^(\d+)(?:\s*([-,])\s*(\d+))?\s*([GD])?/), s0 = +m[1], s1 = m[3] ? +m[3] : s0;
-    return { s0, s1, liste: m[2] === ',', cote: m[4] ? (m[4] === 'D' ? 1 : -1) : 0, reels: reel.split(' ; ').map(t => t.replace(/[()]/g, '').replace(/^ex /, '')), jeux: jeu.split(' ; ').map(t => t.replace(/ (✓|\(métier\)|\(repris\))$/, '')) };
+    return { s0, s1, liste: m[2] === ',', cote: m[4] ? (m[4] === 'D' ? 1 : -1) : 0, reels: reel.split(' ; ').map(t => t.replace(/[()]/g, '').replace(/^ex /, '')), jeux: jeu.split(' ; ').map(t => t.replace(MARQUE, '')), bruts: jeu.split(' ; ') };
   }).filter(l => l.s0 > 0 && l.s0 < FIN);
 }
-const ecart = (a, b) => { let L = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const M = [i]; for (let j = 1; j <= b.length; j++) M[j] = Math.min(L[j] + 1, M[j - 1] + 1, L[j - 1] + (a[i - 1] !== b[j - 1])); L = M; } return L[b.length]; };
 
 describe('T651 : commerces de la rue La Fayette', () => {
   it('chaque commerce du relevé est posé dans un seul lieu, `fayette` ou `opera` (qui garde les fronts du carrefour), de son côté, à moins de 6 m de sa place, sous son nom du jeu', () => {
@@ -43,14 +43,15 @@ describe('T651 : commerces de la rue La Fayette', () => {
       expect(f > 0 && o > 0, `${n}, s ${u} : posé dans les deux lieux`).toBe(false);
       if (f + o === 0) manquent.push(n); else chez[f ? 'fayette' : 'opera'].push(n);
     }
-    expect(manquent).toEqual(NON_POSES); expect(chez.opera).toEqual(['Henri & Mila', 'rideau baissé']); expect(chez.fayette.length).toBeGreaterThan(20);
+    expect(manquent).toEqual(NON_POSES); expect(chez.opera).toEqual(['H&N', 'rideau baissé']); expect(chez.fayette.length).toBeGreaterThan(20);
   });
 
-  it('aucun vrai nom dans la fiche ni dans l’outil, et chaque nom du jeu en diffère de deux lettres au moins', () => {
-    const textes = [bas(JSON.stringify(style)), bas(lire('../../tools/lieux/commun/commerces_fiche.py'))];
+  it('aucune marque sous son vrai nom dans la fiche ni dans l’outil, et chaque nom du jeu suit la règle de T722', () => {
+    const textes = [JSON.stringify(style), lire('../../tools/lieux/commun/commerces_fiche.py')];
     for (const l of tableau()) {
-      for (const r of l.reels) for (const t of textes) expect(t.includes(bas(r)), r).toBe(false);
-      if (l.reels.length === l.jeux.length) l.reels.forEach((r, i) => expect(ecart(bas(r), bas(l.jeux[i])), `${r} / ${l.jeux[i]}`).toBeGreaterThanOrEqual(2));
+      // un commerce sans nom propre (« Pharmacie ») : son vrai nom, souvent un mot courant, n'est cherché que comme enseigne entière
+      l.reels.forEach((r, i) => { const b = l.bruts[i] ?? ''; if (!/ \(réel\)$/.test(b)) for (const t of textes) expect(/ \(métier\)$/.test(b) ? t.includes(`"${r}"`) : cite(t, r), r).toBe(false); });
+      if (l.reels.length === l.jeux.length) l.reels.forEach((r, i) => expect(fauteLigne(r, l.bruts[i]), `${r} / ${l.bruts[i]}`).toBeNull());
     }
   });
 
