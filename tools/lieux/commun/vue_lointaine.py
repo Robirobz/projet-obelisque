@@ -9,6 +9,7 @@ import numpy as np
 from PIL import Image
 
 import voisin as V
+from jardin import ARC_M
 from zones_tuileries_feuil import BANDES
 from zones_outils import VERS_SOLEIL, Maille, trancher
 
@@ -30,10 +31,20 @@ def _point(P, mat, rgb):
     b = a[:h * 16, :l * 16].reshape(h, 16, l, 16, 3); e = np.abs(b.mean((1, 3)) - rgb).sum(-1) + 2 * b.std((1, 3)).sum(-1); i, j = np.unravel_index(e.argmin(), e.shape); return ((j + 0.5) / l * (l * 16 / a.shape[1]), (i + 0.5) / h * (h * 16 / a.shape[0]))
 
 
+def _ombres(P, mat, en, A, idx):
+    """Des faces à l'ombre portée (`mat`, « -ombre », gain sous 1) versées dans le matériau au dos du soleil `en` (gain 3,2) : le point qui leur garde leur clarté. Sur leur propre
+    image elles sortaient blanches (B1056 : le tour des arches vers le quai)."""
+    D = {m['nom']: m for m in P.doc['mats']}; a = np.asarray(Image.open(io.BytesIO(P.octets(next(t for t in P.doc['tex'] if t['nom'] == D[mat]['tex']['map'])))).convert('RGB'), float); u = A['uv'][idx].mean(1) % 1
+    return _point(P, en, _srgb(_lin(a[(u[:, 1] * a.shape[0]).astype(int), (u[:, 0] * a.shape[1]).astype(int)].mean(0)) * D[mat]['coul'] / D[en]['coul']))
+
+
+def _lin(c): c = np.asarray(c, float) / 255; return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+def _srgb(v): return 255 * np.where(v <= 0.0031308, v * 12.92, 1.055 * np.maximum(v, 0) ** (1 / 2.4) - 0.055)
+
+
 def _teintes(P, mat, rgb):
     """Les deux points de `rgb` : à l'ombre et au soleil. Un matériau de façades au dos du soleil porte un gain (`coul`, 3,2) : une face au soleil sur la même feuille sortait blanche (B1052)."""
-    c = np.array(rgb) / 255; g = np.array(next(m for m in P.doc['mats'] if m['nom'] == mat).get('coul') or (1, 1, 1)); v = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4) / g
-    return _point(P, mat, rgb), _point(P, mat, 255 * np.where(v <= 0.0031308, v * 12.92, 1.055 * v ** (1 / 2.4) - 0.055))
+    return _point(P, mat, rgb), _point(P, mat, _srgb(_lin(rgb) / (next(m for m in P.doc['mats'] if m['nom'] == mat).get('coul') or (1, 1, 1))))
 
 
 def au_soleil(N):
@@ -79,8 +90,13 @@ def poser(mailles, textures, mats, nom, pre, poses, k=4, murs=(), sans=(), zone=
         V.joindre(lots.setdefault(mat, [Maille(q.attrs), ordre])[0], q)
     for m, A, idx in L:
         teinte = uni.get(m['mat']) if isinstance(uni, dict) else uni if m['mat'] in ('vcFlat', 'vcFlatP') else None
+        if teinte and np.ndim(teinte) == 2 and 'color' in A: c = A['color'][:, :3]; fonce = c.max(1) < 0.2
+        else: fonce = None
+        if en and en.endswith('-dos') and m['mat'].endswith('-ombre'): A = {**A, 'uv': np.full_like(A['uv'], 0) + np.array(_ombres(P, m['mat'], en, A, idx), 'f4')}
         if teinte: n = len(A['position']); A, m = {'position': A['position'], 'normal': A['normal'] if 'normal' in A else np.tile(np.array([[0, 1, 0]], 'f4'), (n, 1)), 'uv': np.full((n, 2), teinte[0] if np.ndim(teinte) == 2 else teinte, 'f4'), 'aFen': np.zeros((n, 4), 'f4')}, {**m, 'mat': en}
         if teinte and np.ndim(teinte) == 2: A['uv'][au_soleil(A['normal'])] = teinte[1]
+        # la fonte et le bronze (lampadaires) ne prennent pas la teinte de la pierre
+        if fonce is not None and fonce.any(): d = _teintes(P, en, _srgb(c[fonce].mean(0))); A['uv'][fonce] = d[0]; A['uv'][fonce & au_soleil(A['normal'])] = d[1]
         g = idx if m['nom'] in entiers else idx[v[o:o + len(idx)] >= 1]; o += len(idx); total += len(g)
         if en and m['mat'].endswith('-ombre') and not en.endswith(('-dos', '-ombre')): A = {**A, 'normal': np.tile(np.array([[-VERS_SOLEIL[0], 0, VERS_SOLEIL[1]]], 'f4'), (len(A['position']), 1))}     # à l'ombre dans un matériau au soleil : dos au soleil
         if len(g): verser('vcFlat' if m['mat'] == 'vcFlatP' else en if en and m['mat'] not in a_part and ici.get(m['mat'], {}).get('tex') == ici[en]['tex'] else m['mat'], A, g, m['ordre'])
@@ -124,15 +140,24 @@ def foire(m):
     return m
 
 
+def _arceaux(A, h):
+    """B1054 : les arceaux des pelouses ont leur matière dans le jardin (B909, `z-fer`) ; vus d'ici ils reprennent la bande `arceaux` des feuillages, sans appel de plus.
+    `jardin.Arceaux.pan` : quatre sommets par face, l'endroit puis l'envers, d'un ton plus sombre."""
+    y0, l, tour = FE_BANDES['arceaux']; uv = A['uv'].astype(float); envers = np.arange(len(uv)) // 4 % 2
+    return {**A, 'uv': np.stack([uv[:, 0] * ARC_M / tour, (y0 + 1.5 + uv[:, 1] * (l - 3)) / h], 1), 'color': np.outer(1 - 0.2 * envers, [1.1, 1.15, 1.0])}
+
+
 def jardin(poses, bandes, haut, m):
     """Les bosquets taillés du jardin vus du Carrousel : leurs triangles mêmes, posés sur l'atlas d'ici (`bandes`, `haut` : ses rangs et sa hauteur ; mêmes images que là-bas) ;
     murets et mobilier versés dans `m`. Rend la maille des feuillages."""
-    P = V.Paquet('tuileries'); L, T = [], []
-    for n in ('tuileries-feuillage', 'tuileries-feuillage-est', 'tuileries-pierre', 'tuileries-pierre-est', 'tuileries-mobilier-est'):
-        A, idx = P.maille(n); p = A['position'].astype(float); idx = idx.reshape(-1, 3); L.append((n, A, idx)); T.append(np.stack([p[:, 0], -p[:, 2], p[:, 1]], 1)[idx])
-    v = vus(np.concatenate(T), poses); o = 0; G = None; H0 = next(t['h'] for t in P.doc['tex'] if t['nom'] == 'atlas')
+    P = V.Paquet('tuileries'); L, T = [], []; h_atlas = next(t['h'] for t in P.doc['tex'] if t['nom'] == 'atlas')
+    for n in ('tuileries-feuillage', 'tuileries-feuillage-est', 'tuileries-pierre', 'tuileries-pierre-est', 'tuileries-mobilier-est', 'tuileries-arceaux'):
+        A, idx = P.maille(n)
+        if n == 'tuileries-arceaux': A = _arceaux(A, h_atlas)
+        p = A['position'].astype(float); idx = idx.reshape(-1, 3); L.append((n, A, idx)); T.append(np.stack([p[:, 0], -p[:, 2], p[:, 1]], 1)[idx])
+    v = vus(np.concatenate(T), poses); o = 0; G = None; H0 = h_atlas
     for n, A, idx in L:
-        g = idx[v[o:o + len(idx)] >= 1]; o += len(idx); feuille = 'feuillage' in n
+        g = idx[v[o:o + len(idx)] >= 1]; o += len(idx); feuille = 'color' in A and 'uv' in A
         if feuille:
             y = A['uv'][g].mean(1)[:, 1] * H0; ici = np.zeros(len(g), int) - 1; noms = list(FE_BANDES)
             for k, b in enumerate(noms): ici[(y >= FE_BANDES[b][0]) & (y < FE_BANDES[b][0] + FE_BANDES[b][1])] = k

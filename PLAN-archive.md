@@ -12,7 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
-- 28 Dec: second batch of T580 and T710 follow-ups: `carrousel` v5, `carree` v5, `tuileries` v22, `louvre` v8 (B883, B909, B1052), trees near the camera whole or gone (B1051), Maubeuge furniture, racks and far view (B1047, B1049, B1050). To review. Not run: rendering tests (`ab` on the Carrousel trees: owner said not needed), iPhone.
+- 28 Dec: second batch of T580 and T710 follow-ups: `carrousel` v5, `carree` v5, `tuileries` v22, `louvre` v8 (B883, B909, B1052), trees near the camera whole or gone (B1051), Maubeuge furniture, racks and far view (B1047, B1049, B1050). PR #317, reviewed: no blocking or medium finding, B1065 left. Not run: rendering tests (`ab` on the Carrousel trees: owner said not needed), iPhone.
 - 28 Dec: T710 and T580 follow-ups (PR #314): rue de Maubeuge « suites », barriers (B882, B883), railings (B886, B1039), tree before the camera (B874), basin rims (B930). Rivoli `ab` under 5 %. T710 reviewed: no blocker, B1047, B1049, B1050 left; Louvre reviewed: no blocker, B1051, B1052 left; `carrousel` v5 in the batch above. Not run: other rendering tests, iPhone.
 - 28 Dec: T728, the database structure changes only with the owner's approval (PR #312): tables alone in `server/schema.ts`, guard `garde-base.mjs` in CI, CODEOWNERS; the two boxes of "main protection" ticked by the owner and read back through GitHub's API (H9). Not seen yet: a contributor's PR actually held; no fresh-eyes review.
 - 28 Dec: T727, at most 100 leaderboard writes per address (IPv6 /64) per 24 h, no global cap; traces of times off the board erased, duplicates still refused by SHA-256; table upgraded by itself. Tried on a local Postgres 16, not on Neon; not run: whole vitest, `multi`, rendering tests
@@ -1613,3 +1613,10 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 ## Backlog fermé le 28 déc. (T731)
 
 - B1033 : reflet ouest de la gare, 14 m hors du flanc vers la rue de Rome. Invisible : derrière la façade qui ferme la rue, là où personne ne marche (`docs/lieux/havre.md`, T731).
+| B1051 | T580: on foot, young tree crown half open while he stands still (`ouvre.ts`) | done | | Now whole or gone (two thresholds, timed fade), trunk with it. Left: the shadow stays. iPhone not seen; `ab`: owner says no need |
+| B1052 | T580: closed `galerie` seen from the Louvre: white blocks | done | | `louvre` v8, not rebuilt; older than PR #314. Left: plain road up close, slow network only (`louvre.md`) |
+| B909 | (T593) `carrousel` v5, `tuileries` v22: garden hoops blended, no longer dashes. East gate: no jump where it opens, not rebuilt. Frame time not measured | done | | T580 |
+| B883 | `carree` v5 à relire : vue lointaine recoupée dans `louvre` v7 (dallage, pyramide, arbres, arcade) ; fermée ou ouverte, l'arche est la même (`louvre.md`, `PROGRESS.md`). Grilles sans tirets. `quai` à relire aussi (`quai-loin`). Limites : nuit, iPhone non vus | done | | T580 |
+| B1047 | `maubeuge4` far view: fronts cut at the party wall, swapped at 47 m or more, bound back to 35 (`maubeuge.md`) | done |
+| B1049 | Posts keep off future rack spots: `maubeuge4` has 8 racks, 3 bikes; racks in `t710-suites` | done |
+| B1050 | Maubeuge furniture back (1 light, 5 lamps, 9 bins); 10 bollards, 4 cars rightly out | done |
