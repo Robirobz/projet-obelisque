@@ -51,6 +51,8 @@ export interface ZoneCat {
   fermeture: 'lisses' | 'grille' | 'barriere'; porte: number;
   /** À pied seulement (T192) : l'aire n'existe pas pour les voitures, arrêtées au bord de la place. */
   pietons?: boolean;
+  /** La porte donne sur le côté d'une rue (`garnier`) : une voiture lancée qui passe devant ne charge pas le lieu (zones/cycle.ts), qui prendrait la place du suivant. */
+  aCote?: boolean;
   /** `ZONES_PROTO` au moins qu'un serveur en ligne doit annoncer pour que cette zone ouvre. */
   proto: number;
   /** Point de la porte et direction de sortie. */

@@ -56,10 +56,10 @@ const BOULEVARD = [287.4, 1095.1], SEUIL = [300, 1048.8], TOUR = [[314.8, 987.3]
 const boulevard = async () => { const s = makeWalker(240, 1083, 0); viserZones(rang('opera'), -1); await rester(s, 4); viserZones(-1, -1); expect(vues(), 'le boulevard ouvert autour du joueur').toContain('opera'); await aller(s, chemin([s.x, s.y], BOULEVARD), 12); return s; };
 
 describe('T625 : le tour de l\'Opéra relié au boulevard', () => {
-  it('le catalogue ouvre `garnier` derrière `opera`, à pied, et chaque paquet nomme les vues de l\'autre', () => {
-    expect(G, 'garnier dans le jeu').toBeTruthy(); expect(G.parent).toBe('opera'); expect(G.pietons).toBe(true);
-    // le niveau d'un lieu est le sien (9, celui de son ouverture), jamais au-dessus de celui du serveur, qui monte à chaque lieu suivant
-    expect(G.proto).toBe(9); expect(G.proto).toBeLessThanOrEqual(ZONES_PROTO);
+  it('le catalogue ouvre `garnier` derrière `opera`, à pied et en voiture, et chaque paquet nomme les vues de l\'autre', () => {
+    expect(G, 'garnier dans le jeu').toBeTruthy(); expect(G.parent).toBe('opera'); expect(G.pietons).toBeUndefined();
+    // le niveau d'un lieu est le sien (15, celui de son ouverture aux voitures), jamais au-dessus de celui du serveur, qui monte à chaque lieu suivant
+    expect(G.proto).toBe(15); expect(G.proto).toBeLessThanOrEqual(ZONES_PROTO);
     const loin = PO.mailles.map(m => m.nom).filter(n => n.startsWith('loin-garnier-')), repli = PG.mailles.map(m => m.nom).filter(n => n.startsWith('repli-'));
     expect(loin.length).toBeGreaterThan(3); expect(repli.length).toBeGreaterThan(3);
     // l'arrière du palais reste entier sous son nom dans `opera` (`limite.entiers`) : le tour, qui a le sien, le cache en entier

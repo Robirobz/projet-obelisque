@@ -8480,3 +8480,9 @@ Secondes par lieu (4 constructions à la fois, 4 cœurs, une seule mesure) :
 - Vu (Chrome logiciel, 667 × 375, `?zones=1`, sonde hors dépôt) : carte, carte de confirmation, arrivée aux deux portes avec ENTRER, départ depuis une voiture, Étoile, cour du Louvre depuis une autre zone, paquet d'Amsterdam refusé (on reste à l'Étoile), retour sur la place ; aucune erreur de page. Paquets et caches coupés ensemble : départ habituel. Sous `#test` sans boucle, ciel noir au loin (la voûte suit `imageDesZones`) ; sous `#boucle`, ciel normal.
 - Page, avant la fusion de `main` : 4 319 388 → 4 328 285 octets (+8 897 ; gzip +3,3 ko). Aucun objet WebGL.
 - Non vérifié : iPhone ; deux téléphones ; serveur en ligne ; temps d'image et appels de dessin (aucune suite de rendu lancée) ; vitest entier.
+
+## Tour de l'Opéra ouvert aux voitures (28 déc., demandé par Paul, sans numéro de tâche)
+
+- Détail : `docs/lieux/garnier.md`, « Ouvert aux voitures ». `garnier` v8 : 1 620 996 octets, 49 834 triangles au pire.
+- Essais liés verts, dont `garnier-voitures.test.mjs` (tour complet dans les deux sens, vrai modèle de voiture).
+- Non vérifié : iPhone, partie à deux, serveur en ligne (à redéployer, niveau 15).
