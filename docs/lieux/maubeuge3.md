@@ -72,7 +72,7 @@ Toujours **hors jeu**. Relevé et état des noms : `commerces.md`, « Maubeuge n
 
 Toujours **hors jeu**. Détail du raccord : `maubeuge4.md`, même titre.
 
-- `voisin` : `loin-maubeuge4-*` (sol, volumes, mur, mur-dos) tirés du paquet de `maubeuge4` v3, `porte-maubeuge4` à 0,45 m au-delà de l'aire (à 0,95 m, quatre cases d'arrêt restaient sans dessin à 1,2 m). `fronts_net` : les fronts s'arrêtent 7 m avant la porte à l'ouest, 1 m avant à l'est.
+- `voisin` : `loin-maubeuge4-*` (sol, volumes, mur, mur-dos) tirés du paquet de `maubeuge4` v3, `porte-maubeuge4` à 0,45 m au-delà de l'aire (à 0,95 m, quatre cases d'arrêt restaient sans dessin à 1,2 m). `fronts_net` : les fronts s'arrêtent 0,5 m après la porte à l'ouest (B1047 ; 7 m avant jusqu'à la v10), 1 m avant à l'est.
 - **B980** : sept clefs passées aux métiers de quartier, relues contre `commerces.md` : `croisette` et `sylvestria` (supérette, épicerie) `epicerie` ; `lucioles` (caviste) `cave` ; `wombat` et `cadence` (pressings) `laverie` ; `siphon` (plombier) `outils` ; `faubourgs` (immobilier) `agence`.
 - **B978** : posés, L'Atelier Renoncule (fleuriste, `fleurs`, s 110 côté pair), Orvia Emploi (s 185 côté impair), Intérim trois fois (s 203 impair, s 270 et 304 pair) et Intérim Technique (s 281 pair), métier `emploi`. Non posés : le second front d'Orvia Emploi, les cycles (aucune pièce), les agences des n° 55 et 76 (places prises ou hors du lieu).
 - Milieu du carrefour et pans nus au loin : non repris (plafond d'appels de l'étape) ; vu sur une capture (1332 ; 2506 ; cap 50) : refuge de granit, poteaux, passants, pas de pan nu.
@@ -114,3 +114,7 @@ La façade qui fermait le bord du cadre en travers de la rue (460 m dans le rep�
 ## T710, suites : rien n'accroche (28 déc., paquet v10)
 
 Poteaux à 0,95 m ; rangées garées remises sur la chaussée (neuf voitures dépassaient de 0,24 à 0,28 m, une de 0,66), trois voitures ôtées en bout de rang (33 puis 30). 43 506 puis 43 047 triangles. Essai : `t710-suites.test.mjs` ; détail : `maubeuge.md`, « Restes ».
+
+## Mobilier remis, fronts au mitoyen (B1050, B1047, 28 déc., paquet v11)
+
+Revenus : le feu de (1272,2 ; 2420,1), six corbeilles, deux réverbères (9 feux, 13 corbeilles, 27 réverbères, comme avant T710). Ils tombaient à cause des chaînes de potelets posées 0,55 m au-delà de l'aire, où personne ne marche. Un arceau de plus (8). Restent ôtées : deux bornes, trois voitures en bout de rang. À l'ouest de la porte de `maubeuge4`, l'immeuble qui va jusqu'à 0,5 m après la porte est maintenant entier ici (`fronts_net`), et les six potelets de fermeture qu'il recouvre ont disparu. Causes et règle : `maubeuge.md`, « Restes ».

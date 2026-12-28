@@ -117,3 +117,7 @@ Toujours **hors jeu**. Détail, mesures, voiture et vues : `maubeuge3.md`, même
 ## T710, suites : rien n'accroche (28 déc., paquet v10)
 
 Redan de (950 ; 2057) corrigé ; poteaux à 0,95 m ; six voitures à 0,10 m sur la bordure remises (13 avant et après). 37 413 puis 37 328 triangles. Essai : `t710-suites.test.mjs` ; détail : `maubeuge.md`, « Restes ».
+
+## Mobilier remis (B1050, 28 déc., paquet v11)
+
+Une corbeille revenue à sa place (9, comme avant T710) ; un arceau de plus (16), d'où `style.arceaux` à 13 : au plafond de 12, un arceau gagné en tête de liste faisait tomber le dernier groupe de quatre. Restent ôtées : trois bornes. Causes et règle : `maubeuge.md`, « Restes ».
