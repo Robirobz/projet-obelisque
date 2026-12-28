@@ -5,7 +5,7 @@ import { DEFAULT_CAR, collideCars, stepCar, type CarInput, type CarState } from 
 import { BARRIERE, BARRIERES, classement, grille, nouvelleCourse, piloter, PISTE, pose, projeter, stepCourse, TOURS, type Course } from '@shared/gp';
 import { COURSE, devantPorte, ARRET, TOUTES_CABINES } from '@shared/passage';
 import { STATICS } from '@shared/world';
-import { decorGp } from '../decor/gp';
+import { decorGp, type DecorGp } from '../decor/gp';
 import { fmtTime } from '@shared/lap';
 import { ai, body, cars, DT, el, meBody, PED_N, peds, scene, shown, walker } from './monde';
 import { ecarterFoule } from './foule';
@@ -13,7 +13,8 @@ import { ajouterUsageMonter, auVolant, driving, leaveCarTo, mode } from './voitu
 import { ding } from '../audio';
 import { hypot } from '@shared/maths';
 
-const decor = decorGp(scene);
+// Rien ne s'exécute à l'import (cycle avec la voiture et le réseau) : tout se branche par `brancherGp`, depuis jeu/passage.ts
+let decor: DecorGp, hud: HTMLElement, feux: HTMLElement, tour: HTMLElement, rangEl: HTMLElement, temps: HTMLElement, liste: HTMLElement;
 const RANG_CACHE = -9500, PILOTES_IA = 7;
 let actif = false, course: Course | null = null;
 export const enGp = () => actif;
@@ -78,7 +79,6 @@ export function stepGp(libre: boolean): void {
 }
 
 // --- Affichage : feux, tour, place, meilleur tour, résultats ---
-const hud = el('gp'), feux = el('gpFeux'), tour = el('gpTour'), rangEl = el('gpPlace'), temps = el('gpTemps'), liste = el('gpListe');
 const ordinal = (n: number) => n === 1 ? '1er' : `${n}e`;
 let dernier = '';
 function afficher(c: Course): void {
@@ -98,18 +98,20 @@ function afficher(c: Course): void {
   }
 }
 
-el('gpEncore').addEventListener('click', () => { if (actif && course) partir(); });
-/** Quitter : à pied devant la cabine, d'où le passage ramène à Paris (`rentrer`, fourni par jeu/passage.ts). */
-export function brancherRetour(rentrer: () => void): void {
-  el('gpQuitter').addEventListener('click', quitter); el('gpRentrer').addEventListener('click', quitter);
-  function quitter(): void {
+/** Au chargement : le décor (caché), l'écran et ses boutons. « Retour à Paris » pose le joueur à pied devant la cabine, d'où le
+ *  passage le ramène (`rentrer`, fourni par jeu/passage.ts). MONTER ne sert à rien en course. */
+export function brancherGp(rentrer: () => void): void {
+  decor = decorGp(scene);
+  hud = el('gp'); feux = el('gpFeux'); tour = el('gpTour'); rangEl = el('gpPlace'); temps = el('gpTemps'); liste = el('gpListe');
+  const quitter = (): void => {
     if (!actif || !course) return;
     const cab = TOUTES_CABINES[COURSE], p = devantPorte(cab, ARRET);
     leaveCarTo(p.x, p.y, cab.h + Math.PI); meBody.down = meBody.stag = 0; walker.vx = walker.vy = 0; course = null;
     body.classList.remove('gp'); hud.classList.remove('fini'); rentrer();
-  }
+  };
+  el('gpEncore').addEventListener('click', () => { if (actif && course) partir(); });
+  el('gpQuitter').addEventListener('click', quitter); el('gpRentrer').addEventListener('click', quitter);
+  ajouterUsageMonter({ pret: () => false, prend: () => actif && course !== null, libelle: () => 'MONTER', aria: () => 'Monter en voiture', icone: 'monter' });
 }
-// MONTER ne sert à rien en course
-ajouterUsageMonter({ pret: () => false, prend: () => actif && course !== null, libelle: () => 'MONTER', aria: () => 'Monter en voiture', icone: 'monter' });
 /** Ce que les autres joueurs voient de moi pendant la course : debout devant la cabine. */
 export const etatAbsent = () => ({ m: 0, x: walker.x, y: walker.y, h: walker.h, steer: 0, tl: 0, z: 0, fy: 0, bh: 0 });

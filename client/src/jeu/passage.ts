@@ -21,7 +21,7 @@ import { inscrire } from '../decor/devant';
 import { lampesNoel, lampesNuit } from '../personnages/lampes';
 import { basculerNoel, preparerNoel } from '../decor/noel';
 import { entrerNoel, sortirNoel } from './noel';
-import { brancherRetour, entrerGp, sortirGp } from './gp';
+import { brancherGp, entrerGp, sortirGp } from './gp';
 import { grondement, thud } from '../audio';
 
 type Monde = 'jour' | 'nuit' | 'noel' | 'gp';
@@ -59,7 +59,7 @@ function commencer(): void {
   const but = vers(), [a, b] = TITRES[but === 'jour' ? monde : but]; ecran.firstElementChild!.textContent = a; ecran.lastElementChild!.textContent = b; ecran.classList.toggle('givre', ici.n === GIVREE);
 }
 // T733 : « Retour à Paris » depuis la course, à pied devant la cabine
-brancherRetour(() => { ici = PORTES_[2]; commencer(); });
+brancherGp(() => { ici = PORTES_[2]; commencer(); });
 function finir(): void {
   t = -1; setAbri(false); vuePassage?.ouvrir(0, ici.n); vuePassage?.lueur(0, 0, ici.n); renderer.toneMappingExposure = expoBase();
   ecran.classList.remove('on'); body.classList.remove('passage'); setVerrou(false);
