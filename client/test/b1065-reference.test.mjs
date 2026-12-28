@@ -25,7 +25,25 @@ describe('B1065 : la référence de `raccord`', () => {
   });
   it('code déjà fusionné : l\'état d\'avant la fusion, par-dessus un commit de documents ou depuis la branche de la tâche', () => {
     const r = reference(git); expect(r.ref).toBe(c.base); expect(r.nom).toBe(`${c.base.slice(0, 8)}, l'état d'avant ${c.fusion.slice(0, 8)} (le code jugé est déjà sur origin/main)`);
-    bon('switch', '-q', 'tache'); expect(reference(git).ref).toBe(c.defaut); bon('switch', '-q', 'main');
+  });
+  it('depuis une branche fusionnée de plusieurs commits : l\'état d\'avant sa fusion, pas le parent de son dernier commit', () => {
+    // le défaut est dans l'avant-dernier commit de `tache` : comparé à `defaut`, il se lirait « déjà là »
+    bon('switch', '-q', 'tache'); expect(reference(git)).toEqual({ ref: c.base, nom: `${c.base.slice(0, 8)}, l'état d'avant ${c.fusion.slice(0, 8)} (le code jugé est déjà sur origin/main)` });
+    // et depuis le milieu de la branche
+    bon('switch', '-q', '--detach', c.defaut); expect(reference(git).ref).toBe(c.base); bon('switch', '-q', 'main');
+  });
+  it('chaque branche a sa fusion : ni celle d\'une livraison plus récente, ni une fusion de documents', () => {
+    const tete = bon('rev-parse', 'origin/main');
+    bon('switch', '-qC', 'deux', c.base); noter('deux1', 'shared/c.txt', '1'); noter('deux2', 'shared/c.txt', '2'); bon('switch', '-qC', 'suivi', 'main'); bon('merge', '-q', '--no-ff', '-m', 'fusion 2', 'deux'); const f2 = bon('rev-parse', 'HEAD');
+    bon('switch', '-qC', 'papier', c.deux2); noter('papier1', 'PLAN-b.md', 'y'); bon('switch', '-q', 'suivi'); bon('merge', '-q', '--no-ff', '-m', 'fusion 3', 'papier'); bon('update-ref', 'refs/remotes/origin/main', 'HEAD');
+    const de = b => { bon('switch', '-q', '--detach', b); return reference(git).ref; }, R = [de('tache'), de('deux'), de('papier'), de(f2), de('suivi')];
+    bon('update-ref', 'refs/remotes/origin/main', tete); bon('switch', '-q', 'main');
+    expect(R).toEqual([c.base, c.plan, c.plan, c.plan, c.plan]);
+  });
+  it('se choisit avant de rebâtir : un paquet refait salit le dossier, et la référence retomberait sur le code jugé', () => {
+    const avant = reference(git).ref; ecrire('client/a.txt', 'refait'); const apres = reference(git).ref; bon('checkout', '-q', '--', 'client/a.txt');
+    expect(avant).toBe(c.base); expect(apres).toBe(c.plan);
+    const s = fs.readFileSync(new URL('./raccord.mjs', import.meta.url), 'utf8'), choix = s.indexOf('reference(git, valeur('), bati = s.indexOf("'tools/lieux/lieu.py'"); expect(choix).toBeGreaterThan(0); expect(bati).toBeGreaterThan(choix);
   });
   it('le même code sous d\'autres commits, fusionné en un seul, est déjà là aussi', () => {
     bon('switch', '-qC', 'copie', c.base); ecrire('client/a.txt', '2'); ecrire('tools/b.txt', '1'); bon('add', '-A'); bon('commit', '-qm', 'copie'); expect(reference(git).ref).toBe(c.base); bon('switch', '-q', 'main');

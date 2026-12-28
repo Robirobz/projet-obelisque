@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 import ailes_carrousel as AI
 import arc_carrousel as ARC
+import evocations as EVO
 import statues_carrousel as STA
 import voisin as VOI
 import vue_lointaine as VL
@@ -264,7 +265,7 @@ def construire(nom, fiche):
         pris.append((x, y, ray)); solide(x, y, *(boite or (ray, ray)), tag, z)
         if ombre: ombres_obj.append(('b', x, y) + tuple(ombre))
         if genre: mobilier.append([genre, round(x, 2), round(y, 2), round(rot, 2)] + ([note] if note else []))
-    statues = STA.cuire(T, F)                                                             # vraies œuvres et figures modelées, sur leurs socles
+    statues = STA.cuire(T, F) + EVO.cuire(T)                                              # vraies œuvres et figures modelées, sur leurs socles ; les deux évocations (B876)
     for n_, x, y, a, z0, hl, ht, haut in statues:
         pris.append((x, y, max(hl, ht))); solide(x, y, hl, ht, 'zone-statue', round(haut, 1), math.cos(a), math.sin(a)); mobilier.append(['statue', round(x, 2), round(y, 2), round(a, 2), n_])
         ca, sa = abs(math.cos(a)), abs(math.sin(a)); w = (hl * ca + ht * sa, hl * sa + ht * ca); ombres_obj += [('b', x, y, w[0], w[1], z0, 0.85), ('b', x, y, w[0] * 0.6, w[1] * 0.6, haut, 0.8)]
@@ -385,9 +386,10 @@ def construire(nom, fiche):
     inst.append(dict(nom='i-oeuvres-arc', modele='oeuvres-arc', mat='z-statue', poses=[ARC.CENTRE[0], ARC.Z_BAS, -ARC.CENTRE[1], 0.0, ARC.ECH], niveaux=[['oeuvres-arc-loin', P_ARC]]))
     for n_, (x, y, cap, _, _, z0) in STA.OEUVRES.items():
         mailles.append(dict(nom='fig-' + n_, mat='z-statue', m=STA.modele_fin(n_), modele=True)); inst.append(dict(nom='i-fig-' + n_, modele='fig-' + n_, mat='z-statue', poses=[x, z0, -y, math.radians(cap), STA.echelle(n_)], niveaux=[['', STA.PORTEE]]))
+    M_, i_ = EVO.foule(); mailles += M_; inst.append(i_)
     for n in ('tronc', 'chaise', 'candelabre'):
         if poses[n]: inst.append(dict(nom='i-' + n, modele=n, mat=next(m['mat'] for m in modeles if m['nom'] == n), poses=poses[n], niveaux=NIVEAUX.get(n), tons=[0.85, 1.6] if n == 'tronc' else None))
-    PAS, FIN = {'position': 512, 'normal': 128, 'uv': 8192, 'color': 256, 'aFen': 1}, {'position': 64, 'normal': 128, 'uv': 2048, 'color': 64}; FIG = {'position': 256, 'normal': 32, 'color': 64}
+    PAS, FIN = {'position': 512, 'normal': 128, 'uv': 8192, 'color': 256, 'aFen': 1}, {'position': 64, 'normal': 128, 'uv': 2048, 'color': 64}; FIG = {'position': 128, 'normal': 32, 'color': 64}
     for e in mailles:
         e['plans'] = 1; pf = FIN if e['mat'] == 'z-ajoure' else FIG if e['mat'] == 'z-statue' else PAS
         for n_, v in e['m'].a.items(): e['m'].a[n_] = (np.round(np.asarray(v) * pf[n_]) / pf[n_]).tolist()
@@ -401,8 +403,8 @@ def construire(nom, fiche):
     # quand le vrai jardin part, à 180 m de sa porte (T505) : ses bosquets taillés, ses arbres de l'est, la grande roue et le grand huit
     R = VL.foire(VL.obelisque()); B = VL.jardin([(x, y, 180 + c, 14) for x in (768, 800, 880) for y in (-60, 0, 60) for c in (-25, 0, 25)], BANDES, H_AT, R)
     mailles += [dict(nom='repli-obelisque', mat='vcFlat', m=R, plans=1), dict(nom='repli-feuillage', mat='z-ajoure', m=B, plans=1)]; inst.append(VL.arbres_loin('tuileries', 'arbres-pres', 'repli-arbres'))
-    # la place du Carrousel, la cour et la pyramide, tant que `louvre` n'est pas ouvert (il l'est à 140 m de la porte) : seize pixels d'un triangle à la porte même, huit au-delà
-    VL.poser(mailles, textures, mats, 'louvre', 'loin-louvre', [(x, y, c, 8) for x, Y, C in ((600, (0,), (0,)), (700, (-70, 0, 90), (0,)), (800, (-90, 5, 110), (-25, 0, 25)), (870, (-90, 3, 110), (-35, 0, 35)), (930, (-80, 3, 110), (-50, 0, 50))) for y in Y for c in C] + [(990, y, c, 28) for y in (-60, 3, 90) for c in (-50, 0, 50)], sans=('louvre-ossature', 'louvre-jets'), sol=(X_LOUVRE_SOL, 1400), entiers=('louvre-verre', 'louvre-chassis'))
+    # la place du Carrousel, la cour et la pyramide, tant que `louvre` n'est pas ouvert (il l'est à 140 m de la porte) : les triangles d'au moins dix pixels (huit avant B876)
+    VL.poser(mailles, textures, mats, 'louvre', 'loin-louvre', [(x, y, c, 10) for x, Y, C in ((600, (0,), (0,)), (700, (-70, 0, 90), (0,)), (800, (-90, 5, 110), (-25, 0, 25)), (870, (-90, 3, 110), (-35, 0, 35)), (930, (-80, 3, 110), (-50, 0, 50))) for y in Y for c in C] + [(990, y, c, 28) for y in (-60, 3, 90) for c in (-50, 0, 50)], sans=('louvre-ossature', 'louvre-jets'), sol=(X_LOUVRE_SOL, 1400), entiers=('louvre-verre', 'louvre-chassis'))
     _dalles_louvre(next(m for m in mailles if m['nom'] == 'loin-louvre-sol'))
     boites = [[round((a + c) / 2, 2), round((b + e) / 2, 2), round((c - a) / 2, 2), round((e - b) / 2, 2)] for a, b, c, e in AIRE]
     gens = []                                                                             # des visiteurs devant les œuvres du jardin du Carrousel et de l'arc, le regard dessus

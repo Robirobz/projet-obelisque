@@ -2,7 +2,7 @@
   "//": "Rue de Rivoli, de la place des Pyramides aux guichets de Rohan (T502, docs/details-louvre-rues.md)",
   "rang": 12,
   "paquet": {
-    "version": 6,
+    "version": 7,
     "constructeur": "rivoli",
     "releve": {
       "bbox": [
