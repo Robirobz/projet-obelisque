@@ -12,6 +12,11 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 28 Dec: T717, several places built at once, `--tours`, hidden-face survey 41 min to 1 min, same bytes; its C loop gave way to T720's Rust one (`fiche.md`, « Commandes »). On this machine `main` does not rebuild the published bytes of at least 7 places (far ground taken from a neighbour).
+- 28 Dec: T716, `lieu.mjs --raccord`: room left for a link, before any drawing (`controle.md`).
+- 28 Dec: T718, orchestration after the Saint-Lazare to Clichy logs: model by task, size of a brief, waits under 3 min 30, compaction near 200k (`docs/lieux/modeles.md`).
+- 27 Dec: T616, T617 (to T624, T660 to T669), rue d'Amsterdam and place de Clichy, on foot and by car from the gare Saint-Lazare (PR #288). Closed online until the server is redeployed. Not run: rendering tests, frame time, iPhone. Left: `docs/lieux/amsterdam.md`, `docs/lieux/clichy.md`.
+- 28 Dec: T720, place builds 5 times faster (35 places: 3,773 s to 746 s), packs identical byte for byte: the triangle loop of `voisin._voir` in Rust (`voir.rs`, Python loop kept without `rustc`), four Python tools that only compute their window or mask, `brouillon.passe` keeps its gates. Nothing changes in the game.
 
 - 27 Dec: T711 to T715, surveys of rue de Maubeuge and its link, documents only (`docs/details-maubeuge-*.md`, `details-fayette.md`).
 - 27 Dec: T581, `havre` v13, cour de Rome from the owner's photo: glass bubble, pit, granite slabs (PR #276). Frame time not measured.

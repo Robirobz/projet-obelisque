@@ -373,4 +373,4 @@ class Louvre:
     def barriere(self, x, y, nx, ny, a, b): B = ReliefRenvoi(self.O, (1, 1, 1), (2.0, 1.75, 1.45), 0.4); RA.barriere(Repere(B, x, y, math.atan2(ny, nx) - math.pi / 2), a, b, 0.0); return B
 
     def catalogue(self, aire):
-        f = os.path.join(fiches.LIEUX, self.nom, 'fiche.json'); d = json.load(open(f, encoding='utf-8')); d['catalogue'].update(aire=aire, voile=VOILE); open(f, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
+        f = os.path.join(fiches.LIEUX, self.nom, 'fiche.json'); d = json.load(open(f, encoding='utf-8')); d['catalogue'].update(aire=aire, voile=VOILE); fiches.ecrire(f, json.dumps(d, ensure_ascii=False, indent=2) + '\n')
