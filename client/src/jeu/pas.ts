@@ -41,8 +41,8 @@ import { car as carCfg, carOf } from '../tuning';
 import { ding, honk, thud } from '../audio';
 import { net, sendHit, sendLap, sendState } from '../net';
 import { ai, AI_N, allCarStates, avoid, balloons, cars, coinGot, coins, crowd, DT, folk, honkAt, lap, meBody, minds, obstacles, PED_N, pedCars, pedFlyIn, pedGo, peds, pedSt, shown, specPos, TOUCH_MS, TOUR_CLE, walker, world, wPrev, pedVus } from './monde';
-import { enGp, etatAbsent, stepGp } from './gp';
-import { enPassage } from './passage';
+import { etatAbsent, stepGp } from './gp';
+import { enGp } from './gp-etat';
 import { carFree, driving, knockPropBy, mode, myState } from './voiture';
 import { hitAt, hugPair, lulled, PEDK, pedTakeBalloon, posing, RK, sepFromPeople, sepVolBas, SPEC_HUG, stepHugs } from './calins';
 import { acts, stepImpacts } from './coups';
@@ -148,7 +148,7 @@ export function step(): void {
     else if (stepRoule(c.drift, s, carOf(i), DT)) { /* en tonneau (shared/drift.ts) : personne ne la conduit */ }
     else if (i === driving) { const c0 = reglages(i); Object.assign(volant, readCarInput()); volant.steer = Math.max(-1, Math.min(1, volant.steer + derive(i, s.vf))); if (s.fin) { const v = stepCabre(c.cabre, s, volant, c0, DT); volant.steer *= guidonLibre(c.cabre); if (v > 1) { thud(Math.min(0.3, v * 0.12)); setShake(Math.max(shake, Math.min(0.16, v * 0.05))); } } guide(s, DT); if (!stepPatine(c.patine, s, volant, c0, DT)) stepCar(s, volant, c0, DT); entreLooping(i); if (!c.tour && !c.patine.on && charge(c.drift, s, volant, c0, DT)) tonneau(i); }   // voiture abîmée : elle tire d'un côté, va moins vite
     else stepCar(s, IDLE_INPUT, carOf(i), DT);
-    if (s.hit > 0) { const p = parkedHit(s); if (p >= 0) crash(i, p, s.hit); else if (!enGp() && !surBarriere(heurt.x, heurt.y, barrieres())) obstacle(i, heurt.x, heurt.y, heurt.nx, heurt.ny, s.hit, FIXE); }   // voiture garée (fixe) : le choc vient du décor
+    if (s.hit > 0) { const p = parkedHit(s); if (p >= 0) crash(i, p, s.hit); else if (!surBarriere(heurt.x, heurt.y, barrieres())) obstacle(i, heurt.x, heurt.y, heurt.nx, heurt.ny, s.hit, FIXE); }   // voiture garée (fixe) : le choc vient du décor
     c.yawRate = (s.h - c.ph) / DT; c.accel = (s.vf - vf0) / DT;
     suivreRelief(c, i === driving);
   }
@@ -177,7 +177,7 @@ export function step(): void {
     carVsProps(s, carCfg, world.props, (k, v) => { knockPropBy(s, k, v); thud(0.5); couche(i, k, v); });
   }
 
-  stepGp(!enPassage());   // T733 : la course (sans effet hors de son monde)
+  stepGp();   // T733 : la course (sans effet hors de son monde)
   if (mode === 'car') {
     stepPassage();   // le passage ne survit pas hors du mode à pied
     const c = cars[driving], ps = c.s, sol = !enLAir(driving);   // sol : pas en l'air dans le looping

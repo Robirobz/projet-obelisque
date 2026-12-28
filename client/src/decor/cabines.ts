@@ -14,7 +14,6 @@ const COQUES = [0x1d3566, 0x2a9bb0, 0x2593a8, 0xe6e8e4, 0x1a2f5c, 0xd9822b];   /
 const POUSSIERE = 0xb8a98a;
 const ARC = [0xe8312f, 0xf08a24, 0xf2d230, 0x3fae4a, 0x2f6fd6, 0x7d3fb8];   // bande arc-en-ciel de la cabine du passage
 const GIVRE = [0xffffff, 0xd8f0ff, 0xa9dcff, 0xd8f0ff, 0xffffff];   // cabine du monde de Noël : flocon et lueur glacée
-const DAMIER = [0xf4f4f0, 0x15161a, 0xf4f4f0];   // lueur de la cabine du Grand Prix
 const PORTE_L = 0.86, PORTE_H = 1.98, SEUIL = 0.14;
 
 const melange = (a: number, b: number, k: number) => new THREE.Color(a).lerp(new THREE.Color(b), k).getHex();
@@ -110,21 +109,25 @@ export function cabines(d: Decor): void {
 
   // Porte d'une cabine de passage : objet à part, pivoté autour de son gond
   const vues = [SECRETE, GIVREE, COURSE].map(i => {
-  const givre = i === GIVREE, damier = i === COURSE, BANDE = givre ? GIVRE : damier ? DAMIER : ARC, s = TOUTES_CABINES[i], z0 = groundAt(s.x, s.y);
+  const givre = i === GIVREE, damier = i === COURSE, BANDE = givre ? GIVRE : ARC, s = TOUTES_CABINES[i], z0 = groundAt(s.x, s.y);
   const cab = new THREE.Group(); cab.position.set(s.x, z0, -s.y); cab.rotation.y = s.h; d.scene.add(cab);
   const gond = new THREE.Mesh(colored(porte(COQUES[i], true, givre, damier)), vcFlat); gond.name = givre ? 'noel-porte-cabine' : damier ? 'gp-porte-cabine' : 't64-porte';
   gond.position.set(W + 0.02, 0, PORTE_L / 2); cab.add(gond);
   // T390 : dessinée avec le mobilier fixe, où elle réécrit ses sommets quand elle tourne ; l'objet reste, invisible, pour ses axes
   const v = { ecrire() {} }; d.fondre('mobilier-fixe', gond, { garde: true, pose: (h, o) => { v.ecrire = () => ecrireBloc(h, o, gond.geometry, gond.matrixWorld); } });
-  // Lueur : fine bande sous la porte et halo au sol devant elle, couleurs de l'arc-en-ciel, additives, hors tonalité
+  // Lueur : fine bande sous la porte et halo au sol devant elle (arc-en-ciel, givre ou damier), additives, hors tonalité
   const lg: THREE.BufferGeometry[] = [];
-  const bande = new THREE.PlaneGeometry(PORTE_L, SEUIL - 0.02).rotateY(Math.PI / 2).translate(W + 0.045, SEUIL / 2, 0);
-  const halo = new THREE.PlaneGeometry(1.5, PORTE_L + 0.5, 1, 4).rotateX(-Math.PI / 2).translate(W + 0.8, 0.012, 0);   // 4 bandes : bords éteints
-  for (const g of [bande, halo]) {
+  const bande = new THREE.PlaneGeometry(PORTE_L, SEUIL - 0.02, damier ? 9 : 1, damier ? 2 : 1).rotateY(Math.PI / 2).translate(W + 0.045, SEUIL / 2, 0);
+  const halo = new THREE.PlaneGeometry(1.5, PORTE_L + 0.5, damier ? 5 : 1, damier ? 6 : 4).rotateX(-Math.PI / 2).translate(W + 0.8, 0.012, 0);   // en bandes : bords éteints (en cases au Grand Prix)
+  for (const plan of [bande, halo]) {
+    // T734 : au Grand Prix, des sommets propres à chaque triangle, pour des cases franches de damier
+    const g = damier ? plan.toNonIndexed() : plan;
     const pos = g.attributes.position, col = new Float32Array(pos.count * 4), c = new THREE.Color();
     for (let i = 0; i < pos.count; i++) {
       const u = (pos.getZ(i) / (PORTE_L + 0.2) + 0.5) * (BANDE.length - 1); c.setHex(BANDE[Math.max(0, Math.min(BANDE.length - 1, Math.round(u)))]);
-      const loin = g === halo ? Math.max(0, 1 - (pos.getX(i) - W) / 1.6) * (Math.abs(pos.getZ(i)) > PORTE_L / 2 ? 0 : 1) : 1;   // halo : s'éteint en s'éloignant et sur les bords
+      // une case : les deux triangles (six sommets) d'un carreau du plan
+      if (damier) { const k = Math.floor(i / 6), col_ = plan === bande ? 9 : 5; c.setHex((k % col_ + Math.floor(k / col_)) % 2 ? 0x000000 : 0xf4f4f0); }
+      const loin = plan === halo ? Math.max(0, 1 - (pos.getX(i) - W) / 1.6) * (Math.abs(pos.getZ(i)) > PORTE_L / 2 ? 0 : 1) : 1;   // halo : s'éteint en s'éloignant et sur les bords
       col.set([c.r, c.g, c.b, loin], i * 4);
     }
     g.setAttribute('color', new THREE.BufferAttribute(col, 4)); lg.push(g);

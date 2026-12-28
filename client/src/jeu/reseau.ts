@@ -1,5 +1,5 @@
 import { hypot } from '@shared/maths';
-import { enGp } from './gp';
+import { enGp } from './gp-etat';
 import { poseDistante, reliefDe } from './relief';
 import { CABRE_AR } from '@shared/cabre';
 // Synchro réseau du pas : autres joueurs échantillonnés, voitures tenues par d'autres, ce que je simule moi-même.

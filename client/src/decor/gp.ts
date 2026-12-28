@@ -18,11 +18,16 @@ export function decorGp(scene: THREE.Scene): DecorGp {
   /** Un pavé posé au sol en (x, y), tourné selon le cap h : longueur le long du cap, hauteur, largeur, base à z0. */
   const pave = (x: number, y: number, h: number, l: number, ht: number, ep: number, z0: number, c: number) =>
     p.push([box(l, ht, ep, 0, z0 + ht / 2, 0).rotateY(h).translate(x, groundAt(x, y), -y), c]);
-  BARRIERES.forEach((b, i) => { if (b.kind !== 'box') return; const h = Math.atan2(b.sa ?? 0, b.ca ?? 1);
-    pave(b.x, b.y, h, b.hw * 2 - 0.2, 0.55, b.hh * 2, 0, i % 2 ? BLANC : ROUGE); });
-  for (let k = 0; k < 10; k++) for (let j = 0; j < 2; j++) { const q = pose(DEPART_S + j * 0.8, -4.5 + k); pave(q.x, q.y, q.h, 0.8, 0.012, 1, 0, (k + j) % 2 ? NOIR : BLANC); }
+  // les barrières : des tronçons de 3 m au plus, rouges et blancs en alternance, le long de chaque boîte solide
+  let raie = 0;
+  for (const b of BARRIERES) {
+    if (b.kind !== 'box') continue;
+    const c = b.ca ?? 1, s = b.sa ?? 0, h = Math.atan2(s, c), n = Math.ceil(b.hw * 2 / 3), l = b.hw * 2 / n;
+    for (let k = 0; k < n; k++) { const u = -b.hw + l * (k + 0.5); pave(b.x + c * u, b.y + s * u, h, l, 0.55, b.hh * 2, 0, raie++ % 2 ? BLANC : ROUGE); }
+  }
+  for (let k = 0; k < 9; k++) for (let j = 0; j < 2; j++) { const q = pose(DEPART_S + j * 0.8, -4 + k); pave(q.x, q.y, q.h, 0.8, 0.012, 1, 0, (k + j) % 2 ? NOIR : BLANC); }
   for (const s of [-1, 1]) { const q = pose(DEPART_S, s * (BARRIERE + 0.4)); pave(q.x, q.y, q.h, 0.3, 5.1, 0.3, 0, NOIR); }
-  for (let k = 0; k < 16; k++) for (let j = 0; j < 2; j++) { const q = pose(DEPART_S, -6 + 0.4 + k * 0.75); pave(q.x, q.y, q.h, 0.25, 0.4, 0.75, 4.3 + j * 0.4, (k + j) % 2 ? NOIR : BLANC); }
+  for (let k = 0; k < 16; k++) for (let j = 0; j < 2; j++) { const q = pose(DEPART_S, -5.4 + k * 0.72); pave(q.x, q.y, q.h, 0.25, 0.4, 0.75, 4.3 + j * 0.4, (k + j) % 2 ? NOIR : BLANC); }
   // Les cases de la grille : un trait devant le nez de chaque voiture et deux retours
   for (let k = 0; k < PILOTES; k++) {
     const g = grille(k), c = Math.cos(g.h), s = Math.sin(g.h);
@@ -45,6 +50,8 @@ export function decorGp(scene: THREE.Scene): DecorGp {
     for (let i = 0; i < teintes.count; i++) { const c = Math.floor(i / parLampe) < n ? ALLUME : ETEINT; teintes.setXYZ(i, c.r, c.g, c.b); }
     teintes.needsUpdate = true;
   };
+  // T734 : la course est loin de la place : `mobile` les tient hors des pièces de la place que les lieux cessent de dessiner
+  m.userData.mobile = feux.userData.mobile = true;
   allumer(0);
 
   let jour: { s: THREE.Color; h: THREE.Color; b: THREE.Color } | null = null;

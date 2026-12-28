@@ -955,7 +955,8 @@ export function buildFleet(scene: THREE.Scene, models: number[], colors: number[
   // leur entourage de vitres, leurs barres de toit et leurs joncs sont le même chrome qu'au modèle détaillé
   const trimProcheMat = ombreCuite(cabosse(parSommet(new THREE.MeshStandardMaterial({ vertexColors: true }), false), 'garniture')); trimProcheMat.name = 'voiture-garnitures';
   const wheelHDMat = ombreCuite(parSommet(new THREE.MeshStandardMaterial({ vertexColors: true }), true)); wheelHDMat.name = 't47-roues';
-  const cnt = [n, n, models.filter(m => m === 2).length, models.filter(m => m === 3).length];   // la monoplace et la moto ne changent jamais de place
+  // la moto ne change jamais de place ; la monoplace a huit places, les concurrents du Grand Prix s'y repeignent (jeu/gp.ts)
+  const cnt = [n, n, Math.max(8, models.filter(m => m === 2).length), models.filter(m => m === 3).length];
   // capacité de n par modèle : le modèle d'une voiture peut changer en jeu (T21 : voiture prise à la circulation)
   const tour = (g: THREE.BufferGeometry, c: number) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(c * 3), 3).setUsage(THREE.DynamicDrawUsage); g.setAttribute('aTour', a); return a; };
   const lampMat = cabosse(maskedTint(new THREE.MeshBasicMaterial({ vertexColors: true }), `step(color.g * ${STOP_RAPPORT.toFixed(1)} + 0.02, color.r)`), 'feu');

@@ -31,7 +31,7 @@ const PORTES_ = [passageDe(SECRETE), passageDe(GIVREE), passageDe(COURSE)];
 let ici = PORTES_[0];
 /** Monde où mène la cabine empruntée : celui de sa porte, ou Paris de jour si l'on y est déjà. */
 const vers = (): Monde => { const m = ici.n === GIVREE ? 'noel' : ici.n === COURSE ? 'gp' : 'nuit'; return monde === m ? 'jour' : m; };
-const TITRES: Record<Monde, [string, string]> = { jour: ['PARIS', 'PLACE DE LA CONCORDE'], nuit: ['CONCORDE PLAYA', 'WELCOME TO THE PLAYA'], noel: ['CONCORDE ON ICE', 'JOYEUX NOËL'], gp: ['GRAND PRIX', 'TROIS TOURS DE LA CONCORDE'] };
+const TITRES: Record<Monde, [string, string]> = { jour: ['PARIS', 'PLACE DE LA CONCORDE'], nuit: ['CONCORDE PLAYA', 'WELCOME TO THE PLAYA'], noel: ['CONCORDE ON ICE', 'JOYEUX NOËL'], gp: ['GRAND PRIX', 'TROIS TOURS DES CHAMPS-ÉLYSÉES'] };
 const rang = (e: Etape) => ETAPES.findIndex(s => s[0] === e);
 const ecran = el('passage');
 
@@ -56,7 +56,7 @@ function commencer(): void {
   depart = { x: walker.x, y: walker.y, h: walker.h };
   body.classList.add('passage'); setVerrou(true);
   // le titre n'est écrit dans la page qu'au passage : rien ne le trahit avant d'avoir franchi la porte ; celui du retour reste le nom du monde quitté
-  const but = vers(), [a, b] = TITRES[but === 'jour' ? monde : but]; ecran.firstElementChild!.textContent = a; ecran.lastElementChild!.textContent = b; ecran.classList.toggle('givre', ici.n === GIVREE);
+  const but = vers(), [a, b] = TITRES[but === 'jour' ? monde : but]; ecran.firstElementChild!.textContent = a; ecran.lastElementChild!.textContent = b; ecran.classList.toggle('givre', ici.n === GIVREE); ecran.classList.toggle('gp', ici.n === COURSE);
 }
 // T733 : « Retour à Paris » depuis la course, à pied devant la cabine
 brancherGp(() => { ici = PORTES_[2]; commencer(); });
@@ -85,7 +85,7 @@ function place(x: number, y: number, h: number): void {
 /** Un pas de simulation (tous modes : hors du mode à pied, aucun passage ne reste actif). Vrai si le passage conduit le joueur : la marche, les gestes et les commandes attendent. */
 export function stepPassage(): boolean {
   // T190 : aucune zone ne charge ni ne reste ouverte pendant un passage ou dans un autre monde que la place de jour
-  GEL.ailleurs = t >= 0 || monde !== 'jour';
+  GEL.ailleurs = monde !== 'gp' && (t >= 0 || monde !== 'jour');
   if (t >= 0 && mode !== 'foot') finir();
   if (t < 0) {
     const pres = PORTES_.find(p => presPorte(walker.x, walker.y, p.n)); if (pres) ici = pres;

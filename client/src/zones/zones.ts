@@ -585,6 +585,12 @@ const E: Entree = { ceder: false, t: 0, x: 0, y: 0, vx: 0, vy: 0, peutCharger: f
  *  et rien ne cède sa place : aucune autre porte n'est en concurrence. */
 let vise = -1, viseAussi = -1;
 export function viserZones(k: number, p: number): void { vise = k; viseAussi = p; }
+/** T734 : des lieux voulus où que je sois, chargés ensemble et jamais cédés (la course des Champs-Élysées les traverse à 200 km/h :
+ *  rien ne doit se charger en route). Liste vide : la règle ordinaire reprend. */
+const gardees = new Set<number>();
+/** Vrai tant que des zones sont gardées (la course) : elles se chargent même à la finesse minimale. */
+export const zonesGardees = (): boolean => gardees.size > 0;
+export function garderZones(noms: readonly string[]): void { gardees.clear(); for (const n of noms) gardees.add(ZONES.findIndex(z => z.nom === n)); }
 /** `mobiles` : les zones ouvertes où quelque chose de mobile (hors mon joueur) se trouve au-delà du bord de la place, une case par
  *  rang dans `ZONES`, 1 si oui (jeu/zones-mobiles.ts ; tableau vide : rien nulle part). */
 export function pasZones(t: number, x: number, y: number, vx: number, vy: number, peutCharger: boolean, doitFermer: boolean, mobiles: ArrayLike<number>, niveau = Infinity, roule = false): void {
@@ -618,16 +624,18 @@ export function pasZones(t: number, x: number, y: number, vx: number, vy: number
     const retour = E.retour === true, sourd = !retour && niveau < cat.proto, permis = retour || (peutCharger && !sourd);
     E.doitFermer = !retour && (doitFermer || sourd); E.peutCharger = permis;
     E.vise ||= vise >= 0 && (k === vise || (k === viseAussi && zones[vise].inscrite));
+    const garde = gardees.has(k); E.vise ||= garde;
     const auCarrefour = k !== ici && groupe(k);
     // T196 : voulue mais retenue par une garde (jamais par une autre zone en cours) : signe à la porte, SIGNE_S s au plus
     if (retenue(cycle, cat, E)) { if (a.retenue < 0) a.retenue = t; } else a.retenue = -1;
-    E.peutCharger = permis && (vise < 0 || E.vise) && (enChaine(k) ? !E.hors && libre(k, mobiles) : !prise || prise === a) && (vise >= 0 || (auCarrefour ? k === prochaine : k === voulue) || cycle.etat !== 'repos'); E.paquet = a.etatPaquet; E.chantierFini = a.fini; E.occupee = mobiles[k] === 1;
+    E.peutCharger = permis && (garde || (vise < 0 || E.vise) && (enChaine(k) ? !E.hors && libre(k, mobiles) : !prise || prise === a) && (vise >= 0 || (auCarrefour ? k === prochaine : k === voulue) || cycle.etat !== 'repos')); E.paquet = a.etatPaquet; E.chantierFini = a.fini; E.occupee = mobiles[k] === 1;
     // T192 : la zone ouverte cède sa place à celle vers laquelle je me dirige (jamais avec quelque chose de mobile dedans). T280 : à
     // deux zones, celle qui s'est vidée se ferme dès que sa porte est la plus lointaine et à plus de VUE_M (rien ne part en vue).
     E.ceder = E.presse = false;
     // avant le départ (T481), la règle d'approche de `vise` vaudrait pour toutes les portes : on ne la consulte pas
     // T608 : la voisine qui rend sa place au carrefour, même en vue
-    if (k === cede) { E.ceder = E.hors = true; E.vise = false; }
+    if (garde) E.hors = false;
+    else if (k === cede) { E.ceder = E.hors = true; E.vise = false; }
     else if (vise >= 0 || auCarrefour) { /* rien ne cède */ }
     else if (cycle.etat === 'ouverte' && enChaine(k)) { presse = false; E.ceder = k !== ici && cacheeDici(k) && (attendu(k) || relayee(k, niveau, peutCharger)); situer(k); E.presse = presse; }
     else if (cycle.etat === 'ouverte' && peutCharger) for (let j = 0; j < zones.length; j++) {

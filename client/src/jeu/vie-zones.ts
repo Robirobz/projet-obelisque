@@ -8,6 +8,7 @@ import { accorder, fermer, haltes, installer, placer, rangsDe, tenue, ZGAREES_PA
 import { rangsGarees, viesOuvertes } from '../zones/zones';
 import { AI_N, cars, concertView, crowd, DT, fleet, fleetColors, parked } from './monde';
 import { rendrePassants } from './foule';
+import { enGp } from './gp-etat';
 import { grouperPassants, oublierPassants } from './foule-memoire';
 import { sortie } from './sorties';
 import { partAuto } from '../zones/recul';
@@ -26,7 +27,7 @@ export const vieLa = (): boolean => la.length > 0;
 /** Un pas de simulation, avant celui de la foule. */
 export function pasVieZone(): void {
   pasVitrines();
-  const v = viesOuvertes();
+  const v = enGp() ? [] : viesOuvertes();
   for (let k = la.length - 1; k >= 0; k--) if (!v.includes(la[k])) {
     rendrePassants(rangsDe(crowd, la[k])); lever.fill(undefined);
     for (const i of fermer(crowd, la[k])) paraitre(i, 0);
@@ -129,7 +130,7 @@ export function partEntree(d: number, t: number, ouverte: boolean): number {
   return ouverte ? Math.max(lisse, borne((ENTREE_PRES - d) / ENTREE_BANDE)) : lisse;
 }
 function dessinerGarees(cx: number, cy: number, dt: number): void {
-  const n0 = cars.length + AI_N + parked.length, ouvertes = rangsGarees();
+  const n0 = cars.length + AI_N + parked.length, ouvertes = enGp() ? [] : rangsGarees();
   for (let i = 0; i < ouvertes.length; i++) {
     const l = ouvertes[i]; if (rangs.some(r => r.l === l)) continue;
     // la même rue rouverte pendant que ses voitures repartaient : elles reprennent où elles en étaient

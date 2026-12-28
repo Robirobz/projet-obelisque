@@ -1,87 +1,86 @@
 // Le monde du Grand Prix (T733), propre à ce téléphone : on y arrive par la cabine orange au bas des Champs-Élysées, au volant,
-// en queue de grille. Les sept concurrents empruntent les premières voitures de la circulation (mêmes modèles, même rendu : aucun
-// draw call de plus) ; le reste de la circulation et les voitures partagées sont mis de côté, puis rendus à la sortie.
-import { DEFAULT_CAR, collideCars, stepCar, type CarInput, type CarState } from '@shared/car';
-import { BARRIERE, BARRIERES, classement, feuxAllumes, grille, nouvelleCourse, piloter, PISTE, pose, projeter, stepCourse, TOURS, type Course } from '@shared/gp';
+// en queue de grille. Tout le monde roule en monoplace : moi dans celle de la Concorde, les sept concurrents empruntent les
+// premières voitures de la circulation, repeintes en F1 le temps de la course (mêmes maillages instanciés) ; le reste de la
+// circulation et les voitures partagées sont mis de côté, puis rendus à la sortie. La course court les Champs-Élysées : leurs
+// quatre lieux sont chargés et gardés ouverts, le décompte attend qu'ils le soient.
+import { enGp, fixerGp } from './gp-etat';
+import { collideCars, F1_CAR, stepCar, type CarInput, type CarState } from '@shared/car';
+import { BARRIERES, classement, COULOIR, DECOMPTE, feuxAllumes, grille, LIEUX, nouvelleCourse, piloter, stepCourse, TOURS, type Course } from '@shared/gp';
 import { COURSE, devantPorte, ARRET, TOUTES_CABINES } from '@shared/passage';
 import { STATICS } from '@shared/world';
+import { desinscrire, inscrire, zoneOuverte } from '@shared/zones';
+import { F1_SLOT } from '@shared/proto';
+import { garderZones } from '../zones/zones';
 import { decorGp, type DecorGp } from '../decor/gp';
 import { fmtTime } from '@shared/lap';
-import { ai, body, cars, DT, el, meBody, PED_N, peds, scene, shown, walker } from './monde';
-import { ecarterFoule } from './foule';
+import { ai, body, cars, DT, el, fleetColors, fleetModels, meBody, scene, walker } from './monde';
 import { ajouterUsageMonter, auVolant, driving, leaveCarTo, mode } from './voiture';
 import { ding } from '../audio';
-import { horsService } from './explosions';
+import { neuve } from './explosions';
 import { hypot } from '@shared/maths';
 
 // Rien ne s'exécute à l'import (cycle avec la voiture et le réseau) : tout se branche par `brancherGp`, depuis jeu/passage.ts
 let decor: DecorGp, hud: HTMLElement, feux: HTMLElement, tour: HTMLElement, rangEl: HTMLElement, temps: HTMLElement, liste: HTMLElement;
 const RANG_CACHE = -9500, PILOTES_IA = 7;
-let actif = false, course: Course | null = null;
-// la voiture partagée que je conduis en course : la première qui n'est pas une épave
-let mienne = 0;
-export const enGp = () => actif;
+/** Teintes des sept concurrents (la mienne garde la sienne, celle de la Concorde). */
+const TEINTES = [0x1466c8, 0xf2f2f2, 0x15171b, 0xf07818, 0x1e9e5a, 0xf2c21a, 0x8a2bb8];
+/** Sans les lieux au bout de ce délai (réseau, téléphone qui peine), la course part quand même. */
+const PATIENCE = 45;
+let course: Course | null = null, attendu = 0;
 
 // Ce que le monde emprunte et rend : les places des voitures partagées et l'état de la circulation
 let autosAvant: { x: number; y: number; h: number }[] = [], circuAvant: { x: number; y: number; h: number; v: number; gone: number }[] = [];
+const modelesAvant: number[] = [], teintesAvant: number[] = [];
 const autos: CarState[] = [], entrees: CarInput[] = Array.from({ length: PILOTES_IA }, () => ({ steer: 0, throttle: 0, brake: 0, handbrake: false }));
 
-const surPisteLarge = (x: number, y: number): boolean => PISTE.some((p, i) => i % 3 === 0 && (x - p.x) ** 2 + (y - p.y) ** 2 < (BARRIERE + 1.5) ** 2);
-/** Les promeneurs pris entre les barrières sont reposés juste derrière. */
-function degager(): void {
-  for (let i = 0; i < PED_N; i++) {
-    if (!shown(i)) continue;
-    const st = peds[i].st, n = projeter(st.x, st.y);
-    if (Math.abs(n.ecart) > BARRIERE + 0.8) continue;
-    const cote = (n.ecart < 0 ? -1 : 1) * (BARRIERE + 1.4);
-    // entre les deux bras des Champs, le côté le plus proche peut tomber sur l'autre bras : on prend alors l'autre
-    let q = pose(n.s, cote);
-    if (Math.abs(projeter(q.x, q.y).ecart) <= BARRIERE + 0.8) q = pose(n.s, -cote);
-    st.x = q.x; st.y = q.y;
-  }
-}
-
 export function entrerGp(): void {
-  if (actif) return; actif = true; course = null;
+  if (enGp()) return; fixerGp(true); course = null; attendu = 0;
   autosAvant = cars.map(c => ({ x: c.s.x, y: c.s.y, h: c.s.h }));
   circuAvant = ai.map(a => ({ x: a.st.x, y: a.st.y, h: a.st.h, v: a.v, gone: a.gone }));
   cars.forEach((c, i) => poser(c.s, 0, RANG_CACHE - i * 20, 0));
   ai.forEach(a => { a.gone = 0; poser(a.st, 4000, 4000, 0); a.v = 0; });
-  STATICS.push(...BARRIERES);
-  decor.montrer(true); body.classList.add('gp'); ecarterFoule(surPisteLarge); degager();
+  STATICS.push(...BARRIERES); inscrire(COULOIR); garderZones(LIEUX);
+  for (let k = 0; k < PILOTES_IA; k++) { modelesAvant[k] = fleetModels[cars.length + k]; teintesAvant[k] = fleetColors[cars.length + k]; fleetModels[cars.length + k] = 2; fleetColors[cars.length + k] = TEINTES[k]; }
+  decor.montrer(true); body.classList.add('gp');
 }
 export function sortirGp(): void {
-  if (!actif) return; actif = false; course = null;
+  if (!enGp()) return; fixerGp(false); course = null;
   for (const b of BARRIERES) { const i = STATICS.indexOf(b); if (i >= 0) STATICS.splice(i, 1); }
+  desinscrire(COULOIR.nom); garderZones([]);
+  for (let k = 0; k < PILOTES_IA; k++) { fleetModels[cars.length + k] = modelesAvant[k]; fleetColors[cars.length + k] = teintesAvant[k]; }
   cars.forEach((c, i) => { const q = autosAvant[i]; poser(c.s, q.x, q.y, q.h); c.px = q.x; c.py = q.y; c.ph = q.h; });
   ai.forEach((a, i) => { const q = circuAvant[i]; poser(a.st, q.x, q.y, q.h); a.v = q.v; a.gone = q.gone; });
-  decor.montrer(false); body.classList.remove('gp'); hud.classList.remove('fini'); ecarterFoule(null);
+  decor.montrer(false); body.classList.remove('gp'); hud.classList.remove('fini');
 }
 function poser(s: CarState, x: number, y: number, h: number): void { s.x = x; s.y = y; s.h = h; s.vx = s.vy = s.vf = s.slip = s.steer = s.hit = 0; }
 
 /** La grille et le décompte. */
 function partir(): void {
-  course = nouvelleCourse(); mienne = Math.max(0, cars.findIndex((_, i) => i < 6 && !horsService(i))); hud.classList.remove('fini'); dernier = '';
+  course = nouvelleCourse(); neuve(F1_SLOT); hud.classList.remove('fini'); dernier = '';
   course.grille.forEach((rang, k) => {
     const g = grille(rang);
-    if (k === 0) { const c = cars[mienne]; poser(c.s, g.x, g.y, g.h); c.px = g.x; c.py = g.y; c.ph = g.h; }
+    if (k === 0) { const c = cars[F1_SLOT]; poser(c.s, g.x, g.y, g.h); c.px = g.x; c.py = g.y; c.ph = g.h; }
     else poser(ai[k - 1].st, g.x, g.y, g.h);
   });
   decor.allumer(0);
-  auVolant(mienne);
+  auVolant(F1_SLOT);
 }
 
 /** Un pas, après les voitures : attend la fin du passage (`libre`), puis fait courir. */
-export function stepGp(libre: boolean): void {
-  if (!actif) return;
-  if (!course) { if (libre) partir(); return; }
-  if (mode !== 'car' || driving !== mienne) auVolant(mienne);
-  const c = course, moi = cars[mienne].s;
+export function stepGp(): void {
+  if (!enGp()) return;
+  // on ne part qu'une fois la séquence de la cabine finie
+  if (!course) { if (!body.classList.contains('passage')) partir(); return; }
+  if (mode !== 'car' || driving !== F1_SLOT) auVolant(F1_SLOT);
+  const c = course, moi = cars[F1_SLOT].s;
   autos.length = 0; autos.push(moi); for (let k = 0; k < PILOTES_IA; k++) autos.push(ai[k].st);
-  if (c.ph === 'feux') { const g = grille(c.grille[0]); poser(moi, g.x, g.y, g.h); }
-  for (let k = 1; k <= PILOTES_IA; k++) { const s = autos[k]; if (c.ph !== 'feux') stepCar(s, piloter(c, autos, k, DEFAULT_CAR, DT, entrees[k - 1]), DEFAULT_CAR, DT); ai[k - 1].v = hypot(s.vx, s.vy); }
+  if (c.ph === 'feux') {
+    const g = grille(c.grille[0]); poser(moi, g.x, g.y, g.h);
+    if ((attendu += DT) < PATIENCE && !LIEUX.every(zoneOuverte)) c.t = -DECOMPTE;
+  }
+  for (let k = 1; k <= PILOTES_IA; k++) { const s = autos[k]; if (c.ph !== 'feux') stepCar(s, piloter(c, autos, k, F1_CAR, DT, entrees[k - 1]), F1_CAR, DT); ai[k - 1].v = hypot(s.vx, s.vy); }
   // mêmes chocs de carrosserie pour tous ; ni dégâts ni explosion en course
-  for (let a = 0; a < autos.length; a++) for (let b = a + 1; b < autos.length; b++) collideCars(autos[a], autos[b], DEFAULT_CAR);
+  for (let a = 0; a < autos.length; a++) for (let b = a + 1; b < autos.length; b++) collideCars(autos[a], autos[b], F1_CAR);
   stepCourse(c, autos, DT);
   decor.allumer(feuxAllumes(c));
   afficher(c);
@@ -92,7 +91,7 @@ const ordinal = (n: number) => n === 1 ? '1er' : `${n}e`;
 let dernier = '';
 function afficher(c: Course): void {
   const moi = c.pilotes[0], ordre = classement(c), pos = ordre.indexOf(0) + 1;
-  const feu = c.ph !== 'feux' && c.t < 1.2 ? 'PARTEZ' : moi.fini !== Infinity && c.ph !== 'fini' ? ordinal(pos) : '';
+  const feu = c.ph === 'feux' && c.t <= -DECOMPTE ? 'CIRCUIT…' : c.ph !== 'feux' && c.t < 1.2 ? 'PARTEZ' : moi.fini !== Infinity && c.ph !== 'fini' ? ordinal(pos) : '';
   const n = Math.min(TOURS, moi.tour + 1), chrono = moi.fini !== Infinity ? moi.fini : Math.max(0, c.t), rouges = feuxAllumes(c);
   const cle = `${feu}|${n}|${pos}|${c.ph}|${Math.floor(chrono * 10)}|${rouges}`;
   if (cle === dernier) return;
@@ -115,14 +114,14 @@ export function brancherGp(rentrer: () => void): void {
   decor = decorGp(scene);
   hud = el('gp'); feux = el('gpFeux'); tour = el('gpTour'); rangEl = el('gpPlace'); temps = el('gpTemps'); liste = el('gpListe');
   const quitter = (): void => {
-    if (!actif || !course) return;
+    if (!enGp() || !course) return;
     const cab = TOUTES_CABINES[COURSE], p = devantPorte(cab, ARRET);
     leaveCarTo(p.x, p.y, cab.h + Math.PI); meBody.down = meBody.stag = 0; walker.vx = walker.vy = 0; course = null;
     body.classList.remove('gp'); hud.classList.remove('fini'); rentrer();
   };
-  el('gpEncore').addEventListener('click', () => { if (actif && course) partir(); });
-  el('gpQuitter').addEventListener('click', quitter); el('gpRentrer').addEventListener('click', quitter);
-  ajouterUsageMonter({ pret: () => false, prend: () => actif && course !== null, libelle: () => 'MONTER', aria: () => 'Monter en voiture', icone: 'monter' });
+  el('gpEncore').onclick = () => { if (enGp() && course) partir(); };
+  el('gpQuitter').onclick = quitter; el('gpRentrer').onclick = quitter;
+  ajouterUsageMonter({ pret: () => false, prend: () => enGp() && course !== null, libelle: () => 'MONTER', aria: () => 'Monter en voiture', icone: 'monter' });
 }
 /** Ce que les autres joueurs voient de moi pendant la course : debout devant la cabine. */
 export const etatAbsent = () => ({ m: 0, x: walker.x, y: walker.y, h: walker.h, steer: 0, tl: 0, z: 0, fy: 0, bh: 0 });

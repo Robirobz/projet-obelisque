@@ -4,46 +4,54 @@
 import * as det from './maths';
 import type { CarConfig, CarInput, CarState } from './car';
 import type { StaticShape } from './world';
+import { boiteAire, type ZoneSim } from './zones';
 
 /** Demi-largeur de la piste, axe des barrières de chaque côté et leur demi-épaisseur (m). */
-export const PISTE_DEMI = 5, BARRIERE = 5.6, BARRIERE_EP = 0.25;
+export const PISTE_DEMI = 4.5, BARRIERE = 5, BARRIERE_EP = 0.25;
 export const TOURS = 3, PILOTES = 8;
+/** Les lieux que court le circuit : chargés et gardés ouverts le temps de la course. */
+export const LIEUX = ['rondpoint', 'elysees', 'georgev', 'etoile'];
 /** Feux de départ : secondes de décompte avant le vert (les cinq feux s'allument un à un, un par seconde, puis s'éteignent). */
 export const DECOMPTE = 6, FEUX = 5;
 /** Le joueur arrivé, la course se clôt au plus tard tant de secondes après son drapeau. */
 export const ATTENTE_FIN = 20;
 
-// Un stade allongé autour de l'île (axe x = CX) dont la droite ouest fait un doigt dans l'axe des Champs-Élysées : on le descend
-// par le côté sud, épingle au pied de l'avenue (à la hauteur de la cabine orange), et on revient par le côté nord, où sont la
-// ligne et la grille (vers l'obélisque). Puis on monte la droite ouest, on passe le demi-cercle nord, on descend la droite est
-// (chicane douce) et le demi-cercle sud. Les deux bras du doigt sont à ±BRAS de l'axe : leurs barrières tiennent dans les 27 m
-// libres entre les réverbères (y = ±15) et laissent la cabine (y = 14) dehors.
-const CX = -5, R = 27, DROITE = 75;
-/** Demi-écart des deux bras (et rayon de l'épingle), rayon des deux virages qui les raccordent, centre de l'épingle. */
-const BRAS = 6.5, COUDE = 8, EPINGLE = -92;
-const bosse = (y: number, y0: number, demi: number, a: number) => Math.abs(y - y0) < demi ? a * det.cos(Math.PI / 2 * (y - y0) / demi) ** 2 : 0;
+// Les Champs-Élysées du Rond-Point à l'Étoile (T734, carte annotée de l'owner). On monte l'avenue par la chaussée nord (vers
+// l'ouest, -x), on fait le tour de l'Arc dans le sens de la circulation (une longue courbe de 60 m de rayon), on redescend par la
+// chaussée sud et on fait demi-tour en épingle au bord du Rond-Point. Deux chicanes à l'aller, deux au retour.
+/** Axe de l'avenue et demi-écart des deux chaussées : leurs barrières tiennent entre les deux rangées d'arbres. */
+export const AXE = -1.5, BRAS = 7.2;
+const NORD = AXE + BRAS, SUD = AXE - BRAS;
+/** Une chicane sur la chaussée d'axe y : un coup vers le terre-plein, un coup vers le trottoir, en 70 m ; `sens` : le cap (±1 en x). */
+const chicane = (x: number, y: number, sens: number): [number, number][] => {
+  const dedans = y > AXE ? -1 : 1;
+  return [[x - 40 * sens, y], [x - 16 * sens, y + dedans * 2.2], [x + 16 * sens, y - dedans * 0.9], [x + 40 * sens, y]];
+};
+/** Points de passage, dans le sens de la course ; la courbe (Catmull-Rom) les traverse tous. */
+const PASSAGE: readonly [number, number][] = [
+  [-1000, NORD], [-1040, NORD], [-1150, NORD], ...chicane(-1300, NORD, -1), [-1450, NORD], [-1570, NORD], ...chicane(-1650, NORD, -1),
+  [-1800, NORD], [-1940, 5.4], [-2010, 5.6], [-2040, 8], [-2064, 26], [-2088, 46], [-2124, 56], [-2155, 49], [-2176, 31],
+  [-2185, -3], [-2176, -37], [-2155, -56], [-2124, -63], [-2088, -53], [-2064, -33], [-2040, -12], [-2010, -9], [-1940, SUD],
+  [-1840, SUD], ...chicane(-1730, SUD, 1), [-1570, SUD], [-1450, SUD], ...chicane(-1300, SUD, 1), [-1150, SUD], [-1040, SUD],
+  [-1000, SUD], [-986, AXE - 8.2], [-975, AXE - 5.6], [-971, AXE], [-975, AXE + 5.6], [-986, AXE + 8.2],
+];
 
 export interface Point { x: number; y: number }
 function trace(): Point[] {
-  const dense: Point[] = [], pas = 0.1, OUEST = CX - R, XJ = OUEST - COUDE;
-  const arc = (cx: number, cy: number, r: number, de: number, a: number) => {
-    const n = Math.ceil(Math.abs(a - de) * r / pas);
-    for (let k = 0; k < n; k++) { const t = de + (a - de) * k / n; dense.push({ x: cx + r * det.cos(t), y: cy + r * det.sin(t) }); }
+  const dense: Point[] = [], N = PASSAGE.length, q = (i: number): Point => { const [x, y] = PASSAGE[(i + N) % N]; return { x, y }; };
+  const mel = (a: Point, b: Point, ta: number, tb: number, t: number): Point => {
+    const u = (t - ta) / (tb - ta); return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u };
   };
-  // bras nord des Champs, vers l'obélisque, puis le virage qui remonte la droite ouest
-  for (let x = EPINGLE; x < XJ; x += pas) dense.push({ x, y: BRAS });
-  arc(XJ, BRAS + COUDE, COUDE, 1.5 * Math.PI, 2 * Math.PI);
-  for (let y = BRAS + COUDE; y < DROITE; y += pas) dense.push({ x: OUEST, y });
-  arc(CX, DROITE, R, Math.PI, 0);
-  for (let y = DROITE; y > -DROITE; y -= pas) dense.push({ x: CX + R + bosse(y, -40, 35, 8), y });
-  arc(CX, -DROITE, R, 0, -Math.PI);
-  for (let y = -DROITE; y < -BRAS - COUDE; y += pas) dense.push({ x: OUEST, y });
-  // le virage vers les Champs, le bras sud et l'épingle
-  arc(XJ, -BRAS - COUDE, COUDE, 0, Math.PI / 2);
-  for (let x = XJ; x > EPINGLE; x -= pas) dense.push({ x, y: -BRAS });
-  arc(EPINGLE, 0, BRAS, 1.5 * Math.PI, Math.PI / 2);
+  for (let i = 0; i < N; i++) {
+    const p0 = q(i - 1), p1 = q(i), p2 = q(i + 1), p3 = q(i + 2), pas = (a: Point, b: Point) => Math.sqrt(det.hypot(b.x - a.x, b.y - a.y));
+    const t1 = pas(p0, p1), t2 = t1 + pas(p1, p2), t3 = t2 + pas(p2, p3), n = Math.ceil(det.hypot(p2.x - p1.x, p2.y - p1.y) / 0.1);
+    for (let k = 0; k < n; k++) {
+      const t = t1 + (t2 - t1) * k / n, a1 = mel(p0, p1, 0, t1, t), a2 = mel(p1, p2, t1, t2, t), a3 = mel(p2, p3, t2, t3, t);
+      dense.push(mel(mel(a1, a2, 0, t2, t), mel(a2, a3, t1, t3, t), t1, t2, t));
+    }
+  }
   // un point tous les mètres d'arc (à 10 cm près)
-  let total = 0; const cumul = dense.map((p, i) => { const q = dense[(i + 1) % dense.length], c = total; total += det.hypot(q.x - p.x, q.y - p.y); return c; });
+  let total = 0; const cumul = dense.map((p, i) => { const r = dense[(i + 1) % dense.length], c = total; total += det.hypot(r.x - p.x, r.y - p.y); return c; });
   const n = Math.round(total), out: Point[] = [];
   for (let k = 0, i = 0; k < n; k++) { const s = k * total / n; while (i < dense.length - 1 && cumul[i + 1] <= s) i++; out.push(dense[i]); }
   return out;
@@ -74,23 +82,40 @@ export function projeter(x: number, y: number, indice = -1, out: Projection = { 
   return out;
 }
 
-/** La ligne de départ et d'arrivée, en travers du bras nord des Champs-Élysées ; la grille est derrière elle, près de la cabine. */
-export const DEPART_S = projeter(-67, BRAS).s;
-/** Case de départ du rang k (0 : la pole, côté intérieur du premier virage) : en quinconce comme en Formule 1, chaque voiture
- *  3 m derrière la précédente, de l'autre côté ; 6 m entre deux voitures d'une même file. */
+/** La ligne de départ et d'arrivée, en travers de la chaussée nord au-dessus du Rond-Point ; la grille est derrière elle. */
+export const DEPART_S = projeter(-1100, NORD).s;
+/** Case de départ du rang k (0 : la pole) : en quinconce comme en Formule 1, chaque voiture 3 m derrière la précédente, de
+ *  l'autre côté ; 6 m entre deux voitures d'une même file. */
 export function grille(k: number): Pose {
   return pose(DEPART_S - 4 - k * 3, k % 2 ? -2.4 : 2.4);
 }
 
-/** Les barrières : une chaîne de boîtes de chaque côté, jointives (rien ne passe entre deux). */
-export const BARRIERES: StaticShape[] = [-BARRIERE, BARRIERE].flatMap(e => {
-  const n = Math.round(LONGUEUR / 3.5), out: StaticShape[] = [];
-  for (let k = 0; k < n; k++) {
-    const a = pose(k * LONGUEUR / n, e), b = pose((k + 1) * LONGUEUR / n, e), dx = b.x - a.x, dy = b.y - a.y, l = det.hypot(dx, dy);
+/** Un côté de barrière : des boîtes jointives (rien ne passe entre deux), longues en ligne droite, courtes en courbe. */
+function chaine(e: number): StaticShape[] {
+  const out: StaticShape[] = [], a: Pose = { x: 0, y: 0, h: 0 }, b: Pose = { x: 0, y: 0, h: 0 }, m: Pose = { x: 0, y: 0, h: 0 };
+  for (let s = 0; s < LONGUEUR;) {
+    let n = Math.min(12, LONGUEUR - s);
+    pose(s, e, a);
+    for (; n > 2; n -= 1) {
+      pose(s + n, e, b); pose(s + n / 2, e, m);
+      const dx = b.x - a.x, dy = b.y - a.y;
+      if (Math.abs((m.y - a.y) * dx - (m.x - a.x) * dy) / (det.hypot(dx, dy) || 1) < 0.08) break;
+    }
+    pose(s + n, e, b);
+    const dx = b.x - a.x, dy = b.y - a.y, l = det.hypot(dx, dy);
     out.push({ kind: 'box', x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, hw: l / 2 + 0.15, hh: BARRIERE_EP, ca: dx / l, sa: dy / l, tag: 'gp' });
+    s += n;
   }
   return out;
-});
+}
+export const BARRIERES: StaticShape[] = [...chaine(-BARRIERE), ...chaine(BARRIERE)];
+
+/** L'aire où les voitures roulent le temps de la course : l'avenue et la place de l'Étoile, que leurs lieux soient
+ *  ouverts ou non (les barrières tiennent la piste, rien n'y arrête une voiture). */
+export const COULOIR: ZoneSim = {
+  nom: 'gp-couloir', solides: [], trottoirs: [],
+  aire: [boiteAire([-1495, AXE, 535, 16]), boiteAire([-2110, -3, 100, 72])],
+};
 
 export interface Pilote {
   /** Abscisse sur la piste au pas précédent, et mètres courus depuis la ligne (négatif sur la grille). */
@@ -174,16 +199,16 @@ export function piloter(c: Course, autos: CarState[], k: number, cfg: CarConfig,
     if (j === k) continue;
     const o = projeter(autos[j].x, autos[j].y, c.pilotes[j].s, PB);
     let d = o.s - n.s; if (d > LONGUEUR / 2) d -= LONGUEUR; else if (d < -LONGUEUR / 2) d += LONGUEUR;
-    if (d > 0 && d < 6 + Math.max(0, v) * 0.45 && Math.abs(o.ecart - ecart) < 2.3) ecart = o.ecart > 0 ? o.ecart - 2.8 : o.ecart + 2.8;
+    if (d > 0 && d < 6 + Math.max(0, v) * 0.45 && Math.abs(o.ecart - ecart) < 2.3) ecart = o.ecart > 0 ? o.ecart - 2.6 : o.ecart + 2.6;
   }
-  ecart = Math.max(-3.4, Math.min(3.4, ecart));
+  ecart = Math.max(-2.9, Math.min(2.9, ecart));
   const vise = pose(n.s + 5 + Math.max(0, v) * 0.35, ecart, VISE);
   const cap = det.atan2(vise.y - a.y, vise.x - a.x) - a.h, angle = det.atan2(det.sin(cap), det.cos(cap));
   // l'angle de roues qui mène au point visé, rapporté à ce que le volant permet à cette vitesse
   const l = Math.max(3, det.hypot(vise.x - a.x, vise.y - a.y)), roues = det.atan2(2 * cfg.wheelbase * det.sin(angle), l);
   out.steer = Math.max(-1, Math.min(1, roues * (1 + Math.abs(v) / cfg.steerFalloff) / cfg.steerMax));
   // après l'arrivée, on fait son tour d'honneur au pas
-  const sure = p.fini !== Infinity ? 9 : Math.min(cfg.maxSpeed * (0.62 + 0.3 * p.adresse), vitesseSure(n.s, 40, 15 * p.adresse * p.adresse));
+  const sure = p.fini !== Infinity ? 9 : Math.min(cfg.maxSpeed * (0.62 + 0.3 * p.adresse), vitesseSure(n.s, 130, 15 * p.adresse * p.adresse));
   if (v < sure) out.throttle = Math.min(1, p.adresse + 0.02); else if (v > sure + 1.5) out.brake = Math.min(1, (v - sure) / 6);
   return out;
 }
