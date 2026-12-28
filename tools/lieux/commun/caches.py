@@ -14,7 +14,7 @@ import fiches
 import natif
 
 ICI = os.path.dirname(os.path.abspath(__file__)); GRAIN = 128
-BATI = ('vcFlat', 'z-mur', 'z-monument', 'z-boutique')
+BATI = ('vcFlat', 'z-mur', 'z-monument', 'z-boutique', 'z-palais')
 YEUX_PLUS = {'augustin': (-25, -120, 25, 0), 'champs': (-104, -70, -40, 60)}
 
 
@@ -90,11 +90,13 @@ def main(nom):
     if os.path.exists(fichier(nom)): os.remove(fichier(nom))
     subprocess.run([sys.executable, os.path.join(ICI, '..', 'lieu.py'), nom], stdout=subprocess.DEVNULL)
     FF = fiches.fiches(); F = FF[nom]; st = F['paquet']['style']; o = st.get('caches') or {}; P = voisin.Paquet(nom); R = RepereLieu(*st.get('repere', (0, 0, 90))); T, K = [], []      # T575 : un lieu droit, dans le repère du jeu
-    aire = st.get('aire') or [[x - u, y - v, x + u, y + v, *r] for x, y, u, v, *r in F['catalogue']['aire']]
+    aire = st.get('aire') or [[x - u, y - v, x + u, y + v, (r[0] if r else 0) - math.degrees(R.a)] for (x, y), u, v, *r in ((R.lieu(b[0], b[1]), *b[2:]) for b in F['catalogue']['aire'])]      # T580 : dans le repère du lieu
+    creux = ('z-feuilles', 'z-vitrine', 'z-verre', *o.get('creux', ()))                                # `creux` (T580) : autres débuts de noms ou de matériaux qui ne cachent rien (ajouré, eau, vue d'un voisin qui s'efface)
     for e in P.doc['mailles']:
-        if e.get('modele') or e['mat'] in ('z-feuilles', 'z-vitrine', 'z-verre'): continue      # ce qui laisse voir au travers ne cache rien
+        if e.get('modele') or e['mat'].startswith(creux) or e['nom'].startswith(creux[3:] or ('\n',)): continue      # ce qui laisse voir au travers ne cache rien
         A, i = P.maille(e['nom']); p = A['position'][i]; x, y = R.lieu(p[:, 0].astype(float), -p[:, 2].astype(float)); T.append(np.stack([x, y, p[:, 1]], 1).reshape(-1, 9)); K.append(clefs(A['position'], i) if bati(e) and not e['mat'].startswith(tuple(o.get('sauf', ()))) else np.zeros(len(T[-1]), '<u4'))
     T, K, E = np.concatenate(T).astype('<f4'), np.concatenate(K), yeux(aire, YEUX_PLUS.get(nom), o.get('pas', 3.0), o.get('hauteurs', (1.3, 3.0, 5.2, 7.5)), o.get('marge', 4.0))
+    if o.get('sommets'): E = np.concatenate([E, np.array(o['sommets'], '<f4')])                    # T580 : yeux de plus [x, y, z], là où l'on grimpe
     if o.get('voisins'): E = np.concatenate([E, yeux_voisins(FF, o['voisins'], R)])                # T663
     reglages = ['-D%s=%s' % (k, v) for k, v in o.get('dessin', {}).items()]
     with tempfile.TemporaryDirectory() as d:
