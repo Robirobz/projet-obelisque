@@ -1282,13 +1282,33 @@
        953.25
       ]
      ]
+    ],
+    "ecarter": [
+     [
+      [
+       -229.4,
+       949.1
+      ],
+      [
+       -228.6,
+       949.1
+      ],
+      [
+       -228.6,
+       949.9
+      ],
+      [
+       -229.4,
+       949.9
+      ]
+     ]
     ]
    }
   ]
  },
- "sha256": "5b7b330eb1783fe28cc54cee853d91e4d1867b80a5f8e919392fe14a9b79e3bd",
+ "sha256": "49f836e5c61880a20fa98a32c1a907db5bc8f4cbe83281584a6e12debb0ec9af",
  "annexes": {
   "mathurins-tronchet-v1.txt": "928d10660c4d00f984c304d9d7e7c0c38bf9a3c0d75c32d8f80ad6fb70723065",
-  "mathurins-augustin-v2.txt": "aa80111c1cadff1952d684cff10a6e660b01e81809ddfe1da1f124f4157aa1aa"
+  "mathurins-augustin-v2.txt": "30983f44440210fa62e19b3f787e6b8a78f3deae390bdb9c6f52942e56a8ab92"
  }
 }

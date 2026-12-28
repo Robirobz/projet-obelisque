@@ -335,7 +335,7 @@
       {
         "voisin": "mathurins",
         "version": 2,
-        "portee": 150,
+        "portee": 90,
         "garde": true,
         "coupe": {
           "long": 0,
