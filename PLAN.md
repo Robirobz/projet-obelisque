@@ -30,6 +30,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
 | T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places): `docs/lieux/maubeuge.md` | review | builder-visual | Branch `claude/charming-gauss-d1gxvh`, level with `main` (PR #289). Open from boulevard Haussmann to the viaduct, one row per place below. Last pass 28 Dec: no player pocket left at the junctions, far views of the neighbours up to date, walked both ways. Left: « Restes »; redeploy the server for level 14. Not run: rendering suites, whole vitest, iPhone |
 | T728 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
+| T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
 | T730 | Clichy ground (`clichy.md`) | review | builder-visual | - |
 | T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | review | builder-visual | T710 |
 | T652 | `peletier` v10, in play, linked to `fayette` and `maubeuge1` (`peletier.md`) | review | builder-visual | T710 |
@@ -46,10 +47,10 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B1012 | `maubeuge2`: façades, shops, small square, notables | todo | | T654 |
 | B953 | `maubeuge2`: markings after the bend; roadway 6.1 m, parked cars bite the lane | todo | | T654 |
 | B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | todo | | T710 |
-| T684 | `main` into the linking streets (`rues-liaison.md`) | review | builder | |
 | T616, T617 | `amsterdam.md` | doing | | |
 | T729 | Opéra : B934, B935 (`garnier.md`) | review | | `garnier` v10, `opera` v12, sur la PR #302. Reste : iPhone, temps d'image |
 | B1035 | `fayette` v13 no longer rebuilds to its own bytes (far views of its neighbours): v14 | todo | | |
+| T729 | Opéra : B934, B935 (`garnier.md`) | doing | | |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
 | B886 | Rivoli railings: bars dashed from 6 m (alpha) | todo | | T580 |
@@ -80,6 +81,8 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 
 | ID | Idea |
 |---|---|
+| B1037 | Clichy: refuge signs, beacons, lights; small round west refuge (`details-clichy.md`) |
+| B1038 | Clichy: planted bed of the west esplanade |
 | B544 | Left of B365/B364 (T246): a relayed player's climb gets no kept speed, no hands along an oblique edge, no reach, no sloped top; needs the message and the server (see B248) |
 | B545 | Left of B406 (T246): on pack bodies the bite and the bat in hand are measured on the bench, not looked at; phone chest margin measured against the trunk template, not the mesh; punch with the phone 0.9 cm off; vendor's arm against the hatch |
 | B530 | T250: west rows of the garden, alpha-tested layers reach 0.44; crowns between 3.3 and 5 m still turn with the camera. Detail: `PLAN-archive.md` |

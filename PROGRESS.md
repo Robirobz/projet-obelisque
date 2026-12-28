@@ -8659,9 +8659,10 @@ Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/perso
 - Essais rouges sur les anciens paquets (3 sur 3) et sans `retourA` (3).
 - Non vérifié : iPhone, temps d'image, mémoire réelle avec les deux lieux gardés. Non lancé : vitest entier, suites de rendu.
 ## T728 : la façade en travers de la rue d'Amsterdam (28 déc., B1028)
+## T731 : la façade en travers de la rue d'Amsterdam (28 déc., B1028)
 
 - Cause : le reflet du pavillon est de la gare (`havre-verre`, 92,5 m de long, de (-225,6 ; 1244,2) à (-151,3 ; 1299,3)) sortait par le flanc. Il se replie maintenant le long de celui-ci (`Vitrages.retour`).
-- Paquet `havre` v21, 2 015 724 octets (v20 : 2 015 432), greffé : comparé maille par maille à la v20, seule `havre-verre` change (974 → 980 triangles). Pourquoi une greffe : `docs/lieux/havre.md`, T728.
+- Paquet `havre` v21, 2 015 724 octets (v20 : 2 015 432), greffé : comparé maille par maille à la v20, seule `havre-verre` change (974 → 980 triangles). Pourquoi une greffe : `docs/lieux/havre.md`, T731.
 - `npm run raccord -- havre amsterdam --sans-bati --ref=aucune` : `facade` passe ; 4 contrôles bloquants sur 16 (5 avant), tous des façades lointaines à 7–14 m (`loin-amsterdam-fin`, `amsterdam-repli-volumes`) : autre cause, B1028.
 - Regardé en jeu, avant et après : la rue aux quatre mêmes points, dans les deux sens ; les verrières en quatre vues, porte ouverte et fermée, sans différence vue.
 - B1033, panneau ouest : regardé depuis la cour de Rome et mesuré par rayons, il ne se voit de nulle part ; paquet inchangé (`havre.md`). Vues de `havre` vers `lazare`, `pepiniere` et `haussmann` regardées : rien en travers.
@@ -8670,7 +8671,7 @@ Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/perso
 ## T730 : la place de Clichy d'après les travaux (28 déc.)
 
 - Constat, dates et sources : `docs/details-clichy.md`, « Après les travaux » ; cause et pièges : `docs/lieux/clichy.md`, T730.
-- `clichy` v12 : six refuges, promenade, trottoirs du nord et du sud, trois voies rouvertes ; tout dans la fiche, `trottoirs_rendus` retiré. 1 502 880 octets (v11 : 1 489 140), 44 959 triangles au pire (44 379), 35 appels (35). `amsterdam` v13 rebâti pour sa vue lointaine, après la livraison T728 : 1 618 272 octets.
+- `clichy` v12 : six refuges, promenade, trottoirs du nord et du sud, trois voies rouvertes ; tout dans la fiche, `trottoirs_rendus` retiré. 1 502 880 octets (v11 : 1 489 140), 44 959 triangles au pire (44 379), 35 appels (35). `amsterdam` v13 rebâti pour sa vue lointaine, après la livraison T731 : 1 618 272 octets.
 - Regardé en jeu, avant et après : six vues à la caméra du jeu, 31 à 52 appels et 70 250 à 95 797 triangles à l'image (avant : 31 à 52 appels).
 - Contrôles : `check --lieu clichy amsterdam`, `raccord amsterdam clichy` (bon sur 17, 2 avis), 12 fichiers d'essais des deux lieux ; `t730-clichy` échoue sur v11.
 - Non vérifié : iPhone, temps d'image, vitest entier, `regression`, `multi`. Reste : panneaux, balises et feux des refuges, petit refuge rond, bac planté de l'ouest.

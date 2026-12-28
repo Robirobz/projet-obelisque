@@ -143,7 +143,7 @@ it('T663 : aucun triangle bâti du paquet n\'est dans le relevé des triangles j
   // T668 : huit triangles du relevé sont gardés autour de la porte d'amsterdam (`style.caches.garde`), le relevé datant de la rue fermée
   expect(vus).toBeGreaterThan(40000); expect(restes).toBe(8);
 });
-it('T663, T668b, T708, T728 : 59 787 triangles au pire endroit, raccords à amsterdam, à lazare et à pepiniere compris (59 622 sans le dernier)', () => {
+it('T663, T668b, T708, T731 : 59 787 triangles au pire endroit, raccords à amsterdam, à lazare et à pepiniere compris (59 622 sans le dernier)', () => {
   const r = controler(preparer(cat, paquet), ['budget-triangles'])['budget-triangles'];
   expect(r.valeur).toBeLessThanOrEqual(59787);
 });

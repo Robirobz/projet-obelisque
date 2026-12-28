@@ -1,4 +1,4 @@
-// T728 : le reflet posé derrière les verrières de la gare (`havre-verre`, tools/lieux/commun/vitrage.py) reste dans le bâtiment. Il dépassait
+// T731 : le reflet posé derrière les verrières de la gare (`havre-verre`, tools/lieux/commun/vitrage.py) reste dans le bâtiment. Il dépassait
 // de 15 m et dessinait une façade en travers de la rue d'Amsterdam, qu'on traversait (B1028).
 import { expect, it } from 'vitest';
 import { charger } from './lieu/index.mjs';
