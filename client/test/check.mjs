@@ -28,7 +28,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');  
 process.chdir(root);
 const opt = Object.fromEntries(process.argv.slice(2).map(a => { const m = a.match(/^--([^=]+)(?:=(.*))?$/); return m ? [m[1], m[2] ?? true] : [a, true]; }));
 const list = v => (typeof v === 'string' ? v.split(',').filter(Boolean) : []);
-const logDir = path.join(root, '..', 'qa', '.logs'); fs.mkdirSync(logDir, { recursive: true }); fs.rmSync(path.join(logDir, 'vitest.json'), { force: true });
+const logDir = path.join(root, '..', 'qa', '.logs'); fs.mkdirSync(logDir, { recursive: true }); for (const f of ['vitest.json', 'durees.json']) fs.rmSync(path.join(logDir, f), { force: true });
 
 const statePath = path.join(logDir, 'etat.json');
 function readState() { try { return JSON.parse(fs.readFileSync(statePath, 'utf8')); } catch { return null; } }
@@ -37,7 +37,7 @@ const node = f => ['node', [`test/${f}.mjs`]];
 const deuxCorps = f => ['sh', ['-c', `node test/${f}.mjs && node --import ./test/avec-paquet.mjs test/${f}.mjs`]];
 const STEPS = [
   { name: 'tsc', cmd: ['npx', ['tsc', '--noEmit']], fast: true },
-  { name: 'vitest', cmd: ['npx', ['vitest', 'run', '--reporter=default', '--reporter=json', '--outputFile.json=../qa/.logs/vitest.json', ...(typeof opt.lot === 'string' ? [`--shard=${opt.lot}`] : [])]], fast: true },
+  { name: 'vitest', cmd: ['npx', ['vitest', 'run', '--reporter=default', '--reporter=json', '--outputFile.json=../qa/.logs/vitest.json', '--reporter=./test/durees.mjs', ...(typeof opt.lot === 'string' ? [`--shard=${opt.lot}`] : [])]], fast: true },
   { name: 'build', cmd: ['npx', ['vite', 'build']], fast: true },
   { name: 'server', cmd: ['npm', ['run', 'build', '--prefix', '../server']], rapide: true },
   { name: 'chaud', cmd: ['node', ['test/chaud.mjs', ...(opt.vues ? ['--vues'] : [])]], rapide: true },   // T63 : banc chaud (accueil, préchauffage, hud, budgets)
@@ -265,9 +265,10 @@ else {
 // T223 : la durée des dix fichiers d'essai les plus longs, seule trace de ce qui pèse sur la machine de GitHub
 function lents() {
   try {
-    const j = JSON.parse(fs.readFileSync(path.join(logDir, 'vitest.json'), 'utf8'));
-    const t = j.testResults.map(f => [path.basename(f.name).replace(/\.test\.\w+$/, ''), (f.endTime - f.startTime) / 1000]).sort((a, b) => b[1] - a[1]).slice(0, 10);
-    return `      plus longs (s) : ${t.map(([n, d]) => `${n} ${d.toFixed(1)}`).join(', ')}`;
+    const t = Object.entries(JSON.parse(fs.readFileSync(path.join(logDir, 'durees.json'), 'utf8'))).sort((a, b) => b[1] - a[1]);
+    // T725 : sur un lot, toutes les durées, que `node test/lots.mjs <passage>` relit pour équilibrer les lots
+    const tout = opt.lot ? `\n      durées (s) : ${JSON.stringify(Object.fromEntries(t))}` : '';
+    return `      plus longs (s) : ${t.slice(0, 10).map(([n, d]) => `${n} ${d.toFixed(1)}`).join(', ')}${tout}`;
   } catch { return '      plus longs : rapport absent'; }
 }
 let failed = 0; const out = [];

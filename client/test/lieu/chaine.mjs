@@ -12,11 +12,19 @@ export function enVue(zones, a, b) {
   return [0, 8, -8].some(k => { const dx = b.x - b.ny * k - px, dy = b.y + b.nx * k - py, n = Math.ceil(Math.hypot(dx, dy) / 2); if (Math.hypot(dx, dy) >= VUE_M) return false;
     for (let i = 1; i < n; i++) if (!zones.some(z => dans(z, px + dx * i / n, py + dy * i / n, 0))) return false; return true; });
 }
-const dans = (z, x, y, m = 1) => z.aire.map(boiteAire).some(b => { const dx = x - b.x, dy = y - b.y, c = b.ca ?? 1, s = b.sa ?? 0; return Math.abs(dx * c + dy * s) <= b.hw - m && Math.abs(dy * c - dx * s) <= b.hh - m; });
+/** T725 : `boiteAire` gardée par boîte (le contrôle la demandait des millions de fois : 98 % de lieu.test.mjs). Les cinq nombres sont relus à
+ *  chaque fois : un essai peut abîmer une boîte sur place. */
+const BOITES = new WeakMap();
+const boite = b => { const g = BOITES.get(b); if (g && g.x === b[0] && g.y === b[1] && g.w === b[2] && g.h === b[3] && g.a === b[4]) return g.b;
+  const n = { x: b[0], y: b[1], w: b[2], h: b[3], a: b[4], b: boiteAire(b) }; BOITES.set(b, n); return n.b; };
+const dans = (z, x, y, m = 1) => z.aire.some(q => { const b = boite(q), dx = x - b.x, dy = y - b.y, c = b.ca ?? 1, s = b.sa ?? 0; return Math.abs(dx * c + dy * s) <= b.hw - m && Math.abs(dy * c - dx * s) <= b.hh - m; });
 /** Les liens (T500) d'un catalogue : { a, b, x, y, nx, ny }, de la zone `a` vers la zone `b`, qui le déclare. */
 export const liens = zones => zones.flatMap(b => (b.liens ?? []).map(l => ({ ...l, a: zones.find(z => z.nom === l.avec), b })));
 /** Deux boîtes d'aire ont-elles un point commun (à 2 m près, par points) ? */
-const recouvre = (z, q) => q.aire.some(([x, y, hw, hh, a = 0]) => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180), n = Math.ceil(hw), m = Math.ceil(hh);
+const recouvre = (z, q) => q.aire.some(([x, y, hw, hh, a = 0]) => {
+  // T725 : hors de portée de toutes les boîtes de z (cercles autour des boîtes), aucun point à essayer
+  if (!z.aire.some(b => Math.hypot(b[0] - x, b[1] - y) <= Math.hypot(b[2], b[3]) + Math.hypot(hw, hh) + 1)) return false;
+  const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180), n = Math.ceil(hw), m = Math.ceil(hh);
   for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) { const u = hw * (2 * i / n - 1), v = hh * (2 * j / m - 1); if (dans(z, x + u * c - v * s, y + u * s + v * c, 0)) return true; } return false; });
 /** T582 : ce qu'un carrefour (sa zone et les CHARGES_MAX - 1 voisines gardées) dessine au plus, somme des pires endroits de chaque paquet
  *  (bornes prudentes : la vue n'en voit jamais autant). Restent 20 appels et 110 000 triangles de la vue pour les gens, les voitures et le
