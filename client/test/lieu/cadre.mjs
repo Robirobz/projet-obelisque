@@ -66,6 +66,8 @@ function rayon(arbres, ox, oy, oz, dx, dy, dz, tmax, garde) {
 }
 
 const pousse = (T, S, pos, idx, suit) => { const n = idx ? idx.length : pos.length / 3; for (let k = 0; k < n; k++) { const i = (idx ? idx[k] : k) * 3; T.push(pos[i], -pos[i + 2], pos[i + 1]); if (k % 3 === 2) S.push(suit); } };
+/** T714 : les indices d'un maillage, moins ce que le voisin `avec` remplace une fois montré (`coupes` à clef « <voisin>/voisin », rangées à la fin ; `charger` a déjà ôté celles de `otes`). */
+const sansCoupe = (m, avec) => { if (!avec || !m.coupes) return m.idx; let fin = m.idx.length; const ote = []; for (const [cle, n] of m.coupes.filter(c => !(c[0] in (m.otes ?? {}))).reverse()) { if (cle.endsWith('/voisin') && cle.split('/')[0].split('-')[0] === avec) ote.push([fin - n * 3, fin]); fin -= n * 3; } return m.idx.filter((_, k) => !ote.some(([i, j]) => k >= i && k < j)); };
 const arbreDe = f => { const T = [], S = []; f(T, S); return new Arbre(new Float32Array(T), new Uint8Array(S)); };
 const FEUILLES = new Set(['ajoure', 'bois-arbre', 'peinture', 'bordure', 'nappe-eau']);
 /** T500 : les lieux du jeu qu'un lien joint à celui-ci. */
@@ -74,19 +76,19 @@ let lieux = null, sols = null; const pieces = new Map();
 /** Charge les paquets et range la géométrie : celle de chaque lieu, ses vues lointaines (`loin-`) et ses replis à part. */
 export async function chargerLieux() {
   if (lieux) return lieux; lieux = new Map();
-  for (const z of [...ZONES, ...HORS_JEU]) { const { cat, paquet } = await charger(z.nom), hauts = new Map(), arbre = f => arbreDe((T, S) => { for (const m of paquet.mailles) { const base = baseDe(paquet, m.mat);
+  for (const z of [...ZONES, ...HORS_JEU]) { const { cat, paquet } = await charger(z.nom), hauts = new Map(), arbre = (f, avec) => arbreDe((T, S) => { for (const m of paquet.mailles) { const base = baseDe(paquet, m.mat);
       if (m.modele || FEUILLES.has(base) || !f(m.nom)) continue;
       // la règle ne prend que les maillages de plus de 0,5 m ; la feuille de sol n'y est pas
       let h = hauts.get(m); if (h === undefined) { let lo = 1e9, hi = -1e9; const p = m.att.position.a; for (let i = 1; i < p.length; i += 3) { lo = Math.min(lo, p[i]); hi = Math.max(hi, p[i]); } hauts.set(m, h = hi - lo); }
-      pousse(T, S, m.att.position.a, base === 'sol' && !cat.pietons ? solPlat(m.att.position.a, m.idx) : m.idx, h <= 0.5 || base === 'sol' ? 0 : 1); } });
-    const repli = n => !!cat.repli?.includes(n);
+      pousse(T, S, m.att.position.a, base === 'sol' && !cat.pietons ? solPlat(m.att.position.a, sansCoupe(m, avec)) : sansCoupe(m, avec), h <= 0.5 || base === 'sol' ? 0 : 1); } });
+    const repli = n => !!cat.repli?.includes(n), propres = new Map();
     // T500 : la vue lointaine d'une zone liée (les `loin-` que celle-ci dit remplacer) se cache avec elle seule, pas avec un enfant
     // T710 : de même pour chaque enfant (`opera` en a deux) : ouvrir l'un ne cache pas la vue de l'autre, comme dans le jeu
     const liees = new Map([...porteLiens(z.nom), ...ZONES.filter(v => v.parent === z.nom).map(v => v.nom)].map(q => [q, new Set(ZONES.find(v => v.nom === q).remplace.filter(n => n.startsWith(`zone-${z.nom}-`)).map(n => n.slice(z.nom.length + 6)))]));
     // T684 : la vue d'une annexe vers un lieu pas encore au catalogue reste quand un enfant du lieu s'ouvre : seul ce voisin la cache
     for (const a of cat.annexes ?? []) if (!ZONES.some(v => v.nom === a.voisin)) liees.set(a.voisin, new Set(paquet.mailles.map(m => m.nom).filter(n => n.startsWith(`loin-${a.voisin}-`))));
     const lie = n => [...liees.values()].some(s => s.has(n));
-    lieux.set(z.nom, { nom: z.nom, cat, paquet, sim: paquet.sim, propre: arbre(n => !repli(n) && !n.startsWith('loin-') && !n.startsWith('porte')), repli: arbre(repli), loin: arbre(n => n.startsWith('loin-') && !lie(n)), liees: [...liees].map(([q, s]) => [q, arbre(n => n.startsWith('loin-') && s.has(n))]) });
+    lieux.set(z.nom, { nom: z.nom, cat, paquet, sim: paquet.sim, propre: avec => { if (!propres.has(avec)) propres.set(avec, arbre(n => !repli(n) && !n.startsWith('loin-') && !n.startsWith('porte'), avec)); return propres.get(avec); }, repli: arbre(repli), loin: arbre(n => n.startsWith('loin-') && !lie(n)), liees: [...liees].map(([q, s]) => [q, arbre(n => n.startsWith('loin-') && s.has(n))]) });
   }
   sols = arbreDe((T, S) => {
     const g = new THREE.ShapeGeometry(contoursLointains()), p = g.attributes.position; for (let k = 0; k < g.index.count; k++) { const i = g.index.getX(k); T.push(p.getX(i), p.getY(i), -0.06); if (k % 3 === 2) S.push(1); }
@@ -94,16 +96,16 @@ export async function chargerLieux() {
     // le fleuve et sa rive
     T.push(-600, -600, -5, 600, -600, -5, 600, -b, -5, -600, -600, -5, 600, -b, -5, -600, -b, -5); S.push(0, 0); });
   // la place : ses solides hauts, en boîtes (son décor ne se construit pas sans navigateur)
-  lieux.set('place', { nom: 'place', cat: null, sim: null, propre: arbreDe((T, S) => { for (const s of SOLIDS) { if (s.z < 1 || ['garee', 'lamp', 'edgelamp', 'pavilion'].includes(s.tag)) continue; const w = s.kind === 'circle' ? s.r * 0.85 : s.hw, h = s.kind === 'circle' ? s.r * 0.85 : s.hh, ca = s.ca ?? 1, sa = s.sa ?? 0;
+  lieux.set('place', { nom: 'place', cat: null, sim: null, propre: (a => () => a)(arbreDe((T, S) => { for (const s of SOLIDS) { if (s.z < 1 || ['garee', 'lamp', 'edgelamp', 'pavilion'].includes(s.tag)) continue; const w = s.kind === 'circle' ? s.r * 0.85 : s.hw, h = s.kind === 'circle' ? s.r * 0.85 : s.hh, ca = s.ca ?? 1, sa = s.sa ?? 0;
     const P = (u, v, z) => [s.x + u * w * ca - v * h * sa, s.y + u * w * sa + v * h * ca, z], quad = (a, b, c, d) => { T.push(...a, ...b, ...c, ...a, ...c, ...d); S.push(1, 1); };
-    for (const [u, v, u2, v2] of [[-1, -1, 1, -1], [1, -1, 1, 1], [1, 1, -1, 1], [-1, 1, -1, -1]]) quad(P(u, v, 0), P(u2, v2, 0), P(u2, v2, s.z), P(u, v, s.z)); quad(P(-1, -1, s.z), P(1, -1, s.z), P(1, 1, s.z), P(-1, 1, s.z)); } }) });
+    for (const [u, v, u2, v2] of [[-1, -1, 1, -1], [1, -1, 1, 1], [1, 1, -1, 1], [-1, 1, -1, -1]]) quad(P(u, v, 0), P(u2, v2, 0), P(u2, v2, s.z), P(u, v, s.z)); quad(P(-1, -1, s.z), P(1, -1, s.z), P(1, 1, s.z), P(-1, 1, s.z)); } })) });
   return lieux;
 }
 /** Ce qui est dessiné quand mon joueur est dans `z` et que `voisin` l'est aussi (ou rien). */
 function scene(z, voisin) {
   const l = lieux.get(z), v = voisin && lieux.get(voisin), cachees = [l, v].filter(Boolean).flatMap(q => q.cat?.remplace ?? []), cle = cachees.sort().join();
   if (!pieces.has(cle)) pieces.set(cle, arbreDe((T, S) => { for (const { nom, geo } of place()) if (!cachees.includes(nom)) pousse(T, S, geo.attributes.position.array, geo.index?.array, 1); }));
-  const r = [pieces.get(cle), sols, l.propre, lieux.get('place').propre]; if (v) r.push(v.propre);
+  const r = [pieces.get(cle), sols, l.propre(voisin ?? ''), lieux.get('place').propre()]; if (v) r.push(v.propre(z));
   for (const q of [l, v]) if (q?.cat) { if (q.cat.parent && ![z, voisin].includes(q.cat.parent)) r.push(q.repli); if (![z, voisin].some(n => n && lieux.get(n).cat?.parent === q.nom)) r.push(q.loin); for (const [n, a] of q.liees) if (![z, voisin].includes(n)) r.push(a); }
   return r;
 }
