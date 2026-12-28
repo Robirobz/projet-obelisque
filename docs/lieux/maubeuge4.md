@@ -83,4 +83,4 @@ Poteaux à 0,95 m ; rangées garées remises sur la chaussée (jusqu'à 0,42 m d
 
 ## Arceaux remis, fronts au mitoyen (B1049, B1047, 28 déc., paquet v8)
 
-Huit arceaux (six avant T710, cinq après) et trois vélos à prendre. À l'ouest, les fronts commencent au mitoyen du relevé, 0,5 m après la porte : la vue lointaine s'efface à 47 m de la voiture à 8 m/s, 54 m à 14 m/s, 47 m à 4 m/s (33,9 m avant), et `borneLoin` a disparu des essais. Restent ôtées : deux bornes. Causes et règle : `maubeuge.md`, « Restes ».
+Huit arceaux (six avant T710, cinq après) et trois vélos à prendre. À l'ouest, les fronts commencent au mitoyen du relevé, 0,5 m après la porte : la vue lointaine s'efface à 47 m de la voiture à 8 m/s, 54 m à 14 m/s, 47 m à 4 m/s (33,9 m avant), et `borneLoin` a disparu des essais. L'immeuble passé chez `maubeuge3` garde son ombre ici (`ombre_voisin`), sinon la chaussée était au soleil de 7 à 11 m après la porte. Restent ôtées : deux bornes. Causes et règle : `maubeuge.md`, « Restes ».

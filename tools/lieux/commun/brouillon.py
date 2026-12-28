@@ -270,7 +270,10 @@ class Brouillon:
         self.fronts_de(G)
         # T389 : fronts que le voisin dessine (milieu dans une boîte du jeu)
         j = self.rl.jeu if self.rl else lambda x, y: (x, y); au_voisin = lambda g: any(a < x < c and b < y < e for a, b, c, e, *t in self.st.get('fronts_au_voisin', []) for x, y in [VS.tourne(*j((g[0] + g[2]) / 2, (g[1] + g[3]) / 2), (a + c) / 2, (b + e) / 2, -t[0]) if t else j((g[0] + g[2]) / 2, (g[1] + g[3]) / 2)])
-        for q in {q for g in G for _, _, q in g[8]}:                              # ombre de chaque immeuble, par bandes de 4 m
+        # B1047, `style.ombre_voisin` [[x, y], …] du lieu : un immeuble du relevé que le voisin dessine, mais dont l'ombre tombe ici
+        de_loin = {k for d in self.st.get('ombre_voisin', []) for k, (c, _) in enumerate(p.immeubles) if dedans(c, *d)}
+        if len(de_loin) < len(self.st.get('ombre_voisin', [])): raise SystemExit('ombre_voisin : un point n’est dans aucun immeuble du relevé')
+        for q in {q for g in G for _, _, q in g[8]} | de_loin:                    # ombre de chaque immeuble, par bandes de 4 m
             c = p.immeubles[q][0]; h = FC.haut_maison(max(2, min(7, self.etages(q)))) if not any(q in [m[2] for m in g[8]] and g[6] != 'N' for g in G) else 16.0
             if q in self.tenus: h = 8.0                                       # T384 : ses maisons portent leur ombre, chacune à sa hauteur
             xs = [v[0] for v in c]

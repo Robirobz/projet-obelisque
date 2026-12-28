@@ -8807,13 +8807,13 @@ Le reste à 4 m comprend le joueur, qui bouge entre les deux images. Image enti�
 
 **Mobilier, avant T710 → après T710 → maintenant** (solides des paquets) : `maubeuge3` feux 9 → 8 → 9, corbeilles 13 → 7 → 13, réverbères 27 → 25 → 27 ; `fayette`, `peletier`, `maubeuge1` un réverbère revenu chacun ; `peletier`, `maubeuge1`, `maubeuge2` une corbeille. Arceaux : `fayette` 0 → 0 → 1, `peletier` 4, `maubeuge1` 12, `maubeuge2` 15 → 15 → 16, `maubeuge3` 7 → 7 → 8, `maubeuge4` 6 → 5 → 8. Vélos de `maubeuge4` : 3 → 1 → 3. Restent ôtées, à raison : dix bornes (moins de 0,95 m de passage) et quatre voitures (B1018).
 
-**Vue lointaine de `maubeuge4`, à l'aller** (banc `t655-portes`) : 47 m à 4 et 8 m/s, 54 m à 14 m/s, contre 33,9 m (29 à pied). `npm run raccord` : 48 m en voiture, 40 m à pied. Marge éprouvée en faussant le compte d'étapes du banc (1 100 au lieu de 1 541) : 44 m à 4 m/s, 41 m à 14 m/s. `borneLoin` est ôté.
+**Vue lointaine de `maubeuge4`, à l'aller** (banc `t655-portes`) : 47 m à 4 et 8 m/s, 54 m à 14 m/s, contre 33,9 m (29 à pied). `npm run raccord` : 48 m en voiture, 40 m à pied. Marge éprouvée en faussant le compte d'étapes du banc (1 100 au lieu de 1 541) : 44 m à 4 m/s, 41 m à 14 m/s. `borneLoin` est ôté. **Piège** : l'immeuble laissé au voisin ne portait plus d'ombre ici, une bande de soleil barrait la rue à la porte (vue à la capture) ; `ombre_voisin` la rend, la chaussée est au ton de la v7 ; essai dans `t656-raccord`.
 
 **Essais** : `t710-suites` couvre les arceaux et seize pièces remises ; sur les paquets d'avant, 21 échecs sur 47.
 
 **Autres lieux.** `brouillon.py` est commun : dix-huit lieux de ville rebâtis hors du dépôt avec l'ancien puis le nouveau code (rien de livré). Le paquet change à cause de cette règle pour douze : `tronchet`, `amsterdam`, `garnier`, `havre`, `augustin`, `malesherbes`, `vignon`, `pepiniere`, `georgev`, `elysees`, `etoile`, `rondpoint` ; pareil pour `haussmann`, `opera`, `mathurins`, `clichy`, `vendome`, `champs`. Seul `opera` se rebâtit à l'identique du paquet livré ; les dix-sept autres en différaient déjà avec l'ancien code. Les autres (`louvre`, `carree`, `carrousel`, `tuileries`, `rivoli`, `rohan`, `quai`, `galerie`, `lazare`, `madeleine`, `royale`) ont un constructeur qui n'appelle pas ce mobilier. Au prochain bâti d'un de ces lieux, relire son mobilier.
 
-**Coût** (B1047, B1049, B1050 ; `lieu.mjs`, triangles au pire, avant → après) : `fayette` 44 097 → 44 189, `peletier` 41 042 → 41 177, `maubeuge1` 45 449 → 45 582, `maubeuge2` 38 648 → 38 691, `maubeuge3` 44 607 → 44 914, `maubeuge4` 48 968 → 48 741. Paquets : +2,5 Ko au plus (`maubeuge3`), −1 Ko pour `maubeuge4`. Pas de matière ni de shader nouveau ; temps d'image non mesuré.
+**Coût** (B1047, B1049, B1050 ; `lieu.mjs`, triangles au pire, avant → après) : `fayette` 44 097 → 44 189, `peletier` 41 042 → 41 177, `maubeuge1` 45 449 → 45 582, `maubeuge2` 38 648 → 38 691, `maubeuge3` 44 607 → 44 914, `maubeuge4` 48 968 → 48 741. Paquets : +2,4 Ko au plus (`peletier`), −1 Ko pour `maubeuge4`. Pas de matière ni de shader nouveau ; temps d'image non mesuré.
 
 ## B1051 : au repos, un arbre est entier ou parti (28 déc.)
 

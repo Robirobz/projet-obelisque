@@ -733,6 +733,12 @@
         ],
         "demi": true
       },
+      "ombre_voisin": [
+        [
+          -14,
+          -6
+        ]
+      ],
       "fronts_net": [
         [
           -180,
