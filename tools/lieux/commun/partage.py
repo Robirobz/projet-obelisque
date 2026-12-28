@@ -110,7 +110,7 @@ def construire(nom, fiche):
         RA.barriere(Repere(P, g['x'] + g['nx'] * 0.45, g['y'] + g['ny'] * 0.45, math.atan2(g['ny'], g['nx']) - math.pi / 2), *L['barriere'], 0.0); tout.append(dict(nom='porte-' + L['enfant'], mat='vcFlat', m=P, plans=1))
         tout = LM.partager(L, tout, copies, solides, lambda: ReliefRenvoi(B.O, (1, 1, 1), RENVOI, 0.4), troncs=poses)
         for e in tout: e['plans'] = 1
-    ff = os.path.join(F.LIEUX, nom, 'fiche.json'); j = json.load(open(ff, encoding='utf-8')); j['catalogue']['aire'] = aire; open(ff, 'w', encoding='utf-8').write(json.dumps(j, ensure_ascii=False, indent=2) + '\n')
+    ff = os.path.join(F.LIEUX, nom, 'fiche.json'); j = json.load(open(ff, encoding='utf-8')); j['catalogue']['aire'] = aire; F.ecrire(ff, json.dumps(j, ensure_ascii=False, indent=2) + '\n')
     return {'aire': aire, 'solides': solides, 'trottoirs': trottoirs}, vie, tout + [e for e in mailles if e.get('modele') and not e['nom'].startswith('du-voisin-')], textures, mats, {**comptes, 'solides': len(solides), 'arbres': int((d > 0).sum())}, copies
 
 
