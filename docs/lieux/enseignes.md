@@ -4,16 +4,17 @@ Décision du propriétaire (26 déc.), après les grands magasins du boulevard :
 
 ## Le relevé (étape b)
 - **Qui est là** : `shop`, `amenity`, `tourism`, `office`, `name` et `brand` du relevé OpenStreetMap, avec l'adresse et la date de la donnée ; recoupés par des photos de moins de deux ans (Panoramax, Wikimedia Commons, Mapillary) et par le site du commerce. Un commerce fermé ou changé : prendre l'actuel. **Ni Google Maps ni Street View.**
-- **Un tableau par lieu** dans `docs/details-<nom>.md` : position et longueur de façade, métier, nom réel, nom du jeu, teintes mesurées (devanture, store, lettres, lumière), forme et place de l'enseigne, ce que montre la vitrine, source et date. Les vrais noms ne sont écrits que là : ni dans le jeu, ni dans le code, ni dans un nom de fichier ou d'essai.
+- **Un tableau par lieu** dans `docs/details-<nom>.md` : position et longueur de façade, métier, nom réel, nom du jeu, teintes mesurées (devanture, store, lettres, lumière), forme et place de l'enseigne, ce que montre la vitrine, source et date. Le vrai nom d'une **marque** n'est écrit que là : ni dans le jeu, ni dans le code, ni dans un nom de fichier ou d'essai. Un petit indépendant garde son vrai nom dans le jeu, marqué « (réel) » à la colonne du jeu.
 - **Trier** : devant les vues principales et les plus connus, enseigne et vitrine propres ; les autres, métier et couleurs justes avec un nom court ; le reste, devanture ordinaire à la bonne teinte.
 
 ## Le nom et le dessin
-- Un nom **proche mais différent**, qu'on reconnaît par clin d'œil (« Galeries Fayolette », « Le Printanier »). Chercher sur le web qu'aucun commerce ne le porte ; le registre INPI refuse les robots, donc noter « à vérifier à la main ».
+- **Marque connue** (propriétaire, 28 déc. 2026, T722 ; remplace « deux lettres et deux sons au moins ») : **une ou deux lettres d'écart avec le vrai nom, jamais identique** (« Franpris », « Starbocks »), plutôt un petit jeu de mots (« Bûcheron », « Petit Gâteau »). Plus loin seulement si le jeu de mots fait reconnaître l'enseigne d'un coup : « Leroy Mage », « Carrouf ».
+- **Une marque, un nom, partout** : la table unique de `commerces.md`, « Les marques », passe avant tout. Une marque absente y est ajoutée d'abord, puis recopiée dans le tableau du lieu.
+- Le nom choisi ne doit pas être celui d'un autre vrai commerce du même métier : chercher sur le web ; le registre INPI refuse les robots, donc noter « à vérifier à la main ».
 - **Reprendre** : couleurs, matière de la devanture, proportions et place de l'enseigne, genre de lettres (fines, grasses, à empattements), éclairage, ambiance de vitrine.
 - **Dessiner nous-mêmes** lettres et emblème. Jamais le vrai nom, le vrai logo, un décalque, un monogramme ou un motif déposé identique, un slogan, un personnage, une vraie affiche, ni un produit copié.
-- **Un petit commerce indépendant ou au nom d'une personne** n'est pas une marque connue : garder métier et couleurs, avec un nom tout à fait inventé.
+- **Petit indépendant** (propriétaire, 28 déc. 2026 : « Les petits indépendants peuvent être listés tel quel ») : une seule boutique ou une toute petite maison du quartier, ni chaîne, ni marque connue, ni luxe : **son vrai nom, tel que sur la rue**. Seulement si le relevé (OSM ou photo) le donne ; non lu, incertain, fermé : nom inventé. Dans le doute, c'est une marque. Jamais son logo, son emblème ni son affiche ; rien de moqueur dans la vitrine ou à côté du nom. Pharmacies, soins, écoles, culte, ambassades et banques sans nom propre gardent le nom de métier.
 - Jamais de moquerie ni de texte qui nuise au vrai commerce. Écoles, lieux de culte et de soin, ambassades : aucun détournement, un nom de métier neutre (« Pharmacie », « Banque ») suffit.
-- Un même vrai commerce a le même nom partout : regarder d'abord `commerces.md` et la liste d'`enseignes.py`.
 - La mention « enseignes inventées, sans lien avec des marques existantes » reste au README. Une imitation peut être contestée même avec un autre nom : à revoir si le jeu rapporte un jour de l'argent, ou si un commerce le demande (l'enseigne se retire en changeant une ligne).
 
 ## La fabrication (étape c, sujet 2)

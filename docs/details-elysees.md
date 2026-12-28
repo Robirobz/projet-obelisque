@@ -15,45 +15,45 @@ x et côté (N, S) du relevé. **L** : longueur de façade en mètres [E], écar
 
 |x|Réel|Jeu|L|Teintes|
 |---|---|---|---|---|
-|-1018 N|Bacha Coffee|Bacha-Bouche Café|12|orange, or|
-|-1030 N|Galerie Elysées-26|Galerie Vingt-Huit|12|pierre, noir|
-|-1066 N|Unisex|Comptoir Uni|17|noir, blanc|
-|-1083 N|Foot Locker|Pied à Terre|14|noir, rouge|
-|-1097 N|Lululemon|Loulou Citron|13|blanc, rouge|
-|-1110 N|Salomon|Salamandre|13|noir, blanc|
-|-1123 N|Calvin Klein|Alvin Cléon|13|blanc, noir|
-|-1145 N|Levi's|Lévrier Jeans|20|rouge, blanc|
-|-1170 N|Lacoste|La Cotière|17|vert, blanc|
-|-1187 N|Lancôme|Lanterne|6|noir, or|
-|-1193 N|Mun|Belvédère|6|bois, noir|
-|-1218 N|Dior|Diaurel|16|gris perle, blanc|
-|-1234 N|Chanel|Chanterel|13|noir, blanc|
-|-1247 N|Monoprix|Monoprune|13|rouge, blanc|
-|-1283 N|Tiffany & Co|Tiphaine & Fils|7|turquoise pâle, blanc|
-|-1290 N|Mauboussin|Mont Boisseau|7|noir, blanc|
-|-1302 N|Le 66|Le Soixante|12|noir, blanc|
-|-1319 N|Guerlain|Guirlande|15|noir, or|
-|-1334 N|Sephora|Séphirine|15|noir et blanc rayé|
-|-1364 N|Zara|Zarabelle|16|blanc, noir|
-|-1380 N|Tissot|Tisserand|16|rouge, blanc|
-|-1404 N|Brioche Dorée|La Miche Blonde|10|brun, jaune|
-|-1414 N|Hermès|Héraldine|10|orange, brun|
-|-1414 N|Draeger|Papeterie Traineau|10|ivoire, noir|
-|-1435 N|86 Champs|Le Quatre-Vingts|20|vert pâle, or|
+|-1018 N|Bacha Coffee|Pacha Coffee|12|orange, or|
+|-1030 N|Galerie Elysées-26|Galerie Elysées-26 (réel)|12|pierre, noir|
+|-1066 N|Unisex|Unisex (réel)|17|noir, blanc|
+|-1083 N|Foot Locker|Foot Looker|14|noir, rouge|
+|-1097 N|Lululemon|Lulumelon|13|blanc, rouge|
+|-1110 N|Salomon|Saumon|13|noir, blanc|
+|-1123 N|Calvin Klein|Calvin Clean|13|blanc, noir|
+|-1145 N|Levi's|Elvi's|20|rouge, blanc|
+|-1170 N|Lacoste|Lacôte|17|vert, blanc|
+|-1187 N|Lancôme|Lancône|6|noir, or|
+|-1193 N|Mun|Mune|6|bois, noir|
+|-1218 N|Dior|D'or|16|gris perle, blanc|
+|-1234 N|Chanel|Chenal|13|noir, blanc|
+|-1247 N|Monoprix|Monopris|13|rouge, blanc|
+|-1283 N|Tiffany & Co|Tiffanie & Co|7|turquoise pâle, blanc|
+|-1290 N|Mauboussin|Maubousson|7|noir, blanc|
+|-1302 N|Le 66|Le 67|12|noir, blanc|
+|-1319 N|Guerlain|Guerlaine|15|noir, or|
+|-1334 N|Sephora|Séphola|15|noir et blanc rayé|
+|-1364 N|Zara|Zaza|16|blanc, noir|
+|-1380 N|Tissot|Tissu|16|rouge, blanc|
+|-1404 N|Brioche Dorée|Brioche Adorée|10|brun, jaune|
+|-1414 N|Hermès|Thermès|10|orange, brun|
+|-1414 N|Draeger|Braeger|10|ivoire, noir|
+|-1435 N|86 Champs|68 Champs|20|vert pâle, or|
 |-1460 N|Foncière Lyonaise|Banque|20|gris, blanc|
-|-1077 S|Onitsuka Tiger|Onikawa|20|jaune, noir|
-|-1177 S|Café di Roma|Café des Fontaines|8|rouge, crème|
-|-1185 S|Maje|Mauve|8|blanc, noir|
+|-1077 S|Onitsuka Tiger|Onitsuka Tigre|20|jaune, noir|
+|-1177 S|Café di Roma|Café di Rome|8|rouge, crème|
+|-1185 S|Maje|Mage|8|blanc, noir|
 |-1196 S|BNP Paribas|Banque|11|vert, blanc|
-|-1227 S|L'Alsace|La Cigogne|20|rouge, bois|
-|-1247 S|Five Guys|Cinq Compères|17|rouge, blanc|
-|-1264 S|Renault|Renaudot|17|noir, jaune|
-|-1293 S|J.M. Weston|Bottier Vestale|20|bois, vert sombre|
-|-1340 S|Arabian Oud|Essences d'Ambre|20|brun, or|
-|-1373 S|Paco Rabanne|Pablo Ruban|10|argent, noir|
-|-1383 S|On Paris|Allure Paris|10|blanc, noir|
-|-1394 S|Rolex|Rolvix|11|vert, or|
-|-1408 S|Dubail|Dubosquet|13|bleu nuit, or|
-|-1421 S|IWC|Horloger du Nord|5|noir, blanc|
-|-1426 S|Canada Goose|Oie du Grand Nord|5|blanc, rouge|
-|-1445 S|Ladurée|Ladorinette|19|vert pâle, or|
+|-1227 S|L'Alsace|L'Alsacia|20|rouge, bois|
+|-1247 S|Five Guys|Five Gars|17|rouge, blanc|
+|-1264 S|Renault|Renaud|17|noir, jaune|
+|-1293 S|J.M. Weston|J.M. Western|20|bois, vert sombre|
+|-1340 S|Arabian Oud|Arabian Wood|20|brun, or|
+|-1373 S|Paco Rabanne|Paco Cabanne|10|argent, noir|
+|-1383 S|On Paris|Oh Paris|10|blanc, noir|
+|-1394 S|Rolex|Relax|11|vert, or|
+|-1408 S|Dubail|Dubaï|13|bleu nuit, or|
+|-1421 S|IWC|IVC|5|noir, blanc|
+|-1426 S|Canada Goose|Canada Gousse|5|blanc, rouge|
+|-1445 S|Ladurée|Ladorée|19|vert pâle, or|

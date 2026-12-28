@@ -24,28 +24,28 @@ Noms réels écrits ici seulement. **T625 : 20 devantures posées** (`commun/bou
 
 | x ; y | Métier | Nom réel | Nom du jeu | Date OSM |
 |---|---|---|---|---|
-| -651 ; 74 | restaurant, 10 bis av. des Champs-Élysées | Club Marigny | Cercle des Saltimbanques | 2025-07 |
-| -710 ; 119 | restaurant, 41 av. Gabriel | Le Laurent | Pavillon des Glycines | 2026-10 |
-| -861 ; 107 | restaurant, 3 av. Matignon | Matignon | Les Tilleuls | 2026-10 |
+| -651 ; 74 | restaurant, 10 bis av. des Champs-Élysées | Club Marigny | Club Marigny (réel) | 2025-07 |
+| -710 ; 119 | restaurant, 41 av. Gabriel | Le Laurent | Le Laurence | 2026-10 |
+| -861 ; 107 | restaurant, 3 av. Matignon | Matignon | Matignon (réel) | 2026-10 |
 | -874 ; 98 | pharmacie | Pharmacie Matignon | Pharmacie | 2026-10 |
 | -976 ; 117 | pharmacie | Pharmacie du Rond-Point | Pharmacie | 2026-07 |
-| -904 ; 93 | restaurant | Kokohana | Sakura Nami | sans |
-| -908 ; 119 | restaurant | Kinugawa Matignon | Kiyomizu | sans |
-| -969 ; 102 | restaurant | Le Carré Élysée | La Table du Square | sans |
-| -940 ; 111 | supérette, 4 av. F.-D.-Roosevelt | Franprix | Francmarché | sans |
-| -864 ; -119 | couture | Stéphane Rolland | Maison Aurelle | sans |
-| -866 ; 109 | couture | Hayari Couture | Atelier Saphir | sans |
+| -904 ; 93 | restaurant | Kokohana | Kokohana (réel) | sans |
+| -908 ; 119 | restaurant | Kinugawa Matignon | Kinugava | sans |
+| -969 ; 102 | restaurant | Le Carré Élysée | Le Carré Élysée (réel) | sans |
+| -940 ; 111 | supérette, 4 av. F.-D.-Roosevelt | Franprix | Franpris | sans |
+| -864 ; -119 | couture | Stéphane Rolland | Stéphane Rollant | sans |
+| -866 ; 109 | couture | Hayari Couture | Hayati Couture | sans |
 | -871 ; -103 | audition | Grandaudition | Audition | 2026-12 |
-| -878 ; -87 | couture | Elie Saab | Aline Sorel | 2026-12 |
-| -883 ; 86 | maroquinerie | Polène | Corolle | sans |
-| -914 ; -91 et -935 ; -131 | couture | Gucci | Gucielli | 2026-10 |
-| -928 ; 87 | mode | Carven | Corvelle | sans |
-| -929 ; -117 | couture | Jacquemus | Jacinthe | 2026-10 |
-| -946 ; 124 | mode homme | La maison de l'homme | L'Élégant | sans |
-| -956 ; 68 | mode, 12 Rond-Point | Zadig & Voltaire | Candide & Rousseau | sans |
-| -967 ; -73 | maison de ventes | Artcurial | Les Enchères du Rond-Point | 2026-10 |
-| -979 ; -120 | couture | Marni | Ombeline | 2026-10 |
-| -984 ; -129 | couture | Balenciaga | Balustrade | 2026-10 |
+| -878 ; -87 | couture | Elie Saab | Elie Raab | 2026-12 |
+| -883 ; 86 | maroquinerie | Polène | Pollen | sans |
+| -914 ; -91 et -935 ; -131 | couture | Gucci | Glucci | 2026-10 |
+| -928 ; 87 | mode | Carven | Carvène | sans |
+| -929 ; -117 | couture | Jacquemus | Jacquemuse | 2026-10 |
+| -946 ; 124 | mode homme | La maison de l'homme | La maison de l'homme (réel) | sans |
+| -956 ; 68 | mode, 12 Rond-Point | Zadig & Voltaire | Zadig & Volontaire | sans |
+| -967 ; -73 | maison de ventes | Artcurial | Artcordial | 2026-10 |
+| -979 ; -120 | couture | Marni | Mardi | 2026-10 |
+| -984 ; -129 | couture | Balenciaga | Balanciaga | 2026-10 |
 
 ## Œuvres à ne pas dessiner sans accord
 

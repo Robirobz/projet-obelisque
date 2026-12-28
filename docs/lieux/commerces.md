@@ -10,77 +10,249 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 - **Rien vu** : boulevard Haussmann au sud entre s 290 et 440, bout nord-ouest de la rue Royale, arcades de Rivoli, intérieur du passage du Havre.
 - Travaux et palissades vus sur les photos : ne pas les dessiner.
 
-## Les noms
-En **gras** : cherché sur le web et au registre des sociétés, aucun commerce du même métier trouvé. T553 a remplacé 48 noms qui ne changeaient qu'une lettre ou un son : au moins une syllabe diffère, et `t553-commerces.test.mjs` refuse un écart de moins de deux lettres, ou de deux sons (T571 : consonnes doubles, muettes, `c`/`k`, voyelles longues ramenées au même signe). T571 a changé trois noms qui sonnaient trop comme le vrai, ou en reprenaient l'emblème ; T574 les deux derniers. Les autres : registre seul, sans homonyme du même métier relevé, ou nom trop courant pour conclure (« Pain d'Épice »). **La base des marques de l'INPI refuse les robots : tout est à vérifier à la main** avant que le jeu rapporte de l'argent.
+## Les marques : table unique (T722)
+**Décision du propriétaire (28 déc. 2026)** : « Il faut être vachement plus proche du mot d'origine. Genre 1 lettre ou deux de diff max sauf si ça s'y prête bien comme Leroy merlin en Leroy mage car on reconnaît très bien l'enseigne et le jeu de mot est bien. » Avant elle, le même jour : « Carrefour doit être renommé carrouf partout. Carrouf city, carrouf market... ». Ajustement, le même jour : « Les petits indépendants peuvent être listés tel quel », et quatre noms choisis par lui : Décathlan, Burger Kinq, Quik, Oranje. Le tout remplace la règle de T553 et T571 (deux lettres et deux sons d'écart au moins).
 
+- **Cette table est la source de tous les lieux**, présents et à venir : une marque connue y a un seul nom, à une ou deux lettres du vrai (accents, espaces, ponctuation et casse ne comptent pas), jamais identique. Les tableaux par lieu le recopient ; `t553-commerces.test.mjs` compare tout.
+- **Jeu de mots** (écart plus grand admis, marque reconnue d'un coup d'œil) : en *italique*. Rien d'autre n'y entre sans le propriétaire.
+- **Entre parenthèses** : la part du vrai nom que l'enseigne n'écrit pas. Une enseigne peut ajouter son métier ou sa place (« Hôtel Faucon », « Café Faucon », « Hayati Parfums ») ; les grands magasins gardent « Lafayotte Gourmet » et « Lafayotte Maison » sur leurs façades.
+- **Petit indépendant** (une seule boutique ou une toute petite maison du quartier ; ni chaîne, ni marque connue, ni luxe) : **son vrai nom, tel que sur la rue**, marqué « (réel) » dans les tableaux par lieu, dans nos lettres, sans son logo ni rien de moqueur. Seulement si le relevé (OSM ou photo) donne le nom ; nom non lu, incertain, fermé : le nom d'avant reste. Dans le doute, c'est une marque : elle entre dans la table.
+- **Sans nom propre** : banques, pharmacies, écoles, soins, culte, ambassades, bureaux et agences d'intérim gardent un nom de métier. Le siège de banque du boulevard garde son nom d'avant (Société Généreuse).
+- **Recherche** (28 déc., moteur de recherche, quelques noms à risque seulement) : écartés parce que portés par un vrai commerce du même métier ou trop près de lui : Alliance (assurance), Francia (immobilier), Planète Sushi. Les autres noms n'ont pas été cherchés un par un, et **la base des marques de l'INPI refuse les robots : tout est à vérifier à la main** avant que le jeu rapporte de l'argent. À une lettre du vrai nom, le risque de contestation est plus grand qu'avant : `enseignes.md`.
+
+### Courses et maison du quotidien
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |
 |---|---|---|---|---|---|
-| Maxim's | **Maximin's** | Minim's | Minimin's | Christofle | Christorelle |
-| Lalique | **Laliane** | Bernardaud | Bernardouin | Saint-Louis | Saint-Lothaire |
-| Bonpoint | Bon Pompon | Breitling | Breitwald | Marli | Marliane |
-| Audemars Piguet | Audemont Piguel | Gucci | **Gucielli** | Villeroy & Boch | Villebois & Brosch |
-| A.P.C. | A.P. Coton | Chanel | **Chanterel** | Dior | Diaurel |
-| Daum & Haviland | Dauphin & Avilonne | Herbelin | Herberine | Iro | Irolie |
-| Rolex | Rolvix | Wempe | Wemperlé | Ladurée | **Ladorinette** |
-| Gérard Darel | **Gaspard Dentelle** | Vilebrequin | Grande Manivelle | Marina Rinaldi | Marina Rinelli |
-| Massimo Dutti | Maximo Duetti | Ralph Lauren | Ralf Laurier | Lucas Carton | Lucas Carafon |
-| Tesla | Tesselia | Samsung | Samsonnet | Fauchon | **Faucheval** |
-| L'Écluse | L'Éclusette | Prunier | Prunelier | Caviar Kaspia | La Kaspienne |
-| Mariage Frères | Mariage Cousins | Maison de la Truffe | Maison Truffier | LDLC | Eldélo |
-| Leroy Merlin | Leroy Mage | Darty | Dartigo | Kenzo | Kenzaro |
-| Decathlon | **Heptathlon** | Marella | Marellina | Figaret | Figarolle |
-| Oysho | Oyshana | Kujten | Kujtali | Michel Cluizel | Cluzeraie |
-| Saint James | **Saint-Corentin** | COS | Kozème | Petit Bateau | **Bambin Baleine** |
-| Ikks Junior | Iksolo Junior | Jacadi | Jacadabra | Arthur | **Roi Artus** |
-| Etam | **Étamine** | Aubade | **Sérénade** | Princesse tam.tam | Princesse Tic-Tac |
-| Sabon | Savonine | Comptoir des Cotonniers | **Comptoir des Lainiers** | Marionnaud | Marionnette |
-| Pain de Sucre | Pain d'Épice | Eres | Érénie | Carel | Carélise |
-| Madura | Madurelle | Falconeri | Falconetta | La Bagagerie | La Sacocherie |
-| Le Creuset | **Le Chaudron** | Palais des Thés | Palais des Tisanes | Bolia | Bolivelle |
-| Bleu Forêt | Bleu Clairière | Rosa Clará | Rosa Clarence | Natalys | Natalune |
-| Eden Park | Éden Square | Café Coton | Café Lin | Pret A Manger | Prêt à Grignoter |
-| Venchi | Venchetto | JD Sports | Jadis Sports | Paul | Paulino |
-| Bocage | Bosquet | bulthaup | Bultenhof | Pop Mart | **Pop Kermesse** |
-| & Other Stories | & Other Tales | Adidas | **Adelias** | Zara | **Zarabelle** |
-| Mango | Manguier | HEMA | **Helmia** | Caroll | Carolombe |
-| Morgan | Morganelle | Orange | **Mandarine** | Flying Tiger Copenhagen | **Le Lynx Volant** |
-| Krispy Kreme | **Croquignole** | Fnac | Frénac | Geox | Géodix |
-| Dr. Martens | Dr Marteau | Burger King | **Burger Marquis** | Drinks&Co | Verres & Co |
-| Le Pain Quotidien | Le Pain du Jour | Brasserie Mollard | Brasserie Morillard | KFC | Crousti-Bec |
-| Starbucks | **Starbrick Coffee** | Okaïdi | Okili | FedEx | Fastex |
-| Damart | Damarine | Payot | Payolette | GrandOptical | Grand'Optique |
-| Aroma-Zone | Aroma-Sphère | Éric Bompard | Bomperche | La Vie Claire | La Vie Verte |
-| Le Chat Bleu | Le Chien Bleu | Nicolas | **Nicodème** | Clarks | Clarkelin |
-| Afflelou | Affleury | La Compagnie du Lit | **La Compagnie des Songes** | Renault | **Renaudot** |
-| Voisin | Voisinage | Monoprix | **Monoprune** | Maison de la Literie | Maison de la Couette |
-| Guerlain | Guirlande | Tempur | Tempérance | Ilva | Ilvanelle |
-| Slowear | Le Temps Lent | Louis Pion | Pivoinet | Luca Faloni | Lucien Falaise |
-| Café Lapérouse | Café des Amiraux | Smith&Son | Smythe & Daughter | Galeries Lafayette Gourmet | Galeries Fayolette Gourmet |
-| Société Générale | **Société Généreuse** | Galeries Lafayette Maison | Galeries Fayolette Maison | H&M | **Henri & Mila** |
-| Sephora | **Séphirine** | Bottega Veneta | Bottega Laguna | Uniqlo | **Unikoto** |
-| Lindt | Lindemont | Nespresso | Nectarino | Fragonard | Fragolin |
-| Apple Store | Reinette Store | Café de la Paix | Café de l'Entente | Lancel | Lancelot |
-| Swatch | Tictoc | Camper | Campagnol | Intimissimi | Intimella |
-| Manoukian | Malounian | Claudie Pierlot | Claudine Perlette | Amorino | Amandino |
-| Pathé Palace | Cinéma Palatin | Paris Story | Paris Raconté | Le Chocolat Alain Ducasse | Le Cacaoyer |
+| Carrefour City | *Carrouf City* | Carrefour Market | *Carrouf Market* | Carrefour Express | *Carrouf Express* |
+| Monoprix | Monopris | Monop' | Monopo' | Franprix | Franpris |
+| Biocoop | Biocoup | Naturalia | Naturalio | Nicolas | Ricolas |
+| PrimaPrix | Primapris | Mon-marché.fr | Ton-marché.fr | NOUS anti-gaspi | VOUS anti-gaspi |
+| La Vie Claire | La Vie Éclaire | Au Forum du Bâtiment | Au Forum du Bâtimant |   |   |
 
-Même commerce, même nom partout (Paulino et Prêt à Grignoter servent deux fois). Les indépendants, et les maisons au nom d'une personne peu connue, ont un nom inventé, donné dans les tableaux et cherché au registre des sociétés seulement. Banques et pharmacies : « Banque », « Pharmacie ».
-Écartés, car déjà pris : Herbemont, Herbelune, Payotine, Bolinette, Morgane, Tempora, Maillon, Kenzou, La Malletterie, Damaris, Clerks, Burger Baron, Heima, Prêt à Goûter, Prêt à Croquer, Le Comptoir du Malt, Mariella, L'Échappée, L'Arceau, Le Mirador, Le Moussaillon.
+### Grands magasins
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Galeries Lafayette | Galeries Lafayotte | Galeries Lafayette Gourmet | Galeries Lafayotte Gourmet | Galeries Lafayette Maison | Galeries Lafayotte Maison |
+| Le Printemps | Le Primetemps | Benlux | Benluxe | Le 66 | Le 67 |
+| 86 Champs | 68 Champs |   |   |   |   |
+
+### Équipement, culture, services de rue
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Fnac | Fnak | Darty | Darti | Leroy Merlin | *Leroy Mage* |
+| Normal | Anormal | HEMA | Théma | Flying Tiger | Frying Tiger |
+| King Jouet | King Jouer | Lapeyre | Lapère | LDLC | LDLD |
+| Samsung | Samsing | Apple Store | Appel Store | Orange | Oranje |
+| Tesla | Testa | Renault | Renaud | VinFast | VinFaste |
+| Bureau Vallée | Bureau Valise | Mini Sou | Mini Sous | Pop Mart | Pop Smart |
+| France Loisirs | France Plaisirs | Galignani | Galignard | Smith&Son | Smith&Sun |
+| Copy-Top | Copy-Stop | Yvert et Tellier | Yvert et Sellier | Monceau Fleurs | Morceau Fleurs |
+| Le Carré d'Encre | Le Carré d'Ancre | Bouncewear | Bouncebear | Kinougarde | Kidougarde |
+| Kangourou Kids | Kangourous Kids | Pointcode | Pontcode | City-Locker | City-Looker |
+| Paris Story | Paris Storia |   |   |   |   |
+
+### Mode et lingerie
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Zara | Zaza | H&M | H&N | Uniqlo | Uniklo |
+| Mango | Mangue | Etam | Étame | Aubade | Aubaine |
+| Princesse tam.tam | Princesse tim.tom | Intimissimi | Intimissimo | Oysho | Oyshow |
+| Arthur | Arthus | Eres | Cérès | Pain de Sucre | Bain de Sucre |
+| Bleu Forêt | Bleu Furet | COS | Cosy | & Other Stories | & Other Stores |
+| A.P.C. | A.B.C. | Caroll | Carole | Morgan | Morgon |
+| Marella | Marelle | Marina Rinaldi | Marina Rinaldo | Massimo Dutti | Massimo Tutti |
+| Maje | Mage | Sandro | Sandra | The Kooples | The Couples |
+| Zadig & Voltaire | Zadig & Volontaire | Claudie Pierlot | Claudie Pierrot | Comptoir des Cotonniers | Comptoir des Cantonniers |
+| Gérard Darel | Gérard Dorel | Iro | Miro | Falconeri | Falconerie |
+| Kujten | Kuiten | Weill | Veille | Christine Laure | Christine Faure |
+| Armand Thiery | Armand Théory | Damart | Damarre | Manoukian | Malounian |
+| Ilva | Silva | On Paris | Oh Paris |   |   |
+
+### Mode, chemises, extérieur
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Lacoste | Lacôte | Levi's | Elvi's | Calvin Klein | Calvin Clean |
+| Ralph Lauren | Ralph Laurel | Hugo Boss | Hugo Bosse | Eden Park | Éden Parc |
+| Saint James | Saint Jamais | Slowear | Slowbear | Luca Faloni | Luca Falone |
+| Figaret | Figarot | Café Coton | Café Bouton | Vilebrequin | Vilebouquin |
+| Nodus | Modus | Capel | Chapel | Stanbridge | Stonebridge |
+| Bruno Saint-Hilaire | Bruno Saint-Hilare | Hilditch & Key | Hilditch & Keys | Charvet | Charret |
+| Canada Goose | Canada Gousse | Moncler | Monclair | Éric Bompard | Éric Bombard |
+| Philipp Plein | Philipp Plain | Les Nouveaux Ateliers | Les Nouveaux Râteliers | TBS | TBZ |
+| Compose | Compote | Anthony Garçon | Anthony Garson | Indies | Andies |
+| Esthème | Esthète | Nina Kendosa | Nina Kendoza | Avedis | Avidis |
+| Franck Namani | Franck Nomani | Eden | Edenne | Stock Griffes | Stock Gaffes |
+| Saga des marques | Saga des marquis |   |   |   |   |
+
+### Enfants et mariage
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Bonpoint | Rondpoint | Jacadi | Jacadit | Ikks Junior | Kikks Junior |
+| Petit Bateau | Petit Gâteau | Okaïdi | Okapi | Natalys | Natalyse |
+| Rosa Clará | Rosa Clarté |   |   |   |   |
+
+### Couture et maroquinerie
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Chanel | Chenal | Dior | D'or | Gucci | Glucci |
+| Louis Vuitton | Louis Huitton | Hermès | Thermès | Saint Laurent | Saint Laurène |
+| Balenciaga | Balanciaga | Bottega Veneta | Bodega Veneta | Kenzo | Kenza |
+| Carven | Carvène | Jacquemus | Jacquemuse | Elie Saab | Elie Raab |
+| Stéphane Rolland | Stéphane Rollant | Marni | Mardi | Off-white | Oeuf-white |
+| Paco Rabanne | Paco Cabanne | Lancel | Lancelot | Longchamp | Longchant |
+| Lancaster | Lancastre | Goyard | Goyave | Polène | Pollen |
+| Pinel & Pinel | Pinel & Pinelle | La Bagagerie | La Bagagère |   |   |
+
+### Sport
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Adidas | Adadas | Nike | Mike | Decathlon | Décathlan |
+| JD Sports | JP Sports | Foot Locker | Foot Looker | Lululemon | Lulumelon |
+| Salomon | Saumon | Alo | Allo | i-Run | i-Rune |
+| Onitsuka Tiger | Onitsuka Tigre | Boutique PSG | Boutique PSJ | PSG Café | PSJ Café |
+
+### Chaussures
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Bocage | Blocage | Carel | Caramel | Geox | Néox |
+| Dr. Martens | Dr. Martiens | Clarks | Clarke | Camper | Campeur |
+| Paraboot | Paraboat | J.M. Weston | J.M. Western | Bowen | Rowen |
+| Finsbury | Finsberry | Manfield | Mainfield | Rudy's | Ruby's |
+| Giuseppe Zanotti | Giuseppe Zenotti |   |   |   |   |
+
+### Montres
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Rolex | Relax | Audemars Piguet | Audemars Piquet | Breitling | Breitlong |
+| Breguet | Briquet | Blancpain | Blancbain | Jaeger-LeCoultre | Jaeger-LeCoudre |
+| Patek Philippe | Patak Philippe | Hublot | Hulot | IWC | IVC |
+| Omega | Homega | Panerai | Panerail | TAG Heuer | TAG Heure |
+| Tissot | Tissu | Swatch | Smatch | Grand Seiko | Grand Seika |
+| Wempe | Wampe | Herbelin | Herberlin | Louis Pion | Louis Lion |
+| Dubail | Dubaï | Royal Quartz | Royal Quarts | Rubber B | Rubber D |
+
+### Joaillerie
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Cartier | Quartier | Boucheron | Bûcheron | Van Cleef & Arpels | Van Clef & Arpels |
+| Chaumet | Calumet | Chopard | Léopard | Bulgari | Bulgarie |
+| Piaget | Piageot | Graff | Agraffe | Damiani | Damiano |
+| Pomellato | Pommelato | Mikimoto | Mikimoko | Courbet | Courbette |
+| Lorenz Baumer | Lorenz Baume | Mauboussin | Maubousson | Tiffany & Co | Tiffanie & Co |
+| Dinh Van | Dinh Vent | Pandora | Pandore | Marli | Marlin |
+| Arthus-Bertrand | Arthur-Bertrand | Martin Du Daffoy | Martin Du Daffay | KARAT Diamant Gems | KARAT Diamant Gemme |
+| Miller | Millier | Lydia Courteille | Lydia Corneille | Pascale Monvoisin | Pascale Bonvoisin |
+| Marc Deloche | Marc Deroche | Léopol | Léopold |   |   |
+
+### Table, maison, literie
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Christofle | Christophe | Lalique | Laïque | Bernardaud | Bernardeau |
+| Saint-Louis | Saint-Loup | Daum & Haviland | Daim & Haviland | Villeroy & Boch | Villeroy & Bock |
+| J.L Coquet | J.L Coquette | Ercuis, Raynaud | Ercuit, Raynaut | Le Creuset | Le Creusé |
+| Sabre | Sable | Laguiole en Aubrac | Baguiole en Aubrac | Madura | Mandura |
+| Bolia | Bolida | bulthaup | bulthaupe | Cosentino | Consentino |
+| La Compagnie du Lit | La Compagnie du Nid | Maison de la Literie | Maison de la Loterie | Tempur | Tempura |
+| (Les) Coupons de Saint-Pierre | Poupons de Saint-Pierre | Draeger | Braeger |   |   |
+
+### Beauté
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Sephora | Séphola | Marionnaud | Marionneau | Yves Rocher | Yves Rocker |
+| Guerlain | Guerlaine | Lancôme | Lancône | Payot | Pavot |
+| Sabon | Savon | Aroma-Zone | Aroma-Zen | Fragonard | Dragonard |
+| Durance | Endurance | Ex Nihilo | Ex Nihilou | Arabian Oud | Arabian Wood |
+| Al-Jazeera Perfume | Al-Jazeera Parfum | Hayari | Hayati | Guinot | Guignot |
+| Body Minute | Body Minuit | L'Atelier du Sourcil | L'Atelier du Sourcier | L'Onglerie | L'Anglerie |
+| Dépil Tech | Dépil Teck | Franck Provost | Franck Prévost | Biguine | Béguine |
+| Joffo | Coiffo | L'Atelier Parfum | L'Atelier Parfumé | Club des Vapoteurs | Club des Vapeurs |
+
+### Optique et audition
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Afflelou | Affleloup | GrandOptical | GrandOptimal | Optic 2000 | Optic 3000 |
+| Optical Center | Optical Centaur | Krys | Kriss | Solaris | Solarix |
+| Lafont | Lafonte | Dita | Dito | E B Meyrowitz | E B Meyerowitz |
+| Amplifon | Amplifond | VivaSon | VivaSonne |   |   |
+
+### Restauration rapide et cafés
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Burger King | Burger Kinq | KFC | KFD | Five Guys | Five Gars |
+| McDonald's | McDonard's | Quick | Quik | Starbucks | Starbocks |
+| Paul | Paulo | Pret A Manger | Prêt à Ranger | Krispy Kreme | Krispy Crème |
+| Dunkin' | Dindin' | Brioche Dorée | Brioche Adorée | Pomme de Pain | Paume de Pain |
+| Le Pain Quotidien | Le Bain Quotidien | Planet Sushi | Plante Sushi | Pitaya | Pataya |
+| Flam's | Flan's | Frichti | Frichto | Cojean | Cojeanne |
+| spok | spock | Lina's | Lino's | Label Ferme | La Belle Ferme |
+| Land&Monkeys | Land&Donkeys | Mongoo | Mangoo | Xing Fu Tang | Xing Fou Tang |
+| Amorino | Amorina | Comptoirs Richard | Comptoirs Richarde | Good News | Good Nems |
+| Midoré | Mi-Dorée | Bacha Coffee | Pacha Coffee | Café Kitsuné | Café Kitsouné |
+| Drinks&Co | Drings&Co | L'Écluse | L'Éclisse | Copains | Copines |
+| Jour | Jours | Djawa | Djava | Maître Kebabier | Maître Kebabière |
+| Noir | Noire | Chez Meunier | Chez Meunière | Ernest & Valentin | Ernest & Valentine |
+| Pizza di Loretta | Pizza di Loretto | Café di Roma | Café di Rome | Hubsy | Hubsi |
+| Latte Cisternino | Latte Cisternina | Yapoké | Yapokou |   |   |
+
+### Bouche
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Ladurée | Ladorée | Fauchon | Faucon | Angelina | Angélica |
+| Sébastien Gaudard | Sébastien Gaufrard | Michalak | Michelak | Mariage Frères | Mirage Frères |
+| Betjeman & Barton | Betjeman & Carton | Maille | Maillet | Maison de la Truffe | Saison de la Truffe |
+| Caviar Kaspia | Caviar Kaspla | Prunier | Prunelier | Nespresso | Nespressé |
+| Lindt | Linda | Jeff de Bruges | Jeff de Bourges | Jean-Paul Hévin | Jean-Paul Levain |
+| Patrick Roger | Patrick Rocher | (Le Chocolat) Alain Ducasse | Alain Ducarré | Michel Cluizel | Michel Croizel |
+| (Les chocolats) Yves Thuriès | Yves Thurière | La Cure Gourmande | La Cuve Gourmande | Venchi | Vinchi |
+| Palais des Thés | Palais des Fées | Voisin | Voisine | Louis Roederer | Louis Rôderer |
+| The Whisky Shop | The Whisky Chop | Global Spirits | Global Esprits | Edwart | Edward |
+| Le Chat Bleu | Le Chat Bleuté | Aux Merveilleux | Aux Merveilles | Odette | Odetta |
+| Mûre | Mûres | La Varenne Versailles | La Garenne Versailles |   |   |
+
+### Restaurants, spectacles, hôtels
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Maxim's | Maxime's | Minim's | Minime's | Le Fouquet's | Le Bouquet's |
+| Café de la Paix | Café de la Paie | Café Lapérouse | Café Lapérousse | Lucas Carton | Lucas Carbon |
+| Brasserie Mollard | Brasserie Morillard | Brasserie Wepler | Brasserie Kepler | Pathé Palace | Épathé Palace |
+| Pathé Wepler | Épathé Kepler | Cinéma Mac-Mahon | Cinéma Mac-Macon | Best Western | Rest Western |
+| The Westin | The Westie | Le Meurice | Le Maurice | Le Laurent | Le Laurence |
+| Kinugawa | Kinugava | L'Alsace | L'Alsacia | Mun | Mune |
+| Café Georges V | Café Georges VI | Flora Danica | Flora Danika | L'Arc | L'Arche |
+| Le Duplex | Le Duplexe | Hôtel Regina | Hôtel Régine | Hôtel Saint-James & Albany | Hôtel Saint-James & Albanie |
+| Hôtel Banke | Hôtel Banko | Hôtel Exe (Paris Centre) | Hôtel Axe | Austin's Saint-Lazare | Austen's Saint-Lazare |
+| New Hotel Saint-Lazare | Now Hotel Saint-Lazare | Au Pullman | Au Pulman | Océanic | Océanie |
+
+### Services, voyages, bureaux
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Allianz | Alliant | Gan Assurances | Gant Assurances | MMA | EMMA |
+| GMF | GMT | Maaf | Paaf | Macif | Massif |
+| Meilleurtaux | Meilleursaut | Century 21 | Century 22 | Foncia | Fonzia |
+| Appel Médical | Rappel Médical | Randstad | Randstade | Proman | Promain |
+| Selectour | Sélectout | Kuoni | Kuona | Air China | Air Chine |
+| Avis et Budget | Avisé et Budgeté | Enterprise | Entreprise | Regus | Rébus |
+| Wojo | Mojo | Deskeo | Deskéa | Western Union | Western Onion |
+| FedEx | FedOx | Gold Union | Gold Réunion | No Smoking Club | No Smocking Club |
+| Artcurial | Artcordial | Tajan | Trajan | Episod | Épisode |
+| ERA | ÈRE |   |   |   |   |
+
+Même commerce, même nom partout. Noms déjà pris par un vrai commerce, à ne pas reprendre : Herbemont, Herbelune, Payotine, Bolinette, Morgane, Tempora, Maillon, Kenzou, La Malletterie, Damaris, Clerks, Burger Baron, Heima, Prêt à Goûter, Prêt à Croquer, Le Comptoir du Malt, Mariella, L'Échappée, L'Arceau, Le Mirador, Le Moussaillon.
 
 ## Les enseignes
 `tools/lieux/commun/enseignes_rue.py` : un alphabet au trait, capitales et bas de casse, en trois genres (bâton, plume à empattements, penché), les enseignes (une ligne chacune : texte, fond, lettres, graisse, part du bandeau) et seize drapeaux à pictogramme de métier. `python3 enseignes_rue.py planche.png` les dessine ; la construction refuse des lettres sous 60 % du bandeau ou un trait sous 0,16.
-- **Emblèmes à nous** : baleine, macaron, cadran, javelot, beignet, comète, lune, quartier de mandarine, grappe. Retirés à la relecture, trop près d'une forme déposée : voilier (T571), montagne, double chevron, carré orange. Interdits de même : couronne, losange, trois bandes, sirène, lettres croisées ou dos à dos, damier.
+- **Emblèmes à nous** : petit gâteau (T722, à la place de la baleine, qui disait l'ancien nom), macaron, cadran, javelot, beignet, comète, lune, quartier de mandarine, grappe. Retirés à la relecture, trop près d'une forme déposée : voilier (T571), montagne, double chevron, carré orange. Interdits de même : couronne, losange, trois bandes, sirène, lettres croisées ou dos à dos, damier.
 - Les teintes de la planche sont remontées à la main depuis les photos ; les mesures brutes sont dans les tableaux.
 
 ## Le tri
-- **`royale`**. Vitrine profonde : Maximin's, Laliane, Bon Pompon, Rolvix, Gucielli, Chanterel, Ladorinette, Ralf Laurier. Enseigne propre : Minimin's, Christorelle, Bernardouin, Saint-Lothaire, Breitwald, Audemont Piguel, Dauphin & Avilonne, Joaillerie Montclar, Diaurel, Wemperlé, Maximo Duetti. Le reste en devanture teintée.
-- **`madeleine`**. Vitrine profonde : Tesselia, Faucheval, La Kaspienne, Heptathlon. Enseigne propre : Le Sculpteur de Cacao, Moutardes Corvisart, Faucheval, Prunelier, Maison Truffier, Leroy Mage, Café Mirandole, Le Londinium, Figarolle, Oyshana. Le reste en devanture teintée.
-- **`tronchet`**. Vitrine profonde : Bambin Baleine, Roi Artus, Étamine, Madurelle, Le Chaudron, Rosa Clarence. Enseigne propre : Café de la Colonnade, Cluzeraie, Saint-Corentin, Kozème, Jacadabra, Le Dimanche, Sérénade, Pierrot et Violine, Comptoir des Lainiers, Marionnette, Pain d'Épice, Érénie, Pierre Vaudelin, Carélise, Falconetta, La Sacocherie, Le Village du Temple, Palais des Tisanes, Bolivelle, Natalune, Éden Square, Venchetto. Le reste en devanture teintée.
-- **`haussmann`**. Vitrine profonde : Zarabelle, Jadis Sports, Pop Kermesse. Enseigne propre : Les Thés de Rosalie, Bosquet, Manguier, Paulino, Guirlande, Venchetto, Adelias, Galeries Fayolette Gourmet. Le reste en devanture teintée.
-- **`opera`** (fait, T569). Vitrine profonde : Fayolette Maison, Fayolette Gourmet. Enseigne propre : Henri & Mila, Étamine, Séphirine. Le reste en devanture teintée. Siège de banque : Société Généreuse.
-- **`havre`**. Vitrine profonde : Helmia, Le Lynx Volant, Croquignole, Frénac, Burger Marquis. Enseigne propre : Paulino, Carolombe, Morganelle, Mandarine, Frénac, Buffet du Havre, À la Ville d'Alençon, Verres & Co, Grande Pharmacie, Brasserie Morillard, Starbrick Coffee. Le reste en devanture teintée.
-- **`malesherbes`** (T584). Vitrine profonde : Tesselia, Pinson et Pinson, Maison Rozier, Nicodème, Octave Germain, Hôtel Faucheval, Vinvolt, franc panier, Capeline, La Nacre Noire. Les autres et leurs teintes : `details-malesherbes.md` ; lignes : `boutiques_malesherbes.py`.
-- **`augustin`**. Vitrine profonde : Aroma-Sphère, Nicodème, La Compagnie des Songes, Renaudot, Caves Anselme. Enseigne propre : Damarine, Grand'Optique, Bomperche, Le Major Poivre, Le Chien Bleu, Brasserie Réglisse, Le Grand Triolet, Affleury, L'Arche Rousse, Maison de l'Anneau, Voisinage, Café Augustelle, Monoprune, Maison de la Couette, L'Escampille, Pharmacie. Le reste en devanture teintée.
+- **`royale`**. Vitrine profonde : Maxime's, Laïque, Rondpoint, Relax, Glucci, Chenal, Ladorée, Ralph Laurel. Enseigne propre : Minime's, Christophe, Bernardeau, Saint-Loup, Breitlong, Audemars Piquet, Daim & Haviland, Émile Léon, D'or, Wampe, Massimo Tutti. Le reste en devanture teintée.
+- **`madeleine`**. Vitrine profonde : Testa, Faucon, Caviar Kaspla, Décathlan. Enseigne propre : Patrick Rocher, Maillet, Faucon, Prunelier, Saison de la Truffe, Leroy Mage, Magdalena, Paris London, Figarot, Oyshow. Le reste en devanture teintée.
+- **`tronchet`**. Vitrine profonde : Petit Gâteau, Arthus, Étame, Mandura, Le Creusé, Rosa Clarté. Enseigne propre : Café Madeleine, Michel Croizel, Saint Jamais, Cosy, Jacadit, Le Week-end, Aubaine, Colombine et Arlequin, Comptoir des Cantonniers, Marionneau, Bain de Sucre, Cérès, Pierre Cuvex, Caramel, Falconerie, La Bagagère, Village Madeleine, Palais des Fées, Bolida, Natalyse, Éden Parc, Vinchi. Le reste en devanture teintée.
+- **`haussmann`**. Vitrine profonde : Zaza, JP Sports, Pop Smart. Enseigne propre : Les Thés d'Émilie, Blocage, Mangue, Paulo, Guerlaine, Vinchi, Adadas, Lafayotte Gourmet. Le reste en devanture teintée.
+- **`opera`** (fait, T569). Vitrine profonde : Lafayotte Maison, Lafayotte Gourmet. Enseigne propre : H&N, Étame, Séphola. Le reste en devanture teintée. Siège de banque : Société Généreuse.
+- **`havre`**. Vitrine profonde : Théma, Frying Tiger, Krispy Crème, Fnak, Burger Kinq. Enseigne propre : Paulo, Carole, Morgon, Oranje, Fnak, Café Le Saint-Lazare, La Ville d'Argentan, Drings&Co, Grande Pharmacie, Brasserie Morillard, Starbocks. Le reste en devanture teintée.
+- **`malesherbes`** (T584). Vitrine profonde : Testa, Pinel & Pinelle, Louis Rôderer, Ricolas, Anthony Garson, Hôtel Faucon, VinFaste, Franpris, Chapel, La Perle Noire. Les autres et leurs teintes : `details-malesherbes.md` ; lignes : `boutiques_malesherbes.py`.
+- **`augustin`**. Vitrine profonde : Aroma-Zen, Ricolas, La Compagnie du Nid, Renaud, Augé. Enseigne propre : Damarre, GrandOptimal, Éric Bombard, Le Colonel Moutarde, Le Chat Bleuté, Brasserie Pastis, Triadou Haussmann, Affleloup, L'Arcade, Maison du Diamant, Voisine, Café Saint-Augustin, Monopris, Maison de la Loterie, L'évasion, Pharmacie. Le reste en devanture teintée.
 
 ## L'essai de trois devantures
 Roi Artus, Étamine et Sérénade, rue Tronchet côté ouest, y 831 à 856, posées dans la page qui tourne ; rien n'en reste dans Git.
@@ -134,16 +306,16 @@ Source : OpenStreetMap (date du dernier passage), numéros rapprochés de la bas
 
 | N° | Position, côté | Activité, donnée | Réel | Jeu | Doute |
 |---|---|---|---|---|---|
-| 83 | (1297, 2494) O | café, 2025-10 | Le Cheval Noir | Le Chevreau Noir ✓ | |
-| 85 | (1335, 2535) O | café d'angle : store rouge, toile rayée beige, lettres cursives blanches (vu 2026-10) | Le Bouquet du Nord | Aux Deux Quais ✓ | |
-| 89 | (1350, 2574) O | code de la route, 2026-03 | Pointcode | Le Triangle Prudent ✓ | |
-| 91 | (1356, 2587) O | auto-école, 2026-03 | Libre Conduite | Auto-École du Hérisson ✓ | |
-| 104 | (1363, 2524) E | supérette : bandeau blanc à lettres vertes (vu 2026-10) | Carrefour City | Croisette Ville ✓ | nom repris de « Maubeuge sud » |
+| 83 | (1297, 2494) O | café, 2025-10 | Le Cheval Noir | Le Cheval Noir (réel) | |
+| 85 | (1335, 2535) O | café d'angle : store rouge, toile rayée beige, lettres cursives blanches (vu 2026-10) | Le Bouquet du Nord | Le Bouquet du Nord (réel) | |
+| 89 | (1350, 2574) O | code de la route, 2026-03 | Pointcode | Pontcode (repris) | |
+| 91 | (1356, 2587) O | auto-école, 2026-03 | Libre Conduite | Libre Conduite (réel) | |
+| 104 | (1363, 2524) E | supérette : bandeau blanc à lettres vertes (vu 2026-10) | Carrefour City | Carrouf City (repris) | nom repris de « Maubeuge sud » |
 | 104 | (1361, 2539) E | électroménager, 2026-03 | (indépendant) | Dépannage Ménager (métier) | |
-| 104–106 | (1365, 2549) E | garde d'enfants, 2026-11 | Kinougarde | Garde d'enfants (métier) | |
-| 110 | (1402, 2788) E | location de voitures, 2023-12 | Enterprise | Entrevoie Location ✓ | donnée ancienne |
-| 112 | gare | café de librairie (annuaire) | Fnac Café | Café Frénac (repris) | non confirmé ; face rue ? |
-| 112 | gare | supérette (annuaire) | Franprix | Parisette (repris) | non confirmé ; face rue ? |
+| 104–106 | (1365, 2549) E | garde d'enfants, 2026-11 | Kinougarde | Kidougarde (repris) | |
+| 110 | (1402, 2788) E | location de voitures, 2023-12 | Enterprise | Entreprise (repris) | donnée ancienne |
+| 112 | gare | café de librairie (annuaire) | Fnac Café | Café Fnak (repris) | non confirmé ; face rue ? |
+| 112 | gare | supérette (annuaire) | Franprix | Franpris (repris) | non confirmé ; face rue ? |
 
 ## Maubeuge sud (T711, 27 décembre 2026)
 
@@ -179,157 +351,157 @@ Vus et absents du tableau :
 | N° (x, y) | Métier | Réel | Jeu |
 |---|---|---|---|
 | 1 (728,1658) | kiosque | Le Kiosque de Paris | Kiosque (métier) |
-| 1 (740,1678) | café | Café M | Café Lettrine ✓ |
-| 2 (767,1670) | supérette, chaîne | Carrefour City | Croisette Ville ✓ |
-| 6 (782,1709) | soins, chaîne | Body Minute | La Pause Velours ✓ |
-| 6 (789,1718) | restaurant | Au Bercail | L’Agneau Rêveur ✓ |
+| 1 (740,1678) | café | Café M | Café M (réel) |
+| 2 (767,1670) | supérette, chaîne | Carrefour City | Carrouf City (repris) |
+| 6 (782,1709) | soins, chaîne | Body Minute | Body Minuit (repris) |
+| 6 (789,1718) | restaurant | Au Bercail | Au Bercail (réel) |
 | 5 (766,1734) | plombier-électricien | (artisan) | Le Coude de Cuivre ✓ |
-| 5 (770,1733) | fleuriste, chaîne | Monceau Fleurs | Le Parterre d’Églantine ✓ |
-| 8 (792,1726) | restaurant | Pristine | L’Assiette Azurine ✓ |
+| 5 (770,1733) | fleuriste, chaîne | Monceau Fleurs | Morceau Fleurs (repris) |
+| 8 (792,1726) | restaurant | Pristine | Pristine (réel) |
 | 8 (796,1732) | pharmacie | (pharmacie) | Pharmacie (métier) |
-| 7 (783,1756) | laverie | Laverie Éclat | Laverie du Hublot Joyeux ✓ |
-| 10 (805,1747) | caviste | Fro Paris Est | Le Tonnelet Volant ✓ |
+| 7 (783,1756) | laverie | Laverie Éclat | Laverie Éclat (réel) |
+| 10 (805,1747) | caviste | Fro Paris Est | Fro Paris Est (réel) |
 | 10 (808,1750) | serrurier | Serrurerie | Serrurerie (métier) |
 | 7 (787,1763) (doublon probable du 8) | pharmacie | (pharmacie) | Pharmacie (métier) |
-| 10 (815,1753) | opticien | Autre Vue | Lorgnon & Compagnie ✓ |
-| 7 (790,1771) | coiffeur, chaîne | Biguine | Le Bigoudi Siffleur ✓ |
-| 7b (796,1779) | agence immobilière | La Tour Immo | Donjon Immo ✓ |
-| 12 (817,1772) | restaurant | Creime | La Jatte Ébréchée ✓ |
-| 7b (799,1787) | CBD | GreenClub CBD | L’Herbier Somnolent ✓ |
-| 12 (823,1778) | hôtel | Beige | Hôtel Ficelle ✓ |
-| 14 (823,1788) | restauration rapide | Thym Sauvage | L’Origan Vagabond ✓ |
-| 14 (827,1796) | massage, ongles | Détente et Nails | Vernis Sieste ✓ |
-| 16 (829,1800) | beauté, chaîne | L'Atelier du Sourcil | Le Sourcil Circonflexe ✓ |
-| 9 (813,1812) | audioprothèse, chaîne | Amplifon | Le Tympan Gai ✓ |
-| 16 (833,1805) | bar | Chez Sab | Le Zinc à Rayures ✓ |
-| 16 (835,1808) | restauration rapide | Restaurant MBH Iris | La Gamelle Cabossée ✓ |
-| 18 (838,1816) | beauté | Rêve d'Orient | La Lanterne de Samarcande ✓ |
-| 9b (823,1833) | immobilier, chaîne | Century 21 | Époque 22 ✓ |
-| 9b (822,1843) | immobilier, chaîne | Foncia | Porche & Tilleul ✓ |
-| 20 (848,1836) | mobilier ergonomique | La Boutique du Dos | L’Assise Droite ✓ |
-| 20 (852,1841) | téléphonie | MBG Mobile | Le Combiné Pressé ✓ |
+| 10 (815,1753) | opticien | Autre Vue | Autre Vue (réel) |
+| 7 (790,1771) | coiffeur, chaîne | Biguine | Béguine (repris) |
+| 7b (796,1779) | agence immobilière | La Tour Immo | La Tour Immo (réel) |
+| 12 (817,1772) | restaurant | Creime | Creime (réel) |
+| 7b (799,1787) | CBD | GreenClub CBD | GreenClub CBD (réel) |
+| 12 (823,1778) | hôtel | Beige | Hôtel Beige (réel) |
+| 14 (823,1788) | restauration rapide | Thym Sauvage | Thym Sauvage (réel) |
+| 14 (827,1796) | massage, ongles | Détente et Nails | Détente et Nails (réel) |
+| 16 (829,1800) | beauté, chaîne | L'Atelier du Sourcil | L'Atelier du Sourcier (repris) |
+| 9 (813,1812) | audioprothèse, chaîne | Amplifon | Amplifond (repris) |
+| 16 (833,1805) | bar | Chez Sab | Chez Sab (réel) |
+| 16 (835,1808) | restauration rapide | Restaurant MBH Iris | Restaurant MBH Iris (réel) |
+| 18 (838,1816) | beauté | Rêve d'Orient | Rêve d'Orient (réel) |
+| 9b (823,1833) | immobilier, chaîne | Century 21 | Century 22 (repris) |
+| 9b (822,1843) | immobilier, chaîne | Foncia | Fonzia (repris) |
+| 20 (848,1836) | mobilier ergonomique | La Boutique du Dos | La Boutique du Dos (réel) |
+| 20 (852,1841) | téléphonie | MBG Mobile | MBG Mobile (réel) |
 | 22 (855,1847) | agence immobilière | AGC | Agence (métier) |
 | 22 (861,1854) | pressing | Pressing - Laverie | Pressing (métier) |
-| 24 (860,1858) | primeur | Primeur Éthique | Le Radis Ravi ✓ |
-| 11 (838,1872) | épicerie bio, chaîne | Biocoop | Le Panier Moussu ✓ |
-| 24 (865,1859) | librairie | La Petite Découverte | Le Marque-Page Égaré ✓ |
-| 11 (849,1878) | immobilier | Moriss Immobilier | Logis Girouette ✓ |
-| 26 (873,1876) | voyages, chaîne | Selectour | La Valise Bouclée ✓ |
-| 11b (854,1886) | animalerie | C4V | La Moustache Gourmande ✓ |
-| 11b (856,1887) | téléphonie | Repaire Phone | La Puce Rafistolée ✓ |
-| 13 (862,1897) | vêtements | Le Sourire Multicolore | Pois & Rayures ✓ |
-| 26 (878,1891) | immobilier | Gemalia | Pierre & Colombage ✓ |
-| 13 (865,1904) | vêtements | Bouncewear | Saute-Ruisseau ✓ |
-| 28 (885,1900) | beauté | Néo-Image | Le Miroir de Lison ✓ |
-| 15 (867,1910) | confiserie | La Varenne Versailles | La Dragée Bergamote ✓ |
-| 28 (885,1905) | cordonnier | Passion Souliers | Le Talon Sifflotant ✓ |
-| 30 (890,1910) | vêtements | Conjuguez vos Envies | Accordez vos Goûts ✓ |
+| 24 (860,1858) | primeur | Primeur Éthique | Primeur Éthique (réel) |
+| 11 (838,1872) | épicerie bio, chaîne | Biocoop | Biocoup (repris) |
+| 24 (865,1859) | librairie | La Petite Découverte | La Petite Découverte (réel) |
+| 11 (849,1878) | immobilier | Moriss Immobilier | Moriss Immobilier (réel) |
+| 26 (873,1876) | voyages, chaîne | Selectour | Sélectout (repris) |
+| 11b (854,1886) | animalerie | C4V | C4V (réel) |
+| 11b (856,1887) | téléphonie | Repaire Phone | Repaire Phone (réel) |
+| 13 (862,1897) | vêtements | Le Sourire Multicolore | Le Sourire Multicolore (réel) |
+| 26 (878,1891) | immobilier | Gemalia | Gemalia (réel) |
+| 13 (865,1904) | vêtements | Bouncewear | Bouncebear (repris) |
+| 28 (885,1900) | beauté | Néo-Image | Néo-Image (réel) |
+| 15 (867,1910) | confiserie | La Varenne Versailles | La Garenne Versailles (repris) |
+| 28 (885,1905) | cordonnier | Passion Souliers | Passion Souliers (réel) |
+| 30 (890,1910) | vêtements | Conjuguez vos Envies | Conjuguez vos Envies (réel) |
 | 15 (871,1920) | opticien | (opticien) | Opticien (métier) |
 | 32 (899,1928) | boutique solidaire : ni nom ni emblème | Croix-Rouge | Friperie solidaire (métier) |
-| 17 (881,1939) | restaurant | Fama | La Famette ✓ |
-| 17 (886,1945) | restaurant | Phô Neuf | La Louche Parfumée ✓ |
-| 19 (887,1948) | pâtisserie | Pâtisserie Rayonnance | Pâtisserie Mirliflore ✓ |
-| 29 (924,2012) | bar | Le Chauve qui rit | Le Barbu Songeur ✓ |
-| 44 (953,2015) | restauration rapide | Snack Attack | La Fringale Pressée ✓ |
-| 44 (950,2018) | café | Le Disque Bleu | Le Palet Vert ✓ |
-| 31 (934,2031) | boulangerie | Pâtisserie Hubert | Boulangerie du Coin (métier) |
-| 33 (941,2051) | supermarché, chaîne | Carrefour Market | Croisette Marché ✓ |
+| 17 (881,1939) | restaurant | Fama | Fama (réel) |
+| 17 (886,1945) | restaurant | Phô Neuf | Phô Neuf (réel) |
+| 19 (887,1948) | pâtisserie | Pâtisserie Rayonnance | Pâtisserie Rayonnance (réel) |
+| 29 (924,2012) | bar | Le Chauve qui rit | Le Chauve qui rit (réel) |
+| 44 (953,2015) | restauration rapide | Snack Attack | Snack Attack (réel) |
+| 44 (950,2018) | café | Le Disque Bleu | Le Disque Bleu (réel) |
+| 31 (934,2031) | boulangerie | Pâtisserie Hubert | Pâtisserie Hubert (réel) |
+| 33 (941,2051) | supermarché, chaîne | Carrefour Market | Carrouf Market (repris) |
 | 46 (966,2042) | pharmacie | (pharmacie) | Pharmacie (métier) |
-| 46 (978,2062) | café | Odette & Aimé | Lucette & Léon ✓ |
+| 46 (978,2062) | café | Odette & Aimé | Odette & Aimé (réel) |
 | 35 (964,2080) | soin | Centre dentaire Smile Only | Centre dentaire (métier) |
-| 35 (977,2096) | billards, baby-foot | René Pierre | Jean Caillou ✓ |
-| 50 (995,2084) | immobilier | César & Brutus | Auguste & Néron ✓ |
-| 52 (999,2089) | restaurant | Sushi Boubou | Maki Dodu ✓ |
-| 52 (1003,2093) | couture | Au Fil d'Amel (broderie, vu) | La Bobine Pervenche ✓ |
-| 54 (1005,2097) | assurance, chaîne | MMA | Parapluie Pourpre Assurances ✓ |
+| 35 (977,2096) | billards, baby-foot | René Pierre | René Pierre (réel) |
+| 50 (995,2084) | immobilier | César & Brutus | César & Brutus (réel) |
+| 52 (999,2089) | restaurant | Sushi Boubou | Sushi Boubou (réel) |
+| 52 (1003,2093) | couture | Au Fil d'Amel (broderie, vu) | Au Fil d'Amel (réel) |
+| 54 (1005,2097) | assurance, chaîne | MMA | EMMA (repris) |
 
 ### `maubeuge2` (jusqu’à Magenta)
 
 | N° (x, y) | Métier | Réel | Jeu |
 |---|---|---|---|
 | 54 (1008,2101) | local sans nom au relevé | — | (devanture sans enseigne) (métier) |
-| 37 (998,2118) | restaurant | Delices du Sahel | Le Fennec Gourmet ✓ |
-| 54 (1013,2108) | téléphonie, services | Petros Multi Service | Multi Services (métier) |
-| 37 (998,2125) | hôtel | Hôtel de Paris | Hôtel du Cerf-Volant ✓ |
-| 56 (1017,2112) | assurance, chaîne | Gan Assurances | Gantelet Assurances ✓ |
-| 39 (1011,2133) | fleuriste | Sidney Fleurs | Le Mimosa Bavard ✓ |
-| 41 (1022,2148) | maroquinerie | Ohso | Le Cuir Pivert ✓ |
-| 43 (1026,2154) | restaurant | Bella Luna | Chiaro di Sole ✓ |
+| 37 (998,2118) | restaurant | Delices du Sahel | Delices du Sahel (réel) |
+| 54 (1013,2108) | téléphonie, services | Petros Multi Service | Petros Multi Service (réel) |
+| 37 (998,2125) | hôtel | Hôtel de Paris | Hôtel de Paris (réel) |
+| 56 (1017,2112) | assurance, chaîne | Gan Assurances | Gant Assurances (repris) |
+| 39 (1011,2133) | fleuriste | Sidney Fleurs | Sidney Fleurs (réel) |
+| 41 (1022,2148) | maroquinerie | Ohso | Ohso (réel) |
+| 43 (1026,2154) | restaurant | Bella Luna | Bella Luna (réel) |
 | 58 (1046,2140) | pharmacie | (pharmacie) | Pharmacie (métier) |
-| 43 (1031,2161) | restaurant | Tibet Kitchen | Le Yak Jovial ✓ |
+| 43 (1031,2161) | restaurant | Tibet Kitchen | Tibet Kitchen (réel) |
 | 60 (1053,2153) | intérim | BGI | Emploi (métier) |
 | 45 (1039,2166) | publicité (bureau) | Publi Provence | (plaque discrète) (métier) |
-| 60 (1065,2162) | supermarché, chaîne | Franprix | Parisette ✓ |
-| 47 (1048,2178) | caviste, table | Taverna Baraonda | Osteria Tumulto ✓ |
-| 47 (1054,2185) | quincaillerie | Au Forum du Bâtiment | La Truelle Joyeuse ✓ |
-| 49 (1057,2190) | immobilier | Providence Immobilier | L’Immobilière du Hibou ✓ |
-| 62 (1082,2189) | motos | City Bikes | Le Guidon Zélé ✓ |
-| 51 (1072,2208) | beauté | L'Atelier de Beauté | La Houppette Lilas ✓ |
+| 60 (1065,2162) | supermarché, chaîne | Franprix | Franpris (repris) |
+| 47 (1048,2178) | caviste, table | Taverna Baraonda | Taverna Baraonda (réel) |
+| 47 (1054,2185) | quincaillerie | Au Forum du Bâtiment | Au Forum du Bâtimant (repris) |
+| 49 (1057,2190) | immobilier | Providence Immobilier | Providence Immobilier (réel) |
+| 62 (1082,2189) | motos | City Bikes | City Bikes (réel) |
+| 51 (1072,2208) | beauté | L'Atelier de Beauté | L'Atelier de Beauté (réel) |
 | 62 (1088,2196) | intérim | Sopratec | Intérim (métier) |
-| 53 (1078,2215) | intérim, chaîne | Sirius Interim | Nacelle Emploi ✓ |
-| 74 (1096,2205) | restauration rapide | Gang Nam | Le Chou Pimenté ✓ |
-| 55 (1085,2222) | coiffeur | Hoji | La Mèche Zinzoline ✓ |
-| 74 (1101,2211) | épicerie | Saisonniers | Les Quatre Récoltes ✓ |
+| 53 (1078,2215) | intérim, chaîne | Sirius Interim | Sirius Interim (réel) |
+| 74 (1096,2205) | restauration rapide | Gang Nam | Gang Nam (réel) |
+| 55 (1085,2222) | coiffeur | Hoji | Hoji (réel) |
+| 74 (1101,2211) | épicerie | Saisonniers | Saisonniers (réel) |
 | 55 (1089,2226) | intérim | SPI Interim | Intérim (métier) |
-| 76 (1106,2215) | boucherie au relevé, métier à vérifier | Aux Cloches Vertes | Aux Grelots ✓ |
+| 76 (1106,2215) | boucherie au relevé, métier à vérifier | Aux Cloches Vertes | Aux Cloches Vertes (réel) |
 | 76 (1108,2219) | intérim | GEM France | Emploi (métier) |
-| 57 (1093,2233) | jeu d’évasion | You have Sixty Minutes | Les Soixante Énigmes ✓ |
-| 78 (1112,2223) | café | Léandrés | Café du Lamantin ✓ |
-| 57 (1097,2238) | plombier | Le Plombier Royal | Le Siphon Couronné ✓ |
-| 78 (1115,2229) | restauration rapide | Açai & You | La Myrtille Toquée ✓ |
-| 59 (1102,2242) | caviste | Âme et Esprit du Vin | La Cave aux Lucioles ✓ |
-| 80 (1121,2232) | restaurant | Bistrot Paco | Bistrot du Tamanoir ✓ |
+| 57 (1093,2233) | jeu d’évasion | You have Sixty Minutes | You have Sixty Minutes (réel) |
+| 78 (1112,2223) | café | Léandrés | Léandrés (réel) |
+| 57 (1097,2238) | plombier | Le Plombier Royal | Le Plombier Royal (réel) |
+| 78 (1115,2229) | restauration rapide | Açai & You | Açai & You (réel) |
+| 59 (1102,2242) | caviste | Âme et Esprit du Vin | Âme et Esprit du Vin (réel) |
+| 80 (1121,2232) | restaurant | Bistrot Paco | Bistrot Paco (réel) |
 | 80 (1129,2238) | banque : nom neutre | Banque Populaire | Banque (métier) |
-| 59 (1107,2256) | audioprothèse, chaîne | VivaSon | Bel Écho ✓ |
-| 61 (1139,2296) | restaurant | Sao Mai | La Libellule de Jade ✓ |
-| 82 (1164,2283) | restaurant | 82 | La Table aux Dominos ✓ |
+| 59 (1107,2256) | audioprothèse, chaîne | VivaSon | VivaSonne (repris) |
+| 61 (1139,2296) | restaurant | Sao Mai | Sao Mai (réel) |
+| 82 (1164,2283) | restaurant | 82 | 82 (réel) |
 | 61 (1147,2302) | pharmacie | Pharmacie Centrale | Pharmacie (métier) |
-| 61 (1154,2305) | immobilier | Agence du Faubourg | Agence des Faubourgs Neufs ✓ |
-| 82 (1172,2295) | restaurant | Yamadaya | Le Héron de Kyoto ✓ |
-| 63 (1157,2312) | pressing | Pressing Harmony | Pressing Cadence ✓ |
-| 84 (1178,2301) | fleuriste | Le Studio Adonis Paris | L’Atelier Renoncule ✓ |
-| 63 (1163,2317) | beauté | Paris 09 | Le Teint d’Aurore ✓ |
+| 61 (1154,2305) | immobilier | Agence du Faubourg | Agence du Faubourg (réel) |
+| 82 (1172,2295) | restaurant | Yamadaya | Yamadaya (réel) |
+| 63 (1157,2312) | pressing | Pressing Harmony | Pressing Harmony (réel) |
+| 84 (1178,2301) | fleuriste | Le Studio Adonis Paris | Le Studio Adonis Paris (réel) |
+| 63 (1163,2317) | beauté | Paris 09 | Paris 09 (réel) |
 | 65 (1165,2321) | coiffeur | (salon) | Coiffure Mauve (métier) |
-| 84 (1183,2307) | boulangerie, chaîne (Banette) | Ammy | Le Fournil du Hanneton ✓ |
+| 84 (1183,2307) | boulangerie, chaîne (Banette) | Ammy | Ammy (réel) |
 | 65 (1169,2324) | boucherie | Boucherie Charcuterie | Boucherie (métier) |
-| 65 (1170,2327) | confiserie | Sous les Amandiers | La Pistache Rieuse ✓ |
-| 65 (1176,2333) | café | L'Energie | Café (métier) |
+| 65 (1170,2327) | confiserie | Sous les Amandiers | Sous les Amandiers (réel) |
+| 65 (1176,2333) | café | L'Energie | L'Energie (réel) |
 | 84 (1199,2318) | pharmacie | (pharmacie) | Pharmacie (métier) |
-| 67 (1191,2356) | coiffeur, chaîne | Frank Provost | Salon Mistigri ✓ |
-| 86 (1211,2342) | immobilier | Atlanthe Immobilier | Immobilière du Phare Rond ✓ |
-| 67 (1199,2359) | ongles | Mini Nail | La Nacre Mutine ✓ |
-| 86 (1218,2343) | restauration rapide | Bellucci | Pizzeria (métier) |
+| 67 (1191,2356) | coiffeur, chaîne | Frank Provost | Franck Prévost (repris) |
+| 86 (1211,2342) | immobilier | Atlanthe Immobilier | Atlanthe Immobilier (réel) |
+| 67 (1199,2359) | ongles | Mini Nail | Mini Nail (réel) |
+| 86 (1218,2343) | restauration rapide | Bellucci | Bellucci (réel) |
 | 86 (1217,2346) | local sans nom au relevé | — | (devanture sans enseigne) (métier) |
-| 69 (1204,2367) | restaurant | Ehden | Le Zaatar Funambule ✓ |
-| 69 (1207,2370) | intérim, chaîne | Proman | Orvia Emploi ✓ |
-| 69 (1210,2372) | cycles | Milano-San Remo | Turin-Nice ✓ |
-| 88 (1231,2359) | hôtel | Maison du Pré | Hôtel (métier) |
-| 69 (1215,2376) | intérim, chaîne | Proman | Orvia Emploi ✓ |
+| 69 (1204,2367) | restaurant | Ehden | Ehden (réel) |
+| 69 (1207,2370) | intérim, chaîne | Proman | Promain (repris) |
+| 69 (1210,2372) | cycles | Milano-San Remo | Milano-San Remo (réel) |
+| 88 (1231,2359) | hôtel | Maison du Pré | Hôtel Maison du Pré (réel) |
+| 69 (1215,2376) | intérim, chaîne | Proman | Promain (repris) |
 | 71 (1219,2386) | intérim | Morgan Services | Intérim (métier) |
-| 90 (1241,2379) | restaurant | Vidji | Le Fenugrec Rieur ✓ |
-| 90 (1246,2383) | téléphonie | Mobile Store | Télé-Colombe ✓ |
-| 92 (1248,2386) | téléphonie | TS Telecom | Antenne Colibri ✓ |
-| 73 (1236,2403) | épicerie bio, chaîne | Naturalia | Sylvestria ✓ |
-| 92 (1253,2392) | beauté | Priya Indienne Esthétique | La Fleur de Tamarin ✓ |
-| 92 (1259,2399) | restaurant | Wiloo | La Cocotte Siffleuse ✓ |
-| 94 (1274,2407) | supérette | Shalu City Market | Le Cabas Rebondi ✓ |
+| 90 (1241,2379) | restaurant | Vidji | Vidji (réel) |
+| 90 (1246,2383) | téléphonie | Mobile Store | Mobile Store (réel) |
+| 92 (1248,2386) | téléphonie | TS Telecom | TS Telecom (réel) |
+| 73 (1236,2403) | épicerie bio, chaîne | Naturalia | Naturalio (repris) |
+| 92 (1253,2392) | beauté | Priya Indienne Esthétique | Priya Indienne Esthétique (réel) |
+| 92 (1259,2399) | restaurant | Wiloo | Wiloo (réel) |
+| 94 (1274,2407) | supérette | Shalu City Market | Shalu City Market (réel) |
 | 75 (1250,2428) | logistique (bureau) | ManPro | (plaque discrète) (métier) |
-| 94 (1275,2415) | coiffeur | Miss Fairouz | Mademoiselle Fairouline ✓ |
+| 94 (1275,2415) | coiffeur | Miss Fairouz | Miss Fairouz (réel) |
 | 94 (1279,2422) | intérim | SPI Travail Temporaire | Intérim (métier) |
 | 77 (1265,2439) | intérim | Vox Spi Intérim | Intérim (métier) |
 | 96 (1287,2430) | intérim | Technic MCM Intérim | Intérim Technique (métier) |
-| 77 (1271,2447) | restaurant | Goût Prospère | La Fourchette Ravie ✓ |
-| 79 (1278,2454) | hôtel | Hôtel de Maubeuge | Hôtel des Girouettes ✓ |
+| 77 (1271,2447) | restaurant | Goût Prospère | Goût Prospère (réel) |
+| 79 (1278,2454) | hôtel | Hôtel de Maubeuge | Hôtel de Maubeuge (réel) |
 | 100 (1302,2448) | intérim | Mapil Intérim | Intérim (métier) |
-| 81 (1285,2461) | massage | Nadis Spa | Spa du Galet Tiède ✓ |
-| 100 (1307,2455) | pressing | Koala Pressing | Pressing du Wombat ✓ |
+| 81 (1285,2461) | massage | Nadis Spa | Nadis Spa (réel) |
+| 100 (1307,2455) | pressing | Koala Pressing | Koala Pressing (réel) |
 | 81 (1291,2469) | local sans nom au relevé | — | (devanture sans enseigne) (métier) |
-| 102 (1312,2462) | coiffeur | Makéda | Les Boucles de Kandake ✓ |
-| 83 (1296,2477) | immobilier | Rew Immobilier | Le Linteau Bleu ✓ |
+| 102 (1312,2462) | coiffeur | Makéda | Makéda (réel) |
+| 83 (1296,2477) | immobilier | Rew Immobilier | Rew Immobilier (réel) |
 | 83 (1299,2481) | local sans nom au relevé | — | (devanture sans enseigne) (métier) |
 | 102 (1317,2468) | pharmacie | (pharmacie) | Pharmacie (métier) |
-| 83 (1304,2486) | boulangerie | Ô Grain | La Gerbe Fière ✓ |
-| 102 (1326,2473) | café-tabac | Le Balto | Le Balthazin ✓ |
+| 83 (1304,2486) | boulangerie | Ô Grain | Ô Grain (réel) |
+| 102 (1326,2473) | café-tabac | Le Balto | Le Balto (réel) |
 
 ## La Fayette et Le Peletier (T715, 27 déc. 2026)
 Futurs `fayette` (jusqu'à s 311) et `peletier`. Qui est là : OpenStreetMap du 27 déc. (dates de passage surtout vides ou 2025-2026), non recoupé sur le web ; devantures vues sur Panoramax (juillet 2024 et 2025) côté La Fayette seulement. G = nord-ouest, D = sud-est ; s depuis la porte d'`opera`. Noms repris : Henri & Mila, Monoprune, Galeries Fayolette. Remplacés par B1011 (un homonyme relevé ou nom trop courant) : Le Régent, Le Jasmin, La Tablée, La Loggia, La Galettière, La Cagette, Fin de Série, Allô Portable, La Sacoche, La Cascatelle, Douze Heures, Intérim Santé, Bel Écho (deux commerces le portaient ; il reste à VivaSon, maubeuge sud) ; « Miche Dorée » (boulangerie de Montréal) l'avait été par T651. Par T652 (étape 3, 20 recherches) : La Grange aux Oies (deux restaurants de ce nom) et L’Olivette Gourmande (un restaurant « L’Olivette » à Marseille) ; les 18 noms propres de `peletier` sont cherchés. Banques, pharmacies, bâtiments publics : nom de métier.
@@ -338,51 +510,51 @@ Futurs `fayette` (jusqu'à s 311) et `peletier`. Qui est là : OpenStreetMap du 
 
 | s ; côté (x, y) | N° | Métier | Réel | Jeu |
 |---|---|---|---|---|
-| 0-55 G | | grand magasin | Galeries Lafayette | Galeries Fayolette (repris) |
-| 49 G (434,1174) | 1-3 La Fayette | vêtements | H&M | Henri & Mila (repris) |
+| 0-55 G | | grand magasin | Galeries Lafayette | Galeries Lafayotte (repris) |
+| 49 G (434,1174) | 1-3 La Fayette | vêtements | H&M | H&N (repris) |
 | 58 D (461,1159) | | local vide | (ex Minelli) | rideau baissé (métier) |
-| 83 D (477,1178) | 4 La Fayette | café | Paul Et Julienne | Jules et Pauline ✓ |
-| 92 D (483,1185) | | boulangerie | Ernest & Valentin | Fournil Armand ✓ |
-| 99-107 D (490,1192) | | maroquinerie ; bar | Maroquinerie Lafayette ; Le Royal | La Fayelle ✓ ; Le Royaumin ✓ |
+| 83 D (477,1178) | 4 La Fayette | café | Paul Et Julienne | Paul Et Julienne (réel) |
+| 92 D (483,1185) | | boulangerie | Ernest & Valentin | Ernest & Valentine (repris) |
+| 99-107 D (490,1192) | | maroquinerie ; bar | Maroquinerie Lafayette ; Le Royal | Maroquinerie Lafayette (réel) ; Le Royal (réel) |
 | 114 D (499,1201) | | pharmacie | Pharmacie Harrane | Pharmacie (métier) |
-| 122 D (503,1208) | | restauration rapide | Pomme de Pain | Poire de Mie ✓ |
-| 130 D (509,1214) | 10 La Fayette | café, chaîne | Comptoirs Richard | Comptoirs Ricochet ✓ |
-| 136 G (494,1235) | 5 La Fayette | restaurant | Tivoli | La Tivolette ✓ |
-| 136-143 D (513,1218) | | restaurants | Gandhi Jis ; Midi 12 | Le Gange Joli ✓ ; Midi Douzette ✓ |
-| 142 G (494,1243) | | hôtel | Excelsior | Hôtel Éminence ✓ |
-| 150 G (504,1245) | | jeux | Le Damier de l'Opéra | La Case Noire ✓ |
-| 156 D (526,1232) | | téléphones | Vivre Mobile | Vibreur Mobile ✓ |
-| 157-164 (509,1250 ; 532,1238) | | café ; restaurant | The Family ; À Côté | Le Familier ✓ ; Porte Voisine ✓ |
-| 172 D (538,1244) | | vêtements | Bruno Saint-Hilaire | Benoît Saint-Aubin ✓ |
-| 181 D (543,1251) | | déstockage | Dégrif des stocks | Le Cintre Malin ✓ |
-| 181 G (525,1268) | | supérette | Monop' | Monoprune (repris) |
-| 205, 224 G (542,1285) | | pharmacies | Lafayette ; Haggiac | Pharmacie (métier) |
-| 209-212 G (544,1289) | 11 La Fayette | restauration rapide | Malatang Chenpanpan ; Krêp | Marmite Piquante ✓ ; La Krépaille ✓ |
-| 243 D (588,1294) | | hôtel (auvents rouges) | Hôtel Banke | Hôtel Coffret ✓ |
-| 250 G (569,1321) | 13 La Fayette | primeur | Mon-marché.fr | Mon Maraîchin ✓ |
-| 271 G (586,1334) | 15 La Fayette | intérim | Appel Médical ; Randstad | Rappel Médic ✓ ; Rondeval ✓ |
-| 294 G (596,1355) | | restaurant | Il Palazzo | Il Palafitto ✓ |
-| 313 D (632,1349) | 22 La Fayette | assurance | Allianz | La Salamandre Assurances ✓ |
-| 320 D (637,1354) | 22 La Fayette | timbres | Yvert et Tellier | La Dentelure ✓ |
-| 333 D (646,1363) | 24 La Fayette | café (devanture vert sombre) | Good News | La Bonne Gazette ✓ |
+| 122 D (503,1208) | | restauration rapide | Pomme de Pain | Paume de Pain (repris) |
+| 130 D (509,1214) | 10 La Fayette | café, chaîne | Comptoirs Richard | Comptoirs Richarde (repris) |
+| 136 G (494,1235) | 5 La Fayette | restaurant | Tivoli | Tivoli (réel) |
+| 136-143 D (513,1218) | | restaurants | Gandhi Jis ; Midi 12 | Gandhi Jis (réel) ; Midi 12 (réel) |
+| 142 G (494,1243) | | hôtel | Excelsior | Hôtel Excelsior (réel) |
+| 150 G (504,1245) | | jeux | Le Damier de l'Opéra | Le Damier de l'Opéra (réel) |
+| 156 D (526,1232) | | téléphones | Vivre Mobile | Vivre Mobile (réel) |
+| 157-164 (509,1250 ; 532,1238) | | café ; restaurant | The Family ; À Côté | The Family (réel) ; À Côté (réel) |
+| 172 D (538,1244) | | vêtements | Bruno Saint-Hilaire | Bruno Saint-Hilare (repris) |
+| 181 D (543,1251) | | déstockage | Dégrif des stocks | Dégrif des stocks (réel) |
+| 181 G (525,1268) | | supérette | Monop' | Monopo' (repris) |
+| 205, 224 G (542,1285) | | pharmacies | Lafayette ; Haggiac | Lafayette ; Haggiac (réel) |
+| 209-212 G (544,1289) | 11 La Fayette | restauration rapide | Malatang Chenpanpan ; Krêp | Malatang Chenpanpan (réel) ; Krêp (réel) |
+| 243 D (588,1294) | | hôtel (auvents rouges) | Hôtel Banke | Hôtel Banko (repris) |
+| 250 G (569,1321) | 13 La Fayette | primeur | Mon-marché.fr | Ton-marché.fr (repris) |
+| 271 G (586,1334) | 15 La Fayette | intérim | Appel Médical ; Randstad | Rappel Médical (repris) ; Randstade (repris) |
+| 294 G (596,1355) | | restaurant | Il Palazzo | Il Palazzo (réel) |
+| 313 D (632,1349) | 22 La Fayette | assurance | Allianz | Alliant (repris) |
+| 320 D (637,1354) | 22 La Fayette | timbres | Yvert et Tellier | Yvert et Sellier (repris) |
+| 333 D (646,1363) | 24 La Fayette | café (devanture vert sombre) | Good News | Good Nems (repris) |
 | 338 G (627,1388) | | mutuelle | Carac | Mutuelle (métier) |
-| 343 D (653,1370) | | coiffeur | Claude Pascal | Basile Frisquet ✓ |
-| 377-389 D (680,1391) | | banque ; restauration | Crédit Mutuel ; Cojean | Banque (métier) ; Verdurine ✓ |
-| 438 G (699,1457) | | restaurant (bandeau blanc) | Wowcrab | Le Tourteau Rieur ✓ |
-| 446 G (704,1463) | | salle des ventes | Leducq | Enchères Marteau-Plume ✓ |
-| 464-482 G (720,1480) | 37-39 La Fayette | restaurant ; vide | Mûre ; (ex Long & Tee) | Framboisine ✓ ; vide (métier) |
-| 510 D (771,1495) | | tailleur | Atelier NA | Le Dé à Coudre Bleu ✓ |
-| 536-545 D (770,1535) | 43 La Fayette | restauration | Med'eat ; Pizza di Loretta ; Dayz | Le Mezzé Baladeur ✓ ; Four de Nonna Zita ✓ ; La Pause Cadran ✓ |
-| 537-548 G (740,1535) | | restauration, cordonnier | Label Ferme ; Gontran ; Kisoro Sushi ; Cordonnier | Ferme Estampille ✓ ; Maison Perluche ✓ ; Le Radeau à Makis ✓ ; Cordonnier (métier) |
-| 553 D (761,1544) | | beauté | Color Forever | Teinte Toujours ✓ |
-| 567 D (770,1562) | | restauration | mongoo | La Papaye Songeuse ✓ |
-| 581 D (757,1573) | 38 Le Peletier | supérette | PrimaPrix | Tarif Pirouette ✓ |
+| 343 D (653,1370) | | coiffeur | Claude Pascal | Claude Pascal (réel) |
+| 377-389 D (680,1391) | | banque ; restauration | Crédit Mutuel ; Cojean | Banque (métier) ; Cojeanne (repris) |
+| 438 G (699,1457) | | restaurant (bandeau blanc) | Wowcrab | Wowcrab (réel) |
+| 446 G (704,1463) | | salle des ventes | Leducq | Leducq (réel) |
+| 464-482 G (720,1480) | 37-39 La Fayette | restaurant ; vide | Mûre ; (ex Long & Tee) | Mûres (repris) ; vide (métier) |
+| 510 D (771,1495) | | tailleur | Atelier NA | Atelier NA (réel) |
+| 536-545 D (770,1535) | 43 La Fayette | restauration | Med'eat ; Pizza di Loretta ; Dayz | Med'eat (réel) ; Pizza di Loretto (repris) ; Dayz (réel) |
+| 537-548 G (740,1535) | | restauration, cordonnier | Label Ferme ; Gontran ; Kisoro Sushi ; Cordonnier | La Belle Ferme (repris) ; Gontran (réel) ; Kisoro Sushi (réel) ; Cordonnier (métier) |
+| 553 D (761,1544) | | beauté | Color Forever | Color Forever (réel) |
+| 567 D (770,1562) | | restauration | mongoo | Mangoo (repris) |
+| 581 D (757,1573) | 38 Le Peletier | supérette | PrimaPrix | Primapris (repris) |
 | 586 G (733,1573) | | administration | DRAC Île-de-France | plaque lisse (métier) |
-| 621 D (748,1611) | | reprographie | Copy-Top | Le Calque Pressé ✓ |
-| 622 G (730,1610) | | restauration | Goutu | La Croque Rieuse ✓ |
-| 625 G (729,1613) | | opticien | Krys | Les Besicles d’Oscar ✓ |
-| 628 D (748,1619) | | librairie de BD | Bulles en tête | Cases en Cascade ✓ |
-| 635-637 G (720,1622) | | bar, restauration, serrurier | Le Monaco ; district cooking ; artisan | Le Rocher Princier ✓ ; Cuisine de Quartier (métier) ; Serrurier (métier) |
+| 621 D (748,1611) | | reprographie | Copy-Top | Copy-Stop (repris) |
+| 622 G (730,1610) | | restauration | Goutu | Goutu (réel) |
+| 625 G (729,1613) | | opticien | Krys | Kriss (repris) |
+| 628 D (748,1619) | | librairie de BD | Bulles en tête | Bulles en tête (réel) |
+| 635-637 G (720,1622) | | bar, restauration, serrurier | Le Monaco ; district cooking ; artisan | Le Monaco (réel) ; district cooking (réel) ; Serrurier (métier) |
 
 ## amsterdam (T616, T618, T622, 27 déc.) : relevé ; 58 commerces dessinés (T622)
 
@@ -392,78 +564,78 @@ Ordre et position d'après OSM ; « vue MM/AA » : lu sur une photo (T618, vues 
 
 | y | Réel | Jeu | Source |
 |---|---|---|---|
-| 0 | Grand hôtel de Normandie | Grand Hôtel de Neustrie | OSM seul |
-| -9 | La Ville d'Argentan (brasserie) | À la Ville d'Alençon | photo 10/26 de `details-havre.md` ; passée de `havre` à ce lieu (T668b), le mur étant à lui |
+| 0 | Grand hôtel de Normandie | Grand hôtel de Normandie (réel) | OSM seul |
+| -9 | La Ville d'Argentan (brasserie) | La Ville d'Argentan (réel) | photo 10/26 de `details-havre.md` ; passée de `havre` à ce lieu (T668b), le mur étant à lui |
 | 14 | La Poste | La Postille | OSM seul ; T668b : le vrai nom et ses couleurs étaient à l'écran. Jaune paille et bleu ardoise, aucun logo ; recherche web du 27 déc. : aucun commerce de ce nom trouvé, registre INPI à vérifier à la main |
-| 26 | Okaïdi | Okili | vue 07/26 |
-| 37 | King Jouet | Roi Joujou | vue 07/26 |
-| 42 | Deskeo | Burelio (bureaux) | OSM seul |
-| 54 | La Caravelle | La Caraque | vue 07/26 (tabac, store rouge) |
-| 75 | Grand Hôtel du Havre | Grand Hôtel de l'Estuaire | vue 09/23, 07/26 (pierre, lettres dorées) |
-| 81 | Pita Kebab | Broche du Coin | OSM seul |
-| 89 | Hôtel du Calvados | Hôtel du Pays d'Ouche | OSM seul |
-| 97 | Hôtel de Dieppe | Hôtel des Valleuses | OSM seul |
-| 100 | Mélodie | Brasserie Fredon | vue 07/26 (brasserie, lettres rouges) |
-| 107 | Hôtel Phileas | Hôtel Passepartout | OSM seul |
-| 114 | Austin's Saint-Lazare | Hôtel Marlowe | OSM seul |
-| 120 | L'Atlantique | La Lame de Fond | vue 07/26 (brasserie noire) |
-| 124 | Éphèse, ERA | Milet, Agence Ligérienne | OSM seul |
-| 183 | Pret A Manger (place, en retrait) | Prêt à Grignoter | OSM seul |
+| 26 | Okaïdi | Okapi | vue 07/26 |
+| 37 | King Jouet | King Jouer | vue 07/26 |
+| 42 | Deskeo | Deskéa (bureaux) | OSM seul |
+| 54 | La Caravelle | La Caravelle (réel) | vue 07/26 (tabac, store rouge) |
+| 75 | Grand Hôtel du Havre | Grand Hôtel du Havre (réel) | vue 09/23, 07/26 (pierre, lettres dorées) |
+| 81 | Pita Kebab | Pita Kebab (réel) | OSM seul |
+| 89 | Hôtel du Calvados | Hôtel du Calvados (réel) | OSM seul |
+| 97 | Hôtel de Dieppe | Hôtel de Dieppe (réel) | OSM seul |
+| 100 | Mélodie | Mélodie (réel) | vue 07/26 (brasserie, lettres rouges) |
+| 107 | Hôtel Phileas | Hôtel Phileas (réel) | OSM seul |
+| 114 | Austin's Saint-Lazare | Austen's Saint-Lazare | OSM seul |
+| 120 | L'Atlantique | L'Atlantique (réel) | vue 07/26 (brasserie noire) |
+| 124 | Éphèse, ERA | Éphèse, ERA (réel) | OSM seul |
+| 183 | Pret A Manger (place, en retrait) | Prêt à Ranger | OSM seul |
 | 196 | Kiosque à journaux | Journaux | OSM seul |
-| 205 | Hôtel de Genève (en retrait) | Hôtel du Lac Romand | OSM seul |
-| 214 | Les Hirondelles (en retrait) | Les Bergeronnettes | vue 07/25 (angle y 214, store rouge et blanc) |
-| 232 | Maison Dujardin | Maison Dupotager | OSM seul |
-| 234 | GrandOptical ; Hainque-Perrin | Grand'Optique ; Copies Perrault | GrandOptical vue 07/25 ; l'autre OSM |
-| 243 | Hôtel Opéra Deauville | Hôtel Lyrique Cabourg | vue 07/26 (store bleu) |
-| 250 | Ultra | Extrême | OSM seul |
-| 262 | Maxi destockage | Grand Déstock | OSM seul |
-| 302 | Krys | Optique Prisme Bleu | vue 07/26 (bleu, angle de Milan) |
-| 323 | La Belle Quille | La Jolie Quille | OSM seul |
-| 326 | Pixou | Pixelou | OSM seul |
-| 330 | Melina M Styliste | Coiffure Malina | OSM seul |
-| 333 | Mikä | Lunettes Nika | OSM seul |
-| 343 | Tim Pouce (deux vitrines) | Poucinet | vue 07/26 (pierre, lettres dorées) |
-| 378 | Land&Monkeys | Terre et Singes | vue 07/26 (devanture bleu clair, nom non lu) |
-| 392 | Saga des marques | La Geste des Griffes | OSM seul |
-| 396 | Stock Griffes | Réserve Couture | OSM seul |
-| 405 | R & S | Seigle et Raisin | OSM seul |
-| 407 | La Dinette de Louis (angle de Liège) | Le Couvert de Léonce | OSM seul |
+| 205 | Hôtel de Genève (en retrait) | Hôtel de Genève (réel) | OSM seul |
+| 214 | Les Hirondelles (en retrait) | Les Hirondelles (réel) | vue 07/25 (angle y 214, store rouge et blanc) |
+| 232 | Maison Dujardin | Maison Dujardin (réel) | OSM seul |
+| 234 | GrandOptical ; Hainque-Perrin | GrandOptimal ; Hainque-Perrin (réel) | GrandOptical vue 07/25 ; l'autre OSM |
+| 243 | Hôtel Opéra Deauville | Hôtel Opéra Deauville (réel) | vue 07/26 (store bleu) |
+| 250 | Ultra | Ultra (réel) | OSM seul |
+| 262 | Maxi destockage | Maxi destockage (réel) | OSM seul |
+| 302 | Krys | Kriss | vue 07/26 (bleu, angle de Milan) |
+| 323 | La Belle Quille | La Belle Quille (réel) | OSM seul |
+| 326 | Pixou | Pixou (réel) | OSM seul |
+| 330 | Melina M Styliste | Melina M Styliste (réel) | OSM seul |
+| 333 | Mikä | Mikä (réel) | OSM seul |
+| 343 | Tim Pouce (deux vitrines) | Tim Pouce (réel) | vue 07/26 (pierre, lettres dorées) |
+| 378 | Land&Monkeys | Land&Donkeys | vue 07/26 (devanture bleu clair, nom non lu) |
+| 392 | Saga des marques | Saga des marquis | OSM seul |
+| 396 | Stock Griffes | Stock Gaffes | OSM seul |
+| 405 | R & S | R & S (réel) | OSM seul |
+| 407 | La Dinette de Louis (angle de Liège) | La Dinette de Louis (réel) | OSM seul |
 
 **Côté impair (la gare, puis sud-ouest)**
 
 | y | Réel | Jeu | Source |
 |---|---|---|---|
-| 16 | 13 Dunkin' | Dunkerque Donuts | OSM ; rien sur la rue (gare) |
-| 36 | Aux Merveilleux | Aux Meringués | OSM ; rien sur la rue (gare) |
-| 57 | Starbucks | Starbrick Coffee | OSM ; rien sur la rue (gare) |
-| 122 | Avis et Budget | Avril et Pécule (location) | OSM seul |
-| 168 | Mini Market | Petit Marché | vue 07/26 |
-| 179 | Club des Vapoteurs | Cercle des Vapeurs | OSM seul |
-| 191 | 21 Pacha Kebab | Vizir Braise | vue 07/25 (rouge) |
+| 16 | 13 Dunkin' | Dindin' | OSM ; rien sur la rue (gare) |
+| 36 | Aux Merveilleux | Aux Merveilles | OSM ; rien sur la rue (gare) |
+| 57 | Starbucks | Starbocks | OSM ; rien sur la rue (gare) |
+| 122 | Avis et Budget | Avisé et Budgeté (location) | OSM seul |
+| 168 | Mini Market | Mini Market (réel) | vue 07/26 |
+| 179 | Club des Vapoteurs | Club des Vapeurs | OSM seul |
+| 191 | 21 Pacha Kebab | Pacha Kebab (réel) | vue 07/25 (rouge) |
 | 195 | Pharmacie d'Amsterdam | Pharmacie | vue 07/25, 07/26 |
-| 235 | Midoré | Miche Blonde | OSM seul |
-| 247 | Bro's | Les Deux Cadets | OSM seul |
-| 251 | Bai Wei | Palais Jadeline | OSM seul |
+| 235 | Midoré | Mi-Dorée | OSM seul |
+| 247 | Bro's | Bro's (réel) | OSM seul |
+| 251 | Bai Wei | Bai Wei (réel) | OSM seul |
 | 257 | Europe Audition | Audition Continentale | OSM seul |
-| 273 | Europe Vision | Optique Continentale | OSM seul |
+| 273 | Europe Vision | Europe Vision (réel) | OSM seul |
 | 279 | Hôtel Exe Paris Centre | Hôtel Axe | vue 07/26 |
 | 294 | 31 Pharmacie de l'Europe | Pharmacie | OSM seul |
-| 311 | Sergio Bossi | Coiffure Silvio | vue 07/26 (rouge) |
-| 318 | Optical Service | Service Lunettes | OSM seul |
-| 323 | Yapoké | Poké Yama | OSM seul |
-| 328 | Urbano Café | Café Citadin | OSM seul |
-| 334 | Frichti | Fricassou | OSM seul |
-| 341 | La Bonbonnerie | La Berlingoterie | OSM seul |
-| 347 | 39 La Gavotte | Crêperie Passepied | vue 07/26 (crêperie) |
-| 355 | Saga Des Marques | La Geste des Griffes | OSM seul |
-| 362 | Promotion 7 | Rabais Neuf | OSM seul |
-| 370 | Poké'up | Bol Levant | OSM seul |
-| 379 | Entier | Complet | vue 07/26 (vert sombre) |
-| 384 | Mister Garden | Monsieur Potager | vue 07/26 (store bleu) |
-| 389 | Howard's | Chez Oswald | OSM seul |
-| 392 | Millions Bijoux | Dix Mille Carats | OSM seul |
+| 311 | Sergio Bossi | Sergio Bossi (réel) | vue 07/26 (rouge) |
+| 318 | Optical Service | Optical Service (réel) | OSM seul |
+| 323 | Yapoké | Yapokou | OSM seul |
+| 328 | Urbano Café | Urbano Café (réel) | OSM seul |
+| 334 | Frichti | Frichto | OSM seul |
+| 341 | La Bonbonnerie | La Bonbonnerie (réel) | OSM seul |
+| 347 | 39 La Gavotte | La Gavotte (réel) | vue 07/26 (crêperie) |
+| 355 | Saga Des Marques | Saga des marquis | OSM seul |
+| 362 | Promotion 7 | Promotion 7 (réel) | OSM seul |
+| 370 | Poké'up | Poké'up (réel) | OSM seul |
+| 379 | Entier | Entier (réel) | vue 07/26 (vert sombre) |
+| 384 | Mister Garden | Mister Garden (réel) | vue 07/26 (store bleu) |
+| 389 | Howard's | Howard's (réel) | OSM seul |
+| 392 | Millions Bijoux | Millions Bijoux (réel) | OSM seul |
 | 395 | cordonnier (sans nom) | Cordonnerie | OSM seul |
-| 399 | Tabac Le Liège ; Demain Peut être (angle) | Tabac le Bouchon ; Un de ces Quatre | OSM seul |
+| 399 | Tabac Le Liège ; Demain Peut être (angle) | Tabac Le Liège (réel) ; Demain Peut être (réel) | OSM seul |
 | 411 | Le Kiosque de Paris | Journaux | OSM seul |
 
 **Vus, absents du relevé** : y -5 pair, restauration rapide Burger King (09/23, « Burger Marquis » comme au `havre`) ; vers y 270 pair, matériel médical (nom lu en partie) → « Santé Confort » ; angle de Liège, banque (logo vert, 04/26) → « Banque » ; La Grande Récré (09/23) a laissé la place à King Jouet.
@@ -487,58 +659,58 @@ OSM, relevé du 27 décembre 2026. **Façades et enseignes non relevées une à 
 | Où | Métier | Réel | Jeu |
 |---|---|---|---|
 | 10 | banque | Crédit Agricole | Banque |
-| 18 | vêtements | Passé Simple | Futur Antérieur |
-| 24 | restaurant | Au 62 | Le Comptoir Rond |
-| 24 | restauration rapide | Enfin ! | Tout de Même |
-| 32 | épicerie | Carrefour Express | Croisillon Minute |
-| 37 | vêtements | 1Pas2plus | Trois Pas Menus |
-| 47 | café de travail | Hubsy | La Ruche à Tasses |
-| 55 | vêtements | Crystal'S | Verre Bleu |
-| 60 | vêtements | Sonia L | Nadège R |
-| 65 | vêtements | Jay Collection | Atelier Pinson |
-| 71 | vêtements | SV Collection | Maison Aubépine |
-| 76 | restaurant | Chonbou | Le Bambou Doré |
-| 106 | restaurant | Loyal | La Table Franche |
-| 119 | maquettes | Au Pullman | Au Wagon-Lit |
-| 128 | salon de thé | Xing Fu Tang | Perle de Lune |
-| 132 | soins | Mïsa Thaï | Lotus Paisible |
-| 140 | restauration rapide | O bun's | La Brioche Ronde |
-| 146 | livres | Le Passé Composé | L'Imparfait |
-| 173 | café | Le Parme | La Violette |
-| 189 | boulangerie | Gabin dans le Pétrin | Léon sous la Farine |
-| 196 | informatique | OrdiPhone Services | Répar'Mobile |
-| 203 | ongles | Bar À Ongles | Le Vernis Gai |
-| 227 | intérim | Saint-Lazare Intérim | Gare Emploi |
-| 231 | garde d'enfants | Kangourou kids | Koala Gardes |
-| 244 | épicerie | NOUS anti-gaspi | Rien ne se Perd |
-| 293 | bar | Infinity Club | Le Cercle Huit |
-| 302 | papeterie | Bureau Vallée | Plume & Trombone |
-| 330 | café | Mia café | Café Lou |
-| 338 | restauration rapide | Pleiku | Delta Bol |
-| 359 | restaurant | Yakiochi | Braise Nippone |
+| 18 | vêtements | Passé Simple | Passé Simple (réel) |
+| 24 | restaurant | Au 62 | Au 62 (réel) |
+| 24 | restauration rapide | Enfin ! | Enfin ! (réel) |
+| 32 | épicerie | Carrefour Express | Carrouf Express |
+| 37 | vêtements | 1Pas2plus | 1Pas2plus (réel) |
+| 47 | café de travail | Hubsy | Hubsi |
+| 55 | vêtements | Crystal'S | Crystal'S (réel) |
+| 60 | vêtements | Sonia L | Sonia L (réel) |
+| 65 | vêtements | Jay Collection | Jay Collection (réel) |
+| 71 | vêtements | SV Collection | SV Collection (réel) |
+| 76 | restaurant | Chonbou | Chonbou (réel) |
+| 106 | restaurant | Loyal | Loyal (réel) |
+| 119 | maquettes | Au Pullman | Au Pulman |
+| 128 | salon de thé | Xing Fu Tang | Xing Fou Tang |
+| 132 | soins | Mïsa Thaï | Mïsa Thaï (réel) |
+| 140 | restauration rapide | O bun's | O bun's (réel) |
+| 146 | livres | Le Passé Composé | Le Passé Composé (réel) |
+| 173 | café | Le Parme | Le Parme (réel) |
+| 189 | boulangerie | Gabin dans le Pétrin | Gabin dans le Pétrin (réel) |
+| 196 | informatique | OrdiPhone Services | OrdiPhone Services (réel) |
+| 203 | ongles | Bar À Ongles | Bar À Ongles (réel) |
+| 227 | intérim | Saint-Lazare Intérim | Saint-Lazare Intérim (réel) |
+| 231 | garde d'enfants | Kangourou kids | Kangourous Kids |
+| 244 | épicerie | NOUS anti-gaspi | VOUS anti-gaspi |
+| 293 | bar | Infinity Club | Infinity Club (réel) |
+| 302 | papeterie | Bureau Vallée | Bureau Valise |
+| 330 | café | Mia café | Mia café (réel) |
+| 338 | restauration rapide | Pleiku | Pleiku (réel) |
+| 359 | restaurant | Yakiochi | Yakiochi (réel) |
 
 ### Gauche en montant
 
 | Où | Métier | Réel | Jeu |
 |---|---|---|---|
-| 13 | bar | Brasserie Jaja | Brasserie du Canon |
-| 16 | téléphones | PRC | Allô Réparation |
-| 28 | restaurant | Cava | La Bulle Catalane |
-| 33 | restaurant | Mitsumi | Le Pin Vert |
-| 38 | restaurant | Mi Jia | Chez Nous Nouilles |
-| 46 | opticien | Optic 2000 | Lunettes d'Or |
-| 60 | hôtel | New Hotel Saint-Lazare | Hôtel de la Verrière |
-| 117 | syndic | La boutique de copropriétés | Le Syndic Aimable |
-| 164 | restaurant | Mi Tierra | Terre Natale |
-| 170 | restauration rapide | ByCaliceAlto | La Grande Timbale |
-| 173 | coiffeur | Sylvie | Coiffure Odette |
-| 259 | café | Lets | Café Pourquoi Pas |
-| 296 | herboristerie | Herboristerie de la Place Clichy | Herboristerie des Simples |
-| 332 | menuiserie | Lapeyre | Portes & Croisées |
-| 340 | courtier | Meilleurtaux | Le Bon Prêt |
+| 13 | bar | Brasserie Jaja | Brasserie Jaja (réel) |
+| 16 | téléphones | PRC | PRC (réel) |
+| 28 | restaurant | Cava | Cava (réel) |
+| 33 | restaurant | Mitsumi | Mitsumi (réel) |
+| 38 | restaurant | Mi Jia | Mi Jia (réel) |
+| 46 | opticien | Optic 2000 | Optic 3000 |
+| 60 | hôtel | New Hotel Saint-Lazare | Now Hotel Saint-Lazare |
+| 117 | syndic | La boutique de copropriétés | La boutique de copropriétés (réel) |
+| 164 | restaurant | Mi Tierra | Mi Tierra (réel) |
+| 170 | restauration rapide | ByCaliceAlto | ByCaliceAlto (réel) |
+| 173 | coiffeur | Sylvie | Sylvie (réel) |
+| 259 | café | Lets | Lets (réel) |
+| 296 | herboristerie | Herboristerie de la Place Clichy | Herboristerie de la Place Clichy (réel) |
+| 332 | menuiserie | Lapeyre | Lapère |
+| 340 | courtier | Meilleurtaux | Meilleursaut |
 | 352 | conseil | Aremis | Cabinet Orme |
 | 374 | banque | CIC | Banque |
-| 389 | boîte de nuit | La Fête | Le Bal Minuit |
+| 389 | boîte de nuit | La Fête | La Fête (réel) |
 
 ### Autour de la place, du nord-est par le nord, puis l'ouest, le sud et l'est
 
@@ -546,47 +718,19 @@ OSM, relevé du 27 décembre 2026. **Façades et enseignes non relevées une à 
 |---|---|---|---|
 | NE | kiosque | Kiosque de Paris | Kiosque |
 | NE | journaux | (sans nom) | Journaux |
-| N | brasserie | Brasserie Wepler | Brasserie Vauplaine |
+| N | brasserie | Brasserie Wepler | Brasserie Kepler |
 | N | banque | LCL | Banque |
 | N | journaux | (sans nom) | Journaux |
-| NO | restauration rapide | Quick | Burger Dare-Dare |
-| NO | bar | Break Time | La Récré Tardive |
-| NO | livres | Librairie de Paris | Librairie des Deux Rives |
-| NO | studios de sport | Episod | Studios Tempo |
-| O | café | Le Cyrano | La Roxane |
-| O | café | Le Petit Poucet | Aux Sept Cailloux |
-| O | restaurant | Little Italy | Petite Sicile |
+| NO | restauration rapide | Quick | Quik |
+| NO | bar | Break Time | Break Time (réel) |
+| NO | livres | Librairie de Paris | Librairie de Paris (réel) |
+| NO | studios de sport | Episod | Épisode |
+| O | café | Le Cyrano | Le Cyrano (réel) |
+| O | café | Le Petit Poucet | Le Petit Poucet (réel) |
+| O | restaurant | Little Italy | Little Italy (réel) |
 | S | banque | BNP Paribas | Banque |
-| SE | jeux | Club Montmartre | Cercle de la Butte |
-| E | restauration rapide | Pitaya | Mangoustan |
-| E | restauration rapide | Dunkin' | Dunkerque Donuts |
-| E | tabac | La Havane | Tabac de la Trinidad |
+| SE | jeux | Club Montmartre | Club Montmartre (réel) |
+| E | restauration rapide | Pitaya | Pataya |
+| E | restauration rapide | Dunkin' | Dindin' |
+| E | tabac | La Havane | La Havane (réel) |
 | E | pharmacie | Pharmacie Européenne | Pharmacie |
-
-T661 : les mêmes noms par paires, au format que lit `t553-commerces` (écart d'au moins deux lettres et deux sons).
-
-| Réel | Jeu | Réel | Jeu | Réel | Jeu |
-|---|---|---|---|---|---|
-| Crédit Agricole | Banque | Passé Simple | Futur Antérieur | Au 62 | Le Comptoir Rond |
-| Enfin ! | Tout de Même | Carrefour Express | Croisillon Minute | 1Pas2plus | Trois Pas Menus |
-| Hubsy | La Ruche à Tasses | Crystal'S | Verre Bleu | Sonia L | Nadège R |
-| Jay Collection | Atelier Pinson | SV Collection | Maison Aubépine | Chonbou | Le Bambou Doré |
-| Loyal | La Table Franche | Au Pullman | Au Wagon-Lit | Xing Fu Tang | Perle de Lune |
-| Mïsa Thaï | Lotus Paisible | O bun's | La Brioche Ronde | Le Passé Composé | L'Imparfait |
-| Le Parme | La Violette | Gabin dans le Pétrin | Léon sous la Farine | OrdiPhone Services | Répar'Mobile |
-| Bar À Ongles | Le Vernis Gai | Saint-Lazare Intérim | Gare Emploi | Kangourou kids | Koala Gardes |
-| NOUS anti-gaspi | Rien ne se Perd | Infinity Club | Le Cercle Huit | Bureau Vallée | Plume & Trombone |
-| Mia café | Café Lou | Pleiku | Delta Bol | Yakiochi | Braise Nippone |
-| Brasserie Jaja | Brasserie du Canon | PRC | Allô Réparation | Cava | La Bulle Catalane |
-| Mitsumi | Le Pin Vert | Mi Jia | Chez Nous Nouilles | Optic 2000 | Lunettes d'Or |
-| New Hotel Saint-Lazare | Hôtel de la Verrière | La boutique de copropriétés | Le Syndic Aimable | Mi Tierra | Terre Natale |
-| ByCaliceAlto | La Grande Timbale | Sylvie | Coiffure Odette | Lets | Café Pourquoi Pas |
-| Herboristerie de la Place Clichy | Herboristerie des Simples | Lapeyre | Portes & Croisées | Meilleurtaux | Le Bon Prêt |
-| Aremis | Cabinet Orme | CIC | Banque | La Fête | Le Bal Minuit |
-| Kiosque de Paris | Kiosque | (sans nom) | Journaux | Brasserie Wepler | Brasserie Vauplaine |
-| LCL | Banque | (sans nom) | Journaux | Quick | Burger Dare-Dare |
-| Break Time | La Récré Tardive | Librairie de Paris | Librairie des Deux Rives | Episod | Studios Tempo |
-| Le Cyrano | La Roxane | Le Petit Poucet | Aux Sept Cailloux | Little Italy | Petite Sicile |
-| BNP Paribas | Banque | Club Montmartre | Cercle de la Butte | Pitaya | Mangoustan |
-| Dunkin' | Dunkerque Donuts | La Havane | Tabac de la Trinidad | Pharmacie Européenne | Pharmacie |
-| Pathé Wepler | Cinéma Pénombre |   |   |   |   |
