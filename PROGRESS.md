@@ -8635,3 +8635,14 @@ Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/perso
 - Premier passage à six : cinq lots en 3 à 4 min 30, le cinquième en 15 min 45. `lieu.test.mjs` y contrôlait les 35 lieux en se chargeant, temps que le rapport JSON de vitest ne compte pas ; `durees.mjs` le compte désormais.
 - 98 % de ce temps : `boiteAire` rappelée pour chaque point dans `client/test/lieu/chaine.mjs`. Boîtes gardées (valeurs relues, un essai peut les abîmer sur place) et aires hors de portée écartées d'emblée : 554 s à 75 s ici. Mêmes défauts que l'ancienne version sur 24 catalogues, 23 abîmés au hasard.
 - Suites de rendu non lancées (aucun code du jeu touché).
+
+## T580 / B886 : grilles de la rue de Rivoli (28 déc.)
+
+- **Cause.** Barreaux de 1,3 cm (3,4 texels sur 1 024 pour 4 m) sur `z-ajoure`, coupée net à 0,5. Les réductions de la carte graphique les moyennent (environ 0,42 au niveau 2, 0,1 au loin) : tirets dès 6 m, puis plus rien. Les balcons, dans le même maillage, aussi.
+- **Reprise.** Matière `fenceMat` de la place (`decor/bords.ts`), nommée `grille-fer`, `seuilZone` 0,02 ; aucun programme ni moteur touché. Écartés : réductions faites à la main et alpha en couverture (moteur des lieux), `nappe-eau` (deux faces, deux appels).
+- **Feuille** `fer` 1 024 × 160 en octets nus (le WebP salissait l'opacité) : tête 0,55 m, corps droit, balcon. Barreaux de 2,2 cm, lisse basse à 10 cm du muret (elle était à mi-hauteur). Atlas des feuilles de 512 à 352 lignes : même mémoire.
+- **Coût** (`lieu.mjs`, avant puis après) : `rivoli` 38 puis 40 appels, 48 870 puis 48 918 triangles, 1 243 592 puis 1 251 744 octets ; `rohan` 37 puis 39, 57 875 puis 57 901, 1 317 856 puis 1 321 600. Textures 22,6 et 22,1 Mio, inchangées.
+- **Regardé** (rendu logiciel, x2, caméra de jeu, ancien et nouveau) : 6, 12, 25 m, en rasant, passage `rivoli`-`rohan`, balcons. Joueur déplacé de 3 cm en 3 cm, quatre images : variation moyenne d'une case de 20 px, 0,57 puis 0,36 à 12 m, 1,22 puis 0,83 à 25 m ; à 6 m 0,66 puis 0,79 et en rasant 6,50 puis 6,28 (les barreaux, désormais visibles, défilent).
+- **Limite.** À partir du niveau 5 les bandes de la feuille se mêlent : l'opacité moyenne passe de 0,19 à 0,31 au dernier niveau.
+- `louvre.py` et `vendome.py` laissent les nouveaux maillages hors de leurs vues lointaines à la prochaine construction ; leurs paquets ne sont pas rebâtis.
+- Non vérifié : iPhone, temps d'image, suites de rendu, vitest entier.

@@ -49,7 +49,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T620 | Opéra : B934, B935 (`garnier.md`) | todo | | |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | doing | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | doing | | T580 |
-| B886 | Rivoli railings: bars dashed from 6 m (alpha) | doing | | T580 |
+| B886 | Rivoli railings: bars dashed from 6 m (alpha) | review | builder-visual | T580. Cause: 1.3 cm bars on the cut-out leaf material, averaged under its 0.5 threshold by the mipmaps. Iron of `rivoli` v9 and `rohan` v6 (garden railing, balconies) now blended, on the square's garden railing material, own sheet, 2.2 cm bars. +2 calls each: 40/40 (none left) and 39/40; triangles +48, +26; textures unchanged. Limits: tone darker very far; frame time not measured; `carrousel` and `quai` guard rails keep the defect (B1039) |
 | B909 | (T593) `carrousel`: rebuild its far view of `louvre` after T594, then `tuileries` | todo | | T580 |
 | B930 | Thin basin rim crossed at its corner (`louvre`) | todo | | T580 |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
@@ -328,5 +328,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1028 | T720b: **`havre-verre` shuts rue d'Amsterdam** at (-156 ; 1295): a façade picture you walk through, seen in the game; `pepiniere-sol` (-154 ; 1162): not seen | todo |
 | B1031 | T715: walls of a neighbour inside an open place, 27 pairs named in `t715-murs`; worst: `rohan`→`tuileries`, `royale`→`malesherbes`, `rivoli`→`carrousel`, `augustin`→`havre` | todo |
 | B1032 | T726: 151 draw calls at (58 ; 659), one pass for shop glass would save about 3; rebuild `havre` (18 old vertices, `t402`); bare horizon at the end of rue Saint-Lazare while `havre` is not loaded; a tight car turn out of rue Tronchet hits the lamp-post (8.1 ; 889) | todo |
+| B1039 | B886: guard rails of `carrousel` (band `grille`) and `quai` (Rivoli's balcony band) are still on the cut leaf material: dashes from a few metres (read in the code, not looked at); same fix, +1 call each, at their next rebuild | todo |
 | B921 | (T714) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
