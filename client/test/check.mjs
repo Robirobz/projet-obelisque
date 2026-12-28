@@ -266,8 +266,10 @@ else {
 function lents() {
   try {
     const j = JSON.parse(fs.readFileSync(path.join(logDir, 'vitest.json'), 'utf8'));
-    const t = j.testResults.map(f => [path.basename(f.name).replace(/\.test\.\w+$/, ''), (f.endTime - f.startTime) / 1000]).sort((a, b) => b[1] - a[1]).slice(0, 10);
-    return `      plus longs (s) : ${t.map(([n, d]) => `${n} ${d.toFixed(1)}`).join(', ')}`;
+    const t = j.testResults.map(f => [path.basename(f.name).replace(/\.test\.\w+$/, ''), (f.endTime - f.startTime) / 1000]).sort((a, b) => b[1] - a[1]);
+    // T725 : sur un lot, toutes les durées, que `node test/lots.mjs <passage>` relit pour équilibrer les lots
+    const tout = opt.lot ? `\n      durées (s) : ${JSON.stringify(Object.fromEntries(t.map(([n, d]) => [n, +d.toFixed(1)])))}` : '';
+    return `      plus longs (s) : ${t.slice(0, 10).map(([n, d]) => `${n} ${d.toFixed(1)}`).join(', ')}${tout}`;
   } catch { return '      plus longs : rapport absent'; }
 }
 let failed = 0; const out = [];
