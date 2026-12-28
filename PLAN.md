@@ -21,13 +21,13 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | H7 | The game publishes itself at https://guillim.github.io/projet-obelisque/ (live since 23 Dec): try it on his iPhone. The card on his blog's `/about` opens that address | 23 Dec |
 | H8 | Render at level 14 (28 Dec); `garnier` needs 15: redeploy. Louvre, Malesherbes, Pépinière, Mathurins, Vignon: `ab` run (rues Pasquier, de Sèze)? iPhone, night, two phones | 27 Dec |
 | H9 | "main protection": tick "Require review from Code Owners" and "Dismiss stale pull request approvals" (T728) | 28 Dec |
+| H8 | Render redeployed by him, level 14 (28 Dec). Louvre, Malesherbes, Pépinière, Mathurins, Vignon: `ab` run (rues Pasquier, de Sèze)? iPhone, night, two phones | 27 Dec |
 
 ## Next (ordered)
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | doing | builder-visual | Owner's go 28 Dec; merge once ready (owner) |
-| T728 | Database structure needs @guillim (`livraison.md`) | review | builder | After H9 |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
 | T730 | Clichy ground (`clichy.md`) | review | builder-visual | - |
 | T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | review | builder-visual | T710 |
