@@ -2,8 +2,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ZONES, type ZoneCat } from '@shared/zones';
 import * as Lieux from '@shared/lieux';
-import { CABINES } from '@shared/passage';
-import { BORDS, cadrer, champLibre, coins, corps, dansChamp, decoder, ecarter, entre, FLECHE, lieux, ouvrir, PASTILLE, placer, ROND, serrer, SIGNES, surLieu, versAngle, versNord, type Choix, type Nom, type Pt, type Vue } from '../src/jeu/carte-plan';
+import { ARRET, CABINES, devantPorte, GIVREE, SECRETE } from '@shared/passage';
+import { BORDS, cadrer, champLibre, coins, corps, dansChamp, decoder, ecarter, entre, FLECHE, lieux, ouvrir, PASTILLE, placer, ROND, serrer, SIGNES, surLieu, TEINTES, versAngle, versNord, type Choix, type Nom, type Pt, type Vue } from '../src/jeu/carte-plan';
 import { REPERES } from '../src/jeu/carte-data';
 
 // T455 : le catalogue n'écrit cette liste que si un lieu attend encore ; aucun depuis l'ouverture d'`augustin`
@@ -98,10 +98,25 @@ describe('les lieux viennent du catalogue', () => {
   it('une zone que le serveur ne connaît pas encore reste fermée', () => {
     expect(lieux(ZONES, z => z.proto <= 2).map(l => l.ouvert)).toEqual([true, ...ZONES.map(z => z.proto <= 2)]);
   });
-  it('rien du passage secret ni des autres mondes', () => {
-    const L = lieux(ZONES), tout = [...L.flatMap(l => l.noms.map(n => n.t)), ...REPERES.map(r => r[0]), ...Object.keys(SIGNES)].join(' ');
-    expect(tout).not.toMatch(/cabine|toilette|passage|secret|nuit|no[ëe]l|festival|mosa[ïi]que|cube|glace/i);
-    for (const n of L.flatMap(l => l.noms)) for (const c of CABINES) { const q = versNord(c.x, c.y); expect(Math.hypot(n.p[0] - q[0], n.p[1] - q[1]), n.t).toBeGreaterThan(8); }
+  // T721 (owner, 28 déc.) : les deux entrées secrètes sont montrées exprès ; le reste du secret reste hors de la carte
+  it('du secret, seules les deux entrées : chacune devant sa porte, rien des autres mondes', () => {
+    const L = lieux(ZONES), noms = L.flatMap(l => l.noms), entrees = noms.filter(n => ['Concorde Playa', 'Concorde on Ice'].includes(n.t));
+    expect(entrees.map(n => [n.t, n.signe])).toEqual([['Concorde Playa', 'playa'], ['Concorde on Ice', 'patin']]);
+    expect(SIGNES.playa).not.toBe(SIGNES.patin); expect(TEINTES.playa).not.toBe(TEINTES.patin);
+    const tout = [...noms.filter(n => !entrees.includes(n)).map(n => n.t), ...REPERES.map(r => r[0])].join(' ');
+    expect(tout).not.toMatch(/cabine|toilette|passage|secret|nuit|no[ëe]l|festival|mosa[ïi]que|cube|glace|playa|on ice/i);
+    const portes = [SECRETE, GIVREE].map(i => versNord(devantPorte(CABINES[i], ARRET).x, devantPorte(CABINES[i], ARRET).y));
+    entrees.forEach((n, i) => expect(Math.hypot(n.p[0] - portes[i][0], n.p[1] - portes[i][1]), n.t).toBeLessThan(0.01));
+    for (const n of noms) if (!entrees.includes(n)) for (const c of CABINES) { const q = versNord(c.x, c.y); expect(Math.hypot(n.p[0] - q[0], n.p[1] - q[1]), n.t).toBeGreaterThan(8); }
+  });
+  it.each(ECRANS)('les deux entrées se lisent à l\'ouverture (%i × %i) : un rond et un nom chacune, sans se toucher', (w, h) => {
+    const { L, v } = ouverture(ZONES, w, h), P = placer(tri(L), v, large, new Map(), (e, n) => surLieu(L, e, n), [[0, 0, FLECHE]], false, champLibre(v, w, h));
+    const [a, b] = ['playa', 'patin'].map(s => P.find(p => p.nom.signe === s)!);
+    expect(a.r && b.r).toBeTruthy(); expect(a.c).toBeGreaterThanOrEqual(0); expect(b.c).toBeGreaterThanOrEqual(0);
+    expect(Math.hypot(a.r![0] - b.r![0], a.r![1] - b.r![1])).toBeGreaterThanOrEqual(2 * ROND);
+    const [x, y] = [boite(a), boite(b)]; expect(x[2] <= y[0] || y[2] <= x[0] || x[3] <= y[1] || y[3] <= x[1]).toBe(true);
+    // au loin (les colonnes), aucun repère, ceux-là non plus
+    expect(placer(tri(L), cadrer(decoder('contour')[0], w, h, [12, 12, 12, 12]), large, new Map(), () => false, [], true).filter(p => p.r)).toEqual([]);
   });
 });
 

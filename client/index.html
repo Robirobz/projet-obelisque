@@ -516,6 +516,18 @@ body.passage #plan,body.ailleurs #plan{display:none}
 #carteFin{top:calc(6px + var(--st));width:44px;height:44px;border-radius:50%;padding:10px}
 #carteFin svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #carteVille{bottom:calc(8px + var(--sb));min-width:132px;height:44px;border-radius:22px;padding:0 18px;font-size:13px!important;letter-spacing:.03em}
+/* T721 : téléportation secrète (jeu/teleport.ts) */
+#carte .cible svg{position:absolute;left:-12px;top:-31px;width:24px;height:32px;fill:#d8314f;stroke:#fff;stroke-width:1.8}
+#tele{position:fixed;inset:0;z-index:6;display:none;align-items:center;justify-content:flex-end;box-sizing:border-box;padding:var(--st) calc(14px + var(--sr)) var(--sb) var(--sl);touch-action:none}
+#tele.on{display:flex}#tele.gauche{justify-content:flex-start;padding:var(--st) var(--sr) var(--sb) calc(14px + var(--sl))}
+#tele>div{width:264px;padding:14px;border:2px solid var(--ink);border-radius:18px;background:#fff6e2;color:var(--ink);text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+#tele b{display:block;font-size:17px;line-height:1.2}#tele span{display:block;margin:4px 0 12px;font-size:14px}
+#tele button{width:122px;height:50px;border:2px solid var(--ink);border-radius:25px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;touch-action:none;-webkit-tap-highlight-color:transparent}
+#tele button+button{margin-left:12px;background:var(--gold)}
+#tele-mot{position:fixed;left:50%;bottom:calc(64px + var(--sb));transform:translateX(-50%);z-index:8;display:none;padding:8px 16px;border-radius:18px;background:var(--ink);color:#fff;font-size:14px;white-space:nowrap;pointer-events:none}
+#tele-mot.on{display:block}
+#saut{position:fixed;inset:0;z-index:7;background:#000;opacity:0;pointer-events:none;transition:opacity .2s}
+#saut.on{opacity:1;pointer-events:auto;touch-action:none}
 #carte p{position:absolute;left:calc(10px + var(--sl));bottom:calc(6px + var(--sb));margin:0;font-size:10px;line-height:1.35;color:var(--ink);pointer-events:none}
 #carte p em{font-size:12px;font-weight:700;font-style:normal}
 #carte p em::before{content:"";display:inline-block;width:12px;height:9px;margin-right:5px;border:1.5px solid var(--ink);border-radius:3px;background:#ffd98a}
@@ -628,6 +640,8 @@ body.trott .pedal:not(#enter){display:none!important}body.trott #enter{font-size
 <div id="hitfx"></div>
 <div id="lull"><span></span></div>
 <div id="fade"></div>
+<div id="tele" role="dialog" aria-labelledby="teleNom"><div><b id="teleNom"></b><span>S'y téléporter ?</span><button id="teleNon">ANNULER</button><button id="teleOui">ALLER</button></div></div>
+<div id="tele-mot" role="status"></div><div id="saut" aria-hidden="true"></div>
 <div id="passage" aria-hidden="true"><b></b><span></span></div>
 <div id="murmure" aria-live="polite"></div>
 
