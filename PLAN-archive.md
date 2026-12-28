@@ -13,6 +13,7 @@ Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la 
 
 ## Done (one line per merged task, newest first)
 - 28 Dec: T725, GitHub's tests on six machines instead of three, shared by measured duration (PR #300), and the `catalogue` rule of `lieu.test.mjs` 554 s to 75 s, same verdicts. No test removed. Not run: rendering tests.
+- 28 Dec: T722, shop names closer to the real ones (PR #296, reviewed; the review's fixes: 22 more names, 12 packs rebuilt, « (réel) » refused on a chain). Not run: rendering tests, whole vitest here, iPhone. Left: INPI check; Carrouf Express stretch of rue d'Amsterdam not drawn.
 - 28 Dec: T723, builds of `madeleine` (73 s to about 30 s) and `royale` (68 s to 20 s) faster: baked shadows compare a point with all the boxes at once (`Ombres.a_l_ombre`), cache remade when the boxes change; packs of the 35 places identical byte for byte. Nothing changes in the game.
 - 28 Dec: T721, secret teleport from the map (long press, confirmation) and the entrances « Concorde Playa » and « Concorde on Ice » on it (PR #293). Not run: rendering tests, iPhone, two phones online. Review by fresh eyes to come after the merge.
 - 28 Dec: T717, several places built at once, `--tours`, hidden-face survey 41 min to 1 min, same bytes; its C loop gave way to T720's Rust one (`fiche.md`, « Commandes »). On this machine `main` does not rebuild the published bytes of at least 7 places (far ground taken from a neighbour).
@@ -485,6 +486,7 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 
 ## Tâches terminées
 | T721 | **Secret teleport from the map, and the two entrances on it** (owner, 28 Dec): long press, confirmation; « Concorde Playa » and « Concorde on Ice » badges. `jeu.md`, « Secret teleport » | done | builder-gameplay | PR #293. tsc, targeted vitest; looked at in software Chrome (667 × 375). Left: iPhone; two phones online; no rendering suite run. Pin of a not yet loaded zone is approximate |
+| T722 | **Shop names closer to the real ones** (owner, 28 Dec; Carrouf included): brands 1–2 letters away or a pun, one table in `docs/lieux/commerces.md`; small independents under their real name | done | builder-visual | PR #296, reviewed; then 22 more names corrected, 12 packs rebuilt, signs only. Left: names not checked at the INPI; Carrouf Express is in the table but its stretch of rue d'Amsterdam (`BAS_POSES`, `clichy.py`) has no shops drawn yet |
 | T657 (Vendôme) | **Place Vendôme**, child of `rivoli` (owner, 27 Dec); steps T657 to T660, T690 to T693 | done | orchestrator | `docs/lieux/vendome.md` |
 | T670 | **Louvre pyramids: fixes** (+ B911) | done | builder-gameplay | PROGRESS T670 |
 | T633 | **OpenCities data in the draft tool** (owner, 27 Dec) | done | builder | `docs/lieux/opencities.md`; B929 open |

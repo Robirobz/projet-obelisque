@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 11,
+  "version": 12,
   "constructeur": "boutiques_malesherbes",
   "releve": {
    "bbox": [
@@ -1304,5 +1304,5 @@
    "sieges": true
   }
  },
- "sha256": "a5b580910bc884677bd2d8662920f2cbdfc9c7ba0f58ad95301d84286f50948e"
+ "sha256": "63e1ca50481545ef626c7bf772fa8026a54e8ff89c5ac10b37fe1a1442f40c1c"
 }
