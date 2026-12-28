@@ -24,11 +24,11 @@
 // 13. un commit depuis --depuis a une adresse d'auteur ou de committer personnelle (ni `noreply`, ni nom de machine) ;
 // 14. un message de commit depuis --depuis porte une des formes du contrôle 10.
 // Usage : node test/docs.mjs [--depuis=<rév. git>]
+import zlib from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { garde, REMEDE } from './garde-public.mjs';
 
@@ -180,6 +180,14 @@ function departParDefaut() {
   return base && base !== essai('rev-parse', 'HEAD') ? base : essai('rev-parse', '--verify', '-q', 'HEAD^1');
 }
 
+// Un paquet de lieu est du base64 : lu tel quel, ses « + » et « / » découpent des mots de hasard (amsterdam-v5). On lit son JSON décodé
+// (u32 taille + zlib(ZON1 + u32 longueur + JSON + tableaux)) ; un paquet illisible fait échouer le contrôle.
+function texteDe(f, buf) {
+  if (!/^client\/public\/zones\/[^/]+\.txt$/.test(f)) return buf.toString('utf8');
+  const d = zlib.inflateSync(Buffer.from(buf.toString('latin1'), 'base64').subarray(4));
+  if (d.subarray(0, 4).toString('latin1') !== 'ZON1') throw new Error(`${f} : paquet illisible`);
+  return d.subarray(8, 8 + d.readUInt32LE(4)).toString('utf8');
+}
 { const touches = [];
   for (const f of git('ls-files').split('\n').filter(Boolean)) {
     if (interdit(f)) { touches.push(f + ' (nom)'); continue; }
@@ -187,7 +195,7 @@ function departParDefaut() {
     if (PAQUETS.test(f)) { const doc = jsonPaquet(path.join(TOP, f)); if (doc !== null) { if (interdit(doc)) touches.push(f + ' (contenu décodé)'); continue; } }
     let buf; try { buf = fs.readFileSync(path.join(TOP, f)); } catch { continue; }
     if (buf.length > 4e6 || buf.subarray(0, 8000).includes(0)) continue;   // binaires et grosses données encodées
-    if (interdit(buf.toString('utf8'))) touches.push(f);
+    if (interdit(texteDe(f, buf))) touches.push(f);
   }
   check('aucun nom interdit dans les fichiers suivis', touches.length === 0, touches.join(', '));
   const branches = git('branch', '-a', '--format=%(refname:short)').split('\n').filter(b => b && interdit(b));

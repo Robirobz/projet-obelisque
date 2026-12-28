@@ -99,7 +99,7 @@ describe('le catalogue d\'essai et ses règles', () => {
     expect(casser('essai-v', { liens: [ESSAI_V.liens[0], { ...ESSAI_V.liens[0], x: 14, y: 930 }] })).toContain('plus d\'une porte');
     expect(casser('essai-t', { carrefour: ['essai-v', 'essai-m', 'essai-h', 'royale', 'essai-y'] })).toContain('4 au plus');
     expect(casser('essai-t', { carrefour: ['essai-v', 'essai-m', 'essai-h', 'essai-x'] })).toContain('n\'a pas de porte');
-    expect(ZONES_PROTO).toBeGreaterThanOrEqual(12);
+    expect(ZONES_PROTO).toBeGreaterThanOrEqual(13);
   });
   it('chaque porte d\'une paire sépare au même endroit', () => {
     expect([rangEn(13.5, 951, T), rangEn(15, 951, T), rangEn(12.5, 951, V), rangEn(13.5, 904, T), rangEn(15, 904, T), rangEn(12.5, 904, V)]).toEqual([T, V, T, T, V, T]);

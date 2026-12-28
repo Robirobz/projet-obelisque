@@ -123,3 +123,210 @@ Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le bou
 3. **Royale et Madeleine** : faits (T566). Aucune photo plus récente trouvée.
 4. **Haussmann** (ouest) et **Augustin** : faits (T570) ; l'est du boulevard est T569, dans `opera`.
 5. **Vendôme** : place et rue de Castiglione faites (T659, `vendome_decor.py` ; vitrines en volume T690, `vendome_vitrines.py` ; noms dans `details-vendome-commerces.md`) ; rue Saint-Honoré : à faire.
+
+## amsterdam (T616, T618, T622, 27 déc.) : relevé ; 58 commerces dessinés (T622)
+
+Ordre et position d'après OSM ; « vue MM/AA » : lu sur une photo (T618, vues de `details-amsterdam.md`), « OSM seul » : non vu. y en mètres depuis la porte côté gare. Noms : au moins deux sons d'écart à l'oreille, jugés à la main ; homonymes non cherchés, registre non consulté. Même nom qu'ailleurs pour les chaînes déjà nommées.
+
+**Côté pair (nord-est)**
+
+| y | Réel | Jeu | Source |
+|---|---|---|---|
+| 0 | Grand hôtel de Normandie | Grand Hôtel de Neustrie | OSM seul |
+| -9 | La Ville d'Argentan (brasserie) | À la Ville d'Alençon | photo 10/26 de `details-havre.md` ; passée de `havre` à ce lieu (T668b), le mur étant à lui |
+| 14 | La Poste | La Postille | OSM seul ; T668b : le vrai nom et ses couleurs étaient à l'écran. Jaune paille et bleu ardoise, aucun logo ; recherche web du 27 déc. : aucun commerce de ce nom trouvé, registre INPI à vérifier à la main |
+| 26 | Okaïdi | Okili | vue 07/26 |
+| 37 | King Jouet | Roi Joujou | vue 07/26 |
+| 42 | Deskeo | Burelio (bureaux) | OSM seul |
+| 54 | La Caravelle | La Caraque | vue 07/26 (tabac, store rouge) |
+| 75 | Grand Hôtel du Havre | Grand Hôtel de l'Estuaire | vue 09/23, 07/26 (pierre, lettres dorées) |
+| 81 | Pita Kebab | Broche du Coin | OSM seul |
+| 89 | Hôtel du Calvados | Hôtel du Pays d'Ouche | OSM seul |
+| 97 | Hôtel de Dieppe | Hôtel des Valleuses | OSM seul |
+| 100 | Mélodie | Brasserie Fredon | vue 07/26 (brasserie, lettres rouges) |
+| 107 | Hôtel Phileas | Hôtel Passepartout | OSM seul |
+| 114 | Austin's Saint-Lazare | Hôtel Marlowe | OSM seul |
+| 120 | L'Atlantique | La Lame de Fond | vue 07/26 (brasserie noire) |
+| 124 | Éphèse, ERA | Milet, Agence Ligérienne | OSM seul |
+| 183 | Pret A Manger (place, en retrait) | Prêt à Grignoter | OSM seul |
+| 196 | Kiosque à journaux | Journaux | OSM seul |
+| 205 | Hôtel de Genève (en retrait) | Hôtel du Lac Romand | OSM seul |
+| 214 | Les Hirondelles (en retrait) | Les Bergeronnettes | vue 07/25 (angle y 214, store rouge et blanc) |
+| 232 | Maison Dujardin | Maison Dupotager | OSM seul |
+| 234 | GrandOptical ; Hainque-Perrin | Grand'Optique ; Copies Perrault | GrandOptical vue 07/25 ; l'autre OSM |
+| 243 | Hôtel Opéra Deauville | Hôtel Lyrique Cabourg | vue 07/26 (store bleu) |
+| 250 | Ultra | Extrême | OSM seul |
+| 262 | Maxi destockage | Grand Déstock | OSM seul |
+| 302 | Krys | Optique Prisme Bleu | vue 07/26 (bleu, angle de Milan) |
+| 323 | La Belle Quille | La Jolie Quille | OSM seul |
+| 326 | Pixou | Pixelou | OSM seul |
+| 330 | Melina M Styliste | Coiffure Malina | OSM seul |
+| 333 | Mikä | Lunettes Nika | OSM seul |
+| 343 | Tim Pouce (deux vitrines) | Poucinet | vue 07/26 (pierre, lettres dorées) |
+| 378 | Land&Monkeys | Terre et Singes | vue 07/26 (devanture bleu clair, nom non lu) |
+| 392 | Saga des marques | La Geste des Griffes | OSM seul |
+| 396 | Stock Griffes | Réserve Couture | OSM seul |
+| 405 | R & S | Seigle et Raisin | OSM seul |
+| 407 | La Dinette de Louis (angle de Liège) | Le Couvert de Léonce | OSM seul |
+
+**Côté impair (la gare, puis sud-ouest)**
+
+| y | Réel | Jeu | Source |
+|---|---|---|---|
+| 16 | 13 Dunkin' | Dunkerque Donuts | OSM ; rien sur la rue (gare) |
+| 36 | Aux Merveilleux | Aux Meringués | OSM ; rien sur la rue (gare) |
+| 57 | Starbucks | Starbrick Coffee | OSM ; rien sur la rue (gare) |
+| 122 | Avis et Budget | Avril et Pécule (location) | OSM seul |
+| 168 | Mini Market | Petit Marché | vue 07/26 |
+| 179 | Club des Vapoteurs | Cercle des Vapeurs | OSM seul |
+| 191 | 21 Pacha Kebab | Vizir Braise | vue 07/25 (rouge) |
+| 195 | Pharmacie d'Amsterdam | Pharmacie | vue 07/25, 07/26 |
+| 235 | Midoré | Miche Blonde | OSM seul |
+| 247 | Bro's | Les Deux Cadets | OSM seul |
+| 251 | Bai Wei | Palais Jadeline | OSM seul |
+| 257 | Europe Audition | Audition Continentale | OSM seul |
+| 273 | Europe Vision | Optique Continentale | OSM seul |
+| 279 | Hôtel Exe Paris Centre | Hôtel Axe | vue 07/26 |
+| 294 | 31 Pharmacie de l'Europe | Pharmacie | OSM seul |
+| 311 | Sergio Bossi | Coiffure Silvio | vue 07/26 (rouge) |
+| 318 | Optical Service | Service Lunettes | OSM seul |
+| 323 | Yapoké | Poké Yama | OSM seul |
+| 328 | Urbano Café | Café Citadin | OSM seul |
+| 334 | Frichti | Fricassou | OSM seul |
+| 341 | La Bonbonnerie | La Berlingoterie | OSM seul |
+| 347 | 39 La Gavotte | Crêperie Passepied | vue 07/26 (crêperie) |
+| 355 | Saga Des Marques | La Geste des Griffes | OSM seul |
+| 362 | Promotion 7 | Rabais Neuf | OSM seul |
+| 370 | Poké'up | Bol Levant | OSM seul |
+| 379 | Entier | Complet | vue 07/26 (vert sombre) |
+| 384 | Mister Garden | Monsieur Potager | vue 07/26 (store bleu) |
+| 389 | Howard's | Chez Oswald | OSM seul |
+| 392 | Millions Bijoux | Dix Mille Carats | OSM seul |
+| 395 | cordonnier (sans nom) | Cordonnerie | OSM seul |
+| 399 | Tabac Le Liège ; Demain Peut être (angle) | Tabac le Bouchon ; Un de ces Quatre | OSM seul |
+| 411 | Le Kiosque de Paris | Journaux | OSM seul |
+
+**Vus, absents du relevé** : y -5 pair, restauration rapide Burger King (09/23, « Burger Marquis » comme au `havre`) ; vers y 270 pair, matériel médical (nom lu en partie) → « Santé Confort » ; angle de Liège, banque (logo vert, 04/26) → « Banque » ; La Grande Récré (09/23) a laissé la place à King Jouet.
+
+**Sans boutique** : aucune devanture vue sur le flanc de la gare (y 30–130) : les trois enseignes OSM y 16, 36, 57 sont sans doute à l'intérieur, à ne pas dessiner.
+
+**Noms trop proches d'une grande marque, à changer (proposés, pas appliqués ; partout à la fois)** : Starbrick Coffee → « Le Grain Voyageur » ; Prêt à Grignoter → « Croque-Pressé » ; Grand'Optique → « Lunettes Grand Angle » ; Dunkerque Donuts → « Les Beignets du Phare » ; Roi Joujou → « La Toupie Folle ». Les trois premiers sont déjà en jeu ou retenus au `havre` et à `tronchet`.
+
+**Dessiné (T622, `amsterdam.md`)** : 58 devantures de la fiche, 30 côté pair et 28 côté impair, dans l'ordre du tableau, réparties dans la maison qui les porte (les largeurs ne sont pas mesurées). **Pas dessinés** : les commerces des deux immeubles modernes (pair y 24–44, impair y 122 : leurs lignes de `BOUTIQUES` existent, le genre `v` ne les perce pas), l'agence et les copies (place prise), ceux de la place de Budapest en retrait, les kiosques, la banque de l'angle de Liège, les trois enseignes de l'intérieur de la gare.
+
+**Noms changés par T622** (24, colonne « Jeu » ci-dessus à jour) : ceux qu'un commerce du même genre porte très probablement ailleurs (jugé de mémoire, non prouvé), remplacés par des noms plus inventés. Recherche web du 27 déc. sur 24 noms nouveaux, en quatre requêtes groupées : aucun commerce trouvé à ces noms ; une brasserie réelle à une lettre près a fait écarter un premier choix. La recherche groupée est peu fiable, les 34 autres noms n'ont pas été cherchés, le registre des marques non plus : **à vérifier à la main**. « Starbrick Coffee », « Prêt à Grignoter », « Grand'Optique », « Roi Joujou » et « Dunkerque Donuts » restent (décision de l'orchestrateur, T622).
+
+**T660** : posés en plus Okili, Roi Joujou (pair y 25–41), Avril et Pécule (impair y 123,5–131,5) sous les immeubles modernes, et Prêt à Grignoter sous l'immeuble courbe de la place de Budapest : 62 devantures. Restent non dessinés : Burelio, Copies Perrault, l'hôtel et le café de l'îlot au nord de la place, les kiosques, la banque de l'angle de Liège.
+
+## Rue d'Amsterdam haute et place de Clichy (T617)
+
+OSM, relevé du 27 décembre 2026. **Façades et enseignes non relevées une à une** (brasserie et banques aperçues sur Panoramax). T621 : dessinés autour de la place et dans la rue à partir de 185 m (`commun/clichy.py`, `ENSEIGNES`) ; sous 185 m, rien encore (budget). Cherchés sur le web le 27 déc. (T621), aucun commerce du même genre trouvé : Brasserie Vauplaine, La Roxane, Petite Sicile, Librairie des Deux Rives, Mangoustan ; en une seule requête groupée, donc faible : Tabac de la Trinidad, Cercle de la Butte, Studios Tempo, Le Bal Minuit. Changés car ils existent : Rapido Burger (restauration rapide à Marseille), Le Chat Botté (dîner-spectacle), L'Entracte (nom de bar courant) ; leurs remplaçants (Burger Dare-Dare, Aux Sept Cailloux, La Récré Tardive) et tous les autres noms ne sont **pas cherchés** ; registre : à vérifier à la main. Non passés à `t553-commerces` (ils ne sont pas dans la fiche). Mètres depuis la rue de Liège.
+
+### Droite en montant, depuis la rue de Liège
+
+| Où | Métier | Réel | Jeu |
+|---|---|---|---|
+| 10 | banque | Crédit Agricole | Banque |
+| 18 | vêtements | Passé Simple | Futur Antérieur |
+| 24 | restaurant | Au 62 | Le Comptoir Rond |
+| 24 | restauration rapide | Enfin ! | Tout de Même |
+| 32 | épicerie | Carrefour Express | Croisillon Minute |
+| 37 | vêtements | 1Pas2plus | Trois Pas Menus |
+| 47 | café de travail | Hubsy | La Ruche à Tasses |
+| 55 | vêtements | Crystal'S | Verre Bleu |
+| 60 | vêtements | Sonia L | Nadège R |
+| 65 | vêtements | Jay Collection | Atelier Pinson |
+| 71 | vêtements | SV Collection | Maison Aubépine |
+| 76 | restaurant | Chonbou | Le Bambou Doré |
+| 106 | restaurant | Loyal | La Table Franche |
+| 119 | maquettes | Au Pullman | Au Wagon-Lit |
+| 128 | salon de thé | Xing Fu Tang | Perle de Lune |
+| 132 | soins | Mïsa Thaï | Lotus Paisible |
+| 140 | restauration rapide | O bun's | La Brioche Ronde |
+| 146 | livres | Le Passé Composé | L'Imparfait |
+| 173 | café | Le Parme | La Violette |
+| 189 | boulangerie | Gabin dans le Pétrin | Léon sous la Farine |
+| 196 | informatique | OrdiPhone Services | Répar'Mobile |
+| 203 | ongles | Bar À Ongles | Le Vernis Gai |
+| 227 | intérim | Saint-Lazare Intérim | Gare Emploi |
+| 231 | garde d'enfants | Kangourou kids | Koala Gardes |
+| 244 | épicerie | NOUS anti-gaspi | Rien ne se Perd |
+| 293 | bar | Infinity Club | Le Cercle Huit |
+| 302 | papeterie | Bureau Vallée | Plume & Trombone |
+| 330 | café | Mia café | Café Lou |
+| 338 | restauration rapide | Pleiku | Delta Bol |
+| 359 | restaurant | Yakiochi | Braise Nippone |
+
+### Gauche en montant
+
+| Où | Métier | Réel | Jeu |
+|---|---|---|---|
+| 13 | bar | Brasserie Jaja | Brasserie du Canon |
+| 16 | téléphones | PRC | Allô Réparation |
+| 28 | restaurant | Cava | La Bulle Catalane |
+| 33 | restaurant | Mitsumi | Le Pin Vert |
+| 38 | restaurant | Mi Jia | Chez Nous Nouilles |
+| 46 | opticien | Optic 2000 | Lunettes d'Or |
+| 60 | hôtel | New Hotel Saint-Lazare | Hôtel de la Verrière |
+| 117 | syndic | La boutique de copropriétés | Le Syndic Aimable |
+| 164 | restaurant | Mi Tierra | Terre Natale |
+| 170 | restauration rapide | ByCaliceAlto | La Grande Timbale |
+| 173 | coiffeur | Sylvie | Coiffure Odette |
+| 259 | café | Lets | Café Pourquoi Pas |
+| 296 | herboristerie | Herboristerie de la Place Clichy | Herboristerie des Simples |
+| 332 | menuiserie | Lapeyre | Portes & Croisées |
+| 340 | courtier | Meilleurtaux | Le Bon Prêt |
+| 352 | conseil | Aremis | Cabinet Orme |
+| 374 | banque | CIC | Banque |
+| 389 | boîte de nuit | La Fête | Le Bal Minuit |
+
+### Autour de la place, du nord-est par le nord, puis l'ouest, le sud et l'est
+
+| Où | Métier | Réel | Jeu |
+|---|---|---|---|
+| NE | kiosque | Kiosque de Paris | Kiosque |
+| NE | journaux | (sans nom) | Journaux |
+| N | brasserie | Brasserie Wepler | Brasserie Vauplaine |
+| N | banque | LCL | Banque |
+| N | journaux | (sans nom) | Journaux |
+| NO | restauration rapide | Quick | Burger Dare-Dare |
+| NO | bar | Break Time | La Récré Tardive |
+| NO | livres | Librairie de Paris | Librairie des Deux Rives |
+| NO | studios de sport | Episod | Studios Tempo |
+| O | café | Le Cyrano | La Roxane |
+| O | café | Le Petit Poucet | Aux Sept Cailloux |
+| O | restaurant | Little Italy | Petite Sicile |
+| S | banque | BNP Paribas | Banque |
+| SE | jeux | Club Montmartre | Cercle de la Butte |
+| E | restauration rapide | Pitaya | Mangoustan |
+| E | restauration rapide | Dunkin' | Dunkerque Donuts |
+| E | tabac | La Havane | Tabac de la Trinidad |
+| E | pharmacie | Pharmacie Européenne | Pharmacie |
+
+T661 : les mêmes noms par paires, au format que lit `t553-commerces` (écart d'au moins deux lettres et deux sons).
+
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Crédit Agricole | Banque | Passé Simple | Futur Antérieur | Au 62 | Le Comptoir Rond |
+| Enfin ! | Tout de Même | Carrefour Express | Croisillon Minute | 1Pas2plus | Trois Pas Menus |
+| Hubsy | La Ruche à Tasses | Crystal'S | Verre Bleu | Sonia L | Nadège R |
+| Jay Collection | Atelier Pinson | SV Collection | Maison Aubépine | Chonbou | Le Bambou Doré |
+| Loyal | La Table Franche | Au Pullman | Au Wagon-Lit | Xing Fu Tang | Perle de Lune |
+| Mïsa Thaï | Lotus Paisible | O bun's | La Brioche Ronde | Le Passé Composé | L'Imparfait |
+| Le Parme | La Violette | Gabin dans le Pétrin | Léon sous la Farine | OrdiPhone Services | Répar'Mobile |
+| Bar À Ongles | Le Vernis Gai | Saint-Lazare Intérim | Gare Emploi | Kangourou kids | Koala Gardes |
+| NOUS anti-gaspi | Rien ne se Perd | Infinity Club | Le Cercle Huit | Bureau Vallée | Plume & Trombone |
+| Mia café | Café Lou | Pleiku | Delta Bol | Yakiochi | Braise Nippone |
+| Brasserie Jaja | Brasserie du Canon | PRC | Allô Réparation | Cava | La Bulle Catalane |
+| Mitsumi | Le Pin Vert | Mi Jia | Chez Nous Nouilles | Optic 2000 | Lunettes d'Or |
+| New Hotel Saint-Lazare | Hôtel de la Verrière | La boutique de copropriétés | Le Syndic Aimable | Mi Tierra | Terre Natale |
+| ByCaliceAlto | La Grande Timbale | Sylvie | Coiffure Odette | Lets | Café Pourquoi Pas |
+| Herboristerie de la Place Clichy | Herboristerie des Simples | Lapeyre | Portes & Croisées | Meilleurtaux | Le Bon Prêt |
+| Aremis | Cabinet Orme | CIC | Banque | La Fête | Le Bal Minuit |
+| Kiosque de Paris | Kiosque | (sans nom) | Journaux | Brasserie Wepler | Brasserie Vauplaine |
+| LCL | Banque | (sans nom) | Journaux | Quick | Burger Dare-Dare |
+| Break Time | La Récré Tardive | Librairie de Paris | Librairie des Deux Rives | Episod | Studios Tempo |
+| Le Cyrano | La Roxane | Le Petit Poucet | Aux Sept Cailloux | Little Italy | Petite Sicile |
+| BNP Paribas | Banque | Club Montmartre | Cercle de la Butte | Pitaya | Mangoustan |
+| Dunkin' | Dunkerque Donuts | La Havane | Tabac de la Trinidad | Pharmacie Européenne | Pharmacie |
+| Pathé Wepler | Cinéma Pénombre |   |   |   |   |

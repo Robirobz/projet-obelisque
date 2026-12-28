@@ -60,7 +60,9 @@ describe('devant une barrière fermée', () => {
       for (const [v, conf] of [[8, DEFAULT_CAR], [14, DEFAULT_CAR], [28, DEFAULT_CAR]]) {
         const r = approcher(k, cote, v, conf, true); n++; expect(r.pire, `${ZONES[PORTES[k].b].nom} ${cote} à ${v}`).toBeLessThan(CHOC_V); expect(Math.abs(r.reste), `${ZONES[PORTES[k].b].nom} ${cote}`).toBeLessThan(0.6);
       }
-      expect(approcher(k, cote, 28, DEFAULT_CAR, false).pire, `témoin ${ZONES[PORTES[k].b].nom}`).toBeGreaterThan(20);   // sans le frein
+      // sans le frein ; devant la porte en biais d'`amsterdam`, côté `havre`, seul le coin tape, en biais : un choc compté, pas un plein fouet
+      const mini = ZONES[PORTES[k].b].nom === 'amsterdam' && !cote ? 2 * CHOC_V : 20;
+      expect(approcher(k, cote, 28, DEFAULT_CAR, false).pire, `témoin ${ZONES[PORTES[k].b].nom} ${cote}`).toBeGreaterThan(mini);
     }); });
     expect(n).toBeGreaterThanOrEqual(27);
   });

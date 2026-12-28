@@ -4,7 +4,7 @@ Relevé et cotes : `docs/details-mathurins.md`. Demande : `rues-liaison.md`.
 
 ## T587, le brouillon (27 déc.)
 
-Paquet v1, `horsJeu` (porte pas encore ouverte), `parent` `tronchet`, `proto` 12, voitures admises. Brouillon style `rue` tenu à la main dans un repère tourné (`style.repere`), rien de dessiné à la main.
+Paquet v1, `horsJeu` (porte pas encore ouverte), `parent` `tronchet`, `proto` 13, voitures admises. Brouillon style `rue` tenu à la main dans un repère tourné (`style.repere`), rien de dessiné à la main.
 
 - **Aire** : 204 m sur 9,25 m, amorces de 3 m dans les rues Greffulhe et de l'Arcade, fermées par des barrières.
 - **Maisons** : 27 dans `style.fronts`, étages d'après les volumes de la Ville, corniches à l'estime.

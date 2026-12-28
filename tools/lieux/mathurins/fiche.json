@@ -1,6 +1,6 @@
 {
   "//": "Rue des Mathurins (T587 brouillon, T588 dessin, T598 d'après photos ; docs/details-mathurins.md) : tenu à la main, hors jeu jusqu'au raccord (T591).",
-  "rang": 26,
+  "rang": 28,
   "horsJeu": "brouillon : porte pas encore ouverte dans la rue Tronchet (T591)",
   "paquet": {
     "version": 6,
@@ -698,7 +698,7 @@
     "octetsMax": 2097152,
     "fermeture": "barriere",
     "porte": -2,
-    "proto": 12,
+    "proto": 13,
     "x": -14.3,
     "y": 941.6,
     "nx": -0.9409,

@@ -128,7 +128,74 @@ Vue entière à la pose de la photo, (-297,0 ; 1134,7) cap -62,3 : 63 appels et 
 
 **Limites.** 194 triangles et 111 Ko libres : le prochain ajout doit en ôter. Dos au verre, la caméra passe dans la bulle : léger voile et arcs devant l'image. Combles à lucarnes rondes et balcons de la photo non faits (B909). Temps d'image non mesuré (deux couches de verre et le dallage couvrent beaucoup d'écran), rien sur iPhone, jamais de nuit.
 
+
+## T662, de la place pour le raccord à l'est (27 déc.)
+
+Paquet v14. **But donné** : au plus 53 500 triangles, 33 appels, 1 800 000 octets, sans changement visible, avant d'ouvrir le lieu sur `amsterdam`. **Atteint : les appels seulement.**
+
+- **Fait** : cinq petits maillages versés dans leur voisin de même matériau (`fondre` de la fiche, aucun code) : relief des boutiques et mobilier de la rue dans `mobilier2`, `murs-a`, `murs-dos-a`, `volumes1` dans leur moitié b. Les triangles dessinés sont les mêmes un à un, par matériau et par ordre, et les 21 textures sont identiques à l'octet (comparé sur les deux paquets). `pierre` et `murs-ombre` restent coupés en deux.
+- **Ce que cela coûte** : ces quatre moitiés (2 809 triangles) ne sont plus écartées quand la rue est derrière la caméra. Mesuré sur 17 vues (rendu logiciel, une passe avant, une après) : 1 à 6 appels de moins dans chacune ; face à la gare, dos à la rue, jusqu'à 2 809 triangles de plus que dans les vues de la rue. **Non expliqué** : les vues de la rue comptent toutes 1 208 triangles de moins qu'avant, alors que les deux paquets dessinent les mêmes triangles ; sans doute des copies (voitures, passants) qui diffèrent d'une passe à l'autre, non vérifié.
+- **La boîte du mobilier couvre tout le lieu** : sa portée de 200 m n'ôte plus rien nulle part (avant, le mobilier de la rue n'était plus dessiné au fond de la rue d'Amsterdam).
+
+| | Octets | Triangles au pire | Appels | Mio de textures |
+|---|---|---|---|---|
+| v13 | 1 985 824 | 59 806 | 38 | 21,2 |
+| v14 | 1 969 452 | 59 806 | 33 | 21,2 |
+
+**Pourquoi les blocs à portée (T624) n'ôtent rien ici.** Le pire endroit est la cour de Rome, près des valises (-165 ; 172) : la bulle, les valises et les corbeilles y sont dessinées de près. Une portée se mesure à la boîte, sans tenir compte de ce que l'hôtel cache. Or tout ce qui entoure la cour du Havre se voit de l'enfilade jusqu'à 216 m, et la rue elle-même se voit du pied de la gare à 121 m : sa portée ne peut pas descendre sous 152 m (le rétrécissement prend le dernier cinquième), alors que le coin sud-est de la cour de Rome n'en est qu'à 142 m (distances calculées à la main sur les positions du paquet). Aucune portée ne sépare donc les deux cours sans qu'une pièce rétrécisse en vue. Un bloc « rue » à 152 m ne retirerait que 400 triangles environ au pire (estimé, non bâti) et coûterait des appels.
+
+**Pistes pour les triangles et les octets, non faites** (aucune sans risque à l'image ou sans toucher au boulevard) :
+- les murs texturés (14 104 triangles) sont découpés pour l'ombre portée triangle par triangle : refondre les triangles coplanaires de même ton ;
+- un relevé de ce qui n'est jamais vu de l'aire (rendu des numéros de triangle depuis les cases atteintes) ; rien de tel n'existe ;
+- les normales des reliefs à facettes (`vcFlat`, `vcFlatP`), qui ne comptent pas dans l'éclairage (T388) : 21 Ko comprimés, à vérifier image contre image ;
+- les modèles `du-voisin-*`, jamais dessinés ici : 21 Ko comprimés, à sortir du paquet quand `voisin.py` saura les lire ailleurs ;
+- poids comprimé du paquet : textures 870 Ko (atlas des façades 316, verre 166, boutiques 107, sol 104), maillages 590 Ko (dont positions des reliefs et du mobilier 160).
+- **Bouts de vue de la rue d'Amsterdam** que le raccord remplacera (barrière basse, autocar et façades nues de T387) : laissés en place, leur poids n'a pas été mesuré.
+
+**`haussmann`** (v16, non rebâti) : sa vue lointaine est faite de triangles copiés de ce paquet ; ils n'ont pas bougé, seul leur rangement par maillage change. Le rebâtir donnerait la même vue, à la découpe du sol près déjà notée par T581. `voisin.py` ne lit que les préfixes `-sol`, `-bordures`, `-peinture`, `-mobilier`, qui existent toujours ; non rebâti pour le vérifier.
+
+**Limites.** Comparaison d'images : 3,45 % des pixels diffèrent de plus de 24/255 entre les deux planches, personnages, voitures et pose du héros compris ; la sonde n'est pas répétable au pixel et son bruit d'une passe à l'autre n'a pas été mesuré. Temps d'image non mesuré, rien sur iPhone. Essais : `havre.test.mjs` (deux cas, tous deux échouent sur v13).
+
+## T663, ce que l'aire ne voit jamais (27 déc.)
+
+Paquet v15. **But donné** : au plus 54 000 triangles au pire, sans changement visible. **Non atteint : 59 404** (402 de moins). Sans perte visible, il n'y a rien d'autre à prendre : le lieu est vu de partout.
+
+- **Les 1 208 triangles de T662** : ni pièce perdue ni erreur. Deux passes des 17 vues sur le même paquet v14 diffèrent d'une constante dans toutes les vues (4 868 triangles entre mes deux passes, 3 796 entre la passe de T662 et la mienne) : un tirage de la partie, dessiné quel que soit le regard (lequel : non cherché). Les deux paquets portent les mêmes triangles (T662).
+- **Relevé des triangles jamais vus** : l'outil existait depuis T570 (`caches.py`, `augustin` et `champs` ; T662 écrivait qu'il n'y en avait pas). `elaguer` (T442) n'ôte que ce qui tourne le dos à toute caméra, sans regarder ce qui cache. Ici `style.caches` de la fiche règle l'outil pour ce lieu seul : un œil tous les 2 m dans l'aire et 4 m autour, huit hauteurs de 0,5 à 9,5 m, champ de 127° dans quatre directions à 1 000 pixels, un triangle gardé dès qu'un de sept de ses points passe l'épreuve de profondeur (il peut ne couvrir aucun centre de pixel), plus les aires de `haussmann`, `tronchet` et `amsterdam` (4 m, quatre hauteurs). Verre, vitrines et copies ne cachent rien ; les devantures (`z-boutique`) ne sont pas touchées. Porte ouverte ou fermée : la barrière n'est ni ôtée ni comptée comme un mur.
+- **Mesuré** : 48 632 yeux, 26 min sur 4 cœurs ; **405 triangles jamais vus sur 54 277** (murs 214, pierre 97, volumes 78, mobilier 16). La marge ne change presque rien (jauge grossière : 271 à 4 m, 292 à 1 m) ; sans l'épreuve des sept points la même jauge en trouve 1 406, dont des barreaux fins qu'on voit.
+- **Contre-épreuve** (`caches_epreuve.c`, `epreuve` de la fiche) : caméras tirées au sort dans l'aire, hors de la grille, image de 1 688 × 780. Sur 42 000 caméras en quatre tirages, trois des 405 triangles gagnaient un pixel : gardés. `caches.txt` en porte donc **402**. Reste : environ un triangle d'un pixel pour 10 000 caméras tirées, non nul, et non rejoué après le dernier retrait. Le fichier livré est le relevé moins ces trois ; `caches.py havre` seul referait le relevé avec le premier tirage (12 000 caméras).
+- **Rien d'autre ne change** : v15 comparé à v14 maillage par maillage : 21 textures, matériaux, solides, vie et copies identiques, les triangles restants dans le même ordre avec tous leurs attributs. Sur les 17 vues, 304 à 422 triangles de moins par vue qu'à la première passe de v14 ; pixels différents de plus de 24/255 : 1,06 % entre deux passes de v14, 0,82 % et 1,46 % entre v15 et chacune (personnages, ombres, léger écart de ton du sol d'une passe à l'autre).
+- **Murs coplanaires, non fait** : les 14 104 triangles de mur ne sont pas découpés pour l'ombre, ce sont des panneaux entre les baies percées, chacun avec ses coordonnées de texture. 7 400 groupes de même plan, normale et application des UV ; les refondre tous rendrait au plus 2 302 triangles s'ils se touchaient ; ceux qui se touchent par un côté entier n'en rendent que **46**.
+- **Au-delà de la porte d'`amsterdam`** (24,9 ; 183,5 du lieu), ce que le raccord remplacera, compté par centre de triangle, rien de retiré : rue et côté est, **environ 2 460 triangles** : mobilier 938 (autocar de (31 ; 206), barrière basse, bornes ; dans `mobilier2`), façades 1 396 (`pierre-b` 607, `murs-dos-b` 364, `murs-b` 293, `volumes2` 132), devantures 66, verre 9, sol et bordures 46 ; 7 potelets et 7 reliefs de porte en copies. **Aucun appel** : tout est fondu dans des maillages partagés. Le flanc est de la gare (2 156 triangles à l'ouest de la rue) reste au lieu.
+- **Ce que coûterait le reste** : 5 404 triangles. Les maillages posés en font 55 696 à eux seuls ; le raccord en rendra 2 460 au plus, avant ce qu'il ajoute. Le reste est dans la gare (relief 17 535), le mobilier (14 715) et les murs : toute coupe s'y voit.
+
+| | Octets | Triangles au pire | Appels | Mio de textures |
+|---|---|---|---|---|
+| v14 | 1 969 452 | 59 806 | 33 | 21,2 |
+| v15 | 1 968 180 | 59 404 | 33 | 21,2 |
+
+**À refaire quand le bâti change** : `python3 tools/lieux/commun/caches.py havre` (26 min) ; un fichier périmé coûte des triangles, jamais un trou. **Limites.** `caches.py` et `caches.c` gardent leurs réglages d'avant pour `augustin` et `champs` (lu, non rejoué). Une façade qui s'efface devant la caméra compte comme un mur dans le relevé. `haussmann` non rebâti (v16). Temps d'image non mesuré, rien sur iPhone. Essais : `havre.test.mjs`, deux cas T663, qui échouent sur le paquet sans relevé (402 restes ; 59 806).
+
+## T666 et T668, raccord à la rue d'Amsterdam (27 déc.)
+
+**Livré par T668** : `havre` v16, `amsterdam` v9 et `clichy` v8 sont dans le jeu (plus de `horsJeu`), `haussmann` v17 et `tronchet` v18 rebâtis. T666 avait posé la porte, les options et les constats ; ce qui suit remplace son compte rendu.
+
+- **Porte** : (-127 ; 1228), direction (-0,411 ; 0,912). La chaîne `havre` → `amsterdam` → `clichy` tient les règles des aires sur le catalogue du jeu (`t666-raccord.test.mjs`).
+- **Deux atlas de façades** (celui de `havre` est celui de `haussmann`, celui d'`amsterdam` celui de `clichy` ; mêmes taille et nom, pièces différentes sur les tons 3 et 4 : la gare ici, le verre là-bas). Décision de l'orchestrateur : aucun atlas ne change. `atlas_ici` (`voisin.py`, `_atlas_ici`) : un mur tiré du voisin qui lit une zone où les deux atlas diffèrent (plus de 10/255 en moyenne sur 12 points) reçoit un **pan uni** de l'atlas d'ici, de même teinte et de même masque ; les deux triangles d'un panneau lisent le même pan. **Aucune table de pièces équivalentes n'a été faite** : le vitrage du flanc de gare et des immeubles modernes, vu porte fermée, est un aplat, sans carreaux ni dégradé. Non jugé de près à l'écran.
+- **Vue lointaine légère** (décision : elle peut toujours être dessinée, la promesse « jamais vue de la cour de Rome » est abandonnée). `leger` 60 : passé 60 m de la porte, murs texturés et faces de volume d'au moins 0,9 m de petite hauteur seulement ; `portee_fin` 120 : les petites faces d'avant 60 m (751 triangles) sont dans `loin-amsterdam-fin`, dessiné à 120 m au plus (un appel) ; `sol` jusqu'à 80 m seulement, la chaussée unie de `fond_reel` prend la suite jusqu'à 430 m ; `mobilier_hors_aire` : la borne et les potelets d'`amsterdam` qui tombent dans la cour du Havre ne sont pas repris (ils étaient traversables : amas de (-135,1 ; 1230,9)) et apparaissent à l'ouverture. Vue lointaine : sol 94, volumes 190, fin 751, murs 690 + 399 ; barrière 500 (le pan de 30 m le long de la cour n'a pas de barreaux fins).
+- **Mobilier de `havre` derrière la porte** : une pièce cuite dont `passe` retirait le solide (à 5,9 m de l'axe, 8,6 m après la porte) restait dessinée, traversable ; elle part avec son solide (`sans_solides`).
+- **Fond sombre de l'est** : il commençait à 45 m ; porte fermée, à 5 m, le ciel se voyait au rez-de-chaussée du premier immeuble (ses devantures ne sont pas dans la vue lointaine). Il part maintenant de -21 m. Revu à l'écran après le changement, porte fermée, à 5 m et de biais à 20 m : un pan sombre, plus de ciel.
+- **Relevé `caches.txt`** : non refait (26 min ; décision de l'orchestrateur). `style.caches.garde` : dans la boîte du jeu [-201, 1187, -76, 1320] autour de la porte, rien n'est retiré : **8 des 402 triangles du relevé** y étaient, ils sont redessinés. Les 394 autres restent retirés sur la foi du relevé de v15, fait rue fermée : non revérifié ; à refaire (`python3 tools/lieux/commun/caches.py havre`, qui efface le fichier en commençant).
+- **Mesuré** (`node test/lieu.mjs`, aucun échec ni `ATTENTION`) : `havre` v16 2 017 672 octets (1 508 116 téléchargés), 59 453 triangles au pire, 37 appels, 21,4 Mio ; `amsterdam` v9 1 637 120 octets (1 219 523), 49 364 triangles, 35 appels, 21,1 Mio ; `clichy` v8 1 500 660 octets, 44 243 triangles, 35 appels. Deux tours de construction de suite (enfant puis parent) ont rendu les mêmes octets pour `havre` et `amsterdam`, avant le dernier changement du fond sombre, qui n'a été bâti qu'une fois.
+- **Vu à la caméra du jeu** (sonde de travail, rendu logiciel, 844 × 390, 26 vues ; planches hors du dépôt) : porte fermée et ouverte à 5, 20 m, de biais, à 60 et 150 m dans la rue du Havre, de la cour du Havre, de la rue Saint-Lazare des deux côtés, de la cour de Rome ; au retour à 5, 20, 60, 150 m, `havre` chargé puis libéré ; la jointure du flanc de la gare à 54,2 m ne se voit pas. Au pire **85 appels et 177 038 triangles** (deux lieux chargés, sans les personnes détaillées). À 60 m, porte fermée et ouverte donnent la même image.
+- **Traversé au clavier** (même sonde, cap tenu par la sonde) : à pied, de la rue du Havre à 45 m dans la rue d'Amsterdam, retour par la cour du Havre, puis de la cour à la rue, puis la porte de `clichy` dans les deux sens : arrivé chaque fois, aucun arrêt. La rue entière à pied (850 m) n'a pas été marchée. **En voiture, non acquis** : un seul aller, la sonde ralentie à 340 ms par image par d'autres travaux sur la machine. La voiture a passé la porte d'`amsterdam`, toute la rue et la porte de `clichy` (50 km/h affichés à celle-ci), puis le joueur s'est retrouvé à pied 22 m après elle, à (-311 ; 1625), contre le trottoir ouest : cause non établie (choc avec une voiture ou sortie de voie de la sonde ; T665 y passait dans les deux sens à 84 ms par image, sur la même géométrie). À la porte d'`amsterdam` la vitesse n'est pas mesurée proprement : `havre` se rebâtissait encore, la sonde venant d'y poser la voiture. **Retour en voiture non fait.** À refaire sur une machine au repos : `sonde.mjs voiture` de T668 (hors du dépôt).
+- **Défauts vus, non corrigés** : une barrière de ville de 3 m d'`amsterdam` reste seule au bord de la cour du Havre, porte ouverte (à 6,2 m à l'ouest de l'axe, 6 m après la porte ; elle a son solide) ; devantures, passants, potelets en copies et voitures garées de la rue n'apparaissent qu'à l'ouverture ; porte fermée, le rez-de-chaussée de l'est est un pan sombre ; au retour, `havre` libéré, le bout de la rue à 60 m n'a pas été regardé de près ; la vue « retour 150 m, `havre` libéré » a été prise 4 images après la pose, caméra non posée : à refaire.
+- **Options des modules communs** : `fiche.md`, « Raccord à une porte en biais ». Les options de T666 que personne n'employait (`portee` { m, depuis, pixels }) sont retirées.
+- **Limites** : rien sur iPhone ; aucune suite de rendu, coût par image non mesuré ; `multi` non lancé ; en ligne les deux lieux restent fermés tant que le serveur n'est pas redéployé au niveau 11 (T667).
+
 ## Raccord avec `lazare` (intérieurs de la gare, 27 déc.)
+
+*Section venue de la branche principale : son « v14 » est un autre paquet que le v14 de T662 ci-dessus, tiré du v13 hors de la chaîne de construction. Repris dans la chaîne par T668b, plus bas.*
 
 Paquet v14, dérivé directement de `havre-v13.txt` via `tools/lieux/commun/raccord_lazare.py` (relevé brut OSM `tools/map/data/havre.json` non disponible hors ligne ; toutes les autres mailles et textures, dont `facade` et `facade-m`, restent identiques à l'octet pour `t402-raccord.test.mjs`).
 
@@ -137,7 +204,6 @@ Paquet v14, dérivé directement de `havre-v13.txt` via `tools/lieux/commun/racc
 
 | | Octets | Triangles au pire | Appels | Mio de textures |
 |---|---|---|---|---|
-| v13 | 1 985 824 | 59 806 | 38 | 21,2 |
 | v14 | 2 003 524 | 59 962 | 40 | 21,2 |
 
 **Limites.** `havre` v14 atteint le plafond d'appels de dessin (40/40) et laisse 38 triangles libres : tout ajout futur devra libérer de la place.
@@ -175,3 +241,15 @@ Paquet v16 et annexe `havre-pepiniere-v3`, découpés du paquet v13 entier (aucu
 - **Mesuré** (`check --lieu havre`, puis `lieu.mjs havre`) : OK ; 1 984 360 octets (95 %), 40 appels sur 40, 59 916 triangles sur 60 000 (84 de libres), 21,2 Mio ; annexe `havre-pepiniere-v3` inchangée (98 536 octets).
 - **Limites** : plus un appel ni, à 84 près, un triangle de libre. Pas regardé en image ni sur iPhone. `raccord_lazare.py` lit un v13 qui n'est plus au dépôt : trace seulement.
 
+## T668b, corrections groupées et `lazare` dans la chaîne (27 déc.)
+
+Livré : `havre` v17, `amsterdam` v10, `clichy` v9, `haussmann` v18, `augustin` v10 (deux tours, mêmes octets pour chacun, sauf la dernière retouche d'`amsterdam`, bâtie une fois ; `havre` v17 rebâti derrière elle, mêmes octets). `raccord_lazare.py` tourne maintenant à chaque construction (`style.lazare`).
+
+- **`haussmann` et `augustin` changent d'octets à cause du tour de l'Opéra (T624, T625), pas de nos options** : `haussmann` redessine `opera` v6 (`loin-opera-*`) et `havre` v17, et ses volumes gagnent 178 triangles ; `augustin` n'a qu'un triangle de plus, dans `repli-volumes`, sa vue de `haussmann`.
+- **Coin Saint-Lazare / Amsterdam** : le pan brun de `havre-volumes2` est parti, le mur et ses commerces sont à `amsterdam`. Vu de l'ouest à 25 m, porte fermée et ouverte.
+- **Bord de la cour, porte ouverte** : la barrière de ville de 3 m est remplacée par la file de potelets prolongée (`potelets_seuls`) ; aucun arrêt sans dessin.
+- **Rue d'Amsterdam bloquée en venant de la gare** : `rasante`, dans `moteur.md`, « Chained zones ». L'aire s'écarte aussi de l'angle de l'hôtel (0,35 m à l'est, 1,5 m au bout du trottoir nord), pour que les deux portes ne se voient pas non plus par le sud.
+- **Mesuré** (`lieu.mjs`, aucun échec) : `havre` 2 015 144 octets (1 506 561 téléchargés), 59 622 triangles, 39 appels, 21,4 Mio ; `amsterdam` 1 642 464 (1 223 769), 49 498, 35 ; `clichy` 1 502 144 (1 120 539), 44 429, 35 ; `haussmann` 1 948 924 (1 457 109), 55 041, 39.
+- **Au clavier** (sonde de travail, rendu logiciel) : cour de Rome, salle, sortie, passage, rue d'Amsterdam jusqu'à 60 m, retour dans la salle : jamais plus de deux lieux chargés ; seule attente, la porte de la salle au retour (elle ne charge que hors de vue de la rue ; 1,1 s dans l'essai, avec 1,5 s de téléchargement). En voiture, la porte d'`amsterdam` dans les deux sens à 55 km/h, dégâts 0. Au pire 79 appels et 177 850 triangles.
+- **Fond est de la rue de Liège** : rallongé de 2,6 m, son milieu passait dans la boîte de `fronts_au_voisin` et tout le fond disparaissait (`t660-amsterdam` rouge) ; rendu à sa longueur.
+- **Limites** : porte de `clichy` fermée, un coin d'horizon se voit encore au bout de la rue de Liège depuis (-290 ; 1591), le temps que `clichy` charge ; `havre` n'a plus que 378 triangles et un appel libres. Rien sur iPhone, aucune suite de rendu.

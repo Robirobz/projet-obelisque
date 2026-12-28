@@ -102,3 +102,7 @@ Paquet v18, carrefour du bout de la rue (`rues-liaison.md`, « T607 »). `blocs`
 ## T672
 
 Paquet v19. Le front est de la placette de la rue Vignon et ses cinq commerces restent dessinés quand `vignon` est montré ; plus au sud, les maisons du bout fermé sont celles de `vignon` (`style.maisons_fixes`), et tout ce bout part à l'ouverture (boîte allongée de 52 à 90 m : un mur restait en travers de la rue Vignon). Mesuré : 1 778 968 octets, 37 appels, 51 584 triangles au pire, 23,9 Mio. Détail : `rues-liaison.md`, « T672 ».
+
+## T668 (27 déc.)
+
+Paquet v18 : `loin-haussmann-mur-ombre` et `loin-haussmann-volumes` changent de quelques triangles (383 → 381, 1 828 → 1 833 à la première reconstruction) parce que `haussmann` v17 montre un `havre` différent ; les 37 autres maillages, les textures, la simulation et la vie sont identiques à v17.

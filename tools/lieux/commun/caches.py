@@ -3,7 +3,7 @@
     python3 tools/lieux/commun/caches.py <lieu>        à refaire quand le bâti du lieu change ; puis les deux constructions d'usage
 
 Bâtit le lieu entier (au-dessus du plafond peut-être : l'échec de `lieu.py` ne compte pas ici), dessine ses maillages de tous les endroits où peut être la caméra (toute l'aire et 4 m autour, un œil tous les 3 m à quatre hauteurs jusqu'à
-7,5 m, et `YEUX_PLUS`, la rue du voisin), et note dans `<lieu>/caches.txt` la clef de chaque triangle jamais vu. `retirer` les ôte à la construction. Une clef est
+7,5 m, et `YEUX_PLUS`, la rue du voisin ; T663 : `style.caches` de la fiche change le pas, les hauteurs, la marge, la finesse du dessin, ajoute les aires des voisins et une contre-épreuve), et note dans `<lieu>/caches.txt` la clef de chaque triangle jamais vu. `retirer` les ôte à la construction. Une clef est
 celle des neuf coordonnées : une pièce déplacée ne correspond plus et reste dessinée, donc un fichier périmé coûte des triangles, jamais un trou. Demande `cc`."""
 import base64, math, os, subprocess, sys, tempfile, zlib
 
@@ -24,24 +24,53 @@ def clefs(p, idx):
     q = np.round(np.asarray(p, float).reshape(-1, 3) * GRAIN).astype('<i4')[np.asarray(idx, int)].reshape(-1, 9); return np.array([zlib.crc32(t.tobytes()) for t in q], '<u4')
 
 
-def retirer(nom, mailles):
+def retirer(nom, mailles, sauf=(), garde=()):
+    """`sauf` (T663) : préfixes de matériaux qu'on ne touche pas. `garde` (T668) : boîtes [x0, y0, x1, y1] du jeu où rien n'est retiré : là, ce qui cachait
+    au moment du relevé n'y est plus (une rue ouverte depuis), en attendant un relevé neuf."""
     if not os.path.exists(fichier(nom)): return mailles
-    K = np.frombuffer(base64.b64decode(open(fichier(nom)).read()), '<u4')
+    K = np.frombuffer(base64.b64decode(open(fichier(nom)).read()), '<u4'); gardes = 0
     for e in mailles:
-        if not bati(e): continue
-        m = e['m']; idx = np.array(m.idx).reshape(-1, 3); g = idx[~np.isin(clefs(m.a['position'], idx.reshape(-1)), K)]; s, inv = np.unique(g, return_inverse=True); n = m.n()
+        if not bati(e) or e['mat'].startswith(tuple(sauf)): continue
+        m = e['m']; idx = np.array(m.idx).reshape(-1, 3); c = np.asarray(m.a['position'], float).reshape(-1, 3)[idx].mean(1); tenu = np.zeros(len(idx), bool)
+        for x0, y0, x1, y1 in garde: tenu |= (c[:, 0] > x0) & (c[:, 0] < x1) & (-c[:, 2] > y0) & (-c[:, 2] < y1)
+        cache = np.isin(clefs(m.a['position'], idx.reshape(-1)), K); gardes += int((tenu & cache).sum()); g = idx[tenu | ~cache]; s, inv = np.unique(g, return_inverse=True); n = m.n()
         m.idx = [int(i) for i in inv.reshape(-1)]; m.a = {k: np.asarray(v, float).reshape(n, -1)[s].reshape(-1).tolist() for k, v in m.a.items()}
+    if garde: print('%s : %d triangles du relevé gardés par `garde`' % (nom, gardes))
     return [e for e in mailles if e['m'].tri()]
 
 
-def yeux(aire, plus, pas=3.0):
+def yeux(aire, plus, pas=3.0, hauteurs=(1.3, 3.0, 5.2, 7.5), marge=4.0):
     E = set()
     for a, b, c, d, *r in aire:
-        r = math.radians(r[0]) if r else 0.0; x, y = (a + c) / 2, (b + d) / 2; u, v = (c - a) / 2 + 4, (d - b) / 2 + 4
+        r = math.radians(r[0]) if r else 0.0; x, y = (a + c) / 2, (b + d) / 2; u, v = (c - a) / 2 + marge, (d - b) / 2 + marge
         E |= {(round((x + s * math.cos(r) - t * math.sin(r)) / pas), round((y + s * math.sin(r) + t * math.cos(r)) / pas)) for s in np.arange(-u, u + 0.1, pas) for t in np.arange(-v, v + 0.1, pas)}
     if plus: E |= {(round(x / pas), round(y / pas)) for x in np.arange(plus[0], plus[2] + 0.1, pas) for y in np.arange(plus[1], plus[3], 2 * pas)}
-    return np.array([(x * pas, y * pas, z) for x, y in sorted(E) for z in (1.3, 3.0, 5.2, 7.5)], '<f4')
+    return np.array([(x * pas, y * pas, z) for x, y in sorted(E) for z in hauteurs], '<f4')
 
+
+def yeux_voisins(F, noms, R, pas=4.0, hauteurs=(1.3, 2.35, 5.2, 8.0)):
+    """T663 : les yeux des lieux voisins qui montrent celui-ci (aires du catalogue, repère du jeu), rendus dans le repère `R` du lieu."""
+    E = set()
+    for x, y, u, v, *r in (q for k in noms for q in F[k]['catalogue']['aire']):
+        r = math.radians(r[0]) if r else 0.0
+        for s in np.arange(-u, u + 0.1, pas):
+            for t in np.arange(-v, v + 0.1, pas): a, b = R.lieu(x + s * math.cos(r) - t * math.sin(r), y + s * math.sin(r) + t * math.cos(r)); E.add((round(a / pas), round(b / pas)))
+    return np.array([(x * pas, y * pas, z) for x, y in sorted(E) for z in hauteurs], '<f4')
+
+
+
+def epreuve(T, aire, nb, graine, d):
+    """T663 : contre-épreuve. `nb` caméras tirées au sort dans l'aire (repère du lieu), hors de la grille des yeux : quatre sur dix à la hauteur de la caméra à pied,
+    les autres de 0,5 à 9,5 m, cap quelconque, site de -35 à 25 degrés ; image de 1 688 x 780 (caches_epreuve.c). Rend les triangles vus : ils sont gardés."""
+    rng = np.random.default_rng(graine); surf = np.array([(c - a) * (e - b) for a, b, c, e, *r in aire]); C = []; f = lambda q: os.path.join(d, q); n = os.cpu_count() or 1
+    for k in rng.choice(len(aire), nb, p=surf / surf.sum()):
+        a, b, c, e, *r = aire[k]; r = math.radians(r[0]) if r else 0.0; s, t = rng.uniform(-(c - a) / 2, (c - a) / 2), rng.uniform(-(e - b) / 2, (e - b) / 2)
+        C.append(((a + c) / 2 + s * math.cos(r) - t * math.sin(r), (b + e) / 2 + s * math.sin(r) + t * math.cos(r), 2.35 if rng.random() < 0.4 else rng.uniform(0.5, 9.5), rng.uniform(0, 2 * math.pi), math.radians(rng.uniform(-35, 25))))
+    subprocess.run(['cc', '-O3', '-o', f('epreuve'), os.path.join(ICI, 'caches_epreuve.c'), '-lm'], check=True)
+    for q, v in (('t', T), ('c', np.array(C, '<f4'))): open(f(q), 'wb').write(np.int32(len(v)).tobytes() + v.tobytes())
+    L = [subprocess.Popen([f('epreuve'), f('t'), f('c'), str(k), str(n), f('w%d' % k)]) for k in range(n)]
+    if any([q.wait() for q in L]): raise SystemExit('caches : échec de la contre-épreuve')
+    return sum(np.fromfile(f('w%d' % k), '<i4') for k in range(n)) > 0
 
 def main(nom):
     sys.path[:0] = [ICI, os.path.join(ICI, '..'), os.path.join(ICI, '..', '..', 'map')]
@@ -49,18 +78,21 @@ def main(nom):
     from repere import RepereLieu
     if os.path.exists(fichier(nom)): os.remove(fichier(nom))
     subprocess.run([sys.executable, os.path.join(ICI, '..', 'lieu.py'), nom], stdout=subprocess.DEVNULL)
-    F = fiches.fiches()[nom]; st = F['paquet']['style']; P = voisin.Paquet(nom); R = RepereLieu(*st.get('repere', (0, 0, 90))); T, K = [], []      # T575 : un lieu droit, dans le repère du jeu
+    FF = fiches.fiches(); F = FF[nom]; st = F['paquet']['style']; o = st.get('caches') or {}; P = voisin.Paquet(nom); R = RepereLieu(*st.get('repere', (0, 0, 90))); T, K = [], []      # T575 : un lieu droit, dans le repère du jeu
     aire = st.get('aire') or [[x - u, y - v, x + u, y + v, *r] for x, y, u, v, *r in F['catalogue']['aire']]
     for e in P.doc['mailles']:
         if e.get('modele') or e['mat'] in ('z-feuilles', 'z-vitrine', 'z-verre'): continue      # ce qui laisse voir au travers ne cache rien
-        A, i = P.maille(e['nom']); p = A['position'][i]; x, y = R.lieu(p[:, 0].astype(float), -p[:, 2].astype(float)); T.append(np.stack([x, y, p[:, 1]], 1).reshape(-1, 9)); K.append(clefs(A['position'], i) if bati(e) else np.zeros(len(T[-1]), '<u4'))
-    T, K, E = np.concatenate(T).astype('<f4'), np.concatenate(K), yeux(aire, YEUX_PLUS.get(nom)); n = os.cpu_count() or 1
+        A, i = P.maille(e['nom']); p = A['position'][i]; x, y = R.lieu(p[:, 0].astype(float), -p[:, 2].astype(float)); T.append(np.stack([x, y, p[:, 1]], 1).reshape(-1, 9)); K.append(clefs(A['position'], i) if bati(e) and not e['mat'].startswith(tuple(o.get('sauf', ()))) else np.zeros(len(T[-1]), '<u4'))
+    T, K, E = np.concatenate(T).astype('<f4'), np.concatenate(K), yeux(aire, YEUX_PLUS.get(nom), o.get('pas', 3.0), o.get('hauteurs', (1.3, 3.0, 5.2, 7.5)), o.get('marge', 4.0)); n = os.cpu_count() or 1
+    if o.get('voisins'): E = np.concatenate([E, yeux_voisins(FF, o['voisins'], R)])                # T663
+    reglages = ['-D%s=%s' % (k, v) for k, v in o.get('dessin', {}).items()]
     with tempfile.TemporaryDirectory() as d:
-        f = lambda q: os.path.join(d, q); subprocess.run(['cc', '-O3', '-o', f('caches'), os.path.join(ICI, 'caches.c'), '-lm'], check=True)
+        f = lambda q: os.path.join(d, q); subprocess.run(['cc', '-O3', *reglages, '-o', f('caches'), os.path.join(ICI, 'caches.c'), '-lm'], check=True)
         for q, v in (('t', T), ('e', E)): open(f(q), 'wb').write(np.int32(len(v)).tobytes() + v.tobytes())
         L = [subprocess.Popen([f('caches'), f('t'), f('e'), str(k), str(n), f('v%d' % k)]) for k in range(n)]
         if any([q.wait() for q in L]): raise SystemExit('caches : échec du dessin')
         vu = sum(np.fromfile(f('v%d' % k), '<i4') for k in range(n)) > 0
+        if o.get('epreuve'): w = epreuve(T, aire, *o['epreuve'], d); print('%s : la contre-épreuve garde %d triangles de plus' % (nom, int((w & ~vu & (K != 0)).sum()))); vu |= w
     r = np.setdiff1d(K[~vu], np.append(K[vu], 0)).astype('<u4'); open(fichier(nom), 'w').write(base64.b64encode(r.tobytes()).decode() + '\n'); print('%s : %d triangles jamais vus sur %d, de %d yeux' % (nom, len(r), len(T), len(E)))
 
 

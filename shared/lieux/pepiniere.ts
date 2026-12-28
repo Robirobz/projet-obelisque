@@ -1,13 +1,13 @@
 // Fichier généré par `python3 tools/lieux/lieu.py` depuis tools/lieux/pepiniere/fiche.json : ne pas modifier à la main.
 import type { ZoneCat } from '../zones';
 
-export const lieu: { rang: number; zone: ZoneCat } = { rang: 25, zone: {
+export const lieu: { rang: number; zone: ZoneCat } = { rang: 27, zone: {
   nom: "pepiniere",
   version: 7,
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
-  proto: 12,
+  proto: 13,
   x: -508.1,
   y: 920.3,
   nx: 0.8377,
