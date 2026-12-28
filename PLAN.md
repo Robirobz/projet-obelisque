@@ -26,7 +26,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | doing | builder-visual | Owner's go 28 Dec; merge once ready (owner) |
-| T732 | Godot-de-Mauroy, no. 8 only (owner, 28 Dec; `vignon.md`), v13: both shopfronts redrawn like the photo; left: iPhone; other nine not started | review | builder-visual | - |
+| T732 | Godot-de-Mauroy no. 8 (`vignon.md`, v13): look approved 28 Dec; method kept in `devantures.md`; left: iPhone; other numbers on hold | review | builder-visual | - |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
 | T730 | Clichy ground (`clichy.md`) | review | builder-visual | - |
 | T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | review | builder-visual | T710 |
