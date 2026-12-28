@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Une seule entrée pour un lieu (T362, docs/lieux/fiche.md) : relevé, construction, catalogue, compte rendu.
 
-  python3 tools/lieux/lieu.py <nom> [--releve]          # reconstruit le paquet et shared/lieux/ (--releve : retélécharge d'abord)
+  python3 tools/lieux/lieu.py <nom>... [--releve]       # reconstruit les paquets et shared/lieux/ (--releve : retélécharge d'abord) ; plusieurs noms : de front, l'enfant avant le parent (T717)
+  python3 tools/lieux/lieu.py <nom>... --tours          # recommence ceux qui ont lu un paquet changé depuis, jusqu'à ce que plus rien ne bouge
   python3 tools/lieux/lieu.py <nom> --nouveau --style rue|boulevard|jardin --cadre x0,x1,y0,y1 [--porte x,y,nx,ny] [--releve]
   python3 tools/lieux/lieu.py <nom> --annexes            # T600 : ne refait que les annexes, sur le paquet déjà construit
   python3 tools/lieux/lieu.py --catalogue               # ne refait que shared/lieux/ (aucun relevé)
@@ -9,16 +10,19 @@
 
 Repère du jeu : origine = obélisque, x vers le jardin, y vers la Madeleine, mètres. Il faut numpy et pillow (avec WebP).
 LIEUX_RACINE=<dossier> : la fiche, le catalogue et le paquet sont écrits là, hors du jeu (essai)."""
-import argparse, json, os, subprocess, sys
+import argparse, json, os, subprocess, sys, tempfile
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, 'commun'))
 sys.path.insert(0, os.path.join(ICI, '..', 'map'))
 import fiches as F  # noqa: E402
+import tournee as T  # noqa: E402
 
 CARTE = os.path.join(ICI, '..', 'map')
 
 PREMIER_JET = 0.75
+TOURS = 6                   # au-delà, deux lieux se renvoient leurs changements sans fin : c'est à dire, pas à attendre
+PAR_LIEU = 1.5e9            # octets de mémoire comptés par construction de front
 
 
 def bbox(cadre):
@@ -65,47 +69,81 @@ def part_prise(nom, fiche):
     return max((len(brut) / fiche['catalogue']['octetsMax'], 'octets'), ((fixe + pire) / 60000, 'triangles'))
 
 
-def lancer(*args):
-    env = {**os.environ, 'PYTHONPATH': os.pathsep.join([os.path.join(ICI, 'commun'), CARTE])}
-    subprocess.run([sys.executable, os.path.join(CARTE, args[0]), *args[1:]], check=True, env=env)
+def lancer(*args, journal=None, sortie=None):
+    env = {**os.environ, 'PYTHONPATH': os.pathsep.join([os.path.join(ICI, 'commun'), CARTE]), **({'LIEUX_JOURNAL': journal} if journal else {})}
+    subprocess.run([sys.executable, os.path.join(CARTE, args[0]), *args[1:]], check=True, env=env, stdout=sortie, stderr=sortie and subprocess.STDOUT)
+
+
+def de_front():
+    """Combien de constructions à la fois : les cœurs libres, et ce que tient la mémoire libre."""
+    n = F.coeurs()
+    if os.path.exists('/proc/meminfo'): n = min(n, int(next(l for l in open('/proc/meminfo') if l.startswith('MemAvailable')).split()[1]) * 1024 // int(PAR_LIEU))
+    return max(1, n)
+
+
+def batir(noms, tours=1, annexes=False):
+    """T717 : construit les lieux (paquet, puis annexes de passage : T600) et refait `shared/lieux/` une seule fois."""
+    tous = F.fiches(); noms = T.ordre(noms, tous)
+    with tempfile.TemporaryDirectory() as d:
+        journal = lambda n: os.path.join(d, n + '.journal')
+        def un(n):
+            if os.path.exists(journal(n)): os.remove(journal(n))
+            f = open(os.path.join(d, n + '.txt'), 'w+', encoding='utf-8') if len(noms) > 1 else None      # un seul lieu : son compte rendu défile
+            try:
+                if not annexes: lancer('zones.py', n, journal=journal(n), sortie=f)
+                if tous[n]['paquet'].get('annexes'): lancer(os.path.join(ICI, 'commun', 'annexe.py'), n, journal=journal(n), sortie=f)
+                return True
+            except subprocess.CalledProcessError: return False
+            finally:
+                if f: f.seek(0); print('\n=== %s\n%s' % (n, f.read()), end='', flush=True); f.close()
+        rates, reste = T.tournee(noms, T.liens(noms, tous), un, lambda n: T.entrees(journal(n)), lambda: T.etat([F.LIEUX, F.SORTIE]), de_front(), tours, lambda q: print(q, flush=True))
+    if rates: raise SystemExit('échec : %s' % ', '.join(rates))
+    F.generer()
+    if reste: print('\nà refaire, ou relancer avec --tours (un paquet ou une fiche lus ont changé depuis) : %s' % ', '.join(reste))
+    return reste
 
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument('nom', nargs='?'); a.add_argument('--releve', action='store_true'); a.add_argument('--nouveau', action='store_true'); a.add_argument('--catalogue', action='store_true'); a.add_argument('--notables', action='store_true'); a.add_argument('--annexes', action='store_true')
+    a.add_argument('noms', nargs='*', metavar='nom'); a.add_argument('--tours', action='store_true'); a.add_argument('--releve', action='store_true'); a.add_argument('--nouveau', action='store_true'); a.add_argument('--catalogue', action='store_true'); a.add_argument('--notables', action='store_true'); a.add_argument('--annexes', action='store_true')
     liste = lambda s: [float(v) for v in s.split(',')]
     a.add_argument('--cadre', type=liste); a.add_argument('--porte', type=liste); a.add_argument('--hauteur', type=float, default=20.0); a.add_argument('--style', choices=('rue', 'boulevard', 'jardin'), default='rue')
     o = a.parse_args()
     if o.catalogue: F.generer(); return
-    if not o.nom: a.error('nom du lieu attendu')
+    if not o.noms: a.error('nom du lieu attendu')
+    if o.nouveau and len(o.noms) > 1: a.error('--nouveau : un lieu à la fois')
     if o.notables:
         import notables as N
-        if o.releve and o.nom == 'concorde': N.releve(o.nom)
-        N.lancer(o.nom); return
+        for nom in o.noms:
+            if o.releve and nom == 'concorde': N.releve(nom)
+            N.lancer(nom)
+        return
     if o.nouveau:
         if not o.cadre: a.error('--nouveau demande --cadre')
-        nouveau(o.nom, o.cadre, o.porte, o.style, o.hauteur)
-    fiche = F.fiches().get(o.nom) or a.error('lieu inconnu : %s' % o.nom)
-    if o.releve:
-        # la rue Royale lit l'extrait OpenStreetMap brut ; les autres lieux, le relevé complet de releves.py
-        if 'osm_bbox' in fiche['paquet']: lancer('zones.py', o.nom, '--fetch')
-        elif 'releve_de' in fiche['paquet']: lancer('zones.py', fiche['paquet']['releve_de'], '--fetch')   # T556 : la Madeleine lit l'extrait de la rue
-        else: lancer('releves.py', o.nom, '--dossier', os.path.join(CARTE, 'data'), '--fetch')
-    if not o.annexes: lancer('zones.py', o.nom)
+        nouveau(o.noms[0], o.cadre, o.porte, o.style, o.hauteur)
+    tous = F.fiches()
+    for nom in o.noms:
+        fiche = tous.get(nom) or a.error('lieu inconnu : %s' % nom)
+        if o.releve:
+            # la rue Royale lit l'extrait OpenStreetMap brut ; les autres lieux, le relevé complet de releves.py
+            if 'osm_bbox' in fiche['paquet']: lancer('zones.py', nom, '--fetch')
+            elif 'releve_de' in fiche['paquet']: lancer('zones.py', fiche['paquet']['releve_de'], '--fetch')   # T556 : la Madeleine lit l'extrait de la rue
+            else: lancer('releves.py', nom, '--dossier', os.path.join(CARTE, 'data'), '--fetch')
     if o.nouveau:                                                                  # un premier jet laisse un quart des octets et des triangles aux passes de détail
+        nom = o.noms[0]; lancer('zones.py', nom)
         for allege in range(1, 5):
-            part, quoi = part_prise(o.nom, F.fiches()[o.nom])
+            part, quoi = part_prise(nom, F.fiches()[nom])
             if part <= PREMIER_JET: break
             print('premier jet à %d %% (%s), au-dessus de %d %% : allégé d\'un cran (style.allege %d)' % (100 * part, quoi, 100 * PREMIER_JET, allege))
-            f = os.path.join(F.LIEUX, o.nom, 'fiche.json'); d = json.load(open(f, encoding='utf-8')); d['paquet']['style']['allege'] = allege
-            open(f, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n'); lancer('zones.py', o.nom)
-        print('premier jet : %d %% du plafond (%s), %d %% visés' % (100 * part_prise(o.nom, F.fiches()[o.nom])[0], part_prise(o.nom, F.fiches()[o.nom])[1], 100 * PREMIER_JET))
-    if F.fiches()[o.nom]['paquet'].get('annexes'): lancer(os.path.join(ICI, 'commun', 'annexe.py'), o.nom)     # T600 : découpe du bout fermé, paquets annexes
-    F.generer()
-    paquet = os.path.join(F.SORTIE, F.nom_paquet(o.nom, fiche))
-    n, plafond = os.path.getsize(paquet), fiche['catalogue']['octetsMax']
-    print('\n%s : %s, %d octets sur %d%s' % (o.nom, os.path.relpath(paquet, F.RACINE), n, plafond, ' : AU-DESSUS DU PLAFOND' if n > plafond else ''))
-    if n > plafond: sys.exit(1)
+            f = os.path.join(F.LIEUX, nom, 'fiche.json'); d = json.load(open(f, encoding='utf-8')); d['paquet']['style']['allege'] = allege
+            open(f, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n'); lancer('zones.py', nom)
+        print('premier jet : %d %% du plafond (%s), %d %% visés' % (100 * part_prise(nom, F.fiches()[nom])[0], part_prise(nom, F.fiches()[nom])[1], 100 * PREMIER_JET)); F.generer(); reste = []
+    else: reste = batir(o.noms, TOURS if o.tours else 1, o.annexes)
+    lourds = 0
+    for nom in o.noms:
+        paquet = os.path.join(F.SORTIE, F.nom_paquet(nom, tous[nom])); n, plafond = os.path.getsize(paquet), tous[nom]['catalogue']['octetsMax']; lourds += n > plafond
+        print('\n%s : %s, %d octets sur %d%s' % (nom, os.path.relpath(paquet, F.RACINE), n, plafond, ' : AU-DESSUS DU PLAFOND' if n > plafond else ''))
+    if lourds or o.tours and reste: sys.exit(1)
 
 
 if __name__ == '__main__':

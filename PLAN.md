@@ -45,7 +45,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B953 | `maubeuge2`: markings after the bend; roadway 6.1 m, parked cars bite the lane | todo | | T654 |
 | B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | todo | | T710 |
 | T684 | `main` into the linking streets (`rues-liaison.md`) | review | builder | |
-| T616, T617 | `amsterdam.md` | doing | | |
 | T620 | Opéra : B934, B935 (`garnier.md`) | todo | | |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |

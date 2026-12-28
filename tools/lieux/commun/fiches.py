@@ -1,7 +1,7 @@
 """Fiches des lieux (T362, docs/lieux/fiche.md) : lecture, catalogue généré (shared/lieux/) et empreinte des paquets.
 
 LIEUX_RACINE (variable d'environnement) : un autre arbre de travail que le dépôt, pour essayer un lieu sans le mettre dans le jeu."""
-import base64, glob, hashlib, json, os, zlib
+import base64, glob, hashlib, json, os, time, zlib
 
 DEPOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 RACINE = os.path.abspath(os.environ.get('LIEUX_RACINE') or DEPOT)
@@ -11,10 +11,33 @@ SORTIE = os.path.join(RACINE, 'client', 'public', 'zones')
 ENTETE = "// Fichier généré par `python3 tools/lieux/lieu.py` depuis %s : ne pas modifier à la main.\n"
 
 
+if os.environ.get('LIEUX_JOURNAL'): import tournee; tournee.noter(os.environ['LIEUX_JOURNAL'])      # T717 : posé par lieu.py sur chaque construction
+
+
+def ecrire(chemin, contenu):
+    """T717 : remplace un fichier d'un coup : une construction qui tourne à côté lit l'ancien ou le nouveau, jamais un morceau."""
+    p = '%s.%d.provisoire' % (chemin, os.getpid())
+    with open(p, 'wb') as f: f.write(contenu if isinstance(contenu, bytes) else contenu.encode('utf-8'))
+    os.replace(p, chemin)
+
+
+def coeurs():
+    """T717 : combien de calculs de front : les cœurs que rien n'occupe à cet instant, un au moins (tous, là où /proc manque). LIEUX_COEURS=<n> l'impose."""
+    if os.environ.get('LIEUX_COEURS'): return max(1, int(os.environ['LIEUX_COEURS']))
+    pris = []
+    for _ in range(5 if os.path.exists('/proc/loadavg') else 0): pris.append(int(open('/proc/loadavg').read().split()[3].split('/')[0]) - 1); time.sleep(0.02)
+    return max(1, (os.cpu_count() or 1) - (sorted(pris)[2] if pris else 0))
+
+
 def fiches():
     """{nom: fiche}, dans l'ordre du catalogue (`rang`, puis le nom)."""
     lues = {os.path.basename(os.path.dirname(f)): json.load(open(f, encoding='utf-8')) for f in glob.glob(os.path.join(LIEUX, '*', 'fiche.json'))}
     return {n: lues[n] for n in sorted(lues, key=lambda n: (lues[n]['rang'], n))}
+
+
+def fiche(nom):
+    """La fiche d'un seul lieu, sans lire les autres."""
+    return json.load(open(os.path.join(LIEUX, nom, 'fiche.json'), encoding='utf-8'))
 
 
 def nom_paquet(nom, fiche):
@@ -103,5 +126,5 @@ def empreinte(nom, fiche):
     """Note, à côté de la fiche, de quoi le paquet a été construit : la vérification (client/test/lieux.test.mjs) la compare."""
     sha = lambda f: hashlib.sha256(open(os.path.join(SORTIE, f), 'rb').read()).hexdigest()
     annexes = {f: sha(f) for f in noms_annexes(nom, fiche) if os.path.exists(os.path.join(SORTIE, f))}
-    open(os.path.join(LIEUX, nom, 'empreinte.json'), 'w', encoding='utf-8').write(
+    ecrire(os.path.join(LIEUX, nom, 'empreinte.json'),
         json.dumps({'paquet': fiche['paquet'], 'sha256': sha(nom_paquet(nom, fiche)), **({'annexes': annexes} if annexes else {})}, ensure_ascii=False, indent=1) + '\n')
