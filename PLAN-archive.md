@@ -360,6 +360,7 @@ Details of each finished task in `PLAN-archive.md` (`grep -n '^| T7 ' PLAN-archi
 
 ## Log (newest first; one line per finished task or decision: date, who, what)
 
+- 28 déc., builder-gameplay : T734 à relire, Grand Prix refait sur les Champs-Élysées (2,5 km, monoplaces, attente à damier) ; essais cassés par T733 réparés.
 - 28 Dec, builder, T733: owner asked for an F1 grid on the Champs-Élysées: the circuit now runs along the avenue axis (hairpin beside the cabin), staggered painted grid, five-light gantry.
 - 28 Dec, builder, T733 (status `review`, branch `claude/nifty-edison-uafgei`): Grand Prix world through a sixth cabin at the bottom of the Champs-Élysées, solo with 7 AI cars; multiplayer left (B1063).
 - 28 Dec, builder, T721 (status `review`, branch `claude/zen-ptolemy-s1p9mc`): the owner's words overturn « No teleport » and « never the secret on the map », for the two entrances only.

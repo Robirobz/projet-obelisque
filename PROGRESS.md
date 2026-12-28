@@ -8900,3 +8900,14 @@ Paquets corrigés en place, sans rebâtir (B1041) : `louvre` v9, `tuileries` v23
 - **B1054** : sur le jardin d'aujourd'hui, l'ancien générateur donnait 1 086 triangles et aucun arceau, le nouveau 1 141 et 62, comme le paquet publié : pas de reconstruction.
 - **B1065** : `test/lieu/reference.mjs` prend le parent quand la référence contient déjà la branche, et chaque message nomme la référence et son commit.
 - Essais, tous en échec sur les anciens paquets remis à la version attendue (six échecs) ou sur `carrousel` privé de ses arceaux : `louvre.test.mjs` (deux), `t580-grilles.test.mjs` (quatre), `b1065-reference.test.mjs`. Aucun essai de rendu lancé ; temps d'image non mesuré ; rien vu sur un iPhone.
+
+## T734 — Grand Prix sur les Champs-Élysées (28 déc.)
+
+Retour du propriétaire sur T733 : pas le bon lieu (sa carte : les Champs, pas un anneau autour de l'obélisque), pas les bonnes voitures (des monoplaces), pas le bon écran d'attente (arc-en-ciel hors sujet).
+
+- Circuit (`shared/gp.ts`) : Catmull-Rom centripète sur des points de passage, 2,5 km par tour : départ au-dessus du Rond-Point vers l'ouest (chaussée nord), chicanes, tour de l'Arc par la place de l'Étoile, retour par la chaussée sud, épingle à x = -971 côté Rond-Point. L'Étoile est dans le jeu (rien n'est hors jeu). 3 tours ; en simulation seule les 8 voitures finissent en 191 à 208 s, meilleurs tours 63 à 68 s.
+- Lieux : `garderZones` garde rondpoint, elysees, georgev et etoile ; le décompte attend leur ouverture (45 s au plus) ; leurs passants et voitures garées sont masqués. Deux défauts trouvés en regardant : les lieux ne se chargent pas à la finesse minimale (levé pendant la course) et le décor du GP, loin de la place, était pris pour une pièce de la place et plus dessiné (`userData.mobile`).
+- Attente : la carte de la cabine orange est à damier haut et bas, cinq feux qui s'allument, « GRAND PRIX », « TROIS TOURS DES CHAMPS-ÉLYSÉES » ; lueur sous la porte en damier.
+- Essais cassés par T733 (vus seulement en lançant ceux des modules touchés), réparés : couches de `jeu/` (`gp-etat.ts`), `t286-autos`, `voitures-t177`, `t550-portes`, `garde-boucle`, `noel-foule` (un `addEventListener` au chargement), les bouchons de `jeu/passage`, plafond de `t391` relevé à 168 000 (167 539 mesurés).
+- Regard en rendu logiciel (844 × 390, `#boucle`) : carte d'attente, grille, cinq poses le long du tour, retour à Paris ; aucune erreur de page hors le 404 de `/leaderboard` d'un serveur de fichiers. `renderer.info` : 34 à 76 draw calls et 70 à 137 k triangles en course, 89 et 161 k au retour. Page : voir le rapport. Les fichiers de domaine `jeu.md`, `voitures.md`, `performance.md`, `decor.md`, `lumiere.md` n'ont été lus que par sections.
+- Non fait : multijoueur (B1063) ; temps d'image et mémoire des quatre lieux non mesurés ; `multi`, `regression`, `ab`, `perf` et vitest entier non lancés ; pas d'iPhone.
