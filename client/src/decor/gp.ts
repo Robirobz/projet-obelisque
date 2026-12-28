@@ -1,0 +1,37 @@
+// Le décor du Grand Prix (T733) : barrières rouges et blanches, ligne à damier et portique de départ, en UN maillage à couleurs
+// de sommets (matériau du mobilier : aucun programme nouveau, un draw call), construit au chargement et caché ; et la lumière de
+// fin d'après-midi du monde, faite des seules lumières et de la brume de la scène (le soleil garde sa direction : les ombres du sol sont cuites).
+import * as THREE from 'three';
+import { BARRIERE, BARRIERES, DEPART_S, pose } from '@shared/gp';
+import { groundAt } from '@shared/world';
+import { box, colored, vcFlat, type Part } from './outils';
+
+const ROUGE = 0xc8282c, BLANC = 0xf2f2ee, NOIR = 0x17181c;
+const SOIR = { soleil: 0xffc27a, hemi: 0xc9b6d8, brume: 0xe8b98c };
+
+export interface DecorGp { montrer(n: boolean): void }
+export function decorGp(scene: THREE.Scene): DecorGp {
+  const p: Part[] = [];
+  /** Un pavé posé au sol en (x, y), tourné selon le cap h : longueur le long du cap, hauteur, largeur, base à z0. */
+  const pave = (x: number, y: number, h: number, l: number, ht: number, ep: number, z0: number, c: number) =>
+    p.push([box(l, ht, ep, 0, z0 + ht / 2, 0).rotateY(h).translate(x, groundAt(x, y), -y), c]);
+  BARRIERES.forEach((b, i) => { if (b.kind !== 'box') return; const h = Math.atan2(b.sa ?? 0, b.ca ?? 1);
+    pave(b.x, b.y, h, b.hw * 2 - 0.2, 0.55, b.hh * 2, 0, i % 2 ? BLANC : ROUGE); });
+  for (let k = 0; k < 10; k++) for (let j = 0; j < 2; j++) { const q = pose(DEPART_S + j * 0.8, -4.5 + k); pave(q.x, q.y, q.h, 0.8, 0.012, 1, 0, (k + j) % 2 ? NOIR : BLANC); }
+  for (const s of [-1, 1]) { const q = pose(DEPART_S, s * (BARRIERE + 0.4)); pave(q.x, q.y, q.h, 0.3, 5.1, 0.3, 0, NOIR); }
+  for (let k = 0; k < 16; k++) for (let j = 0; j < 2; j++) { const q = pose(DEPART_S, -6 + 0.4 + k * 0.75); pave(q.x, q.y, q.h, 0.25, 0.4, 0.75, 4.3 + j * 0.4, (k + j) % 2 ? NOIR : BLANC); }
+  const m = new THREE.Mesh(colored(p), vcFlat); m.name = 'gp-circuit'; m.visible = false; scene.add(m);
+
+  let jour: { s: THREE.Color; h: THREE.Color; b: THREE.Color } | null = null;
+  return {
+    montrer(n) {
+      m.visible = n;
+      const sun = scene.children.find(o => (o as THREE.DirectionalLight).isDirectionalLight) as THREE.DirectionalLight | undefined;
+      const hemi = scene.children.find(o => (o as THREE.HemisphereLight).isHemisphereLight) as THREE.HemisphereLight | undefined;
+      const fog = scene.fog as THREE.Fog | null;
+      if (!sun || !hemi || !fog) return;
+      if (n && !jour) { jour = { s: sun.color.clone(), h: hemi.color.clone(), b: fog.color.clone() }; sun.color.set(SOIR.soleil); hemi.color.set(SOIR.hemi); fog.color.set(SOIR.brume); }
+      else if (!n && jour) { sun.color.copy(jour.s); hemi.color.copy(jour.h); fog.color.copy(jour.b); jour = null; }
+    },
+  };
+}

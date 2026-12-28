@@ -501,6 +501,16 @@ body.car #tag{top:calc(8px + var(--st))}
 #plan{left:calc(56px + var(--sl))}
 #plan.on{z-index:5}
 body.passage #plan,body.ailleurs #plan{display:none}
+#gp{display:none;position:fixed;inset:0;pointer-events:none;z-index:4;font-weight:800;color:#fff;text-shadow:0 1px 4px #000a}
+body.gp #gp{display:block}body.passage #gp{display:none}body.gp #enter,body.gp #lap{display:none!important}
+#gpHaut{position:absolute;top:calc(env(safe-area-inset-top) + 8px);left:50%;transform:translateX(-50%);display:flex;gap:14px;white-space:nowrap;background:#0009;border-radius:999px;padding:6px 14px;font-size:clamp(12px,2.6vw,17px);font-variant-numeric:tabular-nums}
+#gpFeux{position:absolute;top:22%;left:0;right:0;text-align:center;font-size:clamp(44px,12vw,96px);letter-spacing:.08em}
+#gp button{pointer-events:auto;border:1px solid #fff6;border-radius:999px;background:#000a;color:#fff;font:inherit;padding:8px 16px}
+#gpQuitter{position:absolute;top:calc(env(safe-area-inset-top) + 44px);left:50%;transform:translateX(-50%);font-size:12px!important;font-weight:600!important}
+#gpFin{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:auto;background:#000c;border-radius:16px;padding:12px 22px;text-align:center;max-height:80vh;overflow:auto}
+#gp.fini #gpFin{display:block}#gp.fini #gpQuitter{display:none}
+#gpListe{margin:8px 0;padding-left:22px;text-align:left;font-size:clamp(11px,2.4vw,15px);line-height:1.35}#gpListe .moi{color:#ffd34d}
+#gpFin button{margin:0 4px}
 #carte{position:fixed;inset:0;z-index:4;display:none;overflow:hidden;background:#a59fa3;touch-action:none}
 #carte.on{display:block;animation:carte .18s}
 @keyframes carte{from{opacity:0}}
@@ -642,6 +652,7 @@ body.trott .pedal:not(#enter){display:none!important}body.trott #enter{font-size
 <div id="fade"></div>
 <div id="tele" role="dialog" aria-labelledby="teleNom"><div><b id="teleNom"></b><span>S'y téléporter ?</span><button id="teleNon">ANNULER</button><button id="teleOui">ALLER</button></div></div>
 <div id="tele-mot" role="status"></div><div id="saut" aria-hidden="true"></div>
+<div id="gp"><div id="gpHaut"><span id="gpTour"></span><span id="gpPlace"></span><span id="gpTemps"></span></div><div id="gpFeux"></div><button id="gpQuitter">RETOUR À PARIS</button><div id="gpFin">ARRIVÉE<ol id="gpListe"></ol><button id="gpEncore">RECOMMENCER</button><button id="gpRentrer">RETOUR À PARIS</button></div></div>
 <div id="passage" aria-hidden="true"><b></b><span></span></div>
 <div id="murmure" aria-live="polite"></div>
 
