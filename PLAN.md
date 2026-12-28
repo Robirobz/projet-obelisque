@@ -26,6 +26,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T733 | **Grand Prix through a site cabin at the bottom of the Champs-Élysées** (owner, 28 Dec): circuit, AI racers, then online | review | builder-gameplay | Solo: ~600 m circuit, F1 grid and 5 lights on the Champs axis by the cabin (unmoved), 7 AI cars (`jeu.md`). Left: online (B1063), iPhone, render tests. |
+| T734 | Grand Prix : vrai circuit sur les Champs-Élysées, F1, attente à damier | doing | builder-gameplay | Retour owner 28 déc : 1) pas le bon lieu : circuit sur les Champs (Rond-Point, Étoile, épingle), longs virages et chicanes ; 2) des F1 comme celle de la Concorde pour tous ; 3) attente : drapeau à damier et F1, pas d'arc-en-ciel. |
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | doing | builder-visual | Owner's go 28 Dec; merge once ready (owner) |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
 | T730 | Clichy ground (`clichy.md`) | review | builder-visual | - |
