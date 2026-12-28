@@ -1722,7 +1722,9 @@
         "havre-mobilier2"
       ],
       "tailles": [
-        "havre-volumes2",
+        "havre-volumes2"
+      ],
+      "fonds": [
         "havre-sol"
       ]
     }

@@ -21,6 +21,13 @@ describe('T737 : devantures proches du havre', () => {
     for (const q of Object.values(pres)) expect(refusPres(q)).toBe('');
   });
 
+  it('le mur se dessine de la rue vers le fond', () => {
+    for (const p of cat.pres) {
+      const m = pres[p.cle].mailles[0]; let avant = Infinity;
+      for (let i = 0; i < m.idx.length; i += 3) { const d = local(m, i, p).reduce((s, q) => s + q[1] / 3, 0); expect(d, `${p.cle} ${i}`).toBeLessThan(avant + 0.012); avant = Math.min(avant, d); }
+    }
+  });
+
   it('deux maillages, sur les programmes de la place, et une vitre d\'une seule face tournée vers la rue', () => {
     for (const p of cat.pres) {
       const q = pres[p.cle], [mur, voile] = q.mailles, mat = m => q.mats.find(x => x.nom === m.mat);
@@ -46,8 +53,8 @@ describe('T737 : devantures proches du havre', () => {
         const b = bouts(m).find(x => x.cle === cle); let reste = 0;
         for (let i = 0; i < m.idx.length; i += 3) {
           const t = local(m, i, p), dedans = b && i >= b.de && i < b.a;
-          // ce qui part tient dans la largeur de la boutique : jamais la voisine ni l'étage
-          if (dedans) for (const [u, d, h] of t) { expect(Math.abs(u)).toBeLessThan(p.demi + 0.13); expect(d).toBeGreaterThan(-3.1); expect(h).toBeLessThan(3.9); }
+          // ce qui part tient dans la largeur de la boutique : jamais la voisine ni l'étage (la toile cachée derrière les murs, elle, part sur toute sa hauteur)
+          if (dedans) for (const [u, d, h] of t) { expect(Math.abs(u)).toBeLessThan(p.demi + 0.13); expect(d).toBeGreaterThan(-3.1); expect(h).toBeLessThan(m.nom === 'havre-sol' ? 6.6 : 3.9); }
           else if (/boutiques/.test(m.nom) && t.every(([u, d, h]) => Math.abs(u) < p.demi && d > -2.5 && d < 1.3 && h < 3.4)) reste++;
         }
         expect(reste, `${m.nom} dans ${p.cle}`).toBe(0);

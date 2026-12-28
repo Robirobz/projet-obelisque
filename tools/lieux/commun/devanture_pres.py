@@ -264,7 +264,9 @@ class Atelier:
                 else: v = nf
                 ids.append(S.setdefault((*[round(float(x), 4) for x in p], *v, round(q[0], 5), round(q[1], 5)), len(S)))
             idx += [ids[0], ids[2], ids[1]] + ([ids[0], ids[3], ids[2]] if len(ids) == 4 else [])      # (s, d, z) est un repère indirect
-        V = np.array(list(S)); nv = len(V); sortie.append({'position': V[:, :3], 'normal': V[:, 3:6], 'uv': V[:, 6:8], 'aFen': np.zeros((nv, 4)), 'idx': idx})
+        V = np.array(list(S)); nv = len(V); idx = np.array(idx).reshape(-1, 3); vers = (V[:, [0, 2]] * (nf[0], nf[2])).sum(1)[idx].mean(1)
+        idx = idx[np.argsort(-np.round(vers, 2), kind='stable')].reshape(-1).tolist()      # de la rue vers le fond : ce qu'un objet cache n'est pas peint pour rien
+        sortie.append({'position': V[:, :3], 'normal': V[:, 3:6], 'uv': V[:, 6:8], 'aFen': np.zeros((nv, 4)), 'idx': idx})
         p, w, idx = [], [], []
         for P, nom, r in self.V: idx += [len(p) + j for j in (0, 1, 2, 0, 2, 3)]; p += list(self.place(P)); w += [self._uv(self.tuiles['v-' + nom], *q, VOILE) for q in ((r[0], r[1]), (r[2], r[1]), (r[2], r[3]), (r[0], r[3]))]
         sortie.append({'position': np.array(p), 'uv': np.array(w), 'idx': idx}); return sortie
