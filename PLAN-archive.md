@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 28 Dec: T725, GitHub's tests on six machines instead of three, shared by measured duration (PR #300), and the `catalogue` rule of `lieu.test.mjs` 554 s to 75 s, same verdicts. No test removed. Not run: rendering tests.
 - 28 Dec: T723, builds of `madeleine` (73 s to about 30 s) and `royale` (68 s to 20 s) faster: baked shadows compare a point with all the boxes at once (`Ombres.a_l_ombre`), cache remade when the boxes change; packs of the 35 places identical byte for byte. Nothing changes in the game.
 - 28 Dec: T721, secret teleport from the map (long press, confirmation) and the entrances « Concorde Playa » and « Concorde on Ice » on it (PR #293). Not run: rendering tests, iPhone, two phones online. Review by fresh eyes to come after the merge.
 - 28 Dec: T717, several places built at once, `--tours`, hidden-face survey 41 min to 1 min, same bytes; its C loop gave way to T720's Rust one (`fiche.md`, « Commandes »). On this machine `main` does not rebuild the published bytes of at least 7 places (far ground taken from a neighbour).
