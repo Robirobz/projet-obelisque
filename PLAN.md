@@ -47,8 +47,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B1035 | `fayette` v13 rebuilt differs (far views): v14 | todo | | |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
 | B1056 | Passage de l'Horloge et guichets du quai, porte fermée, aux tons du vrai (`louvre` v9, en place). Reste : B1066 ; complet non rebâti (B1041) | review | builder-visual | T580 |
-| B1065 | `raccord` : référence prise au parent si la branche y est déjà, et nommée dans chaque message | review | builder-visual | |
-| B878 | Quays' left bank: stone wall, low quays, 22 boats, varied façades. Limit: `galerie` at 96 % of its triangles | review | builder-visual | T580 |
+| B1065 | `raccord` : référence choisie avant de rebâtir, prise avant la fusion de la branche si elle y est déjà, nommée dans chaque message | review | builder-visual | |
+| B878 | Quays' left bank: stone wall, low quays, 22 boats, varied façades; trunks on its 149 trees (`quai` v6, `galerie` v7). Limit: `galerie` at 97 % of its triangles; `louvre` still copies 17 trees without trunks, its next build takes them | review | builder-visual | T580 |
 | B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
