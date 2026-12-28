@@ -17,15 +17,22 @@ export interface Monde {
   demander(pris: string | null): void;
   /** Le pseudo vient d'être réservé à ce téléphone : son code, à noter. */
   reserve(nom: string, code: string): void;
+  /** Le serveur refuse un temps pour de bon : il ne repartira pas. */
+  refuse(): void;
 }
 interface Attente { s: number; tr: string; v: string }
 const PSEUDO = 'obelisque.name', CLE = 'obelisque.cle', CODE = 'obelisque.code', FILE = 'obelisque.envois', TABLEAU = 'obelisque.leaderboard';
 export const RETOUR_MS = 30_000, RETOUR_MAX_MS = 300_000;
 
 export function creerEnvois(m: Monde) {
-  const lire = (k: string): unknown => { try { return JSON.parse(m.memoire.getItem(k) ?? 'null') as unknown; } catch { return null; } };
-  const texte = (k: string): string | null => { try { return m.memoire.getItem(k); } catch { return null; } };
-  const ecrire = (k: string, v: string): void => { try { m.memoire.setItem(k, v); } catch { /* ignoré */ } };
+  const lire = (k: string): unknown => { try { return JSON.parse(texte(k) ?? 'null') as unknown; } catch { return null; } };
+  // ce que le téléphone n'a pas voulu garder (stockage bloqué ou plein) : tenu ici, le temps de la page
+  const tenu = new Map<string, string>();
+  const texte = (k: string): string | null => { const v = tenu.get(k); if (v !== undefined) return v; try { return m.memoire.getItem(k); } catch { return null; } };
+  const ecrire = (k: string, v: string): void => {
+    tenu.delete(k); try { m.memoire.setItem(k, v); } catch { /* ignoré */ }
+    if (texte(k) !== v) tenu.set(k, v);
+  };
   // T706, départ à zéro : les records gardés par la version d'avant ne sont ni montrés ni envoyés
   try { m.memoire.removeItem('obelisque.absolus'); } catch { /* ignoré */ }
   let T: Tableau = tableau(), recu = false, enCours = false, encore = false, delai = RETOUR_MS, prevu = false, lu = false, cleGardee = '';
@@ -34,6 +41,10 @@ export function creerEnvois(m: Monde) {
   const file: Partial<Record<EpreuveRec, Attente>> = (lire(FILE) as Partial<Record<EpreuveRec, Attente>> | null) ?? {};
   const garder = () => ecrire(FILE, JSON.stringify(file));
   const pseudo = (): string | null => cleanName(texte(PSEUDO));
+
+  /** La carte ne s'ouvre qu'une fois par question : « Plus tard » tient jusqu'à la prochaine ouverture de la page, le temps reste en attente. */
+  let posee: string | null | undefined;
+  function demander(pris: string | null): void { if (posee === pris) return; posee = pris; m.demander(pris); }
 
   /** La clé secrète de ce téléphone, tirée au premier besoin. */
   function cle(): string {
@@ -53,8 +64,13 @@ export function creerEnvois(m: Monde) {
     prevu = true; m.plusTard(() => { prevu = false; void (lu ? envoyer() : ouvrir()); }, delai);
     delai = Math.min(RETOUR_MAX_MS, delai * 2);
   }
+  /** Une requête sans réponse est abandonnée, sinon elle bloquerait la file ; `AbortSignal.timeout` manque aux vieux iOS. */
+  function limite(ms: number): AbortSignal {
+    if (typeof AbortSignal.timeout === 'function') return AbortSignal.timeout(ms);
+    const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal;
+  }
   const appeler = (chemin: string, corps?: unknown) => m.aller(m.api + chemin, {
-    cache: 'no-store', signal: typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(100_000) : undefined,
+    cache: 'no-store', signal: limite(100_000),
     ...(corps !== undefined && { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corps) }),
   });
 
@@ -67,7 +83,7 @@ export function creerEnvois(m: Monde) {
       recevoir(((await r.json()) as { l?: unknown }).l); lu = true; delai = RETOUR_MS;
     } catch { revenir(); return; }
     // un temps resté sans pseudo (« plus tard », page rechargée) : redemandé
-    if (attend() && !pseudo()) m.demander(null);
+    if (attend() && !pseudo()) demander(null);
     await envoyer();
   }
   async function envoyer(): Promise<void> {
@@ -81,9 +97,9 @@ export function creerEnvois(m: Monde) {
         const nom = pseudo(); if (!nom) break;
         const garde = lire(CODE) as { n?: string } | null;
         const r = await appeler('/leaderboard', { e: id, n: nom, s: a.s, k: cle(), tr: a.tr, v: a.v, ...(garde?.n !== nom && { sc: 1 }) });
-        if (r.status === 409) { m.demander(nom); break; }
-        // refusé pour de bon : il ne repartira pas
-        if (r.status === 422) { if (file[id] === a) { delete file[id]; garder(); } continue; }
+        if (r.status === 409) { demander(nom); break; }
+        // refusé pour de bon : il ne repartira pas, et le joueur le sait
+        if (r.status === 422) { if (file[id] === a) { delete file[id]; garder(); m.refuse(); } continue; }
         if (!r.ok) throw new Error(String(r.status));
         const rep = (await r.json()) as { l?: unknown; code?: string };
         recevoir(rep.l); delai = RETOUR_MS;
@@ -105,11 +121,11 @@ export function creerEnvois(m: Monde) {
       const s = Math.round(t * 100) / 100, a = this.absolu(id), vieux = file[id];
       if ((vieux && vieux.s <= s) || !entre(id, s)) return false;
       file[id] = { s, tr: trace, v: m.version }; garder();
-      if (pseudo()) void envoyer(); else m.demander(null);
+      if (pseudo()) void envoyer(); else demander(null);
       return !!a && s < a.t;
     },
     /** Le pseudo choisi sur la carte : les temps en attente partent sous ce nom. */
-    nommer(nom: string): void { ecrire(PSEUDO, nom); void envoyer(); },
+    nommer(nom: string): void { posee = undefined; ecrire(PSEUDO, nom); void envoyer(); },
     /** Reprendre un pseudo réservé avec son code ; « essais » : trop d'essais ; « panne » : pas de réponse. */
     async reprendre(nom: string, code: string): Promise<'ok' | 'code' | 'essais' | 'panne'> {
       if (!m.api) return 'panne';
@@ -118,7 +134,7 @@ export function creerEnvois(m: Monde) {
         if (r.status === 403) return 'code';
         if (r.status === 429) return 'essais';
         if (!r.ok) return 'panne';
-        ecrire(PSEUDO, nom); ecrire(CODE, JSON.stringify({ n: nom, code: code.toUpperCase() })); void envoyer();
+        posee = undefined; ecrire(PSEUDO, nom); ecrire(CODE, JSON.stringify({ n: nom, code: code.toUpperCase() })); void envoyer();
         return 'ok';
       } catch { return 'panne'; }
     },

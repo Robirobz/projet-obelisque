@@ -1,19 +1,23 @@
 // Records absolus (leaderboard, T706) côté jeu : branche les envois (jeu/envois.ts) sur la page, la carte du pseudo et le serveur.
 import type { EpreuveRec } from '@shared/records';
 import { apiServeur, net } from '../net';
-import { creerEnvois } from './envois';
+import { creerEnvois, type Memoire } from './envois';
 import { demanderPseudo, montrerCode } from './fiche-pseudo';
 
 declare const __BUILD__: string;
-/** Sans stockage (navigation privée stricte, essais sans page) : rien n'est gardé, le jeu continue. */
-const memoire = typeof localStorage === 'undefined' ? { getItem: () => null, setItem: () => {}, removeItem: () => {} } : localStorage;
+/** Sans stockage, ou stockage bloqué par le navigateur (le seul fait de le nommer lève alors une erreur) : rien n'est gardé, le jeu continue. */
+function stockage(): Memoire {
+  try { if (typeof localStorage !== 'undefined' && localStorage) return localStorage; } catch { /* bloqué */ }
+  return { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+}
 export const envois = creerEnvois({
   api: typeof location === 'undefined' ? null : apiServeur(location.protocol, location.hostname, location.host),
-  memoire, aller: (u, o) => fetch(u, o), version: typeof __BUILD__ === 'string' ? __BUILD__ : '?',
+  memoire: stockage(), aller: (u, o) => fetch(u, o), version: typeof __BUILD__ === 'string' ? __BUILD__ : '?',
   alea: n => crypto.getRandomValues(new Uint8Array(n)),
   plusTard: (f, ms) => { setTimeout(f, ms); },
   demander: pris => demanderPseudo(envois, pris),
   reserve: montrerCode,
+  refuse: () => net.onAvis('temps'),
 });
 export const absolu = (id: EpreuveRec) => envois.absolu(id);
 /** Mon dernier tour en voiture vient de battre le record absolu (affiché le temps de l'éclair du chrono). */

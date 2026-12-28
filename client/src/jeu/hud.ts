@@ -44,6 +44,7 @@ const AVIS = {
   ancien: 'Serveur pas encore à jour : tu joues en solo.', absent: 'Immobile depuis 10 minutes : retour en solo.',
   quota: 'Le serveur a atteint sa limite du jour. Reviens plus tard.',
   pseudo: 'Ton pseudo est réservé par un autre téléphone. Recharge la page pour en choisir un autre.',
+  temps: 'Ce temps n’a pas pu être vérifié : il n’entre pas au tableau.',
 };
 let avisTo = 0;
 net.onAvis = a => {

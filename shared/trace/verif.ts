@@ -4,7 +4,7 @@ import * as det from '../maths';
 import { DEFAULT_CAR, F1_CAR, MOTO_CAR } from '../car';
 import { POINTE_SKI } from '../glisse';
 import { COINS } from '../proto';
-import { EPREUVES, sur, TIR, traceDe, type Epreuve, type Pt, type Trace as Piste } from '../stade';
+import { ANNEAU, EPREUVES, projeter, sur, TIR, traceDe, type Epreuve, type Pt, type Trace as Piste } from '../stade';
 import { VITESSE } from '../vitesse';
 import { PLANCHERS, type EpreuveRec } from '../records';
 import { CLE, lire, SAUT, type Point } from './trace';
@@ -18,6 +18,8 @@ const FENETRE_S = 4, JEU_M = 8;
 const ETOILE = 2.4 + 1;
 /** Stade : saut voulu le plus long (retour en piste à 26 m, du tapis à la piste) et jalons à passer dans l'ordre à chaque tour. */
 const SAUT_M = 45, JALONS = 8;
+/** Retours en piste : nombre admis, temps d'un saut au suivant (sortir de 9 m pendant 1,6 s, ou de 26 m) et avance tolérée à l'arrondi (m). */
+const RETOURS = 100, RETOUR_S = 0.7, RETOUR_M = 3;
 
 const dist = (a: { x: number; y: number }, b: { x: number; y: number }) => det.hypot(b.x - a.x, b.y - a.y);
 /** Distance du point q au segment ab. */
@@ -66,11 +68,19 @@ function course(e: Epreuve, l: Point[], s: number): string | null {
   if (dist(fin, depart) > 20) return 'arrivee';
   if (vite(l, V_GLISSE)) return 'vitesse';
   const tapis = { x: TIR.x, y: TIR.y0 };
-  let sauts = 0, tirs = 0;
-  for (let i = 1; i < l.length; i++) if (l[i].k === SAUT) {
-    const d = dist(l[i - 1], l[i]);
-    if (++sauts > 3 * e.tirs.length + 12 || d > SAUT_M) return 'saut';
-    if (e.tirs.length && dist(l[i], tapis) <= 4) tirs++;
+  const demi = piste.L / 2, partout = (q: Point) => projeter(piste, q.x, q.y, 0, demi, demi);
+  // `ou` : abscisse suivie de point en point, comme le jeu ; elle n'avance pas plus que le chemin fait
+  let sauts = 0, retours = 0, dernier = 0, tirs = 0, ou = partout(l[0]);
+  for (let i = 1; i < l.length; i++) {
+    const b = l[i], d = dist(l[i - 1], b);
+    if (b.k !== SAUT) { ou = projeter(piste, b.x, b.y, ou, d + 2, d + 2); continue; }
+    // un retour en piste repose là où l'on en était, jamais plus loin : compté à part, un débutant en fait beaucoup
+    const la = projeter(piste, b.x, b.y, ou, SAUT_M, RETOUR_M), surPiste = dist(b, sur(piste, la, Q)) <= 1;
+    const surAnneau = e.tirs.length > 0 && dist(b, sur(ANNEAU, projeter(ANNEAU, b.x, b.y, 0, ANNEAU.L / 2, ANNEAU.L / 2), Q)) <= 1;
+    if ((surPiste || surAnneau) && b.t - dernier >= RETOUR_S && retours < RETOURS) retours++; else sauts++;
+    dernier = b.t; ou = surPiste ? la : partout(b);
+    if (sauts > 3 * e.tirs.length + 12 || d > SAUT_M) return 'saut';
+    if (e.tirs.length && dist(b, tapis) <= 4) tirs++;
   }
   if (tirs < e.tirs.length) return 'tir';
   // sur la glace, l'anneau entier ; à skis, hors de la zone du stand (on la quitte et on y revient par des couloirs)

@@ -34,6 +34,9 @@ export interface Leaderboard {
 
 export function ouvrirLeaderboard(base: Base, change: (l: Ligne[]) => void, surRender = !!process.env.RENDER, maintenant = () => Date.now()): Leaderboard {
   let T: Tableau = tableau(), lu = 0, essai = -Infinity, enCours: Promise<void> | null = null, file: Promise<unknown> = Promise.resolve(), signale = '';
+  // une lecture en cours peut avoir vu la base d'avant une écriture : ce qui s'écrit pendant ce temps est remis après elle
+  let pendant: (() => void)[] = [];
+  const retenir = (f: () => void) => { f(); if (enCours) pendant.push(f); };
   const pseudos = new Map<string, Pseudo>(), relus = new Map<string, number>(), limites = new Map<string, Record<string, number>>();
   // le code d'une erreur seulement : son texte peut nommer la machine ou l'utilisateur de la base
   const panne = (e: unknown) => { const c = String((e as { code?: unknown })?.code ?? 'sans code'); if (c !== signale) { signale = c; console.log(`leaderboard : base injoignable (${c.slice(0, 20)})`); } };
@@ -46,12 +49,12 @@ export function ouvrirLeaderboard(base: Base, change: (l: Ligne[]) => void, surR
   function charger(): Promise<void> {
     if (enCours) return enCours;
     if (maintenant() - essai < REESSAI_MS || (lu && maintenant() - lu < FRAIS_MS)) return Promise.resolve();
-    essai = maintenant();
+    essai = maintenant(); pendant = [];
     return enCours = base.charger().then(d => {
       const t = tableau(), avant = JSON.stringify(lignes(T));
       for (const q of d.temps) ranger(t, q.epreuve, q.pseudo, q.secondes);
       pseudos.clear(); for (const p of d.pseudos) pseudos.set(p.cle, p);
-      const premier = !lu; T = t; lu = maintenant(); signale = '';
+      const premier = !lu; T = t; for (const f of pendant) f(); lu = maintenant(); signale = '';
       if (premier || JSON.stringify(lignes(T)) !== avant) change(lignes(T));
     }).catch(panne).finally(() => { enCours = null; });
   }
@@ -76,8 +79,9 @@ export function ouvrirLeaderboard(base: Base, change: (l: Ligne[]) => void, surR
   }
 
   function deposer(m: Record<string, unknown>): Promise<Reponse> {
-    const e = m.e as EpreuveRec, n = cleanName(m.n), s = typeof m.s === 'number' ? Math.round(m.s * 100) / 100 : NaN, k = m.k, tr = m.tr;
-    if (!n || !ranger(tableau(), e, n, s) || typeof k !== 'string' || !SECRET.test(k) || typeof tr !== 'string') return Promise.resolve([422, { why: 'refuse' }]);
+    // tout est contrôlé avant la première écriture ; `v` sans caractère de contrôle : Postgres refuse le NUL
+    const e = m.e as EpreuveRec, n = cleanName(m.n), s = typeof m.s === 'number' ? Math.round(m.s * 100) / 100 : NaN, k = m.k, tr = m.tr, v = m.v ?? '';
+    if (!n || !ranger(tableau(), e, n, s) || typeof k !== 'string' || !SECRET.test(k) || typeof tr !== 'string' || typeof v !== 'string' || /[\u0000-\u001f\u007f]/.test(v)) return Promise.resolve([422, { why: 'refuse' }]);
     const faute = verifier(e, s, tr);
     if (faute) return Promise.resolve([422, { why: faute }]);
     return aSonTour(async () => {
@@ -96,12 +100,12 @@ export function ouvrirLeaderboard(base: Base, change: (l: Ligne[]) => void, surR
         // le téléphone n'a pas son code (réponse perdue) : sa clé suffit pour en tirer un autre
         neuf = nouveauCode(); p = { ...p, code: empreinte(code(neuf)) }; await base.changer(p);
       }
-      pseudos.set(cle, p);
+      const moi = p; retenir(() => pseudos.set(cle, moi));
       if (!deja) {
         const mieux = await base.meilleur(e, cle);
-        if (mieux === null || s < mieux) await base.ajouter({ epreuve: e, pseudo: p.pseudo, cle, secondes: s, trace: tr, version: String(m.v ?? '').slice(0, 40) });
+        if (mieux === null || s < mieux) await base.ajouter({ epreuve: e, pseudo: p.pseudo, cle, secondes: s, trace: tr, version: v.slice(0, 40) });
       }
-      if (ranger(T, e, p.pseudo, s)) change(lignes(T));
+      let entre = false; retenir(() => { entre = ranger(T, e, moi.pseudo, s) || entre; }); if (entre) change(lignes(T));
       return [200, { l: lignes(T), ...(neuf && { code: neuf }) }];
     });
   }
@@ -116,7 +120,7 @@ export function ouvrirLeaderboard(base: Base, change: (l: Ligne[]) => void, surR
       const p = await base.pseudo(cle);
       if (!p || p.code !== empreinte(code(c))) return [403, { why: 'code' }];
       const q = { ...p, empreinte: empreinte(k) };
-      await base.changer(q); pseudos.set(cle, q);
+      await base.changer(q); retenir(() => pseudos.set(cle, q));
       return [200, { n: q.pseudo }];
     });
   }

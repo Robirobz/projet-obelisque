@@ -1,7 +1,7 @@
 // Courses honnêtes jouées avec les règles du jeu (T706), pour les traces du leaderboard : tour en voiture, étoiles, épreuves du stade et patinage.
 import { F1_CAR, makeCar, MOTO_CAR, stepCar, type CarConfig } from '@shared/car';
 import { COINS } from '@shared/proto';
-import { ANNEAU, avancer, coureur, EPREUVES, finirTir, longer, mettreEnPiste, projeter, sortieAnneau, sortieTir, sur, surCouloir, TIR, traceDe, S_SORTIE, S_TIR, type Epreuve, type Pt, type Trace as Piste } from '@shared/stade';
+import { ANNEAU, avancer, coureur, ecart, EPREUVES, finirTir, longer, mettreEnPiste, projeter, sortieAnneau, sortieTir, sur, surCouloir, TIR, traceDe, S_SORTIE, S_TIR, type Epreuve, type Pt, type Trace as Piste } from '@shared/stade';
 import { grilleGlace, VITESSE } from '@shared/vitesse';
 import { makeLap, stepLap } from '@shared/lap';
 import { debut, finir, makeTrace, noter, sauter, suivreTour } from '@shared/trace/trace';
@@ -47,12 +47,13 @@ export function courseEtoiles(v = 30, reach = 2.4, pause = 0): Course {
   throw new Error('étoiles non finies');
 }
 
-/** Une épreuve du stade ou de la glace, avec les sauts que le jeu fait (tapis, couloirs, retour en piste) ; `fautes` : plaques manquées par tir. */
-export function courseStade(e: Epreuve, v = 9, fautes = 1, egare = false): Course {
+/** Une épreuve du stade ou de la glace, avec les sauts que le jeu fait (tapis, couloirs, retour en piste) ; `fautes` : plaques manquées par tir ;
+ *  `egares` : sorties de piste par tour, chacune jusqu'à ce que le jeu y remette (jeu/stade.ts). */
+export function courseStade(e: Epreuve, v = 9, fautes = 1, egares = 0): Course {
   const c = coureur(), trace = makeTrace(), t: Piste = traceDe(e), Q: Pt = { x: 0, y: 0, h: 0 };
   const recul = e.piste ? grilleGlace(0).recul : 2;
   mettreEnPiste(c, recul); sur(t, -recul, Q);
-  let x = Q.x, y = Q.y, sortie: Piste | null = null, so = 0, soFin = 0, attente = 0, perdu = !egare;
+  let x = Q.x, y = Q.y, sortie: Piste | null = null, so = 0, soFin = 0, attente = 0, faits = 0, dehors = false, perdu = 0;
   debut(trace, x, y);
   const partir = (s: Piste, fin: number) => { sortie = s; so = 0; soFin = fin; surCouloir(s, 0, Q); sauter(trace); x = Q.x; y = Q.y; };
   for (let i = 0; i < 60 * 1500; i++) {
@@ -65,10 +66,12 @@ export function courseStade(e: Epreuve, v = 9, fautes = 1, egare = false): Cours
       if (so >= sortie.L - 1.5) { c.a = c.ph === 'anneau' ? Math.max(0, projeter(ANNEAU, x, y, 0, 1, 5)) : c.a; if (c.ph !== 'anneau') c.s = projeter(t, x, y, soFin, 6, 6); sortie = null; }
     } else {
       const an = c.ph === 'anneau', p = an ? ANNEAU : t, s = an ? c.a : c.s;
-      sur(p, s + 2 + v * 0.2, Q); const d = Math.hypot(Q.x - x, Q.y - y) || 1; x += (Q.x - x) / d * v * DT; y += (Q.y - y) / d * v * DT;
-      // une sortie de piste, puis le jeu m'y remet
-      if (!perdu && !an && c.s > t.L * 0.6) { perdu = true; const r = sur(p, s, { x: 0, y: 0, h: 0 }); sur(p, s, Q); sauter(trace); x = r.x; y = r.y; }
+      sur(p, s + 2 + v * 0.2, Q); if (dehors) { Q.x = x; Q.y = y; } const d = Math.hypot(Q.x - x, Q.y - y) || 1; x += (Q.x - x) / d * v * DT; y += (Q.y - y) / d * v * DT;
+      // une sortie de piste, tout droit vers le côté, jusqu'à ce que le jeu m'y remette
+      if (!an && !dehors && c.s > 60 && faits < c.tour * egares + egares * (c.s - 60) / (t.L - 70)) { dehors = true; faits++; }
+      if (dehors) { sur(p, c.s, Q); const c0 = faits % 2 ? 1 : -1; x -= Math.sin(Q.h) * c0 * v * DT; y += Math.cos(Q.h) * c0 * v * DT; }
       const ev = avancer(c, e, projeter(p, x, y, s, an ? 1 : 2, an ? 5 : 8));
+      if (dehors) { perdu = Math.abs(ecart.d) > (e.piste ? 5 : 9) ? perdu + DT : 0; if (perdu > 1.6 || Math.abs(ecart.d) > 26) { dehors = false; perdu = 0; sur(p, c.s, Q); sauter(trace); x = Q.x; y = Q.y; } }
       if (ev === 'tir') { sauter(trace); x = TIR.x; y = TIR.y0; attente = 6; }
       if (ev === 'sorti') { sortie = sortieAnneau(e); so = 0; soFin = S_SORTIE + 13; }
       if (ev === 'fini') return { s: Math.round(c.total * 100) / 100, tr: finir(trace, c.t, x, y)! };
