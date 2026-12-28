@@ -8651,6 +8651,7 @@ Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/perso
 - Paquet `havre` v21, 2 015 724 octets (v20 : 2 015 432), greffé : comparé maille par maille à la v20, seule `havre-verre` change (974 → 980 triangles). Pourquoi une greffe : `docs/lieux/havre.md`, T728.
 - `npm run raccord -- havre amsterdam --sans-bati --ref=aucune` : `facade` passe ; 4 contrôles bloquants sur 16 (5 avant), tous des façades lointaines à 7–14 m (`loin-amsterdam-fin`, `amsterdam-repli-volumes`) : autre cause, B1028.
 - Regardé en jeu, avant et après : la rue aux quatre mêmes points, dans les deux sens ; les verrières en quatre vues, porte ouverte et fermée, sans différence vue.
+- B1033, panneau ouest : regardé depuis la cour de Rome et mesuré par rayons, il ne se voit de nulle part ; paquet inchangé (`havre.md`). Vues de `havre` vers `lazare`, `pepiniere` et `haussmann` regardées : rien en travers.
 - Non vérifié : iPhone, temps d'image, vitest entier, rendu.
 
 ## T730 : la place de Clichy d'après les travaux (28 déc.)

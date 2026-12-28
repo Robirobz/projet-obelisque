@@ -1583,3 +1583,7 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | B382 | Multiplayer server: joining and leaving in a loop starves it (each entry replays up to 406 messages; at 189 entries/s from one address an honest phone gets 1.6 snapshots/s instead of 15; memory stays flat and it recovers when the script stops). Fix: a cadence on `bonjour` in `server/prises.ts`, or send the knocked props as one message | T156 review, 24 Dec |
 | B383 | Multiplayer server: the 24 h traffic guard (`server/garde.ts`) also counts HTTP answers, so a loop of plain `GET /health` can lock players out for 24 h. Fix: count sockets only. 500 MB a day is 15 GB a month, over the 5 GB: `TRAFIC_PLEIN` can be lowered in Render without code | T156 review, 24 Dec |
 | B386 | `check --fast` under 1 min: still about 52 s on the Mac, 2m20 to 4m40 on GitHub. Left: computation (`alloc-nuit`, `noel-foule`, `sosies`, `chute-avant`, `alloc-noel`) and imports (8 %). `--isolate=false` on the whole suite hangs (T223); options: pure files only, fewer frames in `jauge-alloc` once the profiler's own objects are filtered out, shards in CI. | |
+
+## Backlog fermé le 28 déc. (T728)
+
+- B1033 : reflet ouest de la gare, 14 m hors du flanc vers la rue de Rome. Invisible : derrière la façade qui ferme la rue, là où personne ne marche (`docs/lieux/havre.md`, T728).
