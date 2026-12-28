@@ -8303,3 +8303,10 @@ Détail : `docs/lieux/rues-liaison.md` et `havre.md`, « T684 ». Moteur : le se
 - Porte fermée, trois causes différentes de ciel au travers : le bout provisoire de la rue cachait la vue lointaine à son propre calcul (`sans_murs`), des panneaux de façade à moitié gardés (`paires`), un pan de 60 cm trop court pour une maison (`PAN` dans `rue_pasquier.py`).
 - Une bordure du relevé coupée au bord du cadre laisse la chaussée remplir ce qu'elle fermait : la prolonger (`COUPEES`), +282 Ko sinon.
 - Essais catalogue ouvert : 91 fichiers sur 91. Un premier passage, machine chargée, en avait donné quatre en échec par dépassement de temps : relancer avant de corriger (`--maxWorkers=3`).
+## T709 — la rue Vignon reliée à la place de la Madeleine (28 déc.)
+
+Détail, mesures et reste à faire : `docs/lieux/vignon.md`, « T709 ». Outils neufs : `tools/lieux/commun/seze.py`, `aplats.py`, `style.debouches` et `style.aplats_voisin` dans `brouillon.py`, `masque` au catalogue. Essai neuf : `client/test/t709-seze.test.mjs`.
+
+## T711 — rue Vignon : bouts fermés, bouche de la rue Tronchet, barrières (28 déc.)
+
+Détail et mesures : `docs/lieux/vignon.md`, « T711 ». `aplats.py` construit les commerces d'un bout fermé avec le code des vraies devantures ; `style.enseignes_voisin` ; `bord` de `shared/portes.ts` part de la porte ; `ETAPES` de `t550-conduite.mjs` recompté au chantier ; essai neuf `client/test/t711-bouts.test.mjs`. `vignon` reste `horsJeu`.

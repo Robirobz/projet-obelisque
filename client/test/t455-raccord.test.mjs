@@ -12,8 +12,8 @@ import { sol } from './lieu/raccord.mjs';
 // `louvre`, carrossable derrière un lieu à pied : ses voitures garées (`vie.garees`, comptées par lieu.test.mjs) l'y autorisent
 const garees = nom => nom === 'louvre';
 let B, A, E, n;
-// T673, T684 : le seul défaut admis du catalogue (test/lieu/exceptions.mjs, `malesherbes`, « sansPlace »)
-const defauts = zones => defautsChaine(zones, garees).filter(d => !d.startsWith('malesherbes : sansPlace de madeleine'));
+// T673, T684, T709 : les deux seuls défauts admis du catalogue (test/lieu/exceptions.mjs, `malesherbes` et `vignon`, « sansPlace »)
+const defauts = zones => defautsChaine(zones, garees).filter(d => !/^(malesherbes|vignon) : sansPlace de madeleine/.test(d));
 /** Point du jeu à `s` m après la porte (vers l'ouest) et `t` m à droite de l'axe (vers le nord) ; et l'inverse. */
 const jeu = (t, s) => [A.cat.x + n[0] * s + n[1] * t, A.cat.y + n[1] * s - n[0] * t];
 const local = (x, y) => { const a = x - A.cat.x, b = y - A.cat.y; return [a * n[1] - b * n[0], a * n[0] + b * n[1]]; };
@@ -60,13 +60,16 @@ describe('T455 : le boulevard et sa suite vers l’ouest', () => {
     const L = await Promise.all(ZONES.filter(z => z.parent && ZONES.some(p => p.nom === z.parent && p.parent)).map(z => charger(z.nom))), oublis = (z, repli) => z.paquet.mailles.map(m => m.nom).filter(m => m.startsWith('repli-') && !repli.includes(m));
     expect(L.map(z => z.cat.nom)).toEqual(expect.arrayContaining(['augustin', 'havre', 'haussmann']));
     for (const z of L) {
-      expect(oublis(z, z.cat.repli ?? []), z.cat.nom).toEqual([]); if (z.cat.repli) expect(oublis(z, z.cat.repli.slice(1)).length).toBe(1);
+      // T709 : `vignon` n'a pas de `repli` (ses vues sont dans ses annexes) : son paquet ne doit alors en contenir aucun
+      const repli = z.cat.repli ?? []; expect(oublis(z, repli), z.cat.nom).toEqual([]); if (repli.length) expect(oublis(z, repli.slice(1)).length).toBe(1);
       const p = await charger(z.cat.parent);
       // les vues d'une annexe se cachent d'elles-mêmes (T600) : seules celles du paquet principal sont à nommer
       const loin = p.paquet.mailles.filter(m => m.nom.startsWith(`loin-${z.cat.nom}-`)), oublies = loin.filter(m => !m.annexe).map(m => `zone-${p.cat.nom}-${m.nom}`).filter(m => !z.cat.remplace.includes(m));
+      // T709 : `tronchet` montre la rue Vignon avec ses propres façades (`garde`) : aucune vue lointaine, sa barrière dans l'annexe
+      if (z.cat.nom === 'vignon') expect([loin.length, p.paquet.mailles.filter(m => m.nom === 'porte-vignon').length]).toEqual([0, 1]);
       // `pepiniere` (T708) : sa vue de loin est le front du boulevard lui-même, coupé quand elle est là, sans pièce `loin-`
       // `mathurins` (T710) : de même, le bout fermé de la rue Tronchet
-      if (['pepiniere', 'mathurins'].includes(z.cat.nom)) expect(p.paquet.mailles.some(m => (m.coupes ?? []).some(c => c[0] === z.cat.nom && c[1] > 0) || m.otes?.[z.cat.nom] > 0), z.cat.nom).toBe(true); else expect(loin.length, z.cat.nom).toBeGreaterThan(z.cat.nom === 'lazare' ? 0 : 1);
+      else if (['pepiniere', 'mathurins'].includes(z.cat.nom)) expect(p.paquet.mailles.some(m => (m.coupes ?? []).some(c => c[0] === z.cat.nom && c[1] > 0) || m.otes?.[z.cat.nom] > 0), z.cat.nom).toBe(true); else expect(loin.length, z.cat.nom).toBeGreaterThan(z.cat.nom === 'lazare' ? 0 : 1);
       expect(oublies, z.cat.nom).toEqual([]);
     }
   });

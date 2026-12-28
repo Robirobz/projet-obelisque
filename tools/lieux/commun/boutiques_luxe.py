@@ -174,8 +174,8 @@ class Baie:
 
 class Lieu(BO.Boutiques):
     """Les commerces d'un lieu : leur feuille, leur relief à eux, et la vue simple qu'en garde le lieu voisin (`loin`)."""
-    def __init__(self, O, liste, rebond, etroits):
-        self.etroits = etroits; self.V = ReliefRenvoi(O, (1, 1, 1), RENVOI, rebond); self.loin = ReliefRenvoi(O, (1, 1, 1), RENVOI, rebond); super().__init__(self.V, O, [(g, a, b, c) for g, a, b, c in liste])
+    def __init__(self, O, liste, rebond, etroits, plus=None):
+        self.etroits = etroits; self.V = ReliefRenvoi(O, (1, 1, 1), RENVOI, rebond); self.loin = ReliefRenvoi(O, (1, 1, 1), RENVOI, rebond); super().__init__(self.V, O, [(g, a, b, c) for g, a, b, c in liste], plus=plus)
 
     def rapport(self, cle, a, b):
         """Au sud de la rue, la largeur d'un nom est celle de sa table de pierre, ou de l'arc ; de même au-dessus du porche."""
@@ -184,9 +184,9 @@ class Lieu(BO.Boutiques):
 
 class Rue:
     """Les deux lieux bâtis d'un tenant : chaque front reçoit ses commerces, dans le lieu de leur fiche."""
-    def __init__(self, O, listes, rebond, solide, sud):
-        """`listes` : {lieu: style.commerces} ; `sud` : (y0, y1) de l'ordonnance ; `solide` : le poseur du lieu."""
-        dans = lambda q: q[0] in 'oe' and sud[0] < q[1] < sud[1]; self.lieux = {n: Lieu(O, L, rebond, {q[3] for q in L if dans(q) and q[3] not in PLEINES}) for n, L in listes.items()}; self.solide = solide; self.poses = []
+    def __init__(self, O, listes, rebond, solide, sud, plus={}):
+        """`listes` : {lieu: style.commerces} ; `sud` : (y0, y1) de l'ordonnance ; `plus` {lieu: images de plus sur sa feuille} (T711) ; `solide` : le poseur du lieu."""
+        dans = lambda q: q[0] in 'oe' and sud[0] < q[1] < sud[1]; self.lieux = {n: Lieu(O, L, rebond, {q[3] for q in L if dans(q) and q[3] not in PLEINES}, plus.get(n)) for n, L in listes.items()}; self.solide = solide; self.poses = []
 
     def sur(self, cote, x0, y0, x1, y1):
         """[(s0, s1, clef, lieu)] le long d'un front ; `cote` : sa lettre dans les fiches."""

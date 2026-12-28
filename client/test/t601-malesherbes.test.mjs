@@ -18,7 +18,7 @@ describe('T601 : boulevard Malesherbes, de Saint-Augustin à la Madeleine', () =
     const z = ZONES.find(q => q.nom === 'malesherbes'), m = ZONES.find(q => q.nom === 'madeleine'), a = ZONES.find(q => q.nom === 'augustin');
     expect(z?.parent).toBe('augustin');
     expect(z.liens).toEqual([{ avec: 'madeleine', x: PORTE_X, y: 512, nx: -1, ny: 0 }]);
-    expect(m.annexes.map(x => x.voisin)).toEqual(['malesherbes']);
+    expect(m.annexes.map(x => x.voisin)).toEqual(['malesherbes', 'vignon']);
     expect(a.annexes.map(x => x.voisin)).toEqual(['malesherbes', 'pepiniere', 'pepiniere', 'pepiniere', 'mathurins']);
     expect(m.carrefour).toEqual(['royale', 'tronchet', 'malesherbes', 'vignon']);
     expect(m.remplace.filter(n => n.startsWith('zone-malesherbes-loin-madeleine-')).length).toBe(7);

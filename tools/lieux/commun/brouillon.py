@@ -845,6 +845,10 @@ class Brouillon:
         if self.jeu == 'pierre':
             self.a_fermer = []
             for b in self.aire: self._barrer(b)
+            if 'aplats_voisin' in self.st:                                      # T709 : les commerces d'un voisin, au bout fermé qu'on dessine de sa rue
+                import aplats
+                if self.rl: raise SystemExit('style.aplats_voisin : repère du jeu seulement')
+                print('commerces du voisin, porte fermée : %d' % len(aplats.poser(self.BO, *self.st['aplats_voisin'])))
             for u, w in self.jointes(self.a_fermer): self.fermer_rue(u, w)
             if self.rl:                                                           # T386 : un passage que la fermeture couperait n'est pas peint, ni ses feux : personne ne le traverse
                 self.traits = [t for t in self.traits if not (t[3] and any(dist(q, t[0], t[1]) < 0.6 for q in self.barres))]
@@ -959,10 +963,14 @@ class Brouillon:
         else: B[0] = gorge
         self.aire = [[round(v, 2) for v in b] for b in B]
 
+    def enseignes_voisin(self):
+        import aplats                                                               # T711 : les enseignes d'un voisin lues de sa porte fermée
+        return aplats.enseignes(self.st['enseignes_voisin'])
+
     def rendre(self):
         nom = self.nom; self.avant = RA.avant(nom); self.civils = set(); self.forces = {}; self.OP = None; self.dessines = []; self.rangees = []; self.troncs_voisins = []; self.murs_sol, self.ombres_poly, self.barres, self.vertes, self.G_, self.socles = [], [], [], [], [], {}
         self.V = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); self.EM, self.profonds = GM.Etal(self.V, self.O), []
-        self.BO = (importlib.import_module(self.st['boutiques']) if 'boutiques' in self.st else BL if self.st.get('boulevard') else BO).Boutiques(ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4) if self.rl else self.F, self.O, self.st['commerces'], any(v['genre'] == 'passage' for v in self.st.get('volumes', [])), [q[-1] for v in self.st.get('volumes', []) for q in v.get('arcades', [])]) if 'commerces' in self.st else None      # T557 : un lieu en biais garde leur relief à part, son parent ne le reprend pas (voisin.py)
+        self.BO = (importlib.import_module(self.st['boutiques']) if 'boutiques' in self.st else BL if self.st.get('boulevard') else BO).Boutiques(ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4) if self.rl else self.F, self.O, self.st['commerces'], any(v['genre'] == 'passage' for v in self.st.get('volumes', [])), [q[-1] for v in self.st.get('volumes', []) for q in v.get('arcades', [])], *((self.enseignes_voisin(),) if 'enseignes_voisin' in self.st else ())) if 'commerces' in self.st else None      # T557 : un lieu en biais garde leur relief à part, son parent ne le reprend pas (voisin.py)
         if 'vitrines' in self.st: boutiques_garnier.calmer(self.BO, *self.st['vitrines'])      # T624
         if self.jeu == 'pierre': self.FA.BO = self.BO                             # un parc n'a pas de maisons
         if self.BO and 'glace' in self.st: self.BO.glace = self.st['glace']
@@ -1081,6 +1089,7 @@ class Brouillon:
                 x, y = x0 + u[0] * q + nx * 1.05, y0 + u[1] * q + ny * 1.05; P = p.profondeur(x, y)
                 if (P > 30 or self.rl) and all(dans(x + u[0] * e, y + u[1] * e) and p.lire(p.chaussee, x + nx * 0.3 + u[0] * e, y + ny * 0.3 + u[1] * e) for e in (-2.2, 0, 2.2, 5.0 * k)) and all(math.dist((x, y), g) > 9 for g in self.passages) and (not R or any(c * x > 0 and a <= y <= b for c, a, b in R)): L.append((P, x, y, h))
         L += [(y, x, y, -math.pi / 2) for x, y in self.st.get('garees_plus', [])]        # T587 : places du relevé après la dernière bordure lue
+        L = [g for g in L if not any(g[1] * X > 0 and y0 <= g[2] <= y1 for X, y0, y1 in self.st.get('debouches', []))]      # T709 : aucune en travers d'une rue qui débouche de ce côté
         if not L: return []
         L.sort(); n = min(44, len(L)); L = [L[int((i + 0.5) * len(L) / n)] for i in range(n)]
         return [[round(x, 2), round(y, 2), round(h, 4), int(i * 7 % 2), GARE[(i * 5) % len(GARE)]] for i, (_, x, y, h) in enumerate(L)]

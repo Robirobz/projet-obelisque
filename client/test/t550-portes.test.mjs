@@ -29,22 +29,31 @@ describe('aux portes ouest, Madeleine, Tronchet et Havre, dans les deux sens', (
       expect([T.nom, r.chocs, r.arrive]).toEqual([T.nom, [], true]); // T582, T608 : aux carrefours (Madeleine, Tronchet, Haussmann) les voisines chargent ensemble, ailleurs deux lieux
       expect(r.lieux).toBeLessThanOrEqual(CHARGES_MAX);
       if (v === 8 || (v === 14 && !VIRAGE.includes(T.nom))) { expect([T.nom, r.frein]).toEqual([T.nom, 1]); if (!T.coude) expect(r.vmin, T.nom).toBeGreaterThan(v * 0.9); }
-      // un paquet n'est demandé qu'une fois, à un lieu près (T710 : `mathurins`, longé rue Tronchet puis à sa porte du boulevard, et ses annexes avec lui)
-      const lieux = H.demandes.filter(n => /^[a-z]+-v\d/.test(n)); expect(new Set(lieux).size, `${T.nom} : ${lieux}`).toBeGreaterThanOrEqual(lieux.length - 1);
+      // un paquet n'est demandé qu'une fois ; T709 : la Madeleine a quatre voisines pour trois places (T608), un lieu qui a cédé la sienne est redemandé
+      // s'il revient devant : jamais plus de deux fois, et deux lieux au plus dans un trajet (les annexes suivent leur lieu)
+      const fois = new Map(); for (const d of H.demandes) fois.set(d, (fois.get(d) ?? 0) + 1);
+      const lieux = ZONES.map(nomPaquet).filter(n => fois.get(n) > 1), carrefour = H.demandes.some(d => d.startsWith('madeleine-v')) && ZONES.some(z => z.nom === 'vignon');
+      expect(Math.max(...fois.values(), 0), `${T.nom} : ${H.demandes}`).toBeLessThanOrEqual(2); expect(lieux.length, `${T.nom} : ${lieux}`).toBeLessThanOrEqual(carrefour ? 2 : 1);
     }
   }, 180000);
 });
 
 describe('devant une barrière fermée', () => {
   beforeAll(() => poser(-60, -100, 0, 0, []));   // tout fermé
+  const biais = new Map();
   const approcher = (k, cote, v, c, retenue) => {
     const p = COTES[k][cote], ici = cote ? PORTES[k].b : PORTES[k].a;
     if (ici >= 0) ouvrirZone({ nom: 'essai', aire: ZONES[ici].aire.map(boiteAire), solides: [], trottoirs: [] }, -2);
     // T608 : l'élan est pris dans l'aire du lieu : à la porte du boulevard Malesherbes, à 39 degrés de la rue, 36 m droit derrière elle tombent
     // hors de la chaussée, et la voiture y heurtait le bord avant la barrière
-    let elan = 0; while (elan < 36 && (ici < 0 || dansZone(p.x - p.nx * (elan + 1), p.y - p.ny * (elan + 1), 0, ZONES[ici].aire.map(boiteAire)))) elan++;
+    // T709, T711 : aux deux portes de `vignon` sur la rue Tronchet, la rue arrive en biais et la façade est à 12 m droit derrière la porte : l'élan prend alors le plus petit angle qui donne 20 m
+    // à une demi-largeur de voiture des murs, la voiture tournée vers la porte ; partout ailleurs, droit devant elle (`biais`, vérifié plus bas)
+    const elanDe = (t, r) => { const c = Math.cos(t), z = Math.sin(t), nx = p.nx * c - p.ny * z, ny = p.nx * z + p.ny * c; let e = 0; while (e < 36 && (ici < 0 || dansZone(p.x - nx * (e + 1), p.y - ny * (e + 1), r, ZONES[ici].aire.map(boiteAire)))) e++; return { e, nx, ny, t }; };
+    let dir = elanDe(0, 0); for (let t = 1; dir.e < 20 && t <= 50; t++) for (const g of [t, -t]) { const d = elanDe(g * Math.PI / 180, 1.3); if (d.e >= 20 && d.e > dir.e) dir = d; }
+    if (dir.t) biais.set(`${ZONES[PORTES[k].b].nom} ${k} ${cote}`, Math.round(Math.abs(dir.t) * 180 / Math.PI));
+    const elan = dir.e;
     expect(elan, `élan ${ZONES[PORTES[k].b].nom} ${cote}`).toBeGreaterThanOrEqual(20);
-    const s = makeCar(p.x - p.nx * elan, p.y - p.ny * elan, Math.atan2(p.ny, p.nx), c === MOTO_CAR); s.vx = p.nx * v; s.vy = p.ny * v;
+    const s = makeCar(p.x - dir.nx * elan, p.y - dir.ny * elan, Math.atan2(dir.ny, dir.nx), c === MOTO_CAR); s.vx = dir.nx * v; s.vy = dir.ny * v;
     let pire = 0;
     for (let i = 0; i < 480; i++) {
       if (retenue) { const f = partPermise(s.x, s.y, s.vx, s.vy, ecartV(s) + rayonV(s), [p], DT); s.vx *= f; s.vy *= f; }
@@ -65,10 +74,13 @@ describe('devant une barrière fermée', () => {
         const r = approcher(k, cote, v, conf, true); n++; expect(r.pire, `${ZONES[PORTES[k].b].nom} ${cote} à ${v}`).toBeLessThan(CHOC_V); expect(Math.abs(r.reste), `${ZONES[PORTES[k].b].nom} ${cote}`).toBeLessThan(0.6);
       }
       // sans le frein ; devant la porte en biais d'`amsterdam`, côté `havre`, seul le coin tape, en biais : un choc compté, pas un plein fouet
-      const mini = ZONES[PORTES[k].b].nom === 'amsterdam' && !cote ? 2 * CHOC_V : 20;
+      // T711 : lancée en biais, elle ne heurte le bord que de sa vitesse le long de la normale (50 degrés à la bouche de la rue Vignon : 18 m/s)
+      const cle = `${ZONES[PORTES[k].b].nom} ${k} ${cote}`, mini = ZONES[PORTES[k].b].nom === 'amsterdam' && !cote ? 2 * CHOC_V : Math.min(20, 28 * Math.cos((biais.get(cle) ?? 0) * Math.PI / 180));
       expect(approcher(k, cote, 28, DEFAULT_CAR, false).pire, `témoin ${ZONES[PORTES[k].b].nom} ${cote}`).toBeGreaterThan(mini);
     }); });
     expect(n).toBeGreaterThanOrEqual(27);
+    // mesuré le 28 déc. : `vignon`, 12 degrés rue des Mathurins et 50 rue Vignon ; toutes les autres portes, droit devant
+    for (const [porte, a] of biais) expect([porte, a <= ({ vignon: 50 }[porte.split(' ')[0]] ?? 0)]).toEqual([porte, true]);
   });
   it('à fond de loin (voiture 34 m/s, moto 62 m/s), et tournée vers elle à 4 m : aucun choc compté, ou excusé par le point heurté', () => {
     const p = COTES[ZONES.findIndex(z => z.nom === 'tronchet')][0];

@@ -16,7 +16,7 @@ import { siegesDe, type Siege } from '@shared/siege';
 import { cacherArbres } from './masque';
 import { derriere, horsChamp, monterCopies, type Copies } from './inst';
 import { MARGE_VOILE, partPortee, reculDe, voilee } from './recul';
-import { cachee, horsAxe, profondeurDe, traversDe, type Boite } from './ecran';
+import { cachee, horsAxe, masquee, profondeurDe, traversDe, type Boite } from './ecran';
 import { approche, avancer, chemin, cycleNeuf, distancePorte, REGLES, retenue, type Cycle, type Entree } from './cycle';
 import { hypot } from '@shared/maths';
 import { COTES, type PorteBarree } from '@shared/portes';
@@ -738,8 +738,11 @@ function desaxer(a: Active): void {
 export function cadrerZones(): void {
   if (!hote || !zones.some(a => a.montree)) return;
   const cam = hote.camera; cam.updateMatrixWorld();
+  let cache: Active | null = null; for (const a of zones) if (masquee(a.cat, cam.position.x, -cam.position.z)) cache = a;
   for (const a of zones) if (a.montree && (a.cycle.etat === 'ouverte' || a.cycle.etat === 'dedans')) for (const o of a.mailles) {
     if (o.userData.tue || o.userData.mobile) continue;
+    // T709 : derrière les immeubles d'un coin, tout un lieu, ou la vue lointaine qui le remplace
+    if (cache && (cache === a || cache.cat.remplace.includes(o.name))) { o.visible = false; continue; }
     const b = o instanceof THREE.InstancedMesh ? o.boundingBox : o.geometry.boundingBox; o.visible = o.userData.loin !== true && !derriere(cam, b) && (o.castShadow || !horsChamp(cam, b));
   }
 }

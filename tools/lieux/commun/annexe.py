@@ -256,7 +256,7 @@ class _Porte(VS.Porte):
 class _Lieu:
     """Ce que `voisin.raccorder` lit d'un lieu en construction, repris de la fiche : repère du jeu, aire, façades connues, ombres."""
     def __init__(self, nom, fiche):
-        self.rl = type('R', (), {'jeu': staticmethod(lambda x, y: (x, y))})(); self.O = Ombres()
+        self.rl = type('R', (), {'jeu': staticmethod(lambda x, y: (x, y)), 'lieu': staticmethod(lambda x, y: (x, y))})(); self.O = Ombres()
         self.aire = [[x - a, y - b, x + a, y + b, *t] for x, y, a, b, *t in fiche['catalogue']['aire']]
         self.murs_sol = [r[:4] for r in RA.avant(nom)['rangees']]
 

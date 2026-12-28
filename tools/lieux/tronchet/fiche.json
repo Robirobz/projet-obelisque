@@ -2,7 +2,7 @@
   "//": "Rue Tronchet (T382, docs/details-haussmann.md). Aire, mâts (Ville de Paris, éclairage public, ODbL), bancs, passages, pavés et fond tenus à la main ; arbres du relevé de la Ville.",
   "rang": 3,
   "paquet": {
-    "version": 20,
+    "version": 21,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -923,6 +923,42 @@
         ]
       ],
       "blocs": 1,
+      "debouches": [
+        [
+          10,
+          866,
+          914
+        ]
+      ],
+      "enseignes_voisin": [
+        [
+          "poste",
+          8.0
+        ],
+        [
+          "agence",
+          7.0
+        ],
+        [
+          "hartmann",
+          5.0
+        ],
+        [
+          "faubourgs",
+          7.0
+        ]
+      ],
+      "aplats_voisin": [
+        "vignon",
+        [
+          [
+            15,
+            786,
+            56,
+            881.5
+          ]
+        ]
+      ],
       "maisons_fixes": [
         [
           27.1,
@@ -1134,10 +1170,28 @@
             873.2,
             15.3,
             902.7
+          ],
+          [
+            13.9,
+            902.7,
+            15.05,
+            914.6
+          ],
+          [
+            13.9,
+            914.6,
+            15.01,
+            916.45
+          ],
+          [
+            13.9,
+            916.45,
+            14.78,
+            917.42
           ]
         ],
         "barriere": [
-          -14.9,
+          -28.9,
           14.6,
           0.65
         ],
@@ -1219,6 +1273,14 @@
     ],
     "parent": "madeleine",
     "sansPlace": 0,
+    "masque": [
+      [
+        44,
+        662.3,
+        72,
+        673
+      ]
+    ],
     "repli": [
       "repli-eglise",
       "repli-eglise-dos",

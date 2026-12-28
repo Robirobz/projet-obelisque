@@ -10,8 +10,6 @@ async function paquet(n) {
   const version = fiche(n).paquet.version, t = fs.readFileSync(new URL(`../public/zones/${n}-v${version}.txt`, import.meta.url), 'utf8');
   return lirePaquet(await decompresser(deBase64(t)), { nom: n, version }, t.length);
 }
-/** Nombre de triangles d'un maillage rangés sous une clé qui commence par `voisin` : ceux qui partent quand il est montré. */
-const partis = (m, voisin) => (m.coupes ?? []).filter(c => c[0].startsWith(voisin)).reduce((n, c) => n + c[1], 0);
 /** Centres [x, y du jeu, hauteur] des triangles de mur encore dessinés quand `voisin` est montré. */
 function mursGardes(p, voisin) {
   const r = [];
@@ -52,10 +50,15 @@ describe('T672 : bouche de la rue Vignon', () => {
     }
   });
 
-  it('les devantures de tronchet restent quand vignon est montré', async () => {
+  it('les devantures de tronchet restent quand vignon est montré ; seules partent les copies de celles de vignon, au sud de la couture (T711)', async () => {
     const p = await paquet('tronchet'), devantures = p.mailles.filter(m => m.nom.startsWith('tronchet-boutiques-'));
     expect(devantures.length).toBe(3);
-    for (const m of devantures) expect(partis(m, 'vignon-vignon'), m.nom).toBe(0);
+    const [x0, y0, x1, y1] = front, couture = y0 + (y1 - y0) / Math.hypot(x1 - x0, y1 - y0) * SEUIL; let copies = 0;
+    for (const m of devantures) {
+      const P = m.att.position.a; let fin = m.idx.length / 3;
+      for (const [cle, n] of [...(m.coupes ?? [])].reverse()) { if (cle.startsWith('vignon-vignon')) for (let k = 3 * (fin - n); k < 3 * fin; k++) { copies++; expect(-P[3 * m.idx[k] + 2], m.nom).toBeLessThan(couture); } fin -= n; }
+    }
+    expect(copies).toBeGreaterThan(0);
   });
 
   it('au sud de la couture, les maisons que tronchet montre vignon fermé sont celles de MAISONS', () => {

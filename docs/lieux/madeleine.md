@@ -108,3 +108,7 @@ Paquet v7 (2 004 348 octets, 95,6 % ; v6 : 2 003 996), annexe `madeleine-maleshe
 - **Reste** : rouler la boucle entière (voiture, à fond, moto) et la marcher ; dire ce qui a arrêté la voiture en (-347 ; 753) ; la boîte `retirer` [-65,6 ; 493,5 ; -64,9 ; 497,4] de T601, toujours là ; le sol dessiné du débouché.
 
 **Non vérifié** : iPhone, temps d'image, suite de rendu, vitest entier, la vue de la place de la Madeleine vers le boulevard (l'image « sans grue » est prise de l'entrée du boulevard), nuit, deux téléphones.
+
+## T709, le coin nord-est et la rue de Sèze (28 déc.)
+
+Paquet v8 : le front nord-est à sa place du relevé (y 672,7), deux boîtes d'aire de plus, le bout fermé de la rue de Sèze dans la coupe de l'annexe `madeleine-vignon-v1.txt` (barrière seule, 2 284 octets), `sansPlace` 225 → 231 (l'aire va maintenant à 229,7 m de la porte). Annexe `madeleine-malesherbes-v6.txt` identique à l'octet. Appels : 47 (exception écrite). `royale` v27 : sa vue lointaine de la place suit. Détail : `vignon.md`, « T709 ».
