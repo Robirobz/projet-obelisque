@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 10,
+  "version": 11,
   "constructeur": "clichy",
   "releve": {
    "bbox": [
@@ -592,5 +592,5 @@
    ]
   }
  },
- "sha256": "83438c4a4f477c082397266628a19ec4344956ab1877b3c610ef4242572db9a9"
+ "sha256": "701f628217ff79daace572ee639d148e3e669a635d696964a1a7fbe44b32c87c"
 }

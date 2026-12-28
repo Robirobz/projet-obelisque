@@ -18,11 +18,17 @@ export function marques() {
 export const faute = ({ vrai, jeu, pun }) => { const e = ecart(nu(vrai), nu(jeu)); return e === 0 ? 'identique' : e > 2 && !pun ? `${e} lettres d'écart` : null; };
 const PAR = new Map(marques().flatMap(m => [[nu(m.vrai), m], [nu(m.entier), m]]));
 export const marqueDe = vrai => PAR.get(nu(vrai)) ?? PAR.get(nu(sansParenthese(vrai)));
-/** Une ligne de tableau (réel, jeu avec sa marque) : null si elle suit la règle, sinon la raison. */
-export function fauteLigne(vrai, jeuMarque) {
+/** Les mots qui disent eux-mêmes qu'un commerce n'est pas un petit indépendant. */
+const CHAINE = /(?<![\p{L}])(chaîne|franchise|réseau)s?(?![\p{L}])/iu;
+/** Une ligne de tableau (réel, jeu avec sa marque, ligne entière) : null si elle suit la règle, sinon la raison. */
+export function fauteLigne(vrai, jeuMarque, ligne = '') {
   const reel = / \(réel\)$/.test(jeuMarque), jeu = jeuMarque.replace(MARQUE, ''), v = nu(sansParenthese(vrai)) || nu(vrai), j = nu(jeu), m = marqueDe(vrai) ?? marques().find(q => sansParenthese(vrai).startsWith(q.vrai + ' ') && j.includes(nu(q.jeu)));
   if (!j || /^[(—«]/.test(jeu) || /^[(—«]/.test(vrai) || /^voir /.test(jeu)) return null;
   if (m) return reel ? 'marque sous son vrai nom' : j.includes(nu(m.jeu)) || nu(m.jeu).includes(j) && j.length > 6 ? null : `la table dit « ${m.jeu} »`;
+  // plusieurs noms dans une case (« Éphèse, ERA ») : chaque marque de la table doit y porter son nom du jeu
+  const noms = vrai.split(/ ?[,;/] | et /), cachee = noms.length > 1 && noms.map(marqueDe).find(q => q && !jeu.split(/ ?[,;/] | et /).some(t => nu(t).includes(nu(q.jeu))));
+  if (cachee) return `une marque parmi plusieurs noms : la table dit « ${cachee.jeu} »`;
+  if (reel && CHAINE.test(ligne)) return 'dit (réel), mais la ligne parle de chaîne';
   if (reel) return j.includes(v) || v.includes(j) ? null : 'dit (réel), diffère du vrai nom';
   // un nom de métier est le même des deux côtés (« Cordonnier ») ; un nom inventé s'écarte d'au moins deux lettres
   return / \(métier\)$/.test(jeuMarque) || j === v && METIERS.has(j) || ecart(nu(vrai), j) >= 2 ? null : 'ni marque, ni (réel), et trop près du vrai nom';
@@ -30,7 +36,7 @@ export function fauteLigne(vrai, jeuMarque) {
 /** Le vrai nom écrit en entier dans un texte, pas au milieu d'un mot (« Mûre » n'est pas dans « Mûres »). */
 export const cite = (texte, vrai) => new RegExp(`(?<![\\p{L}\\d])${vrai.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\d])`, 'iu').test(texte);
 const METIERS = new Set(['Sans objet', 'Théâtre des Mathurins', 'Serrurerie', 'Cordonnier'].map(nu));
-/** Toutes les lignes Réel / Jeu des documents : [{ fichier, vrai, jeu }]. */
+/** Toutes les lignes Réel / Jeu des documents : [{ fichier, vrai, jeu, ligne }], `ligne` étant la ligne entière du tableau. */
 export function lignes() {
   const R = new Set(['réel', 'vrai nom', 'nom réel', 'nom relevé', 'vrai', 'enseigne réelle', 'réel (osm, date)']), J = new Set(['jeu', 'nom du jeu', 'nom de jeu', 'en jeu', 'dans le jeu']), L = [];
   for (const f of ['docs/', 'docs/lieux/'].flatMap(d => fs.readdirSync(new URL(d, racine)).filter(n => d === 'docs/lieux/' ? n.endsWith('.md') : /^details-.*\.md$/.test(n)).map(n => d + n))) {
@@ -41,7 +47,7 @@ export function lignes() {
       const c = l.split('|'), b = c.map(t => t.trim().toLowerCase().replaceAll('*', ''));
       if (b.some(t => R.has(t)) && b.some(t => J.has(t))) { T = [b.flatMap((t, i) => R.has(t) ? [i] : []), b.flatMap((t, i) => J.has(t) ? [i] : [])]; continue; }
       if (!T || table || /^\|[\s:|-]+$/.test(l)) continue;
-      T[0].forEach((r, i) => { const v = (c[r] ?? '').trim().split(' ; '), j = (c[T[1][i]] ?? '').trim().split(' ; '); (v.length === j.length ? v.map((t, k) => [t, j[k]]) : [[v.join(' ; '), j.join(' ; ')]]).forEach(([a, z]) => a && z && L.push({ fichier: f, vrai: a.replaceAll('*', '').trim(), jeu: z.replaceAll('*', '').trim() })); });
+      T[0].forEach((r, i) => { const v = (c[r] ?? '').trim().split(' ; '), j = (c[T[1][i]] ?? '').trim().split(' ; '); (v.length === j.length ? v.map((t, k) => [t, j[k]]) : [[v.join(' ; '), j.join(' ; ')]]).forEach(([a, z]) => a && z && L.push({ fichier: f, vrai: a.replaceAll('*', '').trim(), jeu: z.replaceAll('*', '').trim(), ligne: l })); });
     }
   }
   return L;

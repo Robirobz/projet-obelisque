@@ -30,7 +30,7 @@ Relevé du 26 décembre 2026. **Qui est là** : OpenStreetMap. **À quoi ça res
 | 24. Rivoli 4, 20-22 | salon de thé | Angelina | ANGÉLICA | bâches blanches |
 | 25. Rivoli 4, 23-25 | librairie | Galignani | GALIGNARD | vert sombre, lettres d'or, bâches blanches |
 | 26. Rivoli 4, 29-30 | bijoux | Marc Deloche | MARC DEROCHE | bâches brun-rouge |
-| 27. Rivoli 4, 32-35 | hôtel | Hôtel Brighton | HÔTEL BRIGHTON (réel) | lettres d'or sur la pierre, portes à laiton |
+| 27. Rivoli 4, 32-35 | hôtel | Hôtel Brighton | HÔTEL BRIGHTOWN | lettres d'or sur la pierre, portes à laiton |
 | 28. Rivoli 4, 36, 38-39 | cristal | Cristal Concorde | CRISTAL CONCORDE (réel) | bâche jaune |
 | 29. Rivoli 4, 40 | restaurant | Rivoli Park | RIVOLI PARK (réel) | sombre |
 | 30. Rohan 1, 0-1 | souvenirs | — | PANAME CADEAUX | gris |

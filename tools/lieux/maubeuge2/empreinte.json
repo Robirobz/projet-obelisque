@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 8,
+  "version": 9,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -616,7 +616,7 @@
       36,
       28
      ],
-     "nom": "René Pierre",
+     "nom": "René Pierrot",
      "lettres": [
       232,
       196,
@@ -806,7 +806,7 @@
       120,
       30
      ],
-     "nom": "Sirius Interim",
+     "nom": "Sérius Interim",
      "lettres": [
       246,
       246,
@@ -1801,5 +1801,5 @@
    ]
   }
  },
- "sha256": "1a857a33224c30024ea374e682821c973e83c8b482a554fd0b755bde0df941c0"
+ "sha256": "f3543073ffc8e0f05a4d7720669afd34d3d643b63eb05cb9898fb87f0d047812"
 }

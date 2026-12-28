@@ -2,7 +2,7 @@
   "//": "T651. Rue La Fayette, d'`opera` à la coupe de `peletier` (s 311). Dessin dans le repère de la rue (y = la rue, x vers le sud-est). `aire` se règle dans `style.aire`.",
   "rang": 30,
   "paquet": {
-    "version": 12,
+    "version": 13,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -308,7 +308,7 @@
             62,
             140
           ],
-          "nom": "Vivre Mobile",
+          "nom": "Vivre Immobile",
           "fond": [
             24,
             70,
@@ -363,7 +363,7 @@
             40,
             44
           ],
-          "nom": "DÉGRIF DES STOCKS",
+          "nom": "DÉGRIF DES SOCKS",
           "fond": [
             250,
             222,
