@@ -69,7 +69,7 @@ Toujours **hors jeu** (raccord à `fayette` à faire). Détail et essai : `maube
 - `style.voisin` : `loin-maubeuge1-sol`, `-volumes`, `-mur`, `-mur-dos`, `-feuilles` tirés du paquet de `maubeuge1`, et la barrière `porte-maubeuge1` 0,3 m après la porte (à 0,95 m, la règle `marche-mur-invisible` trouvait 19 cases d'arrêt sans rien de dessiné). La façade de fermeture, 33 m après la porte, est ôtée (`ouverts`) : on voit le carrefour de Châteaudun (B951).
 - Fronts coupés aux mitoyens de la porte (`fronts_net`) ; quatre commerces et deux lignes d'`etages` passés la porte sont à `maubeuge1` : 22 devantures. Les essais `t652-commerces` et `t652-profil` suivent (commerces et immeuble passés à l'enfant ; la bordurette lue par son dessus).
 - **Notre-Dame-de-Lorette** vue de la rue Laffitte (`eglise_loin` à `rue`) : emmarchement, quatre colonnes rondes sur base et sous chapiteau, frise, corniche, tympan en creux à groupe sculpté, rampants, trois statues, chambranle, niches, antes ; plus de 150 triangles au portique (essai). Même pierre que dans `maubeuge1`.
-- B980 : `salamandre` et `mutuelle` en agence, `tarif` en épicerie ; Le Dé à Coudre Bleu et Le Radeau à Makis en bas de casse.
+- B980 : `salamandre-assurances` (clef `salamandre` avant la fusion de `main`, prise par `elysees`) et `mutuelle` en agence, `tarif` en épicerie ; Le Dé à Coudre Bleu et Le Radeau à Makis en bas de casse.
 - `voisin.py`, `elaguer` : un enfant hors jeu mais nommé par `style.voisin` compte parmi les yeux (sans cela les faces vues de `maubeuge1` seul étaient ôtées).
 
 **Mesuré** (`lieu.mjs peletier --neuf`, tout OK), v4 puis v5 : 1 322 704 puis 1 374 012 octets (66 % ; 1 027 035 téléchargés) ; 33 421 puis 33 523 triangles au pire (56 %) ; 25 puis 31 appels (78 %, un ATTENTION) ; 17,7 puis 17,9 Mio de textures.
@@ -95,3 +95,5 @@ Rebâti parce que `maubeuge1` change (v5) : la vue lointaine lit son paquet, et 
 **Mesures** (sonde) : `opera` à `peletier` 608 m et retour 618 m, `peletier` à `maubeuge2` 639 m, `maubeuge1` au viaduc 1 258 m et retour 1 342 m : aucune image noire, aucune erreur de page, deux lieux au plus, 27 à 97 appels et 47 000 à 157 000 triangles (sans les gens proches ni les photos) ; façade lointaine à 38 m au plus près ; caméra 1,15 m au plus par image pour 0,83 m de marche. Aucun paquet de lieu demandé au démarrage. Page : 4 288,48 puis 4 289,18 ko (+0,7 ko).
 
 **Pas vérifié** : le retour `maubeuge2` à `peletier` à pied sur les derniers paquets (sonde bloquée au carrefour de Châteaudun ; faite entière, 684 m, sur les paquets d'avant la correction des façades, qui ne touche pas ces lieux) ; la voiture au jeu (banc seulement) ; nuit ; temps d'image ; iPhone ; en ligne (serveur à redéployer pour ouvrir ces lieux à plusieurs).
+
+Paquet v8 (fusion du 27 déc.) : rebâti sur `fayette` v9 ; seules les teintes du sol et des volumes du repli changent. 1 515 480 octets.

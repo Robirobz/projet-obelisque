@@ -1,4 +1,4 @@
-# Relevé : la liaison La Fayette, Le Peletier (T632, 27 déc. 2026)
+# Relevé : la liaison La Fayette, Le Peletier (T715, 27 déc. 2026)
 
 Futurs `fayette` et `peletier`, de la porte d'`opera` (411, 1127) à la place Kossuth (736, 1648). Repère du jeu, m ; **s** depuis la porte, **G** nord-ouest, **D** sud-est. **[S]** relevé, **[P]** lu sur photo, **[E]** estimé. Commerces : `lieux/commerces.md`, « La Fayette et Le Peletier ».
 

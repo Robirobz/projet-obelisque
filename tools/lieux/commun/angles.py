@@ -1,4 +1,4 @@
-"""Angles arrondis du relevé (T651, B943). Un angle d'îlot arrondi est une suite de petits murs (moins de 2,2 m chacun) : `Plan.rangees`
+"""Angles arrondis du relevé (T651, B1010). Un angle d'îlot arrondi est une suite de petits murs (moins de 2,2 m chacun) : `Plan.rangees`
 n'en fait aucun front, et l'on voyait le noyau nu de l'immeuble sur toute sa hauteur, entre deux rangées. `pans_arrondis` rend à chaque
 suite ses pans de façade : la suite est redressée (au plus `tol` m d'écart au contour), ses bouts sont cousus aux rangées voisines, et
 chaque pan devient un front de son immeuble, comme ceux de `style.pans` écrits à la main. Clef de la fiche : `style.angles_arrondis`."""

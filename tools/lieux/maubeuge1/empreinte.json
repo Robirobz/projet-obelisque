@@ -776,7 +776,7 @@
      ],
      "rang0": 1
     },
-    "lorgnon": {
+    "lorgnon-cie": {
      "metier": "optique",
      "rang": "T",
      "c": [
@@ -934,7 +934,7 @@
       24
      ]
     },
-    "lanterne": {
+    "lanterne-samarcande": {
      "metier": "beaute",
      "rang": "T",
      "c": [
@@ -1182,7 +1182,7 @@
      ],
      "graisse": 0.2
     },
-    "porche": {
+    "porche-tilleul": {
      "metier": "agence",
      "rang": "T",
      "c": [
@@ -1587,7 +1587,7 @@
       173.29
      ],
      7.6,
-     "lorgnon"
+     "lorgnon-cie"
     ],
     [
      [
@@ -1659,7 +1659,7 @@
       240.39
      ],
      6.8,
-     "lanterne"
+     "lanterne-samarcande"
     ],
     [
      [
@@ -1771,7 +1771,7 @@
       255.64
      ],
      7.0,
-     "porche"
+     "porche-tilleul"
     ],
     [
      [

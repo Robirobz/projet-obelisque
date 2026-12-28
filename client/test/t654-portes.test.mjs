@@ -32,7 +32,7 @@ describe('T654 : les portes de la rue de Maubeuge en voiture', () => {
       // ouverte avant que la voiture y soit : il lui reste au moins une seconde de route
       expect(r.ouverte, ou).toBeGreaterThan(v);
       expect(r.vmin, ou).toBeGreaterThan(p.coude ? Math.min(v, 9) * 0.85 : v * 0.9);
-      // T655, B992 : aucune façade de vue lointaine de la porte n'est dessinée à moins de 35 m, à aucune image
+      // T655, B1017 : aucune façade de vue lointaine de la porte n'est dessinée à moins de 35 m, à aucune image
       expect(Number.isFinite(r.pres), ou).toBe(true); expect(r.pres, ou).toBeGreaterThan(35);
     }
   }, 240000);

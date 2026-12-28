@@ -7,7 +7,7 @@ import { DEUX_ROUES, DR_MOTO } from './deux-roues';
 import { G_MOTO, G_QUAD, G_ROSALIE, G_SCOOTER, G_VELO, GENRES, PARC, rondsDe } from './montures';
 import { boxU, boxV, deplacerRond, poserRonds, propNearest, pushFromProps, SCOOTER_R, SCOOTERS, STATICS, VELOS_PLACE, type Prop, type StaticShape } from './world';
 import { borner, dansAire, ZONES } from './zones';
-import { assiette, estPente, hauteurPente, pasRelief, razRelief, relief, type Assiette, type Relief } from './pentes';
+import { assiette, estPente, hauteurPente, pasRelief, razRelief, rebondir, relief, type Assiette, type Relief } from './pentes';
 
 // Conduite et cotes de chaque genre d'engin : montures.ts (la trottinette est le genre 0 : 7,2 m/s, 26 km/h).
 export const FY_TROTT = GENRES[0].fy, V_TROTT = GENRES[0].v, FREIN_TROTT = GENRES[0].frein;
@@ -182,10 +182,20 @@ function caisse(m: Monture, s: WalkerState): void {
     coin.z = s.z; coin.x = x; coin.y = y; collideStatics(coin); s.x += coin.x - x; s.y += coin.y - y;
   }
 }
+const COINCE = 0.04, RENTRE = 0.25;
+const essai: WalkerState = makeWalker(0, 0, 0);
+// l'engin posé en (x, y) n'entre dans rien de plus de `tol` : son corps et les coins de sa caisse
+function libre(m: Monture, s: WalkerState, x: number, y: number, tol: number): boolean {
+  essai.z = s.z; essai.h = s.h; essai.x = x; essai.y = y; essai.vx = essai.vy = 0; collideStatics(essai);
+  if (det.hypot(essai.x - x, essai.y - y) > tol) return false;
+  essai.x = x; essai.y = y; caisse(m, essai);
+  return det.hypot(essai.x - x, essai.y - y) <= tol;
+}
 // Vitesse, collisions et cap d'un pas ; rend la vitesse perdue contre un obstacle (m/s).
 function avance(m: Monture, s: WalkerState, a: Autour, dt: number): number {
   const x0 = s.x, y0 = s.y, v0 = m.v;
-  s.vx = det.cos(s.h) * m.v; s.vy = det.sin(s.h) * m.v;
+  // au bout d'un envol manqué, le rebond mène, pas le guidon
+  s.vx = m.rel.bx ?? det.cos(s.h) * m.v; s.vy = m.rel.by ?? det.sin(s.h) * m.v; s.vol = m.rel.air;
   // sur une pente, le même élan avance moins à plat
   const k = !m.rel.air && hauteurPente(s.x, s.y) > 0 ? PENTE_ENGIN : 1;
   s.x += s.vx * k * dt; s.y += s.vy * k * dt;
@@ -193,9 +203,14 @@ function avance(m: Monture, s: WalkerState, a: Autour, dt: number): number {
   caisse(m, s); collideStatics(s); horsVoitures(s, a.cars); borner(s, WALKER_R); venu.x0 = x0; venu.y0 = y0; pushFromProps(a.props, s, WALKER_R, venu);
   const perdu = det.hypot(s.x - ix, s.y - iy) / dt;
   if (s.z !== undefined) {
-    const vx = s.vx, vy = s.vy;
+    const vx = s.vx, vy = s.vy, volait = m.rel.air, rebond = m.rel.bx !== undefined;
     if (!pasRelief(m.rel, s, x0, y0, true, dt)) { m.coup = m.v; m.v = 0; }
-    else { s.vx = vx; s.vy = vy; }
+    else if (!rebond) { s.vx = vx; s.vy = vy; }
+    if (volait && !m.rel.air) {
+      if (rebond) m.v *= 0.3;
+      s.vol = false;
+      if (rebondir(m.rel, s, libre(m, s, s.x, s.y, RENTRE), (x, y) => libre(m, s, x, y, COINCE))) s.vol = true;
+    }
     s.z = m.rel.z;
   }
   if (perdu <= 1e-6 || m.rel.air) return 0;

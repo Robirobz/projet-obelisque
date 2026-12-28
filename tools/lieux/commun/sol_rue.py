@@ -85,3 +85,12 @@ def lisser_enrobe(Fe, ch):
         moy = np.median(Fe.rgb[m], 0)
         for k in range(3): v = lisse(np.where(ch, Fe.rgb[..., k], 0), 2.5) / w; Fe.rgb[..., k] = np.where(m, moy[k] + (v - moy[k]) * 0.35 + (Fe.rgb[..., k] - v) * 0.1, Fe.rgb[..., k])
     Fe.rgb[m & (lisse(ch * 1.0, 0.8) < 0.8)] *= 0.86
+
+
+def dalles_grises(Fe, p, lire, ch, opt):
+    """T682, `style.dalles_grises` {ton, bandes} : trottoirs de granit gris clair au lieu de la dalle beige, à bandes plus sombres qui suivent
+    la bordure. `bandes` : [[de, à (mètres de la chaussée), clarté]]. Par la couleur de la feuille du sol seule : ni maillage ni appel de plus.
+    `lire` porte un masque du plan sur la feuille ; `ch` : la chaussée sur la feuille."""
+    ton = np.asarray(opt['ton'], float); Fe.rgb[~ch] = ton
+    for d0, d1, k in opt.get('bandes', []):
+        Fe.rgb[lire(p.elargir(p.chaussee, d1)) & ~lire(p.elargir(p.chaussee, d0)) & ~ch] = ton * k

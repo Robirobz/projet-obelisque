@@ -1,13 +1,13 @@
 // Fichier généré par `python3 tools/lieux/lieu.py` depuis tools/lieux/maubeuge2/fiche.json : ne pas modifier à la main.
 import type { ZoneCat } from '../zones';
 
-export const lieu: { rang: number; zone: ZoneCat } = { rang: 21, zone: {
+export const lieu: { rang: number; zone: ZoneCat } = { rang: 27, zone: {
   nom: "maubeuge2",
   version: 6,
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
-  proto: 9,
+  proto: 12,
   parent: "maubeuge1",
   sansPlace: 0,
   x: 884.3,

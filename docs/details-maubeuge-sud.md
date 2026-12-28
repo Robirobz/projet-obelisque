@@ -1,4 +1,4 @@
-# Relevé : rue de Maubeuge, moitié sud (T628, photos et hauteurs T630, 27 déc. 2026)
+# Relevé : rue de Maubeuge, moitié sud (T711, photos et hauteurs T713, 27 déc. 2026)
 
 `maubeuge1` (s -50 à 304) et `maubeuge2` (s 304 à 678) ; coupes dans `docs/lieux/maubeuge.md`. Repère du jeu en mètres, s le long de l'axe depuis Châteaudun. Commerces : `docs/lieux/commerces.md`, « Maubeuge sud ». **[I]** IGN BD TOPO (Licence ouverte), **[P]** vu sur photo (Panoramax, immergis, juil. 2024 à août 2025), **[O]** OSM ou Ville, **[E]** estimé.
 

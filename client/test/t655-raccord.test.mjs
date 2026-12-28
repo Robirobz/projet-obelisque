@@ -1,5 +1,5 @@
 // T655, étape 5 : `maubeuge2` et `maubeuge3` se raccordent à leur porte comme `maubeuge1` et `maubeuge2` (t654-raccord) : fronts coupés aux
-// mitoyens, vues lointaines tirées du paquet de l'autre, barrières, sol sans trou, plus de façade en travers de la rue. Et B987 : la file
+// mitoyens, vues lointaines tirées du paquet de l'autre, barrières, sol sans trou, plus de façade en travers de la rue. Et B1013 : la file
 // libre de `maubeuge3` avant la porte de `maubeuge4` (un rang garé était à 2,8 m de sa bordure, 3,5 m entre les deux rangs).
 import fs from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -64,7 +64,7 @@ describe('T655 : raccord de maubeuge2 et de maubeuge3', () => {
       for (const [n, f] of [[`${z}-sol`, 'sol'], [`${autre}-sol`, `${autre}-sol`]]) { const m = p.mailles.find(q => nu(z, q) === n); if (!m) continue; const v = sol(p, [m.nom], x, y, f); if (v && (!r || v.h > r.h)) r = v; }
       return r; };
     let pire = 0, lus = 0, doubles = 0;
-    // la chaussée va de -2,5 à 2,75 m de l'axe ; la feuille de sol tirée du voisin s'arrête à 26 m de la porte (`sol` de la fiche, B990) :
+    // la chaussée va de -2,5 à 2,75 m de l'axe ; la feuille de sol tirée du voisin s'arrête à 26 m de la porte (`sol` de la fiche, B1015) :
     // au-delà le sol de la vue lointaine est d'une seule teinte (166 pour 154 à 175 dans `maubeuge3`, mesuré à 27 à 30 m)
     for (let s = -24; s <= 25.5; s += 1.5) for (const t of [-2, -0.5, 1, 2.3]) {
       const a = lire(P, 'maubeuge2', 'loin-maubeuge3', s, t), b = lire(M, 'maubeuge3', 'repli', s, t);
@@ -78,7 +78,7 @@ describe('T655 : raccord de maubeuge2 et de maubeuge3', () => {
     expect(doubles).toBe(0); expect(lus).toBeGreaterThanOrEqual(125); expect(pire).toBeLessThanOrEqual(8);
   });
 
-  it('B987 : avant la porte de maubeuge4, les deux rangs garés de maubeuge3 laissent plus de 4,7 m de file libre', () => {
+  it('B1013 : avant la porte de maubeuge4, les deux rangs garés de maubeuge3 laissent plus de 4,7 m de file libre', () => {
     const c = [...ZONES, ...HORS_JEU].find(z => z.nom === 'maubeuge4'), rang = M.vie.garees.map(g => [(g[0] - c.x) * c.nx + (g[1] - c.y) * c.ny, (g[0] - c.x) * c.ny - (g[1] - c.y) * c.nx]).filter(q => q[0] > -40 && q[0] < 0);
     const gauche = rang.filter(q => q[1] < 0).map(q => q[1]), droite = rang.filter(q => q[1] > 0).map(q => q[1]);
     expect(gauche.length).toBeGreaterThanOrEqual(3); expect(droite.length).toBeGreaterThanOrEqual(3);

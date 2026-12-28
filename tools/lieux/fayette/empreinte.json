@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 8,
+  "version": 9,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -847,7 +847,7 @@
       40,
       80
      ],
-     "large": 60,
+     "large_sol": 60,
      "pixels": 400,
      "yeux": [
       4,
@@ -891,5 +891,5 @@
    ]
   }
  },
- "sha256": "98071a035e16d5d3c141f86b4edf5600517fdb3d90329041cdf751725f6973d8"
+ "sha256": "49dd434cf338c445df5fc92e39b35b277f5f9c977167b5a027e2e794a418dacf"
 }

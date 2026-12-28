@@ -13,7 +13,11 @@ Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la 
 
 ## Done (one line per merged task, newest first)
 
-- 27 Dec: T628 to T632, surveys of rue de Maubeuge and its link, documents only (`docs/details-maubeuge-*.md`, `details-fayette.md`).
+- 27 Dec: T711 to T715, surveys of rue de Maubeuge and its link, documents only (`docs/details-maubeuge-*.md`, `details-fayette.md`).
+- 27 Dec: T657 to T693 (Vendôme), the place Vendôme and its column, on foot and by car from the rue de Rivoli. Closed online until the server is redeployed. Not run: rendering tests, frame time, iPhone, night. Left: `docs/lieux/vendome.md`.
+- 27 Dec: T620 to T626, on-foot tour of the Opéra Garnier: `garnier` (rank 17), child of `opera`, gate in rue Scribe; packs `garnier` v7, `opera` v6. Left: B934 (bank seen from rue Gluck changes when `opera` mounts), B935 (steps flank, bright window, bank base, two invisible-wall exceptions). Online: server to redeploy. iPhone, frame time, rendering tests not run.
+- 27 Dec: T670, review fixes of the Louvre pyramids (T594; commits say T657): no car thrown through a basin, steady climb, loop-the-loop drawn right again, roll on a face, camera, B911. Not run: rendering tests, frame time, two phones, iPhone. Left: B930, B912, a near edge hides the car's bottom downhill.
+- T633 (27 Dec): new places start with OpenCities / IGN eaves heights and a pre-filled shop list (`docs/lieux/opencities.md`).
 - 27 Dec: T594, the four Louvre pyramids can be walked, driven and used as ramps (`shared/pentes.ts`, `jeu.md`); no protocol change. Not run: rendering tests, frame time, two phones, iPhone. Left: B911, B912.
 - 27 Dec: T593, both east corners of the Cour Napoléon closed (`louvre` v6): the upper floors stopped 5 m short of the corner. Zone at 59,967 of 60,000 triangles. Not seen on iPhone; far view left in B909.
 - 27 Dec: T504, T506, Louvre delivery 2 (PR 265): Rivoli, Rohan, quays and gallery open, fixes of review 2, CI tests in three lots; what is left is T580.
@@ -339,6 +343,9 @@ Details of each finished task in `PLAN-archive.md` (`grep -n '^| T7 ' PLAN-archi
 
 ## Log (newest first; one line per finished task or decision: date, who, what)
 
+- 27 déc. (checker-merger) : `main` fusionné dans la branche de la rue La Fayette et de la rue de Maubeuge. Numéros de la branche déjà pris par `main`, changés : T627→T710, T628→T711, T629→T712, T630→T713, T631→T714, T632→T715 ; B943→B1010, B948→B1011, B952→B1012, B987→B1013, B988→B1014, B990→B1015, B991→B1016, B992→B1017, B993→B1018, B996→B1019, B997→B1020.
+- 27 Dec, builder, T633 (status `review`, branch `claude/beautiful-fermat-kr9m0u`): OpenCities eaves heights and shop list in the draft tool for new places, credit in `README.md` only; Vendôme trial kept out of Git; detail in `docs/lieux/opencities.md` and `PROGRESS.md`. Not run: whole vitest, any rendering suite.
+
 - 26 Dec, builder, T510: PRs #224 (biathlon) and #232 (speed skating) merged into one branch, review findings fixed; detail in `PROGRESS.md`. B819 opened (B818 taken meanwhile by T481).
 
 - 24 déc. — builder-visual — T246 relue (« prête à fusionner », PR #108), suites de la revue faites sur `t246-suite` ; `--fast` seulement, aucun test de rendu, pas de `multi`, pas vue sur iPhone. B544 et B545 restent.
@@ -467,6 +474,10 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 - T26 « camion » view stays ≈ +8 % frame time after the fixes: accepted. The truck itself costs ~0; the extra is 4–5 far-detail people gathered in that one view (same crowd size; the island view got 6 % cheaper). The perf guard still thins the crowd if needed.
 
 ## Tâches terminées
+| T657 (Vendôme) | **Place Vendôme**, child of `rivoli` (owner, 27 Dec); steps T657 to T660, T690 to T693 | done | orchestrator | `docs/lieux/vendome.md` |
+| T670 | **Louvre pyramids: fixes** (+ B911) | done | builder-gameplay | PROGRESS T670 |
+| T633 | **OpenCities data in the draft tool** (owner, 27 Dec) | done | builder | `docs/lieux/opencities.md`; B929 open |
+| T581 | (owner, 27 Dec, his photo) `havre`: glass bubble, pit, granite slabs of the cour de Rome | done | builder-visual | `havre.md`, T581; frame time not measured |
 | T594 | **Louvre pyramids: walk, drive, ramp** (owner, 27 Dec) | done | builder-gameplay | PROGRESS T594 |
 | T593 | **Louvre courtyard: gap at the corner of the wings** (owner's capture, 27 Dec) | done | builder-visual | `louvre` v6, `louvre.md` |
 | T360 | `zones.md` court, histoire dans `docs/lieux/` | done | builder | À la fusion : Files et Checks de T361/T362 ; chemins `zones*.py` si déplacés |
@@ -1495,7 +1506,7 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | T560 | **Flou de route à grande vitesse** : sol étiré dans le sens du mouvement, sans passe plein écran | abandonnée par le propriétaire (26 déc., « Blur is useless. Let's not add it ») après images, clip et copie d'essai | builder-visual | code dans la PR #250, fermée sans fusion (bb9ea1c9) ; temps d'image jamais mesuré |
 | T563 | **All bikes ridable** (owner, 26 Dec) | done | builder-gameplay | See `jeu.md`. Not seen: iPhone, frame time |
 
-## Backlog : texte entier des lignes raccourcies le 27 déc. (T627)
+## Backlog : texte entier des lignes raccourcies le 27 déc. (T710)
 
 | ID | Tâche | État |
 |---|---|---|
@@ -1505,19 +1516,19 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | B377 | After T155 (second pass): at the hand-over the far silhouette still differs from the crowd body by stance (arm and leg stances, a walker's arms) and by colour (flat class means against the textured body; one clean person: top −22 / −9 / +9, bottom +19 / +17 / +13 levels by day): measure colour per band on isolated people by model and fit it; try separate arms or a ring set per stance |
 | B443 | (T191) Rue Royale, look still to do: façades that differ (heights, shop fronts, corners), recessed windows near the camera, fluted columns and sculpted pediment for the church, trees, kiosks and benches on the place de la Madeleine, climbable church steps, a visible range for the church's detail (6,424 triangles from the obelisk), cast shade closer to the façades' own, night sheet for the zone |
 
-## Backlog fermé le 27 déc. (T631)
+## Backlog fermé le 27 déc. (T714)
 
-| B917 | (T629) Photo pass on rue de Maubeuge nord: done by T631 (Panoramax and IGN reachable) | done |
+| B917 | (T712) Photo pass on rue de Maubeuge nord: done by T714 (Panoramax and IGN reachable) | done |
 
 ## Tâches archivées : relevés de la rue de Maubeuge (27 déc.)
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T628 | Survey, south half: `docs/details-maubeuge-sud.md` | done | builder | T630 |
-| T629 | Survey, north half: `docs/details-maubeuge-nord.md` | done | builder | T631 |
-| T631 | Survey `maubeuge3`/`4` from photos and IGN (nord doc); 2540–2950 photos old or none | done | builder | T627 |
-| T630 | Photos, IGN heights: `maubeuge1`, `maubeuge2` | done | builder | T627 |
-| T632 | Survey `fayette`, `peletier`: `docs/details-fayette.md`, shops in `commerces.md`. No photo of Le Peletier; no fiche, pack | done | builder | T627 |
+| T711 | Survey, south half: `docs/details-maubeuge-sud.md` | done | builder | T713 |
+| T712 | Survey, north half: `docs/details-maubeuge-nord.md` | done | builder | T714 |
+| T714 | Survey `maubeuge3`/`4` from photos and IGN (nord doc); 2540–2950 photos old or none | done | builder | T710 |
+| T713 | Photos, IGN heights: `maubeuge1`, `maubeuge2` | done | builder | T710 |
+| T715 | Survey `fayette`, `peletier`: `docs/details-fayette.md`, shops in `commerces.md`. No photo of Le Peletier; no fiche, pack | done | builder | T710 |
 
 ## Lignes raccourcies ou fermées (27 déc., lot Maubeuge, texte entier)
 
@@ -1541,9 +1552,9 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 
 | ID | Task |
 |---|---|
-| B943 | `fayette`: bare corner wall (`angles_arrondis`) | review | | T651 |
+| B1010 | `fayette`: bare corner wall (`angles_arrondis`) | review | | T651 |
 | B949 | Glazed office façade, plain ground floors | review | builder-visual | T651 |
-| B943 | `fayette`: 5 m bare wall at the Pillet-Will corner | doing | | T651 |
+| B1010 | `fayette`: 5 m bare wall at the Pillet-Will corner | doing | | T651 |
 | B949 | Common glazed office façade, missing shop trades, repeated ground floors | doing | builder-visual | T651 |
 | B323 | After T129: the river side of the south pavement is not a quay spot: the drawn parapet is 10 m beyond the map limit, so people look and pose 12 to 16.5 m from it, behind the promenade and its trees; a walking zone on the promenade (and a crossing leading to that pavement: today only pedestrians 15 and 24, who live there, use it) would make it one | todo |
 | B260 | After a browser run of `marche` and `anim` on T99: give « demi-tour » a ceiling in `test/marche-seuils.json`, lower « arret sprint pieds » (0.22) and « arret marche pieds » (0.08) to the new measures, and look at « depart sprint mains » from each standing arm stance (9.0 cm on the vitest bench against a 9.5 ceiling) (found in T99) |

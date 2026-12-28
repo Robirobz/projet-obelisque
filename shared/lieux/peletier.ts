@@ -1,13 +1,13 @@
 // Fichier généré par `python3 tools/lieux/lieu.py` depuis tools/lieux/peletier/fiche.json : ne pas modifier à la main.
 import type { ZoneCat } from '../zones';
 
-export const lieu: { rang: number; zone: ZoneCat } = { rang: 17, zone: {
+export const lieu: { rang: number; zone: ZoneCat } = { rang: 25, zone: {
   nom: "peletier",
-  version: 7,
+  version: 8,
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
-  proto: 9,
+  proto: 12,
   parent: "fayette",
   sansPlace: 0,
   x: 622.574,

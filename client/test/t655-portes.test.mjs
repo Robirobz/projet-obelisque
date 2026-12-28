@@ -1,4 +1,4 @@
-// T655, étape 5 (B987) : les portes `maubeuge2`/`maubeuge3` et `maubeuge3`/`maubeuge4` passées en voiture à 8 et 14 m/s, dans les deux sens,
+// T655, étape 5 (B1013) : les portes `maubeuge2`/`maubeuge3` et `maubeuge3`/`maubeuge4` passées en voiture à 8 et 14 m/s, dans les deux sens,
 // au milieu de la file : le lieu d'après est ouvert avant la voiture, aucune barrière ne la freine, aucun choc, deux lieux chargés au plus,
 // et aucune façade de vue lointaine (couleurs de sommet) n'est dessinée à moins de 35 m, image par image, pas plus à 4 m/s (un coureur). Témoin : avec un téléchargement de 20 s, la barrière fermée retient la voiture.
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';

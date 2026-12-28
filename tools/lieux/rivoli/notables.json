@@ -1,6 +1,6 @@
 {
-  "//": "Tenu à la main (docs/lieux/notables.md)",
-  "liste": [
+ "//": "Tenu à la main (docs/lieux/notables.md)",
+ "liste": [
   {"osm": "w54177935", "nom": "Hôtel Saint-Florentin", "x": 132, "y": 214, "rang": 1, "etat": "fait", "piece": "tools/lieux/commun/rue_arcades.py hotel", "traits": ["fenêtres basses grillées au rez-de-chaussée", "grand balcon de pierre sur grosses consoles, frontons au-dessus", "hautes fenêtres à garde-corps de fer"], "sources": ["Panoramax, Ville de Paris, 8 mai 2025 et 15 octobre 2026 (etalab-2.0)"]},
   {"osm": "r542460", "nom": "Palais Cambon", "x": 225, "y": 293, "rang": 3, "etat": "pas visible", "raison": "derrière l'îlot à arcades, à 105 m au nord ; rue Cambon fermée par sa barrière", "traits": [], "sources": ["Panoramax, Ville de Paris, 8 mai 2025 (etalab-2.0)"]},
   {"osm": "w53820452", "nom": "Jardin des Tuileries", "x": 415, "y": 23, "rang": 2, "etat": "fait", "piece": "tools/lieux/commun/rivoli.py def jardin", "traits": ["grille noire à lances sur muret de pierre", "piles à vases aux portes", "rangées de marronniers derrière la grille"], "sources": ["Panoramax, Ville de Paris, 8 mai 2025 (etalab-2.0)", "Panoramax, 29 octobre 2026 (etalab-2.0)"]},
@@ -15,5 +15,5 @@
   {"osm": "n5286265126", "nom": "hôtel", "x": 297, "y": 225, "rang": 3, "etat": "pas visible", "raison": "rue Rouget-de-l'Isle, à 35 m de la rue, derrière la barrière", "traits": [], "sources": ["Panoramax, Ville de Paris, 8 mai 2025 (etalab-2.0)"]},
   {"osm": "w54177933", "nom": "hôtel", "x": 219, "y": 225, "rang": 3, "etat": "pas visible", "raison": "rue Cambon, à 35 m de la rue, derrière la barrière", "traits": [], "sources": ["Panoramax, Ville de Paris, 8 mai 2025 (etalab-2.0)"]},
   {"nom": "Front à arcades de la rue de Rivoli", "x": 384, "y": 191, "rang": 1, "etat": "fait", "piece": "tools/lieux/commun/rue_arcades.py def arcade", "traits": ["arcades au pas de 3,6 m sur piles à refends", "balcons filants à barreaux noirs", "combles arrondis de zinc à lucarnes"], "sources": ["Panoramax, Ville de Paris, 8 mai 2025 (etalab-2.0)", "Panoramax, 29 octobre 2026 (etalab-2.0)"]}
-  ]
+ ]
 }

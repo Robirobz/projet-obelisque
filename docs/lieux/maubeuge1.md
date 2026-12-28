@@ -90,3 +90,5 @@ Toujours **hors jeu**. Détail, essais et vues : `maubeuge2.md`, même titre.
 **Porte de `peletier` reprise à pied** (mêmes conditions que dans `maubeuge2.md`) : de 90 m avant à 43 m après, de biais, retour jusqu'à 27 m avant : 11 vues, 43 à 75 appels, 63 635 à 140 945 triangles ; `maubeuge1` en chantier à 57 m, ouvert à 39 m ; aucune image noire (au plus 2,7 % de pixels sous 12). `t653-raccord` montré rouge sur les paquets d'avant l'étape 5 (`maubeuge1` v3, `peletier` v4) : 7 cas sur 7.
 
 **Pas vérifié** : comme `maubeuge2.md` ; l'église vue de la rue Laffitte (une vue prise, non regardée : B982).
+
+Fusion du 27 déc. : les clefs `lorgnon`, `lanterne` et `porche` de `style.boutiques` sont devenues `lorgnon-cie`, `lanterne-samarcande` et `porche-tilleul`, `garnier` et d'autres lieux de `main` ayant pris les premières.

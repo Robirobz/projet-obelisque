@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 7,
+  "version": 8,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -241,7 +241,7 @@
     }
    ],
    "boutiques": {
-    "salamandre": {
+    "salamandre-assurances": {
      "metier": "agence",
      "rang": "E",
      "c": [
@@ -622,7 +622,7 @@
      1,
      -1.45,
      5.6,
-     "salamandre"
+     "salamandre-assurances"
     ],
     [
      1,
@@ -864,5 +864,5 @@
    }
   }
  },
- "sha256": "0c9eeb4b4a5a080ce8b61bc510e17e1a57c44fe1610e2d22e6592136f2c01bf7"
+ "sha256": "b20fbecdb4f5de1f99d069e63ccfa1e40c1538d61f5377f9fd82299aa3ef4815"
 }

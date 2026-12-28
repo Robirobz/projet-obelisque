@@ -27,6 +27,7 @@ export interface Entree {
   /** T499 : rien ne cache la porte (chaîne sans murs) : la voisine prend la place de son image de loin (LARGE m), pas à PRES m, en pleine vue. */ large?: boolean;
   /** Le chemin du retour : la zone s'ouvre quel que soit le nombre d'échecs, sans attendre REPRISE. */ retour?: boolean;
   /** T651 : distance d'approche propre à ce passage (m), à la place de PRES et de LARGE : le `retourA` du lieu où est mon joueur, pour sa parente. */ pres?: number;
+  /** T625 : mon joueur conduit une voiture (un lieu `pietons` d'une chaîne, derrière des murs, ne charge pas à son seul passage). */ roule?: boolean;
 }
 /** Règles (m, s). Chaque seuil d'entrée a son seuil de sortie : rien ne clignote autour d'une distance. */
 /** Ce qui gèle les zones, écrit par le jeu sans que jeu/zones.ts ait à l'importer : le banc de mesure en cours (jeu/banc.ts),
@@ -73,11 +74,17 @@ export function approche(zone: ZoneCat, e: Entree): boolean {
   if (e.vise) return true;
   if (e.hors) return false;
   const z = e.lien ?? zone;
-  const d = distancePorte(z, e.x, e.y); if (d < (e.pres ?? (e.large ? REGLES.LARGE : REGLES.PRES))) return true;
+  // T625 : dans une chaîne, une voiture lancée (au-dessus de VITE) qui longe la porte d'un lieu où l'on n'entre qu'à pied ne le charge pas : il
+  // prenait la seconde place 6,5 s, en vue donc sans pouvoir la céder, et la porte où mène la route chargeait 5,5 s plus tard (mesuré à 8 m/s
+  // devant la rue Scribe). Arrêtée ou au pas, à pied, ou lancée droit sur la porte (règle suivante), rien ne change.
+  // T626 : seulement derrière des murs. Dans une chaîne sans murs (`large` : le Louvre), le voisin remplace son image en pleine vue : il se
+  // charge à LARGE qu'on conduise ou non (sans cela la cour Carrée n'était demandée qu'à 45,5 m de sa porte à 8 m/s, au lieu de 139,8).
+  const d = distancePorte(z, e.x, e.y), vite = hypot(e.vx, e.vy);
+  if (d < (e.pres ?? (e.large ? REGLES.LARGE : REGLES.PRES)) && !(e.roule && e.lien && !e.large && zone.pietons && vite > REGLES.VITE)) return true;
   if (d >= REGLES.PORTEE) return false;
   const v = ((z.x - e.x) * e.vx + (z.y - e.y) * e.vy) / d;   // vitesse de rapprochement
   if (v > 0 && d < v * REGLES.TEMPS) return true;
-  const vite = hypot(e.vx, e.vy);   // pas vers un jardin où l'on n'entre pas en voiture
+  // pas vers un jardin où l'on n'entre pas en voiture
   return vite > REGLES.VITE && !zone.pietons && chemin(z, e.x, e.y, e.vx, e.vy) < vite * REGLES.TEMPS_V;
 }
 

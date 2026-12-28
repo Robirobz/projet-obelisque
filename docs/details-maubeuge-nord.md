@@ -1,4 +1,4 @@
-# Rue de Maubeuge, moitié nord (`maubeuge3`, `maubeuge4`, T629 puis T631, 27 déc. 2026)
+# Rue de Maubeuge, moitié nord (`maubeuge3`, `maubeuge4`, T712 puis T714, 27 déc. 2026)
 
 Repère du jeu, mètres. De (1095, 2221) à (1366, 2956), la Chapelle, 850 m. **[S]** relevé (OpenStreetMap, opendata.paris.fr), **[G]** IGN (BD TOPO `batiment`, orthophoto), **[V]** vu sur photo Panoramax (au jugé, ±20 %), **[?]** non vérifié. Photos : sud jusqu'à y 2530 en 2024–2026 ; **entre 2650 et 2950, juin 2020 seulement** ; aucune entre 2540 et 2650, vu de loin.
 

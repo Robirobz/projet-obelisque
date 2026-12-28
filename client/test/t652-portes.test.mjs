@@ -19,10 +19,10 @@ const RETOUR_OUVERT = 100;
 /** Milieu de la chaussée libre de la rue La Fayette jusqu'au boulevard (celui de t651-portes, dans l'autre sens, sans son bout : un refuge), en mètres du jeu ; `versPorte` : le même point vu de la porte du lieu `nom`. */
 const VOIE = [[500.2, 1222.3], [473.1, 1192.8], [456.6, 1174.1], [446.6, 1160.2], [433.9, 1150.1], [420.6, 1130.9], [411, 1128.5], [396.4, 1124.8]];
 const versPorte = (nom, [x, y]) => { const c = cat(nom); return [(x - c.x) * c.nx + (y - c.y) * c.ny, (x - c.x) * c.ny - (y - c.y) * c.nx]; };
-/** Le bout de `maubeuge4` (sa seconde boîte) : t m le long de son axe, d m à droite. Des voitures y sont garées sur l'axe de t = -100 à -28 (B993) : on passe à leur gauche. */
+/** Le bout de `maubeuge4` (sa seconde boîte) : t m le long de son axe, d m à droite. Des voitures y sont garées sur l'axe de t = -100 à -28 (B1018) : on passe à leur gauche. */
 const bout = (t, d) => [1389.034 - 0.1097 * t + 0.994 * d, 2814.997 + 0.994 * t + 0.1097 * d];
 /** Toute la rue, du boulevard à 25 m du viaduc : la file libre de chaque lieu (celles de t651-, t654- et t655-portes) ; `vif` : la ligne droite, où l'on tient 14 m/s ;
- *  aux carrefours tournants, 8 m/s (à 14, la voiture du banc y sort trop large : B991). */
+ *  aux carrefours tournants, 8 m/s (à 14, la voiture du banc y sort trop large : B1016). */
 const RUE = [[true, [...VOIE].reverse()], [true, [[-150, FILE], [170, FILE]].map(q => depuis('peletier', ...q))],
   [false, [depuis('peletier', 188, 2.6), depuis('peletier', 196, 1.2), ...[[-92, -1.7], [-40, -1.7], [36, -1.7], [64.6, 15.1], [103.8, 46]].map(q => depuis('maubeuge1', ...q))]],
   [true, [depuis('maubeuge1', 166.6, 95.6), ...[[-140, -1.2], [-60, -1.2], [20, -1.2], [110, -1.2], [150, -2.2], [188.9, 5.7]].map(q => depuis('maubeuge2', ...q)), ...[[-140, 1.5], [-60, 1.5], [20, 1.5], [100, 1.5], [170, 1.5]].map(q => depuis('maubeuge3', ...q))]],
@@ -62,7 +62,7 @@ describe('T652 : la porte de la rue Le Peletier en voiture', () => {
       const h = Math.atan2(R[1][1] - R[0][1], R[1][0] - R[0][0]), pres = {}, bilan = { chocs: [], lieux: 0, frein: 1, arrive: true };
       const chaine = sens === 'aller' ? [...JUSQU_A_OPERA, [...R[0], 'opera', 2]] : [...JUSQU_A_OPERA, [521.5, 1245.5, 'fayette', 26], ...HALTES.flatMap(([n, sm, dm]) => [[...depuis(n, 20, 0), n], [...depuis(n, sm, dm), n, 26]]), [...R[0], 'maubeuge4', 26]];
       const s = await poser(...R[0], h, v, chaine);
-      H.image = () => { for (const n of lieux) { const c = cat(n); if (Math.hypot(c.x - s.x, c.y - s.y) > 260) continue; const [d, quoi] = facadeLointaine(n, s.x, s.y); if (d < (pres[n]?.d ?? Infinity)) pres[n] = { d: Math.round(d), quoi, x: Math.round(s.x), y: Math.round(s.y) }; } };
+      H.image = () => { for (const n of lieux) { const c = cat(n); if (Math.hypot(c.x - s.x, c.y - s.y) > 260) continue; const [d, quoi] = facadeLointaine(n, s.x, s.y); if (d < (pres[n]?.d ?? Infinity)) pres[n] = { d: +d.toFixed(1), quoi, x: Math.round(s.x), y: Math.round(s.y) }; } };
       // point par point : `rouler` s'arrête à 120 s, et la vitesse change aux carrefours
       for (let i = 1; i < R.length; i++) { const r = await rouler(s, [R[i]], Q[i].vif && Q[i - 1].vif ? v : 8, { porte: [0, 0] }); bilan.chocs.push(...r.chocs); bilan.lieux = Math.max(bilan.lieux, r.lieux); bilan.frein = Math.min(bilan.frein, r.frein); bilan.arrive &&= r.arrive; }
       H.image = null; console.log(`RUE ${sens} à ${v} m/s ${JSON.stringify(bilan)} ${JSON.stringify(pres)}`);

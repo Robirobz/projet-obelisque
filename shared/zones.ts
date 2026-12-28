@@ -9,6 +9,9 @@ import * as det from './maths';
 
 /** La place : limites jouables de toujours (world.ts : `WORLD` est ce même objet). */
 export const PLACE = { halfW: 106.5, halfH: 172 };
+/** T611 : aucune coordonnée reçue du réseau ne dépasse ceci (m, sur x comme sur y) : le serveur borne les positions, les pages relisent
+ *  les gestes. Un lieu doit tenir en deçà (l'Étoile finit à x = -2 300, la rue de Maubeuge à y = 2 956, T650). Plus loin : monter la borne, `ZONES_PROTO`, redéployer. */
+export const BORNE_M = 3500;
 
 /** Un passage sur le plan : son milieu et sa direction (normée). */
 export interface Passage { x: number; y: number; nx: number; ny: number }

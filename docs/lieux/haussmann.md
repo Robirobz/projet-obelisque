@@ -214,3 +214,5 @@ Paquet v15. Pignons taillés et façade seule plus mince (`tronchet.md`, T571) :
 ## T574 (27 déc.)
 
 Paquet v16 : Pop Kermesse remplace l'ancien nom des six arcades, à un son de son modèle ; même bandeau rouge, même bonnet, lettres un peu moins larges. 1 942 200 octets, 54 637 triangles au pire, 39 appels, 23,9 Mio.
+
+Paquet v17 (fusion du 27 déc.) : rebâti, parce que `opera` v7 change la vue lointaine de l'Opéra.

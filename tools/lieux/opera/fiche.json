@@ -2,11 +2,12 @@
   "//": {
     "porte": "223,9 m du carrefour : entre deux commerces au sud (l'épicerie du grand magasin commence là), au milieu d'une rangée d'immeubles ordinaires au nord, laissée entière à `haussmann` (docs/lieux/opera.md)",
     "dessin": "bâti avec `haussmann`, dont la fiche dit tout le dessin (`style.partage`) : construire les deux",
-    "proto": "4, comme `haussmann` : le serveur en place admet déjà ce sol"
+    "proto": "4, comme `haussmann` : le serveur en place admet déjà ce sol",
+    "bras": "T625 : `style.aire` ajoute à l'aire du boulevard (fiche de `haussmann`) le bras de la rue Scribe jusqu'à la porte de `garnier` ; `sans_fermeture` : son bout, que la barrière `porte-garnier` ferme ; `limite` : docs/lieux/garnier.md"
   },
   "rang": 15,
   "paquet": {
-    "version": 6,
+    "version": 7,
     "constructeur": "partage",
     "releve_de": "haussmann",
     "releve": {
@@ -28,14 +29,6 @@
         -15.1,
         1018.6,
         14.2
-      ],
-      "sans_fermeture": [
-        [
-          -66,
-          520.5,
-          -39,
-          540
-        ]
       ],
       "volumes": [
         {
@@ -175,6 +168,117 @@
           "eglantier"
         ]
       ],
+      "aire": [
+        [
+          11.4,
+          305.6,
+          38.0,
+          319.6
+        ]
+      ],
+      "sans_fermeture": [
+        [
+          37.0,
+          305.0,
+          40.0,
+          320.2
+        ],
+        [
+          -66,
+          520.5,
+          -39,
+          540
+        ]
+      ],
+      "limite": {
+        "repere": [
+          -15.1,
+          1018.6,
+          14.2
+        ],
+        "ligne": [
+          [
+            -1000,
+            38
+          ],
+          [
+            305.6,
+            38
+          ],
+          [
+            305.61,
+            29.5
+          ],
+          [
+            373.7,
+            29.5
+          ],
+          [
+            432.5,
+            63.5
+          ],
+          [
+            432.9,
+            58
+          ],
+          [
+            440.5,
+            52
+          ],
+          [
+            444,
+            28
+          ],
+          [
+            446,
+            22
+          ],
+          [
+            447.6,
+            18
+          ],
+          [
+            448.6,
+            16
+          ],
+          [
+            466.6,
+            16
+          ],
+          [
+            466.61,
+            45
+          ],
+          [
+            1000,
+            45
+          ]
+        ],
+        "sol": [
+          [
+            305.6,
+            38
+          ],
+          [
+            448.6,
+            29.5
+          ],
+          [
+            10000,
+            16
+          ]
+        ],
+        "cote": "nord",
+        "pre": "loin-garnier",
+        "enfant": "garnier",
+        "barriere": [
+          -4.7,
+          9.3
+        ],
+        "entiers": [
+          "z-mur-opera"
+        ]
+      },
       "voisin": [
         {
           "nom": "fayette",
@@ -252,6 +356,13 @@
         1124.218,
         13.4,
         14.3,
+        14.2
+      ],
+      [
+        294.008,
+        1071.338,
+        7.0,
+        13.3,
         14.2
       ]
     ],

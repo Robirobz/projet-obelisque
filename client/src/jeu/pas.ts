@@ -13,6 +13,7 @@ import { charge, stepPatine, stepRoule } from '@shared/drift';
 import { guide } from '@shared/looping';
 import { hauteurPente } from '@shared/pentes';
 import { maPente, pasEnVol, pasPied, reliefDe, solDe, suivreRelief } from './relief';
+import { memeHauteur } from './assiette';
 import { enLAir, entreLooping, looping } from './looping';
 import { COINS, HUG_RANGE, MIN_LAP_S } from '@shared/proto';
 import { neuf, noter, poserMien } from './records';
@@ -97,7 +98,7 @@ export function step(): void {
     followAi(ai[i], net.aiS[i]);
   }
   garerCirculation();   // monde de Noël : personne ne roule
-  stepZones(mode === 'car' ? cars[driving].s : walker, nowMs / 1000, zoneOccupee);   // T190 : cycle des zones (avant les lisses : il tient leur levée)
+  stepZones(mode === 'car' ? cars[driving].s : walker, nowMs / 1000, zoneOccupee, mode === 'car');   // T190 : cycle des zones (avant les lisses : il tient leur levée)
   stepClosures(ai, DT);   // barrières levantes de la rue Royale (T33a) : levées par les seules voitures automatiques en circulation
   stepGarees(driving);
   const meS = mode === 'car' ? cars[driving].s : walker;
@@ -229,7 +230,7 @@ export function step(): void {
     if (meBody.sur <= 0 && nearCrowd(crowd, walker.x, walker.y, bestP)) for (let i = 0; i < crowd.n; i++) { if (specSkipEnf(i) || Math.abs(specPos[i].x - walker.x) > bestP) continue; const d = hypot(specPos[i].x - walker.x, specPos[i].y - walker.y); if (d < bestP) { bestP = d; setNearSpec(i); setNearPlayer(SPEC_HUG); } }
     setNearCar(-1); let best = 3.8;
     for (let i = 0; i < cars.length; i++) {
-      if (!carFree(i) || horsService(i) || gelee(i) || Math.abs((cars[i].s.z ?? 0) - (walker.z ?? 0)) > 1.5) continue;
+      if (!carFree(i) || horsService(i) || gelee(i) || !memeHauteur(cars[i].s.z ?? 0, cars[i].s.x, cars[i].s.y, walker.z ?? 0, walker.x, walker.y)) continue;
       const d = hypot(cars[i].s.x - walker.x, cars[i].s.y - walker.y); if (d < best) { best = d; setNearCar(i); }
     }
     // T21 : une voiture de la circulation arrêtée à portée de portière se prend comme une voiture garée (indice cars.length + k)

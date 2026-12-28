@@ -58,6 +58,11 @@ En **gras** : cherché sur le web et au registre des sociétés, aucun commerce 
 | Café Lapérouse | Café des Amiraux | Smith&Son | Smythe & Daughter | Galeries Lafayette Gourmet | Galeries Fayolette Gourmet |
 | Société Générale | **Société Généreuse** | Galeries Lafayette Maison | Galeries Fayolette Maison | H&M | **Henri & Mila** |
 | Sephora | **Séphirine** | Bottega Veneta | Bottega Laguna | Uniqlo | **Unikoto** |
+| Lindt | Lindemont | Nespresso | Nectarino | Fragonard | Fragolin |
+| Apple Store | Reinette Store | Café de la Paix | Café de l'Entente | Lancel | Lancelot |
+| Swatch | Tictoc | Camper | Campagnol | Intimissimi | Intimella |
+| Manoukian | Malounian | Claudie Pierlot | Claudine Perlette | Amorino | Amandino |
+| Pathé Palace | Cinéma Palatin | Paris Story | Paris Raconté | Le Chocolat Alain Ducasse | Le Cacaoyer |
 
 Même commerce, même nom partout (Paulino et Prêt à Grignoter servent deux fois). Les indépendants, et les maisons au nom d'une personne peu connue, ont un nom inventé, donné dans les tableaux et cherché au registre des sociétés seulement. Banques et pharmacies : « Banque », « Pharmacie ».
 Écartés, car déjà pris : Herbemont, Herbelune, Payotine, Bolinette, Morgane, Tempora, Maillon, Kenzou, La Malletterie, Damaris, Clerks, Burger Baron, Heima, Prêt à Goûter, Prêt à Croquer, Le Comptoir du Malt, Mariella, L'Échappée, L'Arceau, Le Mirador, Le Moussaillon.
@@ -116,14 +121,15 @@ Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le bou
 2. **Havre** : fait (T557).
 3. **Royale et Madeleine** : faits (T566). Aucune photo plus récente trouvée.
 4. **Haussmann** (ouest) et **Augustin** : faits (T570) ; l'est du boulevard est T569, dans `opera`.
+5. **Vendôme** : place et rue de Castiglione faites (T659, `vendome_decor.py` ; vitrines en volume T690, `vendome_vitrines.py` ; noms dans `details-vendome-commerces.md`) ; rue Saint-Honoré : à faire.
 
-## Maubeuge nord (`maubeuge3`, T629, 27 déc.)
+## Maubeuge nord (`maubeuge3`, T712, 27 déc.)
 
-État des noms (B948) : ✓ cherché sur le web (27 déc.), aucun commerce de ce nom et de ce métier relevé ; (métier) nom de métier, rien à chercher ; (repris) nom déjà en jeu ; **sans marque : pas cherché** (B962, budget de recherches épuisé ; y compris des remplaçants de B962). Le registre des marques (INPI) n'est pas accessible aux robots : tout reste à y vérifier à la main.
+État des noms (B1011) : ✓ cherché sur le web (27 déc.), aucun commerce de ce nom et de ce métier relevé ; (métier) nom de métier, rien à chercher ; (repris) nom déjà en jeu ; **sans marque : pas cherché** (B962, budget de recherches épuisé ; y compris des remplaçants de B962). Le registre des marques (INPI) n'est pas accessible aux robots : tout reste à y vérifier à la main.
 
 T655, étape 3 (27 déc.) : les 33 noms sans marque de `maubeuge3` (ce tableau et la fin de celui de `maubeuge2`, depuis le n° 57 impair et le n° 76 pair) cherchés sur le web, 41 recherches (nom et métier seuls), puis marqués ✓. Sept remplacés : Bistrot du Toucan (un bistrot « Le Toucan » à Saint-Germain-en-Laye, un autre à Paris) devient Bistrot du Tamanoir ; La Griffe Nacrée (un salon de manucure « Griffe » à Paris) devient La Nacre Mutine ; Le Tarbouche Bleu (des restaurants « Le Tarbouche » hors de France) devient Le Zaatar Funambule ; La Cardamome Bleue (« Cardamome Café », restaurant indien à Paris) devient Le Fenugrec Rieur ; Café de l’Alambic (plusieurs cafés et bars « L'Alambic »), Pizza Mandoline (« La Mandoline », pizzeria à Grenoble) et Hôtel Maison Mirabelle (« Mirabelle », hôtel-restaurant à Langres) deviennent des noms de métier, leurs remplaçants cherchés ayant eux aussi un homonyme (Café du Watt Joyeux : une chaîne de cafés « Joyeux » ; Pizza du Grillon Ténor : des pizzerias « Le Grillon » ; Hôtel Maison Reinette : « Maison Rinette » à Dijon). Le théâtre du carrefour (`notables.json`) aurait pour nom Théâtre du Sextant Rieur ✓ ; il n'est pas dessiné (hors du cadre). Non posés dans le paquet v3, faute de pièces de vitrine ou de place au budget : fleuriste (L’Atelier Renoncule), cycles (Turin-Nice), les agences d'emploi et d'intérim, Le Linteau Bleu, Immobilière du Phare Rond, Antenne Colibri, Coiffure Mauve, le café du n° 65 (aucun front tourné vers l'axe à sa place), Le Cabas Rebondi, la garde d'enfants, les locaux sans nom ; le code de la route et l'auto-école (n° 89 et 91) sont au-delà de la porte de `maubeuge4`.
 
-Source : OpenStreetMap (date du dernier passage), numéros rapprochés de la base d'adresses de la ville (à un numéro près). T631 : deux devantures vues sur Panoramax (85 et 104, 2026-10) ; **les autres non vues** (aucune photo lisible), teintes à relever. Noms : Croisette Ville et Parisette viennent de « Maubeuge sud » ; état des autres ci-dessous. Frénac vient du tableau ci-dessus.
+Source : OpenStreetMap (date du dernier passage), numéros rapprochés de la base d'adresses de la ville (à un numéro près). T714 : deux devantures vues sur Panoramax (85 et 104, 2026-10) ; **les autres non vues** (aucune photo lisible), teintes à relever. Noms : Croisette Ville et Parisette viennent de « Maubeuge sud » ; état des autres ci-dessous. Frénac vient du tableau ci-dessus.
 
 | N° | Position, côté | Activité, donnée | Réel | Jeu | Doute |
 |---|---|---|---|---|---|
@@ -138,17 +144,17 @@ Source : OpenStreetMap (date du dernier passage), numéros rapprochés de la bas
 | 112 | gare | café de librairie (annuaire) | Fnac Café | Café Frénac (repris) | non confirmé ; face rue ? |
 | 112 | gare | supérette (annuaire) | Franprix | Parisette (repris) | non confirmé ; face rue ? |
 
-## Maubeuge sud (T628, 27 décembre 2026)
+## Maubeuge sud (T711, 27 décembre 2026)
 
-État des noms (B948) : ✓ cherché sur le web (27 déc.), aucun commerce de ce nom et de ce métier relevé ; (métier) nom de métier, rien à chercher ; (repris) nom déjà en jeu ; **sans marque : pas cherché** (B962, budget de recherches épuisé ; y compris des remplaçants de B962). Le registre des marques (INPI) n'est pas accessible aux robots : tout reste à y vérifier à la main.
+État des noms (B1011) : ✓ cherché sur le web (27 déc.), aucun commerce de ce nom et de ce métier relevé ; (métier) nom de métier, rien à chercher ; (repris) nom déjà en jeu ; **sans marque : pas cherché** (B962, budget de recherches épuisé ; y compris des remplaçants de B962). Le registre des marques (INPI) n'est pas accessible aux robots : tout reste à y vérifier à la main.
 
 T653 (27 déc.) : les 32 noms propres de `maubeuge1` restés sans marque cherchés sur le web (40 recherches, nom et métier seuls), aucun commerce de ce nom relevé. Un remplacé : « La Feuille Somnolente » (une boutique du même métier porte à Paris un nom bâti de même) devient « L’Herbier Somnolent », cherché à son tour. Restent sans marque les noms de `maubeuge2` (après la Friperie solidaire).
 
 T654, étape 3 (27 déc.) : les 25 noms propres de `maubeuge2` restés sans marque cherchés (28 recherches, nom et métier seuls), aucun commerce de ce nom. Voisins de nom, gardés : un café « Le Fennec » à Montréal ; « Le Yack » (Clermont-Ferrand) et « The Laughing Yak » (Londres) ; des salons « Ambre Coiffure ». Écartés pour Le Fennec Gourmet : Le Dromadaire Dodu (plusieurs « Le Dromadaire »), La Calebasse Rieuse (« La Calebasse », Québec), Le Tajine Funambule.
 
-Source : OpenStreetMap (chargé le 27 déc. ; dates de vérification de 2024 à 2026, beaucoup de points sans date) et adresses de la Ville. Devantures regardées en partie sur photos (T630, liste plus bas) ; les autres restent à voir avant de dessiner. Position = numéro et (x, y) du jeu ; pairs côté sud-est, impairs côté nord-ouest ; le numéro est le plus proche du point. Noms de jeu comparés aux sons à l’œil (au moins une syllabe d’écart), état ci-dessous. `~` : nom douteux. Cabinets et praticiens écartés ; indépendants à nom de personne : métier seul.
+Source : OpenStreetMap (chargé le 27 déc. ; dates de vérification de 2024 à 2026, beaucoup de points sans date) et adresses de la Ville. Devantures regardées en partie sur photos (T713, liste plus bas) ; les autres restent à voir avant de dessiner. Position = numéro et (x, y) du jeu ; pairs côté sud-est, impairs côté nord-ouest ; le numéro est le plus proche du point. Noms de jeu comparés aux sons à l’œil (au moins une syllabe d’écart), état ci-dessous. `~` : nom douteux. Cabinets et praticiens écartés ; indépendants à nom de personne : métier seul.
 
-### Vu sur photos (T630, 2024-2025 ; s de l'axe)
+### Vu sur photos (T713, 2024-2025 ; s de l'axe)
 
 Confirmés, avec teintes : Café M (n° 1, store vert amande, menuiserie noire, jardinières à l'étage) ; Monceau Fleurs (bâche marine, étal sur le trottoir) ; Carrefour City (façade blanche, lettres vertes) ; L'Atelier du Sourcil et Détente et Nails (bandeaux noirs, lettres claires et or) ; Rêve d'Orient (beige) ; Chez Sab (store rouge « Happy Hour ») ; Selectour (orange) ; animalerie 11b (noir) ; Repaire Phone (noir) ; PharmaVance (n° vers 46, blanc et bleu) ; Carrefour Market (noir et rouge) ; MMA (gris) ; Sushi Boubou (rouge) ; César & Brutus (noir) ; Petros Multi Service (bandeau bleu) ; pharmacie du 58 (bardage bois) ; Franprix (noir, lettres blanches, filet rouge) ; Au Forum du Bâtiment (bleu) ; Providence Immobilier (taupe).
 
@@ -324,10 +330,10 @@ Vus et absents du tableau :
 | 83 (1304,2486) | boulangerie | Ô Grain | La Gerbe Fière ✓ |
 | 102 (1326,2473) | café-tabac | Le Balto | Le Balthazin ✓ |
 
-## La Fayette et Le Peletier (T632, 27 déc. 2026)
-Futurs `fayette` (jusqu'à s 311) et `peletier`. Qui est là : OpenStreetMap du 27 déc. (dates de passage surtout vides ou 2025-2026), non recoupé sur le web ; devantures vues sur Panoramax (juillet 2024 et 2025) côté La Fayette seulement. G = nord-ouest, D = sud-est ; s depuis la porte d'`opera`. Noms repris : Henri & Mila, Monoprune, Galeries Fayolette. Remplacés par B948 (un homonyme relevé ou nom trop courant) : Le Régent, Le Jasmin, La Tablée, La Loggia, La Galettière, La Cagette, Fin de Série, Allô Portable, La Sacoche, La Cascatelle, Douze Heures, Intérim Santé, Bel Écho (deux commerces le portaient ; il reste à VivaSon, maubeuge sud) ; « Miche Dorée » (boulangerie de Montréal) l'avait été par T651. Par T652 (étape 3, 20 recherches) : La Grange aux Oies (deux restaurants de ce nom) et L’Olivette Gourmande (un restaurant « L’Olivette » à Marseille) ; les 18 noms propres de `peletier` sont cherchés. Banques, pharmacies, bâtiments publics : nom de métier.
+## La Fayette et Le Peletier (T715, 27 déc. 2026)
+Futurs `fayette` (jusqu'à s 311) et `peletier`. Qui est là : OpenStreetMap du 27 déc. (dates de passage surtout vides ou 2025-2026), non recoupé sur le web ; devantures vues sur Panoramax (juillet 2024 et 2025) côté La Fayette seulement. G = nord-ouest, D = sud-est ; s depuis la porte d'`opera`. Noms repris : Henri & Mila, Monoprune, Galeries Fayolette. Remplacés par B1011 (un homonyme relevé ou nom trop courant) : Le Régent, Le Jasmin, La Tablée, La Loggia, La Galettière, La Cagette, Fin de Série, Allô Portable, La Sacoche, La Cascatelle, Douze Heures, Intérim Santé, Bel Écho (deux commerces le portaient ; il reste à VivaSon, maubeuge sud) ; « Miche Dorée » (boulangerie de Montréal) l'avait été par T651. Par T652 (étape 3, 20 recherches) : La Grange aux Oies (deux restaurants de ce nom) et L’Olivette Gourmande (un restaurant « L’Olivette » à Marseille) ; les 18 noms propres de `peletier` sont cherchés. Banques, pharmacies, bâtiments publics : nom de métier.
 
-État des noms (B948) : ✓ cherché sur le web (27 déc.), aucun commerce de ce nom et de ce métier relevé ; (métier) nom de métier, rien à chercher ; (repris) nom déjà en jeu ; **sans marque : pas cherché** (B962, budget de recherches épuisé ; y compris des remplaçants de B962). Le registre des marques (INPI) n'est pas accessible aux robots : tout reste à y vérifier à la main.
+État des noms (B1011) : ✓ cherché sur le web (27 déc.), aucun commerce de ce nom et de ce métier relevé ; (métier) nom de métier, rien à chercher ; (repris) nom déjà en jeu ; **sans marque : pas cherché** (B962, budget de recherches épuisé ; y compris des remplaçants de B962). Le registre des marques (INPI) n'est pas accessible aux robots : tout reste à y vérifier à la main.
 
 | s ; côté (x, y) | N° | Métier | Réel | Jeu |
 |---|---|---|---|---|

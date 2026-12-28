@@ -60,7 +60,7 @@ Toujours **hors jeu** (`horsJeu`), comme `maubeuge3` : la chaîne s'ouvre quand 
 
 **Pas vérifié** : la barrière vue de près pendant qu'elle tremble et s'enfonce ; une marche de teinte de l'enrobé à 7 m de la porte (le gain de `maubeuge3` s'annule aux portes, celui d'ici n'existe pas) ; la porte en voiture au milieu de la file ; l'arrivée à 62 m/s ; la caméra dos à une pile ; nuit ; temps d'image ; iPhone ; suites de rendu ; vitest entier.
 
-**Reste** (`maubeuge.md`, « Restes ») : B986, B987.
+**Reste** (`maubeuge.md`, « Restes ») : B986, B1013.
 
 ## T652 : en jeu, façade de fermeture ôtée (27 déc., paquet v4)
 

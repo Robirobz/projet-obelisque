@@ -116,7 +116,7 @@ class Devanture(GM.Front):
 
     def boutique(self, s0, s1, H, cle, pierre):
         """Une boutique entre `s0` et `s1`, sous l'entablement de la maison à `H` ; `pierre(a, b, z0, z1)` : le mur de la maison."""
-        b = BOUTIQUES[cle]; L = s1 - s0; c, cadre, rang = b['c'], b['cadre'], b['rang']; fond, sol, mur, P = garnir(b); prof, zs = PROF[rang], b['bas']; zh = min(3.1, H - 0.8); hf = min(0.68, H - zh - 0.12); zf = zh + hf; av = 0.02 if b['pierre'] else 0.1; pile = 0.5 if b['faste'] else 0.34 if b['pierre'] else 0.2
+        b = BOUTIQUES[cle]; L = s1 - s0; c, cadre, rang = b['c'], b['cadre'], b['rang']; fond, sol, mur, P = garnir(b); prof, zs = PROF[rang], b['bas']; zh = min(getattr(self.R, 'glace', 3.1), H - 0.8); hf = min(0.68, H - zh - 0.12); zf = zh + hf; av = 0.02 if b['pierre'] else 0.1; pile = 0.5 if b['faste'] else 0.34 if b['pierre'] else 0.2
         # --- partage : piles, porte, glaces ; aucune glace de plus de 3,2 m
         lp = min(1.3, L * 0.34) if b['porte'] is not None else 0.0; i0, i1 = s0 + pile, s1 - pile; p0 = i0 + (i1 - i0 - lp) * (b['porte'] or 0.0); p0 = i0 if p0 - i0 < 0.75 else i1 - lp if i1 - lp - p0 < 0.75 else p0; vides = [(i0, p0 - 0.1), (p0 + lp + 0.1, i1)] if lp else [(i0, i1)]; vides = [(max(i0, x), min(i1, y)) for x, y in vides if y - x > 0.5]
         piles = [(s0, i0), (i1, s1)] + ([(x, x + 0.1) for x in (p0 - 0.1, p0 + lp) if i0 < x < i1 - 0.05] if lp else [])
@@ -222,7 +222,7 @@ class Boutiques:
         L = math.dist((x0, y0), (x1, y1)); t = (y1 - y0) / L; r = []
         for g, a, b, cle in self.liste:
             m = (a + b) / 2
-            if g * nx >= -0.9 or not min(y0, y1) < m < max(y0, y1) or not 0 < g * (x0 + (x1 - x0) * (m - y0) / (y1 - y0)) < 32: continue
+            if g * nx >= -0.9 or not min(y0, y1) < m < max(y0, y1) or not 0 < g * (x0 + (x1 - x0) * (m - y0) / (y1 - y0)) < getattr(self, 'axe_max', 32): continue
             u, v = sorted(((a - y0) / t, (b - y0) / t)); r.append((max(0.05, u), min(L - 0.05, v), cle))
         for (x, y), l, cle in self.places:
             s = ((x - x0) * (x1 - x0) + (y - y0) * (y1 - y0)) / L

@@ -67,6 +67,13 @@ Téléchargé, en plus de la limite par lieu (1 600 000) : 1 277 959 et 1 111 18
 
 Paquet v4 : pignons taillés (`tronchet.md`, T571), comme dans `haussmann` v15, dont il montre les mêmes maisons. 1 661 452 octets, 39 097 triangles au pire, 25 appels, 23,4 Mio.
 
+## T625 (27 déc.)
+
+Paquet v5 (1700232 octets) : bras d'aire de la rue Scribe jusqu'à la porte de `garnier`, barrière `porte-garnier`, et ce qui est au sud de la ligne des deux lieux rangé dans `loin-garnier-*` (`style.aire`, `sans_fermeture`, `limite` ; `docs/lieux/garnier.md`, T625). Le dos de la banque est gardé (il est vu du tour). `haussmann` et `augustin` non rebâtis.
+
+Paquet v6 (1 694 528 octets, 40 072 triangles au pire, 37 appels, 23,4 Mio) : la ligne des deux lieux suit le trottoir de la rue Halévy puis passe à 45 m, les commerces à l'est du carrefour restent sous le nom d'`opera` ; les fonds dressés de la feuille de sol suivent leur façade (`docs/lieux/garnier.md`, « Corrections avant relecture »).
 ## T651, porte de la rue La Fayette (27 déc., v5)
 
-`style.voisin` nomme `fayette` (`partage.entiere` l'ajoute à la fiche du boulevard). Le carrefour reste ici en entier, commerces compris (« Henri & Mila », le local à louer, le Bar de l'Églantier). Seuls changent : la barrière `porte-fayette` (à 0,55 m de la porte), la rue vue au loin en couleurs de sommet (`loin-fayette-volumes`, 8739 triangles, sans feuille ni matériau de `fayette`), le sol au-delà de la ligne de `fayette` rangé dans `loin-fayette-sol` et `loin-fayette-bordures-20`, et la borne du milieu de la chaussée, ôtée. `style.sel` 3. Paquet 1 755 284 octets. À poser ici (B988) : deux commerces du relevé de la rue La Fayette, à droite, sur la façade sans commerce de 80 à 93 m. Détail et mesures : `fayette.md`, étape 5.
+`style.voisin` nomme `fayette` (`partage.entiere` l'ajoute à la fiche du boulevard). Le carrefour reste ici en entier, commerces compris (« Henri & Mila », le local à louer, le Bar de l'Églantier). Seuls changent : la barrière `porte-fayette` (à 0,55 m de la porte), la rue vue au loin en couleurs de sommet (`loin-fayette-volumes`, 8739 triangles, sans feuille ni matériau de `fayette`), le sol au-delà de la ligne de `fayette` rangé dans `loin-fayette-sol` et `loin-fayette-bordures-20`, et la borne du milieu de la chaussée, ôtée. `style.sel` 3. Paquet 1 755 284 octets. À poser ici (B1014) : deux commerces du relevé de la rue La Fayette, à droite, sur la façade sans commerce de 80 à 93 m. Détail et mesures : `fayette.md`, étape 5.
+
+Paquet v7 (fusion du 27 déc., 1 780 724 octets) : v6 plus la vue lointaine de `fayette` et la rue La Fayette ouverte au bout. 41 appels pour 40 : `loin-garnier-*` (11 maillages) et `loin-fayette-*` (3) s'ajoutent. Ni exception ni changement de dessin n'ont été décidés à la fusion : `budget-appels` et `t559-raccord` restent rouges, à trancher.

@@ -26,43 +26,38 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
-| T581 | (owner, 27 Dec, his photo) `havre`: glass bubble, pit, granite slabs of the cour de Rome | review | builder-visual | `havre.md`, T581; frame time not measured |
-| T627 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places, one after the other): `docs/lieux/maubeuge.md` | doing | orchestrator | Branch `claude/charming-gauss-d1gxvh`. Flat, cars, no Invader, Lariboisière finished, no train |
-| T651 | `fayette` v5: ground, façades, shops done; now the link with `opera` | doing | builder-visual | T627. State of each place: `docs/lieux/<nom>.md`; leftovers: « Restes » of `maubeuge.md` |
-| T652 | `peletier` v4: ground, heights, 26 surveyed shops, B949 floors done (`peletier.md`); left: notables, link | review | builder-visual | T627 |
-| T653 | `maubeuge1` v2: ground done; now façades and shops | doing | builder-visual | T627 |
-| T654 | `maubeuge2` v2 hors jeu. Étape 2 (volumes, lumière, sol) : couloir de bus tracé après le coude, 11 baies creusées côté pair, 13 voitures dedans (27 avant, dans la file), fronts par immeuble : 45 façades à 0,66 m en moyenne de la BD TOPO (2,20 avant), partie droite à l'ombre des immeubles impairs (absente en v1), pignon du carrefour repris (`angles_arrondis`). 1 110 172 octets, 23 716 triangles, 22 appels. Reste : square de Maubeuge, façades, commerces, raccord (`docs/lieux/maubeuge2.md`) | review | builder-visual | T627 |
-| T655 | `maubeuge3` v2: ground done; left: crossing, façades, shops, link | todo | builder-visual | T627 |
-| T656 | `maubeuge4` v1; now volumes and recent façades | doing | builder-visual | T627 |
-| T650 | Server beyond 2,000 m (B913): `PORTEE_M` 3,500 (positions, climbs), `ZONES_PROTO` 9; Maubeuge fiches need `proto: 9`. Remains: redeploy the server once the places are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T627 |
-| B943 | `fayette`: bare corner wall (`angles_arrondis`) | review | | T651 |
-| B948 | Shop names of the Maubeuge places: search homonyms, replace the common ones | review | builder | T627. `fayette` v4: names searched, 12 changed; 135 of sud and `peletier` unsearched (B962). INPI not reachable. |
+| T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places, one after the other): `docs/lieux/maubeuge.md` | doing | orchestrator | Branch `claude/charming-gauss-d1gxvh`. Flat, cars, no Invader, Lariboisière finished, no train |
+| T651 | `fayette` in play, linked to `opera` (`fayette.md`, step 5); leftovers: « Restes » of `maubeuge.md` | review | builder-visual | T710. Fusion of main: `opera` v7 |
+| T652 | `peletier` in play; street open from boulevard Haussmann to the viaduct (`peletier.md`) | review | builder-visual | T710 |
+| T653 | `maubeuge1` in play (`maubeuge1.md`) | review | builder-visual | T710 |
+| T654 | `maubeuge2` in play; gates driven at 8 and 14 m/s on the bench (`maubeuge2.md`) | review | builder-visual | T710 |
+| T655 | `maubeuge3` in play (`maubeuge3.md`) | review | builder-visual | T710 |
+| T656 | `maubeuge4` in play (`maubeuge4.md`) | review | builder-visual | T710 |
+| T650 | Server beyond 2,000 m (B913): `BORNE_M` 3,500 (positions, climbs), `ZONES_PROTO` 12, the six places at `proto` 12. Remains: redeploy the server once they are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T710 |
+| B1010 | `fayette`: bare corner wall (`angles_arrondis`) | review | | T651 |
+| B1011 | Shop names of the Maubeuge places: search homonyms, replace the common ones | review | builder | T710. `fayette` v4: names searched, 12 changed; 135 of sud and `peletier` unsearched (B962). INPI not reachable. |
 | B949 | Glazed office façade, plain ground floors | review | builder-visual | T651 |
 | B960 | Other Maubeuge fiches: turn on the T651 keys (`fiche.md`) | todo | | T651 |
 | B961 | `fayette`: step 3b leftovers (`fayette.md`) | todo | | T651 |
-| B952 | `maubeuge2`: façades, shops, small square, notables | todo | | T654 |
+| B1012 | `maubeuge2`: façades, shops, small square, notables | todo | | T654 |
 | B953 | `maubeuge2`: markings after the bend; roadway 6.1 m, parked cars bite the lane | todo | | T654 |
-| T653 | `maubeuge1` v2, `horsJeu` (`docs/lieux/maubeuge1.md`): heights per building vs BD TOPO (mean gap 0.70 m, was 3.44), bus and bike corridor, placette, bare corner wall given a facade, church tower redone from a photo, seen from s 116-134 (real, computed: 108-134). 34,791 triangles: 509 over the step's 2,000 (orchestrator decides: keep, or `portee` back to 35). Left: facades, shops, notables, life, link; raised placette floor, "BUS" paint | review | builder | T627 |
-| T653 | `maubeuge1`: same steps | doing | builder | T627 |
-| B943 | `fayette`: 5 m bare wall at the Pillet-Will corner | doing | | T651 |
-| B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | todo | | T627 |
-| B949 | Common glazed office façade, missing shop trades, repeated ground floors | doing | builder-visual | T651 |
-| T653 | `maubeuge1`: first pack, `horsJeu` (`docs/lieux/maubeuge1.md`); left: facades, link | review | builder | T627 |
-| T655 | `maubeuge3` : 1er paquet, hors jeu | review | builder | T627 |
-| T656 | `maubeuge4` : fiche et paquet v1, hors jeu (`horsJeu`), `lieu.mjs --neuf` sans ATTENTION. Reste : raccord avec `maubeuge3`, détail (B956). Ni iPhone ni rendu (`docs/lieux/maubeuge4.md`) | review | builder | T627 |
+| B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | todo | | T710 |
+| T620 | Opéra : B934, B935 (`garnier.md`) | todo | | |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
 | B886 | Rivoli railings: bars dashed from 6 m (alpha) | todo | | T580 |
 | B909 | (T593) `carrousel`: rebuild its far view of `louvre` after T594, then `tuileries` | todo | | T580 |
-| B911 | (T594) Body lying on a pyramid drawn flat | todo | | T580 |
-| B912 | (T594) Basin rims: three faces closed to wheels | todo | | Owner's choice |
+| B930 | Thin basin rim crossed at its corner (`louvre`) | todo | | T580 |
+| B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
 | B883 | Closed gate of `quai`: wall and road paler than open; `carrousel`, `carree` still cut from `louvre` v4 | todo | | T580 |
 | B878 | Quays: flat left-bank wall, repeated façades, small barges | todo | | T580 |
 | B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |
+| B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
+| T611–T695 (not T650–T656), T700–T705 | **Champs-Élysées jusqu'à l'Étoile** : en jeu, serveur à redéployer (niveau 11). La suite, dans l'ordre : `docs/lieux/champs-reste.md` ; à faire : T612, T615 | todo | | |
 | T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
 | T558 | **Notables around the square**: Rivoli front, Saint-Florentin done (T506) | doing | other session | With T504 (B876) |
-| T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Adjust, no rewrite, stay on WebGL2. Owner's limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Done: people (T73–T78, T83, T89), trees and sky (T80, T88), ground (T81), façades (T84). Since: T91–T95, T141, T250–T263, T272, T290–T297. Now: T295 (daylight), an independent look at the people |
+| T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
 
 ## Backlog (not ordered, not started)
 
@@ -311,8 +306,8 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B900 | (T570) Shops left out: Café Grenat, rue Auber, works at s 110–165 | todo |
 | B908 | (T575) Sit on the six `Salon` seats | todo |
 | B901 | (T570) `caches.py` for other full packs (`champs` done) | todo |
-| B923 | (T632) `fayette` first box must turn 31° from `opera`'s gate; Le Peletier photos missing | todo |
+| B923 | (T715) `fayette` first box must turn 31° from `opera`'s gate; Le Peletier photos missing | todo |
 | B898 | (T569) `brouillon.py`: shop on a wall under 7 m opens a hole (`vides` stale), fixed for `commerces_est` only | todo |
-| B914 | T627: no way to jump to a far place; ask the owner whether a menu "go to" is wanted (2.2 km from `opera`'s gate to the end of rue de Maubeuge) | todo |
-| B921 | (T631) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
-| B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 9 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
+| B914 | T710: no way to jump to a far place; ask the owner whether a menu "go to" is wanted (2.2 km from `opera`'s gate to the end of rue de Maubeuge) | todo |
+| B921 | (T714) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
+| B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |

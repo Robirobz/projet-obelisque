@@ -1,4 +1,4 @@
-// T651, étape 3 bis (B943, B949) : l'angle arrondi de la rue Pillet-Will a sa façade (`style.angles_arrondis`, `tools/lieux/commun/angles.py`),
+// T651, étape 3 bis (B1010, B949) : l'angle arrondi de la rue Pillet-Will a sa façade (`style.angles_arrondis`, `tools/lieux/commun/angles.py`),
 // et l'immeuble récent de s 277 à 310 côté D est vitré (`style.recents`, `tools/lieux/commun/facade_recente.py`).
 // Échoue sur `fayette` v4 : aucun mur à l'angle (le noyau nu de l'immeuble), et une façade de pierre sans relief de métal.
 import fs from 'node:fs';
@@ -23,7 +23,7 @@ describe('T651 : angles arrondis et immeuble récent de la rue La Fayette', () =
     expect(style.angles_arrondis).toBe(true); expect(style.variantes).toBe(true); expect(style.rdc_sobre).toBe(true); expect(style.recents.length).toBeGreaterThan(0);
   });
 
-  it("B943 : des pans de façade suivent l'angle arrondi d'une rangée à l'autre, et le paquet les porte jusqu'à la corniche", async () => {
+  it("B1010 : des pans de façade suivent l'angle arrondi d'une rangée à l'autre, et le paquet les porte jusqu'à la corniche", async () => {
     // `rangees.json` : les fronts que la construction a dessinés. Avant, les deux rangées s'arrêtaient à 5 m l'une de l'autre, sans rien entre elles
     const R = JSON.parse(fs.readFileSync(new URL('../../tools/lieux/fayette/rangees.json', import.meta.url), 'utf8')).rangees.map(r => [lieu(r[0], r[1]), lieu(r[2], r[3])]);
     const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), pans = R.filter(([a, b]) => d(a, ARC) < 4.2 && d(b, ARC) < 4.2 && d(a, b) >= 1.6);

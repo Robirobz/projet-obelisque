@@ -16,7 +16,7 @@ export const cat = nom => { const z = ZONES.find(q => q.nom === nom); if (!z) th
 export const depuis = (nom, s, d) => { const c = cat(nom); return [c.x + c.nx * s + c.ny * d, c.y + c.ny * s - c.nx * d]; };
 /** T655 : la distance de (x, y) à la plus proche façade DESSINÉE d'une vue lointaine de la porte du lieu `nom` (`loin-<nom>-*` du parent,
  *  `repli-*` du lieu : volumes en couleurs de sommet et murs, sans le sol ni les feuillages) et le nom de son maillage : [m, nom] ; Infinity si
- *  aucune n'est dessinée. Les sommets sont pris là où la matrice du maillage les dessine (B992) : pendant le chantier d'un lieu ses maillages
+ *  aucune n'est dessinée. Les sommets sont pris là où la matrice du maillage les dessine (B1017) : pendant le chantier d'un lieu ses maillages
  *  sont visibles deux images à l'échelle 1e-5, à l'origine (envoi des tampons), donc pas près de la voiture. */
 const points2 = new WeakMap();
 export function facadeLointaine(nom, x, y) {

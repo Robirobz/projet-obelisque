@@ -75,3 +75,5 @@ Façades de l'atlas sculpté, `relief` plafonné à 1,5 : 48 162 triangles (51 7
 ## T571 (27 déc.)
 
 Paquet v9. Pignons taillés (`tronchet.md`, T571). Le dos des deux abris d'arrêt (y 139 et 284) était un panneau gris plein devant une vitrine ; c'est la glace des vitrines, déjà chargée : la vitre claire du Havre aurait coûté une texture (1 Mio) et 45 ko, au-dessus des deux plafonds. `caches.txt` refait. 2 073 056 octets (24 096 libres), 59 490 triangles au pire (510 libres), 36 appels, 23,0 Mio.
+
+Paquet v10 (fusion du 27 déc.) : rebâti sur `haussmann` v17 ; trois triangles du repli en moins. 2 073 012 octets.
