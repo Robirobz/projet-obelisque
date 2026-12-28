@@ -8854,3 +8854,24 @@ Les gens qui bougent sont compris. **Limite** : si le paquet arrive tard (résea
 **Coût** : 33 à 34 appels, 59 505 triangles au pire inchangés, 2 024 040 à 2 026 900 octets, +1 appel aux quatre vues regardées (59 à 64 appels). Temps d'image non mesuré.
 
 **Essais** : deux de plus dans `t580-grilles`, en échec sur v21. `t287` (témoin des haies basses) comptait les arceaux dans le feuillage : il les ôte maintenant aussi ; `tuileries.test` connaît la feuille `fer`.
+
+## T736 : devantures en haute définition près du joueur, le moteur (28 déc.)
+
+Contrat, règle et mode d'emploi : `docs/lieux/devantures-hd.md`. Aucun lieu n'a encore de `paquet.pres` dans cette tâche : le catalogue généré est inchangé.
+
+**Choix.** La règle (`pres.ts`) est une fonction pure appelée à chaque image, après la tranche de chantier des lieux ; elle écrit ses ordres dans les objets, sans allocation. L'échange passe par `recouper`, commun avec les annexes : les clés cachées d'un lieu sont celles de ses annexes et des devantures montrées, réécrites ensemble. `desinscrire` (`devant.ts`) est nouveau : la liste des matériaux suivis n'en perdait jamais, et une devanture chargée et rendue dix fois y aurait laissé ses textures.
+
+**Sonde dans le jeu** (rendu logiciel, `havre` seul au catalogue, deux paquets fabriqués avec les triangles mêmes des boutiques, hors du dépôt) :
+
+| | avant | après |
+|---|---|---|
+| copie exacte de la devanture simple, à 8 m | 81 appels, 149 844 triangles | 84, 149 844 |
+| même géométrie, texture à elle, à 8 m | 77 appels, 143 954 triangles | 80, 143 954 |
+
+Programmes : 123 avant tout chargement, 123 après chaque échange. Copie exacte : 115 points d'écart de plus de 8 niveaux entre avant et après, tous sur le personnage, contre 240 entre deux photos « avant » : l'échange ne se voit pas. Trois appels et non deux : le verre à deux faces est dessiné deux fois. En s'éloignant, la devanture à 66 m est rendue (sa texture et ses deux géométries aussi), celle à 38,6 m gardée. Ni erreur de page ni erreur WebGL.
+
+**Page** : 4 345 201 à 4 349 794 octets (`dist/index.html`, sur la base 9e1999a1).
+
+**Essais** : `t736-devantures-hd.test.mjs` (20). À chaque image, chaque devanture est ou simple ou proche, jamais les deux ni aucune. Dix-sept comportements retirés un à un font chacun tomber au moins un essai ; un dix-huitième (rendre à la fermeture du lieu, en plus de la règle) n'en faisait tomber aucun : il était en double, il a été ôté.
+
+**Non mesuré** : temps d'image, iPhone, vrai réseau lent. **À voir ensuite** : borner les devantures en mémoire à moins de 45 m avant d'en équiper toute une rue.
