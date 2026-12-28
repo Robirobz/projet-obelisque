@@ -30,6 +30,7 @@
         992
       ],
       "caches": {
+        "marge": 1.0,
         "pas": 2.0,
         "hauteurs": [
           0.5,
@@ -197,10 +198,10 @@
           580
         ],
         "dessin": {
-          "R": 1000,
-          "FOC": "0.25f",
-          "HORIZON": "0.5f",
-          "POINTS": 1
+          "R": 1680,
+          "FOC": "0.4f",
+          "HORIZON": "0.65f",
+          "SEUIL": 1
         }
       }
     }

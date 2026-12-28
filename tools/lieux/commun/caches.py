@@ -3,7 +3,7 @@
     python3 tools/lieux/commun/caches.py <lieu>        à refaire quand le bâti du lieu change ; puis les deux constructions d'usage
 
 Bâtit le lieu entier (au-dessus du plafond peut-être : l'échec de `lieu.py` ne compte pas ici), dessine ses maillages de tous les endroits où peut être la caméra (toute l'aire et 4 m autour, un œil tous les 3 m à quatre hauteurs jusqu'à
-7,5 m, et `YEUX_PLUS`, la rue du voisin ; T663 : `style.caches` de la fiche change le pas, les hauteurs, la marge, la finesse du dessin, ajoute les aires des voisins et une contre-épreuve), et note dans `<lieu>/caches.txt` la clef de chaque triangle jamais vu. `retirer` les ôte à la construction. Une clef est
+7,5 m, et `YEUX_PLUS`, la rue du voisin ; T663 : `style.caches` de la fiche change le pas, les hauteurs, la marge, la finesse du dessin, ajoute les aires des voisins et une contre-épreuve ; B1066 : `dessin.SEUIL` tient pour jamais vu ce qui ne couvre pas plus de ce nombre de pixels d'une image), et note dans `<lieu>/caches.txt` la clef de chaque triangle jamais vu. `retirer` les ôte à la construction. Une clef est
 celle des neuf coordonnées : une pièce déplacée ne correspond plus et reste dessinée, donc un fichier périmé coûte des triangles, jamais un trou. Demande `cc`.
 Une part du dessin par cœur libre, toutes sur le même fichier des triangles vus ; ce qui ne peut plus rien apprendre n'est pas dessiné (T717, caches_dessin.h) : le résultat est celui du dessin entier."""
 import base64, math, os, subprocess, sys, tempfile, zlib
@@ -101,7 +101,7 @@ def main(nom):
     reglages = ['-D%s=%s' % (k, v) for k, v in o.get('dessin', {}).items()]
     with tempfile.TemporaryDirectory() as d:
         vu = dessiner(d, 'caches', T, E, K == 0, reglages)                                             # clef nulle : rien à décider
-        if o.get('epreuve'): avant = vu; vu = dessiner(d, 'caches_epreuve', T, cameras(aire, *o['epreuve']), vu); print('%s : la contre-épreuve garde %d triangles de plus' % (nom, int((vu & ~avant).sum())))
+        if o.get('epreuve'): avant = vu; vu = dessiner(d, 'caches_epreuve', T, cameras(aire, *o['epreuve']), vu, [r for r in reglages if 'SEUIL' in r]); print('%s : la contre-épreuve garde %d triangles de plus' % (nom, int((vu & ~avant).sum())))
     r = np.setdiff1d(K[~vu], np.append(K[vu], 0)).astype('<u4'); open(fichier(nom), 'w').write(base64.b64encode(r.tobytes()).decode() + '\n'); print('%s : %d triangles jamais vus sur %d, de %d yeux' % (nom, len(r), len(T), len(E)))
 
 
