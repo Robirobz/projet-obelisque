@@ -314,6 +314,7 @@ Read in full before editing the paths that the table of `CLAUDE.md` sends here. 
 
 ## Files
 
+- `client/src/decor/gp.ts` (T733: Grand Prix barriers and start gantry, one hidden vertex-colour mesh, and its evening light); rules in `jeu.md`
 - `client/src/decor/pont-or.ts` (T562: the gilded bridge at the west end: outline in the far-city mesh, detail in `pont-dore`, shown under 320 m, 15 m margin: one more draw call near the avenue, none from the square; rules in `docs/lieux/champs.md`)
 - `client/src/decor/sorties-est.ts` (T501: the rue de Rivoli and the quay seen behind the closed east gates)
 - `client/src/decor/nuages.ts` (T436: drifting cloud shadows by day); rules in `lumiere.md`
