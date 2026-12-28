@@ -234,6 +234,10 @@ Paquet v16 et annexe `havre-pepiniere-v3`, découpés du paquet v13 entier (aucu
 - **Mesuré** (`node test/lieu.mjs havre`) : OK ; 59 760 triangles au pire sur 60 000 (59 735 en v15), 40 appels sur 40, 1 986 264 octets ; bout fermé 2 717 triangles ; annexe 98 536 octets (99 708), 0,54 Mio, 2 421 triangles.
 - **Limites** : 240 triangles de libres, aucun appel. Porte fermée et `pepiniere` à portée, vu de la cour de Rome : l'angle sud de la pointe (le pan de `pepiniere`) manque à la vue lointaine et un triangle flotte à sa droite ; cause et piste dans `pepiniere.md`, « T675 ».
 
+## T677, la pointe vue de la cour de Rome, porte fermée (27 déc., avec T679)
+
+Annexe `havre-pepiniere-v4` : `garder` (contour autour du pan coupé de l'angle sud de la pointe, que les yeux de la vue lointaine ne voient pas) et `ecarter` (le triangle de noyau du bout ouest du front sud de la rue de Rome, vers (-205 ; 1037), qui flottait à droite de la pointe) ; `fondre` verse le mur d'ombre du pan dans le lot des murs. 101 088 octets, 0,55 Mio, 2 506 triangles (2 421 avant) ; `havre` v16 inchangé à l'octet, 59 845 triangles au pire, 40 appels. Regardé par T682, porte fermée, de trois poses de la cour ((-272 ; 1143), (-256 ; 1112), (-252 ; 1098)) : le pan est là, plus de triangle flottant. Ces trois vues sont celles de `havre` v16, revues sur la v18. Reste, pour la prochaine découpe de `havre` : le bout de la rue de Rome est vide dans la vue lointaine (horizon pâle au ras du sol, bien visible de (-262 ; 1100)).
+
 ## T684, fusion de `main` : paquet v17 (27 déc.)
 
 `main` (v14, raccord `lazare`) et les rues de liaison (v14 à v16, porte vers `pepiniere`) partaient tous deux du v13. **v17 = le v14 de `main`, redécoupé par les annexes** (`lieu.py havre --annexes`) : les deux raccords sont là. Deux fontes de plus (`murs-dos-a` dans `-b`, `boutiques-relief` dans `volumes2`) rendent les deux appels que `lazare` a pris ; `annexe.py` perdait la première fonte quand un maillage en recevait deux (corrigé). La section « Raccord avec `lazare` » ci-dessous donne les chiffres du v14.
@@ -253,3 +257,7 @@ Livré : `havre` v17, `amsterdam` v10, `clichy` v9, `haussmann` v18, `augustin` 
 - **Au clavier** (sonde de travail, rendu logiciel) : cour de Rome, salle, sortie, passage, rue d'Amsterdam jusqu'à 60 m, retour dans la salle : jamais plus de deux lieux chargés ; seule attente, la porte de la salle au retour (elle ne charge que hors de vue de la rue ; 1,1 s dans l'essai, avec 1,5 s de téléchargement). En voiture, la porte d'`amsterdam` dans les deux sens à 55 km/h, dégâts 0. Au pire 79 appels et 177 850 triangles.
 - **Fond est de la rue de Liège** : rallongé de 2,6 m, son milieu passait dans la boîte de `fronts_au_voisin` et tout le fond disparaissait (`t660-amsterdam` rouge) ; rendu à sa longueur.
 - **Limites** : porte de `clichy` fermée, un coin d'horizon se voit encore au bout de la rue de Liège depuis (-290 ; 1591), le temps que `clichy` charge ; `havre` n'a plus que 378 triangles et un appel libres. Rien sur iPhone, aucune suite de rendu.
+
+## T682 : paquet v18 (27 déc.)
+
+La v17 de T684 gardait l'annexe `havre-pepiniere-v3`, sans la correction de T677. **v18 = v17 redécoupée**, annexe `havre-pepiniere-v5` tirée de `pepiniere` v12 (110 244 octets, 0,66 Mio, 2 504 triangles) ; `ecarter` élargi à toute la pointe Arcade / Rome, dont le nouveau pan de façade laissait une lame flottante dans le ciel. Regardé porte fermée, quatre poses de la cour : rien ne flotte. Contrôle : OK ; 1 984 368 octets, 40 appels sur 40, **59 999 triangles au pire sur 60 000**.
