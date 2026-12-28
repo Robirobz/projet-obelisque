@@ -97,8 +97,8 @@ LISTE = [
     # --- rue Vignon, côté ouest
     ('VO', 8, 14, 'europe', 'EXPOSITION', 'ecran', 'E', 'E', dict(c=(236, 238, 240), l=(30, 70, 170), bas=0.2)), ('VO', 36, 5, 'lafontaine', 'LAFONTE', 'optique', 'E', 'D', dict(c=(26, 38, 32), g='plume', dr='dr-besicles')),
     ('VO', 45, 7, 'choisi', 'Le Select Vignon', 'cafe', 'P', 'A', dict(st=(186, 78, 24), l=BLANC, g='main', t=(0.75,))), ('VO', 52, 5, 'parabotte', 'Paraboat', 'chaussures', 'E', 'D', dict(c=(22, 32, 28), l=BLANC, g='main')),
-    ('VO', 56.2, 3.4, 'cabinet', "DEBAYLE", 'vide', 'T', 'G', dict(c=(150, 34, 30), l=BLANC, pieces=('annonces',), fond='f-blanc')), ('VO', 61.5, 6, 'peio', 'Pierre Oteiza', 'rotisserie', 'P', 'G', dict(c=(120, 30, 28), f=(236, 232, 222), l=(190, 40, 36), g='main', pieces=('jambons', 'bocaux'), fond='f-bocaux')),
-    ('VO', 68.5, 6, 'bolmidi', 'MIDI BOWL', 'tables', 'T', 'D', dict(c=(24, 52, 38), cadre=OR)), ('VO', 77, 6, 'facettes', '58 FACETTES', 'bijoux', 'T', 'E', dict(l=(110, 104, 96), g='plume', cadre=(190, 160, 96))),
+    ('VO', 56.2, 3.4, 'cabinet', "DEBAYLE", 'vide', 'T', 'G', dict(c=(150, 34, 30), l=BLANC, pieces=('annonces',), fond='f-blanc')), ('VO', 61.5, 6, 'peio', 'Pierre Oteizac', 'rotisserie', 'P', 'G', dict(c=(120, 30, 28), f=(236, 232, 222), l=(190, 40, 36), g='main', pieces=('jambons', 'bocaux'), fond='f-bocaux')),
+    ('VO', 68.5, 6, 'bolmidi', 'MIDI BOWL', 'tables', 'T', 'D', dict(c=(24, 52, 38), cadre=OR)), ('VO', 77, 6, 'facettes', '58 FACÉTIES', 'bijoux', 'T', 'E', dict(l=(110, 104, 96), g='plume', cadre=(190, 160, 96))),
     ('VO', 82, 4, 'fleuret', 'SABLE', 'couteaux', 'E', 'E', dict(c=(140, 144, 144), l=(30, 32, 34))), ('VO', 85.6, 3.2, 'retouches', "BY ARTHUR", 'rideaux', 'T', 'A', dict(pieces=('tissus',))),
     ('VO', 89.6, 4.8, 'lotus', 'MAK THAÏ', 'comptoir-japonais', 'T', 'F', dict(c=(24, 30, 60), st=True)), ('VO', 94.6, 5, 'jonas', 'JONATHAN', 'optique', 'T', 'B', dict(g='plume')),
     ('VO', 104, 6, 'aldara', 'EDITH DARAS', 'bijoux', 'T', 'A', dict(g='plume')), ('VO', 111.5, 9, 'phare', "Shinko", 'comptoir-japonais', 'E', 'A', dict(st=(30, 30, 32), g='main', t=(0.75,))),
@@ -123,7 +123,7 @@ LISTE = [
     ('VE', 162, 5, 'rouefolle', 'LA ROUE LIBER', 'sport', 'T', 'D', dict(c=(24, 60, 50), l=BLANC, pieces=('velo',), fond='f-gris')), ('VE', 170, 4, 'azur', 'CASA ZUR', 'tables', 'T', 'F', dict(st=(40, 36, 40))),
     ('VE', 175.5, 6, 'marmite', 'Le Roi du Pot-au-Feu', 'brasserie', 'P', 'G', dict(c=(44, 30, 28), st=ROUGE, l=BLANC, g='main', pieces=('table1', 'comptoir'), fond='f-bistro')), ('VE', 183, 4, 'poivresel', 'SPICED', 'tables', 'T', 'G', {}),
     ('VE', 191, 5, 'hartmann', 'WILLMAN', 'mode', 'T', 'A', dict(c=N_)), ('VE', 199, 7, 'agence', 'AGENCE', 'vide', 'T', 'E', dict(c=(222, 206, 160), l=(110, 84, 40), pieces=('annonces',), fond='f-blanc')),
-    ('VE', 212, 8, 'poste', 'POSTE', 'banque', 'E', 'K', dict(c=(128, 128, 126), f=(250, 206, 40), l=(30, 50, 120), pieces=('guichet1', 'guichet2'))),
+    ('VE', 212, 8, 'poste', 'LA POSTA', 'banque', 'E', 'K', dict(c=(128, 128, 126), f=(250, 206, 40), l=(30, 50, 120), pieces=('guichet1', 'guichet2'))),
     # au nord de s 220 (Rosa Clarence, Welline, Coiffure Hélice) : la placette est dans le paquet `tronchet`, qui les dessine
     # --- rue Godot-de-Mauroy, côté ouest
     ('GO', 4, 7, 'finchley', 'FINSBERRY', 'chaussures', 'E', 'A', dict(c=N_, g='plume')), ('GO', 11, 5, 'civette', 'CIGARIUM', 'the', 'T', 'B', dict(c=(62, 32, 52))),
@@ -149,7 +149,7 @@ LISTE = [
     ('GE', 27, 4.6, 'vents', 'WORLD EXPRESS', 'voyages', 'T', 'C', dict(c=(110, 80, 84), l=BLANC, g='plume')), ('GE', 34, 4, 'charlot', 'Charly', 'or', 'T', 'E', dict(c=(200, 200, 196), f=(40, 60, 150), l=BLANC, g='main')),
     ('GE', 38.5, 4.6, 'creche', 'CRÈCHE', 'bebe', 'T', 'E', dict(c=(238, 240, 240), l=(40, 110, 190))), ('GE', 50, 6, 'garance', 'MARIE AKANEYA', 'comptoir-japonais', 'T', 'K', dict(p=True, l=(60, 56, 52), g='plume')),
     ('GE', 96, 6, 'semoule', "L'ATELIER DU KOUSKOUS", 'tables', 'T', 'C', {}), ('GE', 107, 5, 'clemence', 'Atelier Clémence', 'salonthe', 'T', 'G', dict(c=(90, 30, 64), l=BLANC, g='main')),
-    ('GE', 113, 4.6, 'gris', None, 0, 0, 0, {}), ('GE', 121.5, 6, 'parapluie', 'SMATI', 'vide', 'E', 'E', dict(p=True, st=(226, 212, 170), l=(120, 90, 40), pieces=('parapluies',), fond='f-sable')),
+    ('GE', 113, 4.6, 'gris', None, 0, 0, 0, {}), ('GE', 121.5, 6, 'parapluie', 'SMARTI', 'vide', 'E', 'E', dict(p=True, st=(226, 212, 170), l=(120, 90, 40), pieces=('parapluies',), fond='f-sable')),
     ('GE', 127.5, 5, 'delcourt', 'Cédric Delacourt', 'coiffure', 'T', 'E', dict(c=(214, 214, 212), l=(90, 90, 94), g='baton')), ('GE', 137, 5, 'lazuli', 'LAZEN PARIS', 'beaute', 'T', 'A', dict(st=(28, 28, 30))),
     ('GE', 143, 6, 'poule', 'PIQUE-POULE', 'rotisserie', 'E', 'E', dict(c=(232, 206, 96), l=(60, 50, 30))), ('GE', 150, 5, 'cedre', 'RANIA', 'tables', 'T', 'A', dict(g='plume')),
     ('GE', 159, 5, 'grains', "Les Petites Pépites", 'tables', 'T', 'D', dict(c=(24, 70, 50), l=(234, 223, 192), g='main')), ('GE', 166, 4, 'bolfumant', 'NOUILLE 2', 'comptoir-japonais', 'T', 'J', dict(c=(190, 40, 34))),
@@ -223,7 +223,7 @@ CONSOLES = ((135.9, 672.7), (131.2, 692.5), (123.4, 728.2), (114.7, 770.2), (105
 # nu, une dalle beige unie de 20 m de haut depuis (70 ; 668) en regardant vers l'est. Deux pans d'une travée percée, à la corniche du front voisin.
 FLANCS = (((96.1, 662.9), (92.6, 662.6), 19.9, 2), ((92.6, 662.6), (90.3, 659.6), 19.9, 2))
 # T672 : le front est de la placette, sur la rue Tronchet, s'écarte de l'axe de la rue Vignon de plus de 3 m : `rue_de` ne le reconnaissait pas et il gardait
-# deux maisons tirées au sort (dont une d'enduit blanc) ; son milieu, repère de la place. Il suit `MAISONS` : l'immeuble d'angle blond, puis la poste.
+# deux maisons tirées au sort (dont une d'enduit blanc) ; son milieu, repère de la place. Il suit `MAISONS` : l'immeuble d'angle blond, puis le bureau de poste.
 PLACETTE = (21.25, 895.6)
 Z_LANTERNE, FER, LAMPE = 7.2, (58, 60, 64), (250, 240, 214)
 

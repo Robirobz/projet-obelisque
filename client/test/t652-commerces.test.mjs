@@ -63,7 +63,7 @@ describe('T652 : commerces de la rue La Fayette (fin) et de la rue Le Peletier',
     expect(T.length).toBeGreaterThan(15);
     // une administration garde sa plaque lisse : aucun commerce à poser
     // T653, étape 5 : passé la porte de `maubeuge1`, le mur et ses quatre commerces sont à ce lieu (`t653-raccord.test.mjs`)
-    for (const l of T) for (const j of l.jeux.filter(q => q.nom !== 'plaque lisse' && !/copy-stop|bulles en tête|goutu|kriss/i.test(q.nom))) {
+    for (const l of T) for (const j of l.jeux.filter(q => q.nom !== 'plaque lisse' && !/copy-stop|billes en tête|goutu|kriss/i.test(q.nom))) {
       // le point du relevé est le milieu de l'immeuble : 8 m, plus la longueur que la ligne couvre
       n++; expect(POSES.some(p => p.nom && p.milieu && bas(p.nom) === bas(j.nom) && Math.hypot(p.milieu[0] - l.p[0], p.milieu[1] - l.p[1]) <= 8 + l.s1 - l.s0), `${j.nom}, s ${l.s0}`).toBe(true);
     }

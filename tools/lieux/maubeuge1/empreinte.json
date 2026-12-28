@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 8,
+  "version": 9,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -942,7 +942,7 @@
       60,
       84
      ],
-     "nom": "La Boutique du Dos",
+     "nom": "La Boutique du Dodo",
      "lettres": [
       244,
       244,
@@ -1196,7 +1196,7 @@
       30,
       40
      ],
-     "nom": "Moriss Immobilier",
+     "nom": "Morisse Immobilier",
      "lettres": [
       244,
       244,
@@ -1368,7 +1368,7 @@
       40,
       40
      ],
-     "nom": "BULLES EN TÊTE",
+     "nom": "BILLES EN TÊTE",
      "fond": [
       250,
       222,
@@ -1975,5 +1975,5 @@
    ]
   }
  },
- "sha256": "6a609ec0a2baebc9625540a0e08bc194f6b46ea35406772b756dac3bd80720ed"
+ "sha256": "557df71d3eee13d72d72fa390e5dae1aebf98737cb8ffc8c3ee61249e457d5fe"
 }

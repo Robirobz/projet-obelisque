@@ -98,7 +98,7 @@ Relevé T552, 26 décembre 2026, **mis à jour et posé par T570 le 27** ; règl
 | s 403–413 | 10 | banque | BNP Paribas | Banque | bandeau vert noir `#32373a`, panneaux blancs | guichets | T | photo 02/25, OSM 10/26 |
 | **Nord (x 14,2)** | | | | | | | | |
 | l'angle, s 46–50 | 5 | brasserie | Triadou Haussmann | Triadou Haussmann (réel) | l'angle du boulevard et de la rue de l'Arcade : stores lie-de-vin, lettres dorées ; le reste de sa façade est hors de vue | tables | E | photo 02/25, OSM 07/26 |
-| s 52–60 | 8 | vins | Nicolas | Ricolas | boiserie lie-de-vin `#260b0f` à l'ombre, écriture jaune | bouteilles, affiches | P | photo 02/25, OSM 09/26 |
+| s 52–60 | 8 | vins | Nicolas | Vinicolas | boiserie lie-de-vin `#260b0f` à l'ombre, écriture jaune | bouteilles, affiches | P | photo 02/25, OSM 09/26 |
 | s 61–71 | 10 | chaussures | Clarks | Clarke | noir, écriture blanche | souliers | T | photo 02/25, OSM 08/25 |
 | s 71–80, 88–92 | 13 | opticien | Afflelou | Affleloup | pierre beige, capitales blanches penchées, serrées | lunettes | E | photo 02/25, OSM 08/26 |
 | s 80–88 | 8 | soins | DJG Beauté | — | façade ordinaire | aucune | — | OSM 12/26 |
@@ -120,7 +120,7 @@ Relevé T552, 26 décembre 2026, **mis à jour et posé par T570 le 27** ; règl
 | (-49, 499) | 10 | banque | CCF | Banque | blanc, lettres noires | aucune | T | photo 04/25 |
 | (-20, 522) | 10 | sandwichs | Pret A Manger | Prêt à Ranger | noir, prune | comptoir | T | photo 02/25, OSM 12/26 |
 | s 506–522 nord | 16 | literie | Maison de la Literie | Maison de la Loterie | angle brun olive `#8c7f64`, capitales blanches | lits | E | photo 02/25, OSM 09/26 |
-| (33, 524) | 8 | biscuits | Puffy Cookies | Puffy Cookies (réel) | beige `#685546`, lettres rondes | biscuits | T | photo 07/25, OSM 02/26 |
+| (33, 524) | 8 | biscuits | Puffy Cookies | Puffin Cookies | beige `#685546`, lettres rondes | biscuits | T | photo 07/25, OSM 02/26 |
 | (35, 528) | 16 | restaurant | L'évasion | L'évasion (réel) | bandeau brun rouge `#4b3630`, minuscules blanches | bouteilles | E | photo 07/25 |
 | s 525–540 nord | 15 | pharmacie | Pharmacie Rogé Cavaillès | Pharmacie | boiserie gris lilas, lettres vertes, croix | présentoirs | E | photo 02/25 |
 | s 540–558 nord | 18 | vins | Augé | Augé (réel) | longs stores noirs `#1c1b1f`, lettres blanches, bois sombre, tonneaux | bouteilles jusqu'au plafond | P | photo 02/25, OSM 11/25 |

@@ -2,7 +2,7 @@
   "//": "T652. Rue La Fayette (suite, de la porte à s 311) puis rue Le Peletier jusqu'à la porte de `maubeuge1` (s 606). Dessin dans le repère de la rue La Fayette (y = la rue, x vers le sud-est) ; Le Peletier part à gauche, à 52 degrés, vers y = 198.",
   "rang": 31,
   "paquet": {
-    "version": 10,
+    "version": 11,
     "constructeur": "croisee",
     "releve": {
       "bbox": [
@@ -431,7 +431,7 @@
             50,
             104
           ],
-          "nom": "Atelier NA",
+          "nom": "Atelier NB",
           "lettres": [
             240,
             238,
@@ -466,7 +466,7 @@
             34,
             38
           ],
-          "nom": "Gontran",
+          "nom": "Goûtran",
           "lettres": [
             222,
             186,
@@ -586,7 +586,7 @@
             56,
             118
           ],
-          "nom": "Color Forever",
+          "nom": "Color Fever",
           "lettres": [
             250,
             246,

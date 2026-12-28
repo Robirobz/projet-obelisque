@@ -96,7 +96,7 @@ ER.RUE.update({
     'p-tournure': E('Attitude Diffusion', PIERRE, FER, 'main', 0.18, 0.16, 0.2), 'p-tbmer': E('TBZ', CLAIR, (30, 60, 170), 'baton', 0.26, 0.3, 0.2), 'p-consulat': E('CONSULAT', (206, 196, 174), (64, 58, 50), 'plume', esp=0.34),
     'p-eclair': E('FlashDance', (206, 178, 138), (50, 40, 34), 'baton', 0.18, 0.18, part=0.7), 'p-atlantoise': E('OCÉANIE', (60, 64, 70), BLANC, 'plume'), 'p-seoul': E('KOREAN COSMETIC', (40, 90, 190), BLANC, 'baton', 0.18, 0.26),
     'p-oeilneuf': E('NEW REGARD', CLAIR, SUIE, 'baton', 0.18, 0.34), 'p-fleurs': E('FLEURS ST LAZARE', (244, 206, 50), SUIE, 'baton', 0.22, 0.34), 'p-medical': E('CENTRE MÉDICAL', (190, 206, 214), (56, 86, 118), 'baton', 0.18, 0.3),
-    'p-optique3': E('OPTIQUE ST LAZARE', SUIE, BLANC, 'baton', 0.24, 0.3), 'p-audition2': E('AUDITION', SUIE, BLANC, 'baton', 0.2, 0.3), 'p-poste': E('POSTE', PIERRE, (24, 36, 110), 'baton', 0.24, 0.34),
+    'p-optique3': E('OPTIQUE ST LAZARE', SUIE, BLANC, 'baton', 0.24, 0.3), 'p-audition2': E('AUDITION', SUIE, BLANC, 'baton', 0.2, 0.3), 'p-poste': E('LA POSTA', PIERRE, (24, 36, 110), 'baton', 0.24, 0.34),
     'p-laser': E('SOINS LASER', CLAIR, (110, 112, 116), 'baton', 0.17, 0.34), 'p-parvis': E('LA COUR DE ROME', VERMILLON, CREME, 'plume'),
     # rue de Rome
     'p-assurance3': E('GMT', PIERRE, (26, 60, 140), 'baton', 0.2, 0.3), 'p-banque3': E('BANQUE', PIERRE, (24, 34, 110), 'plume', esp=0.34), 'p-balancier': E("Atelier R. de Febres", (120, 122, 124), (30, 30, 32), 'main', 0.18, 0.16, 0.2),

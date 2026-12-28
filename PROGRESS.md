@@ -8535,6 +8535,16 @@ Fusion de `main` (T721, T722) dans la branche de T709 à T714. Sources résolues
 - **Au pire par lieu** (`lieu.mjs`) : triangles `mathurins` 40 352, `augustin` 59 560, `tronchet` 55 334, `madeleine` 59 512, `royale` 36 556, `vignon` 58 485 ; appels inchangés (26, 42, 39, 47, 30, 27) ; aucun plafond relevé.
 - **Vu en jeu** (sonde, rendu logiciel, photos et personnages chargés), bouche Tronchet et carrefour Pasquier, porte fermée puis ouverte : mêmes noms dans les deux états, 94 appels et 207 396 triangles au plus sur dix-sept vues. Restent, déjà là avant la fusion : la bande peinte est plus claire que la vraie devanture au nord de la bouche Tronchet ; porte ouverte, le bandeau blanc de Marionneau s'arrête au bout du nom, 1,4 m avant l'angle (coupe de `mathurins` sous `tronchet`).
 - **Non lancé** : suites de rendu, vitest entier. **Non vérifié** : iPhone, temps d'image, nuit ; le bout fermé de `vignon` dans `tronchet`, en jeu.
+- **Suite, même jour** : fusion de la reprise de T722 (22 noms de plus, fa3cf022). `augustin` v20, `vignon` v10, `tronchet` v24 (les enseignes de `vignon` lues de sa porte fermée) et `tronchet-vignon` v4 ; `mathurins`, `madeleine`, `royale` rebâtis sans un octet d'écart. Enseignes seules.
+### T722, reprise après relecture (28 déc. 2026)
+
+- **Noms** : 22 noms à une ou deux lettres du vrai (19 marqués « (réel) » à tort, La Poste absente de la table, Pitaya et Nicolas dont le premier nom de jeu disait autre chose). La table passe de 415 à 435 paires ; 410 lignes « (réel) » restent. Liste : table unique de `docs/lieux/commerces.md`.
+- **« (réel) » revus** : les noms douteux cherchés un par un sur le web, les autres seulement relus. Plusieurs boutiques à Paris mais nom gardé, à trancher : Jordan Malka (nom de personne), Slice Pizza Club, Kokuban. Rien trouvé sur Rew Immobilier ni Le Comptoir du Cachemire. INPI non consulté.
+- **Règle** (`marques.mjs`, `fauteLigne`) : « (réel) » refusé sur une ligne qui dit chaîne, franchise ou réseau ; une marque de la table est retrouvée parmi plusieurs noms. Vérifié en remettant chaque faute dans `commerces.md` : l'essai « dans tous les tableaux » échoue à chaque fois.
+- **12 paquets rebâtis**, version +1 : `amsterdam`, `augustin`, `clichy`, `fayette`, `malesherbes`, `maubeuge1` à `3`, `peletier`, `pepiniere`, `rivoli`, `vignon`. Comparés maille par maille à ceux d'avant : l'atlas `boutiques` et les mailles `*-boutiques*` changent, elles seules, et parmi leurs sommets seuls ceux des enseignes bougent (8 à 24 par maille, entre 2,8 et 3,8 m de haut). La reconstruction faisait encore dériver des vues lointaines et des sols de huit lieux (`repli-*`, `loin-*`) et `augustin-pierre` : repris tels quels de l'ancien paquet. Aucun paquet voisin ne recopie une de ces enseignes.
+- **Tailles** : de -88 octets (`peletier`) à +1 708 (`pepiniere`). Même nombre de mailles et de triangles ; l'atlas de `vignon` prend 32 lignes de plus (1024 × 1056).
+- **Piège** : monter la version de plusieurs lieux d'un coup casse la construction, chacun lisant le paquet de son voisin sous son nouveau numéro ; renommer d'abord les anciens paquets, puis `lieu.py … --tours`.
+
 ## T723 : ombres cuites calculées d'un coup (28 déc. 2026)
 
 - **Avant** : `Ombres.a_l_ombre` (`tools/map/zones_outils.py`) comparait un point aux boîtes une par une. Jusqu'à 4 points, elle prend maintenant toutes les boîtes d'un coup (`peu`) ; au-delà, la boucle d'avant.
@@ -8592,3 +8602,7 @@ Secondes par lieu, 4 à la fois, une seule mesure (bruit de plusieurs secondes ;
 - Vu (Chrome logiciel, 667 × 375, `?zones=1`, sonde hors dépôt) : carte, carte de confirmation, arrivée aux deux portes avec ENTRER, départ depuis une voiture, Étoile, cour du Louvre depuis une autre zone, paquet d'Amsterdam refusé (on reste à l'Étoile), retour sur la place ; aucune erreur de page. Paquets et caches coupés ensemble : départ habituel. Sous `#test` sans boucle, ciel noir au loin (la voûte suit `imageDesZones`) ; sous `#boucle`, ciel normal.
 - Page, avant la fusion de `main` : 4 319 388 → 4 328 285 octets (+8 897 ; gzip +3,3 ko). Aucun objet WebGL.
 - Non vérifié : iPhone ; deux téléphones ; serveur en ligne ; temps d'image et appels de dessin (aucune suite de rendu lancée) ; vitest entier.
+
+## Personnes réelles autorisées et moto au numéro 20 (28 déc., PR 275)
+
+Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/personnes-autorisees.md`, `.github/CODEOWNERS`), puis la fusion de la PR 275 : la moto de course reprend la livrée noire et bleue au numéro 20, première ligne de la liste. `moto-livree.test.ts` exige maintenant cette ligne et ces teintes, et plus rien de la livrée de T170. Vu en jeu sur deux vues, moto conduite. Aucun essai de rendu lancé, rien vu sur iPhone.

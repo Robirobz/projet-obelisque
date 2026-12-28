@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 8,
+  "version": 9,
   "constructeur": "magenta",
   "releve": {
    "bbox": [
@@ -960,7 +960,7 @@
       44,
       110
      ],
-     "nom": "Açai & You",
+     "nom": "Açai & Youpi",
      "lettres": [
       246,
       240,
@@ -1157,7 +1157,7 @@
       150,
       160
      ],
-     "nom": "Koala Pressing",
+     "nom": "Koala Dressing",
      "lettres": [
       250,
       250,
@@ -2033,5 +2033,5 @@
    ]
   }
  },
- "sha256": "03cea1a333369ed83f64df779594080c454ca3b01675953d37d1531d64387f1a"
+ "sha256": "010e813b8025316da2164133e30ed4d0ee06e07f0fc930c55e41d0871ef95fc9"
 }
