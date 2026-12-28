@@ -50,7 +50,11 @@ describe('devant une barrière fermée', () => {
       if (retenue) { const f = partPermise(s.x, s.y, s.vx, s.vy, ecartV(s) + rayonV(s), [p], DT); s.vx *= f; s.vy *= f; }
       stepCar(s, { steer: 0, throttle: 1, brake: 0, handbrake: false }, c, DT); pire = Math.max(pire, s.hit);
     }
-    const reste = p.s - ((s.x - p.x) * p.nx + (s.y - p.y) * p.ny) - ecartV(s) - rayonV(s);
+    let reste = p.s - ((s.x - p.x) * p.nx + (s.y - p.y) * p.ny) - ecartV(s) - rayonV(s);
+    // T710 : à une porte en biais (`mathurins`, 20 degrés de la rue Tronchet), `s` est pris au bord le plus proche et la voiture touche plus loin : on
+    // mesure le jeu entre son cercle avant et le bord de l'aire, dans les 40 degrés autour de la porte
+    if (ici >= 0) { const B = ZONES[ici].aire.map(boiteAire), fx = s.x + Math.cos(s.h) * ecartV(s), fy = s.y + Math.sin(s.h) * ecartV(s), a0 = Math.atan2(p.ny, p.nx); reste = Infinity;
+      for (let a = -0.7; a <= 0.7; a += 0.05) { let d = 0; while (d < 8 && dansZone(fx + Math.cos(a0 + a) * d, fy + Math.sin(a0 + a) * d, 0, B)) d += 0.02; reste = Math.min(reste, d - rayonV(s)); } }
     if (ici >= 0) fermerZone('essai', -2);
     return { pire, reste };
   };
