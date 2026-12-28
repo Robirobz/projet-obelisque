@@ -118,10 +118,11 @@ describe('T714 : à pied', () => {
   it('le trottoir de la grille, au coin du boulevard, est sans accroc ; et plus de barrière de côté une fois `augustin` montré', () => {
     const T = triangles(P.mathurins.seul, m => m.nom.includes('mobilier'), 'augustin'), cote = (x, y, z) => { const [u, v] = uv(x, y); return u > 4.4 && u < 4.8 && v > -1.6 && v < 4.6 && z > 0.2 && z < 1.1; };
     expect(T.filter(t => touche(t, cote)).length).toBe(0); expect(triangles(P.mathurins.seul, m => m.nom.includes('mobilier')).filter(t => touche(t, cote)).length).toBeGreaterThan(5);
-    // du boulevard, le manche droit le long de la grille : un potelet d'`augustin` rejetait vers le bord de l'aire, sans issue
-    const coin = plus => [-6.9, -6.3, -5.9, -5.5].map(u => { const r = aller(pasquier(u, 8), pasquier(-6, -20), plus, ['augustin']); return r < 0.5; });
+    // du boulevard, le manche droit le long de la grille : un potelet d'`augustin` et un feu rejetaient vers le bord de l'aire, sans issue
+    const coin = plus => [-6.9, -6.3, -5.9, -5.5].map(u => { const r = Math.max(aller(pasquier(u, 8), pasquier(Math.min(u, -6), -20), plus, ['augustin']), aller(pasquier(Math.min(u, -6), -20), pasquier(u, 8), plus, ['augustin'])); return r < 0.5; });
     expect(coin([])).toEqual([true, true, true, true]);
-    const [px, py] = [-238.05, 947.18]; expect(coin([{ kind: 'box', x: px, y: py, hw: 0.07, hh: 0.07, ca: C, sa: S, z: 1 }])).toContain(false);
+// témoin : les deux poteaux ôtés, le potelet et le feu
+    const poteau = (x, y, e) => ({ kind: 'box', x, y, hw: e, hh: e, ca: C, sa: S, z: 1 }); expect(coin([poteau(-238.05, 947.18, 0.07), poteau(-237.78, 945.49, 0.1)])).toContain(false);
     // les deux paquets posaient chacun leur potelet, à 15 cm l'un de l'autre
     const bornes = n => P[n].seul.sim.solides.filter(s => s.tag === 'zone-potelet').map(s => uv(s.x, s.y)).filter(([u, v]) => Math.abs(u) < 9 && Math.abs(v) < 3), A = bornes('augustin'); expect(A.length).toBeGreaterThan(0);
     for (const [u, v] of bornes('mathurins')) expect(Math.min(...A.map(([a, b]) => Math.hypot(a - u, b - v)))).toBeGreaterThan(1.3);

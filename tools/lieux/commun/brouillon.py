@@ -720,7 +720,7 @@ class Brouillon:
             u = np.array(b) - np.array(a); l = np.hypot(*u); u = u / l; v = np.array([-u[1], u[0]])
             for bout, s in ((np.array(a), -1), (np.array(b), 1)):
                 q = bout + u * s * 1.0 + v * 2.9 * s
-                if ici(*q) and self.ok(*q, 0.3): poser(*q, math.atan2(v[1], v[0]), 0.3, 'feu', 1); self.ombre(*q, 0.08, 0.08, 3.4, 0.6)
+                if ici(*q) and self.ok(*q, 0.3) and all(math.dist(q, z[:2]) > z[2] for z in self.st.get('sans_feux', [])): poser(*q, math.atan2(v[1], v[0]), 0.3, 'feu', 1); self.ombre(*q, 0.08, 0.08, 3.4, 0.6)
                 for k in (-1.2, 1.2):
                     q = bout + u * s * 0.75 + v * k
                     if ici(*q) and self.ok(*q, 0.1, bord=1) and libre(*q): poser(*q, 0.0, 0.12, 'potelet')

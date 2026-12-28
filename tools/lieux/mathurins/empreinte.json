@@ -769,6 +769,13 @@
      199.2,
      0.5
     ]
+   ],
+   "sans_feux": [
+    [
+     79.35,
+     208.95,
+     0.6
+    ]
    ]
   },
   "annexes": [
@@ -1306,7 +1313,7 @@
    }
   ]
  },
- "sha256": "49f836e5c61880a20fa98a32c1a907db5bc8f4cbe83281584a6e12debb0ec9af",
+ "sha256": "b2784bd85d984ccfd080390fd48f48dd5f8e218020e44fb8e5e31cded8281a68",
  "annexes": {
   "mathurins-tronchet-v1.txt": "928d10660c4d00f984c304d9d7e7c0c38bf9a3c0d75c32d8f80ad6fb70723065",
   "mathurins-augustin-v2.txt": "30983f44440210fa62e19b3f787e6b8a78f3deae390bdb9c6f52942e56a8ab92"

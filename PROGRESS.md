@@ -8487,3 +8487,11 @@ Secondes par lieu (4 constructions à la fois, 4 cœurs, une seule mesure) :
 - **Marche, flèches tenues** (sonde hors dépôt, rendu logiciel, 844 × 390, `proches=0&hd=0`), quatre tronçons qui se recouvrent, trois navigateurs au plus : `opera` à `peletier` 629 m et retour 616, `peletier` à `maubeuge2` 655 et 642, `maubeuge1` à `maubeuge3` 720 et 720 (dont `maubeuge2` de sa porte à (965 ; 2075) et au-delà), `maubeuge3` au viaduc et à son bout 642 et 644. 34 à 92 appels, 60 444 à 165 342 triangles, aucun blocage, image noire ou erreur de page, deux lieux au plus. Quatre passes avant celles-ci ont buté : contre des bornes prises de face, entre une borne et une corbeille (B1026), entre une borne et une voiture garée ; le pilote de la sonde, qui tournait trop large ou reculait mal, a été corrigé, pas le mobilier.
 - **Fusion de `main`** (PR #289, `pepiniere`, `augustin` v16, `havre` v19) après la marche : conflits de texte et `voisin.py` (paramètres des deux côtés gardés) ; `maubeuge2` et `peletier` rebâtis avec l'outil réuni, identiques à l'octet.
 - **Non vérifié** : appels et triangles avec les gens proches et les photos ; nuit ; temps d'image ; iPhone ; en ligne (serveur à redéployer). Non lancé : suites de rendu, vitest entier.
+
+## T714 — `mathurins` corrigé après relecture et mis au catalogue (28 déc. 2026, builder-visual, branche locale `t714-mathurins`)
+
+Détail, mesures et limites : `docs/lieux/mathurins.md`, « T714 ». Clés neuves : `net`, `bande`, `paires` 2 (annexes, `docs/lieux/moteur.md`), `corbeilles_cote`, `voisin.ecarter` (`fiche.md`). Outil neuf : `tools/lieux/commun/bande.py`.
+
+- Une annexe bâtie avant la dernière coupe de son voisin est fausse sans qu'aucun essai ne le voie : `--tours` (T717) la refait. Regarder aussi chaque lieu montré seul.
+- Un maillage trié par centre de triangle laisse une moitié de panneau dès qu'un bord le traverse : quatre des défauts de la relecture (mur, barrière, sol, feuillages) viennent de là.
+- Pour vérifier qu'un essai échoue sur l'ancien paquet : le renommer et réécrire son numéro de version dans son en-tête, sinon la lecture le refuse avant l'essai.
