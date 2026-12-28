@@ -18,6 +18,10 @@ git config core.hooksPath .githooks
 
 Le réglage vaut pour le clone entier, tous ses worktrees compris ; une branche sans `.githooks/` n'a alors aucune garde.
 
+## Base de données
+
+La structure de la base (bases, tables) ne s'écrit que dans `server/schema.ts` et toute PR qui la change attend l'approbation de `@guillim` (`docs/domaines/livraison.md`, T728).
+
 ## Licence
 
 Le projet est sous licence MIT (`LICENSE`). En proposant une pull request, tu acceptes que ta contribution soit publiée sous cette licence.

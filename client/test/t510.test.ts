@@ -20,7 +20,7 @@ vi.mock('../src/decor/noel', () => ({ enNoel: () => H.noel, heureNoel: () => H.n
 vi.mock('../src/equipement', () => ({ construireEquipement: function* () { return { objets: [], debut: rien, fin: rien, poser: rien }; } }));
 vi.mock('../src/audio', () => new Proxy({}, { has: () => true, get: (_o, k) => (k === 'then' ? undefined : rien) }));
 vi.mock('../src/jeu/foire', () => ({ setAilleurs: rien }));
-vi.mock('../src/decor/efface', () => ({ viserSujet: rien }));
+vi.mock('../src/decor/efface', async vrai => ({ ...await vrai<object>(), viserSujet: rien }));
 vi.mock('../src/audio-noel', () => ({ hohoho: rien }));
 vi.mock('../src/jeu/plaquage', () => ({ busy: () => false }));
 vi.mock('../src/audio-foire', () => ({ cris: rien }));

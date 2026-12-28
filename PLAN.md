@@ -20,14 +20,15 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|
 | H7 | The game publishes itself at https://guillim.github.io/projet-obelisque/ (live since 23 Dec): try it on his iPhone. The card on his blog's `/about` opens that address | 23 Dec |
 | H8 | Render redeployed by him, level 14 (28 Dec). Louvre, Malesherbes, Pépinière, Mathurins, Vignon: `ab` run (rues Pasquier, de Sèze)? iPhone, night, two phones | 27 Dec |
-| H9 | List of allowed real people: turn on "Require review from Code Owners" and add himself to the bypass list (`livraison.md`) | 28 Dec |
+| H9 | "main protection": tick "Require review from Code Owners" and "Dismiss stale pull request approvals" (T728) | 28 Dec |
 
 ## Next (ordered)
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | doing | builder-visual | Owner's go, 28 Dec, with T710; merge once ready (owner). First: B874, B882, B886 |
+| T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | doing | builder-visual | Owner's go 28 Dec; merge once ready (owner) |
 | T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places): `docs/lieux/maubeuge.md` | review | builder-visual | Branch `claude/charming-gauss-d1gxvh`, level with `main` (PR #289). Open from boulevard Haussmann to the viaduct, one row per place below. Last pass 28 Dec: no player pocket left at the junctions, far views of the neighbours up to date, walked both ways. Left: « Restes ». Not run: rendering suites, whole vitest, iPhone |
+| T728 | Database structure needs @guillim (`livraison.md`) | review | builder | After H9 |
 | T720b | `npm run raccord -- <parent> <child>`: builds, judges the join (`controle.md`) | review | builder | 15 to 31 s without building; blocks, or only advises |
 | T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | review | builder-visual | T710 |
 | T652 | `peletier` v10, in play, linked to `fayette` and `maubeuge1` (`peletier.md`) | review | builder-visual | T710 |
@@ -47,7 +48,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T684 | `main` into the linking streets (`rues-liaison.md`) | review | builder | |
 | T616, T617 | `amsterdam.md` | doing | | |
 | T620 | Opéra : B934, B935 (`garnier.md`) | todo | | |
-| B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | doing | | T580 |
+| B874 | Tree before the camera: crown stays | review | | T580. It opens (`ouvre.ts`). Left: `ab`, iPhone |
 | B886 | Rivoli railings: bars dashed from 6 m (alpha) | review | | T580. Done: iron blended, `rivoli` v9 (40/40 calls), `rohan` v6: `louvre.md`. Frame time not measured |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | review | | T580. Done: a hidden neighbour yields when a closed barrier is within 40 m (`presse`); still 2 zones. Vitest: no wait at 1.5 to 14 m/s (was 1.5 to 4.6 s). iPhone, rendering tests, real car through the guichets: not verified |
 | B909 | (T593) `carrousel`: rebuild its far view of `louvre` after T594, then `tuileries` | todo | | T580 |

@@ -53,8 +53,8 @@ export function arbres(d: Decor): void {
     const N = trees.length, bc = new THREE.Color(), { opaque, carte, voute: voutMat, bois: boisMat } = matFeuillage();
     // T49 — le vent : couronnes et charpentières qui les portent ; sous 4,6 m le tronc ne bouge pas. Une seule horloge pour la place.
     ventFeuillage(boisMat, 't49-bois', 4.6, 8, VENT_ARBRES.houle, 0, 0, VENT_ARBRES.vite);
-    // T256 : un tronc entre la caméra et le joueur s'efface comme un fût (`efface.ts`), fourche comprise ; la voûte et l'image
-    // de sa couronne restent au-dessus. Sur le matériau du bois lui-même, proche et lointain : aucun programme de plus.
+    // T256 : un tronc entre la caméra et le joueur s'efface comme un fût (`efface.ts`), fourche comprise ; sa couronne s'ouvre
+    // quand elle passe devant lui (B874, `ouvre.ts`). Sur le matériau du bois lui-même, proche et lointain : aucun programme de plus.
     // T261 : nommé, le bois sert aux troncs du paquet d'une zone (cœur des bosquets des Tuileries, docs/domaines/zones.md)
     boisMat.name = 'bois-arbre';
     effacer(boisMat, EFFACE_TRONC[0], EFFACE_TRONC[1]);
