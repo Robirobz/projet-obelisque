@@ -6,7 +6,7 @@ import { HORS_JEU } from './lieu/index.mjs';
 import { mursDansLaRue, mursDe } from './lieu/murs-voisins.mjs';
 
 const ENTRE = l => `ne se touchent pas, le mur part quand ${l}, entre les deux, est montré`;
-/** Cas trouvés le 28 déc. et pas corrigés par T715 (autres lieux) : [points au plus, raison]. `T714` : corrigé en parallèle, peut tomber à 0. */
+/** Cas trouvés le 28 déc. et pas corrigés par T715 (autres lieux) : [points au plus, raison]. */
 const CONNUS = {
   // voisins directs : à corriger, un lieu à la fois
   'opera > garnier': [221, 'à corriger : loin-fayette-volumes dans la rue'], 'opera > fayette': [18, 'à corriger : murs de l\'angle, trois mètres'],
@@ -18,9 +18,7 @@ const CONNUS = {
   'haussmann > garnier': [582, ENTRE('opera')], 'haussmann > fayette': [137, ENTRE('opera')], 'havre > clichy': [40, ENTRE('amsterdam')], 'carrousel > rohan': [366, ENTRE('rivoli')],
   'carrousel > galerie': [488, ENTRE('louvre')], 'rivoli > carrousel': [1592, ENTRE('rohan')], 'rohan > tuileries': [2504, ENTRE('rivoli')], 'rohan > galerie': [122, ENTRE('louvre')],
   'garnier > fayette': [208, ENTRE('opera')], 'vendome > tuileries': [278, ENTRE('rivoli')], 'pepiniere > haussmann': [167, ENTRE('augustin')],
-  // `tronchet`, `mathurins` : T714
-  'tronchet > vignon': [43, 'T714 : loin-haussmann-mur'], 'haussmann > mathurins': [33, 'T714 : à mettre au `remplace` de mathurins'], 'havre > mathurins': [132, 'T714 : ' + ENTRE('pepiniere')],
-  'pepiniere > mathurins': [44, 'T714 : ' + ENTRE('augustin')], 'vignon > mathurins': [32, 'T714 : ' + ENTRE('tronchet')], 'mathurins > vignon': [31, 'T714 : ' + ENTRE('tronchet')]
+  'havre > mathurins': [132, ENTRE('pepiniere')], 'pepiniere > mathurins': [44, ENTRE('augustin')], 'vignon > mathurins': [32, ENTRE('tronchet')], 'mathurins > vignon': [31, ENTRE('tronchet')]
 };
 
 const LIEUX = await Promise.all([...ZONES, ...HORS_JEU].map(mursDe)), lieu = n => LIEUX.find(l => l.cat.nom === n);
@@ -32,7 +30,7 @@ describe('murs d\'un voisin dans la rue d\'un lieu ouvert (T715)', () => {
     const faux = Object.entries(trouves).filter(([k, r]) => compter(r) > (CONNUS[k]?.[0] ?? 0)).map(([k, r]) => `${k} : ${JSON.stringify(r)}`);
     expect(faux).toEqual([]);
   });
-  it('un cas connu qui a disparu quitte la liste', () => { expect(Object.keys(CONNUS).filter(k => !trouves[k] && !CONNUS[k][1].startsWith('T714'))).toEqual([]); });
+  it('un cas connu qui a disparu quitte la liste', () => { expect(Object.keys(CONNUS).filter(k => !trouves[k])).toEqual([]); });
   it('témoins : un pan en travers de la rue des Mathurins se voit, un pan dans une façade ou ôté par le lieu ouvert, non', () => {
     const V = lieu('vignon'), pan = (nom, ...s) => mursDansLaRue({ cat: { nom: 'essai' }, solides: [], murs: [{ nom, voisin: '', s }] }, V);
     expect(compter(pan('murs-dos', 31, 961.5, 64, 970))).toBeGreaterThan(100);

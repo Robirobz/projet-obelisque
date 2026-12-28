@@ -92,3 +92,7 @@ Paquets `mathurins` v8, `augustin` v18, `tronchet` v22 ; annexes `mathurins-augu
 - **Sondes** (rendu logiciel, 844 × 390) : à pied et au volant, aller et retour, sans arrêt ni choc ; au plus 129 appels en trajet (retour en voiture, (-199 ; 875)) et 236 517 triangles.
 - **Essai** : `t714-mathurins.test.mjs`, neuf cas ; huit échouent sur les paquets d'avant. `lieu/cadre.mjs` (caméra, T425) ôte maintenant ce qu'un voisin montré remplace, comme le jeu : il dessinait nos copies de la rue Tronchet par-dessus elle.
 - **Limites** : rien sur iPhone, temps d'image non mesuré ; la bande de `vignon` dans `tronchet` n'est chargée qu'une fois `vignon` au catalogue, pas vue en jeu.
+
+## T715 (28 déc.)
+
+`catalogue.remplace` porte `zone-haussmann-repli-murs-dos` : ce mur (x -39,7, y 926 à 938) barrait la rue quand `haussmann` est montré sans `tronchet`. Il reste dans le paquet d'`haussmann`, où il se voit de (-15 ; 957) tant que `mathurins` est fermé. Le cas (sans `tronchet`) est couvert par `t715-murs`, pas regardé en jeu.

@@ -37,4 +37,11 @@ describe('vignon après relecture (T715)', () => {
     const { paquet: place } = await charger('madeleine'), hauteurs = (p, noms) => new Set(noms.flatMap(n => triangles(p, n)).filter(t => { const z = t.map(q => q[2]), h = Math.max(...z) - Math.min(...z), x = t.map(q => q[0]); return h > 0.8 && h < 1.1 && t.every(q => q[1] > 671.4 && q[1] < 672.4 && q[0] > 48 && q[0] < 73.6) && Math.max(...x) - Math.min(...x) > 3; }).map(t => Math.round(Math.min(...t.map(q => q[2])))));
     const la = hauteurs(place, ['madeleine-murs']), ici = hauteurs(paquet, ['vignon-murs']); expect(la.size).toBeGreaterThan(1); expect([...la].sort()).toEqual([...ici].sort());
   });
+  it('à la bouche de la rue des Mathurins, le sol va jusqu\'à celui de `tronchet` (x 13,5) : pas de fente bleue au pied des façades', () => {
+    const [sol] = paquet.mailles.filter(m => m.nom === 'vignon-sol'), garde = triangles(paquet, 'vignon-sol').slice(0, sol.idx.length / 3 - sol.coupes.reduce((n, c) => n + c[1], 0));
+    const T = garde.filter(t => t.every(q => q[2] < 0.4 && q[0] > 5 && q[0] < 90 && q[1] > 900));
+    const pose = (x, y) => T.some(([a, b, c]) => { const d = (p, q) => (q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0]), u = [d(a, b), d(b, c), d(c, a)]; return u.every(v => v > -1e-3) || u.every(v => v < 1e-3); });
+    const vides = []; for (const x of [13.6, 13.9, 14.2]) for (const y of [925, 930, 935, 940, 945, 958.5, 959.5]) if (!pose(x, y)) vides.push([x, y]);
+    expect(vides).toEqual([]); expect(pose(12, 935), 'témoin : ce sol-là est à tronchet').toBe(false);
+  });
 });
