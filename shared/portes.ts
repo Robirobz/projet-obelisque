@@ -20,9 +20,9 @@ function bord(k: number, p: Porte, nx: number, ny: number): number {
   return Math.min(...[-1, 0, 1].map(t => {
     const dans = (s: number) => { const x = p.x + nx * s - ny * t, y = p.y + ny * s + nx * t; return k < 0 ? Math.abs(x) <= PLACE.halfW && Math.abs(y) <= PLACE.halfH : dansZone(x, y, 0, BOITES[k]); };
     // T709, T711 : on part de la porte, on recule jusqu'à la rue (12 m au plus), puis on va jusqu'au bord. Partir de 12 m derrière donnait dans les façades aux
-    // portes en biais de `vignon` ; et l'aire de `pepiniere` avance de 8 à 17 m chez ses voisins
+    // portes en biais de `vignon`
     let s = 0; while (s > -12 && !dans(s)) s -= 0.05;
-    while (s < 20 && dans(s + 0.05)) s += 0.05;
+    while (s < 6 && dans(s + 0.05)) s += 0.05;
     return s;
   }));
 }

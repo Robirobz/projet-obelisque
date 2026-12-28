@@ -76,7 +76,7 @@ describe('devant une barrière fermée', () => {
     }); });
     expect(n).toBeGreaterThanOrEqual(27);
     // mesuré le 28 déc. : `vignon`, 12 degrés rue des Mathurins et 50 rue Vignon ; `pepiniere`, 6 et 8 vers Saint-Augustin ; toutes les autres portes, droit devant
-    for (const [porte, a] of biais) expect([porte, a <= ({ vignon: 50, pepiniere: 8 }[porte.split(' ')[0]] ?? 0)]).toEqual([porte, true]);
+    for (const [porte, a] of biais) expect([porte, a <= ({ vignon: 50 }[porte.split(' ')[0]] ?? 0)]).toEqual([porte, true]);
   });
   it('à fond de loin (voiture 34 m/s, moto 62 m/s), et tournée vers elle à 4 m : aucun choc compté, ou excusé par le point heurté', () => {
     const p = COTES[ZONES.findIndex(z => z.nom === 'tronchet')][0];

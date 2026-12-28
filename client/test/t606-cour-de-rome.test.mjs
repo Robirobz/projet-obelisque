@@ -49,11 +49,11 @@ it('un seul lieu montré : le sol de sa vue lointaine ne couvre que ce que son p
 });
 
 it('les barrières de ville de chaque lieu partent avec son bout fermé là où l\'aire de l\'autre commence', () => {
-  // repère de la dernière boîte de la rue de la Pépinière (son bout, à 18,5 m du milieu, fait face à la cour) et bord sud-ouest de la rue Saint-Lazare
-  const pe = (x, y) => [(x + 267.714) * 0.8377 + (y - 1075.287) * 0.5461, (y - 1075.287) * 0.8377 - (x + 267.714) * 0.5461];
+  // repère de la dernière boîte de la rue de la Pépinière (son bout, lu au catalogue depuis T708, fait face à la cour) et bord sud-ouest de la rue Saint-Lazare
+  const [px, py, fin] = P.cat.aire[4], pe = (x, y) => [(x - px) * 0.8377 + (y - py) * 0.5461, (y - py) * 0.8377 - (x - px) * 0.5461];
   const ha = (x, y) => [(x + 255.7) * -0.8225 + (y - 1075.07) * -0.5688, (x + 255.7) * -0.5688 + (y - 1075.07) * 0.8225];
   const bas = (paquet, nom) => faces(paquet, nom, 1.3).map(t => [(t[0][0] + t[1][0] + t[2][0]) / 3, (t[0][1] + t[1][1] + t[2][1]) / 3]);
-  const bout = ([x, y]) => { const [l, t] = pe(x, y); return l > 18.7 && l < 20.4 && t > -7.9 && t < 10.5; };
+  const bout = ([x, y]) => { const [l, t] = pe(x, y); return l > fin + 0.2 && l < fin + 1.9 && t > -7.9 && t < 10.5; };
   const bord = ([x, y]) => { const [d, l] = ha(x, y); return d > 0.3 && d < 1.0 && l > 0.2 && l < 17.5; };
   expect(bas(P.paquet, 'pepiniere-mobilier3').filter(bout)).toEqual([]);
   expect(bas(PE, 'pepiniere-mobilier3').filter(bout).length).toBeGreaterThan(300);
