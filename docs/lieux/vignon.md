@@ -106,3 +106,4 @@ Mêmes numéros de paquets que T709 (jamais publiés) : `vignon` v8, `madeleine`
 - **Reste à cette bouche** : porte fermée, la rue finit à 40 m sur une maison à arcades qui s'efface à l'ouverture (seulement si `vignon` n'est pas encore chargé).
 - **Coûts** : `vignon` 27 appels, 22,3 Mio de textures, 1 628 440 octets ; `madeleine` 59 402 triangles, 47 appels (exception connue), 21,6 Mio, 2 058 108 octets ; `royale` 36 558, 30, 22,5 Mio ; `haussmann` 54 849, 39, 23,7 Mio ; `opera` 47 837, 39, 23,4 Mio. Au pire d'une vue dans les trajets : 145 appels, 310 280 triangles.
 - **Non vérifié** : iPhone, temps d'image, nuit, multijoueur ; aucune suite de rendu.
+- **Nom sur la carte** : « Rue Vignon » écrit en (42 ; 806) au lieu de (45 ; 793), où il changeait deux fois de côté sous un doigt qui tremble (essai `carte`), dès que le lieu est au catalogue.
