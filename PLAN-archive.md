@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 28 Dec: T720, place builds 5 times faster (35 places: 3,773 s to 746 s), packs identical byte for byte: the triangle loop of `voisin._voir` in Rust (`voir.rs`, Python loop kept without `rustc`), four Python tools that only compute their window or mask, `brouillon.passe` keeps its gates. Nothing changes in the game.
 
 - 27 Dec: T711 to T715, surveys of rue de Maubeuge and its link, documents only (`docs/details-maubeuge-*.md`, `details-fayette.md`).
 - 27 Dec: T581, `havre` v13, cour de Rome from the owner's photo: glass bubble, pit, granite slabs (PR #276). Frame time not measured.
