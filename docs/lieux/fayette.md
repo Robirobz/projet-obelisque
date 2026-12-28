@@ -116,3 +116,8 @@ Paquet v9 (fusion du 27 déc.) : rebâti avec les outils et `opera` v7 réunis ;
 - **Teinte du sol** à la ligne : `repli.clarte` [1.245, 1.205, 1.175] et `repli.clarte_trottoir` [1.127, 1.097, 1.1], réglés sur l'image du jeu. Trottoir à la ligne : 134, 128, 126 contre 135, 128, 128 côté `opera` (152, 151, 149 avant) ; chaussée 79, 73, 73 contre 83, 75, 79 (76, 71, 78 avant).
 - **Mesures** : 1 549 068 octets, 44 246 triangles au pire, 28 appels, 20,0 Mio. La vue de `peletier` perd 846 triangles : des bornes y recevaient un tronc d'arbre (outil de `main`, T609).
 - **Pas vérifié** : nuit, temps d'image, iPhone.
+
+## Dernière passe : poches du joueur, vues lointaines (T710, 28 déc., paquet v11)
+
+- **Poche au retour** : la seconde boîte commence 3,6 m plus tôt (y 8,4 au lieu de 12) ; son coin ouest dépassait la première, et le joueur qui rentrait vers `opera` s'y plantait en (405 ; 1140). L'arrêt noté en (435 ; 1119) était le bord sud du carrefour, abordé de face : l'essai prenait pour cap de la première boîte son grand côté, qui est en travers de la rue ; il prend maintenant celui de la porte.
+- Une borne de plus, le reste du mobilier du bord glisse de 0,1 m environ. 1 549 192 octets, 44 246 triangles au pire, 28 appels.

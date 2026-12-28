@@ -97,3 +97,9 @@ Rebâti parce que `maubeuge1` change (v5) : la vue lointaine lit son paquet, et 
 **Pas vérifié** : le retour `maubeuge2` à `peletier` à pied sur les derniers paquets (sonde bloquée au carrefour de Châteaudun ; faite entière, 684 m, sur les paquets d'avant la correction des façades, qui ne touche pas ces lieux) ; la voiture au jeu (banc seulement) ; nuit ; temps d'image ; iPhone ; en ligne (serveur à redéployer pour ouvrir ces lieux à plusieurs).
 
 Paquet v8 (fusion du 27 déc.) : rebâti sur `fayette` v9 ; seules les teintes du sol et des volumes du repli changent. 1 515 480 octets.
+
+## Dernière passe : poches du joueur, vues lointaines (T710, 28 déc., paquet v9)
+
+- **Virage** (748 ; 1506) : la première boîte va 5 m plus loin (y 201), son coin nord tombe dans la seconde. Essai rouge sur les boîtes d'avant.
+- **Portes** : deux boîtes de biais, sur les dix premiers mètres, passent de la largeur de `fayette` (20 m) à la nôtre (18,8 m) ; la seconde boîte a la largeur de `maubeuge1` et finit en face de lui (0,3 et 0,2 m de décalage avant).
+- **Vue lointaine** de `maubeuge1` tirée de son v7. 1 513 080 octets, 33 appels.

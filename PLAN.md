@@ -27,14 +27,14 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|---|---|
 | T595 | **Connecting streets** (priority): `rues-liaison.md` | doing | orchestrator | |
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
-| T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places): `docs/lieux/maubeuge.md` | review | builder-visual | Branch `claude/charming-gauss-d1gxvh`, `main` merged up to PR #285. No 31-place limit any more. `opera` 39 calls of 40; two missing shops, bare wall and ground hue at the La Fayette seam done (`fayette` v10). Server must be redeployed for level 14. Left: ground past the line changes when the gate opens (B1014). Not run: rendering suites, whole vitest, iPhone |
-| T651 | `fayette` in play, linked to `opera` (`fayette.md`, step 5); leftovers: « Restes » of `maubeuge.md` | review | builder-visual | T710. Fusion of main: `opera` v7 |
-| T652 | `peletier` in play; street open from boulevard Haussmann to the viaduct (`peletier.md`) | review | builder-visual | T710 |
-| T653 | `maubeuge1` in play (`maubeuge1.md`) | review | builder-visual | T710 |
-| T654 | `maubeuge2` in play; gates driven at 8 and 14 m/s on the bench (`maubeuge2.md`) | review | builder-visual | T710 |
-| T655 | `maubeuge3` in play (`maubeuge3.md`) | review | builder-visual | T710 |
-| T656 | `maubeuge4` in play (`maubeuge4.md`) | review | builder-visual | T710 |
-| T650 | Server beyond 2,000 m (B913): `BORNE_M` 3,500 (positions, climbs), `ZONES_PROTO` 12, the six places at `proto` 12. Remains: redeploy the server once they are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T710 |
+| T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places): `docs/lieux/maubeuge.md` | review | builder-visual | Branch `claude/charming-gauss-d1gxvh`, level with `main` (PR #285). Open from boulevard Haussmann to the viaduct, one row per place below. Last pass 28 Dec: no player pocket left at the junctions, far views of the neighbours up to date, walked both ways. Left: « Restes »; redeploy the server for level 14. Not run: rendering suites, whole vitest, iPhone |
+| T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | review | builder-visual | T710 |
+| T652 | `peletier` v9, in play, linked to `fayette` and `maubeuge1` (`peletier.md`) | review | builder-visual | T710 |
+| T653 | `maubeuge1` v7, in play; left: B1025 (`maubeuge1.md`) | review | builder-visual | T710 |
+| T654 | `maubeuge2` v7, in play, linked to `maubeuge1` and `maubeuge3` (`maubeuge2.md`) | review | builder-visual | T710 |
+| T655 | `maubeuge3` v7, in play, linked to `maubeuge2` and `maubeuge4` (`maubeuge3.md`) | review | builder-visual | T710 |
+| T656 | `maubeuge4` v5, in play, up to the viaduct (`maubeuge4.md`) | review | builder-visual | T710 |
+| T650 | Server beyond 2,000 m (B913): `BORNE_M` 3,500 (positions, climbs), `ZONES_PROTO` 14, the six places at `proto` 14. Remains: redeploy the server once they are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T710 |
 | B1010 | `fayette`: bare corner wall (`angles_arrondis`) | review | | T651 |
 | B1011 | Shop names of the Maubeuge places: search homonyms, replace the common ones | review | builder | T710. `fayette` v4: names searched, 12 changed; 135 of sud and `peletier` unsearched (B962). INPI not reachable. |
 | B949 | Glazed office façade, plain ground floors | review | builder-visual | T651 |
@@ -68,7 +68,7 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 
 | Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
 |---|---|---|---|---|
-| rue:maubeuge (La Fayette → viaduc) | `claude/charming-gauss-d1gxvh` | 95 % | `opera` → `fayette` → `peletier` → `maubeuge1` à `4` : tous faits | `haussmann` |
+| rue:maubeuge (La Fayette → viaduc) | `claude/charming-gauss-d1gxvh` | 100 % | `opera` → `fayette` (411 ; 1128) → `peletier` (623 ; 1356) → `maubeuge1` (741 ; 1598) → `maubeuge2` (884 ; 1920) → `maubeuge3` (1096 ; 2220) → `maubeuge4` (1355 ; 2559) : tous faits | `haussmann` |
 
 ## Backlog (not ordered, not started)
 
@@ -321,5 +321,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B898 | (T569) `brouillon.py`: shop on a wall under 7 m opens a hole (`vides` stale), fixed for `commerces_est` only | todo |
 | B914 | T710: no way to jump to a far place; ask the owner whether a menu "go to" is wanted (2.2 km from `opera`'s gate to the end of rue de Maubeuge) | todo |
 | B1021 | T710: between `opera` and `garnier`, seen from (415 ; 1055) towards 40°, a dark façade slab whose foot is cut on the slant stands in front of the corner building (already there before the merge) | todo |
+| B1025 | T710: steps of 0.35 to 0.55 m stop a player hugging the wall in `maubeuge1` (844 ; 1829) and `opera` (389 ; 1108): next rebuild of each (`maubeuge.md`) | todo |
+| B1026 | T710: bin and bollard 0.72 m apart stop a player walking between them (needs 0.84 m), 29 pairs in rue de Maubeuge, same street furniture elsewhere: widen in `brouillon.py`, apply at each rebuild (`maubeuge.md`) | todo |
 | B921 | (T714) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |

@@ -107,3 +107,9 @@ Toujours **hors jeu**. Détail, mesures, voiture et vues : `maubeuge3.md`, même
 - `fronts_net` : quatre boîtes (la rue tourne de 11,6 degrés dans le repère) ; les fronts s'arrêtent 4,87 m après la porte à gauche, 0,80 m avant à droite. `ouverts` [50 ; 400] : plus de façade de fermeture 34 à 37 m après la porte.
 - Les 48 commerces restent ici (le dernier, Intérim, finit 4,0 m après la porte, avant le mitoyen).
 - **Mesuré**, v5 puis v6 : 1 535 360 puis 1 543 068 octets (part de B980 tenue : `t654-vitrines`) ; 40 695 puis 41 171 triangles au pire ; 31 puis 37 appels ; 20,3 puis 20,4 Mio de textures. Aire : bord sud à -3,04 m (`maubeuge3.md`).
+
+## Dernière passe : poches du joueur, vues lointaines (T710, 28 déc., paquet v7)
+
+- **Porte de `maubeuge1`** : la première boîte tourne de 0,33 degré et finit en face de la sienne ; elle était 0,9 m trop à gauche, d'où un redan de chaque côté. Les murs sont maintenant à 1,3 m à gauche et 0,3 m à droite tout du long (0,45 à 1,22 et 1,17 à 0,56 avant).
+- **Porte de `maubeuge3`** : 1,7 cm de décalage rattrapé (0,01 degré).
+- **Vues lointaines** de `maubeuge1` v7 et `maubeuge3` v7. 1 525 404 octets, 37 appels.

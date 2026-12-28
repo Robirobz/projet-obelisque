@@ -104,3 +104,9 @@ Toujours **hors jeu** (ouverture après `fayette`, `peletier`, `maubeuge1` et `m
 ## T652 : en jeu, façade de fermeture ôtée (27 déc., paquet v6)
 
 La façade qui fermait le bord du cadre en travers de la rue (460 m dans le repère du lieu) se voyait et se traversait une fois le voisin ouvert : un point de plus dans `style.ouverts`. Reste identique. `peletier.md`, « étape 5 ».
+
+## Dernière passe : poches du joueur, vues lointaines (T710, 28 déc., paquet v7)
+
+- **Porte de `maubeuge4`** : la troisième boîte prend sa largeur (15,7 m au lieu de 14,2) et son axe ; `porte-maubeuge4` élargie à [-7,2 ; 8,5]. La façade de droite est à 0,1 m du bord, comme dans `maubeuge4`.
+- **Carrefour Magenta** : pan coupé au coin sud-ouest, de (-13 ; 357) à (-7,1 ; 343) ; au nord-est, le bord suit celui de la troisième boîte au lieu de laisser un coin fermé de 4,5 m sur 13 m sur le trottoir, où l'on se plantait en suivant la rue tout droit. Cinq boîtes : les deux dernières de la liste (bande de droite, pan coupé) ne sont pas des étapes de la rue.
+- **Vues lointaines** de `maubeuge4` v5 (rez-de-chaussée en pierre) et `maubeuge2` v7. 1 654 452 octets, 45 066 triangles au pire, 36 appels.
