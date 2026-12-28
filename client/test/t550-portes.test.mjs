@@ -29,8 +29,11 @@ describe('aux portes ouest, Madeleine, Tronchet et Havre, dans les deux sens', (
       expect([T.nom, r.chocs, r.arrive]).toEqual([T.nom, [], true]); // T582, T608 : aux carrefours (Madeleine, Tronchet, Haussmann) les voisines chargent ensemble, ailleurs deux lieux
       expect(r.lieux).toBeLessThanOrEqual(CHARGES_MAX);
       if (v === 8 || (v === 14 && !VIRAGE.includes(T.nom))) { expect([T.nom, r.frein]).toEqual([T.nom, 1]); if (!T.coude) expect(r.vmin, T.nom).toBeGreaterThan(v * 0.9); }
-      // un paquet n'est demandé qu'une fois
-      expect(new Set(H.demandes).size, `${T.nom} : ${H.demandes}`).toBeGreaterThanOrEqual(H.demandes.length - 1);
+      // un paquet n'est demandé qu'une fois ; T709 : la Madeleine a quatre voisines pour trois places (T608), un lieu qui a cédé la sienne est redemandé
+      // s'il revient devant : jamais plus de deux fois, et deux lieux au plus dans un trajet (les annexes suivent leur lieu)
+      const fois = new Map(); for (const d of H.demandes) fois.set(d, (fois.get(d) ?? 0) + 1);
+      const lieux = ZONES.map(nomPaquet).filter(n => fois.get(n) > 1), carrefour = H.demandes.some(d => d.startsWith('madeleine-v')) && ZONES.some(z => z.nom === 'vignon');
+      expect(Math.max(...fois.values(), 0), `${T.nom} : ${H.demandes}`).toBeLessThanOrEqual(2); expect(lieux.length, `${T.nom} : ${lieux}`).toBeLessThanOrEqual(carrefour ? 2 : 1);
     }
   }, 180000);
 });
@@ -42,9 +45,13 @@ describe('devant une barrière fermée', () => {
     if (ici >= 0) ouvrirZone({ nom: 'essai', aire: ZONES[ici].aire.map(boiteAire), solides: [], trottoirs: [] }, -2);
     // T608 : l'élan est pris dans l'aire du lieu : à la porte du boulevard Malesherbes, à 39 degrés de la rue, 36 m droit derrière elle tombent
     // hors de la chaussée, et la voiture y heurtait le bord avant la barrière
-    let elan = 0; while (elan < 36 && (ici < 0 || dansZone(p.x - p.nx * (elan + 1), p.y - p.ny * (elan + 1), 0, ZONES[ici].aire.map(boiteAire)))) elan++;
+    // T709 : devant la porte de `vignon` rue des Mathurins, la rue arrive à 19,5 degrés de la normale : 12 m droit derrière elle, puis la façade ; celle de la rue Vignon, à 65 degrés. L'élan suit
+    // alors la rue : la direction la plus longue à moins de 70 degrés de la normale, à une demi-largeur de voiture des murs, la voiture tournée vers la porte
+    const elanDe = (t, r) => { const c = Math.cos(t), z = Math.sin(t), nx = p.nx * c - p.ny * z, ny = p.nx * z + p.ny * c; let e = 0; while (e < 36 && (ici < 0 || dansZone(p.x - nx * (e + 1), p.y - ny * (e + 1), r, ZONES[ici].aire.map(boiteAire)))) e++; return { e, nx, ny }; };
+    let dir = elanDe(0, 0); if (dir.e < 20) for (let t = 1; t <= 70; t++) for (const g of [t, -t]) { const d = elanDe(g * Math.PI / 180, 1.3); if (d.e > dir.e) dir = d; }
+    const elan = dir.e;
     expect(elan, `élan ${ZONES[PORTES[k].b].nom} ${cote}`).toBeGreaterThanOrEqual(20);
-    const s = makeCar(p.x - p.nx * elan, p.y - p.ny * elan, Math.atan2(p.ny, p.nx), c === MOTO_CAR); s.vx = p.nx * v; s.vy = p.ny * v;
+    const s = makeCar(p.x - dir.nx * elan, p.y - dir.ny * elan, Math.atan2(dir.ny, dir.nx), c === MOTO_CAR); s.vx = dir.nx * v; s.vy = dir.ny * v;
     let pire = 0;
     for (let i = 0; i < 480; i++) {
       if (retenue) { const f = partPermise(s.x, s.y, s.vx, s.vy, ecartV(s) + rayonV(s), [p], DT); s.vx *= f; s.vy *= f; }

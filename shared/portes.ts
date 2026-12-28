@@ -19,7 +19,9 @@ const BOITES = ZONES.map(z => z.aire.map(boiteAire));
 function bord(k: number, p: Porte, nx: number, ny: number): number {
   return Math.min(...[-1, 0, 1].map(t => {
     const dans = (s: number) => { const x = p.x + nx * s - ny * t, y = p.y + ny * s + nx * t; return k < 0 ? Math.abs(x) <= PLACE.halfW && Math.abs(y) <= PLACE.halfH : dansZone(x, y, 0, BOITES[k]); };
-    let s = -12; while (s < 6 && dans(s + 0.05)) s += 0.05;
+    // T709 : 12 m droit derrière une porte en biais (`vignon`, rue des Mathurins), on est déjà dans les façades : on part du premier point de la rue
+    let s = -12; while (s < 0 && !dans(s)) s += 0.05;
+    while (s < 6 && dans(s + 0.05)) s += 0.05;
     return s;
   }));
 }

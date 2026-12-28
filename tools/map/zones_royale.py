@@ -98,7 +98,7 @@ def mobilier_nord(MR):
     MR.feu(42.7, NORD_Y + 0.5, -1); MR.feu(BOUCHE + 1.0, NORD_Y + PAN + 0.6, -1)
     for x in (-4.4, -3.4, 3.0, 6.0, 7.0, 36.4, 37.4, 43.0): MR.potelet(x, ESP_Y1 - 0.45)
     for x in (36.4, 37.4, 43.0): MR.potelet(x, NORD_Y + 0.45)
-    for x in (59.6, 63.9): MR.potelet(x, SZ.TROT_S - 0.45)                        # T709 : la traversée à l'entrée de la rue de Sèze
+    for x in (61.0, 63.9): MR.potelet(x, SZ.TROT_S - 0.9)                        # T709 : la traversée à l'entrée de la rue de Sèze
 
 
 def construire(S):

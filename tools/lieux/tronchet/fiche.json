@@ -923,6 +923,13 @@
         ]
       ],
       "blocs": 1,
+      "debouches": [
+        [
+          10,
+          866,
+          896
+        ]
+      ],
       "aplats_voisin": [
         "vignon",
         [
@@ -1230,6 +1237,14 @@
     ],
     "parent": "madeleine",
     "sansPlace": 0,
+    "masque": [
+      [
+        44,
+        662.3,
+        72,
+        673
+      ]
+    ],
     "repli": [
       "repli-eglise",
       "repli-eglise-dos",

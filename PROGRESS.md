@@ -8275,3 +8275,6 @@ Détail : `docs/lieux/rues-liaison.md` et `havre.md`, « T684 ». Moteur : le se
 
 `main` fusionné dans la branche des rues de liaison. Moteur : les blocs à `portee` (`main`) et les annexes / `cadrerZones` (nous) sont gardés tous deux, dans le jeu et dans `test/lieu/regles.mjs`. Rangs 26 à 29, `ZONES_PROTO` 13. Paquets : `augustin` v12, `tronchet` v20, `havre` = v17 de `main` (porte vers `pepiniere` laissée : 43 appels au lieu de 38 ; `t606-cour-de-rome` retiré, dans l'historique à 6d704ee6). `cadrerZones` passe avant `regarderDevant` dans `jeu/rendu.ts` (`t263` l'exige juste avant le tracé ; il échouait déjà sur la branche). Sonde (rendu logiciel, `zones=1&proches=0&hd=0`) à huit endroits de la Madeleine à la cour de Rome : 33 à 136 appels, aucune erreur de page. Non vérifié : iPhone, temps d'image, `multi`, `regression`.
 
+## T709 — la rue Vignon reliée à la place de la Madeleine (28 déc.)
+
+Détail, mesures et reste à faire : `docs/lieux/vignon.md`, « T709 ». Outils neufs : `tools/lieux/commun/seze.py`, `aplats.py`, `style.debouches` et `style.aplats_voisin` dans `brouillon.py`, `masque` au catalogue. Essai neuf : `client/test/t709-seze.test.mjs`.

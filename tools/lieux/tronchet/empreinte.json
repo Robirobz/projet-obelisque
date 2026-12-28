@@ -921,6 +921,13 @@
     ]
    ],
    "blocs": 1,
+   "debouches": [
+    [
+     10,
+     866,
+     896
+    ]
+   ],
    "aplats_voisin": [
     "vignon",
     [
@@ -1173,7 +1180,7 @@
    }
   ]
  },
- "sha256": "98d58248d2d8ced1f06b6ace465c827900b398b2e9eec70498c8e772651e35be",
+ "sha256": "3f2f39ab122d869025e2930cc00d59cf7d5c54eb4765cbee057e3807eb480802",
  "annexes": {
   "tronchet-mathurins-v1.txt": "466ae4fc9027b806626696f819ff1d62cc4f26d38cf93095a634a05494f4508c",
   "tronchet-vignon-v1.txt": "760ed783b911b3696a62538a264568af79a261bbfce59308497bb224e566921e",

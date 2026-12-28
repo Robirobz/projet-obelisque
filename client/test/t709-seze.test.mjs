@@ -2,6 +2,7 @@
 // Lit les paquets livrés et les fiches, pas le catalogue : `vignon` peut être hors du jeu. Avec `madeleine` v7 et `vignon` v7, tout échoue.
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { masquee } from '../src/zones/ecran';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
 
 const fiche = n => JSON.parse(fs.readFileSync(new URL(`../../tools/lieux/${n}/fiche.json`, import.meta.url), 'utf8'));
@@ -57,6 +58,12 @@ describe('T709 : la rue de Sèze sur la place de la Madeleine', () => {
     expect(n).toBeLessThan(2600);
     // rien du bout fermé de la place : aucune pièce de sa rue de Sèze au-delà de la porte
     expect(triangles(L, m => m.nom.startsWith('loin-') && !m.nom.endsWith('-sol'), null).filter(t => t.every(q => q[0] > PORTE + 0.3))).toEqual([]);
+  });
+  it('masque de la rue Tronchet : du coin nord-est, aucune ligne de vue n\'atteint son ouverture, et du reste de la place elle est dessinée', () => {
+    // la rue s'ouvre en y 662 de x -14,3 à 14,2 ; la maison en avancée va de x 14,2 à 38,7, de y 662 à 672,6
+    const c = fiche('tronchet').catalogue, [[x0, y0, x1, y1]] = c.masque;
+    expect(y0).toBeGreaterThan(662); expect(y1).toBeLessThan(674); expect(x0).toBeGreaterThan(38.7); expect(x1).toBeLessThan(73.4);
+    expect(masquee(c, 60, 667)).toBe(true); for (const [x, y] of [[60, 655], [30, 655], [0, 650], [0, 700], [76, 690], [100, 667]]) expect(masquee(c, x, y), `${x} ${y}`).toBe(false);
   });
   it('potelets : aux passages, aux coins et aux bouts seulement ; la file devant les façades de la rue de Sèze est partie', () => {
     const i = V.inst.find(q => q.nom === 'i-potelet'), l = []; for (let k = 0; k < i.poses.length; k += 5) l.push([i.poses[k], -i.poses[k + 2]]);
