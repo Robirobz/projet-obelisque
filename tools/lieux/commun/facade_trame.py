@@ -9,6 +9,8 @@ import math
 
 import numpy as np
 
+import vitre_sobre as VS
+
 CIEL, STORE, HALL = (150, 174, 204), (212, 208, 198), (120, 110, 94)
 DEFAUT = {'travee': 3.6, 'etage': 3.4, 'rdc': 4.4, 'large': 2.0, 'haut': 1.9, 'allege': 0.95, 'prof': 0.3, 'mur': (228, 224, 214), 'verre': (84, 98, 112), 'chassis': (60, 62, 66),
           'socle': None, 'pied': 'baies', 'ailettes': None, 'bandeau': 0.0, 'joints': False, 'meneaux': 0, 'stores': 0.1, 'acrotere': 0.7, 'bloc': 0.0}
@@ -80,18 +82,21 @@ def trame(Fr, sa, sb, h, spec, graine, leger=False):
     nb = max(1, round(l / q['travee'])); w = l / nb; rdc = min(q['rdc'], h - 2.5); ac = q['acrotere']; ne = max(1, round((h - rdc - ac) / q['etage'])); e = (h - rdc - ac) / ne
     lg, al, pf = min(q['large'], w - 0.25), q['allege'], q['prof']; hf = min(q['haut'], e - al - 0.25); glace = lambda k: mele(ton(verre, 0.78 + 0.4 * r.rand()), CIEL, 0.1 + 0.25 * k / ne + 0.1 * r.rand())
     # --- rez-de-chaussée
-    haut = rdc - 0.55; entree = nb // 2
+    haut = rdc - 0.55; entree = nb // 2; gr = np.random.RandomState(graine + 5003); cadre = ton(chassis, 1.5) if sum(chassis) < 300 else ton(chassis, 0.8)
     if leger:
         Fr.rect(sa, sb, 0.0, haut, 0.0, socle)
-        for j in range(nb): Fr.rect(sa + j * w + 0.45, sa + (j + 1) * w - 0.45, 0.7, haut - 0.5, 0.02, ton(verre, 0.45 + 0.2 * r.rand()))
+        for j in range(nb): VS.piece(Fr.rect, sa + j * w + 0.45, sa + (j + 1) * w - 0.45, 0.7, haut - 0.5, 0.02, cadre, gr, 0)
     elif q['pied'] == 'pilotis':
-        Fr.rect(sa, sb, 0.0, haut, -1.0, ton(verre, 0.5)); Fr.cotes(sa, sb, 0.0, haut, -1.0, 0.0, ton(mur, 0.7), 'gdh', True); Fr.rect(sa, sb, 2.4, 2.5, -0.96, ton(chassis, 1.3)); Fr.rect(sa, sb, 0.0, 1.1, -0.12, ton(mur, 0.82)); Fr.cotes(sa, sb, 0.0, 1.1, -1.0, -0.12, ton(mur, 0.82), 'h')
+        Fr.cotes(sa, sb, 0.0, haut, -1.0, 0.0, ton(mur, 0.7), 'gdh', True); Fr.rect(sa, sb, 0.0, 1.1, -0.12, ton(mur, 0.82)); Fr.cotes(sa, sb, 0.0, 1.1, -1.0, -0.12, ton(mur, 0.82), 'h')
+        # la glace en retrait d'un mètre, une pièce entre deux piles
+        for j in range(0, nb, 2): VS.piece(Fr.rect, sa + j * w, min(sb, sa + (j + 2) * w), 1.1, haut, -1.0, cadre, gr, 2)
         for j in range(0, nb + 1, 2): s = min(sb - 0.3, max(sa + 0.3, sa + j * w)); Fr.rect(s - 0.3, s + 0.3, 0.0, haut, -0.1, mur); Fr.cotes(s - 0.3, s + 0.3, 0.0, haut, -0.7, -0.1, mur, 'gd')
     else:
         plein = q['pied'] == 'plein'; B = [(sa + j * w + 0.45, sa + (j + 1) * w - 0.45, haut - 1.5 if plein and j != entree else 0.12 if j == entree else 0.7, haut - 0.5, False) for j in range(nb)]
         Fr.mur(0.0, haut, B, socle, s0=sa, s1=sb)
         for j, (a, b, zb, zt, _) in enumerate(B):
-            Fr.creux(a, b, zb, zt, 0.3, ton(socle, 0.92), HALL if j == entree else ton(verre, 0.45 + 0.2 * r.rand()))
+            Fr.creux(a, b, zb, zt, 0.3, ton(socle, 0.92), HALL if j == entree else None)
+            if j != entree: VS.piece(Fr.rect, a, b, zb, zt, -0.3, cadre, gr, 1 if b - a < 3 else 2)
             if j == entree: Fr.rect((a + b) / 2 - 0.03, (a + b) / 2 + 0.03, zb, zt, -0.27, ton(chassis, 1.3)); Fr.saillie(a - 0.2, b + 0.2, zt + 0.15, zt + 0.27, 1.1, chassis, 'gdhb')
     Fr.saillie(sa, sb, haut, rdc, 0.08, mur)
     # --- étages

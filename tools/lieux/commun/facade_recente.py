@@ -3,8 +3,11 @@ ni texture, ni matière, ni appel de plus. De bas en haut : hall vitré en retra
 étage une allège en panneaux de métal, une glace par trame (chacune sa clarté et sa part de ciel, quelques stores baissés), un bandeau
 en saillie ; des lames verticales à chaque trame ; acrotère, terrasse et attique vitré en retrait.
 Clefs de la fiche : `style.recents` [[x, y]] (un point dans l'emprise de chaque immeuble, repère du dessin) et `style.recente`
-{trame, etage, rdc, verre, metal, panneau, bande, attique, stores} (mètres, teintes sRVB, part des stores)."""
+{trame, etage, rdc, verre, metal, panneau, bande, attique, stores, piece} (mètres, teintes sRVB, part des stores ; `piece` : une
+pièce sobre derrière chaque glace du rez-de-chaussée, `vitre_sobre.py`)."""
 import numpy as np
+
+import vitre_sobre as VS
 
 DEFAUT = {'trame': 1.35, 'etage': 3.3, 'rdc': 4.5, 'verre': (118, 132, 148), 'metal': (46, 48, 52), 'panneau': (104, 108, 112), 'bande': (190, 186, 176), 'attique': 3.0, 'stores': 0.14}
 CIEL, STORE, HALL, TERRASSE = (150, 174, 204), (206, 202, 192), (128, 116, 96), (150, 150, 146)
@@ -25,10 +28,11 @@ def dessiner(F, p, N, T, sa, sb, h, toit, graine, spec=None, pignons=(False, Fal
         rect(s - ep / 2, s + ep / 2, z0, z1, pr, c)
         for x, v, k in ((s - ep / 2, D, 1.0), (s + ep / 2, G, 0.72)): F.plan([p(x, fond, z0), p(x, pr, z0), p(x, pr, z1), p(x, fond, z1)], c, v, k)
     # --- rez-de-chaussée : hall vitré 30 cm en retrait, une pile toutes les deux trames, l'entrée au milieu sous son auvent
-    haut = rdc - 0.6; nh = max(1, nb // 2); wh = l / nh; entree = nh // 2
+    haut = rdc - 0.6; nh = max(1, nb // 2); wh = l / nh; entree = nh // 2; gr = np.random.RandomState(graine + 5003)
     rect(sa, sb, 0.0, 0.3, 0.02, ton(metal, 0.9))
     for j in range(nh):
         a, b = sa + j * wh, sa + (j + 1) * wh
+        if q.get('piece') and j != entree: VS.piece(rect, a, b, 0.3, haut, -0.3, ton(metal, 0.8), gr, 1); continue
         rect(a, b, 0.3, haut, -0.3, HALL if j == entree else ton(verre, 0.42 + 0.16 * r.rand()), 0.8 if j == entree else 1.0); rect(a, b, 2.5, 2.57, -0.27, ton(metal, 1.5))
         if j == entree: [lame(s, 0.3, 2.5, 0.06, -0.24, ton(metal, 1.5), -0.3) for s in ((a + b) / 2 - 0.9, (a + b) / 2, (a + b) / 2 + 0.9)]; saillie(a + 0.2, b - 0.2, 3.0, 3.14, 1.2, metal, True)
     for j in range(nh + 1): lame(min(sb - 0.21, max(sa + 0.21, sa + j * wh)), 0.3, haut, 0.42, 0.0, bande, -0.3)

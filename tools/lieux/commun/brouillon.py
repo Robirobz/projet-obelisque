@@ -311,10 +311,12 @@ class Brouillon:
         for i, g in enumerate(G):
             L = math.dist(g[:2], g[2:4]) or 1.0; pt = lambda s: (g[0] + (g[2] - g[0]) * s / L, g[1] + (g[3] - g[1]) * s / L)
             bas += [(pt(m[0]), pt(m[1]), MA.HP.H_RDC * m[2] / MA.HP.H_REF - 0.3) for m in (self.fronts.get(i, ()) if isinstance(self.fronts, dict) else self.fronts[i] if i < len(self.fronts) else ()) or () if m[4] == 'p']
+        dessines = {q for g in G for _, _, q in g[8]}                                  # T711 : `sans_mitoyens`, la hauteur de l'immeuble dessiné qui touche ce point
+        mitoyen = lambda x, y: next((FC.haut_maison(max(2, min(self.st['etages_max'], self.etages(q)))) for q in dessines if dedans(p.immeubles[q][0], x, y)), 0.0)
         for q in sorted({q for g in G for _, _, q in g[8]}) if self.rl else []:    # T385 : le noyau plein de chaque immeuble, 70 cm derrière ses façades : les angles arrondis du relevé n'en ont pas, et on voyait au travers
             c = p.immeubles[q][0]; vue = p.elargir(p.jouable, p.portee)
             if isinstance(self.st.get('repli'), dict) and all(au_voisin(g) for g in G if any(m[2] == q for m in g[8])): continue   # T402 : derrière la porte en biais, le parent dessine tout l'immeuble
-            if abs(aire_s(c)) > 100: VO.noyau(self.V, c, FC.haut_maison(max(2, min(self.st['etages_max'], self.etages(q)))) - 0.3, lambda x, y: p.lire(vue, x, y), couvert, bas)
+            if abs(aire_s(c)) > 100: VO.noyau(self.V, c, FC.haut_maison(max(2, min(self.st['etages_max'], self.etages(q)))) - 0.3, lambda x, y: p.lire(vue, x, y), couvert, bas, mitoyen if self.st.get('sans_mitoyens') else None)
         deco = AD.batir(self, G, graine) if 'angle_deco' in self.st else ()                # T631 : l'immeuble d'angle Art déco dessine lui-même ses fronts
         for i, (x0, y0, x1, y1, nx, ny, genre, relief, M) in enumerate(G):
             if au_voisin(G[i]) or i in deco: continue

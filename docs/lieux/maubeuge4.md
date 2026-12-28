@@ -65,3 +65,14 @@ Toujours **hors jeu** (`horsJeu`), comme `maubeuge3` : la chaîne s'ouvre quand 
 ## T652 : en jeu, façade de fermeture ôtée (27 déc., paquet v4)
 
 La façade qui fermait le bord du cadre en travers de la rue (35 m avant la porte dans le repère du lieu) se voyait et se traversait une fois le voisin ouvert : un point de plus dans `style.ouverts`. Reste identique. `peletier.md`, « étape 5 ».
+
+## Correction après relecture (T711, 28 déc., paquet v5)
+
+Essai : `client/test/t711-poches.test.mjs`.
+
+- **Voitures garées (B996)** : la ligne posée sur l'axe (dix voitures) devient une ligne au ras de la bordure de droite, de (1395 ; 2790) à (1399 ; 2762) ; plus bas la chaussée reste vide (un refuge la resserre, et les voitures y prennent leur tour vers les arches) ; les deux longues lignes du nord sont poussées de 0,1 à 0,2 m vers leur trottoir. Passage libre d'un seul tenant : 4,9 m au moins tous les mètres, du carrefour au bout (4,5 m au plus étroit avant ce dernier décalage).
+- **Poche du carrefour Ambroise-Paré** : la seconde boîte commence 1,5 m plus bas ; avant, un joueur qui revenait en serrant le côté ouest se plantait en (1396 ; 2683).
+- **Rez-de-chaussée** (`vitre_sobre.py`) : pièce sobre derrière chaque glace (fond, sol, plafond et sa lampe, bureau, plante, armoire ou store, reflet, châssis), à plat sur `vcFlat`, sans texture ni appel de plus.
+- **Fonds** (pièce `fond`) : façades de l'hôpital au bout de la trouée derrière la grille, immeubles du boulevard au-dessus du viaduc et chaussée à leur pied ; l'horizon vide et le pignon beige ne se voient plus aux vues de la relecture. Dessin supposé, d'après aucune photo.
+- **Reste** : vitres des étages du flanc est bleu nuit à l'ombre ; B1024 (`maubeuge.md`).
+- **Mesuré** (`lieu.mjs maubeuge4`, tout OK), v4 puis v5 : 1 620 640 puis 1 682 804 octets (1 256 029 téléchargés) ; triangles au pire 50 138 (v3 : 44 205) ; 31 appels et 20,6 Mio de textures, comme en v3. Douze vues à la caméra du jeu, 4 et 8 m des façades : 33 à 61 appels avant, 35 à 60 après.
