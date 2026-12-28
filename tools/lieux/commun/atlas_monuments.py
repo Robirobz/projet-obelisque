@@ -9,6 +9,7 @@ from PIL import Image
 
 import atlas_cercle as CE
 import zones_royale_sculpture as U
+from zones_outils import bande
 
 L, HM, SUR = 1024, 512, U.SUR
 H = HM + CE.HAUT                                                                       # T554 : les morceaux du Cercle sous ceux des monuments, un seul appel de dessin
@@ -47,6 +48,10 @@ class Champ(U.Champ):
         if z is not None: self.z[m] = z
         if c is not None: self.t[m] = c
 
+    def fenetre(self, x0, y0, x1, y1):
+        """T720 : la tranche de l'image qui contient ce rectangle (mètres), pour ne pas calculer un petit motif sur le morceau entier."""
+        return np.s_[bande(self.y[:, 0], y0, y1), bande(self.x[0], x0, x1)]
+
     def arche(self, x, w, y0, ys):
         """Masque d'une baie cintrée : milieu, demi-largeur, seuil, naissance de l'arc (mètres)."""
         return (np.abs(self.x - x) < w) & (self.y >= y0) & (self.y < ys) | ((self.x - x) ** 2 + (self.y - ys) ** 2 < w * w) & (self.y >= ys)
@@ -58,7 +63,7 @@ class Champ(U.Champ):
         z0, y, k = self.z.copy(), 0.0, 0; F = np.ones((self.h, self.l))
         while y < self.y.max():
             x = -bloc * (0.5 if k % 2 else 0.05)
-            while x < self.x.max(): w = bloc * (0.85 + 0.3 * self.r.rand()); m = (self.x >= x) & (self.x < x + w) & (self.y >= y) & (self.y < y + h); F[m] = 1 + ton * self.r.randn(); b = m & ((self.X - x * self.mx < joint) | (self.Y - y * self.mz < joint)); self.z[b] -= relief; F[b] *= 0.92; x += w
+            while x < self.x.max(): w = bloc * (0.85 + 0.3 * self.r.rand()); o = self.fenetre(x, y, x + w, y + h); X, Y = self.x[o], self.y[o]; m = (X >= x) & (X < x + w) & (Y >= y) & (Y < y + h); F[o][m] = 1 + ton * self.r.randn(); b = m & ((self.X[o] - x * self.mx < joint) | (self.Y[o] - y * self.mz < joint)); self.z[o][b] -= relief; F[o][b] *= 0.92; x += w
             y += h; k += 1
         if ou is not None: self.z = np.where(ou, self.z, z0); F = np.where(ou, F, 1.0)
         self.t *= F[..., None]

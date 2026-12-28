@@ -258,6 +258,13 @@ class Peinture(Maille):
         self.idx += [k, k + 2, k + 1, k + 2, k + 3, k + 1]
 
 
+def bande(v, a, b):
+    """T720 : la tranche des rangs où `v`, trié dans un sens ou dans l'autre, est entre `a` et `b`, une case de plus de chaque côté : de quoi ne pas
+    calculer un petit motif sur toute l'image."""
+    if v[0] > v[-1]: v, a, b = -v, -b, -a
+    return slice(max(0, int(np.searchsorted(v, a)) - 1), int(np.searchsorted(v, b, 'right')) + 1)
+
+
 class Feuille:
     """Feuille de sol d'une zone, au format du sol de la place : 213 × 344 m (le grain du shader en dépend), lue par la
     position dans le monde repliée (u = x, v = y modulo 344 m), parce que bordures et peinture la lisent ainsi. Là où deux
