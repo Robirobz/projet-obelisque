@@ -221,8 +221,7 @@ CONSOLES = ((135.9, 672.7), (131.2, 692.5), (123.4, 728.2), (114.7, 770.2), (105
 # Angles d'immeuble hors des fronts du relevé, qu'on voit pourtant de l'aire : (de, à, corniche, dessin), le dehors à droite du sens, repère de la place.
 # L'angle arrondi de l'îlot au sud de la rue de Sèze, sur le débouché vers la place de la Madeleine, n'avait pas de front : le noyau de l'immeuble s'y voyait
 # nu, une dalle beige unie de 20 m de haut depuis (70 ; 668) en regardant vers l'est. Deux pans d'une travée percée, à la corniche du front voisin.
-# T715 : et le jour de dix mètres au nord-est du croisement Mathurins et Godot, qui montrait le vide quand `haussmann` n'est pas chargé.
-FLANCS = (((96.1, 662.9), (92.6, 662.6), 19.9, 2), ((92.6, 662.6), (90.3, 659.6), 19.9, 2), ((78.3, 979.8), (86.9, 977.0), 19.9, 2))
+FLANCS = (((96.1, 662.9), (92.6, 662.6), 19.9, 2), ((92.6, 662.6), (90.3, 659.6), 19.9, 2))
 # T672 : le front est de la placette, sur la rue Tronchet, s'écarte de l'axe de la rue Vignon de plus de 3 m : `rue_de` ne le reconnaissait pas et il gardait
 # deux maisons tirées au sort (dont une d'enduit blanc) ; son milieu, repère de la place. Il suit `MAISONS` : l'immeuble d'angle blond, puis la poste.
 PLACETTE = (21.25, 895.6)
