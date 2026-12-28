@@ -8472,3 +8472,54 @@ Secondes par lieu (4 constructions à la fois, 4 cœurs, une seule mesure) :
 - **Marche, flèches tenues** (sonde hors dépôt, rendu logiciel, 844 × 390, `proches=0&hd=0`), quatre tronçons qui se recouvrent, trois navigateurs au plus : `opera` à `peletier` 629 m et retour 616, `peletier` à `maubeuge2` 655 et 642, `maubeuge1` à `maubeuge3` 720 et 720 (dont `maubeuge2` de sa porte à (965 ; 2075) et au-delà), `maubeuge3` au viaduc et à son bout 642 et 644. 34 à 92 appels, 60 444 à 165 342 triangles, aucun blocage, image noire ou erreur de page, deux lieux au plus. Quatre passes avant celles-ci ont buté : contre des bornes prises de face, entre une borne et une corbeille (B1026), entre une borne et une voiture garée ; le pilote de la sonde, qui tournait trop large ou reculait mal, a été corrigé, pas le mobilier.
 - **Fusion de `main`** (PR #289, `pepiniere`, `augustin` v16, `havre` v19) après la marche : conflits de texte et `voisin.py` (paramètres des deux côtés gardés) ; `maubeuge2` et `peletier` rebâtis avec l'outil réuni, identiques à l'octet.
 - **Non vérifié** : appels et triangles avec les gens proches et les photos ; nuit ; temps d'image ; iPhone ; en ligne (serveur à redéployer). Non lancé : suites de rendu, vitest entier.
+
+## T723 : ombres cuites calculées d'un coup (28 déc. 2026)
+
+- **Avant** : `Ombres.a_l_ombre` (`tools/map/zones_outils.py`) comparait un point aux boîtes une par une. Jusqu'à 4 points, elle prend maintenant toutes les boîtes d'un coup (`peu`) ; au-delà, la boucle d'avant.
+- **Tableau gardé** (`table`) : refait si le contenu de `b` a changé (liste comparée, pas seulement comptée) : liste remplacée (`vendome.py`), boîte ou coordonnée changée sur place. `sol_lieu.Occulteurs` ne regardait que le nombre ; elle prend ce tableau et ce calcul.
+- **`Occulteurs` garde son tri des boîtes hors de portée** : il n'est exact que pour z ≥ 0 (au banc, avec des points sous zéro, 27 ombres avec le tri, 34 sans), et sans lui une liste de 5 000 boîtes est plus lente (67 µs par point au lieu de 49).
+- **Preuve** : les 35 lieux, outils de `main` (b7753966) puis T723, méthode de T720 (mêmes relevés, une copie par construction, 4 à la fois, `OPENBLAS_NUM_THREADS=1`) : mêmes sha256 pour les 51 fichiers de paquet, `shared/lieux/`, les empreintes et les fiches écrites ; mêmes journaux. Photo d'écorce refusée ici : repli de l'outil des deux côtés.
+- **Seuls sur la machine** : `madeleine` 73 s avant, 37, 30 et 30 s après ; `royale` 68 s avant, 20 s après. `opera`, `louvre` et `peletier`, plus lents dans le tableau, refaits deux fois de chaque côté, seuls : pas d'écart net (`opera` 37 et 40 s avant, 39 et 39 après).
+- **Essai** `t723-ombres.test.mjs` : ancienne formule contre les deux classes ; échoue si le tableau n'est refait qu'au changement de nombre, ou s'il garde les boîtes modifiables sans les copier. Sauté sans numpy (GitHub).
+- **Reste le plus long** : `augustin` (62 s à quatre de front).
+
+Secondes par lieu, 4 à la fois, une seule mesure (bruit de plusieurs secondes ; d'autres commandes tournaient au début de la série « avant ») :
+
+| Lieu | avant | après |
+|---|---|---|
+| madeleine | 95 | 39 |
+| royale | 88 | 38 |
+| augustin | 65 | 62 |
+| haussmann | 42 | 43 |
+| opera | 40 | 48 |
+| havre | 32 | 33 |
+| amsterdam | 31 | 21 |
+| fayette | 25 | 23 |
+| elysees | 24 | 24 |
+| malesherbes | 23 | 23 |
+| clichy | 23 | 22 |
+| pepiniere | 22 | 22 |
+| garnier | 21 | 19 |
+| rondpoint | 20 | 19 |
+| etoile | 19 | 16 |
+| maubeuge3 | 18 | 18 |
+| carree | 18 | 13 |
+| georgev | 18 | 18 |
+| maubeuge1 | 18 | 16 |
+| tronchet | 17 | 17 |
+| peletier | 16 | 20 |
+| louvre | 16 | 19 |
+| maubeuge2 | 16 | 14 |
+| maubeuge4 | 16 | 15 |
+| vignon | 15 | 14 |
+| carrousel | 15 | 11 |
+| galerie | 13 | 12 |
+| rohan | 13 | 13 |
+| rivoli | 12 | 12 |
+| champs | 11 | 12 |
+| mathurins | 10 | 9 |
+| tuileries | 10 | 9 |
+| vendome | 9 | 9 |
+| quai | 8 | 9 |
+| lazare | 2 | 2 |
+| **total** | **838** | **713** |

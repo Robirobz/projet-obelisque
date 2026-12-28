@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 28 Dec: T723, builds of `madeleine` (73 s to about 30 s) and `royale` (68 s to 20 s) faster: baked shadows compare a point with all the boxes at once (`Ombres.a_l_ombre`), cache remade when the boxes change; packs of the 35 places identical byte for byte. Nothing changes in the game.
 - 28 Dec: T720, place builds 5 times faster (35 places: 3,773 s to 746 s), packs identical byte for byte: the triangle loop of `voisin._voir` in Rust (`voir.rs`, Python loop kept without `rustc`), four Python tools that only compute their window or mask, `brouillon.passe` keeps its gates. Nothing changes in the game.
 
 - 27 Dec: T711 to T715, surveys of rue de Maubeuge and its link, documents only (`docs/details-maubeuge-*.md`, `details-fayette.md`).

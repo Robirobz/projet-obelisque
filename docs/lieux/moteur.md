@@ -413,6 +413,7 @@ Offline tools only: "No Rust/WASM" (`CLAUDE.md` §4) is a rule for the game. All
 - Compiled at first use into `~/.cache/projet-obelisque/` (or `XDG_CACHE_HOME`), named by a hash of the source, the flags and the rustc version, put in place by an atomic rename: parallel builds are safe, nothing to clean after a change.
 - **Without `rustc`** the same loop runs in Python (`trace_python`): same pack, far slower, and a line of the log says so. The two loops change together, operation for operation: no fused multiply-add, no reordering, no `f32`, or packs change. `client/test/t720-voir.test.mjs` compares them (skipped without numpy or `rustc`).
 - **Before writing Rust, look at what is computed.** The next slow ones stay in Python and only work where something is drawn: `sol_rue.roues` (texels of its mask), `opera.bosse`, `atlas_monuments.assises`, `atlas_quais.mur` (window of the motif: `zones_outils.bande`, `Champ.fenetre`), `brouillon.passe` (reread every fiche for each point; it keeps its gates).
+- **Baked shadows** (T723): `zones_outils.Ombres.a_l_ombre` compares up to 4 points with all the boxes in one numpy step, from a table it remakes as soon as the content of `b` changes, even at equal count (`t723-ombres.test.mjs`); `sol_lieu.Occulteurs` shares it but keeps its own sorting out of far boxes, which is only right for z ≥ 0 and could change a pack if removed.
 
 ## Limits
 
