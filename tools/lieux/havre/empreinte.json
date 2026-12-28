@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 21,
+  "version": 22,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -1680,10 +1680,58 @@
      "z-mur-ombre": "z-mur-dos"
     }
    }
-  ]
+  ],
+  "pres": [
+   {
+    "cle": "helmia",
+    "version": 1,
+    "x": -64.827,
+    "y": 1077.747,
+    "nx": 0.81212,
+    "ny": 0.5835,
+    "demi": 6.351,
+    "haut": 3.86
+   },
+   {
+    "cle": "marceau",
+    "version": 1,
+    "x": -71.275,
+    "y": 1086.723,
+    "nx": 0.81212,
+    "ny": 0.5835,
+    "demi": 4.401,
+    "haut": 3.48
+   },
+   {
+    "cle": "paulino",
+    "version": 1,
+    "x": -77.461,
+    "y": 1095.332,
+    "nx": 0.81212,
+    "ny": 0.5835,
+    "demi": 4.201,
+    "haut": 3.52
+   }
+  ],
+  "pres_coupe": {
+   "entiers": [
+    "havre-boutiques-ombre",
+    "havre-boutiques-verre",
+    "havre-mobilier2"
+   ],
+   "tailles": [
+    "havre-volumes2",
+    "havre-sol"
+   ]
+  }
  },
- "sha256": "eae3f4590b3535d5267cf534761b51b774b3c213af8f9c3c20a021e61744820d",
+ "sha256": "d520aa09107c398bb09ba2df29e7ff496f5b2850957b4a98111f33b0a7ba3890",
  "annexes": {
   "havre-pepiniere-v7.txt": "a1e6f7401e7a5bb6cde9b3e9ae421e9eec099c9de817bc0c1fd5ab5ea3fb28e5"
+ },
+ "pres": {
+  "havre-pres-helmia-v1.txt": "0071cad6d6a8271e46905a51d474b2cb6ac05c4697c512d5368d6e32437d8e8a",
+  "havre-pres-marceau-v1.txt": "5134aacb75e9a1f15abf6496c1034b83e92280563190731407c635c85ef20e37",
+  "havre-pres-paulino-v1.txt": "9d1d791808caacb2d4bfb255c00ae02489b76957bc9069ee91f8bc6c28da604d"
  }
 }

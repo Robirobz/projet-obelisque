@@ -51,6 +51,7 @@ export function variante(base: THREE.Material, d: MatZone, tex: Map<string, THRE
   // T505 : `plein`, le mur qu'on voit derrière celui que la caméra ouvre
   if (d.base === 'sol' || d.plein) c.userData.devant = false;
   if (d.opac !== undefined && c.transparent) c.opacity = d.opac;
+  if (d.recto) c.side = THREE.FrontSide;
   return c;
 }
 const FORMATS: Record<number, THREE.PixelFormat> = { 1: THREE.RedFormat, 2: THREE.RGFormat, 4: THREE.RGBAFormat };
