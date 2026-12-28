@@ -902,6 +902,7 @@ class Brouillon:
                 if self.rl: raise SystemExit('style.aplats_voisin : repère du jeu seulement')
                 print('commerces du voisin, porte fermée : %d' % len(aplats.poser(self.BO, *self.st['aplats_voisin'])))
             for u, w in self.jointes(self.a_fermer): self.fermer_rue(u, w)
+            for q in self.st.get('bornes', []): self.borne(*q)
             if self.rl:                                                           # T386 : un passage que la fermeture couperait n'est pas peint, ni ses feux : personne ne le traverse
                 self.traits = [t for t in self.traits if not (t[3] and any(dist(q, t[0], t[1]) < 0.6 for q in self.barres))]
             return
@@ -955,6 +956,12 @@ class Brouillon:
                     x, y = q[0] - o[0], q[1] - o[1]; tx, ty = (o[0] - e[0]) / max(L, 0.1), (o[1] - e[1]) / max(L, 0.1)
                     if 0.15 < x * tx + y * ty < 1.3 and abs(x * ty - y * tx) < 0.15 and not any(PLN.dans_boite(b, o[0] + x / 2, o[1] + y / 2) for b in self.aire): f[a] = q
         return F
+
+    def borne(self, x, y):
+        """T729 : une borne au point (x, y) du jeu, dans un angle de l'aire trop étroit pour un panneau de clôture : on s'y arrêtait sans rien voir."""
+        u, w = self.rl.lieu(x, y) if self.rl else (x, y)
+        if self.st.get('ceinture'): GAR.GT.borne(Repere(self.V, u, w, 0.0)); return
+        self.poses.setdefault('potelet', []).extend([round(u, 2), 0.0, round(-w, 2), 0.0, 1.0]); self.solide(u, w, 0.07, 0.07, 'zone-potelet', 1.05)
 
     def fermer_rue(self, u, w):
         """T386 : barrières basses et potelets de u à w, pas de haies en bacs."""
