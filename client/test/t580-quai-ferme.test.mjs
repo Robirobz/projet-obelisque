@@ -55,4 +55,7 @@ describe('B883 : le quai fermé a l\'air du quai ouvert', () => {
     const mur = []; let haut = 0; for (const t of copie) { const x = t.reduce((s, p) => s + p[0], 0) / 3, h = t.map(p => p[1]), y = t.reduce((s, p) => s + p[2], 0) / 3; if (x < 120 || x > 220 || y < -157) continue; if (Math.min(...h) > 0.6 && Math.max(...h) < 4.2 && Math.max(...h) - Math.min(...h) > 0.1) mur.push(Math.max(...t.map(p => p[0])) - Math.min(...t.map(p => p[0]))); if (Math.abs(Math.max(...h) - Math.min(...h) - 0.15) < 0.01 && y > -157) haut = Math.max(haut, ...h); }
     expect(mur.length / 2).toBeGreaterThan(200); expect(Math.max(...mur)).toBeLessThan(5.3); expect(haut).toBeCloseTo(5.5, 2);
   });
+  it('la terrasse s\'arrête avec les Tuileries, avant l\'aile du Louvre', () => {
+    let bout = 0; for (const t of copie) if (Math.max(...t.map(p => p[1])) > 3 && t.every(p => p[2] > -170)) bout = Math.max(bout, ...t.map(p => p[0])); expect(bout).toBeGreaterThan(790); expect(bout).toBeLessThan(796);
+  });
 });

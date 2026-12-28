@@ -8,7 +8,7 @@ import { MUR_TUILERIES } from './mur';
 type V3 = [number, number, number];
 type P = readonly [number, number];
 /** Pied du mur de la terrasse, de la pile d'angle de la place vers l'est : au nord il suit la rue qui s'infléchit, au sud il file droit. */
-export const MUR_RIVOLI: readonly P[] = [[106.9, 158], [126, 168.5], [270, 168.5]], MUR_QUAI: readonly P[] = [[106.9, -158], [118, -154.8], [400, -157.5], [795, -160], [1000, -160]];
+export const MUR_RIVOLI: readonly P[] = [[106.9, 158], [126, 168.5], [270, 168.5]], MUR_QUAI: readonly P[] = [[106.9, -158], [118, -154.8], [400, -157.5], [795, -160]];
 /** Axe de la rue de Rivoli, de la barrière à la chaussée droite (relevé), et de la voie sur berge. */
 const AXE_RIVOLI: readonly P[] = [[108, 166.2], [119.5, 174.4], [131.4, 181], [148.4, 184], [160, 184.4], [760, 184.4]], AXE_QUAI: readonly P[] = [[108, -165.4], [143.8, -169.5], [170, -171], [760, -174]];
 // teintes linéaires, avant la lumière cuite

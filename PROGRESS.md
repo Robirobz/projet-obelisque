@@ -8673,16 +8673,16 @@ Cause mesurée (vrai moteur, vrai catalogue, sans rendu) : de la cour vers le su
 
 | Zone | Avant, fermé (moyenne) | Fermé | Ouvert |
 |---|---|---|---|
-| Mur, de face | 155/148/137 | @MUR | 132/122/109 |
-| Promenade, de biais | 97/95/94 | @PROM | 188/184/178 |
-| Parapet, de face | presque noir | @PARA | 120/115/109 |
-| Chaussée, de face | | @ROUTE | 91/85/79 |
+| Mur, de face | 155/148/137 | 132/124/112 | 132/122/109 |
+| Promenade, de biais | 97/95/94 | 191/185/179 | 188/184/178 |
+| Parapet, de face | presque noir | 120/118/114 | 120/115/109 |
+| Chaussée, de face | | 97/91/84 | 91/85/79 |
 
-Limites : de biais, les 12 premiers mètres du mur restent plus clairs que l'ouvert (@BIAIS contre 116/108/95) ; ni joints ni taches dans les blocs. De la porte intérieure (`galerie` vers `quai` fermé), aucun saut visible : le grand écart relevé d'abord venait d'une capture prise trop tôt.
+Limites : `quai-loin` s’arrête à x 795 comme avant (prolongé à 1 000, le mur passait devant le Louvre : la règle `raccord` de `galerie` l’a refusé) ; de biais, les 12 premiers mètres du mur restent plus clairs que l'ouvert (133/124/111 contre 116/108/95) ; ni joints ni taches dans les blocs. De la porte intérieure (`galerie` vers `quai` fermé), aucun saut visible : le grand écart relevé d'abord venait d'une capture prise trop tôt.
 
-**B1039.** La grille en tirets n'est pas dans `quai` (aucun fer découpé) mais dans `galerie`, le long des fossés de Flore (x 852 à 915). Même remède que B886. `galerie` v5 : 36 appels sur 40 au plus (35 avant), octets 69 % du budget (68), triangles 77 % et textures 77 % inchangés. `quai` rebâti avec le nouveau `quais.py` est identique octet pour octet : pas de nouvelle version. Rebâtir `galerie` a aussi recoupé le sol du Louvre vu par les guichets sur le paquet `louvre` courant (écart médian nul) ; à refaire après B930.
+**B1039.** La grille en tirets n'est pas dans `quai` (aucun fer découpé) mais dans `galerie`, le long des fossés de Flore (x 852 à 915). Même remède que B886. `galerie` v5 : 36 appels sur 40 au plus (35 avant), octets 69 % du budget (68), triangles 77 % et textures 77 % inchangés. `quai` rebâti avec le nouveau `quais.py` est identique octet pour octet : pas de nouvelle version. Rebâtir `galerie` a aussi recoupé le sol du Louvre vu par les guichets sur le paquet `louvre` courant (écart médian nul) ; rebâti encore après l'arrivée de `louvre` v7 (B930), il sort identique octet pour octet.
 
-**Coût** : porte fermée, @COUT. Temps d'image non mesuré.
+**Coût** : porte fermée, `quai-loin` passe de 722 à 1524 triangles, appels inchangés (36, 37 et 41 sur les trois vues) ; page de 4 340 776 à 4 343 345 octets. Temps d'image non mesuré.
 ## T710, suites : rien n'accroche de `opera` au viaduc (28 déc., builder-visual, branche `claude/beautiful-volta-w5jxll`)
 
 - **Paquets** : `opera` v13 (v12 est celui de T729, fusionné avant ; les six autres se rebâtissent à l'octet avec les outils réunis), `fayette` v14, `peletier` v12, `maubeuge1` v10, `maubeuge2` v10, `maubeuge3` v10, `maubeuge4` v7, bâtis en boucle (`lieu.py --tours`) jusqu'à deux tours identiques. Chiffres par lieu : dernière section de chaque fiche.
