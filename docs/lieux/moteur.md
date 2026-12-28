@@ -20,6 +20,7 @@ Reference, not to be read in full: find the passage with `grep -n` and read that
 - Overhead-only solids (T286, B605)
 - Life in the zones (T270, 25 Dec)
 - How to add a zone
+- Build speed (T720, 28 Dec)
 - Limits
 - Files
 - Checks
@@ -392,6 +393,15 @@ Measured in vitest on the real packs: 0 pose out of the frame or inside a wall; 
 2. Catalogue entry in `shared/zones.ts` with the boxes the tool prints; a new version number whenever the pack changes.
 3. Align the hub's far scenery with the survey where the zone meets it, and name the hub meshes the zone replaces.
 4. `zones.test.mjs` and `zones.mjs` on the new zone; `deploy/publication.mjs` lists the pack by itself.
+
+## Build speed (T720, 28 Dec)
+
+Offline tools only: "No Rust/WASM" (`CLAUDE.md` §4) is a rule for the game. All 29 places, four at a time: 3,320 s of builds before, 638 s after, every pack and annex identical byte for byte (table: `PROGRESS.md`, T720).
+
+- **`voisin._voir`** (which triangles of a neighbour are seen from the street) was 69 % of the time. Its triangle loop is `tools/lieux/commun/voir.rs`, called through ctypes by `voir.py`. `rustc` alone, no cargo, no crate; bounds checks kept, a panic stops the program (`panic=abort`).
+- Compiled at first use into `~/.cache/projet-obelisque/` (or `XDG_CACHE_HOME`), named by a hash of the source, the flags and the rustc version, put in place by an atomic rename: parallel builds are safe, nothing to clean after a change.
+- **Without `rustc`** the same loop runs in Python (`trace_python`): same pack, far slower, and a line of the log says so. The two loops change together, operation for operation: no fused multiply-add, no reordering, no `f32`, or packs change. `client/test/t720-voir.test.mjs` compares them (skipped without numpy or `rustc`).
+- **Before writing Rust, look at what is computed.** The next slow ones stay in Python and only work where something is drawn: `sol_rue.roues` (texels of its mask), `opera.bosse`, `atlas_monuments.assises`, `atlas_quais.mur` (window of the motif: `zones_outils.bande`, `Champ.fenetre`), `brouillon.passe` (reread every fiche for each point; it keeps its gates).
 
 ## Limits
 

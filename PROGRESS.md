@@ -8294,3 +8294,49 @@ Détail : `docs/lieux/rues-liaison.md` et `havre.md`, « T684 ». Moteur : le se
 
 `main` fusionné dans la branche des rues de liaison. Moteur : les blocs à `portee` (`main`) et les annexes / `cadrerZones` (nous) sont gardés tous deux, dans le jeu et dans `test/lieu/regles.mjs`. Rangs 26 à 29, `ZONES_PROTO` 13. Paquets : `augustin` v12, `tronchet` v20, `havre` = v17 de `main` (porte vers `pepiniere` laissée : 43 appels au lieu de 38 ; `t606-cour-de-rome` retiré, dans l'historique à 6d704ee6). `cadrerZones` passe avant `regarderDevant` dans `jeu/rendu.ts` (`t263` l'exige juste avant le tracé ; il échouait déjà sur la branche). Sonde (rendu logiciel, `zones=1&proches=0&hd=0`) à huit endroits de la Madeleine à la cour de Rome : 33 à 136 appels, aucune erreur de page. Non vérifié : iPhone, temps d'image, `multi`, `regression`.
 
+
+## T720 : constructions des lieux plus rapides, une boucle en Rust (28 déc. 2026)
+
+Mesure de départ (échantillonnage de 25 lieux, 3 730 s) : `voisin._voir` 69 %, `sol_rue.roues` 5,7 %, `fiches.fiches` 3,1 %, `atlas_quais.mur` 2,1 %, `opera.bosse` 1,9 %, `atlas_monuments.assises` 1,7 %.
+
+- **Rust** : la boucle des triangles de `_voir` (`voir.rs`, chargée par `voir.py`), mêmes opérations dans le même ordre. Décision, cache et repli : `docs/lieux/moteur.md`, « Build speed ».
+- **Python** : `roues` ne lit et n'écrit que les texels de son masque ; `bosse`, `assises` et le lierre de `mur` ne calculent que leur fenêtre ; mêmes tirages, dans le même ordre.
+- **`fiches()` n'est pas touchée** : presque tous ses appels venaient de `brouillon.passe`, qui recréait la porte du voisin, donc relisait toutes les fiches, à chaque point. Elle garde ses portes, et personne ne partage un objet de fiche modifiable.
+- **Preuve** : les 29 lieux construits avec l'ancien outil puis le nouveau, une copie jetable par construction, toutes parties des mêmes paquets commités, 4 à la fois, `OPENBLAS_NUM_THREADS=1`. Mêmes sha256 pour les 45 fichiers de paquet écrits (annexes comprises), `shared/lieux/`, les fiches et les empreintes ; mêmes journaux. `champs` sans `rustc` : identique aussi, 29 s. Photo d'écorce refusée ici : les deux côtés ont pris le repli de l'outil. Ces paquets ne sont pas comparés à ceux du dépôt.
+- **Essai** `t720-voir.test.mjs` : échoue si `voir.rs` prend `>=` au lieu de `>`, regroupe `1 - u - v` autrement, ou perd la marge de 1e-6. Sauté sans numpy (la CI n'en installe pas) ou sans `rustc`.
+- **Restent les plus longs** : `madeleine` (79 s) et `royale` (69 s), dont le temps est ailleurs.
+
+Secondes par lieu (4 constructions à la fois, 4 cœurs, une seule mesure ; de courts essais tournaient pendant la référence) :
+
+| Lieu | avant | après | fois |
+|---|---|---|---|
+| augustin | 379 | 49 | 7,7 |
+| opera | 362 | 34 | 10,6 |
+| haussmann | 361 | 36 | 10,1 |
+| amsterdam | 250 | 21 | 11,7 |
+| elysees | 240 | 23 | 10,5 |
+| madeleine | 235 | 79 | 3,0 |
+| havre | 234 | 31 | 7,6 |
+| malesherbes | 207 | 23 | 8,9 |
+| clichy | 156 | 20 | 7,7 |
+| georgev | 129 | 17 | 7,4 |
+| rondpoint | 121 | 21 | 5,9 |
+| pepiniere | 89 | 23 | 3,8 |
+| royale | 81 | 69 | 1,2 |
+| etoile | 73 | 17 | 4,3 |
+| champs | 69 | 13 | 5,1 |
+| louvre | 48 | 15 | 3,2 |
+| quai | 45 | 8 | 5,4 |
+| garnier | 35 | 19 | 1,8 |
+| carrousel | 33 | 13 | 2,6 |
+| rivoli | 31 | 12 | 2,7 |
+| rohan | 24 | 13 | 1,9 |
+| tronchet | 22 | 14 | 1,6 |
+| galerie | 20 | 12 | 1,6 |
+| vignon | 19 | 14 | 1,4 |
+| carree | 17 | 11 | 1,6 |
+| vendome | 15 | 9 | 1,7 |
+| mathurins | 13 | 9 | 1,4 |
+| tuileries | 11 | 11 | 1,0 |
+| lazare | 2 | 2 | 0,9 |
+| **total** | **3320** | **638** | **5,2** |
