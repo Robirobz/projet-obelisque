@@ -8483,3 +8483,10 @@ Demande : « Carrouf » partout, puis une ou deux lettres d'écart au plus pour 
 - **Tailles** : de -29 452 octets (`vignon`) à +2 560 (`rohan`) ; aucun appel de dessin en plus.
 - **Essais** : `client/test/lieu/marques.mjs` lit la table ; `t553-commerces`, bloc « T722 », avec ses cas faux (nom identique, trop loin, deux noms pour une marque). `t502`, `t569-siege`, `t622`, `t651` à `t656`, `t706` ne gardent plus de noms ni de version en dur.
 - **Non fait** : INPI non consulté, noms non cherchés sur le web pour la plupart ; à une ou deux lettres le risque de contestation est plus fort qu'avant.
+## T721 : téléportation secrète depuis la carte (28 déc.)
+
+- Carte : deux repères (`playa`, `patin`) devant les portes, placés en dernier pour ne rien déplacer, nom toujours écrit (au besoin au bout d'un trait depuis le rond). Lus aux cinq écrans à l'ouverture ; échelle d'ouverture de 0,232 à 0,301. Placés avec une case réservée pour leur nom, ils faisaient serrer le cadre de 844 × 390 (0,232 → 0,271) : écarté.
+- Règles sans page dans `jeu/teleport-plan.ts`, page dans `jeu/teleport.ts` (couche au-dessus de `pas`, inscrite par `crochets.ts`). Zones : `allerZones` nourrit le moteur avec le lieu visé, ferme tout puis charge.
+- Vu (Chrome logiciel, 667 × 375, `?zones=1`, sonde hors dépôt) : carte, carte de confirmation, arrivée aux deux portes avec ENTRER, départ depuis une voiture, Étoile, cour du Louvre depuis une autre zone, paquet d'Amsterdam refusé (on reste à l'Étoile), retour sur la place ; aucune erreur de page. Paquets et caches coupés ensemble : départ habituel. Sous `#test` sans boucle, ciel noir au loin (la voûte suit `imageDesZones`) ; sous `#boucle`, ciel normal.
+- Page, avant la fusion de `main` : 4 319 388 → 4 328 285 octets (+8 897 ; gzip +3,3 ko). Aucun objet WebGL.
+- Non vérifié : iPhone ; deux téléphones ; serveur en ligne ; temps d'image et appels de dessin (aucune suite de rendu lancée) ; vitest entier.
