@@ -130,7 +130,7 @@ def au_loin(nom, zone, yeux, murs, pixels, coupe, q=None, fin=None, avec_repli=F
     de_loin = ~np.concatenate([np.zeros(n0, bool), *fins])
     for m, A, idx, force, ote in L:
         seuil = np.full(len(idx), pixels)
-        if fin: seuil[np.linalg.norm(T[o:o + len(idx)].mean(1) - fin[:3], axis=1) < fin[3]] = 1
+        if fin: seuil[np.linalg.norm(T[o:o + len(idx)].mean(1) - fin[:3], axis=1) < fin[3]] = 1 if m['mat'].startswith('z-') or len(fin) < 5 else fin[4]      # T708 : un cinquième nombre, le seuil de ce qui n'est pas mur (corniches, balcons)
         assez = vus[o:o + len(idx)] >= seuil
         if paires and m['mat'].startswith('z-mur') and len(idx) > 1:                  # T708 : un panneau de façade entier dès qu'un de ses deux triangles se voit (des moitiés de fenêtres laissaient passer le ciel)
             soeur = np.array([len(set(x) & set(y)) == 2 for x, y in zip(idx[:-1].tolist(), idx[1:].tolist())]); assez = assez | np.append(soeur & assez[1:], False) | np.append(False, soeur & assez[:-1])
