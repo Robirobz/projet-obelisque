@@ -23,6 +23,7 @@ export interface Entree {
   /** La porte par où mon joueur entrerait dans la zone d'où il est (la sienne, ou celle de sa voisine s'il est au-delà, ou un lien). */ lien?: Passage;
   /** Mon joueur est dans cette zone, ou n'y est pas (la profondeur derrière la porte ne le dit plus : il peut être dans la suivante). */ ici?: boolean;
   /** Zone qui ne touche pas celle où est mon joueur : elle ne s'approche pas d'ici. */ hors?: boolean;
+  /** B882 : avec `ceder`, une barrière fermée attend cette place à deux pas : la zone la rend même si sa règle d'approche joue encore. */ presse?: boolean;
   /** T481 : voulue d'emblée (le joueur va y être posé) : la règle d'approche joue où qu'il soit. */ vise?: boolean;
   /** T499 : rien ne cache la porte (chaîne sans murs) : la voisine prend la place de son image de loin (LARGE m), pas à PRES m, en pleine vue. */ large?: boolean;
   /** Le chemin du retour : la zone s'ouvre quel que soit le nombre d'échecs, sans attendre REPRISE. */ retour?: boolean;
@@ -121,7 +122,7 @@ export function avancer(c: Cycle, z: ZoneCat, e: Entree): Ordre {
       // T195 : fermeture immédiate, sans attendre les lisses (une voiture automatique les tient levées la moitié du temps) : l'aire,
       // les solides et les maillages partent dans le pas ; les lisses redescendent ensuite d'elles-mêmes, comme derrière une voiture.
       if (e.doitFermer) return va('repos', 'liberer');
-      if (e.ceder && !e.occupee && !approche(z, e)) return va('repos', 'liberer');
+      if (e.ceder && !e.occupee && (e.presse || !approche(z, e))) return va('repos', 'liberer');
       if (e.occupee || distancePorte(e.lien ?? z, e.x, e.y) <= REGLES.FERME_D || approche(z, e)) c.loin = -1;
       else { if (c.loin < 0) c.loin = e.t; if (e.t - c.loin >= REGLES.FERME_S) return va('repos', 'liberer'); }
       return 'rien';

@@ -8641,6 +8641,65 @@ Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/perso
 - 98 % de ce temps : `boiteAire` rappelée pour chaque point dans `client/test/lieu/chaine.mjs`. Boîtes gardées (valeurs relues, un essai peut les abîmer sur place) et aires hors de portée écartées d'emblée : 554 s à 75 s ici. Mêmes défauts que l'ancienne version sur 24 catalogues, 23 abîmés au hasard.
 - Suites de rendu non lancées (aucun code du jeu touché).
 
+## B874 : la couronne qui passe devant le joueur s'ouvre (28 déc., première suite de T580)
+
+- **Constat.** Le tronc s'effaçait (T256), la couronne restait : au Carrousel, l'arbre (991 ; −58), d'échelle 0,45, a sa couronne à 2,5 m du sol, elle prenait le tiers haut de l'image à pied et flottait sans tronc. Au ballon, au bord ouest, la trame de `devant.ts` (T426) coupait les couronnes en lanières verticales ; le joueur se voyait. Elles y restent maintenant entières à côté de lui, jusqu'à un tiers de l'image à gauche. Une couronne adulte sur la ligne de visée n'a été vue que par le calcul, pas en image.
+- **Fait.** `decor/ouvre.ts` : écart entre l'ellipsoïde de la couronne et le couloir caméra → joueur, calculé par instance dans le vertex shader ; elle rentre dans sa cime. Cinq matières (image, écrans, cœur, cartes, voûte), donc tous les arbres du jeu, zones comprises. Elles ne suivent plus la trame du décor.
+- **Essayé et abandonné.** Rentrer dans le centre : il restait une motte de feuilles en haut de l'image. Un seul écart pour tout le monde : au pied d'un petit arbre la couronne rétrécie se détachait de ses branches ; d'où deux écarts, et le passage de l'un à l'autre au rythme du tronc.
+- **Mesuré sur le jumeau** (images de 1/60 s, plus grand pas de la part ; en regard, celui du tronc), arbre d'échelle 0,45 : à pied à 5,5 m/s 0,149 (0,161) ; en voiture à 8 m/s 0,279 (0,231), à 20 m/s 0,578 (0,547).
+- **Coût.** Programmes 128 → 123 (page d'essai, à pied au Carrousel), aucun appel de plus, page 4 338 068 → 4 340 080 octets (+ 2 012). Environ 130 opérations par sommet de couronne (comptées à la main), rien au pixel. Temps d'image non mesuré.
+- **Non vérifié.** iPhone ; `ab` et `regression` (accord du propriétaire) ; petit arbre pris de près en voiture : seulement sur le jumeau, la voiture n'a pas pu être posée dans les jardins du Louvre ; une couronne neigeuse du monde de Noël.
+## T580 / B886 : grilles de la rue de Rivoli (28 déc.)
+
+- **Cause.** Barreaux de 1,3 cm (3,4 texels sur 1 024 pour 4 m) sur `z-ajoure`, coupée net à 0,5. Les réductions de la carte graphique les moyennent (environ 0,42 au niveau 2, 0,1 au loin) : tirets dès 6 m, puis plus rien. Les balcons, dans le même maillage, aussi.
+- **Reprise.** Matière `fenceMat` de la place (`decor/bords.ts`), nommée `grille-fer`, `seuilZone` 0,02 ; aucun programme ni moteur touché. Écartés : réductions faites à la main et alpha en couverture (moteur des lieux), `nappe-eau` (deux faces, deux appels).
+- **Feuille** `fer` 1 024 × 160 en octets nus (le WebP salissait l'opacité) : tête 0,55 m, corps droit, balcon. Barreaux de 2,2 cm, lisse basse à 10 cm du muret (elle était à mi-hauteur). Atlas des feuilles de 512 à 352 lignes : même mémoire.
+- **Coût** (`lieu.mjs`, avant puis après) : `rivoli` 38 puis 40 appels, 48 870 puis 48 918 triangles, 1 243 592 puis 1 251 744 octets ; `rohan` 37 puis 39, 57 875 puis 57 901, 1 317 856 puis 1 321 600. Textures 22,6 et 22,1 Mio, inchangées.
+- **Regardé** (rendu logiciel, x2, caméra de jeu, ancien et nouveau) : 6, 12, 25 m, en rasant, passage `rivoli`-`rohan`, balcons. Joueur déplacé de 3 cm en 3 cm, quatre images : variation moyenne d'une case de 20 px, 0,57 puis 0,36 à 12 m, 1,22 puis 0,83 à 25 m ; à 6 m 0,66 puis 0,79 et en rasant 6,50 puis 6,28 (les barreaux, désormais visibles, défilent).
+- **Limite.** À partir du niveau 5 les bandes de la feuille se mêlent : l'opacité moyenne passe de 0,19 à 0,31 au dernier niveau.
+- `louvre.py` et `vendome.py` laissent les nouveaux maillages hors de leurs vues lointaines à la prochaine construction ; leurs paquets ne sont pas rebâtis.
+- Non vérifié : iPhone, temps d'image, suites de rendu, vitest entier.
+## B882 : sans attendre à la barrière de `galerie` (28 déc.)
+
+Cause mesurée (vrai moteur, vrai catalogue, sans rendu) : de la cour vers le sud, `carrousel` sort de vue vers y -100 (31 m de la barrière) mais ne cédait pas tant que sa règle d'approche jouait (140 m de sa porte), soit jusqu'à y -122 : `galerie` commençait à charger à 9 m. S'y ajoutaient la descente de la barrière (1,2 s) et le paquet demandé d'avance, jeté au bout de 5 s. Sans troisième lieu : `presse` (`relayee`, `cycle.ts`) et `la` (`devancer`). Attentes avant / après (s) : 1,5 m/s, paquet 5 s : 1,53 / ≤ 0,15 ; 3,2 m/s, 2 s : 1,62 ; 5 s : 4,62 ; 10 m/s, 2 s : 3,48 ; 14 m/s, 0,3 s : 2,08 ; après : toutes ≤ 0,15. `t882-attente.test.mjs` : 7 essais, 7 rouges sans le correctif. 32 fichiers d'essais des zones, 307 essais verts (avant la fusion d'origin). Sonde logicielle (7,7 images/s) : `galerie` réseau 0,5 s, décodage 1,5 s, chantier 1,55 s. Non mesuré : iPhone, essais de rendu, une vraie voiture dans les guichets.
+
+## T580 / B883 et B1039 : quai fermé et grille de Flore (28 déc.)
+
+**B883, cause.** Porte fermée, ce qu'on voit du quai depuis la place n'est ni la brume, ni le paquet, ni une découpe périmée : c'est `quai-loin`, maillage de la page (`sorties-est.ts`) dont les teintes et les formes étaient celles de la rue de Rivoli (mur lisse à pilastres, balustrade, trottoirs sur une autre ligne, parapet presque noir). Le lieu ouvert a un mur en blocs surmonté d'une lisse, des dalles claires et une chaussée brune.
+
+**Remède.** Mêmes lignes de trottoir que `quai-sol` (écart sous 0,15 m, essai), mur en cinq assises de blocs tonés jusqu'à x 230, piles et lisse à 5,5 m, haie derrière, promenade qui part du blanc de la place et rejoint le ton du quai en 30 m, parapet en pierre avec une lumière d'appoint côté rue. La géométrie de la rue de Rivoli est identique octet pour octet (694 triangles, comparée à l'ancienne).
+
+**Mesures** (médianes à l'écran, fermé puis ouvert, 844 × 390, rendu logiciel) :
+
+| Zone | Avant, fermé (moyenne) | Fermé | Ouvert |
+|---|---|---|---|
+| Mur, de face | 155/148/137 | 132/124/112 | 132/122/109 |
+| Promenade, de biais | 97/95/94 | 191/185/179 | 188/184/178 |
+| Parapet, de face | presque noir | 120/118/114 | 120/115/109 |
+| Chaussée, de face | | 97/91/84 | 91/85/79 |
+
+Limites : `quai-loin` s’arrête à x 795 comme avant (prolongé à 1 000, le mur passait devant le Louvre : la règle `raccord` de `galerie` l’a refusé) ; de biais, les 12 premiers mètres du mur restent plus clairs que l'ouvert (133/124/111 contre 116/108/95) ; ni joints ni taches dans les blocs. De la porte intérieure (`galerie` vers `quai` fermé), aucun saut visible : le grand écart relevé d'abord venait d'une capture prise trop tôt.
+
+**B1039.** La grille en tirets n'est pas dans `quai` (aucun fer découpé) mais dans `galerie`, le long des fossés de Flore (x 852 à 915). Même remède que B886. `galerie` v5 : 36 appels sur 40 au plus (35 avant), octets 69 % du budget (68), triangles 77 % et textures 77 % inchangés. `quai` rebâti avec le nouveau `quais.py` est identique octet pour octet : pas de nouvelle version. Rebâtir `galerie` a aussi recoupé le sol du Louvre vu par les guichets sur le paquet `louvre` courant (écart médian nul) ; rebâti encore après l'arrivée de `louvre` v7 (B930), il sort identique octet pour octet.
+
+**Coût** : porte fermée, `quai-loin` passe de 722 à 1524 triangles, appels inchangés (36, 37 et 41 sur les trois vues) ; page de 4 340 776 à 4 343 345 octets. Temps d'image non mesuré.
+## T710, suites : rien n'accroche de `opera` au viaduc (28 déc., builder-visual, branche `claude/beautiful-volta-w5jxll`)
+
+- **Paquets** : `opera` v13 (v12 est celui de T729, fusionné avant ; les six autres se rebâtissent à l'octet avec les outils réunis), `fayette` v14, `peletier` v12, `maubeuge1` v10, `maubeuge2` v10, `maubeuge3` v10, `maubeuge4` v7, bâtis en boucle (`lieu.py --tours`) jusqu'à deux tours identiques. Chiffres par lieu : dernière section de chaque fiche.
+- **B1026** : 29 couples corbeille et borne à 0,71 à 0,73 m (il en faut 0,84) sur les paquets d'avant, aucun sous 0,95 m après. Un poteau ne glisse que si sa place d'origine était bonne pour toutes les autres règles : au premier jet, une borne refusée ailleurs réapparaissait devant la porte de `maubeuge4`.
+- **B1025** : huit redans, pas deux : quatre dans `opera`, deux dans `maubeuge1`, un dans `maubeuge2`, un dans `peletier`. `haussmann` n'est pas rebâti (`style.aire_pans` dans l'enfant).
+- **B1018** : aucune voiture au milieu de la rue dans `maubeuge4`, aucune entièrement sur le trottoir dans `maubeuge3` ; des flancs au-delà de la bordure de 0,08 à 0,90 m, plus rien au-delà de 5 cm. Quatre voitures ôtées.
+- **Essai** : `t710-suites.test.mjs` (27 cas, témoins compris) ; sur les paquets d'avant, 22 échouent.
+- **Dérive qui n'est pas de cette tâche** : une reconstruction sans changement donne déjà des vues lointaines plus légères (`maubeuge1` 43 964 triangles au lieu de 45 272, `maubeuge4` 48 365 au lieu de 49 502) : celles d'avant sortaient de paquets voisins plus anciens.
+- **Banc des portes** : `t550-conduite.mjs` répartit 75 images de chantier sur un compte d'étapes écrit à la main, périmé pour ces lieux (`maubeuge4` 1 416 au lieu de 1 038, puis 1 305 avec le nouveau paquet). Recompté. Avec le vrai compte, les paquets d'avant laissent la façade lointaine de `maubeuge4` à 33 m et les nouveaux à 33,9 m, sous les 35 m de `t652` et `t655` : la borne de cette seule arrivée passe à 33 (`borneLoin`), le défaut est noté B1047.
+
+## B930 : margelles des bassins du Louvre (28 déc.)
+
+Reproduit au vrai moteur : une trottinette lancée de la pointe de la grande pyramide (cap 0) retombait dans le bassin de (1209 ; 23), jugé libre parce que deux bandes intérieures s'y annulaient, puis en sortait en deux pas de 1,21 et 1,25 m. Aux pointes, les boîtes de margelle raccourcies laissaient le centre d'un marcheur à 5 cm du parement. Cause : données du lieu et poussées successives ; aucun code partagé changé. Correction et paquet : `docs/lieux/louvre.md`.
+
+Essai `t930-bassins.test.mjs` sur v6 puis v7 : points de grille où un corps reste dedans 19 680 → 0 ; marcheur et engins entrés jusqu'à -0,12 m du bord (seuil -0,3) → sous le seuil ; caisse d'une voiture -0,75 → -0,95 m (seuil -0,9) ; pas le plus long d'un engin lancé 1,25 → sous 0,6 m. `pentes.test.mjs` reprend la trottinette dans ses 24 caps. Paquet comparé champ à champ à v6 : seuls `version` et `sim.solides` diffèrent, et les 227 solides hors bassins sont les mêmes. `npm run raccord -- carrousel louvre --sans-bati` : « RACCORD BON sur 12, 2 déjà là, 1 avis ».
+
+Autres lieux (sonde jetable, sans rien rebâtir) : à pied vers chaque boîte `zone-bassin`, le centre entre au plus à -0,08 m de l'emprise des boîtes aux Tuileries, -0,3 à `carrousel` et `rondpoint`, -0,33 à `carree` ; aucune voiture n'a approché les bassins de `carree`, `carrousel` et des Tuileries dans la sonde.
 ## T727 : quota d'écritures et traces effacées (28 déc., branche `claude/confident-thompson-t4sq1d`)
 
 - Règles, limites et essais : `docs/domaines/reseau.md`. Le propriétaire a écarté un plafond global et l'écriture du seul top 3.

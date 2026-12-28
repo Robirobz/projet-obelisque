@@ -79,3 +79,7 @@ Paquet v6 (1 694 528 octets, 40 072 triangles au pire, 37 appels, 23,4 Mio) : la
 Paquet v9 (T710, fusions du 28 déc.) : v6 plus la vue lointaine de `fayette` et la rue ouverte au bout. 39 appels sur 40 (41 en v7) : la vue de `garnier` perd deux petites mailles, `est-soleil` (13 triangles, une tranche de façade de 3 m que `garnier` ne dessine pas, gardée dans `opera-est-soleil` : elle bouche le trou qu'on voyait à l'angle du palais depuis (415 ; 1055), les deux lieux ouverts) et `vitrine` (6 triangles, trois glaces ; l'intérieur peint reste) : `limite.entiers`, `limite.sans`. 1 776 384 octets, 47 838 triangles au pire, 23,4 Mio sur 24.
 
 Paquet v12 (T729) : les travées à l’ombre du dos de la banque ne prennent plus le vrai soleil en plus, un potelet ferme le coin ouest du bras de la rue Scribe ; `garnier.md`, « T729 ».
+
+## T710, suites : rien n'accroche (28 déc., paquet v13)
+
+Quatre redans le long des façades (274 ; 1107), (329 ; 1091), (374 ; 1104) et (389 ; 1108) arrêtaient un joueur qui longe le mur : pans coupés dans `style.aire_pans` (le parent `haussmann` garde son aire et n'est pas rebâti), cinq bornes au pied des pans (`bornes_plus`) pour que l'arrêt se voie. 46 989 (v11) puis 47 113 triangles (v13, T729 compris). Essai : `t710-suites.test.mjs` ; détail : `maubeuge.md`, « Restes ».

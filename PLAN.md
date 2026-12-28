@@ -19,16 +19,16 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | What | Since |
 |---|---|---|
 | H7 | The game publishes itself at https://guillim.github.io/projet-obelisque/ (live since 23 Dec): try it on his iPhone. The card on his blog's `/about` opens that address | 23 Dec |
-| H8 | Louvre, Malesherbes, Pépinière, Mathurins, Vignon: redeploy Render once (cuts games; closed online until then)? `ab` run (rues Pasquier, de Sèze)? iPhone, night, two phones | 27 Dec |
-| H9 | "main protection": tick "Require review from Code Owners" and "Dismiss stale pull request approvals when new commits are pushed" (T728, people list) | 28 Dec |
+| H8 | Render redeployed by him, level 14 (28 Dec). Louvre, Malesherbes, Pépinière, Mathurins, Vignon: `ab` run (rues Pasquier, de Sèze)? iPhone, night, two phones | 27 Dec |
+| H9 | "main protection": tick "Require review from Code Owners" and "Dismiss stale pull request approvals" (T728) | 28 Dec |
 
 ## Next (ordered)
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T728 | Database structure needs @guillim (`livraison.md`) | review | builder | Effective once H9 is ticked |
-| T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
-| T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places): `docs/lieux/maubeuge.md` | review | builder-visual | Branch `claude/charming-gauss-d1gxvh`, level with `main` (PR #289). Open from boulevard Haussmann to the viaduct, one row per place below. Last pass 28 Dec: no player pocket left at the junctions, far views of the neighbours up to date, walked both ways. Left: « Restes »; redeploy the server for level 14. Not run: rendering suites, whole vitest, iPhone |
+| T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec): `docs/lieux/maubeuge.md` | review | builder-visual | Branch `claude/beautiful-volta-w5jxll`. Open to the viaduct. 28 Dec, « suites »: `opera` and the six places rebuilt, nothing stops a walker (walls, posts), no parked car over the kerb. Left: « Restes », B1047, B1012. Not run: rendering suites, whole vitest, iPhone, fresh review |
+| T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | doing | builder-visual | Owner's go 28 Dec; merge once ready (owner) |
+| T728 | Database structure needs @guillim (`livraison.md`) | review | builder | After H9 |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
 | T730 | Clichy ground (`clichy.md`) | review | builder-visual | - |
 | T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | review | builder-visual | T710 |
@@ -37,30 +37,29 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T654 | `maubeuge2` v8, in play, linked to `maubeuge1` and `maubeuge3` (`maubeuge2.md`) | review | builder-visual | T710 |
 | T655 | `maubeuge3` v8, in play, linked to `maubeuge2` and `maubeuge4` (`maubeuge3.md`) | review | builder-visual | T710 |
 | T656 | `maubeuge4` v5, in play, up to the viaduct (`maubeuge4.md`) | review | builder-visual | T710 |
-| T650 | Server beyond 2,000 m (B913): `BORNE_M` 3,500 (positions, climbs), `ZONES_PROTO` 14, the six places at `proto` 14. Remains: redeploy the server once they are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T710 |
+| T650 | Server beyond 2,000 m (B913): `BORNE_M` 3,500 (positions, climbs), `ZONES_PROTO` 14, the six places at `proto` 14. Server redeployed on 28 Dec. Not run: `multi`, live server | review | builder-gameplay | T710 |
 | B1010 | `fayette`: bare corner wall (`angles_arrondis`) | review | | T651 |
 | B1011 | Shop names of the Maubeuge places: search homonyms, replace the common ones | review | builder | T710. `fayette` v4: names searched, 12 changed; 135 of sud and `peletier` unsearched (B962). INPI not reachable. |
 | B949 | Glazed office façade, plain ground floors | review | builder-visual | T651 |
 | B960 | Other Maubeuge fiches: turn on the T651 keys (`fiche.md`) | todo | | T651 |
 | B961 | `fayette`: step 3b leftovers (`fayette.md`) | todo | | T651 |
-| B1012 | `maubeuge2`: façades, shops, small square, notables | todo | | T654 |
-| B953 | `maubeuge2`: markings after the bend; roadway 6.1 m, parked cars bite the lane | todo | | T654 |
+| B1012 | `maubeuge2`: notables and plaques never seen in the game, plaque of no. 45 missing (rest done, T654) | todo | | T654 |
 | B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | todo | | T710 |
 | T616, T617 | `amsterdam.md` | doing | | |
+| B874 | Tree before the camera: crown stays | review | | T580. It opens (`ouvre.ts`). Left: `ab`, iPhone |
+| B886 | Rivoli railings: bars dashed from 6 m (alpha) | review | | T580. Done: iron blended, `rivoli` v9 (40/40 calls), `rohan` v6: `louvre.md`. Frame time not measured |
+| B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | review | | T580. Done: a hidden neighbour yields when a closed barrier is within 40 m (`presse`); still 2 zones. Vitest: no wait at 1.5 to 14 m/s (was 1.5 to 4.6 s). iPhone, rendering tests, real car through the guichets: not verified |
+| B909 | (T593) `carrousel`: rebuild its far view of `louvre` after T594, then `tuileries` | doing | | T580 |
+| B930 | Basin rims (`louvre`) | review | `louvre` v7 | T580 |
 | T729 | Opéra : B934, B935 (`garnier.md`) | review | | `garnier` v10, `opera` v12, with PR #302. Left: iPhone, frame time |
 | B1035 | `fayette` v13 rebuilt differs (far views): v14 | todo | | |
-| B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
-| B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
-| B886 | Rivoli railings: bars dashed from 6 m (alpha) | todo | | T580 |
-| B909 | (T593) `carrousel`: rebuild its far view of `louvre` after T594, then `tuileries` | todo | | T580 |
-| B930 | Thin basin rim crossed at its corner (`louvre`) | todo | | T580 |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
-| B883 | Closed gate of `quai`: wall and road paler than open; `carrousel`, `carree` still cut from `louvre` v4 | todo | | T580 |
+| B883 | `quai` à relire : la copie fermée (`quai-loin`, dans la page) a le tracé et les tons du lieu ouvert. Limite : bout du mur côté pile plus clair de biais ; nuit, iPhone non vus. **Ouverts : `carrousel`, `carree`** (découpés de `louvre` v4, à refaire sur la v7) | review | | T580 |
 | B878 | Quays: flat left-bank wall, repeated façades, small barges | todo | | T580 |
 | B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
-| T611–T695 (not T650–T656), T700–T705 | **Champs-Élysées jusqu'à l'Étoile** : en jeu, serveur à redéployer (niveau 11). La suite, dans l'ordre : `docs/lieux/champs-reste.md` ; à faire : T612, T615 | todo | | |
+| T611–T695 (not T650–T656), T700–T705 | **Champs-Élysées jusqu'à l'Étoile** : en jeu, serveur redéployé le 28 déc. La suite, dans l'ordre : `docs/lieux/champs-reste.md` ; à faire : T612, T615 | todo | | |
 | T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
 | T558 | **Notables around the square**: Rivoli front, Saint-Florentin done (T506) | doing | other session | With T504 (B876) |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
@@ -112,7 +111,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B323 | T129: the river side of the south pavement is no quay spot: a walking zone on the promenade (full text: `PLAN-archive.md`) | todo |
 | B424 | T184: 47 players in view give 356,994 triangles (over 350,000); crowd body for far players, fewer name labels | todo |
 | B425 | T184: a change of detail level is still a pop per person (the dissolve of `matFondu` only serves a change of body); give level changes caused by the load the same screen-door dissolve (per-instance `trame`, both levels drawn 0.3 s), and look at the passage frame by frame in a browser | todo |
-| B130 | `t5` needs ~20–25 min (renders every frame on purpose; cap 40 min since T57): make it cheaper (the 30 s page-load limit was fixed by T85) |
+| B130 | `t5` needs ~20–25 min (renders every frame on purpose; cap 40 min): make it cheaper |
 | B259 | T99: check fists, feet, hug arms and bat still land since the body turns at 20 rad/s (browser steps not rerun) |
 | B260 | T99: ceilings to set in `test/marche-seuils.json` after a run of `marche` and `anim` (full text: `PLAN-archive.md`) |
 | B163 | People pack (T74 review, point 5; hair and skin part done in T100): h3 still has no hair variant and f1 keeps light streaks at the temple under a dark tint; the frame-by-frame look at the level switches (13 m, 30 m), at the swap in view beyond 22 m and at car entry and exit with pack models is not done |
@@ -161,7 +160,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B542 | Night left-overs of T255: lamps do not light `t48-relief` nor the kerbs and shine through columns; lit windows pale from 30 to 60 m; far blocks and west gardens too light. Whole text in `PLAN-archive.md` |
 | B543 | Found in T255: the night view of the obelisk at 30 m draws 371,821 triangles (364,372 on main before T255; watch level 350,000): find what to drop at night (festival objects, crowd detail) or lower `LAMPE_PIERRE.triangles` and `LOIN.max` |
 | B561 | Left of PR #95 (T64c): no test that a lamp the lamplighters keep dark lights no wall pool nor stone; the lamplighters and their lamps not looked at after the merge; the booth reads as a black block from behind |
-| B547 | Review of 24 Dec: the coach at the avenue closure is a box with painted windows, the Marly pedestals one-colour blocks (pedestals settled by T397; with B535). | todo | builder-visual | |
+| B547 | Review of 24 Dec: the coach at the avenue closure is a box with painted windows (with B535). | todo | builder-visual | |
 | B754 | Found in T397: the horses' far level (`LOIN`) loses the hind legs and floats; T397 only pushed it from 120 to 200 m. Decimate the near mesh instead | todo | builder-visual | |
 | B551 | Left from T257 (review of 24 Dec, rank 10): the south bank seen from (0, −120, −N) is a dark band: a scatter of lit windows (`fenetresLoin` only takes façades facing the obelisk within 460 m) and a few quay lamps with their streak in the Seine, as quads in `nuit-flaques`. | todo | builder-visual | |
 | B553 | T258: baked self-shade missing on pack bodies at levels 2 and 3; refit colour bands at the 14 m swap (full text: `PLAN-archive.md`) |
@@ -169,7 +168,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B576 | T270, narrowed by T300: a zone parked car still in its place cannot be dented or climbed (once taken it can); needs the server to know their ranks |
 | B577 | T270: nobody sits in a zone (no seated pose in the crowd); a seated clip and the packs' benches would give gardens their chairs |
 | B584 | (T271) Tuileries basins: people, chairs and the jet are not reflected in the water; the arch stays pale beyond 400 m (fog of the square) |
-| B651 | (T302) Done in pack 17 but for the kerb (B656): paint behind the church reads the folded ground sheet like its ground, cycle track and car-park service way drawn. Left here: the lane crosses the slab's kerb without a dropped kerb; the service way's boom is at its mouth, not at the surveyed lift gate (-31.6, 630.0) |
+| B651 | (T302) Behind the Madeleine: the lane crosses the slab's kerb without a dropped kerb; the service way's boom is at its mouth, not at the surveyed lift gate (-31.6, 630.0) |
 | B652 | (T302) Flowers and road-side roofs done in pack 17. Left: the City kiosk set is not parsed into real stall and kiosk footprints |
 | B656 | (T302) Place de la Madeleine: the slab's north kerb is straight at y = 648 where the survey has it askew (y 642 in the west to 652 in the east); moving it moves the north road, its two crossings, lamps and the cycle track's end |
 | B657 | (T302) Flower cards: a bunch is 64 texels of the leaf sheet (soft under 2 m), one-sided (nothing from behind), no row of buckets on the ground before the stalls (the stall's solid would grow 0.3 m); the parapets of the car-park trough are plain boxes |
@@ -246,6 +245,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B840 | (T531) Open the sound before JOUER's tap | todo |
 | B856 | (T555) Notables to draw first: Assumption (`royale`) | todo |
 | B857 | (T555) Then the rank 2 ones marked B857 in `tools/lieux/*/notables.json`: belfry, theatres, statues | todo |
+| B1041 | (B930) `louvre` rebuild drifts its far ground | todo |
 | B896 | (T568) Ferns round the bronze tree | todo |
 | B864 | (T561) `champs`, first: Grand Palais porch, gilded bridge, Coq gate, Marigny (false block there), Clemenceau, de Gaulle | todo |
 | B866 | (T563) Parent and child packs read each other: a new version needs a copy first | todo |
@@ -254,8 +254,8 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B904 | (T572) `champs`: climb the palace steps (flat world: raised floor or gesture) | todo |
 | B906 | (T573) `champs`: Petit Palais porch, (-481 ; -140) heading 225: the raised camera sees sky through missing faces of the pack | todo |
 | B909 | (T581) `havre`: mansards with round windows south of it; free 1,500 triangles first | todo |
-| B870 | (T490) Louvre notables marked B870 in `tools/lieux/*/notables.json`: Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
-| B818 | (T481) Bassins des Tuileries, bandes de solides qui se chevauchent : un corps posé dedans (ballon, à vérifier) reste debout sur l'eau | todo |
+| B870 | (T490) notables marked B870 (`notables.json`): Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
+| B818 | (T481) Tuileries, `carrousel`, `rondpoint` : on peut rester debout dans un bassin (bandes) | todo |
 
 ## For later: multiplayer and server deployment
 
@@ -326,11 +326,11 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B898 | (T569) `brouillon.py`: shop on a wall under 7 m opens a hole (`vides` stale), fixed for `commerces_est` only | todo |
 | B914 | T710: no way to jump to a far place; ask the owner whether a menu "go to" is wanted (2.2 km from `opera`'s gate to the end of rue de Maubeuge) | todo |
 | B1021 | T710: between `opera` and `garnier`, seen from (415 ; 1055) towards 40°, a dark façade slab whose foot is cut on the slant stands in front of the corner building (already there before the merge) | todo |
-| B1025 | T710: steps of 0.35 to 0.55 m stop a player hugging the wall in `maubeuge1` (844 ; 1829) and `opera` (389 ; 1108): next rebuild of each (`maubeuge.md`) | todo |
-| B1026 | T710: bin and bollard 0.72 m apart stop a player walking between them (needs 0.84 m), 29 pairs in rue de Maubeuge, same street furniture elsewhere: widen in `brouillon.py`, apply at each rebuild (`maubeuge.md`) | todo |
 | B1027 | T720b: 10 joins of 30 blocked (`PROGRESS.md`): `pepiniere` (-351 ; 1025) a car sticks; `haussmann`, `augustin`, `havre`, `opera`/`garnier`, `louvre` with `rohan`, `carrousel` | todo |
+| B1047 | T710: driving into `maubeuge4`, its far view is swapped at 33.9 m, not 35: cut its fronts nearer the gate (`maubeuge.md`) | todo |
 | B1028 | `havre`→`amsterdam`: far façades at 7–14 m; `pepiniere-sol` (-154 ; 1162): not seen | todo |
 | B1031 | T715: walls of a neighbour inside an open place, 27 pairs named in `t715-murs`; worst: `rohan`→`tuileries`, `royale`→`malesherbes`, `rivoli`→`carrousel`, `augustin`→`havre` | todo |
 | B1032 | T726: 151 draw calls at (58 ; 659), one pass for shop glass would save about 3; rebuild `havre` (18 old vertices, `t402`); bare horizon at the end of rue Saint-Lazare while `havre` is not loaded; a tight car turn out of rue Tronchet hits the lamp-post (8.1 ; 889) | todo |
+| B1039 | C'était `galerie`, pas `quai` : grille de Flore fondue comme B886 (v5, +1 appel), à relire. **Ouvert : `carrousel`** (code lu, pas vu) | review |
 | B921 | (T714) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |

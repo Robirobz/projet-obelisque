@@ -682,6 +682,12 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 
 ## Backlog clos
 
+28 Dec (B886, room in `PLAN.md`): settled halves of three rows removed, what is left stays there under the same ID. Original text:
+
+- B130: `t5` needs ~20–25 min (renders every frame on purpose; cap 40 min since T57): make it cheaper (the 30 s page-load limit was fixed by T85)
+- B547: Review of 24 Dec: the coach at the avenue closure is a box with painted windows, the Marly pedestals one-colour blocks (pedestals settled by T397; with B535).
+- B651: (T302) Done in pack 17 but for the kerb (B656): paint behind the church reads the folded ground sheet like its ground, cycle track and car-park service way drawn. Left here: the lane crosses the slab's kerb without a dropped kerb; the service way's boom is at its mouth, not at the surveyed lift gate (-31.6, 630.0)
+
 - B68 (27 déc., toujours ouverte, texte complet déplacé ici pour la place) : (T123: not settled. B307 first: no modelling shows on black metal. Then sculpt offline: code figures have 8 cm cells, faces and hands need about 3 cm; pack weight not measured. Horses are boxes in `bords.ts`) Statues, Marly horses and fountain figures are smooth forms with no faces, hands or drapery; from far they read as hooded blobs. Sculpt them offline (baked meshes, like the characters) if the owner wants monuments at close range
 - B204 (26 déc.) : réglé par T156. Le message `null` ne fait plus tomber le serveur (`server/prises.ts`, analyse du message).
 - B641, B670 (25 déc.) : devenues T350. B643 : devenue T351. B680 : devenue T352 (demande du propriétaire : « implémente-les tous »).
@@ -1586,6 +1592,11 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | B382 | Multiplayer server: joining and leaving in a loop starves it (each entry replays up to 406 messages; at 189 entries/s from one address an honest phone gets 1.6 snapshots/s instead of 15; memory stays flat and it recovers when the script stops). Fix: a cadence on `bonjour` in `server/prises.ts`, or send the knocked props as one message | T156 review, 24 Dec |
 | B383 | Multiplayer server: the 24 h traffic guard (`server/garde.ts`) also counts HTTP answers, so a loop of plain `GET /health` can lock players out for 24 h. Fix: count sockets only. 500 MB a day is 15 GB a month, over the 5 GB: `TRAFIC_PLEIN` can be lowered in Render without code | T156 review, 24 Dec |
 | B386 | `check --fast` under 1 min: still about 52 s on the Mac, 2m20 to 4m40 on GitHub. Left: computation (`alloc-nuit`, `noel-foule`, `sosies`, `chute-avant`, `alloc-noel`) and imports (8 %). `--isolate=false` on the whole suite hangs (T223); options: pure files only, fewer frames in `jauge-alloc` once the profiler's own objects are filtered out, shards in CI. | |
+
+## Backlog fermé le 28 déc. (T710, suites)
+
+- B1025 (redans qui arrêtent le joueur) et B1026 (corbeille et borne trop proches), rue de Maubeuge et `opera` : faits, `docs/lieux/maubeuge.md`, « Restes » ; les autres lieux prennent la règle des poteaux à leur prochaine reconstruction.
+- B953 (`maubeuge2`, marquage après le coude, chaussée) : fait en T654, étape 2 (6,0 m entre bordures, onze baies de stationnement) ; la ligne était restée ouverte.
 
 ## Backlog fermé le 28 déc. (T731)
 

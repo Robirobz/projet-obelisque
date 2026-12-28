@@ -103,3 +103,7 @@ Paquet v8 (fusion du 27 déc.) : rebâti sur `fayette` v9 ; seules les teintes d
 - **Virage** (748 ; 1506) : la première boîte va 5 m plus loin (y 201), son coin nord tombe dans la seconde. Essai rouge sur les boîtes d'avant.
 - **Portes** : deux boîtes de biais, sur les dix premiers mètres, passent de la largeur de `fayette` (20 m) à la nôtre (18,8 m) ; la seconde boîte a la largeur de `maubeuge1` et finit en face de lui (0,3 et 0,2 m de décalage avant).
 - **Vue lointaine** de `maubeuge1` tirée de son v7. 1 513 080 octets, 33 appels.
+
+## T710, suites : rien n'accroche (28 déc., paquet v12)
+
+Redan du carrefour (766 ; 1498) en pan coupé ; poteaux à 0,95 m ; rangées garées ramenées dans la chaussée, la voiture de (756 ; 1533), à 0,90 m sur une avancée de trottoir, ôtée (20 puis 19). 41 222 puis 40 448 triangles. Essai : `t710-suites.test.mjs` ; détail : `maubeuge.md`, « Restes ».

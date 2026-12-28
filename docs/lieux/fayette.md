@@ -122,3 +122,7 @@ Paquet v9 (fusion du 27 déc.) : rebâti avec les outils et `opera` v7 réunis ;
 
 - **Poche au retour** : la seconde boîte commence 3,6 m plus tôt (y 8,4 au lieu de 12) ; son coin ouest dépassait la première, et le joueur qui rentrait vers `opera` s'y plantait en (405 ; 1140). L'arrêt noté en (435 ; 1119) était le bord sud du carrefour, abordé de face : l'essai prenait pour cap de la première boîte son grand côté, qui est en travers de la rue ; il prend maintenant celui de la porte.
 - Une borne de plus, le reste du mobilier du bord glisse de 0,1 m environ. 1 549 192 octets, 44 246 triangles au pire, 28 appels.
+
+## T710, suites : rien n'accroche (28 déc., paquet v14)
+
+Mobilier seulement : poteaux à 0,95 m au moins les uns des autres. 43 322 puis 43 173 triangles. Essai : `t710-suites.test.mjs` ; détail : `maubeuge.md`, « Restes ».

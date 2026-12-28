@@ -46,7 +46,7 @@ def vues(porte, x, sens):
 def entiere(entier):
     """La fiche de la rue entière : celle du parent, plus ce que l'enfant dit de son bout (T569 : `volumes`, `commerces_est`), pour que chacun garde ses listes."""
     f = copy.deepcopy(F.fiches()[entier]); st = f['paquet']['style']; e = F.fiches()[st['partage']['enfant']]['paquet']['style']
-    for k in ('volumes', 'commerces_est', 'voisin', 'fronts_au_voisin', 'aire', 'sans_fermeture', 'bornes'):      # T625, T651 : et le bras d'aire, la vue et la porte de son propre enfant
+    for k in ('volumes', 'commerces_est', 'voisin', 'fronts_au_voisin', 'aire', 'sans_fermeture', 'bornes', 'bornes_plus'):      # T625, T651 : et le bras d'aire, la vue et la porte de son propre enfant ; T710 : ses bornes au pied des pans coupés
         if k in e: st[k] = [*st.get(k, []), *e[k]]
     return f
 
@@ -87,7 +87,8 @@ def construire(nom, fiche):
             if d[k].tri(): parts[k].append(dict(e, m=d[k]))
     moi, lui = parts[ici], parts[1 - ici]; pre = 'loin-' + p['enfant'] if ici == 0 else 'repli'
     moi = fusionner(moi, entier, nom); far = lointain(B, moi, lui, pre, Y, 1 - 2 * ici, A, textures, mats)
-    aire = [q for q in ([a, *((b, min(e, Y)) if ici == 0 else (max(b, Y - RECOUVRE), e)), c, *t] for a, b, c, e, *t in B.aire) if q[2] - q[1] > 1.0]
+    pans = F.fiches()[p['enfant']]['paquet']['style'].get('aire_pans') if ici else None      # T710 : l'aire de l'enfant écrite boîte à boîte, avec les pans coupés des raccords de largeur : le parent garde la sienne
+    aire = [q for q in ([a, *((b, min(e, Y)) if ici == 0 else (max(b, Y - RECOUVRE), e)), c, *t] for a, b, c, e, *t in pans or B.aire) if q[2] - q[1] > 1.0]
     aire = [rl.boite([(a + c) / 2, (b + e) / 2, (c - a) / 2, (e - b) / 2, *t]) for a, b, e, c, *t in aire]
     V = lambda x, y: rl.lieu(x, y)[1]; J = lambda q: [[round(v, 2) for v in rl.jeu(*c)] for c in q]
     def etendue(s):

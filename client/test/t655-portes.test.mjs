@@ -6,7 +6,7 @@ vi.mock('../src/zones/inst', async o => ({ ...(await o()), monterCopies: () => (
 // décompresser une fois chaque paquet
 vi.mock('../src/zones/paquet', async o => { const m = await o(), vus = new Map(); return { ...m, decompresser: async f => { const k = f.length + ':' + f[9]; if (!vus.has(k)) vus.set(k, await m.decompresser(f)); return vus.get(k); } }; });
 import { brancher } from './t550-conduite.mjs';
-import { halte, JUSQU_A_OPERA, passer } from './porte-voiture.mjs';
+import { borneLoin, halte, JUSQU_A_OPERA, passer } from './porte-voiture.mjs';
 beforeAll(() => brancher(vi)); afterAll(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 /** Jusqu'à `maubeuge2` : les haltes de t654-portes. Puis 110 m après la porte de `maubeuge2`, et 300 m après celle de `maubeuge3`. */
@@ -36,7 +36,7 @@ describe('T655 : les portes de la fin de la rue de Maubeuge en voiture', () => {
       expect(r.vmin, ou).toBeGreaterThan(p.coude ? Math.min(v, 9) * 0.85 : v * 0.9);
       // la vue lointaine a bien été dessinée pendant le trajet (sinon la mesure ne dit rien) et, à aucune image, à moins de 35 m : des fronts coupés loin
       // de la porte la laisseraient contre la voiture jusqu'à l'ouverture
-      expect(Number.isFinite(r.pres), ou).toBe(true); expect(r.pres, ou).toBeGreaterThan(35);
+      expect(Number.isFinite(r.pres), ou).toBe(true); expect(r.pres, ou).toBeGreaterThan(borneLoin(p.nom, / aller /.test(ou) ? 'aller' : 'retour'));
     }
   }, 240000);
 
@@ -44,7 +44,7 @@ describe('T655 : les portes de la fin de la rue de Maubeuge en voiture', () => {
     for (const p of PORTES) for (const [sens, points, chaine, vers] of [['aller', p.aller, p.avant, p.nom], ['retour', p.retour, p.apres, p.de]]) {
       const r = await passer({ nom: p.nom, vers, chaine, points, v: 4 }), ou = `${p.nom} ${sens} à 4 m/s`;
       console.log(`${ou} : ouverte à ${r.ouverte?.toFixed(0)} m, façade lointaine dessinée au plus près à ${r.pres.toFixed(0)} m (${r.presDe}), chocs ${JSON.stringify(r.chocs).slice(0, 200)}`);
-      expect([ou, r.deja, r.chocs]).toEqual([ou, false, []]); expect(Number.isFinite(r.pres), ou).toBe(true); expect(r.pres, ou).toBeGreaterThan(35);
+      expect([ou, r.deja, r.chocs]).toEqual([ou, false, []]); expect(Number.isFinite(r.pres), ou).toBe(true); expect(r.pres, ou).toBeGreaterThan(borneLoin(p.nom, / aller /.test(ou) ? 'aller' : 'retour'));
     }
   }, 480000);
 

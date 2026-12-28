@@ -5,6 +5,7 @@
 // feuilles à alpha testé posées sur la surface (contour troué de ciel, feuilles qui mordent sur le cœur).
 import { GLSL_DOME } from './allure';
 import { AIR } from './air';
+import { GLSL_OUVRE, ouvrir } from './ouvre';
 import { NEIGE } from '../neige';
 import * as THREE from 'three';
 import { rapportT36, SH } from '../soleil';
@@ -364,8 +365,8 @@ vec3 hLum( vec3 n, float hy, float hb, float rim, vec3 lampe ) {
 `;
   const pose = (m: THREE.MeshBasicMaterial, cle: string, corps: string) => {
     m.onBeforeCompile = sh => {
-      sh.uniforms.uVent = VENT; sh.uniforms.uJoueur = JOUEUR; sh.uniforms.uLS = LUM.soleil; sh.uniforms.uLC = LUM.ciel; sh.uniforms.uLG = LUM.sol; sh.uniforms.uLL = LUM.lampes; sh.uniforms.uGainLoin = GAIN_LOIN; sh.uniforms.uNeige = NEIGE;
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uVent; uniform vec2 uJoueur; uniform vec3 uLS; uniform vec3 uLC; uniform vec3 uLG; uniform vec3 uLL; uniform float uGainLoin;\n#ifdef NEIGE\nuniform vec4 uNeige;\n#endif\nattribute vec4 aB;' + lumFn)
+      sh.uniforms.uVent = VENT; sh.uniforms.uJoueur = JOUEUR; sh.uniforms.uLS = LUM.soleil; sh.uniforms.uLC = LUM.ciel; sh.uniforms.uLG = LUM.sol; sh.uniforms.uLL = LUM.lampes; sh.uniforms.uGainLoin = GAIN_LOIN; sh.uniforms.uNeige = NEIGE; ouvrir(sh.uniforms);
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uVent; uniform vec2 uJoueur; uniform vec3 uLS; uniform vec3 uLC; uniform vec3 uLG; uniform vec3 uLL; uniform float uGainLoin;\n#ifdef NEIGE\nuniform vec4 uNeige;\n#endif\nattribute vec4 aB;' + GLSL_OUVRE + lumFn)
         .replace('#include <project_vertex>', tete + givre + corps + `
 	#ifdef T141_CARTES
 	  // T141 : vers l'image qui remplace la couronne. Clarté rejointe avec la distance ; le cœur rentre dans la carte, sauf vu
@@ -373,11 +374,13 @@ vec3 hLum( vec3 n, float hy, float hb, float rim, vec3 lampe ) {
 	  vColor.rgb *= 1.0 + ${glslClair('hdj')} * uGainLoin;
 	  ${cle === 't80-opaque' ? 'hw = mix( hw, hc, hre );' : ''}
 	#endif
+	// B874 : entre la caméra et le joueur, la couronne rentre dans sa cime (ouvre.ts)
+	hw = hOuvre( hw, hm, vec2( hx, hs ) );
 	vec4 mvPosition = viewMatrix * vec4( hw, 1.0 ); gl_Position = projectionMatrix * mvPosition;
 ` + ventBloc(BAS + 0.1, 7, VENT_ARBRES.houle, 0.045, 0.1, VENT_ARBRES.vite, 0.005));
     };
     if (!sansFeuilles()) m.defines = { ...m.defines, T141_CARTES: '' };
-    m.customProgramCacheKey = () => cle; m.userData.eclaire = m.userData.givre = true; return m;
+    m.customProgramCacheKey = () => cle; m.userData.eclaire = m.userData.givre = true; m.userData.devant = false; return m;
   };
   const opaque = pose(new THREE.MeshBasicMaterial({ map, vertexColors: true }), 't80-opaque', `
 	vec3 hp = aB.w < 0.0 ? vec3( 0.0, position.y, 0.0 ) : mix( position, aB.xyz, hf );

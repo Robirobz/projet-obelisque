@@ -14,14 +14,16 @@ export const DT = 1 / 60;
 export const H = { t: 100, images: 75, prix: 0.1, cout: 0, reseau: 0.5, ips: 30, enVol: 0, frein: true, roule: true, demandes: [], mobiles: [], niveau: Infinity, etapes: 0 };
 export const zone = nom => etatZones().find(z => z.nom === nom);
 /** Étapes du chantier de chaque paquet (le compte de ses `yield`, à peu près) : le prix de chacune fait durer le chantier `H.images` images. */
-const ETAPES = { royale: 2170, madeleine: 2190, tuileries: 5230, tronchet: 2030, haussmann: 1980, opera: 1910, havre: 2516, augustin: 1421, garnier: 2350, fayette: 1730, malesherbes: 2300, vignon: 2258, pepiniere: 2428, mathurins: 1960,
+const ETAPES = { royale: 2170, madeleine: 2190, tuileries: 5230, tronchet: 2030, haussmann: 1980, opera: 1856, havre: 2516, augustin: 1421, garnier: 2350, fayette: 1970, malesherbes: 2300, vignon: 2258, pepiniere: 2428, mathurins: 1960,
   // T708 : `havre`, `augustin` et `pepiniere` comptées avec leurs annexes, une étape par image, en remontant la chaîne
   // T711 : `tronchet` recompté au chantier même (1 510 datait d'un paquet plus ancien) : 14 textures, 45 maillages et la grille en font une centaine, le reste sont des essais pour placer 150 passants,
   // par huit, au hasard (1 205 à 1 727 pas selon la graine pour le paquet v20) : ôter trois voitures garées a changé le tirage, pas le travail. Avec l'ancien compte, son chantier durait 98 images au lieu de 75
   // T695 : comptées une étape par image (`imageZones(true)`), le lieu seul au catalogue ; la même mesure donne 2 270 à `garnier`
   champs: 3765, rondpoint: 3389, elysees: 1101, georgev: 1092, etoile: 1677, rivoli: 2071, vendome: 2103,
   // même mesure à la fusion du 27 déc. (elle redonne 2 270, 2 103 et 1 677 à `garnier`, `vendome` et `etoile`)
-  peletier: 2177, maubeuge1: 2348, maubeuge2: 2389, maubeuge3: 2700, maubeuge4: 1416 };
+  // T710 : `opera`, `fayette` et la rue de Maubeuge recomptées sur leurs paquets refaits, une étape par image, en remontant la chaîne (surtout des tirages pour placer les passants) ;
+  // l'ancien paquet de `maubeuge4` en comptait 1 038, pas 1 416 : son chantier durait 55 images au banc au lieu de 75
+  peletier: 2098, maubeuge1: 2101, maubeuge2: 1761, maubeuge3: 2076, maubeuge4: 1305 };
 // T625 : un lieu sans compte donnait un prix NaN, donc un chantier sans fin : `garnier` n'ouvrait jamais et l'essai ne voyait pas qu'il tenait la seconde place
 // T720b : `H.etapes` : le compte admis pour un lieu pas encore compté (`npm run raccord`) ; à 0, l'essai refuse
 const prix = () => { const z = etatZones().find(q => q.etat === 'chantier'); if (z && !(ETAPES[z.nom] ?? H.etapes)) throw new Error(`t550-conduite : pas de compte d'étapes pour ${z.nom}`); return z ? 4 * H.images / (ETAPES[z.nom] ?? H.etapes) : 0.1; };
@@ -37,7 +39,7 @@ export function brancher(vi) {
   vi.stubGlobal('createImageBitmap', async () => ({ width: 4, height: 4, close() {} }));
   vi.spyOn(performance, 'now').mockImplementation(() => { H.cout += H.prix; return H.t * 1000 + H.cout; });
   const scene = new THREE.Scene();
-  for (const nom of ['sol', 'bordure', 'peinture', 't38-vitres', 'ajoure', 'bois-arbre', 'nappe-eau', 'eau-bassin', 'vcFlat', 'vcFlatP', 'vcFlat-efface', 'vcMetal', 't111-quai', 't38-seine', 'mur-royale', 'zinc']) {
+  for (const nom of ['sol', 'bordure', 'peinture', 't38-vitres', 'ajoure', 'grille-fer', 'bois-arbre', 'nappe-eau', 'eau-bassin', 'vcFlat', 'vcFlatP', 'vcFlat-efface', 'vcMetal', 't111-quai', 't38-seine', 'mur-royale', 'zinc']) {
     const mat = new THREE.MeshBasicMaterial(); mat.name = nom; scene.add(new THREE.Mesh(new THREE.BufferGeometry(), mat));
   }
   H.camera = new THREE.PerspectiveCamera(); H.scene = scene;
