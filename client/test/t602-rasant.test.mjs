@@ -15,6 +15,8 @@ async function rives(nom) {
       const [a, b, c] = [V(m.idx[i]), V(m.idx[i + 1]), V(m.idx[i + 2])], k = 3 * m.idx[i], l = Math.hypot(n[k], n[k + 1], n[k + 2]);
       // la normale du jeu : (x, -z) du rendu ; la rive nord regarde le sud
       const t = (n[k] * nord[0] - n[k + 2] * nord[1]) / l; if (Math.abs(t) < Math.cos(3 * Math.PI / 180)) continue;
+      // T710 : la rue seule, sans la brasserie ni les fronts de la rue Pasquier au-delà
+      if ((a[0] - cat.x) * cat.nx + (a[1] - cat.y) * cat.ny > 204) continue;
       const h = [(b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]), (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]), (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])];
       const rive = t < 0 ? r.nord : r.sud; rive[m.mat] = (rive[m.mat] ?? 0) + Math.hypot(...h) / 2;
     }
