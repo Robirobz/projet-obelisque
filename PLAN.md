@@ -46,8 +46,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T729 | Opéra : B934, B935 (`garnier.md`) | review | | `garnier` v10, `opera` v12, with PR #302. Left: iPhone, frame time |
 | B1035 | `fayette` v13 rebuilt differs (far views): v14 | todo | | |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
-| B1056 | Passage de l'Horloge vu de la cour Napoléon, `carree` fermée : pierre plus pâle et plafond noir (copie dans `louvre`) ; visible de près si le paquet tarde | todo | | T580 |
-| B1065 | `raccord.mjs:98` compares with `origin/main`: after a merge, use `--ref <parent>`; its message still says `origin/main` | todo | | |
+| B1056 | Passage de l'Horloge et guichets du quai, porte fermée, aux tons du vrai (`louvre` v9, en place). Reste : B1066 ; complet non rebâti (B1041) | review | builder-visual | T580 |
+| B1065 | `raccord` : référence prise au parent si la branche y est déjà, et nommée dans chaque message | review | builder-visual | |
 | B878 | Quays' left bank: stone wall, low quays, 22 boats, varied façades. Limit: `galerie` at 96 % of its triangles | review | builder-visual | T580 |
 | B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
@@ -320,8 +320,9 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B914 | T710: no way to jump to a far place; ask the owner whether a menu "go to" is wanted (2.2 km from `opera`'s gate to the end of rue de Maubeuge) | todo |
 | B1021 | T710: between `opera` and `garnier`, seen from (415 ; 1055) towards 40°, a dark façade slab whose foot is cut on the slant stands in front of the corner building (already there before the merge) | todo |
 | B1027 | T720b: 10 joins of 30 blocked (`PROGRESS.md`): `pepiniere` (-351 ; 1025) a car sticks; `haussmann`, `augustin`, `havre`, `opera`/`garnier`, `louvre` with `rohan`, `carrousel` | todo |
-| B1054 | B909: next `carrousel` build must also copy `tuileries-arceaux` (`vue_lointaine.py`), or its view of the garden loses the hoops | todo |
-| B1055 | B909: thin dotted white line on the ground by the garden's east gate, seen from (583 ; 60); cause unknown | todo |
+| B1054 | `vue_lointaine.py` copie les arceaux ; paquet publié déjà bon, `carrousel` non rebâti | review |
+| B1055 | Ligne blanche au sol : bord du ciel reflété des bassins, descendu de 6 cm (`tuileries` v23, `carrousel` v6, `louvre` v9) | review |
+| B1066 | (B1056) `louvre` : par les guichets du quai, porte fermée, rive gauche d'avant `galerie` v6 (autres immeubles, quai pâle, ni barrières ni arbres) ; saute à l'ouverture, vu de 5 à 25 m de la porte. Recoupe : 757 triangles contre 480, libérer 300 triangles d'abord | todo |
 | B1028 | `havre`→`amsterdam`: far façades at 7–14 m; `pepiniere-sol` (-154 ; 1162): not seen | todo |
 | B1031 | T715: walls of a neighbour inside an open place, 27 pairs named in `t715-murs`; worst: `rohan`→`tuileries`, `royale`→`malesherbes`, `rivoli`→`carrousel`, `augustin`→`havre` | todo |
 | B1032 | T726: 151 draw calls at (58 ; 659), one pass for shop glass would save about 3; rebuild `havre` (18 old vertices, `t402`); bare horizon at the end of rue Saint-Lazare while `havre` is not loaded; a tight car turn out of rue Tronchet hits the lamp-post (8.1 ; 889) | todo |

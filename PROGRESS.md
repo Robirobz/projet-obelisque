@@ -8875,3 +8875,14 @@ Les gens qui bougent sont compris. **Limite** : si le paquet arrive tard (résea
 **Essai.** `t580-rive-gauche.test.mjs` : quai bas présent en onze points, bateaux (nombre, longueur, hauteur, distance, mêmes des deux côtés), maisons voisines différentes. Ses trois cas échouent sur les paquets d'avant.
 
 **Porte.** Le quai fermé vu de la place (x 20) montre encore la rive de la page ; à l'ouverture, arbres et bateaux d'en face apparaissent à 190 m environ. `quai-loin` ne dessine que la rive droite, inchangée : pas de retouche.
+
+## T580 / B1056, B1055, B1054, B1065 : passage de l'Horloge, ligne blanche, arceaux, `raccord` (28 déc., builder-visual)
+
+Paquets corrigés en place, sans rebâtir (B1041) : `louvre` v9, `tuileries` v23, `carrousel` v6. Règles : `docs/lieux/louvre.md`, `tuileries.md`, `controle.md`.
+
+- **B1056** : écart moyen dans l'arche, porte fermée contre ouverte, avant puis après : 60 m 25,1 → 19,2 niveaux, 30 m 42,3 → 19,7, 14 m 29,0 → 8,3, 6 m 28,9 → 6,7, 4 m à gauche 40,8 → 11,1, à droite 39,3 → 9,0 (mesuré avant la dernière retouche de la lanterne). Triangles 58 634 → 58 653 dans le paquet (hors modèles posés) ; image du palais 192 996 → 220 562 octets, même taille en mémoire.
+- **Copie du quai (`loin-galerie`)** : 79 triangles à l'ombre et 25 de fonte changent de point de feuille ; écart 25 m 1,3 → 1,0 % des pixels, 12 m 2,5 → 1,9, 12 m en biais 4,0 → 2,9, 5 m 4,9 → 3,4, 5 m en biais 5,6 → 4,2. Le reste est la rive gauche de `galerie` v6 : B1066.
+- **B1055** : cause, le cylindre de ciel que reflètent les bassins (rayon + 12 m, enterré), dont le bord haut était à zéro tout rond, au plan du sol. Bord descendu à -6 cm : 104 sommets dans `tuileries`, 154 dans `carrousel`, 45 dans `louvre`. Pixels clairs isolés du sol devant (583 ; 60) : 52 → 0, 74 → 0, 54 → 1, 10 → 6 aux quatre caps regardés.
+- **B1054** : sur le jardin d'aujourd'hui, l'ancien générateur donnait 1 086 triangles et aucun arceau, le nouveau 1 141 et 62, comme le paquet publié : pas de reconstruction.
+- **B1065** : `test/lieu/reference.mjs` prend le parent quand la référence contient déjà la branche, et chaque message nomme la référence et son commit.
+- Essais, tous en échec sur les anciens paquets remis à la version attendue (six échecs) ou sur `carrousel` privé de ses arceaux : `louvre.test.mjs` (deux), `t580-grilles.test.mjs` (quatre), `b1065-reference.test.mjs`. Aucun essai de rendu lancé ; temps d'image non mesuré ; rien vu sur un iPhone.

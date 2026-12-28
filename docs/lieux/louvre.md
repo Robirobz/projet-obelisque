@@ -97,6 +97,14 @@ Demande du propriétaire (capture) : « léger bug au coin de la place intérieu
 - **Reconstruire `louvre`** rafraîchit aussi sa vue lointaine du quai (`loin-galerie-rue-dos`, 477 à 480 triangles : `galerie` avait changé depuis) ; le reste du paquet sort identique, et deux constructions de suite donnent le même fichier.
 - **Limites** : forme de la travée d'angle supposée (aucune photo de l'angle regardée) ; ses ombres suivent les faces entières ; rien vu sur un iPhone ; aucun essai de rendu lancé, temps d'image non mesuré (136 triangles, aucun matériau ni appel de plus).
 
+## Passage de l'Horloge et guichets du quai, porte fermée (B1056, B1055, 28 déc., `louvre` v9)
+
+- **Passage de l'Horloge** : la copie avait un appareil de pierre pâle et un plafond plat et noir. Murs, voûte et façade du fond portent maintenant une image cuite depuis `carree` (`commun/passage_horloge.py`), rangée dans les vides de l'atlas du palais (`CUIT`, `atlas_louvre.py` : aucun autre morceau ne bouge) ; la voûte est ronde, la lanterne a sa tige et ses quatre vitres. 19 triangles, aucun appel, image de même taille. **Changer le passage dans `carree` demande de recuire.**
+- **Écart mesuré** entre porte fermée et ouverte (pixels de l'écran à plus de 24 niveaux) : de 0,5 à 1,3 % de 60 à 14 m, 2,4 % à 6 m, 3,1 à 3,4 % à 4 m en biais. Reste : l'ombre portée à l'entrée, et ce qui bouge.
+- **Guichets du quai** : le tour des arches et les deux lampadaires sortaient blancs. Une face à l'ombre portée de `galerie` (gain sous 1) allait avec sa propre image dans la matière au dos du soleil (gain 3,2), et la fonte prenait la teinte de la pierre. `_ombres` et `fonce` (`vue_lointaine.py`) leur donnent un point de feuille à leur clarté. À 12 m l'écart passe de 2,5 à 1,9 %, à 5 m de 4,9 à 3,4 %. Reste la rive gauche (B1066) : la copie date de `galerie` v5, et la recouper prend 757 triangles au lieu de 480.
+- **Ligne blanche en pointillé** (B1055) : voir `tuileries.md`, « Water mirrors the garden ». La copie du jardin dans `louvre` l'avait aussi ; celle de `carree` l'a encore (40 triangles, vus à plus de 500 m, non retouchée).
+- Paquet v8 corrigé en place, sans rebâtir (B1041) ; le générateur donne les mêmes morceaux, mais une construction complète n'est pas vérifiée. Essais : `louvre.test.mjs`, `t580-grilles.test.mjs`. Rien vu sur un iPhone.
+
 ## Quai vu porte fermée : des volumes blancs (B1052, 28 déc., `louvre` v8)
 
 - **Ce qu'on voyait** : `loin-galerie`, la vue porte fermée du quai, avait des blocs tout blancs (tablier et parapets du pont) derrière une chaussée brune et nue. Le défaut est antérieur à la PR #314 : positions, normales et teintes de cette vue sont les mêmes, à l'octet, dans `louvre` v6 et v7.
