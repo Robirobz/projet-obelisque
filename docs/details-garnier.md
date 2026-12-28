@@ -44,11 +44,11 @@ Rue Scribe (ouest), place de l'Opéra (sud-est, devant la façade), rue Halévy 
 | 9 rue Scribe (307 ; 896) | parfumeur, musée | Fragonard, 07/26 | Dragonard | E |
 | rue Scribe (297 ; 992), (299 ; 956) | chocolat ; café | Lindt, 05/26 ; Nespresso, 12/25 | Linda ; Nespressé | E |
 | rue Scribe (299 ; 1002) | cinéma | Paris Story, 03/26 | Paris Storia | T |
-| rue Halévy (478 ; 938) à (472 ; 979) | mode, beauté | Zara, Sephora, Intimissimi, Caroll | Zarabelle, Séphirine, Intimella, Carolombe | E |
+| rue Halévy (478 ; 938) à (472 ; 979) | mode, beauté | Zara, Sephora, Intimissimi, Caroll | Zaza, Séphola, Intimissimo, Carole | E |
 | place de l'Opéra, est (482 ; 929), (488 ; 924) | montres ; chaussures | Swatch, 12/26 ; Camper, 01/26 | Smatch ; Campeur | E |
 | rue Halévy nord (456 ; 1079) | mode | Manoukian, 01/15 (à revoir) | Malounian | T |
 | rue Auber (418 ; 889), (427 ; 888) | glacier ; chocolat | Amorino ; Le Chocolat Alain Ducasse | Amorina ; Alain Ducarré | T |
-| rue Auber (371 ; 901), (413 ; 890) | restaurants | Le Relais Paris Opéra, L'Entracte | noms inventés, à choisir | T |
+| rue Auber (371 ; 901), (413 ; 890) | restaurants | Le Relais Paris Opéra, L'Entracte | Le Relais Paris Opéra, L'Entracte (réel) | T |
 | rue Auber (382 ; 898), (402 ; 893) ; Scribe (315 ; 855) | banques, pharmacie | BRED, CCF, Pharmacie de l'Opéra | « Banque », « Pharmacie » | T |
 | bd des Capucines (548 ; 982) | cinéma | Pathé Palace | Épathé Palace | E |
 

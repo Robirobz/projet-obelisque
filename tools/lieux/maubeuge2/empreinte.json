@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 7,
+  "version": 8,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -450,7 +450,7 @@
       60,
       48
      ],
-     "nom": "La Famette",
+     "nom": "Fama",
      "lettres": [
       244,
       236,
@@ -466,7 +466,7 @@
       34,
       30
      ],
-     "nom": "La Louche Parfumée",
+     "nom": "Phô Neuf",
      "lettres": [
       244,
       236,
@@ -481,7 +481,7 @@
       206,
       198
      ],
-     "nom": "Pâtisserie Mirliflore",
+     "nom": "Pâtisserie Rayonnance",
      "lettres": [
       92,
       52,
@@ -498,7 +498,7 @@
       34,
       54
      ],
-     "nom": "Le Barbu Songeur",
+     "nom": "Le Chauve qui rit",
      "lettres": [
       232,
       196,
@@ -540,7 +540,7 @@
       150,
       70
      ],
-     "nom": "Boulangerie du Coin",
+     "nom": "Pâtisserie Hubert",
      "fond": [
       240,
       232,
@@ -576,7 +576,7 @@
       26,
       28
      ],
-     "nom": "Croisette Marché",
+     "nom": "Carrouf Market",
      "lettres": [
       246,
       246,
@@ -616,7 +616,7 @@
       36,
       28
      ],
-     "nom": "Jean Caillou",
+     "nom": "René Pierre",
      "lettres": [
       232,
       196,
@@ -633,7 +633,7 @@
       96,
       40
      ],
-     "nom": "Le Fennec Gourmet",
+     "nom": "Delices du Sahel",
      "lettres": [
       244,
       236,
@@ -649,7 +649,7 @@
       40,
       48
      ],
-     "nom": "Hôtel du Cerf-Volant",
+     "nom": "Hôtel de Paris",
      "lettres": [
       236,
       224,
@@ -666,7 +666,7 @@
       84,
       52
      ],
-     "nom": "Le Mimosa Bavard",
+     "nom": "Sidney Fleurs",
      "lettres": [
       244,
       214,
@@ -687,7 +687,7 @@
       58,
       36
      ],
-     "nom": "Le Cuir Pivert",
+     "nom": "Ohso",
      "lettres": [
       244,
       236,
@@ -703,7 +703,7 @@
       74,
       52
      ],
-     "nom": "Chiaro di Sole",
+     "nom": "Bella Luna",
      "lettres": [
       244,
       236,
@@ -724,7 +724,7 @@
       30,
       36
      ],
-     "nom": "Le Yak Jovial",
+     "nom": "Tibet Kitchen",
      "lettres": [
       244,
       206,
@@ -743,7 +743,7 @@
       30,
       34
      ],
-     "nom": "Osteria Tumulto",
+     "nom": "Taverna Baraonda",
      "lettres": [
       244,
       236,
@@ -759,7 +759,7 @@
       70,
       150
      ],
-     "nom": "La Truelle Joyeuse",
+     "nom": "Au Forum du Bâtimant",
      "lettres": [
       246,
       246,
@@ -775,7 +775,7 @@
       108,
       98
      ],
-     "nom": "L'Immobilière du Hibou",
+     "nom": "Providence Immobilier",
      "lettres": [
       246,
       246,
@@ -790,7 +790,7 @@
       150,
       196
      ],
-     "nom": "La Houppette Lilas",
+     "nom": "L'Atelier de Beauté",
      "lettres": [
       70,
       40,
@@ -806,7 +806,7 @@
       120,
       30
      ],
-     "nom": "Nacelle Emploi",
+     "nom": "Sirius Interim",
      "lettres": [
       246,
       246,
@@ -821,7 +821,7 @@
       30,
       84
      ],
-     "nom": "La Mèche Zinzoline",
+     "nom": "Hoji",
      "lettres": [
       240,
       220,
@@ -919,7 +919,7 @@
       150,
       30
      ],
-     "nom": "La Fringale Pressée",
+     "nom": "Snack Attack",
      "lettres": [
       60,
       30,
@@ -934,7 +934,7 @@
       84,
       62
      ],
-     "nom": "Le Palet Vert",
+     "nom": "Le Disque Bleu",
      "lettres": [
       244,
       236,
@@ -986,7 +986,7 @@
       44,
       40
      ],
-     "nom": "Lucette & Léon",
+     "nom": "Odette & Aimé",
      "lettres": [
       236,
       214,
@@ -1012,7 +1012,7 @@
       22,
       24
      ],
-     "nom": "Auguste & Néron",
+     "nom": "César & Brutus",
      "lettres": [
       230,
       200,
@@ -1028,7 +1028,7 @@
       28,
       34
      ],
-     "nom": "Maki Dodu",
+     "nom": "Sushi Boubou",
      "lettres": [
       246,
       246,
@@ -1044,7 +1044,7 @@
       124,
       196
      ],
-     "nom": "La Bobine Pervenche",
+     "nom": "Au Fil d'Amel",
      "lettres": [
       246,
       246,
@@ -1060,7 +1060,7 @@
       80,
       170
      ],
-     "nom": "Multi Services",
+     "nom": "Petros Multi Service",
      "lettres": [
       246,
       246,
@@ -1076,7 +1076,7 @@
       122,
       126
      ],
-     "nom": "Parapluie Pourpre Assurances",
+     "nom": "EMMA",
      "lettres": [
       246,
       246,
@@ -1100,7 +1100,7 @@
       40,
       96
      ],
-     "nom": "Gantelet Assurances",
+     "nom": "Gant Assurances",
      "lettres": [
       246,
       246,
@@ -1137,7 +1137,7 @@
       24,
       26
      ],
-     "nom": "Parisette",
+     "nom": "Franpris",
      "lettres": [
       246,
       246,
@@ -1173,7 +1173,7 @@
       30,
       32
      ],
-     "nom": "Le Guidon Zélé",
+     "nom": "City Bikes",
      "lettres": [
       240,
       120,
@@ -1189,7 +1189,7 @@
       104,
       54
      ],
-     "nom": "Les Quatre Récoltes",
+     "nom": "Saisonniers",
      "lettres": [
       244,
       236,
@@ -1210,7 +1210,7 @@
       44,
       36
      ],
-     "nom": "Le Chou Pimenté",
+     "nom": "Gang Nam",
      "lettres": [
       250,
       230,
@@ -1801,5 +1801,5 @@
    ]
   }
  },
- "sha256": "936813189adc3fdf18ed8b259ae3bdc460b6d176fff7b3d18d9dc1be4008b8e2"
+ "sha256": "1a857a33224c30024ea374e682821c973e83c8b482a554fd0b755bde0df941c0"
 }

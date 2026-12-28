@@ -280,13 +280,13 @@ def _texture_atlas():
     # 3) 8 grandes boutiques 256×176 chacune (2 rangs sur y: 192..544)
     specs = [
         ('PAULO', (28, 24, 24), (248, 234, 202), 'pain'),
-        ('STARBRICK', (24, 88, 62), (246, 242, 228), 'cafe'),
+        ('STARBOCKS', (24, 88, 62), (246, 242, 228), 'cafe'),
         ('KRISPY CRÈME', (244, 240, 232), (20, 112, 72), 'beignet'),
         ('PHARMACIE', (242, 248, 244), (22, 148, 86), 'pharma'),
         ('FNAK', (26, 26, 28), (250, 218, 66), 'livres'),
         ('ORANJE', (24, 24, 28), (255, 142, 38), 'tel'),
         ('THÉMA', (28, 22, 24), (250, 76, 66), 'bazar'),
-        ('LYNX VOLANT', (244, 242, 236), (26, 28, 34), 'papet'),
+        ('FRYING TIGER', (244, 242, 236), (26, 28, 34), 'papet'),
     ]
     for i, (nom, bg, fg, st) in enumerate(specs):
         x0, y0, x1, y1 = SHOP_RECTS[i]
@@ -591,8 +591,8 @@ def _salle_des_pas_perdus(R, V, M, Mm, G, solides):
     R.plan([(-X_HALL, Y_SUD, H_SUD), (X_HALL, Y_SUD, H_SUD), (X_HALL, Y_SUD, H_SUD + 0.4), (-X_HALL, Y_SUD, H_SUD + 0.4)], PIERRE_CLAIRE, (0, 1, 0))
 
     # --- 2) Murs est et ouest : boutiques rez-de-chaussée, mezzanine niveau +1 vitrée, pierre haute ---
-    west_shops = [(2.0, 9.8, 0), (10.4, 18.2, 1), (18.8, 26.2, 2), (28.0, 36.2, 3)]   # Paulino, Starbrick, Croquignole, Pharmacie
-    east_shops = [(2.0, 9.8, 4), (10.4, 18.2, 5), (18.8, 26.2, 6), (28.0, 36.2, 7)]   # Frénac, Mandarine, Helmia, Lynx Volant
+    west_shops = [(2.0, 9.8, 0), (10.4, 18.2, 1), (18.8, 26.2, 2), (28.0, 36.2, 3)]   # pains, café, beignets, pharmacie
+    east_shops = [(2.0, 9.8, 4), (10.4, 18.2, 5), (18.8, 26.2, 6), (28.0, 36.2, 7)]   # livres, téléphones, bazar, bazar
     for side, shops in ((-1, west_shops), (1, east_shops)):
         xw = side * X_HALL
         nx = -side

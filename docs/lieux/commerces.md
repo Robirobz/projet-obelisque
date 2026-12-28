@@ -528,7 +528,7 @@ Futurs `fayette` (jusqu'à s 311) et `peletier`. Qui est là : OpenStreetMap du 
 | 172 D (538,1244) | | vêtements | Bruno Saint-Hilaire | Bruno Saint-Hilare (repris) |
 | 181 D (543,1251) | | déstockage | Dégrif des stocks | Dégrif des stocks (réel) |
 | 181 G (525,1268) | | supérette | Monop' | Monopo' (repris) |
-| 205, 224 G (542,1285) | | pharmacies | Lafayette ; Haggiac | Lafayette ; Haggiac (réel) |
+| 205, 224 G (542,1285) | | pharmacies | Lafayette ; Haggiac | Pharmacie (métier) |
 | 209-212 G (544,1289) | 11 La Fayette | restauration rapide | Malatang Chenpanpan ; Krêp | Malatang Chenpanpan (réel) ; Krêp (réel) |
 | 243 D (588,1294) | | hôtel (auvents rouges) | Hôtel Banke | Hôtel Banko (repris) |
 | 250 G (569,1321) | 13 La Fayette | primeur | Mon-marché.fr | Ton-marché.fr (repris) |

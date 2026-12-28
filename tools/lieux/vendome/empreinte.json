@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 11,
+  "version": 12,
   "constructeur": "vendome",
   "releve": {
    "bbox": [
@@ -281,5 +281,5 @@
    ]
   }
  },
- "sha256": "e3c3aeb7ebf45416678ee3ecc159604d3d4369f454f0dba7820edc399b2326cd"
+ "sha256": "cfa16cceb3a5db730a2835153632ddb47c43f789a569809c0ff2dd093c898aef"
 }

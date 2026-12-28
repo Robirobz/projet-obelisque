@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 5,
+  "version": 6,
   "constructeur": "chapelle",
   "releve": {
    "bbox": [
@@ -666,7 +666,7 @@
       62,
       110
      ],
-     "nom": "Le Triangle Prudent",
+     "nom": "Pontcode",
      "lettres": [
       244,
       240,
@@ -682,7 +682,7 @@
       44,
       36
      ],
-     "nom": "Auto-École du Hérisson",
+     "nom": "Libre Conduite",
      "lettres": [
       248,
       244,
@@ -747,5 +747,5 @@
    ]
   }
  },
- "sha256": "e562f2c76e20b403d58530262f4443c671d0b3ac12996a4904a7f5621dd7069e"
+ "sha256": "f0646c9b91dbdf89350727c5e2a98ec6d8f419dfa94e64df265ae05d7fb942f6"
 }
