@@ -14,6 +14,8 @@ Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la 
 ## Done (one line per merged task, newest first)
 - 28 Dec: T718, orchestration after the Saint-Lazare to Clichy logs: model by task, size of a brief, waits under 3 min 30, compaction near 200k (`docs/lieux/modeles.md`).
 - 27 Dec: T616, T617 (to T624, T660 to T669), rue d'Amsterdam and place de Clichy, on foot and by car from the gare Saint-Lazare (PR #288). Closed online until the server is redeployed. Not run: rendering tests, frame time, iPhone. Left: `docs/lieux/amsterdam.md`, `docs/lieux/clichy.md`.
+
+- 27 Dec: T711 to T715, surveys of rue de Maubeuge and its link, documents only (`docs/details-maubeuge-*.md`, `details-fayette.md`).
 - 27 Dec: T581, `havre` v13, cour de Rome from the owner's photo: glass bubble, pit, granite slabs (PR #276). Frame time not measured.
 - 27 Dec: T657 to T693 (Vendôme), the place Vendôme and its column, on foot and by car from the rue de Rivoli. Closed online until the server is redeployed. Not run: rendering tests, frame time, iPhone, night. Left: `docs/lieux/vendome.md`.
 - 27 Dec: T620 to T626, on-foot tour of the Opéra Garnier: `garnier` (rank 17), child of `opera`, gate in rue Scribe; packs `garnier` v7, `opera` v6. Left: B934 (bank seen from rue Gluck changes when `opera` mounts), B935 (steps flank, bright window, bank base, two invisible-wall exceptions). Online: server to redeploy. iPhone, frame time, rendering tests not run.
@@ -344,6 +346,7 @@ Details of each finished task in `PLAN-archive.md` (`grep -n '^| T7 ' PLAN-archi
 
 ## Log (newest first; one line per finished task or decision: date, who, what)
 
+- 27 déc. (checker-merger) : `main` fusionné dans la branche de la rue La Fayette et de la rue de Maubeuge. Numéros de la branche déjà pris par `main`, changés : T627→T710, T628→T711, T629→T712, T630→T713, T631→T714, T632→T715 ; B943→B1010, B948→B1011, B952→B1012, B987→B1013, B988→B1014, B990→B1015, B991→B1016, B992→B1017, B993→B1018, B996→B1019, B997→B1020.
 - 27 Dec, builder, T633 (status `review`, branch `claude/beautiful-fermat-kr9m0u`): OpenCities eaves heights and shop list in the draft tool for new places, credit in `README.md` only; Vendôme trial kept out of Git; detail in `docs/lieux/opencities.md` and `PROGRESS.md`. Not run: whole vitest, any rendering suite.
 
 - 26 Dec, builder, T510: PRs #224 (biathlon) and #232 (speed skating) merged into one branch, review findings fixed; detail in `PROGRESS.md`. B819 opened (B818 taken meanwhile by T481).
@@ -1505,3 +1508,62 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 |---|---|---|---|---|
 | T560 | **Flou de route à grande vitesse** : sol étiré dans le sens du mouvement, sans passe plein écran | abandonnée par le propriétaire (26 déc., « Blur is useless. Let's not add it ») après images, clip et copie d'essai | builder-visual | code dans la PR #250, fermée sans fusion (bb9ea1c9) ; temps d'image jamais mesuré |
 | T563 | **All bikes ridable** (owner, 26 Dec) | done | builder-gameplay | See `jeu.md`. Not seen: iPhone, frame time |
+
+## Backlog : texte entier des lignes raccourcies le 27 déc. (T710)
+
+| ID | Tâche | État |
+|---|---|---|
+| B424 | T184: with 47 players in view the lightest bodies left are 114,886 triangles (1,348 for h1, 3,216 for f1 of which 828 hair cards) and the frame is 356,994 over 350,000; draw a far player who stands or walks beyond about 14 m as his model's crowd body (750 / 300 / 110 triangles; needs the player's jacket in the crowd shader), and fewer or batched name labels (8 draw calls, 146 in that view) | todo |
+| B259 | T99 turns the drawn body to a heading set by a gesture (strike, hit reaction, hug, bat swing) at 20 rad/s instead of in one image; on target before contact in vitest, no browser step rerun: check that fists, feet, hug arms and the bat still land (`punch`, `kick`, `t44`, `calin`, `t5`, `casse`, `batte-personnes`), and look at a staggered person turning to face the attacker (found in T99) |
+| B321 | Driver's bust (T128, T177): the walker wears (since T224 without the near-people pack too) a charcoal jacket with sleeves in the player's colour while the bust is all player colour (needs a new part of the bust and a shader line); show the head's top when driving; a seated lower body if doors ever open; a pedestrian gets out of an AI car at its first bat hit; SUV steering wheel nearer its seat; matte race suit at the ordinary near level |
+| B377 | After T155 (second pass): at the hand-over the far silhouette still differs from the crowd body by stance (arm and leg stances, a walker's arms) and by colour (flat class means against the textured body; one clean person: top −22 / −9 / +9, bottom +19 / +17 / +13 levels by day): measure colour per band on isolated people by model and fit it; try separate arms or a ring set per stance |
+| B443 | (T191) Rue Royale, look still to do: façades that differ (heights, shop fronts, corners), recessed windows near the camera, fluted columns and sculpted pediment for the church, trees, kiosks and benches on the place de la Madeleine, climbable church steps, a visible range for the church's detail (6,424 triangles from the obelisk), cast shade closer to the façades' own, night sheet for the zone |
+
+## Backlog fermé le 27 déc. (T714)
+
+| B917 | (T712) Photo pass on rue de Maubeuge nord: done by T714 (Panoramax and IGN reachable) | done |
+
+## Tâches archivées : relevés de la rue de Maubeuge (27 déc.)
+
+| ID | Task | Status | Owner | Notes |
+|---|---|---|---|---|
+| T711 | Survey, south half: `docs/details-maubeuge-sud.md` | done | builder | T713 |
+| T712 | Survey, north half: `docs/details-maubeuge-nord.md` | done | builder | T714 |
+| T714 | Survey `maubeuge3`/`4` from photos and IGN (nord doc); 2540–2950 photos old or none | done | builder | T710 |
+| T713 | Photos, IGN heights: `maubeuge1`, `maubeuge2` | done | builder | T710 |
+| T715 | Survey `fayette`, `peletier`: `docs/details-fayette.md`, shops in `commerces.md`. No photo of Le Peletier; no fiche, pack | done | builder | T710 |
+
+## Lignes raccourcies ou fermées (27 déc., lot Maubeuge, texte entier)
+
+| ID | Task | Status |
+|---|---|---|
+| B352 | Far-tree pictures (T141): judged smooth by the owner on 23 Dec, never timed (`?bench&feuilles=0` against `?bench` if a doubt comes back); move the atlas from the page (+97 KB) to the optional pack if the page must shrink; list either the core or the card from the balloon (+9,120 triangles there); lamp light on the pictures at night; drop the T88 fringes on trees that have a picture | backlog | — | — |
+| B745 | People's own draw calls: done by T431 | review |
+
+## Lignes du backlog raccourcies (27 déc., lot Maubeuge, 2e fois, texte entier)
+
+| ID | Task |
+|---|---|
+| B25 | (partly in T123, T252: obelisk cabinet, LED masts, stored barrier stacks; what is left and why: `decor.md`, T123) Details of the real square not built, or only approximate: small furniture, signal boxes, lane separators, planters, plaques, stickers, LED masts, lowered kerbs, kerb line, event layer. Lists: rows B12, B24, B25, B29, B30, B32, B36 of "Triage of 23 Dec" in `PLAN-archive.md` |
+| B445 | (T193) From a zone the palaces hide most of the square, yet everything in the camera's field is drawn (104 to 115 draw calls looking back): cull the square outside the sight corridor of the gate; also by distance what T193 left (pigeons, scooters, balloons, truck, cabins, shadow patches of posts that are gone), and pause the pedestrians' step if the server agrees |
+| B553 | After T258: the baked self-shade exists on crowd bodies only; pack bodies at their 2nd and 3rd level (pedestrians from 13 m, crowd people in a place from 5.5 m) have none, and the near material has no attribute left (16 of 16): the normal's length could carry it too, with one varying. Also fit T120's colour bands again at the 14 m swap, and give the far silhouettes the same mean |
+| B504 | After T233, T250: the tree atlas holds 3.9 cm per texel and the pictures stay whole at any distance from the ground (T250's bowl only covers their foot, with the leaf tile at 2.7 cm), so soft leaves remain within about 11 m; a 1024 px atlas (about +200 KB, or in the optional pack, B352) or a fine leaf grain near the camera (one more texture read: measure it) |
+| B467 | (T212) From the heart balloon (camera 13.9 m) the gardens 45–70 m away read as separate small pale crowns, not one canopy (pictures seen from above, `penteCoeur` / `penteCarte` unchanged since T141): try cores returning from a lower slope; and T210's far masses cost 0.31 alpha-tested layer per pixel from there (0.65 in all): shields or a core in front for them too |
+| B541 | Found at the merge of T244 and T251: `camion-porte.test.ts` (T240) takes about 40 s alone and its longest case has a 60 s limit, so it fails in `--fast` when two or three agents run checks at the same time (24 Dec: red here at a load of 16, green alone and on GitHub, same commit). Make the simulated runs shorter or split them; do not raise the limit first |
+
+## Lignes du backlog raccourcies ou finies (27 déc., lot Maubeuge, 3e fois, texte entier)
+
+| ID | Task |
+|---|---|
+| B1010 | `fayette`: bare corner wall (`angles_arrondis`) | review | | T651 |
+| B949 | Glazed office façade, plain ground floors | review | builder-visual | T651 |
+| B1010 | `fayette`: 5 m bare wall at the Pillet-Will corner | doing | | T651 |
+| B949 | Common glazed office façade, missing shop trades, repeated ground floors | doing | builder-visual | T651 |
+| B323 | After T129: the river side of the south pavement is not a quay spot: the drawn parapet is 10 m beyond the map limit, so people look and pose 12 to 16.5 m from it, behind the promenade and its trees; a walking zone on the promenade (and a crossing leading to that pavement: today only pedestrians 15 and 24, who live there, use it) would make it one | todo |
+| B260 | After a browser run of `marche` and `anim` on T99: give « demi-tour » a ceiling in `test/marche-seuils.json`, lower « arret sprint pieds » (0.22) and « arret marche pieds » (0.08) to the new measures, and look at « depart sprint mains » from each standing arm stance (9.0 cm on the vitest bench against a 9.5 ceiling) (found in T99) |
+| B341 | T64d: since the second pass the cube's whole south face is a stair and a light runs up its steps on the beat, so it reads as a stair from about 30 m; from the cabins' door (62.5 m) the cube is still small, between a lamp and the concert banner. If the owner does not find it: a path of light on the ground from the cabins, or a festival-goer climbing it. | later |
+| B343 | T64d: judge on the iPhone the camera that enters the cube (with the back to a face the faces vanish and one sees through it, between the beams of light), and the 0.18 s during which the top hides the player at the start of the jump from the top. The rule (`vueCube`) is tested in vitest; `cameraCube` itself only by its source lines and by per-step measures in a page. | later |
+| B490 | After T220 (rest of B390): the crowd body's coarse level still starts at 16 m and shows on people who stand (269 pixels in one frame against 11). Measured: 20 to 26 m per person halves it for 1.3 draw calls on average, 4 at most; no coarse level for the ambient crowd costs 1.1, 4 at most, and 1.1 % of triangles (`AMB_TIER`, `concert.ts`) |
+| B41 | After T24: spectators taken out of the concert crowd (punch, kick, takedown, hug, car) are local to each phone, not relayed: another player sees the spectator stay in place, and a remote player's punch on a spectator does nothing on my phone. Relay through the npc path with reserve slots keyed by spectator index if the owner wants it | later |
+| B382 | Multiplayer server: joining and leaving in a loop starves it (each entry replays up to 406 messages; at 189 entries/s from one address an honest phone gets 1.6 snapshots/s instead of 15; memory stays flat and it recovers when the script stops). Fix: a cadence on `bonjour` in `server/prises.ts`, or send the knocked props as one message | T156 review, 24 Dec |
+| B386 | `check --fast` under 1 min: still about 52 s on the Mac, 2m20 to 4m40 on GitHub. Left: computation (`alloc-nuit`, `noel-foule`, `sosies`, `chute-avant`, `alloc-noel`) and imports (8 %). `--isolate=false` on the whole suite hangs (T223); options: pure files only, fewer frames in `jauge-alloc` once the profiler's own objects are filtered out, shards in CI. | |

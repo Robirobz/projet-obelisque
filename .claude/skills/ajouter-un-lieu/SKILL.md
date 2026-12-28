@@ -7,23 +7,24 @@ description: Ajouter un lieu au jeu au-delà de la place (rue, quai, pont, jardi
 Les agents n'ont pas cette compétence : tout passe par le brief. `<nom>` : un mot en minuscules.
 
 ## Règles du lot
-- Une branche `lieu-<nom>`, une seule PR à la fin, `origin/main` fusionné juste avant (`PLAN*.md` et `PROGRESS.md` en union). Les agents se suivent, jamais deux à la fois sur ce lieu ; deux lieux voisins : en parallèle, chacun sa branche.
-- Une tâche par étape, deux numéros de backlog par brief.
-- Budgets donnés au départ : premier paquet à 75 % au plus des octets, triangles et textures (`lieu.mjs --neuf`). Du reste : moitié aux notables, un tiers au sol et aux façades, un sixième aux arbres et à la vie ; jamais plus de 95 %. Si une rue doit suivre, garder 4 000 triangles, 6 appels, 62 Ko pour sa vue.
-- Un brief, un livrable. Modèle, taille, attente : `docs/lieux/modeles.md`, à lire avant le premier brief.
-- Après chaque étape : fusionner `origin/main`, écrire l'état dans les fichiers, proposer `/compact`.
+- **Une PR par lieu, dès qu'il est prêt et raccordé** (propriétaire, 28 déc.), jamais une chaîne entière ; `origin/main` fusionné juste avant. Branche `lieu-<nom>`, un agent à la fois ; deux voisins avancent en parallèle, puis se raccordent.
+- **Tableau « Rues en cours » de `PLAN.md`** : avant tout, lire les lignes de toutes les branches (commande sur place), pousser la sienne, la tenir à chaque étape. Une porte inscrite ne bouge plus sans prévenir la voisine.
+- Une tâche et deux numéros B par étape.
+- Budgets donnés au départ : premier paquet à 75 % au plus des octets, triangles et textures (`lieu.mjs --neuf`). Du reste : 1/2 notables, 1/3 sol et façades, 1/6 arbres et vie ; 95 % au plus. Si une rue doit suivre, garder 4 000 triangles, 6 appels, 62 Ko.
+- **Un brief, un livrable** ; modèle, taille, attente : lire `docs/lieux/modeles.md`. Étape finie : état dans les fichiers, proposer `/compact`.
+- **Raccord, fusion, correction : `effort: "low"`** (essai ; si mauvais, `medium` et le noter ici).
 
 ## a. Faisabilité (l'orchestrateur, 2 min, 10 k jetons)
-1. **Contact.** `grep -hA4 '"porte":' tools/lieux/*/fiche.json ; grep -A4 'export const GATES' shared/world.ts`. **Au bout d'un lieu : un lieu enfant** (`parent`, porte en biais permise). **Avant tout dessin** : `node test/lieu.mjs --raccord <parent> --porte x,y,nx,ny` ; « à alléger d'abord » se règle avant le relevé, « impossible » change le tracé.
+1. **Contact.** `grep -hA4 '"porte":' tools/lieux/*/fiche.json ; grep -A4 'export const GATES' shared/world.ts`. **Au bout d'un lieu : un lieu enfant** (`parent`, porte en biais permise). **Avant tout dessin** : `node test/lieu.mjs --raccord <parent> --porte x,y,nx,ny` : alléger avant le relevé, ou changer le tracé.
 2. **Distance** : depuis la place, environ 700 m ; par lieux enfants, 2 100 m essayés (`clichy`), deux lieux chargés au plus.
-3. **Cadre** : environ 250 × 500 m (592 m de long essayés) ; au-delà, découper en lieux chaînés.
+3. **Cadre** : environ 250 × 500 m ; au-delà, découper en lieux chaînés.
 4. **Moteur.** Au sud, vérifier d'abord la grille des marcheurs (`shared/walker.ts`) ; les voies des voitures IA y passent : la zone les suit ou les borne ; changer `LANES` ou `AI_CARS` casse les paires page/serveur (`moteur.md`, « Limits »).
 5. **À pied** (`pietons: true`, voitures arrêtées au bord de la place) ou avec voitures. Porte du nord, sud ou ouest : `fermeture: 'lisses'` et `porte` = son rang.
 6. **Style** : `--style rue|boulevard|jardin` (`fiche.md`). Rue en biais : `style.repere`. Un pont ou un quai n'en a pas : parapets et eau à la main. La place dessine déjà le lointain de ce côté : la zone le remplace (`remplace`) ; au sud, découper d'abord ce lointain (B716).
 7. Budget des **édifices notables** (`notables.md`) et des **vrais commerces** (`enseignes.md`) réservé d'abord.
 
 ## b. Dossier complet, avant tout dessin (règle du 27 déc.)
-Le relevé rend, sur le web et dans OpenStreetMap, **en une fois** : notables et œuvres (`notables.json`), chaque commerce réel avec son nom de jeu essayé aux sons (`commerces.md`), dimensions, teintes. L'orchestrateur pose alors **une seule question groupée** au propriétaire (œuvres protégées, noms douteux, limites), défauts proposés, et avance sans attendre. 
+Le relevé rend, **en une fois** : notables et œuvres (`notables.json`), chaque commerce réel avec son nom de jeu essayé aux sons (`commerces.md`), dimensions, teintes. L'orchestrateur pose alors **une seule question groupée** au propriétaire (œuvres protégées, noms douteux, limites) et avance sans attendre. Rien « plus tard ».
 
 ### Relevé et brouillon (`builder`, `model: sonnet` ; 35 appels, contexte 120 k)
 Sortie : `docs/details-<nom>.md` (6 Ko au plus), fiche, paquet. Arrêt : `npm run check -- --lieu <nom>` vert.
@@ -41,8 +42,8 @@ Coller au brief la leçon de son sujet :
 - 5 : `lieu.mjs` ne voit ni trou de ciel ni pan en l'air : regarder chaque porte ouverte et fermée, de face, de biais, au retour ; un parent qui change change de version ; après une fusion de lieux, rebâtir tous les paquets et comparer.
 
 ## d. Relecture unique, avant la fusion (`goldfish-reviewer` ; 30 appels, contexte 120 k) puis une correction (45 appels)
-Tout le lieu fini, une promenade, une correction groupée, une livraison ; le reste va au backlog.
+Une promenade, une correction groupée ; le reste au backlog.
 > Relis `lieu-<nom>` (tâches <T…>, planche <chemin>). `zones.md` en entier, le reste par section. Liste fixe : 1) tout parcouru **en marchant** (flèches), jamais par `setWalker` : mur invisible, traversée, piège ; 2) retour vers la place du fond et du milieu : 150 appels au plus, même aspect porte fermée et ouverte ; 3) `--notables` relancé, chaque « fait » reconnu, un absent est bloquant ; 4) à 4 m et 8 m : ombres, grain, renfoncements, voisines ; 5) arbres d'en dessous, sièges, voitures garées prises ; 6) pans nus, vitrines vides ou répétées, caméra dos aux murs ; 7) aucun vrai nom, enseignes entières, crédits.
 
 ## Fin
-Fusionner la PR (accord du propriétaire, CI verte : elle seule lance vitest entier), publier. **En ligne, le lieu reste fermé tant que le serveur n'est pas redéployé à la main** (`livraison.md`) : seulement si le propriétaire le demande. Histoire dans `docs/lieux/<nom>.md`, règle nouvelle en une ligne dans `zones.md`. Sources : CC0 libre ; CC BY et données de la Ville de Paris (ODbL) sans demander, créditées dans `README.md` seulement ; autre partage à l'identique ou non commercial : demander.
+Fusionner la PR (accord du propriétaire, CI verte : elle seule lance vitest entier), publier. **En ligne, le lieu reste fermé tant que le serveur n'est pas redéployé à la main** (`livraison.md`) : seulement si le propriétaire le demande. Histoire dans `docs/lieux/<nom>.md`, règle nouvelle en une ligne dans `zones.md`. Sources : CC0 libre ; CC BY et données de la Ville de Paris (ODbL) sans demander, créditées dans `README.md` seulement ; autre licence : demander.

@@ -8,6 +8,7 @@ import { lieu as champs } from './champs';
 import { lieu as clichy } from './clichy';
 import { lieu as elysees } from './elysees';
 import { lieu as etoile } from './etoile';
+import { lieu as fayette } from './fayette';
 import { lieu as galerie } from './galerie';
 import { lieu as garnier } from './garnier';
 import { lieu as georgev } from './georgev';
@@ -18,7 +19,12 @@ import { lieu as louvre } from './louvre';
 import { lieu as madeleine } from './madeleine';
 import { lieu as malesherbes } from './malesherbes';
 import { lieu as mathurins } from './mathurins';
+import { lieu as maubeuge1 } from './maubeuge1';
+import { lieu as maubeuge2 } from './maubeuge2';
+import { lieu as maubeuge3 } from './maubeuge3';
+import { lieu as maubeuge4 } from './maubeuge4';
 import { lieu as opera } from './opera';
+import { lieu as peletier } from './peletier';
 import { lieu as pepiniere } from './pepiniere';
 import { lieu as quai } from './quai';
 import { lieu as rivoli } from './rivoli';
@@ -39,6 +45,7 @@ export const LIEUX: ZoneCat[] = [
   clichy,
   elysees,
   etoile,
+  fayette,
   galerie,
   garnier,
   georgev,
@@ -48,7 +55,12 @@ export const LIEUX: ZoneCat[] = [
   louvre,
   madeleine,
   malesherbes,
+  maubeuge1,
+  maubeuge2,
+  maubeuge3,
+  maubeuge4,
   opera,
+  peletier,
   pepiniere,
   quai,
   rivoli,

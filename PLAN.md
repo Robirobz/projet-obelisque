@@ -27,6 +27,22 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|---|---|
 | T595 | **Connecting streets** (priority): `rues-liaison.md` | doing | orchestrator | |
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
+| T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places): `docs/lieux/maubeuge.md` | review | builder-visual | Branch `claude/charming-gauss-d1gxvh`, level with `main` (PR #289). Open from boulevard Haussmann to the viaduct, one row per place below. Last pass 28 Dec: no player pocket left at the junctions, far views of the neighbours up to date, walked both ways. Left: « Restes »; redeploy the server for level 14. Not run: rendering suites, whole vitest, iPhone |
+| T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | review | builder-visual | T710 |
+| T652 | `peletier` v9, in play, linked to `fayette` and `maubeuge1` (`peletier.md`) | review | builder-visual | T710 |
+| T653 | `maubeuge1` v7, in play; left: B1025 (`maubeuge1.md`) | review | builder-visual | T710 |
+| T654 | `maubeuge2` v7, in play, linked to `maubeuge1` and `maubeuge3` (`maubeuge2.md`) | review | builder-visual | T710 |
+| T655 | `maubeuge3` v7, in play, linked to `maubeuge2` and `maubeuge4` (`maubeuge3.md`) | review | builder-visual | T710 |
+| T656 | `maubeuge4` v5, in play, up to the viaduct (`maubeuge4.md`) | review | builder-visual | T710 |
+| T650 | Server beyond 2,000 m (B913): `BORNE_M` 3,500 (positions, climbs), `ZONES_PROTO` 14, the six places at `proto` 14. Remains: redeploy the server once they are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T710 |
+| B1010 | `fayette`: bare corner wall (`angles_arrondis`) | review | | T651 |
+| B1011 | Shop names of the Maubeuge places: search homonyms, replace the common ones | review | builder | T710. `fayette` v4: names searched, 12 changed; 135 of sud and `peletier` unsearched (B962). INPI not reachable. |
+| B949 | Glazed office façade, plain ground floors | review | builder-visual | T651 |
+| B960 | Other Maubeuge fiches: turn on the T651 keys (`fiche.md`) | todo | | T651 |
+| B961 | `fayette`: step 3b leftovers (`fayette.md`) | todo | | T651 |
+| B1012 | `maubeuge2`: façades, shops, small square, notables | todo | | T654 |
+| B953 | `maubeuge2`: markings after the bend; roadway 6.1 m, parked cars bite the lane | todo | | T654 |
+| B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | todo | | T710 |
 | T684 | `main` into the linking streets (`rues-liaison.md`) | review | builder | |
 | T620 | Opéra : B934, B935 (`garnier.md`) | todo | | |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
@@ -40,10 +56,18 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
-| T611–T695, T700–T705 | **Champs-Élysées jusqu'à l'Étoile** : en jeu, serveur à redéployer (niveau 11). La suite, dans l'ordre : `docs/lieux/champs-reste.md` ; à faire : T612, T615 | todo | | |
+| T611–T695 (not T650–T656), T700–T705 | **Champs-Élysées jusqu'à l'Étoile** : en jeu, serveur à redéployer (niveau 11). La suite, dans l'ordre : `docs/lieux/champs-reste.md` ; à faire : T612, T615 | todo | | |
 | T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
 | T558 | **Notables around the square**: Rivoli front, Saint-Florentin done (T506) | doing | other session | With T504 (B876) |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
+
+## Rues en cours
+
+One row per street being built, kept by its own branch (owner, 28 Dec). Read every branch's rows before starting: `git fetch -q origin; git grep -h '^| rue:' $(git branch -r | grep -v '>') -- PLAN.md | sort -u` (the row of the branch it names is the right one). To agree with a neighbour, edit your row and comment on its PR.
+
+| Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
+|---|---|---|---|---|
+| rue:maubeuge (La Fayette → viaduc) | `claude/charming-gauss-d1gxvh` | 100 % | `opera` → `fayette` (411 ; 1128) → `peletier` (623 ; 1356) → `maubeuge1` (741 ; 1598) → `maubeuge2` (884 ; 1920) → `maubeuge3` (1096 ; 2220) → `maubeuge4` (1355 ; 2559) : tous faits | `haussmann` |
 
 ## Backlog (not ordered, not started)
 
@@ -63,7 +87,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B2 | Battle-royale style mode, the owner's second gameplay option after free roam |
 | B10 | Kerbs: the island and the 8 corner areas are flat paint, cars drive over them freely; decide whether kerbs should slow or block cars |
 | B14 | (T119: add each clip with the feature that plays it) The pack also has `Consume`, `Interact`, `PickUp_Table`, `Sitting_*`, `Idle_TalkingPhone_Loop` (B4) and `Driving_Loop` (driver visible in the car, B19). Add them to `CLIPS` in `tools/anim/retarget.py`, about 3 to 6 KB each |
-| B25 | (partly in T123, T252: obelisk cabinet, LED masts, stored barrier stacks; what is left and why: `decor.md`, T123) Details of the real square not built, or only approximate: small furniture, signal boxes, lane separators, planters, plaques, stickers, LED masts, lowered kerbs, kerb line, event layer. Lists: rows B12, B24, B25, B29, B30, B32, B36 of "Triage of 23 Dec" in `PLAN-archive.md` |
+| B25 | Details of the real square not built or approximate: furniture, signs, kerbs, event layer; list (full text: `PLAN-archive.md`) |
 | B28 | Pedestrians' answers to emotes are decided on each phone and not relayed, so two players can see the same pedestrian answer differently (the gestures themselves were done in T119) |
 | B31 | After T21: **same rules for everyone**: pedestrians should also stop an AI car by standing in its way, take it, drive off and leave it. Looked at in T121, not started: needs a driving mind for NPCs and a server that knows them. Detail: `PLAN-archive.md` |
 | B54 | Performance lead (T7 review): opaque objects are sorted by material before depth, so the ground shader runs under most things. `ground.renderOrder` tried twice (1, then 0.5) without a gain: no third try without a measured frame time. Detail: `PLAN-archive.md` |
@@ -79,12 +103,12 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B117 | T46 follow-up: sharp specks (butts, caps, leaves, grit) and hairline cracks near the camera need about 20 scalar operations per ground pixel (one speck per 1.2 × 0.6 m cell, from the slab hash); not in the bake (11 cm/texel) nor the 2.4 m tile (repeats). Also terraces and lawn shade. Detail: `PLAN-archive.md` | todo | builder-visual | |
 | B108 | (hull done in T112) The east half of the square has roadway only in the north-east, so no parked car stands elsewhere there. |
 | B284 | T112: outline of parked cars at the 75/80 m switch; the hull could also serve AI and shared cars beyond 120 m; needs the frame-time run. Whole text in `PLAN-archive.md` |
-| B323 | After T129: the river side of the south pavement is not a quay spot: the drawn parapet is 10 m beyond the map limit, so people look and pose 12 to 16.5 m from it, behind the promenade and its trees; a walking zone on the promenade (and a crossing leading to that pavement: today only pedestrians 15 and 24, who live there, use it) would make it one | todo |
-| B424 | T184: with 47 players in view the lightest bodies left are 114,886 triangles (1,348 for h1, 3,216 for f1 of which 828 hair cards) and the frame is 356,994 over 350,000; draw a far player who stands or walks beyond about 14 m as his model's crowd body (750 / 300 / 110 triangles; needs the player's jacket in the crowd shader), and fewer or batched name labels (8 draw calls, 146 in that view) | todo |
+| B323 | T129: the river side of the south pavement is no quay spot: a walking zone on the promenade (full text: `PLAN-archive.md`) | todo |
+| B424 | T184: 47 players in view give 356,994 triangles (over 350,000); crowd body for far players, fewer name labels | todo |
 | B425 | T184: a change of detail level is still a pop per person (the dissolve of `matFondu` only serves a change of body); give level changes caused by the load the same screen-door dissolve (per-instance `trame`, both levels drawn 0.3 s), and look at the passage frame by frame in a browser | todo |
 | B130 | `t5` needs ~20–25 min (renders every frame on purpose; cap 40 min since T57): make it cheaper (the 30 s page-load limit was fixed by T85) |
-| B259 | T99 turns the drawn body to a heading set by a gesture (strike, hit reaction, hug, bat swing) at 20 rad/s instead of in one image; on target before contact in vitest, no browser step rerun: check that fists, feet, hug arms and the bat still land (`punch`, `kick`, `t44`, `calin`, `t5`, `casse`, `batte-personnes`), and look at a staggered person turning to face the attacker (found in T99) |
-| B260 | After a browser run of `marche` and `anim` on T99: give « demi-tour » a ceiling in `test/marche-seuils.json`, lower « arret sprint pieds » (0.22) and « arret marche pieds » (0.08) to the new measures, and look at « depart sprint mains » from each standing arm stance (9.0 cm on the vitest bench against a 9.5 ceiling) (found in T99) |
+| B259 | T99: check fists, feet, hug arms and bat still land since the body turns at 20 rad/s (browser steps not rerun) |
+| B260 | T99: ceilings to set in `test/marche-seuils.json` after a run of `marche` and `anim` (full text: `PLAN-archive.md`) |
 | B163 | People pack (T74 review, point 5; hair and skin part done in T100): h3 still has no hair variant and f1 keeps light streaks at the temple under a dark tint; the frame-by-frame look at the level switches (13 m, 30 m), at the swap in view beyond 22 m and at car entry and exit with pack models is not done |
 | B172 | Shadows beyond the ground and kerbs (T81): lawns, gardens, far ground, cars, people and barriers do not receive the dynamic shadow; none is nearly free (T115). Whole text in `PLAN-archive.md` |
 | B291 | T115: the bands of a pedestrian crossing on the dark south-west asphalt read soft and ragged at the game camera (11 cm per texel, paint sharpening of D-2), seen on the T115 captures at (−97, −22); drawing the bands in the ground shader like the large slabs' joints would need a mask channel |
@@ -97,23 +121,23 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B777 | T426: a façade corner hides half of him at (387.9; 1107.3), heading 246–258; at (−104.8; 15.2), heading 36, T396's opened object swaps in one frame |
 | B779 | T425: ground under an opened building is one flat colour; zone generators still write the T284 screens; church gate posts (±5, 492) have no solid |
 | B237 | Crowd hair is still a helmet beside a full person (PROGRESS T96). T97 dropped by the owner (23 Dec); code kept on `origin/t97-cheveux-foule` (562efb25), not merged. |
-| B341 | T64d: since the second pass the cube's whole south face is a stair and a light runs up its steps on the beat, so it reads as a stair from about 30 m; from the cabins' door (62.5 m) the cube is still small, between a lamp and the concert banner. If the owner does not find it: a path of light on the ground from the cabins, or a festival-goer climbing it. | later |
-| B343 | T64d: judge on the iPhone the camera that enters the cube (with the back to a face the faces vanish and one sees through it, between the beams of light), and the 0.18 s during which the top hides the player at the start of the jump from the top. The rule (`vueCube`) is tested in vitest; `cameraCube` itself only by its source lines and by per-step measures in a page. | later |
-| B352 | Far-tree pictures (T141): judged smooth by the owner on 23 Dec, never timed (`?bench&feuilles=0` against `?bench` if a doubt comes back); move the atlas from the page to the optional pack if the page must shrink; list either the core or the card from the balloon (+9,120 triangles there); lamp light on the pictures at night; drop the T88 fringes on trees that have a picture | backlog | — | — |
+| B341 | T64d: from the cabins' door the cube is small: a path of light, or a festival-goer climbing it (full text: `PLAN-archive.md`) | later |
+| B343 | T64d: judge on the iPhone the camera that enters the cube, and the 0.18 s the top hides the player (full text: `PLAN-archive.md`) | later |
+| B352 | Far-tree pictures (T141): never timed; atlas (+97 KB) to the optional pack if the page must shrink; lamp light on them at night; full text in `PLAN-archive.md` | backlog | — | — |
 | B353 | Far-tree pictures (T141): a tree shows the same outline from every side (pictures every 45° would end it); between 38 and 68 m the brightened solid crown is flatter than its picture (a closer hand-over, or the pictures' relief on the far core, would hide it) | backlog | — | — |
 | B297 | A person standing in the 2 m shadow of the concert deck is not shaded: the deck is painted after the people's shadow map, so that the singer on it stays in the sun (T118) | backlog | — | — |
-| B321 | Driver's bust (T128, T177): the walker wears (since T224 without the near-people pack too) a charcoal jacket with sleeves in the player's colour while the bust is all player colour (needs a new part of the bust and a shader line); show the head's top when driving; a seated lower body if doors ever open; a pedestrian gets out of an AI car at its first bat hit; SUV steering wheel nearer its seat; matte race suit at the ordinary near level |
+| B321 | Driver's bust and car cabin (T128, T177): sleeves and jacket colour, head top, legs, AI driver out at first bat hit, SUV wheel, race suit |
 | B464 | T211: in a crowd where all strike, every gesture is a top priority for the detailed bodies and ties among them go past `NEAR_MAX` and the charge ceiling (`personnages/rendu.ts`, `lim` = -1 with `<=`; read in the code, not measured) |
 | B412 | Cars at the 32–37 m switch: what is left needs mid-level geometry (tyre and spokes, cabin behind the glass); set aside for fluidity unless the owner finds the switch disturbing. Figures in `voitures.md` |
 | B413 | After T177 (AI cars shrink out at street ends): bring the far ends nearer than 130 m to put more of the 14 cars on the square; changes the traffic, needs the owner's go |
 | B370 | After T155: concert spectators are 110-triangle skinned bodies at any distance (16,500 triangles from across the square); far ones could take the far silhouettes of `personnages/silhouettes.ts` if raised arms and dance can be hinted. Detail: `PLAN-archive.md` |
-| B377 | After T155 (second pass): at the hand-over the far silhouette still differs from the crowd body by stance (arm and leg stances, a walker's arms) and by colour (flat class means against the textured body; one clean person: top −22 / −9 / +9, bottom +19 / +17 / +13 levels by day): measure colour per band on isolated people by model and fit it; try separate arms or a ring set per stance |
+| B377 | T155: far silhouette still differs from the crowd body by stance and colour at the hand-over |
 | B422 | T183: paint wear on asphalt is the asphalt grain at one scale (a soft speckle); real paint there cracks and lifts in plates of 5 to 20 cm. Needs a low-frequency signal the paint shader does not have without a fourth texture read (`decor/peinture.ts`, `USURE.enrobe`) |
 | B423 | T183: measure the paint's shimmer in motion, which nobody has: a short sequence at the game camera walking and driving over a crossing, each frame compared with the next after shifting it by the camera's motion, before and after (`t81.mjs` does it for the far ground band). A rendering test: needs the owner's yes |
 | B444 | (T193) 28 draw calls of the square's scenery draw 355 triangles in all (palace, quay and far-ground pieces of under 40 triangles each, seen in the look-back view from the rue Royale): merge them by material; saves the same calls on the square itself |
-| B445 | (T193) From a zone the palaces hide most of the square, yet everything in the camera's field is drawn (104 to 115 draw calls looking back): cull the square outside the sight corridor of the gate; also by distance what T193 left (pigeons, scooters, balloons, truck, cabins, shadow patches of posts that are gone), and pause the pedestrians' step if the server agrees |
+| B445 | T193: from a zone, cull the square outside the gate's sight corridor (104 to 115 calls looking back) (full text: `PLAN-archive.md`) |
 | B442 | (T191) Opening a zone: upload and mipmaps of rue Royale's 1,024 × 2,048 façade atlas are one build step of 182 to 270 ms in the software renderer (limit 30 ms; iPhone unknown). Ways: mipmaps made off the frame, one level per slice, or a narrower atlas. iPhone first |
-| B443 | (T191) Rue Royale, look still to do: façades that differ (heights, shop fronts, corners), recessed windows near the camera, fluted columns and sculpted pediment for the church, trees, kiosks and benches on the place de la Madeleine, climbable church steps, range of church detail (6,424 triangles from the obelisk), cast shade closer to the façades' own, night sheet for the zone |
+| B443 | T191: rue Royale look still to do (façades, windows, church, trees, kiosks, steps, night sheet) |
 | B549 | (T191, T196) The finished street's five textures are uploaded one per build step; since T192 each waits for a frame without `envoi`, 120 frames at most: never timed on the default page with the 0.99 MB pack. Measure `zones.mjs --parts=defaut` (owner's yes needed), then maybe upload in bands like the packs (also B442) |
 | B570 | (T192) At night a zone keeps the day sheets and textures of its own pack (only the square's materials darken): seen nowhere yet, look at both zones at night |
 | B572 | (T192) The painted horizon now follows the camera outside the square (`decalagePanorama`, `lointain.ts`): looked at from the east end of the garden only; look at it from the rue Royale and the Madeleine, and from the balloon drifting past the edge |
@@ -126,7 +150,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B449 | (T195) Forced closing (passage, bench) leaves a pedestrian in the street to the square's clamp (found at the gate, out of view); the walkers' grid does not cover a zone west or south of the square |
 | B496 | (T230) Winged groups of the garden gate: the rider is hidden between wing and neck and does not read as a person from the square, and the wing reads as a blade, not as feathers; remodel both (rider higher and clear of the wing, feathered edge), within the T230 triangle budget |
 | B497 | (T230) Seen from outside a pair at about 35° off its pedestal's axis, a horse group is head-on and reads as a narrow column; give the head-on view a silhouette (forelegs spread sideways, croup and shoulders at different yaws) |
-| B490 | After T220 (rest of B390): the crowd body's coarse level still starts at 16 m and shows on people who stand (269 pixels in one frame against 11). Measured: 20 to 26 m per person halves it for 1.3 draw calls on average, 4 at most; no coarse level for the ambient crowd costs 1.1, 4 at most, and 1.1 % of triangles (`AMB_TIER`, `concert.ts`) |
+| B490 | T220: the crowd body's coarse level starts at 16 m and shows on people who stand (full text: `PLAN-archive.md`) |
 | B491 | After T155 and T220 (rest of B391): at pixel ratio 0.75 the far silhouettes are 3 px blobs whose area varies twofold from image to image for about a third of them |
 | B542 | Night left-overs of T255: lamps do not light `t48-relief` nor the kerbs and shine through columns; lit windows pale from 30 to 60 m; far blocks and west gardens too light. Whole text in `PLAN-archive.md` |
 | B543 | Found in T255: the night view of the obelisk at 30 m draws 371,821 triangles (364,372 on main before T255; watch level 350,000): find what to drop at night (festival objects, crowd detail) or lower `LAMPE_PIERRE.triangles` and `LOIN.max` |
@@ -134,7 +158,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B547 | Review of 24 Dec: the coach at the avenue closure is a box with painted windows, the Marly pedestals one-colour blocks (pedestals settled by T397; with B535). | todo | builder-visual | |
 | B754 | Found in T397: the horses' far level (`LOIN`) loses the hind legs and floats; T397 only pushed it from 120 to 200 m. Decimate the near mesh instead | todo | builder-visual | |
 | B551 | Left from T257 (review of 24 Dec, rank 10): the south bank seen from (0, −120, −N) is a dark band: a scatter of lit windows (`fenetresLoin` only takes façades facing the obelisk within 460 m) and a few quay lamps with their streak in the Seine, as quads in `nuit-flaques`. | todo | builder-visual | |
-| B553 | After T258: the baked self-shade exists on crowd bodies only; pack bodies at their 2nd and 3rd level (pedestrians from 13 m, crowd people in a place from 5.5 m) have none, and the near material has no attribute left (16 of 16): the normal's length could carry it too, with one varying. Also fit T120's colour bands again at the 14 m swap, and give the far silhouettes the same mean |
+| B553 | T258: baked self-shade missing on pack bodies at levels 2 and 3; refit colour bands at the 14 m swap (full text: `PLAN-archive.md`) |
 | B557 | After T262: at the 14 m swap a plain top becomes checked in one image (older); the far contrast is 32 % in at the 16 m give-back, not measured (`t83`) |
 | B576 | T270, narrowed by T300: a zone parked car still in its place cannot be dented or climbed (once taken it can); needs the server to know their ranks |
 | B577 | T270: nobody sits in a zone (no seated pose in the crowd); a seated clip and the packs' benches would give gardens their chairs |
@@ -163,7 +187,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B619 | T297: digger cab panes are dark mirrors (seat seen from the front only); coach and van glazing shows nothing inside |
 | B640 | T340: at the game camera only the speaker's moving arm reads; lever left: a closer or lower camera by a group |
 | B500 | T231, Christmas world: the greenery on the Tuileries wall (`verdureMur`, `lointain.ts`) reads as teal faceted crystals beside the white trees (east side); use the frost tone |
-| B504 | After T233, T250: the tree atlas holds 3.9 cm per texel and the pictures stay whole at any distance from the ground (T250's bowl only covers their foot, with the leaf tile at 2.7 cm), so soft leaves remain within about 11 m; a 1024 px atlas (about +200 KB, or in the optional pack, B352) or a fine leaf grain near the camera (one more texture read: measure it) |
+| B504 | T233, T250: soft leaves within 11 m: 1024 px atlas or fine leaf grain, measured (full text: `PLAN-archive.md`) |
 | B537 | Found in T253: Christmas world, game camera at (36, 14) facing north: a flat dark green triangle fills mid-frame, before and after T253 (`planches/T253/4-nuit-noel-avant-apres.jpg`, last row). | todo | builder-visual | |
 | B554 | T263: the plain grey strip behind the Tuileries wall when the camera is in the garden (gravel or planted border, nearly free), and the wall's top floating like a slab seen from a balloon at (118, 45), 12 m up | later |
 | B555 | T263: a parked car hides the player behind it (28 % at (−92.9, −49.1, π)); should parked cars follow `decor/devant.ts`? (dark stage and mosaic: done, T290) | later |
@@ -190,7 +214,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B676 | T325: parked scooters and motorbikes in the rue Royale (placed by the zone's pack; `DEUX_ROUES` and `decor/deux-roues.ts` are square only) |
 | B712 | Caméra à pied sans collision (T361) | todo |
 | B713 | Triangles des Tuileries presque au plafond (T361) | todo |
-| B745 | People's own draw calls: done by T431 | review |
 | B762 | (T431) Near people cost four calls per model: body and hair, each also in the shadow map (16 of the 28 people calls at the start) | later |
 | B743 | `festival-tentacules` and `festival-feux` (35,858 triangles, rewritten each frame) are sent whole: sort their parts by view | todo |
 | B744 | Crowd bodies in the shade by day: dark tops about twice too light (linear) against the full person (T391) | todo |
@@ -242,7 +265,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B6 | Lap leaderboard kept on the server | later |
 | B7 | Install as a home-screen app (manifest, icons) once hosted on a real URL | later |
 | B13 | After T2: `Pose.phase` (and `phase` in `shared/peds.ts`, `walkPhase` in `client/src/jeu/rendu.ts`) is no longer read by the animation, which measures distance itself; remove it when the protocol is next touched | later |
-| B41 | After T24: spectators taken out of the concert crowd (punch, kick, takedown, hug, car) are local to each phone, not relayed: another player sees the spectator stay in place, and a remote player's punch on a spectator does nothing on my phone. Relay through the npc path with reserve slots keyed by spectator index if the owner wants it | later |
+| B41 | T24: spectators taken out of the concert crowd are local to each phone; relay if the owner wants it (full text: `PLAN-archive.md`) | later |
 | B74 | Shared crowd: pedestrians are simulated on each phone, so in multiplayer nobody sees the same pedestrian at the same place (punch, takedown and hug on a … (suite: PLAN-archive.md) | later |
 | B81 | After T28: a player taking down a pedestrian online (or a pedestrian taking down a player) is not shown as a ground takedown on the other phones: they see the old standing gesture (`npc` relay). Relay the duo for pedestrians too | later |
 | B82 | After T28: online, the attacker starts the takedown at once and the others start it when the relay arrives (no clock sync, no blend from main's `net.local`/lunge): the two bodies can be off by the network delay; port main's clock if it shows | later |
@@ -258,11 +281,11 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B202 | `multi.mjs` hung for 20 min on 22 Dec, cause not found (T86 stopped optimising it). Before T9: bound every wait with a message saying what was awaited. | later |
 | B248 | Climbing online (review of T56b): a relayed short step-over is cut (`client/src/jeu/escalade.ts`, `onGrimpe`), the server does not limit end messages (`server/index.ts`, `grimpe`), heights above 2.3 m are refused (night cube), a relayed run loses its speed (T246); `multi` never run with climbing. Detail: `PLAN-archive.md` | later |
 | B466 | (T212) `test/t80.mjs` still checks the T88 fringes, which no longer exist (lines 97–128, 155–156, 219–221 read `t88-franges`; line 221 throws; its start-fill check was already stale since T141): rewrite these checks for the pictures and shields when a rendering run is agreed |
-| B467 | (T212) From the heart balloon (camera 13.9 m) the gardens 45–70 m away read as separate small pale crowns, not one canopy (pictures seen from above, `penteCoeur` / `penteCarte` unchanged since T141): try cores returning from a lower slope; and T210's far masses cost 0.31 alpha-tested layer per pixel from there (0.65 in all): shields or a core in front for them too |
+| B467 | T212: from the balloon the gardens read as separate pale crowns; far masses cost 0.31 layer (full text: `PLAN-archive.md`) |
 | B375 | Public-repo guard (T157): the content of old file versions was read for `origin/main` only (`--historique`, 217 s, nothing found); the other remote branches (126 on 23 Dec) were checked for commit addresses and messages, not for file content |
 | B378 | Carried things in a hug or a hold (T158): they fade out for both people instead of being avoided; make the partner's hands land on the backpack (the hug's trunk template of `calin.ts` grown by the bag) so the bag can stay |
 | B379 | Patterns and carried things on the ten fallback profiles (T158: pack bodies only; without the pack nobody has a pattern or an object, nor the player his jersey) |
-| B382 | Multiplayer server: joining and leaving in a loop starves it (each entry replays up to 406 messages; at 189 entries/s from one address an honest phone gets 1.6 snapshots/s instead of 15; memory stays flat and it recovers when the script stops). Fix: a cadence on `bonjour` in `server/prises.ts`, or send the knocked props as one message | T156 review, 24 Dec |
+| B382 | Server: joining and leaving in a loop starves it: a cadence on `bonjour`, or props in one message (full text: `PLAN-archive.md`) | T156 review, 24 Dec |
 | B383 | Multiplayer server: the 24 h traffic guard (`server/garde.ts`) also counts HTTP answers, so a loop of plain `GET /health` can lock players out for 24 h. Fix: count sockets only. 500 MB a day is 15 GB a month, over the 5 GB: `TRAFIC_PLEIN` can be lowered in Render without code | T156 review, 24 Dec |
 | B627 | T316: reserve passers-by of a zone and seated people who saw a blow do not step away | later |
 | B664 | A person who talks, at the 14/16 m body swap: a hand moves up to 11 cm in the swap frame at some instants of the talk loop (same on the base without T304; bench, two people) | later |
@@ -282,8 +305,8 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B792 | MONTER shows for half a second when sprinting past a car (T433) | later |
 | B380 | After T159: the pediments' tympana are flat triangles with a baked shadow; the real ones carry sculpted groups. About ten pixels high at the game camera: try a relief painted in a small texture or vertex colours, judged at 30 m; no new draw call. |
 | B381 | After T159: the greenery drapes on the Tuileries wall (`verdureMur`) and the garden masses right behind it keep polygonal outlines at 25 m. A leaf fringe on their outline as for the first tree rows (T88) would soften them; alpha-tested, so to be timed on the wall view (`t111-mur`) first. |
-| B386 | `check --fast` under 1 min: still about 52 s on the Mac, 2m20 to 4m40 on GitHub. Left: computation (`alloc-nuit`, `noel-foule`, `sosies`, `chute-avant`, `alloc-noel`) and imports (8 %). `--isolate=false` on the whole suite hangs (T223); options: pure files only, fewer frames in `jauge-alloc` once the profiler's own objects are filtered out, shards in CI. | |
-| B541 | Found at the merge of T244 and T251: `camion-porte.test.ts` (T240) takes about 40 s alone and its longest case has a 60 s limit, so it fails in `--fast` when two or three agents run checks at the same time (24 Dec: red here at a load of 16, green alone and on GitHub, same commit). Make the simulated runs shorter or split them; do not raise the limit first |
+| B386 | `check --fast` under 1 min: computation, imports, shards (full text: `PLAN-archive.md`) | |
+| B541 | `camion-porte.test.ts` takes 40 s, fails under load: shorten or split its runs, do not raise the limit (full text: `PLAN-archive.md`) |
 | B512 | After T241: phone in hand for the player (pose and box exist, `Pose.tel`); only the button and when it is put away are missing |
 | B522 | Found in T243: `test/lien.test.mjs` failed twice in three `--fast` runs on a loaded Mac, on two different tests (`/health` answered « not found », SIGTERM closed with 1006); 19 of 19 twice alone and green on the next run | later |
 | B574 | Found in T260: the rue Royale zone was judged on single software captures. Frame time on the views it fills most (street at y 230, flower market, back from mid-street; 80 tree copies, 206 solids) and a night look are not done: ask the owner |
@@ -293,4 +316,11 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B900 | (T570) Shops left out: Café Grenat, rue Auber, works at s 110–165 | todo |
 | B908 | (T575) Sit on the six `Salon` seats | todo |
 | B901 | (T570) `caches.py` for other full packs (`champs` done) | todo |
+| B923 | (T715) `fayette` first box must turn 31° from `opera`'s gate; Le Peletier photos missing | todo |
 | B898 | (T569) `brouillon.py`: shop on a wall under 7 m opens a hole (`vides` stale), fixed for `commerces_est` only | todo |
+| B914 | T710: no way to jump to a far place; ask the owner whether a menu "go to" is wanted (2.2 km from `opera`'s gate to the end of rue de Maubeuge) | todo |
+| B1021 | T710: between `opera` and `garnier`, seen from (415 ; 1055) towards 40°, a dark façade slab whose foot is cut on the slant stands in front of the corner building (already there before the merge) | todo |
+| B1025 | T710: steps of 0.35 to 0.55 m stop a player hugging the wall in `maubeuge1` (844 ; 1829) and `opera` (389 ; 1108): next rebuild of each (`maubeuge.md`) | todo |
+| B1026 | T710: bin and bollard 0.72 m apart stop a player walking between them (needs 0.84 m), 29 pairs in rue de Maubeuge, same street furniture elsewhere: widen in `brouillon.py`, apply at each rebuild (`maubeuge.md`) | todo |
+| B921 | (T714) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
+| B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
