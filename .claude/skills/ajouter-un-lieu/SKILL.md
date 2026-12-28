@@ -7,11 +7,12 @@ description: Ajouter un lieu au jeu au-delà de la place (rue, quai, pont, jardi
 Les agents n'ont pas cette compétence : tout passe par le brief. `<nom>` : un mot en minuscules.
 
 ## Règles du lot
-- Une branche `lieu-<nom>`, une seule PR à la fin, `origin/main` fusionné juste avant (`PLAN*.md` et `PROGRESS.md` en union). Les agents se suivent, jamais deux à la fois sur ce lieu ; deux lieux voisins peuvent avancer en parallèle, chacun sur sa branche, puis se raccorder.
+- **Une PR par lieu, dès qu'il est prêt et raccordé** (propriétaire, 28 déc.), jamais une chaîne entière ; `origin/main` fusionné juste avant. Branche `lieu-<nom>`, un agent à la fois ; deux voisins avancent en parallèle, puis se raccordent.
+- **Tableau « Rues en cours » de `PLAN.md`** : avant tout, lire les lignes de toutes les branches (commande sur place), pousser la sienne, la tenir à chaque étape. Une porte inscrite ne bouge plus sans prévenir la voisine.
 - Une tâche par étape, deux numéros de backlog par brief.
-- Budgets donnés au départ : premier paquet à 75 % au plus des octets, triangles et textures (`lieu.mjs --neuf`). Du reste : moitié aux notables, un tiers au sol et aux façades, un sixième aux arbres et à la vie ; jamais plus de 95 %. Si une rue doit suivre, garder 3 000 triangles et 11 appels pour sa vue lointaine.
+- Budgets donnés au départ : premier paquet à 75 % au plus des octets, triangles et textures (`lieu.mjs --neuf`). Du reste : 1/2 notables, 1/3 sol et façades, 1/6 arbres et vie ; 95 % au plus. Si une rue doit suivre, garder 3 000 triangles et 11 appels pour sa vue lointaine.
 - Au plafond, l'agent pousse et rend la suite à un neuf.
-- Modèles : `sonnet` pour le relevé ; `builder-visual` pour le reste, avec `model: opus` si son modèle manque ou est à sa limite.
+- Modèles : `sonnet` pour le relevé ; `builder-visual` pour le reste, `model: opus` si le sien est à sa limite. **Raccord, fusion, correction : `effort: "low"`** (essai, 28 déc. ; si mauvais, `medium` et le noter ici).
 
 ## a. Faisabilité (l'orchestrateur, 2 min, 10 k jetons)
 Entrée : le nom.
@@ -24,7 +25,7 @@ Entrée : le nom.
 7. Budget des **édifices notables** (`notables.md`) et des **vrais commerces** (`enseignes.md`) réservé d'abord.
 
 ## b. Dossier complet, avant tout dessin (règle du 27 déc.)
-Le relevé rend, sur le web et dans OpenStreetMap, **en une fois** : notables et œuvres (`notables.json`), chaque commerce réel avec son nom de jeu essayé aux sons (`commerces.md`), dimensions, teintes. L'orchestrateur pose alors **une seule question groupée** au propriétaire (œuvres protégées, noms douteux, limites), défauts proposés, et avance sans attendre. Ni enseigne ni monument « plus tard ».
+Le relevé rend, **en une fois** : notables et œuvres (`notables.json`), chaque commerce réel avec son nom de jeu essayé aux sons (`commerces.md`), dimensions, teintes. L'orchestrateur pose alors **une seule question groupée** au propriétaire (œuvres protégées, noms douteux, limites) et avance sans attendre. Rien « plus tard ».
 
 ### Relevé et brouillon (`builder`, `model: sonnet` ; 35 appels, contexte 120 k)
 Sortie : `docs/details-<nom>.md` (6 Ko au plus), fiche, paquet. Arrêt : `npm run check -- --lieu <nom>` vert.
@@ -42,10 +43,8 @@ Coller au brief la leçon de son sujet :
 - 5 : `lieu.mjs` ne voit ni trou de ciel ni pan en l'air : regarder chaque porte ouverte et fermée, de face, de biais, au retour ; un parent qui change change de version ; après une fusion de lieux, rebâtir tous les paquets et comparer.
 
 ## d. Relecture unique, avant la fusion (`goldfish-reviewer` ; 30 appels, contexte 120 k) puis une correction (45 appels)
-Tout le lieu fini, une promenade, une correction groupée, une livraison ; le reste va au backlog.
+Une promenade, une correction groupée ; le reste au backlog.
 > Relis `lieu-<nom>` (tâches <T…>, planche <chemin>). `zones.md` en entier, le reste par section. Liste fixe : 1) tout parcouru **en marchant** (flèches), jamais par `setWalker` : mur invisible, traversée, piège ; 2) retour vers la place du fond et du milieu : 150 appels au plus, même aspect porte fermée et ouverte ; 3) `--notables` relancé, chaque « fait » reconnu, un absent est bloquant ; 4) à 4 m et 8 m : ombres, grain, renfoncements, voisines ; 5) arbres d'en dessous, sièges, voitures garées prises ; 6) pans nus, vitrines vides ou répétées, caméra dos aux murs ; 7) aucun vrai nom, enseignes entières, crédits.
 
 ## Fin
-Fusionner la PR (accord du propriétaire, CI verte : elle seule lance vitest entier), publier. **En ligne, le lieu reste fermé tant que le serveur n'est pas redéployé à la main** (`livraison.md`) : seulement si le propriétaire le demande. Histoire dans `docs/lieux/<nom>.md`, règle nouvelle en une ligne dans `zones.md`. Sources : CC0 libre ; CC BY et données de la Ville de Paris (ODbL) sans demander, créditées dans `README.md` seulement ; autre partage à l'identique ou non commercial : demander.
-
-Coût : 30 à 40 M de jetons par lieu, dont 18 à 25 pour le raccord.
+Fusionner la PR (accord du propriétaire, CI verte : elle seule lance vitest entier), publier. **En ligne, le lieu reste fermé tant que le serveur n'est pas redéployé à la main** (`livraison.md`) : seulement si le propriétaire le demande. Histoire dans `docs/lieux/<nom>.md`, règle nouvelle en une ligne dans `zones.md`. Sources : CC0 libre ; CC BY et données de la Ville de Paris (ODbL) sans demander, créditées dans `README.md` seulement ; autre licence : demander.
