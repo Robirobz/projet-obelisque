@@ -115,7 +115,7 @@ def ecrire(doc, ancien, neufs, chemin, poses={}):
     for i in doc.get('inst', []): o, n = i['poses']; v = poses[i['nom']].astype('<f4').tobytes() if i['nom'] in poses else ancien[o:o + 4 * n]; i['poses'] = [poser(v), len(v) // 4]
     j = json.dumps(doc, separators=(',', ':'), ensure_ascii=False).encode('utf-8'); j += b' ' * (-len(j) % 4)
     brut = b'ZON1' + struct.pack('<I', len(j)) + j + bytes(out)
-    b64 = base64.b64encode(struct.pack('<I', len(brut)) + zlib.compress(brut, 9)); open(chemin, 'wb').write(b64); return len(b64)
+    b64 = base64.b64encode(struct.pack('<I', len(brut)) + zlib.compress(brut, 9)); fiches.ecrire(chemin, b64); return len(b64)
 
 
 def couper_plan(A, tris, d):
@@ -286,7 +286,7 @@ def annexe(nom, fiche, F, a, principal):
     mats = [m for m in mats if m not in doc['mats']]
     zone = '%s-%s' % (nom, k)
     b64, _ = Z.paquet(zone, a['version'], {'aire': [], 'solides': [], 'trottoirs': []}, {'gens': [], 'garees': [], 'mobilier': []}, mailles, gardees, mats)
-    dest = os.path.join(fiches.SORTIE, '%s-v%d.txt' % (zone, a['version'])); open(dest, 'wb').write(b64)
+    dest = os.path.join(fiches.SORTIE, '%s-v%d.txt' % (zone, a['version'])); fiches.ecrire(dest, b64)
     gpu = sum(t['l'] * t['h'] * (t['c'] or 4) * 4 / 3 for t in gardees)
     print('%s : %d octets, textures %.2f Mio (%d partagées), %d triangles : %s' % (os.path.basename(dest), len(b64), gpu / 1048576, len(nom_de), sum(e['m'].tri() for e in mailles), ', '.join('%s %d' % (e['nom'], e['m'].tri()) for e in mailles)))
     return len(b64), gpu
