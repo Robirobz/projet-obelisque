@@ -29,10 +29,12 @@ const DOSSIER = path.resolve(import.meta.dirname, '../../public/zones');
 
 /** Catalogue et paquet d'un lieu, lus comme la page les lit. `avecAnnexes` faux (T684) : le paquet principal entier, comme le jeu le
  *  dessine tant qu'aucun voisin n'est montré (les devantures qu'un voisin redessine y sont encore). */
-export async function charger(nom, avecAnnexes = true) {
-  const cat = [...ZONES, ...HORS_JEU].find(z => z.nom === nom);
+export async function charger(nom, avecAnnexes = true, autre) {
+  // `autre` (T716) : { fichier, version } d'un paquet hors du dossier publié, une ancienne version sortie de Git par exemple
+  let cat = [...ZONES, ...HORS_JEU].find(z => z.nom === nom);
+  if (cat && autre) cat = { ...cat, version: autre.version };
   if (!cat) throw new Error(`lieu inconnu : ${nom} (catalogue : ${[...ZONES, ...HORS_JEU].map(z => z.nom).join(', ')})`);
-  const fichier = path.join(DOSSIER, nomPaquet(cat));
+  const fichier = autre?.fichier ?? path.join(DOSSIER, nomPaquet(cat));
   const texte = fs.readFileSync(fichier, 'utf8');
   const brut = await decompresser(deBase64(texte));
   // `gzip` : ce que le téléphone télécharge, le site servant ces fichiers de texte compressés (niveau 6, celui d'un serveur ordinaire)

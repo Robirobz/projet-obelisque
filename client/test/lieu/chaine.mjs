@@ -7,7 +7,7 @@ import { boiteAire, CARREFOUR_MAX, CHARGES_MAX, deBiais, LOIN_M, sansMurs, VUE_M
 export const ENTRE_PORTES = 210, SEPAREES = 70;
 /** Vrai si un joueur à la porte de a voit celle de b (celle-ci sur 8 m de part et d'autre), les bords des aires étant des murs ; comme le
  *  moteur (T608), rien n'est en vue à VUE_M ou plus. */
-function enVue(zones, a, b) {
+export function enVue(zones, a, b) {
   const px = a.x - a.nx * 1.5, py = a.y - a.ny * 1.5; if (deBiais(px, py, b)) return false;
   return [0, 8, -8].some(k => { const dx = b.x - b.ny * k - px, dy = b.y + b.nx * k - py, n = Math.ceil(Math.hypot(dx, dy) / 2); if (Math.hypot(dx, dy) >= VUE_M) return false;
     for (let i = 1; i < n; i++) if (!zones.some(z => dans(z, px + dx * i / n, py + dy * i / n, 0))) return false; return true; });
