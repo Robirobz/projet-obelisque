@@ -1,5 +1,5 @@
 """Enseignes inventées des grands magasins (T530, décision du propriétaire du 26 déc.) : lettres et emblèmes tracés par nous, sans police ni décalque.
-« GALERIES FAYOLETTE » et « LE PRINTANIER » n'existent pas ; aucun lien avec des marques existantes (README, écran de départ)."""
+« GALERIES LAFAYOTTE » et « LE PRIMETEMPS » sont des noms déformés exprès, sans lien ni affiliation avec les vraies marques (README)."""
 import math
 
 from PIL import Image, ImageDraw
@@ -58,10 +58,10 @@ def banniere(im, texte, c, graisse, k, emblem):
 
 
 ENSEIGNES = {
-    'ens-rouge': (ROUGE, lambda im: bandeau(im, 'GALERIES FAYOLETTE', CREME, 0.12, 0.46, 0.32)), 'ens-or': (ENCRE, lambda im: bandeau(im, 'GALERIES FAYOLETTE', OR, 0.11, 0.46, 0.3)),
-    'ens-toile': (TOILE, lambda im: bandeau(im, 'LE PRINTANIER', BLANC, 0.15, 0.6, 0.3)), 'ens-porte': (PORTE, lambda im: bandeau(im, 'LE PRINTANIER', BLANC, 0.13, 0.46, 0.32)),
-    'ban-rouge': (ROUGE, lambda im: banniere(im, 'FAYOLETTE', CREME, 0.12, 0.33, lambda d, W, H: coupole(d, W / 2, H * 0.2, W * 0.42, CREME, 0.08))),
-    'ban-verte': (VERT, lambda im: banniere(im, 'PRINTANIER', BLANC, 0.16, 0.32, lambda d, W, H: pousse(d, W / 2, H * 0.22, W * 0.62, BLANC)))}
+    'ens-rouge': (ROUGE, lambda im: bandeau(im, 'GALERIES LAFAYOTTE', CREME, 0.12, 0.46, 0.32)), 'ens-or': (ENCRE, lambda im: bandeau(im, 'GALERIES LAFAYOTTE', OR, 0.11, 0.46, 0.3)),
+    'ens-toile': (TOILE, lambda im: bandeau(im, 'LE PRIMETEMPS', BLANC, 0.15, 0.6, 0.3)), 'ens-porte': (PORTE, lambda im: bandeau(im, 'LE PRIMETEMPS', BLANC, 0.13, 0.46, 0.32)),
+    'ban-rouge': (ROUGE, lambda im: banniere(im, 'LAFAYOTTE', CREME, 0.12, 0.33, lambda d, W, H: coupole(d, W / 2, H * 0.2, W * 0.42, CREME, 0.08))),
+    'ban-verte': (VERT, lambda im: banniere(im, 'PRIMETEMPS', BLANC, 0.16, 0.32, lambda d, W, H: pousse(d, W / 2, H * 0.22, W * 0.62, BLANC)))}
 
 
 def peindre(nom, w, h):

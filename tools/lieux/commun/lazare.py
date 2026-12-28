@@ -279,13 +279,13 @@ def _texture_atlas():
 
     # 3) 8 grandes boutiques 256×176 chacune (2 rangs sur y: 192..544)
     specs = [
-        ('PAULINO', (28, 24, 24), (248, 234, 202), 'pain'),
+        ('PAULO', (28, 24, 24), (248, 234, 202), 'pain'),
         ('STARBRICK', (24, 88, 62), (246, 242, 228), 'cafe'),
-        ('CROQUIGNOLE', (244, 240, 232), (20, 112, 72), 'beignet'),
+        ('KRISPY CRÈME', (244, 240, 232), (20, 112, 72), 'beignet'),
         ('PHARMACIE', (242, 248, 244), (22, 148, 86), 'pharma'),
-        ('FRÉNAC', (26, 26, 28), (250, 218, 66), 'livres'),
-        ('MANDARINE', (24, 24, 28), (255, 142, 38), 'tel'),
-        ('HELMIA', (28, 22, 24), (250, 76, 66), 'bazar'),
+        ('FNAK', (26, 26, 28), (250, 218, 66), 'livres'),
+        ('ORANJE', (24, 24, 28), (255, 142, 38), 'tel'),
+        ('THÉMA', (28, 22, 24), (250, 76, 66), 'bazar'),
         ('LYNX VOLANT', (244, 242, 236), (26, 28, 34), 'papet'),
     ]
     for i, (nom, bg, fg, st) in enumerate(specs):

@@ -11,12 +11,12 @@ from enseignes_rue import CREME, OR, E
 SAPIN, MARINE, PRUNE, PIERRE = (34, 70, 52), (30, 36, 58), (96, 72, 118), (208, 198, 176)
 
 ER.RUE.update({
-    'candide': E('CANDIDE & ROUSSEAU', (26, 26, 28), BLANC, 'baton', 0.2, 0.2), 'tablesquare': E('La Table du Square', SAPIN, CREME, 'plume', 0.17, 0.16), 'sakura': E('SAKURA NAMI', (24, 22, 24), (226, 60, 56), 'baton', 0.2, 0.24),
-    'kiyomizu': E('Kiyomizu', (60, 44, 36), CREME, 'plume', 0.18, 0.2), 'francmarche': E('francmarché', (226, 96, 34), BLANC, 'baton', 0.24, 0.16), 'elegant': E("L'ÉLÉGANT", MARINE, OR, 'plume', 0.18, 0.26),
-    'corvelle': E('CORVELLE', (214, 206, 190), (30, 28, 28), 'plume', 0.18, 0.3), 'corolle': E('Corolle', (236, 228, 212), (60, 44, 34), 'plume', 0.18, 0.2), 'saphir': E('ATELIER SAPHIR', (30, 40, 84), OR, 'plume', 0.17, 0.24),
-    'tilleuls': E('Les Tilleuls', (46, 84, 60), CREME, 'plume', 0.18, 0.16), 'jacinthe': E('JACINTHE', (240, 238, 232), (24, 22, 24), 'baton', 0.18, 0.3), 'ombeline': E('OMBELINE', (226, 222, 214), (24, 22, 24), 'baton', 0.2, 0.28),
-    'balustrade': E('BALUSTRADE', (22, 22, 24), BLANC, 'baton', 0.22, 0.3), 'aurelle': E('MAISON AURELLE', PIERRE, (30, 28, 28), 'plume', 0.17, 0.26), 'audition': E('AUDITION', (238, 240, 240), (0, 110, 150), 'baton', 0.22, 0.2),
-    'sorel': E('ALINE SOREL', (206, 198, 182), (40, 34, 30), 'plume', 0.17, 0.28), 'glycines': E('Pavillon des Glycines', PRUNE, CREME, 'plume', 0.17, 0.16)})
+    'candide': E('ZADIG & VOLONTAIRE', (26, 26, 28), BLANC, 'baton', 0.2, 0.2), 'tablesquare': E('Le Carré Élysée', SAPIN, CREME, 'plume', 0.17, 0.16), 'sakura': E('KOKOHANA', (24, 22, 24), (226, 60, 56), 'baton', 0.2, 0.24),
+    'kiyomizu': E('Kinugava', (60, 44, 36), CREME, 'plume', 0.18, 0.2), 'francmarche': E('franpris', (226, 96, 34), BLANC, 'baton', 0.24, 0.16), 'elegant': E("LA MAISON DE L'HOMME", MARINE, OR, 'plume', 0.18, 0.26),
+    'corvelle': E('CARVÈNE', (214, 206, 190), (30, 28, 28), 'plume', 0.18, 0.3), 'corolle': E('Pollen', (236, 228, 212), (60, 44, 34), 'plume', 0.18, 0.2), 'saphir': E('HAYATI COUTURE', (30, 40, 84), OR, 'plume', 0.17, 0.24),
+    'tilleuls': E('Matignon', (46, 84, 60), CREME, 'plume', 0.18, 0.16), 'jacinthe': E('JACQUEMUSE', (240, 238, 232), (24, 22, 24), 'baton', 0.18, 0.3), 'ombeline': E('MARDI', (226, 222, 214), (24, 22, 24), 'baton', 0.2, 0.28),
+    'balustrade': E('BALANCIAGA', (22, 22, 24), BLANC, 'baton', 0.22, 0.3), 'aurelle': E('STÉPHANE ROLLANT', PIERRE, (30, 28, 28), 'plume', 0.17, 0.26), 'audition': E('AUDITION', (238, 240, 240), (0, 110, 150), 'baton', 0.22, 0.2),
+    'sorel': E('ELIE RAAB', (206, 198, 182), (40, 34, 30), 'plume', 0.17, 0.28), 'glycines': E('Le Laurence', PRUNE, CREME, 'plume', 0.17, 0.16)})
 
 BO.BOUTIQUES.update({
     # au nord : les deux côtés de l'avenue du nord-ouest, la rue étroite, l'avenue du nord-est
