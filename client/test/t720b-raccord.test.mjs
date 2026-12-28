@@ -3,7 +3,7 @@
 // fait échouer son contrôle, et lui seul quand rien d'autre n'en dépend.
 import { describe, expect, it } from 'vitest';
 import { charger, controler, juger, preparer } from './lieu/index.mjs';
-import { allures, chemin, controlerPorte, depuisPorte, ecartsPaquet, enTravers, jugerTrajet, monterDuo, pochesPorte, portesEntre } from './lieu/passage.mjs';
+import { allures, chemin, controlerPorte, dejaLa, depuisPorte, ecartsPaquet, enTravers, jugerTrajet, monterDuo, pochesPorte, portesEntre } from './lieu/passage.mjs';
 
 const [P] = portesEntre('maubeuge3', 'maubeuge2'), A = await charger(P.a), B = await charger(P.b), sims = monterDuo(A, B), BON = controlerPorte(P, A, B, sims);
 const rouges = r => Object.entries(r).filter(([, q]) => q.ok === false).map(([k]) => k);
@@ -33,17 +33,27 @@ describe('T720b : les contrôles du raccord', () => {
   it('la chaussée resserrée fait échouer `largeur`, barrée `passage`, au bon endroit', () => {
     const poteau = (s, d, hw) => { const [x, y] = depuisPorte(P, s, d); return { kind: 'circle', x, y, r: hw, tag: 'essai' }; }, plus = q => [sims[0], { ...sims[1], solides: [...sims[1].solides, ...q] }];
     const i = BON.C.findIndex((q, k) => k > BON.C.porte && Math.hypot(q[0] - P.x, q[1] - P.y) > 30), [x, y] = BON.C[i], s = (x - P.x) * P.nx + (y - P.y) * P.ny, d = (x - P.x) * P.ny - (y - P.y) * P.nx;
-    const serre = controlerPorte(P, A, B, plus([poteau(s, d - 2.2, 0.4), poteau(s, d + 2.2, 0.4)])).r; expect(rouges(serre)).toEqual(['largeur']); expect(serre.largeur.points.length).toBeLessThan(4);
+    const serre = controlerPorte(P, A, B, plus([poteau(s, d - 2, 0.4), poteau(s, d + 2, 0.4)])).r; expect(rouges(serre)).toEqual(['largeur']); expect(serre.largeur.points.length).toBeLessThan(4);
+    // 3,6 à 4,2 m : un avis, le contrôle reste vert
+    const juste = controlerPorte(P, A, B, plus([poteau(s, d - 2.4, 0.4), poteau(s, d + 2.4, 0.4)])).r; expect(rouges(juste)).toEqual([]); expect(juste.largeur.avis.length).toBeGreaterThan(0); expect(BON.r.largeur.avis).toEqual([]);
     const barre = controlerPorte(P, A, B, plus(Array.from({ length: 24 }, (_, k) => poteau(s, d - 12 + k, 0.6)))).r; expect(rouges(barre)).toContain('passage'); expect(barre.passage.points[0]).toMatch(/^maubeuge3 : arrêté à (2\d|30)/);
   });
-  it('un redan de 40 cm dans l\'aire de l\'enfant, à la porte : `poches` dans le sens où on le rencontre', () => {
-    const [x, y, hw, hh, a] = B.cat.aire[0], r = pochesPorte(P, A.cat, { ...B.cat, aire: [[x, y, hw - 0.4, hh, a], ...B.cat.aire.slice(1)] }, BON.C);
-    expect(r.ok).toBe(false); expect(r.points.every(q => q.startsWith('maubeuge2 → maubeuge3'))).toBe(true);
+  it('un redan de 40 cm à la porte est un avis dans le sens où on le rencontre ; une aire qui ne rejoint pas la porte bloque', () => {
+    const [x, y, hw, hh, a] = B.cat.aire[0], change = b => pochesPorte(P, A.cat, { ...B.cat, aire: [b, ...B.cat.aire.slice(1)] }, BON.C);
+    const r = change([x, y, hw - 0.4, hh, a]); expect(r.ok).toBe(true); expect(r.avis.length).toBeGreaterThan(0); expect(r.avis.every(q => q.startsWith('maubeuge2 → maubeuge3'))).toBe(true);
+    expect(BON.r.poches.avis).toEqual([]);
+    const [dx, dy] = [P.nx * 3.5, P.ny * 3.5], trou = change([x + dx, y + dy, hw, hh, a]); expect(trou.ok).toBe(false); expect(trou.points.length).toBeGreaterThan(0);
   });
-  it('un trajet gâté est dit en clair, un bon ne dit rien', () => {
-    const bon = { chocs: [], arrive: true, frein: 1, attente: 0, trop: '', deja: false, ouverte: 60, pres: 50, presDe: '', fin: [1, 2] };
-    expect(jugerTrajet(bon, 14)).toEqual([]); expect(jugerTrajet({ ...bon, deja: true, ouverte: 100 }, 14)).toEqual([]);
-    for (const [q, mot] of [[{ chocs: [{ v: 3, x: 1, y: 2 }] }, /1 choc, .* 3 m\/s en \(1 ; 2\)/], [{ arrive: false }, /arrêt en \(1.0 ; 2.0\)/], [{ frein: 0.9 }, /barrière fermée/], [{ trop: 'a, b, c' }, /trop de lieux/], [{ ouverte: 14 }, /ouvert à 14 m/], [{ ouverte: null }, /jamais ouvert/], [{ pres: 35 }, /façade lointaine à 35 m/]]) { const f = jugerTrajet({ ...bon, ...q }, 14); expect(f.length).toBe(1); expect(f[0]).toMatch(mot); }
+  it('un trajet gâté est dit en clair, au bon niveau ; un bon ne dit rien', () => {
+    const bon = { chocs: [], arrive: true, frein: 1, attente: 0, trop: '', deja: false, ouverte: 60, pres: 50, presDe: '', fin: [1, 2] }, juge = (q, v = 14) => { const j = jugerTrajet({ ...bon, ...q }, v); return [j.points, j.avis]; };
+    expect(juge({})).toEqual([[], []]); expect(juge({ deja: true, ouverte: 0 })).toEqual([[], []]);
+    for (const [q, mot, v] of [[{ chocs: [{ v: 3, x: 1, y: 2 }] }, /1 choc, .* 3 m\/s en \(1 ; 2\)/], [{ arrive: false }, /arrêt en \(1.0 ; 2.0\)/], [{ frein: 0.9 }, /encore fermée/, 8], [{ attente: 0.5 }, /encore fermée/, 6], [{ trop: 'a, b, c' }, /trop de lieux/], [{ ouverte: null }, /jamais ouvert/], [{ pres: 15 }, /façade lointaine à 15 m/]]) { const [p, a] = juge(q, v); expect([p.length, a]).toEqual([1, []]); expect(p[0]).toMatch(mot); }
+    for (const [q, mot] of [[{ frein: 0.9 }, /encore fermée/], [{ ouverte: 14 }, /ouvert à 14 m/], [{ pres: 35 }, /façade lointaine à 35 m/], [{ pres: 15.5 }, /façade lointaine/]]) { const [p, a] = juge(q); expect([p, a.length]).toEqual([[], 1]); expect(a[0]).toMatch(mot); }
+  });
+  it('un défaut déjà sur la branche de référence ne bloque pas, sauf s\'il empire, se multiplie ou change de sorte', () => {
+    const r = (points, valeur = 1) => ({ ok: !points.length, points, valeur });
+    expect(dejaLa(r(['arrêt en (1.0 ; 2.0)']), r(['arrêt en (1.4 ; -2.0)']))).toBe(true);
+    for (const [ici, la] of [[r(['a 1']), undefined], [r(['a 1']), r([])], [r(['a 1'], 2), r(['a 1'], 1)], [r(['a 1', 'a 2']), r(['a 1'])], [r(['b 1']), r(['a 1'])]]) expect(dejaLa(ici, la)).toBe(false);
   });
   it('un budget dépassé fait échouer la règle du lieu, avec les vues lointaines du voisin dedans', () => {
     const juge = q => Object.entries(juger('maubeuge3', controler(preparer(q.cat, q.paquet), ['budget-octets', 'budget-triangles']), [])).filter(([, r]) => !r.ok).map(([k]) => k);

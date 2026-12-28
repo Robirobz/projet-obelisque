@@ -6,9 +6,11 @@ import { boiteAire, desinscrire, inscrire, PORTES, ZONES } from '@shared/zones';
 import { DEFAULT_WALKER, makeWalker, stepWalker, WALKER_R } from '@shared/walker';
 import { HORS_JEU, monter } from './monde.mjs';
 
-export const SEUILS = { largeur: 4.9, loin: 35 };
+/** Deux niveaux : sous (ou à) `barre` un défaut bloque, jusqu'à `avis` il se dit seulement. */
+export const SEUILS = { largeur: { barre: 3.5, avis: 4.9 }, loin: { barre: 15, avis: 35 } };
 const DEG = 180 / Math.PI, m1 = v => v.toFixed(1), ecartCap = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
-const verdict = (points, mesure, aide) => ({ ok: !points.length, mesure, points, aide });
+/** `points` bloquent, `avis` se disent ; `valeur` : plus grande, pire (pour dire si un défaut déjà là s'aggrave). */
+const verdict = (points, mesure, aide, avis = [], valeur = points.length) => ({ ok: !points.length, mesure, points, aide, avis, valeur });
 
 /** Les portes entre deux lieux, dans un sens ou dans l'autre : celle de l'enfant (`parent`) et celles des `liens`. `loin` : les noms, dans la scène, des façades de leurs
  *  vues lointaines. */
@@ -129,19 +131,21 @@ export function controlerPorte(p, A, B, sims = monterDuo(A, B)) {
   const murs = duo.flatMap(q => { const M = modeles(q); const coupe = h => lignes.flatMap(l => enTravers(q.paquet, l, h, n => !M.has(n) && !remplaces.has(`zone-${q.cat.nom}-${n}`))), lieu = t => t.match(/^(.*) \((-?\d+);(-?\d+)\)$/), bas = coupe(1.5).map(lieu); return [...new Set(coupe(3).filter(t => { const [, n, x, y] = lieu(t); return bas.some(b => b[1] === n && Math.hypot(b[2] - x, b[3] - y) < 2.5); }))]; });
   r.facade = verdict(murs, murs.length ? `${murs.length} croisements à 3 m de haut` : 'aucun maillage en travers à 3 m de haut', 'maillage nommé par lieu : `style.ouverts` si c\'est un bout de rue fermé (`bouts`), `remplace` ou `repli` si c\'est une vue lointaine');
   if (p.voiture) {
-    const bon = libre(sims), serres = []; let mini = [99, 0, 0];
-    for (let i = 1; i < C.length - 1; i++) { if (Math.hypot(C[i][0] - p.x, C[i][1] - p.y) > 60) continue; const h = cap(C, i), l = plageLibre(bon, ...C[i], -Math.sin(h), Math.cos(h), -15, 15).ici; if (l < mini[0]) mini = [l, ...C[i]]; if (l < SEUILS.largeur) serres.push(`(${m1(C[i][0])} ; ${m1(C[i][1])}) ${m1(l)} m`); }
-    r.largeur = verdict(serres, `au moins ${m1(mini[0])} m, en (${m1(mini[1])} ; ${m1(mini[2])}), à 60 m de part et d'autre (seuil ${m1(SEUILS.largeur)})`, 'reculer voitures garées (`sans_garees`), potelets ou bordures à cet endroit');
+    const bon = libre(sims), serres = [], justes = []; let mini = [99, 0, 0];
+    for (let i = 1; i < C.length - 1; i++) { if (Math.hypot(C[i][0] - p.x, C[i][1] - p.y) > 60) continue; const h = cap(C, i), l = plageLibre(bon, ...C[i], -Math.sin(h), Math.cos(h), -15, 15).ici; if (l < mini[0]) mini = [l, ...C[i]]; if (l < SEUILS.largeur.avis) (l < SEUILS.largeur.barre ? serres : justes).push(`(${m1(C[i][0])} ; ${m1(C[i][1])}) ${m1(l)} m`); }
+    r.largeur = verdict(serres, `au moins ${m1(mini[0])} m, en (${m1(mini[1])} ; ${m1(mini[2])}), à 60 m de part et d'autre (bloque sous ${m1(SEUILS.largeur.barre)}, avis sous ${m1(SEUILS.largeur.avis)})`, 'reculer voitures garées (`sans_garees`), potelets ou bordures à cet endroit', justes, -mini[0]);
   } else r.largeur = { ok: null, mesure: 'sans objet, porte à pied', points: [] };
   r.poches = pochesPorte(p, A.cat, B.cat, C);
   return { r, C };
 }
 /** Les poches de part et d'autre de la porte, les aires seules inscrites : départs 8 et 15 m avant elle, sur la largeur de l'ouverture et un mètre de plus de chaque côté (un redan
- *  arrête net, un vrai pan de rue plus large se voit), en poussant droit sans lâcher, au cap de la rue avant, après et entre les deux. Une poche : 9 s plus tard on est arrêté avant la porte. */
+ *  arrête net, un vrai pan de rue plus large se voit), en poussant droit sans lâcher, au cap de la rue avant, après et entre les deux. Un arrêt : 9 s plus tard on n'a pas passé
+ *  la porte. Il ne bloque que si un écart de deux secondes, d'un côté ou de l'autre, ne la fait pas passer non plus ; sinon c'est un redan, un avis. */
 export function pochesPorte(p, catA, catB, C) {
-  const duo = [catA, catB].map(c => ({ nom: c.nom, aire: c.aire.map(boiteAire), solides: [], trottoirs: [] })), P = [], bon = duo.map(z => libre([z], true)); let nb = 0;
+  const duo = [catA, catB].map(c => ({ nom: c.nom, aire: c.aire.map(boiteAire), solides: [], trottoirs: [] })), P = [], avis = [], bon = duo.map(z => libre([z], true)); let nb = 0;
   for (const z of duo) inscrire(z);
   try {
+    const ecarte = (w, h, sens) => [-1, 1].some(c => { const a = pousser(w.x, w.y, h + c * 0.9, 2), b = pousser(a.x, a.y, h, 5); return sens * versPorte(p, b.x, b.y)[0] > 1; });
     for (const sens of [1, -1]) {
       const [de, vers] = sens > 0 ? bon : [bon[1], bon[0]], noms = sens > 0 ? [catA.nom, catB.nom] : [catB.nom, catA.nom], q = m => C[Math.max(0, Math.min(C.length - 1, C.porte + sens * Math.round(m / 2)))], t = (m, l) => { const a = q(m - 4), b = q(m + 4); return Math.atan2(b[1] - a[1], b[0] - a[0]); };
       const h1 = t(8), bord = (f, m, h) => { let g = 0, d = 0; const [x, y] = q(m); while (g < 40 && f(x - Math.sin(h) * (g + 0.1), y + Math.cos(h) * (g + 0.1))) g += 0.1; while (d < 40 && f(x + Math.sin(h) * (d + 0.1), y - Math.cos(h) * (d + 0.1))) d += 0.1; return [g, d]; };
@@ -153,24 +157,32 @@ export function pochesPorte(p, catA, catB, C) {
           const l = g - f * (g + d), h = h0 + k * ecartCap(h0, h1); if (Math.cos(h) * p.nx * sens + Math.sin(h) * p.ny * sens < 0.65) continue;
           const x = x0 - Math.sin(h0) * l, y = y0 + Math.cos(h0) * l, w = pousser(x, y, h, 9); nb++;
           const [s, e] = versPorte(p, w.x, w.y), e0 = versPorte(p, ...C[C.porte])[1];
-          if (Math.hypot(w.vx, w.vy) < 0.3 && sens * s < 1 && sens * s > -12 && e < e0 + d1 + 1.5 && e > e0 - g1 - 1.5) P.push(`${noms.join(' → ')}, de (${m1(x)} ; ${m1(y)}) au cap ${(h * DEG).toFixed(0)} : arrêt en (${m1(w.x)} ; ${m1(w.y)})`);
+          if (Math.hypot(w.vx, w.vy) < 0.3 && sens * s < 1 && sens * s > -12 && e < e0 + d1 + 1.5 && e > e0 - g1 - 1.5) (ecarte(w, h, sens) ? avis : P).push(`${noms.join(' → ')}, de (${m1(x)} ; ${m1(y)}) au cap ${(h * DEG).toFixed(0)} : arrêt en (${m1(w.x)} ; ${m1(w.y)})`);
         }
       }
     }
   } finally { for (const z of duo) desinscrire(z.nom); }
-  return verdict(P, `${P.length} arrêt${P.length > 1 ? 's' : ''} sur ${nb} départs, dans les deux sens`, 'au point d\'arrêt : élargir ou allonger la boîte d\'`aire` d\'arrivée, ou poser un pan coupé (boîte de 8 m au plus)');
+  return verdict(P, `${P.length} arrêts sans issue et ${avis.length} redans sur ${nb} départs, dans les deux sens`, 'au point d\'arrêt : élargir ou allonger la boîte d\'`aire` d\'arrivée, ou poser un pan coupé (boîte de 8 m au plus)', avis);
 }
 
-/** Juge ce que `passer` (porte-voiture.mjs) a mesuré d'un trajet : les défauts, en clair. */
+/** Juge ce que `passer` (porte-voiture.mjs) a mesuré d'un trajet à `v` m/s : { points (bloquants), avis, valeur }, en clair. Une ouverture tardive ne bloque que si elle retient un marcheur
+ *  ou une voiture à 8 m/s : à 14 m/s la barrière la freine sans choc. */
 export function jugerTrajet(t, v) {
-  const f = [];
-  if (t.chocs.length) f.push(`${t.chocs.length} choc${t.chocs.length > 1 ? 's' : ''}, le premier à ${t.chocs[0].v} m/s en (${t.chocs[0].x} ; ${t.chocs[0].y})`);
-  if (!t.arrive) f.push(`arrêt en (${m1(t.fin[0])} ; ${m1(t.fin[1])})`);
-  if (t.frein < 1) f.push(`freiné par la barrière fermée, ${m1(t.attente)} s à l'arrêt`);
-  if (t.trop) f.push(`trop de lieux chargés à la fois : ${t.trop}`);
-  if (t.ouverte === null) f.push('lieu d\'arrivée jamais ouvert'); else if (!t.deja && t.ouverte <= v) f.push(`lieu d'arrivée ouvert à ${t.ouverte.toFixed(0)} m de la porte seulement`);
-  if (t.pres <= SEUILS.loin) f.push(`façade lointaine à ${t.pres.toFixed(0)} m : ${t.presDe}`);
-  return f;
+  const points = [], avis = [], loin = `façade lointaine à ${t.pres.toFixed(0)} m : ${t.presDe}`, tard = v > 8 ? avis : points;
+  if (t.chocs.length) points.push(`${t.chocs.length} choc${t.chocs.length > 1 ? 's' : ''}, le premier à ${t.chocs[0].v} m/s en (${t.chocs[0].x} ; ${t.chocs[0].y})`);
+  if (!t.arrive) points.push(`arrêt en (${m1(t.fin[0])} ; ${m1(t.fin[1])})`);
+  if (t.trop) points.push(`trop de lieux chargés à la fois : ${t.trop}`);
+  if (t.ouverte === null) points.push('lieu d\'arrivée jamais ouvert');
+  if (t.frein < 1 || t.attente > 0.3) tard.push(`barrière encore fermée devant soi, ${m1(t.attente)} s à l'arrêt`);
+  else if (t.ouverte !== null && !t.deja && t.ouverte <= v) avis.push(`lieu d'arrivée ouvert à ${t.ouverte.toFixed(0)} m de la porte seulement`);
+  if (t.pres <= SEUILS.loin.barre) points.push(loin); else if (t.pres <= SEUILS.loin.avis) avis.push(loin);
+  return { points, avis, valeur: Math.max(0, ...t.chocs.map(c => c.v)) + Math.max(0, SEUILS.loin.barre - t.pres) + Math.min(10, t.attente) };
+}
+/** Un contrôle bloqué l'était-il déjà, autant, dans `avant` (le même sur la branche de référence) ? Mêmes sortes de défauts, pas plus nombreux ni pires. */
+export function dejaLa(r, avant) {
+  const sorte = q => new Set(q.points.map(t => t.replace(/-?\d+([.,]\d+)?/g, '#').replace(/chocs/, 'choc')));
+  if (r.ok !== false || avant?.ok !== false) return false;
+  const la = sorte(avant); return [...sorte(r)].every(t => la.has(t)) && r.points.length <= avant.points.length && (r.valeur ?? 0) <= (avant.valeur ?? 0) + 0.3;
 }
 
 /** Les maillages, lots et champs qui diffèrent entre deux lectures d'un paquet. */

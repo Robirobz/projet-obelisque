@@ -1,7 +1,8 @@
 // T720b : contrôle du raccord de deux lieux voisins (docs/lieux/controle.md, « Raccord »).
-//   npm run raccord -- <parent> <enfant> [--sans-bati] [--images] [--ref=<git>]   (depuis client/)
+//   npm run raccord -- <parent> <enfant> [--sans-bati] [--images] [--ref=<git>] [--tout]   (depuis client/ ; --tout : les défauts déjà sur `ref` bloquent aussi)
 //   Rebâtit l'enfant puis le parent jusqu'à ce que rien ne change, juge la porte sans navigateur, finit par une ligne par contrôle ; code 1 si l'un échoue, 2 si l'outil n'a pas pu juger.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, fork, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -30,7 +31,7 @@ const TRAVAUX = {
     const L = await vite.ssrLoadModule('/test/lieu/index.mjs'), { cat, paquet } = await L.charger(nom), R = Object.entries(L.juger(nom, L.controler(L.preparer(cat, paquet)), L.EXCEPTIONS)), sortie = {};
     for (const [id, budget] of [[`budgets ${nom}`, true], [`lieu ${nom}`, false]]) {
       const S = R.filter(([k]) => k.startsWith('budget-') === budget), faux = S.filter(([, r]) => !r.ok), connus = S.filter(([, r]) => r.connu).map(([k]) => k);
-      sortie[id] = { ok: !faux.length, points: faux.map(([k, r]) => `${k} : ${r.mesure} ${r.points.slice(0, 4).map(p => `(${p.x} ; ${p.y})`).join(' ')}`), aide: `node test/lieu.mjs ${nom} dit quoi faire règle par règle`,
+      sortie[id] = { ok: !faux.length, valeur: faux.reduce((t, [, r]) => t + (r.taux ?? r.valeur ?? 0), 0), points: faux.map(([k, r]) => `${k} : ${r.mesure} ${r.points.slice(0, 4).map(p => `(${p.x} ; ${p.y})`).join(' ')}`), aide: `node test/lieu.mjs ${nom} dit quoi faire règle par règle`,
         mesure: budget ? S.filter(([k]) => /octets|triangles|appels|textures/.test(k)).map(([k, r]) => `${k.slice(7)} ${Math.round(100 * r.taux)} %`).join(', ') : `${S.length - faux.length} règles tenues sur ${S.length}${connus.length ? `, exceptions connues : ${connus.join(', ')}` : ''}` };
     }
     return sortie;
@@ -53,8 +54,8 @@ const TRAVAUX = {
       const L = aller ? C.slice() : C.slice().reverse(), rang = aller ? C.porte : C.length - 1 - C.porte;
       for (const v of pied ? [6] : VITESSES) {
         const A = pied ? L.map(() => v) : M.allures(L, v), pts = L.slice(0, rang + 51).map((q, i) => [...M.versPorte(p, ...q), A[i]]).filter((_, i) => i % 2 === 0), id = `${pied ? 'à pied' : `voiture ${v} m/s`}, ${de} → ${vers}`;
-        const t = await V.passer({ nom: p, vers, chaine, points: pts, v: pied ? v : A[0], pied }), points = M.jugerTrajet(t, v);
-        sortie[id] = { ok: !points.length, points, mesure: `${t.deja ? `${vers} déjà ouvert au départ, à ${Math.hypot(...pts[0].slice(0, 2)).toFixed(0)} m : ouverture non jugée` : (t.ouverte === null ? 'jamais ouvert' : `ouvert à ${t.ouverte.toFixed(0)} m de la porte`)}, façade lointaine ${Number.isFinite(t.pres) ? `à ${t.pres.toFixed(0)} m au plus près` : 'jamais dessinée'}, ${t.lieux} lieux chargés`,
+        const t = await V.passer({ nom: p, vers, chaine, points: pts, v: pied ? v : A[0], pied }), j = M.jugerTrajet(t, v);
+        sortie[id] = { ok: !j.points.length, ...j, mesure: `${t.deja ? `${vers} déjà ouvert au départ, à ${Math.hypot(...pts[0].slice(0, 2)).toFixed(0)} m : ouverture non jugée` : (t.ouverte === null ? 'jamais ouvert' : `ouvert à ${t.ouverte.toFixed(0)} m de la porte`)}, façade lointaine ${Number.isFinite(t.pres) ? `à ${t.pres.toFixed(0)} m au plus près` : 'jamais dessinée'}, ${t.lieux} lieux chargés`,
           aide: 'choc ou arrêt : dégager ce point ; ouvert trop tard ou façade proche : `retourA`, `cedeA` au catalogue, ou reculer la coupe des fronts (fiche.md, « Raccord à une porte en biais »)' };
       }
     }
@@ -94,16 +95,31 @@ if (!option('--sans-bati')) {
   bilan.push(['bâti', { ok: !instable, mesure: instable ? `ne se stabilise pas ; ${mesure}` : `stable ; ${mesure}`, points, aide: 'chaque côté copie ces maillages dans l\'autre : figer la zone copiée (`voisin`, `repli`) d\'un des deux' }]);
 }
 // 2. un paquet publié sous un nom ne change plus : comparé à la branche de référence
-{ const ref = valeur('--ref', 'origin/main'), connue = git('rev-parse', '-q', '--verify', ref).status === 0, points = [];
+const ref = valeur('--ref', 'origin/main'), json = option('--json');
+if (!json) { const connue = git('rev-parse', '-q', '--verify', ref).status === 0, points = [];
   for (const f of [...Object.keys(paquets(A)), ...Object.keys(paquets(B))]) { const q = git('rev-parse', '-q', '--verify', `${ref}:client/public/zones/${f}`); if (q.status === 0 && q.stdout.trim() !== git('hash-object', `client/public/zones/${f}`).stdout.trim()) points.push(f); }
   bilan.push(['versions', connue ? { ok: !points.length, points, mesure: points.length ? `même nom que sur ${ref}, contenu différent : ${points.length}` : `aucun paquet de ${ref} changé sous le même nom`, aide: 'monter `paquet.version` (ou `version` de l\'annexe) dans la fiche, puis rebâtir' } : { ok: null, mesure: `${ref} inconnue ici`, points: [] }]); }
 
 // 3. les contrôles, chacun dans son processus, trois à la fois
 const taches = [...portes.flatMap(p => [['porte', p.cle], ['trajet', p.cle, 'aller'], ['trajet', p.cle, 'retour']]), ['lieu', A], ['lieu', B]], rendus = [], durees = []; let suivante = 0;
+/** Les mêmes contrôles sur `ref`, avec les outils d'ici : ses fichiers dans un dossier à part. Null si `ref` n'a pas cette porte. */
+function surRef(ref) {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'raccord-'));
+  try {
+    execFileSync('bash', ['-c', 'git archive "$1" client shared server tools | tar x -C "$2"', '-', ref, d], { cwd: depot });
+    fs.cpSync(path.join(racine, 'test'), path.join(d, 'client/test'), { recursive: true }); fs.symlinkSync(fs.realpathSync(path.join(racine, 'node_modules')), path.join(d, 'client/node_modules'));
+    const q = spawnSync('node', ['test/raccord.mjs', un, autre, '--sans-bati', '--json'], { cwd: path.join(d, 'client'), encoding: 'utf8', maxBuffer: 1 << 28 });
+    return q.status === 2 ? null : Object.fromEntries(JSON.parse(q.stdout));
+  } finally { fs.rmSync(d, { recursive: true, force: true }); }
+}
 const lancer = ([travail, ...q]) => new Promise(ok => { const e = fork(ICI, [travail, un, autre, ...q], { cwd: racine, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] }); let recu = null, err = ''; e.stderr.on('data', d => { err += d; }); e.on('message', m => { recu = m; }); e.on('close', () => ok(recu ?? { erreur: err.slice(-600) || 'processus perdu' })); });
 await Promise.all(Array.from({ length: ENSEMBLE }, async () => { while (suivante < taches.length) { const i = suivante++; rendus[i] = await lancer(taches[i]); durees[i] = `${taches[i].join(' ')} ${rendus[i].s?.toFixed(0) ?? '?'} s`; } }));
 let casse = false;
 rendus.forEach((q, i) => { const [travail, cle] = taches[i], pre = travail !== 'lieu' && portes.length > 1 ? `[${cle}] ` : ''; if (q.erreur) { casse = true; bilan.push([taches[i].join(' '), { ok: false, mesure: 'l\'outil a échoué', points: [q.erreur], aide: 'pas un défaut du lieu : lire l\'erreur' }]); } else for (const [id, r] of Object.entries(q.r)) bilan.push([pre + id, r]); });
+
+if (json) { await vite.close(); console.log(JSON.stringify(bilan)); process.exit(casse ? 2 : 0); }
+// un défaut que la branche de référence a déjà, sans qu'il empire, ne bloque pas cette livraison
+if (!option('--tout') && bilan.some(([id, r]) => r.ok === false && !['bâti', 'versions'].includes(id)) && git('rev-parse', '-q', '--verify', ref).status === 0) { const la = surRef(ref); if (la) for (const [id, r] of bilan) if (M.dejaLa(r, la[id])) r.deja = true; }
 
 // 4. à la demande, une planche par porte, prise dans un seul navigateur
 if (option('--images')) for (const p of portes) {
@@ -123,10 +139,14 @@ await vite.close();
 
 // 5. le bilan
 console.log(`\nRaccord ${A} – ${B} (${portes.length} porte${portes.length > 1 ? 's' : ''}), en ${depuisDebut()} [${durees.join(', ')}]`);
+const ligne = (titre, L) => console.log(`       ${titre} : ${L.slice(0, 6).join(' ; ')}${L.length > 6 ? ` ; et ${L.length - 6} autres` : ''}`);
 for (const [id, r] of bilan) {
-  console.log(`${r.ok === null ? '--  ' : r.ok ? 'OK  ' : 'FAIL'} ${id} : ${r.mesure}`);
-  if (r.ok === false) console.log(`       où : ${r.points.slice(0, 6).join(' ; ')}${r.points.length > 6 ? ` ; et ${r.points.length - 6} autres` : ''}\n       à faire : ${r.aide}`);
+  const avis = r.avis?.length > 0;
+  console.log(`${r.ok === null ? '--  ' : r.ok ? avis ? 'AVIS' : 'OK  ' : r.deja ? 'DÉJÀ' : 'FAIL'} ${id} : ${r.mesure}`);
+  if (r.ok === false) ligne(r.deja ? `déjà sur ${ref}, pas pire` : 'où', r.points);
+  if (avis) ligne('avis', r.avis);
+  if (r.ok === false) console.log(`       à faire : ${r.aide}`);
 }
-const faux = bilan.filter(([, r]) => r.ok === false).length;
-console.log(faux ? `RACCORD À REPRENDRE : ${faux} contrôle${faux > 1 ? 's' : ''} sur ${bilan.length}` : `RACCORD BON : ${bilan.length} contrôles`);
+const nb = f => bilan.filter(([, r]) => f(r)).length, faux = nb(r => r.ok === false && !r.deja), deja = nb(r => r.deja), avis = nb(r => r.avis?.length);
+console.log(`${faux ? `RACCORD À REPRENDRE : ${faux} contrôle${faux > 1 ? 's' : ''} bloquant${faux > 1 ? 's' : ''}` : 'RACCORD BON'} sur ${bilan.length}, ${deja} déjà là, ${avis} avis`);
 process.exit(casse ? 2 : faux ? 1 : 0);
