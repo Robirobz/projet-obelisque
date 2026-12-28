@@ -69,7 +69,7 @@ const pousse = (T, S, pos, idx, suit) => { const n = idx ? idx.length : pos.leng
 /** T714 : les indices d'un maillage, moins ce que le voisin `avec` remplace une fois montré (`coupes` à clef « <voisin>/voisin », rangées à la fin ; `charger` a déjà ôté celles de `otes`). */
 const sansCoupe = (m, avec) => { if (!avec || !m.coupes) return m.idx; let fin = m.idx.length; const ote = []; for (const [cle, n] of m.coupes.filter(c => !(c[0] in (m.otes ?? {}))).reverse()) { if (cle.endsWith('/voisin') && cle.split('/')[0].split('-')[0] === avec) ote.push([fin - n * 3, fin]); fin -= n * 3; } return m.idx.filter((_, k) => !ote.some(([i, j]) => k >= i && k < j)); };
 const arbreDe = f => { const T = [], S = []; f(T, S); return new Arbre(new Float32Array(T), new Uint8Array(S)); };
-const FEUILLES = new Set(['ajoure', 'bois-arbre', 'peinture', 'bordure', 'nappe-eau']);
+const FEUILLES = new Set(['ajoure', 'grille-fer', 'bois-arbre', 'peinture', 'bordure', 'nappe-eau']);
 /** T500 : les lieux du jeu qu'un lien joint à celui-ci. */
 const porteLiens = nom => liens(ZONES).filter(l => l.a && (l.a.nom === nom || l.b.nom === nom)).map(l => (l.a.nom === nom ? l.b : l.a).nom);
 let lieux = null, sols = null; const pieces = new Map();
