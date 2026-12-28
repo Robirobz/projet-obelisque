@@ -13,7 +13,7 @@ Postgres gratuit de Render (supprimé après 30 jours, plus 14 de grâce), Supab
 
 **Table `leaderboard`.** `id`, `epreuve`, `pseudo`, `secondes`, `cree_le`, `annule` (faux par défaut). Une ligne de plus quand un joueur
 bat son propre temps ; le tableau est le meilleur temps non annulé de chaque pseudo, trois par épreuve. Annuler un faux temps fait
-remonter le suivant. Ni adresse IP ni autre donnée sur le joueur.
+remonter le suivant. Ni adresse IP ni compte.
 
 **Serveur.** Seul à parler à la base ; il lit au démarrage, garde le tableau en mémoire et n'écrit que les nouveaux temps.
 - `GET /leaderboard` : le tableau. `POST /leaderboard` : un temps (épreuve, pseudo, secondes). Mêmes contrôles qu'aujourd'hui
@@ -34,10 +34,28 @@ remonter le suivant. Ni adresse IP ni autre donnée sur le joueur.
 **Départ à zéro.** Table vide ; `obelisque.absolus` est effacé des téléphones et les anciens records personnels, toujours affichés, ne
 sont pas envoyés.
 
-**Limites acceptées.** Un temps faux mais plausible passe (on l'annule en base) ; un pseudo n'est pas un compte. Plus tard si besoin :
-identifiant secret par téléphone, contrôle des temps par le serveur.
+**Contre la triche (proposé le 28 déc., à confirmer) : la trace.** Le temps seul ne se vérifie pas, le trajet si.
+- Pendant une épreuve, le téléphone note sa position deux fois par seconde, en mémoire. La trace (1 à 2 Ko, estimé) part avec le temps,
+  après l'arrivée, et seulement s'il peut entrer au tableau : rien de plus pendant le jeu.
+- Le serveur la relit avec les règles de `shared/` : départ, passages dans l'ordre (tour complet et ligne, étoiles, tours de piste),
+  arrivée, ni saut ni vitesse au-delà de ce que permet le véhicule, les skis ou la course, durée égale au temps annoncé (pénalités du
+  biathlon à part). Marges à régler sur de vraies parties : un joueur honnête ne doit jamais être refusé.
+- Trace gardée avec la ligne (colonne `trace`) pour juger un temps douteux ; jamais publiée ; identique à une autre, refusée.
+- Écartés : rejouer toute la partie sur le serveur (circulation, passants, version exacte du jeu : lourd et fragile) ; un ticket daté au
+  départ (n'impose au tricheur que d'attendre, et pénalise le hors-ligne) ; cacher une clé dans la page (elle est publique).
+
+**Contre l'usurpation (proposé, à confirmer) : le pseudo réservé.** Table `pseudos` : `cle` (unique), `pseudo`, `empreinte`, `cree_le`.
+- Au premier temps qui entre au tableau, le pseudo est réservé au téléphone, qui garde une clé secrète tirée au sort ; la base n'en garde
+  que l'empreinte. Un autre téléphone doit choisir un autre pseudo, au tableau comme en multi (sauf base en panne : on laisse entrer).
+- `cle` ignore majuscules, accents, espaces, tirets et lettres jumelles : « paul » ou « Pàul » ne passent pas pour « Paul ».
+- Un code court, montré à la réservation, rend le pseudo sur un autre téléphone ou après un effacement des données de Safari ; essais
+  limités. Code perdu : le propriétaire libère le pseudo en base.
+
+**Limites acceptées.** Un jeu modifié qui reste dans les vitesses permises, ou une trace fabriquée avec soin, passe encore ; la trace ne
+prouve pas les tirs du biathlon. On annule alors le temps en base.
 
 **Au propriétaire.** Créer le projet Neon, mettre son adresse dans `DATABASE_URL` sur Render (jamais dans le dépôt), redéployer (avec H8).
 
 **Essais.** Tableau et annulation ; `POST` refusé (origine, cadence, pseudo, temps) ; redémarrage qui garde tout ; base en panne puis
-revenue ; solo hors ligne puis en ligne ; vieille page avec serveur neuf et l'inverse.
+revenue ; solo hors ligne puis en ligne ; vieille page avec serveur neuf et l'inverse ; traces honnêtes
+acceptées, trafiquées refusées (saut, vitesse, passage manqué, durée) ; pseudo pris, jumeau, rendu par le code.
