@@ -925,7 +925,7 @@
     [
      10,
      866,
-     896
+     914
     ]
    ],
    "enseignes_voisin": [
@@ -1216,7 +1216,7 @@
    }
   ]
  },
- "sha256": "d67d26226ff784d3ff3c3dc1ff02256ebc558a7daaa8fe18d34cf25c41680414",
+ "sha256": "77bfe2eb7523a1ebc889dc78d6474a9e139e954381e9b1cb3cb48cd246337592",
  "annexes": {
   "tronchet-mathurins-v1.txt": "466ae4fc9027b806626696f819ff1d62cc4f26d38cf93095a634a05494f4508c",
   "tronchet-vignon-v1.txt": "760ed783b911b3696a62538a264568af79a261bbfce59308497bb224e566921e",
