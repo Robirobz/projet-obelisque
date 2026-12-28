@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 28 Dec: T727, at most 100 leaderboard writes per address (IPv6 /64) per 24 h, no global cap; traces of times off the board erased, duplicates still refused by SHA-256; table upgraded by itself. Tried on a local Postgres 16, not on Neon; not run: whole vitest, `multi`, rendering tests
 - 28 Dec: T706, leaderboard in Postgres, solo included, with traces and reserved pseudos (PR #306, reviewed; the review's fixes: blocked storage, pooler, « Plus tard », returns to the track, reload overlapping a write). Not tried on Neon or on phones; not run: whole vitest
 - 28 Dec: T595, connecting streets, all four open: `malesherbes` (PR #285), `pepiniere` (PR #289), `mathurins` (PR #297), `vignon` (this PR; T709, T711, T713, T715, T726), each reviewed once before its merge. Not run: rendering tests, frame time, iPhone, night, two phones. Left: B1031, B1032; redeploy the server.
 - 28 Dec: T725, GitHub's tests on six machines instead of three, shared by measured duration (PR #300), and the `catalogue` rule of `lieu.test.mjs` 554 s to 75 s, same verdicts. No test removed. Not run: rendering tests.
@@ -1542,6 +1543,7 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | T711 | Survey, south half: `docs/details-maubeuge-sud.md` | done | builder | T713 |
 | T712 | Survey, north half: `docs/details-maubeuge-nord.md` | done | builder | T714 |
 | T706 | **Leaderboard in Postgres, solo too**, traces, reserved pseudos (`reseau.md`) | done | builder | Not tried on Neon or phones; owner: `livraison.md` |
+| T727 | Leaderboard: 100 writes per address and day, traces off the board erased (`reseau.md`) | done | builder | Not tried on Neon; count lost at a restart |
 | T714 | Survey `maubeuge3`/`4` from photos and IGN (nord doc); 2540–2950 photos old or none | done | builder | T710 |
 | T713 | Photos, IGN heights: `maubeuge1`, `maubeuge2` | done | builder | T710 |
 | T715 | Survey `fayette`, `peletier`: `docs/details-fayette.md`, shops in `commerces.md`. No photo of Le Peletier; no fiche, pack | done | builder | T710 |
