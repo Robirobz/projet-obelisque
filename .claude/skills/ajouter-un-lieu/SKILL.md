@@ -11,12 +11,12 @@ Les agents n'ont pas cette compétence : tout passe par le brief. `<nom>` : un m
 - **Tableau « Rues en cours » de `PLAN.md`** : avant tout, lire les lignes de toutes les branches (commande sur place), pousser la sienne, la tenir à chaque étape. Une porte inscrite ne bouge plus sans prévenir la voisine.
 - Une tâche et deux numéros B par étape.
 - Budgets donnés au départ : premier paquet à 75 % au plus des octets, triangles et textures (`lieu.mjs --neuf`). Du reste : 1/2 notables, 1/3 sol et façades, 1/6 arbres et vie ; 95 % au plus. Si une rue doit suivre, garder 4 000 triangles, 6 appels, 62 Ko.
-- **Un brief, un livrable** ; modèle, taille, attente : lire `docs/lieux/modeles.md`. Étape finie : état dans les fichiers, proposer `/compact`.
+- **Un brief, un livrable** ; modèle, taille, attente : lire `docs/lieux/modeles.md`. Étape finie : tout écrire, proposer `/compact`.
 - **Raccord, fusion, correction : `effort: "low"`** (essai ; si mauvais, `medium` et le noter ici).
 
 ## a. Faisabilité (l'orchestrateur, 2 min, 10 k jetons)
 1. **Contact.** `grep -hA4 '"porte":' tools/lieux/*/fiche.json ; grep -A4 'export const GATES' shared/world.ts`. **Au bout d'un lieu : un lieu enfant** (`parent`, porte en biais permise). **Avant tout dessin** : `node test/lieu.mjs --raccord <parent> --porte x,y,nx,ny` : alléger avant le relevé, ou changer le tracé.
-2. **Distance** : depuis la place, environ 700 m ; par lieux enfants, 2 100 m essayés (`clichy`), deux lieux chargés au plus.
+2. **Distance** : depuis la place, environ 700 m ; par lieux enfants, 2 100 m essayés (`clichy`), deux chargés au plus.
 3. **Cadre** : environ 250 × 500 m ; au-delà, découper en lieux chaînés.
 4. **Moteur.** Au sud, vérifier d'abord la grille des marcheurs (`shared/walker.ts`) ; les voies des voitures IA y passent : la zone les suit ou les borne ; changer `LANES` ou `AI_CARS` casse les paires page/serveur (`moteur.md`, « Limits »).
 5. **À pied** (`pietons: true`, voitures arrêtées au bord de la place) ou avec voitures. Porte du nord, sud ou ouest : `fermeture: 'lisses'` et `porte` = son rang.
