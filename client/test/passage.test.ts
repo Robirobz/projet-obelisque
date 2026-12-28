@@ -1,7 +1,7 @@
 // T64a : toilettes de chantier du passage secret. Disposition (dans le fossé, hors de tout le reste), porte atteignable, solides
 // (on ne traverse pas une cabine), séquence de durée fixe.
 import { describe, expect, it } from 'vitest';
-import { ARRET, CABINE_R, CABINES, devantPorte, DUREE_PASSAGE, ENGAGE, ETAPES, etapeA, PORTEE, presPorte, SECRETE } from '@shared/passage';
+import { ARRET, CABINE_R, CABINES, devantPorte, DUREE_PASSAGE, TOUTES_CABINES, ENGAGE, ETAPES, etapeA, PORTEE, presPorte, SECRETE } from '@shared/passage';
 import { staticGap, CHANTIERS, STATICS, surfaceAt } from '@shared/world';
 import { makeWalker, stepWalker, WALKER_R } from '@shared/walker';
 import { STAGE } from '@shared/concert';
@@ -30,7 +30,7 @@ describe('passage secret : cabines', () => {
   });
   it('les cabines sont solides', () => {
     const solides = STATICS.filter(s => s.tag === 'cabine');
-    expect(solides.length).toBe(CABINES.length);
+    expect(solides.length).toBe(TOUTES_CABINES.length);
     // on marche droit sur la cabine du passage (poussée en repère du monde, vers elle) : à aucun pas on ne s'en approche plus qu'à son contact
     const c = CABINES[SECRETE], p = devantPorte(c, 1.5);
     const auPlusPres = () => { const w = makeWalker(p.x, p.y, c.h + Math.PI); let d = Infinity; for (let i = 0; i < 180; i++) { stepWalker(w, -Math.cos(c.h), -Math.sin(c.h), foot, [], DT); d = Math.min(d, Math.hypot(w.x - c.x, w.y - c.y)); } return d; };

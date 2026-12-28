@@ -13,7 +13,7 @@ import { CAR_SPAWNS_AVANT, COINS } from './proto';
 import { LOOP_PANNEAUX, LOOP_PIED_R, LOOP_PIEDS, LOOP_RAMPES, surAcces } from './looping';
 import { TRUCK_BOXES, VENDOR_AREA } from './camion';
 import { STAGE, STAGE_BOXES, SUR_SCENE } from './concert';
-import { CABINE_R, CABINES } from './passage';
+import { CABINE_R, TOUTES_CABINES } from './passage';
 import { HAUTEUR as MOSAIQUE_H, MUR_CERCLES, MUR_R } from './mosaique';
 import { DEUX_ROUES, DR_FREIN, DR_LONG, DR_R } from './deux-roues';
 
@@ -341,7 +341,7 @@ export const STATICS: StaticShape[] = [
   // Scène du concert (T24, shared/concert.ts) : plateau, puis les deux enceintes posées au sol devant ses coins
   ...STAGE_BOXES.map(([x, y, hw, hh], k): StaticShape => ({ kind: 'box', x, y, hw, hh, tag: k ? 'enceinte' : 'scene' })),
   // Toilettes de chantier du passage secret (T64a, shared/passage.ts) : cabines tournées, d'où un cercle par cabine
-  ...CABINES.map(({ x, y }): StaticShape => ({ kind: 'circle', x, y, r: CABINE_R, tag: 'cabine' })),
+  ...TOUTES_CABINES.map(({ x, y }): StaticShape => ({ kind: 'circle', x, y, r: CABINE_R, tag: 'cabine' })),
   // Mosaïque de pixels (T64e, shared/mosaique.ts) : mur tourné, une rangée de cercles le long de sa base
   ...MUR_CERCLES.map(({ x, y }): StaticShape => ({ kind: 'circle', x, y, r: MUR_R, tag: 'mosaique' })),
   // Looping (shared/looping.ts) : bas de chaque rampe, vu de derrière, pieds des béquilles et des panneaux
