@@ -8854,3 +8854,24 @@ Les gens qui bougent sont compris. **Limite** : si le paquet arrive tard (résea
 **Coût** : 33 à 34 appels, 59 505 triangles au pire inchangés, 2 024 040 à 2 026 900 octets, +1 appel aux quatre vues regardées (59 à 64 appels). Temps d'image non mesuré.
 
 **Essais** : deux de plus dans `t580-grilles`, en échec sur v21. `t287` (témoin des haies basses) comptait les arceaux dans le feuillage : il les ôte maintenant aussi ; `tuileries.test` connaît la feuille `fer`.
+
+## T580 / B878 : rive gauche des quais, `quai` v5 et `galerie` v6 (28 déc., builder-visual)
+
+**Cause.** Le mur d'en face plongeait dans l'eau au ras des façades : le quai bas, large de 20 à 30 m, manquait. Les deux péniches étaient donc contre le mur, à 147 m du joueur, et le mur était un plan d'une couleur. Trois images de maison servaient à toute la rive.
+
+**Fait.** `tools/lieux/commun/berge_gauche.py` : mur en deux images de 16 × 8 m (contreforts et gargouilles ; baies cintrées à grille), coupées par le bas ; quais bas, bordures, volées, boîtes de bouquinistes, promeneurs en prismes, 22 bateaux, arbres de la Ville à leur hauteur. `rive_gauche.py` : six modèles de maison, Tessé, Beaux-Arts, bouts de rue percés. Les images de la rive passent de 17-19 à 12-14 px/m : l'échelle de l'atlas monte de 0,878 à 1,005 (`quai`) et de 0,754 à 0,766 (`galerie`), donc rien de proche ne perd en netteté.
+
+| | `quai` v4 → v5 | `galerie` v5 → v6 |
+|---|---|---|
+| Octets | 843 764 → 975 136 | 1 437 780 → 1 553 940 |
+| Téléchargés | 624 410 → 722 533 | 1 070 086 → 1 156 691 |
+| Triangles | 17 510 → 27 076 | 46 076 → 57 398 |
+| Appels du lieu | 29 → 29 | 36 → 36 |
+
+À l'écran, mêmes poses (rendu logiciel) : appels égaux ou +1 (gens compris), triangles +6 800 à +15 900 (le plus : x 700, 77 534 → 93 412). Temps d'image non mesuré.
+
+**Pièges.** Un arbre du voisin hors de `loin-<voisin>-arbres` serait dessiné deux fois une fois l'autre lieu ouvert (`t506-lieux-louvre`, 7). La pente de l'eau casse à x 110 et 330 : le quai bas a un sommet à ces deux abscisses, sinon il s'écarte de 25 cm.
+
+**Essai.** `t580-rive-gauche.test.mjs` : quai bas présent en onze points, bateaux (nombre, longueur, hauteur, distance, mêmes des deux côtés), maisons voisines différentes. Ses trois cas échouent sur les paquets d'avant.
+
+**Porte.** Le quai fermé vu de la place (x 20) montre encore la rive de la page ; à l'ouverture, arbres et bateaux d'en face apparaissent à 190 m environ. `quai-loin` ne dessine que la rive droite, inchangée : pas de retouche.

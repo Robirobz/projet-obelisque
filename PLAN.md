@@ -48,7 +48,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
 | B1056 | Passage de l'Horloge vu de la cour Napoléon, `carree` fermée : pierre plus pâle et plafond noir (copie dans `louvre`) ; visible de près si le paquet tarde | todo | | T580 |
 | B1065 | `raccord.mjs:98` compares with `origin/main`: after a merge, use `--ref <parent>`; its message still says `origin/main` | todo | | |
-| B878 | Quays: flat left-bank wall, repeated façades, small barges | todo | | T580 |
+| B878 | Quays' left bank: stone wall, low quays, 22 boats, varied façades. Limit: `galerie` at 96 % of its triangles | review | builder-visual | T580 |
 | B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
