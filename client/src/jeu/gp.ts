@@ -11,12 +11,15 @@ import { ai, body, cars, DT, el, meBody, PED_N, peds, scene, shown, walker } fro
 import { ecarterFoule } from './foule';
 import { ajouterUsageMonter, auVolant, driving, leaveCarTo, mode } from './voiture';
 import { ding } from '../audio';
+import { horsService } from './explosions';
 import { hypot } from '@shared/maths';
 
 // Rien ne s'exécute à l'import (cycle avec la voiture et le réseau) : tout se branche par `brancherGp`, depuis jeu/passage.ts
 let decor: DecorGp, hud: HTMLElement, feux: HTMLElement, tour: HTMLElement, rangEl: HTMLElement, temps: HTMLElement, liste: HTMLElement;
 const RANG_CACHE = -9500, PILOTES_IA = 7;
 let actif = false, course: Course | null = null;
+// la voiture partagée que je conduis en course : la première qui n'est pas une épave
+let mienne = 0;
 export const enGp = () => actif;
 
 // Ce que le monde emprunte et rend : les places des voitures partagées et l'état de la circulation
@@ -54,21 +57,21 @@ function poser(s: CarState, x: number, y: number, h: number): void { s.x = x; s.
 
 /** La grille et le décompte. */
 function partir(): void {
-  course = nouvelleCourse(); hud.classList.remove('fini'); dernier = '';
+  course = nouvelleCourse(); mienne = Math.max(0, cars.findIndex((_, i) => i < 6 && !horsService(i))); hud.classList.remove('fini'); dernier = '';
   course.grille.forEach((rang, k) => {
     const g = grille(rang);
-    if (k === 0) { const c = cars[0]; poser(c.s, g.x, g.y, g.h); c.px = g.x; c.py = g.y; c.ph = g.h; }
+    if (k === 0) { const c = cars[mienne]; poser(c.s, g.x, g.y, g.h); c.px = g.x; c.py = g.y; c.ph = g.h; }
     else poser(ai[k - 1].st, g.x, g.y, g.h);
   });
-  auVolant(0);
+  auVolant(mienne);
 }
 
 /** Un pas, après les voitures : attend la fin du passage (`libre`), puis fait courir. */
 export function stepGp(libre: boolean): void {
   if (!actif) return;
   if (!course) { if (libre) partir(); return; }
-  if (mode !== 'car' || driving !== 0) auVolant(0);
-  const c = course, moi = cars[0].s;
+  if (mode !== 'car' || driving !== mienne) auVolant(mienne);
+  const c = course, moi = cars[mienne].s;
   autos.length = 0; autos.push(moi); for (let k = 0; k < PILOTES_IA; k++) autos.push(ai[k].st);
   if (c.ph === 'feux') { const g = grille(c.grille[0]); poser(moi, g.x, g.y, g.h); }
   for (let k = 1; k <= PILOTES_IA; k++) { const s = autos[k]; if (c.ph !== 'feux') stepCar(s, piloter(c, autos, k, DEFAULT_CAR, DT, entrees[k - 1]), DEFAULT_CAR, DT); ai[k - 1].v = hypot(s.vx, s.vy); }

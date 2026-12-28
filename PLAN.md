@@ -25,7 +25,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T733 | **Grand Prix mode, entered by a site cabin at the bottom of the Champs-Élysées** (owner, 28 Dec: "si tu rentres dans une cabine de chantier en bas des Champs-Élysées… un mode Grand Prix, un circuit, des concurrents PNJ et multijoueur", inspired by the Christmas world's ice racing). Plan in the brief: a new world reached through one extra cabin, a circuit, AI racers, then online racers | doing | builder-gameplay | Reserved backlog B1063–B1065. Read `docs/domaines/jeu.md` (secret cabins, new-world rule), `voitures.md`, `reseau.md`, `comportements.md`, `performance.md`, `lumiere.md`, `zones.md`; `docs/lieux/elysees.md`, `rondpoint.md`, `champs.md` |
+|  T733 | **Grand Prix mode, entered by a site cabin at the bottom of the Champs-Élysées** (owner, 28 Dec: "si tu rentres dans une cabine de chantier en bas des Champs-Élysées… un mode Grand Prix, un circuit, des concurrents PNJ et multijoueur", inspired by the Christmas world's ice racing). Plan in the brief: a new world reached through one extra cabin, a circuit, AI racers, then online racers | review | builder-gameplay | Done (solo): orange cabin, closed circuit ~480 m, 7 AI cars, lights, 3 laps, place, best lap, results, way back; `jeu.md`, `gp.test.ts`. Left: multiplayer (B1063), real iPhone, `multi`/`regression`/frame times not run, results screen not seen. |
 | T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec): `docs/lieux/maubeuge.md` | review | builder-visual | Branch `claude/beautiful-volta-w5jxll`. Open to the viaduct. 28 Dec, « suites »: `opera` and the six places rebuilt, nothing stops a walker (walls, posts), no parked car over the kerb. Left: « Restes », B1047, B1012. Not run: rendering suites, whole vitest, iPhone, fresh review |
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | doing | builder-visual | Owner's go 28 Dec; merge once ready (owner) |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
@@ -333,3 +333,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1039 | C'était `galerie`, pas `quai` : grille de Flore fondue comme B886 (v5, +1 appel), à relire. **Ouvert : `carrousel`** (code lu, pas vu) | review |
 | B921 | (T714) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
+| B1063 | (T733) Grand Prix multiplayer: relay which world a player is in and the racers' cars, shared start; server redeploy by hand | todo |
+| B1064 | (T733) browser test of the Grand Prix (entry, race screen, results, way back to Paris); only unit tests on `shared/gp.ts` today | todo |

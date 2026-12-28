@@ -8741,3 +8741,13 @@ Autres lieux (sonde jetable, sans rien rebâtir) : à pied vers chaque boîte `z
 - `t727.test.mjs`, comme `leaderboard.test.mjs`, crée et efface des tables sur une base jetable : exempté.
 - Essayé : une violation réelle posée dans `server/intrus.ts` (SQL sur deux lignes, import de `pg`) fait échouer la garde, l'étape `base` et l'essai « le dépôt passe », puis retirée. `garde-base`, `garde-public`, `leaderboard`, `t727` : 72 réussis, 6 sautés (sans Postgres, avant les derniers ajouts de documentation). tsc et construction du serveur : propres.
 - Non vérifié : la règle GitHub une fois les cases cochées (Code Owners, fusion par les agents du propriétaire, Dependabot), Postgres réel, CI. Non lancé : vitest entier, rendu.
+
+## T733 — Grand Prix par la cabine orange (28 déc.)
+
+- Entrée : sixième cabine (`TOUTES_CABINES[COURSE]`, -96 ; 14), hors du rang à la demande du propriétaire ; `CABINES` garde ses cinq (essais du rang inchangés, sauf le compte des solides).
+- Circuit (`shared/gp.ts`) : stade allongé autour de l'île (axe x = -5, R 27, droites de 150 m, une chicane douce par droite), un point par mètre, piste de 10 m, barrières en boîtes jointives ajoutées à `STATICS` le temps du monde. Aucun décor de la place sur la piste (essai).
+- Course : 7 concurrents en voiture ordinaire, `stepCar` + `collideCars`. En simulation seule, les 8 voitures pilotées par la conduite automatique finissent les 3 tours en 60,4 à 69,4 s, meilleurs tours 19,5 à 21,9 s.
+- Client (`jeu/gp.ts`, `decor/gp.ts`) : les concurrents occupent les 7 premières voitures de la circulation ; circulation, voitures partagées et foule sur la piste mises de côté. Premier jet poussé (b29d082f) : le jeu ne démarrait pas (cycle d'import), corrigé par ec165be6 (`brancherGp`).
+- Regard en rendu logiciel (844×390) : entrée, grille, feux, écran de course, retour à Paris, aucune erreur de page. Draw calls au départ 104, 186 646 triangles (au retour à Paris : 50). L'écran des résultats n'a pas été vu (le joueur n'a pas fini).
+- Page : 4 353,53 Ko après.
+- Limites : pas de multijoueur ; la course attend le joueur tant qu'il n'a pas fini (bouton retour) ; pas de dégâts en course. Non lancé : vitest entier, `multi`, `regression`, `ab`, `perf`.

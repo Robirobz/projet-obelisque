@@ -358,6 +358,7 @@ Details of each finished task in `PLAN-archive.md` (`grep -n '^| T7 ' PLAN-archi
 
 ## Log (newest first; one line per finished task or decision: date, who, what)
 
+- 28 Dec, builder, T733 (status `review`, branch `claude/nifty-edison-uafgei`): Grand Prix world through a sixth cabin at the bottom of the Champs-Élysées, solo with 7 AI cars; multiplayer left (B1063).
 - 28 Dec, builder, T721 (status `review`, branch `claude/zen-ptolemy-s1p9mc`): the owner's words overturn « No teleport » and « never the secret on the map », for the two entrances only.
 - 27 déc. (checker-merger) : `main` fusionné dans la branche de la rue La Fayette et de la rue de Maubeuge. Numéros de la branche déjà pris par `main`, changés : T627→T710, T628→T711, T629→T712, T630→T713, T631→T714, T632→T715 ; B943→B1010, B948→B1011, B952→B1012, B987→B1013, B988→B1014, B990→B1015, B991→B1016, B992→B1017, B993→B1018, B996→B1019, B997→B1020.
 - 27 Dec, builder, T633 (status `review`, branch `claude/beautiful-fermat-kr9m0u`): OpenCities eaves heights and shop list in the draft tool for new places, credit in `README.md` only; Vendôme trial kept out of Git; detail in `docs/lieux/opencities.md` and `PROGRESS.md`. Not run: whole vitest, any rendering suite.
