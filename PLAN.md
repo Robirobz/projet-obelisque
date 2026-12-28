@@ -25,6 +25,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
+| T733 | **Grand Prix mode, entered by a site cabin at the bottom of the Champs-Élysées** (owner, 28 Dec: "si tu rentres dans une cabine de chantier en bas des Champs-Élysées… un mode Grand Prix, un circuit, des concurrents PNJ et multijoueur", inspired by the Christmas world's ice racing). Plan in the brief: a new world reached through one extra cabin, a circuit, AI racers, then online racers | doing | builder-gameplay | Reserved backlog B1063–B1065. Read `docs/domaines/jeu.md` (secret cabins, new-world rule), `voitures.md`, `reseau.md`, `comportements.md`, `performance.md`, `lumiere.md`, `zones.md`; `docs/lieux/elysees.md`, `rondpoint.md`, `champs.md` |
 | T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec): `docs/lieux/maubeuge.md` | review | builder-visual | Branch `claude/beautiful-volta-w5jxll`. Open to the viaduct. 28 Dec, « suites »: `opera` and the six places rebuilt, nothing stops a walker (walls, posts), no parked car over the kerb. Left: « Restes », B1047, B1012. Not run: rendering suites, whole vitest, iPhone, fresh review |
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | doing | builder-visual | Owner's go 28 Dec; merge once ready (owner) |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
