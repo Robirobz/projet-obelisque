@@ -23,6 +23,7 @@ Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la 
 - 28 Dec: T716, `lieu.mjs --raccord`: room left for a link, before any drawing (`controle.md`).
 - 28 Dec: T718, orchestration after the Saint-Lazare to Clichy logs: model by task, size of a brief, waits under 3 min 30, compaction near 200k (`docs/lieux/modeles.md`).
 - 27 Dec: T616, T617 (to T624, T660 to T669), rue d'Amsterdam and place de Clichy, on foot and by car from the gare Saint-Lazare (PR #288). Closed online until the server is redeployed. Not run: rendering tests, frame time, iPhone. Left: `docs/lieux/amsterdam.md`, `docs/lieux/clichy.md`.
+- 28 Dec: T720b, `npm run raccord -- <parent> <child>`: builds both places and judges the join (`controle.md`); 15 to 31 s without building.
 - 28 Dec: T720, place builds 5 times faster (35 places: 3,773 s to 746 s), packs identical byte for byte: the triangle loop of `voisin._voir` in Rust (`voir.rs`, Python loop kept without `rustc`), four Python tools that only compute their window or mask, `brouillon.passe` keeps its gates. Nothing changes in the game.
 
 - 27 Dec: T711 to T715, surveys of rue de Maubeuge and its link, documents only (`docs/details-maubeuge-*.md`, `details-fayette.md`).

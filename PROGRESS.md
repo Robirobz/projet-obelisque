@@ -8653,7 +8653,7 @@ Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/perso
 ## T729 : Opéra, B934 et B935 (28 déc., par-dessus la PR 302)
 
 - Décisions, causes et essais : `docs/lieux/garnier.md`, « T729 ».
-- Paquets : `garnier` v9 à v10, 1 619 108 à 1 619 508 octets, 38 triangles de plus (perron 28, borne 10) ; `opera` v11 à v12, 1 770 420 à 1 770 932 octets, un potelet. Aucun autre maillage ne change de nombre de triangles ; `haussmann` et `fayette` inchangés.
+- Paquets : `garnier` v9 à v10, 1 619 108 à 1 619 508 octets, 38 triangles de plus (perron 28, borne 10) ; `opera` v11 à v12, 1 770 420 à 1 770 932 octets, un potelet. Aucun autre maillage ne change de nombre de triangles ; `haussmann` rebâti est identique à l'octet. `fayette` v13 rebâti diffère déjà avant T729 (29 et 26 triangles de moins dans ses vues `repli-volumes` et `loin-peletier-volumes`) : laissé tel quel, B1035.
 - Cinq vues à la caméra du jeu, appels avant puis après : 38/41, 38/39, 42/54, 53/54, 57/57 (passants et voitures varient d'une prise à l'autre).
 - Fausses pistes : baisser le gain du matériau `soleil` assombrissait les bonnes travées ; une rugosité de 0,45 ne suffisait pas à éteindre la fenêtre.
 - Essais rouges sur les anciens paquets (3 sur 3) et sans `retourA` (3).
