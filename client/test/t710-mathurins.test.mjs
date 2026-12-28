@@ -89,5 +89,18 @@ describe('T710 : la rue finie', () => {
     // témoin : une des deux voitures que le brouillon posait dans la file, à 136 m
     const [x, y] = R(0.2, 136.2); expect(etroit([...PM.sim.solides, ...autos, { x, y, hw: 2.25, hh: 1, ca: ux, sa: uy }]).length).toBeGreaterThan(5);
   });
+  it('l\'angle de la rue de l\'Arcade est fermé jusqu\'au toit, le voisin montré ou non', () => {
+    // le pan de 60 cm entre les deux façades ; `perce` : un trait de 50 cm qui le traverse ne touche aucun triangle à cette hauteur
+    const a = [-166.684, 891.989], b = [-166.098, 892.104], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [(b[1] - a[1]) / L, (a[0] - b[0]) / L];
+    const perce = (T, s, z, d = 0) => !T.some(t => {
+      const p = t.map(([x, y, h]) => [(x - a[0]) * (b[0] - a[0]) / L / L + (y - a[1]) * (b[1] - a[1]) / L / L, h, (x - a[0]) * n[0] + (y - a[1]) * n[1] - d]);
+      return p.every(q => Math.abs(q[2]) < 0.25) && dedans(p, s, z);
+    });
+    for (const T of [triangles(PM, () => true), triangles(PM, () => true, 'augustin')]) {
+      for (const s of [0.1, 0.5, 0.9]) for (const z of [0.5, 4, 12, 22]) expect(perce(T, s, z), `${s} ${z}`).toBe(false);
+      // témoin : un mètre devant, sur le trottoir, rien
+      expect(perce(T, 0.5, 12, 1) && perce(T, 0.5, 12, -1)).toBe(true);
+    }
+  });
   it('les terrasses ont de vraies places assises, au devant libre', () => { expect(siegesDe(PM.sim, PM.vie, PM.inst).length).toBeGreaterThanOrEqual(12); });
 });

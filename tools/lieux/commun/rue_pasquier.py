@@ -40,6 +40,8 @@ def uv(x, y): x, y, c, s = x - G[0], y - G[1], math.cos(CAP), math.sin(CAP); ret
 # deux bordures coupées par le bord du relevé (x -245) : le trottoir sud du square, celui de la brasserie
 COUPEES = [[[-245.104, 861.703], [-252.345, 858.849]], [[-226.795, 861.098], [-246.811, 853.287]]]
 
+# repère du lieu : l'angle de 60 cm entre la façade de la rue de l'Arcade et celle d'ici, trop court pour une maison ; le ciel passait au travers
+PAN = ((4.94, 160.18), (4.85, 159.59)); PIERRE = (210, 207, 197)
 
 def trier(d):
     """Le relevé sans ce que dessine `augustin` : le square, sa chapelle, ses arbres, et l'autre côté du boulevard. Les bordures
@@ -70,9 +72,10 @@ def grille(B_, a, b, h=1.55):
 
 
 def meubler(B_):
-    """La grille, les lanternes de la façade."""
+    """La grille, le pan coupé de la rue de l'Arcade, les lanternes de la façade."""
     q = lambda u, v: B_.rl.lieu(*jeu(u, v))
     grille(B_, q(GRILLE, -4.2), q(GRILLE, SUD)); grille(B_, q(GRILLE, SUD), q(OUEST, SUD))
+    R = Repere(B_.F, *PAN[0], math.atan2(PAN[1][1] - PAN[0][1], PAN[1][0] - PAN[0][0])); L = math.dist(*PAN); R.plan([(0, 0, 0), (L, 0, 0), (L, 0, 23.0), (0, 0, 23.0)], PIERRE, (0, -1, 0))
     for v in CONSOLES:
         x, y = q(4.18 + (0.35 * -v / 72.0), v); a = q(3.0, v); R = Repere(B_.F, x, y, math.atan2(a[1] - y, a[0] - x)); z = 6.9
         R.bloc(0.0, -0.07, 0.05, 0.07, z - 0.5, z + 0.12, FER, 'hbsnoe'); R.bloc(0.05, -0.025, 1.0, 0.025, z, z + 0.05, FER, 'hbsn')
