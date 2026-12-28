@@ -62,6 +62,14 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T558 | **Notables around the square**: Rivoli front, Saint-Florentin done (T506) | doing | other session | With T504 (B876) |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
 
+## Rues en cours
+
+One row per street being built, kept by its own branch (owner, 28 Dec). Read every branch's rows before starting: `git fetch -q origin; git grep -h '^| rue:' $(git branch -r | grep -v '>') -- PLAN.md | sort -u` (the row of the branch it names is the right one). To agree with a neighbour, edit your row and comment on its PR.
+
+| Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
+|---|---|---|---|---|
+| rue:maubeuge (La Fayette → viaduc) | `claude/charming-gauss-d1gxvh` | 95 % | `opera` → `fayette` → `peletier` → `maubeuge1` à `4` : tous faits | `haussmann` |
+
 ## Backlog (not ordered, not started)
 
 Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
