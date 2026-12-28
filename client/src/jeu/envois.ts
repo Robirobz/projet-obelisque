@@ -89,7 +89,7 @@ export function creerEnvois(m: Monde) {
   async function envoyer(): Promise<void> {
     if (!m.api) return;
     if (enCours) { encore = true; return; }
-    enCours = true;
+    enCours = true; let plusTard = false;
     try {
       for (const id of IDS) {
         const a = file[id]; if (!a) continue;
@@ -100,13 +100,16 @@ export function creerEnvois(m: Monde) {
         if (r.status === 409) { demander(nom); break; }
         // refusé pour de bon : il ne repartira pas, et le joueur le sait
         if (r.status === 422) { if (file[id] === a) { delete file[id]; garder(); m.refuse(); } continue; }
+        // trop d'envois depuis cette adresse (cadence, ou 100 écritures en 24 h) : il attend, les autres essaient
+        if (r.status === 429) { plusTard = true; continue; }
         if (!r.ok) throw new Error(String(r.status));
         const rep = (await r.json()) as { l?: unknown; code?: string };
         recevoir(rep.l); delai = RETOUR_MS;
         if (file[id] === a) { delete file[id]; garder(); }
         if (rep.code) { ecrire(CODE, JSON.stringify({ n: nom, code: rep.code })); m.reserve(nom, rep.code); }
       }
-    } catch { revenir(); }
+    } catch { plusTard = true; }
+    if (plusTard) revenir();
     enCours = false;
     if (encore) { encore = false; await envoyer(); }
   }

@@ -8636,6 +8636,14 @@ Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/perso
 - 98 % de ce temps : `boiteAire` rappelée pour chaque point dans `client/test/lieu/chaine.mjs`. Boîtes gardées (valeurs relues, un essai peut les abîmer sur place) et aires hors de portée écartées d'emblée : 554 s à 75 s ici. Mêmes défauts que l'ancienne version sur 24 catalogues, 23 abîmés au hasard.
 - Suites de rendu non lancées (aucun code du jeu touché).
 
+## B874 : la couronne qui passe devant le joueur s'ouvre (28 déc., première suite de T580)
+
+- **Constat.** Le tronc s'effaçait (T256), la couronne restait : au Carrousel, l'arbre (991 ; −58), d'échelle 0,45, a sa couronne à 2,5 m du sol, elle prenait le tiers haut de l'image à pied et flottait sans tronc. Au ballon, au bord ouest, la trame de `devant.ts` (T426) coupait les couronnes en lanières verticales ; le joueur se voyait. Elles y restent maintenant entières à côté de lui, jusqu'à un tiers de l'image à gauche. Une couronne adulte sur la ligne de visée n'a été vue que par le calcul, pas en image.
+- **Fait.** `decor/ouvre.ts` : écart entre l'ellipsoïde de la couronne et le couloir caméra → joueur, calculé par instance dans le vertex shader ; elle rentre dans sa cime. Cinq matières (image, écrans, cœur, cartes, voûte), donc tous les arbres du jeu, zones comprises. Elles ne suivent plus la trame du décor.
+- **Essayé et abandonné.** Rentrer dans le centre : il restait une motte de feuilles en haut de l'image. Un seul écart pour tout le monde : au pied d'un petit arbre la couronne rétrécie se détachait de ses branches ; d'où deux écarts, et le passage de l'un à l'autre au rythme du tronc.
+- **Mesuré sur le jumeau** (images de 1/60 s, plus grand pas de la part ; en regard, celui du tronc), arbre d'échelle 0,45 : à pied à 5,5 m/s 0,149 (0,161) ; en voiture à 8 m/s 0,279 (0,231), à 20 m/s 0,578 (0,547).
+- **Coût.** Programmes 128 → 123 (page d'essai, à pied au Carrousel), aucun appel de plus, page 4 338 068 → 4 340 080 octets (+ 2 012). Environ 130 opérations par sommet de couronne (comptées à la main), rien au pixel. Temps d'image non mesuré.
+- **Non vérifié.** iPhone ; `ab` et `regression` (accord du propriétaire) ; petit arbre pris de près en voiture : seulement sur le jumeau, la voiture n'a pas pu être posée dans les jardins du Louvre ; une couronne neigeuse du monde de Noël.
 ## T580 / B886 : grilles de la rue de Rivoli (28 déc.)
 
 - **Cause.** Barreaux de 1,3 cm (3,4 texels sur 1 024 pour 4 m) sur `z-ajoure`, coupée net à 0,5. Les réductions de la carte graphique les moyennent (environ 0,42 au niveau 2, 0,1 au loin) : tirets dès 6 m, puis plus rien. Les balcons, dans le même maillage, aussi.
@@ -8660,3 +8668,27 @@ Cause mesurée (vrai moteur, vrai catalogue, sans rendu) : de la cour vers le su
 - **Dérive qui n'est pas de cette tâche** : une reconstruction sans changement donne déjà des vues lointaines plus légères (`maubeuge1` 43 964 triangles au lieu de 45 272, `maubeuge4` 48 365 au lieu de 49 502) : celles d'avant sortaient de paquets voisins plus anciens.
 - **Banc des portes** : `t550-conduite.mjs` répartit 75 images de chantier sur un compte d'étapes écrit à la main, périmé pour ces lieux (`maubeuge4` 1 416 au lieu de 1 038, puis 1 305 avec le nouveau paquet). Recompté. Avec le vrai compte, les paquets d'avant laissent la façade lointaine de `maubeuge4` à 33 m et les nouveaux à 33,9 m, sous les 35 m de `t652` et `t655` : la borne de cette seule arrivée passe à 33 (`borneLoin`), le défaut est noté B1033.
 
+## B930 : margelles des bassins du Louvre (28 déc.)
+
+Reproduit au vrai moteur : une trottinette lancée de la pointe de la grande pyramide (cap 0) retombait dans le bassin de (1209 ; 23), jugé libre parce que deux bandes intérieures s'y annulaient, puis en sortait en deux pas de 1,21 et 1,25 m. Aux pointes, les boîtes de margelle raccourcies laissaient le centre d'un marcheur à 5 cm du parement. Cause : données du lieu et poussées successives ; aucun code partagé changé. Correction et paquet : `docs/lieux/louvre.md`.
+
+Essai `t930-bassins.test.mjs` sur v6 puis v7 : points de grille où un corps reste dedans 19 680 → 0 ; marcheur et engins entrés jusqu'à -0,12 m du bord (seuil -0,3) → sous le seuil ; caisse d'une voiture -0,75 → -0,95 m (seuil -0,9) ; pas le plus long d'un engin lancé 1,25 → sous 0,6 m. `pentes.test.mjs` reprend la trottinette dans ses 24 caps. Paquet comparé champ à champ à v6 : seuls `version` et `sim.solides` diffèrent, et les 227 solides hors bassins sont les mêmes. `npm run raccord -- carrousel louvre --sans-bati` : « RACCORD BON sur 12, 2 déjà là, 1 avis ».
+
+Autres lieux (sonde jetable, sans rien rebâtir) : à pied vers chaque boîte `zone-bassin`, le centre entre au plus à -0,08 m de l'emprise des boîtes aux Tuileries, -0,3 à `carrousel` et `rondpoint`, -0,33 à `carree` ; aucune voiture n'a approché les bassins de `carree`, `carrousel` et des Tuileries dans la sonde.
+## T727 : quota d'écritures et traces effacées (28 déc., branche `claude/confident-thompson-t4sq1d`)
+
+- Règles, limites et essais : `docs/domaines/reseau.md`. Le propriétaire a écarté un plafond global et l'écriture du seul top 3.
+- `deposer` lit tout (pseudo, doublon, meilleur temps) avant la première écriture : c'est ce qui permet de refuser sans rien écrire et de ne compter que ce qui s'écrit.
+- Trouvé en route et corrigé : un temps annulé, renvoyé par son auteur, revenait au tableau en mémoire jusqu'à la relecture suivante (5 min).
+- Page : un 429 arrêtait la boucle d'envoi, les épreuves suivantes n'étaient pas essayées ; elles le sont maintenant.
+- Essais : `t727.test.mjs`, 13 sur 13 avec un Postgres 16 local (12 échouent sur les sources d'avant, le treizième, l'effacement manqué sur Postgres, y passe : il n'y avait rien à effacer) ; `leaderboard.test.mjs`, 16 sur 16 sur la même base.
+- Non vérifié : Neon, TLS, serveur en ligne, iPhone. Non lancé : vitest entier, `multi`, rendu.
+
+## T728 : structure de la base réservée au propriétaire (28 déc., branche `claude/gifted-dijkstra-nwq6h4`)
+
+- Les définitions de tables passent, à l'identique, de `server/base.ts` à `server/schema.ts`. Requêtes et `MENAGE` (des `update`) restent dans `base.ts`.
+- `client/test/garde-base.mjs` (0,8 s sur le dépôt) ; appelée directement par le travail « Documents », pour que ni `check.mjs` ni `docs.mjs` n'aient à être réservés ; aussi étape `base` de `check`, gardée par `--lieu`.
+- Choix : les commentaires de lignes entières sont ignorés, ceux après du code sont lus (les retirer demanderait de lire les chaînes, et un faux commentaire cacherait du SQL). Un alias npm vers `pg` est refusé (son import ne se verrait plus).
+- `t727.test.mjs`, comme `leaderboard.test.mjs`, crée et efface des tables sur une base jetable : exempté.
+- Essayé : une violation réelle posée dans `server/intrus.ts` (SQL sur deux lignes, import de `pg`) fait échouer la garde, l'étape `base` et l'essai « le dépôt passe », puis retirée. `garde-base`, `garde-public`, `leaderboard`, `t727` : 72 réussis, 6 sautés (sans Postgres, avant les derniers ajouts de documentation). tsc et construction du serveur : propres.
+- Non vérifié : la règle GitHub une fois les cases cochées (Code Owners, fusion par les agents du propriétaire, Dependabot), Postgres réel, CI. Non lancé : vitest entier, rendu.
