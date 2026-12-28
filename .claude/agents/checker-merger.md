@@ -16,4 +16,6 @@ Several reviewed branches may be given at once: merge them all, then run ONE qui
 
 Missing a tool: connectors (MCP servers) and skills are removed from your tools on purpose (22 Dec: two thirds of the start-up context, 4 calls in 145 agents); terminal, files, `Monitor`, `TaskStop` and `SendMessage` remain. If the task cannot be finished without a tool you lack, stop there, push nothing that is not checked, and report the tool and the step. 
 
+Waiting: at most 3 min 30 per call, ending as soon as it is done (`timeout 210 bash -c 'until grep -q FIN <log>; do sleep 3; done'`): your cache expires at 5 minutes and your whole context is paid again. Conflicts in `client/public/zones/` are never merged by hand: merge the sheets in `tools/lieux/`, then rebuild only the places whose sources changed (`python3 tools/lieux/lieu.py <places> --tours`).
+
 Do not open images. Do not read `PLAN-archive.md` or `PROGRESS.md`. Do not change source code to make a check pass: report the failure instead.
