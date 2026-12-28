@@ -56,6 +56,7 @@ import { BAR } from '@shared/concert';
 import { poseGlisse, poseScooter, renderNoel, scooterEnBoucle, vueS } from './noel';
 import { DEBUT_RUE, distantes, glisses, maTrott, poseMaTrott, poseTrottDe, trotts } from './trottinette';
 import { G_CROSS, G_MOTO, G_SCOOTER, GENRES } from '@shared/montures';
+import { cadrerZones } from '../zones/zones';
 import { M_ROULE, poidsTrott } from '@shared/trottinette';
 import { BEQUILLE, buildTrottinettes } from './trottinettes';
 import { poseLever } from './vie-zones';
@@ -390,6 +391,7 @@ export function render(alpha: number, dt: number): void {
   concertView.update(concertClock(), camera, specShown, nowMs / 1000, ambShown); vie.update(nowMs / 1000, camera, mode === 'car' ? cars[driving].s : walker, ai, someoneNear, mode === 'car');
   renderBattes(); renderNoel(mode === 'car'); mainsSelfie.length = 0; void top; renderEmotes(); people.commit(camera.position.x, camera.position.z, camera);   // bulles placées avec la caméra de cette image
   if (enNoel()) { imagePatinoire(nowMs / 1000); majNoel(nowMs / 1000, camera); }
+  cadrerZones();   // T706 : après la caméra, avant le tracé
   // T263 : rien ne cache le joueur (decor/devant.ts) ; caméra posée et tournée, juste avant le tracé
   regarderDevant(camera, dt, renderer.domElement.width, renderer.domElement.height); jumeler(renderer, camera, scene);
   renderer.render(scene, camera);

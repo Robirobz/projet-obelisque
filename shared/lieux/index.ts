@@ -16,7 +16,10 @@ import { lieu as havre } from './havre';
 import { lieu as lazare } from './lazare';
 import { lieu as louvre } from './louvre';
 import { lieu as madeleine } from './madeleine';
+import { lieu as malesherbes } from './malesherbes';
+import { lieu as mathurins } from './mathurins';
 import { lieu as opera } from './opera';
+import { lieu as pepiniere } from './pepiniere';
 import { lieu as quai } from './quai';
 import { lieu as rivoli } from './rivoli';
 import { lieu as rohan } from './rohan';
@@ -25,6 +28,7 @@ import { lieu as royale } from './royale';
 import { lieu as tronchet } from './tronchet';
 import { lieu as tuileries } from './tuileries';
 import { lieu as vendome } from './vendome';
+import { lieu as vignon } from './vignon';
 
 export const LIEUX: ZoneCat[] = [
   amsterdam,
@@ -43,6 +47,7 @@ export const LIEUX: ZoneCat[] = [
   lazare,
   louvre,
   madeleine,
+  malesherbes,
   opera,
   quai,
   rivoli,
@@ -52,4 +57,10 @@ export const LIEUX: ZoneCat[] = [
   tronchet,
   tuileries,
   vendome,
+].sort((a, b) => a.rang - b.rang).map(l => l.zone);
+
+export const HORS_JEU: ZoneCat[] = [
+  mathurins,
+  pepiniere,
+  vignon,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);

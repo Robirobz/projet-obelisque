@@ -7518,6 +7518,13 @@ Paquet `opera` v2, deux constructions identiques ; décision, mesures et limites
 - Un Grand Palais d'après photos avait aussi été dessiné sur cette branche ; celui de T562, fusionné entre-temps, est gardé.
 - Trouvé en route : le mur percé du tour (`_flancs`) passait devant les ailes, en retrait de 2,7 m.
 
+## T582 : moteur des lieux, passages multiples et carrefour (27 déc.)
+
+- `shared/zones.ts` : `liens[].nom`, `carrefour`, `PAIRE`, `porteProche`, `CARREFOURS`, `CARREFOUR_MAX` 3, `CHARGES_MAX` 4 ; `ZONES_PROTO` 9 (`t494.test.mjs` : « 8 au moins » au lieu de « 8 »).
+- `client/src/zones/zones.ts` : `choisirCarrefour` (90 m, gardé à 180 m), voisines voulues d'emblée et dessinées, un chantier par image, barrière enfoncée avant l'aire, rues toutes peuplées ; liste des voitures garées refaite pour plus de deux rues (le cache ne regardait que les deux premières).
+- Sans `carrefour` au catalogue (le jeu d'aujourd'hui), aucune zone n'entre dans ces branches ; les essais de chaîne existants passent sans changement.
+- Contrôle : `lieu/chaine.mjs` (paires, carrefour, `defautsCarrefour`), `fiches.py`, barrières nommées dans `regles.mjs`. Détail, plafonds et mesures : `docs/lieux/moteur.md`.
+- Non vérifié : rendu (aucun navigateur ouvert, aucun lieu réel à montrer), temps d'image à quatre lieux, iPhone, en ligne avec un vrai serveur.
 ## T615 : place de l’Étoile, premier brouillon (27 déc. 2026)
 
 Lieu `etoile` (rang 23, proto 10, `horsJeu`) : constructeur `commun/etoile.py`, Arc en volume simple, `docs/details-arc.md`, détail dans `docs/lieux/etoile.md`. Parent `georgev` déclaré ; vues lointaines (`voisin`, `repli`) non faites. PLAN.md non touché (plafond).
@@ -7655,6 +7662,103 @@ Ce qui est posé, les mesures et les limites : `docs/lieux/havre.md`, T581. Ici,
 - **Ton cuit face par face** : l'ombre de la gare découpait le cercle clair en morceaux bleus et beiges ; il a un ton fixe.
 - **Rebâtir** : le relevé demande api.openstreetmap.org et opendata.paris.fr ; un environnement à réseau limité doit les autoriser.
 
+## T584 : boulevard Malesherbes dessiné d'après photos (27 déc., builder-visual, branche `t584-malesherbes`)
+
+- Photos Panoramax d'avril et juin 2025 du nord de y 117 (19 panoramas à 360°) ; le sud sans photo (hébergeur refusé). Relevé corrigé : `docs/details-malesherbes.md`.
+- `tools/lieux/commun/boutiques_malesherbes.py` : constructeur du lieu (sous-classe de `Croisee`), 49 enseignes, 53 lignes de boutiques, façade de l'hôtel Sédille (`BL.FACADES`), pièces `rampe` et `kiosque`. Fiche : `boulevard`, `rdc_plat`, `paves` [0, 0], 56 devantures, 5 pièces, paquet v2.
+- Mesures : 1 275 764 octets (61 %), 35 024 triangles au pire (58 %), 28 appels (70 %), textures 18,9 Mio (79 %). Brouillon v1 : 942 672 octets, 20 815 triangles, 25 appels, 15,3 Mio.
+- Piège : à 8 m d'une façade côté sud-ouest, une sonde `--vue` tombe dans la file des voitures garées ; la caméra dans la voiture montre des « arcades » sombres (ses vitres).
+- Piège : les points OSM des commerces ne tombent pas tous sur un front (rues de côté en biais plus larges que les boîtes de l'aire) ; une terrasse sans front arrête la construction (`StopIteration` dans `meubler_rue`). Lister d'abord les fronts (`self.G_`).
+- Détail, reste et limites : `docs/lieux/malesherbes.md`.
+
+## T586 : dessin du lieu `pepiniere` (27 déc. 2026)
+
+Paquet v2, constructeur `tools/lieux/commun/pepiniere.py`, commerces `boutiques_pepiniere.py`. 65 commerces du relevé posés, front du Cercle redessiné dans le paquet avec dix commerces à son pied, couloir de bus peint, 17 consoles d'éclairage, entourage du métro. Contrôle OK : 1 591 268 octets (76 %), 52 585 triangles (88 %), 25 appels, 21,5 Mio de textures (89 %). Aucune photo obtenue (hôte de stockage de Panoramax refusé par le réseau, Commons 429) : tout reste à l'estime. Suite, réserve de triangles et consignes pour T591 : `docs/lieux/pepiniere.md`.
+
+## T588 — rue des Mathurins : commerces et théâtres (27 déc.)
+
+- **Photos : non lues.** `api.panoramax.xyz` répond (1 000 images dans le cadre, 158 dans l'axe de la rue), mais renvoie vers un hôte de fichiers que le réseau de la session refuse (403) ; `commons.wikimedia.org` : recherche 429 puis « too busy », catégorie lue une fois, vignettes refusées (403). Le dessin vient donc du relevé T587 et des notices ; les théâtres restent « à faire » dans `notables.json`.
+- **Fichiers** : `tools/lieux/commun/boutiques_mathurins.py` (20 commerces `mt-…`, 23 enseignes, fond `f-affiches`, classe `Boutiques` : `mathurins`, `michel`, `console`, `affiche`) ; `brouillon.py` : `style.boutiques` (module chargé par `importlib`) et `style.blocs` = 1 étendu aux façades ; fiche v2 (`commerces`, 24 lignes).
+- **Mesures** (`node test/lieu.mjs mathurins --neuf`) : v1 841 324 octets, 19 107 triangles, 22 appels, 15,7 Mio → v2 982 536 octets, 21 487 triangles, 19 appels, 18,3 Mio. Feuille des boutiques 1024 × 416. Construction : 17 s.
+- **Vu** : planche avant/après à la caméra du jeu (théâtres à 8 et 4 m, enfilade, rive sud à 8 et 4 m, bout Pasquier, banque, salle des ventes). Noms lisibles à 8 m ; le nom du no 36 passé de 0,36 à 0,52 m de haut après la première planche.
+- **Non fait** : terrasses d'été, horloge, bornes, plaques, retours de devanture des rues de côté, fond Pasquier ; recherche des noms sur le web ; aucun essai propre à la part de 20 appels du carrefour ; temps d'image.
+
+## T590 : dessin de `vignon` d'après photos, 135 devantures (27 déc., builder-visual, branche `t590-vignon`)
+
+- Photos : 83 panoramas Panoramax de juin 2025 (instance OpenStreetMap France), recadrés par façade hors du dépôt ; l'autre hôte d'images est refusé par le réseau. Corrections au relevé : `docs/details-vignon.md`, section « T590 ».
+- `tools/lieux/commun/boutiques_vignon.py` : table `LISTE`, cinq objets de vitrine, arcs de marbre de l'ancienne confiserie, classe `Boutiques` (un maillage texturé en deux blocs à portée) et constructeur `construire` (croisée de rues dont volumes et relief des devantures vont dans le mobilier). Aucun fichier commun modifié.
+- Paquet v2 (`lieu.mjs`) : 1 656 432 octets, 1 236 771 téléchargés, 52 428 triangles au pire, 20 appels (21 au brouillon), textures 22,3 Mio (16,1 au brouillon) : le plafond de 20 Mio du carrefour n'est pas tenu, chiffres et proposition dans `docs/lieux/vignon.md`.
+- Vues du jeu (logiciel, 12 poses, avant → après) : 26 à 51 appels → 28 à 53 ; 47 000 à 82 000 triangles → 70 000 à 129 000.
+- Contrôle : `npm run check -- --lieu vignon` vert (tsc, docs, lieu, zones 235 essais). Non lancés : vitest entier, toute suite de rendu, temps d'image. Rien vu sur un vrai iPhone.
+
+## T597 : `pepiniere` repris d'après photos, paquet v3 (27 déc., builder-visual, branche `t597-pepiniere`)
+
+- **Photos** : liste Panoramax par pavés (`/api/search?limit=1000&bbox=…`, 12 pavés, 3 443 images), positions ramenées au repère du lieu par `projection` ; sur ces rues presque tout vient d'un véhicule de la Ville (Etalab 2.0, 2024-06 à 2025-08) qui regarde **vers l'avant** : pas de vue de face des façades. Recette qui marche : une image tous les 12 m, moitié gauche et moitié droite recadrées entre 24 et 60 % de la hauteur, trois colonnes de 520 px ; on lit une enseigne à partir de 30 cm de lettres. Rien n'est versé.
+- **Commerces** : 75 posés (`style.commerces`), tableau refait (`docs/details-pepiniere.md`) ; pied du Cercle : 12 commerces dans l'ordre vu.
+- **Triangles** : `caches.py pepiniere` (1 min 34 s, 7 016 yeux) ôte 2 042 triangles jamais vus sur 49 518 ; `CA.retirer` branché dans `pepiniere.py construire`. Pire vue 52 585 → 49 310.
+- **Textures** : atlas du Cercle à 70 % (717 × 468) : 21,6 → 21,4 Mio (89 %).
+- **Mesures v3** : 1 588 624 octets, 1 186 025 téléchargés, 25 appels. Six vues `--vue`, avant → après : 27 appels (inchangé), 64 888 → 64 261 triangles devant le Cercle ; 71 appels, 187 159 → 185 245 côté sud ; 47 appels, 106 029 → 103 969 rue de Rome ; 43 → 41 appels, 81 787 → 78 685 au bout de la rue.
+- **Contrôle** : `npm run check -- --lieu pepiniere` : tsc, lieu, zones (233) verts ; `docs` rouge sur `mathurins-v2.txt` seul (T598).
+- **Non fait, non vérifié** : `docs/lieux/pepiniere.md`, « T597 ». Aucun test de rendu, pas de vitest entier.
+## T596 : boulevard Malesherbes, fin du dessin et portes préparées (27 déc.)
+
+Détail : `docs/lieux/malesherbes.md`, « T596 ». Paquet `malesherbes` v3, toujours `horsJeu` : 1 719 096 octets, 40 338 triangles, 37 appels, 23,6 Mio. Constructions : 3,5 min (`malesherbes`), 7 min (`augustin`). Champs neufs : `paves_lieu`, `voisin.large`, `style.place` ; `voisin.raccorder` prend une `Porte` déjà posée. Essai de porte dans `augustin` retiré : 105 % des octets, 110 % des triangles, 41 appels. Piège rencontré : un commentaire ajouté au milieu d'une ligne Python à points-virgules a avalé la suite de la ligne (`NameError` à la construction).
+## T598 : rue des Mathurins d'après photos (27 déc.)
+
+Paquet `mathurins` v3 (976 480 octets, 19 appels, 23 478 triangles, 18,1 Mio). Photos : index `api.panoramax.xyz/api/search` par tuiles (une seule requête est tronquée à 1 000), 181 images dans la rue ; les panoramas de 2018 se redressent face aux façades (azimut du nord de la rue : 6°), les prises de 2024 longent le trottoir nord et ne montrent bien que la rive sud. `boutiques_mathurins.py` devient le constructeur du lieu (`Mathurins(Brouillon)`) : `le_long` vide pour les bornes, potelets, terrasses, consoles, horloge et solides du portail posés dans `meubler_rue`, `garees` filtré. Les rez-de-chaussée sans commerce sont des entrées `mt-rdc` de `style.commerces`, dessinées par `Boutiques.rdc`. Pierre de la rive nord à l'ombre : toujours sombre, mesures et pistes écartées dans `docs/lieux/mathurins.md`.
+## T599 : vignon, maisons, lanternes, bouts (27 déc.)
+
+Paquet v3, `horsJeu`. `boutiques_vignon.py` enveloppe `FA.rangee` : 84 maisons aux largeurs et étages des volumes bâtis de la Ville, dessin par maison d'après les panoramas de juin 2025, deuxième ton de l'atlas en enduit blanc ; rez-de-chaussée de pierre dans les vides de 6 m et plus ; 29 lanternes en console sur 35 ; angle nu de l'îlot de la rue de Sèze habillé (la dalle de la vue 12). `lieu.mjs` : 56 386 triangles au pire, 20 appels, 22,3 Mio, 1 694 656 octets. Trois essais sans effet avant de trouver la dalle (pan coupé de l'îlot est, flanc de 53 m, sens de parcours) : c'était le noyau d'immeuble à un angle arrondi sans front. Non fait : recherche des noms sur le web. Détail : `docs/lieux/vignon.md`.
+
+
+## T603 — noms des commerces des rues de liaison
+
+Recherches web une par nom ; détail dans `docs/details-vignon.md` (« T603 ») et `docs/lieux/rues-liaison.md` (« T603 »). `vignon` : `boutiques_vignon.py` changé, paquet v4. Relevé brut absent d'un worktree neuf : copié d'un autre worktree le temps de construire. Poly Haven refusé par le réseau : l'écorce de platane est relue dans le paquet de la rue Royale (repli prévu). Non cherchés : la plupart des noms ; aucune image Panoramax ouverte.
+
+## T604 : fin de la recherche des noms de commerces (27 déc.)
+
+Recherche web nom par nom terminée pour `vignon`, `pepiniere`, `mathurins`, `malesherbes`. Noms pris et remplaçants : `docs/lieux/rues-liaison.md`, « T604 ». Aucun code ni paquet changé. `node client/test/docs.mjs` passe.
+## T602 : rue des Mathurins, pierre de la rive nord, portes, retours (27 déc.)
+
+Paquet `mathurins` v4 (990 880 octets, 19 appels, 25 306 triangles, 18,2 Mio). Cause de la pierre noire : rue dans l'axe du soleil, normale · soleil +0,047 au nord et −0,049 au sud pour un seuil de 0,02 ; la rive nord comptait « au soleil », sans retour chaud, et 884,8 m² de ses murs étaient sur `z-mur-ombre` (teinte d'ombre portée d'un mur plein ouest). `style.rasant` 0,1 relève le seuil pour ce lieu (`zones_outils.DOS`, `raser`, lus par `facades.py` et `maisons.py`) ; `vignon` rebâti avec l'outil modifié : paquet identique. Pierre nord à la caméra du jeu : (33, 26, 24) → (158, 139, 118). Portes cochères à vantaux moulurés (`vantaux`), porte de garage devant le mur de fond, retours de devanture rues Greffulhe et de l'Arcade par des commerces posés au point. Test : `t602-rasant.test.mjs`, rouge sans `rasant`. Non lancés : suites de rendu, vitest entier. Détail : `docs/lieux/mathurins.md`.
+
+## T600 : paquets annexes des passages (27 déc.)
+
+Moteur, outil (`tools/lieux/commun/annexe.py`), contrôle et publication ; éprouvés sur `augustin`–`malesherbes` (`augustin` v10 : même surface qu'en v9, sol recoupé au plan de la porte ; annexe 236 840 octets, 3,40 Mio, 1 333 triangles). Détail, champs pour T601 et limites : `docs/lieux/moteur.md`, « Gate annexes ». `malesherbes` reste `horsJeu`, donc rien ne change en jeu. Non vérifié : iPhone, temps d'image, suite de rendu, vitest entier, reconstruction complète d'`augustin` par `lieu.py`.
+
+## T605 (27 déc. 2026) : noms de T604 et dernières retouches, `vignon` v5 et `pepiniere` v4
+
+- `vignon` : treize enseignes renommées dans `LISTE` (`boutiques_vignon.py`), poste en « POSTE », hôtel partagé sur une clef propre `ceruleen` (la boutique partagée `celadon` reste à `tronchet`, à changer à son raccord), accent Î ajouté. 1 697 144 octets, 56 386 triangles, 20 appels, 22,4 Mio de textures.
+- `pepiniere` : deux noms (clefs `p-atlantoise`, `p-trigodon`) ; hachures à la place du mot BUS (deux endroits, y 122 et 218) ; enseigne `p-renaudot` blanche sur noir ; `dr-banque` sur les deux banques ; `PENDUS` (quatre bannières, drapeau uni du consulat) ; `PLAT` : `FA.rangee` enveloppé, une maison de y 29,3 à 85 au dessin 1 de l'atlas sans balcon filant, par un quatrième rang posé dans `A.DESSINS`, `FR.TONS`, `FR.FEN`, `FR.BALCON` le temps d'un seul appel à `front` (aucun fichier commun modifié). 1 586 408 octets, 49 018 triangles (49 310 en v3), 25 appels, 21,4 Mio ; réserve sous 90 % : 4 982 triangles, 301 Ko, 11 appels.
+- Appris : le troisième champ d'un `trait` du sol est une demi-largeur (`sol_lieu.rendre_sol`) ; la bordure du couloir fait donc 0,9 m. Une enseigne en drapeau ne se voit pas de face : la regarder le long du trottoir. `caches.txt` reconnaît un triangle à ses neuf coordonnées : périmé, il coûte des triangles, jamais un trou.
+- Contrôle : `npm run check -- --lieu vignon pepiniere` : tsc, docs, lieu, zones (238 essais) verts. Aucun test de rendu, pas de vitest entier, aucun essai vitest ajouté. Relevés repris des dossiers de T597 et T599 (non refaits).
+## T601 : boulevard Malesherbes, portes des deux bouts (27 déc., pas fini)
+
+- `malesherbes` v4 : lien vers `madeleine` en (-64,3 ; 512), trois boîtes d'aire au débouché, `porte-madeleine`, coin de trottoir, trois fronts laissés à la place ; `horsJeu` retiré. `madeleine` v6 et annexe `madeleine-malesherbes-v1` (357 648 octets, 3,92 Mio, 8 937 triangles, 7 maillages), coupe de 3 581 triangles et 6 solides, `carrefour` royale et malesherbes. Outil : `coupe.marge`, `repli` (`annexe.py`, `voisin.raccorder`), `place.barriere` et `place.coin` (`boutiques_malesherbes.py`). Essai : `t601-malesherbes.test.mjs`.
+- Arrêté à la limite d'appels : contrôle rouge sur les deux lieux, `tronchet` retenu par le carrefour, traversée au clavier pas faite. Liste exacte : `docs/lieux/malesherbes.md` et `madeleine.md`, « T601 ».
+- Pièges : monter la version d'un lieu dans sa fiche avant d'avoir son paquet fait échouer la construction du voisin qui le lit (copier l'ancien paquet sous le nouveau nom, puis `--annexes`). Le relevé d'un lieu n'est pas dans un arbre de travail neuf. Le contrôle juge deux portes « en vue » sans la limite de 150 m du moteur.
+
+## T606 : porte de la cour de Rome, `pepiniere` et `havre` (27 déc.)
+
+- `tools/lieux/commun/annexe.py` : `contours` (sol coupé net sur des polygones convexes, vue lointaine comprise), `oter` (objets et solides par polygones), `barrieres`, `barriere` facultative, `paquet.fondre_mailles` ; `voisin.py` : `avant`, `troncs`, `sans_bout` (la vue lointaine laisse le bout fermé que le voisin cache). Aucun changement pour `augustin` (champs absents).
+- `havre` v14 (1 986 416 octets, 59 382 triangles, 40 appels) et `havre-pepiniere-v1` (94 752 octets, 0,55 Mio) ; `pepiniere` v5 et `pepiniere-havre-v1` (93 204 octets, 0,42 Mio). Les paquets principaux ne sont pas rebâtis : découpe du paquet précédent (`lieu.py <nom> --annexes`), ordre pepiniere, havre, pepiniere.
+- Première passe, à ne pas refaire : un polygone `oter` de 500 m a caché le début de la rue du Havre (326 arrêts sans dessin au contrôle) ; la vue lointaine reprenait la fausse gare de `pepiniere` au-dessus de la vraie cour (plaque flottante) ; chaque copie du voisin (potelet, corbeille) devenait un tronc de 5,6 m ; l'atlas à demi-taille coûtait 2,8 Mio alors que l'entier est partagé.
+- Essai `client/test/t606-cour-de-rome.test.mjs` (4 cas) : aucun point du carrefour à deux sols, ni voisin montré ni vue lointaine (témoin : avec les bouts fermés, plus de la moitié des 2 392 points en ont deux) ; aucun trou hors de la trémie de la bulle ; barrières de ville du bout dans le bout fermé (témoin : paquet entier, plus de 300 triangles) ; aucun solide d'un lieu dans l'aire de l'autre ; la règle des chaînes accepte le lien et le refuse reculé de 6 m.
+- Sonde (deux pages, 12 vues, puis 6 après retouche ; rendu logiciel) : porte fermée (vue lointaine, à 61 m et plus) puis ouverte, des deux côtés ; 0 erreur de page ; 75 appels et 160 819 triangles au plus. Défaut resté : pignon aveugle de l'îlot nord-ouest de `pepiniere` vu de la cour (`pepiniere.md`).
+- Porte `pepiniere`–`haussmann` : impossible, voir `docs/lieux/pepiniere.md`.
+## T608 (27 déc.) : la Madeleine et ses quatre voisines, moteur
+
+Règle et mesures : `docs/lieux/moteur.md`, « Four neighbours, three loaded ». Essai `t608-carrefour.test.mjs`. Restent rouges, comme sur la base 22e42f19 (géométrie et catalogue de `malesherbes`, T609) : `lieu.test` (`madeleine`, `malesherbes`), trois cas de `t455-raccord`, `t571-pignons`. Harnais de T550 : les annexes de T600 n'étaient pas servies ; élan pris dans l'aire à la porte du boulevard Malesherbes.
+
+## T607 : carrefour de la rue Tronchet (27 déc.)
+
+- Moteur : `GARDE` et `boutsCaches` (`client/src/zones/annexes.ts`), `Annexe.parti` (`zones.ts`) : la part d'un bout fermé sous la clé `<cle>/voisin` reste dessinée à portée et ne part qu'avec le voisin montré. Essai : `t600-annexes.test.mjs`, cas « voisin montré » (six triangles gardés dans `essai-t`).
+- Outil `tools/lieux/commun/annexe.py` : `garde`, `ferme`, `boutiques`, `coupe.murs`, `coupe.large_murs`, `coupe.au_dela`, boîtes tournées, sol taillé sur les bords des boîtes (près d'elles seulement : taillé sur toute la nappe, `vignon` prenait 1 172 triangles), barrière facultative ou tournée, copies au-delà d'une porte ôtées, lot vidé retiré avec ses modèles.
+- Fiches : `tronchet` (`carrefour`, `blocs` 1, trois annexes), `vignon` (`liens`, deux annexes), `mathurins` (une annexe). `CARREFOUR.textures` 88 → 88,5 Mio (88,38 mesurés). Exceptions `catalogue` de `mathurins` et `vignon` retirées.
+- Coutures : à l'est, le sol au plan x = 13,5 des deux portes de `vignon`, les murs à x = 14,7 ; à l'ouest, le plan de la porte en biais de `mathurins`, les murs 1 m au-delà, et x > -15 hors de la bouche.
+- Essai : `lieu.test.mjs`, « T607 » : la somme de chaque carrefour avec les vrais paquets, voisins hors du jeu compris (le cas de `t582-carrefour.test.mjs` cherchait les vrais lieux dans le catalogue d'essai et n'avait jamais tourné).
+- Sonde hors dépôt (catalogue ouvert le temps de la sonde) : chiffres dans `docs/lieux/rues-liaison.md`, « T607 ». Premier essai : un panneau de devanture restait à l'angle de la bouche de la rue Vignon (coupé au nu du mur) : `boutiques`.
+- Non fait : suite vitest entière, essais de rendu (`regression`, `ab`, `perf`, `multi`), mesure du temps d'image, iPhone.
 ## T617 : lieu `clichy` (rue d'Amsterdam haute et place de Clichy), 27 déc. 2026
 
 Premier jet hors du jeu : fiche `croisee` en repère tourné, paquet `clichy-v1`, monument Moncey (`commun/moncey.py`, pièce `moncey`, d'après la vue Panoramax a637d124), voitures garées, `notables.json`, `docs/details-clichy.md`, commerces dans `commerces.md`. `lieu.mjs clichy` OK. Suites de rendu et vitest entier non lancés. Reste : Wepler, cinéma, édicule, immeuble moderne et angle rose, commerces dessinés, raccord à `amsterdam`, T611.
@@ -7758,6 +7862,67 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - **Vérifié** : `npx tsc --noEmit`, `npx vitest run test/t633-opencities.test.mjs test/carte.test.ts test/lieux.test.mjs`, `node test/docs.mjs`. **Non lancé** : le vitest entier, toute suite de rendu ; deux sondes courtes `lieu.mjs --vue` (41 s chacune) pour la planche avant/après.
 - **Non vérifié** : l'exactitude des hauteurs (même source que notre tableau Haussmann) ; `docs/domaines/decor.md`, `tests.md` et `jeu.md` lus par sections seulement.
 - **Reste** : B929, dessiner la corniche à la hauteur mesurée, avec le vrai nombre d'étages, au lieu d'étages fixes de 3,1 m.
+## T609 : boulevard Malesherbes, règles rouges des deux portes (27 déc., pas fini)
+
+- Détail, mesures et reste : `docs/lieux/malesherbes.md` et `madeleine.md`, « T609 » ; `moteur.md`, « Gate annexes ».
+- `tools/lieux/commun/voisin.py`, `raccorder` : les lots de copies `i-…` ne donnent plus de tronc lointain (602 potelets du boulevard en avaient un : 5 424 triangles de volumes dans l'annexe de la Madeleine, 849 après) ; champ `troncs_plats`.
+- `malesherbes` v5 : aire du débouché (trois boîtes), barrière du lien au bord de l'aire (recul 2,8), deux noms de T604. `marche-corps` 257 → 0, `marche-mur-invisible` 9 → 0. Reste rouge : `catalogue` (T608).
+- Annexes v2 : `madeleine` 61 129 → 56 548 triangles, `marche-corps` 3 → 0, 46 appels (exception) ; `augustin` avec houppiers (211 triangles) et troncs, 59 572 triangles, 42 appels (exception). `pixels` 400 → 2000 dans l'annexe d'`augustin` pour tenir les triangles : ses murs lointains passent de 404 à 229 triangles, pas de trou vu sur les deux vues fermées.
+- Trouvé, pas corrigé : clôture pleine d'`augustin` en travers de sa porte du boulevard (solide de 23,8 m, 1 m de haut). Étages des n° 21-23 et de la banque moderne : pas faits.
+- Essais : `t609-malesherbes.test.mjs` (neuf), `t601-malesherbes.test.mjs` (barrière au bord de l'aire). Sonde de 9 vues aux deux portes : 39 à 87 appels, 55 131 à 165 864 triangles, 0 erreur de page. Non lancés : suite de rendu, vitest entier.
+- `t556-raccord.test.mjs` suivait l'état d'avant T601 : 276 solides (six boîtes de chaînes parties avec la coupe), les triangles de sol que la vue lointaine de `royale` garde au-delà de la porte du boulevard, et l'exception d'appels de la place (seule exception de budget admise, 55 au plus). `royale` n'a pas été rebâti : sa vue de la place date d'avant la coupe.
+## T672 : bouche de la rue Vignon, même dessin fermé et ouvert (27 déc.)
+
+- Fiches : `tronchet` v19 (`maisons_fixes` pour trois fronts de la rue Vignon ; annexe `vignon-vignon` : boîtes `retirer` coupées à la couture, 38,37 m depuis le coin nord, allongées à 90 m, `oter` pour les toits au sud, `boutiques` retiré) ; `vignon` v7 et `mathurins` v6 (`oter` dans l'annexe vers `tronchet`).
+- Outils : `brouillon.py` (`style.maisons_fixes`), `boutiques_vignon.py` (`PLACETTE` : le front de la placette suit `MAISONS`), `annexe.py` (matériaux et textures d'un lot vidé).
+- Essai `client/test/t672-bouches.test.mjs`, 4 cas ; sur les paquets d'avant : « tronchet, 3 m : 0 mur », « tronchet-boutiques-soleil : 385 triangles partis », `z-platane` présent.
+- Lancé : `npm run check -- --lieu tronchet vignon mathurins` (tsc, docs, lieu, zones 239/239), `t582-carrefour`, `t600-annexes`, `lieux`, `t590-vignon`, `t599-vignon` (58/58), `lieu.test.mjs -t T607` (1/1). Sonde hors dépôt, catalogue ouvert puis refermé : chiffres dans `docs/lieux/rues-liaison.md`, « T672 ».
+- Relevés : copiés d'un ancien arbre de travail, rien téléchargé ; la construction de `tronchet` a cherché une photo d'écorce en ligne, refusée, et a repris l'écorce du paquet `royale` comme elle le prévoit.
+- Non fait : suite vitest entière, essais de rendu (`regression`, `ab`, `perf`, `multi`), temps d'image, iPhone ; la sonde n'a pas été refaite après la dernière correction de deux maisons du fond du bout fermé.
+
+## T671 : `pepiniere`, l'îlot au nord de la rue du Rocher vu de la cour de Rome (27 déc.)
+
+- Cause : la plaque de T606 n'était pas un pignon de `pepiniere` mais celui que `havre` dresse entre deux maisons de son front de la rue de Rome (triangles de 85 m², de 12 à 26,1 m, `havre-pierre-b`) ; la découpe par centre cachait 17 m des 22,7 m de la première maison. Trouvé en listant les grands triangles debout des deux paquets et de l'annexe, non sur les images.
+- `pepiniere` v6 : `style.pans` (front de 22,7 m, calé sur la maison de `havre`), `style.fronts_au_voisin` (les 4,8 m du relevé), cinquième contour `oter` (faux front de gare en travers de la rue de Rome). `havre` v15 : septième contour `oter` (la maison entière), `zone` de la vue lointaine de 20 à 70 m, `pixels` 700 à 1000. Aucun outil commun ni moteur touché.
+- Ordre de construction : `lieu.py pepiniere`, `havre-v13.txt` de l'historique copié sous le nom v15 puis `lieu.py havre --annexes` (découpe d'un paquet entier, pas d'un paquet déjà coupé), `lieu.py pepiniere` de nouveau quand sa découpe change. Le relevé de `pepiniere` vient d'un autre arbre de travail ; celui de `havre` n'existe nulle part.
+- Mesures : `pepiniere` 1 599 764 octets, 51 597 triangles au pire, 30 appels ; `havre` 1 986 296 octets, 59 735 triangles au pire, 40 appels ; annexes 93 184 et 99 708 octets, 0,42 et 0,55 Mio.
+- Essais écartés : `zone` à 70 m avec `pixels` 700, 60 046 triangles au pire (plafond 60 000) ; quatre potelets ôtés par `retirer`, 12 cases d'arrêt sans dessin.
+- Essai : `t606-cour-de-rome.test.mjs`, un cas de plus : l'aire de façade peinte tournée vers la cour sur ces 22,7 m dépasse la moitié de celle que `havre` y dessine porte fermée, `havre` montré n'y garde rien de son paquet et garde la maison suivante entière, et sa vue lointaine porte cette façade porte fermée.
+- Non corrigé : raccord de la pointe entre la rue de Rome et la rue Saint-Lazare (`docs/lieux/pepiniere.md`, « T671 »).
+
+## T675 : `pepiniere` et `havre`, la pointe de l'îlot entre la rue de Rome et la rue Saint-Lazare (27 déc.)
+
+- Cause : un immeuble du relevé dessiné par les deux paquets, sa face ouest coupée vers y 1084 par le partage du carrefour (`oter` des deux fiches) ; l'angle sud arrondi sans façade montrait le noyau de l'immeuble (`pepiniere-volumes`, deux faces de 3,4 et 2,5 m, 22,7 m de haut). Trouvé en dessinant le plan des triangles debout des deux paquets, gardés et coupés.
+- `pepiniere` v7 : `style.pans` + [-212.5, 1070.3, -210.9, 1065.1] (pan coupé de 5,44 m), sixième contour `oter` [[-215.2, 1086.62], [-213.67, 1069.94], [-203.91, 1070.83], [-205.44, 1087.52]]. `havre` v16 : sixième contour `oter` remplacé par trois (le même moins cette maison). Aucun outil commun ni moteur touché.
+- Ordre : `havre-v13.txt` de l'historique (`be5fd2df`) copié sous le nom v16, `lieu.py pepiniere`, `lieu.py havre --annexes`, `lieu.py pepiniere` (1 min 6 s la construction entière).
+- Mesures : `pepiniere` 1 600 592 octets, 51 472 triangles au pire, 30 appels, annexe 93 060 octets et 0,42 Mio ; `havre` 1 986 264 octets, 59 760 triangles au pire, 40 appels, annexe 98 536 octets et 0,54 Mio.
+- Essai : `t606-cour-de-rome.test.mjs`, cas T675 (aire de la face et du comble mesurée sur le paquet entier de `havre` : 681,33 m² de mur) ; sur les paquets d'avant il échoue (`havre` à portée n'en gardait que 378,46 m²).
+- Écarté : donner la face à `pepiniere` (plus belle, en relief) : la vue lointaine de `havre` ne voit pas la pointe depuis la cour de Rome et n'emporte pas les devantures ; `havre` n'a pas les triangles.
+- Non corrigé : `havre` seul, porte fermée, vu de la cour : le pan manque à sa vue lointaine, un triangle flotte (`docs/lieux/pepiniere.md`, « T675 »).
+
+## T673 : boulevard Malesherbes, traversé à pied aux deux bouts (27 déc., pas fini : voitures garées au débouché)
+
+- `augustin` v11, annexe v3 : la clôture de la porte du boulevard (56 triangles, 1 solide) part avec la coupe (`retirer` tourné, `coupe.marge` 0). `malesherbes` v6 : `Malesherbes.fermer_rue` ne ferme plus le débouché de la Madeleine (41 solides de moins : 16 barrières, 25 potelets). Annexe de la Madeleine v3 ; `madeleine` v6 inchangé à l'octet.
+- Essais : `t601-malesherbes` (clôture ôtée ; débouché libre, rouge sur le paquet d'avant : 39 solides en travers), `t556-raccord` (sol jugé par recouvrement, témoin ; solides de chaînes attendus absents). Exception `catalogue` de `malesherbes` (`sansPlace` au lien).
+- Sonde aux touches (rendu logiciel, une fois) : à pied Concorde → Madeleine → boulevard → Saint-Augustin → retour → rue Tronchet → rue Royale, aucune attente à une barrière, 137 appels et 330 960 triangles au plus, 0 erreur de page. En voiture : arrêt en (-56,5 ; 509,5) contre deux voitures garées de la place, en travers du débouché ; le reste n'a pas été roulé.
+- `npm run check -- --lieu malesherbes madeleine augustin royale` : vert (4 étapes, 293 essais sur 293). Au premier passage, `relais.test.mjs` (T194, voies) a échoué une fois, machine chargée, puis est passé seul (19 sur 19) et au second passage : non expliqué.
+- Détail, vues, grue de l'horizon et reste : `docs/lieux/malesherbes.md`, « T673 ».
+
+## T678 : débouché du boulevard Malesherbes libre de voitures garées, grue repliée dès la rue Royale (27 déc., boucle en voiture pas finie)
+
+- **Paquet** : `madeleine` v7, 2 004 348 octets ; `style.debouches` `[[-64.3, 497.4, 562.9]]` ouvre le trottoir ouest dans `sim.trottoirs` (`deboucher`, `tools/map/zones_madeleine.py`). Annexe `madeleine-malesherbes-v3` refaite, identique à l'octet. Construction : 4 min 34 s (paquet et annexe). Le relevé `royale.osm` vient d'un autre arbre de travail ; l'écorce des platanes est relue dans `royale-v26` (photo injoignable d'ici).
+- **Essai** `client/test/t678-debouches.test.mjs` : pour chaque porte de `PORTES` (20), largeur lue dans les aires des deux lieux, puis aucune voiture de `garer` en travers (plus de 20° avec la normale) à moins de 10 m du plan, ni aucun rond à moins de 1,25 m de lui. Témoin : les deux morceaux du trottoir recollés, au moins 4 voitures en travers. Sur v6 : 6 voitures à 6,0 m.
+- **Grue** : `GRUE_Y` 280 (`client/src/lointain.ts`). `t252.test.ts` : de tout point de la bande du seuil, le sommet de la carte passe 1,08 m sous les 17 m déclarés des murs de la rue Royale (œil à 3,4 m contre le mur est) ; témoins : aucun mur autour de 800, marge négative à 400 (-4,28 m). Sur la place, les indices du panorama ne bougent pas.
+- **`t556-raccord`** : pignon du nord du débouché admis par son plan (détail : `docs/lieux/madeleine.md`, « T678 »).
+- **Contrôle** : `npm run check -- --lieu madeleine malesherbes royale tronchet` : tsc, docs, lieu (4 lieux OK), zones 290/290 essais. Ni suite de rendu ni vitest entier.
+- **Sonde** : entrée du boulevard en voiture sans arrêt ; arrêt en (-347,2 ; 752,8) dans `malesherbes`, voiture renvoyée à (27 ; -44) ; le reste de la boucle n'a pas été roulé.
+## T674 : boulevard Malesherbes, immeubles modernes (27 déc.)
+
+Détail : `docs/lieux/malesherbes.md`, « T674 ». `malesherbes` v7 : trois parcelles sorties des rangées haussmanniennes (`parcelles`, `v_verre`, `v_banque`, `v_sedille`, classe `Pan` dans `tools/lieux/commun/boutiques_malesherbes.py`), `fronts_par_immeuble`. 1 787 020 octets, 42 490 triangles au pire, 38 appels, textures 23,5 Mio. Test `t674-malesherbes.test.mjs`. Rendu regardé sur 62 vues de marche et 9 vues avant/après ; aucune suite de rendu, vitest entier non lancé.
+
+## T681 : boulevard Malesherbes, dernière passe avant relecture (27 déc.)
+
+Détail : `docs/lieux/malesherbes.md`, « T681 ». `malesherbes` v8 (1 826 296 octets, 45 962 triangles au pire, 38 appels, 23,5 Mio, 838 solides). Hôtel Sédille redessiné d'après la photo : mur percé (`_mur`), 19 baies en creux de 0,30 à 0,36 m (`_baie`), encadrements, balcon sur consoles, frontons, attique, corniche à modillons, lucarnes ; glaces de l'immeuble de verre assombries et dégradées (0,18 du blanc contre 0,34), hall meublé (`_hall`), toit ; pan coupé de la banque au soubassement moderne (`pan`), ses étages et le retour sur la rue de côté restés murs nus (pas fini) ; mutuelle ramenée à 14,5 m (nom dit une fois) ; cinq devantures neutres sur le front nord-est en retrait et `maisons_fixes` sur 12 fronts des rues de côté. Annexes `madeleine-malesherbes-v4` (344 552 octets) et `augustin-malesherbes-v4` (283 832 octets), paquets principaux des voisins inchangés. Écarts expliqués : 862 à 838 solides = 24 potelets de pied de façade côté sud-ouest ; 39 à 48 appels à la même pose = passants et voitures de la prise (41 et 41 sur v8). Test `t681-malesherbes.test.mjs`. Non vérifié : iPhone, temps d'image, suite de rendu, vitest entier, nuit, immeuble de verre vu de derrière et d'en haut.
 ## T662 : `havre`, de la place pour le raccord à l'est (27 déc. 2026)
 
 - Paquet `havre` v14 : `style.fondre` de la fiche verse cinq maillages dans leur voisin de même matériau (`boutiques-relief` et `mobilier1` dans `mobilier2`, `murs-a`, `murs-dos-a`, `volumes1` dans leur moitié b). Aucun code changé. 38 appels au pire à 33 ; 59 806 triangles au pire inchangés ; 1 985 824 octets à 1 969 452 ; textures 21,2 Mio inchangées.
@@ -8086,6 +8251,10 @@ Détail : `docs/lieux/garnier.md`, « T626 ». Périmètre resserré par l'orche
 - `carte.test.ts` : 4 cas rouges depuis l'ouverture (33 verts sur 8c72b552 et sur origin/main). La carte va jusqu'à y = 2 075, les noms du sud ne tenaient plus. Ouverture inchangée (tout le monde à l'écran) : un nom sans place, ou qu'un rond effaçait, va au plus proche libre au bout d'un trait (`placer`, côté 5), case gardée d'une image à l'autre. 33 verts, aussi dans une fusion jetable avec origin/main (06c24e2e : `lazare`, `garnier`). Vu à 844 × 390 et 568 × 320 (rendu logiciel). « Rue d'Amsterdam » est écrit deux fois (un nom dans chacune des fiches `amsterdam` et `clichy`).
 - `t550-portes` : mur invisible réel, porte fermée. La porte d'`amsterdam` est en biais : l'aire de `havre` finit à 0 m d'un côté de l'axe et à 3,45 m de l'autre ; le frein visait 3,45 et le coin de la voiture tapait avant. `shared/portes.ts` mesure le bord sur 1 m de chaque côté (seule porte changée, mesuré sur toutes). Le témoin sans frein de cette porte n'est qu'un choc de biais (7,7 m/s) : seuil 6 pour elle seule, 20 pour les autres.
 
+## T684 : fusion de `main` dans les rues de liaison (27 déc.)
+
+Détail : `docs/lieux/rues-liaison.md` et `havre.md`, « T684 ». Moteur : le seul conflit (`pasZones`) garde `roule` (T625) et le choix du carrefour puis `repartir` (T582, T608). `brouillon.py` garde `maisons_fixes` (T672), `ordonnance` et `vitrines` (T62x). `t494` attend `ZONES_PROTO` 11 (10 chez `main`, « au moins 8 » chez nous), `t582-carrefour` « au moins 11 » (9 exact avant). `zones.md` resserré sous 16 000 octets. `B909` désigne deux lignes du plan depuis avant cette fusion.
+
 ## T694 (Champs) — carte ouverte près du joueur, fusion de main, papiers (27 déc. 2026, branche `claude/dazzling-shannon-8m43oy`)
 
 - **Numéro en double** : cette tâche portait le numéro 690, que `main` a donné à la place Vendôme (`t690-vendome.test.mjs`) ; renommée T694 (T695). B1005 est à `main`.
@@ -8101,3 +8270,8 @@ Détail : `docs/lieux/garnier.md`, « T626 ». Périmètre resserré par l'orche
 - `ZONES_PROTO` 11 ; `proto` 11 pour `rondpoint`, `elysees`, `georgev`, `etoile` (catalogue régénéré, aucun paquet rebâti) ; `vendome` reste à 10. Raison : un serveur déployé depuis `main` dit 10 et arrête les positions à 2 000 m.
 - Essai `t695-niveau.test.mjs` (vrais paquets, vrai moteur) : à 10, `vendome` s'ouvre, `rondpoint` reste au repos, sa barrière visible ; à 11 les deux s'ouvrent. Le relais lui-même n'est pas dans cet essai (`relais.test.mjs` vérifie `z`).
 - Comptes d'étapes de `t550-conduite` : une étape par image (`imageZones(true)`), lieu seul au catalogue, images comptées pendant l'état `chantier`. Mesurés : champs 3 765, rondpoint 3 389, elysees 1 101, georgev 1 092, etoile 1 677, rivoli 2 071, vendome 2 103 ; même mesure sur `garnier` : 2 270 (table : 2 350). Essai de mesure jetable, non gardé.
+
+## T684, troisième tour : PR #288 (rue d'Amsterdam, place de Clichy)
+
+`main` fusionné dans la branche des rues de liaison. Moteur : les blocs à `portee` (`main`) et les annexes / `cadrerZones` (nous) sont gardés tous deux, dans le jeu et dans `test/lieu/regles.mjs`. Rangs 26 à 29, `ZONES_PROTO` 13. Paquets : `augustin` v12, `tronchet` v20, `havre` = v17 de `main` (porte vers `pepiniere` laissée : 43 appels au lieu de 38 ; `t606-cour-de-rome` retiré, dans l'historique à 6d704ee6). `cadrerZones` passe avant `regarderDevant` dans `jeu/rendu.ts` (`t263` l'exige juste avant le tracé ; il échouait déjà sur la branche). Sonde (rendu logiciel, `zones=1&proches=0&hd=0`) à huit endroits de la Madeleine à la cour de Rome : 33 à 136 appels, aucune erreur de page. Non vérifié : iPhone, temps d'image, `multi`, `regression`.
+

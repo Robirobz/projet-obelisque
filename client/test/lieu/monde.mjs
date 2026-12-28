@@ -5,15 +5,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import * as THREE from 'three';
-import { nomPaquet, ZONES } from '@shared/zones';
+import { ANNEXE, cleAnnexe, nomPaquet, paquetAnnexe, ZONES } from '@shared/zones';
 import * as Lieux from '@shared/lieux';
 import { boxU, boxV, fermerZone, GRILLE, halfX, halfY, ouvrirZone, PORTE_MIN, staticGap, STATICS, stepClosures } from '@shared/world';
 import { WALKER_R } from '@shared/walker';
 import { asseoir } from '@shared/comportements/assis';
-import { garer, peupler } from '@shared/comportements/vie-zones';
+import { garer, passagesPeints, peupler } from '@shared/comportements/vie-zones';
 import { siegesDe } from '@shared/siege';
 import { OSM_REF } from '@shared/map-data';
 import { deBase64, decompresser, lirePaquet, MODELES_PLACE } from '../../src/zones/paquet';
+import { joindreAnnexe } from '../../src/zones/annexes';
 import { buildLointain } from '../../src/lointain';
 import { PLIS, riveLoin } from '../../src/decor/rive-loin';
 import { vendomeLoin } from '../../src/decor/vendome-loin';
@@ -26,15 +27,38 @@ export const PAS = 0.25, DT = 1 / 60;
 export const HORS_JEU = 'HORS_JEU' in Lieux ? Lieux.HORS_JEU : [];
 const DOSSIER = path.resolve(import.meta.dirname, '../../public/zones');
 
-/** Catalogue et paquet d'un lieu, lus comme la page les lit. */
-export async function charger(nom) {
+/** Catalogue et paquet d'un lieu, lus comme la page les lit. `avecAnnexes` faux (T684) : le paquet principal entier, comme le jeu le
+ *  dessine tant qu'aucun voisin n'est montré (les devantures qu'un voisin redessine y sont encore). */
+export async function charger(nom, avecAnnexes = true) {
   const cat = [...ZONES, ...HORS_JEU].find(z => z.nom === nom);
   if (!cat) throw new Error(`lieu inconnu : ${nom} (catalogue : ${[...ZONES, ...HORS_JEU].map(z => z.nom).join(', ')})`);
   const fichier = path.join(DOSSIER, nomPaquet(cat));
   const texte = fs.readFileSync(fichier, 'utf8');
   const brut = await decompresser(deBase64(texte));
   // `gzip` : ce que le téléphone télécharge, le site servant ces fichiers de texte compressés (niveau 6, celui d'un serveur ordinaire)
-  return { cat, paquet: Object.assign(lirePaquet(brut.slice(), cat, texte.length), { gzip: zlib.gzipSync(texte, { level: 6 }).length }), relire: () => lirePaquet(brut.slice(), cat, texte.length) };
+  // T600 : avec ses annexes (voisins au catalogue ou hors du jeu), tel qu'il est dessiné à leur portée
+  const annexes = await Promise.all(((avecAnnexes && cat.annexes) || []).filter(a => [...ZONES, ...HORS_JEU].some(z => z.nom === a.voisin)).map(a => lireAnnexe(cat, a)));
+  const joindre = () => {
+    const p = lirePaquet(brut.slice(), cat, texte.length);
+    p.annexes = annexes.map(x => ({ ...x.info }));
+    for (const x of annexes) joindreAnnexe(p, x.info.cle, x.relire());
+    // les bouts fermés que les annexes remplacent ne sont pas dessinés à leur portée
+    const la = new Set(annexes.map(x => x.info.cle));
+    for (const m of p.mailles) if (m.coupes) {
+      let o = m.idx.length - 3 * m.coupes.reduce((n, c) => n + c[1], 0); const garde = [...m.idx.slice(0, o)];
+      for (const [cle, n] of m.coupes) { if (!la.has(cle)) garde.push(...m.idx.slice(o, o + 3 * n)); o += 3 * n; }
+      m.otes = Object.fromEntries(m.coupes.filter(c => la.has(c[0]))); m.idx = new m.idx.constructor(garde);
+    }
+    return p;
+  };
+  return { cat, paquet: Object.assign(joindre(), { gzip: zlib.gzipSync(texte, { level: 6 }).length }), relire: joindre };
+}
+async function lireAnnexe(cat, a) {
+  const paq = paquetAnnexe(cat.nom, a), texte = fs.readFileSync(path.join(DOSSIER, nomPaquet(paq)), 'utf8'), brut = await decompresser(deBase64(texte));
+  const relire = () => lirePaquet(brut.slice(), paq, texte.length), v = [...ZONES, ...HORS_JEU].find(z => z.nom === a.voisin);
+  // la porte : celle du voisin enfant, la mienne s'il est mon parent, sinon le lien
+  const porte = (!a.porte && (v.parent === cat.nom ? v : cat.parent === v.nom ? cat : null)) || [...(v.liens ?? []).filter(l => l.avec === cat.nom), ...(cat.liens ?? []).filter(l => l.avec === v.nom)].find(l => l.nom === a.porte);
+  return { relire, info: { cle: cleAnnexe(a), voisin: a.voisin, x: porte.x, y: porte.y, portee: a.portee ?? ANNEXE.PORTEE, octets: texte.length, gpu: relire().gpu } };
 }
 
 // faux canevas : le lointain et les palais de la place se construisent sans navigateur (leurs textures ne sont pas lues ici)
@@ -80,7 +104,7 @@ export function monter(cat, paquet) {
   const sim = paquet.sim;
   const sieges = siegesDe(sim, paquet.vie, paquet.inst), assis = asseoir(sim, paquet.vie, paquet.inst);
   const solidesPaquet = sim.solides.slice();
-  const garees = garer(sim, paquet.vie, cat);
+  const garees = garer(sim, paquet.vie, cat, passagesPeints(paquet.mailles));
   const peuple = peupler(sim, paquet.vie, cat);
   ouvrirZone(sim, cat.porte); for (let i = 0; i < 90; i++) stepClosures([], DT);
   // copies : les lisses et le portail changent leurs boîtes en se refermant

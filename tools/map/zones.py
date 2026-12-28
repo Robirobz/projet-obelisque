@@ -162,6 +162,7 @@ def paquet(nom, version, sim, vie, mailles, textures, mats, inst=()):
         if pl: decr[-1]['plans'] = 1
         if d.get('portee'): decr[-1]['portee'] = d['portee']                      # T283 : n'est plus dessiné au-delà (m du joueur à sa boîte)
     for t in textures:
+        if not (t['l'] > 0 and t['h'] > 0 and len(t['data'])): raise SystemExit('%s : texture vide : %s (%d × %d)' % (nom, t['nom'], t['l'], t['h']))      # T706 : une feuille coupée à côté de sa voisine donnait un sol bleu, sans rien dire
         dtex.append({'nom': t['nom'], 'l': t['l'], 'h': t['h'], 'c': t['c'], 'o': octets(b''.join(t['data'][k::t['c']] for k in range(t['c'])) if t.get('plans') else t['data']), 'rep': t.get('rep', 0), 'aniso': t.get('aniso', 1), 'srgb': t.get('srgb', 0), 'type': t.get('type', '')})
         if t.get('plans'): dtex[-1]['plans'] = 1                                   # T271 : canaux rangés l'un après l'autre (un quart de moins une fois comprimé)
     doc = {'v': 2, 'nom': nom, 'version': version, 'source': "© les contributeurs d'OpenStreetMap (ODbL)", 'sim': sim, 'vie': vie, 'tex': dtex, 'mats': mats, 'mailles': decr}
@@ -196,6 +197,7 @@ def main():
         if 'repere' in z.get('style', {}):                                        # T385 : lieu dessiné dans son repère tourné
             import zones_outils; from repere import RepereLieu
             zones_outils.tourner_soleil(RepereLieu(*z['style']['repere']).a)
+            if 'rasant' in z['style']: zones_outils.raser(z['style']['rasant'])       # T602 : rue dans l'axe du soleil
         import importlib; module = importlib.import_module(z.get('constructeur', 'brouillon'))   # `brouillon`, ou `croisee` (T387)
         globals()[nom] = lambda s, P: module.construire(nom, zones[nom])
     sim, vie, mailles, textures, mats, releve, *reste = globals()[nom](src, projection())

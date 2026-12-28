@@ -25,6 +25,8 @@ Décision du propriétaire (26 déc.), après les grands magasins du boulevard :
 - **`boutiques_georgev.py` (T624)** : ceux du lieu `georgev`, même principe ; les commerces déjà nommés ailleurs y gardent leur enseigne.
 - **`boutiques_rondpoint.py` (T625)** : les commerces du Rond-Point, posés par point sur des murs en biais (`[[x, y], longueur, clef]`).
 - **`boutiques_est.py`, `siege_banque.py` (T569)** : façade de grand magasin à marquise et à bannières, siège de banque ; `LOIN` met un nom en grand sur l'entresol quand on ne voit la boutique que de 30 m. Clef de fiche : `style.commerces_est`. **`boutiques_garnier.py` (T622)** : les lignes d'un lieu ajoutées aux tables à l'import, sans toucher `boutiques.py` (aucun autre paquet périmé).
+- **Un fichier par rue de liaison (T586)** : `boutiques_pepiniere.py` ajoute ses clefs `p-…` aux tables à l'import, depuis le constructeur du lieu (`pepiniere.py`) ; aucun fichier commun édité.
+- **Un fichier par lieu (T590)** : `boutiques_vignon.py` tient ses commerces en une table (`LISTE` : rue, côté, mètres le long de l'axe, façade, clef, nom, métier, rang, teinte) et se déclare constructeur du lieu ; il récrit lui-même `style.commerces`. Volumes et relief dans le mobilier, deux blocs texturés à portée : 20 appels pour 135 devantures.
 - Un **mât** du relevé peut tomber devant un nom : l'essai `t553-commerces` le voit à moins de 1,5 m du mur ; le glisser entre deux boutiques (`mats_cap`).
 - Vitrines profondes (1,3 m) pour 3 à 10 commerces par lieu, les autres à 0,9 ou 0,6 m. Deux voisines jamais pareilles.
 - Les vitrines blanchissent côté soleil : fond soutenu derrière des objets clairs. Un commerce à drapeau garde 55 cm libres de chaque côté du nom.

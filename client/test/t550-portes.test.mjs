@@ -12,7 +12,7 @@ import { CHOC_V } from '@shared/explosion';
 import { COTES, partPermise, surBarriere } from '@shared/portes';
 import { fermerZone, LANES, ouvrirZone, staticGap } from '@shared/world';
 import { GENS } from '@shared/comportements/enfants';
-import { boiteAire, nomPaquet, PORTES, ZONES } from '@shared/zones';
+import { boiteAire, CHARGES_MAX, dansZone, nomPaquet, PORTES, ZONES } from '@shared/zones';
 import { approche, chemin, REGLES } from '../src/zones/cycle';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
 import { brancher, DT, H, poser, rouler, zone } from './t550-conduite.mjs';
@@ -26,7 +26,8 @@ describe('aux portes ouest, Madeleine, Tronchet et Havre, dans les deux sens', (
   for (const v of [8, 14, 34]) it(`à ${v} m/s : aucun choc${v === 8 ? ', porte toujours ouverte' : v === 14 ? ', porte ouverte sauf après deux virages' : ''}`, async () => {
     for (const T of TRAJETS) {
       const s = await poser(...T.depart, v, T.chaine), r = await rouler(s, T.points, v, { porte: T.porte });
-      expect([T.nom, r.chocs, r.arrive]).toEqual([T.nom, [], true]); expect(r.lieux).toBeLessThanOrEqual(2);
+      expect([T.nom, r.chocs, r.arrive]).toEqual([T.nom, [], true]); // T582, T608 : aux carrefours (Madeleine, Tronchet, Haussmann) les voisines chargent ensemble, ailleurs deux lieux
+      expect(r.lieux).toBeLessThanOrEqual(CHARGES_MAX);
       if (v === 8 || (v === 14 && !VIRAGE.includes(T.nom))) { expect([T.nom, r.frein]).toEqual([T.nom, 1]); if (!T.coude) expect(r.vmin, T.nom).toBeGreaterThan(v * 0.9); }
       // un paquet n'est demandé qu'une fois
       expect(new Set(H.demandes).size, `${T.nom} : ${H.demandes}`).toBeGreaterThanOrEqual(H.demandes.length - 1);
@@ -39,7 +40,11 @@ describe('devant une barrière fermée', () => {
   const approcher = (k, cote, v, c, retenue) => {
     const p = COTES[k][cote], ici = cote ? PORTES[k].b : PORTES[k].a;
     if (ici >= 0) ouvrirZone({ nom: 'essai', aire: ZONES[ici].aire.map(boiteAire), solides: [], trottoirs: [] }, -2);
-    const s = makeCar(p.x - p.nx * 36, p.y - p.ny * 36, Math.atan2(p.ny, p.nx), c === MOTO_CAR); s.vx = p.nx * v; s.vy = p.ny * v;
+    // T608 : l'élan est pris dans l'aire du lieu : à la porte du boulevard Malesherbes, à 39 degrés de la rue, 36 m droit derrière elle tombent
+    // hors de la chaussée, et la voiture y heurtait le bord avant la barrière
+    let elan = 0; while (elan < 36 && (ici < 0 || dansZone(p.x - p.nx * (elan + 1), p.y - p.ny * (elan + 1), 0, ZONES[ici].aire.map(boiteAire)))) elan++;
+    expect(elan, `élan ${ZONES[PORTES[k].b].nom} ${cote}`).toBeGreaterThanOrEqual(20);
+    const s = makeCar(p.x - p.nx * elan, p.y - p.ny * elan, Math.atan2(p.ny, p.nx), c === MOTO_CAR); s.vx = p.nx * v; s.vy = p.ny * v;
     let pire = 0;
     for (let i = 0; i < 480; i++) {
       if (retenue) { const f = partPermise(s.x, s.y, s.vx, s.vy, ecartV(s) + rayonV(s), [p], DT); s.vx *= f; s.vy *= f; }

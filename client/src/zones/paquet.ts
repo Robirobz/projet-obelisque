@@ -8,7 +8,7 @@ import type { SolidShape } from '@shared/world';
 /** Un maillage cuit hors ligne, dans le repère du rendu. Ses attributs (nom → tableau et nombre de composantes) sont ceux de la
  *  géométrie de la place qui porte le même matériau : sans cela le programme ne serait plus le sien. `ombre` : reçoit l'ombre
  *  dynamique ; `ordre` : ordre de rendu. */
-export interface MailleZone { /** T192 : modèle d'instances, en coordonnées locales, jamais dessiné seul. */ modele: boolean; nom: string; mat: string; att: Record<string, { a: Float32Array; t: number }>; idx: Uint16Array | Uint32Array; tri: number; ombre: boolean; ordre: number; /** T283 : portée (m, du joueur à sa boîte) au-delà de laquelle il n'est plus dessiné. */ portee?: number }
+export interface MailleZone { /** T192 : modèle d'instances, en coordonnées locales, jamais dessiné seul. */ modele: boolean; nom: string; mat: string; att: Record<string, { a: Float32Array; t: number }>; idx: Uint16Array | Uint32Array; tri: number; ombre: boolean; ordre: number; /** T283 : portée (m, du joueur à sa boîte) au-delà de laquelle il n'est plus dessiné. */ portee?: number; /** T600 : les derniers triangles des indices, [clé d'annexe, nombre] : le bout fermé qu'elle remplace (annexes.ts). */ coupes?: [string, number][]; /** T600 : clé de l'annexe d'où vient ce maillage. */ annexe?: string }
 /** Une texture du paquet : octets bruts (`c` canaux de 8 bits, ligne 0 en bas) ou image encodée (`c` = 0, `type` MIME, ligne 0 = v 0). */
 export interface TexZone { nom: string; l: number; h: number; c: number; data: Uint8Array; rep: boolean; aniso: number; srgb: boolean; type: string }
 /** Un matériau de la zone : celui de la place nommé `base`, avec d'autres textures (propriété du matériau ou uniforme posé par son
@@ -40,7 +40,7 @@ interface Doc {
   sim: { aire: number[][]; solides: { x: number; y: number; hw: number; hh: number; tag: string; z: number; ca?: number; sa?: number }[]; trottoirs: [number, number][][] };
   tex: { nom: string; l: number; h: number; c: number; o: [number, number]; rep: number; plans?: number; aniso: number; srgb: number; type: string }[]; mats: MatZone[];
   inst?: { nom: string; modele: string; mat?: string; ombre?: number; large?: number; teinte?: TeinteArbre; tons?: [number, number]; niveaux?: [string, number][]; poses: [number, number] }[];
-  mailles: { modele?: boolean; plans?: number; portee?: number; nom: string; mat: string; att: Record<string, [number, number, number]>; idx: [number, number]; u32: boolean; tri: number; ombre: number; ordre: number }[];
+  mailles: { modele?: boolean; plans?: number; portee?: number; coupes?: [string, number][]; nom: string; mat: string; att: Record<string, [number, number, number]>; idx: [number, number]; u32: boolean; tri: number; ombre: number; ordre: number }[];
 }
 
 export function deBase64(t: string): Uint8Array {
@@ -63,7 +63,7 @@ export async function decompresser(fichier: Uint8Array): Promise<Uint8Array> {
   return inflateRaw(fichier.subarray(6, fichier.length - 4), taille);
 }
 /** Lit le contenu décodé. Tout écart au format lève une erreur : la zone reste fermée. */
-export function lirePaquet(brut: Uint8Array, cat: ZoneCat, octets = 0): PaquetZone {
+export function lirePaquet(brut: Uint8Array, cat: Pick<ZoneCat, 'nom' | 'version' | 'pietons' | 'coiffes' | 'murs'>, octets = 0): PaquetZone {
   const vue = new DataView(brut.buffer, brut.byteOffset, brut.byteLength);
   if (brut.length < 8 || String.fromCharCode(brut[0], brut[1], brut[2], brut[3]) !== 'ZON1') throw new Error('paquet de zone : en-tête');
   const lj = vue.getUint32(4, true); if (8 + lj > brut.length) throw new Error('paquet de zone : JSON tronqué');
@@ -77,7 +77,8 @@ export function lirePaquet(brut: Uint8Array, cat: ZoneCat, octets = 0): PaquetZo
     const brutIdx = m.u32 ? new Uint32Array(brut.buffer, base + o, n) : new Uint16Array(brut.buffer, base + o, n);
     const idx = !m.plans ? brutIdx : m.u32 ? new Uint32Array(remettre(brutIdx, 4)) : new Uint16Array(remettre(brutIdx, 2));
     const att: MailleZone['att'] = {}; for (const k in m.att) { const a = f32([m.att[k][0], m.att[k][1]]); att[k] = { a: m.plans ? new Float32Array(remettre(a, 4 * m.att[k][2])) : a, t: m.att[k][2] }; }
-    return { modele: !!m.modele, nom: m.nom, mat: m.mat, att, idx, tri: m.tri, ombre: !!m.ombre, ordre: m.ordre, portee: m.portee };
+    if (m.coupes && !(m.coupes.every(c => c[1] > 0) && m.coupes.reduce((n, c) => n + c[1] * 3, 0) <= idx.length)) throw new Error('paquet de zone : coupes');
+    return { modele: !!m.modele, nom: m.nom, mat: m.mat, att, idx, tri: m.tri, ombre: !!m.ombre, ordre: m.ordre, portee: m.portee, ...m.coupes && { coupes: m.coupes } };
   });
   const inst = (doc.inst ?? []).map((d): InstZone => {
     if (d.poses[1] % POSE || !(MODELES_PLACE.includes(d.modele) || [d.modele, ...(d.niveaux ?? []).map(v => v[0])].every((n, k, l) => (n === '' && k > 0 && k === l.length - 1) || mailles.some(m => m.modele && m.nom === n)))) throw new Error(`paquet de zone : instances ${d.nom}`);

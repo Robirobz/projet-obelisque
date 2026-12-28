@@ -39,7 +39,11 @@ const modeles = fs.existsSync(path.join(DIST, manifeste)) ? JSON.parse(fs.readFi
 // la notice de licence accompagne les personnes, le code ne la demande pas
 // T190 : un paquet par lieu (sa fiche, tools/lieux/<nom>/fiche.json), récupéré à l'approche ; sans lui la sortie reste fermée
 const LIEUX = path.join(CLIENT, '..', 'tools', 'lieux');
-const zones = fs.readdirSync(LIEUX).filter(n => fs.existsSync(path.join(LIEUX, n, 'fiche.json'))).map(n => `zones/${n}-v${JSON.parse(fs.readFileSync(path.join(LIEUX, n, 'fiche.json'), 'utf8')).paquet.version}.txt`);
+// T600 : avec ses paquets annexes, un par passage (`paquet.annexes`)
+const zones = fs.readdirSync(LIEUX).filter(n => fs.existsSync(path.join(LIEUX, n, 'fiche.json'))).flatMap(n => {
+  const p = JSON.parse(fs.readFileSync(path.join(LIEUX, n, 'fiche.json'), 'utf8')).paquet;
+  return [`zones/${n}-v${p.version}.txt`, ...(p.annexes ?? []).map(a => `zones/${n}-${a.voisin}${a.porte ? `-${a.porte}` : ''}-v${a.version}.txt`)];
+});
 if (!zones.length) { console.error('publication : aucune fiche de lieu dans tools/lieux'); process.exit(1); }
 // T317 : version.txt accompagne toujours la page, avec la même version qu'elle
 const liste = ['index.html', 'version.txt', ...photos, ciel, manifeste, ...modeles.flatMap(m => suffixes.map(s => `tex/${m}-${s}`)), 'tex/LICENCE-Rocketbox-MIT.txt', ...zones];

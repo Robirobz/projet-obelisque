@@ -7,7 +7,7 @@ import numpy as np
 
 import zones_royale_facades as A
 from repere import Repere
-from zones_outils import PIERRE_SOLEIL, VERS_SOLEIL, Maille, Murs, ReliefRenvoi, ombre_mur, webp
+from zones_outils import DOS, PIERRE_SOLEIL, VERS_SOLEIL, Maille, Murs, ReliefRenvoi, ombre_mur, webp
 
 PIERRE, PIERRE_C = (211, 200, 177), (228, 218, 198)
 # Lumière chaude renvoyée par les façades au soleil vers les murs qui n'en ont pas (T271) : gain de l'éclairage d'ambiance, par canal
@@ -89,7 +89,7 @@ class Facades:
         L = math.hypot(x1 - x0, y1 - y0); tx, ty = (x1 - x0) / L, (y1 - y0) / L
         p = lambda s, pr, z: (x0 + tx * s + nx * pr, y0 + ty * s + ny * pr, z)
         face = 'o' if nx < 0 else 'e' if nx > 0 else 's' if ny < 0 else 'n'; bouts = 'sn' if ny == 0 else 'oe'
-        soleil = nx * VERS_SOLEIL[0] + ny * VERS_SOLEIL[1] > 0.02
+        soleil = nx * VERS_SOLEIL[0] + ny * VERS_SOLEIL[1] > DOS
         M.soleil = MUR_SOLEIL if soleil else MUR_DOS; M.ombre = OMBRE_A
         envers = tx * ny - ty * nx < 0                                             # le mur court de gauche à droite pour qui le regarde
         rep = Repere(None, x0, y0, math.atan2(ty, tx) if envers else math.atan2(-ty, -tx))
@@ -270,7 +270,7 @@ class Facades:
             for bo, sg in ((0.0, -1), (L, 1)) if self.isole else ():              # T571 : le bout d'une façade seule porte ses fenêtres (un pan nu de 26 m barrait une rue)
                 if bo not in (sa, sb): continue
                 v = (tx * sg, ty * sg, 0); u = ux + max(1, round(toit / bay)) * bay; vb = [(ux / AL, A.Z_NORD / AH), (u / AL, A.Z_NORD / AH), (u / AL, (A.Z_NORD + h) / AH), (ux / AL, (A.Z_NORD + h) / AH)]
-                (MUR_SOLEIL if v[0] * VERS_SOLEIL[0] + v[1] * VERS_SOLEIL[1] > 0.02 else MUR_DOS).face([p(bo, 0, 0), p(bo, -toit, 0), p(bo, -toit, h), p(bo, 0, h)], v, uv=vb)
+                (MUR_SOLEIL if v[0] * VERS_SOLEIL[0] + v[1] * VERS_SOLEIL[1] > DOS else MUR_DOS).face([p(bo, 0, 0), p(bo, -toit, 0), p(bo, -toit, h), p(bo, 0, h)], v, uv=vb)
             comble(sa, sb, h, h + self.comble[1], self.comble[0], coupes[0] if sa == 0 else 0, coupes[1] if sb == L else 0, d != 1, 0.0, nd * A.TRAVEE if d != 1 else sb - sa)
             if relief: souches(sa, sb, h + self.comble[1], self.comble[0], max(6.0, (sb - sa) / (2 if relief > self.souches_une else 1)), 0.6)
 

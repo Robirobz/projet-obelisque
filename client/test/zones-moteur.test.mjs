@@ -5,7 +5,7 @@ import { deflateSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import { MARGE_VOILE, reculDe, voilee } from '../src/zones/recul';
 import * as THREE from 'three';
-import { admettre, AIRES, AIRES_V, boiteAire, nomPaquet, PLACE, sansMurs, ZONES } from '@shared/zones';
+import { admettre, AIRES, AIRES_V, boiteAire, nomPaquet, PLACE, sansMurs, ZONES, CARREFOURS } from '@shared/zones';
 import { BORNES_GRILLE, fermerZone, GRILLE, ouvrirZone, SOLIDS, STATICS, stepClosures } from '@shared/world';
 import { DEFAULT_WALKER, makeWalker, stepWalker } from '@shared/walker';
 import { spawnPoint } from '@shared/proto';
@@ -225,6 +225,8 @@ describe('moteur', () => {
     vi.stubGlobal('location', { search: '?zonebase=http://essai/', protocol: 'http:' }); vi.stubGlobal('document', { baseURI: 'http://essai/' });
     vi.stubGlobal('fetch', async u => (packs[u.split('/').pop()] ? new Response(packs[u.split('/').pop()]) : new Response('', { status: 404 })));
     brancherZones({ scene, renderer: { initTexture() {}, compileAsync: async () => {} }, camera: new THREE.PerspectiveCamera(), veille() {} });
+    // sans le carrefour : il garderait la rue Royale tant que la porte de la rue Tronchet est proche (T608), et ce cas est la rue partie seule
+    const groupe = CARREFOURS[ZONES.indexOf(M)].splice(0);
     let t = 0; const mur = () => scene.getObjectByName('royale-murs').visible, vus = new Set();
     const jouer = async (y, n) => { for (let i = 0; i < n; i++) { t += DT; pasZones(t, 0, y, 0, 0, true, false, 0, Infinity); imageZones(false); vus.add(mur()); stepClosures([], DT); await new Promise(r => setTimeout(r, 1)); } };
     const etats = () => ['royale', 'madeleine'].map(n => etatZones().find(z => z.nom === n).etat);
@@ -236,6 +238,7 @@ describe('moteur', () => {
     vus.clear(); await jouer(600, 60); expect(socle.layers.isEnabled(0)).toBe(true); await jouer(660, 100); expect(socle.layers.isEnabled(0)).toBe(true); expect(etats()).toEqual(['repos', 'dedans']); expect([...vus]).toEqual([false]);
     pasZones(t += DT, 0, 0, 0, 0, false, true, 0); expect(mur()).toBe(true);
     vi.unstubAllGlobals();
+    CARREFOURS[ZONES.indexOf(M)].push(...groupe);
   }, 20000);
   it('T288 : dans la rue, ce que ses murs cachent de la place sort de la couche dessinée, et y revient', async () => {
     const R = ZONES[0], scene = place(), camera = new THREE.PerspectiveCamera();

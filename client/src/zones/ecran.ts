@@ -35,3 +35,8 @@ export function cachee(z: ZoneCat, s: number, t: number, h: number, b: Readonly<
   }
   return false;
 }
+
+/** T706 : marge (m) entre l'extinction et le retour de la vue lointaine d'une rue, en passant le bord de son axe. */
+export const MARGE_AXE = 3;
+/** T706 : l'œil est-il trop à côté de l'axe d'une rue droite (`axe`) pour voir par elle ce qui est à son autre bout ? `deja` : il l'était à l'image d'avant. */
+export const horsAxe = (z: ZoneCat, x: number, y: number, deja: boolean): boolean => z.axe !== undefined && Math.abs(traversDe(z, x, y)) > z.axe - (deja ? MARGE_AXE : 0);

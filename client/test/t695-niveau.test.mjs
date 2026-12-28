@@ -26,7 +26,7 @@ async function devant(z, p, niveau) {
 describe('T695, le niveau du serveur', () => {
   beforeAll(() => brancher(vi)); afterAll(() => { H.niveau = Infinity; vi.unstubAllGlobals(); vi.restoreAllMocks(); });
   it('le catalogue : les lieux au-delà de 2 000 m demandent 11, Vendôme 10', () => {
-    expect([R.zone.proto, V.zone.proto, ZONES_PROTO]).toEqual([11, 10, 12]);
+    expect([R.zone.proto, V.zone.proto, ZONES_PROTO]).toEqual([11, 10, 13]);
   });
   it('serveur à 10 : Vendôme s\'ouvre, le Rond-Point reste fermé, barrière visible', async () => {
     await devant(V.zone, A.zone, 10);
