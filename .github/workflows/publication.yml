@@ -19,7 +19,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Les essais, en trois lots sur trois machines : d'un seul tenant ils dépassaient 20 min sur une machine lente (27 déc., 374 fichiers).
+  # Les essais, en six lots sur six machines, partagés selon la durée de chaque fichier (T725, client/test/lots.mjs) : à trois lots de
+  # même nombre de fichiers, l'un prenait 10 à 19 min et les autres 5 à 8.
   essais:
     name: Essais (lot ${{ matrix.lot }})
     runs-on: ubuntu-latest
@@ -27,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lot: [1, 2, 3]
+        lot: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v7
@@ -44,7 +45,7 @@ jobs:
         run: npm ci
         working-directory: client
       - name: Essais
-        run: npm run check -- --fast --only=vitest --lot=${{ matrix.lot }}/3
+        run: npm run check -- --fast --only=vitest --lot=${{ matrix.lot }}/6
         working-directory: client
       - name: Montrer les journaux en cas d'échec
         if: failure()
@@ -65,7 +66,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Les trois lots d'essais sont verts
+      - name: Les six lots d'essais sont verts
         run: test "${{ needs.essais.result }}" = success
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v7

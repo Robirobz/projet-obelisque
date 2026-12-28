@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 28 Dec: T725, GitHub's tests on six machines instead of three, shared by measured duration (PR #300), and the `catalogue` rule of `lieu.test.mjs` 554 s to 75 s, same verdicts. No test removed. Not run: rendering tests.
 - 28 Dec: T722, shop names closer to the real ones (PR #296, reviewed; the review's fixes: 22 more names, 12 packs rebuilt, « (réel) » refused on a chain). Not run: rendering tests, whole vitest here, iPhone. Left: INPI check; Carrouf Express stretch of rue d'Amsterdam not drawn.
 - 28 Dec: T723, builds of `madeleine` (73 s to about 30 s) and `royale` (68 s to 20 s) faster: baked shadows compare a point with all the boxes at once (`Ombres.a_l_ombre`), cache remade when the boxes change; packs of the 35 places identical byte for byte. Nothing changes in the game.
 - 28 Dec: T721, secret teleport from the map (long press, confirmation) and the entrances « Concorde Playa » and « Concorde on Ice » on it (PR #293). Not run: rendering tests, iPhone, two phones online. Review by fresh eyes to come after the merge.

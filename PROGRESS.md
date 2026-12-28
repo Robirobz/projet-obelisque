@@ -8572,3 +8572,10 @@ Secondes par lieu, 4 à la fois, une seule mesure (bruit de plusieurs secondes ;
 ## Personnes réelles autorisées et moto au numéro 20 (28 déc., PR 275)
 
 Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/personnes-autorisees.md`, `.github/CODEOWNERS`), puis la fusion de la PR 275 : la moto de course reprend la livrée noire et bleue au numéro 20, première ligne de la liste. `moto-livree.test.ts` exige maintenant cette ligne et ces teintes, et plus rien de la livrée de T170. Vu en jeu sur deux vues, moto conduite. Aucun essai de rendu lancé, rien vu sur iPhone.
+
+## T725 : essais de GitHub sur six machines, partagés par durée (28 déc., PR 300)
+
+- Avant, trois lots d'un nombre égal de fichiers : lot 3 de 10 à 19 min, les deux autres de 5 à 8 min. Maintenant `partage` (`client/test/lots.mjs`), d'après `durees-essais.json`.
+- Premier passage à six : cinq lots en 3 à 4 min 30, le cinquième en 15 min 45. `lieu.test.mjs` y contrôlait les 35 lieux en se chargeant, temps que le rapport JSON de vitest ne compte pas ; `durees.mjs` le compte désormais.
+- 98 % de ce temps : `boiteAire` rappelée pour chaque point dans `client/test/lieu/chaine.mjs`. Boîtes gardées (valeurs relues, un essai peut les abîmer sur place) et aires hors de portée écartées d'emblée : 554 s à 75 s ici. Mêmes défauts que l'ancienne version sur 24 catalogues, 23 abîmés au hasard.
+- Suites de rendu non lancées (aucun code du jeu touché).
