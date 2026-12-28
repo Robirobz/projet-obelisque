@@ -1,6 +1,6 @@
 """La rive gauche au ras de l'eau (B878) : mur du quai en vraie pierre, port de Solférino et port des Saints-Pères à leur largeur, escaliers, platanes, peupliers, bateaux.
 Tracés d'OpenStreetMap (bord de l'eau, murs, escaliers, bateaux amarrés), arbres de la Ville de Paris (`les-arbres`) ; dessin à nous. Tout se voit à 100 m au moins :
-la pierre est dans l'atlas du lieu, le reste en couleur dans ses maillages, les arbres sont ses images lointaines : aucun appel de plus."""
+la pierre est dans l'atlas du lieu, le reste en couleur dans ses maillages, les arbres sont ses images lointaines, leurs troncs dans la couleur du lieu : aucun appel de plus."""
 import math
 
 import numpy as np
@@ -19,14 +19,15 @@ MUR = [(110, -338.0), (160, -335.0), (241, -333.0), (393, -330.0), (400, -327.0)
 # le bord de l'eau des trois quais bas (tronçon par tronçon : ils s'arrêtent aux ponts)
 BORDS = ([(30, -324.8), (110, -323.0), (181, -321.6), (182, -318.8), (220.5, -316.0), (221.5, -308.0), (232, -303.2), (271, -302.0), (312, -301.0), (414, -299.2), (574, -296.0), (591, -296.2), (597, -302.8), (641, -303.0), (675, -307.0), (694, -310.0), (717, -314.0), (759, -318.0), (786, -319.6)],
          [(862, -314.0), (878, -313.0), (968, -312.6), (1050.8, -305.0)], [(1113.2, -298.8), (1179, -291.0), (1274, -279.0), (1304, -266.0), (1363, -256.0), (1428, -248.2)])
-# x, y, hauteur (m) de chaque arbre : platanes du quai haut, érables et peupliers des quais bas
+# x, y, hauteur (m) de chaque arbre : platanes du quai haut, érables et peupliers des quais bas ; ceux de x 547 et 892 sont avancés de 1,4 et 1,8 m, hors des volées
 ARBRES = """110,-340,15 116,-340,14 118,-334,12 122,-340,14 127,-339,16 133,-339,14 138,-339,15 143,-339,15 148,-339,15 153,-339,10 158,-339,9 163,-339,18 168,-339,9 173,-339,7 178,-339,5 184,-338,14 185,-332,13 204,-338,6 209,-338,19 213,-338,19 218,-338,25 220,-332,10 225,-332,9 228,-337,25
 233,-337,12 239,-337,28 248,-337,24 259,-337,6 264,-337,9 269,-337,11 274,-336,20 275,-331,10 279,-336,14 289,-336,16 292,-329,5 294,-336,7 296,-329,17 299,-336,12 300,-329,17 304,-336,14 304,-329,17 310,-336,15 311,-329,16 314,-336,11 315,-329,18 318,-329,17 319,-336,12 322,-329,14 324,-336,14
-326,-329,18 329,-335,14 329,-328,19 333,-328,19 334,-335,16 336,-328,19 340,-335,15 340,-328,19 343,-328,19 344,-335,11 347,-328,19 349,-335,5 355,-335,8 359,-335,14 364,-335,17 370,-334,22 375,-334,17 380,-334,17 436,-323,14 492,-318,14 498,-318,18 547,-316,20 552,-315,20 880,-316,8 892,-318,5
+326,-329,18 329,-335,14 329,-328,19 333,-328,19 334,-335,16 336,-328,19 340,-335,15 340,-328,19 343,-328,19 344,-335,11 347,-328,19 349,-335,5 355,-335,8 359,-335,14 364,-335,17 370,-334,22 375,-334,17 380,-334,17 436,-323,14 492,-318,14 498,-318,18 547,-314.6,20 552,-315,20 880,-316,8 892,-316.2,5
 898,-318,20 904,-318,8 911,-318,20 917,-318,5 923,-317,24 929,-317,20 935,-317,20 941,-317,20 947,-317,20 971,-316,18 977,-316,20 983,-315,20 989,-315,20 994,-315,20 998,-315,20 1013,-314,5 1018,-313,20 1037,-312,30 1127,-304,20 1134,-303,16 1140,-303,10 1145,-302,10 1151,-302,10 1158,-302,12
 1163,-301,18 1169,-301,18 1181,-300,18 1187,-300,18 1193,-299,5 1195,-307,19 1200,-298,5 1201,-307,24 1205,-298,5 1208,-307,10 1216,-306,24 1220,-292,6 1224,-306,11 1231,-305,11 1232,-291,16 1238,-305,10 1238,-291,18 1244,-290,5 1245,-304,28 1250,-289,20 1253,-304,22 1256,-289,5 1260,-303,15 1262,-288,5
 1268,-288,16 1276,-301,12 1277,-291,5 1282,-290,5 1284,-300,14 1286,-289,5 1292,-299,21 1298,-298,18 1306,-285,5 1312,-283,18 1314,-295,12 1318,-281,5 1320,-292,15 1323,-279,8 1326,-289,12 1329,-277,20 1334,-275,5 1335,-284,21 1339,-281,5 1340,-268,8 1350,-275,23 1465,-251,5 1472,-250,25 1480,-249,24
 1488,-248,24 1497,-247,14 1505,-246,25"""
+ECORCES = ((124, 111, 94), (136, 124, 106), (112, 102, 88))
 # escaliers adossés au mur : pied, tête
 VOLEES = ((233, 244), (391, 402), (484, 494), (553, 542), (630, 617), (895, 880), (1290, 1301))
 # morceaux du mur percés de baies à grille ; le reste est plein, à contreforts
@@ -154,27 +155,43 @@ def rive(P, F, a, b, vie=True):
             N = (-1, (bord(q) - bord(p)) / (q - p), 0); F.plan([g(p, bord(p), z), g(q, bord(q), w), g(q, bord(q), w - 0.45), g(p, bord(p), z - 0.45)], PALE, N); F.plan([g(p, bord(p), z - 0.45), g(q, bord(q), w - 0.45), g(q, bord(q), w - 1.7), g(p, bord(p), z - 1.7)], (112, 110, 88), N)
         for x in (u0, u1):
             if x in (B[0][0], B[-1][0]): F.plan([(*J(x, mur(x)), berge(x)), (*J(x, bord(x)), berge(x)), (*J(x, bord(x)), berge(x) - 1.7), (*J(x, mur(x)), berge(x) - 1.7)], (150, 142, 124), (0, -1 if x == u0 else 1, 0))
+        pres = lambda x, y, r: any(math.hypot(X - x, Y - y) < r for X, Y, *_ in pieds(a, b))                                  # un tronc tout près : rien ne pousse au travers
         for i, x in enumerate(np.arange(u0 + 4, u1 - 3, 8.9) if vie else ()):                                                          # promeneurs, tables sous parasol, bacs
             x = float(x) + 3 * h(x); e = bord(x) - mur(x); z = berge(x); k = h(x, 5)
             if e < 3 or x < 110: continue
-            passant(F, x, bord(x) - 1.4 - k * min(e - 2.5, 8), z, i)
-            if k > 0.55: passant(F, x + 0.7, bord(x) - 1.6 - k * min(e - 2.5, 8), z, i + 3)
-            if e > 14 and i % 3 == 0: c = J(x + 3, bord(x) - 8.0); F.prisme(*c, 0.05, 0.05, z, z + 2.3, 3, BLANC); F.prisme(*c, 1.7, 0.06, z + 2.2, z + 2.95, 6, (CREME, (196, 72, 52), OCRE, (70, 116, 126))[(i // 3) % 4])
-            if e > 9 and i % 4 == 1: c = J(x + 2, mur(x) + 3.2); F.bloc(c[0] - 0.7, c[1] - 1.9, c[0] + 0.7, c[1] + 1.9, z, z + 0.75, (132, 104, 74), 'hsno'); F.bloc(c[0] - 0.55, c[1] - 1.75, c[0] + 0.55, c[1] + 1.75, z + 0.75, z + 1.5, (74, 104, 52), 'hsno')
+            for dx, dy, j in ((0.0, 1.4, i), (0.7, 1.6, i + 3))[:2 if k > 0.55 else 1]:
+                y = bord(x) - dy - k * min(e - 2.5, 8)
+                while pres(x + dx, y, 1.1): dx += 0.5
+                passant(F, x + dx, y, z, j)
+            if e > 14 and i % 3 == 0 and not pres(x + 3, bord(x) - 8.0, 2.4): c = J(x + 3, bord(x) - 8.0); F.prisme(*c, 0.05, 0.05, z, z + 2.3, 3, BLANC); F.prisme(*c, 1.7, 0.06, z + 2.2, z + 2.95, 6, (CREME, (196, 72, 52), OCRE, (70, 116, 126))[(i // 3) % 4])
+            if e > 9 and i % 4 == 1 and not pres(x + 2, mur(x) + 3.2, 2.6): c = J(x + 2, mur(x) + 3.2); F.bloc(c[0] - 0.7, c[1] - 1.9, c[0] + 0.7, c[1] + 1.9, z, z + 0.75, (132, 104, 74), 'hsno'); F.bloc(c[0] - 0.55, c[1] - 1.75, c[0] + 0.55, c[1] + 1.75, z + 0.75, z + 1.5, (74, 104, 52), 'hsno')
     for p, t in VOLEES:                                                                                                  # volée droite adossée au mur : joue de pierre pleine, marches vues de biais
         if not a <= (p + t) / 2 < b: continue
         z = berge((p + t) / 2); m = lambda x, d, z_: (*J(x, interp(MUR, x) + d), z_); F.plan([m(p, 2.4, z), m(t, 2.4, z), m(t, 2.4, 0.1), m(p, 2.4, z + 0.1)], (212, 204, 184), (-1, 0, 0)); F.plan([m(p, 2.4, z + 0.1), m(t, 2.4, 0.1), m(t, 0, 0.1), m(p, 0, z + 0.1)], (150, 143, 128), (0, 0, 1)); s = 1 if t > p else -1
         F.plan([m(p, 2.45, z + 0.75), m(t, 2.45, 0.8), m(t, 2.45, 1.05), m(p, 2.45, z + 1.0)], PALE, (-1, 0, 0)); F.plan([m(t, 2.4, z), m(t, 0, z), m(t, 0, 0.1), m(t, 2.4, 0.1)], (176, 168, 148), (0, s, 0))
     for x in np.arange(864.0, 1425.0, 10.2):                                                                             # boîtes vertes des bouquinistes sur le parapet
         if a <= x and x + 8 < b and not 1046 < x + 4 < 1118: p, q = (*J(x, interp(MUR, x)),), (*J(x + 8, interp(MUR, x + 8)),); [F.plan([(p[0] + d, p[1], 1.14), (q[0] + d, q[1], 1.14), (q[0] + d, q[1], 1.72), (p[0] + d, p[1], 1.72)], (42, 72, 56), (-1, 0, 0)) for d in (-0.2,)]; F.plan([(p[0] - 0.2, p[1], 1.72), (q[0] - 0.2, q[1], 1.72), (q[0] + 0.6, q[1], 1.8), (p[0] + 0.6, p[1], 1.8)], (56, 88, 70), (0, 0, 1))
-    amarrer(F, a, b)
+    troncs(F, a, b); amarrer(F, a, b)
+
+
+def pieds(a, b):
+    """Les arbres de la rive de X = `a` à `b` : X, Y, hauteur du sol, échelle (11,5 m à l'échelle 1), tirage de 0 à 1."""
+    for v in ARBRES.split():
+        X, Y, H = map(float, v.split(','))
+        if a <= X < b: yield X, Y, berge(X) if Y > interp(MUR, X) else 0.0, min(1.8, max(0.5, H / 11.5)), (math.sin(X * 12.9898 + Y * 78.233) * 43758.5453) % 1
+
+
+def troncs(F, a, b):
+    """L'image lointaine d'un arbre n'a pas de tronc (le vrai bois de la place le dessine, à moins de 150 m). Deux pans en V, l'arête vers la Seine : quatre triangles,
+    et la face du dos, que personne ne voit de la rive droite, manque. Du sol à la fourche peinte dans l'image, plus sombre sous la couronne comme `treeWood`."""
+    for X, Y, z, e, k in pieds(a, b):
+        x, y = J(X, Y); haut = z + (4.5 * (0.25 * e if e < 0.8 else 1 - e)) + 5.0 * e                                 # `piedFeuillage` de feuillage.ts
+        P = lambda r, c, h: (x - r * c[0], y + r * c[1], h)
+        for s in (-1, 1):
+            n = F.n(); u, v = (1.0, 0.0), (-0.5, 0.866 * s); F.plan([P(0.43 * e, u, z), P(0.43 * e, v, z), P(0.22 * e, v, haut), P(0.22 * e, u, haut)], ECORCES[int(k * 3)], (-0.866, 0.5 * s, 0))
+            for j in (n + 2, n + 3): F.a['color'][j * 3:j * 3 + 3] = [q * 0.4 for q in F.a['color'][j * 3:j * 3 + 3]]
 
 
 def arbres(a, b):
-    """Poses des arbres de la rive de X = `a` à `b` : x, z du sol, -y, cap, échelle (11,5 m à l'échelle 1)."""
-    o = []
-    for v in ARBRES.split():
-        X, Y, H = map(float, v.split(',')); x, y = J(X, Y)
-        if not a <= X < b: continue
-        k = (math.sin(X * 12.9898 + Y * 78.233) * 43758.5453) % 1; o += [x, berge(X) if Y > interp(MUR, X) else 0.0, -y, k * 6.283, min(1.8, max(0.5, H / 11.5))]
-    return o
+    """Poses des images des arbres de X = `a` à `b` : x, z du sol, -y, cap, échelle."""
+    return [v for X, Y, z, e, k in pieds(a, b) for x, y in (J(X, Y),) for v in (x, z, -y, k * 6.283, e)]
