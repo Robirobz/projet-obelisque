@@ -129,7 +129,7 @@ class Vitrages:
         self.fond.face([(*D.R.p(x, recul), z) for x, z in ((x0, 0), (x1, 0), (x1, h), (x0, h))], D.n, uv=[(u(x0), v0), (u(x1), v0), (u(x1), v1), (u(x0), v1)])
 
     def retour(self, D, coins, recul, ech, decale=0.0, oeil=(0.0, 14.0, 1.7)):
-        """T728 : le bout d'un `miroir` replié le long du flanc du bâtiment, au lieu de dépasser dans la rue d'à côté. `coins` [(x, d)] : du bout du
+        """T731 : le bout d'un `miroir` replié le long du flanc du bâtiment, au lieu de dépasser dans la rue d'à côté. `coins` [(x, d)] : du bout du
         panneau à la façade, à l'intérieur du flanc. Vu de `oeil` (x, distance à la façade, hauteur), chaque coin porte le point et la hauteur
         qu'aurait montrés le panneau prolongé : le reflet continue sans marche."""
         p = EN_FACE; v0, v1 = (p.y + 1) / H, (p.y + p.h - 1) / H; ox, od, oz = oeil; q = []
