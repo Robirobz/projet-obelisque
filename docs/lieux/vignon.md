@@ -110,7 +110,7 @@ Mêmes numéros de paquets que T709 (jamais publiés) : `vignon` v8, `madeleine`
 
 ## T726 (28 déc.) : les noms de la règle du 28 déc. réunis à la géométrie de T715
 
-**État : @VERSIONS@.**
+**État : `vignon` v11, `madeleine` v10, `royale` v29, `tronchet` v25, `haussmann` v21, `opera` v11 ; annexes `tronchet-mathurins` v4, `tronchet-vignon` v5, `tronchet-vignon-vignon` v3, `vignon-madeleine` v3, `madeleine-vignon` v3. `vignon` est ouvert.**
 
 - **Réunion** : volumes, raccords et teintes de T715, noms de T722 et `annexe.py` de T724. Sur 136 devantures, 108 changent de nom ; les sept que T715 avait reteintes gardent leur teinte sous le nouveau nom, et aucune enseigne dont la liste donne les deux couleurs n'est sous 2,5 de contraste (l'essai de T715 lit aussi les noms à apostrophe).
 - **Bouche est des Mathurins, porte fermée** : la maison en travers du bord du cadre de `tronchet` (x 39,7) est partie. Derrière la barrière, les vrais fronts de `vignon` jusqu'à x 88, leurs maisons et leurs hauteurs, le carrefour de la rue Godot-de-Mauroy et le fond (`fonds`, `maisons_fixes`, `voisin.sous`, `fiche.md`) : 70 à 78 m de rue au lieu de 29 à 38. Le tout part dans l'annexe quand `vignon` est montré. Coût : 80 triangles dans `tronchet`, aucun appel.

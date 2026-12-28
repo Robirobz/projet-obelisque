@@ -110,3 +110,7 @@ Paquet v23, annexe `tronchet-vignon` v3 : rebâti sur `vignon` v9 et `haussmann`
 ## T668 (27 déc.)
 
 Paquet v18 : `loin-haussmann-mur-ombre` et `loin-haussmann-volumes` changent de quelques triangles (383 → 381, 1 828 → 1 833 à la première reconstruction) parce que `haussmann` v17 montre un `havre` différent ; les 37 autres maillages, les textures, la simulation et la vie sont identiques à v17.
+
+## T726 (28 déc.)
+
+Paquet v25 : porte fermée, la rue des Mathurins continue vers l'est jusqu'à x 88 au lieu de finir en x 39,7 sur une maison en travers (`ouverts`, `fonds`, `maisons_fixes`, `voisin.sous` : `fiche.md` ; vues : `vignon.md`, « T726 »). 55 813 triangles au pire, 39 appels, 1 823 464 octets, 23,9 Mio.

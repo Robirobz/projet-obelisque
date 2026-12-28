@@ -116,3 +116,7 @@ Paquet v8 : le front nord-est à sa place du relevé (y 672,7), deux boîtes d'a
 ## T715 (28 déc.)
 
 Paquet v9 : les étages du bout fermé de la rue de Sèze ont le rythme et les balcons filants de `vignon` (`vignon.md`, « T715 »).
+
+## T726 (28 déc.)
+
+Paquet v10 : les deux potelets de la traversée de la rue de Sèze (61 et 63,9 ; 664,9) sont ôtés, la voiture qui sort de la rue les accrochait. 59 386 triangles au pire, 47 appels (exception connue).
