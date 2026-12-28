@@ -117,3 +117,13 @@ Périmètre resserré en route (le propriétaire veut finir vite) : carte, mur e
 - **B935, points 5 et 6 de la relecture.** Flanc nu du perron au coin ouest, (404,5 ; 916) cap 70 ; fenêtre blanche à l'est, (444 ; 995) et (461 ; 990) cap 180 ; soubassement nu de la banque rue Gluck, (400 ; 1058) cap 100 (c'est `siege_banque.py` : rebâtir `opera`) ; exceptions `marche-mur-invisible` gardées telles quelles (terrasse, 10 cases ; `opera`, 1).
 
 **Limites** : le mur neuf n'a été vu qu'à la caméra du jeu, de quatre points, de jour ; pas de près, pas d'en haut (il n'y a toujours pas de terrasse à 26 m entre le tour et le corps haut : invisible du sol). Porte fermée (`opera --seul`) : option faite, vue non prise. Temps d'image, iPhone, nuit, suite de rendu : rien.
+
+## Ouvert aux voitures (28 déc. 2026, demandé par Paul, v8)
+
+En voiture, on se fracassait sur la barrière du bout de la rue Scribe, où l'on passait à pied. `pietons` est retiré de la fiche.
+
+- **Aire** : quatre coins fermés dépassaient sur la chaussée (rue Auber devant le palais et côté Opéra, rue Gluck, angle de la porte). Cinq boîtes les ouvrent, qui recouvrent les voisines de la largeur d'une voiture (se toucher ne suffit pas).
+- **Chargement** : `aCote` garde la règle de T625 (une voiture lancée sur le boulevard ne charge pas le tour), et le demande 9 s avant la porte à qui s'en rapproche en voiture ; `moteur.md`. `npm run raccord -- opera garnier` : bon, à pied aussi (la façade lointaine passait à 2 m du marcheur).
+- **Voitures garées** : `garer` en pose 22 le long des trottoirs ; aucune dans une file roulante. Pas de circulation automatique.
+- **Serveur** : `proto` 15. Tant qu'il n'est pas redéployé, le tour reste fermé en ligne, à pied aussi ; ouvert hors ligne.
+- **Essai** : `client/test/garnier-voitures.test.mjs`, le tour dans les deux sens à 8 et 14 m/s. L'épingle de la rue Gluck, à la sortie de la porte, est étroite : on peut y frotter la barrière, qui se voit.

@@ -8625,6 +8625,11 @@ Secondes par lieu, 4 à la fois, une seule mesure (bruit de plusieurs secondes ;
 - Page, avant la fusion de `main` : 4 319 388 → 4 328 285 octets (+8 897 ; gzip +3,3 ko). Aucun objet WebGL.
 - Non vérifié : iPhone ; deux téléphones ; serveur en ligne ; temps d'image et appels de dessin (aucune suite de rendu lancée) ; vitest entier.
 
+## Tour de l'Opéra ouvert aux voitures (28 déc., demandé par Paul, sans numéro de tâche)
+
+- Détail : `docs/lieux/garnier.md`, « Ouvert aux voitures ». `garnier` v8 : 1 620 996 octets, 49 834 triangles au pire.
+- Essais liés verts, dont `garnier-voitures.test.mjs` (tour complet dans les deux sens, vrai modèle de voiture).
+- Non vérifié : iPhone, partie à deux, serveur en ligne (à redéployer, niveau 15).
 ## Personnes réelles autorisées et moto au numéro 20 (28 déc., PR 275)
 
 Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/personnes-autorisees.md`, `.github/CODEOWNERS`), puis la fusion de la PR 275 : la moto de course reprend la livrée noire et bleue au numéro 20, première ligne de la liste. `moto-livree.test.ts` exige maintenant cette ligne et ces teintes, et plus rien de la livrée de T170. Vu en jeu sur deux vues, moto conduite. Aucun essai de rendu lancé, rien vu sur iPhone.
