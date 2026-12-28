@@ -3,7 +3,7 @@ import type { ZoneCat } from '../zones';
 
 export const lieu: { rang: number; zone: ZoneCat } = { rang: 10, zone: {
   nom: "carree",
-  version: 4,
+  version: 5,
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
@@ -18,5 +18,5 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 10, zone: {
   remplace: ["zone-louvre-louvre-horloge", "zone-louvre-louvre-horloge-dos", "zone-louvre-loin-carree-carree", "zone-louvre-loin-carree-sol"],
   parent: "louvre",
   sansPlace: 0,
-  repli: ["repli-palais-dos", "repli-volumes", "repli-verre", "repli-sol"],
+  repli: ["repli-palais-dos", "repli-volumes", "repli-verre", "repli-chassis", "repli-ossature", "repli-eau", "repli-repli-ajoure", "repli-repli-arc-dos", "repli-palais", "repli-palais-ombre", "repli-arbres", "repli-sol"],
 } };

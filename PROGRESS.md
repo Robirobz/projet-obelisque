@@ -8746,6 +8746,33 @@ Autres lieux (sonde jetable, sans rien rebâtir) : à pied vers chaque boîte `z
 - Essayé : une violation réelle posée dans `server/intrus.ts` (SQL sur deux lignes, import de `pg`) fait échouer la garde, l'étape `base` et l'essai « le dépôt passe », puis retirée. `garde-base`, `garde-public`, `leaderboard`, `t727` : 72 réussis, 6 sautés (sans Postgres, avant les derniers ajouts de documentation). tsc et construction du serveur : propres.
 - Non vérifié : la règle GitHub une fois les cases cochées (Code Owners, fusion par les agents du propriétaire, Dependabot), Postgres réel, CI. Non lancé : vitest entier, rendu.
 
+## T580 / B883 : `carree` v5 (28 déc., builder-visual)
+
+**Dérive (B1041)** : `carree` rebâti sans rien changer ne bouge que par ce qu'il prend à `louvre`. Bâti directement. **v4 vers v5** : `sim`, `vie` et 28 entrées identiques (tout le lieu, passage de l'Horloge compris) ; ne changent que `repli-*`.
+
+**Ce qui sautait** : le dallage du passage (`louvre-sol` recouvre `carree-sol` jusqu'à 2,55 m de la porte, 10 cm plus haut), l'épaisseur de l'arcade et le plafond du porche (coupés à x = 1311), les losanges de la pyramide, les arbres et l'arc derrière elle. Écart moyen entre fermée et ouverte, même image, **dans l'arche** (rendu logiciel 633 × 292, niveaux sur 255), et part des pixels à plus de 24 :
+
+| Vue (mètres de la porte, côté cour) | v4 | v5 |
+|---|---|---|
+| 60 m, axe | 1,98 ; 2,5 % | 0,35 ; 0,9 % |
+| 40 m, axe | 2,26 ; 3,0 % | 0,42 ; 0,6 % |
+| 14 m, dans le passage | 9,64 ; 12,0 % | 1,42 ; 1,1 % |
+| 4 m, axe | 14,15 ; 16,3 % | 3,26 ; 3,5 % |
+| 4 m, de biais à gauche | 14,10 ; 15,7 % | 2,38 ; 2,3 % |
+| 4 m, de biais à droite | 13,00 ; 15,1 % | 1,82 ; 1,5 % |
+
+Le reste à 4 m comprend le joueur, qui bouge entre les deux images. Image entière, de biais à 34 m : 0,59 et 1,31 à 0,36 et 0,28. Côté Napoléon, c'est `louvre` qui montre sa copie de `carree`, non touchée : 0,99 à 1,24 à 55 et 60 m sur v4, 0,70 à 2,20 sur v5 (passants compris) ; à 4 m 10,58 et 11,15, passage plus pâle et plafond noir (B1056), mais `carree` s'ouvre à 119 m en marchant.
+
+**Matières** : un premier essai rangeait les murs au soleil dans `z-palais-dos` (teinte 2,75 contre 0,86) : le montant droit de l'arcade blanchissait. Ils gardent leur matière (`a_part`), un essai le tient.
+
+**Grilles** (est et nord, 1688 × 780) : barreaux de 3,6 cm en volume, continus à 6, 12, 25 m et en rasant. B886 sans objet. La grille sud, même code, n'a pas été regardée.
+
+**Coût** : 1 534 660 octets (1 411 352), 51 465 triangles (49 085), 29 maillages (22) et un lot d'arbres. `louvre` fermé : 34 à 44 appels à 60 m, 28 à 39 à 4 m, 2 300 à 2 500 triangles de plus ; ouvert : 62 appels, inchangé. Temps d'image non mesuré.
+
+**Raccord** `louvre` et `carree` (sans rebâtir) : 12 sur 12, 1 avis. **Essais** : six de plus dans `t498`, tous en échec sur v4 ; le plafond de maillages y passe de 26 à 29, la place gardée pour ce repli étant prise.
+
+**Piège de mesure** : dans une image « fermée » simulée, remettre à chaque objet sa visibilité d'avant, pas l'inverse de celle qu'on a forcée : les pièces déjà cachées (`louvre-horloge`, `loin-carree-*`) restaient sinon affichées dans toutes les vues « ouvertes » suivantes. Le script de mesure de `carrousel` v5 avait ce défaut : son tableau ci-dessous est à prendre avec réserve.
+
 ## T580 / B909, B883, B1039 : `carrousel` v5 (28 déc., builder-visual)
 
 **Dérive (B1041)** : `carrousel` rebâti sans rien changer ne dérive pas comme `louvre`. `sim`, `vie` et les matières sont identiques, 123 entrées aussi ; ne bougent que les morceaux pris à ses voisins : palais, dos, ombre et sol de `louvre` (v4 vers v7), feuillage de `tuileries`. Bâti directement.
