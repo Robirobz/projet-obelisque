@@ -49,12 +49,12 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B874 | Tree before the camera: crown stays | review | | T580. It opens (`ouvre.ts`). Left: `ab`, iPhone |
 | B886 | Rivoli railings: bars dashed from 6 m (alpha) | review | | T580. Done: iron blended, `rivoli` v9 (40/40 calls), `rohan` v6: `louvre.md`. Frame time (`ab`, software): under 5 % on all views |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | review | | T580. Done: a hidden neighbour yields when a closed barrier is within 40 m (`presse`); still 2 zones. Vitest: no wait at 1.5 to 14 m/s (was 1.5 to 4.6 s). iPhone, rendering tests, real car through the guichets: not verified |
-| B909 | (T593) `carrousel` v5 à relire : porte du Louvre et grilles. **Ouvert : `tuileries`** | review | | T580 |
+| B909 | (T593) `carrousel` v5 à relire : porte du Louvre et grilles. **Ouvert : `tuileries`** | doing | | T580 |
 | B930 | Basin rims (`louvre`) | review | `louvre` v7 | T580 |
 | T729 | Opéra : B934, B935 (`garnier.md`) | review | | `garnier` v10, `opera` v12, with PR #302. Left: iPhone, frame time |
 | B1035 | `fayette` v13 rebuilt differs (far views): v14 | todo | | |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
-| B883 | `quai` à relire : la copie fermée (`quai-loin`, dans la page) a le tracé et les tons du lieu ouvert. Limite : bout du mur côté pile plus clair de biais ; nuit, iPhone non vus. **Ouvert : `carree`** (découpé de `louvre` v4, à refaire sur la v7) | review | | T580 |
+| B883 | `quai` à relire : la copie fermée (`quai-loin`, dans la page) a le tracé et les tons du lieu ouvert. Limite : bout du mur côté pile plus clair de biais ; nuit, iPhone non vus. **Ouvert : `carree`** (découpé de `louvre` v4, à refaire sur la v7) | doing | | T580 |
 | B878 | Quays: flat left-bank wall, repeated façades, small barges | todo | | T580 |
 | B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
