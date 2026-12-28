@@ -1,7 +1,7 @@
 """Fin de la rue de Maubeuge (T656, `maubeuge4`) : la croisée de rues (`croisee.py`), plus ses édifices à l'emprise du relevé, en relief sur
 `vcFlat` : la gare du Nord (`gare_nord.py` : aile à arcades, aile à piliers, pavillon à fronton, halle sous verrière, mur-pont au nom de la
 gare, grille de la cour), les immeubles récents (`facade_recente.py` pour les vitrés, `facade_trame.py` pour les autres, un style chacun),
-le viaduc du métro sans rame et le faisceau des voies. Ni marque, ni enseigne, ni œuvre. Champs : docs/lieux/fiche.md."""
+le viaduc du métro sans rame, le faisceau des voies et des façades de fond (`fond`). Ni marque, ni enseigne, ni œuvre. Champs : docs/lieux/fiche.md."""
 import json
 import math
 import os
@@ -23,12 +23,13 @@ LOIN_PLAT = 22.0
 FER, SOCLE, CREME, TERRASSE = (70, 76, 84), (176, 166, 146), (212, 202, 180), (136, 136, 134)
 # Un style par immeuble récent (`facade` et `tranches` de la fiche) : `outil` dit qui le dessine, `nu` la teinte de ses murs qu'on ne longe pas.
 STYLES = {
-    'vitre_blanc': {'outil': 'recente', 'nu': (222, 222, 218), 'trame': 1.8, 'etage': 3.3, 'rdc': 4.4, 'verre': (104, 124, 140), 'metal': (226, 228, 228), 'panneau': (196, 202, 204), 'bande': (232, 232, 228), 'attique': 0.0, 'stores': 0.2},
-    'heliport': {'outil': 'recente', 'nu': (200, 202, 202), 'trame': 2.7, 'etage': 3.4, 'rdc': 4.6, 'verre': (114, 132, 152), 'metal': (172, 176, 178), 'panneau': (148, 154, 160), 'bande': (214, 214, 210), 'attique': 3.0, 'stores': 0.1},
+    'vitre_blanc': {'outil': 'recente', 'piece': True, 'nu': (222, 222, 218), 'trame': 1.8, 'etage': 3.3, 'rdc': 4.4, 'verre': (104, 124, 140), 'metal': (226, 228, 228), 'panneau': (196, 202, 204), 'bande': (232, 232, 228), 'attique': 0.0, 'stores': 0.2},
+    'heliport': {'outil': 'recente', 'piece': True, 'nu': (200, 202, 202), 'trame': 2.7, 'etage': 3.4, 'rdc': 4.6, 'verre': (114, 132, 152), 'metal': (172, 176, 178), 'panneau': (148, 154, 160), 'bande': (214, 214, 210), 'attique': 3.0, 'stores': 0.1},
     'sobre': {'outil': 'trame', 'nu': (226, 222, 212), 'travee': 4.5, 'etage': 3.9, 'rdc': 4.6, 'large': 2.6, 'haut': 2.1, 'prof': 0.35, 'mur': (226, 222, 212), 'verre': (120, 138, 154), 'chassis': (52, 54, 58), 'socle': (150, 146, 138), 'joints': True, 'meneaux': 0, 'stores': 0.3, 'bloc': 33.0},
     'grille70': {'outil': 'trame', 'nu': (182, 182, 178), 'travee': 1.8, 'etage': 3.2, 'rdc': 4.2, 'prof': 0.0, 'mur': (182, 182, 178), 'verre': (108, 126, 142), 'chassis': (48, 50, 54), 'pied': 'pilotis', 'ailettes': [0.5, 0.22, (170, 170, 166)], 'bandeau': 0.12, 'stores': 0.2},
     'beige30': {'outil': 'trame', 'nu': (204, 190, 160), 'travee': 4.2, 'etage': 3.3, 'rdc': 4.0, 'large': 3.0, 'haut': 2.1, 'allege': 0.9, 'prof': 0.22, 'mur': (204, 190, 160), 'verre': (98, 110, 120), 'chassis': (226, 222, 212), 'pied': 'plein', 'meneaux': 2, 'bandeau': 0.08, 'stores': 0.25},
     'atelier': {'outil': 'trame', 'nu': (214, 206, 184), 'travee': 4.6, 'etage': 3.2, 'rdc': 3.2, 'large': 3.8, 'haut': 1.9, 'allege': 0.8, 'prof': 0.15, 'mur': (214, 206, 184), 'verre': (110, 124, 132), 'chassis': (92, 96, 92), 'pied': 'plein', 'meneaux': 3, 'stores': 0.0, 'acrotere': 0.3},
+    'faubourg': {'outil': 'trame', 'nu': (206, 194, 170), 'travee': 2.9, 'etage': 3.1, 'rdc': 3.8, 'large': 1.2, 'haut': 2.05, 'allege': 0.5, 'prof': 0.2, 'mur': (206, 194, 170), 'verre': (92, 104, 118), 'chassis': (196, 190, 176), 'pied': 'plein', 'bandeau': 0.08, 'stores': 0.15, 'acrotere': 0.4},
     'bandes': {'outil': 'trame', 'nu': (160, 166, 172), 'travee': 3.0, 'etage': 3.1, 'rdc': 4.2, 'prof': 0.0, 'allege': 1.0, 'mur': (160, 166, 172), 'verre': (138, 160, 180), 'chassis': (40, 42, 46), 'pied': 'pilotis', 'bandeau': 0.1, 'stores': 0.06, 'acrotere': 0.5},
 }
 
@@ -167,6 +168,20 @@ class Chapelle(MG.Magenta):
         for y in (-w - 0.9, w + 0.9):
             R.bloc(py - 1.3, y - 1.0, py + 1.3, y + 1.0, 0, 1.8, SOCLE, 'hsnoe'); R.bloc(py - 0.95, y - 0.75, py + 0.95, y + 0.75, 1.8, 11.5, CREME, 'snoe'); R.bloc(py - 1.05, y - 0.85, py + 1.05, y + 0.85, 5.0, 5.3, SOCLE, 'hbsnoe')
             R.bloc(py - 1.35, y - 1.05, py + 1.35, y + 1.05, 11.5, 12.2, SOCLE, 'hbsnoe'); R.bloc(py - 0.8, y - 0.65, py + 0.8, y + 0.65, 12.2, 13.4, CREME, 'snoe'); R.prisme(py, y, 1.1, 0.0, 13.4, 14.3, 4, SOCLE, rot=math.pi / 4)
+
+    def p_fond(self, q):
+        """T711 : des façades de fond, vues de loin dans une trouée où l'on voyait l'horizon ou un pignon nu : le long de `points`
+        [[x, y], …], à fleur de mur, corniche à `haut`, sous un comble de zinc à lucarnes ;
+        `sol` [[x, y], …] : la chaussée à leur pied, passé le bord du cadre. Rien n'y arrête : hors de l'aire."""
+        if 'sol' in q: self.V.plan([(x, y, -0.03) for x, y in q['sol']], (104, 100, 100), (0, 0, 1))
+        st, h, ZINC = STYLES[q.get('facade', 'faubourg')], q['haut'], (112, 120, 130)
+        for i, (a, b) in enumerate(zip(q['points'], q['points'][1:])):
+            m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); vers, _ = self._vers_rue(m)
+            if (b[1] - a[1]) * (vers[0] - m[0]) - (b[0] - a[0]) * (vers[1] - m[1]) < 0: a, b = b, a
+            Fr = FT.Front(self.V, tuple(a), tuple(b)); L = Fr.L; nb = FT.trame(Fr, 0.0, L, h, st, 211 + 17 * i, True)
+            self.V.plan([Fr.p(0, -0.1, h), Fr.p(L, -0.1, h), Fr.p(L, -1.3, h + 2.7), Fr.p(0, -1.3, h + 2.7)], ZINC, tuple(0.9 * n for n in Fr.n) + (0.43,))
+            self.V.plan([Fr.p(0, -1.3, h + 2.7), Fr.p(L, -1.3, h + 2.7), Fr.p(L, -6, h + 3.6), Fr.p(0, -6, h + 3.6)], FT.ton(ZINC, 1.12), (0, 0, 1))
+            for j in range(0, nb, 2): c = (j + 0.5) * L / nb; Fr.rect(c - 0.75, c + 0.75, h + 0.3, h + 2.3, 0.0, FT.ton(st['mur'], 0.96)); Fr.rect(c - 0.5, c + 0.5, h + 0.5, h + 2.0, 0.03, st['verre'])
 
     def p_voies(self, q):
         """Le faisceau des voies derrière la halle, de `a` à `b` sur `large` mètres : ballast et `files` paires de rails, là où l'on voyait le vide."""

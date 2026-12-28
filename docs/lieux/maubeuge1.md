@@ -92,3 +92,10 @@ Toujours **hors jeu**. Détail, essais et vues : `maubeuge2.md`, même titre.
 **Pas vérifié** : comme `maubeuge2.md` ; l'église vue de la rue Laffitte (une vue prise, non regardée : B982).
 
 Fusion du 27 déc. : les clefs `lorgnon`, `lanterne` et `porche` de `style.boutiques` sont devenues `lorgnon-cie`, `lanterne-samarcande` et `porche-tilleul`, `garnier` et d'autres lieux de `main` ayant pris les premières.
+
+## Correction après relecture (T711, 28 déc., paquet v7)
+
+- **Poche du carrefour de Châteaudun (B997)** : la seconde boîte commence 2,5 m plus au sud, ses deux coins tombent dans la première ; les potelets qui fermaient ces coins sont ôtés, deux restent au coin ouest. À pied, plein sud depuis (747 ; 1657) : passé, comme de (745 ; 1658), (749 ; 1655) et au retour. Essai : `t711-poches.test.mjs`, rouge sur les boîtes d'avant (arrêt en 741,8 ; 1640,5).
+- **Dos au mur, (831 ; 1806), cap -140** : le grand pan beige était le noyau d'un mur mitoyen ; `style.sans_mitoyens` ne le dessine plus qu'au-dessus de l'immeuble voisin. Le sol nu à l'intérieur d'un immeuble ouvert à la caméra est la règle du moteur (T425), pas touchée.
+- **Notre-Dame-de-Lorette** : non vue sur deux vues de plus, (776 ; 1718,6) cap 193 et, dans `peletier`, (685 ; 1424) cap 99,5 : reste « à faire » dans les deux `notables.json`.
+- **Mesuré** (`lieu.mjs maubeuge1`, tout OK), v6 puis v7 : 1 785 856 puis 1 778 468 octets ; 38 appels, inchangé ; 21,8 Mio de textures, inchangé.
