@@ -8658,3 +8658,10 @@ Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/perso
 - Fausses pistes : baisser le gain du matériau `soleil` assombrissait les bonnes travées ; une rugosité de 0,45 ne suffisait pas à éteindre la fenêtre.
 - Essais rouges sur les anciens paquets (3 sur 3) et sans `retourA` (3).
 - Non vérifié : iPhone, temps d'image, mémoire réelle avec les deux lieux gardés. Non lancé : vitest entier, suites de rendu.
+## T728 : la façade en travers de la rue d'Amsterdam (28 déc., B1028)
+
+- Cause : le reflet du pavillon est de la gare (`havre-verre`, 92,5 m de long, de (-225,6 ; 1244,2) à (-151,3 ; 1299,3)) sortait par le flanc. Il se replie maintenant le long de celui-ci (`Vitrages.retour`).
+- Paquet `havre` v21, 2 015 724 octets (v20 : 2 015 432), greffé : comparé maille par maille à la v20, seule `havre-verre` change (974 → 980 triangles). Pourquoi une greffe : `docs/lieux/havre.md`, T728.
+- `npm run raccord -- havre amsterdam --sans-bati --ref=aucune` : `facade` passe ; 4 contrôles bloquants sur 16 (5 avant), tous des façades lointaines à 7–14 m (`loin-amsterdam-fin`, `amsterdam-repli-volumes`) : autre cause, B1028.
+- Regardé en jeu, avant et après : la rue aux quatre mêmes points, dans les deux sens ; les verrières en quatre vues, porte ouverte et fermée, sans différence vue.
+- Non vérifié : iPhone, temps d'image, vitest entier, rendu.

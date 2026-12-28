@@ -49,7 +49,7 @@ Depuis `client/` : `npm run raccord -- <parent> <enfant> [--sans-bati] [--images
 
 Mesuré sur 4 cœurs, trois processus à la fois : 15 à 22 s sans bâtir (31 s pour trois portes), 48 s en bâtissant `maubeuge3` et `maubeuge4`, 95 s `opera` et `fayette`, environ 70 s de plus avec `--images`.
 
-Limites : l'outil ne voit ni trou de ciel ni pan en l'air, regarder la planche ; un seul chemin par porte et par mode, au plus large ; un `déjà ouvert au départ` ne juge pas l'ouverture ; pas de trafic au banc ; un lieu `horsJeu` est refusé (retirer le champ, puis `lieu.py --catalogue`). Un reflet posé derrière une vitrine (`vitrage.py`) qui traverse une rue est un vrai défaut : `facade` le voit (`havre-verre`, B1028).
+Limites : l'outil ne voit ni trou de ciel ni pan en l'air, regarder la planche ; un seul chemin par porte et par mode, au plus large ; un `déjà ouvert au départ` ne juge pas l'ouverture ; pas de trafic au banc ; un lieu `horsJeu` est refusé (retirer le champ, puis `lieu.py --catalogue`). Un reflet posé derrière une vitrine (`vitrage.py`) qui traverse une rue est un vrai défaut : `facade` le voit (`havre-verre` jusqu'à la v20, corrigé par T728).
 
 ## Avant de dessiner un raccord (T716)
 `node test/lieu.mjs --raccord <parent> [--porte x,y,nx,ny] [<enfant>]`, **avant tout dessin** (5 s, sans navigateur). Il dit ce qui reste au pire point sous chaque plafond (triangles, appels, octets, téléchargés, textures), l'écart d'atlas de façades (python3, numpy, Pillow), les deux voisins à moins de 210 m de la porte, la marge à `BORNE_M` et `ZONES_PROTO`. Dernière ligne et sortie : `POSSIBLE` (0), `À ALLÉGER D'ABORD` (1, combien), `IMPOSSIBLE` (3, pourquoi) ; 2 : erreur. `--paquet <…-vN.txt>` juge une ancienne version du parent sortie de Git (sans ses annexes).
