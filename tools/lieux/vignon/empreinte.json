@@ -71,14 +71,14 @@
      7.5,
      288.5,
      69.0,
-     297.0,
+     297.15,
      3.3
     ],
     [
-     -19.97,
-     -9.51,
-     51.33,
-     0.23,
+     -20.56,
+     -9.42,
+     51.34,
+     0.32,
      -16.4
     ]
    ],
@@ -1429,15 +1429,24 @@
     "barriere": [
      -4.7,
      5.1,
-     2.9
+     3.5
+    ],
+    "mobilier_hors_aire": true,
+    "barrieres": [
+     [
+      61.0,
+      662.3,
+      64.5,
+      662.3
+     ]
     ]
    }
   ]
  },
- "sha256": "6c8279adf6426f5c6cbd0fd10d53fea3bfbe121e50345ac55280008bd50ec3a9",
+ "sha256": "68533aec0b3a63382d4d988a0ff9c926464459fc2089fba48d984a5c8aef6d4e",
  "annexes": {
   "vignon-tronchet-v1.txt": "f2ddbc06e45f008c22663d7ad5c39094b9955ffdd12f619c590c41c72f089019",
   "vignon-tronchet-vignon-v1.txt": "117f581ba57e1da400fc0f6c2caf2601d1f4dffc58f079b7ea2ed2fb31d7b462",
-  "vignon-madeleine-v1.txt": "c112cc03784070cbeff5c51eb4869375dbae0091e6223b9b280d3b1d09703f8e"
+  "vignon-madeleine-v1.txt": "2367b76c936d9bbb953f2b56fa1d30ec1e8dd3d79cb5b6800193f28fa0f43647"
  }
 }

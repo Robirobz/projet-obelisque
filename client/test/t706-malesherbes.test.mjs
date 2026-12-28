@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import { ZONES } from '@shared/zones';
+import { nomPaquet, ZONES } from '@shared/zones';
 import { siegesDe } from '@shared/siege';
 import { horsAxe, MARGE_AXE, traversDe } from '../src/zones/ecran';
 import { derriere, horsChamp } from '../src/zones/inst';
@@ -29,7 +29,7 @@ describe('T706 : textures', () => {
   it('aucun paquet, principal ou annexe, ne porte de texture vide ; témoin : une hauteur mise à 0', async () => {
     const r = {}; for (const f of fichiers) { const v = await vides(fs.readFileSync(path.join(DOSSIER, f), 'utf8')); if (v.length) r[f] = v; }
     expect(fichiers.length).toBeGreaterThan(ZONES.length); expect(r).toEqual({});
-    expect(await vides(fs.readFileSync(path.join(DOSSIER, 'madeleine-v7.txt'), 'utf8'), d => { d.tex[0].h = 0; return d; })).toEqual(['sol']);
+    expect(await vides(fs.readFileSync(path.join(DOSSIER, nomPaquet(ZONES.find(z => z.nom === 'madeleine'))), 'utf8'), d => { d.tex[0].h = 0; return d; })).toEqual(['sol']);
   });
   it('porte fermée, le sol de la place est celui du paquet de la place, au même endroit', () => {
     const feuille = (p, nom, u, v) => { const t = p.tex.find(q => q.nom === nom), k = (Math.floor((v - Math.floor(v)) * t.h) * t.l + Math.floor((u - Math.floor(u)) * t.l)) * t.c; return t.data[k]; };

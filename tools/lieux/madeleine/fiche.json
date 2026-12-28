@@ -7,7 +7,7 @@
     "annexes": "T601 : le boulevard Malesherbes. La coupe prend tout ce qui passe la porte dans le débouché (y 493,5 à 562,9) et, au nord, ce qui est à l'ouest de x -79,6 : le bout de boulevard dessiné ici, ses chaînes, son église lointaine",
     "sansPlace": "au-delà de l'aire (229,7 m depuis T709) : la place de la Concorde se voit de partout ici, sauf derrière l'église",
     "debouches": "T678 : [x, y0, y1], le trottoir que traverse le plan x est ouvert de y0 à y1 (`sim.trottoirs` seulement, le sol dessiné ne change pas) : sans cela `garer` range des voitures en travers de la rue qui débouche. Ici le boulevard Malesherbes ; la rue de Sèze sort au nord-est (T709) : le trottoir est (x 61) et le flanc de la maison en avancée (x 41)",
-    "aire": "T709 : troisième boîte, le coin nord-est du relevé, de x 38,7 à la porte de la rue de Sèze (x 64,5) plus 1 m, jusqu'au front de y 672,7"
+    "aire": "T709 : troisième et quatrième boîtes, le coin nord-est du relevé, de x 38,7 à la porte de la rue de Sèze (x 64,5) plus 1 m, jusqu'au front de y 672,7"
   },
   "rang": 1,
   "paquet": {
@@ -42,7 +42,7 @@
     "parent": "royale",
     "carrefour": ["royale", "tronchet", "malesherbes", "vignon"],
     "sansPlace": 231,
-    "aire": [[0, 449, 21.4, 9], [-0.15, 558.5, 64.65, 103.5], [51.9, 664.0, 13.2, 8.7]],
+    "aire": [[0, 449, 21.4, 9], [-0.15, 558.5, 64.65, 103.5], [51.6, 664.0, 12.9, 8.7], [63.3, 667.75, 1.8, 4.85]],
     "carte": {"noms": [["Place de la Madeleine", 0, 558]], "dessin": [["bati", 0, 561.7, 21.84, 51.5]]},
     "remplace": ["royale-chaussee", "royale-murs", "royale-murs-dos", "royale-murs-ombre", "lointain-royale", "t210-massifs", "zone-royale-loin-madeleine-sol", "zone-royale-loin-madeleine-bordure", "zone-royale-loin-madeleine-peinture", "zone-royale-loin-madeleine-mur", "zone-royale-loin-madeleine-mur-dos", "zone-royale-loin-madeleine-mur-b", "zone-royale-loin-madeleine-mur-dos-b", "zone-royale-loin-madeleine-mur-ombre-b", "zone-royale-loin-madeleine-eglise", "zone-royale-loin-madeleine-eglise-dos", "zone-royale-loin-madeleine-feuilles", "zone-royale-loin-madeleine-volumes", "zone-malesherbes-loin-madeleine-sol", "zone-malesherbes-loin-madeleine-volumes", "zone-malesherbes-loin-madeleine-mur", "zone-malesherbes-loin-madeleine-mur-dos", "zone-malesherbes-loin-madeleine-eglise", "zone-malesherbes-loin-madeleine-eglise-dos", "zone-malesherbes-loin-madeleine-feuilles"],
     "repli": ["repli-royale-sol", "repli-royale-peinture", "repli-royale-mur", "repli-royale-mur-dos", "repli-royale-mur-dos-b", "repli-royale-feuilles", "repli-royale-volumes"],
