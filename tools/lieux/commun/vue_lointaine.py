@@ -9,6 +9,7 @@ import numpy as np
 from PIL import Image
 
 import voisin as V
+from jardin import ARC_M
 from zones_tuileries_feuil import BANDES
 from zones_outils import VERS_SOLEIL, Maille, trancher
 
@@ -124,15 +125,24 @@ def foire(m):
     return m
 
 
+def _arceaux(A, h):
+    """B1054 : les arceaux des pelouses ont leur matière dans le jardin (B909, `z-fer`) ; vus d'ici ils reprennent la bande `arceaux` des feuillages, sans appel de plus.
+    `jardin.Arceaux.pan` : quatre sommets par face, l'endroit puis l'envers, d'un ton plus sombre."""
+    y0, l, tour = FE_BANDES['arceaux']; uv = A['uv'].astype(float); envers = np.arange(len(uv)) // 4 % 2
+    return {**A, 'uv': np.stack([uv[:, 0] * ARC_M / tour, (y0 + 1.5 + uv[:, 1] * (l - 3)) / h], 1), 'color': np.outer(1 - 0.2 * envers, [1.1, 1.15, 1.0])}
+
+
 def jardin(poses, bandes, haut, m):
     """Les bosquets taillés du jardin vus du Carrousel : leurs triangles mêmes, posés sur l'atlas d'ici (`bandes`, `haut` : ses rangs et sa hauteur ; mêmes images que là-bas) ;
     murets et mobilier versés dans `m`. Rend la maille des feuillages."""
-    P = V.Paquet('tuileries'); L, T = [], []
-    for n in ('tuileries-feuillage', 'tuileries-feuillage-est', 'tuileries-pierre', 'tuileries-pierre-est', 'tuileries-mobilier-est'):
-        A, idx = P.maille(n); p = A['position'].astype(float); idx = idx.reshape(-1, 3); L.append((n, A, idx)); T.append(np.stack([p[:, 0], -p[:, 2], p[:, 1]], 1)[idx])
-    v = vus(np.concatenate(T), poses); o = 0; G = None; H0 = next(t['h'] for t in P.doc['tex'] if t['nom'] == 'atlas')
+    P = V.Paquet('tuileries'); L, T = [], []; h_atlas = next(t['h'] for t in P.doc['tex'] if t['nom'] == 'atlas')
+    for n in ('tuileries-feuillage', 'tuileries-feuillage-est', 'tuileries-pierre', 'tuileries-pierre-est', 'tuileries-mobilier-est', 'tuileries-arceaux'):
+        A, idx = P.maille(n)
+        if n == 'tuileries-arceaux': A = _arceaux(A, h_atlas)
+        p = A['position'].astype(float); idx = idx.reshape(-1, 3); L.append((n, A, idx)); T.append(np.stack([p[:, 0], -p[:, 2], p[:, 1]], 1)[idx])
+    v = vus(np.concatenate(T), poses); o = 0; G = None; H0 = h_atlas
     for n, A, idx in L:
-        g = idx[v[o:o + len(idx)] >= 1]; o += len(idx); feuille = 'feuillage' in n
+        g = idx[v[o:o + len(idx)] >= 1]; o += len(idx); feuille = 'color' in A and 'uv' in A
         if feuille:
             y = A['uv'][g].mean(1)[:, 1] * H0; ici = np.zeros(len(g), int) - 1; noms = list(FE_BANDES)
             for k, b in enumerate(noms): ici[(y >= FE_BANDES[b][0]) & (y < FE_BANDES[b][0] + FE_BANDES[b][1])] = k

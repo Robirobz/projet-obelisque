@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw, ImageFilter
 import atlas_carree as AC
 import fiches
 import palais_louvre as PA
+import passage_horloge as PH
 import pyramide_louvre as PY
 import raccord as RA
 import scans as SC
@@ -157,8 +158,8 @@ class Louvre:
             C = [F.P(c + r * math.cos(math.pi * k / 6), 22.2 + r * math.sin(math.pi * k / 6), d) for k in range(13)]; O = F.P(c, 22.2, d); [self.F.plan([O, C[k], C[k + 1], C[k + 2]], q, F.v(0, 1)) for k in range(0, 12, 2)]
         for x, z in ((0.45, 0.2), (-0.1, 0.72)): e = math.hypot(x, z) / 0.05; self.F.plan([F.P(c + z / e, 22.2 - x / e, 0.12), F.P(c - z / e, 22.2 + x / e, 0.12), F.P(c + x - z / e, 22.2 + z + x / e, 0.12), F.P(c + x + z / e, 22.2 + z - x / e, 0.12)], (40, 40, 40), F.v(0, 1))
         # la baie du milieu est à jour ; ce qui la suit (voûte, jour au bout) et le dôme sont dans un maillage à part, que `carree` remplace
-        for k in (-1, 1): P.flanc(F, c + 2.42 * k, -0.7, -2.9, 0, 5.6, -k, 'nu', (0, 0, 0.44, 1), 'dos'); [L.flanc(F, c + 2.42 * k, -2.9 - 5.7 * i, -2.9 - 5.7 * (i + 1), 0, 5.6, -k, 'nu', (0, 0, 1, 1), 'dos') for i in range(3)]
-        P.plat(F, c - 2.42, c + 2.42, -2.9, -0.7, 5.6, -1, 'sombre', lum='dos'); L.plat(F, c - 2.42, c + 2.42, -20, -2.9, 5.6, -1, 'sombre', lum='dos')
+        for k in (-1, 1): P.flanc(F, c + 2.42 * k, -0.7, -2.9, 0, 5.6, -k, 'nu', (0, 0, 0.44, 1), 'dos')
+        P.plat(F, c - 2.42, c + 2.42, -2.9, -0.7, 5.6, -1, 'sombre', lum='dos'); PH.poser(L, F, c)      # B1056 : aux tons du vrai
         L.dome_horloge(F, c, -16.76)
 
     # --------------------------------------------------------------- plan du sol
