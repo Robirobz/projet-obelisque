@@ -20,6 +20,7 @@ import { TAKE_IMMUNE, TAKE_RISE } from '@shared/takedown';
 import { AI_TAKE_R, makeTraffic } from '@shared/traffic';
 import { abscisseAvant, lanePoint, LANES } from '@shared/world';
 import { utiliser } from './verrou-dist.mjs';
+import { tourEnVoiture } from './courses';
 const SERVER = path.resolve(import.meta.dirname, '../../server'), sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const WebSocket = createRequire(path.join(SERVER, 'package.json'))('ws');   // celui du serveur : il sait envoyer un ping
 let port = 0, srv = null, saut = '', rendreDist = null;
@@ -129,11 +130,16 @@ describe('relais multijoueur (serveur réel, clients Node)', () => {
         D.ws.close();
         await A.wait(o => o.t === 'roster' && o.l.length === 3, undefined, A.mark() - 1);
     });
-    it('records absolus : chacun rend ceux qu\'il connaît, tous voient le tableau, un arrivant le reçoit, les faux sont refusés', async () => {
-        const de = A.mark(); A.send({ t: 'rec', l: [['tour', 'Anna', 31.4], ['sprint', 'Alice', 160.25], ['tour', 'Tricheur', 0.5], ['tour', '<b>', 30], ['inconnue', 'Bob', 50]] });
-        const l = [['tour', 'Anna', 31.4], ['sprint', 'Alice', 160.25]]; expect((await C.wait(o => o.t === 'rec' && o.l.length > 0)).l).toEqual(l);
-        await B.traite(); const m = C.mark(); B.send({ t: 'rec', l }); expect(await C.none(o => o.t === 'rec', 200, m)).toBe(true);   // rien de neuf : rien n'est renvoyé
-        const D = await new Phone('Denis').open(); expect((await D.wait(o => o.t === 'rec')).l).toEqual(l); D.ws.close();
+    it('records absolus (T706) : un `rec` venu d\'un téléphone est ignoré ; un temps envoyé en HTTP avec sa trace est montré en direct à tous, un arrivant le reçoit', async () => {
+        const de = A.mark(), mc = C.mark();
+        A.send({ t: 'rec', l: [['tour', 'Tricheur', 30]] }); await A.traite();
+        expect(await C.none(o => o.t === 'rec' && o.l.length > 0, 200, mc)).toBe(true);
+        const tourHonnete = tourEnVoiture();
+        const rep = await fetch(`http://127.0.0.1:${port}/leaderboard`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ e: 'tour', n: 'Anna', s: tourHonnete.s, tr: tourHonnete.tr, k: 'c'.repeat(32), v: 'essai' }) });
+        expect(rep.status).toBe(200);
+        const l = [['tour', 'Anna', tourHonnete.s]];
+        expect((await C.wait(o => o.t === 'rec' && o.l.length > 0, undefined, mc)).l).toEqual(l);
+        const D = await new Phone('Denis').open(); expect((await D.wait(o => o.t === 'rec' && o.l.length > 0)).l).toEqual(l); D.ws.close();
         await A.wait(o => o.t === 'roster' && o.l.length === 3, undefined, de);
     });
     it('un chat est désigné, le même pour tous, et le rôle passe au joueur touché', async () => {
@@ -516,15 +522,15 @@ describe('relais multijoueur (serveur réel, clients Node)', () => {
         const binaire = await new Phone('binaire').open({ vo: undefined, c: 1 }), rythme = await new Phone('rythme').open({ vo: undefined, c: 1, r: 1 });
         expect(neuve.log.find(o => o.t === 'welcome').vo).toBe(VOIES);
         let parties = 0;
-        // 40 tours comparés ; 5 s d'horloge entre deux, la cadence des records (un par 5 s au-delà de trois)
+        // 40 tours comparés ; 5 s d'horloge entre deux, la cadence des bulles
         for (let k = 0; k < 40; k++) {
             await jump(5000);
             // Les quatre doivent comparer le même tour, et « le prochain reçu » n'en est pas un sur une machine chargée (chaque prise a son
-            // retard). A envoie un record neuf, diffusé à tous d'un coup : le premier instantané reçu après lui est le même partout.
-            const temps = 150 - k / 100, depuis = [neuve, vieille, binaire, rythme].map(p => [p, p.mark()]);
-            A.send({ t: 'rec', l: [['sprint', 'Alice', temps]] });
+            // retard). A montre une bulle, relayée à tous d'un coup : le premier instantané reçu après lui est le même partout.
+            const depuis = [neuve, vieille, binaire, rythme].map(p => [p, p.mark()]);
+            A.send({ t: 'emote', e: 1 });
             const [a, b, ...autres] = await Promise.all(depuis.map(async ([p, m]) => {
-                const rec = await p.wait(o => o.t === 'rec' && o.l.some(r => r[2] === temps), undefined, m);
+                const rec = await p.wait(o => o.t === 'emote' && o.from === A.id, undefined, m);
                 return (await p.wait(o => o.t === 's', undefined, p.log.indexOf(rec) + 1)).a;
             }));
             const lanes = makeTraffic(AI_CARS).map(c => c.lane);

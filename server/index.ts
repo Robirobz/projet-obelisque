@@ -9,7 +9,8 @@ import { AUCUN, H_PIEDS_MAX, lireGrimpe, makeGrimpe, msgGrimpe } from '../shared
 import { histoire, tourDiffusion, type Histoire, type Suivi } from './diffusion';
 import { AI_CARS, CAR_SLOTS, CAR_SPAWNS, HUG_MS, MAX_PLAYERS, MIN_LAP_S, pickSpare, PROTO, SEND_HZ, ST_FRAIS_MS, VOIES, ZONES_PROTO } from '../shared/proto';
 import { randomBytes } from 'node:crypto';
-import { lignes, rangerTout, tableau } from '../shared/records';
+import { baseMemoire, basePostgres } from './base';
+import { ouvrirLeaderboard } from './leaderboard';
 import { ACTES, BOUGE_M, cadence, envoyer, LIMITES } from './garde';
 import { serveurHttp } from './page';
 import { ouvrirPrises } from './prises';
@@ -76,8 +77,6 @@ function relayer(room: Room, auteur: Player, o: Record<string, unknown>, concern
     envoyer(q.ws, texte ??= JSON.stringify(o), q.compact);
   }
 }
-/** Records absolus de toutes les épreuves (shared/records.ts), en mémoire ; les téléphones les rendent après un redémarrage. */
-const absolus = tableau();
 const roster = (room: Room) => ({ t: 'roster', l: [...room.players.values()].filter(p => p.ready).map(p => [p.id, p.name, p.color, p.pf]) });
 const board = (room: Room) => ({ t: 'board', l: [...room.players.values()].filter(p => p.best !== null).sort((a, b) => a.best! - b.best!).slice(0, 5).map(p => [p.name, r2(p.best!)]) });
 
@@ -111,12 +110,14 @@ function onMessage(room: Room, p: Player, msg: Record<string, unknown>): void {
     case 'hello': {
       // une seule fois par connexion : répété, il rejouerait la liste des joueurs et le mobilier à toute la salle
       if (p.ready) break;
-      p.name = nameOr(msg.name, p.id);   // T35 : pseudo tapé, nettoyé par cleanName (shared/names.ts, même règle que le client) ; refusé → un nom du générateur tiré du numéro
+      p.name = nameOr(msg.name, p.id);
+      // T706 : une page d'avant ne sait pas montrer sa clé ; sur un pseudo réservé, elle entre sous un nom tiré (une page à jour a été refusée)
+      if (!lb.admis(p.name, msg.k)) p.name = nameOr(null, p.id);   // T35 : pseudo tapé, nettoyé par cleanName (shared/names.ts, même règle que le client) ; refusé → un nom du générateur tiré du numéro
       p.color = num(msg.color, 0, 0xffffff, 0xe9b548) | 0; p.pf = num(msg.pf, 0, 9, 0) | 0;
       p.ready = true;
       p.compact = msg.c === 1; p.rythme = p.compact && msg.r === 1; p.gestes = p.rythme && msg.g === 1; p.file.length = 0; p.entier = true; p.avant = !(msg.vo >= 2);
       send(p, { t: 'welcome', v: PROTO, id: p.id, jeton: p.jeton, z: ZONES_PROTO, vo: VOIES });
-      broadcast(room, roster(room)); send(p, board(room)); send(p, { t: 'rec', l: lignes(absolus) }); send(p, { t: 'tag', it: room.it });
+      broadcast(room, roster(room)); send(p, board(room)); { const l = lb.lignes(); if (l) send(p, { t: 'rec', l }); } send(p, { t: 'tag', it: room.it });
       for (const [i, [dx, dy]] of room.down) send(p, { t: 'prop', i, dx, dy });
       send(p, { t: 'deg', l: [...room.deg.keys()].map(i => etat(room, i)), tout: 1 });   // voitures abîmées et épaves
       send(p, balState(room, Date.now()));                                         // poteaux vides ou garnis, pour qui arrive en cours de partie
@@ -432,12 +433,6 @@ function onMessage(room: Room, p: Player, msg: Record<string, unknown>): void {
       broadcast(room, { t: 'deg', l: [etat(room, i)] });
       break;
     }
-    case 'rec': {
-      // Records que ce téléphone connaît, les siens et ceux des autres : bornés et rangés, puis montrés à tous s'ils changent le tableau
-      if (!p.ready || !cadence(p.cd, 'records', Date.now(), 3, 5000)) return;
-      if (rangerTout(absolus, msg.l)) broadcast(room, { t: 'rec', l: lignes(absolus) });
-      break;
-    }
     case 'lap': {
       const time = num(msg.time, 0, 3600, 0);
       // un tour dure MIN_LAP_S au moins : pas deux annonces plus rapprochées
@@ -570,7 +565,11 @@ function quitte(p: Player): void {
   broadcast(room, roster(room));
 }
 
-const server = serveurHttp(), prises = ouvrirPrises<Player>(server, { entre, reprend, quitte, message: (p, msg) => onMessage(p.room, p, msg) });
+// T706 : sans DATABASE_URL, le tableau reste en mémoire (local, essais)
+const lb = ouvrirLeaderboard(process.env.DATABASE_URL ? basePostgres(process.env.DATABASE_URL) : baseMemoire(), l => broadcast(salle, { t: 'rec', l }));
+void lb.charger();
+const server = serveurHttp((req, res) => lb.http(req, res));
+const prises = ouvrirPrises<Player>(server, { entre, reprend, quitte, message: (p, msg) => onMessage(p.room, p, msg), pseudoPris: msg => msg.lb === 1 && !lb.admis(msg.name, msg.k) });
 const battement = setInterval(tick, 1000 / SEND_HZ);
 server.listen(PORT, () => console.log(`Projet Obélisque : port ${PORT} (http://localhost:${PORT})`));
 
@@ -578,7 +577,9 @@ function arret(): void {
   clearInterval(battement);
   server.close();
   prises.arreter();
-  setTimeout(() => process.exit(0), 500);
+  // une écriture en cours se termine ; 10 s au plus, Render en laisse 30
+  const ecrit = Promise.race([lb.finir(), new Promise(r => setTimeout(r, 10_000))]);
+  void Promise.all([ecrit, new Promise(r => setTimeout(r, 500))]).then(() => process.exit(0));
 }
 process.once('SIGTERM', arret);
 process.once('SIGINT', arret);

@@ -1,7 +1,7 @@
 // T131 : SE CONNECTER n'est actif que là où un serveur de jeu peut répondre.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SERVEUR_PUBLIC } from '@shared/proto';
-import { adresseServeur, connect, disconnect, reveiller, serveurPossible } from '../src/net';
+import { adresseServeur, connect, apiServeur, disconnect, serveurPossible } from '../src/net';
 
 afterEach(() => { disconnect(); vi.unstubAllGlobals(); vi.useRealTimers(); });
 
@@ -24,13 +24,13 @@ describe('serveurPossible et adresse du serveur', () => {
   });
 });
 
-describe('réveil', () => {
-  const essai = (hote: string) => { const f = vi.fn((..._a: unknown[]) => Promise.reject(new Error('hors ligne'))); vi.stubGlobal('fetch', f); reveiller(hote); return f; };
-  it('la page publique demande /health sans rien attendre ; une panne reste muette', () => {
-    const f = essai('guillim.github.io');
-    expect(f.mock.calls.map(c => c[0])).toEqual([`https://${SERVEUR_PUBLIC}/health`]);
+describe('adresse HTTP du serveur (leaderboard, T706)', () => {
+  it('la page publique vise Render, une page locale sa machine, ailleurs rien', () => {
+    expect(apiServeur('https:', 'guillim.github.io', 'guillim.github.io')).toBe(`https://${SERVEUR_PUBLIC}`);
+    expect(apiServeur('http:', 'localhost', 'localhost:2567')).toBe('http://localhost:2567');
+    expect(apiServeur('https:', 'claude.ai', 'claude.ai')).toBeNull();
+    expect(apiServeur('file:', '', '')).toBeNull();
   });
-  it('ailleurs, aucune requête', () => { expect(essai('localhost').mock.calls).toEqual([]); expect(essai('claude.ai').mock.calls).toEqual([]); });
 });
 
 describe('page sans serveur', () => {

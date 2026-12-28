@@ -1,5 +1,5 @@
-// Records absolus : les trois meilleurs temps de chaque épreuve, tous joueurs confondus. Le serveur les tient en mémoire seulement (offre gratuite :
-// ni disque ni base) ; chaque téléphone garde le dernier tableau reçu et le lui rend à la connexion : il se reconstitue donc après un redémarrage.
+// Records absolus (leaderboard, T706) : les trois meilleurs temps de chaque épreuve, un par pseudo. Le serveur les tient en base (server/base.ts) ;
+// ici les règles partagées : planchers, rangement, jumeaux d'un pseudo. Règles complètes : docs/domaines/reseau.md.
 import { cleanName } from './names';
 import { MIN_LAP_S } from './proto';
 
@@ -13,17 +13,28 @@ export type Tableau = Record<EpreuveRec, [string, number][]>;
 export type Ligne = [EpreuveRec, string, number];
 export const tableau = (): Tableau => ({ tour: [], etoiles: [], sprint: [], individuelle: [], groupe: [], vitesse: [] });
 
+// Lettres jumelles : elles se lisent pareil au-dessus d'une tête (grec, cyrillique, barrées, chiffres)
+const JUMELLES: Record<string, string> = {
+  '0': 'o', '1': 'l', i: 'l', 'ı': 'l', 'ł': 'l', 'ø': 'o', 'đ': 'd', 'ħ': 'h', 'а': 'a', 'в': 'b', 'е': 'e', 'к': 'k', 'м': 'm', 'н': 'h', 'о': 'o', 'р': 'p',
+  'с': 'c', 'т': 't', 'у': 'y', 'х': 'x', 'ѕ': 's', 'і': 'l', 'ј': 'j', 'ԁ': 'd', 'α': 'a', 'β': 'b', 'ε': 'e', 'ι': 'l', 'κ': 'k', 'ν': 'v', 'ο': 'o', 'ρ': 'p', 'τ': 't', 'υ': 'u', 'χ': 'x',
+};
+/** Ce qui fait qu'un pseudo est « le même » qu'un autre : ni majuscules, ni accents, ni espaces, tirets ou apostrophes, ni lettres jumelles. */
+export const cleNom = (nom: string): string => [...nom.normalize('NFKD').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase()].map(c => JUMELLES[c] ?? c).join('');
+/** Ce temps entrerait-il au tableau ? (sans le changer) */
+export function entrerait(t: Tableau, id: EpreuveRec, nom: string, s: number): boolean {
+  const copie = tableau(); copie[id] = [...t[id]]; return ranger(copie, id, nom, s);
+}
 /** Range un temps ; vrai si le tableau change. Pseudo refusé, épreuve inconnue ou temps invraisemblable : rien. */
 export function ranger(t: Tableau, id: unknown, nom: unknown, s: unknown): boolean {
   if (typeof id !== 'string' || !IDS.includes(id as EpreuveRec) || typeof s !== 'number' || !(s >= PLANCHERS[id as EpreuveRec] && s <= TEMPS_MAX)) return false;
   const n = cleanName(nom); if (!n) return false;
-  const l = t[id as EpreuveRec], v = Math.round(s * 100) / 100, i = l.findIndex(q => q[0] === n);
+  const l = t[id as EpreuveRec], v = Math.round(s * 100) / 100, c = cleNom(n), i = l.findIndex(q => cleNom(q[0]) === c);
   if (i >= 0) { if (l[i][1] <= v) return false; l.splice(i, 1); }
   let k = 0; while (k < l.length && l[k][1] <= v) k++;
   if (k >= RECORDS_N) return false;
   l.splice(k, 0, [n, v]); l.length = Math.min(l.length, RECORDS_N); return true;
 }
-/** Range des lignes venues d'ailleurs (réseau, téléphone), de forme quelconque ; vrai si le tableau change. */
+/** Range des lignes venues d'ailleurs (réseau, mémoire du téléphone), de forme quelconque ; vrai si le tableau change. */
 export function rangerTout(t: Tableau, l: unknown): boolean {
   let change = false; if (Array.isArray(l)) for (const q of l.slice(0, IDS.length * (RECORDS_N + 1))) if (Array.isArray(q) && ranger(t, q[0], q[1], q[2])) change = true;
   return change;

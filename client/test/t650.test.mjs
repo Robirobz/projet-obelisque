@@ -57,7 +57,7 @@ describe('T650, le relais', () => {
   const voiture = async () => (await vu()).c[0].slice(0, 2);
   beforeAll(async () => {
     const sortie = path.join(SERVER, 'dist/t650.mjs'), catalogue = `export const LIEUX = ${JSON.stringify([M.NORD])};`;
-    await requireServeur('esbuild').build({ entryPoints: [path.join(SERVER, 'index.ts')], bundle: true, platform: 'node', format: 'esm', external: ['ws'], outfile: sortie,
+    await requireServeur('esbuild').build({ entryPoints: [path.join(SERVER, 'index.ts')], bundle: true, platform: 'node', format: 'esm', external: ['ws', 'pg'], outfile: sortie,
       plugins: [{ name: 'essai', setup(b) { b.onLoad({ filter: /shared[\\/]lieux[\\/]index\.ts$/ }, () => ({ contents: catalogue, loader: 'js' })); } }] });
     port = await new Promise(res => { const s = requireServeur('net').createServer(); s.listen(0, () => { const p = s.address().port; s.close(() => res(p)); }); });
     srv = spawn('node', [sortie], { cwd: SERVER, env: { ...process.env, RENDER: '', PORT: String(port) }, stdio: ['ignore', 'pipe', 'inherit'] });

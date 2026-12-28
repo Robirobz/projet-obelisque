@@ -43,6 +43,7 @@ const AVIS = {
   complet: 'Serveur complet : tu joues en solo.', recharge: 'Le jeu a changé : recharge la page pour jouer à plusieurs.',
   ancien: 'Serveur pas encore à jour : tu joues en solo.', absent: 'Immobile depuis 10 minutes : retour en solo.',
   quota: 'Le serveur a atteint sa limite du jour. Reviens plus tard.',
+  pseudo: 'Ton pseudo est réservé par un autre téléphone. Recharge la page pour en choisir un autre.',
 };
 let avisTo = 0;
 net.onAvis = a => {

@@ -1,6 +1,6 @@
 // Records absolus partagés (shared/records.ts) : rangement, refus, reprise d'un tableau venu d'un téléphone.
 import { describe, expect, it } from 'vitest';
-import { IDS, lignes, ranger, rangerTout, RECORDS_N, tableau } from '@shared/records';
+import { cleNom, entrerait, IDS, lignes, ranger, rangerTout, RECORDS_N, tableau } from '@shared/records';
 import { EPREUVES } from '@shared/stade';
 import { VITESSE } from '@shared/vitesse';
 
@@ -15,9 +15,14 @@ describe('records absolus', () => {
     const t = tableau(); for (const q of [['course', 'Paul', 50], ['toString', 'Paul', 50], ['tour', 'Paul', 1], ['tour', 'Paul', NaN], ['tour', 'Paul', '42'], ['tour', '<b>', 42], ['tour', null, 42], ['tour', 'Paul', 1e9]]) expect(ranger(t, q[0], q[1], q[2])).toBe(false);
     for (const l of [null, 3, 'x', {}, [null, 4, [], ['tour']]]) expect(rangerTout(t, l)).toBe(false); expect(lignes(t)).toEqual([]);
   });
-  it('un serveur redémarré retrouve le tableau rendu par un téléphone', () => {
-    const t = tableau(); for (const id of IDS) for (const [n, s] of [['Anna', 200], ['Paul', 210], ['Louis', 220]] as const) ranger(t, id, n, s);
-    const neuf = tableau(); expect(rangerTout(neuf, JSON.parse(JSON.stringify(lignes(t))))).toBe(true); expect(neuf).toEqual(t); expect(rangerTout(neuf, lignes(t))).toBe(false);
+  it('un pseudo et ses jumeaux ne font qu\'un', () => {
+    for (const q of ['paul', 'Pàul', 'P a-u l', 'PAUL', 'Раul', "Pau'l"]) expect(cleNom(q), q).toBe(cleNom('Paul'));
+    for (const q of ['Paule', 'Saul', 'Paul2']) expect(cleNom(q), q).not.toBe(cleNom('Paul'));
+    const t = tableau(); ranger(t, 'tour', 'Paul', 40); expect(ranger(t, 'tour', 'pàul', 45)).toBe(false); expect(ranger(t, 'tour', 'pàul', 39)).toBe(true); expect(t.tour).toEqual([['pàul', 39]]);
+  });
+  it('« entrerait » ne change rien au tableau', () => {
+    const t = tableau(); for (const [n, s] of [['Anna', 40], ['Louis', 41], ['Marie', 42]] as const) ranger(t, 'tour', n, s);
+    expect(entrerait(t, 'tour', 'Paul', 41.5)).toBe(true); expect(entrerait(t, 'tour', 'Paul', 43)).toBe(false); expect(lignes(t).length).toBe(3);
   });
   it('toutes les courses du jeu y ont leur ligne', () => { for (const e of [...EPREUVES, VITESSE]) expect(IDS).toContain(e.id); });
 });

@@ -110,7 +110,7 @@ describe('T494, le relais', () => {
     rendre = utiliser();
     tmp = fs.mkdtempSync(path.join(os.tmpdir(), 't494-'));
     const sortie = path.join(SERVER, 'dist/t494.mjs'), catalogue = `export const LIEUX = ${JSON.stringify(M.ESSAIS)};`;
-    await requireServeur('esbuild').build({ entryPoints: [path.join(SERVER, 'index.ts')], bundle: true, platform: 'node', format: 'esm', external: ['ws'], outfile: sortie,
+    await requireServeur('esbuild').build({ entryPoints: [path.join(SERVER, 'index.ts')], bundle: true, platform: 'node', format: 'esm', external: ['ws', 'pg'], outfile: sortie,
       plugins: [{ name: 'essai', setup(b) { b.onLoad({ filter: /shared[\\/]lieux[\\/]index\.ts$/ }, () => ({ contents: catalogue, loader: 'js' })); } }] });
     port = await freePort(); saut = path.join(tmp, 'saut');
     srv = spawn('node', ['--import', path.resolve(import.meta.dirname, 'horloge-serveur.mjs'), sortie], { cwd: SERVER, env: { ...process.env, PORT: String(port), HORLOGE_SAUT: saut, MUET_MS: '1e12', ABSENT_MS: '1e12' }, stdio: ['ignore', 'pipe', 'inherit'] });
