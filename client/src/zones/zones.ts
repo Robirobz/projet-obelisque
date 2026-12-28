@@ -126,13 +126,13 @@ async function ranger(cat: Fichier, url: string, texte: string): Promise<void> {
 }
 /** T550 : le paquet demandé d'avance, resté compressé (2 Mo au plus, un seul à la fois) : la porte vers laquelle on roule, quand deux autres
  *  lieux sont encore ouverts (`libre`). Rien n'est décodé ni monté : deux lieux au plus, comme avant. */
-interface Avance { k: number; coupe: AbortController; bruit: (recu: number) => void; octets: number; sans: number; voulu: number; recu: Promise<{ texte: string; duCache: boolean } | null> }
+interface Avance { k: number; coupe: AbortController; bruit: (recu: number) => void; octets: number; sans: number; /** B882 : arrivé en entier. */ la: boolean; voulu: number; recu: Promise<{ texte: string; duCache: boolean } | null> }
 let avance: Avance | null = null, avanceApres = 0;
 function demander(k: number, t: number): void {
   const { cat } = zones[k], url = adresse(cat); if (!url) return;
-  const a: Avance = { k, coupe: new AbortController(), bruit: n => { a.sans = 0; a.octets = n; }, octets: 0, sans: 0, voulu: t, recu: Promise.resolve(null) };
+  const a: Avance = { k, coupe: new AbortController(), bruit: n => { a.sans = 0; a.octets = n; }, octets: 0, sans: 0, la: false, voulu: t, recu: Promise.resolve(null) };
   a.recu = telecharger(cat, url, a.coupe, n => a.bruit(n));
-  a.recu.then(r => { if (r && !r.duCache) void ranger(cat, url, r.texte); }, () => { if (avance === a) { avance = null; avanceApres = E.t + REGLES.REESSAI; } });
+  a.recu.then(r => { a.la = r !== null; if (r && !r.duCache) void ranger(cat, url, r.texte); }, () => { if (avance === a) { avance = null; avanceApres = E.t + REGLES.REESSAI; } });
   avance = a;
 }
 const oublier = () => { avance?.coupe.abort(); avance = null; };
@@ -180,8 +180,8 @@ async function recuperer(a: Active, essai: number): Promise<void> {
   const { cat } = a, url = adresse(cat); a.t0 = performance.now();
   if (!url) throw new Error('pas de paquet ici');
   const perime = () => a.essai !== essai, progres = (recu?: number) => { if (!perime()) { a.arret = 0; if (recu !== undefined) a.recu = recu; } };
-  // T550 : demandé d'avance, il est là ou en route ; muet depuis trop longtemps, on le redemande
-  const v = avance && zones[avance.k] === a && avance.sans < REGLES.ARRET / 4 ? avance : null;
+  // T550 : demandé d'avance, il est là ou en route ; muet depuis trop longtemps, on le redemande. B882 : arrivé, il ne se périme pas
+  const v = avance && zones[avance.k] === a && (avance.la || avance.sans < REGLES.ARRET / 4) ? avance : null;
   if (v) { avance = null; v.bruit = progres; a.recu = v.octets; } else if (avance && zones[avance.k] === a) oublier();
   // T600 : les annexes partent avec le paquet, et le lieu ne se montre qu'avec elles (ou sans, leur échec connu)
   const annexes = a.annexes.map(chargerAnnexe);
@@ -624,12 +624,12 @@ export function pasZones(t: number, x: number, y: number, vx: number, vy: number
     E.peutCharger = permis && (vise < 0 || E.vise) && (enChaine(k) ? !E.hors && libre(k, mobiles) : !prise || prise === a) && (vise >= 0 || (auCarrefour ? k === prochaine : k === voulue) || cycle.etat !== 'repos'); E.paquet = a.etatPaquet; E.chantierFini = a.fini; E.occupee = mobiles[k] === 1;
     // T192 : la zone ouverte cède sa place à celle vers laquelle je me dirige (jamais avec quelque chose de mobile dedans). T280 : à
     // deux zones, celle qui s'est vidée se ferme dès que sa porte est la plus lointaine et à plus de VUE_M (rien ne part en vue).
-    E.ceder = false;
+    E.ceder = E.presse = false;
     // avant le départ (T481), la règle d'approche de `vise` vaudrait pour toutes les portes : on ne la consulte pas
     // T608 : la voisine qui rend sa place au carrefour, même en vue
     if (k === cede) { E.ceder = E.hors = true; E.vise = false; }
     else if (vise >= 0 || auCarrefour) { /* rien ne cède */ }
-    else if (cycle.etat === 'ouverte' && enChaine(k)) { E.ceder = k !== ici && cacheeDici(k) && (attendu(k) || relayee(k, niveau, peutCharger)); situer(k); }
+    else if (cycle.etat === 'ouverte' && enChaine(k)) { presse = false; E.ceder = k !== ici && cacheeDici(k) && (attendu(k) || relayee(k, niveau, peutCharger)); situer(k); E.presse = presse; }
     else if (cycle.etat === 'ouverte' && peutCharger) for (let j = 0; j < zones.length; j++) {
       const b = zones[j]; if (j === k || NIVEAU[j] > 1) continue;
       if (b.cycle.etat === 'repos') { if (b.cycle.echecs < REGLES.ECHECS && niveau >= b.cat.proto && approche(b.cat, E)) E.ceder = true; }
@@ -690,7 +690,7 @@ const MARGE_CEDE = 10;
 /** T506 : une zone qui vient de céder sa place à une autre ne la lui reprend pas avant REPENTIR s, sauf à BARRIERE m de sa porte : dans la cour du Louvre, courir en
  *  rond changeait de porte voulue à chaque demi-tour, et deux paquets se chargeaient et s'abandonnaient tour à tour. */
 const REPENTIR = 15, BARRIERE = 40;
-let cedee = -1, cedeeA = 0;
+let cedee = -1, cedeeA = 0, presse = false;
 const tropTot = (j: number) => j === cedee && E.t - cedeeA < REPENTIR && loinLien(j) > BARRIERE;
 function depassee(k: number, niveau: number, peutCharger: boolean): boolean {
   if (k === ici) return false;
@@ -707,13 +707,19 @@ function demandee(k: number, niveau: number, peutCharger: boolean): boolean {
   return !!(E.retour || (peutCharger && b.cycle.echecs < REGLES.ECHECS && niveau >= b.cat.proto)) && approche(b.cat, E);
 }
 /** T381 : la zone k, hors de vue, laisse la place : elle ne touche plus celle de mon joueur, ou il va vers une autre voisine. T506 : au repos, l'autre
- *  doit être nettement plus près (MARGE_CEDE). */
+ *  doit être nettement plus près (MARGE_CEDE).
+ *  B882 : `presse`, je suis à moins de BARRIERE m de la porte de l'autre et à plus de CEDE m de celle de k : sa règle d'approche (LARGE, 140 m
+ *  dans une chaîne sans murs) ne la retient plus. Dans la cour du Louvre, le Carrousel caché gardait la seconde place jusqu'à 9 m de la barrière
+ *  du sud. L'écart entre les deux distances évite que deux portes voisines se chassent. */
 function relayee(k: number, niveau: number, peutCharger: boolean): boolean {
   if (!touche(k)) return true;
   for (let j = 0; j < zones.length; j++) {
     if (j === k || j === ici || !touche(j)) continue;
     const b = zones[j]; situer(j);
-    if (b.cycle.etat === 'repos' ? (E.retour || (peutCharger && b.cycle.echecs < REGLES.ECHECS && niveau >= b.cat.proto)) && approche(b.cat, E) && resteA(j) < resteA(k) - MARGE_CEDE && !tropTot(j) : active(b) && loinLien(j) < loinLien(k) - 3) return true;
+    const fermee = b.cycle.etat === 'repos';
+    if (fermee ? (E.retour || (peutCharger && b.cycle.echecs < REGLES.ECHECS && niveau >= b.cat.proto)) && approche(b.cat, E) && resteA(j) < resteA(k) - MARGE_CEDE && !tropTot(j) : active(b) && loinLien(j) < loinLien(k) - 3) {
+      presse = fermee && loinLien(j) < BARRIERE && loinLien(k) > REGLES.CEDE; return true;
+    }
   }
   return false;
 }

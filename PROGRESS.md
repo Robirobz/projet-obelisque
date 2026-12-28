@@ -8635,3 +8635,17 @@ Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/perso
 - Premier passage à six : cinq lots en 3 à 4 min 30, le cinquième en 15 min 45. `lieu.test.mjs` y contrôlait les 35 lieux en se chargeant, temps que le rapport JSON de vitest ne compte pas ; `durees.mjs` le compte désormais.
 - 98 % de ce temps : `boiteAire` rappelée pour chaque point dans `client/test/lieu/chaine.mjs`. Boîtes gardées (valeurs relues, un essai peut les abîmer sur place) et aires hors de portée écartées d'emblée : 554 s à 75 s ici. Mêmes défauts que l'ancienne version sur 24 catalogues, 23 abîmés au hasard.
 - Suites de rendu non lancées (aucun code du jeu touché).
+
+## T580 / B886 : grilles de la rue de Rivoli (28 déc.)
+
+- **Cause.** Barreaux de 1,3 cm (3,4 texels sur 1 024 pour 4 m) sur `z-ajoure`, coupée net à 0,5. Les réductions de la carte graphique les moyennent (environ 0,42 au niveau 2, 0,1 au loin) : tirets dès 6 m, puis plus rien. Les balcons, dans le même maillage, aussi.
+- **Reprise.** Matière `fenceMat` de la place (`decor/bords.ts`), nommée `grille-fer`, `seuilZone` 0,02 ; aucun programme ni moteur touché. Écartés : réductions faites à la main et alpha en couverture (moteur des lieux), `nappe-eau` (deux faces, deux appels).
+- **Feuille** `fer` 1 024 × 160 en octets nus (le WebP salissait l'opacité) : tête 0,55 m, corps droit, balcon. Barreaux de 2,2 cm, lisse basse à 10 cm du muret (elle était à mi-hauteur). Atlas des feuilles de 512 à 352 lignes : même mémoire.
+- **Coût** (`lieu.mjs`, avant puis après) : `rivoli` 38 puis 40 appels, 48 870 puis 48 918 triangles, 1 243 592 puis 1 251 744 octets ; `rohan` 37 puis 39, 57 875 puis 57 901, 1 317 856 puis 1 321 600. Textures 22,6 et 22,1 Mio, inchangées.
+- **Regardé** (rendu logiciel, x2, caméra de jeu, ancien et nouveau) : 6, 12, 25 m, en rasant, passage `rivoli`-`rohan`, balcons. Joueur déplacé de 3 cm en 3 cm, quatre images : variation moyenne d'une case de 20 px, 0,57 puis 0,36 à 12 m, 1,22 puis 0,83 à 25 m ; à 6 m 0,66 puis 0,79 et en rasant 6,50 puis 6,28 (les barreaux, désormais visibles, défilent).
+- **Limite.** À partir du niveau 5 les bandes de la feuille se mêlent : l'opacité moyenne passe de 0,19 à 0,31 au dernier niveau.
+- `louvre.py` et `vendome.py` laissent les nouveaux maillages hors de leurs vues lointaines à la prochaine construction ; leurs paquets ne sont pas rebâtis.
+- Non vérifié : iPhone, temps d'image, suites de rendu, vitest entier.
+## B882 : sans attendre à la barrière de `galerie` (28 déc.)
+
+Cause mesurée (vrai moteur, vrai catalogue, sans rendu) : de la cour vers le sud, `carrousel` sort de vue vers y -100 (31 m de la barrière) mais ne cédait pas tant que sa règle d'approche jouait (140 m de sa porte), soit jusqu'à y -122 : `galerie` commençait à charger à 9 m. S'y ajoutaient la descente de la barrière (1,2 s) et le paquet demandé d'avance, jeté au bout de 5 s. Sans troisième lieu : `presse` (`relayee`, `cycle.ts`) et `la` (`devancer`). Attentes avant / après (s) : 1,5 m/s, paquet 5 s : 1,53 / ≤ 0,15 ; 3,2 m/s, 2 s : 1,62 ; 5 s : 4,62 ; 10 m/s, 2 s : 3,48 ; 14 m/s, 0,3 s : 2,08 ; après : toutes ≤ 0,15. `t882-attente.test.mjs` : 7 essais, 7 rouges sans le correctif. 32 fichiers d'essais des zones, 307 essais verts (avant la fusion d'origin). Sonde logicielle (7,7 images/s) : `galerie` réseau 0,5 s, décodage 1,5 s, chantier 1,55 s. Non mesuré : iPhone, essais de rendu, une vraie voiture dans les guichets.
