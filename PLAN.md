@@ -19,7 +19,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | What | Since |
 |---|---|---|
 | H7 | The game publishes itself at https://guillim.github.io/projet-obelisque/ (live since 23 Dec): try it on his iPhone. The card on his blog's `/about` opens that address | 23 Dec |
-| H8 | Louvre, Malesherbes, Pépinière, Mathurins, Vignon: redeploy Render once (cuts games; closed online until then)? `ab` run (rues Pasquier, de Sèze)? iPhone, night, two phones | 27 Dec |
+| H8 | Render redeployed by him, level 14 (28 Dec). Louvre, Malesherbes, Pépinière, Mathurins, Vignon: `ab` run (rues Pasquier, de Sèze)? iPhone, night, two phones | 27 Dec |
 | H9 | List of allowed real people: turn on "Require review from Code Owners" and add himself to the bypass list (`livraison.md`) | 28 Dec |
 
 ## Next (ordered)
@@ -27,7 +27,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
-| T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places): `docs/lieux/maubeuge.md` | review | builder-visual | Branch `claude/charming-gauss-d1gxvh`, level with `main` (PR #289). Open from boulevard Haussmann to the viaduct, one row per place below. Last pass 28 Dec: no player pocket left at the junctions, far views of the neighbours up to date, walked both ways. Left: « Restes »; redeploy the server for level 14. Not run: rendering suites, whole vitest, iPhone |
+| T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places): `docs/lieux/maubeuge.md` | review | builder-visual | Branch `claude/charming-gauss-d1gxvh`, level with `main` (PR #289). Open from boulevard Haussmann to the viaduct, one row per place below. Last pass 28 Dec: no player pocket left at the junctions, far views of the neighbours up to date, walked both ways. Left: « Restes ». Not run: rendering suites, whole vitest, iPhone |
 | T720b | `npm run raccord -- <parent> <child>`: builds, judges the join (`controle.md`) | review | builder | 15 to 31 s without building; blocks, or only advises |
 | T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | review | builder-visual | T710 |
 | T652 | `peletier` v10, in play, linked to `fayette` and `maubeuge1` (`peletier.md`) | review | builder-visual | T710 |
@@ -35,7 +35,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T654 | `maubeuge2` v8, in play, linked to `maubeuge1` and `maubeuge3` (`maubeuge2.md`) | review | builder-visual | T710 |
 | T655 | `maubeuge3` v8, in play, linked to `maubeuge2` and `maubeuge4` (`maubeuge3.md`) | review | builder-visual | T710 |
 | T656 | `maubeuge4` v5, in play, up to the viaduct (`maubeuge4.md`) | review | builder-visual | T710 |
-| T650 | Server beyond 2,000 m (B913): `BORNE_M` 3,500 (positions, climbs), `ZONES_PROTO` 14, the six places at `proto` 14. Remains: redeploy the server once they are on `main` (B925). Not run: `multi`, live server | review | builder-gameplay | T710 |
+| T650 | Server beyond 2,000 m (B913): `BORNE_M` 3,500 (positions, climbs), `ZONES_PROTO` 14, the six places at `proto` 14. Server redeployed on 28 Dec. Not run: `multi`, live server | review | builder-gameplay | T710 |
 | B1010 | `fayette`: bare corner wall (`angles_arrondis`) | review | | T651 |
 | B1011 | Shop names of the Maubeuge places: search homonyms, replace the common ones | review | builder | T710. `fayette` v4: names searched, 12 changed; 135 of sud and `peletier` unsearched (B962). INPI not reachable. |
 | B949 | Glazed office façade, plain ground floors | review | builder-visual | T651 |
@@ -58,7 +58,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
-| T611–T695 (not T650–T656), T700–T705 | **Champs-Élysées jusqu'à l'Étoile** : en jeu, serveur à redéployer (niveau 11). La suite, dans l'ordre : `docs/lieux/champs-reste.md` ; à faire : T612, T615 | todo | | |
+| T611–T695 (not T650–T656), T700–T705 | **Champs-Élysées jusqu'à l'Étoile** : en jeu, serveur redéployé le 28 déc. La suite, dans l'ordre : `docs/lieux/champs-reste.md` ; à faire : T612, T615 | todo | | |
 | T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
 | T558 | **Notables around the square**: Rivoli front, Saint-Florentin done (T506) | doing | other session | With T504 (B876) |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
