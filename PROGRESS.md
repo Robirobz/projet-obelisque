@@ -8876,6 +8876,16 @@ Les gens qui bougent sont compris. **Limite** : si le paquet arrive tard (résea
 
 **Porte.** Le quai fermé vu de la place (x 20) montre encore la rive de la page ; à l'ouverture, arbres et bateaux d'en face apparaissent à 190 m environ. `quai-loin` ne dessine que la rive droite, inchangée : pas de retouche.
 
+### B878, suite de la revue : troncs de la rive gauche, `quai` v6 et `galerie` v7 (28 déc., builder-visual)
+
+- **Cause** : `arbre-loin` ne dessine que l'image de la couronne ; le vrai bois ne vient qu'avec `arbre`, à moins de 150 m. Les 149 arbres d'en face flottaient, 76 devant le mur pâle.
+- **Troncs** : deux pans en V, l'arête vers la Seine, 0,43 m de rayon au pied et 0,22 à la fourche (à l'échelle 1), trois teintes d'écorce, haut assombri à 40 %. Quatre triangles par arbre dans le maillage coloré du lieu : aucun appel, aucun matériau.
+- **Places** : arbres (547 ; -316) et (892 ; -318) sortis des volées (-314,6 et -316,2). L'essai a trouvé d'autres croisements : quatre troncs dans un bac, un dans un parasol, un dans un passant ; le mobilier s'écarte (`pres`).
+- **Coût** : `quai` 975 136 → 980 696 octets, 27 076 → 27 592 triangles au pire, 29 appels ; `galerie` 1 553 940 → 1 561 884 octets, 57 398 → 57 928 (97 % du plafond), 36 appels. Temps d'image non mesuré.
+- `galerie` v7 reprend aussi l'image du palais de `louvre` v9, corrigée après la construction de v6.
+- **Essai** : `t580-rive-gauche.test.mjs`, quatrième cas : sur les paquets d'avant, 149 troncs absents, deux arbres dans une volée et quatre dans un bac, au seul `quai`.
+- **Reste** : `louvre` v9 garde 17 de ces arbres sans tronc (`loin-galerie-arbres`) ; sa prochaine construction prendra ceux de `galerie-pierre`.
+
 ## T580 / B1056, B1055, B1054, B1065 : passage de l'Horloge, ligne blanche, arceaux, `raccord` (28 déc., builder-visual)
 
 Paquets corrigés en place, sans rebâtir (B1041) : `louvre` v9, `tuileries` v23, `carrousel` v6. Règles : `docs/lieux/louvre.md`, `tuileries.md`, `controle.md`.
