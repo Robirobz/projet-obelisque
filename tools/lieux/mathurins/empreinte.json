@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 7,
+  "version": 8,
   "constructeur": "boutiques_mathurins",
   "releve": {
    "bbox": [
@@ -647,26 +647,26 @@
     ],
     [
      [
-      68.35,
-      199.14
+      67.11,
+      199.26
      ],
-     14.2,
+     16.7,
      "mt-arome1"
     ],
     [
      [
-      53.62,
-      200.51
+      53.07,
+      200.56
      ],
-     14.4,
+     10.5,
      "mt-arome2"
     ],
     [
      [
-      38.78,
-      201.89
+      39.53,
+      201.82
      ],
-     14.2,
+     15.7,
      "mt-arome3"
     ],
     [
@@ -756,6 +756,14 @@
       ]
      ]
     ]
+   ],
+   "corbeilles_cote": 1,
+   "sans_potelets": [
+    [
+     81.0,
+     208.5,
+     0.6
+    ]
    ]
   },
   "annexes": [
@@ -823,7 +831,7 @@
    },
    {
     "voisin": "augustin",
-    "version": 1,
+    "version": 2,
     "portee": 320,
     "coupe": {
      "long": 0,
@@ -1253,9 +1261,9 @@
    }
   ]
  },
- "sha256": "3f3124df6920f5b6abf9855854aef4aab5fa081edcea8f3b996ebaa8241e998e",
+ "sha256": "0dffb6f4149427dae4f5b847d7b033de686c04b5e270de58915d38c2de6784c8",
  "annexes": {
   "mathurins-tronchet-v1.txt": "928d10660c4d00f984c304d9d7e7c0c38bf9a3c0d75c32d8f80ad6fb70723065",
-  "mathurins-augustin-v1.txt": "02336aeadb95a60aefe856bd112592a3f05940a5a98602927975f80d74e5b994"
+  "mathurins-augustin-v2.txt": "3bc29cfbd8abfba71d8f9834200d4d3e346b7daee9514c0190f8dd3279cf91b2"
  }
 }

@@ -12,7 +12,7 @@ ferme le passage (`ferme`, des boîtes, 1,6 m de haut au plus) est remplacé à 
 voisin montré (clé suivie de `GARDE`). `coupe.murs`, `coupe.large_murs` : `depuis` et `large` des maillages autres que le sol (le sol
 se partage au plan de la porte, les murs un peu derrière le nu des façades). Boîtes de `retirer` : droites [x0, y0, x1, y1] ou
 tournées [x, y, demi-long, demi-large, degrés], au-delà du plan seulement avec `coupe.au_dela` ; avec `garde`, le sol est taillé sur leurs bords.
-`boutiques` : boîtes où tout ce qui n'est ni mur ni sol part sous 4,5 m, sans ce plan (une devanture coupée au nu du mur laissait un panneau). Sans `barriere` : aucune barrière (celle du paquet principal sert). Les copies (arbres, potelets)
+`boutiques` : boîtes où tout ce qui n'est ni mur ni sol part sous 4,5 m, sans ce plan (une devanture coupée au nu du mur laissait un panneau). `net` : contours convexes où tout sauf le sol part, taillé sur leurs côtés (T714 : un pan de mur à cheval sur la porte). Sans `barriere` : aucune barrière (celle du paquet principal sert). Les copies (arbres, potelets)
 au-delà d'une porte et hors de l'aire s'en vont comme les solides : le voisin a les siennes."""
 import base64, json, math, os, struct, sys, zlib
 
@@ -20,6 +20,7 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [ICI, os.path.join(ICI, '..', '..', 'map')]
 import numpy as np
 
+import bande as BA
 import fiches
 import raccord as RA
 import voisin as VS
@@ -199,7 +200,12 @@ def decouper(nom, fiche, F, chemin):
                         pres = (d[reste].min(1) < -1e-3) & (d[reste].max(1) > 1e-3) & (T[..., 0].min(1) < x + e[0]) & (T[..., 0].max(1) > x - e[0]) & (T[..., 1].min(1) < y + e[1]) & (T[..., 1].max(1) > y - e[1])
                         if porte[2].get('juste'): pres &= touche_boite(T, x, y, hw, hh, c, s)
                         if pres.any(): A, coupes = couper_plan(A, reste[pres], d); reste = np.concatenate([reste[~pres], coupes]); change = True; q = jeu(A['position'])
+            net = [] if m['mat'].startswith(SOL) else porte[4].get('net', [])       # T714 : les murs aussi, taillés sur ces contours
+            for poly in net:
+                n0 = len(A['position']); A, g, hors = couper_contour(A, reste, poly); reste = np.concatenate([hors, g]) if len(g) else reste
+                change |= len(A['position']) > n0; q = jeu(A['position'])
             ici = dedans(q[reste].mean(1), porte, m['mat'].startswith(SOL))
+            if net: ici |= dans_poly(q[reste].mean(1), net)
             if porte[4].get('boutiques') and not m['mat'].startswith(SOL) and not m['nom'].startswith((nom + '-murs', nom + '-pierre')):       # devantures, leur relief et le mobilier du pied de façade
                 ici |= (A['position'][:, 1][reste].max(1) < HAUT_BOUTIQUE) & np.any([dans_boite(q[reste].mean(1), centree(b)) for b in porte[4]['boutiques']], axis=0)
             if porte[4].get('oter') and not m['mat'].startswith(SOL): ici |= dans_poly(q[reste].mean(1), porte[4]['oter'])              # T606 : tout sauf le sol, par polygones
@@ -276,6 +282,7 @@ def annexe(nom, fiche, F, a, principal):
             for poly in a['contours']: A, g, reste = couper_contour(A, reste, poly); pris.append(g)
             e['m'].a = {n: v.reshape(-1).tolist() for n, v in A.items()}; e['m'].idx = np.concatenate(pris).reshape(-1).tolist() if pris else []
         mailles = [e for e in mailles if e['nom'][len(pre) + 1:] not in a.get('sans', [])]           # pièces laissées pour tenir les appels et les triangles
+    if 'bande' in a: m_, t_, n_, _ = BA.poser(a['voisin'], k, a['bande']); mailles += m_; textures += t_; mats += n_      # T714 : ses rez-de-chaussée peints devant le bout fermé
     P = ReliefRenvoi(Ombres(), (1, 1, 1), RENVOI, 0.4)
     if 'barriere' in a: RA.barriere(Repere(P, q.x, q.y, q.a + math.radians(a['barriere'][3] if len(a['barriere']) > 3 else 0.0)), *a['barriere'][:3])        # un quatrième nombre la tourne (degrés) : porte en biais, barrière le long du mur
     for xa, ya, xb, yb in a.get('barrieres', []): RA.barriere(Repere(P, xa, ya, math.atan2(yb - ya, xb - xa)), 0.0, math.hypot(xb - xa, yb - ya), 0.0)     # T606 : l'aire du voisin entre par un coin
