@@ -25,7 +25,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | doing | builder-visual | Owner's go 28 Dec; merge once ready (owner) |
+| T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | doing | builder-visual | B1054, B1055, B1056, B1065 in review; left: `louvre.md` rows and B1066. Merge once ready (owner) |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
 | T730 | Clichy ground (`clichy.md`) | review | builder-visual | - |
 | T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | review | builder-visual | T710 |
