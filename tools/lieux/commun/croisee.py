@@ -8,9 +8,11 @@ import numpy as np
 
 import brouillon as B
 import bulle as BU
+import contresens as CS
 import facades as FC
 import facade_gare as FG
 import gare as GA
+import impasse as IM
 import moncey as MC
 import grand_magasin as GM
 import oeuvres as OE
@@ -58,6 +60,11 @@ class Croisee(B.Brouillon):
         super().__init__(nom, fiche, d); self.FA = FG.Monuments(self.O, self.F, 0.4); self.FA.souches_une = st.get('souches_une', 0); self.modeles, self.perces, self.bulle = [], set(), None   # T453 : modèles vus de près ; murs percés de vitres, sans mur de fond
         for q in st.get('bordures_aussi', []): self.p.chaussee |= self.p.chaussee_aux_bordures(*q)     # une voie que ses bordures séparent des autres
         self.p.chaussee &= ~self.p.masque(st.get('trottoirs_aussi', []))                                     # un parvis que la Ville ne borde pas de tous côtés
+        q = st.get('profil', {})
+        if q.get('baies'):
+            # T654, étape 2 : baies de stationnement creusées dans le trottoir de droite (`profil.baies`), à pans coupés, le long de l'axe décalé
+            ec = lambda y: float(np.interp(y, [k[0] for k in q['axe']], [k[1] for k in q['axe']])) if q.get('axe') else 0.0; xa, xb = q['droite'] - 0.4, q['fond']
+            self.p.chaussee |= self.p.masque([[(xa + ec(a), a)] + [(xb + ec(y), y) for y in (a + 0.8, *np.linspace(a, b, int((b - a) / 4) + 2)[1:-1], b - 0.8)] + [(xa + ec(b), b)] for a, b in q['baies']])
 
     # --------------------------------------------------------------- volumes
     def volume_nu(self, v):
@@ -71,6 +78,60 @@ class Croisee(B.Brouillon):
         """Le volume qui fait de l'ombre : des bandes droites pour les murs, son contour pour le sol."""
         for xm, a, b in bandes(c, 4.0, min(q[0] for q in c), max(q[0] for q in c)): self.O.boite(xm - 2, a + 0.4, xm + 2, b, 0, h)
         self.ombre_poly(c, h)
+
+    def v_eglise_loin(self, v):
+        """Église à portique vue de loin au bout d'une rue : nef, bas-côtés, quatre colonnes et fronton, en volumes à couleurs de sommet. `axe` [x, y, cap] : milieu de la façade et sens de la nef, mètres et degrés du jeu."""
+        x, y, cap = v['axe']; c, s = math.cos(math.radians(cap)), math.sin(math.radians(cap))
+        def P(u, w, z): a, b = self.rl.lieu(x + c * w + s * u, y + s * w - c * u); return (a, b, z)
+        o = P(0, 30, 0)
+        def face(pts, ton): self.V.plan([P(*q) for q in pts], ton, tuple(sum(P(*q)[i] for q in pts) / len(pts) - o[i] for i in range(3)))
+        def bloc(u0, u1, w0, w1, z0, z1, ton):
+            for a, b in (((u0, w0), (u1, w0)), ((u1, w0), (u1, w1)), ((u1, w1), (u0, w1)), ((u0, w1), (u0, w0))): face([(*a, z0), (*b, z0), (*b, z1), (*a, z1)], ton)
+            face([(u0, w0, z1), (u1, w0, z1), (u1, w1, z1), (u0, w1, z1)], ton)
+        def toit(h, w0, w1, z0, z1, mur, ton):
+            for w in (w0, w1): face([(-h, w, z0), (h, w, z0), (0, w, z1)], mur)
+            for u in (-h, h): face([(u, w0, z0), (u, w1, z0), (0, w1, z1), (0, w0, z1)], ton)
+        # T653, étape 5 : pierre et zinc du relevé (`details-fayette.md`) vus de `peletier` comme de `maubeuge1` (ils différaient : B951)
+        pierre, ombre, sombre, zinc, clair = (204, 182, 154), (160, 142, 120), (86, 74, 64), (115, 123, 131), (220, 201, 174)
+        def vers(pts, ton, n): self.V.plan([P(*q) for q in pts], ton, n)
+        def N(nu, nw): a, b = P(nu, nw, 0), P(0, 0, 0); return (a[0] - b[0], a[1] - b[1], 0.0)
+        def boite(u0, u1, w0, w1, z0, z1, ton):
+            for a, b, n in (((u0, w0), (u1, w0), (0, -1)), ((u1, w0), (u1, w1), (1, 0)), ((u1, w1), (u0, w1), (0, 1)), ((u0, w1), (u0, w0), (-1, 0))): vers([(*a, z0), (*b, z0), (*b, z1), (*a, z1)], ton, N(*n))
+            vers([(u0, w0, z1), (u1, w0, z1), (u1, w1, z1), (u0, w1, z1)], ton, (0, 0, 1))
+        def fut(u, w, r0, r1, z0, z1, ton):
+            for k in range(8): a, b = k * math.pi / 4, (k + 1) * math.pi / 4; vers([(u + r * math.cos(t), w + r * math.sin(t), z) for r, t, z in ((r0, a, z0), (r0, b, z0), (r1, b, z1), (r1, a, z1))], ton, N(math.cos((a + b) / 2), math.sin((a + b) / 2)))
+        if 'rue' in v:
+            # T652, étape 2 : pierre et zinc du relevé (`details-fayette.md`), l'église lisait blanche au bout de la rue ; et le sol, qui
+            # s'arrêtait au cadre (une bande claire à son pied) : la rue qui y mène et la rue en travers du portail, d'un seul ton
+            # d'enrobé, sous le niveau du sol du lieu (rien ne se recouvre à plat). `rue` [demi-largeur, longueur]
+            d, l = v['rue']; enrobe = (88, 84, 86)
+            vers([(-d, -l, -0.05), (d, -l, -0.05), (d, 0, -0.05), (-d, 0, -0.05)], enrobe, (0, 0, 1)); vers([(-40, -14, -0.06), (40, -14, -0.06), (40, 0.5, -0.06), (-40, 0.5, -0.06)], enrobe, (0, 0, 1))
+        bloc(-18, 18, 6, 56, 0, 11, pierre); bloc(-10, 10, 6, 54, 11, 16, pierre); toit(10, 6, 54, 16, 20, pierre, zinc)
+        bloc(-10, 10, 0, 6, 0, 1.2, ombre); bloc(-10, 10, 0, 6, 12, 14, pierre); toit(10, 0, 6, 14, 18.2, pierre, zinc)
+        bloc(-2.2, 2.2, 5.6, 6, 1.2, 8, sombre)
+        if 'rue' in v:
+            # T653, étape 5 : le portique vu de face au bout de sa rue (à 170 m et plus) : emmarchement, quatre colonnes rondes sur base et sous chapiteau, frise à
+            # inscription, corniche, tympan en creux et son groupe sculpté, rampants, trois statues d'acrotère, chambranle, niches, antes, corniche des bas-côtés
+            sourd, f = (126, 110, 94), lambda u0, u1, w, z0, z1, ton: vers([(u0, w, z0), (u1, w, z0), (u1, w, z1), (u0, w, z1)], ton, N(0, -1))
+            boite(-10.8, 10.8, -1.2, 0, 0, 0.4, ombre); boite(-10.4, 10.4, -0.6, 0, 0.4, 0.8, ombre)
+            for u in (-8.4, -2.9, 2.9, 8.4): boite(u - 0.95, u + 0.95, 0.45, 2.35, 1.2, 1.5, pierre); fut(u, 1.4, 0.78, 0.66, 1.5, 10.9, clair); boite(u - 0.9, u + 0.9, 0.5, 2.3, 10.9, 12, ombre)
+            f(-6.2, 6.2, -0.08, 12.75, 13.3, sourd); boite(-10.5, 10.5, -0.5, 6, 13.7, 14.05, clair)
+            vers([(-8.6, -0.08, 14.3), (8.6, -0.08, 14.3), (0, -0.08, 17.6)], ombre, N(0, -1))
+            for u, h in ((-4.4, 0.9), (-2.2, 1.7), (0, 2.6), (2.2, 1.7), (4.4, 0.9)): f(u - 0.5, u + 0.5, -0.2, 14.4, 14.4 + h, clair)
+            for s in (-1, 1): vers([(s * 10.5, -0.5, 14.05), (s * 9.5, -0.5, 14.05), (0, -0.5, 18.0), (0, -0.5, 18.45)], clair, N(0, -1))
+            for u, z in ((-9.6, 14.05), (0, 18.45), (9.6, 14.05)): boite(u - 0.45, u + 0.45, 0.1, 1.0, z, z + 0.5, pierre); fut(u, 0.55, 0.42, 0.26, z + 0.5, z + 2.3, clair); boite(u - 0.17, u + 0.17, 0.38, 0.72, z + 2.3, z + 2.7, clair)
+            for s in (-1, 1): f(s * 2.55 - 0.35, s * 2.55 + 0.35, 5.5, 1.2, 8.7, clair); f(s * 5.6 - 1.2, s * 5.6 + 1.2, 5.9, 2.6, 6.6, ombre); boite(s * 9.6 - 0.4, s * 9.6 + 0.4, 5.3, 6, 1.2, 12, pierre); f(s * 14 - 4, s * 14 + 4, 5.92, 0, 1.2, ombre); f(s * 14 - 1.4, s * 14 + 1.4, 5.9, 1.2, 5.2, sourd)
+            f(-2.9, 2.9, 5.5, 8, 8.7, clair); boite(-18.3, 18.3, 5.7, 6, 10.4, 11, clair)
+        else:
+            for u in (-8.4, -2.9, 2.9, 8.4): bloc(u - 0.8, u + 0.8, 0.6, 2.2, 1.2, 12, pierre)
+            for u, z in ((-9.6, 14), (0, 18.2), (9.6, 14)): bloc(u - 0.5, u + 0.5, 0.2, 1.2, z, z + 2.6, ombre)
+        if not v.get('chevet'): bloc(-3, 3, 56, 62, 0, 24, pierre); toit(3, 56, 62, 24, 27, pierre, zinc); return
+        # T653 : vu de derrière, un mur aveugle à fronton et la tour carrée en retrait. Étape 2, d'après une photo prise à 174 m dans l'axe de la rue qui y mène :
+        # tour de 9 m de côté, sommet à 31 m, une baie cintrée de 3,4 m sur 8,3 m par face, pierre claire au soleil (et non brune : la première photo était à contre-jour)
+        vieille = pierre; bloc(-18, 18, 56, 58, 0, 16, vieille); toit(18, 56, 58, 16, 21, vieille, zinc)
+        bloc(-4.5, 4.5, 46.5, 55.5, 16, 29.4, vieille); bloc(-4.9, 4.9, 46.1, 55.9, 29.4, 30.0, ombre); toit(4.5, 46.5, 55.5, 30.0, 31.2, vieille, zinc)
+        for u, w, du, dw in ((0, 55.55, 1, 0), (0, 46.45, 1, 0), (4.55, 51, 0, 1), (-4.55, 51, 0, 1)):
+            face([(u + a * du, w + a * dw, z) for a, z in ((-1.7, 20), (1.7, 20), (1.7, 26.6), (1.2, 27.8), (0, 28.3), (-1.2, 27.8), (-1.7, 26.6))], sombre)
 
     def v_voisin(self, v):
         """Grand volume que dessine le lieu voisin : ici, son ombre seule (T402)."""
@@ -129,6 +190,8 @@ class Croisee(B.Brouillon):
         for x, y in self.st.get('kiosques', []):
             if self.ok(x, y, 1.6): self.R.kiosque(x, y); self.prendre(x, y, 3.0); self.ombre(x, y, 1.4, 1.4, 3.2, 0.7)
         super().meubler_rue()
+        # T652 : double sens cyclable d'une rue tournée (après le mobilier, qui lit les passages dans `traits`)
+        for q in self.st.get('contresens', []): self.traits += CS.traits(self.p, q, self.passages)
 
     def _matieres(self, mailles, textures, mats, copies):
         """T453 : les vitres à reflet, leurs ouvrants et les œuvres vus de près, et les baies peintes que seul le lieu voisin reprend (voisin.py)."""
@@ -144,6 +207,8 @@ class Croisee(B.Brouillon):
         super().remettre(mailles, copies); [(e['m'].a.pop('normal'), e['m'].attrs.pop('normal')) for e in mailles if e['mat'] == 'z-verre']      # les nappes de la place n'ont pas de normales
 
     def _place(self, q, cible=None): return Repere(cible or self.F, q['x'], q['y'], math.radians(q.get('cap', 0.0)), self.solide)
+
+    def p_impasse(self, q): IM.poser(self, q)
 
     def p_passerelle(self, q): GA.passerelle_fer(self.V, q)
 
@@ -180,7 +245,7 @@ class Croisee(B.Brouillon):
     def peindre_sol(self):
         """T388 : au pas de 0,46 m, le grain de l'enrobé peint texel par texel devenait de grandes taches sombres : il ne reste ici que son usure
         lente, le grain fin vient du shader. Puis caniveaux, et calepinage des cours (`calepins` [[x, y, demi-largeur, demi-profondeur, degrés, pas]])."""
-        super().peindre_sol(); p, Fe = self.p, self.Fe; ch, util = Fe.lire(p, p.chaussee), Fe.rgb[..., 0] != 128
+        pr, self.profil = self.profil, None; super().peindre_sol(); self.profil = pr; p, Fe = self.p, self.Fe; ch, util = Fe.lire(p, p.chaussee), Fe.rgb[..., 0] != 128
         def lisse(a, k):
             g = np.exp(-0.5 * (np.arange(-int(3 * k + 1), int(3 * k + 2)) / k) ** 2); g /= g.sum()
             for axe in (0, 1): a = np.apply_along_axis(np.convolve, axe, np.asarray(a, float), g, 'same')
@@ -194,6 +259,9 @@ class Croisee(B.Brouillon):
         for x, y, hw, hh, rot, pas in self.st.get('calepins', []):
             c, s = math.cos(math.radians(rot)), math.sin(math.radians(rot)); u, v = (Fe.x - x) * c + (Fe.y - y) * s, (Fe.y - y) * c - (Fe.x - x) * s
             b = (abs(u) < hw) & (abs(v) < hh) & ~ch & util; bande = ((u % pas) < 0.6) | ((v % pas) < 0.6); Fe.rgb[b] *= np.array([0.86, 0.895, 0.975]); Fe.rgb[b & bande] *= np.array([0.86, 0.86, 0.87]); Fe.rgb[b & ~bande & ((np.floor(u / pas) + np.floor(v / pas)) % 2 == 0)] *= np.array([1.05, 1.03, 0.98])
+        # T652 : l'usure du profil vient après le lissage ci-dessus, qui n'en laissait qu'un dixième
+        if self.profil: self.profil.user(Fe, ch)
+        for q in self.st.get('contresens', []): CS.user(Fe, ch, q)
 
     def mailler_sol(self):
         p, Fe = self.p, self.Fe; sol = Maille({'position': 3, 'normal': 3, 'uv': 2}); x0, x1, y0, y1 = p.cadre; sol_perce(sol, Fe.uv, [x0, x1], [(y0, y1)], [])

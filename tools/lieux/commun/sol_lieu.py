@@ -123,8 +123,9 @@ def dalles(sol, Fe, polys, trianguler, z=SLAB_H):
         for t in trianguler(p): sol.face([(*p[i], z) for i in t], (0, 0, 1), uv=[Fe.uv(*p[i]) for i in t])
 
 
-def rendre_sol(nom, Fe, sol, aretes, traits, plaques=()):
-    """(mailles, textures, matériaux) du sol. `aretes` : bordures [x0, y0, x1, y1, nx, ny] ; `traits` : rubans peints (a, b, demi, rayé)."""
+def rendre_sol(nom, Fe, sol, aretes, traits, plaques=(), bordurettes=()):
+    """(mailles, textures, matériaux) du sol. `aretes` : bordures [x0, y0, x1, y1, nx, ny] ; `traits` : rubans peints (a, b, demi, rayé[, jaune]) ;
+    `bordurettes` (T651) : bordures basses [x0, y0, x1, y1, nx, ny, hauteur, dessus]."""
     textures = Fe.rendre(); mailles = [dict(nom=nom + '-sol', mat='z-sol', m=sol, ombre=1)]
     mats = [dict(nom='z-sol', base='sol', tex={'map': 'sol', 'groundC': 'sol-c', 'matMask': 'sol-m'}, sel=1)]
     ox, oy = Fe.origine if Fe.repere else (Fe.X0, Fe.Y0)
@@ -141,10 +142,12 @@ def rendre_sol(nom, Fe, sol, aretes, traits, plaques=()):
     de = lambda q: pages.setdefault(q, (Bordures(), Peinture()))
     for x0, y0, x1, y1, nx, ny in aretes:
         for q, a, b in couper((x0, y0), (x1, y1)): de(q)[0].bord(*a, *b, nx, ny)
+    for x0, y0, x1, y1, nx, ny, h, top in bordurettes:
+        for q, a, b in couper((x0, y0), (x1, y1)): de(q)[0].bord(*a, *b, nx, ny, h, top)
     for x, y in plaques: de(page(x, y))[0].plaque(x, y, 0.4)
-    for a, b, demi, raye in traits:
+    for a, b, demi, raye, *jaune in traits:
         # un ruban rayé reste d'un seul tenant : ses bandes repartiraient de zéro
-        for q, c, e in ([(page((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), a, b)] if raye else couper(a, b)): de(q)[1].ruban(c, e, demi, raye)
+        for q, c, e in ([(page((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), a, b)] if raye else couper(a, b)): de(q)[1].ruban(c, e, demi, raye, bool(jaune and jaune[0]))
     for q, (bord, peint) in sorted(pages.items()):
         c = '' if Fe.pliee else '-%d%d' % q; carte, masque = ('sol', 'sol-m') if Fe.pliee else ('route' + c, 'route-m' + c)
         if not (bord.tri() or peint.tri()): continue

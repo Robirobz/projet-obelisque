@@ -132,9 +132,11 @@ it('T625 : en voiture, longer la porte du tour de l\'Opéra ne le charge pas, et
   expect([e(8, h, true), e(8, h, false), e(REGLES.VITE - 0.5, h, true), e(10, Math.atan2(lien.y - y, lien.x - x), true)]).toEqual([false, true, true, true]);
   // T626 : la même lancée le long de la porte, dans une chaîne sans murs (le Louvre) : chargé, comme à pied
   expect(e(8, h, true, true)).toBe(true);
+  // fusion du 27 déc. : la dernière halte est 29 m plus à l'ouest que celle du trajet, sinon `fayette`, ouvert là, tient la seconde place et `garnier` n'est chargé dans aucun des deux cas
+  const chaine = [...T.chaine.slice(0, -1), [349.48, 1110.87, 'opera', 26]];
   /** Ce qui reste jusqu'à la porte de `haussmann` (m) quand elle s'ouvre, et si le paquet du tour a été demandé. */
   const marge = async roule => {
-    H.roule = roule; const s = await poser(...T.depart, 8, T.chaine); let m = -1;
+    H.roule = roule; const s = await poser(...T.depart, 8, chaine); let m = -1;
     await rouler(s, [T.points[0]], 8, { porte: T.porte, apres: () => { if (m < 0 && zone('haussmann').etat === 'ouverte') m = Math.hypot(s.x - 201.96, s.y - 1073.52); } });
     return [m, H.demandes.some(n => n.startsWith('garnier'))];
   };

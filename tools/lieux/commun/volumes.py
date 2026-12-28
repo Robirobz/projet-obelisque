@@ -47,12 +47,15 @@ def _coupes(a, b, h, bas):
     return [(pt(s0), pt(s1), k) for s0, s1, k in R + [(s, L, h)] if s1 - s0 > 0.01]
 
 
-def noyau(F, c, h, vu, couvert=lambda x, y, nx, ny: False, bas=()):
-    """Le dedans d'un immeuble ordinaire, nu, 70 cm derrière ses murs, là où aucune façade ne le cache (`couvert`)."""
+def noyau(F, c, h, vu, couvert=lambda x, y, nx, ny: False, bas=(), mitoyen=None):
+    """Le dedans d'un immeuble ordinaire, nu, 70 cm derrière ses murs, là où aucune façade ne le cache (`couvert`).
+    `mitoyen(x, y)` (T711) : la hauteur de l'immeuble qui touche ce point ; un mur mitoyen ne se voit qu'au-dessus de lui."""
     c = retrait(contour(c), 0.7)
     for a, b in zip(c, c[1:] + c[:1]):
         L = math.dist(a, b)
         if L < 0.3: continue
         n = ((b[1] - a[1]) / L, -(b[0] - a[0]) / L); q = [(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) for t in (0.1, 0.5, 0.9)]
         if any(vu(x + n[0] * 3, y + n[1] * 3) for x, y in q) and not all(couvert(x, y, *n) for x, y in (a, *q, b)):
-            for a2, b2, k in _coupes(a, b, h, bas): F.plan([(*a2, 0), (*b2, 0), (*b2, k), (*a2, k)], PIERRE, (*n, 0))
+            z = min(mitoyen(x + n[0] * 1.8, y + n[1] * 1.8) for x, y in q) if mitoyen else 0.0; z = z - 1.0 if z > 1 else 0.0
+            for a2, b2, k in _coupes(a, b, h, bas):
+                if k > z + 1.2: F.plan([(*a2, z), (*b2, z), (*b2, k), (*a2, k)], PIERRE, (*n, 0))

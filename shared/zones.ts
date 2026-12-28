@@ -10,8 +10,8 @@ import * as det from './maths';
 /** La place : limites jouables de toujours (world.ts : `WORLD` est ce même objet). */
 export const PLACE = { halfW: 106.5, halfH: 172 };
 /** T611 : aucune coordonnée reçue du réseau ne dépasse ceci (m, sur x comme sur y) : le serveur borne les positions, les pages relisent
- *  les gestes. Un lieu doit tenir en deçà (l'Étoile finit à x = -2 300). Plus loin : monter la borne, `ZONES_PROTO`, redéployer. */
-export const BORNE_M = 2500;
+ *  les gestes. Un lieu doit tenir en deçà (l'Étoile finit à x = -2 300, la rue de Maubeuge à y = 2 956, T650). Plus loin : monter la borne, `ZONES_PROTO`, redéployer. */
+export const BORNE_M = 3500;
 
 /** Un passage sur le plan : son milieu et sa direction (normée). */
 export interface Passage { x: number; y: number; nx: number; ny: number; rasante?: number }
@@ -74,6 +74,12 @@ export interface ZoneCat {
   horizon?: string[];
   /** T381 : maillages de ce paquet montrés seulement quand la zone parente ne l'est pas (sa vue lointaine, qui ferme la rue). */
   repli?: string[];
+  /** T651 : ma parente garde des fronts le long de ma rue (je n'en ai que le repli, en couleurs de sommet) : au retour elle est redemandée à
+   *  cette distance de la porte (m), au lieu de PRES, pour être ouverte avant qu'on arrive à ses fronts. Sous PORTEE. */
+  retourA?: number;
+  /** T652 : quand on remonte la rue de ma parente vers la sienne, je cède ma place dès cette distance de ma porte (m), au lieu de VUE_M : entre
+   *  mes deux voisines la rue est trop courte (311 m pour `fayette`) pour garder l'une à 150 m et rouvrir l'autre avant ses fronts. */
+  cedeA?: number;
   /** T706 : demi-largeur (m) autour de l'axe de la porte (une rue droite) hors de laquelle, d'un lieu voisin, les immeubles cachent tout ce que
    *  `repli` montre à l'autre bout : il n'est alors pas dessiné. */
   axe?: number;

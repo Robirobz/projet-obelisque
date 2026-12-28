@@ -1,11 +1,11 @@
 // T611 : des lieux jusqu'à x = -2 300 m (Champs-Élysées à l'Étoile). Le serveur est construit avec le vrai catalogue plus un lieu
-// d'essai à cet endroit, qu'aucun lieu en jeu n'atteint encore : la position et le geste d'un joueur y sont relayés tels quels.
+// d'essai à cet endroit, qu'aucun lieu en jeu n'atteint encore : la position et le geste d'un joueur y sont relayés tels quels. Plus de 32 lieux au catalogue : t710-rangs.test.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { fermerZone, ouvrirZone, STATICS } from '@shared/world';
 import { fixesPres } from '@shared/walker';
-import { AIRES, BORNE_M, ZONES } from '@shared/zones';
+import { AIRES, BORNE_M } from '@shared/zones';
 import { AUCUN, lireGrimpe, makeGrimpe } from '@shared/escalade';
 import { banc, jusqua } from './lien-outils.mjs';
 
@@ -44,13 +44,11 @@ describe('T611 : jusqu’à l’Étoile', () => {
     expect(g.mv).not.toBe(AUCUN);
   });
 
-  it('la grille des marcheurs suit jusque-là, et les masques d’un bit par lieu tiennent le catalogue', () => {
+  it('la grille des marcheurs suit jusque-là', () => {
     ouvrirZone({ nom: 'essai-loin', aire: [{ kind: 'box', x: -2095, y: 0, hw: 205, hh: 70, tag: 'zone-aire' }], solides: [{ kind: 'circle', x: X, y: 3, r: 0.5, tag: 'zone-banc' }], trottoirs: [] }, -2);
     try {
       expect(AIRES.length).toBe(1);
       expect((fixesPres(X, 3) ?? []).map(i => STATICS[i].tag)).toContain('zone-banc');
     } finally { fermerZone('essai-loin'); }
-    // `jeu/zones-mobiles.ts` : un entier de 31 bits au plus
-    expect(ZONES.length).toBeLessThanOrEqual(31);
   });
 });

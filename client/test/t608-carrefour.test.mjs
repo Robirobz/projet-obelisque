@@ -24,7 +24,9 @@ afterAll(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 /** Ce que l'essai relève. `retenu` : la plus longue attente continue (s) devant une porte close ; `cedees` : [voisine, distance de sa porte]
  *  à chaque zone rendue au carrefour. */
-let J, n = 0, mobiles = 0;
+/** Quelque chose de mobile dans le seul lieu de rang `k` (une case par rang, `jeu/zones-mobiles.ts`). */
+const seul = k => ZONES.map((_, j) => j === k ? 1 : 0);
+let J, n = 0, mobiles = [];
 const neuf = () => { J = { max: 0, retenu: 0, attente: 0, cedees: [], trous: [], rallumes: 0 }; };
 const porteDe = (k, s) => PORTES[porteProche(porteEntre(M, k), s.x, s.y)];
 const loin = (k, s) => Math.hypot(porteDe(k, s).x - s.x, porteDe(k, s).y - s.y);
@@ -41,7 +43,7 @@ async function pas(s, ferme = false) {
   if (H.enVol > 0 || etatZones().some(z => z.etat === 'charge')) for (let i = 0; i < 3; i++) await new Promise(r => setImmediate(r));
   if (ferme) return;
   // avant l'image suivante : ce que la voisine partie cachait à la Madeleine est déjà rallumé (ses bouts fermés, sa vue lointaine en annexe)
-  VOISINES.forEach((k, i) => { if (avant[i] && !chargee(k)) { J.cedees.push([nom(k), loin(k, s), mobiles & (1 << k)]); voirRallume(k, loin(k, s)); } });
+  VOISINES.forEach((k, i) => { if (avant[i] && !chargee(k)) { J.cedees.push([nom(k), loin(k, s), mobiles[k] ?? 0]); voirRallume(k, loin(k, s)); } });
   J.max = Math.max(J.max, etatZones().filter((_, k) => chargee(k)).length);
 }
 /** Marche ou roule droit vers chaque point ; l'aire, seule à l'arrêter (barrière dressée : l'aire d'au-delà n'est pas inscrite). */
@@ -57,7 +59,7 @@ async function aller(s, points, v) {
 async function rester(s, secondes) { s.vx = s.vy = 0; for (let i = 0; i < secondes / DT; i++) await pas(s); }
 /** Tout ferme, puis le joueur arrive à pied de la rue Royale sur la place. */
 async function depart(reseau = 1.5) {
-  const s = { x: -60, y: -100, vx: 0, vy: 0 }; mobiles = 0; neuf(); H.reseau = 0.1; for (let i = 0; i < 20; i++) await pas(s, true);
+  const s = { x: -60, y: -100, vx: 0, vy: 0 }; mobiles = []; neuf(); H.reseau = 0.1; for (let i = 0; i < 20; i++) await pas(s, true);
   for (const [x, y, z] of [[0, 150, 'royale'], [3, 425, 'madeleine']]) { s.x = x; s.y = y; for (let i = 0; !zoneOuverte(z) || i < 90; i++) { if (i > 3600) throw new Error(`${z} ne s'ouvre pas`); await pas(s); } }
   await aller(s, [[0, 443], [0, 500]], 6); neuf(); H.reseau = reseau; H.demandes.length = 0; return s;
 }
@@ -118,7 +120,7 @@ describe('le tour de la Madeleine', () => {
   it('la voisine rendue : sa vue lointaine revient dans le même pas, pas de trou de ciel', async () => {
     const s = await depart(); let rallumes = 0;
     // quelqu'un reste rue de Sèze : c'est alors la rue Tronchet, dont la Madeleine dessine la vue lointaine, qui cède à la rue Royale
-    await tour(s, 14, RUES.slice(0, 2)); mobiles = 1 << rang('vignon'); neuf();
+    await tour(s, 14, RUES.slice(0, 2)); mobiles = seul(rang('vignon')); neuf();
     for (let i = 0; i < 2; i++) { await tour(s, 14, [RUES[2], RUES[3], RUES[0]]); }
     rallumes = J.rallumes;
     expect(J.cedees.map(([q]) => q)).toContain('tronchet');
@@ -126,11 +128,11 @@ describe('le tour de la Madeleine', () => {
   }, 180_000);
   it('une voiture laissée dans une voisine : elle n\'est jamais rendue', async () => {
     const s = await depart(); await aller(s, RUES[3][1], 6); await aller(s, [[0, 480], CENTRE], 6);
-    const k = rang('royale'); expect(chargee(k)).toBe(true); neuf(); mobiles = 1 << k;
+    const k = rang('royale'); expect(chargee(k)).toBe(true); neuf(); mobiles = seul(k);
     await tour(s, 14, RUES.slice(0, 3));
     expect(chargee(k)).toBe(true); expect(J.cedees.filter(([q]) => q === 'royale')).toEqual([]); expect(J.cedees.length).toBeGreaterThan(0);
     // témoin : la voiture partie, elle cède sa place
-    neuf(); mobiles = 0; await tour(s, 14, RUES.slice(0, 3)); await tour(s, 14, RUES.slice(0, 3));
+    neuf(); mobiles = []; await tour(s, 14, RUES.slice(0, 3)); await tour(s, 14, RUES.slice(0, 3));
     expect(J.cedees.map(([q]) => q)).toContain('royale');
   }, 240_000);
   for (const v of [6, 20, 60]) it(`faire la navette entre les portes de la rue Royale et de la rue de Sèze à ${v} m/s : les voisines ne se chassent pas tour à tour`, async () => {
