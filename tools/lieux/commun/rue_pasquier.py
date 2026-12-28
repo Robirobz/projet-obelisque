@@ -37,14 +37,18 @@ def jeu(u, v): c, s = math.cos(CAP), math.sin(CAP); return G[0] + u * c - v * s,
 
 def uv(x, y): x, y, c, s = x - G[0], y - G[1], math.cos(CAP), math.sin(CAP); return x * c + y * s, y * c - x * s
 
+COUPEES = [[[-245.104, 861.703], [-252.345, 858.849]]]     # le trottoir sud du square, coupé par le bord du relevé
+
 
 def trier(d):
-    """Le relevé sans ce que dessine `augustin` : le square, sa chapelle, ses arbres, et l'autre côté du boulevard."""
+    """Le relevé sans ce que dessine `augustin` : le square, sa chapelle, ses arbres, et l'autre côté du boulevard. Une bordure
+    coupée au bord du relevé se prolonge (`COUPEES`) : sans elle la chaussée prenait tout le square."""
     u0, u1, v0, v1 = CARRE; la = lambda p: u0 < p[0] < u1 and v0 < p[1] < v1 or p[1] > 0.5
     def dehors(o):
         q = o.get('p') or (o.get('s') or [None])[0]
         if o.get('s'): n = len(o['s']); q = [sum(p[0] for p in o['s']) / n, sum(p[1] for p in o['s']) / n]
         return q is None or not la(uv(*q))
+    d = {**d, 'ville': {**d['ville'], 'bordures': d['ville']['bordures'] + [{'l': b} for b in COUPEES]}}
     return {k: [o for o in v if dehors(o)] if k in ('batiments', 'arbres', 'pelouses', 'massifs', 'bancs', 'jeux') else v for k, v in d.items()}
 
 
