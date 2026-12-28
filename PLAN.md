@@ -29,7 +29,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T728 | Database structure needs @guillim (`livraison.md`) | review | builder | Effective once H9 is ticked |
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
 | T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places): `docs/lieux/maubeuge.md` | review | builder-visual | Branch `claude/charming-gauss-d1gxvh`, level with `main` (PR #289). Open from boulevard Haussmann to the viaduct, one row per place below. Last pass 28 Dec: no player pocket left at the junctions, far views of the neighbours up to date, walked both ways. Left: « Restes »; redeploy the server for level 14. Not run: rendering suites, whole vitest, iPhone |
-| T728 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
 | T730 | Clichy ground (`clichy.md`) | review | builder-visual | - |
 | T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | review | builder-visual | T710 |
@@ -48,9 +47,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B953 | `maubeuge2`: markings after the bend; roadway 6.1 m, parked cars bite the lane | todo | | T654 |
 | B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | todo | | T710 |
 | T616, T617 | `amsterdam.md` | doing | | |
-| T729 | Opéra : B934, B935 (`garnier.md`) | review | | `garnier` v10, `opera` v12, sur la PR #302. Reste : iPhone, temps d'image |
-| B1035 | `fayette` v13 no longer rebuilds to its own bytes (far views of its neighbours): v14 | todo | | |
-| T729 | Opéra : B934, B935 (`garnier.md`) | doing | | |
+| T729 | Opéra : B934, B935 (`garnier.md`) | review | | `garnier` v10, `opera` v12, with PR #302. Left: iPhone, frame time |
+| B1035 | `fayette` v13 rebuilt differs (far views): v14 | todo | | |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
 | B886 | Rivoli railings: bars dashed from 6 m (alpha) | todo | | T580 |

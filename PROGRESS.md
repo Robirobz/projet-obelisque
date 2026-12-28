@@ -8658,7 +8658,6 @@ Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/perso
 - Fausses pistes : baisser le gain du matériau `soleil` assombrissait les bonnes travées ; une rugosité de 0,45 ne suffisait pas à éteindre la fenêtre.
 - Essais rouges sur les anciens paquets (3 sur 3) et sans `retourA` (3).
 - Non vérifié : iPhone, temps d'image, mémoire réelle avec les deux lieux gardés. Non lancé : vitest entier, suites de rendu.
-## T728 : la façade en travers de la rue d'Amsterdam (28 déc., B1028)
 ## T731 : la façade en travers de la rue d'Amsterdam (28 déc., B1028)
 
 - Cause : le reflet du pavillon est de la gare (`havre-verre`, 92,5 m de long, de (-225,6 ; 1244,2) à (-151,3 ; 1299,3)) sortait par le flanc. Il se replie maintenant le long de celui-ci (`Vitrages.retour`).
