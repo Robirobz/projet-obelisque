@@ -87,8 +87,9 @@ export function approche(zone: ZoneCat, e: Entree): boolean {
   if (d < (e.pres ?? (e.large ? REGLES.LARGE : REGLES.PRES)) && !(e.roule && e.lien && !e.large && (zone.pietons || zone.aCote) && vite > REGLES.VITE)) return true;
   if (d >= REGLES.PORTEE) return false;
   const v = ((z.x - e.x) * e.vx + (z.y - e.y) * e.vy) / d;   // vitesse de rapprochement
-  if (v > 0 && d < v * REGLES.TEMPS) return true;
-  // pas vers un jardin où l'on n'entre pas en voiture
+  // une porte sur le côté (`aCote`) n'est jamais sur ma route avant le dernier virage : on la demande de plus loin à qui s'en rapproche en voiture
+  if (v > 0 && d < v * (e.roule && zone.aCote ? REGLES.TEMPS_V : REGLES.TEMPS)) return true;
+  // pas vers un jardin où l'on n'entre pas en voiture, ni vers une porte sur le côté (règle d'au-dessus)
   return vite > REGLES.VITE && !zone.pietons && !zone.aCote && chemin(z, e.x, e.y, e.vx, e.vy) < vite * REGLES.TEMPS_V;
 }
 
