@@ -7908,6 +7908,16 @@ Tout le détail, les mesures et les limites : `docs/lieux/opencities.md`.
 - `npm run check -- --lieu malesherbes madeleine augustin royale` : vert (4 étapes, 293 essais sur 293). Au premier passage, `relais.test.mjs` (T194, voies) a échoué une fois, machine chargée, puis est passé seul (19 sur 19) et au second passage : non expliqué.
 - Détail, vues, grue de l'horizon et reste : `docs/lieux/malesherbes.md`, « T673 ».
 
+## T679 : trois passages `pepiniere`–`augustin`, et T677 (27 déc., pas fini : voiture, vues fermées côté `augustin`)
+
+- **Catalogue.** `pepiniere` : `liens` `arcade` (-190,6 ; 988,1) et `rome` (-110,5 ; 1008,9), normale (-0,2453 ; 0,9694), sur le bord nord de l'aire du boulevard. `augustin` : `carrefour` `["haussmann", "pepiniere"]`. La règle `catalogue` ne demande ni `malesherbes` dans ce carrefour ni un carrefour dans `pepiniere` (essayé sans : OK). `pepiniere` reste `horsJeu`.
+- **Paquets.** `augustin` v12 (découpe de la v11, `--annexes`) : 2 078 968 octets, 59 980 triangles au pire, 43 appels (exception 42 → 43), annexes 282 252 octets, 3,58 Mio. `pepiniere` v8 (rebâti, `style.sel` 2 : le base64 écrivait un nom refusé par `docs.mjs`) : 1 620 968 octets, 53 856 triangles, 32 appels, annexes 107 704 octets, 0,42 Mio. `havre` v16 inchangé à l'octet (`havre-v13.txt` de `be5fd2df` recopié puis `--annexes`), annexe v4 101 088 octets, 2 506 triangles, 59 845 triangles et 40 appels au pire.
+- **Six annexes `garde`**, écrites par un script hors du dépôt (repère de chaque porte) : boîtes et contours dans `tools/lieux/{augustin,pepiniere}/fiche.json`. Clôtures du brouillon en travers des bouches : `ferme` ; 72 solides de `pepiniere` et 5 d'`augustin` ôtés.
+- **Budget de triangles d'`augustin`, quatre découpes** : 60 624, 60 592, 60 600, 60 094, puis 59 980. Le sol taillé sur les bords d'une boîte `retirer` de 400 m coûtait 772 triangles (418 éclats sous 0,05 m²) ; l'arrondi des boîtes n'y était pour rien (essayé). Ce qui a compté : boîte réduite à 17,5 m, `coupe.depuis` 17,5 au-delà, barrière sur un seul pan, `portee` 40.
+- **Outil** : `voisin.au_loin` prend `garder` et `ecarter` (contours convexes, facultatifs ; rien ne change sans eux).
+- **Sonde** (hors du dépôt, rendu logiciel, catalogue ouvert le temps d'une construction) : à pied, douze trajets par les quatre portes, 0 arrêt, au plus 109 appels et 199 981 triangles, 0 erreur de page. En voiture : trois passages roulés sur huit (`pepiniere.md`, « T679 »). Trois lancements de la sonde ont tourné en même temps par erreur (`pkill -f` sans effet sur un nom relatif) : les temps réels ne valent rien, les arrêts et les comptes oui.
+- **Reste, dans l'ordre.** 1. Voiture : jonction rue de Rome / rue de l'Arcade (-221 ; 1051), puis rouler `arcade` dans les deux sens, `rome` en sortant, la Pépinière en entrant, la cour de Rome en sortant. 2. Vues fermées du côté d'`augustin` aux trois bouches (phase F de la sonde, tuée) et vue de T677 après correction (phase H, avec une construction catalogue ouvert). 3. Bouche de la rue de la Pépinière ouverte sur 11 m seulement, panneaux rouges et blancs et clôture grise restants. 4. Vue lointaine de Saint-Augustin depuis `pepiniere`. 5. Changement d'aspect des fronts du boulevard à l'ouverture.
+- **Essais** : `npm run check -- --lieu pepiniere augustin havre haussmann` : OK, 4 étapes, zones 263/263 ; `t606-cour-de-rome` 6, `t582-carrefour` 19, `t608-carrefour` 12, `lieux` 21, `lieu.test.mjs -t T607` 1. Aucun essai nouveau. Ni suite de rendu ni vitest entier.
 ## T678 : débouché du boulevard Malesherbes libre de voitures garées, grue repliée dès la rue Royale (27 déc., boucle en voiture pas finie)
 
 - **Paquet** : `madeleine` v7, 2 004 348 octets ; `style.debouches` `[[-64.3, 497.4, 562.9]]` ouvre le trottoir ouest dans `sim.trottoirs` (`deboucher`, `tools/map/zones_madeleine.py`). Annexe `madeleine-malesherbes-v3` refaite, identique à l'octet. Construction : 4 min 34 s (paquet et annexe). Le relevé `royale.osm` vient d'un autre arbre de travail ; l'écorce des platanes est relue dans `royale-v26` (photo injoignable d'ici).
@@ -7982,6 +7992,15 @@ Détail et suite : `docs/lieux/havre.md`, « T666 ». Paquets inchangés (`havre
 
 Défaut de la sonde de T668, pas du jeu : ligne droite à 1,6 m à droite de l'axe, trois chocs (potelets, corbeilles, voitures garées), épave. Sur un couloir libre, aller et retour entiers et moto sans dégât. Détail : `docs/lieux/clichy.md`, section T669.
 
+## T682 : `pepiniere` prêt pour sa revue, `augustin` v14 (27 déc.)
+
+Détail : `docs/lieux/pepiniere.md`, « T682 ». Repris d'un agent arrêté en route, après fusion de T681, puis de T683 et T684.
+
+- **Paquets** : `augustin` v14 (annexes `malesherbes` v6, `pepiniere` v3, `arcade` et `rome` v2), `pepiniere` v12 (annexes `havre` v4, `augustin` v3, `rome` v2 ; `arcade` v1 inchangée), `havre` v18 (annexe v5, qui remet la correction de T677 sur le paquet de T684). `pepiniere` reste `horsJeu`. Moteur, `malesherbes`, `madeleine` : non touchés. Outil commun : `voisin.py`, `demi` peut être une table.
+- **Leçon des portes sur une même ligne** : deux portes d'une paire dont les plans sont parallèles mais décalés laissent une bande sans sol, et les contours `oter` de l'une mordent sur la rue de l'autre. À voir par le plan des triangles gardés des deux paquets, pas par des captures réduites : T679 avait regardé ces vues et noté « ni trou ni mur flottant ».
+- **Sonde** (hors du dépôt, rendu logiciel) : huit sens en voiture sans arrêt, 0 erreur de page ; vues fermées et ouvertes des trois bouches, T677 de la cour de Rome.
+- **Redécouper un paquet déjà découpé ajoute des éclats** : `lieu.py augustin --annexes` sur la v14 passe de 59 996 à 60 012 triangles (refusé) ; repartir d'une construction entière.
+- **Essai** : `t682-bouches.test.mjs`, 3 cas, tous en échec sur `augustin` v12 et `pepiniere` v8.
 ## T634 — Repères des Champs-Élysées et de l'Étoile comparés à des photos (27 déc. 2026, recherche seule)
 
 - **Livré** : `docs/details-etoile-photos.md` (neuf corrections classées, vu sur photo séparé du supposé). Aucun code, aucun paquet, aucune image dans le dépôt.

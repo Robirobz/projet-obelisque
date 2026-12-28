@@ -49,6 +49,7 @@ export const LIEUX: ZoneCat[] = [
   madeleine,
   malesherbes,
   opera,
+  pepiniere,
   quai,
   rivoli,
   rohan,
@@ -61,6 +62,5 @@ export const LIEUX: ZoneCat[] = [
 
 export const HORS_JEU: ZoneCat[] = [
   mathurins,
-  pepiniere,
   vignon,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);

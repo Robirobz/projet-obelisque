@@ -225,6 +225,10 @@ Bouche de la rue Vignon sur la rue Tronchet : le même dessin, `vignon` fermé o
 
 Les annexes tirées du paquet d'un voisin changé sont refaites à la fusion. Leçon pour les autres rues : le brouillon ferme tout bout d'aire sans mur, même une porte, et `garer` gare en travers des débouchés : **chaque porte se passe à pied et en voiture avant de rendre**.
 
+## T679
+
+Les trois passages `pepiniere`–`augustin` (rue de la Pépinière, rue de l'Arcade, bout sud de la rue de Rome) et T677 : `pepiniere.md`, `augustin.md`, `havre.md`, « T679 ». `pepiniere` reste `horsJeu` : son ouverture vient avec sa PR. À pied, aux touches, les trois portes et celle de la cour de Rome se passent dans les deux sens sans arrêt ; en voiture, voir `pepiniere.md` (tout n'a pas été roulé). Les deux côtés gardent leur bout fermé comme vue lointaine (`garde`) : du côté de `pepiniere`, la place Saint-Augustin est donc encore un front à l'estime tant qu'`augustin` n'est pas chargé.
+
 ## T674
 
 `malesherbes.md`, « T674 ». Immeuble de verre des n° 21-23, soubassement moderne de la banque (immeuble haussmannien au-dessus : les photos le disent) et hôtel Sédille sur leurs propres parcelles (`style.volumes`, `parcelle`), `malesherbes` v7. Leçon pour les autres rues : un immeuble posé devant une façade de l'atlas est traversé par son relief ; il lui faut sa parcelle, et sa géométrie dans le relief des façades (sans portée), pas dans celui des boutiques (200 m). Annexes des voisins à refaire à la fusion.
