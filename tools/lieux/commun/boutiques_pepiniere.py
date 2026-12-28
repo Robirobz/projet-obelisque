@@ -2,11 +2,15 @@
 (docs/details-pepiniere.md, où sont les vrais noms et ce qui a été vu ou non sur photo). Enseignes et devantures entrent dans les tables de
 `boutiques.py` et d'`enseignes_rue.py` à l'import ; la fiche les place (`style.commerces`), le constructeur `pepiniere.py` importe ce fichier.
 Métiers de soin, banques, assurances, intérim, consulat : un nom de métier neutre (docs/lieux/enseignes.md)."""
+import math
+
 import boutiques as BO
 import boutiques_boulevard as BL
 import enseignes_rue as ER
+import pieces_vitrine as PV
 from boutiques import BLANC, NOIR, B
 from enseignes_rue import CREME, E, comete, poly
+from silhouettes import teinte
 
 OR, CLAIR, ECRU, BORDEAUX, SAPIN, ROUGE, BLEU = (226, 186, 96), (240, 240, 237), (226, 216, 190), (110, 28, 36), (30, 70, 48), (206, 36, 40), (30, 70, 160)
 SUIE, VERMILLON, PIERRE, FER = (22, 22, 24), (222, 78, 38), (212, 202, 180), (40, 42, 46)                    # devantures noires, stores orangés et lettres sur la pierre : vus sur les photos de 2024 et 2025
@@ -21,6 +25,56 @@ def fronton(d, x, y, t, c, f):
 
 
 def fleche(d, x, y, t, c, f): poly(d, x, y, t, c, [(-0.42, -0.08), (0.42, 0.3), (0.12, -0.3)])
+
+
+# T708 : huit banques, assurances et agences montraient la même affiche rouge et bleue, six fermetures la même fresque : une vitrine par métier
+def parapluie(c, d):
+    """Assurance : un grand parapluie de papier au-dessus d'une maison et de son arbre."""
+    t = PV.Toile(1.7, 1.9); t.rect(0.1, 0.0, 1.6, 0.06, teinte(d, 0.6)); t.rect(0.83, 0.5, 0.87, 1.6, (96, 84, 74))
+    t.poly([(0.85 + 0.8 * math.cos(math.pi * k / 16), 1.12 + 0.7 * math.sin(math.pi * k / 16)) for k in range(17)], c)
+    for k in (1, 3): t.poly([(0.05 + 0.4 * k - 0.0, 1.12), (0.05 + 0.4 * k + 0.4, 1.12), (0.85, 1.82)], teinte(c, 0.78 if k == 1 else 1.18))
+    t.rect(0.42, 0.06, 1.02, 0.5, (240, 232, 214)); t.poly([(0.34, 0.5), (1.1, 0.5), (0.72, 0.86)], d); t.rect(0.5, 0.06, 0.66, 0.34, teinte(d, 0.7)); t.rect(0.76, 0.2, 0.94, 0.38, (150, 190, 214))
+    t.rect(1.27, 0.06, 1.33, 0.4, (120, 86, 60)); t.ell(1.3, 0.56, 0.2, 0.24, (92, 142, 92)); return t
+
+
+def annonces(c, l=5, h=4):
+    """Intérim : un panneau de fiches de postes en rangs, chacune avec son liseré et ses lignes."""
+    t = PV.Toile(1.9, 1.9); t.rect(0.02, 0.35, 1.88, 1.88, teinte(c, 0.55), 0.01)
+    for i in range(l):
+        for j in range(h):
+            x, z = 0.1 + 0.35 * i, 0.44 + 0.355 * j; t.rect(x, z, x + 0.3, z + 0.3, (250, 249, 244)); t.rect(x, z + 0.24, x + 0.3, z + 0.3, c if (i + j) % 3 else teinte(c, 1.5)); [t.rect(x + 0.03, z + u, x + 0.03 + w, z + u + 0.02, (150, 152, 156)) for u, w in ((0.17, 0.22), (0.12, 0.16), (0.07, 0.2))]
+    return t
+
+
+def distributeur(c):
+    """Banque : la borne de retrait, son écran, son clavier et sa niche."""
+    t = PV.Toile(1.1, 2.0); t.rect(0.04, 0.0, 1.06, 1.98, teinte(c, 0.9), 0.02); t.rect(0.14, 0.62, 0.96, 1.62, (198, 202, 206), 0.02); t.rect(0.22, 1.08, 0.7, 1.5, (44, 92, 128)); t.rect(0.27, 1.34, 0.56, 1.4, BLANC); t.rect(0.27, 1.22, 0.48, 1.27, (150, 200, 226))
+    t.rect(0.78, 1.3, 0.9, 1.36, (40, 42, 46)); t.rect(0.78, 1.14, 0.9, 1.2, (70, 190, 110)); t.rect(0.22, 0.7, 0.9, 0.76, (40, 42, 46)); [t.rect(0.24 + 0.1 * i, 0.8 + 0.075 * j, 0.31 + 0.1 * i, 0.85 + 0.075 * j, (92, 96, 102)) for i in range(4) for j in range(3)]
+    t.rect(0.14, 1.72, 0.96, 1.88, BLANC); [t.rect(0.24 + 0.22 * i, 1.76, 0.38 + 0.22 * i, 1.84, c) for i in range(3)]; return t
+
+
+def bureau(c):
+    """Agence de conseil : une table, sa lampe, son écran de dos, deux dossiers et une plante."""
+    t = PV.Toile(2.2, 1.7); t.rect(0.02, 0.0, 2.18, 0.05, (150, 128, 104)); t.rect(0.1, 0.7, 1.6, 0.78, (188, 146, 100)); [t.rect(x, 0.0, x + 0.06, 0.7, (72, 74, 78)) for x in (0.16, 1.48)]; t.rect(0.62, 0.0, 1.06, 0.66, teinte(c, 0.8), 0.04); t.rect(0.6, 0.78, 1.12, 1.18, (60, 64, 70), 0.02); t.rect(0.65, 0.83, 1.07, 1.13, (206, 214, 220))
+    t.rect(0.28, 0.78, 0.31, 1.26, (60, 60, 62)); t.poly([(0.16, 1.22), (0.44, 1.22), (0.37, 1.42), (0.23, 1.42)], c); [t.rect(1.2, 0.78 + 0.06 * k, 1.5, 0.83 + 0.06 * k, q) for k, q in enumerate((c, BLANC, teinte(c, 1.4)))]
+    t.poly([(1.76, 0.0), (2.06, 0.0), (2.12, 0.4), (1.7, 0.4)], (226, 222, 212)); [t.poly([(1.89, 0.38), (1.93, 0.38), (1.91 + u, 0.4 + v), (1.91 + u * 0.5 - 0.09, 0.4 + v * 0.55)], q) for u, v, q in ((-0.26, 0.7, (70, 124, 82)), (0.24, 0.8, (94, 150, 96)), (0.0, 1.05, (54, 104, 70)), (-0.16, 1.0, (94, 150, 96)), (0.18, 0.5, (70, 124, 82)))]; return t
+
+
+def f_voile(t):
+    """Voilage blanc tiré, ses plis serrés, sa tringle : bureaux et cabinets au rez-de-chaussée."""
+    for k in range(35): t.rect(0.1 * k, 0.04, 0.1 * k + 0.035, 2.2, (232, 228, 218)); t.rect(0.1 * k + 0.035, 0.04, 0.1 * k + 0.055, 2.2, (190, 186, 178))
+    t.rect(0, 2.2, 3.5, 2.24, (120, 104, 84)); t.rect(0, 0.0, 3.5, 0.05, (176, 172, 164))
+
+
+def f_tole(t):
+    """Rideau de fer baissé, à lames nues, sa barre de seuil et sa serrure ; deux affichettes de papier."""
+    for j in range(23): t.rect(0, 0.1 * j, 3.5, 0.1 * j + 0.02, (94, 98, 104)); t.rect(0, 0.1 * j + 0.06, 3.5, 0.1 * j + 0.08, (186, 190, 194))
+    t.rect(0, 0, 3.5, 0.09, (70, 74, 80)); t.rect(1.66, 0.02, 1.84, 0.14, (196, 168, 96)); t.poly([(0.6, 1.1), (0.94, 1.12), (0.92, 1.58), (0.58, 1.56)], (240, 236, 222)); t.rect(0.66, 1.36, 0.86, 1.48, (196, 60, 48)); t.poly([(2.5, 0.96), (2.84, 0.94), (2.86, 1.38), (2.52, 1.4)], (232, 206, 120))
+
+
+PV.PIECES.update({'p-parapluie1': lambda: parapluie((40, 160, 170), (214, 112, 74)), 'p-parapluie2': lambda: parapluie((196, 58, 48), (62, 92, 132)), 'p-parapluie3': lambda: parapluie((52, 84, 150), (226, 176, 70)),
+                  'p-annonces1': lambda: annonces((40, 150, 180)), 'p-annonces2': lambda: annonces((236, 120, 40)), 'p-retrait1': lambda: distributeur((30, 60, 130)), 'p-retrait2': lambda: distributeur((50, 110, 84)), 'p-bureau': lambda: bureau((52, 96, 150))})
+PV.FONDS.update({'f-voile': ((216, 212, 202), (204, 200, 190), f_voile), 'f-tole': ((150, 154, 160), (132, 136, 142), f_tole)})
 
 
 ER.ACCENTS.update({'û': ('u', 0)})
@@ -87,3 +141,9 @@ BO.BOUTIQUES.update({
     'p-tapis': B('rideaux', 'T', (236, 236, 232), 'p-tapis', 1), 'p-arche': B('cafe', 'E', (26, 34, 60), 'p-arche', 3, store=(22, 22, 26), terrasse=(0.75,))})
 # T605 : les banques portent une enseigne en drapeau (vue bleue sur les photos), sans nom
 for k in [k for k in BO.BOUTIQUES if k.startswith('p-banque')]: BO.BOUTIQUES[k]['dr'] = 'dr-banque'
+# T708 : la vitrine de chaque agence d'après son métier (les pièces ci-dessus)
+for k, v in {'p-assurance1': dict(pieces=('p-parapluie1', 'fauteuil')), 'p-assurance2': dict(pieces=('fauteuil', 'p-parapluie2'), fond='f-sable'), 'p-assurance3': dict(pieces=('p-parapluie3', 'canape'), fond='f-gris'),
+             'p-interim1': dict(pieces=('p-annonces1',), fond='f-gris'), 'p-interim3': dict(pieces=('p-annonces2', 'p-bureau'), fond='f-blanc'), 'p-banque3': dict(pieces=('p-retrait1', 'guichet1'), fond='f-hall'),
+             'p-banque4': dict(pieces=('p-retrait2', 'lampe1'), fond='f-vert'), 'p-conseil': dict(pieces=('p-bureau', 'fauteuil'), fond='f-voile'), 'p-consulat': dict(fond='f-voile'), 'p-plaque': dict(fond='f-voile'),
+             'p-balancier': dict(pieces=('montres',), fond='f-gris')}.items(): BO.BOUTIQUES[k] = {**BO.BOUTIQUES[k], **v, 'rang0': 0}
+BO.BOUTIQUES.update({'p-ferme1': B('vide', 'T', (74, 70, 66), 'travaux', fond='f-kraft', pieces=(), bas=0.2, porte=None), 'p-ferme2': B('vide', 'T', (64, 74, 82), None, fond='f-tole', pieces=(), bas=0.05, porte=None)})

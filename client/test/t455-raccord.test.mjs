@@ -67,7 +67,9 @@ describe('T455 : le boulevard et sa suite vers l’ouest', () => {
       const loin = p.paquet.mailles.filter(m => m.nom.startsWith(`loin-${z.cat.nom}-`)), oublies = loin.filter(m => !m.annexe).map(m => `zone-${p.cat.nom}-${m.nom}`).filter(m => !z.cat.remplace.includes(m));
       // T709 : `tronchet` montre la rue Vignon avec ses propres façades (`garde`) : aucune vue lointaine, sa barrière dans l'annexe
       if (z.cat.nom === 'vignon') expect([loin.length, p.paquet.mailles.filter(m => m.nom === 'porte-vignon').length]).toEqual([0, 1]);
-      else expect(loin.length, z.cat.nom).toBeGreaterThan(z.cat.nom === 'lazare' ? 0 : 1); expect(oublies, z.cat.nom).toEqual([]);
+      // `pepiniere` (T708) : sa vue de loin est le front du boulevard lui-même, coupé quand elle est là, sans pièce `loin-`
+      else if (z.cat.nom === 'pepiniere') expect(p.paquet.mailles.some(m => (m.coupes ?? []).some(c => c[0] === 'pepiniere' && c[1] > 0)), z.cat.nom).toBe(true); else expect(loin.length, z.cat.nom).toBeGreaterThan(z.cat.nom === 'lazare' ? 0 : 1);
+      expect(oublies, z.cat.nom).toEqual([]);
     }
   });
   it('une voiture va du bout est du boulevard à l’église sans buter sur la jointure de deux boîtes, où il lui faut deux rayons de recouvrement (témoin : 1,5 m, elle bute)', () => {

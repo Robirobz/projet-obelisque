@@ -3,7 +3,7 @@ import type { ZoneCat } from '../zones';
 
 export const lieu: { rang: number; zone: ZoneCat } = { rang: 27, zone: {
   nom: "pepiniere",
-  version: 7,
+  version: 13,
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
@@ -12,13 +12,14 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 27, zone: {
   y: 920.3,
   nx: 0.8377,
   ny: 0.5461,
-  aire: [[-477.358, 942.203, 42.7, 9.6, 34.7], [-397.141, 993.66, 55.5, 9.8, 31.4], [-328.285, 1035.443, 27.0, 9.6, 31.7], [-293.702, 1056.555, 16.5, 9.0, 33.1], [-267.714, 1075.287, 18.5, 10.5, 33.1], [-187.553, 1045.893, 83.0, 9.5, -21.3], [-109.092, 1005.005, 8.5, 15.0, 33.1], [-207.29, 1017.389, 5.0, 39.0, 29.1]],
+  aire: [[-477.358, 942.203, 42.7, 9.6, 34.7], [-397.141, 993.66, 55.5, 9.8, 31.4], [-328.285, 1035.443, 27.0, 9.6, 31.7], [-293.702, 1056.555, 16.5, 9.0, 33.1], [-267.714, 1075.287, 18.5, 10.5, 33.1], [-187.553, 1045.893, 83.0, 9.5, -21.3], [-109.092, 1005.005, 8.5, 15.0, 33.1], [-208.627, 1019.788, 5.0, 41.75, 29.1]],
   carte: {"noms": [["Rue de la Pépinière", -358, 1025], ["Rue de Rome", -127, 1024]]},
   remplace: [],
   voile: [{"recul": 120, "noms": ["t163-peinture", "t244-traces", "ombres-mobilier", "bordure", "eau-bassin", "t111-quai", "t38-seine"]}, {"recul": 200, "noms": ["t64-mosaique", "t64-cabines", "t64-porte", "noel-porte-cabine", "d5-balpierre", "d5-balustres", "d5-drapeaux", "ouv-lisses", "moto-bequille"]}],
   ecran: {"haut": 17, "baies": [[2.2, 5.0], [24, 5.0]]},
   parent: "augustin",
-  liens: [{"avec": "havre", "x": -260.6, "y": 1082.15, "nx": -0.8225, "ny": -0.5688}],
+  liens: [{"avec": "havre", "x": -260.6, "y": 1082.15, "nx": -0.8225, "ny": -0.5688}, {"avec": "augustin", "nom": "arcade", "x": -190.6, "y": 988.1, "nx": -0.2453, "ny": 0.9694}, {"avec": "augustin", "nom": "rome", "x": -110.5, "y": 1008.9, "nx": -0.2453, "ny": 0.9694}],
+  carrefour: ["augustin", "havre"],
   velos: [[-285.26, 1075.15, 0.72], [-283.28, 1072.9, 0.72]],
-  annexes: [{"voisin": "havre", "version": 3}],
+  annexes: [{"voisin": "havre", "version": 5}, {"voisin": "augustin", "version": 4}, {"voisin": "augustin", "porte": "arcade", "version": 2}, {"voisin": "augustin", "porte": "rome", "version": 3}],
 } };
