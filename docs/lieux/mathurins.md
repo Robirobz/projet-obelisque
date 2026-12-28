@@ -58,3 +58,15 @@ Paquet v5, toujours `horsJeu` (lien `augustin` à faire). Kochibo et Nusalira (T
 ## T672
 
 Paquet v6 : les toits et murs de fond des copies des façades de la rue Tronchet partent quand `tronchet` est montré (`oter` de l'annexe) ; 998 232 octets, 25 414 triangles au pire, 19 appels. Les maisons du bout fermé de `tronchet` ne suivent pas encore celles du lieu (`rues-liaison.md`, « T672 »).
+
+## T710 : la rue Pasquier, jusqu'au boulevard (28 déc.)
+
+Paquet v7. Le lieu continue par la rue Pasquier et ouvre sur `augustin` à la bouche du boulevard Haussmann (-231,5 ; 947,65), à pied et en voiture, et non au bout de la rue des Mathurins.
+
+- **Pourquoi là.** `augustin` était à 59 965 triangles sur 60 000 et à 99 % de ses octets : il ne pouvait rien recevoir. La rue Pasquier, sa façade est, la grille du square et les deux angles sud passent à `mathurins` (58 % de triangles libres) ; `augustin` n'y perd que ce qu'il dessinait déjà, et seulement quand `mathurins` est montré.
+- **Partage** (repère de la porte, u vers l'est, v vers le boulevard) : à `mathurins`, la chaussée et les trottoirs entre u -7,85 et la façade est, le carrefour, la brasserie jusqu'à son mur mitoyen (u -33,86), l'îlot des nos 43 à 50 au sud de la ligne x = 30 du lieu. À `augustin`, le square, l'angle Haussmann, la rue de l'Arcade au nord de cette ligne. Une seule façade par endroit, fermé ou ouvert (`t710-mathurins.test.mjs`).
+- **Rue Pasquier** (`tools/lieux/commun/rue_pasquier.py`) : commerces d'après photos (`details-mathurins.md`), grille de fonte sur socle, lanternes, huit voitures garées à l'est, terrasse de la brasserie. Terrasses de la rue : de vraies chaises (`sieges`, 17 places au devant libre).
+- **Une bordure coupée au bord du relevé** (`COUPEES`) : sans son prolongement, la chaussée prenait tout le square et la feuille du sol pesait 280 Ko de plus.
+- **Voitures garées** contre la bordure sud (x -2,05) ; deux d'entre elles, entre 130 et 152 m, tenaient la seule file là où le trottoir avance jusqu'à x -1,3 : une voiture s'y coinçait (vu à la sonde), retirées.
+- **Vue lointaine** (annexe `mathurins-augustin`) : le square, la chapelle, ses arbres et le boulevard, dix-neuf yeux nommés et panneaux entiers (`paires`) ; avec les seuls yeux de la porte, la chapelle était à moitié dessinée.
+- **`augustin`, l'économie** : triangles jamais vus relevés à neuf en plus de l'ancien relevé (`caches.txt`, +84), vue de repli du boulevard à 300 pixels au lieu de 180, découpe qui ne partage que les triangles entrant vraiment dans la boîte (`coupe.juste`, `moteur.md`).

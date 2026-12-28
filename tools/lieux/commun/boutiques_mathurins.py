@@ -300,4 +300,9 @@ class Mathurins(BR.Brouillon):
     def garees(self):
         """Pas de voiture garée là où une terrasse a pris la file."""
         L = [q for q in super().garees() if not any(a - 3.4 < q[1] < b + 3.4 for a, b in TERRASSES)]
+        # T710 : contre la bordure sud (x -3,1 à -3,3) ; pas entre 130 et 152 m, où le trottoir avance jusqu'à x -1,3 et où deux voitures tenaient la
+        # seule file ; les trois dernières au pas de 5,4 m (deux se chevauchaient)
+        file = [[-2.05, *q[1:]] for q in L if abs(q[0]) < 3 and not 130 < q[1] < 152]; bout = [q for q in file if 180 < q[1] < 200]
+        for q, y in zip(bout, (185.0, 190.4, 195.8)): q[1] = y
+        L = file + [q for q in L if abs(q[0]) >= 3]
         return L + [[round(x, 2), round(y, 2), round(h, 4), i % 2, BR.GARE[(i * 5 + 2) % len(BR.GARE)]] for i, (x, y, h) in enumerate(RP.garees(self))]

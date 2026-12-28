@@ -6,7 +6,8 @@ import { charger } from './lieu/index.mjs';
 
 /** Mètres carrés de façade peinte, debout, par rive (`nord`, `sud`) et par matériau : les faces dont la normale suit le travers de l'axe à 3° près. */
 async function rives(nom) {
-  const { cat, paquet: P } = await charger(nom), r = { nord: {}, sud: {} }, nord = [cat.ny, -cat.nx];
+  // T710 : le paquet principal seul ; la vue lointaine du square garde la lumière d'`augustin`
+  const { cat, paquet: P } = await charger(nom, false), r = { nord: {}, sud: {} }, nord = [cat.ny, -cat.nx];
   for (const m of P.mailles) {
     if (!/^z-mur/.test(m.mat) || !m.att.normal) continue;
     const p = m.att.position.a, n = m.att.normal.a, V = i => [p[3 * i], -p[3 * i + 2], p[3 * i + 1]];

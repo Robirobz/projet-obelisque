@@ -81,5 +81,13 @@ describe('T710 : la rue finie', () => {
     const loin = (await charger('mathurins')).paquet.mailles.filter(m => m.nom.startsWith('loin-augustin-')); const nb = r => loin.filter(m => r.test(m.nom)).reduce((n, m) => n + m.idx.length / 3, 0);
     expect(nb(/-sol$/)).toBeGreaterThan(300); expect(nb(/-monument/)).toBeGreaterThan(100); expect(nb(/-feuilles$/)).toBeGreaterThan(200);
   });
+  it('la file roulée garde 3 m entre les voitures garées, les terrasses et les potelets, de la rue Tronchet au carrefour', () => {
+    const [ux, uy] = [-M.zone.nx, -M.zone.ny], [px, py] = [-uy, ux], R = (x, y) => [M.zone.x - ux * y - px * x, M.zone.y - uy * y - py * x];
+    const autos = PM.vie.garees.map(([x, y, h]) => ({ x, y, hw: 2.25, hh: 1, ca: Math.cos(h), sa: Math.sin(h) }));
+    const etroit = Q => { const r = []; for (let y = 6; y < 200; y += 0.5) { let g = 0.4, d = 0.4; const pris = x => { const [a, b] = R(x, y); return Q.some(q => { const c = q.ca ?? 1, s = q.sa ?? 0, dx = a - q.x, dy = b - q.y; return Math.abs(dx * c + dy * s) <= q.hw && Math.abs(dy * c - dx * s) <= q.hh; }); }; while (g > -4 && !pris(g)) g -= 0.1; while (d < 4 && !pris(d)) d += 0.1; if (d - g < 3) r.push(y); } return r; };
+    expect(autos.length).toBeGreaterThan(12); expect(etroit([...PM.sim.solides, ...autos])).toEqual([]);
+    // témoin : une des deux voitures que le brouillon posait dans la file, à 136 m
+    const [x, y] = R(0.2, 136.2); expect(etroit([...PM.sim.solides, ...autos, { x, y, hw: 2.25, hh: 1, ca: ux, sa: uy }]).length).toBeGreaterThan(5);
+  });
   it('les terrasses ont de vraies places assises, au devant libre', () => { expect(siegesDe(PM.sim, PM.vie, PM.inst).length).toBeGreaterThanOrEqual(12); });
 });

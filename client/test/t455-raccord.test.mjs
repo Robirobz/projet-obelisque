@@ -65,7 +65,8 @@ describe('T455 : le boulevard et sa suite vers l’ouest', () => {
       // les vues d'une annexe se cachent d'elles-mêmes (T600) : seules celles du paquet principal sont à nommer
       const loin = p.paquet.mailles.filter(m => m.nom.startsWith(`loin-${z.cat.nom}-`)), oublies = loin.filter(m => !m.annexe).map(m => `zone-${p.cat.nom}-${m.nom}`).filter(m => !z.cat.remplace.includes(m));
       // `pepiniere` (T708) : sa vue de loin est le front du boulevard lui-même, coupé quand elle est là, sans pièce `loin-`
-      if (z.cat.nom === 'pepiniere') expect(p.paquet.mailles.some(m => (m.coupes ?? []).some(c => c[0] === 'pepiniere' && c[1] > 0)), z.cat.nom).toBe(true); else expect(loin.length, z.cat.nom).toBeGreaterThan(z.cat.nom === 'lazare' ? 0 : 1);
+      // `mathurins` (T710) : de même, le bout fermé de la rue Tronchet
+      if (['pepiniere', 'mathurins'].includes(z.cat.nom)) expect(p.paquet.mailles.some(m => (m.coupes ?? []).some(c => c[0] === z.cat.nom && c[1] > 0) || m.otes?.[z.cat.nom] > 0), z.cat.nom).toBe(true); else expect(loin.length, z.cat.nom).toBeGreaterThan(z.cat.nom === 'lazare' ? 0 : 1);
       expect(oublies, z.cat.nom).toEqual([]);
     }
   });

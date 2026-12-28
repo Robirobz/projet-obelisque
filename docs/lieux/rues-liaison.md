@@ -249,3 +249,11 @@ Les trois passages `pepiniere`–`augustin` (rue de la Pépinière, rue de l'Arc
 
 - **Second tour (PR #286, les Champs-Élysées jusqu'à l'Étoile)** : rangs 24 à 27, `ZONES_PROTO` et `proto` des quatre rues à 12. Le brouillon garde les deux côtés (`arbres_voisins`, `raccord_loin`, `garees_plus`, `garees: rues`). `t695-niveau` demande un serveur à 11 au moins, plus 11 exactement.
 - **Troisième tour (PR #288, rue d'Amsterdam et place de Clichy)** : rangs 26 à 29, `ZONES_PROTO` et `proto` des quatre rues à 13. `augustin` v12 = celui de `main` redécoupé par l'annexe `malesherbes` ; `tronchet` v20 = notre v19 avec les deux maillages que `main` a changés ; annexes inchangées (les refaire donnait 2 cases de mur sans dessin à `augustin`). **La porte de la cour de Rome vers `pepiniere` est laissée de côté** : avec son annexe, `havre` passait à 43 appels au pire (38 sans) et dépassait les bornes de `havre.test.mjs` ; `havre` est celui de `main` (v17), et `t606-cour-de-rome` reviendra avec la PR de `pepiniere` (dans l'historique au commit 6d704ee6). Le `lien` déclaré par `pepiniere`, hors du jeu, reste dans sa fiche : sans effet en partie. Le contrôle des lieux compte à la fois les blocs à `portee` de `main` et les annexes.
+
+## T710 : `mathurins`–`augustin` (28 déc.)
+
+Quatrième et dernier passage de la rue des Mathurins : par la rue Pasquier, à la bouche du boulevard Haussmann (détail : `mathurins.md`, « T710 »). `carrefour` d'`augustin` : `haussmann`, `pepiniere`, `mathurins`. Reste `horsJeu` jusqu'à la relecture.
+
+- **Leçon du raccord plein** : quand le voisin n'a plus de place, le lieu qui en a prend la rue de liaison entière et la porte se met à son bout ; le voisin garde son dessin en `garde`, retiré quand l'autre est montré.
+- **Porte en biais** : `t550-portes` mesurait le jeu depuis le bord le plus proche ; à la porte de la rue Tronchet (20 degrés) la voiture touche 0,8 m plus loin, sans traverser la barrière dessinée. Le jeu se mesure maintenant entre le cercle avant et le bord de l'aire.
+- **Limites de T608 et T672 qui touchent `mathurins`** : les maisons tirées au sort du bout fermé de `tronchet` et ses barrières grises sont dans le paquet `tronchet` (T709 y travaille) : pas touchées ici.
