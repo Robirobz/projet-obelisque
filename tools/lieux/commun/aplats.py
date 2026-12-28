@@ -19,7 +19,6 @@ HAUT = 4.12                                                                     
 # quand la feuille du lieu n'a pas les objets d'un métier : ceux d'un autre, du plus proche au plus lointain
 PROCHES = {'beaute': ('savon', 'chocolat', 'joaillerie', 'horlogerie'), 'lingerie': ('bain', 'mode', 'couture'), 'chaussures': ('sacs', 'homme', 'couture'), 'cafe': ('tables', 'restaurant'), 'comptoir-japonais': ('cafe', 'the', 'restaurant'),
            'salonthe': ('the', 'chocolat', 'cafe'), 'sacs': ('chocolat', 'horlogerie'), 'sport': ('marin', 'homme'), 'banque': ('or', 'image'), 'ecran': ('televiseurs', 'telephones'), 'brasserie': ('cafe', 'tables', 'restaurant')}
-SANS_NOM = {'verte1': BO.B('the', 'E', (22, 58, 44)), 'verte2': BO.B('the', 'E', (22, 58, 44), rang0=1, porte=None)}
 ENS = {'ceruleen': 'celadon'}                                                      # le même nom sous deux clefs
 
 
@@ -42,7 +41,7 @@ class Bout(BO.Devanture):
 def vignon(cle):
     """La boutique `cle` de `vignon`."""
     import boutiques_vignon  # noqa: F401  (ses lignes entrent dans `BOUTIQUES`)
-    return SANS_NOM.get(cle) or BO.BOUTIQUES[cle]
+    return BO.BOUTIQUES[cle]
 
 
 def enseignes(cles, pieces=()):
@@ -62,13 +61,13 @@ def garnie(B, cle, k):
     BO.BOUTIQUES['bout-' + cle] = q; return 'bout-' + cle
 
 
-def poser(B, nom, boites, fronts=None, plus=()):
+def poser(B, nom, boites, fronts=None):
     """Sur la feuille `B`, les devantures du lieu `nom` dont le milieu tombe dans une des `boites` [x0, y0, x1, y1] (repère du jeu), sur le front le plus proche :
-    un des `fronts` [(x0, y0, x1, y1, nx, ny)] dessinés, sinon celui du relevé. `plus` : [(x, y, largeur, clef)], les devantures sans nom que `nom` dessine avec ses maisons. Rend
+    un des `fronts` [(x0, y0, x1, y1, nx, ny)] dessinés, sinon celui du relevé. Rend
     [(origine et sens du front, début, fin)], une ligne par devanture."""
     st = fiches.fiches()[nom]['paquet']['style']; R = RepereLieu(*st['repere']); fronts = fronts or [q[:6] for q in RA.lire(nom)['rangees']]; E = B.E[-1]; n0 = E.rasant.n(); pris, faits = set(), []; F_ = Feuille(B)
     la = [q for q in [(*R.jeu(*q[0]), *q[1:3]) for q in st['commerces']] if any(a <= q[0] <= c and b <= q[1] <= d for a, b, c, d in boites)]
-    for x, y, large, cle in la + list(plus):
+    for x, y, large, cle in la:
         def ecart(q):
             L = math.dist(q[:2], q[2:4]); s = ((x - q[0]) * (q[2] - q[0]) + (y - q[1]) * (q[3] - q[1])) / L; return math.hypot(x - q[0] - (q[2] - q[0]) * min(L, max(0, s)) / L, y - q[1] - (q[3] - q[1]) * min(L, max(0, s)) / L)
         x0, y0, x1, y1, nx, ny = min(fronts, key=ecart)[:6]

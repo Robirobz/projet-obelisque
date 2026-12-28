@@ -255,7 +255,7 @@ class Brouillon:
         for v in self.st.get('volumes', []): self.volume_nu(v)
         for v in self.st.get('passerelles', []): GM.passerelle(self.EM, v, self.rl.lieu)
         for x0, y0, x1, y1, nx, ny in self.bouts():
-            G.append([x0, y0, x1, y1, nx, ny, 'N', 0, []])
+            G += [[*q, nx, ny, 'N', 0, []] for q in self.sans_voisin(x0, y0, x1, y1)]
             if self.rl: self.ombre_poly([(x0, y0), (x1, y1), (x1 - nx * 12, y1 - ny * 12), (x0 - nx * 12, y0 - ny * 12)], self.st.get('hauteur', 20.0))   # T389 : ce qui ferme une rue y porte son ombre (le bout ouest restait blanc de soleil)
         for x0, y0, x1, y1, *e in self.st.get('fonds', []):                       # T660 : fond d'une rue de côté, [x0, y0, x1, y1, étages] du lieu, la rue à droite : des maisons en travers, là où les fronts dessinés s'arrêtent (on voyait le ciel jusqu'au bord du cadre)
             L = math.dist((x0, y0), (x1, y1)); nx, ny = (y1 - y0) / L, (x0 - x1) / L; self.fonds_e[len(G)] = e[0] if e else 6
@@ -414,6 +414,16 @@ class Brouillon:
                 if self.rl and any(dist(q, xy(a), xy(b)) < 14 for q in [self.porte[:2], *self.st.get('ouverts', [])]): continue
                 r.append((*xy(a), *xy(b), *n))
         return r
+
+    def sans_voisin(self, x0, y0, x1, y1):
+        """T715 : ce qui reste d'une façade de bout de rue une fois ôté ce qui barrerait la rue ouverte d'un voisin (`style.bouts_sans` [[x0, y0, x1, y1]], mètres du
+        jeu, le long de cette façade) ; son ombre, elle, reste entière : le sol d'ici ne change pas."""
+        L = math.dist((x0, y0), (x1, y1)); tx, ty = (x1 - x0) / L, (y1 - y0) / L; r = [(0.0, L)]
+        for q in self.st.get('bouts_sans', []) if self.rl else []:
+            P = [((x - x0) * tx + (y - y0) * ty, abs((y - y0) * tx - (x - x0) * ty)) for x, y in (self.rl.lieu(*q[:2]), self.rl.lieu(*q[2:]))]
+            if max(e for _, e in P) > 1.0: continue
+            a, b = sorted(s for s, _ in P); r = [p for u, v in r for p in ((u, min(v, a)), (max(u, b), v)) if p[1] - p[0] > 0.5]
+        return [(x0 + tx * a, y0 + ty * a, x0 + tx * b, y0 + ty * b) for a, b in r]
 
     def immeubles_parc(self):
         """Immeubles isolés d'un parc : buvette de bois (petit), pavillon de pierre (long), sinon rien n'est inventé : volume de pierre nu."""
@@ -750,7 +760,7 @@ class Brouillon:
             lg = min(13.0, L - 3); x, y = g[0] + t[0] * mm, g[1] + t[1] * mm
             if not all(ici(x + t[0] * a + nx * b, y + t[1] * a + ny * b) and not p.lire(p.chaussee, x + t[0] * a + nx * b, y + t[1] * a + ny * b) and self.ok(x + t[0] * a + nx * min(b, 2.6), y + t[1] * a + ny * min(b, 2.6), 0.05) for a in np.linspace(-lg / 2 - 0.6, lg / 2 + 0.6, 7) for b in (0.5, 2.6, 4.6)): continue
             F, s, m = self.boite(math.atan2(-ny, -nx))(x, y); Commerces(F, s, m).terrasse(0.0, 1, -lg / 2, lg / 2, TOILES_CAFE[n_t % 2]); n_t += 1; self.pris += [(x + t[0] * a + nx * 1.4, y + t[1] * a + ny * 1.4, 1.6) for a in np.arange(-lg / 2, lg / 2 + 0.1, 1.6)]
-        for i, (x, y, rot, nx, ny) in enumerate(self.le_long(48.0, 1.6, 9.0)):
+        for i, (x, y, rot, nx, ny) in enumerate(self.le_long(48.0, self.st.get('corbeilles_retrait', 1.6), 9.0)):      # T715 : sur un trottoir de 2 m, 1,6 m de la bordure est contre les façades, au milieu du passage
             if ici(x, y) and self.ok(x, y, 0.4): poser(x, y, rot, 0.4, 'corbeille')
         for i, (x, y, rot, nx, ny) in enumerate(self.le_long(70.0, 2.4, 22.0)):
             if i < 4 and ici(x, y) and self.ok(x, y, 2.1) and all(ici(x - nx * k, y - ny * k) for k in (2.6, 3.6)): poser(x, y, rot, 2.2, 'kiosque' if i % 2 else 'colonne'); self.ombre(x, y, 1.0, 1.0, 3.2, 0.7)

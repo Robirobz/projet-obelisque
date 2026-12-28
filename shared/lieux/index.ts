@@ -70,9 +70,9 @@ export const LIEUX: ZoneCat[] = [
   tronchet,
   tuileries,
   vendome,
+  vignon,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);
 
 export const HORS_JEU: ZoneCat[] = [
   mathurins,
-  vignon,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);

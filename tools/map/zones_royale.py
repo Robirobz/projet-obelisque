@@ -141,7 +141,7 @@ def construire(S):
         murs = [FA.soleil, FA.dos, FA.ombre, FA.soleil_b, FA.dos_b, FA.ombre_b, FA.P, FA.F]; n = [m.n() for m in murs]; FA.vitrines, FA.baies = L, []; FA.rangee(*q, maisons=maisons(q[1], math.hypot(q[2] - q[0], q[3] - q[1]), q[6], q[8]) if q[6] != 'S' else None)
         if q in BIAIS: MB.tirer(murs, n)
         if L: BQ.poser(*q[:6], L, FA.baies, q[6] == 'S')
-    MR = rue(F, solide, mobilier)
+    SZ.etages(FA); MR = rue(F, solide, mobilier)
     reverbere, borne, jardiniere, corbeille, kiosque, colonne, banc, feu, potelet, cone = (
         MR.reverbere, MR.borne, MR.jardiniere, MR.corbeille, MR.kiosque, MR.colonne, MR.banc, MR.feu, MR.potelet, MR.cone)
     G.eglise(E, F, solide, lambda *a: PARTERRES.append(a))
@@ -335,7 +335,7 @@ def construire(S):
     for x, y in MB.arbres():                                                     # T566 : le boulevard ; ni solide ni bois : on n'y va pas
         rot, ech = port(x, y); HOUP['-no'].arbre(x, y, rot, ech); F.prisme(x, y, 0.26 * ech, 0.16 * ech, 0, 5.6 * ech, 5, (158, 150, 130))
     V.chaines(F, solide, cone, -PLACE_X[0] - 0.3, MB.OUVERT[0] + 0.6, MB.OUVERT[1], 3.6, 0.6); MB.eglise(F)
-    faits = aplats.poser(BQ.lieux['madeleine'], 'vignon', [(65.5, 661.0, 130.0, 675.0), (58.0, 672.0, 72.0, 674.0)], [q[:6] for q in SZ.fronts()], SZ.VERTES)      # T709, T711 : les commerces de la rue de Sèze, porte fermée
+    faits = aplats.poser(BQ.lieux['madeleine'], 'vignon', [(65.5, 661.0, 130.0, 675.0), (50.0, 672.0, 72.0, 674.0)], [q[:6] for q in SZ.fronts()])      # T709, T711 : les commerces de la rue de Sèze, porte fermée
     for q in SZ.pieds(): aplats.rez(F, *q, faits)
     print('commerces de la rue de Sèze, porte fermée : %d' % len(faits))
     BOIS = PL.bois()

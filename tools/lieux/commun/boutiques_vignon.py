@@ -18,7 +18,7 @@ from enseignes_rue import E, cercle, trait
 from pieces_vitrine import BOIS, Toile
 from repere import RepereLieu
 from silhouettes import teinte
-from zones_outils import VERS_SOLEIL, trancher
+from zones_outils import SLAB_H, VERS_SOLEIL, trancher
 import facade_relief as FR
 import facades as FC
 
@@ -77,7 +77,18 @@ def timbres():
 def abeille(d, x, y, t, c, f): cercle(d, x, y, t, c, (-0.14, -0.06, 0.2), (0.14, -0.06, 0.25), (-0.02, 0.26, 0.17), (0.22, 0.26, 0.17)); trait(d, x, y, t, f, 0.06, [(0.08, -0.26), (0.08, 0.12)], [(0.22, -0.26), (0.22, 0.12)])
 
 
-PV.PIECES.update({'jambons': jambons, 'annonces': annonces, 'clefs': clefs, 'parapluies': parapluies, 'timbres': timbres})
+def mosaique():
+    """Seuil de mosaïque : trois abeilles dorées dans un champ de tesselles crème, sous un filet bleu canard."""
+    t = Toile(3.0, 1.4); t.rect(0.0, 0.0, 3.0, 1.4, (31, 74, 92)); t.rect(0.1, 0.1, 2.9, 1.3, (206, 168, 92)); t.rect(0.15, 0.15, 2.85, 1.25, (232, 224, 204))
+    for k in range(27): t.rect(0.15 + 0.1 * k, 0.15, 0.165 + 0.1 * k, 1.25, (206, 198, 178))
+    for k in range(11): t.rect(0.15, 0.15 + 0.1 * k, 2.85, 0.165 + 0.1 * k, (206, 198, 178))
+    for x in (0.6, 1.5, 2.4):
+        for s in (-1, 1): t.ell(x + s * 0.2, 0.78, 0.17, 0.1, (150, 176, 184)); t.ell(x + s * 0.15, 0.62, 0.12, 0.07, (150, 176, 184))
+        t.ell(x, 0.58, 0.1, 0.26, (206, 146, 40)); t.ell(x, 0.94, 0.08, 0.08, (60, 44, 30)); [t.rect(x - 0.095, z, x + 0.095, z + 0.05, (60, 44, 30)) for z in (0.42, 0.54, 0.66)]
+    return t
+
+
+PV.PIECES.update({'mosaique-abeilles': mosaique, 'jambons': jambons, 'annonces': annonces, 'clefs': clefs, 'parapluies': parapluies, 'timbres': timbres})
 
 N_ = (24, 24, 26)
 # (rue et côté, s, façade, clef, nom ou None pour une boutique d'un autre lieu, métier, rang, teinte, retouches)
@@ -85,10 +96,10 @@ N_ = (24, 24, 26)
 LISTE = [
     # --- rue Vignon, côté ouest
     ('VO', 8, 14, 'europe', 'EXPOSITION', 'ecran', 'E', 'E', dict(c=(236, 238, 240), l=(30, 70, 170), bas=0.2)), ('VO', 36, 5, 'lafontaine', 'LAFONTAINE', 'optique', 'E', 'D', dict(c=(26, 38, 32), g='plume', dr='dr-besicles')),
-    ('VO', 45, 7, 'choisi', 'Le Choisi', 'cafe', 'P', 'A', dict(st=(226, 104, 40), l=BLANC, g='main', t=(0.75,))), ('VO', 52, 5, 'parabotte', 'Parabotte', 'chaussures', 'E', 'D', dict(c=(22, 32, 28), l=BLANC, g='main')),
+    ('VO', 45, 7, 'choisi', 'Le Choisi', 'cafe', 'P', 'A', dict(st=(186, 78, 24), l=BLANC, g='main', t=(0.75,))), ('VO', 52, 5, 'parabotte', 'Parabotte', 'chaussures', 'E', 'D', dict(c=(22, 32, 28), l=BLANC, g='main')),
     ('VO', 56.2, 3.4, 'cabinet', 'IMMOBILIER', 'vide', 'T', 'G', dict(c=(150, 34, 30), l=BLANC, pieces=('annonces',), fond='f-blanc')), ('VO', 61.5, 6, 'peio', 'Chez Piarrot', 'rotisserie', 'P', 'G', dict(c=(120, 30, 28), f=(236, 232, 222), l=(190, 40, 36), g='main', pieces=('jambons', 'bocaux'), fond='f-bocaux')),
     ('VO', 68.5, 6, 'bolmidi', 'LE BOL DE MIDI', 'tables', 'T', 'D', dict(c=(24, 52, 38), cadre=OR)), ('VO', 77, 6, 'facettes', 'LES CENT FACETTES', 'bijoux', 'T', 'E', dict(l=(110, 104, 96), g='plume', cadre=(190, 160, 96))),
-    ('VO', 82, 4, 'fleuret', 'LE FLEURET', 'couteaux', 'E', 'E', dict(c=(140, 144, 144), l=BLANC)), ('VO', 85.6, 3.2, 'retouches', 'RETOUCHES', 'rideaux', 'T', 'A', dict(pieces=('tissus',))),
+    ('VO', 82, 4, 'fleuret', 'LE FLEURET', 'couteaux', 'E', 'E', dict(c=(140, 144, 144), l=(30, 32, 34))), ('VO', 85.6, 3.2, 'retouches', 'RETOUCHES', 'rideaux', 'T', 'A', dict(pieces=('tissus',))),
     ('VO', 89.6, 4.8, 'lotus', 'LE LOTUS DORÉ', 'comptoir-japonais', 'T', 'F', dict(c=(24, 30, 60), st=True)), ('VO', 94.6, 5, 'jonas', 'OPTIQUE JONAS', 'optique', 'T', 'B', dict(g='plume')),
     ('VO', 104, 6, 'aldara', 'ATELIER ALDARA', 'bijoux', 'T', 'A', dict(g='plume')), ('VO', 111.5, 9, 'phare', "Le Phare d'Orient", 'comptoir-japonais', 'E', 'A', dict(st=(30, 30, 32), g='main', t=(0.75,))),
     ('VO', 123, 10, 'vignes', 'Hôtel des Vignes', 'hotel', 'E', 'D', dict(c=(24, 44, 36), g='plume', fond='f-hall', porte=0.5)), ('VO', 132.6, 4, 'ongles', 'ONGLES', 'beaute', 'T', 'E', dict(c=(120, 112, 104), l=(236, 214, 160), cadre=OR)),
@@ -104,7 +115,7 @@ LISTE = [
     ('VE', 46, 4, 'cuir', 'ATELIER DU CUIR', 'sacs', 'T', 'E', dict(c=(190, 220, 206), st=(230, 120, 70), l=BLANC)), ('VE', 54, 8, 'boiteabols', 'Bols en Boîte', 'tables', 'T', 'E', dict(p=True, st=(232, 226, 208), l=(40, 80, 50), g='main')),
     ('VE', 66, 8, 'marbre', '', 'salonthe', 'P', 'K', dict(c=MARBRE, cadre=(58, 56, 54), bas=0.5, porte=0.5)), ('VE', 73, 5, 'atoll', "L'ATOLL", 'tables', 'T', 'F', {}),
     ('VE', 84, 4, 'paindodu', 'PAIN DODU', 'grill', 'T', 'J', dict(c=(236, 120, 30), f=(30, 26, 24), l=(250, 150, 40))), ('VE', 88, 4, 'lisandre', 'LISANDRE', 'bijoux', 'T', 'A', dict(g='plume')),
-    ('VE', 95, 5, 'galeriedoree', 'GALERIE DORÉE', 'or', 'T', 'B', {}), ('VE', 103, 6, 'ubaye', "LES SENTEURS DE L'UBAYE", 'huiles', 'E', 'K', dict(c=(128, 124, 118), l=BLANC, pieces=('huiles', 'roses', 'bocaux'))),
+    ('VE', 95, 5, 'galeriedoree', 'GALERIE DORÉE', 'or', 'T', 'B', {}), ('VE', 103, 6, 'ubaye', "LES SENTEURS DE L'UBAYE", 'huiles', 'E', 'K', dict(c=(128, 124, 118), l=BLANC, pieces=('huiles', 'roses', 'bocaux'), fond='f-flacons')),
     ('VE', 115, 7, 'rucher', "AU RUCHER D'ANTAN", 'bio', 'P', 'D', dict(c=(31, 74, 92), l=(226, 190, 110), cadre=(206, 168, 92), fond='f-alveoles', pieces=('pots', 'bocaux', 'huiles'), bas=0.6, emb=abeille, g='plume')),
     ('VE', 121, 4, 'fleurdelune', 'Fleur de Lune', 'beaute', 'E', 'E', dict(c=(232, 200, 204), l=(150, 70, 90), g='main', pieces=('roses',), fond='f-rose', bas=0.25)), ('VE', 131, 5, 'lueurs', "Lueurs d'Antan", 'beaute', 'T', 'E', dict(g='main')),
     ('VE', 136, 4, 'bureaux', 'BUREAUX', 'vide', 'T', 'E', dict(l=(110, 108, 104), pieces=(), fond='f-blanc')), ('VE', 145, 5, 'sakuya', 'DOUCEURS SAKUYA', 'salonthe', 'T', 'D', dict(c=(60, 70, 40), st=(110, 150, 60), l=(240, 236, 214))),
@@ -127,10 +138,10 @@ LISTE = [
     ('GO', 146, 5, 'clementine', 'CANTINE CLÉMENTINE', 'tables', 'T', 'A', dict(l=(236, 150, 60))), ('GO', 152.5, 7, 'toque', 'toque', 'tables', 'T', 'A', dict(c=N_, g='baton')),
     ('GO', 158.5, 4, 'metairie', 'LA MÉTAIRIE', 'bio', 'T', 'C', dict(c=(60, 40, 30))), ('GO', 163.5, 6, 'carmine', 'CARMINE', 'sacs', 'T', 'K', dict(c=(40, 40, 44), f=(30, 50, 150), l=BLANC)),
     ('GO', 174, 6, 'noisette', 'Noisillon', 'salonthe', 'T', 'D', dict(c=(40, 60, 50), st=(120, 180, 140), l=(20, 60, 40), g='main')), ('GO', 195, 6, 'commeavant', 'Nonna Jadis', 'tables', 'T', 'G', dict(c=(150, 36, 32), st=(214, 50, 44), l=BLANC, g='main')),
-    ('GO', 203.4, 3.2, 'consigne', 'CONSIGNE', 'envois', 'T', 'K', dict(c=(40, 150, 150), l=BLANC)), ('GO', 207.6, 4.6, 'titi', 'CHEZ TATAVE', 'tables', 'T', 'K', dict(c=(150, 150, 150), l=(236, 120, 40))),
-    ('GO', 217, 4, 'riz', 'COMPTOIR DU RIZ', 'tables', 'T', 'G', dict(c=(70, 30, 34), f=(150, 200, 40), l=BLANC)), ('GO', 224.5, 6, 'pouilles', 'LAITERIE DES POUILLES', 'bio', 'E', 'D', dict(c=(24, 60, 40), l=(234, 223, 192), g='plume', pieces=('bocaux', 'pots'))),
+    ('GO', 203.4, 3.2, 'consigne', 'CONSIGNE', 'envois', 'T', 'K', dict(c=(40, 150, 150), l=BLANC)), ('GO', 207.6, 4.6, 'titi', 'CHEZ TATAVE', 'tables', 'T', 'K', dict(c=(60, 62, 66), l=(255, 164, 92))),
+    ('GO', 217, 4, 'riz', 'COMPTOIR DU RIZ', 'tables', 'T', 'G', dict(c=(70, 30, 34), f=(150, 200, 40), l=(26, 34, 10))), ('GO', 224.5, 6, 'pouilles', 'LAITERIE DES POUILLES', 'bio', 'E', 'D', dict(c=(24, 60, 40), l=(234, 223, 192), g='plume', pieces=('bocaux', 'pots'))),
     ('GO', 237, 8, 'francpanier', 'FRANC PANIER', 'bio', 'E', 'G', dict(c=(70, 36, 40), l=BLANC, fond='f-rayons')), ('GO', 244.5, 4, 'barque', 'LA GABARRE BLONDE', 'tables', 'T', 'F', dict(c=(22, 28, 50), st=(40, 50, 90))),
-    ('GO', 250, 3.6, 'pinson', 'PETIT PINSON', 'comptoir-japonais', 'T', 'E', dict(c=(226, 214, 190), l=(70, 50, 40))), ('GO', 254.5, 4, 'assiette', 'LA BELLE ASSIETTE', 'tables', 'T', 'F', dict(c=(50, 130, 200), l=(250, 110, 60))),
+    ('GO', 250, 3.6, 'pinson', 'PETIT PINSON', 'comptoir-japonais', 'T', 'E', dict(c=(226, 214, 190), l=(70, 50, 40))), ('GO', 254.5, 4, 'assiette', 'LA BELLE ASSIETTE', 'tables', 'T', 'F', dict(c=(50, 130, 200), f=(16, 56, 110), l=(255, 196, 130))),
     ('GO', 262, 5, 'jambon', 'Au Jambon Beurré', 'pain', 'E', 'E', dict(c=(238, 238, 234), g='main')), ('GO', 292, 14, 'chemins', 'QUATRE CHEMINS', 'bio', 'E', 'D', dict(c=(29, 122, 69), l=BLANC, fond='f-rayons')),
     # --- rue Godot-de-Mauroy, côté est
     ('GE', 7.5, 6, 'equerre', "Hôtel de l'Équerre d'Or", 'hotel', 'E', 'K', dict(c=(58, 58, 62), g='plume', fond='f-hall', porte=0.5)),
@@ -142,7 +153,7 @@ LISTE = [
     ('GE', 127.5, 5, 'delcourt', 'Coiffure Delcourt', 'coiffure', 'T', 'E', dict(c=(214, 214, 212), l=(90, 90, 94), g='baton')), ('GE', 137, 5, 'lazuli', 'INSTITUT LAZURINE', 'beaute', 'T', 'A', dict(st=(28, 28, 30))),
     ('GE', 143, 6, 'poule', 'LA POULE PRESSÉE', 'rotisserie', 'E', 'E', dict(c=(232, 206, 96), l=(60, 50, 30))), ('GE', 150, 5, 'cedre', "LE CÈDRE D'ARGENT", 'tables', 'T', 'A', dict(g='plume')),
     ('GE', 159, 5, 'grains', "Les Grains d'Or", 'tables', 'T', 'D', dict(c=(24, 70, 50), l=(234, 223, 192), g='main')), ('GE', 166, 4, 'bolfumant', 'BOL FUMANT', 'comptoir-japonais', 'T', 'J', dict(c=(190, 40, 34))),
-    ('GE', 170, 3.6, 'mangouste', 'la mangouste', 'tables', 'T', 'K', dict(c=(40, 40, 40), f=(160, 210, 40), l=BLANC, g='baton')), ('GE', 178, 6, 'souche', 'la souche', 'tables', 'T', 'E', dict(p=True, l=(90, 84, 76), g='baton')),
+    ('GE', 170, 3.6, 'mangouste', 'la mangouste', 'tables', 'T', 'K', dict(c=(40, 40, 40), f=(160, 210, 40), l=(26, 34, 10), g='baton')), ('GE', 178, 6, 'souche', 'la souche', 'tables', 'T', 'E', dict(p=True, l=(90, 84, 76), g='baton')),
     ('GE', 183, 3.6, 'bimbam', 'BIM BAM', 'grill', 'T', 'C', dict(c=(70, 44, 30), l=(240, 150, 50))), ('GE', 190, 4.6, 'parure', 'PARURE ET PIROUETTE', 'bijoux', 'T', 'A', {}),
     ('GE', 195.5, 6, 'siege', 'ESPACE SIÈGE', 'meubles', 'T', 'J', dict(c=(176, 40, 36), l=BLANC)), ('GE', 201, 4, 'louer', None, 0, 0, 0, {}),
     ('GE', 208, 4, 'nonna', 'Nonna Nove', 'bio', 'E', 'F', dict(c=(30, 50, 120), l=OR, g='main', pieces=('bocaux', 'pains'))), ('GE', 213, 4, 'cuticules', 'CUTICULES', 'beaute', 'T', 'E', dict(c=(240, 240, 238), l=(226, 80, 130))),
@@ -156,8 +167,18 @@ LISTE = [
     # --- rue des Mathurins, côté nord puis côté sud
     ('MN', 9, 12, 'grignoter', None, 0, 0, 0, {}), ('MN', 26, 5, 'romanciere', 'Hôtel de la Romancière', 'hotel', 'T', 'B', dict(st=(200, 180, 150), l=(40, 36, 34), g='main', fond='f-hall')),
     ('MN', 31.5, 5, 'nodier', 'CRAVATES NODIER', 'homme', 'T', 'F', dict(c=(40, 90, 180))), ('MN', 42, 12, 'remords', 'Sans Remords', 'brasserie', 'E', 'G', dict(c=(36, 30, 30), st=ROUGE, l=BLANC, g='main', t=(0.75,), pieces=('table1', 'comptoir'), fond='f-bistro')),
-    ('MS', 4, 9, 'cafelin', None, 0, 0, 0, {}), ('MS', 23, 10, 'thery', 'AYMERIC THÉRY', 'mode', 'T', 'E', dict(p=True, l=(60, 56, 52))), ('MS', 37, 7, 'gris', None, 0, 0, 0, {}), ('MS', 49, 10, 'carreazur', None, 0, 0, 0, {})]
+    ('MS', 4, 9, 'cafelin', None, 0, 0, 0, {}), ('MS', 23, 10, 'thery', 'AYMERIC THÉRY', 'mode', 'T', 'E', dict(p=True, l=(60, 56, 52))), ('MS', 37, 7, 'gris', None, 0, 0, 0, {}), ('MS', 49, 10, 'carreazur', None, 0, 0, 0, {}),
+    # T715 : l'exposition va jusqu'à x 51 (relevé : son entrée du 28, place de la Madeleine, est en x 55) ; deux devantures vertes tirées au sort s'y tenaient
+    ('SN', -6.5, 7, 'europe2', '', 'ecran', 'E', 'E', dict(c=(236, 238, 240), l=(30, 70, 170), bas=0.2, porte=None))]
 
+# T715 : les restaurants et cafés sans décor à eux (39 sur 135 montraient le même mur et les mêmes tables) prennent ceux-ci à tour de rôle le long de leur trottoir, tous déjà
+# dans la feuille du lieu. Pas au nord de la rue Vignon (s 115 et plus) : le bout fermé de `tronchet` y montre les anciens, la vitrine changerait à l'ouverture.
+AMBIANCES = (('f-bistro', ('comptoir', 'table1')), ('f-feuilles', ('table2', 'comptoir')), ('f-cuisine', ('table1', 'plateaux')), ('f-toits', ('table2', 'table1')), ('f-salon', ('comptoir', 'table1')))
+_tour = {}
+for q in sorted((q for q in LISTE if q[4] and q[5] in ('tables', 'cafe') and not (q[0][0] == 'V' and q[1] > 115) and not {'pieces', 'fond'} & set(q[8])), key=lambda q: (q[0], q[1])):
+    k = _tour[q[0]] = _tour.get(q[0], -1) + 1; q[8]['fond'], q[8]['pieces'] = AMBIANCES[(k + 2 * (q[0][1] == 'E')) % len(AMBIANCES)]
+# T715 : ce qui abrite la porte des hôtels (relevé, « porte, marquise ») : verre sur fers, ou toile pour celui dont le relevé ne dit que la porte ; demi-largeur (m)
+ABRIS = {'vignes': ('verre', 2.1), 'ceruleen': ('verre', 1.5), 'equerre': ('verre', 1.9), 'seze': ('verre', 2.1), 'sylvestre': ('toile', 1.7)}
 ER.ACCENTS.update({'Î': ('I', 0)})
 LETTRES = {'baton': (0.2, 0.22, 0.0, 0.64), 'plume': (0.18, 0.26, 0.0, 0.64), 'main': (0.17, 0.14, 0.2, 0.68)}
 for i, (_, _, _, cle, texte, metier, rang, tn, o) in enumerate(LISTE):
@@ -258,7 +279,7 @@ class Boutiques(BL.Boutiques):
     """Les commerces du lieu : un seul maillage texturé pour l'ombre et le soleil (`boutiques_boulevard`), coupé en deux blocs à portée."""
     coupe = None
 
-    def __init__(self, *a): super().__init__(*a); self.vus = set()
+    def __init__(self, V, O, liste, passage=False, arcades=(), plus=None): super().__init__(V, O, liste, passage, arcades, {**(plus or {}), 'mosaique-abeilles': (PV.pieces()['mosaique-abeilles'][0], 1, 1, None)}); self.vus = set()
 
     def poser(self, g, vides, pierre):
         """Comme au boulevard, sans son rez-de-chaussée à plat ; une boutique sans enseigne (fermée, ou la confiserie) donne sa teinte au panneau des lieux voisins."""
@@ -266,8 +287,24 @@ class Boutiques(BL.Boutiques):
         for s0, s1, h, cle in vides:
             b = BO.BOUTIQUES[cle]; F.boutique(s0, s1, h, cle, pierre); self.vus.add(cle)
             if cle == 'marbre': self.arcs(F, s0, s1, h)
+            if cle in ABRIS: self.abri(F, s0, s1, h, *ABRIS[cle])
+            if cle == 'rucher': self.seuil(F, s0, s1)
             if cle in en_place and b['terrasse']: self.tables.append((*F.q((s0 + s1) / 2, 0.0, 0)[:2], nx, ny, s1 - s0, b['terrasse']))
             G.pan(s0, s1, 0.0, 2.8, -0.05, (92, 76, 58)); G.pan(s0, s1, 2.8, 3.46, 0.02, b['store'] or (ER.fond_de(b['ens']) if b['ens'] else b['c'])); G.pan(s0, s1, 3.46, h, 0.0, BO.PIERRE if b['pierre'] else b['c'])
+
+    def abri(self, F, s0, s1, H, genre, demi):
+        """Au-dessus de la porte d'un hôtel et de son nom, qu'il ne cache pas du trottoir d'en face : marquise de verre, ou auvent de toile à lambrequin."""
+        zh = min(getattr(F.R, 'glace', 3.1), H - 0.8); z = zh + min(0.68, H - zh - 0.12) + 0.12; m = (s0 + s1) / 2; a, b = max(s0 + 0.1, m - demi), min(s1 - 0.1, m + demi)
+        if genre == 'verre': F.marquise(a, b, z); return
+        c, clair, d1, q = (96, 28, 36), (226, 216, 190), 1.25, F.q
+        F.plat(a, b, 0.05, d1, z + 0.42, c, z1=z + 0.08); F.plat(a, b, 0.05, d1, z + 0.4, teinte(c, 0.8), False, 1.0, z1=z + 0.06); F.pan(a, b, z - 0.14, z + 0.08, d1, c); F.pan(a, b, z - 0.14, z - 0.1, d1 + 0.006, clair)
+        for s, g in ((a, -1), (b, 1)): F.E.rel([q(s, 0.05, z + 0.42), q(s, d1, z + 0.08), q(s, d1, z - 0.14)], (F.t[0] * g, F.t[1] * g, 0), c)
+        F.E.couverts.append([q(*v, 0)[:2] for v in ((a, 0), (a, d1), (b, d1), (b, 0))])
+
+    def seuil(self, F, s0, s1):
+        """La mosaïque d'abeilles du marchand de miel, sur le trottoir devant sa porte (0,85 de la façade)."""
+        b, q = BO.BOUTIQUES['rucher'], F.q; m = s0 + 0.2 + (s1 - s0 - 1.7) * b['porte'] + 0.65; x, y = m - 1.05, m + 1.05; u0, u1, v0, v1 = self.uv('mosaique-abeilles', 0, 1, 0, 1); z = SLAB_H + 0.02
+        F.E._verser(F.E.rasant, [q(x, 1.2, z), q(y, 1.2, z), q(y, 0.2, z), q(x, 0.2, z)], (*F.jour, 0), None, uv=[(u0, v0), (u1, v0), (u1, v1), (u0, v1)])
 
     def arcs(self, F, s0, s1, H):
         """Ancienne confiserie du n° 18 : deux baies en plein cintre dans un placage de marbre gris ; les écoinçons se posent devant les glaces droites."""

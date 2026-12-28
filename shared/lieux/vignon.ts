@@ -3,7 +3,7 @@ import type { ZoneCat } from '../zones';
 
 export const lieu: { rang: number; zone: ZoneCat } = { rang: 29, zone: {
   nom: "vignon",
-  version: 8,
+  version: 9,
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
@@ -14,7 +14,7 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 29, zone: {
   nx: 1.0,
   ny: 0.0,
   aire: [[49.197, 778.649, 5.575, 118.5, 16.2], [17.31, 897.991, 2.8, 14.0, 16.2], [14.802, 880.101, 4.2, 11.9], [14.304, 895.004, 3.7, 10.0], [13.306, 906.002, 2.7, 6.0], [99.704, 816.545, 4.6, 155.0, 12.1], [37.488, 959.904, 29.55, 4.325, 19.5], [97.348, 667.624, 35.95, 4.87, -0.2]],
-  remplace: [],
+  remplace: ["zone-haussmann-repli-murs", "zone-havre-repli-mur"],
   sansPlace: 0,
   carte: {"noms": [["Rue Vignon", 45, 793]]},
   voile: [{"recul": 120, "noms": ["t163-peinture", "t244-traces", "ombres-mobilier", "bordure", "eau-bassin", "t111-quai", "t38-seine"]}, {"recul": 200, "noms": ["t64-mosaique", "t64-cabines", "t64-porte", "noel-porte-cabine", "d5-balpierre", "d5-balustres", "d5-drapeaux", "ouv-lisses", "moto-bequille"]}],
