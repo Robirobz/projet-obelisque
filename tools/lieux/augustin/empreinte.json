@@ -1093,7 +1093,7 @@
      20,
      260
     ],
-    "pixels": 180,
+    "pixels": 300,
     "yeux": [
      10,
      330,
@@ -1477,7 +1477,7 @@
    ]
   }
  },
- "sha256": "56b4bc51e6de4c053b7186e9f0e4edf38efcc83510e197ddc100a434f6ad3269",
+ "sha256": "669fd8ec4b12825113d7385c029212847886ce7144fc8f3061ea749d858a2e9c",
  "annexes": {
   "augustin-malesherbes-v7.txt": "b103d3b8a2520e4c88ef1d205ba084c52b12558598897f9d270e2859c95a2eab",
   "augustin-pepiniere-v4.txt": "750d8d0f314aaa81799d277448d41aa824e9ac0558123b2c3daf0a709a783d0a",

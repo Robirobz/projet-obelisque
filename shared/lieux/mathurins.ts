@@ -13,7 +13,7 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 28, zone: {
   nx: -0.9409,
   ny: -0.3387,
   aire: [[-114.966, 905.332, 110.0, 4.625, 19.8], [-91.341, 908.496, 5.3, 1.55, 19.8], [-169.481, 880.364, 3.75, 1.55, 19.8], [-172.656, 890.806, 4.8, 2.35, 19.8], [-223.336, 908.558, 5.72, 43.9, 14.2], [-223.229, 864.335, 9.25, 3.925, 19.8]],
-  carte: {"noms": [["Rue des Mathurins", -108, 908]]},
+  carte: {"noms": [["Rue des Mathurins", -108, 908], ["Rue Pasquier", -222, 912]]},
   remplace: [],
   parent: "tronchet",
   sansPlace: 0,
