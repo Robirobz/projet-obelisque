@@ -261,3 +261,7 @@ Livré : `havre` v17, `amsterdam` v10, `clichy` v9, `haussmann` v18, `augustin` 
 ## T682 : paquet v18 (27 déc.)
 
 La v17 de T684 gardait l'annexe `havre-pepiniere-v3`, sans la correction de T677. **v18 = v17 redécoupée**, annexe `havre-pepiniere-v5` tirée de `pepiniere` v12 (110 244 octets, 0,66 Mio, 2 504 triangles) ; `ecarter` élargi à toute la pointe Arcade / Rome, dont le nouveau pan de façade laissait une lame flottante dans le ciel. Regardé porte fermée, quatre poses de la cour : rien ne flotte. Contrôle : OK ; 1 984 368 octets, 40 appels sur 40, **59 999 triangles au pire sur 60 000**.
+
+## T708 : paquet v19 (28 déc.)
+
+v19 = v17 de `main` avec la porte, l'ouverture et l'annexe `pepiniere` (v6, 89 552 octets). 44 appels et 59 781 triangles au pire, les trois raccords compris (39 et 59 622 sans `pepiniere`). Détail : `pepiniere.md`, T708.

@@ -136,7 +136,7 @@ Détail et limites : `docs/details-pepiniere.md`, « T605 ». Noms de T604, hach
 - Rue de la Pépinière, la bouche n'est ouverte que sur ses 11 m sud : l'aire d'`augustin` n'atteint pas les 7 m nord. Deux panneaux rouges et blancs du brouillon y restent, à côté de la clôture grise d'`augustin` qui s'avance de 5,8 m dans la rue (vus porte ouverte, de la place). À faire : élargir l'aire d'`augustin` (paquet à rebâtir).
 - `augustin` non chargé, la place Saint-Augustin vue de la rue de la Pépinière est un front à l'estime qui cache l'église. Une vraie vue lointaine tirée d'`augustin` tient dans le reste des annexes (292 296 octets, 3,58 Mio) : pas faite.
 - À l'ouverture, les fronts du boulevard changent de dessin (les nôtres à l'estime, ceux d'`augustin` avec ses commerces), de même le côté rue du Cercle vu d'`augustin`. Toits en double possibles aux angles ; couture du Cercle au plan de la porte non regardée de près.
-- Pas de `carrefour` dans `pepiniere` : non éprouvé en arrivant de `havre` vers `augustin`.
+- Pas de `carrefour` dans `pepiniere` : ajouté par T708.
 
 **Non vérifié** : nuit, temps d'image, iPhone, deux téléphones ; aucune suite de rendu ni vitest entier.
 
@@ -163,4 +163,26 @@ Détail et limites : `docs/details-pepiniere.md`, « T605 ». Noms de T604, hach
 - Porte fermée, vu du boulevard : une bande beige de 2,6 m au coin est de l'Arcade (noyau d'`augustin`, à qui il reste 4 triangles). Porte ouverte, notre pan la couvre.
 - Le triangle de trottoir entre la rue et le boulevard, devant l'îlot mince, n'est pas praticable : `augustin` le borde de clôtures noires, dont un bout isolé de 3 m vers (-505 ; 910).
 - À l'ouverture, les fronts du boulevard changent encore de dessin : pas repris, faute de triangles chez `augustin`.
+- Non vérifié : nuit, temps d'image, iPhone, deux téléphones ; aucune suite de rendu ni vitest entier.
+
+## T708 (28 déc. 2026) : fusion sur la base et corrections de la relecture, paquet v13 (`havre` v19, `augustin` v15)
+
+**Fusion.** `havre` repart de la v17 de `main` : la porte, l'ouverture et l'annexe `pepiniere` y sont remises (v19, annexe v6). 44 appels au pire (39 pour le paquet seul) : exception écrite pour un lieu à plusieurs portes. `horsJeu` est ôté de `pepiniere` seulement.
+
+**Causes trouvées.**
+- *Façade manquante rue de Rome, côté sud* : le second contour `oter` de l'annexe `arcade`, trop long, coupait aussi ce front. Raccourci ; l'angle a son pan dans les deux états.
+- *Gare absente porte fermée* : la vue de loin ne la regardait que depuis la porte. `yeux_aussi` ajoute des yeux dans nos rues, `paires` garde un panneau de façade entier dès qu'une moitié se voit, `fin` garde le bas de la gare. L'hôtel reste à l'ombre dans les deux états (`fondre` ôté).
+- *`havre` demandé trop tard* : `augustin` gardait sa place tant que sa porte `rome` était à moins de 150 m. `carrefour: ["augustin", "havre"]` : `havre` est demandé à 58 à 61 m de sa porte en venant du boulevard (22 m avant), ouvert à 33 à 45 m, sans attente.
+- *Mur gris en travers de la cour de Rome* : un reste du brouillon d'`augustin`, visible depuis que les deux voisins restent montrés ensemble. Ôté quand nous sommes là.
+- *Porte `rome` fermée* : l'angle sud a une façade, le sol de la place au nord-est ne part plus avec le bout fermé.
+
+**Commerces.** Assurance, intérim, conseil, banque, consulat et locaux fermés ont chacun leur vitrine. Terrasse de la rue de Rome : 11 chaises en vrais sièges, devant libre (`style.sieges`). `notables.json` : 11 entrées tranchées, gare et Cercle compris.
+
+**Mesuré** (paquets photos et personnages chargés, rendu logiciel) : `pepiniere` 1 626 576 octets, 54 539 triangles au pire, 38 appels ; annexes 377 984 octets sur 400 000. Quatre portes à pied et en voiture dans les deux sens : aucun arrêt à une barrière ; au plus 140 appels et 246 954 triangles par vue. À pied, trois arrêts contre une corbeille et un pavillon, sur le trajet droit de la sonde. Un trajet en voiture a fini en explosion après neuf chocs avec la circulation du boulevard ; refait, zéro choc.
+
+**Essais** : quatre cas de plus dans `t682-bouches.test.mjs` ; trois échouent sur les paquets de T682, celui du `carrefour` n'a pas été passé sur l'ancien catalogue.
+
+**Limites.**
+- Porte de `havre` fermée, le bout de la rue Saint-Lazare montre un horizon nu, vu du biais nord.
+- Un seul siège a été offert à la sonde ; elle n'a pas dit pourquoi les autres ne l'étaient pas (des passants assis en occupaient plusieurs).
 - Non vérifié : nuit, temps d'image, iPhone, deux téléphones ; aucune suite de rendu ni vitest entier.
