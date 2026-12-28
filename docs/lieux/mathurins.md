@@ -88,5 +88,7 @@ Paquets `mathurins` v8, `augustin` v18, `tronchet` v22 ; annexes `mathurins-augu
 - **Feuillages du square** : 95 demi-cartes de la vue lointaine et 6 du lieu, d'où les bords droits ; cartes entières (`paires` 2).
 - **Enseignes** : « Les Tambourins » au no 36 ; « PHARMACIE » entière (sa croix en drapeau, sur une devanture de 3,6 m, passait devant) ; Aroma-Sphère en trois devantures (l'enseigne, « Atelier des Mélanges », « Savons et Bougies »).
 - **Voile gris dos à une vitrine** : le même dans `main`, rue Tronchet (dos aux deux rives, vers y 780 et 853) : la glace entre la caméra et le joueur ne s'efface pas. Moteur, pas touché.
-- **Mesuré** (`lieu.mjs`) : `mathurins` 40 382 triangles au pire, 26 appels, 1 175 892 octets, 19,2 Mio ; `augustin` 59 560, 42 appels, 2 071 448 octets, annexes 3,97 Mio sur 4 ; `tronchet` 55 334, 39 appels, 1 827 524 octets, 23,9 Mio.
-- **Essai** : `t714-mathurins.test.mjs`, neuf cas ; huit échouent sur les paquets d'avant.
+- **Mesuré** (`lieu.mjs`) : `mathurins` 40 352 triangles au pire, 26 appels, 1 175 472 octets, 19,2 Mio ; `augustin` 59 560, 42 appels, 2 071 448 octets, annexes 3,97 Mio sur 4 ; `tronchet` 55 334, 39 appels, 1 827 524 octets, 23,9 Mio.
+- **Sondes** (rendu logiciel, 844 × 390) : à pied et au volant, aller et retour, sans arrêt ni choc ; au plus 129 appels en trajet (retour en voiture, (-199 ; 875)) et 236 517 triangles.
+- **Essai** : `t714-mathurins.test.mjs`, neuf cas ; huit échouent sur les paquets d'avant. `lieu/cadre.mjs` (caméra, T425) ôte maintenant ce qu'un voisin montré remplace, comme le jeu : il dessinait nos copies de la rue Tronchet par-dessus elle.
+- **Limites** : rien sur iPhone, temps d'image non mesuré ; la bande de `vignon` dans `tronchet` n'est chargée qu'une fois `vignon` au catalogue, pas vue en jeu.
