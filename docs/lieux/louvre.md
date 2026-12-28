@@ -59,7 +59,7 @@ Place → `rivoli` v4 → `rohan` v4 → `louvre` v5 → `galerie` v4 → `quai`
 - **Vue porte fermée** : `loin-rohan` et `loin-galerie` (paquet `louvre`), `loin-louvre` (paquets `rohan` et `galerie`), découpés dans le paquet voisin par ce que l'on voit à travers les arches : `VL.par_les_guichets`, `VL.Baies` (`vue_lointaine.py`). Reconstruire les voisins d'abord, `louvre` ensuite.
 - **Place faite dans `louvre`** : une seule copie lointaine de toutes les statues (`statues-loin`, au cinquième, tirée à l'échelle 5). Il n'y reste rien : 40 appels, 59 828 triangles, 24,0 Mio.
 - **Voitures** : Rivoli, les quais et les guichets du Carrousel se roulent ; pas ceux de Rohan (arches de 3,2 à 3,9 m), un potelet devant chacune le montre. Les tranches de l'aire des quais se recouvrent de 2,2 m : à moins de 2 m, une voiture s'arrête entre deux, un piéton non.
-- **Attente** : dans la cour, le Carrousel ouvert occupe la seconde place et reste en vue ; `galerie` ne charge qu'à l'entrée des guichets du sud. Sa barrière tient alors 1,2 à 1,4 s (essai, paquet reçu en 0,3 s). Lever cela demande un troisième lieu en mémoire (B882).
+- **Attente (B882, levée)** : dans la cour, le Carrousel ouvert occupait la seconde place jusqu'à 140 m de sa porte, soit à 9 m de la barrière du sud, qui tenait le joueur (1,6 s avec un paquet en 2 s, 4,6 s en 5 s). Caché, il la rend maintenant dès que la barrière d'un voisin est à moins de 40 m (`presse`, `moteur.md`) : `galerie` charge à 33 m, sans attente dans les essais à 1,5, 3,2, 10 et 14 m/s. Toujours deux lieux en mémoire. Essai : `t882-attente.test.mjs`.
 - Essai : `client/test/t504-boucle.test.mjs`.
 
 ### Correction de la relecture 2 (T506)
