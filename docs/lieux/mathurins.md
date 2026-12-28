@@ -100,3 +100,7 @@ Paquets `mathurins` v9, `augustin` v20, `tronchet` v24 ; annexes `mathurins-augu
 - **Noms** (tableaux de `details-mathurins.md`) : ceux de T722 sur la rue ; au no 36 le théâtre reprend son nom (« Les Mathurins ») ; rue Pasquier, Aroma-Zen (table unique ; « Atelier des Mélanges » et « Savons et Bougies » restent les deux autres vitrines du même magasin), Lancelot, la brasserie Le Louis XVI (réel) ; Hakomidi reste inventé (enseigne non lue).
 - **Porte fermée** : les bandes peintes d'`augustin` et de `tronchet` sont refaites depuis ce paquet, donc les mêmes noms des deux côtés.
 - **Écarts avec v8** : les devantures (largeur des enseignes) et leur feuille, 1024 × 448 au lieu de 480 ; tout le reste est identique.
+
+## T715 (28 déc.)
+
+`catalogue.remplace` porte `zone-haussmann-repli-murs-dos` : ce mur (x -39,7, y 926 à 938) barrait la rue quand `haussmann` est montré sans `tronchet`. Il reste dans le paquet d'`haussmann`, où il se voit de (-15 ; 957) tant que `mathurins` est fermé. Le cas (sans `tronchet`) est couvert par `t715-murs`, pas regardé en jeu.

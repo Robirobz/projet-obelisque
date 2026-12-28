@@ -103,6 +103,14 @@ Paquet v18, carrefour du bout de la rue (`rues-liaison.md`, « T607 »). `blocs`
 
 Paquet v19. Le front est de la placette de la rue Vignon et ses cinq commerces restent dessinés quand `vignon` est montré ; plus au sud, les maisons du bout fermé sont celles de `vignon` (`style.maisons_fixes`), et tout ce bout part à l'ouverture (boîte allongée de 52 à 90 m : un mur restait en travers de la rue Vignon). Mesuré : 1 778 968 octets, 37 appels, 51 584 triangles au pire, 23,9 Mio. Détail : `rues-liaison.md`, « T672 ».
 
+## T715 (28 déc.)
+
+Paquet v23, annexe `tronchet-vignon` v3 : rebâti sur `vignon` v9 et `haussmann` v20. `voisin.sous` (nouveau) : un coin de sol posé 6 cm dessous, là où ni `haussmann` ouvert ni `tronchet` n'en mettait (25 à 40 ; 960 à 964). `voisin.ecarter` ôte aussi un fond debout de l'aire en x 40,25. Vu en jeu, `vignon` refusé puis ouvert : `vignon.md`, « T715 ».
+
 ## T668 (27 déc.)
 
 Paquet v18 : `loin-haussmann-mur-ombre` et `loin-haussmann-volumes` changent de quelques triangles (383 → 381, 1 828 → 1 833 à la première reconstruction) parce que `haussmann` v17 montre un `havre` différent ; les 37 autres maillages, les textures, la simulation et la vie sont identiques à v17.
+
+## T726 (28 déc.)
+
+Paquet v25 : porte fermée, la rue des Mathurins continue vers l'est jusqu'à x 88 au lieu de finir en x 39,7 sur une maison en travers (`ouverts`, `fonds`, `maisons_fixes`, `voisin.sous` : `fiche.md` ; vues : `vignon.md`, « T726 »). 55 813 triangles au pire, 39 appels, 1 823 464 octets, 23,9 Mio.

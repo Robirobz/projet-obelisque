@@ -1382,7 +1382,7 @@
         ]
       ]
     },
-    "remplace": [],
+    "remplace": ["zone-haussmann-repli-murs-dos"],
     "parent": "tronchet",
     "sansPlace": 0,
     "voile": [

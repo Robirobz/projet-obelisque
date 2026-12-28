@@ -1,10 +1,8 @@
-// T608 : la Madeleine et ses quatre voisines, trois chargées (docs/lieux/rues-liaison.md). Vrai catalogue, vrais paquets, vrai moteur ; seule
-// addition : `vignon`, encore hors du jeu, tel que sa fiche le décrit (porte de la rue de Sèze comprise, T709), pour jouer les quatre voisines.
+// T608 : la Madeleine et ses quatre voisines, trois chargées (docs/lieux/rues-liaison.md). Vrai catalogue, vrais paquets, vrai moteur.
+// Les quatre voisines jouées ensemble (`vignon` au catalogue depuis T715).
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three';
 
-vi.mock('../../shared/lieux', async original => { const m = await original(), v = m.HORS_JEU.find(z => z.nom === 'vignon');
-  return { ...m, HORS_JEU: m.HORS_JEU.filter(z => z !== v), LIEUX: [...m.LIEUX, ...(v ? [v] : [])] }; });
 vi.mock('../src/zones/inst', async o => ({ ...(await o()), monterCopies: () => ({ mailles: [], geometries: [], maj() {} }) }));
 vi.mock('../src/zones/paquet', async o => { const m = await o(), vus = new Map(); return { ...m, decompresser: async f => { const k = f.length + ':' + f[9]; if (!vus.has(k)) vus.set(k, await m.decompresser(f)); return vus.get(k); } }; });
 import { stepClosures } from '@shared/world';

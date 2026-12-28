@@ -93,7 +93,7 @@ Sources : « OSM aa-mm » = dernière modification du nœud (pas une visite) ; �
 | 250 | 6 | bébé | Natalys | Natalyse | E b | layette | T OSM 25-11 |
 | 255 | 6 | mode homme | Eden Park | Éden Parc | F b | polos | E OSM 25-11 |
 | **Rue de Sèze, côté nord** | | | | | | | |
-| -6 | 12 | centre d'exposition | Europa Expérience | Exposition | F b | écrans, grandes glaces | E OSM 26-11 |
+| -6 | 12 | centre d'exposition | Europa Expérience | Exposition | F b | écrans, grandes glaces, deux façades jusqu'à x 51 (T715) | E OSM 26-11 |
 | 27 | 12 | pharmacie | Pharmacie LeClerc | Pharmacie | M b+d | rayons, croix verte | E OSM 25-11 |
 | 39 | 11 | hôtel | Hôtel de Sèze | Hôtel de Sèze (réel) | D p+m | porte, marquise | E OSM 26-07 |
 | 49 | 12 | grillades japonaises | Yaki Kobe | Yaki Kobe (réel) | C b | tables, noren | T OSM 26-09 |

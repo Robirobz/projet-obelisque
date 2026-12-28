@@ -8545,6 +8545,19 @@ Fusion de `main` (T721, T722) dans la branche de T709 à T714. Sources résolues
 - **Tailles** : de -88 octets (`peletier`) à +1 708 (`pepiniere`). Même nombre de mailles et de triangles ; l'atlas de `vignon` prend 32 lignes de plus (1024 × 1056).
 - **Piège** : monter la version de plusieurs lieux d'un coup casse la construction, chacun lisant le paquet de son voisin sous son nouveau numéro ; renommer d'abord les anciens paquets, puis `lieu.py … --tours`.
 
+## T726 : la rue Vignon corrigée et les noms du 28 déc. réunis (28 déc. 2026, branche locale `t725-vignon`)
+
+Fusion de T715 (géométrie, `vignon` au catalogue) avec T724 puis `main` (PR #297, #300). Sources réunies à la main, paquets rebâtis, jamais fusionnés.
+
+- **Noms** : `LISTE` de `boutiques_vignon.py` réunie champ par champ (le nom de T722, le reste de T715) ; 108 noms puis 4 changent, `T715` n'en perd aucune teinte. `t715-vignon` ne lisait pas les noms entre guillemets doubles (« TOTO' », « THE RICE BAR ») : corrigé.
+- **Paquets** : `vignon` v11, `madeleine` v10, `royale` v29, `tronchet` v25, `haussmann` v21, `opera` v11, et les annexes `tronchet-mathurins` v4, `tronchet-vignon` v5, `tronchet-vignon-vignon` v3, `vignon-madeleine` v3, `madeleine-vignon` v3. Tous les autres sont ceux de `main`, au bit près. Maillage par maillage contre T715 : seules les devantures, leurs caissons et les bandes changent, plus ce que T726 ajoute.
+- **La bouche est des Mathurins, porte fermée** : le mur à 40 m était la façade que `brouillon.bouts` pose au bord du cadre. `style.ouverts` vaut maintenant aussi sans `repere` ; `fonds` prend une épaisseur ; `maisons_fixes` sert aussi aux `fonds` ; `voisin.sous` peut relire la feuille du sol. Rayon au cap de la rue depuis x 4, 10 et 12 : 70 m au moins, 29 m avant.
+- **Potelets** : huit ôtés en tout (`zones_royale.py` 2, `style.sans_potelets` de `vignon` 6), aucune voiture garée en cause.
+- **Construire** : un lieu qui change de version ne se bâtit plus (l'écorce du platane se relit dans le paquet `royale` du nouveau numéro, absent) : renommer d'abord les anciens fichiers au nouveau numéro.
+- **Trajets et portes** : chiffres dans `docs/lieux/vignon.md` (« T726 »). En sortant de `tronchet` vers la rue Vignon, une route de sonde trop serrée touche encore : 6 chocs et un arrêt près du lampadaire (8,1 ; 889), 2 chocs en (12,2 ; 882,8) ; en passant par (17 ; 883) et (20,3 ; 877,5), rien.
+- **151 appels** : un passage à pied, à (58 ; 659). La vitrine transparente à deux faces de chaque lieu (`z-vitrine`, base `nappe-eau`) se dessine en deux passes : un seul passage (`forceSinglePass`) rendrait un appel par lieu visible, trois ici ; non fait, il change le rendu de tous les lieux.
+- **Limites** : `havre` n'est pas rebâti (son relevé n'est pas sur la machine) : 18 sommets de sa vue des rues Vignon et des Mathurins sont d'avant (`t402-raccord` les borne).
+
 ## T723 : ombres cuites calculées d'un coup (28 déc. 2026)
 
 - **Avant** : `Ombres.a_l_ombre` (`tools/map/zones_outils.py`) comparait un point aux boîtes une par une. Jusqu'à 4 points, elle prend maintenant toutes les boîtes d'un coup (`peu`) ; au-delà, la boucle d'avant.

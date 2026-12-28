@@ -257,3 +257,7 @@ Quatrième et dernier passage de la rue des Mathurins : par la rue Pasquier, à 
 - **Leçon du raccord plein** : quand le voisin n'a plus de place, le lieu qui en a prend la rue de liaison entière et la porte se met à son bout ; le voisin garde son dessin en `garde`, retiré quand l'autre est montré.
 - **Porte en biais** : `t550-portes` mesurait le jeu depuis le bord le plus proche ; à la porte de la rue Tronchet (20 degrés) la voiture touche 0,8 m plus loin, sans traverser la barrière dessinée. Le jeu se mesure maintenant entre le cercle avant et le bord de l'aire.
 - **Limites de T608 et T672 qui touchent `mathurins`** : les maisons tirées au sort du bout fermé de `tronchet` et ses barrières grises sont dans le paquet `tronchet` (T709 y travaille) : pas touchées ici.
+
+## T715
+
+`vignon` est au catalogue du jeu (28 déc.) : `horsJeu` retiré après la relecture T713 et ses corrections (`vignon.md`, « T715 »). Les phrases « reste `horsJeu` » plus haut sont l'état de leur date.
