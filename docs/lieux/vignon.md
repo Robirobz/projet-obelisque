@@ -103,7 +103,18 @@ Mêmes numéros de paquets que T709 (jamais publiés) : `vignon` v8, `madeleine`
 - **Limite trouvée, ancienne** : au coin nord-est du croisement Mathurins et Godot (71,4 ; 968,6), en regardant vers l'ouest ou le nord-ouest, la caméra est dans la maison d'angle ; ce qu'elle ouvre pour voir le joueur ôte aussi, à droite de l'image, la façade d'en face à plus de dix mètres. La façade est bien là (vue libre depuis (71 ; 968)). C'est le moteur, pas le lieu.
 - **Piège** : l'ordre de `LISTE` choisit la place des portes ; une boutique ajoutée au milieu les décale toutes. Ajouter à la fin.
 - **Bouche de la rue des Mathurins vue de (4 ; 951) et (10 ; 951)**, `vignon` refusé puis ouvert : la bande d'enseignes de `tronchet` porte les mêmes maisons et les mêmes noms des deux côtés de la barrière. Trois défauts corrigés. Porte ouverte, une fente de 80 cm sans sol en x 13,6 à 14,4 (y 921 à 947 et 958 à 960, ancienne) : les boîtes `retirer` ôtaient aussi le sol, `oter` le garde. Porte fermée, un coin bleu sur la chaussée en (36 ; 962) : `voisin.sous` de `tronchet`. Et un pan debout en x 40,25 dans la rue : `voisin.ecarter`.
-- **Reste à cette bouche** : porte fermée, la rue finit à 40 m sur une maison à arcades qui s'efface à l'ouverture (seulement si `vignon` n'est pas encore chargé).
+- **Reste à cette bouche** : porte fermée, la rue finit à 40 m sur une maison à arcades qui s'efface à l'ouverture (réglé par T726).
 - **Coûts** : `vignon` 27 appels, 22,3 Mio de textures, 1 628 440 octets ; `madeleine` 59 402 triangles, 47 appels (exception connue), 21,6 Mio, 2 058 108 octets ; `royale` 36 558, 30, 22,5 Mio ; `haussmann` 54 849, 39, 23,7 Mio ; `opera` 47 837, 39, 23,4 Mio. Au pire d'une vue dans les trajets : 145 appels, 311 081 triangles.
 - **Non vérifié** : iPhone, temps d'image, nuit, multijoueur ; aucune suite de rendu.
 - **Nom sur la carte** : « Rue Vignon » écrit en (42 ; 806) au lieu de (45 ; 793), où il changeait deux fois de côté sous un doigt qui tremble (essai `carte`), dès que le lieu est au catalogue.
+
+## T726 (28 déc.) : les noms de la règle du 28 déc. réunis à la géométrie de T715
+
+**État : @VERSIONS@.**
+
+- **Réunion** : volumes, raccords et teintes de T715, noms de T722 et `annexe.py` de T724. Sur 136 devantures, 108 changent de nom ; les sept que T715 avait reteintes gardent leur teinte sous le nouveau nom, et aucune enseigne dont la liste donne les deux couleurs n'est sous 2,5 de contraste (l'essai de T715 lit aussi les noms à apostrophe).
+- **Bouche est des Mathurins, porte fermée** : la maison en travers du bord du cadre de `tronchet` (x 39,7) est partie. Derrière la barrière, les vrais fronts de `vignon` jusqu'à x 88, leurs maisons et leurs hauteurs, le carrefour de la rue Godot-de-Mauroy et le fond (`fonds`, `maisons_fixes`, `voisin.sous`, `fiche.md`) : 70 à 78 m de rue au lieu de 29 à 38. Le tout part dans l'annexe quand `vignon` est montré. Coût : 80 triangles dans `tronchet`, aucun appel.
+- **Rue de Sèze** : la voiture accrochait des potelets, pas une voiture garée. Ôtés : deux à l'entrée côté place (61 et 63,9 ; 664,9), deux au coin de la rue Vignon (76 ; 671), et aux coins intérieurs de Godot, deux côté Mathurins (64 ; 965,3) et deux côté Sèze (128 ; 672,4).
+- **Essai** : `t726-vignon.test.mjs` (la vue porte fermée, rien de `tronchet` debout dans la rue ouverte, les coins libres) ; ses trois cas tombent sur les paquets de T715.
+- **Reste** : porte fermée, les rez-de-chaussée au-delà de x 40 sont ceux de l'atlas, sans les commerces de `vignon` ; les étages n'ont pas ses balcons ; la chaussée y relit la feuille peinte de l'amorce, une reprise se devine.
+@MESURES@
