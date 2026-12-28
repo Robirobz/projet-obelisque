@@ -28,7 +28,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T595 | **Connecting streets** (priority): `rues-liaison.md` | doing | orchestrator | |
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
 | T684 | `main` into the linking streets (`rues-liaison.md`) | review | builder | |
-| T616, T617 | `amsterdam.md` | doing | | |
 | T620 | Opéra : B934, B935 (`garnier.md`) | todo | | |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
