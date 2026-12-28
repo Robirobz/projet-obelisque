@@ -8649,3 +8649,12 @@ Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/perso
 - Page : un 429 arrêtait la boucle d'envoi, les épreuves suivantes n'étaient pas essayées ; elles le sont maintenant.
 - Essais : `t727.test.mjs`, 13 sur 13 avec un Postgres 16 local (12 échouent sur les sources d'avant, le treizième, l'effacement manqué sur Postgres, y passe : il n'y avait rien à effacer) ; `leaderboard.test.mjs`, 16 sur 16 sur la même base.
 - Non vérifié : Neon, TLS, serveur en ligne, iPhone. Non lancé : vitest entier, `multi`, rendu.
+
+## T729 : Opéra, B934 et B935 (28 déc., par-dessus la PR 302)
+
+- Décisions, causes et essais : `docs/lieux/garnier.md`, « T729 ».
+- Paquets : `garnier` v9 à v10, 1 619 108 à 1 619 508 octets, 38 triangles de plus (perron 28, borne 10) ; `opera` v11 à v12, 1 770 420 à 1 770 932 octets, un potelet. Aucun autre maillage ne change de nombre de triangles ; `haussmann` et `fayette` inchangés.
+- Cinq vues à la caméra du jeu, appels avant puis après : 38/41, 38/39, 42/54, 53/54, 57/57 (passants et voitures varient d'une prise à l'autre).
+- Fausses pistes : baisser le gain du matériau `soleil` assombrissait les bonnes travées ; une rugosité de 0,45 ne suffisait pas à éteindre la fenêtre.
+- Essais rouges sur les anciens paquets (3 sur 3) et sans `retourA` (3).
+- Non vérifié : iPhone, temps d'image, mémoire réelle avec les deux lieux gardés. Non lancé : vitest entier, suites de rendu.

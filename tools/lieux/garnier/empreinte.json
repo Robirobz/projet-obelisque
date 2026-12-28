@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 9,
+  "version": 10,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -252,6 +252,12 @@
     }
    ],
    "ceinture": true,
+   "bornes": [
+    [
+     449.55,
+     877.3
+    ]
+   ],
    "commerces": [
     [
      [
@@ -556,5 +562,5 @@
    }
   }
  },
- "sha256": "1eb9b5cdb2d196a9597a009f641baae4fc542a5cfba0aa5eb11c4fd3099a1568"
+ "sha256": "fb44ddd65185a86396e2533923a21d58de03526cbac806cd8fda4f8e3d52c5de"
 }

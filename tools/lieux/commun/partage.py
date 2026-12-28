@@ -46,7 +46,7 @@ def vues(porte, x, sens):
 def entiere(entier):
     """La fiche de la rue entière : celle du parent, plus ce que l'enfant dit de son bout (T569 : `volumes`, `commerces_est`), pour que chacun garde ses listes."""
     f = copy.deepcopy(F.fiches()[entier]); st = f['paquet']['style']; e = F.fiches()[st['partage']['enfant']]['paquet']['style']
-    for k in ('volumes', 'commerces_est', 'voisin', 'fronts_au_voisin', 'aire', 'sans_fermeture'):      # T625, T651 : et le bras d'aire, la vue et la porte de son propre enfant
+    for k in ('volumes', 'commerces_est', 'voisin', 'fronts_au_voisin', 'aire', 'sans_fermeture', 'bornes'):      # T625, T651 : et le bras d'aire, la vue et la porte de son propre enfant
         if k in e: st[k] = [*st.get(k, []), *e[k]]
     return f
 

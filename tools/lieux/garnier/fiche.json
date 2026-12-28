@@ -7,7 +7,7 @@
   },
   "rang": 17,
   "paquet": {
-    "version": 9,
+    "version": 10,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -259,6 +259,12 @@
         }
       ],
       "ceinture": true,
+      "bornes": [
+        [
+          449.55,
+          877.3
+        ]
+      ],
       "commerces": [
         [
           [
@@ -569,6 +575,7 @@
     "porte": -2,
     "proto": 15,
     "aCote": true,
+    "retourA": 275,
     "x": 299.5,
     "y": 1059.0,
     "nx": 0.245307,

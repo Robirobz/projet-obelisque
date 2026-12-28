@@ -67,6 +67,11 @@ describe('T625 : le tour de l\'Opéra relié au boulevard', () => {
     expect(PO.mailles.some(m => m.nom === 'porte-garnier'), 'la barrière du parent').toBe(true); expect(PG.mailles.some(m => m.nom === 'porte'), 'celle de l\'enfant').toBe(true);
   });
 
+  it('T729 : `retourA` dépasse le point du tour le plus loin de sa porte, sans quoi le boulevard se fermerait en route', () => {
+    const loin = Math.max(...G.aire.map(boiteAire).flatMap(b => [-1, 1].flatMap(u => [-1, 1].map(v => Math.hypot(b.x + u * b.hw * (b.ca ?? 1) - v * b.hh * (b.sa ?? 0) - G.x, b.y + u * b.hw * (b.sa ?? 0) + v * b.hh * (b.ca ?? 1) - G.y)))));
+    expect(loin).toBeGreaterThan(200); expect(G.retourA).toBeGreaterThan(loin);
+  });
+
   it('la porte : l\'aire d\'`opera` s\'arrête à elle, celle de `garnier` commence 3 m avant, sur la même largeur', () => {
     const A = O.aire.map(boiteAire), C = G.aire.map(boiteAire), bord = (aires, t, de, a, pas) => { let p = de; while (Math.abs(p - a) > 0.01 && dansZone(G.x + G.nx * p + G.ny * t, G.y + G.ny * p - G.nx * t, 0, aires)) p += pas; return p; };
     for (const t of [-4.2, 0, 4, 8.8]) {
@@ -86,10 +91,10 @@ describe('T625 : le tour de l\'Opéra relié au boulevard', () => {
   });
 
   for (const [nom, v, sens] of [['en marchant, par la rue Scribe', DEFAULT_WALKER.speed, 1], ['en sprint, par la rue Gluck', SPRINT.v, -1]]) it(`la promenade ${nom} : la porte passée, toute la boucle, retour au boulevard`, async () => {
-    const s = await boulevard(), coince = [], ordre = []; let max = 0, attente = 0, pire = 0, av = null, n = 0, deux = 0, double = 0, seul = 0, trou = 0, fige = 0;
+    const s = await boulevard(), coince = [], ordre = []; let max = 0, attente = 0, pire = 0, av = null, n = 0, deux = 0, double = 0, seul = 0, trou = 0, fige = 0, revient = Infinity, la = true;
     // presque immobile : contre la barrière de la porte, une attente, bornée ; ailleurs, un piège s'il dure une demi-seconde (un demi-tour au bout d'une rue n'en est pas un)
     B.voir = () => {
-      const vu = vues(); max = Math.max(max, vu.length); if (B.ici !== ordre.at(-1)) ordre.push(B.ici);
+      const vu = vues(), o = vu.includes('opera'); if (o && !la) revient = Math.min(revient, Math.hypot(s.x - G.x, s.y - G.y)); la = o; max = Math.max(max, vu.length); if (B.ici !== ordre.at(-1)) ordre.push(B.ici);
       if (vu.includes('garnier') && vu.includes('opera')) { deux++; if (toutes('opera', 'loin-garnier') !== 0 || toutes('garnier', 'repli') !== 0) double++; }
       if (vu.includes('garnier') && !vu.includes('opera')) { seul++; if (toutes('garnier', 'repli') !== 1) trou++; }
       if (vu.includes('opera') && !vu.includes('garnier') && toutes('opera', 'loin-garnier') !== 1) trou++;
@@ -102,7 +107,9 @@ describe('T625 : le tour de l\'Opéra relié au boulevard', () => {
     expect(Math.max(pire, attente) * DT, 'attente à la barrière, s').toBeLessThan(2.5); expect(max, 'lieux montrés à la fois').toBeLessThanOrEqual(2);
     expect(ordre.map(k => ZONES[k]?.nom), 'lieux traversés').toEqual(['opera', 'garnier', 'opera']);
     expect(deux, 'images avec les deux lieux').toBeGreaterThan(60); expect(double, 'images où une vue de l\'autre reste dessinée sur lui').toBe(0); expect(trou, 'images où la vue de l\'autre manque').toBe(0);
-    expect(seul, 'images dans le tour seul, le boulevard parti').toBeGreaterThan(60);
+    expect(seul, 'images dans le tour seul, le boulevard hors de l\'image').toBeGreaterThan(60);
+    // T729 (B934) : resté chargé (`retourA` de `garnier`), le boulevard revient à l'image à 150 m de la porte ; redemandé, il revenait à 53 m à pied, 73 m en sprint, et la banque de la rue Gluck changeait sous les yeux
+    expect(revient, 'distance de la porte où le boulevard revient à l\'image').toBeGreaterThan(145); expect(revient).toBeLessThan(Infinity);
     expect(ZONES[rangEn(s.x, s.y, B.ici)].nom).toBe('opera'); expect(B.retraits, 'lieux partis en pleine vue').toEqual([]);
   }, 240000);
 

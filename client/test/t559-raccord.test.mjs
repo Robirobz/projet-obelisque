@@ -33,8 +33,8 @@ describe('T559 : le boulevard et l’Opéra', () => {
   });
   it('rien de perdu du lieu d’avant (v12) : solides, arbres, mobilier, voitures garées, vélos, compte par compte', () => {
     // T570 : deux terrasses inventées de moins (2 meubles, 2 solides)
-    // T625 : le bras de la rue Scribe (écarts mesurés sur le paquet : solides +3, dont bornes +2, potelets +0, feux +0, réverbères +0, corbeilles +0) : ses barrières de bord en plus, celles de la bouche et les solides passés chez `garnier` en moins ; T651 : la borne plantée au milieu de la chaussée, au bout fermé d'avant, s'en va, la rue La Fayette s'y ouvre (1 solide)
-    expect([paquet.sim.solides.length, paquet.inst[0].poses.length / 5, paquet.vie.mobilier.length, paquet.vie.garees.length, paquet.vie.velos.length]).toEqual([273, 78, 139, 44, 6]);
+    // T625 : le bras de la rue Scribe (écarts mesurés sur le paquet : solides +3, dont bornes +2, potelets +0, feux +0, réverbères +0, corbeilles +0) : ses barrières de bord en plus, celles de la bouche et les solides passés chez `garnier` en moins ; T651 : la borne plantée au milieu de la chaussée, au bout fermé d'avant, s'en va, la rue La Fayette s'y ouvre (1 solide) ; T729 : le potelet du coin ouest de la rue Scribe (1 solide)
+    expect([paquet.sim.solides.length, paquet.inst[0].poses.length / 5, paquet.vie.mobilier.length, paquet.vie.garees.length, paquet.vie.velos.length]).toEqual([274, 78, 139, 44, 6]);
     const compte = tag => paquet.sim.solides.filter(s => s.tag === tag).length;
     expect(['arbre', 'borne', 'potelet', 'feu', 'reverbere', 'terrasse', 'corbeille', 'kiosque'].map(k => compte(`zone-${k}`))).toEqual([74, 80, 52, 14, 37, 0, 15, 1]);
   });
