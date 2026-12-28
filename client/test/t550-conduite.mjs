@@ -14,7 +14,9 @@ export const DT = 1 / 60;
 export const H = { t: 100, images: 75, prix: 0.1, cout: 0, reseau: 0.5, ips: 30, enVol: 0, frein: true, roule: true, demandes: [], niveau: Infinity };
 export const zone = nom => etatZones().find(z => z.nom === nom);
 /** Étapes du chantier de chaque paquet (le compte de ses `yield`, à peu près) : le prix de chacune fait durer le chantier `H.images` images. */
-const ETAPES = { royale: 2170, madeleine: 2190, tuileries: 5230, tronchet: 1510, haussmann: 1980, opera: 1910, havre: 2380, augustin: 1240, garnier: 2350, malesherbes: 2300, vignon: 2270,
+const ETAPES = { royale: 2170, madeleine: 2190, tuileries: 5230, tronchet: 2030, haussmann: 1980, opera: 1910, havre: 2380, augustin: 1240, garnier: 2350, malesherbes: 2300, vignon: 2258, pepiniere: 2364,
+  // T711 : `tronchet` recompté au chantier même (1 510 datait d'un paquet plus ancien) : 14 textures, 45 maillages et la grille en font une centaine, le reste sont des essais pour placer 150 passants,
+  // par huit, au hasard (1 205 à 1 727 pas selon la graine pour le paquet v20) : ôter trois voitures garées a changé le tirage, pas le travail. Avec l'ancien compte, son chantier durait 98 images au lieu de 75
   // T695 : comptées une étape par image (`imageZones(true)`), le lieu seul au catalogue ; la même mesure donne 2 270 à `garnier`
   champs: 3765, rondpoint: 3389, elysees: 1101, georgev: 1092, etoile: 1677, rivoli: 2071, vendome: 2103 };
 // T625 : un lieu sans compte donnait un prix NaN, donc un chantier sans fin : `garnier` n'ouvrait jamais et l'essai ne voyait pas qu'il tenait la seconde place

@@ -35,6 +35,7 @@ def pieds():
 VERTES = ((51.0, FOND, 3.8, 'verte1'), (55.3, FOND, 3.8, 'verte2'))
 # les enseignes lues de la barrière, ajoutées à la feuille des boutiques de la place : (clef de `vignon`, largeur)
 ENSEIGNES = (('europe', 12.0), ('oyshana-v', 16.0), ('pharmacie-v', 7.0), ('seze', 11.0))
+PIECES = ('f-nuit', 'f-prune', 'volute')                                             # et les fonds et objets de leurs vitrines que la place n'avait pas
 
 
 def rect(x0, y0, x1, y1): return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]

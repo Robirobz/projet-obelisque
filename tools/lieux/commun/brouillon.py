@@ -848,7 +848,7 @@ class Brouillon:
             if 'aplats_voisin' in self.st:                                      # T709 : les commerces d'un voisin, au bout fermé qu'on dessine de sa rue
                 import aplats
                 if self.rl: raise SystemExit('style.aplats_voisin : repère du jeu seulement')
-                print('commerces du voisin, porte fermée : %d' % aplats.poser(self.BO, *self.st['aplats_voisin']))
+                print('commerces du voisin, porte fermée : %d' % len(aplats.poser(self.BO, *self.st['aplats_voisin'])))
             for u, w in self.jointes(self.a_fermer): self.fermer_rue(u, w)
             if self.rl:                                                           # T386 : un passage que la fermeture couperait n'est pas peint, ni ses feux : personne ne le traverse
                 self.traits = [t for t in self.traits if not (t[3] and any(dist(q, t[0], t[1]) < 0.6 for q in self.barres))]

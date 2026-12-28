@@ -40,15 +40,17 @@ describe('aux portes ouest, Madeleine, Tronchet et Havre, dans les deux sens', (
 
 describe('devant une barrière fermée', () => {
   beforeAll(() => poser(-60, -100, 0, 0, []));   // tout fermé
+  const biais = new Map();
   const approcher = (k, cote, v, c, retenue) => {
     const p = COTES[k][cote], ici = cote ? PORTES[k].b : PORTES[k].a;
     if (ici >= 0) ouvrirZone({ nom: 'essai', aire: ZONES[ici].aire.map(boiteAire), solides: [], trottoirs: [] }, -2);
     // T608 : l'élan est pris dans l'aire du lieu : à la porte du boulevard Malesherbes, à 39 degrés de la rue, 36 m droit derrière elle tombent
     // hors de la chaussée, et la voiture y heurtait le bord avant la barrière
-    // T709 : devant la porte de `vignon` rue des Mathurins, la rue arrive à 19,5 degrés de la normale : 12 m droit derrière elle, puis la façade ; celle de la rue Vignon, à 65 degrés. L'élan suit
-    // alors la rue : la direction la plus longue à moins de 70 degrés de la normale, à une demi-largeur de voiture des murs, la voiture tournée vers la porte
-    const elanDe = (t, r) => { const c = Math.cos(t), z = Math.sin(t), nx = p.nx * c - p.ny * z, ny = p.nx * z + p.ny * c; let e = 0; while (e < 36 && (ici < 0 || dansZone(p.x - nx * (e + 1), p.y - ny * (e + 1), r, ZONES[ici].aire.map(boiteAire)))) e++; return { e, nx, ny }; };
-    let dir = elanDe(0, 0); if (dir.e < 20) for (let t = 1; t <= 70; t++) for (const g of [t, -t]) { const d = elanDe(g * Math.PI / 180, 1.3); if (d.e > dir.e) dir = d; }
+    // T709, T711 : aux deux portes de `vignon` sur la rue Tronchet, la rue arrive en biais et la façade est à 12 m droit derrière la porte : l'élan prend alors le plus petit angle qui donne 20 m
+    // à une demi-largeur de voiture des murs, la voiture tournée vers la porte ; partout ailleurs, droit devant elle (`biais`, vérifié plus bas)
+    const elanDe = (t, r) => { const c = Math.cos(t), z = Math.sin(t), nx = p.nx * c - p.ny * z, ny = p.nx * z + p.ny * c; let e = 0; while (e < 36 && (ici < 0 || dansZone(p.x - nx * (e + 1), p.y - ny * (e + 1), r, ZONES[ici].aire.map(boiteAire)))) e++; return { e, nx, ny, t }; };
+    let dir = elanDe(0, 0); for (let t = 1; dir.e < 20 && t <= 50; t++) for (const g of [t, -t]) { const d = elanDe(g * Math.PI / 180, 1.3); if (d.e >= 20 && d.e > dir.e) dir = d; }
+    if (dir.t) biais.set(`${ZONES[PORTES[k].b].nom} ${k} ${cote}`, Math.round(Math.abs(dir.t) * 180 / Math.PI));
     const elan = dir.e;
     expect(elan, `élan ${ZONES[PORTES[k].b].nom} ${cote}`).toBeGreaterThanOrEqual(20);
     const s = makeCar(p.x - dir.nx * elan, p.y - dir.ny * elan, Math.atan2(dir.ny, dir.nx), c === MOTO_CAR); s.vx = dir.nx * v; s.vy = dir.ny * v;
@@ -68,10 +70,13 @@ describe('devant une barrière fermée', () => {
         const r = approcher(k, cote, v, conf, true); n++; expect(r.pire, `${ZONES[PORTES[k].b].nom} ${cote} à ${v}`).toBeLessThan(CHOC_V); expect(Math.abs(r.reste), `${ZONES[PORTES[k].b].nom} ${cote}`).toBeLessThan(0.6);
       }
       // sans le frein ; devant la porte en biais d'`amsterdam`, côté `havre`, seul le coin tape, en biais : un choc compté, pas un plein fouet
-      const mini = ZONES[PORTES[k].b].nom === 'amsterdam' && !cote ? 2 * CHOC_V : 20;
+      // T711 : lancée en biais, elle ne heurte le bord que de sa vitesse le long de la normale (50 degrés à la bouche de la rue Vignon : 18 m/s)
+      const cle = `${ZONES[PORTES[k].b].nom} ${k} ${cote}`, mini = ZONES[PORTES[k].b].nom === 'amsterdam' && !cote ? 2 * CHOC_V : Math.min(20, 28 * Math.cos((biais.get(cle) ?? 0) * Math.PI / 180));
       expect(approcher(k, cote, 28, DEFAULT_CAR, false).pire, `témoin ${ZONES[PORTES[k].b].nom} ${cote}`).toBeGreaterThan(mini);
     }); });
     expect(n).toBeGreaterThanOrEqual(27);
+    // mesuré le 28 déc. : `vignon`, 12 degrés rue des Mathurins et 50 rue Vignon ; `pepiniere`, 6 et 8 vers Saint-Augustin ; toutes les autres portes, droit devant
+    for (const [porte, a] of biais) expect([porte, a <= ({ vignon: 50, pepiniere: 8 }[porte.split(' ')[0]] ?? 0)]).toEqual([porte, true]);
   });
   it('à fond de loin (voiture 34 m/s, moto 62 m/s), et tournée vers elle à 4 m : aucun choc compté, ou excusé par le point heurté', () => {
     const p = COTES[ZONES.findIndex(z => z.nom === 'tronchet')][0];
