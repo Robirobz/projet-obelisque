@@ -28,8 +28,8 @@ La gare est monument historique (inscrite en 1979/1984 : salle des pas perdus, h
 
 ## 4. Enseignes et signalétique (règle `docs/lieux/enseignes.md`)
 Aucune marque réelle ni logo ferroviaire (`SNCF`, `RATP`, `Transilien`, `RER`, etc. absents). Réutilisation des noms déjà validés dans `docs/lieux/commerces.md` complétés de noms de métiers neutres :
-- Ouest (`x = -36`) : `PAULINO` (boulangerie), `STARBRICK COFFEE` (café), `CROQUIGNOLE` (beignets), `GRANDE PHARMACIE` (santé).
-- Est (`x = +36`) : `FRÉNAC` (livres & culture), `MANDARINE` (téléphonie), `HELMIA` (bazar voyage), `LE LYNX VOLANT` (papeterie).
+- Ouest (`x = -36`) : `PAULO` (boulangerie), `STARBOCKS` (café), `KRISPY CRÈME` (beignets), `PHARMACIE` (santé).
+- Est (`x = +36`) : `FNAK` (livres & culture), `ORANJE` (téléphonie), `THÉMA` (bazar voyage), `FRYING TIGER` (papeterie).
 - Retours sud et îlots : `PRESSE & LIVRES`, `BILLETTERIE`, `ACCUEIL`, `FLEURS DU QUAI`, `CAFÉ DES QUAIS`.
 - Affichage départs (villes desservies, sans marque) : *ROUEN R.D.*, *LE HAVRE*, *CAEN*, *CHERBOURG*, *VERSAILLES R.D.*, *ST-GERMAIN*, *ARGENTEUIL*, *MANTES*, *NANTERRE U.*, *VERNON*, *EVREUX*, *PONTOISE*.
 

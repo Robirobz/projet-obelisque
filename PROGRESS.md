@@ -8329,6 +8329,25 @@ Paquet `garnier` v4, toujours `horsJeu`. Détail et limites : `docs/lieux/garnie
 - Non fait : promenade de la boucle (ni clavier, ni `stepWalker`) ; voitures garées (lieu `pietons`) ; bancs (aucun au relevé). Non vérifié à l'œil : pilastres, bornes à chaîne, bout de balustrade rue Auber. Exception `marche-mur-invisible` de 10 cases devant le café, cause non trouvée.
 - Relevé : absent d'un arbre de travail neuf, recopié de `tools/map/data/garnier*` d'un arbre voisin ; la photo des murs (`dl.polyhaven.org`) reste refusée par le réseau de la session.
 
+## T720b : `npm run raccord`, un outil unique pour raccorder deux lieux (28 déc. 2026, branche `claude/outil-raccord`)
+
+- **Numéro** : donné T720 par le brief, mais `main` (PR #292) a déjà un T720 (constructions en Rust) ; `b` ajouté pour les distinguer.
+- **Fichiers** : `client/test/raccord.mjs` (bâtir, versions, trois processus à la fois, images, bilan), `client/test/lieu/passage.mjs` (la logique : portes, chemin, façades, largeur, poches, jugement d'un trajet), `client/test/t720b-raccord.test.mjs` (10 essais, 5,6 s). Partagés au lieu de copiés : `enTravers` (de t652-raccord), `pousser`, `libre`, `plageLibre` (de t711-poches), `passer` et le banc de t550 (allure par point, marche, compte d'étapes d'un lieu neuf, trois matériaux de la place qui manquaient au banc), `planche` (vues avant l'ouverture, catalogue d'essai de plusieurs lieux).
+- **Chemin** : trouvé sur une grille de 0,5 m (aires, trottoirs, solides, voitures garées), au plus large ; plus besoin de relever une file à la main par porte.
+- **Oscillation** : essayée avec un faux bâtisseur qui alterne deux paquets de `maubeuge4` (hors vitest) : `bâti` échoue et nomme les maillages.
+- **Défauts injectés**, chacun rouge : façade en travers dans l'un ou l'autre paquet (verrière et vue lointaine remplacée : vert), barrière décalée de 2 m le long ou de 3 m en travers, ou absente, chaussée resserrée sous 3,5 m, rue barrée, aire qui ne rejoint pas la porte, budgets d'octets et de triangles, chaque défaut d'un trajet.
+- **Durées** (4 cœurs) : 15 à 22 s par paire sans bâtir, 31 s pour `augustin` et `pepiniere` (trois portes) ; en bâtissant (`lieu.py --tours` de T717, six tours au plus), 48 s (`maubeuge3`, `maubeuge4`) et 95 s (`opera`, `fayette`) ; `--images` 69 et 72 s de plus. `haussmann pepiniere` n'a pas de porte commune : l'outil le dit et nomme les voisins.
+- **Deux niveaux et « déjà là »** (demande de l'orchestrateur) : règle dans `controle.md`. Avec le seul niveau d'avant, 27 paires sur 30 étaient refusées ; 10 le sont maintenant. La référence est contrôlée avec les outils d'ici sur ses fichiers (`git archive` dans un dossier à part). Sur `havre`–`pepiniere`, inchangés : deux défauts « déjà là », code 0, 43 s au lieu de 19.
+- **Les 30 paires du jeu** (paquets livrés, sans bâtir, `--ref=aucune`, donc sans « déjà là ») : 20 bonnes, 10 bloquées :
+  - `havre`–`amsterdam` : **`havre-verre` ferme la rue d'Amsterdam** en (-156 ; 1295), 73 m après la porte, et se voit : aux quatre vues, une façade claire barre toute la rue, des deux côtés, et on la traverse. C'est probablement le reflet posé derrière les verrières de la gare (`vitrage.py`), un panneau de 92 m. Et façades lointaines de 7 à 14 m ;
+  - `havre`–`pepiniere` : voiture plantée en (-351,2 ; 1024,9) vers `havre` à 14 m/s : aucun solide là, les boîtes 2 et 3 de l'aire ne se recouvrent que de 1,96 m (calculé ; cause probable). Panneau vertical de `pepiniere-sol` en (-154 ; 1162) : **invisible au jeu** aux quatre vues, de 9 à 47 m ; pourquoi il n'est pas dessiné là n'est pas établi ;
+  - `haussmann`–`havre` : barrière encore fermée à 8 m/s, façade lointaine de 6 à 15 m ; `haussmann`–`augustin` : façade lointaine à 12 m à 14 m/s ;
+  - `augustin`–`pepiniere` : façade lointaine à 9 m ; à pied, vers `augustin` par la porte Arcade, arrêt en (-195 ; 986), cause non cherchée ;
+  - `louvre`–`rohan` : ne passe pas en voiture (3,1 m, chemin coupé 1,8 m après la porte), 0,6 s devant la barrière à pied ; `carrousel`–`louvre` : 2,6 s devant la barrière à pied au retour, quatre arrêts sans issue au bord de l'ouverture, en (999,6 ; 30 à 42) ;
+  - `havre`–`lazare` et `opera`–`garnier` : façade lointaine à 7 et 2 m à pied ; `augustin`–`malesherbes` : un arrêt sans issue sur 50, en (-466 ; 819).
+- **Paquets livrés non retrouvés en rebâtissant** : `maubeuge4` v5 (`repli-volumes`, `maubeuge4-mobilier1`) et `opera` v9 (`loin-fayette-volumes`, `repli-volumes`, à triangles égaux). Relevés pris dans un autre dossier de travail : la cause (relevé, ou paquet livré avant la dernière version du voisin) n'est pas établie. Paquets remis tels que livrés.
+- **Non vérifié** : aspect des raccords, sauf les planches de `maubeuge3`–`maubeuge4` et des deux panneaux de B1028 ; iPhone. Non lancé : suites de rendu, vitest entier.
+
 ## T625 Raccord de `garnier` à `opera` : arrêté au contrôle préalable (27 déc., builder-visual, branche `claude/intelligent-lamport-r873gd`)
 
 Le brief demandait d'abord de rebâtir `haussmann` et `opera` sans rien changer et de s'arrêter s'ils différaient des paquets commités. Ils diffèrent : rien n'a été changé (ni paquet, ni fiche, ni code), le raccord n'est pas commencé.
@@ -8404,6 +8423,21 @@ Détail : `docs/lieux/rues-liaison.md` et `havre.md`, « T684 ». Moteur : le se
 `main` fusionné dans la branche des rues de liaison. Moteur : les blocs à `portee` (`main`) et les annexes / `cadrerZones` (nous) sont gardés tous deux, dans le jeu et dans `test/lieu/regles.mjs`. Rangs 26 à 29, `ZONES_PROTO` 13. Paquets : `augustin` v12, `tronchet` v20, `havre` = v17 de `main` (porte vers `pepiniere` laissée : 43 appels au lieu de 38 ; `t606-cour-de-rome` retiré, dans l'historique à 6d704ee6). `cadrerZones` passe avant `regarderDevant` dans `jeu/rendu.ts` (`t263` l'exige juste avant le tracé ; il échouait déjà sur la branche). Sonde (rendu logiciel, `zones=1&proches=0&hd=0`) à huit endroits de la Madeleine à la cour de Rome : 33 à 136 appels, aucune erreur de page. Non vérifié : iPhone, temps d'image, `multi`, `regression`.
 
 
+## T710 — La rue des Mathurins ouverte jusqu'au boulevard par la rue Pasquier (28 déc. 2026, builder-visual, branche locale `t710-mathurins`)
+
+`mathurins` v7 et `augustin` v17 (par-dessus le v16 de T708). Détail : `docs/lieux/mathurins.md`, « T710 » ; clés d'annexe `coupe.juste` et `sans_murs` : `docs/lieux/moteur.md`.
+
+- La place dans `augustin` vient de `coupe.juste` (198 triangles de coupe au lieu de 548), pas d'un plafond relevé.
+- Porte fermée, trois causes différentes de ciel au travers : le bout provisoire de la rue cachait la vue lointaine à son propre calcul (`sans_murs`), des panneaux de façade à moitié gardés (`paires`), un pan de 60 cm trop court pour une maison (`PAN` dans `rue_pasquier.py`).
+- Une bordure du relevé coupée au bord du cadre laisse la chaussée remplir ce qu'elle fermait : la prolonger (`COUPEES`), +282 Ko sinon.
+- Essais catalogue ouvert : 91 fichiers sur 91. Un premier passage, machine chargée, en avait donné quatre en échec par dépassement de temps : relancer avant de corriger (`--maxWorkers=3`).
+## T709 — la rue Vignon reliée à la place de la Madeleine (28 déc.)
+
+Détail, mesures et reste à faire : `docs/lieux/vignon.md`, « T709 ». Outils neufs : `tools/lieux/commun/seze.py`, `aplats.py`, `style.debouches` et `style.aplats_voisin` dans `brouillon.py`, `masque` au catalogue. Essai neuf : `client/test/t709-seze.test.mjs`.
+
+## T711 — rue Vignon : bouts fermés, bouche de la rue Tronchet, barrières (28 déc.)
+
+Détail et mesures : `docs/lieux/vignon.md`, « T711 ». `aplats.py` construit les commerces d'un bout fermé avec le code des vraies devantures ; `style.enseignes_voisin` ; `bord` de `shared/portes.ts` part de la porte ; `ETAPES` de `t550-conduite.mjs` recompté au chantier ; essai neuf `client/test/t711-bouts.test.mjs`. `vignon` reste `horsJeu`.
 ## T720 : constructions des lieux plus rapides, une boucle en Rust (28 déc. 2026)
 
 Mesure de départ (échantillonnage de 25 lieux, 3 730 s) : `voisin._voir` 69 %, `sol_rue.roues` 5,7 %, `fiches.fiches` 3,1 %, `atlas_quais.mur` 2,1 %, `opera.bosse` 1,9 %, `atlas_monuments.assises` 1,7 %.
@@ -8479,3 +8513,122 @@ Secondes par lieu (4 constructions à la fois, 4 cœurs, une seule mesure) :
 - Mesuré : page 4 319,40 → 4 327,99 ko (+8,6 ko ; gzip 2 254,46 → 2 258,52) ; traces simulées : tour 158 caractères, étoiles 470, patinage 725, sprint 1 638, mass start 2 374, individuelle 2 939 ; aucun appel de dessin ajouté.
 - Postgres essayé contre un Postgres 16 local (tables, redémarrage, annulation en SQL, base injoignable) ; TLS et Neon non essayés. Carte du pseudo vue en capture à 844 × 390 et 667 × 210 (hauteur avec clavier), pas sur iPhone.
 - `relais.test.mjs` : le repère de synchronisation T194 est une bulle au lieu d'un `rec`, désormais ignoré.
+## T714 — `mathurins` corrigé après relecture et mis au catalogue (28 déc. 2026, builder-visual, branche locale `t714-mathurins`)
+
+Détail, mesures et limites : `docs/lieux/mathurins.md`, « T714 ». Clés neuves : `net`, `bande`, `paires` 2 (annexes, `docs/lieux/moteur.md`), `corbeilles_cote`, `voisin.ecarter` (`fiche.md`). Outil neuf : `tools/lieux/commun/bande.py`.
+
+- Une annexe bâtie avant la dernière coupe de son voisin est fausse sans qu'aucun essai ne le voie : `--tours` (T717) la refait. Regarder aussi chaque lieu montré seul.
+- Un maillage trié par centre de triangle laisse une moitié de panneau dès qu'un bord le traverse : quatre des défauts de la relecture (mur, barrière, sol, feuillages) viennent de là.
+- Pour vérifier qu'un essai échoue sur l'ancien paquet : le renommer et réécrire son numéro de version dans son en-tête, sinon la lecture le refuse avant l'essai.
+## T721, T722 : noms des enseignes, plus proches des vrais (28 déc. 2026)
+
+Demande : « Carrouf » partout, puis une ou deux lettres d'écart au plus pour chaque marque, sauf bon jeu de mots ; les petits indépendants sous leur vrai nom. Fixés par le propriétaire : Décathlan, Burger Kinq, Quik, Oranje, Leroy Mage, Carrouf.
+
+- **Table unique** : `docs/lieux/commerces.md`, « Les marques : table unique », 415 paires en 18 rayons. Une marque a le même nom dans tous les lieux. Les colonnes « Jeu » des relevés la suivent ; marques de fin : ✓, (repris), (métier), (réel).
+- **Enseignes** : `enseignes_rue.py`, `enseignes.py`, `enseignes_luxe.py`, les `boutiques_*.py`, `lazare.py`, `clichy.py`, `galerie_rivoli.py`, `vendome_decor.py` et les fiches. Clés et noms de fichier inchangés. Lettres ajoutées aux alphabets au trait (chiffres, ç, ù, î, û, trémas). La baleine devient un gâteau.
+- **28 paquets rebâtis** (26 rues, puis `etoile` et `rohan`, qui recopient les enseignes de leurs voisins), version +1 chacun. Comparés maille par maille et texture par texture à ceux de `main` : seules les enseignes, leur atlas (partagé avec des murs à `opera` et `vendome`, dont les coordonnées de texture bougent) et les lettres en volume (`clichy-volumes`, `opera-volumes`, `vendome-pierre`) changent. Reconstruire faisait aussi dériver des vues lointaines sans enseigne (voisins changés depuis) : ces mailles-là sont reprises telles quelles de l'ancien paquet. Deux écarts laissés, non expliqués par une enseigne visible : `royale-mobilier` (320 valeurs de position, 0,81 m au plus, mêmes triangles) et `loin-haussmann-mur-ombre` (ordre des indices).
+- **Tailles** : de -29 452 octets (`vignon`) à +2 560 (`rohan`) ; aucun appel de dessin en plus.
+- **Essais** : `client/test/lieu/marques.mjs` lit la table ; `t553-commerces`, bloc « T722 », avec ses cas faux (nom identique, trop loin, deux noms pour une marque). `t502`, `t569-siege`, `t622`, `t651` à `t656`, `t706` ne gardent plus de noms ni de version en dur.
+- **Non fait** : INPI non consulté, noms non cherchés sur le web pour la plupart ; à une ou deux lettres le risque de contestation est plus fort qu'avant.
+## T724 : la rue des Mathurins et les noms d'enseignes de T722 réunis (28 déc. 2026, branche locale `t716-mathurins`)
+
+Fusion de `main` (T721, T722) dans la branche de T709 à T714. Sources résolues à la main, paquets rebâtis, jamais fusionnés.
+
+- **Paquets** : `mathurins` v9, `augustin` v19, `tronchet` v23, `madeleine` v9, `royale` v28, `vignon` v9 (toujours `horsJeu`) ; annexes `mathurins-augustin`, `augustin-mathurins`, `tronchet-mathurins`, `tronchet-vignon` v3, `tronchet-vignon-vignon`, `vignon-tronchet-vignon`, `madeleine-vignon`, `vignon-madeleine` v2. Tous les autres paquets sont ceux de `main`, au bit près.
+- **Contre la branche d'avant, maillage par maillage** : changent les devantures, leur feuille et les bandes peintes. `royale-mobilier` (160 triangles) : ce sont les caissons des enseignes, à la largeur du nom ; l'écart que T722 n'expliquait pas. Deux écarts sans enseigne, déjà là en rebâtissant les sources d'avant la fusion : l'ordre des triangles de `vignon-sol` et `vignon-bordures-00`, et 8 triangles de plus dans `loin-tronchet-murs` et `-murs-b` de `madeleine` (T714 avait changé les maisons de `tronchet` sans rebâtir la place).
+- **Un demi-panneau d'enseigne partait avec le bac de la rue Vignon** (Éden Parc, vu par `t553-commerces` et `t672-bouches`) : une boîte `ferme` prenait aussi ce qui est au-dessus du bac, dès que le voisin est montré ; le nom plus court y a fait tomber un triangle. `annexe.py` : avec `garde` et sans `bande`, un triangle tout entier au-dessus de 1,6 m n'est plus pris par `ferme` ; reviennent aussi dix demi-panneaux de corniche, de mur et de pierre de la même maison.
+- **`npm run raccord`** (paquets livrés) : `tronchet`–`mathurins` et `augustin`–`mathurins`, trois contrôles bloquants chacun, tous « déjà là » contre la branche d'avant (`--ref=t714-mathurins`), aucun pire.
+- **Au pire par lieu** (`lieu.mjs`) : triangles `mathurins` 40 352, `augustin` 59 560, `tronchet` 55 334, `madeleine` 59 512, `royale` 36 556, `vignon` 58 485 ; appels inchangés (26, 42, 39, 47, 30, 27) ; aucun plafond relevé.
+- **Vu en jeu** (sonde, rendu logiciel, photos et personnages chargés), bouche Tronchet et carrefour Pasquier, porte fermée puis ouverte : mêmes noms dans les deux états, 94 appels et 207 396 triangles au plus sur dix-sept vues. Restent, déjà là avant la fusion : la bande peinte est plus claire que la vraie devanture au nord de la bouche Tronchet ; porte ouverte, le bandeau blanc de Marionneau s'arrête au bout du nom, 1,4 m avant l'angle (coupe de `mathurins` sous `tronchet`).
+- **Non lancé** : suites de rendu, vitest entier. **Non vérifié** : iPhone, temps d'image, nuit ; le bout fermé de `vignon` dans `tronchet`, en jeu.
+- **Suite, même jour** : fusion de la reprise de T722 (22 noms de plus, fa3cf022). `augustin` v20, `vignon` v10, `tronchet` v24 (les enseignes de `vignon` lues de sa porte fermée) et `tronchet-vignon` v4 ; `mathurins`, `madeleine`, `royale` rebâtis sans un octet d'écart. Enseignes seules.
+### T722, reprise après relecture (28 déc. 2026)
+
+- **Noms** : 22 noms à une ou deux lettres du vrai (19 marqués « (réel) » à tort, La Poste absente de la table, Pitaya et Nicolas dont le premier nom de jeu disait autre chose). La table passe de 415 à 435 paires ; 410 lignes « (réel) » restent. Liste : table unique de `docs/lieux/commerces.md`.
+- **« (réel) » revus** : les noms douteux cherchés un par un sur le web, les autres seulement relus. Plusieurs boutiques à Paris mais nom gardé, à trancher : Jordan Malka (nom de personne), Slice Pizza Club, Kokuban. Rien trouvé sur Rew Immobilier ni Le Comptoir du Cachemire. INPI non consulté.
+- **Règle** (`marques.mjs`, `fauteLigne`) : « (réel) » refusé sur une ligne qui dit chaîne, franchise ou réseau ; une marque de la table est retrouvée parmi plusieurs noms. Vérifié en remettant chaque faute dans `commerces.md` : l'essai « dans tous les tableaux » échoue à chaque fois.
+- **12 paquets rebâtis**, version +1 : `amsterdam`, `augustin`, `clichy`, `fayette`, `malesherbes`, `maubeuge1` à `3`, `peletier`, `pepiniere`, `rivoli`, `vignon`. Comparés maille par maille à ceux d'avant : l'atlas `boutiques` et les mailles `*-boutiques*` changent, elles seules, et parmi leurs sommets seuls ceux des enseignes bougent (8 à 24 par maille, entre 2,8 et 3,8 m de haut). La reconstruction faisait encore dériver des vues lointaines et des sols de huit lieux (`repli-*`, `loin-*`) et `augustin-pierre` : repris tels quels de l'ancien paquet. Aucun paquet voisin ne recopie une de ces enseignes.
+- **Tailles** : de -88 octets (`peletier`) à +1 708 (`pepiniere`). Même nombre de mailles et de triangles ; l'atlas de `vignon` prend 32 lignes de plus (1024 × 1056).
+- **Piège** : monter la version de plusieurs lieux d'un coup casse la construction, chacun lisant le paquet de son voisin sous son nouveau numéro ; renommer d'abord les anciens paquets, puis `lieu.py … --tours`.
+
+## T726 : la rue Vignon corrigée et les noms du 28 déc. réunis (28 déc. 2026, branche locale `t725-vignon`)
+
+Fusion de T715 (géométrie, `vignon` au catalogue) avec T724 puis `main` (PR #297, #300). Sources réunies à la main, paquets rebâtis, jamais fusionnés.
+
+- **Noms** : `LISTE` de `boutiques_vignon.py` réunie champ par champ (le nom de T722, le reste de T715) ; 108 noms puis 4 changent, `T715` n'en perd aucune teinte. `t715-vignon` ne lisait pas les noms entre guillemets doubles (« TOTO' », « THE RICE BAR ») : corrigé.
+- **Paquets** : `vignon` v11, `madeleine` v10, `royale` v29, `tronchet` v25, `haussmann` v21, `opera` v11, et les annexes `tronchet-mathurins` v4, `tronchet-vignon` v5, `tronchet-vignon-vignon` v3, `vignon-madeleine` v3, `madeleine-vignon` v3. Tous les autres sont ceux de `main`, au bit près. Maillage par maillage contre T715 : seules les devantures, leurs caissons et les bandes changent, plus ce que T726 ajoute.
+- **La bouche est des Mathurins, porte fermée** : le mur à 40 m était la façade que `brouillon.bouts` pose au bord du cadre. `style.ouverts` vaut maintenant aussi sans `repere` ; `fonds` prend une épaisseur ; `maisons_fixes` sert aussi aux `fonds` ; `voisin.sous` peut relire la feuille du sol. Rayon au cap de la rue depuis x 4, 10 et 12 : 70 m au moins, 29 m avant.
+- **Potelets** : huit ôtés en tout (`zones_royale.py` 2, `style.sans_potelets` de `vignon` 6), aucune voiture garée en cause.
+- **Construire** : un lieu qui change de version ne se bâtit plus (l'écorce du platane se relit dans le paquet `royale` du nouveau numéro, absent) : renommer d'abord les anciens fichiers au nouveau numéro.
+- **Trajets et portes** : chiffres dans `docs/lieux/vignon.md` (« T726 »). En sortant de `tronchet` vers la rue Vignon, une route de sonde trop serrée touche encore : 6 chocs et un arrêt près du lampadaire (8,1 ; 889), 2 chocs en (12,2 ; 882,8) ; en passant par (17 ; 883) et (20,3 ; 877,5), rien.
+- **151 appels** : un passage à pied, à (58 ; 659). La vitrine transparente à deux faces de chaque lieu (`z-vitrine`, base `nappe-eau`) se dessine en deux passes : un seul passage (`forceSinglePass`) rendrait un appel par lieu visible, trois ici ; non fait, il change le rendu de tous les lieux.
+- **Limites** : `havre` n'est pas rebâti (son relevé n'est pas sur la machine) : 18 sommets de sa vue des rues Vignon et des Mathurins sont d'avant (`t402-raccord` les borne).
+
+## T723 : ombres cuites calculées d'un coup (28 déc. 2026)
+
+- **Avant** : `Ombres.a_l_ombre` (`tools/map/zones_outils.py`) comparait un point aux boîtes une par une. Jusqu'à 4 points, elle prend maintenant toutes les boîtes d'un coup (`peu`) ; au-delà, la boucle d'avant.
+- **Tableau gardé** (`table`) : refait si le contenu de `b` a changé (liste comparée, pas seulement comptée) : liste remplacée (`vendome.py`), boîte ou coordonnée changée sur place. `sol_lieu.Occulteurs` ne regardait que le nombre ; elle prend ce tableau et ce calcul.
+- **`Occulteurs` garde son tri des boîtes hors de portée** : il n'est exact que pour z ≥ 0 (au banc, avec des points sous zéro, 27 ombres avec le tri, 34 sans), et sans lui une liste de 5 000 boîtes est plus lente (67 µs par point au lieu de 49).
+- **Preuve** : les 35 lieux, outils de `main` (b7753966) puis T723, méthode de T720 (mêmes relevés, une copie par construction, 4 à la fois, `OPENBLAS_NUM_THREADS=1`) : mêmes sha256 pour les 51 fichiers de paquet, `shared/lieux/`, les empreintes et les fiches écrites ; mêmes journaux. Photo d'écorce refusée ici : repli de l'outil des deux côtés.
+- **Seuls sur la machine** : `madeleine` 73 s avant, 37, 30 et 30 s après ; `royale` 68 s avant, 20 s après. `opera`, `louvre` et `peletier`, plus lents dans le tableau, refaits deux fois de chaque côté, seuls : pas d'écart net (`opera` 37 et 40 s avant, 39 et 39 après).
+- **Essai** `t723-ombres.test.mjs` : ancienne formule contre les deux classes ; échoue si le tableau n'est refait qu'au changement de nombre, ou s'il garde les boîtes modifiables sans les copier. Sauté sans numpy (GitHub).
+- **Reste le plus long** : `augustin` (62 s à quatre de front).
+
+Secondes par lieu, 4 à la fois, une seule mesure (bruit de plusieurs secondes ; d'autres commandes tournaient au début de la série « avant ») :
+
+| Lieu | avant | après |
+|---|---|---|
+| madeleine | 95 | 39 |
+| royale | 88 | 38 |
+| augustin | 65 | 62 |
+| haussmann | 42 | 43 |
+| opera | 40 | 48 |
+| havre | 32 | 33 |
+| amsterdam | 31 | 21 |
+| fayette | 25 | 23 |
+| elysees | 24 | 24 |
+| malesherbes | 23 | 23 |
+| clichy | 23 | 22 |
+| pepiniere | 22 | 22 |
+| garnier | 21 | 19 |
+| rondpoint | 20 | 19 |
+| etoile | 19 | 16 |
+| maubeuge3 | 18 | 18 |
+| carree | 18 | 13 |
+| georgev | 18 | 18 |
+| maubeuge1 | 18 | 16 |
+| tronchet | 17 | 17 |
+| peletier | 16 | 20 |
+| louvre | 16 | 19 |
+| maubeuge2 | 16 | 14 |
+| maubeuge4 | 16 | 15 |
+| vignon | 15 | 14 |
+| carrousel | 15 | 11 |
+| galerie | 13 | 12 |
+| rohan | 13 | 13 |
+| rivoli | 12 | 12 |
+| champs | 11 | 12 |
+| mathurins | 10 | 9 |
+| tuileries | 10 | 9 |
+| vendome | 9 | 9 |
+| quai | 8 | 9 |
+| lazare | 2 | 2 |
+| **total** | **838** | **713** |
+## T721 : téléportation secrète depuis la carte (28 déc.)
+
+- Carte : deux repères (`playa`, `patin`) devant les portes, placés en dernier pour ne rien déplacer, nom toujours écrit (au besoin au bout d'un trait depuis le rond). Lus aux cinq écrans à l'ouverture ; échelle d'ouverture de 0,232 à 0,301. Placés avec une case réservée pour leur nom, ils faisaient serrer le cadre de 844 × 390 (0,232 → 0,271) : écarté.
+- Règles sans page dans `jeu/teleport-plan.ts`, page dans `jeu/teleport.ts` (couche au-dessus de `pas`, inscrite par `crochets.ts`). Zones : `allerZones` nourrit le moteur avec le lieu visé, ferme tout puis charge.
+- Vu (Chrome logiciel, 667 × 375, `?zones=1`, sonde hors dépôt) : carte, carte de confirmation, arrivée aux deux portes avec ENTRER, départ depuis une voiture, Étoile, cour du Louvre depuis une autre zone, paquet d'Amsterdam refusé (on reste à l'Étoile), retour sur la place ; aucune erreur de page. Paquets et caches coupés ensemble : départ habituel. Sous `#test` sans boucle, ciel noir au loin (la voûte suit `imageDesZones`) ; sous `#boucle`, ciel normal.
+- Page, avant la fusion de `main` : 4 319 388 → 4 328 285 octets (+8 897 ; gzip +3,3 ko). Aucun objet WebGL.
+- Non vérifié : iPhone ; deux téléphones ; serveur en ligne ; temps d'image et appels de dessin (aucune suite de rendu lancée) ; vitest entier.
+
+## Personnes réelles autorisées et moto au numéro 20 (28 déc., PR 275)
+
+Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/personnes-autorisees.md`, `.github/CODEOWNERS`), puis la fusion de la PR 275 : la moto de course reprend la livrée noire et bleue au numéro 20, première ligne de la liste. `moto-livree.test.ts` exige maintenant cette ligne et ces teintes, et plus rien de la livrée de T170. Vu en jeu sur deux vues, moto conduite. Aucun essai de rendu lancé, rien vu sur iPhone.
+
+## T725 : essais de GitHub sur six machines, partagés par durée (28 déc., PR 300)
+
+- Avant, trois lots d'un nombre égal de fichiers : lot 3 de 10 à 19 min, les deux autres de 5 à 8 min. Maintenant `partage` (`client/test/lots.mjs`), d'après `durees-essais.json`.
+- Premier passage à six : cinq lots en 3 à 4 min 30, le cinquième en 15 min 45. `lieu.test.mjs` y contrôlait les 35 lieux en se chargeant, temps que le rapport JSON de vitest ne compte pas ; `durees.mjs` le compte désormais.
+- 98 % de ce temps : `boiteAire` rappelée pour chaque point dans `client/test/lieu/chaine.mjs`. Boîtes gardées (valeurs relues, un essai peut les abîmer sur place) et aires hors de portée écartées d'emblée : 554 s à 75 s ici. Mêmes défauts que l'ancienne version sur 24 catalogues, 23 abîmés au hasard.
+- Suites de rendu non lancées (aucun code du jeu touché).

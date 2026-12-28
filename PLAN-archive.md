@@ -12,6 +12,11 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 28 Dec: T595, connecting streets, all four open: `malesherbes` (PR #285), `pepiniere` (PR #289), `mathurins` (PR #297), `vignon` (this PR; T709, T711, T713, T715, T726), each reviewed once before its merge. Not run: rendering tests, frame time, iPhone, night, two phones. Left: B1031, B1032; redeploy the server.
+- 28 Dec: T725, GitHub's tests on six machines instead of three, shared by measured duration (PR #300), and the `catalogue` rule of `lieu.test.mjs` 554 s to 75 s, same verdicts. No test removed. Not run: rendering tests.
+- 28 Dec: T722, shop names closer to the real ones (PR #296, reviewed; the review's fixes: 22 more names, 12 packs rebuilt, « (réel) » refused on a chain). Not run: rendering tests, whole vitest here, iPhone. Left: INPI check; Carrouf Express stretch of rue d'Amsterdam not drawn.
+- 28 Dec: T723, builds of `madeleine` (73 s to about 30 s) and `royale` (68 s to 20 s) faster: baked shadows compare a point with all the boxes at once (`Ombres.a_l_ombre`), cache remade when the boxes change; packs of the 35 places identical byte for byte. Nothing changes in the game.
+- 28 Dec: T721, secret teleport from the map (long press, confirmation) and the entrances « Concorde Playa » and « Concorde on Ice » on it (PR #293). Not run: rendering tests, iPhone, two phones online. Review by fresh eyes to come after the merge.
 - 28 Dec: T717, several places built at once, `--tours`, hidden-face survey 41 min to 1 min, same bytes; its C loop gave way to T720's Rust one (`fiche.md`, « Commandes »). On this machine `main` does not rebuild the published bytes of at least 7 places (far ground taken from a neighbour).
 - 28 Dec: T716, `lieu.mjs --raccord`: room left for a link, before any drawing (`controle.md`).
 - 28 Dec: T718, orchestration after the Saint-Lazare to Clichy logs: model by task, size of a brief, waits under 3 min 30, compaction near 200k (`docs/lieux/modeles.md`).
@@ -349,6 +354,7 @@ Details of each finished task in `PLAN-archive.md` (`grep -n '^| T7 ' PLAN-archi
 
 ## Log (newest first; one line per finished task or decision: date, who, what)
 
+- 28 Dec, builder, T721 (status `review`, branch `claude/zen-ptolemy-s1p9mc`): the owner's words overturn « No teleport » and « never the secret on the map », for the two entrances only.
 - 27 déc. (checker-merger) : `main` fusionné dans la branche de la rue La Fayette et de la rue de Maubeuge. Numéros de la branche déjà pris par `main`, changés : T627→T710, T628→T711, T629→T712, T630→T713, T631→T714, T632→T715 ; B943→B1010, B948→B1011, B952→B1012, B987→B1013, B988→B1014, B990→B1015, B991→B1016, B992→B1017, B993→B1018, B996→B1019, B997→B1020.
 - 27 Dec, builder, T633 (status `review`, branch `claude/beautiful-fermat-kr9m0u`): OpenCities eaves heights and shop list in the draft tool for new places, credit in `README.md` only; Vendôme trial kept out of Git; detail in `docs/lieux/opencities.md` and `PROGRESS.md`. Not run: whole vitest, any rendering suite.
 
@@ -480,6 +486,8 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 - T26 « camion » view stays ≈ +8 % frame time after the fixes: accepted. The truck itself costs ~0; the extra is 4–5 far-detail people gathered in that one view (same crowd size; the island view got 6 % cheaper). The perf guard still thins the crowd if needed.
 
 ## Tâches terminées
+| T721 | **Secret teleport from the map, and the two entrances on it** (owner, 28 Dec): long press, confirmation; « Concorde Playa » and « Concorde on Ice » badges. `jeu.md`, « Secret teleport » | done | builder-gameplay | PR #293. tsc, targeted vitest; looked at in software Chrome (667 × 375). Left: iPhone; two phones online; no rendering suite run. Pin of a not yet loaded zone is approximate |
+| T722 | **Shop names closer to the real ones** (owner, 28 Dec; Carrouf included): brands 1–2 letters away or a pun, one table in `docs/lieux/commerces.md`; small independents under their real name | done | builder-visual | PR #296, reviewed; then 22 more names corrected, 12 packs rebuilt, signs only. Left: names not checked at the INPI; Carrouf Express is in the table but its stretch of rue d'Amsterdam (`BAS_POSES`, `clichy.py`) has no shops drawn yet |
 | T657 (Vendôme) | **Place Vendôme**, child of `rivoli` (owner, 27 Dec); steps T657 to T660, T690 to T693 | done | orchestrator | `docs/lieux/vendome.md` |
 | T670 | **Louvre pyramids: fixes** (+ B911) | done | builder-gameplay | PROGRESS T670 |
 | T633 | **OpenCities data in the draft tool** (owner, 27 Dec) | done | builder | `docs/lieux/opencities.md`; B929 open |
@@ -1569,4 +1577,5 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | B490 | After T220 (rest of B390): the crowd body's coarse level still starts at 16 m and shows on people who stand (269 pixels in one frame against 11). Measured: 20 to 26 m per person halves it for 1.3 draw calls on average, 4 at most; no coarse level for the ambient crowd costs 1.1, 4 at most, and 1.1 % of triangles (`AMB_TIER`, `concert.ts`) |
 | B41 | After T24: spectators taken out of the concert crowd (punch, kick, takedown, hug, car) are local to each phone, not relayed: another player sees the spectator stay in place, and a remote player's punch on a spectator does nothing on my phone. Relay through the npc path with reserve slots keyed by spectator index if the owner wants it | later |
 | B382 | Multiplayer server: joining and leaving in a loop starves it (each entry replays up to 406 messages; at 189 entries/s from one address an honest phone gets 1.6 snapshots/s instead of 15; memory stays flat and it recovers when the script stops). Fix: a cadence on `bonjour` in `server/prises.ts`, or send the knocked props as one message | T156 review, 24 Dec |
+| B383 | Multiplayer server: the 24 h traffic guard (`server/garde.ts`) also counts HTTP answers, so a loop of plain `GET /health` can lock players out for 24 h. Fix: count sockets only. 500 MB a day is 15 GB a month, over the 5 GB: `TRAFIC_PLEIN` can be lowered in Render without code | T156 review, 24 Dec |
 | B386 | `check --fast` under 1 min: still about 52 s on the Mac, 2m20 to 4m40 on GitHub. Left: computation (`alloc-nuit`, `noel-foule`, `sosies`, `chute-avant`, `alloc-noel`) and imports (8 %). `--isolate=false` on the whole suite hangs (T223); options: pure files only, fewer frames in `jauge-alloc` once the profiler's own objects are filtered out, shards in CI. | |

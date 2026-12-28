@@ -14,6 +14,7 @@ import enseignes_rue as ER
 import facades as FC
 import pieces_luxe  # noqa: F401  (l'orfèvre : ses pièces et son fond entrent dans `pieces_vitrine`)
 import pieces_vitrine as PV
+import rue_pasquier as RP
 from boutiques import ARDOISE, BLANC, NOIR, PIERRE, B
 from enseignes_rue import E
 from silhouettes import teinte
@@ -54,19 +55,19 @@ def f_affiches(t):
 PV.FONDS.update({'f-affiches': ((236, 228, 208), (236, 228, 208), f_affiches)})
 ER.RUE.update({
     # rive sud, de la rue Tronchet vers la rue Pasquier
-    'mt-provence': E('FRANK PROVENCE', ER.PIERRE, (124, 96, 52), 'plume', 0.17, 0.3, part=0.6), 'mt-piada': E('Piada Nostra', (26, 25, 27), (236, 228, 206), 'plume', 0.18, 0.18, part=0.68),
-    'mt-kochi': E('KOCHIBO', (26, 24, 24), (240, 228, 200), 'baton', 0.2, 0.44, part=0.62), 'mt-coulisses': E('Café des Coulisses', (226, 218, 200), (60, 48, 40), 'plume', 0.17, 0.16),
-    'mt-nusa': E('NUSALIRA', (222, 112, 36), BLANC, 'baton', 0.24, 0.3), 'mt-bol': E('Bol et Baguettes', (58, 62, 68), BLANC, 'main', 0.18, 0.16, 0.14, part=0.66),
-    'mt-greville': E('LE GRÉVILLE', (24, 23, 25), (226, 188, 104), 'plume', 0.18, 0.3, part=0.64), 'mt-ophelie': E('HÔTEL OPHÉLIE', ER.PIERRE, (120, 92, 48), 'plume', 0.18, 0.3, part=0.62),
-    'mt-tavan': E('VENTES TAVAN', (214, 202, 180), (52, 48, 46), 'plume', 0.16, 0.4, part=0.6), 'mt-tavan-dr': E('TAVAN', ROUGE, BLANC, 'plume', 0.22, 0.4, part=0.7),
-    'mt-ecrins': E("ÉCRINS D'ARGENT", (84, 92, 120), (228, 230, 234), 'plume', 0.17, 0.3, part=0.6), 'mt-wicket': E('THE WICKET', (26, 25, 27), (214, 176, 96), 'plume', 0.19, 0.3),
-    'mt-trinitaires': E('HÔTEL DES TRINITAIRES', (214, 214, 208), (52, 52, 58), 'baton', 0.16, 0.26, part=0.6), 'mt-sandwichs': E('SANDWICHS', (228, 218, 196), (150, 40, 36), 'baton', 0.22, 0.24),
+    'mt-provence': E('FRANCK PRÉVOST', ER.PIERRE, (124, 96, 52), 'plume', 0.17, 0.3, part=0.6), 'mt-piada': E('Spezia Piadina', (26, 25, 27), (236, 228, 206), 'plume', 0.18, 0.18, part=0.68),
+    'mt-kochi': E('SHIKOKU', (26, 24, 24), (240, 228, 200), 'baton', 0.2, 0.44, part=0.62), 'mt-coulisses': E('Café du Théâtre', (226, 218, 200), (60, 48, 40), 'plume', 0.17, 0.16),
+    'mt-nusa': E('DJAVA', (222, 112, 36), BLANC, 'baton', 0.24, 0.3), 'mt-bol': E('Bobun', (58, 62, 68), BLANC, 'main', 0.18, 0.16, 0.14, part=0.66),
+    'mt-greville': E('LE GREFFULHE', (24, 23, 25), (226, 188, 104), 'plume', 0.18, 0.3, part=0.64), 'mt-ophelie': E('CORDELIA', ER.PIERRE, (120, 92, 48), 'plume', 0.18, 0.3, part=0.62),
+    'mt-tavan': E('TRAJAN', (214, 202, 180), (52, 48, 46), 'plume', 0.16, 0.4, part=0.6), 'mt-tavan-dr': E('TAVAN', ROUGE, BLANC, 'plume', 0.22, 0.4, part=0.7),
+    'mt-ecrins': E('ERCUIT, RAYNAUT', (84, 92, 120), (228, 230, 234), 'plume', 0.17, 0.3, part=0.6), 'mt-wicket': E('THE CRICKETER', (26, 25, 27), (214, 176, 96), 'plume', 0.19, 0.3),
+    'mt-trinitaires': E('HÔTEL LE MATHURIN', (214, 214, 208), (52, 52, 58), 'baton', 0.16, 0.26, part=0.6),
     # rive nord
-    'mt-allure': E('ALLURE COURSE', (22, 22, 24), BLANC, 'baton', 0.22, 0.2, 0.14, emb=ER.comete, ce=(250, 212, 40)), 'mt-chrysope': E('Chrysope orfèvre', (190, 124, 48), (252, 228, 164), 'plume', 0.18, 0.2, part=0.66),
-    'mt-pharmacie': E('PHARMACIE', (44, 58, 50), BLANC, 'baton', 0.2, 0.3), 'mt-canberra': E('HÔTEL CANBERRA OPÉRA', (232, 226, 212), (40, 44, 60), 'baton', 0.16, 0.24, part=0.6),
+    'mt-allure': E('I-RUNE', (22, 22, 24), BLANC, 'baton', 0.22, 0.2, 0.14, emb=ER.comete, ce=(250, 212, 40)), 'mt-chrysope': E('Chrysalia', (190, 124, 48), (252, 228, 164), 'plume', 0.18, 0.2, part=0.66),
+    'mt-pharmacie': E('PHARMACIE', (44, 58, 50), BLANC, 'baton', 0.2, 0.3), 'mt-canberra': E('REST WESTERN', (232, 226, 212), (40, 44, 60), 'baton', 0.16, 0.24, part=0.6),
     # rue de l'Arcade
-    'mt-encrier': E("L'Encrier", (36, 98, 106), (240, 230, 204), 'main', 0.18, 0.14, 0.16, part=0.68), 'mt-nouilles': E('NOUILLES & PERLES', (24, 22, 24), (244, 130, 170), 'baton', 0.18, 0.2, part=0.6),
-    # les théâtres : le monument garde son nom, l'autre n'a que son métier ; la plaque de rue
+    'mt-encrier': E("Plume & Bille", (36, 98, 106), (240, 230, 204), 'main', 0.18, 0.14, 0.16, part=0.68), 'mt-nouilles': E('MIAN BAR', (24, 22, 24), (244, 130, 170), 'baton', 0.18, 0.2, part=0.6),
+    # les théâtres : le premier garde son vrai nom (T722, T724), l'autre n'a que son métier ; la plaque de rue
     'th-mathurins': E('Les Mathurins', ENDUIT, CUIVRE, 'main', 0.2, 0.14, 0.24, part=0.74), 'th-lame': E('MATHURINS', TERRE, BLANC, 'baton', 0.24, 0.34, part=0.7),
     'th-michel': E('THÉÂTRE', FRISE, BLANC, 'plume', 0.2, 0.6, part=0.7), 'th-bande': E('THÉÂTRE', ROUGE, BLANC, 'baton', 0.24, 0.34, part=0.7), 'mt-plaque': E('RUE DES MATHURINS', (24, 52, 128), BLANC, 'baton', 0.2, 0.2, part=0.6)})
 BO.BOUTIQUES.update({
@@ -76,30 +77,33 @@ BO.BOUTIQUES.update({
     'mt-greville': B('cafe', 'E', NOIR, 'mt-greville', 1, store=(24, 23, 25), cadre=(206, 170, 92), porte=0.8), 'mt-ophelie': B('hotel', 'E', PIERRE, 'mt-ophelie', pierre=True, cadre=(120, 122, 124), bas=0.3),
     'mt-tavan': B('meubles', 'P', (214, 202, 180), 'mt-tavan', pierre=True, bas=0.9, fond='f-blanc', cadre=(120, 112, 100), porte=0.5), 'mt-ecrins': B('orfevre', 'E', (84, 92, 120), 'mt-ecrins', cadre=(196, 200, 208), bas=0.6, porte=0.85),
     'mt-wicket': B('cafe', 'E', NOIR, 'mt-wicket', 2, cadre=(206, 170, 92), bas=0.9), 'mt-trinitaires': B('hotel', 'E', (198, 198, 192), 'mt-trinitaires', 1, pierre=True, cadre=(40, 40, 44), dr='dr-lune', bas=0.3),
-    'mt-sandwichs': B('pain', 'T', (222, 212, 190), 'mt-sandwichs', 1, cadre=(150, 40, 36), porte=0.2), 'mt-allure': B('sport', 'E', NOIR, 'mt-allure', bas=0.25, pieces=('sport1', 'souliers1', 'sport2', 'souliers2')),
-    'mt-chrysope': B('orfevre', 'T', (190, 124, 48), 'mt-chrysope', 1, cadre=(226, 170, 84), bas=0.9, porte=0.85), 'mt-pharmacie': B('savon', 'T', (150, 196, 62), 'mt-pharmacie', dr='dr-croix', cadre=(236, 240, 232), fond='f-flacons', porte=0.8),
+    'mt-allure': B('sport', 'E', NOIR, 'mt-allure', bas=0.25, pieces=('sport1', 'souliers1', 'sport2', 'souliers2')),
+    'mt-chrysope': B('orfevre', 'T', (190, 124, 48), 'mt-chrysope', 1, cadre=(226, 170, 84), bas=0.9, porte=0.85), 'mt-pharmacie': B('savon', 'T', (150, 196, 62), 'mt-pharmacie', cadre=(236, 240, 232), fond='f-flacons', porte=0.8),
     'mt-canberra': B('hotel', 'E', (226, 220, 206), 'mt-canberra', 2, pierre=True, cadre=(60, 60, 64), bas=0.3),
     'mt-encrier': B('bazar', 'T', (36, 98, 106), 'mt-encrier', cadre=(232, 222, 196), pieces=('papiers', 'piles1')), 'mt-nouilles': B('tables', 'T', NOIR, 'mt-nouilles', 3, cadre=(236, 120, 160)),
     'th-mathurins': B('hotel', 'P', (132, 44, 36)), 'th-michel': B('hotel', 'P', (92, 26, 30), rang0=1)})
 BO.BOUTIQUES['mt-rdc'] = B('hotel', 'P', PIERRE)
 THEATRES = ('th-mathurins', 'th-michel')
 PROPRES = (*THEATRES, 'mt-rdc')                                                   # dessinés ici, pas par `boutiques.py`
-GRANDES = {'th-mathurins': 48, 'th-lame': 40, 'th-michel': 40, 'th-bande': 40, 'mt-tavan-dr': 32, 'mt-plaque': 18}      # texels de haut des noms hors boutique
+GRANDES = {'th-mathurins': 48, 'th-lame': 40, 'th-michel': 40, 'th-bande': 40, 'mt-tavan-dr': 32, 'mt-plaque': 18, 'mt-plaque-p': 18, 'mt-lancelot': 32}      # texels de haut des noms hors boutique
 
 
 class Boutiques(BO.Boutiques):
     """Les commerces de la rue et ses deux théâtres, sur la feuille des boutiques."""
     def __init__(self, V, O, liste, passage=False, arcades=(), plus=None):
         V.renvoi = tuple(v * RENVOI_RUE for v in FC.RENVOI)
-        super().__init__(V, O, liste, passage, arcades, {**(plus or {}), 'f-affiches': PV.pieces()['f-affiches'], **{'ens-' + n: (np.asarray(ER.peindre(n, h)), 1, 1, None) for n, h in GRANDES.items()}})
+        super().__init__(V, O, liste, passage, arcades, {**(plus or {}), 'dr-croix': (np.asarray(ER.drapeau('dr-croix', BO.COTE_DR)), 0.6, 0.6, None), 'f-affiches': PV.pieces()['f-affiches'], **{'ens-' + n: (np.asarray(ER.peindre(n, h)), 1, 1, None) for n, h in GRANDES.items()}})
 
     def poser(self, g, vides, pierre):
         super().poser(g, [q for q in vides if q[3] not in PROPRES], pierre); x0, y0, x1, y1, nx, ny = g
         F = BO.Devanture(self.E[1 if nx * BO.VERS_SOLEIL[0] + ny * BO.VERS_SOLEIL[1] > 0.3 else -1], (x0, y0), (x1, y1), self); t = (y1 - y0) / F.L; self.ouest = 1 if t > 0 else -1
         for s0, s1, h, cle in vides:
             if cle in THEATRES: (self.mathurins if cle == 'th-mathurins' else self.michel)(F, s0, s1, h, pierre)
-            if cle == 'mt-rdc': self.rdc(F, s0, s1, h, pierre, -1 if nx > 0 else 1, lambda y: (y - y0) / t)
+            if cle == 'mt-rdc': self.rdc(F, s0, s1, h, pierre, *((-1 if nx > 0 else 1, lambda y: (y - y0) / t) if abs(t) > 0.5 else ('p', lambda s: s)))
             if cle == 'mt-tavan': self.lame(F, s0 + 0.35 if t > 0 else s1 - 0.35, 0.22, 4.3, 2.6, 'mt-tavan-dr', ROUGE)
+        if abs(t) < 0.5 and F.L > 60:                                            # T710 : la façade de la rue Pasquier, `s` depuis le boulevard : bannière du maroquinier, plaques de rue
+            self.lame(F, 46.6, 0.22, 5.2, 3.4, 'mt-lancelot', NUIT); z = max((q[2] for q in vides), default=3.9) + 0.3
+            for s in (1.2, F.L - 1.2): F.pan(s - 0.42, s + 0.42, z - 0.04, z + 0.34, 0.03, (34, 92, 70)); F.noms(s - 0.38, s + 0.38, z, z + 0.3, 0.045, 'mt-plaque-p', min(0.72, ER.prop('mt-plaque-p') * 0.3))
         if abs(t) < 0.9: return
         for cote, y in PLAQUES:                                                  # plaque de rue émaillée, au-dessus du bandeau des boutiques d'angle
             s = (y - y0) / t
@@ -133,7 +137,7 @@ class Boutiques(BO.Boutiques):
     def rdc(self, F, s0, s1, H, pierre, cote, loc):
         """Rez-de-chaussée sans commerce, d'après photos : mur de pierre de la maison, fenêtres à grille de fer tous les 2,9 m, et les portes de `PORTES`
         (porte cochère à panneaux, grille de fer forgé, entrée de garage, rideau)."""
-        els = sorted((loc(y), genre, hw, c) for r, y, genre, hw, c in PORTES if r == cote and s0 + hw + 0.2 < loc(y) < s1 - hw - 0.2); trous = []; x = s0
+        els = sorted((loc(y), genre, hw, c) for r, y, genre, hw, c in (*PORTES, *(('p', *q) for q in RP.PORTES)) if r == cote and s0 + hw + 0.2 < loc(y) < s1 - hw - 0.2); trous = []; x = s0
         for m, genre, hw, c in els + [(s1, None, 0.0, None)]:
             a = m - hw; L = a - x; n = int((L - 0.5) // 2.9)
             for k in range(n): e = x + L * (k + 0.5) / n; trous.append((e - 0.58, e + 0.58, 1.05, min(3.1, H - 0.7), 'fenetre', None))
@@ -233,7 +237,8 @@ class Mathurins(BR.Brouillon):
     """Constructeur du lieu (`paquet.constructeur`) : le brouillon de rue, et ce que la rue des Mathurins a en propre. Repère : x en travers (le nord
     positif), y le long de l'axe depuis la rue Tronchet."""
     def __init__(self, nom, fiche, d):
-        super().__init__(nom, fiche, d)
+        super().__init__(nom, fiche, RP.trier(d))
+        for q in self.st.get('bordures_aussi', []): self.p.chaussee |= self.p.chaussee_aux_bordures(*q)     # T710 : la rue Pasquier, que ses bordures séparent de la nôtre
         self.F.renvoi = self.FA.P.renvoi = tuple(v * RENVOI_RUE for v in FC.RENVOI)
 
     def le_long(self, pas, retrait, dec=0.0, mini=14.0, principal=True):
@@ -241,8 +246,11 @@ class Mathurins(BR.Brouillon):
         return [] if (retrait, dec) == (0.45, 2.0) else super().le_long(pas, retrait, dec, mini, principal)
 
     def meubler_rue(self):
+        self.assises = []
         for a, b in TERRASSES: self.terrasse(a, b)
-        super().meubler_rue(); p = self.p; libre = lambda x, y: self.ok(x, y, 0.12) and any(BR.PLN.dans_boite(q, x, y) for q in self.aire[:1])
+        for x, y in self.assises:
+            if self.ok(x, y, 0.2, self.p.eau) and self.devant(x, y, math.pi): self.poser('chaise', x, y, math.pi, 0.3, 0.86, 'zone-chaise', ombre=(0.24, 0.24, 0.8, 0.5)); self.degager(x, y, math.pi)
+        RP.meubler(self); super().meubler_rue(); p = self.p; libre = lambda x, y: self.ok(x, y, 0.12) and any(BR.PLN.dans_boite(q, x, y) for q in self.aire[:1])
         for y in np.arange(3.0, 204.0, POTELETS):                                # file continue sur la bordure nord, coupée par la rue de l'Arcade
             if not 159.5 < y < 172.5 and libre(2.5, y): self.R.potelet(2.5, float(y)); self.prendre(2.5, float(y), 0.12)
         for y in (1.2, 146.2, 148.8, 151.4, 154.0, 156.6, 159.2, 172.6, 183.4, 204.5):     # rive sud : aux angles et devant l'orfèvre
@@ -259,17 +267,19 @@ class Mathurins(BR.Brouillon):
     def terrasse(self, y0, y1):
         """Terrasse d'été : un plancher de bois sur la file de stationnement, clos de deux lisses côté chaussée et aux bouts, ouvert sur le trottoir ; des
         tables à deux chaises, un bac planté à chaque bout. Un seul solide : on la contourne."""
-        F = self.F; x0, x1 = -3.04, -1.3; zs = 0.14; F.bloc(x0, y0, x1, y1, 0.0, zs, BOIS, 'hsne')
-        for z in (0.5, 0.92): F.bloc(x1 - 0.05, y0, x1, y1, z, z + 0.13, LISSE, 'hboe'); [F.bloc(x0 + 0.6, y - 0.025, x1, y + 0.025, z, z + 0.13, LISSE, 'hbsn') for y in (y0 + 0.025, y1 - 0.025)]
+        F = self.F; x0, x1 = -2.62, -1.3; zs = 0.14; F.bloc(x0, y0, x1, y1, 0.0, zs, BOIS, 'hsne')
+        for z in (0.5, 0.92): F.bloc(x1 - 0.05, y0, x1, y1, z, z + 0.13, LISSE, 'hboe'); [F.bloc(x0 + 0.3, y - 0.025, x1, y + 0.025, z, z + 0.13, LISSE, 'hbsn') for y in (y0 + 0.025, y1 - 0.025)]
         n = max(2, round((y1 - y0) / 1.5))
         for k in range(n + 1): y = y0 + 0.04 + (y1 - y0 - 0.08) * k / n; F.bloc(x1 - 0.09, y - 0.04, x1 - 0.01, y + 0.04, zs, 1.1, BOIS, 'hsnoe')
         for y in (y0 + 0.3, y1 - 0.3): F.bloc(x0 + 0.08, y - 0.26, x0 + 0.6, y + 0.26, zs, 0.62, BOIS, 'hsnoe'); F.bloc(x0 + 0.12, y - 0.22, x0 + 0.56, y + 0.22, 0.62, 1.2, VERT, 'hsnoe')
-        m = int((y1 - y0 - 1.3) // 1.75); c = (x0 + x1) / 2 + 0.2
+        m = int((y1 - y0 - 1.3) // 1.75); c = (x0 + x1) / 2 + 0.05
         for k in range(m):
             y = (y0 + y1) / 2 + (k - (m - 1) / 2) * 1.75; F.bloc(c - 0.3, y - 0.3, c + 0.3, y + 0.3, zs + 0.7, zs + 0.74, PLATEAU, 'hbsnoe'); F.bloc(c - 0.04, y - 0.04, c + 0.04, y + 0.04, zs, zs + 0.7, FER, 'snoe')
             for g in (-1, 1): e = y + g * 0.58; F.bloc(c - 0.19, e - 0.19, c + 0.19, e + 0.19, zs + 0.42, zs + 0.46, LISSE, 'hbsnoe'); F.bloc(c - 0.15, e - 0.15, c + 0.15, e + 0.15, zs, zs + 0.42, FER, 'snoe'); F.bloc(c - 0.19, e + g * 0.17, c + 0.19, e + g * 0.2, zs + 0.46, zs + 0.88, LISSE, 'hsnoe')
         self.solide((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, 'zone-borne', 1.1)
-        for y in np.arange(y0, y1 + 0.1, 0.8): self.prendre((x0 + x1) / 2, float(y), 1.0)
+        for y in np.arange(y0, y1 + 0.1, 0.8): self.prendre((x0 + x1) / 2, float(y), 0.62)
+        for k in range(max(1, int((y1 - y0) // 3))):                              # T710 : de vraies chaises, au bord du trottoir, dos à la terrasse : on s'y assied, le devant reste libre
+            y = y0 + (y1 - y0) * (k + 0.5) / max(1, int((y1 - y0) // 3)); self.assises.append((x0 - 0.3, float(y)))
 
     def console(self, cote, y):
         """Lanterne de façade : la rue n'a pas de mâts. Platine au mur, bras, lanterne à quatre glaces sous son chapeau."""
@@ -289,4 +299,10 @@ class Mathurins(BR.Brouillon):
 
     def garees(self):
         """Pas de voiture garée là où une terrasse a pris la file."""
-        return [q for q in super().garees() if not any(a - 3.4 < q[1] < b + 3.4 for a, b in TERRASSES)]
+        L = [q for q in super().garees() if not any(a - 3.4 < q[1] < b + 3.4 for a, b in TERRASSES)]
+        # T710 : contre la bordure sud (x -3,1 à -3,3) ; pas entre 130 et 152 m, où le trottoir avance jusqu'à x -1,3 et où deux voitures tenaient la
+        # seule file ; les trois dernières au pas de 5,4 m (deux se chevauchaient)
+        file = [[-2.05, *q[1:]] for q in L if abs(q[0]) < 3 and q[1] < 205 and not 130 < q[1] < 152]; bout = [q for q in file if 180 < q[1] < 200]
+        for q, y in zip(bout, (185.0, 190.4, 195.8)): q[1] = y
+        L = file + [q for q in L if abs(q[0]) >= 3 or q[1] >= 205]
+        return L + [[round(x, 2), round(y, 2), round(h, 4), i % 2, BR.GARE[(i * 5 + 2) % len(BR.GARE)]] for i, (x, y, h) in enumerate(RP.garees(self))]

@@ -6,6 +6,7 @@ import { ROT_DEG } from '@shared/map-data';
 import { STAGE } from '@shared/concert';
 import { TRUCK } from '@shared/camion';
 import { LOOP } from '@shared/looping';
+import { ARRET, CABINES, devantPorte, GIVREE, SECRETE } from '@shared/passage';
 import { hypot } from '@shared/maths';
 import { ALPHABET, FOND } from './carte-data';
 
@@ -37,6 +38,14 @@ function dansBoite([bx, by, w, h, a = 0]: readonly number[], x: number, y: numbe
   const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180);
   return Math.abs((x - bx) * c + (y - by) * s) <= w && Math.abs((y - by) * c - (x - bx) * s) <= h;
 }
+/** T721 (owner, 28 déc.) : les deux entrées secrètes montrées sur la carte, chacune devant SA porte. Rien d'autre du secret n'y est. */
+export const ENTREES = [['playa', 'Concorde Playa', SECRETE], ['patin', 'Concorde on Ice', GIVREE]] as const;
+export const porteDe = (signe: string): { t: string; x: number; y: number; h: number } | null => {
+  const e = ENTREES.find(q => q[0] === signe); if (!e) return null;
+  const c = CABINES[e[2]]; return { t: e[1], ...devantPorte(c, ARRET), h: c.h + Math.PI };
+};
+/** Teinte du rond d'un repère (les autres : encre). */
+export const TEINTES: Record<string, string> = { playa: '#c2491d', patin: '#1f6fb5' };
 /** Signes des repères : tracés sur une grille de 24, comme jeu/icones.ts. */
 export const SIGNES: Record<string, string> = {
   concert: 'M9 17V6l9-2v11M9 9l9-2M4.5 17a2.25 2.25 0 1 0 4.5 0 2.25 2.25 0 1 0-4.5 0M13.5 15a2.25 2.25 0 1 0 4.5 0 2.25 2.25 0 1 0-4.5 0',
@@ -46,10 +55,12 @@ export const SIGNES: Record<string, string> = {
   pyramide: 'M12 4 2.5 19.5h19zM7.25 11.75 12 19.5l4.75-7.75zM12 4v7.75',
   gare: 'M7 3.5h10a2 2 0 0 1 2 2v9a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 14.5v-9a2 2 0 0 1 2-2zM5 11h14M8.5 14h.1M15.5 14h.1M8.5 17 6 21M15.5 17l2.5 4',
   boucle: 'M2.5 19h19M12 19a7 7 0 1 1 5-2.2M12 19c4 0 6.5-.5 9-3',
+  playa: 'M12 21c0-5 0-8 1-11M13 10C10 6 6 7 4 10M13 10c-1-5-5-6-7-5M13 10c2-4 5-5 7-3M13 10c3-1 6 1 6 4M5 21h14',
+  patin: 'M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4 12 6.5 14.5 4M9.5 20l2.5-2.5 2.5 2.5',
 };
 export interface Lieu { boites: BoiteCat[]; jardin: boolean; ouvert: boolean; noms: Nom[]; dessin: [string, ...number[]][] }
 /** Nom ou repère à écrire : p, son point ; demi, la demi-largeur (m) de ce qui l'entoure (assez grand : le nom s'écrit dessus). */
-export interface Nom { t: string; p: Pt; demi: number; signe?: string; gris?: boolean }
+export interface Nom { t: string; p: Pt; demi: number; signe?: string; gris?: boolean; /** T721 : ce repère a toujours son nom, au besoin au bout d'un trait. */ tenu?: boolean }
 
 /** La place, puis chaque zone du catalogue. `ouvre` : faux pour une zone que ce serveur ne connaît pas encore (elle reste grise). */
 export function lieux(zones: readonly ZoneCat[], ouvre: (z: ZoneCat) => boolean = () => true): Lieu[] {
@@ -59,7 +70,8 @@ export function lieux(zones: readonly ZoneCat[], ouvre: (z: ZoneCat) => boolean 
   const signe = ([s, t, x, y]: [string, string, number, number]): Nom => ({ t, p: versNord(x, y), demi: 0, signe: s });
   const place: BoiteCat[] = [[0, 0, PLACE.halfW, PLACE.halfH]];
   return [{ boites: place, jardin: false, ouvert: true, dessin: [], noms: [nom(place)(['Place de la Concorde', 0, 0]),
-    signe(['concert', 'Concert', STAGE.x, STAGE.y]), signe(['crepes', 'Crêpes', TRUCK.x, TRUCK.y]), signe(['boucle', 'Loopings', LOOP.x, LOOP.y])] },
+    signe(['concert', 'Concert', STAGE.x, STAGE.y]), signe(['crepes', 'Crêpes', TRUCK.x, TRUCK.y]), signe(['boucle', 'Loopings', LOOP.x, LOOP.y]),
+    ...ENTREES.map(([s, t]) => { const p = porteDe(s)!; return { ...signe([s, t, p.x, p.y]), tenu: true }; })] },
   ...zones.map(z => ({ boites: z.aire, jardin: !!z.carte.jardin, ouvert: ouvre(z), dessin: z.carte.dessin ?? [], noms: [...z.carte.noms.map(nom(z.aire)), ...(z.carte.reperes ?? []).map(signe)] }))];
 }
 
@@ -140,7 +152,7 @@ const ANNEAU = 11;
 const ECART = 20;
 /** Les colonnes de `serre` : à mi-chemin des deux échelles, avec une marge pour qu'un doigt qui tremble n'y bascule pas. */
 export const serrer = (k: number, pres: number, tout: number, avant: boolean): boolean => k < Math.sqrt(pres * tout) * (avant ? 1.04 : 0.96);
-export type Choix = Map<Nom, { c: number; s: number }>;
+export type Choix = Map<Nom, { c: number; s: number; t?: number }>;
 /** Place les noms sans qu'ils se touchent, dans l'ordre donné : au milieu s'il y a la place, sinon à droite, à gauche, dessous, dessus ; à défaut plus loin à droite ou à gauche, au bout d'un trait.
  *  Un repère dont le point est pris va à côté, au bout d'un trait. `serre` (tout Paris) : les lieux se touchent, leurs noms se rangent
  *  en deux colonnes, à l'ouest et à l'est, du nord au sud, chacun au bout d'un trait ; pas de repère. `gens` [x, y, rayon] : ma flèche, puis les
@@ -172,7 +184,7 @@ export function placer(noms: readonly Nom[], v: Vue, large: (n: Nom) => number, 
     if (c < 0 && !r && !nom.gris && a !== ANNEAU) choisir([9, 10]);
     // un nom sans place le note aussi : sans cela il revenait sans marge, et clignotait avec ses voisins sous un doigt qui tremble
     // pour un nom, `s` retient sa case de la seconde passe (+1 ; 0 : aucune), même quand un côté est repris entre-temps
-    avant.set(nom, { c, s: r ? s : avant.get(nom)?.s ?? 0 }); if (c < 0 && !r) return;
+    avant.set(nom, { c, s: r ? s : avant.get(nom)?.s ?? 0, t: avant.get(nom)?.t }); if (c < 0 && !r) return;
     const b = c < 0 ? [x, y, x, y] : boite(c); if (c >= 0) pris.push(b);
     out.push({ nom, x: b[0], y: (b[1] + b[3]) / 2, w: b[2] - b[0], c, r });
   };
@@ -214,8 +226,8 @@ export function placer(noms: readonly Nom[], v: Vue, large: (n: Nom) => number, 
     }).forEach(q => nommer(...q));
     // T669 : la carte va jusqu'à la place de Clichy, les lieux se touchent. Un nom sans place (ou qu'un rond a effacé) va au plus près qui soit
     // libre, au bout d'un trait (côté `ANNEAU`) ; après les repères, qui gardent ainsi la leur.
-    villes.filter(n => !out.some(p => p.nom === n)).forEach(nom => {
-      const x = nom.p[0] * k, y = -nom.p[1] * k, w = large(nom), h = corps(nom) * 0.62, a = avant.get(nom)!;
+    const ecarte = (nom: Nom, x: number, y: number): number[] | null => {
+      const w = large(nom), h = corps(nom) * 0.62, a = avant.get(nom)!;
       // seize directions, de plus en plus loin, l'ouest et le haut d'abord (les lieux montent vers l'ouest ; le bas à droite est au bouton)
       const boite = (i: number): number[] => {
         const q = i % 16, t = Math.PI + (q & 1 ? (q + 1) / 2 : -q / 2) * Math.PI / 8, r = 18 + 13 * Math.floor(i / 16), c = Math.cos(t), X = x + r * c - w * (c > 0.3 ? 0 : c < -0.3 ? 1 : 0.5), Y = y + r * Math.sin(t) - h;
@@ -223,13 +235,21 @@ export function placer(noms: readonly Nom[], v: Vue, large: (n: Nom) => number, 
       };
       const va = (b: number[], m: number) => libre([b[0] - m, b[1] - m / 2, b[2] + m, b[3] + m / 2], 5) && ronds.every(q => hypot(q[0] - Math.max(b[0], Math.min(b[2], q[0])), q[1] - Math.max(b[1], Math.min(b[3], q[1]))) >= q[2]);
       // la case tenue se garde jusqu'à 2 px de recouvrement : un doigt qui tremble ne la fait pas changer
-      let s = a.s && va(boite(a.s - 1), -2) ? a.s - 1 : -1;
+      const tenue = nom.signe ? a.t : a.s;
+      let s = tenue && va(boite(tenue - 1), -2) ? tenue - 1 : -1;
       // dans le cadre d'ouverture et hors de ses boutons (`champ`) : toujours pour un lieu de ce cadre, si possible pour les autres
       for (let i = 0; s < 0 && i < 24 * LOIN; i++) if (va(boite(i), 3) && permis(boite(i))) s = i;
       for (let i = 0; s < 0 && !(champ && dansChamp(champ, nom.p)) && i < 16 * LOIN; i++) if (va(boite(i), 3)) s = i;
-      avant.set(nom, { c: s < 0 ? -1 : ANNEAU, s: s + 1 }); if (s < 0) return;
-      const b = boite(s); pris.push(b); out.push({ nom, x: b[0], y: (b[1] + b[3]) / 2, w, c: ANNEAU });
+      avant.set(nom, nom.signe ? { c: s < 0 ? -1 : ANNEAU, s: a.s, t: s + 1 } : { c: s < 0 ? -1 : ANNEAU, s: s + 1 }); if (s < 0) return null;
+      const b = boite(s); pris.push(b); return b;
+    };
+    villes.filter(n => !out.some(p => p.nom === n)).forEach(nom => {
+      const b = ecarte(nom, nom.p[0] * k, -nom.p[1] * k); if (b) out.push({ nom, x: b[0], y: (b[1] + b[3]) / 2, w: b[2] - b[0], c: ANNEAU });
     });
+    // T721 : une entrée sans nom à côté de son rond l'écrit au plus près libre, relié au rond
+    for (const p of out) if (p.nom.tenu && p.c < 0) {
+      const b = ecarte(p.nom, ...p.r!); if (b) Object.assign(p, { x: b[0], y: (b[1] + b[3]) / 2, w: b[2] - b[0], c: ANNEAU });
+    }
   }
   noms.forEach(n => { if (n.gris) nommer(n); });
   return out;

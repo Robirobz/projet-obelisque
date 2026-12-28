@@ -16,7 +16,10 @@ CAPITALES = {**BASE,
     'K': (0.6, [[(0, 0), (0, 1)], [(0.58, 1), (0, 0.42)], [(0.2, 0.6), (0.6, 0)]]), 'M': (0.84, [[(0, 0), (0.06, 1), (0.42, 0.2), (0.78, 1), (0.84, 0)]]), 'Q': (0.96, [arc(0.48, 0.5, 0.48, 0.5, 0, 360), [(0.58, 0.24), (0.94, -0.08)]]),
     'U': (0.66, [[(0, 1), (0, 0.32)] + arc(0.33, 0.32, 0.33, 0.32, 180, 360) + [(0.66, 1)]]), 'V': (0.72, [[(0, 1), (0.36, 0), (0.72, 1)]]), 'W': (1.06, [[(0, 1), (0.27, 0), (0.53, 0.86), (0.79, 0), (1.06, 1)]]), 'X': (0.66, [[(0, 1), (0.66, 0)], [(0.66, 1), (0, 0)]]),
     'Z': (0.62, [[(0, 1), (0.6, 1), (0, 0), (0.62, 0)]]), 'Ç': (0.8, [arc(0.46, 0.5, 0.46, 0.5, 45, 315), [(0.48, 0), (0.5, -0.1), (0.4, -0.2)]]), '&': (0.74, [[(0.74, 0), (0.17, 0.66)] + arc(0.32, 0.79, 0.18, 0.21, 215, -40) + arc(0.27, 0.27, 0.27, 0.27, 115, 335) + [(0.7, 0.48)]]), '-': (0.3, [[(0, 0.45), (0.3, 0.45)]]), "'": (0.06, [[(0.06, 1), (0, 0.76)]]),
-    '.': (0.0, [[(0, 0.02), (0, 0.0)]]), '1': (0.2, [[(0, 0.8), (0.2, 1), (0.2, 0)]]), '9': (0.5, [arc(0.25, 0.72, 0.25, 0.28, 0, 360), [(0.5, 0.72), (0.34, 0)]]), '2': (0.52, [arc(0.25, 0.73, 0.25, 0.27, 160, -35) + [(0, 0), (0.52, 0)]])}
+    '.': (0.0, [[(0, 0.02), (0, 0.0)]]), '1': (0.2, [[(0, 0.8), (0.2, 1), (0.2, 0)]]), '9': (0.5, [arc(0.25, 0.72, 0.25, 0.28, 0, 360), [(0.5, 0.72), (0.34, 0)]]), '2': (0.52, [arc(0.25, 0.73, 0.25, 0.27, 160, -35) + [(0, 0), (0.52, 0)]]),
+    '0': (0.6, [arc(0.3, 0.5, 0.3, 0.5, 0, 360)]), '3': (0.52, [arc(0.25, 0.75, 0.25, 0.25, 150, -80), arc(0.25, 0.26, 0.27, 0.26, 85, -150)]), ',': (0.04, [[(0.06, 0.03), (0, -0.16)]]),
+    '4': (0.56, [[(0.42, 0), (0.42, 1), (0, 0.28), (0.56, 0.28)]]), '5': (0.52, [[(0.46, 1), (0.08, 1), (0.04, 0.54)] + arc(0.25, 0.31, 0.27, 0.31, 125, -150)]), '6': (0.52, [arc(0.26, 0.29, 0.26, 0.29, 0, 360), [(0.02, 0.33), (0.2, 0.8), (0.38, 1)]]),
+    '7': (0.5, [[(0, 1), (0.5, 1), (0.16, 0)]]), '8': (0.52, [arc(0.26, 0.76, 0.22, 0.24, 0, 360), arc(0.26, 0.27, 0.26, 0.27, 0, 360)]), '!': (0.0, [[(0, 1), (0, 0.3)], [(0, 0.02), (0, 0)]])}
 # bas de casse, hauteur d'x 0,62
 MINUSCULES = {
     'a': (0.52, [arc(0.26, 0.31, 0.26, 0.31, 40, 330), [(0.5, 0.62), (0.5, 0)]]), 'b': (0.52, [[(0, 1), (0, 0)], arc(0.26, 0.31, 0.26, 0.31, 180, -180)]), 'c': (0.48, [arc(0.28, 0.31, 0.28, 0.31, 48, 312)]), 'd': (0.52, [arc(0.26, 0.31, 0.26, 0.31, 0, 360), [(0.52, 1), (0.52, 0)]]),
@@ -25,13 +28,16 @@ MINUSCULES = {
     'l': (0.0, [[(0, 1), (0, 0)]]), 'm': (0.76, [[(0, 0.62), (0, 0)], [(0, 0.4)] + arc(0.19, 0.43, 0.19, 0.19, 180, 0) + [(0.38, 0)], [(0.38, 0.4)] + arc(0.57, 0.43, 0.19, 0.19, 180, 0) + [(0.76, 0)]]), 'n': (0.46, [[(0, 0.62), (0, 0)], [(0, 0.36)] + arc(0.23, 0.39, 0.23, 0.23, 180, 0) + [(0.46, 0)]]),
     'o': (0.56, [arc(0.28, 0.31, 0.28, 0.31, 0, 360)]), 'p': (0.52, [[(0, 0.62), (0, -0.3)], arc(0.26, 0.31, 0.26, 0.31, 180, -180)]), 'q': (0.52, [arc(0.26, 0.31, 0.26, 0.31, 0, 360), [(0.52, 0.62), (0.52, -0.3)]]), 'r': (0.3, [[(0, 0.62), (0, 0)], [(0, 0.36)] + arc(0.23, 0.38, 0.23, 0.24, 180, 65)]),
     's': (0.36, [arc(0.18, 0.46, 0.17, 0.16, 35, 260) + arc(0.18, 0.155, 0.18, 0.155, 80, -145)]), 't': (0.32, [[(0.12, 0.88), (0.12, 0.16)] + arc(0.27, 0.16, 0.15, 0.16, 180, 290), [(0, 0.62), (0.3, 0.62)]]), 'u': (0.46, [[(0, 0.62), (0, 0.23)] + arc(0.23, 0.23, 0.23, 0.23, 180, 360) + [(0.46, 0.62)], [(0.46, 0.62), (0.46, 0)]]),
-    'v': (0.48, [[(0, 0.62), (0.24, 0), (0.48, 0.62)]]), 'w': (0.74, [[(0, 0.62), (0.19, 0), (0.37, 0.52), (0.55, 0), (0.74, 0.62)]]), 'x': (0.46, [[(0, 0.62), (0.46, 0)], [(0.46, 0.62), (0, 0)]]), 'y': (0.48, [[(0, 0.62), (0.25, 0.02)], [(0.48, 0.62), (0.16, -0.28)]]), 'z': (0.44, [[(0, 0.62), (0.42, 0.62), (0, 0), (0.44, 0)]])}
-ACCENTS = {'é': ('e', 1), 'è': ('e', -1), 'ê': ('e', 0), 'â': ('a', 0), 'ô': ('o', 0), 'î': ('i', 0), 'û': ('u', 0), 'É': ('E', 1), 'È': ('E', -1), 'Ê': ('E', 0), 'Ô': ('O', 0), 'Â': ('A', 0), 'À': ('A', -1), 'à': ('a', -1)}
+    'v': (0.48, [[(0, 0.62), (0.24, 0), (0.48, 0.62)]]), 'w': (0.74, [[(0, 0.62), (0.19, 0), (0.37, 0.52), (0.55, 0), (0.74, 0.62)]]), 'x': (0.46, [[(0, 0.62), (0.46, 0)], [(0.46, 0.62), (0, 0)]]), 'y': (0.48, [[(0, 0.62), (0.25, 0.02)], [(0.48, 0.62), (0.16, -0.28)]]), 'z': (0.44, [[(0, 0.62), (0.42, 0.62), (0, 0), (0.44, 0)]]),
+    'ç': (0.48, [arc(0.28, 0.31, 0.28, 0.31, 48, 312), [(0.3, 0), (0.32, -0.08), (0.24, -0.17)]])}
+ACCENTS = {'é': ('e', 1), 'è': ('e', -1), 'ê': ('e', 0), 'â': ('a', 0), 'ô': ('o', 0), 'î': ('i', 0), 'û': ('u', 0), 'É': ('E', 1), 'È': ('E', -1), 'Ê': ('E', 0), 'Ô': ('O', 0), 'Â': ('A', 0), 'À': ('A', -1), 'à': ('a', -1), 'ù': ('u', -1), 'Ù': ('U', -1), 'Î': ('I', 0), 'Û': ('U', 0),
+           'ï': ('i', 2), 'ä': ('a', 2), 'ö': ('o', 2), 'ü': ('u', 2), 'ë': ('e', 2), 'Ï': ('I', 2), 'Ä': ('A', 2), 'Ö': ('O', 2), 'Ü': ('U', 2), 'Ë': ('E', 2)}
 
 
 def glyphe(c):
     if c not in ACCENTS: return MINUSCULES.get(c) or CAPITALES[c]
     b, s = ACCENTS[c]; w, Q = MINUSCULES.get(b) or CAPITALES[b]; z = 0.76 if b in MINUSCULES else 1.1; m = w / 2 + 0.02
+    if s == 2: return max(w, 0.24), [*([[(x + max(0.0, 0.12 - w / 2), y) for x, y in q] for q in (Q[:1] if b == 'i' else Q)]), *[[(max(w, 0.24) / 2 + k, z + 0.08), (max(w, 0.24) / 2 + k, z + 0.1)] for k in (-0.12, 0.12)]]
     a = [(m - 0.13, z), (m, z + 0.13), (m + 0.13, z)] if s == 0 else [(m - 0.07 * s, z), (m + 0.07 * s, z + 0.15)]
     return w, [*(Q[:1] if b == 'i' else Q), a]
 
@@ -55,10 +61,10 @@ def ecrire(d, x, y, h, texte, c, e=0.12, esp=0.3, genre='baton', pente=0.0):
 
 
 # ------------------------------------------------------------------ emblèmes, tous à nous : (dessin, x et y du milieu, taille, couleur, fond)
-def baleine(d, x, y, t, c, f):
-    d.pieslice([x - t * 0.5, y - t * 0.3, x + t * 0.3, y + t * 0.5], 0, 180, fill=c); d.polygon([(x - t * 0.5, y + t * 0.11), (x - t * 0.36, y - t * 0.12), (x - t * 0.04, y - t * 0.14), (x + t * 0.3, y + t * 0.11)], fill=c)
-    d.polygon([(x + t * 0.14, y + t * 0.3), (x + t * 0.38, y - t * 0.06), (x + t * 0.22, y - t * 0.26), (x + t * 0.42, y - t * 0.2), (x + t * 0.56, y - t * 0.3), (x + t * 0.5, y - t * 0.02), (x + t * 0.3, y + t * 0.36)], fill=c); d.ellipse([x - t * 0.34, y + t * 0.06, x - t * 0.26, y + t * 0.14], fill=f)
-    [d.line([(x - t * 0.2, y - t * 0.2), (x - t * 0.2 + g * t * 0.13, y - t * 0.42)], fill=c, width=max(1, round(t * 0.06))) for g in (-1, 1)]
+def gateau(d, x, y, t, c, f):
+    """Un petit gâteau à étages, sa cerise : le jeu de mots de l'enseigne (T722)."""
+    d.rounded_rectangle([x - t * 0.46, y + t * 0.1, x + t * 0.46, y + t * 0.44], t * 0.05, fill=c); d.rounded_rectangle([x - t * 0.3, y - t * 0.2, x + t * 0.3, y + t * 0.14], t * 0.05, fill=c)
+    d.line([(x - t * 0.46, y + t * 0.2), (x + t * 0.46, y + t * 0.2)], fill=f, width=max(1, round(t * 0.05))); d.ellipse([x - t * 0.11, y - t * 0.42, x + t * 0.11, y - t * 0.2], fill=c)
 
 
 def macaron(d, x, y, t, c, f):
@@ -128,94 +134,94 @@ def E(texte, fond, c, genre='baton', e=0.18, esp=0.22, pente=0.0, part=0.64, emb
 # nom de carreau : enseigne(texte, fond, couleur des lettres, genre, graisse, écart, pente, part de la hauteur du bandeau, emblème, sa couleur, filet)
 # T553 : au moins 60 % du bandeau et des traits de 0,16 au moins (plus fins, ils se perdaient à 8 m) ; la largeur suit le texte
 RUE = {
-    'helmia': E('HELMIA', (20, 17, 18), (255, 66, 58), 'baton', 0.24, 0.2), 'frenac': E('frénac', (24, 22, 24), BLANC, 'baton', 0.2, 0.16, part=0.7), 'mandarine': E('Mandarine', (18, 18, 18), (255, 134, 36), 'baton', 0.18, 0.16, emb=quartier, ce=(255, 122, 20)), 'croquignole': E('Croquignole', (240, 238, 230), (18, 100, 64), 'main', 0.2, 0.14, 0.2, emb=beignet, ce=(206, 48, 52)), 'lynx': E('le lynx volant', (244, 242, 236), (28, 26, 28), 'baton', 0.16, 0.18),
-    'starbrick': E('STARBRICK COFFEE', (236, 230, 212), (18, 96, 66), 'baton', 0.2, emb=comete), 'marquis': E('BURGER MARQUIS', (74, 42, 30), (250, 236, 210), 'baton', 0.26, 0.2), 'monoprune': E('MONOPRUNE', (238, 236, 230), (212, 34, 40), 'baton', 0.22, 0.2), 'nicodeme': E('NICODÈME', (112, 24, 34), (240, 196, 72), 'plume', part=0.6, emb=grappe), 'songes': E('LA COMPAGNIE DES SONGES', (28, 36, 110), BLANC, emb=lune, ce=(250, 204, 60)),
-    'renaudot': E('renaudot', (20, 20, 20), (250, 212, 40), 'baton', 0.2, 0.18), 'zarabelle': E('ZARABELLE', (22, 22, 24), BLANC, 'plume', 0.17, 0.2), 'adelias': E('adelias', (18, 18, 20), BLANC, 'baton', 0.2, 0.16), 'arome': E('AROMA-SPHÈRE', (24, 30, 58), BLANC, part=0.6),
+    'helmia': E('THÉMA', (20, 17, 18), (255, 66, 58), 'baton', 0.24, 0.2), 'frenac': E('fnak', (24, 22, 24), BLANC, 'baton', 0.2, 0.16, part=0.7), 'mandarine': E('Oranje', (18, 18, 18), (255, 134, 36), 'baton', 0.18, 0.16, emb=quartier, ce=(255, 122, 20)), 'croquignole': E('Krispy Crème', (240, 238, 230), (18, 100, 64), 'main', 0.2, 0.14, 0.2, emb=beignet, ce=(206, 48, 52)), 'lynx': E('frying tiger', (244, 242, 236), (28, 26, 28), 'baton', 0.16, 0.18),
+    'starbrick': E('STARBOCKS', (236, 230, 212), (18, 96, 66), 'baton', 0.2, emb=comete), 'marquis': E('BURGER KINQ', (74, 42, 30), (250, 236, 210), 'baton', 0.26, 0.2), 'monoprune': E('MONOPRIS', (238, 236, 230), (212, 34, 40), 'baton', 0.22, 0.2), 'nicodeme': E('VINICOLAS', (112, 24, 34), (240, 196, 72), 'plume', part=0.6, emb=grappe), 'songes': E('LA COMPAGNIE DU NID', (28, 36, 110), BLANC, emb=lune, ce=(250, 204, 60)),
+    'renaudot': E('renaud', (20, 20, 20), (250, 212, 40), 'baton', 0.2, 0.18), 'zarabelle': E('ZAZA', (22, 22, 24), BLANC, 'plume', 0.17, 0.2), 'adelias': E('adadas', (18, 18, 20), BLANC, 'baton', 0.2, 0.16), 'arome': E('AROMA-ZEN', (24, 30, 58), BLANC, part=0.6),
     # rue du Havre et abords de la gare (T557)
-    'banque': E('BANQUE', (26, 25, 27), BLANC, 'baton', 0.2, 0.3), 'banque2': E('BANQUE', (240, 238, 232), (206, 40, 40), 'baton', 0.2, 0.3), 'isaure': E('CACHEMIRE ISAURE', (240, 236, 228), NOIR, 'baton', 0.17, 0.26, part=0.6), 'marceau': E('SOULIERS MARCEAU', (236, 228, 208), (70, 64, 58), 'baton', 0.18, 0.32, part=0.6), 'paulino': E('Paulino', (22, 20, 20), (244, 232, 204), 'plume', 0.17, 0.16, part=0.68),
-    'carolombe': E('CAROLOMBE', (27, 27, 28), BLANC, 'baton', 0.18, 0.34), 'calendule': E('lina calendule', (214, 208, 196), (34, 32, 34), 'baton', 0.17, 0.18, part=0.68), 'morganelle': E('MORGANELLE', (112, 108, 98), BLANC, 'baton', 0.22, 0.22), 'geodix': E('GÉODIX', (66, 60, 62), BLANC, 'baton', 0.24, 0.16, 0.12, part=0.6), 'marteau': E('Dr Marteau', (24, 22, 22), (250, 208, 52), 'main', 0.2, 0.14, 0.2, part=0.68),
-    'flambelle': E('FLAMBELLE', (60, 38, 30), (246, 196, 110), 'plume'), 'buffet': E('BUFFET DU HAVRE', (184, 72, 42), (252, 226, 160), 'plume', 0.17, 0.32), 'broche': E('LE ROI DE LA BROCHE', (28, 24, 24), BLANC), 'alencon': E("À LA VILLE D'ALENÇON", (178, 46, 38), (250, 210, 122), 'plume', part=0.6), 'okili': E('okili', (110, 176, 70), BLANC, 'baton', 0.22, 0.2, part=0.72),
-    'verres': E('VERRES & CO', (36, 44, 92), BLANC, emb=grappe), 'quai': E('LE QUAI DOUZE', (58, 58, 62), IVOIRE, 'plume'), 'pharmacie': E('GRANDE PHARMACIE', (238, 242, 238), (20, 132, 78), 'baton', 0.2), 'painjour': E('Le Pain du Jour', (188, 148, 104), (52, 36, 28), 'main', 0.17, 0.14, 0.14, part=0.68), 'crousti': E('CROUSTI-BEC', (146, 26, 34), BLANC, 'baton', 0.24, 0.18, 0.12),
+    'banque': E('BANQUE', (26, 25, 27), BLANC, 'baton', 0.2, 0.3), 'banque2': E('BANQUE', (240, 238, 232), (206, 40, 40), 'baton', 0.2, 0.3), 'isaure': E('ESTHÈTE', (240, 236, 228), NOIR, 'baton', 0.17, 0.26, part=0.6), 'marceau': E('EDENNE', (236, 228, 208), (70, 64, 58), 'baton', 0.18, 0.32, part=0.6), 'paulino': E('Paulo', (22, 20, 20), (244, 232, 204), 'plume', 0.17, 0.42, part=0.68),
+    'carolombe': E('CAROLE', (27, 27, 28), BLANC, 'baton', 0.18, 0.34), 'calendule': E('nina kendoza', (214, 208, 196), (34, 32, 34), 'baton', 0.17, 0.18, part=0.68), 'morganelle': E('MORGON', (112, 108, 98), BLANC, 'baton', 0.22, 0.22), 'geodix': E('NÉOX', (66, 60, 62), BLANC, 'baton', 0.24, 0.16, 0.12, part=0.6), 'marteau': E('Dr. Martiens', (24, 22, 22), (250, 208, 52), 'main', 0.2, 0.14, 0.2, part=0.68),
+    'flambelle': E("FLAN'S", (60, 38, 30), (246, 196, 110), 'plume'), 'buffet': E('CAFÉ LE SAINT-LAZARE', (184, 72, 42), (252, 226, 160), 'plume', 0.17, 0.32), 'broche': E('MAÎTRE KEBABIÈRE', (28, 24, 24), BLANC), 'alencon': E("LA VILLE D'ARGENTAN", (178, 46, 38), (250, 210, 122), 'plume', part=0.6), 'okili': E('okapi', (110, 176, 70), BLANC, 'baton', 0.22, 0.2, part=0.72),
+    'verres': E('DRINGS&CO', (36, 44, 92), BLANC, emb=grappe), 'quai': E('QUAI 108', (58, 58, 62), IVOIRE, 'plume'), 'pharmacie': E('GRANDE PHARMACIE', (238, 242, 238), (20, 132, 78), 'baton', 0.2), 'painjour': E('Le Bain Quotidien', (188, 148, 104), (52, 36, 28), 'main', 0.17, 0.14, 0.14, part=0.68), 'crousti': E('KFD', (146, 26, 34), BLANC, 'baton', 0.24, 0.5, 0.12, part=0.74),
     'morillard': E('BRASSERIE MORILLARD', (92, 24, 34), (246, 206, 116), 'plume', 0.21, 0.24, filet=(214, 164, 78)), 'passage': E('LE GRAND PASSAGE', (222, 212, 190), (66, 60, 54), 'plume', 0.2, 0.3, part=0.72),
     # commerces fermés ou en travaux (T571)
     'ouverture': E('OUVERTURE PROCHAINE', (30, 44, 72), (246, 226, 176), 'baton', 0.18, 0.3, part=0.6), 'travaux': E('TRAVAUX EN COURS', (30, 29, 31), (240, 226, 190), 'baton', 0.18, 0.26, part=0.6), 'bientot': E('Bientôt ici', (34, 74, 60), (250, 236, 200), 'main', 0.19, 0.14, 0.2, part=0.7),
     # rue Tronchet
-    'colonnade': E('Café de la Colonnade', (186, 46, 40), (250, 214, 120), 'plume', 0.17, 0.16), 'kujtali': E('KUJTALI', PIERRE, NOIR), 'cluzeraie': E('CLUZERAIE', (16, 28, 24), (236, 214, 164), 'plume'), 'saintcorentin': E('SAINT-CORENTIN', (30, 32, 62), BLANC, 'plume'), 'belleroche': E('OPTIQUE BELLEROCHE', (86, 56, 38), (240, 200, 116), 'plume'),
-    'kozeme': E('KOZÈME', PIERRE, NOIR, 'baton', 0.2, 0.3, part=0.6), 'filacier': E("AU FIL D'ACIER", (26, 26, 28), (228, 228, 224), 'plume'), 'baleine': E('BAMBIN BALEINE', (240, 238, 230), (32, 48, 100), 'baton', 0.2, 0.22, emb=baleine), 'iksolo': E('IKSOLO JUNIOR', (226, 224, 218), (44, 44, 48)), 'jacadabra': E('Jacadabra', (62, 76, 90), BLANC, 'main', 0.17, 0.14, 0.24, part=0.68),
-    'dimanche': E('Le Dimanche', (158, 52, 40), CREME, 'main', 0.17, 0.14, 0.24, part=0.66), 'tourmaline': E('TOURMALINE', (22, 22, 24), BLANC), 'artus': E('ROI ARTUS', (128, 30, 32), CREME, 'plume', 0.19, 0.3), 'vapeur': E('VAPEUR CLUB', (238, 238, 236), (44, 56, 96)), 'etamine': E('Étamine', (20, 19, 21), BLANC, 'main', 0.17, 0.16, 0.22, part=0.62), 'serenade': E('Sérénade', (22, 20, 22), (246, 240, 232), 'main', 0.17, 0.12, 0.26, part=0.66),
-    'orchange': E('OR & CHANGE', (28, 38, 84), (244, 204, 104)), 'florine': E('Rose Florine', (38, 74, 54), CREME, 'plume', 0.17, 0.16, 0.1), 'coronel': E('MAISON CORONEL', (128, 44, 38), (238, 202, 124), 'plume'), 'tictac': E('Princesse Tic-Tac', (24, 22, 24), BLANC, 'baton', 0.17, 0.16), 'pierrot': E('Pierrot et Violine', (214, 82, 28), (255, 232, 160), 'main', 0.17, 0.14, 0.14),
-    'savonine': E('SAVONINE', (26, 24, 24), (232, 214, 178)), 'lainiers': E('COMPTOIR DES LAINIERS', (28, 27, 28), (244, 240, 230), 'baton', 0.16, 0.24), 'marionnette': E('MARIONNETTE', (236, 238, 232), (28, 124, 84), 'baton', 0.2, 0.22), 'epice': E("PAIN D'ÉPICE", (34, 42, 42), (240, 228, 200), part=0.6),
-    'erenie': E('ÉRÉNIE', (240, 238, 232), NOIR, 'baton', 0.17, 0.4, part=0.6), 'vaudelin': E('PIERRE VAUDELIN', (226, 218, 206), (58, 54, 54), 'plume', 0.18), 'carelise': E('CARÉLISE', (222, 144, 118), (84, 46, 34), part=0.6), 'madurelle': E('MADURELLE', (140, 52, 38), BLANC, 'plume', 0.17, 0.3), 'falconetta': E('FALCONETTA', (218, 206, 188), (58, 46, 40), 'plume', 0.17, 0.3), 'christelle': E('CHRISTELLE AURE', PIERRE, (54, 52, 56)),
-    'sacocherie': E('LA SACOCHERIE', (238, 232, 222), NOIR, 'baton', 0.17, 0.34), 'chaudron': E('LE CHAUDRON', (44, 48, 50), (252, 128, 48), 'baton', 0.19, 0.26), 'temple': E('Le Village du Temple', (30, 28, 28), (246, 226, 180), 'plume', 0.17, 0.16), 'tisanes': E('PALAIS DES TISANES', (32, 26, 66), (240, 202, 116), 'plume'), 'marechal': E('Hôtel du Maréchal', (24, 24, 26), BLANC, 'main', 0.16, 0.14, 0.2), 'embruline': E('EMBRULINE', (76, 122, 70), CREME),
-    'bolivelle': E('bolivelle', (206, 206, 198), (120, 84, 54), 'baton', 0.19, 0.2, part=0.66), 'celadon': E('HÔTEL CÉRULÉEN', (236, 234, 226), (62, 104, 90), 'plume', part=0.6), 'clairiere': E('BLEU CLAIRIÈRE', (104, 126, 150), BLANC, part=0.6), 'clarence': E('ROSA CLARENCE', (236, 232, 226), (52, 48, 52), 'plume', 0.18, 0.34), 'welline': E('WELLINE', (242, 240, 236), NOIR, 'baton', 0.18, 0.3),
-    'helice': E('COIFFURE HÉLICE', (240, 242, 240), (24, 142, 140), part=0.6), 'natalune': E('Natalune', (244, 242, 236), (62, 64, 86), 'main', 0.17, 0.14, 0.16, emb=lune, ce=(236, 190, 90)), 'edensquare': E('ÉDEN SQUARE', (30, 34, 42), BLANC, 'plume', part=0.6), 'cafelin': E('CAFÉ LIN', (28, 32, 48), BLANC, 'baton', 0.18, 0.3, part=0.6)}
+    'colonnade': E('Café Madeleine', (186, 46, 40), (250, 214, 120), 'plume', 0.17, 0.16), 'kujtali': E('KUITEN', PIERRE, NOIR), 'cluzeraie': E('MICHEL CROIZEL', (16, 28, 24), (236, 214, 164), 'plume'), 'saintcorentin': E('SAINT JAMAIS', (30, 32, 62), BLANC, 'plume'), 'belleroche': E("CENTRALE D'OPTIQUE", (86, 56, 38), (240, 200, 116), 'plume'),
+    'kozeme': E('COSY', PIERRE, NOIR, 'baton', 0.2, 0.3, part=0.6), 'filacier': E("LA GRANDE COUTELLERIE", (26, 26, 28), (228, 228, 224), 'plume'), 'baleine': E('PETIT GÂTEAU', (240, 238, 230), (32, 48, 100), 'baton', 0.2, 0.22, emb=gateau), 'iksolo': E('KIKKS JUNIOR', (226, 224, 218), (44, 44, 48)), 'jacadabra': E('Jacadit', (62, 76, 90), BLANC, 'main', 0.17, 0.14, 0.24, part=0.68),
+    'dimanche': E('Le Week-end', (158, 52, 40), CREME, 'main', 0.17, 0.14, 0.24, part=0.66), 'tourmaline': E('RUBBER D', (22, 22, 24), BLANC), 'artus': E('ARTHUS', (128, 30, 32), CREME, 'plume', 0.19, 0.3), 'vapeur': E('NO SMOCKING', (238, 238, 236), (44, 56, 96)), 'etamine': E('Étame', (20, 19, 21), BLANC, 'main', 0.17, 0.16, 0.22, part=0.62), 'serenade': E('Aubaine', (22, 20, 22), (246, 240, 232), 'main', 0.17, 0.12, 0.26, part=0.66),
+    'orchange': E('GOLD RÉUNION', (28, 38, 84), (244, 204, 104)), 'florine': E('Sophie-flore', (38, 74, 54), CREME, 'plume', 0.17, 0.16, 0.1), 'coronel': E('CHARLES COTONAY', (128, 44, 38), (238, 202, 124), 'plume'), 'tictac': E('Princesse tim.tom', (24, 22, 24), BLANC, 'baton', 0.17, 0.16), 'pierrot': E('Colombine et Arlequin', (214, 82, 28), (255, 232, 160), 'main', 0.17, 0.14, 0.14),
+    'savonine': E('SAVON', (26, 24, 24), (232, 214, 178)), 'lainiers': E('COMPTOIR DES CANTONNIERS', (28, 27, 28), (244, 240, 230), 'baton', 0.16, 0.24), 'marionnette': E('MARIONNEAU', (236, 238, 232), (28, 124, 84), 'baton', 0.2, 0.22), 'epice': E('BAIN DE SUCRE', (34, 42, 42), (240, 228, 200), part=0.6),
+    'erenie': E('CÉRÈS', (240, 238, 232), NOIR, 'baton', 0.17, 0.4, part=0.6), 'vaudelin': E('PIERRE CUVEX', (226, 218, 206), (58, 54, 54), 'plume', 0.18), 'carelise': E('CARAMEL', (222, 144, 118), (84, 46, 34), part=0.6), 'madurelle': E('MANDURA', (140, 52, 38), BLANC, 'plume', 0.17, 0.3), 'falconetta': E('FALCONERIE', (218, 206, 188), (58, 46, 40), 'plume', 0.17, 0.3), 'christelle': E('CHRISTINE FAURE', PIERRE, (54, 52, 56)),
+    'sacocherie': E('LA BAGAGÈRE', (238, 232, 222), NOIR, 'baton', 0.17, 0.34), 'chaudron': E('LE CREUSÉ', (44, 48, 50), (252, 128, 48), 'baton', 0.19, 0.26), 'temple': E('Village Madeleine', (30, 28, 28), (246, 226, 180), 'plume', 0.17, 0.16), 'tisanes': E('PALAIS DES FÉES', (32, 26, 66), (240, 202, 116), 'plume'), 'marechal': E('Hôtel Masséna', (24, 24, 26), BLANC, 'main', 0.16, 0.14, 0.2), 'embruline': E('ANDIES', (76, 122, 70), CREME),
+    'bolivelle': E('bolida', (206, 206, 198), (120, 84, 54), 'baton', 0.19, 0.2, part=0.66), 'celadon': E('HÔTEL CHAVANEL', (236, 234, 226), (62, 104, 90), 'plume', part=0.6), 'clairiere': E('BLEU FURET', (104, 126, 150), BLANC, part=0.6), 'clarence': E('ROSA CLARTÉ', (236, 232, 226), (52, 48, 52), 'plume', 0.18, 0.34), 'welline': E('VEILLE', (242, 240, 236), NOIR, 'baton', 0.18, 0.3),
+    'helice': E('HELSSY HAIR', (240, 242, 240), (24, 142, 140), part=0.6), 'natalune': E('Natalyse', (244, 242, 236), (62, 64, 86), 'main', 0.17, 0.14, 0.16, emb=lune, ce=(236, 190, 90)), 'edensquare': E('ÉDEN PARC', (30, 34, 42), BLANC, 'plume', part=0.6), 'cafelin': E('CAFÉ BOUTON', (28, 32, 48), BLANC, 'baton', 0.18, 0.3, part=0.6)}
 # enseignes en drapeau, carrées : (emblème, fond, couleur)
 # T622 : rue d'Amsterdam (docs/lieux/commerces.md, « amsterdam ») : noms du jeu seulement
 RUE.update({
-    'am-neustrie': E('GRAND HÔTEL DE NEUSTRIE', (104, 34, 40), (240, 234, 216), 'baton', 0.2, 0.2),
-    'am-courrier': E('LA POSTILLE', (230, 206, 110), (52, 66, 104), 'baton', 0.2, 0.2),
-    'am-joujou': E('ROI JOUJOU', (196, 40, 44), (250, 214, 60), 'baton', 0.2, 0.2),
-    'am-burelio': E('burelio', (72, 76, 80), (244, 242, 236), 'baton', 0.2, 0.2),
-    'am-grignoter': E('PRÊT À GRIGNOTER', (120, 24, 40), (244, 238, 226), 'baton', 0.2, 0.2),
-    'am-caraque': E('TABAC LA CARAQUE', (116, 34, 32), (240, 234, 216), 'baton', 0.2, 0.2),
-    'am-estuaire': E("GRAND HÔTEL DE L'ESTUAIRE", (214, 204, 182), (98, 66, 18), 'baton', 0.24, 0.2),
-    'am-brochecoin': E('BROCHE DU COIN', (150, 40, 30), (250, 226, 120), 'baton', 0.2, 0.2),
-    'am-ouche': E("HÔTEL DU PAYS D'OUCHE", (36, 70, 52), (240, 234, 216), 'baton', 0.2, 0.2),
-    'am-valleuses': E('HÔTEL DES VALLEUSES', (30, 40, 78), (240, 234, 216), 'baton', 0.2, 0.2),
-    'am-fredon': E('BRASSERIE FREDON', (26, 25, 27), (232, 52, 44), 'baton', 0.2, 0.2),
-    'am-passepartout': E('HÔTEL PASSEPARTOUT', (26, 25, 27), (214, 176, 96), 'baton', 0.2, 0.2),
-    'am-marlowe': E('HÔTEL MARLOWE', (58, 62, 66), (244, 242, 236), 'baton', 0.2, 0.2),
-    'am-lame': E('LA LAME DE FOND', (26, 25, 27), (244, 242, 236), 'baton', 0.2, 0.2),
-    'am-milet': E('MILET', (40, 90, 130), (244, 242, 236), 'baton', 0.2, 0.2),
-    'am-dupotager': E('Maison Dupotager', (60, 84, 60), (240, 234, 216), 'baton', 0.2, 0.2),
-    'am-grandoptique': E("GRAND'OPTIQUE", (36, 60, 110), (244, 242, 236), 'baton', 0.2, 0.2),
-    'am-perrault': E('COPIES PERRAULT', (228, 228, 222), (200, 40, 40), 'baton', 0.2, 0.2),
-    'am-cabourg': E('HÔTEL LYRIQUE CABOURG', (40, 60, 120), (244, 242, 236), 'baton', 0.2, 0.2),
-    'am-extreme': E('EXTRÊME', (26, 25, 27), (244, 242, 236), 'baton', 0.2, 0.2),
-    'am-destock': E('GRAND DÉSTOCK', (236, 208, 40), (200, 30, 30), 'baton', 0.2, 0.2),
+    'am-neustrie': E('GRAND HÔTEL DE NORMANDIE', (104, 34, 40), (240, 234, 216), 'baton', 0.2, 0.2),
+    'am-courrier': E('LA POSTA', (230, 206, 110), (52, 66, 104), 'baton', 0.2, 0.2),
+    'am-joujou': E('KING JOUER', (196, 40, 44), (250, 214, 60), 'baton', 0.2, 0.2),
+    'am-burelio': E('deskéa', (72, 76, 80), (244, 242, 236), 'baton', 0.2, 0.2),
+    'am-grignoter': E('PRÊT À RANGER', (120, 24, 40), (244, 238, 226), 'baton', 0.2, 0.2),
+    'am-caraque': E('TABAC LA CARAVELLE', (116, 34, 32), (240, 234, 216), 'baton', 0.2, 0.2),
+    'am-estuaire': E("GRAND HÔTEL DU HAVRE", (214, 204, 182), (98, 66, 18), 'baton', 0.24, 0.2),
+    'am-brochecoin': E('PITA KEBAB', (150, 40, 30), (250, 226, 120), 'baton', 0.2, 0.2),
+    'am-ouche': E("HÔTEL DU CALVADOS", (36, 70, 52), (240, 234, 216), 'baton', 0.2, 0.2),
+    'am-valleuses': E('HÔTEL DE DIEPPE', (30, 40, 78), (240, 234, 216), 'baton', 0.2, 0.2),
+    'am-fredon': E('MÉLODIE', (26, 25, 27), (232, 52, 44), 'baton', 0.2, 0.2),
+    'am-passepartout': E('HÔTEL PHILEAS', (26, 25, 27), (214, 176, 96), 'baton', 0.2, 0.2),
+    'am-marlowe': E("AUSTEN'S", (58, 62, 66), (244, 242, 236), 'baton', 0.2, 0.2),
+    'am-lame': E("L'ATLANTIQUE", (26, 25, 27), (244, 242, 236), 'baton', 0.2, 0.2),
+    'am-milet': E('ÉPHÈSE', (40, 90, 130), (244, 242, 236), 'baton', 0.2, 0.2),
+    'am-dupotager': E('Maison Dujardin', (60, 84, 60), (240, 234, 216), 'baton', 0.2, 0.2),
+    'am-grandoptique': E('GRANDOPTIMAL', (36, 60, 110), (244, 242, 236), 'baton', 0.2, 0.2),
+    'am-perrault': E('HAINQUE-PERRIN', (228, 228, 222), (200, 40, 40), 'baton', 0.2, 0.2),
+    'am-cabourg': E('HÔTEL OPÉRA DEAUVILLE', (40, 60, 120), (244, 242, 236), 'baton', 0.2, 0.2),
+    'am-extreme': E('ULTRA', (26, 25, 27), (244, 242, 236), 'baton', 0.2, 0.2),
+    'am-destock': E('MAXI DESTOCKAGE', (236, 208, 40), (200, 30, 30), 'baton', 0.2, 0.2),
     'am-sante': E('SANTÉ CONFORT', (232, 236, 232), (30, 120, 80), 'baton', 0.2, 0.2),
-    'am-prisme': E('OPTIQUE PRISME BLEU', (24, 70, 150), (244, 242, 236), 'baton', 0.2, 0.2),
-    'am-quille': E('LA JOLIE QUILLE', (88, 30, 40), (240, 234, 216), 'baton', 0.2, 0.2),
-    'am-pixelou': E('PIXELOU', (28, 28, 30), (90, 220, 150), 'baton', 0.2, 0.2),
-    'am-malina': E('COIFFURE MALINA', (150, 60, 100), (244, 242, 236), 'baton', 0.2, 0.2),
-    'am-nika': E('LUNETTES NIKA', (220, 216, 204), (26, 25, 27), 'baton', 0.2, 0.2),
-    'am-poucinet': E('POUCINET', (214, 204, 182), (98, 66, 18), 'baton', 0.24, 0.2),
-    'am-singes': E('TERRE ET SINGES', (150, 196, 214), (30, 60, 80), 'baton', 0.2, 0.2),
-    'am-griffes': E('LA GESTE DES GRIFFES', (40, 40, 44), (240, 200, 80), 'baton', 0.2, 0.2),
-    'am-griffes2': E('LA GESTE DES GRIFFES', (40, 40, 44), (240, 200, 80), 'baton', 0.2, 0.2),
-    'am-reserve': E('RÉSERVE COUTURE', (200, 40, 60), (244, 242, 236), 'baton', 0.2, 0.2),
-    'am-seigle': E('SEIGLE ET RAISIN', (120, 84, 48), (240, 234, 216), 'baton', 0.2, 0.2),
-    'am-leonce': E('LE COUVERT DE LÉONCE', (30, 58, 50), (240, 234, 216), 'baton', 0.2, 0.2),
-    'am-pecule': E('AVRIL ET PÉCULE', (200, 30, 36), (244, 242, 236), 'baton', 0.2, 0.2),
-    'am-marche': E('PETIT MARCHÉ', (40, 110, 60), (244, 242, 236), 'baton', 0.2, 0.2),
-    'am-vapeurs': E('CERCLE DES VAPEURS', (26, 25, 27), (120, 220, 230), 'baton', 0.2, 0.2),
-    'am-vizir': E('VIZIR BRAISE', (170, 34, 30), (250, 226, 120), 'baton', 0.2, 0.2),
+    'am-prisme': E('KRISS', (24, 70, 150), (244, 242, 236), 'baton', 0.2, 0.2),
+    'am-quille': E('LA BELLE QUILLE', (88, 30, 40), (240, 234, 216), 'baton', 0.2, 0.2),
+    'am-pixelou': E('PIXOU', (28, 28, 30), (90, 220, 150), 'baton', 0.2, 0.2),
+    'am-malina': E('MELINA M', (150, 60, 100), (244, 242, 236), 'baton', 0.2, 0.2),
+    'am-nika': E('MIKÄ', (220, 216, 204), (26, 25, 27), 'baton', 0.2, 0.2),
+    'am-poucinet': E('TIM POUCE', (214, 204, 182), (98, 66, 18), 'baton', 0.24, 0.2),
+    'am-singes': E('LAND&DONKEYS', (150, 196, 214), (30, 60, 80), 'baton', 0.2, 0.2),
+    'am-griffes': E('SAGA DES MARQUIS', (40, 40, 44), (240, 200, 80), 'baton', 0.2, 0.2),
+    'am-griffes2': E('SAGA DES MARQUIS', (40, 40, 44), (240, 200, 80), 'baton', 0.2, 0.2),
+    'am-reserve': E('STOCK GAFFES', (200, 40, 60), (244, 242, 236), 'baton', 0.2, 0.2),
+    'am-seigle': E('R & S', (120, 84, 48), (240, 234, 216), 'baton', 0.2, 0.2),
+    'am-leonce': E('LA DINETTE DE LOUIS', (30, 58, 50), (240, 234, 216), 'baton', 0.2, 0.2),
+    'am-pecule': E('AVISÉ ET BUDGETÉ', (200, 30, 36), (244, 242, 236), 'baton', 0.2, 0.2),
+    'am-marche': E('MINI MARKET', (40, 110, 60), (244, 242, 236), 'baton', 0.2, 0.2),
+    'am-vapeurs': E('CLUB DES VAPEURS', (26, 25, 27), (120, 220, 230), 'baton', 0.2, 0.2),
+    'am-vizir': E('PACHA KEBAB', (170, 34, 30), (250, 226, 120), 'baton', 0.2, 0.2),
     'am-pharma2': E('PHARMACIE', (228, 232, 228), (20, 140, 70), 'baton', 0.2, 0.2),
-    'am-miche': E('MICHE BLONDE', (176, 128, 60), (240, 234, 216), 'baton', 0.2, 0.2),
-    'am-cadets': E('LES DEUX CADETS', (34, 36, 40), (244, 242, 236), 'baton', 0.2, 0.2),
-    'am-jadeline': E('PALAIS JADELINE', (150, 30, 30), (240, 200, 90), 'baton', 0.2, 0.2),
+    'am-miche': E('MI-DORÉE', (176, 128, 60), (240, 234, 216), 'baton', 0.2, 0.2),
+    'am-cadets': E("BRO'S", (34, 36, 40), (244, 242, 236), 'baton', 0.2, 0.2),
+    'am-jadeline': E('BAI WEI', (150, 30, 30), (240, 200, 90), 'baton', 0.2, 0.2),
     'am-audition': E('AUDITION CONTINENTALE', (30, 80, 150), (244, 242, 236), 'baton', 0.2, 0.2),
-    'am-optcont': E('OPTIQUE CONTINENTALE', (30, 80, 150), (244, 242, 236), 'baton', 0.2, 0.2),
+    'am-optcont': E('EUROPE VISION', (30, 80, 150), (244, 242, 236), 'baton', 0.2, 0.2),
     'am-axe': E('HÔTEL AXE', (26, 25, 27), (244, 242, 236), 'baton', 0.2, 0.2),
-    'am-silvio': E('COIFFURE SILVIO', (180, 30, 36), (244, 242, 236), 'baton', 0.2, 0.2),
-    'am-lunettes': E('SERVICE LUNETTES', (60, 62, 66), (244, 242, 236), 'baton', 0.2, 0.2),
-    'am-poke': E('POKÉ YAMA', (240, 150, 120), (26, 25, 27), 'baton', 0.2, 0.2),
-    'am-citadin': E('CAFÉ CITADIN', (60, 44, 36), (240, 234, 216), 'baton', 0.2, 0.2),
-    'am-fricassou': E('FRICASSOU', (222, 186, 76), (26, 25, 27), 'baton', 0.2, 0.2),
-    'am-berlingot': E('LA BERLINGOTERIE', (230, 150, 170), (90, 30, 50), 'baton', 0.2, 0.2),
-    'am-passepied': E('CRÊPERIE PASSEPIED', (30, 50, 90), (240, 234, 216), 'baton', 0.2, 0.2),
-    'am-rabais': E('RABAIS NEUF', (220, 30, 30), (250, 230, 60), 'baton', 0.2, 0.2),
-    'am-bol': E('BOL LEVANT', (60, 150, 130), (244, 242, 236), 'baton', 0.2, 0.2),
-    'am-complet': E('COMPLET', (28, 52, 40), (240, 234, 216), 'baton', 0.2, 0.2),
-    'am-potager': E('MONSIEUR POTAGER', (50, 90, 60), (244, 242, 236), 'baton', 0.2, 0.2),
-    'am-oswald': E('CHEZ OSWALD', (70, 50, 40), (240, 234, 216), 'baton', 0.2, 0.2),
-    'am-carats': E('DIX MILLE CARATS', (26, 25, 27), (214, 176, 96), 'baton', 0.2, 0.2),
+    'am-silvio': E('SERGIO BOSSA', (180, 30, 36), (244, 242, 236), 'baton', 0.2, 0.2),
+    'am-lunettes': E('OPTICAL SERVICE', (60, 62, 66), (244, 242, 236), 'baton', 0.2, 0.2),
+    'am-poke': E('YAPOKOU', (240, 150, 120), (26, 25, 27), 'baton', 0.2, 0.2),
+    'am-citadin': E('URBANO CAFÉ', (60, 44, 36), (240, 234, 216), 'baton', 0.2, 0.2),
+    'am-fricassou': E('FRICHTO', (222, 186, 76), (26, 25, 27), 'baton', 0.2, 0.2),
+    'am-berlingot': E('LA BONBONNERIE', (230, 150, 170), (90, 30, 50), 'baton', 0.2, 0.2),
+    'am-passepied': E('LA GAVOTTE', (30, 50, 90), (240, 234, 216), 'baton', 0.2, 0.2),
+    'am-rabais': E('PROMOTION 7', (220, 30, 30), (250, 230, 60), 'baton', 0.2, 0.2),
+    'am-bol': E("POKÉ'UP", (60, 150, 130), (244, 242, 236), 'baton', 0.2, 0.2),
+    'am-complet': E('ENTIER', (28, 52, 40), (240, 234, 216), 'baton', 0.2, 0.2),
+    'am-potager': E('MISTER JARDIN', (50, 90, 60), (244, 242, 236), 'baton', 0.2, 0.2),
+    'am-oswald': E("HOWARD'S", (70, 50, 40), (240, 234, 216), 'baton', 0.2, 0.2),
+    'am-carats': E('MILLIONS BIJOUX', (26, 25, 27), (214, 176, 96), 'baton', 0.2, 0.2),
     'am-cordonnier': E('CORDONNERIE', (120, 40, 36), (244, 242, 236), 'baton', 0.2, 0.2),
-    'am-bouchon': E('TABAC LE BOUCHON', (130, 30, 30), (244, 242, 236), 'baton', 0.2, 0.2),
-    'am-quatre': E('UN DE CES QUATRE', (30, 29, 31), (240, 200, 90), 'baton', 0.2, 0.2),
+    'am-bouchon': E('TABAC LE LIÈGE', (130, 30, 30), (244, 242, 236), 'baton', 0.2, 0.2),
+    'am-quatre': E('DEMAIN PEUT ÊTRE', (30, 29, 31), (240, 200, 90), 'baton', 0.2, 0.2),
 })
 
-DRAPEAUX = {'dr-baleine': (baleine, (240, 238, 230), (32, 48, 100)), 'dr-couteau': (couteau, (26, 26, 28), (228, 228, 224)), 'dr-besicles': (besicles, (86, 56, 38), (240, 200, 116)), 'dr-cadran': (cadran, (22, 22, 24), BLANC), 'dr-noeud': (noeud, (20, 19, 21), (240, 172, 184)), 'dr-artus': (cintre, (128, 30, 32), CREME), 'dr-bague': (bague, (226, 218, 206), (110, 88, 60)), 'dr-soulier': (soulier, (222, 144, 118), (84, 46, 34)),
+DRAPEAUX = {'dr-baleine': (gateau, (240, 238, 230), (32, 48, 100)), 'dr-couteau': (couteau, (26, 26, 28), (228, 228, 224)), 'dr-besicles': (besicles, (86, 56, 38), (240, 200, 116)), 'dr-cadran': (cadran, (22, 22, 24), BLANC), 'dr-noeud': (noeud, (20, 19, 21), (240, 172, 184)), 'dr-artus': (cintre, (128, 30, 32), CREME), 'dr-bague': (bague, (226, 218, 206), (110, 88, 60)), 'dr-soulier': (soulier, (222, 144, 118), (84, 46, 34)),
             'dr-rideau': (rideau, (140, 52, 38), BLANC), 'dr-sac': (sac, (238, 232, 222), NOIR), 'dr-cocotte': (cocotte, (44, 48, 50), (252, 128, 48)), 'dr-tasse': (nappe, (32, 26, 66), (240, 202, 116)), 'dr-fauteuil': (fauteuil, (206, 206, 198), (120, 84, 54)), 'dr-flacon': (flacon, (28, 124, 84), BLANC), 'dr-cintre': (cintre, (30, 34, 42), BLANC), 'dr-lune': (lune, (110, 160, 190), (255, 236, 160)),
             'dr-panier': (sac, (206, 38, 40), BLANC), 'dr-lynx': (lynx, (244, 242, 236), (28, 26, 28)), 'dr-livre': (livre, (236, 168, 40), (36, 30, 28)), 'dr-burger': (burger, (196, 56, 40), (252, 226, 170)), 'dr-croix': (croix, (232, 244, 236), (16, 168, 88)), 'dr-quartier': (quartier, (18, 18, 18), (255, 122, 20))}
 

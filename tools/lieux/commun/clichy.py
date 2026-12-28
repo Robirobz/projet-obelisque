@@ -27,34 +27,34 @@ ROUGE, BRUN, VERT, NUIT = (176, 30, 34), (110, 72, 48), (40, 76, 58), (28, 30, 4
 # clef : (métier, rang, bois de la devanture, nom, genre des lettres, options de boutiques.B)
 E = lambda nom, genre: (nom, genre)                # T661 : le nom d'une enseigne, écrit E('…', ) comme dans les modules communs : `t553-commerces` les lit ainsi
 ENSEIGNES = {
-    'cy-vauplaine': ('brasserie', 'P', (112, 26, 30), *E('VAUPLAINE', 'plume'), dict(store=ROUGE, bas=0.5, terrasse=(0.75,))),
+    'cy-vauplaine': ('brasserie', 'P', (112, 26, 30), *E('KEPLER', 'plume'), dict(store=ROUGE, bas=0.5, terrasse=(0.75,))),
     # T661 : tables et chaises devant le store du milieu seulement : devant les trois, le lieu passait à 45 915 triangles au pire
-    'cy-vauplaine-s': ('brasserie', 'P', (112, 26, 30), *E('VAUPLAINE', 'plume'), dict(store=ROUGE, bas=0.5)),
-    'cy-burger': ('grill', 'E', (156, 28, 30), *E('BURGER DARE-DARE', 'baton'), dict(bas=0.3)), 'cy-librairie': ('culture', 'E', (36, 62, 52), *E('LIBRAIRIE DES DEUX RIVES', 'plume'), {}),
-    'cy-recre': ('cafe', 'T', (40, 60, 90), *E('LA RÉCRÉ TARDIVE', 'baton'), {}), 'cy-tempo': ('vide', 'T', (30, 30, 34), *E('STUDIOS TEMPO', 'baton'), dict(pieces=())),
-    'cy-roxane': ('cafe', 'E', (66, 40, 30), *E('LA ROXANE', 'plume'), dict(store=BRUN)), 'cy-cailloux': ('cafe', 'E', (34, 48, 40), *E('AUX SEPT CAILLOUX', 'plume'), dict(store=VERT)),
-    'cy-sicile': ('tables', 'E', (150, 40, 34), *E('PETITE SICILE', 'plume'), dict(store=VERT)), 'cy-rose': ('beaute', 'E', (222, 150, 170), None, 'baton', dict(cadre=(238, 190, 204))),
-    'cy-cercle': ('vide', 'T', NUIT, *E('CERCLE DE LA BUTTE', 'plume'), dict(pieces=(), fond='f-rideau')), 'cy-tabac': ('bazar', 'T', (118, 30, 30), *E('TABAC DE LA TRINIDAD', 'baton'), {}),
-    'cy-mangoustan': ('grill', 'T', (212, 56, 116), *E('MANGOUSTAN', 'baton'), {}), 'cy-donuts': ('beignets', 'T', (232, 108, 40), *E('DUNKERQUE DONUTS', 'baton'), {}),
+    'cy-vauplaine-s': ('brasserie', 'P', (112, 26, 30), *E('KEPLER', 'plume'), dict(store=ROUGE, bas=0.5)),
+    'cy-burger': ('grill', 'E', (156, 28, 30), *E('QUIK', 'baton'), dict(bas=0.3)), 'cy-librairie': ('culture', 'E', (36, 62, 52), *E('LIBRAIRIE DE PARIS', 'plume'), {}),
+    'cy-recre': ('cafe', 'T', (40, 60, 90), *E('BREAK TIME', 'baton'), {}), 'cy-tempo': ('vide', 'T', (30, 30, 34), *E('ÉPISODE', 'baton'), dict(pieces=())),
+    'cy-roxane': ('cafe', 'E', (66, 40, 30), *E('LE CYRANO', 'plume'), dict(store=BRUN)), 'cy-cailloux': ('cafe', 'E', (34, 48, 40), *E('LE PETIT POUCET', 'plume'), dict(store=VERT)),
+    'cy-sicile': ('tables', 'E', (150, 40, 34), *E('LITTLE ITALY', 'plume'), dict(store=VERT)), 'cy-rose': ('beaute', 'E', (222, 150, 170), None, 'baton', dict(cadre=(238, 190, 204))),
+    'cy-cercle': ('vide', 'T', NUIT, *E('CLUB MONTMARTRE', 'plume'), dict(pieces=(), fond='f-rideau')), 'cy-tabac': ('bazar', 'T', (118, 30, 30), *E('LA HAVANE', 'baton'), {}),
+    'cy-mangoustan': ('grill', 'T', (212, 56, 116), *E('PITAYAM', 'baton'), {}), 'cy-donuts': ('beignets', 'T', (232, 108, 40), *E("DINDIN'", 'baton'), {}),
     'cy-cinema': ('vide', 'E', (24, 24, 28), *E('CINÉMA', 'baton'), dict(pieces=(), bas=0.12, fond='f-rideau')),
     # la rue, côté droit en montant
-    'cy-futur': ('mode', 'T', (60, 64, 92), *E('FUTUR ANTÉRIEUR', 'baton'), {}), 'cy-comptoir': ('tables', 'T', (92, 44, 36), *E('LE COMPTOIR ROND', 'plume'), {}), 'cy-toutdememe': ('grill', 'T', (232, 196, 60), *E('TOUT DE MÊME', 'baton'), {}),
-    'cy-croisillon': ('bazar', 'T', (40, 110, 70), *E('CROISILLON MINUTE', 'baton'), {}), 'cy-troispas': ('mode', 'T', (226, 222, 212), *E('TROIS PAS MENUS', 'baton'), {}), 'cy-ruche': ('cafe', 'T', (222, 170, 50), *E('LA RUCHE À TASSES', 'baton'), {}),
-    'cy-verre': ('mode', 'T', (52, 84, 130), *E('VERRE BLEU', 'baton'), {}), 'cy-nadege': ('mode', 'T', (30, 29, 31), *E('NADÈGE R', 'plume'), {}), 'cy-pinson': ('mode', 'T', (150, 60, 70), *E('ATELIER PINSON', 'plume'), {}),
-    'cy-aubepine': ('mode', 'T', (222, 210, 200), *E('MAISON AUBÉPINE', 'plume'), {}), 'cy-bambou': ('tables', 'T', (36, 70, 50), *E('LE BAMBOU DORÉ', 'baton'), {}), 'cy-franche': ('tables', 'T', (36, 40, 56), *E('LA TABLE FRANCHE', 'plume'), {}),
-    'cy-wagon': ('bazar', 'T', (30, 60, 50), *E('AU WAGON-LIT', 'plume'), {}), 'cy-perle': ('the', 'T', (238, 226, 206), *E('PERLE DE LUNE', 'baton'), {}), 'cy-lotus': ('beaute', 'T', (120, 70, 110), *E('LOTUS PAISIBLE', 'baton'), {}),
-    'cy-brioche': ('grill', 'T', (236, 150, 60), *E('LA BRIOCHE RONDE', 'baton'), {}), 'cy-imparfait': ('culture', 'T', (110, 34, 40), *E("L'IMPARFAIT", 'plume'), {}), 'cy-violette': ('cafe', 'T', (104, 70, 130), *E('LA VIOLETTE', 'plume'), dict(store=(104, 70, 130))),
-    'cy-leon': ('pain', 'T', (196, 150, 90), *E('LÉON SOUS LA FARINE', 'baton'), {}), 'cy-repar': ('telephones', 'T', (40, 120, 190), *E("RÉPAR'MOBILE", 'baton'), {}), 'cy-vernis': ('beaute', 'T', (236, 190, 200), *E('LE VERNIS GAI', 'baton'), {}),
-    'cy-emploi': ('vide', 'T', (44, 78, 140), *E('GARE EMPLOI', 'baton'), {}), 'cy-koala': ('enfant', 'T', (240, 150, 40), *E('KOALA GARDES', 'baton'), {}), 'cy-perd': ('bazar', 'T', (90, 150, 80), *E('RIEN NE SE PERD', 'baton'), {}),
-    'cy-huit': ('cafe', 'T', (30, 28, 34), *E('LE CERCLE HUIT', 'baton'), {}), 'cy-plume': ('bazar', 'T', (40, 80, 160), *E('PLUME & TROMBONE', 'baton'), {}), 'cy-lou': ('cafe', 'T', (70, 100, 90), *E('CAFÉ LOU', 'plume'), dict(store=(70, 100, 90))),
-    'cy-delta': ('grill', 'T', (60, 110, 70), *E('DELTA BOL', 'baton'), {}), 'cy-braise': ('tables', 'T', (30, 28, 28), *E('BRAISE NIPPONE', 'baton'), {}),
+    'cy-futur': ('mode', 'T', (60, 64, 92), *E('PASSÉ SIMPLE', 'baton'), {}), 'cy-comptoir': ('tables', 'T', (92, 44, 36), *E('AU 62', 'plume'), {}), 'cy-toutdememe': ('grill', 'T', (232, 196, 60), *E('ENFIN !', 'baton'), {}),
+    'cy-croisillon': ('bazar', 'T', (40, 110, 70), *E('CARROUF EXPRESS', 'baton'), {}), 'cy-troispas': ('mode', 'T', (226, 222, 212), *E('1PAS2PLUS', 'baton'), {}), 'cy-ruche': ('cafe', 'T', (222, 170, 50), *E('HUBSI', 'baton'), {}),
+    'cy-verre': ('mode', 'T', (52, 84, 130), *E("CRYSTAL'S", 'baton'), {}), 'cy-nadege': ('mode', 'T', (30, 29, 31), *E('SONIA L', 'plume'), {}), 'cy-pinson': ('mode', 'T', (150, 60, 70), *E('JAY COLLECTION', 'plume'), {}),
+    'cy-aubepine': ('mode', 'T', (222, 210, 200), *E('SV COLLECTION', 'plume'), {}), 'cy-bambou': ('tables', 'T', (36, 70, 50), *E('CHONBOU', 'baton'), {}), 'cy-franche': ('tables', 'T', (36, 40, 56), *E('LOYAL', 'plume'), {}),
+    'cy-wagon': ('bazar', 'T', (30, 60, 50), *E('AU PULMAN', 'plume'), {}), 'cy-perle': ('the', 'T', (238, 226, 206), *E('XING FOU TANG', 'baton'), {}), 'cy-lotus': ('beaute', 'T', (120, 70, 110), *E('MÏSA THAÏ', 'baton'), {}),
+    'cy-brioche': ('grill', 'T', (236, 150, 60), *E("O BUN'S", 'baton'), {}), 'cy-imparfait': ('culture', 'T', (110, 34, 40), *E("LE PASSÉ COMPOSÉ", 'plume'), {}), 'cy-violette': ('cafe', 'T', (104, 70, 130), *E('LE PARME', 'plume'), dict(store=(104, 70, 130))),
+    'cy-leon': ('pain', 'T', (196, 150, 90), *E('GABIN DANS LE PÉTRIN', 'baton'), {}), 'cy-repar': ('telephones', 'T', (40, 120, 190), *E("ORDIPHONE SERVICES", 'baton'), {}), 'cy-vernis': ('beaute', 'T', (236, 190, 200), *E('BAR À ONGLES', 'baton'), {}),
+    'cy-emploi': ('vide', 'T', (44, 78, 140), *E('SAINT-LAZARE INTÉRIM', 'baton'), {}), 'cy-koala': ('enfant', 'T', (240, 150, 40), *E('KANGOUROUS KIDS', 'baton'), {}), 'cy-perd': ('bazar', 'T', (90, 150, 80), *E('VOUS ANTI-GASPI', 'baton'), {}),
+    'cy-huit': ('cafe', 'T', (30, 28, 34), *E('INFINITY CLUB', 'baton'), {}), 'cy-plume': ('bazar', 'T', (40, 80, 160), *E('BUREAU VALISE', 'baton'), {}), 'cy-lou': ('cafe', 'T', (70, 100, 90), *E('MIA CAFÉ', 'plume'), dict(store=(70, 100, 90))),
+    'cy-delta': ('grill', 'T', (60, 110, 70), *E('PLEIKU', 'baton'), {}), 'cy-braise': ('tables', 'T', (30, 28, 28), *E('YAKIOCHI', 'baton'), {}),
     # côté gauche
-    'cy-canon': ('cafe', 'T', (36, 50, 44), *E('BRASSERIE DU CANON', 'plume'), dict(store=(36, 50, 44))), 'cy-allo': ('telephones', 'T', (226, 60, 50), *E('ALLÔ RÉPARATION', 'baton'), {}), 'cy-bulle': ('tables', 'T', (200, 150, 50), *E('LA BULLE CATALANE', 'baton'), {}),
-    'cy-pin': ('tables', 'T', (40, 84, 60), *E('LE PIN VERT', 'baton'), {}), 'cy-nouilles': ('tables', 'T', (170, 40, 36), *E('CHEZ NOUS NOUILLES', 'baton'), {}), 'cy-lunettes': ('optique', 'T', (40, 50, 110), *E("LUNETTES D'OR", 'baton'), {}),
-    'cy-verriere': ('hotel', 'T', (56, 50, 48), *E('HÔTEL DE LA VERRIÈRE', 'plume'), {}), 'cy-syndic': ('vide', 'T', (70, 90, 110), *E('LE SYNDIC AIMABLE', 'baton'), {}), 'cy-natale': ('tables', 'T', (190, 80, 40), *E('TERRE NATALE', 'baton'), {}),
-    'cy-timbale': ('grill', 'T', (40, 40, 44), *E('LA GRANDE TIMBALE', 'baton'), {}), 'cy-odette': ('coiffure', 'T', (238, 236, 230), *E('COIFFURE ODETTE', 'plume'), {}), 'cy-pourquoi': ('cafe', 'T', (130, 60, 40), *E('CAFÉ POURQUOI PAS', 'baton'), {}),
-    'cy-simples': ('beaute', 'T', (44, 84, 60), *E('HERBORISTERIE DES SIMPLES', 'plume'), {}), 'cy-portes': ('meubles', 'T', (226, 190, 40), *E('PORTES & CROISÉES', 'baton'), {}), 'cy-pret': ('vide', 'T', (236, 120, 30), *E('LE BON PRÊT', 'baton'), {}),
-    'cy-orme': ('vide', 'T', (60, 70, 80), *E('CABINET ORME', 'baton'), {}), 'cy-bal': ('vide', 'T', (30, 24, 40), *E('LE BAL MINUIT', 'plume'), dict(pieces=(), fond='f-rideau'))}
+    'cy-canon': ('cafe', 'T', (36, 50, 44), *E('BRASSERIE JAJA', 'plume'), dict(store=(36, 50, 44))), 'cy-allo': ('telephones', 'T', (226, 60, 50), *E('PRC', 'baton'), {}), 'cy-bulle': ('tables', 'T', (200, 150, 50), *E('CAVA', 'baton'), {}),
+    'cy-pin': ('tables', 'T', (40, 84, 60), *E('MITSUMI', 'baton'), {}), 'cy-nouilles': ('tables', 'T', (170, 40, 36), *E('MI JIA', 'baton'), {}), 'cy-lunettes': ('optique', 'T', (40, 50, 110), *E('OPTIC 3000', 'baton'), {}),
+    'cy-verriere': ('hotel', 'T', (56, 50, 48), *E('NOW HOTEL SAINT-LAZARE', 'plume'), {}), 'cy-syndic': ('vide', 'T', (70, 90, 110), *E('LA BOUTIQUE DE COPROPRIÉTÉS', 'baton'), {}), 'cy-natale': ('tables', 'T', (190, 80, 40), *E('MI TIERRA', 'baton'), {}),
+    'cy-timbale': ('grill', 'T', (40, 40, 44), *E('BYCALICEALTO', 'baton'), {}), 'cy-odette': ('coiffure', 'T', (238, 236, 230), *E('SYLVIE', 'plume'), {}), 'cy-pourquoi': ('cafe', 'T', (130, 60, 40), *E('LETS', 'baton'), {}),
+    'cy-simples': ('beaute', 'T', (44, 84, 60), *E('HERBORISTERIE DE LA PLACE CLICHY', 'plume'), {}), 'cy-portes': ('meubles', 'T', (226, 190, 40), *E('LAPÈRE', 'baton'), {}), 'cy-pret': ('vide', 'T', (236, 120, 30), *E('MEILLEURSAUT', 'baton'), {}),
+    'cy-orme': ('vide', 'T', (60, 70, 80), *E('CABINET ORME', 'baton'), {}), 'cy-bal': ('vide', 'T', (30, 24, 40), *E('LA FÊTE', 'plume'), dict(pieces=(), fond='f-rideau'))}
 RUE_DROITE = [(10, 'banque2'), (18, 'cy-futur'), (24, 'cy-comptoir'), (28, 'cy-toutdememe'), (32, 'cy-croisillon'), (37, 'cy-troispas'), (47, 'cy-ruche'), (55, 'cy-verre'), (60, 'cy-nadege'), (65, 'cy-pinson'), (71, 'cy-aubepine'), (76, 'cy-bambou'),
               (106, 'cy-franche'), (119, 'cy-wagon'), (128, 'cy-perle'), (132, 'cy-lotus'), (140, 'cy-brioche'), (146, 'cy-imparfait'), (173, 'cy-violette'), (189, 'cy-leon'), (196, 'cy-repar'), (203, 'cy-vernis'), (227, 'cy-emploi'), (231, 'cy-koala'),
               (244, 'cy-perd'), (293, 'cy-huit'), (302, 'cy-plume'), (330, 'cy-lou'), (338, 'cy-delta'), (359, 'cy-braise')]
@@ -75,7 +75,7 @@ for _cle, (_m, _r, _c, _nom, _g, _plus) in ENSEIGNES.items():
 TEINTES = {'veranda': ((104, 30, 32), (150, 168, 172)), 'blanc': ((226, 228, 222), (150, 148, 142)), 'creme': ((214, 203, 180), (150, 148, 142))}
 VERRE, FONTE, LAMPE, PANNEAU = (70, 86, 92), (52, 92, 66), (226, 96, 40), (236, 224, 168)
 # T661 : le nom entier de la brasserie sur un bandeau au-dessus de la véranda ; le cinéma (nom de jeu), ses panneaux, sa marquise, ses cadres d'affiches sans image
-NOM_BRASSERIE, NOM_CINEMA, CREME = 'BRASSERIE VAUPLAINE', 'PÉNOMBRE', (244, 232, 204)
+NOM_BRASSERIE, NOM_CINEMA, CREME = 'BRASSERIE KEPLER', 'ÉPATHÉ', (244, 232, 204)
 PANNEAUX, JOINT, MARQUISE, FILET = (222, 222, 216), (170, 170, 166), (30, 30, 36), (252, 232, 160)
 AFFICHES = [((52, 84, 130), (226, 190, 60)), ((150, 40, 44), (236, 226, 206)), ((40, 96, 76), (232, 140, 60)), ((60, 50, 92), (222, 120, 150))]
 HABITS = [('h', 0), ('l', 1), ('r', 2), ('h', 1), ('r', 0), ('l', 2), ('h', 2), ('l', 0), ('r', 1)]

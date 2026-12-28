@@ -81,34 +81,34 @@ ER.ACCENTS.update({'û': ('u', 0)})
 ER.DRAPEAUX.update({'dr-carotte': (losange, (236, 232, 222), (204, 30, 34)), 'dr-poste': (fleche, (250, 206, 40), (24, 36, 110)), 'dr-banque': (fronton, (24, 50, 130), BLANC)})
 ER.RUE.update({
     # T605 : le hall d'automobiles en noir et blanc (photo 2025-07), et non le jaune du lieu `augustin`
-    'p-renaudot': E('renaudot', (20, 20, 20), BLANC, 'baton', 0.2, 0.18),
+    'p-renaudot': E('renaud', (20, 20, 20), BLANC, 'baton', 0.2, 0.18),
     # rue de la Pépinière, côté nord
-    'p-midorel': E('MIDOREL', SUIE, BLANC, 'baton', 0.2, 0.3), 'p-vivarola': E('VIVAROLA', SUIE, BLANC, 'baton', 0.18, 0.34), 'p-blague': E('LA BLAGUE DORÉE', BORDEAUX, OR, 'plume'),
-    'p-zestine': E('Zestine', CLAIR, SUIE, 'main', 0.18, 0.16, 0.2), 'p-dentaire': E('CENTRE DENTAIRE', SUIE, BLANC, 'baton', 0.18, 0.3), 'p-cendre': E('LE CLUB SANS CENDRE', CLAIR, (206, 60, 30), 'baton', 0.18, 0.26, filet=VERMILLON),
-    'p-pressing': E('PRESSING', (52, 62, 78), BLANC, 'plume', esp=0.5), 'p-velours': E('SUSHI VELOURS', SUIE, BLANC, 'baton', 0.2, 0.28, emb=BL.pastille, ce=(214, 30, 44)), 'p-optique1': E('OPTIQUE', SUIE, BLANC, 'baton', 0.2, 0.34),
-    'p-opale': E("ONGLES D'OPALE", VERMILLON, BLANC, 'baton', 0.18, 0.26), 'p-partronde': E('LA PART RONDE', (214, 70, 36), CREME, 'baton', 0.26, 0.2), 'p-traiteur': E('Traiteur Asiatique', (150, 142, 132), (30, 28, 28), 'main', 0.18, 0.16, 0.2, emb=BL.pastille, ce=(200, 40, 36)),
-    'p-centrale': E('OPTIQUE CENTRALE', SUIE, BLANC, 'baton', 0.26, 0.22), 'p-belvalon': E('BELVALON', (22, 40, 34), BLANC, 'plume', esp=0.4), 'p-assurance1': E('ASSURANCE', (200, 204, 206), (20, 120, 130), 'baton', 0.2, 0.3, filet=(40, 170, 180)),
-    'p-ordinaire': E('Ordinaire', (150, 226, 208), SUIE, 'baton', 0.2, 0.2, part=0.7), 'p-coupons': E('Coupons Saint-Paulin', CLAIR, (200, 40, 40), 'baton', 0.18, 0.18, part=0.7), 'p-petille': E('PÉTILLE VR', SUIE, BLANC, 'baton', 0.22, 0.3),
-    'p-croisee': E('Croisée Ville', CLAIR, (28, 128, 70), 'baton', 0.22, 0.2, part=0.7), 'p-diamantine': E('HÔTEL DIAMANTINE', SUIE, OR, 'plume', esp=0.3), 'p-gazette': E('Bonne Gazette', (34, 36, 40), BLANC, 'baton', 0.18, 0.16, part=0.7),
-    'p-adieux': E('LE QUAI DES ADIEUX', (124, 30, 32), OR, 'plume'),
+    'p-midorel': E('MI-DORÉE', SUIE, BLANC, 'baton', 0.2, 0.3), 'p-vivarola': E('VIVAIO', SUIE, BLANC, 'baton', 0.18, 0.34), 'p-blague': E('LE POT À TABAC', BORDEAUX, OR, 'plume'),
+    'p-zestine': E('Lemon', CLAIR, SUIE, 'main', 0.18, 0.16, 0.2), 'p-dentaire': E('CENTRE DENTAIRE', SUIE, BLANC, 'baton', 0.18, 0.3), 'p-cendre': E('NO SMOCKING CLUB', CLAIR, (206, 60, 30), 'baton', 0.18, 0.26, filet=VERMILLON),
+    'p-pressing': E('PRESSING', (52, 62, 78), BLANC, 'plume', esp=0.5), 'p-velours': E('SUSHI LOUNGE', SUIE, BLANC, 'baton', 0.2, 0.28, emb=BL.pastille, ce=(214, 30, 44)), 'p-optique1': E('OPTIQUE ST AUGUSTIN', SUIE, BLANC, 'baton', 0.2, 0.34),
+    'p-opale': E("ONE NAILS", VERMILLON, BLANC, 'baton', 0.18, 0.26), 'p-partronde': E('SLICE PIZZA CLUB', (214, 70, 36), CREME, 'baton', 0.26, 0.2), 'p-traiteur': E('Traiteur Asiatique', (150, 142, 132), (30, 28, 28), 'main', 0.18, 0.16, 0.2, emb=BL.pastille, ce=(200, 40, 36)),
+    'p-centrale': E('OPTICAL CENTAUR', SUIE, BLANC, 'baton', 0.26, 0.22), 'p-belvalon': E('BELLEVAL', (22, 40, 34), BLANC, 'plume', esp=0.4), 'p-assurance1': E('PAAF', (200, 204, 206), (20, 120, 130), 'baton', 0.2, 0.3, filet=(40, 170, 180)),
+    'p-ordinaire': E('Anormal', (150, 226, 208), SUIE, 'baton', 0.2, 0.2, part=0.7), 'p-coupons': E('Poupons de Saint-Pierre', CLAIR, (200, 40, 40), 'baton', 0.18, 0.18, part=0.7), 'p-petille': E('SPARKLING VR', SUIE, BLANC, 'baton', 0.22, 0.3),
+    'p-croisee': E('Carrouf City', CLAIR, (28, 128, 70), 'baton', 0.22, 0.2, part=0.7), 'p-diamantine': E('REST WESTERN', SUIE, OR, 'plume', esp=0.3), 'p-gazette': E('Good Nems', (34, 36, 40), BLANC, 'baton', 0.18, 0.16, part=0.7),
+    'p-adieux': E('LE DÉPART', (124, 30, 32), OR, 'plume'),
     # côté sud
-    'p-optique2': E('OPTIQUE', SUIE, BLANC, 'baton', 0.2, 0.34), 'p-etabli': E("L'ÉTABLI DU TAILLEUR", PIERRE, FER, 'baton', 0.16, 0.3), 'p-assurance2': E('ASSURANCE', PIERRE, BLEU, 'baton', 0.2, 0.3),
-    'p-tournure': E('Tournure', PIERRE, FER, 'main', 0.18, 0.16, 0.2), 'p-tbmer': E('TB MER', CLAIR, (30, 60, 170), 'baton', 0.26, 0.3, 0.2), 'p-consulat': E('CONSULAT', (206, 196, 174), (64, 58, 50), 'plume', esp=0.34),
-    'p-eclair': E('Éclair Danse', (206, 178, 138), (50, 40, 34), 'baton', 0.18, 0.18, part=0.7), 'p-atlantoise': E('HÔTEL ATLANTOISE', (60, 64, 70), BLANC, 'plume'), 'p-seoul': E('COSMÉTIQUE DE SÉOUL', (40, 90, 190), BLANC, 'baton', 0.18, 0.26),
-    'p-oeilneuf': E('OEIL NEUF', CLAIR, SUIE, 'baton', 0.18, 0.34), 'p-fleurs': E('FLEURS', (244, 206, 50), SUIE, 'baton', 0.22, 0.34), 'p-medical': E('CENTRE MÉDICAL', (190, 206, 214), (56, 86, 118), 'baton', 0.18, 0.3),
-    'p-optique3': E('OPTIQUE', SUIE, BLANC, 'baton', 0.24, 0.3), 'p-audition2': E('AUDITION', SUIE, BLANC, 'baton', 0.2, 0.3), 'p-poste': E('POSTE', PIERRE, (24, 36, 110), 'baton', 0.24, 0.34),
-    'p-laser': E('SOINS LASER', CLAIR, (110, 112, 116), 'baton', 0.17, 0.34), 'p-parvis': E('LE PARVIS DE ROME', VERMILLON, CREME, 'plume'),
+    'p-optique2': E('OPTIQUE DE LA PÉPINIÈRE', SUIE, BLANC, 'baton', 0.2, 0.34), 'p-etabli': E('LES NOUVEAUX RÂTELIERS', PIERRE, FER, 'baton', 0.16, 0.3), 'p-assurance2': E('MASSIF', PIERRE, BLEU, 'baton', 0.2, 0.3),
+    'p-tournure': E('Attitude Diffusion', PIERRE, FER, 'main', 0.18, 0.16, 0.2), 'p-tbmer': E('TBZ', CLAIR, (30, 60, 170), 'baton', 0.26, 0.3, 0.2), 'p-consulat': E('CONSULAT', (206, 196, 174), (64, 58, 50), 'plume', esp=0.34),
+    'p-eclair': E('FlashDance', (206, 178, 138), (50, 40, 34), 'baton', 0.18, 0.18, part=0.7), 'p-atlantoise': E('OCÉANIE', (60, 64, 70), BLANC, 'plume'), 'p-seoul': E('KOREAN COSMETIC', (40, 90, 190), BLANC, 'baton', 0.18, 0.26),
+    'p-oeilneuf': E('NEW REGARD', CLAIR, SUIE, 'baton', 0.18, 0.34), 'p-fleurs': E('FLEURS ST LAZARE', (244, 206, 50), SUIE, 'baton', 0.22, 0.34), 'p-medical': E('CENTRE MÉDICAL', (190, 206, 214), (56, 86, 118), 'baton', 0.18, 0.3),
+    'p-optique3': E('OPTIQUE ST LAZARE', SUIE, BLANC, 'baton', 0.24, 0.3), 'p-audition2': E('AUDITION', SUIE, BLANC, 'baton', 0.2, 0.3), 'p-poste': E('LA POSTA', PIERRE, (24, 36, 110), 'baton', 0.24, 0.34),
+    'p-laser': E('SOINS LASER', CLAIR, (110, 112, 116), 'baton', 0.17, 0.34), 'p-parvis': E('LA COUR DE ROME', VERMILLON, CREME, 'plume'),
     # rue de Rome
-    'p-assurance3': E('ASSURANCE', PIERRE, (26, 60, 140), 'baton', 0.2, 0.3), 'p-banque3': E('BANQUE', PIERRE, (24, 34, 110), 'plume', esp=0.34), 'p-balancier': E("L'Atelier du Balancier", (120, 122, 124), (30, 30, 32), 'main', 0.18, 0.16, 0.2),
-    'p-copie': E('COPIE-COMÈTE', SUIE, BLANC, 'baton', 0.2, emb=comete, ce=(232, 84, 36)), 'p-finsbridge': E('FINSBRIDGE', SUIE, CREME, 'plume', esp=0.3), 'p-audition': E('AUDITION', ROUGE, BLANC, 'baton', 0.2, 0.3),
-    'p-lecteur': E('Franc Lecteur', (70, 100, 150), BLANC, 'baton', 0.18, 0.18, part=0.7, emb=BL.pastille, ce=(240, 130, 40)), 'p-papeterie': E('PAPETERIE', (236, 232, 222), (30, 30, 32), 'plume', esp=0.3), 'p-trigodon': E('Le Trigodon', (214, 70, 36), OR, 'main', 0.18, 0.16, 0.2),
-    'p-tourier': E('Chocolats du Tourier', (40, 30, 24), OR, 'plume'), 'p-cabinet': E('CABINET MÉDICAL', (206, 196, 174), (64, 58, 50), 'plume'), 'p-interim1': E('INTÉRIM', (108, 114, 120), (236, 242, 244), 'baton', 0.24, 0.3, filet=(40, 150, 180)),
-    'p-interim3': E('INTÉRIM', CLAIR, BLEU, 'baton', 0.22, 0.3, filet=(236, 120, 40)), 'p-kaou': E('KAOU', (226, 226, 222), (214, 60, 30), 'baton', 0.26, 0.4), 'p-lointaine': E('VIA LOINTAINE', SUIE, BLANC, 'baton', 0.17, 0.3),
-    'p-cape': E('La Cape de Laine', (52, 82, 60), CREME, 'plume'), 'p-rinaldo': E('Petit Rinaldo', (24, 60, 44), CREME, 'main', 0.18, 0.16, 0.2), 'p-sentiment': E('Le Doux Sentiment', (214, 70, 36), CREME, 'plume'), 'p-banque4': E('BANQUE', CLAIR, BLEU, 'baton', 0.2, 0.3),
-    'p-burons': E('Coutellerie des Burons', (120, 84, 54), CREME, 'plume'), 'p-cinqmers': E('CHAI DES CINQ MERS', SUIE, (196, 124, 74), 'baton', 0.18, 0.3),
+    'p-assurance3': E('GMT', PIERRE, (26, 60, 140), 'baton', 0.2, 0.3), 'p-banque3': E('BANQUE', PIERRE, (24, 34, 110), 'plume', esp=0.34), 'p-balancier': E("Atelier R. de Febres", (120, 122, 124), (30, 30, 32), 'main', 0.18, 0.16, 0.2),
+    'p-copie': E('COPY-STOP', SUIE, BLANC, 'baton', 0.2, emb=comete, ce=(232, 84, 36)), 'p-finsbridge': E('FINSBERRY', SUIE, CREME, 'plume', esp=0.3), 'p-audition': E('AMPLIFOND', ROUGE, BLANC, 'baton', 0.2, 0.3),
+    'p-lecteur': E('France Plaisirs', (70, 100, 150), BLANC, 'baton', 0.18, 0.18, part=0.7, emb=BL.pastille, ce=(240, 130, 40)), 'p-papeterie': E('PAPETERIE', (236, 232, 222), (30, 30, 32), 'plume', esp=0.3), 'p-trigodon': E('Triadou Haussmann', (214, 70, 36), OR, 'main', 0.18, 0.16, 0.2),
+    'p-tourier': E('Yves Thurière', (40, 30, 24), OR, 'plume'), 'p-cabinet': E('CABINET MÉDICAL', (206, 196, 174), (64, 58, 50), 'plume'), 'p-interim1': E('INTÉRIM', (108, 114, 120), (236, 242, 244), 'baton', 0.24, 0.3, filet=(40, 150, 180)),
+    'p-interim3': E('INTÉRIM', CLAIR, BLEU, 'baton', 0.22, 0.3, filet=(236, 120, 40)), 'p-kaou': E('KOT', (226, 226, 222), (214, 60, 30), 'baton', 0.26, 0.4), 'p-lointaine': E('VIA INTERNATIONAL', SUIE, BLANC, 'baton', 0.17, 0.3),
+    'p-cape': E('Maison du Loden', (52, 82, 60), CREME, 'plume'), 'p-rinaldo': E('Little Romeo', (24, 60, 44), CREME, 'main', 0.18, 0.16, 0.2), 'p-sentiment': E('Le Saint Amour', (214, 70, 36), CREME, 'plume'), 'p-banque4': E('BANQUE', CLAIR, BLEU, 'baton', 0.2, 0.3),
+    'p-burons': E('Baguiole en Aubrac', (120, 84, 54), CREME, 'plume'), 'p-cinqmers': E('GLOBAL ESPRITS', SUIE, (196, 124, 74), 'baton', 0.18, 0.3),
     # rue de l'Arcade
-    'p-conseil': E('CENTRE CONSEIL', CLAIR, BLEU, 'baton', 0.18, 0.3), 'p-jofane': E('COIFFURE JOFANE', CLAIR, (214, 50, 36), 'baton', 0.2, 0.26), 'p-grill': E('GRILL', SUIE, (214, 160, 90), 'plume', esp=0.4),
-    'p-tapis': E('TAPIS', CLAIR, SUIE, 'baton', 0.22, 0.4), 'p-arche': E("L'ARCHE DU BOULEVARD", (22, 26, 40), BLANC, 'baton', 0.17, 0.26)})
+    'p-conseil': E('CENTRE CONSEIL', CLAIR, BLEU, 'baton', 0.18, 0.3), 'p-jofane': E('COIFFO', CLAIR, (214, 50, 36), 'baton', 0.2, 0.26), 'p-grill': E('GRILL SAINT LAZARE', SUIE, (214, 160, 90), 'plume', esp=0.4),
+    'p-tapis': E('TAPIS', CLAIR, SUIE, 'baton', 0.22, 0.4), 'p-arche': E("L'ARCADE HAUSSMANN", (22, 26, 40), BLANC, 'baton', 0.17, 0.26)})
 
 DEPOLI = dict(fond='f-blanc', pieces=(), bas=0.9)                                    # soin : verre dépoli, rien en vitrine
 BO.BOUTIQUES.update({

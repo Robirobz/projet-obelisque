@@ -1,4 +1,4 @@
-// T559 (docs/lieux/opera.md) : le boulevard Haussmann, un lieu coupé en deux entre Le Printanier et les Galeries Fayolette. Lu dans les paquets publiés, sans navigateur.
+// T559 (docs/lieux/opera.md) : le boulevard Haussmann, un lieu coupé en deux entre Le Primetemps et les Galeries Lafayotte. Lu dans les paquets publiés, sans navigateur.
 import { describe, expect, it } from 'vitest';
 import { ZONES } from '@shared/zones';
 import { EXCEPTIONS } from './lieu/exceptions.mjs';

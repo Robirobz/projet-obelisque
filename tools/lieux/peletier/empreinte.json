@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 9,
+  "version": 11,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -263,7 +263,7 @@
       50,
       108
      ],
-     "nom": "La Salamandre Assurances",
+     "nom": "Alliant",
      "lettres": [
       246,
       246,
@@ -279,7 +279,7 @@
       58,
       46
      ],
-     "nom": "La Dentelure",
+     "nom": "Yvert et Sellier",
      "lettres": [
       222,
       186,
@@ -295,7 +295,7 @@
       48,
       38
      ],
-     "nom": "La Bonne Gazette",
+     "nom": "Good Nems",
      "lettres": [
       244,
       236,
@@ -311,7 +311,7 @@
       30,
       34
      ],
-     "nom": "Basile Frisquet",
+     "nom": "Claude Pascal",
      "lettres": [
       244,
       244,
@@ -327,7 +327,7 @@
       116,
       58
      ],
-     "nom": "Verdurine",
+     "nom": "Cojeanne",
      "fond": [
       240,
       238,
@@ -370,7 +370,7 @@
       230,
       222
      ],
-     "nom": "Le Tourteau Rieur",
+     "nom": "Wowcrab",
      "fond": [
       244,
       242,
@@ -396,7 +396,7 @@
       24,
       30
      ],
-     "nom": "ENCHÈRES MARTEAU-PLUME",
+     "nom": "LEDUCQ",
      "lettres": [
       226,
       190,
@@ -412,7 +412,7 @@
       30,
       64
      ],
-     "nom": "Framboisine",
+     "nom": "Mûres",
      "lettres": [
       250,
       236,
@@ -429,7 +429,7 @@
       50,
       104
      ],
-     "nom": "Le Dé à Coudre Bleu",
+     "nom": "Atelier NB",
      "lettres": [
       240,
       238,
@@ -444,7 +444,7 @@
       40,
       34
      ],
-     "nom": "FERME ESTAMPILLE",
+     "nom": "LA BELLE FERME",
      "fond": [
       240,
       230,
@@ -464,7 +464,7 @@
       34,
       38
      ],
-     "nom": "Maison Perluche",
+     "nom": "Goûtran",
      "lettres": [
       222,
       186,
@@ -480,7 +480,7 @@
       18,
       20
      ],
-     "nom": "Le Radeau à Makis",
+     "nom": "Kisoro Sushi",
      "fond": [
       22,
       22,
@@ -523,7 +523,7 @@
       92,
       110
      ],
-     "nom": "Le Mezzé Baladeur",
+     "nom": "Med'eat",
      "lettres": [
       246,
       244,
@@ -540,7 +540,7 @@
       92,
       52
      ],
-     "nom": "Four de Nonna Zita",
+     "nom": "Pizza di Loretto",
      "fond": [
       238,
       230,
@@ -562,7 +562,7 @@
       164,
       56
      ],
-     "nom": "La Pause Cadran",
+     "nom": "Dayz",
      "fond": [
       250,
       240,
@@ -584,7 +584,7 @@
       56,
       118
      ],
-     "nom": "Teinte Toujours",
+     "nom": "Color Fever",
      "lettres": [
       250,
       246,
@@ -600,7 +600,7 @@
       136,
       40
      ],
-     "nom": "La Papaye Songeuse",
+     "nom": "Mangoo",
      "lettres": [
       64,
       32,
@@ -617,7 +617,7 @@
       30,
       40
      ],
-     "nom": "TARIF PIROUETTE",
+     "nom": "PRIMAPRIS",
      "fond": [
       250,
       214,
@@ -878,5 +878,5 @@
    }
   }
  },
- "sha256": "375f3c279dca3983d60c0b9fbfb1bc8dfc85d359624fe0ccf8ed615b7e19e1e4"
+ "sha256": "8eec0ef2458fca773a9c28d2e3a8df46c9c8a3ab406e3e8787ad82ce2bc580bb"
 }

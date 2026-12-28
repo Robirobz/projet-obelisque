@@ -83,6 +83,8 @@ export interface ZoneCat {
   /** T706 : demi-largeur (m) autour de l'axe de la porte (une rue droite) hors de laquelle, d'un lieu voisin, les immeubles cachent tout ce que
    *  `repli` montre à l'autre bout : il n'est alors pas dessiné. */
   axe?: number;
+  /** T709 : boîtes [x0, y0, x1, y1] de la caméra d'où des immeubles cachent tout ce lieu : ni lui, ni la vue lointaine qui le remplace, n'est dessiné. */
+  masque?: readonly (readonly [number, number, number, number])[];
   /** Pièces du lointain de la place cachées tant que la zone est montrée (noms de maillages). T381 : ou du paquet de la zone parente
    *  (`zone-<parent>-<maille>`). */
   remplace: string[];

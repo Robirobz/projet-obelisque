@@ -24,6 +24,8 @@ import raccord as RA  # noqa: E402  (tools/lieux/commun)
 import boutiques_luxe as BL  # noqa: E402  (tools/lieux/commun)
 import fiches as F_  # noqa: E402  (tools/lieux/commun)
 import malesherbes as MB  # noqa: E402  (tools/lieux/commun)
+import seze as SZ  # noqa: E402  (tools/lieux/commun)
+import aplats  # noqa: E402  (tools/lieux/commun)
 
 RUE, Y_BORD, Y_BLOC = 11.4, 172.0, 194.84        # demi-largeur entre les palais, bord de la place, fin des palais (palais.ts)
 H_PAL = 24.0                                      # hauteur des palais
@@ -39,7 +41,7 @@ PLACE_X, PY = (64.8, 64.5), 662.0                 # fronts bâtis de la place de
 # T383 : la rue Tronchet s'ouvre dans cette façade, d'un front à l'autre (|x| ouest, est) ; demi-chaussée, pan coupé des trottoirs.
 # Les deux immeubles qui la bordent ont la hauteur de ceux de la rue : (début, fin, hauteur, dessin) le long de chaque morceau
 FRONT_N, BOUCHE, PAN = (14.3, 14.2), 7.0, 2.2
-MAISONS_NORD = {6: [(0.0, 18.4, 16.8, 0), (18.4, 32.2, 16.8, 1), (32.2, 50.5, 23.0, 2)], 7: [(0.0, 13.0, 23.0, 1), (13.0, 24.5, 23.0, 2), (24.5, 50.3, 19.9, 0)]}
+MAISONS_NORD = {6: [(0.0, 18.4, 16.8, 0), (18.4, 32.2, 16.8, 1), (32.2, 50.5, 23.0, 2)], 7: [(0.0, 13.0, 23.0, 1), (13.0, 24.5, 23.0, 2), (24.5, 24.6, 19.9, 0)]}
 ROUTE_X, SUD_Y, NORD_Y = (59.3, 59.0), 465.0, 658.0   # bordure des trottoirs des fronts, du sud et du nord de la place
 ESP_X, ESP_Y0, ESP_Y1, PARVIS_X, PARVIS_Y = 50.0, 506.0, 648.0, 27.5, 490.0   # esplanade piétonne autour de l'église, son avancée
 REBOND = 0.4                                      # part de soleil renvoyée au sol à l'ombre (`ROYALE_REBOND`, client/src/lointain.ts)
@@ -77,9 +79,9 @@ def arbres_place():
 
 def commerces(FACADES, poser_solide, O):
     """T566 : les commerces des fiches de `royale` et de `madeleine`, et le front de chacun : [(façade, ses commerces)]. Un porche ouvre son front."""
-    R = BL.Rue(O, {n: F_.fiches()[n]['paquet']['style']['commerces'] for n in ('royale', 'madeleine')}, REBOND, poser_solide, (199.0, 352.0)); r = []
+    R = BL.Rue(O, {n: F_.fiches()[n]['paquet']['style']['commerces'] for n in ('royale', 'madeleine')}, REBOND, poser_solide, (199.0, 352.0), {'madeleine': aplats.enseignes(SZ.ENSEIGNES, SZ.PIECES)}); r = []
     for q in FACADES:
-        x0, y0, x1, y1, nx, ny = q[:6]; cote = 'm' if (x0, y0) == MB.DEPART else '' if max(abs(x0), abs(x1)) > 65 or q[6] == 'P' else 'e' if nx < -0.9 else 'o' if nx > 0.9 else 's' if ny > 0.9 and y0 > 400 else 'n' if ny < -0.9 and y0 > 600 else ''
+        x0, y0, x1, y1, nx, ny = q[:6]; cote = 'm' if (x0, y0) == MB.DEPART else '' if len(q) > 8 and q[8] in SZ.MAISONS else '' if max(abs(x0), abs(x1)) > 65 or q[6] == 'P' else 'e' if nx < -0.9 else 'o' if nx > 0.9 else 's' if ny > 0.9 and y0 > 400 else 'n' if ny < -0.9 and y0 > 600 else ''
         r.append(R.sur(cote, x0, y0, x1, y1) if cote else [])
     return R, r
 
@@ -92,10 +94,10 @@ def port(x, y):
 def mobilier_nord(MR):
     """Candélabres, feux et potelets du nord de l'église, vus de la rue Tronchet (T302, T383)."""
     MR.reverbere(-25.4, ESP_Y1 - 0.9, False); MR.reverbere(34.4, ESP_Y1 - 0.9, False)
-    for x in (-0.2, 48.7): MR.feu(x - 2.5, ESP_Y1 - 0.5, 1)
-    MR.feu(51.2, NORD_Y + 0.5, -1); MR.feu(BOUCHE + 1.0, NORD_Y + PAN + 0.6, -1)
-    for x in (-4.4, -3.4, 3.0, 6.0, 7.0, 44.9, 45.9, 51.5): MR.potelet(x, ESP_Y1 - 0.45)
-    for x in (44.9, 45.9, 51.5): MR.potelet(x, NORD_Y + 0.45)
+    for x in (-0.2, 40.2): MR.feu(x - 2.5, ESP_Y1 - 0.5, 1)
+    MR.feu(42.7, NORD_Y + 0.5, -1); MR.feu(BOUCHE + 1.0, NORD_Y + PAN + 0.6, -1)
+    for x in (-4.4, -3.4, 3.0, 6.0, 7.0, 36.4, 37.4, 43.0): MR.potelet(x, ESP_Y1 - 0.45)
+    for x in (36.4, 37.4, 43.0): MR.potelet(x, NORD_Y + 0.45)
 
 
 def construire(S):
@@ -114,8 +116,9 @@ def construire(S):
                     (s * xs, Y1, s * xs, T0, -s, 0, 'S', 2, g, (0, 1)), (s * xs, T0, s * (xs + FOND), T0, 0, 1, 'S', 1, 0, (1, 0)),   # rue au sud, flanc de la rue Saint-Honoré
                     (s * xn, T1, s * (xs + FOND), T1, 0, -1, 'N', 1, 0, (1, 0)), (s * (xs + FOND), T0 - 5, s * (xs + FOND), T1 + 5, -s, 0, 'N', 0, 0, (0, 0)),
                     (s * xn, T1, s * xn, FIN, -s, 0, 'N', 2, 2 + g, (1, 1)), (s * xn, FIN, s * px, FIN, 0, 1, 'N', 1, 0, (1, 0)),
-                    *([(s * px, FIN, s * px, PY, -s, 0, 'N', 2, 4 + g, (0, 0))] if s > 0 else [(-px, FIN, -px, MB.OUVERT[0], 1, 0, 'N', 2, 4, (0, 0)), (-px, MB.OUVERT[1], -px, PY, 1, 0, 'N', 2, 8, (0, 0))])]   # T566 : le boulevard Malesherbes débouche à l'ouest
-    FACADES += [(-PLACE_X[0], PY, -FRONT_N[0], PY, 0, -1, 'N', 2, 6, (0, 0)), (FRONT_N[1], PY, PLACE_X[1], PY, 0, -1, 'N', 2, 7, (0, 0))]
+                    *([(s * px, FIN, s * px, SZ.COIN, -s, 0, 'N', 2, 4 + g, (0, 1))] if s > 0 else [(-px, FIN, -px, MB.OUVERT[0], 1, 0, 'N', 2, 4, (0, 0)), (-px, MB.OUVERT[1], -px, PY, 1, 0, 'N', 2, 8, (0, 0))])]   # T566 : le boulevard Malesherbes débouche à l'ouest
+    FACADES += [(-PLACE_X[0], PY, -FRONT_N[0], PY, 0, -1, 'N', 2, 6, (0, 0)), (FRONT_N[1], PY, SZ.X0, PY, 0, -1, 'N', 2, 7, (0, 1))]   # T709 : passé x 38,7, le front du nord est dix mètres plus loin (`seze.py`)
+    SZ.ajouter(FACADES, MAISONS_NORD)
     BIAIS = [(*q[:6], 'N', q[6], q[7], (0, 0)) for q in MB.fronts()]
     for q in BIAIS:
         if math.dist(q[:2], q[2:4]) < 200: MB.occulter(O, *q[:6], 21.0)
@@ -123,6 +126,7 @@ def construire(S):
         L = math.hypot(x1 - x0, y1 - y0); tx, ty = (x1 - x0) / L, (y1 - y0) / L
         if genre == 'S': FA.occulter(x0, y0, x1, y1, nx, ny, H_S, F_S, REC_S)
         elif genre == 'N':
+            if min(abs(nx), abs(ny)) > 1e-3: MB.occulter(O, x0, y0, x1, y1, nx, ny, 21.0, 8.0); continue        # T709
             for sa, sb, h, _ in maisons(y0, L, genre, graine): FA.occulter(x0 + tx * sa, y0 + ty * sa, x0 + tx * sb, y0 + ty * sb, nx, ny, h, h + COMBLE_N, REC_N)
     G.occulteurs(O)
 
@@ -136,7 +140,7 @@ def construire(S):
         murs = [FA.soleil, FA.dos, FA.ombre, FA.soleil_b, FA.dos_b, FA.ombre_b, FA.P, FA.F]; n = [m.n() for m in murs]; FA.vitrines, FA.baies = L, []; FA.rangee(*q, maisons=maisons(q[1], math.hypot(q[2] - q[0], q[3] - q[1]), q[6], q[8]) if q[6] != 'S' else None)
         if q in BIAIS: MB.tirer(murs, n)
         if L: BQ.poser(*q[:6], L, FA.baies, q[6] == 'S')
-    MR = rue(F, solide, mobilier)
+    SZ.etages(FA); MR = rue(F, solide, mobilier)
     reverbere, borne, jardiniere, corbeille, kiosque, colonne, banc, feu, potelet, cone = (
         MR.reverbere, MR.borne, MR.jardiniere, MR.corbeille, MR.kiosque, MR.colonne, MR.banc, MR.feu, MR.potelet, MR.cone)
     G.eglise(E, F, solide, lambda *a: PARTERRES.append(a))
@@ -152,14 +156,14 @@ def construire(S):
                 (refuge(s), 'g')]                                                     # refuge triangulaire du sud de la place
         ARETES += [(s * ks, Y_BORD, s * ks, T0 + 3, -s, 0), (s * RUE, Y_BORD, s * ks, Y_BORD, 0, -1), (s * (xs + FOND), T0 + 3, s * ks, T0 + 3, 0, 1),
                    (s * (xs + FOND), T1 - 3, s * kn, T1 - 3, 0, -1), (s * kn, T1 - 3, s * kn, SUD_Y, -s, 0), (s * kn, SUD_Y, s * rt, SUD_Y, 0, 1), (s * rt, SUD_Y, s * rt, NORD_Y, -s, 0),
-                   (s * PLI_X, NORD_Y, s * rt, NORD_Y, 0, -1), (s * PARVIS_X, PARVIS_Y, s * PARVIS_X, ESP_Y0, s, 0), (s * PARVIS_X, ESP_Y0, s * ESP_X, ESP_Y0, 0, -1),
+                   (s * PLI_X, NORD_Y, SZ.TROT_X if s > 0 else -rt, NORD_Y, 0, -1), (s * PARVIS_X, PARVIS_Y, s * PARVIS_X, ESP_Y0, s, 0), (s * PARVIS_X, ESP_Y0, s * ESP_X, ESP_Y0, 0, -1),
                    (s * ESP_X, ESP_Y0, s * ESP_X, ESP_Y1, s, 0), (s * PLI_X, ESP_Y1, s * ESP_X, ESP_Y1, 0, 1),
                    *SR.rives(refuge(s))]
     # T383 : trottoir du nord, coupé par la chaussée de la rue Tronchet ; ses deux coins sont posés à part (`bouche`)
-    for s in (-1, 1): DAL += [(rect(s * PLI_X, NORD_Y, s * COTES[s]['px'], PY), 'g'), ([(s * BOUCHE, PY), (s * BOUCHE, NORD_Y + PAN), (s * (BOUCHE + PAN), NORD_Y), (s * PLI_X, NORD_Y), (s * PLI_X, PY)][::s], 'c')]
+    for s in (-1, 1): DAL += [(rect(s * PLI_X, NORD_Y, SZ.TROT_X if s > 0 else -COTES[s]['px'], PY), 'g'), ([(s * BOUCHE, PY), (s * BOUCHE, NORD_Y + PAN), (s * (BOUCHE + PAN), NORD_Y), (s * PLI_X, NORD_Y), (s * PLI_X, PY)][::s], 'c')]
     DAL += [(rect(-PARVIS_X, PARVIS_Y, PARVIS_X, ESP_Y0), 'p'), (rect(-ESP_X, ESP_Y0, ESP_X, ESP_Y1), 'p')]
-    ARETES += [(-PARVIS_X, PARVIS_Y, PARVIS_X, PARVIS_Y, 0, -1)]
-    Fe = Feuille(lambda x, yb: (yb <= PY + 2) & (np.abs(x) > PLI_X - 0.5), PAVE)
+    ARETES += [(-PARVIS_X, PARVIS_Y, PARVIS_X, PARVIS_Y, 0, -1)]; DAL += [(q, 'g') for q in SZ.TROTTOIRS]; ARETES += SZ.ARETES
+    Fe = Feuille(lambda x, yb: (yb <= PY + 2) & (np.abs(x) > PLI_X - 0.5) | (yb <= 676.0) & (x > SZ.X0 - 0.5) & (x < SZ.FEUILLE_X + 1), PAVE)
     Fe.masque[:] = (255, 0, 0, 0)                                                # pavés en éventail de la place (canal rouge), sans poli
     dans = lambda poly: SR.dans(Fe, poly)
     # enrobé : carrefour Saint-Honoré et ses branches, contre-allées de l'esplanade le long de l'église
@@ -171,6 +175,7 @@ def construire(S):
     for poly, g in DAL:
         if g == 'c': continue
         m = dans(poly); Fe.rgb[m] = PARVIS if g == 'p' else DALLE; Fe.masque[m] = (0, 255, 0, 0)
+    SZ.peindre(Fe, dans, DALLE, ENROBE)
     for s in (-1, 1):
         m = dans(rect(s * ALLEE_X[0], ESP_Y0 + 2, s * ALLEE_X[2], ESP_Y1 - 2)); Fe.rgb[m] = ENROBE; Fe.masque[m] = (0, 0, 255, 0)
     m = dans(rect(RAMPE[0], RAMPE[4], RAMPE[1], ESP_Y1)); Fe.rgb[m] = ENROBE; Fe.masque[m] = (0, 0, 255, 0)   # T302 : voie de service du parc souterrain
@@ -182,7 +187,7 @@ def construire(S):
     pied(-G.PODIUM_X, G.MARCHES_Y0, G.PODIUM_X, G.MARCHES_Y0, 0, -1, 1.0, 0.82); pied(-G.PODIUM_X, 2 * G.CY - G.MARCHES_Y0, G.PODIUM_X, 2 * G.CY - G.MARCHES_Y0, 0, 1, 1.0, 0.82)
     Fe.bruit(9.0, 0.04, 11); Fe.bruit(2.6, 0.022, 12)
     Fe.rgb *= (1 + (CLARTE - 1) * np.clip((Fe.y - CLARTE_Y[0]) / (CLARTE_Y[1] - CLARTE_Y[0]), 0, 1))[..., None]
-    util = (Fe.y <= PY + 3) & (np.abs(Fe.x) < 82)
+    util = (Fe.y <= PY + 3) & (np.abs(Fe.x) < 82) | (Fe.y <= 677) & (Fe.x > SZ.X0 - 1) & (Fe.x < SZ.FEUILLE_X + 1)
     Fe.ombre[util] = O.a_l_ombre(Fe.x[util], Fe.y[util], 0.0) * (1 - REBOND)
     for q in BQ.lieux.values():                                                  # T566 : l'ombre des stores sur le trottoir
         for e in q.E.values():
@@ -224,6 +229,7 @@ def construire(S):
         dalle(*sorted((s * xb, s * COTES[s]['px']))[:1], NORD_Y - 4.0, max(s * xb, s * COTES[s]['px']), NORD_Y, 0)
         # la feuille n'a ici ni la rue ni ses bords (caniveau, pied de façade) : la chaussée de la place, étirée, passe la porte d'un trait
         lue(sol, rect(0.0, NORD_Y - 4.0, s * xb, PY), 0.0, lambda x, y, s=s: (x + s * PLI_X, NORD_Y - 7.0 + (y - NORD_Y + 4.0) * 0.4))
+    SZ.sol(lambda poly, z, ou: lue(sol, poly, z, ou), SLAB_H)
     bord = Bordures()
     for q in ARETES: bord.bord(*q)
     for s in (-1, 1):                                                            # T383 : bordures du nord de la place, jusque dans la rue Tronchet
@@ -253,7 +259,7 @@ def construire(S):
         for t0, t1 in zip(ts, ts[1:]):
             p, q = [(a[0] + d * t, a[1] + (b[1] - a[1]) * t) for t in (t0, t1)]; xm = (p[0] + q[0]) / 2
             peint.ruban(p, q, demi, raye, pli=0.0 if abs(xm) >= PLI_X else PLI_X if xm > 0 else -PLI_X)
-    for x, yn in ((-0.2, PY), (48.7, NORD_Y)): trait((x, ESP_Y1 + 1.0), (x, yn), 2.0, True)        # T383 : la première va jusqu'au refuge de la rue Tronchet
+    for x, yn in ((-0.2, PY), (40.2, NORD_Y)): trait((x, ESP_Y1 + 1.0), (x, yn), 2.0, True)        # T383 : la première va jusqu'au refuge de la rue Tronchet
     for x in (3.4, 4.9): trait((x, ESP_Y1 + 0.3), (x, PY), 0.06)
     # piste cyclable de la dalle : deux rives continues, axe en tirets ; voie de service : ses deux rives jusqu'à la bouche
     def piste(k0):
@@ -262,7 +268,7 @@ def construire(S):
             sx, sy = ax - ty * o, ay + tx * o; reste = (by - sy) / ty; trait((sx, sy), (sx + tx * reste, by), ep, raye)
         for x in (RAMPE[0] + 0.2, RAMPE[1] - 0.2): trait((x, RAMPE[3] + 0.2), (x, ESP_Y1 - 0.3), 0.05)
         for i in range(k0, peint.n()): peint.a['position'][i * 3 + 1] += SLAB_H
-    piste(peint.n())
+    piste(peint.n()); trait((62.0, SZ.TROT_S + 0.25), (62.0, SZ.TROT_N - 0.25), 1.6, True)
     for s in (-1, 1):                                                           # place de la Madeleine : vers les trottoirs des fronts et du sud
         for y in (520.0, 580.0, 640.0): peint.ruban((s * (ESP_X + 0.3), y), (s * (COTES[s]['rt'] - 0.3), y), 2.0, True)
         peint.ruban((s * 39.0, SUD_Y + 0.3), (s * 39.0, 471.2), 2.0, True)
@@ -328,6 +334,9 @@ def construire(S):
     for x, y in MB.arbres():                                                     # T566 : le boulevard ; ni solide ni bois : on n'y va pas
         rot, ech = port(x, y); HOUP['-no'].arbre(x, y, rot, ech); F.prisme(x, y, 0.26 * ech, 0.16 * ech, 0, 5.6 * ech, 5, (158, 150, 130))
     V.chaines(F, solide, cone, -PLACE_X[0] - 0.3, MB.OUVERT[0] + 0.6, MB.OUVERT[1], 3.6, 0.6); MB.eglise(F)
+    faits = aplats.poser(BQ.lieux['madeleine'], 'vignon', [(65.5, 661.0, 130.0, 675.0), (50.0, 672.0, 72.0, 674.0)], [q[:6] for q in SZ.fronts()])      # T709, T711 : les commerces de la rue de Sèze, porte fermée
+    for q in SZ.pieds(): aplats.rez(F, *q, faits)
+    print('commerces de la rue de Sèze, porte fermée : %d' % len(faits))
     BOIS = PL.bois()
 
     # T383 : la rue Tronchet vue de loin, tant que son paquet n'est pas dessiné, et la barrière de sa porte. Son sol relit la rue Royale au

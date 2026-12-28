@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 7,
+  "version": 9,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -538,7 +538,7 @@
       26,
       28
      ],
-     "nom": "Café Lettrine",
+     "nom": "Café M",
      "fond": [
       156,
       184,
@@ -559,7 +559,7 @@
       238,
       234
      ],
-     "nom": "Croisette Ville",
+     "nom": "Carrouf City",
      "fond": [
       244,
       244,
@@ -585,7 +585,7 @@
       62,
       110
      ],
-     "nom": "L'Assiette Azurine",
+     "nom": "Pristine",
      "lettres": [
       240,
       236,
@@ -601,7 +601,7 @@
       40,
       34
      ],
-     "nom": "L'Agneau Rêveur",
+     "nom": "Au Bercail",
      "lettres": [
       240,
       222,
@@ -618,7 +618,7 @@
       234,
       230
      ],
-     "nom": "La Pause Velours",
+     "nom": "Body Minuit",
      "fond": [
       244,
       244,
@@ -658,7 +658,7 @@
       34,
       72
      ],
-     "nom": "Le Parterre d'Églantine",
+     "nom": "Morceau Fleurs",
      "lettres": [
       244,
       240,
@@ -674,7 +674,7 @@
       110,
       170
      ],
-     "nom": "Laverie du Hublot Joyeux",
+     "nom": "Laverie Éclat",
      "fond": [
       238,
       244,
@@ -694,7 +694,7 @@
       30,
       34
      ],
-     "nom": "Le Bigoudi Siffleur",
+     "nom": "Béguine",
      "lettres": [
       244,
       244,
@@ -710,7 +710,7 @@
       24,
       36
      ],
-     "nom": "Donjon Immo",
+     "nom": "La Tour Immo",
      "lettres": [
       244,
       244,
@@ -726,7 +726,7 @@
       84,
       52
      ],
-     "nom": "L'Herbier Somnolent",
+     "nom": "GreenClub CBD",
      "lettres": [
       220,
       232,
@@ -742,7 +742,7 @@
       24,
       36
      ],
-     "nom": "Le Tonnelet Volant",
+     "nom": "Fro Paris Est",
      "lettres": [
       232,
       200,
@@ -758,7 +758,7 @@
       44,
       52
      ],
-     "nom": "Lorgnon & Compagnie",
+     "nom": "Autre Vue",
      "lettres": [
       236,
       226,
@@ -789,7 +789,7 @@
       70,
       60
      ],
-     "nom": "La Jatte Ébréchée",
+     "nom": "Creime",
      "lettres": [
       240,
       232,
@@ -804,7 +804,7 @@
       188,
       158
      ],
-     "nom": "Hôtel Ficelle",
+     "nom": "Hôtel Beige",
      "fond": [
       222,
       208,
@@ -829,7 +829,7 @@
       92,
       48
      ],
-     "nom": "L'Origan Vagabond",
+     "nom": "Thym Sauvage",
      "lettres": [
       240,
       232,
@@ -845,7 +845,7 @@
       24,
       26
      ],
-     "nom": "Vernis Sieste",
+     "nom": "Détente et Nails",
      "lettres": [
       226,
       196,
@@ -860,7 +860,7 @@
       30,
       32
      ],
-     "nom": "Le Sourcil Circonflexe",
+     "nom": "L'Atelier du Sourcier",
      "lettres": [
       244,
       244,
@@ -876,7 +876,7 @@
       40,
       30
      ],
-     "nom": "Le Zinc à Rayures",
+     "nom": "Chez Sab",
      "store": [
       190,
       40,
@@ -896,7 +896,7 @@
       170,
       40
      ],
-     "nom": "La Gamelle Cabossée",
+     "nom": "Restaurant MBH Iris",
      "fond": [
       236,
       186,
@@ -916,7 +916,7 @@
       198,
       168
      ],
-     "nom": "La Lanterne de Samarcande",
+     "nom": "Rêve d'Orient",
      "fond": [
       226,
       212,
@@ -942,7 +942,7 @@
       60,
       84
      ],
-     "nom": "L'Assise Droite",
+     "nom": "La Boutique du Dodo",
      "lettres": [
       244,
       244,
@@ -957,7 +957,7 @@
       20,
       22
      ],
-     "nom": "Le Combiné Pressé",
+     "nom": "MBG Mobile",
      "lettres": [
       120,
       220,
@@ -1013,7 +1013,7 @@
       120,
       50
      ],
-     "nom": "Le Radis Ravi",
+     "nom": "Primeur Éthique",
      "lettres": [
       250,
       244,
@@ -1030,7 +1030,7 @@
       40,
       40
      ],
-     "nom": "Le Marque-Page Égaré",
+     "nom": "La Petite Découverte",
      "lettres": [
       240,
       226,
@@ -1046,7 +1046,7 @@
       120,
       30
      ],
-     "nom": "La Valise Bouclée",
+     "nom": "Sélectout",
      "lettres": [
       244,
       244,
@@ -1061,7 +1061,7 @@
       64,
       70
      ],
-     "nom": "Pierre & Colombage",
+     "nom": "Gemalia",
      "lettres": [
       236,
       236,
@@ -1076,7 +1076,7 @@
       60,
       110
      ],
-     "nom": "Le Miroir de Lison",
+     "nom": "Néo-Image",
      "lettres": [
       244,
       244,
@@ -1092,7 +1092,7 @@
       44,
       30
      ],
-     "nom": "Le Talon Sifflotant",
+     "nom": "Passion Souliers",
      "lettres": [
       236,
       200,
@@ -1107,7 +1107,7 @@
       30,
       60
      ],
-     "nom": "Accordez vos Goûts",
+     "nom": "Conjuguez vos Envies",
      "lettres": [
       240,
       238,
@@ -1122,7 +1122,7 @@
       238,
       236
      ],
-     "nom": "Le Tympan Gai",
+     "nom": "Amplifond",
      "fond": [
       244,
       244,
@@ -1148,7 +1148,7 @@
       30,
       30
      ],
-     "nom": "Époque 22",
+     "nom": "Century 22",
      "lettres": [
       230,
       190,
@@ -1164,7 +1164,7 @@
       60,
       120
      ],
-     "nom": "Porche & Tilleul",
+     "nom": "Fonzia",
      "lettres": [
       244,
       244,
@@ -1180,7 +1180,7 @@
       150,
       60
      ],
-     "nom": "Le Panier Moussu",
+     "nom": "Biocoup",
      "lettres": [
       244,
       244,
@@ -1196,7 +1196,7 @@
       30,
       40
      ],
-     "nom": "Logis Girouette",
+     "nom": "Morisse Immobilier",
      "lettres": [
       244,
       244,
@@ -1211,7 +1211,7 @@
       22,
       24
      ],
-     "nom": "La Moustache Gourmande",
+     "nom": "C4V",
      "lettres": [
       240,
       200,
@@ -1226,7 +1226,7 @@
       36,
       44
      ],
-     "nom": "La Puce Rafistolée",
+     "nom": "Repaire Phone",
      "lettres": [
       90,
       220,
@@ -1242,7 +1242,7 @@
       60,
       90
      ],
-     "nom": "Pois & Rayures",
+     "nom": "Le Sourire Multicolore",
      "lettres": [
       244,
       244,
@@ -1258,7 +1258,7 @@
       50,
       40
      ],
-     "nom": "Saute-Ruisseau",
+     "nom": "Bouncebear",
      "lettres": [
       240,
       230,
@@ -1273,7 +1273,7 @@
       190,
       200
      ],
-     "nom": "La Dragée Bergamote",
+     "nom": "La Garenne Versailles",
      "fond": [
       230,
       240,
@@ -1314,7 +1314,7 @@
       56,
       38
      ],
-     "nom": "Le Rocher Princier",
+     "nom": "Le Monaco",
      "fond": [
       214,
       160,
@@ -1351,7 +1351,7 @@
       118,
       30
      ],
-     "nom": "Le Calque Pressé",
+     "nom": "Copy-Stop",
      "lettres": [
       250,
       248,
@@ -1368,7 +1368,7 @@
       40,
       40
      ],
-     "nom": "CASES EN CASCADE",
+     "nom": "BILLES EN TÊTE",
      "fond": [
       250,
       222,
@@ -1389,7 +1389,7 @@
       120,
       50
      ],
-     "nom": "La Croque Rieuse",
+     "nom": "Goutu",
      "lettres": [
       255,
       246,
@@ -1406,7 +1406,7 @@
       50,
       120
      ],
-     "nom": "Les Besicles d'Oscar",
+     "nom": "Kriss",
      "fond": [
       244,
       244,
@@ -1427,7 +1427,7 @@
       62,
       44
      ],
-     "nom": "Cuisine de Quartier",
+     "nom": "district cooking",
      "lettres": [
       250,
       240,
@@ -1975,5 +1975,5 @@
    ]
   }
  },
- "sha256": "129d2b7fcd0de79d43e693095acbc26f06f990e4359d7700ed8f1d36b0b952d9"
+ "sha256": "557df71d3eee13d72d72fa390e5dae1aebf98737cb8ffc8c3ee61249e457d5fe"
 }

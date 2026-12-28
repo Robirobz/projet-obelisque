@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { charger } from './lieu/index.mjs';
+import { cite, faute, fauteLigne, lignes, marqueDe, marques, nu } from './lieu/marques.mjs';
 
 const lire = f => fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
 /** Commerces sans enseigne : un rideau de fer baissé (T571 : les autres locaux vides annoncent leur ouverture). */
@@ -113,30 +114,42 @@ describe.each(Object.entries(LIEUX))('T553, T557, T570 : commerces du lieu %s', 
   });
 });
 
-describe('T553, T557 : les noms', () => {
-  it('aucun vrai nom dans le jeu, et chaque nom inventé en diffère de deux lettres au moins', () => {
-    const table = lire('docs/lieux/commerces.md').split('\n').filter(l => /^\| .+ \| .+ \| .+ \|$/.test(l) && l.split('|').length === 8 && !/Réel|octets|\d+ \/ \d+/.test(l)).flatMap(l => { const c = l.split('|').slice(1, -1).map(v => v.trim().replaceAll('*', '')); return [[c[0], c[1]], [c[2], c[3]], [c[4], c[5]]]; }).filter(([a]) => a);
-    expect(table.length).toBeGreaterThan(80);
-    // T616 : le tableau de l'avenue (`docs/details-elysees.md`, |x|Réel|Jeu|L|Teintes|) passe les mêmes essais ; « Lune » pour son vrai nom y échouait à l'oreille
-    const avenue = lire('docs/details-elysees.md').split('\n').filter(l => /^\|-\d+ [NS]\|/.test(l)).map(l => l.split('|').slice(2, 4).map(v => v.trim())); expect(avenue.length).toBeGreaterThanOrEqual(42); table.push(...avenue);
-    // T624 : celui de `georgev` (`docs/details-georgev.md`, | x | Côté | Métier | Réel | Jeu | m | Teintes |)
-    const georgev = lire('docs/details-georgev.md').split('\n').filter(l => /^\| -\d+ \| [NS] \|/.test(l)).map(l => l.split('|').slice(4, 6).map(v => v.trim())); expect(georgev.length).toBeGreaterThanOrEqual(39); table.push(...georgev);
-    // T625 : le tableau du Rond-Point (`docs/details-rondpoint.md`, | x ; y | Métier | Réel | Jeu | Date |)
-    const rond = lire('docs/details-rondpoint.md').split('\n').filter(l => /^\| -\d+ ; -?\d+/.test(l)).map(l => l.split('|').slice(3, 5).map(v => v.trim())); expect(rond.length).toBeGreaterThanOrEqual(22); table.push(...rond);
-    const nu = s => s.normalize('NFD').replace(/[^A-Za-z0-9]/g, '').toLowerCase();
-    const ecart = (a, b) => { let L = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const M = [i]; for (let j = 1; j <= b.length; j++) M[j] = Math.min(L[j] + 1, M[j - 1] + 1, L[j - 1] + (a[i - 1] !== b[j - 1])); L = M; } return L[b.length]; };
-    for (const [vrai, jeu] of table) expect(ecart(nu(vrai), nu(jeu)), `${vrai} / ${jeu}`).toBeGreaterThanOrEqual(2);
-    // T571 : et de deux sons, à peu près : « Gérard Dorelle » et « Krispy Crumb » différaient assez à l'œil, pas à l'oreille
-    const son = v => nu(v).replace(/in$/, '5').replace(/eaux?|aux?/g, 'o').replace(/ou|oo/g, 'u').replace(/ph/g, 'f').replace(/qu|ck|c(?![eiyh])|q/g, 'k').replace(/c(?=[eiy])/g, 's').replace(/y/g, 'i').replace(/h|(?<=m)b$/g, '').replace(/ai|ei/g, 'e').replace(/ee/g, 'i').replace(/(.)\1+/g, '$1').replace(/e?s?$/, '');
-    for (const [vrai, jeu] of table) expect(ecart(son(vrai), son(jeu)), `à l'oreille, ${vrai} / ${jeu} : ${son(vrai)} / ${son(jeu)}`).toBeGreaterThanOrEqual(2);
-    for (const [a, b] of [['Gérard Darel', 'Gérard Dorelle'], ['Krispy Kreme', 'Krispy Crumb'], ['Petit Bateau', 'Petit Bato'], ['Saint James', 'Saint-Jacques'], ['Pop Mart', 'Pop Martin']]) expect(ecart(son(a), son(b)), b).toBeLessThan(2);
-    expect(ecart('fnac', 'fnoc')).toBe(1);
-    const code = ['enseignes_rue', 'boutiques', 'pieces_vitrine', 'enseignes_luxe', 'boutiques_luxe', 'pieces_luxe', 'malesherbes', 'boutiques_boulevard', 'clichy', 'boutiques_avenue', 'boutiques_georgev', 'boutiques_rondpoint'].map(f => lire(`tools/lieux/commun/${f}.py`)).join('\n'), fiches = Object.values(FICHES).concat(['royale', 'madeleine', 'elysees', 'georgev', 'rondpoint'].map(n => JSON.parse(lire(`tools/lieux/${n}/fiche.json`)).paquet.style.commerces)).map(f => JSON.stringify(f)).join('\n');
+describe('T722 : les noms', () => {
+  const M = marques(), L = lignes();
+  it('chaque marque de la table unique est à une ou deux lettres du vrai nom, ou un jeu de mots accepté ; deux marques ne partagent pas un nom', () => {
+    expect(M.length).toBeGreaterThan(300); expect(M.filter(m => faute(m)).map(m => `${m.vrai} / ${m.jeu} : ${faute(m)}`)).toEqual([]);
+    // les jeux de mots plus éloignés : choisis par le propriétaire, liste fermée
+    expect(M.filter(m => m.pun).map(m => m.jeu)).toEqual(['Carrouf City', 'Carrouf Market', 'Carrouf Express', 'Leroy Mage']);
+    const jeux = M.map(m => nu(m.jeu)), vrais = new Set(M.map(m => nu(m.vrai))); expect(jeux.filter((j, i) => jeux.indexOf(j) !== i)).toEqual([]); expect(M.filter(m => vrais.has(nu(m.jeu))).map(m => m.jeu)).toEqual([]);
+    // les noms fixés par le propriétaire (28 déc.)
+    for (const [v, j] of [['Decathlon', 'Décathlan'], ['Burger King', 'Burger Kinq'], ['Quick', 'Quik'], ['Orange', 'Oranje']]) expect(marqueDe(v).jeu).toBe(j);
+  });
+  it('dans tous les tableaux : une marque porte le nom de la table, un petit indépendant son vrai nom, le reste un nom inventé', () => {
+    expect(L.length).toBeGreaterThan(900); expect(L.filter(l => / \(réel\)$/.test(l.jeu)).length).toBeGreaterThan(300);
+    expect(L.map(l => [l, fauteLigne(l.vrai, l.jeu, l.ligne)]).filter(([, f]) => f).map(([l, f]) => `${l.fichier} : ${l.vrai} / ${l.jeu} : ${f}`)).toEqual([]);
+  });
+  it('la règle refuse un nom identique, trop éloigné, un second nom pour la même marque, une marque sous son vrai nom', () => {
+    expect(faute({ vrai: 'Fnac', jeu: 'FNAC' })).not.toBeNull(); expect(faute({ vrai: 'Fnac', jeu: 'Frénacle' })).not.toBeNull(); expect(faute({ vrai: 'Fnac', jeu: 'Fnak' })).toBeNull();
+    for (const [v, j] of [['Fnac', 'Frénac (repris)'], ['Fnac', 'Fnac (réel)'], ['Monoprix', 'Monoprune'], ['Café Madeleine', 'Café Madelaine'], ['Café Madeleine', 'Café Mirandole (réel)']]) expect(fauteLigne(v, j), `${v} / ${j}`).not.toBeNull();
+    for (const [v, j] of [['Fnac', 'Fnak'], ['Fnac Café', 'Café Fnak (repris)'], ['Café Madeleine', 'Café Madeleine (réel)'], ['Café Madeleine', 'Café Mirandole']]) expect(fauteLigne(v, j), `${v} / ${j}`).toBeNull();
+  });
+  it('la règle refuse « (réel) » sur une ligne qui parle de chaîne, et une marque cachée parmi plusieurs noms', () => {
+    expect(fauteLigne('Lavomatic Duval', 'Lavomatic Duval (réel)', '| 2 | pressing | Lavomatic Duval | Lavomatic Duval (réel) |')).toBeNull();
+    for (const mot of ['chaîne', 'franchise', 'réseau']) expect(fauteLigne('Lavomatic Duval', 'Lavomatic Duval (réel)', `| 2 | pressing, ${mot} | Lavomatic Duval | Lavomatic Duval (réel) |`)).toMatch(/chaîne/);
+    // un nom inventé peut se dire d'une chaîne : seule la marque « (réel) » est refusée
+    expect(fauteLigne('Lavomatic Duval', 'Bulle et Fer', '| 2 | pressing, chaîne |')).toBeNull();
+    expect(fauteLigne('Éphèse, ERA', 'Éphèse, ERA (réel)')).toMatch(/ÈRE/); expect(fauteLigne('ERA ; Éphèse', 'Éphèse')).toMatch(/ÈRE/); expect(fauteLigne('Éphèse', 'Éphèse (réel)') ?? fauteLigne('ERA', 'ÈRE')).toBeNull();
+    // chaque ligne lue dans un document apporte sa ligne entière, sinon la règle ne verrait jamais le mot
+    expect(L.filter(l => !l.ligne?.includes('|'))).toEqual([]);
+  });
+  it('le vrai nom d’une marque n’est écrit ni sur une enseigne, ni dans les outils, ni dans une fiche', () => {
+    const dir = new URL('../../tools/lieux/commun/', import.meta.url), code = fs.readdirSync(dir).filter(f => f.endsWith('.py')).map(f => lire(`tools/lieux/commun/${f}`)).join('\n');
+    const fiches = fs.readdirSync(new URL('../../tools/lieux/', import.meta.url), { withFileTypes: true }).filter(d => fs.existsSync(new URL(`../../tools/lieux/${d.name}/fiche.json`, import.meta.url))).map(d => lire(`tools/lieux/${d.name}/fiche.json`)).join('\n');
     // les mots courants (« Orange », « Paul ») ne sont cherchés que comme texte d'enseigne
-    const enseignes = [...code.matchAll(/\bE\((['"])(.+?)\1, /g)].map(m => nu(m[2])); expect(enseignes.length).toBeGreaterThan(60);
-    // le vrai nom en entier, pas au début d'un nom plus long (« L'Éclusette »)
-    const entier = v => new RegExp(`(?<!\\p{L})${v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\p{L})`, 'iu'); expect(entier('Fauchon').test('chez FAUCHON.')).toBe(true);
-    for (const [vrai] of table) { expect(enseignes, vrai).not.toContain(nu(vrai)); if (vrai.length > 6) for (const t of [code, fiches]) expect(entier(vrai).test(t), vrai).toBe(false); }
+    const enseignes = new Set([...[...code.matchAll(/\bE\((['"])(.+?)\1, /g)].map(m => m[2]), ...[...fiches.matchAll(/"nom": "(.+?)"/g)].map(m => m[1])].map(nu)); expect(enseignes.size).toBeGreaterThan(500);
+    expect(cite('chez FAUCHON.', 'Fauchon')).toBe(true); expect(cite("L'Éclusette", "L'Écluse")).toBe(false);
+    expect(M.filter(m => enseignes.has(nu(m.vrai))).map(m => m.vrai)).toEqual([]);
+    expect(M.filter(m => m.vrai.length > 6 && (cite(code, m.vrai) || cite(fiches, m.vrai))).map(m => m.vrai)).toEqual([]);
   });
 });
 

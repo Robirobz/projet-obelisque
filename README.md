@@ -95,7 +95,7 @@ Le code et les visuels faits dans ce dépôt sont sous licence MIT (`LICENSE`). 
 ## Crédits
 **Remerciements** — Guillaume Lancrenon.
 
-**Enseignes** — les noms et emblèmes des grands magasins du boulevard Haussmann et des commerces des rues sont inventés et dessinés pour ce jeu (`tools/lieux/commun/enseignes.py`, `enseignes_rue.py`) : enseignes inventées, sans lien avec des marques existantes.
+**Enseignes** — lettres et emblèmes dessinés pour ce jeu (`tools/lieux/commun/enseignes.py`, `enseignes_rue.py`), sans aucun logo réel. Les marques connues portent un nom volontairement déformé, clin d'œil parodique, sans lien ni affiliation avec elles. Des petits commerces indépendants apparaissent sous leur vrai nom, à leur vraie adresse, d'après OpenStreetMap et des photos libres, sans affiliation, partenariat ni approbation de leur part.
 
 **Plan de la place** — dimensions et positions (terre-plein, anciens fossés, fontaines, pavillons, balustrades, colonnes rostrales, candélabres, feux, arbres, façades, quai et pont) : © les contributeurs d'OpenStreetMap, données sous licence ODbL (https://www.openstreetmap.org/copyright). Extraction : `tools/map/extract.py` ; le fichier dérivé `shared/map-data.ts` et `tools/map/concorde.json` restent sous ODbL. Le téléchargement brut n'est ni versionné ni embarqué.
 
@@ -109,7 +109,11 @@ Le code et les visuels faits dans ce dépôt sont sous licence MIT (`LICENSE`). 
 
 **Boulevard Malesherbes (T583)** — plan, bâtiments, voies et mobilier : © les contributeurs d'OpenStreetMap (ODbL) ; arbres, bordures, kiosques, murs et portes : © Ville de Paris, opendata.paris.fr (ODbL) ; le relevé brut n'est pas versionné.
 
+**Rues Vignon, des Mathurins, Godot-de-Mauroy et de Sèze (T589)** — plan, bâtiments, voies, commerces et mobilier : © les contributeurs d'OpenStreetMap (ODbL) ; volumes bâtis, arbres, bordures, kiosques, murs et portes : © Ville de Paris, opendata.paris.fr (ODbL) ; le relevé brut n'est pas versionné.
+
 **Rue de la Pépinière, rue de Rome et rue de l'Arcade (T585)** — plan, bâtiments, voies, commerces et mobilier : © les contributeurs d'OpenStreetMap (ODbL) ; volumes bâtis, bordures, kiosques, murs et portes : © Ville de Paris, opendata.paris.fr (ODbL) ; le relevé brut n'est pas versionné.
+
+**Rue des Mathurins et rue Pasquier (T587, T710)** — plan, bâtiments, voies, commerces et mobilier : © les contributeurs d'OpenStreetMap (ODbL) ; volumes bâtis, bordures, arbres, murs et portes : © Ville de Paris, opendata.paris.fr (ODbL) ; le relevé brut n'est pas versionné.
 
 **Bas des Champs-Élysées et avenue Winston-Churchill (T490)** — plan, bâtiments, voies et mobilier : © les contributeurs d'OpenStreetMap (ODbL) et © Ville de Paris, opendata.paris.fr (ODbL) ; le relevé brut n'est pas versionné.
 

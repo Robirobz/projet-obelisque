@@ -1,6 +1,6 @@
 # Boulevard Haussmann (lieu `haussmann`)
 
-**Depuis T559 (26 déc.), l'est du boulevard est le lieu `opera`** (`opera.md`) : Galeries Fayolette, Gourmet et Opéra y sont ; ce qui suit a été écrit quand tout tenait en un seul lieu.
+**Depuis T559 (26 déc.), l'est du boulevard est le lieu `opera`** (`opera.md`) : Galeries Lafayotte, Gourmet et Opéra y sont ; ce qui suit a été écrit quand tout tenait en un seul lieu.
 
 ## T385, le brouillon (25 déc.)
 
@@ -149,10 +149,10 @@ Essai : `t530-magasins.test.mjs` (échoue sur v8).
 
 **Enseignes inventées** (décision du propriétaire, 26 déc. ; `CLAUDE.md` §3)
 
-- **« Galeries Fayolette »** : capitales fines crème sur lambrequin rouge, or sur fond noir au-dessus des portes, bannières rouges ; emblème : une coupole à côtes. Sur le toit, une écriture au pinceau dessinée par nous, sans suivre le tracé réel.
-- **« Le Printanier »** : capitales blanches larges sur toile sombre, vert foncé sur bandeau vert, « Au Printanier » en mosaïque ; emblème : une pousse à deux feuilles, jamais la lettre en forme de feuille du vrai.
+- **« Galeries Lafayotte »** (T722 ; « Fayolette » avant) : capitales fines crème sur lambrequin rouge, or sur fond noir au-dessus des portes, bannières rouges ; emblème : une coupole à côtes. Sur le toit, une écriture au pinceau dessinée par nous, sans suivre le tracé réel.
+- **« Le Primetemps »** (T722 ; « Le Printanier » avant) : capitales blanches larges sur toile sombre, vert foncé sur bandeau vert ; emblème : une pousse à deux feuilles, jamais la lettre en forme de feuille du vrai.
 - Lettres tracées au trait par notre code, sans police. Valeurs de peinture de l'essai : rouge `#b22c30`, crème `#f6ead2`, or `#e0ba68`, toile `#2e292e`, vert `#68d096`.
-- **Recherche des noms** : aucun commerce trouvé sous « Fayolette » ni « Le Printanier » par moteur de recherche. **Registre des marques non consulté** : data.inpi.fr refuse les robots. À vérifier à la main avant publication.
+- **Recherche des noms** : ces deux noms ne sont pas cherchés sur le web (ceux d'avant l'étaient). **Registre des marques non consulté** : data.inpi.fr refuse les robots. À vérifier à la main avant publication.
 - **Risque qui reste** : un nom et des couleurs faits pour rappeler une marque renommée peuvent être contestés, même sans le nom exact. Notre distance : nom, lettres et emblème différents, aucune vente, et la mention « Enseignes inventées, sans lien avec des marques existantes » au `README.md`, dans le même commit que les enseignes.
 
 **Place** (v7 mesurée : 57 308 triangles, 38 appels, 23,7 Mio, 1 866 740 octets)
@@ -187,7 +187,7 @@ Paquets `haussmann` v10, `augustin` v5, `havre` v8, `tronchet` v11, `royale` v23
 - **Barrières de porte** (`raccord.py`, `barriere`, toutes les portes de zone à zone) : une planche rouge et blanche de 35 cm à la place de la lisse haute et de deux barreaux. Grises, elles se confondaient à 35 m avec un passage piéton. Autant de triangles qu'avant.
 - **Immeuble fantôme** : ni brume ni matière, une face manquante. Une façade nue qui ferme une rue au bord du cadre (`bouts`) n'a pas d'immeuble derrière elle ; son pignon ne commençait qu'à la corniche, et l'horizon peint, bleu, se voyait dessous. Il descend au sol si la façade est seule (`isole`), à 12 m sinon, comme les autres. Cherché par script depuis toute l'aire (coupes à 8, 14 et 23,5 m, un rayon par demi-degré) : place Saint-Augustin, 328 vues d'un toit flottant vers (-444 ; 1068) et 102 vers (-672 ; 768) ont disparu ; `t551-finitions.test.mjs` garde la vue signalée.
 - **Lambeaux de feuilles** : la feuille des platanes (`zones_royale_platanes.py`, `atlas`) avait des feuilles jusqu'au bord de chaque touffe (le bruit de densité passait outre la marge) : la carte finissait par une ligne droite de feuilles, et les mipmaps y mêlaient la touffe voisine. Bord vidé sur 9 à 23 texels, en dents. Commun à tous les platanes des paquets, rue Royale comprise ; les arbres de la place et des Tuileries ont leurs propres images, inchangées.
-- **Enseignes de porte du Printanier** : 3,1 m de large au lieu de 4,8, au ras du linteau (3,08 m), et le bas du store monte de 22 cm (3,25 m) : le nom se lit entier du trottoir.
+- **Enseignes de porte du Primetemps** : 3,1 m de large au lieu de 4,8, au ras du linteau (3,08 m), et le bas du store monte de 22 cm (3,25 m) : le nom se lit entier du trottoir.
 - **Vitrines simples** : douze décors au lieu de six, deux pièces de plus (`sacs`, `chapeaux`, dans une bande libre de l'atlas, qui ne laisse que 75 cm de haut) ; la robe rouge dans un seul ; une vitrine simple saute les décors dont le fond est celui d'une voisine.
 - **Clôtures** (`jointes`) : deux barrières bout à bout, coupées sur moins de 1,3 m au bord de deux boîtes de l'aire, se rejoignent ; devant l'Opéra ce trou de 80 cm ne se franchissait pas. Dans le même alignement seulement : à un angle, une clôture étirée pivotait et laissait des arrêts sans rien de dessiné (`marche-mur-invisible`).
 - **Vue lointaine** : `voisin.zone` de `augustin` va jusqu'à x 163 ; à 160, `au_loin` laissait tomber un triangle du pignon et le toit flottait encore, porte fermée.
@@ -220,3 +220,7 @@ Paquet v16 : Pop Kermesse remplace l'ancien nom des six arcades, à un son de so
 Paquet v17 : sa vue de `havre` prend aussi ce que `havre` montre de la rue d'Amsterdam (`voisin.avec_loin`), sans quoi le ciel se voyait au bout de cette rue. Ses 35 maillages propres sont identiques à ceux de v16, octet pour octet (relevé rechargé dans un arbre de travail neuf) ; seuls `loin-havre-*` changent.
 
 Paquet v19 (fusion du 27 déc., T710) : v17 et v18 de `main`, plus la vue lointaine de l'Opéra d'`opera`, rebâtie.
+
+## T715 (28 déc.)
+
+Paquet v20 : la rue des Mathurins est à `vignon` jusqu'à x 88,4. Le bout qui la fermait commence à (88,39 ; 975,98), à la limite de deux panneaux, avec les maisons d'avant (`rangees.json`) ; un pan rejoint l'angle (78,3 ; 979,8). La façade nord (36,9 ; 965) → (78,3 ; 979,8) ne se voyait d'aucun point de l'aire ; ce qui part à l'ouest de x 66 ne se voyait que de la bouche de la rue Tronchet (où `tronchet` et `vignon` sont montrés) et pour 693 pixels au plus de (168 ; 1050) (lancer de rayons). Ses vues lointaines d'`augustin` et de `havre` ont suivi leurs paquets du jour. Un paquet bâti sur la même rue entière, `opera`, est rebâti avec (v10). **`tronchet` porte une copie de l'ancien mur (`loin-haussmann-mur`) : à rebâtir après celui-ci**, `t389-raccord` le dit.

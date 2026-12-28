@@ -12,25 +12,15 @@ LX, LY = Feuille.LX, Feuille.LY
 
 
 class Occulteurs(Ombres):
-    """Des centaines de boîtes : un seul calcul vectoriel par point, et les boîtes hors de portée écartées d'un tableau."""
-    def __init__(self): super().__init__(); self.t = None
-
+    """Des centaines de boîtes : celles qui sont hors de portée des points sont écartées du tableau avant le calcul."""
     def a_l_ombre(self, x, y, z):
-        if self.t is None or len(self.t) != len(self.b): self.t = np.array(self.b, float).reshape(-1, 6)
-        x, y, z = np.broadcast_arrays(np.asarray(x, float), np.asarray(y, float), np.asarray(z, float)); B = self.t
-        if not len(B): return np.zeros(x.shape, bool)
+        x, y, z = np.broadcast_arrays(np.asarray(x, float), np.asarray(y, float), np.asarray(z, float)); B = self.table()
+        if not len(B) or not x.size: return np.zeros(x.shape, bool)
         # le soleil est au sud-ouest (SH) : une boîte plus au nord ou à l'est que tous les points ne les ombre pas
         if SH[0] > 0 and SH[1] > 0: B = B[(B[:, 0] < x.max()) & (B[:, 1] < y.max()) & (B[:, 5] > z.min()) & (B[:, 2] > x.min() - 1.7 * B[:, 5]) & (B[:, 3] > y.min() - 1.7 * B[:, 5])]
         else: L = 1.7 * B[:, 5]; B = B[(B[:, 0] < x.max() + L) & (B[:, 1] < y.max() + L) & (B[:, 5] > z.min()) & (B[:, 2] > x.min() - L) & (B[:, 3] > y.min() - L)]   # repère tourné (T385)
-        o = Ombres()
-        if x.size > 4: o.b = B.tolist(); return o.a_l_ombre(x, y, z)
-        r = np.zeros(x.shape, bool); f = r.reshape(-1)
-        for i, (px, py, pz) in enumerate(zip(x.reshape(-1), y.reshape(-1), z.reshape(-1))):
-            dx, dy, k = -SH[0], -SH[1], SH[2]
-            ta, tb, ua, ub = (B[:, 0] - px) / dx, (B[:, 2] - px) / dx, (B[:, 1] - py) / dy, (B[:, 3] - py) / dy
-            t0 = np.maximum(np.maximum(np.minimum(ta, tb), np.minimum(ua, ub)), 1e-3); t1 = np.minimum(np.maximum(ta, tb), np.maximum(ua, ub))
-            f[i] = ((t0 < t1) & (pz + t0 / k < B[:, 5]) & (pz + t1 / k > B[:, 4])).any()
-        return r
+        if x.size <= self.PEU: return self.peu(B, x, y, z)
+        o = Ombres(); o.b = B.tolist(); return o.a_l_ombre(x, y, z)
 
 
 class FeuilleLieu(FeuilleJardin):

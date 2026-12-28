@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 7,
+  "version": 9,
   "constructeur": "magenta",
   "releve": {
    "bbox": [
@@ -923,7 +923,7 @@
       28,
       30
      ],
-     "nom": "Aux Grelots",
+     "nom": "Aux Cloches Vertes",
      "lettres": [
       244,
       236,
@@ -939,7 +939,7 @@
       60,
       58
      ],
-     "nom": "Café du Lamantin",
+     "nom": "Léandrés",
      "lettres": [
       236,
       214,
@@ -960,7 +960,7 @@
       44,
       110
      ],
-     "nom": "La Myrtille Toquée",
+     "nom": "Açai & Youpi",
      "lettres": [
       246,
       240,
@@ -976,7 +976,7 @@
       36,
       30
      ],
-     "nom": "Bistrot du Tamanoir",
+     "nom": "Bistrot Paco",
      "lettres": [
       232,
       200,
@@ -992,7 +992,7 @@
       28,
       30
      ],
-     "nom": "La Table aux Dominos",
+     "nom": "82",
      "lettres": [
       244,
       244,
@@ -1008,7 +1008,7 @@
       34,
       30
      ],
-     "nom": "Le Héron de Kyoto",
+     "nom": "Yamadaya",
      "lettres": [
       250,
       244,
@@ -1024,7 +1024,7 @@
       110,
       48
      ],
-     "nom": "Le Fournil du Hanneton",
+     "nom": "Ammy",
      "lettres": [
       60,
       36,
@@ -1045,7 +1045,7 @@
       92,
       52
      ],
-     "nom": "PIZZERIA",
+     "nom": "BELLUCCI",
      "lettres": [
       250,
       246,
@@ -1061,7 +1061,7 @@
       40,
       44
      ],
-     "nom": "HÔTEL",
+     "nom": "HÔTEL MAISON DU PRÉ",
      "lettres": [
       230,
       200,
@@ -1076,7 +1076,7 @@
       120,
       30
      ],
-     "nom": "Le Fenugrec Rieur",
+     "nom": "Vidji",
      "lettres": [
       60,
       24,
@@ -1093,7 +1093,7 @@
       20,
       24
      ],
-     "nom": "Télé-Colombe",
+     "nom": "Mobile Store",
      "lettres": [
       120,
       200,
@@ -1108,7 +1108,7 @@
       60,
       90
      ],
-     "nom": "La Fleur de Tamarin",
+     "nom": "Priya Indienne Esthétique",
      "lettres": [
       250,
       236,
@@ -1124,7 +1124,7 @@
       70,
       90
      ],
-     "nom": "La Cocotte Siffleuse",
+     "nom": "Wiloo",
      "lettres": [
       246,
       238,
@@ -1141,7 +1141,7 @@
       24,
       26
      ],
-     "nom": "Mademoiselle Fairouline",
+     "nom": "Miss Fairouz",
      "lettres": [
       226,
       190,
@@ -1157,7 +1157,7 @@
       150,
       160
      ],
-     "nom": "Pressing du Wombat",
+     "nom": "Koala Dressing",
      "lettres": [
       250,
       250,
@@ -1172,7 +1172,7 @@
       40,
       110
      ],
-     "nom": "Les Boucles de Kandake",
+     "nom": "Makéda",
      "lettres": [
       244,
       226,
@@ -1189,7 +1189,7 @@
       24,
       28
      ],
-     "nom": "Le Balthazin",
+     "nom": "Le Balto",
      "lettres": [
       246,
       240,
@@ -1211,7 +1211,7 @@
       30,
       36
      ],
-     "nom": "Les Soixante Énigmes",
+     "nom": "You have Sixty Minutes",
      "lettres": [
       236,
       200,
@@ -1226,7 +1226,7 @@
       80,
       150
      ],
-     "nom": "Le Siphon Couronné",
+     "nom": "Le Plombier Royal",
      "lettres": [
       250,
       250,
@@ -1241,7 +1241,7 @@
       22,
       34
      ],
-     "nom": "La Cave aux Lucioles",
+     "nom": "Âme et Esprit du Vin",
      "lettres": [
       230,
       206,
@@ -1257,7 +1257,7 @@
       236,
       232
      ],
-     "nom": "Bel Écho",
+     "nom": "VivaSonne",
      "lettres": [
       0,
       110,
@@ -1277,7 +1277,7 @@
       80,
       66
      ],
-     "nom": "La Libellule de Jade",
+     "nom": "Sao Mai",
      "lettres": [
       236,
       226,
@@ -1294,7 +1294,7 @@
       70,
       74
      ],
-     "nom": "Agence des Faubourgs Neufs",
+     "nom": "Agence du Faubourg",
      "lettres": [
       244,
       244,
@@ -1310,7 +1310,7 @@
       90,
       160
      ],
-     "nom": "Pressing Cadence",
+     "nom": "Pressing Harmony",
      "lettres": [
       250,
       250,
@@ -1326,7 +1326,7 @@
       200,
       196
      ],
-     "nom": "Le Teint d'Aurore",
+     "nom": "Paris 09",
      "lettres": [
       150,
       70,
@@ -1348,7 +1348,7 @@
       150,
       80
      ],
-     "nom": "La Pistache Rieuse",
+     "nom": "Sous les Amandiers",
      "lettres": [
       250,
       246,
@@ -1364,7 +1364,7 @@
       20,
       22
      ],
-     "nom": "Salon Mistigri",
+     "nom": "Franck Prévost",
      "lettres": [
       250,
       250,
@@ -1380,7 +1380,7 @@
       220,
       224
      ],
-     "nom": "La Nacre Mutine",
+     "nom": "Mini Nail",
      "lettres": [
       170,
       60,
@@ -1402,7 +1402,7 @@
       60,
       110
      ],
-     "nom": "Le Zaatar Funambule",
+     "nom": "Ehden",
      "lettres": [
       240,
       220,
@@ -1418,7 +1418,7 @@
       90,
       40
      ],
-     "nom": "Sylvestria",
+     "nom": "Naturalio",
      "lettres": [
       240,
       236,
@@ -1434,7 +1434,7 @@
       30,
       36
      ],
-     "nom": "La Fourchette Ravie",
+     "nom": "Goût Prospère",
      "lettres": [
       250,
       240,
@@ -1451,7 +1451,7 @@
       228,
       208
      ],
-     "nom": "Hôtel des Girouettes",
+     "nom": "Hôtel de Maubeuge",
      "lettres": [
       30,
       30,
@@ -1471,7 +1471,7 @@
       110,
       100
      ],
-     "nom": "Spa du Galet Tiède",
+     "nom": "Nadis Spa",
      "lettres": [
       240,
       240,
@@ -1487,7 +1487,7 @@
       160,
       80
      ],
-     "nom": "La Gerbe Fière",
+     "nom": "Ô Grain",
      "lettres": [
       90,
       50,
@@ -1509,7 +1509,7 @@
       20,
       20
      ],
-     "nom": "Le Chevreau Noir",
+     "nom": "Le Cheval Noir",
      "lettres": [
       240,
       232,
@@ -1529,7 +1529,7 @@
       236,
       230
      ],
-     "nom": "Croisette Ville",
+     "nom": "Carrouf City",
      "lettres": [
       36,
       120,
@@ -1565,7 +1565,7 @@
       30,
       26
      ],
-     "nom": "Aux Deux Quais",
+     "nom": "Le Bouquet du Nord",
      "lettres": [
       250,
       250,
@@ -1600,7 +1600,7 @@
       84,
       60
      ],
-     "nom": "L'Atelier Renoncule",
+     "nom": "Le Studio Adonis Paris",
      "lettres": [
       246,
       240,
@@ -1616,7 +1616,7 @@
       70,
       120
      ],
-     "nom": "Orvia Emploi",
+     "nom": "Promain",
      "lettres": [
       250,
       250,
@@ -2033,5 +2033,5 @@
    ]
   }
  },
- "sha256": "5293af8bf6b053bed8cf67d5bd5fd36f6c3d486e2cc62cc8ec5ab55ed322dac7"
+ "sha256": "010e813b8025316da2164133e30ed4d0ee06e07f0fc930c55e41d0871ef95fc9"
 }

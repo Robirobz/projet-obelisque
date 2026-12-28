@@ -66,8 +66,8 @@ Read in full before editing the paths that the table of `CLAUDE.md` sends here. 
 
 ## City map (T471, T533; `jeu/carte.ts`, `jeu/carte-plan.ts`, `jeu/carte-data.ts`, `tools/map/carte.py`)
 
-- **Asked (owner, 26 Dec):** an icon beside the emote button that shows every available place, the rest of Paris greyed, « pour pouvoir s'y retrouver, tout simplement ». `#plan` (48 px, right of `#emote`, on foot and in a car; key M) opens a full-screen map over the running game; the same icon or the cross closes it. No teleport.
-- **What it shows:** the places in colour under one ink outline, with their French names; Paris in grey (city limit, Seine and canals, main avenues, large parks, blocks around the places), a few grey landmarks; my arrow (position and heading of the body or the car), the other players with colour and name. North is up: `versNord` turns the game frame by `ROT_DEG`, `versAngle` the heading. Landmarks: concert, crêpe truck, loops, funfair. **Never** the secret passage, the cabins or the other worlds (`carte.test.ts`).
+- **Asked (owner, 26 Dec):** an icon beside the emote button that shows every available place, the rest of Paris greyed, « pour pouvoir s'y retrouver, tout simplement ». `#plan` (48 px, right of `#emote`, on foot and in a car; key M) opens a full-screen map over the running game; the same icon or the cross closes it. Teleport: secret, see below (T721).
+- **What it shows:** the places in colour under one ink outline, with their French names; Paris in grey (city limit, Seine and canals, main avenues, large parks, blocks around the places), a few grey landmarks; my arrow (position and heading of the body or the car), the other players with colour and name. North is up: `versNord` turns the game frame by `ROT_DEG`, `versAngle` the heading. Landmarks: concert, crêpe truck, loops, funfair. Since 28 Dec (owner) the two secret entrances are shown on purpose, « Concorde Playa » and « Concorde on Ice », each at its cabin's door with its own badge and colour (`ENTREES`, `TEINTES`); they are placed last, move no other badge and always keep a name (at the end of a line if no side is free). **Never** anything else of the secret: the mosaic, the cube, what is in the other worlds (`carte.test.ts`).
 - **Two scales:** it opens on the places (next rule); a street in several places is written once at city scale (T652). TOUT PARIS / LES LIEUX flies between the two (0.48 s; at once with « Réduire les animations »), one finger pans, two pinch (up to 2.4 px per metre). Turning the phone keeps the centre and scale chosen by finger, else it reframes the same scale (`vue` is the very object `pres` or `tout` until a finger lands).
 - **It grows by itself:** areas come from `ZONES`, names and landmarks from `catalogue.carte` of the place's file (`docs/lieux/fiche.md`), required by `lieu.py` and by the type. The code of the map names no zone. Online, a zone above the server's level stays grey. Without rerunning `tools/map/carte.py`, a place outside the present surroundings has no grey blocks around it, only avenues.
 - **Opening view (T694, `ouvrir`):** the whole plan when every name fits (no longer on a phone since Clichy: Étoile to Clichy is too much); otherwise closer and closer, centred on me and stopped at the edges of the plan, until every name whose point is on screen fits (one may miss under 340 px of height). Names of places off screen are placed too and reached by dragging. Only names of the opening screen are kept inside it and off the buttons (`champLibre`). Computed at opening and on rotation only.
@@ -79,6 +79,19 @@ Read in full before editing the paths that the table of `CLAUDE.md` sends here. 
 - **Data:** city limit, Luxembourg and Jardin des Plantes from OpenStreetMap; streets, water, parks and blocks from the City of Paris (ODbL); credit written on the map and in `README.md`. Raw downloads stay in `tools/map/data/` (ignored).
 - **Limits:** never on an iPhone; the river stops at the city limit; a player's name can cover the name of a place; the columns of the city scale have been seen with nine names.
 - Check: `carte.test.ts` (streets of the game against the City's blocks at three places, names at five screen sizes with me anywhere (opening frame), a place added to the catalogue, nothing secret, sides stable, badges clear of my arrow from 714 points of the square on five screens, columns, near players, turned screen, reduced motion, fingers, one frame loop, closed map asks no frame).
+
+## Secret teleport from the map (T721, owner, 28 Dec; `jeu/teleport.ts`, `jeu/teleport-plan.ts`)
+
+- **Asked:** map open, a long press where you want to go, then a confirmation. **Secret: no hint, label or help text anywhere.** This overturns the « No teleport » of T471.
+- **Press:** one finger still 0.55 s (9 px); a second finger, a slide, a lift or a cancelled pointer aborts it; pan and pinch unchanged. Same with the mouse.
+- **Target:** any open place or the square; a point off the boxes is brought in, within 20 px of finger (16 to 150 m); grey city or a place closed online: nothing. A pin, then a card « S'y téléporter ? » ANNULER / ALLER, on the side away from the finger; touching outside or closing the map cancels. A press on an entrance badge or its name goes in front of THAT door, facing it, ENTRER offered.
+- **Going:** black screen; if the destination's zones are not all open (or a jump over 150 m onto the square) every zone closes first (`allerZones`, engine fed with the target, not my body), then `chargerZonesDe`; arrival on free ground (`placeLibre`), heading with the most room. Car, scooter, ride or seat are left first (car stopped and released), arrival on foot.
+- **Failure** (download, 15 s, finesse at minimum, `file:`, `?zones=0`): the starting zone is reopened and the player stays there, « Téléportation impossible. »; if even that fails (offline and no cache), the usual start, never an unloaded zone. A failed jump from a car leaves you on foot beside it.
+- **Refused** (« Pas maintenant. », checked at the press and again at ALLER): hit, fall, takedown, gesture, lull, hug, balloon, climb, loop, roll, jump in the air, passage, funfair, boarding a car. Under black: controls locked, sheltered (`abri`).
+- **Fairness:** a successful jump cancels the lap and the coin run in progress (stadium races and biathlon are in the Christmas world, which has no map). Friends are dropped where they are (they would have to walk across Paris); witnesses calm down.
+- **Online:** no server change: the relay ignores the jump four times and takes it at the fifth state (`relais.test.mjs`); the other phones snap (over 12 m nothing is interpolated, `net.ts`, read, never seen between two phones).
+- **Cost:** no WebGL object; closed map unchanged (nothing runs); page +8.9 kB (3.3 kB gzip). Loading a far place costs its pack, as walking there.
+- **Limits:** for a zone not yet loaded the pin is the point brought into its boxes, its solids are only known once loaded (arrival at most `loin` away, 40 to 150 m, in practice the same spot); tout Paris has no badges, a press there picks ground only; never on an iPhone (long press, rotation).
 
 ## Sitting on benches and chairs (T301; `shared/siege.ts`, `jeu/siege.ts`, `jeu/actions/siege.ts`)
 
@@ -184,6 +197,7 @@ One rule for every body in `shared/escalade.ts` (deterministic, no rendering): `
 
 ## Files
 
+- teleport (T721): `jeu/teleport.ts` (page, sequence host; hook `__game.saut`), `jeu/teleport-plan.ts` (pure: press, target, arrival, refusals, sequence), `allerZones` in `jeu/zones.ts`
 - resume (T481): `jeu/lieu-memoire.ts` (pure: encoding, free point, when to write), `jeu/souvenir.ts` (storage, start)
 - slopes and jumps (T594): `pentes.ts` (in `shared/`), `jeu/relief.ts`, `jeu/assiette.ts`, tests `pentes.test.mjs`, `pentes-engins.test.ts`
 - kick scooters (T326): `trottinette.ts` (in `shared/`: rules; in `jeu/`: the game side), `jeu/trottinettes.ts` (their mesh), `jeu/actions/trottinette.ts` (the MONTER use)
@@ -265,6 +279,7 @@ One rule for every body in `shared/escalade.ts` (deterministic, no rendering): `
 
 ## Checks
 
+- `teleport.test.ts` in vitest (T721: long press against slide, pinch and lift; snap onto free ground; grey city and closed place; both doors within ENTRER's reach; failed or broken load; refused states; cancelled lap) and in `relais.test.mjs` the persisting jump. Never in a browser suite.
 - `zones-chaine.test.mjs`, block « reprise au dernier lieu » (T481: `preparerLieu` and `reprendreLieu` on the test chain, order child then parent, next door nearby, parent out of sight, damaged pack, walking afterwards)
 - `souvenir.test.ts` in vitest (T481: damaged values, obstacles, car, map edge, closed zone, Tuileries basins with the real pack, spaced writes, other worlds, fallback)
 - `zoom.test.ts` in vitest (T450: the real script of `index.html` on a fake page: second tap cancelled, click given back once, slide, fields, pinch, zoomed page, scrolling panels)

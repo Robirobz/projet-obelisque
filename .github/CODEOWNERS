@@ -1,0 +1,4 @@
+# Seul le propriétaire accorde une exception à la règle « pas de personne réelle » (CLAUDE.md §3).
+# Ne bloque une fusion que si la règle de main exige l'accord des Code Owners : docs/domaines/livraison.md.
+/docs/personnes-autorisees.md @guillim
+/.github/CODEOWNERS @guillim
