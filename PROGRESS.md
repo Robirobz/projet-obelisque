@@ -8657,3 +8657,11 @@ Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/perso
 ## B882 : sans attendre à la barrière de `galerie` (28 déc.)
 
 Cause mesurée (vrai moteur, vrai catalogue, sans rendu) : de la cour vers le sud, `carrousel` sort de vue vers y -100 (31 m de la barrière) mais ne cédait pas tant que sa règle d'approche jouait (140 m de sa porte), soit jusqu'à y -122 : `galerie` commençait à charger à 9 m. S'y ajoutaient la descente de la barrière (1,2 s) et le paquet demandé d'avance, jeté au bout de 5 s. Sans troisième lieu : `presse` (`relayee`, `cycle.ts`) et `la` (`devancer`). Attentes avant / après (s) : 1,5 m/s, paquet 5 s : 1,53 / ≤ 0,15 ; 3,2 m/s, 2 s : 1,62 ; 5 s : 4,62 ; 10 m/s, 2 s : 3,48 ; 14 m/s, 0,3 s : 2,08 ; après : toutes ≤ 0,15. `t882-attente.test.mjs` : 7 essais, 7 rouges sans le correctif. 32 fichiers d'essais des zones, 307 essais verts (avant la fusion d'origin). Sonde logicielle (7,7 images/s) : `galerie` réseau 0,5 s, décodage 1,5 s, chantier 1,55 s. Non mesuré : iPhone, essais de rendu, une vraie voiture dans les guichets.
+## T727 : quota d'écritures et traces effacées (28 déc., branche `claude/confident-thompson-t4sq1d`)
+
+- Règles, limites et essais : `docs/domaines/reseau.md`. Le propriétaire a écarté un plafond global et l'écriture du seul top 3.
+- `deposer` lit tout (pseudo, doublon, meilleur temps) avant la première écriture : c'est ce qui permet de refuser sans rien écrire et de ne compter que ce qui s'écrit.
+- Trouvé en route et corrigé : un temps annulé, renvoyé par son auteur, revenait au tableau en mémoire jusqu'à la relecture suivante (5 min).
+- Page : un 429 arrêtait la boucle d'envoi, les épreuves suivantes n'étaient pas essayées ; elles le sont maintenant.
+- Essais : `t727.test.mjs`, 13 sur 13 avec un Postgres 16 local (12 échouent sur les sources d'avant, le treizième, l'effacement manqué sur Postgres, y passe : il n'y avait rien à effacer) ; `leaderboard.test.mjs`, 16 sur 16 sur la même base.
+- Non vérifié : Neon, TLS, serveur en ligne, iPhone. Non lancé : vitest entier, `multi`, rendu.
