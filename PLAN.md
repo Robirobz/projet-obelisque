@@ -47,7 +47,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T684 | `main` into the linking streets (`rues-liaison.md`) | review | builder | |
 | T616, T617 | `amsterdam.md` | doing | | |
 | T620 | Opéra : B934, B935 (`garnier.md`) | todo | | |
-| B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | doing | | T580 |
+| B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | review | | T580. Crown shrinks into its top with its trunk (`decor/ouvre.ts`, vertex shader), every tree of the game; grown trees untouched from the ground. 5 programs fewer, no draw call, page + 2.0 kB. Left: frame time and `regression` not run (owner's yes), iPhone |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | doing | | T580 |
 | B886 | Rivoli railings: bars dashed from 6 m (alpha) | doing | | T580 |
 | B909 | (T593) `carrousel`: rebuild its far view of `louvre` after T594, then `tuileries` | todo | | T580 |
