@@ -26,7 +26,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | todo | builder-visual | Start when he says so |
+| T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in this order: the six B rows below, then `louvre.md` | doing | builder-visual | Owner's go, 28 Dec, with T710. First: B874, B882, B886 |
 | T710 | **Rue de Maubeuge, whole street** (owner, 27 Dec; "A": all six places): `docs/lieux/maubeuge.md` | review | builder-visual | Branch `claude/charming-gauss-d1gxvh`, level with `main` (PR #289). Open from boulevard Haussmann to the viaduct, one row per place below. Last pass 28 Dec: no player pocket left at the junctions, far views of the neighbours up to date, walked both ways. Left: « Restes ». Not run: rendering suites, whole vitest, iPhone |
 | T720b | `npm run raccord -- <parent> <child>`: builds, judges the join (`controle.md`) | review | builder | 15 to 31 s without building; blocks, or only advises |
 | T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | review | builder-visual | T710 |
@@ -47,9 +47,9 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T684 | `main` into the linking streets (`rues-liaison.md`) | review | builder | |
 | T616, T617 | `amsterdam.md` | doing | | |
 | T620 | Opéra : B934, B935 (`garnier.md`) | todo | | |
-| B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
-| B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |
-| B886 | Rivoli railings: bars dashed from 6 m (alpha) | todo | | T580 |
+| B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | doing | | T580 |
+| B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | doing | | T580 |
+| B886 | Rivoli railings: bars dashed from 6 m (alpha) | doing | | T580 |
 | B909 | (T593) `carrousel`: rebuild its far view of `louvre` after T594, then `tuileries` | todo | | T580 |
 | B930 | Thin basin rim crossed at its corner (`louvre`) | todo | | T580 |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
@@ -322,8 +322,8 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B898 | (T569) `brouillon.py`: shop on a wall under 7 m opens a hole (`vides` stale), fixed for `commerces_est` only | todo |
 | B914 | T710: no way to jump to a far place; ask the owner whether a menu "go to" is wanted (2.2 km from `opera`'s gate to the end of rue de Maubeuge) | todo |
 | B1021 | T710: between `opera` and `garnier`, seen from (415 ; 1055) towards 40°, a dark façade slab whose foot is cut on the slant stands in front of the corner building (already there before the merge) | todo |
-| B1025 | T710: steps of 0.35 to 0.55 m stop a player hugging the wall in `maubeuge1` (844 ; 1829) and `opera` (389 ; 1108): next rebuild of each (`maubeuge.md`) | todo |
-| B1026 | T710: bin and bollard 0.72 m apart stop a player walking between them (needs 0.84 m), 29 pairs in rue de Maubeuge, same street furniture elsewhere: widen in `brouillon.py`, apply at each rebuild (`maubeuge.md`) | todo |
+| B1025 | T710: steps of 0.35 to 0.55 m stop a player hugging the wall in `maubeuge1` (844 ; 1829) and `opera` (389 ; 1108): next rebuild of each (`maubeuge.md`) | doing |
+| B1026 | T710: bin and bollard 0.72 m apart stop a player walking between them (needs 0.84 m), 29 pairs in rue de Maubeuge, same street furniture elsewhere: widen in `brouillon.py`, apply at each rebuild (`maubeuge.md`) | doing |
 | B1027 | T720b: 10 joins of 30 blocked (`PROGRESS.md`): `pepiniere` (-351 ; 1025) a car sticks; `haussmann`, `augustin`, `havre`, `opera`/`garnier`, `louvre` with `rohan`, `carrousel` | todo |
 | B1028 | T720b: **`havre-verre` shuts rue d'Amsterdam** at (-156 ; 1295): a façade picture you walk through, seen in the game; `pepiniere-sol` (-154 ; 1162): not seen | todo |
 | B1031 | T715: walls of a neighbour inside an open place, 27 pairs named in `t715-murs`; worst: `rohan`→`tuileries`, `royale`→`malesherbes`, `rivoli`→`carrousel`, `augustin`→`havre` | todo |
