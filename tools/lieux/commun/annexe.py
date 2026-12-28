@@ -156,12 +156,12 @@ def decouper(nom, fiche, F, chemin):
     doc, binaire = lire(chemin); neufs = {}
     portes = [(cle(a), passage(nom, a, F), {'depuis': a.get('sol', (0, 0))[1], **a.get('coupe', {})}, [centree(b) for b in a.get('retirer', [])], a) for a in fiche['paquet']['annexes']]
     def dans_boite(q, b): x, y, hw, hh, c, s = b; dx, dy = q[..., 0] - x, q[..., 1] - y; return (np.abs(dx * c + dy * s) <= hw) & (np.abs(dy * c - dx * s) <= hh)
-    def dedans(q, porte, sol=True):
+    def dedans(q, porte, sol=True, bas=True):
         _, (gx, gy, nx, ny), c, boites, a = porte; d = (q[..., 0] - gx) * nx + (q[..., 1] - gy) * ny; l = (q[..., 1] - gy) * nx - (q[..., 0] - gx) * ny
         au_dela = d > (c['depuis'] if sol else c.get('murs', c['depuis']))
         r = au_dela & (d < c.get('long', 150.0)) & (np.abs(l) < (c.get('large', 16.0) if sol else c.get('large_murs', c.get('large', 16.0))))
         for b in boites: r |= dans_boite(q, b) & au_dela if c.get('au_dela') else dans_boite(q, b)
-        for b in a.get('ferme', []): r |= dans_boite(q, centree(b))
+        for b in a.get('ferme', []): r |= dans_boite(q, centree(b)) & bas          # T724 : `bas` : avec `garde` et sans `bande`, pas ce qui est tout entier au-dessus du bac (un demi-panneau d'enseigne et de façade partait avec lui)
         return r
     for de, vers in fiche['paquet'].get('fondre_mailles', []):                    # T606 : deux maillages du même matériau n'en font qu'un, un appel de moins pour l'annexe
         a, b = (next((m for m in doc['mailles'] if m['nom'] == n), None) for n in (de, vers))
@@ -204,7 +204,7 @@ def decouper(nom, fiche, F, chemin):
             for poly in net:
                 n0 = len(A['position']); A, g, hors = couper_contour(A, reste, poly); reste = np.concatenate([hors, g]) if len(g) else reste
                 change |= len(A['position']) > n0; q = jeu(A['position'])
-            ici = dedans(q[reste].mean(1), porte, m['mat'].startswith(SOL))
+            ici = dedans(q[reste].mean(1), porte, m['mat'].startswith(SOL), not porte[4].get('garde') or 'bande' in porte[4] or A['position'][:, 1][reste].min(1) < HAUT_FERME)
             if net: ici |= dans_poly(q[reste].mean(1), net)
             if porte[4].get('boutiques') and not m['mat'].startswith(SOL) and not m['nom'].startswith((nom + '-murs', nom + '-pierre')):       # devantures, leur relief et le mobilier du pied de façade
                 ici |= (A['position'][:, 1][reste].max(1) < HAUT_BOUTIQUE) & np.any([dans_boite(q[reste].mean(1), centree(b)) for b in porte[4]['boutiques']], axis=0)

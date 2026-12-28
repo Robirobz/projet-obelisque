@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 18,
+  "version": 19,
   "constructeur": "augustin",
   "releve": {
    "bbox": [
@@ -332,7 +332,7 @@
    },
    {
     "voisin": "mathurins",
-    "version": 2,
+    "version": 3,
     "portee": 90,
     "garde": true,
     "coupe": {
@@ -1768,12 +1768,12 @@
    ]
   }
  },
- "sha256": "762225b3d746f119a0968f7c82375f5d025932c955a2d27b9923a9269a09791d",
+ "sha256": "96a50a1595bb9d11f922a3779e89b23e615357e5030fb90c381834154baf48f3",
  "annexes": {
   "augustin-malesherbes-v7.txt": "b103d3b8a2520e4c88ef1d205ba084c52b12558598897f9d270e2859c95a2eab",
   "augustin-pepiniere-v5.txt": "d1a3f0215a0f1af163b830cf656b04e5997a958674e01758baf27952eae3e5ce",
   "augustin-pepiniere-arcade-v4.txt": "b4a2055cecbde312e1289f08021ce2ea0339894dba02b9a2a93fe04ffadd4a09",
   "augustin-pepiniere-rome-v4.txt": "48f43a2558ce13a0f3414ca0bbbb0a4100fb932ccd3db7cf71b2979f3f7dd062",
-  "augustin-mathurins-v2.txt": "54c103b894528e11bc66c5b12e729e8110d09db47e5fb35528ec68d4dca3bf97"
+  "augustin-mathurins-v3.txt": "96e54ccb9103ed4af3c01420e431edef790d2a5fa1f61f69ccef7eea5944438c"
  }
 }

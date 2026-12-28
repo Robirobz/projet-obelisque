@@ -13,7 +13,7 @@ const contraste = (a, b) => { const [u, v] = [lum(a), lum(b)].sort((x, y) => y -
 
 describe('vignon après relecture (T715)', () => {
   it('une enseigne se lit : lettres et fond à 2,5 de contraste au moins, quand la liste donne les deux couleurs', () => {
-    const T = Object.fromEntries([...LISTE.matchAll(/'(\w+)', '[^']+', '\w[\w-]*', '\w', '\w', dict\(([^\n]*?)\)\)/g)].map(m => [m[1], m[2]])), TEINTES = { BLANC: [240, 238, 232], ECRU: [228, 220, 200], ROUGE: [178, 40, 36], OR: [214, 180, 100], N_: [24, 24, 26] }, couleur = (s, k) => { const n = s.match(new RegExp(`(?:^|\\W)${k}=(\\w+)`)); if (n && TEINTES[n[1]]) return TEINTES[n[1]]; const m = s.match(new RegExp(`(?:^|\\W)${k}=\\((\\d+), (\\d+), (\\d+)`)); return m && m.slice(1).map(Number); };
+    const T = Object.fromEntries([...LISTE.matchAll(/'(\w+)', (?:'[^']+'|"[^"]+"), '\w[\w-]*', '\w', '\w', dict\(([^\n]*?)\)\)/g)].map(m => [m[1], m[2]])), TEINTES = { BLANC: [240, 238, 232], ECRU: [228, 220, 200], ROUGE: [178, 40, 36], OR: [214, 180, 100], N_: [24, 24, 26] }, couleur = (s, k) => { const n = s.match(new RegExp(`(?:^|\\W)${k}=(\\w+)`)); if (n && TEINTES[n[1]]) return TEINTES[n[1]]; const m = s.match(new RegExp(`(?:^|\\W)${k}=\\((\\d+), (\\d+), (\\d+)`)); return m && m.slice(1).map(Number); };
     const lus = Object.entries(T).map(([n, s]) => [n, couleur(s, 'f') ?? couleur(s, 'st') ?? couleur(s, 'c'), couleur(s, 'l')]).filter(q => q[1] && q[2]);
     expect(lus.length).toBeGreaterThan(30); expect(lus.map(q => q[0])).toEqual(expect.arrayContaining(['titi', 'assiette', 'riz']));
     expect(lus.filter(q => contraste(q[1], q[2]) < 2.5).map(q => [q[0], +contraste(q[1], q[2]).toFixed(2)])).toEqual([]);

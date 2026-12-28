@@ -4,6 +4,7 @@
 // Échoue sur la fiche et les rangées du paquet v2 (aucun commerce, maisons voisines au même dessin, trois fronts à 7,5 m).
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { cite, fauteLigne, MARQUE } from './lieu/marques.mjs';
 
 const lire = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
 const style = JSON.parse(lire('../../tools/lieux/maubeuge3/fiche.json')).paquet.style, B = style.boutiques ?? {};
@@ -50,10 +51,9 @@ function tableau() {
   const md = lire('../../docs/lieux/commerces.md'), coupe = t => { const a = md.indexOf(t), b = md.indexOf('\n#', a + 1); return md.slice(a, b < 0 ? md.length : b); };
   return [coupe('## Maubeuge nord'), coupe('### `maubeuge2`')].flatMap(sec => sec.split('\n').filter(l => /^\| \d/.test(l)).map(l => l.split('|').slice(1, -1).map(t => t.trim()))).map(k => {
     const m = `${k[0]} ${k[1]}`.match(/\((\d+),\s*(\d+)\)/), [reel, jeu] = k.length > 4 ? [k[3], k[4]] : [k[2], k[3]];
-    return m && { p: lieu(+m[1], +m[2]), reel, jeu: jeu.replace(/ (✓|\(métier\)|\(repris\))$/, ''), metier: / \(métier\)$/.test(jeu) };
+    return m && { p: lieu(+m[1], +m[2]), reel, jeu: jeu.replace(MARQUE, ''), brut: jeu, metier: / \(métier\)$/.test(jeu) };
   }).filter(Boolean);
 }
-const ecart = (a, b) => { let L = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const M = [i]; for (let j = 1; j <= b.length; j++) M[j] = Math.min(L[j] + 1, M[j - 1] + 1, L[j - 1] + (a[i - 1] !== b[j - 1])); L = M; } return L[b.length]; };
 
 describe('T655 : commerces et façades de maubeuge3', () => {
   it('chaque commerce de la fiche tient sur un mur du lieu', () => {
@@ -70,13 +70,13 @@ describe('T655 : commerces et façades de maubeuge3', () => {
     }
   });
 
-  it('aucun vrai nom dans la fiche, et chaque nom du jeu en diffère de deux lettres au moins', () => {
-    const texte = bas(JSON.stringify(style)), T = tableau(); let n = 0;
+  it('aucune marque sous son vrai nom dans la fiche, et chaque nom du jeu suit la règle de T722', () => {
+    const texte = JSON.stringify(style), T = tableau(); let n = 0;
     for (const l of T) {
       // ni nom entre parenthèses (pas d'enseigne), ni nom trop court pour ne pas tomber sur un nombre ou une syllabe
       if (/^[(—]/.test(l.reel) || l.reel.length < 5 || (l.metier && bas(l.jeu) === bas(l.reel))) continue;
-      n++; expect(texte.includes(bas(l.reel)), l.reel).toBe(false);
-      if (!l.metier) expect(ecart(bas(l.reel), bas(l.jeu)), `${l.reel} / ${l.jeu}`).toBeGreaterThanOrEqual(2);
+      n++; if (!/ \(réel\)$/.test(l.brut)) expect(cite(texte, l.reel), l.reel).toBe(false);
+      expect(fauteLigne(l.reel, l.brut), `${l.reel} / ${l.brut}`).toBeNull();
     }
     expect(n).toBeGreaterThan(60);
   });

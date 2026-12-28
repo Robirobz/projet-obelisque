@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { charger } from './lieu/index.mjs';
+import { cite, fauteLigne, MARQUE } from './lieu/marques.mjs';
 
 const lire = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
 const style = JSON.parse(lire('../../tools/lieux/peletier/fiche.json')).paquet.style, B = style.boutiques ?? {}, DEBUT = 311;
@@ -47,10 +48,9 @@ function tableau() {
   const md = lire('../../docs/lieux/commerces.md'), sec = md.slice(md.indexOf('## La Fayette et Le Peletier'));
   return sec.split('\n').filter(l => /^\| \d/.test(l)).map(l => l.split('|').slice(1, -1).map(t => t.trim())).map(([pos, , , reel, jeu]) => {
     const m = pos.match(/^(\d+)(?:-(\d+))?\s*[GD]?\s*\((\d+),\s*(\d+)/);
-    return m && { s0: +m[1], s1: +(m[2] ?? m[1]), p: lieu(+m[3], +m[4]), reels: reel.split(' ; ').map(t => t.replace(/[()]/g, '').replace(/^ex /, '')), jeux: jeu.split(' ; ').map(t => ({ nom: t.replace(/ (✓|\(métier\)|\(repris\))$/, ''), metier: / \(métier\)$/.test(t) })) };
+    return m && { s0: +m[1], s1: +(m[2] ?? m[1]), p: lieu(+m[3], +m[4]), reels: reel.split(' ; ').map(t => t.replace(/[()]/g, '').replace(/^ex /, '')), jeux: jeu.split(' ; ').map(t => ({ nom: t.replace(MARQUE, ''), brut: t, metier: / \(métier\)$/.test(t) })) };
   }).filter(l => l && l.s0 >= DEBUT);
 }
-const ecart = (a, b) => { let L = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const M = [i]; for (let j = 1; j <= b.length; j++) M[j] = Math.min(L[j] + 1, M[j - 1] + 1, L[j - 1] + (a[i - 1] !== b[j - 1])); L = M; } return L[b.length]; };
 
 describe('T652 : commerces de la rue La Fayette (fin) et de la rue Le Peletier', () => {
   it('chaque commerce de la fiche tient sur un mur du lieu', () => {
@@ -63,21 +63,21 @@ describe('T652 : commerces de la rue La Fayette (fin) et de la rue Le Peletier',
     expect(T.length).toBeGreaterThan(15);
     // une administration garde sa plaque lisse : aucun commerce à poser
     // T653, étape 5 : passé la porte de `maubeuge1`, le mur et ses quatre commerces sont à ce lieu (`t653-raccord.test.mjs`)
-    for (const l of T) for (const j of l.jeux.filter(q => q.nom !== 'plaque lisse' && !/calque press|cases en cascade|croque rieuse|besicles d.oscar/i.test(q.nom))) {
+    for (const l of T) for (const j of l.jeux.filter(q => q.nom !== 'plaque lisse' && !/copy-stop|bulles en tête|goutu|kriss/i.test(q.nom))) {
       // le point du relevé est le milieu de l'immeuble : 8 m, plus la longueur que la ligne couvre
       n++; expect(POSES.some(p => p.nom && p.milieu && bas(p.nom) === bas(j.nom) && Math.hypot(p.milieu[0] - l.p[0], p.milieu[1] - l.p[1]) <= 8 + l.s1 - l.s0), `${j.nom}, s ${l.s0}`).toBe(true);
     }
     expect(n).toBeGreaterThan(20);
   });
 
-  it('aucun vrai nom dans la fiche, et chaque nom du jeu en diffère de deux lettres au moins', () => {
-    const texte = bas(JSON.stringify(style)), T = tableau(); expect(T.length).toBeGreaterThan(15);
+  it('aucune marque sous son vrai nom dans la fiche, et chaque nom du jeu suit la règle de T722', () => {
+    const texte = JSON.stringify(style), T = tableau(); expect(T.length).toBeGreaterThan(15);
     for (const l of T) l.reels.forEach((r, i) => {
       // un nom de métier (« Cordonnier ») est le même des deux côtés : rien à cacher
       const j = l.reels.length === l.jeux.length ? l.jeux[i] : null;
       if (j?.metier && bas(j.nom) === bas(r)) return;
-      expect(texte.includes(bas(r)), r).toBe(false);
-      if (j && !j.metier) expect(ecart(bas(r), bas(j.nom)), `${r} / ${j.nom}`).toBeGreaterThanOrEqual(2);
+      if (!/ \(réel\)$/.test(j?.brut ?? '')) expect(cite(texte, r), r).toBe(false);
+      if (j) expect(fauteLigne(r, j.brut), `${r} / ${j.brut}`).toBeNull();
     });
   });
 

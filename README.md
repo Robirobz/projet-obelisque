@@ -95,7 +95,7 @@ Le code et les visuels faits dans ce dépôt sont sous licence MIT (`LICENSE`). 
 ## Crédits
 **Remerciements** — Guillaume Lancrenon.
 
-**Enseignes** — les noms et emblèmes des grands magasins du boulevard Haussmann et des commerces des rues sont inventés et dessinés pour ce jeu (`tools/lieux/commun/enseignes.py`, `enseignes_rue.py`) : enseignes inventées, sans lien avec des marques existantes.
+**Enseignes** — lettres et emblèmes dessinés pour ce jeu (`tools/lieux/commun/enseignes.py`, `enseignes_rue.py`), sans aucun logo réel. Les marques connues portent un nom volontairement déformé, clin d'œil parodique, sans lien ni affiliation avec elles. Des petits commerces indépendants apparaissent sous leur vrai nom, à leur vraie adresse, d'après OpenStreetMap et des photos libres, sans affiliation, partenariat ni approbation de leur part.
 
 **Plan de la place** — dimensions et positions (terre-plein, anciens fossés, fontaines, pavillons, balustrades, colonnes rostrales, candélabres, feux, arbres, façades, quai et pont) : © les contributeurs d'OpenStreetMap, données sous licence ODbL (https://www.openstreetmap.org/copyright). Extraction : `tools/map/extract.py` ; le fichier dérivé `shared/map-data.ts` et `tools/map/concorde.json` restent sous ODbL. Le téléchargement brut n'est ni versionné ni embarqué.
 

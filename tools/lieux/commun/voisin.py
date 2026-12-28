@@ -474,7 +474,9 @@ def poser_au_loin(B, mailles, v):
         sol.idx = i[~(_dans_contours(np.stack([t[:, :, 0], -t[:, :, 2]], 2).mean(1), v['ecarter']) & (np.ptp(t[:, :, 1], 1) > 0.5))].ravel().tolist()
     mailles = couper(couper(mailles, y, 0, [B.nom + '-' + k for k in ('sol', 'bordures', 'peinture')]), y + 1.2, 0, [B.nom + '-mobilier'])   # une pièce à cheval sur la porte reste entière
     uv = B.Fe.uv(0.0, y + 45.0)
-    for poly in v.get('sous', []): next(e['m'] for e in mailles if e['nom'] == B.nom + '-sol').face([(*p, -0.06) for p in poly], (0, 0, 1), uv=[uv] * len(poly))     # T715 : un coin de sol que ni l'enfant ouvert ni ce lieu ne posent (trou bleu) ; 6 cm dessous, il ne lutte avec rien
+    for poly in v.get('sous', []):                                                # T715 : un coin de sol que ni l'enfant ouvert ni ce lieu ne posent (trou bleu) ; 6 cm dessous, il ne lutte avec rien
+        poly, de = (poly['pts'], poly['de']) if isinstance(poly, dict) else (poly, None)      # T725 : { pts, de [dx, dy] } : la rue qui continue relit le sol peint `de` plus loin (chaussée, trottoirs et ombre)
+        next(e['m'] for e in mailles if e['nom'] == B.nom + '-sol').face([(*p, -0.06) for p in poly], (0, 0, 1), uv=[B.Fe.uv(p[0] + de[0], p[1] + de[1]) if de else uv for p in poly])
     for x0, y0, x1, y1 in v['dehors']: sol.face([(x0, y0, 0), (x1, y0, 0), (x1, y1, 0), (x0, y1, 0)], (0, 0, 1), uv=[uv] * 4)     # la chaussée hors du cadre
     for x0, y0, x1, y1, nx, ny in B.aretes:                                       # la tranche des trottoirs : sans elle, un trait de vide
         if (y0 + y1) / 2 > y: sol.face([(x0, y0, 0), (x1, y1, 0), (x1, y1, SLAB_H), (x0, y0, SLAB_H)], (nx, ny, 0), uv=[uv] * 4)

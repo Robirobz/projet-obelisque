@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 9,
+  "version": 10,
   "constructeur": "boutiques_vignon",
   "releve": {
    "bbox": [
@@ -1250,6 +1250,11 @@
      66.69,
      288.01,
      0.6
+    ],
+    [
+     -4.25,
+     4.59,
+     0.6
     ]
    ]
   },
@@ -1391,7 +1396,7 @@
    {
     "voisin": "tronchet",
     "porte": "vignon",
-    "version": 1,
+    "version": 2,
     "coupe": {
      "long": 0
     },
@@ -1403,7 +1408,7 @@
    },
    {
     "voisin": "madeleine",
-    "version": 1,
+    "version": 2,
     "contours": [
      [
       [
@@ -1527,10 +1532,10 @@
    }
   ]
  },
- "sha256": "3bb5e46bd4a5abe62e9eeceac71da99f8d63dfc7af30719636819866a1416b3b",
+ "sha256": "420152f27494e7a27b31e5fdb4c814ab12088f2e288838c4cc67272203c2db8c",
  "annexes": {
   "vignon-tronchet-v1.txt": "f2ddbc06e45f008c22663d7ad5c39094b9955ffdd12f619c590c41c72f089019",
-  "vignon-tronchet-vignon-v1.txt": "cbae88c8242bab4f06909d284c910f7f8acfc24c85ec94c0e412594d70e7fe9e",
-  "vignon-madeleine-v1.txt": "5cd89c005f5543ff24197e059f4e4205926463478c97d1cdfb2ec55fae9c1a43"
+  "vignon-tronchet-vignon-v2.txt": "0af4fc9a78be92da4178442807e4effd5b8587ef3aa4483c32a8329ecf514f9c",
+  "vignon-madeleine-v2.txt": "9f9aa7370bec9c72d1cf292bedc474e1cf2cd62eb2307cabfb4bbc718dc6f1c7"
  }
 }

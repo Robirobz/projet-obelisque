@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { charger } from './lieu/index.mjs';
+import { cite, fauteLigne, MARQUE } from './lieu/marques.mjs';
 
 const lire = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
 const style = JSON.parse(lire('../../tools/lieux/maubeuge1/fiche.json')).paquet.style, B = style.boutiques ?? {};
@@ -42,12 +43,11 @@ const POSES = (style.commerces ?? []).map(q => {
 function tableau() {
   const md = lire('../../docs/lieux/commerces.md'), sec = md.slice(md.indexOf('### `maubeuge1`')), fin = sec.indexOf('\n#', 5);
   return (fin < 0 ? sec : sec.slice(0, fin)).split('\n').filter(l => /^\| \d/.test(l) && !/doublon/.test(l)).map(l => l.split('|').slice(1, -1).map(t => t.trim())).map(([pos, , reel, jeu]) => {
-    const m = pos.match(/\((\d+),\s*(\d+)\)/), marque = jeu.match(/ (✓|\(métier\)|\(repris\))$/)?.[1] ?? '';
-    return m && { p: lieu(+m[1], +m[2]), reel: reel.replace(/[()]/g, ''), jeu: jeu.replace(/ (✓|\(métier\)|\(repris\))$/, ''), marque };
+    const m = pos.match(/\((\d+),\s*(\d+)\)/), marque = jeu.match(MARQUE)?.[1] ?? '';
+    return m && { p: lieu(+m[1], +m[2]), reel: reel.replace(/[()]/g, ''), jeu: jeu.replace(MARQUE, ''), brut: jeu, marque };
   // le kiosque est un édicule de la place, pas une devanture
   }).filter(l => l && l.p[1] < FIN && l.jeu !== 'Kiosque');
 }
-const ecart = (a, b) => { let L = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const M = [i]; for (let j = 1; j <= b.length; j++) M[j] = Math.min(L[j] + 1, M[j - 1] + 1, L[j - 1] + (a[i - 1] !== b[j - 1])); L = M; } return L[b.length]; };
 
 describe('T653 : commerces du début de la rue de Maubeuge', () => {
   it('chaque commerce de la fiche tient sur un mur du lieu, dans une seule maison', () => {
@@ -63,14 +63,14 @@ describe('T653 : commerces du début de la rue de Maubeuge', () => {
     for (const l of T) expect(POSES.some(p => p.nom && p.milieu && bas(p.nom) === bas(l.jeu) && Math.hypot(p.milieu[0] - l.p[0], p.milieu[1] - l.p[1]) <= PRES), l.jeu).toBe(true);
   });
 
-  it('chaque nom propre du lieu porte la marque d’une recherche ; aucun vrai nom dans la fiche, deux lettres d’écart au moins', () => {
-    const texte = bas(JSON.stringify(style)), T = tableau(); expect(T.length).toBeGreaterThan(40);
+  it('chaque nom propre du lieu porte sa marque (cherché, repris, réel) ; aucune marque sous son vrai nom, règle de T722', () => {
+    const texte = JSON.stringify(style), T = tableau(); expect(T.length).toBeGreaterThan(40);
     for (const l of T) {
       expect(l.marque, `${l.jeu} : pas cherché`).not.toBe('');
       // un nom de métier (« Serrurerie ») est le même des deux côtés : rien à cacher
       if (l.marque === '(métier)' && bas(l.jeu) === bas(l.reel)) continue;
-      expect(texte.includes(bas(l.reel)), l.reel).toBe(false);
-      if (l.marque !== '(métier)') expect(ecart(bas(l.reel), bas(l.jeu)), `${l.reel} / ${l.jeu}`).toBeGreaterThanOrEqual(2);
+      if (l.marque !== '(réel)') expect(cite(texte, l.reel), l.reel).toBe(false);
+      expect(fauteLigne(l.reel, l.brut), `${l.reel} / ${l.brut}`).toBeNull();
     }
   });
 

@@ -213,7 +213,7 @@ class Brouillon:
         FA, p, rue_ = self.FA, self.p, self.genre == 'rue'; ici_ = (lambda x, y: any(PLN.dans_boite(a, x, y) for a in self.st['aire'])) if 'aire' in self.st else (lambda x, y: p.lire(p.jouable, x, y))
         FA.variantes, FA.sobre, FA.recente = self.st.get('variantes', False), self.st.get('rdc_sobre', False), self.st.get('recente'); self.recents = {k for k, (c, _) in enumerate(p.immeubles) if any(dedans(c, *q) for q in self.st.get('recents', []))}      # T651 : hauts variés, rez-de-chaussée sans boutique inventée, immeubles récents
         axe = (self.s['nx'], self.s['ny']); G = []; plein = lambda x, y, cle='relief_plein': any(a <= x <= c and b <= y <= e for a, b, c, e in self.st.get(cle, []))
-        self.cotes, self.fonds_e = set(), {}
+        self.cotes, self.fonds_e, self.fonds_p = set(), {}, {}
         for r in self.couper_rangs(plein) if 'relief_plein' in self.st else self.couper_rangs(lambda x, y: plein(x, y, 'relief_rdc')) if 'relief_rdc' in self.st else self.couper_rangs(lambda x, y: plein(x, y, 'relief_cote')) if 'relief_cote' in self.st else self.rangs:      # T557 : `relief_rdc`, la rangée est coupée aux immeubles à commerces, eux seuls ont un rez-de-chaussée en volume
             L = math.dist(r[:2], r[2:4]); principal = rue_ and abs(r[4] * axe[0] + r[5] * axe[1]) < 0.12 and L > 11
             mx, my = (r[0] + r[2]) / 2, (r[1] + r[3]) / 2; pres = p.lire(p.elargir(p.jouable, 4.0), mx + r[4] * 1.5, my + r[5] * 1.5)
@@ -260,8 +260,8 @@ class Brouillon:
         for x0, y0, x1, y1, nx, ny in self.bouts():
             G += [[*q, nx, ny, 'N', 0, []] for q in self.sans_voisin(x0, y0, x1, y1)]
             if self.rl: self.ombre_poly([(x0, y0), (x1, y1), (x1 - nx * 12, y1 - ny * 12), (x0 - nx * 12, y0 - ny * 12)], self.st.get('hauteur', 20.0))   # T389 : ce qui ferme une rue y porte son ombre (le bout ouest restait blanc de soleil)
-        for x0, y0, x1, y1, *e in self.st.get('fonds', []):                       # T660 : fond d'une rue de côté, [x0, y0, x1, y1, étages] du lieu, la rue à droite : des maisons en travers, là où les fronts dessinés s'arrêtent (on voyait le ciel jusqu'au bord du cadre)
-            L = math.dist((x0, y0), (x1, y1)); nx, ny = (y1 - y0) / L, (x0 - x1) / L; self.fonds_e[len(G)] = e[0] if e else 6
+        for x0, y0, x1, y1, *e in self.st.get('fonds', []):                       # T660 : fond d'une rue de côté, [x0, y0, x1, y1, étages, épaisseur (9 m)] du lieu, la rue à droite : des maisons en travers, là où les fronts dessinés s'arrêtent (on voyait le ciel jusqu'au bord du cadre)
+            L = math.dist((x0, y0), (x1, y1)); nx, ny = (y1 - y0) / L, (x0 - x1) / L; self.fonds_e[len(G)], self.fonds_p[len(G)] = e[0] if e else 6, e[1] if len(e) > 1 else 9.0
             G.append([x0, y0, x1, y1, nx, ny, 'N', 1, []]); self.ombre_poly([(x0, y0), (x1, y1), (x1 - nx * 12, y1 - ny * 12), (x0 - nx * 12, y0 - ny * 12)], FC.haut_maison(self.fonds_e[len(G) - 1]))
         for q in self.st.get('pans', []) if self.rl else []:                       # T389 : angle arrondi que le relevé laisse sans façade, [x0, y0, x1, y1] du jeu, la rue à droite
             u, w = self.rl.lieu(*q[:2]), self.rl.lieu(*q[2:]); l = math.dist(u, w); n = (w[1] - u[1]) / l, (u[0] - w[0]) / l
@@ -274,14 +274,14 @@ class Brouillon:
         def maisons_de(i):
             """[(début, fin, corniche, dessin)] d'un front ordinaire, à la hauteur de ses immeubles."""
             x0, y0, x1, y1, *_, M = G[i]; L = math.dist((x0, y0), (x1, y1))
+            for fx, fy, tenues in self.st.get('maisons_fixes', []):               # T672 : les maisons d'un front du relevé tenues à la main (milieu du front à 2 m près, repère du jeu) : celles que le voisin dessine au même endroit
+                if math.dist((fx, fy), j((x0 + x1) / 2, (y0 + y1) / 2)) < 2.0: return [(float(a_), float(b_), float(h_), int(d_)) for a_, b_, h_, d_ in tenues]
             if i in self.fonds_e: n = max(1, round(L / 11.0)); return [(L * k / n, L * (k + 1) / n, FC.haut_maison(self.fonds_e[i] + (k + i) % 2), (i + k) % 3) for k in range(n)]
             m = [] if M else [(0.0, L, FC.haut_maison(FC.etages_de(self.st.get('hauteur', 20.0))), graine[i] % 3)]; bas = self.st['etages_max'] if self.rl else self.st.get('etages_max') or 5 if any(k[6] != 'N' and min(math.dist(a, b) for a in ((x0, y0), (x1, y1)) for b in (k[:2], k[2:4], ((k[0] + k[2]) / 2, (k[1] + k[3]) / 2))) < 45 for k in G) else 7   # un pignon plus haut que l'ordonnance flotterait au-dessus d'elle
             while bas < 7 and bas > 2 and FC.haut_maison(bas) > 16.0: bas -= 1
             for sa, sb, q in M:
                 e = max(2, min(bas, self.etages(q))); n = max(1, round((sb - sa) / 24.0))
                 m += [(sa + (sb - sa) * k / n, sa + (sb - sa) * (k + 1) / n, FC.haut_maison(e), (q * 7 + k * 5 + graine[i]) % 3) for k in range(n)]
-            for fx, fy, tenues in self.st.get('maisons_fixes', []):               # T672 : les maisons d'un front du relevé tenues à la main (milieu du front à 2 m près, repère du jeu) : celles que le voisin dessine au même endroit
-                if math.dist((fx, fy), j((x0 + x1) / 2, (y0 + y1) / 2)) < 2.0: return [(float(a_), float(b_), float(h_), int(d_)) for a_, b_, h_, d_ in tenues]
             a = dessins.get(i) or []; m = [(*v[:3], int(w[3])) for v, w in zip(m, a)] if len(a) == len(m) and all(abs(p_ - q_) < 0.05 for v, w in zip(m, a) for p_, q_ in zip(v[:3], w[:3])) else m
             for k in range(1, len(m)) if self.st.get('voisines_distinctes') else ():      # T651 : deux maisons qui se touchent n'ont jamais le même dessin
                 if m[k][3] == m[k - 1][3]: d_ = (m[k][3] + 1) % 3; m[k] = (*m[k][:3], (d_ + 1) % 3 if k + 1 < len(m) and m[k + 1][3] == d_ else d_)
@@ -325,7 +325,7 @@ class Brouillon:
             if au_voisin(G[i]) or i in deco: continue
             FA.vitrines = sorted(v for b in self.commerces for v in b.sur(*G[i][:6]))      # T553 : les commerces de la fiche sur ce front ; T569 : ceux de l'est, sur leur propre feuille
             FA.coin = bool(self.BO and self.BO.sur(*G[i][:6]))                         # T570 : un pan coupé de moins de 7 m à commerce est un vrai front (`Maisons.rangee`)
-            toit = max(3.4, self.p.epaisseur(x0, y0, x1, y1, nx, ny)) if M else 9.0 if i in self.fonds_e else 3.4; L = math.dist((x0, y0), (x1, y1)); coupe = lambda pt: int(any(j != i and k[6] != 'N' and genre != 'N' and k[4] * nx + k[5] * ny < 0.9 and min(math.dist(pt, k[:2]), math.dist(pt, k[2:4])) < 1.2 for j, k in enumerate(G)))
+            toit = max(3.4, self.p.epaisseur(x0, y0, x1, y1, nx, ny)) if M else self.fonds_p[i] if i in self.fonds_e else 3.4; L = math.dist((x0, y0), (x1, y1)); coupe = lambda pt: int(any(j != i and k[6] != 'N' and genre != 'N' and k[4] * nx + k[5] * ny < 0.9 and min(math.dist(pt, k[:2]), math.dist(pt, k[2:4])) < 1.2 for j, k in enumerate(G)))
             if i in self.fronts:
                 m = self.fronts[i]; D = FA.front(x0, y0, x1, y1, nx, ny, m, toit, graine[i]); self.rangees.append((x0, y0, x1, y1, nx, ny, graine[i], [(a, b, q, D[im]) for im, (a, b, q, *_) in enumerate(m)], toit))
             elif genre != 'N': FA.rangee(x0, y0, x1, y1, nx, ny, 'S', relief, graine[i], (coupe((x0, y0)), coupe((x1, y1))), toit=toit)
@@ -414,7 +414,7 @@ class Brouillon:
                 if (b - a) * PLN.PAS < 5: continue
                 a, b = o + a * PLN.PAS - 0.5, o + b * PLN.PAS + 0.5
                 # T385 : pas de façade en travers de la porte, ni là où la fiche laisse filer la vue (`ouverts` : points)
-                if self.rl and any(dist(q, xy(a), xy(b)) < 14 for q in [self.porte[:2], *self.st.get('ouverts', [])]): continue
+                if any(dist(q, xy(a), xy(b)) < 14 for q in [*([self.porte[:2]] if self.rl else []), *self.st.get('ouverts', [])]): continue
                 r.append((*xy(a), *xy(b), *n))
         return r
 

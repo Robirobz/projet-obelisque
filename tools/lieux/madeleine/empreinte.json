@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 9,
+  "version": 10,
   "constructeur": "zones_madeleine",
   "style": {
    "debouches": [
@@ -273,7 +273,7 @@
    },
    {
     "voisin": "vignon",
-    "version": 1,
+    "version": 3,
     "garde": true,
     "coupe": {
      "depuis": 0,
@@ -380,9 +380,9 @@
    ]
   }
  },
- "sha256": "79edcd00a0a84b3da599a6f4a2fc3842cde3cf7491aba6dc6ace724e1837671b",
+ "sha256": "70bb16420d2b66ac54a7b516a5acc7f81d1b1515fb894b7294a80bd9688acc3e",
  "annexes": {
   "madeleine-malesherbes-v6.txt": "4eafafdad6700f26122c1857f28d3b86590a121515d8ff7a60d23d66521922b8",
-  "madeleine-vignon-v1.txt": "3b95faa31e9797462ee0237b502b9b740ae753ff0825eb803a2e78169df1428e"
+  "madeleine-vignon-v3.txt": "ca7c85b3a56640a7e8a31c56493255a6529d7aee079d9224c43f824139c08e26"
  }
 }

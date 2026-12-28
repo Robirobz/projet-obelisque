@@ -2,7 +2,7 @@
   "//": "Boucle rue Vignon, des Mathurins, Godot-de-Mauroy, de Sèze (T589, docs/details-vignon.md). Repère : y le long de la rue Vignon vers la rue Tronchet (cap 109,4°), x vers la rue Godot-de-Mauroy ; les cotes de `style` y sont.",
   "rang": 29,
   "paquet": {
-    "version": 9,
+    "version": 10,
     "constructeur": "boutiques_vignon",
     "releve": {
       "bbox": [
@@ -1252,6 +1252,11 @@
           66.69,
           288.01,
           0.6
+        ],
+        [
+          -4.25,
+          4.59,
+          0.6
         ]
       ]
     },
@@ -1393,7 +1398,7 @@
       {
         "voisin": "tronchet",
         "porte": "vignon",
-        "version": 1,
+        "version": 2,
         "coupe": {
           "long": 0
         },
@@ -1405,7 +1410,7 @@
       },
       {
         "voisin": "madeleine",
-        "version": 1,
+        "version": 2,
         "contours": [
           [
             [

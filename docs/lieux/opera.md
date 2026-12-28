@@ -4,8 +4,8 @@
 
 Relevé, vrais noms et sources : `details-haussmann.md`, section 8.
 - **Société Généreuse** (`tools/lieux/commun/siege_banque.py`) : tout le côté sud de s 363 à 448, au contour du relevé. Le dessin de la pierre, des arcs et des étages est une feuille peinte ; ce qui se découpe est en volume : rotondes, arcades creusées de 42 cm (75 aux portes), balcon, corniche, fronton, lucarnes, haut toit. Trois façades ordinaires de l'angle et l'immeuble tiré du relevé sont retirés.
-- **Fayolette Maison et Fayolette Gourmet** (`boutiques_est.py`, `Est.magasin`), s 224 à 297 et le retour vers la rue Scribe : piles de pierre, baies de fonte noire, intérieurs de 1,3 m, marquise plate de fer et de verre (4 m de haut), panneaux et bannières rouges des magasins d'en face. Le petit bout à l'ouest de 223,9 est à `haussmann` (T570).
-- **Au-delà du carrefour**, Henri & Mila, Étamine, Séphirine et Bottega Laguna ont en plus leur nom en grand sur l'entresol (1 à 1,5 m) : à 30 m de la barrière, l'enseigne à sa vraie taille ne se lisait pas.
+- **Lafayotte Maison et Lafayotte Gourmet** (`boutiques_est.py`, `Est.magasin`), s 224 à 297 et le retour vers la rue Scribe : piles de pierre, baies de fonte noire, intérieurs de 1,3 m, marquise plate de fer et de verre (4 m de haut), panneaux et bannières rouges des magasins d'en face. Le petit bout à l'ouest de 223,9 est à `haussmann` (T570).
+- **Au-delà du carrefour**, H&N, Étame, Séphola et Bodega Veneta ont en plus leur nom en grand sur l'entresol (1 à 1,5 m) : à 30 m de la barrière, l'enseigne à sa vraie taille ne se lisait pas.
 - **Où ça se dit** : `style.commerces_est` et `style.volumes` de la fiche d'`opera` ; `partage.entiere` les ajoute à la fiche du boulevard, sans toucher à celle de `haussmann`. Une feuille à part, `est` : les pièces vues de l'autre lieu sont cuites en couleurs de sommet (`CUITS`), sans feuille ni appel de plus là-bas.
 - **Payé par** l'atlas de façades : deux bandes de rangs vides retirées au lieu d'une (`VIDE`), 0,6 Mio.
 - **Un pan coupé** de moins de 7 m n'avait pas de vides : sa boutique laissait un trou où l'on voyait le ciel. Corrigé pour ces commerces-là ; essai dans `t569-siege`.

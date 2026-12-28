@@ -4,16 +4,17 @@ Décision du propriétaire (26 déc.), après les grands magasins du boulevard :
 
 ## Le relevé (étape b)
 - **Qui est là** : `shop`, `amenity`, `tourism`, `office`, `name` et `brand` du relevé OpenStreetMap, avec l'adresse et la date de la donnée ; recoupés par des photos de moins de deux ans (Panoramax, Wikimedia Commons, Mapillary) et par le site du commerce. Un commerce fermé ou changé : prendre l'actuel. **Ni Google Maps ni Street View.**
-- **Un tableau par lieu** dans `docs/details-<nom>.md` : position et longueur de façade, métier, nom réel, nom du jeu, teintes mesurées (devanture, store, lettres, lumière), forme et place de l'enseigne, ce que montre la vitrine, source et date. Les vrais noms ne sont écrits que là : ni dans le jeu, ni dans le code, ni dans un nom de fichier ou d'essai.
+- **Un tableau par lieu** dans `docs/details-<nom>.md` : position et longueur de façade, métier, nom réel, nom du jeu, teintes mesurées (devanture, store, lettres, lumière), forme et place de l'enseigne, ce que montre la vitrine, source et date. Le vrai nom d'une **marque** n'est écrit que là : ni dans le jeu, ni dans le code, ni dans un nom de fichier ou d'essai. Un petit indépendant garde son vrai nom dans le jeu, marqué « (réel) » à la colonne du jeu.
 - **Trier** : devant les vues principales et les plus connus, enseigne et vitrine propres ; les autres, métier et couleurs justes avec un nom court ; le reste, devanture ordinaire à la bonne teinte.
 
 ## Le nom et le dessin
-- Un nom **proche mais différent**, qu'on reconnaît par clin d'œil (« Galeries Fayolette », « Le Printanier »). Chercher sur le web qu'aucun commerce ne le porte ; le registre INPI refuse les robots, donc noter « à vérifier à la main ».
+- **Marque connue** (propriétaire, 28 déc. 2026, T722 ; remplace « deux lettres et deux sons au moins ») : **une ou deux lettres d'écart avec le vrai nom, jamais identique** (« Franpris », « Starbocks »), plutôt un petit jeu de mots (« Bûcheron », « Petit Gâteau »). Plus loin seulement si le jeu de mots fait reconnaître l'enseigne d'un coup : « Leroy Mage », « Carrouf ».
+- **Une marque, un nom, partout** : la table unique de `commerces.md`, « Les marques », passe avant tout. Une marque absente y est ajoutée d'abord, puis recopiée dans le tableau du lieu.
+- Le nom choisi ne doit pas être celui d'un autre vrai commerce du même métier : chercher sur le web ; le registre INPI refuse les robots, donc noter « à vérifier à la main ».
 - **Reprendre** : couleurs, matière de la devanture, proportions et place de l'enseigne, genre de lettres (fines, grasses, à empattements), éclairage, ambiance de vitrine.
 - **Dessiner nous-mêmes** lettres et emblème. Jamais le vrai nom, le vrai logo, un décalque, un monogramme ou un motif déposé identique, un slogan, un personnage, une vraie affiche, ni un produit copié.
-- **Un petit commerce indépendant ou au nom d'une personne** n'est pas une marque connue : garder métier et couleurs, avec un nom tout à fait inventé.
+- **Petit indépendant** (propriétaire, 28 déc. 2026 : « Les petits indépendants peuvent être listés tel quel ») : une seule boutique ou une toute petite maison du quartier, ni chaîne, ni marque connue, ni luxe : **son vrai nom, tel que sur la rue**. Seulement si le relevé (OSM ou photo) le donne ; non lu, incertain, fermé : nom inventé. Dans le doute, c'est une marque. Jamais son logo, son emblème ni son affiche ; rien de moqueur dans la vitrine ou à côté du nom. Pharmacies, soins, écoles, culte, ambassades et banques sans nom propre gardent le nom de métier.
 - Jamais de moquerie ni de texte qui nuise au vrai commerce. Écoles, lieux de culte et de soin, ambassades : aucun détournement, un nom de métier neutre (« Pharmacie », « Banque ») suffit.
-- Un même vrai commerce a le même nom partout : regarder d'abord `commerces.md` et la liste d'`enseignes.py`.
 - La mention « enseignes inventées, sans lien avec des marques existantes » reste au README. Une imitation peut être contestée même avec un autre nom : à revoir si le jeu rapporte un jour de l'argent, ou si un commerce le demande (l'enseigne se retire en changeant une ligne).
 
 ## La fabrication (étape c, sujet 2)
@@ -28,6 +29,9 @@ Décision du propriétaire (26 déc.), après les grands magasins du boulevard :
 - **Commerces décrits par la fiche (T651)** : `commerces_fiche.py`, clef `style.boutiques` { clef : métier, rang, bois, `nom` ou `ens`, teintes, lettres, store, drapeau }. Un lieu neuf n'ajoute plus de ligne à `BOUTIQUES` ni à `RUE` (plusieurs lieux se bâtissent en même temps) ; une clef commune se nomme toujours dans `style.commerces`. Un store demande un nom ; une clef déjà prise par un autre dessin arrête la construction.
 - **Un fichier par rue de liaison (T586)** : `boutiques_pepiniere.py` ajoute ses clefs `p-…` aux tables à l'import, depuis le constructeur du lieu (`pepiniere.py`) ; aucun fichier commun édité.
 - **Un fichier par lieu (T590)** : `boutiques_vignon.py` tient ses commerces en une table (`LISTE` : rue, côté, mètres le long de l'axe, façade, clef, nom, métier, rang, teinte) et se déclare constructeur du lieu ; il récrit lui-même `style.commerces`. Volumes et relief dans le mobilier, deux blocs texturés à portée : 20 appels pour 135 devantures.
+- **Essai des noms** (T722) : `t553-commerces` lit la table unique (`client/test/lieu/marques.mjs`) : chaque marque a un seul nom de jeu, jamais le vrai, à une ou deux lettres ou en jeu de mots ; aucun vrai nom de marque dans `tools/` ni dans les fiches ; les indépendants sont marqués « (réel) ».
+- **Nom court** (deux ou trois lettres) : sous 2,6 de large pour 1 de haut l'enseigne tombe sous 1,2 m ; écarter les lettres (`esp`).
+- **Renommer** touche les voisins : `repli-boutiques` et `loin-*-boutiques` recopient les enseignes d'à côté ; rebâtir le lieu, puis ses voisins.
 - Un **mât** du relevé peut tomber devant un nom : l'essai `t553-commerces` le voit à moins de 1,5 m du mur ; le glisser entre deux boutiques (`mats_cap`).
 - Vitrines profondes (1,3 m) pour 3 à 10 commerces par lieu, les autres à 0,9 ou 0,6 m. Deux voisines jamais pareilles.
 - Les vitrines blanchissent côté soleil : fond soutenu derrière des objets clairs. Un commerce à drapeau garde 55 cm libres de chaque côté du nom.

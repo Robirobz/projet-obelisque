@@ -44,9 +44,9 @@ Aucun nom à vérifier à la main à l'INPI n'est posé : rien n'est encore dess
 
 | Position | Métier | Nom réel | Nom du jeu | Source |
 |---|---|---|---|---|
-| (-2262 ; -51) | bar | L'Arc | La Voûte | [R] |
-| (-2292 ; -97) | discothèque | Le Duplex | Le Triplex Bleu | [R] |
-| (-2251 ; 154) | cinéma | Cinéma Mac-Mahon | Cinéma Le Carnot | [R] |
+| (-2262 ; -51) | bar | L'Arc | L'Arche | [R] |
+| (-2292 ; -97) | discothèque | Le Duplex | Le Duplexe | [R] |
+| (-2251 ; 154) | cinéma | Cinéma Mac-Mahon | Cinéma Mac-Macon | [R] |
 | (-1835 ; 44) | maison culturelle et restaurant | Maison du Danemark | Maison du Nord | [R], lieu `georgev` |
 
 Teintes et formes des devantures non relevées (pas de photo). Autres commerces : `details-etoile-commerces.md`.

@@ -22,7 +22,7 @@ CONSOLES = (-6.0, -30.0, -54.0)                                                 
 PORTES = ((50.2, 'cochere', 1.3, (26, 24, 28)), (66.0, 'grille', 0.8, None))     # rez-de-chaussée de la maison blanche : mètres depuis le boulevard
 
 ER.RUE.update({
-    'mt-hako': E('HAKOMIDI', (236, 226, 206), (196, 40, 44), 'baton', 0.22, 0.24, part=0.62), 'mt-serrurier': E('LE ROI SERRURIER', (28, 38, 74), (240, 236, 224), 'baton', 0.2, 0.3, part=0.66),
+    'mt-hako': E('HAKOMIDI', (236, 226, 206), (196, 40, 44), 'baton', 0.22, 0.24, part=0.62), 'mt-serrurier': E('LE LOUIS XVI', (28, 38, 74), (240, 236, 224), 'baton', 0.2, 0.3, part=0.66),
     'mt-lancelot': E('LANCELOT', (20, 20, 22), BLANC, 'plume', 0.2, 0.4, part=0.7), 'mt-plaque-p': E('RUE PASQUIER', (24, 52, 128), BLANC, 'baton', 0.2, 0.2, part=0.6)})
 ER.RUE.update({'mt-arome2': E('ATELIER DES MÉLANGES', BLEU, BLANC, 'baton', 0.18, 0.2, part=0.6), 'mt-arome3': E('SAVONS ET BOUGIES', (52, 70, 116), (246, 226, 178), 'plume', 0.18, 0.24, part=0.62)})
 BO.BOUTIQUES.update({

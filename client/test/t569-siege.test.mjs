@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { charger } from './lieu/index.mjs';
+import { cite, marques } from './lieu/marques.mjs';
 
 const lire = f => fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
 const P = (await charger('opera')).paquet, STYLE = JSON.parse(lire('tools/lieux/opera/fiche.json')).paquet.style;
@@ -64,9 +65,9 @@ describe('T569 : la Maison et les commerces', () => {
     for (const [[x, s], l, cle] of STYLE.commerces_est.filter(q => q.length === 3)) expect(F.some(({ P: Q }) => haut(Q) > 1.5 && Q[0][2] < 1 && Math.hypot((Q[0][0] + Q[1][0]) / 2 - x, (Q[0][1] + Q[1][1]) / 2 - s) < l / 2 + 1.5), `${cle} à s ${s}`).toBe(true);
   });
   it('aucun vrai nom dans les fichiers du jeu ; ni programme de plus, ni budget passé', () => {
-    const table = lire('docs/lieux/commerces.md').split('\n').filter(l => /Généreuse|Séphirine/.test(l) && l.startsWith('|')).flatMap(l => { const c = l.split('|').slice(1, -1).map(v => v.trim().replaceAll('*', '')); return [c[0], c[2], c[4]]; }); expect(table.length).toBe(6);
-    const code = ['tools/lieux/commun/siege_banque.py', 'tools/lieux/commun/boutiques_est.py', 'tools/lieux/opera/fiche.json'].map(lire).join('\n').toLowerCase();
-    for (const v of table) expect(code.includes(v.toLowerCase()), v).toBe(false);
+    const table = ['Société Générale', ...marques().map(m => m.vrai).filter(v => v.length > 6)]; expect(table.length).toBeGreaterThan(200);
+    const code = ['tools/lieux/commun/siege_banque.py', 'tools/lieux/commun/boutiques_est.py', 'tools/lieux/opera/fiche.json'].map(lire).join('\n');
+    for (const v of table) expect(cite(code, v), v).toBe(false);
     for (const m of P.mats.filter(k => /^z-est/.test(k.nom))) expect(m.base).toBe('t38-vitres');
     expect(P.mats.filter(k => /^z-est/.test(k.nom)).length).toBe(3);
   });

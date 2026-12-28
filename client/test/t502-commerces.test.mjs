@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { GATES } from '../../shared/world.ts';
 import { charger, preparer } from './lieu/index.mjs';
+import { cite, fauteLigne, MARQUE } from './lieu/marques.mjs';
 
 const lire = f => fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
 const A = -0.302 * Math.PI / 180, SRC = lire('tools/lieux/commun/galerie_rivoli.py'), TABLE = lire('docs/details-rivoli-commerces.md');
@@ -33,12 +34,11 @@ describe.each(['rivoli', 'rohan'])('%s', nom => {
   });
 });
 
-it('noms inventés : chacun dans le tableau du relevé, à deux lettres au moins du vrai, qui n’est nulle part dans le code', () => {
-  const nu = s => s.normalize('NFD').replace(/[^A-Za-z0-9]/g, '').toLowerCase(), L = TABLE.split('\n').filter(l => /^\| \d/.test(l)).map(l => l.split('|').map(c => c.trim())), vus = L.map(c => nu(c[4]));
-  const loin = (a, b) => { let r = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(r[j] + 1, q[j - 1] + 1, r[j - 1] + (a[i - 1] !== b[j - 1])); r = q; } return r[b.length]; };
+it('noms : chacun dans le tableau du relevé, selon la règle de T722 ; le vrai nom d’une marque n’est nulle part dans le code', () => {
+  const nu = s => s.normalize('NFD').replace(/[^A-Za-z0-9]/g, '').toLowerCase(), L = TABLE.split('\n').filter(l => /^\| \d/.test(l)).map(l => l.split('|').map(c => c.trim())), vus = L.map(c => nu(c[4].replace(MARQUE, '')));
   const noms = [...SRC.matchAll(/^ {4}.*$/gm)].flatMap(([l]) => [...l.matchAll(/'[a-z0-9]+': \(E\((?:'([^']+)'|"([^"]+)")/g)].map(m => nu(m[1] ?? m[2]))); expect(noms.length).toBeGreaterThan(50);
   for (const n of noms) expect(vus, n).toContain(n);
-  for (const c of L) if (/[A-Z]/.test(c[3]) && c[3] !== '—') { expect(loin(nu(c[3]), nu(c[4])), `${c[3]} et ${c[4]}`).toBeGreaterThan(1); if (nu(c[3]).length > 6) expect(nu(SRC), c[3]).not.toContain(nu(c[3])); }
+  for (const c of L) if (/[A-Z]/.test(c[3]) && c[3] !== '—') { expect(fauteLigne(c[3], c[4]), `${c[3]} et ${c[4]}`).toBeNull(); if (c[3].length > 6 && !/ \(réel\)$/.test(c[4])) expect(cite(SRC, c[3]), c[3]).toBe(false); }
 });
 
 it('l’avenue plonge pour de vrai : le sol est percé, la rampe descend sous le niveau de la rue, et on n’y entre pas', async () => {
