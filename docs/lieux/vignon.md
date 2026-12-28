@@ -57,7 +57,7 @@ Paquet v7, toujours `horsJeu`. Le front est de la placette suit `MAISONS` (`PLAC
 
 ## T709 (28 déc.) : la porte de la rue de Sèze, sur la place de la Madeleine
 
-**État : `vignon` v8, `madeleine` v8, `tronchet` v21, `royale` v27. Repris par T711 (plus bas) ; `vignon` reste `horsJeu`.**
+**État : `vignon` v8, `madeleine` v8, `tronchet` v21, `royale` v27. Repris par T711 et T715 (plus bas).**
 
 - **Où elle est.** Le brief donnait (63,6 ; 655) : c'est la façade nord que la place dessinait droite, en y 662. Le relevé (cadastre et bordures de la Ville) met le front nord-est en y 672,7 et l'angle du front est en (64,5 ; 662,6) : la rue sort entre les deux. Porte en (64,5 ; 667,4), vers l'est.
 - **La place change** (`tools/lieux/commun/seze.py`, appelé par `zones_royale.py`) : la dernière maison du front nord recule de dix mètres, de x 38,7 à la rue. La maison d'avant (x 14,2 à 38,7) garde son avancée en y 662 : le relevé la met aussi en y 672,7, mais la reculer rouvre la rue Tronchet (son front est commence en y 662). Traversée du nord et ses feux décalés de 8,5 m vers l'ouest ; traversée neuve à l'entrée de la rue.
@@ -72,7 +72,7 @@ Paquet v7, toujours `horsJeu`. Le front est de la placette suit `MAISONS` (`PLAC
 
 ## T711 (28 déc.) : bouts fermés, bouche de la rue Vignon, barrières
 
-Mêmes numéros de paquets que T709 (jamais publiés) : `vignon` v8, `madeleine` v8, `tronchet` v21, `royale` v27. `vignon` reste `horsJeu`.
+Mêmes numéros de paquets que T709 (jamais publiés) : `vignon` v8, `madeleine` v8, `tronchet` v21, `royale` v27. Repris par T715.
 
 - **Devantures vraies aux bouts fermés** (`aplats.py`) : les commerces de `vignon` vus porte fermée sont construits par le même code que les autres (`Bout`, une `Devanture` appliquée sur le mur : soubassement, montants, porte, vitrine de la toile du lieu, reflet, enseigne). Les cinq de la rue de Sèze sont à la toile de `madeleine`, les deux de la porte (Exposition, Oyshana) avec leur enseigne et leurs fonds (`SZ.ENSEIGNES`, `SZ.PIECES`, 464 → 480 rangs ; à 496 le carrefour de la Madeleine passait ses 92 Mio de 17 Ko) ; de la rue Tronchet, quatre enseignes lisibles à la barrière (`style.enseignes_voisin`), les autres sans nom. Entre deux commerces, des croisées de pierre au lieu des rectangles bleus (`rez`).
 - **Bouche de la rue Vignon** : l'aire est en huit boîtes qui vont jusqu'aux murs et à la barrière ; la placette au nord de la bouche se parcourt. Le bord que la voiture tapait à 10,6 m/s n'existe plus.
@@ -87,3 +87,18 @@ Mêmes numéros de paquets que T709 (jamais publiés) : `vignon` v8, `madeleine`
 - **Trajets** (sonde, paquets photos et personnages chargés, rendu logiciel, catalogue ouvert le temps de l'essai) : à pied Tronchet, Mathurins, Godot-de-Mauroy, Sèze, place : 0 arrêt, 0 choc, 131 appels et 235 446 triangles au plus. En voiture à 25 km/h (33 au plus), place, Sèze, Vignon, Tronchet : 0 arrêt, 0 choc, 114 appels, 211 524 triangles. En voiture de Tronchet à la place : arrivée, 131 appels, 208 456 triangles, 7 touchers du pilote automatique, tous à moins de 2,4 m d'un potelet, d'un feu ou d'une barrière de trottoir dessinés (croisement Mathurins et Godot, coins de la rue de Sèze et du passage de la place). À pied au ras des façades de la rue de Sèze : 136 appels et 308 952 triangles au plus, 4 arrêts contre une corbeille, des potelets ou le mur.
 - **Limites** : les étages du bout fermé de la rue de Sèze restent au dessin de la place, plus clair et sans refends : la façade change à l'ouverture ; la vitrine de la poste (sud) n'a pas les mêmes affiches fermée et ouverte ; `madeleine` n'a plus que 496 triangles libres.
 - **Non vérifié** : iPhone, temps d'image, nuit ; `regression`, `ab`, `perf`, `multi` et vitest entier non lancés.
+
+## T715 (28 déc.) : corrections de la relecture, le lieu entre dans le jeu
+
+**État : `vignon` v9, `madeleine` v9, `royale` v28, `haussmann` v20, `opera` v10. `horsJeu` retiré.** Annexes inchangées à l'octet.
+
+- **Le mur en travers de la rue des Mathurins** : `haussmann` fermait sa rue de côté à (22 ; 959) → (88 ; 976) et dessinait aussi la façade nord. `vignon` est seul propriétaire à l'ouest de x 88,4 : `style.bouts_sans`, `fronts_au_voisin` et un pan de fermeture (78,3 ; 979,8) → (88,4 ; 976) tourné vers le boulevard. Le reste du bout, très vu du boulevard par le jour entre x 78 et 145, garde ses maisons (`haussmann.md`, « T715 »). `repli-murs` de `haussmann` et `repli-mur` de `havre` (rue Vignon, x 39,7, y 794 à 829) : `remplace` de `vignon` ; ils se voient du coin ouest de `haussmann`, donc ils restent dans les paquets et partent quand `vignon` est montré.
+- **Essai général** (`t715-murs`, aide `lieu/murs-voisins.mjs`) : toutes les paires du catalogue, un point tous les 25 cm, à plus de 60 cm du bord de l'aire et hors des solides. Sur l'état d'avant : `haussmann` 297 points, `havre` 130, `opera` 143 dans `vignon` ; 0 après. Les cas anciens des autres lieux sont une liste nommée, plafonnée au compte du jour ; un cas disparu doit quitter la liste.
+- **Rue de Sèze, porte fermée** (`seze.py`) : mêmes rythmes de fenêtres (dessin 0 au lieu de 2 pour les maisons blondes) et balcons filants aux hauteurs de `vignon` (7,4 m, puis 13,3 ou 16,3), six triangles chacun, sur les fronts vus de la place. La pierre reste un peu plus claire et sans refends au rez-de-chaussée.
+- **Deux devantures vertes sans nom** (nord de la rue de Sèze, x 49 à 57) : c'est l'Exposition qui les occupe, seconde façade vitrée (`europe2`) ; le relevé met son entrée du 28 en x 55. La fente de ciel en (54,4 ; 672,4) était entre ces deux devantures : partie avec elles.
+- **Notables** : marquises de verre aux hôtels des Vignes, Céruléen, de l'Équerre d'Or et Orvaline ; auvent de toile rayé au Sylvestre, dont le relevé ne dit que « porte vitrée » (la toile est supposée). Mosaïque d'abeilles au sol devant la porte du Rucher d'Antan ; Les Senteurs de l'Ubaye ont un mur de flacons.
+- **Enseignes** : Chez Tatave (1,03 de contraste), La Belle Assiette (1,43), La Mangouste, Comptoir du Riz, Le Choisi, Le Fleuret reteints ; plus aucune sous 2,5 (essai).
+- **Vitrines répétées** : 39 restaurants et cafés avaient le même mur et les mêmes tables. Ceux qui n'ont pas de décor à eux en prennent un de cinq, à tour de rôle le long de leur trottoir (`AMBIANCES`), sans pièce nouvelle dans la feuille. Le nord de la rue Vignon n'y est pas : `tronchet` montre ces vitrines porte fermée, elles changeraient à l'ouverture.
+- **Trottoirs** : corbeilles à 0,5 m de la bordure (1,6 avant, au milieu du passage) ; le potelet (65 ; 962,9) est ôté. La terrasse de la rue Godot est au trottoir est, en (89 ; 886), pas en (82 ; 885) : quatre chaises, leur devant libre.
+- **Un jour de dix mètres sur le vide**, au nord-est du croisement Mathurins et Godot, vu sans `haussmann` : fermé par deux travées (`FLANCS`).
+- **Piège** : l'ordre de `LISTE` choisit la place des portes ; une boutique ajoutée au milieu les décale toutes. Ajouter à la fin.

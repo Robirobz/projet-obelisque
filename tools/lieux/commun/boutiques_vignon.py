@@ -221,7 +221,8 @@ CONSOLES = ((135.9, 672.7), (131.2, 692.5), (123.4, 728.2), (114.7, 770.2), (105
 # Angles d'immeuble hors des fronts du relevé, qu'on voit pourtant de l'aire : (de, à, corniche, dessin), le dehors à droite du sens, repère de la place.
 # L'angle arrondi de l'îlot au sud de la rue de Sèze, sur le débouché vers la place de la Madeleine, n'avait pas de front : le noyau de l'immeuble s'y voyait
 # nu, une dalle beige unie de 20 m de haut depuis (70 ; 668) en regardant vers l'est. Deux pans d'une travée percée, à la corniche du front voisin.
-FLANCS = (((96.1, 662.9), (92.6, 662.6), 19.9, 2), ((92.6, 662.6), (90.3, 659.6), 19.9, 2))
+# T715 : et le jour de dix mètres au nord-est du croisement Mathurins et Godot, qui montrait le vide quand `haussmann` n'est pas chargé.
+FLANCS = (((96.1, 662.9), (92.6, 662.6), 19.9, 2), ((92.6, 662.6), (90.3, 659.6), 19.9, 2), ((78.3, 979.8), (86.9, 977.0), 19.9, 2))
 # T672 : le front est de la placette, sur la rue Tronchet, s'écarte de l'axe de la rue Vignon de plus de 3 m : `rue_de` ne le reconnaissait pas et il gardait
 # deux maisons tirées au sort (dont une d'enduit blanc) ; son milieu, repère de la place. Il suit `MAISONS` : l'immeuble d'angle blond, puis la poste.
 PLACETTE = (21.25, 895.6)
@@ -296,9 +297,11 @@ class Boutiques(BL.Boutiques):
         """Au-dessus de la porte d'un hôtel et de son nom, qu'il ne cache pas du trottoir d'en face : marquise de verre, ou auvent de toile à lambrequin."""
         zh = min(getattr(F.R, 'glace', 3.1), H - 0.8); z = zh + min(0.68, H - zh - 0.12) + 0.12; m = (s0 + s1) / 2; a, b = max(s0 + 0.1, m - demi), min(s1 - 0.1, m + demi)
         if genre == 'verre': F.marquise(a, b, z); return
-        c, clair, d1, q = (96, 28, 36), (226, 216, 190), 1.25, F.q
-        F.plat(a, b, 0.05, d1, z + 0.42, c, z1=z + 0.08); F.plat(a, b, 0.05, d1, z + 0.4, teinte(c, 0.8), False, 1.0, z1=z + 0.06); F.pan(a, b, z - 0.14, z + 0.08, d1, c); F.pan(a, b, z - 0.14, z - 0.1, d1 + 0.006, clair)
-        for s, g in ((a, -1), (b, 1)): F.E.rel([q(s, 0.05, z + 0.42), q(s, d1, z + 0.08), q(s, d1, z - 0.14)], (F.t[0] * g, F.t[1] * g, 0), c)
+        d1, q, n = 1.3, F.q, max(5, round((b - a) / 0.38) | 1); c = (112, 26, 36)
+        for k in range(n):                                                         # bayadère : une laize sur deux claire, la toile et son lambrequin
+            u, v, t = a + (b - a) * k / n, a + (b - a) * (k + 1) / n, (c, (232, 222, 198))[k % 2]; F.plat(u, v, 0.05, d1, z + 0.42, t, z1=z + 0.06); F.pan(u, v, z - 0.2, z + 0.06, d1, t)
+        F.plat(a, b, 0.05, d1, z + 0.4, teinte(c, 0.8), False, 1.0, z1=z + 0.04)
+        for s, g in ((a, -1), (b, 1)): F.E.rel([q(s, 0.05, z + 0.42), q(s, d1, z + 0.06), q(s, d1, z - 0.2)], (F.t[0] * g, F.t[1] * g, 0), c)
         F.E.couverts.append([q(*v, 0)[:2] for v in ((a, 0), (a, d1), (b, d1), (b, 0))])
 
     def seuil(self, F, s0, s1):
