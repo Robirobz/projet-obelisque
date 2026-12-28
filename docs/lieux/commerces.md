@@ -79,6 +79,7 @@ Même commerce, même nom partout (Paulino et Prêt à Grignoter servent deux fo
 - **`haussmann`**. Vitrine profonde : Zarabelle, Jadis Sports, Pop Kermesse. Enseigne propre : Les Thés de Rosalie, Bosquet, Manguier, Paulino, Guirlande, Venchetto, Adelias, Galeries Fayolette Gourmet. Le reste en devanture teintée.
 - **`opera`** (fait, T569). Vitrine profonde : Fayolette Maison, Fayolette Gourmet. Enseigne propre : Henri & Mila, Étamine, Séphirine. Le reste en devanture teintée. Siège de banque : Société Généreuse.
 - **`havre`**. Vitrine profonde : Helmia, Le Lynx Volant, Croquignole, Frénac, Burger Marquis. Enseigne propre : Paulino, Carolombe, Morganelle, Mandarine, Frénac, Buffet du Havre, À la Ville d'Alençon, Verres & Co, Grande Pharmacie, Brasserie Morillard, Starbrick Coffee. Le reste en devanture teintée.
+- **`malesherbes`** (T584). Vitrine profonde : Tesselia, Pinson et Pinson, Maison Rozier, Nicodème, Octave Germain, Hôtel Faucheval, Vinvolt, franc panier, Capeline, La Nacre Noire. Les autres et leurs teintes : `details-malesherbes.md` ; lignes : `boutiques_malesherbes.py`.
 - **`augustin`**. Vitrine profonde : Aroma-Sphère, Nicodème, La Compagnie des Songes, Renaudot, Caves Anselme. Enseigne propre : Damarine, Grand'Optique, Bomperche, Le Major Poivre, Le Chien Bleu, Brasserie Réglisse, Le Grand Triolet, Affleury, L'Arche Rousse, Maison de l'Anneau, Voisinage, Café Augustelle, Monoprune, Maison de la Couette, L'Escampille, Pharmacie. Le reste en devanture teintée.
 
 ## L'essai de trois devantures

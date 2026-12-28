@@ -2,7 +2,7 @@
 le style de la fiche. `rue` : rue de pierre ordonnée ; `boulevard` : large avenue plantée, terrasses, immeubles séparés ; `jardin`.
 Deux jeux de textures, jamais ensemble (24 Mo) : `pierre` (façades de l'atlas, platanes) et `parc` (feuillage et pavillons découpés).
 Les monuments, œuvres et détails signature restent à la main (docs/lieux/fiche.md)."""
-import json, math, os
+import importlib, json, math, os
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -277,6 +277,8 @@ class Brouillon:
             for sa, sb, q in M:
                 e = max(2, min(bas, self.etages(q))); n = max(1, round((sb - sa) / 24.0))
                 m += [(sa + (sb - sa) * k / n, sa + (sb - sa) * (k + 1) / n, FC.haut_maison(e), (q * 7 + k * 5 + graine[i]) % 3) for k in range(n)]
+            for fx, fy, tenues in self.st.get('maisons_fixes', []):               # T672 : les maisons d'un front du relevé tenues à la main (milieu du front à 2 m près, repère du jeu) : celles que le voisin dessine au même endroit
+                if math.dist((fx, fy), j((x0 + x1) / 2, (y0 + y1) / 2)) < 2.0: return [(float(a_), float(b_), float(h_), int(d_)) for a_, b_, h_, d_ in tenues]
             a = dessins.get(i) or []; m = [(*v[:3], int(w[3])) for v, w in zip(m, a)] if len(a) == len(m) and all(abs(p_ - q_) < 0.05 for v, w in zip(m, a) for p_, q_ in zip(v[:3], w[:3])) else m
             for k in range(1, len(m)) if self.st.get('voisines_distinctes') else ():      # T651 : deux maisons qui se touchent n'ont jamais le même dessin
                 if m[k][3] == m[k - 1][3]: d_ = (m[k][3] + 1) % 3; m[k] = (*m[k][:3], (d_ + 1) % 3 if k + 1 < len(m) and m[k + 1][3] == d_ else d_)
@@ -530,6 +532,7 @@ class Brouillon:
         ch = L(p.chaussee); pave = L(p.ruban([(r['l'], p.largeur(r) + 3) for r in p.rues if r.get('surface') in ('sett', 'paving_stones', 'cobblestone')])) & ch
         if 'paves' in self.st:
             X, Y = self.rl.jeu(Fe.x, Fe.y) if self.rl else (Fe.x, Fe.y); pave = ch & (Y >= self.st['paves'][0]) & (Y <= self.st['paves'][1]) & (np.abs(X) < 15 if self.rl else True)   # T389 : en mètres du jeu, dans l'axe de la porte
+        if 'paves_lieu' in self.st: pave = ch & (Fe.y >= self.st['paves_lieu'][0]) & (Fe.y <= self.st['paves_lieu'][1])      # T596 : lieu en biais, en mètres de son repère
         Fe.rgb[ch] = SR.ENROBE; Fe.masque[ch] = (0, 0, 255, 0); Fe.rgb[pave] = SR.PAVE; Fe.masque[pave] = (255, 0, 0, 0)
         if 'dalles_grises' in self.st: SR.dalles_grises(Fe, p, L, ch, self.st['dalles_grises'])
         for r in p.rues:
@@ -728,6 +731,7 @@ class Brouillon:
             if rangs := BO.BOUTIQUES[cle]['terrasse']:
                 m = next((m for m in self.G_ if m[4] * g < -0.9 and min(m[1], m[3]) < (a + b) / 2 < max(m[1], m[3]) and abs(m[0]) < self.st.get('fronts_large', 16.0) + 4), None)
                 if m is None: continue      # T616 : pas de front droit derrière ce café (pan coupé d'une rue de côté)
+                if self.st.get('sieges'): GAR.GT.terrasse(self, (m[0] + m[2]) / 2, (a + b) / 2, -g, 0.0, b - a, rangs); continue      # T706 : chaises en vrais sièges
                 x = (m[0] + m[2]) / 2; F, s, q = self.boite(math.pi if g < 0 else 0.0)(x, (a + b) / 2); Commerces(F, s, q).terrasse(0.0, 1, -(b - a) / 2 + 0.7, (b - a) / 2 - 0.7, None, rangs); self.pris += [(x - g * 1.4, k, 1.5) for k in np.arange(a, b + 0.1, 1.5)]
         for x, y, nx, ny, l, rangs in self.BO.tables if self.BO else []:
             if self.st.get('sieges'): GAR.GT.terrasse(self, x, y, nx, ny, l, rangs); continue      # T624 : chaises en vrais sièges
@@ -954,7 +958,7 @@ class Brouillon:
         porte = lambda x, y: self.rl and abs((x - self.porte[0]) * self.porte[2] + (y - self.porte[1]) * self.porte[3]) < 4.5 or self.passe(x, y) or any(abs(b) < 9 and abs(a) < 18 for v in self.voisins() if v.get('front_ici') for a, b in [VS.Porte(v['nom']).lieu(*self.rl.jeu(x, y))])      # T455 : ou le front que ce voisin dessine jusqu'à la porte
         ouverte = lambda x, y: any(a < x < c and b < y < e for a, b, c, e in self.st.get('sans_fermeture', []))      # T625 : la porte d'un enfant au bout d'un bras de l'aire, que sa barrière ferme
         loin = lambda x, y: self.rl or p.profondeur(x, y) > 6
-        mure = lambda x, y: any(dist((x, y), m[:2], m[2:4]) < (0.8 if self.rl else 0.75 if self.fronts else 0.5) for m in self.murs_sol) or any(u - 0.85 <= x <= w + 0.85 and v - 0.85 <= y <= z + 0.85 for u, v, w, z in p.hub)
+        mure = lambda x, y: any(dist((x, y), m[:2], m[2:4]) < (self.st.get('mure', 0.8) if self.rl else 0.75 if self.fronts else 0.5) for m in self.murs_sol) or any(u - 0.85 <= x <= w + 0.85 and v - 0.85 <= y <= z + 0.85 for u, v, w, z in p.hub)
         for a, b in zip(c, c[1:] + c[:1]):
             L = math.dist(a, b); n = ((b[1] - a[1]) / L, -(b[0] - a[0]) / L); m = max(1, int(L / 0.25)); deb = der = None
             for i in range(m + 1):
@@ -1001,8 +1005,9 @@ class Brouillon:
     def rendre(self):
         nom = self.nom; self.avant = RA.avant(nom); self.civils = set(); self.forces = {}; self.OP = None; self.dessines = []; self.rangees = []; self.troncs_voisins = []; self.arbres_parent = [c[:2] for c in VS.copies(self.st['repli']['nom'], 'platanes')] if isinstance(self.st.get('repli'), dict) and self.st['repli'].get('fronts') else []; self.murs_sol, self.ombres_poly, self.barres, self.vertes, self.G_, self.socles = [], [], [], [], [], {}
         self.V = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); self.EM, self.profonds = GM.Etal(self.V, self.O), []
-        if 'boutiques' in self.st: CF.inscrire(self.st['boutiques'])               # T651 : les commerces que la fiche décrit elle-même
-        self.BO = (BL if self.st.get('boulevard') else BO).Boutiques(ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4) if self.rl else self.F, self.O, self.st['commerces'], any(v['genre'] == 'passage' for v in self.st.get('volumes', [])), [q[-1] for v in self.st.get('volumes', []) for q in v.get('arcades', [])]) if 'commerces' in self.st else None      # T557 : un lieu en biais garde leur relief à part, son parent ne le reprend pas (voisin.py)
+        bt = self.st.get('boutiques')                                            # T651 : les commerces que la fiche décrit elle-même (table) ; T586 : ou le module du lieu (nom)
+        if isinstance(bt, dict): CF.inscrire(bt)
+        self.BO = (importlib.import_module(bt) if isinstance(bt, str) else BL if self.st.get('boulevard') else BO).Boutiques(ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4) if self.rl else self.F, self.O, self.st['commerces'], any(v['genre'] == 'passage' for v in self.st.get('volumes', [])), [q[-1] for v in self.st.get('volumes', []) for q in v.get('arcades', [])]) if 'commerces' in self.st else None      # T557 : un lieu en biais garde leur relief à part, son parent ne le reprend pas (voisin.py)
         if 'vitrines' in self.st: boutiques_garnier.calmer(self.BO, *self.st['vitrines'])      # T624
         if self.jeu == 'pierre': self.FA.BO = self.BO                             # un parc n'a pas de maisons
         if self.BO and 'glace' in self.st: self.BO.glace = self.st['glace']
@@ -1120,7 +1125,8 @@ class Brouillon:
                 continue
             if l < 12 or not axe: continue
             m = ((x0 + x1) / 2, (y0 + y1) / 2); o = self.porte if axe is not axes[0] else (s['x'], s['y']); travers = lambda x, y: (x - o[0]) * axe[1] - (y - o[1]) * axe[0]; T = travers(*m)
-            if self.rl and abs(T) < (3.0 if R else 4.5): continue                  # la bordure d'un terre-plein (T620 : 3 m avec `garees_rangs`, la rue fait 7 m)
+            if T * self.st.get('garees_cote', T) < 0: continue                     # T587 : stationnement d'un seul côté
+            if self.rl and abs(T) < self.st.get('garees_axe', 3.0 if R else 4.5): continue    # la bordure d'un terre-plein (T620 : 3 m avec `garees_rangs`, la rue fait 7 m)
             if abs(travers(m[0] + nx, m[1] + ny)) >= abs(T): continue
             k = 1 if (u[0] * axe[0] + u[1] * axe[1]) * (1 if self.st.get('sens_unique') else T) > 0 else -1
             if R: k = -1 if u[1] > 0 else 1                                       # T620 : `garees_rangs` [côté, y0, y1] : rue à sens unique vers -y, garées dans ces rangs seulement
@@ -1128,6 +1134,7 @@ class Brouillon:
             for q in np.arange(5.0, l - 5, 7.4):
                 x, y = x0 + u[0] * q + nx * 1.05, y0 + u[1] * q + ny * 1.05; P = p.profondeur(x, y)
                 if (P > 30 or self.rl) and all(dans(x + u[0] * e, y + u[1] * e) and p.lire(p.chaussee, x + nx * 0.3 + u[0] * e, y + ny * 0.3 + u[1] * e) for e in (-2.2, 0, 2.2, 5.0 * k)) and all(math.dist((x, y), g) > 9 for g in self.passages) and (not R or any(c * x > 0 and a <= y <= b for c, a, b in R)) and not (self.profil and self.profil.reserve(x, y)): L.append((P, x, y, h))
+        L += [(y, x, y, -math.pi / 2) for x, y in self.st.get('garees_plus', [])]        # T587 : places du relevé après la dernière bordure lue
         if not L: return []
         L.sort(); n = min(self.st.get('garees_max', 44), len(L)); L = [L[int((i + 0.5) * len(L) / n)] for i in range(n)]
         return [[round(x, 2), round(y, 2), round(h, 4), int(i * 7 % 2), GARE[(i * 5) % len(GARE)]] for i, (_, x, y, h) in enumerate(L)]
@@ -1150,7 +1157,7 @@ class Brouillon:
             axe, long = ('x', self.p.x1 - self.p.x0) if self.s['nx'] else ('y', self.p.y1 - self.p.y0); o = self.p.x0 if axe == 'x' else self.p.y0; reste = m; nb = nb or self.st.get('blocs', 3 if long > 300 else 2)
             for i in range(1, nb): a, reste = trancher(reste, axe, o + long * i / nb); mailles.append(dict(nom='%s-%s%d' % (nom, base, i), mat=mat, m=a, **k)) if a.tri() else None
             if reste.tri(): mailles.append(dict(nom='%s-%s%d' % (nom, base, nb), mat=mat, m=reste, **k))
-        if self.jeu == 'pierre': mailles += self.FA.mailles(nom, (self.p.y0 + self.st.get('rangees_jusqu', self.p.y1)) / 2) if self.fronts else self.FA.mailles(nom); textures += self.FA.textures(); mats += self.FA.mats()
+        if self.jeu == 'pierre': mailles += self.FA.mailles(nom, (self.p.y0 + self.st.get('rangees_jusqu', self.p.y1)) / 2) if self.fronts and self.st.get('blocs') != 1 else self.FA.mailles(nom); textures += self.FA.textures(); mats += self.FA.mats()
         else:
             couper(self.T, 'pierre', 'vcFlatP'); couper(self.G, 'feuillage', 'z-ajoure')
             textures.append(dict(nom='atlas', l=1024, h=FE.H_AT, c=0, data=FE.atlas()[0], rep=1, aniso=4, srgb=1, type='image/webp')); mats.append(dict(nom='z-ajoure', base='ajoure', tex={'map': 'atlas'}))

@@ -2,6 +2,8 @@
 // Puis chaque règle est montrée en défaut sur une copie abîmée : d'un lieu déjà monté, on change une pièce (paquet, solides, dessin).
 import { describe, expect, it } from 'vitest';
 import { BAS, charger, controler, EAUX, EXCEPTIONS, HORS_JEU, juger, marcher, OEIL, PAS, preparer, ZONES } from './lieu/index.mjs';
+import { CHARGES_MAX } from '@shared/zones';
+import { defautsCarrefour, sousCarrefour } from './lieu/chaine.mjs';
 
 const lieux = new Map();
 for (const z of [...ZONES, ...HORS_JEU]) { const { cat, paquet } = await charger(z.nom); lieux.set(z.nom, preparer(cat, paquet)); }
@@ -37,6 +39,24 @@ function vide(k, x0, y0, r = 2) {
 }
 /** Copie dont les murs dessinés entre `x0` et `x1` sont écartés de l'axe de `d` m. */
 const ecarter = (k, x0, x1, d) => paquet(k, { mailles: k.paquet.mailles.map(m => { const a = Float32Array.from(m.att.position.a); for (let i = 0; i < a.length; i += 3) if (a[i] > x0 && a[i] < x1) a[i + 2] += Math.sign(a[i + 2]) * d; return { ...m, att: { ...m.att, position: { ...m.att.position, a } } }; }) });
+it('T607 : chaque carrefour du catalogue tient son budget avec les vrais paquets, voisins hors du jeu compris', () => {
+  const vus = [];
+  for (const z of [...ZONES, ...HORS_JEU].filter(q => q.carrefour?.length)) {
+    const v = z.carrefour.filter(n => lieux.has(n));
+    // T608 : trois voisines gardées au plus, donc chaque groupe de trois ; un lieu y est mesuré sans ce que les autres remplacent (`sousCarrefour`)
+    for (let ote = -1; ote < (v.length >= CHARGES_MAX ? v.length : 0); ote++) {
+      if (ote < 0 && v.length >= CHARGES_MAX) continue;
+      const groupe = [z.nom, ...v.filter((_, i) => i !== ote)], mesures = {};
+      for (const n of groupe) { const k = lieux.get(n), autres = groupe.filter(q => q !== n).map(q => lieux.get(q).cat);
+        const r = controler(preparer(k.cat, sousCarrefour(k.cat, k.paquet, autres)), ['budget-appels', 'budget-triangles']), t = controler(k, ['budget-textures']);
+        mesures[n] = { appels: r['budget-appels'].valeur, triangles: r['budget-triangles'].valeur, textures: t['budget-textures'].valeur }; }
+      expect.soft(defautsCarrefour({ nom: z.nom, carrefour: groupe.slice(1) }, mesures), groupe.join()).toEqual([]);
+    }
+    vus.push(`${z.nom} ${Math.min(v.length + 1, CHARGES_MAX)}`);
+  }
+  // celui du bout de la rue Tronchet est bien jugé à quatre lieux, pas ignoré faute de voisins
+  expect(vus).toContain('tronchet 4');
+});
 it('T505 : l\'exception de `carrousel` sur le Louvre lointain ne couvre pas l\'arc', () => {
   const k = lieux.get('carrousel'), seul = q => juger('carrousel', controler(q, ['raccord']), EXCEPTIONS).raccord;
   expect(seul(k).connu).toBeTruthy(); expect(seul(ecarter(k, 930, 990, 3)).ok).toBe(false);
@@ -62,6 +82,10 @@ describe('chaque règle échoue sur une copie abîmée', () => {
     echoue(paquet(K, { mailles: [...K.paquet.mailles, { ...m, tri: 60_000 }] }), 'budget-triangles');
     echoue(paquet(K, { mailles: [...K.paquet.mailles, ...Array(20).fill({ ...m, tri: 0 })] }), 'budget-appels');
     echoue(paquet(K, { gpu: 24 * 1048576 + 1 }), 'budget-textures');
+    // T706 : une texture vide
+    echoue(paquet(K, { tex: K.paquet.tex.map((t, i) => (i ? t : { ...t, h: 0, data: t.data.subarray(0, 0) })) }), 'budget-textures');
+    echoue(paquet(K, { annexes: [{ cle: 'x', x: 0, y: 0, portee: 150, octets: 400_001, gpu: 0 }] }), 'budget-annexes');
+    echoue(paquet(K, { annexes: [{ cle: 'x', x: 0, y: 0, portee: 150, octets: 0, gpu: 5 * 1048576 }], gpu: K.paquet.gpu + 5 * 1048576 }), 'budget-annexes');
     const { color, ...att } = m.att; expect(color).toBeTruthy();
     echoue(paquet(K, { mailles: [{ ...m, att }] }), 'budget-materiaux');
   });
@@ -90,7 +114,7 @@ describe('chaque règle échoue sur une copie abîmée', () => {
     echoue(monde({ solidesPaquet: [...K.monde.solidesPaquet, boite(q.x, q.y, 0.5, 0.5)] }), 'vie-solides');
   });
   it('toutes les règles ont leur copie abîmée', () => {
-    const essayees = ['marche-mur-invisible', 'marche-corps', 'marche-genou', 'marche-poches', 'solide-sans-dessin', 'marche-eau', 'porte', 'budget-octets', 'budget-triangles', 'budget-appels', 'budget-textures', 'budget-materiaux', 'raccord', 'catalogue', 'camera-pres', 'camera-derriere', 'camera-coupe', 'camera-masse', 'vie-gens', 'vie-autos', 'vie-sieges', 'vie-solides'];
+    const essayees = ['budget-annexes', 'marche-mur-invisible', 'marche-corps', 'marche-genou', 'marche-poches', 'solide-sans-dessin', 'marche-eau', 'porte', 'budget-octets', 'budget-triangles', 'budget-appels', 'budget-textures', 'budget-materiaux', 'raccord', 'catalogue', 'camera-pres', 'camera-derriere', 'camera-coupe', 'camera-masse', 'vie-gens', 'vie-autos', 'vie-sieges', 'vie-solides'];
     expect(Object.keys({ ...R, ...resultats.get('madeleine') }).sort()).toEqual(essayees.sort());
   });
 });

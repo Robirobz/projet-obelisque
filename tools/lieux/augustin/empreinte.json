@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 10,
+  "version": 13,
   "constructeur": "augustin",
   "releve": {
    "bbox": [
@@ -1101,7 +1101,95 @@
      430
     ]
    ]
-  }
+  },
+  "annexes": [
+   {
+    "voisin": "malesherbes",
+    "version": 6,
+    "coupe": {
+     "large": 19.5,
+     "marge": 0
+    },
+    "retirer": [
+     [
+      -451,
+      794,
+      -438,
+      807
+     ],
+     [
+      -439,
+      826,
+      -424,
+      840
+     ],
+     [
+      -412,
+      806,
+      -399,
+      819
+     ],
+     [
+      -426,
+      825,
+      -405,
+      840
+     ],
+     [
+      -468,
+      795,
+      -448,
+      808
+     ],
+     [
+      -426,
+      795,
+      -412,
+      808
+     ],
+     [
+      -444.82,
+      828.59,
+      12.3,
+      0.3,
+      48.3
+     ]
+    ],
+    "zone": [
+     -45,
+     0,
+     45,
+     300
+    ],
+    "sol": [
+     -20,
+     7,
+     22,
+     150
+    ],
+    "pixels": 2000,
+    "yeux": [
+     4,
+     110,
+     40
+    ],
+    "demi": true,
+    "fondre": {
+     "z-mur-ombre": "z-mur-dos"
+    },
+    "sans": [],
+    "troncs_plats": 40,
+    "barriere": [
+     -15.0,
+     18.8,
+     0.27,
+     -2.41
+    ]
+   }
+  ]
  },
- "sha256": "9232ca697cbd8690cf6957492ad456f8028ae7fcb3cba3ae9305ba483db684ff"
+ "sha256": "7121c67239f4f20082a227469a3d018ebffba76efe57163c2fd37d83d34e6255",
+ "annexes": {
+  "augustin-malesherbes-v6.txt": "c0a3c9f7132b4dbe9f3ade1ed77409f7c58ba88e50ad3c5c73df0e18ad4675f5"
+ }
 }

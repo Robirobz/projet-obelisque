@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 7,
+  "version": 8,
   "constructeur": "partage",
   "releve_de": "haussmann",
   "releve": {
@@ -269,7 +269,11 @@
      9.3
     ],
     "entiers": [
-     "z-mur-opera"
+     "z-mur-opera",
+     "z-est-soleil"
+    ],
+    "sans": [
+     "z-vitrine"
     ]
    },
    "voisin": [
@@ -306,5 +310,5 @@
    "sel": 3
   }
  },
- "sha256": "8642d02c5400bb39e4c449028b4f5751b9b841c3c9ea13495ab7aa0d519aa24c"
+ "sha256": "b25c322971a95564fb5af33b553022e6a7f26160202baa5929425f84cf850471"
 }

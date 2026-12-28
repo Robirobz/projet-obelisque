@@ -56,9 +56,9 @@ export const PROTO = 1;
 // Sans ce champ (serveur d'avant T190), la page en ligne garde toutes les sorties fermées et ne charge aucune zone.
 // 7 (T490) : les Champs-Élysées ; 8 (T499) : les lieux du Louvre, au-delà de 1 500 m ; 9 (T625) : le tour de l'Opéra Garnier ;
 // 10 (T692) : place Vendôme ; 11 (T695) : positions et gestes jusqu'à 2 500 m (`BORNE_M`), lieux des Champs-Élysées à l'Étoile. Un serveur
-// déployé avant eux disait déjà 10 en s'arrêtant à 2 000 m ; 12 (T667) : la rue d'Amsterdam et la place de Clichy
-// 13 (T650) : rues La Fayette et de Maubeuge, positions et gestes jusqu'à 3 500 m
-export const ZONES_PROTO = 13;
+// déployé avant eux disait déjà 10 en s'arrêtant à 2 000 m ; 12 (T667) : la rue d'Amsterdam et la place de Clichy ; 13 (T684) : les rues de liaison et le carrefour
+// 14 (T650) : rues La Fayette et de Maubeuge, positions et gestes jusqu'à 3 500 m
+export const ZONES_PROTO = 14;
 // T194 : les voies de la circulation que page et serveur connaissent (champ `vo` de `hello` et de `welcome`). 2 : la rue Royale tourne
 // au carrefour Saint-Honoré ; 3 (T420) : couloir d'une personne élargi, saut du coin seulement si la sortie est libre. PROTO ne bouge pas : un serveur sans ce champ fait rouler la page sur les voies d'avant, et le serveur
 // convertit les abscisses pour une page qui ne l'envoie pas.

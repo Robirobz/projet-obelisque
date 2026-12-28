@@ -5,7 +5,7 @@ import { deflateSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import { MARGE_VOILE, reculDe, voilee } from '../src/zones/recul';
 import * as THREE from 'three';
-import { admettre, AIRES, AIRES_V, boiteAire, nomPaquet, PLACE, sansMurs, ZONES } from '@shared/zones';
+import { admettre, AIRES, AIRES_V, boiteAire, nomPaquet, PLACE, sansMurs, ZONES, CARREFOURS } from '@shared/zones';
 import { BORNES_GRILLE, fermerZone, GRILLE, ouvrirZone, SOLIDS, STATICS, stepClosures } from '@shared/world';
 import { DEFAULT_WALKER, makeWalker, stepWalker } from '@shared/walker';
 import { spawnPoint } from '@shared/proto';
@@ -198,7 +198,7 @@ describe('moteur', () => {
     expect(z('bois')).toBeUndefined(); expect(GRILLE.cible).toBe(0);
     // B548 : la pièce de la place est cachée, le maillage de la zone du même nom ne l'est pas
     expect(scene.getObjectByName('royale-murs').visible).toBe(false); expect(scene.getObjectByName('zone-royale-royale-murs').visible).toBe(true);
-    pasZones(t += DT, 0, 0, 0, 0, false, true, 0); expect(scene.children.length).toBe(avant);
+    pasZones(t += DT, 0, 0, 0, 0, false, true, []); expect(scene.children.length).toBe(avant);
     // T280 : la rue occupée (voiture laissée, promeneur, autre joueur) ne peut pas se fermer : le jardin ouvre quand même, à côté
     await jouer(0, 140, Infinity, 150); expect(etat('royale')).toBe('ouverte');
     mobiles = [1]; await jouer(75, 0, Infinity, 150);
@@ -216,7 +216,7 @@ describe('moteur', () => {
     mobiles = []; await jouer(75, 0, Infinity, 3);
     expect([etat('royale'), etat('tuileries')]).toEqual(['repos', 'ouverte']); expect(viesOuvertes()[0] === jardin, 'jardin 3').toBe(true);
     expect(scene.getObjectByName('royale-murs').visible).toBe(true);
-    pasZones(t += DT, 0, 0, 0, 0, false, true, 0); expect(scene.children.length).toBe(avant);
+    pasZones(t += DT, 0, 0, 0, 0, false, true, []); expect(scene.children.length).toBe(avant);
     expect(scene.getObjectByName('royale-murs').visible).toBe(true);
     vi.unstubAllGlobals();
   });
@@ -225,8 +225,10 @@ describe('moteur', () => {
     vi.stubGlobal('location', { search: '?zonebase=http://essai/', protocol: 'http:' }); vi.stubGlobal('document', { baseURI: 'http://essai/' });
     vi.stubGlobal('fetch', async u => (packs[u.split('/').pop()] ? new Response(packs[u.split('/').pop()]) : new Response('', { status: 404 })));
     brancherZones({ scene, renderer: { initTexture() {}, compileAsync: async () => {} }, camera: new THREE.PerspectiveCamera(), veille() {} });
+    // sans le carrefour : il garderait la rue Royale tant que la porte de la rue Tronchet est proche (T608), et ce cas est la rue partie seule
+    const groupe = CARREFOURS[ZONES.indexOf(M)].splice(0);
     let t = 0; const mur = () => scene.getObjectByName('royale-murs').visible, vus = new Set();
-    const jouer = async (y, n) => { for (let i = 0; i < n; i++) { t += DT; pasZones(t, 0, y, 0, 0, true, false, 0, Infinity); imageZones(false); vus.add(mur()); stepClosures([], DT); await new Promise(r => setTimeout(r, 1)); } };
+    const jouer = async (y, n) => { for (let i = 0; i < n; i++) { t += DT; pasZones(t, 0, y, 0, 0, true, false, [], Infinity); imageZones(false); vus.add(mur()); stepClosures([], DT); await new Promise(r => setTimeout(r, 1)); } };
     const etats = () => ['royale', 'madeleine'].map(n => etatZones().find(z => z.nom === n).etat);
     await jouer(140, 100); await jouer(425, 100); expect(etats()).toEqual(['dedans', 'ouverte']); expect(mur()).toBe(false);
     // au nord de la place, la rue est libérée : la Madeleine, elle, est toujours là, et la rue lointaine de la place reste cachée
@@ -234,8 +236,9 @@ describe('moteur', () => {
     expect(ZONES.filter(sansMurs).map(z => z.nom)).toEqual(['carrousel', 'galerie']);
     const socle = new THREE.Mesh(new THREE.BoxGeometry(4, 4, 4), new THREE.MeshBasicMaterial()); socle.name = 'socle-essai'; scene.add(socle); scene.updateMatrixWorld(true);
     vus.clear(); await jouer(600, 60); expect(socle.layers.isEnabled(0)).toBe(true); await jouer(660, 100); expect(socle.layers.isEnabled(0)).toBe(true); expect(etats()).toEqual(['repos', 'dedans']); expect([...vus]).toEqual([false]);
-    pasZones(t += DT, 0, 0, 0, 0, false, true, 0); expect(mur()).toBe(true);
+    pasZones(t += DT, 0, 0, 0, 0, false, true, []); expect(mur()).toBe(true);
     vi.unstubAllGlobals();
+    CARREFOURS[ZONES.indexOf(M)].push(...groupe);
   }, 20000);
   it('T288 : dans la rue, ce que ses murs cachent de la place sort de la couche dessinée, et y revient', async () => {
     const R = ZONES[0], scene = place(), camera = new THREE.PerspectiveCamera();
@@ -247,7 +250,7 @@ describe('moteur', () => {
     vi.stubGlobal('fetch', async () => new Response(paquet(R, [])));
     brancherZones({ scene, renderer: { initTexture() {}, compileAsync: async () => {} }, camera, veille() {} });
     let t = 1000;
-    const jouer = async (x, y, n, ferme = false) => { for (let i = 0; i < n; i++) { t += DT; pasZones(t, x, y, 0, 0, !ferme, ferme, 0, Infinity); imageZones(false); await new Promise(r => setTimeout(r, 1)); } };
+    const jouer = async (x, y, n, ferme = false) => { for (let i = 0; i < n; i++) { t += DT; pasZones(t, x, y, 0, 0, !ferme, ferme, [], Infinity); imageZones(false); await new Promise(r => setTimeout(r, 1)); } };
     const vues = () => [loin, mobile, axe, haute].map(m => m.layers.test(camera.layers));
     camera.position.set(0, 2.9, -100); await jouer(0, 140, 150);
     expect(etatZones()[0].etat).toBe('ouverte'); expect(ecranZones().fixes).toBeGreaterThanOrEqual(4);

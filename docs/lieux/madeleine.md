@@ -67,3 +67,44 @@ Paquet v3 (v2 : T563, vélos sortis des paquets). Trente emplacements, mêmes ou
 
 Paquet v5. Pignons taillés (`tronchet.md`, T571). Les cinq épiceries de l'ouest avaient le même fond de boîtes : casiers à vin, banc de glace, velours paon, boîtes à thé, bocaux. L'ascenseur du métro (60,3 ; 630,4), une boîte grise nue, a montants, verre fumé, portes et bouton d'appel ; il reste opaque.
 Mesuré (`lieu.mjs`) : 2 004 464 octets (1 460 790 téléchargés), 39 appels, 21,5 Mio ; 55 755 triangles au pire.
+
+## T601, porte du boulevard Malesherbes (27 déc.) : pas fini
+
+Paquet v6 : la géométrie de v5, les indices rangés autrement (`coupes`), et une annexe `madeleine-malesherbes-v1.txt` (`moteur.md`, « Gate annexes »).
+
+- **La coupe** : ce qui passe la porte (x -64,3) dans le débouché, de y 497,4 à 562,9, et au nord ce qui est à l'ouest de x -79,6 : façades sans relief, sol, houppiers, Tesselia et Samsonnet, l'église lointaine, les chaînes. 3 581 triangles rangés ; 6 solides de chaînes ôtés (`coupe.marge` 0 : ils bordaient l'aire sans y être). Le pan coupé du sud reste à la place.
+- **L'annexe** : barrière de 69 m, vue lointaine tirée du paquet `malesherbes` (sol, volumes, murs au soleil et à l'ombre, houppiers, Saint-Augustin au bout par `repli` et `fin`) : 357 648 octets sur 400 000, 3,92 Mio sur 4, 8 937 triangles, 7 maillages. Sa construction prend 8 min (la `zone` va jusqu'à l'église, à 600 m).
+- **Carrefour** `["royale", "malesherbes"]` : la porte du boulevard est à 94 m de celle de la rue Royale, en vue. **Il retient la rue Tronchet** (`malesherbes.md`, « T601 », reste 1).
+- **Contrôle rouge** : `budget-triangles` 61 129 sur 60 000 (les volumes de l'annexe font 5 424 : monter `pixels` ou ôter des pièces) ; `budget-appels` 46 sur 40 (la règle additionne les vues de remplacement des trois voisins, 7, 8 et 7 maillages, que le jeu ne dessine pas avec leurs lieux : exception à décider, ou ranger `loin-tronchet-*` en bouts coupés des maillages de même matériau, sept appels de moins, ce qui demande au moteur un bout coupé sans annexe) ; `marche-corps` 3 cases (non situées).
+- Un carrefour prend trois voisins : avec `vignon` la place en aura quatre.
+
+## T609, porte du boulevard Malesherbes : contrôle vert avec une exception (27 déc.)
+
+Paquet v6 inchangé, annexe `madeleine-malesherbes-v2.txt`.
+
+- **Triangles** : 61 129 → 56 548 au pire (94 %). L'annexe plantait un tronc à chacun des 602 potelets du boulevard (`malesherbes.md`, « T609 ») : ses volumes passent de 5 424 à 849 triangles. Annexe : 331 524 octets (83 %), 3,92 Mio, 7 maillages (754, 849, 101, 207, 272, 873 et 1 300 triangles pour la barrière).
+- **`marche-corps`** : 0 case. Les 3 cases étaient un de ces faux troncs, en (-64,5 ; 497,0), dans l'aire de la place.
+- **Appels : 46, exception écrite** (`exceptions.mjs`, décision de `rues-liaison.md`). 39 du paquet et 7 de l'annexe ; rien à fondre sans changer un ton (murs au soleil et à l'ombre) ou reconstruire `royale` et `madeleine` ensemble. Condition tenue sur les vues mesurées : 76 à 110 appels, 269 252 triangles au plus (porte fermée, 4 poses), 86 et 87 appels porte ouverte.
+- La boîte `retirer` [-65,6 ; 493,5 ; -64,9 ; 497,4] de T601 ne sert plus à rien ; la retirer change la coupe, donc le paquet : à la prochaine version.
+
+## T673, annexe du boulevard v3 ; `t556-raccord` (27 déc.)
+
+Paquet v6 inchangé à l'octet, annexe `madeleine-malesherbes-v3.txt` (331 528 octets, 4 356 triangles), refaite sur `malesherbes` v6.
+
+- **`t556-raccord`, deux rouges, rien de perdu.** (1) La coupe de T601 taille le sol de la place au plan de la porte du boulevard (x -64,3), aussi au nord du débouché (ce qui est à l'ouest de x -79,6) : la vue lointaine de `royale` v26, bâtie avant, garde ces triangles entiers. Un triangle de 455 m² ((-38,6 ; 516,1), (-30,4 ; 526,2), (-84,8 ; 570,2)) échappait à la dispense de l'essai, écrite pour y 493 à 563,5 ; la place le dessine en trois morceaux de même aire (454,98 m²), dont un dans le bout fermé. L'essai juge maintenant par recouvrement, où que ce soit : un triangle de la vue absent de la place n'est admis que si des triangles de la place, même matériau, même plan, le couvrent en 78 points ; témoin : sans le bout fermé, le recouvrement manque. `royale` n'est pas reconstruite : sa vue montre la même surface. (2) « expected 0 to be 6 » : les six solides de chaînes en travers du débouché, ôtés exprès par T601 ; l'essai attend qu'aucun solide n'y soit, et que les chaînes restent dessinées dans le bout fermé. Somme des solides des deux paquets : 276.
+- **Voitures garées en travers du débouché** : `malesherbes.md`, « T673 », reste 1. À corriger ici (trottoir ouest d'un seul tenant).
+
+## T678, trottoir ouvert au débouché du boulevard : `madeleine` v7 (27 déc.) ; boucle en voiture PAS FINIE
+
+Paquet v7 (2 004 348 octets, 95,6 % ; v6 : 2 003 996), annexe `madeleine-malesherbes-v3.txt` refaite et identique à l'octet (même empreinte), `royale` v26 et `tronchet` v19 inchangés.
+
+- **Cause.** Le trottoir ouest était un seul rectangle de `sim.trottoirs` (x -64,8 à -59,3 ; y 465 à 658) : `garer` rangeait des voitures le long de toute sa bordure. Mesuré sur v6 : six voitures en travers du débouché, à 6,0 m du plan de la porte (x -58,3 ; y 500,9, 507,3, 513,5, 520,5, 541,6 et 548,0).
+- **Correction.** `style.debouches` de la fiche (`[[x, y0, y1], …]`, ici `[-64.3, 497.4, 562.9]`) : `deboucher` (`zones_madeleine.py`) ouvre dans `sim.trottoirs` le trottoir que traverse le plan x. 15 trottoirs au lieu de 14 ; les deux morceaux vont de y 465 à 497,4 et de 562,9 à 658. Le sol dessiné ne change pas : une bande de dalles et sa bordure traversent encore le débouché à l'image.
+- **Autres débouchés de la place** (`t678-debouches.test.mjs`, toutes les portes du catalogue) : rue Royale et rue Tronchet sans voiture en travers ni à moins de 1,25 m du plan d'une porte. La rue de Sèze n'a pas de porte au catalogue : non vérifié ; le trottoir est a la même forme, il lui faudra sa ligne de `debouches` avec la porte (T591), l'essai le dira.
+- **Ce que la reconstruction a changé d'autre**, les voisins ayant bougé depuis T601 : (1) `madeleine-pierre` 1 694 → 1 695 triangles : le pignon au nord du débouché (plan y 563, x -76,8 à -64,8) commence à 19,9 m au lieu de 12, `degager` (T571) le taillant autour de la façade de `malesherbes` v6 qui s'y adosse ; (2) la vue de remplacement de la rue Tronchet suit `tronchet` v19 (`loin-tronchet-murs` 184 → 198 triangles, `-murs-b` 82 → 80). Les autres maillages gardent leur nombre de triangles (sommets comparés pour `pierre` et `mobilier-no` seulement).
+- **`t556-raccord`** : la vue lointaine de `royale` v26, tirée du brouillon sans voisin, garde ce pignon entier depuis 12 m ; admis par son plan, tant que la place en garde le haut. À l'ouverture de la place, la bande de 12 à 19,9 m passe du pignon beige à la façade du boulevard, à 150 m de la rue. `royale` reconstruite pour voir : sa vue ne change pas (elle ne connaît pas `malesherbes`) et ses feuillages ne reviennent pas à l'octet ; reconstruction abandonnée.
+- **En voiture, aux touches** (sonde hors du dépôt, rendu logiciel, `zones=1&proches=0&hd=0`) : montée rue Royale (y 420), place, débouché, entrée du boulevard jusqu'à (-90 ; 539) : **aucun arrêt**, `malesherbes` déjà ouvert à l'arrivée (aucune attente à la barrière), au plus 128 appels et 189 378 triangles en (-7 ; 425). Dans le boulevard, au plus 92 appels et 142 145 triangles ; **arrêt en (-347,2 ; 752,8)** (337 m après le repère du lieu, 5,8 m à droite de l'axe : la file des voitures garées, aucun solide du paquet à cet endroit), puis le joueur est à pied et la voiture à sa place de la Concorde (27 ; -44) 14,5 s plus tard : un accident contre une voiture garée de `malesherbes`, sans doute. Non établi : si elle était sur la chaussée ou si le pilote de la sonde a serré à droite (la vue d'entrée montre deux voitures arrêtées dans les voies, vers 60 à 80 m). **Non roulé** : porte de Saint-Augustin, demi-tour, retour, rue Tronchet, à fond, à moto ; la boucle à pied n'a pas été refaite. 0 erreur de page jusqu'à l'arrêt de la sonde.
+- **La grue** : `decor.md` (« North-west crane »). `GRUE_Y` 800 → 280. Dans la bande du seuil, même pose, carte entière puis repliée : 119 à 574 pixels changent sur 184 836, contre 179 à 488 entre deux images de suite sans rien replier (5 poses, d'un trottoir à l'autre) : rien au-dessus du bruit de l'animation. Repliée en y 420 ; dessinée de la place de la Concorde.
+- **Reste** : rouler la boucle entière (voiture, à fond, moto) et la marcher ; dire ce qui a arrêté la voiture en (-347 ; 753) ; la boîte `retirer` [-65,6 ; 493,5 ; -64,9 ; 497,4] de T601, toujours là ; le sol dessiné du débouché.
+
+**Non vérifié** : iPhone, temps d'image, suite de rendu, vitest entier, la vue de la place de la Madeleine vers le boulevard (l'image « sans grue » est prise de l'entrée du boulevard), nuit, deux téléphones.

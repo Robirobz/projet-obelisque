@@ -1,6 +1,6 @@
 {
   "//": "T652. Rue La Fayette (suite, de la porte à s 311) puis rue Le Peletier jusqu'à la porte de `maubeuge1` (s 606). Dessin dans le repère de la rue La Fayette (y = la rue, x vers le sud-est) ; Le Peletier part à gauche, à 52 degrés, vers y = 198.",
-  "rang": 27,
+  "rang": 31,
   "paquet": {
     "version": 8,
     "constructeur": "croisee",
@@ -870,7 +870,7 @@
     "octetsMax": 2097152,
     "fermeture": "barriere",
     "porte": -2,
-    "proto": 13,
+    "proto": 14,
     "parent": "fayette",
     "sansPlace": 0,
     "x": 622.574,

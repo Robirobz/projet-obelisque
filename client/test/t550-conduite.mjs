@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { DEFAULT_CAR, ecartV, heurt, makeCar, rayonV, stepCar } from '@shared/car';
 import { partPermise, surBarriere } from '@shared/portes';
 import { stepClosures } from '@shared/world';
-import { nomPaquet, zoneOuverte, ZONES } from '@shared/zones';
+import { nomPaquet, paquetAnnexe, zoneOuverte, ZONES } from '@shared/zones';
 import * as Z from '../src/zones/zones';
 
 const { brancherZones, etatZones, imageZones, pasZones } = Z, portesFermees = () => Z.portesFermees();
@@ -14,7 +14,7 @@ export const DT = 1 / 60;
 export const H = { t: 100, images: 75, prix: 0.1, cout: 0, reseau: 0.5, ips: 30, enVol: 0, frein: true, roule: true, demandes: [], mobiles: [], niveau: Infinity };
 export const zone = nom => etatZones().find(z => z.nom === nom);
 /** Étapes du chantier de chaque paquet (le compte de ses `yield`, à peu près) : le prix de chacune fait durer le chantier `H.images` images. */
-const ETAPES = { royale: 2170, madeleine: 2190, tuileries: 5230, tronchet: 1510, haussmann: 1980, opera: 1910, havre: 2380, augustin: 1240, garnier: 2350, fayette: 1730,
+const ETAPES = { royale: 2170, madeleine: 2190, tuileries: 5230, tronchet: 1510, haussmann: 1980, opera: 1910, havre: 2380, augustin: 1240, garnier: 2350, fayette: 1730, malesherbes: 2300,
   // T695 : comptées une étape par image (`imageZones(true)`), le lieu seul au catalogue ; la même mesure donne 2 270 à `garnier`
   champs: 3765, rondpoint: 3389, elysees: 1101, georgev: 1092, etoile: 1677, rivoli: 2071, vendome: 2103,
   // même mesure à la fusion du 27 déc. (elle redonne 2 270, 2 103 et 1 677 à `garnier`, `vendome` et `etoile`)
@@ -25,7 +25,9 @@ const souffler = async () => { for (let i = 0; i < 3; i++) await new Promise(r =
 /** À appeler dans beforeAll, `vi` de l'essai. */
 export function brancher(vi) {
   vi.stubGlobal('location', { search: '?zonebase=http://essai/', protocol: 'http:' }); vi.stubGlobal('document', { baseURI: 'http://essai/', addEventListener() {} });
-  const packs = new Map(ZONES.map(z => [nomPaquet(z), readFileSync(new URL('../public/zones/' + nomPaquet(z), import.meta.url), 'latin1')]));
+  // T608 : les annexes aussi (T600), sinon leur porte reste close
+  const paquets = ZONES.flatMap(z => [nomPaquet(z), ...(z.annexes ?? []).map(a => nomPaquet(paquetAnnexe(z.nom, a)))]);
+  const packs = new Map(paquets.map(n => [n, readFileSync(new URL('../public/zones/' + n, import.meta.url), 'latin1')]));
   vi.stubGlobal('fetch', async u => { const nom = u.split('/').pop(), pret = H.t + H.reseau; H.demandes.push(nom); H.enVol++; while (H.t < pret) await new Promise(r => setImmediate(r)); H.enVol--; return new Response(packs.get(nom)); });
   vi.stubGlobal('DecompressionStream', undefined);
   vi.stubGlobal('createImageBitmap', async () => ({ width: 4, height: 4, close() {} }));

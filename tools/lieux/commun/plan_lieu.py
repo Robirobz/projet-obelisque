@@ -290,13 +290,18 @@ class Plan:
         n = max(2, int(math.dist(a, b) / 0.25)); r, deb = [], None
         net = getattr(self, 'fronts_net', None)                                    # T455 : boîtes où ce lieu dessine les fronts, le reste est à son voisin
         pris = getattr(self, 'murs_voisin', None)                                  # T651 : là où le paquet du voisin a déjà une façade
-        chez = lambda x, y: (net is None or any(u <= x <= w and v <= y <= z for u, v, w, z in net)) and not (pris and pris(x, y))
-        bon = lambda t: chez(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) and self.ici(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) and not any(u - 0.8 <= a[0] + (b[0] - a[0]) * t <= w + 0.8 and v - 3 <= a[1] + (b[1] - a[1]) * t <= z + 0.1 for u, v, w, z in self.hub)
+        L_ = math.dist(a, b); en = lambda t: bool(pris) and pris(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, (b[1] - a[1]) / L_, (a[0] - b[0]) / L_)
+        chez = lambda x, y: net is None or any(u <= x <= w and v <= y <= z for u, v, w, z in net)
+        def joint(ici, la):
+            """T710 : où la façade du voisin finit, entre `ici` (libre) et `la` (prise) : la nôtre commence là, sans vide."""
+            for _ in range(5): m = (ici + la) / 2; ici, la = (ici, m) if en(m) else (m, la)
+            return ici
+        bon = lambda t: not en(t) and chez(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) and self.ici(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) and not any(u - 0.8 <= a[0] + (b[0] - a[0]) * t <= w + 0.8 and v - 3 <= a[1] + (b[1] - a[1]) * t <= z + 0.1 for u, v, w, z in self.hub)
         for i in range(n + 1):
             v = bon(i / n) and (i in (0, n) or vu(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n))
-            if v and deb is None: deb = i / n
+            if v and deb is None: deb = joint(i / n, (i - 1) / n) if i and en((i - 1) / n) else i / n
             if deb is not None and (not v or i == n):
-                f = i / n if v else (i - 1) / n
+                f = i / n if v else joint((i - 1) / n, i / n) if en(i / n) else (i - 1) / n
                 if (f - deb) * math.dist(a, b) > 0.4: r.append((a[0] + (b[0] - a[0]) * deb, a[1] + (b[1] - a[1]) * deb, a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f))
                 deb = None
         return r

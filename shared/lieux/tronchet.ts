@@ -3,7 +3,7 @@ import type { ZoneCat } from '../zones';
 
 export const lieu: { rang: number; zone: ZoneCat } = { rang: 3, zone: {
   nom: "tronchet",
-  version: 18,
+  version: 20,
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
@@ -18,5 +18,7 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 3, zone: {
   parent: "madeleine",
   sansPlace: 0,
   repli: ["repli-eglise", "repli-eglise-dos", "repli-arbres", "repli-mobilier", "repli-sol", "repli-murs", "repli-murs-dos", "repli-murs-b", "repli-murs-dos-b"],
+  carrefour: ["vignon", "mathurins", "haussmann"],
   velos: [[7.72, 868.8, 3.14], [-9.21, 726.5, 3.14], [8.5, 922.8, 0.02], [7.7, 690.5, 3.14], [7.7, 691.5, 3.14], [7.7, 693.5, 3.14]],
+  annexes: [{"voisin": "mathurins", "version": 1}, {"voisin": "vignon", "version": 1}, {"voisin": "vignon", "porte": "vignon", "version": 1}],
 } };

@@ -26,19 +26,26 @@ function boite(m, x, y, hw, hh, h, a, coul) {
   quad([p(-hw, -hh, h), p(hw, -hh, h), p(hw, hh, h), p(-hw, hh, h)], [0, 1, 0]);
 }
 /** Paquet d'essai : sol, deux murs par boîte de l'aire, ses barrières et la vue lointaine de sa zone parente ; `images` textures à décoder. */
-export function paquetEssai(cat, enfants = [], mat = 'vcFlatP', images = 0) {
+export function paquetEssai(cat, enfants = [], mat = 'vcFlatP', images = 0, { pieces, coupes = {} } = {}) {
   const tableaux = []; let taille = 0;
   const ajouter = a => { const o = taille; tableaux.push(Buffer.from(a.buffer)); taille += a.byteLength; return o; };
   const mailles = [], maille = (nom, f) => { const m = { pos: [], nor: [], col: [] }; f(m); const n = m.pos.length / 3;
     mailles.push({ nom, mat, att: { position: [ajouter(new Float32Array(m.pos)), 3 * n, 3], normal: [ajouter(new Float32Array(m.nor)), 3 * n, 3], color: [ajouter(new Float32Array(m.col)), 3 * n, 3] },
-      idx: [ajouter(Uint32Array.from({ length: n }, (_, i) => i)), n], u32: true, tri: n / 3, ombre: 0, ordre: 0 }); };
+      idx: [ajouter(Uint32Array.from({ length: n }, (_, i) => i)), n], u32: true, tri: n / 3, ombre: 0, ordre: 0, ...coupes[nom] && { coupes: coupes[nom] } }); };
   // chacune juste derrière le bord de l'aire dont elle ferme la porte : 0,3 m au-delà de la porte, ou 3,8 m en deçà pour qui revient
   const barriere = (m, z, d = 0.3) => boite(m, z.x + z.nx * d, z.y + z.ny * d, 0.2, 12, 1.1, Math.atan2(z.ny, z.nx) * 180 / Math.PI, [0.6, 0.05, 0.04]);
+  // T600 : `pieces` [nom, x, y] : le paquet d'une annexe, ces seules bornes
+  if (pieces) for (const [nom, x, y] of pieces) maille(nom, m => boite(m, x, y, 12, 0.2, 1.1, 0, [0.6, 0.05, 0.04]));
+  else {
   maille('sol-essai', m => { for (const [x, y, hw, hh, a = 0] of cat.aire) boite(m, x, y, hw, hh, 0.04, a, [0.3, 0.3, 0.32]); });
   maille('mur', m => { for (const [x, y, hw, hh, a = 0] of cat.aire) { const long = hw > hh, c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180);
     for (const k of [-1, 1]) { const u = long ? 0 : k * (hw + 0.6), v = long ? k * (hh + 0.6) : 0; boite(m, x + u * c - v * s, y + u * s + v * c, long ? hw - 9 : 0.5, long ? 0.5 : hh - 9, 15, a, [0.62, 0.56, 0.45]); } } });
   if (cat.parent) { maille('porte', m => barriere(m, cat, -3.8)); maille('loin', m => boite(m, cat.x - cat.nx * 5, cat.y - cat.ny * 5, 0.5, 14, 12, Math.atan2(cat.ny, cat.nx) * 180 / Math.PI, [0.4, 0.5, 0.62])); }
+  // T582 : les portes de plus d'une paire, des deux côtés
+  for (const l of cat.liens ?? []) if (l.nom) maille(`porte-${l.avec}-${l.nom}`, m => barriere(m, l, -3.8));
+  for (const e of enfants) for (const l of e.liens ?? []) if (l.nom && l.avec === cat.nom) maille(`porte-${e.nom}-${l.nom}`, m => barriere(m, l));
   for (const e of enfants) { maille(`porte-${e.nom}`, m => barriere(m, e)); maille(`loin-${e.nom}`, m => boite(m, e.x + e.nx * 2, e.y + e.ny * 2, 0.5, 14, 12, Math.atan2(e.ny, e.nx) * 180 / Math.PI, [0.6, 0.5, 0.4])); }
+  }
   const doc = { v: 2, nom: cat.nom, version: cat.version, source: 'essai', vie: { gens: [], garees: [], mobilier: [] }, tex: Array.from({ length: images }, (_, i) => ({ nom: `image${i}`, l: 4, h: 4, c: 0, o: [ajouter(new Uint8Array(16)), 16], rep: 0, aniso: 1, srgb: 1, type: 'image/png' })), mats: [], sim: { aire: cat.aire, solides: [], trottoirs: [] }, mailles, inst: [] };
   let j = Buffer.from(JSON.stringify(doc)); while (j.length % 4) j = Buffer.concat([j, Buffer.from(' ')]);
   const tete = Buffer.alloc(8); tete.write('ZON1'); tete.writeUInt32LE(j.length, 4);

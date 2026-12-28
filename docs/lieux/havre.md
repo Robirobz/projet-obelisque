@@ -208,6 +208,39 @@ Paquet v14, dérivé directement de `havre-v13.txt` via `tools/lieux/commun/racc
 
 **Limites.** `havre` v14 atteint le plafond d'appels de dessin (40/40) et laisse 38 triangles libres : tout ajout futur devra libérer de la place.
 
+## T606, la porte de la cour de Rome vers `pepiniere` (27 déc.)
+
+Paquet v14 et annexe `havre-pepiniere-v1`. Le lien est déclaré par `pepiniere` (`pepiniere.md`, « T606 »), qui reste `horsJeu` : tant qu'il l'est, rien n'est téléchargé et le bout fermé d'aujourd'hui (barrières, deux autocars, façades à l'estime) se dessine comme avant.
+
+- **Paquet principal** : même image. Ses triangles du côté de `pepiniere` sont rangés en fin d'indices (2 739), son sol coupé net sur le partage du carrefour ; 15 solides hors de l'aire ôtés. Trois paires de maillages de même matériau fondues (`fondre_mailles` : `volumes1`, `murs-ombre-a`, `murs-a` dans leur suite) : trois appels rendus à l'annexe, au prix du tri par bloc de ces trois petits lots.
+- **Annexe** : 94 752 octets, 0,55 Mio, 2 065 triangles, 5 appels : barrière (bord sud-ouest, 17 m, et coin de la rue de Rome, 4,8 m), rue de la Pépinière et rue de Rome vues de la cour.
+- **Mesuré** (`node test/lieu.mjs havre`) : OK ; 59 382 triangles au pire (59 806 en v13), **40 appels sur 40** au pire endroit, près de la bulle (38 en v13, 43 sans les fontes), 1 986 416 octets.
+- **Limites** : plus un appel de libre. Vu de la cour, l'îlot de `pepiniere` montre un pignon aveugle là où ce paquet dessinait une façade à fenêtres (`pepiniere.md`, « T606 », à corriger avant l'ouverture de ce lieu). Quatre potelets (copies) restent dans l'embouchure de la rue de Rome. Deux travées de barrière manquaient déjà au dessin du bord sud-ouest en v13 (solides sans dessin derrière les autocars) : parties avec le bout fermé.
+
+## T671, l'îlot de `pepiniere` vu de la cour (27 déc.)
+
+Paquet v15 et annexe `havre-pepiniere-v2`, découpés du paquet v13 entier (aucun relevé, comme en T606).
+
+- **La plaque beige de T606 était notre pignon** entre les deux premières maisons du front ouest de la rue de Rome : la découpe cachait 17 m de la première (22,7 m) à l'ouverture. `annexes[pepiniere].oter`, septième contour : cette maison entière (de 0,3 m avant l'angle à 22,74 m, de 1,5 m devant à 13 m derrière). `pepiniere` la dessine (`pepiniere.md`, « T671 ») ; la suivante reste entière et son pignon ferme ce qui dépasse.
+- **Vue lointaine, porte fermée** : `zone` élargie de 20 à 70 m à droite de l'axe, pour prendre le bout de l'îlot et son front ; `pixels` 700 à 1000 pour tenir le plafond. Le faux front de gare de `pepiniere` n'y est plus (son bout fermé).
+- **Mesuré** (`node test/lieu.mjs havre`) : OK ; 59 735 triangles au pire sur 60 000 (59 382 en v14), 40 appels sur 40, 1 986 296 octets ; annexe 99 708 octets (94 752), 0,55 Mio, 2 422 triangles (2 065).
+- **Limites** : 265 triangles de libres, aucun appel. Les quatre potelets de l'embouchure de la rue de Rome restent : ôtés (`retirer`), le contrôle trouve 12 cases d'arrêt sans dessin. Pointe de l'îlot entre la rue de Rome et la rue Saint-Lazare : raccord visible, décrit dans `pepiniere.md`.
+
+## T675, la pointe entre la rue de Rome et la rue Saint-Lazare (27 déc.)
+
+Paquet v16 et annexe `havre-pepiniere-v3`, découpés du paquet v13 entier (aucun relevé, comme en T671).
+
+- **La face ouest de la pointe (29,6 m) et son comble restent à ce paquet, porte fermée comme ouverte** : la découpe en cachait la moitié sud à l'ouverture, où `pepiniere` dessinait la sienne (relief et lucarnes : le comble changeait au milieu de la face). `annexes[pepiniere].oter` : le sixième contour (tout ce qui est au sud du bord nord de la rue de Rome) est remplacé par trois, qui laissent la maison : à l'ouest de 1,2 m devant la face, à l'est de 8,6 m derrière, et entre les deux au sud d'une ligne 25 cm après son pignon sud. `pepiniere` ôte sa moitié et dessine l'angle sud en pan coupé (`pepiniere.md`, « T675 »).
+- **Mesuré** (`node test/lieu.mjs havre`) : OK ; 59 760 triangles au pire sur 60 000 (59 735 en v15), 40 appels sur 40, 1 986 264 octets ; bout fermé 2 717 triangles ; annexe 98 536 octets (99 708), 0,54 Mio, 2 421 triangles.
+- **Limites** : 240 triangles de libres, aucun appel. Porte fermée et `pepiniere` à portée, vu de la cour de Rome : l'angle sud de la pointe (le pan de `pepiniere`) manque à la vue lointaine et un triangle flotte à sa droite ; cause et piste dans `pepiniere.md`, « T675 ».
+
+## T684, fusion de `main` : paquet v17 (27 déc.)
+
+`main` (v14, raccord `lazare`) et les rues de liaison (v14 à v16, porte vers `pepiniere`) partaient tous deux du v13. **v17 = le v14 de `main`, redécoupé par les annexes** (`lieu.py havre --annexes`) : les deux raccords sont là. Deux fontes de plus (`murs-dos-a` dans `-b`, `boutiques-relief` dans `volumes2`) rendent les deux appels que `lazare` a pris ; `annexe.py` perdait la première fonte quand un maillage en recevait deux (corrigé). La section « Raccord avec `lazare` » ci-dessous donne les chiffres du v14.
+
+- **Mesuré** (`check --lieu havre`, puis `lieu.mjs havre`) : OK ; 1 984 360 octets (95 %), 40 appels sur 40, 59 916 triangles sur 60 000 (84 de libres), 21,2 Mio ; annexe `havre-pepiniere-v3` inchangée (98 536 octets).
+- **Limites** : plus un appel ni, à 84 près, un triangle de libre. Pas regardé en image ni sur iPhone. `raccord_lazare.py` lit un v13 qui n'est plus au dépôt : trace seulement.
+
 ## T668b, corrections groupées et `lazare` dans la chaîne (27 déc.)
 
 Livré : `havre` v17, `amsterdam` v10, `clichy` v9, `haussmann` v18, `augustin` v10 (deux tours, mêmes octets pour chacun, sauf la dernière retouche d'`amsterdam`, bâtie une fois ; `havre` v17 rebâti derrière elle, mêmes octets). `raccord_lazare.py` tourne maintenant à chaque construction (`style.lazare`).

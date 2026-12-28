@@ -17,12 +17,15 @@ import { lieu as havre } from './havre';
 import { lieu as lazare } from './lazare';
 import { lieu as louvre } from './louvre';
 import { lieu as madeleine } from './madeleine';
+import { lieu as malesherbes } from './malesherbes';
+import { lieu as mathurins } from './mathurins';
 import { lieu as maubeuge1 } from './maubeuge1';
 import { lieu as maubeuge2 } from './maubeuge2';
 import { lieu as maubeuge3 } from './maubeuge3';
 import { lieu as maubeuge4 } from './maubeuge4';
 import { lieu as opera } from './opera';
 import { lieu as peletier } from './peletier';
+import { lieu as pepiniere } from './pepiniere';
 import { lieu as quai } from './quai';
 import { lieu as rivoli } from './rivoli';
 import { lieu as rohan } from './rohan';
@@ -31,6 +34,7 @@ import { lieu as royale } from './royale';
 import { lieu as tronchet } from './tronchet';
 import { lieu as tuileries } from './tuileries';
 import { lieu as vendome } from './vendome';
+import { lieu as vignon } from './vignon';
 
 export const LIEUX: ZoneCat[] = [
   amsterdam,
@@ -50,6 +54,7 @@ export const LIEUX: ZoneCat[] = [
   lazare,
   louvre,
   madeleine,
+  malesherbes,
   maubeuge1,
   maubeuge2,
   maubeuge3,
@@ -64,4 +69,10 @@ export const LIEUX: ZoneCat[] = [
   tronchet,
   tuileries,
   vendome,
+].sort((a, b) => a.rang - b.rang).map(l => l.zone);
+
+export const HORS_JEU: ZoneCat[] = [
+  mathurins,
+  pepiniere,
+  vignon,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);

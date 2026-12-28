@@ -369,8 +369,10 @@ export function decalagePanorama(x: number, z: number, demiL: number, demiH: num
   return [Math.sign(x) * Math.max(0, Math.abs(x) - demiL), Math.sign(z) * Math.max(0, Math.abs(z) - demiH)];
 }
 /** T442 : la grue du nord-ouest, qui suit la caméra comme tout l'horizon, se dressait juste au-dessus de l'horloge de la gare
- *  Saint-Lazare. Passé `GRUE_Y` (rue Tronchet, où les façades la cachent déjà), sa carte est repliée sur un point. */
-export const GRUE_Y = 800;
+ *  Saint-Lazare. Passé `GRUE_Y`, sa carte est repliée sur un point. T678 : 800 (rue Tronchet) laissait la grue à moins de 200 m dans l'axe
+ *  du boulevard Malesherbes, vue de la place de la Madeleine. Le seuil est dans la rue Royale, avant le carrefour Saint-Honoré : ses murs
+ *  cachent la carte entière d'un trottoir à l'autre (`t252.test.ts`), donc rien ne saute à l'écran. Sur la place (y ≤ 172) rien ne change. */
+export const GRUE_Y = 280;
 export function plierGrue(g: THREE.BufferGeometry, z: number): void {
   const q = g.userData.grue as { debut: number; sommets: number[]; cachee: boolean }, cacher = -z > GRUE_Y - (q.cachee ? 3 : 0);
   if (cacher === q.cachee) return;

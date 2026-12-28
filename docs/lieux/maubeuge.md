@@ -6,7 +6,7 @@ Aucun code de jeu écrit. Repère du jeu en mètres. Tracés : relevé api.opens
 
 | Sujet | Verdict | Preuve ; correction |
 |---|---|---|
-| Contrôles du serveur | corrigé (T650) | `BORNE_M` 3 500 (`shared/zones.ts`) : positions et escalade (bornée à 1 200 m jusque-là). `ZONES_PROTO` 13 : `proto: 13` aux six lieux (`main` a pris 9 à 12). Redéployer le serveur à la main une fois les lieux sur `main` |
+| Contrôles du serveur | corrigé (T650) | `BORNE_M` 3 500 (`shared/zones.ts`) : positions et escalade (bornée à 1 200 m jusque-là). `ZONES_PROTO` 14 : `proto: 14` aux six lieux (`main` a pris 9 à 13). Redéployer le serveur à la main une fois les lieux sur `main` |
 | Instantané réseau | tient | `shared/instantane.ts` : centimètres en entiers de longueur variable, borne 1e9 (`VALEUR_MAX`) |
 | Grille des marcheurs | tient | `shared/walker.ts:112-130` suit les aires ouvertes. Vers 470 × 830 = 390 000 cases ; créer le tableau : 1,7 à 5,3 ms (Node). Reconstruction entière non chronométrée |
 | Flottants, ombres | tient, sauf grain à regarder | maillages en flottants 32 bits : pas de 0,25 mm entre 2 048 et 4 096 m ; ombres et air relatifs à la caméra (`moteur.md`, « Limits looked for »). Grain du sol en `fract(sin(…))` (`client/src/decor/sol.ts:97,120`) : émulé en JS, pas de perte nette à 3 200 m ; iPhone non vérifié |

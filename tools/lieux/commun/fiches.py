@@ -21,6 +21,11 @@ def nom_paquet(nom, fiche):
     return '%s-v%d.txt' % (nom, fiche['paquet']['version'])
 
 
+def noms_annexes(nom, fiche):
+    """T600 : les fichiers des paquets annexes d'un lieu."""
+    return ['%s-%s%s-v%d.txt' % (nom, a['voisin'], '-' + a['porte'] if a.get('porte') else '', a['version']) for a in fiche['paquet'].get('annexes', [])]
+
+
 def engins(nom, fiche):
     """T563 : les places des vélos et des scooters du paquet construit (`vie.velos`, `vie.scooters`), pour le catalogue : le jeu les connaît dès le départ."""
     f = os.path.join(SORTIE, nom_paquet(nom, fiche))
@@ -43,15 +48,21 @@ def verifier_chaine(tous):
         for b in c['aire']:
             if len(b) not in (4, 5): raise SystemExit('%s : une boîte de `aire` a 4 nombres, ou 5 avec son angle en degrés : %s' % (nom, b))
         if not (c.get('carte') or {}).get('noms'): raise SystemExit('%s : `catalogue.carte.noms` manque : le vrai nom du lieu et son point, écrits sur la carte du joueur' % nom)
-        # T500 : les liens, portes de plus vers d'autres lieux ; une seule par paire, déclarée d'un seul côté
+        # T500 : les liens, portes de plus vers d'autres lieux ; T582 : plusieurs par paire, chacune après la première avec son `nom`
         for l in c.get('liens', []):
             a = l.get('avec')
-            if set(l) != {'avec', 'x', 'y', 'nx', 'ny'}: raise SystemExit('%s : un lien a les champs avec, x, y, nx, ny : %s' % (nom, l))
+            if set(l) - {'nom'} != {'avec', 'x', 'y', 'nx', 'ny'}: raise SystemExit('%s : un lien a les champs avec, x, y, nx, ny (et nom) : %s' % (nom, l))
             if a not in tous or a == nom: raise SystemExit('%s : lien vers un lieu inconnu : %s' % (nom, a))
-            if a == p or tous[a]['catalogue'].get('parent') == nom or any(e['avec'] == nom for e in tous[a]['catalogue'].get('liens', [])) or sum(e.get('avec') == a for e in c['liens']) > 1:
-                raise SystemExit("%s : plus d'une porte avec %s" % (nom, a))
+            # toutes les portes de la paire : la parenté, puis les liens des deux côtés ; au plus une sans nom, des noms tous différents
+            paire = [e.get('nom') for e in c['liens'] if e.get('avec') == a] + [e.get('nom') for e in tous[a]['catalogue'].get('liens', []) if e.get('avec') == nom]
+            if a == p or tous[a]['catalogue'].get('parent') == nom: paire.append(None)
+            if len(set(paire)) < len(paire): raise SystemExit("%s : plus d'une porte avec %s : la première sans `nom`, chacune des autres avec le sien" % (nom, a))
             if abs(l['nx'] ** 2 + l['ny'] ** 2 - 1) > 1e-4: raise SystemExit('%s : lien vers %s : direction non normée' % (nom, a))
             if not f.get('horsJeu') and tous[a].get('horsJeu'): raise SystemExit('%s : lien vers %s, qui est hors du jeu' % (nom, a))
+        # T582 : le carrefour, voisines qui chargent ensemble (une voisine pas encore construite est permise)
+        g = c.get('carrefour', [])
+        if not isinstance(g, list) or len(g) > 4 or len(set(g)) < len(g) or nom in g or not all(isinstance(x, str) for x in g):
+            raise SystemExit('%s : `carrefour` est une liste de 4 noms de lieux voisins au plus : %s' % (nom, g))
         if p is None: continue
         if p not in tous: raise SystemExit('%s : parent inconnu : %s' % (nom, p))
         if f['rang'] <= tous[p]['rang']: raise SystemExit('%s : `rang` doit suivre celui de son parent %s (%d)' % (nom, p, tous[p]['rang']))
@@ -66,6 +77,8 @@ def generer():
     for nom, f in tous.items():
         zone = {'nom': nom, 'version': f['paquet']['version'], **f['catalogue']}
         zone.update(engins(nom, f))
+        # T600 : les paquets annexes des passages, d'après la recette de la fiche
+        if f['paquet'].get('annexes'): zone['annexes'] = [{k: a[k] for k in ('voisin', 'porte', 'version', 'portee') if k in a} for a in f['paquet']['annexes']]
         t = ENTETE % ('tools/lieux/%s/fiche.json' % nom) + "import type { ZoneCat } from '../zones';\n\n"
         for cle, e in f.get('exports', {}).items():
             t += '/** %s */\nexport const %s: %s = %s;\n' % (e['note'], cle, e['type'], _js(e['valeur']))
@@ -88,6 +101,7 @@ def generer():
 
 def empreinte(nom, fiche):
     """Note, à côté de la fiche, de quoi le paquet a été construit : la vérification (client/test/lieux.test.mjs) la compare."""
-    octets = open(os.path.join(SORTIE, nom_paquet(nom, fiche)), 'rb').read()
+    sha = lambda f: hashlib.sha256(open(os.path.join(SORTIE, f), 'rb').read()).hexdigest()
+    annexes = {f: sha(f) for f in noms_annexes(nom, fiche) if os.path.exists(os.path.join(SORTIE, f))}
     open(os.path.join(LIEUX, nom, 'empreinte.json'), 'w', encoding='utf-8').write(
-        json.dumps({'paquet': fiche['paquet'], 'sha256': hashlib.sha256(octets).hexdigest()}, ensure_ascii=False, indent=1) + '\n')
+        json.dumps({'paquet': fiche['paquet'], 'sha256': sha(nom_paquet(nom, fiche)), **({'annexes': annexes} if annexes else {})}, ensure_ascii=False, indent=1) + '\n')

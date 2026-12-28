@@ -18,6 +18,16 @@ AX = (-0.912, 0.411)
 _E = math.atan(1 / SH[2])
 VERS_SOLEIL = (-SH[0] * math.cos(_E), -SH[1] * math.cos(_E), math.sin(_E))
 
+# T602 : en dessous de ce produit (normale · soleil) une face verticale compte comme tournant le dos au soleil : ni soleil, ni ombre portée,
+# le retour chaud de la rue. 0.02 partout ; un lieu dont l'axe suit le soleil le relève (`style.rasant`, `raser`).
+DOS = 0.02
+
+
+def raser(seuil):
+    """T602 : relève `DOS` pour un lieu (rue dans l'axe du soleil). À appeler avant d'importer les pièces, comme `tourner_soleil`."""
+    global DOS
+    DOS = seuil
+
 
 def tourner_soleil(a):
     """T385 : le soleil vu d'un repère de lieu tourné de `a` radians (`repere.RepereLieu`). À appeler avant d'importer les pièces : elles
@@ -136,7 +146,7 @@ class Relief(Maille):
         m = [sum(p[i] for p in pts) / len(pts) + n[i] * 0.04 for i in range(3)]
         rgb = [x * k for x in (c if isinstance(c, list) else lin(c))]
         nl = n[0] * VERS_SOLEIL[0] + n[1] * VERS_SOLEIL[1] + n[2] * VERS_SOLEIL[2]
-        if nl > 0.02 and self.o is not None and bool(self.o.a_l_ombre(m[0], m[1], m[2])):
+        if nl > DOS and self.o is not None and bool(self.o.a_l_ombre(m[0], m[1], m[2])):
             rgb = [x * f for x, f in zip(rgb, ombre_mur(nl, self.gain))]
         self.face(pts, n, color=[rgb] * len(pts))
 
@@ -173,7 +183,7 @@ class ReliefRenvoi(Relief):
         plein = [x * k for x in (c if isinstance(c, list) else lin(c))]; col = a['color'][i:i + 3]
         if nz > 0.75:                                                            # dessus : part de soleil renvoyée
             f = [v + (p - v) * self.sol for v, p in zip(col, plein)]
-        elif nl <= 0.02 or any(abs(v - p) > 1e-9 for v, p in zip(col, plein)):
+        elif nl <= DOS or any(abs(v - p) > 1e-9 for v, p in zip(col, plein)):
             m = 1.0 if nz > -0.5 else 0.6                                        # une sous-face en reçoit moins
             # une face à l'ombre portée rejoint le niveau d'une face qui tourne le dos au soleil
             b = [1 + (r - 1) * m for r in self.renvoi]; f = [v * r for v, r in zip(col, b)]
@@ -197,7 +207,7 @@ class Murs:
         V = (lambda z: z / self.ah) if v0 is None else (lambda z: v0 + (v1 - v0) * (z - z0) / (h - z0))
         P = lambda s, z: (x0 + (x1 - x0) * s / L, y0 + (y1 - y0) * s / L, z)
         Q = lambda m, s0, za0, zb0, s1, za1, zb1: m.face([P(s0, za0), P(s1, za1), P(s1, zb1), P(s0, zb0)], n, uv=[((u0 + s0 * ku) / self.al, V(za0)), ((u0 + s1 * ku) / self.al, V(za1)), ((u0 + s1 * ku) / self.al, V(zb1)), ((u0 + s0 * ku) / self.al, V(zb0))])
-        if nx * VERS_SOLEIL[0] + ny * VERS_SOLEIL[1] <= 0.02:
+        if nx * VERS_SOLEIL[0] + ny * VERS_SOLEIL[1] <= DOS:
             Q(self.soleil, 0, z0, h, L, z0, h); return
         nc = max(1, math.ceil(L / pas)); s = np.linspace(0, L, nc + 1); zs = np.linspace(z0, h, 161)
         X = (x0 + (x1 - x0) * s / L + nx * 0.06)[:, None]; Y = (y0 + (y1 - y0) * s / L + ny * 0.06)[:, None]
