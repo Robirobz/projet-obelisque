@@ -21,4 +21,4 @@ Missing a tool: connectors (MCP servers) and skills are removed from your tools 
 
 Do not fix anything. Do not soften findings. If everything holds, say so in one line. Leave the working tree clean.
 
-Economy: chain commands in one shell call, open at most about 10 images as contact sheets or crops made with `node test/sheet.mjs`, never the same image twice, and keep scratch files in a folder of your own.
+Economy: chain commands in one shell call, open at most about 10 images as contact sheets or crops made with `node test/sheet.mjs`, never the same image twice, and keep scratch files in a folder of your own. Never wait more than 3 min 30 in one call (your cache expires at 5 minutes); write each finding in a notes file as you find it, your context is compacted near 200k.

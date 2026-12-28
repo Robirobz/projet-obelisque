@@ -26,3 +26,15 @@ Limites : le dessin est échantillonné par cases de 25 cm, les faces transparen
 
 ## Maillages à portée (T624)
 `budget-triangles` et `budget-appels` ne comptent un maillage qui a une `portee` que là où le moteur le dessine : à moins de cette distance de sa boîte (`enPortee` de `regles.mjs`, même calcul que `aPortee` de `client/src/zones/zones.ts`). Les lots de copies étaient déjà comptés ainsi.
+
+## Avant de dessiner un raccord (T716)
+`node test/lieu.mjs --raccord <parent> [--porte x,y,nx,ny] [<enfant>]`, **avant tout dessin** (5 s, sans navigateur). Il dit ce qui reste au pire point sous chaque plafond (triangles, appels, octets, téléchargés, textures), l'écart d'atlas de façades (python3, numpy, Pillow), les deux voisins à moins de 210 m de la porte, la marge à `BORNE_M` et `ZONES_PROTO`. Dernière ligne et sortie : `POSSIBLE` (0), `À ALLÉGER D'ABORD` (1, combien), `IMPOSSIBLE` (3, pourquoi) ; 2 : erreur. `--paquet <…-vN.txt>` juge une ancienne version du parent sortie de Git (sans ses annexes).
+
+Réserve demandée, médianes des raccords publiés le 28 déc. (`RESERVE`, `test/lieu/raccord-avant.mjs`) :
+
+| | Triangles | Appels | Fichier | Téléchargé | Textures |
+|---|---|---|---|---|---|
+| Parent (20 raccords : 179 à 8 161 triangles, 2 à 13 appels) | 4 000 | 6 | 62 000 | 47 000 | 0,5 Mio |
+| Enfant (sa vue du parent) | 2 400 | 5 | 55 000 | 42 000 | - |
+
+Limites : une médiane, pas un minimum (un raccord serré tient dessous : `havre` vers la rue d'Amsterdam, 2 576 triangles). La part de sol d'où un voisin reste en vue ne change pas le verdict ; rien ne remplace la marche à la porte.

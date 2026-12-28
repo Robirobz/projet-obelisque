@@ -206,7 +206,7 @@ def main():
     print('pignons nus ôtés devant une façade : %.0f m²' % degager(nom, mailles, mats))
     b64, brut = paquet(nom, z['version'], sim, vie, mailles, textures, mats, inst)
     os.makedirs(F.SORTIE, exist_ok=True); dest = os.path.join(F.SORTIE, F.nom_paquet(nom, zones[nom]))
-    open(dest, 'wb').write(b64); F.empreinte(nom, zones[nom])
+    F.ecrire(dest, b64); F.empreinte(nom, zones[nom])
     gpu = sum(t['l'] * t['h'] * (t['c'] or 4) * 4 / 3 for t in textures)
     print('écrit : %s (%d octets, %d décodés, %d maillages, %d triangles, textures %.1f Mo en mémoire graphique)' % (os.path.normpath(dest), len(b64), brut, len(mailles), sum(d['m'].tri() for d in mailles), gpu / 1048576))
     for d in mailles: print('  %-18s %-12s %6d triangles%s' % (d['nom'], d['mat'], d['m'].tri(), ' (modèle)' if d.get('modele') else ''))
