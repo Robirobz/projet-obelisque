@@ -53,7 +53,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B909 | (T593) `carrousel`: rebuild its far view of `louvre` after T594, then `tuileries` | todo | | T580 |
 | B930 | Thin basin rim crossed at its corner (`louvre`) | doing | | T580 |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
-| B883 | Closed gate of `quai`: wall and road paler than open; `carrousel`, `carree` still cut from `louvre` v4 | todo | | T580 |
+| B883 | Closed gate of `quai`: wall and road paler than open; `carrousel`, `carree` still cut from `louvre` v4 | doing | | T580 |
 | B878 | Quays: flat left-bank wall, repeated façades, small barges | todo | | T580 |
 | B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
@@ -328,6 +328,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1028 | T720b: **`havre-verre` shuts rue d'Amsterdam** at (-156 ; 1295): a façade picture you walk through, seen in the game; `pepiniere-sol` (-154 ; 1162): not seen | todo |
 | B1031 | T715: walls of a neighbour inside an open place, 27 pairs named in `t715-murs`; worst: `rohan`→`tuileries`, `royale`→`malesherbes`, `rivoli`→`carrousel`, `augustin`→`havre` | todo |
 | B1032 | T726: 151 draw calls at (58 ; 659), one pass for shop glass would save about 3; rebuild `havre` (18 old vertices, `t402`); bare horizon at the end of rue Saint-Lazare while `havre` is not loaded; a tight car turn out of rue Tronchet hits the lamp-post (8.1 ; 889) | todo |
-| B1039 | B886: `carrousel` and `quai` guard rails, same dashes (code read, not seen): same fix, +1 call | todo |
+| B1039 | B886: `carrousel` and `quai` guard rails, same dashes (code read, not seen): same fix, +1 call | doing |
 | B921 | (T714) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
