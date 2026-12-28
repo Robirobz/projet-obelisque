@@ -22,7 +22,7 @@ Lieu intérieur de la gare Saint-Lazare, **enfant de `havre`** (`parent: "havre"
 ## Enseignes et matériaux
 
 - **Aucun programme de shader nouveau** (`0` écart) : réutilisation stricte de `sol`, `t38-vitres`, `nappe-eau`, `vcFlat`, `vcMetal`.
-- **Atlas unique `1024 × 1024` (WebP)** avec police `DejaVuSans-Bold` (accents et flèches natifs, ajustement automatique de taille) : pierre appareillée, plafond à caissons, 8 grandes vitrines `256 × 176` (`PAULINO`, `STARBRICK`, `CROQUIGNOLE`, `PHARMACIE`, `FRÉNAC`, `MANDARINE`, `HELMIA`, `LYNX VOLANT`), 4 kiosques (`BILLETTERIE`, `PRESSE`, `FLEURS`, `CAFÉ DU QUAI`), tableau de départs contrasté, signalétique et cadran d'horloge. Aucune marque réelle ni logo ferroviaire.
+- **Atlas unique `1024 × 1024` (WebP)** avec police `DejaVuSans-Bold` (accents et flèches natifs, ajustement automatique de taille) : pierre appareillée, plafond à caissons, 8 grandes vitrines `256 × 176` (`PAULO`, `STARBOCKS`, `KRISPY CRÈME`, `PHARMACIE`, `FNAK`, `ORANJE`, `THÉMA`, `FRYING TIGER`), 4 kiosques (`BILLETTERIE`, `PRESSE`, `FLEURS`, `CAFÉ DU QUAI`), tableau de départs contrasté, signalétique et cadran d'horloge. Aucune marque réelle ni logo ferroviaire.
 - **Sol granit `512 × 768`** peint directement sans le motif procédural diagonal `grand` (`masque` neutre), avec bandes de guidage, joints doux, ombres des fermes et rayons de soleil passant par les trois portes ouvertes.
 - **Orientation des textures** : `_pane` aligne automatiquement l'axe `u` sur le vecteur droite du spectateur (`(-ny, nx)`), évitant tout texte en miroir sur les murs est/ouest et les parois des trémies.
 

@@ -25,7 +25,7 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 |---|---|---|---|---|---|
 | Carrefour City | *Carrouf City* | Carrefour Market | *Carrouf Market* | Carrefour Express | *Carrouf Express* |
 | Monoprix | Monopris | Monop' | Monopo' | Franprix | Franpris |
-| Biocoop | Biocoup | Naturalia | Naturalio | Nicolas | Ricolas |
+| Biocoop | Biocoup | Naturalia | Naturalio | Nicolas | Vinicolas |
 | PrimaPrix | Primapris | Mon-marché.fr | Ton-marché.fr | NOUS anti-gaspi | VOUS anti-gaspi |
 | La Vie Claire | La Vie Éclaire | Au Forum du Bâtiment | Au Forum du Bâtimant |   |   |
 
@@ -49,7 +49,8 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Copy-Top | Copy-Stop | Yvert et Tellier | Yvert et Sellier | Monceau Fleurs | Morceau Fleurs |
 | Le Carré d'Encre | Le Carré d'Ancre | Bouncewear | Bouncebear | Kinougarde | Kidougarde |
 | Kangourou Kids | Kangourous Kids | Pointcode | Pontcode | City-Locker | City-Looker |
-| Paris Story | Paris Storia |   |   |   |   |
+| Paris Story | Paris Storia | Vivre Mobile | Vivre Immobile | René Pierre | René Pierrot |
+| Bulles en tête | Billes en tête |   |   |   |   |
 
 ### Mode et lingerie
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |
@@ -66,7 +67,8 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Gérard Darel | Gérard Dorel | Iro | Miro | Falconeri | Falconerie |
 | Kujten | Kuiten | Weill | Veille | Christine Laure | Christine Faure |
 | Armand Thiery | Armand Théory | Damart | Damarre | Manoukian | Malounian |
-| Ilva | Silva | On Paris | Oh Paris |   |   |
+| Ilva | Silva | On Paris | Oh Paris | Atelier NA | Atelier NB |
+| Dégrif des stocks | Dégrif des Socks |   |   |   |   |
 
 ### Mode, chemises, extérieur
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |
@@ -82,7 +84,7 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Compose | Compote | Anthony Garçon | Anthony Garson | Indies | Andies |
 | Esthème | Esthète | Nina Kendosa | Nina Kendoza | Avedis | Avidis |
 | Franck Namani | Franck Nomani | Eden | Edenne | Stock Griffes | Stock Gaffes |
-| Saga des marques | Saga des marquis |   |   |   |   |
+| Saga des marques | Saga des marquis | smati | smarti |   |   |
 
 ### Enfants et mariage
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |
@@ -118,7 +120,7 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Dr. Martens | Dr. Martiens | Clarks | Clarke | Camper | Campeur |
 | Paraboot | Paraboat | J.M. Weston | J.M. Western | Bowen | Rowen |
 | Finsbury | Finsberry | Manfield | Mainfield | Rudy's | Ruby's |
-| Giuseppe Zanotti | Giuseppe Zenotti |   |   |   |   |
+| Giuseppe Zanotti | Giuseppe Zenotti | Sergio Bossi | Sergio Bossa |   |   |
 
 ### Montres
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |
@@ -142,7 +144,7 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Dinh Van | Dinh Vent | Pandora | Pandore | Marli | Marlin |
 | Arthus-Bertrand | Arthur-Bertrand | Martin Du Daffoy | Martin Du Daffay | KARAT Diamant Gems | KARAT Diamant Gemme |
 | Miller | Millier | Lydia Courteille | Lydia Corneille | Pascale Monvoisin | Pascale Bonvoisin |
-| Marc Deloche | Marc Deroche | Léopol | Léopold |   |   |
+| Marc Deloche | Marc Deroche | Léopol | Léopold | 58 Facettes | 58 Facéties |
 
 ### Table, maison, literie
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |
@@ -153,7 +155,8 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Sabre | Sable | Laguiole en Aubrac | Baguiole en Aubrac | Madura | Mandura |
 | Bolia | Bolida | bulthaup | bulthaupe | Cosentino | Consentino |
 | La Compagnie du Lit | La Compagnie du Nid | Maison de la Literie | Maison de la Loterie | Tempur | Tempura |
-| (Les) Coupons de Saint-Pierre | Poupons de Saint-Pierre | Draeger | Braeger |   |   |
+| (Les) Coupons de Saint-Pierre | Poupons de Saint-Pierre | Draeger | Braeger | La Boutique du Dos | La Boutique du Dodo |
+| Mister Garden | Mister Jardin |   |   |   |   |
 
 ### Beauté
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |
@@ -166,6 +169,7 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Body Minute | Body Minuit | L'Atelier du Sourcil | L'Atelier du Sourcier | L'Onglerie | L'Anglerie |
 | Dépil Tech | Dépil Teck | Franck Provost | Franck Prévost | Biguine | Béguine |
 | Joffo | Coiffo | L'Atelier Parfum | L'Atelier Parfumé | Club des Vapoteurs | Club des Vapeurs |
+| Color Forever | Color Fever |   |   |   |   |
 
 ### Optique et audition
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |
@@ -182,7 +186,7 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | McDonald's | McDonard's | Quick | Quik | Starbucks | Starbocks |
 | Paul | Paulo | Pret A Manger | Prêt à Ranger | Krispy Kreme | Krispy Crème |
 | Dunkin' | Dindin' | Brioche Dorée | Brioche Adorée | Pomme de Pain | Paume de Pain |
-| Le Pain Quotidien | Le Bain Quotidien | Planet Sushi | Plante Sushi | Pitaya | Pataya |
+| Le Pain Quotidien | Le Bain Quotidien | Planet Sushi | Plante Sushi | Pitaya | Pitayam |
 | Flam's | Flan's | Frichti | Frichto | Cojean | Cojeanne |
 | spok | spock | Lina's | Lino's | Label Ferme | La Belle Ferme |
 | Land&Monkeys | Land&Donkeys | Mongoo | Mangoo | Xing Fu Tang | Xing Fou Tang |
@@ -192,7 +196,8 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Jour | Jours | Djawa | Djava | Maître Kebabier | Maître Kebabière |
 | Noir | Noire | Chez Meunier | Chez Meunière | Ernest & Valentin | Ernest & Valentine |
 | Pizza di Loretta | Pizza di Loretto | Café di Roma | Café di Rome | Hubsy | Hubsi |
-| Latte Cisternino | Latte Cisternina | Yapoké | Yapokou |   |   |
+| Latte Cisternino | Latte Cisternina | Yapoké | Yapokou | Açai & You | Açai & Youpi |
+| Puffy Cookies | Puffin Cookies |   |   |   |   |
 
 ### Bouche
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |
@@ -207,7 +212,8 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Palais des Thés | Palais des Fées | Voisin | Voisine | Louis Roederer | Louis Rôderer |
 | The Whisky Shop | The Whisky Chop | Global Spirits | Global Esprits | Edwart | Edward |
 | Le Chat Bleu | Le Chat Bleuté | Aux Merveilleux | Aux Merveilles | Odette | Odetta |
-| Mûre | Mûres | La Varenne Versailles | La Garenne Versailles |   |   |
+| Mûre | Mûres | La Varenne Versailles | La Garenne Versailles | Pierre Oteiza | Pierre Oteizac |
+| Gontran | Goûtran |   |   |   |   |
 
 ### Restaurants, spectacles, hôtels
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |
@@ -222,6 +228,7 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Le Duplex | Le Duplexe | Hôtel Regina | Hôtel Régine | Hôtel Saint-James & Albany | Hôtel Saint-James & Albanie |
 | Hôtel Banke | Hôtel Banko | Hôtel Exe (Paris Centre) | Hôtel Axe | Austin's Saint-Lazare | Austen's Saint-Lazare |
 | New Hotel Saint-Lazare | Now Hotel Saint-Lazare | Au Pullman | Au Pulman | Océanic | Océanie |
+| Hôtel Brighton | Hôtel Brightown |   |   |   |   |
 
 ### Services, voyages, bureaux
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |
@@ -235,7 +242,8 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Wojo | Mojo | Deskeo | Deskéa | Western Union | Western Onion |
 | FedEx | FedOx | Gold Union | Gold Réunion | No Smoking Club | No Smocking Club |
 | Artcurial | Artcordial | Tajan | Trajan | Episod | Épisode |
-| ERA | ÈRE |   |   |   |   |
+| ERA | ÈRE | La Poste | La Posta | Sirius Interim | Sérius Interim |
+| Moriss Immobilier | Morisse Immobilier | Koala Pressing | Koala Dressing |   |   |
 
 Même commerce, même nom partout. Noms déjà pris par un vrai commerce, à ne pas reprendre : Herbemont, Herbelune, Payotine, Bolinette, Morgane, Tempora, Maillon, Kenzou, La Malletterie, Damaris, Clerks, Burger Baron, Heima, Prêt à Goûter, Prêt à Croquer, Le Comptoir du Malt, Mariella, L'Échappée, L'Arceau, Le Mirador, Le Moussaillon.
 
@@ -251,8 +259,8 @@ Même commerce, même nom partout. Noms déjà pris par un vrai commerce, à ne 
 - **`haussmann`**. Vitrine profonde : Zaza, JP Sports, Pop Smart. Enseigne propre : Les Thés d'Émilie, Blocage, Mangue, Paulo, Guerlaine, Vinchi, Adadas, Lafayotte Gourmet. Le reste en devanture teintée.
 - **`opera`** (fait, T569). Vitrine profonde : Lafayotte Maison, Lafayotte Gourmet. Enseigne propre : H&N, Étame, Séphola. Le reste en devanture teintée. Siège de banque : Société Généreuse.
 - **`havre`**. Vitrine profonde : Théma, Frying Tiger, Krispy Crème, Fnak, Burger Kinq. Enseigne propre : Paulo, Carole, Morgon, Oranje, Fnak, Café Le Saint-Lazare, La Ville d'Argentan, Drings&Co, Grande Pharmacie, Brasserie Morillard, Starbocks. Le reste en devanture teintée.
-- **`malesherbes`** (T584). Vitrine profonde : Testa, Pinel & Pinelle, Louis Rôderer, Ricolas, Anthony Garson, Hôtel Faucon, VinFaste, Franpris, Chapel, La Perle Noire. Les autres et leurs teintes : `details-malesherbes.md` ; lignes : `boutiques_malesherbes.py`.
-- **`augustin`**. Vitrine profonde : Aroma-Zen, Ricolas, La Compagnie du Nid, Renaud, Augé. Enseigne propre : Damarre, GrandOptimal, Éric Bombard, Le Colonel Moutarde, Le Chat Bleuté, Brasserie Pastis, Triadou Haussmann, Affleloup, L'Arcade, Maison du Diamant, Voisine, Café Saint-Augustin, Monopris, Maison de la Loterie, L'évasion, Pharmacie. Le reste en devanture teintée.
+- **`malesherbes`** (T584). Vitrine profonde : Testa, Pinel & Pinelle, Louis Rôderer, Vinicolas, Anthony Garson, Hôtel Faucon, VinFaste, Franpris, Chapel, La Perle Noire. Les autres et leurs teintes : `details-malesherbes.md` ; lignes : `boutiques_malesherbes.py`.
+- **`augustin`**. Vitrine profonde : Aroma-Zen, Vinicolas, La Compagnie du Nid, Renaud, Augé. Enseigne propre : Damarre, GrandOptimal, Éric Bombard, Le Colonel Moutarde, Le Chat Bleuté, Brasserie Pastis, Triadou Haussmann, Affleloup, L'Arcade, Maison du Diamant, Voisine, Café Saint-Augustin, Monopris, Maison de la Loterie, L'évasion, Pharmacie. Le reste en devanture teintée.
 
 ## L'essai de trois devantures
 Roi Artus, Étamine et Sérénade, rue Tronchet côté ouest, y 831 à 856, posées dans la page qui tourne ; rien n'en reste dans Git.
@@ -290,7 +298,7 @@ Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le bou
 **« Société Généreuse » : nom validé par le propriétaire le 27 déc.** (siège de banque du boulevard Haussmann, `opera`).
 
 ## Ordre conseillé (T557)
-1. **Tronchet** : fait (T553). Prêt à Grignoter et Venchetto, au-delà de y 960, sont dans `haussmann` (T570).
+1. **Tronchet** : fait (T553). Prêt à Ranger et Vinchi, au-delà de y 960, sont dans `haussmann` (T570).
 2. **Havre** : fait (T557).
 3. **Royale et Madeleine** : faits (T566). Aucune photo plus récente trouvée.
 4. **Haussmann** (ouest) et **Augustin** : faits (T570) ; l'est du boulevard est T569, dans `opera`.
@@ -298,11 +306,11 @@ Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le bou
 
 ## Maubeuge nord (`maubeuge3`, T712, 27 déc.)
 
-État des noms (B1011) : ✓ cherché sur le web (27 déc.), aucun commerce de ce nom et de ce métier relevé ; (métier) nom de métier, rien à chercher ; (repris) nom déjà en jeu ; **sans marque : pas cherché** (B962, budget de recherches épuisé ; y compris des remplaçants de B962). Le registre des marques (INPI) n'est pas accessible aux robots : tout reste à y vérifier à la main.
+État des noms (B1011) : ✓ cherché sur le web (27 déc. ; 28 déc. pour T722), aucun commerce de ce nom et de ce métier relevé ; (métier) nom de métier, rien à chercher ; (repris) nom déjà en jeu ; **sans marque : pas cherché** (B962, budget de recherches épuisé ; y compris des remplaçants de B962). Le registre des marques (INPI) n'est pas accessible aux robots : tout reste à y vérifier à la main.
 
 T655, étape 3 (27 déc.) : les 33 noms sans marque de `maubeuge3` (ce tableau et la fin de celui de `maubeuge2`, depuis le n° 57 impair et le n° 76 pair) cherchés sur le web, 41 recherches (nom et métier seuls), puis marqués ✓. Sept remplacés : Bistrot du Toucan (un bistrot « Le Toucan » à Saint-Germain-en-Laye, un autre à Paris) devient Bistrot du Tamanoir ; La Griffe Nacrée (un salon de manucure « Griffe » à Paris) devient La Nacre Mutine ; Le Tarbouche Bleu (des restaurants « Le Tarbouche » hors de France) devient Le Zaatar Funambule ; La Cardamome Bleue (« Cardamome Café », restaurant indien à Paris) devient Le Fenugrec Rieur ; Café de l’Alambic (plusieurs cafés et bars « L'Alambic »), Pizza Mandoline (« La Mandoline », pizzeria à Grenoble) et Hôtel Maison Mirabelle (« Mirabelle », hôtel-restaurant à Langres) deviennent des noms de métier, leurs remplaçants cherchés ayant eux aussi un homonyme (Café du Watt Joyeux : une chaîne de cafés « Joyeux » ; Pizza du Grillon Ténor : des pizzerias « Le Grillon » ; Hôtel Maison Reinette : « Maison Rinette » à Dijon). Le théâtre du carrefour (`notables.json`) aurait pour nom Théâtre du Sextant Rieur ✓ ; il n'est pas dessiné (hors du cadre). Non posés dans le paquet v3, faute de pièces de vitrine ou de place au budget : fleuriste (L’Atelier Renoncule), cycles (Turin-Nice), les agences d'emploi et d'intérim, Le Linteau Bleu, Immobilière du Phare Rond, Antenne Colibri, Coiffure Mauve, le café du n° 65 (aucun front tourné vers l'axe à sa place), Le Cabas Rebondi, la garde d'enfants, les locaux sans nom ; le code de la route et l'auto-école (n° 89 et 91) sont au-delà de la porte de `maubeuge4`.
 
-Source : OpenStreetMap (date du dernier passage), numéros rapprochés de la base d'adresses de la ville (à un numéro près). T714 : deux devantures vues sur Panoramax (85 et 104, 2026-10) ; **les autres non vues** (aucune photo lisible), teintes à relever. Noms : Croisette Ville et Parisette viennent de « Maubeuge sud » ; état des autres ci-dessous. Frénac vient du tableau ci-dessus.
+Source : OpenStreetMap (date du dernier passage), numéros rapprochés de la base d'adresses de la ville (à un numéro près). T714 : deux devantures vues sur Panoramax (85 et 104, 2026-10) ; **les autres non vues** (aucune photo lisible), teintes à relever. Noms : Carrouf City et Franpris comme à « Maubeuge sud », Café Fnak d'après la table unique.
 
 | N° | Position, côté | Activité, donnée | Réel | Jeu | Doute |
 |---|---|---|---|---|---|
@@ -319,7 +327,7 @@ Source : OpenStreetMap (date du dernier passage), numéros rapprochés de la bas
 
 ## Maubeuge sud (T711, 27 décembre 2026)
 
-État des noms (B1011) : ✓ cherché sur le web (27 déc.), aucun commerce de ce nom et de ce métier relevé ; (métier) nom de métier, rien à chercher ; (repris) nom déjà en jeu ; **sans marque : pas cherché** (B962, budget de recherches épuisé ; y compris des remplaçants de B962). Le registre des marques (INPI) n'est pas accessible aux robots : tout reste à y vérifier à la main.
+État des noms (B1011) : ✓ cherché sur le web (27 déc. ; 28 déc. pour T722), aucun commerce de ce nom et de ce métier relevé ; (métier) nom de métier, rien à chercher ; (repris) nom déjà en jeu ; **sans marque : pas cherché** (B962, budget de recherches épuisé ; y compris des remplaçants de B962). Le registre des marques (INPI) n'est pas accessible aux robots : tout reste à y vérifier à la main.
 
 T653 (27 déc.) : les 32 noms propres de `maubeuge1` restés sans marque cherchés sur le web (40 recherches, nom et métier seuls), aucun commerce de ce nom relevé. Un remplacé : « La Feuille Somnolente » (une boutique du même métier porte à Paris un nom bâti de même) devient « L’Herbier Somnolent », cherché à son tour. Restent sans marque les noms de `maubeuge2` (après la Friperie solidaire).
 
@@ -378,14 +386,14 @@ Vus et absents du tableau :
 | 18 (838,1816) | beauté | Rêve d'Orient | Rêve d'Orient (réel) |
 | 9b (823,1833) | immobilier, chaîne | Century 21 | Century 22 (repris) |
 | 9b (822,1843) | immobilier, chaîne | Foncia | Fonzia (repris) |
-| 20 (848,1836) | mobilier ergonomique | La Boutique du Dos | La Boutique du Dos (réel) |
+| 20 (848,1836) | mobilier ergonomique | La Boutique du Dos | La Boutique du Dodo ✓ |
 | 20 (852,1841) | téléphonie | MBG Mobile | MBG Mobile (réel) |
 | 22 (855,1847) | agence immobilière | AGC | Agence (métier) |
 | 22 (861,1854) | pressing | Pressing - Laverie | Pressing (métier) |
 | 24 (860,1858) | primeur | Primeur Éthique | Primeur Éthique (réel) |
 | 11 (838,1872) | épicerie bio, chaîne | Biocoop | Biocoup (repris) |
 | 24 (865,1859) | librairie | La Petite Découverte | La Petite Découverte (réel) |
-| 11 (849,1878) | immobilier | Moriss Immobilier | Moriss Immobilier (réel) |
+| 11 (849,1878) | immobilier | Moriss Immobilier | Morisse Immobilier ✓ |
 | 26 (873,1876) | voyages, chaîne | Selectour | Sélectout (repris) |
 | 11b (854,1886) | animalerie | C4V | C4V (réel) |
 | 11b (856,1887) | téléphonie | Repaire Phone | Repaire Phone (réel) |
@@ -409,7 +417,7 @@ Vus et absents du tableau :
 | 46 (966,2042) | pharmacie | (pharmacie) | Pharmacie (métier) |
 | 46 (978,2062) | café | Odette & Aimé | Odette & Aimé (réel) |
 | 35 (964,2080) | soin | Centre dentaire Smile Only | Centre dentaire (métier) |
-| 35 (977,2096) | billards, baby-foot | René Pierre | René Pierre (réel) |
+| 35 (977,2096) | billards, baby-foot | René Pierre | René Pierrot ✓ |
 | 50 (995,2084) | immobilier | César & Brutus | César & Brutus (réel) |
 | 52 (999,2089) | restaurant | Sushi Boubou | Sushi Boubou (réel) |
 | 52 (1003,2093) | couture | Au Fil d'Amel (broderie, vu) | Au Fil d'Amel (réel) |
@@ -438,7 +446,7 @@ Vus et absents du tableau :
 | 62 (1082,2189) | motos | City Bikes | City Bikes (réel) |
 | 51 (1072,2208) | beauté | L'Atelier de Beauté | L'Atelier de Beauté (réel) |
 | 62 (1088,2196) | intérim | Sopratec | Intérim (métier) |
-| 53 (1078,2215) | intérim, chaîne | Sirius Interim | Sirius Interim (réel) |
+| 53 (1078,2215) | intérim, chaîne | Sirius Interim | Sérius Interim ✓ |
 | 74 (1096,2205) | restauration rapide | Gang Nam | Gang Nam (réel) |
 | 55 (1085,2222) | coiffeur | Hoji | Hoji (réel) |
 | 74 (1101,2211) | épicerie | Saisonniers | Saisonniers (réel) |
@@ -448,7 +456,7 @@ Vus et absents du tableau :
 | 57 (1093,2233) | jeu d’évasion | You have Sixty Minutes | You have Sixty Minutes (réel) |
 | 78 (1112,2223) | café | Léandrés | Léandrés (réel) |
 | 57 (1097,2238) | plombier | Le Plombier Royal | Le Plombier Royal (réel) |
-| 78 (1115,2229) | restauration rapide | Açai & You | Açai & You (réel) |
+| 78 (1115,2229) | restauration rapide | Açai & You | Açai & Youpi |
 | 59 (1102,2242) | caviste | Âme et Esprit du Vin | Âme et Esprit du Vin (réel) |
 | 80 (1121,2232) | restaurant | Bistrot Paco | Bistrot Paco (réel) |
 | 80 (1129,2238) | banque : nom neutre | Banque Populaire | Banque (métier) |
@@ -462,7 +470,7 @@ Vus et absents du tableau :
 | 84 (1178,2301) | fleuriste | Le Studio Adonis Paris | Le Studio Adonis Paris (réel) |
 | 63 (1163,2317) | beauté | Paris 09 | Paris 09 (réel) |
 | 65 (1165,2321) | coiffeur | (salon) | Coiffure Mauve (métier) |
-| 84 (1183,2307) | boulangerie, chaîne (Banette) | Ammy | Ammy (réel) |
+| 84 (1183,2307) | boulangerie (farine Banette) | Ammy | Ammy (réel) |
 | 65 (1169,2324) | boucherie | Boucherie Charcuterie | Boucherie (métier) |
 | 65 (1170,2327) | confiserie | Sous les Amandiers | Sous les Amandiers (réel) |
 | 65 (1176,2333) | café | L'Energie | L'Energie (réel) |
@@ -494,7 +502,7 @@ Vus et absents du tableau :
 | 79 (1278,2454) | hôtel | Hôtel de Maubeuge | Hôtel de Maubeuge (réel) |
 | 100 (1302,2448) | intérim | Mapil Intérim | Intérim (métier) |
 | 81 (1285,2461) | massage | Nadis Spa | Nadis Spa (réel) |
-| 100 (1307,2455) | pressing | Koala Pressing | Koala Pressing (réel) |
+| 100 (1307,2455) | pressing | Koala Pressing | Koala Dressing ✓ |
 | 81 (1291,2469) | local sans nom au relevé | — | (devanture sans enseigne) (métier) |
 | 102 (1312,2462) | coiffeur | Makéda | Makéda (réel) |
 | 83 (1296,2477) | immobilier | Rew Immobilier | Rew Immobilier (réel) |
@@ -504,9 +512,9 @@ Vus et absents du tableau :
 | 102 (1326,2473) | café-tabac | Le Balto | Le Balto (réel) |
 
 ## La Fayette et Le Peletier (T715, 27 déc. 2026)
-Futurs `fayette` (jusqu'à s 311) et `peletier`. Qui est là : OpenStreetMap du 27 déc. (dates de passage surtout vides ou 2025-2026), non recoupé sur le web ; devantures vues sur Panoramax (juillet 2024 et 2025) côté La Fayette seulement. G = nord-ouest, D = sud-est ; s depuis la porte d'`opera`. Noms repris : Henri & Mila, Monoprune, Galeries Fayolette. Remplacés par B1011 (un homonyme relevé ou nom trop courant) : Le Régent, Le Jasmin, La Tablée, La Loggia, La Galettière, La Cagette, Fin de Série, Allô Portable, La Sacoche, La Cascatelle, Douze Heures, Intérim Santé, Bel Écho (deux commerces le portaient ; il reste à VivaSon, maubeuge sud) ; « Miche Dorée » (boulangerie de Montréal) l'avait été par T651. Par T652 (étape 3, 20 recherches) : La Grange aux Oies (deux restaurants de ce nom) et L’Olivette Gourmande (un restaurant « L’Olivette » à Marseille) ; les 18 noms propres de `peletier` sont cherchés. Banques, pharmacies, bâtiments publics : nom de métier.
+Futurs `fayette` (jusqu'à s 311) et `peletier`. Qui est là : OpenStreetMap du 27 déc. (dates de passage surtout vides ou 2025-2026), non recoupé sur le web ; devantures vues sur Panoramax (juillet 2024 et 2025) côté La Fayette seulement. G = nord-ouest, D = sud-est ; s depuis la porte d'`opera`. Noms repris : H&N, Monopris, Galeries Lafayotte. Banques, pharmacies, bâtiments publics : nom de métier.
 
-État des noms (B1011) : ✓ cherché sur le web (27 déc.), aucun commerce de ce nom et de ce métier relevé ; (métier) nom de métier, rien à chercher ; (repris) nom déjà en jeu ; **sans marque : pas cherché** (B962, budget de recherches épuisé ; y compris des remplaçants de B962). Le registre des marques (INPI) n'est pas accessible aux robots : tout reste à y vérifier à la main.
+État des noms (B1011) : ✓ cherché sur le web (27 déc. ; 28 déc. pour T722), aucun commerce de ce nom et de ce métier relevé ; (métier) nom de métier, rien à chercher ; (repris) nom déjà en jeu ; **sans marque : pas cherché** (B962, budget de recherches épuisé ; y compris des remplaçants de B962). Le registre des marques (INPI) n'est pas accessible aux robots : tout reste à y vérifier à la main.
 
 | s ; côté (x, y) | N° | Métier | Réel | Jeu |
 |---|---|---|---|---|
@@ -523,10 +531,10 @@ Futurs `fayette` (jusqu'à s 311) et `peletier`. Qui est là : OpenStreetMap du 
 | 136-143 D (513,1218) | | restaurants | Gandhi Jis ; Midi 12 | Gandhi Jis (réel) ; Midi 12 (réel) |
 | 142 G (494,1243) | | hôtel | Excelsior | Hôtel Excelsior (réel) |
 | 150 G (504,1245) | | jeux | Le Damier de l'Opéra | Le Damier de l'Opéra (réel) |
-| 156 D (526,1232) | | téléphones | Vivre Mobile | Vivre Mobile (réel) |
+| 156 D (526,1232) | | téléphones | Vivre Mobile | Vivre Immobile ✓ |
 | 157-164 (509,1250 ; 532,1238) | | café ; restaurant | The Family ; À Côté | The Family (réel) ; À Côté (réel) |
 | 172 D (538,1244) | | vêtements | Bruno Saint-Hilaire | Bruno Saint-Hilare (repris) |
-| 181 D (543,1251) | | déstockage | Dégrif des stocks | Dégrif des stocks (réel) |
+| 181 D (543,1251) | | déstockage | Dégrif des stocks | Dégrif des Socks ✓ |
 | 181 G (525,1268) | | supérette | Monop' | Monopo' (repris) |
 | 205, 224 G (542,1285) | | pharmacies | Lafayette ; Haggiac | Pharmacie (métier) |
 | 209-212 G (544,1289) | 11 La Fayette | restauration rapide | Malatang Chenpanpan ; Krêp | Malatang Chenpanpan (réel) ; Krêp (réel) |
@@ -543,17 +551,17 @@ Futurs `fayette` (jusqu'à s 311) et `peletier`. Qui est là : OpenStreetMap du 
 | 438 G (699,1457) | | restaurant (bandeau blanc) | Wowcrab | Wowcrab (réel) |
 | 446 G (704,1463) | | salle des ventes | Leducq | Leducq (réel) |
 | 464-482 G (720,1480) | 37-39 La Fayette | restaurant ; vide | Mûre ; (ex Long & Tee) | Mûres (repris) ; vide (métier) |
-| 510 D (771,1495) | | tailleur | Atelier NA | Atelier NA (réel) |
+| 510 D (771,1495) | | tailleur | Atelier NA | Atelier NB ✓ |
 | 536-545 D (770,1535) | 43 La Fayette | restauration | Med'eat ; Pizza di Loretta ; Dayz | Med'eat (réel) ; Pizza di Loretto (repris) ; Dayz (réel) |
-| 537-548 G (740,1535) | | restauration, cordonnier | Label Ferme ; Gontran ; Kisoro Sushi ; Cordonnier | La Belle Ferme (repris) ; Gontran (réel) ; Kisoro Sushi (réel) ; Cordonnier (métier) |
-| 553 D (761,1544) | | beauté | Color Forever | Color Forever (réel) |
+| 537-548 G (740,1535) | | restauration, cordonnier | Label Ferme ; Gontran ; Kisoro Sushi ; Cordonnier | La Belle Ferme (repris) ; Goûtran ✓ ; Kisoro Sushi (réel) ; Cordonnier (métier) |
+| 553 D (761,1544) | | beauté | Color Forever | Color Fever ✓ |
 | 567 D (770,1562) | | restauration | mongoo | Mangoo (repris) |
 | 581 D (757,1573) | 38 Le Peletier | supérette | PrimaPrix | Primapris (repris) |
 | 586 G (733,1573) | | administration | DRAC Île-de-France | plaque lisse (métier) |
 | 621 D (748,1611) | | reprographie | Copy-Top | Copy-Stop (repris) |
 | 622 G (730,1610) | | restauration | Goutu | Goutu (réel) |
 | 625 G (729,1613) | | opticien | Krys | Kriss (repris) |
-| 628 D (748,1619) | | librairie de BD | Bulles en tête | Bulles en tête (réel) |
+| 628 D (748,1619) | | librairie de BD | Bulles en tête | Billes en tête ✓ |
 | 635-637 G (720,1622) | | bar, restauration, serrurier | Le Monaco ; district cooking ; artisan | Le Monaco (réel) ; district cooking (réel) ; Serrurier (métier) |
 
 ## amsterdam (T616, T618, T622, 27 déc.) : relevé ; 58 commerces dessinés (T622)
@@ -566,7 +574,7 @@ Ordre et position d'après OSM ; « vue MM/AA » : lu sur une photo (T618, vues 
 |---|---|---|---|
 | 0 | Grand hôtel de Normandie | Grand hôtel de Normandie (réel) | OSM seul |
 | -9 | La Ville d'Argentan (brasserie) | La Ville d'Argentan (réel) | photo 10/26 de `details-havre.md` ; passée de `havre` à ce lieu (T668b), le mur étant à lui |
-| 14 | La Poste | La Postille | OSM seul ; T668b : le vrai nom et ses couleurs étaient à l'écran. Jaune paille et bleu ardoise, aucun logo ; recherche web du 27 déc. : aucun commerce de ce nom trouvé, registre INPI à vérifier à la main |
+| 14 | La Poste | La Posta | OSM seul ; jaune paille et bleu ardoise, aucun logo (T668b) ; registre INPI à vérifier à la main |
 | 26 | Okaïdi | Okapi | vue 07/26 |
 | 37 | King Jouet | King Jouer | vue 07/26 |
 | 42 | Deskeo | Deskéa (bureaux) | OSM seul |
@@ -579,7 +587,7 @@ Ordre et position d'après OSM ; « vue MM/AA » : lu sur une photo (T618, vues 
 | 107 | Hôtel Phileas | Hôtel Phileas (réel) | OSM seul |
 | 114 | Austin's Saint-Lazare | Austen's Saint-Lazare | OSM seul |
 | 120 | L'Atlantique | L'Atlantique (réel) | vue 07/26 (brasserie noire) |
-| 124 | Éphèse, ERA | Éphèse, ERA (réel) | OSM seul |
+| 124 | Éphèse ; ERA | Éphèse (réel) ; ÈRE | OSM seul |
 | 183 | Pret A Manger (place, en retrait) | Prêt à Ranger | OSM seul |
 | 196 | Kiosque à journaux | Journaux | OSM seul |
 | 205 | Hôtel de Genève (en retrait) | Hôtel de Genève (réel) | OSM seul |
@@ -620,7 +628,7 @@ Ordre et position d'après OSM ; « vue MM/AA » : lu sur une photo (T618, vues 
 | 273 | Europe Vision | Europe Vision (réel) | OSM seul |
 | 279 | Hôtel Exe Paris Centre | Hôtel Axe | vue 07/26 |
 | 294 | 31 Pharmacie de l'Europe | Pharmacie | OSM seul |
-| 311 | Sergio Bossi | Sergio Bossi (réel) | vue 07/26 (rouge) |
+| 311 | Sergio Bossi | Sergio Bossa ✓ | vue 07/26 (rouge) |
 | 318 | Optical Service | Optical Service (réel) | OSM seul |
 | 323 | Yapoké | Yapokou | OSM seul |
 | 328 | Urbano Café | Urbano Café (réel) | OSM seul |
@@ -631,14 +639,14 @@ Ordre et position d'après OSM ; « vue MM/AA » : lu sur une photo (T618, vues 
 | 362 | Promotion 7 | Promotion 7 (réel) | OSM seul |
 | 370 | Poké'up | Poké'up (réel) | OSM seul |
 | 379 | Entier | Entier (réel) | vue 07/26 (vert sombre) |
-| 384 | Mister Garden | Mister Garden (réel) | vue 07/26 (store bleu) |
+| 384 | Mister Garden | Mister Jardin ✓ | vue 07/26 (store bleu) |
 | 389 | Howard's | Howard's (réel) | OSM seul |
 | 392 | Millions Bijoux | Millions Bijoux (réel) | OSM seul |
 | 395 | cordonnier (sans nom) | Cordonnerie | OSM seul |
 | 399 | Tabac Le Liège ; Demain Peut être (angle) | Tabac Le Liège (réel) ; Demain Peut être (réel) | OSM seul |
 | 411 | Le Kiosque de Paris | Journaux | OSM seul |
 
-**Vus, absents du relevé** : y -5 pair, restauration rapide Burger King (09/23, « Burger Marquis » comme au `havre`) ; vers y 270 pair, matériel médical (nom lu en partie) → « Santé Confort » ; angle de Liège, banque (logo vert, 04/26) → « Banque » ; La Grande Récré (09/23) a laissé la place à King Jouet.
+**Vus, absents du relevé** : y -5 pair, restauration rapide Burger King (09/23) → « Burger Kinq » ; vers y 270 pair, matériel médical (nom lu en partie) → « Santé Confort » ; angle de Liège, banque (logo vert, 04/26) → « Banque » ; La Grande Récré (09/23) a laissé la place à King Jouet (« King Jouer »).
 
 **Sans boutique** : aucune devanture vue sur le flanc de la gare (y 30–130) : les trois enseignes OSM y 16, 36, 57 sont sans doute à l'intérieur, à ne pas dessiner.
 
@@ -648,7 +656,7 @@ Ordre et position d'après OSM ; « vue MM/AA » : lu sur une photo (T618, vues 
 
 ## Rue d'Amsterdam haute et place de Clichy (T617)
 
-OSM, relevé du 27 décembre 2026. **Façades et enseignes non relevées une à une** (brasserie et banques aperçues sur Panoramax). T621 : dessinés autour de la place et dans la rue à partir de 185 m (`commun/clichy.py`, `ENSEIGNES`) ; sous 185 m, rien encore (budget). Cherchés sur le web le 27 déc. (T621), aucun commerce du même genre trouvé : Brasserie Vauplaine, La Roxane, Petite Sicile, Librairie des Deux Rives, Mangoustan ; en une seule requête groupée, donc faible : Tabac de la Trinidad, Cercle de la Butte, Studios Tempo, Le Bal Minuit. Changés car ils existent : Rapido Burger (restauration rapide à Marseille), Le Chat Botté (dîner-spectacle), L'Entracte (nom de bar courant) ; leurs remplaçants (Burger Dare-Dare, Aux Sept Cailloux, La Récré Tardive) et tous les autres noms ne sont **pas cherchés** ; registre : à vérifier à la main. Non passés à `t553-commerces` (ils ne sont pas dans la fiche). Mètres depuis la rue de Liège.
+OSM, relevé du 27 décembre 2026. **Façades et enseignes non relevées une à une** (brasserie et banques aperçues sur Panoramax). T621 : dessinés autour de la place et dans la rue à partir de 185 m (`commun/clichy.py`, `ENSEIGNES`) ; sous 185 m, rien encore (budget). Noms : tableau ci-dessous, règle de T722 ; ni web ni INPI. Mètres depuis la rue de Liège.
 
 ### Droite en montant, depuis la rue de Liège
 
@@ -726,7 +734,7 @@ OSM, relevé du 27 décembre 2026. **Façades et enseignes non relevées une à 
 | O | restaurant | Little Italy | Little Italy (réel) |
 | S | banque | BNP Paribas | Banque |
 | SE | jeux | Club Montmartre | Club Montmartre (réel) |
-| E | restauration rapide | Pitaya | Pataya |
+| E | restauration rapide | Pitaya | Pitayam |
 | E | restauration rapide | Dunkin' | Dindin' |
 | E | tabac | La Havane | La Havane (réel) |
 | E | pharmacie | Pharmacie Européenne | Pharmacie |

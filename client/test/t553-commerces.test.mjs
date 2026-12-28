@@ -126,12 +126,21 @@ describe('T722 : les noms', () => {
   });
   it('dans tous les tableaux : une marque porte le nom de la table, un petit indépendant son vrai nom, le reste un nom inventé', () => {
     expect(L.length).toBeGreaterThan(900); expect(L.filter(l => / \(réel\)$/.test(l.jeu)).length).toBeGreaterThan(300);
-    expect(L.map(l => [l, fauteLigne(l.vrai, l.jeu)]).filter(([, f]) => f).map(([l, f]) => `${l.fichier} : ${l.vrai} / ${l.jeu} : ${f}`)).toEqual([]);
+    expect(L.map(l => [l, fauteLigne(l.vrai, l.jeu, l.ligne)]).filter(([, f]) => f).map(([l, f]) => `${l.fichier} : ${l.vrai} / ${l.jeu} : ${f}`)).toEqual([]);
   });
   it('la règle refuse un nom identique, trop éloigné, un second nom pour la même marque, une marque sous son vrai nom', () => {
     expect(faute({ vrai: 'Fnac', jeu: 'FNAC' })).not.toBeNull(); expect(faute({ vrai: 'Fnac', jeu: 'Frénacle' })).not.toBeNull(); expect(faute({ vrai: 'Fnac', jeu: 'Fnak' })).toBeNull();
     for (const [v, j] of [['Fnac', 'Frénac (repris)'], ['Fnac', 'Fnac (réel)'], ['Monoprix', 'Monoprune'], ['Café Madeleine', 'Café Madelaine'], ['Café Madeleine', 'Café Mirandole (réel)']]) expect(fauteLigne(v, j), `${v} / ${j}`).not.toBeNull();
     for (const [v, j] of [['Fnac', 'Fnak'], ['Fnac Café', 'Café Fnak (repris)'], ['Café Madeleine', 'Café Madeleine (réel)'], ['Café Madeleine', 'Café Mirandole']]) expect(fauteLigne(v, j), `${v} / ${j}`).toBeNull();
+  });
+  it('la règle refuse « (réel) » sur une ligne qui parle de chaîne, et une marque cachée parmi plusieurs noms', () => {
+    expect(fauteLigne('Lavomatic Duval', 'Lavomatic Duval (réel)', '| 2 | pressing | Lavomatic Duval | Lavomatic Duval (réel) |')).toBeNull();
+    for (const mot of ['chaîne', 'franchise', 'réseau']) expect(fauteLigne('Lavomatic Duval', 'Lavomatic Duval (réel)', `| 2 | pressing, ${mot} | Lavomatic Duval | Lavomatic Duval (réel) |`)).toMatch(/chaîne/);
+    // un nom inventé peut se dire d'une chaîne : seule la marque « (réel) » est refusée
+    expect(fauteLigne('Lavomatic Duval', 'Bulle et Fer', '| 2 | pressing, chaîne |')).toBeNull();
+    expect(fauteLigne('Éphèse, ERA', 'Éphèse, ERA (réel)')).toMatch(/ÈRE/); expect(fauteLigne('ERA ; Éphèse', 'Éphèse')).toMatch(/ÈRE/); expect(fauteLigne('Éphèse', 'Éphèse (réel)') ?? fauteLigne('ERA', 'ÈRE')).toBeNull();
+    // chaque ligne lue dans un document apporte sa ligne entière, sinon la règle ne verrait jamais le mot
+    expect(L.filter(l => !l.ligne?.includes('|'))).toEqual([]);
   });
   it('le vrai nom d’une marque n’est écrit ni sur une enseigne, ni dans les outils, ni dans une fiche', () => {
     const dir = new URL('../../tools/lieux/commun/', import.meta.url), code = fs.readdirSync(dir).filter(f => f.endsWith('.py')).map(f => lire(`tools/lieux/commun/${f}`)).join('\n');

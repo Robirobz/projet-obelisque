@@ -135,7 +135,7 @@ def E(texte, fond, c, genre='baton', e=0.18, esp=0.22, pente=0.0, part=0.64, emb
 # T553 : au moins 60 % du bandeau et des traits de 0,16 au moins (plus fins, ils se perdaient à 8 m) ; la largeur suit le texte
 RUE = {
     'helmia': E('THÉMA', (20, 17, 18), (255, 66, 58), 'baton', 0.24, 0.2), 'frenac': E('fnak', (24, 22, 24), BLANC, 'baton', 0.2, 0.16, part=0.7), 'mandarine': E('Oranje', (18, 18, 18), (255, 134, 36), 'baton', 0.18, 0.16, emb=quartier, ce=(255, 122, 20)), 'croquignole': E('Krispy Crème', (240, 238, 230), (18, 100, 64), 'main', 0.2, 0.14, 0.2, emb=beignet, ce=(206, 48, 52)), 'lynx': E('frying tiger', (244, 242, 236), (28, 26, 28), 'baton', 0.16, 0.18),
-    'starbrick': E('STARBOCKS', (236, 230, 212), (18, 96, 66), 'baton', 0.2, emb=comete), 'marquis': E('BURGER KINQ', (74, 42, 30), (250, 236, 210), 'baton', 0.26, 0.2), 'monoprune': E('MONOPRIS', (238, 236, 230), (212, 34, 40), 'baton', 0.22, 0.2), 'nicodeme': E('RICOLAS', (112, 24, 34), (240, 196, 72), 'plume', part=0.6, emb=grappe), 'songes': E('LA COMPAGNIE DU NID', (28, 36, 110), BLANC, emb=lune, ce=(250, 204, 60)),
+    'starbrick': E('STARBOCKS', (236, 230, 212), (18, 96, 66), 'baton', 0.2, emb=comete), 'marquis': E('BURGER KINQ', (74, 42, 30), (250, 236, 210), 'baton', 0.26, 0.2), 'monoprune': E('MONOPRIS', (238, 236, 230), (212, 34, 40), 'baton', 0.22, 0.2), 'nicodeme': E('VINICOLAS', (112, 24, 34), (240, 196, 72), 'plume', part=0.6, emb=grappe), 'songes': E('LA COMPAGNIE DU NID', (28, 36, 110), BLANC, emb=lune, ce=(250, 204, 60)),
     'renaudot': E('renaud', (20, 20, 20), (250, 212, 40), 'baton', 0.2, 0.18), 'zarabelle': E('ZAZA', (22, 22, 24), BLANC, 'plume', 0.17, 0.2), 'adelias': E('adadas', (18, 18, 20), BLANC, 'baton', 0.2, 0.16), 'arome': E('AROMA-ZEN', (24, 30, 58), BLANC, part=0.6),
     # rue du Havre et abords de la gare (T557)
     'banque': E('BANQUE', (26, 25, 27), BLANC, 'baton', 0.2, 0.3), 'banque2': E('BANQUE', (240, 238, 232), (206, 40, 40), 'baton', 0.2, 0.3), 'isaure': E('ESTHÈTE', (240, 236, 228), NOIR, 'baton', 0.17, 0.26, part=0.6), 'marceau': E('EDENNE', (236, 228, 208), (70, 64, 58), 'baton', 0.18, 0.32, part=0.6), 'paulino': E('Paulo', (22, 20, 20), (244, 232, 204), 'plume', 0.17, 0.42, part=0.68),
@@ -159,7 +159,7 @@ RUE = {
 # T622 : rue d'Amsterdam (docs/lieux/commerces.md, « amsterdam ») : noms du jeu seulement
 RUE.update({
     'am-neustrie': E('GRAND HÔTEL DE NORMANDIE', (104, 34, 40), (240, 234, 216), 'baton', 0.2, 0.2),
-    'am-courrier': E('POSTE', (230, 206, 110), (52, 66, 104), 'baton', 0.2, 0.2),
+    'am-courrier': E('LA POSTA', (230, 206, 110), (52, 66, 104), 'baton', 0.2, 0.2),
     'am-joujou': E('KING JOUER', (196, 40, 44), (250, 214, 60), 'baton', 0.2, 0.2),
     'am-burelio': E('deskéa', (72, 76, 80), (244, 242, 236), 'baton', 0.2, 0.2),
     'am-grignoter': E('PRÊT À RANGER', (120, 24, 40), (244, 238, 226), 'baton', 0.2, 0.2),
@@ -203,7 +203,7 @@ RUE.update({
     'am-audition': E('AUDITION CONTINENTALE', (30, 80, 150), (244, 242, 236), 'baton', 0.2, 0.2),
     'am-optcont': E('EUROPE VISION', (30, 80, 150), (244, 242, 236), 'baton', 0.2, 0.2),
     'am-axe': E('HÔTEL AXE', (26, 25, 27), (244, 242, 236), 'baton', 0.2, 0.2),
-    'am-silvio': E('SERGIO BOSSI', (180, 30, 36), (244, 242, 236), 'baton', 0.2, 0.2),
+    'am-silvio': E('SERGIO BOSSA', (180, 30, 36), (244, 242, 236), 'baton', 0.2, 0.2),
     'am-lunettes': E('OPTICAL SERVICE', (60, 62, 66), (244, 242, 236), 'baton', 0.2, 0.2),
     'am-poke': E('YAPOKOU', (240, 150, 120), (26, 25, 27), 'baton', 0.2, 0.2),
     'am-citadin': E('URBANO CAFÉ', (60, 44, 36), (240, 234, 216), 'baton', 0.2, 0.2),
@@ -213,7 +213,7 @@ RUE.update({
     'am-rabais': E('PROMOTION 7', (220, 30, 30), (250, 230, 60), 'baton', 0.2, 0.2),
     'am-bol': E("POKÉ'UP", (60, 150, 130), (244, 242, 236), 'baton', 0.2, 0.2),
     'am-complet': E('ENTIER', (28, 52, 40), (240, 234, 216), 'baton', 0.2, 0.2),
-    'am-potager': E('MISTER GARDEN', (50, 90, 60), (244, 242, 236), 'baton', 0.2, 0.2),
+    'am-potager': E('MISTER JARDIN', (50, 90, 60), (244, 242, 236), 'baton', 0.2, 0.2),
     'am-oswald': E("HOWARD'S", (70, 50, 40), (240, 234, 216), 'baton', 0.2, 0.2),
     'am-carats': E('MILLIONS BIJOUX', (26, 25, 27), (214, 176, 96), 'baton', 0.2, 0.2),
     'am-cordonnier': E('CORDONNERIE', (120, 40, 36), (244, 242, 236), 'baton', 0.2, 0.2),

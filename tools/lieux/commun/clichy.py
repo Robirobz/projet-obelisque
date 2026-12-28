@@ -35,7 +35,7 @@ ENSEIGNES = {
     'cy-roxane': ('cafe', 'E', (66, 40, 30), *E('LE CYRANO', 'plume'), dict(store=BRUN)), 'cy-cailloux': ('cafe', 'E', (34, 48, 40), *E('LE PETIT POUCET', 'plume'), dict(store=VERT)),
     'cy-sicile': ('tables', 'E', (150, 40, 34), *E('LITTLE ITALY', 'plume'), dict(store=VERT)), 'cy-rose': ('beaute', 'E', (222, 150, 170), None, 'baton', dict(cadre=(238, 190, 204))),
     'cy-cercle': ('vide', 'T', NUIT, *E('CLUB MONTMARTRE', 'plume'), dict(pieces=(), fond='f-rideau')), 'cy-tabac': ('bazar', 'T', (118, 30, 30), *E('LA HAVANE', 'baton'), {}),
-    'cy-mangoustan': ('grill', 'T', (212, 56, 116), *E('PATAYA', 'baton'), {}), 'cy-donuts': ('beignets', 'T', (232, 108, 40), *E("DINDIN'", 'baton'), {}),
+    'cy-mangoustan': ('grill', 'T', (212, 56, 116), *E('PITAYAM', 'baton'), {}), 'cy-donuts': ('beignets', 'T', (232, 108, 40), *E("DINDIN'", 'baton'), {}),
     'cy-cinema': ('vide', 'E', (24, 24, 28), *E('CINÉMA', 'baton'), dict(pieces=(), bas=0.12, fond='f-rideau')),
     # la rue, côté droit en montant
     'cy-futur': ('mode', 'T', (60, 64, 92), *E('PASSÉ SIMPLE', 'baton'), {}), 'cy-comptoir': ('tables', 'T', (92, 44, 36), *E('AU 62', 'plume'), {}), 'cy-toutdememe': ('grill', 'T', (232, 196, 60), *E('ENFIN !', 'baton'), {}),

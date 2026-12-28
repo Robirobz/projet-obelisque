@@ -2,7 +2,7 @@
   "//": "T654. Rue de Maubeuge, de la porte de `maubeuge1` (s 304) à celle de `maubeuge3` (s 678). Dessin dans le repère de la porte (y = le cap de `maubeuge1`, x vers le sud-est) ; la rue s'infléchit à droite de 6 puis 12 degrés.",
   "rang": 33,
   "paquet": {
-    "version": 8,
+    "version": 9,
     "constructeur": "croisee",
     "releve": {
       "bbox": [
@@ -618,7 +618,7 @@
             36,
             28
           ],
-          "nom": "René Pierre",
+          "nom": "René Pierrot",
           "lettres": [
             232,
             196,
@@ -808,7 +808,7 @@
             120,
             30
           ],
-          "nom": "Sirius Interim",
+          "nom": "Sérius Interim",
           "lettres": [
             246,
             246,

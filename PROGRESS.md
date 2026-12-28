@@ -8502,6 +8502,15 @@ Demande : « Carrouf » partout, puis une ou deux lettres d'écart au plus pour 
 - **Tailles** : de -29 452 octets (`vignon`) à +2 560 (`rohan`) ; aucun appel de dessin en plus.
 - **Essais** : `client/test/lieu/marques.mjs` lit la table ; `t553-commerces`, bloc « T722 », avec ses cas faux (nom identique, trop loin, deux noms pour une marque). `t502`, `t569-siege`, `t622`, `t651` à `t656`, `t706` ne gardent plus de noms ni de version en dur.
 - **Non fait** : INPI non consulté, noms non cherchés sur le web pour la plupart ; à une ou deux lettres le risque de contestation est plus fort qu'avant.
+### T722, reprise après relecture (28 déc. 2026)
+
+- **Noms** : 22 noms à une ou deux lettres du vrai (19 marqués « (réel) » à tort, La Poste absente de la table, Pitaya et Nicolas dont le premier nom de jeu disait autre chose). La table passe de 415 à 435 paires ; 410 lignes « (réel) » restent. Liste : table unique de `docs/lieux/commerces.md`.
+- **« (réel) » revus** : les noms douteux cherchés un par un sur le web, les autres seulement relus. Plusieurs boutiques à Paris mais nom gardé, à trancher : Jordan Malka (nom de personne), Slice Pizza Club, Kokuban. Rien trouvé sur Rew Immobilier ni Le Comptoir du Cachemire. INPI non consulté.
+- **Règle** (`marques.mjs`, `fauteLigne`) : « (réel) » refusé sur une ligne qui dit chaîne, franchise ou réseau ; une marque de la table est retrouvée parmi plusieurs noms. Vérifié en remettant chaque faute dans `commerces.md` : l'essai « dans tous les tableaux » échoue à chaque fois.
+- **12 paquets rebâtis**, version +1 : `amsterdam`, `augustin`, `clichy`, `fayette`, `malesherbes`, `maubeuge1` à `3`, `peletier`, `pepiniere`, `rivoli`, `vignon`. Comparés maille par maille à ceux d'avant : l'atlas `boutiques` et les mailles `*-boutiques*` changent, elles seules, et parmi leurs sommets seuls ceux des enseignes bougent (8 à 24 par maille, entre 2,8 et 3,8 m de haut). La reconstruction faisait encore dériver des vues lointaines et des sols de huit lieux (`repli-*`, `loin-*`) et `augustin-pierre` : repris tels quels de l'ancien paquet. Aucun paquet voisin ne recopie une de ces enseignes.
+- **Tailles** : de -88 octets (`peletier`) à +1 708 (`pepiniere`). Même nombre de mailles et de triangles ; l'atlas de `vignon` prend 32 lignes de plus (1024 × 1056).
+- **Piège** : monter la version de plusieurs lieux d'un coup casse la construction, chacun lisant le paquet de son voisin sous son nouveau numéro ; renommer d'abord les anciens paquets, puis `lieu.py … --tours`.
+
 ## T723 : ombres cuites calculées d'un coup (28 déc. 2026)
 
 - **Avant** : `Ombres.a_l_ombre` (`tools/map/zones_outils.py`) comparait un point aux boîtes une par une. Jusqu'à 4 points, elle prend maintenant toutes les boîtes d'un coup (`peu`) ; au-delà, la boucle d'avant.

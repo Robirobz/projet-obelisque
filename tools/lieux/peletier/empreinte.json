@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 10,
+  "version": 11,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -429,7 +429,7 @@
       50,
       104
      ],
-     "nom": "Atelier NA",
+     "nom": "Atelier NB",
      "lettres": [
       240,
       238,
@@ -464,7 +464,7 @@
       34,
       38
      ],
-     "nom": "Gontran",
+     "nom": "Goûtran",
      "lettres": [
       222,
       186,
@@ -584,7 +584,7 @@
       56,
       118
      ],
-     "nom": "Color Forever",
+     "nom": "Color Fever",
      "lettres": [
       250,
       246,
@@ -878,5 +878,5 @@
    }
   }
  },
- "sha256": "fc1cab5195e6ca327978408a35ede56000af972c8da871e838394a60ec7d2881"
+ "sha256": "8eec0ef2458fca773a9c28d2e3a8df46c9c8a3ab406e3e8787ad82ce2bc580bb"
 }
