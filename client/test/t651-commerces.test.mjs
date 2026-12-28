@@ -28,7 +28,7 @@ const NON_POSES = ['Jules et Pauline', 'Fournil Armand'];
 
 /** Les lignes du tableau du relevé pour ce lieu : { s0, s1, liste, cote, reels, jeux }. */
 function tableau() {
-  const md = lire('../../docs/lieux/commerces.md'), sec = md.slice(md.indexOf('## La Fayette et Le Peletier'));
+  const md = lire('../../docs/lieux/commerces.md'), sec = md.slice(md.indexOf('## La Fayette et Le Peletier')).split('\n## ')[0];
   return sec.split('\n').filter(l => /^\| \d/.test(l)).map(l => l.split('|').slice(1, -1).map(t => t.trim())).map(([pos, , , reel, jeu]) => {
     const m = pos.match(/^(\d+)(?:\s*([-,])\s*(\d+))?\s*([GD])?/), s0 = +m[1], s1 = m[3] ? +m[3] : s0;
     return { s0, s1, liste: m[2] === ',', cote: m[4] ? (m[4] === 'D' ? 1 : -1) : 0, reels: reel.split(' ; ').map(t => t.replace(/[()]/g, '').replace(/^ex /, '')), jeux: jeu.split(' ; ').map(t => t.replace(/ (✓|\(métier\)|\(repris\))$/, '')) };

@@ -1,16 +1,16 @@
 # Domain: zones beyond the square
 
-To ADD a place: follow the skill `.claude/skills/ajouter-un-lieu/SKILL.md`. 16,000 bytes at most (`docs.mjs`): passes, measures and limits go to `docs/lieux/` (`grep`): `moteur.md` (engine), one per place. A new rule: one line here, its story there.
+To ADD a place: follow the skill `.claude/skills/ajouter-un-lieu/SKILL.md`. 16,000 bytes at most (`docs.mjs`): passes, measures and limits go to `docs/lieux/` (`grep`): `moteur.md` (engine), one per place. New rule: one line here.
 
 ## What a zone is
 
-More ground behind an exit of the square: an entry in `ZONES` (its fiche `tools/lieux/<nom>/fiche.json` generates `shared/lieux/`, for page and server) and a pack `client/public/zones/<nom>-v<n>.txt` fetched on approach. `horsJeu`: not in the game. Open: rue Royale, Madeleine, the Champs-Élysées to the Arc (`champs`, `rondpoint`, `elysees`, `georgev`, `etoile`: cars), rue Tronchet, bd Haussmann (two), Opéra, La Fayette, Le Peletier, Maubeuge to the viaduct, rue du Havre, Saint-Augustin (chained), Tuileries, Louvre (on foot, chained), Rivoli, Rohan, quai, galerie, Vendôme (cars). Owner: start-up unchanged, no black screen, exits closed until ready, a budget per zone, never a cost in fluidity.
+More ground behind an exit of the square: an entry in `ZONES` (its fiche `tools/lieux/<nom>/fiche.json` generates `shared/lieux/`, for page and server) and a pack `client/public/zones/<nom>-v<n>.txt` fetched on approach. `horsJeu`: not in the game. Open: rue Royale, Madeleine, the Champs-Élysées to the Arc (`champs`, `rondpoint`, `elysees`, `georgev`, `etoile`: cars), rue Tronchet, bd Haussmann (two), Opéra, La Fayette, Le Peletier, Maubeuge to the viaduct, rue du Havre, rue d'Amsterdam, place de Clichy, Saint-Augustin (chained), Tuileries, Louvre (on foot, chained), Rivoli, Rohan, quai, galerie, Vendôme (cars). Owner: start-up unchanged, no black screen, exits closed until ready, a budget per zone, never a cost in fluidity.
 
 ## Engine rules
 
 - `WORLD` stays the square; the play area is the square plus the catalogue boxes of the open zones (`AIRES`). **Building walls are not solids:** the boxes are the walls (`versAire`); a narrower box overlaps its wider neighbour by 3 m. Solids only for what stands inside. A terrace or pit is a solid.
 - **The page gains no code for a new place:** its look is data in the pack and materials the square already has. A further zone costs its fiche. **Every pack change takes a new version number** in the catalogue.
-- Catalogue: `nom, version, octetsMax, porte` (rank in `GATES`), gate point and normal, `aire` (boxes `[x, y, half width, half height]`, a fifth number turns it, in degrees), `parent`, `remplace` (hub meshes hidden while shown), `fermeture` (`lisses` = lifting arms, or `grille` with `porte` -1), `pietons` (cars stop at the square's edge, the relay refuses a car there), `proto`, `murs`, `ecran`, `voile`, `coiffes`, `sansPlace`, `horizon` (T499, `docs/lieux/moteur.md`), `repli`, `retourA`, `cedeA`, `carte` (names, `jeu.md`).
+- Catalogue: `nom, version, octetsMax, porte` (rank in `GATES`), gate point and normal, `aire` (boxes `[x, y, half width, half height]`, a fifth number turns it, in degrees), `parent`, `remplace` (hub meshes hidden while shown), `fermeture` (`lisses` = lifting arms, or `grille` with `porte` -1), `pietons` (cars stop at the square's edge, the relay refuses a car there), `proto`, `murs`, `ecran`, `voile`, `coiffes`, `sansPlace`, `horizon` (T499, `docs/lieux/moteur.md`), `repli`, `retourA`, `cedeA`, `rasante`, `carte` (names, `jeu.md`).
 - Pack `ZON1`: base64 text (the host refuses binaries) of size + zlib(JSON + arrays), fields `sim { aire, solides, trottoirs }, vie, tex, mats, mailles, inst`. `lirePaquet` refuses a damaged pack or another zone's or version's. Meshes are baked offline in the render frame (shadows, sun).
 - **Materials are the square's, textures the pack's:** a mesh names a square material, or a `mats` entry derived from one (`base, tex, coul, opac, uni`), so that **a zone links no new program**. The mesh carries exactly the attributes (same component counts) of the square's geometry with that material. The base is the original material, never its photo-pack variant (`hdBase`). A material the square draws only as instances may only be named by a pack model. A new base gets a `name` in the hub first.
 - Meshes are named `zone-<nom>-<name>`. Hub meshes and materials a zone names must keep their names (`decor.md`; `zones.test.mjs` reads them).
@@ -27,7 +27,7 @@ More ground behind an exit of the square: an entry in `ZONES` (its fiche `tools/
 
 ## Chained zones
 
-A zone with a `parent` opens from inside it; `liens` adds gates to other zones (a loop); `PORTES` lists every gate. Two loaded, two drawn at most. Declared: `moteur.md`, "Chained zones", checked by `lieu.mjs` (rule `catalogue`). Stand-ins reuse the neighbour's façades and trees (`raccord.py`), or triangles cut from its own pack (`voisin.py`): **build the child, then the parent**.
+A zone with a `parent` opens from inside it; `liens` adds gates to other zones (a loop); `PORTES` lists every gate. Two loaded, two drawn at most. `moteur.md`, "Chained zones"; checked by `lieu.mjs` (rule `catalogue`). Stand-ins reuse the neighbour's façades and trees (`raccord.py`), or triangles cut from its own pack (`voisin.py`): **build the child, then the parent**.
 
 ## Budgets
 
@@ -95,7 +95,7 @@ The five Champs lieux (owner, 27 Dec): 69,000 triangles, 46 calls, 2,400,000 byt
 
 ## How to add a zone
 
-The place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Notable buildings (`notables.md`); look-alike shop signs (`enseignes.md`).**
+The place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Notable buildings: `notables.md`; look-alike signs: `enseignes.md`.**
 
 0. Facts first: a details document like `docs/details-royale-tuileries.md`; raw downloads never committed. Licences, credits: `CLAUDE.md` §3. No name, sign or poster.
 1. New place: `python3 tools/lieux/lieu.py <nom> --nouveau --cadre x0,x1,y0,y1 --porte x,y,nx,ny --releve` writes a draft `tools/lieux/<nom>/fiche.json` (survey, ground, buildings, furniture; `opencities.md`). Then edit it (door, area, height, `vie.pelouses`).
@@ -108,7 +108,7 @@ The place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Nota
 
 ## Limits true for any zone
 
-- Software captures only.
+- Software captures.
 - At night the pack keeps its day textures (B570) and takes no photo pack. No reflection pass, no climbing onto terraces, nothing knocked over.
 - Each phone draws its own zones, crowd and fade: another player in an unloaded zone shows in the far scenery.
 - Never measured: frame time, iPhone, opening at high speed, pack textures alternating with photos (B549).
@@ -124,9 +124,9 @@ The place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Nota
 
 ## Checks
 
-Vitest (`client/test/`); see `docs/lieux/`.
+Vitest (`client/test/`; see `docs/lieux/`).
 
-- `notables.test.mjs`, `lieu.test.mjs` (`controle.md`), `lieu/` (its rules), `lieux.test.mjs` (fiche, generated catalogue and packs agree), `lieu.mjs` (`--court`, `--vue`, `--images`; `--neuf` warns above 75 % of a budget).
-- Engine: `zones.test.mjs` (pack against catalogue, budgets, hub names), `zones-moteur.test.mjs` (gate leaves, on foot, levels, two zones), `zones-cycle.test.ts`, `zones-mobiles.test.mjs`, `t494.test.mjs`, `zones-chaine`, `zones-boucle` (`.test.mjs`), `t383-raccord`, `t389-`, `t402-`, `t455-raccord`, `t499-chaine`, `t504-boucle`, `t695-niveau`, `t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans`, `t633-opencities`, `t625-raccord`, `t680-`, `t681-`, `t685-`,`t686-raccord`, `t682-rideau` (`.test.mjs`), `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-porte`, `t441-rues`, `t550-portes`, `t551-finitions`, `t571-pignons`, `t571-rues`, `t651-` to `t656-` (`.test.mjs`), `relais.test.mjs`.
-- Older: `havre`, `tuileries.test.mjs`, `t285`, `t287` (garden); `t260`, `t271`, `t282`, `t284`, `t302` (rue Royale) (`.test.mjs`).
-- `client/test/zones.mjs` (browser probe, owner's yes).
+- `notables.test.mjs`, `lieu.test.mjs` (`controle.md`), `lieu/` (its rules), `lieux.test.mjs` (fiche, catalogue, packs), `lieu.mjs` (`--court`, `--vue`, `--images`; `--neuf` warns above 75 % of a budget).
+- Engine: `zones.test.mjs` (pack against catalogue, budgets, hub names), `zones-moteur.test.mjs` (gate leaves, on foot, levels, two zones), `zones-cycle.test.ts`, `zones-mobiles`, `t494`, `t710-rangs` (`.test.mjs`), `zones-chaine`, `zones-boucle` (`.test.mjs`), `t383-`, `t389-`, `t402-`, `t455-raccord`, `t499-chaine`, `t504-boucle`, `t695-niveau`, `t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans`, `t633-opencities`, `t625-raccord`, `t680-`, `t681-`, `t685-`, `t686-raccord`, `t682-rideau` (`.test.mjs`), `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-`, `t550-portes`, `t668b-portes`, `t551-finitions`, `t571-pignons`, `t571-rues`, `t651-` to `t656-` (`.test.mjs`), `relais.test.mjs`.
+- Places: `t6*-amsterdam`, `t6*-clichy`, `havre`, `tuileries.test.mjs`, `t285`, `t287` (garden); `t260`, `t271`, `t282`, `t284`, `t302` (rue Royale) (`.test.mjs`).
+- `zones.mjs` (browser, owner's yes).

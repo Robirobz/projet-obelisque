@@ -14,17 +14,20 @@ import { remotes } from './reseau';
 /** Délai du rappel hors ligne (s) : celui du serveur (RAPPEL_MS). */
 export const RAPPEL_S = 60;
 const depuis: number[] = CAR_SLOTS.map(() => -1);
-/** Bit de la zone du catalogue qui contient (x, y), au-delà de la place et ouverte ici ; 0 sinon. */
-const bit = (x: number, y: number, voiture = false): number => { if (!horsPlaceEnZone(x, y)) return 0; const z = zoneEn(x, y, voiture); return z ? 1 << ZONES.indexOf(z) : 0; };
+/** Une case par rang dans `ZONES`, 1 où quelque chose de mobile se trouve ; la même à chaque pas (rien n'est alloué). Une case et non un
+ *  bit d'un entier : au-delà de 32 lieux, le rang 32 retombait sur le bit du rang 0 (T710). */
+const occupees = new Uint8Array(ZONES.length);
+/** Marque la zone du catalogue qui contient (x, y), au-delà de la place et ouverte ici. */
+function marquer(x: number, y: number, voiture = false): void { if (!horsPlaceEnZone(x, y)) return; const z = zoneEn(x, y, voiture); if (z) occupees[ZONES.indexOf(z)] = 1; }
 /** T500 : une zone qui ne tient qu'à la place, sans porte vers une autre. */
 const derriere = (z: ZoneCat | null): boolean => !z || (!z.parent && !LIEE[ZONES.indexOf(z)]);
 /** Mon joueur retient-il une voiture libre de la zone z ? Dans la même zone, oui ; dans une chaîne, une autre zone ne la retient pas (T381). */
 const retient = (moi: ZoneCat | null, z: ZoneCat | null): boolean => moi !== null && (moi === z || (derriere(moi) && derriere(z)));
 /** Un pas, avant le cycle des zones : `s` mon joueur (ou la voiture qu'il conduit), `t` l'horloge du jeu (s), `force` vrai si la
- *  zone doit fermer tout de suite. Renvoie les zones où il reste quelque chose de mobile au-delà de la place (un bit par rang dans
- *  `ZONES` ; T280 : une zone occupée ne retient plus l'autre). */
-export function zoneOccupee(s: { x: number; y: number }, t: number, force: boolean): number {
-  let occupees = 0; const moi = horsPlaceEnZone(s.x, s.y) ? zoneEn(s.x, s.y, true) : null;
+ *  zone doit fermer tout de suite. Renvoie les zones où il reste quelque chose de mobile au-delà de la place (une case par rang
+ *  dans `ZONES`, valable jusqu'au prochain appel ; T280 : une zone occupée ne retient plus l'autre). */
+export function zoneOccupee(s: { x: number; y: number }, t: number, force: boolean): Uint8Array {
+  occupees.fill(0); const moi = horsPlaceEnZone(s.x, s.y) ? zoneEn(s.x, s.y, true) : null;
   for (let i = 0; i < cars.length; i++) {
     const c = cars[i].s;
     if (c === s || !horsPlaceEnZone(c.x, c.y)) { depuis[i] = -1; continue; }
@@ -33,9 +36,9 @@ export function zoneOccupee(s: { x: number; y: number }, t: number, force: boole
       const [x, y] = CAR_SLOTS[i];
       if ((force || (t - depuis[i] >= RAPPEL_S && !enVue(s.x, s.y, c.x, c.y) && !enVue(s.x, s.y, x, y))) && placeLibre(i)) { aSaPlace(i); depuis[i] = -1; continue; }
     } else depuis[i] = -1;
-    occupees |= bit(c.x, c.y, true);
+    marquer(c.x, c.y, true);
   }
-  for (let i = 0; i < PED_N; i++) occupees |= bit(pedSt[i].x, pedSt[i].y);
-  for (const r of remotes) occupees |= bit(r.x, r.y);
+  for (let i = 0; i < PED_N; i++) marquer(pedSt[i].x, pedSt[i].y);
+  for (const r of remotes) marquer(r.x, r.y);
   return occupees;
 }

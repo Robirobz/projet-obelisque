@@ -14,6 +14,7 @@ Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la 
 ## Done (one line per merged task, newest first)
 
 - 27 Dec: T711 to T715, surveys of rue de Maubeuge and its link, documents only (`docs/details-maubeuge-*.md`, `details-fayette.md`).
+- 27 Dec: T581, `havre` v13, cour de Rome from the owner's photo: glass bubble, pit, granite slabs (PR #276). Frame time not measured.
 - 27 Dec: T657 to T693 (Vendôme), the place Vendôme and its column, on foot and by car from the rue de Rivoli. Closed online until the server is redeployed. Not run: rendering tests, frame time, iPhone, night. Left: `docs/lieux/vendome.md`.
 - 27 Dec: T620 to T626, on-foot tour of the Opéra Garnier: `garnier` (rank 17), child of `opera`, gate in rue Scribe; packs `garnier` v7, `opera` v6. Left: B934 (bank seen from rue Gluck changes when `opera` mounts), B935 (steps flank, bright window, bank base, two invisible-wall exceptions). Online: server to redeploy. iPhone, frame time, rendering tests not run.
 - 27 Dec: T670, review fixes of the Louvre pyramids (T594; commits say T657): no car thrown through a basin, steady climb, loop-the-loop drawn right again, roll on a face, camera, B911. Not run: rendering tests, frame time, two phones, iPhone. Left: B930, B912, a near edge hides the car's bottom downhill.

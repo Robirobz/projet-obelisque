@@ -11,6 +11,9 @@ VERT, VERT_C, BLANC_F = (40, 84, 66), (62, 112, 88), (226, 222, 210)
 GRIS, NOIR = (120, 124, 126), (34, 34, 38)
 
 
+LEGER = False                                                                     # T623, `style.leger` d'un lieu (brouillon.py) : candélabre à socle d'une pièce et fût à quatre pans
+
+
 def poseur(solides):
     """`solide(x, y, demi_largeur, demi_hauteur, marque, sommet)` : la boîte pleine d'une pièce."""
     def solide(x, y, hw, hh, tag, z): solides.append({'x': round(x, 2), 'y': round(y, 2), 'hw': round(hw, 2), 'hh': round(hh, 2), 'tag': tag, 'z': z})
@@ -21,7 +24,8 @@ def rue(F, solide, mobilier):
     """Candélabre, borne, jardinière, corbeille, kiosque, colonne, banc, feu, potelet, cône."""
     def reverbere(x, y, le_long_de_y=True, jouable=True):
         """Candélabre de fonte à trois lanternes, 5,5 m : deux en console le long de la rue, une en tête."""
-        F.prisme(x, y, 0.22, 0.17, 0, 0.3, 8, FONTE); F.prisme(x, y, 0.14, 0.1, 0.3, 1.1, 8, FONTE); F.prisme(x, y, 0.08, 0.055, 1.1, 4.7, 6, FONTE)
+        if LEGER: F.prisme(x, y, 0.2, 0.1, 0, 1.1, 6, FONTE); F.prisme(x, y, 0.08, 0.055, 1.1, 4.7, 4, FONTE, rot=math.pi / 4)
+        else: F.prisme(x, y, 0.22, 0.17, 0, 0.3, 8, FONTE); F.prisme(x, y, 0.14, 0.1, 0.3, 1.1, 8, FONTE); F.prisme(x, y, 0.08, 0.055, 1.1, 4.7, 6, FONTE)
         ax, ay = (0.0, 0.62) if le_long_de_y else (0.62, 0.0)
         F.bloc(x - ax - 0.03, y - ay - 0.03, x + ax + 0.03, y + ay + 0.03, 3.93, 4.01, FONTE, 'hbsnoe')
         for lx, ly, z in ((x - ax, y - ay, 4.01), (x + ax, y + ay, 4.01), (x, y, 4.7)):

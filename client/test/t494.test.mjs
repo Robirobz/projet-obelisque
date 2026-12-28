@@ -33,19 +33,18 @@ const [JARDIN, QUAI] = M.ESSAIS;
 const sim = (z, solides = []) => ({ nom: z.nom, pietons: z.pietons, aire: z.aire.map(boiteAire), solides, trottoirs: [] });
 
 describe('T494, côté page', () => {
-  // T625 : 9 depuis le tour de l'Opéra, qu'un serveur d'avant ne connaît pas
+  // T625 : 9 depuis le tour de l'Opéra ; T695 : 11 depuis l'Étoile ; T667 : 12 depuis la rue d'Amsterdam et la place de Clichy, qu'un serveur d'avant ne connaît pas ; T650 : 13 depuis la rue La Fayette
   it('le numéro de zones a passé 8 : un serveur d\'avant n\'ouvre pas le Louvre', () => {
-    expect(ZONES_PROTO).toBe(12);
+    expect(ZONES_PROTO).toBe(13);
     expect(niveauZones({ t: 'welcome', z: ZONES_PROTO })).toBeGreaterThanOrEqual(8);
   });
 
   it('une voiture dans le recouvrement retient le lieu à voitures, pas le lieu à pied', () => {
     ouvrirZone(sim(JARDIN), -1); ouvrirZone(sim(QUAI), -2);
-    const occupe = x => { M.cars.splice(0, M.cars.length, { s: { x, y: 0 } }); return zoneOccupee({ x: 0, y: 0 }, 0, false); };
-    const bit = z => 1 << ZONES.indexOf(z);
-    expect(occupe(1598)).toBe(bit(QUAI));
+    const occupe = x => { M.cars.splice(0, M.cars.length, { s: { x, y: 0 } }); return [...zoneOccupee({ x: 0, y: 0 }, 0, false)].flatMap((v, k) => v ? [ZONES[k].nom] : []); };
+    expect(occupe(1598)).toEqual([QUAI.nom]);
     // témoin : hors du recouvrement, chacun le sien
-    expect(occupe(1500)).toBe(bit(JARDIN));
+    expect(occupe(1500)).toEqual([JARDIN.nom]);
     M.cars.length = 0; fermerZone(QUAI.nom, -2); fermerZone(JARDIN.nom, -1);
   });
 

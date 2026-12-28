@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 17,
+  "version": 19,
   "constructeur": "partage",
   "releve": {
    "bbox": [
@@ -811,7 +811,8 @@
       213,
       28.5,
       3.2
-     ]
+     ],
+     "avec_loin": true
     },
     {
      "nom": "augustin",
@@ -1079,5 +1080,5 @@
    ]
   }
  },
- "sha256": "b22f9e1887b18c6a59cd1f1a1999e40cc9ba0981622d3969b68a0dbebc02542c"
+ "sha256": "5d56449c80bac4168b2bece59ed518d7c36252d89215f4fecc6b8970e14eba5c"
 }

@@ -52,6 +52,7 @@
     ],
     "parent": "havre",
     "sansPlace": 0,
+    "rasante": 0.31,
     "repli": [
       "repli-sol",
       "repli-volumes"

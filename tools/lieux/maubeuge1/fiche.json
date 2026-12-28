@@ -1,6 +1,6 @@
 {
   "//": "T653. Rue Le Peletier (fin, depuis la porte de `peletier`), carrefour de Châteaudun puis rue de Maubeuge jusqu'à la porte de `maubeuge2` (s 304). Dessin dans le repère de la rue de Maubeuge (y = la rue vers le nord-est, x vers le sud-est) ; Le Peletier arrive à 33 degrés.",
-  "rang": 26,
+  "rang": 28,
   "paquet": {
     "version": 6,
     "constructeur": "croisee",
@@ -1992,7 +1992,7 @@
     "octetsMax": 2097152,
     "fermeture": "barriere",
     "porte": -2,
-    "proto": 12,
+    "proto": 13,
     "parent": "peletier",
     "sansPlace": 0,
     "x": 741.34,

@@ -107,7 +107,7 @@ export function ouvrir(pts: readonly Pt[], noms: readonly Nom[], moi: Pt, w: num
   for (let k = tout.k; k < tout.k * 4; k *= 1.08) {
     if (k > tout.k) v = { e: centre(0, (w - ga - dr) / k) + (dr - ga) / 2 / k, n: centre(1, (h - ht - ba) / k) + (ht - ba) / 2 / k, k };
     const champ = champLibre(v, w, h, marge), P = placer(noms, v, large, new Map(), gene, [[moi[0] * k, -moi[1] * k, FLECHE]], false, champ);
-    const poses = new Set(P.map(p => p.nom));
+    const poses = new Set(P.filter(p => p.c !== ANNEAU).map(p => p.nom));   // un nom rejeté par les anneaux (T669) ne tient pas : le cadre serre encore
     if (noms.filter(n => !n.signe && !n.gris && dansChamp(champ, n.p) && !poses.has(n)).length <= (h < 340 ? 1 : 0)) break;
   }
   return v;
@@ -132,7 +132,11 @@ export interface Pose { nom: Nom; x: number; y: number; w: number; c: number; r?
 /** Taille (px) d'un texte de la carte ; rayons d'un repère, de ma flèche et de la pastille d'un joueur (index.html). */
 export const corps = (n: Nom): number => n.gris || n.signe ? 11 : 13;
 export const ROND = 10, FLECHE = 14, PASTILLE = 6;
-/** Écart de plus, en pixels, d'un nom de lieu rejeté au bout d'un trait (côtés 5, à droite, et 6, à gauche). */
+/** Anneaux (de 13 px) essayés pour un nom écarté au bout d'un trait. */
+const LOIN = 9;
+/** Le côté d'un nom posé par ces anneaux (T669) ; 0 à 10 : `nommer`. */
+const ANNEAU = 11;
+/** Écart de plus, en pixels, d'un nom de lieu rejeté au bout d'un trait (côtés 9, à droite, et 10, à gauche). */
 const ECART = 20;
 /** Les colonnes de `serre` : à mi-chemin des deux échelles, avec une marge pour qu'un doigt qui tremble n'y bascule pas. */
 export const serrer = (k: number, pres: number, tout: number, avant: boolean): boolean => k < Math.sqrt(pres * tout) * (avant ? 1.04 : 0.96);
@@ -156,17 +160,19 @@ export function placer(noms: readonly Nom[], v: Vue, large: (n: Nom) => number, 
     // 1 à 4 : à droite, à gauche, dessous, dessus ; 5 à 8 (T688) : les quatre coins ; 9 et 10 (T693) : plus loin à droite ou à gauche
     const boite = (c: number): number[] => { const coin = c > 4 && c < 9, D = coin ? d * 0.7 : c > 8 ? d + ECART : d, est = c === 1 || c === 5 || c === 7 || c === 9, ouest = c === 2 || c === 6 || c === 8 || c === 10, sud = c === 3 || c === 5 || c === 6, nord = c === 4 || c === 7 || c === 8;
       const X = est ? x + D : ouest ? x - D - w : x - w / 2, Y = sud ? y + D : nord ? y - D - 2 * h : y - h; return [X, Y, X + w, Y + 2 * h]; };
-    // 3 px de plus pour prendre une place que pour la garder
-    const va = ([X, Y, Z, T]: number[], q: number, m = a === undefined || q === a ? 0 : 3) => libre([X - m, Y - m / 2, Z + m, T + m / 2], 5) && (nom.gris || !borne || permis([X, Y, Z, T]));
+    // 3 px de plus pour prendre une place que pour la garder ; 6 pour y revenir d'un trait (T710 : avec six lieux de plus au nord-est, le Jardin des
+    // Tuileries y revenait sous un doigt qui tremble, et la Fête foraine changeait deux fois de rond), et vers un vrai côté seulement
+    const va = ([X, Y, Z, T]: number[], q: number, m = a === undefined || q === a ? 0 : a === ANNEAU ? 6 : 3) => libre([X - m, Y - m / 2, Z + m, T + m / 2], 5) && (nom.gris || !borne || permis([X, Y, Z, T]));
     let c = -1, mieux = Infinity;
     const choisir = (essais: number[]): void => { for (const q of essais) { const b = boite(q), m = va(b, q) ? cache(b) - (q === a ? 9 : 0) : Infinity; if (m < mieux) { mieux = m; c = q; } } };
     choisir(nom.gris || (!r && nom.demi * k > w * (a === 0 ? 0.2 : 0.22) && va(boite(0), 0)) ? [0] : [1, 2, 3, 4]);
     // T688 : aucun côté ne va, un coin
-    if (c < 0 && !nom.gris) choisir([5, 6, 7, 8]);
+    if (c < 0 && !nom.gris && (r || a !== ANNEAU)) choisir([5, 6, 7, 8]);
     // T693 : aucun coin non plus (place Vendôme entre trois noms) : plus loin à droite ou à gauche, au bout d'un trait
-    if (c < 0 && !r && !nom.gris) choisir([9, 10]);
+    if (c < 0 && !r && !nom.gris && a !== ANNEAU) choisir([9, 10]);
     // un nom sans place le note aussi : sans cela il revenait sans marge, et clignotait avec ses voisins sous un doigt qui tremble
-    avant.set(nom, { c, s }); if (c < 0 && !r) return;
+    // pour un nom, `s` retient sa case de la seconde passe (+1 ; 0 : aucune), même quand un côté est repris entre-temps
+    avant.set(nom, { c, s: r ? s : avant.get(nom)?.s ?? 0 }); if (c < 0 && !r) return;
     const b = c < 0 ? [x, y, x, y] : boite(c); if (c >= 0) pris.push(b);
     out.push({ nom, x: b[0], y: (b[1] + b[3]) / 2, w: b[2] - b[0], c, r });
   };
@@ -206,6 +212,24 @@ export function placer(noms: readonly Nom[], v: Vue, large: (n: Nom) => number, 
       for (const t of [0, 0.2, 0.4, 0.6, 0.8, 1]) traits.push([x + X * t, y + Y * t, 6]);
       return [nom, s, r];
     }).forEach(q => nommer(...q));
+    // T669 : la carte va jusqu'à la place de Clichy, les lieux se touchent. Un nom sans place (ou qu'un rond a effacé) va au plus près qui soit
+    // libre, au bout d'un trait (côté `ANNEAU`) ; après les repères, qui gardent ainsi la leur.
+    villes.filter(n => !out.some(p => p.nom === n)).forEach(nom => {
+      const x = nom.p[0] * k, y = -nom.p[1] * k, w = large(nom), h = corps(nom) * 0.62, a = avant.get(nom)!;
+      // seize directions, de plus en plus loin, l'ouest et le haut d'abord (les lieux montent vers l'ouest ; le bas à droite est au bouton)
+      const boite = (i: number): number[] => {
+        const q = i % 16, t = Math.PI + (q & 1 ? (q + 1) / 2 : -q / 2) * Math.PI / 8, r = 18 + 13 * Math.floor(i / 16), c = Math.cos(t), X = x + r * c - w * (c > 0.3 ? 0 : c < -0.3 ? 1 : 0.5), Y = y + r * Math.sin(t) - h;
+        return [X, Y, X + w, Y + 2 * h];
+      };
+      const va = (b: number[], m: number) => libre([b[0] - m, b[1] - m / 2, b[2] + m, b[3] + m / 2], 5) && ronds.every(q => hypot(q[0] - Math.max(b[0], Math.min(b[2], q[0])), q[1] - Math.max(b[1], Math.min(b[3], q[1]))) >= q[2]);
+      // la case tenue se garde jusqu'à 2 px de recouvrement : un doigt qui tremble ne la fait pas changer
+      let s = a.s && va(boite(a.s - 1), -2) ? a.s - 1 : -1;
+      // dans le cadre d'ouverture et hors de ses boutons (`champ`) : toujours pour un lieu de ce cadre, si possible pour les autres
+      for (let i = 0; s < 0 && i < 24 * LOIN; i++) if (va(boite(i), 3) && permis(boite(i))) s = i;
+      for (let i = 0; s < 0 && !(champ && dansChamp(champ, nom.p)) && i < 16 * LOIN; i++) if (va(boite(i), 3)) s = i;
+      avant.set(nom, { c: s < 0 ? -1 : ANNEAU, s: s + 1 }); if (s < 0) return;
+      const b = boite(s); pris.push(b); out.push({ nom, x: b[0], y: (b[1] + b[3]) / 2, w, c: ANNEAU });
+    });
   }
   noms.forEach(n => { if (n.gris) nommer(n); });
   return out;

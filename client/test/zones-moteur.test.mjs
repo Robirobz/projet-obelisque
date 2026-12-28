@@ -179,8 +179,8 @@ describe('moteur', () => {
     vi.stubGlobal('fetch', async u => new Response(packs[u.split('/').pop()]));
     brancherZones({ scene, renderer: { initTexture() {}, compileAsync: async () => {} }, camera: new THREE.PerspectiveCamera(), veille() {} });
     let t = 0;
-    let mobiles = 0;
-    const OCCUPEES = 1 | (1 << ZONES.indexOf(T));
+    let mobiles = [];
+    const OCCUPEES = ZONES.map((z, k) => k === 0 || z === T ? 1 : 0);
     const jouer = async (x, y, niveau, n = 60, envoi = false) => { for (let i = 0; i < n; i++) { t += DT; pasZones(t, x, y, 0, 0, true, false, mobiles, niveau); imageZones(envoi); stepClosures([], DT); await new Promise(r => setTimeout(r, 1)); } };
     const etat = nom => etatZones().find(z => z.nom === nom).etat;
     // serveur d'avant (niveau 1) : le jardin reste fermé, la rue Royale ouvre
@@ -201,7 +201,7 @@ describe('moteur', () => {
     pasZones(t += DT, 0, 0, 0, 0, false, true, 0); expect(scene.children.length).toBe(avant);
     // T280 : la rue occupée (voiture laissée, promeneur, autre joueur) ne peut pas se fermer : le jardin ouvre quand même, à côté
     await jouer(0, 140, Infinity, 150); expect(etat('royale')).toBe('ouverte');
-    mobiles = 1; await jouer(75, 0, Infinity, 150);
+    mobiles = [1]; await jouer(75, 0, Infinity, 150);
     expect([etat('royale'), etat('tuileries')]).toEqual(['ouverte', 'ouverte']);
     expect(GRILLE.cible).toBe(1); expect(z('royale-murs').visible).toBe(true); expect(scene.getObjectByName('royale-murs').visible).toBe(false);
     for (let i = 0; i < 90; i++) stepClosures([], DT);
@@ -213,7 +213,7 @@ describe('moteur', () => {
     await jouer(20, 40, Infinity, 2); expect(viesOuvertes()[0] === rue, "rue").toBe(true);
     await jouer(100, 0, Infinity, 2); expect(viesOuvertes()[0] === jardin, 'jardin 2').toBe(true);
     // témoin : la rue vide cède, ses maillages partent et le jardin reste
-    mobiles = 0; await jouer(75, 0, Infinity, 3);
+    mobiles = []; await jouer(75, 0, Infinity, 3);
     expect([etat('royale'), etat('tuileries')]).toEqual(['repos', 'ouverte']); expect(viesOuvertes()[0] === jardin, 'jardin 3').toBe(true);
     expect(scene.getObjectByName('royale-murs').visible).toBe(true);
     pasZones(t += DT, 0, 0, 0, 0, false, true, 0); expect(scene.children.length).toBe(avant);
