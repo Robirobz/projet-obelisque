@@ -97,6 +97,13 @@ Demande du propriétaire (capture) : « léger bug au coin de la place intérieu
 - **Reconstruire `louvre`** rafraîchit aussi sa vue lointaine du quai (`loin-galerie-rue-dos`, 477 à 480 triangles : `galerie` avait changé depuis) ; le reste du paquet sort identique, et deux constructions de suite donnent le même fichier.
 - **Limites** : forme de la travée d'angle supposée (aucune photo de l'angle regardée) ; ses ombres suivent les faces entières ; la vue lointaine de `louvre` dans `carrousel` n'est pas reconstruite (B909) ; rien vu sur un iPhone ; aucun essai de rendu lancé, temps d'image non mesuré (136 triangles, aucun matériau ni appel de plus).
 
+## Margelles des bassins : bassins pleins (B930, 28 déc., `louvre` v7)
+
+- **Cause** : la margelle était une boîte de 0,56 m par côté, raccourcie de 0,3 m à chaque bout (les pointes restaient ouvertes), et le dedans des bandes droites de 1 m qui se poussaient en sens contraires et s'annulaient. Un engin lancé de la grande pyramide retombait dans un bassin, y roulait et en sortait à travers la margelle (pas de 1,25 m).
+- **Correction** (`commun/louvre.py`, `Louvre.solides_bassin`) : rectangles inscrits posés sur chaque côté, de plus en plus profonds (un par mètre sur le plus long côté), tous côtés confondus du moins profond au plus profond : un corps entré ressort par le bord. Solides du lieu 471 → 465.
+- **Paquet** : la géométrie visible est celle de v6 à l'octet. Rebâtir `louvre` sans rien changer donne déjà d'autres lointains `loin-rohan-sol*` et `loin-galerie-sol*` (B1041) : seuls la version et `sim.solides` de la nouvelle construction ont été reportés dans le paquet v6. `lieu.py louvre` seul ne redonne donc pas ce paquet à l'octet.
+- **Essai** : `client/test/t930-bassins.test.mjs` (cinq essais, tous en échec sur v6). Ailleurs : `carree` sans défaut ; à `carrousel` et `rondpoint`, comme aux Tuileries, un corps posé au milieu d'un bassin peut y rester (B818), sans traversée du bord mesurée à pied.
+
 ## État de la rue de Rivoli (T502, étape 2)
 
 `tools/lieux/commun/rivoli.py` (plan, sol, mobilier, aires : les deux lieux), `rue_arcades.py` (îlot à arcades, hôtel d'angle, aile du palais, guichets), `atlas_rivoli.py`, `jeanne.py`. Repère commun : (584,2 ; 187,89), cap -0,302° ; y vers l'est, x vers le jardin, 0 au nu des arcades. Essai : `t502.test.mjs`.

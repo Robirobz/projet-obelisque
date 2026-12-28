@@ -8625,6 +8625,11 @@ Secondes par lieu, 4 à la fois, une seule mesure (bruit de plusieurs secondes ;
 - Page, avant la fusion de `main` : 4 319 388 → 4 328 285 octets (+8 897 ; gzip +3,3 ko). Aucun objet WebGL.
 - Non vérifié : iPhone ; deux téléphones ; serveur en ligne ; temps d'image et appels de dessin (aucune suite de rendu lancée) ; vitest entier.
 
+## Tour de l'Opéra ouvert aux voitures (28 déc., demandé par Paul, sans numéro de tâche)
+
+- Détail : `docs/lieux/garnier.md`, « Ouvert aux voitures ». `garnier` v8 : 1 620 996 octets, 49 834 triangles au pire.
+- Essais liés verts, dont `garnier-voitures.test.mjs` (tour complet dans les deux sens, vrai modèle de voiture).
+- Non vérifié : iPhone, partie à deux, serveur en ligne (à redéployer, niveau 15).
 ## Personnes réelles autorisées et moto au numéro 20 (28 déc., PR 275)
 
 Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/personnes-autorisees.md`, `.github/CODEOWNERS`), puis la fusion de la PR 275 : la moto de course reprend la livrée noire et bleue au numéro 20, première ligne de la liste. `moto-livree.test.ts` exige maintenant cette ligne et ces teintes, et plus rien de la livrée de T170. Vu en jeu sur deux vues, moto conduite. Aucun essai de rendu lancé, rien vu sur iPhone.
@@ -8636,6 +8641,14 @@ Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/perso
 - 98 % de ce temps : `boiteAire` rappelée pour chaque point dans `client/test/lieu/chaine.mjs`. Boîtes gardées (valeurs relues, un essai peut les abîmer sur place) et aires hors de portée écartées d'emblée : 554 s à 75 s ici. Mêmes défauts que l'ancienne version sur 24 catalogues, 23 abîmés au hasard.
 - Suites de rendu non lancées (aucun code du jeu touché).
 
+## B874 : la couronne qui passe devant le joueur s'ouvre (28 déc., première suite de T580)
+
+- **Constat.** Le tronc s'effaçait (T256), la couronne restait : au Carrousel, l'arbre (991 ; −58), d'échelle 0,45, a sa couronne à 2,5 m du sol, elle prenait le tiers haut de l'image à pied et flottait sans tronc. Au ballon, au bord ouest, la trame de `devant.ts` (T426) coupait les couronnes en lanières verticales ; le joueur se voyait. Elles y restent maintenant entières à côté de lui, jusqu'à un tiers de l'image à gauche. Une couronne adulte sur la ligne de visée n'a été vue que par le calcul, pas en image.
+- **Fait.** `decor/ouvre.ts` : écart entre l'ellipsoïde de la couronne et le couloir caméra → joueur, calculé par instance dans le vertex shader ; elle rentre dans sa cime. Cinq matières (image, écrans, cœur, cartes, voûte), donc tous les arbres du jeu, zones comprises. Elles ne suivent plus la trame du décor.
+- **Essayé et abandonné.** Rentrer dans le centre : il restait une motte de feuilles en haut de l'image. Un seul écart pour tout le monde : au pied d'un petit arbre la couronne rétrécie se détachait de ses branches ; d'où deux écarts, et le passage de l'un à l'autre au rythme du tronc.
+- **Mesuré sur le jumeau** (images de 1/60 s, plus grand pas de la part ; en regard, celui du tronc), arbre d'échelle 0,45 : à pied à 5,5 m/s 0,149 (0,161) ; en voiture à 8 m/s 0,279 (0,231), à 20 m/s 0,578 (0,547).
+- **Coût.** Programmes 128 → 123 (page d'essai, à pied au Carrousel), aucun appel de plus, page 4 338 068 → 4 340 080 octets (+ 2 012). Environ 130 opérations par sommet de couronne (comptées à la main), rien au pixel. Temps d'image non mesuré.
+- **Non vérifié.** iPhone ; `ab` et `regression` (accord du propriétaire) ; petit arbre pris de près en voiture : seulement sur le jumeau, la voiture n'a pas pu être posée dans les jardins du Louvre ; une couronne neigeuse du monde de Noël.
 ## T580 / B886 : grilles de la rue de Rivoli (28 déc.)
 
 - **Cause.** Barreaux de 1,3 cm (3,4 texels sur 1 024 pour 4 m) sur `z-ajoure`, coupée net à 0,5. Les réductions de la carte graphique les moyennent (environ 0,42 au niveau 2, 0,1 au loin) : tirets dès 6 m, puis plus rien. Les balcons, dans le même maillage, aussi.
@@ -8670,3 +8683,61 @@ Limites : de biais, les 12 premiers mètres du mur restent plus clairs que l'ouv
 **B1039.** La grille en tirets n'est pas dans `quai` (aucun fer découpé) mais dans `galerie`, le long des fossés de Flore (x 852 à 915). Même remède que B886. `galerie` v5 : 36 appels sur 40 au plus (35 avant), octets 69 % du budget (68), triangles 77 % et textures 77 % inchangés. `quai` rebâti avec le nouveau `quais.py` est identique octet pour octet : pas de nouvelle version. Rebâtir `galerie` a aussi recoupé le sol du Louvre vu par les guichets sur le paquet `louvre` courant (écart médian nul) ; à refaire après B930.
 
 **Coût** : porte fermée, @COUT. Temps d'image non mesuré.
+## T710, suites : rien n'accroche de `opera` au viaduc (28 déc., builder-visual, branche `claude/beautiful-volta-w5jxll`)
+
+- **Paquets** : `opera` v13 (v12 est celui de T729, fusionné avant ; les six autres se rebâtissent à l'octet avec les outils réunis), `fayette` v14, `peletier` v12, `maubeuge1` v10, `maubeuge2` v10, `maubeuge3` v10, `maubeuge4` v7, bâtis en boucle (`lieu.py --tours`) jusqu'à deux tours identiques. Chiffres par lieu : dernière section de chaque fiche.
+- **B1026** : 29 couples corbeille et borne à 0,71 à 0,73 m (il en faut 0,84) sur les paquets d'avant, aucun sous 0,95 m après. Un poteau ne glisse que si sa place d'origine était bonne pour toutes les autres règles : au premier jet, une borne refusée ailleurs réapparaissait devant la porte de `maubeuge4`.
+- **B1025** : huit redans, pas deux : quatre dans `opera`, deux dans `maubeuge1`, un dans `maubeuge2`, un dans `peletier`. `haussmann` n'est pas rebâti (`style.aire_pans` dans l'enfant).
+- **B1018** : aucune voiture au milieu de la rue dans `maubeuge4`, aucune entièrement sur le trottoir dans `maubeuge3` ; des flancs au-delà de la bordure de 0,08 à 0,90 m, plus rien au-delà de 5 cm. Quatre voitures ôtées.
+- **Essai** : `t710-suites.test.mjs` (27 cas, témoins compris) ; sur les paquets d'avant, 22 échouent.
+- **Dérive qui n'est pas de cette tâche** : une reconstruction sans changement donne déjà des vues lointaines plus légères (`maubeuge1` 43 964 triangles au lieu de 45 272, `maubeuge4` 48 365 au lieu de 49 502) : celles d'avant sortaient de paquets voisins plus anciens.
+- **Banc des portes** : `t550-conduite.mjs` répartit 75 images de chantier sur un compte d'étapes écrit à la main, périmé pour ces lieux (`maubeuge4` 1 416 au lieu de 1 038, puis 1 305 avec le nouveau paquet). Recompté. Avec le vrai compte, les paquets d'avant laissent la façade lointaine de `maubeuge4` à 33 m et les nouveaux à 33,9 m, sous les 35 m de `t652` et `t655` : la borne de cette seule arrivée passe à 33 (`borneLoin`), le défaut est noté B1047.
+
+## B930 : margelles des bassins du Louvre (28 déc.)
+
+Reproduit au vrai moteur : une trottinette lancée de la pointe de la grande pyramide (cap 0) retombait dans le bassin de (1209 ; 23), jugé libre parce que deux bandes intérieures s'y annulaient, puis en sortait en deux pas de 1,21 et 1,25 m. Aux pointes, les boîtes de margelle raccourcies laissaient le centre d'un marcheur à 5 cm du parement. Cause : données du lieu et poussées successives ; aucun code partagé changé. Correction et paquet : `docs/lieux/louvre.md`.
+
+Essai `t930-bassins.test.mjs` sur v6 puis v7 : points de grille où un corps reste dedans 19 680 → 0 ; marcheur et engins entrés jusqu'à -0,12 m du bord (seuil -0,3) → sous le seuil ; caisse d'une voiture -0,75 → -0,95 m (seuil -0,9) ; pas le plus long d'un engin lancé 1,25 → sous 0,6 m. `pentes.test.mjs` reprend la trottinette dans ses 24 caps. Paquet comparé champ à champ à v6 : seuls `version` et `sim.solides` diffèrent, et les 227 solides hors bassins sont les mêmes. `npm run raccord -- carrousel louvre --sans-bati` : « RACCORD BON sur 12, 2 déjà là, 1 avis ».
+
+Autres lieux (sonde jetable, sans rien rebâtir) : à pied vers chaque boîte `zone-bassin`, le centre entre au plus à -0,08 m de l'emprise des boîtes aux Tuileries, -0,3 à `carrousel` et `rondpoint`, -0,33 à `carree` ; aucune voiture n'a approché les bassins de `carree`, `carrousel` et des Tuileries dans la sonde.
+## T727 : quota d'écritures et traces effacées (28 déc., branche `claude/confident-thompson-t4sq1d`)
+
+- Règles, limites et essais : `docs/domaines/reseau.md`. Le propriétaire a écarté un plafond global et l'écriture du seul top 3.
+- `deposer` lit tout (pseudo, doublon, meilleur temps) avant la première écriture : c'est ce qui permet de refuser sans rien écrire et de ne compter que ce qui s'écrit.
+- Trouvé en route et corrigé : un temps annulé, renvoyé par son auteur, revenait au tableau en mémoire jusqu'à la relecture suivante (5 min).
+- Page : un 429 arrêtait la boucle d'envoi, les épreuves suivantes n'étaient pas essayées ; elles le sont maintenant.
+- Essais : `t727.test.mjs`, 13 sur 13 avec un Postgres 16 local (12 échouent sur les sources d'avant, le treizième, l'effacement manqué sur Postgres, y passe : il n'y avait rien à effacer) ; `leaderboard.test.mjs`, 16 sur 16 sur la même base.
+- Non vérifié : Neon, TLS, serveur en ligne, iPhone. Non lancé : vitest entier, `multi`, rendu.
+
+## T729 : Opéra, B934 et B935 (28 déc., par-dessus la PR 302)
+
+- Décisions, causes et essais : `docs/lieux/garnier.md`, « T729 ».
+- Paquets : `garnier` v9 à v10, 1 619 108 à 1 619 508 octets, 38 triangles de plus (perron 28, borne 10) ; `opera` v11 à v12, 1 770 420 à 1 770 932 octets, un potelet. Aucun autre maillage ne change de nombre de triangles ; `haussmann` rebâti est identique à l'octet. `fayette` v13 rebâti diffère déjà avant T729 (29 et 26 triangles de moins dans ses vues `repli-volumes` et `loin-peletier-volumes`) : laissé tel quel, B1035.
+- Cinq vues à la caméra du jeu, appels avant puis après : 38/41, 38/39, 42/54, 53/54, 57/57 (passants et voitures varient d'une prise à l'autre).
+- Fausses pistes : baisser le gain du matériau `soleil` assombrissait les bonnes travées ; une rugosité de 0,45 ne suffisait pas à éteindre la fenêtre.
+- Essais rouges sur les anciens paquets (3 sur 3) et sans `retourA` (3).
+- Non vérifié : iPhone, temps d'image, mémoire réelle avec les deux lieux gardés. Non lancé : vitest entier, suites de rendu.
+## T731 : la façade en travers de la rue d'Amsterdam (28 déc., B1028)
+
+- Cause : le reflet du pavillon est de la gare (`havre-verre`, 92,5 m de long, de (-225,6 ; 1244,2) à (-151,3 ; 1299,3)) sortait par le flanc. Il se replie maintenant le long de celui-ci (`Vitrages.retour`).
+- Paquet `havre` v21, 2 015 724 octets (v20 : 2 015 432), greffé : comparé maille par maille à la v20, seule `havre-verre` change (974 → 980 triangles). Pourquoi une greffe : `docs/lieux/havre.md`, T731.
+- `npm run raccord -- havre amsterdam --sans-bati --ref=aucune` : `facade` passe ; 4 contrôles bloquants sur 16 (5 avant), tous des façades lointaines à 7–14 m (`loin-amsterdam-fin`, `amsterdam-repli-volumes`) : autre cause, B1028.
+- Regardé en jeu, avant et après : la rue aux quatre mêmes points, dans les deux sens ; les verrières en quatre vues, porte ouverte et fermée, sans différence vue.
+- B1033, panneau ouest : regardé depuis la cour de Rome et mesuré par rayons, il ne se voit de nulle part ; paquet inchangé (`havre.md`). Vues de `havre` vers `lazare`, `pepiniere` et `haussmann` regardées : rien en travers.
+- Non vérifié : iPhone, temps d'image, vitest entier, rendu.
+
+## T730 : la place de Clichy d'après les travaux (28 déc.)
+
+- Constat, dates et sources : `docs/details-clichy.md`, « Après les travaux » ; cause et pièges : `docs/lieux/clichy.md`, T730.
+- `clichy` v12 : six refuges, promenade, trottoirs du nord et du sud, trois voies rouvertes ; tout dans la fiche, `trottoirs_rendus` retiré. 1 502 880 octets (v11 : 1 489 140), 44 959 triangles au pire (44 379), 35 appels (35). `amsterdam` v13 rebâti pour sa vue lointaine, après la livraison T731 : 1 618 272 octets.
+- Regardé en jeu, avant et après : six vues à la caméra du jeu, 31 à 52 appels et 70 250 à 95 797 triangles à l'image (avant : 31 à 52 appels).
+- Contrôles : `check --lieu clichy amsterdam`, `raccord amsterdam clichy` (bon sur 17, 2 avis), 12 fichiers d'essais des deux lieux ; `t730-clichy` échoue sur v11.
+- Non vérifié : iPhone, temps d'image, vitest entier, `regression`, `multi`. Reste : panneaux, balises et feux des refuges, petit refuge rond, bac planté de l'ouest.
+## T728 : structure de la base réservée au propriétaire (28 déc., branche `claude/gifted-dijkstra-nwq6h4`)
+
+- Les définitions de tables passent, à l'identique, de `server/base.ts` à `server/schema.ts`. Requêtes et `MENAGE` (des `update`) restent dans `base.ts`.
+- `client/test/garde-base.mjs` (0,8 s sur le dépôt) ; appelée directement par le travail « Documents », pour que ni `check.mjs` ni `docs.mjs` n'aient à être réservés ; aussi étape `base` de `check`, gardée par `--lieu`.
+- Choix : les commentaires de lignes entières sont ignorés, ceux après du code sont lus (les retirer demanderait de lire les chaînes, et un faux commentaire cacherait du SQL). Un alias npm vers `pg` est refusé (son import ne se verrait plus).
+- `t727.test.mjs`, comme `leaderboard.test.mjs`, crée et efface des tables sur une base jetable : exempté.
+- Essayé : une violation réelle posée dans `server/intrus.ts` (SQL sur deux lignes, import de `pg`) fait échouer la garde, l'étape `base` et l'essai « le dépôt passe », puis retirée. `garde-base`, `garde-public`, `leaderboard`, `t727` : 72 réussis, 6 sautés (sans Postgres, avant les derniers ajouts de documentation). tsc et construction du serveur : propres.
+- Non vérifié : la règle GitHub une fois les cases cochées (Code Owners, fusion par les agents du propriétaire, Dependabot), Postgres réel, CI. Non lancé : vitest entier, rendu.

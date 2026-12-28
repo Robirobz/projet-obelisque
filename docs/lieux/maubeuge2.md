@@ -113,3 +113,7 @@ Toujours **hors jeu**. Détail, mesures, voiture et vues : `maubeuge3.md`, même
 - **Porte de `maubeuge1`** : la première boîte tourne de 0,33 degré et finit en face de la sienne ; elle était 0,9 m trop à gauche, d'où un redan de chaque côté. Les murs sont maintenant à 1,3 m à gauche et 0,3 m à droite tout du long (0,45 à 1,22 et 1,17 à 0,56 avant).
 - **Porte de `maubeuge3`** : 1,7 cm de décalage rattrapé (0,01 degré).
 - **Vues lointaines** de `maubeuge1` v7 et `maubeuge3` v7. 1 525 404 octets, 37 appels.
+
+## T710, suites : rien n'accroche (28 déc., paquet v10)
+
+Redan de (950 ; 2057) corrigé ; poteaux à 0,95 m ; six voitures à 0,10 m sur la bordure remises (13 avant et après). 37 413 puis 37 328 triangles. Essai : `t710-suites.test.mjs` ; détail : `maubeuge.md`, « Restes ».

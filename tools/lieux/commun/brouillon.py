@@ -76,6 +76,9 @@ def construire(nom, fiche):
     sim, vie, mailles, *reste = Brouillon(nom, fiche, json.load(open(f, encoding='utf-8'))).rendre(); return (sim, vie, CA.retirer(nom, mailles), *reste)      # T619 : sans les faces qu'on ne voit de nulle part (`<lieu>/caches.txt`, caches.py)
 
 
+PASSE_CORPS, GLISSE = 0.95, (0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.6, -1.6, 2.0, -2.0)      # T710 : ce qu'un corps (0,84 m) demande entre deux poteaux ; de combien un poteau glisse le long de son trottoir pour le laisser
+
+
 class Brouillon:
     FEUILLE = SL.FeuilleLieu
 
@@ -163,6 +166,15 @@ class Brouillon:
         for t in {0.0, -largeur, largeur}: self.prendre(x + math.cos(h) * 0.85 - math.sin(h) * t, y + math.sin(h) * 0.85 + math.cos(h) * t, 0.3)
 
     def prendre(self, x, y, ray): self.pris.append((x, y, ray))
+
+    def degage(self, x, y, demi, autres=(), passe=PASSE_CORPS):
+        """T710 : entre un poteau de demi-côté `demi` posé là et chacun des poteaux déjà posés (arbres compris), ou à venir (`autres` : bornes en (x, y)), un corps passe."""
+        coin = passe + demi * math.sqrt(2)
+        for s in self.solides:
+            if max(s.get('hw', 9), s.get('hh', 9)) > 0.5: continue
+            c, z, dx, dy = s.get('ca', 1.0), s.get('sa', 0.0), x - s['x'], y - s['y']
+            if math.hypot(max(0, abs(dx * c + dy * z) - s['hw']), max(0, abs(dy * c - dx * z) - s['hh'])) < coin: return False
+        return all(math.dist((x, y), q) >= coin + 0.2 * math.sqrt(2) for q in autres)
 
     def ombre(self, x, y, hw, hh, h, c=0.8): self.ombres.append(('b', x, y, hw, hh, h, c))
 
@@ -724,16 +736,21 @@ class Brouillon:
             x, y = PLN.points(b)[0]
             q = next(((x + dx, y + dy) for dy in (0, 1.5, -1.5, 3, -3, 4.5, -4.5, 6, -6) for dx in (0, 0.5, -0.5) if ici(x + dx, y + dy) and all(self.ok(x + dx, y + dy + k, 1.0) for k in (-1.8, 0, 1.8))), None)
             if q: F, s, _ = self.boite(0.0)(*q); (GT.guimard if GT.est_guimard(self, x, y) else V.bouche_metro)(F, s, 0.0, 0.0); self.pris += [(q[0], q[1] + k, 1.1) for k in (-1.8, 0, 1.8)]
+        plus = [self.rl.lieu(*q) if self.rl else tuple(q) for q in self.st.get('bornes_plus', [])]
+        def au_large(x, y, rot, ray, demi, bon=lambda x, y: True, long=GLISSE):
+            """T710 : le point où le poteau laisse passer un corps à côté de tous les autres, glissé le long du trottoir s'il le faut ; None : il n'y en a pas."""
+            tient = lambda a, b: ici(a, b) and bon(a, b) and self.ok(a, b, ray)
+            return next(((a, b) for a, b in ((x + math.cos(rot) * k, y + math.sin(rot) * k) for k in long) if tient(a, b) and self.degage(a, b, demi, plus)), None) if tient(x, y) else None      # une place refusée pour une autre raison le reste
         libre = lambda x, y: not any(math.hypot(x - a, y - b) < r for a, b, r in self.st.get('sans_potelets', []))      # T668b : `sans_potelets` [[x, y, rayon]] du lieu : pas de potelet là (deux potelets et un feu à 0,8 m l'un de l'autre, on s'y coinçait)
         for a, b, _, raye in self.traits:
             if not raye: continue
             u = np.array(b) - np.array(a); l = np.hypot(*u); u = u / l; v = np.array([-u[1], u[0]])
             for bout, s in ((np.array(a), -1), (np.array(b), 1)):
-                q = bout + u * s * 1.0 + v * 2.9 * s
-                if ici(*q) and self.ok(*q, 0.3) and all(math.dist(q, z[:2]) > z[2] for z in self.st.get('sans_feux', [])): poser(*q, math.atan2(v[1], v[0]), 0.3, 'feu', 1); self.ombre(*q, 0.08, 0.08, 3.4, 0.6)
+                q = bout + u * s * 1.0 + v * 2.9 * s; q = au_large(*q, math.atan2(v[1], v[0]), 0.3, 0.1)
+                if q and all(math.dist(q, z[:2]) > z[2] for z in self.st.get('sans_feux', [])): poser(*q, math.atan2(v[1], v[0]), 0.3, 'feu', 1); self.ombre(*q, 0.08, 0.08, 3.4, 0.6)
                 for k in (-1.2, 1.2):
                     q = bout + u * s * 0.75 + v * k
-                    if ici(*q) and self.ok(*q, 0.1, bord=1) and libre(*q): poser(*q, 0.0, 0.12, 'potelet')
+                    if ici(*q) and self.ok(*q, 0.1, bord=1) and libre(*q) and self.degage(*q, 0.07, plus): poser(*q, 0.0, 0.12, 'potelet')
         for x, y in self.st.get('mats', []):
             poser(x, y, 0.0, 0.3, 'mat', self.s['x'] - x); self.ombre(x, y, 0.08, 0.08, 7.0, 0.6)
         for x, y in self.st.get('bancs', []):
@@ -742,7 +759,8 @@ class Brouillon:
             for x, y in [q for q in (PLN.points(b)[0] for b in self.d.get('bancs', [])) if x0 < q[0] < x1 and y0 < q[1] < y1 and ici(*q)][::pas]:
                 w = self.voie(x, y); self.banc_simple(x, y, math.atan2(w[0][1], w[0][0]) if w else 0.0)
         for x, y, rot, *_ in [] if 'mats' in self.st else self.le_long(26.0, 0.9):
-            if self.ok(x, y, 0.25) and p.ici(x, y, 1): poser(x, y, rot, 0.3, 'reverbere', True, ici(x, y)); self.ombre(x, y, 0.08, 0.08, 5.2, 0.6)
+            q = au_large(x, y, rot, 0.25, 0.18, lambda a, b: p.ici(a, b, 1)) if ici(x, y) else (x, y) if self.ok(x, y, 0.25) and p.ici(x, y, 1) else None      # hors de l'aire, un décor : il reste où il est
+            if q: x, y = q; poser(x, y, rot, 0.3, 'reverbere', True, ici(x, y)); self.ombre(x, y, 0.08, 0.08, 5.2, 0.6)
         # terrasses de café avant le reste : contre un front, là où le trottoir garde 1,8 m de passage
         for g, a, b, cle in self.BO.liste if self.BO else []:                      # T553 : la terrasse d'un café du relevé, à la profondeur de ses rangs de tables
             if rangs := BO.BOUTIQUES[cle]['terrasse']:
@@ -764,7 +782,8 @@ class Brouillon:
             if not all(ici(x + t[0] * a + nx * b, y + t[1] * a + ny * b) and not p.lire(p.chaussee, x + t[0] * a + nx * b, y + t[1] * a + ny * b) and self.ok(x + t[0] * a + nx * min(b, 2.6), y + t[1] * a + ny * min(b, 2.6), 0.05) for a in np.linspace(-lg / 2 - 0.6, lg / 2 + 0.6, 7) for b in (0.5, 2.6, 4.6)): continue
             F, s, m = self.boite(math.atan2(-ny, -nx))(x, y); Commerces(F, s, m).terrasse(0.0, 1, -lg / 2, lg / 2, TOILES_CAFE[n_t % 2]); n_t += 1; self.pris += [(x + t[0] * a + nx * 1.4, y + t[1] * a + ny * 1.4, 1.6) for a in np.arange(-lg / 2, lg / 2 + 0.1, 1.6)]
         for i, (x, y, rot, nx, ny) in enumerate(self.le_long(48.0, self.st.get('corbeilles_retrait', 1.6), 9.0)):      # T715 : sur un trottoir de 2 m, 1,6 m de la bordure est contre les façades, au milieu du passage
-            if ici(x, y) and self.ok(x, y, 0.4) and x * self.st.get('corbeilles_cote', 0) >= 0: poser(x, y, rot, 0.4, 'corbeille')      # T714 : `corbeilles_cote` (-1 ou 1) : d'un seul côté de l'axe, l'autre trottoir est trop étroit devant des voitures garées
+            q = au_large(x, y, rot, 0.4, 0.26) if x * self.st.get('corbeilles_cote', 0) >= 0 else None
+            if q: poser(*q, rot, 0.4, 'corbeille')      # T714 : `corbeilles_cote` (-1 ou 1) : d'un seul côté de l'axe, l'autre trottoir est trop étroit devant des voitures garées
         for i, (x, y, rot, nx, ny) in enumerate(self.le_long(70.0, 2.4, 22.0)):
             if i < 4 and ici(x, y) and self.ok(x, y, 2.1) and all(ici(x - nx * k, y - ny * k) for k in (2.6, 3.6)): poser(x, y, rot, 2.2, 'kiosque' if i % 2 else 'colonne'); self.ombre(x, y, 1.0, 1.0, 3.2, 0.7)
         if self.genre == 'boulevard':
@@ -777,9 +796,10 @@ class Brouillon:
         elif self.genre == 'rue':
             for x, y, rot, nx, ny in self.le_long(self.st.get('pas_bornes', 2 * A.TRAVEE), 0.45, 2.0):
                 # T620 : `potelets` : potelets de fonte au lieu de bornes de pierre, aucun le long d'un rang garé (`garees_rangs`)
-                if ici(x, y) and self.ok(x, y, 0.2) and libre(x, y) and not any(c * x > 0 and a - 2 <= y <= b + 2 for c, a, b in self.st.get('garees_rangs', [])): poser(x, y, *((0.0, 0.12, 'potelet') if self.st.get('potelets') else (rot, 0.22, 'borne')))
+                q = au_large(x, y, rot, 0.2, 0.2, libre)
+                if q and not any(c * x > 0 and a - 2 <= y <= b + 2 for c, a, b in self.st.get('garees_rangs', [])): poser(*q, *((0.0, 0.12, 'potelet') if self.st.get('potelets') else (rot, 0.22, 'borne')))
         # T628, `style.bornes_plus` [[x, y] du jeu] : une borne posée à la main, là où l'aire s'arrête sans rien de dessiné
-        for q in self.st.get('bornes_plus', []): poser(*(self.rl.lieu(*q) if self.rl else q), 0.0, 0.22, 'borne')
+        for q in plus: poser(*q, 0.0, 0.22, 'borne')
         DR = 0
         for b in self.d.get('velos', []):                                          # arceaux à vélos : en épi, perpendiculaires à la voie la plus proche
             x, y = PLN.points(b)[0]; w = self.voie(x, y)
@@ -902,6 +922,7 @@ class Brouillon:
                 if self.rl: raise SystemExit('style.aplats_voisin : repère du jeu seulement')
                 print('commerces du voisin, porte fermée : %d' % len(aplats.poser(self.BO, *self.st['aplats_voisin'])))
             for u, w in self.jointes(self.a_fermer): self.fermer_rue(u, w)
+            for q in self.st.get('bornes', []): self.borne(*q)
             if self.rl:                                                           # T386 : un passage que la fermeture couperait n'est pas peint, ni ses feux : personne ne le traverse
                 self.traits = [t for t in self.traits if not (t[3] and any(dist(q, t[0], t[1]) < 0.6 for q in self.barres))]
             return
@@ -955,6 +976,12 @@ class Brouillon:
                     x, y = q[0] - o[0], q[1] - o[1]; tx, ty = (o[0] - e[0]) / max(L, 0.1), (o[1] - e[1]) / max(L, 0.1)
                     if 0.15 < x * tx + y * ty < 1.3 and abs(x * ty - y * tx) < 0.15 and not any(PLN.dans_boite(b, o[0] + x / 2, o[1] + y / 2) for b in self.aire): f[a] = q
         return F
+
+    def borne(self, x, y):
+        """T729 : une borne au point (x, y) du jeu, dans un angle de l'aire trop étroit pour un panneau de clôture : on s'y arrêtait sans rien voir."""
+        u, w = self.rl.lieu(x, y) if self.rl else (x, y)
+        if self.st.get('ceinture'): GAR.GT.borne(Repere(self.V, u, w, 0.0)); return
+        self.poses.setdefault('potelet', []).extend([round(u, 2), 0.0, round(-w, 2), 0.0, 1.0]); self.solide(u, w, 0.07, 0.07, 'zone-potelet', 1.05)
 
     def fermer_rue(self, u, w):
         """T386 : barrières basses et potelets de u à w, pas de haies en bacs."""

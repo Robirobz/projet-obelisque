@@ -76,3 +76,7 @@ Essai : `client/test/t711-poches.test.mjs`.
 - **Fonds** (pièce `fond`) : façades de l'hôpital au bout de la trouée derrière la grille, immeubles du boulevard au-dessus du viaduc et chaussée à leur pied ; l'horizon vide et le pignon beige ne se voient plus aux vues de la relecture. Dessin supposé, d'après aucune photo.
 - **Reste** : vitres des étages du flanc est bleu nuit à l'ombre ; B1024 (`maubeuge.md`).
 - **Mesuré** (`lieu.mjs maubeuge4`, tout OK), v4 puis v5 : 1 620 640 puis 1 682 804 octets (1 256 029 téléchargés) ; triangles au pire 50 138 (v3 : 44 205) ; 31 appels et 20,6 Mio de textures, comme en v3. Douze vues à la caméra du jeu, 4 et 8 m des façades : 33 à 61 appels avant, 35 à 60 après.
+
+## T710, suites : rien n'accroche (28 déc., paquet v7)
+
+Poteaux à 0,95 m ; rangées garées remises sur la chaussée (jusqu'à 0,42 m de débord), aucune au milieu de la rue (déjà réglé par T711), 35 voitures avant et après ; un vélo attaché au lieu de trois (tirage au hasard décalé). 49 502 puis 48 344 triangles. Au banc, la vue lointaine de ce lieu reste dessinée jusqu'à 33,9 m de la voiture à l'aller (B1047). Essai : `t710-suites.test.mjs` ; détail : `maubeuge.md`, « Restes ».

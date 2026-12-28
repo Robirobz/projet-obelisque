@@ -99,3 +99,7 @@ Fusion du 27 déc. : les clefs `lorgnon`, `lanterne` et `porche` de `style.bouti
 - **Dos au mur, (831 ; 1806), cap -140** : le grand pan beige était le noyau d'un mur mitoyen ; `style.sans_mitoyens` ne le dessine plus qu'au-dessus de l'immeuble voisin. Le sol nu à l'intérieur d'un immeuble ouvert à la caméra est la règle du moteur (T425), pas touchée.
 - **Notre-Dame-de-Lorette** : non vue sur deux vues de plus, (776 ; 1718,6) cap 193 et, dans `peletier`, (685 ; 1424) cap 99,5 : reste « à faire » dans les deux `notables.json`.
 - **Mesuré** (`lieu.mjs maubeuge1`, tout OK), v6 puis v7 : 1 785 856 puis 1 778 468 octets ; 38 appels, inchangé ; 21,8 Mio de textures, inchangé.
+
+## T710, suites : rien n'accroche (28 déc., paquet v10)
+
+Redans de (844 ; 1829) et (728 ; 1645) en pan coupé ; poteaux à 0,95 m ; rangées garées qui passaient la bordure de 0,32 m au plus remises sur la chaussée (25 voitures avant et après). 45 272 puis 43 799 triangles ; la feuille du sol lointain de `maubeuge2` passe de 480 à 308 lignes, à la même finesse (coupe plus courte). Essai : `t710-suites.test.mjs` ; détail : `maubeuge.md`, « Restes ».

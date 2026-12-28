@@ -18,6 +18,14 @@ git config core.hooksPath .githooks
 
 Le réglage vaut pour le clone entier, tous ses worktrees compris ; une branche sans `.githooks/` n'a alors aucune garde.
 
+## Base de données
+
+La structure de la base (bases, tables) ne s'écrit que dans `server/schema.ts` et toute PR qui la change attend l'approbation de `@guillim` (`docs/domaines/livraison.md`, T728).
+
+## Créer un monde parallèle
+
+Point d'entrée fortement recommandé : une cabine de toilettes de chantier, comme pour la fête de nuit et le monde de Noël. Le joueur n'a ainsi qu'un seul signe à reconnaître. Trois cabines de la rangée sont encore libres ; donne à la tienne une marque discrète sur la porte. Si ton monde demande une autre entrée, dis pourquoi dans la PR. Détails : `docs/domaines/jeu.md` (« Entrance of a new parallel world »).
+
 ## Licence
 
 Le projet est sous licence MIT (`LICENSE`). En proposant une pull request, tu acceptes que ta contribution soit publiée sous cette licence.
