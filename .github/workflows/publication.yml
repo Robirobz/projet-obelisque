@@ -103,6 +103,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+      # T728 : la structure de la base ne se change que dans server/schema.ts (.github/CODEOWNERS). Avant tout autre script du dépôt,
+      # sans installation : rien d'une PR ne s'exécute avant elle. Dans ce travail exigé par la règle de main, dont le nom ne change pas.
+      - run: node client/test/garde-base.mjs
       - run: node client/test/docs.mjs
 
   publier:
