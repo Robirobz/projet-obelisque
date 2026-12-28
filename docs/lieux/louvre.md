@@ -97,6 +97,15 @@ Demande du propriétaire (capture) : « léger bug au coin de la place intérieu
 - **Reconstruire `louvre`** rafraîchit aussi sa vue lointaine du quai (`loin-galerie-rue-dos`, 477 à 480 triangles : `galerie` avait changé depuis) ; le reste du paquet sort identique, et deux constructions de suite donnent le même fichier.
 - **Limites** : forme de la travée d'angle supposée (aucune photo de l'angle regardée) ; ses ombres suivent les faces entières ; rien vu sur un iPhone ; aucun essai de rendu lancé, temps d'image non mesuré (136 triangles, aucun matériau ni appel de plus).
 
+## Quai vu porte fermée : des volumes blancs (B1052, 28 déc., `louvre` v8)
+
+- **Ce qu'on voyait** : `loin-galerie`, la vue porte fermée du quai, avait des blocs tout blancs (tablier et parapets du pont) derrière une chaussée brune et nue. Le défaut est antérieur à la PR #314 : positions, normales et teintes de cette vue sont les mêmes, à l'octet, dans `louvre` v6 et v7.
+- **Qui le voit** : à travers les arches, tout joueur dans la cour, tant que `galerie` n'est pas ouvert (33 m de la barrière). De tout près, seulement si le paquet (1 437 780 octets) met plus de 10 s à arriver à pied (3,2 m/s), 5 s au sprint, 3 s en voiture à 10 m/s : moins de 1,1, 2,2 et 3,5 Mbit/s environ (calcul), ou s'il n'arrive pas.
+- **Cause** : ces volumes prennent la teinte d'un point de la feuille des façades, dont le matériau (`z-rue-dos`, au dos du soleil) a un gain de 3,2. Juste à l'ombre, il brûlait les faces au soleil.
+- **Correction** (`vue_lointaine.py`, `_teintes`, `au_soleil`) : deux points de feuille, celui des faces au soleil divisé par le gain. Dans le paquet, 71 sommets sur 1 012 changent de point, rien d'autre, sans rebâtir `louvre` (B1041) : ni triangle, ni appel, ni image de plus, 240 octets.
+- **Reste** : la chaussée sans marquage ni voiture. Sa peinture est hors de la vue (`galerie-peinture`) : `louvre` est à 59 828 triangles sur 60 000 et 40 appels sur 40. Elle ne se voit que de tout près, réseau lent.
+- Non vérifié : une construction complète de `louvre` avec ce code (relevés absents ici), l'iPhone. Essai : `louvre.test.mjs`.
+
 ## Margelles des bassins : bassins pleins (B930, 28 déc., `louvre` v7)
 
 - **Cause** : la margelle était une boîte de 0,56 m par côté, raccourcie de 0,3 m à chaque bout (les pointes restaient ouvertes), et le dedans des bandes droites de 1 m qui se poussaient en sens contraires et s'annulaient. Un engin lancé de la grande pyramide retombait dans un bassin, y roulait et en sortait à travers la margelle (pas de 1,25 m).

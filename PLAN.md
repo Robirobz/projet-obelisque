@@ -45,8 +45,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B1012 | `maubeuge2`: notables and plaques never seen in the game, plaque of no. 45 missing (rest done, T654) | todo | | T654 |
 | B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | todo | | T710 |
 | T616, T617 | `amsterdam.md` | doing | | |
-| B1051 | T580: on foot, young tree crown half open, afloat, while he stands still (`ouvre.ts`) | doing |
-| B1052 | T580: closed `galerie` seen from the Louvre: bare brown ground, white blocks | doing |
+| B1051 | T580: on foot, young tree crown half open while he stands still (`ouvre.ts`) | review | | Now whole or gone (two thresholds, timed fade), trunk with it. Left: the shadow stays. Not run: iPhone, frame time |
+| B1052 | T580: closed `galerie` seen from the Louvre: white blocks | review | | `louvre` v8, not rebuilt; older than PR #314. Left: plain road up close, slow network only (`louvre.md`) |
 | B909 | (T593) `carrousel` v5 à relire : porte du Louvre et grilles. **Ouvert : `tuileries`** | doing | | T580 |
 | T729 | Opéra : B934, B935 (`garnier.md`) | review | | `garnier` v10, `opera` v12, with PR #302. Left: iPhone, frame time |
 | B1035 | `fayette` v13 rebuilt differs (far views): v14 | todo | | |

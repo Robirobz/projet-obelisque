@@ -8773,3 +8773,20 @@ Autres lieux (sonde jetable, sans rien rebâtir) : à pied vers chaque boîte `z
 **Essais** : quatre de plus dans `t496-carrousel`, tous en échec sur v4. **Piège** : une ombre de nuage passe (`nuages.ts`) ; à la même place, un socle va de 177 à 120 en quelques secondes. Ne comparer des tons que dans la même image.
 
 **Restes** : B1045, `louvre.py` doit écarter `carrousel-grille` de son `repli` à son prochain bâti (un appel de trop sinon). B1046, arceaux bas des pelouses encore sur la matière coupée, en tirets de loin ; la feuille de fer n'a pas leur dessin et le paquet est plein.
+
+## B1051 : au repos, un arbre est entier ou parti (28 déc.)
+
+- **Cause** : B874 donnait à la couronne une part gardée selon son écart au couloir caméra-joueur, sans état. Debout en (992,6 ; -58,9), la caméra entre 18° et 46°, l'arbre du Carrousel (échelle 0,45) restait ouvert de 10 à 90 %, au-dessus d'un tronc en pointillé.
+- **Règle** (`decor/ouvre.ts`) : une décision par image et par arbre voisin, à deux seuils (0,5 et 1,1 m), et un fondu dans le temps (0,22 s, 0,3 s). Le shader lit la part dans `uOuvre` (16 places) ; le bois se dissout avec la couronne (`partirAvec`). Un jeune arbre part dès que son tronc commence à s'effacer.
+- **Où sont les arbres** : les instances des maillages de couronnes dessinés à l'image d'avant (`onBeforeRender`). Place, lieux et massifs, sans liste à tenir.
+- **Mesuré** (`b874.test.ts`, jumeau du shader, vraies matières) : à toute orientation de 2° en 2°, entier ou parti 0,35 s après la rotation, puis immobile ; sur place l'arbre manque sur 147° de tour en arrivant entier, 201° en étant parti. Aucune jeune couronne entière au-dessus d'un tronc entamé, à pied, en trottinette et en voiture (échelles 0,42 à 0,7). Plus grand pas par image : 0,113 en marchant et à 6,2 m/s, 0,181 à 11 m/s, 0,324 en voiture à 20 m/s ; à 120 Hz 0,057, 0,091 et 0,166. B874 donnait 0,34 au sprint et 0,58 en voiture. Au plus 11 arbres partis à la fois (ballon à 6 et 8 m).
+- **Pièges** : à l'ancien réglage, le tronc debout raccourcissait les seuils même au ballon : 589 poses avec une couronne entière sur le joueur. En l'air, le tronc ne compte plus. Un arbre derrière la caméra ne doit pas rester parti : il réapparaîtrait en se tournant.
+- **Coût** : 0,002 ms par image, 0,05 ms quand on relève 3 040 instances (machine chargée) ; 125 programmes avant et après ; appels et triangles identiques aux mêmes vues (63 et 121 697) ; page + 1 674 octets.
+- **Fondu vu image par image** (jeu figé, 1/60 s par image) : de 110° à 32°, plus rien à l'image 13 ; de retour à 110°, entier à l'image 19.
+- **Regardé** (rendu logiciel, caméra de jeu, avant et après) : (992,6 ; -58,9) à 10, 24, 32, 60 et 110°, (990 ; -60,5) et (994 ; -56) à 45°.
+- **Limites** : l'ombre au sol reste ; tout près d'un jeune arbre, il manque sur une bonne partie du tour.
+- Non vérifié : iPhone, temps d'image, `regression`, `ab`, `perf`, `multi`, vitest entier. `decor.md` lu par sections, pas en entier.
+
+## B1052 : la vue porte fermée du quai, sans blocs blancs (28 déc., `louvre` v8)
+
+Antérieur à la PR #314 (géométrie et teintes de `loin-galerie` identiques à l'octet dans v6 et v7). Une seule teinte pour les volumes, prise sur une feuille au gain de 3,2 : juste à l'ombre, brûlée au soleil. Deux points de feuille désormais (`_teintes`, `au_soleil`), 71 sommets retouchés dans le paquet v7 sans rebâtir (B1041), sans triangle ni appel de plus. Détail, qui le voit et ce qui reste : `docs/lieux/louvre.md`. `louvre.test.mjs` : un essai de plus, en échec sur v7 (44 sommets).
