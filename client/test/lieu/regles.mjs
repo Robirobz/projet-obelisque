@@ -16,6 +16,8 @@ export const PLAFONDS = { octets: 2_097_152, gzip: 1_600_000, triangles: 60_000,
 /** Attributs de sommet des géométries de la place par matériau de base : un maillage qui diffère lie un programme de plus. */
 const ATTRIBUTS = { sol: 'normal:3 position:3 uv:2', bordure: 'aK:2 normal:3 position:3', peinture: 'aP:4 aQ:4 color:4 normal:3 position:3', 't38-vitres': 'aFen:4 normal:3 position:3 uv:2',
   vcFlat: 'color:3 normal:3 position:3', vcFlatP: 'color:3 normal:3 position:3', 'vcFlat-efface': 'color:3 normal:3 position:3', 'bois-arbre': 'color:3 normal:3 position:3', ajoure: 'color:3 normal:3 position:3 uv:2',
+  // B886 : grilles et garde-corps, sur la matière de la grille du jardin (decor/bords.ts)
+  'grille-fer': 'normal:3 position:3 uv:2',
   'eau-bassin': 'normal:3 position:3 uv:2', 'nappe-eau': 'position:3 uv:2',
   // T503 : pierre des quais et eau de la Seine, matières de la place
   't111-quai': 'color:3 normal:3 position:3', 't38-seine': 'normal:3 position:3 uv:2',

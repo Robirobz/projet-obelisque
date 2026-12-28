@@ -37,7 +37,7 @@ export function brancher(vi) {
   vi.stubGlobal('createImageBitmap', async () => ({ width: 4, height: 4, close() {} }));
   vi.spyOn(performance, 'now').mockImplementation(() => { H.cout += H.prix; return H.t * 1000 + H.cout; });
   const scene = new THREE.Scene();
-  for (const nom of ['sol', 'bordure', 'peinture', 't38-vitres', 'ajoure', 'bois-arbre', 'nappe-eau', 'eau-bassin', 'vcFlat', 'vcFlatP', 'vcFlat-efface', 'vcMetal', 't111-quai', 't38-seine', 'mur-royale', 'zinc']) {
+  for (const nom of ['sol', 'bordure', 'peinture', 't38-vitres', 'ajoure', 'grille-fer', 'bois-arbre', 'nappe-eau', 'eau-bassin', 'vcFlat', 'vcFlatP', 'vcFlat-efface', 'vcMetal', 't111-quai', 't38-seine', 'mur-royale', 'zinc']) {
     const mat = new THREE.MeshBasicMaterial(); mat.name = nom; scene.add(new THREE.Mesh(new THREE.BufferGeometry(), mat));
   }
   H.camera = new THREE.PerspectiveCamera(); H.scene = scene;
