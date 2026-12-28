@@ -10,4 +10,4 @@ const outils = py('-c', 'import numpy, PIL, shutil; assert shutil.which("cc")').
 
 it('bâtis de front, les lieux sont ceux d\'une suite ; `--tours` s\'arrête quand plus rien ne bouge', () => essai('tournee'), 60_000);
 // GitHub n'a pas numpy : cette moitié ne tourne que là où l'on bâtit des lieux
-it.skipIf(!outils)('la boucle en C et le dessin écourté rendent ce que rendait le calcul entier', () => essai('pixels'), 60_000);
+it.skipIf(!outils)('le dessin écourté de caches.c rend ce que rendait le dessin entier', () => essai('pixels'), 60_000);

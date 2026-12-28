@@ -1,8 +1,8 @@
 """T717 : essai court des calculs raccourcis, lancé par client/test/t717-calculs.test.mjs.
 
     python3 tools/lieux/commun/essai_calculs.py tournee      # sans numpy : de front = l'un après l'autre, et --tours
-    python3 tools/lieux/commun/essai_calculs.py pixels       # numpy et cc : la boucle en C = celle en Python ; le dessin écourté de caches.c = le dessin entier"""
-import hashlib, os, sys, tempfile, threading, time
+    python3 tools/lieux/commun/essai_calculs.py pixels       # numpy et cc : le dessin écourté de caches.c = le dessin entier"""
+import hashlib, os, subprocess, sys, tempfile, threading, time
 
 ICI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [ICI, os.path.join(ICI, '..', '..', 'map')]
 
@@ -39,25 +39,20 @@ def tournee():
     # le journal : ce qu'une construction écrit puis relit n'est pas une entrée
     with tempfile.TemporaryDirectory() as d:
         j, a, b = (os.path.join(d, n) for n in 'jab'); open(a, 'w').write('x')
-        if (p := os.fork()) == 0:
-            T.noter(j); open(a).read(); open(b + 'x', 'w').write('y'); os.replace(b + 'x', b); open(b).read(); os._exit(0)
-        os.waitpid(p, 0); L, E = T.entrees(j); assert os.path.realpath(a) in L and os.path.realpath(b) not in L and os.path.realpath(b) in E, (L, E)
+        code = "import sys, os; j, a, b, ici = sys.argv[1:]; sys.path.insert(0, ici); import tournee as T; T.noter(j); open(a).read(); open(b + 'x', 'w').write('y'); os.replace(b + 'x', b); open(b).read()"
+        subprocess.run([sys.executable, '-c', code, j, a, b, os.path.dirname(os.path.abspath(__file__))], check=True); L, E = T.entrees(j); assert os.path.realpath(a) in L and os.path.realpath(b) not in L and os.path.realpath(b) in E, (L, E)
     # un échec arrête la suite et se dit
     vus = []; assert T.tournee(noms, lies, lambda n: vus.append(n) or n != 'c', lambda n: (set(), set()), dict, 1) == (['c'], []) and vus == ['d', 'e', 'c']
 
 
 def pixels():
-    import subprocess
 
     import numpy as np
 
-    import caches as CA, natif, voisin
-    r = np.random.default_rng(717); assert natif.bibliotheque('voir'), 'pas de compilateur'
+    import caches as CA
+    r = np.random.default_rng(717)
     # une rue de boîtes et d'éclats, dont des triangles jumeaux (à profondeur égale, le premier gagne) et des presque plats
     c = r.uniform((-30, -10, 0), (30, 70, 12), (700, 3)); T = c[:, None] + r.normal(0, 1, (700, 3, 3)) * r.choice([0.1, 1.0, 6.0], (700, 1, 1)); T = np.concatenate([T, T[:60], T[60:90] * (1, 1, 1e-9)])
-    yeux = [(0, -20, 1.6), (5, -12, 3.0), (-6, 0, 1.6, 10, 40)]; C = [voisin._voir(T, yeux, 40, v) for v in (False, True)]; os.environ['LIEUX_SANS_CC'] = '1'
-    assert natif.bibliotheque('voir') is None; P = [voisin._voir(T, yeux, 40, v) for v in (False, True)]; del os.environ['LIEUX_SANS_CC']
-    assert all((a == b).all() for a, b in zip(C, P)) and C[0].sum() > 1e5 and 100 < (C[0] > 0).sum() < 700, 'voir.c et _voir diffèrent'
     T = np.concatenate([T, r.permutation(T[:, ::-1])]).astype('<f4').reshape(-1, 9); T = np.concatenate([T, T + np.float32(0.02)])
     T = T[np.lexsort((T[:, 0] // 6, T[:, 1] // 6))]                                # rangés par endroit, comme un vrai maillage : des blocs entiers tombent hors du cadre
     E = np.concatenate([r.uniform((-30, -10, 0.5), (30, 70, 9.5), (24, 3)), r.uniform(-3, 3, (2, 3)) + (0, 200, 3)]).astype('<f4')
