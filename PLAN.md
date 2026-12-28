@@ -43,14 +43,11 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B1012 | `maubeuge2`: notables and plaques never seen in the game, plaque of no. 45 missing (rest done, T654) | todo | | T654 |
 | B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | todo | | T710 |
 | T616, T617 | `amsterdam.md` | doing | | |
-| B1051 | T580: on foot, young tree crown half open while he stands still (`ouvre.ts`) | review | | Now whole or gone (two thresholds, timed fade), trunk with it. Left: the shadow stays. iPhone not seen; `ab`: owner says no need |
-| B1052 | T580: closed `galerie` seen from the Louvre: white blocks | review | | `louvre` v8, not rebuilt; older than PR #314. Left: plain road up close, slow network only (`louvre.md`) |
-| B909 | (T593) `carrousel` v5, `tuileries` v22: garden hoops blended, no longer dashes. East gate: no jump where it opens, not rebuilt. Frame time not measured | review | | T580 |
 | T729 | Opéra : B934, B935 (`garnier.md`) | review | | `garnier` v10, `opera` v12, with PR #302. Left: iPhone, frame time |
 | B1035 | `fayette` v13 rebuilt differs (far views): v14 | todo | | |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
-| B883 | `carree` v5 à relire : vue lointaine recoupée dans `louvre` v7 (dallage, pyramide, arbres, arcade) ; fermée ou ouverte, l'arche est la même (`louvre.md`, `PROGRESS.md`). Grilles sans tirets. `quai` à relire aussi (`quai-loin`). Limites : nuit, iPhone non vus | review | | T580 |
 | B1056 | Passage de l'Horloge vu de la cour Napoléon, `carree` fermée : pierre plus pâle et plafond noir (copie dans `louvre`) ; visible de près si le paquet tarde | todo | | T580 |
+| B1065 | `raccord.mjs:98` compares with `origin/main`: after a merge, use `--ref <parent>`; its message still says `origin/main` | todo | | |
 | B878 | Quays: flat left-bank wall, repeated façades, small barges | todo | | T580 |
 | B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
@@ -323,9 +320,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B914 | T710: no way to jump to a far place; ask the owner whether a menu "go to" is wanted (2.2 km from `opera`'s gate to the end of rue de Maubeuge) | todo |
 | B1021 | T710: between `opera` and `garnier`, seen from (415 ; 1055) towards 40°, a dark façade slab whose foot is cut on the slant stands in front of the corner building (already there before the merge) | todo |
 | B1027 | T720b: 10 joins of 30 blocked (`PROGRESS.md`): `pepiniere` (-351 ; 1025) a car sticks; `haussmann`, `augustin`, `havre`, `opera`/`garnier`, `louvre` with `rohan`, `carrousel` | todo |
-| B1047 | `maubeuge4` far view: fronts cut at the party wall, swapped at 47 m or more, bound back to 35 (`maubeuge.md`) | review |
-| B1049 | Posts keep off future rack spots: `maubeuge4` has 8 racks, 3 bikes; racks in `t710-suites` | review |
-| B1050 | Maubeuge furniture back (1 light, 5 lamps, 9 bins); 10 bollards, 4 cars rightly out | review |
 | B1054 | B909: next `carrousel` build must also copy `tuileries-arceaux` (`vue_lointaine.py`), or its view of the garden loses the hoops | todo |
 | B1055 | B909: thin dotted white line on the ground by the garden's east gate, seen from (583 ; 60); cause unknown | todo |
 | B1028 | `havre`→`amsterdam`: far façades at 7–14 m; `pepiniere-sol` (-154 ; 1162): not seen | todo |
