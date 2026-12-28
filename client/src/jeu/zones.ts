@@ -3,7 +3,8 @@
 // monde, banc, serveur en ligne qui ne connaît pas les zones). `?zones=0` les coupe ; `?zones=1` charge sans attendre la finesse (tests). Peu d'imports, et aucun
 // accès au monde avant la première image : des essais chargent le pas avec un monde factice.
 import type { PorteBarree } from '@shared/portes';
-import { AIRES, zoneOuverte, ZONES } from '@shared/zones';
+import { AIRES, dansAire, zoneOuverte, ZONES } from '@shared/zones';
+import { hypot } from '@shared/maths';
 import { GRILLE } from '@shared/world';
 import type { Object3D } from 'three';
 import { animerGrille } from '../decor/portail';
@@ -35,7 +36,7 @@ export const attenteZones = (): string => (coupees ? 'coupées (?zones=0)' : dro
 // objets gardés : aucune allocation par pas
 const ETAT = { enLigne: false, serveurZones: false, ailleurs: false, banc: false, attente: '' }, DROITS: Droits = { peutCharger: false, doitFermer: false, raison: '' };
 function droitsJeu(): Droits {
-  ETAT.enLigne = net.online; ETAT.serveurZones = net.zones; ETAT.ailleurs = GEL.ailleurs; ETAT.banc = GEL.banc; ETAT.attente = attente;
+  ETAT.enLigne = net.online; ETAT.serveurZones = net.zones; ETAT.ailleurs = GEL.ailleurs || toutFermer; ETAT.banc = GEL.banc; ETAT.attente = attente;
   return droits(ETAT, DROITS);
 }
 
@@ -44,6 +45,8 @@ const RIEN: ArrayLike<number> = [];
 /** `occupee(s, t, force)` : ce qui reste de mobile dans la zone (jeu/zones-mobiles.ts ; donné par le pas, ce fichier n'importe pas le monde simulé). */
 export function stepZones(s: { x: number; y: number; vx: number; vy: number }, t: number, occupee: (s: { x: number; y: number }, t: number, force: boolean) => ArrayLike<number>, roule = false): void {
   if (!branchees) return;
+  // T721 : pendant une téléportation, les zones suivent le lieu visé et non mon corps, resté au départ sous l'écran noir
+  if (cible) { s = cible; roule = false; }
   // T193 : recul de mon joueur hors de la place ; nul sur la place et dans les autres mondes (rien n'y est retiré)
   VUE.recul = GEL.ailleurs || !loin ? 0 : reculDe(s.x, s.y);
   VUE.autos = VUE.recul > 0 ? reculDe(s.x, 0) : 0; VUE.x = s.x; VUE.y = s.y;
@@ -88,6 +91,22 @@ export async function chargerZonesDe(x: number, y: number, paquets: () => boolea
       await image(l.map((z, i) => ({ arrive: z.etat !== 'repos' && z.etat !== 'charge', recu: z.recu, ouverte: zoneOuverte(ZONES[rangs[i]].nom) })), vu ? vu.recu / Math.max(1, performance.now() - vu.debut) : 0);
     }
   } finally { viserZones(-1, -1); }
+}
+let cible: { x: number; y: number; vx: number; vy: number } | null = null, toutFermer = false;
+/** T721 : les zones suivent de nouveau mon joueur. */
+export const lacherCible = (): void => { cible = null; toutFermer = false; };
+/** T721, sous l'écran noir : ouvre les zones qu'il faut pour se tenir en (x, y) en venant de `de`. Si elles ne sont pas déjà toutes
+ *  ouvertes, ou si le saut est long, tout ferme d'abord (une zone hors de la place à la fois). Faux : la sienne ne s'est pas ouverte. */
+export async function allerZones(x: number, y: number, de: { x: number; y: number }, attendre: () => Promise<void>): Promise<boolean> {
+  const rangs = zonesDuLieu(x, y);
+  if (rangs.every(j => zoneOuverte(ZONES[j].nom)) && (rangs.length > 0 || hypot(x - de.x, y - de.y) < 150)) { cible = { x, y, vx: 0, vy: 0 }; return true; }
+  // vu du milieu de la place, aucune zone n'est « la mienne » : toutes peuvent fermer
+  cible = { x: 0, y: 0, vx: 0, vy: 0 }; toutFermer = true;
+  for (let i = 0; i < 12 && etatZones().some(z => z.etat !== 'repos' && z.etat !== 'echec'); i++) { stepZones(cible, performance.now() / 1000, () => RIEN); await attendre(); }
+  toutFermer = false; cible = { x, y, vx: 0, vy: 0 };
+  if (!rangs.length) return true;
+  await chargerZonesDe(x, y, () => paquetsFinis, () => attente !== '', attendre);
+  return zoneOuverte(ZONES[rangs[0]].nom) && dansAire(x, y);
 }
 /** Ligne du rapport iPhone. */
 export function ligneZones(): string {

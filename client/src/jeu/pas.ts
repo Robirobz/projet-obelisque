@@ -47,7 +47,7 @@ import { canAct, duoCamStep, knockKey, stepDuos } from './plaquage';
 import { crash, derive, enVrille, horsService, obstacle, parkedHit, reglages, stepEpaves, tonneau, vrille } from './explosions';
 import { FIXE, MOBILIER } from '@shared/dommages';
 import { propNearest } from '@shared/world';
-import { setNearPlayer, setNearSpec, setNearCar, setNearBal, nowMs, setShake, shake, footYaw } from './etat';
+import { setNearPlayer, setNearSpec, setNearCar, setNearBal, nowMs, setShake, shake, footYaw, enSaut } from './etat';
 import { remotes, simulated } from './reseau';
 import { specSkipEnf, stepConcert } from './foule';
 import { pasVieZone, vieLa } from './vie-zones';
@@ -76,6 +76,11 @@ function eviter(x: number, y: number, fast: boolean, gisant: boolean, vx: number
   a.x = x; a.y = y; a.fast = fast; a.gisant = gisant; a.vx = vx; a.vy = vy; avoid.push(a);
 }
 const detour = { x: 0, y: 0 };
+/** T721 : une téléportation annule la chasse aux pièces en cours (jamais terminée ni améliorée par un saut). */
+export function annulerPieces(): void {
+  if (coinDoneAt || !coinCount) return;
+  coinCount = 0; coinGot.fill(false); COINS.forEach((_, i) => coins.show(i, !piecesCachees.has(i)));
+}
 export function step(): void {
   obstacles.length = 0; folk.length = 0;
   // c.s.z : la hauteur dans le looping, pour que personne au sol ne soit poussé d'en haut (B221)
@@ -204,7 +209,7 @@ export function step(): void {
     if (meBody.safe > 0) meBody.safe = Math.max(0, meBody.safe - DT);
     tickActor(meBody, DT);
     if (meBody.down > 0 && acts.get(net.id)?.[0] === ACT_TAKE) acts.delete(net.id);   // renversé pendant un plaquage : il s'arrête
-    const conduit = stepPassage(), etreint = (posing.get(net.id) ?? 0) > nowMs && hugPair.has(net.id);
+    const conduit = stepPassage() || enSaut, etreint = (posing.get(net.id) ?? 0) > nowMs && hugPair.has(net.id);
     // T56a : passer un obstacle, marcher dessus ; le joystick poussé contre lui suffit
     // B247 : câliné ou engourdi là-haut, j'y reste (le stick freiné par slow ne fait ni grimper ni descendre)
     if (etreint) st.x = st.y = 0;

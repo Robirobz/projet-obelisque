@@ -56,12 +56,29 @@ def ombre_mur(nl, gain=(1, 1, 1)):
 
 class Ombres:
     """Occulteurs en boîtes [x0, y0, x1, y1, z0, z1] ; `a_l_ombre` suit le rayon vers le soleil (tableaux numpy admis)."""
-    def __init__(self): self.b = []
+    PEU = 4   # points au plus pour le calcul d'un coup (T723)
+
+    def __init__(self): self.b = []; self._lues, self._t = [], np.zeros((0, 6))
 
     def boite(self, x0, y0, x1, y1, z0, z1): self.b.append((min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1), z0, z1))
 
+    def table(self):
+        """Les boîtes en tableau (n, 6), refait dès que `b` a changé, même à nombre égal : le contenu est comparé (T723)."""
+        if self._lues != self.b: self._lues = [tuple(q) for q in self.b]; self._t = np.array(self.b, float).reshape(-1, 6)
+        return self._t
+
+    @staticmethod
+    def peu(B, x, y, z):
+        """Peu de points contre toutes les boîtes du tableau `B` d'un coup : mêmes opérations que la boucle de `a_l_ombre`, mêmes réponses."""
+        x0, y0, x1, y1, z0, z1 = B.T; X, Y, Z = (v.reshape(-1, 1) for v in (x, y, z)); dx, dy, k = -SH[0], -SH[1], SH[2]
+        ta, tb = (x0 - X) / dx, (x1 - X) / dx; ua, ub = (y0 - Y) / dy, (y1 - Y) / dy
+        t0 = np.maximum(np.maximum(np.minimum(ta, tb), np.minimum(ua, ub)), 1e-3); t1 = np.minimum(np.maximum(ta, tb), np.maximum(ua, ub))
+        return ((t0 < t1) & (Z + t0 / k < z1) & (Z + t1 / k > z0)).any(1).reshape(x.shape)
+
     def a_l_ombre(self, x, y, z):
         x, y, z = np.broadcast_arrays(np.asarray(x, float), np.asarray(y, float), np.asarray(z, float))
+        # au-delà, boîte par boîte : le tableau points × boîtes serait trop grand
+        if x.size <= self.PEU: return self.peu(self.table(), x, y, z)
         r = np.zeros(x.shape, bool); dx, dy, k = -SH[0], -SH[1], SH[2]
         for x0, y0, x1, y1, z0, z1 in self.b:
             ta, tb = (x0 - x) / dx, (x1 - x) / dx; ua, ub = (y0 - y) / dy, (y1 - y) / dy
@@ -256,6 +273,13 @@ class Peinture(Maille):
                 self.a['position'] += [x + nx * v, PEINTURE_H, -(y + ny * v)]; self.a['normal'] += [0, 1, 0]; self.a['color'] += [*c, 1.0]
                 self.a['aP'] += [s + bout, v, L, (1 if raye else 0) + 2 * round(pli * 2)]; self.a['aQ'] += [-demi, -demi, demi, demi]
         self.idx += [k, k + 2, k + 1, k + 2, k + 3, k + 1]
+
+
+def bande(v, a, b):
+    """T720 : la tranche des rangs où `v`, trié dans un sens ou dans l'autre, est entre `a` et `b`, une case de plus de chaque côté : de quoi ne pas
+    calculer un petit motif sur toute l'image."""
+    if v[0] > v[-1]: v, a, b = -v, -b, -a
+    return slice(max(0, int(np.searchsorted(v, a)) - 1), int(np.searchsorted(v, b, 'right')) + 1)
 
 
 class Feuille:

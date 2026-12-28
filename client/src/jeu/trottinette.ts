@@ -60,7 +60,7 @@ export function boutonTrott(): boolean {
   const k = trottOfferte(); if (k < 0) return false;
   monter(maTrott, trotts, k, walker.x, walker.y); return true;
 }
-function descente(): void { lacher(maTrott, trotts, walker, voisins(walker.x, walker.y)); }
+export function descente(): void { lacher(maTrott, trotts, walker, voisins(walker.x, walker.y)); }
 
 // Quelqu'un droit devant, à moins d'un pas : on se heurte, et la trottinette reste là.
 const devant = (x: number, y: number) => {

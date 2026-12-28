@@ -15,6 +15,7 @@ import raccord as RA
 import zones_royale_eglise as G
 import zones_royale_platanes as PL
 import atlas_serre as AS
+import voir as VO
 from facades import RENVOI, Facades
 from plan_lieu import dans_boite
 from repere import Repere, RepereLieu
@@ -55,16 +56,9 @@ def _voir(T, yeux, n0, vise=False):
         V = T - np.array(o[:3]); face = (N * V[:, 0]).sum(1) < 0; face[:n0] = True
         if vise or len(o) > 3: a = math.atan2(o[3] - o[0], o[4] - o[1]) if len(o) > 3 else math.atan2(-o[0], 40 - o[1]); V = np.stack([V[:, :, 0] * math.cos(a) - V[:, :, 1] * math.sin(a), V[:, :, 0] * math.sin(a) + V[:, :, 1] * math.cos(a), V[:, :, 2]], 2)
         d = V[:, :, 1]; ok = face & (d.min(1) > 0.8)
-        X = L / 2 + f * V[:, :, 0] / np.maximum(d, 0.8); Y = H * 0.72 - f * V[:, :, 2] / np.maximum(d, 0.8); Z = np.full((H, L), 0.0); qui = np.full((H, L), -1)
+        X = L / 2 + f * V[:, :, 0] / np.maximum(d, 0.8); Y = H * 0.72 - f * V[:, :, 2] / np.maximum(d, 0.8)
         ok &= (X.max(1) > 0) & (X.min(1) < L) & (Y.max(1) > 0) & (Y.min(1) < H)
-        for i in np.flatnonzero(ok):
-            x, y, w = X[i], Y[i], 1 / d[i]; a, b = max(0, int(x.min() - 0.5)), min(L - 1, int(x.max() + 0.5)); c, e = max(0, int(y.min() - 0.5)), min(H - 1, int(y.max() + 0.5))
-            q = (y[1] - y[2]) * (x[0] - x[2]) + (x[2] - x[1]) * (y[0] - y[2])
-            if abs(q) < 1e-9 or b < a or e < c: continue
-            px, py = np.arange(a, b + 1)[None, :] + 0.5, np.arange(c, e + 1)[:, None] + 0.5
-            u = ((y[1] - y[2]) * (px - x[2]) + (x[2] - x[1]) * (py - y[2])) / q; v = ((y[2] - y[0]) * (px - x[2]) + (x[0] - x[2]) * (py - y[2])) / q; z = u * w[0] + v * w[1] + (1 - u - v) * w[2]
-            m = (np.minimum(np.minimum(u, v), 1 - u - v) >= -1e-6) & (z > Z[c:e + 1, a:b + 1]); Z[c:e + 1, a:b + 1][m] = z[m]; qui[c:e + 1, a:b + 1][m] = i
-        k = qui[qui >= 0]; vus += np.bincount(k, minlength=len(T))
+        qui = VO.trace(X, Y, 1 / np.where(ok[:, None], d, 1.0), ok, L, H); k = qui[qui >= 0]; vus += np.bincount(k, minlength=len(T))
     return vus
 
 
@@ -201,7 +195,7 @@ def tourne(x, y, cx, cy, deg):
 class Porte(RepereLieu):
     """Repère de la porte du lieu `nom` : origine à la porte, y vers le dedans, x à sa droite ; `sens` -1 : vue du dedans, y vers le dehors."""
     def __init__(self, nom, sens=1):
-        c = fiches.fiches()[nom]['catalogue']; super().__init__(c['x'], c['y'], math.degrees(math.atan2(c['ny'] * sens, c['nx'] * sens))); self.retour = RepereLieu(*self.lieu(0, 0), 90.0 - math.degrees(self.a))
+        c = fiches.fiche(nom)['catalogue']; super().__init__(c['x'], c['y'], math.degrees(math.atan2(c['ny'] * sens, c['nx'] * sens))); self.retour = RepereLieu(*self.lieu(0, 0), 90.0 - math.degrees(self.a))
 
     def percer(self, m, large=None, y=0.0, entiers=False):
         """Le maillage (repère du jeu) sans ce qui passe la porte (de `y` m), ou seulement ce qui la passe à moins de `large` m de l'axe.

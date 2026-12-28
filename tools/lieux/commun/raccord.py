@@ -23,7 +23,7 @@ def noter(nom, rangees, arbres):
     n = lambda v: round(float(v), 3) if isinstance(v, (int, float, np.floating)) else v
     d = {'//': 'Écrit par la construction du lieu : façades [x0, y0, x1, y1, nx, ny, graine, maisons, toit] et arbres [x, y, rotation, échelle], pour la vue lointaine que dessine son parent.',
          'rangees': [[*map(n, r[:6]), r[6], [[n(v) for v in m] for m in r[7]] if r[7] else None, n(r[8])] for r in rangees], 'arbres': [[n(v) for v in a] for a in arbres]}
-    open(fichier(nom), 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=None, separators=(',', ':')).replace('],[[', '],\n[[') + '\n')
+    fiches.ecrire(fichier(nom), json.dumps(d, ensure_ascii=False, indent=None, separators=(',', ':')).replace('],[[', '],\n[[') + '\n')
 
 
 def lire(nom): return json.load(open(fichier(nom), encoding='utf-8'))

@@ -8419,6 +8419,58 @@ Détail, mesures et reste à faire : `docs/lieux/vignon.md`, « T709 ». Outils 
 ## T711 — rue Vignon : bouts fermés, bouche de la rue Tronchet, barrières (28 déc.)
 
 Détail et mesures : `docs/lieux/vignon.md`, « T711 ». `aplats.py` construit les commerces d'un bout fermé avec le code des vraies devantures ; `style.enseignes_voisin` ; `bord` de `shared/portes.ts` part de la porte ; `ETAPES` de `t550-conduite.mjs` recompté au chantier ; essai neuf `client/test/t711-bouts.test.mjs`. `vignon` reste `horsJeu`.
+## T720 : constructions des lieux plus rapides, une boucle en Rust (28 déc. 2026)
+
+Mesure de départ (échantillonnage de 25 lieux, 3 730 s) : `voisin._voir` 69 %, `sol_rue.roues` 5,7 %, `fiches.fiches` 3,1 %, `atlas_quais.mur` 2,1 %, `opera.bosse` 1,9 %, `atlas_monuments.assises` 1,7 %.
+
+- **Rust** : la boucle des triangles de `_voir` (`voir.rs`, chargée par `voir.py`), mêmes opérations dans le même ordre. Décision, cache et repli : `docs/lieux/moteur.md`, « Build speed ».
+- **Python** : `roues` ne lit et n'écrit que les texels de son masque ; `bosse`, `assises` et le lierre de `mur` ne calculent que leur fenêtre ; mêmes tirages, dans le même ordre.
+- **`fiches()` n'est pas touchée** : presque tous ses appels venaient de `brouillon.passe`, qui recréait la porte du voisin, donc relisait toutes les fiches, à chaque point. Elle garde ses portes, et personne ne partage un objet de fiche modifiable.
+- **Preuve** : les 35 lieux construits (outils de `main` après la PR #290, avec et sans T720) avec l'ancien outil puis le nouveau, une copie jetable par construction, toutes parties des mêmes paquets commités, 4 à la fois, `OPENBLAS_NUM_THREADS=1`. Mêmes sha256 pour les 51 fichiers de paquet écrits (annexes comprises), `shared/lieux/`, les fiches et les empreintes ; mêmes journaux. Avant cette fusion : 29 lieux et 45 fichiers identiques aussi, et `champs` sans `rustc`, identique en 29 s. Photo d'écorce refusée ici : les deux côtés ont pris le repli de l'outil. Ces paquets ne sont pas comparés à ceux du dépôt.
+- **Essai** `t720-voir.test.mjs` : échoue si `voir.rs` prend `>=` au lieu de `>`, regroupe `1 - u - v` autrement, ou perd la marge de 1e-6. Sauté sans numpy (la CI n'en installe pas) ou sans `rustc`.
+- **Restent les plus longs** : `madeleine` (82 s) et `royale` (65 s), dont le temps est ailleurs.
+
+Secondes par lieu (4 constructions à la fois, 4 cœurs, une seule mesure) :
+
+| Lieu | avant | après | fois |
+|---|---|---|---|
+| haussmann | 447 | 40 | 11,2 |
+| opera | 423 | 40 | 10,5 |
+| augustin | 369 | 42 | 8,7 |
+| elysees | 224 | 22 | 10,2 |
+| madeleine | 223 | 82 | 2,7 |
+| amsterdam | 215 | 21 | 10,5 |
+| havre | 211 | 32 | 6,7 |
+| malesherbes | 171 | 23 | 7,5 |
+| clichy | 163 | 22 | 7,3 |
+| fayette | 157 | 23 | 6,9 |
+| georgev | 137 | 17 | 8,0 |
+| peletier | 99 | 17 | 5,8 |
+| rondpoint | 91 | 20 | 4,6 |
+| maubeuge3 | 89 | 18 | 4,8 |
+| royale | 83 | 65 | 1,3 |
+| pepiniere | 77 | 22 | 3,5 |
+| etoile | 63 | 16 | 3,9 |
+| maubeuge2 | 55 | 15 | 3,7 |
+| maubeuge1 | 55 | 16 | 3,5 |
+| champs | 49 | 12 | 4,0 |
+| quai | 45 | 9 | 5,0 |
+| maubeuge4 | 40 | 14 | 2,8 |
+| carrousel | 37 | 11 | 3,3 |
+| louvre | 36 | 16 | 2,3 |
+| garnier | 35 | 19 | 1,8 |
+| rivoli | 34 | 12 | 2,8 |
+| rohan | 24 | 13 | 1,8 |
+| tronchet | 24 | 14 | 1,7 |
+| vignon | 22 | 15 | 1,5 |
+| galerie | 21 | 12 | 1,7 |
+| vendome | 16 | 10 | 1,6 |
+| mathurins | 13 | 9 | 1,4 |
+| carree | 13 | 11 | 1,2 |
+| tuileries | 10 | 11 | 0,9 |
+| lazare | 2 | 4 | 0,6 |
+| **total** | **3773** | **746** | **5,1** |
+
 ## T710 : fusion de `main` (PR #288 et #285) dans la rue de Maubeuge (28 déc., branche `claude/charming-gauss-d1gxvh`)
 
 - **Niveau** : `main` a pris 12 puis 13 ; les six lieux de la rue passent à 14, rangs 30 à 35. Serveur à redéployer pour eux.
@@ -8435,3 +8487,61 @@ Détail et mesures : `docs/lieux/vignon.md`, « T711 ». `aplats.py` construit l
 - **Marche, flèches tenues** (sonde hors dépôt, rendu logiciel, 844 × 390, `proches=0&hd=0`), quatre tronçons qui se recouvrent, trois navigateurs au plus : `opera` à `peletier` 629 m et retour 616, `peletier` à `maubeuge2` 655 et 642, `maubeuge1` à `maubeuge3` 720 et 720 (dont `maubeuge2` de sa porte à (965 ; 2075) et au-delà), `maubeuge3` au viaduc et à son bout 642 et 644. 34 à 92 appels, 60 444 à 165 342 triangles, aucun blocage, image noire ou erreur de page, deux lieux au plus. Quatre passes avant celles-ci ont buté : contre des bornes prises de face, entre une borne et une corbeille (B1026), entre une borne et une voiture garée ; le pilote de la sonde, qui tournait trop large ou reculait mal, a été corrigé, pas le mobilier.
 - **Fusion de `main`** (PR #289, `pepiniere`, `augustin` v16, `havre` v19) après la marche : conflits de texte et `voisin.py` (paramètres des deux côtés gardés) ; `maubeuge2` et `peletier` rebâtis avec l'outil réuni, identiques à l'octet.
 - **Non vérifié** : appels et triangles avec les gens proches et les photos ; nuit ; temps d'image ; iPhone ; en ligne (serveur à redéployer). Non lancé : suites de rendu, vitest entier.
+
+## T723 : ombres cuites calculées d'un coup (28 déc. 2026)
+
+- **Avant** : `Ombres.a_l_ombre` (`tools/map/zones_outils.py`) comparait un point aux boîtes une par une. Jusqu'à 4 points, elle prend maintenant toutes les boîtes d'un coup (`peu`) ; au-delà, la boucle d'avant.
+- **Tableau gardé** (`table`) : refait si le contenu de `b` a changé (liste comparée, pas seulement comptée) : liste remplacée (`vendome.py`), boîte ou coordonnée changée sur place. `sol_lieu.Occulteurs` ne regardait que le nombre ; elle prend ce tableau et ce calcul.
+- **`Occulteurs` garde son tri des boîtes hors de portée** : il n'est exact que pour z ≥ 0 (au banc, avec des points sous zéro, 27 ombres avec le tri, 34 sans), et sans lui une liste de 5 000 boîtes est plus lente (67 µs par point au lieu de 49).
+- **Preuve** : les 35 lieux, outils de `main` (b7753966) puis T723, méthode de T720 (mêmes relevés, une copie par construction, 4 à la fois, `OPENBLAS_NUM_THREADS=1`) : mêmes sha256 pour les 51 fichiers de paquet, `shared/lieux/`, les empreintes et les fiches écrites ; mêmes journaux. Photo d'écorce refusée ici : repli de l'outil des deux côtés.
+- **Seuls sur la machine** : `madeleine` 73 s avant, 37, 30 et 30 s après ; `royale` 68 s avant, 20 s après. `opera`, `louvre` et `peletier`, plus lents dans le tableau, refaits deux fois de chaque côté, seuls : pas d'écart net (`opera` 37 et 40 s avant, 39 et 39 après).
+- **Essai** `t723-ombres.test.mjs` : ancienne formule contre les deux classes ; échoue si le tableau n'est refait qu'au changement de nombre, ou s'il garde les boîtes modifiables sans les copier. Sauté sans numpy (GitHub).
+- **Reste le plus long** : `augustin` (62 s à quatre de front).
+
+Secondes par lieu, 4 à la fois, une seule mesure (bruit de plusieurs secondes ; d'autres commandes tournaient au début de la série « avant ») :
+
+| Lieu | avant | après |
+|---|---|---|
+| madeleine | 95 | 39 |
+| royale | 88 | 38 |
+| augustin | 65 | 62 |
+| haussmann | 42 | 43 |
+| opera | 40 | 48 |
+| havre | 32 | 33 |
+| amsterdam | 31 | 21 |
+| fayette | 25 | 23 |
+| elysees | 24 | 24 |
+| malesherbes | 23 | 23 |
+| clichy | 23 | 22 |
+| pepiniere | 22 | 22 |
+| garnier | 21 | 19 |
+| rondpoint | 20 | 19 |
+| etoile | 19 | 16 |
+| maubeuge3 | 18 | 18 |
+| carree | 18 | 13 |
+| georgev | 18 | 18 |
+| maubeuge1 | 18 | 16 |
+| tronchet | 17 | 17 |
+| peletier | 16 | 20 |
+| louvre | 16 | 19 |
+| maubeuge2 | 16 | 14 |
+| maubeuge4 | 16 | 15 |
+| vignon | 15 | 14 |
+| carrousel | 15 | 11 |
+| galerie | 13 | 12 |
+| rohan | 13 | 13 |
+| rivoli | 12 | 12 |
+| champs | 11 | 12 |
+| mathurins | 10 | 9 |
+| tuileries | 10 | 9 |
+| vendome | 9 | 9 |
+| quai | 8 | 9 |
+| lazare | 2 | 2 |
+| **total** | **838** | **713** |
+## T721 : téléportation secrète depuis la carte (28 déc.)
+
+- Carte : deux repères (`playa`, `patin`) devant les portes, placés en dernier pour ne rien déplacer, nom toujours écrit (au besoin au bout d'un trait depuis le rond). Lus aux cinq écrans à l'ouverture ; échelle d'ouverture de 0,232 à 0,301. Placés avec une case réservée pour leur nom, ils faisaient serrer le cadre de 844 × 390 (0,232 → 0,271) : écarté.
+- Règles sans page dans `jeu/teleport-plan.ts`, page dans `jeu/teleport.ts` (couche au-dessus de `pas`, inscrite par `crochets.ts`). Zones : `allerZones` nourrit le moteur avec le lieu visé, ferme tout puis charge.
+- Vu (Chrome logiciel, 667 × 375, `?zones=1`, sonde hors dépôt) : carte, carte de confirmation, arrivée aux deux portes avec ENTRER, départ depuis une voiture, Étoile, cour du Louvre depuis une autre zone, paquet d'Amsterdam refusé (on reste à l'Étoile), retour sur la place ; aucune erreur de page. Paquets et caches coupés ensemble : départ habituel. Sous `#test` sans boucle, ciel noir au loin (la voûte suit `imageDesZones`) ; sous `#boucle`, ciel normal.
+- Page, avant la fusion de `main` : 4 319 388 → 4 328 285 octets (+8 897 ; gzip +3,3 ko). Aucun objet WebGL.
+- Non vérifié : iPhone ; deux téléphones ; serveur en ligne ; temps d'image et appels de dessin (aucune suite de rendu lancée) ; vitest entier.
