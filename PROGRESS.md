@@ -8665,7 +8665,7 @@ Cause mesurée (vrai moteur, vrai catalogue, sans rendu) : de la cour vers le su
 
 ## T710, suites : rien n'accroche de `opera` au viaduc (28 déc., builder-visual, branche `claude/beautiful-volta-w5jxll`)
 
-- **Paquets** : `opera` v12, `fayette` v14, `peletier` v12, `maubeuge1` v10, `maubeuge2` v10, `maubeuge3` v10, `maubeuge4` v7, bâtis en boucle (`lieu.py --tours`) jusqu'à deux tours identiques. Chiffres par lieu : dernière section de chaque fiche.
+- **Paquets** : `opera` v13 (v12 est celui de T729, fusionné avant ; les six autres se rebâtissent à l'octet avec les outils réunis), `fayette` v14, `peletier` v12, `maubeuge1` v10, `maubeuge2` v10, `maubeuge3` v10, `maubeuge4` v7, bâtis en boucle (`lieu.py --tours`) jusqu'à deux tours identiques. Chiffres par lieu : dernière section de chaque fiche.
 - **B1026** : 29 couples corbeille et borne à 0,71 à 0,73 m (il en faut 0,84) sur les paquets d'avant, aucun sous 0,95 m après. Un poteau ne glisse que si sa place d'origine était bonne pour toutes les autres règles : au premier jet, une borne refusée ailleurs réapparaissait devant la porte de `maubeuge4`.
 - **B1025** : huit redans, pas deux : quatre dans `opera`, deux dans `maubeuge1`, un dans `maubeuge2`, un dans `peletier`. `haussmann` n'est pas rebâti (`style.aire_pans` dans l'enfant).
 - **B1018** : aucune voiture au milieu de la rue dans `maubeuge4`, aucune entièrement sur le trottoir dans `maubeuge3` ; des flancs au-delà de la bordure de 0,08 à 0,90 m, plus rien au-delà de 5 cm. Quatre voitures ôtées.
