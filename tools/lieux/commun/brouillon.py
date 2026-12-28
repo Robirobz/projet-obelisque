@@ -1160,7 +1160,7 @@ class Brouillon:
         if self.jeu == 'pierre' and self.p.cotes and not self.rl:
             large = max(self.p.cotes); X = [b for b in self.aire if abs(b[2] - b[0] if self.s['ny'] else b[3] - b[1]) > 2 * large + 4]
             fin = min((min(self.p.profondeur(b[0], b[1]), self.p.profondeur(b[2], b[3])) for b in X), default=None); v['ecran'] = {'haut': 17, 'baies': [[2.2, self.s['gorge']]] + ([[24, self.s['gorge']]] if self.s['ny'] > 0 else []) + ([[round(fin, 1), round(large + 0.2, 1)]] if fin and fin > 30 else [])}
-        c.update({k: q for k, q in v.items() if k not in main}); open(f, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
+        c.update({k: q for k, q in v.items() if k not in main}); fiches.ecrire(f, json.dumps(d, ensure_ascii=False, indent=2) + '\n')
 
 
 def dist(p, a, b):

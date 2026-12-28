@@ -5,12 +5,13 @@
 - `raccorder` (T402) : la même chose à une porte en biais, dans les deux sens (le parent vu de l'enfant sort lui aussi du paquet du parent),
   sol compris : un morceau de la feuille du voisin.
 - `rue_derriere` : dans le paquet de l'enfant, la rue du parent (façades de son `rangees.json`, sans relief) et le chevet de l'église au fond."""
-import base64, io, json, math, os, struct, zlib
+import base64, ctypes, io, json, math, os, struct, zlib
 
 import numpy as np
 from PIL import Image
 
 import fiches
+import natif
 import raccord as RA
 import zones_royale_eglise as G
 import zones_royale_platanes as PL
@@ -49,14 +50,20 @@ class Paquet:
 def _voir(T, yeux, n0, vise=False):
     """Pixels de chaque triangle (T : [n, 3, 3], repère du jeu) vus des `yeux`, qui regardent vers +y, ou vers le point
     de l'axe à 40 m derrière la porte (`vise`) ; les `n0` premiers ne font que cacher.
-    T708 : un œil (x, y, z, tx, ty) regarde vers son propre point (tx, ty)."""
-    L, H, f = ECRAN; vus = np.zeros(len(T), int); N = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
+    T708 : un œil (x, y, z, tx, ty) regarde vers son propre point (tx, ty).
+    T717 : la boucle des triangles est en C (voir.c) quand la machine a un compilateur ; sinon ici, au même résultat."""
+    C = natif.bibliotheque('voir'); L, H, f = ECRAN; vus = np.zeros(len(T), '<i8'); N = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
     for o in yeux:
         V = T - np.array(o[:3]); face = (N * V[:, 0]).sum(1) < 0; face[:n0] = True
         if vise or len(o) > 3: a = math.atan2(o[3] - o[0], o[4] - o[1]) if len(o) > 3 else math.atan2(-o[0], 40 - o[1]); V = np.stack([V[:, :, 0] * math.cos(a) - V[:, :, 1] * math.sin(a), V[:, :, 0] * math.sin(a) + V[:, :, 1] * math.cos(a), V[:, :, 2]], 2)
         d = V[:, :, 1]; ok = face & (d.min(1) > 0.8)
-        X = L / 2 + f * V[:, :, 0] / np.maximum(d, 0.8); Y = H * 0.72 - f * V[:, :, 2] / np.maximum(d, 0.8); Z = np.full((H, L), 0.0); qui = np.full((H, L), -1)
+        X = L / 2 + f * V[:, :, 0] / np.maximum(d, 0.8); Y = H * 0.72 - f * V[:, :, 2] / np.maximum(d, 0.8)
         ok &= (X.max(1) > 0) & (X.min(1) < L) & (Y.max(1) > 0) & (Y.min(1) < H)
+        if C:
+            A = [np.ascontiguousarray(v, t) for v, t in ((X, '<f8'), (Y, '<f8'), (d, '<f8'), (np.flatnonzero(ok), '<i8'))]; p = [v.ctypes.data_as(ctypes.c_void_p) for v in A]
+            if C.voir(*p, ctypes.c_long(len(A[3])), L, H, vus.ctypes.data_as(ctypes.c_void_p)): raise MemoryError('voir.c')
+            continue
+        Z = np.full((H, L), 0.0); qui = np.full((H, L), -1)
         for i in np.flatnonzero(ok):
             x, y, w = X[i], Y[i], 1 / d[i]; a, b = max(0, int(x.min() - 0.5)), min(L - 1, int(x.max() + 0.5)); c, e = max(0, int(y.min() - 0.5)), min(H - 1, int(y.max() + 0.5))
             q = (y[1] - y[2]) * (x[0] - x[2]) + (x[2] - x[1]) * (y[0] - y[2])
@@ -200,7 +207,7 @@ def tourne(x, y, cx, cy, deg):
 class Porte(RepereLieu):
     """Repère de la porte du lieu `nom` : origine à la porte, y vers le dedans, x à sa droite ; `sens` -1 : vue du dedans, y vers le dehors."""
     def __init__(self, nom, sens=1):
-        c = fiches.fiches()[nom]['catalogue']; super().__init__(c['x'], c['y'], math.degrees(math.atan2(c['ny'] * sens, c['nx'] * sens))); self.retour = RepereLieu(*self.lieu(0, 0), 90.0 - math.degrees(self.a))
+        c = fiches.fiche(nom)['catalogue']; super().__init__(c['x'], c['y'], math.degrees(math.atan2(c['ny'] * sens, c['nx'] * sens))); self.retour = RepereLieu(*self.lieu(0, 0), 90.0 - math.degrees(self.a))
 
     def percer(self, m, large=None, y=0.0):
         """Le maillage (repère du jeu) sans ce qui passe la porte (de `y` m), ou seulement ce qui la passe à moins de `large` m de l'axe."""

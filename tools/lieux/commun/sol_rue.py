@@ -41,9 +41,9 @@ def dans(Fe, poly):
 def roues(Fe, b, x, voies):
     """Traces de roues polies et plus claires, film gras entre elles, dans le masque `b` : `x` = travers de la rue, `voies` = axes des files."""
     for v in voies:
-        dx = x - v; tr = np.exp(-((dx - 0.8) / 0.3) ** 2) + np.exp(-((dx + 0.8) / 0.3) ** 2)
-        Fe.rgb[b] *= (1 + 0.06 * tr - 0.04 * np.exp(-(dx / 0.4) ** 2))[b][:, None]
-        Fe.masque[..., 3] = np.where(b, np.maximum(Fe.masque[..., 3], np.clip(tr * 190, 0, 190).astype(np.uint8)), Fe.masque[..., 3])
+        dx = x[b] - v; tr = np.exp(-((dx - 0.8) / 0.3) ** 2) + np.exp(-((dx + 0.8) / 0.3) ** 2)      # T717 : sur les seuls texels du masque
+        Fe.rgb[b] *= (1 + 0.06 * tr - 0.04 * np.exp(-(dx / 0.4) ** 2))[:, None]
+        Fe.masque[b, 3] = np.maximum(Fe.masque[b, 3], np.clip(tr * 190, 0, 190).astype(np.uint8))
 
 
 def caniveaux(Fe, aretes):

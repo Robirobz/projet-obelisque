@@ -68,11 +68,14 @@ T588 : `boutiques` (nom d’un module de `commun/` qui fournit la classe `Boutiq
 ## Commandes
 
 ```
-python3 tools/lieux/lieu.py <nom> [--releve]     # paquet, shared/lieux/, compte rendu (--releve : retélécharge)
+python3 tools/lieux/lieu.py <nom>... [--releve]  # paquets, shared/lieux/, compte rendu (--releve : retélécharge) ; plusieurs noms : de front
+python3 tools/lieux/lieu.py <nom>... --tours     # recommence ceux qui ont lu un paquet changé depuis, jusqu'à ce que plus rien ne bouge
 python3 tools/lieux/lieu.py <nom> --nouveau --style rue|boulevard|jardin --cadre=x0,x1,y0,y1 --releve [--porte=x,y,nx,ny] [--hauteur 20]
 python3 tools/lieux/lieu.py <nom> --notables      # édifices notables du relevé (notables.md) ; ne bâtit rien
 python3 tools/lieux/lieu.py --catalogue          # fiche changée hors paquet : sans relevé
 ```
+
+**Plusieurs lieux (T717).** Donne-les tous à une seule commande, avec `--tours` pour les deux sens d'une porte : l'ordre (l'enfant, puis le parent) est le sien, deux lieux dont une fiche nomme l'autre ne se bâtissent jamais ensemble, et le résultat est celui de la même suite l'un après l'autre. Sans `--tours`, elle dit lesquels sont à refaire. Autant de constructions que de cœurs libres (`LIEUX_COEURS=<n>` l'impose). Mesuré le 28 décembre, 4 cœurs, mêmes octets avant et après : havre 193 s puis 25, amsterdam 199 puis 17, augustin 323 puis 34 ; les sept lieux de Tronchet à Clichy 1 433 s l'un après l'autre, 102 de front ; `caches.py havre` 2 488 s (machine chargée) puis 64. Le temps partait dans une seule boucle de pixels (`voisin.py` `_voir`), passée en C (`voir.c`, compilé à l'usage par `cc` ; sans compilateur, le calcul Python, au même résultat). Rien n'est gardé d'une commande à l'autre : l'empreinte sûre de toutes les entrées n'existe pas (une construction regarde aussi si un fichier est là).
 
 `LIEUX_RACINE=<dossier>` : essai hors du jeu. `client/test/lieux.test.mjs` échoue si catalogue ou paquet ne suivent pas la fiche. Repère : origine = obélisque, y vers la Madeleine.
 

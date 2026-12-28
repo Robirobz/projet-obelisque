@@ -4,7 +4,7 @@ avec les mêmes pièces (sol, haies, buis, chaises, bassins). Grand bassin rond,
 
 Le monde est plat : la terrasse, 1,9 m plus haut en vrai, est au niveau du jardin. Son emmarchement est bâti de part et d'autre de l'axe (douze marches, un palier,
 un glacis de gravier vers l'arc) et une rampe pavée de 6 m, au sol, le traverse : on passe sans monter. Ailleurs un mur de haie cache la terrasse, comme en vrai."""
-import base64, json, math, os, re, struct, zlib
+import base64, json, math, os, struct, zlib
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -89,7 +89,7 @@ def _muret(T, solide, segs, h, e=0.24):
 
 def _feuille_jardin(nom):
     """Texture `nom` du paquet `tuileries` livré, (hauteur, largeur, plans) : la fin de sa feuille de sol, que celle-ci continue."""
-    v = re.search(r'version: (\d+)', open(os.path.join(CARTE, '..', '..', 'shared', 'lieux', 'tuileries.ts'), encoding='utf-8').read()).group(1)
+    v = json.load(open(os.path.join(CARTE, '..', 'lieux', 'tuileries', 'fiche.json'), encoding='utf-8'))['paquet']['version']
     b = zlib.decompress(base64.b64decode(open(os.path.join(CARTE, '..', '..', 'client', 'public', 'zones', 'tuileries-v%s.txt' % v), 'rb').read())[4:]); n = struct.unpack('<I', b[4:8])[0]; t = next(t for t in json.loads(b[8:8 + n])['tex'] if t['nom'] == nom); o = 8 + n + t['o'][0]
     return np.frombuffer(b[o:o + t['o'][1]], np.uint8).reshape(t['c'], t['h'], t['l']).transpose(1, 2, 0).astype(float)
 
