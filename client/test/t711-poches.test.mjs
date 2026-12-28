@@ -8,8 +8,12 @@ import { DEFAULT_WALKER, makeWalker, stepWalker, WALKER_R } from '@shared/walker
 import { charger, monter } from './lieu/monde.mjs';
 
 const RUE = ['fayette', 'peletier', 'maubeuge1', 'maubeuge2', 'maubeuge3', 'maubeuge4'], cat = n => ZONES.find(z => z.nom === n);
-/** Toutes les boîtes de la rue, dans l'ordre où on les longe : [nom, boîte, cap de son axe] (l'axe long, du carrefour La Fayette au viaduc). */
-const BOITES = RUE.flatMap(n => cat(n).aire.map((a, i) => [`${n} ${i + 1}`, boiteAire(a), (90 + (a[4] ?? 0)) * Math.PI / 180]));
+/** Les boîtes où l'on marche, dans l'ordre où on les longe : [nom, boîte, cap de la rue], du carrefour La Fayette au viaduc. Le cap de la première boîte d'un lieu est celui de sa porte
+ *  (celle de `fayette` est plus large que longue). Les pans coupés et raccords de largeur (B1023), de 8 m de large au plus et rangés après elles, sont dans l'aire mais ne sont pas des étapes. */
+const PAN = 4.05, axe = (c, i) => (i ? (90 + (c.aire[i][4] ?? 0)) * Math.PI / 180 : Math.atan2(c.ny, c.nx));
+const BOITES = RUE.flatMap(n => cat(n).aire.map((a, i) => [`${n} ${i + 1}`, boiteAire(a), axe(cat(n), i)]).filter(([, b]) => Math.min(b.hw, b.hh) > PAN));
+/** Les aires de la rue, et celle d'`opera` où l'on rentre au retour. */
+const ouvrirRue = () => { for (const n of ['opera', ...RUE]) { inscrire({ nom: n, aire: cat(n).aire.map(boiteAire), solides: [], trottoirs: [] }); ouverts.push(() => desinscrire(n)); } };
 /** Marche `s` secondes au cap `h` sans lâcher, et rend l'état. */
 function pousser(x, y, h, s) { const w = makeWalker(x, y, h); for (let i = 0; i < s * 60; i++) stepWalker(w, Math.cos(h), Math.sin(h), DEFAULT_WALKER, [], 1 / 60); return w; }
 
@@ -30,24 +34,35 @@ function poches([na, a, ha], [nb, b, hb], sens) {
   return r;
 }
 
-/** Poches connues, hors des deux lieux corrigés ici (docs/lieux/maubeuge.md, B1023) : redans de 0,3 à 0,9 m entre deux largeurs de rue, et le coin de deux virages. Une ligne de moins quand on en ferme une. */
-const CONNUES = ['fayette 2 vers fayette 1', 'maubeuge1 3 vers maubeuge2 1', 'maubeuge2 1 vers maubeuge1 3', 'maubeuge3 1 vers maubeuge3 2', 'maubeuge3 2 vers maubeuge3 1', 'maubeuge3 3 vers maubeuge3 2', 'maubeuge4 1 vers maubeuge3 3', 'peletier 1 vers peletier 2'];
-
 describe('T711 : aucune poche aux jonctions de la rue', () => {
-  it('chaque jonction de deux boîtes se passe en poussant droit, dans les deux sens, sauf les poches connues', () => {
-    for (const n of RUE) { inscrire({ nom: n, aire: cat(n).aire.map(boiteAire), solides: [], trottoirs: [] }); ouverts.push(() => desinscrire(n)); }
+  it('chaque jonction de deux boîtes se passe en poussant droit, dans les deux sens', () => {
+    ouvrirRue();
     const P = [];
     for (let i = 0; i + 1 < BOITES.length; i++) P.push(...poches(BOITES[i], BOITES[i + 1], 1), ...poches(BOITES[i + 1], BOITES[i], -1));
-    expect(P.filter(p => !CONNUES.some(c => p.startsWith(`${c}, `)))).toEqual([]);
-    expect(CONNUES.filter(c => !P.some(p => p.startsWith(`${c}, `)))).toEqual([]);
+    expect(BOITES.length).toBe(14); expect(P).toEqual([]);
   });
 
-  it('témoin : les boîtes d\'avant plantent le joueur au carrefour de Châteaudun et au carrefour Ambroise-Paré', () => {
-    const avant = { maubeuge1: [[737.667, 1620.661, 7.0, 25.5, 9.9], [786.578, 1738.137, 7.45, 107.6, -28.4]], maubeuge4: [[1380.707, 2621.719, 7.85, 71.0, -21.3], [1389.034, 2814.997, 7.6, 132.5, 6.3]] };
+  // B1023 : [rue d'où l'on vient, rue où l'on va, sens] ; on longe le mur de chaque côté, au cap exact de la rue : c'est là qu'un redan de quelques décimètres arrête net
+  const ALIGNEES = [['fayette 2', 'peletier 1'], ['peletier 2', 'maubeuge1 1'], ['maubeuge1 3', 'maubeuge2 1'], ['maubeuge2 2', 'maubeuge3 1'], ['maubeuge3 1', 'maubeuge3 2'], ['maubeuge3 3', 'maubeuge4 1']];
+  it('aux portes et aux élargissements d\'une rue droite, on longe chaque mur sans être arrêté, dans les deux sens', () => {
+    ouvrirRue();
+    const r = [];
+    for (const [na, nb] of ALIGNEES) for (const sens of [1, -1]) {
+      const [de, vers] = (sens > 0 ? [na, nb] : [nb, na]).map(n => BOITES.find(b => b[0] === n)), b = de[1], h = de[2] + (sens < 0 ? Math.PI : 0);
+      for (const cote of [-1, 1]) {
+        const v = sens * (b.hh - 22), l = cote * (b.hw - WALKER_R), x = b.x + Math.cos(de[2]) * v - Math.sin(de[2]) * l, y = b.y + Math.sin(de[2]) * v + Math.cos(de[2]) * l, w = pousser(x, y, h, 7);
+        if (Math.hypot(w.vx, w.vy) < 3) r.push(`${de[0]} vers ${vers[0]}, côté ${cote} : arrêt en (${w.x.toFixed(1)} ; ${w.y.toFixed(1)})`);
+      }
+    }
+    expect(r).toEqual([]);
+  });
+
+  it('témoin : les boîtes d\'avant plantent le joueur aux carrefours de Châteaudun et Ambroise-Paré, au virage de la rue Le Peletier et au retour de `fayette`', () => {
+    const avant = { fayette: [[420.409, 1129.827, 12.5, 14.3, 14.2], [521.482, 1245.495, 10.0, 149.5, -42.55]], peletier: [[687.683, 1426.856, 9.4, 99.5, -42.55], [750.453, 1547.29, 6.9, 51.95, 10.1]], maubeuge1: [[737.667, 1620.661, 7.0, 25.5, 9.9], [786.578, 1738.137, 7.45, 107.6, -28.4]], maubeuge4: [[1380.707, 2621.719, 7.85, 71.0, -21.3], [1389.034, 2814.997, 7.6, 132.5, 6.3]] };
     for (const [n, aire] of Object.entries(avant)) {
       inscrire({ nom: n, aire: aire.map(boiteAire), solides: [], trottoirs: [] }); ouverts.push(() => desinscrire(n));
-      const [a, b] = aire.map((q, i) => [`${n} ${i + 1}`, boiteAire(q), (90 + q[4]) * Math.PI / 180]);
-      expect(poches(b, a, -1).length, n).toBeGreaterThan(0);
+      const [a, b] = aire.map((q, i) => [`${n} ${i + 1}`, boiteAire(q), i ? (90 + q[4]) * Math.PI / 180 : axe(cat(n), 0)]);
+      expect(n === 'peletier' ? poches(a, b, 1).length : poches(b, a, -1).length, n).toBeGreaterThan(0);
     }
   });
 

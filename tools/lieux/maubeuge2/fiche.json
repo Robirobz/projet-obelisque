@@ -2,7 +2,7 @@
   "//": "T654. Rue de Maubeuge, de la porte de `maubeuge1` (s 304) à celle de `maubeuge3` (s 678). Dessin dans le repère de la porte (y = le cap de `maubeuge1`, x vers le sud-est) ; la rue s'infléchit à droite de 6 puis 12 degrés.",
   "rang": 33,
   "paquet": {
-    "version": 6,
+    "version": 7,
     "constructeur": "croisee",
     "releve": {
       "bbox": [
@@ -46,17 +46,18 @@
       ],
       "aire": [
         [
-          -8.0,
-          -3.04,
-          6.2,
-          152.5
+          -7.55,
+          -3.041,
+          6.65,
+          152.501,
+          0.33
         ],
         [
           13.8,
           147.29,
           28.0,
           367.44,
-          -11.58
+          -11.57
         ]
       ],
       "bordures_depuis": [
@@ -1815,18 +1816,18 @@
     "ny": 0.879648,
     "aire": [
       [
-        919.052,
-        1985.764,
+        919.448,
+        1985.55,
         7.1,
-        77.77,
-        -28.4
+        77.771,
+        -28.07
       ],
       [
         1025.094,
         2136.05,
         7.1,
         110.075,
-        -39.98
+        -39.97
       ]
     ],
     "carte": {

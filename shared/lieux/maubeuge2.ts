@@ -3,7 +3,7 @@ import type { ZoneCat } from '../zones';
 
 export const lieu: { rang: number; zone: ZoneCat } = { rang: 33, zone: {
   nom: "maubeuge2",
-  version: 6,
+  version: 7,
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
@@ -14,7 +14,7 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 33, zone: {
   y: 1919.6,
   nx: 0.475624,
   ny: 0.879648,
-  aire: [[919.052, 1985.764, 7.1, 77.77, -28.4], [1025.094, 2136.05, 7.1, 110.075, -39.98]],
+  aire: [[919.448, 1985.55, 7.1, 77.771, -28.07], [1025.094, 2136.05, 7.1, 110.075, -39.97]],
   carte: {"noms": [["Rue de Maubeuge", 999, 2106]]},
   remplace: ["zone-maubeuge1-loin-maubeuge2-sol", "zone-maubeuge1-loin-maubeuge2-volumes", "zone-maubeuge1-loin-maubeuge2-mur", "zone-maubeuge1-loin-maubeuge2-mur-dos", "zone-maubeuge1-loin-maubeuge2-feuilles"],
   repli: ["repli-sol", "repli-volumes", "repli-mur", "repli-mur-dos", "repli-feuilles"],
