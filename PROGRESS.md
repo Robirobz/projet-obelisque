@@ -8664,4 +8664,21 @@ Le propriétaire a voulu une liste d'exceptions que lui seul change (`docs/perso
 - Paquet `havre` v21, 2 015 724 octets (v20 : 2 015 432), greffé : comparé maille par maille à la v20, seule `havre-verre` change (974 → 980 triangles). Pourquoi une greffe : `docs/lieux/havre.md`, T728.
 - `npm run raccord -- havre amsterdam --sans-bati --ref=aucune` : `facade` passe ; 4 contrôles bloquants sur 16 (5 avant), tous des façades lointaines à 7–14 m (`loin-amsterdam-fin`, `amsterdam-repli-volumes`) : autre cause, B1028.
 - Regardé en jeu, avant et après : la rue aux quatre mêmes points, dans les deux sens ; les verrières en quatre vues, porte ouverte et fermée, sans différence vue.
+- B1033, panneau ouest : regardé depuis la cour de Rome et mesuré par rayons, il ne se voit de nulle part ; paquet inchangé (`havre.md`). Vues de `havre` vers `lazare`, `pepiniere` et `haussmann` regardées : rien en travers.
 - Non vérifié : iPhone, temps d'image, vitest entier, rendu.
+
+## T730 : la place de Clichy d'après les travaux (28 déc.)
+
+- Constat, dates et sources : `docs/details-clichy.md`, « Après les travaux » ; cause et pièges : `docs/lieux/clichy.md`, T730.
+- `clichy` v12 : six refuges, promenade, trottoirs du nord et du sud, trois voies rouvertes ; tout dans la fiche, `trottoirs_rendus` retiré. 1 502 880 octets (v11 : 1 489 140), 44 959 triangles au pire (44 379), 35 appels (35). `amsterdam` v13 rebâti pour sa vue lointaine, après la livraison T728 : 1 618 272 octets.
+- Regardé en jeu, avant et après : six vues à la caméra du jeu, 31 à 52 appels et 70 250 à 95 797 triangles à l'image (avant : 31 à 52 appels).
+- Contrôles : `check --lieu clichy amsterdam`, `raccord amsterdam clichy` (bon sur 17, 2 avis), 12 fichiers d'essais des deux lieux ; `t730-clichy` échoue sur v11.
+- Non vérifié : iPhone, temps d'image, vitest entier, `regression`, `multi`. Reste : panneaux, balises et feux des refuges, petit refuge rond, bac planté de l'ouest.
+## T728 : structure de la base réservée au propriétaire (28 déc., branche `claude/gifted-dijkstra-nwq6h4`)
+
+- Les définitions de tables passent, à l'identique, de `server/base.ts` à `server/schema.ts`. Requêtes et `MENAGE` (des `update`) restent dans `base.ts`.
+- `client/test/garde-base.mjs` (0,8 s sur le dépôt) ; appelée directement par le travail « Documents », pour que ni `check.mjs` ni `docs.mjs` n'aient à être réservés ; aussi étape `base` de `check`, gardée par `--lieu`.
+- Choix : les commentaires de lignes entières sont ignorés, ceux après du code sont lus (les retirer demanderait de lire les chaînes, et un faux commentaire cacherait du SQL). Un alias npm vers `pg` est refusé (son import ne se verrait plus).
+- `t727.test.mjs`, comme `leaderboard.test.mjs`, crée et efface des tables sur une base jetable : exempté.
+- Essayé : une violation réelle posée dans `server/intrus.ts` (SQL sur deux lignes, import de `pg`) fait échouer la garde, l'étape `base` et l'essai « le dépôt passe », puis retirée. `garde-base`, `garde-public`, `leaderboard`, `t727` : 72 réussis, 6 sautés (sans Postgres, avant les derniers ajouts de documentation). tsc et construction du serveur : propres.
+- Non vérifié : la règle GitHub une fois les cases cochées (Code Owners, fusion par les agents du propriétaire, Dependabot), Postgres réel, CI. Non lancé : vitest entier, rendu.
