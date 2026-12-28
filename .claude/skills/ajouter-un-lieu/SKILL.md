@@ -39,7 +39,7 @@ Coller au brief la leçon de son sujet :
 - 2 : les commerces du tableau (`enseignes.md`) ; de vrais renfoncements de 0,3 à 0,45 m, encadrements en relief ; deux voisines jamais pareilles.
 - 3 : la silhouette et les proportions d'abord, de près comme du fond.
 - 4 : les arbres se jugent d'en dessous ; bancs et chaises sont des sièges (devant libre) ; passants sur toute la profondeur ; laisser une sortie aux voitures garées.
-- 5 : `lieu.mjs` ne voit ni trou de ciel ni pan en l'air : regarder chaque porte ouverte et fermée, de face, de biais, au retour ; un parent qui change change de version ; après une fusion de lieux, rebâtir tous les paquets et comparer.
+- 5 : `npm run raccord -- <parent> <enfant> --images` (depuis `client/` ; `controle.md`, « Raccord ») bâtit, juge, dit où corriger ; aucun script à soi. Il ne voit ni trou de ciel ni pan en l'air : regarder sa planche.
 
 ## d. Relecture unique, avant la fusion (`goldfish-reviewer` ; 30 appels, contexte 120 k) puis une correction (45 appels)
 Une promenade, une correction groupée ; le reste au backlog.

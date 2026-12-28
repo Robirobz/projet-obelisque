@@ -27,6 +27,30 @@ Limites : le dessin est échantillonné par cases de 25 cm, les faces transparen
 ## Maillages à portée (T624)
 `budget-triangles` et `budget-appels` ne comptent un maillage qui a une `portee` que là où le moteur le dessine : à moins de cette distance de sa boîte (`enPortee` de `regles.mjs`, même calcul que `aPortee` de `client/src/zones/zones.ts`). Les lots de copies étaient déjà comptés ainsi.
 
+## Raccord de deux lieux (T720b)
+
+Depuis `client/` : `npm run raccord -- <parent> <enfant> [--sans-bati] [--images] [--ref=<git>] [--tout]`. Ne pas réécrire de script de raccord : un contrôle qui manque s'ajoute à `client/test/lieu/passage.mjs`, avec son défaut injecté dans `t720b-raccord.test.mjs`. Tout est lu du catalogue et des paquets ; l'ordre des noms est libre, toutes les portes de la paire (`parent` et `liens`) sont jugées. Code 0 : bon, avis compris ; 1 : un défaut bloque ; 2 : l'outil n'a pas pu juger.
+
+**Deux niveaux.** `FAIL` bloque et se corrige. `AVIS` se dit et ne bloque pas : **ne le corriger que si c'est vite fait.** `DÉJÀ` : le même défaut est sur `origin/main` (ou `--ref`), pas plus nombreux ni pire ; il ne bloque pas cette livraison (`--tout` : il bloque). La branche de référence n'est contrôlée que si un défaut bloque (une vingtaine de secondes de plus).
+
+1. **Bâtit** l'enfant et le parent jusqu'à ce que rien ne bouge (`lieu.py --tours`), et nomme les maillages qui oscillent encore. Il faut les relevés (`lieu.py <nom> --releve`). `versions` : un paquet qui diffère de `origin/main` (ou `--ref`) sous le même nom doit monter de version.
+2. **Juge**, une ligne par contrôle, avec l'endroit et quoi corriger :
+
+| Contrôle | Bloque | Avis |
+|---|---|---|
+| `porte` | barrière d'un des deux paquets absente, hors de son créneau (parent : -1 à 2 m de la porte du catalogue ; enfant : -4,5 à -2,2 m), ou décalée de l'autre de plus de 2,5 m en travers | |
+| `passage`, `facade` | aucun chemin de 40 m de chaque côté ; un mur coupé à 1,5 m et à 3 m de haut par ce chemin (158 m de part et d'autre), vues lointaines remplacées exclues | |
+| `largeur` | moins de 3,5 m de chaussée libre d'un seul tenant, à 60 m de la porte | moins de 4,9 m |
+| `poches` (les aires seules) | arrêt avant la porte en poussant droit, de 8 et 15 m, sur l'ouverture et un mètre de plus, qu'un écart de deux secondes ne débloque pas | redan : l'écart suffit |
+| `voiture 8 m/s`, `14 m/s`, `à pied`, chaque sens | choc, arrêt, barrière encore fermée devant un marcheur ou une voiture à 8 m/s, plus de deux lieux chargés (quatre à un carrefour), façade lointaine dessinée à 15 m ou moins ; vrai moteur, vrais paquets (`porte-voiture.mjs`) | ouverture tardive sans choc à 14 m/s, ou juste devant soi ; façade lointaine à 35 m ou moins |
+| `budgets`, `lieu` | les règles ci-dessus pour les deux lieux, exceptions connues comprises | |
+
+3. **`--images`** : `qa/raccord/<parent>-<enfant>.jpg`, huit vues (porte fermée et ouverte, face, biais, retour), une seule sonde ; la planche d'avant devient `-avant.jpg` et les deux sont mises l'une sous l'autre. Les deux lieux sont seuls au catalogue (sauf porte d'un lien) : leurs autres voisins n'y sont pas.
+
+Mesuré sur 4 cœurs, trois processus à la fois : 15 à 22 s sans bâtir (31 s pour trois portes), 48 s en bâtissant `maubeuge3` et `maubeuge4`, 95 s `opera` et `fayette`, environ 70 s de plus avec `--images`.
+
+Limites : l'outil ne voit ni trou de ciel ni pan en l'air, regarder la planche ; un seul chemin par porte et par mode, au plus large ; un `déjà ouvert au départ` ne juge pas l'ouverture ; pas de trafic au banc ; un lieu `horsJeu` est refusé (retirer le champ, puis `lieu.py --catalogue`). Un reflet posé derrière une vitrine (`vitrage.py`) qui traverse une rue est un vrai défaut : `facade` le voit (`havre-verre`, B1028).
+
 ## Avant de dessiner un raccord (T716)
 `node test/lieu.mjs --raccord <parent> [--porte x,y,nx,ny] [<enfant>]`, **avant tout dessin** (5 s, sans navigateur). Il dit ce qui reste au pire point sous chaque plafond (triangles, appels, octets, téléchargés, textures), l'écart d'atlas de façades (python3, numpy, Pillow), les deux voisins à moins de 210 m de la porte, la marge à `BORNE_M` et `ZONES_PROTO`. Dernière ligne et sortie : `POSSIBLE` (0), `À ALLÉGER D'ABORD` (1, combien), `IMPOSSIBLE` (3, pourquoi) ; 2 : erreur. `--paquet <…-vN.txt>` juge une ancienne version du parent sortie de Git (sans ses annexes).
 

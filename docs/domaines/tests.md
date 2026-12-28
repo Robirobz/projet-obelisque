@@ -40,6 +40,8 @@ One command runs the checks and prints a short summary with each step's time (lo
 
 **`--lieu <nom> [<nom>…]` (T364; several names since T506, `lieu/noms.mjs`):** the loop while building a place (its control, the zone tests, tsc, docs; under a minute, no browser). The whole vitest runs on GitHub only (owner, 27 Dec: it ran three times per task, 10 to 20 minutes each); `--fast` stays for a failure to reproduce.
 
+**`npm run raccord -- <parent> <child>` (T720b; `raccord.mjs`, logic in `lieu/passage.mjs`):** builds and judges the join of two neighbouring places, one line per check; no browser without `--images`. Use it instead of writing join scripts: `docs/lieux/controle.md`, "Raccord".
+
 **Default since 23 Dec (owner): `--fast` only, merges included.** Everything below that opens a browser is a rendering test and runs only after the owner's yes (`CLAUDE.md` §7).
 
 T86 under this rule: `multi` is left out of `--impact` and `--profond` except for network code (`MULTI` in `client/test/impact.mjs`); it is required before a deployment (T9). `chaud`, `passage` and `nuit` use the Mac GPU; `nuit` keeps a second, software browser for what it times.

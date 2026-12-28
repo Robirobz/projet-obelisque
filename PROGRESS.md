@@ -8329,6 +8329,25 @@ Paquet `garnier` v4, toujours `horsJeu`. Détail et limites : `docs/lieux/garnie
 - Non fait : promenade de la boucle (ni clavier, ni `stepWalker`) ; voitures garées (lieu `pietons`) ; bancs (aucun au relevé). Non vérifié à l'œil : pilastres, bornes à chaîne, bout de balustrade rue Auber. Exception `marche-mur-invisible` de 10 cases devant le café, cause non trouvée.
 - Relevé : absent d'un arbre de travail neuf, recopié de `tools/map/data/garnier*` d'un arbre voisin ; la photo des murs (`dl.polyhaven.org`) reste refusée par le réseau de la session.
 
+## T720b : `npm run raccord`, un outil unique pour raccorder deux lieux (28 déc. 2026, branche `claude/outil-raccord`)
+
+- **Numéro** : donné T720 par le brief, mais `main` (PR #292) a déjà un T720 (constructions en Rust) ; `b` ajouté pour les distinguer.
+- **Fichiers** : `client/test/raccord.mjs` (bâtir, versions, trois processus à la fois, images, bilan), `client/test/lieu/passage.mjs` (la logique : portes, chemin, façades, largeur, poches, jugement d'un trajet), `client/test/t720b-raccord.test.mjs` (10 essais, 5,6 s). Partagés au lieu de copiés : `enTravers` (de t652-raccord), `pousser`, `libre`, `plageLibre` (de t711-poches), `passer` et le banc de t550 (allure par point, marche, compte d'étapes d'un lieu neuf, trois matériaux de la place qui manquaient au banc), `planche` (vues avant l'ouverture, catalogue d'essai de plusieurs lieux).
+- **Chemin** : trouvé sur une grille de 0,5 m (aires, trottoirs, solides, voitures garées), au plus large ; plus besoin de relever une file à la main par porte.
+- **Oscillation** : essayée avec un faux bâtisseur qui alterne deux paquets de `maubeuge4` (hors vitest) : `bâti` échoue et nomme les maillages.
+- **Défauts injectés**, chacun rouge : façade en travers dans l'un ou l'autre paquet (verrière et vue lointaine remplacée : vert), barrière décalée de 2 m le long ou de 3 m en travers, ou absente, chaussée resserrée sous 3,5 m, rue barrée, aire qui ne rejoint pas la porte, budgets d'octets et de triangles, chaque défaut d'un trajet.
+- **Durées** (4 cœurs) : 15 à 22 s par paire sans bâtir, 31 s pour `augustin` et `pepiniere` (trois portes) ; en bâtissant (`lieu.py --tours` de T717, six tours au plus), 48 s (`maubeuge3`, `maubeuge4`) et 95 s (`opera`, `fayette`) ; `--images` 69 et 72 s de plus. `haussmann pepiniere` n'a pas de porte commune : l'outil le dit et nomme les voisins.
+- **Deux niveaux et « déjà là »** (demande de l'orchestrateur) : règle dans `controle.md`. Avec le seul niveau d'avant, 27 paires sur 30 étaient refusées ; 10 le sont maintenant. La référence est contrôlée avec les outils d'ici sur ses fichiers (`git archive` dans un dossier à part). Sur `havre`–`pepiniere`, inchangés : deux défauts « déjà là », code 0, 43 s au lieu de 19.
+- **Les 30 paires du jeu** (paquets livrés, sans bâtir, `--ref=aucune`, donc sans « déjà là ») : 20 bonnes, 10 bloquées :
+  - `havre`–`amsterdam` : **`havre-verre` ferme la rue d'Amsterdam** en (-156 ; 1295), 73 m après la porte, et se voit : aux quatre vues, une façade claire barre toute la rue, des deux côtés, et on la traverse. C'est probablement le reflet posé derrière les verrières de la gare (`vitrage.py`), un panneau de 92 m. Et façades lointaines de 7 à 14 m ;
+  - `havre`–`pepiniere` : voiture plantée en (-351,2 ; 1024,9) vers `havre` à 14 m/s : aucun solide là, les boîtes 2 et 3 de l'aire ne se recouvrent que de 1,96 m (calculé ; cause probable). Panneau vertical de `pepiniere-sol` en (-154 ; 1162) : **invisible au jeu** aux quatre vues, de 9 à 47 m ; pourquoi il n'est pas dessiné là n'est pas établi ;
+  - `haussmann`–`havre` : barrière encore fermée à 8 m/s, façade lointaine de 6 à 15 m ; `haussmann`–`augustin` : façade lointaine à 12 m à 14 m/s ;
+  - `augustin`–`pepiniere` : façade lointaine à 9 m ; à pied, vers `augustin` par la porte Arcade, arrêt en (-195 ; 986), cause non cherchée ;
+  - `louvre`–`rohan` : ne passe pas en voiture (3,1 m, chemin coupé 1,8 m après la porte), 0,6 s devant la barrière à pied ; `carrousel`–`louvre` : 2,6 s devant la barrière à pied au retour, quatre arrêts sans issue au bord de l'ouverture, en (999,6 ; 30 à 42) ;
+  - `havre`–`lazare` et `opera`–`garnier` : façade lointaine à 7 et 2 m à pied ; `augustin`–`malesherbes` : un arrêt sans issue sur 50, en (-466 ; 819).
+- **Paquets livrés non retrouvés en rebâtissant** : `maubeuge4` v5 (`repli-volumes`, `maubeuge4-mobilier1`) et `opera` v9 (`loin-fayette-volumes`, `repli-volumes`, à triangles égaux). Relevés pris dans un autre dossier de travail : la cause (relevé, ou paquet livré avant la dernière version du voisin) n'est pas établie. Paquets remis tels que livrés.
+- **Non vérifié** : aspect des raccords, sauf les planches de `maubeuge3`–`maubeuge4` et des deux panneaux de B1028 ; iPhone. Non lancé : suites de rendu, vitest entier.
+
 ## T625 Raccord de `garnier` à `opera` : arrêté au contrôle préalable (27 déc., builder-visual, branche `claude/intelligent-lamport-r873gd`)
 
 Le brief demandait d'abord de rebâtir `haussmann` et `opera` sans rien changer et de s'arrêter s'ils différaient des paquets commités. Ils diffèrent : rien n'a été changé (ni paquet, ni fiche, ni code), le raccord n'est pas commencé.
@@ -8495,3 +8514,60 @@ Détail, mesures et limites : `docs/lieux/mathurins.md`, « T714 ». Clés neuve
 - Une annexe bâtie avant la dernière coupe de son voisin est fausse sans qu'aucun essai ne le voie : `--tours` (T717) la refait. Regarder aussi chaque lieu montré seul.
 - Un maillage trié par centre de triangle laisse une moitié de panneau dès qu'un bord le traverse : quatre des défauts de la relecture (mur, barrière, sol, feuillages) viennent de là.
 - Pour vérifier qu'un essai échoue sur l'ancien paquet : le renommer et réécrire son numéro de version dans son en-tête, sinon la lecture le refuse avant l'essai.
+## T723 : ombres cuites calculées d'un coup (28 déc. 2026)
+
+- **Avant** : `Ombres.a_l_ombre` (`tools/map/zones_outils.py`) comparait un point aux boîtes une par une. Jusqu'à 4 points, elle prend maintenant toutes les boîtes d'un coup (`peu`) ; au-delà, la boucle d'avant.
+- **Tableau gardé** (`table`) : refait si le contenu de `b` a changé (liste comparée, pas seulement comptée) : liste remplacée (`vendome.py`), boîte ou coordonnée changée sur place. `sol_lieu.Occulteurs` ne regardait que le nombre ; elle prend ce tableau et ce calcul.
+- **`Occulteurs` garde son tri des boîtes hors de portée** : il n'est exact que pour z ≥ 0 (au banc, avec des points sous zéro, 27 ombres avec le tri, 34 sans), et sans lui une liste de 5 000 boîtes est plus lente (67 µs par point au lieu de 49).
+- **Preuve** : les 35 lieux, outils de `main` (b7753966) puis T723, méthode de T720 (mêmes relevés, une copie par construction, 4 à la fois, `OPENBLAS_NUM_THREADS=1`) : mêmes sha256 pour les 51 fichiers de paquet, `shared/lieux/`, les empreintes et les fiches écrites ; mêmes journaux. Photo d'écorce refusée ici : repli de l'outil des deux côtés.
+- **Seuls sur la machine** : `madeleine` 73 s avant, 37, 30 et 30 s après ; `royale` 68 s avant, 20 s après. `opera`, `louvre` et `peletier`, plus lents dans le tableau, refaits deux fois de chaque côté, seuls : pas d'écart net (`opera` 37 et 40 s avant, 39 et 39 après).
+- **Essai** `t723-ombres.test.mjs` : ancienne formule contre les deux classes ; échoue si le tableau n'est refait qu'au changement de nombre, ou s'il garde les boîtes modifiables sans les copier. Sauté sans numpy (GitHub).
+- **Reste le plus long** : `augustin` (62 s à quatre de front).
+
+Secondes par lieu, 4 à la fois, une seule mesure (bruit de plusieurs secondes ; d'autres commandes tournaient au début de la série « avant ») :
+
+| Lieu | avant | après |
+|---|---|---|
+| madeleine | 95 | 39 |
+| royale | 88 | 38 |
+| augustin | 65 | 62 |
+| haussmann | 42 | 43 |
+| opera | 40 | 48 |
+| havre | 32 | 33 |
+| amsterdam | 31 | 21 |
+| fayette | 25 | 23 |
+| elysees | 24 | 24 |
+| malesherbes | 23 | 23 |
+| clichy | 23 | 22 |
+| pepiniere | 22 | 22 |
+| garnier | 21 | 19 |
+| rondpoint | 20 | 19 |
+| etoile | 19 | 16 |
+| maubeuge3 | 18 | 18 |
+| carree | 18 | 13 |
+| georgev | 18 | 18 |
+| maubeuge1 | 18 | 16 |
+| tronchet | 17 | 17 |
+| peletier | 16 | 20 |
+| louvre | 16 | 19 |
+| maubeuge2 | 16 | 14 |
+| maubeuge4 | 16 | 15 |
+| vignon | 15 | 14 |
+| carrousel | 15 | 11 |
+| galerie | 13 | 12 |
+| rohan | 13 | 13 |
+| rivoli | 12 | 12 |
+| champs | 11 | 12 |
+| mathurins | 10 | 9 |
+| tuileries | 10 | 9 |
+| vendome | 9 | 9 |
+| quai | 8 | 9 |
+| lazare | 2 | 2 |
+| **total** | **838** | **713** |
+## T721 : téléportation secrète depuis la carte (28 déc.)
+
+- Carte : deux repères (`playa`, `patin`) devant les portes, placés en dernier pour ne rien déplacer, nom toujours écrit (au besoin au bout d'un trait depuis le rond). Lus aux cinq écrans à l'ouverture ; échelle d'ouverture de 0,232 à 0,301. Placés avec une case réservée pour leur nom, ils faisaient serrer le cadre de 844 × 390 (0,232 → 0,271) : écarté.
+- Règles sans page dans `jeu/teleport-plan.ts`, page dans `jeu/teleport.ts` (couche au-dessus de `pas`, inscrite par `crochets.ts`). Zones : `allerZones` nourrit le moteur avec le lieu visé, ferme tout puis charge.
+- Vu (Chrome logiciel, 667 × 375, `?zones=1`, sonde hors dépôt) : carte, carte de confirmation, arrivée aux deux portes avec ENTRER, départ depuis une voiture, Étoile, cour du Louvre depuis une autre zone, paquet d'Amsterdam refusé (on reste à l'Étoile), retour sur la place ; aucune erreur de page. Paquets et caches coupés ensemble : départ habituel. Sous `#test` sans boucle, ciel noir au loin (la voûte suit `imageDesZones`) ; sous `#boucle`, ciel normal.
+- Page, avant la fusion de `main` : 4 319 388 → 4 328 285 octets (+8 897 ; gzip +3,3 ko). Aucun objet WebGL.
+- Non vérifié : iPhone ; deux téléphones ; serveur en ligne ; temps d'image et appels de dessin (aucune suite de rendu lancée) ; vitest entier.
