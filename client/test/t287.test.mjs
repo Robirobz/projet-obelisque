@@ -61,7 +61,7 @@ function dessin(garder) {
     if (z > 0.15) bas[c] = 1; if (z > 0.9 && z < 1.1) corps[c] = 1; if (z > 0.45 && z < 0.55) genou[c] = 1; };
   for (const m of paquet.mailles) {
     if (m.modele || /-(sol|eau|jet)(-est)?$/.test(m.nom)) continue;
-    const p = points(m, /feuillage/.test(m.nom) ? garder : undefined); for (let k = 0; k < p.length; k += 3) poser(p[k], p[k + 1], p[k + 2]);
+    const p = points(m, /feuillage|arceaux/.test(m.nom) ? garder : undefined); for (let k = 0; k < p.length; k += 3) poser(p[k], p[k + 1], p[k + 2]);
   }
   const modeles = new Map(paquet.mailles.filter(m => m.modele).map(m => [m.nom, points(m)]));
   for (const lot of paquet.inst) {

@@ -69,3 +69,32 @@ describe('grille des fossés de Flore', () => {
     for (const m of Q.mailles.filter(m => m.mat === 'z-ajoure')) { let bas = 9; for (let i = 1; i < m.att.position.a.length; i += 3) bas = Math.min(bas, m.att.position.a[i]); expect(bas, m.nom).toBeGreaterThan(3); }
   });
 });
+
+// B909 : les arceaux des pelouses du jardin (31 cm d'entraxe, tube de 3 cm), crénelés puis en tirets sur la feuille coupée des feuillages.
+describe('arceaux des pelouses des Tuileries', () => {
+  let P, F;
+  beforeAll(async () => { P = (await charger('tuileries')).paquet; F = P.mailles.filter(m => m.mat === 'z-fer'); });
+  it('se fondent : à chaque réduction chaque arceau reste au-dessus du seuil, bords haut et bas vides', () => {
+    expect(F.map(m => m.nom)).toEqual(['tuileries-arceaux']); expect(Object.keys(F[0].att).sort()).toEqual(Object.keys(place.geometry.attributes).sort());
+    const mat = variante(place.material, P.mats.find(m => m.nom === 'z-fer'), new Map([['fer', {}]])); expect([mat.transparent, mat.alphaTest]).toEqual([true, 0.02]);
+    const N = reductions(P.tex.find(t => t.nom === 'fer')); expect([N[0].l, N[0].h]).toEqual([256, 64]);
+    for (const y of [0, 1, 62, 63]) expect(Math.max(...N[0].a.slice(y * 256, (y + 1) * 256)), `ligne ${y}`).toBe(0);
+    // à mi-hauteur : quatre arceaux par tour, puis un ton uni
+    for (let n = 0; n < N.length; n++) {
+      const { l, h, a } = N[n], y = h >> 1, b = [...a.slice(y * l, (y + 1) * l)], pas = Math.max(1, 64 >> n);
+      for (let i = 0; i < l; i += pas) expect(Math.max(...b.slice(i, i + pas)), `niveau ${n}, texel ${i}`).toBeGreaterThan(5 * mat.alphaTest);
+    }
+  });
+  it('bordent les pelouses sur les deux faces, de 0 à 32 cm, et le feuillage découpé n\'en porte plus', () => {
+    const p = F[0].att.position.a, n = F[0].att.normal.a, uv = F[0].att.uv.a, faces = new Map();
+    for (let i = 0; i < p.length / 3; i += 4) {
+      const K = [0, 1, 2, 3].map(k => i + k), X = K.map(k => p[k * 3]), Y = K.map(k => p[k * 3 + 1]), Z = K.map(k => p[k * 3 + 2]), U = K.map(k => uv[k * 2]); expect(Math.min(...Y)).toBe(0); expect(Math.max(...Y)).toBeCloseTo(0.32, 2);
+      const L = Math.hypot(Math.max(...X) - Math.min(...X), Math.max(...Z) - Math.min(...Z)); expect((Math.max(...U) - Math.min(...U)) * 1.25, `pas des arceaux du pan ${i / 4}`).toBeCloseTo(L, 1);
+      const c = `${Math.min(...X).toFixed(1)} ${Math.min(...Z).toFixed(1)} ${L.toFixed(1)}`; faces.set(c, [...(faces.get(c) ?? []), [n[i * 3], n[i * 3 + 2]]]);
+    }
+    expect(faces.size).toBe(98);
+    for (const [c, f] of faces) { expect(f.length, c).toBe(2); expect(f[0][0] * f[1][0] + f[0][1] * f[1][1], c).toBeCloseTo(-1, 2); }
+    // bande des arceaux de la feuille des feuillages : lignes 992 à 1024 sur 1536
+    for (const m of P.mailles.filter(m => m.mat === 'z-ajoure')) { let k = 0; for (let i = 1; i < m.att.uv.a.length; i += 2) { const y = m.att.uv.a[i] * 1536; if (y > 994 && y < 1022) k++; } expect(k, m.nom).toBe(0); }
+  });
+});
