@@ -5,7 +5,7 @@
 // feuilles à alpha testé posées sur la surface (contour troué de ciel, feuilles qui mordent sur le cœur).
 import { GLSL_DOME } from './allure';
 import { AIR } from './air';
-import { GLSL_OUVRE, ouvrir } from './ouvre';
+import { GLSL_OUVRE, ouvrir, suivreCouronnes } from './ouvre';
 import { NEIGE } from '../neige';
 import * as THREE from 'three';
 import { rapportT36, SH } from '../soleil';
@@ -374,13 +374,13 @@ vec3 hLum( vec3 n, float hy, float hb, float rim, vec3 lampe ) {
 	  vColor.rgb *= 1.0 + ${glslClair('hdj')} * uGainLoin;
 	  ${cle === 't80-opaque' ? 'hw = mix( hw, hc, hre );' : ''}
 	#endif
-	// B874 : entre la caméra et le joueur, la couronne rentre dans sa cime (ouvre.ts)
+	// B874, B1051 : entre la caméra et le joueur, la couronne rentre dans sa cime (ouvre.ts)
 	hw = hOuvre( hw, hm, vec2( hx, hs ) );
 	vec4 mvPosition = viewMatrix * vec4( hw, 1.0 ); gl_Position = projectionMatrix * mvPosition;
 ` + ventBloc(BAS + 0.1, 7, VENT_ARBRES.houle, 0.045, 0.1, VENT_ARBRES.vite, 0.005));
     };
     if (!sansFeuilles()) m.defines = { ...m.defines, T141_CARTES: '' };
-    m.customProgramCacheKey = () => cle; m.userData.eclaire = m.userData.givre = true; m.userData.devant = false; return m;
+    m.customProgramCacheKey = () => cle; m.userData.eclaire = m.userData.givre = true; m.userData.devant = false; suivreCouronnes(m); return m;
   };
   const opaque = pose(new THREE.MeshBasicMaterial({ map, vertexColors: true }), 't80-opaque', `
 	vec3 hp = aB.w < 0.0 ? vec3( 0.0, position.y, 0.0 ) : mix( position, aB.xyz, hf );

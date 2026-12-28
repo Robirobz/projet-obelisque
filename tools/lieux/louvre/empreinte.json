@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 7,
+  "version": 8,
   "constructeur": "louvre",
   "releve": {
    "bbox": [
@@ -29,5 +29,5 @@
    ]
   }
  },
- "sha256": "405d3ddf74fc6fb0f0d58594268ce3ceceb2d30d7897ad66a72be2b9c8715816"
+ "sha256": "a67bee71e2ed4297208057aa0ba6a9f3225a2ff0df7b17246181bd8e56289412"
 }
