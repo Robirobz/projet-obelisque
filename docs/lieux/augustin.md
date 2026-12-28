@@ -77,3 +77,21 @@ Façades de l'atlas sculpté, `relief` plafonné à 1,5 : 48 162 triangles (51 7
 Paquet v9. Pignons taillés (`tronchet.md`, T571). Le dos des deux abris d'arrêt (y 139 et 284) était un panneau gris plein devant une vitrine ; c'est la glace des vitrines, déjà chargée : la vitre claire du Havre aurait coûté une texture (1 Mio) et 45 ko, au-dessus des deux plafonds. `caches.txt` refait. 2 073 056 octets (24 096 libres), 59 490 triangles au pire (510 libres), 36 appels, 23,0 Mio.
 
 Paquet v10 (fusion du 27 déc.) : rebâti sur `haussmann` v17 ; trois triangles du repli en moins. 2 073 012 octets.
+
+## T679 (27 déc.) : trois passages vers `pepiniere`, paquet v12
+
+`carrefour` `["haussmann", "pepiniere"]` (`pepiniere`, `horsJeu`, est ignoré jusqu'à son ouverture). Trois annexes `garde` vers `pepiniere` (porte du parent, `arcade`, `rome`) : le bout fermé d'aujourd'hui reste la vue lointaine, la clôture grise du brouillon en travers de chaque bouche cède à une barrière (`ferme`, `barriere`), le reste part quand `pepiniere` est montré. Partage des fronts : `pepiniere.md`, « T679 ». Paquet découpé depuis la v11 (`--annexes`), pas rebâti.
+
+- **Triangles.** La première découpe passait le plafond (60 624) : le sol taillé sur les bords d'une boîte de 400 m prenait 772 triangles. Boîte réduite au sol ouvert devant la porte (17,5 m), le reste trié par centre sous les immeubles ; barrière de la rue de la Pépinière sur le seul côté est de l'encoche (208 triangles) et `portee` 40 m (60 m pour les deux autres). **59 980 triangles au pire sur 60 000**, 2 078 968 octets (99 %) ; annexes 282 252 octets sur 400 000, 3,58 Mio sur 4.
+- **Appels** : 43 au pire, à moins de 43 m de la porte de la rue de la Pépinière (exception écrite, `exceptions.mjs` : 42 avant, 55 au plus).
+- **Limites.** La clôture grise du bord nord de l'encoche de la rue de la Pépinière reste debout, porte ouverte (son solide borde 10 m hors du passage). Rue de Rome, la clôture reste des deux côtés des 19 m ouverts. À 40 m (60 m) la clôture grise devient barrière rouge et blanche si `pepiniere` n'est pas encore là. Vues fermées du côté d'`augustin` : pas reprises après la dernière découpe.
+
+## T682 (27 déc.) : bouche de la rue de la Pépinière élargie, paquet v14
+
+Boîte d'aire de plus [-516,229, 915,426, 8,5, 9,6, 33,1] : le passage prend toute la chaussée. Rebâti en entier (8 min 25 s) après l'arrivée de `malesherbes` v9 (T683) : annexe `malesherbes` v6 (T683 avait pris le numéro v5), `pepiniere` v3, `arcade` et `rome` v2. La v13 et l'annexe `malesherbes` v3 réécrite sur place n'ont jamais été publiées. 2 079 076 octets, 59 996 triangles au pire sur 60 000, 43 appels, annexes 295 672 octets et 3,58 Mio. Détail et limites : `pepiniere.md`, « T682 ».
+
+## T708 : paquet v15 (28 déc.)
+
+Annexe `arcade` : un `oter` de plus retire le front de brouillon de (-317 ; 1097) à (-269 ; 1109), qui barrait la cour de Rome quand `pepiniere` est là. Annexe `malesherbes` v7 pour `malesherbes` v10, avec une petite barrière en (-437 ; 838). 59 965 triangles au pire, 42 appels. Détail : `pepiniere.md`, T708.
+
+**v16** : la bande de pierre de la rue de Rome vers (-150 ; 1042) recule de 35 cm (`recule`), les barrières des portes `arcade` et `rome` suivent leur nouveau point. 59 967 triangles au pire. Détail : `pepiniere.md`, T708, suite.
