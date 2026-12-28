@@ -62,3 +62,15 @@ Précisions du contrat, posées par le moteur :
 - Piste si l'iPhone le sent : une matière sans éclairage pour l'intérieur, dont la lumière est déjà cuite (un programme et un appel de plus par devanture).
 
 **Limites** : à 12 m, contour, bandeau et enseigne ne bougent pas, mais **l'intérieur de la vitrine change d'un coup** (Edenne : rideau sombre, puis rayonnages éclairés) ; pas de store (ces trois devantures n'en ont pas), pas de version de nuit propre, intérieur sans vendeur ni client. Première arrivée devant les trois : 8 à 9 s avant que tout soit montré, en rendu logiciel.
+
+## Reste à faire (28 déc.)
+
+Rien n'est fusionné ni publié : le propriétaire a reçu les photos, il décide de la suite. Pas de relecture à froid, rien vu sur iPhone.
+
+| ID | Quoi | Quand |
+|---|---|---|
+| B1073 | Matière sans éclairage pour l'intérieur (lumière déjà cuite), puis refaire la mesure des deux vues | avant de fusionner ou d'étendre |
+| B1070 | Borner le nombre de devantures gardées en mémoire à moins de 45 m (jusqu'à 4 Mio chacune) | avant d'équiper une rue entière |
+| B1072 | Les murs de `havre-volumes2` passent devant la toile peinte des trois devantures simples : fond gris derrière la marchandise. Autres boutiques de la rue non regardées | gain visible même sans HD |
+
+Défauts vus sur les photos : marchandises lisses, un peu jouet ; ardoise « PAINS » en double chez Paulo, une suspension cache son titre ; lettres en relief d'Edenne dédoublées vues de biais ; drapeau de Théma, sac en simple et panier en HD ; voisins restés simples plus pauvres à côté.
