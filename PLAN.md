@@ -50,6 +50,9 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B1065 | `raccord` : référence prise au parent si la branche y est déjà, et nommée dans chaque message | review | builder-visual | |
 | B878 | Quays' left bank: stone wall, low quays, 22 boats, varied façades. Limit: `galerie` at 96 % of its triangles | review | builder-visual | T580 |
 | B876 | Saint-Roch in its street (`rohan` v7); column seen from Castiglione since T692; La Foule, Force et Tendresse as original evocations (`carrousel` v7). `louvre.md` | review | builder-visual | Owner: keep the evocations, closer copies, or none? Left: iPhone, frame time, B1072 |
+| B1065 | `raccord` : référence choisie avant de rebâtir, prise avant la fusion de la branche si elle y est déjà, nommée dans chaque message | review | builder-visual | |
+| B878 | Quays' left bank: stone wall, low quays, 22 boats, varied façades; trunks on its 149 trees (`quai` v6, `galerie` v7). Limit: `galerie` at 97 % of its triangles; `louvre` still copies 17 trees without trunks, its next build takes them | review | builder-visual | T580 |
+| B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T611–T695 (not T650–T656), T700–T705 | **Champs-Élysées jusqu'à l'Étoile** : en jeu, serveur redéployé le 28 déc. La suite, dans l'ordre : `docs/lieux/champs-reste.md` ; à faire : T612, T615 | todo | | |
