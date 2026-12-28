@@ -2,7 +2,7 @@
   "//": "Boulevard Haussmann vers l'ouest et place Saint-Augustin (T454, docs/details-augustin.md). Dessiné dans son repère : y le long du boulevard vers l'ouest (cap 194,2°), x vers le nord ; toutes les cotes de `style` y sont.",
   "rang": 6,
   "paquet": {
-    "version": 18,
+    "version": 19,
     "constructeur": "augustin",
     "releve": {
       "bbox": [
@@ -334,7 +334,7 @@
       },
       {
         "voisin": "mathurins",
-        "version": 2,
+        "version": 3,
         "portee": 90,
         "garde": true,
         "coupe": {

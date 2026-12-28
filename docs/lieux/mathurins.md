@@ -92,3 +92,11 @@ Paquets `mathurins` v8, `augustin` v18, `tronchet` v22 ; annexes `mathurins-augu
 - **Sondes** (rendu logiciel, 844 × 390) : à pied et au volant, aller et retour, sans arrêt ni choc ; au plus 129 appels en trajet (retour en voiture, (-199 ; 875)) et 236 517 triangles.
 - **Essai** : `t714-mathurins.test.mjs`, neuf cas ; huit échouent sur les paquets d'avant. `lieu/cadre.mjs` (caméra, T425) ôte maintenant ce qu'un voisin montré remplace, comme le jeu : il dessinait nos copies de la rue Tronchet par-dessus elle.
 - **Limites** : rien sur iPhone, temps d'image non mesuré ; la bande de `vignon` dans `tronchet` n'est chargée qu'une fois `vignon` au catalogue, pas vue en jeu.
+
+## T724 : enseignes à la règle du 28 déc., fusion de `main` (28 déc.)
+
+Paquets `mathurins` v9, `augustin` v19, `tronchet` v23 ; annexes `mathurins-augustin`, `augustin-mathurins`, `tronchet-mathurins`, `tronchet-vignon` v3.
+
+- **Noms** (tableaux de `details-mathurins.md`) : ceux de T722 sur la rue ; au no 36 le théâtre reprend son nom (« Les Mathurins ») ; rue Pasquier, Aroma-Zen (table unique ; « Atelier des Mélanges » et « Savons et Bougies » restent les deux autres vitrines du même magasin), Lancelot, la brasserie Le Louis XVI (réel) ; Hakomidi reste inventé (enseigne non lue).
+- **Porte fermée** : les bandes peintes d'`augustin` et de `tronchet` sont refaites depuis ce paquet, donc les mêmes noms des deux côtés.
+- **Écarts avec v8** : les devantures (largeur des enseignes) et leur feuille, 1024 × 448 au lieu de 480 ; tout le reste est identique.

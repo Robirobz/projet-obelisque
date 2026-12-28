@@ -33,25 +33,25 @@ def losange(d, x, y, t, c, f): ER.poly(d, x, y, t, c, [(0.0, 0.44), (0.4, 0.0), 
 
 ER.RUE.update({
     # côté sud-ouest, de la Madeleine vers Saint-Augustin
-    'm-tesselia': E('TESSELIA', (26, 26, 28), BLANC, 'baton', 0.18, 0.5), 'm-samsonnet': E('SAMSONNET', (17, 17, 19), BLANC, 'baton', 0.2, 0.3), 'm-pinson': E('PINSON ET PINSON', (24, 24, 26), BLANC, 'baton', 0.17, 0.3),
-    'm-banque-r': E('BANQUE', (200, 16, 46), BLANC, 'baton', 0.2, 0.3), 'm-mesurier': E('Maison Mesurier', (36, 56, 44), OR, 'plume'), 'm-brogan': E('BROGAN', (35, 33, 31), (236, 230, 214), 'plume', 0.18, 0.4),
-    'm-menfort': E('Menfort', (150, 62, 44), (244, 236, 214), 'plume'), 'm-stanbrook': E('STANBROOK', (58, 60, 70), BLANC, 'baton', 0.18, 0.3), 'm-genereuse': E('SOCIÉTÉ GÉNÉREUSE', (18, 18, 20), BLANC, 'baton', 0.2, 0.26, emb=losange, ce=(230, 0, 40)), 'm-bandeau': E('BANQUE', (20, 20, 22), (20, 20, 22), 'baton', 0.2, 0.3),
-    'm-matin': E('matin salades', (40, 150, 130), BLANC, 'baton', 0.2, 0.18), 'm-rodrere': E('MAISON ROZIER', (206, 196, 174), (140, 106, 52), 'plume', 0.18, 0.3), 'm-lena': E('SANDWICHS', (30, 84, 60), (244, 238, 220), 'plume', 0.2, 0.4),
-    'm-cafe-bd': E('Café du Boulevard', (226, 214, 184), (60, 44, 34), 'plume'), 'm-regence': E('Régence Bureaux', (26, 28, 30), BLANC, 'baton', 0.17, 0.2),
-    'm-bertram': E('Bertram et Barnes', (176, 40, 38), BLANC, 'plume'), 'm-consenza': E('CONSENZA', (22, 22, 24), BLANC, 'baton', 0.17, 0.5), 'm-pintade': E('PINTADE', (20, 20, 24), BLANC, 'baton', 0.17, 0.6),
-    'm-indigo': E('indigo', (30, 36, 84), BLANC, 'main', 0.2, 0.16, 0.2), 'm-bel': E('Maison Bel', (214, 52, 44), BLANC, 'plume'), 'm-mallet': E('jérémie mallet', (232, 228, 220), (30, 30, 32), 'baton', 0.16, 0.18),
-    'm-caveneuve': E('La Cave Neuve', (22, 22, 24), BLANC, 'plume'), 'm-vitro': E('CRISTALUNE', (24, 58, 52), OR, 'plume', 0.2, 0.5), 'm-assemble': E('ASSEMBLE', (70, 72, 76), BLANC, 'baton', 0.2, 0.4),
-    'm-comete': E('Comète Sushi', (30, 26, 30), BLANC, 'baton', 0.18, 0.2, emb=ER.comete, ce=(226, 40, 130)), 'm-germain': E('Octave Germain', (18, 18, 20), BLANC, 'baton', 0.16, 0.2), 'm-fermiere': E('La Belle Fermière', (63, 107, 53), BLANC, 'main', 0.2, 0.14, 0.15),
-    'm-finchley': E('FINCHLEY', (26, 34, 52), OR, 'plume', 0.18, 0.4), 'm-eve': E("OPTIQUE POMME D'ÈVE", (238, 238, 234), (26, 26, 28), 'baton', 0.18, 0.3),
+    'm-tesselia': E('TESTA', (26, 26, 28), BLANC, 'baton', 0.18, 0.5), 'm-samsonnet': E('SAMSING', (17, 17, 19), BLANC, 'baton', 0.2, 0.3), 'm-pinson': E('PINEL & PINELLE', (24, 24, 26), BLANC, 'baton', 0.17, 0.3),
+    'm-banque-r': E('BANQUE', (200, 16, 46), BLANC, 'baton', 0.2, 0.3), 'm-mesurier': E('Mettez', (36, 56, 44), OR, 'plume'), 'm-brogan': E('ROWEN', (35, 33, 31), (236, 230, 214), 'plume', 0.18, 0.4),
+    'm-menfort': E('Mainfield', (150, 62, 44), (244, 236, 214), 'plume'), 'm-stanbrook': E('STONEBRIDGE', (58, 60, 70), BLANC, 'baton', 0.18, 0.3), 'm-genereuse': E('SOCIÉTÉ GÉNÉREUSE', (18, 18, 20), BLANC, 'baton', 0.2, 0.26, emb=losange, ce=(230, 0, 40)), 'm-bandeau': E('BANQUE', (20, 20, 22), (20, 20, 22), 'baton', 0.2, 0.3),
+    'm-matin': E('jours', (40, 150, 130), BLANC, 'baton', 0.2, 0.18), 'm-rodrere': E('LOUIS RÔDERER', (206, 196, 174), (140, 106, 52), 'plume', 0.18, 0.3), 'm-lena': E("LINO'S", (30, 84, 60), (244, 238, 220), 'plume', 0.2, 0.4),
+    'm-cafe-bd': E('Le Malesherbes', (226, 214, 184), (60, 44, 34), 'plume'), 'm-regence': E('Rébus', (26, 28, 30), BLANC, 'baton', 0.17, 0.2),
+    'm-bertram': E('Betjeman & Carton', (176, 40, 38), BLANC, 'plume'), 'm-consenza': E('CONSENTINO', (22, 22, 24), BLANC, 'baton', 0.17, 0.5), 'm-pintade': E('PINTO', (20, 20, 24), BLANC, 'baton', 0.17, 0.6),
+    'm-indigo': E('indigo', (30, 36, 84), BLANC, 'main', 0.2, 0.16, 0.2), 'm-bel': E('Maison Bes', (214, 52, 44), BLANC, 'plume'), 'm-mallet': E('jordan malka', (232, 228, 220), (30, 30, 32), 'baton', 0.16, 0.18),
+    'm-caveneuve': E('La New Cave', (22, 22, 24), BLANC, 'plume'), 'm-vitro': E('CRISTALUNE', (24, 58, 52), OR, 'plume', 0.2, 0.5), 'm-assemble': E('COMPOTE', (70, 72, 76), BLANC, 'baton', 0.2, 0.4),
+    'm-comete': E('Plante Sushi', (30, 26, 30), BLANC, 'baton', 0.18, 0.2, emb=ER.comete, ce=(226, 40, 130)), 'm-germain': E('Anthony Garson', (18, 18, 20), BLANC, 'baton', 0.16, 0.2), 'm-fermiere': E('La Belle Ferme', (63, 107, 53), BLANC, 'main', 0.2, 0.14, 0.15),
+    'm-finchley': E('FINSBERRY', (26, 34, 52), OR, 'plume', 0.18, 0.4), 'm-eve': E("ADAM VISION", (238, 238, 234), (26, 26, 28), 'baton', 0.18, 0.3),
     # côté nord-est
-    'm-faucheval': E('HÔTEL FAUCHEVAL', (24, 22, 24), (226, 150, 170), 'baton', 0.16, 0.5), 'm-voltalis': E('VINVOLT', (28, 30, 34), BLANC, 'baton', 0.18, 0.6), 'm-aircimes': E('AIR CIMES', (238, 236, 232), (181, 18, 27), 'baton', 0.2, 0.3),
-    'm-floralie': E('Hôtel Floralie', (32, 40, 48), OR, 'plume'), 'm-basilico': E('Menthella', (40, 44, 40), (236, 228, 204), 'plume'), 'm-mutuelle': E('MUTUELLE', (240, 240, 238), (36, 80, 140), 'baton', 0.2, 0.3, emb=losange, ce=(0, 150, 220)),
-    'm-partages': E('bureaux partagés', (222, 226, 228), (30, 60, 110), 'baton', 0.17, 0.18), 'm-francpanier': E('franc panier', (244, 242, 236), (226, 74, 30), 'baton', 0.24, 0.16), 'm-hotel': E('HÔTEL', (24, 24, 26), CREME, 'plume', 0.2, 0.5),
-    'm-capeline': E('Capeline', (240, 238, 232), (24, 24, 26), 'plume', 0.18, 0.2), 'm-copie': E('COPIE ÉCLAIR', (214, 36, 40), BLANC, 'baton', 0.22, 0.2), 'm-gerance': E('GÉRANCE', (22, 22, 24), BLANC, 'baton', 0.17, 0.4),
-    'm-koali': E('KOALI VOYAGES', (132, 138, 132), (236, 238, 240), 'baton', 0.18, 0.3), 'm-agence': E('AGENCE IMMOBILIÈRE', (206, 196, 174), (120, 96, 50), 'plume', 0.17, 0.3), 'm-tabac': E('TABAC', (40, 30, 28), (236, 64, 52), 'baton', 0.22, 0.4),
+    'm-faucheval': E('HÔTEL FAUCON', (24, 22, 24), (226, 150, 170), 'baton', 0.16, 0.5), 'm-voltalis': E('VINFASTE', (28, 30, 34), BLANC, 'baton', 0.18, 0.6), 'm-aircimes': E('AIR CHINE', (238, 236, 232), (181, 18, 27), 'baton', 0.2, 0.3),
+    'm-floralie': E('Hôtel Florida', (32, 40, 48), OR, 'plume'), 'm-basilico': E('Nepita', (40, 44, 40), (236, 228, 204), 'plume'), 'm-mutuelle': E('MUTUELLE', (240, 240, 238), (36, 80, 140), 'baton', 0.2, 0.3, emb=losange, ce=(0, 150, 220)),
+    'm-partages': E('mojo', (222, 226, 228), (30, 60, 110), 'baton', 0.17, 0.18), 'm-francpanier': E('franpris', (244, 242, 236), (226, 74, 30), 'baton', 0.24, 0.16), 'm-hotel': E('HÔTEL', (24, 24, 26), CREME, 'plume', 0.2, 0.5),
+    'm-capeline': E('Chapel', (240, 238, 232), (24, 24, 26), 'plume', 0.18, 0.2), 'm-copie': E('COPY-STOP', (214, 36, 40), BLANC, 'baton', 0.22, 0.2), 'm-gerance': E('GÉRANCE', (22, 22, 24), BLANC, 'baton', 0.17, 0.4),
+    'm-koali': E('KUONA', (132, 138, 132), (236, 238, 240), 'baton', 0.18, 0.3), 'm-agence': E('LARGIER', (206, 196, 174), (120, 96, 50), 'plume', 0.17, 0.3), 'm-tabac': E('TABAC', (40, 30, 28), (236, 64, 52), 'baton', 0.22, 0.4),
     'm-ne-pret': E('PRÊT-À-PORTER', (34, 40, 62), BLANC, 'baton', 0.17, 0.3), 'm-ne-retouches': E('Retouches', (112, 38, 44), CREME, 'plume'), 'm-ne-mode': E('MODE', (236, 232, 224), (26, 26, 28), 'baton', 0.2, 0.6),
     'm-ne-chemisier': E('Chemisier', (30, 62, 50), OR, 'plume'), 'm-ne-cordonnerie': E('CORDONNERIE', (62, 46, 38), CREME, 'baton', 0.18, 0.3),
-    'm-nacre': E('La Nacre Noire', (20, 20, 22), OR, 'plume'), 'm-roddys': E('RODRIGUE PASDELOUP', (226, 220, 206), (26, 26, 28), 'baton', 0.2, 0.3), 'm-cedre': E('Cèdre Royal', (26, 26, 28), BLANC, 'plume'), 'm-comptoir': E('Comptoir du Boulevard', (236, 232, 222), (26, 26, 28), 'plume')})
+    'm-nacre': E('La Perle Noire', (20, 20, 22), OR, 'plume'), 'm-roddys': E("RUBY'S", (226, 220, 206), (26, 26, 28), 'baton', 0.2, 0.3), 'm-cedre': E('Royal Liban', (26, 26, 28), BLANC, 'plume'), 'm-comptoir': E('Comptoir Malesherbes', (236, 232, 222), (26, 26, 28), 'plume')})
 
 BO.BOUTIQUES.update({
     'm-tesselia': B('auto', 'P', PIERRE, 'm-tesselia', pierre=True, bas=0.15, cadre=(30, 30, 32)), 'm-samsonnet': B('telephones', 'E', (20, 20, 22), 'm-samsonnet', pierre=True, bas=0.2, cadre=(24, 24, 26)),
