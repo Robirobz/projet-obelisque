@@ -17,18 +17,19 @@ import { cris } from '../audio-foire';
 import { look, readStick, touchesTenues } from '../input';
 import { body, camera, crepes, DT, el, fx, meBody, minds, PED_AMB, peds, shown, walker } from './monde';
 import { ballesRestantes, dire, duree, enTir, geler, monPouls, placer, sEntrainer, serie, setCourse, setPression } from './biathlon';
-import { absolu, noter, poserMien } from './records';
+import { absolu, noter } from './records';
+import { debut as debutTrace, finir as finirTrace, makeTrace, noter as noterTrace, sauter } from '@shared/trace/trace';
 import { bloquer, chausser, courseGlace, equip, F, setBalises, setTenue, souffler } from './noel';
 import { footYaw, nowMs, setShake, shake } from './etat';
 import { mode } from './voiture';
 
-const moi = coureur(), rivaux: Rival[] = [], /** contre la montre : les autres courent sans être vus, leurs temps se découvrent à l'arrivée (Paul, 26 déc.) */ chronos: Rival[] = [], SEUL: Voisin[] = [], voisins: Voisin[] = [], PUBLIC = 14;
+const trace = makeTrace(), moi = coureur(), rivaux: Rival[] = [], /** contre la montre : les autres courent sans être vus, leurs temps se découvrent à l'arrivée (Paul, 26 déc.) */ chronos: Rival[] = [], SEUL: Voisin[] = [], voisins: Voisin[] = [], PUBLIC = 14;
 let e: Epreuve | null = null, decompte = 0, fini = 0, aspi = 0, schuss = 0, poudre = 0, tenu = false, tenuT = 0, garde = 0, vise = 0, perdu = 0, classe = 1, delta = '', deltaT = 0, sifflet = 0, trainee = 0, presse = 0;
 /** Couloir de sortie du tir ou de l'anneau que je suis, abscisse, temps passé dedans ; où il débouche sur la piste. */
 let sortie: Trace | null = null, so = 0, soT = 0, soFin = 0;
 /** Rang du promeneur qui prête son corps à l'adversaire k, puis aux spectateurs ; −1 : aucun. */
 const corps: number[] = [], role = new Int8Array(PED_AMB).fill(-1);
-let records: Record<string, Record_> = {}; try { records = lireRecords(localStorage.getItem('obelisque.stade.2')); for (const q of [...EPREUVES, VITESSE]) if (records[q.id]) poserMien(q.id, records[q.id].t); } catch { /* ignoré */ }
+let records: Record<string, Record_> = {}; try { records = lireRecords(localStorage.getItem('obelisque.stade.2')); } catch { /* ignoré */ }
 
 export const enStade = () => e !== null && moi.ph !== 'non';
 export const enCourseStade = () => enStade() && moi.ph !== 'fini';
@@ -118,7 +119,7 @@ export function pasStade(): void {
   if (deltaT > 0) deltaT -= DT;
   if (glace()) pasGlace(); else pasRelief(); if (!e) return;
   if (moi.ph === 'decompte') {
-    walker.x = place.x; walker.y = place.y; walker.vx = walker.vy = 0; const n = Math.ceil(decompte); decompte -= DT; if (decompte <= 0) { moi.ph = 'ski'; geler(false); bloquer(false); dire('PARTEZ !', 1.4, glace() ? 'POUSSER au vert ; dans les virages, tiens la corde (à gauche)' : 'Tape POUSSER au vert'); ding(true); cris(0.35); } else if (n <= 3) { dire(String(n), 0.3); if (Math.ceil(decompte + DT) !== Math.ceil(decompte + 2 * DT)) ding(); }
+    walker.x = place.x; walker.y = place.y; walker.vx = walker.vy = 0; const n = Math.ceil(decompte); decompte -= DT; if (decompte <= 0) { moi.ph = 'ski'; debutTrace(trace, walker.x, walker.y); geler(false); bloquer(false); dire('PARTEZ !', 1.4, glace() ? 'POUSSER au vert ; dans les virages, tiens la corde (à gauche)' : 'Tape POUSSER au vert'); ding(true); cris(0.35); } else if (n <= 3) { dire(String(n), 0.3); if (Math.ceil(decompte + DT) !== Math.ceil(decompte + 2 * DT)) ding(); }
   } else if (moi.ph !== 'fini') moi.t += DT; else fini += DT;
   // les autres
   const t = traceDe(e), n = rivaux.length; if (voisins.length) { const v = voisins[n]; v.ph = moi.ph; v.m = chemin(moi, e); v.d = ecart.d; v.v = hypot(walker.vx, walker.vy); }
@@ -133,15 +134,17 @@ export function pasStade(): void {
     const an = moi.ph === 'anneau', s1 = an ? projeter(ANNEAU, walker.x, walker.y, moi.a, 1, 5) : projeter(t, walker.x, walker.y, moi.s, 2, 8);
     const loin = an && Math.abs(ecart.d) > 5; arrive(loin ? '' : avancer(moi, e, s1), t);
     // loin de la piste : on y est remis, sans rien gagner
-    perdu = Math.abs(ecart.d) > (an || glace() ? 5 : 9) ? perdu + DT : 0; if (perdu > 1.6 || Math.abs(ecart.d) > 26) { perdu = 0; sur(an ? ANNEAU : t, an ? moi.a : moi.s, Q); placer(Q.x, Q.y, Q.h); saut.z = hauteur(Q.x, Q.y); saut.vz = saut.air = 0; dire(glace() ? 'RETOUR DANS LE COULOIR' : 'RETOUR EN PISTE', 1.2); }
+    perdu = Math.abs(ecart.d) > (an || glace() ? 5 : 9) ? perdu + DT : 0; if (perdu > 1.6 || Math.abs(ecart.d) > 26) { perdu = 0; sur(an ? ANNEAU : t, an ? moi.a : moi.s, Q); sauter(trace); placer(Q.x, Q.y, Q.h); saut.z = hauteur(Q.x, Q.y); saut.vz = saut.air = 0; dire(glace() ? 'RETOUR DANS LE COULOIR' : 'RETOUR EN PISTE', 1.2); }
   }
   if (n) { classe = 1; const m = chemin(moi, e); for (const r of rivaux) if (moi.ph === 'fini' ? r.ph === 'fini' && r.total < moi.total : r.ph === 'fini' || chemin(r, e) > m) classe++; }
+  // T706 : la trace de ma course, jusqu'à l'arrivée (`terminer` l'envoie)
+  if (moi.ph === 'ski' || moi.ph === 'tir' || moi.ph === 'anneau') noterTrace(trace, moi.t, walker.x, walker.y);
   if (nowMs > sifflet && walker.x > 135 && walker.x < 215 && walker.y < -5 && walker.y > -45) { sifflet = nowMs + 700 + 900 * Math.random(); grelots(0.5); }   // les cloches du public
 }
 /** Les absents du contre-la-montre : `n` pas chacun, plus vite que le temps, pour être rentrés avant moi. */
 function courirChronos(n: number): void { if (e) for (const r of chronos) for (let i = 0; i < n && r.ph !== 'fini'; i++) stepRival(r, e, SEUL, -1, tirage, DT); }
 /** Je me relève du tapis (ou je sors de l'anneau) déjà tourné vers la suite, avec de l'élan ; le couloir me mène à la piste. */
-function partir(c: Trace, v: number, fin: number): void { sortie = c; so = soT = 0; soFin = fin; if (v) { surCouloir(c, 0, Q); placer(Q.x, Q.y, Q.h); walker.vx = Math.cos(Q.h) * v; walker.vy = Math.sin(Q.h) * v; saut.z = hauteur(Q.x, Q.y); saut.vz = saut.air = 0; } }
+function partir(c: Trace, v: number, fin: number): void { sortie = c; so = soT = 0; soFin = fin; if (v) { surCouloir(c, 0, Q); sauter(trace); placer(Q.x, Q.y, Q.h); walker.vx = Math.cos(Q.h) * v; walker.vy = Math.sin(Q.h) * v; saut.z = hauteur(Q.x, Q.y); saut.vz = saut.air = 0; } }
 function suivreSortie(t: Trace): void {
   const c = sortie!; so = longer(c, walker.x, walker.y, so); soT += DT; const v = hypot(walker.vx, walker.vy), an = moi.ph === 'anneau';
   if (!an) moi.s = Math.max(moi.s, S_TIR + (soFin - S_TIR) * so / c.L);
@@ -151,7 +154,7 @@ function suivreSortie(t: Trace): void {
 }
 function arrive(ev: Evt, t: (typeof TRACES)[number]): void {
   if (!e || !ev) return; const rec = records[e.id];
-  if (ev === 'tir') { const p = e.tirs[moi.tirs]; schuss = 0; serie(p, m => { if (!e) return; finirTir(moi, e, m); { const an = moi.ph === 'anneau'; partir(sortieTir(e, TIR.x, an), 3.5, TIR.x - 160 + 16); } const suite = moi.tour === e.tours - 1 ? 'Dernier tour !' : `Tour ${moi.tour + 1} sur ${e.tours}`; dire(m ? `${m} MANQUÉE${m > 1 ? 'S' : ''}${e.faute ? `  +${m * e.faute} s` : ''}` : 'SANS-FAUTE !', 2.6, moi.reste ? `${moi.reste} tour${moi.reste > 1 ? 's' : ''} d’anneau : suis les flèches` : suite); });
+  if (ev === 'tir') { const p = e.tirs[moi.tirs]; schuss = 0; sauter(trace); serie(p, m => { if (!e) return; finirTir(moi, e, m); { const an = moi.ph === 'anneau'; partir(sortieTir(e, TIR.x, an), 3.5, TIR.x - 160 + 16); } const suite = moi.tour === e.tours - 1 ? 'Dernier tour !' : `Tour ${moi.tour + 1} sur ${e.tours}`; dire(m ? `${m} MANQUÉE${m > 1 ? 'S' : ''}${e.faute ? `  +${m * e.faute} s` : ''}` : 'SANS-FAUTE !', 2.6, moi.reste ? `${moi.reste} tour${moi.reste > 1 ? 's' : ''} d’anneau : suis les flèches` : suite); });
     if (rivaux.length && moi.tirs === e.tirs.length - 1) { const m = chemin(moi, e), pres = rivaux.filter(r => r.ph !== 'fini').sort((a, b) => Math.abs(chemin(a, e!) - m) - Math.abs(chemin(b, e!) - m))[0]; if (pres && Math.abs(chemin(pres, e) - m) < 60) dire('TIR DÉCISIF', 2.8, `${pres.p.nom} est avec toi : tout se joue là`); }
     return; }
   if (ev === 'anneau') { ding(); dire(`ENCORE ${moi.reste}`, 1.2); return; }
@@ -166,7 +169,7 @@ function terminer(): void {
   if (!e) return; courirChronos(60 * 900); if (chronos.length) { classe = 1; for (const r of chronos) if (r.total < moi.total) classe++; } const rec = records[e.id], groupe = e.coureurs > 1; let place = 1; for (const r of rivaux) if (r.ph === 'fini') place++;
   const mieux = groupe ? !rec || place < (rec.place ?? 9) || (place === rec.place && moi.total < rec.t) : !rec || moi.total < rec.t;
   if (mieux) { records[e.id] = { t: +moi.total.toFixed(2), passages: moi.passages.map(x => +x.toFixed(2)), ...(groupe ? { place } : {}) }; try { localStorage.setItem('obelisque.stade.2', JSON.stringify(records)); } catch { /* ignoré */ } }
-  battuAbsolu = noter(e.id, +moi.total.toFixed(2));
+  battuAbsolu = noter(e.id, +moi.total.toFixed(2), finirTrace(trace, moi.t, walker.x, walker.y));
   ding(true); cris(0.5); dire(groupe ? (place === 1 ? 'VICTOIRE !' : place < 4 ? `${rang(place)} : PODIUM !` : rang(place)) : 'ARRIVÉE', groupe ? 5 : 2.4, groupe ? duree(moi.total) : `${duree(moi.total)} · le classement arrive…`); fini = 0; nouveau = mieux;
 }
 let nouveau = false, battuAbsolu = false;

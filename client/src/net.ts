@@ -45,9 +45,8 @@ export const net = {
   /** Geste d'escalade d'un autre joueur (T56b, shared/escalade.ts). */
   onGrimpe: (_from: number, _m: Record<string, unknown>) => { /* remplacé par le jeu */ },
   onBatte: (_from: number, _i: number, _haut: boolean) => { /* remplacé par le jeu */ },
-  /** Records absolus reçus du serveur, et ce que je lui rends à la connexion (jeu/records.ts). */
+  /** Le tableau des records absolus, reçu du serveur en direct (jeu/records.ts). */
   onRecords: (_l: unknown) => { /* remplacé par le jeu */ },
-  mesRecords: (): unknown[] => [],
   onEmote: (_from: number, _e: number) => { /* remplacé par le jeu */ },
   onNpc: (_from: number, _i: number, _k: number, _c: number, _r: number, _x: number, _y: number, _h: number) => { /* remplacé par le jeu */ },
   onRixe: (_from: number, _i: number, _j: number, _s: number, _x: number, _y: number, _u: number, _v: number) => { /* remplacé par le jeu */ },
@@ -56,10 +55,10 @@ export const net = {
 
 // perdu : la liaison est tombée, la partie continue seule et on rappelle ; retrouve ; abandon : introuvable depuis DELAIS.retour ;
 // les autres : le serveur ne veut plus de nous
-// quota : le serveur a atteint sa limite de trafic du jour
+// quota : le serveur a atteint sa limite de trafic du jour ; pseudo : réservé par un autre téléphone (T706)
 export type Avis = 'perdu' | 'retrouve' | 'abandon' | Refus;
 // complet ; recharge : la page est plus ancienne que le serveur ; ancien : l'inverse ; absent : pas bougé depuis 10 min
-export type Refus = 'complet' | 'recharge' | 'ancien' | 'absent' | 'quota';
+export type Refus = 'complet' | 'recharge' | 'ancien' | 'absent' | 'quota' | 'pseudo';
 // ms. rejoindre : première connexion, le temps qu'un serveur endormi se réveille (local : il est là ou pas) ; reveil : au-delà, on dit
 // qu'il se réveille ; retour : après une coupure ; essai : une tentative restée sans réponse ; silence : liaison morte sans le dire
 export const DELAIS = { rejoindre: 90_000, local: 5_000, reveil: 4_000, retour: 120_000, essai: 40_000, silence: 12_000 };
@@ -114,11 +113,10 @@ function open(): void {
         net.zones = serveurSaitZones(msg); net.niveauZones = niveauZones(msg); net.voies = Number(msg.vo) || 0;
         net.id = msg.id; net.online = true; everConnected = true; attempts = 0; limite = 0; onFail = null; net.onChange();
         if (revenu) net.onAvis('retrouve');
-        { const l = net.mesRecords(); if (l.length) sendRecords(l); }
         break;
       }
       // 'muet' n'est qu'une coupure : la page revenue rappelle
-      case 'non': if (msg.why !== 'muet') refuser(msg.why === 'version' ? (msg.v > PROTO ? 'recharge' : 'ancien') : msg.why === 'absent' || msg.why === 'quota' ? msg.why : 'complet'); break;
+      case 'non': if (msg.why !== 'muet') refuser(msg.why === 'version' ? (msg.v > PROTO ? 'recharge' : 'ancien') : msg.why === 'absent' || msg.why === 'quota' || msg.why === 'pseudo' ? msg.why : 'complet'); break;
       case 'roster': net.roster.clear(); for (const [id, name, color, pf = 0] of msg.l) net.roster.set(id, { name, color, pf }); net.onChange(); break;
       case 'board': net.board = msg.l; net.onChange(); break;
       case 'rec': net.onRecords(msg.l); break;
@@ -229,10 +227,9 @@ export function adresseServeur(protocole: string, hote: string, port: string): s
 export const serveurPossible = (protocole: string, hote: string) => protocole === 'file:' || adresseServeur(protocole, hote, hote) !== null;
 /** Temps laissé à la première connexion. */
 export const patience = (hote: string) => (hote === PAGE_HOTE ? DELAIS.rejoindre : DELAIS.local);
-/** Depuis la page publique, une requête légère qui réveille le serveur, sans rien attendre : le solo ne dépend pas d'elle. */
-export function reveiller(hote: string): void {
-  if (hote === PAGE_HOTE) void fetch(`https://${SERVEUR_PUBLIC}/health`, { mode: 'no-cors', cache: 'no-store' }).catch(() => { /* serveur absent : rien à dire */ });
-}
+/** La même machine en HTTP (leaderboard, T706), ou null là où aucun serveur ne répond. */
+export const apiServeur = (protocole: string, hote: string, hoteAvecPort: string): string | null =>
+  adresseServeur(protocole, hote, hoteAvecPort)?.replace(/^ws/, 'http').replace(/\/ws$/, '') ?? null;
 
 // Connexion demandée par le joueur (SE CONNECTER). `failed` est appelé une fois, de façon asynchrone, si aucun serveur ne répond ou
 // s'il refuse.
@@ -286,7 +283,6 @@ export const sendBatte = (i: number, haut: boolean) => tx({ t: 'batte', i, h: ha
 /** La batte porte sur la voiture i, au point (x, y) de sa carrosserie. */
 export const sendCoup = (i: number, x: number, y: number) => tx({ t: 'coup', i, x, y });
 export const sendEmote = (e: number) => tx({ t: 'emote', e });
-export const sendRecords = (l: unknown[]) => tx({ t: 'rec', l });
 export const sendLap = (time: number) => tx({ t: 'lap', time });
 export function claim(i: number, re = false): Promise<boolean> {
   if (!net.online) return Promise.resolve(true);

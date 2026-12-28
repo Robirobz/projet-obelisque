@@ -1,15 +1,15 @@
 # Projet Obélisque — shared plan
 
-What is open and who is on it. `CLAUDE.md` and `docs/domaines/` explain why. What is finished (done list, log, closed backlog, past decisions) is in `PLAN-archive.md`.
+What is open and who is on it. `CLAUDE.md` and `docs/domaines/` explain why. Finished: `PLAN-archive.md`.
 
 ## How to use this file
 
 1. **Read** `CLAUDE.md`, then only your task's row: `grep -n '^| T18 ' PLAN.md`, then the `docs/domaines/` files of the paths you will touch (table in `CLAUDE.md`). Do not read the whole file.
 2. **Claim** a task before starting: set `Status` to `doing` and put your name in `Owner`. Commit that first.
-3. **One task, one owner.** If you need a piece of someone else's task, add a note under it instead of editing their work.
+3. **One task, one owner.** To change someone else's task, add a note under it.
 4. **Finish** by setting `Status` to `review` or `blocked` (`docs.mjs` refuses a `done` row here), with `Result` in at most 600 characters (state, what remains, limits), and add a line to the top of "Log" in `PLAN-archive.md` (never here). The detail goes to the task's section of `PROGRESS.md`.
 5. When a task is merged, the orchestrator (or the merger) moves its row to "Tâches terminées" in `PLAN-archive.md` and adds one line at the top of "Done" there; nothing about it stays in this file. A backlog row that is settled moves to "Backlog clos" there with its reason; if an idea remains, a short row keeps it here under the same ID. `node test/docs.mjs` fails above 50,000 bytes.
-6. **New ideas** go in the backlog (one line, at most 200 characters) under an ID reserved for you in your brief; never pick one yourself (the orchestrator gives them out, `CLAUDE.md` §9). No reserved ID left: put the line in your report instead. Do not start them unless the owner or the orchestrator ordered them into "Next".
+6. **New ideas** go in the backlog (one line, at most 200 characters) under an ID reserved for you in your brief; never pick one yourself (`CLAUDE.md` §9). No reserved ID left: put the line in your report instead. Do not start them unless the owner or the orchestrator ordered them into "Next".
 7. **Never mark `done` on trust.** `done` means the checks in `CLAUDE.md` section 7 ran and passed. If something was only checked in emulation, say so.
 
 Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
@@ -45,6 +45,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B953 | `maubeuge2`: markings after the bend; roadway 6.1 m, parked cars bite the lane | todo | | T654 |
 | B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | todo | | T710 |
 | T684 | `main` into the linking streets (`rues-liaison.md`) | review | builder | |
+| T616, T617 | `amsterdam.md` | doing | | |
+| T706 | **Leaderboard in Postgres, solo too**, traces, reserved pseudos (`reseau.md`) | review | builder | Not tried on Neon or phones; owner: `livraison.md` |
 | T620 | Opéra : B934, B935 (`garnier.md`) | todo | | |
 | B874 | Tree before the camera: the trunk opens, the crown stays (`devant.ts`, whole game) | todo | | T580 |
 | B882 | `louvre` to `galerie`: the barrier holds the player 1 to 3 s | todo | | T580 |

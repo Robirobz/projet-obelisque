@@ -41,6 +41,18 @@ Read in full before editing the paths that the table of `CLAUDE.md` sends here. 
 - **Personnes réelles autorisées (propriétaire, 28 déc.)** : lui seul change `docs/personnes-autorisees.md`. `.github/CODEOWNERS` le désigne pour ce fichier et pour lui-même, mais ne bloque rien tant qu'il n'a pas, dans « main protection », coché « Require review from Code Owners » et ajouté son compte à la « bypass list » (GitHub ne laisse pas approuver sa propre PR). Limites : un agent lancé depuis son compte passe pour lui, seule la consigne du fichier l'arrête ; le verrou garde la liste, pas le jeu : une personne réelle dessinée sans y être inscrite se repère en relecture.
 - **Licence MIT** (`LICENSE`) pour ce qui est fait dans le dépôt ; les ressources de tiers gardent la leur (`README.md`, « Licence »).
 
+**Leaderboard database (T706): what only the owner can do.**
+1. On neon.tech, create a free project, region **Frankfurt (AWS eu-central-1)**.
+2. Copy its connection string (« Connect », pooled). It is a password: never in the repo, a PR or a chat.
+3. In Render, service `projet-obelisque` → Environment → add `DATABASE_URL` with that value → Save.
+4. « Manual Deploy » → latest commit of `main` (the merge must be done first), then the « Contrôle du serveur » workflow. `https://projet-obelisque.onrender.com/leaderboard` must answer `{"l":[]}`; tables are created by the server.
+5. Look at the last times (Neon, « SQL Editor »): `select id, epreuve, pseudo, secondes, cree_le, annule, version from leaderboard order by cree_le desc limit 30;`
+6. Cancel a time (gone from the board within 5 min, the next one moves up): `update leaderboard set annule = true where id = 123;`
+7. Cancel every time of a bad build: `update leaderboard set annule = true where version = 'abc1234';`
+8. Free a reserved pseudo (lost code): `delete from pseudos where pseudo = 'Paul';`
+
+Until step 3 the server keeps the board in memory only, lost at each sleep.
+
 ## Files
 
 - `.github/CODEOWNERS` (28 déc. : qui doit approuver un changement de `docs/personnes-autorisees.md`).

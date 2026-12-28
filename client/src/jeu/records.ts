@@ -1,25 +1,27 @@
-// Records : les miens (gardés par chaque épreuve) et les records absolus, partagés par le serveur (shared/records.ts) et gardés ici d'une visite à l'autre.
-import { IDS, lignes, PLANCHERS, ranger, rangerTout, tableau, type EpreuveRec, type Ligne } from '@shared/records';
-import { net, sendRecords } from '../net';
-import { me } from './monde';
+// Records absolus (leaderboard, T706) côté jeu : branche les envois (jeu/envois.ts) sur la page, la carte du pseudo et le serveur.
+import type { EpreuveRec } from '@shared/records';
+import { apiServeur, net } from '../net';
+import { creerEnvois } from './envois';
+import { demanderPseudo, montrerCode } from './fiche-pseudo';
 
-const CLE = 'obelisque.absolus', T = tableau(), miens: Partial<Record<EpreuveRec, number>> = {};
-/** Vrai dès qu'un serveur a donné son tableau, un jour : avant, « absolu » ne voudrait rien dire. */
-let recu = false;
-try { const o = JSON.parse(localStorage.getItem(CLE) ?? 'null') as unknown; if (Array.isArray(o)) { rangerTout(T, o); recu = true; } } catch { /* ignoré */ }
-const garder = (): void => { if (recu) try { localStorage.setItem(CLE, JSON.stringify(lignes(T))); } catch { /* ignoré */ } };
-/** Le meilleur temps du tableau, et de qui ; null tant qu'on n'en sait rien. */
-export const absolu = (id: EpreuveRec): { nom: string; t: number } | null => { const q = recu ? T[id][0] : undefined; return q ? { nom: q[0], t: q[1] } : null; };
-/** Mon record gardé sur ce téléphone, connu au chargement. */
-export function poserMien(id: EpreuveRec, t: number): void { if (t >= PLANCHERS[id] && t < (miens[id] ?? Infinity)) miens[id] = t; }
-const aMoi = (): Ligne[] => IDS.flatMap((id): Ligne[] => (miens[id] === undefined ? [] : [[id, me.name, miens[id]!]]));
+declare const __BUILD__: string;
+/** Sans stockage (navigation privée stricte, essais sans page) : rien n'est gardé, le jeu continue. */
+const memoire = typeof localStorage === 'undefined' ? { getItem: () => null, setItem: () => {}, removeItem: () => {} } : localStorage;
+export const envois = creerEnvois({
+  api: typeof location === 'undefined' ? null : apiServeur(location.protocol, location.hostname, location.host),
+  memoire, aller: (u, o) => fetch(u, o), version: typeof __BUILD__ === 'string' ? __BUILD__ : '?',
+  alea: n => crypto.getRandomValues(new Uint8Array(n)),
+  plusTard: (f, ms) => { setTimeout(f, ms); },
+  demander: pris => demanderPseudo(envois, pris),
+  reserve: montrerCode,
+});
+export const absolu = (id: EpreuveRec) => envois.absolu(id);
 /** Mon dernier tour en voiture vient de battre le record absolu (affiché le temps de l'éclair du chrono). */
 export const neuf = { tour: false };
-/** Je viens de finir : rend vrai si c'est le nouveau record absolu. */
-export function noter(id: EpreuveRec, t: number): boolean {
-  const avant = absolu(id); poserMien(id, t); if (net.online) sendRecords([[id, me.name, t]]);
-  if (!recu || !ranger(T, id, me.name, t)) return false;
-  garder(); return !!avant && t < avant.t;
+export const noter = (id: EpreuveRec, t: number, trace: string | null): boolean => envois.noter(id, t, trace);
+net.onRecords = l => envois.recevoir(l);
+// de retour en ligne ou sur la page : ce qui attend repart sans attendre son heure
+if (typeof addEventListener === 'function') {
+  addEventListener('online', () => void envois.envoyer());
+  addEventListener('visibilitychange', () => { if (!document.hidden) void envois.envoyer(); });
 }
-net.onRecords = l => { recu = true; rangerTout(T, l); garder(); };
-net.mesRecords = () => [...lignes(T), ...aMoi()];

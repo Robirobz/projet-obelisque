@@ -4,18 +4,22 @@ import { begin, calib, setLast } from './boucle';
 import { cleanName, nameFault, PSEUDO_MAX, PSEUDO_MIN, suggestName } from '@shared/names';
 import { initInput } from '../input';
 import { muteAudio, unlockAudio } from '../audio';
-import { connect, DELAIS, disconnect, net, patience, reveiller, serveurPossible, type Refus } from '../net';
+import { connect, DELAIS, disconnect, net, patience, serveurPossible, type Refus } from '../net';
 import { contextePerdu } from './chargement';
+import { envois } from './records';
+import { demanderCode, fermerFiche } from './fiche-pseudo';
 import { canvas, el, me, myProfile, startEl } from './monde';
 
 const pseudoEl = el('pseudo') as HTMLInputElement, pseudoMsg = el('pseudoMsg'), lienMsg = el('lienMsg');
-export const helloMsg = () => ({ name: me.name, color: me.color, pf: myProfile });
+// lb, k : cette page sait qu'un pseudo peut être réservé, et montre la clé de ce téléphone (T706 ; jamais relayée)
+export const helloMsg = () => ({ name: me.name, color: me.color, pf: myProfile, lb: 1, k: envois.cle() });
 // Pourquoi on n'entre pas : le serveur refuse, ou rien ne répond
 const ECHEC = {
   complet: 'Le serveur est complet. Réessaie dans quelques minutes, ou joue en solo.',
   recharge: 'Le jeu a changé : recharge la page pour jouer à plusieurs.',
   ancien: 'Le serveur n\'est pas encore à jour. Réessaie dans quelques minutes, ou joue en solo.',
   quota: 'Le serveur a atteint sa limite du jour. Reviens plus tard, ou joue en solo.',
+  pseudo: '',
   absent: 'Aucun serveur ne répond : le jeu à plusieurs n\'est pas disponible ici pour le moment. Tu peux jouer en solo.',
 };
 let joinPoll = 0, joinTo = 0, reveil = 0;
@@ -28,7 +32,9 @@ function join(name: string): void {
   setStep('lien'); lienMsg.textContent = 'Connexion…';
   const failed = (r: Refus = 'absent') => {
     if (!joinPoll) return;
-    joinStop(); disconnect(); startEl.classList.remove('attente'); startEl.classList.add('echec');
+    joinStop(); disconnect();
+    if (r === 'pseudo') { prisAilleurs(name); return; }
+    startEl.classList.remove('attente'); startEl.classList.add('echec');
     lienMsg.textContent = ECHEC[r];
   };
   joinPoll = window.setInterval(() => { if (net.online) { joinStop(); begin(name); } }, 50);
@@ -37,6 +43,13 @@ function join(name: string): void {
   // un serveur endormi met environ une minute à répondre : on le dit, et le solo reste à portée
   if (attente > DELAIS.reveil) reveil = window.setTimeout(() => { startEl.classList.add('attente'); lienMsg.textContent = 'Le serveur se réveille, environ une minute…'; }, DELAIS.reveil);
   connect(helloMsg, failed);
+}
+/** T706 : le pseudo est réservé par un autre téléphone ; on en choisit un autre, ou on le reprend avec son code. */
+function prisAilleurs(name: string): void {
+  setStep('pseudo'); pseudoMsg.textContent = `« ${name} » est réservé : choisis un autre pseudo, ou `;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'back'; b.textContent = 'entre ton code';
+  b.onclick = () => demanderCode(envois, name, fermerFiche, () => join(envois.pseudo() ?? name));
+  pseudoMsg.append(b);
 }
 // Clavier d'iOS en paysage : il couvre à peu près la moitié basse de l'écran. L'étape du pseudo est toujours posée en haut de l'écran (CSS), que le
 // navigateur signale le clavier ou non (dans le cadre d'un artefact, visualViewport peut ne pas le suivre) : rien ne bouge à la prise de main.
@@ -70,7 +83,8 @@ initInput();
   pseudoEl.value = saved ?? ''; suggest();
 }
 el('go').addEventListener('click', seul);
-reveiller(location.hostname);                // T156 : le serveur public dort après 15 min sans personne
+// T156, T706 : réveille le serveur public (il dort après 15 min sans personne) et rapporte le tableau
+void envois.ouvrir();
 // T131 : la page arrive avec le bouton désactivé ; il ne s'allume que là où un serveur peut répondre.
 const seConnecter = el('connect') as HTMLButtonElement;
 if (serveurPossible(location.protocol, location.hostname)) { seConnecter.disabled = false; seConnecter.querySelector('small')!.textContent = 'avec d\'autres joueurs'; }

@@ -8507,6 +8507,12 @@ Secondes par lieu (4 constructions à la fois, 4 cœurs, une seule mesure) :
 - **Fusion de `main`** (PR #289, `pepiniere`, `augustin` v16, `havre` v19) après la marche : conflits de texte et `voisin.py` (paramètres des deux côtés gardés) ; `maubeuge2` et `peletier` rebâtis avec l'outil réuni, identiques à l'octet.
 - **Non vérifié** : appels et triangles avec les gens proches et les photos ; nuit ; temps d'image ; iPhone ; en ligne (serveur à redéployer). Non lancé : suites de rendu, vitest entier.
 
+## T706 : leaderboard en base, solo compris (28 déc., branche `claude/confident-thompson-t4sq1d`)
+
+- Fait : voir `docs/domaines/reseau.md` (règles, limites, essais) et `livraison.md` (procédure du propriétaire). `docs/leaderboard.md` supprimé.
+- Mesuré : page 4 319,40 → 4 327,99 ko (+8,6 ko ; gzip 2 254,46 → 2 258,52) ; traces simulées : tour 158 caractères, étoiles 470, patinage 725, sprint 1 638, mass start 2 374, individuelle 2 939 ; aucun appel de dessin ajouté.
+- Postgres essayé contre un Postgres 16 local (tables, redémarrage, annulation en SQL, base injoignable) ; TLS et Neon non essayés. Carte du pseudo vue en capture à 844 × 390 et 667 × 210 (hauteur avec clavier), pas sur iPhone.
+- `relais.test.mjs` : le repère de synchronisation T194 est une bulle au lieu d'un `rec`, désormais ignoré.
 ## T714 — `mathurins` corrigé après relecture et mis au catalogue (28 déc. 2026, builder-visual, branche locale `t714-mathurins`)
 
 Détail, mesures et limites : `docs/lieux/mathurins.md`, « T714 ». Clés neuves : `net`, `bande`, `paires` 2 (annexes, `docs/lieux/moteur.md`), `corbeilles_cote`, `voisin.ecarter` (`fiche.md`). Outil neuf : `tools/lieux/commun/bande.py`.

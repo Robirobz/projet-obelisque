@@ -1,0 +1,95 @@
+// La relecture d'une trace (T706) : un temps seul ne se vérifie pas, le trajet si. Marges larges, tirées des constantes du jeu : un joueur honnête
+// refusé coûte plus qu'un tricheur accepté. Ce qui n'est pas vérifiable (les tirs du biathlon, les murs) ne l'est pas.
+import * as det from '../maths';
+import { DEFAULT_CAR, F1_CAR, MOTO_CAR } from '../car';
+import { POINTE_SKI } from '../glisse';
+import { COINS } from '../proto';
+import { EPREUVES, sur, TIR, traceDe, type Epreuve, type Pt, type Trace as Piste } from '../stade';
+import { VITESSE } from '../vitesse';
+import { PLANCHERS, type EpreuveRec } from '../records';
+import { CLE, lire, SAUT, type Point } from './trace';
+import { START_LINE } from '../world';
+
+/** Vitesses admises (m/s) : la voiture ou la moto la plus rapide et 35 % (chocs, pentes) ; à skis et patins, deux fois et demie la pointe. */
+export const V_ROUTE = 1.35 * Math.max(DEFAULT_CAR.maxSpeed, F1_CAR.maxSpeed, MOTO_CAR.maxSpeed), V_GLISSE = 2.5 * POINTE_SKI;
+/** La vitesse se juge sur des fenêtres de cette durée, avec ces mètres en plus (voiture reposée hors d'un obstacle, arrondis). */
+const FENETRE_S = 4, JEU_M = 8;
+/** Portée d'une étoile en voiture (jeu/pas.ts) et ce qu'on lui ajoute. */
+const ETOILE = 2.4 + 1;
+/** Stade : saut voulu le plus long (retour en piste à 26 m, du tapis à la piste) et jalons à passer dans l'ordre à chaque tour. */
+const SAUT_M = 45, JALONS = 8;
+
+const dist = (a: { x: number; y: number }, b: { x: number; y: number }) => det.hypot(b.x - a.x, b.y - a.y);
+/** Distance du point q au segment ab. */
+function pres(a: Point, b: Point, q: { x: number; y: number }): number {
+  const dx = b.x - a.x, dy = b.y - a.y, l = dx * dx + dy * dy, k = l > 0 ? Math.max(0, Math.min(1, ((q.x - a.x) * dx + (q.y - a.y) * dy) / l)) : 0;
+  return det.hypot(a.x + dx * k - q.x, a.y + dy * k - q.y);
+}
+/** Plus vite que permis, sur toute fenêtre de quelques secondes : le chemin parcouru, hors sauts voulus. */
+function vite(l: Point[], v: number): boolean {
+  let de = 1, long = 0;
+  for (let i = 1; i < l.length; i++) {
+    if (l[i].k === SAUT) { de = i + 1; long = 0; continue; }
+    long += dist(l[i - 1], l[i]);
+    while (de < i && l[i].t - l[de].t >= FENETRE_S) { long -= dist(l[de - 1], l[de]); de++; }
+    if (long > v * (l[i].t - l[de - 1].t) + JEU_M) return true;
+  }
+  return false;
+}
+/** Un tour en voiture : de la ligne à la ligne, en tournant autour de l'obélisque. */
+function tour(l: Point[], s: number): string | null {
+  const a = l[0], b = l[l.length - 1], surLigne = (q: Point) => Math.abs(q.y - START_LINE.y) <= 4 && q.x >= START_LINE.x0 - 4 && q.x <= START_LINE.x1 + 4;
+  if (!surLigne(a) || !surLigne(b)) return 'ligne';
+  if (Math.abs(b.t - s) > 0.06) return 'duree';
+  if (l.some(q => q.k === SAUT) || vite(l, V_ROUTE)) return 'vitesse';
+  let tourne = 0;
+  for (let i = 1; i < l.length; i++) {
+    let d = det.atan2(l[i].y, l[i].x) - det.atan2(l[i - 1].y, l[i - 1].x);
+    if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI;
+    tourne += d;
+  }
+  return Math.abs(tourne) > Math.PI * 1.8 ? null : 'tour';
+}
+/** Les étoiles : toutes approchées, de la première à la dernière dans le temps annoncé. */
+function etoiles(l: Point[], s: number): string | null {
+  if (Math.abs(l[l.length - 1].t - s) > 0.06) return 'duree';
+  if (l.some(q => q.k === SAUT) || vite(l, V_ROUTE)) return 'vitesse';
+  return COINS.every(([x, y]) => l.some(q => q.k === CLE && Math.abs(q.x - x) <= ETOILE && Math.abs(q.y - y) <= ETOILE)) ? null : 'etoile';
+}
+/** Une course sur piste : départ, jalons dans l'ordre à chaque tour, tirs au tapis, arrivée, durée (pénalités à part). */
+function course(e: Epreuve, l: Point[], s: number): string | null {
+  const piste: Piste = traceDe(e), depart = sur(piste, 0), Q: Pt = { x: 0, y: 0, h: 0 }, fin = l[l.length - 1];
+  const plus = s - fin.t;
+  // individuelle : des multiples de la pénalité en plus du temps couru ; les autres : le temps couru
+  if (e.faute ? plus < -0.06 || plus > 5 * e.tirs.length * e.faute + 0.06 || Math.abs(plus - e.faute * Math.round(plus / e.faute)) > 0.06 : Math.abs(plus) > 0.06) return 'duree';
+  if (dist(l[0], depart) > 25) return 'depart';
+  if (dist(fin, depart) > 20) return 'arrivee';
+  if (vite(l, V_GLISSE)) return 'vitesse';
+  const tapis = { x: TIR.x, y: TIR.y0 };
+  let sauts = 0, tirs = 0;
+  for (let i = 1; i < l.length; i++) if (l[i].k === SAUT) {
+    const d = dist(l[i - 1], l[i]);
+    if (++sauts > 3 * e.tirs.length + 12 || d > SAUT_M) return 'saut';
+    if (e.tirs.length && dist(l[i], tapis) <= 4) tirs++;
+  }
+  if (tirs < e.tirs.length) return 'tir';
+  // sur la glace, l'anneau entier ; à skis, hors de la zone du stand (on la quitte et on y revient par des couloirs)
+  const de = e.tirs.length ? 60 : piste.L / JALONS / 2, a = e.tirs.length ? piste.L - 10 : piste.L, rayon = e.tirs.length ? 14 : 8;
+  let tourN = 0, k = 0;
+  for (let i = 1; i < l.length && tourN < e.tours; i++) {
+    for (;;) {
+      sur(piste, de + (a - de) * k / JALONS, Q);
+      if (pres(l[i - 1], l[i], Q) > rayon) break;
+      if (++k === JALONS) { k = 0; if (++tourN === e.tours) break; }
+    }
+  }
+  return tourN === e.tours ? null : 'parcours';
+}
+const COURSES: Record<string, Epreuve> = Object.fromEntries([...EPREUVES, VITESSE].map(e => [e.id, e]));
+/** Null : le temps tient ; sinon ce qui cloche (un mot). */
+export function verifier(id: EpreuveRec, secondes: number, trace: unknown): string | null {
+  const l = lire(trace);
+  if (!l || l.length < 3 || l[0].t !== 0) return 'trace';
+  if (!(secondes >= PLANCHERS[id])) return 'plancher';
+  return id === 'tour' ? tour(l, secondes) : id === 'etoiles' ? etoiles(l, secondes) : course(COURSES[id], l, secondes);
+}
