@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 10,
+  "version": 11,
   "constructeur": "magenta",
   "releve": {
    "bbox": [
@@ -1967,7 +1967,7 @@
      "nom": "maubeuge4",
      "zone": [
       -60,
-      -8,
+      -2,
       60,
       170
      ],
@@ -1995,7 +1995,7 @@
      -60,
      4.87,
      -17,
-     416.6
+     424.08
     ],
     [
      -17,
@@ -2045,5 +2045,5 @@
    ]
   }
  },
- "sha256": "76fe03920a2fc08ea9f47626b297f253ea3c3bbf6969bc7df2dd05b81613f47c"
+ "sha256": "473bcfe0b4326d80c69ab12264b0469be3e38e65ae8035b638b2956ec574bb69"
 }

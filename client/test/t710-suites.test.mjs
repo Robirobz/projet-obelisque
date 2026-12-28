@@ -19,18 +19,20 @@ function ecart(a, b) { const A = coins(a), B = coins(b); let m = 1e9; for (const
 const aLaBoite = (s, x, y) => (s.kind === 'circle' ? Math.hypot(x - s.x, y - s.y) - s.r : Math.hypot(Math.max(0, Math.abs(boxU(s, x, y)) - s.hw), Math.max(0, Math.abs(boxV(s, x, y)) - s.hh)));
 
 const POTEAU = /^zone-(borne|potelet|corbeille|feu|reverbere|arbre|mat)$/, RANGEE = 0.75;
+/** B1049 : un arceau à vélos, étroit et long de 0,8 m ; deux arceaux d'une même rangée (0,8 m entre eux, un vélo au milieu) ne sont pas un piège. */
+const arceau = s => /^zone-(borne|potelet)$/.test(s.tag) && Math.abs(Math.max(s.hw, s.hh) - 0.4) < 0.01 && Math.min(s.hw, s.hh) <= 0.1, poteau = s => POTEAU.test(s.tag) && (Math.max(s.hw, s.hh) <= 0.35 || arceau(s)), nomme = s => (arceau(s) ? 'arceau' : s.tag.slice(5));
 /** Les pièges d'un lieu : deux poteaux entre lesquels un corps (0,84 m) ne passe pas alors qu'il tient debout de chaque côté. Une chaîne de bornes
  *  ou de potelets posée pour fermer (0,75 m et plus entre deux pièces pareilles) n'en est pas un. */
 export function pieges(nom, sim) {
   const aires = [nom, cat(nom).parent, ...ZONES.filter(z => z.parent === nom).map(z => z.nom)].flatMap(n => cat(n)?.aire.map(boiteAire) ?? []);
-  const P = sim.solides.filter(s => s.kind !== 'circle' && POTEAU.test(s.tag) && Math.max(s.hw, s.hh) <= 0.35), r = [];
+  const P = sim.solides.filter(s => s.kind !== 'circle' && poteau(s)), r = [];
   const tient = (x, y) => aires.some(b => b.hw - Math.abs(boxU(b, x, y)) >= WALKER_R && b.hh - Math.abs(boxV(b, x, y)) >= WALKER_R) && sim.solides.every(s => aLaBoite(s, x, y) >= WALKER_R);
   P.forEach((a, i) => P.slice(i + 1).forEach(b => {
     const d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 2 || d < 0.05) return;
-    const e = ecart(a, b); if (e <= 0.02 || e >= 2 * WALKER_R || (a.tag === b.tag && e >= RANGEE && /borne|potelet/.test(a.tag))) return;
+    const e = ecart(a, b); if (e <= 0.02 || e >= 2 * WALKER_R || (arceau(a) && arceau(b)) || (a.tag === b.tag && e >= RANGEE && /borne|potelet/.test(a.tag))) return;
     const x = (a.x + b.x) / 2, y = (a.y + b.y) / 2, nx = -(b.y - a.y) / d, ny = (b.x - a.x) / d;
     const debout = s => { for (let k = 0.5; k < 1.6; k += 0.1) if (tient(x + s * nx * k, y + s * ny * k)) return true; return false; };
-    if (debout(1) && debout(-1)) r.push(`${[a.tag, b.tag].map(t => t.slice(5)).sort().join(' et ')} à ${e.toFixed(2)} m en ${pt(x, y)}`);
+    if (debout(1) && debout(-1)) r.push(`${[a, b].map(nomme).sort().join(' et ')} à ${e.toFixed(2)} m en ${pt(x, y)}`);
   }));
   return r;
 }
@@ -50,6 +52,25 @@ describe('T710 (B1026) : entre deux poteaux du trottoir, on passe', () => {
     const { cat: c, paquet } = await charger('maubeuge1'), { sim } = monter(c, paquet), k = sim.solides.find(s => s.tag === 'zone-corbeille'), ca = k.ca ?? 1, sa = k.sa ?? 0, d = 0.26 + 0.2 + 0.7;
     const avec = [1, -1].flatMap(q => pieges('maubeuge1', { ...sim, solides: [...sim.solides, { ...k, tag: 'zone-borne', hw: 0.2, hh: 0.2, x: k.x - sa * d * q, y: k.y + ca * d * q }] }));
     expect(avec.length).toBeGreaterThan(0);
+  });
+});
+
+/** B1049, B1050 : ce que la règle des 0,95 m avait ôté à tort, là où c'était dans les paquets d'avant T710. Une pièce a pu glisser le long du trottoir, de
+ *  2 m (feu), 6,4 m (réverbère, corbeille) ou pas du tout (arceau du relevé) ; ses voisines du même côté sont à 26 et 48 m. */
+const REMIS = [
+  ['fayette', 'reverbere', 554.46, 1271.22], ['peletier', 'reverbere', 650.97, 1396.42], ['peletier', 'corbeille', 706.26, 1435.93],
+  ['maubeuge1', 'reverbere', 845.09, 1839.05], ['maubeuge1', 'corbeille', 845.23, 1837.85], ['maubeuge2', 'corbeille', 993.14, 2087.78],
+  ['maubeuge3', 'feu', 1272.24, 2420.08], ['maubeuge3', 'reverbere', 1130.12, 2255.24], ['maubeuge3', 'reverbere', 1324.24, 2486.58],
+  ...[[1203.26, 2358.67], [1234.22, 2395.36], [1249.02, 2392.73], [1218.16, 2355.96], [1274.26, 2443.35], [1305.11, 2480.12]].map(p => ['maubeuge3', 'corbeille', ...p]),
+  ['maubeuge4', 'arceau', 1398.06, 2749.29],
+], GLISSE = { feu: 2.01, reverbere: 6.41, corbeille: 6.41, arceau: 0.3 };
+describe('B1049, B1050 : le mobilier ôté à tort est revenu', () => {
+  it.each(REMIS)('%s : %s de (%f ; %f)', async (nom, quoi, x, y) => {
+    const { cat: c, paquet } = await charger(nom), P = monter(c, paquet).sim.solides.filter(s => s.kind !== 'circle' && poteau(s) && nomme(s) === quoi);
+    expect(Math.min(...P.map(s => Math.hypot(s.x - x, s.y - y)))).toBeLessThan(GLISSE[quoi]);
+  });
+  it('maubeuge4 : trois vélos à prendre à la rangée d\'arceaux de (1398 ; 2748)', async () => {
+    const { cat: c } = await charger('maubeuge4'); expect(c.velos.filter(([x, y]) => Math.hypot(x - 1398, y - 2752) < 12).length).toBe(3);
   });
 });
 
