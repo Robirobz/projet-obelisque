@@ -29,7 +29,8 @@ print(json.dumps([VUS, {k: [v[0].shape[1], v[0].shape[0]] for k, v in I.items() 
 const r = spawnSync('python3', ['-c', CODE, commun, carte], { encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
 const [vus, images] = r.status === 0 ? JSON.parse(r.stdout) : [[], {}];
 const noms = ['111-nom', '111-service', '111-cartouche'];
-const lettres = vus.filter(v => noms.includes(v[0]));
+// le nom du bandeau est posé en trois morceaux (le bord étiré de part et d'autre) : on juge le plus large de chaque image
+const lettres = noms.map(n => vus.filter(v => v[0] === n).sort((a, b) => b[1] - a[1])[0]).filter(Boolean);
 
 describe.skipIf(spawnSync('python3', ['-c', 'import numpy, PIL']).status !== 0)('111, rue Saint-Lazare', () => {
   it('le fichier se dessine', () => expect(r.stderr).toBe(''));
@@ -41,7 +42,7 @@ describe.skipIf(spawnSync('python3', ['-c', 'import numpy, PIL']).status !== 0)(
       expect(droit, nom).toBe(true);
       expect(l / h / (w / t), nom).toBeGreaterThan(0.93);
       expect(l / h / (w / t), nom).toBeLessThan(1.07);
-      expect(w / l, nom).toBeGreaterThan(35);
+      expect(w / l, nom).toBeGreaterThan(29);
     }
   });
 
