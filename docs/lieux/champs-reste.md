@@ -8,7 +8,7 @@ En jeu depuis la PR #286 (27 déc. 2026). Écarts aux photos : `docs/details-eto
 
 1. **T700, mesurer** : temps d'image de `champs` vers l'ouest (environ 30 % de triangles de plus qu'avant), du Rond-Point et de l'avenue. Suite de rendu : demander l'accord du propriétaire. Regarder aussi la nuit.
 2. ~~**T701, Rond-Point** : arbres taillés en rideau (`style.arbres_tailles`, comme l'avenue) et sol sablé dessous ; haie du bord nord qui semble flotter de près ; encadrements des baies du théâtre.~~ (paquet v14 ; `champs` et `elysees` montrent encore l'ancien Rond-Point dans leur lointain : à rebâtir)
-3. **T702, Étoile** : étape 1 faite (anneau à sa bordure, rang d'arbres, voitures et candélabres vus de la porte : `etoile.md`) ; reste l'étape 2 : hôtels à neuf travées, lucarnes en relief, pignon gris nu vu de (-2240 ; -3,5).
+3. ~~**T702, Étoile** : étape 1, anneau à sa bordure, rang d'arbres, voitures et candélabres vus de la porte ; étape 2, fronts des hôtels, lucarnes en relief, pignon gris nu vu de (-2240 ; -3,5).~~ (`etoile` v12, `georgev` v13 : `etoile.md` ; les photos donnent sept et quatorze travées, pas neuf ; `elysees` garde l'ancienne vue de `georgev`, où rien n'a changé que l'Étoile)
 4. ~~**T703, Grand Palais** : façade du côté ouest, aujourd'hui un mur nu.~~ (`champs` v13 ; reste l'image `repli-volumes` de `rondpoint`, à refaire en écartant `champs-palais-ouest` : `champs.md`, « T703 »)
 5. **T704, avenue haute** : immeuble Art déco (baies larges, portail d'angle), stores de la brasserie, blocs bruns vus de (-1662 ; -33,5), enseigne perdue à la porte x -1465, teinte de l'Arc à l'ouverture (B988).
 6. **T705, finitions** : rebâtir `elysees` (son image du Rond-Point date de la v10), garde-corps et joints de dalles, allée nord du Rond-Point (3,2 m), points ouverts ci-dessous.
@@ -43,5 +43,5 @@ Sans numéro :
 - Niveau serveur : ces quatre lieux ont `proto` 11 (T695 ; `vendome` reste à 10, qu'un serveur de `main` annonce en s'arrêtant à 2 000 m). Le serveur en ligne est à redéployer après la fusion, sinon ils restent fermés en ligne, barrière dressée.
 - `georgev` : « Le Trouville », coupé par la porte x -1465 (4,2 m de devanture gardés), n'a plus d'enseigne : la réécrire plus tard (T696).
 - Blocs bruns vus de (-1662 ; -33,5) : pignons de `georgev-pierre-a`, x -1572 à -1608.
-- Étoile : pignon gris nu vu de (-2240 ; -3,5).
+- ~~Étoile : pignon gris nu vu de (-2240 ; -3,5).~~ (T702)
 - Jamais lancé : suites de rendu, temps d'image, iPhone.

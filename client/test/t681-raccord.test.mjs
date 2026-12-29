@@ -42,9 +42,10 @@ describe('T681, les deux paquets', () => {
     const travers = T.filter(t => t.every(q => q.x > PORTE[0] + 8 && Math.abs(q.y - Y) < 25) && Math.max(...t.map(q => q.z)) > 6);
     expect(travers.length).toBe(0);
   });
+  // T702 : jusqu'à 350 m (300 avant) ; du côté 1, les façades d'avant 273 m, cachées de toute l'aire par un hôtel, sont ôtées du paquet (caches.txt)
   it('avenue aux jardins : passé le cadre, ses deux rangs de façades sont à 60 m de l\'axe, soit 120 m de large', async () => {
     const { e } = await lus, u = [Math.cos(FOCH), Math.sin(FOCH)];
-    const S = sommets(e, /^etoile-murs/).map(q => ({ s: (q.x - CX) * u[0] + (q.y - CY) * u[1], d: (q.y - CY) * u[0] - (q.x - CX) * u[1] })).filter(q => q.s > 250 && q.s < 300 && Math.abs(q.d) < 75);
+    const S = sommets(e, /^etoile-murs/).map(q => ({ s: (q.x - CX) * u[0] + (q.y - CY) * u[1], d: (q.y - CY) * u[0] - (q.x - CX) * u[1] })).filter(q => q.s > 250 && q.s < 350 && Math.abs(q.d) < 75);
     for (const cote of [-1, 1]) { const D = S.filter(q => q.d * cote > 0).map(q => Math.abs(q.d)); expect(D.length, `côté ${cote}`).toBeGreaterThan(20); expect(Math.min(...D)).toBeGreaterThan(59.5); expect(Math.min(...D)).toBeLessThan(60.5); }
   });
 });

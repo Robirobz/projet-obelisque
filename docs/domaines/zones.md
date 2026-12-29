@@ -46,7 +46,7 @@ A `parent` zone opens from inside it; `liens` adds gates. Two loaded and drawn a
 | Build slice | under 30 ms (large software textures excepted, B442) |
 | After closing | no solid, mesh or area left |
 
-The five Champs lieux (owner, 27 Dec): 69,000 triangles, 46 calls, 2,400,000 bytes; views unchanged.
+Champs lieux (owner, 27 Dec): 69,000 triangles, 46 calls, 2,400,000 bytes; `etoile` (29 Dec): 72,000, 48.
 
 ## Traps (symptom: rule)
 

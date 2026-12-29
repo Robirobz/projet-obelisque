@@ -9557,6 +9557,15 @@ Propriétaire : « réduire le temps à moins de 2 minutes, si c'est possible »
 - **Rebâtir ici ne redonne pas les paquets livrés**, même avec les outils d'avant (`augustin`, `elysees`, `georgev` : potelets, bornes, dessins du sol, repli) : relevé retéléchargé et photo d'écorce injoignable d'ici sont les causes possibles, non démêlées.
 - `t702-anneau` : 7 sur 7, et 7 échecs sur 7 sur l'ancienne version.
 - **Pas vérifié** : temps d'image, iPhone, tests de rendu, toute la suite vitest (GitHub).
+
+## T702 : les façades de l'Étoile, étape 2 (29 déc.)
+
+- Détail, chiffres et limites : `docs/lieux/etoile.md`, « T702, étape 2 ».
+- **Où sont allés les triangles** (paquet, v11 à v12) : `etoile-pierre` 3 696 à 9 909, murs 6 216 à 9 032, `murs-ombre` 224 à 0, volumes 777 à 580.
+- **Outils communs** : `volumes.noyau(pan=)` et `Brouillon.pan_nu` (vide par défaut). `augustin` et `elysees` rebâtis avec et sans : identiques à l'octet. `havre`, `rondpoint` et `opera` non essayés (pas de relevé ici).
+- **Essais revus** : `t681` regarde l'avenue aux jardins jusqu'à 350 m (300) : un hôtel cache à toute l'aire les façades d'avant 273 m d'un côté, elles sont ôtées du paquet (vérifié par rayons : aucun œil à moins de 188 m de l'Arc ne les voit).
+- **Pas vérifié** : temps d'image, iPhone, nuit, tests de rendu, toute la suite vitest (GitHub).
+
 ## T701 — Rond-Point : arbres en rideaux, haie du bord nord, baies du théâtre (29 déc.)
 
 - **Paquet v14** : 2 092 212 → 2 081 332 octets (1 563 687 → 1 555 375 téléchargés), 56 063 → 57 229 triangles au pire, 42 appels et 21,2 Mio de textures inchangés. Le premier jet dépassait (2 154 820 octets, 63 397 triangles) : feuilles de haie du seul côté du joueur, `caches.py` relancé (1 498 triangles jamais vus ôtés), un arbre de jardin tous les 17 m.

@@ -29,6 +29,7 @@ NOBLE, SECOND, FRONTON = (6.3, 9.5), (11.15, 13.15), (9.75, 10.6)      # croisé
 SAILLIE, BALCON = 0.5, 0.75                                # saillies de la corniche et du balcon
 SOMBRES = (6, 15, 12, 8)                                   # les croisées de l'atlas au verre le plus sombre (un tiers de clair, mesuré) : à hauteur d'œil, un rideau clair renvoie le ciel
 LUCARNE, AU_DESSUS = 0.8, 15.35                            # échelle de la lucarne peinte de l'atlas (1,9 × 2,64 m), pied de son devant
+TYMPAN = {True: (184, 174, 156), False: (204, 196, 180)}   # sous la pierre claire des rampants : plus soutenu en saillie, au soleil, qu'à plat sur un flanc
 TOIT_L, JOUE = (108, 114, 124), (92, 98, 108)              # ardoise d'une lucarne : dessus, joue
 
 
@@ -67,8 +68,9 @@ def rez(D, L, B):
 
 def fronton(R, m, l, e):
     """Fronton triangulaire de l'étage noble : rampants clairs, tympan à l'ombre ; en saillie (`e`), sa sous-face et sa joue."""
-    z0, z1 = FRONTON; R.plan([(m - l, -e, z0), (m + l, -e, z0), (m, -e, z1)], FG.CLAIR, (0, -1, 0)); R.plan([(m - l * 0.62, -e - 0.02, z0 + 0.14), (m + l * 0.62, -e - 0.02, z0 + 0.14), (m, -e - 0.02, z1 - 0.18)], FG.SOCLE, (0, -1, 0))
-    if e > 0.1: R.plan([(m - l, -e, z0), (m + l, -e, z0), (m + l, 0, z0), (m - l, 0, z0)], FG.OMBRE, (0, 0, -1))
+    z0, z1 = FRONTON; R.plan([(m - l, -e, z0), (m + l, -e, z0), (m, -e, z1)], FG.CLAIR, (0, -1, 0)); R.plan([(m - l * 0.7, -e - 0.02, z0 + 0.12), (m + l * 0.7, -e - 0.02, z0 + 0.12), (m, -e - 0.02, z1 - 0.14)], TYMPAN[e > 0.1], (0, -1, 0))
+    if e < 0.1: return
+    R.plan([(m - l, -e, z0), (m + l, -e, z0), (m + l, 0, z0), (m - l, 0, z0)], FG.OMBRE, (0, 0, -1)); R.plan([(m - l * 0.9, -0.03, z0 - 0.22), (m + l * 0.9, -0.03, z0 - 0.22), (m + l * 0.9, -0.03, z0), (m - l * 0.9, -0.03, z0)], FG.OMBRE, (0, -1, 0))
 
 
 def balcon(D, x0, x1, X):
@@ -105,8 +107,10 @@ def facade(FA, a, b, face, graine):
     z = ETAGE + CORNICHE; D.pan(0.1, L - 0.1, z, z + PARAPET, (D.mur[0], D.mur[0] + 0.3), 0.0)
     for x0, x1 in G: balcon(D, x0, x1, [x0 + 0.2, *[(s + t) / 2 for s, t in zip(B, B[1:]) if x0 < s and t < x1], x1 - 0.2])
     for x in P:                                            # l'ordre colossal
-        if not front: D.piece(x - 0.4, x + 0.4, haut, ETAGE - 0.8, FG.CANNELE, DEVANT); continue
-        e = 0.22; D.piece(x - 0.4, x + 0.4, haut + 0.4, ETAGE - 1.25, FG.CANNELE, -e)
+        # les cannelures de l'atlas, très sombres en moyenne (130 contre 169 pour le mur), ne couvrent que le cœur d'un fût de pierre claire
+        e, z0, z1 = (0.22, haut + 0.4, ETAGE - 1.25) if front else (0.05, haut, ETAGE - 0.8)
+        R.plan([(x - 0.4, -e, z0), (x + 0.4, -e, z0), (x + 0.4, -e, z1), (x - 0.4, -e, z1)], C, (0, -1, 0)); D.piece(x - 0.22, x + 0.22, z0 + 0.3, z1 - 0.15, FG.CANNELE, -e - 0.02)
+        if not front: continue
         for s in (-1, 1): R.plan([(x + s * 0.4, -e, haut), (x + s * 0.4, 0, haut), (x + s * 0.4, 0, ETAGE - 0.8), (x + s * 0.4, -e, ETAGE - 0.8)], FG.PIERRE, (s, 0, 0))
         R.bloc(x - 0.5, -e - 0.1, x + 0.5, 0, haut, haut + 0.4, C, 'hs'); R.bloc(x - 0.52, -e - 0.12, x + 0.52, 0, ETAGE - 1.25, ETAGE - 0.8, C, 'bsoe')
         R.bloc(x - 0.34, -0.12, x + 0.34, 0.3, z, z + PARAPET + 0.12, C, 'soe'); R.prisme(x, 0.1, 0.1, 0.27, z + PARAPET + 0.12, z + PARAPET + 0.62, 4, C, rot=0.785); R.prisme(x, 0.1, 0.27, 0.0, z + PARAPET + 0.62, z + PARAPET + 0.95, 4, C, rot=0.785)
