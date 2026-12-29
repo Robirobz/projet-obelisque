@@ -1,8 +1,6 @@
-"""T825, `style.fleuve.cite` : les volumes de l'île de la Cité que `masses` ne sait pas dire (docs/lieux/fiche.md, « Fleuve ») : la Sainte-Chapelle, les tourelles
-d'angle du Palais, le perron de la cour du Mai, et Notre-Dame en silhouette. Tout va dans le relief du lieu (`vcFlat`) : aucun appel ni programme de plus. Clés, en mètres du jeu :
+"""T825, `style.fleuve.cite` : les volumes de l'île de la Cité que `masses` ne sait pas dire (docs/lieux/fiche.md, « Fleuve ») : la Sainte-Chapelle, le perron de la cour du Mai, et Notre-Dame en silhouette. Tout va dans le relief du lieu (`vcFlat`) : aucun appel ni programme de plus. Clés, en mètres du jeu :
 
     chapelle {pose [x, y, cap]}                     milieu du nu ouest, cap de l'axe vers le chevet
-    tourelles [{centre, rayon, pied, haut, toit, teinte}]   tour ronde en encorbellement si `pied` > 0, et son toit en cône
     perrons [{haut [[x, y], [x, y]], bas [[x, y], [x, y]], z, n}]   volée qui monte du sol à `z`
     notredame {pose [x, y, cap]}                    même repère que `cathedrale.py` ; à voir de loin seulement"""
 import math
@@ -31,7 +29,6 @@ class Cite:
 
     def dessiner(self, g):
         if 'chapelle' in g: self.chapelle(self.repere(g['chapelle']['pose']))
-        for t in g.get('tourelles', []): self.tourelle(t)
         for p in g.get('perrons', []): self.perron(p)
         if 'notredame' in g: self.notredame(self.repere(g['notredame']['pose']))
 
@@ -78,16 +75,6 @@ class Cite:
             if i % 2: self.tour(R, x, y, 0.36, 0.0, 51.2, 56.0, 4, FLECHE)
         self.tour(R, u, 0, 1.45, 0.62, 51.3, 64.0, 8, FLECHE); self.tour(R, u, 0, 0.8, 0.8, 63.8, 64.3, 8, FLECHE); self.tour(R, u, 0, 0.62, 0.0, 64.3, 75.75, 6, FLECHE)
         self.FL.B.ombre_poly([R.p(*q) for q in ((-5, -8), (30, -8), (35, 0), (30, 8), (-5, 8))], 36.0)
-
-    def tourelle(self, g):
-        x, y = self.FL.l(g['centre']); r, z0, z1 = g['rayon'], g.get('pied', 0.0), g['haut']; c = tuple(g.get('teinte', PIERRE)); P = lambda *a: self.V.prisme(x, y, *a)
-        if z0: P(0.4, r, z0 - 2.4, z0, 12, ton(c, 0.86))
-        P(r, r, z0, z1, 12, c)
-        for z in (z0, z0 + (z1 - z0) / 2, z1 - 0.6): P(r + 0.18, r + 0.18, z, z + 0.45, 12, ton(c, 1.05), True)
-        P(r + 0.35, 0.0, z1, z1 + g['toit'], 12, (112, 118, 130))
-        for k in range(6):
-            R = Pose(self.V, x, y, self.a + math.pi * k / 3)
-            for z in (z0 + 1.6, z0 + (z1 - z0) / 2 + 1.6): R.plan([(r + 0.02, -0.42, z), (r + 0.02, 0.42, z), (r + 0.02, 0.42, z + 2.3), (r + 0.02, -0.42, z + 2.3)], (98, 98, 96), (1, 0, 0))
 
     def perron(self, g):
         l, M = self.FL.l, Pose(self.V, 0.0, 0.0, 0.0); (a, b), (c, d) = [[l(p) for p in g[k]] for k in ('haut', 'bas')]; n, z = g['n'], g['z']; f = lambda p, q, t: (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t); w = (c[0] - a[0], c[1] - a[1], 0)
