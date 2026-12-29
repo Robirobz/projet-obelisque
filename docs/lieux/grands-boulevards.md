@@ -4,7 +4,7 @@ Demande du propriétaire, 29 déc. 2026. Sept lieux chaînés après `garnier`, 
 
 | Tâche | Lieu | Tronçon | État |
 |---|---|---|---|
-| T800 | `capucines` | bd des Capucines, début du bd des Italiens | dessin 1 (volumes, ombres, sol : T828) ; commerces recoupés (T846, `capucines-commerces.md`) ; façades en cours (T853) |
+| T800 | `capucines` | bd des Capucines, début du bd des Italiens | dessin 1 (volumes, ombres, sol : T828) ; commerces recoupés (T846, `capucines-commerces.md`) ; façades (T853, paquet v3) ; devantures en cours : 8, 4, 11 et 1 Capucines (T861 à T864) |
 | T801 | `montmartre` | fin du bd des Italiens, carrefour Drouot, bd Montmartre | brouillon ; dessin 1 en cours (T847) |
 | T802 | `poissonniere` | fin du bd Montmartre, bd Poissonnière | brouillon |
 | T803 | `bonnenouvelle` | grand cinéma, bd de Bonne-Nouvelle | brouillon |
@@ -19,7 +19,8 @@ Ordre par lieu : volumes et sol, commerces recoupés, façades, devantures (un n
 | ID | Reste à faire |
 |---|---|
 | B1200 | `brouillon.py` (about line 120): `genre: boulevard` with `repere` loses the hand-kept `aire` and buildings; the new places use `genre: rue` (T800, T801, T805) |
-| B1217 | `capucines`: 13 glazed terraces to redraw with the shop fronts |
+| B1217, B1226 | `capucines`: 13 glazed terraces (tried as plain volumes in T853: opaque boxes, removed; positions in `capucines-commerces.md`) and the open-air tables, removed too, to put back in front of the real cafés |
+| B1227 | `capucines`: street lamps nearly black, side streets flat, painted windows above the first floor; `style.caches` once the place is finished |
 | B1218 | `capucines` → `montmartre`: empty horizon at the east end, to close when connecting |
 | B1203 | Buildings under 100 m² get no solid (people walk through), and two touching `aire` boxes leave a gap (T801, `montmartre`) |
 | B1207 | `bonnenouvelle`: draw the big cinema and the raised south pavement (wall, railing, steps) (T803) |

@@ -9756,3 +9756,11 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Corrigé, bijoux : pampilles de `buste-rubis` et saphirs de `boucles` détachés de leur chaîne. Vêtements : jours entre les plis et aux coins du linge des trois `etagere-*`, dessous manquant des tablettes hautes ; sur `portant-enfant` et `portant-couleurs`, la manche du vêtement de face dans son voisin, et la jupe d'enfant à travers le haut.
 - Paquets recuits en v1 (jamais publiés) : bijoux 290 372 octets, vêtements 370 396. Démonstrations dans les bornes.
 - Vu, non corrigé : `tennis` et `souliers` sans ouverture ; une pièce tournée de 180° sur une façade à l'ombre sort orangée.
+
+## T853 : façades de `capucines` (29 déc. 2026)
+
+- Paquet v3 : creux de 0,36 m au rez-de-chaussée et au 1er sur le boulevard, voisines distinctes, 38 devantures ordinaires sans nom, `numeros/` branché.
+- 38 458 triangles, 1 105 291 octets téléchargés, 19,2 Mio de textures, 20 appels. Les textures manqueront d'abord : 0,1 Mio de plus par devanture.
+- Essayé et retiré : les 13 terrasses vitrées en volumes simples, opaques comme des caissons.
+- `t828-capucines` lit l'égout dans le plan du mur, sans les pièces de moins de 2 m (lucarnes, garde-corps) ; valeurs et tolérances inchangées.
+- Non vérifié : iPhone, temps d'image.
