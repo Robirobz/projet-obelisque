@@ -25,7 +25,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T751 | Interface multilingue (fr, en, es, de, it) selon la langue du navigateur, textes dans un fichier de traduction ; la carte et le monde 3D inchangés (demande propriétaire, 29 déc) | doing | builder | |
+| T751 | Interface en 10 langues (fr, en, es, de, it, pt, ru, ar, zh, hi) selon le navigateur, sinon anglais ; textes dans `client/src/jeu/textes.ts` ; carte, monde et pseudos inchangés (demande propriétaire, 29 déc). Page +112,40 kB (gzip +45,00). Vu dans Chromium (accueil, boutons à pied et en voiture, plan). Reste : relecture par des natifs, iPhone, titres d'épreuves longs non vus en course ; essais de rendu non lancés | review | builder | |
 | T741 | HD shop fronts: inside shared by trade, downloaded once (owner, 29 Dec; `devantures-hd.md`) | todo | builder-devanture | T736 |
 | T742 | HD bakery base: Paulo of `malesherbes`, then another bakery; outside per address | todo | builder-devanture | T741 |
 | T743 | HD shop fronts: unlit inside at identical picture, then frame time | todo | builder-devanture | T737 |

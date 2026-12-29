@@ -3,6 +3,7 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { transformSync } from 'esbuild';
+import { traduction } from './src/jeu/vite-textes';
 // version écrite dans le rapport copié depuis l'iPhone (jeu/rapport.ts), dans la page et dans version.txt (T317)
 const build = (() => { try { return execSync('git rev-parse --short HEAD', { cwd: __dirname }).toString().trim(); } catch { return '?'; } })();
 // T94 : Vite pose le script du jeu dans <head>, et il y est mis en ligne (2,8 Mo sur 2,82) : le navigateur ne lisait <body> qu'une fois
@@ -32,7 +33,7 @@ export const scriptsCourts = (html: string): string =>
 const pageCourte = (): Plugin => ({ name: 'obelisque-scripts-courts', apply: 'build', transformIndexHtml: { order: 'post', handler: scriptsCourts } });
 export default defineConfig({
   define: { __BUILD__: JSON.stringify(build) },
-  plugins: [versionPubliee(build), pageCourte(), viteSingleFile(), scriptApresLaPage()],
+  plugins: [versionPubliee(build), traduction(), pageCourte(), viteSingleFile(), scriptApresLaPage()],
   resolve: { alias: { '@shared': path.resolve(__dirname, '../shared') } },
   server: { fs: { allow: ['..'] }, host: true },
   // T444 : es2022 pour l'attente au premier niveau d'un module (Safari 15, comme WebGL2 : aucun téléphone de moins)

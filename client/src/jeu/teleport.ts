@@ -25,6 +25,7 @@ import { K_ME } from './coups';
 import { aLaFermeture, fermerCarte, lacherDoigts, marquer, planSous, touche } from './carte';
 import { versNord } from './carte-plan';
 import { annulerTour, AppuiLong, arrivee, butSous, refus, sauter, type But, type Hote } from './teleport-plan';
+import { t } from './langue';
 
 const boite = el('carte'), modale = el('tele'), mot = el('tele-mot'), noir = el('saut');
 let but: But | null = null, enCours = false, motFin = 0;
@@ -48,7 +49,7 @@ function proposer(sx: number, sy: number): void {
   const q = planSous(sx, sy); if (!q || enCours) return;
   const b = butSous(q, allCarStates, walker.h); if (!b) return;
   lacherDoigts(); appui.oublier();
-  if (pasAMoi()) { dire('Pas maintenant.'); return; }
+  if (pasAMoi()) { dire(t('pasMaintenant')); return; }
   but = b; marquer(versNord(b.x, b.y));
   el('teleNom').textContent = b.t;
   // la carte de confirmation se met du côté opposé à l'épingle
@@ -88,9 +89,9 @@ async function partir(): Promise<void> {
   const b = but; if (!b || enCours) return;
   annuler(); enCours = true;
   try {
-    if (pasAMoi()) { dire('Pas maintenant.'); return; }
+    if (pasAMoi()) { dire(t('pasMaintenant')); return; }
     fermerCarte();
-    if (await sauter(HOTE, b) === 'echec') dire('Téléportation impossible.');
+    if (await sauter(HOTE, b) === 'echec') dire(t('teleImpossible'));
   } finally { enCours = false; }
 }
 
