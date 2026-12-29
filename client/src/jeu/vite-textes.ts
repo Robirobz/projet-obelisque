@@ -9,7 +9,8 @@ const LANGUES: Langue[] = ['fr', 'en', 'es', 'de', 'it', 'pt', 'ru', 'ar', 'zh',
 /** Le script de tête pour cette page : les seuls textes qu'elle nomme. Une clé inconnue arrête la construction. */
 export function scriptTextes(html: string): string {
   const tous: Record<string, Record<Langue, string>> = { ...JEU, ...PAGE };
-  const cles = new Set([...html.matchAll(/ data-ta?="(\w+)"/g)].map(m => m[1]).concat('phrases', 'astuce'));
+  // nommés par data-t, data-ta, ou mot('cle', …) dans un script de la page
+  const cles = new Set([...html.matchAll(/(?: data-ta?="|\bmot\(')(\w+)/g)].map(m => m[1]).concat('phrases', 'astuce'));
   const table: Record<string, Record<string, string>> = {};
   for (const l of LANGUES.slice(1)) table[l] = Object.fromEntries([...cles].map(k => { if (!tous[k]) throw new Error(`texte inconnu dans index.html : ${k}`); return [k, tous[k][l]]; }));
   return `(function (langues, table) {

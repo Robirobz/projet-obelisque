@@ -11,10 +11,11 @@ import { animerGrille } from '../decor/portail';
 import { net } from '../net';
 import { droits, GEL, type Droits } from '../zones/cycle';
 import { decalageCiel, placeHorsDePortee, reculDe, VUE } from '../zones/recul';
-import { brancherZones, etatZones, imageZones, pasZones, portesFermees, presZones, viserZones } from '../zones/zones';
+import { brancherZones, etatZones, imageZones, oublierEchecs, pasZones, portesFermees, presZones, viserZones } from '../zones/zones';
 import { camera, renderer, scene } from './monde';
 import { LIEU_MAX_MS, zonesDuLieu, type ZoneAttendue } from './attente-lieu';
 import { imagePlaceLoin, inscrirePlaceLoin } from './place-loin';
+import { panneZone, type Panne } from './teleport-panne';
 
 const choix = typeof location === 'undefined' ? '0' : new URLSearchParams(location.search).get('zones'), coupees = choix === '0', forcees = choix === '1';
 // T193 : `?loin=0` garde toute la place dessinée et simulée vue d'une zone (pour chronométrer l'écart sur un téléphone)
@@ -65,7 +66,7 @@ export function imageDesZones(paquets: boolean, finesseMin: boolean, envoi: bool
   animerGrille(GRILLE.levee);   // même zones coupées : le stade d'hiver ouvre aussi ce portail
   if (coupees) return;
   if (!branchees) { branchees = true; brancherZones({ scene, renderer, camera, veille: on => { enVeille = on; } }); inscrirePlaceLoin(scene); }
-  attente = forcees || !finesseMin ? '' : 'finesse au minimum';
+  attente = forcees || saut || !finesseMin ? '' : 'finesse au minimum';
   imageZones(envoi, tranche);
   // T192 : la voûte du ciel suit la caméra au-delà de 300 m : d'une zone lointaine, elle reste en deçà du plan lointain
   // rien à chercher tant qu'aucune zone n'a été ouverte
@@ -93,20 +94,32 @@ export async function chargerZonesDe(x: number, y: number, paquets: () => boolea
   } finally { viserZones(-1, -1); }
 }
 let cible: { x: number; y: number; vx: number; vy: number } | null = null, toutFermer = false;
+// T753 : un saut charge sous l'écran noir, qui ne coûte aucune image : la finesse au minimum ne le retient pas (marcher vers une zone, si)
+let saut = false;
 /** T721 : les zones suivent de nouveau mon joueur. */
-export const lacherCible = (): void => { cible = null; toutFermer = false; };
+export const lacherCible = (): void => { cible = null; toutFermer = saut = false; };
 /** T721, sous l'écran noir : ouvre les zones qu'il faut pour se tenir en (x, y) en venant de `de`. Si elles ne sont pas déjà toutes
- *  ouvertes, ou si le saut est long, tout ferme d'abord (une zone hors de la place à la fois). Faux : la sienne ne s'est pas ouverte. */
-export async function allerZones(x: number, y: number, de: { x: number; y: number }, attendre: () => Promise<void>): Promise<boolean> {
+ *  ouvertes, ou si le saut est long, tout ferme d'abord (une zone hors de la place à la fois). Rend null, ou pourquoi la sienne ne
+ *  s'est pas ouverte. */
+export async function allerZones(x: number, y: number, de: { x: number; y: number }, attendre: () => Promise<void>): Promise<Panne | null> {
   const rangs = zonesDuLieu(x, y);
-  if (rangs.every(j => zoneOuverte(ZONES[j].nom)) && (rangs.length > 0 || hypot(x - de.x, y - de.y) < 150)) { cible = { x, y, vx: 0, vy: 0 }; return true; }
+  if (rangs.every(j => zoneOuverte(ZONES[j].nom)) && (rangs.length > 0 || hypot(x - de.x, y - de.y) < 150)) { cible = { x, y, vx: 0, vy: 0 }; return null; }
+  // ce qui interdit de charger se sait d'avance : inutile de tout fermer puis d'attendre le délai
+  const k = rangs[0];
+  if (k !== undefined && !zoneOuverte(ZONES[k].nom)) {
+    if (coupees) return { quoi: 'page', technique: 'zones coupées (?zones=0)' };
+    if (net.online && (!net.zones || net.niveauZones < ZONES[k].proto)) return { quoi: 'serveur', technique: `${ZONES[k].nom} : serveur de niveau ${net.niveauZones}, il faut ${ZONES[k].proto}` };
+  }
+  saut = true;
   // vu du milieu de la place, aucune zone n'est « la mienne » : toutes peuvent fermer
   cible = { x: 0, y: 0, vx: 0, vy: 0 }; toutFermer = true;
   for (let i = 0; i < 12 && etatZones().some(z => z.etat !== 'repos' && z.etat !== 'echec'); i++) { stepZones(cible, performance.now() / 1000, () => RIEN); await attendre(); }
   toutFermer = false; cible = { x, y, vx: 0, vy: 0 };
-  if (!rangs.length) return true;
+  if (!rangs.length) return null;
+  oublierEchecs(rangs);
   await chargerZonesDe(x, y, () => paquetsFinis, () => attente !== '', attendre);
-  return zoneOuverte(ZONES[rangs[0]].nom) && dansAire(x, y);
+  if (!zoneOuverte(ZONES[k].nom)) return panneZone(etatZones()[k], typeof navigator !== 'undefined' && navigator.onLine === false);
+  return dansAire(x, y) ? null : { quoi: 'sol', technique: `${ZONES[k].nom} : point hors de l'aire` };
 }
 /** Ligne du rapport iPhone. */
 export function ligneZones(): string {

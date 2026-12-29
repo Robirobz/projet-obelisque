@@ -110,3 +110,26 @@ describe('T751 : index.html', () => {
     for (const [k, x] of vus) expect(x.trim(), k).toBe(TOUS[k].fr);
   });
 });
+
+describe('T751 : la carte « Recharger le jeu ? » (T752), sans le module du jeu', () => {
+  const d = page.indexOf('<script id="recharge">') + '<script id="recharge">'.length;
+  const script = page.slice(d, page.indexOf('</script>', d));
+  const dits = [...script.matchAll(/\bmot\('(\w+)', '([^']*)'\)/g)];
+  it('chaque message est nommé, en français comme dans le fichier, et posé par le script de tête', () => {
+    expect(dits.length).toBe(13);
+    for (const [, k, fr] of dits) { expect(fr, k).toBe(TOUS[k].fr); expect(choisir(['ru']).tx![k], k).toBe(TOUS[k].ru); }
+    expect(script).not.toMatch(/(dire|rate)\('|raison: '/);
+  });
+  it('vingt appuis sur un navigateur allemand : la carte répond en allemand', () => {
+    const ecoute: Record<string, (e: object) => void> = {}, etat = { textContent: '' };
+    const elements: Record<string, object> = {
+      coin: { getBoundingClientRect: () => ({ left: 0, bottom: 100 }) }, frais: { classList: { add() {}, contains: () => false } }, fraisOui: {}, fraisEtat: etat,
+    };
+    vm.runInNewContext(script, {
+      window: { tx: choisir(['de']).tx }, document: { getElementById: (n: string) => elements[n] }, location: { protocol: 'file:' },
+      addEventListener: (n: string, f: (e: object) => void) => { ecoute[n] = f; },
+    });
+    for (let i = 0; i < 20; i++) for (const n of ['pointerdown', 'pointerup']) ecoute[n]({ pointerId: 1, clientX: 10, clientY: 10, timeStamp: i * 100 });
+    expect(etat.textContent).toBe(PAGE.fraisFichier.de);
+  });
+});

@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 29 Dec: T753 (called T751 on its branch), a failed teleport says why, loads even at minimum sharpness, can be retried at once; T752, twenty taps top right, a warning, then the latest version without the cache (settings and records kept). Merged with this branch, not reviewed. Not run: rendering tests, iPhone, two phones online.
 - 29 Dec: T738, T739 (PR #324): start of the rue de la Paix (`paix`, child of `vendome`), survey and façades of n° 1, 3 and 5, closed: nothing changes in the game until B1085 opens it. `builder-visual` moves to `opus`, `medium` effort (owner). Not run: rendering tests, frame time, night, iPhone.
 - 29 Dec: T732, Godot no. 8 (`vignon.md`, v13): look approved by the owner; still open: his iPhone. Merged with this branch.
 - 29 Dec: T746, T747, T748, the shop front method (`docs/lieux/devantures.md`): `qui_est_la.py` sorts who is there (OpenStreetMap, Sirene, City, names read on photos; run on nos. 2, 8, 16, 19, 26, 36, 39, 41), one file per number (`numeros/`, `vignon` pack identical to the byte), names-hidden board (`planche_aveugle.py`) with its witness agent, `check.mjs` now passes `--images` and `--vue` on (B1096, B1097). Not tried: the Sonnet drawing agent on a real number, another street, a source that is down. Not run: whole vitest, rendering tests.

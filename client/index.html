@@ -35,6 +35,98 @@
   verifier();
 })('__BUILD__');
 </script>
+<script id="recharge">
+// T752 (propriétaire, 29 déc.) : vingt appuis de suite dans le coin haut droit (#coin) ouvrent une carte ; RECHARGER redemande la page
+// au serveur sans le cache, puis va à une adresse jamais vue. Ici, hors du jeu : marche à l'accueil, en partie et si le jeu a planté.
+// Les appuis sont seulement écoutés (rien d'annulé, rien à chaque image). Sans réseau ou page illisible : rien n'est rechargé, et la
+// carte dit pourquoi. Les réglages et les records (localStorage) ne sont pas touchés.
+(function (id) {
+  var APPUIS = 20, ECART = 800, TENU = 500, BOUGE = 30, DELAI = 60000, forme = /^[0-9a-f]{7,40}$/;
+  var nombre = 0, dernier = -1e9, poses = {}, tour = 0, coupe = null, ecoute = { capture: true, passive: true };
+  function el(n) { return document.getElementById(n); }
+  function ouverte() { var c = el('frais'); return !c || c.classList.contains('on'); }
+  function dire(texte) { el('fraisEtat').textContent = texte; }
+  // T751 : le texte dans la langue choisie en tête de page (window.tx, rien en français), sans rien attendre du jeu
+  function mot(cle, fr) { var x = typeof window === 'object' && window.tx; return x ? x[cle] : fr; }
+  function enLigne() { return location.protocol === 'https:' || location.protocol === 'http:'; }
+  // la version publiée ; '' si ce site n'en publie pas, rejet si le réseau manque
+  function publiee() {
+    return fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (t) { return forme.test(t.trim()) ? t.trim() : ''; });
+  }
+  function ouvrir() {
+    var mien = ++tour;
+    el('frais').classList.add('on');
+    el('fraisOui').disabled = false;
+    el('fraisOui').hidden = !enLigne();
+    if (!enLigne()) return dire(mot('fraisFichier', 'Impossible ici : cette copie est ouverte depuis un fichier, il n’y a pas de version en ligne à recharger.'));
+    dire(mot('fraisRecherche', 'Recherche de la dernière version…'));
+    publiee().then(function (v) {
+      if (mien !== tour) return;
+      dire(!v || !forme.test(id) ? mot('fraisInconnue', 'Version publiée inconnue : ce site ne donne pas de numéro de version.')
+        : v === id ? mot('fraisAJour', 'Tu as déjà la dernière version.') : mot('fraisNeuve', 'Une version plus récente existe.'));
+    }, function () { if (mien === tour) dire(mot('fraisChercheRate', 'Pas de réseau : impossible de chercher la dernière version.')); });
+  }
+  function fermer() { tour++; if (coupe) coupe.abort(); el('frais').classList.remove('on'); }
+  function recharger() {
+    var mien = ++tour, u = new URL(location.href), ancre = u.hash, trop = false, stop = new AbortController();
+    function rate(raison) { if (mien !== tour) return; el('fraisOui').disabled = false; dire(mot('fraisRate', 'Rien n’a été rechargé : {raison}').replace('{raison}', raison)); }
+    el('fraisOui').disabled = true;
+    if (navigator.onLine === false) return rate(mot('fraisHorsLigne', 'pas de réseau.'));
+    dire(mot('fraisTelecharge', 'Téléchargement de la dernière version…'));
+    u.hash = '';
+    u.searchParams.delete('v');
+    u.searchParams.delete('neuf');
+    coupe = stop;
+    var minuterie = setTimeout(function () { trop = true; stop.abort(); }, DELAI);
+    // « reload » : le cache est ignoré, puis remplacé pour l'adresse sans paramètres (le favori)
+    fetch(u.href, { cache: 'reload', signal: stop.signal }).then(function (r) {
+      if (!r.ok) throw { raison: mot('fraisErreur', 'le serveur répond une erreur (HTTP {code}).').replace('{code}', r.status) };
+      return r.text();
+    }).then(function (page) {
+      if (page.indexOf('id="charge"') < 0) throw { raison: mot('fraisPasLeJeu', 'ce qui répond n’est pas le jeu (portail Wi-Fi ?).') };
+      return publiee().catch(function () { return ''; });
+    }).then(function (v) {
+      // les photos, les personnes et les lieux gardés par le jeu : ils se retéléchargeront
+      var vider = typeof caches === 'undefined' ? Promise.resolve() : caches.keys().then(function (noms) {
+        return Promise.all(noms.filter(function (n) { return n.indexOf('obelisque-') === 0; }).map(function (n) { return caches.delete(n); }));
+      }).catch(function () {});
+      return vider.then(function () {
+        clearTimeout(minuterie);
+        if (mien !== tour) return;
+        // « v » (T317) : la page rechargée ne se recharge pas une seconde fois
+        if (v) u.searchParams.set('v', v);
+        u.searchParams.set('neuf', Date.now().toString(36));
+        u.hash = ancre;
+        location.replace(u.href);
+      });
+    }).catch(function (e) {
+      clearTimeout(minuterie);
+      rate(e && e.raison || (trop ? mot('fraisMuet', 'le serveur ne répond pas (délai dépassé).') : mot('fraisCoupe', 'réseau coupé ou serveur injoignable.')));
+    });
+  }
+  function surCoin(e) {
+    var c = el('coin'), r = c && c.getBoundingClientRect();
+    return !!r && e.clientX >= r.left && e.clientY < r.bottom;
+  }
+  addEventListener('pointerdown', function (e) { if (surCoin(e)) poses[e.pointerId] = { x: e.clientX, y: e.clientY, t: e.timeStamp }; }, ecoute);
+  addEventListener('pointercancel', function (e) { delete poses[e.pointerId]; }, ecoute);
+  // un appui compte quand le doigt se lève : la carte ne peut pas recevoir ce même geste
+  addEventListener('pointerup', function (e) {
+    var p = poses[e.pointerId];
+    delete poses[e.pointerId];
+    if (!p || ouverte() || e.timeStamp - p.t > TENU || Math.hypot(e.clientX - p.x, e.clientY - p.y) > BOUGE) return;
+    nombre = p.t - dernier > ECART ? 1 : nombre + 1;
+    dernier = e.timeStamp;
+    if (nombre >= APPUIS) { nombre = 0; ouvrir(); }
+  }, ecoute);
+  addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#fraisOui,#fraisNon');
+    if (b) (b.id === 'fraisNon' ? fermer : recharger)();
+  });
+})('__BUILD__');
+</script>
 <meta name="claude:search" content="Jeu en 3D pour téléphone sur une grande place parisienne stylisée, avec un obélisque, des fontaines et des façades à colonnades. On se promène à pied, on monte en voiture pour chronométrer ses tours de l'obélisque, et on peut faire un câlin à un passant, ce qui fait apparaître des cœurs. Jeu de conduite arcade, monde ouvert, démo mobile.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -141,6 +233,14 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;background
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* T473 : mouvement réduit, l'écran de chargement vit quand même, par des fondus seulement */
 @media (prefers-reduced-motion:reduce){#charge [data-o]{transition:opacity .6s!important;transform:none}.la>.auto,.la>.marche,.vol,.la>.eau,.la>.ecl,.la>.monte{animation:q-par 5.3s ease-in-out infinite!important}[data-o]:nth-child(3n)>*{animation-duration:7.1s!important}[data-o]:nth-child(3n+1)>*{animation-duration:3.7s!important}}
+/* T752 : le coin des vingt appuis (rien à voir, rien de pris au jeu) et la carte « Recharger le jeu ? » */
+#coin{position:fixed;top:0;right:0;width:calc(72px + var(--sr));height:calc(72px + var(--st));pointer-events:none}
+#frais{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;box-sizing:border-box;padding:var(--st) var(--sr) var(--sb) var(--sl);background:rgba(20,16,26,.5)}
+#frais.on{display:flex}
+#frais>div{width:min(340px,92%);max-height:100%;overflow:auto;touch-action:pan-y;box-sizing:border-box;padding:14px;border:2px solid var(--ink);border-radius:18px;background:#fff6e2;color:var(--ink);text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+#frais b{font-size:19px}#frais p{margin:6px 0;font-size:14px}#fraisEtat{min-height:2.6em;font-weight:700}
+#frais button{min-width:130px;height:50px;margin:4px 6px 0;border:2px solid var(--ink);border-radius:25px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#frais #fraisOui{background:var(--gold)}#frais #fraisOui:disabled{opacity:.5}#frais #fraisOui[hidden]{display:none}
 </style>
 <style>
 /* T450 : la page est restée agrandie (agrandissement restauré par Safari, réglage d'accessibilité) : le pincement redevient permis, seul moyen d'en sortir */
@@ -194,6 +294,8 @@ html.loupe,html.loupe *{touch-action:pinch-zoom!important}
 <noscript><style>#charge .dits,#charge .barre{display:none}</style>Ce jeu a besoin de JavaScript.</noscript>
 </div>
 </div>
+<div id="coin" aria-hidden="true"></div>
+<div id="frais" role="alertdialog" aria-labelledby="fraisTitre"><div><b id="fraisTitre" data-t="fraisTitre">Recharger le jeu ?</b><p data-t="fraisTexte">La page va se recharger avec la dernière version. La partie en cours s’arrête.</p><p id="fraisEtat" role="status"></p><button type="button" id="fraisNon" data-t="annuler">ANNULER</button><button type="button" id="fraisOui" data-t="fraisRecharger">RECHARGER</button></div></div>
 <!--traduire-->
 <script id="place">
 // T458, T473 : dessin, construction, vie et phrases, sans attendre le jeu. jeu/ecran-charge.ts prend ensuite la main par batir et dire.
@@ -525,10 +627,14 @@ body.passage #plan,body.ailleurs #plan{display:none}
 #tele b{display:block;font-size:17px;line-height:1.2}#tele span{display:block;margin:4px 0 12px;font-size:14px}
 #tele button{width:122px;height:50px;border:2px solid var(--ink);border-radius:25px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;touch-action:none;-webkit-tap-highlight-color:transparent}
 #tele button+button{margin-left:12px;background:var(--gold)}
-#tele-mot{position:fixed;left:50%;bottom:calc(64px + var(--sb));transform:translateX(-50%);z-index:8;display:none;padding:8px 16px;border-radius:18px;background:var(--ink);color:#fff;font-size:14px;white-space:nowrap;pointer-events:none}
+#tele-mot{position:fixed;left:50%;bottom:calc(64px + var(--sb));transform:translateX(-50%);z-index:8;display:none;width:max-content;max-width:calc(100vw - 48px);box-sizing:border-box;padding:8px 16px;border-radius:18px;background:var(--ink);color:#fff;font-size:14px;line-height:1.3;text-align:center;pointer-events:none}
 #tele-mot.on{display:block}
 #saut{position:fixed;inset:0;z-index:7;background:#000;opacity:0;pointer-events:none;transition:opacity .2s}
 #saut.on{opacity:1;pointer-events:auto;touch-action:none}
+/* T753 : un saut qui charge le dit, après 0,8 s seulement */
+#saut span{position:absolute;left:0;right:0;bottom:calc(28px + var(--sb));text-align:center;color:#fff;font-size:14px;opacity:0}
+#saut.on span{opacity:.9;transition:opacity .3s .8s!important;animation:saut-charge 1s ease-in-out infinite alternate}
+@keyframes saut-charge{to{color:#777}}
 #carte p{position:absolute;left:calc(10px + var(--sl));bottom:calc(6px + var(--sb));margin:0;font-size:10px;line-height:1.35;color:var(--ink);pointer-events:none}
 #carte p em{font-size:12px;font-weight:700;font-style:normal}
 #carte p em::before{content:"";display:inline-block;width:12px;height:9px;margin-right:5px;border:1.5px solid var(--ink);border-radius:3px;background:#ffd98a}
@@ -646,7 +752,7 @@ body.trott .pedal:not(#enter){display:none!important}body.trott #enter{font-size
 <div id="lull"><span></span></div>
 <div id="fade"></div>
 <div id="tele" role="dialog" aria-labelledby="teleNom"><div><b id="teleNom"></b><span data-t="teleQuestion">S'y téléporter ?</span><button id="teleNon" data-t="annuler">ANNULER</button><button id="teleOui" data-t="aller">ALLER</button></div></div>
-<div id="tele-mot" role="status"></div><div id="saut" aria-hidden="true"></div>
+<div id="tele-mot" role="status"></div><div id="saut" aria-hidden="true"><span data-t="chargementLieu">Chargement du lieu…</span></div>
 <div id="passage" aria-hidden="true"><b></b><span></span></div>
 <div id="murmure" aria-live="polite"></div>
 

@@ -672,6 +672,10 @@ const E: Entree = { ceder: false, t: 0, x: 0, y: 0, vx: 0, vy: 0, peutCharger: f
  *  et rien ne cède sa place : aucune autre porte n'est en concurrence. */
 let vise = -1, viseAussi = -1;
 export function viserZones(k: number, p: number): void { vise = k; viseAussi = p; }
+/** T753 : un saut demandé par le joueur n'attend ni REESSAI ni REPRISE : les zones visées qui ont échoué sont redemandées. */
+export function oublierEchecs(rangs: readonly number[]): void {
+  for (const k of rangs) { const a = zones[k], c = a.cycle; if (c.etat !== 'echec' && c.etat !== 'repos') continue; c.etat = 'repos'; c.echecs = 0; a.raison = ''; }
+}
 /** `mobiles` : les zones ouvertes où quelque chose de mobile (hors mon joueur) se trouve au-delà du bord de la place, une case par
  *  rang dans `ZONES`, 1 si oui (jeu/zones-mobiles.ts ; tableau vide : rien nulle part). */
 export function pasZones(t: number, x: number, y: number, vx: number, vy: number, peutCharger: boolean, doitFermer: boolean, mobiles: ArrayLike<number>, niveau = Infinity, roule = false): void {
