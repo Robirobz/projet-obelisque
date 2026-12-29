@@ -26,7 +26,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T821 | Louvre to Notre-Dame (owner, 29 Dec: "mapper depuis le Louvre jusqu'à l'église Notre-Dame de Paris"): five chained places, by car along the quay, on foot from the cour Carrée. One PR per place, west to east | doing | orchestrator | Rows `rue:` below. Notre-Dame is 2,490 m from the obelisk (limit 3,500); `ZONES_PROTO` 16 needed, so closed online until the server is redeployed by hand ; raccord : `galerie-mur` à couper (arts rétrécie), porte et `carrefour` de `colonnade` à poser |
 | T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | étapes 1 à 4 et 4 vraies devantures faites (v7), hors jeu ; square non praticable (option B, owner, 29 Dec) ; restent 54 devantures, raccords : `details-pontneuf.md` |
 | T822 | `arts`: quai François-Mitterrand, pont des Arts | review | builder | étapes 1 à 5 faites, ouvert depuis `galerie`, voisins vus, traversées en essais ; `details-arts.md` |
-| T826 | `notredame`: parvis, cathédrale | review | builder | étapes 1-4 faites, v6, `horsJeu` ; reste arbres, vraies boutiques, raccord |
+| T826 | `notredame` | review | builder | v7, hors jeu, reste arbres, shops, raccord |
 | T823 | `colonnade`: survey and draft (Colonnade, place du Louvre) | review | builder | étapes 1 à 7 faites, raccordée à `carree` (v9 ; 78 % des octets, 97 % des textures) ; reste traversées complètes, voisins éloignés, autres boutiques ; temps par image non mesuré |
 | T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | étapes 1 à 3 (façades, chapelle, grille) faites, hors jeu ; reste boutiques, raccord |
 | T856–T860 | **Cinq piétons mémorables** (propriétaire, 29 déc. : « Lance les cinq ») ; état, ordre, réserve B1228–B1239 : `docs/personnages-memorables.md` | doing | | |
@@ -335,5 +335,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1294 | (T823) `colonnade`: the car-park ramp in the square and its black railing (1.3 m) are not drawn | todo |
 | B1227 | (T823) `colonnade`: isolated bright, red or cyan pixels on façades at 2x, already in v3 (15 and 39 pixels in two views, 12 and 1 in v4); not cracks (a backing wall changed nothing), cause not found | todo |
 | B1288 | (T826) `caches.py`: relever un modèle ajouré | todo |
+| B1332 | T826 shop sheet: 2 calls, 1.7 MiB | todo |
 | B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
 | B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |
