@@ -187,11 +187,11 @@
    ],
    "rdc_sobre": "retours",
    "ombrage": [
-    0.6,
+    0.78,
     0.55,
     6
    ]
   }
  },
- "sha256": "9bf8620598a4dc13c7776b766b31dd6f23575c9125ff4c8dadcde6791cb90af7"
+ "sha256": "a8ebb0353bbfe16057a12a827c2b820a9ac0e3f4fd5c80e8f6a24fa88772f237"
 }

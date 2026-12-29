@@ -129,5 +129,5 @@ def petanque(B):
         for i in range(8):
             a, d = r.rand() * 6.283, 0.25 + 1.3 * r.rand() ** 1.3; x, y = but[0] + d * math.cos(a), but[1] + d * math.sin(a); B.F.prisme(x, y, 0.05, 0.03, 0.0, 0.085, 5, ACIER, True)
         B.F.prisme(*but, 0.03, 0.02, 0.0, 0.05, 4, BUIS, True)
-        for i in range(12): a = i * math.pi / 6; B.F.plan([(rond[0] + q * math.cos(t), rond[1] + q * math.sin(t), 0.02) for q, t in ((0.27, a), (0.31, a), (0.31, a + 0.5236), (0.27, a + 0.5236))], (190, 60, 44))
+        for i in range(10): a = i * math.pi / 5; B.F.plan([(rond[0] + q * math.cos(t), rond[1] + q * math.sin(t), 0.02) for q, t in ((0.27, a), (0.31, a), (0.31, a + 0.6283), (0.27, a + 0.6283))], (190, 60, 44))
     return gens
