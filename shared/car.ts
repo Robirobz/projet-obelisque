@@ -3,7 +3,7 @@ import * as det from './maths';
 import { AIRES_V, horsAire, versAire } from './zones';
 const VERS = { x: 0, y: 0 };
 import { spareHidden } from './proto';
-import { boxU, boxV, KNOCK_SPEED, PROP_DRAG, propNearest, staticGap, staticZ, STATICS, turnX, turnY, WORLD, type Prop, type SolidShape, type StaticShape } from './world';
+import { fixesPres, boxU, boxV, KNOCK_SPEED, PROP_DRAG, propNearest, staticGap, staticZ, STATICS, turnX, turnY, WORLD, type Prop, type SolidShape, type StaticShape } from './world';
 import { G } from './looping';
 import { estPente, etale, gradientPente, pasRelief, rebondir, volAuDessus, type Gradient, type Relief } from './pentes';
 
@@ -171,14 +171,35 @@ function enfonce(s: CarState, x: number, y: number, h: number): number {
   for (let k = 0; k < 3; k++) {
     const off = k === 0 ? O : k === 1 ? -O : 0, px = x + cos * off, py = y + sin * off;
     if (k < 2) m = Math.max(m, horsAire(px, py, R, AIRES_V));
-    for (let i = 0; i < STATICS.length; i++) {
-      const sh = STATICS[i]; if (passe(s, sh) || k === 2 && !fin(sh)) continue;
-      const e = R + (sh.kind === 'circle' ? sh.r : Math.max(sh.hw, sh.hh) * 1.5);
-      if (Math.abs(px - sh.x) > e || Math.abs(py - sh.y) > e) continue;
-      m = Math.max(m, R - staticGap(sh, px, py) + (sh.kind === 'circle' && sh.rv !== undefined ? sh.rv - sh.r : 0));
-    }
+    // seuls ceux de la case : à plus de 2,42 m, rien n'enfonce (rayon 1 m, 0,45 m de plus pour une borne)
+    const pres = fixesPres(px, py), n = pres ? pres.length : STATICS.length;
+    for (let i = 0; i < n; i++) m = Math.max(m, dansSolide(s, R, px, py, k, STATICS[pres ? pres[i] : i]));
   }
   return m;
+}
+/** Enfoncement (m) du cercle k (0 avant, 1 arrière, 2 milieu) centré en (px, py) dans un objet ; 0 s'il en est loin ou ne le touche pas. */
+function dansSolide(s: CarState, R: number, px: number, py: number, k: number, sh: StaticShape): number {
+  if (passe(s, sh) || k === 2 && !fin(sh)) return 0;
+  const e = R + (sh.kind === 'circle' ? sh.r : Math.max(sh.hw, sh.hh) * 1.5);
+  if (Math.abs(px - sh.x) > e || Math.abs(py - sh.y) > e) return 0;
+  return R - staticGap(sh, px, py) + (sh.kind === 'circle' && sh.rv !== undefined ? sh.rv - sh.r : 0);
+}
+/** `enfonce(…) <= COINCE`, arrêté au premier objet qui dit non ; le rang de celui-ci est essayé d'abord la fois suivante : d'un point au voisin, c'est
+ *  le plus souvent la même boîte de bassin qui refuse (B1111). */
+let refus = 0;
+function tient(s: CarState, x: number, y: number): boolean {
+  const R = rayonV(s), O = ecartV(s), cos = det.cos(s.h), sin = det.sin(s.h);
+  if (refus < STATICS.length) for (let k = 0; k < 3; k++) {
+    const off = k === 0 ? O : k === 1 ? -O : 0;
+    if (dansSolide(s, R, x + cos * off, y + sin * off, k, STATICS[refus]) > COINCE) return false;
+  }
+  for (let k = 0; k < 3; k++) {
+    const off = k === 0 ? O : k === 1 ? -O : 0, px = x + cos * off, py = y + sin * off;
+    const pres = fixesPres(px, py), n = pres ? pres.length : STATICS.length;
+    for (let i = 0; i < n; i++) { const r = pres ? pres[i] : i; if (dansSolide(s, R, px, py, k, STATICS[r]) > COINCE) { refus = r; return false; } }
+    if (k < 2 && horsAire(px, py, R, AIRES_V) > COINCE) return false;
+  }
+  return true;
 }
 
 /** Dernier choc de stepCar ou de carVsCircle contre un obstacle : point de contact et normale (de l'obstacle vers la voiture). À lire tout
@@ -262,7 +283,7 @@ export function reliefAuto(s: CarState, r: Relief, x0: number, y0: number, menee
   // retombée dans un solide (un bassin) : elle rebondit jusqu'à la place libre
   if (pose) {
     const entre = (x: number, y: number, z: number): number => { s.vol = true; s.z = z; const e = enfonce(s, x, y, s.h); s.vol = false; s.z = r.z; return e; };
-    s.vol = rebondir(r, s, enfonce(s, s.x, s.y, s.h) <= RENTRE, (x, y) => enfonce(s, x, y, s.h) <= COINCE, entre);
+    s.vol = rebondir(r, s, enfonce(s, s.x, s.y, s.h) <= RENTRE, (x, y) => tient(s, x, y), entre);
   }
   if (!r.air && menee && r.z > 0.3) freinePente(s, dt);
   return pose;

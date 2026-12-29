@@ -329,5 +329,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1113 | (B1101) Façade piece drawn twice, 8 cm apart, `maubeuge3` (-58; 417) | todo |
 | B1085 | (T738) Ouvrir `paix` : raccord avec `vendome` (`docs/lieux/paix.md`), bras Capucines/Casanova et hôtels d'angle | todo |
 | B1100 | (B1091) A car landing in a Louvre basin jumped up to 3.6 m in one frame: the bounce now follows a flight checked to arrive, pushes in the air are spread over frames, cars and rides. Not seen on an iPhone | review |
-| B1111 | (B1100) Finding the free place of a bounce (`rebondir`) takes 40 to 65 ms in one step at the Louvre on the test machine, already so before: a hitch on landing in a basin. Keep only the solids within 40 m first | in progress |
+| B1111 | (B1100) Finding the free place of a bounce: 40 to 65 ms at the Louvre, now under 2 ms, same places over 4,992 flights. Not seen on an iPhone | review |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |

@@ -2,7 +2,7 @@
 // descente, sans rendu et sans savoir qui conduit ; le jeu les branche (client/src/jeu/trottinette.ts). Voir docs/domaines/jeu.md.
 import * as det from './maths';
 import { ecartV, enHauteur, rayonV, type CarState } from './car';
-import { collideStatics, crosses, ecartBassin, horsVoitures, makeWalker, pousserCoin, pousserHors, WALKER_R, type WalkerState } from './walker';
+import { collideStatics, crosses, ecartBassin, horsVoitures, makeWalker, pousserCoin, pousserHors, serre, WALKER_R, type WalkerState } from './walker';
 import { DEUX_ROUES, DR_MOTO } from './deux-roues';
 import { G_MOTO, G_QUAD, G_ROSALIE, G_SCOOTER, G_VELO, GENRES, PARC, rondsDe } from './montures';
 import { boxU, boxV, deplacerRond, poserRonds, propNearest, pushFromProps, SCOOTER_R, SCOOTERS, STATICS, VELOS_PLACE, type Prop, type StaticShape } from './world';
@@ -194,6 +194,15 @@ function libre(m: Monture, s: WalkerState, x: number, y: number, tol: number): b
   essai.x = x; essai.y = y; caisse(m, essai);
   return det.hypot(essai.x - x, essai.y - y) <= tol;
 }
+const points: number[] = [];
+// peut-il se poser en (x, y) ? Jusqu'à 1 700 points par retombée : ceux où son corps ou un coin entre dans quelque chose sont écartés d'abord, les
+// poussées de `libre` coûtent bien plus, dans l'eau surtout (B1111)
+function posee(m: Monture, s: WalkerState, x: number, y: number): boolean {
+  const c = det.cos(s.h), n = det.sin(s.h), l = GENRES[m.genre].caisse;
+  points.length = 0; points.push(x, y);
+  for (const [av, co] of l) points.push(x + c * av - n * co, y + n * av + c * co);
+  return !serre(points, COINCE) && libre(m, s, x, y, COINCE);
+}
 // en vol à la hauteur z, de combien (m) il entre dans un obstacle en (x, y)
 function entre(m: Monture, s: WalkerState, x: number, y: number, z: number): number {
   essai.z = z; essai.vol = true; essai.h = s.h; essai.x = x; essai.y = y; essai.vx = essai.vy = 0; pousserHors(essai); caisse(m, essai);
@@ -225,7 +234,7 @@ function avance(m: Monture, s: WalkerState, a: Autour, dt: number): number {
     if (volait && !m.rel.air) {
       if (rebond) m.v *= 0.3;
       s.vol = false;
-      if (rebondir(m.rel, s, libre(m, s, s.x, s.y, RENTRE), (x, y) => libre(m, s, x, y, COINCE), (x, y, z) => entre(m, s, x, y, z))) s.vol = true;
+      if (rebondir(m.rel, s, libre(m, s, s.x, s.y, RENTRE), (x, y) => posee(m, s, x, y), (x, y, z) => entre(m, s, x, y, z))) s.vol = true;
     }
     s.z = m.rel.z;
   }

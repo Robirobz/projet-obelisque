@@ -9274,3 +9274,15 @@ Fermés (relecture de T749). Ni l'un ni l'autre ne pouvait arriver sur une bouti
 - ANNULER pendant `version.txt` ou pendant la liste des caches : plus rien n'est effacé.
 - Paquet du cache long à décoder : `enMain` (texte en main) fait dire « le téléphone a mis trop de temps ».
 - Essais : `teleport-zones`, `teleport-panne`, `recharger` ; 11 tombent sur l'ancien code. Non vérifié : iPhone, réseau faible réel, aucune suite de rendu.
+
+## B1111 : la place libre d'un rebond, sans à-coup (29 déc., builder-gameplay)
+
+- **Causes** : voiture, chaque point essayé parcourait tous les solides du lieu trois fois ; engin, un point dans l'eau était poussé de plus de 2 m, ce qui relançait un parcours complet, et chaque coin dans l'eau cherchait sa sortie à travers tout le bassin.
+- **Fait** : grille des solides passée de `walker.ts` à `shared/world.ts` (`car.ts` ne peut pas importer `walker.ts`, qui le lit à son chargement) ; `enfonce` ne lit que la case, donc aussi le dégagement d'une voiture coincée ; `tient` et `serre` s'arrêtent au premier refus et essaient d'abord le dernier qui a refusé ; `sortirBassin` avance ses seize caps ensemble (même choix).
+- **Idée écartée** : ne garder que les solides à 40 m. Une case de grille en garde environ 60 sur 835.
+- **Mêmes places** : 4 992 vols par les pyramides du Louvre (3 voitures à 12 et 19 m/s, tous les engins, 24 caps, 4 décalages, paquet entier), position et hauteur à chaque pas : 0 bit de différence avec l'ancien code. Une version qui refusait un coin dans l'eau même là où l'on retombe en changeait 5 : retirée.
+- **Temps du pas de retombée** (médiane de 5 rejeux, machine partagée) : voitures 0,59 ms en médiane, 1,79 au pire (la toute première retombée ; 2,24 lors d'un autre passage), 1,47 ensuite ; engins 0,33 et 1,68. Pris une seule fois, à froid, quelques pas montent à 2,9 ms (voiture) et 4,5 ms (quad).
+- **Travail** : lectures de solides au pire 3 734 256 -> 33 815 (voitures), 1 337 579 -> 32 246 (engins).
+- **Essai** : `b1111-retombee-cout.test.mjs` (2), rouges sur l'ancien code.
+- **Page** : 4 507 074 à 4 508 149 octets.
+- **Pas vérifié** : iPhone, tests de rendu, plusieurs téléphones.
