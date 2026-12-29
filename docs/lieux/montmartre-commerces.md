@@ -103,3 +103,7 @@ Une clef = une devanture de `LISTE` (`tools/lieux/commun/boutiques_montmartre.py
 - **Noms neufs de la table** (`De Fursak`, `La Tête dans les Rouages`) : ni cherchés sur le web ni à l'INPI.
 - **Non lus** : la restauration rapide au rond rouge-orange du 18 Mont. (`Indiano Café` au relevé) et le `McDonard's` que le relevé donne au 20 : aucune enseigne vue, façade peinte en attendant.
 - Et la colonne « À confirmer » du tableau.
+
+## Restes des devantures faites (à reprendre à l'assemblage, s'il reste du budget)
+- 9 Montmartre (T882) : néons du wagon trop éteints, lueurs répétées d'une baie à l'autre, retour d'angle absent ; Mezzencore : store trop foncé et trop épais, lettres cernées de sombre, montant brun près de la porte ; plaque « 11 » sur l'immeuble du wagon ; indépendance de Mezzencore à vérifier.
+- 1 Italiens (T877) : cœur des lettres corail, « COCKTAILS » peu lisible de loin, terrasse absente.
