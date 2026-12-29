@@ -330,9 +330,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1113 | (B1101) Façade piece drawn twice, 8 cm apart, `maubeuge3` (-58; 417) | todo |
 | B1085 | (T738) Ouvrir `paix` : raccord avec `vendome` (`docs/lieux/paix.md`), bras Capucines/Casanova et hôtels d'angle | todo |
 | B1100 | (B1091) A car landing in a Louvre basin jumped up to 3.6 m in one frame: the bounce now follows a flight checked to arrive, pushes in the air are spread over frames, cars and rides. Not seen on an iPhone | review |
-| B1111 | (B1100) Finding the free place of a bounce (`rebondir`) takes 40 to 65 ms in one step at the Louvre on the test machine, already so before: a hitch on landing in a basin. Keep only the solids within 40 m first | todo |
-| B1100 | (B1091) A car landing in a Louvre basin jumped up to 3.6 m in one frame: the bounce now follows a flight checked to arrive, pushes in the air are spread over frames, cars and rides. Not seen on an iPhone | review |
 | B1111 | (B1100) Finding the free place of a bounce (`rebondir`) takes 40 to 65 ms in one step at the Louvre on the test machine, already so before: a hitch on landing in a basin. Keep only the solids within 40 m first | in progress |
-| B1101 | (B1081) Magenta: façade strip above the corner roof from (1321.7; 2487.7) heading 40–60 when `maubeuge4` is open; blank gable and sliver of sky when it is not | in progress |
-| B1085 | (T738) Ouvrir `paix` : raccord avec `vendome` (`docs/lieux/paix.md`), bras Capucines/Casanova et hôtels d'angle | todo |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
