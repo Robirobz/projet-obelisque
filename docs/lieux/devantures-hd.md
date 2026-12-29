@@ -80,14 +80,16 @@ Précisions du contrat, posées par le moteur :
 
 ## Reste à faire
 
-Pas de relecture à froid, rien vu sur iPhone.
+En ligne depuis la PR #322 (29 déc.). Relue à froid après la fusion : rien à annuler, T744 à faire avant d'équiper d'autres boutiques. Dix allers-retours sans fuite, collisions inchangées. Rien vu sur iPhone.
 
 | ID | Quoi | Quand |
 |---|---|---|
 | T741 | Intérieur partagé par métier : un seul téléchargement, une seule texture pour toutes les boulangeries (ci-dessus) | en premier |
-| T742 | Boulangerie : base, puis Paulo du boulevard Malesherbes (11 m, stores noirs, terrasse) et une boulangerie d'un autre nom | après T741 |
+| T744 (B1089) | Un échec réseau est définitif jusqu'à 45 m : réessayer après un délai, et au retour au premier plan, comme les lieux (`absente`, T441). Un téléphone qui peine garde la vitrine affichée (`presPermis` ne bloque que le chargement) : la retirer s'il peine de façon prolongée, sans clignotement | avant toute autre boutique |
+| T744 (B1090) | Un joueur qui court (6 m/s) ne lance aucun chargement : l'échange se fait à 4 m, sous ses yeux, quand il s'arrête. À pied, charger quelle que soit la vitesse ; la limite de 15 km/h reste pour les véhicules | avant toute autre boutique |
+| T742 | Boulangerie : base, puis Paulo du boulevard Malesherbes (11 m, stores noirs, terrasse) et une boulangerie d'un autre nom | après T744 |
 | T743 | Matière sans éclairage pour l'intérieur (lumière déjà cuite), **à image égale**, puis refaire la mesure des deux vues (accord du propriétaire pour la mesure) | avant d'équiper des rues entières |
-| B1085 | Borner le nombre de devantures gardées en mémoire à moins de 45 m (jusqu'à 4 Mio chacune) | avant d'équiper une rue entière |
+| B1085 | Borner le nombre de devantures gardées en mémoire à moins de 45 m (4 Mio de textures, près de 8 en comptant les images décodées et la géométrie gardées deux fois ; calcul de la relecture) | avant d'équiper une rue entière |
 | B1086 | Les murs de `havre-volumes2` passent devant la toile peinte des trois devantures simples : fond gris derrière la marchandise. Autres boutiques de la rue non regardées | gain visible même sans HD |
 
 Défauts vus sur les photos : marchandises lisses, un peu jouet ; ardoise « PAINS » en double chez Paulo, une suspension cache son titre ; lettres en relief d'Edenne dédoublées vues de biais ; drapeau de Théma, sac en simple et panier en HD ; voisins restés simples plus pauvres à côté.
