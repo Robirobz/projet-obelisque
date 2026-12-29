@@ -323,7 +323,8 @@ function longue(graine: number, escalade: boolean) {
 const MUETS = POSTES.map(() => () => {});
 // T856a : les trois refaites exprès, deux lancers identiques : six promeneurs tiennent leur poste (rangs 3 à 7 et 11).
 // T856b : relevées de même, le serveur recule de 0,4 m ; à son ancienne place, table et chaise gardées, les trois d'avant reviennent (vérifié).
-const TRACES = ['2526a781', 'bbc5acd1', '69effb15'];
+// T858b (29 Dec) : relevées de même, poste du taxi déplacé de (54,5 ; 164,45) à (55,17 ; 164,31) ; à l'ancien poste les trois d'avant reviennent (vérifié).
+const TRACES = ['b975ecad', '56eb6d69', 'ddabbfd9'];
 describe('longue simulation', () => {
   for (const graine of [0, 1, 2]) it(`graine ${graine} : personne dans le décor, hors carte, resté là-haut ou enfermé`, () => {
     const a = longue(graine, true);

@@ -142,7 +142,7 @@ Les promeneurs ne vivent que sur la place : trois postes sont donc plus près qu
 |---|---|---|
 | Serveur | (24 ; 169,6), trottoir à l'angle est de la rue Royale, un guéridon et une chaise à sa gauche | la terrasse est dans la zone de la rue : ce qui manque pour y aller est écrit dans `docs/domaines/comportements.md`, « Caractères » |
 | Touriste | (34 ; 20), l'obélisque dans le dos | sur la place |
-| Taxi | (54,5 ; 164,45), contre une voiture garée | sur la place |
+| Taxi | (55,17 ; 164,31), contre une voiture garée | sur la place |
 | Boulistes | (96 ; 30), au pied du mur des Tuileries | le jardin est une zone ; cochonnet à 8 m |
 | Voiturier | (-62 ; 166,2), devant le palais de l'ouest | sur la place |
 
