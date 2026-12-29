@@ -990,7 +990,7 @@ def _rame(R, Mm, x_voie, y0, longueur, livree):
     _m_barre(Mm, x_voie - 0.65, yp_pan - 0.08, x_voie + 0.65, yp_pan + 0.08, z_toit + 0.32, z_toit + 0.92, ACIER_CLAIR, 0.7, 'hsnoe')
 
 
-def _halles_et_voies(R, M, Mm, G, solides, mobilier, rl):
+def _halles_et_voies(R, M, Mm, G, solides, mobilier, rl, R_v2, Mm_v2):
     """Quais banlieue 1-6 marchables (Z_HAUT = 3,70 m), 10 voies (Z_VOIE = 2,78 m), colonnes fonte, caténaires, signaux, 4 rames et 4 halles vitrées."""
     y0, y1 = Y_PORT + 0.5, Y_FIN
     # Fond ballast texturé à Z_VOIE
@@ -1056,9 +1056,9 @@ def _halles_et_voies(R, M, Mm, G, solides, mobilier, rl):
             _m_barre(Mm, sx - 0.11, sy - 0.16, sx + 0.11, sy - 0.13, Z_VOIE + 3.55, Z_VOIE + 3.77, c_feu, 3.0, 's')
 
     # 6 rames modernes à quai le long des 3 quais marchables (voies 1 à 6 ; livrées originales sans logo ni marque)
-    _rame(R, Mm, -18.4, 48.8, 56.0, ((232, 234, 238), (34, 74, 148)))     # Voie 1 : blanche / bleu nuit
-    _rame(R, Mm, -9.6, 48.4, 56.0, ((236, 238, 242), (32, 118, 188)))     # Voie 2 : Pont-Cardinet (blanche / azur)
-    _rame(R, Mm, -4.4, 49.0, 56.0, ((222, 226, 232), (172, 38, 54)))      # Voie 3 : argent / carmin
+    _rame(R, Mm, -18.4, 48.8, 56.0, ((232, 234, 238), (34, 74, 148)))         # Voie 1 : blanche / bleu nuit
+    _rame(R_v2, Mm_v2, -9.6, 48.4, 56.0, ((236, 238, 242), (32, 118, 188)))   # Voie 2 : remplacée en jeu par la rame visitable (PR 2)
+    _rame(R, Mm, -4.4, 49.0, 56.0, ((222, 226, 232), (172, 38, 54)))          # Voie 3 : argent / carmin
     _rame(R, Mm, 4.4, 48.6, 56.0, ((234, 236, 240), (34, 74, 148)))       # Voie 4 : blanche / bleu nuit
     _rame(R, Mm, 9.6, 48.8, 56.0, ((234, 236, 238), (38, 132, 98)))       # Voie 5 : blanche / émeraude
     _rame(R, Mm, 18.4, 49.0, 56.0, ((226, 230, 236), (196, 116, 42)))     # Voie 6 : argent / ambre
@@ -1101,6 +1101,8 @@ def construire(nom, fiche):
 
     R = Relief(Ombres())
     Mm = Metal()
+    R_v2 = Relief(Ombres())
+    Mm_v2 = Metal()
     M = Maille({'position': 3, 'normal': 3, 'uv': 2, 'aFen': 4}, {'aFen': (0.0, 0.0, 0.0, 0.0)})
     G = Maille({'position': 3, 'normal': 3, 'uv': 2})
 
@@ -1108,7 +1110,7 @@ def construire(nom, fiche):
     _salle_des_pas_perdus(R, M, Mm, G, solides)
     _tremies(R, Mm, G, M, solides)
     _quai_transversal(R, M, Mm, G, solides, mobilier, rl)
-    _halles_et_voies(R, M, Mm, G, solides, mobilier, rl)
+    _halles_et_voies(R, M, Mm, G, solides, mobilier, rl, R_v2, Mm_v2)
 
     B = Relief(Ombres())
     RA.barriere(Repere(B, 0.0, -3.45, 0.0), -7.0, 7.0, 0.0)
@@ -1125,6 +1127,8 @@ def construire(nom, fiche):
         dict(nom=nom + '-murs', mat='z-mur-dos', m=M, ombre=0),
         dict(nom=nom + '-charpente', mat='vcFlat', m=R, ombre=0),
         dict(nom=nom + '-metal', mat='vcMetal', m=Mm, ombre=0),
+        dict(nom='rame-v2-brut', mat='vcFlat', m=R_v2, ombre=0),
+        dict(nom='rame-v2-metal', mat='vcMetal', m=Mm_v2, ombre=0),
         dict(nom=nom + '-verre', mat='z-verre', m=G, ordre=1, ombre=0),
         dict(nom='repli-sol', mat='z-sol', m=repli_sol, ombre=1),
         dict(nom='repli-volumes', mat='vcFlat', m=repli_vol, ombre=0),

@@ -76,7 +76,7 @@ interface Active {
 }
 /** Ce que le jeu ajoute à une zone (la foire des Tuileries, jeu/foire.ts) : ses obstacles, inscrits avec ceux du paquet, ses maillages, montés
  *  par le même chantier puis montrés avec les autres (un maillage de `mobiles` règle lui-même sa vue), et l'annonce de l'ouverture. */
-export interface Plus { solides: () => SolidShape[]; mailles: () => Generator<void, { mailles: THREE.Mesh[]; mobiles: THREE.Mesh[] }, void>; montrer: (on: boolean) => void }
+export interface Plus { solides: () => SolidShape[]; aires?: () => BoxShape[]; mailles: () => Generator<void, { mailles: THREE.Mesh[]; mobiles: THREE.Mesh[] }, void>; montrer: (on: boolean) => void }
 const PLUS = new Map<string, Plus>();
 export function completerZone(nom: string, p: Plus): void { PLUS.set(nom, p); }
 let hote: Hote | null = null, images = 0, envoiEnCours = false, joueurX = 0, joueurY = 0;
@@ -262,7 +262,7 @@ function* chauffer(l: readonly THREE.Mesh[]): Generator<true, void, void> {
 function* chantier(a: Active): Generator<true | void, void, void> {
   const h = hote!, p = a.paquet!, plus = PLUS.get(a.cat.nom);
   a.deblai?.(p);
-  if (plus) p.sim.solides.push(...plus.solides());   // avant les gens : personne ne traverse un manège
+  if (plus) { p.sim.solides.push(...plus.solides()); if (plus.aires) p.sim.aire.push(...plus.aires()); }   // avant les gens : personne ne traverse un manège ou un train
   const mats = a.mats = new Map(), tex = a.tex = new Map<string, THREE.Texture>();
   let attendu = 0;
   for (const t of p.tex) {
@@ -300,7 +300,7 @@ function* chantier(a: Active): Generator<true | void, void, void> {
   // T280 puis T270 : gens assis et voitures garées (leurs solides rejoignent ceux du paquet avant l'ouverture) puis passants, par tranches
   a.sieges = siegesDe(p.sim, p.vie, p.inst);
   a.assis = asseoir(p.sim, p.vie, p.inst);
-  a.garees = garer(p.sim, p.vie, a.cat, passagesPeints(p.mailles)); yield;
+  a.garees = garer(p.sim, p.vie, a.cat, passagesPeints(p.mailles)); if (a.cat.gareesVues) for (const g of a.garees) g.vue = true; yield;
   a.peuple = yield* peuplerPas(p.sim, p.vie, a.cat);
   a.peuple.assis = a.assis;
   let lies = false; const groupe = new THREE.Group(); for (const o of a.mailles) groupe.add(o);

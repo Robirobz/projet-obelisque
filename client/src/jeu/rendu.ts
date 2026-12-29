@@ -25,6 +25,7 @@ import { peindreGarees } from './garees';
 import { imageVieZone } from './vie-zones';
 import { ecarterDuMur } from './camera-mur';
 import { imageFoire, vueFoire } from './foire';
+import { imageTrain, vueTrain } from './train';
 import { vueTraineau } from './traineau';
 import { imagePatinoire } from './patinoire';
 import { partSprint } from './sprint';
@@ -46,6 +47,7 @@ import { posee } from './poses';
 import { eclaircirPromeneurs, concertClock, someoneNear } from './foule';
 import { mainsSelfie, poseEmote, renderEmotes } from './emoticones';
 import { cameraSelfie, oublierSelfie } from './selfie';
+import { cameraLecture, oublierLecture } from './feuilles';
 import { poseActions } from './actions';
 import { elanDe, grimpeDistante, grimpeurs, maGrimpe, maVue, penteDe, perche, vueDe } from './escalade';
 import { telPed, tels } from './telephone';
@@ -337,7 +339,7 @@ export function render(alpha: number, dt: number): void {
     camLooping(driving, dt, camera.position, tmp, x, y, c.pose.z); camPente(camera.position, tmp, c.tour ? 0 : c.pose.z, dt, x, y, 4.5);
     // T251 : ce qui se dresse entre la caméra et la voiture s'efface (decor/efface.ts)
     viserSujet(x, c.pose.z, -y, moto ? 0.4 : 0.95, moto ? 1.1 : 2.3);
-      oublierSelfie();
+      oublierSelfie(); oublierLecture();
     camRoulis += ((moto && !c.tour ? c.roll * 0.13 : 0) - camRoulis) * Math.min(1, dt * 6);
     camera.lookAt(tmp); camera.rotateZ(skR * sk * 0.16 - camRoulis);
     champ(fovCible(), dt);
@@ -381,12 +383,12 @@ export function render(alpha: number, dt: number): void {
     viserSujet(x, meBody.fly.alt + meBody.z + relief, -y, 0.3, 0.3);
     ecarterDuMur(camera.position, tmp, x, y, cx, cy, dt);
     const dk = duoCamK(); if (dk > 0.001) { camera.position.lerp(duoCam.p, dk); tmp.lerp(duoCam.look, dk); }   // prise au sol (T28) : vue rapprochée, en fondu
-    // B322 : pendant mon selfie, la caméra passe devant mon visage
-    cameraSelfie(camera.position, tmp, x, y, lerpAngle(wPrev.h, walker.h, alpha), dt);
+    // B322 : pendant mon selfie, la caméra passe devant mon visage ; T775 : « Regarder » l'amène à la feuille de records, au dos d'une cabine
+    cameraSelfie(camera.position, tmp, x, y, lerpAngle(wPrev.h, walker.h, alpha), dt); if (passageCam() === null && cameraLecture(camera.position, tmp, x, y, dt)) people.hide(SLOT_ME);
     camera.lookAt(tmp); camera.rotateZ(skR * sk * 0.16);
     champ(cam.fov + 7 * partSprint() + champSkis() + (GENRES[maTrott.genre].moteur && maTrott.e ? 9 * maTrott.v / 17 : 0), dt);
   }
-  vueTir(); imageFoire(nowMs / 1000); if (vueFoire(dt) || vueTraineau(dt)) people.hide(SLOT_ME);
+  vueTir(); imageFoire(nowMs / 1000); imageTrain(nowMs / 1000); if (vueFoire(dt) || vueTraineau(dt) || vueTrain(dt)) people.hide(SLOT_ME);
   vueImposee?.();
   let top = SLOT_ME; for (const rv of remoteVisuals.values()) if (rv.slot > top) top = rv.slot;
   crepeView.update(nowMs / 1000, camera, crepes, people, pedVus, SLOT_PED, mode === 'foot' ? SLOT_ME : -1, tels, mainsSelfie);
