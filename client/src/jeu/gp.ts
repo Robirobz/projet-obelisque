@@ -24,6 +24,7 @@ import { ding } from '../audio';
 import { readCarInput } from '../input';
 import { reglerF1 } from '../tuning';
 import { neuve } from './explosions';
+import { arretRecordGp, brancherRecordGp, departRecordGp, pasRecordGp } from './gp-record';
 import { hypot } from '@shared/maths';
 
 // Rien ne s'exécute à l'import (cycle avec la voiture et le réseau) : tout se branche par `brancherGp`, depuis jeu/passage.ts
@@ -76,7 +77,7 @@ export function entrerGp(): void {
   decor.montrer(true); body.classList.add('gp');
 }
 export function sortirGp(): void {
-  if (!enGp()) return; fixerGp(false); course = null; sansDrs();
+  if (!enGp()) return; fixerGp(false); course = null; sansDrs(); arretRecordGp();
   for (const b of BARRIERES) { const i = STATICS.indexOf(b); if (i >= 0) STATICS.splice(i, 1); }
   // T737b : le lieu de la cabine se remonte avec ses arbres pendant l'écran noir du retour ; jeu/passage.ts le relâche ensuite
   desinscrire(COULOIR.nom); garderZones([HOTE]); poserRuban(0);
@@ -96,7 +97,7 @@ function partir(): void {
     else poser(ai[k - 1].st, g.x, g.y, g.h);
   });
   decor.allumer(0);
-  auVolant(F1_SLOT);
+  auVolant(F1_SLOT); departRecordGp(cars[F1_SLOT].s);
 }
 
 /** Un pas, après les voitures : attend la fin du passage (`libre`), puis fait courir. */
@@ -118,7 +119,7 @@ export function stepGp(): void {
   for (let k = 1; k <= PILOTES_IA; k++) { const s = autos[k]; if (c.ph !== 'feux') { const f1 = reglageDrs(drs, k); stepCar(s, piloter(c, autos, k, f1, DT, entrees[k - 1]), f1, DT); } ai[k - 1].v = hypot(s.vx, s.vy); }
   // mêmes chocs de carrosserie pour tous ; ni dégâts ni explosion en course
   for (let a = 0; a < autos.length; a++) for (let b = a + 1; b < autos.length; b++) collideCars(autos[a], autos[b], F1_CAR);
-  stepCourse(c, autos, DT, vert); pasDrs(c);
+  stepCourse(c, autos, DT, vert); pasDrs(c); pasRecordGp(c, moi, DT);
   if (feuxVerts(c)) decor.allumer(FEUX, true); else decor.allumer(feuxAllumes(c));
   decor.agiter(DT, agiteVert(c), agiteDamier(c)); carte!.suivre(autos);
   afficher(c);
@@ -150,12 +151,12 @@ function afficher(c: Course): void {
 /** Au chargement : le décor (caché), l'écran et ses boutons. « Quitter » pose le joueur à pied devant la cabine, d'où le
  *  passage le ramène (`rentrer`, fourni par jeu/passage.ts). MONTER ne sert à rien en course. */
 export function brancherGp(rentrer: () => void): void {
-  decor = decorGp(scene);
+  decor = decorGp(scene); brancherRecordGp();
   hud = el('gp'); feux = el('gpFeux'); note = el('gpNote'); tour = el('gpTour'); rangEl = el('gpPlace'); temps = el('gpTemps'); liste = el('gpListe'); rampe = el('gpRampe');
   const quitter = (): void => {
     if (!enGp() || !course) return;
     const cab = TOUTES_CABINES[COURSE], p = devantPorte(cab, ARRET);
-    leaveCarTo(p.x, p.y, cab.h + Math.PI); meBody.down = meBody.stag = 0; walker.vx = walker.vy = 0; course = null; sansDrs();
+    leaveCarTo(p.x, p.y, cab.h + Math.PI); meBody.down = meBody.stag = 0; walker.vx = walker.vy = 0; course = null; sansDrs(); arretRecordGp();
     body.classList.remove('gp'); hud.classList.remove('fini', 'depart'); rentrer();
   };
   el('gpEncore').onclick = () => { if (enGp() && course) partir(); };

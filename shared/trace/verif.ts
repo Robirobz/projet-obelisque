@@ -7,6 +7,9 @@ import { COINS } from '../proto';
 import { ANNEAU, EPREUVES, projeter, sur, TIR, traceDe, type Epreuve, type Pt, type Trace as Piste } from '../stade';
 import { VITESSE } from '../vitesse';
 import { PLANCHERS, type EpreuveRec } from '../records';
+import { BORD, courbure, demi, DEPART_S, grille, LONGUEUR, PILOTES, projeter as projeterGp, type Projection } from '../gp';
+import { F1_DRS } from '../drs';
+import { EPREUVE_GP } from '../gp-record';
 import { CLE, lire, SAUT, type Point } from './trace';
 import { START_LINE } from '../world';
 
@@ -95,11 +98,42 @@ function course(e: Epreuve, l: Point[], s: number): string | null {
   }
   return tourN === e.tours ? null : 'parcours';
 }
+/** Grand Prix : vitesse admise (la monoplace volet ouvert, chocs compris), trou le plus long entre deux points (s), ce que le centre de la
+ *  voiture peut dépasser du bord de piste (m, les murets l'arrêtent avant), pas du suivi (m) et recul de la case de grille la plus lointaine. */
+export const V_GP = 1.15 * F1_DRS.maxSpeed;
+const TROU_S = 1.2, HORS_M = BORD + 1.2, SUIVI_M = 8;
+/** Abscisse rapportée à la ligne (m), de -LONGUEUR/2 à +LONGUEUR/2. */
+const delaLigne = (ds: number) => ds > LONGUEUR / 2 ? ds - LONGUEUR : ds < -LONGUEUR / 2 ? ds + LONGUEUR : ds;
+/** Un tour du Grand Prix : de la ligne (ou de la grille) à la ligne, en suivant la piste, dans le sens de la course, sans la quitter. */
+function tourGp(l: Point[], s: number): string | null {
+  const a = l[0], b = l[l.length - 1], P: Projection = { s: 0, ecart: 0 };
+  if (Math.abs(b.t - s) > 0.06) return 'duree';
+  if (l.some(q => q.k === SAUT) || vite(l, V_GP)) return 'vitesse';
+  const recul = -delaLigne(projeterGp(grille(PILOTES - 1).x, grille(PILOTES - 1).y).s - DEPART_S);
+  projeterGp(a.x, a.y, -1, P);
+  const de = delaLigne(P.s - DEPART_S);
+  if (de < -recul - 3 || de > 3 || Math.abs(P.ecart) > demi(P.s) + HORS_M) return 'ligne';
+  let ou = P.s, couru = 0;
+  for (let i = 1; i < l.length; i++) {
+    const p = l[i - 1], q = l[i], d = dist(p, q), n = Math.max(1, Math.ceil(d / SUIVI_M));
+    if (q.t - p.t > TROU_S) return 'trou';
+    for (let j = 1; j <= n; j++) {
+      const x = p.x + (q.x - p.x) * j / n, y = p.y + (q.y - p.y) * j / n;
+      projeterGp(x, y, ou, P); couru += delaLigne(P.s - ou); ou = P.s;
+      // entre deux points, la corde coupe le virage d'au plus sa flèche
+      if (Math.abs(P.ecart) > demi(P.s) + HORS_M + (j < n ? d * d * Math.abs(courbure(P.s)) / 8 : 0)) return 'piste';
+    }
+  }
+  const fin = delaLigne(ou - DEPART_S);
+  if (fin < -1.5 || fin > 3) return 'ligne';
+  // un tour et un seul : ni à l'envers, ni raccourci
+  return Math.abs(LONGUEUR + fin - de - couru) < 5 ? null : 'tour';
+}
 const COURSES: Record<string, Epreuve> = Object.fromEntries([...EPREUVES, VITESSE].map(e => [e.id, e]));
 /** Null : le temps tient ; sinon ce qui cloche (un mot). */
 export function verifier(id: EpreuveRec, secondes: number, trace: unknown): string | null {
   const l = lire(trace);
   if (!l || l.length < 3 || l[0].t !== 0) return 'trace';
   if (!(secondes >= PLANCHERS[id])) return 'plancher';
-  return id === 'tour' ? tour(l, secondes) : id === 'etoiles' ? etoiles(l, secondes) : course(COURSES[id], l, secondes);
+  return id === EPREUVE_GP ? tourGp(l, secondes) : id === 'tour' ? tour(l, secondes) : id === 'etoiles' ? etoiles(l, secondes) : course(COURSES[id], l, secondes);
 }

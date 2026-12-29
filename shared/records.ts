@@ -2,16 +2,21 @@
 // ici les règles partagées : planchers, rangement, jumeaux d'un pseudo. Règles complètes : docs/domaines/reseau.md.
 import { cleanName } from './names';
 import { MIN_LAP_S } from './proto';
+import { EPREUVE_GP, PLANCHER_GP } from './gp-record';
 
 /** Épreuves et temps le plus court admis (s) : en dessous, ce n'est pas une vraie course. */
-export const PLANCHERS = { tour: MIN_LAP_S, etoiles: 10, sprint: 90, individuelle: 170, groupe: 105, vitesse: 38 } as const;
-export type EpreuveRec = keyof typeof PLANCHERS;
+const FIXES = { tour: MIN_LAP_S, etoiles: 10, sprint: 90, individuelle: 170, groupe: 105, vitesse: 38 } as const;
+export type EpreuveRec = keyof typeof FIXES | typeof EPREUVE_GP;
+// le Grand Prix en dernier : une page d'avant ignore ses lignes sans perdre les autres
+export const PLANCHERS: Record<EpreuveRec, number> = { ...FIXES, [EPREUVE_GP]: PLANCHER_GP };
+/** Épreuves ajoutées après T706 : un serveur d'avant les refuserait pour de bon, la page ne les envoie qu'à un serveur qui les annonce. */
+export const RECENTES: readonly EpreuveRec[] = [EPREUVE_GP];
 export const RECORDS_N = 3, TEMPS_MAX = 3600;
 export const IDS = Object.keys(PLANCHERS) as EpreuveRec[];
 /** Par épreuve, du meilleur au moins bon : [pseudo, secondes], un pseudo une seule fois. */
 export type Tableau = Record<EpreuveRec, [string, number][]>;
 export type Ligne = [EpreuveRec, string, number];
-export const tableau = (): Tableau => ({ tour: [], etoiles: [], sprint: [], individuelle: [], groupe: [], vitesse: [] });
+export const tableau = (): Tableau => Object.fromEntries(IDS.map(id => [id, []])) as unknown as Tableau;
 
 // Lettres jumelles : elles se lisent pareil au-dessus d'une tête (grec, cyrillique, barrées, chiffres)
 const JUMELLES: Record<string, string> = {
