@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- **T828** (29 déc.) : `capucines`, dessin 1 : hauteurs mesurées, pignons fermés, terrasses vitrées ôtées des immeubles, neuf rues latérales ouvertes (B1201), trottoirs d'enrobé. Lieu fermé, pas relu ; rendu non mesuré, rien vu sur iPhone. Plafond connu `garnier > capucines` de `t715-murs` relevé de 159 à 164 : même mur, à ôter au raccord (B1216).
 - 29 Dec: T767 (PR #353, reviewed), HD shop fronts: the room of Edenne and Théma, and of any future lone shop, has its light computed once on arrival; same picture by eye, extra frame time at 3 m from 20-26 to 4-7 % (software renderer, hidden pixels skipped). After the review, tests pin the room's brightness and « no HD front in the Grand Prix places ». Not run: rendering tests, iPhone, night. Open: B1142.
 - 29 Dec: T768 (PR #351, reviewed), longest tests split into files that share benches, no check removed; a guard checks every part has its file. Open: B1145.
 - 29 Dec: T758 (PR #346, reviewed), a simple front is the photo of its HD front, always, made by the tool. Follow-up after the review: a remake starts from the place before its photos (`avant-photos.zon`), so remakes no longer wear the sheet (B1161), weigh against that place (B1162), and t758 no longer freezes four weights (B1163). Not run: rendering tests (`check` alone, `--impact`, `--profond`, `regression`, `multi`, `ab`, `perf`), iPhone.
@@ -1805,3 +1806,11 @@ Raison, puis ancien texte.
 | B676 | T325: parked scooters and motorbikes in the rue Royale (placed by the zone's pack; `DEUX_ROUES` and `decor/deux-roues.ts` are square only) |
 | B1028 | `havre`→`amsterdam`: far façades at 7–14 m; `pepiniere-sol` (-154 ; 1162): not seen |
 | T611–T695 (not T650–T656), T700–T705 | **Champs-Élysées jusqu'à l'Étoile** : en jeu, serveur redéployé le 28 déc. La suite, dans l'ordre : `docs/lieux/champs-reste.md` ; à faire : T612, T615 | todo | | |
+
+## Tâches fusionnées dans main, pas encore relues (T775, T776 ; B1160 reste en court dans PLAN.md) (29 déc.)
+
+| Tâche | Sujet | État | Agent | Notes |
+|---|---|---|---|---|
+| T775 | Records top 3 on a paper taped to the back of the Grand Prix and Christmas cabins (owner, 29 Dec) | review | builder | `decor.md`, `jeu.md`. Real board, repainted when it changes, empty lines left blank. Behind the cabin, REGARDER (two eyes) glides the camera to the sheet, DÉZOOMER back; stick, blow, hug, car or passage end it. No frame-time measurement; marker font and reading move to see on his iPhone. |
+| B1160 | Grand Prix, review of PR #349. Done: « ASPIRATION » sign above the DRS button, with hysteresis; slipstream and DRS in `gp-enligne` (limits unchanged, 250 ms: p99 5.29/6 m, worst step 1.14/1.2 m); wording fixed, value not smoothed. Limits: not seen on an iPhone; no rendering test. | review | builder | `PROGRESS.md` B1160 |
+| T776 | Banc d'essai d'un dedans de métier sans adresse | review | builder-gameplay | Fait : `lieu.py --metier` sans adresse, `node test/banc-metier.mjs <métier>` (deux boutiques de `DEMOS`, planche, chiffres), essai `t776-metiers`. Limites : banc sur une façade à l'ombre, démonstrations et outil non essayés sur GitHub (pas de numpy). `devantures-hd.md`, « Un métier sans adresse » |
