@@ -510,6 +510,8 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 | T742 | HD bakery base: second Paulo, `malesherbes` | done | builder-devanture | reviewed |
 | T744 | HD fronts: download asked again after a cut, struggling phone, running player (`docs/lieux/devantures-hd.md`). Left: iPhone | done | builder-gameplay | T741 |
 | T749 | Special shop insides never overwritten (owner, 29 Dec; `docs/lieux/devantures-hd.md`): lock in the tool, two reviews, B1109 and B1111 closed. Left: iPhone | done | builder-gameplay | T741 |
+| T745 | HD bakery 3: Land&Donkeys (`amsterdam` v14), reviewed, gaps at both ends closed (B1108). B1102 open. Left: iPhone | done | builder-devanture | T742 |
+| T750 | HD restaurant trade (`metier-restaurant-v1`), worn by Le Roi du Pot-au-Feu (`vignon` v14), reviewed, outside brought to the simple front's tints and sign width (B1108). Left: iPhone, look approved by the owner | done | builder-interieur | T741 |
 | T738 | `paix`: rue de la Paix, survey and closed draft (`docs/details-paix.md`) | done | builder | PR #324 |
 | T739 | `paix` v3: façades of n° 1, 3 and 5 (`docs/lieux/paix.md`) | done | builder-visual | PR #324 |
 | T732 | Godot no. 8 (`vignon.md`, v13): look approved by the owner (28 Dec); still open: his iPhone | done | builder-visual | merged in PR #322 (29 Dec) |

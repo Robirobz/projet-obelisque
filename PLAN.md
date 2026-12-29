@@ -25,8 +25,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T745 | HD bakery 3: Land&Donkeys (`amsterdam` v14); B1102 | review | builder-devanture | T742 |
-| T750 | HD restaurant, worn in `vignon` v14. Left: iPhone | review | builder-interieur | T741 |
 | T743 | HD fronts: unlit inside, same picture | todo | builder-devanture | T737 |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | T751 | Godot no. 41, Sonnet front agent (`devantures.md`); then assemble | doing | builder-devanture-simple | T746 |
