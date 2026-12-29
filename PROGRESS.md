@@ -9505,3 +9505,10 @@ Deux demandes de fusion portaient chacune un `vignon-v14.txt` différent : coupe
 - **Essais :** trois larges, contraste, virage à la suite et étalement des pilotes dans `gp.test.ts` ; 334 voitures lancées contre les murets, toutes tenues.
 - **Vu en rendu logiciel** (six poses, voitures posées à la main, 844 × 390, à côté de la même place avant) : 59 à 117 appels et 148 319 à 292 219 triangles après, 58 à 121 et 139 958 à 285 876 avant ; une image chacune, paquets encore en route sur la dernière.
 - **Non vérifié :** temps d'image, gain du DRS sur le nouveau tour, iPhone ; `regression`, `multi`, `ab`, `perf` et vitest entier non lancés.
+
+## B1133 (29 déc.) — course à plusieurs : savoir contre qui l'on court
+
+- `client/src/jeu/gp-pilotes.ts` : livrées par place (`LIVREES`), étiquettes des autres humains (celles de `etiquette.ts`), créées au départ, libérées à la sortie ; `gp-carte.ts` gagne `peindre`. Aucun changement de protocole, `shared/` intact.
+- Mesures : page 4 575,03 → 4 576,27 kB (gzip 2 356,31 → 2 356,99), avant fusion de main. Essai `gp-pilotes.test.ts` : 4 cas.
+- Vu en jeu (rendu logiciel, session à plusieurs simulée dans la page, sur la grille) : livrée rouge en place 0, puis noms lisibles au-dessus des deux autres humains devant moi ; ceux de derrière sont cachés. Lieux du circuit non chargés dans cette sonde.
+- Non vérifié : course réelle entre deux téléphones, iPhone, appels de dessin et temps d'image (aucun essai de rendu), test « multi ».
