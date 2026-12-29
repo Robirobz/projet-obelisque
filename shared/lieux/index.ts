@@ -3,6 +3,7 @@ import type { ZoneCat } from '../zones';
 import { lieu as amsterdam } from './amsterdam';
 import { lieu as augustin } from './augustin';
 import { lieu as capucines } from './capucines';
+import { lieu as bonnenouvelle } from './bonnenouvelle';
 import { lieu as carree } from './carree';
 import { lieu as carrousel } from './carrousel';
 import { lieu as champs } from './champs';
@@ -82,6 +83,7 @@ export const LIEUX: ZoneCat[] = [
 export const HORS_JEU: ZoneCat[] = [
   capucines,
   montmartre,
+  bonnenouvelle,
   paix,
   poissonniere,
   saintdenis,
