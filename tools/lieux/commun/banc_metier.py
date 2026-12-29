@@ -164,6 +164,7 @@ def mesurer(nom):
         if r['dedans'] > DEDANS: defaut('%s : %d triangles dedans, au plus %d' % (cle, r['dedans'], DEDANS))
         if total > PP.TRIANGLES: defaut('%s : %d triangles, au plus %d' % (cle, total, PP.TRIANGLES))
         if gpu > PP.TEXTURES: defaut('%s : %.2f Mio de textures, au plus 4' % (cle, gpu / 1048576))
+        for l in sonder(M, q) if total <= PP.TRIANGLES else (): defaut('%s : %s' % (cle, l))                         # la boutique modèle, jamais vue, n'est dite que par --sonde
         if len(octets) > PP.OCTETS: defaut('%s : %d octets, au plus %d' % (cle, len(octets), PP.OCTETS))
     if len(vues) == 2 and vues[0] == vues[1]: defaut('les deux démonstrations ont le même agencement')
     return d

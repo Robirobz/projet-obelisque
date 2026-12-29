@@ -9756,3 +9756,10 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Corrigé, bijoux : pampilles de `buste-rubis` et saphirs de `boucles` détachés de leur chaîne. Vêtements : jours entre les plis et aux coins du linge des trois `etagere-*`, dessous manquant des tablettes hautes ; sur `portant-enfant` et `portant-couleurs`, la manche du vêtement de face dans son voisin, et la jupe d'enfant à travers le haut.
 - Paquets recuits en v1 (jamais publiés) : bijoux 290 372 octets, vêtements 370 396. Démonstrations dans les bornes.
 - Vu, non corrigé : `tennis` et `souliers` sans ouverture ; une pièce tournée de 180° sur une façade à l'ombre sort orangée.
+
+## T850 : corrections des intérieurs partagés après la relecture à froid (29 déc.)
+
+- **Sonde** (`tools/lieux/commun/banc_metier.py --sonde`) : intersection arête contre triangle entre pièces proches, puis un pas de 2 mm de côté et 1 cm en hauteur dans six directions ; si aucun ne les sépare, elles se traversent. Une base sous un dessus de 6 mm à 5 cm est un pied enfoncé (la montre, toute dans son socle, ne croisait rien). Le dossier est lu dans la géométrie (le cinquième le plus haut du siège), pas dans l'angle.
+- **Trouvé** avant correction : café 4 défauts dans la démonstration étroite, 6 dans la large, 14 dans la boutique modèle ; restaurant 4, 1, 4 ; vêtements 1, 0, 10 ; bijoux 0, 1, 0 ; beauté 0, 0, 1 ; boulangerie aucun. Après : rien, sauf les 4 du modèle du restaurant et celui de la beauté, laissés pour garder leur paquet à l'octet.
+- **Café v2** 390 904 octets : `dresser` face à la table ; tiges de `plante-tombante` devant le pot (elles pendaient dans le comptoir). **Vêtements v2** 370 892 : cabine corail sortie de derrière le comptoir, flanc de la pile rose et lilas en rose, boutique modèle desserrée (lumière recuite). **Bijoux v2** 300 576 : `colonne-claire`.
+- La cabine derrière le comptoir ne se croise avec rien : la sonde ne la voit pas, seule la relecture l'avait vue.
