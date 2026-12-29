@@ -36,7 +36,7 @@ const pasAMoi = (): string => {
   const c = mode === 'car' ? cars[driving] : null;
   return motifRefus({
     passage: enPassage(), manege: enManege() >= 0, abri,
-    chute: meBody.down > 0 || meBody.tilt > 0.28, coup: meBody.stag > 0 || meBody.tk > 0, prise: meBody.duo !== 0,
+    chute: meBody.down > 0 || meBody.tilt > 0.28 || meBody.tk > 0, coup: meBody.stag > 0, prise: meBody.duo !== 0,
     // sur un engin, mes mains sont prises (`lock`) sans que rien ne me tienne
     geste: (busy() && !enTrott()) || lunging(meBody), lethargie: lulled(), calin: (posing.get(net.id) ?? 0) > nowMs,
     ballon: flying(meBody.fly), grimpe: maGrimpe.mv !== AUCUN, boucle: !!c?.tour,
