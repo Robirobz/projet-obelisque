@@ -8,7 +8,7 @@ import { ANNEAU, EPREUVES, projeter, sur, TIR, traceDe, type Epreuve, type Pt, t
 import { VITESSE } from '../vitesse';
 import { EPREUVE_GP, PLANCHERS, type EpreuveRec } from '../records';
 import { BORD, courbure, demi, DEPART_S, grille, LONGUEUR, PILOTES, projeter as projeterGp, type Projection } from '../gp';
-import { F1_DRS, ZONES_DRS } from '../drs';
+import { ASPI, F1_DRS, ZONES_DRS } from '../drs';
 import { CLE, lire, SAUT, type Point } from './trace';
 import { START_LINE } from '../world';
 
@@ -97,13 +97,16 @@ function course(e: Epreuve, l: Point[], s: number): string | null {
   }
   return tourN === e.tours ? null : 'parcours';
 }
-/** Grand Prix : vitesse admise (la monoplace volet ouvert, chocs compris), trou le plus long entre deux points (s), ce que le centre de la
+/** Grand Prix : vitesse admise (la monoplace volet ouvert et aspirée roule à 66,5 m/s ; le reste pour les chocs), trou le plus long entre deux points (s), ce que le centre de la
  *  voiture peut dépasser du bord de piste (m, les murets l'arrêtent avant), pas du suivi (m) et recul de la case de grille la plus lointaine. */
 const V_GP = 1.15 * F1_DRS.maxSpeed;
-/** Ce que la monoplace fait vraiment, pour un tour entier. Volet fermé, elle ne dépasse pas sa pointe (2 % de jeu) ; les mètres pris
- *  au-delà ne viennent que des lignes droites du DRS (zone et 150 m d'élan perdu après elle), et 60 m de chocs. */
+/** Ce que la monoplace fait vraiment, pour un tour entier (B1141). Le compte des mètres part de sa pointe seule (2 % de jeu) ; au-delà ne
+ *  viennent que l'aspiration (au pire tout le tour derrière une autre), les lignes droites du DRS (zone et 150 m d'élan perdu après elle) et
+ *  60 m de chocs. */
 const V_SANS_DRS = 1.02 * F1_CAR.maxSpeed;
-export const EXCES_M = Math.ceil(ZONES_DRS.reduce((n, z) => n + z.a - z.de + 150, 0) * (1 - F1_CAR.maxSpeed / F1_DRS.maxSpeed)) + 60;
+const DRS_M = ZONES_DRS.reduce((n, z) => n + z.a - z.de + 150, 0), ASPIREE = 1 + ASPI.pointe;
+export const EXCES_M = Math.ceil((LONGUEUR - DRS_M) * (1 - V_SANS_DRS / (ASPIREE * F1_CAR.maxSpeed))
+  + DRS_M * (1 - V_SANS_DRS / (ASPIREE * F1_DRS.maxSpeed))) + 60;
 /** Accélération latérale (m/s²) : une fois et demie celle où les pneus commencent à glisser ; murets et chocs compris. */
 export const LATERAL = 1.5 * F1_CAR.grip * F1_CAR.slideStart;
 /** La trajectoire se juge sur des cordes d'au moins cette durée (s) : des points serrés ne cachent ni un virage ni leurs arrondis. */

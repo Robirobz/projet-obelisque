@@ -9,7 +9,12 @@ import { courbure, demi, LONGUEUR, PILOTES, pose, projeter, type Course, type Po
 const MARGE = 1.8, BORD_PASSE = 1.4;
 /** Largeur d'une voiture plus ce qu'on laisse à côté (m) ; longueur sur laquelle deux voitures se chevauchent. */
 const LARGEUR = 2.6, FLANC = 5.5;
-/** La plus petite vitesse de passage (m/s) : la monoplace tourne à 17 m de rayon bien au-delà. */
+/** En deçà de cet écart de côté (m), deux voitures qui se chevauchent vont se toucher. */
+const SERRE = 2.8;
+/** La voiture qui est derrière roule alors LEVE m/s de moins que l'autre. */
+const LEVE = 4;
+/** Côte à côte, on se laisse AIR m de plus par m/s : à 55 m/s, deux voitures qui convergent se rattrapent mal. */
+const AIR = 0.02;
 /** En deçà de cette courbure (1/m), la piste est tenue pour droite : pied au plancher. */
 const PLAT = 0.005;
 /** Ce que l'on ose de plus quand on chasse quelqu'un de près (à moins de CHASSE m de course), passé le départ. */
@@ -17,6 +22,9 @@ const ATTAQUE = 0.04, CHASSE = 35;
 /** Largeur devant (demi-largeur, m) en deçà de laquelle on ne déboîte que si l'on arrive ELAN m/s plus vite ; sinon on se tient à
  *  ROUES m de lui. */
 const ETROITE = 10, ELAN = 12, ROUES = 5;
+/** La piste qui se referme se voit venir : on ne se tient pas plus loin de l'axe que ce qu'elle laissera, à PENTE m de côté par mètre
+ *  devant, sur ENTONNOIR m. */
+const PENTE = 0.1, ENTONNOIR = 90;
 
 let LIGNE_S: Float32Array | null = null, COURBE_S: Float32Array | null = null;
 const mod = (i: number, n: number) => ((i % n) + n) % n;
@@ -79,7 +87,10 @@ export function piloter(c: Course, autos: CarState[], k: number, cfg: CarConfig,
   const fini = p.fini !== Infinity, habile = p.adresse - 0.87 + (c.t > 5 && chasse(c, k) ? ATTAQUE : 0);
   // ce qu'il ose : en courbe et au freinage, d'autant plus qu'il est adroit
   let sure = fini ? 9 : Math.min(cfg.maxSpeed, vitesseSure(n.s, 17.8 + 20 * habile, 0.8 + 4 * habile, 20 + 40 * habile));
-  const loin = n.s + 4 + avance * 0.28, large = demi(loin), bord = large - BORD_PASSE;
+  const loin = n.s + 4 + avance * 0.28;
+  let large = demi(loin);
+  for (let d = 6; d <= ENTONNOIR; d += 6) large = Math.min(large, demi(loin + d) + PENTE * d);
+  const bord = large - BORD_PASSE;
   // après l'arrivée, on se range à droite et on fait son tour d'honneur au pas
   // là où la piste s'élargit, chacun s'écarte de la trajectoire à sa façon (T762) : on s'y étale, et l'on s'y double
   let ecart = fini ? -bord : trajectoire(loin) + p.ligne * (0.3 + Math.max(0, large - 8) * 0.75);
@@ -118,9 +129,15 @@ export function piloter(c: Course, autos: CarState[], k: number, cfg: CarConfig,
     if (j === k) continue;
     const d = AD[j], e = AE[j];
     if (d < -FLANC || d > FLANC + avance * 0.1 || Math.abs(e - n.ecart) < 1.2 && d > 2) continue;
-    ecart = n.ecart > e ? Math.max(ecart, e + LARGEUR) : Math.min(ecart, e - LARGEUR);
+    ecart = n.ecart > e ? Math.max(ecart, e + LARGEUR + avance * AIR) : Math.min(ecart, e - LARGEUR - avance * AIR);
   }
   ecart = Math.max(-bord, Math.min(bord, ecart));
+  // côte à côte sans place pour les deux (la piste se referme, ou le bord) : celui qui est derrière lève le pied, sans s'arrêter
+  for (let j = 0; j < autos.length; j++) {
+    const d = AD[j], e = AE[j];
+    if (j === k || d < 0.5 || d > FLANC + 1 || Math.abs(ecart - e) >= SERRE && Math.abs(n.ecart - e) >= SERRE) continue;
+    sure = Math.min(sure, Math.max(6, autos[j].vx * det.cos(autos[j].h) + autos[j].vy * det.sin(autos[j].h) - LEVE));
+  }
   const vise = pose(loin, ecart, VISE);
   const cap = det.atan2(vise.y - a.y, vise.x - a.x) - a.h, angle = det.atan2(det.sin(cap), det.cos(cap));
   // l'angle de roues qui mène au point visé, rapporté à ce que le volant permet à cette vitesse
