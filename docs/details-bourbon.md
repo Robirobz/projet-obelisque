@@ -126,5 +126,5 @@ Fichier : `commun/bourbon_decor.py`. Essai : `client/test/t783-decor.test.mjs`.
 - B1177 : T782 : halos et flaques de nuit des lampadaires du pont de la Concorde (`lampesPont`) ne se replient pas avec `pont-loin` : à faire si `bourbon` ouvre la nuit.
 - B1183 : à l'ouverture d'`esplanade`, relancer `caches.py bourbon` puis `lieu.py bourbon`, sinon des trous se voient.
 - B1197 : T783 : statues de `bourbon` à reprendre de près (visages, plis des draperies) ; elles tiennent à la distance de jeu, pas à 4 m.
-- B1246 : T788 : à la porte, les barrières de la place (`ouv-separateur`, |x| de 6,5 à 19) ferment les deux trottoirs du pont : on n'y passe que par les 13 m du milieu.
-- B1247 : T788 : la moto de course passe entre deux bornes (aussi fine qu'un corps) et tape le bord invisible de la place 1,1 m plus loin.
+- B1246 (close, paquet v9) : porte ouverte, les deux clôtures de la place glissent en 4 s hors du pont (|x| de 19 à 31,5, contre le quai) et leur solide avec elles ; on marche d'un parapet à l'autre. Refermée, chacune revient et repousse vers la place, sans saut. 18 bornes au lieu de 6 (|x| jusqu'à 17,6), 2,1 m libres entre celles des files automatiques, qui les traversaient avant. Tas, palettes et mini-pelle du pont retirés.
+- B1247 (close, paquet v9) : ces bornes ont une largeur propre aux véhicules (`rv` du solide, 0,75 ou 1,05 m), la moto de course bute dessus et non sur le bord invisible ; un corps à pied passe toujours. Les autres lieux n'ont pas de `rv`.
