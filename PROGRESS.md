@@ -9966,3 +9966,11 @@ Reproduit : voiture prise, emmenée, abandonnée hors de vue et rentrée, la pla
 ## T856e, suite : essais rouges en CI (mondes réduits)
 
 Depuis le socle des huit (T865), les essais qui montent la boucle avec un monde réduit tombaient : pas de `vie` (lu par `caracteres-pas.ts`), puis, plus de six postes rendant les places mobiles, `stepPlaces` indexait des rangs de promeneurs absents. Les deux lectures sont gardées ; en jeu rien ne change (`vie` et les 42 promeneurs existent toujours). `GOLD` et `TRACES` inchangés.
+
+## Allure du cycliste furieux et de l'agent au sifflet, 29 décembre (T866b, T869b)
+
+- Cycliste : casque blanc à fentes, gilet jaune fluo à bandes grises, pinces à pantalon, vélo orangé du parc (`jeu/velo-caractere.ts`). `selle.ts` sait poser le pied à terre et tenir un vélo poussé. PEINTURE : d'abord montrée à droite, la caisse et le guidon cachaient la main ; elle est passée à gauche, tronc penché.
+- Agent : képi blanc à bandeau, tunique bleu nuit, baudrier, gants et avant-bras blancs, bâton, sifflet, carnet. Tout en bleu, il se perdait dans les arbres à 15 m. Aucun insigne, mot ni drapeau.
+- Coût mesuré : maillage commun 6 852 -> 8 984 triangles (cycliste 660, agent 1 472, ramené de 2 356), toujours 1 appel ; vélo 1 appel et 760 triangles en vue, 0 hors de vue ; page 4 733 933 -> 4 745 493 octets, 2 407 356 -> 2 411 872 compressée (parent ae55c423).
+- Regardé en rendu logiciel avec le paquet des personnes : gestes à 3 m et à 12 m, vraie conduite à la caméra du jeu, jour et nuit. L'essai rougit quand on retire le pied à terre, la main sur le vélo poussé ou le bras qui lâche le guidon (un à un).
+- Non fait : essais de rendu, temps d'image, vitest entier, iPhone, écoute de la sonnette et du sifflet.
