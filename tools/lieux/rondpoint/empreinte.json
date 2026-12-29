@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 15,
+  "version": 16,
   "constructeur": "rondpoint",
   "releve": {
    "bbox": [
@@ -339,8 +339,28 @@
       ]
      ]
     }
+   },
+   "caches": {
+    "creux": [
+     "loin-",
+     "porte",
+     "repli-"
+    ],
+    "vus_de": [
+     "champs",
+     "elysees"
+    ],
+    "epreuve": [
+     80000,
+     5,
+     8
+    ],
+    "dessin": {
+     "SEUIL": 2
+    },
+    "fines": 0.15
    }
   }
  },
- "sha256": "601a0f1ce7f291476313be0d2c9ccb9a9d554b1fe2ed73cb129b234fae260db6"
+ "sha256": "fc2359e42230d907258698f23bd5230305e1f6b3edc45979abba852d982f38f1"
 }

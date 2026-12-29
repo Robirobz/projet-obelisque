@@ -5,7 +5,7 @@ chez l'enfant), que le moteur cache quand l'autre lieu est montré : rien n'est 
 
 `style.limite` { `repere` [x, y, cap] : le repère où la ligne est dite ; `ligne` [[y, x], …] : la limite, x en fonction de y, y croissant ;
 `sol` [[y jusqu'où, x], …] : la même en marches droites, pour tailler le sol ; `cote` : "sud" (ce lieu est du côté des x plus grands) ou "nord" ;
-`pre` : le préfixe de la vue ; `entiers` : matériaux dont le maillage reste entier sous son nom (l'autre lieu le nomme dans `remplace`) ; `sans` : matériaux qui ne vont pas dans la vue (T710 : trois glaces de vitrine, un appel ; la vitrine peinte reste derrière) ; `barriere` [x0, x1] : celle de la porte de l'enfant, dans le repère de cette porte }. Les deux fiches disent la même ligne."""
+`pre` : le préfixe de la vue ; `entiers` : matériaux dont le maillage reste entier sous son nom (l'autre lieu le nomme dans `remplace`) ; `sans` : matériaux qui ne vont pas dans la vue (T710 : trois glaces de vitrine, un appel ; la vitrine peinte reste derrière) ; `rendre` (T854) : maillages d'une autre vue lointaine (`loin-<troisième lieu>-*`) dont les triangles du côté de l'enfant sont rangés à la fin des indices, sous la clé `<enfant>/voisin` (`coupes`) : le moteur ne les dessine plus quand l'enfant est montré, sans un appel de plus ; `barriere` [x0, x1] : celle de la porte de l'enfant, dans le repère de cette porte }. Les deux fiches disent la même ligne."""
 import math
 
 import numpy as np
@@ -49,6 +49,13 @@ class Limite:
         g = self.chez_moi(x, y); return morceau(m, g), morceau(m, ~g)
 
 
+    def rendre(self, e):
+        """T854 : le maillage `e`, ses triangles du côté de l'enfant rangés à la fin sous la clé que le moteur ôte quand l'enfant est montré."""
+        m = e['m']; idx = np.array(m.idx, int).reshape(-1, 3); c = np.asarray(m.a['position'], float).reshape(-1, 3)[idx].mean(1); g = self.chez_moi(c[:, 0], -c[:, 2]); n = int((~g).sum())
+        if not n: raise SystemExit('limite.rendre : %s n\'a rien du côté de %s' % (e['nom'], self.l['enfant']))
+        m.idx = np.concatenate([idx[g], idx[~g]]).reshape(-1).tolist(); print('limite, %s : %d triangles rendus à %s' % (e['nom'], n, self.l['enfant'])); return dict(e, coupes=[[self.l['enfant'] + '/voisin', n]])
+
+
 def partager(l, mailles, copies, solides, relief, jeu=lambda x, y: (x, y), troncs=None):
     """Les maillages du lieu (repère du jeu), ce qui est chez l'autre rangé dans la vue `pre-*`, un lot par matériau. Les arbres de l'autre côté
     quittent les copies : tronc en prisme et houppier dans la vue. Les solides de l'autre côté s'en vont (`solides`, `copies` : en place)."""
@@ -56,6 +63,7 @@ def partager(l, mailles, copies, solides, relief, jeu=lambda x, y: (x, y), tronc
     if troncs is None: troncs = np.array([q for c in platanes for q in c['poses']], float).reshape(-1, 5)
     T = np.stack([troncs[:, 0], -troncs[:, 2]], 1) if len(troncs) else None
     for e in mailles:
+        if e['nom'] in l.get('rendre', ()): r.append(L.rendre(e)); continue
         if e.get('modele') or e['nom'].startswith(('porte', 'repli', 'loin-')) or e['mat'] in l.get('entiers', ()): r.append(e); continue
         moi, lui = L.sol(e['m']) if e['mat'].startswith(AU_SOL) else L.volumes(e['m'], T if e['mat'] == 'z-feuilles' else None)
         if moi.tri(): r.append(dict(e, m=moi))
