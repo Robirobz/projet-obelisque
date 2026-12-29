@@ -480,7 +480,7 @@ Parfumeries, cosmétiques, savons et soins (pas les pharmacies) : `metier-beaute
 
 **Mesures** (`banc_metier.py`) : 57 pièces, 245 008 octets, atlas 704 × 640, 2,43 Mio. Démonstration de 4,6 m : 4 079 triangles dedans, 4 429 en tout ; de 10,6 m : 4 483 et 4 979 ; 3,41 Mio chacune. Une tête coûte autant que trois montures ; le mur peint porte le nombre.
 
-**Défauts** : les montures des murs sont peintes, plates de biais et de près ; au-delà de 3,45 m le mur se répète, donc l'échelle peinte aussi : trois fois autour d'une boutique de 4,6 m, ne pas ajouter `echelle` devant l'une d'elles ; les fils de métal n'ont pas de tranche ; les bouts du comptoir vitré sont pleins, comme aux bijoux. Les pièces ont été vues de près au banc (29 déc.), sauf les `-soleil`, vérifiées par le calcul.
+**Défauts** : les montures des murs sont peintes, plates de biais et de près ; au-delà de 3,45 m le mur se répète, donc l'échelle peinte aussi : trois fois autour d'une boutique de 4,6 m, ne pas ajouter `echelle` devant l'une d'elles ; les fils de métal n'ont pas de tranche ; les bouts du comptoir vitré sont pleins, comme aux bijoux. Les pièces ont été vues de près au banc (29 déc.), sauf `rampe`, `suspension` et `applique`, reprises des bijoux et vues ici de loin, et les `-soleil`, vues nulle part.
 
 ## Intérieurs à part
 Un intérieur demandé par le propriétaire pour une adresse précise, différent du standard de son métier. Il n'appartient qu'à cette adresse.
