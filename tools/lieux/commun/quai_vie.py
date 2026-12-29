@@ -26,13 +26,15 @@ def interp(L, x): return float(np.interp(x, [p[0] for p in L], [p[1] for p in L]
 class Vie:
     def __init__(self, F):
         """`F` : le fleuve ; `troncs` : les arbres du haut, pour l'ombre du sol ; `bas` : ceux des quais bas (x, y du lieu, échelle)."""
-        self.F, self.B, self.c, self.l = F, F.B, F.c, F.l; self.troncs, self.bas = [], []
+        self.F, self.B, self.c, self.l = F, F.B, F.c, F.l; self.troncs, self.bas, self.creux = [], [], []
 
     # --------------------------------------------------------------- arbres
     def planter(self, g):
         """`arbres` : {x : [de, à], echelles : [mini, maxi], plus : [[x, y, hauteur]]}. Les arbres du relevé de la Ville entre ces x, sur les quais bas marqués `arbres` et à moins
-        de 14 m derrière un parapet ; `plus` : des arbres supposés, au sol."""
+        de 14 m derrière un parapet ; `plus` : des arbres supposés, au sol ; `lots` (T824) : `_lot` ; `pleins` : 1,
+        tout tronc du sol est plein, même hors du sol jouable du plan."""
         B, F = self.B, self.F; mini, maxi = g.get('echelles', [0.5, 1.4]); mis = []; jouable = B.p.elargir(B.p.jouable, 1.0); A = F.arret; j = B.rl.jeu if B.rl else lambda x, y: (x, y)
+        plein = lambda x, y: g.get('pleins') or B.p.lire(jouable, x, y)
         rives = [q for r in self.c['rives'] for q in r.get('quai_bas', []) if q.get('arbres')]
         def pose(x, y, z, H):
             if any(math.dist((x, y), p) < 3.0 for p in mis): return False
@@ -41,6 +43,8 @@ class Vie:
             (x, y), H = a['p'], a.get('haut') or 9; X, Y = j(x, y)
             if not g['x'][0] <= X <= g['x'][1]: continue
             for q in rives:
+                # T824 : au-delà de ses deux bouts, un quai bas n'a pas d'arbres ; ses lignes y seraient prolongées à plat, jusque sous un trottoir
+                if not min(q['mur'][0][0], q['mur'][-1][0]) <= X <= max(q['mur'][0][0], q['mur'][-1][0]): continue
                 u, v = sorted((interp(q['mur'], X), interp(q['bord'], X)))
                 if not u < Y < v: continue
                 # un grand arbre au pied du mur traverserait le parapet de son houppier, à hauteur de tête : il avance de 2,5 m au plus vers l'eau, puis rapetisse
@@ -49,11 +53,42 @@ class Vie:
                 break
             if not F.libre(x, y) or not any(dist_seg((x, y), p, q) < 14 for p, q in zip(A, A[1:])): continue
             # le bord de la chaussée du plan passe parfois devant les troncs du relevé : l'arbre recule alors vers le parapet, de 2,4 m au plus
-            u, v = self.l((X, interp(self.c['terre']['bord'], X))); n = math.dist((x, y), (u, v)); q = next(((x + (u - x) * d / n, y + (v - y) * d / n) for d in (0.0, 0.8, 1.6, 2.4) if not B.p.lire(B.p.chaussee, x + (u - x) * d / n, y + (v - y) * d / n)), None)
+            u, v = self.l((X, interp(self.c['terre']['bord'], X))) if 'bord' in self.c['terre'] else self.au_mur(x, y); n = math.dist((x, y), (u, v)); q = next(((x + (u - x) * d / n, y + (v - y) * d / n) for d in (0.0, 0.8, 1.6, 2.4) if not B.p.lire(B.p.chaussee, x + (u - x) * d / n, y + (v - y) * d / n)), None)
             if q and pose(*q, 0.0, H):
                 x, y = q; self.troncs.append((x, y, 'platane')); B.prendre(x, y, 0.45)
-                if B.p.lire(jouable, x, y): B.solide(x, y, 0.3, 0.3, 'zone-arbre', 3.0)
+                if plein(x, y): B.solide(x, y, 0.3, 0.3, 'zone-arbre', 3.0)
         for X, Y, H in g.get('plus', []): x, y = self.l((X, Y)); pose(x, y, 0.0, H); self.troncs.append((x, y, 'seul'))
+        for q in g.get('lots', []): self._lot(q, pose, plein, j)
+
+    def au_mur(self, x, y):
+        """Le point du parapet le plus proche."""
+        def pied(p, q): d = (q[0] - p[0], q[1] - p[1]); t = max(0.0, min(1.0, ((x - p[0]) * d[0] + (y - p[1]) * d[1]) / max(1e-9, d[0] ** 2 + d[1] ** 2))); return p[0] + d[0] * t, p[1] + d[1] * t
+        A = self.F.arret; return min((pied(p, q) for p, q in zip(A, A[1:])), key=lambda m: math.dist(m, (x, y)))
+
+    def _lot(self, q, pose, plein, j):
+        """T824, un lot : {x, y : [de, à], z, echelles : [mini, maxi], decale : [dx, dy]} : tous les arbres du relevé de ce rectangle, posés à la hauteur `z`. Au sol (z 0) le tronc est plein, et un
+        arbre que la chaussée du plan déborde s'en écarte de 2,4 m au plus ; plus bas, il ombre les sols nus."""
+        B = self.B; z = q.get('z', 0.0); mini, maxi = q['echelles']
+        for a in sorted(B.d['ville']['arbres'], key=lambda a: j(*a['p'])):
+            (x, y), X, Y = a['p'], *j(*a['p'])
+            if not (q['x'][0] <= X <= q['x'][1] and q['y'][0] <= Y <= q['y'][1]): continue
+            H = TAILLE * min(maxi, max(mini, (a.get('haut') or 9) / TAILLE))
+            if 'decale' in q: x, y = self.l((X + q['decale'][0], Y + q['decale'][1]))
+            if z:
+                if e := pose(x, y, z, H): self.creux.append((x, y, e))
+                continue
+            route = lambda p: B.p.lire(B.p.chaussee, *p); p = next((p for d in (0.0, 0.8, 1.6, 2.4) for k in range(8 if d else 1) if not route(p := (x + d * math.cos(k * math.pi / 4), y + d * math.sin(k * math.pi / 4)))), None)
+            if p and pose(*p, 0.0, H):
+                self.troncs.append((*p, 'platane')); B.prendre(*p, 0.45)
+                if plein(*p): B.solide(*p, 0.3, 0.3, 'zone-arbre', 3.0)
+
+    def ombrer(self):
+        """T824 : l'ombre des arbres en contrebas (`creux`) sur les sols nus sous le niveau de la rue, sommet par sommet."""
+        M = self.F.Q; P, N, C = M.a['position'], M.a['normal'], M.a['color']
+        for i in range(0, len(P), 3):
+            if N[i + 1] < 0.9 or not -6.0 < P[i + 1] < -4.5: continue
+            d = min((math.dist((P[i], -P[i + 2]), (x + SH[0] * SH[2] * 4.6 * e, y + SH[1] * SH[2] * 4.6 * e)) / (RAYON * e) for x, y, e in self.creux), default=9.0)
+            if d < 1.35: C[i:i + 3] = [v * (1 - 0.5 * min(1.0, (1.35 - d) / 0.7)) for v in C[i:i + 3]]
 
     # --------------------------------------------------------------- quai bas
     def pave(self, q, z, pas):
@@ -75,7 +110,9 @@ class Vie:
     def bittes(self, q, z):
         """Bittes d'amarrage de fonte le long du bord, tous les 17 m."""
         X0, X1 = q['nuance']; s = 1 if interp(q['bord'], X0) > interp(q['mur'], X0) else -1
-        for x in np.arange(X0 + 6, X1, 17.0).tolist(): u, v = self.l((x, interp(q['bord'], x) - 1.1 * s)); self.B.V.prisme(u, v, 0.15, 0.12, z, z + 0.42, 5, (66, 66, 64)); self.B.V.prisme(u, v, 0.21, 0.21, z + 0.42, z + 0.52, 5, (78, 78, 74), True)
+        for x in np.arange(X0 + 6, X1, 17.0).tolist(): self.bitte(x, interp(q['bord'], x) - 1.1 * s, z)
+
+    def bitte(self, X, Y, z): u, v = self.l((X, Y)); self.B.V.prisme(u, v, 0.15, 0.12, z, z + 0.42, 5, (66, 66, 64)); self.B.V.prisme(u, v, 0.21, 0.21, z + 0.42, z + 0.52, 5, (78, 78, 74), True)
 
     def peniche(self, g, z=FQ.EAU):
         """Une péniche bord à quai : {x, l, large, coque, roof, terrasse, rive : [i, k]}, sa passerelle posée sur la berge. Même coque que les autres quais (`facade_quais.peniche`)."""
@@ -114,28 +151,36 @@ class Vie:
 
     # --------------------------------------------------------------- bancs, jardin
     def bancs(self, L):
-        """Bancs à dossier du trottoir, [x, y, cap en degrés] : le cap est celui du regard ; ce qui est devant reste libre."""
-        for X, Y, h in L:
-            x, y = self.l((X, Y)); h = math.radians(h) - (self.B.rl.a if self.B.rl else 0.0); self.B.cuit('banc', banc, x, y, h, 0.6, 0.9, (0.3, 0.9), (0.5, 0.5, 0.8, 0.7), 'banc'); self.B.degager(x, y, h, 0.55)
+        """Bancs à dossier du trottoir, [x, y, cap en degrés] : le cap est celui du regard ; ce qui est devant reste libre. Une quatrième valeur (T824) : la hauteur d'un banc hors
+        d'atteinte, en contrebas, seulement dessiné."""
+        for X, Y, h, *z in L:
+            x, y = self.l((X, Y)); h = math.radians(h) - (self.B.rl.a if self.B.rl else 0.0)
+            if z:
+                M = self.B.F; n = M.n(); self.B.moules.cuire(M, banc, x, y, h); P = M.a['position']
+                for i in range(n * 3 + 1, len(P), 3): P[i] += z[0]
+                continue
+            self.B.cuit('banc', banc, x, y, h, 0.6, 0.9, (0.3, 0.9), (0.5, 0.5, 0.8, 0.7), 'banc'); self.B.degager(x, y, h, 0.55)
 
-    def haie(self, L, large=0.8, haut=1.0):
-        """Haie taillée, par pans de 3 m à peine d'un autre ton."""
+    def haie(self, L, large=0.8, haut=1.0, z=0.0):
+        """Haie taillée, par pans de 3 m à peine d'un autre ton ; {ligne, large, haut, z} (T824) : ses mesures et la hauteur de son pied."""
+        if isinstance(L, dict): return self.haie(L['ligne'], L.get('large', large), L.get('haut', haut), L.get('z', z))
         L = [self.l(p) for p in L]
         for a, b in zip(L, L[1:]):
             l = math.dist(a, b); R = Repere(self.B.V, *a, math.atan2(b[1] - a[1], b[0] - a[0])); n = max(1, round(l / 3.0)); w = large / 2
             for i in range(n):
                 t = 0.86 + 0.26 * hasard(a[0] + i, a[1]); u, v = l * i / n, l * (i + 1) / n; h = haut * (0.95 + 0.1 * hasard(i, a[0])); c = tuple(q * t for q in HAIE)
-                for k in (-1, 1): R.plan([(u, w * k, 0), (v, w * k, 0), (v, w * k * 0.86, h), (u, w * k * 0.86, h)], c, (0, k, 0))
-                R.plan([(u, -w * 0.86, h), (v, -w * 0.86, h), (v, w * 0.86, h), (u, w * 0.86, h)], tuple(q * t for q in HAIE_HAUT), (0, 0, 1))
+                for k in (-1, 1): R.plan([(u, w * k, z), (v, w * k, z), (v, w * k * 0.86, z + h), (u, w * k * 0.86, z + h)], c, (0, k, 0))
+                R.plan([(u, -w * 0.86, z + h), (v, -w * 0.86, z + h), (v, w * 0.86, z + h), (u, w * 0.86, z + h)], tuple(q * t for q in HAIE_HAUT), (0, 0, 1))
 
-    def buisson(self, X, Y, r):
-        """Buisson en boule."""
-        x, y = self.l((X, Y)); t = 0.85 + 0.3 * hasard(X, Y); c = lambda k: tuple(v * t * k for v in BUISSON); p = self.B.V.prisme; p(x, y, r * 0.8, r, 0.0, r * 0.6, 7, c(0.78)); p(x, y, r, r * 0.72, r * 0.6, r * 1.2, 7, c(1.0)); p(x, y, r * 0.72, 0.0, r * 1.2, r * 1.5, 7, c(1.18))
+    def buisson(self, X, Y, r, z=0.0):
+        """Buisson en boule ; `z` (T824) : la hauteur de son pied."""
+        x, y = self.l((X, Y)); t = 0.85 + 0.3 * hasard(X, Y); c = lambda k: tuple(v * t * k for v in BUISSON); p = self.B.V.prisme; p(x, y, r * 0.8, r, z, z + r * 0.6, 7, c(0.78)); p(x, y, r, r * 0.72, z + r * 0.6, z + r * 1.2, 7, c(1.0)); p(x, y, r * 0.72, 0.0, z + r * 1.2, z + r * 1.5, 7, c(1.18))
 
     # --------------------------------------------------------------- assemblage
     def batir(self):
         c = self.c
         if 'arbres' in c: self.planter(c['arbres'])
+        if self.creux: self.ombrer()
         for r in c['rives']:
             for q in r.get('quai_bas', []):
                 if 'nuance' in q: self.pave(q, FQ.BAS_QUAI, q.get('pas_nuance', 4.0)); self.bittes(q, FQ.BAS_QUAI)
@@ -144,3 +189,4 @@ class Vie:
         self.bancs(c.get('bancs', []))
         for q in c.get('haies', []): self.haie(q)
         for q in c.get('buissons', []): self.buisson(*q)
+        for q in c.get('bittes', []): self.bitte(*q)

@@ -9764,6 +9764,16 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - **Coût**, v4 puis v5 (`lieu.mjs`) : triangles 49 590 puis 52 857 ; appels 20 puis 22 ; octets 1 452 524 puis 1 542 952 ; textures 20,1 puis 19,4 Mio.
 - **Pas mesuré** : temps par image, iPhone, suites de rendu, vitest entier.
 
+### T826, étape 4 : les façades autour de la cathédrale (v6, 29 déc. 2026)
+
+- **Hôtel-Dieu, préfecture, presbytère** (`commun/facade_parvis.py`, appelé par `ile_cite.py`) : baies creusées, ombre découpée dans le creux, piles, archivoltes, bossages, mezzanine, corniches, entrée à sept arcades. OpenCities donnait des égouts trop bas ; cotes reprises sur photos.
+- **Commerces** (`commun/boutiques_notredame.py`) : la liste tient la place, le métier, la teinte et la clef ; `Numeros` de `commun/numeros.py` y est branché. Essayé avec une devanture provisoire à `rosace` : le relief sortait deux fois (`rendre(nom, False)`), d'où un scintillement et 3 340 triangles de trop ; `rendre(nom, True)`. Sans numéro, paquet identique (sha1).
+- **Triangles rendus** : appuis de la mezzanine, jours minces au soleil et chaînes allégés, 388 ; `perces` 1 (étages au-dessus du premier à plat), 1 075.
+- **Aire** : la tour est de l'Hôtel-Dieu, dessinée autrement qu'en v5, laissait un coin d'arrêt à plus de 1,2 m d'un dessin (2368,9 ; -288,4). Deux boîtes d'aire ne se joignent que si elles se recouvrent d'environ un mètre (chacune est rognée du corps du marcheur) : 0,2 m ne suffisait pas.
+- **Coût**, v5 puis v6 (`lieu.mjs`) : triangles 52 857 puis 54 382 (2 618 sous 57 000) ; appels 22 puis 23 ; octets 1 542 952 puis 1 577 704 ; textures 19,4 Mio, inchangées.
+- **Essais** : `t826-facades` (creux des 35 arcades au rayon, 16 devantures et leur store avec un témoin sans, table de `commerces.md`, branchement) ; les deux premiers échouent sur le paquet v5.
+- **Pas mesuré** : temps par image, iPhone, suites de rendu, vitest entier.
+
 ## T823 : `colonnade`, étape 1, volumes, lumière et sol (29 décembre)
 
 - Constructeur `commun/colonnade.py` sur `Brouillon` : faces rangées en trois lumières (soleil, ombre, creux) d'après le soleil du lieu et les ombres portées ; façade est entièrement à l'ombre l'après-midi, d'où des gains chauds. Un dessus de pierre à l'ombre prend la normale du mur : sinon il vire au bleu du ciel.
@@ -9885,6 +9895,15 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - `t824-pont` : six essais, qui tombent tous les six sur le paquet v4.
 - Temps par image non mesuré, iPhone non vérifié, aucune suite de rendu lancée.
 
+## T824 : `pontneuf`, étape 4, les arbres et la vie (29 décembre)
+
+- Paquet v5 à v6 : 45 981 à 50 771 triangles (+4 790), 24 à 27 appels, 1 094 000 à 1 170 296 octets (+76 296), textures inchangées (12,3 Mio). Le lot des arbres coûte six appels : le réverbère et la corbeille, peu nombreux, sont cuits dans les blocs au lieu d'être des copies.
+- `quai_vie.py` ne plantait que derrière un parapet ou sur un quai bas ; `lots` plante un rectangle du relevé à une hauteur. `ombrer` assombrit les sommets des sols nus sous ces arbres, d'où leur `pas` de 4,3 m (9 avant).
+- Défaut trouvé : `interp` borne une ligne à ses bouts. Un quai bas qui commence à x 1764 prenait, à x 1566-1720, les arbres du trottoir d'en face et les enfonçait de 5,15 m ; vu par `marche-corps` (houppier que l'on traverse), pas à l'image. Les arbres sont maintenant pris entre les bouts du mur. Reconstruits, `arts`, `orfevres` et `notredame` : `arts` et `notredame` sortent identiques ; `orfevres` diffère, mais au même octet près avec les scripts d'avant (cause hors de cette étape), sa version n'est donc pas touchée.
+- Essai `client/test/t824-arbres.test.mjs` : 7 cas, dont 5 échouent sur la v5 (ni arbre, ni banc, ni étal). Les deux autres ne la distinguent pas : personne d'enfoncé faute d'arbres, et la v5 avait déjà son compte de passants par endroit.
+- Appels et triangles à l'image, avant puis après, six vues : 45 à 51, 34 à 40, 55 à 63, 49 à 55, 75 à 82, 85 à 89 appels ; +3 700 à +11 400 triangles (la plus forte hausse sous les marronniers, 98 700 à 110 100).
+- Non vérifié : temps d'image, iPhone, passage du niveau de détail des arbres image par image (modèle et seuils de la place, inchangés).
+
 ## T825 : `orfevres`, étape 1, volumes, lumière et sol (29 décembre)
 
 - Nouveau : `commun/palais_cite.py` (`style.fleuve.cite` : Sainte-Chapelle, tourelle, perron, Notre-Dame lointaine). `fleuve.py` gagne `cite` et `masses[].toit`, facultatives. Pont par `ponts_pierre`, eau `z-seine`.
@@ -9931,6 +9950,17 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Paquets recuits en v1 (jamais publiés) : bijoux 290 372 octets, vêtements 370 396. Démonstrations dans les bornes.
 - Vu, non corrigé : `tennis` et `souliers` sans ouverture ; une pièce tournée de 180° sur une façade à l'ombre sort orangée.
 
+## T824 : l'eau vue du parapet, pour tous les lieux du fleuve (29 décembre)
+
+- Cause : ni la texture du paquet ni un moiré de mipmaps. `z-seine` dérivait d'`eau-bassin`, l'eau des fontaines : carte de pentes de quatre sinus répétée tous les 10 m, relue tous les 5,9 m, d'où les losanges ; matière éclairée renvoyant la carte d'environnement floue et bleue, d'où le bleu.
+- Correction côté client : `eauDuLieu` (`zones.ts`) donne à `z-seine` la matière `t38-seine` de la place ; `rives` (`sud.ts`) écrit les deux rives de chaque colonne dans les `uv`, inutilisés ; réglage de l'est dans `EAU_EST`. Aucun paquet touché.
+- Lectures de texture par pixel, comptées dans le source : environ 6 avant, 3 après. Aucun programme ni appel de plus.
+- Page : 4 646 194 octets avant, 4 647 908 après (+1 714 ; gzip +862).
+- Répétition (plus forte ressemblance de l'eau avec elle-même décalée de 4 à 40 m, 1 = trame parfaite) : 0,909 avant (à 15,0 m), 0,687 après. Neuf couples d'échelles mesurés ; deux premiers réglages, bons à l'œil, donnaient 0,834 et 0,775 et ont été écartés. Le meilleur couple mesuré (0,624) n'a pas été essayé à l'image.
+- Face au soleil : le premier réglage cassait la traînée en plaques blanches ; l'éclat suit maintenant à 0,7 le reflet de l'eau plate, et la traînée est continue.
+- Essai `t824-eau` : huit essais, qui tombent tous les huit sur les sources d'avant (surtout parce que les fonctions n'y existent pas ; le témoin de la trame mesure, lui, l'ancienne eau elle-même).
+- L'eau de `quai` et de `galerie`, déjà en ligne, change aussi. Devant la place et la nuit : mêmes formules (tout est pondéré par `vEst.x`, nul là-bas).
+- Non mesuré : temps par image. Non vérifié : iPhone, regression, nappes voisines superposées (B1296).
 ## T825 : `orfevres`, étape 2, façades (29 décembre)
 
 - Nouveau : `commun/facade_cite.py`, bâti sur `facade_dauphine.py` (dont `raccorder` est sorti, sans autre changement) et sur `boutiques_dauphine.Numeros`. Clés facultatives ajoutées à `fleuve.py` et `pont_pierre.py` (`docs/lieux/fiche.md`) ; `cite.tourelles` ôtée, plus personne ne s'en servait.
