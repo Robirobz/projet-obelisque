@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 2,
+  "version": 3,
   "constructeur": "invalides",
   "releve": {
    "bbox": [
@@ -175,5 +175,5 @@
    }
   }
  },
- "sha256": "c72897e85b46f41d057986f0c197b3b682fc26077987b214fc523be47bdc1aea"
+ "sha256": "cf3123cd0eaa10ee1e94f62d17fa07f2438fb4b47cd33a8e8415034aa9e302b4"
 }
