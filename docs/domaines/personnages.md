@@ -150,6 +150,7 @@ How a named character (`docs/personnages-memorables.md`; conduct: `comportements
 5. `son(geste, volume)`: called when a gesture starts within 14 m; a function of `audio.ts` with an optional delay (`tasse`).
 6. The lines come from `PHRASES` by themselves: painted at load by `bulle.ts`, 30 characters on two lines at most.
 7. Tests: copy `client/test/caracteres-allure.test.ts` (hand on the prop for several pedestrians, hands without a jump at 60 and 120 Hz, one gesture per number).
+8. Before pushing, run the guard tests that read the sources: `garde-boucle`, `jeu-domaines`, `hypot`, `motifs`, `t123` (order of `STATICS`), `t245-reprise`, `t390`, `t258`, `t295` and `sosies` (all in `client/test/`).
 
 **Decisions.**
 - **One plain mesh, `caracteres`, for every prop of everybody**, each vertex reading its matrix in a small float texture. Not a `SkinnedMesh`: the build strips Three's skinning code from the shaders (`performance.md`), so it draws nothing. Drawn up to 90 m (`OBJETS_D`, 4 m of margin), hidden when nobody placed anything. Its shadow is not cast.
