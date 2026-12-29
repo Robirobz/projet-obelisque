@@ -1,6 +1,7 @@
-"""T825, `style.fleuve.cite` : les volumes de l'île de la Cité que `masses` ne sait pas dire (docs/lieux/fiche.md, « Fleuve ») : la Sainte-Chapelle, le perron de la cour du Mai, et Notre-Dame en silhouette. Tout va dans le relief du lieu (`vcFlat`) : aucun appel ni programme de plus. Clés, en mètres du jeu :
+"""T825, `style.fleuve.cite` : les volumes de l'île de la Cité que `masses` ne sait pas dire (docs/lieux/fiche.md, « Fleuve ») : la Sainte-Chapelle, les piliers et le perron de la cour du Mai, Notre-Dame en silhouette. Tout va dans le relief du lieu (`vcFlat`), sauf la chapelle et les piliers : un appel, sur leur planche (`sainte_chapelle.py`). Clés, en mètres du jeu :
 
     chapelle {pose [x, y, cap]}                     milieu du nu ouest, cap de l'axe vers le chevet
+    piliers [{centre, cote, haut}]                  piliers sculptés de la grille (même fichier)
     perrons [{haut [[x, y], [x, y]], bas [[x, y], [x, y]], z, n}]   volée qui monte du sol à `z`
     notredame {pose [x, y, cap]}                    même repère que `cathedrale.py` ; à voir de loin seulement"""
 import math
@@ -8,9 +9,10 @@ import math
 import numpy as np
 
 from repere import Repere
+from sainte_chapelle import SOL, SainteChapelle
 from zones_outils import SLAB_H
 
-PIERRE, OMBRE, VITRAIL, ARDOISE, PLOMB, FLECHE = (222, 211, 188), (196, 184, 160), (62, 70, 92), (150, 154, 164), (142, 145, 146), (92, 92, 92)
+PIERRE, OMBRE, VITRAIL, PLOMB, FLECHE = (222, 211, 188), (196, 184, 160), (62, 70, 92), (142, 145, 146), (92, 92, 92)
 ton = lambda c, k: tuple(min(255.0, v * k) for v in c)
 
 
@@ -23,12 +25,13 @@ class Pose(Repere):
 
 class Cite:
     def __init__(self, FL):
-        self.FL, self.V = FL, FL.B.V; a, b = FL.l((0, 0)), FL.l((1, 0)); self.a = math.atan2(b[1] - a[1], b[0] - a[0])
+        self.FL, self.V, self.SC = FL, FL.B.V, SainteChapelle(FL); a, b = FL.l((0, 0)), FL.l((1, 0)); self.a = math.atan2(b[1] - a[1], b[0] - a[0])
 
     def repere(self, pose): return Pose(self.V, *self.FL.l(pose[:2]), self.a + math.radians(pose[2]))
 
     def dessiner(self, g):
         if 'chapelle' in g: self.chapelle(self.repere(g['chapelle']['pose']))
+        for p in g.get('piliers', []): self.SC.pilier(p)
         for p in g.get('perrons', []): self.perron(p)
         if 'notredame' in g: self.notredame(self.repere(g['notredame']['pose']))
 
@@ -46,34 +49,9 @@ class Cite:
 
     # --------------------------------------------------------------- Sainte-Chapelle : 36 m sur 17 avec ses contreforts, faîte 42,5, flèche 75,75
     def chapelle(self, R):
-        E, F, W, D = 30.0, 42.5, 5.8, 8.5; pas = 27.0 / 4
-        C = [(0, -W), *[(pas * i, -W) for i in range(1, 5)], (31.3, -4.5), (33.8, -1.7), (33.8, 1.7), (31.3, 4.5), *[(pas * i, W) for i in range(4, 0, -1)], (0, W)]
-        for a, b in zip(C, C[1:]):
-            l = math.dist(a, b); self.pan(R, a, b, 0, 0, E, PIERRE); self.pan(R, a, b, 0.25, 8.2, 8.9, ton(PIERRE, 1.04)); self.pan(R, a, b, 0.35, E - 1.2, E + 0.9, ton(PIERRE, 1.05))
-            self.lancette(R, a, b, l - 2.0, 10.0, 27.6); self.lancette(R, a, b, l * 0.5, 2.4, 7.2, c=(76, 78, 84))
-        # contreforts et pinacles : sur les flancs de travée en travée, puis en éventail au chevet
-        for i, (u, v) in enumerate(C[1:-1]):
-            if u <= 27.0: n = (0, -1 if v < 0 else 1)
-            else: l = math.hypot(u - 27.0, v); n = ((u - 27.0) / l, v / l)
-            t = (-n[1], n[0]); s = D - W if u <= 27.0 else 2.2; q = lambda d, e, z: (u + n[0] * d + t[0] * e, v + n[1] * d + t[1] * e, z)
-            for e in (-0.5, 0.5): R.plan([q(0, e, 0), q(s, e, 0), q(s, e, 26.5), q(0, e, 29.5)], ton(PIERRE, 0.95), (t[0] * e, t[1] * e, 0))
-            R.plan([q(s, -0.5, 0), q(s, 0.5, 0), q(s, 0.5, 26.5), q(s, -0.5, 26.5)], PIERRE, (*n, 0)); R.plan([q(s, -0.5, 26.5), q(s, 0.5, 26.5), q(0, 0.5, 29.5), q(0, -0.5, 29.5)], ton(PIERRE, 1.03), (*n, 1))
-            m = q(s - 0.75, 0, 0); self.tour(R, m[0], m[1], 0.72, 0.6, 26.0, 30.6, 4, PIERRE); self.tour(R, m[0], m[1], 0.8, 0.0, 30.6, 35.0, 4, OMBRE)
-        # comble : deux longs pans, puis les pans rayonnants du chevet
-        for s in (-1, 1): R.plan([(0.3, s * W, E), (27.0, s * W, E), (27.0, 0, F), (0.3, 0, F)], ARDOISE, (0, s, 0.5))
-        for a, b in zip(C[4:10], C[5:10]): R.plan([(*a, E), (*b, E), (27.0, 0, F)], ARDOISE, ((a[0] + b[0]) / 2 - 27.0, (a[1] + b[1]) / 2, 3.0))
-        R.bloc(0.3, -0.18, 27.0, 0.18, F - 0.2, F + 0.35, PLOMB, 'hsn')
-        # face ouest : pignon, rose, deux tourelles, porche à deux étages
-        R.plan([(0, -W, 0), (0, W, 0), (0, W, E), (0, 0, F + 0.8), (0, -W, E)], PIERRE, (-1, 0, 0)); R.plan([(-0.1, 4.5 * math.cos(math.pi * i / 8), 24.0 + 4.5 * math.sin(math.pi * i / 8)) for i in range(16)], VITRAIL, (-1, 0, 0))
-        for s in (-1, 1): self.tour(R, 0.6, s * 6.4, 1.7, 1.6, 0, 39.0, 8, PIERRE); self.tour(R, 0.6, s * 6.4, 1.85, 0.0, 39.0, 46.0, 8, OMBRE)
-        R.bloc(-5.0, -7.4, 0, 7.4, 0, 15.0, PIERRE, 'hsno')
-        for z0, z1 in ((0.2, 6.4), (8.2, 13.6)): self.lancette(R, (-5.0, 3.6), (-5.0, -3.6), 5.2, z0, z1, 0.1, (84, 78, 72))
-        # flèche : souche carrée, étage ajouré, huit pinacles, aiguille à huit pans
-        u = 21.3; self.tour(R, u, 0, 1.9, 1.7, 40.0, 45.5, 8, FLECHE); self.tour(R, u, 0, 1.15, 1.15, 45.5, 51.0, 8, ton(FLECHE, 0.55)); self.tour(R, u, 0, 1.9, 1.9, 50.4, 51.3, 8, FLECHE)
-        for i in range(8):
-            a = math.pi * (i + 0.5) / 4; x, y = u + 1.6 * math.cos(a), 1.6 * math.sin(a); self.tour(R, x, y, 0.2, 0.2, 45.5, 50.6, 4, FLECHE)
-            if i % 2: self.tour(R, x, y, 0.36, 0.0, 51.2, 56.0, 4, FLECHE)
-        self.tour(R, u, 0, 1.45, 0.62, 51.3, 64.0, 8, FLECHE); self.tour(R, u, 0, 0.8, 0.8, 63.8, 64.3, 8, FLECHE); self.tour(R, u, 0, 0.62, 0.0, 64.3, 75.75, 6, FLECHE)
+        """Le bas, que rien ne laisse voir, en murs nus ; au-dessus, le relief peint de `sainte_chapelle.py`."""
+        self.SC.chapelle(R); C = self.SC.C
+        for a, b in zip(C, C[1:] + C[:1]): self.pan(R, a, b, 0, 0, SOL, PIERRE)
         self.FL.B.ombre_poly([R.p(*q) for q in ((-5, -8), (30, -8), (35, 0), (30, 8), (-5, 8))], 36.0)
 
     def perron(self, g):
