@@ -9744,6 +9744,16 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 
 - `t715-murs` : l'aire agrandie touche une maison d'`arts` v2 (44 points). `arts` rebâti ici l'ôte (essayé, 3/3 sans le cas, paquet non gardé : autre agent) ; cas connu en attendant.
 
+## T823 : `colonnade`, étape 2, la façade de la Colonnade du Louvre (29 décembre)
+
+- Mesures lues sur trois photos Panoramax redressées (regardées, jamais copiées) ; colonnes comptées : 14 par galerie, 8 à l'avant-corps, 2 par pavillon. Détail et sources : `docs/details-colonnade.md`.
+- Géométrie dans `commun/colonnade_palais.py`, peinture dans `commun/colonnade_pierre.py`. Feuille du lieu portée de 1024 × 512 à 1024 × 1024 plutôt qu'une seconde feuille : aucun appel de plus.
+- Piège : `Champ` rend ses images la rangée du haut en premier, la feuille veut celle du bas. Trois rondes de captures ont montré un disque noir au-dessus de l'arc et des portes doubles avant de le voir : tous les morceaux étaient à l'envers. `rendu()` les retourne.
+- Piège : `Brouillon` pose un attribut `profil` qui cachait la méthode du même nom ; elle s'appelle `moulure`.
+- `marche-mur-invisible` : 10 cases dans le creux de l'avant-corps, l'aire étant plus étroite que lui ; deux boîtes d'aire ajoutées, 0 case.
+- Pixels isolés clairs ou colorés sur les façades à deux pixels par point : une doublure de pierre derrière les murs n'y change rien (ôtée) ; la v3 en avait autant ou plus aux mêmes vues (15 et 39 contre 12 et 1). Cause non trouvée, B1227.
+- Avant, après (`lieu.mjs`) : octets 884 476 puis 1 128 820 ; triangles 20 110 puis 27 822 ; appels 19 et 19 ; textures 16,9 puis 19,7 Mio (70 puis 82 %). Vue entière de face : 73 appels avant et après. Temps par image non mesuré, iPhone non vérifié.
+
 ## T822 : `arts`, étape 1, volumes, lumière et sol (29 décembre)
 
 - `commun/fleuve.py` (nouveau) et des crochets dans `brouillon.py`, actifs seulement avec `style.fleuve`. Preuve : `colonnade` et `pontneuf` rebâtis avec l'ancien puis le nouveau `brouillon.py`, mêmes octets ; `orfevres` rebâti, identique au dépôt. Aucun lieu en jeu n'a été rebâti (relevés bruts absents).

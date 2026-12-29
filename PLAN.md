@@ -25,7 +25,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|---|---|
 | T821 | Louvre to Notre-Dame (owner, 29 Dec: "mapper depuis le Louvre jusqu'à l'église Notre-Dame de Paris"): five chained places, by car along the quay, on foot from the cour Carrée. One PR per place, west to east | doing | orchestrator | Rows `rue:` below. Notre-Dame is 2,490 m from the obelisk (limit 3,500); `ZONES_PROTO` 16 needed, so closed online until the server is redeployed by hand ; raccord : `galerie-mur` à couper (arts rétrécie), porte et `carrefour` de `colonnade` à poser |
 | T822 | `arts`: quai François-Mitterrand, pont des Arts | review | builder | étape 1 faite, hors jeu ; état, limites, reste : `details-arts.md` |
-| T823 | `colonnade`: survey and draft (Colonnade, place du Louvre) | review | builder | hors jeu ; étape 1 faite (volumes, fossé, sol), hauteurs supposées ; reste colonnes, façades, notables, fond sud, raccord |
+| T823 | `colonnade`: survey and draft (Colonnade, place du Louvre) | review | builder | hors jeu ; étapes 1 (volumes, fossé, sol) et 2 faites : façade de la Colonnade (40 colonnes, fronton, baies en creux, balustrade), v4 à 54 % des octets, 82 % des textures ; reste église, mairie, beffroi, boutiques, arbres, fond sud, raccord ; temps par image non mesuré |
 | T824 | `pontneuf`: survey and draft (quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine) | doing | builder | relevé fait, brouillon hors jeu ; reste volumes, façades, notables, raccord  Square du Vert-Galant : option B (owner, 29 Dec), vu du parapet, non praticable |
 | T825 | `orfevres`: survey and draft (quai des Orfèvres, Palais, Sainte-Chapelle) | doing | builder | relevé fait, brouillon hors jeu ; reste volumes, façades, notables, raccord |
 | T826 | `notredame`: survey and draft (parvis et cathédrale) | review | builder | étape 1 faite (volumes, lumière, sol), v3, `horsJeu` ; reste portails, roses, statues, arbres, boutiques, quai sud, raccord |
@@ -321,3 +321,4 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1156 | (T702) `georgev` seen from the Étoile (`repli-*`): add lamps and car silhouettes (`silhouettes`) | todo |
 | B1159 | (T702) Étoile: low arcaded building with a flat brown roof panel seen from (-2035; -34) heading 341°, left of the hôtel | todo |
 | B1221 | (T822) quais de `galerie`, `quai` sans joints (`aLocal`) | todo |
+| B1227 | (T823) `colonnade`: isolated bright, red or cyan pixels on façades at 2x, already in v3 (15 and 39 pixels in two views, 12 and 1 in v4); not cracks (a backing wall changed nothing), cause not found | todo |
