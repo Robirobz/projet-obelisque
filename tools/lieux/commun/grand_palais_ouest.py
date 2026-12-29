@@ -139,7 +139,7 @@ class Pan:
         self.s(m - 0.25, m + 0.25, 0.42, zs + r, zs + r + 0.9, CLAIRE); self.s(m - 1.2, m + 1.2, 0.36, zb - 0.3, zb, CLAIRE, 'hbn')
 
     def plat(self, n):
-        """Où personne ne va : la même ordonnance, à plat, dix triangles par travée."""
+        """Où personne ne va : la même ordonnance, à plat, une dizaine de triangles par travée."""
         h, l = self.h, self.L / n; self.f(0, self.L, 2.2, 2.6, 0.04, CLAIRE); self.f(0, self.L, h - 2.5, h - 2.1, 0.06, CLAIRE); self.tour(0.1, h, h + 1.25, PIERRE, 'n', 0.8)
         for i in range(n):
             m, w = (i + 0.5) * l, min(1.5, 0.24 * l); self.f(i * l - 0.5 if i else 0, i * l + 0.5, 2.6, h - 2.5, LISTEL, CLAIRE)
