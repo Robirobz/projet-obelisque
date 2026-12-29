@@ -10,7 +10,7 @@ const ENTRE = l => `ne se touchent pas, le mur part quand ${l}, entre les deux, 
 const CONNUS = {
   // voisins directs : à corriger, un lieu à la fois
   'opera > garnier': [221, 'à corriger : loin-fayette-volumes dans la rue'], 'opera > fayette': [18, 'à corriger : murs de l\'angle, trois mètres'],
-  'fayette > garnier': [319, 'à corriger : murs de fayette au bord de la place Diaghilev (161 avant B961 : mêmes murs, mêmes places ; les baies posées à 3 cm devant se comptent une seconde fois)'], 'louvre > galerie': [245, 'à corriger : mur de fond du guichet (244 avant B1066 : la voûte va 0,5 m plus loin, jusqu\'à l\'arche du quai)'],
+  'fayette > garnier': [319, 'même mur qu\'avant B961 (161), recompté : baies posées à 3 cm devant et découpe plus fine ; jamais montré ensemble en jeu, les deux lieux sont enfants d\'opera'], 'louvre > galerie': [245, 'à corriger : mur de fond du guichet (244 avant B1066 : la voûte va 0,5 m plus loin, jusqu\'à l\'arche du quai)'],
   'pepiniere > malesherbes': [127, 'à corriger : murs au croisement'], 'haussmann > havre': [24, 'loin-augustin-mur, vu du boulevard à 611 pixels au plus : gardé'],
   'havre > augustin': [206, 'fond de la rue vu de havre à environ 1 000 pixels : gardé'], 'augustin > havre': [728, 'à corriger : murs d\'augustin rue de la Pépinière'],
   // `paix` est fermé (`horsJeu`) : la façade qui ferme la rue derrière sa porte doit rester debout jusqu'au raccord (B1085), qui l'ôtera
