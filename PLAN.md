@@ -25,8 +25,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
+| T744 | HD shop fronts: retry after a failure, withdrawn when the phone struggles, loaded while running (`devantures-hd.md`). Not tried on an iPhone | review | builder-gameplay | T741 |
 | T741 | HD shop fronts: inside shared by trade, downloaded once (owner, 29 Dec; `devantures-hd.md`). Paulo as bakery pack plus own outside, same photos. On the branch. Left: fresh-eyes review, iPhone, frame time | review | builder-devanture | T736 |
-| T744 | HD shop fronts: network and slow-phone recovery, load while running (B1089, B1090; `devantures-hd.md`) | doing | builder-gameplay | T741 |
 | T742 | HD bakery 2: Paulo of `malesherbes`, own outside, trade pack unchanged, 5,987 triangles, 78,184 bytes. On the branch. Left: fresh-eyes review, iPhone | review | builder-devanture | T741 |
 | T745 | HD bakery 3: another name, own outside, trade pack as is, on a sunlit side (B1087) | doing | builder-devanture | T742 |
 | T750 | HD restaurant: second shared inside (`devantures-hd.md`) | doing | builder-interieur | T741 |

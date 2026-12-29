@@ -2,11 +2,11 @@
 // sur le carrefour d'essai de t582-essai.mjs, puis les paquets publiés.
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
-import { deflateSync, inflateSync } from 'node:zlib';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three';
 
 vi.mock('../../shared/lieux/metiers', async original => { const m = await original(); return { ...m, METIERS: { ...m.METIERS, essai: 1, autre: 1 } }; });
+vi.mock('../src/zones/pres', async original => (await import('./reprises-essai.mjs')).suivre(await original()));
 vi.mock('../../shared/lieux', async original => {
   const { avecEssais } = await import('./t582-essai.mjs'), un = { x: -13, nx: 1, ny: 0, demi: 4, version: 1 };
   // `a` et `b` voisines, même métier ; `seule` sans métier ; `c`, même métier, et `d`, un autre, au bout de la rue
@@ -14,7 +14,8 @@ vi.mock('../../shared/lieux', async original => {
   return { LIEUX: avecEssais((await original()).LIEUX).map(z => (z.nom === 'essai-t' ? { ...z, pres } : z)) };
 });
 import { ESSAIS } from './t582-essai.mjs';
-import { paquetEssai } from './chaine-essai.mjs';
+import { adresseEssai, metierEssai, paquetEssai } from './chaine-essai.mjs';
+import { oublierEchecs } from './reprises-essai.mjs';
 import { stepClosures } from '@shared/world';
 import { METIERS } from '../../shared/lieux/metiers';
 import { nomPaquet, paquetMetier, paquetPres, PRES, rangEn, ZONES } from '@shared/zones';
@@ -26,8 +27,8 @@ const Mio = 1048576, DT = 1 / 60;
 const jusqua = it => { let n = 0; for (;;) { const r = it.next(); if (r.done) return [r.value, n]; n++; } };
 
 describe('T741 : la mémoire, sans rendu', () => {
-  const un = (d, o = {}) => ({ d, etat: 'prete', montree: false, ordre: '', voulue: false, octets: 5 * Mio, metier: null, ...o });
-  const metier = (o = {}) => ({ octets: 2 * Mio, gens: { size: 0 }, vu: 0, ordre: '', ...o });
+  const un = (d, o = {}) => ({ d, etat: 'prete', montree: false, ordre: '', voulue: false, octets: 5 * Mio, metier: null, echecs: 0, attente: 0, absente: false, ...o });
+  const metier = (o = {}) => ({ octets: 2 * Mio, gens: { size: 0 }, vu: 0, ordre: '', echecs: 0, attente: 0, absente: false, ...o });
   it('la borne : trois montrées et une qui arrive y tiennent', () => {
     // au pire, 18 000 sommets de 32 octets et leurs indices, dans le jeu et dans la carte
     const pire = PRES.TEXTURES + 2 * (PRES.TRIANGLES * 3 * (32 + 2));
@@ -97,21 +98,7 @@ describe('T741 : la pose des pièces', () => {
   });
 });
 
-/** Un paquet d'essai dont le JSON est retouché. */
-const retoucher = (b64, f) => {
-  const b = inflateSync(Buffer.from(b64, 'base64').subarray(4)), lj = b.readUInt32LE(4), doc = JSON.parse(b.subarray(8, 8 + lj)); f(doc);
-  let j = Buffer.from(JSON.stringify(doc)); while (j.length % 4) j = Buffer.concat([j, Buffer.from(' ')]);
-  const tete = Buffer.from(b.subarray(0, 8)), n = Buffer.alloc(4); tete.writeUInt32LE(j.length, 4); const brut = Buffer.concat([tete, j, b.subarray(8 + lj)]); n.writeUInt32LE(brut.length);
-  return Buffer.concat([n, deflateSync(brut)]).toString('base64');
-};
 const T = ZONES.findIndex(z => z.nom === 'essai-t'), fichier = cle => `essai-t-pres-${cle}-v1.txt`, METIER = 'metier-essai-v1.txt', AUTRE = 'metier-autre-v1.txt';
-const POSES = [['pain', 2, -1, 0.5, 0], ['panier', 5, -1, 0.5, 30], ['pain', 6, -2, 0.5, 0]];
-const metierEssai = (nom, f = () => {}) => retoucher(paquetEssai({ nom: `metier-${nom}`, version: 1, aire: [] }, [], 'vcFlatP', 2, { pieces: [['pain', 0, 0], ['panier', 0, 0]] }), d => {
-  for (const m of d.mailles) { m.modele = true; m.mat = `four-${nom}`; } d.mats = [{ nom: `four-${nom}`, base: 'vcFlatP', tex: { map: 'image0', alphaMap: 'image1' } }]; f(d);
-});
-const adresseEssai = (p, f = () => {}) => retoucher(paquetEssai({ nom: `essai-t-pres-${p.cle}`, version: 1, aire: [] }, [], 'vcFlatP', 0, { pieces: [['mur', p.x, p.y], ['vitre', p.x, p.y], ...p.metier ? [['salle', p.x, p.y]] : []], feuilles: 2 }), d => {
-  if (p.metier) { d.mailles[2].mat = `four-${p.metier}`; d.metier = { nom: p.metier, version: 1 }; d.pieces = POSES; } f(d);
-});
 
 describe('T741 : dans le moteur', () => {
   const camera = new THREE.PerspectiveCamera(140), demandes = [], abandons = [], jetees = new Set(), images = [], memoire = { ...PRES };
@@ -138,7 +125,7 @@ describe('T741 : dans le moteur', () => {
     brancherZones({ scene, renderer: { initTexture(x) { envois++; expect(x.image).toBeTruthy(); if (x.image.close) expect(x.image.ferme).toBe(false); }, compileAsync: async () => {} }, camera, veille: () => {} });
   });
   afterAll(() => { Object.assign(PRES, memoire); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
-  beforeEach(async () => { Object.assign(PRES, memoire); retards = {}; contenus = {}; presZones(true); await sortir(); PRES.RESERVE = 0; await rester(-60, -100, 0.1); Object.assign(PRES, memoire); demandes.length = abandons.length = images.length = 0; jetees.clear(); pire = 0; });
+  beforeEach(async () => { Object.assign(PRES, memoire); oublierEchecs(); retards = {}; contenus = {}; presZones(true); await sortir(); PRES.RESERVE = 0; await rester(-60, -100, 0.1); Object.assign(PRES, memoire); demandes.length = abandons.length = images.length = 0; jetees.clear(); pire = 0; });
 
   const souffler = async () => { for (let i = 0; i < 3; i++) await new Promise(r => setImmediate(r)); };
   const E = () => etatZones()[T], P = cle => E().pres.find(p => p.cle === cle), nb = nom => demandes.filter(n => n === nom).length;
@@ -180,8 +167,9 @@ describe('T741 : dans le moteur', () => {
   it('métier absent, d\'une autre version, sans la pièce demandée, ou illisible : la simple reste, la voisine sans métier se charge', async () => {
     for (const [nom, c] of [['absent', null], ['version', metierEssai('essai', d => { d.version = 2; })], ['pièce', metierEssai('essai', d => { d.mailles[1].nom = 'brioche'; })], ['illisible', 'AAAA'], ['dessiné seul', metierEssai('essai', d => { d.mailles[0].modele = false; })]]) {
       contenus[METIER] = c; await entrer(); await aller(-5, 752); await rester(-5, 752, 4);
-      for (const cle of ['a', 'b']) { expect(P(cle), nom).toMatchObject({ etat: 'echec', montree: false, appels: 0, octets: 0 }); expect(P(cle).raison, nom).not.toBe(''); expect(simple(cle)).toBe(true); }
-      expect(P('seule').montree, nom).toBe(true); await sortir();
+      // l'échec est au métier : la seconde ne le redemande pas (T744) ; une pièce qui manque, à chaque adresse qui la pose
+      for (const [cle, etat] of [['a', 'echec'], ['b', nom === 'pièce' ? 'echec' : 'repos']]) { expect(P(cle), nom).toMatchObject({ etat, montree: false, appels: 0, octets: 0 }); expect(simple(cle)).toBe(true); } expect(P('a').raison, nom).not.toBe('');
+      expect(P('seule').montree, nom).toBe(true); await sortir(); oublierEchecs();
     }
   });
   it('une adresse faite pour une autre version du métier est refusée', async () => {

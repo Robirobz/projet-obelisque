@@ -40,18 +40,18 @@ function droitsJeu(): Droits {
   return droits(ETAT, DROITS);
 }
 
-/** Un pas de simulation : `s` mon joueur (à pied ou sa voiture ; `roule` : il conduit une voiture, T625), `t` l'horloge du jeu en secondes. */
+/** Un pas de simulation : `s` mon joueur (à pied ou sa voiture ; `roule` : il conduit une voiture, T625 ; `pied` : ses jambes seules l'avancent, T744), `t` l'horloge du jeu en secondes. */
 const RIEN: ArrayLike<number> = [];
 /** `occupee(s, t, force)` : ce qui reste de mobile dans la zone (jeu/zones-mobiles.ts ; donné par le pas, ce fichier n'importe pas le monde simulé). */
-export function stepZones(s: { x: number; y: number; vx: number; vy: number }, t: number, occupee: (s: { x: number; y: number }, t: number, force: boolean) => ArrayLike<number>, roule = false): void {
+export function stepZones(s: { x: number; y: number; vx: number; vy: number }, t: number, occupee: (s: { x: number; y: number }, t: number, force: boolean) => ArrayLike<number>, roule = false, pied = false): void {
   if (!branchees) return;
   // T721 : pendant une téléportation, les zones suivent le lieu visé et non mon corps, resté au départ sous l'écran noir
-  if (cible) { s = cible; roule = false; }
+  if (cible) { s = cible; roule = pied = false; }
   // T193 : recul de mon joueur hors de la place ; nul sur la place et dans les autres mondes (rien n'y est retiré)
   VUE.recul = GEL.ailleurs || !loin ? 0 : reculDe(s.x, s.y);
   VUE.autos = VUE.recul > 0 ? reculDe(s.x, 0) : 0; VUE.x = s.x; VUE.y = s.y;
   const d = droitsJeu();
-  pasZones(t, s.x, s.y, s.vx, s.vy, d.peutCharger, d.doitFermer, AIRES.length > 0 ? occupee(s, t, d.doitFermer) : RIEN, net.online ? net.niveauZones : Infinity, roule);
+  pasZones(t, s.x, s.y, s.vx, s.vy, d.peutCharger, d.doitFermer, AIRES.length > 0 ? occupee(s, t, d.doitFermer) : RIEN, net.online ? net.niveauZones : Infinity, roule, pied);
 }
 const AUCUNE: readonly PorteBarree[] = [];
 /** T550 : les barrières de chargement fermées devant mon joueur (shared/portes.ts), aucune dans les autres mondes. */

@@ -9058,3 +9058,22 @@ Mode d'emploi et chiffres : `docs/lieux/devantures-hd.md`, « Une seconde boulan
 **Essais.** 4 dans `t742-paulo-malesherbes.test.mjs` ; cinq altérations essayées (pièce devant la porte, vitrine vidée, coupe retirée, ligne du catalogue retirée, paquet de la rue du Havre mis à sa place), chacune en fait échouer.
 
 Non vérifié : iPhone, nuit, temps d'image, paquet absent pour cette boutique (seule la HD éteinte a été vue). Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.
+## T744 : devantures HD, reprises, téléphone qui peine, joueur qui court (29 déc., builder-gameplay)
+
+**Règles et délais** : `docs/lieux/devantures-hd.md`, « Moteur ». Ici, le pourquoi et les mesures.
+
+**Reprises.** `Reprise { echecs, attente, absente }` est porté par la devanture (`Proche`) et par le métier (`Partage`) : chacun paie son propre échec. Les secondes comptées sont celles du jeu, comme pour les lieux : un onglet endormi ne consomme pas le délai. `Refus` (`zones.ts`) marque ce qu'une nouvelle demande ne changera pas : 4xx sauf 408 et 429, poids au-delà du plafond, contenu refusé après un transfert intact. Une copie du cache qui échoue est effacée et redemandée au réseau. « Trop long » est compté à celui des deux paquets qui n'est pas arrivé.
+
+**Peine.** Signal : `!peutCharger && !doitFermer`, soit la finesse au minimum. 10 s et pas moins : le garde-fou peut rester environ 9 s au minimum pendant qu'il allège l'ombre et la foule, puis remonter seul. La peine ne se compte que si une devanture ou un métier tient de la mémoire : sinon il n'y a rien à rendre. L'attente avant retour double à chaque retrait, sans plafond : sur un téléphone que les devantures mêmes font peiner, elles reviennent de plus en plus rarement au lieu de battre.
+
+**À pied.** `surMesJambes` est lu à chaque pas et vaut faux pendant un voyage (`jeu/teleport.ts`). La règle reçoit alors une vitesse nulle : `reglerPres` n'a pas de cas à part.
+
+**Essais.** `t744-reprises-hd` (20), `t744-jambes` (6), `t744-paquets-reels` (1 : les paquets de Havre et leur métier, lus et montrés par le vrai moteur). `reprises-essai.mjs` efface les échecs entre deux essais, puisqu'ils survivent maintenant à l'éloignement. 39 lignes de `pres.ts` et `zones.ts` retirées ou inversées une à une : chacune fait échouer au moins un essai ; six passaient d'abord inaperçues, d'où cinq essais de plus (échecs effacés par un succès, fermeture forcée, copie gardée).
+
+**Page** : 4 356 998 octets avant, 4 358 639 après (+ 1 641), deux constructions de cette passe. Aucun matériau, maillage ni texture de plus.
+
+**Limites.** Un 404 vaut pour la partie : recharger la page l'efface. Un téléphone lent mais net (ce ne sont pas les pixels qui le freinent) n'est pas compté comme en peine. Rien essayé sur un iPhone.
+
+**Vu dans le jeu** (rendu logiciel, une course au clavier rue du Havre, 10 m/s) : les trois devantures se chargent et se montrent sans que le joueur ralentisse.
+
+Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.
