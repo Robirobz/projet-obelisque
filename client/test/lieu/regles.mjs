@@ -296,7 +296,8 @@ function murs(cat, listes) {
 function raccord(k) {
   const { cat, paquet } = k;
   const hub = murs(cat, place().filter(p => cat.remplace.includes(p.nom)).map(p => [p.geo.attributes.position.array, p.geo.index?.array]));
-  const zone = murs(cat, paquet.mailles.filter(m => !m.modele).map(m => [m.att.position.a, m.idx]));
+  // T701b : un rideau d'arbres taillés (`z-feuilles`, `z-loin-…-feuilles`) est haut, droit et long comme un mur, sans en être un
+  const zone = murs(cat, paquet.mailles.filter(m => !m.modele && !/feuilles/.test(m.mat)).map(m => [m.att.position.a, m.idx]));
   const ecarts = [];
   for (const [cle, a] of hub) {
     const b = zone.get(cle); if (!b) continue;

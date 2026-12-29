@@ -49,4 +49,31 @@ let suite = 0, pire = 0; for (let x = -820; x < -640; x++) { suite = vides.inclu
       for (const y of v) expect(cadres.filter(t => Math.abs(bas(t) - za) < 0.02 && Math.abs(haut(t) - zb) < 0.02 && Math.abs(Math.abs(milieu(t)[1] - y) - 0.67) < 0.12).length, `jambages en y ${y}`).toBe(4);
     }
   });
+
+  // T701b : les vues lointaines des voisins. Ces cas tombent sur rondpoint v14, champs v13 et elysees v13.
+  const lire = m => { const p = m.att.position.a, L = []; for (let k = 0; k < m.idx.length; k += 3) L.push([0, 1, 2].map(j => { const i = m.idx[k + j] * 3; return [p[i], -p[i + 2], p[i + 1]]; })); return L; };
+  const aire2 = t => Math.hypot((t[1][1] - t[0][1]) * (t[2][2] - t[0][2]) - (t[1][2] - t[0][2]) * (t[2][1] - t[0][1]), (t[1][2] - t[0][2]) * (t[2][0] - t[0][0]) - (t[1][0] - t[0][0]) * (t[2][2] - t[0][2]), (t[1][0] - t[0][0]) * (t[2][1] - t[0][1]) - (t[1][1] - t[0][1]) * (t[2][0] - t[0][0]));
+  it('le relief du Grand Palais est dans la vue de `champs` : les mêmes triangles, au moins 80 % d’entre eux', async () => {
+    const vrai = (await charger('champs')).paquet.mailles.find(m => m.nom === 'champs-palais-ouest'), cle = t => t.map(v => v.map(c => Math.round(c * 64)).join()).sort().join(' ');
+    const ici = new Set(de(/^repli-volumes$/).map(cle)), V = lire(vrai);
+    expect(V.length).toBeGreaterThan(2000); expect(V.filter(t => ici.has(cle(t))).length / V.length).toBeGreaterThan(0.8);
+  });
+
+  it.each([['champs', 'loin-rondpoint-sol'], ['elysees', 'repli-sol']])('porte fermée, le sol du Rond-Point continue derrière la barrière de `%s` : la feuille entière, au niveau du sol', async (nom, sol) => {
+    const T = lire((await charger(nom)).paquet.mailles.find(m => m.nom === sol)).filter(t => t.every(v => Math.abs(v[2]) < 0.005));
+    // le cadre du Rond-Point : 400 m sur 260
+    expect(T.reduce((s, t) => s + aire2(t) / 2, 0)).toBeGreaterThan(400 * 260 * 0.98);
+  });
+
+  it('le pied d’une haie est le sol d’à côté, un peu plus sombre, pas une bande de terre brune', () => {
+    // la feuille de sol lue le long de la haie du bord nord (y 130,3) et 1,8 m devant ; une dalle dit où une place du jeu tombe sur la feuille
+    const m = P.mailles.find(q => q.nom === 'rondpoint-sol'), p = m.att.position.a, uv = m.att.uv.a, D = [];
+    for (let i = 0; i < p.length / 3; i++) if (Math.abs(p[i * 3 + 1] - 0.1) < 0.005) D.push([p[i * 3], -p[i * 3 + 2], uv[i * 2], uv[i * 2 + 1]]);
+    // u suit y, v suit x : une droite entre les deux sommets les plus éloignés
+    const droite = (k, c) => { const L = [...D].sort((a, b) => a[k] - b[k]), a = L[0], b = L.at(-1); return q => a[c] + (b[c] - a[c]) * (q - a[k]) / (b[k] - a[k]); }, u = droite(1, 2), v = droite(0, 3);
+    const lire1 = (nom, c, y) => { const t = P.tex.find(q => q.nom === nom); let s = 0, n = 0; for (let x = -840; x < -755; x += 0.5) { const a = Math.floor((u(y) % 1) * t.l), b = Math.floor((v(x) % 1) * t.h); s += t.data[(b * t.l + a) * t.c + c]; n++; } return s / n; };
+    // mesuré : 0,82 et 2 points de teinte ; la terre de la v14, 0,74 et 11 points
+    expect(lire1('sol', 0, 130.3) / lire1('sol', 0, 128.5)).toBeGreaterThan(0.78); expect(lire1('sol', 0, 130.3) / lire1('sol', 0, 128.5)).toBeLessThan(0.9);
+    expect(Math.abs(lire1('sol-c', 1, 130.3) - lire1('sol-c', 1, 128.5))).toBeLessThan(6);
+  });
 });

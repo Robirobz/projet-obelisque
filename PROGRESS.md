@@ -9601,3 +9601,11 @@ Paquet v17 ; détail et mesures : `docs/lieux/fayette.md`, dernière section.
 - Record : tour chronométré en secondes conduites (le saut d'horloge de `caler` faisait un `trou`) ; relecture bornée en latéral (156 m/s²) et en mètres au-dessus de 57,1 m/s (171 m par tour). Mesuré : un tracé forgé à 57 m/s au milieu (67,0 s) ou 60 m/s à la corde (62,9 s) passe encore.
 - Chaque correctif retiré à son tour fait rougir les tests (serveur 6, session 7, chrono 2, relecture 3).
 - Non fait : suite navigateur, `multi`, essai sur iPhone ; serveur à redéployer.
+
+## T701b : vues lointaines de `champs`, `rondpoint` et `elysees` d'accord (29 déc.)
+
+- Paquets : `rondpoint` v15, `champs` v14, `elysees` v14, bâtis jusqu'au point fixe depuis les relevés de T701, T703 et T702 (jamais des données fraîches).
+- `rondpoint` : arrondir et trier le relief laissait encore le paquet à 2 097 468 octets, 316 de trop. Réunir les sommets identiques, sans rien arrondir, donne 2 090 232.
+- À 316 octets au-dessus du plafond, `npm run raccord` disait seulement « jamais ouvert » : le jeu refuse un paquet trop lourd. Lire les budgets d'abord.
+- Sol absent derrière les portes fermées : les paquets publiés n'en portaient que 4 triangles, les bandes de T688. Aucun contrôle ne le voyait ; `t701-allees.test.mjs` mesure maintenant sa surface.
+- Portes : `npm run raccord` bon pour champs-rondpoint, rondpoint-elysees (17 contrôles chacun) et elysees-georgev (16, `--sans-bati`). Regardé porte fermée et ouverte aux mêmes poses, en rendu logiciel. Non mesuré : temps d'image, iPhone, nuit.

@@ -5,6 +5,7 @@ docs/details-rondpoint.md. Constructeur `rondpoint`."""
 import json
 import math
 import os
+import zlib
 
 import numpy as np
 
@@ -26,10 +27,11 @@ import vue_lointaine as VL
 from jardin import massif_solide
 from repere import Repere, dedans
 from sol_jardin import GRAIN_SABLE
-from zones_outils import ReliefRenvoi, trancher
+from zones_outils import Maille, ReliefRenvoi, trancher
 
 MARIGNY, THEATRE, CIRQUE = (-638.0, 84.0), (-782.0, -101.0), (-709.0, 87.0)       # un point dans chaque emprise du relevé
 GRAND_PALAIS = (-640.0, -120.0)                                                      # T684 : son aile nord-ouest est dessinée par `champs` ; des immeubles posés sur son emprise la dépassaient
+PALAIS_VISE = (-645, -95), (-700, -125), (-700, -200)                                # T701b : son angle nord-ouest, ce qu'on y regarde depuis les jardins
 PIERRE = (208, 198, 176)
 COEUR, PIED = (38, 58, 30), 0.012                                                # T701 : le coeur d'une haie, derrière ses feuilles ; son pied, au-dessus de ce que la caméra n'efface jamais (`DEVANT.ras`, 8 mm)
 SABLE = (1.02, 0.95, 0.83)                                                          # T701 : la teinte du stabilisé, en produit sur le ton des dalles
@@ -40,6 +42,16 @@ def construire(nom, fiche):
     f = os.path.join(B.DONNEES, nom + '.json')
     if not os.path.exists(f): raise SystemExit('relevé absent : python3 tools/lieux/lieu.py %s --releve' % nom)
     sim, vie, mailles, *reste = RondPoint(nom, fiche, json.load(open(f, encoding='utf-8'))).rendre(); return (sim, vie, CA.retirer(nom, mailles), *reste)      # T630 : sans les faces qu'on ne voit de nulle part (`rondpoint/caches.txt`)
+
+
+def souder(m):
+    """T701b : réunit les sommets identiques en tout, dans leur ordre ou dans celui où les triangles les prennent : le plus léger une fois comprimé. Même dessin, au bit près."""
+    def poids(a, idx): return sum(len(zlib.compress(b.reshape(-1, c).T.tobytes(), 9)) for b, c in [(np.asarray(v, '<f4').view(np.uint8), 4 * m.attrs[k]) for k, v in a.items()] + [(np.asarray(idx, '<u2').view(np.uint8), 2)])
+    n = m.n(); A = {k: np.asarray(v, float).reshape(n, -1) for k, v in m.a.items()}; I = np.array(m.idx, int)
+    _, d, inv = np.unique(np.concatenate(list(A.values()), 1), axis=0, return_index=True, return_inverse=True); I = d[inv.reshape(-1)][I]; essais = [(m.a, m.idx)]
+    for ordre in (np.unique(I), I[np.sort(np.unique(I, return_index=True)[1])]):
+        r = np.zeros(n, int); r[ordre] = np.arange(len(ordre)); essais.append(({k: v[ordre].reshape(-1).tolist() for k, v in A.items()}, r[I].tolist()))
+    m.a, m.idx = min(essais, key=lambda e: poids(*e))
 
 
 class RondPoint(B.Brouillon):
@@ -81,10 +93,11 @@ class RondPoint(B.Brouillon):
     def peindre_sol(self):
         """T701 : sous les rangs, le grain de sable du jeu et sa teinte, posée en produit pour garder les ombres déjà cuites."""
         super().peindre_sol(); Fe, p = self.Fe, self.p; q = Fe.lire(p, self.sable & ~p.herbe); Fe.masque[q] = (0, 0, GRAIN_SABLE, 0); Fe.rgb[q] *= np.array(SABLE)
-        # le pied des haies : une bande de terre, qui dépasse de 0,2 m de chaque côté, qui les pose sur les dalles comme sur l'herbe
+        # le pied des haies : une ombre de contact, en produit sur le sol qu'elle couvre, qui les pose sur les dalles comme sur l'herbe. T701b : la terre brune d'avant
+        # faisait de grandes taches floues (texel de 0,4 m) aux pieds du joueur quand la caméra, dos à la haie, l'efface.
         for a, b in self.haies:
             L = math.dist(a, b); t = ((Fe.x - a[0]) * (b[0] - a[0]) + (Fe.y - a[1]) * (b[1] - a[1])) / L; e = np.abs((Fe.y - a[1]) * (b[0] - a[0]) - (Fe.x - a[0]) * (b[1] - a[1])) / L
-            Fe.peindre(np.clip((0.75 - e) / 0.2, 0, 1) * ((t > -0.2) & (t < L + 0.2)), (118, 98, 74), 0.6)
+            Fe.rgb *= (1 - 0.18 * np.clip((0.75 - e) / 0.3, 0, 1) * ((t > -0.2) & (t < L + 0.2)))[..., None]
 
     def fronts_de(self, G):
         """T625 : chaque front à la hauteur de son immeuble (niveaux du relevé moins rez-de-chaussée et comble, 3,2 m par étage au-dessus
@@ -183,9 +196,20 @@ class RondPoint(B.Brouillon):
         # de là on voit de biais le théâtre Marigny, que `champs` dessine à l'ouest de la porte
         poses = [(px, py, a, q) for px, q in ((x - 2, 4 * self.PIXELS), (x - 40, self.PIXELS), (x - 110, self.PIXELS)) for py in (y - 30, y - 8, y + 8, y + 30) for a in (-22, 0, 22)]
         poses += [(px, py, a, self.PIXELS) for px in (x - 150, x - 200, x - 270, x - 350) for py in (y - 60, y - 8, y + 35, y + 85) for a in (-40, -20, 0, 20, 40)]
-        n = VL.poser(mailles, textures, mats, 'champs', 'repli', poses, k=4, sans=('champs-peinture', 'champs-eau', 'champs-jet'), zone=(x - 130, -230, -100, 140), sol=(x, -100), k_sol=6, modeles=[('tronc-loin', 'i-tronc')], tout=(x - 130, -230, x - 6.0, 140))
+        n = VL.poser(mailles, textures, mats, 'champs', 'repli', poses, k=4, sans=('champs-peinture', 'champs-eau', 'champs-jet', 'champs-palais-ouest'), zone=(x - 130, -230, -100, 140), sol=(x, -100), k_sol=6, modeles=[('tronc-loin', 'i-tronc')], tout=(x - 130, -230, x - 6.0, 140))
+        # T701b : le relief du Grand Palais (`champs-palais-ouest`), qu'on longe quand `champs` s'ouvre, y est tel quel, moins ce qu'on ne voit d'aucun point des jardins ;
+        # payé par les sommets réunis (`souder`), sans rien arrondir
+        VL.V.joindre(next(e['m'] for e in mailles if e['nom'] == 'repli-volumes'), self.palais_vu())
         copies.append(VL.arbres_loin('champs', 'houppiers', 'repli-arbres')); print('vue lointaine de champs : %d triangles' % n)
         self.vers_elysees(mailles, textures, mats, copies)
+
+    def palais_vu(self):
+        """T701b : les triangles de `champs-palais-ouest` vus d'au moins un point des jardins, tous les 12 m, sur 3 pixels ou plus de l'image d'essai."""
+        A, idx = VL.V.Paquet('champs').maille('champs-palais-ouest'); idx = idx.reshape(-1, 3); p = A['position'].astype(float); T = np.stack([p[:, 0], -p[:, 2], p[:, 1]], 1)[idx]
+        ou = [(x, y) for x in range(-770, -608, 12) for y in range(-112, -40, 12) if any(a - 4 < x < c + 4 and b - 4 < y < d + 4 for a, b, c, d, *_ in self.aire)]
+        idx = idx[VL.vus(T, [(x, y, math.degrees(math.atan2(v - y, u - x)), 3) for x, y in ou for u, v in PALAIS_VISE]) >= 1]; s, inv = np.unique(idx, return_inverse=True)
+        m = Maille({k: a.shape[1] for k, a in A.items()}); m.a = {k: a[s].reshape(-1).tolist() for k, a in A.items()}; m.idx = [int(i) for i in inv.reshape(-1)]
+        print('Grand Palais : %d triangles de relief sur %d' % (len(idx), len(T))); return m
 
     def porte_large(self):
         """T684 : la porte prend l'avenue entière, chaussée et promenades : (y0, y1), `style.porte_large`."""
@@ -199,6 +223,7 @@ class RondPoint(B.Brouillon):
         for c, d in self.cloisons: F.plan(c, COEUR, d, 0.8)                      # avec la porte : `caches.py` les ôterait, on ne les voit que dans une haie coupée
         # T684 : un arceau à vélos passé l'ancien bord (x -606), dans la porte élargie, n'a pas de dessin : son solide arrêtait sans rien montrer
         sim['solides'] = [q for q in sim['solides'] if not (q['tag'] == 'zone-borne' and q['hw'] == 0.1 and q['x'] > x - 6.0)]
+        for e in mailles: souder(e['m'])
         return (sim, vie, mailles, *reste)
 
     def bord_est(self):
