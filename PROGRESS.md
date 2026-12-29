@@ -9735,6 +9735,16 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - **Mur de fond** (`facades.fonds`) : 6,5 m de sol peint ressortaient en mouchetures devant les travées ; ôtés derrière les murs pleins (`mailler_sol`).
 - **Coût** : v2, 29 697 triangles, 19 appels, octets 50 %, textures 15,7 Mio ; v3, 35 616 triangles, 18 appels, octets 58 % (1 225 612), textures 16,8 Mio (70 %). Relevé des faces cachées : 1 648 triangles ôtés sur 33 036.
 - **Faible à l'image** : portails et contreforts plats en plein soleil, fenêtres noires, traits d'est en ouest flous au sol, bord sud en potelets nus, rue du Cloître générique. Temps d'image, iPhone, suites de rendu et vitest entier : pas mesurés.
+
+### T826, étape 2 : la cathédrale sculptée (v4, 29 déc. 2026)
+
+- **Sculpture** (`commun/cathedrale_sculpture.py`) : maillages en relief (statues, tympans tirés d'une carte de saillie, voussures, crochets, chimères) sur une feuille de 1024 × 640 dessinée par `commun/cathedrale_atlas.py` ; lumière, creux et ombres cuits dans les couleurs de sommet, matériau de la forme `ajoure`. Vitraux : plomb et verre sur la forme `t38-vitres`, qui n'a pas de forme instanciée, d'où un maillage posé dans le repère du lieu.
+- **Ombres portées** (`Taille` dans `commun/cathedrale.py`) : les murs droits de l'ouest et du sud sont coupés le long de l'ombre de chaque contrefort et corniche ; l'épreuve au centre de la face n'en donnait aucune sur une grande face.
+- **Trouvé en regardant** : ciel visible entre tympan et voussure, derrière les statues d'ébrasement, et aux quatre angles du transept (fentes de 10 à 25 cm déjà là en v3) : fermés. Avec la caméra libre d'une sonde, le mur se dissout si le joueur est resté de l'autre côté (`decor/devant.ts`) : ce n'est pas un trou.
+- **Cotes** : façade, tours, rose ouest, roses du transept, faîte, flèche confrontées aux articles de Wikipédia ; gardées à 5 % près (`docs/details-notredame.md`).
+- **Coût**, v3 puis v4 (`lieu.mjs`) : triangles 35 616 puis 49 590 ; appels 18 puis 20 ; octets 1 225 612 puis 1 452 524 ; textures 16,8 puis 20,1 Mio (84 %). Faces cachées : 1 747 triangles ôtés sur 32 491.
+- **Pas mesuré** : temps par image, iPhone, suites de rendu, vitest entier.
+
 ## T823 : `colonnade`, étape 1, volumes, lumière et sol (29 décembre)
 
 - Constructeur `commun/colonnade.py` sur `Brouillon` : faces rangées en trois lumières (soleil, ombre, creux) d'après le soleil du lieu et les ombres portées ; façade est entièrement à l'ombre l'après-midi, d'où des gains chauds. Un dessus de pierre à l'ombre prend la normale du mur : sinon il vire au bleu du ciel.
@@ -9753,6 +9763,15 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - `marche-mur-invisible` : 10 cases dans le creux de l'avant-corps, l'aire étant plus étroite que lui ; deux boîtes d'aire ajoutées, 0 case.
 - Pixels isolés clairs ou colorés sur les façades à deux pixels par point : une doublure de pierre derrière les murs n'y change rien (ôtée) ; la v3 en avait autant ou plus aux mêmes vues (15 et 39 contre 12 et 1). Cause non trouvée, B1227.
 - Avant, après (`lieu.mjs`) : octets 884 476 puis 1 128 820 ; triangles 20 110 puis 27 822 ; appels 19 et 19 ; textures 16,9 puis 19,7 Mio (70 puis 82 %). Vue entière de face : 73 appels avant et après. Temps par image non mesuré, iPhone non vérifié.
+
+## T823 : `colonnade`, étape 3, l'église, le beffroi et l'ancienne mairie (29 décembre)
+
+- Mesures lues sur sept photos Panoramax (regardées, jamais copiées) et faits de Wikipédia ; le beffroi fait 38 m sur trois photos, 50 m chez OSM : la photo est gardée. Détail : `docs/details-colonnade.md`.
+- Géométrie dans `commun/colonnade_eglise.py`, peinture dans `commun/colonnade_gothique.py`, même feuille portée à 1024 × 1224.
+- Trouvé en route : depuis la v1 le mur ouest du beffroi ne se dessinait pas. `Masses.face` détourne du soleil la normale d'une face à l'ombre, puis prenait cette normale penchée pour celle d'un dessous et retournait la face. Jugé maintenant sur la vraie normale. Aucun contrôle du lieu ne le voyait : `test/t823-eglise.test.mjs` tire des rayons depuis la place (quatre essais, tous en échec sur la v4).
+- Premier essai à 38 630 triangles pour 37 822 permis : dessous des encadrements hauts ôtés, dos des prismes derrière u 41 non bâtis, arcs hauts à moins de pans.
+- Une façade éclairée de face reste plate malgré 0,5 à 0,95 m de saillie : un liseré d'ombre au nord de chaque contrefort et sous chaque corniche (deux triangles chacun) rend le relief lisible de loin.
+- Avant (v4), après (v5) : octets 1 128 820 puis 1 359 120 ; triangles 27 822 puis 37 797 ; appels 19 et 19 ; textures 19,7 puis 20,8 Mio (82 puis 87 %). Temps par image non mesuré, iPhone non vérifié.
 
 ## T822 : `arts`, étape 1, volumes, lumière et sol (29 décembre)
 

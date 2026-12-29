@@ -7,10 +7,11 @@ from PIL import Image, ImageFilter
 import brouillon as B
 import caches as CA
 import cathedrale as CT
+import cathedrale_sculpture as CS
 import facades as FC
 import ile_cite as IC
 from repere import dedans
-from zones_outils import ReliefRenvoi
+from zones_outils import Maille, ReliefRenvoi
 
 # teintes finales, posées après la `clarte` du brouillon : dalles du parvis (gris clair et beige sur les photos de 2025), pavés de l'ancienne rue et traits sombres des maisons disparues (supposés)
 PARVIS, RUE, BORD = (224, 214, 190), (212, 194, 160), (182, 167, 140)
@@ -79,6 +80,8 @@ class NotreDame(B.Brouillon):
         super()._matieres(mailles, textures, mats, copies)
         mats.append(dict(nom='z-cathedrale', base='bois-arbre', tex={'uEcorce': 'pierre-nd'})); textures.append(dict(nom='pierre-nd', l=CT.COTE, h=CT.COTE, c=1, data=CT.tuile(), rep=1, aniso=4))
         salir(self.PI); mailles.append(dict(nom='cathedrale', mat='z-cathedrale', m=self.PI)); copies.append(dict(nom='i-cathedrale', modele='cathedrale', mat='z-cathedrale', poses=self.ND.poses()))
+        mats += CS.MATS; textures += CS.textures()
+        s, v = self.ND.S.mailles(Maille, self.ND.R, CT.Z0, CT.ECH); mailles += [dict(nom='sculpture-nd', mat='z-nd-sculpture', m=s, modele=True), dict(nom='verre-nd', mat='z-nd-verre', m=v)]; copies.append(dict(nom='i-sculpture-nd', modele='sculpture-nd', mat='z-nd-sculpture', poses=self.ND.poses()))
 
 
 def salir(m):

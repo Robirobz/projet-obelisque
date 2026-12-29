@@ -26,9 +26,9 @@ Relevé du 29 décembre 2026. Hors jeu (`horsJeu`), étapes 1 et 2 dessinées (p
 | Esplanade | u -36 à -12, sol stabilisé, bornes et chaînes au bord de la rue, une marche [P] |
 | Rue de l'Amiral-de-Coligny | axe u ≈ -4 [O], pavés, autocars en file, passages piétons [P] |
 | Place du Louvre | u 4 à 38, v -44 à 59 [O] ; stabilisé, pelouses, arbres taillés (39 dessinés), mâts noirs, bancs [P] |
-| Saint-Germain-l'Auxerrois | x 1585 à 1666, y 21 à 72, égout 20 m [O] ; porche à cinq arches, pignon à rose, grille [P] |
-| Beffroi (Ballu, 1858-1863) | x 1580 à 1590, y 62 à 74, environ 9 × 11 m, 50 m, égout 46,5 [O] ; gothique, étage octogonal [P] ; carillon de 38 cloches [S] |
-| Ancienne mairie du 1er (Hittorff, vers 1859) | x 1580 à 1620, y 77 à 128, égout 17 m [O] ; reprend le pignon à rose de l'église, trois grandes arches, grille ; devenue « QJ » (maison de la jeunesse) [P], date du transfert [S] |
+| Saint-Germain-l'Auxerrois | x 1585 à 1666, y 21 à 72, égout 20 m [O] ; porche à cinq arches, pignon à rose, grille [P] ; porche de Jean Gaussel, 1431-1439 ; clocher roman, flèche ôtée vers 1754 (Wikipédia) ; porche 22,2 m de large, corniche 9,9 m, pignon 26,7 m, ange à 29,4 m, balustrade du clocher 33,9 m [P] |
+| Beffroi (Ballu, 1858-1863) | x 1580 à 1590, y 62 à 74, environ 9 × 11 m [O] ; hauteur **38 m** [P] : trois photos donnent 38,0, 38,7 et 38,3 m, OSM écrit 50 m, la photo est gardée ; carré jusqu'à 19,7 m, puis octogone de 8 m ; gothique, étage octogonal [P] ; carillon de 38 cloches [S] |
+| Ancienne mairie du 1er (Hittorff, vers 1859) | x 1580 à 1620, y 77 à 128, égout 17 m [O] ; reprend le pignon à rose de l'église, trois grandes arches, grille ; porche 23 m, parapet 14,1 m, pignon 26,8 m, figure à 29,4 m [P] ; devenue « QJ » (maison de la jeunesse) [P], date du transfert [S] |
 | Îlot nord (Rivoli) et îlot sud | égout 21,5 et 20,5 m [O] ; au sud, rez-de-chaussée à arcades [P] |
 
 ## Teintes (à l'œil sur photo, [S])
@@ -43,11 +43,11 @@ Colonnade beige ocre clair ; soubassement un peu plus gris ; église gris-beige 
 
 2025-03-15 : `c3e4eff5` (Colonnade), `6d44f2d3` et `34121372` (mairie, beffroi, église), `60d56b17` (place, îlot nord). 2025-05-08 : `0269c637` et `cdc5a994` (façade, esplanade, autocars), `d7e33cad` et `c30da3a5` (beffroi), `8077e9d2` (chevet, arcades), `63e7cde7` (entrée, bornes), `d720aeeb` (façade de la mairie), `380a4293` (vue du quai). 2025-06-21 : `62ef9ce3` (rue Perrault). Wikimedia Commons : accès refusé (trop de requêtes).
 
-Façade redressée pour les mesures : `9a545796`, `4c907fc7`, `cf652015` (2025-05-08) ; regardées, jamais copiées.
+Façade redressée pour les mesures : `9a545796`, `4c907fc7`, `cf652015` (2025-05-08) ; église, beffroi et mairie : `4ea007a4`, `d720aeeb`, `ab797a49`, `497c5675`, `7124ef70`, `8ba4ec58`, `bf269c41` ; regardées, jamais copiées.
 
 ## Autres sources
 
-OpenStreetMap (ODbL) ; Wikipédia, « Palais du Louvre » (28 colonnes jumelées) et « Colonnade du Louvre » (longueur, pierres du fronton, 1667-1674, Perrault, Le Vau, Le Brun ; fronton de Lemot, 1808-1810) ; `details-louvre-carree.md` ; Endo 2026, *Japan Architectural Review*, doi 10.1002/2475-8876.70057 (dimensions de la colonne, lues dans un extrait de recherche, l'article lui-même refusé).
+Wikipédia, « Église Saint-Germain-l'Auxerrois de Paris » (dates, architectes, place du clocher, rose entre deux tourelles d'escalier). OpenStreetMap (ODbL) ; Wikipédia, « Palais du Louvre » (28 colonnes jumelées) et « Colonnade du Louvre » (longueur, pierres du fronton, 1667-1674, Perrault, Le Vau, Le Brun ; fronton de Lemot, 1808-1810) ; `details-louvre-carree.md` ; Endo 2026, *Japan Architectural Review*, doi 10.1002/2475-8876.70057 (dimensions de la colonne, lues dans un extrait de recherche, l'article lui-même refusé).
 
 ## Étape 1 : volumes, lumière et sol
 
@@ -68,6 +68,17 @@ OpenStreetMap (ODbL) ; Wikipédia, « Palais du Louvre » (28 colonnes jumelées
 - Limites : galeries fermées au marcheur ; profondeurs (galerie 4,2 m, tableaux) [S] ; tympan et quadrige évoquent les sculptures sans les copier ; pas de niveau de détail pour les fûts.
 - Budget v4 : 1 128 820 octets (54 %), 27 822 triangles, 19 appels, textures 19,7 Mio (82 %).
 
+## Étape 3 : l'église, le beffroi et l'ancienne mairie
+
+- Fichiers : `commun/colonnade_eglise.py` (classe `Eglise`, la géométrie) et `commun/colonnade_gothique.py` (21 morceaux peints). Mêmes trois matériaux et même feuille, portée à 1024 × 1224 : aucun appel de plus.
+- `Pan` : un mur percé d'arcs brisés, ronds, droits ou d'un œil ; `creux` resserre l'ébrasement mouluré vers le verre, `archivolte` pose l'encadrement en relief. La pierre est découpée au pas du morceau, joints suivis d'un morceau à l'autre.
+- En volume : cinq arches du porche, les trois du milieu ouvertes sur une salle voûtée de 3,5 m de creux ; rose, pignon à œil et ange, tourelles, clocher ; beffroi à contreforts, octogone à baies sur deux rangs, horloge, gargouilles, couronne ; trois arches et loge de la mairie, rose, deux tours, ailes à fenêtres ; les deux petites portes, ouvertes. Baies : 0,3 à 0,45 m de creux, porches 0,8 à 0,95 m.
+- Peints : portails, statues sous dais, réseaux des vitraux et des roses, pilastres, frise, ajours des balustrades (le ciel y est peint).
+- Ombres : corniches et contreforts portent un liseré d'ombre sur le mur au couchant, calculé sur le soleil du jeu ; l'ombre du porche sur le bas-côté est un pan oblique.
+- Jusqu'à la v4 les murs du beffroi mis à l'ombre se dessinaient à l'envers, donc pas du tout : on voyait au travers. `Masses.face` juge le dessous d'une face sur sa vraie normale ; `test/t823-eglise.test.mjs` tire des rayons depuis la place, ses quatre essais échouent sur la v4.
+- Limites : dos non bâtis (invisibles de la place) ; flancs de la nef et de la mairie peints, leurs vitres très bleues en vue rasante ; arcs-boutants absents ; décor sculpté simplifié [S] ; feuillage devant la rose de l'église ; pas de niveau de détail.
+- Budget v5 : 1 359 120 octets (65 %), 37 797 triangles, 19 appels, textures 20,8 Mio (87 %).
+
 ## Reste à dessiner
 
-Grille vraie, sculptures de l'église, rose et porche en volume, arbres taillés, bornes et chaînes, autocars, boutiques, quai et Seine au sud (l'horizon y est vide), raccord.
+Grille vraie, arcs-boutants, arbres taillés, bornes et chaînes, autocars, boutiques, quai et Seine au sud (l'horizon y est vide), raccord.

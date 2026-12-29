@@ -26,7 +26,7 @@
    "x": 2448,
    "y": -312,
    "rang": 1,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
     "deux tours plates de 69 m",
     "trois portails, galerie des rois et rose",
@@ -37,7 +37,8 @@
     "docs/details-notredame.md"
    ],
    "tache": "T826",
-   "cout": "15 à 25 k triangles ; masses nues déjà posées"
+   "piece": "tools/lieux/commun/cathedrale.py",
+   "cout": "32,8 k triangles, trois maillages"
   },
   {
    "osm": "w55496586",
@@ -288,7 +289,7 @@
    "x": 2448,
    "y": -316,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
     "69 m",
     "deux baies hautes par face",
@@ -299,6 +300,7 @@
     "docs/details-notredame.md"
    ],
    "tache": "T826",
+   "piece": "tools/lieux/commun/cathedrale.py",
    "cout": "compris dans la cathédrale"
   },
   {
@@ -476,7 +478,7 @@
    "x": 2448,
    "y": -343,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
     "69 m",
     "deux baies hautes par face",
@@ -487,6 +489,7 @@
     "docs/details-notredame.md"
    ],
    "tache": "T826",
+   "piece": "tools/lieux/commun/cathedrale.py",
    "cout": "compris dans la cathédrale"
   },
   {
