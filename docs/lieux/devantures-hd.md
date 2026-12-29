@@ -68,9 +68,10 @@ Précisions du contrat, posées par le moteur :
 - **La qualité ne paie pas la fluidité** : « Attention à l'allégement de l'intérieur car on perdrait probablement en qualité et rendu visuel ». Un allégement n'entre que si l'image reste la même, photos avant et après à l'appui.
 - **Partager par métier, l'intérieur seulement** : « l'extérieur de l'enseigne reste customisé par emplacement ». Menuiserie, largeur, porte, store, teintes, enseigne et affiches restent propres à chaque adresse, d'après ses photos, même dans une chaîne. Salle, rayonnages, comptoir, marchandises et lumière viennent d'une base du métier. Deux boutiques différentes d'un même métier ne se ressemblent pas. Premier essai : la boulangerie.
 - **Garder les plus courantes** : « garder en mémoire les vitrines les plus courantes pour éviter de les retélécharger ».
-- **Un agent dédié** : `.claude/agents/builder-devanture.md`.
+- **Deux agents dédiés** : `.claude/agents/builder-devanture.md` (dehors, pose), `.claude/agents/builder-interieur.md` (intérieurs ; Opus, effort faible, choix du propriétaire).
+- **Des intérieurs à part, jamais écrasés** : « parfois on va vouloir créer des intérieurs d'une enseigne différente des autres et ça doit être possible et ça ne doit pas être écrasé par la suite : par exemple je peux te demander à un endroit précis de dessiner une vitrine paulo un peu différente de la standard ». Voir « Intérieurs à part ».
 
-**Ce qui est déjà gardé.** Un paquet téléchargé est rangé sur le téléphone (`ranger`, `caches`, `zones.ts`) jusqu'à sa version suivante, ou jusqu'à ce que le navigateur fasse de la place : revenir devant Paulo ne le retélécharge pas, il il est seulement remonté. Le paquet d'un métier est rangé de la même façon (T741).
+**Ce qui est déjà gardé.** Un paquet téléchargé est rangé sur le téléphone (`ranger`, `caches`, `zones.ts`) jusqu'à sa version suivante, ou jusqu'à ce que le navigateur fasse de la place : revenir devant Paulo ne le retélécharge pas, il est seulement remonté. Le paquet d'un métier est rangé de la même façon (T741).
 
 ## Intérieur partagé (T741)
 Paulo de la rue du Havre est fait de deux paquets. Même photo qu'avant à 3 m de face, à 45 degrés et à 11,5 m : seuls les passants, leurs ombres et un grain plus faible que le bruit de la compression changent.
@@ -123,12 +124,23 @@ Changer une matière ou une pièce du métier : nouvelle `version` dans `metiers
 
 **À savoir** : Paulo est à 30 triangles du plafond, une boutique de 11 m devra compter ses pièces. Le fil des suspensions est fait pour un plafond de 2,95 m. La lumière d'une pièce est la moyenne de ses places dans la boutique modèle : près d'une porte ou au fond, elle ne varie plus.
 
+## Intérieurs à part
+Un intérieur demandé par le propriétaire pour une adresse précise, différent du standard de son métier. Il n'appartient qu'à cette adresse.
+- **Il ne dépend plus du métier** : tout est dans le paquet de l'adresse (pas de `metier`), comme Théma et Edenne. Un changement du métier ne peut donc pas l'atteindre. Prix : son propre téléchargement et son propre atlas, comptés dans les mêmes bornes.
+- **Il est figé** : seuls les mots du propriétaire sur cette boutique permettent d'y toucher. Ni nouvelle version du métier, ni reconstruction du lieu, ni économie, ni harmonisation.
+- **Verrou de l'outil** : à faire (T749). D'ici là, la règle tient par les consignes des deux agents.
+
+| Boutique | Lieu | Demande du propriétaire | Date |
+|---|---|---|---|
+| (aucune pour l'instant) | | | |
+
 ## Reste à faire
 
 En ligne depuis la PR #322 (29 déc.). Relue à froid après la fusion : rien à annuler, T744 à faire avant d'équiper d'autres boutiques. Dix allers-retours sans fuite, collisions inchangées. Rien vu sur iPhone.
 
 | ID | Quoi | Quand |
 |---|---|---|
+| T749 | Verrou des intérieurs à part : marque dans la fiche, empreinte figée, l'outil refuse de les refaire sans ordre nommé, essai | tout de suite |
 | T744 (B1089) | Un échec réseau est définitif jusqu'à 45 m : réessayer après un délai, et au retour au premier plan, comme les lieux (`absente`, T441). Un téléphone qui peine garde la vitrine affichée (`presPermis` ne bloque que le chargement) : la retirer s'il peine de façon prolongée, sans clignotement | avant toute autre boutique |
 | T744 (B1090) | Un joueur qui court (6 m/s) ne lance aucun chargement : l'échange se fait à 4 m, sous ses yeux, quand il s'arrête. À pied, charger quelle que soit la vitesse ; la limite de 15 km/h reste pour les véhicules | avant toute autre boutique |
 | T742 | Paulo du boulevard Malesherbes (11 m, stores noirs, terrasse), sur le métier de T741 tel quel | en parallèle de T744 |

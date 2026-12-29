@@ -16,7 +16,8 @@ Le critère : **une commande peut-elle dire que c'est juste ?** Oui : `sonnet`. 
 | Fusion sans conflit de code | `haiku` (`checker-merger`) | tsc, essais ciblés |
 | Fusion avec conflits dans le moteur, la carte ou les outils | `opus` | paquets rebâtis et comparés |
 | Volumes, façades, lumière, sculptures, monuments | `builder-visual` | planche avant/après |
-| Devanture en haute définition, base d'un métier (`devantures-hd.md`) | `builder-devanture` (`opus`) | photos avant/après à la même pose, éteinte puis allumée |
+| Intérieur de magasin, partagé par métier ou à part (`devantures-hd.md`) | `builder-interieur` (`opus`, effort faible : propriétaire, 29 déc.) | photos à 3 m, 45° et 8 m, boutique étroite et large |
+| Devanture en haute définition, dehors et pose de l'intérieur (`devantures-hd.md`) | `builder-devanture` (`opus`) | photos avant/après à la même pose, éteinte puis allumée |
 | Géométrie d'un raccord, vues lointaines, atlas, règles de portes | `builder-visual` ou `opus` | porte ouverte et fermée, de face et de biais |
 | Relecture finale | `goldfish-reviewer`, jamais un modèle plus petit | elle trouve ce que les essais ratent |
 
