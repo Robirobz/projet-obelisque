@@ -9281,3 +9281,9 @@ Fermés (relecture de T749). Ni l'un ni l'autre ne pouvait arriver sur une bouti
 - ANNULER pendant `version.txt` ou pendant la liste des caches : plus rien n'est effacé.
 - Paquet du cache long à décoder : `enMain` (texte en main) fait dire « le téléphone a mis trop de temps ».
 - Essais : `teleport-zones`, `teleport-panne`, `recharger` ; 11 tombent sur l'ancien code. Non vérifié : iPhone, réseau faible réel, aucune suite de rendu.
+## T757 (29 déc.) : documents pour les joueurs et les contributeurs
+
+- **README** : jeu présenté au-delà de la place (35 lieux ouverts, groupés par direction), commandes, langues, classement, état honnête. Ni téléportation ni entrée des mondes parallèles. Crédits : 29 paragraphes repris mot pour mot, rangés en volets ; crédit OpenStreetMap visible hors des volets.
+- **CONTRIBUTING** : chemin court, prise d'une tâche sans inventer de numéro, ajout d'un lieu ; consignes, prompt et commandes alignés sur la règle du 27 déc. et sur `publication.yml`. **design.md** : lieux, classement, langues, paquets.
+- **Chiffres corrigés, lus dans le code ou mesurés** : 48 joueurs (24), 14 voitures de circulation (12 dans `design.md`), neuf émoticônes (huit), page 4 508 118 octets (« 3 Mo »), paquet de personnes 9 675 564 octets (« 6 Mo »).
+- **Essais** : tsc, `docs.mjs`, `t568`, `t575`, `t633`, `impact` (23 essais). Non vérifié : page en ligne, état du serveur et de sa base ; vitest entier (GitHub).
