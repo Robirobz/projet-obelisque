@@ -35,6 +35,7 @@ import { lieu as rivoli } from './rivoli';
 import { lieu as rohan } from './rohan';
 import { lieu as rondpoint } from './rondpoint';
 import { lieu as royale } from './royale';
+import { lieu as saintdenis } from './saintdenis';
 import { lieu as tronchet } from './tronchet';
 import { lieu as tuileries } from './tuileries';
 import { lieu as vendome } from './vendome';
@@ -83,4 +84,5 @@ export const HORS_JEU: ZoneCat[] = [
   montmartre,
   paix,
   poissonniere,
+  saintdenis,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);

@@ -273,6 +273,32 @@ Noms proposés le 29 déc., non cherchés sur le web.
 | O'Sullivans | O'Sullimans | The Coffee | The Coffey | Tennis Point | Tennis Pont |
 | Dice | Dive |    |    |    |    |
 
+### Boulevard Saint-Denis et Saint-Martin (`saintdenis`, T804)
+OSM (OpenCities, 61 noms dans le couloir), 29 déc. ; noms proposés non cherchés sur le web, statut d'indépendant non vérifié.
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Celio | Celyo | G20 | G21 | KFC | KFD |
+| LCL | Banque (métier) | McDonald's | McDonard's | Monoprix | Monopris |
+| Naturalia | Naturalio | Normal | Anormal | Nous anti-gaspi | VOUS anti-gaspi |
+| Pharmacie Porte Saint-Denis | Pharmacie (métier) | SG | Banque (métier) | Générale d'Optique | Générale d'Optica |
+| BO&MIE | BO&MIA | Al Shoes | Al Shoes (réel) | Attrape Cœur | Attrape Cœur (réel) |
+| Café Botelli | Café Botelli (réel) | Café de l'Arc | Café de l'Arc (réel) | Casa do pastel | Casa do pastel (réel) |
+| Classic Beauty | Classic Beauty (réel) | Foam | Foam (réel) | Gaston & Marlo | Gaston & Marlo (réel) |
+| Gov Denim | Gov Denim (réel) | Hair | Hair (réel) | Korean Seoson | Korean Seoson (réel) |
+| L'Amour Vache | L'Amour Vache (réel) | L'Appartement Saint-Martin | L'Appartement Saint-Martin (réel) | La Violette | La Violette (réel) |
+| Le Kiosque de Paris | Le Kiosque de Paris (réel) | Le Saint-Denis | Le Saint-Denis (réel) | Louisette | Louisette (réel) |
+| Maison Nassiri | Maison Nassiri (réel) | Mina Market | Mina Market (réel) | Naturo vape | Naturo vape (réel) |
+| New Style | New Style (réel) | Optic Duroc | Optic Duroc (réel) | Sürpriz Berliner Kebab | Sürpriz Berliner Kebab (réel) |
+| Théa | Théa (réel) | VIP beauté | VIP beauté (réel) | www. Floxy hair | www. Floxy hair (réel) |
+| Le concept | Le concept (réel) | Master Poulet | Master Poulet (réel) | Thair | Thair (réel) |
+| Strasbourg Informatique | Strasbourg Informatique (réel) | La Nuit à Paris | La Nuit à Paris (réel) | DEMAIN | DEMAIN (réel) |
+| K’Osmetics | K’Osmetics (réel) | Burger & Fries | Burger & Fries (réel) | Chaussures Anov | Chaussures Anov (réel) |
+| Bijoux Bonne Nouvelle | Bijoux Bonne Nouvelle (réel) | Wokantine | Wokantine (réel) | Marché D8D | Marché D8D (réel) |
+| Chaotianmen Hotpot | Chaotianmen Hotpot (réel) | Kind | Kind (réel) | Crispy Soul | Crispy Soul (réel) |
+| Riz Djondjon | Riz Djondjon (réel) | Sonny's pizza | Sonny's pizza (réel) | Fuugaya | Fuugaya (réel) |
+| Ami Telecom | Ami Telecom (réel) | Coiffure Mixte | Coiffure Mixte (réel) | Gold Nails | Gold Nails (réel) |
+| Tong Fan | Tong Fan (réel) |   |   |   |   |
+
 ## Les enseignes
 `tools/lieux/commun/enseignes_rue.py` : un alphabet au trait, capitales et bas de casse, en trois genres (bâton, plume à empattements, penché), les enseignes (une ligne chacune : texte, fond, lettres, graisse, part du bandeau) et seize drapeaux à pictogramme de métier. `python3 enseignes_rue.py planche.png` les dessine ; la construction refuse des lettres sous 60 % du bandeau ou un trait sous 0,16.
 - **Emblèmes à nous** : petit gâteau (T722, à la place de la baleine, qui disait l'ancien nom), macaron, cadran, javelot, beignet, comète, lune, quartier de mandarine, grappe. Retirés à la relecture, trop près d'une forme déposée : voilier (T571), montagne, double chevron, carré orange. Interdits de même : couronne, losange, trois bandes, sirène, lettres croisées ou dos à dos, damier.
