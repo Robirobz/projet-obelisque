@@ -8,6 +8,7 @@ import { lieu as carrousel } from './carrousel';
 import { lieu as champs } from './champs';
 import { lieu as clichy } from './clichy';
 import { lieu as elysees } from './elysees';
+import { lieu as esplanade } from './esplanade';
 import { lieu as etoile } from './etoile';
 import { lieu as fayette } from './fayette';
 import { lieu as galerie } from './galerie';
@@ -15,6 +16,7 @@ import { lieu as garnier } from './garnier';
 import { lieu as georgev } from './georgev';
 import { lieu as haussmann } from './haussmann';
 import { lieu as havre } from './havre';
+import { lieu as invalides } from './invalides';
 import { lieu as lazare } from './lazare';
 import { lieu as louvre } from './louvre';
 import { lieu as madeleine } from './madeleine';
@@ -78,5 +80,7 @@ export const LIEUX: ZoneCat[] = [
 
 export const HORS_JEU: ZoneCat[] = [
   bourbon,
+  esplanade,
+  invalides,
   paix,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);
