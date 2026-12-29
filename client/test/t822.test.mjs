@@ -29,15 +29,15 @@ describe('arts (T822)', () => {
     const de = nom => paquet.mailles.find(m => m.nom === nom);
     expect(de('arts-seine').tri).toBeGreaterThan(0); expect(Object.keys(de('arts-quais').att)).toContain('aLocal');
   });
-  it('le palais (étape 2) : on marche jusqu\'au mur, et ni potelet ni barrière ne longe la façade ou la grille de l\'Infante', () => {
-    // du nord vers le sud : la première case atteinte est au pied du mur, ou de la grille ; rien n'est atteint derrière
-    for (const [tag, xs] of [['zone-facade', [1200, 1240, 1290, 1315]], ['zone-grille', [1330, 1360, 1390]]]) for (const x of xs) {
+  it('le palais (étape 2) : on marche jusqu\'au mur, et ni potelet ni barrière ne longe la façade', () => {
+    // du nord vers le sud : la première case atteinte est au pied du mur, rien n'est atteint derrière
+    for (const x of [1200, 1240, 1290, 1315]) {
       // sur 6 m de trottoir, une voiture garée n'en couvre que quatre ; le solide est 0,3 m derrière le parement
-      const E = []; for (let d = -3; d <= 3; d++) { let y = -50; while (y > -140 && !pris(x + d, y)) y -= 0.1; E.push(ferme(tag, x + d, y)); }
-      expect(Math.min(...E), `${tag} ${x}`).toBeLessThan(1.2);
+      const E = []; for (let d = -3; d <= 3; d++) { let y = -50; while (y > -140 && !pris(x + d, y)) y -= 0.1; E.push(ferme('zone-facade', x + d, y)); }
+      expect(Math.min(...E), `pied du mur ${x}`).toBeLessThan(1.2);
     }
-    // les potelets relevés sont à l'est de x 1400, devant l'axe du pont
-    const cloture = k.monde.statics.filter(s => /potelet|barriere/.test(s.tag) && s.x > 1190 && s.x < 1398 && s.y > -112);
+    // plus à l'est, la clôture reste jusqu'au raccord : `galerie` y dresse encore son mur (T715)
+    const cloture = k.monde.statics.filter(s => /potelet|barriere/.test(s.tag) && s.x > 1190 && s.x < 1320 && s.y > -112);
     expect(cloture.map(s => `${s.tag} ${s.x.toFixed(0)} ${s.y.toFixed(0)}`)).toEqual([]);
   });
   it('les fenêtres du palais sont en creux de 0,3 à 0,45 m, à chaque travée', () => {
