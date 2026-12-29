@@ -9719,3 +9719,11 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Mesure sur 100 graines, réseau lent, main → T702 : courses au-delà d'une limite 24 → 16 ; médiane des 99es centiles 5,20 → 5,10 m (max 6,92 → 7,62) ; pas le plus irrégulier médian 0,81 → 0,75 m (max 3,17 → 1,92). Réseau courant : 10 → 12 courses sur 100.
 - L'essai juge désormais la course médiane de neuf avec les mêmes limites, et la pire avec un plafond nouveau, plus large qu'une course isolée (1 / 3 / 1 m ; 3 / 10 / 4 m). Sans prolongement des états ou sans lissage, les deux cas échouent. Aucun code du jeu changé.
 - Pilotes, 24 grilles, piste de main → T702 (simulation) : passages dans les larges 5,13 → 4,88, en tout 34,3 → 35,1, chocs > 3 m/s 4,96 → 3,67, > 8 m/s 0,88 → 0,58, coups de barrière 5,96 → 3,54, marge d'asphalte 0,68 → 0,67 m (s = 787), personne coincé.
+
+## T777 : l'intérieur partagé des vêtements (29 déc.)
+
+- Fichiers : `tools/lieux/commun/metier_vetements.py`, `client/public/zones/metier-vetements-v1.txt`, une ligne dans `metiers.json` et `shared/lieux/metiers.ts`. Aucun outil partagé touché ; paquets de la boulangerie et du restaurant inchangés. Aucune adresse, donc aucune image de devanture simple à refaire.
+- Forme : vêtements et mannequins tendus sur des anneaux elliptiques (`anneau`, `etoffe`) dont les plis ouvrent vers le bas, manches et jambes par `membre`. Mur du fond en cinq panneaux choisis par leur nom au lieu d'un `depart` : tailleur, chic, décontracté sans changer l'atlas.
+- Trouvé en photographiant : étoffes ouvertes bâties à l'envers (rideau et vêtements de face invisibles) ; étagère de côté tournée vers le mur ; tissu à fleurs étiré en traînées, car la hauteur d'une bande est la lumière (remplacé par des rayures) ; cravate coupée et robe trouée là où la poitrine dépasse un plan droit ; manches à gigot ; piles ouvertes sur le côté.
+- Budget : la première démonstration large faisait 5 639 triangles dedans ; mannequins allégés (faces cachées, bras à cinq pans), puis moins de pièces : 4 481. Étroite 2 774. Avec le dehors neutre : 4 927 et 3 124 ; 3,29 Mio ; adresse 40 088 et 32 076 octets.
+- Passé : tsc, `docs.mjs`, t736, t737, t741, t758, t776. Non fait : essais de rendu, vitest entier, façade au soleil, photo d'une boutique à part, iPhone.
