@@ -30,6 +30,7 @@ import raccord_loin as RL
 import sol_lieu as SL
 import sol_rue as SR
 import profil_rue as PR
+import trottoirs as TR
 import voirie as V
 import atlas_magasins as AM
 import fermetures as FR
@@ -42,6 +43,7 @@ import garnier_tour as GT
 import gare as GA
 import impasse as IM
 import grand_magasin as GM
+import hauteurs as HA
 import volumes as VO
 import zones_royale_facades as A
 import zones_royale_platanes as PL
@@ -97,6 +99,8 @@ class Brouillon:
             self.d = d = self.rl.releve(d); self.s = dict(x=0.0, y=0.0, nx=0.0, ny=1.0, gorge=st.get('gorge', 5.0)); self.cap = math.pi / 2; self.porte = (*self.rl.lieu(c['x'], c['y']), c['nx'] * self.rl.c + c['ny'] * self.rl.s, c['ny'] * self.rl.c - c['nx'] * self.rl.s)
             # un édicule du relevé posé sur le trottoir (kiosque, abri) n'est pas un immeuble : l'aire n'a pas de mur là
             d['batiments'] = [b for b in d['batiments'] if len(b.get('s', ())) < 3 or abs(aire_s(b['s'])) > 60 or not any(PLN.dans_boite(a, *b['s'][0]) for a in st['aire'])]
+            # T828 : `sans_verandas` (m), une emprise de moins de 60 m² à l'égout plus bas (terrasse vitrée de café) n'est pas un immeuble : elle sortait un corps de façade de 7 m sur le trottoir
+            if v := st.get('sans_verandas'): d['batiments'] = [b for b in d['batiments'] if len(b.get('s', ())) < 3 or b.get('egout', 99) > v or abs(aire_s(b['s'])) > 60]
             for x, y, n in st.get('etages', []):
                 for b in d['batiments']:
                     if len(b.get('s', ())) > 2 and dedans(b['s'], x, y): b['building:levels'] = n; b.pop('egout', None)
@@ -277,7 +281,7 @@ class Brouillon:
         de_loin = {k for d in self.st.get('ombre_voisin', []) for k, (c, _) in enumerate(p.immeubles) if dedans(c, *d)}
         if len(de_loin) < len(self.st.get('ombre_voisin', [])): raise SystemExit('ombre_voisin : un point n’est dans aucun immeuble du relevé')
         for q in {q for g in G for _, _, q in g[8]} | de_loin:                    # ombre de chaque immeuble, par bandes de 4 m
-            c = p.immeubles[q][0]; h = FC.haut_maison(max(2, min(7, self.etages(q)))) if not any(q in [m[2] for m in g[8]] and g[6] != 'N' for g in G) else 16.0
+            c = p.immeubles[q][0]; h = (HA.corniche(self, q) if 'hauteurs' in self.st else FC.haut_maison(max(2, min(7, self.etages(q))))) if not any(q in [m[2] for m in g[8]] and g[6] != 'N' for g in G) else 16.0
             if q in self.tenus: h = 8.0                                       # T384 : ses maisons portent leur ombre, chacune à sa hauteur
             xs = [v[0] for v in c]
             for xm, a, b in bandes(c, 4.0, min(xs), max(xs)): self.O.boite(xm - 2, a, xm + 2, b, 0, h); self.O.boite(xm - 2, a + 2, xm + 2, max(a + 2, b - 2), 0, h + 3)
@@ -327,13 +331,14 @@ class Brouillon:
                 for k in sorted({0, len(N[i]) - 1}) if N[i] else ():
                     libres = [d for d in range(3) if d not in touchent(i, k, False)]
                     if N[i][k][3] < 3 and N[i][k][3] in touchent(i, k, True) and libres: N[i][k] = (*N[i][k][:3], libres[0])
+        HM = {i: HA.maisons(self, G[i], m) for i, m in N.items()} if 'hauteurs' in self.st else {}      # T828 : corniches mesurées
         def onglet(i, bout):
             """T442 : là où deux façades de même hauteur se touchent à un angle saillant, leurs combles se rejoignent sur la bissectrice, sans pignon."""
             g = G[i]; pt = g[2 * bout:2 * bout + 2]
             for j, m in N.items() if self.rl else []:
                 for b in (0, 1):
                     k = G[j]; autre = k[2 - 2 * b:4 - 2 * b]; c = g[4] * k[4] + g[5] * k[5]
-                    if j != i and b != bout and c > -0.3 and math.dist(pt, k[2 * b:2 * b + 2]) < 1.2 and abs(m[-b][2] - N[i][-bout][2]) < 0.05 and (autre[0] - pt[0]) * g[4] + (autre[1] - pt[1]) * g[5] < -0.05: return math.sqrt((1 - c) / (1 + c))
+                    if j != i and b != bout and c > -0.3 and math.dist(pt, k[2 * b:2 * b + 2]) < 1.2 and abs(m[-b][2] - N[i][-bout][2]) < 0.05 and (not HM or abs(HM[j][-b][3] - HM[i][-bout][3]) < 0.05) and (autre[0] - pt[0]) * g[4] + (autre[1] - pt[1]) * g[5] < -0.05: return math.sqrt((1 - c) / (1 + c))
             return 0
         couvert = lambda x, y, nx, ny: any(G[i][4] * nx + G[i][5] * ny > 0.9 and dist((x, y), G[i][:2], G[i][2:4]) < 1.3 for i in N)
         # T682 : le long d'un hôtel à corps bas (genre 'p' de `style.fronts`), le noyau s'arrête sous la terrasse : il cachait l'étage en retrait
@@ -342,11 +347,11 @@ class Brouillon:
             L = math.dist(g[:2], g[2:4]) or 1.0; pt = lambda s: (g[0] + (g[2] - g[0]) * s / L, g[1] + (g[3] - g[1]) * s / L)
             bas += [(pt(m[0]), pt(m[1]), MA.HP.H_RDC * m[2] / MA.HP.H_REF - 0.3) for m in (self.fronts.get(i, ()) if isinstance(self.fronts, dict) else self.fronts[i] if i < len(self.fronts) else ()) or () if m[4] == 'p']
         dessines = {q for g in G for _, _, q in g[8]}                                  # T711 : `sans_mitoyens`, la hauteur de l'immeuble dessiné qui touche ce point
-        mitoyen = lambda x, y: next((FC.haut_maison(max(2, min(self.st['etages_max'], self.etages(q)))) for q in dessines if dedans(p.immeubles[q][0], x, y)), 0.0)
+        mitoyen = lambda x, y: next((HA.corniche(self, q) for q in dessines if dedans(p.immeubles[q][0], x, y)), 0.0)
         for q in sorted({q for g in G for _, _, q in g[8]}) if self.rl else []:    # T385 : le noyau plein de chaque immeuble, 70 cm derrière ses façades : les angles arrondis du relevé n'en ont pas, et on voyait au travers
             c = p.immeubles[q][0]; vue = p.elargir(p.jouable, p.portee)
             if isinstance(self.st.get('repli'), dict) and all(au_voisin(g) for g in G if any(m[2] == q for m in g[8])): continue   # T402 : derrière la porte en biais, le parent dessine tout l'immeuble
-            if abs(aire_s(c)) > 100: VO.noyau(self.V, c, FC.haut_maison(max(2, min(self.st['etages_max'], self.etages(q)))) - 0.3, lambda x, y: p.lire(vue, x, y), couvert, bas, mitoyen if self.st.get('sans_mitoyens') else None, self.pan_nu)
+            if abs(aire_s(c)) > 100: VO.noyau(self.V, c, HA.corniche(self, q) - 0.3, lambda x, y: p.lire(vue, x, y), couvert, bas, mitoyen if self.st.get('sans_mitoyens') else None, self.pan_nu)
         deco = AD.batir(self, G, graine) if 'angle_deco' in self.st else ()                # T631 : l'immeuble d'angle Art déco dessine lui-même ses fronts
         propres = FP.batir(self, G, N) if 'facades_propres' in self.st else {}              # T739 : {front: maisons} dessinées d'après leur relevé
         for i, (x0, y0, x1, y1, nx, ny, genre, relief, M) in enumerate(G):
@@ -364,8 +369,9 @@ class Brouillon:
                 plat = self.st.get('rdc_plat') and relief < 2                     # T570 : le front garde son dessin, percé aux seuls commerces
                 if FA.vitrines and not plat and (relief < 2 or toit <= 7): relief, FA.perces = 2, 0            # T557 : le rez-de-chaussée d'un front à commerces est en volume, ses étages restent à plat
                 if FA.vitrines and plat: FA.nu = FA.mur_nu = FA.refends(x0, y0, x1, y1, nx, ny)
-                FA.propres = propres.get(i, ()); FA.rangee(x0, y0, x1, y1, nx, ny, 'N', relief if toit > 7 or FA.vitrines or i in self.cotes else 0, graine[i], K, maisons=m or None, toit=toit); FA.nu = None; FA.propres = ()
+                FA.propres = propres.get(i, ()); avant = [q.n() for q in HA.mailles(FA)] if HM else (); FA.rangee(x0, y0, x1, y1, nx, ny, 'N', relief if toit > 7 or FA.vitrines or i in self.cotes else 0, graine[i], K, maisons=m or None, toit=toit); FA.nu = None; FA.propres = ()
                 FA.perces = tenu
+                if HM: HA.etirer(HA.mailles(FA), avant, G[i], HM[i], relief < 2 or (L < 7 and not FA.coin))
                 if plat: FA.vides = None
                 self.rangees.append((x0, y0, x1, y1, nx, ny, graine[i], [(*v[:3], v[3] % 3) for v in m] if self.recents else m, toit)); GT.pilastres(self, G[i][:6], m, relief) if 'ordonnance' in self.st else None      # T622
             self.murs_sol.append((x0, y0, x1, y1, nx, ny))
@@ -581,6 +587,7 @@ class Brouillon:
             X, Y = self.rl.jeu(Fe.x, Fe.y) if self.rl else (Fe.x, Fe.y); pave = ch & (Y >= self.st['paves'][0]) & (Y <= self.st['paves'][1]) & (np.abs(X) < 15 if self.rl else True)   # T389 : en mètres du jeu, dans l'axe de la porte
         if 'paves_lieu' in self.st: pave = ch & (Fe.y >= self.st['paves_lieu'][0]) & (Fe.y <= self.st['paves_lieu'][1])      # T596 : lieu en biais, en mètres de son repère
         Fe.rgb[ch] = SR.ENROBE; Fe.masque[ch] = (0, 0, 255, 0); Fe.rgb[pave] = SR.PAVE; Fe.masque[pave] = (255, 0, 0, 0)
+        if 'trottoir_enrobe' in self.st: TR.enrobe(Fe, p, L, ch, self.st['trottoir_enrobe'])      # T828
         if 'dalles_grises' in self.st: SR.dalles_grises(Fe, p, L, ch, self.st['dalles_grises'])
         for r in p.rues:
             n = max(2, min(8, round(p.largeur(r) / 3.4)))
@@ -715,6 +722,7 @@ class Brouillon:
         self.passages = passages
         # T620 : `bandes_velo` [x, y0, y1] : la ligne de tirets larges d'une bande cyclable ; `sans_axe` : pas de tirets d'axe (rue à sens unique)
         for x, ya, yb in self.st.get('bandes_velo', []): self.traits += [((x, y), (x, y + 3.0), 0.11, False) for y in np.arange(ya, yb - 3.0, 4.5) if all(abs(y + 1.5 - m[1]) > 4.5 for m in passages)]
+        if 'lignes' in self.st: self.traits += TR.lignes(self, passages)           # T828
         for r in [] if self.st.get('sans_axe') else p.rues:                       # axe et files en tirets, interrompus aux passages et aux carrefours
             w = p.largeur(r); n = int(r.get('lanes') or 2); files = [0.0] if n < 4 else [0.0, -w / 4, w / 4]
             for a, b in zip(r['l'], r['l'][1:]):
@@ -1103,6 +1111,7 @@ class Brouillon:
         else: self.immeubles_parc()
         self.arbres(); self.clore()
         if self.st.get('couvert'): self.grilles()
+        if 'pieds_ronds' in self.st: TR.pieds_ronds(self, self.st['pieds_ronds'])      # T828
         if self.aretes: self.meubler_rue()
         if self.jeu == 'parc': self.meubler_parc()
         self.traits += [((x, y0), (x, y1), 2.0, True) for x, y0, y1 in self.st.get('passages_axe', [])]   # T383 : le long de la rue, vers un refuge

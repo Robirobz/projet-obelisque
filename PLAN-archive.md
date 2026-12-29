@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- **T828** (29 déc.) : `capucines`, dessin 1 : hauteurs mesurées, pignons fermés, terrasses vitrées ôtées des immeubles, neuf rues latérales ouvertes (B1201), trottoirs d'enrobé. Lieu fermé, pas relu ; rendu non mesuré, rien vu sur iPhone. Plafond connu `garnier > capucines` de `t715-murs` relevé de 159 à 164 : même mur, à ôter au raccord (B1216).
 - 29 Dec: T768 (PR #351, reviewed), longest tests split into files that share benches, no check removed; a guard checks every part has its file. Open: B1145.
 - 29 Dec: T758 (PR #346, reviewed), a simple front is the photo of its HD front, always, made by the tool. Follow-up after the review: a remake starts from the place before its photos (`avant-photos.zon`), so remakes no longer wear the sheet (B1161), weigh against that place (B1162), and t758 no longer freezes four weights (B1163). Not run: rendering tests (`check` alone, `--impact`, `--profond`, `regression`, `multi`, `ab`, `perf`), iPhone.
 - 29 Dec: B1138, B1140, B1141 (PR #349), Grand Prix: slipstream (+8 % top speed, player and AI alike) and AI driving where the track opens and closes, about 6 passes a race in the wide stretches instead of 1 (simulation); server trace check accepts honest laps in the slipstream. Not run: rendering tests, `multi`, frame time, iPhone, two real phones. Server to redeploy (owner's yes awaited).

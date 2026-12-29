@@ -45,6 +45,24 @@ Dates et auteurs ci-dessous : de mémoire, non vérifiés.
 
 ## Limites du premier jet
 - **Au raccord** : une façade de `garnier` ferme encore le boulevard entre y 15 et 35 (`garnier-murs`) : à ôter alors, avec sa ligne `garnier > capucines` des cas connus de `test/t715-murs` (B1216).
-- Aire tenue à la main (boîtes dans la fiche), amorces de 20 à 35 m des rues latérales : Chaussée-d'Antin, Louis-le-Grand (amorce courte, environ 10 m), Michodière, Helder (8 m), Choiseul, Italiens, Taitbout, Gramont, Laffitte.
+- Aire tenue à la main (173 boîtes dans la fiche) ; les neuf rues latérales s'ouvrent sur 25 à 40 m environ, Louis-le-Grand et Helder comprises (B1201).
 - Façades ordinaires, relief réduit (`style.relief` 1,5) ; aucune devanture, aucun monument dessiné ; terrasses vitrées basses du relevé retirées.
 - Sources : OpenStreetMap (© les contributeurs, ODbL), Ville de Paris (ODbL), IGN BD TOPO (Licence Ouverte 2.0), Panoramax.
+
+## Volumes, lumière et sol (T828, paquet v2)
+- **Hauteurs** : chaque front monte à l'égout mesuré (IGN BD TOPO). Les combles restent estimés, la base ne les donne pas à part.
+- **Angles et pignons** : pans coupés du relevé, pignons nus ôtés. Treize petites emprises d'un niveau (3 à 4 m : terrasses vitrées de café) ne sont plus montées en façade ; à refaire en vraies vérandas avec les devantures.
+- **Rues latérales** : ouvertes jusqu'aux murs du relevé, fermées au fond par des façades lointaines et des barrières basses.
+- **Sol** : photos Panoramax (2025 et 2026) : trottoirs d'enrobé gris à bordure de granit, pas de dalles ; arbres en pied de terre rond, pas de grille ; double sens, axe blanc continu, une ligne tiretée par sens. Bordures et passages : relevé de la Ville. Largeur des lignes, tirets et teintes : estimés à l'œil.
+- **Coût** (contrôle du lieu, avant puis après) : 1 295 060 puis 1 245 852 octets ; 24 828 puis 23 766 triangles au pire ; 20 appels et 17,5 Mio de textures, inchangés.
+
+### Reste à faire à l'œil
+- Au bout, passé y 362, l'horizon est vide comme une mer : à fermer au raccord avec `montmartre`.
+- Les mêmes arcades de rez-de-chaussée se répètent (façades, devantures). Les feux sont presque noirs vus de près.
+- La ligne d'axe ne se dédouble pas avant les refuges, comme elle le fait sur les photos.
+
+### Ce qui se réemploie pour les six autres lieux
+- Tel quel, dans la fiche : `hauteurs`, `sans_verandas`, `trottoir_enrobe`, `pieds_ronds`, `angles_arrondis`, `sans_mitoyens`, `clarte`, `ombrage`, `pied`, `ombre_chaude`, `voisines_distinctes` ; `docs/lieux/fiche.md` décrit les nouvelles (T828) ; `ombre_chaude`, `angles_arrondis` : voir le code de `tools/lieux/commun/`.
+- Mur de `garnier` resté dans l'aire (`t715-murs`) : plafond connu porté de 159 à 164 points ; même mur, un potelet déplacé n'en cache plus 6. À ôter au raccord (B1216).
+- À relever pour chacun : `lignes` (sens et files), `bordures_depuis`, `debouches` et l'aire des rues latérales.
+- Ordre qui évite les reprises : ôter les vérandas d'abord (elles changent les fronts), puis tracer l'aire jusqu'aux murs avec des boîtes qui se recouvrent, puis lire `node test/lieu.mjs <nom> --banc`, enfin les teintes.
