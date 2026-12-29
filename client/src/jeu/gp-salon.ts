@@ -11,12 +11,17 @@ export const session = new SessionGp(o => sendGp(o), () => performance.now());
 /** Peut-on courir à plusieurs : connecté, à un serveur qui connaît les courses. */
 export const aPlusieurs = (): boolean => net.online && net.gp;
 
+/** Secondes avant que la main passe, telles qu'affichées (-1 : pas de compte). */
+let secondes = -1;
 let salle: HTMLElement, titre: HTMLElement, liste: HTMLElement, note: HTMLElement, lancer: HTMLButtonElement, vue = -1, liaison = 0, monde = 0;
 /** `hote` : l'écran du Grand Prix ; `trame` : les voitures des autres viennent d'arriver. */
 export function brancherSalon(hote: HTMLElement, quitter: () => void, trame: (t: Uint8Array) => void): void {
   net.onGp = m => session.recevoir(m); net.onGpTrame = trame;
+  // quitté pendant une coupure : redit dès la liaison revenue, même hors du Grand Prix
+  net.onGpLiaison = () => { if (session.ou === 'dehors') session.reliee(); };
   const bouton = (cle: 'gpSeul' | 'quitter', f: () => void): HTMLButtonElement => { const b = document.createElement('button'); b.onclick = f; b.textContent = texte(cle); return b; };
   salle = document.createElement('div'); salle.id = 'gpSalon';
+  salle.onpointerdown = () => session.present();
   titre = document.createElement('b'); liste = document.createElement('ol'); note = document.createElement('p');
   lancer = document.createElement('button'); lancer.className = 'or'; lancer.onclick = () => session.lancer();
   const boutons = document.createElement('div'); boutons.append(lancer, bouton('gpSeul', () => session.sortir()), bouton('quitter', quitter));
@@ -31,14 +36,16 @@ export function pasSalon(hote: HTMLElement): void {
     if (session.coupe && la) { liaison = net.liaisons; session.reliee(); }
     session.sonder();
   }
-  if (vue === session.version) return;
-  vue = session.version; hote.classList.toggle('salon', session.ou === 'salon');
+  const reste = session.ou === 'salon' && session.mainFin && !session.coupe ? Math.max(0, Math.ceil((session.mainFin - performance.now()) / 1000)) : -1;
+  if (vue === session.version && secondes === reste) return;
+  vue = session.version; secondes = reste; hote.classList.toggle('salon', session.ou === 'salon');
   if (session.ou !== 'salon') { monde = 0; return; }
   const l = session.salon, n = l.length, hoteId = l[0]?.[0], moi = hoteId === net.id;
   if (n > monde && monde) ding(false); monde = n;
   titre.textContent = texte('gpSalon', { a: n, b: SIEGES });
   liste.replaceChildren(...l.map(([id, nom]) => { const li = document.createElement('li'); li.textContent = nom; if (id === net.id) li.className = 'moi'; return li; }));
-  note.textContent = session.coupe ? texte('gpCoupe') : !n ? '' : moi ? texte(n < HUMAINS_MIN ? 'gpHoteSeul' : 'gpHote', { m: SIEGES }) : texte('gpInvite', { nom: l[0][1], m: SIEGES });
+  const main = reste < 0 ? '' : ' ' + texte(moi ? 'gpMain' : 'gpMainAutre', { s: reste });
+  note.textContent = session.coupe ? texte('gpCoupe') : !n ? '' : (moi ? texte(n < HUMAINS_MIN ? 'gpHoteSeul' : 'gpHote', { m: SIEGES }) : texte('gpInvite', { nom: l[0][1], m: SIEGES })) + main;
   lancer.hidden = !moi || session.coupe; lancer.disabled = n < HUMAINS_MIN; lancer.textContent = texte('gpLancer', { n: Math.max(n, HUMAINS_MIN) });
 }
 export function entrerSalon(): void { liaison = net.liaisons; session.coupe = false; session.entrer(); }

@@ -5,12 +5,15 @@
 // Client → serveur, { t:'gp', a, … } :
 //   entre   je suis dans la cabine, j'attends           sort    je quitte le salon ou la course
 //   lance   départ à n (le premier du salon seulement)  pret    mes lieux du circuit sont là
+//   la      je suis là, je garde la main (le premier du salon, au toucher de l'écran)
 //   heure   { c } mon horloge, pour connaître la sienne  revient { n, k } après une coupure, ma place dans la course n
 //   v       { v: [ligne…] } mes voitures (`LIGNE`), SEND_HZ fois par seconde
 //   choc    { s, d, x, y } ma voiture d a touché la voiture s : ce que s en reçoit (m/s)
 //   fin     { s, f } la voiture s a fini en f secondes
 // Serveur → client, { t:'gp', e, … } :
-//   salon   { l: [[id, nom]…] } le premier décide      heure { c, s }     choc (relais)
+//   salon   { l: [[id, nom]…], r? } le premier décide ; r : ms avant que la main passe au suivant s'il ne fait rien ; liste vide :
+//           le serveur m'en a sorti (muet), j'y reviens
+//   heure   { c, s }     choc (relais)
 //   course  { n, s, k, l: [place…], ia, d, cl? } tout l'état d'une course, renvoyé à chaque changement : ma place s et son secret k,
 //           l'instant d du vert (horloge du serveur, 0 : pas encore), le classement cl quand elle est finie
 //   perdue  la course demandée par `revient` n'existe plus
@@ -24,8 +27,13 @@ export const SIEGES = 8, HUMAINS_MIN = 2;
 export const PREPA_MS = 25_000, AVANCE_MS = 7_500;
 /** ms : silence qui fait perdre sa place dans le salon ; silence de qui conduit les concurrents avant d'en changer. */
 export const SALON_MUET_MS = 8_000, RELEVE_MS = 1_500;
+/** ms : à deux ou plus, le premier du salon qui ne fait aucun geste laisse la main au suivant (il passe en dernier). */
+export const MAIN_MS = 45_000;
 /** ms : place gardée après une coupure ; du premier humain arrivé à la clôture ; la course relayée après sa clôture ; sa durée au plus. */
 export const RETOUR_MS = 120_000, CLOTURE_MS = 60_000, RESTE_MS = 60_000, COURSE_MAX_MS = 900_000;
+/** m : au-delà, deux voitures ne se sont pas touchées (leurs dernières positions connues datent d'instants différents) ; ce qui peut
+ *  manquer aux mètres courus d'une voiture annoncée arrivée. */
+export const CHOC_M = 80, FIN_M = 500;
 /** Une course plus courte est refusée (s) : les trois tours, volet ouvert et à fond de bout en bout, en prennent davantage. */
 export const TEMPS_MIN_S = 150;
 

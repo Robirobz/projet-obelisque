@@ -34,6 +34,8 @@ describe('T764 : la page et la salle d\'attente', () => {
     entrerSalon(); expect(await p.voit(() => p.noms().length === 1)).toBe(true); expect(p.hote.classes.has('salon')).toBe(true); expect([p.lancer.hidden, p.lancer.disabled]).toEqual([false, true]);
     const a = await neuf.phone(s, { hello: null }); a.recu = []; a.ws.onmessage = e => { if (typeof e.data === 'string') a.recu.push(JSON.parse(e.data)); };
     a.send({ t: 'hello', v: 1, name: 'Ada', color: 0 }); a.send({ t: 'gp', a: 'entre' }); expect(await p.voit(() => p.noms().join() === 'Zoe,Ada')).toBe(true); expect(p.lancer.disabled).toBe(false);
+    // le premier voit le temps qui lui reste pour faire un geste
+    expect(await p.voit(() => /: (4[0-5]) s$/.test(p.note.textContent))).toBe(true);
     p.lancer.onclick(); expect(await p.voit(() => session.ou === 'course')).toBe(true); expect(p.hote.classes.has('salon')).toBe(false);
     expect([nomPilote(0), nomPilote(1), nomPilote(2)]).toEqual(['Vous', 'Ada', 'Pilote 2']);
     const c = session.course(); expect(c.grille[0]).toBe(6);
@@ -50,6 +52,10 @@ describe('T764 : la page et la salle d\'attente', () => {
     expect(p.lancer.hidden).toBe(true); expect(p.note.textContent).toContain('Ada'); 
     p.seul.onclick(); expect(await p.voit(() => !p.hote.classes.has('salon'))).toBe(true); await jusqua(() => a.l.filter(m => m.e === 'salon').at(-1)?.l.length === 1); expect(a.l.filter(m => m.e === 'salon').at(-1).l.length).toBe(1);
     entrerSalon(); await p.voit(() => p.noms().length === 2); p.partir.onclick(); expect([p.quitte(), session.ou]).toEqual([1, 'dehors']);
+    // liaison tombée sans que le serveur le sache (le téléphone a changé de réseau) : COURIR SEUL, et le retour le dit, hors du Grand Prix
+    entrerSalon(); await p.voit(() => p.noms().length === 2); const vieille = prises.at(-1), avant = lien.liaisons;
+    vieille.onclose({ code: 1006 }); expect(await p.voit(() => session.coupe)).toBe(true); p.seul.onclick(); expect(session.ou).toBe('dehors');
+    expect(await jusqua(() => lien.liaisons > avant)).toBe(true); expect(await jusqua(() => a.l.filter(m => m.e === 'salon').at(-1).l.length === 1)).toBe(true); vieille.close();
     entrerSalon(); await p.voit(() => p.noms().length === 2); neuf.fermer(); expect(await p.voit(() => p.note.textContent.startsWith('Connexion perdue'))).toBe(true); p.seul.onclick(); expect(session.ou).toBe('dehors');
   }, 40_000);
 });

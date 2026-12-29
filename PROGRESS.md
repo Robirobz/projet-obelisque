@@ -9530,3 +9530,11 @@ Propriétaire : « réduire le temps à moins de 2 minutes, si c'est possible »
 - **Vérité observée** : 342 essais lancés un à un sous `strace`, 46 826 lectures de fichiers suivis : après correction (motifs `**/` et `{a,b}`, dossier du fichier lui-même, fichiers nommés dans un JSON, `../nom.json`), aucune absente du graphe. Les essais de plus de 30 s n'ont pas été tracés.
 - **Passages rouges** : 22 passages de PR en échec, 36 essais rouges, 35 auraient été retenus. Le 36e (`file-joueur`, passage 51900290997) est un dépassement de délai de 60 s sur une PR qui ne changeait que du décor.
 - **Restes** : la limite de 20 travaux simultanés du compte gratuit n'est pas vérifiée (documentation GitHub inaccessible d'ici). Piste si le propriétaire veut mieux : ne plus traiter comme une suppression un paquet de lieu renuméroté (16 PR sur 40), et couper `la-haut`, `t573`, `t550-portes`, `t352` (150 à 214 s).
+
+## B1144 (29 déc.) — retours de relecture du Grand Prix en ligne et du record au tour
+
+- Salon : le sorti pour silence reçoit un salon vide et redemande à entrer ; « Quitter » pendant une coupure est redit au retour (`revient` puis `sort`) ; après 45 s sans geste à deux ou plus, la main passe (`la`, `r`) ; qui attend n'est pas renvoyé pour absence.
+- Serveur : cadence sur `entre`, `revient`, `la` ; `choc` à plus de 80 m refusé ; arrivée sans les mètres refusée.
+- Record : tour chronométré en secondes conduites (le saut d'horloge de `caler` faisait un `trou`) ; relecture bornée en latéral (156 m/s²) et en mètres au-dessus de 57,1 m/s (171 m par tour). Mesuré : un tracé forgé à 57 m/s au milieu (67,0 s) ou 60 m/s à la corde (62,9 s) passe encore.
+- Chaque correctif retiré à son tour fait rougir les tests (serveur 6, session 7, chrono 2, relecture 3).
+- Non fait : suite navigateur, `multi`, essai sur iPhone ; serveur à redéployer.

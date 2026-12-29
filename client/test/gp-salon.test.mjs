@@ -1,7 +1,7 @@
 // T764 : le salon du Grand Prix et les règles de la course, contre le vrai serveur (aucun navigateur). Horloge du serveur figée puis
 // avancée à la main : aucune attente ne dépend de la machine.
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { PILOTES } from '@shared/gp';
+import { LONGUEUR, PILOTES, TOURS } from '@shared/gp';
 import * as S from '@shared/gp-salon';
 import { banc, jusqua } from './lien-outils.mjs';
 
@@ -23,6 +23,7 @@ async function tel(name) {
 const tels = async n => { const l = []; for (let k = 0; k < n; k++) l.push(await tel('Pilote' + 'ABCDEFGHI'[k])); return l; };
 const entrent = async l => { for (const q of l) { q.gp('entre'); await q.vu(); } };
 const tous = async l => { for (const q of l) await q.vu(); };
+const ARRIVE = TOURS * LONGUEUR;
 const ligne = (p, t, x, couru = 0) => S.code(p, { t, x, y: 0, h: 0, vx: 50, vy: 0, w: 0, steer: 0, couru, volet: 0 });
 /** Deux humains en course, le vert donné, l'horloge `apres` ms après lui. */
 async function enCourse(n = 2, apres = 0) {
@@ -89,14 +90,14 @@ describe('T764 : la course vue du serveur', () => {
   }, 30_000);
   it('le même classement pour tous ; les temps impossibles et ceux des autres sont refusés', async () => {
     const [x, y] = await enCourse(2, 240_000);
-    x.gp('v', { v: [ligne(0, 240, -1300, 9000), ligne(2, 240, -1300, 8000), ligne(3, 240, -1300, 8500)] }); y.gp('v', { v: [ligne(1, 240, -1300, 100)] });
+    x.gp('v', { v: [ligne(0, 240, -1300, ARRIVE), ligne(2, 240, -1300, 8000), ligne(3, 240, -1300, 8500), ligne(4, 240, -1300, ARRIVE)] }); y.gp('v', { v: [ligne(1, 240, -1300, ARRIVE)] });
     x.gp('fin', { s: 0, f: 100 }); x.gp('fin', { s: 1, f: 230 }); x.gp('fin', { s: 0, f: 260 }); await tous([x, y]); expect(y.course().l.map(l => l[3]).every(f => !f)).toBe(true);
     x.gp('fin', { s: 4, f: 231 }); x.gp('fin', { s: 0, f: 235.5 }); y.gp('fin', { s: 5, f: 200 }); await tous([x, y]); expect(y.course().cl).toBeUndefined();
     y.gp('fin', { s: 1, f: 229 }); await tous([x, y]); await s.avance(70); expect(await jusqua(() => x.course().cl && y.course().cl)).toBe(true);
     expect(x.course().cl).toEqual(y.course().cl); expect(x.course().cl.slice(0, 5)).toEqual([1, 4, 0, 3, 2]);
   }, 30_000);
   it('un seul arrivé : les autres ont CLOTURE_MS, puis la course se clôt', async () => {
-    const [x, y] = await enCourse(2, 240_000); x.gp('fin', { s: 0, f: 239 }); await tous([x, y]);
+    const [x, y] = await enCourse(2, 240_000); x.gp('v', { v: [ligne(0, 240, -1300, ARRIVE)] }); x.gp('fin', { s: 0, f: 239 }); await tous([x, y]);
     await s.avance(S.CLOTURE_MS - 1000); await tous([x, y]); expect(y.course().cl).toBeUndefined();
     await s.avance(2000); expect(await jusqua(() => y.course().cl)).toBe(true); expect(y.course().cl[0]).toBe(0);
   }, 30_000);

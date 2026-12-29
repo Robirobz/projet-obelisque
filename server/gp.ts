@@ -2,7 +2,8 @@
 // du départ, les arrivées, et le relais des voitures entre les seuls pilotes d'une course. Aucune physique : shared/gp-salon.ts dit les
 // messages, les téléphones simulent (shared/gp-enligne.ts). Rien n'est écrit en base.
 import { randomBytes } from 'node:crypto';
-import { AVANCE_MS, classer, CLOTURE_MS, COURSE_MAX_MS, ecartLignes, ecritTrame, HUMAINS_MIN, ligneValide, metres, PREPA_MS, RELEVE_MS, RESTE_MS, RETOUR_MS, SALON_MUET_MS, SIEGES, TEMPS_MIN_S, type Place } from '../shared/gp-salon';
+import { LONGUEUR, TOURS } from '../shared/gp';
+import { AVANCE_MS, CHOC_M, classer, CLOTURE_MS, COURSE_MAX_MS, ecartLignes, ecritTrame, FIN_M, HUMAINS_MIN, ligneValide, MAIN_MS, metres, PREPA_MS, RELEVE_MS, RESTE_MS, RETOUR_MS, SALON_MUET_MS, SIEGES, TEMPS_MIN_S, type Place } from '../shared/gp-salon';
 import { cadence } from './garde';
 
 export interface Pilote { id: number; name: string; ready: boolean; vu: number; actif: number; cd: Record<string, number> }
@@ -18,13 +19,20 @@ export function ouvrirGp<P extends Pilote>(fils: Fils<P>): { message(p: P, m: Re
   const courses = new Set<Course<P>>(), ou = new Map<P, Course<P>>();
   const siegeDe = (c: Course<P>, p: P): number => c.sieges.findIndex(s => s.p === p);
 
-  const direSalon = (): void => { const o = { t: 'gp', e: 'salon', l: salon.map(p => [p.id, p.name]) }; for (const p of salon) fils.texte(p, o); };
-  const quitteSalon = (p: P): void => { if (salon.includes(p)) { salon = salon.filter(q => q !== p); direSalon(); } };
+  // qui a la main, à deux ou plus, et jusqu'à quand sans un geste de lui
+  let main: P | null = null, echeance = 0;
+  function direSalon(now: number): void {
+    const hote = salon.length >= HUMAINS_MIN ? salon[0] : null;
+    if (hote !== main) { main = hote; echeance = now + MAIN_MS; }
+    const o = { t: 'gp', e: 'salon', l: salon.map(p => [p.id, p.name]), ...(main && { r: Math.max(0, echeance - now) }) };
+    for (const p of salon) fils.texte(p, o);
+  }
+  const quitteSalon = (p: P, now: number): void => { if (salon.includes(p)) { salon = salon.filter(q => q !== p); direSalon(now); } };
   function dire(c: Course<P>): void {
     c.sieges.forEach((s, i) => { if (s.p) fils.texte(s.p, { t: 'gp', e: 'course', n: c.n, s: i, k: s.cle, l: c.places, ia: c.ia, d: c.vert, ...(c.cl && { cl: c.cl }) }); });
   }
   function lancer(now: number): void {
-    const humains = salon; salon = [];
+    const humains = salon; salon = []; main = null;
     const c: Course<P> = {
       n: ++numero, ia: 0, vuIa: now, debut: now, vert: 0, premier: 0, fini: 0,
       sieges: Array.from({ length: SIEGES }, (_, i) => ({ p: humains[i] ?? null, cle: humains[i] ? randomBytes(8).toString('hex') : '', coupe: 0, pret: false, l: null, ms: 0, neuf: false, sauts: 0 })),
@@ -67,19 +75,22 @@ export function ouvrirGp<P extends Pilote>(fils: Fils<P>): { message(p: P, m: Re
       const c = ou.get(p), i = c ? siegeDe(c, p) : -1;
       switch (m.a) {
         case 'entre':
+          // chaque demande fait répondre tout le salon ou la course : bornée dans tous les cas
+          if (!cadence(p.cd, 'gpEntre', now, 4, 1000)) return;
           // revenu d'une coupure, il se croit encore au salon : la course est partie sans qu'il le sache
           if (c && m.r === 1 && !c.cl) { dire(c); return; }
-          if (salon.includes(p)) { direSalon(); return; }
-          if (!cadence(p.cd, 'gpEntre', now, 4, 1000)) return;
+          if (salon.includes(p)) { direSalon(now); return; }
           if (c) abandonne(c, i, now);
-          p.actif = now; salon.push(p); direSalon();
+          p.actif = now; salon.push(p); direSalon(now);
           if (salon.length === SIEGES) lancer(now);
           break;
-        case 'sort': quitteSalon(p); if (c) abandonne(c, i, now); break;
+        case 'sort': quitteSalon(p, now); if (c) abandonne(c, i, now); break;
+        case 'la': if (salon[0] === p && cadence(p.cd, 'gpLa', now, 2, 1000)) { p.actif = now; echeance = now + MAIN_MS; direSalon(now); } break;
         case 'lance': if (salon[0] === p && salon.length >= HUMAINS_MIN) { p.actif = now; lancer(now); } break;
         case 'pret': if (c) c.sieges[i].pret = true; break;
         case 'heure': if (cadence(p.cd, 'gpHeure', now, 12, 400)) fils.texte(p, { t: 'gp', e: 'heure', c: nombre(m.c, 1e13), s: now }); break;
         case 'revient': {
+          if (!cadence(p.cd, 'gpRevient', now, 4, 1000)) return;
           const d = [...courses].find(q => q.n === m.n), k = d && typeof m.k === 'string' && m.k ? d.sieges.findIndex(s => s.cle === m.k) : -1;
           if (!d || k < 0) { fils.texte(p, { t: 'gp', e: 'perdue', n: nombre(m.n, 1e9) }); return; }
           const s = d.sieges[k]; if (s.p) ou.delete(s.p);
@@ -90,6 +101,8 @@ export function ouvrirGp<P extends Pilote>(fils: Fils<P>): { message(p: P, m: Re
         case 'choc': {
           const s = nombre(m.s, SIEGES - 1), d = nombre(m.d, SIEGES - 1);
           if (!c || !c.sieges[s] || !c.sieges[d] || s === d || (d !== i && !(c.places[d][0] < 0 && c.ia === i)) || !cadence(p.cd, 'gpChoc', now, 8, 150)) return;
+          const vu = c.sieges[s].l, moi = c.sieges[d].l;
+          if (vu && moi && ecartLignes(vu, moi) > CHOC_M) return;
           const q = c.sieges[c.places[s][0] < 0 ? c.ia : s].p;
           if (q && q !== p) fils.texte(q, { t: 'gp', e: 'choc', s, d, x: nombre(m.x, 15), y: nombre(m.y, 15) });
           break;
@@ -97,7 +110,9 @@ export function ouvrirGp<P extends Pilote>(fils: Fils<P>): { message(p: P, m: Re
         case 'fin': {
           const s = nombre(m.s, SIEGES - 1), f = nombre(m.f, 1e4);
           if (!c || !c.vert || c.cl || !c.places[s] || c.places[s][3] || c.places[s][2] || (s !== i && !(c.places[s][0] < 0 && c.ia === i))) return;
-          if (f < TEMPS_MIN_S || f > (now - c.vert) / 1000 + 1) return;
+          const l = c.sieges[s].l;
+          // le téléphone redit son arrivée chaque seconde : une position en retard ne la perd pas
+          if (f < TEMPS_MIN_S || f > (now - c.vert) / 1000 + 1 || !l || metres(l) < TOURS * LONGUEUR - FIN_M) return;
           c.places[s][3] = Math.round(f * 1000) / 1000;
           if (c.places[s][0] >= 0 && !c.premier) c.premier = now;
           dire(c);
@@ -107,13 +122,15 @@ export function ouvrirGp<P extends Pilote>(fils: Fils<P>): { message(p: P, m: Re
     },
     /** Sa connexion est fermée : il sort du salon ; en course, sa place l'attend RETOUR_MS. */
     quitte(p, now) {
-      quitteSalon(p);
+      quitteSalon(p, now);
       const c = ou.get(p); if (!c) return;
       const i = siegeDe(c, p); ou.delete(p); c.sieges[i].p = null; c.sieges[i].coupe = now;
       if (c.ia === i && releve(c, now)) dire(c);
     },
     tour(now) {
-      for (const p of salon) if (now - p.vu > SALON_MUET_MS) quitteSalon(p);
+      // muet : sorti, et dit à lui aussi (sa liaison tient peut-être : sa page reviendra dans le salon) ; qui répond n'est pas un absent
+      for (const p of salon) if (now - p.vu > SALON_MUET_MS) { quitteSalon(p, now); fils.texte(p, { t: 'gp', e: 'salon', l: [] }); } else p.actif = now;
+      if (main && now >= echeance) { salon.push(salon.shift()!); direSalon(now); }
       for (const c of courses) {
         let change = false;
         const presents = c.sieges.filter(s => s.p);
