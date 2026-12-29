@@ -9646,3 +9646,13 @@ toutes rouges. `check -- --lieu` : filtre gardé, les bassins protègent le lieu
 - `gp-enligne` avec aspiration et DRS : réseau courant médiane 0,61 m, p99 1,86 m, pire pas irrégulier 0,20 m ; 250 ms : médiane 1,69, p99 5,29 m (limite 6), pire 1,14 m (limite 1,2) : marge faible sur le pire pas. Les essais de gigue se jouent au premier tour, donc sans DRS ; le DRS est exercé dans l'essai à trois tours et celui de B1144.
 - Part non lissée : saut maximal mesuré 0,86 en un pas (le relecteur disait 0,92) ; la lisser changerait l'équilibre des courses. `shared/drs.ts` : commentaire seul, rien à redéployer.
 - Page : 4 586,60 → 4 587,34 ko (gzip 2 361,93 → 2 362,10). Regard : course forcée au départ sans les lieux (la sonde ne les monte pas), 844×390 en français, signe allumé de lui-même à 2,5 s ; 568×320 en allemand, signe forcé.
+
+## T775 — feuille des records au dos des cabines (29 déc)
+
+- Fichiers : `decor/feuille-records.ts` (géométrie, peinture), `jeu/feuilles-plan.ts` (règles pures), `jeu/feuilles.ts` (branchement) ; appels dans `decor/cabines.ts`, `jeu/passage.ts`, `jeu/rendu.ts` ; crochets `feuilles`, `regarder` et `recevoirRecords`.
+- Lisibilité : à la vue de jeu, le corps du joueur cache la feuille et une ligne ne fait que quelques pixels ; d'où la caméra de lecture.
+- Bouton « Regarder » puis « Dézoomer » (demande du propriétaire en cours de tâche ; `jeu/actions/feuilles.ts`, une ligne dans le registre) : il remplace le départ automatique du premier jet. Trajet 0,6 s. Mutations du bouton, essai rouge à chaque fois : stick ignoré, relâche du stick ignorée, passage, câlin, coup, couloir des passants. Mots mesurés dans les dix langues : 51 px au plus (DÉZOOMER) dans un disque de 70.
+- Dos accessibles à pied : par la marche simulée (`t775-dos.test.mjs`), de la porte au dos des deux cabines ; terrain plat et libre.
+- Réglage de lumière : premier essai au même gain de 1,9 : feuille du Grand Prix (plein soleil) délavée, encre effacée ; gain par cabine, encre épaissie d'un contour.
+- Pas de caméra borné par l'essai : moins de 0,35 m et 0,12 rad entre deux images, coupures comprises. Mutations (essai rouge à chaque fois) : caméra débranchée, marge de vue, marge de lecture, repeinture permanente, lettres jamais réduites.
+- Page : 4 589 827 octets avant, 4 598 060 après, soit + 8 233 (la fusion de `main` comprise). Aucun essai de rendu lancé ; temps d'image non mesuré.

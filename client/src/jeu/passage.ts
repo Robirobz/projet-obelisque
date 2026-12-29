@@ -24,6 +24,7 @@ import { entrerNoel, sortirNoel } from './noel';
 import { brancherGp, entrerGp, sortirGp } from './gp';
 import { grondement, thud } from '../audio';
 import { t as texte } from './langue';
+import { pasFeuilles } from './feuilles';
 
 type Monde = 'jour' | 'nuit' | 'noel' | 'gp';
 /** Cabine empruntée (la dernière dont on a approché la porte), et ce qui en dépend : place devant, dedans, cap vers la porte. */
@@ -93,7 +94,7 @@ export function stepPassage(): boolean {
   // T190 : aucune zone ne charge ni ne reste ouverte pendant un passage ou dans un autre monde que la place de jour
   GEL.ailleurs = monde !== 'gp' && (t >= 0 || monde !== 'jour');
   if (t >= 0 && mode !== 'foot') finir();
-  vuePassage?.pres(camera.position.x, -camera.position.z);
+  vuePassage?.pres(camera.position.x, -camera.position.z); pasFeuilles(monde === 'jour');
   if (t < 0) {
     const pres = PORTES_.find(p => presPorte(walker.x, walker.y, p.n)); if (pres) ici = pres;
     // T737b : sans condition d'être sur la place, la cabine du Grand Prix est dans un lieu
