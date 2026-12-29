@@ -54,7 +54,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T558 | **Notables around the square**: Rivoli front, Saint-Florentin done (T506) | doing | other session | With T504 (B876) |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
 | T751 | **Téléportation : la raison de l'échec, et charger même à la netteté minimale** (owner, 29 Dec: « les bugs doivent avoir une raison » ; « même en netteté minimale ça devrait être possible ») | doing | builder-gameplay | Echec constaté dans le navigateur le 29 déc. : paquet retiré par une publication (404), finesse au minimum, nouvel essai refusé pendant 30 s |
-| T752 | **Vingt appuis en haut à droite : avertir, puis recharger la dernière version sans cache** (owner, 29 Dec: « ça éviterait les gens qui gardent une vieille version ») | review | builder-gameplay | Fait (`livraison.md`) : 20 appuis dans le coin haut droit, carte, `cache: reload` puis adresse neuve ; réglages gardés ; raisons hors ligne/erreur/fichier. Sondé en Chrome, pas sur iPhone ni sur l'artefact ; page téléchargée deux fois. Suite de T317 |
+| T752 | **Vingt appuis en haut à droite : recharger sans cache** (owner, 29 Dec) | review | builder-gameplay | Pas vu sur iPhone ni artefact (`livraison.md`) |
 
 ## Rues en cours
 
