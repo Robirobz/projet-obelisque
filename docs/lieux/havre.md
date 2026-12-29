@@ -299,6 +299,7 @@ La méthode est dans `devantures.md` (« Autre lieu que `vignon` ») ; le tri de
 | Rebâti, les 24 clefs vides | 1 850 320 | 1 383 050 | 54 771 | 20,5 | 44 |
 
 - Part d'une devanture, pour les 24 clefs à redessiner : son plafond de triangles ci-dessus ; **10 ko et 0,14 Mio de textures en tout** (environ 27 000 texels, soit 270 × 100 ; pas les 0,4 Mio de la méthode générale). Il reste 448 triangles : 228 vont aux arcades, 160 aux quatre ajouts.
+- **Marge réelle après les premiers numéros (T776, 29 déc.)** : 2 042 900 octets et 22,2 Mio avec les 104, 108-110 et leurs voisins fusionnés. Il reste 54 ko et 1,8 Mio pour une quinzaine de numéros : viser **3,5 ko et 0,1 Mio de plus** que la devanture remplacée, par numéro, et donner cet écart dans le compte rendu.
 - Triangles à gagner sans rien changer à l'image : presque rien, 38 de surface nulle et 32 en double exact dans `havre-volumes2`. 433 autres sont dos à dos (`havre-mobilier2` 224, `havre-pierre-a` et `-b` 120, portes 88, `repli-feuilles` 1) : à regarder avant d'y toucher. Rien n'a été retiré.
 - **L'assembleur** : rebâtir `havre`, même sans aucun numéro, change déjà 21 pièces sur 222 par rapport à la v25 en ligne. Aucune devanture ; mais 7 petits solides posés autrement (1 potelet, 1 corbeille, 5 bornes, déplacés de 2 m au plus) : vérifier qu'aucun ne tombe sur une voiture garée ou devant une vitrine.
 - **Deuxième vague**, budgets des lieux rebâtis : `pepiniere` 53 676 triangles au pire, 1 622 976 octets, 21,8 Mio ; `amsterdam` 49 490, 1 617 404 octets, 20,9 Mio.
