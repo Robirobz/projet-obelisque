@@ -55,6 +55,15 @@ def dans(P, x, y):
 def au_fosse(x, y): return dans(FOSSE, np.abs(x), y)
 
 
+def couper_y(P, y, s):
+    """La part du polygone au-dessus (`s` = 1) ou au-dessous (-1) de `y` ; ici chaque polygone n'est coupé qu'en un morceau."""
+    r = []
+    for a, b in zip(P, P[1:] + P[:1]):
+        if (a[1] - y) * s >= 0: r.append(a)
+        if (a[1] - y) * (b[1] - y) < 0: r.append((a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]), y))
+    return r
+
+
 def hors_hotel(b):
     """Une emprise du relevé qui n'est pas redessinée ici."""
     for x, y in b['s']:
@@ -118,7 +127,7 @@ class Invalides(B.Brouillon):
         Q = self.Q
         for f, a, b, n in (('s', (x0, y0), (x1, y0), (0, -1)), ('n', (x1, y1), (x0, y1), (0, 1)), ('o', (x0, y1), (x0, y0), (-1, 0)), ('e', (x1, y0), (x1, y1), (1, 0))):
             if f in faces: self.pan(a, ((b[0] - a[0]) / (math.dist(a, b) or 1), (b[1] - a[1]) / (math.dist(a, b) or 1)), n, 0, z0, math.dist(a, b), z - 0.5, c, pas=11.0 if mur else 30.0)
-        if corniche: Q.bloc(x0 - corniche, y0 - corniche, x1 + corniche, y1 + corniche, z - 0.5, z, PALE, 'h' * (not hr) + faces)
+        if corniche: Q.bloc(x0 - corniche, y0 - corniche, x1 + corniche, y1 + corniche, z - 0.5, z, PALE, 'b' + 'h' * (not hr) + faces)
         if hr: self.comble(x0 - corniche, y0 - corniche, x1 + corniche, y1 + corniche, z, hr)
         else: Q.bloc(x0, y0, x1, y1, z, z, PLOMB, 'h')
         if mur: self.murs_dessines.append((x0, y0, x1, y1))
@@ -279,7 +288,7 @@ class Invalides(B.Brouillon):
             Q.bloc(x0, y0, x1, y1, 0, 0.95, QUAI, 'snoe', 0.95); Q.bloc(x0 - 0.12, y0 - 0.12, x1 + 0.12, y1 + 0.12, 0.95, 1.2, PALE, 'hsnoe'); self.murs_dessines.append((x0, y0, x1, y1))
         # les parapets du pont sur le fossé, de la porte aux pavillons
         for x0, x1 in ((-6.6, -6.0), (6.0, 6.6)): Q.bloc(x0, 8.0, x1, 25.0, 0, 1.2, QUAI, 'hsnoe'); self.murs_dessines.append((x0, 8.0, x1, 25.0))
-        for x, y in [(s * x, 28.0) for s in (-1, 1) for x in range(16, 40, 6)] + [(s * x, 42.0) for s in (-1, 1) for x in range(46, 100, 9)]:
+        for x, y in [(s * x, 28.0) for s in (-1, 1) for x in range(16, 40, 6)] + [(s * x, 42.0) for s in (-1, 1) for x in range(46, 100, 18)]:
             self.canon(x, y, 0, -1); self.solide(x, y - 0.3, 0.5, 1.5, 'zone-canon', 1.1)
         for x in (-9.0, 9.0):
             self.masse(x - 2.8, 25.0, x + 2.8, 29.5, 5.2, 2.6)
@@ -398,7 +407,7 @@ class Invalides(B.Brouillon):
             Q.plan([e(0, 6.2, 21.0), e(l, 6.2, 21.0), e(l, 7.4, 21.0), e(0, 7.4, 21.0)], PLOMB, (0, 0, 1))
             for i in (1, 3, 5, 7) if t[0] == 0 else (2, 6): x, y, _ = e(l * i / 8, 6.6, 0); self.souche(x, y, 20.6, *((0.8, 1.6) if t[0] == 0 else (1.6, 0.8)), 2.2)
         for x in (-COUR, COUR):
-            for y, s in ((a, 1), (b, -1)): u, v = sorted((x - math.copysign(0.4, x), x + math.copysign(9.0, x))); p, q = sorted((y + s * 6.6, y - s * 3.0)); Q.bloc(u, p, v, q, 14.0, 15.4, PALE, 'snoe'); self.comble(u, p, v, q, 15.4, 9.0, 2.4)
+            for y, s in ((a, 1), (b, -1)): u, v = sorted((x - math.copysign(0.4, x), x + math.copysign(9.0, x))); p, q = sorted((y + s * 6.6, y - s * 3.0)); Q.bloc(u, p, v, q, 14.0, 15.4, PALE, 'bsnoe'); self.comble(u, p, v, q, 15.4, 9.0, 2.4)
         for s in (-1, 1):
             x0, x1 = sorted((s * COUR, s * 39.0)); self.masse(x0 + 0.9 * (s > 0), 259.6, x1 - 0.9 * (s < 0), 260.8, 7.0, 0, SALE); self.solide(s * 35.85, 260.2, 3.15, 0.6, 'zone-pavillon', 7.0); u, v = sorted((s * (COUR + 0.8), s * 39.0)); Q.plan([(u, 260.8, 6.9), (v, 260.8, 6.9), (v, SUD, 6.9), (u, SUD, 6.9)], OCRE, (0, 0, -1), 0.7)
             x0, x1 = sorted((s * (COUR + 7.0), s * 50.0)); self.masse(x0, FOND, x1, SUD - 9, 14.2, 6.3, faces='oe'[s > 0]); self.O.boite(min(s * 35.8, s * 50.0), FOND, max(s * 35.8, s * 50.0), SUD - 9, 0, 20.0)
@@ -519,14 +528,14 @@ class Invalides(B.Brouillon):
         Q.bloc(-X, 345.4, X, NU, 28.4, 28.4, PLOMB, 'h')
         for x, y in ((-22.2, 372.8), (22.7, 391), (-9.3, 405.0), (22.7, 372.6), (9.9, 405.0), (-22.3, 391.2)): self.rond(x, y, 2.2, 1.9, 28.4, 30.0, 8, PLOMB); self.rond(x, y, 1.9, 0.1, 30.0, 31.6, 8, PLOMB)
         A = lambda r, w: (r * math.cos(w), cy + r * math.sin(w))
-        self.rond(0, cy, 16.6, 16.6, 28.4, 33.6, 24, PIERRE); self.rond(0, cy, 17.1, 17.1, 33.6, 34.2, 24, PALE); Q.prisme(0, cy, 17.1, 17.1, 34.2, 34.2, 24, PALE, True)
+        self.rond(0, cy, 16.6, 16.6, 28.4, 33.6, 24, PIERRE); self.rond(0, cy, 17.1, 17.1, 33.6, 34.2, 24, PALE); Q.prisme(0, cy, 17.1, 17.1, 34.2, 34.2, 20, PALE, True)
         # tambour et attique : douze baies cintrées, une paire de colonnes entre deux
         def anneau(r, z0, z1, l, zb, zn, prof, seg):
             c = 2 * r * math.tan(TRAVEE / 2)
             for i in range(12):
                 w = TRAVEE * (i + 0.5); m = (math.cos(w), math.sin(w)); t = (-m[1], m[0]); p = (r * m[0] - t[0] * c / 2, cy + r * m[1] - t[1] * c / 2)
                 self.panneau(p, t, m, 0, c, z0, z1, [(c / 2, l, zb, zn, l)], PIERRE, prof, VITRE, seg); yield p, t, m, c
-        def couronne(r0, z0, z1, c=PALE, r1=None, n=24): self.rond(0, cy, r0, r1 or r0, z0, z1, n, c)
+        def couronne(r0, z0, z1, c=PALE, r1=None, n=20): self.rond(0, cy, r0, r1 or r0, z0, z1, n, c)
         for p, t, m, c in anneau(13.7, 34.2, 45.6, 1.35, 36.2, 42.4, 0.7, 5): self.boite_mur(p, t, m, c / 2 - 1.7, 35.5, c / 2 + 1.7, 36.2, 0, 0.25, PALE, 'fhgd')
         for i in range(12):
             w = TRAVEE * i; m = (math.cos(w), math.sin(w)); t = (-m[1], m[0]); fort = i % 3 != 0; rc = 15.9 if fort else 14.9; p = (0.0, cy)
@@ -538,10 +547,10 @@ class Invalides(B.Brouillon):
             for s in (-0.5, 0.5): Q.plan([(m[0] * r + t[0] * s, cy + m[1] * r + t[1] * s, z) for r, z in V], PIERRE, (t[0] * s, t[1] * s, 0))
             for (r0, z0), (r1, z1) in zip(V[1:], V[2:]): Q.plan([(m[0] * r + t[0] * s, cy + m[1] * r + t[1] * s, z) for r, z, s in ((r0, z0, -0.5), (r0, z0, 0.5), (r1, z1, 0.5), (r1, z1, -0.5))], PALE, (*m, 0.5))
             x, y = A(13.7, w); self.rond(x, y, 0.5, 0.3, 56.0, 57.0, 5, PLOMB); self.rond(x, y, 0.55, 0.08, 57.0, 58.6, 5, PLOMB)
-        couronne(15.2, 45.6, 46.4); couronne(14.95, 46.4, 47.0, PIERRE); couronne(15.3, 47.0, 47.4, PALE, 16.1); couronne(16.1, 47.4, 47.8); Q.prisme(0, cy, 16.1, 16.1, 47.8, 47.8, 24, PALE, True)
-        couronne(15.0, 47.8, 49.0, PALE, n=24); Q.prisme(0, cy, 15.15, 15.15, 49.0, 49.2, 24, PALE, True)
+        couronne(15.2, 45.6, 46.4); couronne(14.95, 46.4, 47.0, PIERRE); couronne(15.3, 47.0, 47.4, PALE, 16.1); couronne(16.1, 47.4, 47.8); Q.prisme(0, cy, 16.1, 16.1, 47.8, 47.8, 20, PALE, True)
+        couronne(15.0, 47.8, 49.0); Q.prisme(0, cy, 15.15, 15.15, 49.0, 49.2, 20, PALE, True)
         for _ in anneau(13.0, 48.0, 55.0, 0.95, 50.0, 52.6, 0.5, 4): pass
-        couronne(13.4, 55.0, 55.4, PALE, 14.2); couronne(14.2, 55.4, 56.0); Q.prisme(0, cy, 14.2, 14.2, 56.0, 56.0, 24, PALE, True)
+        couronne(13.4, 55.0, 55.4, PALE, 14.2); couronne(14.2, 55.4, 56.0); Q.prisme(0, cy, 14.2, 14.2, 56.0, 56.0, 20, PALE, True)
         # coupole : plomb, bague d'or, côtes doubles, trophées empilés entre deux côtes
         prof = [(13.1, 56.0), (13.0, 58.6), (12.4, 61.6), (11.1, 64.8), (9.0, 67.8), (6.6, 70.0), (4.6, 71.2)]; pente = [math.atan2(b[0] - a[0], b[1] - a[1]) for a, b in zip(prof, prof[1:])]
         for (r0, z0), (r1, z1) in zip(prof, prof[1:]): self.rond(0, cy, r0, r1, z0, z1, 30, PLOMB)
@@ -580,14 +589,18 @@ class Invalides(B.Brouillon):
         super().immeubles_pierre()
 
     # --------------------------------------------------------------- sol
-    def hors_chaussee(self): return ~self.p.chaussee & ~au_fosse(self.p.X[None, :], self.p.Y[:, None])
+    def hors_chaussee(self):
+        """Rien au-dessus du fossé ; une fente de 25 cm, hors d'atteinte, le relie au bord du cadre : une dalle sans trou n'a pas de pont à croiser."""
+        x, y = np.abs(self.p.X[None, :]), self.p.Y[:, None]; return ~self.p.chaussee & ~au_fosse(x, y) & ~((x > 108.5) & (np.abs(y - 100.125) < 0.2))
 
     def nappe(self, sol, xs, rangs, eaux):
-        """Le sol à plat, ouvert au-dessus du fossé."""
+        """Le sol à plat, ouvert au-dessus du fossé ; coupé par rang (la feuille est repliée)."""
         x0, x1, y0, y1 = self.p.cadre; r = lambda a, b, c, d: [(a, b), (c, b), (c, d), (a, d)]
         coin = [(50.0, 15.5), (x1, 15.5), (x1, 150.0), (109.0, 150.0), (109.0, 33.0), (50.0, 23.4)]
         for P in (r(x0, y0, x1, 15.5), coin, miroir(coin), r(-6.6, 15.5, 6.6, 25.0), r(-11.8, 25.0, 11.8, 26.0), r(-41, 26, 41, 40), r(-102, 40, 102, 150), r(x0, 150.0, x1, y1)):
-            for t in oreilles(P): sol.face([(*P[i], 0) for i in t], (0, 0, 1), uv=[self.Fe.uv(*P[i]) for i in t])
+            for a, b in rangs:
+                C = couper_y(couper_y(P, a, 1), b, -1)
+                for t in oreilles(C) if len(C) > 2 else []: sol.face([(*C[i], 0) for i in t], (0, 0, 1), uv=[self.Fe.uv(*C[i]) for i in t])
 
     def peindre_sol(self):
         """Par-dessus le sol commun : gravier de l'avant-cour et du parterre sud, pavés de l'axe, des diagonales et de la cour, dalles au pied des
