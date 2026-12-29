@@ -26,7 +26,7 @@ Dans l'ordre du plus vu au moins vu (jugé : proximité de la porte, longueur, a
 | 12 | 25 Italiens (restaurant) | sud, 220 à 230 ; (691 ; 1024) | front rouge sombre, échafaudage | lettres claires sur trois lignes | échafaudage encore là | 2 |
 | 13 | 23 Italiens (bar, restaurant) | sud, 230 à 250 ; (702 ; 1034) | bistrot à bandeau noir, chaises rouges ; puis front rouge | bout de store rouge ; lettres blanches | le restaurant : chaîne ou non | 2 |
 | 14 | 38 Italiens (vêtements, musée) | nord, 130 à 170 ; (611 ; 1003) | immeuble blanc à arcades ; fanions magenta aux arches ; front noir à lettres blanches | stores bleu marine | le musée attribué par la couleur, non lu | 2 |
-| 15 | 34 et 36 Italiens (restauration rapide) | nord, 170 à 192 ; (634 ; 1023) | marquise de verre à bandeau brun-rouge ; puis front sombre à lettre jaune | marquise ; pas de store | | 2 |
+| 15 | 34 et 36 Italiens (restauration rapide) | nord, 170 à 192 ; (634 ; 1023) | marquise de verre à bandeau brun-rouge ; puis front sombre à lettre jaune | marquise au 36 ; deux stores verts au 34 (T899) | | 2 |
 | 16 | 26 Italiens (café-restaurant) | nord, 245 à 262 ; (689 ; 1070) | angle de la rue des Italiens, front rouge | stores rouges | | 2 |
 | 17 | 15 Italiens (café) | sud, 332 à 355 ; (781 ; 1101) | angle de la rue de Gramont, terrasse, bandeau sombre à lettres d'or | stores bleu marine lettrés de blanc, un rayé bleu et blanc | | 2 |
 | 18 | 9, 7 et 5 Capucines (téléphonie, maison) | sud, 20 à 55 ; (547 ; 903) | pierre beige à lettres grises et vitrine tapissée ; front noir à carré orange ; front sombre à lettres vertes | pas de store | n° 9 peut-être fermé ou en travaux | 2 |
