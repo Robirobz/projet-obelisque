@@ -130,3 +130,7 @@ Mobilier seulement : poteaux à 0,95 m au moins les uns des autres. 43 322 puis 
 ## Mobilier remis (B1050, 28 déc., paquet v15)
 
 Un réverbère revenu (18, comme avant T710), glissé de moins de 3 m ; un arceau et un vélo à prendre, qu’un poteau empêchait, vers (586 ; 1318). Causes et règle : `maubeuge.md`, « Restes ».
+
+## T710, suites : maisons distinctes (B960, 29 déc., paquet v16)
+
+`voisines_distinctes` "fronts" au lieu de `true` : quatre couples de maisons voisines du même dessin d'un front au suivant avant, aucun après. `opera`, qui montre `fayette` de loin, est rebâti (v14) : seule sa maille `loin-fayette-volumes` change, au même nombre de sommets. Pas vérifié : iPhone, temps d'image.

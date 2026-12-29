@@ -7,8 +7,8 @@ const lire = m => { const p = m.att.position.a, u = m.att.uv?.a, T = []; for (le
 /** Le bord de l'eau d'OpenStreetMap, en quelques points, où aucun pont ne passe. */
 const PORT = [[260, -302.4], [330, -300.7], [480, -297.9], [540, -296.8], [650, -304], [745, -316.7], [900, -312.9], [1000, -309.7], [1160, -293.4], [1240, -283.3], [1390, -252.7]];
 const eau = x => -2.6 - 3.9 * Math.min(1, Math.max(0, (x - 110) / 220));
-const lieux = {};
-beforeAll(async () => { for (const n of ['quai', 'galerie']) lieux[n] = (await charger(n)).paquet.mailles.filter(m => m.att.position && m.idx).map(m => ({ nom: m.nom, uv: !!m.att.uv, T: lire(m) })); });
+const lieux = {}, arbres = {};
+beforeAll(async () => { for (const n of ['quai', 'galerie']) { const { paquet } = await charger(n); arbres[n] = paquet.inst.filter(l => /arbres/.test(l.nom)).flatMap(l => Array.from({ length: l.poses.length / 5 }, (_, i) => l.poses.slice(i * 5, i * 5 + 5))).map(([x, h, y, , e]) => ({ x, y: -y, h, e })).filter(t => t.x > 90 && t.x < 1600 && t.y < -240); lieux[n] = paquet.mailles.filter(m => m.att.position && m.idx).map(m => ({ nom: m.nom, uv: !!m.att.uv, T: lire(m) })); } });
 
 /** Bateaux : triangles de couleur au-dessus de l'eau, au large du bord, regroupés le long du quai, sans la culée du pont du Carrousel et ses statues (trou de plus de 2 m entre deux). */
 const bateaux = nom => {
@@ -38,4 +38,21 @@ describe('B878 : la rive gauche a ses quais bas, ses bateaux et ses maisons', ()
       const S = [...M].sort((a, b) => a[0] - b[0]).map(q => q[1]), maisons = S.filter((s, k) => s !== S[k - 1]); expect(maisons.length, nom).toBeGreaterThanOrEqual(17); expect(new Set(maisons.map(s => s.split(' ')[0])).size, `images, ${nom}`).toBeGreaterThanOrEqual(6); expect(new Set(maisons).size, `maisons différentes, ${nom}`).toBeGreaterThanOrEqual(15);
     }
   });
+  it('chaque arbre a un tronc, de son sol à son feuillage, et aucun ne pousse dans un escalier ni un bac', () => {
+    const dans = ([a, b, c], x, y) => { const s = (p, q) => (q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0]), k = [s(b, c), s(c, a), s(a, b)], d = k[0] + k[1] + k[2]; return Math.abs(d) > 1e-3 && k.every(v => v * d >= 0) ? (a[2] * k[0] + b[2] * k[1] + c[2] * k[2]) / d : null; };
+    for (const nom of ['quai', 'galerie']) {
+      // chaque copie est en double, ici et au loin de l'autre lieu : les 149 mêmes dans les deux
+      expect(arbres[nom].length, nom).toBe(149); const T = lieux[nom].filter(m => !m.uv).flatMap(m => m.T), Tout = lieux[nom].flatMap(m => m.T), fautes = [];
+      for (const { x, y, h, e } of arbres[nom]) {
+        const ici = `${nom} ${x.toFixed(0)},${y.toFixed(1)}`, tronc = T.filter(t => t.every(p => Math.hypot(p[0] - x, p[1] - y) < 0.5 * e) && Math.max(...t.map(p => p[2])) - Math.min(...t.map(p => p[2])) > 2 * e), z = tronc.flat().map(p => p[2]);
+        // pied du bois peint dans l'image : au-dessous, l'image de l'arbre est vide
+        const bois = h + 4.5 * (e < 0.8 ? 0.25 * e : 1 - e) + 4.5 * e;
+        if (tronc.length < 4 || Math.abs(Math.min(...z) - h) > 0.1 || Math.max(...z) < bois) fautes.push(`${ici} : ${tronc.length} triangles de tronc`);
+        // sous le pied et tout autour : un sol dessiné à sa hauteur, et rien de dessiné entre 0,3 et 4 m au-dessus
+        const dessus = [[0, 0], [0.5, 0], [-0.5, 0], [0, 0.5], [0, -0.5]].flatMap(([a, b]) => Tout.filter(t => !tronc.includes(t)).map(t => dans(t, x + a, y + b)).filter(v => v !== null).map(v => v - h));
+        if (!dessus.some(v => Math.abs(v) < 0.25)) fautes.push(`${ici} : pas de sol`); if (dessus.some(v => v > 0.3 && v < 4)) fautes.push(`${ici} : dans une volée ou un bac`);
+      }
+      expect(fautes).toEqual([]);
+    }
+  }, 60000);
 });

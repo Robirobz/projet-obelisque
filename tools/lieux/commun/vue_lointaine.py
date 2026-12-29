@@ -47,9 +47,25 @@ def _teintes(P, mat, rgb):
     return _point(P, mat, rgb), _point(P, mat, _srgb(_lin(rgb) / (next(m for m in P.doc['mats'] if m['nom'] == mat).get('coul') or (1, 1, 1))))
 
 
+def _propres(P, mat, A, idx, pas=24):
+    """B1066 : chaque triangle à sa propre teinte, au pas près, prise sur la feuille de `mat` (une seule teinte pour tout rendait la chaussée du pont aussi pâle que son parapet).
+    Une teinte vaut à l'ombre comme au soleil, son gain ôté : la normale fait le reste (prise telle quelle à l'ombre, la culée sortait blanche).
+    Rend les sommets un par coin et les rangs, car un sommet partagé étalerait la feuille entière entre deux teintes."""
+    i = idx.reshape(-1); A = {k: v[i] for k, v in A.items()}; n = len(i); c = _srgb(np.clip(A['color'][:, :3].reshape(-1, 3, 3).mean(1), 0, 1)); q = np.minimum(np.round(c / pas) * pas, 255)
+    N = A['normal'] if 'normal' in A else np.tile(np.array([[0, 1, 0]], 'f4'), (n, 1)); uv = np.zeros((len(c), 2), 'f4')
+    for t in np.unique(q, axis=0): g = (q == t).all(1); uv[g] = _teintes(P, mat, c[g].mean(0))[1]
+    return {'position': A['position'], 'normal': N, 'uv': np.repeat(uv, 3, 0), 'aFen': np.zeros((n, 4), 'f4')}, np.arange(n).reshape(-1, 3)
+
+
 def au_soleil(N):
     """Les normales `N` (n, 3) tournées vers le soleil : le dessus d'un volume, ou sa face au soleil."""
     return (N[:, 1] > 0.5) | (N[:, 0] * VERS_SOLEIL[0] - N[:, 2] * VERS_SOLEIL[1] > 0.2)
+
+
+def _au_pied(T, pieds):
+    """Les triangles tout entiers à moins de 0,85 m d'un des points `pieds` [(x, y)]."""
+    if not len(pieds): return np.zeros(len(T), bool)
+    D = T[:, :, None, :2] - np.asarray(pieds, float)[None, None]; return (np.hypot(D[..., 0], D[..., 1]) < 0.85).all(1).any(1)
 
 
 def vus(T, poses, murs=()):
@@ -62,11 +78,12 @@ def vus(T, poses, murs=()):
     return part
 
 
-def poser(mailles, textures, mats, nom, pre, poses, k=4, murs=(), sans=(), zone=None, sol=None, k_sol=4, modeles=(), plus=None, en='', uni=None, entiers=(), tout=None, a_part=(), au_dela=None):
+def poser(mailles, textures, mats, nom, pre, poses, k=4, murs=(), sans=(), zone=None, sol=None, k_sol=4, modeles=(), plus=None, en='', uni=None, entiers=(), tout=None, a_part=(), au_dela=None, pieds=()):
     """Ajoute aux listes du paquet d'ici la vue du voisin `nom`, en maillages `<pre>-*`. `sans` : débuts des noms de maillages laissés ; `zone` :
     (x0, y0, x1, y1) à prendre ; `sol` : (x0, x1), le sol du voisin entre ces deux plans ; `modeles` : [(modèle, copies)] cuits à leur place, sans
-    leur matériau ; `en` : un matériau qui prend aussi les faces des siens de même image (un appel au lieu de trois), chacune à la clarté qui domine, et avec `uni` (u, v) les volumes, à la teinte de ce point (ou { matériau : point }) ; `plus` : volumes joints ;
+    leur matériau ; `en` : un matériau qui prend aussi les faces des siens de même image (un appel au lieu de trois), chacune à la clarté qui domine, et avec `uni` (u, v) les volumes, à la teinte de ce point (ou { matériau : point }, ou 'propre' : chaque face à sa teinte, `_propres`) ; `plus` : volumes joints ;
     `entiers` : maillages gardés tels quels (deux verres au même plan se cachent l'un l'autre) ; `tout` (x0, y0, x1, y1) : là, chaque triangle est gardé, vu ou non (on y marche autour) ;
+    `pieds` [(x, y)] : les triangles tout entiers à moins de 0,85 m de là sont gardés (le tronc d'un arbre dont l'image est posée : quatre triangles trop fins pour `px`, B1066) ;
     `a_part` : matériaux que `en` ne prend pas (leur teinte est la leur) ;
     `au_dela` : { maillage `loin-*` du voisin : matériau du voisin de même image }, les fronts du lieu d'après, vus par l'ouverture (T689). Rend le nombre de triangles."""
     P = V.Paquet(nom); L, T = [], []; ici = {m['nom']: m for m in P.doc['mats']}; tex = {t['nom']: t for t in P.doc['tex']}; lots = {}; total = 0
@@ -75,7 +92,7 @@ def poser(mailles, textures, mats, nom, pre, poses, k=4, murs=(), sans=(), zone=
         if n in (au_dela or {}): m = {**m, 'mat': au_dela[n]}
         elif m.get('modele') or n.endswith('-sol') or 'bordures' in n or n.startswith(('loin-', 'repli', 'porte', *sans)): continue
         A, idx = P.maille(n); p = A['position'].astype(float); t = np.stack([p[:, 0], -p[:, 2], p[:, 1]], 1)[idx].reshape(-1, 3, 3); g = np.arange(len(t))
-        if zone: c = t.mean(1); g = np.flatnonzero((c[:, 0] > zone[0]) & (c[:, 0] < zone[2]) & (c[:, 1] > zone[1]) & (c[:, 1] < zone[3]))
+        if zone: c = t.mean(1); g = np.flatnonzero((c[:, 0] > zone[0]) & (c[:, 0] < zone[2]) & (c[:, 1] > zone[1]) & (c[:, 1] < zone[3]) | _au_pied(t, pieds))
         if len(g): L.append((m, A, idx.reshape(-1, 3)[g])); T.append(t[g])
     for n, lot in modeles:
         i = next(q for q in P.doc['inst'] if q['nom'] == lot); A, idx = P.maille(n)
@@ -85,11 +102,14 @@ def poser(mailles, textures, mats, nom, pre, poses, k=4, murs=(), sans=(), zone=
     if plus: lots['vcFlat'] = [plus, 0]
     v = vus(np.concatenate(T), poses, murs); o = 0
     if tout: c = np.concatenate(T).mean(1); v[(c[:, 0] > tout[0]) & (c[:, 1] > tout[1]) & (c[:, 0] < tout[2]) & (c[:, 1] < tout[3])] = 1.0
+    v[_au_pied(np.concatenate(T), pieds)] = 1.0
     def verser(mat, A, idx, ordre):
         s, inv = np.unique(idx.reshape(-1), return_inverse=True); q = Maille({a: b.shape[1] for a, b in A.items()}); q.a = {a: b[s].reshape(-1).tolist() for a, b in A.items()}; q.idx = [int(i) for i in inv.reshape(-1)]
         V.joindre(lots.setdefault(mat, [Maille(q.attrs), ordre])[0], q)
     for m, A, idx in L:
         teinte = uni.get(m['mat']) if isinstance(uni, dict) else uni if m['mat'] in ('vcFlat', 'vcFlatP') else None
+        propre = teinte == 'propre' and 'color' in A
+        if propre: (A, idx), m, teinte = _propres(P, en, A, idx), {**m, 'mat': en}, None
         if teinte and np.ndim(teinte) == 2 and 'color' in A: c = A['color'][:, :3]; fonce = c.max(1) < 0.2
         else: fonce = None
         if en and en.endswith('-dos') and m['mat'].endswith('-ombre'): A = {**A, 'uv': np.full_like(A['uv'], 0) + np.array(_ombres(P, m['mat'], en, A, idx), 'f4')}
@@ -202,11 +222,11 @@ class Baies(V.Porte):
         return [(*self.jeu(x + e, -d), self.cap - a, px * (4 if d < 4 else 1)) for x, _ in self.arches for d, e, A in ((3.5, 0, (-35, 0, 35)), (prof, 0, (0,)), (prof + 14, 0, (0,)), (prof + 16, 8, (20,)), (prof + 16, -8, (-20,)), (prof + 40, 0, (0,))) for a in A]
 
 
-def par_les_guichets(mailles, textures, mats, nom, pre, q, prof, haut, zone, en, uni, k, px, sans=(), nez=0.0, fond=0.0):
+def par_les_guichets(mailles, textures, mats, nom, pre, q, prof, haut, zone, en, uni, k, px, sans=(), nez=0.0, fond=0.0, pieds=()):
     """Le lieu `nom` vu au travers des guichets `q` (`Baies`) : façades et volumes d'un appel (`en`, `uni` { matériau : teinte }), sol d'un autre, sa feuille coupée à ce qu'on en voit.
     `zone` [x0, y0, x1, y1] dans le repère des guichets ; `fond` : les façades vues plus loin, jusqu'à ce y ; `nez` : façades avancées d'autant vers nous, devant le même front du lointain de la place."""
     C = [q.jeu(x, y) for x in (zone[0] - fond / 6, zone[2] + fond / 6) for y in (zone[1], max(zone[3], fond))]; X, Y = [c[0] for c in C], [c[1] for c in C]; n0 = len(mailles)
-    n = poser(mailles, textures, mats, nom, pre, q.poses(prof, px), k, q.ecran(0.0, haut) + q.ecran(-prof, haut + 1.0), (nom + '-peinture', *sans), (min(X), min(Y), max(X), max(Y)), en=en, uni={m: _teintes(V.Paquet(nom), en, c) for m, c in uni.items()})
+    n = poser(mailles, textures, mats, nom, pre, q.poses(prof, px), k, q.ecran(0.0, haut) + q.ecran(-prof, haut + 1.0), (nom + '-peinture', *sans), (min(X), min(Y), max(X), max(Y)), en=en, uni={m: c if c == 'propre' else _teintes(V.Paquet(nom), en, c) for m, c in uni.items()}, pieds=pieds)
     for e in mailles[n0:]:
         P = np.array(e['m'].a['position']).reshape(-1, 3); d = q.jeu(0, 0), q.jeu(0, 1); P += [(d[0][0] - d[1][0]) * nez, 0, -(d[0][1] - d[1][1]) * nez]; e['m'].a['position'] = P.reshape(-1).tolist()
     sol, tex, mat = V._feuille(V.Paquet(nom), q, zone, [0, 0, 0, 0], pre + '-')
