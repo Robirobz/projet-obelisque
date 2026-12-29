@@ -9755,6 +9755,15 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - **Coût**, v3 puis v4 (`lieu.mjs`) : triangles 35 616 puis 49 590 ; appels 18 puis 20 ; octets 1 225 612 puis 1 452 524 ; textures 16,8 puis 20,1 Mio (84 %). Faces cachées : 1 747 triangles ôtés sur 32 491.
 - **Pas mesuré** : temps par image, iPhone, suites de rendu, vitest entier.
 
+### T826, étape 3 : le bord sud (v5, 29 déc. 2026)
+
+- **Fleuve et maisons ensemble** : `style.fleuve.bati` garde les maisons, fronts et commerces du lieu, que `fleuve` remplaçait. La rive gauche est faite de `style.fonds` (façades plates de l'atlas déjà chargé) : les volumes nus à baies de `fleuve.rangees` coûtaient 4 154 triangles et ressemblaient à des casernes.
+- **Aire** : de 18 à 32 boîtes, tournées le long du parapet, 1 m au-delà de sa face : c'est bien le solide qui arrête (`t826-bord-sud` : 161 points, avancée toujours négative ; sans les solides `zone-parapet`, plus de 0,3 m au-delà partout, sauf derrière un arbre). Entre deux boîtes d'angles différents il faut 1 à 1,5 m de recouvrement, sinon une fente de deux fois le rayon du marcheur fait un mur invisible.
+- **Sol** : la feuille pliée laissait vides les deux tiers des texels ; `FeuilleCroisee` à 640 × 1024. Les traits passent de 0,9 à 0,45 m de large. À 1 280 de haut, le paquet prenait 88 000 octets de plus que la v4 pour le sol seul. La maille des pavés compte en parts de feuille : ils font maintenant 0,87 sur 1,19 fois leur taille nominale, un peu allongés d'est en ouest.
+- **Allègements facultatifs** : `pas` (murs, quai bas) et `troncons` (`ponts_loin`) : `notredame-quais` de 2 440 à 1 226 triangles. Sans les clés, rien ne change : `pontneuf` reconstruit donne le même fichier, à l'octet près ; `arts` et `orfevres` non reconstruits.
+- **Coût**, v4 puis v5 (`lieu.mjs`) : triangles 49 590 puis 52 857 ; appels 20 puis 22 ; octets 1 452 524 puis 1 542 952 ; textures 20,1 puis 19,4 Mio.
+- **Pas mesuré** : temps par image, iPhone, suites de rendu, vitest entier.
+
 ## T823 : `colonnade`, étape 1, volumes, lumière et sol (29 décembre)
 
 - Constructeur `commun/colonnade.py` sur `Brouillon` : faces rangées en trois lumières (soleil, ombre, creux) d'après le soleil du lieu et les ombres portées ; façade est entièrement à l'ombre l'après-midi, d'où des gains chauds. Un dessus de pierre à l'ombre prend la normale du mur : sinon il vire au bleu du ciel.
@@ -9782,6 +9791,13 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Premier essai à 38 630 triangles pour 37 822 permis : dessous des encadrements hauts ôtés, dos des prismes derrière u 41 non bâtis, arcs hauts à moins de pans.
 - Une façade éclairée de face reste plate malgré 0,5 à 0,95 m de saillie : un liseré d'ombre au nord de chaque contrefort et sous chaque corniche (deux triangles chacun) rend le relief lisible de loin.
 - Avant (v4), après (v5) : octets 1 128 820 puis 1 359 120 ; triangles 27 822 puis 37 797 ; appels 19 et 19 ; textures 19,7 puis 20,8 Mio (82 puis 87 %). Temps par image non mesuré, iPhone non vérifié.
+
+## T823 : `colonnade`, étape 4, les arbres et la vie de la place (29 décembre)
+
+- Décisions, mesures et limites : `docs/details-colonnade.md`, « Étape 4 ». Géométrie dans `commun/colonnade_place.py`.
+- Premier essai à 51 105 triangles pour 46 797 permis : tronc proche allégé (256 puis 90), franges hautes à une face, et 75 potelets que la clôture d'office rangeait devant la grille (aire à 95 cm du nu, `mure` vaut 80 cm : portée à u 37,3).
+- Trouvé en route : le volume du beffroi arrêtait le marcheur un mètre devant ses creux (son emprise du plan est plus large que le dessin) ; son solide commence maintenant au nu dessiné.
+- Avant (v5), après (v6) : octets 1 359 120 puis 1 413 260 ; triangles 37 797 puis 46 321 ; appels 19 puis 23 ; textures 20,8 puis 21,5 Mio (87 puis 89 %) ; caméra coupée 6,3 puis 32,3 pour mille (plafond 40). Temps par image non mesuré, iPhone non vérifié.
 
 ## T822 : `arts`, étape 1, volumes, lumière et sol (29 décembre)
 

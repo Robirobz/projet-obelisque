@@ -178,7 +178,7 @@ Restés dans leur lieu (propres à lui, ou mêlés à ses tirages) : église, se
 
 ## Fleuve (T822) : quais, eau et ponts d'un brouillon
 
-`style.fleuve` (`commun/fleuve.py`, `arts` et `pontneuf`), en mètres du jeu ; sans la clé, `brouillon.py` ne change rien. Il remplace les maisons, fronts et commerces du brouillon. Aucun programme nouveau : eau `z-seine` (T824), pierre `t111-quai` avec ses joints (`aLocal`), le reste versé dans les blocs du brouillon.
+`style.fleuve` (`commun/fleuve.py` ; `arts`, `pontneuf`, `orfevres`, `notredame`), en mètres du jeu ; sans la clé, `brouillon.py` ne change rien. Il remplace les maisons, fronts et commerces du brouillon, sauf avec `bati` : true (T826). Aucun programme nouveau : eau `z-seine` (T824), pierre `t111-quai` avec ses joints (`aLocal`), le reste versé dans les blocs du brouillon.
 
 | Clé | Contenu |
 |---|---|
@@ -189,7 +189,8 @@ Restés dans leur lieu (propres à lui, ou mêlés à ses tirages) : église, se
 | `masses`, `rangees`, `domes`, `grilles` | volumes nus à comble et baies plates (`rez` : teinte d'un rez-de-chaussée de pierre percé ; `toit` : teinte du comble, l'ardoise bleutée sans elle ; `cotes`, au besoin : { rang du côté ou `*` : `pignon` (mur nu), `loin` (peint), ou { `m`, `n`, `rez`, `etages`, `larg`, `toit` }, une maison de `facade_dauphine` }), files de maisons, coupole, grille |
 | `ponts`, `ponts_loin` | { `axe`, `large`, `arcs`, `travees`, `lampes` } : pont métallique praticable à garde-corps solide ; silhouette de pont de pierre. Facultatif, absent = inchangé : `feuille` (platelage en image, demande `style.institut`), `verre` (vitres du garde-corps, un appel), `couronne` (lanternes à couronne), `bancs_u` (écarts des bancs à l'axe), `bois_banc` (teinte) |
 | `ponts_pierre` | { `axe`, `large`, `debut`, `fin`, `piles`, `pile`, `demi_lune`, `bec`, `naissance`, `clef`, `culee` } : pont de pierre où l'on marche et roule, clés en tête de `commun/pont_pierre.py` ; son tablier est le sol ordinaire du lieu |
-| `cavaliers` | { `centre`, `cap`, `emprise`, `socle`, `enclos` } : statue équestre en volume et son solide ; `enclos` [demi-côtés] quand une grille l'entoure (`commun/cavalier.py`) |
+| `cavaliers` | { `centre`, `cap`, `emprise`, `socle`, `enclos` } : statue équestre en volume et son solide ; `enclos` [demi-côtés] quand une grille l'entoure (`commun/cavalier.py`) ; `bronze` : teinte ; `suite` : roi couronné au sceptre et deux hommes à pied |
+| longueurs (T826) | facultatives, pour alléger : `pas` d'un mur (11 m) et d'un `quai_bas` (14 m), `troncons` du parapet d'un `ponts_loin` (8) |
 | `cite` | { `chapelle` { `pose` }, `tourelles` [{ `centre`, `rayon`, `pied`, `haut`, `toit`, `teinte` }], `perrons` [{ `haut`, `bas`, `z`, `n` }], `notredame` { `pose` } } : Sainte-Chapelle à ses cotes, tourelle en encorbellement, perron, silhouette lointaine de Notre-Dame (`commun/palais_cite.py`, T825) |
 | `sable` | polygones de sol sablé dans une rue de pierre |
 

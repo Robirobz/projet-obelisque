@@ -1,6 +1,6 @@
 """T823, `colonnade` (étape 1) : la rue du brouillon, et dessus les grands volumes du lieu, dans son repère (u à droite, v au nord ; façade de la Colonnade
 vers u -61). Plan : le relevé ; hauteurs et profondeurs marquées [S] dans docs/details-colonnade.md. La Colonnade (`colonnade_palais.py`, étape 2), son fossé creusé sous le sol, le pont et ses parapets, le passage vers la Cour Carrée, le sable et le granit de la place, l'église,
-le beffroi et la mairie (`colonnade_eglise.py`, étape 3). Grilles : étape suivante. Atlas : `atlas_colonnade.py`."""
+le beffroi et la mairie (`colonnade_eglise.py`, étape 3). Arbres taillés, grille et mobilier : `colonnade_place.py` (étape 4). Atlas : `atlas_colonnade.py`."""
 import json, math, os
 
 import numpy as np
@@ -12,6 +12,7 @@ import sol_lieu as SL
 import zones_outils as ZO
 from colonnade_eglise import Eglise
 from colonnade_palais import BAL, CORN, CORPS, FOND, GAUCHE, Palais
+from colonnade_place import Place
 from repere import oreilles
 from sol_jardin import GRAIN_SABLE, sol_perce
 from zones_outils import Maille
@@ -89,7 +90,7 @@ class Masses:
             self.face([P(r0, i, z0), P(r0, i + 1, z0), P(r1, i + 1, z1), P(r1, i, z1)], (math.cos(a) * math.cos(p), math.sin(a) * math.cos(p), math.sin(p)), piece, [(0, 0), (1, 0), (1, 1), (0, 1)])
 
 
-class Colonnade(Palais, Eglise, B.Brouillon):
+class Colonnade(Palais, Eglise, Place, B.Brouillon):
     def volume_nu(self, v):
         if v['genre'] != 'colonnade': return super().volume_nu(v)
         M = self.M = Masses(self.O); self.miens = []
@@ -124,16 +125,6 @@ class Colonnade(Palais, Eglise, B.Brouillon):
                 for z in ((0.72, 0.86),): M.mur(P(p[0], o), P(p[1], o), *z); M.mur(*[P(v, -o) for v in ((C, A) if sens < 0 else (A, C))], *z)
                 q = [P(a, o), P(b, o), P(C, -o), P(A, -o)]; k = min(1.0, l / 8.0); M.face([(*v, 0.86) for v in q], (0, 0, 1), 'mur', [(0, 0), (k, 0), (k, 0.08), (0, 0.08)])
                 if l > 0.8 and a[0] > -59: self.arret(*[tuple((v[i] + w[i]) / 2 for i in (0, 1)) for v, w in ((a, A), (b, C))], 0.55, 0.86)
-
-    def cloture(self):
-        """Devant l'église et la mairie : muret et piles de pierre du relevé (u 38) ; les lisses de fer attendent la vraie grille."""
-        F, u, c, fer = self.F, 37.95, (198, 184, 156), (46, 46, 46)
-        for a, b in ((-38.0, 1.0), (2.8, 8.6), (10.2, 15.4), (17.0, 38.9), (41.5, 50.0)):
-            F.bloc(u - 0.2, a, u + 0.2, b, 0, 0.62, c, 'hsneo'); n = max(1, round((b - a) / 5.6)); self.arret((u, a), (u, b), 0.4, 1.9)
-            for i in range(n + 1): y = a + (b - a) * i / n; F.bloc(u - 0.28, y - 0.28, u + 0.28, y + 0.28, 0, 1.95, c, 'sneo'); F.prisme(u, y, 0.46, 0.05, 1.95, 2.25, 4, c, False, math.pi / 4)
-            for z in (0.95, 1.7): F.bloc(u - 0.03, a, u + 0.03, b, z, z + 0.06, fer, 'hoeb')
-        for a, b in ((1.0, 2.8), (8.6, 10.2), (15.4, 17.0), (38.9, 41.5)):
-            self.arret((u, a), (u, b), 0.2, 1.9); [F.bloc(u - 0.025, a, u + 0.025, b, z, z + 0.05, fer, 'hoeb') for z in (0.15, 1.0, 1.75)]; [F.bloc(u - 0.02, y - 0.02, u + 0.02, y + 0.02, 0.15, 1.8, fer, 'oe') for y in np.linspace(a + 0.15, b - 0.15, 8)]
 
     def clore(self): self.murs_sol += self.miens; super().clore()
 
@@ -179,7 +170,7 @@ class Colonnade(Palais, Eglise, B.Brouillon):
     def dans_aire(self, q): return any(b[0] - 1 < q[0] < b[2] + 1 and b[1] - 1 < q[1] < b[3] + 1 for b in self.aire)
 
     def _matieres(self, mailles, textures, mats, copies):
-        super()._matieres(mailles, textures, mats, copies)
+        super()._matieres(mailles, textures, mats, copies); self.matieres_place(mailles, textures, mats)
         mailles += [dict(nom=self.nom + '-masses' + k, mat='z-colonnade' + k, m=m) for k, m in self.M.m.items() if m.tri()]; textures += AT.textures(); mats += AT.mats()
 
 
