@@ -50,6 +50,16 @@ def noms_annexes(nom, fiche):
     return ['%s-%s%s-v%d.txt' % (nom, a['voisin'], '-' + a['porte'] if a.get('porte') else '', a['version']) for a in fiche['paquet'].get('annexes', [])]
 
 
+def prises(nom, feuilles):
+    """T758 : (feuille, lieu, règle) pour chacune de ces feuilles du paquet de `nom` qu'un autre lieu prend ou compare place par place (`facades`, `atlas_ici`
+    de sa vue du voisin) : la changer ici déferait l'autre, à son prochain bâti ou dans test/t664. Une annexe se vérifie dans son paquet (`simple_pres.peindre`)."""
+    def vues(o):
+        if isinstance(o, dict): yield o
+        for v in o.values() if isinstance(o, dict) else o if isinstance(o, list) else (): yield from vues(v)
+    return [(c, n, k) for n, f in fiches().items() if n != nom for v in vues(f['paquet'].get('style', {})) if v.get('nom') == nom
+            for k in ('facades', 'atlas_ici') if v.get(k) for c in feuilles if c in ('facade', 'facade-m')]
+
+
 CHAMPS_PRES = ('cle', 'version', 'x', 'y', 'nx', 'ny', 'demi', 'octetsMax', 'metier')
 
 

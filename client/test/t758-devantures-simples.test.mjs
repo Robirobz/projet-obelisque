@@ -1,6 +1,8 @@
 // T758 (docs/lieux/devantures-hd.md, « La devanture simple suit la HD ») : la devanture simple est la photo de la HD livrée, pas une autre.
+import { spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { nomPaquet, paquetMetier, paquetPres, ZONES } from '@shared/zones';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
@@ -22,6 +24,19 @@ const texte = z => fs.readFileSync(new URL(nomPaquet(z), racine), 'utf8');
 describe('T758 : la devanture simple suit la HD', () => {
   it('chaque lieu à devanture HD a ses photos, sans exception', () => {
     expect(lieux.filter(z => !etat(z.nom)).map(z => z.nom).sort()).toEqual([]);
+  });
+
+  // Le 29 déc., `amsterdam` cédait `facade`, que `clichy` prend dans son paquet : l'atlas des deux rues ne concordait plus (t664).
+  it('aucun lieu ne cède une feuille qu\'un autre prend dans son paquet, et l\'outil la refuse', () => {
+    const fiche = nom => JSON.parse(fs.readFileSync(new URL(`${nom}/fiche.json`, fiches), 'utf8')), fiches = new URL('../../tools/lieux/', import.meta.url);
+    const cede = Object.fromEntries(lieux.map(z => [z.nom, [fiche(z.nom).paquet.pres_coupe.cede ?? []].flat()]));
+    const q = spawnSync('python3', ['-c', 'import json, sys; sys.path.insert(0, sys.argv[1]); import fiches as F\n'
+      + 'c = json.loads(sys.argv[2]); print(json.dumps([{n: F.prises(n, c[n]) for n in c}, F.prises("amsterdam", ["facade", "boutiques"]), F.prises("havre", ["facade"])]))',
+    fileURLToPath(new URL('commun', fiches)), JSON.stringify(cede)], { encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
+    expect(q.status, q.stderr).toBe(0); const [prises, amsterdam, havre] = JSON.parse(q.stdout);
+    expect(prises).toEqual(Object.fromEntries(lieux.map(z => [z.nom, []])));
+    expect(amsterdam.sort()).toEqual([['facade', 'clichy', 'facades'], ['facade', 'havre', 'atlas_ici']]); // la règle voit bien les deux cas, et eux seuls
+    expect(havre.sort()).toEqual([['facade', 'amsterdam', 'atlas_ici'], ['facade', 'haussmann', 'facades']]);
   });
 
   for (const z of lieux) describe(z.nom, () => {

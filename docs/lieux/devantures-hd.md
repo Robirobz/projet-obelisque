@@ -247,7 +247,7 @@ Un intérieur demandé par le propriétaire pour une adresse précise, différen
 4. au soleil (B1087), les photos passent d'elles-mêmes dans la maille à l'ombre, dos tourné ;
 5. si le paquet pèse plus qu'avant, il recommence moins fin, de 42 à 28 texels par mètre, par pas de 5 %, puis écrit `ATTENTION`.
 
-`tools/lieux/<lieu>/simple.json` (à commiter) garde l'empreinte de chaque paquet HD photographié : `client/test/t758-devantures-simples.test.mjs` tombe dès qu'une HD change sans que sa devanture simple suive. `pres_coupe.cede` (facultatif) nomme une ou plusieurs feuilles à trous du même paquet, resserrées pour donner leurs rangées à `boutiques`, et dont les coins que rien ne lit sont aplatis pour gagner des octets : pas un texel de plus. Refusé si une annexe en place du lieu lit cette feuille (cas de `vignon`).
+`tools/lieux/<lieu>/simple.json` (à commiter) garde l'empreinte de chaque paquet HD photographié : `client/test/t758-devantures-simples.test.mjs` tombe dès qu'une HD change sans que sa devanture simple suive. `pres_coupe.cede` (facultatif) nomme une ou plusieurs feuilles à trous du même paquet, resserrées pour donner leurs rangées à `boutiques`, et dont les coins que rien ne lit sont aplatis pour gagner des octets : pas un texel de plus. Une feuille de sol du voisin (`repli-sol`, `loin-<lieu>-sol`) garde sa taille et chaque texel lu, à 8 texels près ; le reste répète son voisin et ne rend que des octets. **Refusé** si une annexe en place du lieu lit cette feuille (cas de `vignon`), ou si la fiche d'un autre lieu la prend ou la compare place par place (`facades`, `atlas_ici` : `fiches.prises`) : `facade` ne se cède ni à `amsterdam` ni à `havre`. `magasins`, `eglise` et `monuments` peuvent l'être : aucun autre lieu ne les lit avec d'autres places que les leurs.
 
 Écart de couleur entre simple et HD, surface de la façade, 12,5 m, sans passants ni voitures (ΔE CIE76 moyen ; densité de la photo gardée ; ce que le paquet du lieu perd) :
 
@@ -256,11 +256,11 @@ Un intérieur demandé par le propriétaire pour une adresse précise, différen
 | Théma | 22,7 → 12,6 | 14,9 → 12,8 | 38,9 texels/m | `havre` v24 : 2 014 172 (−3 536 sur la v22), 64 843 (−276) |
 | Edenne | 16,5 → 9,2 | 15,6 → 11,8 | 38,9 | même paquet |
 | Paulo, rue du Havre | 19,0 → 9,5 | 22,6 → 17,6 | 38,9 | même paquet |
-| Land&Donkeys | 21,8 → 10,5 | 13,5 → 11,9 | 42,0 | `amsterdam` v15 : 1 616 708 (−1 740), 46 690 (−22) |
+| Land&Donkeys | 21,8 → 11,2 | 13,5 → 12,4 | 39,9 | `amsterdam` v15 : 1 617 128 (−1 320), 46 680 (−32) |
 | Le Roi du Pot-au-Feu | 24,1 → 11,1 | 10,7 → 7,7 | 32,5 | `vignon` v16 : 1 639 376 (−1 532), 55 900 (−68) |
 | Paulo, bd Malesherbes | 11,3 → 6,5 | 12,1 → 9,4 | 37,6 | `malesherbes` v14 : 1 839 600 (−4 344), 43 524 (−13) |
 
-Textures décodées : 13 312 octets de moins (`havre`), 16 384 de moins (`malesherbes`), autant qu'avant ailleurs. Appels de la vue, devanture simple, mêmes poses au Roi du Pot-au-Feu : 14, 16, 16, 15 avant comme après. Voisins : leurs feuilles sont encodées une fois de plus, de 0,9 à 2,4 sur 255 d'écart moyen, 21 au pire.
+Land&Donkeys remesuré nuages arrêtés après la reprise de sa feuille (`facade` rendue) : à 42,0 texels/m, dans les mêmes conditions, 11,2 et 12,4 aussi. Textures décodées : 13 312 octets de moins (`havre`), 16 384 de moins (`malesherbes`), autant qu'avant ailleurs. Appels de la vue, devanture simple, mêmes poses au Roi du Pot-au-Feu : 14, 16, 16, 15 avant comme après. Voisins : leurs feuilles sont encodées une fois de plus, de 0,9 à 2,4 sur 255 d'écart moyen, 21 au pire.
 
 **Limites.** La photo est plate : de biais à 45°, étagères et lampes glissent encore à l'échange. La glace simple garde ses propres reflets. Sur l'enseigne, la moulure qui passe devant en vue de rue est ôtée et le reste du bandeau prend la teinte de sa toile : l'accent de THÉMA, qui déborde de la carte, y est rogné. « VIENNOISERIE » et « SALON DE THÉ » du store de Malesherbes n'existent qu'en HD. Une seule densité par lieu.
 
@@ -275,6 +275,7 @@ En ligne depuis la PR #322 (29 déc.). Relue à froid après la fusion : rien à
 | T750 | Dehors du restaurant redessiné d'après photo (`builder-devanture`) ; relu, teintes et enseigne accordées à la devanture simple (B1108) | quand un second restaurant est fait |
 | B1107 | Intérieur à part pour un restaurant : `metier_restaurant.py` n'expose pas encore `MATIERES`, `COULEURS` et `peindre(A)`, les étapes ci-dessus ne valent que pour la boulangerie | à faire avant la première demande |
 | B1114 | Joue du store des deux Paulo : même entaille que celle fermée au Roi du Pot-au-Feu (B1108), lue dans la recette, pas photographiée | avec la prochaine reprise d'un Paulo |
+| B1141 | Une vue du voisin (`voisin.raccorder`) qui apporte une maille lisant une feuille du même nom que celle d'ici la dessine sur la feuille d'ici, sans comparer les places : juste tant que les deux feuilles sont pareilles. `fiches.prises` ne garde que `facade` ; aucun cas faux trouvé dans les feuilles cédées | si un lieu cède une feuille dont un voisin a l'homonyme |
 | B1087 | Façade au soleil : vu et corrigé dans le paquet de l'adresse (T745) ; reste la marque « au soleil » pour les gradins et les baguettes | avant une seconde boulangerie au soleil |
 | B1102 | Land&Donkeys : d'après des vues de rue d'octobre 2026, le vrai commerce est la devanture noire voisine (s 362 à 371) ; la bleu clair (s 374 à 382) en est un autre. Dessin du jeu gardé | décision du propriétaire |
 | B1086 | Les murs de `havre-volumes2` passent devant la toile peinte : réglé pour Théma, Edenne et Paulo (T758) ; autres boutiques de la rue non regardées | gain visible même sans HD |
