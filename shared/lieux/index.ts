@@ -1,6 +1,7 @@
 // Fichier généré par `python3 tools/lieux/lieu.py` depuis les fiches de tools/lieux/ : ne pas modifier à la main.
 import type { ZoneCat } from '../zones';
 import { lieu as amsterdam } from './amsterdam';
+import { lieu as arts } from './arts';
 import { lieu as augustin } from './augustin';
 import { lieu as carree } from './carree';
 import { lieu as carrousel } from './carrousel';
@@ -76,5 +77,6 @@ export const LIEUX: ZoneCat[] = [
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);
 
 export const HORS_JEU: ZoneCat[] = [
+  arts,
   paix,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);

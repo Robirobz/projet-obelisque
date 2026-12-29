@@ -1,0 +1,214 @@
+{
+  "//": "T782, docs/details-arts.md. Brouillon : ni eau, ni parapet, ni tablier du pont, ni façades du palais (à dessiner à la main avec commun/quais.py).",
+  "rang": 37,
+  "paquet": {
+    "version": 1,
+    "constructeur": "brouillon",
+    "releve": {
+      "bbox": [
+        2.3325,
+        48.8567,
+        2.3398,
+        48.8611
+      ],
+      "cadre": [
+        1100.0,
+        1520.0,
+        -330.0,
+        -25.0
+      ],
+      "opencities": true
+    },
+    "style": {
+      "genre": "rue",
+      "gorge": 5.0,
+      "hauteur": 20.0,
+      "maisons": true,
+      "allege": 1,
+      "aire": [
+        [
+          -11.59,
+          -8.96,
+          20.41,
+          169.04,
+          -4.1
+        ],
+        [
+          -1.04,
+          156.34,
+          22.46,
+          236.34,
+          0.1
+        ],
+        [
+          -10.2,
+          224.97,
+          16.8,
+          320.97,
+          6.5
+        ],
+        [
+          -28.94,
+          310.99,
+          7.06,
+          404.99,
+          3.9
+        ],
+        [
+          82.48,
+          226.4,
+          92.48,
+          388.4,
+          86.8
+        ]
+      ],
+      "bornes": [
+        [
+          19.31,
+          315.83
+        ],
+        [
+          19.21,
+          314.04
+        ],
+        [
+          19.11,
+          312.24
+        ],
+        [
+          19.01,
+          310.44
+        ],
+        [
+          18.91,
+          308.64
+        ],
+        [
+          18.81,
+          306.85
+        ]
+      ],
+      "repere": [
+        1108.0,
+        -146.0,
+        10.5
+      ],
+      "cadre": [
+        -120.4,
+        256.0,
+        -41.4,
+        427.2
+      ],
+      "etages_max": 6,
+      "sol": [
+        768,
+        1152
+      ]
+    }
+  },
+  "catalogue": {
+    "octetsMax": 2097152,
+    "fermeture": "barriere",
+    "porte": -2,
+    "proto": 16,
+    "x": 1110.5,
+    "y": -145.7,
+    "nx": 0.994,
+    "ny": 0.11,
+    "aire": [
+      [
+        1187.503,
+        -135.75,
+        89.0,
+        16.0,
+        6.4
+      ],
+      [
+        1303.004,
+        -120.751,
+        40.0,
+        11.75,
+        10.6
+      ],
+      [
+        1377.0,
+        -99.5,
+        48.0,
+        13.5,
+        17.0
+      ],
+      [
+        1458.002,
+        -70.005,
+        47.0,
+        18.0,
+        14.4
+      ],
+      [
+        1426.195,
+        -175.996,
+        5.0,
+        81.0,
+        7.3
+      ]
+    ],
+    "carte": {
+      "noms": [
+        [
+          "Quai François-Mitterrand",
+          1230,
+          -132
+        ],
+        [
+          "Passerelle des Arts",
+          1427,
+          -180
+        ]
+      ]
+    },
+    "remplace": [],
+    "voile": [
+      {
+        "recul": 120,
+        "noms": [
+          "t163-peinture",
+          "t244-traces",
+          "ombres-mobilier",
+          "bordure",
+          "eau-bassin",
+          "t111-quai",
+          "t38-seine"
+        ]
+      },
+      {
+        "recul": 200,
+        "noms": [
+          "t64-mosaique",
+          "t64-cabines",
+          "t64-porte",
+          "noel-porte-cabine",
+          "d5-balpierre",
+          "d5-balustres",
+          "d5-drapeaux",
+          "ouv-lisses",
+          "moto-bequille"
+        ]
+      }
+    ],
+    "ecran": {
+      "haut": 17,
+      "baies": [
+        [
+          2.2,
+          5.0
+        ],
+        [
+          24,
+          5.0
+        ]
+      ]
+    },
+    "parent": "galerie"
+  },
+  "horsJeu": "T782 : relevé et brouillon, pas encore raccordé à `galerie`"
+}
