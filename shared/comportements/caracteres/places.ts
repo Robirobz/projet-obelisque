@@ -40,9 +40,11 @@ function paraitrait(e: Entree, c: Caractere, neuve: string): boolean {
 }
 const libre = (s: Caracteres, c: Caractere, p: Ped, e: Entree): boolean => free(p) && p.lull <= 0 && !c.pris && c.reac <= 0 && s.parleur !== c.qui && cache(e, p.st.x, p.st.y);
 
+const DERNIER_RANG = Math.max(...RANGS);
 /** Au plus un changement (deux places pour deux inséparables) tous les TOUS pas ; tous d'un coup quand l'image a sauté. */
 export function stepPlaces(s: Caracteres, peds: Ped[], e: Entree): void {
-  if (!s.tourne) return;
+  // un monde réduit, sans les rangs des personnages (essais de la boucle de jeu) : personne pour les jouer
+  if (!s.tourne || peds.length <= DERNIER_RANG) return;
   const neuve = zones(s, peds, e);
   if (e.coupe) { s.examen = 0; for (let k = 0; k < RANGS.length && examine(s, peds, e, neuve); k++); return; }
   if (++s.examen >= TOUS || neuve !== '') { s.examen = 0; examine(s, peds, e, neuve); }
