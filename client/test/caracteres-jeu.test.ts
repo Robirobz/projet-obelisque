@@ -5,7 +5,7 @@ const jeu = vi.hoisted(() => ({ mode: 'foot', driving: 0, noel: false, trott: fa
 vi.mock('../src/jeu/monde', async () => {
   const { makePeds } = await import('@shared/peds'), { makeCar } = await import('@shared/car'), { CAR_SLOTS } = await import('@shared/proto');
   return { AI_N: 14, cars: CAR_SLOTS.map(([x, y, h]) => ({ s: makeCar(x, y, h) })), DT: 1 / 60,
-    pedGo: new Array(42).fill(null), peds: makePeds(42), pedVus: 42, walker: { x: 0, y: 0, h: 0, vx: 0, vy: 0 }, meBody: { lg: { t: 0, dur: 0 } }, allCarStates: [] };
+    pedGo: new Array(42).fill(null), peds: makePeds(42), pedVus: 42, walker: { x: 0, y: 0, h: 0, vx: 0, vy: 0 }, meBody: { lg: { t: 0, dur: 0 } }, allCarStates: [], world: { props: [] } };
 });
 vi.mock('../src/jeu/voiture', () => ({ get mode() { return jeu.mode; }, get driving() { return jeu.driving; } }));
 vi.mock('../src/jeu/trottinette', () => ({ enTrott: () => jeu.trott }));
@@ -17,11 +17,11 @@ import { partie } from '@shared/comportements/caracteres/boulistes';
 import { E_HELLO } from '@shared/emote';
 import { CONDUITES } from '@shared/comportements/caracteres/registre';
 import { type Conduite, type Entree, V_COURSE, V_MOTO, V_PIED, V_TROTT, V_VOITURE } from '@shared/comportements/caracteres/etat';
-import { POSTES, RANGS, SERVEUR, TAXI, TAXI_GAREE } from '@shared/comportements/caracteres/postes';
+import { type Poste, POSTES, RANGS, SERVEUR, TAXI, TAXI_GAREE } from '@shared/comportements/caracteres/postes';
 import { F1_SLOT, MOTO_SLOT } from '@shared/proto';
 import { PARKED } from '@shared/world';
 import { PerspectiveCamera } from 'three';
-import { caracteres, degats, entree, noteCamera, noteEmote, noteKlaxon, silence } from '../src/jeu/caracteres';
+import { caracteres, degats, deZone, entree, noteCamera, noteCoupe, noteEmote, noteKlaxon, silence, sortie } from '../src/jeu/caracteres';
 import { pasCaracteres } from '../src/jeu/caracteres-pas';
 import { AI_N, cars, pedGo, walker } from '../src/jeu/monde';
 
@@ -77,5 +77,11 @@ describe('dans le jeu', () => {
   it('monde de Noël : rien ne tourne, et ce qu\'on y a fait n\'est pas compté au retour', () => {
     jeu.noel = true; const t = caracteres.t; noteEmote(E_HELLO); expect(pas()).toBe(null); expect(caracteres.t).toBe(t); caracteres.parleur = SERVEUR; expect(silence(W.x, W.y)).toBe(false); caracteres.parleur = -1;
     jeu.noel = false; expect(entree.emote).toBe(-1); expect(pas()!.emote).toBe(-1);
+  });
+  it('T856c : l\'image coupée est dite une fois, et au retour de Noël ; un personnage d\'une zone sort de terre et ne la retient pas', () => {
+    expect(pas()!.coupe).toBe(false); noteCoupe(); expect(pas()!.coupe).toBe(true); expect(pas()!.coupe).toBe(false);
+    jeu.noel = true; pas(); jeu.noel = false; expect(pas()!.coupe).toBe(true); expect(pas()!.coupe).toBe(false);
+    const c = caracteres.c[SERVEUR] as { poste: Poste; rang: number; paru: number }, q = c.poste; expect(deZone(c.rang)).toBe(false); c.poste = { ...q, lieu: 'royale' }; c.paru = 0.25;
+    try { expect([deZone(c.rang), deZone(0), deZone(RANGS[TAXI])]).toEqual([true, false, false]); expect([sortie(c.rang), sortie(0), sortie(RANGS[TAXI])]).toEqual([0.25, 1, 1]); } finally { c.poste = q; c.paru = 1; }
   });
 });
