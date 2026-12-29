@@ -12,6 +12,8 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 29 Dec: T733 to T737b, T756, T759 (PR #335), Grand Prix on the Champs-Élysées: circuit, places, lights, mini-map, DRS, public, flags. Follow-ups: T761 to T765 (B1063 is now T764). Not run: rendering tests (B1064), frame time, iPhone.
+- 29 Dec: T757, README, CONTRIBUTING and `design.md` brought up to date for players and contributors. Not checked: live page, server.
 - 29 Dec: B1070, B1100, B1101 (PR #330, reviewed: no regression): Louvre view over the closed quay gate, falls into the basins, Magenta corner. Left: B1111, B1125. Not run: rendering tests, iPhone.
 - 29 Dec: T751, the interface in ten languages following the browser (PR #327), then the display and wording fixes of its review (fractions and units in Arabic, menu track names, cut titles, button labels, rules under the buttons). Left: native proofreading, his iPhone, rendering suites not run.
 - 29 Dec: T741, T742: inside of the high definition shop fronts shared by trade (`metier-boulangerie-v1`), worn by the Paulo of `havre` and of `malesherbes` (`docs/lieux/devantures-hd.md`). Reviewed: nothing blocking. Not run: rendering tests, frame time, iPhone, night.
@@ -518,6 +520,9 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 - T26 « camion » view stays ≈ +8 % frame time after the fixes: accepted. The truck itself costs ~0; the extra is 4–5 far-detail people gathered in that one view (same crowd size; the island view got 6 % cheaper). The perf guard still thins the crowd if needed.
 
 ## Tâches terminées
+| T733 | Grand Prix on the Champs-Élysées (owner, 28–29 Dec; with T734, T735, T736b, T737b, T756) | done | builder | `jeu.md`. Left: online (B1063), render tests (B1064), frame time, which place fails on his phone |
+| T759 | Grand Prix: DRS button, 232 spectators, two waving flags, « Quitter » (owner, 29 Dec) | done | builder-gameplay | `jeu.md`. DRS within 1 s behind a rival, four zones, not on lap 1. Green flag waves 8 s from the green light, chequered from the leader's last 250 m on; at rest otherwise. Not seen on an iPhone; frame time, `passage.mjs`, `noel.mjs` not run |
+| T757 | README, CONTRIBUTING, `design.md` brought up to date for players and contributors | done | builder | Not checked: live page, server |
 | T741 | HD fronts: inside shared by trade, downloaded once (`docs/lieux/devantures-hd.md`) | done | builder-devanture | reviewed |
 | T742 | HD bakery base: second Paulo, `malesherbes` | done | builder-devanture | reviewed |
 | T744 | HD fronts: download asked again after a cut, struggling phone, running player (`docs/lieux/devantures-hd.md`). Left: iPhone | done | builder-gameplay | T741 |

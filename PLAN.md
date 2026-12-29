@@ -25,12 +25,14 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T733 | Grand Prix on the Champs-Élysées (owner, 28–29 Dec; with T734, T735, T736b, T737b, T756) | review | builder | `jeu.md`. Left: online (B1063), render tests (B1064), frame time, which place fails on his phone |
-| T759 | Grand Prix: DRS button, 232 spectators, two waving flags, « Quitter » (owner, 29 Dec) | review | builder-gameplay | `jeu.md`. DRS within 1 s behind a rival, four zones, not on lap 1. Green flag waves 8 s from the green light, chequered from the leader's last 250 m on; at rest otherwise. Not seen on an iPhone; frame time, `passage.mjs`, `noel.mjs` not run |
+| T761 | Grand Prix: leaving it shows « back to Paris », not the chequered card (owner, 29 Dec) | doing | builder-gameplay | |
+| T762 | Grand Prix: 3 stretches twice as wide as now, for big overtakes (owner, 29 Dec) | doing | builder-visual | `shared/gp.ts` (track) |
+| T763 | Grand Prix: AI racers about 10 s a lap faster (owner, 29 Dec) | todo | builder-gameplay | After T762: `piloter` |
+| T764 | Grand Prix online: waiting room, the first in decides: wait up to 8, or start from 2 (owner, 29 Dec; B1063) | doing | builder (opus) | Empty seats: AI. Racing alone stays possible |
+| T765 | Grand Prix: absolute record of the best lap, in Postgres like the biathlon (owner, 29 Dec) | doing | builder-gameplay | `reseau.md`; server to redeploy |
 | T743 | HD fronts: unlit inside, same picture | todo | builder-devanture | T737 |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | T751 | Godot no. 41, Sonnet front agent (`devantures.md`); then assemble | doing | builder-devanture-simple | T746 |
-| T757 | README, CONTRIBUTING, `design.md` brought up to date for players and contributors | review | builder | Not checked: live page, server |
 | T580 | Louvre follow-ups (owner, 27 Dec) | review | builder-visual | PR #319, #320 reviewed; B1070 last. What is left for a player: B1120, B1121, B1122, the rest in `louvre.md`. iPhone, frame time not verified. B876: evocations kept unless the owner says otherwise |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
 | T730 | Clichy ground (`clichy.md`) | review | builder-visual | - |
@@ -331,5 +333,4 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1111 | (B1100) Finding the free place of a bounce: 40 to 65 ms at the Louvre, now under 2 ms, same places over 4,992 flights. Not seen on an iPhone | review |
 | B1125 | (B1100) A car could stay trapped on the Louvre glass or between two basins, and reared 50 degrees on a small bounce: it hops free after 0.6 s of throttle or brake (away in 5 s at most), stays near level, no 28 m jump. Not seen on an iPhone | review |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
-| B1063 | (T733) Grand Prix online | todo |
 | B1064 | (T733) browser test of it | todo |
