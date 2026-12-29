@@ -10099,3 +10099,17 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 ## T824 (essais) : un seul fichier d'essai pour les numéros de rue (29 déc.)
 
 - CI rouge sur 40ef09d2 (`selection.test.mjs`, essais toujours lancés : 61 pour un plafond de 60,3). `t747-numeros`, `t751-godot41`, `t823-coligny6`, `t824-dauphine19` et `t824-pontneuf-013` sont réunis dans `client/test/numeros-lieux.test.mjs` : 14 essais avant et après, assertions inchangées ; les essais du 8, rue du Cloître-Notre-Dame et du 15, place Dauphine, arrivés entre-temps dans ce fichier, partagent les mêmes aides (17 essais). Toujours lancés : 61 sur 603, puis 57 sur 599 (trois places).
+
+## T822 : `arts`, étape 5, traversées écrites en essais (29 déc.)
+
+- `t822.test.mjs` (7 essais de plus) joue le banc de `npm run raccord` (`porte-voiture.mjs`, qui prend une allure à pied et rend les groupes de plus de deux lieux). Aucun paquet ni fiche touché.
+- Le chemin sur grille de `passage.mjs` ne remonte qu'à 42 m dans `galerie` en voiture : les essais partent de x 900 par des points écrits à la main (B1318).
+- Preuve qu'ils échouent (paquet `arts` retouché puis rétabli) : sans la boîte d'aire de l'Infante, 5 essais tombent ; sans celle du pont, 1 ; aire prolongée à l'est, 1 ; `proto` 15 au catalogue, 1.
+- « Page ancienne » : elle n'a pas `arts` au catalogue, rien à essayer ; c'est le serveur de niveau 15 qui est joué.
+## T822 : `arts`, étape 5, voisins, catalogue et docs (29 décembre)
+
+- **Voisins** : aucun défaut, aucun paquet rebâti. `node test/lieu.mjs arts galerie quai louvre` : code 0. `npm run raccord -- galerie arts --sans-bati` : bon sur 16, un avis (`poches`, 5 redans sur 60). `galerie louvre` : bon sur 16, quatre avis d'ouverture tardive (14, 9, 14 et 4 m), identiques sur `origin/main` (ca9a30e9) où le banc charge 2 lieux au lieu de 3.
+- **Vues** (`lieu.mjs --vue`, six poses) : `galerie` (800 ; -165 ; 0) 43 appels, 80 067 triangles ; (1085 ; -146 ; 5) 31 appels, 72 607 ; le même seul 32, 75 919 ; `louvre` (1064 ; -100 ; 300) 28, 72 799 ; `quai` (400 ; -165 ; 0) 50, 71 826 ; la place (80 ; -165 ; 0) 71, 106 907. Dans la sonde, `arts` n'est pas ouvert à la prise de vue (pose sans marche) : la vue porte ouverte depuis `galerie` n'a pas été refaite ici, elle est sur la planche du raccord de l'étape 5.
+- **Catalogue** : `arts` était déjà au catalogue, sur la carte (deux noms) et au niveau 16. Ajouté : liste des lieux ouverts de `zones.md`, `README.md` (36 lieux en jeu : 48 fiches moins les 12 de `HORS_JEU`), ligne `rue:arts` de « Rues en cours », `docs/lieux/arts.md`.
+- **À accorder avec `pontneuf`** : sa fiche garde la porte provisoire (1500 ; -63), normale (0,968 ; 0,25) ; `arts` a tranché (1500 ; -63,6), normale (0,967 ; 0,254).
+- Non vérifié : iPhone, temps d'image, nuit, neige, jeu en ligne ; aucune suite de rendu, pas de vitest entier.
