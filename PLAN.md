@@ -255,7 +255,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B7 | Install as a home-screen app (manifest, icons) once hosted on a real URL | later |
 | B13 | After T2: `Pose.phase` (and `phase` in `shared/peds.ts`, `walkPhase` in `client/src/jeu/rendu.ts`) is no longer read by the animation, which measures distance itself; remove it when the protocol is next touched | later |
 | B1318 | T822 : `raccord` ne juge pas en voiture `galerie`→`arts` (chemin trouvé : 42 m dans `galerie`) |
-| B1319 | T822 : devant l'Infante, voiture garée (1369,7 ; -91,4) et borne serrent le bord de la grille |
 | B41 | T24: spectators taken out of the concert crowd are local to each phone; relay if the owner wants it (full text: `PLAN-archive.md`) | later |
 | B74 | Shared crowd: pedestrians are simulated on each phone, so in multiplayer nobody sees the same pedestrian at the same place (punch, takedown and hug on a … (suite: PLAN-archive.md) | later |
 | B81 | After T28: a player taking down a pedestrian online (or a pedestrian taking down a player) is not shown as a ground takedown on the other phones: they see the old standing gesture (`npc` relay). Relay the duo for pedestrians too | later |

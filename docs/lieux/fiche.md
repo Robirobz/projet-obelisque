@@ -18,7 +18,7 @@
 
 **Relief des façades (T451).** `maisons` vrai (d'office pour un lieu neuf, sauf `jardin`) : relief 2 pour un front que l'aire longe à 16 m au plus, 1,5 (atlas, balcons et corniche) pour ceux d'une rue de côté, 0 derrière d'autres immeubles. `relief` : plafond pour tout le lieu ; 1,5 dans `augustin`, où 2 coûtait 29 000 triangles de plus.
 
-`partage` (T822, `commun/partage_quai.py`) : deux lieux d'un même quai taillés à une même ligne, ce qui est de l'autre côté rangé dans une vue (`loin-<enfant>*` chez le parent, à citer dans le `remplace` de l'enfant ; `repli*` chez l'enfant, à citer dans son `repli`) ; clés en tête du module. `fermees` [{ `nom`, `x`, `y`, `nx`, `ny`, `barriere` [a, b] }] : la barrière dessinée d'une porte dont le lieu n'est pas en jeu (maillage `fermee-<nom>` : le moteur éteint tout `porte-*` sans lieu ouvrable derrière).
+`partage` (T822, `commun/partage_quai.py`) : deux lieux d'un même quai taillés à une même ligne, ce qui est de l'autre côté rangé dans une vue (`loin-<enfant>*` chez le parent, à citer dans le `remplace` de l'enfant ; `repli*` chez l'enfant, à citer dans son `repli`) ; clés en tête du module. `fermees` [{ `nom`, `x`, `y`, `nx`, `ny`, `barriere` [a, b] }] : la barrière dessinée d'une porte dont le lieu n'est pas en jeu (maillage `fermee-<nom>` : le moteur éteint tout `porte-*` sans lieu ouvrable derrière). `colonnes` { début de matériau : x } : coupe droite pour l'eau, qui reste en quadrilatères (`rives.ts`) ; `eau` { matériau : celui de la vue }.
 
 `chez_voisin` [noms] (T821, `commun/chez_voisin.py`) : ôte du paquet ce que le brouillon dresse (et les solides) dans l'aire de ces lieux, qui le dessinent ou y laissent la rue (`t715-murs`).
 

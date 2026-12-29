@@ -3,28 +3,30 @@ Allure vue sur les photos Panoramax du 11 et du 25 oct. 2025, regardées seuleme
 Mètres depuis le bord gauche vu de la rue (le nord) et depuis le trottoir.
 
 Les Deux Palais (`palais-6`)
-  police : « Les Deux Palais » en anglaise fine, sombre, sur le lambrequin gris beige de la guérite de droite ; une petite marque sombre illisible au-dessus, sur la toile verte ; aucune ligne secondaire lue
+  police : « Les Deux Palais » en anglaise ornée et fine, gris olive, sur le lambrequin gris rosé (lu sur la tente d'angle, photo du 1er mai 2025) ; dessiné sur la guérite de droite ; une petite marque sombre illisible au-dessus, sur la toile verte ; aucune ligne secondaire lue
   couleurs : toiles vert sauge à rayures claires obliques, lambrequins rose beige à festons, menuiseries vert gris, soubassement vert sombre, vitres éclairées chaudes
   forme en gros : deux étages de stores sur une galerie claire, baies hautes à montants fins sur soubassement bas, guérite en saillie à droite
   enseigne sur la rue : la guérite à toit de toile
   signes distinctifs : les deux rangs de festons, les rayures, la guérite
 
 Maison Bosc (`palais-7`)
-  police : « Maison Bosc » en anglaise liée, brun rouge, au milieu du panneau bas (sur 63 % de sa largeur) ; deux petites lignes d'anglaise sur le panneau haut, illisibles : des traits, sans mots
-  couleurs : pierre beige rosé, panneaux gris mauve, cadres crème, vitres très sombres, plaque noire à lettres dorées à gauche
+  police : « Maison Bosc » en anglaise liée, fine, brun rouge pâle, au milieu du panneau bas (sur 63 % de sa largeur) ; deux petites lignes d'anglaise sur le panneau haut, illisibles : des traits, sans mots
+  couleurs : pierre beige rosé, panneaux gris mauve, cadres clairs, vitrine chaude éclairée et encombrée, plaque noire à lettres dorées à gauche
   forme en gros : devanture étroite et haute : deux panneaux, une imposte vitrée entre eux, fenêtre à gauche et porte vitrée à droite
   enseigne sur la rue : aucune
-  signes distinctifs : les deux panneaux mauves, la plaque noire, la plaque de laiton sur la porte"""
+  signes distinctifs : les deux panneaux mauves, la porte sombre de l'immeuble à gauche, la plaque noire, la plaque de laiton sur la porte"""
 import math
+import random
 
 from devantures_outils import Panneau, aplat, uni
 
 LIEU = 'orfevres'
 
 # Bosc : teintes relevées sur la photo (soir) puis éclaircies
-PIERRE, MAUVE, CREME, VITRE, BRUN, LAITON = (218, 190, 154), (186, 174, 174), (222, 214, 196), (36, 32, 32), (112, 66, 56), (206, 172, 96)
+PIERRE, MAUVE, CREME, VITRE, BRUN, LAITON = (218, 190, 154), (186, 174, 174), (232, 226, 212), (74, 48, 34), (146, 88, 78), (214, 178, 98)
 # café
 SAUGE, RAIE, ROSE, BOIS, SOCLE, AMBRE, GRIS, ENCRE = (112, 140, 126), (172, 190, 174), (198, 164, 144), (152, 170, 144), (62, 80, 72), (122, 90, 52), (178, 172, 154), (34, 40, 34)
+LAMBREQUIN, LETTRES = (188, 174, 164), (72, 72, 54)
 
 # l'anglaise à nous, liée : hauteur 1 = la capitale, bas de casse à 0,56 ; (avance, chemins) pour `Panneau.plume`
 ANGLAISE = {
@@ -48,26 +50,37 @@ ANGLAISE = {
 
 def images():
     """Les plaques, pour la feuille des boutiques."""
-    r = {'palais003-' + n: uni(c) for n, c in (('sauge', SAUGE), ('bois', BOIS), ('socle', SOCLE), ('ambre', AMBRE), ('gris', GRIS))}
+    r = {'palais003-' + n: uni(c) for n, c in (('sauge', SAUGE), ('bois', BOIS), ('socle', SOCLE), ('ambre', AMBRE), ('gris', GRIS), ('clair', CREME), ('porte', (58, 36, 22)))}
     # Bosc : la pierre et ses joints, la plaque, l'imposte, la fenêtre et la porte
-    t = Panneau(3.2, 3.45, 80, PIERRE)
+    t = Panneau(3.2, 3.45, 64, PIERRE)
     for k in range(1, 10): t.rect(0, 0.36 * k, 3.2, 0.36 * k + 0.018, (176, 156, 134))
     t.rect(0.46, 0.0, 2.74, 3.43, CREME)
     t.rect(0.54, 2.58, 2.66, 2.74, (84, 74, 64))                      # l'imposte
     for x0, x1 in ((0.54, 1.82), (1.9, 2.66)): t.rect(x0, 0.14, x1, 1.86, VITRE)
-    t.d.polygon([t.P(0.7, 0.14), t.P(1.0, 0.14), t.P(1.5, 1.86), t.P(1.2, 1.86)], fill=(54, 52, 56))
-    t.rect(1.99, 0.32, 2.57, 1.76, CREME); t.rect(2.02, 0.35, 2.54, 1.73, VITRE); t.rect(2.08, 0.9, 2.44, 1.04, LAITON)
+    # la vitrine éclairée : le fond chaud, les deux lampes, les objets en taches ; la porte et sa fente dorée
+    t.rect(0.54, 1.1, 1.82, 1.86, (128, 84, 50))
+    for x in (0.88, 1.38): t.d.ellipse([*t.P(x - 0.13, 1.82), *t.P(x + 0.13, 1.56)], fill=(236, 150, 90)); t.d.ellipse([*t.P(x - 0.07, 1.76), *t.P(x + 0.07, 1.62)], fill=(255, 226, 164))
+    t.d.polygon([t.P(1.04, 1.36), t.P(1.2, 1.36), t.P(1.32, 0.5), t.P(0.94, 0.5)], fill=(168, 48, 40))           # la robe rouge
+    t.d.polygon([t.P(1.4, 1.22), t.P(1.74, 1.22), t.P(1.7, 0.3), t.P(1.46, 0.3)], fill=(168, 156, 140))          # le costume clair
+    t.rect(1.3, 0.92, 1.4, 1.2, (110, 160, 104))
+    t.rect(0.58, 0.56, 1.1, 0.64, (176, 128, 82)); t.rect(0.64, 0.66, 0.86, 0.86, CREME); t.rect(0.92, 0.66, 1.02, 0.76, CREME)
+    t.rect(0.76, 0.18, 0.92, 0.4, CREME); t.rect(1.08, 0.18, 1.3, 0.3, (188, 140, 80))
+    t.rect(1.99, 0.14, 2.57, 1.86, CREME); t.rect(2.05, 0.2, 2.51, 1.8, (56, 38, 30)); t.rect(2.1, 1.5, 2.22, 1.62, (236, 168, 90))
+    t.rect(2.08, 0.86, 2.46, 1.04, LAITON)
     t.rect(0.54, 0.0, 2.66, 0.1, (150, 134, 116))
     t.rect(0.04, 1.0, 0.4, 1.56, (22, 20, 20))                        # la plaque noire, ses lignes dorées
     for z, e in ((1.44, 0.04), (1.33, 0.022), (1.24, 0.022), (1.15, 0.022), (1.06, 0.022)): t.rect(0.08, z, 0.36 if e > 0.03 else 0.32, z + e, LAITON)
     r['palais003-bosc'] = t.fini()
     t = Panneau(2.12, 0.62, 150, MAUVE); t.rect(0.04, 0.03, 2.08, 0.05, (158, 146, 148))
-    t.plume(0.36, 1.76, 0.19, 0.29, 'Maison Bosc', BRUN, e=0.11, pente=0.3, alphabet=ANGLAISE)
+    t.plume(0.36, 1.76, 0.19, 0.29, 'Maison Bosc', BRUN, e=0.055, pente=0.3, alphabet=ANGLAISE)
     r['palais003-nom'] = t.fini()
-    t = Panneau(2.12, 0.6, 130, MAUVE)
-    for x0, x1, z in ((0.45, 1.66, 0.34), (0.82, 1.3, 0.18)):          # des boucles d'anglaise sans un mot : illisible sur la photo
-        n = round((x1 - x0) / 0.012); P = [t.P(x0 + (x1 - x0) * i / n + 0.012 * math.sin(2.1 * i), z + 0.028 + 0.028 * math.cos(2.1 * i) * (1 if i % 11 else 2.1)) for i in range(n + 1)]
-        for i in range(0, n, 17): t.d.line(P[i:i + 15], fill=(112, 100, 100), width=round(0.011 * t.k), joint='curve')
+    t = Panneau(2.12, 0.6, 90, MAUVE); h = random.Random(7)
+    for x0, x1, z in ((0.4, 1.72, 0.34), (0.78, 1.36, 0.18)):          # des mots de longueurs et de hauteurs inégales, sans une lettre : illisible sur la photo
+        x = x0
+        while x < x1 - 0.05:
+            f = min(x1, x + h.uniform(0.09, 0.3)); P = [t.P(x, z + 0.07)]       # une capitale, puis des jambages
+            while x < f: x += h.uniform(0.012, 0.035); P.append(t.P(x, z + h.choice((0.0, 0.008, 0.035, 0.04, 0.042, 0.075, -0.02))))
+            t.d.line(P, fill=(108, 90, 90), width=1); x += h.uniform(0.04, 0.07)
     r['palais003-lignes'] = t.fini()
     # le café : la toile rayée en oblique (une rayure tous les 20 cm), le lambrequin à festons (14 cm)
     t = Panneau(4.6, 0.4, 70, SAUGE)
@@ -79,9 +92,9 @@ def images():
     # la guérite : sa marque sur la toile, le nom sur le lambrequin
     t = Panneau(1.9, 0.62, 80, SAUGE); t.d.ellipse([*t.P(0.82, 0.42), *t.P(1.0, 0.24)], fill=ENCRE); t.d.polygon([t.P(0.95, 0.34), t.P(1.14, 0.3), t.P(0.95, 0.26)], fill=ENCRE)
     r['palais003-marque'] = t.fini()
-    t = Panneau(1.9, 0.44, 150, GRIS); t.rect(0, 0, 1.9, 0.07, AMBRE)
-    for k in range(14): x = 0.01 + 0.136 * k; t.d.ellipse([*t.P(x, 0.13), *t.P(x + 0.128, 0.01)], fill=GRIS)
-    t.plume(0.06, 1.8, 0.165, 0.245, 'Les Deux Palais', ENCRE, e=0.11, pente=0.3, alphabet=ANGLAISE)
+    t = Panneau(1.9, 0.44, 150, LAMBREQUIN); t.rect(0, 0, 1.9, 0.07, AMBRE)
+    for k in range(14): x = 0.01 + 0.136 * k; t.d.ellipse([*t.P(x, 0.13), *t.P(x + 0.128, 0.01)], fill=LAMBREQUIN)
+    t.plume(0.06, 1.8, 0.165, 0.245, 'Les Deux Palais', LETTRES, e=0.075, pente=0.3, alphabet=ANGLAISE)
     r['palais003-guerite'] = t.fini()
     return r
 
@@ -121,14 +134,15 @@ def palais(F, s0, s1, H):
 
 
 def bosc(F, s0, s1, H):
-    """Le tailleur : la pierre, les deux panneaux mauves et leur imposte, la fenêtre et la porte, la plaque noire."""
+    """Le tailleur : la pierre, les deux panneaux mauves, la vitrine éclairée et la porte, la plaque noire, la porte de l'immeuble à gauche."""
     k = (s1 - s0) / 3.2; X = lambda m: s0 + m * k
     F.mur(s0, s1, 0.0, H, 0.02, 'palais003-bosc')
     F.mur(X(0.54), X(2.66), 1.94, 2.54, 0.05, 'palais003-nom'); F.mur(X(0.54), X(2.66), 2.78, H - 0.07, 0.05, 'palais003-lignes')
-    for x, y in ((0.54, 1.82), (1.9, 1.99), (2.57, 2.66)): F.verre(X(x), X(y), 0.14, 1.86, 0.04, False)
-    for x0, x1 in ((0.46, 0.54), (1.82, 1.9), (2.66, 2.74)): aplat(F, X(x0), X(x1), 0.0, 1.9, 0.06, ('palais003-bosc', (0.24, 0.245), (0.7, 0.71)))
-    F.plat(X(0.46), X(2.74), 0.0, 0.1, H - 0.02, CREME)
-
+    for x0, x1 in ((0.46, 0.57), (1.82, 1.99), (2.62, 2.74)): aplat(F, X(x0), X(x1), 0.0, 1.94, 0.06, 'palais003-clair')     # les montants clairs
+    for x0, x1, z0, z1 in ((0.57, 1.82, 0.1, 0.2), (0.57, 2.62, 1.86, 1.94), (0.46, 2.74, H - 0.08, H - 0.02)): aplat(F, X(x0), X(x1), z0, z1, 0.06, 'palais003-clair')
+    # la porte sombre de l'immeuble, à gauche de la pierre : son encadrement, ses deux vantaux
+    aplat(F, X(-0.98), X(-0.08), 0.0, 3.02, 0.1, 'palais003-clair')
+    for x0, x1 in ((-0.9, -0.54), (-0.52, -0.16)): aplat(F, X(x0), X(x1), 0.0, 2.92, 0.12, 'palais003-porte')
 
 FACADES = {'palais-6': palais, 'palais-7': bosc}
 # vue d'un lieu voisin : (bas, haut, saillie, teinte) ; haut `None` : l'entablement
