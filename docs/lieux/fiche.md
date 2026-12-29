@@ -187,4 +187,13 @@ Restés dans leur lieu (propres à lui, ou mêlés à ses tirages) : église, se
 | `masses`, `rangees`, `domes`, `grilles` | volumes nus à comble et baies plates, files de maisons, coupole, grille |
 | `ponts`, `ponts_loin` | { `axe`, `large`, `arcs`, `travees`, `lampes` } : pont métallique praticable à garde-corps solide ; silhouette de pont de pierre |
 
+`style.facade_seine` (`commun/facade_seine.py`, avec `fleuve`) : les fronts du Louvre côté Seine et de la rive d'en face, sur l'atlas `rue` ; deux maillages, `<nom>-mur` et `<nom>-mur-dos`. Points en mètres du jeu, le dehors à droite de la marche.
+
+| Clé | Contenu |
+|---|---|
+| `galerie` | [{ `ligne`, `relief` (1 : fenêtres en creux) }], comme le lieu `galerie` |
+| `pavillons`, `carree` | [ligne de quatre points] ; { `ligne`, `fronton` : rang du front qui le porte } |
+| `grilles` | [{ `ligne`, `pas`, `haut`, `bahut` }] : barreaux à pointe dorée, solides `zone-grille` |
+| `maisons` | [{ `ligne`, `egout` [bas, haut] }] : maisons de loin, sans creux ni solide utile |
+
 Avec elle : `une_page` (une seule page de textures de sol). L'aire doit frôler le parapet à moins de 1,2 m (`marche-mur-invisible`) ; des boîtes tournées se recouvrent d'au moins 1,5 m.

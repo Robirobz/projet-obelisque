@@ -23,7 +23,7 @@ Repère du jeu (m) : origine l'obélisque, x vers l'est, y vers le nord. Parent 
 - Teintes (photos, supposé) : pierre claire striée de bossages au palais, pavés gris en éventail, bordure de piste cyclable en pierre claire, trottoir clair.
 
 ## Passerelle des Arts
-- Axe OSM : de (1416,8 ; -102,1) à (1436,0 ; -252,5), 151,6 m ; Wikipédia donne 155 m de long et 11 m de large.
+- Axe OSM : de (1416,8 ; -102,1) à (1436,0 ; -252,5), 151,6 m. Wikipédia (« Pont des Arts ») donne deux jeux de cotes : 155 m sur 11 m dans l'encadré ; 157,50 m sur 10 m dans le paragraphe qui décrit l'ouvrage de 1804 à neuf arches (16,80 m d'ouverture). Le pont actuel (1981 à 1984) : sept arches, alignées sur celles du pont Neuf, toutes sur la portée de l'ancienne arche côté Institut (non chiffrée). À trancher à l'étape des notables.
 - Tablier de bois (bilinga, refait en 2023), teinte vers `#b9a78e` (supposé). Sept arches d'acier sur piles de maçonnerie (reconstruction de 1984) ; portées et flèche non relevées.
 - Garde-corps d'environ 1,1 m (supposé) : montants et main courante bronze sombre, croisillons en X par travées de 2,5 à 3 m, verre derrière.
 - Lanternes noires à couronne le long des garde-corps (paires vues vers y -107, -99 et -282) ; bancs courts à assise de bois, par paires sur l'axe.
@@ -35,8 +35,15 @@ Repère du jeu (m) : origine l'obélisque, x vers l'est, y vers le nord. Parent 
 - **Supposé** : toutes les hauteurs et teintes ; l'eau et les rives prolongées à l'ouest jusqu'à x 900 (à couper au raccord avec `galerie`) ; les masses lointaines ; la hauteur de la coupole (43 m) ; les lames posées en long ; les sept travées égales. Le tablier est au niveau du quai, alors que le vrai pont monte par quelques marches ; la rampe de x 1229 à 1274 est simplifiée ; les escaliers du quai bas sont fermés.
 - **À rouvrir au raccord** : de x 1330 à 1420 l'aire suit `galerie-mur` (droite de (1180 ; -119) à (1420 ; -92)), alors que le vrai quai est dessiné derrière ; élargir quand `galerie` coupera ce mur. Couper aussi (`remplace`) le quai de `galerie` de x 1137 à 1420, son sol et sa Seine jusqu'à x 1700 : son parapet est à 10 ou 20 m de celui-ci. `louvre` descend à y -130 vers x 1050 à 1105.
 - **Appels** : 21 pour le paquet, 5 matières. Par vue, personnages et ville compris (avant, après) : quai est (1200 ; -143 ; 6°) 55, 53 ; quai ouest (1320 ; -120 ; 190°) 66, 67 ; pont (1427 ; -178 ; 97°) 43, 36 ; Institut (1428 ; -190 ; 277°) 32, 26 ; parapet à 4 m 32, 29 ; à 8 m 53, 52. `galerie` n'a que 6 appels libres : il faudra fondre ou masquer des blocs au raccord.
-- **Faible à l'image** : l'eau, vert olive (matière commune T503), se lit comme un pré vue à plat depuis 4 à 8 m du parapet ; baies en rectangles sombres et plats ; une rangée de potelets devant le palais ; pas d'arbres sur les quais bas.
-- Reste : façades, édifices notables, arbres, raccord. Aucun commerce dans l'aire.
+- **Faible à l'image** : l'eau, vert olive (matière commune T503), se lit comme un pré vue à plat depuis 4 à 8 m du parapet ; pas d'arbres sur les quais bas.
+
+## État après l'étape 2 (29 déc. 2026) : façades
+- **Dessinées** (`style.facade_seine`, `commun/facade_seine.py`, clé décrite dans `lieux/fiche.md`) : Grande Galerie reprise de `galerie` (mêmes lignes, travée de 9,6 m, mêmes images, donc même pierre au raccord), fenêtres en creux de 0,36 m ; deux pavillons à attique et comble ; aile sud de la cour Carrée en travées de 4,6 m, creux de 0,38 m, pilastres, corniche et balustrade, fronton à l'avant-corps ; grille de l'Infante à pointes dorées sur son mur bahut ; maisons de la rive gauche à travées et combles variés, sans relief (à 80 m ou plus du tablier).
+- **Potelets** : ceux du palais et de la grille venaient de la clôture automatique, l'aire s'arrêtant à plus d'un mètre du mur. L'aire va maintenant jusqu'au mur et à la grille ; restent les potelets relevés (x 1400 à 1425, y -80 à -72, `potelets_seuls`). Les barrières de chantier du même endroit sont parties avec eux.
+- **Coût du paquet** (v3, v4) : 690 044 puis 872 376 octets ; 31 909 puis 35 781 triangles au pire ; 21 puis 22 appels ; textures 5,1 puis 9,9 Mio (l'atlas `rue` ; `galerie` a les siennes, à partager au raccord) ; 5 puis 7 matières.
+- **Supposé** : hauteurs (corniche, 21,4 m à l'aile sud), rythme des travées, dessin du fronton et des pavillons. Wikipédia (« Palais du Louvre ») : la Grande Galerie, 450 m sur 13 m, deux niveaux, 1594 à 1610 ; la façade sud de la cour Carrée est de Claude Perrault.
+- **Faible à l'image** : vermiculures très contrastées et vitres bleu nuit et unies (images de `galerie`, à reprendre pour les deux lieux à la fois) ; fronton petit ; sculpture peinte, pas en relief. Le lieu s'ouvre seul dans la planche : le bloc beige au nord-ouest et le Louvre massif sont `louvre-massifs` de la place, que `galerie` remplace déjà en jeu.
+- Reste : édifices notables (Institut, passerelle), arbres, raccord. Aucun commerce dans l'aire.
 
 ## Sources
 - OpenStreetMap (© les contributeurs, ODbL) : pont `w176396893`, voie `454298362`, quai, escaliers ; données de la Ville de Paris (ODbL) : bordures, murs, arbres.
