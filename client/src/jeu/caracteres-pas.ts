@@ -9,11 +9,12 @@ import { F1_SLOT, MOTO_SLOT } from '@shared/proto';
 import { PARKED } from '@shared/world';
 import { honk } from '../audio';
 import { enNoel } from '../decor/noel';
-import { caracteres, degats, entree as e } from './caracteres';
+import { caracteres, degats, entree as e, noel } from './caracteres';
 import { AI_N, allCarStates, cars, DT, meBody, pedGo, peds, pedVus, walker, world } from './monde';
 import { enTrott } from './trottinette';
 import { driving, mode } from './voiture';
 
+noel.actif = enNoel;
 const moi: Moi = { x: 0, y: 0, h: 0, vx: 0, vy: 0, frappe: false };
 /** Coups de klaxon du taxi déjà joués (son compteur, `Caractere.klaxons`). */
 let sonnes = 0;

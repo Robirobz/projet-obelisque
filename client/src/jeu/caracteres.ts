@@ -1,7 +1,6 @@
 // Les personnages à caractère (T856a, shared/comportements/caracteres/) dans le jeu : leur état, et ce que le joueur vient de faire.
 // Rien n'est envoyé : chaque téléphone a les siens, comme sa foule. Le pas est dans caracteres-pas.ts, qui lit aussi les voitures.
 import { type Entree, entreeVide, faitTaire, makeCaracteres } from '@shared/comportements/caracteres/etat';
-import { enNoel } from '../decor/noel';
 import { peds } from './monde';
 
 /** Leur état, lu par le rendu : geste, phrase, cap, cran de mémoire (caracteres/etat.ts). */
@@ -10,6 +9,8 @@ export const caracteres = makeCaracteres();
 export const entree: Entree = entreeVide();
 /** Chocs reçus par une voiture de la flotte : branché par explosions.ts, qui les compte. */
 export const degats = { de: (_i: number): number => 0 };
+/** Le monde de Noël est-il là : branché par caracteres-pas.ts. Rien de decor/ n'entre ici, la boucle monterait tout le décor. */
+export const noel = { actif: (): boolean => false };
 /** Mon émoticône vient de partir (emoticones.ts). */
 export function noteEmote(n: number): void { entree.emote = n; }
 /** Mon klaxon vient de sonner (hud.ts). */
@@ -23,4 +24,4 @@ export function sortie(i: number): number { for (const c of caracteres.c) if (c.
 /** Ce promeneur joue un personnage dont le poste est dans une zone : il ne la retient pas ouverte (zones-mobiles.ts), il rend sa place. */
 export const deZone = (i: number): boolean => caracteres.c.some(c => c.rang === i && c.poste.lieu !== undefined);
 /** L'un d'eux parle tout près : les promeneurs gardent leurs émoticônes. */
-export const silence = (x: number, y: number): boolean => !enNoel() && faitTaire(caracteres, peds, x, y);
+export const silence = (x: number, y: number): boolean => !noel.actif() && faitTaire(caracteres, peds, x, y);
