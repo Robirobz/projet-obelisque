@@ -215,7 +215,7 @@ function renderRemotes(dt: number): void {
 // mais lissée (0,3 s) pour qu'il s'ouvre à l'accélération et se referme en douceur après un choc ou en descendant de voiture.
 let fovNow = cam.fov;
 const monPilote = { pen: 0, cou: 0, rel: 0 };   // attitude montrée du pilote de la moto
-let camRoulis = 0, camVite = 0;
+let camRoulis = 0, camVite = 0, camAuto = -1;
 export function setFovNow(v: number): void { fovNow = v; }
 const gTaille = new Int8Array(PED_N), gRang = new Int8Array(PED_N);
 export function fovCible(): number {
@@ -326,7 +326,9 @@ export function render(alpha: number, dt: number): void {
     // en plein dérapage, elle regarde où va la voiture plutôt que son nez : on la voit en travers
     const g = Math.max(0, Math.min(1, (Math.abs(s.slip) - 4.5) / 3)), biais = Math.max(-1.1, Math.min(1.1, Math.atan2(s.slip, Math.max(4, s.vf)))) * 0.95 * g;
     setCamH(lerpAngle(camH, h - s.slip * 0.012 * (1 - g) + biais, Math.min(1, dt * cam.stiffness * (1 - 0.88 * c.patine.k))));   // drift sur place : la caméra tourne à peine, on voit la voiture tourner
-    const sp = camVite = suivreVite(camVite, Math.min(1, Math.abs(s.vf) / carCfg.maxSpeed), dt);
+    // montée à bord : le recul part de la vitesse de cette voiture-ci, pas de la dernière conduite (B1128)
+    const vite = Math.min(1, Math.abs(s.vf) / carCfg.maxSpeed), sp = camVite = camAuto === driving ? suivreVite(camVite, vite, dt) : vite;
+    camAuto = driving;
     // la moto est petite : caméra plus près et plus basse, qui penche un peu avec elle
     const moto = driving === MOTO_SLOT, { recul: dist, haut } = cadreAuto(sp, moto), cx = Math.cos(camH), cy = Math.sin(camH);
     const sk = secousse(dt, 0.11, 0.5);
@@ -340,6 +342,7 @@ export function render(alpha: number, dt: number): void {
     camera.lookAt(tmp); camera.rotateZ(skR * sk * 0.16 - camRoulis);
     champ(fovCible(), dt);
   } else {
+    camAuto = -1;
     const x = wPrev.x + (walker.x - wPrev.x) * alpha, y = wPrev.y + (walker.y - wPrev.y) * alpha;
     const speed = flying(meBody.fly) ? 0 : lunging(meBody) ? meBody.lg.v : hypot(walker.vx, walker.vy);   // en vol, les jambes pendent           // pas vers la cible : les jambes marchent
     walkPhase += speed * dt * 4.4 / (1 + 0.35 * Math.max(0, Math.min(1, (speed - 2.2) / 3)));

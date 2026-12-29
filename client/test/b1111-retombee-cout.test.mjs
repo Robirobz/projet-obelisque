@@ -55,3 +55,27 @@ it('chaque engin : de même', () => {
   }
   expect(l.length).toBeGreaterThan(20); expect(Math.max(...l)).toBeLessThan(PLAFOND);
 });
+
+// B1128 : le saut hors du verre cherche plus loin que la retombée ; sa recherche est étalée sur plusieurs pas.
+// Relevé au pire pas : 114 476 sur ces départs, 245 419 avant
+const PLAFOND_TENU = 140000;
+/** Départs arrêtés relevés dans des conduites au hasard : genre, x, y, cap, braquage, gaz (1) ou marche arrière (-1). */
+const TENUES = [[2, 1206.31, 25.91, 0.276, 0, 1], [2, 1202.36, 41.92, 2.027, -0.84, 1], [2, 1204.98, 41.2, 3.016, 0, -1], [2, 1204.88, 42.61, 0.385, 0, 1], [0, 1204.47, 34.35, 3.039, -0.51, -1],
+  [0, 1206.38, 15.47, 3.91, 0, -1], [0, 1206.91, 9.51, -0.601, 0, 1], [1, 1204.27, 38.99, 6.983, 0, 1], [1, 1206.72, 10.91, 2.625, -0.61, -1], [1, 1204.3, 40.97, 4.544, 0, -1]];
+function tenue([k, x, y, h, steer, g], n) {
+  const s = makeCar(x, y, h, k === 2), r = relief(), c = [DEFAULT_CAR, F1_CAR, MOTO_CAR][k]; let max = 0, saut = -1;
+  for (let i = 0; i < n && saut < 0; i++) {
+    const x0 = s.x, y0 = s.y; stepCar(s, { steer, throttle: g > 0 ? 1 : 0, brake: g < 0 ? 1 : 0, handbrake: false }, c, DT);
+    lus = 0; reliefAuto(s, r, x0, y0, true, DT, true); max = Math.max(max, lus); if (r.air) saut = i;
+  }
+  return { max, saut };
+}
+it('gaz tenus, contre le verre : elle saute, sans pas à plus de 140 000 lectures', () => {
+  const l = TENUES.map(d => tenue(d, 200));
+  for (const f of l) expect(f.saut).toBeGreaterThan(30);
+  expect(Math.max(...l.map(f => f.max))).toBeLessThan(PLAFOND_TENU);
+});
+it('une recherche qui ne trouve rien (posée dans un réverbère) : étalée aussi', () => {
+  // relevé : 6 339 ; d'un coup, avant B1128 : 33 013
+  for (const st of [0, 0.6]) { const f = tenue([0, 1193.89, 81.59, 4.67, st, 1], 200); expect(f.saut).toBe(-1); expect(f.max).toBeGreaterThan(3000); expect(f.max).toBeLessThan(15000); }
+});
