@@ -10128,3 +10128,11 @@ Essais : `client/test/t788-traversee.test.mjs` (échoue avec le paquet v7 pour l
 - Faux ami : après `__game.shot`, la boucle s'arrête et l'échange simple / HD ne se fait plus ; appeler `imageDesZones` avant la photo, sinon les deux images sont les mêmes.
 - Sonde `--adresse` : rien aux trois. Essai `t900` : rouge avec le catalogue d'avant.
 - Non faits : tests de rendu, temps d'image, ΔE simple / HD, vitest entier (GitHub), iPhone.
+
+## T789, brief 2 : traversées du raccord `bourbon` → `esplanade` (29 déc.)
+
+- `client/test/t789-traversee.test.mjs` : 11 essais verts et 1 `it.fails` (défaut ci-dessous). Cassé exprès puis rétabli, chaque garde a rougi : approche coupée (9 rouges), lieux jamais libérés (3), réseau toujours bon (3), `esplanade` ouverte aux voitures (2), `proto` 17 (2), poussées hors des bacs (1), mur « corrigé » (l'`it.fails` rougit).
+- Banc : les arbres et le mobilier des paquets sont des copies, la scène d'essai doit porter `bois-arbre` et `vcFlat-efface` en instances ; `bourbon` ne se charge que depuis sa porte nord (on n'y pose pas un marcheur directement sur le quai).
+- **Défaut** (géométrie, fiche non touchée) : porte ouverte, mur invisible de 5,8 à 7,6 m à droite du milieu, arrêt à s = -0,37, par exemple (-267,5 ; -445,1) ; boîte d'entrée de l'aire `esplanade` tournée de 21,4°, porte de 27,8°. Passage droit mesuré : de d = -7,2 à +5,6 m.
+- `raccord -- bourbon esplanade --sans-bati` : BON sur 12 (sans l'option, échec : relevé `esplanade` absent).
+- Non vérifié : rendu, iPhone, deux joueurs ; `regression`, `multi`, `ab`, `perf` et le vitest entier non lancés.

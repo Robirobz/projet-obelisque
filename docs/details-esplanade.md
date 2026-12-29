@@ -116,6 +116,7 @@ Dans le code, x = −v (positif vers l'ouest, côté Fabert). Tout est dans `too
 - `raccord` : BON sur 13, 0 défaut (avant : 4 bloquants). Au pire sur les vues regardées : 107 appels, 223 811 triangles (quai, cap 28°).
 - Coûts au pire, avant → après : `bourbon` 1 362 504 → 1 402 696 octets, 36 613 → 38 245 triangles, 27 → 35 appels, 19,3 Mio ; `esplanade` 1 897 136 → 1 931 064 octets, 53 280 → 54 512 triangles, 32 → 35 appels, 19,2 Mio.
 - Limites : revêtement qui change d'un trait à la porte ; `esplanade` ne garde que 88 triangles et aucun appel de plus que la réserve d'`invalides` (2 400 triangles, 5 appels). Non vérifié : iPhone, temps d'image, deux joueurs, traversées longues (briefs suivants).
+- **Traversées** (brief 2 : `client/test/t789-traversee.test.mjs`, moteur, collisions et relais réels) : aller et retour marche, course, sprint ; porte fermée, paquet absent, muet, coupé ou lent ; serveur d'avant ; voitures retenues ; deux lieux au plus. **Défaut ouvert** (`it.fails`, à passer en `it` une fois corrigé) : porte ouverte, un mur invisible arrête le marcheur à 0,37 m devant la porte entre 5,8 et 7,6 m à droite de son milieu (point (-267,5 ; -445,1)), le bac n'étant qu'à 9,1 m ; la boîte d'entrée de l'aire `esplanade` est tournée de 21,4°, la porte de 27,8°.
 
 ## Commerces, œuvres
 
