@@ -21,9 +21,9 @@ LAMPES = [(s, -0.75, 1.9, 0.9) for s in (1.0, 2.8, 4.6, 6.4, 8.2, 9.9)] + [(s, -
 MUR = 6.4                                                                            # largeur peinte du mur du fond (m)
 MURS = {'primeur': (0.0, 2.4), 'fine': (2.4, 4.7), 'frais': (4.7, 6.4)}              # ce qui y est peint ; un pan plus long repart en sens inverse
 COMPTOIR = CA.COMPTOIR
-C, FOND = CA.C, -PROF + 0.13                                                         # dessus du comptoir, `d` du milieu d'une pièce de mur
+C, FOND, PLAT = CA.C, -PROF + 0.13, -PROF + 0.05                                                         # dessus du comptoir ; `d` du milieu de `carte` : PLAT, au ras du mur (FOND ne sert plus qu'à `MODELE` : l'y changer changerait le paquet)
 CAGEOT = (0.40, 0.31, 0.105)                                                         # largeur, profondeur, hauteur d'un cageot
-VOULUS = (('cageot-', 'etal'),)                                                      # la sonde (T850) : un cageot penché repose sur sa tablette penchée, qui monte derrière lui ; elle le croit enfoncé
+VOULUS = (('cageot-', 'etal', 0.015),)                                               # la sonde : un cageot penché repose sur sa tablette penchée, qui monte derrière lui ; à 1,5 cm près (il est à 7 mm)
 PENTE, PAS, MARCHE = math.radians(21), 0.345, 0.225                                  # l'étal : sa pente, d'un gradin au suivant vers le fond et vers le haut
 DALLE = CA.DALLE
 
@@ -414,6 +414,7 @@ ETAL = (0.3, 4.05, -0.22, 0.5, 2)
 TABLE = 0.62                                                                         # la table d'épicier près de la glace
 T = SOL + TABLE
 SALLE = dict(comptoir=(4.4, 10.4), murs=((0.06, 2.46, 'primeur'),), etals=(ETAL,), tables=((4.4, 6.4, -1.0, -0.3, TABLE), (8.45, 10.2, -1.0, -0.3, TABLE)))
+MURALES = ('carte',)  # la sonde : le dos au mur
 MODELE = [
     *ranger(0.33, -0.22, 0.5, ('orange', 'salade', 'pomme-rouge', 'citron', 'fraise', 'tomate', 'aubergine', 'champignon', 'raisin-noir'), ('banane', 'pomme-verte', 'carotte', 'avocat', 'raisin-blanc', 'courgette')),
     ('conserves-tomates', 4.65, -0.6, T), ('huiles', 5.15, -0.55, T), ('confitures', 5.75, -0.6, T), ('conserves-sardines', 6.2, -0.6, T), ('vitrine-coupe', 7.4, -0.75, SOL), ('jambons', 7.4, -0.8, 1.95), ('caisse-vin', 8.75, -0.6, T), ('corbeille-pommes', 9.2, -0.6, T), ('corbeille-citrons', 9.65, -0.6, T), ('herbes', 10.0, -0.8, T),
@@ -439,6 +440,6 @@ DEMOS = {
         ('vrac', 1.1, -1.85, C), ('balance', 2.2, -1.8, C), ('balance-pendue', 2.45, -0.95, 1.95), ('sac-lentilles', 4.3, -1.75, SOL), ('cone', 0.9, -0.75, 1.95)]),
     # l'épicerie fine : noyer et laiton, vitrine à la coupe, jambons, pyramides de conserves, huiles et vins
     'large': dict(largeur=10.6, porte=(0.45, 1.6), salle=dict(comptoir=(6.3, 9.6), facade='zinc', sol='noyer', lambris=('noyer', 0.95), murs=((0.06, 2.36, 'fine'), (2.36, 4.06, 'frais'), (5.6, 7.9, 'fine', 1.15), (7.9, 10.3, 'primeur')), tables=((2.0, 3.9, -0.95, -0.28, TABLE), (6.9, 8.5, -0.95, -0.28, TABLE)), cotes=(('g', -PROF, -1.15, 'fine', 0.0), ('d', -PROF, -0.95, 'primeur', 0.0))), pieces=[
-        ('huiles', 2.35, -0.55, T), ('conserves-tomates', 2.9, -0.6, T, 5), ('caisse-vin', 3.5, -0.6, T, 6), ('vitrine-coupe', 5.2, -0.75, SOL), ('jambons', 5.2, -0.9, 1.95), ('corbeille-citrons', 7.3, -0.6, T), ('conserves-sardines', 8.0, -0.6, T, -5),
-        ('balance', 8.4, -1.85, C), ('chevalet', 9.5, -0.6, SOL, 10), ('cone', 7.6, -0.75, 1.95), ('carte', 4.85, FOND, 1.44)]),
+        ('huiles', 2.35, -0.55, T), ('conserves-tomates', 2.9, -0.6, T, 5), ('caisse-vin', 3.5, -0.6, T, 6), ('vitrine-coupe', 5.2, -0.75, SOL), ('jambons', 6.7, -0.9, 1.95), ('corbeille-citrons', 7.3, -0.6, T), ('conserves-sardines', 8.0, -0.6, T, -5),
+        ('balance', 8.4, -1.85, C), ('chevalet', 9.5, -0.6, SOL, 10), ('cone', 7.6, -0.75, 1.95), ('carte', 4.85, PLAT, 1.55)]),
 }

@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 14,
+  "version": 15,
   "constructeur": "partage",
   "releve_de": "haussmann",
   "releve": {
@@ -368,6 +368,9 @@
     ],
     "sans": [
      "z-vitrine"
+    ],
+    "rendre": [
+     "loin-fayette-volumes"
     ]
    },
    "voisin": [
@@ -404,5 +407,5 @@
    "sel": 3
   }
  },
- "sha256": "7f60e64a3f1eb4dbac56e2164c92020b8d96f6d1690541c9910dc750d764742c"
+ "sha256": "52890ac04ceb13c8956c80d6f4999ced58088f7d8d000c290502e5fb17440295"
 }
