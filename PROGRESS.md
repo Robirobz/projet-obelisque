@@ -8876,6 +8876,16 @@ Les gens qui bougent sont compris. **Limite** : si le paquet arrive tard (résea
 
 **Porte.** Le quai fermé vu de la place (x 20) montre encore la rive de la page ; à l'ouverture, arbres et bateaux d'en face apparaissent à 190 m environ. `quai-loin` ne dessine que la rive droite, inchangée : pas de retouche.
 
+### B878, suite de la revue : troncs de la rive gauche, `quai` v6 et `galerie` v7 (28 déc., builder-visual)
+
+- **Cause** : `arbre-loin` ne dessine que l'image de la couronne ; le vrai bois ne vient qu'avec `arbre`, à moins de 150 m. Les 149 arbres d'en face flottaient, 76 devant le mur pâle.
+- **Troncs** : deux pans en V, l'arête vers la Seine, 0,43 m de rayon au pied et 0,22 à la fourche (à l'échelle 1), trois teintes d'écorce, haut assombri à 40 %. Quatre triangles par arbre dans le maillage coloré du lieu : aucun appel, aucun matériau.
+- **Places** : arbres (547 ; -316) et (892 ; -318) sortis des volées (-314,6 et -316,2). L'essai a trouvé d'autres croisements : quatre troncs dans un bac, un dans un parasol, un dans un passant ; le mobilier s'écarte (`pres`).
+- **Coût** : `quai` 975 136 → 980 696 octets, 27 076 → 27 592 triangles au pire, 29 appels ; `galerie` 1 553 940 → 1 561 884 octets, 57 398 → 57 928 (97 % du plafond), 36 appels. Temps d'image non mesuré.
+- `galerie` v7 reprend aussi l'image du palais de `louvre` v9, corrigée après la construction de v6.
+- **Essai** : `t580-rive-gauche.test.mjs`, quatrième cas : sur les paquets d'avant, 149 troncs absents, deux arbres dans une volée et quatre dans un bac, au seul `quai`.
+- **Reste** : `louvre` v9 garde 17 de ces arbres sans tronc (`loin-galerie-arbres`) ; sa prochaine construction prendra ceux de `galerie-pierre`.
+
 ## T580 / B1056, B1055, B1054, B1065 : passage de l'Horloge, ligne blanche, arceaux, `raccord` (28 déc., builder-visual)
 
 Paquets corrigés en place, sans rebâtir (B1041) : `louvre` v9, `tuileries` v23, `carrousel` v6. Règles : `docs/lieux/louvre.md`, `tuileries.md`, `controle.md`.
@@ -8885,4 +8895,46 @@ Paquets corrigés en place, sans rebâtir (B1041) : `louvre` v9, `tuileries` v23
 - **B1055** : cause, le cylindre de ciel que reflètent les bassins (rayon + 12 m, enterré), dont le bord haut était à zéro tout rond, au plan du sol. Bord descendu à -6 cm : 104 sommets dans `tuileries`, 154 dans `carrousel`, 45 dans `louvre`. Pixels clairs isolés du sol devant (583 ; 60) : 52 → 0, 74 → 0, 54 → 1, 10 → 6 aux quatre caps regardés.
 - **B1054** : sur le jardin d'aujourd'hui, l'ancien générateur donnait 1 086 triangles et aucun arceau, le nouveau 1 141 et 62, comme le paquet publié : pas de reconstruction.
 - **B1065** : `test/lieu/reference.mjs` prend le parent quand la référence contient déjà la branche, et chaque message nomme la référence et son commit.
+- **B1065, suite de la revue** : la référence se choisit avant de rebâtir (un paquet refait salissait le dossier et ramenait la référence à `origin/main`, le code jugé lui-même). Depuis une branche fusionnée de plusieurs commits, c'est le premier parent de la fusion qui l'a fait entrer dans la ligne principale, plus le parent de son dernier commit. `b1065-reference.test.mjs` passe de 4 à 7 cas ; les trois nouveaux échouent sur l'ancien code. Limite : une branche entrée par avance rapide n'a pas de fusion, seul son dernier commit compte.
 - Essais, tous en échec sur les anciens paquets remis à la version attendue (six échecs) ou sur `carrousel` privé de ses arceaux : `louvre.test.mjs` (deux), `t580-grilles.test.mjs` (quatre), `b1065-reference.test.mjs`. Aucun essai de rendu lancé ; temps d'image non mesuré ; rien vu sur un iPhone.
+
+## B876 : Saint-Roch, colonne Vendôme, La Foule, Force et Tendresse (28 déc., builder-visual)
+
+Paquets `rohan` v7 et `carrousel` v7. Règles et décision sur les œuvres : `docs/lieux/louvre.md`.
+
+**Ce qui se voit.** Saint-Roch : de Rivoli, seul le coin ouest de la façade, au bout de la rue Saint-Roch. Colonne : au bout de Castiglione, déjà là depuis T692, regardée de (404 ; 182) et (404 ; 200) ; du jardin, les arbres la cachent sauf sur la bande nord près de la porte de Castiglione, où elle manque (B1072). La Foule : sa vraie place (665,0 ; -133,1) est derrière le mur de la terrasse, qui n'a pas d'escalier chez nous ; posée en (665,0 ; -128,55). Pierres : (783,2 ; 121,3), leur vraie place.
+
+| | `rohan` v6 → v7 | `carrousel` v6 → v7 |
+|---|---|---|
+| Octets | 1 321 600 → 1 341 864 | 2 090 756 → 2 096 624 (plafond 2 097 152) |
+| Téléchargés | 989 540 en v7 | 1 559 474 → 1 563 560 |
+| Triangles au pire | 57 901 → 59 044 | 59 991 → 59 223 |
+| Appels au pire | 39 → 39 | 40 → 40 |
+
+**Payer la place dans `carrousel`.** Louvre lointain : triangles d'au moins dix pixels au lieu de huit, 7 355 → 6 359 triangles de palais ; statues au pas de 8 mm au lieu de 4 : 14,6 Ko. Neuf pixels ne suffisaient pas (2 106 840 octets). Rien ne reste pour une pièce de plus sans enlever ailleurs.
+
+**Pièges.** Une foule d'une pièce réduite à 330 triangles tombe en éclats : un groupe de trois répété quatre fois tient à 210 triangles par copie. Une dalle de 9 cm fait échouer `marche-mur-invisible` (8 cases) : 16 cm. La reconstruction reprend le Louvre v9 : quatre points de `loin-louvre-palais-dos` tombent dans l'aire de `carree`, cas ajouté à `t715-murs` (`louvre` est entre les deux et les remplace).
+
+**Essai.** `b876.test.mjs`, huit cas ; sept échouent sur les anciens paquets, le huitième garde la colonne de `rivoli`, inchangé.
+
+**Pas vérifié.** iPhone, temps d'image, tests de rendu, nuit. Aucune photo des deux œuvres du jardin trouvée sur les hôtes permis.
+
+## T580 / B1041, B1066 : `louvre` v10, rebâti en entier, rive gauche et voûtes (28 déc., builder-visual)
+
+Règles et chiffres : `docs/lieux/louvre.md`, « Rebâtir `louvre` ».
+
+| | v9 | v10 |
+|---|---|---|
+| Triangles au pire (60 000) | 59 986 | 59 975 |
+| Appels, textures | 40, 24,0 Mio | 40, 24,0 Mio |
+| Octets (téléchargés) | 1 907 756 | 1 909 056 (1 423 462) |
+| `loin-galerie-rue-dos`, `porte-galerie` | 480, 468 | 632, 518 |
+
+- **La « dérive » de B1041 n'en était pas une** : T706 rogne le bord des trottoirs dans la feuille, et les voisins avaient changé. Deux constructions de suite : même fichier.
+- **Teintes** : écart moyen de couleur entre volumes au même point de feuille, pesé par l'aire : 14,3 sur v9, 5,4 sur v10 (sur 255).
+- **Ciel autour des arches** : rayons qui s'échappent, 10, 18 et 13 aux trois guichets et 35 à l'Horloge sur v9 ; aucun sur v10.
+- **Triangles jamais vus.** `caches.py` n'en trouvait que neuf : des éclats d'un pixel vus de très loin gardaient tout. Seuil d'un pixel à la finesse d'un téléphone : 250 (246 retirés). Piège : deux murs dans le même plan. L'outil garde l'un, le jeu montrait l'autre ; une baie du passage de Rivoli perdait sa vitre, d'où `tenus`.
+- **`t715-murs`** : cas connu `louvre > galerie` porté de 244 à 245 points, la voûte allant 0,5 m plus loin pour toucher l'arche du quai ; `raccord` ne voit aucun maillage en travers.
+- **Mesurer un retrait** : comparer deux chargements du jeu ne prouve rien (le témoin, même paquet deux fois, change jusqu'à 46 317 pixels). Il faut la même image, dessinée avec puis sans les triangles dans la même page.
+- **Code partagé** (`palais_louvre.py`, `vue_lointaine.py`, `caches.py`) : `carrousel`, `carree`, `galerie`, `rohan`, `rivoli` et `havre` bâtis avec l'ancien et le nouveau code sortent identiques à l'octet ; `caches.txt` de `havre` aussi.
+- **Pas vérifié** : iPhone, temps d'image, nuit, tests de rendu.

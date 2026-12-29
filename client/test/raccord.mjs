@@ -80,6 +80,8 @@ const fiche = n => JSON.parse(fs.readFileSync(path.join(depot, 'tools/lieux', n,
 /** Les paquets vivants d'un lieu : le sien et ses annexes, à la version de la fiche : { fichier: contenu }. */
 const paquets = n => { const f = fiche(n), noms = new Set([`${n}-v${f.version}.txt`, ...(f.annexes ?? []).map(a => `${n}-${a.voisin}${a.porte ? `-${a.porte}` : ''}-v${a.version}.txt`)]); return Object.fromEntries(fs.readdirSync(PAQUETS).filter(q => tirets(n).test(q) && noms.has(q)).map(q => [q, fs.readFileSync(path.join(PAQUETS, q), 'latin1')])); };
 
+// la référence se choisit avant de rebâtir : un paquet refait salit le dossier, et le code fusionné ne se reconnaîtrait plus (B1065)
+const json = option('--json'), { ref, nom: nomRef } = json ? { ref: null } : reference(git, valeur('--ref'));
 // 1. rebâtir, l'enfant d'abord, jusqu'à ce que plus rien ne bouge (`lieu.py --tours`, T717)
 if (!option('--sans-bati')) {
   const etat = () => ({ ...paquets(A), ...paquets(B) }), changes = (a, b) => Object.keys(b).filter(f => a[f] !== b[f]), t = Date.now(), depart = etat();
@@ -96,7 +98,6 @@ if (!option('--sans-bati')) {
   bilan.push(['bâti', { ok: !instable, mesure: instable ? `ne se stabilise pas ; ${mesure}` : `stable ; ${mesure}`, points, aide: 'chaque côté copie ces maillages dans l\'autre : figer la zone copiée (`voisin`, `repli`) d\'un des deux' }]);
 }
 // 2. un paquet publié sous un nom ne change plus : comparé à la référence (`lieu/reference.mjs`)
-const json = option('--json'), { ref, nom: nomRef } = json ? { ref: null } : reference(git, valeur('--ref'));
 if (!json) { const points = [];
   if (ref) for (const f of [...Object.keys(paquets(A)), ...Object.keys(paquets(B))]) { const q = git('rev-parse', '-q', '--verify', `${ref}:client/public/zones/${f}`); if (q.status === 0 && q.stdout.trim() !== git('hash-object', `client/public/zones/${f}`).stdout.trim()) points.push(f); }
   bilan.push(['versions', ref ? { ok: !points.length, points, mesure: points.length ? `même nom que sur ${nomRef}, contenu différent : ${points.length}` : `aucun paquet de ${nomRef} changé sous le même nom`, aide: 'monter `paquet.version` (ou `version` de l\'annexe) dans la fiche, puis rebâtir' } : { ok: null, mesure: `${nomRef} : inconnu ici, rien à comparer`, points: [] }]); }
