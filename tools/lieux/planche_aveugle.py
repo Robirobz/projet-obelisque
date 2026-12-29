@@ -3,9 +3,9 @@
     python3 tools/lieux/planche_aveugle.py <entree.json> <dossier des planches> <dossier des réponses> [--graine 3]
     python3 tools/lieux/planche_aveugle.py --corrige "A=3 B=aucun C=1" --cle <dossier des réponses>/corrige.json
 
-La première commande écrit `manche_a.jpg` (images du jeu A, B…, photos vraies et leurres mêlées 1, 2…, noms masqués) et `manche_b.jpg`
-(noms visibles, une ligne par boutique : photo puis jeu) dans le dossier des planches, et la clé `corrige.json` dans celui des réponses.
-Les deux dossiers sont hors du dépôt, ni l'un dans l'autre ni côte à côte. Au témoin : le chemin de `manche_a.jpg` seul ; `manche_b.jpg`, après sa réponse.
+La première commande écrit `manche_a.jpg` (images du jeu A, B…, photos vraies et leurres mêlées 1, 2…, noms masqués) seule dans le dossier des planches ;
+`manche_b.jpg` (noms visibles, une ligne par boutique : photo puis jeu), qui donne la réponse, et la clé `corrige.json` vont dans celui des réponses.
+Les deux dossiers sont hors du dépôt, ni l'un dans l'autre ni côte à côte. Au témoin : le chemin de `manche_a.jpg` seul ; celui de `manche_b.jpg`, après sa réponse.
 
 L'entrée (chemins d'images relatifs au JSON) :
 
@@ -17,8 +17,8 @@ lettres sur la vitre ou le store, menu, numéro) ; chacun est agrandi au hasard,
 du panneau reste, les lettres partent. UN masque par panneau, sur toute sa longueur (mot à mot, la disposition des blocs désigne la paire), sans déborder sur une
 autre teinte, et plus large que les lettres : si elles en couvrent plus de la moitié, c'est leur couleur qui reste.
 Une vue sans aucune lettre le dit : `"sans_lettres": true` à la place de `masques`. `flous` : visages et plaques d'immatriculation, TOUJOURS (les deux planches).
-Cadrer serré sur une devanture, à peu près en 5:4 (la forme d'une case), pour le jeu comme pour la photo. Une image du jeu de `lieu.mjs` (844 × 390) est
-floue une fois agrandie : la devanture doit y occuper au moins 300 px de large."""
+Cadrer serré sur une devanture, à peu près en 5:4 (la forme d'une case), pour le jeu comme pour la photo. Images du jeu : les vues `net` de
+`npm run check -- --lieu <nom> --images --net --vue x,y,cap` (la devanture doit y occuper au moins 300 px de large)."""
 import argparse, json, pathlib, random, re
 from PIL import Image, ImageDraw, ImageFont, ImageStat
 
@@ -135,7 +135,7 @@ def fabriquer(entree, planches, reponses, graine=None):
     numeros = [nom for nom, _ in ordre_photos]
     cle = {k: {'boutique': nom, 'photo': numeros.index(nom) + 1} for k, (nom, _) in zip(lettres, ordre_jeux)}
     planches.mkdir(parents=True, exist_ok=True); reponses.mkdir(parents=True, exist_ok=True)
-    a.save(planches / 'manche_a.jpg', quality=90); b.save(planches / 'manche_b.jpg', quality=90)
+    a.save(planches / 'manche_a.jpg', quality=90); b.save(reponses / 'manche_b.jpg', quality=90)
     (reponses / 'corrige.json').write_text(json.dumps({'photos': len(numeros), 'lettres': cle}, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
@@ -164,7 +164,7 @@ def main():
         else:
             if len(o.chemins) != 3 or o.cle: p.error('il faut : entrée, dossier des planches, dossier des réponses')
             fabriquer(*o.chemins, graine=o.graine)
-            print(o.chemins[1].resolve() / 'manche_a.jpg', o.chemins[1].resolve() / 'manche_b.jpg', sep='\n')
+            print(o.chemins[1].resolve() / 'manche_a.jpg', o.chemins[2].resolve() / 'manche_b.jpg', sep='\n')
     except Refus as e:
         p.error(str(e))
     except json.JSONDecodeError as e:

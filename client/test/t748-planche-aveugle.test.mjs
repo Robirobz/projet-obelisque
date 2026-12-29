@@ -80,7 +80,9 @@ for nom, c in json.loads(sys.argv[2]):
 import json, sys
 from PIL import Image
 im = Image.open(sys.argv[1]).convert('RGB')
-print(json.dumps(sum(k for k, (r, v, b) in im.getcolors(im.width * im.height) if r > 180 and v < 80 and b > 180)))`, path.join(r.planches, 'manche_b.jpg'));
+print(json.dumps(sum(k for k, (r, v, b) in im.getcolors(im.width * im.height) if r > 180 and v < 80 and b > 180)))`, path.join(r.reponses, 'manche_b.jpg'));
+    // la manche B donne la réponse : rien d'autre que la manche A à côté d'elle
+    expect(fs.readdirSync(r.planches)).toEqual(['manche_a.jpg']);
     expect(b).toBeGreaterThan(20_000);
   }, 60_000);
 

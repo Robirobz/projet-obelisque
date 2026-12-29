@@ -8872,8 +8872,9 @@ Les gens qui bougent sont compris. **Limite** : si le paquet arrive tard (résea
 
 - Masque : rempli de la teinte médiane du rectangle demandé. Premier essai avec la teinte du pourtour : le bandeau blanc de la vraie planche sortait brun, l'indice principal disparaissait.
 - Essai sur le 8, rue Godot-de-Mauroy : 2 boutiques, 5 leurres ; non montré à un témoin par le constructeur.
-- Images du jeu : `node test/lieu.mjs vignon --images --vue …` rend en 844 × 390, une devanture à 8 m y fait une centaine de pixels de large, floue une fois agrandie. La planche d'essai vient d'une capture à `deviceScaleFactor: 2` (retouche de `lieu/images.mjs` non gardée), pose (126, 694, 0) pour les deux boutiques.
-- `npm run check -- --lieu vignon --images` a rendu OK sans écrire de planche : la commande de `devantures.md` est à vérifier.
+- Images du jeu (B1096) : `--net` de `lieu.mjs` (`deviceScaleFactor: 2`, défaut inchangé) garde chaque vue en 1688 × 780, `qa/lieu/<nom>-net-NN.jpg` ; la planche d'ensemble les réduit à 900 px au plus. Pose de l'essai : (126, 694, 0) pour les deux boutiques.
+- B1097 : `check.mjs --lieu` ne passait pas `--images`/`--vue` à `lieu.mjs` (« OK » sans planche). Il les passe (`optionsImages`, `lieu/noms.mjs`), refuse ces options sans `--lieu`, et affiche les chemins. Mesuré : `npm run check -- --lieu vignon --images --net --vue 126,694,0` écrit planche et vue, 2 min 01.
+- `manche_b.jpg` va avec la clé : à côté de `manche_a.jpg`, il donnait la réponse au témoin.
 ## T747 (29 déc.) : un fichier par numéro pour les devantures
 
 - Déplacement sans redessin : `devantures_mauroy.py` devient `commun/devantures_outils.py` (outils) et `commun/numeros/godot_008.py` (le 8) ; `commun/numeros/__init__.py` trouve les fichiers d'un lieu dans l'ordre des noms et applique leurs `LIGNES` à `LISTE` après le tour des ambiances.

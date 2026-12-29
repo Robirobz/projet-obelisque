@@ -15,7 +15,7 @@
 // Ports : MULTI_PORT (multi, défaut 2599) ; HD_PORT (hd) vaut MULTI_PORT + 100 si MULTI_PORT est donné et HD_PORT non ; de même
 // PROCHES_PORT (proches) vaut MULTI_PORT + 200, T83_PORT (t83) MULTI_PORT + 300.
 // Liste des étapes : une ligne par étape ; `timed: true` = chronomètre des images ou un chargement (sous verrou, jamais en parallèle).
-import { lieuxDemandes } from './lieu/noms.mjs';
+import { lieuxDemandes, optionsImages } from './lieu/noms.mjs';
 import { spawn, spawnSync, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -120,10 +120,13 @@ let lieux = [];
 try { lieux = lieuxDemandes(process.argv.slice(2)); } catch (e) { console.error(e.message); process.exit(2); }
 if (!lieux.length && opt.resume) lieux = readState()?.lieux ?? [];
 const lieu = lieux.length > 0;
+let images = optionsImages(process.argv.slice(2));
+if (!images.length && opt.resume) images = readState()?.images ?? [];
+if (images.length && !lieu) { console.error(`${images[0]} ne va qu'avec --lieu <nom>`); process.exit(2); }
 // les essais anciens propres aux deux premiers lieux ; un nouveau lieu nomme les siens `<nom>*.test.*`
 const ESSAIS_LIEU = { royale: ['t260', 't271', 't282', 't284', 't302', 't556'], madeleine: ['t260', 't271', 't282', 't284', 't302', 't322', 't383', 't556'], tuileries: ['t285', 't287'], haussmann: ['t389', 't530', 't559'], opera: ['t452', 't530', 't551', 't559'] };
 if (lieu) STEPS.push(
-  { name: 'lieu', cmd: ['node', ['test/lieu.mjs', ...lieux]], lieu: true },
+  { name: 'lieu', cmd: ['node', ['test/lieu.mjs', ...lieux, ...images]], lieu: true },
   { name: 'zones', cmd: ['npx', ['vitest', 'run', 'zones', 'place-loin', 'camera-mur', 'vie-zones', 'assis', 'lieux', 'notables', 't286', 'relais', ...lieux.map(l => `${l}.`), ...new Set(lieux.flatMap(l => ESSAIS_LIEU[l] ?? []))]], lieu: true },
 );
 let steps = STEPS.filter(s => s.rapide);   // défaut : passe rapide
@@ -162,7 +165,7 @@ const code = (() => { const h = crypto.createHash('sha1'), where = ['--', '.', '
   return git(['rev-parse', 'HEAD']).trim() + ':' + h.digest('hex').slice(0, 12); })();
 const prev = readState();
 // avisMulti : la passe devait tout couvrir ; gardé dans l'état pour que --resume le dise aussi (T86)
-let state = { code, lieux, steps: steps.map(s => s.name), avisMulti: !!((opt.profond || opt.impact) && !opt.only), res: {}, ms: prev?.ms ?? {} };   // ms : dernière durée connue de chaque étape (ordre de départ)
+let state = { code, lieux, images, steps: steps.map(s => s.name), avisMulti: !!((opt.profond || opt.impact) && !opt.only), res: {}, ms: prev?.ms ?? {} };   // ms : dernière durée connue de chaque étape (ordre de départ)
 let reused = [];
 if (opt.resume) {
   if (!prev) { console.error('--resume : aucune passe précédente (qa/.logs/etat.json)'); process.exit(2); }
@@ -209,7 +212,7 @@ function analyse(r) {
   const text = fs.readFileSync(r.logPath, 'utf8'), lines = text.split('\n'), n = r.step.name;
   let ok = r.code === 0, info = [];
   if (n === 'lieu') {
-    info.push(...lines.filter(l => / v\d+ : (OK|FAIL)/.test(l)), ...lines.filter(l => /^(ATTENTION|  FAIL)/.test(l)).map(l => l.trim().slice(0, 120)));
+    info.push(...lines.filter(l => / v\d+ : (OK|FAIL)/.test(l)), ...lines.filter(l => /^  (planche|net) : /.test(l)).map(l => l.trim()), ...lines.filter(l => /^(ATTENTION|  FAIL)/.test(l)).map(l => l.trim().slice(0, 120)));
   } else if (n === 'vitest' || n === 'zones') {
     const m = text.match(/Tests\s+(?:(\d+) failed \| )?(\d+) passed(?: \| \d+ \w+)? \((\d+)\)/);
     info.push(m ? `${m[2]}/${m[3]} tests` : 'tests ?'); if (m?.[1]) ok = false;
