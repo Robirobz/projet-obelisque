@@ -149,7 +149,7 @@ export function step(): void {
     else stepCar(s, IDLE_INPUT, carOf(i), DT);
     if (s.hit > 0) { const p = parkedHit(s); if (p >= 0) crash(i, p, s.hit); else if (!surBarriere(heurt.x, heurt.y, barrieres())) obstacle(i, heurt.x, heurt.y, heurt.nx, heurt.ny, s.hit, FIXE); }   // voiture garée (fixe) : le choc vient du décor
     c.yawRate = (s.h - c.ph) / DT; c.accel = (s.vf - vf0) / DT;
-    suivreRelief(c, i === driving);
+    suivreRelief(c, i === driving, i === driving && (volant.throttle > 0 || volant.brake > 0));
   }
   for (let i = 0; i < cars.length; i++) for (let j = i + 1; j < cars.length; j++) {
     const a = cars[i], b = cars[j], si = simulated(i), sj = simulated(j);

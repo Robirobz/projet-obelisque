@@ -7,7 +7,7 @@ import { DEUX_ROUES, DR_MOTO } from './deux-roues';
 import { G_MOTO, G_QUAD, G_ROSALIE, G_SCOOTER, G_VELO, GENRES, PARC, rondsDe } from './montures';
 import { boxU, boxV, deplacerRond, poserRonds, propNearest, pushFromProps, SCOOTER_R, SCOOTERS, STATICS, VELOS_PLACE, type Prop, type StaticShape } from './world';
 import { borner, dansAire, ZONES } from './zones';
-import { assiette, estPente, etale, hauteurPente, pasRelief, razRelief, rebondir, relief, type Assiette, type Relief } from './pentes';
+import { assiette, estPente, etale, hauteurPente, pasRelief, razRelief, rebondir, relief, tangageVol, tenueK, type Assiette, type Relief } from './pentes';
 
 // Conduite et cotes de chaque genre d'engin : montures.ts (la trottinette est le genre 0 : 7,2 m/s, 26 km/h).
 export const FY_TROTT = GENRES[0].fy, V_TROTT = GENRES[0].v, FREIN_TROTT = GENRES[0].frein;
@@ -257,8 +257,8 @@ export const aDeuxRoues = (genre: number): boolean => genre !== G_QUAD && genre 
 const cible: Assiette = { p: 0, r: 0 };
 // la tenue rejoint la surface (ou la trajectoire) en un dixième de seconde
 function tenir(m: Monture, s: WalkerState, dt: number): void {
-  if (m.rel.air) { cible.p = det.atan2(m.rel.vz, Math.max(4, m.v)); cible.r = 0; } else assiette(s.x, s.y, s.h, aDeuxRoues(m.genre), cible);
-  const k = Math.min(1, 12 * dt);
+  if (m.rel.air) { cible.p = tangageVol(m.rel, m.v, s.h); cible.r = 0; } else assiette(s.x, s.y, s.h, aDeuxRoues(m.genre), cible);
+  const k = Math.min(1, tenueK(m.rel) * dt);
   m.tenue.p += (cible.p - m.tenue.p) * k; m.tenue.r += (cible.r - m.tenue.r) * k;
 }
 function avancerTrott(m: Monture, l: readonly Trott[], s: WalkerState, mx: number, my: number, a: Autour, dt: number): number {

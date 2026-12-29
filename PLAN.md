@@ -329,4 +329,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1085 | (T738) Ouvrir `paix` : raccord avec `vendome` (`docs/lieux/paix.md`), bras Capucines/Casanova et hôtels d'angle | todo |
 | B1100 | (B1091) A car landing in a Louvre basin jumped up to 3.6 m in one frame: the bounce now follows a flight checked to arrive, pushes in the air are spread over frames, cars and rides. Not seen on an iPhone | review |
 | B1111 | (B1100) Finding the free place of a bounce: 40 to 65 ms at the Louvre, now under 2 ms, same places over 4,992 flights. Not seen on an iPhone | review |
+| B1125 | (B1100) A car could stay trapped on the Louvre glass or between two basins, and reared 50 degrees on a small bounce: it hops free after 0.6 s of throttle or brake (away in 5 s at most), stays near level, no 28 m jump. Not seen on an iPhone | review |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |

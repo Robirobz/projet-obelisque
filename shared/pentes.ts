@@ -42,6 +42,8 @@ export function hauteurPente(x: number, y: number): number {
   }
   return 0;
 }
+/** À moins de `marge` m du carré qui borde une pyramide (son pied, ses bassins) ? */
+export const presPente = (x: number, y: number, marge: number): boolean => PENTES.some(p => Math.max(Math.abs(x - p.x), Math.abs(y - p.y)) < p.demi + marge);
 export interface Gradient { gx: number; gy: number }
 /** Pente de la surface en (x, y) (montée par mètre, dans le monde) ; 0 à plat. */
 export function gradientPente(x: number, y: number, out: Gradient): Gradient {
@@ -61,9 +63,9 @@ export function gradientPente(x: number, y: number, out: Gradient): Gradient {
 
 /** La hauteur d'un corps ou d'un engin. `z` : ses pieds ou ses roues ; `air` : il vole ; `choc` : vitesse d'arrivée sur la surface à ce
  *  pas (m/s, perpendiculaire), 0 sinon. */
-export interface Relief { z: number; vz: number; air: boolean; choc: number; /** montée par mètre parcouru au pas précédent, sur la surface */ pente?: number; /** vitesse à plat d'un rebond hors d'un obstacle (rebondir) */ bx?: number; by?: number; /** rebonds de suite */ nb?: number }
+export interface Relief { z: number; vz: number; air: boolean; choc: number; /** montée par mètre parcouru au pas précédent, sur la surface */ pente?: number; /** vitesse à plat d'un rebond hors d'un obstacle (rebondir) */ bx?: number; by?: number; /** rebonds de suite */ nb?: number; /** depuis combien de temps (s) un obstacle la tient sur la pente malgré les gaz (reliefAuto) */ tenu?: number }
 export const relief = (): Relief => ({ z: 0, vz: 0, air: false, choc: 0 });
-export function razRelief(r: Relief): void { r.z = r.vz = r.choc = 0; r.air = false; r.pente = 0; r.nb = 0; r.bx = r.by = undefined; }
+export function razRelief(r: Relief): void { r.z = r.vz = r.choc = 0; r.air = false; r.pente = 0; r.nb = 0; r.tenu = 0; r.bx = r.by = undefined; }
 const gr: Gradient = { gx: 0, gy: 0 };
 export interface Mobile { x: number; y: number; vx: number; vy: number }
 
@@ -111,7 +113,7 @@ export function pasRelief(r: Relief, s: Mobile, x0: number, y0: number, envol: b
 }
 /** Ce qu'une poussée du décor ajoute au plus (m) au chemin d'un pas : au-delà (tombé au milieu d'un arbre, d'un massif), elle s'étale sur les pas
  *  suivants, sans saut (B1100). `d` : le chemin fait, `v` : la vitesse du corps ; la part de ce chemin à garder, 1 le plus souvent. */
-const POUSSEE = 0.15;
+export const POUSSEE = 0.15;
 export const etale = (d: number, v: number, dt: number): number => d > v * dt + POUSSEE ? (v * dt + POUSSEE) / d : 1;
 const REBONDS = 3;
 /** Le long d'un rebond, un point essayé tous les PAS_VOL m ; il garde CLAIR m au-dessus de la surface, sauf à ses deux bouts. */
@@ -154,6 +156,15 @@ export function rebondir(r: Relief, s: Mobile, ici: boolean, libre: (x: number, 
   r.nb = 0;
   return false;
 }
+/** Tangage visé en l'air (rad, nez en l'air) : le nez suit la trajectoire d'un envol, `v` à plat. Un rebond hors d'un obstacle part presque à la
+ *  verticale, sans élan : le nez n'y penche que de BASCULE, dans le sens où il va (B1125 : la voiture se cabrait à 50° en cinq pas). `h` : son cap. */
+const BASCULE = 0.2;
+export function tangageVol(r: Relief, v: number, h: number): number {
+  if (r.bx === undefined || r.by === undefined) return det.atan2(r.vz, Math.max(4, v));
+  return BASCULE * Math.max(-1, Math.min(1, r.vz / VZ_ENVOL)) * (r.bx * det.cos(h) + r.by * det.sin(h)) / Math.max(1, det.hypot(r.bx, r.by));
+}
+/** Vitesse (1/s) à laquelle la tenue rejoint celle de la surface, ou d'un vol ; plus douce le temps d'un rebond. */
+export const tenueK = (r: Relief): number => r.bx === undefined ? 12 : 5;
 /** Sous cette hauteur (m), un obstacle (margelle de bassin) se survole de tout envol, même en fin de course : on retombe dessus. */
 const BAS = 0.6;
 /** En vol, ce qui est bas ne touche pas, ni ce qui reste sous les roues. */
