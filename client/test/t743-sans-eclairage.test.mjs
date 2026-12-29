@@ -4,6 +4,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three';
 import { auSoleil, BASE_DEDANS, flouCiel, lumiereDedans, partReflet, reduireCiel, voiler } from '../src/zones/pres-lumiere';
+import { recu, renvoi } from './lumiere-attendue.mjs';
 
 const finir = it => { for (;;) { const r = it.next(); if (r.done) return r.value; } };
 const VERS = [-0.793, 0.507, 0.336], NOIR = [0, 0, 0];
@@ -30,6 +31,13 @@ describe('T743 : la lumière cuite dans les sommets', () => {
     const { couleurs: c, voile } = finir(lumiereDedans(piece([1, 0, 0]), MASQUE, ciel, L, M, [1e4, 0, 0]));
     // sous un ciel uni, ce que la matière mate ne diffuse pas, elle le renvoie : diffus blanc + voile = le ciel
     for (let k = 0; k < 3; k++) { expect(c[k] + voile[k]).toBeCloseTo(ciel.px[k], 2); expect(voile[k]).toBeGreaterThan(0); expect(c[6 + k]).toBeCloseTo(ciel.px[k] * 2.9, 4); }
+  });
+  it('la clarté d\'une surface mate, contre un calcul fait à part : dessus, dessous, de côté, face au soleil, environnement à 0,8', () => {
+    const L = { ciel: [0.27, 0.33, 0.46], sol: [0.32, 0.26, 0.18], soleil: [3.1, 2.5, 1.8], vers: VERS, env: 0.8 }, gris = [0.24, 0.3, 0.42];
+    for (const n of [[0, 1, 0], [0, -1, 0], [1, 0, 0], [-1, 0, 0], [0.6, 0.8, 0]]) {
+      const { couleurs } = finir(lumiereDedans(piece(n), MASQUE, uni(gris), L, { levee: 0.22, reflet: 1.9 }, n.map(v => 1e4 * v)));   // vue de face
+      recu(n, L, gris).forEach((e, c) => { expect(Math.abs(couleurs[c] / (e * (1 - renvoi(230 / 255, 1))) - 1), n.join()).toBeLessThan(0.02); });
+    }
   });
   it('une salle face au soleil est reconnue, la même à l\'envers ne l\'est pas', () => {
     expect(auSoleil(piece([-0.96, 0, 0.28]).att.normal.a, VERS)).toBe(true); expect(auSoleil(piece([0.96, 0, -0.28]).att.normal.a, VERS)).toBe(false);
