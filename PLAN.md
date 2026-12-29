@@ -25,6 +25,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|---|---|
 | T856–T860 | **Cinq piétons mémorables** (propriétaire, 29 déc. : « Lance les cinq ») ; état, ordre, réserve B1228–B1239 : `docs/personnages-memorables.md` | doing | | |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
+| T900 | **Rue Tronchet en haute définition** (propriétaire, 29 déc. : « Oui lets go. Et ship toutes les 3 boutiques fini »), lot 1 : Café Madeleine, Michel Croizel, Saint Jamais | doing | builder-devanture | Mise en ligne toutes les trois boutiques. Réserve B1320–B1323 |
+| T901 | Rue Tronchet HD, lot 2 : Centrale d'Optique, Pierre Cuvex, Caramel | todo | builder-devanture | Après T900. Réserve B1324–B1327 ; puis lots suivants par trois |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
@@ -36,8 +38,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
 | T700–T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite, dans l'ordre : `docs/lieux/champs-reste.md` | todo | | |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
-| B1230 | Suites de la relecture de T840–T845 et T850 : la sonde des intérieurs partagés | review | builder-interieur | Fait : sièges déclarés par métier, contact voulu borné, porte barrée, pièce murale à l'envers ou décollée, pièce qui flotte ; `--adresse` sonde une boutique en jeu ; doc d'usage ; casier du palace et jambons de l'épicerie déplacés au banc. Aucun paquet changé. `vignon` et `amsterdam` : corrigés par B1231 |
-| B1231 | Poses intérieures de `vignon` et `amsterdam` trouvées par la sonde | review | builder-devanture | Fait : bouteille et épices écartées des couverts, table nappée sortie de la banquette, miche devant sa marche ; rien d'autre ne change. `vignon` v18, `amsterdam` v17. Laissés : quatre fils de suspension au-dessus du plafond, invisibles (mesuré). Essais : `t750`, `t745`. Pas de test de rendu, iPhone non vérifié. Détail : `PROGRESS.md` |
 
 ## Rues en cours
 
