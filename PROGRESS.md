@@ -9838,6 +9838,17 @@ Ce qui est dessiné, photos vues et estimes : `docs/details-esplanade.md`, « É
 - Mesuré : 803 100 octets environ, 14 761 triangles au pire, 16 appels, 15,7 Mio de textures (`npm run check -- --lieu invalides`). Une sonde de quatre vues (`lieu.mjs --seul --vue`), faite avant le portique solide du Dôme et le retrait des arbres de l'esplanade basse : ces deux retouches n'ont pas été regardées.
 - Pièges : le contour OSM de l'hôtel n'a pas de trous ; le bord `s` du cadre et les côtés dressaient des façades de fond chez le parent (`sans_bout`) ; la porte doit être au bord de l'aire du parent ; `sol` [640, 1024] pour passer sous 75 % de textures.
 - Wikimedia Commons a répondu 429 pendant toute la tâche : photos tirées des PDF du musée de l'Armée.
+## T785 : `esplanade`, étape 4, arbres et vie (29 déc.)
+
+Dessin, mesures et limites : `docs/details-esplanade.md`, « Dessiné à l'étape 4 ». Paquet v5.
+
+- **Premier jet à 54 705 triangles** pour 53 000. Repris : 1 825 triangles jamais vus (`caches.py`), boules d'un seul prisme, neuf bancs, une charpentière par tronc. De v4 à v5 : 45 306 à 52 992 triangles, 30 à 32 appels, 1 749 284 à 1 836 984 octets.
+- **Terrain de pétanque mal placé** au premier jet, un joueur dans un tronc : trouvé par l'essai, corrigé avec le plus grand vide mesuré entre les arbres.
+- **Feuilles sous 4,4 m** : un rang de tilleuls à u = 128 échappait aux mails et gardait ses couronnes pendantes ; il en fait partie maintenant.
+- **`proto` 16** pour `esplanade` et `invalides` : la règle du catalogue échouait depuis l'ouverture de `bourbon`.
+- **Marche aux flèches** (sonde jetable) : avenue de u = 20 à 414 et retour de 490 à 152 ; pelouse de 215 à 317 et retour ; sous les arbres des deux côtés ; trottoir Fabert de 60 à 479 ; trottoir Constantine de 470 à 131 ; aucun accroc, aucune erreur de page. Rue latérale de Constantine (u ≈ 310) : l'aire s'arrête à x = −134,2, contre la barrière à −135,2 ; on n'y entre pas, on en repart sans accroc.
+- **Non vérifié** : iPhone, temps d'image, nuit et Noël avec le lieu ouvert. Aucune suite de rendu, vitest entier non lancé.
+
 ## T787 : invalides, étape 1, volumes, lumière, sol (29 déc.)
 
 - Fait : façade sud du Dôme à deux ordres, avant-corps, entablements et fronton, tambour à colonnes jumelées, coupole côtelée d'or ; porche nord recalé ; cour à arcades creuses dont les galeries se marchent, corniche, combles, avant-corps ; sols distincts (pavés, gravier, pelouses bordées) ; fossé creusé à 4 m. Cotes, choix, sources : `docs/details-invalides.md`.
@@ -9952,3 +9963,10 @@ Ce qui est dessiné, photos vues et estimes : `docs/details-esplanade.md`, « É
 ## T788 : traversées à pied de la porte du pont (29 déc.)
 
 Essais : `client/test/t788-traversee.test.mjs` (échoue avec le paquet v7 pour la voiture ; avec un mur posé sur le pont pour le parcours et les promeneurs ; sans la voiture dans `stepWalker` pour le flanc). Bornes : `tools/lieux/commun/bourbon_decor.py`, paquet v8 (relevé refait, reconstruction v7 identique avant le changement). Détail : `docs/details-bourbon.md`.
+
+## T788 (B1246, B1247) : trottoirs du pont ouverts (29 Dec)
+
+- Mesuré : tablier de 38 m entre bords (`EDGE.bridgeHalf` 19) ; avant, 13 m libres au milieu. Le solide suit le dessin à l'ouverture ; à la fermeture il prend sa largeur d'un coup au bord du monde et avance vers la place en 4 s : le faire revenir de côté balayait les gens sur 12 m.
+- Appels et triangles, avant puis après (rendu logiciel, vue du jeu) : ouvert face 71/102 346 puis 70/100 212 ; trottoir x = 14, 66/91 679 puis 65/90 233 ; trottoir x = -14, 65/89 630 puis 65/90 368 ; retour 94/247 577 puis 94/243 687 ; fermé face 34/54 129 puis 32/51 211. Aucun programme de shader ajouté.
+- Contre-épreuves : sans `pasPont`, 4 essais de `t788-traversee` échouent ; avec le paquet v8, 3.
+- Bornes : `rv` 0,55 laissait passer la moto (0,40 m de demi-vide pour un rayon de 0,42 m, elle se faufilait), d'où 0,75.

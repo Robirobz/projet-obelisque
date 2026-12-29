@@ -120,11 +120,11 @@ export function monter(cat, paquet) {
   const solidesPaquet = sim.solides.slice();
   const garees = garer(sim, paquet.vie, cat, passagesPeints(paquet.mailles));
   const peuple = peupler(sim, paquet.vie, cat);
-  ouvrirZone(sim, cat.porte); for (let i = 0; i < 90; i++) stepClosures([], DT);
+  ouvrirZone(sim, cat.porte); for (let i = 0; i < 270; i++) stepClosures([], DT);
   // copies : les lisses et le portail changent leurs boîtes en se refermant
   const statics = STATICS.map(s => ({ ...s }));
   if (cat.porte >= 0) PORTE_MIN[cat.porte] = 0; else GRILLE.min = 0;
-  fermerZone(cat.nom, cat.porte); for (let i = 0; i < 150; i++) stepClosures([], DT);
+  fermerZone(cat.nom, cat.porte); for (let i = 0; i < 270; i++) stepClosures([], DT);
   return { sim, sieges, assis, garees, peuple, statics, solidesPaquet };
 }
 

@@ -33,7 +33,6 @@ Dans le code, x = −v (positif vers l'ouest, côté Fabert). Tout est dans `too
 - **Axe** : plus de façade qui ferme les deux bouts (`sans_bout`). **Au sud**, le dôme doré du lointain est centré et lisible depuis l'avenue, net depuis le Bleuet, entre les deux pavillons d'entrée en volumes de 5 m. **Au nord**, on ne voit qu'une masse basse et pâle : ni l'arche ni les pylônes du pont Alexandre III (B1185).
 - **Triangles** (feuille de route des coupes) : au départ, mobilier 48 % et arbres 40 %. Lampadaires et bancs retirés jusqu'à l'étape 4, barrières à travées larges d'une seule face, un arbre par 6,9 m au plus.
 - **Limites** : deux rampes de service de parking (Constantine u 351–389, Fabert u 365–408) et les murets de bord de dalle (|v| ≈ 45, u 50–145) ne sont pas dessinés ; à la sortie, sol plat et bande pâle au-delà de la barrière (`invalides`) ; à la porte, les couronnes des arbres de `bourbon` pendent très bas.
-- **Attend** : étape 4, arbres et mobilier de rue (lampadaires, bancs).
 - Essai : `client/test/t785-volumes.test.mjs` (6, dont 5 rougissent sur le paquet v1).
 
 ## Façades (T785, étape 2, paquet v3)
@@ -68,6 +67,21 @@ Dans le code, x = −v (positif vers l'ouest, côté Fabert). Tout est dans `too
 - **Limites** : pierre unie des hôtels, moins fouillée de près que les façades peintes voisines ; ministère et pont Alexandre III toujours « à faire ».
 - **Fente claire** entre deux immeubles, de (−262 ; −450) vers le sud : elle n'est pas d'ici. Vérifié dans la scène : les deux bords sont `bourbon-murs-dos`, et derrière on voit le panorama ; trou vers x −263 à −261, y ≈ −505, visible tant qu'`esplanade` est fermé. Bouché dans `bourbon` v7 (B1199, T788).
 - Essai : `client/test/t785-notables.test.mjs` (7, tous rouges sur le paquet v3).
+
+## Dessiné à l'étape 4 (T785, paquet v5)
+
+`tools/lieux/commun/esplanade_decor.py` (`mails`, `meubler`, `petanque`), appelé par `esplanade.py`. Aucun code commun modifié, aucun programme de shader nouveau.
+
+- **Mails** : 842 tilleuls dessinés, contre un arbre par 6,9 m au plus avant ; au pas du relevé (5,25 m) dans les deux sens. Une voûte continue, pas des couronnes : par arbre, un dessous sombre et quatre cartes, au coeur si le voisin la prolonge, en rive et au soleil sinon. Cime tenue entre 9,4 et 11,6 m, à l'estime. Aucune feuille de tilleul sous 4,4 m ; un ailante du mail descend à 4,06 m.
+- **Troncs** : modèle `tilleul` (trois charpentières), `tilleul-loin` (fût à trois pans) au-delà de 20 m, rien au-delà de 260 m ; matière `bois-arbre` de la place. Les charpentières disparaissent donc à 20 m (marge du moteur) : l'étendre à 28 m coûterait plus que la place qui reste.
+- **Ombre peinte** des mails renforcée (`style.ombrage` 0,78) : terre à l'ombre, percée de taches de soleil.
+- **Mobilier** : 129 candélabres aux points du relevé (les deux files de l'avenue se répondent), 33 bancs (un tous les quatre arbres au rang de la pelouse, tournés vers elle, deux par terrain de pétanque), devant libre sur 1,5 m, 8 corbeilles, 2 potelets, 52 bornes aux bouts des mails, arceaux et 16 vélos. Bancs et bornes à l'estime.
+- **Pétanque** : trois terrains dans les clairières (Fabert u 244 et 380, Constantine u 237), cinq personnes debout, rond, boules et cochonnet. **Personne ne lance** : le moteur n'a pas ce geste.
+- **Voitures garées : aucune.** Dans une zone `pietons`, le moteur n'en pose pas ; changer le catalogue est une décision de raccord (T788).
+- **Triangles repris** : `murs-dos` n'est pas caché, c'est le front visible de la rue Fabert, celui qui tourne le dos au soleil ; seuls 80 de ses 3 649 triangles ne font face à aucun oeil. À la place, `caches.txt` (`caches.py`) retire les 1 825 triangles jamais vus de 60 196 yeux. À refaire si les volumes changent.
+- **Budget** (`lieu.mjs`, au pire) : 52 992 triangles sur 53 000, 32 appels sur 32, 1 836 984 octets, 17,6 Mio de textures. **Plus rien à prendre** sans rendre ; les 2 400 triangles et 5 appels du raccord d'`invalides` restent sous les plafonds de zone.
+- **Limites** : pelouses et bords inchangés, faute de marge ; ombre du joueur nette sous la voûte ; grille devant l'aérogare non dessinée. La rue latérale de Constantine se voit mais ne se parcourt pas : l'aire s'arrête à sa barrière (x = −134,2).
+- Essai : `client/test/t785-decor.test.mjs` (5, tous rouges sur le paquet v4).
 
 ## Raccord (T788)
 
