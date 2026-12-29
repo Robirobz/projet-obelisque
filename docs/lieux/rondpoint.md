@@ -98,5 +98,13 @@ Paquet v12 (fusion du 27 déc.) : rebâti avec les outils communs, qui savent ma
 - **Haie** : elle touchait déjà le sol, mais sur un bac du même gris que les dalles, et son bout coupé était creux. Elle sort maintenant de terre : cœur sombre, feuilles jusqu'au sol côté joueur, liseré de terre. Le solide n'a pas changé. Un trait noir restait au sol là où la caméra l'efface ; il est parti en ôtant le fond du cœur et en remontant ses faces intérieures à 6 cm (les deux ensemble : cause exacte non isolée).
 - **Théâtre** : aile à deux niveaux de fenêtres droites, d'après photo ; rotonde et entrée gardent leurs baies cintrées, encadrées par estimation.
 - **Coût** : 2 092 212 → 2 081 332 octets, 56 063 → 57 229 triangles, 42 appels et 21,2 Mio de textures inchangés. Temps d'image non mesuré.
-- **Limites** : les murs d'arbres du lointain restent en boules ; `champs` et `elysees` gardent l'ancienne image du Rond-Point jusqu'à leur prochaine construction.
+- **Limites** : les murs d'arbres du lointain restent en boules (`champs` et `elysees` : refaits par T701b).
 - Essai : `client/test/t701-allees.test.mjs`.
+
+## T701b, les vues lointaines d'accord avec leurs voisins (29 déc.), paquet v15
+
+- **Grand Palais** : la vue de `champs` (`repli-volumes`) montrait un mur nu à l'angle nord-ouest, et le relief de `champs-palais-ouest` sautait à l'ouverture. Elle porte maintenant ce relief, tel quel : 2 245 de ses 2 567 triangles, ceux qu'on voit d'au moins un point des jardins (`palais_vu`). Aucun appel de plus. Résidu connu : le vrai maillage apparaît à 130 m, la vue le montre à toute distance.
+- **`souder`** réunit les sommets identiques en tout et garde l'ordre qui se comprime le mieux : même dessin, au bit près ; c'est ce qui paie le relief (sans elle, le paquet passait le plafond et **le jeu refusait de l'ouvrir**). Un essai qui compte des sommets doit donc compter des places.
+- **Taches sombres au sol** (poses -800 ; 128,5 et -846 ; 128,5) : un défaut, pas l'ombre des arbres. C'était la terre brune peinte sous les haies en v14, large de 1,5 m et floue (texel de 0,25 à 0,4 m), que la caméra découvre quand elle efface la haie dans son dos. Le pied des haies est maintenant le sol lui-même, à 82 % de sa clarté.
+- **Coût** : 2 081 332 → 2 090 232 octets (reste 6 920), 42 appels et 21,2 Mio de textures inchangés, 59 755 triangles au pire. Temps d'image non mesuré.
+- Essais : `t701-allees.test.mjs` (quatre cas T701b, qui tombent sur les anciens paquets).
