@@ -25,12 +25,13 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T761 | Grand Prix: leaving it shows « back to Paris », not the chequered card (owner, 29 Dec) | review | builder-gameplay | `jeu.md`. Also from the festival and Christmas. Not seen in game or iPhone |
+| T761 | Grand Prix: leaving it shows « back to Paris », not the chequered card (owner, 29 Dec) | review | builder-gameplay | `jeu.md`. Not seen in game or iPhone |
 | T762 | Grand Prix: 3 stretches twice as wide (owner, 29 Dec) | review | builder-visual | 26 m over 120, 131, 159 m. Left: frame time, iPhone |
-| T763 | Grand Prix: AI racers about 10 s a lap faster (owner, 29 Dec) | review | builder-gameplay | `gp-pilote.ts`: best laps 98.6-111.3 s (was 110-122), more passes, not in the wide stretches (B1138). `jeu.md`; browser not run. |
-| T764 | Grand Prix online: waiting room, the first in decides: wait up to 8, or start from 2 (owner, 29 Dec; B1063) | doing | builder (opus) | Empty seats: AI. Racing alone stays possible |
-| T765 | Grand Prix: absolute record of the best lap, in Postgres like the biathlon (owner, 29 Dec) | review | builder-gameplay | `reseau.md`. Every lap traced, replayed, sent; board, announcement. Remains: redeploy the server. Not seen in game or iPhone |
-| T743 | HD fronts: unlit inside, same picture | todo | builder-devanture | T737 |
+| T763 | GP: faster AI racers | review | builder | `jeu.md` |
+| T764 | Grand Prix online: waiting room, 2 to 8 (owner, 29 Dec) | review | builder | Remains: redeploy server, two iPhones, `multi` |
+| T765 | Grand Prix: absolute record of the best lap (owner, 29 Dec) | review | builder-gameplay | `reseau.md`. Remains: redeploy the server. Unseen on iPhone |
+| T743 | HD fronts: unlit inside, same look. Owner sees no difference (29 Dec). Frame time ×0.86, ×0.96 (10 m). Left: fresh-eyes review, iPhone | review | builder-devanture | T737; `devantures-hd.md` |
+| T760 | Loading screen: phrases never cut, the street of the drawing is the bar (owner, 29 Dec) | review | builder-visual | `performance.md`. Not seen on iPhone or WebKit |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | T751 | Godot no. 41, Sonnet front agent (`devantures.md`); then assemble | doing | builder-devanture-simple | T746 |
 | T580 | Louvre follow-ups (owner, 27 Dec) | review | builder-visual | PR #319, #320 reviewed; B1070 last. What is left for a player: B1120, B1121, B1122, the rest in `louvre.md`. iPhone, frame time not verified. B876: evocations kept unless the owner says otherwise |
@@ -244,7 +245,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B906 | (T573) `champs`: Petit Palais porch, (-481 ; -140) heading 225: the raised camera sees sky through missing faces of the pack | todo |
 | B1062 | (T581) `havre`: mansards with round windows south of it; free 1,500 triangles first | todo |
 | B870 | (T490) notables marked B870 (`notables.json`): Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
-| B1138 | T763: AI racers seldom pass in the double-width stretches (0 to 2 a race) | todo |
 
 ## For later: multiplayer and server deployment
 
@@ -334,3 +334,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1128 | (review of PR #336) Hop off the Louvre glass, follow-up: wiring tested through the game's step; the 0.6 s is continuous; 2 s of patience when steering would free the car; search spread over steps (4.8 to 1.8 ms at worst); unneeded hops 55 of 159 to 37 of 139; motorbike hop median 20 to 11 m. Cars still hop about 23 m: basins on all sides, no nearer place. Camera setback restarts when changing car. Left: post-merge review; not verified: iPhone, rendering tests | review |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
 | B1064 | (T733) browser test of it | todo |
+| B1133 | (T764) Online race: names, same car colours | review |
+| B1138 | T763: few wide-part passes | todo |
+| B1140 | (T764) Racers still seen by the cabin | todo |

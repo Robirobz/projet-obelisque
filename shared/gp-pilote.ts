@@ -3,7 +3,7 @@
 // même monoplace que celle du joueur. Pur et déterministe, rien d'alloué par pas.
 import * as det from './maths';
 import type { CarConfig, CarInput, CarState } from './car';
-import { courbure, demi, LONGUEUR, PILOTES, pose, projeter, REACTION, type Course, type Pose, type Projection } from './gp';
+import { courbure, demi, LONGUEUR, PILOTES, pose, projeter, type Course, type Pose, type Projection } from './gp';
 
 /** Ce que la trajectoire laisse entre le milieu de la voiture et le bord (m), et le moins qu'on accepte pour doubler. */
 const MARGE = 1.8, BORD_PASSE = 1.4;
@@ -69,7 +69,7 @@ export function piloter(c: Course, autos: CarState[], k: number, cfg: CarConfig,
   if (!LIGNE_S) tracer();
   const p = c.pilotes[k], a = autos[k], n = projeter(a.x, a.y, p.s, PA);
   out.handbrake = false; out.steer = 0; out.throttle = 0; out.brake = 0;
-  if (c.ph === 'feux' || c.t < REACTION[k]) return out;
+  if (c.ph === 'feux' || c.t < p.reaction) return out;
   const v = a.vx * det.cos(a.h) + a.vy * det.sin(a.h), avance = Math.max(0, v);
   if (p.recul > 0) {
     p.recul -= dt; out.brake = 1; out.steer = n.ecart > 0 ? 0.6 : -0.6; return out;
