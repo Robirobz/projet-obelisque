@@ -9847,3 +9847,9 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Premier passage au banc : maison trop pâle, plateaux du comptoir délavés, rochers sans contraste. Corrigé : bruns plus profonds, niches moins jaunes, fonds de plateau champagne.
 - Vues de près (démonstrations provisoires, 1,15 m puis 0,75 m de la façade). Refaits : macarons (crème et collerette au lieu d'un disque plat), sucettes (spirale entière), rochers (caissette et feuille froissée), cabosse (deux rangs de plus), couvercle du coffret ; ruban tombé devant le coffret retiré, il semblait flotter.
 - Sonde de T850 : démonstrations sans défaut ; dans le modèle, un coffret entrait dans un socle, écarté de 5 cm.
+
+## T891 : elysees et georgev, les murs que seuls les voisins voient (29 déc.)
+
+- Méthode : paquet bâti sans rien ôter, triangles ôtés dessinés un à un depuis les yeux de chaque voisin, puis 60 000 caméras libres par aire. Chiffres et repères : `docs/lieux/elysees.md` et `docs/lieux/georgev.md`, sections T891.
+- Leçon : le calcul hors du jeu surestime. Il donnait 6 418 pixels au mur de dos d'`elysees` ; dans le jeu, le pignon de `rondpoint` en cache presque tout. La preuve est venue d'une même image du jeu, triangles rendus ôtés puis remis.
+- `rondpoint` et `etoile` rebâtis pour voir, puis remis : 1 et 7 triangles de plus dans leurs vues lointaines, sans changement de version.
