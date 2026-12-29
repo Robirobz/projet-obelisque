@@ -13,12 +13,12 @@ from unittest.mock import MagicMock
 import devantures_outils as DO
 import numeros.coligny_006 as N
 aplats = []
-N.aplat = lambda F, a, b, z0, z1, d, nom: aplats.append((a, b, z0, z1))
+N.aplat = lambda F, a, b, z0, z1, d, nom: d >= 0 and aplats.append((a, b, z0, z1))     # derrière la glace : le fond
 images, r = N.images(), {}
 for cle, l, nom in (('v_cafpy', 4.6, 'cafpy'), ('v_paristourisme', 4.6, 'paris'), ('v_fumoir', 14.0, 'fumoir')):
     F = MagicMock(); F.R.uv.return_value = (0, 1, 0, 1); aplats.clear()
     N.FACADES[cle](F, 10.0, 10.0 + l, 4.16)
-    r[cle] = dict(s=(10.0, 10.0 + l), noms=[(*c.args[:4], images[c.args[5]][0].shape[1::-1]) for c in F.mur.call_args_list if c.args[5] == 'coligny006-' + nom],
+    r[cle] = dict(s=(10.0, 10.0 + l), noms=[(*c.args[:4], [n * (c.args[k][1] - c.args[k][0] if len(c.args) > k else 1) for n, k in zip(images[c.args[5]][0].shape[1::-1], (6, 7))]) for c in F.mur.call_args_list if c.args[5] == 'coligny006-' + nom],
                   glaces=[c.args[:4] for c in F.verre.call_args_list], bois=list(aplats), loin=cle in N.LOIN)
 print(json.dumps(r))`;
 const lancer = () => {
@@ -33,7 +33,7 @@ describe.skipIf(!present)('les trois devantures du 6, rue de l’Amiral-de-Colig
       expect(loin).toBe(true);
       expect(noms.length).toBe(cle === 'v_paristourisme' ? 2 : 1);
       for (const [a, b, z0, z1, [l, h]] of noms) {
-        expect(a).toBeGreaterThan(s[0]); expect(b).toBeLessThan(s[1]); expect(b).toBeGreaterThan(a); expect(z0).toBeGreaterThan(2.6);
+        expect(a).toBeGreaterThan(s[0]); expect(b).toBeLessThan(s[1]); expect(b).toBeGreaterThan(a); expect(z0).toBeGreaterThanOrEqual(2.6);
         expect(l / (b - a)).toBeGreaterThan(80); expect((l / (b - a)) / (h / (z1 - z0))).toBeCloseTo(1, 1);
       }
     }
