@@ -44,7 +44,7 @@ Teintes : pierre nettoyée (214, 201, 176) (supposé ; médiane mesurée sur la 
 - **Étape 3 (bord sud, v5), dessinée** : parapet de pierre continu de x 2256 à 2668, sur la ligne d'`orfevres` à la porte ouest (y -372,5 à x 2265), interrompu aux deux têtes de pont, que ferment potelets et barrières ; mur de quai, quai bas pavé entre les deux ponts (à -5,15 m), eau à -6,5 m, mur et berge de la rive gauche ; Petit-Pont (2295,5) et pont au Double (2428) en silhouettes d'une arche ; cinq files de maisons de l'atlas en face, trouée au square Viviani. Tracés du relevé OSM ; étages, dessin des façades d'en face et profil des arches (supposé).
 - **Charlemagne** : cheval tourné vers l'ouest (supposé), roi couronné, barbe, cape, sceptre levé, un homme d'armes à pied de chaque côté ; ni harnais ni visage, tables du socle nues. **Point zéro** : pierre ronde et rose de bronze à huit pointes, sans inscription (dessin des quartiers supposé).
 - **Sol net** : la feuille n'est plus pliée (`FeuilleCroisee`) : 0,29 m du sud au nord sur 0,40 d'ouest en est, au lieu de 0,58 sur 0,47, et moins de mémoire. Le bord des pelouses reste un peu flou.
-- Faible : la rive gauche est une suite de façades de l'atlas, pas les vraies maisons ; l'eau montre une trame régulière de loin, comme à `pontneuf` ; les ponts n'ont ni voûte appareillée ni passants.
+- Faible : la rive gauche est une suite de façades de l'atlas, pas les vraies maisons ; les ponts n'ont ni voûte appareillée ni passants.
 - Reste : fenêtres des masses, arbres, boutiques, monument à Jean-Paul II, raccord. Les maisons de la rue du Cloître restent génériques.
 
 ## Sources

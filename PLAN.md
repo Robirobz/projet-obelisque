@@ -24,7 +24,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T821 | Louvre to Notre-Dame (owner, 29 Dec: "mapper depuis le Louvre jusqu'à l'église Notre-Dame de Paris"): five chained places, by car along the quay, on foot from the cour Carrée. One PR per place, west to east | doing | orchestrator | Rows `rue:` below. Notre-Dame is 2,490 m from the obelisk (limit 3,500); `ZONES_PROTO` 16 needed, so closed online until the server is redeployed by hand ; raccord : `galerie-mur` à couper (arts rétrécie), porte et `carrefour` de `colonnade` à poser |
-| T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | étapes 1 à 3 faites (volumes, façades, pont et statue de près), hors jeu ; square non praticable (option B, owner, 29 Dec) ; restent 58 devantures et les arbres : `details-pontneuf.md` |
+| T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | étapes 1 à 3 faites (volumes, façades, pont et statue de près), hors jeu ; square non praticable (option B, owner, 29 Dec) ; eau refaite côté client (`lumiere.md`) ; restent 58 devantures et les arbres : `details-pontneuf.md` |
 | T823 | `colonnade`: survey and draft (Colonnade, place du Louvre) | review | builder | hors jeu ; étapes 1 à 5 faites (volumes, Colonnade, église et mairie, arbres, horizon sud et branchement des boutiques), v7 à 71 % des octets, 88 % des textures ; reste sept boutiques, arcs-boutants, raccord ; temps par image non mesuré |
 | T822 | `arts`: quai François-Mitterrand, pont des Arts | review | builder | étapes 1 à 4 (arbres, vie) faites, hors jeu ; reste : raccord ; état : `details-arts.md` |
 | T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | étape 1 (volumes, lumière, sol) faite, hors jeu ; reste façades, notables, raccord |
@@ -332,4 +332,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1159 | (T702) Étoile: low arcaded building with a flat brown roof panel seen from (-2035; -34) heading 341°, left of the hôtel | todo |
 | B1221 | (T822) quais de `galerie`, `quai` sans joints (`aLocal`) | todo |
 | B1286 | (T823) `colonnade`: plane trees on the quay at the SE corner are bare trunks (`chez_voisin` removes their crowns) | todo |
+| B1296 | (T824) neighbouring river sheets overlap, banks differ: flicker? | todo |
 | B1227 | (T823) `colonnade`: isolated bright, red or cyan pixels on façades at 2x, already in v3 (15 and 39 pixels in two views, 12 and 1 in v4); not cracks (a backing wall changed nothing), cause not found | todo |

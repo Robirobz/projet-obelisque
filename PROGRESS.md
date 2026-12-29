@@ -9914,3 +9914,15 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Corrigé, bijoux : pampilles de `buste-rubis` et saphirs de `boucles` détachés de leur chaîne. Vêtements : jours entre les plis et aux coins du linge des trois `etagere-*`, dessous manquant des tablettes hautes ; sur `portant-enfant` et `portant-couleurs`, la manche du vêtement de face dans son voisin, et la jupe d'enfant à travers le haut.
 - Paquets recuits en v1 (jamais publiés) : bijoux 290 372 octets, vêtements 370 396. Démonstrations dans les bornes.
 - Vu, non corrigé : `tennis` et `souliers` sans ouverture ; une pièce tournée de 180° sur une façade à l'ombre sort orangée.
+
+## T824 : l'eau vue du parapet, pour tous les lieux du fleuve (29 décembre)
+
+- Cause : ni la texture du paquet ni un moiré de mipmaps. `z-seine` dérivait d'`eau-bassin`, l'eau des fontaines : carte de pentes de quatre sinus répétée tous les 10 m, relue tous les 5,9 m, d'où les losanges ; matière éclairée renvoyant la carte d'environnement floue et bleue, d'où le bleu.
+- Correction côté client : `eauDuLieu` (`zones.ts`) donne à `z-seine` la matière `t38-seine` de la place ; `rives` (`sud.ts`) écrit les deux rives de chaque colonne dans les `uv`, inutilisés ; réglage de l'est dans `EAU_EST`. Aucun paquet touché.
+- Lectures de texture par pixel, comptées dans le source : environ 6 avant, 3 après. Aucun programme ni appel de plus.
+- Page : 4 646 194 octets avant, 4 647 908 après (+1 714 ; gzip +862).
+- Répétition (plus forte ressemblance de l'eau avec elle-même décalée de 4 à 40 m, 1 = trame parfaite) : 0,909 avant (à 15,0 m), 0,687 après. Neuf couples d'échelles mesurés ; deux premiers réglages, bons à l'œil, donnaient 0,834 et 0,775 et ont été écartés. Le meilleur couple mesuré (0,624) n'a pas été essayé à l'image.
+- Face au soleil : le premier réglage cassait la traînée en plaques blanches ; l'éclat suit maintenant à 0,7 le reflet de l'eau plate, et la traînée est continue.
+- Essai `t824-eau` : huit essais, qui tombent tous les huit sur les sources d'avant (surtout parce que les fonctions n'y existent pas ; le témoin de la trame mesure, lui, l'ancienne eau elle-même).
+- L'eau de `quai` et de `galerie`, déjà en ligne, change aussi. Devant la place et la nuit : mêmes formules (tout est pondéré par `vEst.x`, nul là-bas).
+- Non mesuré : temps par image. Non vérifié : iPhone, regression, nappes voisines superposées (B1296).

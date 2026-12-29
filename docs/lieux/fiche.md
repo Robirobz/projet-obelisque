@@ -199,7 +199,7 @@ Restés dans leur lieu (propres à lui, ou mêlés à ses tirages) : église, se
 | `bouquinistes` | [{ `ligne` [a, b] : le parapet, fleuve à droite, `etals` : abscisses en m, `ouvertes` : rangs ouverts }] : quatre boîtes de 2 m par étal, sans nom |
 | `bancs`, `haies`, `buissons` | [x, y, cap du regard en degrés] : siège, devant gardé libre ; lignes ; [x, y, rayon] |
 
-**L'eau (T824).** `t38-seine` ne lit que la position : passé x 110 elle tourne à l'olive, sa houle s'éteint au loin et, au ras, elle renvoie une berge olive ; vue d'un parapet, un pré. Rien dans la géométrie n'y peut, et y toucher changerait la Concorde. `z-seine` recolore `eau-bassin`, déjà liée par la place. Un lieu déjà bâti la prend à sa prochaine reconstruction.
+**L'eau (T824).** Une nappe de matière `z-seine` est dessinée par le jeu avec la Seine de la place (`t38-seine`, réglage de l'est : `EAU_EST`, `lumiere.md`), quelles que soient la base et la couleur inscrites au paquet. Rien à régler ni à rebâtir ; chaque nappe est faite de quadrilatères de quatre sommets dont les colonnes (même x) vont d'une rive à l'autre.
 
 `style.gens` [[x, y, cap en degrés]] (T822, facultatif, mètres du jeu) : passants fixes, posés avant les autres si la place est libre et comptés dans les 150.
 `style.facade_dauphine` (`commun/facade_dauphine.py`, avec `fleuve`) : { `coupe`, `maisons` { nom : { `famille`, `etages`… } } }, les modèles que les `cotes` nomment ; deux matières, quatre appels sur deux blocs, une feuille de 1024 x 1024. Exemple : `pontneuf`. `style.grain_vrai` : true compte le détail du sol en mètres vrais quand la feuille du lieu est plus grande que la place (uniforme `uEchSol`, 1 ailleurs) ; sans lui, ses pavés grandissent d'autant.
