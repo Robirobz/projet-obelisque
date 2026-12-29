@@ -14,7 +14,7 @@ export const degats = { de: (_i: number): number => 0 };
 export function noteEmote(n: number): void { entree.emote = n; }
 /** Mon klaxon vient de sonner (hud.ts). */
 export function noteKlaxon(): void { entree.klaxon++; }
-/** La caméra de l'image qui vient d'être dessinée (rendu.ts), par sa matrice : son troisième axe, changé de signe, est sa direction. */
+/** La caméra de l'image en cours, posée (rendu.ts), par sa matrice : son troisième axe, changé de signe, est sa direction. */
 export function noteCamera(m: ArrayLike<number>): void { entree.cx = m[12]; entree.cy = -m[14]; entree.cdx = -m[8]; entree.cdy = m[10]; }
 /** L'un d'eux parle tout près : les promeneurs gardent leurs émoticônes. */
 export const silence = (x: number, y: number): boolean => !enNoel() && faitTaire(caracteres, peds, x, y);
