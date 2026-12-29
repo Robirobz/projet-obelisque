@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 14,
+  "version": 15,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -1187,10 +1187,13 @@
    "tailles": [],
    "fonds": [
     "amsterdam-sol"
+   ],
+   "cede": [
+    "facade"
    ]
   }
  },
- "sha256": "87795ba7d5546b89f819c05328322586e5ea904943da9249ff652e703f7d8031",
+ "sha256": "4148c70aee66f2fffcb81660ff2f75bca9b74b6312a1fb87c5b958d7ac4ba817",
  "pres": {
   "amsterdam-pres-singes-v1.txt": "21c284ad015e0c4eb5b53ea3fa5932285d19793dc80412c2f267889ffb499224"
  }

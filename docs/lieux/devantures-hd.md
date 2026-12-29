@@ -132,7 +132,13 @@ Page : 4 352 514 → 4 357 019 octets. Temps d'image non mesuré : la même surf
 - **Façade au soleil (B1087)** : le dedans, cuit pour l'ombre, blanchit. Trois gestes dans la recette, sans toucher au métier : la matière du dehors prend le gain du soleil (`SOLEIL`) ; la normale de la salle est retournée (`A.mailles`) ; les pièces rondes sont posées tournées de 115 à 250°, leur normale suit. **Limite** : gradins, baguettes et autres pièces sans dos ne peuvent pas être tournés, donc ne servent pas au soleil. Remède général, à faire dans le métier ou le moteur : une marque « au soleil » par adresse qui retourne la normale des pièces sans les tourner.
 - **Ce que le métier n'a pas** : gâteau à étages, second mur du fond (toutes les boulangeries montrent les mêmes étagères de pain), pièces avec un dos, comptoir haut, plantes, tasses, pains de formes irrégulières, corbeille lisible de côté.
 
-Changer une matière ou une pièce du métier, ou en ajouter une : nouvelle `version` dans `metiers.json`, et nouvelle `version` de **toutes** ses adresses, dans tous les lieux ; rebâtir chaque lieu avec `--pres` ; effacer (`git rm`) les paquets des anciennes versions. L'outil refuse, sans rien écrire (T749) :
+**Un dedans commun refait : une commande, et rien à retenir (T758).**
+
+    git fetch origin && python3 tools/lieux/lieu.py --metier boulangerie
+
+Elle refait le paquet du métier, celui de chaque adresse, la coupe de chaque lieu **et l'image à plat de chaque devanture simple**. Elle monte elle-même la version de tout ce qui change et qui est déjà en ligne (métier, adresses, lieux), efface les anciens paquets, et finit par « versions montées : … ». Les intérieurs à part gardent leur paquet à l'octet près. Une seule boutique refaite : `python3 tools/lieux/lieu.py <lieu> --pres`, même règle ; son ancienne version ne peut plus être réécrite sous le même nom.
+
+À la main, sans `--metier`, l'outil refuse, sans rien écrire (T749) :
 - une adresse restée à sa version alors que son paquet est fait pour une autre version du métier : il les nomme toutes ;
 - un métier **en ligne** qui change sous le même nom, même d'une seule adresse. En ligne veut dire que son paquet est sur `origin/main`, d'où le jeu est publié : rien à cocher, donc rien à oublier. `git fetch origin` d'abord ; sans Git, tout paquet présent compte comme en ligne ;
 - un métier pas encore en ligne dont plusieurs devantures se servent. À une seule adresse, il se refait librement.
@@ -199,29 +205,34 @@ Un intérieur demandé par le propriétaire pour une adresse précise, différen
 
 **Règle (propriétaire, 29 déc.) : « à chaque fois ».** Au-delà de 12 m, une boutique qui a une devanture HD montre une photo de cette HD, faite par l'outil. On ne la dessine ni ne la retouche plus à la main : on change la HD, puis on relance. L'enseigne, le relief et les affiches du dehors restent ceux du constructeur du lieu.
 
-**Commande.** Monter `paquet.version` du lieu dans sa fiche, puis `python3 tools/lieux/lieu.py <lieu> --pres`. Un rebâti entier le fait aussi. L'outil (`tools/lieux/commun/simple_pres.py`, après la coupe) relit les paquets HD livrés, sans y toucher :
+**Quand ça ne tient pas (propriétaire, 29 déc.) : on baisse le détail de la photo, jamais le budget.** Ni octet, ni triangle, ni texture de plus pour le lieu ; les couleurs passent d'abord, le nom reste aussi net. L'outil garde la densité la plus fine qui tient. La HD, elle, ne perd rien.
+
+**Commande.** `python3 tools/lieux/lieu.py <lieu> --pres` (`git fetch origin` d'abord : la version monte toute seule si le paquet est en ligne) ; tout un métier : `--metier`, plus haut. Aucun chemin n'écrit une HD sans son image : rebâti entier, `--annexes` et `--refaire-a-part` passent par la même étape. L'outil (`tools/lieux/commun/simple_pres.py`, après la coupe) relit les paquets HD livrés, sans y toucher :
 
 1. photo de la salle vue de la rue (œil à 14 m), sur un plan à 0,60 m derrière chaque glace, juste derrière le verre aux portes (vantail et affiches compris) ;
-2. rangée en morceaux dans les trous de la feuille `boutiques` du lieu ; les cartes dessinées à la main, leurs rampes et l'huisserie de porte s'en vont ; joues, sol et plafond des baies prennent la teinte du bord de la photo, le relief peint du dehors celle de la HD ;
+2. rangée en morceaux dans les trous de la feuille `boutiques` du lieu ; les cartes dessinées à la main, leurs rampes et l'huisserie de porte s'en vont ; les joues des baies ont leur propre photo, prise de biais, là où on les voit ; les affiches collées sur la glace sont dans la photo (B1128) ; sol et plafond des baies prennent la teinte du bord de la photo, le relief peint du dehors celle de la HD, et sa normale regarde la rue comme elle ;
 3. l'enseigne peinte est refaite d'après la HD, aux mêmes texels, si elle ne sert qu'à cette boutique ;
 4. au soleil (B1087), les photos passent d'elles-mêmes dans la maille à l'ombre, dos tourné ;
-5. si le paquet pèse plus qu'avant, il recommence moins fin, de 42 à 28 texels par mètre, puis écrit `ATTENTION`.
+5. si le paquet pèse plus qu'avant, il recommence moins fin, de 42 à 28 texels par mètre, par pas de 5 %, puis écrit `ATTENTION`.
 
-`tools/lieux/<lieu>/simple.json` (à commiter) garde l'empreinte de chaque paquet HD photographié : `client/test/t758-devantures-simples.test.mjs` tombe dès qu'une HD change sans que sa devanture simple suive. `pres_coupe.cede` (facultatif) nomme une feuille à trous du même paquet, resserrée pour donner ses rangées à `boutiques` (`magasins` au Havre) : pas un texel de plus.
+`tools/lieux/<lieu>/simple.json` (à commiter) garde l'empreinte de chaque paquet HD photographié : `client/test/t758-devantures-simples.test.mjs` tombe dès qu'une HD change sans que sa devanture simple suive. `pres_coupe.cede` (facultatif) nomme une ou plusieurs feuilles à trous du même paquet, resserrées pour donner leurs rangées à `boutiques`, et dont les coins que rien ne lit sont aplatis pour gagner des octets : pas un texel de plus. Refusé si une annexe en place du lieu lit cette feuille (cas de `vignon`).
 
-Écart de couleur entre simple et HD, surface de la façade, 12,5 m de face, sans passants ni voitures (ΔE CIE76 moyen ; entre parenthèses, RVB sur 255) :
+Écart de couleur entre simple et HD, surface de la façade, 12,5 m, sans passants ni voitures (ΔE CIE76 moyen ; densité de la photo gardée ; ce que le paquet du lieu perd) :
 
-| Boutique | Avant | Après |
-|---|---|---|
-| Théma | 22,7 (39,0) | 12,0 (21,2) |
-| Edenne | 16,5 (31,0) | 8,3 (15,7) |
-| Paulo, rue du Havre | 19,0 (34,4) | 9,4 (17,5) |
+| Boutique | De face, avant → après | À 45°, avant → après | Densité | Paquet du lieu : octets, triangles |
+|---|---|---|---|---|
+| Théma | 22,7 → 12,6 | 14,9 → 12,8 | 38,9 texels/m | `havre` v24 : 2 014 172 (−3 536 sur la v22), 64 843 (−276) |
+| Edenne | 16,5 → 9,2 | 15,6 → 11,8 | 38,9 | même paquet |
+| Paulo, rue du Havre | 19,0 → 9,5 | 22,6 → 17,6 | 38,9 | même paquet |
+| Land&Donkeys | 21,8 → 10,5 | 13,5 → 11,9 | 42,0 | `amsterdam` v15 : 1 616 708 (−1 740), 46 690 (−22) |
+| Le Roi du Pot-au-Feu | 24,1 → 11,1 | 10,7 → 7,7 | 32,5 | `vignon` v16 : 1 639 376 (−1 532), 55 900 (−68) |
+| Paulo, bd Malesherbes | 11,3 → 6,5 | 12,1 → 9,4 | 37,6 | `malesherbes` v14 : 1 839 600 (−4 344), 43 524 (−13) |
 
-`havre` v22 puis v23 : 2 017 708 puis 2 004 568 octets, 65 119 puis 64 829 triangles dans le paquet, textures 13 312 octets de moins une fois décodées ; ni maille, ni matière, ni programme de plus. Voisins : leur feuille est encodée une fois de plus, 2,3 sur 255 d'écart moyen, 26 au pire.
+Textures décodées : 13 312 octets de moins (`havre`), 16 384 de moins (`malesherbes`), autant qu'avant ailleurs. Appels de la vue, devanture simple, mêmes poses au Roi du Pot-au-Feu : 14, 16, 16, 15 avant comme après. Voisins : leurs feuilles sont encodées une fois de plus, de 0,9 à 2,4 sur 255 d'écart moyen, 21 au pire.
 
-**Limites.** La photo est plate : de biais à 45°, étagères et lampes glissent encore à l'échange. Les affiches collées devant la glace HD n'y sont pas (B1128). La glace simple garde ses propres reflets.
+**Limites.** La photo est plate : de biais à 45°, étagères et lampes glissent encore à l'échange. La glace simple garde ses propres reflets. Sur l'enseigne, la moulure qui passe devant en vue de rue est ôtée et le reste du bandeau prend la teinte de sa toile : l'accent de THÉMA, qui déborde de la carte, y est rogné. « VIENNOISERIE » et « SALON DE THÉ » du store de Malesherbes n'existent qu'en HD. Une seule densité par lieu.
 
-**Essayé sans être livré** (29 déc.) : `amsterdam` 28,7 texels/m, 28 octets et 62 triangles de moins ; `vignon` 37,0 texels/m, 188 octets et 68 triangles de moins (sur la v15 : une version de plus a pu paraître depuis) ; `malesherbes` 304 octets de trop même à 20 texels/m, 1 768 à 28,7, 20 944 à 42 (B1127).
+**La nuit** : aucune boutique de ces lieux n'est dessinée, ni simple ni HD : tous les lieux sont fermés (`client/src/jeu/zones.ts`, `toutFermer`). Il n'y a donc pas d'échange de nuit.
 
 ## Reste à faire
 
@@ -230,14 +241,12 @@ En ligne depuis la PR #322 (29 déc.). Relue à froid après la fusion : rien à
 | ID | Quoi | Quand |
 |---|---|---|
 | T750 | Dehors du restaurant redessiné d'après photo (`builder-devanture`) ; relu, teintes et enseigne accordées à la devanture simple (B1108) | quand un second restaurant est fait |
-| B1106 | Une adresse en ligne dont la recette change sans nouvelle `version` est réécrite sous le même nom, sans un mot : la refuser comme un métier en ligne | à décider |
 | B1107 | Intérieur à part pour un restaurant : `metier_restaurant.py` n'expose pas encore `MATIERES`, `COULEURS` et `peindre(A)`, les étapes ci-dessus ne valent que pour la boulangerie | à faire avant la première demande |
 | B1114 | Joue du store des deux Paulo : même entaille que celle fermée au Roi du Pot-au-Feu (B1108), lue dans la recette, pas photographiée | avec la prochaine reprise d'un Paulo |
 | T743 | Matière sans éclairage pour l'intérieur (lumière déjà cuite), **à image égale**, puis refaire la mesure des deux vues (accord du propriétaire pour la mesure) | avant d'équiper des rues entières |
 | B1087 | Façade au soleil : vu et corrigé dans le paquet de l'adresse (T745) ; reste la marque « au soleil » pour les gradins et les baguettes | avant une seconde boulangerie au soleil |
 | B1102 | Land&Donkeys : d'après des vues de rue d'octobre 2026, le vrai commerce est la devanture noire voisine (s 362 à 371) ; la bleu clair (s 374 à 382) en est un autre. Dessin du jeu gardé | décision du propriétaire |
 | B1086 | Les murs de `havre-volumes2` passent devant la toile peinte : réglé pour Théma, Edenne et Paulo (T758) ; autres boutiques de la rue non regardées | gain visible même sans HD |
-| B1127 | Photos de la HD pour `amsterdam`, `vignon` et `malesherbes` : la commande, puis ôter le lieu de `A_REFAIRE` (`t758`). `malesherbes` : accepter 2 à 21 Ko de plus, ou lui trouver une feuille à trous (`cede`) | suite de T758 ; `malesherbes` : décision |
-| B1128 | Devanture simple : affiches collées devant la glace absentes, pas de parallaxe de biais | si l'échange se voit encore |
+| B1128 | Devanture simple : pas de parallaxe de biais (affiches sur la glace : faites, T758) | si l'échange se voit encore |
 
-Défauts vus sur les photos : marchandises lisses, un peu jouet ; ardoise « PAINS » en double chez Paulo, une suspension cache son titre ; lettres en relief d'Edenne dédoublées vues de biais ; drapeau de Théma, sac en simple et panier en HD ; voisins restés simples plus pauvres à côté. Paulo du boulevard Malesherbes : pas de terrasse et store qui ne tourne pas au coin, contrairement à la vraie boutique ; marchandise basse dans la vitrine ; à l'échange, l'intérieur change d'un coup tant que B1127 n'est pas fait, comme chez Land&Donkeys (gâteaux à étages en simple) ; un réverbère passe devant l'enseigne vue de face ; même mur de pain que les Paulo ; mur de droite nu.
+Défauts vus sur les photos : marchandises lisses, un peu jouet ; ardoise « PAINS » en double chez Paulo, une suspension cache son titre ; lettres en relief d'Edenne dédoublées vues de biais ; drapeau de Théma, sac en simple et panier en HD ; voisins restés simples plus pauvres à côté. Paulo du boulevard Malesherbes : pas de terrasse et store qui ne tourne pas au coin, contrairement à la vraie boutique ; marchandise basse dans la vitrine ; un réverbère passe devant l'enseigne vue de face ; même mur de pain que les Paulo ; mur de droite nu.
