@@ -21,43 +21,71 @@ import { apaiser } from './temoins';
 import { acts } from './coups';
 import { annulerPieces } from './pas';
 import { allerZones, lacherCible } from './zones';
+import { aRecharger, autreVersion, messagePanne, type Panne } from './teleport-panne';
+import { noterSaut } from './rapport';
 import { K_ME } from './coups';
 import { aLaFermeture, fermerCarte, lacherDoigts, marquer, planSous, touche } from './carte';
 import { versNord } from './carte-plan';
-import { annulerTour, AppuiLong, arrivee, butSous, refus, sauter, type But, type Hote } from './teleport-plan';
+import { annulerTour, AppuiLong, arrivee, butSous, motifRefus, sauter, type But, type Hote } from './teleport-plan';
+import { t } from './langue';
 
 const boite = el('carte'), modale = el('tele'), mot = el('tele-mot'), noir = el('saut');
 let but: But | null = null, enCours = false, motFin = 0;
 
-const pasAMoi = (): boolean => {
+declare const __BUILD__: string;
+const pasAMoi = (): string => {
   const c = mode === 'car' ? cars[driving] : null;
-  return refus({
+  return motifRefus({
     passage: enPassage(), manege: enManege() >= 0, abri,
-    chute: meBody.down > 0 || meBody.stag > 0 || meBody.tilt > 0.28 || meBody.tk > 0, prise: meBody.duo !== 0,
+    chute: meBody.down > 0 || meBody.tilt > 0.28 || meBody.tk > 0, coup: meBody.stag > 0, prise: meBody.duo !== 0,
     // sur un engin, mes mains sont prises (`lock`) sans que rien ne me tienne
     geste: (busy() && !enTrott()) || lunging(meBody), lethargie: lulled(), calin: (posing.get(net.id) ?? 0) > nowMs,
     ballon: flying(meBody.fly), grimpe: maGrimpe.mv !== AUCUN, boucle: !!c?.tour,
     vol: enVol() || !!c && (c.drift.t > 0 || reliefDe(c).air), portiere: enEntree(),
   });
 };
+// assez long pour lire la raison (T753)
+const LIRE_MS = 5000;
 function dire(t: string): void {
-  mot.textContent = t; mot.classList.add('on'); clearTimeout(motFin); motFin = window.setTimeout(() => mot.classList.remove('on'), 2200);
+  mot.textContent = t; mot.classList.add('on'); clearTimeout(motFin); motFin = window.setTimeout(() => mot.classList.remove('on'), LIRE_MS);
+}
+const direPasMaintenant = (motif: string): void => dire(t('pasMaintenant', { motif }));
+/** La version publiée n'est pas celle de la page ? Demandée sans cache, 3 s au plus ; dans le doute, non. */
+async function perimee(): Promise<boolean> {
+  const coupe = new AbortController(), fin = setTimeout(() => coupe.abort(), 3000);
+  try {
+    const r = await fetch('version.txt?t=' + Date.now(), { cache: 'no-store', signal: coupe.signal });
+    return r.ok && autreVersion((await r.text()).trim(), typeof __BUILD__ === 'string' ? __BUILD__ : '?');
+  } catch { return false; } finally { clearTimeout(fin); }
+}
+async function direPanne(p: Panne, lieu: string): Promise<void> {
+  if (p.quoi === 'absent' && await perimee()) p = { ...p, quoi: 'ancienne' };
+  noterSaut(`téléportation ratée vers ${lieu} : ${p.quoi}, ${p.technique}`);
+  dire(messagePanne(p));
+  // T754 : le remède est de recharger : la carte de T752 s'ouvre (#recharge, index.html), rien ne se recharge sans RECHARGER
+  if (aRecharger(p)) dispatchEvent(new CustomEvent('obelisque-recharger', { detail: messagePanne(p) }));
 }
 function annuler(): void { but = null; modale.classList.remove('on'); marquer(null); }
 function proposer(sx: number, sy: number): void {
   const q = planSous(sx, sy); if (!q || enCours) return;
   const b = butSous(q, allCarStates, walker.h); if (!b) return;
   lacherDoigts(); appui.oublier();
-  if (pasAMoi()) { dire('Pas maintenant.'); return; }
+  const non = pasAMoi(); if (non) { direPasMaintenant(non); return; }
   but = b; marquer(versNord(b.x, b.y));
   el('teleNom').textContent = b.t;
   // la carte de confirmation se met du côté opposé à l'épingle
   modale.classList.toggle('gauche', sx > innerWidth / 2); modale.classList.add('on');
 }
 
+const texteSaut = noir.querySelector('span')!, CHARGE = texteSaut.textContent ?? '';
+// T754 : ce qui est arrivé, pour qu'on voie qu'un réseau lent avance
+function recu(octets: number): void {
+  const x = octets ? t('chargementLieuKo', { ko: Math.round(octets / 1024) }) : CHARGE;
+  if (x !== texteSaut.textContent) texteSaut.textContent = x;
+}
 const attendre = () => new Promise<void>(r => { const fin = () => { clearTimeout(filet); r(); }; const filet = setTimeout(fin, 100); requestAnimationFrame(fin); });
 const HOTE: Hote = {
-  refuse: pasAMoi,
+  refuse: () => pasAMoi() !== '',
   geler(on) { setSaut(on); setVerrou(on); setAbri(on); body.classList.toggle('saut', on); if (!on) lacherCible(); },
   noir(on) { noir.classList.toggle('on', on); return new Promise(r => setTimeout(r, 220)); },
   ici: () => { const s = mode === 'car' ? cars[driving].s : walker; return { x: s.x, y: s.y, h: s.h }; },
@@ -71,7 +99,7 @@ const HOTE: Hote = {
     Object.assign(monSiege, makeSit());
     meBody.sur = meBody.z = 0; walker.vx = walker.vy = 0; acts.delete(net.id);
   },
-  charger: (p, de) => allerZones(p.x, p.y, de, attendre),
+  charger: (p, de) => { recu(0); return allerZones(p.x, p.y, de, attendre, recu); },
   arrivee: b => arrivee(b, allCarStates),
   poser(p) {
     const z = hauteurPente(p.x, p.y);
@@ -88,9 +116,10 @@ async function partir(): Promise<void> {
   const b = but; if (!b || enCours) return;
   annuler(); enCours = true;
   try {
-    if (pasAMoi()) { dire('Pas maintenant.'); return; }
-    fermerCarte();
-    if (await sauter(HOTE, b) === 'echec') dire('Téléportation impossible.');
+    const non = pasAMoi(); if (non) { direPasMaintenant(non); return; }
+    fermerCarte(); mot.classList.remove('on');
+    const fin = await sauter(HOTE, b);
+    if (typeof fin !== 'string') await direPanne(fin, b.t);
   } finally { enCours = false; }
 }
 

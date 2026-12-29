@@ -3,13 +3,14 @@
 Écrit le 28 déc. d'après les journaux de Saint-Lazare → place de Clichy (24 agents, 179 M de jetons, 8 h 40). Lu par l'orchestrateur avant un brief ; ce n'est pas une règle du jeu.
 
 ## Choisir le modèle
-Le critère : **une commande peut-elle dire que c'est juste ?** Oui : `sonnet`. S'il faut un œil, ou comprendre plusieurs mécanismes à la fois : `builder-visual` (`opus` si son modèle manque ou est à sa limite).
+Le critère : **une commande peut-elle dire que c'est juste ?** Oui : `sonnet`. S'il faut un œil, ou comprendre plusieurs mécanismes à la fois : `builder-visual` (`opus`).
 
 | Tâche | Modèle | Ce qui protège la qualité |
 |---|---|---|
 | Relevé, dimensions, notables, tableau des commerces | `sonnet` | sources citées ; l'orchestrateur vérifie que des photos ont été vues (T616 n'en avait vu aucune) |
 | Premier brouillon par `lieu.py --nouveau` | `sonnet` | `check --lieu` vert |
 | Poser d'après un tableau : enseignes, bancs, potelets, arbres déjà modelés | `sonnet`, à l'essai | budget donné, puis une planche regardée par l'orchestrateur ; raté une fois : `opus` |
+| Devantures simples d'un numéro (`devantures.md`) | `sonnet` moyen (`builder-devanture-simple`, propriétaire, 29 déc.), à l'essai | témoin aux yeux neufs, noms cachés (`temoin-devantures`) ; ratée deux fois : `builder-visual` |
 | Traversées à pied et en voiture, essais rouges, mise à jour d'essais | `sonnet` | l'essai rougit sans la correction ; ne jamais élargir un seuil pour passer au vert |
 | Réseau simple (`BORNE_M`, `ZONES_PROTO`), catalogue, versions, docs, archivage | `sonnet` | essais ciblés, `docs.mjs` |
 | Reconstruire, mesurer, comparer des octets | `sonnet` | la sortie de la commande dans le rapport |
@@ -22,6 +23,7 @@ Le critère : **une commande peut-elle dire que c'est juste ?** Oui : `sonnet`. 
 
 ## Tailler la tâche
 - **Un brief, un livrable.** L'agent T668 a coûté 20 M de jetons (4 à 6 M d'ordinaire) sans tourner en rond : son brief réunissait six livrables (atlas, vue lointaine, collisions, catalogue, images, traversée) sur cinq paquets. En 22 appels il avait déjà 124 k de contexte, relus par les 88 appels suivants ; 20 appels n'étaient que de l'attente (4,1 M). Il a pourtant ouvert la rue, là où T666, arrêté net au plafond, n'avait rien livré.
+- **`builder-visual` : `opus`, effort `medium` d'office** (propriétaire, 29 déc.) ; `effort: "high"` au lancement pour un monument ou des façades vues de près : environ 40 % plus cher, plus de relief, pas mieux noté à l'aveugle (un seul essai, trois façades, T739 : une tendance, pas une preuve).
 - Effort des raccords, fusions et corrections : voir la compétence `ajouter-un-lieu` (essai en `low` demandé par le propriétaire le 28 déc.).
 - Donc **pas de blocage au nombre d'appels** : 50 est un repère. Un raccord se découpe en trois briefs : géométrie et budgets ; traversées et essais ; voisins rebâtis, catalogue et docs. Seul le premier demande un modèle fort.
 
