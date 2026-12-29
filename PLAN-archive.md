@@ -1676,7 +1676,7 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | B1080 | Notre-Dame-de-Lorette rebuilt from photos and LiDAR, one drawing for `peletier` v15 and `maubeuge1` v13 (`peletier.md`) | done | builder-visual | T710. Seen whole only from the end of rue Laffitte. Not run: frame time (+9,900 triangles at worst). |
 | B1081 | Boulevard de Magenta crossing, `maubeuge3` v13 (`maubeuge4` v10 follows): islands, paint, signals from photos (`maubeuge3.md`) | done | builder-visual | T710. North bank furniture left. |
 | B1084 | Basins (review of PR #320): a body outside is never carried in, whatever it rides; no exit longer than 1.21 m in one step, all six zones (`jeu.md`) | done | builder-gameplay | `t1084-bassins`. Not run: rendering tests. A body wedged between rim and hedge can freeze there: B1091. Not seen on an iPhone |
-| T751 | Interface en 10 langues selon le navigateur (`jeu.md`, « Languages »). Reste : relecture par des natifs, iPhone, rendu non lancé | done | builder | |
+| T751L | (T751 en double : langues) Interface en 10 langues selon le navigateur (`jeu.md`, « Languages »). Reste : relecture par des natifs, iPhone, rendu non lancé | done | builder | |
 
 ## Backlog fermé le 29 déc. (PR #323)
 
