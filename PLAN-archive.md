@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 29 Dec: T743, unlit inside of the HD trade fronts in the shade (PR #340, reviewed: nothing a player sees; tests and docs completed). Frame time ×0.86 (one shop full screen), ×0.96 (10 m). Not run: rendering tests, iPhone.
 - 29 Dec: B1111, B1125 (PR #336, reviewed: no regression): no hitch on a bounce, a car always leaves the Louvre glass, no rearing. Left: B1128. Not run: rendering tests, iPhone, several phones.
 - 29 Dec: B1070, B1100, B1101 (PR #330, reviewed: no regression): Louvre view over the closed quay gate, falls into the basins, Magenta corner. Left: B1111, B1125. Not run: rendering tests, iPhone.
 - 29 Dec: T751, the interface in ten languages following the browser (PR #327), then the display and wording fixes of its review (fractions and units in Arabic, menu track names, cut titles, button labels, rules under the buttons). Left: native proofreading, his iPhone, rendering suites not run.
@@ -1716,3 +1717,9 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | B1125 | (B1100) A car could stay trapped on the Louvre glass or between two basins, and reared 50 degrees on a small bounce: it hops free after 0.6 s of throttle or brake (away in 5 s at most), stays near level, no 28 m jump. Not seen on an iPhone | done |
 | B1101 | (B1081) Magenta corner: same façades, `maubeuge4` open or not (`maubeuge3` v15, `maubeuge4` v12; 36 calls, 49,671 triangles). iPhone, night, frame time not verified | done |
 | B1100 | (B1091) A car landing in a Louvre basin jumped up to 3.6 m in one frame: the bounce now follows a flight checked to arrive, pushes in the air are spread over frames, cars and rides. Not seen on an iPhone | done |
+
+## Tâches archivées : T743 (29 déc.)
+
+| ID | Task | Status | Owner | Notes |
+|---|---|---|---|---|
+| T743 | HD trade fronts in the shade: unlit inside, light baked on arrival (not the identical picture: `devantures-hd.md`). Owner sees no difference (29 Dec). Frame time ×0.86 (one shop full screen), ×0.96 (10 m). Fresh-eyes review 29 Dec, its test and doc gaps closed. Not seen on iPhone | done | builder-devanture | T737; `devantures-hd.md` |
