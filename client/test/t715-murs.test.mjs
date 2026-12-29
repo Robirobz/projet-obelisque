@@ -10,7 +10,7 @@ const ENTRE = l => `ne se touchent pas, le mur part quand ${l}, entre les deux, 
 const CONNUS = {
   // voisins directs : à corriger, un lieu à la fois
   'opera > garnier': [221, 'à corriger : loin-fayette-volumes dans la rue'], 'opera > fayette': [18, 'à corriger : murs de l\'angle, trois mètres'],
-  'fayette > garnier': [161, 'à corriger : murs de fayette au bord de la place Diaghilev'], 'louvre > galerie': [244, 'à corriger : mur de fond du guichet'],
+  'fayette > garnier': [161, 'à corriger : murs de fayette au bord de la place Diaghilev'], 'louvre > galerie': [245, 'à corriger : mur de fond du guichet (244 avant B1066 : la voûte va 0,5 m plus loin, jusqu\'à l\'arche du quai)'],
   'pepiniere > malesherbes': [127, 'à corriger : murs au croisement'], 'haussmann > havre': [24, 'loin-augustin-mur, vu du boulevard à 611 pixels au plus : gardé'],
   'havre > augustin': [206, 'fond de la rue vu de havre à environ 1 000 pixels : gardé'], 'augustin > havre': [728, 'à corriger : murs d\'augustin rue de la Pépinière'],
   // lieux qui ne se touchent pas
