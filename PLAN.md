@@ -23,6 +23,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
+| T848–T852 | **Cinq piétons mémorables** (propriétaire, 29 déc.) : serveur, touriste, taxi, boulistes, voiturier | todo | builder-gameplay | Attend son oui. `docs/personnages-memorables.md`. T848 (socle, serveur) seul d'abord, jugé sur iPhone |
 | T775 | Records top 3 on a paper taped to the back of the Grand Prix and Christmas cabins (owner, 29 Dec) | review | builder | `decor.md`, `jeu.md`. Real board, repainted when it changes, empty lines left blank. Behind the cabin, REGARDER (two eyes) glides the camera to the sheet, DÉZOOMER back; stick, blow, hug, car or passage end it. No frame-time measurement; marker font and reading move to see on his iPhone. |
 | B1160 | Grand Prix, review of PR #349. Done: « ASPIRATION » sign above the DRS button, with hysteresis; slipstream and DRS in `gp-enligne` (limits unchanged, 250 ms: p99 5.29/6 m, worst step 1.14/1.2 m); wording fixed, value not smoothed. Limits: not seen on an iPhone; no rendering test. | review | builder | `PROGRESS.md` B1160 |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
