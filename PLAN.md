@@ -23,7 +23,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T800, T801, T802, T803, T804, T805, T806 | **Grands Boulevards, de l'Opéra à la place de la République** (owner, 29 Dec): survey and draft of the seven chained places of "Rues en cours", in that order (T800 `capucines` … T806 `republique`) | doing | builder | 2.3 km, one PR per place once connected. `garnier` can take the first gate (`--raccord`: possible). Deepest chain so far: 3,260 m from the obelisk, under `BORNE_M`. Needs `ZONES_PROTO` 16 and a server redeployed by hand |
+| T800, T801, T802, T803, T804, T805, T806 | **Grands Boulevards, de l'Opéra à la place de la République** (owner, 29 Dec): survey and draft of the seven chained places of "Rues en cours", in that order (T800 `capucines` … T806 `republique`) | doing | builder | 2.3 km, one PR per place once connected. `garnier` can take the first gate (`--raccord`: possible). Needs `ZONES_PROTO` 16 and a server redeployed by hand |
+| T828 | `capucines`, drawing 1: volumes, shadows, ground | doing | builder-visual | B1217, B1218 |
 | T775 | Records top 3 on a paper taped to the back of the Grand Prix and Christmas cabins (owner, 29 Dec) | review | builder | `decor.md`, `jeu.md`. Real board, repainted when it changes, empty lines left blank. Behind the cabin, REGARDER (two eyes) glides the camera to the sheet, DÉZOOMER back; stick, blow, hug, car or passage end it. No frame-time measurement; marker font and reading move to see on his iPhone. |
 | T767 | HD shop fronts: cut their extra frame time without any visible loss (owner, 29 Dec: "je préfère assumer ce coût plutôt que de perdre en qualité visible") | review | builder-devanture | Room of Edenne and Théma baked in its own mesh; any future lone shop too. Same image by eye (mean ≤ 0.34, max 9 of 255). Extra time at 3 m, hidden pixels skipped: 25 → 5 %; 10 m: 23–29 → 19–23 %. Paulo's 36 % was the software renderer's draw order. No pack, program or draw call more. Not seen: iPhone, night. `devantures-hd.md` |
 | B1160 | Grand Prix, review of PR #349. Done: « ASPIRATION » sign above the DRS button, with hysteresis; slipstream and DRS in `gp-enligne` (limits unchanged, 250 ms: p99 5.29/6 m, worst step 1.14/1.2 m); wording fixed, value not smoothed. Limits: not seen on an iPhone; no rendering test. | review | builder | `PROGRESS.md` B1160 |
@@ -62,13 +63,13 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B1200 | `brouillon.py` (about line 120): `genre: boulevard` with `repere` loses the hand-kept `aire` and buildings; the new places use `genre: rue` (T800, T801, T805) |
 | B1201 | `capucines`: stubs of the rues Louis-le-Grand (10 m) and du Helder (8 m) too short; shop names and banks not cross-checked (T800) |
 | B1203 | Buildings under 100 m² get no solid (people walk through), and two touching `aire` boxes leave a gap (T801, `montmartre`) |
-| B1207 | `bonnenouvelle`: draw the big cinema and the raised south pavement (wall, railing, steps); today the area stops at 8.2 m, lined with posts (T803) |
+| B1207 | `bonnenouvelle`: draw the big cinema and the raised south pavement (wall, railing, steps) (T803) |
 | B1204 | `poissonniere` to `republique`, at each connection: write `parent`, `fermeture` barrier and `porte` -2 (T802–T806) |
 | B1208 | `saintdenis`: traffic around the two arches not modelled; driving through the arch bollards never tried (T804) |
 | B1209 | `saintdenis`: shops marked "independent (real)" as a block, new names not searched: `qui_est_la.py` before the shop fronts (T804) |
 | B1211 | `saintmartin`: low walls and railings of the raised pavements, up to 3 m above the roadway (T805) |
-| B1216 | Connection `garnier` → `capucines`: remove the `garnier` façade that closes the boulevard des Capucines (x 523–532, y 892–927) and its line in `CONNUS` of `t715-murs` |
-| B1205 | `poissonniere` drafted, left to draw: own façades and shop fronts, cinema and theatre of no. 24, kiosks, Morris column, cycle lane; run `qui_est_la.py`; check the cobbles of the east end against a photo |
+| B1216 | Connection `garnier` → `capucines`: remove the `garnier` façade that closes the boulevard des Capucines and its line in `CONNUS` of `t715-murs` |
+| B1205 | `poissonniere` drafted, left to draw: own façades and shop fronts, cinema and theatre of no. 24, kiosks, Morris column, cycle lane; cobbles of the east end to check |
 | B1157 | (T703) Rond-Point: background buildings (front near y -118) stand over the real gardens and hide the Grand Palais court and Palais d'Antin; open them, then give Antin its relief |
 | B1110 | `#recharge` (index.html) gives the whole page 60 s: a slow but live network can never reload; count time without bytes, as T754 did for jumps |
 | B1094 | `t715` (sign contrast) reads `LISTE` only, not the `LIGNES` of `numeros/*.py` (T747) |
