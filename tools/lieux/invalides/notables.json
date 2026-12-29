@@ -1,0 +1,17 @@
+{
+ "//": "Tenu à la main (docs/lieux/notables.md)",
+ "liste": [
+  {"osm": "r1463538", "nom": "Hôtel des Invalides", "x": -202, "y": -1141, "rang": 1, "etat": "", "traits": [], "sources": []},
+  {"osm": "w64955027", "nom": "Cathédrale Saint-Louis des Invalides", "x": -81, "y": -1271, "rang": 1, "etat": "", "traits": [], "sources": []},
+  {"osm": "w115022785", "nom": "Square d'Ajaccio", "x": -39, "y": -1010, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "n7196983398", "nom": "monument", "x": -95, "y": -970, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "n8926743864", "nom": "Buste Général Henri Gouraud", "x": -47, "y": -972, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "n8926744283", "nom": "Mémorial Hippolyte Taine", "x": -42, "y": -1012, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "n9791175814", "nom": "La Défense du Foyer", "x": -35, "y": -1028, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w103214099", "nom": "Square Santiago du Chili", "x": -280, "y": -1143, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w64955010", "nom": "Statue de Gribeauval", "x": -199, "y": -1170, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w68566374", "nom": "Hôtel du Châtelet", "x": 27, "y": -956, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w472159547", "nom": "Musée Rodin", "x": 146, "y": -1163, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w68568682", "nom": "Hôtel Biron", "x": 146, "y": -1191, "rang": 2, "etat": "", "traits": [], "sources": []}
+ ]
+}
