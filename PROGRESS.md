@@ -9869,6 +9869,15 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - `t824-pont` : six essais, qui tombent tous les six sur le paquet v4.
 - Temps par image non mesuré, iPhone non vérifié, aucune suite de rendu lancée.
 
+## T824 : `pontneuf`, étape 4, les arbres et la vie (29 décembre)
+
+- Paquet v5 à v6 : 45 981 à 50 771 triangles (+4 790), 24 à 27 appels, 1 094 000 à 1 170 296 octets (+76 296), textures inchangées (12,3 Mio). Le lot des arbres coûte six appels : le réverbère et la corbeille, peu nombreux, sont cuits dans les blocs au lieu d'être des copies.
+- `quai_vie.py` ne plantait que derrière un parapet ou sur un quai bas ; `lots` plante un rectangle du relevé à une hauteur. `ombrer` assombrit les sommets des sols nus sous ces arbres, d'où leur `pas` de 4,3 m (9 avant).
+- Défaut trouvé : `interp` borne une ligne à ses bouts. Un quai bas qui commence à x 1764 prenait, à x 1566-1720, les arbres du trottoir d'en face et les enfonçait de 5,15 m ; vu par `marche-corps` (houppier que l'on traverse), pas à l'image. Les arbres sont maintenant pris entre les bouts du mur. Reconstruits, `arts`, `orfevres` et `notredame` : `arts` et `notredame` sortent identiques ; `orfevres` diffère, mais au même octet près avec les scripts d'avant (cause hors de cette étape), sa version n'est donc pas touchée.
+- Essai `client/test/t824-arbres.test.mjs` : 7 cas, dont 5 échouent sur la v5 (ni arbre, ni banc, ni étal). Les deux autres ne la distinguent pas : personne d'enfoncé faute d'arbres, et la v5 avait déjà son compte de passants par endroit.
+- Appels et triangles à l'image, avant puis après, six vues : 45 à 51, 34 à 40, 55 à 63, 49 à 55, 75 à 82, 85 à 89 appels ; +3 700 à +11 400 triangles (la plus forte hausse sous les marronniers, 98 700 à 110 100).
+- Non vérifié : temps d'image, iPhone, passage du niveau de détail des arbres image par image (modèle et seuils de la place, inchangés).
+
 ## T825 : `orfevres`, étape 1, volumes, lumière et sol (29 décembre)
 
 - Nouveau : `commun/palais_cite.py` (`style.fleuve.cite` : Sainte-Chapelle, tourelle, perron, Notre-Dame lointaine). `fleuve.py` gagne `cite` et `masses[].toit`, facultatives. Pont par `ponts_pierre`, eau `z-seine`.

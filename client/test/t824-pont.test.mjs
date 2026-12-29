@@ -30,11 +30,14 @@ describe('pontneuf, le pont et la statue de près (T824, étape 3)', () => {
   });
   it('deux candélabres par demi-lune, chacun sur un dé plein, et aucune lampe de rue en double', () => {
     expect(lampes.length / 5).toBe(40);
-    const rue = paquet.inst.find(i => i.nom === 'i-reverbere').poses;
+    // étape 4 : les lampes de rue sont cuites dans les blocs, leur solide dit où elles sont
+    const pied = (s, i) => Math.hypot(s.x - lampes[i], s.y + lampes[i + 2]);
+    const rue = k.monde.statics.filter(s => { if (s.tag !== 'zone-reverbere') return false; for (let i = 0; i < lampes.length; i += 5) if (pied(s, i) < 0.05) return false; return true; });
+    expect(rue.length).toBeGreaterThan(0);
     for (let i = 0; i < lampes.length; i += 5) {
       const [x, , z] = lampes.slice(i, i + 3);
       expect(k.monde.statics.some(s => s.tag === 'zone-reverbere' && Math.hypot(s.x - x, s.y + z) < 0.05), `dé ${i / 5}`).toBe(true);
-      for (let j = 0; j < rue.length; j += 5) expect(Math.hypot(rue[j] - x, rue[j + 2] - z), `double ${i / 5}`).toBeGreaterThan(8);
+      for (const s of rue) expect(pied(s, i), `double ${i / 5}`).toBeGreaterThan(8);
     }
   });
   it('un banc de pierre de chaque côté des vingt demi-lunes, le devant libre', () => {

@@ -192,12 +192,14 @@ Restés dans leur lieu (propres à lui, ou mêlés à ses tirages) : église, se
 | `cavaliers` | { `centre`, `cap`, `emprise`, `socle`, `enclos` } : statue équestre en volume et son solide ; `enclos` [demi-côtés] quand une grille l'entoure (`commun/cavalier.py`) ; `modele` `henri4` (T824) : la statue du Pont Neuf, avec `haut` (cavalier, m) et `degres` (marches) ; `grilles[].planche` 1 : la grille à pointes, `haut` sa hauteur ; `bronze` : teinte ; `suite` : roi couronné au sceptre et deux hommes à pied |
 | longueurs (T826) | facultatives, pour alléger : `pas` d'un mur (11 m) et d'un `quai_bas` (14 m), `troncons` du parapet d'un `ponts_loin` (8) |
 | `cite` | { `chapelle` { `pose` }, `tourelles` [{ `centre`, `rayon`, `pied`, `haut`, `toit`, `teinte` }], `perrons` [{ `haut`, `bas`, `z`, `n` }], `notredame` { `pose` } } : Sainte-Chapelle à ses cotes, tourelle en encorbellement, perron, silhouette lointaine de Notre-Dame (`commun/palais_cite.py`, T825) |
-| `sable` | polygones de sol sablé dans une rue de pierre |
+| `sable` | polygones de sol sablé dans une rue de pierre ; l'ombre des arbres s'y referme |
 | `arbres` (T822, `commun/quai_vie.py`, comme les clés suivantes) | { `x` [de, à], `echelles` [mini, maxi], `plus` [[x, y, hauteur]] } : les arbres du relevé de la Ville à moins de 14 m derrière un parapet et sur les quais bas marqués `arbres`, en vrais arbres de la place (`arbre`, un seul lot, 11,5 m à l'échelle 1) au lieu du kit de platanes ; un tronc tombé sur la chaussée du plan recule de 2,4 m au plus ; un grand arbre du quai bas avance vers l'eau de 2,5 m au plus, ou rapetisse, pour que son houppier ne traverse pas le parapet |
+| `arbres`, suite (T824) | `pleins` 1 : tout tronc du sol est solide, même hors du sol jouable du plan ; `lots` [{ `x`, `y` : [de, à], `z`, `echelles`, `decale` [dx, dy] }] : tous les arbres du relevé d'un rectangle, loin d'un parapet ou en contrebas (`z` < 0 : sans solide, ils ombrent les sols nus) |
 | `quai_bas` : `arbres`, `nuance` [x0, x1], `pas_nuance` | pavé par carreaux de `pas_nuance` mètres (4 d'office) teintés sommet par sommet : mousse au pied du mur, passage clair, ombre des arbres ; bittes d'amarrage tous les 17 m |
 | `peniches` | [{ `x`, `l`, `large`, `coque`, `roof`, `terrasse`, `rive` [i, k] }] : bord à quai, passerelle posée |
 | `bouquinistes` | [{ `ligne` [a, b] : le parapet, fleuve à droite, `etals` : abscisses en m, `ouvertes` : rangs ouverts }] : quatre boîtes de 2 m par étal, sans nom |
 | `bancs`, `haies`, `buissons` | [x, y, cap du regard en degrés] : siège, devant gardé libre ; lignes ; [x, y, rayon] |
+| les mêmes en contrebas, `bittes` (T824) | quatrième valeur `z` d'un banc (dessiné, sans siège) ou d'un buisson ; haie { `ligne`, `large`, `haut`, `z` } ; `bittes` [[x, y, z]] |
 
 **L'eau (T824).** `t38-seine` ne lit que la position : passé x 110 elle tourne à l'olive, sa houle s'éteint au loin et, au ras, elle renvoie une berge olive ; vue d'un parapet, un pré. Rien dans la géométrie n'y peut, et y toucher changerait la Concorde. `z-seine` recolore `eau-bassin`, déjà liée par la place. Un lieu déjà bâti la prend à sa prochaine reconstruction.
 
