@@ -9781,3 +9781,13 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Corrigé, bijoux : pampilles de `buste-rubis` et saphirs de `boucles` détachés de leur chaîne. Vêtements : jours entre les plis et aux coins du linge des trois `etagere-*`, dessous manquant des tablettes hautes ; sur `portant-enfant` et `portant-couleurs`, la manche du vêtement de face dans son voisin, et la jupe d'enfant à travers le haut.
 - Paquets recuits en v1 (jamais publiés) : bijoux 290 372 octets, vêtements 370 396. Démonstrations dans les bornes.
 - Vu, non corrigé : `tennis` et `souliers` sans ouverture ; une pièce tournée de 180° sur une façade à l'ombre sort orangée.
+
+## T855 — Le théâtre Marigny entier vu du Rond-Point (29 déc.)
+
+- **Cause prouvée** en comptant les murs autour du théâtre avant et après `CA.retirer`, par secteur de 30° : à 120°, 150° et 180°, 283, 186 et 185 m² avant, 4, 0 et 4 après ; 128 triangles sur 605 ôtés par `champs/caches.txt`. L'image `repli-volumes` de `rondpoint`, prise dans le paquet, avait le même trou.
+- **`caches.py`** : `vus_de` (yeux et murs des voisins), contre-épreuve depuis leurs aires, son seuil en pixels, `fines`. Les murs des voisins comptent : sans eux 372 triangles ôtés se voyaient de `rondpoint`, dont ceux de la cour du Grand Palais que ses immeubles cachent.
+- **Écarté** : `SEUIL` seul. 3 547 triangles ôtés dans `champs`, mais un quadrige y perdait des faces (essai T562) ; d'où `fines`. Écarté aussi : trier `repli-volumes` (6 triangles sur 4 510) ; des poses de plus dans les jardins du nord (+9 416 octets, au-dessus du plafond).
+- **Relevé qui se trompe sur ce qui s'efface** : `champs-palais-ouest` (portée 130 m) cachait le mur nu qu'on voit au-delà ; il est `creux`.
+- **Contre-épreuve à part** (40 000 caméras par aire, autre graine, avant la dernière retouche `tenus`) : des faces perdues depuis les anciens paquets, 6 passent 20 pixels depuis `champs`, 7 depuis `rondpoint` ; pour `rondpoint` 30 et 2 depuis `elysees`. Celles détaillées sont des pieds de mur sous 50 cm (une de 72 cm) et deux faces du Grand Palais à 450 m ; la flèche du théâtre, redessinée à quatre pans, y compte aussi.
+- **Mesures** : `champs` 2 069 144 → 2 071 068 octets, 60 308 → 60 033 triangles au pire ; `rondpoint` 2 090 232 → 2 093 908 octets, 59 755 → 59 912.
+- **Non lancé** : essais de rendu, vitest entier. Non vérifié : iPhone, temps d'image.
