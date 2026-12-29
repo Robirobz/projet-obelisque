@@ -70,7 +70,7 @@ function torchon(): THREE.BufferGeometry {
 }
 
 export const serveur: Allure = {
-  habit: { corps: 2, profil: 0, haut: [0.21, 0.21, 0.21], bas: [0.012, 0.012, 0.014], motif: 4.7 },
+  habit: { corps: 2, profil: 0, coiffure: 2, haut: [0.21, 0.21, 0.21], bas: [0.012, 0.012, 0.014], motif: 4.7 },
   gestes,
   objets(a) {
     const pl = a.objet(plateau()), ca = a.objet(cafe()), to = a.objet(torchon());

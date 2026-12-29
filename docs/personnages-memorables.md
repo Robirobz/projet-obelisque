@@ -128,7 +128,7 @@ Chaque numéro a deux moitiés : la conduite (`shared/`, prouvée par des essais
 |---|---|---|
 | T856a | Socle de conduite : six places partagées entre les personnages, postes, mémoire, gestes et phrases numérotés ; conduite du serveur | fait, à relire |
 | T856c | Un poste dans une zone : il y paraît, y subit tout, y rentre (B1228) | fait, à relire |
-| T856b | Socle d'allure : objets, bulle, sons ; allure du serveur | après T856a |
+| T856b | Socle d'allure : objets, bulle, sons ; allure du serveur | fait, à relire. Recette : `docs/domaines/personnages.md`, « Look of a character » |
 | T857a, T859a | Conduite du touriste et des boulistes | fait, à relire |
 | T858a, T860a | Conduite du taxi et du voiturier | fait, à relire ; dessin à faire ; rien vu à l'écran |
 | T857b, T859b | Allure du touriste et des boulistes | après T856b et leur conduite |
@@ -140,7 +140,7 @@ Les promeneurs ne vivent que sur la place : trois postes sont donc plus près qu
 
 | Personnage | Poste (x ; y) | Pourquoi là |
 |---|---|---|
-| Serveur | (24 ; 169,2), trottoir à l'angle est de la rue Royale | la terrasse est dans la zone de la rue : ce qui manque pour y aller est écrit dans `docs/domaines/comportements.md`, « Caractères » |
+| Serveur | (24 ; 169,6), trottoir à l'angle est de la rue Royale, un guéridon et une chaise à sa gauche | la terrasse est dans la zone de la rue : ce qui manque pour y aller est écrit dans `docs/domaines/comportements.md`, « Caractères » |
 | Touriste | (34 ; 20), l'obélisque dans le dos | sur la place |
 | Taxi | (54,5 ; 164,45), contre une voiture garée | sur la place |
 | Boulistes | (96 ; 30), au pied du mur des Tuileries | le jardin est une zone ; cochonnet à 8 m |
@@ -248,6 +248,8 @@ Trouvé en route :
 
 - **B1228** : fait (T856c), un poste dans une zone. Règles : `docs/domaines/comportements.md`, « Caractères ».
 - **B1229** : deux essais dépendent du rang du promeneur choisi, déjà avant T856a : `camion-sortie` (« sans danser », rang 15 : 66 s) et `t413` (« qui cale passe la main » : 3 coups pour six départs sur huit).
+- **B1230** : la bulle d'un personnage peut couvrir en partie l'émoticône du joueur quand il est juste derrière lui (vu avec « J'arrive. »).
+- **B1231** : sans le paquet des personnes, le serveur porte un haut gris uni au lieu du gilet noir à manches blanches.
 - **B1232** : le cochonnet et les boules ne sont poussés ni par les pigeons ni par les joueurs des autres téléphones.
 - **B1233** : les passants traversent l'allée des boulistes (0 à 4 incidents en 10 min sans le joueur, 5 graines) : à l'œil, décider s'ils doivent la contourner.
 - **B1234** (fait, 29 décembre) : le taxi, à 1,5 m de sa voiture, ne la retient plus tant qu'il se tient debout hors de sa carrosserie ; prise, elle revient comme les autres et il garde sa note. Reproduit avant de corriger (`caractere-taxi-place.test.ts`).

@@ -457,6 +457,8 @@ export function buildPeople(scene: THREE.Scene, n: number, crowdCap = 0): People
   // variante (cheveux, peau) du promeneur i parmi celles de son modèle : la k-ième personne d'un modèle prend la k-ième
   // (jamais les cheveux d'origine sur un modèle que porte un joueur : pas de sosie à côté de lui)
   const variante = (p: number, v: Float32Array, joueur?: boolean): number => coiffurePlace(p, v.length / 4, !!joueur, v[0] < 0, nbModeles || undefined);
+  // T856b : un personnage à caractère garde la sienne, quel que soit le promeneur qui le joue
+  const coiffe = (i: number, v: Float32Array, joueur?: boolean): number => habit[i] ? habit[i].coiffure % (v.length / 4) : variante(pl[i], v, joueur);
   // place de chaque promeneur dans la garde-robe (sosies.ts) : son rang tant que le jeu n'a rien réparti
   const pl = Int16Array.from({ length: n }, (_, i) => i);
   // tenue d'une personne tirée de la foule (T78) : rang de son modèle dans le paquet (−1 : aucune) et ses douze nombres (foule.ts :
@@ -781,7 +783,7 @@ export function buildPeople(scene: THREE.Scene, n: number, crowdCap = 0): People
         const m = meshes[pf][lvl], k = m.im.count++; corpsN[i]++; dejaVu[i] = 1;
         if (m.pres) m.pres.d = Math.min(m.pres.d, cx === undefined || cz === undefined ? 0 : hypot(px[i] - cx, pz[i] - cz));
         m.data.set(src.subarray(off, off + NB * 12), k * ROW); m.data[k * ROW + NB * 12] = 0; m.fondu.array[k] = trame;
-        if (m.bas && genre[i] === GENRE_PROMENEUR) { const h = hautPlace(pl[i], m.joueur), b = basPlace(pl[i]), v = m.vari!, q = variante(pl[i], v, m.joueur) * 4;
+        if (m.bas && genre[i] === GENRE_PROMENEUR) { const h = hautPlace(pl[i], m.joueur), b = basPlace(pl[i]), v = m.vari!, q = coiffe(i, v, m.joueur) * 4;
           const r = (pf - PROFILE_COUNT) * 3, H = HAUTS[h] < 0 ? ORIGINE_HAUT : HAUTS, hh = HAUTS[h] < 0 ? r : h, B2 = BAS[b] < 0 ? ORIGINE_BAS : BAS, bb = BAS[b] < 0 ? r : b;
           m.shirt.setXYZ(k, H[hh], H[hh + 1], H[hh + 2]); m.bas.setXYZ(k, B2[bb], B2[bb + 1], B2[bb + 2]); const t = habit[i]; if (t) { m.shirt.setXYZ(k, ...t.haut); m.bas.setXYZ(k, ...t.bas); } m.chev!.setXYZW(k, v[q], v[q + 1], v[q + 2], v[q + 3]); m.motif!.setW(k, codeDe(i)); }
         else if (m.bas && tenRang[i] >= 0) { const o = i * 12; m.motif!.setW(k, motifDe(graineTenue(ten, o))); m.shirt.setXYZ(k, ten[o], ten[o + 1], ten[o + 2]); m.bas.setXYZ(k, ten[o + 3], ten[o + 4], ten[o + 5]); tenueMonde(m.shirt, m.bas, k, ten, o); m.chev!.setXYZW(k, ten[o + 6], ten[o + 7], ten[o + 8], ten[o + 9]); }
@@ -982,7 +984,7 @@ export function buildPeople(scene: THREE.Scene, n: number, crowdCap = 0): People
           // ses os sont dans le monde : la ligne les garde autour de ses pieds, la matrice de l'instance les y remet (le nuanceur de la foule lit la distance dans la matrice)
           for (let q = 0; q < NB * 12; q += 4) { data[o + q] = gens[i0 + q]; data[o + q + 1] = gens[i0 + q + 1]; data[o + q + 2] = gens[i0 + q + 2]; data[o + q + 3] = gens[i0 + q + 3] - (q % 12 === 0 ? x : q % 12 === 4 ? y : z); }
           m.im.setMatrixAt(k, M.makeTranslation(x, y, z)); m.row.setXY(k, l, codeDe(i));
-          const pf = eff[i], v = meshes[pf][0], h = hautPlace(pl[i], v.joueur), b = basPlace(pl[i]), g = variante(pl[i], v.vari!, v.joueur) * 4, r = (pf - PROFILE_COUNT) * 3;
+          const pf = eff[i], v = meshes[pf][0], h = hautPlace(pl[i], v.joueur), b = basPlace(pl[i]), g = coiffe(i, v.vari!, v.joueur) * 4, r = (pf - PROFILE_COUNT) * 3;
           const H = HAUTS[h] < 0 ? ORIGINE_HAUT : HAUTS, hh = HAUTS[h] < 0 ? r : h, B2 = BAS[b] < 0 ? ORIGINE_BAS : BAS, bb = BAS[b] < 0 ? r : b;
           m.shirt.setXYZ(k, H[hh], H[hh + 1], H[hh + 2]); m.bas.setXYZ(k, B2[bb], B2[bb + 1], B2[bb + 2]); const t = habit[i]; if (t) { m.shirt.setXYZ(k, ...t.haut); m.bas.setXYZ(k, ...t.bas); }
           m.chev.setXYZW(k, v.vari![g], v.vari![g + 1], v.vari![g + 2], v.vari![g + 3]);

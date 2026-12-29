@@ -138,6 +138,29 @@ Read in full before editing the paths that the table of `CLAUDE.md` sends here. 
 
 **Eyes at every distance (T437, 26 Dec, B794; `yeux.ts`, `yeux-data.ts`, `tools/humans/yeux.py`).** A simplified list has lost the eyeballs and lids, so the socket read the dark inside of the atlas: two holes from 7.5 m. Beyond the nearest body, the shader reads the eyes from a small picture instead: the full model of each person seen from the front, ray-cast offline (96 × 32 texels a model, lid shade on the globe included, 7.9 KB of WebP for the eight), laid at the same rest-pose point of the face (z, y). Same text in the near material (levels 1 and 2, never the level with the normal map, which has real globes) and in the crowd material (all four levels), so no level switch changes the eyes. No triangle, no draw call, no program, no attribute; one texture unit, two reads for the pixels of the eye strip only (`textureLod` under a per-pixel test). The picture carries skin around the eyes so lids and brows stay sharp, fades at its border, and its skin share enters the skin mask: tan, desaturation and light are the usual ones; blinking closes it. Run `yeux.py` again when a pack model changes (the test compares a checksum).
 
+## Look of a character (T856b, 29 Dec)
+
+How a named character (`docs/personnages-memorables.md`; conduct: `comportements.md`, "Caractères") gets his outfit, props, gestures, bubble and sound. The drawing follows `Caractere.rang` at every frame, never a fixed pedestrian. Example to copy: the waiter, `personnages/caracteres/serveur.ts`.
+
+**Recipe, one file and one line.**
+1. `client/src/personnages/caracteres/<nom>.ts` exports an `Allure` (`allure.ts`); one line in `ALLURES` (`registre.ts`): `[NOM]: nom`. Nothing else to edit: `jeu/allures.ts`, `objets.ts`, `bulle.ts` and the pose layer `personnages/caractere.ts` know nobody by name.
+2. `habit: Habit`: `corps` (pack model by rank: h1, f1, h2, h3, f2, h4, h5 in shorts, f3 in a skirt), `profil` (body without the pack), `coiffure` (hair and skin, rank in the model's `cheveux` list of the pack manifest: without it they changed with the pedestrian), `haut`, `bas` (linear RGB), `motif` (code of `motifs.ts`; 4.7 on mid grey = near-black trunk, white sleeves). It is put on or off only when that person is out of the camera's view or has never been drawn; it also removes the bag and glasses.
+3. `gestes: { [G.X]: (p, tg, t) => … }`, one `Geste` per number his conduct uses. `p` arrives at zero (arms left to the walk). `droite` / `gauche(p, x, y, z, coude, vrille, flex)` put the wrist in metres in the body's frame (front, up, outwards) for a 1.75 m body; `buste(p, avant, tourne, cote)`, `tete(p, bas, tourne, cote)`. Do not blend: the layer smooths from one gesture to the next and caps the speed of the hands; it gives way to hugs, blows, falls and vehicles. The arm is about 0.55 m long: to touch something at 0.7 m in front and 0.74 m high, lean the trunk by 0.86 rad.
+4. `objets(a: Atelier)`: called once at load, returns what places the props at every frame `(c, k: Corps, p, dt)`. `a.objet(geometry)` (vertex colours: `colored`, `decor/outils.ts`) gives an `Objet`; `poser(m)` with a **world** matrix draws it for this frame, not calling it hides it. In the hand: `k.main(droite, creux, dir)`; on a body: `k.os(b)`; **on the ground or a table: the matrix of that place**, the pedestrian does not matter (the cup: `placeTasse`, `serveur-regles.ts`, a pure function of the gesture and its age). `a.vetement({ large, haut, couleur, os, coudre })`: a grid of points sewn again on each new body from its own measures (`m.tranche(y)`: front, back, half width) and bent by its bones (apron, shirt front).
+5. `son(geste, volume)`: called when a gesture starts within 14 m; a function of `audio.ts` with an optional delay (`tasse`).
+6. The lines come from `PHRASES` by themselves: painted at load by `bulle.ts`, 30 characters on two lines at most.
+7. Tests: copy `client/test/caracteres-allure.test.ts` (hand on the prop for several pedestrians, hands without a jump at 60 and 120 Hz, one gesture per number).
+
+**Decisions.**
+- **One plain mesh, `caracteres`, for every prop of everybody**, each vertex reading its matrix in a small float texture. Not a `SkinnedMesh`: the build strips Three's skinning code from the shaders (`performance.md`), so it draws nothing. Drawn up to 90 m (`OBJETS_D`, 4 m of margin), hidden when nobody placed anything. Its shadow is not cast.
+- **Every character stands on the same leg** (`APPUI`, forced through `Pose.maintien`): with each pedestrian's own stance the pelvis moved back by about 10 cm for one in two and the hand stopped 15 to 20 cm above the table.
+- **Bubble**: mesh `bulle-caracteres`, one quad in screen space, look of the emote bubbles. `placer` first keeps it off the edges and the interface corners (`COINS`), then slides it beside the head rather than over it.
+- **Furniture of a post** goes in the ornaments mesh (`decor/terrasse.ts`), not in the props: no call at all.
+
+**Cost.** Usual view at the obelisk: 0 call, 0 triangle. Near a played character: +1 call, 656 triangles (waiter); +1 call, 2 triangles while someone speaks. Table and chair: 0 call. Page: +PAGE bytes, +GZIP compressed. Frame time: not measured.
+
+**Limits.** Without the pack the waiter has a plain grey top instead of the waistcoat (shirt front, bow tie, apron, tray are there). Brown cuffs of the body's own trousers show under the apron. Shape and outfit do not fit a child. From straight behind, the player hides part of the character. The bubble can cover part of the player's own emote bubble when they are in line.
+
 ## Known limits
 
 - Children (T482): boys share one face and girls another, without ears (hair covers them) nor eyebrows of their own, and with no expression. Without the people pack they are the crowd's plain-colour bodies. A child against the lens (under 0.8 m) is not drawn. No dynamic shadow, a ground blob. Night and Christmas clothes do not apply (those worlds are not in a zone).
@@ -180,6 +203,7 @@ Read in full before editing the paths that the table of `CLAUDE.md` sends here. 
 
 ## Files
 
+- `personnages/caracteres/` (T856b, "Look of a character"): `allure.ts` (types and gesture tools), `registre.ts` (`ALLURES`), `objets.ts` (common mesh), `bulle.ts`, `serveur.ts`, `serveur-regles.ts`; `personnages/caractere.ts` (pose layer: `Pose.carac`, `geste`, `gesteT`); `jeu/allures.ts` (each frame).
 - `personnages/enfants.ts` (T482: levels, clothes, gestures, transfer of a hit body's pose, the two lots), `personnages/enfants-corps.ts` (child shape and proportions, hair, cap, bag, skirt).
 - `client/src/personnages/trottinette.ts` (T326: standing on a kick scooter, IK of feet and hands through `deux-os.ts` `deuxOs`, shared with `escalade.ts`; `jeu.md`)
 - `client/src/personnages/selle.ts` (25 Dec: seated on a bicycle, rosalie, motocross or quad; `jeu.md`, "Park rides")
@@ -233,6 +257,7 @@ The bake commands are in `CLAUDE.md` §6. `loin.mjs` always runs after `pack.py`
 
 ## Checks
 
+- vitest `caracteres-allure.test.ts` (T856b: hand on the table for seven pedestrians, jumps of hands and feet at 60 and 120 Hz, outfit and hair, distance margin, cup, bubble)
 - vitest `enfants-dessin.test.ts` (T482, the real people renderer with the pack, no page): two lots and the crowd's program, worst triangle count along the boulevard, margins of the levels, proportions against a parent, clothes (no edge longer by 17 cm in any pose, no triangle from one leg to the other; T551: the skirt's hem hangs under the hips, front on the thighs, within its bounds in every pose), 40 s of gestures at 60 and 120 Hz (jumps of hands, feet and head, hands on the thighs, hand in hand), stagger, fall and return without a jump or a bone under the ground, the full body not drawn twice.
 - `node test/cast.mjs` (exits non-zero if a character close-up draws nobody)
 - `node test/anim.mjs` (frame sequences of walk, run, idle, get-up, punch)

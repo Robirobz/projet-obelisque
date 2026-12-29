@@ -159,7 +159,9 @@ A few named people with a conduct of their own (offended waiter, lost tourist, t
 - *`fouleDort` does not concern him*: it stops the concert and the ambient crowd only; the 42 pedestrians are always stepped, and drawn within the usual distance. Nothing to exempt.
 - Coordinates: `lieu` is the name of the zone that contains the post (`dansAire`), not the nearest one: the quay in front of the Grande Galerie is `galerie`, not `quai`.
 
-**Limits.** Characters do not climb or follow `hauteurPlateau` (no raised post). Nobody has seen any of this on screen: poses, props and bubble are T856b.
+**Look** (T856b): outfit, gestures, props, bubble and sound, `personnages.md`, "Look of a character". Only the waiter has one: the others still look like walkers, but their lines show in the bubble. The waiter's table and chair (`TABLE`, `CHAISE`, solid) stand to his left when he faces the square, so he serves in profile and the cup is seen.
+
+**Limits.** Characters do not climb or follow `hauteurPlateau` (no raised post).
 
 ## Known limits
 

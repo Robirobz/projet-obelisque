@@ -7,7 +7,8 @@ import type { Ped } from '@shared/peds';
 
 /** Tenue portée tant qu'il joue ce personnage. */
 export interface Habit {
-  /** Corps du paquet (0 à 7 : h1, f1, h2, f2, h3, h4, h5 en short, f3 en jupe), et profil de secours quand le paquet manque. */ corps: number; profil: number;
+  /** Corps du paquet (0 à 7 : h1, f1, h2, h3, f2, h4, h5 en short, f3 en jupe), et profil de secours quand le paquet manque. */ corps: number; profil: number;
+  /** Cheveux et peau : rang dans les `variantes` de ce corps (FOULE, foule.ts), sinon ils changeraient avec le promeneur. */ coiffure: number;
   /** Teintes moyennes du haut et du bas, en RVB linéaire. */ haut: readonly [number, number, number]; bas: readonly [number, number, number];
   /** Code de motif du haut (motifs.ts) : 0 uni ; 4,7 sur un gris moyen : torse presque noir, manches blanches. */ motif: number;
 }

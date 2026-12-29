@@ -16,7 +16,7 @@ import { banc, marcheur, type Banc } from './banc-pose';
 import { chargerPaquet } from './banc-tenue';
 
 let bc: Banc;
-beforeAll(async () => { bc = await banc(8); await chargerPaquet(bc); for (let i = 0; i < 8; i++) if (i !== 1) bc.P.habiller(i, ALLURES[SERVEUR].habit); bc.P.commit(0, 0); }, 60000);
+beforeAll(async () => { bc = await banc(20); await chargerPaquet(bc, true); for (let i = 0; i < 20; i++) if (i !== 1) bc.P.habiller(i, ALLURES[SERVEUR].habit); bc.P.commit(0, 0); }, 60000);
 const S = (geste: number, tg: number) => ({ carac: SERVEUR, geste, gesteT: tg, maintien: APPUI });
 /** Main (repère du corps : devant, haut, sa droite) après `s` secondes de ce geste, joué par le promeneur i (chacun a son appui et son aplomb). */
 const TOUS = [0, 2, 3, 4, 5, 6, 7];
@@ -53,6 +53,12 @@ describe('tenue', () => {
     P.habiller(1, h); for (let k = 0; k < 30; k++) image(0, 1.04 + k / 60); expect(P.habille(1)).toBe(-1);
     image(20, 1.6); image(20, 1.62); image(0, 1.64); expect(P.habille(1)).toBeGreaterThanOrEqual(0);
     P.habiller(1, null); image(0, 1.66); P.habiller(1, h); image(0, 1.68); expect(P.habille(1)).toBeGreaterThanOrEqual(0);
+  });
+  it('la même tête quel que soit le promeneur qui le joue', () => {
+    const P = bc.P, tetes = (): number => { const v = new Set<string>(); bc.S.traverse(o => { const m = o as THREE.InstancedMesh, a = m.geometry?.getAttribute('aChev'); if (m.isInstancedMesh && a) for (let k = 0; k < m.count; k++) v.add([a.getX(k), a.getY(k), a.getZ(k), a.getW(k)].map(x => x.toFixed(3)).join()); }); return v.size; };
+    for (let i = 0; i < 20; i++) P.hide(i);
+    const image = (): void => { P.probe(-1); for (const i of [2, 10, 18]) P.pose(i, { x: i / 4, y: 0, h: 0, phase: 0, speed: 0 }, 5); P.commit(0, 6); };
+    image(); image(); expect(tetes()).toBe(1);
   });
 });
 
