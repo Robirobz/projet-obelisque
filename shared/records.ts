@@ -2,7 +2,18 @@
 // ici les règles partagées : planchers, rangement, jumeaux d'un pseudo. Règles complètes : docs/domaines/reseau.md.
 import { cleanName } from './names';
 import { MIN_LAP_S } from './proto';
-import { EPREUVE_GP, PLANCHER_GP } from './gp-record';
+import { courbure, demi, LONGUEUR } from './gp';
+import { F1_DRS } from './drs';
+
+// L'épreuve « meilleur tour » du Grand Prix (T765) : son nom et son temps plancher sont tirés du tracé lui-même, sans aucun chiffre
+// recopié. Si le tracé change (longueur ou largeur), le nom change : un tableau neuf s'ouvre tout seul, et les anciens temps restent
+// en base sans être montrés (docs/domaines/reseau.md).
+/** Le plus court chemin d'un tour (m) : chaque mètre d'axe vu de la corde la plus intérieure de la piste (majorant de ce qu'on gagne). */
+let court = 0, large = 0;
+for (let s = 0; s < LONGUEUR; s++) { court += Math.max(0, 1 - Math.abs(courbure(s)) * demi(s)); large += demi(s); }
+/** Plancher (s) : ce chemin à la pointe de la monoplace volet ouvert, et 5 % de plus (un choc peut pousser au-delà de la pointe). */
+export const PLANCHER_GP = Math.floor(court / (1.05 * F1_DRS.maxSpeed));
+export const EPREUVE_GP = `gp-${LONGUEUR}-${Math.round(large / 10)}` as `gp-${number}-${number}`;
 
 /** Épreuves et temps le plus court admis (s) : en dessous, ce n'est pas une vraie course. */
 const FIXES = { tour: MIN_LAP_S, etoiles: 10, sprint: 90, individuelle: 170, groupe: 105, vitesse: 38 } as const;

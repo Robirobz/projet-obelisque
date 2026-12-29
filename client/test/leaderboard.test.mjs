@@ -7,7 +7,7 @@ import { origineTemps, ouvrirLeaderboard } from "../../server/leaderboard";
 import { serveurHttp } from "../../server/page";
 import { creerEnvois } from "../src/jeu/envois";
 import { courseStade, STADE, tourEnVoiture, toursGp } from "./courses";
-import { EPREUVE_GP } from "@shared/gp-record";
+import { EPREUVE_GP } from "@shared/records";
 const serveurs = [];
 afterAll(() => {
   for (const s of serveurs) s.close();

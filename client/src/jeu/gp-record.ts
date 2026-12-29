@@ -2,7 +2,7 @@
 // résultats montre le record à battre et les trois meilleurs ; un record battu est annoncé. La course elle-même reste dans gp.ts.
 import type { Course } from '@shared/gp';
 import { TOURS } from '@shared/gp';
-import { EPREUVE_GP } from '@shared/gp-record';
+import { EPREUVE_GP } from '@shared/records';
 import { fmtTime } from '@shared/lap';
 import { debut, finir, makeTrace, noter as tracer } from '@shared/trace/trace';
 import { el } from './monde';

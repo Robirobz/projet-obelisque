@@ -3,7 +3,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { BARRIERES, demi, DEPART_S, grille, LONGUEUR, nouvelleCourse, pose, projeter, TOURS } from '@shared/gp';
 import { F1_DRS } from '@shared/drs';
-import { EPREUVE_GP, PLANCHER_GP } from '@shared/gp-record';
+import { EPREUVE_GP, PLANCHER_GP } from '@shared/records';
 import { cleNom, IDS, lignes, PLANCHERS, ranger, rangerTout, tableau } from '@shared/records';
 import { debut, finir, lire, makeTrace, noter, sauter, type Point } from '@shared/trace/trace';
 import { verifier } from '@shared/trace/verif';
