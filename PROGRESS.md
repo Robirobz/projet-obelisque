@@ -9609,3 +9609,33 @@ Paquet v17 ; détail et mesures : `docs/lieux/fayette.md`, dernière section.
 - À 316 octets au-dessus du plafond, `npm run raccord` disait seulement « jamais ouvert » : le jeu refuse un paquet trop lourd. Lire les budgets d'abord.
 - Sol absent derrière les portes fermées : les paquets publiés n'en portaient que 4 triangles, les bandes de T688. Aucun contrôle ne le voyait ; `t701-allees.test.mjs` mesure maintenant sa surface.
 - Portes : `npm run raccord` bon pour champs-rondpoint, rondpoint-elysees (17 contrôles chacun) et elysees-georgev (16, `--sans-bati`). Regardé porte fermée et ouverte aux mêmes poses, en rendu logiciel. Non mesuré : temps d'image, iPhone, nuit.
+## B1138 (29 déc.) : de gros dépassements dans les larges du Grand Prix (branche `claude/epic-carson-ct45j9-b1138`)
+
+- **Ce qui empêchait :** à voitures égales, sans écart de vitesse hors DRS, on ne revient pas sur celui qu'on suit ; la conduite seule retouchée donnait 1,5 passage par course dans les larges. La piste n'y est pour rien.
+- **Aspiration (`shared/drs.ts`, calculée dans `stepDrs`, qui reçoit désormais les voitures) :** 2 à 45 m derrière, à moins de 2,6 m de côté, les deux au-delà de 20 m/s : +8 % de pointe, +25 % de reprise, traînée ÷ 2, fondus à chaque borne. Vaut pour le joueur.
+- **Conduite (`shared/gp-pilote.ts`) :** rétrécissement anticipé sur 90 m ; côte à côte sans place, celui de derrière roule 4 m/s de moins que l'autre ; marge de côté de 2 cm par m/s. L'aspiration seule : 24 chocs par course contre 3,5 avec cette conduite.
+- **Mesures (24 grilles, simulation, marge de 3 m sur les changements de place), avant → après, par course :** larges et 90 m suivants 0,9 (0 à 3) → 6,2 (1 à 14) ; total 19,2 → 36,1 ; chocs > 3 m/s 6,5 → 3,5 ; > 8 m/s 0,2 → 0,2 ; murets 1,5 → 2,2 ; meilleurs tours 98,4–111,3 → 98,3–111,3 s ; personne bloqué.
+- **Réglage écarté :** lever de 6 m/s au lieu de 4 rendait l'estime en ligne saccadée (pas le plus irrégulier 1,68 m à 250 ms pour 1,2 permis) ; à 4 : 0,58 m.
+- **Essais :** `gp-depassements.test.ts`, rouge sans l'aspiration (2 passages sur 8 demandés) et avec l'ancienne conduite (73 chocs pour 20 permis).
+- **Non fait :** regard dans le jeu (« pas d'essai navigateur », orchestrateur), vitest entier, essais de rendu, iPhone.
+
+## B1140 (29 déc.) : les concurrents debout près de la cabine
+
+- **Non reproduit, d'après le code et un essai :** tant que je cours, `syncNet` (`jeu/reseau.ts`) vide la liste des autres joueurs (garde posée en T733) : ni silhouette, ni nom, ni point sur le plan. `etatAbsent` ne sert qu'à ceux restés à Paris. La limite écrite dans `jeu.md` était fausse ; aucun changement au jeu.
+- **Essai `gp-absents.test.ts`** (jeu chargé sans navigateur, trois joueurs donnés à la place du réseau) : en course aucun visuel ni nom ; de retour à Paris ils reviennent ; liaison coupée, plus personne. Rouge sans la garde. Deux vrais téléphones : non essayé.
+
+## B1141 (29 déc.) : la relecture du serveur et l'aspiration
+
+- **Le refus existait :** pilote à la limite des pneus (`courseGp`, audace 6), aspiré tout le tour, volet ouvert dans ses seules zones : 64,2 s, 226 m au-delà de 57,1 m/s pour 171 admis, refusé `vitesse`. Deux pilotes roue dans roue : 24 m au plus ; des allures de concurrent, moins encore.
+- **Borne (`shared/trace/verif.ts`) :** `EXCES_M` = tout un tour à 60,5 m/s, lignes du DRS (zones et 150 m) à 66,5, et 60 m de chocs, tirés de `ASPI` et `F1_DRS` : 378 m. Le plafond (1,15 × 61,6 = 70,8 m/s sur 4 s) et le plancher (56 s) ne changent pas, ni le nom de l'épreuve.
+- **Forgé le plus rapide le long de la corde :** 62,9 s avant, 59,2 s après. Relever plutôt le seuil de 57,1 à 61,7 m/s donnait 58,1 s : écarté.
+- **Autre choix possible (propriétaire) :** pointe d'aspiration à +4 % au lieu de +8 % (reprise et traînée inchangées) : forgé 61,4 s, mais passages dans les larges 6,2 → 3,8 par course (24 grilles) et au total 36 → 30.
+- **Essais :** `gp-b1144.test.ts` (B1141) : tour aspiré à la limite accepté, rouge sur l'ancienne borne (`vitesse`) ; forgé sous 59 s le long de la corde refusé.
+- **Déploiement :** le serveur doit être redéployé. **Non fait :** vitest entier, essais navigateur.
+
+## B1160 — signe « ASPIRATION » et aspiration dans l'essai en ligne (29 déc)
+
+- Signe : `client/src/jeu/gp-aspi.ts` (hystérésis 0,3 / 0,1, attentes 0,25 s et 1,2 s). Simulation 8 voitures, 200 s : part brute 540 changements, signe 209, 553 s allumé. Réglages mesurés (changements, secondes allumé) : 0,15/0,8 : 280, 517 ; 0,25/0,8 : 267, 487 ; 0,25/1,2 : 209, 553 (retenu) ; 0,3/1,5 : 175, 594.
+- `gp-enligne` avec aspiration et DRS : réseau courant médiane 0,61 m, p99 1,86 m, pire pas irrégulier 0,20 m ; 250 ms : médiane 1,69, p99 5,29 m (limite 6), pire 1,14 m (limite 1,2) : marge faible sur le pire pas. Les essais de gigue se jouent au premier tour, donc sans DRS ; le DRS est exercé dans l'essai à trois tours et celui de B1144.
+- Part non lissée : saut maximal mesuré 0,86 en un pas (le relecteur disait 0,92) ; la lisser changerait l'équilibre des courses. `shared/drs.ts` : commentaire seul, rien à redéployer.
+- Page : 4 586,60 → 4 587,34 ko (gzip 2 361,93 → 2 362,10). Regard : course forcée au départ sans les lieux (la sonde ne les monte pas), 844×390 en français, signe allumé de lui-même à 2,5 s ; 568×320 en allemand, signe forcé.
