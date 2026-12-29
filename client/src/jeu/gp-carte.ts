@@ -12,9 +12,14 @@ export const CADENCE = 6;
 export const MOI = '#ff2d3a';
 /** Demi-largeur de piste (m) au-delà de laquelle le trait double. */
 const DOUBLE = 10;
-const LISERE = '#ffffff', R_MOI = 9, R_AUTRE = 6;
+const LISERE = '#ffffff', R_MOI = 9, R_AUTRE = 6, R_HUMAIN = 7.5;
 export interface Voiture { x: number; y: number }
-export interface CarteGp { /** À chaque pas de course : 0 = moi. */ suivre(autos: readonly Voiture[]): void }
+export interface CarteGp {
+  /** À chaque pas de course : 0 = moi. */
+  suivre(autos: readonly Voiture[]): void;
+  /** Au départ : à plusieurs (B1133), les livrées des huit places et les humains, cerclés ; null : les teintes d'une course seule. */
+  peindre(teintes: readonly number[] | null, humains?: readonly boolean[]): void;
+}
 
 /** Le cadre de la piste : mètres du jeu → pixels de l'image, l'Étoile à gauche, les palais à droite (les axes de la place). Le
  *  circuit, 1 690 m sur 238, serait un trait à l'échelle : il est étiré 2,6 fois en travers, ce qui sépare l'aller du retour. */
@@ -27,7 +32,8 @@ export function cadre(): { x(x: number): number; y(y: number): number } {
 
 /** `creer` : une toile de travail (le document, sauf aux essais). */
 export function carteGp(toile: HTMLCanvasElement, teintes: readonly number[], creer: () => HTMLCanvasElement = () => document.createElement('canvas')): CarteGp {
-  const c = cadre(), fond = creer(), couleurs = [MOI, ...teintes.map(t => `#${t.toString(16).padStart(6, '0')}`)];
+  const c = cadre(), fond = creer(), css = (t: number): string => `#${t.toString(16).padStart(6, '0')}`, seul = [MOI, ...teintes.map(css)];
+  let couleurs = seul, cercles: readonly boolean[] = [];
   toile.width = fond.width = CARTE_L; toile.height = fond.height = CARTE_H;
   const g = toile.getContext('2d')!, f = fond.getContext('2d')!;
   f.lineJoin = 'round';
@@ -48,12 +54,17 @@ export function carteGp(toile: HTMLCanvasElement, teintes: readonly number[], cr
   f.fillStyle = '#ffd34d'; f.fillRect(x - 11, y - 2.5, 22, 5);
   const vus = new Int16Array(couleurs.length * 2).fill(-1);
   const point = (k: number): void => {
-    const r = k ? R_AUTRE : R_MOI;
-    g.fillStyle = k ? '#000000' : LISERE; g.beginPath(); g.arc(vus[k * 2], vus[k * 2 + 1], r + (k ? 1.5 : 3), 0, 7); g.fill();
+    const r = k ? cercles[k] ? R_HUMAIN : R_AUTRE : R_MOI;
+    g.fillStyle = k && !cercles[k] ? '#000000' : LISERE; g.beginPath(); g.arc(vus[k * 2], vus[k * 2 + 1], r + (k ? cercles[k] ? 2 : 1.5 : 3), 0, 7); g.fill();
     g.fillStyle = couleurs[k]; g.beginPath(); g.arc(vus[k * 2], vus[k * 2 + 1], r, 0, 7); g.fill();
   };
   let pas = 0;
   return {
+    peindre(t, humains = []) {
+      couleurs = t ? t.map(css) : seul; cercles = t ? [...humains] : [];
+      // tout se redessine au prochain pas
+      vus.fill(-1); pas = 0;
+    },
     suivre(autos) {
       if (pas++ % CADENCE) return;
       let bouge = false;

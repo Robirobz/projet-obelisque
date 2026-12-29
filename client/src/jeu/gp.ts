@@ -16,6 +16,8 @@ import { deblayer } from '../zones/deblai';
 import { decorGp, RUBAN, type DecorGp } from '../decor/gp';
 import type { PaquetZone } from '../zones/paquet';
 import { carteGp, type CarteGp } from './gp-carte';
+import { pilotesGp, type PilotesGp } from './gp-pilotes';
+import { buildLabel } from '../scene';
 import { aPlusieurs, brancherSalon, entrerSalon, nomPilote, pasSalon, session } from './gp-salon';
 import { bloc, ordinal, t as texte } from './langue';
 import { fmtTime } from '@shared/lap';
@@ -29,9 +31,9 @@ import { arretRecordGp, brancherRecordGp, departRecordGp, pasRecordGp } from './
 import { hypot } from '@shared/maths';
 
 // Rien ne s'exécute à l'import (cycle avec la voiture et le réseau) : tout se branche par `brancherGp`, depuis jeu/passage.ts
-let decor: DecorGp, hud: HTMLElement, feux: HTMLElement, note: HTMLElement, tour: HTMLElement, rangEl: HTMLElement, temps: HTMLElement, liste: HTMLElement, rampe: HTMLElement, carte: CarteGp | null = null;
+let decor: DecorGp, hud: HTMLElement, feux: HTMLElement, note: HTMLElement, tour: HTMLElement, rangEl: HTMLElement, temps: HTMLElement, liste: HTMLElement, rampe: HTMLElement, carte: CarteGp | null = null, pilotes: PilotesGp;
 const RANG_CACHE = -9500, PILOTES_IA = 7;
-/** Teintes des sept concurrents (la mienne garde la sienne, celle de la Concorde). */
+/** Seul : les teintes des sept concurrents (la mienne garde la sienne, celle de la Concorde). À plusieurs : gp-pilotes.ts. */
 const TEINTES = [0x1466c8, 0xf2f2f2, 0x15171b, 0xf07818, 0x1e9e5a, 0xf2c21a, 0x8a2bb8];
 /** Le couloir de la piste, dégagé dans chaque lieu avant qu'il se monte : sous les murets, et à moins d'1 m d'eux. */
 const degager = (p: PaquetZone): void => deblayer(p, distanceCouloir, 0, 1);
@@ -42,6 +44,7 @@ let course: Course | null = null, courue = 0, prets = 0, attente = 0, vert = fal
 // Ce que le monde emprunte et rend : les places des voitures partagées et l'état de la circulation
 let autosAvant: { x: number; y: number; h: number }[] = [], circuAvant: { x: number; y: number; h: number; v: number; gone: number }[] = [];
 const modelesAvant: number[] = [], teintesAvant: number[] = [];
+let maTeinte = 0;
 const autos: CarState[] = [], entrees: CarInput[] = Array.from({ length: PILOTES_IA }, () => ({ steer: 0, throttle: 0, brake: 0, handbrake: false }));
 
 // T759 : le DRS de chacun, ses commandes du pas, et l'ouverture dessinée de son volet (0 fermé, 1 ouvert, en VOLET_T secondes)
@@ -74,13 +77,14 @@ export function entrerGp(): void {
   cars.forEach((c, i) => poser(c.s, 0, RANG_CACHE - i * 20, 0));
   ai.forEach(a => { a.gone = 0; poser(a.st, 4000, 4000, 0); a.v = 0; });
   STATICS.push(...BARRIERES); inscrire(COULOIR); garderZones(LIEUX, degager); poserRuban(RUBAN);
+  maTeinte = fleetColors[F1_SLOT];
   for (let k = 0; k < PILOTES_IA; k++) { modelesAvant[k] = fleetModels[cars.length + k]; teintesAvant[k] = fleetColors[cars.length + k]; fleetModels[cars.length + k] = 2; fleetColors[cars.length + k] = TEINTES[k]; }
   // tracée une fois, écran noir, à la première course : qui n'y vient pas ne la paie pas
   carte ??= carteGp(el('gpCarte') as HTMLCanvasElement, TEINTES);
   decor.montrer(true); body.classList.add('gp');
 }
 export function sortirGp(): void {
-  if (!enGp()) return; fixerGp(false); course = null; sansDrs(); arretRecordGp(); session.sortir();
+  if (!enGp()) return; fixerGp(false); course = null; sansDrs(); arretRecordGp(); session.sortir(); pilotes.oter(); fleetColors[F1_SLOT] = maTeinte;
   for (const b of BARRIERES) { const i = STATICS.indexOf(b); if (i >= 0) STATICS.splice(i, 1); }
   // T737b : le lieu de la cabine se remonte avec ses arbres pendant l'écran noir du retour ; jeu/passage.ts le relâche ensuite
   desinscrire(COULOIR.nom); garderZones([HOTE]); poserRuban(0);
@@ -94,6 +98,7 @@ function poser(s: CarState, x: number, y: number, h: number): void { s.x = x; s.
 /** La grille et le décompte ; à plusieurs, les places que le serveur a données (T764). */
 function partir(): void {
   course = session.ou === 'course' ? session.course() : nouvelleCourse(); courue = session.etat?.n ?? 0; vert = false; insisterGardees(true); neuve(F1_SLOT); sansDrs(); hud.classList.remove('fini'); dernier = '';
+  pilotes.partir(session.ou === 'course' ? session : null, nomPilote); carte!.peindre(session.ou === 'course' ? pilotes.teintes : null, pilotes.humains);
   course.grille.forEach((rang, k) => {
     const g = grille(rang);
     if (k === 0) { const c = cars[F1_SLOT]; poser(c.s, g.x, g.y, g.h); c.px = g.x; c.py = g.y; c.ph = g.h; }
@@ -135,7 +140,7 @@ export function stepGp(): void {
   for (let k = 1; k <= PILOTES_IA; k++) ai[k - 1].v = hypot(autos[k].vx, autos[k].vy);
   pasDrs(c); pasRecordGp(c, moi, DT);
   if (feuxVerts(c)) decor.allumer(FEUX, true); else decor.allumer(feuxAllumes(c));
-  decor.agiter(DT, agiteVert(c), agiteDamier(c)); carte!.suivre(autos);
+  decor.agiter(DT, agiteVert(c), agiteDamier(c)); carte!.suivre(autos); pilotes.suivre(autos);
   afficher(c);
 }
 
@@ -166,11 +171,12 @@ function afficher(c: Course): void {
  *  passage le ramène (`rentrer`, fourni par jeu/passage.ts). MONTER ne sert à rien en course. */
 export function brancherGp(rentrer: () => void): void {
   decor = decorGp(scene); brancherRecordGp();
+  pilotes = pilotesGp(scene, buildLabel, () => [maTeinte, ...TEINTES], (k, t) => { fleetColors[place(k)] = t; });
   hud = el('gp'); feux = el('gpFeux'); note = el('gpNote'); tour = el('gpTour'); rangEl = el('gpPlace'); temps = el('gpTemps'); liste = el('gpListe'); rampe = el('gpRampe');
   const quitter = (): void => {
     if (!enGp() || !course) return;
     const cab = TOUTES_CABINES[COURSE], p = devantPorte(cab, ARRET);
-    leaveCarTo(p.x, p.y, cab.h + Math.PI); meBody.down = meBody.stag = 0; walker.vx = walker.vy = 0; course = null; sansDrs(); arretRecordGp(); session.sortir(); pasSalon(hud);
+    leaveCarTo(p.x, p.y, cab.h + Math.PI); meBody.down = meBody.stag = 0; walker.vx = walker.vy = 0; course = null; sansDrs(); arretRecordGp(); session.sortir(); pasSalon(hud); pilotes.oter();
     body.classList.remove('gp'); hud.classList.remove('fini', 'depart'); rentrer();
   };
   // ENCORE : à plusieurs, on se retrouve dans la salle d'attente
