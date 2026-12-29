@@ -9096,3 +9096,17 @@ Détail dans `docs/lieux/maubeuge3.md` (« B1082 »).
 - **Piège** : le GPS d'une photo à 360° se trompe de 2 à 3 m. Recaler les objets lus sur la bordure du plan de voirie avant de les poser ; `p_feux` ne refuse pas la chaussée, un feu y était tombé.
 - **Piège** : deux lieux qui se montrent l'un l'autre (`maubeuge3`, `maubeuge4`) ne se bâtissent pas à une version neuve : copier l'ancien paquet sous le nouveau numéro, puis rebâtir en alternance jusqu'à ce que rien ne change.
 - **Essai** : `b1082.test.mjs` (4), rouges sur le paquet v13.
+
+## T753 : la téléportation dit pourquoi elle échoue, et charge même à la finesse minimale (29 déc.)
+
+- Cause : à la finesse minimale, `attente = 'finesse au minimum'` interdisait la charge, donc tout saut vers un lieu échouait en moins d'1 s ; un paquet en 404 restait en « échec » 30 s (120 s après trois) et le nouvel essai échouait même fichier revenu.
+- `jeu/zones.ts` : drapeau `saut` posé par `allerZones`, levé par `lacherCible` (la boucle du jeu continue d'annoncer la finesse pendant le saut, c'est pourquoi un drapeau et non un argument) ; `oublierEchecs` (`zones/zones.ts`) pour les seules zones visées ; `?zones=0` et serveur sans le lieu répondent sans rien fermer. `jeu/teleport-panne.ts` (nouveau, pur) ; `charger` et `sauter` rendent la panne au lieu d'un booléen.
+- Mesures (Chromium, rendu logiciel, 844x390 x2, finesse 0,75) : trois échecs de suite (404, 404 avec `version.txt` différent, hors ligne) en 4,4 à 4,7 s chacun, puis réussite vers le boulevard Malesherbes en 8,0 s ; finesse toujours 0,75 et arrivée dans la zone 6 s après (capture). À pleine finesse : 2,9 s.
+- Tests : les deux de `teleport-zones.test.mjs` tombent sans le drapeau ou sans `oublierEchecs` (vérifié). `zones-paquet.mjs` sorti de `zones-moteur.test.mjs` pour servir aux deux.
+- Page : 4 353 418 à 4 356 610 octets (+3 192).
+- Non vérifié : iPhone, deux téléphones en ligne, réseau lent réel, aucune suite de rendu.
+## T752 (29 déc.) : vingt appuis en haut à droite, puis recharger sans le cache
+
+Script `#recharge` de `client/index.html`, carte `#frais`, coin `#coin` ; décisions et limites dans `docs/domaines/livraison.md`. `versionPubliee` remplace maintenant les deux `('__BUILD__')`. `input.ts` : un appui dans le coin ne compte plus dans `look.tapes`. Piège trouvé à la sonde : le script et la carte portaient le même id, `getElementById` rendait le script (un test refuse maintenant les ids en double dans la page).
+
+Mesuré : page 4 353 418 -> 4 358 074 octets (+4 656 ; gzip -9 +1 226), par rapport à b443b770. Essais : `test/recharger.test.mjs` et `test/maj.test.mjs`, 26 verts. Sonde Chrome (SwiftShader, 844×390, toucher) : accueil et partie, 19 appuis rien, 20 la carte ; ANNULER laisse la partie ; hors ligne « pas de réseau » ; RECHARGER donne `?graine=3&v=…&neuf=…#x`, réglage `localStorage` gardé ; carte et rechargement avec le script du jeu planté. Non mesuré : durée de trame (rien n'est fait par image), iPhone.
