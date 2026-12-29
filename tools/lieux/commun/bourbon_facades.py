@@ -190,10 +190,11 @@ def galerie(M, h):
 
 
 def flanc(M, z0, h, table=False, bouts=(1, 1)):
-    """Mur plein d'assises régulières, sa corniche et son attique nu ; `table` : le bas-relief encadré qui flanque le portique."""
+    """Mur plein d'assises régulières, sa corniche et son attique nu ; `table` : le bas-relief qui flanque le portique."""
     M.nappe('mur', 0, M.l, z0, h); c = min(h - 0.25, 18.4 + 0.9) if h > 18 else h - 0.05; M.profil(0, M.l, [(0, c - 1.1), (0.16, c - 1.0), (0.18, c - 0.55), (0.6, c - 0.45), (0.66, c), (0, c + 0.04)], 'pal', bouts); M.profil(0, M.l, [(0, h - 0.02), (0.1, h), (-0.5, h + 0.02)], 'pal', (0, 0))
-    if table:
-        w, m = 2.9, M.l / 2; zt = 8.4; M.pan([(m - w, 0.1, zt), (m + w, 0.1, zt), (m + w, 0.1, zt + 3.9), (m - w, 0.1, zt + 3.9)], (0, 1, 0), [AT.uv('table', x, z) for x, z in ((0, 0), (3.6, 0), (3.6, 2.4), (0, 2.4))]); M.boite(m - w, m + w, 0, 0.1, zt, zt + 3.9, 'pal', 'dgeb'); M.profil(m - w - 0.2, m + w + 0.2, [(0, zt + 3.9), (0.3, zt + 4.0), (0.34, zt + 4.2), (0, zt + 4.25)], 'pal')
+    if table:                                                                      # (maillage du portique, nom du relief) : sa feuille porte les deux
+        S, nom = table; w, m = 3.7, M.l / 2; za, zb = 7.9, 10.8; mur = S.o, S.t, S.N, S.l; S.o, S.t, S.N, S.l = M.o, M.t, M.N, M.l; S.image(nom, m - w, m + w, za, zb, 0.1); S.o, S.t, S.N, S.l = mur
+        M.boite(m - w, m + w, 0, 0.1, za, zb, 'pal', 'dgeb'); M.profil(m - w - 0.25, m + w + 0.25, [(0, zb), (0.3, zb + 0.1), (0.34, zb + 0.3), (0, zb + 0.35)], 'pal')
 
 
 class Fers(Maille):

@@ -9762,6 +9762,19 @@ Dessin, photos, décisions et limites : `docs/details-bourbon.md`, « Dessiné �
 - **Mesuré** (`lieu.mjs`), avant puis après : 902 916 puis 1 093 708 octets ; 12 273 puis 21 859 triangles au pire ; 19 puis 21 appels ; textures 16,1 puis 17,9 Mio.
 - **Essais** : `t783-facades.test.mjs` (6), dont 5 rougissent sur le paquet v3 ; le sixième, aucune boutique, y passait déjà.
 - **Non vérifié** : iPhone, temps d'image, nuit et Noël avec le lieu ouvert. Aucune suite de rendu, vitest entier non lancé.
+## T783 : `bourbon`, étape 3, portique et sculptures (29 déc.)
+
+Dessin, sources, décisions et limites : `docs/details-bourbon.md`, « Dessiné à l'étape 3 ».
+
+- **Rang** 37 → 44 (`poissonniere` avait pris 37), paquet v5.
+- **Statues tassées d'un tiers** au premier essai sur `bois-arbre` : son shader rabat ce qui dépasse la fourche d'un arbre (3 m). Modèle au quart, pose à l'échelle 4 ; l'essai le garde.
+- **Statues absentes** quand la pose était à l'origine : la distance se mesure de la pose, pas des sommets. Elle est au milieu des six.
+- **Jour sous les rampants** : bandeau effilé vers l'égout, trouvé par l'essai du fronton, corrigé.
+- **Mesuré** (`lieu.mjs`), avant puis après : 1 093 708 puis 1 276 804 octets ; 21 859 puis 29 550 triangles au pire ; 21 puis 24 appels ; textures 17,9 puis 19,3 Mio. Vue du pont (0 ; −176) : 52 puis 54 appels, 68 881 puis 71 286 triangles.
+- **Essais** : `t783-portique.test.mjs` (7), dont 6 rougissent sur le paquet v4 ; le septième, mur du fond et perron, y passait déjà.
+- **Doublon de rang** `esplanade`/`montmartre` (38) au moment du push : `lieu.py` écrit le paquet puis s'arrête avant `shared/lieux/` ; ces fichiers ont été générés avec le rang 45 prévu, en mémoire. À relancer (`lieu.py bourbon`) quand T785 l'aura poussé ; d'ici là deux essais de `zones` restent rouges.
+- **Non vérifié** : iPhone, temps d'image, nuit et Noël avec le lieu ouvert. Aucune suite de rendu, vitest entier non lancé.
+
 ## T784 : relevé et brouillon de `esplanade` (29 déc.)
 
 - `tools/lieux/esplanade/` (fiche, candidats, notables), `tools/lieux/commun/esplanade.py` (barrières à 5,8 m, arbres à 6,9 m, bâtiments dans l'aire rendus solides, un pavillon du quai retiré), `client/public/zones/esplanade-v1.txt`, `shared/lieux/esplanade.ts` ; `docs/details-esplanade.md`, section dans `docs/lieux/commerces.md` (et « Relay | Relai » dans la table des marques). Fermé par `horsJeu`.
@@ -9782,6 +9795,20 @@ Cotes, sources et reste à faire : `docs/details-esplanade.md`, « Dessiné à l
 - **Bout sud** : porte d'`invalides` (T786) en (−196 ; −975,2). `sans_bout` avait déjà ôté les façades de fond : 939 points du paquet v1 dans l'aire d'`invalides` (compte de T786), 0 avec le v2 ; cas connu retiré de `t715-murs.test.mjs`. La barrière du bout passait à 0,55 m de la porte : aire arrêtée à u = 493 au lieu de 500.
 - Aucun code commun touché ; `esplanade.py` réutilise `bourbon.py`. Paquet v1 retiré.
 - **Non vérifié** : iPhone, temps d'image, nuit et Noël, passage de la porte lieu ouvert. Aucune suite de rendu, vitest entier non lancé.
+
+## T785 : `esplanade`, étape 2, façades (29 déc.)
+
+Ce qui est dessiné, photos vues et estimes : `docs/details-esplanade.md`, « Façades ».
+
+- **Mesuré** (`lieu.mjs`), avant puis après : 1 532 368 puis 1 711 280 octets (1 277 623 téléchargés) ; 34 481 puis 41 995 triangles au pire ; 24 puis 28 appels ; textures 17,6 Mio les deux fois.
+- **Piège de mesure** : la somme des maillages (42 060) semblait dans le budget ; au pire, avec les instances d'arbres, c'était 46 452. Seul le chiffre de `lieu.mjs` compte.
+- **Ce qui a rendu 4 457 triangles** : reliefs fins à `portee` 80 m, coupés en six ; barrières dessinées sur place au lieu de `gare.barriere` ; volets sur deux étages. La coupe compte plus que la portée : une boîte droite autour d'une rue en biais de 450 m fait 160 m de large.
+- **Code commun** : `maisons.py` et `brouillon.py`, derrière `style.cadres_rdc` et `creux_baies` (défauts inchangés), et `Maisons.fin` (défaut `None`). `bourbon` rebâti : paquet identique à l'octet. Les autres lieux à `rdc_sobre` n'ont pas été rebâtis (relevés absents).
+- **Porte d'`invalides`** : l'aire finit à 0,4 m de la porte, `porte-invalides` dessine la barrière ; t715, `--lieu esplanade` et `lieu.mjs invalides` passent ensemble.
+- **`marche-mur-invisible`** : élargir toute l'aire à la façade de Fabert la faisait traverser ailleurs (`marche-corps`) ; une boîte de plus là où les fronts reculent, 0 case aux deux règles.
+- **Rang** : 45 (le 38 est à `montmartre`) ; plus aucun rang en double une fois `bourbon` (44) et `invalides` (46) fusionnés.
+- **Non vérifié** : iPhone, temps d'image, nuit et Noël, passage de la porte lieu ouvert, fondu des reliefs en mouvement. Aucune suite de rendu, vitest entier non lancé.
+
 ## T786 : relevé et brouillon fermé des Invalides (29 déc.)
 
 - `tools/lieux/invalides/` et `tools/lieux/commun/invalides.py` : fossé (parapets, canons), pavillons et grille, façade nord et porche, cour d'honneur à arcades, Saint-Louis et corridors, Dôme à 101 m. Cotes, parcours, photos, droits : `docs/details-invalides.md`.

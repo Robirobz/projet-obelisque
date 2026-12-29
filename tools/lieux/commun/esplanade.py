@@ -7,21 +7,26 @@ from PIL import Image, ImageFilter
 
 import bourbon as BB
 import brouillon as B
+import facade_aerogare as FA
 import facades as FC
 import gare as GA
 import plan_lieu as PLN
+import raccord as RA
 import sol_lieu as SL
 import sol_rue as SR
 import volumes as VO
 from repere import Repere, aire_s, dedans, net, oreilles
 from sol_jardin import GRAIN_SABLE, sol_perce
-from zones_outils import Maille, ReliefRenvoi
+from zones_outils import Maille, ReliefRenvoi, trancher
 
-PAS_BARRIERE = 5.8                 # m
+PAS_BARRIERE = 8.0                 # m
+FONTE = (58, 66, 62)
+PORTEE = 80                        # m : au-delà, ni les encadrements des rez-de-chaussée d'une rue, ni les joints et menuiseries de l'aérogare et du pavillon
+COUPE_RUE, COUPE_GARE = 265.0, 46.0   # m : les reliefs fins d'une rue, ou de l'aérogare, en deux bouts ; d'un seul tenant, la boîte (droite dans le repère du jeu) atteindrait l'autre rue
 ECART_ARBRES = 6.9                 # m : les quinconces sont à 5 m, leurs diagonales à 7 m restent
 # un point de chaque bâtiment dessiné ici : (point, dessin). Les hauteurs sans égout relevé sont des estimes
-EDIFICES = [((-98.0, 80.0), 'aerogare'), ((-85.0, 100.0), 7.0), ((-140.0, 20.0), 'pavillon'), ((-145.0, 100.0), 'ministere'), ((90.0, 68.0), 5.5), ((90.0, 99.0), 5.5),
-            ((-24.0, -27.0), None), ((24.0, -22.5), None), ((-9.5, 515.5), 5.0), ((9.5, 515.5), 5.0)]
+EDIFICES = [((-98.0, 80.0), 'aerogare'), ((-85.0, 100.0), None), ((-140.0, 20.0), 'pavillon'), ((-145.0, 100.0), 'ministere'), ((90.0, 68.0), 5.5), ((90.0, 99.0), 5.5),
+            ((-24.0, -27.0), None), ((24.0, -22.5), None), ((-9.5, 515.5), 'poste'), ((9.5, 515.5), 'poste')]
 # deux petits corps accolés à l'aérogare, trop petits pour les immeubles du plan (relevé, égout 7 m)
 ANNEXE = [(-79.4, 122.9), (-66.6, 122.9), (-66.6, 126.5), (-68.3, 126.5), (-68.3, 129.7), (-79.4, 129.7)]
 QUAI = 2.0                         # y où s'arrête le pavillon bas : devant, c'est le quai praticable de `bourbon` (T715)
@@ -32,6 +37,8 @@ GRAVIER, TERRE, BITUME, PARVIS = (232, 220, 188), (216, 196, 156), (184, 180, 16
 TON = (0.86, 0.84, 0.79)           # la pierre de l'aérogare est plus soutenue que celle du palais (photo : c0b997)
 BORDURE_H, BORDURE_L = 0.27, 0.34
 CENTRE = 472.0                     # y du refuge ovale du rond-point du Bleuet
+SORTIE = 499.0                     # y où l'aire touche la porte d'`invalides`
+PORTE = 499.9                      # y de cette porte
 AXE = 14.6                         # bord des pelouses sur l'avenue
 
 
@@ -88,7 +95,7 @@ class Esplanade(B.Brouillon):
         self.edifices = [(i, c, k) for i, (c, _) in enumerate(p.immeubles) for q, k in EDIFICES if dedans(c, *q)]
         if len(self.edifices) != len(EDIFICES): raise SystemExit('esplanade : édifices absents du relevé : %s' % [q for q, _ in EDIFICES if not any(dedans(c, *q) for _, c, _ in self.edifices)])
         p.exclus |= {i for i, *_ in self.edifices}; self.rangs = p.rangees()
-        self.Q, self.nu = (ReliefRenvoi(self.O, TON, FC.RENVOI, 0.4) for _ in range(2))
+        self.Q, self.nu, self.fin_gare, self.fin_min = (ReliefRenvoi(self.O, TON, FC.RENVOI, 0.4) for _ in range(4)); self.fin = self.FA.fin = ReliefRenvoi(self.O, FC.PIERRE_SOLEIL, FC.RENVOI, 0.4)
 
     @staticmethod
     def ovale(X, Y, a, b): return (X / a) ** 2 + ((Y - CENTRE) / b) ** 2 < 1
@@ -109,8 +116,13 @@ class Esplanade(B.Brouillon):
 
     # --------------------------------------------------------------- arrêts, arbres
     def fermer_rue(self, u, w):
-        """Barrières de ville à travées larges, d'une seule face : le bord de l'aire fait plus d'un kilomètre."""
-        GA.barriere(Repere(self.F, *u, math.atan2(w[1] - u[1], w[0] - u[0]), self.solide), math.dist(u, w), pas=PAS_BARRIERE)
+        """Barrières de ville à travées larges, d'une seule face : le bord de l'aire fait plus d'un kilomètre. Au bout du passage vers
+        `invalides`, rien de fixe : `porte-invalides` y ferme, et 6 m restent libres devant."""
+        if min(u[1], w[1]) > SORTIE: return
+        R = Repere(self.F, *u, math.atan2(w[1] - u[1], w[0] - u[0]), self.solide); L = math.dist(u, w); n = max(1, round(L / PAS_BARRIERE))
+        for i in range(n + 1): x = i * L / n; R.bloc(x - 0.05, -0.05, x + 0.05, 0.05, 0, 1.05, FONTE, 's')
+        for z, faces in ((0.22, 's'), (0.92, 'hs')): R.bloc(0, -0.03, L, 0.03, z, z + 0.07, FONTE, faces)
+        R.solide(L / 2, 0, L / 2, 0.1, 'zone-borne', 1.0)
 
     def meubler_rue(self): pass                                                  # le mobilier de rue relevé vient à l'étape 4
 
@@ -136,13 +148,13 @@ class Esplanade(B.Brouillon):
             L = math.dist(F[i], F[i + 1])
             if L < 0.05: continue
             n = (F[i + 1][1] - F[i][1]) / L, (F[i][0] - F[i + 1][0]) / L
-            for u, w, s in ((F[i], F[i + 1], 1), (G[i], G[i + 1], -1)): self.nu.plan([(*u, z), (*w, z), (*w, z + h), (*u, z + h)], BB.PALE, (s * n[0], s * n[1], 0))
+            self.nu.plan([(*F[i], z), (*F[i + 1], z), (*F[i + 1], z + h), (*F[i], z + h)], BB.PALE, (*n, 0))
             self.nu.plan([(*F[i], z + h), (*F[i + 1], z + h), (*G[i + 1], z + h), (*G[i], z + h)], BB.PALE, (0, 0, 1))
 
     def aerogare(self, c):
-        """Long corps bas entre deux pavillons plus hauts, qui débordent de 1 à 2 m sur les côtés (emprise relevée, égout 12 m aux pavillons)."""
-        for y0, y1, z in ((-99.0, 51.0, 11.1), (51.0, 107.0, 9.9), (107.0, 999.0, 11.1)):
-            q = net(couper(couper(c, 1, y0, 1), 1, y1, -1)); self.masse(q, 0, z, socle=True, bandeau=(z - 2.1,)); self.acrotere(q, z)
+        """L'emprise relevée dit ses quatre côtés à 60 cm près ; ses façades sont dans `facade_aerogare.py`."""
+        x0, x1, y0, y1 = min(v[0] for v in c), max(v[0] for v in c), min(v[1] for v in c), max(v[1] for v in c); self.gare = (x0 + 0.6, x1 - 0.5, y0, y1)
+        FA.aerogare(self.nu, *self.gare, self.fin_gare); self.cacher([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 0, FA.HAUT)
         for k in range(3): self.bloc(-95.8, 29.9 + 0.2 * k, 4.8 - 0.35 * k, 1.5 - 0.2 * k, 0.15 * k, 0.15 * (k + 1), BB.PALE)
 
     def rampe(self, y, e):
@@ -160,11 +172,23 @@ class Esplanade(B.Brouillon):
         self.solide((BOUCHE - 0.3 + HAUT_R + 0.5) / 2, y, (HAUT_R - BOUCHE + 0.8) / 2, e + 0.3, 'zone-pavillon', 3.0)
         if y > 100: GA.barriere(Repere(self.F, HAUT_R + 0.35, y - e, math.pi / 2, lambda *a: None), 2 * e, pas=2.2)
 
+    def ministere(self, a, b, n, L, e):
+        """Les deux côtés qu'on voit ; on ne marche le long du mur qu'au sud de y = 130."""
+        if n[0] < 0.9 and n[1] > -0.9 or L < 3 or a[0] < -170: return False
+        FA.ministere(self.nu, a, b, e, 130 - a[1] if n[0] > 0.9 else 1e9, self.fin_min); return True
+
     def immeubles_pierre(self):
+        FA_, tout, vide = self.FA, self.FA.poser_rez_plat, ReliefRenvoi(None)
+        def rez_plat(m, p, N, G, sa, sb, *k):
+            """Un mur à plus de 28 m de l'aire ferme une cour ou une rue : ses croisées, sans leurs appuis."""
+            x, y, _ = p((sa + sb) / 2, 0, 0); loin = not any(PLN.dans_boite(q, x, y, -28) for q in self.aire); P = FA_.P; FA_.P = vide if loin else self.fin
+            tout(m, p, N, G, sa, sb, *k); FA_.P = P
+        FA_.poser_rez_plat = rez_plat
         for i, c, k in self.edifices:
             if k == 'aerogare': self.aerogare(c)
-            elif k == 'ministere': self.masse(c, 0, 14.2, 'mansard', 3.2, True, (5.4,))
-            elif k == 'pavillon': q = net(couper(c, 1, QUAI, 1)); self.masse(q, 0, 5.0, socle=True); self.acrotere(q, 5.0, 0.6)
+            elif k == 'ministere': self.masse(c, 0, 14.2, 'mansard', 3.2, habit=self.ministere)
+            elif k == 'pavillon': self.masse(net(couper(c, 1, QUAI, 1)), 0, 5.0, habit=lambda a, b, n, L, e: FA.pavillon(self.nu, a, b, e, self.fin_gare) if n[0] > 0.9 or n[1] < -0.9 else False)
+            elif k == 'poste': x, y = (round(sum(v[i] for v in c) / len(c)) for i in (0, 1)); self.masse([(x - 2.4, y - 2.4), (x + 2.4, y - 2.4), (x + 2.4, y + 2.4), (x - 2.4, y + 2.4)], 0, 5.0, socle=True)
             elif k: self.masse(c, 0, k, socle=True); self.acrotere(c, k, 0.5)
         self.masse(ANNEXE, 0, 7.0, socle=True); self.acrotere(ANNEXE, 7.0, 0.5); self.solide(-73.0, 124.7, 6.6, 2.0, 'zone-pavillon', 7.0); self.solide(-73.85, 128.2, 5.75, 1.7, 'zone-pavillon', 7.0)
         for y, e in RAMPES: self.rampe(y, e)
@@ -214,6 +238,11 @@ class Esplanade(B.Brouillon):
 
     def _matieres(self, mailles, textures, mats, copies):
         super()._matieres(mailles, textures, mats, copies); mailles.append(dict(nom=self.nom + '-edifices', mat='vcFlatP', m=self.nu))
+        BB.BR.VS.joindre(self.fin, self.fin_min); rues = trancher(self.fin, 'x', 0.0)
+        fins = [(k + bout, q) for k, m, v in (('gare', self.fin_gare, COUPE_GARE), ('constantine', rues[0], COUPE_RUE), ('fabert', rues[1], COUPE_RUE)) for bout, q in zip('12', trancher(m, 'y', v))]
+        for k, m in fins: mailles.append(dict(nom='%s-fin-%s' % (self.nom, k), mat='vcFlatP', m=m, portee=PORTEE))
+        # la barrière que le jeu lève et couche à la porte d'`invalides`, sans solide : elle dessine ce qui arrête au bout du passage
+        P = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); RA.barriere(Repere(P, 0.0, PORTE, 0.0), -7.4, 7.0, 0.0, False, 4.8); mailles.append(dict(nom='porte-invalides', mat='vcFlat', m=P))
         BB.BR.VS.joindre(self.nu, self.Q)
 
 
