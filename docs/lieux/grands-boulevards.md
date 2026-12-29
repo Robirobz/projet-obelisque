@@ -5,7 +5,7 @@ Demande du propriétaire, 29 déc. 2026. Sept lieux chaînés après `garnier`, 
 | Tâche | Lieu | Tronçon | État |
 |---|---|---|---|
 | T800 | `capucines` | bd des Capucines, début du bd des Italiens | dessin 1 (volumes, ombres, sol : T828) ; commerces recoupés (T846, `capucines-commerces.md`) ; façades (T853 ; rue de Marivaux T865 ; paquet v4) ; devantures en cours : 8, 4, 11 et 1 Capucines (T861 à T864) |
-| T801 | `montmartre` | fin du bd des Italiens, carrefour Drouot, bd Montmartre | dessin 1 (T847) ; commerces recoupés (T866, `montmartre-commerces.md`) ; façades en cours (T867) |
+| T801 | `montmartre` | fin du bd des Italiens, carrefour Drouot, bd Montmartre | dessin 1 (T847) ; commerces recoupés (T866, `montmartre-commerces.md`) ; façades en cours (T873) |
 | T802 | `poissonniere` | fin du bd Montmartre, bd Poissonnière | brouillon |
 | T803 | `bonnenouvelle` | grand cinéma, bd de Bonne-Nouvelle | brouillon |
 | T804 | `saintdenis` | portes Saint-Denis et Saint-Martin | brouillon, deux arcs |
