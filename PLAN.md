@@ -25,7 +25,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | doing | builder-visual | B1054, B1055, B1056, B1065, B1041, B1066 in review; left: `louvre.md` rows. Merge once ready (owner) |
+| T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | doing | builder-visual | PR #319 merged, B878, B876, B1041, B1065, B1066 in review; left: `louvre.md` rows. Merge once ready (owner) |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
 | T730 | Clichy ground (`clichy.md`) | review | builder-visual | - |
 | T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | review | builder-visual | T710 |
@@ -46,13 +46,9 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T729 | Opéra : B934, B935 (`garnier.md`) | review | | `garnier` v10, `opera` v12, with PR #302. Left: iPhone, frame time |
 | B1035 | `fayette` v13 rebuilt differs (far views): v14 | todo | | |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
-| B1056 | Passage de l'Horloge et guichets du quai, porte fermée, aux tons du vrai (`louvre` v9, en place). Reste : B1066 ; complet non rebâti (B1041) | review | builder-visual | T580 |
-| B1065 | `raccord` : référence prise au parent si la branche y est déjà, et nommée dans chaque message | review | builder-visual | |
-| B878 | Quays' left bank: stone wall, low quays, 22 boats, varied façades. Limit: `galerie` at 96 % of its triangles | review | builder-visual | T580 |
 | B876 | Saint-Roch in its street (`rohan` v7); column seen from Castiglione since T692; La Foule, Force et Tendresse as original evocations (`carrousel` v7). `louvre.md` | review | builder-visual | Owner: keep the evocations, closer copies, or none? Left: iPhone, frame time, B1072 |
 | B1065 | `raccord` : référence choisie avant de rebâtir, prise avant la fusion de la branche si elle y est déjà, nommée dans chaque message | review | builder-visual | |
-| B878 | Quays' left bank: stone wall, low quays, 22 boats, varied façades; trunks on its 149 trees (`quai` v6, `galerie` v7). Limit: `galerie` at 97 % of its triangles; `louvre` still copies 17 trees without trunks, its next build takes them | review | builder-visual | T580 |
-| B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |
+| B878 | Quays' left bank: stone wall, low quays, 22 boats, varied façades; trunks on its 149 trees (`quai` v6, `galerie` v7). Limit: `galerie` at 97 % of its triangles | review | builder-visual | T580 |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T611–T695 (not T650–T656), T700–T705 | **Champs-Élysées jusqu'à l'Étoile** : en jeu, serveur redéployé le 28 déc. La suite, dans l'ordre : `docs/lieux/champs-reste.md` ; à faire : T612, T615 | todo | | |
@@ -323,8 +319,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B914 | T710: no way to jump to a far place; ask the owner whether a menu "go to" is wanted (2.2 km from `opera`'s gate to the end of rue de Maubeuge) | todo |
 | B1021 | T710: between `opera` and `garnier`, seen from (415 ; 1055) towards 40°, a dark façade slab whose foot is cut on the slant stands in front of the corner building (already there before the merge) | todo |
 | B1027 | T720b: 10 joins of 30 blocked (`PROGRESS.md`): `pepiniere` (-351 ; 1025) a car sticks; `haussmann`, `augustin`, `havre`, `opera`/`garnier`, `louvre` with `rohan`, `carrousel` | todo |
-| B1054 | `vue_lointaine.py` copie les arceaux ; paquet publié déjà bon, `carrousel` non rebâti | review |
-| B1055 | Ligne blanche au sol : bord du ciel reflété des bassins, descendu de 6 cm (`tuileries` v23, `carrousel` v6, `louvre` v9) | review |
 | B1066 | (B1056) `louvre` v10 : rive gauche de `galerie` v7 vue porte fermée, voûtes jointes ; 25 triangles libres. `louvre.md` | review |
 | B1070 | (B1066) même vue : lanternes et statue du pont, passage piéton | todo |
 | B1028 | `havre`→`amsterdam`: far façades at 7–14 m; `pepiniere-sol` (-154 ; 1162): not seen | todo |

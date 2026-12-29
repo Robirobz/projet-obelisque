@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 28 Dec: T580 follow-ups, third batch (PR #318, reviewed): left bank with boats (B878), Horloge passage with its gate closed (B1056), white line at the Tuileries east gate (B1055), hoops in the far view (B1054). The review found trees without trunks (B878), fixed in PR #319. Not run: rendering tests, frame time, iPhone.
 - 28 Dec: second batch of T580 and T710 follow-ups: `carrousel` v5, `carree` v5, `tuileries` v22, `louvre` v8 (B883, B909, B1052), trees near the camera whole or gone (B1051), Maubeuge furniture, racks and far view (B1047, B1049, B1050). PR #317, reviewed: no blocking or medium finding, B1065 left. Not run: rendering tests (`ab` on the Carrousel trees: owner said not needed), iPhone.
 - 28 Dec: T710 and T580 follow-ups (PR #314): rue de Maubeuge « suites », barriers (B882, B883), railings (B886, B1039), tree before the camera (B874), basin rims (B930). Rivoli `ab` under 5 %. T710 reviewed: no blocker, B1047, B1049, B1050 left; Louvre reviewed: no blocker, B1051, B1052 left; `carrousel` v5 in the batch above. Not run: other rendering tests, iPhone.
 - 28 Dec: T728, the database structure changes only with the owner's approval (PR #312): tables alone in `server/schema.ts`, guard `garde-base.mjs` in CI, CODEOWNERS; the two boxes of "main protection" ticked by the owner and read back through GitHub's API (H9). Not seen yet: a contributor's PR actually held; no fresh-eyes review.
@@ -1618,3 +1619,11 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | B1047 | `maubeuge4` far view: fronts cut at the party wall, swapped at 47 m or more, bound back to 35 (`maubeuge.md`) | done |
 | B1049 | Posts keep off future rack spots: `maubeuge4` has 8 racks, 3 bikes; racks in `t710-suites` | done |
 | B1050 | Maubeuge furniture back (1 light, 5 lamps, 9 bins); 10 bollards, 4 cars rightly out | done |
+
+## Backlog fermé le 29 déc. (T580, PR #318)
+
+| ID | Tâche | État | | |
+|---|---|---|---|---|
+| B1056 | Passage de l'Horloge et guichets du quai, porte fermée, aux tons du vrai (`louvre` v9, en place). Reste : B1066 ; complet non rebâti (B1041) | done | builder-visual | T580 |
+| B1054 | `vue_lointaine.py` copie les arceaux ; paquet publié déjà bon, `carrousel` non rebâti | done |
+| B1055 | Ligne blanche au sol : bord du ciel reflété des bassins, descendu de 6 cm (`tuileries` v23, `carrousel` v6, `louvre` v9) | done |
