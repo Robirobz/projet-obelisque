@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 4,
+  "version": 5,
   "constructeur": "esplanade",
   "releve": {
    "bbox": [
@@ -65,6 +65,10 @@
     ]
    ],
    "pas_bornes": 30.0,
+   "blocs_volumes": 1,
+   "mobilier_copies": [
+    "reverbere"
+   ],
    "barrieres_basses": true,
    "bornes_plus": [
     [
@@ -189,5 +193,5 @@
    ]
   }
  },
- "sha256": "ef30d5a8b238e3e6cb395968d26d92c139e871725f31c26318abd0284eed0782"
+ "sha256": "9bf8620598a4dc13c7776b766b31dd6f23575c9125ff4c8dadcde6791cb90af7"
 }
