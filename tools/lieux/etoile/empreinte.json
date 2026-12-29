@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 11,
+  "version": 12,
   "constructeur": "etoile",
   "releve": {
    "bbox": [
@@ -18,6 +18,15 @@
   },
   "style": {
    "sel": 2,
+   "caches": {
+    "voisins": [
+     "georgev"
+    ],
+    "epreuve": [
+     4000,
+     702
+    ]
+   },
    "genre": "boulevard",
    "repere": [
     -1890.0,
@@ -858,5 +867,5 @@
    "arbres_haut": 12.0
   }
  },
- "sha256": "3b6c9ef6ca2646f92fa511fc14c99833127c0bc658e2c5cb250ba001c688f367"
+ "sha256": "9d8e3c02d167d46a1284a0df836a7c897512fb7280c85ebb0dede9a14bb759bf"
 }

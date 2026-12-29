@@ -2,7 +2,7 @@
   "//": "Place de l'Étoile (T615, docs/details-arc.md). Repère : origine à la porte, y vers l'Arc (cap 180°), x vers le nord ; toutes les cotes de `style` y sont.",
   "rang": 23,
   "paquet": {
-    "version": 11,
+    "version": 12,
     "constructeur": "etoile",
     "releve": {
       "bbox": [
@@ -20,6 +20,15 @@
     },
     "style": {
       "sel": 2,
+      "caches": {
+        "voisins": [
+          "georgev"
+        ],
+        "epreuve": [
+          4000,
+          702
+        ]
+      },
       "genre": "boulevard",
       "repere": [
         -1890.0,
