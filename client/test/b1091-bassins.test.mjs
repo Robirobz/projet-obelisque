@@ -1,9 +1,9 @@
 // B1091 : un corps au sec près d'un bassin repart toujours de là où il est (serré entre la margelle et une haie, il glisse le long), sans jamais entrer
 // dans l'eau ni sauter. Même règle à pied, sur tout engin, relevé d'une chute, descendu de voiture ou retombé d'un saut. Les bords de B1084 : t1084.
 import { afterEach, describe, expect, it } from 'vitest';
-import { DEFAULT_WALKER, ecartBassin, fixesPres, makeWalker, stepWalker, WALKER_R } from '@shared/walker';
+import { DEFAULT_WALKER, ecartBassin, makeWalker, stepWalker, WALKER_R } from '@shared/walker';
 import { makePeds, stepKnocked } from '@shared/peds';
-import { fermerZone, ouvrirZone, staticGap, STATICS } from '@shared/world';
+import { fixesPres, fermerZone, ouvrirZone, staticGap, STATICS } from '@shared/world';
 import { dansAire, ZONES } from '@shared/zones';
 import { GENRES } from '@shared/montures';
 import { M_ROULE, makeMonture, pasTrott } from '@shared/trottinette';
