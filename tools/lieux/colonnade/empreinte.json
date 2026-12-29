@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 3,
+  "version": 4,
   "constructeur": "colonnade",
   "releve": {
    "bbox": [
@@ -211,5 +211,5 @@
    ]
   }
  },
- "sha256": "db6986cee7c5203965015be741ea11a5474819461f54aac884dbb9625b58383a"
+ "sha256": "8035486834ebb2fbc790ada7c879ec4859efb64955eade7a05fcb224fb131095"
 }
