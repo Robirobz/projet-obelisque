@@ -1,8 +1,8 @@
 // Personnage à pied : cercle 2D, déplacement direct, collisions avec le décor et les voitures.
 import * as det from './maths';
-import { AIRES, borner, revAires } from './zones';
+import { AIRES, borner, dansAire, revAires } from './zones';
 import { CAR_CIRCLE_OFF, CAR_CIRCLE_R, ecartV, enHauteur, HAUT_AUTO, rayonV, type CarState } from './car';
-import { boxU, boxV, halfX, halfY, revSolides, STATICS, staticZ, turnX, turnY, WORLD, type BoxShape, type SolidShape, type StaticShape } from './world';
+import { boxU, boxV, halfX, halfY, revSolides, STATICS, staticGap, staticZ, turnX, turnY, WORLD, type BoxShape, type SolidShape, type StaticShape } from './world';
 import { estPente, hauteurPente, volAuDessus } from './pentes';
 import { avancerGlisse, type Glisse } from './glisse';
 
@@ -64,6 +64,14 @@ export function horsVoitures(s: WalkerState, cars: readonly CarState[]): void {
 // Repousse un corps hors du décor fixe (monuments, bancs, kiosques…) et annule sa vitesse vers l'obstacle.
 // Utilisé aussi par les corps renversés ou plaqués qui glissent au sol : rien ne traverse le décor.
 export function collideStatics(s: WalkerState): void {
+  const x0 = s.x, y0 = s.y, vx = s.vx, vy = s.vy; bassin = false;
+  pousserHors(s);
+  if (!bassin) return;
+  const e = ecartBassin(s.x, s.y);
+  if (e < COINCE || e < WALKER_R - 0.02 && ecartBassin(x0, y0) <= 0) sortirBassin(s, x0, y0, vx, vy);
+}
+/** La seule poussée des boîtes, sans la sortie des bassins : pour sonder une place (les coins d'une caisse, un point de chute), pas pour un corps. */
+export function pousserHors(s: WalkerState): void {
   // T62b (tests plus rapides) : seuls les objets de la case du corps sont essayés, dans le même ordre ; résultat identique au
   // parcours complet tant que le corps reste à moins de GRID_M de son point de départ, sinon on refait le parcours complet.
   const list = fixesPres(s.x, s.y);
@@ -72,12 +80,54 @@ export function collideStatics(s: WalkerState): void {
   pushStatics(s, list);
   if (Math.abs(s.x - x0) > GRID_M || Math.abs(s.y - y0) > GRID_M) { s.x = x0; s.y = y0; s.vx = vx0; s.vy = vy0; pushStatics(s, null); }
 }
+// B818 : un bassin est rempli de boîtes qui se recouvrent, et la poussée de l'une ramène dans l'autre : un corps arrivé au milieu y restait debout.
+// Qui est encore dans un bassin après la poussée en sort à pied, par le bord le plus proche que rien d'autre ne ferme, quoi que fasse sa commande : la même
+// règle pour le joueur, les autres joueurs, les passants et les corps à terre, puisque tous passent par `collideStatics`.
+const BASSIN = 'zone-bassin';
+/** Pas de sortie (m) à chaque appel, et vitesse (m/s) donnée au corps ; plus loin que LOIN m, il reste où il est. */
+const SORTIE = 0.1, SORTIE_V = 6, LOIN = 40;
+/** Après la poussée : plus près d'une boîte de bassin (m), le corps est coincé dans l'eau. */
+const COINCE = 0.22;
+/** Une boîte de bassin est à portée de la poussée en cours : sans elle, rien de plus n'est calculé. */
+let bassin = false;
+/** Distance (m) à la boîte de bassin la plus proche, 0 dedans ; Infinity s'il n'y en a pas à moins de 2,42 m. */
+export function ecartBassin(x: number, y: number): number {
+  const pres = fixesPres(x, y); let e = Infinity;
+  for (let k = 0, n = pres ? pres.length : STATICS.length; k < n; k++) { const sh = STATICS[pres ? pres[k] : k]; if (sh.tag === BASSIN) e = Math.min(e, staticGap(sh, x, y)); }
+  return e;
+}
+/** En (x, y) : 1 libre, 0 trop près de quelque chose, -1 dans un obstacle qui n'est pas un bassin. */
+function place(x: number, y: number): number {
+  const pres = fixesPres(x, y); let r = 1;
+  for (let k = 0, n = pres ? pres.length : STATICS.length; k < n; k++) {
+    const sh = STATICS[pres ? pres[k] : k], g = staticGap(sh, x, y);
+    if (g < WALKER_R) { if (g <= 0 && sh.tag !== BASSIN) return -1; r = 0; }
+  }
+  return r && !dansAire(x, y, WALKER_R) ? -1 : r;
+}
+/** Cap `k` (seizièmes de tour) depuis (x, y) : distance (m) de la première place libre jusqu'à `max`, Infinity s'il n'y en a pas ou si un obstacle la ferme. */
+function sortieVers(x: number, y: number, k: number, max: number): number {
+  const c = det.cos(k * Math.PI / 8), n = det.sin(k * Math.PI / 8);
+  for (let d = 0.25; d <= max; d += 0.25) { const p = place(x + c * d, y + n * d); if (p) return p > 0 ? d : Infinity; }
+  return Infinity;
+}
+/** (x0, y0) et (vx, vy) : là où il était et comment il allait avant la poussée. */
+function sortirBassin(s: WalkerState, x0: number, y0: number, vx: number, vy: number): void {
+  // déjà en route : il garde son cap, sauf si un autre bord est plus proche de 6 m ; sinon il hésiterait sans fin entre deux bords
+  let k = -1, d = LOIN;
+  if (det.hypot(vx, vy) > 4) { const q = Math.round(det.atan2(vy, vx) * 8 / Math.PI) & 15, e = sortieVers(x0, y0, q, LOIN); if (e <= LOIN) { k = q; d = e - 6; } }
+  for (let q = 0; q < 16; q++) { const e = sortieVers(x0, y0, q, d - 0.25); if (e < d) { d = e; k = q; } }
+  if (k < 0) return;
+  const c = det.cos(k * Math.PI / 8), n = det.sin(k * Math.PI / 8);
+  s.x = x0 + c * SORTIE; s.y = y0 + n * SORTIE; s.vx = c * SORTIE_V; s.vy = n * SORTIE_V;
+}
 function pushStatics(s: WalkerState, list: readonly number[] | null): void {
   const n = list ? list.length : STATICS.length;
   for (let k = 0; k < n; k++) {
     const sh = STATICS[list ? list[k] : k];
     if (s.z !== undefined && (estPente(sh.tag) || s.vol === true && volAuDessus(s.z, (sh as Partial<SolidShape>).z ?? staticZ(sh)))) continue;
     // rejet rapide, sans effet sur le résultat : au-delà de cette marge, la poussée ci-dessous ne ferait rien
+    if (sh.tag === BASSIN) bassin = true;
     if (sh.kind === 'circle') { const rr = sh.r + WALKER_R + 1e-6; if (Math.abs(s.x - sh.x) > rr || Math.abs(s.y - sh.y) > rr) continue; pushFromCircle(s, sh.x, sh.y, sh.r); }
     else if (sh.ca !== undefined) pushFromTurned(s, sh);
     else {

@@ -435,5 +435,6 @@ class Feuillage(Maille):
         k = 16; R = rayon + 12
         for i in range(k):
             p = [(centre[0] + R * math.cos(q * 2 * math.pi / k), centre[1] + R * math.sin(q * 2 * math.pi / k)) for q in (i, i + 1)]; m = (centre[0] - (p[0][0] + p[1][0]) / 2, centre[1] - (p[0][1] + p[1][1]) / 2, 0)
-            for z0, z1, c0, c1 in ((0.0, -14.0, [0.62, 0.78, 0.98], [0.36, 0.56, 0.9]), (-14.0, -90.0, [0.36, 0.56, 0.9], [0.12, 0.26, 0.6])):
+            # B1055 : son bord haut à 6 cm sous le sol ; au ras du sol, il y perçait en pointillé clair autour du bassin
+            for z0, z1, c0, c1 in ((-0.0625, -14.0, [0.62, 0.78, 0.98], [0.36, 0.56, 0.9]), (-14.0, -90.0, [0.36, 0.56, 0.9], [0.12, 0.26, 0.6])):
                 self.face([(*p[0], z0), (*p[1], z0), (*p[1], z1), (*p[0], z1)], m, uv=[t] * 4, color=[c0, c0, c1, c1])

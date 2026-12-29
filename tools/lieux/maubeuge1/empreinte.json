@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 11,
+  "version": 12,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -428,6 +428,7 @@
     ]
    ],
    "profil": {
+    "mot_bus": true,
     "de": 62,
     "a": 346,
     "x": -26.6,
@@ -1884,7 +1885,7 @@
     ]
    ],
    "terrasses": 0,
-   "voisines_distinctes": true,
+   "voisines_distinctes": "fronts",
    "rdc_sobre": true,
    "variantes": true,
    "angles_arrondis": true,
@@ -1982,5 +1983,5 @@
    ]
   }
  },
- "sha256": "9c3fe816fffe9da79b290eb97d94007211118027378b57b0c6e3788186e6c3b4"
+ "sha256": "9971e2e05e39359a8f496846c96b52223101b5d001c1d708f40cf8e715a6c68d"
 }

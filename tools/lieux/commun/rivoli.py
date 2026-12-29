@@ -12,6 +12,7 @@ import jeanne as JE
 import mobilier_rivoli as MO
 import raccord as RA
 import rue_arcades as RU
+import saint_roch as ROCH
 import sol_lieu as SL
 import sol_rue as SR
 import vue_lointaine as VL
@@ -42,7 +43,7 @@ REFUGES = {'rivoli': [-347.0, -264.5, -155.0, 8.0], 'rohan': [8.0, 71.0, 152.0, 
 BARRIERES_RUE = -5.95
 PASSE = 1.0                                                                  # T692 : le rang ouest de Castiglione file jusque-là passé la porte de `vendome` (m)
 CASTIGLIONE = (-174.9, -152.5)                                                # T692 : la rue qui monte à la porte de `vendome`
-PROFONDES = {(-174.9, -152.5): 0.144, (156.0, 168.0): 0.0}                     # Castiglione et Saint-Roch : leur biais vers l'est
+PROFONDES, SAINT_ROCH = {(-174.9, -152.5): 0.144}, (156.0, 168.0)              # Castiglione et son biais vers l'est ; Saint-Roch a son module (B876)
 
 
 def construire(nom, fiche):
@@ -153,7 +154,7 @@ class Rivoli:
         rues = [(-428.6, -419.8), (-357.6, -347.8), (-279.4, -267.3), (-174.9, -152.5), (-9.6, 0.4)] if self.ouest else [(-9.6, 0.4), (55.0, 65.5), (156.0, 168.0), (217.2, 229.8), (350.1, 372.3), (470.6, 491.5)]
         for a, b in rues:                                                    # deux enfilades se prolongent jusqu'aux îlots du lointain
             if self.ouest and (a, b) == CASTIGLIONE: self.castiglione(a, b, PROFONDES[a, b])
-            elif (a, b) in PROFONDES: g = PROFONDES[a, b]; P.rue_profonde(a, b, g, -36.0, -120.0); self.F.plan([(-36, a, 0.0), (-36, b, 0.0), (-120, b + 84 * g, 0.0), (-120, a + 84 * g, 0.0)], SR.ENROBE, (0, 0, 1))
+            elif (a, b) == SAINT_ROCH: ROCH.SaintRoch(P, self.rl).poser(a, b, self.F.plan, SR.ENROBE, TROTTOIR)
             else: P.fond_de_rue(RU.Pan((-36.2, a - 0.3), (-36.2, b + 0.3)))
         if self.ouest:
             # mur de la terrasse des Feuillants au coin de la place, au devant de celui du lointain

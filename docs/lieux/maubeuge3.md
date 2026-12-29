@@ -118,3 +118,8 @@ Poteaux à 0,95 m ; rangées garées remises sur la chaussée (neuf voitures dé
 ## Mobilier remis, fronts au mitoyen (B1050, B1047, 28 déc., paquet v11)
 
 Revenus : le feu de (1272,2 ; 2420,1), six corbeilles, deux réverbères (9 feux, 13 corbeilles, 27 réverbères, comme avant T710). Ils tombaient à cause des chaînes de potelets posées 0,55 m au-delà de l'aire, où personne ne marche. Un arceau de plus (8). Restent ôtées : deux bornes, trois voitures en bout de rang. À l'ouest de la porte de `maubeuge4`, l'immeuble qui va jusqu'à 0,5 m après la porte est maintenant entier ici (`fronts_net`), et les six potelets de fermeture qu'il recouvre ont disparu. Causes et règle : `maubeuge.md`, « Restes ».
+
+## T710, suites : plaque, « BUS », maisons distinctes (B950, B960, 29 déc., paquet v12)
+
+- **N° 75, ManPro** : plaque de laiton lisse au bout du mur, comme au n° 45 de `maubeuge2` ; vue depuis la chaussée.
+- **« BUS »** peint six fois dans le couloir ; `voisines_distinctes` "fronts" : plus deux maisons de même dessin qui se touchent. Non regardé : la nuit, iPhone, temps d'image.

@@ -17,6 +17,7 @@ import moncey as MC
 import grand_magasin as GM
 import oeuvres as OE
 import plan_lieu as PLN
+import plaque_mur as PM
 import sol_lieu as SL
 import vitrage as VT
 import volumes as VO
@@ -209,6 +210,8 @@ class Croisee(B.Brouillon):
     def _place(self, q, cible=None): return Repere(cible or self.F, q['x'], q['y'], math.radians(q.get('cap', 0.0)), self.solide)
 
     def p_impasse(self, q): IM.poser(self, q)
+
+    def p_plaques(self, q): PM.poser(self, q)
 
     def p_passerelle(self, q): GA.passerelle_fer(self.V, q)
 

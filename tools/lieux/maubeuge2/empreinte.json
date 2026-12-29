@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 11,
+  "version": 12,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -286,6 +286,7 @@
     ]
    ],
    "profil": {
+    "mot_bus": true,
     "de": 8,
     "a": 362,
     "axe": [
@@ -1648,6 +1649,17 @@
    ],
    "pieces": [
     {
+     "genre": "plaques",
+     "liste": [
+      [
+       18.84,
+       287.05,
+       -101.4,
+       "laiton"
+      ]
+     ]
+    },
+    {
      "genre": "impasse",
      "autos": [
       [
@@ -1809,5 +1821,5 @@
    ]
   }
  },
- "sha256": "98f9b3d5f9933416907cd3d8968853e58e9dc861b61fd4f9314395f79c1f9fb2"
+ "sha256": "e41dbeade489580adc591a01ec7dcf05250fd25fd6e59e8003a6c2e3d559d6bc"
 }
