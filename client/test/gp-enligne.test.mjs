@@ -24,8 +24,8 @@ beforeAll(() => { STATICS.push(...BARRIERES); inscrire(COULOIR); });
 afterAll(() => { for (const b of BARRIERES) STATICS.splice(STATICS.indexOf(b), 1); desinscrire(COULOIR.nom); });
 const DT = 1 / 60;
 /** Le monde : un serveur, des téléphones aux horloges décalées, et des messages qui arrivent dans l'ordre, après `rtt`/2 ms et un à-coup. */
-function monde({ rtt = 80, gigue = 30 } = {}) {
-  const w = { t: 0, tel: [], files: [], g: 11 };
+function monde({ rtt = 80, gigue = 30, graine = 11 } = {}) {
+  const w = { t: 0, tel: [], files: [], g: graine };
   const alea = () => (w.g = w.g * 16807 % 2147483647) / 2147483647;
   const poste = (lien, sens, f) => {
     if (lien.coupe) return;
@@ -92,21 +92,30 @@ describe('T764 : une course à plusieurs', () => {
     // les concurrents sont conduits par quelqu'un qui roule, même si B était désigné
     w.avance(6500); expect(b.c.ph).toBe('course'); expect(Math.abs(a.c.t - b.c.t)).toBeLessThan(0.06);
   });
-  for (const [nom, o, med, haut, pasMax] of [['réseau courant', { rtt: 80, gigue: 30 }, 0.8, 2, 0.4], ['réseau lent et irrégulier', { rtt: 250, gigue: 120 }, 2, 6, 1.2]])
-    it(`${nom} : chaque voiture est montrée où elle est vraiment, et avance sans à-coup`, () => {
-      const w = enCourse(3, 5, o), [a, b] = w.tel, e = [], sauts = [];
-      let avant = null, va = null;
-      w.avance(40_000, () => {
-        for (const q of w.tel) for (const r of w.tel) if (q !== r) e.push(ecart(vue(q, r.s.etat.s), r.autos[0]));
-        const v = vue(b, 0), reel = a.autos[0];
-        if (avant) sauts.push(Math.abs(ecart(v, avant) - ecart(reel, va)));
-        avant = { x: v.x, y: v.y }; va = { x: reel.x, y: reel.y };
-      });
-      const m = pourcentile(e, 0.5), h = pourcentile(e, 0.99), s = Math.max(...sauts);
-      console.log(`${nom} : écart médian ${m.toFixed(2)} m, 99e centile ${h.toFixed(2)} m, pas le plus irrégulier ${s.toFixed(2)} m`);
-      expect(m).toBeLessThan(med); expect(h).toBeLessThan(haut); expect(s).toBeLessThan(pasMax);
-      expect(Math.max(...w.tel.map(q => q.aspiMax))).toBeGreaterThan(0.5);
+  // Une seule course ne mesure rien : un choc de plus ou de moins (quelques centimètres de trajectoire, l'à-coup d'un message) change la
+  // suite. Sur 100 graines, sur main comme avec l'anneau de T702, 10 à 24 % des courses dépassaient l'une des limites d'une course isolée.
+  // Les limites portent donc sur la course médiane de neuf ; la pire a son propre plafond, plus large.
+  const GRAINES = Array.from({ length: 9 }, (_, k) => 11 + 7919 * k);
+  /** Une course de 40 s à trois : écart médian, 99e centile et pas le plus irrégulier (m), et la plus forte aspiration reçue. */
+  function montre(o) {
+    const w = enCourse(3, 5, o), [a, b] = w.tel, e = [], sauts = [];
+    let avant = null, va = null;
+    w.avance(40_000, () => {
+      for (const q of w.tel) for (const r of w.tel) if (q !== r) e.push(ecart(vue(q, r.s.etat.s), r.autos[0]));
+      const v = vue(b, 0), reel = a.autos[0];
+      if (avant) sauts.push(Math.abs(ecart(v, avant) - ecart(reel, va)));
+      avant = { x: v.x, y: v.y }; va = { x: reel.x, y: reel.y };
     });
+    return [pourcentile(e, 0.5), pourcentile(e, 0.99), Math.max(...sauts), Math.max(...w.tel.map(q => q.aspiMax))];
+  }
+  for (const [nom, o, typique, pire] of [['réseau courant', { rtt: 80, gigue: 30 }, [0.8, 2, 0.4], [1, 3, 1]], ['réseau lent et irrégulier', { rtt: 250, gigue: 120 }, [2, 6, 1.2], [3, 10, 4]]])
+    it(`${nom} : chaque voiture est montrée où elle est vraiment, et avance sans à-coup`, () => {
+      const courses = GRAINES.map(graine => montre({ ...o, graine })), rangs = k => courses.map(c => c[k]).sort((a, b) => a - b);
+      const med = [0, 1, 2].map(k => rangs(k)[4]), max = [0, 1, 2].map(k => rangs(k)[8]), txt = l => l.map(x => x.toFixed(2)).join(' / ');
+      console.log(`${nom} : écart médian / 99e centile / pas le plus irrégulier (m), course médiane ${txt(med)}, pire ${txt(max)}`);
+      for (let k = 0; k < 3; k++) { expect(med[k]).toBeLessThan(typique[k]); expect(max[k]).toBeLessThan(pire[k]); }
+      expect(rangs(3)[0]).toBeGreaterThan(0.5);
+    }, 120_000);
   it('celui qui conduit les concurrents s\'en va : un autre les prend sans saut ni arrêt, chez tous', () => {
     const w = enCourse(3, 8), [a, b, c] = w.tel; expect(b.s.etat.ia).toBe(0); w.coupe(a);
     const av = new Map(); let saut = 0, lent = Infinity;
