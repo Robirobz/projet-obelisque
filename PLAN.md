@@ -26,8 +26,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T733 | Grand Prix by a site cabin on the Champs-Élysées (owner, 28 Dec) | review | builder-gameplay | Solo, 7 AI cars (`jeu.md`); circuit redone by T734, T735. Left: online (B1063), render tests (B1064). |
-| T734 | Grand Prix sur les Champs-Élysées, monoplaces, attente à damier | review | builder-gameplay | 8 monoplaces, 3 tours, carte à damier et cinq feux ; circuit refait par T735. Mémoire non mesurée. |
-| T735 | Grand Prix : le décor des lieux pendant toute la course (fini le sol blanc) et un circuit à vrais virages (owner, 29 déc.) | review | builder-visual | Blanc : paquets `zones/*.txt` absents, la course partait quand même au bout de 45 s ; elle attend ses 4 lieux et les redemande. Piste 2 867 m, 40 virages, épingle de 222°, plus longue droite 185 m (363 avant) ; arbres et mobilier retirés du couloir pendant la course. 42 à 76 appels, 58 à 125 k triangles aux 11 poses vues. Reste : temps d'image non mesuré, essais de rendu non lancés. |
+| T734 | Grand Prix sur les Champs-Élysées, monoplaces, attente à damier | review | builder-gameplay | 8 monoplaces, 3 tours, carte à damier et cinq feux ; circuit refait par T735. |
+| T735 | Grand Prix : décor présent toute la course (fini le sol blanc), circuit à vrais virages (owner, 29 déc.) | review | builder-visual | Blanc : paquets `zones/*.txt` absents, la course partait quand même au bout de 45 s ; elle attend ses 4 lieux et les redemande. Piste 2 867 m, 40 virages, épingle de 222°, plus longue droite 185 m (363 avant) ; arbres et mobilier retirés du couloir pendant la course. 76 appels au plus. Reste : temps d'image, essais de rendu. |
 | T741 | HD shop fronts: inside shared by trade, downloaded once (owner, 29 Dec; `devantures-hd.md`) | todo | builder-devanture | T736 |
 | T742 | HD bakery base: Paulo of `malesherbes`, then another bakery; outside per address | todo | builder-devanture | T741 |
 | T743 | HD shop fronts: unlit inside at identical picture, then frame time | todo | builder-devanture | T737 |
