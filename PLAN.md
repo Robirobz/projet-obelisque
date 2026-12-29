@@ -27,7 +27,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|---|---|
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | doing | builder-visual | Owner's go 28 Dec; merge once ready (owner) |
 | T732 | Godot no. 8 (`vignon.md`, v13): look approved; left: iPhone | review | builder-visual | - |
-| T746 | Shop fronts, the method (`devantures.md`): T746 `qui_est_la.py`, T747 `numeros/`, T748 `planche_aveugle.py`. No number drawn without the owner's go | doing | builder-gameplay | - |
+| T746 | Shop front method (`devantures.md`): T746 `qui_est_la.py`, T747 `numeros/`, T748 `planche_aveugle.py`. No number drawn without the owner's go | doing | builder-gameplay | - |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
 | T730 | Clichy ground (`clichy.md`) | review | builder-visual | - |
 | T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | review | builder-visual | T710 |
@@ -84,7 +84,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B741 | After T392: give the zones' trees a chosen look (`poserAllure`) and redraw the baked tree shadows on the new outlines |
 | B531 | Found in T250: the railing of the east garden gate (by the Tuileries terrace wall, another mesh than the west fence of `bords.ts`) still has fat matte-yellow pyramid tips; give it the slender gilded spearheads of T250 (`GRILLE`) |
 | B283 | After T111: the loggia glass mask (1024 × 512) could be stored at half width (about −1.4 MB of GPU memory) if soft glass edges on the pavilions hold up close; each pavilion flank repeats one bay variant three times. |
-| B249 | Climbing (T56c): relay the path length and the edge's normal with a gesture (the pose assumes 1.1 m; hands sit off the edge line on oblique approaches). Also the post's centre and radius (`px`, `py`, `pr`, `b`): a relayed leapfrog is drawn as a one-hand vault. |
+| B249 | Climbing (T56c): relay the path length and the edge's normal with a gesture (the pose assumes 1.1 m). Also the post's centre and radius (`px`, `py`, `pr`, `b`): a relayed leapfrog is drawn as a one-hand vault. |
 | B492 | Server (T221, B247): gestures between two people on top. `server/index.ts`: feet within 0.35 m of each other (`memeNiveau`) instead of `low`, height carried in `take`, `npc`, `guard`; then lift the online limits (`niveauDistant`, `findTake`, `npcTarget`) and send the friend message from a top. Detail: `PLAN-archive.md` |
 | B362 | After T146: within 0.3 m of a kerb the standing height is a ramp (`groundSmooth`), so soles float or sink by 2.5 to 7 cm there; seen in close-up only. Fix: a step up in time or a height per foot. Detail: `PLAN-archive.md` |
 | B2 | Battle-royale style mode, the owner's second gameplay option after free roam |
