@@ -39,9 +39,9 @@ Pierre du pont et des colonnes `#d8d2c2`, pierre salie en pied `#9a907c`, mur de
 - **Sol et tablier à fournir par le lieu** : `remplace` éteint `pont-loin`, `bourbon-loin`, `bourbon-massifs`, `esplanade-loin` ; derrière, il n'y a que le socle nu. Le tablier doit rester **exactement à la hauteur actuelle** : les voitures du trafic y roulent encore.
 - Trafic : la file 0 passe sur le pont en x = ±5 et saute à y ≈ −302 (`LANE_END`), soit au milieu du pont, dans l'aire (B1175). Lu dans `shared/world.ts`, pas vu en jeu.
 - Porte ouest vers `esplanade` : vers (−262 ; −450), à garder dégagée ; rien d'ouvert. L'aire du quai va jusqu'à x ≈ −272.
-- Réserve pour ce raccord : 4 000 triangles, 6 appels, 62 Ko. Après l'étape 2 : 1 093 708 octets (52 %), 21 859 triangles au pire, 21 appels, textures 17,9 Mio (75 %).
+- Réserve pour ce raccord : 4 000 triangles, 6 appels, 62 Ko. Après l'étape 3 : 1 276 540 octets (61 %), 29 550 triangles au pire, 24 appels, textures 19,3 Mio (80 %).
 - Commerces : aucun sur les fronts de l'aire. Le bar flottant Rosa Bonheur (−266 ; −395), indépendant, se verra du quai.
-- Droits, « Silhouettes génériques » (propriétaire, 29 déc.) : Albert Ier (Armand Martial, † 1960), monument Briand (Landowski † 1961, Bouchard † 1960), « La sphère des droits de l'homme » (Walter De Maria † 2013), « Promesse de Bonheur » (M. Papa Rostkowska † 2008). Un volume simple à leur place, sans copier l'œuvre : ni pose, ni visage, ni détail reconnaissable. À dessiner à l'étape 3 (`notables.json`, champ `droits`).
+- Droits, « Silhouettes génériques » (propriétaire, 29 déc.) : Albert Ier (Armand Martial, † 1960), monument Briand (Landowski † 1961, Bouchard † 1960), « La sphère des droits de l'homme » (Walter De Maria † 2013), « Promesse de Bonheur » (M. Papa Rostkowska † 2008). Un volume simple à leur place, sans copier l'œuvre : ni pose, ni visage, ni détail reconnaissable. Dessinées à l'étape 3 (`notables.json`, champ `droits`).
 - Bords du cadre (T783) : aucune façade de bout de rue au-dessus du fleuve, qui compte comme bâti (`p.bati`) ; elles barraient `quai` et `champs` (T715).
 
 ## Dessiné à l'étape 1 (T783, 29 déc.)
@@ -52,9 +52,9 @@ Tout est dans `tools/lieux/commun/bourbon.py` ; l'aire est écrite à la main da
 - **Hauteurs resserrées** : l'eau de la place est à −2,6 m (environ 6 m en vrai). Naissance des arches à −2,35, clef à −0,55, port à −1,9. Les arches sont donc plus plates qu'en vrai.
 - **Seine** : celle de la place, plus une nappe de même matière au sud-ouest, où la vraie rive s'écarte. `pont-loin` caché retire aussi le coin de sol lointain qui la couvrait (`decor.md`, « The far south in named pieces »).
 - **Palais et hôtels** : volumes, toits, perron de 30 marches, douze fûts lisses, entablement et fronton nus, en pierre lisse (`vcFlatP`) ; pont, quais et grilles en pierre appareillée (`t111-quai`).
-- **Socles nus** des quatre statues assises entre les grilles, aux places OSM.
+- **Socles** des quatre statues assises entre les grilles, aux places OSM.
 - **Photos** : aucune nouvelle vue. Commons a répondu 429 à chaque essai du 29 déc. ; les cotes « estime » restent donc des estimations.
-- **Reste** : étape 3, chapiteaux, frise, fronton, statues, silhouettes génériques ; étape 4, arbres (ceux du brouillon sont restés), mobilier, bateaux du port, drapeaux.
+- **Reste** : étape 4, arbres (ceux du brouillon sont restés), mobilier, bateaux et drapeaux du port.
 
 ## Dessiné à l'étape 2 : les façades (T783, 29 déc.)
 
@@ -78,7 +78,23 @@ Mesuré : 1 093 708 octets, 21 859 triangles au pire, 21 appels, textures 17,9 M
 
 Limites : ni les marches ni les deux sphinx de Lassay ; sa grille est dessinée sans photo ; niches du ministère peintes, pas sculptées ; bas-reliefs des murs pleins évoqués, pas copiés ; iPhone et temps d'image non vérifiés.
 
+## Dessiné à l'étape 3 : le portique et ses sculptures (T783, 29 déc.)
+
+Fichiers : `commun/bourbon_portique.py` (géométrie), `commun/bourbon_sculpture.py` (feuille peinte 512 × 512), `commun/figures_bourbon.py` (les six statues, modelées puis rangées dans `commun/figures/bourbon-*.json` ; données MPFB2 dans `MPFB_DATA`). Essai : `client/test/t783-portique.test.mjs`.
+
+Vu : French Moments (cinq photos, dont deux du fronton nord) ; site de l'Assemblée, « Le Palais Bourbon, un palais pour la démocratie » (PDF, colonnade de jour, en contre-plongée et de nuit) et maquette de la façade nord (dessin au trait). **Pas vu de près** : les quatre statues assises, Thémis, Athéna, les deux bas-reliefs. Leur dessin vient des textes et reste à l'estime.
+
+- **Colonnes** : fût de 1,49 à 1,29 m, galbé, douze pans ; cannelures peintes ; chapiteau en deux étages évasé vers les angles du tailloir. L'entraxe suit le relevé.
+- **Entablement et fronton** : architrave 18,1 m, frise 19 à 19,9, corniche à 20,6 en saillie de 0,75, faîte à 27,4. Le relief est peint, façade à l'ombre toute la journée ; corniches et modillons sont en volume. Table aux lettres dorées au milieu, large de trois modules (10,35 m).
+- **Fond** : mur 4 m derrière les colonnes, cinq portes, grecque, onze caissons au plafond.
+- **Bas-reliefs** : 7,4 × 2,9 m ; à l'ouest Prométhée, à l'est l'Instruction publique (côtés déduits du texte).
+- **Statues** : un seul modèle pour les six (`z-statue`), léger au-delà de 62 m du point (0,7 ; −384), donc à plus de 25 m de la plus proche. Modèle réduit au quart et agrandi par sa pose : le bois de la place, dont le matériau dérive, plie ce qui dépasse 3 m. Modelé peint dans les sommets ; visages sans traits.
+- **Œuvres protégées** : pavés nus à la place d'Albert Ier, de Briand, de « Promesse de Bonheur » et de « La sphère ». Les deux dernières, dans les cours, sont retirées par `caches.py` : invisibles d'où l'on marche.
+- **Drapeaux** : faîte, et cinq mâts à l'est, tricolore et bleu uni en alternance (estime ; pas d'étoiles).
+- Aucun programme de shader nouveau. Limites : pas de personnages en relief au fronton, angles du fronton peu remplis ; drapeaux immobiles ; iPhone et temps d'image non vérifiés.
+
 ## Backlog
 
 - B1175 : T781 : sur le pont, la file 0 saute à y ≈ −302 (`LANE_END`), au milieu de l'aire de `bourbon` : les voitures y apparaissent et disparaissent ; à traiter avant d'ouvrir le lieu (T783 ou T788).
 - B1177 : T782 : halos et flaques de nuit des lampadaires du pont de la Concorde (`lampesPont`) ne se replient pas avec `pont-loin` : à faire si `bourbon` ouvre la nuit.
+- B1183 : à l'ouverture d'`esplanade`, relancer `caches.py bourbon` puis `lieu.py bourbon`, sinon des trous se voient.

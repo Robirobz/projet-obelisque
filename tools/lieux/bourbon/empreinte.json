@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 4,
+  "version": 5,
   "constructeur": "bourbon",
   "releve": {
    "bbox": [
@@ -148,5 +148,5 @@
    "creux_baies": 0.36
   }
  },
- "sha256": "ce02e92df0cec6924db0d7f5eb452394b9893e16abf7a1af218656f68fab4185"
+ "sha256": "36d873701037c94f57170df8567339d0219f8b5df11b6ac31cb3905b2a3b572b"
 }

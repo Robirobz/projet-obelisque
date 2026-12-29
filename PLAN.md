@@ -23,7 +23,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T783 | **`bourbon`** : 1 volumes, 2 façades, 3 colonnade, 4 arbres | doing | builder-visual | 1 et 2 faites, 3 en cours (`docs/details-bourbon.md`) |
+| T783 | **`bourbon`** : 1 volumes, 2 façades, 3 colonnade, 4 arbres | review | builder-visual | 1 à 3 faites, reste 4 (`docs/details-bourbon.md`) |
 | T785 | **`esplanade`** : 1 volumes, 2 façades, 3 édifices, 4 arbres | doing | builder-visual | 1 faite, 2 en cours (`docs/details-esplanade.md`) |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
@@ -53,7 +53,7 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 
 | Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
 |---|---|---|---|---|
-| rue:bourbon | `claude/eloquent-hopper-iaxbkq` | 50 % (T783, étape 2 sur 4 faite) | porte sud de la place, rang 1 (0 ; −170), puis (−262 ; −450) vers `esplanade` ; y −170 à −480 | `rive-loin`, `sud`, `notables-loin`, `lointain` |
+| rue:bourbon | `claude/eloquent-hopper-iaxbkq` | 75 % (T783, étape 3 sur 4 faite) | porte sud de la place, rang 1 (0 ; −170), puis (−262 ; −450) vers `esplanade` ; y −170 à −480 | `rive-loin`, `sud`, `notables-loin`, `lointain` |
 | rue:esplanade | `claude/eloquent-hopper-iaxbkq` | 35 % (T785, étape 1 faite) | (−262 ; −450) depuis `bourbon`, puis (−196 ; −975) vers `invalides` ; de Fabert à Constantine | vue de `champs` (pont Alexandre III) |
 | rue:invalides | `claude/eloquent-hopper-iaxbkq` | 10 % | (−196 ; −975), jusqu'au dôme | `dome-loin` |
 | rue:capucines | `claude/peaceful-carson-rl6lf8` | dessin 1 fait | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
