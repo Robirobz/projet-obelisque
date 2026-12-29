@@ -9783,3 +9783,10 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - `salle` tournait sans fin quand un tour de mur tombait à 1e-16 près sur la fin du papier peint : corrigé, le reste nul passe à la reprise suivante.
 - Vu de près, corrigé : jour entre le plateau de la table basse et son chant, veine rayonnante du marbre (`disque`, en lames parallèles), arceaux du chariot anguleux, fleurs des rameaux toutes carrées, tableaux de côté cachés derrière le mur (il est à 6 cm du bord).
 - Sonde de T850 passée : rien ne se traverse, sièges tournés vers leur table, dans les deux démonstrations et la boutique modèle. Pièces `-soleil` pas vues sur une façade au soleil.
+## T843 : l'intérieur partagé de l'épicerie, du primeur et du bio (29 déc.)
+
+- `fruits_peints.py` : quinze espèces peintes par le code (fruits ronds ou en fil, peau, lumière) ; la même image sert à la nappe du tas et aux fruits en volume posés dessus, donc pas de raccord de couleur.
+- `metier_epicerie.py` : 37 pièces, 10 182 triangles, 380 280 octets, atlas 704 × 672 (2,56 Mio). `metier_cafe.salle` reçoit `peints` (le mur d'un autre métier) ; paquet du café refait à part : octet pour octet le même.
+- Premier jet à 8 886 triangles dedans pour 10,6 m et 459 616 octets. Boîtes et bocaux en moins de pans, dos des bouteilles et des petits fromages, puis moins de pièces dans la boutique de démonstration.
+- Corrigé après photos de près : ardoises de prix à moitié dans le bois des cageots, pommes qui sortaient de la corbeille, champignons trop blancs et réguliers, grappes qui traversaient le cageot voisin (vues par la sonde de T850), murs de côté nus (`cotes`), jambons devant la carte, balance sans pied.
+- Non vu : façade au soleil, recette de supérette, iPhone.
