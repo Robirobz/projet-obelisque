@@ -45,7 +45,7 @@ Les repères de `rondpoint`, `elysees`, `georgev` et `etoile` ont été dessiné
 
 - **Bassins [V]** (deux dates) : sur chaque bassin, un faisceau de fins mâts, plus haut que les lampadaires voisins ; aucune gerbe blanche visible. **Jeu** (T630) : grandes gerbes blanches. **Correction** : mâts fins, eau discrète. Rotation et ruissellement [S]. **Moyen.**
 - **Sol et arbres [V]** : au bord de l'avenue, les arbres sont taillés en bloc carré ; dessous, un sol sablé beige et une allée de dalles grises. **Jeu** : pelouse vert vif partout, arbres en boule. **Correction** : sol sablé sous les arbres, pelouse seulement plus loin [S]. **Moyen.**
-- **Théâtre : aucune photo utilisable** (caché par les arbres à 95 m, aucune vue plus proche). Rotonde du jeu non comparée.
+- **Théâtre, aile ouest [V]** (T701, une photo Panoramax, angle sud-ouest) : enduit crème, socle, deux niveaux de fenêtres droites tous les 3,2 m environ, encadrement blanc mouluré et appui, petite corniche sur deux consoles au-dessus de celles du rez-de-chaussée, chaînes blanches aux angles. **Jeu** : refait ainsi. Rotonde et entrée sans photo : cadres des baies cintrées par estimation [S].
 
 ## 6. Avenue Foch
 

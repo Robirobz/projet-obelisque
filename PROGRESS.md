@@ -9485,3 +9485,12 @@ Propriétaire : « réduire le temps à moins de 2 minutes, si c'est possible »
 - **Vérité observée** : 342 essais lancés un à un sous `strace`, 46 826 lectures de fichiers suivis : après correction (motifs `**/` et `{a,b}`, dossier du fichier lui-même, fichiers nommés dans un JSON, `../nom.json`), aucune absente du graphe. Les essais de plus de 30 s n'ont pas été tracés.
 - **Passages rouges** : 22 passages de PR en échec, 36 essais rouges, 35 auraient été retenus. Le 36e (`file-joueur`, passage 51900290997) est un dépassement de délai de 60 s sur une PR qui ne changeait que du décor.
 - **Restes** : la limite de 20 travaux simultanés du compte gratuit n'est pas vérifiée (documentation GitHub inaccessible d'ici). Piste si le propriétaire veut mieux : ne plus traiter comme une suppression un paquet de lieu renuméroté (16 PR sur 40), et couper `la-haut`, `t573`, `t550-portes`, `t352` (150 à 214 s).
+
+## T701 — Rond-Point : arbres en rideaux, haie du bord nord, baies du théâtre (29 déc.)
+
+- **Paquet v14** : 2 092 212 → 2 081 332 octets (1 563 687 → 1 555 375 téléchargés), 56 063 → 57 229 triangles au pire, 42 appels et 21,2 Mio de textures inchangés. Le premier jet dépassait (2 154 820 octets, 63 397 triangles) : feuilles de haie du seul côté du joueur, `caches.py` relancé (1 498 triangles jamais vus ôtés), un arbre de jardin tous les 17 m.
+- **Arbres** : `rondpoint_allees.py` trie les arbres du relevé en rangs de l'avenue (bande de 56 m) et en jardin ; `Brouillon.en_rang` (toujours vrai ailleurs) dit lesquels sont taillés. `georgev`, seul autre lieu essayé, rebâti avec et sans ce crochet : mêmes octets. Un arbre du seuil de `champs` était dessiné sans solide (`marche-corps` l'a trouvé) : ôté.
+- **Haie** : cause vue sur capture, un bac gris comme les dalles sous une bande verte. Trait noir au sol sous le bout effacé par la caméra : parti en ôtant le fond du cœur et en remontant ses faces intérieures, ensemble, cause non isolée.
+- **Théâtre** : aile d'après une photo Panoramax (non commise) ; rotonde et entrée par estimation.
+- **Essai** `t701-allees` : 4 sur 4 en échec sur la v13 (trou de 180 m dans les rangs, 45 troncs, haie absente, 0 vitrage), 4 sur 4 bons sur la v14.
+- **Reste** : l'image du Rond-Point dans `champs` et `elysees` est l'ancienne ; feuilles de la haie un peu grosses de près ; arbres du lointain en boules. Non mesurés : temps d'image, iPhone, nuit.

@@ -529,6 +529,10 @@ class Brouillon:
             if p.lire(jouable, x, y): self.solide(x, y, 0.3, 0.3, 'zone-arbre', 3.0)
             self.prendre(x, y, 0.45)
 
+    def en_rang(self, x, y):
+        """T701 : un arbre du relevé passe-t-il à la taille en rideau (`style.arbres_tailles`) ? Tous, sauf si le constructeur du lieu choisit."""
+        return True
+
     def arbres_releve(self, x0, x1, y0, y1):
         """T382 : les arbres du relevé de la Ville dans [x0, x1, y0, y1], tous, à leur place et à leur grandeur (platanes)."""
         self.troncs = []; jouable = self.p.elargir(self.p.jouable, 1.0); tailles = []
@@ -546,7 +550,7 @@ class Brouillon:
             if self.st.get('essences') and a.get('genre') != 'Platanus': ess = ESSENCES.get(a.get('genre'), ESSENCES['']); ech = round(min(1.2, max(0.55, (a.get('haut') or 6) / 14)), 3)      # T455 : un petit arbre reste petit
             self.poses.setdefault('platane', []).extend([round(x, 2), 0.0, round(-y, 2), rot, ech])
             # T682, `style.arbres_tailles` : les platanes d'un rang sont taillés en rideau après la boucle (rideau_taille.py)
-            if 'arbres_tailles' in self.st and not ess: tailles.append((round(x, 2), round(y, 2), len(self.poses['platane']) - 1))
+            if 'arbres_tailles' in self.st and not ess and self.en_rang(x, y): tailles.append((round(x, 2), round(y, 2), len(self.poses['platane']) - 1))
             else: self.H.arbre(round(x, 2), round(y, 2), rot, ech, ess)
             if 'rideau' in self.st and len(self.H.a['position']) > n0: P = self.H.a['position']; f = min(1.0, self.st['rideau'] / (5.3 * ech)); P[n0::3] = [round(x + (v - x) * f, 3) for v in P[n0::3]]      # T616 : houppier resserré en travers de l'avenue (taille en rideau), `rideau` : demi-largeur
             self.troncs.append((x, y, 'platane')); self.prendre(x, y, 0.45)

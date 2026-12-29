@@ -29,7 +29,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
-| T701 | Rond-Point: curtain-trimmed trees, sandy ground, floating hedge, theatre window frames (`champs-reste.md`) | doing | builder-visual | Owner's go, 29 Dec |
+| T701 | Rond-Point: curtain-trimmed trees, sandy ground, floating hedge, theatre window frames (`champs-reste.md`) | review | builder-visual | Package v14: the 4 avenue rows are curtains, sand below, hedge rooted, theatre wing in two storeys from a photo. 2,081,332 bytes, 57,229 triangles, 42 calls. Remains: `champs` and `elysees` still show the old Rond-Point far view (rebuild). Limits: rotunda frames estimated; frame time and iPhone not measured |
 | T702 | Étoile, two steps: ring (roadway width, big trees, cars, lamps), then façades (nine bays, dormers, bare gable) (`champs-reste.md`) | doing | builder-visual | Owner's go, 29 Dec |
 | T703 | Grand Palais: west façade, now a bare wall (`champs-reste.md`) | doing | builder-visual | Owner's go, 29 Dec |
 | T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
