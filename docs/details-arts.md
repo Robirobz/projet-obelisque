@@ -68,7 +68,7 @@ Repère du jeu (m) : origine l'obélisque, x vers l'est, y vers le nord. Parent 
 - **Porte est** : fermée par une barrière dessinée à 4,9 m au-delà de (1500 ; -63,6) (`style.fermees`, maillage `fermee-pontneuf`) ; avant, l'aire s'arrêtait sans rien montrer. À remplacer par la vraie porte quand `pontneuf` ouvrira.
 - **Coût** (v6, v8) : 986 064 puis 999 940 octets ; 43 827 puis 42 606 triangles ; 26 puis 34 appels ; textures 14,0 Mio. `galerie` (v9, v11) : 54 382 puis 55 803 triangles, 34 puis 38 appels, 1 575 644 puis 1 590 208 octets, 17,8 Mio.
 - **Faible à l'image** : la chaussée passe d'un enrobé lisse (`galerie`) à un pavé net (`arts`) à x 1137 ; les fenêtres du mur d'`arts` sont plus simples que celles de `galerie` ; au-delà de la porte est, le palais n'est qu'un bloc et le quai est vide.
-- Reste : traversées écrites en essais, voisins ; iPhone, nuit, neige et temps d'image non vérifiés.
+- Voisins (`quai`, `louvre`, `galerie`, la place) regardés à l'ouverture, rien à corriger : `lieux/arts.md`. Reste : traversées écrites en essais ; iPhone, nuit, neige et temps d'image non vérifiés.
 
 ## Sources
 - OpenStreetMap (© les contributeurs, ODbL) : pont `w176396893`, voie `454298362`, quai, escaliers ; données de la Ville de Paris (ODbL) : bordures, murs, arbres.

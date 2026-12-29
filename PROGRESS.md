@@ -10080,6 +10080,24 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Essais `B1231` de `t750` et `t745` : rouges avec les anciens paquets, verts avec les nouveaux.
 - Non fait : tests de rendu, vitest entier, iPhone.
 
+## T825 : `orfevres`, étape 3, la Sainte-Chapelle et la grille (29 décembre)
+
+- Fichiers : `tools/lieux/commun/sainte_chapelle.py` (volumes) et `sainte_chapelle_atlas.py` (planche 1024 x 480), appelés par `palais_cite.py` ; clés facultatives `cite.piliers`, `masses[].sculpte`, `grilles[].or.rinceaux` et `or.pilastres` dans `fleuve.py`. Paquet v5.
+- Budgets au pire, avant puis après : triangles 40 334 / 43 967, appels 24 / 25, octets 990 016 / 1 120 828, textures 11,4 / 13,9 Mio. Vue la plus lourde, (2165, -359, 126) : 70 puis 72 appels, 150 377 puis 149 728 triangles.
+- Visibilité d'abord : des rayons depuis les cases praticables ont dit quoi dessiner. Du boulevard, le cadre coupe la flèche ; du trottoir est du pont Saint-Michel, bout sud, (2116, -410), cap 101, elle est entière, à 165 m.
+- Pièges : le matériau `ajoure` ne reçoit pas la lumière du jeu, tout est cuit dans la couleur des sommets (premier essai trop ocre et trop sombre) ; la souche de la flèche et les clochetons doivent descendre dans le comble, sinon ils flottent ; un chapiteau en pièces laisse voir le ciel, un seul profil continu non.
+- Défaut de l'étape 2 corrigé dans `facade_cite.py` : les souches de cheminée des petits côtés étaient posées au-delà du bout du mur, en l'air devant la flèche.
+- Paquets de `pontneuf`, `arts` et `notredame` reconstruits avec les outils modifiés : identiques à l'octet près.
+- `client/test/t825-chapelle.test.mjs` : 5 essais, tous rouges avec le paquet, la fiche partagée et l'empreinte de la v4.
+- Non fait : tests de rendu, temps d'image, vitest entier, iPhone.
 ## T824 (essais) : un seul fichier d'essai pour les numéros de rue (29 déc.)
 
 - CI rouge sur 40ef09d2 (`selection.test.mjs`, essais toujours lancés : 61 pour un plafond de 60,3). `t747-numeros`, `t751-godot41`, `t823-coligny6`, `t824-dauphine19` et `t824-pontneuf-013` sont réunis dans `client/test/numeros-lieux.test.mjs` : 14 essais avant et après, assertions inchangées ; les essais du 8, rue du Cloître-Notre-Dame et du 15, place Dauphine, arrivés entre-temps dans ce fichier, partagent les mêmes aides (17 essais). Toujours lancés : 61 sur 603, puis 57 sur 599 (trois places).
+
+## T822 : `arts`, étape 5, voisins, catalogue et docs (29 décembre)
+
+- **Voisins** : aucun défaut, aucun paquet rebâti. `node test/lieu.mjs arts galerie quai louvre` : code 0. `npm run raccord -- galerie arts --sans-bati` : bon sur 16, un avis (`poches`, 5 redans sur 60). `galerie louvre` : bon sur 16, quatre avis d'ouverture tardive (14, 9, 14 et 4 m), identiques sur `origin/main` (ca9a30e9) où le banc charge 2 lieux au lieu de 3.
+- **Vues** (`lieu.mjs --vue`, six poses) : `galerie` (800 ; -165 ; 0) 43 appels, 80 067 triangles ; (1085 ; -146 ; 5) 31 appels, 72 607 ; le même seul 32, 75 919 ; `louvre` (1064 ; -100 ; 300) 28, 72 799 ; `quai` (400 ; -165 ; 0) 50, 71 826 ; la place (80 ; -165 ; 0) 71, 106 907. Dans la sonde, `arts` n'est pas ouvert à la prise de vue (pose sans marche) : la vue porte ouverte depuis `galerie` n'a pas été refaite ici, elle est sur la planche du raccord de l'étape 5.
+- **Catalogue** : `arts` était déjà au catalogue, sur la carte (deux noms) et au niveau 16. Ajouté : liste des lieux ouverts de `zones.md`, `README.md` (36 lieux en jeu : 48 fiches moins les 12 de `HORS_JEU`), ligne `rue:arts` de « Rues en cours », `docs/lieux/arts.md`.
+- **À accorder avec `pontneuf`** : sa fiche garde la porte provisoire (1500 ; -63), normale (0,968 ; 0,25) ; `arts` a tranché (1500 ; -63,6), normale (0,967 ; 0,254).
+- Non vérifié : iPhone, temps d'image, nuit, neige, jeu en ligne ; aucune suite de rendu, pas de vitest entier.
