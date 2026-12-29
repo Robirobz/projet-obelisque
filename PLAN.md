@@ -27,10 +27,10 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|---|---|
 | T744 | HD shop fronts: retry after a failure, withdrawn when the phone struggles, loaded while running (`devantures-hd.md`). Not tried on an iPhone | review | builder-gameplay | T741 |
 | T741 | HD shop fronts: inside shared by trade, downloaded once (owner, 29 Dec; `devantures-hd.md`). Paulo as bakery pack plus own outside, same photos. On the branch. Left: fresh-eyes review, iPhone, frame time | review | builder-devanture | T736 |
-| T742 | HD bakery 2: Paulo of `malesherbes`, own outside, trade pack unchanged, 5,987 triangles, 78,184 bytes. On the branch. Left: fresh-eyes review, iPhone | review | builder-devanture | T741 |
+| T742 | HD bakery 2: Paulo of `malesherbes`, own outside, trade pack unchanged. Reviewed. Left: iPhone | review | builder-devanture | T741 |
 | T745 | HD bakery 3: another name, own outside, trade pack as is, on a sunlit side (B1087) | doing | builder-devanture | T742 |
 | T750 | HD restaurant: second shared inside (`devantures-hd.md`) | doing | builder-interieur | T741 |
-| T749 | Special shop insides are never overwritten (owner, 29 Dec): `aPart` mark, frozen hash, rebuilt only by `--pres --refaire-a-part <cle>` (`devantures-hd.md`). None marked yet; removing the mark is not guarded | review | builder-gameplay | T741 |
+| T749 | Special shop insides are never overwritten (owner, 29 Dec): `aPart` mark, frozen hash, `--pres --refaire-a-part <cle>` (`devantures-hd.md`). Reviewed: the lock holds. Fixing: tests that a special Paulo breaks, trade v2 without new address versions, one-shop trade | doing | builder-gameplay | T741 |
 | T743 | HD shop fronts: unlit inside at identical picture, then frame time | todo | builder-devanture | T737 |
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | review | builder-visual | PR #319 merged and reviewed. 29 Dec, PR #320 merged and reviewed: the one sphinx in place (`galerie` v8, 59,675 of 60,000 triangles), B1072, B818. Limits: the sphinx is not visible from the garden (terrace wall of `carrousel`); its pier is taller than the real one. Not seen on an iPhone, frame time not measured. Left: `louvre.md` rows, B1070. B876: evocations kept unless the owner says otherwise. Merge once ready (owner) |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
