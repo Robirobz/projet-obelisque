@@ -10,7 +10,7 @@ from repere import oreilles
 from zones_outils import Maille
 
 PIERRE, PALE, SALE = (208, 196, 170), (224, 214, 192), (182, 169, 144)
-ARDOISE, PLOMB, OR, BRONZE, BOIS, IF = (88, 90, 95), (98, 99, 101), (206, 164, 70), (74, 86, 70), (86, 64, 46), (44, 62, 40)
+ARDOISE, PLOMB, OR, BRONZE, BOIS, IF = (88, 90, 95), (98, 99, 101), (226, 178, 66), (74, 86, 70), (86, 64, 46), (44, 62, 40)
 OCRE, QUAI = (208, 190, 156), (181, 168, 143)
 # aile nord : nu de la façade, fond, égout ; porche : demi-passage, demi-pavillon
 NORD, FOND, EGOUT, PORCHE, PAVILLON = 150.0, 170.0, 16.0, 3.2, 10.3

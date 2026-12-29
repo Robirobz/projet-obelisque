@@ -5,7 +5,7 @@ L'Hôtel des Invalides, de la grille du fossé au pied du Dôme. Enfant d'`espla
 ## Parcours (y du repère) et passages réels
 Porte (y 11) → pont et grille (25 à 33) → esplanade basse (42 à 149) → porche nord (145 à 172) → cour d'honneur (170 à 269) → angles sud, corridors de Metz et de Nîmes (x ±35, 264 à 344) → flancs du Dôme → pied de sa façade sud (413 à 445), où est sa vraie entrée. Tous existent dans OSM (les corridors en `access=yes`). La cour est `access=private` dans OSM ; elle se visite par la porte nord (musée de l'Armée). Les galeries du rez-de-chaussée de la cour se marchent (T787). Fossé, église et cours latérales : non praticables.
 
-Refait aux flèches le 29 déc. après les notables (foule du jeu au calme) : porte, pont, porche, cour, les deux corridors, pied du Dôme et retour, plus les deux galeries. @MARCHE@
+Refait aux flèches le 29 déc. après les notables (foule du jeu au calme) : porte, pont, porche, cour, les deux corridors, pied du Dôme et retour, plus les deux galeries. Aucun arrêt de plus de 0,1 s.
 
 ## Cotes
 | Ouvrage | Dessiné | Source |
@@ -34,7 +34,7 @@ Refait aux flèches le 29 déc. après les notables (foule du jeu au calme) : po
 - **Relief payé là où on passe** : baies creusées pour de vrai au rez-de-chaussée et en façade nord ; plaque claire derrière la fenêtre pour les ailes vues de loin. Au-dessus de 4,5 m (`HAUT`), les faces tournées vers le ciel ne sont pas bâties.
 - **Voies élargies pour la caméra** : passage nord 6,4 m, arc du milieu du portail nord de la cour 4,8 m.
 - **Trouvé à l'image** : au bout nord des corridors, l'aile de la cour n'avait pas de mur de revers (défaut de l'étape 1), on voyait le ciel au travers.
-- **Vu, laissé** : les murs du fond des galeries sont unis entre leurs portes ; ni garde-corps bas ni bornes aux portes.
+- **Vu, laissé** : ni garde-corps bas ni bornes aux portes. Les murs du fond des galeries, unis, ont reçu des panneaux à l'étape 3.
 
 ## Choix de l'étape 3 (T787, notables)
 - **Le Dôme se lit de loin par ses dorures** : douze côtes à âme de plomb en vrai relief ; entre elles, un champ peint (carreau `coupole`) à trophées dorés, pincé vers la lanterne, à lumière continue. Lanterne à huit colonnes et arcs ajourés, flèche. Tambour à baies creusées, festons, contreforts en volute, pots à feu, balustrade. Trophées tous pareils : le dessin est à l'estime.
@@ -45,7 +45,7 @@ Refait aux flèches le 29 déc. après les notables (foule du jeu au calme) : po
 - **Cadrans solaires** de la cour : non dessinés, sur aucune photo regardée.
 
 ## Teintes (à l'œil sur les photos, non mesurées au pixel)
-Pierre (208, 196, 170), pâle (224, 214, 192), murs du fossé (181, 168, 143), ardoise (88, 90, 95), plomb (98, 99, 101), dorures (206, 164, 70), bronze (74, 86, 70), ifs (44, 62, 40).
+Pierre (208, 196, 170), pâle (224, 214, 192), murs du fossé (181, 168, 143), ardoise (88, 90, 95), plomb (98, 99, 101), dorures (226, 178, 66), bronze (74, 86, 70), ifs (44, 62, 40).
 
 ## Sources et photos
 - Musée de l'Armée : fiches « La façade nord » et « église royale », dossier pédagogique de l'Hôtel (PDF) ; Wikipédia (Hôtel et Dôme) ; Mérimée PA00088714 (non ouverte).
@@ -59,7 +59,7 @@ Pierre (208, 196, 170), pâle (224, 214, 192), murs du fossé (181, 168, 143), a
 ## Reste
 - **Étape 2, façades** : faite (choix ci-dessus).
 - **Étape 3, notables** : faite (choix ci-dessus). Non fait : grille nord plus fine, cadrans solaires, ordre corinthien des chapiteaux.
-- **Étape 4** : arbres et vie. Il reste @RESTE@ (plafond de l'étape 4 : 55 000).
+- **Étape 4** : arbres et vie. Il reste 5 959 triangles sous son plafond de 55 000 (49 041 au pire), 8 appels sur 30, 300 548 octets sur 1 500 000, 6,6 Mio de textures sur 18.
 - Toutes étapes : teintes mesurées au pixel, hauteurs marquées « à l'estime ».
 - **Raccord (T788)** : la feuille de sol d'`esplanade` va jusqu'à y ≈ 51 du repère, à plat : dans la vraie chaîne elle couvrirait le devant du fossé creusé tant que son `cadre` ne s'arrête pas à la porte. Son aire finit à 7 m de la porte. la porte est passée de (−205 ; −965) à (−196 ; −975,2) : l'aire d'`esplanade` descend 11 m plus loin au sud que prévu et ne doit pas dépasser la porte. Rebâtir `esplanade` avec `invalides` pour enfant (garder 2 400 triangles et 5 appels), ouvrir son bord sud sur le pont (x −6 à 6), ôter son bout sud (ses façades de fond sont dans l'aire d'ici : cas connu `esplanade > invalides` de `t715-murs.test.mjs`, à retirer). Ici, `sans_bout` "soe" évite l'inverse, et la carte lointaine du dôme (`dome-loin`) est dans `remplace`.
 - **Serveur** : `BORNE_M` 3 500 suffit ; `ZONES_PROTO` 16, redéploiement à la main avec la chaîne.
