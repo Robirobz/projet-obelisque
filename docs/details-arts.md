@@ -4,7 +4,7 @@ Repère du jeu (m) : origine l'obélisque, x vers l'est, y vers le nord. Parent 
 
 ## Portes
 - Ouest (vers `galerie`) : (1110,5 ; -145,7), normale (0,994 ; 0,11). Déplacée de 2,5 m à l'est de la porte provisoire (1108 ; -146), que l'aire de `galerie` dépasse.
-- Est (vers `pontneuf`) : **(1500 ; -63,6)**, milieu de la chaussée, normale (0,967 ; 0,254), vers l'est. Pas encore posée dans la fiche : à déclarer par `pontneuf`.
+- Est (vers `pontneuf`) : **(1500 ; -63,6)**, milieu de la chaussée, normale (0,967 ; 0,254), vers l'est. À déclarer par `pontneuf` ; fermée par une barrière d'ici là.
 
 ## Profil du quai (du sud au nord)
 | x | parapet de Seine y | bordure sud | bordure nord | façade ou grille | axe de la chaussée |
@@ -32,15 +32,13 @@ Repère du jeu (m) : origine l'obélisque, x vers l'est, y vers le nord. Parent 
 
 ## État après l'étape 1 (29 déc. 2026) : volumes, lumière, sol
 - **Dessinés** (`style.fleuve` de la fiche, `commun/fleuve.py`) : Seine, parapets et murs de quai des deux rives, quais bas, escaliers du nord, passerelle (tablier de lames, sept arches, piles, garde-corps, lanternes, bancs), volumes du palais, de l'Institut et sa coupole, de la rive gauche, grille et fossé, Pont Neuf et maisons au loin. Le parapet et le garde-corps sont des solides : on ne va pas sur l'eau (`test/t822.test.mjs`).
-- **Supposé** : toutes les hauteurs et teintes ; l'eau et les rives prolongées à l'ouest jusqu'à x 900 (à couper au raccord avec `galerie`) ; les masses lointaines ; les sept travées égales. Le tablier est au niveau du quai, alors que le vrai pont monte par quelques marches ; la rampe de x 1229 à 1274 est simplifiée ; les escaliers du quai bas sont fermés.
-- **À rouvrir au raccord** : de x 1330 à 1420 l'aire suit `galerie-mur` (droite de (1180 ; -119) à (1420 ; -92)), alors que le vrai quai est dessiné derrière ; élargir quand `galerie` coupera ce mur. Couper aussi (`remplace`) le quai de `galerie` de x 1137 à 1420, son sol et sa Seine jusqu'à x 1700 : son parapet est à 10 ou 20 m de celui-ci. `louvre` descend à y -130 vers x 1050 à 1105.
+- **Supposé** : toutes les hauteurs et teintes ; l'eau et les rives prolongées à l'ouest jusqu'à x 900 (vue de retour depuis l'étape 5) ; les masses lointaines ; les sept travées égales. Le tablier est au niveau du quai, alors que le vrai pont monte par quelques marches ; la rampe de x 1229 à 1274 est simplifiée ; les escaliers du quai bas sont fermés.
 - **Appels** : 21 pour le paquet, 5 matières. Par vue, personnages et ville compris (avant, après) : quai est (1200 ; -143 ; 6°) 55, 53 ; quai ouest (1320 ; -120 ; 190°) 66, 67 ; pont (1427 ; -178 ; 97°) 43, 36 ; Institut (1428 ; -190 ; 277°) 32, 26 ; parapet à 4 m 32, 29 ; à 8 m 53, 52. `galerie` n'a que 6 appels libres : il faudra fondre ou masquer des blocs au raccord.
 - **Faible à l'image** : pas d'arbres sur les quais bas. L'eau vert olive de cette étape est remplacée (`z-seine`, T824).
 
 ## État après l'étape 2 (29 déc. 2026) : façades
 - **Dessinées** (`style.facade_seine`, `commun/facade_seine.py`, clé décrite dans `lieux/fiche.md`) : Grande Galerie reprise de `galerie` (mêmes lignes, travée de 9,6 m, mêmes images, donc même pierre au raccord), fenêtres en creux de 0,36 m ; deux pavillons à attique et comble ; aile sud de la cour Carrée en travées de 4,6 m, creux de 0,38 m, pilastres, corniche et balustrade, fronton à l'avant-corps ; grille de l'Infante à pointes dorées sur son mur bahut ; maisons de la rive gauche à travées et combles variés, sans relief (à 80 m ou plus du tablier).
 - **Potelets** : ceux du palais venaient de la clôture automatique, l'aire s'arrêtant à plus d'un mètre du mur ; elle va maintenant jusqu'au mur (x 1183 à 1322) et ils sont partis. Près du pont, les relevés (x 1400 à 1425, y -80 à -72) sont en potelets seuls (`potelets_seuls`).
-- **Devant l'Infante, au raccord** : la clôture (potelets et barrières de chantier, x 1322 à 1420) reste, parce que `galerie-mur` traverse encore ce trottoir (`t715-murs` : 493 points). Une fois ce mur coupé dans `galerie`, ajouter à `style.aire` la boîte [-8.21, 217.96, 11.79, 324.96, 5.78] : essayée, toutes les règles du lieu passent, la clôture disparaît et les potelets tombent là où le relevé les met.
 - **Coût du paquet** (v3, v4) : 690 044 puis 886 700 octets ; 31 909 puis 38 061 triangles au pire ; 21 puis 23 appels ; textures 5,1 puis 9,9 Mio (l'atlas `rue` ; `galerie` a les siennes, à partager au raccord) ; 5 puis 7 matières.
 - **Supposé** : hauteurs (corniche, 21,4 m à l'aile sud), rythme des travées, dessin du fronton et des pavillons. Wikipédia (« Palais du Louvre ») : la Grande Galerie, 450 m sur 13 m, deux niveaux, 1594 à 1610 ; la façade sud de la cour Carrée est de Claude Perrault.
 - **Faible à l'image** : vermiculures très contrastées et vitres bleu nuit et unies (images de `galerie`, à reprendre pour les deux lieux à la fois) ; fronton petit ; sculpture peinte, pas en relief. Le lieu s'ouvre seul dans la planche : le bloc beige au nord-ouest et le Louvre massif sont `louvre-massifs` de la place, que `galerie` remplace déjà en jeu.
@@ -61,8 +59,16 @@ Repère du jeu (m) : origine l'obélisque, x vers l'est, y vers le nord. Parent 
 - **Supposé** : étendue et nombre des étals (vus « vers x 1490 »), péniches, bancs du trottoir, et tout le jardin de l'Infante (pelouses, haies, buissons, arbres : le relevé n'y a rien).
 - **Coût du paquet** (v5, v6) : 1 036 556 puis 986 064 octets ; 42 162 puis 43 827 triangles au pire ; 26 puis 26 appels ; textures 14,7 puis 14,0 Mio. Un lot d'arbres coûte six appels ; le kit ôté et deux blocs fondus les rendent.
 - **Faible à l'image** : houppiers taillés droit par-dessous vus de près ; près du pont, les arbres du quai bas cachent une bonne part du pavé ; mur de quai toujours uni ; livres et gravures en aplats ; trottoir peu peuplé entre x 1200 et 1260. Personne ne marche sur le quai bas.
-- **Au raccord** : les arbres et les étals vont jusqu'à x 1520, passé la porte est (1500 ; -63,6) : `pontneuf` ne doit pas les redessiner.
-- Reste : raccord.
+- **Pour `pontneuf`** : les arbres et les étals vont jusqu'à x 1520, passé la porte est (1500 ; -63,6) : `pontneuf` ne doit pas les redessiner.
+
+## État après l'étape 5 (29 déc. 2026) : raccord à `galerie`
+- **En jeu.** On marche du Louvre au quai et au pont des Arts ; en ligne, il faut un serveur de niveau 16 (`ZONES_PROTO`), donc un redéploiement.
+- **Qui dessine quoi** : les deux lieux sont taillés à la même ligne en travers du fleuve, de (1094,65 ; -128,4) à (1113,3 ; -301,5), eau sous le pont du Carrousel, sol à x 1137 (`style.partage`, `commun/partage_quai.py`). L'autre côté est rangé chez `galerie` dans `loin-arts`, `-dos`, `-volumes`, chez `arts` dans `repli*` : chacun s'efface quand l'autre lieu est montré, l'horizon reste entier porte fermée.
+- **Devant l'Infante** : le trottoir est rouvert (boîte d'aire essayée à l'étape 2), la clôture est partie. Treize passants à place fixe ont bougé de 0,9 m au plus (la grille des places suit le coin de l'aire).
+- **Porte est** : fermée par une barrière dessinée à 4,9 m au-delà de (1500 ; -63,6) (`style.fermees`, maillage `fermee-pontneuf`) ; avant, l'aire s'arrêtait sans rien montrer. À remplacer par la vraie porte quand `pontneuf` ouvrira.
+- **Coût** (v6, v7) : 986 064 puis 999 960 octets ; 43 827 puis 42 606 triangles ; 26 puis 34 appels ; textures 14,0 Mio. `galerie` (v9, v10) : 54 382 puis 55 803 triangles, 34 puis 38 appels, 1 575 644 puis 1 590 148 octets, 17,8 Mio.
+- **Faible à l'image** : la chaussée passe d'un enrobé lisse (`galerie`) à un pavé net (`arts`) à x 1137 ; les fenêtres du mur d'`arts` sont plus simples que celles de `galerie` ; au-delà de la porte est, le palais n'est qu'un bloc et le quai est vide.
+- Reste : traversées écrites en essais, voisins ; iPhone, nuit, neige et temps d'image non vérifiés.
 
 ## Sources
 - OpenStreetMap (© les contributeurs, ODbL) : pont `w176396893`, voie `454298362`, quai, escaliers ; données de la Ville de Paris (ODbL) : bordures, murs, arbres.

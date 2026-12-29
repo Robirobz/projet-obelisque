@@ -36,8 +36,8 @@ describe('arts (T822)', () => {
       const E = []; for (let d = -3; d <= 3; d++) { let y = -50; while (y > -140 && !pris(x + d, y)) y -= 0.1; E.push(ferme('zone-facade', x + d, y)); }
       expect(Math.min(...E), `pied du mur ${x}`).toBeLessThan(1.2);
     }
-    // plus à l'est, la clôture reste jusqu'au raccord : `galerie` y dresse encore son mur (T715)
-    const cloture = k.monde.statics.filter(s => /potelet|barriere/.test(s.tag) && s.x > 1190 && s.x < 1320 && s.y > -112);
+    // jusque devant l'Infante, rouvert depuis que `galerie` efface son mur au raccord (étape 5)
+    const cloture = k.monde.statics.filter(s => /potelet|barriere/.test(s.tag) && s.x > 1190 && s.x < 1395 && s.y > -112);
     expect(cloture.map(s => `${s.tag} ${s.x.toFixed(0)} ${s.y.toFixed(0)}`)).toEqual([]);
   });
   it('les fenêtres du palais sont en creux de 0,3 à 0,45 m, à chaque travée', () => {
@@ -127,4 +127,14 @@ describe('arts (T822)', () => {
     expect(pont.filter(p => Math.abs(p.x - axe(p.y)) > 3.9).length).toBeGreaterThanOrEqual(5);
     for (let i = 0; i < 5; i++) { expect(pont.filter(p => Math.floor((-106 - p.y) / 28.8) === i).length, `pont ${i}`).toBeGreaterThan(2); expect(quai.filter(p => Math.floor((p.x - 1112) / 82) === i).length, `quai ${i}`).toBeGreaterThan(8); }
   });
+});
+
+// Étape 5 : `pontneuf` n'est pas en jeu, son entrée est fermée. Le moteur éteint tout `porte-*` sans lieu ouvrable derrière : la barrière porte un autre nom.
+it('la porte est fermée se voit : une barrière dessinée en travers de la chaussée, à 5 m de la porte', () => {
+  const m = paquet.mailles.find(q => q.nom === 'fermee-pontneuf'); expect(m).toBeTruthy();
+  const P = m.att.position.a, n = [0.967, 0.254], U = [], V = [], Z = [];
+  for (let i = 0; i < P.length; i += 3) { const x = P[i] - 1504.74, y = -P[i + 2] + 62.36; U.push(x * n[0] + y * n[1]); V.push(x * n[1] - y * n[0]); Z.push(P[i + 1]); }
+  expect(Math.max(...U.map(Math.abs))).toBeLessThan(0.35);
+  expect(Math.min(...V)).toBeCloseTo(-14.2, 0); expect(Math.max(...V)).toBeCloseTo(13.0, 0);
+  expect(Math.min(...Z)).toBeGreaterThan(-0.05); expect(Math.max(...Z)).toBeCloseTo(1.06, 1);
 });

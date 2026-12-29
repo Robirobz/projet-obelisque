@@ -2,7 +2,7 @@
   "//": "T822, docs/details-arts.md. Étape 1 : volumes, lumière et sol ; la Seine, les quais et le pont sont dans style.fleuve (commun/fleuve.py). Étape 2 : façades (style.facade_seine). Étape 3 : palais de l'Institut (style.institut, commun/institut.py) et passerelle. Étape 4 : arbres et vie du quai (clés de style.fleuve lues par commun/quai_vie.py). Reste le raccord.",
   "rang": 60,
   "paquet": {
-    "version": 6,
+    "version": 7,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -121,6 +121,13 @@
           2.43,
           218.22,
           -4.2
+        ],
+        [
+          -8.21,
+          217.96,
+          11.79,
+          324.96,
+          5.78
         ]
       ],
       "repere": [
@@ -2309,7 +2316,7 @@
         ],
         [
           1205.9,
-          -149.7,
+          -149.6,
           -83
         ],
         [
@@ -2324,7 +2331,7 @@
         ],
         [
           1290.9,
-          -135.7,
+          -135.6,
           -81
         ],
         [
@@ -2333,8 +2340,8 @@
           -70
         ],
         [
-          1340.9,
-          -125.2,
+          1341.2,
+          -125.1,
           -80
         ],
         [
@@ -2343,33 +2350,33 @@
           -66
         ],
         [
-          1436.4,
-          -97.7,
+          1436.7,
+          -97.6,
           -76
         ],
         [
-          1424.8,
+          1424.6,
           -127.3,
           7
         ],
         [
-          1424.9,
-          -128.5,
+          1424.6,
+          -128.6,
           14
         ],
         [
-          1418.1,
+          1418.2,
           -150.3,
           -173
         ],
         [
-          1430.3,
+          1430.1,
           -170.9,
           2
         ],
         [
-          1423.6,
-          -193.0,
+          1423.7,
+          -193,
           -178
         ],
         [
@@ -2378,7 +2385,7 @@
           -168
         ],
         [
-          1436.4,
+          1436.1,
           -218.5,
           7
         ],
@@ -2399,7 +2406,7 @@
         ],
         [
           1419.3,
-          -159.2,
+          -159.1,
           -173
         ],
         [
@@ -2438,8 +2445,8 @@
           -83
         ],
         [
-          1425.4,
-          -206.9,
+          1425.3,
+          -206.1,
           -171
         ],
         [
@@ -2453,13 +2460,81 @@
           -78
         ],
         [
-          1439.2,
+          1439.1,
           -240.4,
           7
         ]
       ],
       "blocs_mobilier": 2,
-      "blocs_volumes": 2
+      "blocs_volumes": 2,
+      "partage": {
+        "pre": "repli",
+        "cote": 1,
+        "ligne": [
+          [
+            1094.65,
+            -128.4
+          ],
+          [
+            1113.3,
+            -301.5
+          ]
+        ],
+        "lignes": {
+          "z-seine": [
+            [
+              1070.0,
+              -178.0
+            ],
+            [
+              1083.0,
+              -300.0
+            ]
+          ],
+          "z-sol": [
+            [
+              1137,
+              -120
+            ],
+            [
+              1137,
+              -170
+            ]
+          ],
+          "z-bordure": [
+            [
+              1137,
+              -120
+            ],
+            [
+              1137,
+              -170
+            ]
+          ]
+        },
+        "entiers": [
+          "z-peinture",
+          "z-verre",
+          "z-institut"
+        ]
+      },
+      "barriere": [
+        -18.4,
+        16.4
+      ],
+      "fermees": [
+        {
+          "nom": "pontneuf",
+          "x": 1504.74,
+          "y": -62.36,
+          "nx": 0.967,
+          "ny": 0.254,
+          "barriere": [
+            -14.2,
+            13.0
+          ]
+        }
+      ]
     }
   },
   "catalogue": {
@@ -2569,6 +2644,13 @@
         7.295,
         2.0,
         6.3
+      ],
+      [
+        1375.241,
+        -98.29,
+        53.5,
+        10.0,
+        16.28
       ]
     ],
     "carte": {
@@ -2585,7 +2667,11 @@
         ]
       ]
     },
-    "remplace": [],
+    "remplace": [
+      "zone-galerie-loin-arts",
+      "zone-galerie-loin-arts-dos",
+      "zone-galerie-loin-arts-volumes"
+    ],
     "voile": [
       {
         "recul": 120,
@@ -2614,20 +2700,15 @@
         ]
       }
     ],
-    "ecran": {
-      "haut": 17,
-      "baies": [
-        [
-          2.2,
-          5.0
-        ],
-        [
-          24,
-          5.0
-        ]
-      ]
-    },
-    "parent": "galerie"
-  },
-  "horsJeu": "T822 : étape 1 (volumes, lumière, sol), pas encore raccordé à `galerie`"
+    "parent": "galerie",
+    "repli": [
+      "repli",
+      "repli-dos",
+      "repli-sol",
+      "repli-bordure-00",
+      "repli-quais",
+      "repli-seine",
+      "repli-volumes"
+    ]
+  }
 }
