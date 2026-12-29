@@ -71,6 +71,7 @@ export interface Allure {
   /** Ce qui reste en place sans lui (le lumineux sur son toit) : posé même quand il est hors du champ ou de l'autre côté du mur. */ fixes?(a: Atelier): (c: Caractere) => void;
   /** Range dans `out` le point du monde visé (x, y de la simulation, z au-dessus du sol) et rend le `cas` donné au geste. */
   vise?(c: Caractere, p: Ped, s: Caracteres, out: { x: number; y: number; z: number }): number;
+  /** À combien de mètres de la caméra on ne l'entend plus (14 sinon). */ portee?: number;
   /** Son bruit : appelé quand le geste commence, avec le volume (0 à 1, distance comprise). */ son?(geste: number, volume: number): void;
 }
 /** Jambe d'appui (Pose.maintien) de tous les personnages à l'arrêt : la même quel que soit le promeneur, sinon le bassin recule d'une
