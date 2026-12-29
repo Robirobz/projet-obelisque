@@ -38,7 +38,7 @@ describe('orfevres (T825)', () => {
     const de = nom => paquet.mailles.find(m => m.nom === nom);
     expect(de('orfevres-seine').tri).toBeGreaterThan(0); expect(Object.keys(de('orfevres-quais').att)).toContain('aLocal');
     // la flèche est le point le plus haut à 30 m autour de la chapelle, comble des voisins compris
-    let haut = 0; for (const m of paquet.mailles.filter(m => /^orfevres-volumes/.test(m.nom))) { const q = m.att.position.a; for (let i = 0; i < q.length; i += 3) if (Math.hypot(q[i] - 2070, -q[i + 2] + 246) < 30) haut = Math.max(haut, q[i + 1]); }
+    let haut = 0; for (const m of paquet.mailles.filter(m => /^orfevres-(volumes|chapelle)/.test(m.nom))) { const q = m.att.position.a; for (let i = 0; i < q.length; i += 3) if (Math.hypot(q[i] - 2070, -q[i + 2] + 246) < 30) haut = Math.max(haut, q[i + 1]); }
     expect(haut).toBeCloseTo(75.75, 1);
   });
 });

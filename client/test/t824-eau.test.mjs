@@ -2,9 +2,10 @@
 // devant la place rien ne change. L'ancienne eau sert de témoin : la même mesure la refuse.
 import { beforeAll, describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { EAU_EST, rives, sud } from '../src/decor/sud';
+import { EAU_EST, sud } from '../src/decor/sud';
 import { fontaines } from '../src/decor/monuments';
 import { Decor } from '../src/decor/contexte';
+import { rives } from '../src/zones/rives';
 import { eauDuLieu, materiau, variante } from '../src/zones/zones';
 import { charger } from './lieu/index.mjs';
 

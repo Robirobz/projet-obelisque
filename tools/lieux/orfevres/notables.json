@@ -318,7 +318,8 @@
    "x": 2065,
    "y": -247,
    "rang": 1,
-   "etat": "à faire",
+   "etat": "fait",
+   "piece": "tools/lieux/commun/sainte_chapelle.py class SainteChapelle",
    "traits": [
     "flèche gris sombre à 75 m au-dessus des toits",
     "grand toit d’ardoise à crête, tourelles à pinacles",
@@ -329,9 +330,7 @@
     "Ville : volumes bâtis",
     "Wikipédia, Sainte-Chapelle",
     "Panoramax 89ad2aae, b3d5ca51"
-   ],
-   "tache": "T825",
-   "cout": "un bâti simplifié vu par-dessus la grille (haut seulement)"
+   ]
   },
   {
    "osm": "n10026947117",

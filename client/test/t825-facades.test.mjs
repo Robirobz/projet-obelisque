@@ -64,7 +64,7 @@ print(json.dumps([q[3] for q in BD.Numeros(None, M, NU).L]))`;
   });
   it('la grille porte son écu couronné au-dessus des 7 m du portail, et le pont ses médaillons devant les piles', () => {
     const T = triangles(paquet.mailles.filter(m => !/-maisons\d/.test(m.nom)));
-    expect(T.filter(V => V.every(([x, y, z]) => Math.abs(x - 2111) < 0.4 && y < -204.5 && y > -211.7 && z > 7.35)).length, 'écu').toBeGreaterThan(20);
+    expect(T.filter(V => V.every(([x, y, z]) => Math.abs(x - 2111) < 0.4 && Math.abs(y + 208.1) < 0.6 && z > 7.35)).length, 'écu').toBeGreaterThan(20);
     // nu du pont à 15,05 m de l'axe ; un médaillon est un disque de 0,72 m posé dessus, au droit de chaque pile, des deux côtés (rive 0 : à gauche de l'axe)
     const [[ax, ay], [bx, by]] = fleuve.ponts_pierre[0].axe, l = Math.hypot(bx - ax, by - ay), t = [(bx - ax) / l, (by - ay) / l];
     for (const [k, cote] of [[0, -1], [1, 1]]) for (const p of fleuve.ponts_pierre[0].piles) {

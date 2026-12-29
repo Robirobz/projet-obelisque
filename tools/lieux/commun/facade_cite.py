@@ -208,7 +208,7 @@ class Palais(FD.Palais):
         t = m.get('toit', ['lucarne', 0])
         if 'horloge' in m: s, w, h = F.L * m['horloge'], 5.0, 3.0; self.bloc(F, s - w / 2, s + w / 2, -0.6, 0.5, som, som + h, 'horloge'); self.moulure(F, s - w / 2 - 0.2, s + w / 2 + 0.2, som + h, 0.35, 0.75, d0=-0.6)
         if t[0] == 'dome': self.dome(F, q); self.moulure(F, 0.0, F.L, som - 0.72, 0.72, 0.45, 'corniche', (0, 0, 1, 1), 4.2)
-        else: self.comble(F, q, t)
+        else: self.comble(F, q, [*t[:2], *(s for s in t[2:] if s[0] < F.L - 1)])      # au-delà du bout du côté, une souche flotterait
         if m.get('balustre'):
             for a, b in m['balustre'] if isinstance(m['balustre'], list) else [[0, n]]: self.moulure(F, X[a], X[b], som, 1.0, 0.32, 'balustre', (0, 0, 1, 1), 4.0, 0.1)
 
