@@ -15,5 +15,6 @@ import './calin';
 import './emote';
 import './carte';
 import './siege';
+import './feuilles';
 import './foire';
 import './patinoire';
