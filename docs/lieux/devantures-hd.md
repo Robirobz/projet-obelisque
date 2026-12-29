@@ -157,7 +157,9 @@ La piste 1, livrée. Une devanture sans métier (Edenne, Théma, une boutique à
 
 - **Ce qui se fige** (`FIGER`, `aFiger`) : à plus de 0,3 m derrière la façade, dos au soleil, sans métal, **rugosité d'au moins 160/255** sur tout le rectangle d'atlas, sans carte répétée, et aucun sommet commun avec un triangle resté éclairé. Edenne 1 806 triangles sur 4 334, Théma 1 302 sur 5 828. Dehors, glace, laiton et salle au soleil restent éclairés. Les boutiques d'un métier (Paulo, Land&Donkeys, Roi) n'y passent pas.
 - **Pourquoi 160 et non 128** : les objets satinés pendus de Théma (rugosité 150 environ) montraient 13 sur 255 en vue rasante, un peu plus saturés à l'agrandissement ×4. Ils restent éclairés.
-- **Condition, comme T743** : la lumière est celle de l'arrivée ; un monde qui la change ferme les lieux. Le Grand Prix la change sans fermer : pas de devanture HD, avec ou sans métier, dans ses cinq lieux.
+- **Condition, comme T743** : la lumière est celle de l'arrivée ; un monde qui la change ferme les lieux. Le Grand Prix la change sans fermer : pas de devanture HD, avec ou sans métier, dans ses cinq lieux (tenu par `t767-salle-figee.test.mjs`).
+- **Limite** : si la lumière changeait devant une devanture déjà montée, sa salle garderait sa clarté de jour ; aucun chemin de jeu connu n'y mène (relecture du 29 déc.).
+- **Clarté tenue par les essais** (t767, t743) : chaque sommet mat des vraies salles, à 2 % près, contre un calcul fait à part (`client/test/lumiere-attendue.mjs` ; pire écart mesuré 1,1 %) ; voile entre des bornes calculées de même ; rugosité de 160 ; formule du pixel. Pas tenus : le laiton des vraies salles, l'image rendue.
 
 Écart avant / après, même page, 844 × 390 à x2, nuages arrêtés, moyenne puis maximum sur 255. Avec les paquets photo et personnes (« actif » tous deux), passants cachés pour la mesure : ils bougent d'une image à l'autre et le témoin sans changement varie autant (jusqu'à 239) ; cachés, le témoin est à 0.
 
@@ -296,6 +298,152 @@ Les autres sont neutres. Trattoria : `table-vichy`, `bougie`, `carafe`. Brasseri
 
 **Défauts** : nappes blanches du fond presque nues ; reflets des miroirs peints, donc fixes ; l'ardoise cache un peu le comptoir ; comptoir et banquette clairs, unis ; chaises aux tubes anguleux de très près ; `table-ronde`, `table-bois`, `bouteilles-1`, `tireuse` vues dans le jeu au seul essai de 11 m ; `verres`, `bougie`, `cadre-3` jamais vues dans le jeu telles que publiées. À l'échange, le dedans change d'un coup ; le dehors garde ses teintes (B1108), à un peu près : le store HD fonce sous un nuage, le simple non.
 
+### Les vêtements (T777)
+Métier prêt, sans adresse (29 déc.) : `metier-vetements-v1.txt`, 50 pièces, 10 384 triangles, 370 396 octets, atlas 704 × 608 de 2,31 Mio (`tools/lieux/commun/metier_vetements.py`). Environ 100 boutiques le porteront : il se décline par les panneaux, les couleurs de la salle et les pièces.
+- **Se lit de loin** par les mannequins habillés, les portants, le linge plié en couleurs, les casiers éclairés, la cabine à rideau, le comptoir, les spots.
+- **Salle** : `VE.salle(A, panneaux=(…), estrades=((s0, s1),), comptoir=(s0, s1), mur=…, meuble=…, sol=…, estrade=…, tapis=(s0, s1, d0, d1, couleur))`, toujours avant les pièces. Pas de `depart` ici : le mur du fond est fait de **panneaux** de 1,66 m choisis par leur nom, de gauche à droite ; `None` laisse un mur nu (place d'une cabine, d'une glace), un `~` au bout retourne le panneau. Au plus `(largeur − 0,12) / 1,656`. **Ne pas répéter un panneau dans une boutique**, même retourné : l'ourson des `couleurs` se reconnaît.
+- **Hauteurs** : `VE.VITRINE` sur l'estrade, `VE.TABLE` sur les tables, `VE.COMPTOIR` ; 2,15 pour une suspension, `VE.HAUT − 0.01` pour les `spots`. Étagère contre un mur de côté : 90° à gauche, −90° à droite. Un angle positif tourne la pièce vers la droite.
+
+| Boutique | Panneaux | Mur, meuble | Pièces |
+|---|---|---|---|
+| Femme chic, luxe | `niches`, `robes` | `mur`, `mur` ou `c-nuit`, `c-noyer` | `mannequin-manteau`, `-jupe`, `-robe`, `portant-robes`, sacs, `escarpins`, `cabine-sable`, `miroir` |
+| Homme, tailleur, chemisier | `chemises`, `costumes` | `c-sauge`, `c-noyer` | `mannequin-costume`, `-maille`, `portant-vestes`, `chemises-*`, `souliers`, `etagere-noyer` (démonstration étroite) |
+| Décontracté | `couleurs`, `robes` | `mur`, `c-laque` | `mannequin-jean`, `portant-couleurs`, `pile-jeans`, `tennis`, `etagere-vive` (démonstration large) |
+| Enfant | `couleurs` | `c-ciel` ou `mur`, `c-laque` | trois `buste-enfant-*`, `portant-enfant`, `cube-*`, `bottines-enfant` |
+| Maille, lingerie | `niches` | `mur`, `chene` | `buste-maille`, `pile-mailles`, `etagere-claire`, `cabine-sable` ; pas de sous-vêtement porté |
+
+| Pièce | Triangles | Largeur × hauteur × profondeur (m) |
+|---|---|---|
+| `mannequin-robe`, `-manteau`, `-jupe` | 548, 656, 673 | 0,69 × 1,77 × 0,54 au plus |
+| `mannequin-costume`, `-maille`, `-jean` | 518, 512, 636 | 0,66 × 1,85 × 0,40 au plus |
+| `buste-maille` | 355 | 0,53 × 1,56 × 0,38 |
+| `buste-enfant-robe`, `-salopette`, `-cire` (sans tête) | 313, 317, 371 | 0,50 × 1,04 × 0,41 au plus |
+| `portant-robes`, `-vestes`, `-couleurs` | 428, 450, 506 | 1,36 × 1,61 ; 1,26 × 1,56 ; 1,52 × 1,51 ; 0,50 de profondeur |
+| `portant-enfant` | 468 | 1,06 × 1,06 × 0,46 |
+| `pile-mailles`, `-vive` ; `-sombre`, `-jeans` | 82 ; 66 | 0,36 × 0,20 × 0,30 environ |
+| `chemises-blanches`, `-bleues` | 56 | 0,31 × 0,18 × 0,40 |
+| `sac-cuir`, `-noir`, `-vif` | 101 | 0,31, 0,25, 0,23 de large |
+| `escarpins` ; `souliers`, `tennis` ; `bottines-enfant` | 64 ; 52 ; 76 | 0,25 × 0,10 × 0,28 environ |
+| `chapeau-paille`, `-feutre` | 156 | 0,38 ; 0,32 de large |
+| `sacs-papier`, `caisse` | 88, 196 | 0,47 × 0,39 ; 0,74 × 0,44 |
+| `table-chene`, `table-blanche` | 48 | 1,30 × 0,76 × 0,70 ; 1,20 × 0,76 × 0,65 |
+| `gradin-chene`, `cube-corail`, `-canard`, `-blanc` | 12, 8, 8, 20 | hauteurs 0,42, 0,30, 0,44, 0,20 |
+| `miroir`, `cabine-sable`, `-verte`, `-corail` | 60, 168 | 0,57 × 1,68 × 0,36 ; 1,04 × 2,34 × 0,55 |
+| `etagere-claire`, `-noyer`, `-vive` | 250, 302, 306 | 1,00 × 2,05 × 0,34 |
+| `pouf-terre`, `-vert` ; `spots` ; `suspension-*` | 104 ; 86 ; 74 | 0,49 × 0,39 ; rail de 1,30 ; 0,34 à 0,40 de large |
+
+**Budget** : une boutique de 11 m tient deux mannequins, quatre bustes, un portant, une table, une cabine et une glace (4 481 triangles dedans, sur 4 500) ; compter un second portant à la place d'un mannequin. Étroite : 2 774.
+
+**À part** : `MATIERES` (9 bandes) et `COULEURS` (2 bandes) prennent 11 des 12 bandes d'un atlas d'adresse. Ôter les tissus que ses pièces ne portent pas ; `VE.peindre(A)` saute les motifs absents. Essai de bâti (sans photo) : 3,88 Mio de textures sur 4.
+
+**Au soleil (B1087)** : mannequins, bustes, chapeaux, sacs de cuir, souliers, poufs et suspensions sont fermés tout autour et peuvent être tournés. Les vêtements des portants, piles, étagères, cabines, tables, cubes et sacs de papier n'ont pas de dos. Jamais essayé au soleil.
+
+**Défauts** : bras et manches à cinq pans, mains en fuseau sans doigts, visibles de très près ; reflet de la glace peint, donc fixe ; estrade `chene` sur sol `chene` : son bord ne se voit pas ; panneaux un peu flous à 3 m de biais ; les rayures d'une bande ne courent que dans un sens (la hauteur est la lumière), donc pas de tissu à fleurs. `tennis`, `souliers` : blocs fermés, sans ouverture pour le pied ni semelle d'une autre couleur, visible à moins de 1 m.
+
+### Le café et le salon de thé (T778)
+Pas encore d'adresse : `metier-cafe-v1.txt`, 38 pièces, 10 341 triangles, 390 428 octets, atlas de 2,19 Mio (`tools/lieux/commun/metier_cafe.py`). Le paquet est près des 400 000 octets : une pièce de plus se paie d'une autre, ou va dans la recette de l'adresse.
+- **Trois genres, un atlas.** Café au zinc : damier, lambris vert, miroir et sirops, percolateur, guéridons, rotin tressé vert et crème. Coffee shop : lames et tasseaux de chêne, zelliges, machine et moulin, ardoise. Salon de thé : papier sauge, niches à théières, fauteuils, gâteaux.
+- **Mur du fond choisi morceau par morceau** : `murs=((s0, s1, 'zinc' | 'coffee' | 'salon', départ),)`, large de 2,84, 2,76 et 2,68 m ; plus long, il repart en miroir. Le reste est un mur nu (`ton`), à garnir de `carte`, `horloge`, `cadre`, `journaux`, `etagere-*`, posés à `d` = `CA.FOND`. Deux cafés voisins : ni le même morceau, ni le même comptoir.
+- **Salle** : `CA.salle(A, comptoir=(s0, s1), facade='zinc' | 'chene' | 'metro', dessus='zinc' | 'c-marbre', murs=…, ton='c-creme', lambris=('vert', 1.05) ou None, sol='carreau' | 'chene', banquettes=((s0, s1),), coussins=(…))`, avant les pièces.
+- **Tables** : `CA.dresser(s, d, table, gauche, droite, milieu, jeu)` rend la table, ses chaises et ce qui est dessus. Hauteurs : `CA.T` sur la table, `CA.C` sur le comptoir, 1,95 pour une lampe. Le comptoir tient de `d` = -2,2 à -1,55 : pièces vers -1,85.
+
+| Pièce | Triangles | Largeur × hauteur × profondeur (m) |
+|---|---|---|
+| `chaise-rotin`, `-chene`, `-bois` | 212, 86, 256 | 0,42 × 0,85 à 0,90 × 0,44 à 0,50 |
+| `fauteuil`, `tabouret` | 191, 200 | 0,65 × 0,78 × 0,63 ; 0,41 × 0,78 × 0,41 |
+| `gueridon`, `table-chene` | 180, 68 | 0,61 × 0,73 × 0,60 ; 0,68 × 0,73 × 0,68 |
+| `creme`, `express`, `flat-white` | 192, 198, 138 | 0,26 × 0,10 × 0,36 ; 0,36 × 0,05 × 0,26 ; 0,19 × 0,06 × 0,29 |
+| `the`, `gouter` | 305, 111 | 0,39 × 0,13 × 0,31 ; 0,23 × 0,08 × 0,19 |
+| `journal`, `bouquet` | 8, 138 | 0,25 × 0,01 × 0,30 ; 0,12 × 0,29 × 0,12 |
+| `machine-cafe`, `percolateur`, `moulin` | 392, 427, 161 | 0,73 × 0,53 × 0,48 ; 0,50 × 0,69 × 0,53 ; 0,19 × 0,55 × 0,25 |
+| `piles-tasses`, `tireuse`, `sirops` | 533, 196, 260 | 0,50 × 0,22 × 0,22 ; 0,40 × 0,47 × 0,18 ; 0,36 × 0,32 × 0,14 |
+| `vitrine-viennoiseries`, `-gateaux` | 622, 622 | 0,93 × 0,43 × 0,40 |
+| `gateau-carotte`, `-chocolat`, `cloche` | 266, 266, 415 | 0,34 × 0,24 × 0,33 ; 0,34 × 0,37 × 0,33 |
+| `bocaux` | 474 | 0,38 × 0,22 × 0,15 |
+| `plante-haute`, `plante-tombante` | 272, 340 | 0,60 × 1,27 × 0,42 ; 0,36 × 0,53 × 0,26 |
+| `carte`, `chevalet`, `cadre` | 36, 40, 36 | 1,16 × 0,82 ; 0,53 × 1,13 ; 0,52 × 0,70 |
+| `horloge`, `journaux` | 124, 48 | 0,38 × 0,38 ; 0,72 × 0,40 |
+| `etagere-tasses`, `-theieres` | 970, 894 | 0,96 × 0,68 × 0,21 |
+| `globe`, `cone`, `abat-jour` | 212, 142, 310 | 0,25, 0,38 et 0,47 de large, tige jusqu'au plafond |
+
+**11 m** : la démonstration large (10,6 m) atteint juste les 4 500 triangles du dedans. Y préférer un mur peint aux `etagere-*`, `cone` à `abat-jour`, `table-chene` et `chaise-chene` au bistrot, une seule vitrine.
+
+**Au soleil (B1087)** : pièces de mur et de comptoir dessinées des deux côtés, à tourner de 180° ; jamais essayé au soleil. **Intérieur à part** : `CA.MATIERES` (8 bandes), `CA.COULEURS` (2 bandes), `CA.peindre(A)` ; il ne reste que deux bandes au dehors, à fondre avec `vert`, `chene`, `laiton`. Non essayé.
+
+**Défauts** : mur peint du fond un peu flou à 3 m ; viennoiseries sombres et peu lisibles à 3 m ; cloche de verre rendue par ses arêtes (l'atlas est opaque) ; anses et pieds anguleux de très près ; mur nu derrière la porte si l'adresse n'y met rien.
+
+### La beauté (T779)
+Parfumeries, cosmétiques, savons et soins (pas les pharmacies) : `metier-beaute-v1.txt`, 32 pièces, 6 833 triangles, 246 932 octets, atlas de 1,95 Mio (`tools/lieux/commun/metier_beaute.py`). Aucune adresse ne le porte encore : boutiques d'essai au banc (T776).
+- **Se lit de loin** par les rayons de flacons éclairés par derrière, l'image à la fleur, les flacons géants et le gradin en vitrine ; à 3 m par le nuancier et ses rouges, le miroir lumineux, le plateau d'essai et ses languettes, les coffrets noués.
+- **Deux décors** : `BE.salle(A, style='clair' | 'ancien', vitrines=((s0, s1),), comptoir=(s0, s1), depart=…)`. `clair` : laque et chêne, travées de parfum, maquillage, soins. `ancien` : armoires de noyer, bocaux d'ambre et de cobalt, tiroirs, glace. `meuble`, `caisson` (comptoir) et `sol` prennent une autre matière : `sol='marbre', meuble='laque', caisson='chene'` donne une boutique de soins.
+- **Mur peint** : 8,28 m sur 1,5 m de haut par décor, repris du début au-delà ; les murs de côté montrent les mêmes rayons, pris ailleurs. L'image à la fleur est à 3,8 m, la glace ancienne à 3,7, le maquillage à 1,7 : `depart` les place. Meubles bas, corniche et podium de vitrine sont en volume.
+- **Verre** : peint (`verre`), même programme que le reste : bord sombre, fond épais, niveau du parfum, deux reflets. Les étiquettes ne portent que des filets.
+- **Hauteurs** : `BE.V` sur le podium, `BE.T` sur une table, `BE.C` sur le comptoir ; 2,4 pour une suspension, 2,3 pour un lustre, 1,65 à 1,9 pour un cadre ou le miroir mural (posés à 90 ou -90 degrés sur les murs de côté).
+- **Dos** : toutes les pièces de vitrine sont peintes derrière aussi et se tournent de 180 degrés (vu de près : `maquillage`, `gradin-clair`). À l'ombre, une pièce tournée de 180 degrés, de tout métier, sort plus claire et orangée : ne la tourner ainsi que sur une façade au soleil. `miroir-mural` n'a pas de dos.
+- **Intérieur à part** : `MATIERES`, `COULEURS` et `peindre(A)`, comme la boulangerie (essayé hors du jeu : l’atlas et la lumière se font ; aucune photo).
+
+| Pièce | Triangles | Largeur × hauteur × profondeur (m) |
+|---|---|---|
+| `flacon-geant-rose`, `-noir` ; `-goutte` | 56 ; 250 | 0,27 × 0,43 × 0,12 ; 0,30 × 0,44 × 0,29 |
+| `bonbonne` ; `vaporisateur-1`, `-2` | 215 ; 208 | 0,27 × 0,46 × 0,26 ; 0,24 × 0,16 × 0,12 |
+| `plateau-clair` ; `plateau-ancien` | 226 ; 314 | 0,54 × 0,18 × 0,30 ; 0,54 × 0,21 × 0,33 |
+| `gradin-clair` ; `gradin-ancien` | 812 ; 1 712 | 0,84 × 0,46 × 0,43 |
+| `maquillage` ; `tabouret` | 478 ; 194 | 0,56 × 0,32 × 0,33 ; 0,38 × 0,56 |
+| `miroir` ; `miroir-mural` | 160 ; 86 | 0,34 × 0,44 × 0,16 ; 0,68 de diamètre |
+| `coffrets-1`, `-2` ; `sac-clair`, `-sombre` | 76 ; 26 | 0,31 × 0,28 × 0,23 ; 0,22 × 0,31 × 0,11 |
+| `bouquet` ; `caisse` | 254 ; 22 | 0,34 × 0,35 × 0,32 ; 0,28 × 0,29 × 0,16 |
+| `savons` ; `savons-emballes` ; `soins` | 160 ; 70 ; 552 | 0,60 × 0,22 × 0,26 ; 0,54 × 0,24 × 0,19 ; 0,64 × 0,24 × 0,19 |
+| `socle-bas`, `-haut`, `-noyer` | 18 | 0,31 de côté ; 0,14, 0,32, 0,20 de haut |
+| `table-claire`, `table-noyer` | 110 | 1,20 × 0,80 × 0,56 |
+| `image-fleur`, `image-rose` | 28 | 0,64 × 0,94 × 0,04 |
+| `suspension` ; `lustre` | 50 ; 216 | 0,20 × 0,65 ; 0,46 × 0,67 × 0,42 |
+
+**Mesuré au banc** (dedans / total avec la devanture neutre) : 4,5 m ancienne 4 407 / 4 757 triangles, 42 024 octets ; 11 m claire 4 470 / 4 916, 49 656 octets ; 2,92 Mio. Il ne reste que 30 à 90 triangles sous le plafond de 4 500 : un seul gradin par boutique, et retirer une pièce avant d'en ajouter une.
+
+**Défauts restants** : à 3 m le mur peint montre ses pixels sur les bouchons ronds ; les flacons ronds en volume ont des facettes visibles de près ; le bouquet reste simple ; au-delà de 8,28 m les mêmes travées reviennent ; les deux flacons géants carrés ont la même forme.
+
+### Bijoux et montres (T780)
+
+`tools/lieux/commun/metier_bijoux.py`, métier `bijoux` : grands joailliers, horlogers, bijoutiers de quartier, montres à petit prix. Aucune adresse encore ; vu au banc seulement.
+
+- **Ce qui se lit** : à 8 m, niches éclairées ou rayons de montres, étal cerclé de laiton, lustre ou pendules ; à 3 m, bustes, plateaux, montres, comptoir éclairé.
+- **Deux styles** dans le même atlas, `salle(A, style=…)` : `feutre` (boiseries vertes à filets dorés, niches, acajou, velours nuit) et `clair` (mur pâle, rayons de montres, marbre, laque blanche). Le mur peint fait 4,14 m par style, lu en aller et retour depuis `depart`.
+- **`salle`** : `etals` [(s0, s1)], tables de vitrine, dessus à `ETAL` (0,86 m) ; `dossiers` [(s0, s1, z)], écran tendu derrière un étal ; `comptoirs` [(s0, s1)], vitrines-comptoirs garnies et éclairées, dessus à `COMPTOIR` (1,06 m) ; `cotes=False`, murs de côté unis, à garnir de pendules.
+- **Deux voisines différentes** : changer de style, puis `depart`, `cotes`, l'écran, et la marchandise de tête (bustes, gradins de montres ou bracelets).
+- **Contraste** : buste sombre devant l'écran clair, montres sur velours. Clair sur clair, la marchandise disparaît à 3 m (premier essai).
+- **L'éclat** : un bijou est plus petit que la maille de la lumière cuite ; `luit` impose la lumière de chaque facette. L'or, l'argent et l'or rose sont des couleurs passées en métal (`METAL`). Aucun programme nouveau.
+- **Façade au soleil (B1087)** : poser `pendule-*-soleil` ou `applique-soleil` à 180° au même endroit : mêmes points, normale vers le fond. Vérifié par le calcul, pas dans une rue au soleil.
+- **À part** : `Atelier(…, {**BI.MATIERES}, {**BI.COULEURS}, …, chaud=BI.CHAUD, **BI.ATLAS)`, puis `BI.peindre(A)`, `BI.salle`, `BI.poser`. Essayé hors ligne, sans paquet.
+
+| Pièces | Triangles | Largeur × hauteur × profondeur de la première (m) | Quoi |
+|---|---|---|---|
+| `buste-emeraude`, `buste-or`, `buste-perles`, `buste-rubis` | 322 à 431 | 0,22 × 0,31 × 0,19 | bustes parés : rivière et émeraude, sautoir d'or, deux rangs de perles, plastron de rubis |
+| `cones-1`, `cones-2` | 327 | 0,14 × 0,09 × 0,07 | trois cônes et leurs bagues |
+| `potence-1`, `potence-2` | 378 à 414 | 0,27 × 0,16 × 0,10 | boudin et ses bracelets |
+| `montre-cuir`, `montre-acier`, `montre-sport`, `montre-doree`, `montre-verte`, `montre-rose`, `montre-sobre`, `montre-claire` | 84 à 92 | 0,05 × 0,11 × 0,07 | une montre sur son C, huit cadrans, huit heures |
+| `plateau-bagues` | 90 | 0,29 × 0,13 × 0,17 | plateau penché, image et six pierres en relief |
+| `plateau-montres`, `plateau-pendentifs`, `plateau-joncs` | 12 | 0,29 × 0,13 × 0,17 | plateau penché, tout dans l'image |
+| `ecrin-bleu`, `ecrin-rouge` | 110 | 0,07 × 0,08 × 0,09 | écrin ouvert et sa bague |
+| `boucles` | 128 | 0,09 × 0,12 × 0,03 | pendants d'oreilles sur velours |
+| `socle-1`, `socle-2`, `socle-3` | 18 | 0,24 × 0,10 × 0,20 | cubes de velours de 10, 20 et 32 cm |
+| `socle-clair-1`, `socle-clair-2`, `socle-clair-3` | 18 | 0,30 × 0,09 × 0,20 | cubes blancs de 9, 19 et 30 cm |
+| `gradin-velours`, `gradin-suede` | 44 | 0,84 × 0,24 × 0,38 | trois marches de 8, 16 et 24 cm |
+| `colonne` | 377 | 0,52 × 1,92 × 0,42 | vitrine haute, se voit de tous les côtés |
+| `bureau` | 262 | 1,14 × 0,77 × 0,61 | table de vente |
+| `fauteuil` | 172 | 0,62 × 0,85 × 0,57 | le dossier vers la rue |
+| `miroir` | 132 | 0,20 × 0,38 × 0,14 | miroir de comptoir |
+| `orchidee` | 204 | 0,34 × 0,50 × 0,20 | fleurs |
+| `rideau` | 168 | 0,54 × 2,53 × 0,09 | pan de velours, fermé derrière |
+| `lustre` | 556 | 0,56 × 0,96 × 0,63 | à z = 2,0, plafond à 2,95 |
+| `suspension` | 83 | 0,24 × 0,85 × 0,24 | à z = 2,1, plafond à 2,95 |
+| `rampe` | 112 | 0,90 × 0,12 × 0,07 | trois spots, à z = 2,5 |
+| `pendule-1`, `pendule-2`, `pendule-3` | 88 | 0,35 × 0,34 × 0,05 | murales ; `-soleil` : voir plus bas |
+| `applique` | 74 | 0,15 × 0,26 × 0,17 | murale ; `-soleil` : voir plus bas |
+
+**Mesures** (`banc_metier.py`) : 48 pièces, 290 372 octets, atlas 704 × 640, 2,43 Mio. Démonstration de 4,6 m : 4 402 triangles dedans, 4 752 en tout ; de 10,6 m : 4 452 et 4 950 ; 3,41 Mio chacune. Il reste donc peu de place dedans : un buste coûte autant que quatre montres, un plateau peint presque rien.
+
+**Défauts** : les bouts du comptoir vitré sont pleins, gris bleu, et non transparents ; les bagues en relief ne se voient qu'à 1 m ; au-delà de 4,14 m, le mur du fond se répète en miroir ; les plateaux peints sont quatre, à alterner ; l'or en relief est plus pâle que l'or peint. Toutes les pièces ont été vues de près au banc (29 déc.).
+
 ## Intérieurs à part
 Un intérieur demandé par le propriétaire pour une adresse précise, différent du standard de son métier. Il n'appartient qu'à cette adresse.
 - **Il ne dépend plus du métier** : tout est dans le paquet de l'adresse (pas de `metier`), comme Théma et Edenne. Tant qu'on ne la rebâtit pas, rien de ce qui change ailleurs ne l'atteint. La rebâtir, en revanche, relance sa recette avec le code du moment, métier compris : l'outil le dit et s'arrête (ci-dessous). Prix : son propre téléchargement et son propre atlas, comptés dans les mêmes bornes.
@@ -310,6 +458,22 @@ Un intérieur demandé par le propriétaire pour une adresse précise, différen
 | Boutique | Lieu | Demande du propriétaire | Date |
 |---|---|---|---|
 | (aucune pour l'instant) | | | |
+
+## Un métier sans adresse (T776)
+
+Un intérieur partagé se fait avant qu'une boutique le porte. Il coûte au joueur la ligne de `METIERS` dans la page ; son paquet n'est jamais téléchargé (le jeu ne demande que les métiers de ses adresses).
+
+1. `tools/lieux/commun/metier_<nom>.py`, sur le modèle de la boulangerie (`NOM`, `PIECES`, `MODELE`, `salle`, `poser`, `palette`, `LAMPES`…), plus `DEMOS` : `'etroite'` (4 à 5 m) et `'large'` (9 à 11 m), deux agencements différents, chacune `largeur`, `salle`, `pieces`, au besoin `porte` et `lampes`.
+2. `python3 tools/lieux/lieu.py --metier <nom>` : paquet, ligne de `metiers.json` et de `metiers.ts` (inscrit seul au premier passage) ; refait librement tant qu'il n'est pas sur `origin/main`.
+3. `cd client && node test/banc-metier.mjs <nom> [--sortie <dossier>]` : les chiffres, puis les deux boutiques dans le jeu (3 m de face, 3 m à 45°, 8 m, 11,5 m), planche `banc-<nom>.jpg`. Sans navigateur : `python3 tools/lieux/commun/banc_metier.py <nom>`.
+
+Bornes du banc : 6 000 triangles dont 4 500 au plus dedans, 4 Mio dont 1,4 laissé au dehors, 400 000 octets par paquet. Les démonstrations de la boulangerie ont 2 226 et 4 600 triangles, celles du restaurant 3 518 et 4 145 (dehors neutre : 350 à 418 ; une vraie devanture en demande environ 1 500).
+
+- Le banc habille `paulino` de malesherbes (11 m, à l'ombre) dans une copie temporaire du dépôt, port à part : plusieurs bancs à la fois, rien d'écrit dans le jeu. Il lui faut numpy, pillow et Chrome.
+- Fichiers : `tools/lieux/commun/banc_metier.py` (devanture neutre et mesures), `client/test/banc-metier.mjs` (photos).
+- Essais : `client/test/t776-metiers.test.mjs`, pour tout métier de `metiers.json` sans y toucher. Démonstrations et outil ne tournent qu'avec numpy et pillow (pas sur GitHub).
+- Plusieurs branches : chaque métier est son module et une ligne de `metiers.json` et `metiers.ts`, fusionnés en union (`.gitattributes`) ; le test refuse un doublon. Ne pas retoucher le dessin partagé (`devanture_pres.py`, `etalages_pres.py`) pour un métier.
+- Limite : le banc ne montre ni le soleil ni une façade de biais à la rue ; la devanture neutre n'a ni store ni enseigne.
 
 ## La devanture simple suit la HD (T758)
 
