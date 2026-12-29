@@ -38,12 +38,12 @@ Choix par défaut de l'orchestrateur, non décisions du propriétaire : ne pas d
 - **Eau** : `z-seine`, dessinée par le jeu avec la Seine de la place (`docs/lieux/fiche.md`, « L'eau »).
 - **Budget (v3)** : 31 822 triangles au pire, 16 appels, 4,3 Mio de textures.
 - **Faible à l'image** : quai nu et bout de l'île vide, repris à l'étape 4.
-- **Reste** : vraies devantures (58 clefs, ci-dessous), les deux raccords. Au raccord : l'horizon double celui d'`arts` (Louvre, Institut) ; la passerelle des Arts n'est pas dessinée d'ici ; la porte est s'écrit dans la fiche d'`orfevres`.
+- **Reste** : vraies devantures (54 clefs sur 58, ci-dessous), les deux raccords. Au raccord : l'horizon double celui d'`arts` (Louvre, Institut) ; la passerelle des Arts n'est pas dessinée d'ici ; la porte est s'écrit dans la fiche d'`orfevres`.
 
 ## Étape 2, les façades (29 déc., paquet v4)
 - **Dessiné** (`commun/facade_dauphine.py`) : les deux pavillons d'entrée (brique orangée, chaînes et encadrements de pierre, arcades, comble d'ardoise à lucarnes), puis les maisons de la place, de sa rue et des quais : 54 fronts, 16 modèles, 7 familles de mur. Deux voisines n'ont jamais le même modèle, ni à la fois le même mur et la même croisée. Baies en retrait vrai de 0,38 m, encadrements en saillie de 0,07 m, volets, corniches, rez-de-chaussée ouverts. L'autre rive n'a qu'une peinture variée.
 - **Sourcé** : arcades et logis au-dessus, brique, pierre et ardoise, pavillons d'angle conservés (W) ; teintes et rythme des pavillons d'après Panoramax. **Supposé** : hauteurs d'étage, modèle donné à chaque maison, volets, emplacement et largeur de chaque devanture.
-- **Devantures** : 58, toutes ordinaires, une clef chacune (`dauphine-n`, `orfevres-n`, `quai-n`, des rangs et non des numéros de rue). `python3 tools/lieux/commun/boutiques_dauphine.py` les donne avec leur position ; une facade de `numeros/` au même nom prend la place (essayé avec deux). Compter alors 3 appels et 1,7 Mio de plus dès la première : accorder ce budget avant.
+- **Devantures** : 58, ordinaires sauf quatre depuis la v7 (« Vraies devantures »), une clef chacune (`dauphine-n`, `orfevres-n`, `quai-n`, des rangs et non des numéros de rue). `python3 tools/lieux/commun/boutiques_dauphine.py` les donne avec leur position ; une facade de `numeros/` au même nom prend la place (essayé avec deux).
 - **Pavés** : `style.grain_vrai` ; pierres de 10 cm au lieu de 37.
 - **Budget (v4)** : 39 986 triangles au pire, 20 appels, 10,1 Mio de textures, 946 924 octets.
 - **Devant la statue** : 80 appels et 152 000 triangles viennent surtout de la foule proche, non du paquet (20 appels, 39 986 triangles au plus) : sans personne à quelques mètres, 34 à 40 appels ; déduit des vues, non isolé.
@@ -67,6 +67,15 @@ Choix par défaut de l'orchestrateur, non décisions du propriétaire : ne pas d
 - **Budget (v6)** : 50 771 triangles au pire, 27 appels, 12,3 Mio de textures, 1 170 296 octets. Les triangles des arbres, en copies, ne sont pas dans ce compte.
 - **Faible à l'image** : un seul modèle pour toutes les essences ; ni terrasses ni parasols sur la place ; les potelets serrés à sa pointe datent du brouillon ; quai peu peuplé (15 passants sur 150 dans les deux premiers cinquièmes) ; le square se voit surtout comme des houppiers.
 - **À savoir** : une vue posée par `--vue` ne montre pas les passants à moins de 45 m devant la caméra (`APPARAIT_D`, `jeu/vie-zones.ts`) ; en marchant, ils sont là.
+
+## Vraies devantures (29 déc., paquet v7)
+- **Dessiné** (`commun/numeros/`) : 13, place du Pont-Neuf (Taverne Henry IV et Raphaël Bedos, `dauphine-3` et le côté ouest) ; 15, place Dauphine (Restaurant Paul, `dauphine-30`) ; 19, place Dauphine (Le Caveau du Palais, `dauphine-27` et `-28`). Restent 54 devantures ordinaires.
+- **Repris à l'assemblage** : lettres de Bedos foncées et agrandies ; « LE CAVEAU DU PALAIS » du store de gauche élargi de 26 à 44 % du store, en lettres pleines (cernées sur les photos, illisibles à cette taille).
+- **Pierre des rez-de-chaussée** : `style.facade_dauphine.pierre_rez`, plus blonde et sans traînées, pour ce lieu seul ; seule la feuille est repeinte (ni triangle ni appel). Les étages gardent leurs teintes.
+- **Relief versé deux fois** (B1306) : corrigé dans `boutiques_dauphine.py`, qui sert aussi `orfevres` (sans numéro dessiné : son paquet ne change pas).
+- **Budget (v7)** : @BUDGET@
+- **À confirmer** : le numéro de Raphaël Bedos (OpenStreetMap n'en donne pas : déduit de sa place) ; la partie à deux arcs du 19 (`dauphine-27`), peut-être au 17 ; la position du 15 dans la rangée ; le bas du côté sud du 13, caché par un échafaudage sur les photos.
+- **Faible à l'image** : à 8 m, le nom de Bedos et celui du store de gauche du 19 se devinent plus qu'ils ne se lisent.
 
 ## Sources
 - **W** : Wikipédia en français, « Pont Neuf », « Place Dauphine » et « Square du Vert-Galant » (lues le 29 déc. 2026, faits seulement).
