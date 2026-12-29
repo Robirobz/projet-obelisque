@@ -97,3 +97,7 @@ Rebâti parce qu'il montre le sol de `maubeuge3` v13 à sa porte ; rien d'autre 
 ## B1082 (29 déc., paquet v11)
 
 Rebâti parce qu'il montre le carrefour, les arbres et la rive nord de `maubeuge3` v14 à sa porte ; rien d'autre ne change. Seuls les maillages et images `repli-*` ont changé d'octets.
+
+## B1101 : plus de façades en travers de la rue de Dunkerque (29 déc., paquet v12)
+
+Deux points de plus dans `ouverts` ôtent les deux façades qui fermaient le cadre en travers de la rue de Dunkerque : `maubeuge3` v15 dessine cette rue jusqu'au bout. Cause, reste et essai : `maubeuge3.md`, B1101. 31 appels, 49 842 triangles au pire, paquet 1 682 420 puis 1 681 428 octets.
