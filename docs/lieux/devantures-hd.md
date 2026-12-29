@@ -444,6 +444,44 @@ Parfumeries, cosmétiques, savons et soins (pas les pharmacies) : `metier-beaute
 
 **Défauts** : les bouts du comptoir vitré sont pleins, gris bleu, et non transparents ; les bagues en relief ne se voient qu'à 1 m ; au-delà de 4,14 m, le mur du fond se répète en miroir ; les plateaux peints sont quatre, à alterner ; l'or en relief est plus pâle que l'or peint. Toutes les pièces ont été vues de près au banc (29 déc.).
 
+### L'épicerie, le primeur et le bio (T843)
+Pas encore d'adresse : `metier-epicerie-v1.txt`, 37 pièces, 10 182 triangles, 380 280 octets, atlas de 2,56 Mio (`tools/lieux/commun/metier_epicerie.py` ; les fruits : `fruits_peints.py`, quinze espèces). Le paquet est près des 400 000 octets : une pièce de plus se paie par une pièce de moins.
+- **Se lit de loin** par l'étal penché et ses taches de couleur, les rayons pleins, les jambons pendus ; à 3 m par les ardoises de prix, le vrac en silos, la vitrine à la coupe, les pyramides de conserves.
+- **Un tas de fruits** : une nappe peinte qui bombe, et des fruits en volume serrés dessus, le bord d'abord (`GARNI` : combien par espèce). Ne pas baisser `GARNI` pour gagner des triangles : retirer un cageot.
+- **L'étal** : `etals=((s0, s1, d, z, gradins),)` dans `salle`, garni par `*EP.ranger(s0 + 0.02, d, z, (rang de devant…), (rang de derrière…))`, un cageot tous les 41 cm, `None` laisse une place. Alterner les couleurs, jamais deux espèces voisines du même ton.
+- **Mur peint** : `murs=((s0, s1, 'primeur' | 'fine' | 'frais', départ),)`, 6,4 m en tout ; `cotes=(('g' | 'd', d0, d1, morceau, départ),)` met les mêmes rayons sur un mur de côté, qui sinon reste nu et clair.
+- **Hauteurs** : `EP.T` sur une table (`tables`), `EP.C` sur le comptoir, 1,95 pour ce qui pend (`cone`, `abat-jour`, `jambons`, `balance-pendue`), `EP.FOND` en profondeur pour `carte`. Rien devant la carte : les jambons la cachent si elle est à leur hauteur.
+- **Primeur, bio** : chêne, carreaux de terre cuite, étal à deux gradins, vrac et balance. **Épicerie fine** : `facade='zinc'`, `sol='noyer'`, `lambris=('noyer', 0.95)`, vitrine, jambons, tables.
+- **Supérette de quartier** : murs `frais` sur la moitié du fond et `fine` sur le reste, `cotes` des deux côtés, sol `carreau`, deux `gondole` en travers à 1,7 m de la vitre, un étal d'un seul gradin (six cageots) d'un côté de la porte, comptoir de chêne court et sa `balance` de l'autre, deux `cone`. Ni vitrine à la coupe ni jambons. Recette non photographiée.
+- **Intérieur à part** : `MATIERES`, `COULEURS`, `ATLAS` et `peindre(A)`, comme la boulangerie.
+
+| Pièce | Triangles | Largeur × hauteur × profondeur (m) |
+|---|---|---|
+| `cageot-orange` | 188 | 0,40 × 0,22 à 0,26 × 0,34 |
+| `cageot-pomme-rouge`, `cageot-pomme-verte`, `cageot-tomate` | 216 | 0,40 × 0,22 à 0,26 × 0,34 |
+| `cageot-citron`, `cageot-avocat`, `cageot-carotte`, `cageot-banane` | 224 ; 228 ; 248 ; 236 | 0,40 × 0,22 à 0,26 × 0,34 |
+| `cageot-fraise`, `cageot-champignon` | 320 ; 256 | 0,40 × 0,22 à 0,26 × 0,34 |
+| `cageot-salade`, `cageot-aubergine`, `cageot-courgette` | 66 ; 168 ; 188 | 0,40 × 0,22 à 0,26 × 0,34 |
+| `cageot-raisin-noir`, `cageot-raisin-blanc` | 152 ; 158 | 0,40 × 0,22 à 0,26 × 0,34 |
+| `corbeille-pommes`, `corbeille-citrons` | 276 ; 342 | 0,42 × 0,20 × 0,41 ; 0,42 × 0,19 × 0,41 |
+| `sac-lentilles`, `sac-haricots`, `sac-riz` | 284 | 0,44 × 0,54 × 0,43 |
+| `vrac` | 296 | 0,98 × 0,90 × 0,31 |
+| `balance`, `balance-pendue` | 88 ; 226 | 0,36 × 0,50 × 0,33 ; 0,34 × 1,50 × 0,33 |
+| `herbes` | 476 | 0,51 × 0,26 × 0,23 |
+| `conserves-tomates`, `conserves-sardines` | 300 | 0,32 × 0,35 × 0,10 ; 0,32 × 0,35 × 0,11 |
+| `confitures`, `huiles` | 488 ; 304 | 0,47 × 0,19 × 0,22 ; 0,50 × 0,31 × 0,10 |
+| `caisse-vin` | 340 | 0,33 × 0,35 × 0,24 |
+| `vitrine-coupe` | 902 | 1,73 × 1,25 × 0,70 |
+| `jambons` | 680 | 1,30 × 1,18 × 0,17 |
+| `trancheuse` | 296 | 0,54 × 0,40 × 0,30 |
+| `gondole` | 408 | 1,26 × 1,30 × 0,40 |
+| `chevalet`, `carte` | 40 ; 36 | 0,53 × 1,13 × 0,04 ; 1,16 × 0,82 × 0,04 |
+| `cone`, `abat-jour` | 142 ; 310 | 0,38 × 1,00 × 0,38 ; 0,47 × 1,01 × 0,46 |
+
+**Mesuré au banc** (dedans / total avec la devanture neutre) : 4,7 m primeur 4 498 / 4 848 triangles, 40 848 octets ; 10,6 m épicerie fine 4 484 / 4 950, 52 796 octets ; 3,53 Mio. Il ne reste presque rien sous le plafond de 4 500 : retirer une pièce avant d'en ajouter une.
+
+**Défauts restants** : vus de près, les jambons finissent en pointe et leur couenne est un pan net ; les herbes sont pâles sur le noyer ; la tablette de verre de la vitrine est peinte, donc opaque ; le mur peint se répète au-delà de 2,3 m d'un même morceau (retourné). La sonde de T850 croit les cageots enfoncés dans leur tablette penchée : `VOULUS` le lui dit.
+
 ## Intérieurs à part
 Un intérieur demandé par le propriétaire pour une adresse précise, différent du standard de son métier. Il n'appartient qu'à cette adresse.
 - **Il ne dépend plus du métier** : tout est dans le paquet de l'adresse (pas de `metier`), comme Théma et Edenne. Tant qu'on ne la rebâtit pas, rien de ce qui change ailleurs ne l'atteint. La rebâtir, en revanche, relance sa recette avec le code du moment, métier compris : l'outil le dit et s'arrête (ci-dessous). Prix : son propre téléchargement et son propre atlas, comptés dans les mêmes bornes.

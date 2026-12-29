@@ -451,8 +451,8 @@ MODELE = [
 
 
 # ---------------------------------------------------------------- l'adresse
-def salle(A, comptoir=None, facade='zinc', dessus='zinc', murs=(), ton='c-creme', lambris=('vert', 1.05), sol='carreau', banquettes=(), coussins=('c-velours', 'c-sauge'), prof=PROF, haut=HAUT):
-    """La salle à ses vraies cotes, au choix de l'adresse :
+def salle(A, comptoir=None, facade='zinc', dessus='zinc', murs=(), ton='c-creme', lambris=('vert', 1.05), sol='carreau', banquettes=(), coussins=('c-velours', 'c-sauge'), prof=PROF, haut=HAUT, peints=(MUR, MURS, {'zinc': 'vert', 'coffee': 'chene', 'salon': 'c-blanc'})):
+    """La salle à ses vraies cotes, au choix de l'adresse (`peints` : la largeur peinte, ses morceaux et leurs montants ; l'épicerie donne les siens) :
     `comptoir` (s0, s1), sa `facade` ('zinc' : panneaux verts à filet de laiton ; 'chene' : tasseaux ; 'metro' : carreaux blancs) et son `dessus` ('zinc' à boudin ou 'c-marbre') ;
     `murs` : ce qui est peint au fond, [(s0, s1, 'zinc' | 'coffee' | 'salon', départ en m)] ; le reste du mur est nu, de la couleur `ton`, à garnir de pièces de mur ;
     `lambris` (matière, hauteur) ou None ; `sol` : 'carreau' (damier) ou 'chene' (lames) ; `banquettes` [(s0, s1)] de chêne au fond, `coussins` leurs couleurs."""
@@ -475,9 +475,9 @@ def salle(A, comptoir=None, facade='zinc', dessus='zinc', murs=(), ton='c-creme'
             A.pan(a, b, bas, haut, -prof, ton, 0.7)
             if lambris: A.pan(a, b, SOL, bas, -prof, lambris[0], 1.0); n = max(1, round((b - a) / 0.55)); w = (b - a) / n; A.bloc(a, b, -prof, -prof + 0.03, bas - 0.05, bas, lambris[0], 'fh', 1.2); [E.panneau(A, a + w * k + 0.03, a + w * (k + 1) - 0.03, SOL + 0.14, bas - 0.08, -prof + 0.012, lambris[0], 0.01, 0.05) for k in range(n)]
         for a, b, nom, *d in murs:
-            m0, m1 = MURS[nom]; l0 = m1 - m0; s = a; d = d[0] if d else 0.0; b = min(b, s1)
-            while s < b - 1e-6: k, v = divmod(d + s - a, l0); l = min(l0 - v, b - s); q0, q1 = ((m0 + v) / MUR, (m0 + v + l) / MUR) if k % 2 == 0 else ((m1 - v) / MUR, (m1 - v - l) / MUR); A.face([(s, -prof, SOL), (s + l, -prof, SOL), (s + l, -prof, haut), (s, -prof, haut)], ('fond', (q0, 0, q1, (haut - SOL) / (HAUT - SOL))), (0, 1, 0)); s += l
-            c = {'zinc': 'vert', 'coffee': 'chene', 'salon': 'c-blanc'}[nom]; [A.bloc(x - 0.035, x + 0.035, -prof, -prof + 0.05, SOL, haut, c, 'fgd', 1.2) for x in (a, b) if s0 + 0.1 < x < s1 - 0.1]
+            m0, m1 = peints[1][nom]; l0 = m1 - m0; s = a; d = d[0] if d else 0.0; b = min(b, s1)
+            while s < b - 1e-6: k, v = divmod(d + s - a, l0); l = min(l0 - v, b - s); q0, q1 = ((m0 + v) / peints[0], (m0 + v + l) / peints[0]) if k % 2 == 0 else ((m1 - v) / peints[0], (m1 - v - l) / peints[0]); A.face([(s, -prof, SOL), (s + l, -prof, SOL), (s + l, -prof, haut), (s, -prof, haut)], ('fond', (q0, 0, q1, (haut - SOL) / (HAUT - SOL))), (0, 1, 0)); s += l
+            c = peints[2][nom]; [A.bloc(x - 0.035, x + 0.035, -prof, -prof + 0.05, SOL, haut, c, 'fgd', 1.2) for x in (a, b) if s0 + 0.1 < x < s1 - 0.1]
         for a, b in banquettes: banquette(A, a, b, coussins, prof)
         if comptoir: bar(A, *comptoir, facade, dessus)
 def banquette(A, a, b, coussins, prof=PROF):
