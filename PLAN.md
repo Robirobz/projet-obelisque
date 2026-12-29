@@ -31,7 +31,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T781 | Frame time after PR #354, for information (owner, 29 Dec) | review | builder | Software rendering, relative only. OK everywhere except one Étoile ring view, heading west: +7.2 / +6.3 % (noise ±2.5; 5 % rule), other ring views +1 to +6. Trees cost about 5 % of that view, relief stone nothing measurable. Owner: accept, or B1175. `PROGRESS.md` T781. |
-| T854 | B1177: `opera`'s far drawing of rue La Fayette stands across place Diaghilev when `garnier` is open; the player walks through it | doing | builder-visual | Seen by the review of PR #354, older than it (`opera > garnier`, 221 points, `t715-murs`). |
+| T854 | B1177: `opera`'s far drawing of rue La Fayette stands across place Diaghilev when `garnier` is open; the player walks through it | review | builder-visual | Done: `opera` v15, 828 triangles go away while `garnier` is shown (`garnier/voisin`), the rest of the street stays; `t715-murs` line removed (221 to 0). No extra draw call. Not checked: iPhone, frame time. |
 | T855 | B1179: the Marigny theatre has almost no west-facing walls, seen from the Rond-Point gardens | doing | builder-visual | Seen by the same review, older than it. `rondpoint` has 6,920 bytes and 245 triangles left. |
 | T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
 | T700–T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite, dans l'ordre : `docs/lieux/champs-reste.md` | todo | | |
@@ -326,3 +326,4 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1155 | (T702) `Brouillon` rebuilds the plan with Concorde's two hôtels and drops the kerb-based roadway: check the other rotated boulevard places (augustin, elysees, georgev, haussmann, malesherbes, vignon), not verified | todo |
 | B1156 | (T702) `georgev` seen from the Étoile (`repli-*`): add lamps and car silhouettes (`silhouettes`) | todo |
 | B1159 | (T702) Étoile: low arcaded building with a flat brown roof panel seen from (-2035; -34) heading 341°, left of the hôtel | todo |
+| B1228 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |
