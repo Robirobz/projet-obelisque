@@ -502,6 +502,7 @@ def poser(A, liste):
 V, C, G, AFFICHE = VITRINE, COMPTOIR, GONDOLE, 1.75
 SALLE = dict(style='moderne', travees=('visage', 'corps', None, 'solaire', 'ordonnance', '-ordonnance', 'sante', 'bebe'), gauche=('-corps', '-visage', '-sante'), vitrines=((0.2, 5.44), (6.95, 8.2)), comptoirs=((4.3, 5.5), (5.9, 7.1)))
 # la boutique modèle, 8,4 m : toutes les pièces y sont, c'est là que leur lumière est cuite
+MURALES = ('affiche-soleil', 'affiche-feuille', 'cadre-plante')  # la sonde : le dos au mur
 MODELE = [
     ('cube-bas', 0.4, -0.5, V), ('tube-geant', 0.4, -0.5, V + 0.12), ('cube-haut', 0.72, -0.5, V), ('flacon-geant', 0.72, -0.5, V + 0.3), ('etuis-vert', 1.12, -0.55, V), ('etuis-orange', 1.6, -0.55, V), ('etuis-bleu', 2.0, -0.55, V), ('gamme', 2.61, -0.5, V), ('solaires', 3.4, -0.5, V), ('bebe', 4.2, -0.5, V), ('alambic', 5.0, -0.5, V),
     ('cube-vert', 7.11, -0.55, V), ('vase', 7.11, -0.55, V + 0.2), ('socle-noyer', 7.42, -0.55, V), ('chevrette', 7.4, -0.55, V + 0.16), ('meuble', 7.88, -0.6, V), ('balance', 0.55, -0.2, V), ('tensiometre', 1.0, -0.2, V), ('pese-bebe', 1.85, -0.26, V), ('mortier-bronze', 2.62, -0.19, V), ('mortier-blanc', 3.03, -0.19, V), ('livre', 4.2, -0.2, V),

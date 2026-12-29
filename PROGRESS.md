@@ -9803,3 +9803,11 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Premier passage au banc : maison trop pâle, plateaux du comptoir délavés, rochers sans contraste. Corrigé : bruns plus profonds, niches moins jaunes, fonds de plateau champagne.
 - Vues de près (démonstrations provisoires, 1,15 m puis 0,75 m de la façade). Refaits : macarons (crème et collerette au lieu d'un disque plat), sucettes (spirale entière), rochers (caissette et feuille froissée), cabosse (deux rangs de plus), couvercle du coffret ; ruban tombé devant le coffret retiré, il semblait flotter.
 - Sonde de T850 : démonstrations sans défaut ; dans le modèle, un coffret entrait dans un socle, écarté de 5 cm.
+
+## B1230 : la sonde des intérieurs partagés, suites de la relecture (29 déc.)
+
+- La sonde est sortie de `banc_metier.py` dans `sonde_metier.py`. Sièges, pièces murales, pièces en l'air : déclarés par chaque module, un oubli de siège est un défaut. Règles et angles morts : `devantures-hd.md`, « Un métier sans adresse ».
+- Cageots : bien posés, ils sont tous à 7 mm de leur tablette ; borne à 15 mm, donc 10 cm trop bas ou 15 cm trop haut sont dits.
+- La règle des pièces murales a trouvé la carte, le cadre et l'horloge du café, et la carte de l'épicerie, à 10 ou 11 cm du mur dans les démonstrations : remis au mur (`PLAT`). Dans `MODELE` ils restent : les y déplacer change l'empreinte des deux paquets (essayé).
+- `--adresse` sur les quatre adresses de métier : rien aux deux Paulo ; `vignon` et `amsterdam` ont de vrais défauts, listés dans la doc et non touchés.
+- Palace : `depart` 2,4 → 2,9, casier de 8,7 à 9,05, entre deux miroirs. Épicerie : jambons de 5,2 à 6,7, carte levée de 11 cm ; « À LA COUPE » se lit de face et à 45°.
