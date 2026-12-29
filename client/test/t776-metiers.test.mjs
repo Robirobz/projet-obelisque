@@ -65,6 +65,15 @@ describe.skipIf(!outils)('T776 : les démonstrations et l\'outil', () => {
     fs.writeFileSync(module_, source); lieu();
     expect(lire(paquet)).toBe(v1); expect(banc(tmp, 'zzz')).toMatchObject({ code: 0, d: { zzz: { defauts: [] } } });
   }, 240000);
+  // T850 : la relecture a trouvé les chaises du café dos à leur table, dossier dans le plateau ; une montre noyée dans son socle
+  it('la sonde : les chaises du café dos à leur table, un dossier dans le plateau, un pied noyé ; rien à redire quand tout est posé juste', () => {
+    const sonder = (metier, largeur, pieces) => { const r = spawnSync('python3', ['-c', `import sys, json; sys.path.insert(0, '${path.join(DEPOT, COMMUN)}')\nimport banc_metier as B, metier_${metier} as M\nprint(json.dumps(B.sonder(M, dict(largeur=${largeur}, salle={}, pieces=[${pieces}])), ensure_ascii=False))`], { encoding: 'utf8', env }); expect(r.stderr).toBe(''); return JSON.parse(r.stdout).join(' | '); };
+    const cafe = g => sonder('cafe', 3, `('table-chene', 1.5, -1.5, M.SOL, 3), ('creme', 1.5, -1.5, M.T), ('chaise-chene', 0.97, -1.53, M.SOL, ${-90 * g}), ('chaise-chene', 2.03, -1.47, M.SOL, ${90 * g})`);
+    expect(cafe(1)).toMatch(/table-chene \S+ \S+ \S+ traverse chaise-chene.*chaise-chene \(0\.97.* tourne le dos à table-chene.*chaise-chene \(2\.03.* tourne le dos à table-chene/);
+    expect(cafe(-1)).toBe('');
+    const montre = h => sonder('bijoux', 3, `('socle-3', 1.5, -1.5, 0.86), ('montre-acier', 1.5, -1.48, 0.86 + ${h})`);
+    expect(montre(0.3)).toMatch(/montre-acier .* est enfoncé dans socle-3/); expect(montre(0.32)).toBe('');
+  }, 120000);
   it('rouge : une pièce qui n\'existe pas, puis une boutique trop lourde', () => {
     const rouge = (ajout, attendu) => { fs.writeFileSync(module_, source + ajout); const r = banc(tmp, 'zzz'); expect([r.code, r.d.zzz.defauts.join(' | ')]).toEqual([1, expect.stringMatching(attendu)]); };
     rouge("DEMOS['etroite']['pieces'].append(('brioche-fantome', 1.0, -1.0, 1.0))\n", /pièces inconnues de PIECES : brioche-fantome/);

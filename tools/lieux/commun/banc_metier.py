@@ -1,14 +1,17 @@
 """T776 (docs/lieux/devantures-hd.md, « Un métier sans adresse ») : les boutiques de démonstration d'un métier, derrière une devanture neutre.
 
   python3 tools/lieux/commun/banc_metier.py [<métier>...] [--json]     # sans navigateur ni adresse : mesures et défauts, code 1 s'il y en a
+  python3 tools/lieux/commun/banc_metier.py --sonde [<métier>...]      # quelques secondes : pièces qui se traversent, sièges dos à leur table (`DEMOS` et `MODELE`)
 
 Le module du métier (`metier_<nom>.py`) les déclare dans `DEMOS` : {'etroite': …, 'large': …}, chacune avec `largeur` (m), `salle` (les arguments
 de sa `salle`), `pieces` (comme `MODELE`), et au besoin `porte` (s0, s1) et `lampes`. Le banc photo (`client/test/banc-metier.mjs`) les pose sur
 une adresse dans une copie temporaire du dépôt ; rien d'ici n'entre dans le paquet d'un lieu."""
-import json, math, os, sys
+import itertools, json, math, os, re, sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [ICI, os.path.join(ICI, '..', '..', 'map')]
+
+import numpy as np
 
 import etalages_pres as E
 import fiches
@@ -55,6 +58,75 @@ def recette(M, demo, haut):
             cuire(profondeur, h); A.poses = [(n, s + marge, *r) for n, s, *r in A.poses]
         A.cuire = cuire_puis_decaler; return A
     return f
+
+# ---------------------------------------------------------------- la sonde (T850) : ce qui se voit sur le plan, sans rien cuire
+TOUCHE, ACCROCHE = (0.002, 0.01), (0.015, 0.015)                                  # m, de côté et en hauteur : deux pièces qu'un pas de cette longueur sépare se touchent (posées, accolées), elles ne se traversent pas ; et ce qu'une pièce accrochée peut entrer dans un mur
+SIEGE, TABLE = re.compile(r'(chaise|fauteuil|siege|bergere)'), re.compile(r'(table|gueridon|bureau|coiffeuse|poste)(?!.*lampe)')
+MIROIR = re.compile(r'(miroir|glace)')
+
+
+def monter(M, q, dehors=True):
+    """La boutique `q` (une de `DEMOS`, ou le modèle) dans l'atelier, à sa largeur, sans lumière."""
+    A = Atelier('banc', (0, 0), (q['largeur'], 0), MATIERES, {}, (), M.AMBIANCE, M.CHAUD, metier=M.palette(), taille=(592, 200), y0=0, libres=((512, 0, 592, 200),))
+    E.voiles(A); M.salle(A, **q['salle']); M.poser(A, q['pieces'])
+    if dehors: devanture(A, q.get('porte'), 0, 3.5)
+    return A
+
+
+def percent(S, T):
+    """Une arête d'un triangle de `S` passe-t-elle à travers un triangle de `T` ? Tableaux (n, 3, 3) ; un bord qui affleure ne compte pas."""
+    lo, hi = np.maximum(S.min((0, 1)), T.min((0, 1))) - 1e-3, np.minimum(S.max((0, 1)), T.max((0, 1))) + 1e-3
+    if (hi - lo < 2e-3).any(): return False
+    S, T = (X[((X.max(1) > lo) & (X.min(1) < hi)).all(1)] for X in (S, T))
+    if not len(S) or not len(T): return False
+    a = S.reshape(-1, 3)[:, None]; v = S[:, [1, 2, 0]].reshape(-1, 3)[:, None] - a; e1, e2 = (T[:, 1] - T[:, 0])[None], (T[:, 2] - T[:, 0])[None]
+    h = np.cross(v, e2); det = (h * e1).sum(-1); plat = np.abs(det) < 1e-12; f = 1 / np.where(plat, 1, det); o = a - T[None, :, 0]; q = np.cross(o, e1)
+    x, y, t = f * (o * h).sum(-1), f * (v * q).sum(-1), f * (q * e2).sum(-1); m = 1e-4
+    return bool((~plat & (x > -m) & (y > -m) & (x + y < 1 + m) & (t > m) & (t < 1 - m)).any())
+
+
+def traverse(X, Y, pas=TOUCHE):
+    """Les deux se coupent, et les écarter de `pas` ne suffit pas, d'aucun côté."""
+    coupe = lambda X: percent(X, Y) or percent(Y, X)
+    return coupe(X) and all(coupe(X + np.array(p) * (pas[0], pas[0], pas[1])) for p in ((0, 0, 1), (0, 0, -1), (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0)))
+
+
+def enfonce(X, Y):
+    """Le pied de `X` est sous un dessus de `Y`, de plus de 6 mm et de moins de 5 cm : une petite base noyée dans son support n'en coupe aucune face, `traverse` ne la voit pas."""
+    z = X[..., 2].min()
+    if (np.minimum(X.max((0, 1)), Y.max((0, 1))) - np.maximum(X.min((0, 1)), Y.min((0, 1))) < 0.006).any(): return False
+    n = np.cross(Y[:, 1] - Y[:, 0], Y[:, 2] - Y[:, 0]); haut = Y[(n[:, 2] > 0.8 * np.linalg.norm(n, axis=1)) & (n[:, 2] > 0) & (Y[..., 2].max(1) > z + 0.006) & (Y[..., 2].min(1) < z + 0.05)]
+    if not len(haut): return False
+    pied = X[X[..., 2] < z + 0.002]; c = pied.mean(0)[:2]; p = np.vstack([c, c + (pied[:, :2] - c) * 0.9])[:, None]; a, b, d = (haut[None, :, i, :2] for i in range(3))
+    cote = lambda u, v: (v - u)[..., 0] * (p - u)[..., 1] - (v - u)[..., 1] * (p - u)[..., 0]
+    return bool(((cote(a, b) >= 0) & (cote(b, d) >= 0) & (cote(d, a) >= 0)).any(1).mean() > 0.5)
+
+
+def sonder(M, q, dehors=True):
+    """[phrase] : les pièces de `q` qui en traversent une autre, la salle ou la devanture, et les sièges qui tournent le dos à leur table (sinon à leur miroir).
+    Un contact voulu que la sonde prend pour un défaut (des lunettes sur leur support) se déclare dans le module, par débuts de noms : `VOULUS = (('totem-', 'vue-'),)`."""
+    A = monter(M, q, dehors); G = {}; vus = []
+    for (P, _, _, _, part, _), (_, pose) in zip(A.F, A.de): P = np.asarray(P); G.setdefault(part if pose is None else pose, []).extend([P] if len(P) == 3 else [P[:3], P[[0, 2, 3]]])
+    G = {k: np.array(v) for k, v in G.items()}; dire_ = lambda k: '%s (%.2f, %.2f, %.2f)' % A.poses[k][:4] if isinstance(k, int) else 'la boutique, `%s`' % k
+    nom = lambda k: A.poses[k][0] if isinstance(k, int) else str(k); voulus = getattr(M, 'VOULUS', ())
+    admis = lambda a, b: any(nom(x).startswith(p) and nom(y).startswith(q) for x, y in ((a, b), (b, a)) for p, q in voulus) or isinstance(a, int) and isinstance(b, int) and A.poses[a][1:4] == A.poses[b][1:4] and '-soleil' in nom(a) + nom(b)      # la même pièce, faite pour le soleil : le modèle les cuit au même endroit
+    for a, b in itertools.combinations(G, 2):
+        if not (isinstance(a, int) or isinstance(b, int)) or admis(a, b): continue
+        for x, y in ((a, b), (b, a)): isinstance(x, int) and enfonce(G[x], G[y]) and vus.append('%s est enfoncé dans %s' % (dire_(x), dire_(y)))
+        if traverse(G[a], G[b], ACCROCHE if {a, b} & {'piece', 'mur', 'tapis'} else TOUCHE): vus.append('%s traverse %s' % ((dire_(a), dire_(b)) if isinstance(a, int) else (dire_(b), dire_(a))))
+    lieux = lambda motif: [(k, np.array(p[1:3])) for k, p in enumerate(A.poses) if motif.match(p[0]) and k in G]
+    for k, ici in lieux(SIEGE):
+        V = G[k].reshape(-1, 3); z0, z1 = V[:, 2].min(), V[:, 2].max(); dos = V[V[:, 2] > z1 - 0.2 * (z1 - z0), :2]; dos = (dos.min(0) + dos.max(0)) / 2 - ici      # le dossier : ce qui est le plus haut
+        for motif, portee in ((TABLE, 1.2), (MIROIR, 0.9)):                         # m : au-delà, un siège n'est pas à cette table
+            pres = sorted((math.dist(ici, l), n) for n, l in lieux(motif) if math.dist(ici, l) < portee)
+            if pres: vers = np.array(A.poses[pres[0][1]][1:3]) - ici; c = dos @ vers / (np.linalg.norm(dos) * np.linalg.norm(vers) + 1e-9); c > 0.35 and np.linalg.norm(dos) > 0.05 and vus.append('%s tourne le dos à %s' % (dire_(k), dire_(pres[0][1]))); break
+    return vus
+
+
+def sonder_metier(nom):
+    """{'etroite', 'large', 'modele' : [phrase]}"""
+    M = PP.importlib.import_module('metier_' + nom)
+    return {**{c: sonder(M, q) for c, q in M.DEMOS.items()}, 'modele': sonder(M, dict(largeur=M.L, salle=getattr(M, 'SALLE', {}), pieces=M.MODELE), False)}
 
 
 def mesurer(nom):
@@ -105,7 +177,12 @@ def dire(nom, d):
 
 
 if __name__ == '__main__':
-    noms = [a for a in sys.argv[1:] if a != '--json'] or fiches.modules_metiers()
+    noms = [a for a in sys.argv[1:] if a not in ('--json', '--sonde')] or fiches.modules_metiers()
+    if '--sonde' in sys.argv:
+        vus = {n: sonder_metier(n) for n in noms}
+        if '--json' in sys.argv: print(json.dumps(vus, ensure_ascii=False))
+        else: [print('%s, %s : %s' % (n, c, 'rien' if not l else '%d défaut(s)' % len(l)), *l, sep='\n  ') for n, d in vus.items() for c, l in d.items()]
+        sys.exit(any(l for d in vus.values() for l in d.values()))
     tous = {n: mesurer(n) for n in noms}
     if '--json' in sys.argv: print(json.dumps(tous, ensure_ascii=False))
     else: [dire(n, d) for n, d in tous.items()]
