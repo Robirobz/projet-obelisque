@@ -56,8 +56,8 @@ Précisions du contrat, posées par le moteur :
 | Edenne | 4 346 | 166 012 | 3,88 Mio | 2 |
 | Paulo (v1, avant T741) | 5 968 | 197 624 | 3,88 Mio | 2 |
 | Paulo, bd Malesherbes (T742) | 5 987 | 78 184, plus le métier (131 132) | 3,34 Mio, dont métier 1,95 | 3 |
-| Le Roi du Pot-au-Feu, rue Vignon (T750) | 5 984 | 65 492, plus le métier (184 220) | 3,48 Mio, dont métier 1,95 | 3 |
-| Land&Donkeys, rue d'Amsterdam (T745) | 5 613 | 86 680, plus le métier (131 132) | 3,34 Mio, dont métier 1,95 | 3 |
+| Le Roi du Pot-au-Feu, rue Vignon (T750) | 5 984 | 65 484, plus le métier (184 220) | 3,48 Mio, dont métier 1,95 | 3 |
+| Land&Donkeys, rue d'Amsterdam (T745) | 5 613 | 86 684, plus le métier (131 132) | 3,34 Mio, dont métier 1,95 | 3 |
 
 `havre` v22 : 2 017 708 octets (v21 : 2 015 724). **Éteintes, 80 triangles de plus qu'avant** (59 867 au pire endroit, 59 787 en v21) : les murs et la toile qui passent d'une boutique à l'autre sont partagés au bord de chaque pièce. L'image éteinte est celle de `origin/main` aux cinq poses : seuls passants, voitures, ombres et personnage diffèrent, comme entre deux photos de `main`.
 
@@ -721,7 +721,7 @@ Un intérieur partagé se fait avant qu'une boutique le porte. Il coûte au joue
 
 **Elle ne voit pas**, à l'œil donc : un comptoir face à la porte à plus de 1,2 m (admis : il est à 1,4 m au moins) ; une cabine inaccessible ; deux morceaux d'une même pièce ; ce que `EN_LAIR` excuse ; une pièce de plus de 2,5 cm trop haute qui touche une voisine ; un siège au nom inhabituel, ou loin de toute table ; ce qui est peint (un casier à cheval sur un miroir, un titre caché).
 
-**Restent dits, jamais vus en jeu** (`MODELE`, les corriger change le paquet) : 4 contacts au restaurant, 1 à la beauté, et des pièces plates à 10 cm du mur, 4 au café, 1 à l'épicerie. **Aux adresses en jeu (29 déc.)**, non corrigé : à `vignon`, une table dans la banquette, un couvert contre la bouteille, un autre sur les épices ; à `amsterdam`, une miche dans la marche de l'étal et quatre fils de suspension qui dépassent le plafond (invisibles). Les deux Paulo de `havre` et `malesherbes` : rien.
+**Restent dits, jamais vus en jeu** (`MODELE`, les corriger change le paquet) : 4 contacts au restaurant, 1 à la beauté, et des pièces plates à 10 cm du mur, 4 au café, 1 à l'épicerie. **Aux adresses en jeu** : `vignon`, `havre` et `malesherbes`, rien ; `amsterdam`, quatre lignes seulement, **à laisser** : les fils de suspension montent à 3,11 m, 16 cm au-dessus du plafond qui les cache (B1231 : raccourcis à 2,95 dans la page, aucun pixel ne change sur neuf vues, dont deux par-dessous).
 
 Bornes du banc : 6 000 triangles dont 4 500 au plus dedans, 4 Mio dont 1,4 laissé au dehors, 400 000 octets par paquet. Les démonstrations de la boulangerie ont 2 226 et 4 600 triangles, celles du restaurant 3 262 et 4 145 (dehors neutre : 350 à 418 ; une vraie devanture en demande environ 1 500).
 
@@ -761,8 +761,8 @@ Bornes du banc : 6 000 triangles dont 4 500 au plus dedans, 4 Mio dont 1,4 laiss
 | Théma | 22,7 → 12,6 | 14,9 → 12,8 | 38,9 texels/m | `havre` v25 : 2 014 092 (−3 616 sur le lieu bâti), 64 843 (−276) |
 | Edenne | 16,5 → 9,2 | 15,6 → 11,8 | 38,9 | même paquet |
 | Paulo, rue du Havre | 19,0 → 9,5 | 22,6 → 17,6 | 38,9 | même paquet |
-| Land&Donkeys | 21,8 → 11,2 | 13,5 → 12,4 | 40,4 | `amsterdam` v16 : 1 617 612 (−836), 46 680 (−32) |
-| Le Roi du Pot-au-Feu | 24,1 → 11,1 | 10,7 → 7,7 | 34,2 | `vignon` v17 : 1 640 328 (−580), 55 900 (−68) |
+| Land&Donkeys | 21,8 → 11,2 | 13,5 → 12,4 | 40,4 | `amsterdam` v17 : 1 617 764 (−684), 46 680 (−32) |
+| Le Roi du Pot-au-Feu | 24,1 → 11,1 | 10,7 → 7,7 | 34,0 | `vignon` v18 : 1 640 476 (−432), 55 900 (−68) |
 | Paulo, bd Malesherbes | 11,3 → 6,5 | 12,1 → 9,4 | 37,6 | `malesherbes` v15 : 1 839 668 (−4 276), 43 524 (−13) |
 
 ΔE mesurés à la première livraison. Refaites depuis le lieu bâti, les six devantures donnent le même écart qu'elle, à 0,4 près au plus (mêmes poses, même cadre pour les deux, un peu plus large que celui du tableau). Textures décodées : 13 312 octets de moins (`havre`), 16 384 de moins (`malesherbes`), autant qu'avant ailleurs. Appels de la vue, devanture simple, mêmes poses au Roi du Pot-au-Feu : 14, 16, 16, 15 avant comme après. Voisins : la feuille `boutiques` est encodée une seule fois de plus que le lieu bâti, quel que soit le nombre de reprises : sur les texels que lisent les autres boutiques, 3,4 à 4,4 sur 255 d'écart moyen au canal le plus touché, 62 au pire.
