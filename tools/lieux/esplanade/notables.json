@@ -72,17 +72,16 @@
    "x": -235,
    "y": -580,
    "rang": 1,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
     "long corps bas en pierre claire, hautes baies en plein cintre",
     "pavillons à grand arc sculpté et horloge",
-    "toit plat à balustrade, perrons et murets devant la tranchée"
+    "toit plat à balustrade, clé pendante sur chaque arcade"
    ],
    "sources": [
     "Commons « Esplanade des Invalides, Succursale of Air France, Paris.jpg » (Britchi Mirela, CC BY-SA 3.0) ; la photo porte une enseigne de compagnie aérienne, à ne pas reproduire"
    ],
-   "tache": "T785",
-   "cout": "environ 4 000 triangles, 1 appel (non mesuré)"
+   "piece": "tools/lieux/commun/facade_aerogare.py def aerogare"
   },
   {
    "osm": "w961616695",

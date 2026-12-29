@@ -57,7 +57,7 @@ class Maisons(FC.Facades):
 
     propres = ()                                                                  # T739, `style.facades_propres` : les maisons du front en cours qu'une autre pièce dessine
 
-    def __init__(self, *a, **k): super().__init__(*a, **k); self.fronts = 0; self.perces = 2; self.second_ton = self.souche_fine = False; self.balcons = ((1, 4),); self.civils = set(); self.genres = {}; self.vitrines, self.vides, self.coin = [], [], False; self.variantes = self.sobre = False; self.creux = 0.27; self.cadres = False; self.recente = None; self.rdc_haut = None; self.hotel = False      # T616 : `rdc_haut`, entablement du rez-de-chaussée (m) quel que soit le genre, `style.rdc` ; T651 : clefs `variantes`, `rdc_sobre`, `recente` de la fiche
+    def __init__(self, *a, **k): super().__init__(*a, **k); self.fronts = 0; self.perces = 2; self.second_ton = self.souche_fine = False; self.balcons = ((1, 4),); self.civils = set(); self.genres = {}; self.vitrines, self.vides, self.coin = [], [], False; self.variantes = self.sobre = False; self.creux = 0.27; self.cadres = False; self.fin = None; self.recente = None; self.rdc_haut = None; self.hotel = False      # T616 : `rdc_haut`, entablement du rez-de-chaussée (m) quel que soit le genre, `style.rdc` ; T651 : clefs `variantes`, `rdc_sobre`, `recente` de la fiche
 
     def mats(self):
         # le second ton reste au catalogue des matières : le repli d'un lieu voisin (raccord.py) le lit
@@ -264,14 +264,14 @@ class Maisons(FC.Facades):
                 if not self.cadres: boite(P, a, b, 0, 0.5, 0.06, tuple(int(v * 0.88) for v in pi), 'h')
                 elif socles and a - socles[-1][1] < 1.17: socles[-1][1] = b
                 else: socles.append([a, b])
-            creux_p = 0.42 if self.cadres else 0.24
+            creux_p = 0.42 if self.cadres else 0.24; relief_bas = lambda: P if self.fin is None or P is not self.P else self.fin      # T785 : `fin`, un maillage à courte portée pour les reliefs qu'on ne lit que de près
             def cadre(u, v, zb, zt):
                 """T785 (`style.cadres_rdc`) : l'encadrement de pierre d'une croisée, d'un dessin par maison : bandeau et larmier, clef, ou crossettes."""
                 if not self.cadres: return
-                k = (im + graine) % 3; e_ = 0.3 if k == 2 else 0.17; z = zt + 0.2; Q = lambda a, b, c, d: P.plan([p(a, 0.07, c), p(b, 0.07, c), p(b, 0.07, d), p(a, 0.07, d)], pc, N, 1.06)
+                k = (im + graine) % 3; e_ = 0.3 if k == 2 else 0.17; z = zt + 0.2; R = relief_bas(); Q = lambda a, b, c, d: R.plan([p(a, 0.07, c), p(b, 0.07, c), p(b, 0.07, d), p(a, 0.07, d)], pc, N, 1.06)
                 Q(u - 0.17, u, zb, zt); Q(v, v + 0.17, zb, zt); Q(u - e_, v + e_, zt, z)
-                if k == 0: boite(P, u - 0.27, v + 0.27, z, z + 0.12, 0.2, pc, 'b')
-                if k == 1: boite(P, u + 0.46, v - 0.46, zt - 0.05, z + 0.12, 0.15, pc, 'b')
+                if k == 0: boite(R, u - 0.27, v + 0.27, z, z + 0.12, 0.2, pc, 'b')
+                if k == 1: boite(R, u + 0.46, v - 0.46, zt - 0.05, z + 0.12, 0.15, pc, 'b')
             def bureau(deb, sc, dl):
                 """T651 (`rdc_sobre`) : baie de bureaux : glace sombre sur allège, cadre de métal gris, ni bandeau ni enseigne."""
                 u, v = sc - dl, sc + dl; zb, zt = 0.75, haut - 0.45; pile(deb, u)
@@ -283,7 +283,7 @@ class Maisons(FC.Facades):
                 """T651 (`rdc_sobre`) : une croisée de l'atlas dans les refends, sur son appui."""
                 u, v = sc - 0.58, sc + 0.58; q *= L_CROISEE; pile(deb, u)
                 for za, zc in ((0.0, 1.2), (3.2, haut)): pan(u, v, za, zc, u % 11, u % 11 + v - u, Z_REFEND + 0.01, Z_REFEND + min(1.29, zc - za))
-                face([(u, 1.2), (v, 1.2), (v, 3.2), (u, 3.2)], [(q + 0.02, Z_CROISEE + 0.01), (q + L_CROISEE - 0.02, Z_CROISEE + 0.01), (q + L_CROISEE - 0.02, Z_CROISEE + 1.99), (q + 0.02, Z_CROISEE + 1.99)], -self.creux); tableaux(P, u, v, 1.2, 3.2, self.creux, pc, 0.07 if self.cadres else 0.0); cadre(u, v, 1.2, 3.2); boite(P, u - 0.1, v + 0.1, 1.06, 1.2, 0.12, pc, 'h' if self.cadres else 'bj')
+                face([(u, 1.2), (v, 1.2), (v, 3.2), (u, 3.2)], [(q + 0.02, Z_CROISEE + 0.01), (q + L_CROISEE - 0.02, Z_CROISEE + 0.01), (q + L_CROISEE - 0.02, Z_CROISEE + 1.99), (q + 0.02, Z_CROISEE + 1.99)], -self.creux); tableaux(P, u, v, 1.2, 3.2, self.creux, pc, 0.07 if self.cadres else 0.0); cadre(u, v, 1.2, 3.2); boite(relief_bas(), u - 0.1, v + 0.1, 1.06, 1.2, 0.12, pc, 'h' if self.cadres else 'bj')
                 return v
             b, deb = (n, sb) if genre == 'm' else (0, sa); prises = [v for v in self.vitrines if v[0] < sb - 0.3 and v[1] > sa + 0.3]
             if prises: v = getattr(self, 'loin', None); tenu, P, F, M.soleil, M.ombre = (P, F, M.soleil, M.ombre), ReliefRenvoi(None), ReliefRenvoi(None), *((v['soleil' if soleil else 'dos'], v['ombre']) if v else (Maille(M.soleil.attrs, M.soleil.fixes), Maille(M.soleil.attrs, M.soleil.fixes)))      # T553 : le rez-de-chaussée d'avant est tiré au sort, donc les étages ne changent pas, mais pas dessiné ; T557 : un lieu à gare le garde pour la vue lointaine de son parent (`loin`)
@@ -332,13 +332,13 @@ class Maisons(FC.Facades):
                 elif b == porte:
                     dp = min(1.3 if self.cadres else 1.12, w / 2 - 0.3); zp = haut - 0.36; pile(deb, sc - dp); bande_u = a0 % 11; pan(sc - dp, sc + dp, zp, haut, bande_u, bande_u + 2 * dp, Z_REFEND + 0.9, Z_REFEND + 1.28); u = (6 + (im + graine) % 2) * L_VITRINE
                     face([(sc - dp, 0), (sc + dp, 0), (sc + dp, zp), (sc - dp, zp)], [(u + 0.02, Z_VITRINE), (u + L_VITRINE - 0.02, Z_VITRINE), (u + L_VITRINE - 0.02, Z_VITRINE + H_VITRINE - 0.02), (u + 0.02, Z_VITRINE + H_VITRINE - 0.02)], -creux_p); tableaux(P, sc - dp, sc + dp, 0, zp, creux_p, pc, 0.1)
-                    for s, v in ((sc - dp - 0.2, sc - dp), (sc + dp, sc + dp + 0.2)): boite(P, s, v, 0, zp, 0.1, pc, 'j')
-                    boite(P, sc - dp - 0.2, sc + dp + 0.2, zp, zp + 0.2, 0.12, pc, ''); boite(P, sc - dp - 0.32, sc + dp + 0.32, zp + 0.2, zp + 0.32, 0.34, pc, 'bj'); console(sc, zp - 0.06, zp + 0.24, 0.24, 0.26, pc); deb = sc + dp
+                    for s, v in ((sc - dp - 0.2, sc - dp), (sc + dp, sc + dp + 0.2)): boite(relief_bas(), s, v, 0, zp, 0.1, pc, 'j')
+                    boite(relief_bas(), sc - dp - 0.2, sc + dp + 0.2, zp, zp + 0.2, 0.12, pc, ''); boite(P, sc - dp - 0.32, sc + dp + 0.32, zp + 0.2, zp + 0.32, 0.34, pc, 'bj'); console(sc, zp - 0.06, zp + 0.24, 0.24, 0.26, pc); deb = sc + dp
                 elif self.sobre and not self.cadres and genre != 'c' and (im + graine) % 3 == 1: deb = bureau(deb, sc, w / 2 - 0.45)
                 elif genre == 'c' or self.sobre:
                     u, v = sc - 0.58, sc + 0.58; pile(deb, u); q = (b * 5 + im) % 17 * L_CROISEE; deb = v
                     for za, zb in ((0.0, 1.2), (3.2, haut)): pan(u, v, za, zb, u % 11, u % 11 + v - u, Z_REFEND + 0.01, Z_REFEND + min(1.29, zb - za))
-                    face([(u, 1.2), (v, 1.2), (v, 3.2), (u, 3.2)], [(q + 0.02, Z_CROISEE + 0.01), (q + L_CROISEE - 0.02, Z_CROISEE + 0.01), (q + L_CROISEE - 0.02, Z_CROISEE + 1.99), (q + 0.02, Z_CROISEE + 1.99)], -self.creux); tableaux(P, u, v, 1.2, 3.2, self.creux, pc, 0.07 if self.cadres else 0.0); cadre(u, v, 1.2, 3.2); boite(P, u - 0.1, v + 0.1, 1.06, 1.2, 0.12, pc, 'h' if self.cadres else 'bj')
+                    face([(u, 1.2), (v, 1.2), (v, 3.2), (u, 3.2)], [(q + 0.02, Z_CROISEE + 0.01), (q + L_CROISEE - 0.02, Z_CROISEE + 0.01), (q + L_CROISEE - 0.02, Z_CROISEE + 1.99), (q + 0.02, Z_CROISEE + 1.99)], -self.creux); tableaux(P, u, v, 1.2, 3.2, self.creux, pc, 0.07 if self.cadres else 0.0); cadre(u, v, 1.2, 3.2); boite(relief_bas(), u - 0.1, v + 0.1, 1.06, 1.2, 0.12, pc, 'h' if self.cadres else 'bj')
                 else:
                     ds = k * w / 2 - 0.3; pile(deb, sc - ds); z1 = haut - 0.08; nm = max(1, round(2 * ds / 3.3)); [devanture(sc - ds + 2 * ds * j / nm, sc - ds + 2 * ds * (j + 1) / nm, z1, bois) for j in range(nm)]; boite(F, sc - ds - 0.05, sc + ds + 0.05, z1 - 0.03, z1 + 0.09, 0.2, FR.BOIS_V[bois], 'bj')
                     if toile and r.rand() < 0.3: banne(sc - ds + 0.1, sc + ds - 0.1, z1 - 0.05, toile, 0.9)
@@ -348,7 +348,7 @@ class Maisons(FC.Facades):
             if prises:
                 P, F, M.soleil, M.ombre = tenu; hauts.append((sa, sb, haut)); e = sa; socles.clear()
                 for u, v in [(max(sa, u), min(sb, v)) for u, v, _ in prises] + [(sb, sb)]: entre(e, u, bois); e = v
-            for a, b in socles: boite(P, a, b, 0, 0.5, 0.06, tuple(int(v * 0.88) for v in pi), 'h')
+            for a, b in socles: boite(relief_bas(), a, b, 0, 0.5, 0.06, tuple(int(v * 0.88) for v in pi), 'h')
             # --- étages percés, jusqu'au deuxième
             lu = lambda k, dz: A.RDC + lus[k] * A.ETAGE + dz; filants = [k for k in range(ne) if lus[k] in FR.BALCON[d]][:1 if var == 1 else None]
             for k in range(bas):
@@ -375,14 +375,14 @@ class Maisons(FC.Facades):
                 while j + 1 < ne and lus[j + 1] == lus[j] + 1: j += 1
                 bande(Z[k], Z[j + 1], lu(k, 0), lu(j, A.ETAGE)); k = j + 1
             for k in filants:                                                      # balcons filants : dalle à deux ressauts, garde-corps
-                z0 = Z[k]; av = 0.72 if k < 3 else 0.6; boite(P, sa, sb, z0 - 0.1, z0 + 0.07, av, pc, 'bj'); boite(P, sa + 0.1, sb - 0.1, z0 - 0.24, z0 - 0.1, av - 0.2, pi, 'bj', 0.86); zf, lf = A.Z_FER + 0.01, 0.98
+                z0 = Z[k]; av = 0.72 if k < 3 else 0.6; boite(P, sa, sb, z0 - 0.1, z0 + 0.07, av, pc, 'bj'); boite(relief_bas(), sa + 0.1, sb - 0.1, z0 - 0.24, z0 - 0.1, av - 0.2, pi, 'bj', 0.86); zf, lf = A.Z_FER + 0.01, 0.98
                 for g, a, b in groupes: u, v = max(a, sa + 0.08), min(b, sb - 0.08); face([(u, z0 + 0.07), (v, z0 + 0.07), (v, z0 + 1.05), (u, z0 + 1.05)], [(U(u, g), zf), (U(v, g), zf), (U(v, g), zf + lf), (U(u, g), zf + lf)], av - 0.05)
                 for s, v in ((sa + 0.08, D), (sb - 0.08, G)): face([(s, 0.0, z0 + 0.07), (s, av - 0.05, z0 + 0.07), (s, av - 0.05, z0 + 1.05), (s, 0.0, z0 + 1.05)], [(ux, zf), (ux + 0.66, zf), (ux + 0.66, zf + lf), (ux, zf + lf)], 0.0, n=v)
             if var == 1:                                                           # T651 (`variantes`) : persiennes repliées de part et d'autre de chaque croisée, blanches ou grises ; un seul balcon filant
                 cv = ((238, 236, 230), (138, 146, 156))[(im + graine) // 4 % 2]
                 for k in range(ne):
                     kz = (Z[k + 1] - Z[k]) / A.ETAGE; a_, e_ = fen[lus[k]]
-                    for j in range(n) if k < 3 or not self.cadres else ():
+                    for j in range(n) if k < 2 or not self.cadres else ():
                         for s in (-1, 1): sc = sa + (j + 0.5) * w + s * demi; F.plan([p(sc, 0.05, Z[k] + a_ * kz), p(sc + s * 0.38 * ech, 0.05, Z[k] + a_ * kz), p(sc + s * 0.38 * ech, 0.05, Z[k] + e_ * kz), p(sc, 0.05, Z[k] + e_ * kz)], cv, N, 0.97 if s < 0 else 0.88)
             # --- corniche à modillons, comble, lucarnes, pignons, souches
             zc = Z[-1]; bande(zc, h - 0.36, FR.Z_CORNICHE, FR.Z_CORNICHE + 0.62); large = 0.85 if genre == 't' else 0.62
