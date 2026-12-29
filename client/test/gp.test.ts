@@ -232,13 +232,17 @@ describe('grand prix : la cabine', () => {
     // la porte regarde la ligne, à trente degrés près
     expect(Math.cos(c.h - Math.atan2(l.y - c.y, l.x - c.x))).toBeGreaterThan(0.866);
     expect(Math.min(...LANES.map(l => laneDist(l, c.x, c.y)))).toBeGreaterThan(3);
-    const autres = [...STATICS.filter(s => !(s.kind === 'circle' && s.x === c.x && s.y === c.y)), ...decor(), ...champs.sim.solides, ...BARRIERES];
-    for (const o of champs.sim.solides) expect(staticGap(o, c.x, c.y), o.tag).toBeGreaterThan(1.2);
+    const autres = [...STATICS.filter(s => !(s.kind === 'circle' && s.x === c.x && s.y === c.y)), ...decor(), ...champs.sim.solides.filter(q => q.tag !== 'cabine'), ...BARRIERES];
+    for (const o of champs.sim.solides.filter(q => q.tag !== 'cabine')) expect(staticGap(o, c.x, c.y), o.tag).toBeGreaterThan(1.2);
     for (const d of [0.1, ARRET, 1.6]) { const p = devantPorte(c, d); for (const o of autres) expect(staticGap(o, p.x, p.y), o.tag).toBeGreaterThan(0.4); }
     expect(presPorte(devantPorte(c, ARRET).x, devantPorte(c, ARRET).y, COURSE)).toBe(true);
     for (const i of [SECRETE, GIVREE]) expect(presPorte(devantPorte(c, ARRET).x, devantPorte(c, ARRET).y, i)).toBe(false);
   });
-  it('elle est solide', () => expect(STATICS.some(s => s.tag === 'cabine' && s.x === c.x && s.y === c.y)).toBe(true));
+  it('elle est un solide de son lieu, et de lui seul : ni de la place, hors de laquelle elle est, ni des quatre autres lieux de la course', async () => {
+    const sur = (l: readonly { tag: string; x: number; y: number }[]) => l.filter(s => s.tag === 'cabine').map(s => [s.x, s.y]);
+    for (const nom of LIEUX) { const cat = ZONES.find(z => z.nom === nom)!; expect(sur(lirePaquet(await decompresser(deBase64(textes[`../public/zones/${nomPaquet(cat)}`])), cat).sim.solides), nom).toEqual(nom === HOTE ? [[c.x, c.y]] : []); }
+    expect(sur(STATICS)).not.toContainEqual([c.x, c.y]);
+  });
 });
 
 describe('grand prix : les lieux', () => {

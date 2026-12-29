@@ -27,7 +27,7 @@ import { neuve } from './explosions';
 import { hypot } from '@shared/maths';
 
 // Rien ne s'exécute à l'import (cycle avec la voiture et le réseau) : tout se branche par `brancherGp`, depuis jeu/passage.ts
-let decor: DecorGp, hud: HTMLElement, feux: HTMLElement, note: HTMLElement, tour: HTMLElement, rangEl: HTMLElement, temps: HTMLElement, liste: HTMLElement, rampe: HTMLElement, carte: CarteGp;
+let decor: DecorGp, hud: HTMLElement, feux: HTMLElement, note: HTMLElement, tour: HTMLElement, rangEl: HTMLElement, temps: HTMLElement, liste: HTMLElement, rampe: HTMLElement, carte: CarteGp | null = null;
 const RANG_CACHE = -9500, PILOTES_IA = 7;
 /** Teintes des sept concurrents (la mienne garde la sienne, celle de la Concorde). */
 const TEINTES = [0x1466c8, 0xf2f2f2, 0x15171b, 0xf07818, 0x1e9e5a, 0xf2c21a, 0x8a2bb8];
@@ -71,6 +71,8 @@ export function entrerGp(): void {
   ai.forEach(a => { a.gone = 0; poser(a.st, 4000, 4000, 0); a.v = 0; });
   STATICS.push(...BARRIERES); inscrire(COULOIR); garderZones(LIEUX, degager); poserRuban(RUBAN);
   for (let k = 0; k < PILOTES_IA; k++) { modelesAvant[k] = fleetModels[cars.length + k]; teintesAvant[k] = fleetColors[cars.length + k]; fleetModels[cars.length + k] = 2; fleetColors[cars.length + k] = TEINTES[k]; }
+  // tracée une fois, écran noir, à la première course : qui n'y vient pas ne la paie pas
+  carte ??= carteGp(el('gpCarte') as HTMLCanvasElement, TEINTES);
   decor.montrer(true); body.classList.add('gp');
 }
 export function sortirGp(): void {
@@ -118,7 +120,7 @@ export function stepGp(): void {
   for (let a = 0; a < autos.length; a++) for (let b = a + 1; b < autos.length; b++) collideCars(autos[a], autos[b], F1_CAR);
   stepCourse(c, autos, DT, vert); pasDrs(c);
   if (feuxVerts(c)) decor.allumer(FEUX, true); else decor.allumer(feuxAllumes(c));
-  carte.suivre(autos);
+  carte!.suivre(autos);
   afficher(c);
 }
 
@@ -150,7 +152,6 @@ function afficher(c: Course): void {
 export function brancherGp(rentrer: () => void): void {
   decor = decorGp(scene);
   hud = el('gp'); feux = el('gpFeux'); note = el('gpNote'); tour = el('gpTour'); rangEl = el('gpPlace'); temps = el('gpTemps'); liste = el('gpListe'); rampe = el('gpRampe');
-  carte = carteGp(el('gpCarte') as HTMLCanvasElement, TEINTES);
   const quitter = (): void => {
     if (!enGp() || !course) return;
     const cab = TOUTES_CABINES[COURSE], p = devantPorte(cab, ARRET);

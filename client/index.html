@@ -631,7 +631,7 @@ body.gp #gp{display:block}body.passage #gp{display:none}body.gp #enter,body.gp #
 #gp.depart #gpRampe{display:flex}#gp.depart #gpHaut{display:none}#gp.depart #gpQuitter{top:calc(var(--st) + 58px)}
 #gpCarte{position:absolute;top:calc(var(--st) + 6px);right:calc(var(--sr) + 8px);width:clamp(140px,25vw,230px);border-radius:12px;background:#0b0c0f59}
 #gp.fini #gpCarte{display:none}
-#gpFin{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:auto;background:#000c;border-radius:16px;padding:12px 22px;text-align:center;max-height:80vh;overflow:auto}
+#gpFin{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:auto;background:#000c;border-radius:16px;padding:12px 22px;text-align:center;max-height:80vh;overflow:auto;touch-action:pan-y}
 #gp.fini #gpFin{display:block}#gp.fini #gpQuitter{display:none}
 #gpListe{margin:8px 0;padding-left:22px;text-align:left;font-size:clamp(11px,2.4vw,15px);line-height:1.35}#gpListe .moi{color:#ffd34d}
 #gpFin button{margin:0 4px}#gpEncore{text-transform:uppercase}

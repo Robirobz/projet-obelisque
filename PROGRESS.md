@@ -9159,6 +9159,15 @@ Règle, chiffres et choix : `docs/domaines/jeu.md`, « Grand Prix ».
 - **Page** : + 5 469 octets avant la fusion (4 382 046 à 4 387 515). Branche fusionnée : 4 547 575, contre 4 508 118 pour `main` seule (tout le Grand Prix).
 - **Sonde Chrome** (rendu logiciel, 844×390) : 59 à 77 appels, 145 995 à 177 276 triangles sur six vues ; bouton gris au premier tour, puis ARMÉ, APPUYEZ, OUVERT, fermé en bout de zone ; aucune erreur de page.
 - **Pas lancé** : vitest entier, suites de rendu (dont `passage.mjs` et `noel.mjs`, dont les textes ont changé), temps d'image, iPhone.
+
+**Cinq essais rouges sur GitHub (PR #335), verts sur `main` : tous venaient du Grand Prix.**
+- `sim` et `t399` : la cabine de l'avenue Winston-Churchill était dans `STATICS`, les solides de la place, hors de laquelle elle est ; les feuilles mortes s'éparpillent au pied de ces solides, donc hors de la carte. Son solide est maintenant dans son lieu (`lirePaquet`).
+- `lieu` (`champs`, mur invisible, 22 cases) : même solide, et le banc d'essai ne montait pas les cabines que la page dessine. `place()` (`test/lieu/monde.mjs`) les monte ; aucune exception, aucun seuil touché.
+- `noel-foule` : la petite carte créait un canevas dès l'import. Elle se trace à la première course, écran noir.
+- `zoom` : vrai défaut, le tableau d'arrivée ne pouvait pas défiler au doigt (`touch-action`).
+- Attentes changées : `passage.test.ts` recompte les cinq cabines de la place, comme sur `main` ; `gp.test.ts` cherche le solide dans le lieu et non plus dans la place.
+- **Le trajet à pied, jamais essayé avant** : `gp-cabine.test.mjs`, 519 m de la porte des Champs-Élysées à la cabine et retour, vrai moteur des lieux, aucun arrêt.
+- **Sonde Chrome** (rendu logiciel) : la même marche dans le jeu, touche avant tenue, bouton ENTRER affiché devant la porte, un toucher, au volant sur la grille.
 ## T741 : le dedans des devantures partagé par métier (29 déc., builder-devanture)
 
 Mode d'emploi, chiffres et limites : `docs/lieux/devantures-hd.md`, section « Intérieur partagé ».

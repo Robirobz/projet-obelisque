@@ -30,7 +30,8 @@ describe('passage secret : cabines', () => {
   });
   it('les cabines sont solides', () => {
     const solides = STATICS.filter(s => s.tag === 'cabine');
-    expect(solides.length).toBe(TOUTES_CABINES.length);
+    // celle du Grand Prix est un solide de son lieu, pas de la place (gp.test.ts)
+    expect(solides.length).toBe(CABINES.length);
     // on marche droit sur la cabine du passage (poussée en repère du monde, vers elle) : à aucun pas on ne s'en approche plus qu'à son contact
     const c = CABINES[SECRETE], p = devantPorte(c, 1.5);
     const auPlusPres = () => { const w = makeWalker(p.x, p.y, c.h + Math.PI); let d = Infinity; for (let i = 0; i < 180; i++) { stepWalker(w, -Math.cos(c.h), -Math.sin(c.h), foot, [], DT); d = Math.min(d, Math.hypot(w.x - c.x, w.y - c.y)); } return d; };
