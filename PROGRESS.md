@@ -9806,6 +9806,14 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Branchement essayé avec une devanture provisoire sur une clef puis sur les sept, vues en jeu rue de l'Amiral et sur la mairie ; ôtée, le paquet rebâti est identique à l'octet.
 - Avant (v6), après (v7) : octets 1 413 260 puis 1 482 540 ; triangles 46 321 puis 48 806 (au pire 41 173 puis 43 658) ; appels 23 puis 24 ; textures 21,5 puis 21,0 Mio. Temps par image non mesuré, iPhone non vérifié.
 
+## T823 : `colonnade`, étape 6, arcs-boutants et barrières des pelouses (29 décembre)
+
+- Décisions, mesures et limites : `docs/details-colonnade.md`, « Étape 6 ». Géométrie dans `commun/colonnade_arcs.py` ; repère tourné de l'église par `Masses.vers`.
+- Les deux pelouses closes faisaient deux poches de 386,9 m² (`marche-poches`) : elles sont déclarées dans `vie.pelouses`, dans le repère du jeu.
+- La baie du bas-côté nord passe de v −5,1 à −6,7, entre deux culées ; essai `t823-eglise` déplacé d'autant.
+- `lieu.py colonnade` cassait après l'étape 3 de `pontneuf` (`Horizon` sans `SC`) : valeur de classe et essai dans `t823-horizon`, qui échoue sans.
+- Avant (v7), après (v8) : octets 1 482 540 puis 1 516 872 ; triangles 48 806 puis 49 970 ; appels 24 ; textures 21,0 Mio. Avec les devantures du 6, rue de l'Amiral : 1 542 516 octets, 49 974 triangles, 27 appels, 22,7 Mio. Temps par image non mesuré, iPhone non vérifié.
+
 ## T822 : `arts`, étape 1, volumes, lumière et sol (29 décembre)
 
 - `commun/fleuve.py` (nouveau) et des crochets dans `brouillon.py`, actifs seulement avec `style.fleuve`. Preuve : `colonnade` et `pontneuf` rebâtis avec l'ancien puis le nouveau `brouillon.py`, mêmes octets ; `orfevres` rebâti, identique au dépôt. Aucun lieu en jeu n'a été rebâti (relevés bruts absents).

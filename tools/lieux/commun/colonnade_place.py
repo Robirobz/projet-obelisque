@@ -11,6 +11,7 @@ from PIL import Image
 
 import zones_outils as ZO
 import zones_royale_platanes as PL
+from colonnade_arcs import VERT
 from mobilier_rue import rue
 from repere import Repere
 from troncs import CHARP, F3, sur_fut, tube
@@ -25,6 +26,7 @@ H_F, H_PEAU, TX = 480, 168, 40.0                                                
 V = lambda l: l / H_F
 
 COINS_FER = (64, 128, 0.56)                                                        # feuille du fer : largeur, hauteur, mètres par répétition (quatre barreaux)
+GRILLE_L = 104                                                                     # lignes de la grille haute ; le reste est aux barrières des pelouses
 FER_C, PIERRE_C = (34, 35, 36), (190, 178, 154)
 
 
@@ -41,10 +43,14 @@ def feuille():
 
 
 def feuille_fer():
-    """Barreaux ronds de 2,8 cm au pas de 14 cm, pointe de lance et deux colliers ; premières et dernières lignes vides (réductions)."""
-    L, H, _ = COINS_FER; a = np.zeros((H, L, 4)); a[..., :3] = FER_C; x = np.abs((np.arange(L) + 0.5) % 16 - 8); y = np.arange(H)[:, None]
+    """Barreaux ronds de 2,8 cm au pas de 14 cm, pointe de lance et deux colliers, sur les 104 premières lignes ; dessous, le haut des barrières de pelouse,
+    ses arceaux (106 à 116), ses deux lisses et ses barreaux verts. Premières et dernières lignes vides entre les deux (réductions)."""
+    L, H, _ = COINS_FER; a = np.zeros((H, L, 4)); a[..., :3] = FER_C; x = np.abs((np.arange(L) + 0.5) % 16 - 8); y = (np.arange(H)[:, None] + 0.5) * H / GRILLE_L - 0.5
     demi = np.where(y < 5, 0, np.where(y < 17, 0.4 + (y - 5) * 0.24, np.where(y < 20, 3.0, 1.6))); demi = np.where((y > 121), 0, demi)
-    a[..., 3] = np.clip(demi - x + 0.5, 0, 1) * 255; clair = (x < 0.9) & (y > 20); a[clair, :3] = (58, 60, 62); return np.clip(a, 0, 255).astype(np.uint8).tobytes()
+    a[..., 3] = np.clip(demi - x + 0.5, 0, 1) * 255; clair = (x < 0.9) & (y > 20); a[clair, :3] = (58, 60, 62)
+    r = np.arange(H)[:, None]; bas = r[:, 0] >= GRILLE_L; w = x[None, :]; q = np.hypot(8 - w, np.maximum(0, 114 - r) * 1.1); arceau = np.where((r >= 105) & (r < 116), np.clip(1.5 - np.abs(q - 7.2), 0, 1), 0)
+    lisse = ((r >= 116) & (r < 119)) | ((r >= 121) & (r < 123)); vert = np.maximum(np.maximum(arceau, np.where(r >= 116, np.clip(2.0 - w, 0, 1), 0)), lisse); a[bas, :, :3] = VERT; a[bas, :, 3] = vert[bas] * 255
+    return np.clip(a, 0, 255).astype(np.uint8).tobytes()
 
 
 # ------------------------------------------------------------------ un bloc taillé
@@ -157,8 +163,8 @@ class Place:
         for h in (p + 0.12, z - 0.3): R.bloc(0, -0.022, L, 0.022, h, h + 0.045, FER_C, 'hsnb')
         for i in range(n + 1):
             x = L * i / n; e = 0.055 if porte and i in (0, n) else 0.035; R.bloc(x - e, -e, x + e, e, 0 if porte else p, z + 0.1, FER_C, 'snoe'); R.prisme(x, 0, e * 1.9, 0.0, z + 0.1, z + 0.3, 4, FER_C)
-        u = L / COINS_FER[2]
-        for s in (1, -1): self.fer.face([(*a, p - 0.03), (*b, p - 0.03), (*b, z + 0.06), (*a, z + 0.06)], (-t[1] * s, t[0] * s, 0), uv=[(0, 1), (u, 1), (u, 0), (0, 0)])
+        u, v = L / COINS_FER[2], GRILLE_L / COINS_FER[1]
+        for s in (1, -1): self.fer.face([(*a, p - 0.03), (*b, p - 0.03), (*b, z + 0.06), (*a, z + 0.06)], (-t[1] * s, t[0] * s, 0), uv=[(0, v), (u, v), (u, 0), (0, 0)])
         self.arret(a, b, 0.4 if not porte else 0.2, 2.3)
 
     def cloture(self):
@@ -166,6 +172,7 @@ class Place:
         self.fer = Maille({'position': 3, 'normal': 3, 'uv': 2}); u = 37.95
         for f, a, portail, b, g in ((45.2, -38.0, (-22.4, -18.8), 0.5, 43.4), (45.0, 21.3, (37.7, 41.3), 50.0, 45.0)):
             self.pan((f, a), (u, a)); self.pan((u, a), (u, portail[0])); self.pan((u, portail[0]), (u, portail[1]), True); self.pan((u, portail[1]), (u, b)); self.pan((u, b), (g, b))
+        self.pan((51.0, -37.3), (45.2, -38.0)); self.pelouses()
         # le volume du beffroi arrêtait à un mètre devant ses creux et ses passages : il commence au nu dessiné, les arrêts ci-dessous font le reste
         t = next(q for q in self.solides if math.dist((q['x'], q['y']), (45.4, 9.5)) < 0.3 and q['hw'] > 4); t.update(x=45.8, y=9.5, hw=4.4, hh=4.8)
         # le pied du beffroi et les deux passages, fermés par une grille basse au nu des murs

@@ -36,7 +36,7 @@ describe('T823 : église, beffroi et ancienne mairie du 1er', () => {
     for (const v of [39.5, 34.4, 44.6]) expect(touche(v, 5), `mairie, v ${v}`).toBeGreaterThan(45);
   });
   it('les baies sont en creux de 0,3 à 0,45 m, rose et horloge comprises', () => {
-    const baies = { 'rose de l\'église': [[-20.6, 16.3], [-16.6, 13]], 'rose de la mairie': [[39.5, 16.2], [42.9, 15]], 'grande baie du bas-côté': [[-5.1, 5], [-2.2, 5]], 'fenêtre d\'aile': [[60.93, 8], [59.24, 8]], 'horloge': [[9.5, 17.7], [11.5, 17.7]], 'baie de l\'octogone': [[9.5, 28], [10.75, 28]] };
+    const baies = { 'rose de l\'église': [[-20.6, 16.3], [-16.6, 13]], 'rose de la mairie': [[39.5, 16.2], [42.9, 15]], 'grande baie du bas-côté': [[-6.7, 5], [-2.2, 5]], 'fenêtre d\'aile': [[60.93, 8], [59.24, 8]], 'horloge': [[9.5, 17.7], [11.5, 17.7]], 'baie de l\'octogone': [[9.5, 28], [10.75, 28]] };
     for (const [nom, [b, m]] of Object.entries(baies)) { expect(fond(b, m), nom).toBeGreaterThan(0.29); expect(fond(b, m), nom).toBeLessThan(0.47); }
   });
   it('aucun jour entre le mur et ses baies : tout rayon tiré sur les trois façades s\'arrête, sauf dans les deux petites portes', () => {

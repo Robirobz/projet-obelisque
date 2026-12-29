@@ -17,8 +17,8 @@ Paris Tourisme (`v_paristourisme`)
   signes distinctifs : « Best prices in Paris » à la main sur la glace de gauche, affiche « CABARETS » à droite, grilles de fer au pied
 
 Le Fumoir (`v_fumoir`)
-  police : « LE FUMOIR » en capitales Art déco noires, gros pleins et fins déliés, au milieu du lambrequin ; aucune ligne dessous
-  couleurs : store orange, lettres noires, bois brun presque noir, pierre blonde, laiton
+  police : « LE FUMOIR » en capitales Art déco noires grasses sans empattements, O rond, au milieu du lambrequin ; aucune ligne dessous
+  couleurs : store orange sourd, lettres noires, bois brun presque noir, pierre blonde, laiton
   forme en gros : un seul grand store sur 14 m ; dessous fenêtre, large porte, fenêtre, entre deux piles de pierre
   enseigne sur la rue : aucune
   signes distinctifs : le store orange qui court sur toute la façade"""
@@ -31,21 +31,22 @@ from enseignes_rue import ecrire, large
 LIEU = 'colonnade'
 
 PIERRE, FOND = (255, 238, 204), (30, 27, 26)
-ORANGE, NOIR, BOIS = (255, 172, 82), (14, 10, 8), (48, 36, 28)
-TAUPE, GRIS, BRUN = (104, 94, 85), (132, 123, 114), (74, 66, 60)
+ORANGE, NOIR, BOIS = (226, 164, 110), (14, 10, 8), (48, 36, 28)
+TOILE, PLI = (250, 196, 142), (150, 104, 68)
+TAUPE, GRIS, BRUN = (168, 158, 147), (146, 137, 128), (74, 66, 60)
 ROUGE, BLANC, MARINE = (196, 30, 52), (236, 234, 230), (28, 46, 78)
 
-# « LE FUMOIR » à nous, Art déco : gros pleins (0,2) et déliés fins (0,08), capitale de 1 ; (avance, formes)
-# r : rectangle ; t : trait (points, épaisseur) ; o : ovale (centre, rayons, épaisseurs de côté et de dessus)
+# « LE FUMOIR » à nous, Art déco gras, sans empattements : fûts de 0,24, barres de 0,13, O en cercle ; capitale de 1 ; (avance, formes)
+# r : rectangle ; t : trait (points, épaisseur) ; o : anneau (centre, rayons, épaisseurs de côté et de dessus)
 LETTRES = {
-    'L': (0.55, [('r', 0.06, 0, 0.27, 1), ('r', 0, 0.92, 0.34, 1), ('r', 0, 0, 0.55, 0.09), ('r', 0.47, 0, 0.55, 0.27)]),
-    'E': (0.53, [('r', 0.06, 0, 0.27, 1), ('r', 0, 0.91, 0.53, 1), ('r', 0, 0, 0.53, 0.09), ('r', 0.27, 0.46, 0.42, 0.54), ('r', 0.45, 0.76, 0.53, 1), ('r', 0.45, 0, 0.53, 0.24)]),
-    'F': (0.52, [('r', 0.06, 0, 0.27, 1), ('r', 0, 0.91, 0.52, 1), ('r', 0, 0, 0.34, 0.08), ('r', 0.27, 0.46, 0.42, 0.54), ('r', 0.44, 0.75, 0.52, 1)]),
-    'U': (0.68, [('r', 0.06, 0.28, 0.27, 1), ('r', 0.55, 0.28, 0.63, 1), ('t', ((0.165, 0.32), (0.2, 0.13), (0.34, 0.05), (0.5, 0.11), (0.59, 0.32)), 0.11), ('r', 0, 0.92, 0.33, 1), ('r', 0.48, 0.92, 0.68, 1)]),
-    'M': (0.9, [('r', 0.07, 0, 0.15, 1), ('t', ((0.18, 0.95), (0.44, 0.1)), 0.2), ('t', ((0.45, 0.08), (0.72, 0.96)), 0.08), ('r', 0.63, 0, 0.84, 1), ('r', 0, 0, 0.23, 0.08), ('r', 0.56, 0, 0.9, 0.08), ('r', 0, 0.92, 0.25, 1), ('r', 0.66, 0.92, 0.9, 1)]),
-    'O': (0.76, [('o', 0.38, 0.5, 0.38, 0.52, 0.21, 0.09)]),
-    'I': (0.33, [('r', 0.06, 0, 0.27, 1), ('r', 0, 0, 0.33, 0.08), ('r', 0, 0.92, 0.33, 1)]),
-    'R': (0.66, [('r', 0.06, 0, 0.27, 1), ('r', 0, 0.92, 0.34, 1), ('r', 0, 0, 0.34, 0.08), ('r', 0.27, 0.91, 0.42, 1), ('r', 0.27, 0.44, 0.42, 0.52), ('t', ((0.38, 0.955), (0.5, 0.91), (0.55, 0.74), (0.5, 0.55), (0.38, 0.48)), 0.14), ('t', ((0.38, 0.46), (0.58, 0.05)), 0.19)]),
+    'L': (0.55, [('r', 0, 0, 0.24, 1), ('r', 0, 0, 0.55, 0.14)]),
+    'E': (0.54, [('r', 0, 0, 0.24, 1), ('r', 0, 0.86, 0.54, 1), ('r', 0, 0, 0.54, 0.14), ('r', 0, 0.45, 0.46, 0.57)]),
+    'F': (0.52, [('r', 0, 0, 0.24, 1), ('r', 0, 0.86, 0.52, 1), ('r', 0, 0.45, 0.45, 0.57)]),
+    'U': (0.72, [('r', 0, 0.34, 0.24, 1), ('r', 0.57, 0.34, 0.72, 1), ('t', ((0.12, 0.38), (0.17, 0.16), (0.36, 0.075), (0.56, 0.16), (0.645, 0.38)), 0.15)]),
+    'M': (0.96, [('r', 0, 0, 0.14, 1), ('t', ((0.15, 0.9), (0.47, 0.2)), 0.23), ('t', ((0.49, 0.18), (0.78, 0.9)), 0.12), ('r', 0.72, 0, 0.96, 1)]),
+    'O': (0.98, [('o', 0.49, 0.5, 0.49, 0.5, 0.25, 0.13)]),
+    'I': (0.24, [('r', 0, 0, 0.24, 1)]),
+    'R': (0.66, [('r', 0, 0, 0.24, 1), ('r', 0.2, 0.87, 0.4, 1), ('r', 0.2, 0.43, 0.4, 0.55), ('t', ((0.37, 0.935), (0.5, 0.88), (0.55, 0.71), (0.5, 0.55), (0.37, 0.49)), 0.16), ('t', ((0.38, 0.46), (0.56, 0.07)), 0.2)]),
     ' ': (0.3, [])}
 ESP = 0.17
 
@@ -73,21 +74,22 @@ def mot(t, x, z, h, texte, c, l=None, e=0.19, esp=0.3):
 
 def images():
     """Les plaques des trois devantures."""
-    r = {f'coligny006-{n}': uni(c) for n, c in (('pierre', PIERRE), ('bois', BOIS), ('brun', BRUN), ('gris', GRIS), ('noir', NOIR), ('marine', MARINE), ('orange', ORANGE))}
-    # le lambrequin du Fumoir : orange, filet sombre au bas, le nom au milieu
-    t = Panneau(4.0, 0.5, 110, ORANGE); fumoir_lettres(t, 2.0, 0.07, 0.38, 'LE FUMOIR', NOIR); r['coligny006-fumoir'] = t.fini()
+    r = {f'coligny006-{n}': uni(c) for n, c in (('pierre', PIERRE), ('bois', BOIS), ('brun', BRUN), ('gris', GRIS), ('noir', NOIR), ('marine', MARINE), ('orange', ORANGE), ('toile', TOILE), ('pli', PLI), ('fond', FOND))}
+    # le lambrequin du Fumoir : le nom au milieu, avec une marge de toile tout autour que la façade ne montre pas (sinon la feuille cerne la plaque)
+    t = Panneau(3.6, 0.8, 90, ORANGE); fumoir_lettres(t, 1.8, 0.23, 0.34, 'LE FUMOIR', NOIR); r['coligny006-fumoir'] = t.fini()
     # Paris Tourisme : panneau, pastille « i », lambrequin, drapeau, affiches, grille
-    p = Panneau(2.14, 0.48, 120, TAUPE); p.d.ellipse([*p.P(0.08, 0.39), *p.P(0.38, 0.09)], fill=ROUGE)
-    p.d.ellipse([*p.P(0.205, 0.35), *p.P(0.255, 0.3)], fill=BLANC); p.rect(0.205, 0.13, 0.255, 0.27, BLANC); mot(p, 1.25, 0.11, 0.27, 'PARIS TOURISME', BLANC, 1.68, 0.15, 0.42); r['coligny006-paris'] = p.fini()
-    s = Panneau(2.14, 0.45, 100, GRIS)
-    M = (('F', 0.17, 0.02), ('RANCE', 0.125, 0.11), ('T', 0.17, 0.02), ('OURISME', 0.125, 0.0)); x = 1.07 - sum(large(q, 0.3) * h + e for q, h, e in M) / 2
-    for texte, h, e in M: s.baton(x, x + large(texte, 0.3) * h, 0.13, h, texte, BLANC, e=0.14); x += large(texte, 0.3) * h + e
-    s.rect(0, 0, 2.14, 0.025, BRUN); r['coligny006-france'] = s.fini()
+    p = Panneau(1.95, 0.48, 120, TAUPE); p.d.ellipse([*p.P(0.07, 0.37), *p.P(0.33, 0.11)], fill=ROUGE)
+    p.d.ellipse([*p.P(0.178, 0.335), *p.P(0.222, 0.291)], fill=BLANC); p.rect(0.178, 0.145, 0.222, 0.265, BLANC); mot(p, 1.13, 0.13, 0.23, 'PARIS TOURISME', BLANC, 1.46, 0.16, 0.36); r['coligny006-paris'] = p.fini()
+    s = Panneau(1.95, 0.45, 100, GRIS)
+    M = (('F', 0.085, 0.009), ('RANCE', 0.063, 0.05), ('T', 0.085, 0.009), ('OURISME', 0.063, 0.0)); x = 0.975 - sum(large(q, 0.3) * h + e for q, h, e in M) / 2
+    for texte, h, e in M: s.baton(x, x + large(texte, 0.3) * h, 0.17, h, texte, BLANC, e=0.14); x += large(texte, 0.3) * h + e
+    s.rect(0, 0, 1.95, 0.025, BRUN); r['coligny006-france'] = s.fini()
     d = Panneau(0.5, 0.56, 110, ROUGE); d.d.ellipse([*d.P(0.17, 0.52), *d.P(0.33, 0.36)], fill=BLANC); d.rect(0.235, 0.38, 0.265, 0.45, ROUGE); d.rect(0.235, 0.47, 0.265, 0.5, ROUGE)
     mot(d, 0.25, 0.21, 0.1, 'PARIS', BLANC); mot(d, 0.25, 0.07, 0.09, 'TOURISME', BLANC, 0.42); r['coligny006-drapeau'] = d.fini()
-    b = Panneau(1.2, 1.0, 90, FOND)
-    for texte, x, z, h in (('Best', 0.42, 0.72, 0.24), ('prices', 0.6, 0.45, 0.27), ('in', 0.45, 0.25, 0.18), ('Paris', 0.7, 0.04, 0.24)):
-        ecrire(b.d, *b.P(x - large(texte, 0.1) * h / 2, z), h * b.k, texte, BLANC, 0.09, 0.1, 'main', 0.25)
+    # écrit à la main sur la glace : posé derrière elle, sur un fond de la même teinte peinte, il n'a pas de rectangle à lui
+    b = Panneau(1.3, 1.2, 100, FOND)
+    for texte, x, z, h in (('Best', 0.48, 0.8, 0.22), ('prices', 0.68, 0.54, 0.25), ('in', 0.53, 0.36, 0.15), ('Paris', 0.76, 0.16, 0.22)):
+        ecrire(b.d, *b.P(x - large(texte, 0.12) * h / 2, z), h * b.k, texte, BLANC, 0.068, 0.12, 'main', 0.25)
     r['coligny006-prices'] = b.fini()
     c = Panneau(0.62, 0.52, 100, (126, 34, 40)); mot(c, 0.31, 0.3, 0.13, 'CABARETS', BLANC, 0.54)
     for z, l in ((0.18, 0.46), (0.09, 0.36)): c.rect(0.05, z, 0.05 + l, z + 0.04, BLANC)
@@ -123,38 +125,40 @@ def cafpy(F, s0, s1, H):
 def tourisme(F, s0, s1, H):
     """Deux travées de pierre : panneau taupe, petit store droit, glace sur grille ; porte à droite et drapeau rouge."""
     k = (s1 - s0) / 4.6; X = lambda m: s0 + m * k
-    pile(F, s0, X(0.04), H); pile(F, X(2.19), X(2.41), H); pile(F, X(4.56), s1, H)
-    for i, (a, b) in enumerate(((0.04, 2.19), (2.41, 4.56))):
+    pile(F, s0, X(0.08), H); pile(F, X(2.03), X(2.53), H); pile(F, X(4.48), s1, H)
+    for i, (a, b) in enumerate(((0.08, 2.03), (2.53, 4.48))):
         aplat(F, X(a), X(b), 3.62, H, 0.04, 'coligny006-pierre'); F.mur(X(a), X(b), 3.14, 3.62, 0.09, 'coligny006-paris'); F.plat(X(a), X(b), 0.0, 0.09, 3.62, TAUPE)
-        F.mur(X(a + 0.04), X(b - 0.04), 2.62, 3.07, 0.26, 'coligny006-france'); F.plat(X(a + 0.04), X(b - 0.04), 0.0, 0.26, 3.07, GRIS); aplat(F, X(a), X(b), 3.07, 3.14, 0.05, 'coligny006-brun')
+        F.mur(X(a), X(b), 2.62, 3.07, 0.26, 'coligny006-france'); F.plat(X(a), X(b), 0.0, 0.26, 3.07, GRIS); aplat(F, X(a), X(b), 3.07, 3.14, 0.05, 'coligny006-brun')
         aplat(F, X(a), X(b), 0, 0.08, 0.05, 'coligny006-brun')
         if not i:
-            baie(F, X(a), X(b), 0.62, 2.7, 'coligny006-brun'); F.mur(X(a), X(b), 0.08, 0.62, 0.04, 'coligny006-grille'); F.mur(X(a + 0.45), X(a + 1.65), 1.15, 2.15, 0.015, 'coligny006-prices')
+            baie(F, X(a), X(b), 0.62, 2.7, 'coligny006-brun'); F.mur(X(a), X(b), 0.08, 0.62, 0.04, 'coligny006-grille')
+            aplat(F, X(a), X(b), 0.62, 2.7, -0.22, 'coligny006-fond'); F.mur(X(a + 0.33), X(b - 0.32), 1.05, 2.25, -0.2, 'coligny006-prices')
         else:
-            baie(F, X(a), X(b), 0.62, 2.7, 'coligny006-brun', (0.3, 0.7)); F.mur(X(a), X(a + 0.62), 0.08, 0.62, 0.04, 'coligny006-grille'); F.mur(X(b - 0.62), X(b), 0.08, 0.62, 0.04, 'coligny006-grille')
-            aplat(F, X(a + 0.65), X(b - 0.65), 0.08, 0.62, 0.035, 'coligny006-brun'); aplat(F, X(a), X(b), 2.2, 2.28, 0.04, 'coligny006-brun'); F.mur(X(b - 0.66), X(b - 0.06), 0.72, 1.22, 0.045, 'coligny006-cabarets')
-    drapeau(F, X(4.5), 3.0, 'coligny006-drapeau', 0.5, 0.56, ROUGE, 0.16)
+            baie(F, X(a), X(b), 0.62, 2.7, 'coligny006-brun', (0.3, 0.7)); F.mur(X(a), X(a + 0.55), 0.08, 0.62, 0.04, 'coligny006-grille'); F.mur(X(b - 0.55), X(b), 0.08, 0.62, 0.04, 'coligny006-grille')
+            aplat(F, X(a + 0.58), X(b - 0.58), 0.08, 0.62, 0.035, 'coligny006-brun'); aplat(F, X(a), X(b), 2.2, 2.28, 0.04, 'coligny006-brun'); F.mur(X(b - 0.6), X(b - 0.04), 0.72, 1.22, 0.045, 'coligny006-cabarets')
+    drapeau(F, X(4.55), 3.0, 'coligny006-drapeau', 0.5, 0.56, ROUGE, 0.16)
 
 
 def fumoir(F, s0, s1, H):
     """Un seul store orange sur toute la façade, le nom au milieu de son lambrequin ; dessous fenêtre, porte, fenêtre entre piles de pierre."""
     k = (s1 - s0) / 14.0; X = lambda m: s0 + m * k
     for a, b in ((0, 0.6), (4.1, 4.9), (9.1, 9.9), (13.4, 14.0)): pile(F, X(a), X(b), H)
-    aplat(F, s0, s1, 3.82, H, 0.08, 'coligny006-pierre'); aplat(F, s0, s1, 3.66, 3.82, 0.1, 'coligny006-noir')
+    aplat(F, s0, s1, 3.96, H, 0.08, 'coligny006-pierre'); aplat(F, s0, s1, 3.66, 3.96, 0.1, 'coligny006-noir')
     for a, b in ((0.6, 4.1), (9.9, 13.4)):
         baie(F, X(a), X(b), 0.55, 3.0, 'coligny006-bois', (0.333, 0.667)); aplat(F, X(a), X(b), 0, 0.55, 0.05, 'coligny006-bois'); aplat(F, X(a), X(b), 3.0, 3.66, 0.05, 'coligny006-bois')
     baie(F, X(4.9), X(9.1), 0.08, 3.0, 'coligny006-bois', (0.2, 0.36, 0.64, 0.8)); aplat(F, X(4.9), X(9.1), 0, 0.08, 0.05, 'coligny006-bois'); aplat(F, X(4.9), X(9.1), 3.0, 3.66, 0.05, 'coligny006-bois')
     for x in (6.3, 7.62): F.pan(X(x), X(x + 0.08), 0.1, 2.9, 0.045, GM.OR)
     # le store : sa pente, ses deux joues, puis le lambrequin en trois pièces pour que le nom garde ses proportions
-    a, b, zt, zb, zv, d0, d1 = X(0.1), X(13.9), 3.68, 3.14, 2.64, 0.1, 1.15; u0, u1, v0, v1 = F.R.uv('coligny006-orange', 0.25, 0.75, 0.25, 0.75); uv = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
+    a, b, zt, zb, zv, d0, d1 = X(0.1), X(13.9), 3.82, 3.08, 2.6, 0.1, 1.15; u0, u1, v0, v1 = F.R.uv('coligny006-toile', 0.25, 0.75, 0.25, 0.75); uv = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
     F.E._verser(F.E.rasant, [F.q(a, d1, zb), F.q(b, d1, zb), F.q(b, d0, zt), F.q(a, d0, zt)], (*F.jour, 0), None, uv=uv)
     for s, g in ((a, -1), (b, 1)): F.E._verser(F.E.rasant, [F.q(s, d0, zv), F.q(s, d1, zv), F.q(s, d1, zb), F.q(s, d0, zt)], (F.t[0] * g, F.t[1] * g, 0), None, uv=uv)
     m = (s0 + s1) / 2
-    aplat(F, a, m - 2.0, zv, zb, d1, 'coligny006-orange'); F.mur(m - 2.0, m + 2.0, zv, zb, d1, 'coligny006-fumoir'); aplat(F, m + 2.0, b, zv, zb, d1, 'coligny006-orange')
+    aplat(F, a, m - 1.5, zv, zb, d1, 'coligny006-orange'); F.mur(m - 1.5, m + 1.5, zv, zb, d1, 'coligny006-fumoir', (1 / 12, 11 / 12), (0.2, 0.8)); aplat(F, m + 1.5, b, zv, zb, d1, 'coligny006-orange')
+    aplat(F, a, b, zb - 0.035, zb, d1 + 0.008, 'coligny006-pli')
 
 
 FACADES = {'v_cafpy': cafpy, 'v_paristourisme': tourisme, 'v_fumoir': fumoir}
 # vue d'un lieu voisin : (bas, haut, saillie, teinte) ; haut `None` : l'entablement
 LOIN = {'v_cafpy': ((0.0, 2.7, -0.05, FOND), (2.7, 3.45, 0.02, MARINE), (3.45, None, 0.02, PIERRE)),
         'v_paristourisme': ((0.0, 2.65, -0.05, BRUN), (2.65, 3.1, 0.02, GRIS), (3.14, 3.62, 0.02, TAUPE), (3.62, None, 0.02, PIERRE)),
-        'v_fumoir': ((0.0, 2.64, -0.05, BOIS), (2.64, 3.66, 0.02, ORANGE), (3.66, None, 0.02, PIERRE))}
+        'v_fumoir': ((0.0, 2.6, -0.05, BOIS), (2.6, 3.66, 0.02, ORANGE), (3.66, None, 0.02, PIERRE))}
