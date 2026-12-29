@@ -36,11 +36,12 @@ export function garder(d: Decoupe, dest: Uint16Array | Uint32Array, cachees: Rea
   return n;
 }
 /** T607 : la part d'un bout fermé qui sert elle-même de vue lointaine (rue de côté déjà dessinée par le lieu) porte la clé de
- *  l'annexe suivie de ce suffixe : elle reste dessinée à portée de la porte et ne part qu'avec le voisin montré. */
+ *  l'annexe suivie de ce suffixe : elle reste dessinée à portée de la porte et ne part qu'avec le voisin montré.
+ *  T854 : sans annexe, la clé est le nom du voisin suivi du même suffixe (`limite.rendre`). */
 export const GARDE = '/voisin';
-/** Les clés des bouts à ne pas dessiner : `coupee`, ce que l'annexe remplace d'ici ; `parti`, le voisin est montré. */
-export function boutsCaches(annexes: readonly { cle: string; coupee: boolean; parti: boolean }[]): Set<string> {
-  const r = new Set<string>();
+/** Les clés des bouts à ne pas dessiner : `coupee`, ce que l'annexe remplace d'ici ; `parti`, le voisin est montré ; `montres`, les noms des lieux montrés. */
+export function boutsCaches(annexes: readonly { cle: string; coupee: boolean; parti: boolean }[], montres: readonly string[] = []): Set<string> {
+  const r = new Set<string>(montres.map(n => n + GARDE));
   for (const x of annexes) { if (x.coupee) r.add(x.cle); if (x.parti) r.add(x.cle + GARDE); }
   return r;
 }

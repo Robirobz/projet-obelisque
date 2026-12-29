@@ -34,14 +34,15 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
-| T701–T703, T777–T780, B961 | Champs-Élysées, `fayette`, intérieurs partagés : fusionnés, à relire | review | builder | Texte entier : `PLAN-archive.md` |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
-| T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite, dans l'ordre : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
-| T840 | Intérieur partagé : chaussures | review | builder-interieur | Métier `chaussures`, 56 pièces, seize modèles à vraie ouverture, semelle, talon, lacets ou bride ; deux ambiances (bottier, baskets). Au plus 4 482 triangles dedans (démonstrations de 4,5 et 11 m), 2,56 Mio, 236 440 octets. Vu au banc, à l'ombre seulement. `devantures-hd.md`, « Les chaussures ». |
-| T850 | Corriger les quatre intérieurs partagés après la relecture à froid | review | builder-interieur | Sonde sans navigateur (`banc_metier.py --sonde`) : pièces qui se traversent, pied enfoncé, siège dos à sa table ; les démonstrations doivent la passer (`t776`). Café, vêtements, bijoux en v2 : chaises face aux tables, tabouret, plante, cabine accessible, chapeau hors du vase, linge lilas et rose, montre sur son socle, `colonne-claire`. Démonstrations du restaurant desserrées. Boulangerie, restaurant, beauté : paquets inchangés. Usage : `devantures-hd.md` |
+| T855 | B1179: Marigny theatre, west walls missing from the Rond-Point | review | builder-visual | Merged (`champs` v15, `rondpoint` v16); not on iPhone. Full row: `PLAN-archive.md` |
+| T854 | B1177: `opera`'s far rue La Fayette across place Diaghilev | review | builder-visual | Merged (`opera` v15); not on iPhone. Full row: `PLAN-archive.md` |
+| T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
+| B1230 | Sonde des intérieurs partagés, suites de la relecture | review | builder-interieur | Fusionné. Texte entier : `PLAN-archive.md` |
+| B1231 | Poses intérieures de `vignon` et `amsterdam` | review | builder-devanture | Fusionné (v18, v17) ; iPhone non vérifié. Texte entier : `PLAN-archive.md` |
 
 ## Rues en cours
 
@@ -68,6 +69,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 
 | ID | Idea |
 |---|---|
+| B1178 | (T702) The Grand Prix board restarted empty: the track went from 3,831 to 3,827 m, so its name changed (`shared/records.ts`). Old times stay stored, not shown. The online server still lists `gp-3831-2741` only (29 Dec): new laps stay queued on the phone until it is redeployed. Owner (29 Dec): he will redeploy the server himself, later. |
 | B1157 | (T703) Rond-Point: background buildings (front near y -118) stand over the real gardens and hide the Grand Palais court and Palais d'Antin; open them, then give Antin its relief |
 | B1110 | `#recharge` (index.html) gives the whole page 60 s: a slow but live network can never reload; count time without bytes, as T754 did for jumps |
 | B1094 | `t715` (sign contrast) reads `LISTE` only, not the `LIGNES` of `numeros/*.py` (T747) |
@@ -331,3 +333,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1294 | (T823) `colonnade`: the car-park ramp in the square and its black railing (1.3 m) are not drawn | todo |
 | B1227 | (T823) `colonnade`: isolated bright, red or cyan pixels on façades at 2x, already in v3 (15 and 39 pixels in two views, 12 and 1 in v4); not cracks (a backing wall changed nothing), cause not found | todo |
 | B1288 | (T826) `caches.py`: relever un modèle ajouré | todo |
+| B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
+| B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |

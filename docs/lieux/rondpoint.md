@@ -70,7 +70,7 @@ Façades, théâtre et enseignes sans photo ; luminaires des bassins non dessin�
 
 - **`style.porte_large` [-40, 37]** : la boîte de la porte va de y -40 à 37 (elle allait de -14 à 8), le muret du bord est ne reste qu'au-delà, la barrière `porte` (884 triangles) couvre toute la largeur. `gorge` 11 reste la demi-largeur de la chaussée.
 - **Grand Palais** : son emprise est mise à part (`GRAND_PALAIS`, comme Marigny) : les immeubles posés dessus dépassaient l'aile que `champs` dessine (le pan beige vu vers (-640 ; -95), pignons ôtés par T571). T687 (v7) : `champs` v10 ferme tout le tour de l'emprise (`pan_nu`, `docs/lieux/champs.md`) ; l'image `repli-volumes` le prend en entier (2 870 triangles, 2 155 avant).
-- **Image de `champs` (`repli-volumes`, 2 155 triangles, 1 584 avant)** : tout ce que `champs` dessine à l'ouest de x -606 y est entier (`poser`, `tout`), vu ou non des poses : Marigny et l'aile du Grand Palais, autour desquels on marche. L'éclat clair vu de (-850 ; 40) était trois triangles du toit de Marigny restés seuls (teinte 1,41) ; non regardé à nouveau de près.
+- **Image de `champs` (`repli-volumes`, 2 155 triangles, 1 584 avant)** : tout ce que `champs` dessine à l'ouest de x -606 y est pris (`poser`, `tout`), vu ou non des poses : Marigny et l'aile du Grand Palais, autour desquels on marche. « Pris » n'était pas « entier » : `champs` avait déjà ôté le côté ouest de Marigny (`caches.txt`), l'image avait donc le même trou, jusqu'à T855. L'éclat clair vu de (-850 ; 40) était trois triangles du toit de Marigny restés seuls (teinte 1,41) ; non regardé à nouveau de près.
 - **Arceau à vélos** en (-605,9 ; -16,4), passé l'ancien bord : pas de dessin, son solide est ôté (`rendre`).
 - **Mesures v6** : 1 884 532 octets, 1 408 515 téléchargés, 49 060 triangles au pire, 34 appels. Vues : 57 à 108 appels, 107 967 à 222 028 triangles.
 - **Reste** : au nord de la chaussée, côté Rond-Point, la promenade est une allée de 3,2 m entre des pelouses (le relevé donne le Carré Marigny comme un parc entier) : on y marche droit, mais sur l'herbe.
@@ -108,3 +108,10 @@ Paquet v12 (fusion du 27 déc.) : rebâti avec les outils communs, qui savent ma
 - **Taches sombres au sol** (poses -800 ; 128,5 et -846 ; 128,5) : un défaut, pas l'ombre des arbres. C'était la terre brune peinte sous les haies en v14, large de 1,5 m et floue (texel de 0,25 à 0,4 m), que la caméra découvre quand elle efface la haie dans son dos. Le pied des haies est maintenant le sol lui-même, à 82 % de sa clarté.
 - **Coût** : 2 081 332 → 2 090 232 octets (reste 6 920), 42 appels et 21,2 Mio de textures inchangés, 59 755 triangles au pire. Temps d'image non mesuré.
 - Essais : `t701-allees.test.mjs` (quatre cas T701b, qui tombent sur les anciens paquets).
+
+## T855, le théâtre Marigny entier (29 déc.), paquet v16
+
+- L'image de `champs` porte le théâtre avec ses douze pans, aux mêmes triangles que `champs` v15 : rien ne change quand la porte s'ouvre. Cause et outil : `champs.md`, « T855 ».
+- **Payé par** `caches.txt` refait : yeux de `champs` et d'`elysees` en plus des siens ; une face de plus de 0,15 m² qui ne couvre jamais plus de 2 pixels d'un œil est ôtée, sauf si une des 80 000 caméras libres en montre plus de 8.
+- **Mesures** (`node test/lieu.mjs rondpoint`) : 2 093 908 octets (reste 3 244), 59 912 triangles au pire (reste 88), 42 appels. **Presque plein** : toute pièce de plus se paie ici.
+- **Limites** : des pieds de mur de moins de 50 cm de haut, contre le sol, manquent vus de quelques points éloignés ; quelques pilastres du Grand Palais à plus de 200 m ne sont pas dans l'image (les poses de `poser` ne les voient pas).

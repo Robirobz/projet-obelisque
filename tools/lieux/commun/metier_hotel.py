@@ -331,6 +331,7 @@ PIECES.update({n + '-soleil': retourne(PIECES[n]) for n in MURALES})
 
 TAPIS = SOL + 0.011      # ce qui est posé sur un tapis
 # la boutique modèle, 8,4 m : toutes les pièces y sont, c'est là que leur lumière est cuite
+SIEGES = {'bergere': (0, 1), 'canape-rouge': (0, 1), 'canape': (0, 1), 'club': (0, 1)}  # la sonde : de quel côté on s'y assoit, à 0° ; None : sans dossier
 MODELE = [
     ('lustre', 2.1, -1.3, 2.2), ('gueridon', 2.1, -1.3, TAPIS), ('grand-bouquet', 2.1, -1.3, TABLE + 0.011), ('bergere', 0.75, -0.95, SOL, 40), ('bergere', 3.3, -0.9, TAPIS, -30), ('canape-rouge', 0.95, -1.9, SOL, 0), ('colonne', 0.35, -2.6, SOL), ('colonne', 4.1, -0.5, SOL), ('baie', 2.1, FOND, SOL), ('palmier', 3.55, -2.4, SOL), ('chariot', 5.2, -0.6, SOL), ('bagages', 5.2, -0.6, SOL + 0.2),
     ('canape', 6.4, -1.42, SOL), ('club', 7.9, -0.75, SOL, -60), ('table-basse', 6.4, -0.5, SOL), ('lampadaire', 7.95, -1.6, SOL), ('plante', 4.75, -1.4, SOL), ('suspension', 6.4, -0.9, 2.1), ('lampe-or', 4.5, -2.2, COMPTOIR), ('lampe-terre', 6.3, -2.2, COMPTOIR), ('reception', 5.5, -2.15, COMPTOIR),
@@ -405,8 +406,8 @@ DEMOS = {
         ('canape', 1.1, -1.75, TAPIS), ('table-basse', 1.15, -0.85, TAPIS, 10), ('club', 2.2, -0.85, TAPIS, -75), ('lampadaire', 0.4, -2.55, SOL), ('plante', 0.42, -0.6, TAPIS), ('suspension', 1.15, -0.85, 2.1),
         ('casier', 2.7, FOND, 1.5), ('lampe-terre', 2.36, -2.25, COMPTOIR), ('reception', 2.85, -2.15, COMPTOIR), ('ascenseur', 4.0, FOND, SOL), ('tableau-jardin', 0.062, -1.1, 1.35, 90), ('tableau-mer', 4.738, -1.75, 1.3, -90)]),
     # le palace : le bouquet sous le lustre dans l'axe de la porte, le grand escalier derrière lui, la réception d'un côté, les salons de l'autre
-    'large': dict(largeur=10.8, porte=(4.6, 6.2), salle=dict(style='palace', comptoirs=((7.5, 9.9),), tapis=((3.9, 6.9, -2.3, -0.35),), depart=2.4),
+    'large': dict(largeur=10.8, porte=(4.6, 6.2), salle=dict(style='palace', comptoirs=((7.5, 9.9),), tapis=((3.9, 6.9, -2.3, -0.35),), depart=2.9),
         lampes=[(s, -0.45, 2.6, 0.9) for s in (0.9, 2.6, 4.3, 6.4, 8.1, 9.8)] + [(s, -1.5, 2.5, 1.2) for s in (1.6, 5.4, 8.6)] + [(s, -2.35, 2.7, 0.9) for s in (0.8, 2.6, 4.4, 6.4, 8.2, 9.9)], pieces=[
         ('lustre', 5.4, -1.3, 2.2), ('baie', 5.4, FOND, SOL), ('gueridon', 5.4, -1.3, TAPIS), ('grand-bouquet', 5.4, -1.3, TABLE + 0.011), ('colonne', 3.95, -2.55, SOL), ('colonne', 6.85, -2.55, SOL), ('canape-rouge', 1.6, -1.9, SOL), ('bergere', 3.0, -1.0, SOL, -50),
-        ('reception', 8.6, -2.15, COMPTOIR), ('lampe-or', 7.95, -2.2, COMPTOIR), ('casier', 8.7, FOND, 1.45), ('chariot', 9.5, -0.85, SOL, 12), ('bagages', 9.5, -0.85, SOL + 0.2, 12)]),
+        ('reception', 8.6, -2.15, COMPTOIR), ('lampe-or', 7.95, -2.2, COMPTOIR), ('casier', 9.05, FOND, 1.45), ('chariot', 9.5, -0.85, SOL, 12), ('bagages', 9.5, -0.85, SOL + 0.2, 12)]),
 }
