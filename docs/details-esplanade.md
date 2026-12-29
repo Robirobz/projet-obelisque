@@ -14,7 +14,7 @@ Deuxième des trois lieux de la Concorde aux Invalides, derrière `bourbon`. Rep
 - Avenue du Maréchal-Gallieni : |v| < 11 environ, chaussée et deux trottoirs, lampadaires en bordure (OSM, photo). Rue de l'Université à u ≈ 199, rue Saint-Dominique (en biais) à u ≈ 322, rue de Grenelle à u ≈ 494, quai u −10 à 0, rond-point du Bleuet u ≈ 472 (OSM). Douves des Invalides dès u ≈ 505.
 - Mails de tilleuls argentés (web) : quinconces |v| 65–120 sur u 200–480, et v −185 à −135, 150 à 185 (OSM). Sol stabilisé clair, pétanque (photo). 1203 arbres OSM et 1061 Ville dans le relevé ; hauteur des troncs sous la couronne environ 3 m (photo, estime).
 - Aérogare des Invalides : u 31–127, v 86–111, égout 12 m, plus une aile v 83–87 (7 m) (OSM, BD TOPO). Corps bas en pierre claire, hautes baies en plein cintre, pavillon à grand arc et horloge, balustrade (photo). Perrons et murets devant ; graffitis et enseigne de compagnie : à ne pas reproduire.
-- Ailes ouest : u 48–76 (v −114 à −67) et u 92–107 (v −112 à −71) (OSM). Bloc du ministère : u 52–188, v 136–231, égout 11 m (OSM).
+- « Ailes ouest » : u 48–76 (v −114 à −67) et u 92–107 (v −112 à −71) (OSM). Ce ne sont pas des ailes : terrasse plantée et dessus du commissariat, logé dans l'ancienne tranchée (photo, étape 3). Bloc du ministère : u 52–188, v 136–231, égout 11 m (OSM).
 - Fabert : égouts 16 à 26 m ; Constantine : 13,5 à 21,5 m (BD TOPO). Fabert : haussmannien en pierre claire, balcons de fer noir, stores, persiennes gris clair, terrasses à jardinières (photo).
 - Mobilier relevé : 208 lampadaires, 18 bancs, 2 bassins, 67 kiosques (ponctuels, non vérifiés). Lampadaires de fonte sombre à lanterne, environ 5 à 6 m (photo, estime).
 - « Tranchée » : la tranchée de la gare (1897–1900) est couverte depuis 1937, entièrement depuis les années 1970 (web, Wikipédia « Gare des Invalides ») ; il reste un volume sous dalle entre Fabert et l'aérogare, desservi par deux descentes depuis la rue Fabert, u ≈ 86 et 117, pente 16 %, murets de béton clair, bouche sombre (DRIEAT, dossier F01122P0189, 2022). Largeurs, profondeur et hauteur des murets : estime.
@@ -33,7 +33,7 @@ Dans le code, x = −v (positif vers l'ouest, côté Fabert). Tout est dans `too
 - **Axe** : plus de façade qui ferme les deux bouts (`sans_bout`). **Au sud**, le dôme doré du lointain est centré et lisible depuis l'avenue, net depuis le Bleuet, entre les deux pavillons d'entrée en volumes de 5 m. **Au nord**, on ne voit qu'une masse basse et pâle : ni l'arche ni les pylônes du pont Alexandre III (B1185).
 - **Triangles** (feuille de route des coupes) : au départ, mobilier 48 % et arbres 40 %. Lampadaires et bancs retirés jusqu'à l'étape 4, barrières à travées larges d'une seule face, un arbre par 6,9 m au plus.
 - **Limites** : deux rampes de service de parking (Constantine u 351–389, Fabert u 365–408) et les murets de bord de dalle (|v| ≈ 45, u 50–145) ne sont pas dessinés ; à la sortie, sol plat et bande pâle au-delà de la barrière (`invalides`) ; à la porte, les couronnes des arbres de `bourbon` pendent très bas.
-- **Attend** : étape 3, édifices notables ; 4, arbres et mobilier de rue (lampadaires, bancs).
+- **Attend** : étape 4, arbres et mobilier de rue (lampadaires, bancs).
 - Essai : `client/test/t785-volumes.test.mjs` (6, dont 5 rougissent sur le paquet v1).
 
 ## Façades (T785, étape 2, paquet v3)
@@ -46,11 +46,28 @@ Dans le code, x = −v (positif vers l'ouest, côté Fabert). Tout est dans `too
 - **Ministère** : pas d'arcade de ce côté. La longue façade à arcades vue en ouvrant `esplanade` seule est le décor de la place, qui disparaît quand `bourbon` est ouvert. Deux rangs de fenêtres, bandeau, corniche ; percées au sud de u = 130, là où l'on longe le mur, à plat plus loin. **À l'estime** : « arcades et colonnes » du relevé ne sont pas recoupées, il reste « à faire » dans `notables.json`.
 - **Fabert et Constantine** : rez-de-chaussée à refends, soubassement, fenêtres en creux de 0,36 m et portes cochères de 0,42 m, encadrements en relief de trois dessins ; `voisines_distinctes: "fronts"`. **À l'estime**, aucune photo d'un numéro.
 - **Barrières** : l'aire va jusqu'aux façades (côté Fabert, une boîte de plus jusqu'à x = 135,6 entre u 130,6 et 264, là où les fronts reculent) ; les barrières qui les longeaient sont parties. Les autres sont dessinées par `fermer_rue` : travées de 8 m, poteaux et deux lisses, une seule face.
-- **Reliefs fins** : six maillages `esplanade-fin-*` (`portee` 80 m) portent encadrements, appuis, soubassements, joints de refend, menuiseries et modillons ; murs, creux, balustrade, horloge et portails restent toujours dessinés. Aérogare coupée à u = 46, rues à u = 265 : d'un seul tenant, la boîte d'une rue, droite dans le repère du jeu, atteindrait l'autre rue. Entre 64 et 80 m le relief s'aplatit vers le sol (`partPortee`) : les éventails blancs de l'aérogare glissent un peu sur les vitres, discret à la caméra de jeu, jamais regardé en mouvement.
+- **Reliefs fins** : six maillages `esplanade-fin-*` (`portee` 80 m) portent encadrements, appuis, soubassements, joints de refend, menuiseries et modillons ; murs, creux, balustrade, horloge et portails restent toujours dessinés. Aérogare coupée à u = 46, rues à u = 265 : d'un seul tenant, la boîte d'une rue, droite dans le repère du jeu, atteindrait l'autre rue. Entre 64 et 80 m le relief s'aplatit vers le sol (`partPortee`) : les éventails blancs de l'aérogare glissaient sur les vitres, corrigé à l'étape 3.
 - **Budget** (`lieu.mjs`, au pire) : 41 995 triangles, 28 appels, 1 711 280 octets, 17,6 Mio de textures. Étapes 3 et 4 : la place prise se rend d'abord dans les arbres (42 % du pire cas), les pires points sont près de Constantine (u ≈ 175) et de Fabert (u ≈ 260).
 - **Payé par** : appuis de fenêtre absents des murs à plus de 28 m de l'aire, volets sur deux étages, souches sans dos (`leger`), étages à plat (`perces: 0`).
-- **Limites** : un mur aveugle brun au fond du renfoncement de la rue de Constantine, vu des mails ; les deux postes d'entrée du sud et les ailes ouest sont des boîtes de pierre (étape 3) ; vu de `bourbon`, son mur de bord x = −299,7 barre encore l'esplanade (T788).
+- **Limites** : vu de `bourbon`, son mur de bord x = −299,7 barre encore l'esplanade (T788).
 - Essai : `client/test/t785-facades.test.mjs` (3, tous rouges sur le paquet v2).
+
+## Édifices notables (T785, étape 3, paquet v4)
+
+`tools/lieux/commun/notables_esplanade.py`, une fonction par édifice ; `esplanade.py` les place (`EDIFICES`, `HOTELS`).
+
+- **Photos vues** : Panoramax (IGN, Licence Ouverte 2.0), rues Fabert et de Constantine, 2024–2025, regardées et non copiées. Histoire de l'hôtel autrichien : sortiraparis.com. Égouts : BD TOPO, sauf l'Autriche (corniche à 12,1 m d'après la photo, 16,0 au relevé). **Toutes les autres hauteurs, largeurs de baie et profondeurs sont à l'estime.**
+- **Autriche** : hôtel isolé, cinq travées, chaînes d'angle, baies basses grillées en arc surbaissé, persiennes closes à balustres, modillons, lucarnes de pierre ; mur de jardin au sud, cour à grille au nord. Les flancs et le fond de la cour sont à l'estime, sans relief.
+- **Finlande** : immeuble de 1961, architecte Jean Ginsberg (mort en 1983), donc peut-être protégé : **volume blanc et trame régulière génériques, aucun détail repris**. À garder ainsi.
+- **Commissariat** : de la rue, un bandeau blanc à son nom, un garde-corps et une guérite ronde. L'aile voisine est une **terrasse plantée**. Leurs boîtes d'arrêt font 3 m de haut au lieu de 8.
+- **Centre canadien** (quitté en 2018 : ni drapeau ni nom), **Haut-commissariat**, **Cour de justice** : portes, grilles, volets, balcon et drapeaux d'après les photos.
+- **Aérogare** : bout sud à cinq arcades et menuiserie complète, bout nord allégé, petits corps accolés dessinés ; éventails des baies dans le maillage toujours dessiné, ils ne glissent plus entre 64 et 80 m. Sur la photo une des arcades du sud est une baie droite : non dessinée.
+- **Postes du sud** : murs à corniche et toit en croupe, à l'estime. **Rue latérale de Constantine** : le pan brun était le volume nu entre l'arrêt des façades (x = −164,5) et l'écran du fond (−169,7) ; deux fronts à fenêtres le couvrent.
+- **Arbres** : le dessus de la nappe basse part partout, la carte du coeur dès deux voisins à moins de 10,5 m, une charpentière dès quatre (`alleger_houppiers`) : 13 380 triangles, puis 10 128, haies de la terrasse et du jardin comprises.
+- **Budget** (`lieu.mjs`, au pire) : 45 306 triangles, 30 appels, 1 749 284 octets, 17,6 Mio de textures. **Il reste 1 694 triangles et 1 appel à l'étape 4** sous les plafonds de T785 (47 000 et 31) : à reprendre dans les reliefs de Fabert (3 418 triangles au nord) ou `murs-dos` (3 649).
+- **Limites** : pierre unie des hôtels, moins fouillée de près que les façades peintes voisines ; ministère et pont Alexandre III toujours « à faire ».
+- **Fente claire** entre deux immeubles, de (−262 ; −450) vers le sud : elle n'est pas d'ici. Vérifié dans la scène : les deux bords sont `bourbon-murs-dos`, et derrière on voit le panorama ; trou vers x −263 à −261, y ≈ −505, visible tant qu'`esplanade` est fermé. Bouché dans `bourbon` v7 (B1199, T788).
+- Essai : `client/test/t785-notables.test.mjs` (7, tous rouges sur le paquet v3).
 
 ## Raccord (T788)
 

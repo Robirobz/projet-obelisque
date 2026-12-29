@@ -43,12 +43,12 @@ class Mur(FT.Front):
         self.rect(sm - r, sm + r, zt - 0.12, zt + 0.12, f + 0.03, BOIS)
         for s in (-0.36, 0.36): self.detail(self.rect, sm + s * r - 0.06, sm + s * r + 0.06, zb, zt, f, BOIS)
         if leger: return
-        self.F.plan(self.arc(sm, zt, r - 0.14, av + 0.02), REFLET, self.N); self.detail(self.anneau, sm, zt, r * 0.42, r * 0.42 + 0.06, f, BOIS, 4)
+        self.F.plan(self.arc(sm, zt, r - 0.14, av + 0.02), REFLET, self.N); self.anneau(sm, zt, r * 0.42, r * 0.42 + 0.06, f, BOIS, 4)
         for s in (-1, 1): self.detail(self.rect, sm + s * (r - 0.06) - 0.06, sm + s * (r - 0.06) + 0.06, zb, zt, f, BOIS)
         for z in (zb + 0.06, zb + (zt - zb) * 0.36, zb + (zt - zb) * 0.68): self.detail(self.rect, sm - r, sm + r, z - 0.04, z + 0.04, f - 0.01, BOIS)
         for a in (0.25, 0.5, 0.75):
             c, s = math.cos(math.pi * a), self.plat * math.sin(math.pi * a); e = 0.03; q = lambda k, d: self.p(sm + k * r * c - d * s, f, zt + k * r * s + d * c)
-            self.fin.plan([q(0.42, -e), q(0.95, -e), q(0.95, e), q(0.42, e)], BOIS, self.N)
+            self.F.plan([q(0.42, -e), q(0.95, -e), q(0.95, e), q(0.42, e)], BOIS, self.N)
 
     def console(self, s, z0, z1, l, av):
         """La clef sculptée d'une arcade : une console galbée, plus large et plus avancée en tête."""
@@ -170,8 +170,8 @@ def ministere(F, a, b, h, loin, fin=None):
 
 
 def aerogare(F, x0, x1, y0, y1, fin=None):
-    """Les quatre côtés ; l'ouest (x1) regarde l'esplanade. L'est, sur une rue où l'on n'entre pas, n'a que le dessin de ses arcades ; les bouts, vus de loin, une menuiserie simple."""
+    """Les quatre côtés ; l'ouest (x1) regarde l'esplanade. L'est, sur une rue où l'on n'entre pas, n'a que le dessin de ses arcades ; le bout nord, vu de loin, une menuiserie simple."""
     O = Mur(F, (x1, y0), (x1, y1), fin); m = O.L / 2; O.pan([4.35, *[m + 4.97 * k for k in range(-5, 6)], O.L - 4.35], (12.9, 12.9 + 69.9)); O.horloge(m - 0.2)
-    for a, b in (((x0, y0), (x1, y0)), ((x1, y1), (x0, y1))): M = Mur(F, a, b, fin); w = M.L / 4; M.pan([w * (k + 0.5) for k in range(4)], leger=1)
+    for a, b, l in (((x0, y0), (x1, y0), 1), ((x1, y1), (x0, y1), 0)): M = Mur(F, a, b, fin); w = M.L / 5; M.pan([w * (k + 0.5) for k in range(5)], leger=l)
     E = Mur(F, (x0, y1), (x0, y0)); w = E.L / 17; E.pan([w * (k + 0.5) for k in range(17)], leger=2)
     F.plan([(x0, y0, PIED), (x1, y0, PIED), (x1, y1, PIED), (x0, y1, PIED)], ZINC, (0, 0, 1))

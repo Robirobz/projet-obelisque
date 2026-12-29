@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 3,
+  "version": 4,
   "constructeur": "esplanade",
   "releve": {
    "bbox": [
@@ -189,5 +189,5 @@
    ]
   }
  },
- "sha256": "f728873cd244920e22c789a6c63259126d116605c4a250e5b11b06fd87545365"
+ "sha256": "ef30d5a8b238e3e6cb395968d26d92c139e871725f31c26318abd0284eed0782"
 }

@@ -9820,6 +9820,18 @@ Ce qui est dessiné, photos vues et estimes : `docs/details-esplanade.md`, « Fa
 - **Rang** : 45 (le 38 est à `montmartre`) ; plus aucun rang en double une fois `bourbon` (44) et `invalides` (46) fusionnés.
 - **Non vérifié** : iPhone, temps d'image, nuit et Noël, passage de la porte lieu ouvert, fondu des reliefs en mouvement. Aucune suite de rendu, vitest entier non lancé.
 
+## T785 : `esplanade`, étape 3, édifices notables (29 déc.)
+
+Ce qui est dessiné, photos vues et estimes : `docs/details-esplanade.md`, « Édifices notables ».
+
+- **Mesuré** (`lieu.mjs`), avant puis après : 1 711 280 puis 1 749 284 octets ; 41 995 puis 45 306 triangles au pire ; 28 puis 30 appels ; textures 17,6 Mio les deux fois. Aucun programme de shader nouveau.
+- **Trois tours** : 47 251 triangles au premier (plafond 47 000), 46 647 avec `esplanade-edifices` coupé à u = 215, 45 306 avec les arbres allégés selon leurs voisins. Les arbres seuls : 13 380 puis 10 128.
+- **Photo contre relevé** : le relevé donnait deux ailes de 8 m côté Fabert ; les photos montrent un bandeau bas et une terrasse plantée. Regarder la rue avant de dessiner un volume.
+- **Lisibilité** : au premier tour les baies étaient des trous bleu nuit à 18 m et la pierre paraissait délavée ; menuiserie plus large, rideaux tirés un sur trois, joints plus marqués, teinte plus soutenue.
+- **Au clavier** (sonde courte, neuf trajets) : arrêt net devant la guérite, la terrasse, le commissariat, la grille de la cour, le centre canadien et l'annexe ; trottoir Fabert libre de u = 60 à 151 ; aucune erreur de page.
+- **Fente claire vue du quai** : maillages masqués un à un dans la scène, les deux bords sont `bourbon-murs-dos` (B1199), non corrigé ici. Piège : masquer par `visible` ne prouve rien, les lieux le rétablissent à chaque image ; passer par `layers`.
+- **Non vérifié** : iPhone, temps d'image, nuit et Noël, fondu des reliefs en mouvement. Aucune suite de rendu, vitest entier non lancé.
+
 ## T786 : relevé et brouillon fermé des Invalides (29 déc.)
 
 - `tools/lieux/invalides/` et `tools/lieux/commun/invalides.py` : fossé (parapets, canons), pavillons et grille, façade nord et porche, cour d'honneur à arcades, Saint-Louis et corridors, Dôme à 101 m. Cotes, parcours, photos, droits : `docs/details-invalides.md`.
@@ -9881,3 +9893,62 @@ Ce qui est dessiné, photos vues et estimes : `docs/details-esplanade.md`, « Fa
 - Corrigé, bijoux : pampilles de `buste-rubis` et saphirs de `boucles` détachés de leur chaîne. Vêtements : jours entre les plis et aux coins du linge des trois `etagere-*`, dessous manquant des tablettes hautes ; sur `portant-enfant` et `portant-couleurs`, la manche du vêtement de face dans son voisin, et la jupe d'enfant à travers le haut.
 - Paquets recuits en v1 (jamais publiés) : bijoux 290 372 octets, vêtements 370 396. Démonstrations dans les bornes.
 - Vu, non corrigé : `tennis` et `souliers` sans ouverture ; une pièce tournée de 180° sur une façade à l'ombre sort orangée.
+
+## T788, raccord 1 (1 sur 3) : la place et `bourbon` (29 déc.)
+
+- `bourbon` ouvert (niveau 16), `esplanade` et `invalides` toujours fermés. Détail, mesures et limites : `docs/details-bourbon.md`, « Raccord 1 ».
+- Demi-tour des voitures IA sur le pont : `shared/demi-tour.ts`, règle dans `docs/domaines/voitures.md`. Écarté : toucher `LANES` ou `AI_CARS` (casse les paires page/serveur), cacher le saut derrière un obstacle (rien d'assez haut sur le pont).
+- Carte : le nom de plus a déplacé l'échelle d'essai et montré un clignotement qui existait déjà sans `bourbon` (Place des Pyramides à 0,114, place Vendôme à 0,148, tout le centre à 0,157 px/m). Corrigé dans `placer`, essai ajouté, aucun essai assoupli.
+- Images : l'écart de clarté du sol entre porte fermée et ouverte vient des ombres de nuages, qui glissent (T436) ; le ciel est identique au pixel.
+- Restent, deuxième brief : traversées et essais. Aucun essai de rendu lancé.
+- **B1199, fente du bout ouest** : un décroché de 1,35 m, entre (−261,65 ; −504,7) et (−262,9 ; −505,2), n'avait pas de front. Premier essai par `style.fonds` : fente fermée mais une pointe claire dépassait du toit, vue sur la planche avant/après. Retenu : un mur nu dans `bourbon.py`. Paquet v7, 1 354 168 octets (+60), 2 triangles. Essai ajouté à `t783-decor`, en échec sur le paquet v6.
+## T850 : corrections des intérieurs partagés après la relecture à froid (29 déc.)
+
+- **Sonde** (`tools/lieux/commun/banc_metier.py --sonde`) : intersection arête contre triangle entre pièces proches, puis un pas de 2 mm de côté et 1 cm en hauteur dans six directions ; si aucun ne les sépare, elles se traversent. Une base sous un dessus de 6 mm à 5 cm est un pied enfoncé (la montre, toute dans son socle, ne croisait rien). Le dossier est lu dans la géométrie (le cinquième le plus haut du siège), pas dans l'angle.
+- **Trouvé** avant correction : café 4 défauts dans la démonstration étroite, 6 dans la large, 14 dans la boutique modèle ; restaurant 4, 1, 4 ; vêtements 1, 0, 10 ; bijoux 0, 1, 0 ; beauté 0, 0, 1 ; boulangerie aucun. Après : rien, sauf les 4 du modèle du restaurant et celui de la beauté, laissés pour garder leur paquet à l'octet.
+- **Café v2** 390 904 octets : `dresser` face à la table ; tiges de `plante-tombante` devant le pot (elles pendaient dans le comptoir). **Vêtements v2** 370 892 : cabine corail sortie de derrière le comptoir, flanc de la pile rose et lilas en rose, boutique modèle desserrée (lumière recuite). **Bijoux v2** 300 576 : `colonne-claire`.
+- La cabine derrière le comptoir ne se croise avec rien : la sonde ne la voit pas, seule la relecture l'avait vue.
+## T840 : les chaussures (29 déc.)
+
+- `metier_chaussures.py` : 56 pièces, 9 216 triangles en tout, deux ambiances dans un atlas de 704 × 672 (2,56 Mio). Aucune adresse, donc aucune image à plat à refaire.
+- La chaussure est une coque ouverte de 122 à 138 triangles sous une peau dépliée de 96 × 40 texels ; celles des murs du fond sont ses propres photos, prises hors ligne.
+- Premier jet à 5 282 et 5 396 triangles dedans. Gagné sans rien voir partir : flancs et doublures tournés vers un mur, facettes cachées des meubles ; puis deux podiums et baskets de moins dans la grande.
+- Vu de près au banc, puis corrigé : crampons colorés des baskets, qui passaient pour une frange ; languette et nœud des souliers de ville, dressés comme une crête. Murs de côté nus : affiches et cadres ajoutés.
+- Sonde de T850 (commit 71d0f1cc57, non commitée ici) : cinq pièces l'une dans l'autre dans la boutique modèle, écartées ; plus aucun défaut dans les trois boutiques.
+## T841 : intérieur partagé de l'opticien (29 déc.)
+
+- `metier_opticien.py` : 57 pièces, 6 207 triangles en tout, deux styles de salle dans un atlas de 704 × 640 (2,43 Mio). Seize montures en relief, huit formes, cercles vraiment ouverts. Aucune adresse, donc aucune image à plat à refaire.
+- Premier jet à 5 167 triangles dedans pour 10,6 m. Ramené à 4 483 en choisissant : totems à quatre montures au lieu de cinq, une tête remplacée par une monture sur socle, tranche retirée aux seuls fils de métal (2 mm), sol à mailles un peu plus larges.
+- Passages au banc : 1, l'échelle de lecture peinte sortait à l'envers une fois sur deux (mur lu en aller et retour) : il est repris du début ; cercles trop fins et trop pâles à 1 m, épaissis et foncés ; 2, galerie de toutes les pièces restantes, de près ; 3, banc officiel.
+- Pièces qui se traversent : boîte d'essai dans le pied de l'échelle, miroir enfoncé de 12 mm dans le bureau, puis, trouvés par la sonde de T850 et invisibles sur nos images, branches dans les contremarches des gradins et au travers de la planche des totems. Gradin propre au métier (marches de 17 cm), planche de totem plus étroite qu'une monture. La sonde ne signale plus rien sur les deux démonstrations ni sur la boutique modèle.
+## T842 : intérieur partagé des halls d'hôtel (29 déc.)
+
+- `metier_hotel.py` : 32 pièces, 7 389 triangles en tout, deux styles de salle dans un atlas de 704 × 640 (2,43 Mio). Aucune adresse, donc aucune image à plat à refaire. Dans l'axe de la porte : l'escalier peint en perspective, ou l'ascenseur.
+- Premier jet à 6 220 triangles dedans pour 10,8 m. Ramené à 4 410 : profils jamais vus sous le guéridon et le lustre, côtés en trop, puis moins de meubles (palmier, une bergère et une lampe retirés de la démonstration).
+- `salle` tournait sans fin quand un tour de mur tombait à 1e-16 près sur la fin du papier peint : corrigé, le reste nul passe à la reprise suivante.
+- Vu de près, corrigé : jour entre le plateau de la table basse et son chant, veine rayonnante du marbre (`disque`, en lames parallèles), arceaux du chariot anguleux, fleurs des rameaux toutes carrées, tableaux de côté cachés derrière le mur (il est à 6 cm du bord).
+- Sonde de T850 passée : rien ne se traverse, sièges tournés vers leur table, dans les deux démonstrations et la boutique modèle. Pièces `-soleil` pas vues sur une façade au soleil.
+## T843 : l'intérieur partagé de l'épicerie, du primeur et du bio (29 déc.)
+
+- `fruits_peints.py` : quinze espèces peintes par le code (fruits ronds ou en fil, peau, lumière) ; la même image sert à la nappe du tas et aux fruits en volume posés dessus, donc pas de raccord de couleur.
+- `metier_epicerie.py` : 37 pièces, 10 182 triangles, 380 280 octets, atlas 704 × 672 (2,56 Mio). `metier_cafe.salle` reçoit `peints` (le mur d'un autre métier) ; paquet du café refait à part : octet pour octet le même.
+- Premier jet à 8 886 triangles dedans pour 10,6 m et 459 616 octets. Boîtes et bocaux en moins de pans, dos des bouteilles et des petits fromages, puis moins de pièces dans la boutique de démonstration.
+- Corrigé après photos de près : ardoises de prix à moitié dans le bois des cageots, pommes qui sortaient de la corbeille, champignons trop blancs et réguliers, grappes qui traversaient le cageot voisin (vues par la sonde de T850), murs de côté nus (`cotes`), jambons devant la carte, balance sans pied.
+- Non vu : façade au soleil, recette de supérette, iPhone.
+## T844 : intérieur partagé des pharmacies (29 déc.)
+
+- `metier_pharmacie.py` : deux styles dans un atlas de 704 × 672, le mur choisi travée par travée (douze images de 1,06 × 1,6 m), 41 pièces. Emprunts à `metier_beaute.py` : flacons, tubes et pots peints, images encadrées, objets tournés à image.
+- Premier jet hors bornes : 7 180 triangles et 422 096 octets. Profils simplifiés (anneaux qu'on ne voit pas, becs de pompe, couvercles), démonstrations mieux choisies : 4 841 triangles au plus, 371 364 octets.
+- Corrigé après la première planche : suspensions devant « PHARMACIE » et « ORDONNANCES », mots plus clairs que leur bandeau, pot caché par un montant, travées d'ordonnances identiques côte à côte, pièces qui se touchaient dans la boutique modèle.
+- Chaque pièce regardée de près par un aperçu hors jeu de la boutique modèle (script non commité). Sonde de T850 : rien dans les deux démonstrations ni dans le modèle.
+- Non fait : aucune rue, aucune façade au soleil, aucun essai de rendu autre que le banc, vitest entier laissé à GitHub.
+## T845 : l'intérieur partagé du chocolatier (29 déc.)
+
+- `metier_chocolatier.py` : 37 pièces, 7 666 triangles en tout, deux styles de salle dans un atlas de 704 × 640 (2,43 Mio). Aucune adresse, donc aucune image à plat à refaire.
+- Premier passage au banc : maison trop pâle, plateaux du comptoir délavés, rochers sans contraste. Corrigé : bruns plus profonds, niches moins jaunes, fonds de plateau champagne.
+- Vues de près (démonstrations provisoires, 1,15 m puis 0,75 m de la façade). Refaits : macarons (crème et collerette au lieu d'un disque plat), sucettes (spirale entière), rochers (caissette et feuille froissée), cabosse (deux rangs de plus), couvercle du coffret ; ruban tombé devant le coffret retiré, il semblait flotter.
+- Sonde de T850 : démonstrations sans défaut ; dans le modèle, un coffret entrait dans un socle, écarté de 5 cm.
+
+## T788 : traversées à pied de la porte du pont (29 déc.)
+
+Essais : `client/test/t788-traversee.test.mjs` (échoue avec le paquet v7 pour la voiture ; avec un mur posé sur le pont pour le parcours et les promeneurs ; sans la voiture dans `stepWalker` pour le flanc). Bornes : `tools/lieux/commun/bourbon_decor.py`, paquet v8 (relevé refait, reconstruction v7 identique avant le changement). Détail : `docs/details-bourbon.md`.

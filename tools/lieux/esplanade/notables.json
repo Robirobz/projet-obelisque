@@ -18,17 +18,17 @@
    "x": -466,
    "y": -720,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
-    "hôtel sur la rue Fabert",
-    "drapeau et plaque au-dessus de la porte",
-    "pierre de taille, balcons de fer"
+    "hôtel isolé de cinq travées, chaînes d'angle, corniche à modillons et lucarnes de pierre",
+    "rez-de-chaussée à refends, petites baies basses en arc surbaissé et grillées ; persiennes closes à balustres au premier",
+    "mur de jardin à balustrade au sud, cour fermée d'une grille au nord ; drapeau"
    ],
    "sources": [
-    "OpenStreetMap (relevé du 29 déc.) ; aucune photo regardée : traits à recouper avant le dessin"
+    "Panoramax (IGN, Licence Ouverte 2.0), photos de rue 2024–2025, regardées et non copiées ; hauteurs et profondeurs estimées, sauf égouts (BD TOPO)",
+    "sortiraparis.com (histoire de l'hôtel)"
    ],
-   "tache": "T785",
-   "cout": "façade dans l'atlas, environ 200 triangles, 0 appel (non mesuré)"
+   "piece": "tools/lieux/commun/notables_esplanade.py def autriche"
   },
   {
    "osm": "w69049415",
@@ -36,17 +36,16 @@
    "x": -489,
    "y": -635,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
-    "immeuble d'angle sur la place de Finlande",
-    "drapeau et plaque au-dessus de la porte",
-    "pierre de taille, toit de zinc"
+    "bloc blanc à toit plat, plus haut que ses voisins",
+    "trame régulière de fenêtres carrées en creux",
+    "volume générique voulu : immeuble de 1961 d'un architecte mort en 1983, peut-être protégé, aucun détail repris"
    ],
    "sources": [
-    "OpenStreetMap (relevé du 29 déc.) ; aucune photo regardée : traits à recouper avant le dessin"
+    "Panoramax (IGN, Licence Ouverte 2.0), photos de rue 2024–2025, regardées et non copiées ; hauteurs et profondeurs estimées, sauf égouts (BD TOPO)"
    ],
-   "tache": "T785",
-   "cout": "façade dans l'atlas, environ 200 triangles, 0 appel (non mesuré)"
+   "piece": "tools/lieux/commun/notables_esplanade.py def finlande"
   },
   {
    "osm": "w69049419",
@@ -54,17 +53,16 @@
    "x": -419,
    "y": -632,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
-    "aile basse du groupe ouest de la gare",
-    "façade de pierre claire à rez-de-chaussée en arcades",
-    "toit bas ou terrasse"
+    "logé dans l'ancienne tranchée de la gare : de la rue, on n'en voit que le dessus",
+    "bandeau blanc bas portant le nom, garde-corps",
+    "guérite ronde à toit débordant ; drapeau"
    ],
    "sources": [
-    "OpenStreetMap (relevé du 29 déc.) ; aucune photo regardée : traits à recouper avant le dessin"
+    "Panoramax (IGN, Licence Ouverte 2.0), photos de rue 2024–2025, regardées et non copiées ; hauteurs et profondeurs estimées, sauf égouts (BD TOPO)"
    ],
-   "tache": "T785",
-   "cout": "environ 300 triangles, 0 appel (non mesuré)"
+   "piece": "tools/lieux/commun/notables_esplanade.py def commissariat"
   },
   {
    "osm": "w64959884",
@@ -141,17 +139,16 @@
    "x": -151,
    "y": -685,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
-    "hôtel sur la rue de Constantine",
-    "drapeau et plaque à la porte",
-    "porte cochère, pierre claire"
+    "huit travées sur la rue de Constantine, rez-de-chaussée lisse à refends et claveaux",
+    "porte cochère double bleu nuit sous un balcon à consoles, porte de service bleue",
+    "fenêtres grillées ; quitté par le centre culturel en 2018, donc ni drapeau ni nom"
    ],
    "sources": [
-    "OpenStreetMap (relevé du 29 déc.) ; aucune photo regardée : traits à recouper avant le dessin"
+    "Panoramax (IGN, Licence Ouverte 2.0), photos de rue 2024–2025, regardées et non copiées ; hauteurs et profondeurs estimées, sauf égouts (BD TOPO)"
    ],
-   "tache": "T785",
-   "cout": "façade dans l'atlas, environ 200 triangles, 0 appel (non mesuré)"
+   "piece": "tools/lieux/commun/notables_esplanade.py def canada"
   },
   {
    "osm": "n9791175810",
@@ -159,17 +156,16 @@
    "x": -126,
    "y": -779,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
-    "bâtiment public sur la rue de Constantine",
-    "drapeau à la porte",
-    "façade de pierre, fenêtres hautes"
+    "six travées, porte noire à clé saillante",
+    "fenêtres grillées au rez-de-chaussée, volets blancs au premier",
+    "long balcon de fer au second ; drapeaux français et européen"
    ],
    "sources": [
-    "OpenStreetMap (relevé du 29 déc.) ; aucune photo regardée : traits à recouper avant le dessin"
+    "Panoramax (IGN, Licence Ouverte 2.0), photos de rue 2024–2025, regardées et non copiées ; hauteurs et profondeurs estimées, sauf égouts (BD TOPO)"
    ],
-   "tache": "T785",
-   "cout": "façade dans l'atlas, environ 200 triangles, 0 appel (non mesuré)"
+   "piece": "tools/lieux/commun/notables_esplanade.py def strategie"
   },
   {
    "osm": "w65100199",
@@ -177,17 +173,16 @@
    "x": -115,
    "y": -789,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
-    "bâtiment public sur la rue de Constantine",
-    "drapeau et plaque à la porte",
-    "façade de pierre, grille au rez-de-chaussée"
+    "petite façade de quatre travées, accolée au Haut-commissariat",
+    "porte noire vitrée à grille, deux fenêtres étroites à fermeture verte",
+    "large porte de garage verte ; drapeau"
    ],
    "sources": [
-    "OpenStreetMap (relevé du 29 déc.) ; aucune photo regardée : traits à recouper avant le dessin"
+    "Panoramax (IGN, Licence Ouverte 2.0), photos de rue 2024–2025, regardées et non copiées ; hauteurs et profondeurs estimées, sauf égouts (BD TOPO)"
    ],
-   "tache": "T785",
-   "cout": "façade dans l'atlas, environ 200 triangles, 0 appel (non mesuré)"
+   "piece": "tools/lieux/commun/notables_esplanade.py def justice"
   },
   {
    "osm": "w175448744",
