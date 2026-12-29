@@ -23,7 +23,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T766 | CI: a PR runs only the tests its change can break, build alongside (owner, 29 Dec) | review | builder | `tests.md`. Under 2 min: 8 of 40 past PRs; full run ≈ 4 min. |
 | T758 | Simple front = photo of its HD front, always (owner, 29 Dec), made by `lieu.py <place> --pres`; shared inside: `lieu.py --metier <trade>`. All six done, no pack heavier (`devantures-hd.md`). Not run: rendering tests, iPhone | review | builder-devanture | T737 |
 | T761 | Grand Prix: leaving it shows « back to Paris », not the chequered card (owner, 29 Dec) | review | builder-gameplay | `jeu.md`. Not seen in game or iPhone |
 | T762 | Grand Prix: 3 stretches twice as wide (owner, 29 Dec) | review | builder-visual | 26 m over 120, 131, 159 m. Left: frame time, iPhone |
