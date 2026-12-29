@@ -9139,3 +9139,12 @@ Fusion de main (PR #326, T752 et T753) : la carte « Recharger le jeu ? » et se
 - Essais à l'horloge simulée (`teleport-zones.test.mjs`) : contre l'ancien code, 11 essais de `teleport*` et `recharger` tombent, plus « app quittée ».
 - Sonde Chrome (SwiftShader, 844×390, `#boucle&hd=0`, serveur local) : paquet de la Madeleine (2,0 Mo) servi à 80 Ko/s, arrivée après 30,0 s de noir, le compte des Ko monte ; paquet en 404, carte ouverte avec la raison en 4,7 s ; `version.txt` muet après RECHARGER, rechargement à 6,2 et 6,5 s (deux passages) ; aucune erreur de page. La limite de 15 s n'a pas été rejouée dans le navigateur sur l'ancien code. Après la sonde, le compte affiché ne garde que les zones en charge ou en chantier (il ajoutait les octets d'un essai abandonné) : couvert par les tests, pas revu au navigateur.
 - Page : 4 361 874 à 4 362 998 octets (+1 124), contre e7d6df5e. Non vérifié : iPhone, deux téléphones en ligne, réseau lent réel, app réellement quittée (simulé), aucune suite de rendu.
+
+## B1101 : maubeuge3 et maubeuge4, coin de la rue de Dunkerque (29 déc., builder-visual)
+
+- **Causes** : deux façades de fermeture de `maubeuge4` en travers de la rue (ouvert) ; fronts de `maubeuge3` coupés à 30 m de l'aire, noyau nu et ciel derrière (au repos). Remèdes, coût et reste : `docs/lieux/maubeuge3.md`, B1101.
+- **Méthode** : rayons lancés de huit yeux des deux rives vers la bouche de la rue, dans les deux états, sur les triangles des paquets. `fronts_net` seul ne changeait rien : la limite était `portee`. Renommer le paquet voisin avant de bâtir : chaque lieu lit celui de l'autre.
+- **Essai** : `b1101.test.mjs`, 531 rayons fautifs sur v14 et v11, aucun sur v15 et v12 (écart de profondeur admis : 2 m).
+- **À l'écran**, mêmes vues, lieux montés seuls : appels inchangés (40 à 43 au repos, 57 à 66 ouvert), environ 400 triangles de plus (mesuré avant la fusion de `main` et avant de tenir les rues de côté, qui en ôte 325 au pire du lieu).
+- **Touffe d'arbre détachée (B1112)** : multiplier par `ech` le débord `e` de `Houppiers._houppier`, une ligne, 0 triangle, 0 appel ; mais 19 paquets portent ce modèle (1 720 arbres, dont 336 sous l'échelle 0,6) et seraient à rebâtir. Effet calculé sur cet arbre : 35 cm de moins, le trou de ciel passe d'environ 1,1° à 0,3°. Pas essayé.
+- **Pas vérifié** : vitest entier (GitHub), suites de rendu, nuit, temps d'image, iPhone.
