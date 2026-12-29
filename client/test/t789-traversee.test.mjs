@@ -188,8 +188,8 @@ describe('T789 : porte fermée, paquet absent ou interrompu', () => {
     } finally { H.reseau = reseauAvant; }
   }, 60_000);
 
-  it('serveur d\'avant (niveau 15) : on reste sur la place, rien n\'est demandé ; au niveau 16 les deux s\'ouvrent', async () => {
-    expect([BOURBON.proto, ESPLANADE.proto]).toEqual([16, 16]);
+  it('serveur d\'avant : au niveau 15 on reste sur la place, au niveau 16 `esplanade` n\'est pas demandée ; au niveau 17 les deux s\'ouvrent', async () => {
+    expect([BOURBON.proto, ESPLANADE.proto]).toEqual([16, 17]);
     const w = await neuf(1, -150);
     H.niveau = 15;
     for (let i = 0; i < 600; i++) await un(w, 0, -1, DEFAULT_WALKER.speed);
@@ -197,6 +197,9 @@ describe('T789 : porte fermée, paquet absent ou interrompu', () => {
     H.niveau = 16;
     await attendre(w, () => ouverte('bourbon'));
     Object.assign(w, makeWalker(...porte(-12), 0));
+    for (let i = 0; i < 600; i++) await un(w, 0, 0, 0);
+    expect(ouverte('esplanade')).toBe(false); expect(demandes.filter(n => /^esplanade-/.test(n))).toEqual([]);
+    H.niveau = 17;
     await attendre(w, () => ouverte('esplanade'));
     expect(demandes.filter(n => /^(bourbon|esplanade)-/.test(n)).length).toBeGreaterThanOrEqual(2);
   }, 60_000);
@@ -244,7 +247,7 @@ describe('T789 : le relais', () => {
     if (srv && srv.exitCode === null) await new Promise(r => { srv.removeAllListeners('exit'); srv.on('exit', r); srv.kill(); });
   });
 
-  it('au niveau 16, un piéton est relayé tel quel sur l\'esplanade ; une voiture est ramenée sur la place', async () => {
+  it('au niveau 17, un piéton est relayé tel quel sur l\'esplanade ; une voiture est ramenée sur la place', async () => {
     const A = await phone(), B = await phone();
     expect(A.welcome.z).toBe(ZONES_PROTO); expect(ZONES_PROTO).toBeGreaterThanOrEqual(ESPLANADE.proto);
     B.at(-90, 150);
