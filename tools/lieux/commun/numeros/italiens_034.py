@@ -4,12 +4,12 @@ Vu sur les photos Panoramax du 29 oct. 2026, regardées seulement (22 à 27 m, �
 non à l'hôtel du 32, dont l'entrée, plus à droite, porte un panneau « HOTEL » sur la pierre et l'enseigne verticale.
 
 Restauration rapide (`ita34-rapide`)
-  police : un grand M jaune sur un panneau noir (le plus lisible), et le nom en petites lettres bâton grasses blanches sur le store de gauche
-  couleurs : store vert sombre, panneau et devanture noirs, jaune vif, blanc, petites taches orange de la carte affichée
+  police : un grand M jaune sur un panneau noir (le plus lisible) ; le nom ne se lit pas sur les stores : il est en petit, brun-rouge, sur le bandeau blanc sous le store de droite
+  couleurs : store vert sauge, panneau et devanture noirs, jaune vif, blanc, petites taches orange de la carte affichée
   forme en gros : deux stores inclinés et profonds, celui de gauche plus haut ; à gauche une borne noire dressée devant la façade (M et carte) ; dessous, devanture sombre à porte
   enseigne sur la rue : la borne noire au M jaune
-  signes distinctifs : le M jaune sur noir, les deux stores verts, la bande blanche à traits rouges sur le store de droite (illisible : des traits, pas de mots)
-Écart voulu : notre M est à fûts droits, non les arches de la marque. Vitrines : fond sombre à lueurs rondes, sans salle."""
+  signes distinctifs : le M jaune sur noir, les deux stores verts, le bandeau blanc
+Écart voulu : notre M est à fûts droits, non les arches de la marque. Vitrines : une image sombre à comptoir, silhouettes et petites lueurs, sans salle."""
 import numpy as np
 
 from devantures_outils import Panneau, aplat, uni
@@ -17,7 +17,7 @@ from devantures_outils import Panneau, aplat, uni
 LIEU = 'capucines'
 
 NOM = "McDonard's"
-SOMBRE, NOIR, VERT, VERTC, JAUNE, BLANC, ORANGE, ROUGE, PIERRE = (20, 22, 18), (20, 20, 20), (52, 82, 56), (74, 108, 76), (250, 190, 20), (244, 244, 238), (220, 120, 34), (184, 40, 34), (200, 190, 168)
+SOMBRE, NOIR, VERT, VERTC, JAUNE, BLANC, ORANGE, ROUGE, PIERRE = (20, 22, 18), (20, 20, 20), (100, 122, 98), (114, 136, 110), (250, 190, 20), (244, 244, 238), (220, 120, 34), (184, 40, 34), (200, 190, 168)
 
 
 def images():
@@ -26,21 +26,29 @@ def images():
     p = Panneau(0.95, 0.85, 80, NOIR)
     pts = ((0.13, 0.08), (0.2, 0.77), (0.33, 0.77), (0.475, 0.33), (0.62, 0.77), (0.75, 0.77), (0.82, 0.08), (0.69, 0.08), (0.65, 0.52), (0.53, 0.18), (0.42, 0.18), (0.30, 0.52), (0.26, 0.08))
     p.d.polygon([p.P(*c) for c in pts], fill=JAUNE); r['italiens034-m'] = p.fini()
-    # la carte affichée : trois rangs de vignettes, des rondeurs orange et des traits clairs, sans texte
-    p = Panneau(0.95, 1.2, 40, NOIR)
-    for j, z in enumerate((0.82, 0.45, 0.1)):
-        for i, x in enumerate((0.08, 0.52)):
-            p.d.ellipse([*p.P(x, z + 0.3), *p.P(x + 0.35, z + 0.07)], fill=((228, 138, 40), (196, 92, 30), (240, 176, 62))[(i + 2 * j) % 3]); p.rect(x + 0.02, z, x + 0.3, z + 0.035, BLANC)
+    # la carte affichée : des taches inégales (plats) et des traits de longueurs variées, sans texte
+    p = Panneau(0.95, 1.2, 32, NOIR)
+    for pts, c in ((((0.07, 0.86), (0.2, 1.12), (0.62, 1.08), (0.7, 0.9), (0.4, 0.8)), (228, 138, 40)), (((0.74, 0.92), (0.8, 1.06), (0.9, 0.98), (0.86, 0.86)), (184, 60, 34)),
+                   (((0.1, 0.48), (0.16, 0.66), (0.32, 0.7), (0.38, 0.5)), (196, 92, 30)), (((0.46, 0.42), (0.52, 0.72), (0.66, 0.6), (0.86, 0.68), (0.88, 0.44)), (240, 176, 62)),
+                   (((0.2, 0.12), (0.34, 0.34), (0.6, 0.28), (0.82, 0.36), (0.74, 0.1)), (206, 112, 36))):
+        p.d.polygon([p.P(*q) for q in pts], fill=c)
+    for x, z, l in ((0.12, 0.76, 0.34), (0.55, 0.77, 0.18), (0.1, 0.4, 0.22), (0.5, 0.36, 0.33), (0.28, 0.04, 0.4)):
+        p.rect(x, z, x + l, z + 0.028, BLANC)
     r['italiens034-carte'] = p.fini()
-    # la retombée de gauche : le nom en petit caractère blanc, au fond vert du store
-    p = Panneau(2.2, 0.38, 90, VERT); p.baton(0.1, 2.1, 0.07, 0.25, NOM, BLANC, e=0.21, esp=0.22); r['italiens034-nom'] = p.fini()
-    # la bande blanche de droite, à traits rouges illisibles
-    p = Panneau(1.7, 0.18, 40, BLANC)
-    for i, l in enumerate((0.14, 0.09, 0.2, 0.12, 0.17, 0.08, 0.15)):
-        x = 0.12 + i * 0.22; p.rect(x, 0.05, x + l, 0.13, ROUGE)
-    r['italiens034-bande'] = p.fini()
-    d = np.hypot(*np.mgrid[-1:1:24j, -1:1:24j]); t = np.clip((1 - d) * 1.7, 0, 1)[..., None]
-    r['italiens034-halo'] = (np.uint8(np.array(SOMBRE) + t * (np.array((150, 108, 52)) - np.array(SOMBRE))), 1, 1, None)
+    # le bandeau blanc sous le store de droite, au nom en petit
+    p = Panneau(1.6, 0.2, 90, BLANC); p.baton(0.1, 1.5, 0.038, 0.128, NOM, ROUGE, e=0.22, esp=0.22); r['italiens034-nom'] = p.fini()
+    # la salle : comptoir, silhouettes, petites lueurs inégales
+    p = Panneau(5.2, 2.2, 16, SOMBRE)
+    for x, l, z in ((0.3, 1.1, 1.85), (1.9, 0.7, 1.95), (3.7, 1.2, 1.8)):
+        p.rect(x, z, x + l, z + 0.22, (150, 112, 62))
+    p.rect(1.6, 0.75, 4.9, 1.05, (120, 76, 40)); p.rect(1.6, 1.02, 4.9, 1.09, (206, 160, 92))
+    for x, h, c in ((0.55, 1.35, (88, 70, 58)), (1.05, 1.1, (60, 74, 90)), (2.45, 1.55, (104, 62, 44)), (3.9, 1.6, (70, 68, 66)), (4.55, 1.3, (96, 78, 52))):
+        e = 0.2 + 0.11 * ((x * 7) % 1); t = x + 0.09 * ((h * 9) % 1 - 0.5)             # carrures et têtes penchées inégales
+        p.d.ellipse([*p.P(t - 0.12, h + 0.31), *p.P(t + 0.10, h + 0.03)], fill=c)
+        p.d.polygon([p.P(x - e, 0.3), p.P(x - e, h - 0.3), p.P(t - 0.07, h + 0.04), p.P(t + 0.07, h + 0.04), p.P(x + e * 0.8, h - 0.22), p.P(x + e * 1.1, 0.3)], fill=c)
+    for x, z, r_ in ((0.25, 1.6, 0.05), (1.45, 1.75, 0.09), (2.9, 1.9, 0.06), (3.3, 1.45, 0.04), (4.85, 1.7, 0.08)):
+        p.d.ellipse([*p.P(x - r_, z + r_), *p.P(x + r_, z - r_)], fill=(255, 204, 122))
+    r['italiens034-salle'] = p.fini()
     return r
 
 
@@ -62,8 +70,7 @@ def rapide(F, s0, s1, H):
     L = s1 - s0; X = lambda f: s0 + f * L
     a(F, s0, s1, 0.0, 3.5, -0.12, 'sombre')
     a(F, s0, s1, 3.0, H, -0.02, 'pierre')
-    for f, z, r in ((0.3, 1.5, 0.35), (0.55, 2.0, 0.25), (0.8, 1.3, 0.5)):
-        F.mur(X(f) - r, X(f) + r, z - r * 0.8, z + r * 0.8, -0.113, 'italiens034-halo')
+    F.mur(X(0.2), s1 - 0.1, 0.3, 2.5, -0.113, 'italiens034-salle')
     F.verre(X(0.2), s1 - 0.1, 0.4, 2.5, 0.0, False)
     for f in (0.2, 0.44, 0.63, 0.82, 0.985):
         a(F, X(f) - 0.05, X(f) + 0.05, 0.0, 2.5, 0.06, 'noir')
@@ -73,8 +80,7 @@ def rapide(F, s0, s1, H):
     a(F, X(0.445), X(0.615) + 0.05, 2.24, 2.3, 0.072, 'metal')
     store(F, X(0.17), X(0.585), 3.5, 2.92, 1.35, 'vert', VERT)
     store(F, X(0.6), s1 - 0.03, 3.2, 2.6, 1.2, 'vertc', VERT)
-    c = X(0.375); F.mur(c - 1.1, c + 1.1, 2.54, 2.92, 1.36, 'italiens034-nom')
-    F.mur(X(0.645), X(0.645) + 1.7, 2.3, 2.48, 1.215, 'italiens034-bande')
+    F.mur(X(0.645), X(0.645) + 1.6, 2.29, 2.49, 1.215, 'italiens034-nom')
     # la borne : bloc noir devant la façade, M en tête, carte dessous
     F.bloc(s0 + 0.05, s0 + 1.1, 0.0, 0.2, 0.0, 2.9, NOIR, 'fgdh')
     F.mur(s0 + 0.1, s0 + 1.05, 1.98, 2.83, 0.215, 'italiens034-m')
