@@ -4,7 +4,8 @@ leurs solides, demi-lunes en encorbellement, avant-becs, tympans, voussoirs et v
 
     axe [[x, y], [x, y]] mètres du jeu, d'une rive à l'autre ; large ; debut, fin [gauche, droite] : où finit chaque rive, en mètres le long de l'axe (biais des culées)
     piles [[gauche, droite], ...] : milieu de chaque pile sur chaque rive (l'écart fait le biais) ; pile : demi-épaisseur
-    demi_lune [demi-corde, saillie] (absent : parapet droit) ; bec : saillie de l'avant-bec ; naissance, clef : hauteurs de l'arche (0 = le quai) ; culee : retrait de la première et de la dernière arche"""
+    demi_lune [demi-corde, saillie] (absent : parapet droit) ; bec : saillie de l'avant-bec ; naissance, clef : hauteurs de l'arche (0 = le quai) ; culee : retrait de la première et de la dernière arche
+    mascarons, corniche, bancs, candelabres : facultatifs, dessinés par `pont_sculpture.py`"""
 import math
 
 from facade_quais import EAU, PALE, PIERRE, SOMBRE
@@ -17,11 +18,15 @@ class Pont:
     def __init__(self, g, l):
         """`l` : du jeu au repère droit du lieu."""
         A, E = l(g['axe'][0]), l(g['axe'][1]); L = math.dist(A, E); self.g, self.A, self.d = g, A, ((E[0] - A[0]) / L, (E[1] - A[1]) / L)
-        self.W = g['large'] / 2; self.debut, self.fin = g.get('debut', [0.0, 0.0]), g.get('fin', [L, L])
+        self.lunes = 'demi_lune' in g; self.W = g['large'] / 2; self.debut, self.fin = g.get('debut', [0.0, 0.0]), g.get('fin', [L, L])
 
     def P(self, k, t, u, *z):
         """Le point à `t` m le long de l'axe et `u` m au-delà de la rive `k` (0 gauche, 1 droite)."""
         s = (self.W + u) * (1 if k else -1); return (self.A[0] + self.d[0] * t + self.d[1] * s, self.A[1] + self.d[1] * t - self.d[0] * s, *z)
+
+    def dessus(self, x, y):
+        """Le point est-il sur le tablier, d'une rive à l'autre ?"""
+        u, v = x - self.A[0], y - self.A[1]; t = u * self.d[0] + v * self.d[1]; return min(self.debut) < t < max(self.fin) and abs(u * self.d[1] - v * self.d[0]) < self.W
 
     def lune(self, k, m, f=1.0, u=0.0):
         """Le contour d'une demi-lune, de proche en proche le long de l'axe ; `f` : sa taille, `u` : son décalage."""
@@ -38,7 +43,7 @@ class Pont:
         g, Q, P = self.g, FL.Q, self.P; e, zi, zc, cul = g.get('pile', 2.2), g.get('naissance', -5.2), g.get('clef', -1.35), g.get('culee', 1.5); bec = g.get('bec', 4.6); d = self.d; n = g.get('voute', 10); zb = g.get('chaperon', -3.0)
         N = [(-d[1], d[0]), (d[1], -d[0])]; J = [[], []]
         for k in (0, 1):
-            FL.parapet(self.rive(k), BAS, pont=True); M = [p[k] for p in g['piles']]; J[k] = list(zip([self.debut[k] + cul] + [m + e for m in M], [m - e for m in M] + [self.fin[k] - cul])); n3 = (*N[k], 0)
+            FL.parapet(self.rive(k), BAS, pont=True, corniche=g.get('corniche', 0.46) if g.get('mascarons') else 0.0); M = [p[k] for p in g['piles']]; J[k] = list(zip([self.debut[k] + cul] + [m + e for m in M], [m - e for m in M] + [self.fin[k] - cul])); n3 = (*N[k], 0)
             for a, b in ((self.debut[k], J[k][0][0]), (J[k][-1][1], self.fin[k])): Q.plan([P(k, a, FACE, EAU - 0.4), P(k, b, FACE, EAU - 0.4), P(k, b, FACE, BAS), P(k, a, FACE, BAS)], ton(PIERRE, 0.95), n3)
             for m in M: self.pile(Q, k, m, e, bec, zb, n3)
             for a, b in J[k]:
