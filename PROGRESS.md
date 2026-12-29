@@ -9432,3 +9432,29 @@ Deux demandes de fusion portaient chacune un `vignon-v14.txt` différent : coupe
 - **Coût** : page 4 554 762 → 4 554 370 octets (-392 ; -38 en gzip), rien à télécharger. Temps par image non mesuré.
 - **Vu** (Chrome, rendu logiciel) : 667 x 311, 844 x 390, 932 x 430, 956 x 370, 390 x 844 à 5, 50 et 95 % ; panne, lent, mouvement réduit ; page construite chargée en entier.
 - **Essais** : deux nouveaux, vus rouges avec l'ancien glissement, une barre séparée remise, une voiture d'ambiance remise. **Pas vérifié** : iPhone, WebKit, tests de rendu, vitest entier.
+## B1128 : suites de la relecture du saut hors du verre (29 déc., builder-gameplay)
+
+- **Les six constats sont vrais**, vérifiés sur la base 3fc2f434 avec les scripts de la relecture et les miens.
+- **Fil jusqu'au jeu** : `client/test/b1128.test.ts` conduit par le vrai `step` de `jeu/pas.ts`. Rouge si le troisième argument de `suivreRelief` disparaît, rouge si la garde `presPente` de `relief.ts` disparaît.
+- **0,6 s d'affilée** : `lacher` (`pentes.ts`) remet le compte à zéro, aussi dans la sortie anticipée de `suivreRelief`. Appuis de 10 pas sur 70 en (1207,47 ; 43,22) : jamais de saut en 25 s ; sans le correctif, saut au pas 846.
+- **Plus rare** : `sortSeule` trace dix arcs ; si l'un sort la voiture, le saut attend 2 s au lieu de 0,6. Un refus net aurait enfermé quelques voitures (tracé sans pente ni élan, faux pour 1 à 4 sur 104).
+- **Plus court** : la moto accepte une place dont elle repart en braquant. Pour les voitures, impossible : côté bassins, la place libre la plus proche hors du verre est à 20 à 24,5 m, et 91 sauts du verre sur 112 n'ont aucune commande tenue qui sorte en 2,5 s. Vol à 14 m/s au lieu de 10, donc plus bas en médiane.
+- **Coût** : la recherche avance de 2 m de rayon par pas (`PART`).
+
+| 1 465 conduites au hasard de 15 s, commande changée toutes les 4 s | avant | après |
+|---|---|---|
+| sauts (dont du verre) | 159 (112) | 139 (105) |
+| inutiles : une autre commande sortait en 2,5 s (dont du verre) | 55 (21) | 37 (16) |
+| distance médiane / maximale (m) | 19,6 / 25,1 | 17,0 / 25,1 |
+| dont moto, médiane (m) | 20,0 | 11,1 |
+| sommet médian / maximal (m) | 5,3 / 10,0 | 3,1 / 11,2 |
+| pas le plus cher, saut ou recherche (ms) | 4,82 | 1,82 |
+| plus long pas inexpliqué (m) | 0,150 | 0,150 |
+
+  Commande changée toutes les 1,5 s : 145 sauts dont 61 inutiles avant, 116 dont 39 après ; distance médiane 16,6 puis 19,0 m (les sauts évités étaient les courts) ; pas inexpliqué 0,189 m dans les deux cas.
+- **Essai de coût** (`b1111`) : solides lus au pire pas d'un saut tenu 245 419 puis 114 476 ; recherche vaine 33 013 puis 6 339. Rouge sur l'ancien code pour le premier ; le second a un plafond de 15 000, sous l'ancienne valeur.
+- **Caméra** : `camVite` gardait la vitesse de la dernière conduite ; elle repart de celle de la voiture où l'on monte. Essai par lecture du source de `rendu.ts` seulement, pas vu dans le jeu.
+- **`deloge`** : phrase de `voitures.md` corrigée, comportement inchangé. Départ enfoncé dans la grille fermée des Tuileries : jusqu'à 4,99 m en un pas.
+- **Page** : 4 511 125 à 4 511 727 octets.
+- **Reste** : 37 sauts inutiles (même commande tenue 2 s, ou moto qui aurait glissé du verre) ; sommet maximal un peu plus haut qu'avant.
+- **Pas vérifié** : iPhone, tests de rendu, temps par image, plusieurs téléphones, toute la suite vitest (GitHub).
