@@ -24,10 +24,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T785 | **`esplanade`** | review | builder-visual | 1-2 (`docs/details-esplanade.md`) |
-| T783 | **`bourbon`** | review | builder-visual | 1-3 (`docs/details-bourbon.md`) |
 | T787 | **`invalides`** | review | builder-visual | 1, 2 (`docs/details-invalides.md`) |
 | T783 | **`bourbon`** | review | builder-visual | 1-4 (`docs/details-bourbon.md`) |
-| T787 | **`invalides`** | review | builder-visual | 1 (`docs/details-invalides.md`) |
 | T856–T860 | **Cinq piétons mémorables** (propriétaire, 29 déc. : « Lance les cinq ») ; état, ordre, réserve B1228–B1239 : `docs/personnages-memorables.md` | doing | | |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
