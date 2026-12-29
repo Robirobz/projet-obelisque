@@ -31,7 +31,7 @@ LIGNES = {
     'pinson': ('GO', 250, 3.6, 'majouja', 'MAJOUJA', 'tables', 'T', 'G', dict(c=(40, 70, 54)))}
 
 NUIT, SAPIN, CREME = (30, 33, 44), (40, 70, 54), (238, 226, 196)
-ORANGE, ENCRE, RAIE, BLANC = (240, 118, 40), (24, 14, 8), (54, 60, 126), (232, 232, 230)
+ORANGE, ENCRE, RAIE, BLANC = (240, 118, 40), (0, 0, 0), (54, 60, 126), (232, 232, 230)
 
 # « Batsha » à nous : pleins et empattements, x de gauche à droite, hauteur 1 = la capitale, bas de casse à 0,66 ; (avance, formes)
 # r : rectangle ; t : trait (points, épaisseur) ; o : anneau (centre, rayons, épaisseurs de côté et de dessus, part gardée à droite de x)

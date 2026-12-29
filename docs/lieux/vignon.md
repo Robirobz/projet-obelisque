@@ -149,3 +149,10 @@ Le propriétaire a refusé la passe 1 : ce qui compte est la police, les couleur
 - **Coût** : 59 173 triangles au pire (v12 : 59 187 ; rendus : panneaux de piles, flancs de spots, plinthes noir sur noir), 27 appels comme avant, 1 626 316 octets (v12 : 1 607 280), 22,4 Mio de textures (21,7).
 - **Essai** : `t732-godot.test.mjs`, trois cas de plus (noms à l'endroit et sans étirement, potences lisibles des deux côtés, rideaux jusqu'au trottoir) ; ils tombent sur v12.
 - **Écarts restants avec la photo** : rez-de-chaussée ramené aux 3,85 m du jeu ; la porte du 8 reste en bois brun (grille noire sur la photo) ; ni salissures ni tags sur les rideaux ; le n° 6 est en pierre avec une porte cochère (devanture anthracite sur la photo), World Express est prune (brun-mauve sur la photo) : B1059.
+
+## T751 : le 41, rue Godot-de-Mauroy (29 déc., vignon v14)
+
+- Batsha redessiné d'après les photos de juin 2025 (bois bleu nuit, planchette orange à nom noir, store rayé à 17 bandes blanches) ; Chichisan (fermé le 13 nov. 2025) retiré, Majouja à sa place. Dessin : `tools/lieux/commun/numeros/godot_041.py`.
+- **Coût** (v13 → v14) : 59 173 → 59 093 triangles au pire, 27 appels, 1 626 316 → 1 640 492 octets, textures 22,4 → 22,6 Mio sur 24.
+- **À confirmer** : l'allure de Majouja est inventée (aucune photo) ; l'ordre des deux boutiques est déduit de leur position.
+- **Limite** : à 8 m le nom « Batsha » (traits de 2 px environ) se fond avec l'orange et se lit brun très sombre. Rien vu sur un iPhone.

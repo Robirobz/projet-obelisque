@@ -9096,3 +9096,7 @@ Détail dans `docs/lieux/maubeuge3.md` (« B1082 »).
 - **Piège** : le GPS d'une photo à 360° se trompe de 2 à 3 m. Recaler les objets lus sur la bordure du plan de voirie avant de les poser ; `p_feux` ne refuse pas la chaussée, un feu y était tombé.
 - **Piège** : deux lieux qui se montrent l'un l'autre (`maubeuge3`, `maubeuge4`) ne se bâtissent pas à une version neuve : copier l'ancien paquet sous le nouveau numéro, puis rebâtir en alternance jusqu'à ce que rien ne change.
 - **Essai** : `b1082.test.mjs` (4), rouges sur le paquet v13.
+
+## T751 : Godot 41, assemblage (29 déc.)
+
+`vignon` v14 (v13 ôtée), encre de « Batsha » mise à (0, 0, 0) ; relevé retéléchargé (`--releve`), annexes identiques. Mesuré : 59 093 triangles (v13 : 59 173), 27 appels, 1 640 492 octets (1 626 316), textures 22,6 Mio (22,4). `check --lieu vignon` et essais t506, t715, t732, t747, t751 verts (42 cas). Vitest entier et essais de rendu non lancés.
