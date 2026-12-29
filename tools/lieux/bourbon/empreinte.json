@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 5,
+  "version": 6,
   "constructeur": "bourbon",
   "releve": {
    "bbox": [
@@ -145,8 +145,11 @@
    "variantes": true,
    "angles_arrondis": true,
    "allege_hors_plein": true,
-   "creux_baies": 0.36
+   "creux_baies": 0.36,
+   "mobilier_copies": [
+    "reverbere"
+   ]
   }
  },
- "sha256": "66e5fc52cbca881d8656fec0d40d81676e34c96dc19fdb45ba2ed8822347d614"
+ "sha256": "6c47f20a3a6d270fbce6bd9746170b70f02667e108b11c6fea13702eb1f7ee9b"
 }
