@@ -1,10 +1,10 @@
-# Devantures en haute définition (T736, T737, T741)
+# Devantures en haute définition (T736, T737, T741, T744)
 
 Demande du propriétaire, 28 déc. : « autoriser chaque devanture de magasin / rez-de-chaussée à se charger en haute définition indépendamment si le joueur s'en approche », pour contourner le plafond par quartier (19 lieux sur 35 à 95 % ou plus d'au moins un plafond). Essai accepté le 28 déc. sur trois boutiques, avec photos avant et après.
 
 ## Décisions de l'essai
 - **Où** : lieu `havre`, trottoir s, trois devantures qui se suivent : Théma (`helmia`, 18,2 à 30,9), Edenne (`marceau`, 31,2 à 40), Paulo (`paulino`, 42 à 50,4).
-- **Quand** : téléchargée et bâtie à 30 m, à moins de 15 km/h (4,2 m/s) ; montrée à 12 m ; retirée au-delà de 15 m. La vitesse décide seulement de lancer le chargement, jamais de retirer une devanture montrée. Mémoire rendue au-delà de 45 m ou quand le lieu se ferme.
+- **Quand** : téléchargée et bâtie à 30 m : à pied à toute allure (T744), dans ou sur un véhicule à moins de 15 km/h (4,2 m/s) ; montrée à 12 m ; retirée au-delà de 15 m. La vitesse décide seulement de lancer le chargement, jamais de retirer une devanture montrée. Mémoire rendue au-delà de 45 m ou quand le lieu se ferme.
 - **Remplacer, pas ajouter** : la part de la devanture simple qu'elle couvre quitte le dessin (`coupes` d'`annexes.ts`). Même contour, mêmes teintes, même lumière : l'échange ne doit pas se voir.
 - **Bornes** : trois montrées au plus ; par devanture montée 6 000 triangles, 2 appels (3 quand son dedans est à un métier), 4 Mio de textures, 400 000 octets par paquet ; aucun programme de rendu nouveau.
 - **Sans elle** (absente, réseau lent, échec) : la devanture simple reste, rien ne bloque.
@@ -23,12 +23,15 @@ Précisions du contrat, posées par le moteur :
 ## Moteur (T736)
 - **Fichiers** : `shared/zones.ts` (`PresCat`, `PRES` : toutes les distances et bornes, `coupePres`, `paquetPres`), `client/src/zones/pres.ts` (la règle, sans rendu), `client/src/zones/zones.ts` (téléchargement, chantier, échange, mémoire), `tools/lieux/commun/fiches.py` (catalogue, empreintes), `deploy/publication.mjs` (fichiers publiés).
 - **Règle**, à chaque image, pour toutes les devantures des lieux montrés : une seule en route à la fois, la plus proche d'abord. À plus de trois, une nouvelle ne prend la place d'une montrée qu'en étant plus proche de plus de 3 m : deux devantures à égale distance ne battent pas.
-- **Chargement** : comme une annexe (cache, basse priorité, taille contrôlée avant de décoder, deux essais), abandonné après 20 s de jeu (`PRES.ATTENTE`) pour que la suivante ait son tour. Un paquet hors des bornes est refusé. Après un échec, pas de nouvel essai avant de s'être éloigné de 45 m.
+- **Chargement** : comme une annexe (cache, basse priorité, taille contrôlée avant de décoder, deux essais), abandonné après 20 s de jeu (`PRES.ATTENTE`) pour que la suivante ait son tour. Un paquet hors des bornes est refusé. Après un échec : « Reprises », plus bas.
+- **Reprises** (T744 ; `noterEchec`, `noterPage`) : les délais des lieux (`REGLES`). Réseau coupé, serveur en panne (5xx, 408, 429), transfert abîmé ou trop long : nouvel essai après 30 s de jeu, sans avoir à s'éloigner ; 150 s à partir du troisième échec de suite. Fichier absent (404 et autres 4xx) ou contenu refusé : une demande, plus aucune de la partie. L'échec d'un métier est au métier : aucune autre devanture ne le redemande avant son heure, les sans-métier passent. Page passée en arrière-plan pendant le transfert : rien de compté ; au retour au premier plan, ce qui attendait un délai repart tout de suite, une devanture à la fois. Les échecs restent notés quand la devanture est rendue : aller et venir ne redemande rien plus tôt.
+- **Téléphone qui peine** (T744 ; `menager`) : après 10 s de finesse au minimum (`PRES.PEINE`), les devantures simples reviennent toutes dans la même image, puis devantures et métiers gardés sont rendus, un par image. 10 s : au-delà des 9 s que le garde-fou met à alléger l'ombre et la foule puis à remonter. Chaque seconde sans peine en retire une au compte. Permises de nouveau 60 s après le retrait au plus tôt (`TREVE`, doublé à chaque retrait), et après 10 s de suite sans peine (`CALME`). `?zones=1` n'est jamais tenu pour en peine.
+- **À pied** (T744 ; `surMesJambes`, `jeu/jambes.ts`) : faux dans une voiture, sur tout engin, aux ballons, sur un manège, dans le traîneau, et projeté ou à terre.
 - **Chantier** : dans la tranche de 4 ms des lieux, seulement quand aucun lieu ne se bâtit ; une texture par image, puis deux images à taille nulle. Les maillages suivent ensuite ceux du lieu (cadrage, caméra).
 - **Échange** : les maillages proches et les triangles de la devanture simple changent dans le même appel, donc dans la même image.
 - **Mémoire** : géométries, matériaux et textures rendus au-delà de 45 m et quand le lieu se ferme ou n'est plus montré ; les matériaux quittent aussi la règle des objets devant la caméra (`desinscrire`, `decor/devant.ts`).
-- **Photos avant et après** : `__game.presZones(false)` retire les devantures proches à la même pose sans rien rendre, `presZones(true)` les remet. État de chacune : `__game.zones().zones[k].pres` (`etat` : `repos`, `charge`, `chantier`, `prete`, `echec` ; `montree`, `d` en mètres, `raison` d'un échec).
-- **Contrôle** : règle `budget-pres` de `node test/lieu.mjs havre` ; essais `t736-devantures-hd.test.mjs`. Les budgets du lieu ne comptent pas les devantures proches : jusqu'à 6 maillages, 9 avec des métiers (autant d'appels : vitre d'une face, voir plus bas), et 18 000 triangles de plus que ce qu'ils annoncent.
+- **Photos avant et après** : `__game.presZones(false)` retire les devantures proches à la même pose sans rien rendre, `presZones(true)` les remet. État de chacune : `__game.zones().zones[k].pres` (`etat` : `repos`, `charge`, `chantier`, `prete`, `echec` ; `montree`, `d` en mètres, `raison` d'un échec, `attente` : secondes avant le prochain essai).
+- **Contrôle** : règle `budget-pres` de `node test/lieu.mjs havre` ; essais `t736-devantures-hd.test.mjs`, `t744-reprises-hd`, `t744-paquets-reels` (les vrais paquets dans le vrai moteur), `t744-jambes`. Les budgets du lieu ne comptent pas les devantures proches : jusqu'à 6 maillages, 9 avec des métiers (autant d'appels : vitre d'une face, voir plus bas), et 18 000 triangles de plus que ce qu'ils annoncent.
 - **Vitre** : `APPELS` compte les maillages. Un verre tiré de `nappe-eau` (transparent, deux faces) est dessiné en deux fois : une devanture d'un mur et d'une vitre fait alors 3 appels. T737 : `recto: 1` sur le matériau du paquet (`paquet.ts`, `zones.ts`) ne dessine que la face de la rue, sans programme nouveau : 2 appels, 6 pour trois.
 - **Mémoire bornée** : 24 Mio en tout (`PRES.MEMOIRE`, T741, plus bas).
 
@@ -125,12 +128,10 @@ Changer une matière ou une pièce du métier : nouvelle `version` dans `metiers
 
 ## Reste à faire
 
-En ligne depuis la PR #322 (29 déc.). Relue à froid après la fusion : rien à annuler, T744 à faire avant d'équiper d'autres boutiques. Dix allers-retours sans fuite, collisions inchangées. Rien vu sur iPhone.
+En ligne depuis la PR #322 (29 déc.). Relue à froid après la fusion : rien à annuler ; ses points sur le réseau, le téléphone qui peine et le joueur qui court sont faits (T744). Dix allers-retours sans fuite, collisions inchangées. Rien vu sur iPhone.
 
 | ID | Quoi | Quand |
 |---|---|---|
-| T744 (B1089) | Un échec réseau est définitif jusqu'à 45 m : réessayer après un délai, et au retour au premier plan, comme les lieux (`absente`, T441). Un téléphone qui peine garde la vitrine affichée (`presPermis` ne bloque que le chargement) : la retirer s'il peine de façon prolongée, sans clignotement | avant toute autre boutique |
-| T744 (B1090) | Un joueur qui court (6 m/s) ne lance aucun chargement : l'échange se fait à 4 m, sous ses yeux, quand il s'arrête. À pied, charger quelle que soit la vitesse ; la limite de 15 km/h reste pour les véhicules | avant toute autre boutique |
 | T742 | Paulo du boulevard Malesherbes (11 m, stores noirs, terrasse), sur le métier de T741 tel quel | en parallèle de T744 |
 | T745 | Une boulangerie d'un autre nom, sur le même métier | après T742 |
 | T743 | Matière sans éclairage pour l'intérieur (lumière déjà cuite), **à image égale**, puis refaire la mesure des deux vues (accord du propriétaire pour la mesure) | avant d'équiper des rues entières |

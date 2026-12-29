@@ -2,16 +2,43 @@
 // rendu : la distance, ce qu'il faut charger, montrer ou rendre, et ce qu'un paquet a le droit de peser. Le reste est dans zones.ts.
 import { hypot } from '@shared/maths';
 import { PRES, type PresCat } from '@shared/zones';
+import { REGLES } from './cycle';
 import type { MailleZone, PaquetZone, PosePiece } from './paquet';
 
 /** `repos` : rien en mémoire ; `charge` : en téléchargement ; `chantier` : monté par tranches ; `prete` : peut être montrée ; `echec` :
- *  la devanture simple reste, jusqu'à ce que le joueur s'éloigne ou que le lieu se ferme. */
+ *  la devanture simple reste, jusqu'au prochain essai (`Reprise`), s'il y en a un. */
 export type EtatPres = 'repos' | 'charge' | 'chantier' | 'prete' | 'echec';
+/** T744 : ce qu'un échec laisse à une devanture ou à un métier, et qui lui reste quand il est rendu : ses échecs de suite, et les secondes de jeu
+ *  avant de pouvoir être redemandé (0 : tout de suite ; Infinity : plus jamais). `absente` : la page est passée en arrière-plan depuis la demande. */
+export interface Reprise { echecs: number; attente: number; absente: boolean }
+/** Un échec. `fin` : le redemander donnerait la même chose (fichier absent, contenu refusé). Sinon les délais des lieux (`REGLES`), et rien de compté
+ *  si la page était en arrière-plan (T441). */
+export function noterEchec(r: Reprise, fin: boolean): void {
+  if (fin) r.attente = Infinity;
+  else if (r.absente) r.attente = 0;
+  else r.attente = REGLES.REESSAI + (++r.echecs >= REGLES.ECHECS ? REGLES.REPRISE : 0);
+}
+/** La page passe en arrière-plan, ou revient au premier plan : ce qui attendait un délai peut repartir. */
+export function noterPage(r: Reprise, cachee: boolean): void { if (cachee) r.absente = true; else if (r.attente < Infinity) r.attente = 0; }
+/** T744 : un téléphone qui peine de façon prolongée rend les devantures. `peine` : secondes de peine, chaque seconde sans peine en retire une ;
+ *  `calme` : secondes de suite sans peine, et `depuis` : secondes, depuis le retrait ; `cede` : aucune n'est permise. */
+export interface Menage { peine: number; calme: number; depuis: number; treve: number; cede: boolean }
+export const menageNeuf = (): Menage => ({ peine: 0, calme: 0, depuis: 0, treve: PRES.TREVE, cede: false });
+/** `peine` : le téléphone peine en ce moment ; `tenu` : une devanture ou un métier tient de la mémoire (sinon il n'y a rien à retirer). */
+export function menager(m: Menage, dt: number, peine: boolean, tenu: boolean): void {
+  if (!m.cede) {
+    m.peine = peine && tenu ? m.peine + dt : Math.max(0, m.peine - dt);
+    if (m.peine >= PRES.PEINE) { m.cede = true; m.peine = m.calme = m.depuis = 0; }
+    return;
+  }
+  m.depuis += dt; m.calme = peine ? 0 : m.calme + dt;
+  if (m.depuis >= m.treve && m.calme >= PRES.CALME) { m.cede = false; m.treve *= 2; }
+}
 /** T741 : un métier vu par la règle : ce qu'il tient en mémoire (`octets`), devantures qui s'en servent, instant où la dernière est partie. */
-export interface Partage { octets: number; gens: { size: number }; vu: number; ordre: '' | 'rendre' }
+export interface Partage extends Reprise { octets: number; gens: { size: number }; vu: number; ordre: '' | 'rendre' }
 /** Une devanture vue par la règle. `octets` : ce qu'elle tient en mémoire (`pese`), sans son métier. `d` : distance du joueur (m), infinie si son lieu n'est pas montré ; `montree` : dessinée en ce moment.
  *  Écrits par la règle : `ordre`, et `voulue`, à dessiner dans cette image. */
-export interface Proche { octets: number; metier: Partage | null; d: number; etat: EtatPres; montree: boolean; ordre: '' | 'charger' | 'rendre'; voulue: boolean }
+export interface Proche extends Reprise { octets: number; metier: Partage | null; d: number; etat: EtatPres; montree: boolean; ordre: '' | 'charger' | 'rendre'; voulue: boolean }
 
 /** Distance au pied de la devanture, un segment : une vitrine de 13 m longée au bord est aussi proche qu'en son milieu. */
 export function distancePres(c: PresCat, x: number, y: number): number {
@@ -36,20 +63,22 @@ export function placePres(p: Proche, l: readonly Proche[], metiers: readonly Par
 /** La règle, à chaque image, pour toutes les devantures ensemble (aucune allocation). Une seule en route à la fois, la plus proche d'abord.
  *  `permis` : les zones ont le droit de charger ; `coupees` : aucune n'est montrée (photos avant et après), le chargement continue.
  *  Montrée sous MONTRE, retirée au-delà de CACHE ; à plus de MONTREES, une nouvelle ne prend la place d'une montrée qu'en étant plus proche
- *  de toute cette marge : à égale distance, rien ne bat. */
-export function reglerPres(l: readonly Proche[], vitesse: number, permis: boolean, coupees = false, metiers: readonly Partage[] = []): void {
-  let route = false, suivante: Proche | null = null;
+ *  de toute cette marge : à égale distance, rien ne bat.
+ *  T744 : `cede` (voir `Menage`) : plus rien n'est montré ni demandé, dès cette image ; devantures, puis métiers, sont rendus un par image. */
+export function reglerPres(l: readonly Proche[], vitesse: number, permis: boolean, coupees = false, metiers: readonly Partage[] = [], cede = false): void {
+  let route = false, rendue = false, suivante: Proche | null = null;
   for (const p of l) {
     p.voulue = false; p.ordre = '';
     if (p.d > PRES.LIBERE) { if (p.etat !== 'repos') p.ordre = 'rendre'; }
+    else if (cede) { if (!rendue && p.etat !== 'repos' && p.etat !== 'echec') { p.ordre = 'rendre'; rendue = true; } }
     else if (p.etat === 'charge' || p.etat === 'chantier') route = true;
-    else if (p.etat === 'repos' && p.d < PRES.CHARGE && (!suivante || p.d < suivante.d)) suivante = p;
+    else if ((p.etat === 'repos' || p.etat === 'echec') && !p.attente && !p.metier?.attente && p.d < PRES.CHARGE && (!suivante || p.d < suivante.d)) suivante = p;
   }
   let seuls = 0, vieux: Partage | null = null;
   for (const m of metiers) { m.ordre = ''; if (m.octets && !m.gens.size) { seuls++; if (m !== suivante?.metier && (!vieux || m.vu < vieux.vu)) vieux = m; } }
-  if (seuls > PRES.RESERVE) vieux!.ordre = 'rendre';
+  if (cede ? vieux && !rendue : seuls > PRES.RESERVE) vieux!.ordre = 'rendre';
   if (suivante && !route && permis && vitesse < PRES.VITESSE) { const x = placePres(suivante, l, metiers); if (!x) suivante.ordre = 'charger'; else if (x !== suivante) x.ordre = 'rendre'; }
-  if (coupees) return;
+  if (coupees || cede) return;
   for (let n = 0; n < PRES.MONTREES; n++) {
     let mieux: Proche | null = null, m = 0;
     for (const p of l) {

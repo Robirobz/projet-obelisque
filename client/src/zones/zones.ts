@@ -22,7 +22,7 @@ import { hypot } from '@shared/maths';
 import { COTES, type PorteBarree } from '@shared/portes';
 import { deBase64, decompresser, lirePaquet, solPlat, type MailleZone, type MatZone, type PaquetZone, type TexZone } from './paquet';
 import { boutsCaches, decouper, garder, joindreAnnexe, type Decoupe } from './annexes';
-import { assembler, distancePres, pese, peseMetier, refusMetier, refusPres, reglerPres, type Partage, type Proche } from './pres';
+import { assembler, distancePres, menageNeuf, menager, noterEchec, noterPage, pese, peseMetier, refusMetier, refusPres, reglerPres, type Partage, type Proche } from './pres';
 import { hdBase } from '../hd';
 import { vitreSansPalais } from '../decor/vitrages';
 
@@ -90,7 +90,11 @@ const annexesDe = (cat: ZoneCat): Annexe[] => (cat.annexes ?? []).flatMap(x => {
 const zones: Active[] = ZONES.map(cat => ({ desaxe: false, annexes: annexesDe(cat), attente: -1, coupes: [], cat, cycle: cycleNeuf(), essai: 0, arret: 0, duree: 0, recu: 0, absente: false, coupe: null, paquet: null, etatPaquet: 'attente', raison: '', retenue: -1, mailles: [], geometries: [], copies: null, voiles: (cat.voile ?? []).map(() => []), voile: (cat.voile ?? []).map(() => false), garees: [], assis: [], sieges: [], peuple: null, montree: false, inscrite: false, textures: [], materiaux: [], bitmaps: new Map(), chantier: null, fini: false, tex: new Map(), mats: new Map(), t0: 0, tRecu: 0, mes: null }));
 export function brancherZones(h: Hote): void {
   hote = h;
-  document.addEventListener?.('visibilitychange', () => { if (document.hidden) for (const a of zones) a.absente = true; });
+  document.addEventListener?.('visibilitychange', () => {
+    if (document.hidden) for (const a of zones) a.absente = true;
+    for (const p of DEVANTURES) noterPage(p, document.hidden);
+    for (const m of METIERS) noterPage(m, document.hidden);
+  });
 }
 
 /** Adresse du paquet : `?zonebase=` (tests), sinon le dossier zones/ à côté de la page ; null pour une page ouverte en fichier. */
@@ -106,9 +110,11 @@ async function lireCorps(avance: (recu: number) => void, r: Response, max: numbe
   for (;;) {
     const { done, value } = await flux.read(); if (done) return t + texte.decode();
     t += texte.decode(value, { stream: true }); avance(t.length);
-    if (t.length > max) { void flux.cancel(); throw new Error('paquet au-dessus du budget'); }
+    if (t.length > max) { void flux.cancel(); throw new Refus('paquet au-dessus du budget'); }
   }
 }
+/** T744 : un échec que redemander ne changera pas : fichier absent du serveur, contenu refusé. */
+class Refus extends Error {}
 /** Le texte d'un paquet, du cache ou du réseau ; null si l'essai est abandonné entre-temps. */
 async function telecharger(cat: Fichier, url: string, coupe: AbortController, avance: (recu: number) => void): Promise<{ texte: string; duCache: boolean } | null> {
   const nom = CACHE_ZONES + nomPaquet(cat);
@@ -119,8 +125,8 @@ async function telecharger(cat: Fichier, url: string, coupe: AbortController, av
   if (coupe.signal.aborted) return null;
   // T196 : priorité basse (ignorée là où elle n'existe pas) : le paquet d'une zone ne passe pas devant les paquets photo et personnes
   const r = await fetch(url, { signal: coupe.signal, credentials: 'same-origin', priority: 'low' } as RequestInit);
-  if (!r.ok) throw new Error(`paquet absent (${r.status})`);
-  if (Number(r.headers.get('content-length') ?? 0) > cat.octetsMax) throw new Error('paquet au-dessus du budget');
+  if (!r.ok) throw new (r.status >= 400 && r.status < 500 && r.status !== 408 && r.status !== 429 ? Refus : Error)(`paquet absent (${r.status})`);
+  if (Number(r.headers.get('content-length') ?? 0) > cat.octetsMax) throw new Refus('paquet au-dessus du budget');
   avance(0); return { texte: await lireCorps(avance, r, cat.octetsMax), duCache: false };
 }
 /** Rangé après coup : une écriture lente ne retient pas la zone. */
@@ -157,28 +163,32 @@ const fermer = (r: Recue) => { for (const b of r?.images.values() ?? []) b.close
 /** T600 : une annexe, essayée deux fois ; null en cas d'échec ou d'abandon (`x.coupe`), et le lieu s'ouvre sans elle. */
 const chargerAnnexe = (x: Annexe): Promise<Recue> => chargerPetit(x.paq, x.coupe = new AbortController(), q => (q.gpu > ANNEXE.TEXTURES ? 'textures au-dessus du budget' : ''));
 /** Un petit paquet (annexe, T736 : devanture proche), du cache ou du réseau, essayé deux fois ; null en cas d'échec ou d'abandon. `refus` :
- *  pourquoi son contenu ne convient pas, demandé avant de décoder ses images, ou '' ; `dire` : la raison de chaque échec. */
-function chargerPetit(paq: Fichier, coupe: AbortController, refus: (q: PaquetZone) => string, dire: (raison: string) => void = () => {}): Promise<Recue> {
+ *  pourquoi son contenu ne convient pas, demandé avant de décoder ses images, ou '' ; `dire` : la raison de chaque
+ *  échec, et si redemander n'y changerait rien (T744) ; il rend vrai pour ne pas faire le second essai. */
+function chargerPetit(paq: Fichier, coupe: AbortController, refus: (q: PaquetZone) => string, dire: (raison: string, fin: boolean) => boolean = () => false): Promise<Recue> {
   const url = adresse(paq), perime = () => coupe.signal.aborted;
   const une = async (): Promise<Recue> => {
-    if (!url) return null;
+    if (!url) throw new Refus('pas de paquet ici');
     const r = await telecharger(paq, url, coupe, () => {}); if (!r) return null;
     const images = new Map<string, ImageBitmap>();
     try {
-      if (r.texte.length > paq.octetsMax) throw new Error('paquet au-dessus du budget');
-      const paquet = lirePaquet(await decompresser(deBase64(r.texte)), paq, r.texte.length), non = refus(paquet);
-      if (non) throw new Error(non);
+      if (r.texte.length > paq.octetsMax) throw new Refus('paquet au-dessus du budget');
+      // arrivé entier (sa taille annoncée y est), il se lit mal ou ne convient pas : le fichier lui-même est mauvais
+      const brut = await decompresser(deBase64(r.texte)); let paquet: PaquetZone;
+      try { paquet = lirePaquet(brut, paq, r.texte.length); } catch (err) { throw new Refus((err as Error).message); }
+      const non = refus(paquet); if (non) throw new Refus(non);
       await decoder(paquet, images, perime, () => {});
       if (!r.duCache) void ranger(paq, url, r.texte);
       return { paquet, images };
     } catch (err) {
       fermer({ paquet: null!, images });
-      if (r.duCache) try { await caches.delete(CACHE_ZONES + nomPaquet(paq)); } catch { /* cadre isolé */ }
-      throw err;
+      if (!r.duCache) throw err;
+      try { await caches.delete(CACHE_ZONES + nomPaquet(paq)); } catch { /* cadre isolé */ }
+      throw new Error(String((err as Error)?.message ?? err));   // la copie gardée est effacée : le réseau peut en donner une bonne
     }
   };
-  const noter = (err: unknown) => { if (!perime()) dire(String((err as Error)?.message ?? err)); };
-  const tout = une().catch(err => { noter(err); return perime() ? null : une(); }).catch(err => { noter(err); return null; });
+  const noter = (err: unknown) => perime() || dire(String((err as Error)?.message ?? err), err instanceof Refus);
+  const tout = une().catch(err => (noter(err) ? null : une())).catch(err => { noter(err); return null; });
   return Promise.race([tout.then(r => { if (perime()) { fermer(r); return null; } return r; }), new Promise<null>(ok => coupe.signal.addEventListener('abort', () => ok(null)))]);
 }
 /** T441 : aucune minuterie ici. `pasZones` compte le temps de jeu sans progrès et déclare l'échec ; un essai abandonné se reconnaît à
@@ -432,13 +442,15 @@ function recouper(a: Active, cle?: string): void {
   for (const { g, d } of a.coupes) if (cle === undefined || d.bouts.some(b => b[0] === cle)) { const i = g.index!; g.setDrawRange(0, garder(d, i.array as Uint16Array, cachees)); i.needsUpdate = true; }
 }
 /** T736 : les devantures en haute définition de tous les lieux (docs/lieux/devantures-hd.md) : règle dans pres.ts, chacune chargée et rendue à part. */
-interface Devanture extends Proche { metier: Metier | null; a: Active; cat: PresCat; coupe: AbortController | null; raison: string; /** Temps de jeu (s) du début du téléchargement. */ depuis: number; recue: Recue; chantier: Generator<true | void, void, void> | null; mailles: THREE.Mesh[]; textures: THREE.Texture[]; materiaux: THREE.Material[] }
+interface Devanture extends Proche { metier: Metier | null; a: Active; cat: PresCat; coupe: AbortController | null; raison: string; /** Temps de jeu (s) passé à télécharger. */ duree: number; /** Son propre paquet est arrivé. */ arrivee: boolean; recue: Recue; chantier: Generator<true | void, void, void> | null; mailles: THREE.Mesh[]; textures: THREE.Texture[]; materiaux: THREE.Material[] }
 /** T741 : un métier, le dedans commun à ses devantures de tous les lieux : un téléchargement, un atlas en mémoire, une matière. `gens` : celles qui
  *  s'en servent ou l'attendent ; `attendu` : la raison de son échec, '' s'il est là ; `pret` : envoyé à la carte graphique, donc gardé un temps sans personne. */
 interface Metier extends Partage { nom: string; gens: Set<Devanture>; coupe: AbortController | null; attendu: Promise<string> | null; recue: Recue; pret: boolean; modeles: Map<string, MailleZone>; tex: Map<string, THREE.Texture>; mats: Map<string, THREE.Material> }
-const METIERS: Metier[] = [...new Set(ZONES.flatMap(z => (z.pres ?? []).flatMap(p => p.metier ?? [])))].map(nom => ({ nom, octets: 0, gens: new Set(), vu: 0, ordre: '', coupe: null, attendu: null, recue: null, pret: false, modeles: new Map(), tex: new Map(), mats: new Map() }));
-const DEVANTURES: Devanture[] = zones.flatMap(a => (a.cat.pres ?? []).map((cat): Devanture => ({ a, cat, metier: METIERS.find(m => m.nom === cat.metier) ?? null, octets: 0, d: Infinity, etat: 'repos', montree: false, ordre: '', voulue: false, coupe: null, raison: '', depuis: 0, recue: null, chantier: null, mailles: [], textures: [], materiaux: [] })));
-let presOn = true, presPermis = false;
+const METIERS: Metier[] = [...new Set(ZONES.flatMap(z => (z.pres ?? []).flatMap(p => p.metier ?? [])))].map(nom => ({ nom, octets: 0, gens: new Set(), vu: 0, ordre: '', echecs: 0, attente: 0, absente: false, coupe: null, attendu: null, recue: null, pret: false, modeles: new Map(), tex: new Map(), mats: new Map() }));
+const DEVANTURES: Devanture[] = zones.flatMap(a => (a.cat.pres ?? []).map((cat): Devanture => ({ a, cat, metier: METIERS.find(m => m.nom === cat.metier) ?? null, octets: 0, d: Infinity, etat: 'repos', montree: false, ordre: '', voulue: false, coupe: null, raison: '', duree: 0, arrivee: false, echecs: 0, attente: 0, absente: false, recue: null, chantier: null, mailles: [], textures: [], materiaux: [] })));
+const menage = menageNeuf();
+/** `presPeine` : la finesse est au minimum ; `presDt` : secondes de jeu depuis la dernière image. */
+let presOn = true, presPermis = false, presPeine = false, aPied = false, presDt = 0;
 /** Coupe ou remet les devantures en haute définition (photos avant et après, à la même pose) : elles restent en mémoire. Rend si elles sont permises. */
 export function presZones(on?: boolean): boolean { if (on !== undefined) presOn = on; return presOn; }
 /** L'échange, en un appel donc en une image : ses maillages d'un côté, les triangles de la devanture simple de l'autre. */
@@ -457,10 +469,11 @@ function quitterMetier(p: Devanture): void { const m = p.metier; if (m?.gens.del
 /** Le métier d'une devanture, demandé une fois pour toutes celles qui l'attendent. */
 function demanderMetier(m: Metier, p: Devanture): Promise<string> {
   m.gens.add(p); if (m.attendu) return m.attendu;
-  const coupe = m.coupe = new AbortController(); let raison = '';
-  return m.attendu = chargerPetit(paquetMetier(m.nom), coupe, refusMetier, r => { raison = r; }).then(r => {
+  const coupe = m.coupe = new AbortController(); let raison = '', fin = false; m.absente = false;
+  return m.attendu = chargerPetit(paquetMetier(m.nom), coupe, refusMetier, (r, f) => { raison = r; return fin = f; }).then(r => {
     if (coupe.signal.aborted) { fermer(r); return 'abandonné'; }
-    if (r) { m.recue = r; m.octets = peseMetier(r.paquet); for (const x of r.paquet.mailles) m.modeles.set(x.nom, x); }
+    // T744 : l'échec est au métier : aucune des devantures qui l'attendent ne le redemande avant son heure
+    if (!r) noterEchec(m, fin); else { m.echecs = 0; m.recue = r; m.octets = peseMetier(r.paquet); for (const x of r.paquet.mailles) m.modeles.set(x.nom, x); }
     return r ? '' : `métier ${m.nom} : ${raison}`;
   });
 }
@@ -474,17 +487,23 @@ function rendrePres(p: Devanture): void {
   for (const t of p.textures) t.dispose();
   p.mailles = []; p.materiaux = []; p.textures = [];
 }
-const raterPres = (p: Devanture, raison: string) => { rendrePres(p); p.etat = 'echec'; p.raison = raison; };
+/** `fin` : l'échec est le sien, pour de bon ou non (`noterEchec`) ; sans lui, c'est celui de son métier. */
+const raterPres = (p: Devanture, raison: string, fin?: boolean) => { if (fin !== undefined) noterEchec(p, fin); rendrePres(p); p.etat = 'echec'; p.raison = raison; };
 function chargerPres(p: Devanture): void {
   // sans le bout à retirer, les deux devantures se dessineraient l'une sur l'autre
-  if (!p.a.coupes.some(c => c.d.bouts.some(b => b[0] === coupePres(p.cat.cle)))) { raterPres(p, 'le paquet du lieu n\'a pas sa coupe'); return; }
-  const coupe = p.coupe = new AbortController(); p.etat = 'charge'; p.depuis = E.t; p.raison = '';
+  if (!p.a.coupes.some(c => c.d.bouts.some(b => b[0] === coupePres(p.cat.cle)))) { raterPres(p, 'le paquet du lieu n\'a pas sa coupe', true); return; }
+  const coupe = p.coupe = new AbortController(); let fin = false; p.etat = 'charge'; p.duree = 0; p.arrivee = p.absente = false; p.raison = '';
   // T741 : son paquet et celui de son métier ensemble ; tant que l'un des deux manque, la devanture simple reste entière
-  const sien = chargerPetit(paquetPres(p.a.cat.nom, p.cat), coupe, q => (q.metier?.nom !== p.cat.metier ? 'métier inattendu' : refusPres(q)), r => { p.raison = r; });
-  void Promise.all([sien, p.metier ? demanderMetier(p.metier, p) : '']).then(([r, non]) => {
+  const sien = chargerPetit(paquetPres(p.a.cat.nom, p.cat), coupe, q => (q.metier?.nom !== p.cat.metier ? 'métier inattendu' : refusPres(q)), (r, f) => { p.raison = r; return fin = f; });
+  const commun = p.metier ? demanderMetier(p.metier, p) : '';
+  void sien.then(async r => {
     if (coupe.signal.aborted) { fermer(r); return; }
-    const raison = r ? non || refusPres(r.paquet, p.metier?.recue?.paquet) : p.raison;
-    if (r && !raison) { p.recue = r; p.octets = pese(r.paquet, p.metier?.recue?.paquet); p.etat = 'chantier'; } else { fermer(r); raterPres(p, raison); }
+    if (!r) { raterPres(p, p.raison, fin); return; }
+    p.arrivee = true; const non = await commun;
+    if (coupe.signal.aborted) { fermer(r); return; }
+    const refus = non ? '' : refusPres(r.paquet, p.metier?.recue?.paquet);
+    if (non || refus) { fermer(r); raterPres(p, non || refus, non ? undefined : true); return; }
+    p.recue = r; p.octets = pese(r.paquet, p.metier?.recue?.paquet); p.etat = 'chantier';
   });
 }
 /** T741 (B1085) : une texture envoyée à la carte ne se relit pas (contexte perdu : la page se recharge) : son image décodée et ses octets sont rendus. */
@@ -516,19 +535,30 @@ function* chantierPres(p: Devanture): Generator<true | void, void, void> {
 }
 /** À chaque image : la règle, ses ordres, l'échange, puis une tranche d'un seul chantier. `libre` : aucun lieu n'a pris la tranche de cette image. */
 function imagePres(envoi: boolean, tranche: number, libre: boolean): void {
-  for (const p of DEVANTURES) p.d = p.a.montree && montree(p.a) ? distancePres(p.cat, joueurX, joueurY) : Infinity;
-  reglerPres(DEVANTURES, hypot(E.vx, E.vy), presPermis, !presOn, METIERS);
+  const dt = presDt; let tenu = false; presDt = 0;
+  for (const m of METIERS) { m.attente = Math.max(0, m.attente - dt); if (m.octets) tenu = true; }
+  for (const p of DEVANTURES) {
+    p.d = p.a.montree && montree(p.a) ? distancePres(p.cat, joueurX, joueurY) : Infinity;
+    p.attente = Math.max(0, p.attente - dt); if (p.etat === 'charge') p.duree += dt; if (p.octets) tenu = true;
+  }
+  if (presPermis || presPeine) menager(menage, dt, presPeine, tenu);
+  // T744 : à pied, on court à 6 m/s et plus devant les vitrines : la limite de vitesse n'est que pour ce qui roule ou emporte
+  reglerPres(DEVANTURES, aPied ? 0 : hypot(E.vx, E.vy), presPermis, !presOn, METIERS, menage.cede);
   for (const m of METIERS) if (m.ordre) rendreMetier(m);
   for (const p of DEVANTURES) {
     if (p.montree !== p.voulue) montrerPres(p, p.voulue);
     if (p.ordre === 'charger') chargerPres(p); else if (p.ordre === 'rendre') rendrePres(p);
-    else if (p.etat === 'charge' && E.t - p.depuis > PRES.ATTENTE) raterPres(p, 'trop long');
+    else if (p.etat === 'charge' && p.duree > PRES.ATTENTE) {
+      // celui des deux paquets qui n'est pas là a échoué, l'autre non
+      if (p.metier && !p.metier.octets) noterEchec(p.metier, false);
+      raterPres(p, 'trop long', p.arrivee ? undefined : false);
+    }
   }
   if (!libre) return;
   for (const p of DEVANTURES) if (p.etat === 'chantier') {
     const c = p.chantier ??= chantierPres(p), t0 = performance.now();
-    try { for (;;) { const r = c.next(); if (r.done) { p.etat = 'prete'; p.recue = null; p.chantier = null; } if (r.done || r.value || envoi || performance.now() - t0 >= tranche) break; } }
-    catch (err) { raterPres(p, String((err as Error)?.message ?? err)); }
+    try { for (;;) { const r = c.next(); if (r.done) { p.etat = 'prete'; p.echecs = 0; p.recue = null; p.chantier = null; } if (r.done || r.value || envoi || performance.now() - t0 >= tranche) break; } }
+    catch (err) { raterPres(p, String((err as Error)?.message ?? err), true); }
     return;
   }
 }
@@ -710,7 +740,7 @@ let vise = -1, viseAussi = -1;
 export function viserZones(k: number, p: number): void { vise = k; viseAussi = p; }
 /** `mobiles` : les zones ouvertes où quelque chose de mobile (hors mon joueur) se trouve au-delà du bord de la place, une case par
  *  rang dans `ZONES`, 1 si oui (jeu/zones-mobiles.ts ; tableau vide : rien nulle part). */
-export function pasZones(t: number, x: number, y: number, vx: number, vy: number, peutCharger: boolean, doitFermer: boolean, mobiles: ArrayLike<number>, niveau = Infinity, roule = false): void {
+export function pasZones(t: number, x: number, y: number, vx: number, vy: number, peutCharger: boolean, doitFermer: boolean, mobiles: ArrayLike<number>, niveau = Infinity, roule = false, pied = false): void {
   if (!hote) return;
   const dt = Math.min(0.1, Math.max(0, t - E.t));
   joueurX = x; joueurY = y; if (CHAINE) {
@@ -719,7 +749,7 @@ export function pasZones(t: number, x: number, y: number, vx: number, vy: number
     if (ici !== avant) venue = porteEntre(ici, avant) >= ZONES.length ? avant : -1;
     if (vise >= 0) ici = vise;
   }
-  presPermis = peutCharger && !doitFermer; E.t = t; E.x = x; E.y = y; E.vx = vx; E.vy = vy; E.roule = roule; E.doitFermer = doitFermer;
+  presPermis = peutCharger && !doitFermer; presPeine = !peutCharger && !doitFermer; presDt += dt; aPied = pied; E.t = t; E.x = x; E.y = y; E.vx = vx; E.vy = vy; E.roule = roule; E.doitFermer = doitFermer;
   if (CHAINE) { if (vise < 0) choisirCarrefour(); else carrefour = -1; }
   repartir(niveau, peutCharger, mobiles);
   // la place et une zone à la fois : tant qu'une zone n'est pas au repos, les autres n'ont pas le droit de charger. T280 : sauf une zone
@@ -962,7 +992,7 @@ export function gareesOuvertes(): Garee[] | undefined {
 }
 /** État lisible de chaque zone (rapport iPhone, crochets de test). */
 export const etatZones = () => zones.map(a => ({ nom: a.cat.nom, etat: a.cycle.etat, echecs: a.cycle.echecs, raison: a.raison, mesures: a.mes, mailles: a.mailles.length, vue: a.montree, recu: a.recu, debut: a.t0, annexes: a.annexes.map(x => ({ cle: x.cle, etat: x.etat, vue: x.vue, coupee: x.coupee })),
-  pres: DEVANTURES.filter(p => p.a === a).map(p => ({ cle: p.cat.cle, etat: p.etat, montree: p.montree, d: p.d, raison: p.raison, appels: p.mailles.length, textures: p.textures.length, octets: p.octets, metier: p.metier && { nom: p.metier.nom, pret: p.metier.pret, gens: p.metier.gens.size, octets: p.metier.octets } })) }));
+  pres: DEVANTURES.filter(p => p.a === a).map(p => ({ cle: p.cat.cle, etat: p.etat, montree: p.montree, d: p.d, raison: p.raison, attente: p.attente, appels: p.mailles.length, textures: p.textures.length, octets: p.octets, metier: p.metier && { nom: p.metier.nom, pret: p.metier.pret, attente: p.metier.attente, gens: p.metier.gens.size, octets: p.metier.octets } })) }));
 let jointes: ZoneSim['aire'] = [], jointesDe: ZoneSim['aire'] | null = null, jointesCle = '';
 /** T381 : à une porte ouverte entre deux zones, l'aire de la voisine (T582 : de chacune du carrefour) n'est pas un mur pour la caméra. */
 function airesJointes(a: ZoneSim['aire']): ZoneSim['aire'] {
