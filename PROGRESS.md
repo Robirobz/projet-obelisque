@@ -9764,3 +9764,10 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Essayé et retiré : les 13 terrasses vitrées en volumes simples, opaques comme des caissons.
 - `t828-capucines` lit l'égout dans le plan du mur, sans les pièces de moins de 2 m (lucarnes, garde-corps) ; valeurs et tolérances inchangées.
 - Non vérifié : iPhone, temps d'image.
+
+## T847, T865, T866 : `montmartre`, dessin 1 et commerces (29 déc. 2026)
+
+- T847, paquet v2 : égouts mesurés (IGN), sept rues latérales praticables sur 29 à 36 m, trottoirs, passages, lignes ; 23 079 triangles, 1 158 492 octets, 17,9 Mio de textures. Combles, travées et bandes cyclables à l'estime.
+- T865 : le brouillon de `capucines` fermait la rue de Marivaux par deux pans au bord du cadre ; ôtés, remplacés par le front est de la rue. `t715-murs` : 135 points puis 0, sans exception ajoutée. Reste B1248.
+- T866 : commerces numéro par numéro ; plusieurs connus du seul OpenStreetMap, à confirmer.
+- Non vérifié : iPhone, temps d'image, les deux lieux ensemble.
