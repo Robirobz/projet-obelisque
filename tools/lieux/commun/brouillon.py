@@ -1188,6 +1188,8 @@ class Brouillon:
     def garees(self):
         """Voitures garées d'un lieu profond, réparties jusqu'au fond (le jeu, lui, remplit d'abord les 270 premiers mètres) : le long des
         bordures de l'axe, dans le sens de la marche, à 6 m des passages, chacune avec 5 m libres devant pour sortir (T300)."""
+        # T785 : `garees_main` [[x, y, cap en degrés]] (mètres du jeu, lieu en biais) : des places posées à la main, là où les bordures tournent hors de l'axe
+        if 'garees_main' in self.st: return [[*(round(v, 2) for v in self.rl.lieu(x, y)), round(math.radians(h) - self.rl.a, 4), int(i * 7 % 2), GARE[(i * 5) % len(GARE)]] for i, (x, y, h) in enumerate(self.st['garees_main'])]
         s, p = self.s, self.p; axes = [(s['nx'], s['ny'])] + ([self.porte[2:]] if self.rl else [])   # T385 : la rue, et le bout droit derrière la porte
         if self.fiche['catalogue'].get('pietons') or not self.st.get('garees') and max(p.profondeur(b[k], b[k + 1]) for b in self.aire for k in (0, 2)) < 300: return []
         dans = lambda x, y: any(PLN.dans_boite(b, x, y, 1) for b in self.aire); L = []; R = self.st.get('garees_rangs')
