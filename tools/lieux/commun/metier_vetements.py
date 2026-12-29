@@ -415,6 +415,8 @@ PIECES = {
     'etagere-vive': etagere('c-laque', [[('denim', 0.27), ('c-canard', 0.16), ('denim', 0.21)], [('c-corail', 0.22), ('c-moutarde', 0.16), ('c-ciel', 0.22)], [('raye', 0.16), (('c-rose', 'c-lilas'), 0.22), ('c-blanc', 0.11)], [('c-canard', 0.16), ('c-corail', 0.11), ('c-moutarde', 0.2)]]),
     'spots': spots, 'suspension-laiton': suspension('laiton'), 'suspension-noire': suspension('c-noir', 0.2), 'suspension-corail': suspension('c-corail', 0.2)}
 # la boutique modèle, 8,4 m : (pièce, s, d, z), et un angle en degrés s'il y a lieu ; toutes les pièces y sont, c'est là que leur lumière est cuite
+SIEGES = {'pouf-terre': None, 'pouf-vert': None}  # la sonde : de quel côté on s'y assoit, à 0° ; None : sans dossier
+MURALES = ('cabine-sable', 'cabine-verte', 'cabine-corail', 'etagere-claire', 'etagere-noyer', 'etagere-vive')  # la sonde : le dos au mur
 MODELE = [
     *[(n, 0.6 + 0.68 * k, -0.5, VITRINE) for k, n in enumerate(('mannequin-robe', 'mannequin-manteau', 'mannequin-jupe', 'mannequin-costume', 'mannequin-maille', 'mannequin-jean', 'buste-maille'))], ('buste-enfant-robe', 7.07, -0.45, VITRINE), ('buste-enfant-salopette', 7.38, -0.8, VITRINE), ('buste-enfant-cire', 7.73, -0.45, VITRINE),
     ('portant-robes', 1.17, -1.45, SOL, 12), ('portant-vestes', 2.75, -1.45, SOL, -10), ('portant-couleurs', 1.25, -2.2, SOL), ('portant-enfant', 2.7, -2.2, SOL),

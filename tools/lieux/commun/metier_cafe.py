@@ -20,7 +20,8 @@ MUR = 8.28                                                                      
 MURS = {'zinc': (0.0, 2.84), 'coffee': (2.84, 5.6), 'salon': (5.6, 8.28)}           # ce qui y est peint, de quel mètre à quel mètre ; un pan plus long repart en sens inverse
 TABLE, COMPTOIR, ASSISE = 0.74, 1.08, 0.45                                          # dessus d'une table, du comptoir et de la banquette, depuis le sol de la salle
 T, C = SOL + TABLE, SOL + COMPTOIR                                                  # les mêmes en `z` de la façade
-FOND = -PROF + 0.13                                                                 # `d` du milieu d'une pièce de mur
+FOND = -PROF + 0.13                                                                 # `d` du milieu d'une étagère de mur (et, dans `MODELE`, de toute pièce de mur : l'y changer changerait le paquet)
+PLAT = -PROF + 0.05                                                                 # celui d'une pièce plate : carte, cadre, horloge, journaux
 DALLE, CANNE, METRO = 26, 6, 21                                                     # en texels : carreau de sol (20 cm), brin de rotin (4,7 cm), carreau de métro (16 cm)
 
 # un intérieur à part les reprend dans son propre atlas (`{**MATIERES, …}`, `{**COULEURS, …}`, puis `peindre(A)`)
@@ -441,6 +442,8 @@ def dresser(s, d, table, gauche=None, droite=None, milieu=(), jeu=0.0):
 
 
 # la boutique modèle, 8,4 m : toutes les pièces y sont, c'est là que leur lumière est cuite
+SIEGES = {'chaise-rotin': (0, 1), 'chaise-chene': (0, 1), 'chaise-bois': (0, 1), 'fauteuil': (0, 1), 'tabouret': None}  # la sonde : de quel côté on s'y assoit, à 0° ; None : sans dossier
+MURALES = ('carte', 'cadre', 'horloge', 'journaux', 'etagere-tasses', 'etagere-theieres')  # la sonde : le dos au mur
 MODELE = [
     *dresser(1.0, -0.62, 'gueridon', 'chaise-rotin', 'chaise-rotin', (('creme', -0.05, 0.03), ('journal', 0.16, 0.05))), *dresser(2.75, -0.62, 'table-chene', 'chaise-chene', 'chaise-chene', (('flat-white', -0.12, 0.0), ('bouquet', 0.14, -0.14))),
     *dresser(4.55, -0.62, 'gueridon', 'fauteuil', 'chaise-bois', (('the', 0.0, 0.0),)), ('gueridon', 7.4, -0.6, SOL), ('express', 7.4, -0.55, T), ('gouter', 7.4, -0.8, T), ('plante-haute', 8.0, -1.15, SOL), ('chevalet', 5.95, -0.95, SOL),
@@ -531,11 +534,11 @@ DEMOS = {
     # le café au zinc : damier, lambris vert, miroir et sirops, percolateur, guéridons et rotin
     'etroite': dict(largeur=4.7, porte=(3.4, 4.5), salle=dict(comptoir=(0.35, 3.3), murs=((0.06, 2.9, 'zinc'),)), pieces=[
         *dresser(0.95, -0.62, 'gueridon', 'chaise-rotin', 'chaise-rotin', (('creme', -0.08, 0.02), ('journal', 0.17, 0.0)), 4), *dresser(2.6, -0.66, 'gueridon', 'chaise-rotin', None, (('express', 0.0, 0.0),), -5),
-        ('tabouret', 1.75, -1.2, SOL), ('percolateur', 0.8, -1.93, C), ('tireuse', 2.05, -1.85, C), ('piles-tasses', 1.45, -1.78, C), ('cloche', 2.85, -1.85, C), ('globe', 0.95, -0.8, 1.95), ('globe', 2.6, -0.8, 1.95), ('horloge', 3.45, FOND, 2.2)]),
+        ('tabouret', 1.75, -1.2, SOL), ('percolateur', 0.8, -1.93, C), ('tireuse', 2.05, -1.85, C), ('piles-tasses', 1.45, -1.78, C), ('cloche', 2.85, -1.85, C), ('globe', 0.95, -0.8, 1.95), ('globe', 2.6, -0.8, 1.95), ('horloge', 3.45, PLAT, 2.2)]),
     # le coffee shop et salon de thé : parquet, chêne clair, zelliges, vitrine à gâteaux, plantes
     'large': dict(largeur=10.6, porte=(0.45, 1.6), salle=dict(comptoir=(5.1, 9.3), facade='chene', dessus='c-marbre', murs=((1.95, 4.63, 'salon'), (4.63, 7.39, 'coffee')), lambris=None, sol='chene', banquettes=((2.0, 4.58),)),
         lampes=[*LAMPES, (9.3, -0.8, 1.88, 0.9), (9.1, -1.35, 2.3, 0.85), (9.8, -2.45, 2.6, 0.75)], pieces=[
         *dresser(2.75, -0.62, 'table-chene', 'chaise-chene', 'chaise-chene', (('flat-white', -0.12, 0.0), ('bouquet', 0.14, -0.14)), 3), *dresser(5.0, -0.66, 'table-chene', None, 'fauteuil', (('the', 0.0, 0.0),), -6), ('gouter', 7.0, -0.7, T), ('gueridon', 7.0, -0.7, SOL),
         ('machine-cafe', 6.0, -1.95, C), ('moulin', 6.55, -1.95, C), ('vitrine-gateaux', 7.55, -1.85, C), ('gateau-carotte', 8.45, -1.85, C), ('plante-haute', 9.95, -0.9, SOL),
-        ('cone', 2.75, -0.8, 1.95), ('cone', 4.75, -0.8, 1.95), ('cone', 6.3, -0.8, 1.95), ('carte', 9.0, FOND, 2.0), ('cadre', 0.8, FOND, 1.9)]),
+        ('cone', 2.75, -0.8, 1.95), ('cone', 4.75, -0.8, 1.95), ('cone', 6.3, -0.8, 1.95), ('carte', 9.0, PLAT, 2.0), ('cadre', 0.8, PLAT, 1.9)]),
 }
