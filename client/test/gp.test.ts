@@ -19,7 +19,7 @@ const textes = import.meta.glob('../public/zones/*.txt', { query: '?raw', import
 const sources = import.meta.glob('../src/jeu/passage.ts', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const decor = () => [...STATICS.filter(s => s.tag !== 'gp' && s.tag !== 'cabine'), ...makeProps().map(p => ({ kind: 'circle' as const, x: p.x, y: p.y, r: p.r, tag: String(p.kind) }))];
 
-function courir(secondes: number) {
+function courir(secondes: number, suivi?: (s: number, ecart: number) => void) {
   const c = nouvelleCourse(), autos: CarState[] = c.grille.map(r => { const g = grille(r); return makeCar(g.x, g.y, g.h); });
   const inp: CarInput[] = autos.map(() => ({ steer: 0, throttle: 0, brake: 0, handbrake: false }));
   let horsPiste = -Infinity;
@@ -31,12 +31,14 @@ function courir(secondes: number) {
     autos.forEach((a, k) => { const f1 = reglageDrs(drs, k); stepCar(a, piloter(c, autos, k, f1, DT, inp[k]), f1, DT); gaz[k] = inp[k].throttle; frein[k] = inp[k].brake; });
     for (let a = 0; a < autos.length; a++) for (let b = a + 1; b < autos.length; b++) collideCars(autos[a], autos[b], F1_CAR);
     stepCourse(c, autos, DT); stepDrs(drs, c, gaz, frein, DT); ouvrirDrs(drs, 0, gaz[0], frein[0]);
-    for (const a of autos) { const q = projeter(a.x, a.y); horsPiste = Math.max(horsPiste, Math.abs(q.ecart) - demi(q.s)); }
+    for (const a of autos) { const q = projeter(a.x, a.y, c.pilotes[autos.indexOf(a)].s); horsPiste = Math.max(horsPiste, Math.abs(q.ecart) - demi(q.s)); suivi?.(q.s, q.ecart); }
   }
   desinscrire(COULOIR.nom);
   return { c, autos, horsPiste };
 }
 
+/** T762 : les endroits larges de bout en bout, [début, fin] en mètres du tour : 95 % au moins de la plus grande largeur. */
+const largesT762 = (): [number, number][] => { const l: [number, number][] = []; for (let s = 0; s < LONGUEUR; s++) if (demi(s) >= LARGE * 0.95) { const d = l[l.length - 1]; if (d && d[1] === s - 1) d[1] = s; else l.push([s, s]); } return l; };
 const dansPoly = (p: readonly (readonly number[])[], x: number, y: number) => { let d = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < p[i][0] + (y - p[i][1]) * (p[j][0] - p[i][0]) / (p[j][1] - p[i][1])) d = !d; return d; };
 const tourne = (a: number, b: number) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 describe('grand prix : le circuit', () => {
@@ -47,13 +49,28 @@ describe('grand prix : le circuit', () => {
     const tour = (cx: number, cy: number) => { let a = 0; PISTE.forEach((p, i) => { const q = PISTE[(i + 1) % LONGUEUR]; a += tourne(Math.atan2(p.y - cy, p.x - cx), Math.atan2(q.y - cy, q.x - cx)); }); return a; };
     expect(tour(-2124.7, -3.5)).toBeCloseTo(2 * Math.PI, 5); expect(tour(-897, -2)).toBeCloseTo(2 * Math.PI, 5);
   });
-  it('T737b : la piste alterne de larges endroits où doubler et des passages serrés', () => {
-    let etats = '', min = Infinity, max = 0, saut = 0, place = 0;
-    for (let s = 0; s < LONGUEUR; s++) { const w = demi(s), e = w > 7 ? 'L' : w < 6 ? 'S' : ''; min = Math.min(min, w); max = Math.max(max, w); saut = Math.max(saut, Math.abs(demi(s + 1) - w)); if (w > 6.4) place++; if (e && !etats.endsWith(e)) etats += e; }
-    // jamais moins de 11 m entre les bords (9 m partout avant), jusqu'à plus de 15 ; au moins cinq fois large puis serré ; aucun décrochement
-    expect(min).toBeGreaterThanOrEqual(ETROIT); expect(max).toBeGreaterThan(7.5); expect(max).toBeLessThanOrEqual(LARGE);
-    expect(etats.split('LS').length - 1).toBeGreaterThanOrEqual(5); expect(saut).toBeLessThan(0.06); expect(place / LONGUEUR).toBeGreaterThan(0.4);
-    console.log('largeur', (2 * min).toFixed(1), 'à', (2 * max).toFixed(1), 'm', etats, 'au-dessus de 12,8 m', (place / LONGUEUR).toFixed(2), 'saut', saut.toFixed(3));
+  it('T737b : la piste alterne de larges endroits et des passages serrés, sans décrochement', () => {
+    let etats = '', min = Infinity, max = 0, ouvre = 0, ferme = 0, place = 0;
+    for (let s = 0; s < LONGUEUR; s++) { const w = demi(s), e = w > 7 ? 'L' : w < 6 ? 'S' : ''; min = Math.min(min, w); max = Math.max(max, w); ouvre = Math.max(ouvre, demi(s + 1) - w); ferme = Math.max(ferme, w - demi(s + 1)); if (w > 6.4) place++; if (e && !etats.endsWith(e)) etats += e; }
+    // jamais moins de 11 m entre les bords (9 m partout avant), jusqu'à 26 ; au moins cinq fois large puis serré ; chaque bord s'écarte
+    // d'un mètre en quatre au plus, et se referme plus doucement (T762)
+    expect(min).toBeGreaterThanOrEqual(ETROIT); expect(max).toBeGreaterThan(LARGE - 0.1); expect(max).toBeLessThanOrEqual(LARGE);
+    expect(etats.split('LS').length - 1).toBeGreaterThanOrEqual(5); expect(ouvre).toBeLessThan(0.26); expect(ferme).toBeLessThan(0.23); expect(place / LONGUEUR).toBeGreaterThan(0.4);
+    console.log('largeur', (2 * min).toFixed(1), 'à', (2 * max).toFixed(1), 'm', etats, 'au-dessus de 12,8 m', (place / LONGUEUR).toFixed(2), 's\'ouvre de', ouvre.toFixed(3), 'se ferme de', ferme.toFixed(3));
+  });
+  it('T762 : trois endroits deux fois plus larges, assez longs pour doubler, répartis sur le tour, chacun avant un virage', () => {
+    const l = largesT762(); expect(l.length).toBe(3);
+    // le reste du tour, sans leurs entrées et leurs sorties : ce qu'était la piste
+    const ailleurs = Array.from({ length: LONGUEUR }, (_, s) => s).filter(s => l.every(([a, b]) => s < a - 45 || s > b + 45)), moyenne = ailleurs.reduce((t, s) => t + demi(s), 0) / ailleurs.length;
+    l.forEach(([a, b], i) => {
+      expect(b - a, `${a}`).toBeGreaterThanOrEqual(115);
+      for (let s = a; s <= b; s++) { expect(demi(s) / moyenne, `${s}`).toBeGreaterThan(1.9); expect(Math.abs(courbure(s)), `${s}`).toBeLessThan(1 / 80); }
+      // de la place serrée avant le suivant, au moins le cinquième du tour entre les deux ; et un vrai virage dans les 90 m
+      const [c] = l[(i + 1) % 3], ecart = (c - b + LONGUEUR) % LONGUEUR; expect(ecart).toBeGreaterThan(LONGUEUR / 5);
+      expect(Math.min(...Array.from({ length: ecart }, (_, k) => demi(b + k)))).toBeLessThan(5.6);
+      expect(Math.max(...Array.from({ length: 90 }, (_, k) => Math.abs(courbure(b + k))))).toBeGreaterThan(1 / 60);
+    });
+    console.log('larges', l.map(([a, b]) => `${a}-${b} (${b - a} m)`).join(' '), 'ailleurs', (moyenne * 2).toFixed(1), 'm en moyenne');
   });
   it('T735 : de vrais virages, dans les deux sens, et des lignes droites courtes', () => {
     // un virage : une suite de courbures de même signe, à moins de 200 m de rayon, qui tourne d'au moins 12°
@@ -122,13 +139,17 @@ describe('grand prix : le circuit', () => {
     expect(pire).toBeGreaterThan(0);
   });
   it('les barrières sont jointives : on ne sort pas de la piste, même lancé droit dessus', () => {
-    STATICS.push(...BARRIERES); inscrire(COULOIR);
+    STATICS.push(...BARRIERES); inscrire(COULOIR); let lances = 0, contre = 0;
     try {
       for (let s = 0; s < LONGUEUR; s += 23) for (const cote of [1, -1]) {
         const p = pose(s), a = makeCar(p.x, p.y, p.h + cote * 1.2);
-        for (let i = 0; i < 90; i++) stepCar(a, { steer: 0, throttle: 1, brake: 0, handbrake: false }, F1_CAR, DT);
-        const q = projeter(a.x, a.y); expect(Math.abs(q.ecart), `s=${s} cote=${cote}`).toBeLessThan(demi(q.s));
+        for (let i = 0; i < 150; i++) stepCar(a, { steer: 0, throttle: 1, brake: 0, handbrake: false }, F1_CAR, DT);
+        // autour de s : à côté d'un endroit large, l'axe le plus proche peut être celui de l'autre sens
+        const q = projeter(a.x, a.y, s); expect(Math.abs(q.ecart), `s=${s} cote=${cote}`).toBeLessThan(demi(q.s));
+        // le témoin : presque toutes finissent contre le mur, pas en route vers lui
+        lances++; if (demi(q.s) - Math.abs(q.ecart) < 3) contre++;
       }
+      console.log('lancées contre le mur', lances, 'arrivées', contre); expect(contre / lances).toBeGreaterThan(0.8);
     } finally { desinscrire(COULOIR.nom); for (const b of BARRIERES) STATICS.splice(STATICS.indexOf(b), 1); }
   });
   it('la grille est devant le Petit Palais, le pont dans le dos, en quinconce derrière la ligne', () => {
@@ -199,7 +220,10 @@ describe('grand prix : la course', () => {
   it('les concurrents bouclent les trois tours sans sortir de la piste, dans le désordre de leur adresse', () => {
     STATICS.push(...BARRIERES); inscrire(COULOIR);
     try {
-      const { c, horsPiste } = courir(500);
+      // T762 : où chacun roule, là où la piste est large
+      const l = largesT762(), etale = l.map(() => ({ g: -Infinity, d: Infinity }));
+      const { c, horsPiste } = courir(500, (s, e) => l.forEach(([a, b], i) => { if (s > a && s < b) { etale[i].g = Math.max(etale[i].g, e); etale[i].d = Math.min(etale[i].d, e); } }));
+      for (const e of etale) expect(e.g - e.d).toBeGreaterThan(2 * 6.5);
       expect(horsPiste).toBeLessThan(0);
       for (const p of c.pilotes) { expect(p.tour).toBe(TOURS); expect(p.meilleur).toBeGreaterThan(80); expect(p.meilleur).toBeLessThan(140); }
       expect(c.ph).toBe('fini');
@@ -283,7 +307,7 @@ describe('T756 : la petite carte', () => {
   /** Une toile qui note ce qu’on y dessine. */
   const toile = () => {
     const lignes: number[][] = [], ronds: { x: number; y: number; r: number; teinte: string }[] = [], n = { images: 0, traits: 0 };
-    const ctx = { fillStyle: '', strokeStyle: '', lineWidth: 0, lineJoin: '', beginPath() {}, closePath() {}, fill() {}, fillRect() {}, clearRect() { ronds.length = 0; }, stroke() { n.traits++; }, drawImage() { n.images++; },
+    const ctx = { fillStyle: '', strokeStyle: '', lineWidth: 0, lineJoin: '', beginPath() {}, moveTo() {}, closePath() {}, fill() {}, fillRect() {}, clearRect() { ronds.length = 0; }, stroke() { n.traits++; }, drawImage() { n.images++; },
       lineTo(x: number, y: number) { lignes.push([x, y]); }, arc(x: number, y: number, r: number) { ronds.push({ x, y, r, teinte: ctx.fillStyle }); } };
     return { lignes, ronds, n, t: { width: 0, height: 0, getContext: () => ctx } as unknown as HTMLCanvasElement };
   };

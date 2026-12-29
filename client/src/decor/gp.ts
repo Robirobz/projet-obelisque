@@ -63,16 +63,17 @@ function vibreurs(f: Faces): void {
     if (cote > 0) f.quad(a, b, g, d, t); else f.quad(d, g, b, a, t);
   }
 }
-/** T737b : la carte est celle de la piste la plus large ; elle se resserre avec elle, d'un muret à l'autre (REF), et la raie du bord
- *  reste à 20 cm du bord ou moins, à RAIE de l'axe. */
-const REF = LARGE + BORD + BARRIERE_EP, RAIE = 0.875 * REF;
+/** T762 : la carte est celle de la piste la plus large, d'un muret à l'autre (REF). Le long de chaque muret, une bande de RIVE m garde
+ *  ses vraies dimensions : la raie, à RAIE de l'axe sur la carte, est partout large de 42 cm et centrée à 20 cm du bord. Entre les deux
+ *  bandes, seule la gomme (à GOMME de l'axe, 1,5 m dans un passage serré) s'écarte avec la piste, comme les voitures. */
+const REF = LARGE + BORD + BARRIERE_EP, RAIE = LARGE - 0.2, RIVE = 1.6, GOMME = 4;
 /** La carte du ruban, en travers de la piste : luminance de l'enrobé (la gomme en fonce deux bandes, les bords s'éclaircissent de
  *  poussière), raies blanches des bords ; aucune ombre cuite. Le long, un ton par plaque d'enrobé. */
 function carteRuban(): THREE.DataTexture {
   const l = 64, h = 2048, d = new Uint8Array(l * h * 2), hasard = (n: number) => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
   for (let j = 0; j < h; j++) {
     const e = Math.abs((j + 0.5) / h - 0.5) * WORLD.halfH * 2; if (e > REF + 0.3) continue;
-    const gomme = Math.exp(-(((e - 1.4) / 1) ** 2)), bord = Math.max(0, Math.min(1, (e - 4.8) / 2)), raie = Math.max(0, 1 - Math.abs(e - RAIE) / 0.21);
+    const gomme = Math.exp(-(((e - GOMME) / 2.4) ** 2)), bord = Math.max(0, Math.min(1, (e - REF + 3) / 2)), raie = Math.max(0, 1 - Math.abs(e - RAIE) / 0.21);
     for (let i = 0; i < l; i++) {
       const y = 104 - 17 * gomme + 12 * bord + 8 * (hasard(i + 1) - 0.5) + 6 * (hasard(i * 57 + j * 3.7) - 0.5);
       const o = (j * l + i) * 2; d[o] = y + (222 - y) * Math.min(1, raie * 1.6);
@@ -82,16 +83,18 @@ function carteRuban(): THREE.DataTexture {
   t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 8; t.needsUpdate = true; return t;
 }
 const uni = (d: number[], f: THREE.PixelFormat): THREE.DataTexture => { const t = new THREE.DataTexture(new Uint8Array(d), 1, 1, f); t.unpackAlignment = 1; t.needsUpdate = true; return t; };
-/** Le ruban : une nappe de 2 m en 2 m d'un muret à l'autre, dont la carte suit la piste (u : l'abscisse, v : l'écart). */
+/** Le ruban : une nappe de 2 m en 2 m d'un muret à l'autre, dont la carte suit la piste (u : l'abscisse, v : l'écart) ;
+ *  quatre sommets en travers : les deux murets et les deux rives. */
 function ruban(scene: THREE.Scene): THREE.Mesh | null {
   const sol = materiau(scene, 'sol'); if (!sol) return null;
   // chrominance neutre ; masque : tout en asphalte
   const tex = new Map<string, THREE.Texture>([['carte', carteRuban()], ['chroma', uni([128, 128], THREE.RGFormat)], ['masque', uni([0, 0, 255, 0], THREE.RGBAFormat)]]);
   const mat = variante(sol, { nom: 'gp-enrobe', base: 'sol', tex: { map: 'carte', groundC: 'chroma', matMask: 'masque' } }, tex);
   const n = Math.round(LONGUEUR / 2), pos: number[] = [], nor: number[] = [], uv: number[] = [], idx: number[] = [];
-  for (let k = 0; k <= n; k++) for (const e of [-1, 1]) {
-    const s = k * LONGUEUR / n, q = pose(s, e * bordure(s)); pos.push(q.x, RUBAN, -q.y); nor.push(0, 1, 0); uv.push(s / (WORLD.halfW * 2), 0.5 + e * REF / (WORLD.halfH * 2));
-    if (k < n && e < 0) { const i = k * 2; idx.push(i, i + 2, i + 3, i, i + 3, i + 1); }
+  for (let k = 0; k <= n; k++) for (let j = 0; j < 4; j++) {
+    const s = k * LONGUEUR / n, cote = j < 2 ? -1 : 1, rive = j % 3 ? RIVE : 0, q = pose(s, cote * (bordure(s) - rive));
+    pos.push(q.x, RUBAN, -q.y); nor.push(0, 1, 0); uv.push(s / (WORLD.halfW * 2), 0.5 + cote * (REF - rive) / (WORLD.halfH * 2));
+    if (k < n && j < 3) { const i = k * 4 + j; idx.push(i, i + 4, i + 5, i, i + 5, i + 1); }
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
   const o = new THREE.Mesh(g, mat); o.name = 'gp-ruban'; o.receiveShadow = true; return o;
