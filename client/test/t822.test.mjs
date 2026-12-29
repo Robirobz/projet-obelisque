@@ -1,6 +1,17 @@
 // T822 : `arts` au bord de la Seine : on longe le quai et le tablier du pont des Arts, un solide ferme le bord, on ne va jamais sur l'eau, la pierre porte ses joints.
-import { describe, expect, it } from 'vitest';
-import { charger, preparer } from './lieu/index.mjs';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { DEFAULT_WALKER } from '@shared/walker';
+import { SPRINT } from '@shared/sprint';
+import { ecartV, rayonV } from '@shared/car';
+import { ZONES_PROTO } from '@shared/proto';
+import { charger, lignee, preparer, ZONES } from './lieu/index.mjs';
+import { chemin, jugerTrajet, monterDuo, portesEntre, recul, versPorte } from './lieu/passage.mjs';
+import { depuis, passer } from './porte-voiture.mjs';
+import { brancher, H } from './t550-conduite.mjs';
+
+// les copies et la décompression ne jouent aucun rôle dans un trajet (comme t608)
+vi.mock('../src/zones/inst', async o => ({ ...(await o()), monterCopies: () => ({ mailles: [], geometries: [], maj() {} }) }));
+vi.mock('../src/zones/paquet', async o => { const m = await o(), vus = new Map(); return { ...m, decompresser: async f => { const k = f.length + ':' + f[9]; if (!vus.has(k)) vus.set(k, await m.decompresser(f)); return vus.get(k); } }; });
 
 const { cat, paquet } = await charger('arts'), k = preparer(cat, paquet);
 const pris = (x, y) => k.g[k.G.c(x, y)] === 2;
@@ -137,4 +148,89 @@ it('la porte est fermée se voit : une barrière dessinée en travers de la chau
   expect(Math.max(...U.map(Math.abs))).toBeLessThan(0.35);
   expect(Math.min(...V)).toBeCloseTo(-14.2, 0); expect(Math.max(...V)).toBeCloseTo(13.0, 0);
   expect(Math.min(...Z)).toBeGreaterThan(-0.05); expect(Math.max(...Z)).toBeCloseTo(1.06, 1);
+});
+
+// Étape 5 : les traversées, avec le vrai moteur, les vrais paquets, le vrai marcheur et la vraie voiture (banc de `npm run raccord`).
+describe('arts : traversées (T822)', () => {
+  let p, ouest;
+  beforeAll(async () => {
+    brancher(vi); H.etapes = 2700;
+    p = portesEntre('galerie', 'arts')[0];
+    ouest = chemin(p, monterDuo(await charger('galerie'), await charger('arts')), false, recul(p));
+  }, 60_000);
+  afterAll(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); H.etapes = 0; H.niveau = Infinity; });
+
+  // de `galerie` à la porte par la chaussée du quai (partie à 210 m : le chemin trouvé sur grille n'y remonte qu'à 40 m, trop près pour juger l'ouverture), puis la bande rouverte devant l'Infante
+  const GALERIE = [[900, -169.5], [950, -160], [1000, -155], [1033, -151], [1050, -148], [1068, -144.5], [1090, -143.5]];
+  // Devant l'Infante, à 5 m de la grille : la bande rouverte à l'étape 5, au nord de l'ancienne aire (qui s'arrêtait à 7 m d'elle environ)
+  const INFANTE = [[1265, -122], [1300, -115], [1325, -107.1], [1345, -101.3], [1365, -95.6], [1385, -89.9], [1400, -85.4], [1430, -79]];
+  const fin = () => [...GALERIE, ...ouest.slice(ouest.porte, ouest.porte + 61).filter(q => q[0] < 1230), ...INFANTE];
+  const enSD = (P, v) => P.map(([x, y]) => [...versPorte(p, x, y), v]);
+  /** Comme `npm run raccord` : chaque lieu de la chaîne depuis la place, 20 m après sa porte puis au bout le plus loin, le temps que le précédent se ferme. */
+  const bout = z => z.aire.flatMap(([x, y, , h, a = 0]) => [1, -1].map(q => [x - q * (h - 4) * Math.sin(a * Math.PI / 180), y + q * (h - 4) * Math.cos(a * Math.PI / 180)])).reduce((m, q) => (Math.hypot(q[0] - z.x, q[1] - z.y) > Math.hypot(m[0] - z.x, m[1] - z.y) ? q : m));
+  const chaine = de => [...lignee(ZONES.find(z => z.nom === de)).slice(0, -1).flatMap(z => [[...depuis(z.nom, 20, 0), z.nom], [...bout(z), z.nom, 26]]), de];
+  const trajet = (points, de, o = {}) => passer({ nom: p, vers: de === 'galerie' ? 'arts' : 'galerie', chaine: chaine(de), points, ...o });
+  const sain = (t, v, quoi) => {
+    expect(jugerTrajet(t, v).points, quoi).toEqual([]);
+    expect(t.frein, quoi).toBe(1);
+    // trois lieux au carrefour du quai, et ceux-là seulement
+    expect(t.foule.filter(f => f !== 'arts,galerie,louvre'), quoi).toEqual([]);
+  };
+
+  for (const [nom, o] of [['à pied', { pied: true, v: 6, allure: DEFAULT_WALKER.speed }], ['en sprint', { pied: true, v: 6, allure: SPRINT.v }], ['en voiture à 8 m/s', { v: 8 }], ['en voiture à 14 m/s', { v: 14 }]]) {
+    it(`${nom}, de \`galerie\` au bout de l'Infante et retour : la porte s'ouvre à temps, ni choc ni arrêt`, async () => {
+      const P = fin(), v = o.pied ? 6 : o.v;
+      for (const [de, Q] of [['galerie', P], ['arts', [...P].reverse()]]) {
+        const t = await trajet(enSD(Q, v), de, o);
+        expect(t.deja, `${de} : ouverture jugée`).toBe(false);
+        sain(t, v, `${nom}, depuis ${de}`);
+      }
+    }, 240_000);
+  }
+
+  it('le pont des Arts, aller et retour, de chaque côté des bancs, à pied et en sprint', async () => {
+    const depart = [[1280, -122], [1340, -110], [1395, -91], [axe(-100), -100]];
+    for (const [allure, e] of [[DEFAULT_WALKER.speed, -3], [SPRINT.v, 3]]) {
+      const pont = [-120, -160, -200, -250].map(y => [axe(y) + e, y]);
+      const t = await trajet(enSD([...depart, ...pont, ...[...pont].reverse(), ...[...depart].reverse()], 6), 'arts', { pied: true, v: 6, allure });
+      expect(t.chocs).toEqual([]);
+      expect(t.arrive, `arrêt en ${t.fin.map(Math.round)}`).toBe(true);
+    }
+  }, 240_000);
+
+  it('la porte est (vers `pontneuf`) reste fermée : marcheur et voiture s\'arrêtent à sa barrière, sans la passer', async () => {
+    const n = [0.967, 0.254], u = ([x, y]) => (x - 1500) * n[0] + (y + 63.6) * n[1];
+    // `e` m le long de la normale, `d` m à droite ; la barrière dessinée est à 4,9 m de la porte
+    const Q = (e, d) => [1500 + n[0] * e + n[1] * d, -63.6 + n[1] * e - n[0] * d];
+    for (const d of [-10, -4, 4, 10]) {
+      const t = await trajet(enSD([Q(-30, d), Q(30, d)], 6), 'arts', { pied: true, v: 6, allure: SPRINT.v });
+      expect(t.arrive, `passé à ${d}`).toBe(false);
+      expect(u(t.fin), `à ${d} m de l'axe : arrêt avant la barrière`).toBeLessThan(4.9);
+      expect(u(t.fin), `à ${d} m de l'axe : rien d'invisible avant elle`).toBeGreaterThan(3);
+    }
+    for (const v of [8, 14]) {
+      const t = await trajet(enSD([Q(-80, 0), Q(-40, 0), Q(-10, 0), Q(40, 0)], v), 'arts', { v });
+      expect(t.arrive).toBe(false);
+      // le nez, pas le centre
+      expect(u(t.fin) + ecartV({}) + rayonV({}), `${v} m/s : la voiture à travers la barrière`).toBeLessThan(5.2);
+      expect(u(t.fin) + ecartV({}) + rayonV({}), `${v} m/s : arrêtée trop tôt`).toBeGreaterThan(3);
+    }
+  }, 240_000);
+
+  it(`serveur d'avant le niveau ${17} : la porte ouest reste fermée, à pied et en voiture ; au niveau ${17}, elle s'ouvre`, async () => {
+    expect(ZONES_PROTO).toBeGreaterThanOrEqual(17);
+    const P = [...GALERIE, ...ouest.slice(ouest.porte, ouest.porte + 31)];
+    try {
+      for (const niveau of [15, 16, 17]) {
+        H.niveau = niveau;
+        for (const o of [{ pied: true, v: 6, allure: SPRINT.v }, { v: 14 }]) {
+          const t = await trajet(enSD(P, o.v), 'galerie', o);
+          expect(t.arrive, `niveau ${niveau}`).toBe(niveau >= 17);
+          expect(t.ouverte !== null, `niveau ${niveau}`).toBe(niveau >= 17);
+          // fermée : on reste devant la porte
+          if (niveau < 17) expect(versPorte(p, ...t.fin)[0]).toBeLessThan(1);
+        }
+      }
+    } finally { H.niveau = Infinity; }
+  }, 240_000);
 });

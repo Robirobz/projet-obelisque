@@ -10347,6 +10347,12 @@ Essais : `client/test/t788-traversee.test.mjs` (échoue avec le paquet v7 pour l
 
 - CI rouge sur 40ef09d2 (`selection.test.mjs`, essais toujours lancés : 61 pour un plafond de 60,3). `t747-numeros`, `t751-godot41`, `t823-coligny6`, `t824-dauphine19` et `t824-pontneuf-013` sont réunis dans `client/test/numeros-lieux.test.mjs` : 14 essais avant et après, assertions inchangées ; les essais du 8, rue du Cloître-Notre-Dame et du 15, place Dauphine, arrivés entre-temps dans ce fichier, partagent les mêmes aides (17 essais). Toujours lancés : 61 sur 603, puis 57 sur 599 (trois places).
 
+## T822 : `arts`, étape 5, traversées écrites en essais (29 déc.)
+
+- `t822.test.mjs` (7 essais de plus) joue le banc de `npm run raccord` (`porte-voiture.mjs`, qui prend une allure à pied et rend les groupes de plus de deux lieux). Aucun paquet ni fiche touché.
+- Le chemin sur grille de `passage.mjs` ne remonte qu'à 42 m dans `galerie` en voiture : les essais partent de x 900 par des points écrits à la main (B1318).
+- Preuve qu'ils échouent (paquet `arts` retouché puis rétabli) : sans la boîte d'aire de l'Infante, 5 essais tombent ; sans celle du pont, 1 ; aire prolongée à l'est, 1 ; `proto` 15 au catalogue, 1.
+- « Page ancienne » : elle n'a pas `arts` au catalogue, rien à essayer ; c'est le serveur de niveau 15 qui est joué.
 ## T822 : `arts`, étape 5, voisins, catalogue et docs (29 décembre)
 
 - **Voisins** : aucun défaut, aucun paquet rebâti. `node test/lieu.mjs arts galerie quai louvre` : code 0. `npm run raccord -- galerie arts --sans-bati` : bon sur 16, un avis (`poches`, 5 redans sur 60). `galerie louvre` : bon sur 16, quatre avis d'ouverture tardive (14, 9, 14 et 4 m), identiques sur `origin/main` (ca9a30e9) où le banc charge 2 lieux au lieu de 3.
