@@ -61,6 +61,7 @@ export const LIEUX: ZoneCat[] = [
   carrousel,
   champs,
   clichy,
+  colonnade,
   elysees,
   etoile,
   fayette,
@@ -95,7 +96,6 @@ export const LIEUX: ZoneCat[] = [
 export const HORS_JEU: ZoneCat[] = [
   bonnenouvelle,
   capucines,
-  colonnade,
   esplanade,
   invalides,
   montmartre,
