@@ -360,7 +360,7 @@ def modele():
 # T776 : les boutiques de démonstration du banc (banc_metier.py) ; `modele()` ne les lit pas, le paquet n'en dépend pas
 DEMOS = {
     # le lunetier de quartier : noyer, tiroirs, l'échelle de lecture, une monture d'écaille géante
-    'etroite': dict(largeur=4.6, porte=(3.3, 4.4), salle=dict(style='lunetier', etals=((0.2, 3.12),), depart=0.4), pieces=[
+    'etroite': dict(largeur=4.6, porte=(3.3, 4.4), salle=dict(style='lunetier', etals=((0.2, 3.12),), depart=1.9), pieces=[
         ('geante-ecaille', 1.0, -0.3, 2.05), ('echelle', 0.45, -0.59, ETAL), ('boite-essais', 0.5, -0.24, ETAL, 5),
         ('gradin-velours', 1.42, -0.42, ETAL), *rangee(('vue-ronde-or', 'sol-papillon-ecaille', 'vue-panto-miel', 'sol-aviateur-or'), 1.12, 0.2, -0.175, ETAL + 0.08), *rangee(('vue-ronde-ecaille', 'vue-carree-noire', 'vue-papillon-rouge'), 1.16, 0.25, -0.345, ETAL + 0.16), *rangee(('sol-ronde-bleue', 'vue-panto-verte', 'sol-large-rouge'), 1.2, 0.22, -0.515, ETAL + 0.24),
         ('socle-bois-2', 2.08, -0.52, ETAL), ('tete-ivoire', 2.08, -0.52, ETAL + 0.24, -8), ('etui-ouvert-2', 2.12, -0.22, ETAL, -8), *portee('vue-hexa-argent', 'moyen', 2.36, -0.36, ETAL, 4), *portee('sol-carree-noire', 'bas', 2.52, -0.22, ETAL, -4), *totem_garni('bois', 2.76, -0.5, ETAL, ('vue-fine-bleue', 'sol-aviateur-feu', 'vue-ronde-or', 'sol-papillon-ecaille'), -6), ('etuis-2', 2.93, -0.24, ETAL, 12),
