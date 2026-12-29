@@ -9951,3 +9951,6 @@ Reproduit : voiture prise, emmenée, abandonnée hors de vue et rentrée, la pla
 - Agent pendant sa contravention, avec la circulation : auto la plus proche à 5,7 m.
 - Essais `caractere-{cycliste,agent,influenceur,pigeons}.test.ts` ; les protections principales retirées une à une les font rougir.
 - Non fait : essais de rendu, vitest entier, iPhone, dessin des quatre.
+## T865a, T867a, T868a, T871a : conduite des quatre personnages d'ailleurs, 29 décembre
+
+`gardienne.ts`, `banc.ts`, `bouquiniste.ts`, `chaisiere.ts` et leurs lignes `APRES`. Hors des quatre fichiers, une ligne dans `client/src/jeu/siege.ts` : la place d'un personnage assis n'est plus offerte au joueur. Essais `caractere-{gardienne,dame,bouquiniste,chaisiere}.test.ts` (banc commun `essai-caractere.ts`), sur les vrais paquets ; chaque protection principale a été retirée pour voir l'essai rougir. Écarts : la gardienne s'assied sur son seau au troisième passage sur le mouillé ; « troisième passage » de la dame : troisième arrivée à moins de 8 m ; bouquiniste : une fin seulement après 1 s d'arrêt, jamais deux fois la même caisse de suite ; chaisière : sur 23 chaises essayées, une (x 249,4) la fait passer un moment devant. Non fait : aucun essai de rendu, rien vu à l'écran, l'allure reste à faire.

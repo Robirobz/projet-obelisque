@@ -138,21 +138,21 @@ export const APRES: readonly { releve: number; calin: number; phrase: number }[]
   { releve: G.EPOUSSETE, calin: G.REPOS, phrase: -1 },
   { releve: G.EPOUSSETE, calin: G.REPOS, phrase: -1 },
   { releve: G.EPOUSSETE, calin: G.RAIDE, phrase: -1 },
-  // les huit suivants, l'ordinaire : chacun écrit sa ligne avec sa conduite
+  // les huit suivants : chacun écrit sa ligne avec sa conduite
   // gardienne
-  { releve: G.EPOUSSETE, calin: G.REPOS, phrase: -1 },
+  { releve: G.FROTTE, calin: G.MERCI, phrase: P.MERCI },
   // cycliste
   { releve: G.SONNE, calin: G.RAIDE, phrase: -1 },
   // dame du banc
-  { releve: G.EPOUSSETE, calin: G.REPOS, phrase: -1 },
+  { releve: G.TOISE, calin: G.PINCE, phrase: P.HM },
   // bouquiniste
-  { releve: G.EPOUSSETE, calin: G.REPOS, phrase: -1 },
+  { releve: G.CHERCHE, calin: G.EXCEDE, phrase: P.MUSEE },
   // agent
   { releve: G.PROCES, calin: G.STOP, phrase: P.CIRCULEZ },
   // influenceur
   { releve: G.ECRAN, calin: G.RESTEZ, phrase: P.RESTEZ },
   // chaisière
-  { releve: G.EPOUSSETE, calin: G.REPOS, phrase: -1 },
+  { releve: G.NOTE, calin: G.RECLAME, phrase: P.DIX_SOUS },
   // dame aux pigeons
   { releve: G.COMPTE_VOL, calin: G.SEME, phrase: P.GERARD },
 ];
