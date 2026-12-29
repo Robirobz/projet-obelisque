@@ -12,6 +12,8 @@ import { DIRECTION, drapeauxGp, MARCHE } from '../src/decor/gp-drapeaux';
 import { GROUPES, PORTEURS, publicGp, spectateurs } from '../src/decor/gp-public';
 
 const textes = import.meta.glob('../public/zones/*.txt', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+/** L'endroit de la piste dont le bord est le plus proche : à côté d'un endroit large (T762), l'axe le plus proche peut être celui de l'autre sens. */
+const bord = (x: number, y: number) => { let m = Infinity, s = 0; for (let i = 0; i < LONGUEUR; i++) { const p = pose(i), d = Math.hypot(x - p.x, y - p.y) - bordure(i); if (d < m) { m = d; s = i; } } return projeter(x, y, s); };
 const lire = async (n: string) => { const cat = ZONES.find(z => z.nom === n)!; return lirePaquet(await decompresser(deBase64(textes[`../public/zones/${nomPaquet(cat)}`])), cat); };
 
 describe('T737b : le public du Grand Prix', () => {
@@ -21,7 +23,7 @@ describe('T737b : le public du Grand Prix', () => {
     for (const cote of [-1, 1]) expect(gens.filter(g => projeter(g.x, g.y).ecart * cote > 0).length).toBeGreaterThan(70);
     expect(gens.filter(g => Math.hypot(g.x - pose(DEPART_S).x, g.y - pose(DEPART_S).y) < 45).length).toBeGreaterThanOrEqual(34);
     for (const g of gens) {
-      const d = distanceCouloir(g.x, g.y), q = projeter(g.x, g.y), p = pose(q.s), vers = Math.atan2(p.y - g.y, p.x - g.x);
+      const d = distanceCouloir(g.x, g.y), q = bord(g.x, g.y), p = pose(q.s), vers = Math.atan2(p.y - g.y, p.x - g.x);
       expect(d).toBeGreaterThan(0.25); expect(d).toBeLessThan(1.8); expect(Math.abs(q.ecart)).toBeGreaterThan(bordure(q.s)); expect(Math.cos(g.h - vers)).toBeGreaterThan(0.85);
     }
   });
