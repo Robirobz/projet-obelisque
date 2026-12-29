@@ -1,0 +1,54 @@
+// Les numéros de rue dessinés (`tools/lieux/commun/numeros/`) : un `describe` par numéro. Sauté sans python3, numpy ou Pillow.
+// T826, 8 rue du Cloître-Notre-Dame : noms dans la largeur, non étirés et nets ; joues du store écrites des deux bouts, à l'endroit.
+import { spawnSync } from 'node:child_process';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const outils = path.resolve(import.meta.dirname, '../../tools/lieux');
+const present = spawnSync('python3', ['-c', 'import numpy, PIL']).status === 0;
+const code = `
+import json, sys
+sys.path[:0] = [sys.argv[1] + '/commun', sys.argv[1] + '/../map']
+from unittest.mock import MagicMock
+import numeros.cloitre_008 as N
+images, r = N.images(), {}
+N.aplat = MagicMock()
+for cle, l in (('rosace', 6.6), ('jongleur', 5.4)):
+    F = MagicMock(); F.t, F.n = (1.0, 0.0), (0.0, -1.0); F.q = lambda s, d, z: (s, d, z); F.R.uv.side_effect = lambda nom, *_: (0, 1, 0, 1)
+    N.FACADES[cle](F, 0.0, l, 3.6)
+    murs = [(*c.args[:4], c.args[5], images[c.args[5]][0].shape[1::-1]) for c in F.mur.call_args_list]
+    libres = [dict(nom=n.args[0], p=v.args[1], vers=v.args[2], uv=v.kwargs['uv']) for n, v in zip(F.R.uv.call_args_list, F.E._verser.call_args_list)]
+    r[cle] = dict(l=l, murs=murs, joues=[q for q in libres if 'joue' in q['nom']], loin=len(N.LOIN[cle]))
+print(json.dumps(r))`;
+const lancer = () => {
+  const r = spawnSync('python3', ['-c', code, outils], { encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
+  expect(r.stderr).toBe('');
+  return JSON.parse(r.stdout);
+};
+
+describe.skipIf(!present)('les deux devantures du 8, rue du Cloître-Notre-Dame (T826)', () => {
+  it('chaque nom est dans la largeur de sa boutique, sans étirement, à 80 texels par mètre au moins', () => {
+    const r = lancer();
+    expect(Object.keys(r)).toEqual(['rosace', 'jongleur']);
+    for (const { l, murs } of Object.values(r)) {
+      const noms = murs.filter(m => /rosace$|lambr/.test(m[4]));
+      expect(noms.length).toBe(r.rosace.l === l ? 2 : 1);
+      for (const [a, b, z0, z1, , [w, h]] of noms) {
+        expect(a).toBeGreaterThanOrEqual(0); expect(b).toBeLessThanOrEqual(l); expect(z0).toBeGreaterThan(2);
+        expect(w / (b - a)).toBeGreaterThan(80); expect((w / (b - a)) / (h / (z1 - z0))).toBeCloseTo(1, 1);
+      }
+    }
+  });
+  it('les deux joues du store se lisent de leur côté : le texte va de gauche à droite pour qui les regarde', () => {
+    for (const { l, joues } of Object.values(lancer())) {
+      expect(joues.length).toBe(2);
+      for (const { p, vers, uv } of joues) {
+        const bout = Math.sign(vers[0]);
+        expect(p[0][0] < l / 2 ? -1 : 1).toBe(bout);
+        // la droite de qui regarde ce bout : le large (d croissant) à l'ouest, le mur à l'est
+        expect(Math.sign((p[1][1] - p[0][1]) * -bout)).toBe(1);
+        expect(uv[1][0]).toBeGreaterThan(uv[0][0]);
+      }
+    }
+  });
+});
