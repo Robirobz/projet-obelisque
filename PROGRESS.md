@@ -9285,6 +9285,30 @@ Fermés (relecture de T749). Ni l'un ni l'autre ne pouvait arriver sur une bouti
 - ANNULER pendant `version.txt` ou pendant la liste des caches : plus rien n'est effacé.
 - Paquet du cache long à décoder : `enMain` (texte en main) fait dire « le téléphone a mis trop de temps ».
 - Essais : `teleport-zones`, `teleport-panne`, `recharger` ; 11 tombent sur l'ancien code. Non vérifié : iPhone, réseau faible réel, aucune suite de rendu.
+
+## B1111 : la place libre d'un rebond, sans à-coup (29 déc., builder-gameplay)
+
+- **Causes** : voiture, chaque point essayé parcourait tous les solides du lieu trois fois ; engin, un point dans l'eau était poussé de plus de 2 m, ce qui relançait un parcours complet, et chaque coin dans l'eau cherchait sa sortie à travers tout le bassin.
+- **Fait** : grille des solides passée de `walker.ts` à `shared/world.ts` (`car.ts` ne peut pas importer `walker.ts`, qui le lit à son chargement) ; `enfonce` ne lit que la case, donc aussi le dégagement d'une voiture coincée ; `tient` et `serre` s'arrêtent au premier refus et essaient d'abord le dernier qui a refusé ; `sortirBassin` avance ses seize caps ensemble (même choix).
+- **Idée écartée** : ne garder que les solides à 40 m. Une case de grille en garde environ 60 sur 835.
+- **Mêmes places** : 4 992 vols par les pyramides du Louvre (3 voitures à 12 et 19 m/s, tous les engins, 24 caps, 4 décalages, paquet entier), position et hauteur à chaque pas : 0 bit de différence avec l'ancien code. Une version qui refusait un coin dans l'eau même là où l'on retombe en changeait 5 : retirée.
+- **Temps du pas de retombée** (médiane de 5 rejeux, machine partagée) : voitures 0,59 ms en médiane, 1,79 au pire (la toute première retombée ; 2,24 lors d'un autre passage), 1,47 ensuite ; engins 0,33 et 1,68. Pris une seule fois, à froid, quelques pas montent à 2,9 ms (voiture) et 4,5 ms (quad).
+- **Travail** : lectures de solides au pire 3 734 256 -> 33 815 (voitures), 1 337 579 -> 32 246 (engins).
+- **Essai** : `b1111-retombee-cout.test.mjs` (2), rouges sur l'ancien code.
+- **Page** : 4 507 074 à 4 508 149 octets.
+- **Pas vérifié** : iPhone, tests de rendu, plusieurs téléphones.
+
+## B1125 : repartir du verre, rebondir sans se cabrer (29 déc., builder-gameplay)
+
+- **Causes** : au pied du verre, la margelle arrête la voiture dans les deux sens et la pente la ramène ; dans un coin entre deux bassins, `deloge` la jetait 28 m plus loin en un pas ; l'assiette d'un vol suivait la trajectoire, presque verticale pour un petit rebond ; un arrêt net ramenait la caméra d'un coup.
+- **Fait** : `prise` et `repart` (`car.ts`) : 0,6 s de gaz ou de frein contre un obstacle, sous 3 m/s sur le verre ou coincée au sol à moins de 30 m d'une pyramide, et elle saute (`rebondir`) à la place la plus proche qui a la voie libre devant ou derrière ; `deloge` borné ; `tangageVol` et `tenueK` (`pentes.ts`, voitures et engins) ; `suivreVite` (`tuning.ts`). Seuil de 0,6 m/s sur le verre essayé puis écarté : il laissait glisser 5 à 10 s le long de la margelle.
+- **Balayage** (4 pyramides, 24 caps, 3 décalages, 12 et 19 m/s) : avant, 21 vols sur 217 sur le verre à 7 s (voiture, 12 m/s), dont 3 sans issue avec aucune de 6 commandes ; après, tous repartent, 4,0 s au pire avec la meilleure commande. Plus long pas inexpliqué : 0,23 m en vol, 0,25 m dans les coins. Ces chiffres datent d'avant la dernière borne de `deloge` ; sur le code final, l'essai (12 caps, 2 décalages, 9, 12 et 19 m/s) tient sous 5 s et 0,25 m.
+- **Page** : 4 509 194 à 4 510 233 octets.
+- **Dans le jeu** : cas relevé, avant encore sur le verre au pas 699, après elle saute vers le pas 400 et repart. Voiture 6 : la caméra avance au plus de 0,11 m de plus que la voiture en un pas (0,70 avant). Un envol ordinaire (17 m/s) finit au même point qu'avant.
+- **Engins dans l'eau** : 322 points, chaque engin : 0,153 m au plus en un pas de plus que sa vitesse.
+- **Essais** : 5 cas de plus dans `b1100-retombees`, 2 dans `pentes-jeu`. Avec l'ancien `car.ts` et l'ancienne assiette, rouges : cas relevé, coins (28,28 m), départs, tangage. Les deux cas d'engins gardent un acquis : verts aussi sur l'ancien code.
+- **Reste** : au passage de l'arête de la grande pyramide, la caméra avance de 0,48 m de plus que la voiture en un pas, comme avant.
+- **Pas vérifié** : iPhone, tests de rendu, temps par image, plusieurs téléphones.
 ## T757 (29 déc.) : documents pour les joueurs et les contributeurs
 
 - **README** : jeu présenté au-delà de la place (35 lieux ouverts, groupés par direction), commandes, langues, classement, état honnête. Ni téléportation ni entrée des mondes parallèles. Crédits : 29 paragraphes repris mot pour mot, rangés en volets ; crédit OpenStreetMap visible hors des volets.
