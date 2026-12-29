@@ -66,7 +66,7 @@ Repère du jeu (m) : origine l'obélisque, x vers l'est, y vers le nord. Parent 
 - **Qui dessine quoi** : les deux lieux sont taillés à la même ligne en travers du fleuve, de (1094,65 ; -128,4) à (1113,3 ; -301,5), eau sous le pont du Carrousel, sol à x 1137 (`style.partage`, `commun/partage_quai.py`). L'autre côté est rangé chez `galerie` dans `loin-arts`, `-dos`, `-volumes`, chez `arts` dans `repli*` : chacun s'efface quand l'autre lieu est montré, l'horizon reste entier porte fermée.
 - **Devant l'Infante** : le trottoir est rouvert (boîte d'aire essayée à l'étape 2), la clôture est partie. Treize passants à place fixe ont bougé de 0,9 m au plus (la grille des places suit le coin de l'aire).
 - **Porte est** : fermée par une barrière dessinée à 4,9 m au-delà de (1500 ; -63,6) (`style.fermees`, maillage `fermee-pontneuf`) ; avant, l'aire s'arrêtait sans rien montrer. À remplacer par la vraie porte quand `pontneuf` ouvrira.
-- **Coût** (v6, v7) : 986 064 puis 999 960 octets ; 43 827 puis 42 606 triangles ; 26 puis 34 appels ; textures 14,0 Mio. `galerie` (v9, v10) : 54 382 puis 55 801 triangles, 34 puis 38 appels, 1 575 644 puis 1 590 152 octets, 17,8 Mio.
+- **Coût** (v6, v7) : 986 064 puis 999 960 octets ; 43 827 puis 42 606 triangles ; 26 puis 34 appels ; textures 14,0 Mio. `galerie` (v9, v10) : 54 382 puis 55 803 triangles, 34 puis 38 appels, 1 575 644 puis 1 590 148 octets, 17,8 Mio.
 - **Faible à l'image** : la chaussée passe d'un enrobé lisse (`galerie`) à un pavé net (`arts`) à x 1137 ; les fenêtres du mur d'`arts` sont plus simples que celles de `galerie` ; au-delà de la porte est, le palais n'est qu'un bloc et le quai est vide.
 - Reste : traversées écrites en essais, voisins ; iPhone, nuit, neige et temps d'image non vérifiés.
 
