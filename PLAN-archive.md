@@ -14,6 +14,8 @@ Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la 
 ## Done (one line per merged task, newest first)
 - 29 Dec: T733 to T737b, T756, T759 (PR #335), Grand Prix on the Champs-Élysées: circuit, places, lights, mini-map, DRS, public, flags. Follow-ups: T761 to T765 (B1063 is now T764). Not run: rendering tests (B1064), frame time, iPhone.
 - 29 Dec: T757, README, CONTRIBUTING and `design.md` brought up to date for players and contributors. Not checked: live page, server.
+- T760 (29 Dec, merged PR #338 and #342): loading screen, the street of the drawing is the bar, phrases never cut. Not seen on iPhone or WebKit.
+- 29 Dec: plan sorted on the owner's word (quick read and quick try on his phone, accepted): 36 finished rows out of `PLAN.md`, 26 shortened to what is left; lists at the end of this file. Every row was compared with the code and the docs by reading; no test nor rendering run, server level 15 online confirmed by the owner (H8 closed).
 - 29 Dec: B1111, B1125 (PR #336, reviewed: no regression): no hitch on a bounce, a car always leaves the Louvre glass, no rearing. Left: B1128. Not run: rendering tests, iPhone, several phones.
 - 29 Dec: B1070, B1100, B1101 (PR #330, reviewed: no regression): Louvre view over the closed quay gate, falls into the basins, Magenta corner. Left: B1111, B1125. Not run: rendering tests, iPhone.
 - 29 Dec: T751, the interface in ten languages following the browser (PR #327), then the display and wording fixes of its review (fractions and units in Arabic, menu track names, cut titles, button labels, rules under the buttons). Left: native proofreading, his iPhone, rendering suites not run.
@@ -524,6 +526,17 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 | T733 | Grand Prix on the Champs-Élysées (owner, 28–29 Dec; with T734, T735, T736b, T737b, T756) | done | builder | `jeu.md`. Left: online (B1063), render tests (B1064), frame time, which place fails on his phone |
 | T759 | Grand Prix: DRS button, 232 spectators, two waving flags, « Quitter » (owner, 29 Dec) | done | builder-gameplay | `jeu.md`. DRS within 1 s behind a rival, four zones, not on lap 1. Green flag waves 8 s from the green light, chequered from the leader's last 250 m on; at rest otherwise. Not seen on an iPhone; frame time, `passage.mjs`, `noel.mjs` not run |
 | T757 | README, CONTRIBUTING, `design.md` brought up to date for players and contributors | done | builder | Not checked: live page, server |
+| T733 | Grand Prix on the Champs-Élysées (owner, 28–29 Dec; with T734, T735, T736b, T737b, T756) | done | builder | PR #335. Left: B1063, B1064 |
+| T759 | Grand Prix: DRS button, 232 spectators, two waving flags, « Quitter » (owner, 29 Dec) | done | builder-gameplay | PR #335 |
+| T760 | Loading screen: phrases never cut, the street of the drawing is the bar (owner, 29 Dec) | done | builder-visual | PR #338 |
+| T757 | README, CONTRIBUTING, `design.md` brought up to date for players and contributors | done | builder | PR #334 |
+| T580 | Louvre follow-ups (owner, 27 Dec) | done | builder-visual | PR #318 to #321, #330, #336, #339. Left: B1120, B1121, B1122, `louvre.md` |
+| T731 | Rue d'Amsterdam open again (`havre.md`) | done | builder-visual | PR #315 |
+| T730 | Clichy ground (`clichy.md`) | done | builder-visual | PR #315. Left: B1037, B1038 |
+| T650 | Server beyond 2,000 m (B913): `BORNE_M` 3,500 (positions, climbs), `ZONES_PROTO` 14, the six places at `proto` 14. Server redeployed on 28 Dec. Not run: `multi`, live server | done | builder-gameplay | in the game; server redeployed at level 14 on 28 Dec |
+| T729 | Opéra : B934, B935 (`garnier.md`) | done | | `garnier` v10, `opera` v12, with PR #302. Left: iPhone, frame time | PR #302 |
+| T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | done | orchestrator | deliveries 1 and 2 in the game, follow-ups by T580. Left: `louvre.md` |
+| T558 | **Notables around the square**: Rivoli front, Saint-Florentin done (T506) | done | other session | Rivoli front, Saint-Florentin, embassy, Orsay, dome. Left: B856, B857 |
 | T741 | HD fronts: inside shared by trade, downloaded once (`docs/lieux/devantures-hd.md`) | done | builder-devanture | reviewed |
 | T742 | HD bakery base: second Paulo, `malesherbes` | done | builder-devanture | reviewed |
 | T744 | HD fronts: download asked again after a cut, struggling phone, running player (`docs/lieux/devantures-hd.md`). Left: iPhone | done | builder-gameplay | T741 |
@@ -1721,3 +1734,61 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | B1125 | (B1100) A car could stay trapped on the Louvre glass or between two basins, and reared 50 degrees on a small bounce: it hops free after 0.6 s of throttle or brake (away in 5 s at most), stays near level, no 28 m jump. Not seen on an iPhone | done |
 | B1101 | (B1081) Magenta corner: same façades, `maubeuge4` open or not (`maubeuge3` v15, `maubeuge4` v12; 36 calls, 49,671 triangles). iPhone, night, frame time not verified | done |
 | B1100 | (B1091) A car landing in a Louvre basin jumped up to 3.6 m in one frame: the bounce now follows a flight checked to arrive, pushes in the air are spread over frames, cars and rides. Not seen on an iPhone | done |
+
+## Backlog fermé le 29 déc. (tri du plan, accord du propriétaire)
+
+Raison, puis ancien texte.
+
+| B1010 | settled (`fayette.md`, step 6) | `fayette`: bare corner wall (`angles_arrondis`) |
+| B1011 | merged; the unsearched names (B962) are closed too (`maubeuge.md`) | Shop names of the Maubeuge places: search homonyms, replace the common ones |
+| B949 | merged, used by `peletier` and `fayette` | Glazed office façade, plain ground floors |
+| B1035 | `fayette` rebuilt since as v14, v15, then v16 | `fayette` v13 rebuilt differs (far views): v14 |
+| B297 | T200: the deck shade is computed on people (`ombrePlateau`); already in this archive | A person standing in the 2 m shadow of the concert deck is not shaded: the deck is painted after the people's shadow map, so that the singer on it stays in the sun (T118) |
+| B573 | T270, T280: strollers and seated people; already in this archive | (T192) The garden has no people: `vie.gens` of both zones is empty; strollers on the Grande Allée and people on the chairs round the basin would do most for its life |
+| B441 | T193: people, small furniture and coins fade with distance (`jeu/place-loin.ts`) | (T190) Standby of the square by distance: from the street looking back, the whole square is drawn. Fade out by distance what cannot be read from 150 m (people, small furniture), never a switch at a line; needed before a zone that uses its 40 draw calls (T192) |
+| B547 | T297: coach redrawn (`decor/engins.ts`) | Review of 24 Dec: the coach at the avenue closure is a box with painted windows (with B535). |
+| B444 | T390: still pieces merged by material (`decor/fusion.ts`); that look-back view was not counted again | (T193) 28 draw calls of the square's scenery draw 355 triangles in all (palace, quay and far-ground pieces of under 40 triangles each, seen in the look-back view from the rue Royale): merge them by material; saves the same calls on the square itself |
+| B291 | T163: crossings drawn as sharp ribbons (`decor/peinture.ts`) | T115: the bands of a pedestrian crossing on the dark south-west asphalt read soft and ragged at the game camera (11 cm per texel, paint sharpening of D-2), seen on the T115 captures at (−97, −22); drawing the bands in the ground shader like the large slabs' joints would need a mask channel |
+| B743 | T432: only the pieces in view are sent (`decor/festival.ts`) | `festival-tentacules` and `festival-feux` (35,858 triangles, rewritten each frame) are sent whole: sort their parts by view |
+| B864 | T562: the notables are drawn (`champs.md`); the rest is B865 | (T561) `champs`, first: Grand Palais porch, gilded bridge, Coq gate, Marigny (false block there), Clemenceau, de Gaulle |
+| B6 | T706: leaderboard on the server (`server/leaderboard.ts`) | Lap leaderboard kept on the server |
+| B577 | T280: people sit in the zones (`comportements/assis.ts`) | T270: nobody sits in a zone (no seated pose in the crowd); a seated clip and the packs' benches would give gardens their chairs |
+| B609 | T320: mown lawns with edges and beds; surveyed outlines: B655 | T285: hub lawns beyond x = 600 are flat green planes seen from the garden's east end (`lointain.ts`) |
+| B500 | T232: the drape is gone, tree images with the same frost (`decor/verdure.ts`); read in the code, not looked at | T231, Christmas world: the greenery on the Tuileries wall (`verdureMur`, `lointain.ts`) reads as teal faceted crystals beside the white trees (east side); use the frost tone |
+| B381 | T232: the drape is gone (`decor/verdure.ts`) | After T159: the greenery drapes on the Tuileries wall (`verdureMur`) and the garden masses right behind it keep polygonal outlines at 25 m. A leaf fringe on their outline as for the first tree rows (T88) would soften them; alpha-tested, so to be timed on the wall view (`t111-mur`) first. |
+| B600 | T194: the lanes turn at the Saint-Honoré crossing; the end still visible is B772 | T281: AI lanes stop at y = 302. |
+| B925 | level raised, `ZONES_PROTO` 15, online too (H8) | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level |
+| B914 | T721: a long press on the map teleports (secret gesture); a visible menu would be a new idea | T710: no way to jump to a far place; ask the owner whether a menu "go to" is wanted (2.2 km from `opera`'s gate to the end of rue de Maubeuge) |
+| B1128 | PR #339; accepted by the owner. Cars still hop about 23 m | (review of PR #336) Hop off the Louvre glass, follow-up: wiring tested through the game's step; the 0.6 s is continuous; 2 s of patience when steering would free the car; search spread over steps (4.8 to 1.8 ms at worst); unneeded hops 55 of 159 to 37 of 139; motorbike hop median 20 to 11 m. Cars still hop about 23 m: basins on all sides, no nearer place. Camera setback restarts when changing car. Left: post-merge review; not verified: iPhone, rendering tests |
+| H8 | the owner confirms the online server is at level 15 (29 Dec); `ab` run not done | `garnier` online needs server level 15: redeploy Render if not done since 28 Dec (not verified). `ab` run on Louvre, Malesherbes, Pépinière, Mathurins, Vignon? |
+| H7 | tried by the owner on his phone | The game publishes itself at https://guillim.github.io/projet-obelisque/ (live since 23 Dec): try it on his iPhone. The card on his blog's `/about` opens that address |
+| rue:maubeuge | six places in the game, 100 % (`maubeuge.md`) | rue:maubeuge (La Fayette → viaduc) ; `claude/charming-gauss-d1gxvh` ; 100 % ; `opera` → `fayette` (411 ; 1128) → `peletier` (623 ; 1356) → `maubeuge1` (741 ; 1598) → `maubeuge2` (884 ; 1920) → `maubeuge3` (1096 ; 2220) → `maubeuge4` (1355 ; 2559) : tous faits ; `haussmann` |
+
+## Lignes raccourcies le 29 déc. (ancien texte ; le reste à faire est dans `PLAN.md`)
+
+| B443 | T191: rue Royale look still to do (façades, windows, church, trees, kiosks, steps, night sheet) |
+| B445 | T193: from a zone, cull the square outside the gate's sight corridor (104 to 115 calls looking back) (full text: `PLAN-archive.md`) |
+| B321 | Driver's bust and car cabin (T128, T177): sleeves and jacket colour, head top, legs, AI driver out at first bat hit, SUV wheel, race suit |
+| B542 | Night left-overs of T255: lamps do not light `t48-relief` nor the kerbs and shine through columns; lit windows pale from 30 to 60 m; far blocks and west gardens too light. Whole text in `PLAN-archive.md` |
+| B237 | Crowd hair is still a helmet beside a full person (PROGRESS T96). T97 dropped by the owner (23 Dec); code kept on `origin/t97-cheveux-foule` (562efb25), not merged. |
+| B549 | (T191, T196) The finished street's five textures are uploaded one per build step; since T192 each waits for a frame without `envoi`, 120 frames at most: never timed on the default page with the 0.99 MB pack. Measure `zones.mjs --parts=defaut` (owner's yes needed), then maybe upload in bands like the packs (also B442) |
+| B386 | `check --fast` under 1 min: computation, imports, shards (full text: `PLAN-archive.md`) |
+| B575 | Found in T260, tree part done by T271 (narrow copies): windows in relief north of the crossing (after B580) |
+| B702 | Scenery look of 25 Dec, the rest: blind gables; leaf bits in the sky, rue Royale planes |
+| B901 | (T570) `caches.py` for other full packs (`champs` done) |
+| B14 | (T119: add each clip with the feature that plays it) The pack also has `Consume`, `Interact`, `PickUp_Table`, `Sitting_*`, `Idle_TalkingPhone_Loop` (B4) and `Driving_Loop` (driver visible in the car, B19). Add them to `CLIPS` in `tools/anim/retarget.py`, about 3 to 6 KB each |
+| B25 | Details of the real square not built or approximate: furniture, signs, kerbs, event layer; list (full text: `PLAN-archive.md`) |
+| B117 | T46 follow-up: sharp specks (butts, caps, leaves, grit) and hairline cracks near the camera need about 20 scalar operations per ground pixel (one speck per 1.2 × 0.6 m cell, from the slab hash). Also terraces and lawn shade. Detail: `PLAN-archive.md` |
+| B163 | People pack (T74 review, point 5; hair and skin part done in T100): h3 still has no hair variant and f1 keeps light streaks at the temple under a dark tint; the frame-by-frame look at the level switches (13 m, 30 m), at the swap in view beyond 22 m and at car entry and exit with pack models is not done |
+| B530 | T250: west rows of the garden, alpha-tested layers reach 0.44; crowns between 3.3 and 5 m still turn with the camera. Detail: `PLAN-archive.md` |
+| B712 | Caméra à pied sans collision (T361) |
+| B716 | T363 : avant un lieu au sud, découper le lointain rive gauche (`lointain-ville`, `t210-massifs`) en pièces remplaçables |
+| B748 | T402 : `haussmann` à 40 appels sur 40 et 97 % des triangles : réunir des feuilles de peinture avant tout ajout |
+| B857 | (T555) Then the rank 2 ones marked B857 in `tools/lieux/*/notables.json`: belfry, theatres, statues |
+| B248 | Climbing online (review of T56b): a relayed short step-over is cut (`client/src/jeu/escalade.ts`, `onGrimpe`), the server does not limit end messages (`server/index.ts`, `grimpe`), heights above 2.3 m are refused (night cube), a relayed run loses its speed (T246); `multi` never run with climbing. Detail: `PLAN-archive.md` |
+| B634 | T301: no sitting on the square's bus shelter benches nor the garden's low armchairs (baked, no position in the pack): add rows to `SIEGES_PLACE`, pack positions for the armchairs |
+| B635 | T301: the pack does not say which garden bench is stone (no backrest): the rule treats all as backed (no climbing from behind); record it at the next pack rebuild |
+| B668 | T321: stairwell: nobody walks down; snow to the bottom. Red night walls and dotted lid fixed 25 Dec, not reviewed |
+| B676 | T325: parked scooters and motorbikes in the rue Royale (placed by the zone's pack; `DEUX_ROUES` and `decor/deux-roues.ts` are square only) |
+| B1028 | `havre`→`amsterdam`: far façades at 7–14 m; `pepiniere-sol` (-154 ; 1162): not seen |
+| T611–T695 (not T650–T656), T700–T705 | **Champs-Élysées jusqu'à l'Étoile** : en jeu, serveur redéployé le 28 déc. La suite, dans l'ordre : `docs/lieux/champs-reste.md` ; à faire : T612, T615 | todo | | |

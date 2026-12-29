@@ -9519,3 +9519,13 @@ Deux demandes de fusion portaient chacune un `vignon-v14.txt` différent : coupe
 - Vu en jeu (rendu logiciel, session à plusieurs simulée dans la page, sur la grille) : livrée rouge en place 0, puis noms lisibles au-dessus des deux autres humains devant moi ; ceux de derrière sont cachés. Lieux du circuit non chargés dans cette sonde.
 - Non vérifié : course réelle entre deux téléphones, iPhone, appels de dessin et temps d'image (aucun essai de rendu), test « multi ».
 - Merge with the online race (T764, B1133): `gp-enligne.ts` and its test import `piloter` from `gp-pilote`; `gp-pilotes` added to layer 2 (it failed `jeu-domaines` on the base). `SILENCE_S` 0.45 to 0.6: on the slow-network test the faster driver runs near the barrier, the 0.46 s old packet triggered the takeover and the view jumped 2.14 m in one step (0.61 m after).
+## T766 : essais d'une PR plus courts (29 déc.)
+
+Propriétaire : « réduire le temps à moins de 2 minutes, si c'est possible » ; étapes retenues : construction en même temps que les essais et lots mieux répartis, puis seuls les essais concernés sur une PR. Découper les longs fichiers : écarté.
+
+- **Fait** : sept lots ; travail « construction » à part ; « Vérifications » n'est plus qu'une barrière ; `client/test/selection.mjs` et `check --selection=HEAD^1` sur les PR ; `durees-essais.json` remesuré (passage 52503892040 : 5658 s, plus long fichier `la-haut` 214 s).
+- **Durées** : avant, 6 min 49 mesurées sur ce passage (lots de 218 à 355 s, puis 28 s). Après, prévu et non mesuré : ≈ 4 min 05 quand tout tourne (le plus long fichier, plus ≈ 30 s), ≈ 1 min pour des documents seuls. Sous 2 min n'est pas atteignable quand du code change presque partout.
+- **Rejeu** des 40 dernières PR fusionnées : 25 « tout » (16 suppression ou renommage, 4 plus de 80 %, 5 fichiers de configuration), 7 documents seuls, 8 sous 2 min, médiane prévue 244 s.
+- **Vérité observée** : 342 essais lancés un à un sous `strace`, 46 826 lectures de fichiers suivis : après correction (motifs `**/` et `{a,b}`, dossier du fichier lui-même, fichiers nommés dans un JSON, `../nom.json`), aucune absente du graphe. Les essais de plus de 30 s n'ont pas été tracés.
+- **Passages rouges** : 22 passages de PR en échec, 36 essais rouges, 35 auraient été retenus. Le 36e (`file-joueur`, passage 51900290997) est un dépassement de délai de 60 s sur une PR qui ne changeait que du décor.
+- **Restes** : la limite de 20 travaux simultanés du compte gratuit n'est pas vérifiée (documentation GitHub inaccessible d'ici). Piste si le propriétaire veut mieux : ne plus traiter comme une suppression un paquet de lieu renuméroté (16 PR sur 40), et couper `la-haut`, `t573`, `t550-portes`, `t352` (150 à 214 s).
