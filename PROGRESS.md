@@ -9043,3 +9043,14 @@ Détail dans `docs/lieux/maubeuge3.md` (« B1082 »).
 - **Piège** : le GPS d'une photo à 360° se trompe de 2 à 3 m. Recaler les objets lus sur la bordure du plan de voirie avant de les poser ; `p_feux` ne refuse pas la chaussée, un feu y était tombé.
 - **Piège** : deux lieux qui se montrent l'un l'autre (`maubeuge3`, `maubeuge4`) ne se bâtissent pas à une version neuve : copier l'ancien paquet sous le nouveau numéro, puis rebâtir en alternance jusqu'à ce que rien ne change.
 - **Essai** : `b1082.test.mjs` (4), rouges sur le paquet v13.
+
+## B1100 : retombée dans un bassin sans saut (29 déc., builder-gameplay)
+
+- **Cause** : le rebond visait une place libre sans regarder le vol. Au pied d'une pyramide, il touchait la face au pas suivant : trois rebonds perdus en 0,05 s, puis la poussée du sol jetait la voiture dehors d'un coup (3,59 m de trop dans le cas relevé).
+- **Rebond** (`volLibre`, `shared/pentes.ts`) : le vol est essayé tous les 30 cm avant de partir, au-dessus de la surface (sinon plus haut, quatre essais) et hors des obstacles (sinon un autre cap). Chaque rebond de suite monte plus haut. Un seul a suffi dans tous les vols essayés.
+- **Autre saut trouvé** : tombé au milieu d'un objet haut (vers 5,2 m), le corps en était jeté d'un pas, jusqu'à 1,16 m (voiture) et 0,64 m (vélo). `etale` borne la poussée à 0,15 m par pas de plus que la vitesse : voitures en vol, engins toujours.
+- **Mesures** (déplacement d'un pas moins la vitesse, au Louvre) : 3 360 vols de voitures et moto, au pire 1,16 m avant, 0,18 m après, 3 rebonds de suite avant, 1 après ; environ 2 700 vols d'engins, 0,64 m avant, 0,20 m après.
+- **Essayé et retiré** : étaler aussi la poussée du sol quand les rebonds sont épuisés. Dans un coin de bassin, l'avant et l'arrière se repoussaient sans fin et la voiture restait coincée. Reste donc la limite écrite dans `voitures.md`.
+- **Coût** : trouver la place libre prend 43 ms en médiane (39 avant) sur la machine d'essai, au pas de la retombée seulement (B1110). Page : 4 353 439 à 4 354 325 octets.
+- **Essai** : `b1100-retombees.test.mjs` (3), tous rouges sur l'ancien code.
+- **Pas vérifié** : iPhone, tests de rendu, plusieurs téléphones ; le nez des engins dans la haie des Tuileries n'est pas changé.
