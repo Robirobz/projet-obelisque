@@ -9727,3 +9727,10 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Trouvé en photographiant : étoffes ouvertes bâties à l'envers (rideau et vêtements de face invisibles) ; étagère de côté tournée vers le mur ; tissu à fleurs étiré en traînées, car la hauteur d'une bande est la lumière (remplacé par des rayures) ; cravate coupée et robe trouée là où la poitrine dépasse un plan droit ; manches à gigot ; piles ouvertes sur le côté.
 - Budget : la première démonstration large faisait 5 639 triangles dedans ; mannequins allégés (faces cachées, bras à cinq pans), puis moins de pièces : 4 481. Étroite 2 774. Avec le dehors neutre : 4 927 et 3 124 ; 3,29 Mio ; adresse 40 088 et 32 076 octets.
 - Passé : tsc, `docs.mjs`, t736, t737, t741, t758, t776. Non fait : essais de rendu, vitest entier, façade au soleil, photo d'une boutique à part, iPhone.
+## T778 : l'intérieur partagé des cafés et salons de thé (29 déc.)
+
+- `tools/lieux/commun/metier_cafe.py` ; pièces, emploi et défauts : `docs/lieux/devantures-hd.md`, « Le café et le salon de thé ». Repris du restaurant par import, sans le changer : chaise de bois courbé, machine, tireuse, bouteilles.
+- Première version trop lourde : 13 326 triangles, 456 472 octets, 7 733 triangles dedans pour la boutique large. Ramenée à 10 341 et 390 428 par moins de facettes et sans l'intérieur des tasses empilées ; la boutique large a perdu une étagère, une plante et un abat-jour, son mur est peint à la place.
+- Banc, trois manches, plus une galerie à 1 m des pièces absentes des démonstrations (script jetable). Corrigé : percolateur en « robot » (cuivre rose, deux cadrans), coins carrés de la pendule, cannelures invisibles du comptoir remplacées par des panneaux à filet de laiton, jour sous le comptoir, lampe devant le titre de la carte, velours trop orange.
+- Les taches sombres des murs vues à travers la glace sont le reflet peint de la vitre (`voiles`, commun) : la lumière cuite du mur, relevée sommet par sommet, y est lisse.
+- Étroite : 4 675 triangles (4 325 dedans) ; large : 4 966 (4 500 dedans). Aucun essai de rendu lancé.
