@@ -9538,3 +9538,13 @@ Propriétaire : « réduire le temps à moins de 2 minutes, si c'est possible »
 - Record : tour chronométré en secondes conduites (le saut d'horloge de `caler` faisait un `trou`) ; relecture bornée en latéral (156 m/s²) et en mètres au-dessus de 57,1 m/s (171 m par tour). Mesuré : un tracé forgé à 57 m/s au milieu (67,0 s) ou 60 m/s à la corde (62,9 s) passe encore.
 - Chaque correctif retiré à son tour fait rougir les tests (serveur 6, session 7, chrono 2, relecture 3).
 - Non fait : suite navigateur, `multi`, essai sur iPhone ; serveur à redéployer.
+
+## B1138 (29 déc.) : de gros dépassements dans les larges du Grand Prix (branche `claude/epic-carson-ct45j9-b1138`)
+
+- **Ce qui empêchait :** à voitures égales, sans écart de vitesse hors DRS, on ne revient pas sur celui qu'on suit ; la conduite seule retouchée donnait 1,5 passage par course dans les larges. La piste n'y est pour rien.
+- **Aspiration (`shared/drs.ts`, calculée dans `stepDrs`, qui reçoit désormais les voitures) :** 2 à 45 m derrière, à moins de 2,6 m de côté, les deux au-delà de 20 m/s : +8 % de pointe, +25 % de reprise, traînée ÷ 2, fondus à chaque borne. Vaut pour le joueur.
+- **Conduite (`shared/gp-pilote.ts`) :** rétrécissement anticipé sur 90 m ; côte à côte sans place, celui de derrière roule 4 m/s de moins que l'autre ; marge de côté de 2 cm par m/s. L'aspiration seule : 24 chocs par course contre 3,5 avec cette conduite.
+- **Mesures (24 grilles, simulation, marge de 3 m sur les changements de place), avant → après, par course :** larges et 90 m suivants 0,9 (0 à 3) → 6,2 (1 à 14) ; total 19,2 → 36,1 ; chocs > 3 m/s 6,5 → 3,5 ; > 8 m/s 0,2 → 0,2 ; murets 1,5 → 2,2 ; meilleurs tours 98,4–111,3 → 98,3–111,3 s ; personne bloqué.
+- **Réglage écarté :** lever de 6 m/s au lieu de 4 rendait l'estime en ligne saccadée (pas le plus irrégulier 1,68 m à 250 ms pour 1,2 permis) ; à 4 : 0,58 m.
+- **Essais :** `gp-depassements.test.ts`, rouge sans l'aspiration (2 passages sur 8 demandés) et avec l'ancienne conduite (73 chocs pour 20 permis).
+- **Non fait :** regard dans le jeu (« pas d'essai navigateur », orchestrateur), vitest entier, essais de rendu, iPhone.

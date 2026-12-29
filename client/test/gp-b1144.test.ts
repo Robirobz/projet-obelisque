@@ -74,7 +74,7 @@ describe('B1144 : les tours honnêtes passent', () => {
           inp.handbrake = (i + k * 97) % 700 < 12; gaz[k] = inp.throttle; frein[k] = inp.brake; stepCar(autos[k], inp, f1, DT);
         }
         for (let a = 0; a < 8; a++) for (let b = a + 1; b < 8; b++) collideCars(autos[a], autos[b], F1_CAR);
-        stepCourse(c, autos, DT); stepDrs(drs, c, gaz, frein, DT);
+        stepCourse(c, autos, DT); stepDrs(drs, c, autos, gaz, frein, DT);
         if (c.ph === 'feux') continue;
         for (let k = 0; k < 8; k++) {
           if (tour[k] >= TOURS) continue;

@@ -299,7 +299,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1078 | (T710) `havre` v21 and `haussmann` v21: rebuilding them with unchanged tools gives another pack (neighbour views and some posts older than the tools; `haussmann` also has `opera` v14 to pick up): rebuild both with `--tours`, bump, compare | todo |
 | B1112 | (B1101) Loose leaf tufts, small trees: shared model, 19 packs | todo |
 | B1113 | (B1101) Façade piece drawn twice, 8 cm apart, `maubeuge3` (-58; 417) | todo |
-| B1138 | (T763) AI racers pass 0 to 2 times a race in the three wide stretches: too few | doing |
+| B1138 | (T763) AI racers pass 0 to 2 times a race in the three wide stretches: too few | review | Slipstream (new rule, player too) and AI driving. 24 grids, simulated: wide 0.9 → 6.2 passes a race, all 19 → 36, contacts 6.5 → 3.5. `jeu.md`. Not seen in game |
 | B1140 | (T764) Online: racers also stand, with their name, by the cabin | doing |
 | B1085 | (T738) Ouvrir `paix` : raccord avec `vendome` (`docs/lieux/paix.md`), bras Capucines/Casanova et hôtels d'angle | todo |
 | B1064 | (T733) browser test of it | todo |
