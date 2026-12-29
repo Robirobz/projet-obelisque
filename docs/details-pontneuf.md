@@ -1,6 +1,6 @@
-# Pont-Neuf (`pontneuf`, T824) : relevé et brouillon
+# Pont-Neuf (`pontneuf`, T824) : relevé et étape 1
 
-Quai du Louvre après le pont des Arts, Pont Neuf, statue d'Henri IV, square du Vert-Galant, place Dauphine. Brouillon `horsJeu`, non relu à l'écran. Coordonnées du jeu (obélisque, x est, y nord, tourné de 25,8°). Sauf mention, mesuré sur OSM (29 déc. 2026) à environ 1 m ; **supposé** = de mémoire ou estimé.
+Quai du Louvre après le pont des Arts, Pont Neuf, statue d'Henri IV, square du Vert-Galant, place Dauphine. `horsJeu` ; étape 1 faite (volumes, lumière, sol), relue sur six vues. Coordonnées du jeu (obélisque, x est, y nord, tourné de 25,8°). Sauf mention, mesuré sur OSM (29 déc. 2026) à environ 1 m ; **supposé** = de mémoire ou estimé.
 
 ## Portes et aire
 - Ouest, vers `arts` : (1500, -63), normale (0,968 ; 0,250), chaussée du quai du Louvre (bordures y -74,6 et -50,4 à x 1500).
@@ -11,16 +11,17 @@ Quai du Louvre après le pont des Arts, Pont Neuf, statue d'Henri IV, square du 
 | Élément | Mesure |
 |---|---|
 | Quai | axe (1500,-63) (1580,-46) (1660,-33) (1748,-18) ; chaussée 16 à 18 m ; parapet côté Seine y -52 à -38 ; quai bas en dessous |
-| Grand bras | y -30 à -182 (~150 m) ; contour ~23 m demi-lunes comprises, chaussée 11,4 m ; axe penché ~2,5° |
-| Petit bras | y -225 à -308 (~83 m) ; chaussée 11 m |
-| Demi-lunes | saillie ~3,5 m, pas ~22,5 m ; 6 par côté (grand bras, 7 arches), 4 (petit bras, 5 arches) |
-| Pont entier | ~238 m, large ~21 m, ~381 mascarons : **supposé** |
+| Grand bras (nord) | 154 m, sept arches de 16,40 à 19,40 m d'ouverture (W) ; axe penché ~2,5°, contour OSM 22,7 m hors demi-lunes ; dessiné : 16,6 à 19,3 m entre piles |
+| Petit bras (sud) | 78 m, cinq arches de 9 à 16,70 m (W) ; contour OSM 23,1 m ; dessiné : 13,5 à 15,3 m pour les trois du milieu, les deux des culées coupées par le quai |
+| Demi-lunes | saillie ~2,5 m sur OSM, 2,8 dessinée ; 6 par côté au grand bras, 4 au petit ; les deux côtés d'une pile sont décalés de 3 à 5 m |
+| Pont entier | 238 m ; 20,50 m de large : chaussée 11,50 et deux trottoirs de 4,50 (W) ; l'emprise OSM, plus large, gagne en plan (23,0 et 22,6 m dessinés) ; 381 mascarons (W) |
 | Candélabres | noirs, lanterne unique, sur les demi-lunes et parapets ; ~5 m **supposé** (154 lampadaires OSM dans le cadre) |
 | Statue | (1714,5, -201), emprise 5 × 2 m ; bronze de F.-F. Lemot ; socle blanc ~7 m, ensemble ~14 m **supposés** |
 | Terrasse | x 1701 à 1729, y -222 à -182, murée ; deux volées de 33 marches à x 1703 |
-| Square | x 1603 à 1691, y -212 à -184 (~88 × 28 m) ; deux pelouses x 1624 à 1684 ; 24 arbres OSM (tilleuls 6, marronniers 4, charmes 2, arbres de Judée 2...) ; ~7 m sous le pont **supposé** |
-| Place Dauphine | triangle sablé x 1798 à 1881, base ~50 m à l'est ; 43 marronniers ; entrée ~6 m entre x 1764 et 1778 (102 × 67 m hors tout, Wikipédia fr) |
+| Square | x 1603 à 1691, y -212 à -184 (~88 × 28 m) ; deux pelouses x 1624 à 1684 ; 24 arbres OSM (tilleuls 6, marronniers 4, charmes 2, arbres de Judée 2...) ; 1 642 m² (W) ; dessiné à -4,85 m, d'après les 33 marches |
+| Place Dauphine | triangle sablé x 1798 à 1881, base ~50 m à l'est ; 43 marronniers ; entrée ~6 m entre x 1764 et 1778 (102 × 67 m hors tout, W) |
 | Façades Dauphine | sud : égout 19 à 25,5 m, 5 à 7 niveaux ; nord : 16 à 20,5 m |
+| Statue dessinée | socle 5,6 m et cavalier 5,6 m, **supposés** ; grille et solide 14,3 × 12,4 m |
 | Eau | jeu : -6,5 m (comme `decor/sud.ts`, x > 110) |
 
 ## Teintes (lues sur photos, **supposées** au rendu)
@@ -31,10 +32,16 @@ Pierre du pont et du quai : beige clair grisé. Pavés du pont et de la place : 
 
 Choix par défaut de l'orchestrateur, non décisions du propriétaire : ne pas dessiner « Hautes Herbes » (T823) ni le monument à Jean-Paul II (T826), sans doute protégés ; « Souvenirs de la Cité » pour le nom douteux.
 
-## Reste à dessiner à la main
-Seine, murs et quais bas (reprendre `tools/lieux/commun/quais.py`), parapets, arches, demi-lunes, mascarons, candélabres, statue et socle (**aucun solide aujourd'hui, on la traverse**), escaliers, sol et bancs de la place Dauphine, deux pavillons brique et pierre, horizon (Institut, rive gauche, Samaritaine). Le brouillon peint du sol à la place de l'eau et n'a ni pont ni quais.
+## État après l'étape 1 (29 déc., paquet v3)
+- **Dessiné** : la Seine, quais et parapets, les deux bras avec arches, avant-becs, voûtes et vingt demi-lunes où l'on entre (`commun/pont_pierre.py`), le terre-plein, la statue en volume sur son socle dans sa grille (`commun/cavalier.py`), les deux escaliers et le square en contrebas (ni bancs ni arbres), la place Dauphine sablée, ses maisons et leurs combles en volumes percés de baies plates, l'horizon.
+- **Praticable** : le quai, les deux bras (le petit jusqu'à y -302), le terre-plein, la place et sa rue d'entrée, en 52 boîtes. Le parapet arrête au-dessus du square, des escaliers et de l'eau ; la grille arrête devant la statue (`t824`).
+- **Eau** : `z-seine` (`docs/lieux/fiche.md`, « Fleuve »), pas `t38-seine`, qui verdit passé x 110.
+- **Budget** : 31 822 triangles au pire, 16 appels, 4,3 Mio de textures.
+- **Faible à l'image** : façades nues, rez-de-chaussée aveugles, brique et pierre unies ; pavés en éventail trop grands ; quai nu sans arbres ; bout de l'île vide ; du quai, le pont se lit petit, derrière les voitures garées.
+- **Reste** : façades et deux pavillons d'entrée, commerces, 381 mascarons, candélabres du pont, statue détaillée, arbres du quai, du square et de la place, bancs. Au raccord : l'horizon double celui d'`arts` (Louvre, Institut) ; la passerelle des Arts n'est pas dessinée d'ici ; la porte est s'écrit dans la fiche d'`orfevres`.
 
 ## Sources
+- **W** : Wikipédia en français, « Pont Neuf », « Place Dauphine » et « Square du Vert-Galant » (lues le 29 déc. 2026, faits seulement).
 - OSM (ODbL) par `lieu.py --releve` ; OpenCities ; BD TOPO (58 bâtiments, 42 rapprochés).
 - Panoramax : d8b258f5-3de7-4bf4-8397-6da4eba867fd et bdd2812c-a415-4838-9ea7-ae157810a334 (pont, statue, pavillons, 1er juil. 2025), 3ef9707b-c444-4227-9e72-594560e3a205 (Dauphine, 1er juil. 2025), 8eaf610b-1ba5-41b1-815f-2bc667f6100f (28 juin 2026 : **installation temporaire bâchée sur le pont**, à ne pas dessiner), bb4b59b8-fed7-4793-a741-93075d4df658 (Saint-Germain-l'Auxerrois, 8 mai 2025), 2b68ef4e-ab24-4c58-a22c-5e8ca74d50d0 (quai des Orfèvres, 25 juil. 2025 : chantier avec bâches publicitaires).
 - Place du pont : nom OSM officiel « Place du Pont-Neuf - Christo et Jeanne-Claude ».

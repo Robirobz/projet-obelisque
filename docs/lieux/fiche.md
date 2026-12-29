@@ -178,15 +178,29 @@ Restés dans leur lieu (propres à lui, ou mêlés à ses tirages) : église, se
 
 ## Fleuve (T822) : quais, eau et ponts d'un brouillon
 
-`style.fleuve` (`commun/fleuve.py`, essayé sur `arts` seulement), en mètres du jeu ; sans la clé, `brouillon.py` ne change rien. Il remplace les maisons, fronts et commerces du brouillon. Aucun programme nouveau : eau `t38-seine`, pierre `t111-quai` avec ses joints (`aLocal`), le reste versé dans les blocs du brouillon.
+`style.fleuve` (`commun/fleuve.py`, `arts` et `pontneuf`), en mètres du jeu ; sans la clé, `brouillon.py` ne change rien. Il remplace les maisons, fronts et commerces du brouillon. Aucun programme nouveau : eau `z-seine` (T824), pierre `t111-quai` avec ses joints (`aLocal`), le reste versé dans les blocs du brouillon.
 
 | Clé | Contenu |
 |---|---|
-| `terre` | `bord` : la ligne du parapet, où le sol s'arrête ; `fond` au besoin |
+| `terre` | `bord` : la ligne du parapet, où le sol s'arrête ; `fond` au besoin. Ou `contour` (T824) : toute la terre en un tour fermé, le fleuve à droite, fait de `{"bord"}` nus, de `{"mur", "pied"}` à parapet et des rives d'un pont `{"pont": i, "cote": "g"/"d"}` ; une île tient alors à la même feuille de sol |
 | `eau` | [[x0, x1, y nord en x0, en x1, y sud en x0, en x1], …] |
-| `rives` | [{ `murs` [{ `ligne`, `solide`, `garde` }] : mur de quai et parapet ; `quai_bas` [{ `mur`, `bord` }] : quai bas entre ces deux lignes }] |
+| `rives` | [{ `murs` [{ `ligne`, `solide`, `garde` }] : mur de quai et parapet (`dos` : sa face côté terre aussi, au-dessus d'une trémie) ; `quai_bas` [{ `mur`, `bord` }] : quai bas entre ces deux lignes }] |
 | `escaliers`, `sols` | [haut, bas, largeur, marches] ; { `poly`, `z`, `teinte`, `pas`, `bordure` } |
-| `masses`, `rangees`, `domes`, `grilles` | volumes nus à comble et baies plates, files de maisons, coupole, grille |
+| `masses`, `rangees`, `domes`, `grilles` | volumes nus à comble et baies plates (`rez` : teinte d'un rez-de-chaussée de pierre percé), files de maisons, coupole, grille |
 | `ponts`, `ponts_loin` | { `axe`, `large`, `arcs`, `travees`, `lampes` } : pont métallique praticable à garde-corps solide ; silhouette de pont de pierre |
+| `ponts_pierre` | { `axe`, `large`, `debut`, `fin`, `piles`, `pile`, `demi_lune`, `bec`, `naissance`, `clef`, `culee` } : pont de pierre où l'on marche et roule, clés en tête de `commun/pont_pierre.py` ; son tablier est le sol ordinaire du lieu |
+| `cavaliers` | { `centre`, `cap`, `emprise`, `socle`, `enclos` } : statue équestre en volume et son solide ; `enclos` [demi-côtés] quand une grille l'entoure (`commun/cavalier.py`) |
+| `sable` | polygones de sol sablé dans une rue de pierre |
+
+**L'eau (T824).** `t38-seine` ne lit que la position : passé x 110 elle tourne à l'olive, sa houle s'éteint au loin et, au ras, elle renvoie une berge olive ; vue d'un parapet, un pré. Rien dans la géométrie n'y peut, et y toucher changerait la Concorde. `z-seine` recolore `eau-bassin`, déjà liée par la place. Un lieu déjà bâti la prend à sa prochaine reconstruction.
+
+`style.facade_seine` (`commun/facade_seine.py`, avec `fleuve`) : les fronts du Louvre côté Seine et de la rive d'en face, sur l'atlas `rue` ; deux maillages, `<nom>-mur` et `<nom>-mur-dos`. Points en mètres du jeu, le dehors à droite de la marche.
+
+| Clé | Contenu |
+|---|---|
+| `galerie` | [{ `ligne`, `relief` (1 : fenêtres en creux) }], comme le lieu `galerie` |
+| `pavillons`, `carree` | [ligne de quatre points] ; { `ligne`, `fronton` : rang du front qui le porte } |
+| `grilles` | [{ `ligne`, `pas`, `haut`, `bahut` }] : barreaux à pointe dorée, solides `zone-grille` |
+| `maisons` | [{ `ligne`, `egout` [bas, haut] }] : maisons de loin, sans creux ni solide utile |
 
 Avec elle : `une_page` (une seule page de textures de sol). L'aire doit frôler le parapet à moins de 1,2 m (`marche-mur-invisible`) ; des boîtes tournées se recouvrent d'au moins 1,5 m.

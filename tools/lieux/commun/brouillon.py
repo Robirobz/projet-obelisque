@@ -601,6 +601,8 @@ class Brouillon:
         Fe.rgb += (np.asarray(self.st.get('herbe', HERBE), float)[None, None, :] * raies[..., None] - Fe.rgb) * q[..., None]; Fe.masque[herbe] = (0, 0, 255, 0)
         if not rue_:
             pl = np.clip(q + gris(L(p.bati | p.eau), 1.0), 0, 1); Fe.peindre(np.clip(gris(pl, 2.2) * 2.2, 0, 1) * (1 - pl) * sable, (158, 146, 120), 0.45)
+        for q in self.st['fleuve'].get('sable', []) if self.FL else ():           # T824 : terre-plein sablé dans une rue de pierre
+            m = L(p.masque([[self.FL.l(v) for v in q]])) & ~ch; Fe.rgb[m] = GRAVIER; Fe.masque[m] = (0, 0, GRAIN_SABLE, 0)
         fl = Fe.part(p.fleurs)
         Fe.peindre(fl, (88, 112, 62)); Fe.masque[fl > 0.5] = (0, 0, 255, 0)
         Fe.rgb[L(p.eau)] = (40, 58, 50)
@@ -1103,6 +1105,7 @@ class Brouillon:
             self.FL = fleuve.Fleuve(self, self.st['fleuve']); self.BO = None; self.commerces = []; self.fronts, self.G_ = {}, []
         self.voirie()
         if self.FL: self.FL.batir()
+        if 'facade_seine' in self.st: import facade_seine; self.FS = facade_seine.Seine(self, self.st['facade_seine'])      # T822 : palais, grille et maisons d'un bord de Seine
         if 'profil' in self.st:                                                    # T651 : files, piste et couloir à la place des tirets de l'axe
             self.profil = PR.Profil(self.p, self.st['profil'], self.passages); self.traits = [t for t in self.traits if t[3] or not self.profil.dans(*t[0])]
         if self.st.get('repli') == 'madeleine':
@@ -1250,7 +1253,8 @@ class Brouillon:
             axe, long = ('x', self.p.x1 - self.p.x0) if self.s['nx'] else ('y', self.p.y1 - self.p.y0); o = self.p.x0 if axe == 'x' else self.p.y0; reste = m; nb = nb or self.st.get('blocs', 3 if long > 300 else 2)
             for i in range(1, nb): a, reste = trancher(reste, axe, o + long * i / nb); mailles.append(dict(nom='%s-%s%d' % (nom, base, i), mat=mat, m=a, **k)) if a.tri() else None
             if reste.tri(): mailles.append(dict(nom='%s-%s%d' % (nom, base, nb), mat=mat, m=reste, **k))
-        if self.FL: mailles += self.FL.mailles(nom)
+        if 'facade_seine' in self.st: a, b, c = self.FS.rendre(nom); mailles += a; textures += b; mats += c      # T822
+        if self.FL: mailles += self.FL.mailles(nom); mats += self.FL.mats()
         elif self.jeu == 'pierre': mailles += self.FA.mailles(nom, (self.p.y0 + self.st.get('rangees_jusqu', self.p.y1)) / 2) if self.fronts and self.st.get('blocs') != 1 else self.FA.mailles(nom); textures += self.FA.textures(); mats += self.FA.mats()
         else:
             couper(self.T, 'pierre', 'vcFlatP'); couper(self.G, 'feuillage', 'z-ajoure')
