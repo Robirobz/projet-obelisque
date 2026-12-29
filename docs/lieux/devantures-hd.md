@@ -79,7 +79,7 @@ Précisions du contrat, posées par le moteur :
 L'atlas du métier porte déjà lampes et ombres ; la matière éclairée du jeu n'y ajoutait que le ciel, sur sept lectures de texture par pixel (compté dans le code, pas mesuré). `zones/pres-lumiere.ts` calcule ce gain une fois, par sommet, à l'arrivée ; la salle se dessine ensuite avec une lecture. Mêmes triangles, même atlas, mêmes paquets. **L'image n'est pas identique** : à la relecture, au plus 15 sur 255 et 1,7 en moyenne sur le gros plan de Land&Donkeys, et jusqu'à 80 sur les tiges en laiton, dont le reflet ne suit plus l'œil (mesures plus bas).
 
 - **Quand** : intérieur partagé d'un métier (son maillage est déjà à part) **et** salle que le soleil n'atteint pas (sa normale tourne le dos au soleil). Aujourd'hui : les deux Paulo et Land&Donkeys.
-- **Restent éclairés, image inchangée** : le Roi du Pot-au-Feu (soleil et ombres de nuages passent dans sa salle, cela ne se cuit pas) ; Théma et Edenne (dehors et salle en un seul maillage : les séparer coûterait un appel de plus). Une boutique à part, qui n'a plus qu'un maillage, reste éclairée aussi.
+- **Reste éclairé, image inchangée** : le Roi du Pot-au-Feu (soleil et ombres de nuages passent dans sa salle, cela ne se cuit pas). Théma, Edenne et toute boutique à part (dehors et salle en un seul maillage) l'étaient jusqu'à T767, qui fige leur salle sans les séparer (« Salle figée sans métier »).
 - **Aucun programme de plus** : la salle emprunte celui des façades du lointain, lié au chargement (`BASE_DEDANS`, `lointain-plat`). 123 programmes avant et après, devanture montrée (142 et 142 avec le paquet photo) ; 3 appels par devanture avant et après. Conditions du partage : `color` en trois flottants, carte, brouillard, opaque, une face ; en changer une crée un programme à l'arrivée (`t743-paquets-reels.test.mjs`, qui compare aux vraies matières du lointain, montées par `buildLointain`, sans carte graphique : il ne compte pas les programmes).
 - **Mémoire** : le masque de l'atlas (quatre canaux, environ 90 ko par métier) reste relu à chaque devanture qui arrive ; `peseMetier` le compte.
 - **Ce qui est cuit** : gain du ciel par normale ; reflet du ciel sur le laiton, pour un œil à 3 m de la vitrine et 1,7 m de haut ; voile du ciel sur la matière mate, une seule valeur par boutique (`uVoile`).
@@ -103,7 +103,7 @@ L'atlas du métier porte déjà lampes et ombres ; la matière éclairée du jeu
 | Trois boutiques à 10 m | 116 | 111 | **×0,958, ×0,958** |
 | Témoin, devantures éteintes, mêmes vues | 78 ; 99 | 77 ; 99 | ×1,003 à ×1,006 |
 
-- Le surcoût d'une devanture allumée sur la même vue éteinte passe d'environ ×1,57 à ×1,36 plein cadre et de ×1,17 à ×1,13 à 10 m. **Il reste donc au-dessus des 5 % de la règle 3b** : à compter avant d'équiper des rues entières. Machine et version du jeu différentes de T737 : comparer les rapports, pas les millisecondes.
+- Le surcoût d'une devanture allumée sur la même vue éteinte passe d'environ ×1,57 à ×1,36 plein cadre et de ×1,17 à ×1,13 à 10 m. **Démenti par T767 pour Paulo** : ce ×1,36 est l'ordre de dessin du rendu logiciel ; sans les pixels cachés, ×0,98 à ×1,00 plein cadre et ×1,13 à ×1,14 à 10 m. C'est ce second chiffre, à 10 m, qu'il faut compter avant d'équiper des rues entières. Machine et version du jeu différentes de T737 : comparer les rapports, pas les millisecondes.
 - `ab.mjs` ne sait pas aller devant une devanture : la mesure demande une sonde à part (hors dépôt).
 - **Pas vérifié** : iPhone, nuit, temps d'image de Land&Donkeys et de Paulo `malesherbes`.
 
@@ -144,13 +144,46 @@ Les parts se recouvrent (un objet caché est aussi des sommets) : elles ne s'add
 | 6. Glace | rien | rien | rien | | elle couvre 86 % du plein cadre et change 99,6 % de ces pixels : son prix est celui de l'image |
 | 7. Dos et dessous des devantures | pas mesuré | | | | presque rien à prendre : 952 à 5 434 triangles par devanture regardent la rue ; 34 et 56 le sol chez Paulo et Théma |
 
-- **Piste 1, comment** : une branche au début de la matière `vitres` rend `atlas × gain + voile` et s'arrête là ; gain et drapeau tiennent dans `aFen` (nul dans toute zone, servi la nuit seulement), calculés à l'arrivée par `lumiereDedans`. **Aucun appel ni maillage de plus** ; aucun programme de plus si la branche entre dans la matière commune (le prototype, lui, en liait). Seuils retenus : sommet à plus de 0,3 m derrière la façade, rugosité d'au moins 0,5, aucun métal ; un triangle ne se fige que si aucun de ses sommets ne sert à un triangle resté éclairé, sinon le raccord se voit (écart de 35 à 75). La branche coûte 0 à 2 % là où rien n'est figé : à remesurer sur les façades ordinaires. Réservée, comme T743, aux salles que le soleil n'atteint pas.
+- **Piste 1, comment** : une branche au début de la matière `vitres` rend `atlas × gain + voile` et s'arrête là ; gain et drapeau tiennent dans `aFen` (nul dans toute zone, servi la nuit seulement), calculés à l'arrivée par `lumiereDedans`. **Aucun appel ni maillage de plus** ; aucun programme de plus si la branche entre dans la matière commune (le prototype, lui, en liait). Seuils retenus : sommet à plus de 0,3 m derrière la façade, rugosité d'au moins 0,5, aucun métal ; un triangle ne se fige que si aucun de ses sommets ne sert à un triangle resté éclairé, sinon le raccord se voit (écart de 35 à 75). La branche coûte 0 à 2 % là où rien n'est figé : remesuré à l'étape B sur les façades ordinaires, 1 % environ au pire. Réservée, comme T743, aux salles que le soleil n'atteint pas.
 - **Avec la piste 1**, Edenne plein cadre passe sous la vue éteinte (×0,78 contre ×0,84) ; à 10 m il reste ×1,16 à ×1,18 sur l'éteinte.
 - **Pistes 1 et 2 bis ensemble** : ×0,63 plein cadre et ×0,83 à ×0,86 à 10 m chez Edenne (tuiles), écart d'image de la piste 1 seule. Pistes 1 et 2 : ×0,70 et ×0,93.
 - **À x2** (trois fois plus de temps par image, les pixels y pèsent davantage ; Edenne, tuiles, un seul passage de 3 tours) : piste 1 ×0,73 plein cadre, ×0,96 à 10 m, ×0,90 à 45°, écart max 5 (13 en vue rasante) ; piste 2 ×0,96, ×0,97, ×0,98 ; piste 2 bis ×0,91, ×0,93, ×0,94 ; pistes 1 et 2 ×0,68, ×0,92, ×0,90. La piste 1 y gagne plein cadre, **la piste 2 y perd plus de la moitié de son gain** : c'était surtout le poids des sommets en logiciel.
 - **La piste 2 allège la vue éteinte autant que la vue allumée** : elle baisse l'image entière, pas le surcoût de la HD. Le rectangle opaque de la façade doit être prouvé par rue (les 6 pixels) ; `zones/ecran.ts` porte déjà ce genre de règle pour les places.
 - **Paquets** : aucune piste retenue ne demande d'en rebâtir un.
 - **Pas vérifié** : iPhone, nuit, paquets photo et personnes chargés, Théma en plein cadre, coût du test de visibilité par image, trafic d'indices de la piste 2 bis.
+
+## Salle figée sans métier (T767, étape B, 29 déc.)
+La piste 1, livrée. Une devanture sans métier (Edenne, Théma, une boutique à part, toute future boutique seule) garde un seul maillage ; à l'arrivée, `figerDedans` (`zones/pres-lumiere.ts`) calcule la lumière de sa salle par sommet, comme T743, et l'écrit dans `aFen` : gain en `xyz`, drapeau `FIGE` (−9) en `w`. Dans la matière commune (`decor/fenetres-nuit.ts`, `SORTIE_FIGEE`), un pixel figé rend `atlas × gain + voile` et sort avant masque, reflets et lumières. **Rien à régler, aucun paquet refait**, ni maillage, ni appel, ni programme, ni attribut de plus.
+
+- **Ce qui se fige** (`FIGER`, `aFiger`) : à plus de 0,3 m derrière la façade, dos au soleil, sans métal, **rugosité d'au moins 160/255** sur tout le rectangle d'atlas, sans carte répétée, et aucun sommet commun avec un triangle resté éclairé. Edenne 1 806 triangles sur 4 334, Théma 1 302 sur 5 828. Dehors, glace, laiton et salle au soleil restent éclairés. Les boutiques d'un métier (Paulo, Land&Donkeys, Roi) n'y passent pas.
+- **Pourquoi 160 et non 128** : les objets satinés pendus de Théma (rugosité 150 environ) montraient 13 sur 255 en vue rasante, un peu plus saturés à l'agrandissement ×4. Ils restent éclairés.
+- **Condition, comme T743** : la lumière est celle de l'arrivée ; un monde qui la change ferme les lieux. Le Grand Prix la change sans fermer : pas de devanture HD, avec ou sans métier, dans ses cinq lieux.
+
+Écart avant / après, même page, 844 × 390 à x2, nuages arrêtés, moyenne puis maximum sur 255. Avec les paquets photo et personnes (« actif » tous deux), passants cachés pour la mesure : ils bougent d'une image à l'autre et le témoin sans changement varie autant (jusqu'à 239) ; cachés, le témoin est à 0.
+
+| Boutique, paquets | Face, 3 m | 45° | Rasante, autre côté | Près, 1,2 m (deux poses) | 10 m |
+|---|---|---|---|---|---|
+| Edenne, sans | 0,29 ; 3 | 0,13 ; 3 | 0,13 ; 7 | 0,32 ; 3 | 0,07 ; 3 |
+| Edenne, avec | 0,34 ; 3 | 0,15 ; 3 | 0,13 ; 9 | 0,32 ; 3 | 0,09 ; 3 |
+| Théma, sans | 0,21 ; 3 | 0,09 ; 8 | 0,06 ; 4 | 0,28 ; 3 | 0,10 ; 3 |
+| Théma, avec | 0,25 ; 3 | 0,10 ; 8 | 0,08 ; 6 | 0,28 ; 3 | 0,12 ; 3 |
+
+Temps d'image (x1, sans les paquets, 12 tours, deux passages, modes alternés dans la même page ; témoin ×0,98 à ×1,01). « Éteint » : toutes les devantures HD coupées à la même vue.
+
+| Vue | Après / avant, tuiles | Après / avant, logiciel | Surcoût sur l'éteint, tuiles | Surcoût, logiciel |
+|---|---|---|---|---|
+| Edenne, 3 m | **×0,84** | ×0,88 | ×1,25 à ×1,26 → **×1,04 à ×1,05** | ×1,38 à ×1,40 → ×1,21 à ×1,24 |
+| Edenne, 45° | ×0,93 à ×0,94 | ×0,94 à ×0,95 | ×1,32 à ×1,33 → ×1,24 | ×1,39 à ×1,41 → ×1,32 à ×1,33 |
+| Edenne, 10 m | ×0,97 | ×0,95 à ×0,96 | ×1,23 à ×1,25 → ×1,19 à ×1,20 | ×1,25 à ×1,26 → ×1,19 à ×1,21 |
+| Théma, 3 m | **×0,87** | ×0,91 à ×0,92 | ×1,20 à ×1,23 → **×1,05 à ×1,07** | ×1,45 à ×1,46 → ×1,33 |
+| Théma, 45° | ×0,94 à ×0,95 | ×0,94 à ×0,95 | ×1,24 → ×1,17 à ×1,18 | ×1,28 à ×1,30 → ×1,21 à ×1,23 |
+| Théma, 10 m | ×0,96 | ×0,95 | ×1,28 à ×1,29 → ×1,22 à ×1,23 | ×1,32 → ×1,25 à ×1,26 |
+
+- **Moins que le prototype** (×0,78 à ×0,80 chez Edenne) : seuil relevé et version du jeu différente ; la part de chacun n'est pas isolée. **À 10 m et de biais il reste 17 à 24 % de surcoût** : c'est le dehors éclairé, qu'on ne fige pas parce que cela se voit.
+- **Façades ordinaires**, sans devanture HD, avec et sans la branche, deux passages (16 et 24 tours) : place ×0,991 à ×1,003 ; rue du Havre vue en rue ×0,998 à ×1,009 ; mur plein cadre ×1,000 à ×1,009 en logiciel et, le pire cas, **×1,006 à ×1,014 en tuiles** (quatre relevés, moyenne ×1,009) ; témoin ×0,990 à ×1,006 ; image identique (écart 0). Environ 1 % au pire, à peine au-dessus du bruit : pas de programme à part.
+- **Programmes** 124 avant et après (143 avec les paquets), appels identiques à chaque vue. Page 4 586,60 → 4 589,08 ko.
+- **Piste 2** (B1142, pas construite) : objets entiers hors de vue ou derrière la façade, écart d'image nul, petit gain.
+- **Pas vérifié** : iPhone, nuit et Noël en jeu, temps d'image avec les paquets.
 
 ## Décisions du propriétaire (29 déc.)
 - **En ligne** : les trois boutiques du pilote sont publiées telles quelles, malgré le coût mesuré ci-dessus (« Oui pour la mise en ligne de ces trois boutiques »).

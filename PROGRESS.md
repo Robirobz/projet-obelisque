@@ -9549,16 +9549,6 @@ Propriétaire : « réduire le temps à moins de 2 minutes, si c'est possible »
 - **Passages rouges** : 22 passages de PR en échec, 36 essais rouges, 35 auraient été retenus. Le 36e (`file-joueur`, passage 51900290997) est un dépassement de délai de 60 s sur une PR qui ne changeait que du décor.
 - **Restes** : la limite de 20 travaux simultanés du compte gratuit n'est pas vérifiée (documentation GitHub inaccessible d'ici). Piste si le propriétaire veut mieux : ne plus traiter comme une suppression un paquet de lieu renuméroté (16 PR sur 40), et couper `la-haut`, `t573`, `t550-portes`, `t352` (150 à 214 s).
 
-## T767 : le surcoût des devantures HD, étape A, diagnostic (29 déc.)
-
-Propriétaire : « essayons de voir si on peut réduire ce coût de 36 %. Je préfère assumer ce coût plutôt que de perdre en qualité visible. » Aucun code du jeu changé ; tableaux dans `docs/lieux/devantures-hd.md`, « Où part le temps ».
-
-- **Méthode** : sonde jetable (hors dépôt), modes alternés dans la même page, 4 à 6 tours, deux ou trois passages selon le mode ; second mode « tuiles » (profondeur finale remplie d'avance) pour écarter les gains propres au rendu logiciel ; requêtes d'occlusion pour les objets dessinés sans un pixel visible ; écart d'image pixel à pixel sur 6 vues (3 m, 45° des deux côtés, 10 m, 11,5 m, caméra du jeu).
-- **Résultat** : les 36 % de Paulo sont l'ordre de dessin en logiciel (×0,98 à ×1,00 en mode tuiles). Restent la salle éclairée d'Edenne et Théma, et 90 % des appels dessinés pour rien en plein cadre.
-- **À garder** : salle figée dans le même maillage (×0,78 à ×0,80 plein cadre, ×0,73 à x2, écart max 5, 13 sur 0,011 % des pixels en vue rasante) ; ensuite, objets entiers hors champ ou derrière la façade (×0,89 à ×0,91, mais ×0,96 à x2, image identique).
-- **Écartés** : dehors figé (le reflet rasant se voit), glace (rien d'inutile), ordre de dessin (gain du logiciel seul).
-- **Pièges** : figer un triangle dont un sommet sert à un triangle éclairé montre un raccord (35 à 75 sur 255) ; trier les triangles d'une rue par case change les égalités de profondeur (288 pixels sur la vue en enfilade) : garder leur ordre d'origine ; un rectangle de façade trop large perce une rue (6 pixels).
-- **Pas vérifié** : iPhone, nuit, paquets photo et personnes, Théma en plein cadre, coût du test de visibilité par image.
 **Suite : fichiers supprimés ou renumérotés (29 déc.), essayé puis retiré.** Règle essayée : un fichier supprimé retient les essais qui le lisaient dans l'arbre de la base (`git cat-file`) et ceux qui le nomment encore ; personne dans la base, tout. Essais écrits et verts (15). Rejeu des 40 dernières PR fusionnées, graphes construits sur les arbres réels de chaque PR, ancienne et nouvelle règle côte à côte : identiques, 24 « tout », 9 sous 2 min, médiane 244 s. Les PR à paquet renuméroté dépassent de toute façon 80 % des essais (moteur des lieux importé presque partout) ou changent un autre fichier qui lance tout. Code non gardé. Sur ces 40 PR, les essais de plus de 100 s sont retenus : `la-haut`, `lieu`, `t311`, `t352`, `t413`, `t423`, `t550-portes`, `t573` 31 fois, `file-joueur` 24, `t1084-bassins` 19.
 
 **Relecture (29 déc.) : un oubli réel.** `zones-moteur` lance `grep -r … src` ; un mot seul (`src`) n'était pris pour un dossier que si le fichier le parcourait lui-même : renommer `moto-bequille` dans `cars.ts` aurait choisi 278 essais sans celui qui rougit. Le tracé l'avait manqué parce que son script écartait tout chemin relatif (`if(!p.startsWith('/'))`), or `grep` ouvre `src/…` en relatif : 22 fichiers de `client/src` vus au lieu de 338. Corrigé : tout essai qui lance un sous-processus est toujours retenu (39 sur 539, 177 s ; 41 sur 545 et 183 s après la fusion de main) ; les essais suivent le motif de vitest (`*.test.*` et `*.spec.*` partout sous `client/`) ; `strace -f -y`, chemin lu dans le descripteur rendu. Rejeu des 40 PR : 24 « tout » (23 avant), 9 sous 2 min et médiane 244 s inchangés ; une PR de documents passe d'environ 8 à 39 essais. Passages rouges rejoués : 40 essais rouges retenus sur 41, le manquant est toujours le délai de `file-joueur`. Retracé : les 39 essais à sous-processus, puis les 457 autres de 30 s au plus (63 802 lectures, aucune absente du graphe) ; les 43 plus longs ne sont pas tracés, et un test d'existence sans ouverture ne se voit pas.
@@ -9595,3 +9585,22 @@ Propriétaire : « essayons de voir si on peut réduire ce coût de 36 %. Je pr�
 - **Autre choix possible (propriétaire) :** pointe d'aspiration à +4 % au lieu de +8 % (reprise et traînée inchangées) : forgé 61,4 s, mais passages dans les larges 6,2 → 3,8 par course (24 grilles) et au total 36 → 30.
 - **Essais :** `gp-b1144.test.ts` (B1141) : tour aspiré à la limite accepté, rouge sur l'ancienne borne (`vitesse`) ; forgé sous 59 s le long de la corde refusé.
 - **Déploiement :** le serveur doit être redéployé. **Non fait :** vitest entier, essais navigateur.
+
+## T767 : le surcoût des devantures HD, étape A, diagnostic (29 déc.)
+
+Propriétaire : « essayons de voir si on peut réduire ce coût de 36 %. Je préfère assumer ce coût plutôt que de perdre en qualité visible. » Aucun code du jeu changé ; tableaux dans `docs/lieux/devantures-hd.md`, « Où part le temps ».
+
+- **Méthode** : sonde jetable (hors dépôt), modes alternés dans la même page, 4 à 6 tours, deux ou trois passages selon le mode ; second mode « tuiles » (profondeur finale remplie d'avance) pour écarter les gains propres au rendu logiciel ; requêtes d'occlusion pour les objets dessinés sans un pixel visible ; écart d'image pixel à pixel sur 6 vues (3 m, 45° des deux côtés, 10 m, 11,5 m, caméra du jeu).
+- **Résultat** : les 36 % de Paulo sont l'ordre de dessin en logiciel (×0,98 à ×1,00 en mode tuiles). Restent la salle éclairée d'Edenne et Théma, et 90 % des appels dessinés pour rien en plein cadre.
+- **À garder** : salle figée dans le même maillage (×0,78 à ×0,80 plein cadre, ×0,73 à x2, écart max 5, 13 sur 0,011 % des pixels en vue rasante) ; ensuite, objets entiers hors champ ou derrière la façade (×0,89 à ×0,91, mais ×0,96 à x2, image identique).
+- **Écartés** : dehors figé (le reflet rasant se voit), glace (rien d'inutile), ordre de dessin (gain du logiciel seul).
+- **Pièges** : figer un triangle dont un sommet sert à un triangle éclairé montre un raccord (35 à 75 sur 255) ; trier les triangles d'une rue par case change les égalités de profondeur (288 pixels sur la vue en enfilade) : garder leur ordre d'origine ; un rectangle de façade trop large perce une rue (6 pixels).
+- **Pas vérifié** : iPhone, nuit, paquets photo et personnes, Théma en plein cadre, coût du test de visibilité par image.
+
+### T767, étape B : salle figée d'Edenne et Théma (29 déc.)
+
+- **Fait** : `aFiger` et `figerDedans` (`zones/pres-lumiere.ts`), appel dans `chantierPres` (`zones/zones.ts`), sortie anticipée `SORTIE_FIGEE` (`decor/fenetres-nuit.ts`). Automatique pour toute devanture sans métier. Tableaux : `docs/lieux/devantures-hd.md`, « Salle figée sans métier ».
+- **Choix** : branche dans la matière commune (environ 1 % au pire sur les façades ordinaires, un mur plein cadre, ×1,006 à ×1,014 ; image identique) et non un programme à part ; seuil de rugosité 160 après 13/255 vus sur les objets satinés de Théma en vue rasante.
+- **Piège de mesure** : avec le paquet personnes, les passants bougent d'une image à l'autre (jusqu'à 239 sur 255 sans rien changer) ; les cacher par `layers` et exiger un témoin à 0.
+- **Essai** `t767-salle-figee.test.mjs` (12 cas, vrais paquets par le vrai moteur) : rouge sans l'appel, sans la sortie, ou sans le seuil de profondeur.
+- **Non fait** : `ab`, `perf`, `regression`, `multi`, vitest entier, iPhone, nuit et Noël en jeu, temps d'image avec les paquets.

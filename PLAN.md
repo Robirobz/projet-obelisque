@@ -23,8 +23,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T767 | HD shop fronts: cut their extra frame time without any visible loss (owner, 29 Dec: "je préfère assumer ce coût plutôt que de perdre en qualité visible"). Stage A (diagnosis) done: Paulo's ×1.36 is the software renderer's draw order, ×1.00 once hidden pixels are skipped. Kept for stage B: frozen light in Edenne and Théma's room, same mesh (×0.79 full screen, ×0.73 at x2); not drawing what the frontage hides (×0.90, ×0.96 at x2, same image). Waiting for the choice | doing | builder-devanture | `devantures-hd.md` |
-| T766 | CI: a PR runs only the tests its change can break, build alongside (owner, 29 Dec) | review | builder | `tests.md`. Under 2 min: 8 of 40 past PRs; full run ≈ 4 min. |
+| T767 | HD shop fronts: cut their extra frame time without any visible loss (owner, 29 Dec: "je préfère assumer ce coût plutôt que de perdre en qualité visible") | review | builder-devanture | Room of Edenne and Théma baked in its own mesh; any future lone shop too. Same image by eye (mean ≤ 0.34, max 9 of 255). Extra time at 3 m, hidden pixels skipped: 25 → 5 %; 10 m: 23–29 → 19–23 %. Paulo's 36 % was the software renderer's draw order. No pack, program or draw call more. Not seen: iPhone, night. `devantures-hd.md` |
 | T758 | Simple front = photo of its HD front, always (owner, 29 Dec), made by `lieu.py <place> --pres`; shared inside: `lieu.py --metier <trade>`. All six done, no pack heavier (`devantures-hd.md`). Not run: rendering tests, iPhone | review | builder-devanture | T737 |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | B961 | `fayette`: step 3b leftovers (`fayette.md`) | todo | | T651 |
@@ -298,5 +297,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1138 | (T763) AI racers pass 0 to 2 times a race in the three wide stretches: too few | review | Slipstream (new rule, player too) and AI driving. 24 grids, simulated: wide 0.9 → 6.2 passes a race, all 19 → 36, contacts 6.5 → 3.5. `jeu.md`. Not seen in game |
 | B1140 | (T764) Online: racers also stand, with their name, by the cabin | review | Not reproduced: a racer draws no other player (`syncNet`, since T733); the `jeu.md` limit was wrong. No game change; `gp-absents.test.ts` pins it. Not tried between two phones |
 | B1141 | (B1138) The server's trace check must not refuse honest Grand Prix laps driven in the slipstream | review | It did (64.2 s lap, 226 m for 171 allowed): bound now derived from `ASPI` and DRS, 378 m. Fastest forged lap 62.9 → 59.2 s. Server to redeploy. `reseau.md` |
+| B1142 | (T767) Near HD fronts, skip whole objects out of view or behind the frontage: same image, small gain | todo | ×0.89–0.91 at 3 m, ×0.96 at 10 m. Needs a proven wall rectangle per street |
 | B1085 | (T738) Ouvrir `paix` : raccord avec `vendome` (`docs/lieux/paix.md`), bras Capucines/Casanova et hôtels d'angle | todo |
 | B1064 | (T733) browser test of it | todo |
