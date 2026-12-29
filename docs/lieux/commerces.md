@@ -270,6 +270,8 @@ Même commerce, même nom partout. Noms déjà pris par un vrai commerce, à ne 
 | Chipotle | Chipotla | Subway | Subwai |  |  |
 | Kilo Shop | Kilo Chop | Victoria Station | Victoria Nation | Bistrot Romain | Bistrot Roman |
 | Café Grévin | Café Grévan |  |  |  |  |
+| Musée Grévin | Musée Grévan | De Fursac | De Fursak |  |  |
+| La Tête dans les Nuages | La Tête dans les Rouages |  |  |  |  |
 
 ### Grands Boulevards est (`poissonniere`, T802)
 Noms proposés le 29 déc., non cherchés sur le web.
@@ -826,48 +828,50 @@ OSM, relevé du 27 décembre 2026. **Façades et enseignes non relevées une à 
 | E | tabac | La Havane | La Havane (réel) |
 | E | pharmacie | Pharmacie Européenne | Pharmacie |
 
-## montmartre (T801, premier brouillon) : relevé seul, rien de dessiné
+## montmartre (T801, recoupé T866, 29 déc. 2026)
 
-Commerces en façade des deux boulevards (OpenCities/OSM, couloir de 26 m ; `s` : mètres depuis la porte sur l'axe, D/G en allant vers la porte de sortie). **Non recoupés** : `qui_est_la.py` et photos à passer avant toute devanture ; « (réel) » est provisoire tant que la chaîne n'est pas écartée. Les passages Jouffroy et des Panoramas (intérieurs) ne sont pas listés.
+Lieu `montmartre` (fin du boulevard des Italiens « It. », carrefour Drouot, début du boulevard Montmartre « Mont. ») : rien de dessiné. Recoupé par les fonctions de `qui_est_la.py` et les photos Panoramax du 29 oct. 2026 : devantures, teintes, terrasses, ordre de dessin et doutes dans `montmartre-commerces.md`. Les passages Jouffroy et des Panoramas (intérieurs) ne sont pas listés.
 
-| s | Métier | Réel | Jeu |
-|---|---|---|---|
-| 3 D, bd des Italiens | banque | Crédit Coopératif | Banque (métier) |
-| 24 D, bd des Italiens | bar | Café Le Marivaux | Café Le Marivaux (réel) |
-| 32 D, bd des Italiens | caviste | Nicolas | Vinicolas (repris) |
-| 49 D, bd des Italiens | boulangerie | Merci Jérôme ! | Merci Jérôme ! (réel) |
-| 68 D, bd des Italiens | banque | Crédit du Nord | Banque (métier) |
-| 80 D, bd des Italiens | restaurant | Bistrot Romain | Bistrot Roman ✓ |
-| 167 D, bd des Italiens | bar | Le Cardinal | Le Cardinal (réel) |
-| 197 G, bd des Italiens | bazar | HEMA | Théma (repris) |
-| 210 G, bd Montmartre | restauration rapide | McDonald's | McDonard's (repris) |
-| 219 G, bd Montmartre | restauration rapide | Chipotle | Chipotla ✓ |
-| 222 D, bd Montmartre | restaurant | Le Phénix | Le Phénix (réel) |
-| 229 G, bd Montmartre | restauration rapide | KFC | KFD (repris) |
-| 235 D, bd Montmartre | banque | Crédit Agricole | Banque (métier) |
-| 236 G, bd Montmartre | restauration rapide | Novettino Grands Boulevards | Novettino Grands Boulevards (réel) |
-| 241 D, bd Montmartre | restauration rapide | Taqueria Nomás | Taqueria Nomás (réel) |
-| 244 G, bd Montmartre | café | Starbucks | Starbocks (repris) |
-| 251 D, bd Montmartre | restauration rapide | Dunkin' | Dindin' (repris) |
-| 255 G, bd Montmartre | restaurant | Indiana Café | Indiano Café ✓ |
-| 260 D, bd Montmartre | restaurant | Au P'tit Paname | Au P'tit Paname (réel) |
-| 267 D, bd Montmartre | tabac | La Tabatière | La Tabatière (réel) |
-| 271 D, bd Montmartre | restaurant | Ohayō | Ohayō (réel) |
-| 286 D, bd Montmartre | restauration rapide | Subway | Subwai ✓ |
-| 290 D, bd Montmartre | restaurant | Mian Fan | Mian Fan (réel) |
-| 291 G, bd Montmartre | livres | L'Escarboucle | L'Escarboucle (réel) |
-| 297 D, bd Montmartre | banque | BRED | Banque (métier) |
-| 307 D, bd Montmartre | rachat d'or | Companie Générale de l'Or | Rachat d'or (métier) |
-| 330 G, bd Montmartre | restaurant | Le Café Zéphyr | Le Café Zéphyr (réel) |
-| 331 D, bd Montmartre | café | Bo & Mie | BO&MIA |
-| 341 D, bd Montmartre | café | Bobo Paris Bubble Tea | Bobo Paris Bubble Tea (réel) |
-| 344 G, bd Montmartre | mode | Kilo Shop | Kilo Chop ✓ |
-| 347 D, bd Montmartre | restaurant | Victoria Station | Victoria Nation ✓ |
-| 354 D, bd Montmartre | restauration rapide | Mezzencore | Mezzencore (réel) |
-| 362 D, bd Montmartre | théâtre | Théâtre des Variétés | Théâtre des Variétés (réel) |
-| 363 G, bd Montmartre | café | Café Grévin | Café Grévan (repris) |
-| 376 G, bd Montmartre | bar | Café Oz | Café Ox (repris) |
-| 377 D, bd Montmartre | maison | Maisons du Monde | Maisons du Ronde (repris) |
+| n° | position | métier | nom réel | nom du jeu | preuve |
+|---|---|---|---|---|---|
+| 13 It. | y 0, sud | banque | Crédit Coopératif | Banque (métier) | photo 2026-10-29 |
+| 11 It. | y 30, sud | caviste | Nicolas | Vinicolas | photo 2026-10-29 |
+| 11 It. | y 33, sud | café, restaurant | Café Le Marivaux | Café Le Marivaux (réel) | photo 2026-10-29 |
+| 11 It. | y 47, sud | boulangerie | Merci Jérôme ! | Merci Jérôme ! (réel) | photo 2026-10-29 |
+| 9 It. | y 65, sud | banque | Société Générale | Banque (métier) | photo 2026-10-29 |
+| 9 It. | y 95, sud | restaurant | Villa Maasai | Villa Maasai (réel) | photo 2026-10-29 |
+| 3 It. | y 146, sud | salle de jeux | La Tête dans les Nuages | La Tête dans les Rouages | photo 2026-10-29 |
+| 1 It. | y 172, sud | bar, café | Le Cardinal | Le Cardinal (réel) | photo 2026-10-29 |
+| 2 bd Haussmann | y 197, nord | bazar | HEMA | Théma | photo 2026-10-29 |
+| 23 Mont. | y 208, sud | vêtements | De Fursac | De Fursak | photo 2026-10-29 |
+| 20 Mont. | y 208, nord | restauration rapide | McDonald's | McDonard's | OSM 2026-08, non lu |
+| 20 Mont. | y 217, nord | restauration rapide | Chipotle | Chipotla | photo 2026-10-29 |
+| 23 Mont. | y 220, sud | restaurant | Le Phénix | Le Phénix (réel) | photo 2026-10-29 |
+| 20 Mont. | y 227, nord | restauration rapide | KFC | KFD | photo 2026-10-29 |
+| 21 Mont. | y 233, sud | banque | Crédit Agricole | Banque (métier) | photo 2026-10-29 |
+| 18 Mont. | y 234, nord | restauration rapide | Novettino Grands Boulevards | Novettino Grands Boulevards (réel) | photo 2026-10-29 |
+| 19-21 Mont. | y 240, sud | restauration rapide | Taqueria Nomás | Taqueria Nomás (réel) | photo 2026-10-29 |
+| 18 Mont. | y 241, nord | café | Starbucks | Starbocks | photo 2026-10-29 |
+| 19 Mont. | y 249, sud | café, beignets | Dunkin' | Dindin' | photo 2026-10-29 |
+| 18 Mont. | y 252, nord | restaurant | Indiana Café | Indiano Café | OSM 2025-11, non lu |
+| 17 Mont. | y 258, sud | restaurant | Au P’tit Paname | Au P’tit Paname (réel) | photo 2026-10-29 |
+| 17 Mont. | y 264, sud | tabac | La Tabatière | La Tabatière (réel) | OSM 2026-05 |
+| 17 Mont. | y 268, sud | restaurant | Ohayō | Ohayō (réel) | OSM 2026-08 |
+| 15 Mont. | y 283, sud | restauration rapide | Subway | Subwai | photo 2026-10-29 |
+| 15 Mont. | y 288, sud | restaurant | Mian Fan | Mian Fan (réel) | photo 2026-10-29 |
+| 16 Mont. | y 288, nord | livres | L'Escarboucle | L'Escarboucle (réel) | OSM 2026-06 |
+| 15 Mont. | y 294, sud | banque | BRED | Banque (métier) | photo 2026-10-29 |
+| 15 Mont. | y 304, sud | rachat d’or | Companie Générale de l’Or | Rachat d’or (métier) | OSM 2026-08 |
+| 10-12 Mont. | y 327, nord | café | Le Café Zéphyr | Le Café Zéphyr (réel) | photo 2026-10-29 |
+| 13 Mont. | y 328, sud | boulangerie, café | Bo & Mie | BO&MIA | photo 2026-10-29 |
+| 11 Mont. | y 339, sud | salon de thé | Bobo Paris Bubble Tea | Bobo Paris Bubble Tea (réel) | OSM 2026-08 |
+| 10 Mont. | y 341, nord | vêtements | Kilo Shop | Kilo Chop | OSM 2026-10 |
+| 9 Mont. | y 344, sud | restaurant | Victoria Station | Victoria Nation | photo 2026-10-29 |
+| 10 Mont. | y 350, nord | musée | Musée Grévin | Musée Grévan | photo 2026-10-29 |
+| 9 Mont. | y 351, sud | restauration rapide | Mezzencore | Mezzencore (réel) | photo 2026-10-29 |
+| 5 Mont. | y 374, sud | maison | Maisons du Monde | Maisons du Ronde | photo 2026-10-29 |
+| 6-8 Mont. | y 375, nord | bar | Café Oz | Café Ox | photo 2026-10-29 |
+
 ## Boulevard Poissonnière (`poissonniere`, T802, 29 déc.)
 
 Source : OpenCities/OSM (© les contributeurs d'OpenStreetMap, ODbL), date du dernier passage. Commerces à façade sur le boulevard seulement (48), rues latérales exclues ; **aucun recoupé** par `qui_est_la.py`, devantures à voir avant de dessiner. N° « ? » : adresse non donnée. N : côté 9e ; S : côté 2e.
