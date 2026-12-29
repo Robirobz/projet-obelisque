@@ -109,7 +109,7 @@ def chemin_verrou(nom, cle): return os.path.join(LIEUX, nom, 'a-part-%s.json' % 
 
 
 def verrou(nom, p):
-    """B1109, B1111 : ce avec quoi le paquet d'un intérieur à part a été bâti (`fiche` : son entrée ; `sources` : empreintes du code qui le
+    """B1109, B1115 : ce avec quoi le paquet d'un intérieur à part a été bâti (`fiche` : son entrée ; `sources` : empreintes du code qui le
     dessine), ou None tant qu'il n'a pas été bâti."""
     f = chemin_verrou(nom, p['cle'])
     return json.load(open(f, encoding='utf-8')) if p['aPart'].get('sha256') and os.path.exists(f) else None
@@ -130,7 +130,7 @@ def sources(nom):
 
 
 def verifier_place(nom, p):
-    """B1111 : tant que son paquet n'est pas rebâti, l'entrée d'un intérieur à part ne change en rien : le jeu la place et coupe le lieu d'après elle."""
+    """B1115 : tant que son paquet n'est pas rebâti, l'entrée d'un intérieur à part ne change en rien : le jeu la place et coupe le lieu d'après elle."""
     v = verrou(nom, p)
     if not v: return
     avant, ici = v['fiche'], {k: x for k, x in p.items() if k != 'aPart'}
@@ -225,7 +225,7 @@ def generer():
     os.makedirs(CATALOGUE, exist_ok=True)
     tous = fiches()
     verifier_chaine(tous); verifier_pres(tous)
-    # B1111 : le catalogue ne publie pas une place que le paquet d'un intérieur à part n'a pas
+    # B1115 : le catalogue ne publie pas une place que le paquet d'un intérieur à part n'a pas
     for nom, f in tous.items():
         for p in f['paquet'].get('pres', []):
             if 'aPart' in p: verifier_place(nom, p)

@@ -27,7 +27,7 @@ function fautes(racine) {
       if ('metier' in p) l.push(`${p.cle} : métier`);
       if (!p.aPart.demande || !p.aPart.date) l.push(`${p.cle} : demande`);
       if (!fs.existsSync(q)) l.push(`${p.cle} : absent`); else if (sha(q) !== p.aPart.sha256) l.push(`${p.cle} : empreinte`);
-      // B1111 : son entrée est celle avec laquelle son paquet a été bâti
+      // B1115 : son entrée est celle avec laquelle son paquet a été bâti
       const v = path.join(dos, nom, `a-part-${p.cle}.json`), { aPart, metier, ...ici } = p;
       if (!fs.existsSync(v)) l.push(`${p.cle} : verrou`); else if (!isDeepStrictEqual(lire(v).fiche, ici)) l.push(`${p.cle} : fiche`);
     }
@@ -59,7 +59,7 @@ describe('la règle, sur une fiche d\'essai', () => {
     ['absent', (p, f) => fs.rmSync(f), /t : essai-pres-t-v1\.txt manque/],
     ['empreinte', (p, f) => fs.appendFileSync(f, 'x'), /n'est pas le paquet de sa marque/],
     ['verrou', (p, f, v) => fs.rmSync(v), /a-part-t\.json manque/],
-    // B1111 : déplacée, élargie, rehaussée, tournée, ou un champ de plus : le paquet, lui, est resté celui d'avant
+    // B1115 : déplacée, élargie, rehaussée, tournée, ou un champ de plus : le paquet, lui, est resté celui d'avant
     ['fiche', p => { p.x = 12; }, /\(x : 0 à la construction, 12 dans la fiche\).*--refaire-a-part t/],
   ];
   it('en règle : la boutique est gardée ; nommée, elle ne l\'est plus', () => {
@@ -149,12 +149,12 @@ describe.skipIf(!outils)('l\'outil entier, sur une copie du dépôt et des bouti
   }
   const mie = C => C.changer(BO, /'c-mie': \((\d+)/, (_, n) => `'c-mie': (${255 - n}`);
 
-  it('B1109, B1111 : rebâtir une boutique à part après un changement du métier, ou la déplacer, ne passe pas sans le dire', () => {
+  it('B1109, B1115 : rebâtir une boutique à part après un changement du métier, ou la déplacer, ne passe pas sans le dire', () => {
     const C = copie('b1109'), f = C.paquet('une', 2); C.changer(PRES, 'A_PART = False', 'A_PART = True'); C.marquer('une', p => { delete p.metier; p.version = 2; });
     let q = C.outil('--pres', '--refaire-a-part', 'une'); expect(q.status, q.stderr).toBe(0); const avant = fs.readFileSync(f);
     // l'ordre seul, rien n'ayant changé : il passe, au même octet
     q = C.outil('--pres', '--refaire-a-part', 'une'); expect(q.status, q.stderr).toBe(0); expect(fs.readFileSync(f).equals(avant)).toBe(true);
-    // B1111 : déplacée ou élargie, ni la coupe du lieu ni le catalogue ne la suivent sans que son paquet soit rebâti
+    // B1115 : déplacée ou élargie, ni la coupe du lieu ni le catalogue ne la suivent sans que son paquet soit rebâti
     const fiche = fs.readFileSync(C.fiche, 'utf8'); let tout = C.tout();
     for (const champ of ['x', 'demi']) {
       C.entrees(p => { if (p.cle === 'une') p[champ] += 0.5; });
