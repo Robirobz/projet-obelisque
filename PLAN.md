@@ -40,7 +40,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T777 | Intérieur partagé : vêtements | doing | builder-interieur | Propriétaire, 29 déc. : « faire les 4 premiers d'un coup. Comme ça plus tard, quand on s'occupera des devantures, on aura l'intérieur de prêt ». Environ 100 boutiques. Après T776. B1167, B1168 |
 | T778 | Intérieur partagé : café, salon de thé | doing | builder-interieur | Environ 65 boutiques. Après T776. B1169, B1170 |
 | T779 | Intérieur partagé : beauté, parfumerie | doing | builder-interieur | Environ 35 boutiques. Après T776. B1171, B1172 |
-| T780 | Intérieur partagé : bijoux et montres | doing | builder-interieur | Environ 35 boutiques. Après T776. B1173, B1174 |
+| T780 | Intérieur partagé : bijoux et montres | review | builder-interieur | Métier `bijoux`, 48 pièces, deux styles (joaillier feutré, boutique de montres claire), aucune adresse encore. 4 452 triangles dedans au plus (démonstrations de 4,6 et 10,6 m), 2,43 Mio, 290 388 octets. Vu au banc, à l'ombre seulement. `devantures-hd.md`, « Bijoux et montres ». B1173 et B1174 non utilisés |
 
 ## Rues en cours
 

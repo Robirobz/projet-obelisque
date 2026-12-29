@@ -9719,3 +9719,10 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Mesure sur 100 graines, réseau lent, main → T702 : courses au-delà d'une limite 24 → 16 ; médiane des 99es centiles 5,20 → 5,10 m (max 6,92 → 7,62) ; pas le plus irrégulier médian 0,81 → 0,75 m (max 3,17 → 1,92). Réseau courant : 10 → 12 courses sur 100.
 - L'essai juge désormais la course médiane de neuf avec les mêmes limites, et la pire avec un plafond nouveau, plus large qu'une course isolée (1 / 3 / 1 m ; 3 / 10 / 4 m). Sans prolongement des états ou sans lissage, les deux cas échouent. Aucun code du jeu changé.
 - Pilotes, 24 grilles, piste de main → T702 (simulation) : passages dans les larges 5,13 → 4,88, en tout 34,3 → 35,1, chocs > 3 m/s 4,96 → 3,67, > 8 m/s 0,88 → 0,58, coups de barrière 5,96 → 3,54, marge d'asphalte 0,68 → 0,67 m (s = 787), personne coincé.
+
+## T780 : intérieur partagé des bijoux et des montres (29 déc.)
+
+- `metier_bijoux.py` : 48 pièces, 7 038 triangles en tout, deux styles de salle dans un atlas de 704 × 640 (2,43 Mio). Aucune adresse, donc aucune image à plat à refaire.
+- Premier jet à 5 400 triangles de pièces pour 4,6 m. Gagné sans rien perdre à l'œil : dos des bustes, des bagues et des bracelets, tours des boîtes de montre ; puis démonstrations moins chargées en relief, plateaux peints à la place.
+- Trois passages au banc : 1, bustes nuit sur écran nuit et montres crème sur gradins crème, illisibles ; 2, écran et gradins inversés, murs de côté unis dans la boutique claire, sautoir d'or passé de l'ivoire au bleu nuit ; 3, sol à mailles plus fines, plateau ajouté à droite. Après le troisième, la plinthe noire du comptoir est passée à sa laque : pas rephotographiée.
+- Pièces `-soleil` : à 180°, mêmes points et mêmes normales que l'originale à 0° (écart sous 1e-15) ; pas vues sur une façade au soleil.

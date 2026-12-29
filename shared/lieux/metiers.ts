@@ -1,6 +1,7 @@
 // Fichier généré par `python3 tools/lieux/lieu.py` depuis tools/lieux/commun/metiers.json : ne pas modifier à la main.
 /** T741 (docs/lieux/devantures-hd.md) : la version du paquet de chaque métier, le dedans commun à ses devantures. */
 export const METIERS: Record<string, number> = {
+  bijoux: 1,
   boulangerie: 1,
   restaurant: 1,
 };
