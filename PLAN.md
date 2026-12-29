@@ -23,8 +23,12 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
+| T788 | Raccord 1, place et `bourbon` : ouvert et relu ; corrections faites (caméra aux grilles, bassin, haie ouest), paquet v10 | review | builder-visual | Reste : `esplanade`, `invalides`. iPhone et rendu non vérifiés. `docs/lieux/bourbon.md` |
+| T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | |
 | T856–T860, T865–T872 | **Treize piétons mémorables** (propriétaire, 29 déc.) ; état, ordre, réserves : `docs/personnages-memorables.md` | doing | | |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
+| T900 | **Rue Tronchet en haute définition** (propriétaire, 29 déc. : « Oui lets go. Et ship toutes les 3 boutiques fini »), lot 1 : Café Madeleine, Michel Croizel, Saint Jamais | review | builder-devanture | Trois devantures HD et leurs simples refaites, `tronchet` v26, pas plus lourd. Côté ouest, largeurs du simple. Non faits : tests de rendu, temps d'image, iPhone. `devantures-hd.md`, « Rue Tronchet » |
+| T901 | Rue Tronchet HD, lot 2 : Centrale d'Optique, Pierre Cuvex, Caramel | doing | builder-devanture | Après T900. Réserve B1324–B1327 ; puis lots suivants par trois |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
 | T891 | B1261: `elysees` and `georgev` removed hidden faces with their own eyes only; redone with the neighbours' eyes | review | builder-visual | Both had the defect, small at the game camera: a full-height slit (6–7 px of 633) from `rondpoint`, a slit of sky (4 px) from `elysees`. `style.caches.vus_de` + `epreuve`: packs v15 and v14, 0 missing triangle over 8 px from the neighbours (30, 8, 7, 7 before). 58,643 and 54,364 triangles, calls unchanged. Test `t891-voisins`. `rondpoint`, `etoile` not rebuilt (+1, +7 far triangles). Not checked: iPhone, night, rendering suites |
@@ -35,10 +39,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
-| T700–T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite, dans l'ordre : `docs/lieux/champs-reste.md` | todo | | |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
-| B1230 | Suites de la relecture de T840–T845 et T850 : la sonde des intérieurs partagés | review | builder-interieur | Fait : sièges déclarés par métier, contact voulu borné, porte barrée, pièce murale à l'envers ou décollée, pièce qui flotte ; `--adresse` sonde une boutique en jeu ; doc d'usage ; casier du palace et jambons de l'épicerie déplacés au banc. Aucun paquet changé. `vignon` et `amsterdam` : corrigés par B1231 |
-| B1231 | Poses intérieures de `vignon` et `amsterdam` trouvées par la sonde | review | builder-devanture | Fait : bouteille et épices écartées des couverts, table nappée sortie de la banquette, miche devant sa marche ; rien d'autre ne change. `vignon` v18, `amsterdam` v17. Laissés : quatre fils de suspension au-dessus du plafond, invisibles (mesuré). Essais : `t750`, `t745`. Pas de test de rendu, iPhone non vérifié. Détail : `PROGRESS.md` |
 
 ## Rues en cours
 
@@ -46,6 +47,7 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 
 | Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
 |---|---|---|---|---|
+| rue:bourbon, esplanade, invalides | `claude/eloquent-hopper-iaxbkq` | T783 | sud | `rive-loin` |
 | rue:capucines | `claude/peaceful-carson-rl6lf8` | dessin 1 fait | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
 | rue:montmartre | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
 | rue:poissonniere | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211), voitures |  |
@@ -211,7 +213,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B790 | (T432) Inside the concert audience, (72, −72) at 90° and 135°: 368,000 to 408,000 triangles, some 175,000 of them people. Idea: far shapes for `ornements` |
 | B748 | `haussmann` : 39 appels sur 40, textures 23,9 Mio sur 24 : réunir des feuilles de peinture avant tout ajout | todo |
 | B714 | Église, terrasses à massifs et semis de statues encore hors de la bibliothèque des lieux (T363) | todo |
-| B716 | Avant un lieu au sud : découper le reste de `lointain-ville` et `t210-massifs` (rive gauche faite, `rive-loin`, T503) | todo |
 | B717 | T363 : brouillon `rue` autour d'une place à monument : façades et voitures manquent derrière | todo |
 | B722 | T371: re-bake the 300-triangle crowd bodies: their switch shows (h4) | todo |
 | B816 | (T444) `hd.mjs` décrit encore l'ancien départ ; finesse au minimum, les photos lient 19 programmes en jeu | todo |
@@ -323,3 +324,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1314 | (T892) `caches.py` with `vus_de` still culls walls hidden only by the place's own closed ends (`coupes`), undrawn once that gate is open: judge each gate state; recheck the other places with a `caches.txt` | todo |
 | B1310 | (T890) `opera`'s far view of rue La Fayette still runs within 1.2 m of `opera`'s own fronts north of the crossroads (408–472 ; 1160–1208): duplicate to drop with `ecarter`? | todo |
 | B1311 | (T890) `lieu.py opera --releve` fails (`releve_de: haussmann` has no `osm_bbox`); `tools/map/releves.py haussmann --dossier tools/map/data --fetch` works | todo |
+| B1320 | (T900) HD floors at z 0.10 can mix with the street ground that runs under the buildings: fixed in `tronchet` (floor raised 12 mm), not checked at the other HD addresses; also the varnished fascia under an awning mirrors the sky (matt in `tronchet`), other awning shops not looked at | todo |
+| B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
+| B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |
