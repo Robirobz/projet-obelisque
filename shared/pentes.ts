@@ -7,11 +7,20 @@ import { G } from './looping';
 /** Pyramide à base carrée : centre, angle (cosinus, sinus), demi-côté, hauteur du pied et montée jusqu'à la pointe (m) ;
  *  `porche` : toit plat d'une entrée, [u0, u1, demi-largeur, hauteur] dans le repère de la pyramide. */
 export interface Pente { x: number; y: number; ca: number; sa: number; demi: number; bas: number; haut: number; porche?: readonly [number, number, number, number] }
+/** Plateau surélevé avec rampe/escalier d'accès (ex. Salle des pas perdus et quais de Saint-Lazare).
+ *  Repère local : origine (x, y), angle (ca, sa) (+u vers la droite, +v en profondeur).
+ *  Pour |u| ≤ hw et v ∈ [v0, v1] : rampe linéaire de 0 à `haut` entre `v0` et `vHaut` (sur |u| ≤ rampeHw), puis plateau plat à `haut`. */
+export interface Plateau { x: number; y: number; ca: number; sa: number; r: number; hw: number; rampeHw: number; v0: number; vHaut: number; v1: number; haut: number }
 /** Cotes de tools/lieux/commun/pyramide_louvre.py (pentes.test.ts les confronte au paquet du Louvre). */
 const petite = (x: number, y: number): Pente => ({ x, y, ca: 0.766, sa: -0.6428, demi: 3.95, bas: 0.35, haut: 4.9 });
 export const PENTES: readonly Pente[] = [
   { x: 1189.2, y: 23.4, ca: 0.9962, sa: 0.0872, demi: 17.7, bas: 0.28, haut: 21.32, porche: [-18.15, -14.8, 3.42, 3.42] },
   petite(1185.23, 68.83), petite(1193.17, -22.03), petite(1234.83, 27.39),
+];
+/** Plateaux surélevés accessibles par escalier/rampe (cotes assorties aux constructeurs de lieux). */
+export const PLATEAUX: readonly Plateau[] = [
+  // Gare Saint-Lazare (`lazare` v3) : grand escalier Cour de Rome (v 2,4..10,4) montant de +3,60 m vers la Salle des pas perdus et les quais
+  { x: -229.74, y: 1189.756, ca: 0.803441, sa: 0.595384, r: 125, hw: 36, rampeHw: 7.4, v0: 2.4, vHaut: 10.4, v1: 114, haut: 3.6 },
 ];
 /** Étiquette du solide qui ferme le pied d'une surface pour qui ne peut pas y aller (promeneurs, circulation). */
 export const estPente = (tag: string): boolean => tag === 'zone-pyramide';
@@ -30,10 +39,27 @@ function local(p: Pente, x: number, y: number): boolean {
   lu.u = dx * p.ca + dy * p.sa; lu.v = dy * p.ca - dx * p.sa;
   return true;
 }
+function localPlateau(p: Plateau, x: number, y: number): boolean {
+  const dx = x - p.x, dy = y - p.y;
+  if (Math.abs(dx) > p.r || Math.abs(dy) > p.r) return false;
+  lu.u = dx * p.ca + dy * p.sa; lu.v = dy * p.ca - dx * p.sa;
+  return Math.abs(lu.u) <= p.hw && lu.v >= p.v0 && lu.v <= p.v1;
+}
 const surPorche = (p: Pente) => p.porche !== undefined && lu.u >= p.porche[0] && lu.u <= p.porche[1] && Math.abs(lu.v) < p.porche[2];
 
+/** Hauteur d'un plateau surélevé (ou de sa rampe d'accès) sous (x, y), 0 ailleurs. */
+export function hauteurPlateau(x: number, y: number): number {
+  for (let i = 0; i < PLATEAUX.length; i++) {
+    const p = PLATEAUX[i]; if (!localPlateau(p, x, y)) continue;
+    if (lu.v >= p.vHaut) return p.haut;
+    if (Math.abs(lu.u) <= p.rampeHw) return p.haut * (lu.v - p.v0) / (p.vHaut - p.v0);
+  }
+  return 0;
+}
 /** Hauteur de la surface sous (x, y), 0 ailleurs. */
 export function hauteurPente(x: number, y: number): number {
+  const pl = hauteurPlateau(x, y);
+  if (pl > 0) return pl;
   for (let i = 0; i < PENTES.length; i++) {
     const p = PENTES[i]; if (!local(p, x, y)) continue;
     const d = Math.max(Math.abs(lu.u), Math.abs(lu.v)), h = d < p.demi ? p.bas + p.haut * (1 - d / p.demi) : 0;
@@ -48,6 +74,15 @@ export interface Gradient { gx: number; gy: number }
 /** Pente de la surface en (x, y) (montée par mètre, dans le monde) ; 0 à plat. */
 export function gradientPente(x: number, y: number, out: Gradient): Gradient {
   out.gx = out.gy = 0;
+  for (let i = 0; i < PLATEAUX.length; i++) {
+    const p = PLATEAUX[i]; if (!localPlateau(p, x, y)) continue;
+    if (lu.v >= p.vHaut) return out;
+    if (Math.abs(lu.u) <= p.rampeHw) {
+      const gv = p.haut / (p.vHaut - p.v0);
+      out.gx = -gv * p.sa; out.gy = gv * p.ca;
+      return out;
+    }
+  }
   for (let i = 0; i < PENTES.length; i++) {
     const p = PENTES[i]; if (!local(p, x, y)) continue;
     const au = Math.abs(lu.u), av = Math.abs(lu.v), d = Math.max(au, av);

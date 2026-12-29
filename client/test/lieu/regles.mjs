@@ -9,6 +9,7 @@ import { garer } from '@shared/comportements/vie-zones';
 import { glisseMur, dansBoite, PRES_MIN, suivi, TAGS_PALAIS, tenirCamera } from '../../src/zones/camera-mur';
 import { niveauModele } from '../../src/zones/inst';
 import { foot } from '../../src/tuning';
+import { hauteurPlateau } from '@shared/pentes';
 import { BAS, baseDe, CORPS, dessiner, EAUX, GENOU, grille, HORS_JEU, marcher, monter, nomsPlace, OEIL, PAS, place, profondeur } from './monde.mjs';
 
 // `coupe` et `masse` (pour mille des poses de caméra) : la caméra à pied n'a pas de collision (B712), aucun lieu avec un mur n'est à 0 ;
@@ -191,7 +192,7 @@ function materiaux(k) {
 function camera(k) {
   const { G, g, d, cat, monde } = k, z = { aire: monde.sim.aire, cat }, out = [0, 0];
   const dedans = (x, y) => profondeur(cat, x, y) <= 0 || z.aire.some(b => dansBoite(b, x, y)) && !cat.murs?.some(b => dansBoite(b, x, y));
-  const blocs = monde.statics.filter(s => s.kind !== 'circle' && (s.z ?? 0) >= foot.camHeight && Math.min(s.hw, s.hh) >= 0.8);
+  const blocs = monde.statics.filter(s => s.kind !== 'circle' && (s.z ?? 0) - hauteurPlateau(s.x, s.y) >= foot.camHeight && Math.min(s.hw, s.hh) >= 0.8);
   let poses = 0, dehors = 0, derriere = [], coupe = [], masse = [], pres = [];
   // une pose tous les 3 m
   for (let j = 6; j < G.H; j += 12) for (let i = 6; i < G.L; i += 12) {

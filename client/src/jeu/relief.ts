@@ -3,7 +3,7 @@
 // téléphone la lit sous leur position (une voiture envoie la sienne en vol, dans les champs du looping).
 import { cos, hypot, sin } from '@shared/maths';
 import { AUTOUR, planer, reliefAuto } from '@shared/car';
-import { appui, assiette, DEMI_AUTO, hauteurPente, pasRelief, presPente, razRelief, relief, tangageVol, tenueK, type Assiette, type Relief } from '@shared/pentes';
+import { appui, assiette, DEMI_AUTO, gradientPente, hauteurPente, pasRelief, presPente, razRelief, relief, tangageVol, tenueK, type Assiette, type Gradient, type Relief } from '@shared/pentes';
 import { thud } from '../audio';
 import { cars, DT, fx, meBody, walker } from './monde';
 import { carOf } from '../tuning';
@@ -29,6 +29,7 @@ function retombee(x: number, y: number, z: number, choc: number): void {
   for (let k = 0; k < 4; k++) fx.puff(x + cos(k * 1.6) * 0.9, y + sin(k * 1.6) * 0.9, nowMs, z);
 }
 
+const gPied: Gradient = { gx: 0, gy: 0 };
 /** Après mon pas, parti de (x0, y0). `sous` : le relief de l'engin que je monte, qui a déjà fait son pas vertical (null : à pied). */
 export function pasPied(x0: number, y0: number, sous: Relief | null): void {
   engin = sous;
@@ -38,7 +39,10 @@ export function pasPied(x0: number, y0: number, sous: Relief | null): void {
     retombee(walker.x, walker.y, sous.z, sous.choc); sous.choc = 0;
   } else {
     if (walker.z !== pied.z) { razRelief(pied); pied.z = walker.z ?? 0; }
-    if (!pied.air && hauteurPente(x0, y0) > 0) { walker.x = x0 + (walker.x - x0) * PENTE_PIED; walker.y = y0 + (walker.y - y0) * PENTE_PIED; }
+    if (!pied.air && hauteurPente(x0, y0) > 0) {
+      gradientPente(x0, y0, gPied);
+      if (gPied.gx || gPied.gy) { walker.x = x0 + (walker.x - x0) * PENTE_PIED; walker.y = y0 + (walker.y - y0) * PENTE_PIED; }
+    }
     if (pied.z > 0 || hauteurPente(walker.x, walker.y) > 0) { pasRelief(pied, walker, x0, y0, false, DT); retombee(walker.x, walker.y, pied.z, pied.choc); }
     walker.z = pied.z;
   }
