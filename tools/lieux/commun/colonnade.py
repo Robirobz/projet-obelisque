@@ -6,10 +6,13 @@ import json, math, os
 import numpy as np
 
 import atlas_colonnade as AT
+import boutiques_colonnade as BC
 import brouillon as B
+import chez_voisin as CV
 import plan_lieu as PLN
 import sol_lieu as SL
 import zones_outils as ZO
+from colonnade_arcs import CALDAGUES, MEMORIAL, Arcs
 from colonnade_eglise import Eglise
 from colonnade_palais import BAL, CORN, CORPS, FOND, GAUCHE, Palais
 from colonnade_place import Place
@@ -27,11 +30,13 @@ TROUS = [NORD + [(GAUCHE, 112.7), (GAUCHE, 96.0), (-61.9, 96.0)], SUD + [(GAUCHE
 class Masses:
     """Faces de l'atlas, rangées par lumière : au soleil, à l'ombre (propre ou portée), en creux."""
     feuille = (AT.ZONES, AT.L, AT.H)
+    fond, vers = 41, None                                                          # au-delà, le dos d'un prisme ne se voit jamais ; `vers` : passage d'un repère tourné à celui du lieu
 
     def __init__(self, O): self.O = O; self.m = {k: Maille({'position': 3, 'normal': 3, 'uv': 2, 'aFen': 4}, {'aFen': (0.0, 0.0, 0.0, 0.0)}) for k in AT.COULEURS}
 
     def face(self, pts, n, piece, st, ou=None):
         """`st` : place de chaque sommet dans le morceau, de 0 à 1."""
+        if self.vers: pts, n = [self.vers[0](p) for p in pts], self.vers[1](n)
         S = ZO.VERS_SOLEIL; d = sum(a * b for a, b in zip(n, S)); m = [sum(p[i] for p in pts) / len(pts) + n[i] * 0.05 for i in range(3)]
         if ou is None: ou = '-creux' if n[2] < -0.5 else '-dos' if d < 0.05 or bool(self.O.a_l_ombre(*m)) else ''
         dessus, dessous = n[2] > 0.5, n[2] < -0.5
@@ -86,11 +91,11 @@ class Masses:
         for i in range(n):
             a = rot + 2 * math.pi * (i + 0.5) / n
             # au fond de la place, le dos ne se voit jamais
-            if cx > 41 and math.cos(a) > 0.8: continue
+            if cx > self.fond and math.cos(a) > 0.8: continue
             self.face([P(r0, i, z0), P(r0, i + 1, z0), P(r1, i + 1, z1), P(r1, i, z1)], (math.cos(a) * math.cos(p), math.sin(a) * math.cos(p), math.sin(p)), piece, [(0, 0), (1, 0), (1, 1), (0, 1)])
 
 
-class Colonnade(Palais, Eglise, Place, B.Brouillon):
+class Colonnade(Palais, Arcs, Eglise, Place, B.Brouillon):
     def volume_nu(self, v):
         if v['genre'] != 'colonnade': return super().volume_nu(v)
         M = self.M = Masses(self.O); self.miens = []
@@ -174,9 +179,21 @@ class Colonnade(Palais, Eglise, Place, B.Brouillon):
         mailles += [dict(nom=self.nom + '-masses' + k, mat='z-colonnade' + k, m=m) for k, m in self.M.m.items() if m.tri()]; textures += AT.textures(); mats += AT.mats()
 
 
+def troncs_nus(lieux, mailles, copies):
+    """B1286 : `chez_voisin` ôte les feuilles des arbres plantés chez ces lieux, pas les copies de leurs troncs : un tronc resté sans feuilles au-dessus de lui part aussi."""
+    F = CV.fiches.fiches(); B = [b for n in lieux for b in F[n]['catalogue']['aire']]; f = next(e['m'] for e in mailles if e['nom'].endswith('-platanes')); P = np.asarray(f.a['position']).reshape(-1, 3)[np.unique(f.idx)]; P = P[P[:, 1] > 3]
+    for c in copies:
+        if c['modele'] in ('tronc', 'platane') and B: p = np.asarray(c['poses'], float).reshape(-1, 5); nu = np.array([bool(CV.dans(B, np.array([[q[0], -q[2]]]))[0]) and np.hypot(P[:, 0] - q[0], P[:, 2] - q[2]).min() > 1.5 for q in p]); print('troncs nus ôtés :', c['modele'], int(nu.sum()), 'sur', len(p)); c['poses'] = p[~nu].reshape(-1).tolist()
+
+
 def construire(nom, fiche):
     f = os.path.join(B.DONNEES, nom + '.json')
     if not os.path.exists(f): raise SystemExit('relevé absent : python3 tools/lieux/lieu.py %s --releve' % nom)
-    sim, vie, mailles, textures, *reste = Colonnade(nom, fiche, json.load(open(f, encoding='utf-8'))).rendre(); vide = fiche['paquet']['style'].get('atlas_vide')
+    lieu = Colonnade(nom, fiche, json.load(open(f, encoding='utf-8'))); BC.brancher(lieu); sim, vie, mailles, textures, *reste = lieu.rendre()
+    # closes de tous côtés : déclarées, dans le repère du jeu, les passants les contournent
+    vie['pelouses'] = [[[round(q, 1) for q in lieu.rl.jeu(*p)] for p in L] for L in (MEMORIAL, CALDAGUES)]
+    troncs_nus(fiche['paquet']['style'].get('chez_voisin', ()), mailles, reste[2])
+    vide = fiche['paquet']['style'].get('atlas_vide')
+    if fiche['paquet']['style'].get('horizon_sud'): import colonnade_horizon as CH; CH.poser(lieu, mailles, reste[0])
     if vide: import atlas_serre as AS; textures = AS.serrer(mailles, textures, vide, 86)
     return (sim, vie, mailles, textures, *reste)

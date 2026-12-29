@@ -28,6 +28,10 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | étapes 1 et 2 (façades, pavés) faites, hors jeu ; square non praticable (option B, owner, 29 Dec) ; 58 devantures ordinaires à remplacer ; état, reste : `details-pontneuf.md` |
 | T822 | `arts`: quai François-Mitterrand, pont des Arts | review | builder | étapes 1 à 5 faites, ouvert depuis `galerie` ; reste : traversées en essais ; état : `details-arts.md` |
 | T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | étape 1 (volumes, lumière, sol) faite, hors jeu ; reste façades, notables, raccord |
+| T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | étapes 1 et 2 (façades) faites, hors jeu ; reste Sainte-Chapelle, boutiques, raccord |
+| T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | étapes 1 à 3 faites (volumes, façades, pont et statue de près), hors jeu ; square non praticable (option B, owner, 29 Dec) ; restent 58 devantures et les arbres : `details-pontneuf.md` |
+| T823 | `colonnade`: survey and draft (Colonnade, place du Louvre) | review | builder | hors jeu ; étapes 1 à 6 faites (volumes, Colonnade, église, arbres, horizon, arcs-boutants et pelouses), v8 à 74 % des octets, 94 % des textures ; reste les autres boutiques, raccord ; temps par image non mesuré |
+| T822 | `arts`: quai François-Mitterrand, pont des Arts | review | builder | étapes 1 à 4 (arbres, vie) faites, hors jeu ; reste : raccord ; état : `details-arts.md` |
 | T826 | `notredame`: survey and draft (parvis et cathédrale) | review | builder | étapes 1 à 3 (sol, cathédrale, bord sud) faites, v5, `horsJeu` ; reste façades des masses, arbres, boutiques, raccord |
 | T856–T860 | **Cinq piétons mémorables** (propriétaire, 29 déc. : « Lance les cinq ») ; état, ordre, réserve B1228–B1239 : `docs/personnages-memorables.md` | doing | | |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
@@ -40,12 +44,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite, dans l'ordre : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
-| T840 | Intérieur partagé : chaussures | doing | builder-interieur | Métier `chaussures`, environ 30 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
-| T841 | Intérieur partagé : opticien | doing | builder-interieur | Métier `opticien`, environ 30 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
-| T842 | Intérieur partagé : hall d'hôtel | doing | builder-interieur | Métier `hotel`, environ 40 adresses, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
-| T843 | Intérieur partagé : épicerie, primeur, bio | doing | builder-interieur | Métier `epicerie`, environ 25 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
-| T844 | Intérieur partagé : pharmacie | doing | builder-interieur | Métier `pharmacie`, environ 15 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
-| T845 | Intérieur partagé : chocolatier | doing | builder-interieur | Métier `chocolatier`, environ 15 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
+| T840 | Intérieur partagé : chaussures | review | builder-interieur | Métier `chaussures`, 56 pièces, seize modèles à vraie ouverture, semelle, talon, lacets ou bride ; deux ambiances (bottier, baskets). Au plus 4 482 triangles dedans (démonstrations de 4,5 et 11 m), 2,56 Mio, 236 440 octets. Vu au banc, à l'ombre seulement. `devantures-hd.md`, « Les chaussures ». |
+| T850 | Corriger les quatre intérieurs partagés après la relecture à froid | review | builder-interieur | Sonde sans navigateur (`banc_metier.py --sonde`) : pièces qui se traversent, pied enfoncé, siège dos à sa table ; les démonstrations doivent la passer (`t776`). Café, vêtements, bijoux en v2 : chaises face aux tables, tabouret, plante, cabine accessible, chapeau hors du vase, linge lilas et rose, montre sur son socle, `colonne-claire`. Démonstrations du restaurant desserrées. Boulangerie, restaurant, beauté : paquets inchangés. Usage : `devantures-hd.md` |
 
 ## Rues en cours
 
@@ -331,4 +331,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1156 | (T702) `georgev` seen from the Étoile (`repli-*`): add lamps and car silhouettes (`silhouettes`) | todo |
 | B1159 | (T702) Étoile: low arcaded building with a flat brown roof panel seen from (-2035; -34) heading 341°, left of the hôtel | todo |
 | B1221 | (T822) quais de `galerie`, `quai` sans joints (`aLocal`) | todo |
+| B1294 | (T823) `colonnade`: the car-park ramp in the square and its black railing (1.3 m) are not drawn | todo |
 | B1227 | (T823) `colonnade`: isolated bright, red or cyan pixels on façades at 2x, already in v3 (15 and 39 pixels in two views, 12 and 1 in v4); not cracks (a backing wall changed nothing), cause not found | todo |

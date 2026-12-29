@@ -803,6 +803,7 @@ class Brouillon:
             for x, y in [q for q in (PLN.points(b)[0] for b in self.d.get('bancs', [])) if x0 < q[0] < x1 and y0 < q[1] < y1 and ici(*q)][::pas]:
                 w = self.voie(x, y); self.banc_simple(x, y, math.atan2(w[0][1], w[0][0]) if w else 0.0)
         for x, y, rot, *_ in [] if 'mats' in self.st else self.le_long(26.0, 0.9):
+            if self.FL and self.FL.eclaire(x, y): continue                        # T824 : ce pont a ses candélabres
             q = au_large(x, y, rot, 0.25, 0.18, lambda a, b: p.ici(a, b, 1), GLISSE_LOIN, 'réverbère') if ici(x, y) else (x, y) if self.ok(x, y, 0.25) and p.ici(x, y, 1) else None      # hors de l'aire, un décor : il reste où il est
             if q: x, y = q; poser(x, y, rot, 0.3, 'reverbere', True, ici(x, y)); self.ombre(x, y, 0.08, 0.08, 5.2, 0.6)
         # terrasses de café avant le reste : contre un front, là où le trottoir garde 1,8 m de passage
@@ -1119,6 +1120,7 @@ class Brouillon:
         if self.FL: self.FL.batir()
         if 'facade_seine' in self.st: import facade_seine; self.FS = facade_seine.Seine(self, self.st['facade_seine'])      # T822 : palais, grille et maisons d'un bord de Seine
         if 'facade_dauphine' in self.st: import facade_dauphine; self.FD = facade_dauphine.Maisons(self, self.st['facade_dauphine'])      # T824 : maisons d'une place, sur les côtés de volumes laissés nus
+        if 'facade_cite' in self.st: import facade_cite; self.FI = facade_cite.Facades(self, self.st['facade_cite'])      # T825 : palais, casernes et maisons de l'île de la Cité
         if 'institut' in self.st: import institut; self.IN = institut.Institut(self, self.st['institut'])      # T822 : le palais qui ferme le pont des Arts
         if 'profil' in self.st:                                                    # T651 : files, piste et couloir à la place des tirets de l'axe
             self.profil = PR.Profil(self.p, self.st['profil'], self.passages); self.traits = [t for t in self.traits if t[3] or not self.profil.dans(*t[0])]
@@ -1275,8 +1277,9 @@ class Brouillon:
             if reste.tri(): mailles.append(dict(nom='%s-%s%d' % (nom, base, nb), mat=mat, m=reste, **k))
         if 'facade_seine' in self.st: a, b, c = self.FS.rendre(nom); mailles += a; textures += b; mats += c      # T822
         if 'facade_dauphine' in self.st: a, b, c = self.FD.rendre(nom); mailles += a; textures += b; mats += c      # T824
+        if 'facade_cite' in self.st: a, b, c = self.FI.rendre(nom); mailles += a; textures += b; mats += c      # T825
         if 'institut' in self.st: a, b, c = self.IN.rendre(nom); mailles += a; textures += b; mats += c      # T822
-        if self.FL: mailles += self.FL.mailles(nom); mats += self.FL.mats()
+        if self.FL: mailles += self.FL.mailles(nom); mats += self.FL.mats(); textures += self.FL.textures(); copies += self.FL.copies()
         if self.FL and not self.FL.c.get('bati'): pass
         elif self.jeu == 'pierre': mailles += self.FA.mailles(nom, (self.p.y0 + self.st.get('rangees_jusqu', self.p.y1)) / 2) if self.fronts and self.st.get('blocs') != 1 else self.FA.mailles(nom); textures += self.FA.textures(); mats += self.FA.mats()
         else:
