@@ -12,8 +12,9 @@ import { spawnPoint } from '@shared/proto';
 import { collideCars, DEFAULT_CAR, IDLE_INPUT, makeCar, stepCar } from '@shared/car';
 import { arbreCache, cacherArbres } from '../src/zones/masque';
 import { MARGES, NIVEAUX, niveauArbre } from '../src/zones/inst';
+import { LIEUX } from '@shared/gp';
 import { avancer, cycleNeuf } from '../src/zones/cycle';
-import { brancherZones, ecranZones, etatZones, imageZones, pasZones, viesOuvertes } from '../src/zones/zones';
+import { brancherZones, ecranZones, etatZones, garderZones, gardeesPretes, imageZones, pasZones, viesOuvertes } from '../src/zones/zones';
 
 const DT = 1 / 60, T = ZONES.find(z => z.nom === 'tuileries');
 const sim = pietons => ({ nom: T.nom, pietons, aire: [[116, 0, 14, 2.9]].map(boiteAire), solides: [], trottoirs: [] });
@@ -239,6 +240,21 @@ describe('moteur', () => {
     pasZones(t += DT, 0, 0, 0, 0, false, true, []); expect(mur()).toBe(true);
     vi.unstubAllGlobals();
     CARREFOURS[ZONES.indexOf(M)].push(...groupe);
+  }, 20000);
+  it('T735 : la course attend ses quatre lieux : redemandés après un échec, même refusés par le serveur, montés déblayés, puis rendus', async () => {
+    const L = LIEUX.map(n => ZONES.find(z => z.nom === n)), scene = place(), packs = Object.fromEntries(L.map(z => [nomPaquet(z), paquet(z, [])])); let refus = 5;
+    vi.stubGlobal('location', { search: '?zonebase=http://essai/', protocol: 'http:' }); vi.stubGlobal('document', { baseURI: 'http://essai/' });
+    vi.stubGlobal('fetch', async u => (u.includes('/etoile-') && refus-- > 0 ? new Response('', { status: 404 }) : new Response(packs[u.split('/').pop()])));
+    brancherZones({ scene, renderer: { initTexture() {}, compileAsync: async () => {} }, camera: new THREE.PerspectiveCamera(), veille() {} });
+    let t = 5000; const passes = [], vus = new Set(), degager = p => { passes.push(p.nom); };
+    // serveur d'avant (niveau 1), rien de permis, joueur à la cabine : la course n'en dépend pas
+    const jouer = async (n, dt = DT) => { for (let i = 0; i < n; i++) { t += dt; pasZones(t, -95, 0, 0, 0, false, false, [], 1); imageZones(false); vus.add(gardeesPretes()); await new Promise(r => setTimeout(r, 1)); } };
+    garderZones(LIEUX, degager);
+    await jouer(150); expect(vus.has(4)).toBe(false); expect(vus.has(-1)).toBe(true);
+    await jouer(700, 0.05); expect(gardeesPretes()).toBe(4); expect(passes.sort()).toEqual([...LIEUX].sort());
+    // la course finie, les lieux déblayés s'en vont tout de suite : on ne se promène pas dans une avenue sans arbres
+    garderZones([]); await jouer(3); expect(LIEUX.map(n => etatZones().find(z => z.nom === n).etat)).toEqual(['repos', 'repos', 'repos', 'repos']);
+    vi.unstubAllGlobals();
   }, 20000);
   it('T288 : dans la rue, ce que ses murs cachent de la place sort de la couche dessinée, et y revient', async () => {
     const R = ZONES[0], scene = place(), camera = new THREE.PerspectiveCamera();

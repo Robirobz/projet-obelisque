@@ -36,7 +36,7 @@ export const attenteZones = (): string => (coupees ? 'coupées (?zones=0)' : dro
 // objets gardés : aucune allocation par pas
 const ETAT = { enLigne: false, serveurZones: false, ailleurs: false, banc: false, attente: '' }, DROITS: Droits = { peutCharger: false, doitFermer: false, raison: '' };
 function droitsJeu(): Droits {
-  ETAT.enLigne = net.online; ETAT.serveurZones = net.zones; ETAT.ailleurs = GEL.ailleurs || toutFermer; ETAT.banc = GEL.banc; ETAT.attente = zonesGardees() ? '' : attente;
+  ETAT.enLigne = net.online && !zonesGardees(); ETAT.serveurZones = net.zones; ETAT.ailleurs = GEL.ailleurs || toutFermer; ETAT.banc = GEL.banc; ETAT.attente = zonesGardees() ? '' : attente;
   return droits(ETAT, DROITS);
 }
 

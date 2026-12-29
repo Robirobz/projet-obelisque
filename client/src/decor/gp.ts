@@ -1,30 +1,99 @@
-// Le décor du Grand Prix (T733) : barrières rouges et blanches, ligne à damier, cases de la grille et portique de départ, en UN
-// maillage à couleurs de sommets, plus un second pour les cinq feux du portique, dont seules les couleurs changent (matériau du
-// mobilier : aucun programme nouveau, deux draw calls), construits au chargement et cachés ; et la lumière de
+// Le décor du Grand Prix (T733, T735), construit au chargement et caché, en trois maillages : le ruban d'enrobé (le matériau du sol
+// de la place avec sa petite carte : même programme, mêmes ombres), tout le reste à couleurs de sommets (murets, vibreurs, ligne à
+// damier, cases de la grille, portique), et les cinq feux du portique, dont seules les couleurs changent ; et la lumière de
 // fin d'après-midi du monde, faite des seules lumières et de la brume de la scène (le soleil garde sa direction : les ombres du sol sont cuites).
 import * as THREE from 'three';
-import { BARRIERE, BARRIERES, DEPART_S, FEUX, grille, PILOTES, pose } from '@shared/gp';
-import { groundAt } from '@shared/world';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { BARRIERE, BARRIERE_EP, courbure, DEPART_S, FEUX, grille, LONGUEUR, PILOTES, PISTE_DEMI, pose, TRONCONS } from '@shared/gp';
+import { WORLD } from '@shared/world';
+import { materiau, variante } from '../zones/zones';
 import { box, colored, vcFlat, type Part } from './outils';
 
-const ROUGE = 0xc8282c, BLANC = 0xf2f2ee, NOIR = 0x17181c;
+const ROUGE = 0xc8282c, BLANC = 0xf2f2ee, NOIR = 0x17181c, BETON = 0xb9b7b0, BETON2 = 0xa9a7a1;
 /** Lampe éteinte et allumée (rouge pur, à 1 : au-delà, le rendu la tire au rose). */
 const ETEINT = new THREE.Color(0x2a0806), ALLUME = new THREE.Color(1, 0, 0);
 const SOIR = { soleil: 0xffc27a, hemi: 0xc9b6d8, brume: 0xe8b98c };
+/** Dessus du ruban : au-dessus des bordures (0,12 m) qu'il recouvre là où la piste traverse un trottoir. Les voitures y roulent
+ *  (`poserRuban`). MURET : hauteur des murets, depuis la chaussée. */
+export const RUBAN = 0.14, MURET = 0.8;
+/** Un virage a ses vibreurs et ses murets rouges et blancs au-delà de cette courbure (rayon de 110 m). */
+const VIRAGE = 1 / 110;
+
+/** Des quadrilatères à une couleur chacun, dans le repère du rendu : une face vue par face, rien dessous ni derrière. */
+class Faces {
+  private pos: number[] = []; private nor: number[] = []; private col: number[] = []; private c = new THREE.Color();
+  private u = new THREE.Vector3(); private v = new THREE.Vector3();
+  /** Coins dans le sens direct vu de dehors : [x, y, z] de la simulation, z la hauteur. */
+  quad(a: number[], b: number[], c: number[], d: number[], teinte: number): void {
+    const n = this.u.set(b[0] - a[0], b[2] - a[2], -(b[1] - a[1])).cross(this.v.set(d[0] - a[0], d[2] - a[2], -(d[1] - a[1]))).normalize(); this.c.setHex(teinte);
+    for (const p of [a, b, c, a, c, d]) { this.pos.push(p[0], p[2], -p[1]); this.nor.push(n.x, n.y, n.z); this.col.push(this.c.r, this.c.g, this.c.b); }
+  }
+  geometrie(): THREE.BufferGeometry {
+    const g = new THREE.BufferGeometry(); for (const [k, t] of [['position', this.pos], ['normal', this.nor], ['color', this.col]] as const) g.setAttribute(k, new THREE.Float32BufferAttribute(t, 3)); return g;
+  }
+}
+const en = (s: number, e: number, z: number): number[] => { const q = pose(s, e); return [q.x, q.y, z]; };
+
+/** Les murets : trois faces vues (piste, dessus, dehors), béton clair en ligne droite, rouges et blancs dans les virages. */
+function murets(f: Faces): void {
+  let raie = 0;
+  for (const { s, boite: b } of TRONCONS) {
+    const c = b.ca ?? 1, d = b.sa ?? 0, n = Math.ceil(b.hw * 2 / 3), l = b.hw * 2 / n, vif = Math.abs(courbure(s)) > VIRAGE;
+    const coin = (u: number, v: number, z: number) => [b.x + c * u - d * v, b.y + d * u + c * v, z];
+    for (let k = 0; k < n; k++) {
+      const u0 = -b.hw + l * k, u1 = u0 + l, h = BARRIERE_EP, t = raie++ % 2 ? (vif ? BLANC : BETON) : vif ? ROUGE : BETON2;
+      f.quad(coin(u0, -h, 0), coin(u1, -h, 0), coin(u1, -h, MURET), coin(u0, -h, MURET), t);
+      f.quad(coin(u1, h, 0), coin(u0, h, 0), coin(u0, h, MURET), coin(u1, h, MURET), t);
+      f.quad(coin(u0, -h, MURET), coin(u1, -h, MURET), coin(u1, h, MURET), coin(u0, h, MURET), t);
+    }
+  }
+}
+/** Les vibreurs : à la corde de chaque virage, une bande en pente douce (3,5 cm au bord) de dents rouges et blanches de 1,5 m. */
+function vibreurs(f: Faces): void {
+  for (let s = 0, k = 0; s < LONGUEUR; s += 1.5, k++) {
+    const c = courbure(s); if (Math.abs(c) < VIRAGE) continue;
+    const cote = Math.sign(c), e0 = cote * (PISTE_DEMI - 1), e1 = cote * (PISTE_DEMI + 0.25), z0 = RUBAN + 0.004, z1 = RUBAN + 0.035;
+    const a = en(s, e0, z0), b = en(s + 1.5, e0, z0), d = en(s, e1, z1), g = en(s + 1.5, e1, z1), t = k % 2 ? BLANC : ROUGE;
+    if (cote > 0) f.quad(a, b, g, d, t); else f.quad(d, g, b, a, t);
+  }
+}
+/** La carte du ruban, en travers de la piste : luminance de l'enrobé (la gomme en fonce deux bandes, les bords s'éclaircissent de
+ *  poussière), raies blanches des bords ; aucune ombre cuite. Le long, un ton par plaque d'enrobé. */
+function carteRuban(): THREE.DataTexture {
+  const l = 64, h = 2048, d = new Uint8Array(l * h * 2), hasard = (n: number) => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
+  for (let j = 0; j < h; j++) {
+    const e = Math.abs((j + 0.5) / h - 0.5) * WORLD.halfH * 2; if (e > 8) continue;
+    const gomme = Math.exp(-(((e - 1.1) / 0.75) ** 2)), bord = Math.max(0, Math.min(1, (e - 2.9) / 1.4)), raie = Math.max(0, 1 - Math.abs(e - (PISTE_DEMI - 0.15)) / 0.17);
+    for (let i = 0; i < l; i++) {
+      const y = 104 - 17 * gomme + 12 * bord + 8 * (hasard(i + 1) - 0.5) + 6 * (hasard(i * 57 + j * 3.7) - 0.5);
+      const o = (j * l + i) * 2; d[o] = y + (222 - y) * Math.min(1, raie * 1.6);
+    }
+  }
+  const t = new THREE.DataTexture(d, l, h, THREE.RGFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.unpackAlignment = 1;
+  t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 8; t.needsUpdate = true; return t;
+}
+const uni = (d: number[], f: THREE.PixelFormat): THREE.DataTexture => { const t = new THREE.DataTexture(new Uint8Array(d), 1, 1, f); t.unpackAlignment = 1; t.needsUpdate = true; return t; };
+/** Le ruban : une nappe de 2 m en 2 m d'un muret à l'autre, dont la carte suit la piste (u : l'abscisse, v : l'écart). */
+function ruban(scene: THREE.Scene): THREE.Mesh | null {
+  const sol = materiau(scene, 'sol'); if (!sol) return null;
+  // chrominance neutre ; masque : tout en asphalte
+  const tex = new Map<string, THREE.Texture>([['carte', carteRuban()], ['chroma', uni([128, 128], THREE.RGFormat)], ['masque', uni([0, 0, 255, 0], THREE.RGBAFormat)]]);
+  const mat = variante(sol, { nom: 'gp-enrobe', base: 'sol', tex: { map: 'carte', groundC: 'chroma', matMask: 'masque' } }, tex);
+  const n = Math.round(LONGUEUR / 2), pos: number[] = [], nor: number[] = [], uv: number[] = [], idx: number[] = [], large = BARRIERE + BARRIERE_EP;
+  for (let k = 0; k <= n; k++) for (const e of [-large, large]) {
+    const s = k * LONGUEUR / n, q = pose(s, e); pos.push(q.x, RUBAN, -q.y); nor.push(0, 1, 0); uv.push(s / (WORLD.halfW * 2), 0.5 + e / (WORLD.halfH * 2));
+    if (k < n && e < 0) { const i = k * 2; idx.push(i, i + 2, i + 3, i, i + 3, i + 1); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+  const o = new THREE.Mesh(g, mat); o.name = 'gp-ruban'; o.receiveShadow = true; return o;
+}
 
 export interface DecorGp { montrer(n: boolean): void; /** Nombre de feux rouges allumés, de gauche à droite. */ allumer(n: number): void }
 export function decorGp(scene: THREE.Scene): DecorGp {
   const p: Part[] = [];
-  /** Un pavé posé au sol en (x, y), tourné selon le cap h : longueur le long du cap, hauteur, largeur, base à z0. */
+  /** Un pavé posé sur le ruban en (x, y), tourné selon le cap h : longueur le long du cap, hauteur, largeur, base à z0. */
   const pave = (x: number, y: number, h: number, l: number, ht: number, ep: number, z0: number, c: number) =>
-    p.push([box(l, ht, ep, 0, z0 + ht / 2, 0).rotateY(h).translate(x, groundAt(x, y), -y), c]);
-  // les barrières : des tronçons de 3 m au plus, rouges et blancs en alternance, le long de chaque boîte solide
-  let raie = 0;
-  for (const b of BARRIERES) {
-    if (b.kind !== 'box') continue;
-    const c = b.ca ?? 1, s = b.sa ?? 0, h = Math.atan2(s, c), n = Math.ceil(b.hw * 2 / 3), l = b.hw * 2 / n;
-    for (let k = 0; k < n; k++) { const u = -b.hw + l * (k + 0.5); pave(b.x + c * u, b.y + s * u, h, l, 0.55, b.hh * 2, 0, raie++ % 2 ? BLANC : ROUGE); }
-  }
+    p.push([box(l, ht, ep, 0, z0 + ht / 2, 0).rotateY(h).translate(x, RUBAN, -y), c]);
   for (let k = 0; k < 9; k++) for (let j = 0; j < 2; j++) { const q = pose(DEPART_S + j * 0.8, -4 + k); pave(q.x, q.y, q.h, 0.8, 0.012, 1, 0, (k + j) % 2 ? NOIR : BLANC); }
   for (const s of [-1, 1]) { const q = pose(DEPART_S, s * (BARRIERE + 0.4)); pave(q.x, q.y, q.h, 0.3, 5.1, 0.3, 0, NOIR); }
   for (let k = 0; k < 16; k++) for (let j = 0; j < 2; j++) { const q = pose(DEPART_S, -5.4 + k * 0.72); pave(q.x, q.y, q.h, 0.25, 0.4, 0.75, 4.3 + j * 0.4, (k + j) % 2 ? NOIR : BLANC); }
@@ -39,9 +108,11 @@ export function decorGp(scene: THREE.Scene): DecorGp {
   for (let k = 0; k < FEUX; k++) {
     const e = (FEUX - 1) / 2 - k, q = pose(DEPART_S, e * 1.1);
     pave(q.x, q.y, q.h, 0.24, 0.9, 0.92, 3.4, NOIR);
-    lampes.push([box(0.1, 0.7, 0.7, 0, 0, 0).rotateY(depart.h).translate(q.x - Math.cos(depart.h) * 0.16, groundAt(q.x, q.y) + 3.85, -q.y + Math.sin(depart.h) * 0.16), 0]);
+    lampes.push([box(0.1, 0.7, 0.7, 0, 0, 0).rotateY(depart.h).translate(q.x - Math.cos(depart.h) * 0.16, RUBAN + 3.85, -q.y + Math.sin(depart.h) * 0.16), 0]);
   }
-  const m = new THREE.Mesh(colored(p), vcFlat); m.name = 'gp-circuit'; m.visible = false; scene.add(m);
+  const f = new Faces(); murets(f); vibreurs(f);
+  const m = new THREE.Mesh(mergeGeometries([colored(p), f.geometrie()])!, vcFlat); m.name = 'gp-circuit'; m.visible = false; scene.add(m);
+  const enrobe = ruban(scene); if (enrobe) { enrobe.visible = false; enrobe.userData.mobile = true; scene.add(enrobe); }
   const feux = new THREE.Mesh(colored(lampes), vcFlat); feux.name = 'gp-feux'; feux.visible = false; scene.add(feux);
   const teintes = feux.geometry.attributes.color as THREE.BufferAttribute, parLampe = teintes.count / FEUX;
   let allumes = -1;
@@ -58,7 +129,7 @@ export function decorGp(scene: THREE.Scene): DecorGp {
   return {
     allumer,
     montrer(n) {
-      m.visible = feux.visible = n;
+      m.visible = feux.visible = n; if (enrobe) enrobe.visible = n;
       const sun = scene.children.find(o => (o as THREE.DirectionalLight).isDirectionalLight) as THREE.DirectionalLight | undefined;
       const hemi = scene.children.find(o => (o as THREE.HemisphereLight).isHemisphereLight) as THREE.HemisphereLight | undefined;
       const fog = scene.fog as THREE.Fog | null;

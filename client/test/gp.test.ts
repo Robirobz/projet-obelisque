@@ -3,10 +3,11 @@ import { garderZones, zonesGardees } from '../src/zones/zones';
 import { decorGp } from '../src/decor/gp';
 import { describe, expect, it } from 'vitest';
 import { collideCars, F1_CAR, makeCar, stepCar, type CarInput, type CarState } from '@shared/car';
-import { AXE, BARRIERE, BARRIERE_EP, BARRIERES, COULOIR, LIEUX, classement, DECOMPTE, DEPART_S, feuxAllumes, grille, LONGUEUR, nouvelleCourse, piloter, PILOTES, PISTE, PISTE_DEMI, pose, projeter, stepCourse, TOURS } from '@shared/gp';
+import { AXE, BARRIERE, BARRIERE_EP, BARRIERES, COULOIR, courbure, distancePiste, LIEUX, classement, DECOMPTE, DEPART_S, feuxAllumes, grille, LONGUEUR, nouvelleCourse, piloter, PILOTES, PISTE, PISTE_DEMI, pose, projeter, stepCourse, TOURS } from '@shared/gp';
 import { laneDist, LANES, makeProps, staticGap, STATICS } from '@shared/world';
 import { inscrire, desinscrire, horsAire, ZONES, nomPaquet } from '@shared/zones';
-import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
+import { deBase64, decompresser, lirePaquet, POSE } from '../src/zones/paquet';
+import { deblayer, DEMONTABLES } from '../src/zones/deblai';
 import { ARRET, COURSE, devantPorte, GIVREE, presPorte, SECRETE, TOUTES_CABINES } from '@shared/passage';
 
 const DT = 1 / 60;
@@ -29,32 +30,57 @@ function courir(secondes: number) {
   return { c, autos, horsPiste };
 }
 
+const MUR = BARRIERE + BARRIERE_EP, tourne = (a: number, b: number) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 describe('grand prix : le circuit', () => {
-  it('une boucle de 2 à 3 km sur les Champs-Élysées, un point par mètre, fermée', () => {
-    expect(LONGUEUR).toBeGreaterThan(2000); expect(LONGUEUR).toBeLessThan(3000);
+  it('une boucle de 2,5 à 3 km sur les Champs-Élysées, un point par mètre, fermée', () => {
+    expect(LONGUEUR).toBeGreaterThan(2500); expect(LONGUEUR).toBeLessThan(3000);
     PISTE.forEach((p, i) => { const q = PISTE[(i + 1) % LONGUEUR]; expect(Math.abs(Math.hypot(q.x - p.x, q.y - p.y) - 1)).toBeLessThan(0.15); });
-    // du Rond-Point (x ≈ -900) au tour de l'Arc (x ≈ -2185), et tout l'Arc est contourné
-    const xs = PISTE.map(p => p.x), ys = PISTE.map(p => p.y);
-    expect(Math.max(...xs)).toBeLessThan(-960); expect(Math.min(...xs)).toBeLessThan(-2175);
-    expect(Math.max(...ys)).toBeGreaterThan(50); expect(Math.min(...ys)).toBeLessThan(-55);
+    // du centre du Rond-Point (x = -897) au tour de l'Arc (x = -2125), que la piste contourne tous deux
+    const tour = (cx: number, cy: number) => { let a = 0; PISTE.forEach((p, i) => { const q = PISTE[(i + 1) % LONGUEUR]; a += tourne(Math.atan2(p.y - cy, p.x - cx), Math.atan2(q.y - cy, q.x - cx)); }); return a; };
+    expect(tour(-2124.7, -3.5)).toBeCloseTo(2 * Math.PI, 5); expect(tour(-897, -2)).toBeCloseTo(2 * Math.PI, 5);
   });
-  it('de longs virages : autour de l\'Arc, le cap tourne d\'au moins un demi-tour sur 250 m sans jamais serrer à moins de 20 m de rayon', () => {
-    const cap = (i: number) => pose(i).h, tourne = (a: number, b: number) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
-    let large = 0;
-    for (let s = 0; s < LONGUEUR; s += 5) {
-      if (PISTE[s].x > -2030) continue;
-      let t = 0; for (let k = 0; k < 250; k += 5) { const d = tourne(cap(s + k), cap(s + k + 5)); t += d; expect(Math.abs(d), `s=${s + k}`).toBeLessThan(5 / 20); }
-      large = Math.max(large, Math.abs(t));
+  it('T735 : de vrais virages, dans les deux sens, et des lignes droites courtes', () => {
+    // un virage : une suite de courbures de même signe, à moins de 200 m de rayon, qui tourne d'au moins 12°
+    const vire: { t: number; r: number }[] = []; let droite = 0, large = 0, courbe = 0;
+    for (let s = Math.round(DEPART_S), n = 0, t = 0, r = Infinity, signe = 0; n <= LONGUEUR; n++, s++) {
+      const c = courbure(s), q = Math.abs(c) < 1 / 200 ? 0 : Math.sign(c);
+      if (q !== signe || n === LONGUEUR) { if (signe && Math.abs(t) > 12 * Math.PI / 180) vire.push({ t, r }); signe = q; t = 0; r = Infinity; }
+      t += c; if (q) { r = Math.min(r, 1 / Math.abs(c)); courbe++; droite = 0; } else large = Math.max(large, ++droite);
     }
-    expect(large).toBeGreaterThan(Math.PI);
+    expect(vire.filter(v => v.t > 0).length).toBeGreaterThanOrEqual(12); expect(vire.filter(v => v.t < 0).length).toBeGreaterThanOrEqual(12);
+    expect(large).toBeLessThan(200); expect(courbe / LONGUEUR).toBeGreaterThan(0.5);
+    // une épingle (plus d'un demi-tour à moins de 20 m), et jamais plus serré que ce qu'une monoplace braque
+    const epingle = vire.filter(v => Math.abs(v.t) > Math.PI); expect(epingle.length).toBe(1); expect(epingle[0].r).toBeLessThan(20);
+    expect(Math.min(...vire.map(v => v.r))).toBeGreaterThan(13);
+    console.log('virages', vire.map(v => `${Math.round(v.t * 180 / Math.PI)}°/${Math.round(v.r)} m`).join(' '), 'droite', large, 'en courbe', (courbe / LONGUEUR).toFixed(2));
   });
-  it('rien des quatre lieux traversés (arbres, bancs, potelets, bassins) sur la piste', async () => {
-    const solides = [];
-    for (const n of LIEUX) { const cat = ZONES.find(z => z.nom === n)!; solides.push(...lirePaquet(await decompresser(deBase64(textes[`../public/zones/${nomPaquet(cat)}`])), cat).sim.solides); }
-    expect(solides.length).toBeGreaterThan(1500);
+  it('l\'aller et le retour ne se touchent pas : leurs murets restent dos à dos', () => {
     let pire = Infinity;
-    for (const o of solides) pire = Math.min(pire, Math.abs(projeter(o.x, o.y).ecart) - (o.kind === 'circle' ? o.r : Math.min(o.hw, o.hh)));
-    expect(pire).toBeGreaterThan(PISTE_DEMI);
+    for (let i = 0; i < LONGUEUR; i += 2) for (let k = i + 60; k < LONGUEUR - 60 + i && k < LONGUEUR; k += 2) pire = Math.min(pire, Math.hypot(PISTE[i].x - PISTE[k].x, PISTE[i].y - PISTE[k].y));
+    expect(pire).toBeGreaterThan(2 * MUR);
+  });
+  it('les lieux traversés sont dégagés de ce qui se démonte, et de rien d\'autre ; ce qui reste est à plus de 20 cm des murets', async () => {
+    let otes = 0, arbres = 0, pire = Infinity, avant = Infinity;
+    for (const n of LIEUX) {
+      const cat = ZONES.find(z => z.nom === n)!, lire = async () => lirePaquet(await decompresser(deBase64(textes[`../public/zones/${nomPaquet(cat)}`])), cat), p = await lire(), q = await lire();
+      deblayer(q, distancePiste, MUR, MUR + 1);
+      const gap = (o: (typeof p.sim.solides)[number]) => { let d = Infinity; for (let i = 0; i < LONGUEUR; i += 1) if (Math.abs(PISTE[i].x - o.x) < 40) d = Math.min(d, staticGap(o, PISTE[i].x, PISTE[i].y)); return d; };
+      for (const o of p.sim.solides) if (DEMONTABLES.has(o.tag)) avant = Math.min(avant, gap(o)); for (const o of q.sim.solides) pire = Math.min(pire, gap(o));
+      const reste = (l: typeof p.sim.solides) => l.filter(o => !DEMONTABLES.has(o.tag)).length; expect(reste(q.sim.solides), n).toBe(reste(p.sim.solides));
+      // les troncs dessinés et les troncs solides partent ensemble
+      const nb = (x: typeof p) => [x.inst.find(i => i.nom === 'platanes')!.poses.length / POSE, x.sim.solides.filter(o => o.tag === 'zone-arbre').length], [ia, sa] = nb(p), [ib, sb] = nb(q);
+      expect(ia - ib, n).toBe(sa - sb); arbres += ia - ib; otes += p.sim.solides.length - q.sim.solides.length;
+      q.mailles.forEach((m, k) => {
+        const o = p.mailles[k]; expect(m.idx.length).toBe(m.tri * 3); expect(m.idx.length).toBeLessThanOrEqual(o.idx.length);
+        if (m.coupes) expect(m.coupes.map(c => c[0])).toEqual(o.coupes!.map(c => c[0]));
+        if (/-(sol|bordures|peinture)/.test(m.nom)) expect(m.idx.length, m.nom).toBe(o.idx.length);
+        if (m.modele || !m.nom.startsWith(`${n}-mobilier`)) return;
+        // rien des meubles fondus ne reste au-dessus de la piste (témoin : le paquet entier y en a)
+        const pos = m.att.position.a; for (const i of m.idx) expect(distancePiste(pos[i * 3], -pos[i * 3 + 2]), `${m.nom}`).toBeGreaterThan(PISTE_DEMI);
+      });
+    }
+    console.log('retirés', otes, 'dont arbres', arbres, 'plus proche avant', avant.toFixed(2), 'après', pire.toFixed(2));
+    expect(avant).toBeLessThan(0.5); expect(arbres).toBeGreaterThan(50); expect(pire).toBeGreaterThan(MUR + 0.2);
   });
   it('l\'aire de course contient toute la piste, que les lieux soient ouverts ou non', () => {
     inscrire(COULOIR);
@@ -98,6 +124,13 @@ describe('grand prix : la course', () => {
     for (let i = 0; i < (DECOMPTE + 1) / DT; i++) { stepCourse(c, autos, DT); const n = feuxAllumes(c); if (n !== vus[vus.length - 1]) vus.push(n); }
     expect(vus).toEqual([0, 1, 2, 3, 4, 5, 0]); expect(c.ph).toBe('course');
   });
+  it('T735 : sans les lieux du circuit, le décompte ne commence jamais, et repart de zéro quand ils sont là', () => {
+    const c = nouvelleCourse(), autos = c.grille.map(r => { const p = grille(r); return makeCar(p.x, p.y, p.h); });
+    for (let i = 0; i < 300 / DT; i++) stepCourse(c, autos, DT, false);
+    expect([c.ph, c.t, feuxAllumes(c)]).toEqual(['feux', -DECOMPTE, 0]);
+    for (let i = 0; i < (DECOMPTE - 0.1) / DT; i++) stepCourse(c, autos, DT, true); expect(c.ph).toBe('feux');
+    for (let i = 0; i < 0.2 / DT; i++) stepCourse(c, autos, DT, true); expect(c.ph).toBe('course');
+  });
   it('rien ne bouge avant le vert', () => {
     const { autos } = courir(DECOMPTE - 0.1);
     autos.forEach((a, k) => { const g = grille(nouvelleCourse().grille[k]); expect(Math.hypot(a.x - g.x, a.y - g.y)).toBeLessThan(0.01); });
@@ -107,7 +140,7 @@ describe('grand prix : la course', () => {
     try {
       const { c, horsPiste } = courir(400);
       expect(horsPiste).toBeLessThan(PISTE_DEMI);
-      for (const p of c.pilotes) { expect(p.tour).toBe(TOURS); expect(p.meilleur).toBeGreaterThan(45); expect(p.meilleur).toBeLessThan(90); }
+      for (const p of c.pilotes) { expect(p.tour).toBe(TOURS); expect(p.meilleur).toBeGreaterThan(60); expect(p.meilleur).toBeLessThan(100); }
       expect(c.ph).toBe('fini');
       const ordre = classement(c); expect(ordre.length).toBe(PILOTES);
       for (let i = 1; i < ordre.length; i++) expect(c.pilotes[ordre[i]].fini).toBeGreaterThanOrEqual(c.pilotes[ordre[i - 1]].fini);
@@ -144,7 +177,7 @@ describe('grand prix : les lieux', () => {
     garderZones([]); expect(zonesGardees()).toBe(false);
   });
   it('le décor de la course n\'est pas pris pour une pièce de la place (que les lieux cessent de dessiner)', () => {
-    const scene = new THREE.Scene(); decorGp(scene);
-    for (const nom of ['gp-circuit', 'gp-feux']) expect(scene.getObjectByName(nom)!.userData.mobile, nom).toBe(true);
+    const scene = new THREE.Scene(), sol = new THREE.MeshStandardMaterial(); sol.name = 'sol'; scene.add(new THREE.Mesh(new THREE.PlaneGeometry(1, 1), sol)); decorGp(scene);
+    for (const nom of ['gp-circuit', 'gp-feux', 'gp-ruban']) expect(scene.getObjectByName(nom)!.userData.mobile, nom).toBe(true);
   });
 });

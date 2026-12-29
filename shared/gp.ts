@@ -3,7 +3,7 @@
 // tours, le classement et la conduite des concurrents. Les voitures roulent avec `stepCar`, comme toutes les autres.
 import * as det from './maths';
 import type { CarConfig, CarInput, CarState } from './car';
-import type { StaticShape } from './world';
+import type { BoxShape } from './world';
 import { boiteAire, type ZoneSim } from './zones';
 
 /** Demi-largeur de la piste, axe des barrières de chaque côté et leur demi-épaisseur (m). */
@@ -16,45 +16,63 @@ export const DECOMPTE = 6, FEUX = 5;
 /** Le joueur arrivé, la course se clôt au plus tard tant de secondes après son drapeau. */
 export const ATTENTE_FIN = 20;
 
-// Les Champs-Élysées du Rond-Point à l'Étoile (T734, carte annotée de l'owner). On monte l'avenue par la chaussée nord (vers
-// l'ouest, -x), on fait le tour de l'Arc dans le sens de la circulation (une longue courbe de 60 m de rayon), on redescend par la
-// chaussée sud et on fait demi-tour en épingle au bord du Rond-Point. Deux chicanes à l'aller, deux au retour.
-/** Axe de l'avenue et demi-écart des deux chaussées : leurs barrières tiennent entre les deux rangées d'arbres. */
-export const AXE = -1.5, BRAS = 7.2;
-const NORD = AXE + BRAS, SUD = AXE - BRAS;
-/** Une chicane sur la chaussée d'axe y : un coup vers le terre-plein, un coup vers le trottoir, en 70 m ; `sens` : le cap (±1 en x). */
-const chicane = (x: number, y: number, sens: number): [number, number][] => {
-  const dedans = y > AXE ? -1 : 1;
-  return [[x - 40 * sens, y], [x - 16 * sens, y + dedans * 2.2], [x + 16 * sens, y - dedans * 0.9], [x + 40 * sens, y]];
-};
-/** Points de passage, dans le sens de la course ; la courbe (Catmull-Rom) les traverse tous. */
-const PASSAGE: readonly [number, number][] = [
-  [-1000, NORD], [-1040, NORD], [-1150, NORD], ...chicane(-1300, NORD, -1), [-1450, NORD], [-1570, NORD], ...chicane(-1650, NORD, -1),
-  [-1800, NORD], [-1940, 5.4], [-2010, 5.6], [-2040, 8], [-2064, 26], [-2088, 46], [-2124, 56], [-2155, 49], [-2176, 31],
-  [-2185, -3], [-2176, -37], [-2155, -56], [-2124, -63], [-2088, -53], [-2064, -33], [-2040, -12], [-2010, -9], [-1940, SUD],
-  [-1840, SUD], ...chicane(-1730, SUD, 1), [-1570, SUD], [-1450, SUD], ...chicane(-1300, SUD, 1), [-1150, SUD], [-1040, SUD],
-  [-1000, SUD], [-986, AXE - 8.2], [-975, AXE - 5.6], [-971, AXE], [-975, AXE + 5.6], [-986, AXE + 8.2],
+// Les Champs-Élysées du Rond-Point à l'Étoile (carte annotée de l'owner), à vrais virages depuis T735 : l'aller et le retour ne
+// tiennent plus chacun sur sa chaussée, ils serpentent ensemble d'une façade à l'autre. La course dégage son couloir (arbres,
+// bancs, lampadaires : client/src/zones/deblai.ts) ; ce qui ne se déplace pas (façades, kiosques, bassins, l'Arc) reste dehors.
+/** Axe de l'avenue ; les deux sens se suivent à deux fois BRAS l'un de l'autre, barrières dos à dos. */
+export const AXE = -1.5, BRAS = 5.6;
+type Sommet = readonly [x: number, y: number, rayon: number];
+/** Là où l'aller et le retour serpentent ensemble : les sommets de la ligne à mi-chemin des deux, du Rond-Point vers l'Étoile. */
+const SERPENT: readonly Sommet[] = [
+  [-1150, AXE, 45], [-1190, 16.5, 48], [-1262, -18, 58], [-1332, 16, 58], [-1394, -17.5, 45], [-1432, -17.5, 24], [-1458, AXE, 24],
+];
+/** Les mêmes sommets pour un des deux sens, à `e` m de la ligne ; le rayon change d'autant. */
+const longe = (e: number): Sommet[] => SERPENT.map(([x, y, r], i): Sommet => {
+  const a = SERPENT[i - 1] ?? [x + 1, y], b = SERPENT[i + 1] ?? [x - 1, y], la = det.hypot(x - a[0], y - a[1]), lb = det.hypot(b[0] - x, b[1] - y);
+  const ux = (x - a[0]) / la, uy = (y - a[1]) / la, vx = (b[0] - x) / lb, vy = (b[1] - y) / lb, k = e / (1 + ux * vx + uy * vy);
+  return [x + (uy + vy) * k, y - (ux + vx) * k, r + e * Math.sign(ux * vy - uy * vx)];
+});
+/** Sommets du tracé, dans le sens de la course (contraire des aiguilles). */
+const SOMMETS: readonly Sommet[] = [
+  // la ligne droite de départ, puis les grandes courbes d'un trottoir à l'autre et une chicane serrée
+  ...longe(BRAS),
+  // la ligne droite, puis le trottoir nord : droite-gauche, chicane, longue courbe
+  [-1612, AXE + BRAS, 32], [-1644, 23, 30], [-1690, 23, 28], [-1716, 2.5, 28], [-1775, 2.5, 60], [-1835, 22, 55], [-1895, AXE + BRAS, 60],
+  // l'Étoile : on s'ouvre vers le nord, longue courbe, chicane derrière l'Arc, seconde courbe qui se referme
+  [-2012, AXE + BRAS, 60], [-2080, 70, 60], [-2150, 72, 45], [-2199, 22, 23], [-2176, -4.5, 16], [-2197, -32, 25], [-2160, -76, 40], [-2085, -76, 60], [-2015, AXE - BRAS, 60],
+  // le retour par le trottoir sud : longue courbe, chicane, ligne droite
+  [-1880, AXE - BRAS, 60], [-1815, -24, 70], [-1680, -24, 30], [-1655, AXE - BRAS, 28], [-1630, AXE - BRAS, 28], [-1606, -22, 28], [-1570, -22, 30], [-1540, AXE - BRAS, 32],
+  ...longe(-BRAS).reverse(),
+  // l'épingle du Rond-Point, en goutte autour de son centre
+  [-938, AXE - BRAS, 40], [-908, -19, 16], [-878, -18.5, 15], [-877, 15.5, 15], [-908, 16, 16], [-938, AXE + BRAS, 40],
 ];
 
 export interface Point { x: number; y: number }
 function trace(): Point[] {
-  const dense: Point[] = [], N = PASSAGE.length, q = (i: number): Point => { const [x, y] = PASSAGE[(i + N) % N]; return { x, y }; };
-  const mel = (a: Point, b: Point, ta: number, tb: number, t: number): Point => {
-    const u = (t - ta) / (tb - ta); return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u };
-  };
+  const N = SOMMETS.length, dense: Point[] = [], som = (i: number) => SOMMETS[(i + N) % N];
+  // chaque sommet est remplacé par l'arc de son rayon, tangent aux deux côtés ; les côtés restent droits entre deux arcs
   for (let i = 0; i < N; i++) {
-    const p0 = q(i - 1), p1 = q(i), p2 = q(i + 1), p3 = q(i + 2), pas = (a: Point, b: Point) => Math.sqrt(det.hypot(b.x - a.x, b.y - a.y));
-    const t1 = pas(p0, p1), t2 = t1 + pas(p1, p2), t3 = t2 + pas(p2, p3), n = Math.ceil(det.hypot(p2.x - p1.x, p2.y - p1.y) / 0.1);
-    for (let k = 0; k < n; k++) {
-      const t = t1 + (t2 - t1) * k / n, a1 = mel(p0, p1, 0, t1, t), a2 = mel(p1, p2, t1, t2, t), a3 = mel(p2, p3, t2, t3, t);
-      dense.push(mel(mel(a1, a2, 0, t2, t), mel(a2, a3, t1, t3, t), t1, t2, t));
-    }
+    const [ax, ay] = som(i - 1), [bx, by, r] = som(i), [cx, cy] = som(i + 1);
+    const la = det.hypot(bx - ax, by - ay), lb = det.hypot(cx - bx, cy - by), ux = (bx - ax) / la, uy = (by - ay) / la, vx = (cx - bx) / lb, vy = (cy - by) / lb;
+    const angle = det.atan2(ux * vy - uy * vx, ux * vx + uy * vy), t = r * Math.abs(det.sin(angle)) / (1 + det.cos(angle)), cote = Math.sign(angle);
+    const ox = bx - ux * t - uy * r * cote, oy = by - uy * t + ux * r * cote, n = Math.max(1, Math.ceil(r * Math.abs(angle) / 0.2));
+    for (let k = 0; k <= n; k++) { const a = angle * k / n, c = det.cos(a), s = det.sin(a), px = uy * r * cote, py = -ux * r * cote; dense.push({ x: ox + px * c - py * s, y: oy + px * s + py * c }); }
   }
-  // un point tous les mètres d'arc (à 10 cm près)
-  let total = 0; const cumul = dense.map((p, i) => { const r = dense[(i + 1) % dense.length], c = total; total += det.hypot(r.x - p.x, r.y - p.y); return c; });
-  const n = Math.round(total), out: Point[] = [];
-  for (let k = 0, i = 0; k < n; k++) { const s = k * total / n; while (i < dense.length - 1 && cumul[i + 1] <= s) i++; out.push(dense[i]); }
-  return out;
+  // un point tous les mètres d'arc
+  const cumul: number[] = []; let total = 0;
+  dense.forEach((p, i) => { const q = dense[(i + 1) % dense.length]; cumul.push(total); total += det.hypot(q.x - p.x, q.y - p.y); });
+  const n = Math.round(total); let pts: Point[] = [];
+  for (let k = 0, i = 0; k < n; k++) {
+    const s = k * total / n; while (i < dense.length - 1 && cumul[i + 1] <= s) i++;
+    const p = dense[i], q = dense[(i + 1) % dense.length], f = (s - cumul[i]) / (((i + 1 < dense.length ? cumul[i + 1] : total) - cumul[i]) || 1);
+    pts.push({ x: p.x + (q.x - p.x) * f, y: p.y + (q.y - p.y) * f });
+  }
+  // la courbure entre et sort des virages en une dizaine de mètres au lieu de sauter
+  for (let passe = 0; passe < 2; passe++) {
+    const L = 5, avant = pts;
+    pts = avant.map((_, k) => { let x = 0, y = 0; for (let j = -L; j <= L; j++) { const p = avant[(k + j + n) % n]; x += p.x; y += p.y; } return { x: x / (2 * L + 1), y: y / (2 * L + 1) }; });
+  }
+  return pts;
 }
 export const PISTE: Point[] = trace();
 /** Longueur d'un tour (m) : un point de PISTE par mètre. */
@@ -82,17 +100,49 @@ export function projeter(x: number, y: number, indice = -1, out: Projection = { 
   return out;
 }
 
+/** Courbure signée (1/m, positive à gauche) autour de l'abscisse s, prise sur 12 m. */
+export function courbure(s: number): number {
+  const a = pose(s - 6, 0, A).h, b = pose(s + 6, 0, B).h;
+  return det.atan2(det.sin(b - a), det.cos(b - a)) / 12;
+}
+
+// Le point de piste le plus proche, par case de 2 m, à moins de PROCHE m de l'axe
+const CASE = 2, PROCHE = 12, GX = -2240, GY = -110, GL = 700, GH = 110;
+let cases: Int16Array | null = null;
+/** Distance (m) à l'axe de la piste ; Infinity au-delà de 10 m. Sert à dégager le couloir (client/src/zones/deblai.ts). */
+export function distancePiste(x: number, y: number): number {
+  if (!cases) {
+    cases = new Int16Array(GL * GH).fill(-1); const d2 = new Float32Array(GL * GH).fill(Infinity), n = PROCHE / CASE;
+    PISTE.forEach((p, k) => {
+      const ci = Math.floor((p.x - GX) / CASE), cj = Math.floor((p.y - GY) / CASE);
+      for (let j = Math.max(0, cj - n); j <= Math.min(GH - 1, cj + n); j++) for (let i = Math.max(0, ci - n); i <= Math.min(GL - 1, ci + n); i++) {
+        const d = (GX + (i + 0.5) * CASE - p.x) ** 2 + (GY + (j + 0.5) * CASE - p.y) ** 2, c = j * GL + i;
+        if (d < d2[c]) { d2[c] = d; cases![c] = k; }
+      }
+    });
+  }
+  // les neuf cases autour : au creux d'un virage serré, le point le plus proche du centre de la case n'est pas celui de (x, y)
+  const ci = Math.floor((x - GX) / CASE), cj = Math.floor((y - GY) / CASE); let m = Infinity;
+  for (let j = Math.max(0, cj - 1); j <= Math.min(GH - 1, cj + 1); j++) for (let i = Math.max(0, ci - 1); i <= Math.min(GL - 1, ci + 1); i++) {
+    const k = cases[j * GL + i]; if (k < 0) continue;
+    for (let q = -3; q <= 3; q++) { const p = PISTE[mod(k + q)]; m = Math.min(m, (x - p.x) ** 2 + (y - p.y) ** 2); }
+  }
+  return m > 100 ? Infinity : Math.sqrt(m);
+}
+
 /** La ligne de départ et d'arrivée, en travers de la chaussée nord au-dessus du Rond-Point ; la grille est derrière elle. */
-export const DEPART_S = projeter(-1100, NORD).s;
+export const DEPART_S = projeter(-1080, AXE + BRAS).s;
 /** Case de départ du rang k (0 : la pole) : en quinconce comme en Formule 1, chaque voiture 3 m derrière la précédente, de
  *  l'autre côté ; 6 m entre deux voitures d'une même file. */
 export function grille(k: number): Pose {
   return pose(DEPART_S - 4 - k * 3, k % 2 ? -2.4 : 2.4);
 }
 
+/** Un tronçon de barrière : sa boîte solide, l'abscisse de son milieu et son côté (1 : à gauche de la course). */
+export interface Troncon { s: number; cote: number; boite: BoxShape }
 /** Un côté de barrière : des boîtes jointives (rien ne passe entre deux), longues en ligne droite, courtes en courbe. */
-function chaine(e: number): StaticShape[] {
-  const out: StaticShape[] = [], a: Pose = { x: 0, y: 0, h: 0 }, b: Pose = { x: 0, y: 0, h: 0 }, m: Pose = { x: 0, y: 0, h: 0 };
+function chaine(e: number): Troncon[] {
+  const out: Troncon[] = [], a: Pose = { x: 0, y: 0, h: 0 }, b: Pose = { x: 0, y: 0, h: 0 }, m: Pose = { x: 0, y: 0, h: 0 };
   for (let s = 0; s < LONGUEUR;) {
     let n = Math.min(12, LONGUEUR - s);
     pose(s, e, a);
@@ -103,18 +153,19 @@ function chaine(e: number): StaticShape[] {
     }
     pose(s + n, e, b);
     const dx = b.x - a.x, dy = b.y - a.y, l = det.hypot(dx, dy);
-    out.push({ kind: 'box', x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, hw: l / 2 + 0.15, hh: BARRIERE_EP, ca: dx / l, sa: dy / l, tag: 'gp' });
+    out.push({ s: s + n / 2, cote: Math.sign(e), boite: { kind: 'box', x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, hw: l / 2 + 0.15, hh: BARRIERE_EP, ca: dx / l, sa: dy / l, tag: 'gp' } });
     s += n;
   }
   return out;
 }
-export const BARRIERES: StaticShape[] = [...chaine(-BARRIERE), ...chaine(BARRIERE)];
+export const TRONCONS: Troncon[] = [...chaine(-BARRIERE), ...chaine(BARRIERE)];
+export const BARRIERES: BoxShape[] = TRONCONS.map(t => t.boite);
 
 /** L'aire où les voitures roulent le temps de la course : l'avenue et la place de l'Étoile, que leurs lieux soient
  *  ouverts ou non (les barrières tiennent la piste, rien n'y arrête une voiture). */
 export const COULOIR: ZoneSim = {
   nom: 'gp-couloir', solides: [], trottoirs: [],
-  aire: [boiteAire([-1495, AXE, 535, 16]), boiteAire([-2110, -3, 100, 72])],
+  aire: [boiteAire([-1445, -1, 595, 33]), boiteAire([-2122, -3.5, 95, 92])],
 };
 
 export interface Pilote {
@@ -130,6 +181,8 @@ export interface Course { ph: Phase; /** secondes depuis le vert (négatif : les
 
 // Adresse et trajectoire des sept concurrents (le pilote 0 est le joueur, qui part en queue de grille)
 const ADRESSE = [1, 0.99, 0.97, 0.95, 0.93, 0.91, 0.89, 0.87], LIGNE = [0, 1.6, -0.8, 0.6, -1.8, 1, -1.4, 0.2];
+/** Ce que la courbe tire un concurrent vers l'intérieur, au plus (m). */
+const CORDE = 1.6;
 const RANGS = [7, 0, 1, 2, 3, 4, 5, 6];
 
 export function nouvelleCourse(): Course {
@@ -142,8 +195,10 @@ export function nouvelleCourse(): Course {
 }
 
 const PR: Projection = { s: 0, ecart: 0 };
-/** Un pas de course, après le déplacement des voitures (`autos[k]` : celle du pilote k). */
-export function stepCourse(c: Course, autos: CarState[], dt: number): void {
+/** Un pas de course, après le déplacement des voitures (`autos[k]` : celle du pilote k). `pret` : les lieux du circuit sont là ; sans
+ *  eux le décompte ne commence pas (T735 : la course partait au bout de 45 s, dans un monde blanc). */
+export function stepCourse(c: Course, autos: CarState[], dt: number, pret = true): void {
+  if (c.ph === 'feux' && !pret) { c.t = -DECOMPTE; return; }
   c.t += dt;
   if (c.ph === 'feux') { if (c.t < 0) return; c.ph = 'course'; }
   c.pilotes.forEach((p, k) => {
@@ -193,7 +248,9 @@ export function piloter(c: Course, autos: CarState[], k: number, cfg: CarConfig,
   }
   p.bloque = v < 1 && c.t > 1 ? p.bloque + dt : 0;
   if (p.bloque > 1.2) { p.bloque = 0; p.recul = 1; }
-  let ecart = p.ligne;
+  // sa ligne, tirée vers la corde de la courbe où il entre
+  const k0 = courbure(n.s + 8);
+  let ecart = p.ligne * 0.7 + Math.max(-CORDE, Math.min(CORDE, k0 * 80));
   // une voiture juste devant, à peu près sur la même ligne : on passe de l'autre côté
   for (let j = 0; j < autos.length; j++) {
     if (j === k) continue;

@@ -5,13 +5,15 @@
 // quatre lieux sont chargés et gardés ouverts, le décompte attend qu'ils le soient.
 import { enGp, fixerGp } from './gp-etat';
 import { collideCars, F1_CAR, stepCar, type CarInput, type CarState } from '@shared/car';
-import { BARRIERES, classement, COULOIR, DECOMPTE, feuxAllumes, grille, LIEUX, nouvelleCourse, piloter, stepCourse, TOURS, type Course } from '@shared/gp';
+import { BARRIERE, BARRIERE_EP, BARRIERES, classement, COULOIR, distancePiste, feuxAllumes, grille, LIEUX, nouvelleCourse, piloter, stepCourse, TOURS, type Course } from '@shared/gp';
 import { COURSE, devantPorte, ARRET, TOUTES_CABINES } from '@shared/passage';
-import { STATICS } from '@shared/world';
-import { desinscrire, inscrire, zoneOuverte } from '@shared/zones';
+import { poserRuban, STATICS } from '@shared/world';
+import { desinscrire, inscrire } from '@shared/zones';
 import { F1_SLOT } from '@shared/proto';
-import { garderZones } from '../zones/zones';
-import { decorGp, type DecorGp } from '../decor/gp';
+import { gardeesPretes, garderZones } from '../zones/zones';
+import { deblayer } from '../zones/deblai';
+import { decorGp, RUBAN, type DecorGp } from '../decor/gp';
+import type { PaquetZone } from '../zones/paquet';
 import { fmtTime } from '@shared/lap';
 import { ai, body, cars, DT, el, fleetColors, fleetModels, meBody, scene, walker } from './monde';
 import { ajouterUsageMonter, auVolant, driving, leaveCarTo, mode } from './voiture';
@@ -24,9 +26,10 @@ let decor: DecorGp, hud: HTMLElement, feux: HTMLElement, tour: HTMLElement, rang
 const RANG_CACHE = -9500, PILOTES_IA = 7;
 /** Teintes des sept concurrents (la mienne garde la sienne, celle de la Concorde). */
 const TEINTES = [0x1466c8, 0xf2f2f2, 0x15171b, 0xf07818, 0x1e9e5a, 0xf2c21a, 0x8a2bb8];
-/** Sans les lieux au bout de ce délai (réseau, téléphone qui peine), la course part quand même. */
-const PATIENCE = 45;
-let course: Course | null = null, attendu = 0;
+/** Le couloir de la piste, dégagé dans chaque lieu avant qu'il se monte : sous les murets, et à moins d'1 m d'eux. */
+const degager = (p: PaquetZone): void => deblayer(p, distancePiste, BARRIERE + BARRIERE_EP, BARRIERE + BARRIERE_EP + 1);
+/** `prets` : combien des lieux de la course sont là (-1 : l'un vient d'échouer, il est redemandé) ; sans eux tous, elle ne part pas. */
+let course: Course | null = null, prets = 0;
 
 // Ce que le monde emprunte et rend : les places des voitures partagées et l'état de la circulation
 let autosAvant: { x: number; y: number; h: number }[] = [], circuAvant: { x: number; y: number; h: number; v: number; gone: number }[] = [];
@@ -34,19 +37,19 @@ const modelesAvant: number[] = [], teintesAvant: number[] = [];
 const autos: CarState[] = [], entrees: CarInput[] = Array.from({ length: PILOTES_IA }, () => ({ steer: 0, throttle: 0, brake: 0, handbrake: false }));
 
 export function entrerGp(): void {
-  if (enGp()) return; fixerGp(true); course = null; attendu = 0;
+  if (enGp()) return; fixerGp(true); course = null; prets = 0;
   autosAvant = cars.map(c => ({ x: c.s.x, y: c.s.y, h: c.s.h }));
   circuAvant = ai.map(a => ({ x: a.st.x, y: a.st.y, h: a.st.h, v: a.v, gone: a.gone }));
   cars.forEach((c, i) => poser(c.s, 0, RANG_CACHE - i * 20, 0));
   ai.forEach(a => { a.gone = 0; poser(a.st, 4000, 4000, 0); a.v = 0; });
-  STATICS.push(...BARRIERES); inscrire(COULOIR); garderZones(LIEUX);
+  STATICS.push(...BARRIERES); inscrire(COULOIR); garderZones(LIEUX, degager); poserRuban(RUBAN);
   for (let k = 0; k < PILOTES_IA; k++) { modelesAvant[k] = fleetModels[cars.length + k]; teintesAvant[k] = fleetColors[cars.length + k]; fleetModels[cars.length + k] = 2; fleetColors[cars.length + k] = TEINTES[k]; }
   decor.montrer(true); body.classList.add('gp');
 }
 export function sortirGp(): void {
   if (!enGp()) return; fixerGp(false); course = null;
   for (const b of BARRIERES) { const i = STATICS.indexOf(b); if (i >= 0) STATICS.splice(i, 1); }
-  desinscrire(COULOIR.nom); garderZones([]);
+  desinscrire(COULOIR.nom); garderZones([]); poserRuban(0);
   for (let k = 0; k < PILOTES_IA; k++) { fleetModels[cars.length + k] = modelesAvant[k]; fleetColors[cars.length + k] = teintesAvant[k]; }
   cars.forEach((c, i) => { const q = autosAvant[i]; poser(c.s, q.x, q.y, q.h); c.px = q.x; c.py = q.y; c.ph = q.h; });
   ai.forEach((a, i) => { const q = circuAvant[i]; poser(a.st, q.x, q.y, q.h); a.v = q.v; a.gone = q.gone; });
@@ -76,12 +79,12 @@ export function stepGp(): void {
   autos.length = 0; autos.push(moi); for (let k = 0; k < PILOTES_IA; k++) autos.push(ai[k].st);
   if (c.ph === 'feux') {
     const g = grille(c.grille[0]); poser(moi, g.x, g.y, g.h);
-    if ((attendu += DT) < PATIENCE && !LIEUX.every(zoneOuverte)) c.t = -DECOMPTE;
+    if (prets < LIEUX.length) prets = gardeesPretes();
   }
   for (let k = 1; k <= PILOTES_IA; k++) { const s = autos[k]; if (c.ph !== 'feux') stepCar(s, piloter(c, autos, k, F1_CAR, DT, entrees[k - 1]), F1_CAR, DT); ai[k - 1].v = hypot(s.vx, s.vy); }
   // mêmes chocs de carrosserie pour tous ; ni dégâts ni explosion en course
   for (let a = 0; a < autos.length; a++) for (let b = a + 1; b < autos.length; b++) collideCars(autos[a], autos[b], F1_CAR);
-  stepCourse(c, autos, DT);
+  stepCourse(c, autos, DT, prets === LIEUX.length);
   decor.allumer(feuxAllumes(c));
   afficher(c);
 }
@@ -91,13 +94,13 @@ const ordinal = (n: number) => n === 1 ? '1er' : `${n}e`;
 let dernier = '';
 function afficher(c: Course): void {
   const moi = c.pilotes[0], ordre = classement(c), pos = ordre.indexOf(0) + 1;
-  const feu = c.ph === 'feux' && c.t <= -DECOMPTE ? 'CIRCUIT…' : c.ph !== 'feux' && c.t < 1.2 ? 'PARTEZ' : moi.fini !== Infinity && c.ph !== 'fini' ? ordinal(pos) : '';
+  const feu = prets < 0 ? 'NOUVEL ESSAI' : prets < LIEUX.length ? `CIRCUIT ${prets}/${LIEUX.length}` : c.ph !== 'feux' && c.t < 1.2 ? 'PARTEZ' : moi.fini !== Infinity && c.ph !== 'fini' ? ordinal(pos) : '';
   const n = Math.min(TOURS, moi.tour + 1), chrono = moi.fini !== Infinity ? moi.fini : Math.max(0, c.t), rouges = feuxAllumes(c);
   const cle = `${feu}|${n}|${pos}|${c.ph}|${Math.floor(chrono * 10)}|${rouges}`;
   if (cle === dernier) return;
   // un bip par feu qui s'allume, un autre au vert
   const avant = dernier.split('|');
-  if (rouges > Number(avant[5] ?? 0)) ding(false); else if (feu !== avant[0] && feu) ding(feu === 'PARTEZ');
+  if (rouges > Number(avant[5] ?? 0)) ding(false); else if (feu !== avant[0] && feu && prets === LIEUX.length) ding(feu === 'PARTEZ');
   dernier = cle;
   feux.textContent = feu; tour.textContent = `TOUR ${n}/${TOURS}`; rangEl.textContent = `${ordinal(pos)} / ${c.pilotes.length}`;
   temps.textContent = fmtTime(chrono) + (moi.meilleur !== Infinity ? ` · meilleur ${fmtTime(moi.meilleur)}` : '');

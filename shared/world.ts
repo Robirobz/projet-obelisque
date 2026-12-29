@@ -126,7 +126,11 @@ export const reliefEn = (x: number, y: number): number => (relief !== null && x 
 /** Monde de Noël : la patinoire est de niveau avec le terre-plein, même là où elle déborde sur la chaussée (shared/noel.ts). */
 let glace: ((x: number, y: number) => boolean) | null = null;
 export const poserGlace = (f: typeof glace): void => { glace = f; };
+/** Grand Prix (T735) : le ruban d'enrobé couvre chaussée et trottoirs à une seule hauteur, partout où la course passe (0 : aucun). */
+let ruban = 0;
+export const poserRuban = (h: number): void => { ruban = h; };
 export function groundAt(x: number, y: number): number {
+  if (ruban > 0 && x < -850) return ruban;
   if (relief !== null && x > 106.5) return relief(x, y);
   if (glace !== null && glace(x, y)) return SLAB_H;
   const s = surfaceAt(x, y);
