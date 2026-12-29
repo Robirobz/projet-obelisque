@@ -22,7 +22,7 @@ Le critère : **une commande peut-elle dire que c'est juste ?** Oui : `sonnet`. 
 
 ## Tailler la tâche
 - **Un brief, un livrable.** L'agent T668 a coûté 20 M de jetons (4 à 6 M d'ordinaire) sans tourner en rond : son brief réunissait six livrables (atlas, vue lointaine, collisions, catalogue, images, traversée) sur cinq paquets. En 22 appels il avait déjà 124 k de contexte, relus par les 88 appels suivants ; 20 appels n'étaient que de l'attente (4,1 M). Il a pourtant ouvert la rue, là où T666, arrêté net au plafond, n'avait rien livré.
-- **`builder-visual` : `opus`, effort `medium` d'office** (propriétaire, 29 déc.) ; `effort: "high"` au lancement pour un monument ou des façades vues de près. Chiffres plus bas.
+- **`builder-visual` : `opus`, effort `medium` d'office** (propriétaire, 29 déc.) ; `effort: "high"` au lancement pour un monument ou des façades vues de près : environ 40 % plus cher, plus de relief, pas mieux noté à l'aveugle (un seul essai, trois façades, T739 : une tendance, pas une preuve).
 - Effort des raccords, fusions et corrections : voir la compétence `ajouter-un-lieu` (essai en `low` demandé par le propriétaire le 28 déc.).
 - Donc **pas de blocage au nombre d'appels** : 50 est un repère. Un raccord se découpe en trois briefs : géométrie et budgets ; traversées et essais ; voisins rebâtis, catalogue et docs. Seul le premier demande un modèle fort.
 
@@ -40,18 +40,3 @@ Malesherbes, Pépinière, Mathurins, Vignon : environ 704 M de jetons (relecture
 3. **Quatre rues voisines à la fois.** Elles rebâtissaient les mêmes parents (`tronchet`, `madeleine`, `haussmann`, `augustin`). Deux rues qui partagent un parent se raccordent **l'une après l'autre** ; leurs relevés et leurs dessins peuvent aller ensemble.
 
 **Le compactage à 200 k n'a pas agi sur les agents.** Mesuré : la session principale se compacte vers 170 à 235 k, mais T715 et T725, lancés après le réglage, ont attendu 367 k. Cause non établie (session ouverte avant le réglage, ou réglage ignoré par les agents). À vérifier au premier long agent d'une session neuve ; d'ici là, seul un brief court protège : à la fin d'un livrable, rendre la suite à un agent neuf.
-
-## Effort de `builder-visual` : `high` contre `medium` (essai du 29 déc., T739)
-Les n° 1, 3 et 5 de la rue de la Paix, dessinés deux fois : même brouillon, même brief, `opus` (le modèle d'office d'alors, `fable`, à sa limite), relecture à l'aveugle sur les mêmes vues.
-
-| | `medium` | `high` |
-|---|---|---|
-| Durée, appels d'outils | 28 min, 61 | 37 min, 97 |
-| Jetons écrits, relus en cache | 90 k, 3,4 M | 120 k, 6,5 M |
-| Octets, triangles ajoutés | 225 552, 10 536 | 225 332, 8 725 |
-| Fidélité au relevé, finitions, code | 8, 7,5, 8,5 | 7, 5, 7 |
-| Relief, devantures | 6, 6 | 8, 7,5 |
-| Total sur 60 (budget : 9 chacun) | 45 | 43,5 |
-
-`high` coûte environ 40 % de plus au tarif de l'API et donne plus de matière (moulures, cariatides, vitrines), avec un défaut grave (pointillés aux fenêtres) ; `medium` est plus propre et plus exact, mais plus lisse. Le relecteur garde `high`, de peu, après correction. **Un seul essai : une tendance, pas une preuve**, et aucune comparaison avec `fable`. Le propriétaire a choisi `opus` et `medium` d'office le jour même, `high` gardé pour les monuments et les façades vues de près.
-Passe de correction de la version gardée, à `low` : 13 min, 36 appels d'outils, 35 k jetons écrits ; tous les défauts graves et moyens ôtés, cause des pointillés trouvée.

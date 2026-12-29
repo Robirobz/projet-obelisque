@@ -8997,7 +8997,7 @@ Règles et chiffres : `docs/lieux/louvre.md`, « Rebâtir `louvre` ».
 - **Pas vérifié** : iPhone, temps d'image, plusieurs téléphones, tests de rendu.
 - **Vu dans le jeu** (sonde courte) : posée en (246 ; 4), la joueuse court vers le nord et s'arrête en (246 ; 33,3), derrière la margelle. Elle court à la surface de l'eau : ni éclaboussure, ni enfoncement.
 
-## T738 : `paix`, début de la rue de la Paix (essai)
+## T738 : `paix`, début de la rue de la Paix (29 déc., builder)
 
 - **Relevé** `docs/details-paix.md` (côté impair, n° 1, 3, 5) ; photos Panoramax redressées sur le mur, cotes M à ±0,5 m, le reste S ou E. Deux marques ajoutées à la table (`commerces.md`).
 - **Lieu** `paix`, enfant de `vendome`, `horsJeu` : brouillon sans façades dessinées. Dans la fiche : `sol` [1024, 1024] (textures de 78 % à 68 % du budget), `garees: true` et `garees_plus` (sinon le jeu range les voitures seul et laisse un cinquième vide), aire d'une seule boîte (les bras des rues de côté arrêtaient le marcheur sans rien de dessiné, B1085).

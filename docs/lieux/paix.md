@@ -1,4 +1,4 @@
-# `paix` : début de la rue de la Paix (essai, T738)
+# `paix` : début de la rue de la Paix (T738, T739)
 
 Relevé : `docs/details-paix.md`. Enfant de `vendome`, porte (465 ; 555), cap 82,13°, cadre [440,515,550,665]. **Fermé (`horsJeu`)** : ni raccord ni `ZONES_PROTO`. Façades dessinées : n° 1, 3 et 5 (T739) ; le reste est le brouillon (T740).
 
