@@ -8947,4 +8947,5 @@ Règles et chiffres : `docs/lieux/louvre.md`, « Rebâtir `louvre` ».
 - **Engins** : `trottinette.ts` sondait les places avec `collideStatics` ; il prend `pousserHors`, la poussée seule. `t930-bassins` fait de même pour son essai « pleins », qui parle des boîtes et non de la sortie. Un engin retombé au milieu du grand bassin y restait : il rebondit dehors, recherche portée de 30 à 36 m (`rebondir`).
 - **Essais neufs** : `t580-sphinge`, `t580-castiglione`, `t580-bassins` (7 échecs sur 9 sans la sortie à pied).
 - **Page** : 4 345 223 à 4 347 321 octets.
-- **Pas vérifié** : iPhone, temps d'image, plusieurs téléphones, tests de rendu ; la sortie d'un bassin n'a pas été regardée dans le jeu.
+- **Pas vérifié** : iPhone, temps d'image, plusieurs téléphones, tests de rendu.
+- **Vu dans le jeu** (sonde courte) : posée en (246 ; 4), la joueuse court vers le nord et s'arrête en (246 ; 33,3), derrière la margelle. Elle court à la surface de l'eau : ni éclaboussure, ni enfoncement.
