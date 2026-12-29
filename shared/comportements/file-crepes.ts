@@ -8,6 +8,7 @@ import { barreLaNuit, suitMeneur } from './groupe';
 import { marcheLibre } from './voie';
 import { place, placeSuiveur, Q_RECUL, regard, trait } from './file-places';
 import { COUNTER, inTruck, sortieCamion, TRUCK as T, VENDOR, VENDOR_AREA } from '../camion';
+import { epingle } from './caracteres/postes';
 
 export const Q_MAX = 4, Q_MIN = 3, Q_WALK = 4;         // la file : au plus quatre qui attendent (coût d’image, revue T26), quatre en chemin ; on en attire tant
                                                        // qu'on n'en attend pas au moins quatre (arrivés et en chemin)
@@ -144,7 +145,7 @@ const calmPed = (p: Ped) => p.down <= 0 && p.stag <= 0 && p.lull <= 0 && p.tilt 
 // Mise en place, à la création du jeu (avant la première image) : trois promeneurs seuls sont déjà dans la file.
 export function seedCrepes(q: Crepes, peds: Ped[], shown = peds.length): void {
   for (let i = 0; i < Math.min(shown, q.n) && q.line.length < Q_MIN; i++) {
-    const p = peds[i]; if (i === VENDOR || p.lead >= 0 || p.grp >= 0 || !calmPed(p)) continue;
+    const p = peds[i]; if (i === VENDOR || epingle(i) || p.lead >= 0 || p.grp >= 0 || !calmPed(p)) continue;
     const j = q.line.length; place(q, j, S, i); p.st.x = S.x; p.st.y = S.y; p.st.vx = p.st.vy = 0; p.st.h = j ? regard(q.graine, i) : 0; p.wait = 0;
     q.line.push(i); q.leave[i] = Math.max(q.clock + 8 + rnd(q) * 20, tailLeave(q) + SERVE_GAP);
     q.arr[i] = q.leave[i] - STAY_MIN - rnd(q) * 10;                                // déjà là depuis un moment
@@ -255,7 +256,7 @@ export function stepCrepes(q: Crepes, peds: Ped[], shown: number, go: (PedGo | n
       else { g.dx = g.dy = g.speed = 0; let a = det.atan2(T.y1 - s.y, DOOR_X - s.x) - s.h; a = det.atan2(det.sin(a), det.cos(a)); s.h += a * Math.min(1, 5 * dt); }
       go[i] = g; continue;
     }
-    if (i === VENDOR || go[i] || Math.abs(s.x - T.x) > 12 || Math.abs(s.y - T.y) > 12 || !calmPed(p) || (p.wait > 0 && p.lead < 0)) continue;
+    if (i === VENDOR || epingle(i) || go[i] || Math.abs(s.x - T.x) > 12 || Math.abs(s.y - T.y) > 12 || !calmPed(p) || (p.wait > 0 && p.lead < 0)) continue;
     // un suiveur que le camion sépare de son meneur en fait le tour aussi (T242)
     const L = p.lead >= 0 && !inTruck(s.x, s.y) ? peds[p.lead].st : null;
     if (L && det.hypot(L.x - s.x, L.y - s.y) < 1.5) continue;
@@ -279,7 +280,7 @@ export function stepCrepes(q: Crepes, peds: Ped[], shown: number, go: (PedGo | n
       const off = rnd(q) * 12;                                                       // un peu de hasard dans le choix
       for (let i = 0; i < Math.min(shown, q.n); i++) {
         const p = peds[i], s = p.st;
-        if (i === VENDOR || p.lead >= 0 || go[i] || taken?.(i) || q.cd[i] > 0 || q.line.indexOf(i) >= 0 || !calmPed(p) || p.wait > 0 || p.amp < 0.4) continue;
+        if (i === VENDOR || epingle(i) || p.lead >= 0 || go[i] || taken?.(i) || q.cd[i] > 0 || q.line.indexOf(i) >= 0 || !calmPed(p) || p.wait > 0 || p.amp < 0.4) continue;
         if (p.grp === i && gens + 1 + suiveurs(peds, i) > GENS_MAX) continue;
         if (me && det.hypot(me.x - s.x, me.y - s.y) < 4) continue;
         const d = det.hypot(s.x - COUNTER.x, s.y - COUNTER.y), score = d + ((i * 7 + off * 13) % 12);

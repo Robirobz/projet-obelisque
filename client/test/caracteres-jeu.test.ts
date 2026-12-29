@@ -1,0 +1,67 @@
+// La colle des personnages à caractère (T856a) : ce que jeu/caracteres-pas.ts passe à leur conduite (joueur, véhicule, chocs, émoticône,
+// klaxon, caméra), le silence autour de qui parle, et rien pendant le monde de Noël. Les vrais promeneurs, sans rendu.
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+const jeu = vi.hoisted(() => ({ mode: 'foot', driving: 0, noel: false, trott: false }));
+vi.mock('../src/jeu/monde', async () => {
+  const { makePeds } = await import('@shared/peds'), { makeCar } = await import('@shared/car'), { CAR_SLOTS } = await import('@shared/proto'), T = await import('three');
+  return { AI_N: 14, camera: new T.PerspectiveCamera(), cars: CAR_SLOTS.map(([x, y, h]) => ({ s: makeCar(x, y, h) })), DT: 1 / 60,
+    pedGo: new Array(42).fill(null), peds: makePeds(42), pedVus: 42, walker: { x: 0, y: 0, h: 0, vx: 0, vy: 0 } };
+});
+vi.mock('../src/jeu/voiture', () => ({ get mode() { return jeu.mode; }, get driving() { return jeu.driving; } }));
+vi.mock('../src/jeu/trottinette', () => ({ enTrott: () => jeu.trott }));
+vi.mock('../src/decor/noel', () => ({ enNoel: () => jeu.noel }));
+
+import { E_HELLO } from '@shared/emote';
+import { CONDUITES } from '@shared/comportements/caracteres/registre';
+import { type Conduite, type Entree, V_COURSE, V_MOTO, V_PIED, V_TROTT, V_VOITURE } from '@shared/comportements/caracteres/etat';
+import { POSTES, RANGS, SERVEUR, TAXI, TAXI_GAREE } from '@shared/comportements/caracteres/postes';
+import { F1_SLOT, MOTO_SLOT } from '@shared/proto';
+import { PARKED } from '@shared/world';
+import { caracteres, degats, entree, noteEmote, noteKlaxon, silence } from '../src/jeu/caracteres';
+import { pasCaracteres } from '../src/jeu/caracteres-pas';
+import { AI_N, camera, cars, pedGo, walker } from '../src/jeu/monde';
+
+/** Ce que le taxi a reçu au dernier pas : sa conduite est remplacée par une oreille. */
+let recu: Entree | null = null;
+const oreille: Conduite = (_s, _c, _p, e) => { recu = { ...e }; };
+(CONDUITES as Conduite[])[TAXI] = oreille;
+const T = POSTES[TAXI], W = POSTES[SERVEUR];
+const pas = () => { recu = null; pasCaracteres(); return recu as Entree | null; };
+beforeEach(() => { Object.assign(jeu, { mode: 'foot', driving: 0, noel: false, trott: false }); Object.assign(walker, { x: T.x, y: T.y - 8, h: 1, vx: 3, vy: 4 }); degats.de = () => 0; });
+
+describe('ce que le jeu leur passe', () => {
+  it('à pied, en trottinette, et dans chaque sorte de voiture', () => {
+    expect(pas()).toMatchObject({ x: T.x, y: T.y - 8, h: 1, v: 5, vehicule: V_PIED, voiture: -1, chocs: 0 });
+    jeu.trott = true; expect(pas()!.vehicule).toBe(V_TROTT); jeu.trott = false;
+    jeu.mode = 'car'; degats.de = i => (i === jeu.driving ? 4 : 0);
+    for (const [k, sorte] of [[0, V_VOITURE], [F1_SLOT, V_COURSE], [MOTO_SLOT, V_MOTO]]) {
+      jeu.driving = k; Object.assign(cars[k].s, { x: T.x + 1, y: T.y - 9, vx: 0, vy: -2 });
+      expect(pas()).toMatchObject({ x: T.x + 1, y: T.y - 9, v: 2, vehicule: sorte, voiture: k, chocs: 4 });
+    }
+  });
+  it('les chocs de la voiture garée du taxi, et son absence', () => {
+    degats.de = i => (i === cars.length + AI_N + TAXI_GAREE ? 2 : 0); expect(pas()).toMatchObject({ taxiChocs: 2, chocs: 0, taxiLa: true });
+    const v = PARKED[TAXI_GAREE] as { vide?: boolean }; v.vide = true; try { expect(pas()!.taxiLa).toBe(false); } finally { delete v.vide; }
+  });
+  it('une émoticône et un coup de klaxon sont vus un pas, puis oubliés', () => {
+    noteEmote(E_HELLO); noteKlaxon(); noteKlaxon(); expect(pas()).toMatchObject({ emote: E_HELLO, klaxon: 2 }); expect(pas()).toMatchObject({ emote: -1, klaxon: 0 });
+  });
+  it('la caméra : où elle est, et où elle regarde', () => {
+    camera.position.set(10, 5, -20); camera.lookAt(10, 5, -120); camera.updateMatrixWorld();
+    const e = pas()!; expect(e.cx).toBeCloseTo(10); expect(e.cy).toBeCloseTo(20); expect(e.cdx).toBeCloseTo(0); expect(e.cdy).toBeCloseTo(1);
+    camera.lookAt(110, 5, -20); camera.updateMatrixWorld(); expect(pas()!.cdx).toBeCloseTo(1);
+  });
+  it('chaque place a sa consigne, celles des autres promeneurs ne sont pas touchées', () => {
+    pedGo.fill(null); pas(); expect(pedGo.map((g, i) => (g ? i : -1)).filter(i => i >= 0)).toEqual([...RANGS].sort((a, b) => a - b));
+  });
+});
+describe('dans le jeu', () => {
+  it('on se tait autour de qui parle, à 10 m, et seulement pendant qu\'il parle', () => {
+    expect(silence(W.x + 2, W.y)).toBe(false); caracteres.parleur = SERVEUR;
+    expect(silence(W.x + 2, W.y)).toBe(true); expect(silence(W.x + 11, W.y)).toBe(false); caracteres.parleur = -1;
+  });
+  it('monde de Noël : rien ne tourne, et ce qu\'on y a fait n\'est pas compté au retour', () => {
+    jeu.noel = true; const t = caracteres.t; noteEmote(E_HELLO); expect(pas()).toBe(null); expect(caracteres.t).toBe(t); caracteres.parleur = SERVEUR; expect(silence(W.x, W.y)).toBe(false); caracteres.parleur = -1;
+    jeu.noel = false; expect(entree.emote).toBe(-1); expect(pas()!.emote).toBe(-1);
+  });
+});

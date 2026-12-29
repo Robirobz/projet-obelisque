@@ -10,6 +10,7 @@ import { RISE_RATE, TAKE_IMMUNE, TAKE_RISE } from './takedown';
 import { stepLunge, tickActor } from './actor';
 import { coteChute, TILT_CHUTE } from './chute';
 import { inTruck, TRUCK, VENDOR } from './camion';
+import { poser, POSTES, RANGS } from './comportements/caracteres/postes';
 import { barreLaNuit, flane, quitteChaussee, suitMeneur } from './comportements/groupe';
 import { capRetour, oublie, pietine, surveille, conduitGrimpe, enHauteur, tenteGrimpe, type Grimpeurs } from './comportements/grimpe';
 import { occupe } from './escalade';
@@ -68,6 +69,9 @@ export function makePeds(n: number, seed = 77): Ped[] {
     const v = out[VENDOR], z = ZONES[ZONES.length - 1];
     v.zone = ZONES.length - 1; v.speed = 0.7; v.st.x = v.tx = (z[0] + z[1]) / 2; v.st.y = v.ty = (z[2] + z[3]) / 2; v.st.h = Math.PI; v.wait = 4;
   }
+  // Les personnages à caractère (T856) : les six premiers, posés après le tirage, qui ne bouge donc pas (le groupe d'où vient l'un d'eux
+  // continue sans lui)
+  for (let k = 0; k < RANGS.length; k++) if (n > RANGS[k]) poser(out[RANGS[k]], POSTES[k]);
   return out;
 }
 
@@ -118,10 +122,10 @@ export function zoneAt(x: number, y: number): number {
   for (let k = 0; k < ZONES.length; k++) { const z = ZONES[k]; if (x >= z[0] - 0.3 && x <= z[1] + 0.3 && y >= z[2] - 0.3 && y <= z[3] + 0.3) return k; }
   return -1;
 }
-// Se tourne sur place vers le cap h (au plus 5 rad/s), sans dépasser
-function turnTo(s: WalkerState, h: number, dt: number): void {
+// Se tourne sur place vers le cap h (au plus `max` rad/s), sans dépasser
+function turnTo(s: WalkerState, h: number, dt: number, max = 5): void {
   if (det.hypot(s.vx, s.vy) > 0.4) return;                                     // encore en marche : le cap suit la vitesse
-  const d = det.atan2(det.sin(h - s.h), det.cos(h - s.h)), m = 5 * dt; s.h += Math.max(-m, Math.min(m, d));
+  const d = det.atan2(det.sin(h - s.h), det.cos(h - s.h)), m = max * dt; s.h += Math.max(-m, Math.min(m, d));
 }
 const FREIN = 6;                         // m/s² : freinage avant le bord d'une zone, un peu sous l'accélération d'un corps (CFG.accel)
 /** Part de l'allure (d, de -1 à 1, sur un axe) qui laisse s'arrêter au bord lo ou hi de la zone, au freinage FREIN (T202). */
@@ -135,10 +139,10 @@ function auBord(a: number, a0: number, lo: number, hi: number, dt: number): numb
   return a < lo ? (a0 < lo ? Math.min(lo, Math.max(a, a0 + RENTRE * dt)) : lo) : a > hi ? (a0 > hi ? Math.max(hi, Math.min(a, a0 - RENTRE * dt)) : hi) : a;
 }
 // Consigne d'un personnage qui agit (voir npc.ts) : direction (dx, dy) et allure, ou rester sur place (speed 0) ; null : promenade normale.
-// fh : sur place, cap vers lequel il se tourne (un ami regarde la personne qu'il suit, T22).
+// fh : sur place, cap vers lequel il se tourne (un ami regarde la personne qu'il suit, T22) ; pivot : sa vitesse de rotation (rad/s, 5 sinon).
 // sep (ami, T22) : il s'écarte des autres corps (promeneurs, joueurs) même en courant, et ne les traverse pas ;
 // keep : il reste dans sa zone piétonne (ne descend pas sur la chaussée).
-export interface PedGo { dx: number; dy: number; speed: number; fh?: number; sep?: boolean; keep?: boolean; grimpe?: boolean; attend?: boolean; glisse?: Glisse; vrille?: number }   // glisse, vrille : patineur de Noël (noel.ts), lames et pirouette (rad/s)
+export interface PedGo { dx: number; dy: number; speed: number; fh?: number; pivot?: number; sep?: boolean; keep?: boolean; grimpe?: boolean; attend?: boolean; glisse?: Glisse; vrille?: number }   // glisse, vrille : patineur de Noël (noel.ts), lames et pirouette (rad/s)
 // grimpe (T56b) : fuit, poursuit ou suit, il franchit ce qui l'arrête ; attend : ami posé là-haut à côté de qui il suit
 const SEPARE = 3;                        // m : au-delà, un suiveur doit se rapprocher de son meneur
 const SEP = 0.75, SOLID = 0.5;           // m : un ami s'écarte des corps plus proches que SEP, et n'approche jamais à moins de SOLID
@@ -186,7 +190,7 @@ function stepPedsInner(peds: Ped[], avoid: readonly Autre[], dt: number, go: rea
     quitteChaussee(p);
     if (p.lull > 0) { dx = dy = 0; p.wait = Math.max(p.wait, 0.3); }               // câliné : reste sur place, engourdi
     else if (p.tilt > 0) { p.wait -= dt; dx = dy = 0; }                            // se relève : ni marche ni demi-tour avant d'être debout (B124)
-    else if (g) { dx = g.dx; dy = g.dy; speed = g.speed; if (speed <= 0) { dx = dy = 0; if (g.fh !== undefined) turnTo(s, g.fh, dt); } } // agit : va vers sa cible, fuit, ou reste sur place
+    else if (g) { dx = g.dx; dy = g.dy; speed = g.speed; if (speed <= 0) { dx = dy = 0; if (g.fh !== undefined) turnTo(s, g.fh, dt, g.pivot); } } // agit : va vers sa cible, fuit, ou reste sur place
     else if (p.lead >= 0) { const f = suitMeneur(peds, p, speed); dx = f.dx; dy = f.dy; speed = f.speed; if (!Number.isNaN(f.fh)) turnTo(s, f.fh, dt); }   // en groupe : à sa place, à côté du meneur (comportements/groupe.ts)
     else if (p.wait > 0) { p.wait -= dt; dx = dy = 0; }
     else if (d < 0.8 || barreLaNuit(s.x, s.y, p.tx, p.ty) || (esc && !outside && pietine(esc, i, d, dt))) { if (esc) oublie(esc, i); flane(peds, i, z, props); dx = dy = 0; }                              // arrivé : petite pause, puis nouvelle destination (comportements/groupe.ts)

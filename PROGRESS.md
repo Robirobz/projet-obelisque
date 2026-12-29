@@ -9756,3 +9756,14 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Corrigé, bijoux : pampilles de `buste-rubis` et saphirs de `boucles` détachés de leur chaîne. Vêtements : jours entre les plis et aux coins du linge des trois `etagere-*`, dessous manquant des tablettes hautes ; sur `portant-enfant` et `portant-couleurs`, la manche du vêtement de face dans son voisin, et la jupe d'enfant à travers le haut.
 - Paquets recuits en v1 (jamais publiés) : bijoux 290 372 octets, vêtements 370 396. Démonstrations dans les bornes.
 - Vu, non corrigé : `tennis` et `souliers` sans ouverture ; une pièce tournée de 180° sur une façade à l'ombre sort orangée.
+
+## T856a : les personnages à caractère, socle et serveur (29 déc.)
+
+- Règles, champs et recette : `docs/domaines/comportements.md`, « Caractères » ; postes et raisons : `docs/personnages-memorables.md`.
+- **Six places pour quatorze personnages** (demande arrivée en route) : la première version épinglait un rang par personnage. `Poste` n'a plus de rang ; `RANGS` et `places.ts` décident. Avec six personnages rien n'échange, donc rien de cela ne se voit encore ; essayé sur quatorze postes fictifs, quatre minutes de tour de place, caméra tournante.
+- **Empreintes** : `GOLD` (trois graines) et `TRACES` refaites, deux lancers identiques, avec des conduites vides et les six premiers postes. Tirage des 36 autres promeneurs et spectateurs : même empreinte (`90455486`) sur le code d'avant et sur celui-ci.
+- **Retour au poste** : le taxi jeté derrière sa voiture garée y restait pour toujours. Pas de côté de plus en plus longs, puis retour de promeneur : 26,7 s pour lui, 2,4 à 6,6 s pour les autres.
+- **Colle en deux fichiers** : `caracteres.ts` n'importe presque rien, parce qu'une vingtaine d'essais remplacent `monde` ou `explosions` par des versions partielles ; les chocs des voitures sont branchés par `explosions.ts`.
+- `sosies.ts` : `PLACES` recalculée (les voisinages ont changé). `t390` : 104, 109 et 118 dessins au lieu de 102, 107 et 116 : aucun maillage de plus, un corps de plus dans le champ de ces vues.
+- Essais voisins : les rangs épinglés qu'ils prenaient au hasard sont remplacés par un autre du même rôle (rang + 9).
+- Non fait : essais de rendu (`npc`, `ami`, `multi`, `ballon`, `t5`, `ausol`, `proches`, `playa`, `batte-personnes` prennent par endroits les rangs 3 à 7 : à adapter avant de les lancer), vitest entier, temps par image, iPhone.

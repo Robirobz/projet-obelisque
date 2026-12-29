@@ -101,7 +101,7 @@ Les phrases sont des propositions. Les emplacements restent à vérifier dans le
 
 ## 5. Ce que ça coûte (estimation, rien n'est mesuré)
 
-- **Aucune personne en plus** : six places prises parmi les 36 piétons, comme le vendeur de crêpes. Pas de nouveau corps.
+- **Aucune personne en plus** : six places prises parmi les 36 piétons, comme le vendeur de crêpes. Pas de nouveau corps. Au-delà de six personnages, les places vont aux plus proches du joueur et ne changent de main que hors de vue ; chacun garde sa mémoire.
 - **Objets** (plateau, plan, valise, lumineux, boules, mètre, chapeau) : une forme groupée, un matériau, **un appel de dessin**, présente dès le chargement.
 - **Bulles** : une image peinte par le code au chargement et **un appel**, seulement quand quelqu'un parle.
 - **Logique** : quelques comparaisons par pas et par personnage ; rien au-delà de 30 m.
@@ -126,12 +126,24 @@ Chaque numéro a deux moitiés : la conduite (`shared/`, prouvée par des essais
 
 | Tâche | Livrable | État |
 |---|---|---|
-| T856a | Socle de conduite : six postes, mémoire, gestes et phrases numérotés ; conduite du serveur | en cours |
+| T856a | Socle de conduite : six places partagées entre les personnages, postes, mémoire, gestes et phrases numérotés ; conduite du serveur | fait, à relire |
 | T856b | Socle d'allure : objets, bulle, sons ; allure du serveur | après T856a |
 | T857a, T859a | Conduite du touriste et des boulistes | après T856a |
 | T858a, T860a | Conduite du taxi et du voiturier | après T856a |
 | T857b, T859b | Allure du touriste et des boulistes | après T856b et leur conduite |
 | T858b, T860b | Allure du taxi et du voiturier | après T856b et leur conduite |
+
+### Où ils se tiennent (T856a)
+
+Les promeneurs ne vivent que sur la place : trois postes sont donc plus près que dans les scènes ci-dessus. Tous sont vérifiés contre le décor.
+
+| Personnage | Poste (x ; y) | Pourquoi là |
+|---|---|---|
+| Serveur | (24 ; 169,2), trottoir à l'angle est de la rue Royale | la terrasse est dans la zone de la rue : ce qui manque pour y aller est écrit dans `docs/domaines/comportements.md`, « Caractères » |
+| Touriste | (34 ; 20), l'obélisque dans le dos | sur la place |
+| Taxi | (54,5 ; 164,45), contre une voiture garée | sur la place |
+| Boulistes | (96 ; 30), au pied du mur des Tuileries | le jardin est une zone ; cochonnet à 8 m |
+| Voiturier | (-62 ; 166,2), devant le palais de l'ouest | sur la place |
 
 Le propriétaire les juge ensemble sur son iPhone. Numéros de réserve pour ce qu'on trouve en route : B1228 à B1239, donnés dans les briefs.
 
@@ -140,6 +152,11 @@ Le propriétaire les juge ensemble sur son iPhone. Numéros de réserve pour ce 
 Dans l'ordre de préférence : la gardienne qui vient de laver (« Je viens de laver ! ») ; le cycliste furieux (« La piste ! ») ; la dame du banc qui juge votre style à chaque passage ; le bouquiniste (« C'est pas un musée. ») ; l'agent au sifflet (« Circulez ! ») ; l'influenceur qui refait la même photo ; la chaisière d'autrefois qui réclame dix sous ; la dame aux pigeons, en guerre contre qui les fait s'envoler.
 
 Gestes sans paroles, pour tous : épaules levées et paumes ouvertes avec « pff » ; « mon œil » ; la main molle de « oh là là » ; la main à plat au-dessus de la tête, « j'en ai marre » ; la bise à deux.
+
+Trouvé en route :
+
+- **B1228** : un poste dans une zone (terrasse de la rue Royale, chaises des Tuileries, quai) : garder les six places éveillées quand la foule de la place dort (`fouleDort`), et un chemin de retour pour qui y est projeté.
+- **B1229** : deux essais dépendent du rang du promeneur choisi, déjà avant T856a : `camion-sortie` (« sans danser », rang 15 : 66 s) et `t413` (« qui cale passe la main » : 3 coups pour six départs sur huit).
 
 ## 7. Sources sur Paris
 

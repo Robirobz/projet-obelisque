@@ -1,0 +1,45 @@
+// Les personnages à caractère (T856, docs/personnages-memorables.md) : qui ils sont et où chacun se tient ; la table peut grandir. Six
+// promeneurs au plus les jouent (RANGS) : au départ les six premiers de la table, ensuite les plus proches du joueur (places.ts).
+// Aucun import du monde : peds.ts lit cette table pour les poser.
+import type { Ped } from '../../peds';
+export const SERVEUR = 0, TOURISTE = 1, TAXI = 2, TIREUR = 3, POINTEUR = 4, VOITURIER = 5;
+/** Les six promeneurs qui jouent les personnages. Sous 12 : encore affichés quand la foule se réduit (FOULE_REDUITE,
+ *  client/src/finesse.ts). Trois rangs seuls, l'ancien couple 4-5 et le dernier d'un trio. */
+export const RANGS: readonly number[] = [3, 6, 7, 4, 5, 11];
+
+export interface Poste {
+  nom: string; x: number; y: number;
+  /** Cap au repos (rad, 0 = est, sens trigonométrique). */ h: number;
+  /** Indice dans PED_ZONES : le rectangle de la place le plus proche. Conduit, il peut en sortir. */ zone: number;
+  /** Il se déplace : pas de retour au poste quand le joueur s'éloigne, sa conduite continue. */ itinerant?: boolean;
+  /** Son poste est dans cette zone (shared/zones.ts), hors de la place : il n'y paraît que zone ouverte. */ lieu?: string;
+  /** Inséparable de celui-ci (son numéro) : ils ont une place tous les deux ou aucun ; à écrire chez les deux. */ avec?: number;
+}
+/** Dans l'ordre des constantes ci-dessus ; on ajoute à la fin. Vérifiés contre le décor par client/test/caracteres-postes.test.ts. */
+export const POSTES: readonly Poste[] = [
+  // angle nord-est de la rue Royale, dos à la façade : la rue elle-même n'a pas de zone de promeneurs
+  { nom: 'serveur', x: 24, y: 169.2, h: -Math.PI / 2, zone: 19 },
+  // demi-place est, tourné au nord-est : la tour Eiffel et l'obélisque sont dans son dos
+  { nom: 'touriste', x: 34, y: 20, h: 0.83, zone: 13 },
+  // entre le trottoir et la portière de la voiture garée TAXI_GAREE, dos à elle
+  { nom: 'taxi', x: 54.5, y: 164.45, h: Math.PI / 2, zone: 9 },
+  // au pied du mur des Tuileries : le jardin est hors des zones de promeneurs
+  { nom: 'tireur', x: 96, y: 30, h: Math.PI / 2, zone: 15, avec: POINTEUR },
+  { nom: 'pointeur', x: 97.3, y: 30.3, h: Math.PI / 2, zone: 15, avec: TIREUR },
+  // devant l'hôtel de l'ouest, face à la chaussée
+  { nom: 'voiturier', x: -62, y: 166.2, h: -Math.PI / 2, zone: 10 },
+];
+/** La table du serveur, contre la façade derrière son poste, hors de la zone des promeneurs. */
+export const TABLE = { x: 24, y: 170.4 };
+/** La voiture du taxi : son rang dans PARKED (shared/world.ts). */
+export const TAXI_GAREE = 2;
+/** Le cochonnet au repos. */
+export const COCHONNET = { x: 96.5, y: 38 };
+
+/** Ce promeneur joue-t-il un personnage ? Il n'a ni but, ni file, ni ami, ni téléphone, ni riposte : sa conduite est à part. */
+export const epingle = (i: number): boolean => RANGS.indexOf(i) >= 0;
+/** Pose ce promeneur à ce poste, seul et immobile : caracteres/pas.ts le conduit. */
+export function poser(p: Ped, q: Poste): void {
+  p.zone = q.zone; p.lead = p.grp = -1; p.slot = 0; p.speed = 1.3; p.wait = Infinity; p.amp = 0;
+  p.st.x = p.tx = q.x; p.st.y = p.ty = q.y; p.st.h = q.h; p.st.vx = p.st.vy = 0;
+}

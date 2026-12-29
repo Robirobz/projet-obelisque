@@ -40,7 +40,7 @@ export const coiffurePlace = (p: number, nv: number, joueur: boolean, origine: b
 /** Place de chacun des 36 promeneurs d'ambiance (rang → place) : une permutation, écrite par `SOSIES=1 npx vitest run
  *  test/sosies.test.ts`, qui simule les vrais promeneurs, mesure qui se tient près de qui et cherche la répartition où ceux qui se
  *  côtoient se ressemblent le moins, sans modèle de joueur pour le vendeur ni la file du départ. À refaire quand makePeds, les zones ou les buts changent (le test échoue alors). */
-export const PLACES = Int16Array.of(12, 31, 26, 25, 9, 35, 24, 16, 28, 34, 17, 32, 22, 18, 6, 10, 5, 27, 13, 21, 7, 20, 33, 15, 0, 11, 19, 1, 4, 2, 8, 30, 3, 23, 14, 29);
+export const PLACES = Int16Array.of(22, 35, 29, 28, 19, 9, 2, 12, 30, 32, 11, 8, 13, 18, 10, 3, 15, 4, 25, 34, 33, 21, 1, 5, 16, 6, 14, 31, 27, 24, 0, 7, 26, 17, 23, 20);
 
 /** Place du promeneur de rang i ; au-delà de la table (réserves du concert, ou plus de promeneurs qu'elle n'en compte) : son rang. */
 export const placeDe = (i: number): number => i < PLACES.length ? PLACES[i] : i;
