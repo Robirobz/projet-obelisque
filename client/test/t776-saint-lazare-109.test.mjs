@@ -23,9 +23,9 @@ class F:
     def mur(self, s0, s1, z0, z1, d, nom, u=(0, 1), v=(0, 1)): self.murs.append((s0, s1, z0, z1, nom, u, v))
     def __getattr__(self, n): return lambda *a, **k: None
 import boutiques as BO
-for c, m in (('frenac', 'culture'), ('frenac2', 'culture')): assert BO.BOUTIQUES[c]['metier'] == m
+for c, m in (('frenac', 'culture'), ('frenac2', 'culture'), ('geodix', 'chaussures')): assert BO.BOUTIQUES[c]['metier'] == m
 r = {}
-for cle, l in (('frenac', 12.6), ('frenac2', 15.4), ('tamarin', 4.1), ('neutre109', 9.0)):
+for cle, l in (('frenac', 12.6), ('frenac2', 15.4), ('tamarin', 4.1), ('geodix', 9.0)):
     f = F(); M.FACADES[cle](f, 0.0, l, 4.0)
     r[cle] = [dict(nom=nom, s=[s0, s1], z=[z0, z1], u=list(u), px=[I[nom][0].shape[1], I[nom][0].shape[0]], v=list(v)) for s0, s1, z0, z1, nom, u, v in f.murs]
 print(json.dumps(dict(images=sorted(I), loin=sorted(M.LOIN), poses=r, poids=sum(q[0].shape[0] * q[0].shape[1] for q in I.values()))))
@@ -35,12 +35,12 @@ describe.skipIf(py('import numpy, PIL').status !== 0)('devantures du 109, rue Sa
   const p = py(code), r = p.status === 0 ? JSON.parse(p.stdout) : null;
   it('se chargent et dessinent leurs quatre clefs', () => {
     expect(p.stderr).toBe('');
-    expect(r.loin).toEqual(['frenac', 'frenac2', 'neutre109', 'tamarin']);
+    expect(r.loin).toEqual(['frenac', 'frenac2', 'geodix', 'tamarin']);
     expect(r.images.every(n => n.startsWith('stl109-'))).toBe(true);
   });
 
   it('les noms sont à l’endroit, non étirés, nets et dans leur front', () => {
-    for (const [cle, l, nom, n] of [['frenac', 12.6, 'stl109-bandeau', 2], ['frenac2', 15.4, 'stl109-bandeau', 3], ['tamarin', 4.1, 'stl109-tamarin', 1]]) {
+    for (const [cle, l, nom, n] of [['frenac', 12.6, 'stl109-bandeau', 2], ['frenac2', 15.4, 'stl109-bandeau', 3], ['geodix', 9.0, 'stl109-neox', 1], ['tamarin', 4.1, 'stl109-tamarin', 1]]) {
       const q = r.poses[cle].filter(m => m.nom === nom);
       expect(q.length).toBe(n);
       for (const m of q) {

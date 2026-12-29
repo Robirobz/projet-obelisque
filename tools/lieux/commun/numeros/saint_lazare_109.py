@@ -22,18 +22,18 @@ Tamarin, au bout de la rue du Havre (`tamarin`, ajoutée), entre la pierre d'ang
   enseigne sur la rue : petite, carrée, noire, à son bout gauche
   signes distinctifs : l'imposte claire
 
-`geodix`, rue Saint-Lazare : l'enseigne d'avant n'est plus dessinée (`qui_est_la.py`, 29 déc.), rien ne montre ce qui l'a remplacée
-  police : aucune
-  couleurs : pierre, menuiserie gris clair, vitre sombre
-  forme en gros : trois glaces et une porte sous un bandeau nu
+Néox, rue Saint-Lazare (`geodix`), à côté du passage (photo Panoramax du 23 juillet 2025)
+  police : « NÉOX » en capitales blanches larges et grasses, au milieu
+  couleurs : bandeau noir, pierre beige, coffre gris clair sur la porte
+  forme en gros : bandeau sur toute la largeur ; glace à gauche, porte, glace étroite
   enseigne sur la rue : aucune
-  signes distinctifs : aucun"""
+  signes distinctifs : le coffre gris au-dessus de la porte"""
 from devantures_outils import Panneau, aplat, boite, creux, drapeau, souple, uni
 from enseignes import arc
 from zones_outils import SLAB_H
 
 LIEU = 'havre'
-LIGNES = {'tamarin': dict(place=[[8.98, 112.55], 4.1], metier='chaussures', rang='T'), 'geodix': dict(clef='neutre109')}
+LIGNES = {'tamarin': dict(place=[[8.98, 112.55], 4.1], metier='chaussures', rang='T')}
 
 NOIR, BLANC, CADRE, VERRIERE = (24, 22, 24), (244, 244, 242), (30, 30, 32), (132, 168, 158)
 PIERRE, GRIS, FOND = (196, 178, 150), (150, 150, 146), (24, 24, 26)
@@ -71,6 +71,8 @@ def images():
         elif q == 'i': trait([(x, z + h), (x, z)]); trait([(x, z + h + 0.1), (x, z + h + 0.105)], 0.1); x += 0.12
         else: trait([(x, z + h), (x, z)]); trait(souple([(x, z + h * 0.62), (x + 0.05, z + h * 0.96), (x + 0.14, z + h * 0.92), (x + 0.17, z + h * 0.6), (x + 0.17, z)])); x += 0.29
     r['stl109-tamarin'] = t.fini()
+    # Néox : capitales blanches larges et grasses, au milieu d'un bandeau noir
+    n = Panneau(4.5, 0.7, 56, NOIR); n.baton(1.35, 3.15, 0.15, 0.36, 'NÉOX', BLANC, 0.22, 0.0, 0.22); r['stl109-neox'] = n.fini()
     d = Panneau(0.6, 0.6, 60, NOIR); d.baton(0.06, 0.54, 0.22, 0.18, 'Tamarin', BLANC, 0.19, 0.0, 0.18); r['stl109-drapeau'] = d.fini()
     return r
 
@@ -158,15 +160,16 @@ def tamarin(F, s0, s1, H):
     drapeau(F, s0 + 0.08, ZF, 'stl109-drapeau', 0.5, 0.5, NOIR, 0.2, NOIR)
 
 
-def neutre(F, s0, s1, H):
-    """Sans nom : menuiserie gris clair, trois glaces sombres et une porte."""
-    L = s1 - s0; X = lambda m: s0 + m * L / 9.0; zh = 2.85
-    pierre(F, s0, X(0.3), H); pierre(F, X(8.7), s1, H)
-    a, b = X(0.3), X(8.7); vitrine(F, a, b, 0.5, 'geodix')
-    for m in (0.3, 2.9, 5.5, 6.9, 8.6): F.pan(X(m), X(m + 0.1), SLAB_H, zh, 0.05, GRIS)
-    for x, y in ((0.3, 5.5), (7.0, 8.7)): F.pan(X(x), X(y), 0.0, 0.5, 0.06, GRIS)
-    F.pan(a, b, zh, zh + 0.55, 0.08, GRIS); F.plat(a, b, 0.0, 0.08, zh, GRIS, False); pierre_haute(F, a, b, H)
+def neox(F, s0, s1, H):
+    """Bandeau noir au nom blanc sur toute la largeur ; glace à gauche, porte sous son coffre gris, glace étroite à droite."""
+    L = s1 - s0; X = lambda m: s0 + m * L / 9.0
+    pierre(F, s0, X(0.35), H); pierre(F, X(8.65), s1, H)
+    a, b = X(0.35), X(8.65); vitrine(F, a, b, 0.3, 'geodix')
+    for x, y in ((3.45, 3.57), (6.55, 6.67)): P(F, X(x), X(y), 0.3, ZH, 0.05)
+    F.pan(X(3.57), X(6.55), 2.3, ZH, 0.055, GRIS)
+    m = (a + b) / 2; F.mur(m - 2.25, m + 2.25, ZH, ZF, 0.12, 'stl109-neox'); P(F, a, m - 2.25, ZH, ZF, 0.12); P(F, m + 2.25, b, ZH, ZF, 0.12)
+    F.plat(a, b, 0.0, 0.12, ZH, CADRE, False); pierre_haute(F, a, b, H)
 
 
-FACADES = {'frenac': angle, 'frenac2': entree, 'tamarin': tamarin, 'neutre109': neutre}
+FACADES = {'frenac': angle, 'frenac2': entree, 'tamarin': tamarin, 'geodix': neox}
 LOIN = {c: () for c in FACADES}
