@@ -14,6 +14,8 @@ import { deuxOs } from './deux-os';
 const VIENT = 3, COUPE = 3.5, FRAPPE = 6.5;
 /** Fondu d'un geste à l'autre : part rattrapée (1/s) et plafonds, poids d'un bras (1/s), poignet (m/s), angles (rad/s). */
 const TAUX = 9, V_POIDS = 3.5, V_MAIN = 1.7, V_ANGLE = 3.2, V_JAMBES = 1.9;
+/** Accroupi ou à genoux, l'ensemble s'efface d'autant moins vite : le bassin a 60 cm à remonter. */
+const RELEVE = 0.45;
 const bloc = (q: number): number => q < BUSTE ? q - q % BRAS : q >= JAMBES ? JAMBES : -1;
 const plafond = (q: number): number => q >= JAMBES ? V_JAMBES : q >= BUSTE ? V_ANGLE : q % BRAS === 0 ? V_POIDS : q % BRAS <= 3 ? V_MAIN : V_ANGLE;
 const CHAINE = (() => { const l: number[] = []; for (let b = B.upperarm_r; b > 0; b = META.parent[b]) l.unshift(b); return l; })();
@@ -55,7 +57,7 @@ export const caractere: FabriqueCouche = k => {
       { ordre: ORDRE.LISSAGE, run(c) {
         const { i, q } = c, A = q.carac === undefined ? undefined : ALLURES[q.carac];
         const pris = c.duo || q.grimpe || q.act !== undefined || (q.tilt ?? 0) > 0 || (q.hang ?? 0) > 0 || q.selfie || q.huddle || q.hold || q.batte || q.hug || q.lull || q.loop !== undefined;
-        const cible = A && !pris ? 1 : 0, bas = q.act !== undefined ? FRAPPE : COUPE;
+        const cible = A && !pris ? 1 : 0, bas = (q.act !== undefined ? FRAPPE : COUPE) * (1 - RELEVE * post[i * POSTURE_N + JAMBES]);
         w[i] = c.fresh ? cible : w[i] + Math.max(-bas * c.dt, Math.min(VIENT * c.dt, cible - w[i]));
         if (!A) return;
         const o = i * POSTURE_N, r = c.fresh || w[i] === 0 ? 1 : 1 - Math.exp(-TAUX * c.dt);
@@ -88,7 +90,7 @@ export const caractere: FabriqueCouche = k => {
         const { i, pf } = c, p0 = w[i] * (1 - c.calin), o = i * POSTURE_N + JAMBES, j = doux(p0) * doux(post[o]); if (j < 0.002) return;
         const R = rest[pf], ech = R[B.head].y / 1.6;
         for (const g of [0, 1]) CH[g].copy(P[g ? B.foot_l : B.foot_r]);
-        P[0].x += (post[o + 1] * ech - P[0].x) * j; P[0].y += (post[o + 2] * ech - P[0].y) * j;
+        P[0].x += (post[o + 1] * ech - P[0].x) * j; P[0].y += (post[o + 2] * ech - P[0].y) * j; P[0].z -= P[0].z * j;
         for (let b = 1; b < P.length; b++) { const a = META.parent[b]; P[b].copy(R[b]).sub(R[a]).applyQuaternion(Q[a]).add(P[a]); }
         for (const g of [0, 1]) {
           const f = g ? B.foot_l : B.foot_r, bo = g ? B.ball_l : B.ball_r, s = g ? -1 : 1, leve = post[o + 5 + 2 * g];

@@ -2,8 +2,8 @@
 // ses objets, sa bulle et son bruit. Ce que chacun a de propre est dans personnages/caracteres/ ; rien à changer ici pour en ajouter un.
 import * as THREE from 'three';
 import { PARLE } from '@shared/comportements/caracteres/etat';
-import { hypot } from '@shared/maths';
 import { epingle, RANGS } from '@shared/comportements/caracteres/postes';
+import { hypot } from '@shared/maths';
 import { enNoel } from '../decor/noel';
 import type { Pose } from '../people';
 import { APPUI, type Autour } from '../personnages/caracteres/allure';
@@ -36,7 +36,7 @@ export function renderAllures(dt: number): void {
   for (let k = 0; k < qui.length; k++) {
     const c = caracteres.c[qui[k]], slot = SLOT_PED + c.rang, lot = objets.lots[k]; lot.vider();
     const p = la && c.rang >= 0 && shown(c.rang) ? peds[c.rang] : null, corps = p ? people.habille(slot) : -1;
-    pres[k] = p && corps >= 0 && aPortee(Math.hypot(p.st.x - camera.position.x, p.st.y + camera.position.z), pres[k] === 1) ? 1 : 0;
+    pres[k] = p && corps >= 0 && aPortee(hypot(p.st.x - camera.position.x, p.st.y + camera.position.z), pres[k] === 1) ? 1 : 0;
     if (!pres[k] || !os.lire(slot)) continue;
     lot.habiller(os, corps, () => people.reposDe(slot)); autour.volume = volume(p!.st); majs[k](c, os, p!, dt, autour);
   }

@@ -10,7 +10,7 @@ import { groundAt } from '@shared/world';
 import { boule as bruitBoule } from '../../audio';
 import { ball, box, colored, cyl } from '../../decor/outils';
 import { B } from '../squelette';
-import { buste, droite, gauche, jambes, tete, type Allure, type GesteVise, type Habit, type Posture, type Vise } from './allure';
+import { buste, droite, gauche, JAMBES, jambes, tete, type Allure, type GesteVise, type Habit, type Posture, type Vise } from './allure';
 import { beret, casquette } from './coiffes';
 
 const sm = (a: number, b: number, x: number): number => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -50,8 +50,8 @@ const gestes = (tireur: boolean): Record<number, GesteVise> => ({
   // un genou, l'autre, une main au sol, et la joue contre le sable : l'œil au ras du cochonnet
   [G.MESURE]: (p, _tg, t, v) => {
     if (v.cas === DISPUTE) { droite(p, 0.42, 1.38, 0.24, 0.5); gauche(p, 0.42, 1.38, 0.24, 0.5); buste(p, 0.1); tete(p, -0.1, 0, -0.08 * Math.sin(t * 5)); return; }
-    const x = v.x - 0.6; jambes(p, x, 0.5, 1.25, [x - 0.4, 1.35], [x - 0.36, 1.35], 0.06, 0.15);
-    droite(p, v.x - 0.05, v.y + PAUME, v.z + 0.05, 0.3, 0, 0.35); gauche(p, v.x - 0.12, 0.09, 0.36, 0.6, 0, 0.1);
+    const x = v.x - 0.6; jambes(p, x, 0.47, 1.25, [x - 0.4, 1.35], [x - 0.36, 1.35], 0.06, 0.15);
+    droite(p, v.x - 0.05, v.y + PAUME, v.z + 0.02, 0.3, 0, 0.35); gauche(p, v.x - 0.12, 0.09, 0.36, 0.6, 0, 0.1);
     buste(p, 0.9, 0.12); tete(p, -0.35, 0, 1.15 + 0.06 * Math.sin(t * 2.2));
   },
   // figé au milieu d'un geste ; puis les yeux au sol ; puis, mains sur les hanches, sur vous
@@ -59,7 +59,7 @@ const gestes = (tireur: boolean): Record<number, GesteVise> => ({
     if (v.cas === COUPABLE) { droite(p, -0.02, 1.02, 0.2, 1.3); gauche(p, -0.02, 1.02, 0.2, 1.3); buste(p, -0.06); tete(p, -0.06, 0, tireur ? 0.12 : -0.12); return; }
     droite(p, 0.3, 1.12, 0.3, 0.3, 0, -0.5); gauche(p, 0.24, 1.0, 0.34, 0.4, 0, -0.5); buste(p, v.cas === VOIT ? 0.2 : 0.02); tete(p, v.cas === VOIT ? 0.5 : -0.05);
   },
-  [G.REPLACE]: (p, tg, _t, v) => { accroupi(p, 0.62); toucher(p, v, sm(0.25, 0.6, tg)); tete(p, 0.1); },
+  [G.REPLACE]: (p, tg, _t, v) => { accroupi(p, 1.35); p[JAMBES + 1] = Math.max(-0.12, Math.min(0.06, v.x - 0.54)); toucher(p, v, sm(0.25, 0.6, tg)); tete(p, -0.4); },
   // d'accord, pour une fois : bras croisés, menton haut, penchés l'un contre l'autre
   [G.BRAS_CROISES]: p => { const s = tireur ? 1 : -1; droite(p, 0.25, 1.21, -0.05, 0.7, 0.5); gauche(p, 0.21, 1.15, -0.05, 0.7, 0.5); buste(p, -0.08, 0, 0.17 * s); tete(p, -0.2, 0, 0.1 * s); },
   [G.EPOUSSETE]: (p, tg) => { const s = Math.sin(tg * 11); droite(p, 0.2, 0.86 + 0.06 * s, 0.12, 0.4, 0, 0.4); gauche(p, 0.18, 0.9 - 0.06 * s, 0.14, 0.4, 0, 0.4); buste(p, 0.35); tete(p, 0.3); },
