@@ -349,3 +349,9 @@ export function tasse(volume = 1, retard = 0): void { if (!ctx || volume <= 0.04
 export function boule(volume = 1, choc = false): void { if (!ctx || volume <= 0.04) return; bruit(0.12, u => (1 - u) ** 3, 'lowpass', 420, 120, 0.9 * volume); if (choc) { cloche(2150, 0.11 * volume, 0.16); cloche(2830, 0.08 * volume, 0.12, 0.012); } }
 /** Un cahot de valise à roulettes sur le pavé (T857b) : deux petites roues dures, jamais tout à fait pareilles. */
 export function roulette(volume = 1): void { if (!ctx || volume <= 0.04) return; const f = 700 + 500 * Math.random(); for (const r of [0, 0.028]) bruit(0.035, u => (1 - u) ** 2, 'bandpass', f, f * 0.6, 0.4 * volume, r); }
+/** La serpillière mouillée passée sur le trottoir (T865b) : deux allers-retours de drap trempé. */
+export function serpilliere(volume = 1): void { if (!ctx || volume <= 0.04) return; for (const [r, f] of [[0, 900], [0.32, 1250]]) bruit(0.28, u => Math.sin(u * Math.PI) ** 2, 'bandpass', f, f * 1.6, 0.32 * volume, r); }
+/** Le seau de fer posé et qui prend un poids (T865b). */
+export function seau(volume = 1): void { if (!ctx || volume <= 0.04) return; cloche(410, 0.1 * volume, 0.35, 0.3); cloche(655, 0.06 * volume, 0.25, 0.32); bruit(0.09, u => (1 - u) ** 2, 'lowpass', 500, 160, 0.5 * volume, 0.3); }
+/** Un ticket arraché du rouleau, d'un coup sec (T871b), `retard` secondes plus tard. */
+export function ticket(volume = 1, retard = 0): void { if (!ctx || volume <= 0.04) return; bruit(0.13, (u, i) => (i % 190 < 95 ? 1 : 0.35) * (1 - u), 'highpass', 1700, 4200, 0.3 * volume, retard); }

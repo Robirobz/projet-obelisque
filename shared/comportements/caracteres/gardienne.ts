@@ -65,7 +65,7 @@ function suit(m: Memoire, s: Caracteres, e: Entree, dt: number): boolean {
   return tour;
 }
 /** La plus ancienne trace à effacer, à portée de son trottoir ; null : plus rien. */
-function aEffacer(m: Memoire, s: Caracteres): Trace | null {
+function aEffacer(m: Memoire): Trace | null {
   let best: Trace | null = null;
   for (let i = 0; i < N_TRACES; i++) {
     const t = m.traces[i];
@@ -75,6 +75,8 @@ function aEffacer(m: Memoire, s: Caracteres): Trace | null {
   }
   return best;
 }
+/** Celle qu'elle vise en ce moment, pour le dessin de sa serpillière ; null : aucune. */
+export const viseTrace = (c: Caractere): Trace | null => aEffacer(memoire(c));
 /** Va près de ce point sans quitter son trottoir. */
 const vaSurTrottoir = (c: Caractere, x: number, y: number): void => va(c, Math.max(TROTTOIR.x0, Math.min(TROTTOIR.x1, x)), Math.max(TROTTOIR.y0, Math.min(TROTTOIR.y1, y)));
 
@@ -114,7 +116,7 @@ export const conduiteGardienne: Conduite = (s: Caracteres, c: Caractere, p: Ped,
     return;
   }
   if (c.e === EFFACE) {
-    const t = aEffacer(m, s);
+    const t = aEffacer(m);
     if (!t) {
       // plus une trace : elle attend un instant et rentre
       va(c, p.st.x, p.st.y); geste(c, G.ADMIRE);

@@ -18,6 +18,7 @@ import { camera, peds, people, scene, shown, SLOT_PED } from './monde';
 const PORTEE_SON = 14;
 const bulle = buildBulle(scene), qui = Object.keys(ALLURES).map(Number).filter(n => ALLURES[n].objets), majs: ReturnType<NonNullable<(typeof ALLURES)[number]['objets']>>[] = [], fixes: ReturnType<NonNullable<(typeof ALLURES)[number]['fixes']>>[] = [];
 const objets = buildObjets(scene, qui.map(n => a => { majs.push(ALLURES[n].objets!(a)); fixes.push(ALLURES[n].fixes?.(a) ?? (() => {})); })), os = lecteur((i, b, o, r) => people.os(i, b, o, r));
+const sols = Object.keys(ALLURES).map(Number).filter(n => ALLURES[n].sol).map(n => ({ n, tenir: ALLURES[n].sol!(scene) }));
 const pres = new Uint8Array(qui.length), enPlace = new Uint8Array(qui.length), dernier = new Int16Array(caracteres.c.length), tete = new THREE.Vector3(), M = new THREE.Matrix4(), repos = new THREE.Vector3(), but = { x: 0, y: 0, z: 0 }, autour: Autour = { s: caracteres, volume: 0 };
 const volume = (c: { x: number; y: number }): number => Math.max(0, 1 - hypot(c.x - camera.position.x, c.y + camera.position.z) / PORTEE_SON);
 
@@ -46,6 +47,7 @@ export function renderAllures(dt: number): void {
     lot.habiller(os, corps, () => people.reposDe(slot)); autour.volume = volume(p!.st); majs[k](c, os, p!, dt, autour);
   }
   objets.fin();
+  for (const q of sols) q.tenir(caracteres.c[q.n], caracteres, la, camera.position, dt);
   for (const c of caracteres.c) {
     if (c.geste === dernier[c.qui]) continue; dernier[c.qui] = c.geste;
     if (!la || c.rang < 0 || !ALLURES[c.qui]?.son) continue;
