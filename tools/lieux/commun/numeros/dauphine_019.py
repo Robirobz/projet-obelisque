@@ -17,17 +17,19 @@ Le Caveau du Palais, une arcade (`dauphine-28`)
 
 Les tables, les chaises et les poubelles du trottoir ne sont pas dessinées."""
 import math
+import random
 
 from devantures_outils import Panneau
 
 LIEU = 'pontneuf'
 BOIS, BOIS2, VITRE, PIERRE, JOINT, TOILE, ENCRE = (38, 29, 24), (66, 50, 40), (16, 17, 19), (212, 190, 150), (150, 130, 100), (236, 232, 222), (58, 40, 34)
 CIEL, CADRE_A = (128, 152, 168), (70, 58, 48)
+BLONDE, CLAIR, CERNE = (224, 192, 132), (252, 250, 244), (96, 84, 78)     # pierre des arcs ; lettres claires et leur contour
 L_J = 3.2                               # largeur du jour dans la fiche
 H_F, Z_S0, Z_S1 = 2.38, 2.38, 2.94      # haut de la devanture basse, puis le store
 DEBORD = 0.24                           # le store déborde le jour de chaque côté
 L_S = L_J + 2 * DEBORD
-Z_A, ANNEAU = 2.98, 0.19                # naissance des arcades, épaisseur de leur archivolte
+Z_A, ANNEAU = 2.98, 0.21                # naissance des arcades, épaisseur de leur archivolte
 ARCS = {'dauphine-27': ((0.77, 0.62, 0.74), (2.43, 0.62, 0.74)), 'dauphine-28': ((1.6, 1.28, 0.9),)}      # (milieu, demi-largeur, flèche) des vitres
 
 # capitales à empattements, à nous : (avance, traits) ; un trait = (points, plein)
@@ -54,24 +56,27 @@ PIEDS = {'A': [(0.04, 0), (0.72, 0)], 'D': [(0.12, 0), (0.12, 1)], 'E': [(0.14, 
          'N': [(0.12, 0), (0.12, 1), (0.68, 1)], 'P': [(0.14, 0), (0.14, 1)], 'R': [(0.14, 0), (0.14, 1), (0.64, 0)], 'T': [(0.33, 0)], 'U': [(0.14, 1), (0.66, 1)], 'V': [(0.04, 1), (0.7, 1)]}
 
 
-def serif(p, x0, x1, z, h, texte, c):
-    """`texte` en capitales à empattements de `x0` à `x1`, pied en `z`, de haut `h`, sur la plaque `p`."""
-    L = sum(SERIF[q][0] for q in texte) + 0.07 * (len(texte) - 1); kx = (x1 - x0) / L / h; x = x0; plein, delie = 0.115 * h * p.k, 0.05 * h * p.k
+def serif(p, x0, x1, z, h, texte, c, esp=0.07, graisse=0.095, plus=0.0):
+    """`texte` en capitales à empattements de `x0` à `x1`, pied en `z`, de haut `h`, sur la plaque `p` ; `plus` (m) épaissit les traits (contour)."""
+    L = sum(SERIF[q][0] for q in texte) + esp * (len(texte) - 1); kx = (x1 - x0) / L / h; x = x0; o = plus / 2
     for q in texte:
         w, traits = SERIF[q]; P = lambda u, v: p.P(x + u * h * kx, z + v * h)
         for pts, gras in traits:
-            R = [P(*a) for a in pts]; e = round(plein if gras else delie); p.d.line(R, fill=c, width=e, joint='curve')
+            e = max(1, round((graisse * (1 if gras else 0.5) * h + plus) * p.k)); p.d.line([P(*a) for a in pts], fill=c, width=e, joint='curve')
         for u, v in PIEDS.get(q, ()):
-            a, b = P(u, v); d = 0.11 * h * kx * p.k; t = 0.055 * h * p.k
-            p.d.rectangle([a - d, b - t if v == 0 else b, a + d, b if v == 0 else b + t], fill=c)
-        x += (w + 0.07) * h * kx
+            a, b = P(u, v); d = (0.11 * h * kx + o) * p.k; haut = 0.05 * h * p.k; m = o * p.k
+            p.d.rectangle([a - d, b - (haut if v == 0 else m), a + d, b + (m if v == 0 else haut)], fill=c)
+        x += (w + esp) * h * kx
 
 
 def store(noms):
-    """Le store blanc et ses noms (x0, x1, haut des lettres, texte), sous la tringle brune."""
-    p = Panneau(L_S, Z_S1 - Z_S0, 128, TOILE); h = Z_S1 - Z_S0
+    """Le store blanc sous sa tringle brune ; chaque nom : (début, fin en part de la largeur, haut des lettres, texte, interlettrage, lettres claires cernées)."""
+    p = Panneau(L_S, Z_S1 - Z_S0, 150, TOILE); h = Z_S1 - Z_S0
     p.rect(0, h - 0.06, L_S, h, BOIS2); p.rect(0, 0, L_S, 0.025, (196, 190, 178))
-    for x0, x1, hl, t in noms: serif(p, DEBORD + x0, DEBORD + x1, (h - 0.06 - hl) / 2, hl, t, ENCRE)
+    for u0, u1, hl, t, esp, claires in noms:
+        x0, x1, z = u0 * L_S, u1 * L_S, (h - 0.06 - hl) / 2
+        if claires: serif(p, x0, x1, z, hl, t, CERNE, esp, 0.07, 0.018); serif(p, x0, x1, z, hl, t, CLAIR, esp, 0.07)
+        else: serif(p, x0, x1, z, hl, t, ENCRE, esp)
     return p.fini()
 
 
@@ -83,10 +88,10 @@ def carreaux(p, x0, x1, z0, z1, nx, nz, e=0.045):
 
 def arcade(demi, fleche, fleurs):
     """La demi-lune : archivolte de claveaux, menuiserie, vitres ; des jardinières pour les petites."""
-    L, H = 2 * (demi + ANNEAU), fleche + ANNEAU; p = Panneau(L, H, 60, PIERRE); c = L / 2
+    L, H = 2 * (demi + ANNEAU), fleche + ANNEAU; p = Panneau(L, H, 60, BLONDE); c = L / 2
     ov = lambda rx, rz, n=40: [p.P(c + rx * math.cos(math.pi * k / n), rz * math.sin(math.pi * k / n)) for k in range(n + 1)]
-    for k in range(1, 7): a = math.pi * k / 7; p.d.line([p.P(c + demi * math.cos(a), fleche * math.sin(a)), p.P(c + (demi + ANNEAU) * math.cos(a), (fleche + ANNEAU) * math.sin(a))], fill=JOINT, width=round(0.022 * p.k))
-    p.d.line(ov(demi + ANNEAU - 0.008, H - 0.008), fill=JOINT, width=round(0.022 * p.k))
+    for k in range(1, 7): a = math.pi * k / 7; p.d.line([p.P(c + demi * math.cos(a), fleche * math.sin(a)), p.P(c + (demi + ANNEAU) * math.cos(a), (fleche + ANNEAU) * math.sin(a))], fill=JOINT, width=round(0.032 * p.k))
+    p.d.line(ov(demi + ANNEAU - 0.008, H - 0.008), fill=JOINT, width=round(0.032 * p.k))
     p.d.polygon(ov(demi, fleche), fill=CADRE_A); vitre = VITRE if fleurs else CIEL
     p.d.polygon(ov(demi - 0.07, fleche - 0.07), fill=vitre)
     for k in range(1, 4 if fleurs else 5):
@@ -94,16 +99,17 @@ def arcade(demi, fleche, fleurs):
     p.rect(c - demi * 0.9, fleche * 0.46, c + demi * 0.9, fleche * 0.46 + 0.045, CADRE_A); p.rect(c - demi, 0, c + demi, 0.05, CADRE_A)
     if fleurs:
         p.rect(c - demi * 0.92, 0.04, c - 0.03, 0.24, (150, 152, 154)); p.rect(c + 0.03, 0.04, c + demi * 0.92, 0.24, (150, 152, 154))
-        for i in range(34):
-            x = c - demi * 0.86 + 1.72 * demi * ((i * 0.618) % 1); z = 0.27 + 0.14 * ((i * 0.377) % 1); r = 0.065
-            col = (232, 52, 58) if i % 3 == 0 else (92, 140, 62) if i % 3 == 1 else (122, 170, 74)
-            p.d.ellipse([*p.P(x - r, z + r), *p.P(x + r, z - r)], fill=col)
+        alea = random.Random(19)                                 # feuillage en désordre, quelques fleurs
+        for i in range(130):
+            x = c + demi * alea.uniform(-0.9, 0.9); z = 0.22 + 0.2 * alea.random() ** 1.5; r = alea.uniform(0.02, 0.045)
+            col = (228, 48, 56) if i % 4 == 0 else alea.choice(((70, 112, 48), (102, 148, 62), (132, 176, 78)))
+            p.d.ellipse([*p.P(x - r, z + r * alea.uniform(0.6, 1.2)), *p.P(x + r * alea.uniform(0.8, 1.5), z - r)], fill=col)
     return p.fini()
 
 
 def devanture_double():
     """Pierre blonde et deux baies à petits carreaux."""
-    p = Panneau(L_J, H_F, 60, PIERRE)
+    p = Panneau(L_J, H_F, 60, BLONDE)
     for k in range(1, 6): p.rect(0, k * 0.4, L_J, k * 0.4 + 0.016, JOINT)
     for x0, x1 in ((0.12, 1.42), (1.78, 3.08)):
         p.rect(x0 - 0.05, 0, x1 + 0.05, H_F, BOIS)
@@ -134,10 +140,14 @@ def plaque_19():
     p = Panneau(0.34, 0.25, 120, (232, 232, 228)); p.rect(0.015, 0.015, 0.325, 0.235, (26, 52, 112)); p.baton(0.075, 0.265, 0.055, 0.14, '19', (244, 244, 240), 0.2, 0.0, 0.25); return p.fini()
 
 
+NOM, H_UNE = 'LE CAVEAU DU PALAIS', 0.205
+L_UNE = (sum(SERIF[q][0] for q in NOM) + 0.14 * (len(NOM) - 1)) * H_UNE / L_S    # la chasse normale
+
+
 def images():
     r = {'dauphine019-devant2': devanture_double(), 'dauphine019-devant1': devanture_simple(), 'dauphine019-plaque': plaque_19(),
-         'dauphine019-store2': store(((-0.18, 1.42, 0.19, 'LE CAVEAU DU PALAIS'), (1.6, 3.38, 0.23, 'RESTAURANT - CAFE'))),
-         'dauphine019-store1': store(((0.14, 3.06, 0.27, 'LE CAVEAU DU PALAIS'),)),
+         'dauphine019-store2': store(((0.07, 0.33, 0.155, 'LE CAVEAU DU PALAIS', 0.12, True), (0.45, 0.74, 0.17, 'RESTAURANT - CAFE', 0.09, False))),
+         'dauphine019-store1': store(((0.5 - L_UNE / 2, 0.5 + L_UNE / 2, H_UNE, NOM, 0.14, False),)),
          'dauphine019-arc2': arcade(0.62, 0.74, True), 'dauphine019-arc1': arcade(1.28, 0.9, False)}
     return r
 
