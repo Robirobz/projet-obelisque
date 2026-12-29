@@ -382,10 +382,8 @@ export function render(alpha: number, dt: number): void {
     viserSujet(x, meBody.fly.alt + meBody.z + relief, -y, 0.3, 0.3);
     ecarterDuMur(camera.position, tmp, x, y, cx, cy, dt);
     const dk = duoCamK(); if (dk > 0.001) { camera.position.lerp(duoCam.p, dk); tmp.lerp(duoCam.look, dk); }   // prise au sol (T28) : vue rapprochée, en fondu
-    // B322 : pendant mon selfie, la caméra passe devant mon visage
-    cameraSelfie(camera.position, tmp, x, y, lerpAngle(wPrev.h, walker.h, alpha), dt);
-    // T775 : « Regarder » amène la caméra à la feuille de records, au dos d'une cabine
-    if (passageCam() === null && cameraLecture(camera.position, tmp, x, y, dt)) people.hide(SLOT_ME);
+    // B322 : pendant mon selfie, la caméra passe devant mon visage ; T775 : « Regarder » l'amène à la feuille de records, au dos d'une cabine
+    cameraSelfie(camera.position, tmp, x, y, lerpAngle(wPrev.h, walker.h, alpha), dt); if (passageCam() === null && cameraLecture(camera.position, tmp, x, y, dt)) people.hide(SLOT_ME);
     camera.lookAt(tmp); camera.rotateZ(skR * sk * 0.16);
     champ(cam.fov + 7 * partSprint() + champSkis() + (GENRES[maTrott.genre].moteur && maTrott.e ? 9 * maTrott.v / 17 : 0), dt);
   }
