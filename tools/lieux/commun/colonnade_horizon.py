@@ -40,8 +40,8 @@ TRAVEES = (0.0, 0.4, 0.7)
 class Horizon(FL.Fleuve):
     """Un `Fleuve` sans terre à lui : ses outils (pierre, eau, masses) et le tracé d'un fond."""
     aire = []
-    # les sculptures du Pont Neuf (`Fleuve.__init__`, non appelé ici) : aucune à l'horizon
-    SC = None
+    # les sculptures du Pont Neuf et la Cité (`Fleuve.__init__`, non appelé ici) : aucune à l'horizon
+    SC = cite = None
 
     def __init__(self, lieu):
         self.rl, self.O = lieu.rl, ZO.Ombres(); self.B, self.l = self, lambda p: lieu.rl.lieu(*p); self.eau, self.verre = (Maille({'position': 3, 'normal': 3, 'uv': 2}) for _ in range(2)); self.cadre = lieu.p.cadre

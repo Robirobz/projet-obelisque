@@ -10,7 +10,7 @@ import zones_outils as ZO
 # hauteurs (m) : dessous du bandeau, sol des galeries, dessus des dés, architrave, corniche, balustrade
 SOUB, STYLO, DES, ARCHI, CORN, BAL = 8.4, 9.05, 10.2, 22.5, 25.7, 27.5
 FOND, CREUX, GAUCHE = -6.5, 4.2, -90.0                                              # fond du fossé, profondeur des galeries, dos du palais
-AXE, PASSE, NAIS, BOUT = 9.2, 2.3, 4.7, -76.3                                       # passage : axe, demi-largeur, naissance de sa voûte, plan de la porte de `carree`
+AXE, PASSE, NAIS, BOUT = 9.2, 2.3, 4.7, -76.35                                      # passage : axe, demi-largeur, naissance de sa voûte, plan de la porte de `carree`
 # de v0 à v1, nu du soubassement (relevé) ; galerie ou plein
 CORPS = [(-78.1, -52.5, -59.4, False), (-52.5, -4.9, -61.4, True), (-4.9, 23.2, -59.6, False), (23.2, 70.8, -61.5, True), (70.8, 96.3, -59.8, False)]
 SOCLE, NU, CREVE = -58.2, -60.2, -61.5                                              # avant-corps : nu de son bas, mur derrière ses colonnes, fond du grand arc
@@ -107,7 +107,7 @@ class Palais:
     # ------------------------------------------------------------ les cinq corps
     def palais(self, M):
         for v0, v1, u, g in CORPS: self.galerie(M, v0, v1, u) if g else self.avant_corps(M, v0, v1) if v0 == -4.9 else self.pavillon(M, v0, v1, u)
-        M.plat(GAUCHE, -78.1, -60.4, 96.3, CORN + 0.02, 'toit', pas=16.0); self.passage(M)
+        M.plat(BOUT, -78.1, -60.4, 96.3, CORN + 0.02, 'toit', pas=16.0); self.passage(M)
 
     def bas(self, M, a, b, milieux, vitre='vit-s'):
         """Soubassement de a à b : une fenêtre percée à chaque milieu (depuis a), le mur nu entre elles."""
@@ -197,11 +197,15 @@ class Palais:
             my, mz = (ya + yb) / 2 - c, (za + zb) / 2 - NAIS; q = math.hypot(my, mz); k = 1 + 0.42 / PASSE; X = [(c + (y - c) * k, NAIS + (z - NAIS) * k) for y, z in ((yb, zb), (ya, za))]
             M.face([(u + 0.08, ya, za), (u + 0.08, yb, zb), *[(u + 0.08, *p) for p in X]], (1, 0, 0), 'ent', [(0, 0), (0.1, 0), (0.1, 1.05 / H), (0, 1.05 / H)], '-creux')
             for i in range(2): xa, xb = BOUT + (u - BOUT) * i / 2, BOUT + (u - BOUT) * (i + 1) / 2; M.face([(xa, ya, za), (xb, ya, za), (xb, yb, zb), (xa, yb, zb)], (0, -my / q, -mz / q), 'mur', [(0, 0), (1, 0), (1, 0.12), (0, 0.12)], '-creux')
-        M.mur((u, g), (BOUT, g), 0, NAIS, ou='-creux'); M.mur((BOUT, d), (u, d), 0, NAIS, ou='-creux'); M.mur((BOUT, g), (BOUT, d), 0, 7.0, 'vue', '-dos', 1)
+        M.mur((u, g), (BOUT, g), 0, NAIS, ou='-creux'); M.mur((BOUT, d), (u, d), 0, NAIS, ou='-creux')
+        # la caméra ouvre les murs du passage : derrière eux, un mur qui ne s'ouvre jamais (comme au passage de l'ouest de `carree`)
+        for s in (-1, 1): p = [(u - 0.1, c + s * (PASSE + 0.55)), (BOUT + 0.02, c + s * (PASSE + 0.55))]; M.mur(*(p if s < 0 else p[::-1]), 0, SOUB, ou='-fond')
+        # et de part et d'autre, face à la place puis face à la cour : un mur ouvert laissait voir le ciel à travers le palais
+        for a, b in ((c - 13, c - PASSE - 0.55), (c + PASSE + 0.55, c + 13)): M.mur((u - 0.1, a), (u - 0.1, b), 0, SOUB, ou='-fond'); M.mur((BOUT + 0.03, b), (BOUT + 0.03, a), 0, SOUB, ou='-fond')
         # solides : le palais jusqu'au fond de l'arc, les jambages, puis le bas de l'avant-corps, ses deux portes en creux
-        for a, b in ((-78.1, g), (d, 96.3)): self.arret((GAUCHE + 4, (a + b) / 2), (u, (a + b) / 2), b - a, BAL)
+        for a, b in ((-78.1, g), (d, 96.3)): self.arret((BOUT, (a + b) / 2), (u, (a + b) / 2), b - a, BAL)
         for a, b in ((-4.9, c - r), (c + r, 23.2)): self.arret(((u + NU) / 2, a), ((u + NU) / 2, b), NU - u, BAL)
         for a, b in ((-4.9, PORTES[0] - 1.5), (PORTES[0] + 1.5, RETOUR), (2 * c - RETOUR, PORTES[1] - 1.5), (PORTES[1] + 1.5, 23.2)): self.arret(((NU + SOCLE) / 2, a), ((NU + SOCLE) / 2, b), SOCLE - NU, BAL)
         for x in PORTES: self.arret((NU + 0.35, x - 1.5), (NU + 0.35, x + 1.5), 0.7, BAL)
-        self.miens += [(BOUT, g, u, g, 0.0, 0.0), (BOUT, d, u, d, 0.0, 0.0), (BOUT, g, BOUT, d, 0.0, 0.0)]
+        self.miens += [(BOUT, g, u, g, 0.0, 0.0), (BOUT, d, u, d, 0.0, 0.0)]
 
