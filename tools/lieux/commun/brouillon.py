@@ -183,7 +183,9 @@ class Brouillon:
         Derrière une porte, l'aire continue chez le voisin : il compte."""
         if 'aire' not in self.st: return False
         x, y, m = s['x'], s['y'], max(s['hw'], s['hh'])
-        if any(PLN.dans_boite(b, x, y, -m) for b in self.aire) or (x - self.porte[0]) * self.porte[2] + (y - self.porte[1]) * self.porte[3] < 0: return False
+        # T781 : sans `repere`, la porte est celle de la sortie
+        px, py, nx, ny = self.porte if self.rl else (self.s['x'], self.s['y'], self.s['nx'], self.s['ny'])
+        if any(PLN.dans_boite(b, x, y, -m) for b in self.aire) or (x - px) * nx + (y - py) * ny < 0: return False
         return not self.passe(x, y)
 
     def ombre(self, x, y, hw, hh, h, c=0.8): self.ombres.append(('b', x, y, hw, hh, h, c))

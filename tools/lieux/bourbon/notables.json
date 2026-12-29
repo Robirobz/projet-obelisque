@@ -1,0 +1,31 @@
+{
+ "//": "Tenu à la main (docs/lieux/notables.md)",
+ "liste": [
+  {"osm": "r1019368", "nom": "Palais Bourbon", "x": -20, "y": -391, "rang": 1, "etat": "", "traits": [], "sources": []},
+  {"osm": "w448794899", "nom": "Hôtel du ministre des Affaires étrangères", "x": -175, "y": -478, "rang": 1, "etat": "", "traits": [], "sources": []},
+  {"osm": "w64959884", "nom": "Aérogare des Invalides", "x": -235, "y": -580, "rang": 1, "etat": "", "traits": [], "sources": []},
+  {"osm": "w175448743", "nom": "Hôtel de Lassay", "x": -89, "y": -457, "rang": 1, "etat": "", "traits": [], "sources": []},
+  {"osm": "w63564188", "nom": "Hôtel de Seignelay", "x": 260, "y": -412, "rang": 1, "etat": "", "traits": [], "sources": []},
+  {"osm": "w200435077", "nom": "Port des Champs-Élysées", "x": -277, "y": -287, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w203344194", "nom": "Port Alexandre III", "x": -277, "y": -428, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w203344195", "nom": "Port de Solférino", "x": 456, "y": -315, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w175448742", "nom": "Assemblée nationale", "x": 1, "y": -494, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w175448744", "nom": "Ministère de l'Europe et des Affaires étrangères", "x": -157, "y": -533, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w176396895", "nom": "Pont de la Concorde", "x": 0, "y": -265, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w664165059", "nom": "fontaine", "x": -103, "y": -422, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "n2387435776", "nom": "Henri-François d'Aguesseau - L'unificateur", "x": -20, "y": -380, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "n2387435777", "nom": "Jean-Baptiste Colbert - L'organisateur", "x": -30, "y": -380, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "n2387435783", "nom": "Michel de L'Hospital - Le conciliateur", "x": 21, "y": -380, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w92316083", "nom": "Albert Ier de Belgique", "x": -145, "y": -179, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "n2387435779", "nom": "Maximilien de Sully - Le réformateur", "x": 31, "y": -380, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w644565245", "nom": "Montesquieu", "x": -33, "y": -483, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "n3837560057", "nom": "Aristide Briand", "x": -156, "y": -421, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "n6057089888", "nom": "Promesse de Bonheur", "x": -26, "y": -437, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w65089499", "nom": "Nouveau centre néerlandais", "x": 110, "y": -456, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w1169379725", "nom": "Cour Mollé", "x": -62, "y": -510, "rang": 3, "etat": "", "traits": [], "sources": []},
+  {"osm": "w64959922", "nom": "Cour Sully", "x": -22, "y": -517, "rang": 3, "etat": "", "traits": [], "sources": []},
+  {"osm": "w64959919", "nom": "Cour Montesquieu", "x": -9, "y": -551, "rang": 3, "etat": "", "traits": [], "sources": []},
+  {"osm": "w643891665", "nom": "Cour d’Aguesseau", "x": -44, "y": -562, "rang": 3, "etat": "", "traits": [], "sources": []},
+  {"osm": "w63564054", "nom": "boutique", "x": 207, "y": -376, "rang": 3, "etat": "", "traits": [], "sources": []}
+ ]
+}
