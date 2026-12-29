@@ -9485,3 +9485,11 @@ Propriétaire : « réduire le temps à moins de 2 minutes, si c'est possible »
 - **Vérité observée** : 342 essais lancés un à un sous `strace`, 46 826 lectures de fichiers suivis : après correction (motifs `**/` et `{a,b}`, dossier du fichier lui-même, fichiers nommés dans un JSON, `../nom.json`), aucune absente du graphe. Les essais de plus de 30 s n'ont pas été tracés.
 - **Passages rouges** : 22 passages de PR en échec, 36 essais rouges, 35 auraient été retenus. Le 36e (`file-joueur`, passage 51900290997) est un dépassement de délai de 60 s sur une PR qui ne changeait que du décor.
 - **Restes** : la limite de 20 travaux simultanés du compte gratuit n'est pas vérifiée (documentation GitHub inaccessible d'ici). Piste si le propriétaire veut mieux : ne plus traiter comme une suppression un paquet de lieu renuméroté (16 PR sur 40), et couper `la-haut`, `t573`, `t550-portes`, `t352` (150 à 214 s).
+
+## T703 : le côté ouest du Grand Palais (`champs` v13, 29 déc.)
+
+- **Fait** : `tools/lieux/commun/grand_palais_ouest.py`, appelé d'une ligne par `champs.py` (`_flancs`) ; maillage `champs-palais-ouest`, 2 567 triangles, portée 130 m. Seul `champs.py` importe ce fichier : aucun autre lieu ne peut changer.
+- **Composition** : regardée sur des photos Panoramax (CC BY-SA), aucune copiée ni gardée. Mesures, raisons et limites : `docs/lieux/champs.md`, « T703 ».
+- **Portée** : trois essais au point le plus chargé, avec les pans à l'est de x -636 (62 071 triangles à 150 m, 61 547 à 100 m), sans eux à 130 m (60 308, comme avant).
+- **Essai** : `champs.test.mjs`, « T703 », quatre cas ; les quatre rougissent sur le même paquet dont le maillage est renommé.
+- **Pas lancé** : suites de rendu, temps par image, toute la suite vitest (GitHub).

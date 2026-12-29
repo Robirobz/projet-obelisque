@@ -31,7 +31,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T701 | Rond-Point: curtain-trimmed trees, sandy ground, floating hedge, theatre window frames (`champs-reste.md`) | doing | builder-visual | Owner's go, 29 Dec |
 | T702 | Étoile, two steps: ring (roadway width, big trees, cars, lamps), then façades (nine bays, dormers, bare gable) (`champs-reste.md`) | doing | builder-visual | Owner's go, 29 Dec |
-| T703 | Grand Palais: west façade, now a bare wall (`champs-reste.md`) | doing | builder-visual | Owner's go, 29 Dec |
+| T703 | Grand Palais: west façade (`champs-reste.md`) | review | builder-visual | `champs` v13: real composition in relief at the north-west corner (the only part seen, from the `rondpoint` gardens), flat for the court and Palais d'Antin. +25,076 bytes, worst triangles unchanged (60,308), 40 calls (cap). Remains: `rondpoint` `repli-volumes`, leave out `champs-palais-ouest` (4,940 bytes free). Not verified: iPhone, frame time, night |
 | T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
 
@@ -48,6 +48,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 
 | ID | Idea |
 |---|---|
+| B1157 | (T703) Rond-Point: background buildings (front near y -118) stand over the real gardens and hide the Grand Palais court and Palais d'Antin; open them, then give Antin its relief |
 | B1110 | `#recharge` (index.html) gives the whole page 60 s: a slow but live network can never reload; count time without bytes, as T754 did for jumps |
 | B1094 | `t715` (sign contrast) reads `LISTE` only, not the `LIGNES` of `numeros/*.py` (T747) |
 | B1037 | Clichy: refuge signs, beacons, lights; small round west refuge (`details-clichy.md`) |
