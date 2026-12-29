@@ -16,7 +16,7 @@
    "sources": [
     "docs/details-arts.md"
    ],
-   "tache": "T782",
+   "tache": "T822",
    "cout": "à la main : tablier, arches, piles, garde-corps, mobilier : environ 6 000 triangles",
    "note": "vu sur les photos Panoramax et paris.fr citées"
   },
@@ -35,7 +35,7 @@
    "sources": [
     "docs/details-arts.md"
    ],
-   "tache": "T782",
+   "tache": "T822",
    "cout": "grille, fossé et gazon : environ 1 500 triangles",
    "note": "vu sur photos Panoramax"
   },
@@ -54,7 +54,7 @@
    "sources": [
     "docs/details-arts.md"
    ],
-   "tache": "T782",
+   "tache": "T822",
    "cout": "mur et quai lointains (quais.py) : environ 600 triangles",
    "note": "traits de mémoire, à vérifier sur photos libres"
   },
@@ -73,7 +73,7 @@
    "sources": [
     "docs/details-arts.md"
    ],
-   "tache": "T782",
+   "tache": "T822",
    "cout": "volume lointain avec coupole et portique : environ 2 500 triangles",
    "note": "traits de mémoire, à vérifier sur photos libres"
   },
@@ -126,7 +126,7 @@
    "sources": [
     "docs/details-arts.md"
    ],
-   "tache": "T782",
+   "tache": "T822",
    "cout": "volume lointain sur le quai de Conti : environ 800 triangles",
    "note": "traits de mémoire, à vérifier sur photos libres"
   },
@@ -179,7 +179,7 @@
    "sources": [
     "docs/details-arts.md"
    ],
-   "tache": "T782",
+   "tache": "T822",
    "cout": "pointe, saule et arbres lointains : environ 700 triangles",
    "note": "vu sur la photo Panoramax du 28 juin 2026"
   },

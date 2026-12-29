@@ -1,9 +1,9 @@
 // Fichier généré par `python3 tools/lieux/lieu.py` depuis tools/lieux/pontneuf/fiche.json : ne pas modifier à la main.
 import type { ZoneCat } from '../zones';
 
-export const lieu: { rang: number; zone: ZoneCat } = { rang: 37, zone: {
+export const lieu: { rang: number; zone: ZoneCat } = { rang: 62, zone: {
   nom: "pontneuf",
-  version: 1,
+  version: 2,
   octetsMax: 2097152,
   fermeture: "grille",
   porte: -1,

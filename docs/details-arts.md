@@ -1,4 +1,4 @@
-# Relevé : quai François-Mitterrand et passerelle des Arts (lieu `arts`, T782)
+# Relevé : quai François-Mitterrand et passerelle des Arts (lieu `arts`, T822)
 
 Repère du jeu (m) : origine l'obélisque, x vers l'est, y vers le nord. Parent `galerie`. Les cotes en plan viennent d'OpenStreetMap et des données de la Ville (bordures, murs), mesurées à 1 ou 2 m près ; hauteurs, teintes et mobilier lus sur photos sont des **estimations (supposé)**.
 
@@ -34,7 +34,8 @@ Repère du jeu (m) : origine l'obélisque, x vers l'est, y vers le nord. Parent 
 - Posé : aire (quai et tablier, 9 à 10 m praticables sur le pont), potelets en tête de pont, sol, arbres, mobilier, immeubles du relevé. Voitures permises.
 - **Pas dessinés** : eau, parapet et mur de quai, quai bas (à reprendre de `tools/lieux/commun/quais.py` : `parapet`, `quai_bas`, `eau`, `bouquiniste`, `candelabre` ; raccorder `facade_quais.niveau`), tablier, arches, piles, garde-corps, lanternes et bancs du pont (`facade_quais.passerelle` dessine l'autre passerelle, Senghor), façades du palais, grille et fossé, rive gauche (Institut, Monnaie), Pont Neuf et Vert-Galant au loin.
 - Recouvrement : `galerie` dessine déjà, sans détail, quai et parapet de x 1137 à 1420, sol jusqu'à x 1700, façades du palais jusqu'à (1420 ; -92), Seine jusqu'à x 1640 ; son parapet est à 10 ou 20 m de celui-ci à l'est (y -121 à x 1420) : à couper (`remplace`) au raccordement. `louvre` dessine la copie lointaine `loin-galerie` et son aire descend à y -130 vers x 1050 à 1105.
-- `galerie` est à 59 675 triangles sur 60 000 : l'alléger avant de raccorder (T787).
+- Aire du brouillon réduite là où un voisin dresse un mur (`t715-murs`) : elle commence 3 m derrière la porte ouest, et de x 1330 à 1420 elle suit au sud `galerie-mur` (façade simplifiée, droite de (1180 ; -119) à (1420 ; -92), qui barre le vrai quai). Passage restant d'une dizaine de mètres, **à élargir au raccord**, quand `galerie` coupera ce mur.
+- `galerie` est à 59 675 triangles sur 60 000 : l'alléger avant de raccorder (T827).
 - Aucun commerce dans l'aire (ceux du relevé sont sur la rive gauche ou dans le musée).
 
 ## Sources

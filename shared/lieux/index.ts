@@ -83,8 +83,8 @@ export const LIEUX: ZoneCat[] = [
 export const HORS_JEU: ZoneCat[] = [
   arts,
   colonnade,
-  orfevres,
   notredame,
+  orfevres,
   paix,
   pontneuf,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);

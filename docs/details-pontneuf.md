@@ -1,4 +1,4 @@
-# Pont-Neuf (`pontneuf`, T784) : relevé et brouillon
+# Pont-Neuf (`pontneuf`, T824) : relevé et brouillon
 
 Quai du Louvre après le pont des Arts, Pont Neuf, statue d'Henri IV, square du Vert-Galant, place Dauphine. Brouillon `horsJeu`, non relu à l'écran. Coordonnées du jeu (obélisque, x est, y nord, tourné de 25,8°). Sauf mention, mesuré sur OSM (29 déc. 2026) à environ 1 m ; **supposé** = de mémoire ou estimé.
 
@@ -29,7 +29,7 @@ Pierre du pont et du quai : beige clair grisé. Pavés du pont et de la place : 
 ## Square en contrebas (sol du jeu plat)
 - Décision du propriétaire (29 déc.) : **option B**. Square en contrebas du pont, vu depuis le parapet, sans y descendre (non praticable : un solide).
 
-Choix par défaut de l'orchestrateur, non décisions du propriétaire : ne pas dessiner « Hautes Herbes » (T783) ni le monument à Jean-Paul II (T786), sans doute protégés ; « Souvenirs de la Cité » pour le nom douteux.
+Choix par défaut de l'orchestrateur, non décisions du propriétaire : ne pas dessiner « Hautes Herbes » (T823) ni le monument à Jean-Paul II (T826), sans doute protégés ; « Souvenirs de la Cité » pour le nom douteux.
 
 ## Reste à dessiner à la main
 Seine, murs et quais bas (reprendre `tools/lieux/commun/quais.py`), parapets, arches, demi-lunes, mascarons, candélabres, statue et socle (**aucun solide aujourd'hui, on la traverse**), escaliers, sol et bancs de la place Dauphine, deux pavillons brique et pierre, horizon (Institut, rive gauche, Samaritaine). Le brouillon peint du sol à la place de l'eau et n'a ni pont ni quais.

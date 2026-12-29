@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 1,
+  "version": 2,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -223,8 +223,12 @@
      -366.4,
      -1.9
     ]
+   ],
+   "chez_voisin": [
+    "pontneuf",
+    "notredame"
    ]
   }
  },
- "sha256": "3e91ab06a854da15b428d507c437c6107a7f856fd7bada72ea1292e35994938f"
+ "sha256": "09df771d97906c66e467b6087793e1c671dd138fd0326f7fe2cd9d534de192b4"
 }

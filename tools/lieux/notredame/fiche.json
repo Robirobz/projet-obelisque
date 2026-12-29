@@ -1,12 +1,12 @@
 {
   "//": {
-    "etat": "T786, brouillon hors jeu : relevé et volumes ; la cathédrale est en masses nues (docs/details-notredame.md)",
-    "porte": "bout est du quai du Marché-Neuf, au milieu de la chaussée (relevé : (2268,5 ; -360,4)), n vers l'est. Sans `parent` tant qu'`orfevres` n'a pas de fiche",
+    "etat": "T826, brouillon hors jeu : relevé et volumes ; la cathédrale est en masses nues (docs/details-notredame.md)",
+    "porte": "bout est du quai du Marché-Neuf, au milieu de la chaussée : celle d'`orfevres`, (2270 ; -360,4), n (0,999 ; -0,034), 3 m de recouvrement. Sans `parent` tant qu'`orfevres` n'est pas en jeu",
     "cadre": "y0 -402 : la Seine et la rive gauche restent au lointain"
   },
-  "rang": 37,
+  "rang": 64,
   "paquet": {
-    "version": 1,
+    "version": 2,
     "constructeur": "notredame",
     "releve": {
       "bbox": [
@@ -35,7 +35,7 @@
       "aire": [
         [
           -6.2,
-          -8,
+          5.0,
           5.8,
           38
         ],
@@ -306,6 +306,9 @@
       "sol": [
         512,
         1280
+      ],
+      "chez_voisin": [
+        "orfevres"
       ]
     }
   },
@@ -314,10 +317,10 @@
     "fermeture": "grille",
     "porte": -1,
     "proto": 2,
-    "x": 2262.0,
-    "y": -360.2,
-    "nx": 1.0,
-    "ny": 0.0,
+    "x": 2270.0,
+    "y": -360.4,
+    "nx": 0.99942,
+    "ny": -0.034,
     "carte": {
       "noms": [
         [
@@ -370,9 +373,9 @@
     ],
     "aire": [
       [
-        2277.0,
+        2283.5,
         -360.0,
-        23.0,
+        16.5,
         6.0
       ],
       [
@@ -420,5 +423,5 @@
     ],
     "pietons": true
   },
-  "horsJeu": "brouillon T786 : parent `orfevres` pas encore écrit, cathédrale à faire"
+  "horsJeu": "brouillon T826 : parent `orfevres` pas encore écrit, cathédrale à faire"
 }

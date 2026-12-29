@@ -1,8 +1,8 @@
 {
-  "//": "T784, relevé et brouillon (docs/details-pontneuf.md). Hors jeu tant que `arts` (parent à l'ouest) n'a pas de fiche : ni `parent` ni porte réelle (`porte` -1, `grille`). Porte ouest provisoire (1500 ; -63), normale (0,968 ; 0,25) vers `pontneuf`. Porte est prévue vers `orfevres` : (1850 ; -271), normale (0,886 ; -0,463) de `pontneuf` vers `orfevres`, voitures. `repere` à cap 90 : simple décalage de (1500 ; -63), pour tenir l'aire à la main (`style.aire`).",
-  "rang": 37,
+  "//": "T824, relevé et brouillon (docs/details-pontneuf.md). Hors jeu tant que `arts` (parent à l'ouest) n'a pas de fiche : ni `parent` ni porte réelle (`porte` -1, `grille`). Porte ouest provisoire (1500 ; -63), normale (0,968 ; 0,25) vers `pontneuf`. Porte est prévue vers `orfevres` : (1850 ; -271), normale (0,886 ; -0,463) de `pontneuf` vers `orfevres`, voitures. `repere` à cap 90 : simple décalage de (1500 ; -63), pour tenir l'aire à la main (`style.aire`).",
+  "rang": 62,
   "paquet": {
-    "version": 1,
+    "version": 2,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -187,6 +187,10 @@
           1864,
           -235.6
         ]
+      ],
+      "chez_voisin": [
+        "colonnade",
+        "orfevres"
       ]
     }
   },
@@ -352,5 +356,5 @@
       }
     ]
   },
-  "horsJeu": "T784 : brouillon ; parent `arts` sans fiche, Seine, ponts, statue et façades non dessinés"
+  "horsJeu": "T824 : brouillon ; parent `arts` sans fiche, Seine, ponts, statue et façades non dessinés"
 }

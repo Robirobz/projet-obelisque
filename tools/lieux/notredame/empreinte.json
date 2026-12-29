@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 1,
+  "version": 2,
   "constructeur": "notredame",
   "releve": {
    "bbox": [
@@ -29,7 +29,7 @@
    "aire": [
     [
      -6.2,
-     -8,
+     5.0,
      5.8,
      38
     ],
@@ -300,8 +300,11 @@
    "sol": [
     512,
     1280
+   ],
+   "chez_voisin": [
+    "orfevres"
    ]
   }
  },
- "sha256": "62e226d85cd905b51b7489b238bcb0900afe33526d46d268421afd1453d47e9a"
+ "sha256": "5ddc5ddedb9c57fef219101a1c08cedbba712b5c5713e7ec9a9e538a80b028eb"
 }

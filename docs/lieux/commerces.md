@@ -742,7 +742,7 @@ OSM, relevé du 27 décembre 2026. **Façades et enseignes non relevées une à 
 | E | tabac | La Havane | La Havane (réel) |
 | E | pharmacie | Pharmacie Européenne | Pharmacie |
 
-## Colonnade (`colonnade`, T783, 29 déc.)
+## Colonnade (`colonnade`, T823, 29 déc.)
 
 OSM du 29 décembre 2026, départagé par `qui_est_la.py` ; façades non relevées une à une, noms à l'ardoise non essayés en jeu. Hors champ : rue de Rivoli (85 à 91) et quai du Louvre (14 à 30), pour les lieux qui les longent.
 
@@ -756,7 +756,7 @@ OSM du 29 décembre 2026, départagé par `qui_est_la.py` ; façades non relevé
 | 3 rue Perrault | bijouterie | Ocarat | Ocaras |
 | angle du quai, sud | café | Café des Arts | Café des Arts (réel) |
 
-## pontneuf (T784) : relevé des commerces, aucun dessiné
+## pontneuf (T824) : relevé des commerces, aucun dessiné
 
 OpenStreetMap par OpenCities, 29 décembre 2026 ; sondage `qui_est_la.py` (15 et 19 place Dauphine, 13 place du Pont-Neuf, 26 et 30 quai du Louvre : OSM confirmé, le 13 n'est connu que par la Ville). **Façades et enseignes non lues une à une ; les autres numéros ne sont pas recoupés.** Noms du jeu essayés aux sons, sans recherche de doublon. Les commerces de la rive gauche (hors de portée) sont laissés de côté.
 
@@ -792,7 +792,7 @@ OpenStreetMap par OpenCities, 29 décembre 2026 ; sondage `qui_est_la.py` (15 et
 | (1832, -170) | café | Fu de Cha | Fu de Cha (réel) |
 | (1840, -249) | restaurant | Restaurant Paul | Restaurant Paul (réel) |
 
-## Orfèvres (T785, 29 déc. 2026) : relevé, rien de dessiné
+## Orfèvres (T825, 29 déc. 2026) : relevé, rien de dessiné
 
 OSM, Sirene et terrasses de la Ville (`qui_est_la.py`), 29 décembre 2026 ; façades et enseignes non relevées une à une. Coordonnées du jeu.
 
@@ -809,7 +809,7 @@ OSM, Sirene et terrasses de la Ville (`qui_est_la.py`), 29 décembre 2026 ; faç
 
 Non retenus : la buvette du Palais (dans la cour), le bureau de tabac du 5 (fermé, Sirene 2026), l'accueil de jour du 1 (social, sans enseigne), les commerces de la rive gauche et de la place Dauphine (hors du lieu).
 
-## notredame (T786, 29 déc.) : relevé seul, aucune devanture dessinée
+## notredame (T826, 29 déc.) : relevé seul, aucune devanture dessinée
 OpenStreetMap par OpenCities (dates du 13 mai 2025 au 6 novembre 2026, plusieurs sans date), non recoupé par photo : enseignes et teintes non relevées. Aucune marque reconnue : noms réels de petits indépendants (supposés tels). « L'anal Souvenirs » est à lire sur photo (faute de saisie probable) : nom inventé d'ici là.
 
 | Où | Métier | Nom réel | Nom du jeu |

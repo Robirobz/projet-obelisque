@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 1,
+  "version": 2,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -185,8 +185,12 @@
      1864,
      -235.6
     ]
+   ],
+   "chez_voisin": [
+    "colonnade",
+    "orfevres"
    ]
   }
  },
- "sha256": "b3c3315b0208f15c31936a6a2a577e28ed891522ba2130bc27712640d94a71f9"
+ "sha256": "d9bfe5f2368ecd9f44a37978a82a70debac56c82d50973539d860eb06181ef30"
 }

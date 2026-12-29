@@ -1,4 +1,4 @@
-# `notredame` : relevé (T786)
+# `notredame` : relevé (T826)
 
 Repère du jeu (m, origine l'obélisque). « R » : relevé OpenStreetMap ; « W » : article Wikipédia « Cathédrale Notre-Dame de Paris » (lu le 29 déc. 2026) ; « P » : photo Panoramax ; « (supposé) » : de mémoire, à vérifier.
 
@@ -33,7 +33,7 @@ Teintes : pierre nettoyée (214, 201, 176) (supposé ; médiane mesurée sur la 
 - Mobilier : réverbères, potelets, barrières de ville (P bc3059b1) ; rue du Cloître : boutiques de souvenirs et cafés (`commerces.md`).
 
 ## Arrivée, voitures, limites du brouillon
-- Porte ouest : bout est du quai du Marché-Neuf, milieu de chaussée (2262 ; -360,2), normale (1 ; 0). Lieu `pietons` : **les voitures s'arrêtent à cette porte**, avant la rue de la Cité (le parent `orfevres` porte la chaussée).
+- Porte ouest : bout est du quai du Marché-Neuf, milieu de chaussée (2270 ; -360,4), normale (0,999 ; -0,034), celle d'`orfevres` ; l'aire commence 3 m avant. Lieu `pietons` : **les voitures s'arrêtent à cette porte**, avant la rue de la Cité (le parent `orfevres` porte la chaussée).
 - Cadre x 2240 à 2640, y -402 à -230 : Seine et rive gauche au lointain (le style n'a ni quai ni pont).
 - Cathédrale en masses nues (`commun/notredame.py`, genre `masses` de la fiche) : tours, vaisseau, combles, chevet à pans, flèche, rose et portails en aplats sombres. Ni sculpture, ni arcs-boutants, ni roses du transept. Charlemagne, Hôtel-Dieu et préfecture : pas dessinés d'après photo.
 

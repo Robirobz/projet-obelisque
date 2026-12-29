@@ -1,4 +1,4 @@
-"""T786, `notredame` : le brouillon, plus les volumes de genre `masses` de la fiche (la cathédrale en masses nues, cotes du relevé, en attendant
+"""T826, `notredame` : le brouillon, plus les volumes de genre `masses` de la fiche (la cathédrale en masses nues, cotes du relevé, en attendant
 ses pièces). Tout y est en repère du jeu : `blocs` [x0, y0, x1, y1, z0, z1, teinte], `toits` [x0, y0, x1, y1, z0, faîte, sens `x` ou `y`, teinte],
 `pans` [x, y, r0, r1, z0, z1, côtés, teinte] (chevet, flèche), `disques` [x, y, z, rayon, teinte] (face ouest : la rose)."""
 import json, math, os

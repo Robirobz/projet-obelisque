@@ -1,4 +1,4 @@
-# La Colonnade et la place du Louvre (`colonnade`, T783)
+# La Colonnade et la place du Louvre (`colonnade`, T823)
 
 Relevé du 29 décembre 2026. Brouillon hors jeu (`horsJeu`). `[O]` mesuré sur OpenStreetMap, `[P]` vu sur photo, `[S]` supposé, non vérifié.
 
@@ -6,6 +6,8 @@ Relevé du 29 décembre 2026. Brouillon hors jeu (`horsJeu`). `[O]` mesuré sur 
 
 - Repère local de la fiche : origine jeu (1541,5 ; 53), axe nord local à 6,76° ; u vers l'est local, v vers le nord. Cadre du relevé : x 1455 à 1680, y -80 à 175.
 - Porte vers `carree` : (1464,6 ; 53,19), normale (0,99305 ; 0,11771). Avancée de 1,6 m vers l'est depuis (1463 ; 53) : l'aire de `carree` finit vers x 1464,9.
+- **Porte provisoire** dans la fiche : (1477 ; 54,66), sans `parent`, `porte` -1, `grille`. Deux raisons : la vraie porte est à 146 m de la porte ouest de `carree` (1320 ; 36), en vue (règle `catalogue` : 210 m, ou 70 m et cachées) ; et `louvre` dresse `loin-carree-carree` à x 1473 (19 points, `t715-murs`), dans l'aire.
+- **Au raccord** : remettre la porte, `parent` `carree`, `porte` -2, `fermeture` `barriere`, `style.aire[0][0]` -79,5 ; `carrefour` de `carree` = [`louvre`, `colonnade`] et de `colonnade` = [`carree`] (les deux portes se chargent alors ensemble ; pas essayé). Le mur `loin-carree-carree` part quand `carree` est montré : le cas devra être traité dans `t715-murs`.
 - Ouverture sud proposée, non posée : (1549,1 ; -36,4), normale (0,118 ; -0,993), rue de l'Amiral-de-Coligny sur le quai du Louvre ; x > 1500, elle mène à `pontneuf`.
 
 ## Dimensions

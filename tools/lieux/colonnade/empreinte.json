@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 1,
+  "version": 2,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -69,7 +69,7 @@
    "portee": 75.0,
    "aire": [
     [
-     -79.5,
+     -67.0,
      6.2,
      -31.0,
      12.2
@@ -110,8 +110,12 @@
      40.0,
      63.0
     ]
+   ],
+   "chez_voisin": [
+    "arts",
+    "pontneuf"
    ]
   }
  },
- "sha256": "7d75a12e67d70473d909e8591e330bccc7be5946c80134e36a6becae68ea8c73"
+ "sha256": "6285db2c8a59b665c07e8e4542f65e73bf7eb7e2e527aed4992e9859720a62b0"
 }

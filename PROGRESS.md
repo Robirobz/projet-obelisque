@@ -9710,11 +9710,18 @@ toutes rouges. `check -- --lieu` : filtre gardé, les bassins protègent le lieu
 - L'essai juge désormais la course médiane de neuf avec les mêmes limites, et la pire avec un plafond nouveau, plus large qu'une course isolée (1 / 3 / 1 m ; 3 / 10 / 4 m). Sans prolongement des états ou sans lissage, les deux cas échouent. Aucun code du jeu changé.
 - Pilotes, 24 grilles, piste de main → T702 (simulation) : passages dans les larges 5,13 → 4,88, en tout 34,3 → 35,1, chocs > 3 m/s 4,96 → 3,67, > 8 m/s 0,88 → 0,58, coups de barrière 5,96 → 3,54, marge d'asphalte 0,68 → 0,67 m (s = 787), personne coincé.
 
-## T783 — `colonnade`, relevé et brouillon (29 déc. 2026)
+## T823 — `colonnade`, relevé et brouillon (29 déc. 2026)
 
 Lieu hors jeu (`horsJeu`), parent `carree`, porte (1464,6 ; 53,19) ; relevé dans `docs/details-colonnade.md`. Paquet `colonnade-v1.txt` : 852 512 octets, 16 160 triangles, textures 16,8 Mo (feuille de sol ramenée à 768 × 1152). La façade de la Colonnade est posée en deux blocs (`batis`) qui laissent le passage du guichet ; le château d'OSM est exclu (`volumes`). `check --lieu colonnade` : une règle rouge, `catalogue` (porte à 146 m de celle de `carree`, en vue dans l'axe) ; au raccord, `carrefour` de `carree` sur `colonnade` et `louvre`. Aucun essai de rendu.
-## T784 : lieu `pontneuf`, relevé et brouillon (29 déc. 2026)
+## T824 : lieu `pontneuf`, relevé et brouillon (29 déc. 2026)
 Brouillon `horsJeu` (`tools/lieux/pontneuf/`), sans parent : relevé et dimensions dans `docs/details-pontneuf.md`, commerces dans `docs/lieux/commerces.md`. Aire posée à la main (`style.repere`), voitures permises. Ni eau, ni pont, ni statue dessinés ; porte est non posée dans la fiche. Aucun essai de rendu.
-## T785 : `orfevres`, relevé et brouillon (29 déc. 2026)
+## T825 : `orfevres`, relevé et brouillon (29 déc. 2026)
 
 Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. Lieu `horsJeu`, sans parent ni barrière (`pontneuf` sans fiche). Paquet : 1 242 212 octets (59 %), 34 377 triangles (57 %), 26 appels sur 40, textures 17,8 Mio (74 %, `sol` réduit à 1024 x 768) ; porte : 10 496 m² atteints, 417 m ; 150 passants, 18 voitures garées, 0 dans un solide. `brouillon.py` : nouveau champ `style.garees_main` (l'automatique ne posait qu'une voiture sur ces bordures de biais). `npm run check -- --lieu orfevres` : 5 étapes, 293/293 tests. Aucun essai de rendu.
+
+## T821 : lot des cinq brouillons, CI de la PR 359 (29 déc. 2026)
+
+- Rangs 60 à 64 (arts, colonnade, pontneuf, orfevres, notredame), loin des rangs pris par deux autres branches (37, 38 et suite). Tâches du lot renumérotées T821 à T827.
+- Porte `notredame` alignée sur celle d'`orfevres` (2270 ; -360,4), aire reculée d'autant.
+- `colonnade` : sans `parent`, porte provisoire (1477 ; 54,66) ; raccord noté dans `details-colonnade.md`.
+- `t715-murs` passe sans ajout à `CONNUS` : `style.chez_voisin` (`commun/chez_voisin.py`) ôte les maisons dessinées dans l'aire d'un voisin ; aire d'`arts` réduite contre `galerie-mur` et derrière sa porte (`details-arts.md`). Paquets en v2.

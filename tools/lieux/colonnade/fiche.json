@@ -1,8 +1,8 @@
 {
-  "//": "Colonnade du Louvre, place du Louvre (T783, docs/details-colonnade.md). Brouillon dans un repère tourné de 6,76°, origine sur l'axe de la rue de l'Amiral-de-Coligny : façade à x -61, bord du fossé à x -36, église à x +45. Fossé, pont, église, beffroi et mairie restent à dessiner à la main.",
-  "rang": 37,
+  "//": "Colonnade du Louvre, place du Louvre (T823, docs/details-colonnade.md). Brouillon dans un repère tourné de 6,76°, origine sur l'axe de la rue de l'Amiral-de-Coligny : façade à x -61, bord du fossé à x -36, église à x +45. Fossé, pont, église, beffroi et mairie restent à dessiner à la main.",
+  "rang": 61,
   "paquet": {
-    "version": 1,
+    "version": 2,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -71,7 +71,7 @@
       "portee": 75.0,
       "aire": [
         [
-          -79.5,
+          -67.0,
           6.2,
           -31.0,
           12.2
@@ -112,24 +112,28 @@
           40.0,
           63.0
         ]
+      ],
+      "chez_voisin": [
+        "arts",
+        "pontneuf"
       ]
     }
   },
   "catalogue": {
     "octetsMax": 2097152,
-    "fermeture": "barriere",
-    "porte": -2,
+    "fermeture": "grille",
+    "porte": -1,
     "proto": 16,
     "pietons": true,
-    "x": 1464.6,
-    "y": 53.19,
+    "x": 1477.0,
+    "y": 54.66,
     "nx": 0.99305,
     "ny": 0.11771,
     "aire": [
       [
-        1485.551,
-        55.633,
-        24.25,
+        1491.758,
+        56.368,
+        18.0,
         3.0,
         6.76
       ],
@@ -191,8 +195,6 @@
       ]
     },
     "remplace": [],
-    "parent": "carree",
-    "sansPlace": 0,
     "voile": [
       {
         "recul": 120,
@@ -222,5 +224,5 @@
       }
     ]
   },
-  "horsJeu": "brouillon (T783) : pas encore raccordé à `carree` ni à `pontneuf`"
+  "horsJeu": "brouillon (T823) : porte provisoire à 12,5 m à l'est de la vraie ; ni `parent` ni raccord à `carree` ni à `pontneuf`"
 }

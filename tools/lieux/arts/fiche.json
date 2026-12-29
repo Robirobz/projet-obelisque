@@ -1,8 +1,8 @@
 {
-  "//": "T782, docs/details-arts.md. Brouillon : ni eau, ni parapet, ni tablier du pont, ni façades du palais (à dessiner à la main avec commun/quais.py).",
-  "rang": 37,
+  "//": "T822, docs/details-arts.md. Brouillon : ni eau, ni parapet, ni tablier du pont, ni façades du palais (à dessiner à la main avec commun/quais.py).",
+  "rang": 60,
   "paquet": {
-    "version": 1,
+    "version": 2,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -28,7 +28,7 @@
       "aire": [
         [
           -11.59,
-          -8.96,
+          -3.0,
           20.41,
           169.04,
           -4.1
@@ -41,15 +41,15 @@
           0.1
         ],
         [
-          -10.2,
-          224.97,
-          16.8,
-          320.97,
-          6.5
+          1.4,
+          224.0,
+          14.0,
+          325.0,
+          -4.1
         ],
         [
           -28.94,
-          310.99,
+          320.0,
           7.06,
           404.99,
           3.9
@@ -103,6 +103,12 @@
       "sol": [
         768,
         1152
+      ],
+      "chez_voisin": [
+        "louvre",
+        "galerie",
+        "colonnade",
+        "pontneuf"
       ]
     }
   },
@@ -117,9 +123,9 @@
     "ny": 0.11,
     "aire": [
       [
-        1187.503,
-        -135.75,
-        89.0,
+        1190.433,
+        -135.207,
+        86.02,
         16.0,
         6.4
       ],
@@ -131,16 +137,16 @@
         10.6
       ],
       [
-        1377.0,
-        -99.5,
-        48.0,
-        13.5,
-        17.0
+        1379.307,
+        -103.547,
+        50.5,
+        6.3,
+        6.4
       ],
       [
-        1458.002,
-        -70.005,
-        47.0,
+        1462.431,
+        -69.184,
+        42.495,
         18.0,
         14.4
       ],
@@ -210,5 +216,5 @@
     },
     "parent": "galerie"
   },
-  "horsJeu": "T782 : relevé et brouillon, pas encore raccordé à `galerie`"
+  "horsJeu": "T822 : relevé et brouillon, pas encore raccordé à `galerie`"
 }

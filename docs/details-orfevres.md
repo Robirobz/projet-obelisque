@@ -1,4 +1,4 @@
-# Orfèvres : de la sortie du Pont Neuf au parvis (T785, relevé et brouillon)
+# Orfèvres : de la sortie du Pont Neuf au parvis (T825, relevé et brouillon)
 
 29 déc. 2026. Lieu `orfevres`, `horsJeu` : ni `parent` (`pontneuf` sans fiche) ni barrière. Repère du jeu en mètres (obélisque, x est, y nord, tourné de 25,8°). « OSM » : OpenStreetMap ; « Ville » : données de la Ville de Paris ; « (s) » : supposé ; le reste mesuré sur ces données.
 

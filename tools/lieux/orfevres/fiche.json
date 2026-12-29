@@ -1,9 +1,9 @@
 {
-  "//": "T785 : quai des Orfèvres, boulevard du Palais, pont Saint-Michel et quai du Marché-Neuf (docs/details-orfevres.md). Porte ouest sur le quai à sa sortie du Pont Neuf ; porte est vers `notredame` : (2270 ; -360,4), n (0,999 ; -0,034). Brouillon : quais, pont, grille et Sainte-Chapelle restent à dessiner à la main.",
-  "horsJeu": "T785 : brouillon ; `parent` pontneuf pas encore fait (ni barrière ni lien)",
-  "rang": 37,
+  "//": "T825 : quai des Orfèvres, boulevard du Palais, pont Saint-Michel et quai du Marché-Neuf (docs/details-orfevres.md). Porte ouest sur le quai à sa sortie du Pont Neuf ; porte est vers `notredame` : (2270 ; -360,4), n (0,999 ; -0,034). Brouillon : quais, pont, grille et Sainte-Chapelle restent à dessiner à la main.",
+  "horsJeu": "T825 : brouillon ; `parent` pontneuf pas encore fait (ni barrière ni lien)",
+  "rang": 63,
   "paquet": {
-    "version": 1,
+    "version": 2,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -226,6 +226,10 @@
           -366.4,
           -1.9
         ]
+      ],
+      "chez_voisin": [
+        "pontneuf",
+        "notredame"
       ]
     }
   },
