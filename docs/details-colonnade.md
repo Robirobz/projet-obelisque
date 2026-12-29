@@ -1,14 +1,12 @@
 # La Colonnade et la place du Louvre (`colonnade`, T823)
 
-Relevé du 29 décembre 2026. Hors jeu (`horsJeu`), étapes 1 à 6 dessinées (paquet v8 : palais, église et mairie, arbres, grille et mobilier, horizon sud, arcs-boutants, barrières des pelouses). `[O]` mesuré sur OpenStreetMap, `[P]` vu sur photo, `[S]` supposé, non vérifié.
+Relevé du 29 décembre 2026. Raccordée à `carree` (étape 7, paquet v9), étapes 1 à 7 faites ( palais, église et mairie, arbres, grille et mobilier, horizon sud, arcs-boutants, barrières des pelouses). `[O]` mesuré sur OpenStreetMap, `[P]` vu sur photo, `[S]` supposé, non vérifié.
 
 ## Repère et ouvertures
 
 - Repère local de la fiche : origine jeu (1541,5 ; 53), axe nord local à 6,76° ; u vers l'est local, v vers le nord. Cadre du relevé : x 1455 à 1680, y -80 à 175.
 - Porte vers `carree` : (1464,6 ; 53,19), normale (0,99305 ; 0,11771). Avancée de 1,6 m vers l'est depuis (1463 ; 53) : l'aire de `carree` finit vers x 1464,9.
-- **Porte provisoire** dans la fiche : (1477 ; 54,66), sans `parent`, `porte` -1, `grille`. Deux raisons : la vraie porte est à 146 m de la porte ouest de `carree` (1320 ; 36), en vue (règle `catalogue` : 210 m, ou 70 m et cachées) ; et `louvre` dresse `loin-carree-carree` à x 1473 (19 points, `t715-murs`), dans l'aire.
-- **Au raccord** : remettre la porte, `parent` `carree`, `porte` -2, `fermeture` `barriere`, `style.aire[0][0]` -79,5 ; `carrefour` de `carree` = [`louvre`, `colonnade`] et de `colonnade` = [`carree`] (les deux portes se chargent alors ensemble ; pas essayé). Le mur `loin-carree-carree` part quand `carree` est montré : le cas devra être traité dans `t715-murs`.
-- **Le raccord rouvre aussi le passage** : `commun/colonnade.py` ferme sa voûte à u -76,3 (`BOUT`, vraie porte) par une vue peinte de la cour (morceau `vue`) et par un solide ; ôter les deux, prolonger la boîte d'aire du passage, qui s'arrête à u -67, et vérifier que la voûte (4,6 m de large, 7 m de haut [S]) tombe sur celle de `carree`.
+- Raccordée depuis l'étape 7 (paquet v9) : `parent` `carree`, `porte` -2, `barriere` de 4,6 m, `carrefour` croisés avec `carree`. La vraie porte est à 146 m de la porte ouest de `carree` : les deux se chargent ensemble, trois lieux au plus en mémoire.
 - Ouverture sud proposée, non posée : (1549,1 ; -36,4), normale (0,118 ; -0,993), rue de l'Amiral-de-Coligny sur le quai du Louvre ; x > 1500, elle mène à `pontneuf`.
 
 ## Dimensions
@@ -96,14 +94,14 @@ Wikipédia, « Église Saint-Germain-l'Auxerrois de Paris » (dates, architectes
 
 ## Reste à dessiner
 
-Boutiques (le 6, rue de l'Amiral-de-Coligny est fait), trémie du parking (B1294), raccord.
+Boutiques (le 6, rue de l'Amiral-de-Coligny est fait), trémie du parking (B1294).
 
 ## Étape 5 : l'horizon au sud et le branchement des boutiques
 
 - Fichier : `commun/colonnade_horizon.py` (`style.horizon_sud`), sur les outils de `fleuve.py` et `pont_pierre.py`, mêmes lignes et mêmes teintes que `arts` et `pontneuf`. Quai du Louvre et parapet, berges, eau `z-seine`, maisons de la rive gauche, coupole de l'Institut, Pont Neuf (deux bras, statue), terre-plein, pointe et maisons de l'île. Un fond : aucun solide, aire inchangée.
 - Coût : 2 485 triangles, 1 appel. Deux maillages neufs, `colonnade-quais` et `colonnade-seine` ; maisons et volumes sont versés dans ceux du lieu.
 - Du sol, l'eau se voit peu : le parapet (1,14 m) la cache, sauf vers la rive d'en face.
-- **Au raccord, ôter `horizon_sud`** : `arts` et `pontneuf` dessinent les mêmes quais.
+- **`horizon_sud` reste après le raccord** : `arts` et `pontneuf` dessinent les mêmes quais, mais aucun des deux ne peut se montrer avec `colonnade` (`arts` n'est pas dans son carrefour, `pontneuf` est `horsJeu`). L'ôter le jour où l'un des deux devient son voisin.
 - Feuilles allégées : une seule page de chaussée au lieu de deux (`une_page` ; la seconde servait douze triangles cachés) ; façades de 1560 à 1544 rangs, que rien ne lisait (`atlas_vide` [1072, 1576]).
 - Essais : `client/test/t823-horizon.test.mjs`, cinq (les deux de l'image échouent sur la v6).
 - Limites : loin, les maisons sont des façades plates ; liseré clair du ciel derrière elles, d'avant l'étape.
@@ -137,3 +135,14 @@ Boutiques (le 6, rue de l'Amiral-de-Coligny est fait), trémie du parking (B1294
 - Essais : `client/test/t823-arcs.test.mjs`, quatre, tous en échec sur la v7.
 - Limites : lisses et arceaux plats, sans épaisseur ; faces des culées unies ; depuis la place, on ne voit des arcs que ce qui dépasse des bas-côtés ; trémie du parking absente (B1294).
 - Budget v8 : 1 542 516 octets (74 %), 49 974 triangles instances comprises, 27 appels, textures 22,7 Mio (94 %), devantures du 6, rue de l'Amiral comprises. L'étape seule, mesurée avant elles : 1 516 872 octets, 49 970 triangles, 24 appels, 21,0 Mio.
+
+## Étape 7 : le raccord avec la cour Carrée (géométrie et budgets)
+
+- **Le passage est ouvert** des deux côtés de la porte (u -76,35, `BOUT`). La cour dessine la voûte jusqu'à la porte (`PORTE_E`, `commun/cour_carree.py`) et finit au profil d'arc de la Colonnade ; la grille, les deux vues peintes (`vue`, `vue-e`) et le solide du bout sont partis.
+- **Sol** : la dernière bande de la cour monte de 0 à 10 cm (`SEUIL_E`) pour finir au niveau des dalles de la place, sans marche.
+- **Doublures** : `loin-colonnade-*` dans le paquet de `carree` (`colonnade_au_loin`), `repli-*` de la cour dans celui de `colonnade` (`cour_au_loin`). Sans les pièces qu'on ne voit pas par la voûte : avec elles, `carree` passait à 102 % des appels.
+- **Murs `-fond`** derrière la voûte : sans eux on voyait le ciel par les murs que la caméra ouvre.
+- Le mur `loin-carree-carree` de `louvre` tombe dans la voûte, mais part quand `carree` est montré : cas noté dans `t715-murs` (12 points).
+- Budgets de `npm run raccord` : `carree` octets 77 %, triangles 88 %, appels 93 %, textures 96 % ; `colonnade` 78, 82, 85 et 97 %. Paquets : 1 611 524 et 1 634 484 octets.
+- Essai : `client/test/t823-raccord.test.mjs`, deux (sol sans trou, doublon ni marche ; voûte dégagée et fermée sur les côtés).
+- Limites : le mur lointain de la cour vu du `louvre` montre encore la grille est fermée ; l'ouverture d'un lieu par l'autre n'est pas jugée par l'outil (déjà ouverts au départ) ; temps par image non mesuré ; coin noir au-dessus du passage côté cour, d'avant l'étape (B1300).

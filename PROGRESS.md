@@ -10070,3 +10070,11 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Photo de loin de Vignon à 34,0 texels/m au lieu de 34,2 : l'ajustement de l'outil à son plafond d'octets.
 - Essais `B1231` de `t750` et `t745` : rouges avec les anciens paquets, verts avec les nouveaux.
 - Non fait : tests de rendu, vitest entier, iPhone.
+
+## T823 : `colonnade`, étape 7, le raccord avec la cour Carrée (29 décembre)
+
+- Géométrie et budgets seulement ; `carree` v5 → v6, `colonnade` v8 → v9, `ZONES_PROTO` 16. Détail : `docs/details-colonnade.md`, étape 7.
+- `npm run raccord -- carree colonnade --images` : code 0, « RACCORD BON sur 14, 0 déjà là, 1 avis » (trois redans contre les pilastres du passage, aucun arrêt sans issue).
+- Triangles de `carree` 52 644, de `colonnade` 52 918. L'aire est la réunion de boîtes rétrécies : la deuxième boîte recouvre maintenant la première, sinon un mur invisible barrait la voûte.
+- Essais adaptés : `t498` (passage est ouvert, bornes 53 000 triangles et 36 maillages, 432 triangles de mur au lieu de 1 007 dans la vue de `louvre`, retirée de sa v11), `t499-chaine` (`colonnade`, voisine de la cour, ne compte pas parmi les lieux de la chaîne), `t695`, `t715-murs`.
+- `rangees.json` de `colonnade` : 49 → 30 rangées, il datait de T783.
