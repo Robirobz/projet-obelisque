@@ -46,7 +46,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T842 | Intérieur partagé : hall d'hôtel | doing | builder-interieur | Métier `hotel`, environ 40 adresses, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
 | T843 | Intérieur partagé : épicerie, primeur, bio | doing | builder-interieur | Métier `epicerie`, environ 25 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
 | T844 | Intérieur partagé : pharmacie | doing | builder-interieur | Métier `pharmacie`, environ 15 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
-| T845 | Intérieur partagé : chocolatier | doing | builder-interieur | Métier `chocolatier`, environ 15 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
+| T845 | Intérieur partagé : chocolatier | review | builder-interieur | Métier `chocolatier`, 37 pièces, deux styles (maison de chocolat brune et laiton, confiserie pastel), aucune adresse encore. 4 112 triangles dedans au plus (démonstrations de 4,5 et 11 m), 2,43 Mio, 380 720 octets. Vu au banc, à l'ombre seulement ; sonde de T850 passée. `devantures-hd.md`, « Le chocolatier ». B1240 et B1241 non utilisés |
 
 ## Rues en cours
 
