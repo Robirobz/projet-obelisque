@@ -226,7 +226,7 @@ En ligne depuis la PR #322 (29 déc.). Relue à froid après la fusion : rien à
 | B1106 | Une adresse en ligne dont la recette change sans nouvelle `version` est réécrite sous le même nom, sans un mot : la refuser comme un métier en ligne | à décider |
 | B1107 | Intérieur à part pour un restaurant : `metier_restaurant.py` n'expose pas encore `MATIERES`, `COULEURS` et `peindre(A)`, les étapes ci-dessus ne valent que pour la boulangerie | à faire avant la première demande |
 | B1114 | Joue du store des deux Paulo : même entaille que celle fermée au Roi du Pot-au-Feu (B1108), lue dans la recette, pas photographiée | avec la prochaine reprise d'un Paulo |
-| T743 | Fait, sauf la mesure du temps d'image des deux vues (sonde prête, à lancer après l'accord du propriétaire) | avant d'équiper des rues entières |
+| T743 | Fait, image jugée identique par le propriétaire sur la planche de Land&Donkeys (29 déc.) ; reste la mesure du temps d'image des deux vues (sonde prête, à lancer après l'accord du propriétaire) | avant d'équiper des rues entières |
 | B1087 | Façade au soleil : vu et corrigé dans le paquet de l'adresse (T745) ; reste la marque « au soleil » pour les gradins et les baguettes | avant une seconde boulangerie au soleil |
 | B1102 | Land&Donkeys : d'après des vues de rue d'octobre 2026, le vrai commerce est la devanture noire voisine (s 362 à 371) ; la bleu clair (s 374 à 382) en est un autre. Dessin du jeu gardé | décision du propriétaire |
 | B1086 | Les murs de `havre-volumes2` passent devant la toile peinte des trois devantures simples : fond gris derrière la marchandise. Autres boutiques de la rue non regardées | gain visible même sans HD |
