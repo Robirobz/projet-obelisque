@@ -3,7 +3,6 @@
  "bijoux": {"version": 2, "sha256": "9fafc980c23cbdbb11c6492eb93b8677e5024a87da51a329a959d76512d2570d"},
  "boulangerie": {"version": 1, "sha256": "d5270eb3cfe92b58ba96580e34966d62119b9ee09ce31e6ace59685097561080"},
  "cafe": {"version": 2, "sha256": "0bb9f54d2d6777ddbd337a5547a79353a4365e31f1628db27b69307a78ec6d7f"},
- "cafe": {"version": 1, "sha256": "335320143df2649f936364deef6d1d3ae9e922a3fce2fdb26a5e01064dedb68d"},
  "chaussures": {"version": 1, "sha256": "57ce574a57052b79b4eb98a71322c8ea2aa73b0f3f55336f8d901c98c8dc1a5d"},
  "opticien": {"version": 1, "sha256": "74a8685709fe6b2cacba36e6a2ca329a4db839ac543cd05206726a9ddaa2c472"},
  "hotel": {"version": 1, "sha256": "05915a0aa96cdeddf0effcf973d2f8b7b81595e788c79bb1f1dea38b3690c438"},
