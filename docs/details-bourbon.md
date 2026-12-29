@@ -39,7 +39,7 @@ Pierre du pont et des colonnes `#d8d2c2`, pierre salie en pied `#9a907c`, mur de
 - **Sol et tablier à fournir par le lieu** : `remplace` éteint `pont-loin`, `bourbon-loin`, `bourbon-massifs`, `esplanade-loin` ; derrière, il n'y a que le socle nu. Le tablier doit rester **exactement à la hauteur actuelle** : les voitures du trafic y roulent encore.
 - Trafic : la file 0 passe sur le pont en x = ±5 et saute à y ≈ −302 (`LANE_END`), soit au milieu du pont, dans l'aire (B1175). Lu dans `shared/world.ts`, pas vu en jeu.
 - Porte ouest vers `esplanade` : vers (−262 ; −450), à garder dégagée ; rien d'ouvert. L'aire du quai va jusqu'à x ≈ −272.
-- Réserve pour ce raccord : 4 000 triangles, 6 appels, 62 Ko. Après l'étape 3 : 1 276 540 octets (61 %), 29 550 triangles au pire, 24 appels, textures 19,3 Mio (80 %).
+- Réserve pour ce raccord : 4 000 triangles, 6 appels, 62 Ko. Après l'étape 3 : 1 276 804 octets (61 %), 29 550 triangles au pire, 24 appels, textures 19,3 Mio (80 %).
 - Commerces : aucun sur les fronts de l'aire. Le bar flottant Rosa Bonheur (−266 ; −395), indépendant, se verra du quai.
 - Droits, « Silhouettes génériques » (propriétaire, 29 déc.) : Albert Ier (Armand Martial, † 1960), monument Briand (Landowski † 1961, Bouchard † 1960), « La sphère des droits de l'homme » (Walter De Maria † 2013), « Promesse de Bonheur » (M. Papa Rostkowska † 2008). Un volume simple à leur place, sans copier l'œuvre : ni pose, ni visage, ni détail reconnaissable. Dessinées à l'étape 3 (`notables.json`, champ `droits`).
 - Bords du cadre (T783) : aucune façade de bout de rue au-dessus du fleuve, qui compte comme bâti (`p.bati`) ; elles barraient `quai` et `champs` (T715).

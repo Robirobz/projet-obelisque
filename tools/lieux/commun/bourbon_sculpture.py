@@ -14,10 +14,10 @@ from devanture_pres import webp
 
 T = 512
 PIECES = {'fronton-g': (0, 0, 512, 168), 'fronton-d': (0, 0, 512, 168), 'table': (0, 170, 512, 44), 'promethee': (0, 216, 240, 94), 'instruction': (242, 216, 240, 94), 'porte': (0, 312, 104, 200), 'fut': (106, 312, 104, 160),
-          'meandre': (106, 474, 104, 38), 'chapiteau': (212, 312, 144, 118), 'frise': (212, 432, 144, 80), 'travee': (358, 312, 66, 200), 'caisson': (426, 312, 86, 86), 'modillon': (426, 400, 86, 44), 'nu': (426, 446, 86, 66)}
+          'meandre': (106, 474, 104, 38), 'chapiteau': (212, 312, 144, 118), 'frise': (212, 432, 144, 80), 'travee': (358, 312, 66, 200), 'caisson': (426, 312, 86, 86), 'modillon': (426, 400, 86, 44)}
 CLAIR, FOND, CREUX = np.array(PALAIS, float) * 1.12, np.array(PALAIS, float) * 0.66, np.array([84, 76, 64.0])
 PORTE, OR = (52, 70, 72), (214, 166, 60)
-TONS = {'propre': tuple(min(255, v * 1.12) for v in PALAIS), 'pierre': PALAIS, 'sale': tuple(v * 0.84 for v in PALAIS), 'ombre': tuple(v * 0.5 for v in PALAIS), 'bois': PORTE}
+TONS = {'propre': tuple(min(255, v * 1.12) for v in PALAIS), 'pierre': PALAIS, 'sale': tuple(v * 0.84 for v in PALAIS), 'ombre': tuple(v * 0.5 for v in PALAIS)}
 FACES, NX, NY, CX, CY = ('dessus', 'face', 'clair', 'sombre', 'dessous'), 484, 216, 5.6, 18
 
 
@@ -158,12 +158,9 @@ def modillon():
     return c.rendre(clair=CLAIR * 0.9, creux=CREUX * 0.7, fond=FOND * 0.75, suie=0.3, ao=(5, 12))
 
 
-def nu(): c = Champ(86, 66, 33); return c.rendre(clair=CLAIR * 0.95, suie=0.35, force=0.2)
-
-
 def feuille():
     im = Image.new('RGB', (T, T), PALAIS)
-    for nom, f in (('fronton-g', fronton), ('table', table), ('promethee', lambda: relief('promethee', 23)), ('instruction', lambda: relief('instruction', 24)), ('porte', porte), ('fut', fut), ('meandre', meandre), ('chapiteau', chapiteau), ('frise', frise), ('travee', travee), ('caisson', caisson), ('modillon', modillon), ('nu', nu)):
+    for nom, f in (('fronton-g', fronton), ('table', table), ('promethee', lambda: relief('promethee', 23)), ('instruction', lambda: relief('instruction', 24)), ('porte', porte), ('fut', fut), ('meandre', meandre), ('chapiteau', chapiteau), ('frise', frise), ('travee', travee), ('caisson', caisson), ('modillon', modillon)):
         x, y, l, h = PIECES[nom]; q = f(); im.paste(q.resize((l + 2, h + 2)), (x - 1, y - 1)); im.paste(q, (x, y))                          # un texel de marge : la réduction ne boit pas le voisin
     d = ImageDraw.Draw(im)
     for j, c in enumerate(TONS.values()): [d.rectangle([NX + i * CX, NY + j * CY, NX + (i + 1) * CX - 1, NY + (j + 1) * CY - 1], fill=tuple(int(min(255, v * k)) for v in c)) for i, k in enumerate((1.08, 0.98, 0.9, 0.68, 0.42))]
