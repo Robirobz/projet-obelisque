@@ -12,7 +12,10 @@ import { envois, noter } from './records';
 /** Durée de l'annonce d'un record battu (s). */
 const ANNONCE_S = 4;
 const trace = makeTrace();
-/** `depuis` : chrono au début du tour en cours ; `tour` : tours déjà relevés ; `reste` : ce qui reste de l'annonce ; `battu` : le record
+/** `conduit` : secondes de course conduites ici, pas à pas. Le tour se chronomètre ainsi, comme en solo : en ligne, `c.t` suit l'heure
+ *  du serveur et saute après un arrêt du jeu, ce qui laisserait un trou que la relecture refuse. */
+let conduit = 0;
+/** `depuis` : ce chrono au début du tour en cours ; `tour` : tours déjà relevés ; `reste` : ce qui reste de l'annonce ; `battu` : le record
  *  est tombé pendant cette course ; `montre` : la liste affichée aux résultats. */
 let depuis = 0, tour = 0, reste = 0, battu = false, montre: [string, number][] | null = null;
 let annonce: HTMLElement, fiche: HTMLElement;
@@ -20,7 +23,7 @@ let annonce: HTMLElement, fiche: HTMLElement;
 export function brancherRecordGp(): void { annonce = el('gpRecord'); fiche = el('gpAbsolu'); }
 /** Sur la grille, au départ comme à « Encore » : la trace repart, et un temps resté sans pseudo est redemandé. */
 export function departRecordGp(s: { x: number; y: number }): void {
-  arretRecordGp(); depuis = tour = 0; battu = false; debut(trace, s.x, s.y);
+  arretRecordGp(); conduit = depuis = tour = 0; battu = false; debut(trace, s.x, s.y);
 }
 /** La course est finie ou quittée : la carte du pseudo peut se montrer sans gêner la conduite. */
 export function arretRecordGp(): void { trace.vive = false; reste = 0; montre = null; annonce.textContent = fiche.textContent = ''; envois.relancer(); }
@@ -29,14 +32,15 @@ export function arretRecordGp(): void { trace.vive = false; reste = 0; montre = 
 export function pasRecordGp(c: Course, s: { x: number; y: number }, dt: number): void {
   if (reste > 0 && (reste -= dt) <= 0) annonce.textContent = '';
   if (c.ph === 'feux') return;
+  conduit += dt;
   const moi = c.pilotes[0];
   if (moi.tour > tour) {
-    const temps = c.t - depuis; tour = moi.tour; depuis = c.t;
+    const temps = conduit - depuis; tour = moi.tour; depuis = conduit;
     if (noter(EPREUVE_GP, temps, finir(trace, temps, s.x, s.y), true)) {
       battu = true; reste = ANNONCE_S; montre = null; annonce.textContent = `${texte('recordAbsolu')} ${fmtTime(temps)}`;
     }
     if (tour < TOURS) debut(trace, s.x, s.y); else envois.relancer();
-  } else tracer(trace, c.t - depuis, s.x, s.y);
+  } else tracer(trace, conduit - depuis, s.x, s.y);
   if (c.ph === 'fini') resultats();
 }
 /** Le record à battre et les trois meilleurs, refaits quand le tableau change. */

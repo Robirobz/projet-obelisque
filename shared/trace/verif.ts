@@ -8,7 +8,7 @@ import { ANNEAU, EPREUVES, projeter, sur, TIR, traceDe, type Epreuve, type Pt, t
 import { VITESSE } from '../vitesse';
 import { EPREUVE_GP, PLANCHERS, type EpreuveRec } from '../records';
 import { BORD, courbure, demi, DEPART_S, grille, LONGUEUR, PILOTES, projeter as projeterGp, type Projection } from '../gp';
-import { F1_DRS } from '../drs';
+import { F1_DRS, ZONES_DRS } from '../drs';
 import { CLE, lire, SAUT, type Point } from './trace';
 import { START_LINE } from '../world';
 
@@ -100,6 +100,31 @@ function course(e: Epreuve, l: Point[], s: number): string | null {
 /** Grand Prix : vitesse admise (la monoplace volet ouvert, chocs compris), trou le plus long entre deux points (s), ce que le centre de la
  *  voiture peut dépasser du bord de piste (m, les murets l'arrêtent avant), pas du suivi (m) et recul de la case de grille la plus lointaine. */
 const V_GP = 1.15 * F1_DRS.maxSpeed;
+/** Ce que la monoplace fait vraiment, pour un tour entier. Volet fermé, elle ne dépasse pas sa pointe (2 % de jeu) ; les mètres pris
+ *  au-delà ne viennent que des lignes droites du DRS (zone et 150 m d'élan perdu après elle), et 60 m de chocs. */
+const V_SANS_DRS = 1.02 * F1_CAR.maxSpeed;
+export const EXCES_M = Math.ceil(ZONES_DRS.reduce((n, z) => n + z.a - z.de + 150, 0) * (1 - F1_CAR.maxSpeed / F1_DRS.maxSpeed)) + 60;
+/** Accélération latérale (m/s²) : une fois et demie celle où les pneus commencent à glisser ; murets et chocs compris. */
+export const LATERAL = 1.5 * F1_CAR.grip * F1_CAR.slideStart;
+/** La trajectoire se juge sur des cordes d'au moins cette durée (s) : des points serrés ne cachent ni un virage ni leurs arrondis. */
+const CORDE_S = 0.4;
+/** Plus que la voiture ne peut : trop de mètres au-delà de sa pointe, ou un virage pris trop vite. */
+function impossible(l: Point[]): 'vitesse' | 'virage' | null {
+  let exces = 0, cap = 0, v0 = 0, t0 = 0, p = l[0];
+  for (let i = 1; i < l.length; i++) {
+    const q = l[i], dt = q.t - p.t;
+    if (dt < CORDE_S && i < l.length - 1) continue;
+    const d = dist(p, q), v = dt > 0 ? d / dt : 0, h = det.atan2(q.y - p.y, q.x - p.x);
+    exces += Math.max(0, d - V_SANS_DRS * dt);
+    if (dt >= CORDE_S / 2 && d > 3) {
+      let a = h - cap; if (a > Math.PI) a -= 2 * Math.PI; if (a < -Math.PI) a += 2 * Math.PI;
+      if (v0 && Math.abs(a) / ((t0 + dt) / 2) * Math.min(v0, v) > LATERAL) return 'virage';
+      cap = h; v0 = v; t0 = dt;
+    }
+    p = q;
+  }
+  return exces > EXCES_M ? 'vitesse' : null;
+}
 const TROU_S = 1.2, HORS_M = BORD + 1.2, SUIVI_M = 8;
 /** Abscisse rapportée à la ligne (m), de -LONGUEUR/2 à +LONGUEUR/2. */
 const delaLigne = (ds: number) => ds > LONGUEUR / 2 ? ds - LONGUEUR : ds < -LONGUEUR / 2 ? ds + LONGUEUR : ds;
@@ -126,7 +151,7 @@ function tourGp(l: Point[], s: number): string | null {
   const fin = delaLigne(ou - DEPART_S);
   if (fin < -1.5 || fin > 3) return 'ligne';
   // un tour et un seul : ni à l'envers, ni raccourci
-  return Math.abs(LONGUEUR + fin - de - couru) < 5 ? null : 'tour';
+  return Math.abs(LONGUEUR + fin - de - couru) < 5 ? impossible(l) : 'tour';
 }
 const COURSES: Record<string, Epreuve> = Object.fromEntries([...EPREUVES, VITESSE].map(e => [e.id, e]));
 /** Null : le temps tient ; sinon ce qui cloche (un mot). */

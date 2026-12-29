@@ -52,6 +52,7 @@ export const net = {
   /** Grand Prix à plusieurs (T764, jeu/gp-salon.ts) : un message, ou les voitures des autres. */
   onGp: (_m: Record<string, unknown>) => { /* remplacé par le jeu */ },
   onGpTrame: (_t: Uint8Array) => { /* remplacé par le jeu */ },
+  onGpLiaison: () => { /* remplacé par le jeu */ },
   onEmote: (_from: number, _e: number) => { /* remplacé par le jeu */ },
   onNpc: (_from: number, _i: number, _k: number, _c: number, _r: number, _x: number, _y: number, _h: number) => { /* remplacé par le jeu */ },
   onRixe: (_from: number, _i: number, _j: number, _s: number, _x: number, _y: number, _u: number, _v: number) => { /* remplacé par le jeu */ },
@@ -120,6 +121,7 @@ function open(): void {
         net.zones = serveurSaitZones(msg); net.niveauZones = niveauZones(msg); net.voies = Number(msg.vo) || 0; net.gp = Number(msg.gp) >= 1; net.liaisons++;
         net.id = msg.id; net.online = true; everConnected = true; attempts = 0; limite = 0; onFail = null; net.onChange();
         if (revenu) net.onAvis('retrouve');
+        if (net.gp) net.onGpLiaison();
         break;
       }
       // 'muet' n'est qu'une coupure : la page revenue rappelle

@@ -1,7 +1,9 @@
 // T764 : des courses entières à plusieurs téléphones, sans navigateur : la session de chacun (shared/gp-enligne.ts) et le code du
 // serveur (server/gp.ts), reliés par un réseau simulé (retard, à-coups, coupures). Le temps est simulé : rien ne dépend de la machine.
 // Le même code passe par de vraies connexions dans gp-salon.test.mjs.
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { EPREUVE_GP } from '@shared/records';
+import { verifier } from '@shared/trace/verif';
 import { F1_CAR, makeCar, stepCar } from '@shared/car';
 import { BARRIERES, classement, COULOIR, grille, LONGUEUR, pose, TOURS } from '@shared/gp';
 import { piloter } from '@shared/gp-pilote';
@@ -10,6 +12,11 @@ import { AVANCE_MS, SIEGES } from '@shared/gp-salon';
 import { STATICS } from '@shared/world';
 import { desinscrire, inscrire } from '@shared/zones';
 import { ouvrirGp } from '../../server/gp.ts';
+
+// ce que la page proposerait au leaderboard (B1144)
+const vu = vi.hoisted(() => []);
+vi.mock('../src/jeu/monde', () => ({ el: () => ({ textContent: '', replaceChildren() {}, append() {} }) }));
+vi.mock('../src/jeu/records', () => ({ noter: (_id, t, tr) => { vu.push({ t, tr }); return false; }, envois: { relancer: () => {}, meilleurs: () => [] } }));
 
 // le circuit comme en jeu : ses murets, et le droit d'y rouler
 beforeAll(() => { STATICS.push(...BARRIERES); inscrire(COULOIR); });
@@ -139,4 +146,22 @@ describe('T764 : une course à plusieurs', () => {
     // ENCORE : le groupe se retrouve au salon
     b.s.entrer(); w.avance(300); a.s.entrer(); w.avance(300); expect(a.s.salon.map(l => l[1])).toEqual(['B', 'A']);
   }, 60_000);
+});
+
+describe('B1144 : un tour honnête en ligne passe la relecture', () => {
+  it('à quatre, contacts compris, le jeu d’un téléphone gelé deux fois : chacun de ses tours compte', async () => {
+    const R = await import('../src/jeu/gp-record'); R.brancherRecordGp(); vu.length = 0;
+    const w = monde(), l = [0, 1, 2, 3].map(k => w.ajoute('ABCD'[k])); for (const q of l) { q.s.entrer(); w.avance(300); }
+    l[0].s.lancer(); w.avance(AVANCE_MS - 500); const q = l[1]; let parti = false, pas = 0;
+    w.avance(400_000, () => {
+      if (!q.c || q.gele) { if (q.gele && w.t >= q.gele) q.gele = 0; return; }
+      if (!parti) { R.departRecordGp(q.autos[0]); parti = true; }
+      R.pasRecordGp(q.c, q.autos[0], DT);
+      // le premier gel avant le vert passé de peu, le second en plein tour
+      if (q.c.ph === 'course' && (++pas === 60 || pas === 3000)) q.gele = w.t + 2500;
+      return vu.length < TOURS;
+    });
+    expect(vu.length).toBe(TOURS);
+    for (const n of vu) expect(verifier(EPREUVE_GP, n.t, n.tr)).toBe(null);
+  }, 90_000);
 });
