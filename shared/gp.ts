@@ -209,9 +209,11 @@ export interface Pilote {
   tour: number; debut: number; meilleur: number; fini: number;
   /** Adresse (0,85 à 1), écart visé quand la piste est libre, temps passé arrêté et fin d'une marche arrière. */
   adresse: number; ligne: number; bloque: number; recul: number;
+  /** Temps de réaction au vert (s). `distant` (T764) : un autre téléphone fait autorité sur lui, sa progression vient du réseau. */
+  reaction: number; distant: boolean;
 }
 export type Phase = 'feux' | 'course' | 'fini';
-export interface Course { ph: Phase; /** secondes depuis le vert (négatif : les feux) */ t: number; pilotes: Pilote[]; /** rang de grille de chaque pilote */ grille: number[] }
+export interface Course { ph: Phase; /** secondes depuis le vert (négatif : les feux) */ t: number; pilotes: Pilote[]; /** rang de grille de chaque pilote */ grille: number[]; /** T764 : c'est le serveur qui la clôt */ enLigne?: boolean }
 
 // Adresse et trajectoire des sept concurrents (le pilote 0 est le joueur, qui part en queue de grille)
 const ADRESSE = [1, 0.99, 0.97, 0.95, 0.93, 0.91, 0.89, 0.87], LIGNE = [0, 1.6, -0.8, 0.6, -1.8, 1, -1.4, 0.2];
@@ -221,13 +223,14 @@ const GARDE = 1.6, CORDE = 2.9;
 export const REACTION = [0, 0.24, 0.32, 0.28, 0.4, 0.34, 0.2, 0.45];
 const RANGS = [7, 0, 1, 2, 3, 4, 5, 6];
 
-export function nouvelleCourse(): Course {
-  const pilotes = RANGS.map((rang, k): Pilote => {
+/** `rangs` : la place de chacun sur la grille ; `profils` : l'adresse de chacun, qui suit sa place d'un téléphone à l'autre (T764). */
+export function nouvelleCourse(rangs: readonly number[] = RANGS, profils?: readonly number[]): Course {
+  const pilotes = rangs.map((rang, k): Pilote => {
     const g = grille(rang), s = projeter(g.x, g.y).s;
-    const couru = s - DEPART_S - (s > DEPART_S ? LONGUEUR : 0);
-    return { s, couru, tour: 0, debut: 0, meilleur: Infinity, fini: Infinity, adresse: ADRESSE[k], ligne: LIGNE[k], bloque: 0, recul: 0 };
+    const couru = s - DEPART_S - (s > DEPART_S ? LONGUEUR : 0), q = profils ? profils[k] : k;
+    return { s, couru, tour: 0, debut: 0, meilleur: Infinity, fini: Infinity, adresse: ADRESSE[q], ligne: LIGNE[q], bloque: 0, recul: 0, reaction: REACTION[q], distant: false };
   });
-  return { ph: 'feux', t: -DECOMPTE, pilotes, grille: RANGS.slice() };
+  return { ph: 'feux', t: -DECOMPTE, pilotes, grille: rangs.slice() };
 }
 
 const PR: Projection = { s: 0, ecart: 0 };
@@ -238,6 +241,7 @@ export function stepCourse(c: Course, autos: CarState[], dt: number, pret = true
   c.t += dt;
   if (c.ph === 'feux') { if (c.t < 0) return; c.ph = 'course'; }
   c.pilotes.forEach((p, k) => {
+    if (p.distant) return;
     const a = autos[k], n = projeter(a.x, a.y, p.s, PR);
     let d = n.s - p.s; if (d > LONGUEUR / 2) d -= LONGUEUR; else if (d < -LONGUEUR / 2) d += LONGUEUR;
     p.s = n.s; p.couru += d;
@@ -247,7 +251,7 @@ export function stepCourse(c: Course, autos: CarState[], dt: number, pret = true
     }
   });
   const moi = c.pilotes[0];
-  if (c.ph === 'course' && moi.fini !== Infinity && (c.pilotes.every(p => p.fini !== Infinity) || c.t - moi.fini >= ATTENTE_FIN)) c.ph = 'fini';
+  if (c.ph === 'course' && !c.enLigne && moi.fini !== Infinity && (c.pilotes.every(p => p.fini !== Infinity) || c.t - moi.fini >= ATTENTE_FIN)) c.ph = 'fini';
 }
 
 /** Nombre de feux rouges allumés au portique : 0 puis un de plus par seconde jusqu'à cinq, jusqu'au vert. */
@@ -285,7 +289,7 @@ const A: Pose = { x: 0, y: 0, h: 0 }, B: Pose = { x: 0, y: 0, h: 0 }, VISE: Pose
 export function piloter(c: Course, autos: CarState[], k: number, cfg: CarConfig, dt: number, out: CarInput): CarInput {
   const p = c.pilotes[k], a = autos[k], n = projeter(a.x, a.y, p.s, PA);
   out.handbrake = false; out.steer = 0; out.throttle = 0; out.brake = 0;
-  if (c.ph === 'feux' || c.t < REACTION[k]) return out;
+  if (c.ph === 'feux' || c.t < p.reaction) return out;
   const v = a.vx * det.cos(a.h) + a.vy * det.sin(a.h);
   if (p.recul > 0) {
     p.recul -= dt; out.brake = 1; out.steer = n.ecart > 0 ? 0.6 : -0.6; return out;
