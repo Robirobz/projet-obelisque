@@ -1,0 +1,248 @@
+{
+  "//": "T784 : brouillon de relevé de l'esplanade des Invalides (docs/details-esplanade.md), derrière `bourbon` (porte sur le quai d'Orsay). Fermé (`horsJeu`) tant que T785 n'a pas dessiné. Cotes du `style` dans le repère du lieu (`repere` : origine à la tête sud du pont Alexandre III, y vers le dôme, x vers l'ouest). `aire`, `voile`, `coiffes`, `ecran` du catalogue sont réécrits à chaque construction. Sortie vers `invalides` prévue vers (-205 ; -965), y 487 du repère : à garder dégagée.",
+  "rang": 38,
+  "paquet": {
+    "version": 1,
+    "constructeur": "esplanade",
+    "releve": {
+      "bbox": [
+        2.3084,
+        48.8569,
+        2.3182,
+        48.8642
+      ],
+      "cadre": [
+        -505.0,
+        -50.0,
+        -1070.0,
+        -420.0
+      ],
+      "opencities": true
+    },
+    "style": {
+      "genre": "rue",
+      "repere": [
+        -379,
+        -510,
+        -68.6
+      ],
+      "cadre": [
+        -170,
+        170,
+        -50,
+        540
+      ],
+      "gorge": 5.0,
+      "hauteur": 20.0,
+      "maisons": true,
+      "allege": 0,
+      "relief": 0,
+      "bouts_sans": [
+        [
+          -236.1,
+          -409.7,
+          -215.5,
+          -462.2
+        ]
+      ],
+      "pas_bornes": 30.0,
+      "barrieres_basses": true,
+      "bornes_plus": [
+        [
+          -181.9,
+          -646.4
+        ],
+        [
+          -182.6,
+          -644.9
+        ]
+      ],
+      "etages_max": 8,
+      "aire": [
+        [
+          -134,
+          131,
+          134,
+          500
+        ],
+        [
+          -82,
+          45,
+          64,
+          134
+        ],
+        [
+          -66,
+          -10,
+          64,
+          46
+        ],
+        [
+          60,
+          -4,
+          134,
+          45
+        ],
+        [
+          60,
+          110,
+          134,
+          134
+        ],
+        [
+          118,
+          43,
+          134,
+          112
+        ],
+        [
+          -115,
+          -17,
+          134,
+          -8
+        ],
+        [
+          -123,
+          -19,
+          -105,
+          -4
+        ]
+      ],
+      "arbres_releve": [
+        -133,
+        133,
+        -20,
+        505
+      ],
+      "essences": true,
+      "sol": [
+        640,
+        1280
+      ]
+    }
+  },
+  "catalogue": {
+    "octetsMax": 2097152,
+    "fermeture": "barriere",
+    "porte": -2,
+    "proto": 2,
+    "pietons": true,
+    "x": -272.2,
+    "y": -454.4,
+    "nx": -0.89443,
+    "ny": -0.44721,
+    "aire": [
+      [
+        -263.881,
+        -803.748,
+        134.0,
+        184.5,
+        21.4
+      ],
+      [
+        -337.964,
+        -590.046,
+        73.0,
+        44.5,
+        21.4
+      ],
+      [
+        -371.501,
+        -526.394,
+        65.0,
+        28.0,
+        21.4
+      ],
+      [
+        -461.832,
+        -564.48,
+        37.0,
+        24.5,
+        21.4
+      ],
+      [
+        -424.797,
+        -658.982,
+        37.0,
+        12.0,
+        21.4
+      ],
+      [
+        -468.035,
+        -628.131,
+        8.0,
+        34.5,
+        21.4
+      ],
+      [
+        -392.406,
+        -501.828,
+        124.5,
+        4.5,
+        21.4
+      ],
+      [
+        -277.056,
+        -457.697,
+        9.0,
+        7.5,
+        21.4
+      ]
+    ],
+    "carte": {
+      "noms": [
+        [
+          "Esplanade des Invalides",
+          -297,
+          -745
+        ]
+      ],
+      "jardin": true
+    },
+    "remplace": [
+      "esplanade-loin",
+      "esplanade-massifs",
+      "zone-bourbon-bourbon-murs-dos"
+    ],
+    "voile": [
+      {
+        "recul": 120,
+        "noms": [
+          "t163-peinture",
+          "t244-traces",
+          "ombres-mobilier",
+          "bordure",
+          "eau-bassin",
+          "t111-quai",
+          "t38-seine"
+        ]
+      },
+      {
+        "recul": 200,
+        "noms": [
+          "t64-mosaique",
+          "t64-cabines",
+          "t64-porte",
+          "noel-porte-cabine",
+          "d5-balpierre",
+          "d5-balustres",
+          "d5-drapeaux",
+          "ouv-lisses",
+          "moto-bequille"
+        ]
+      }
+    ],
+    "ecran": {
+      "haut": 17,
+      "baies": [
+        [
+          2.2,
+          5.0
+        ]
+      ]
+    },
+    "parent": "bourbon",
+    "sansPlace": 0
+  },
+  "horsJeu": "T784 : brouillon de relevé, non dessiné (T785)"
+}
