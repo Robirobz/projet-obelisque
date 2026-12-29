@@ -44,6 +44,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T779 | Intérieur partagé : beauté, parfumerie | doing | builder-interieur | Environ 35 boutiques. Après T776. B1171, B1172 |
 | T779 | Intérieur partagé : beauté, parfumerie | review | builder-interieur | Métier `beaute`, sans adresse encore : 32 pièces, 246 932 octets, atlas 1,95 Mio, deux décors (`clair`, `ancien`), matières au choix. Banc : 4,5 m 4 407 triangles dedans, 11 m 4 470 (plafond 4 500). Reste : bouchons un peu pixelisés à 3 m, travées reprises au-delà de 8,28 m, `gradin-ancien` lourd (1 712). `devantures-hd.md`, « La beauté ». B1171, B1172 non utilisés |
 | T780 | Intérieur partagé : bijoux et montres | doing | builder-interieur | Environ 35 boutiques. Après T776. B1173, B1174 |
+| T780 | Intérieur partagé : bijoux et montres | review | builder-interieur | Métier `bijoux`, 48 pièces, deux styles (joaillier feutré, boutique de montres claire), aucune adresse encore. 4 452 triangles dedans au plus (démonstrations de 4,6 et 10,6 m), 2,43 Mio, 290 388 octets. Vu au banc, à l'ombre seulement. `devantures-hd.md`, « Bijoux et montres ». B1173 et B1174 non utilisés |
 
 ## Rues en cours
 

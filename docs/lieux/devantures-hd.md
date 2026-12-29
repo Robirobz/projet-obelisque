@@ -402,6 +402,48 @@ Parfumeries, cosmétiques, savons et soins (pas les pharmacies) : `metier-beaute
 
 **Défauts restants** : à 3 m le mur peint montre ses pixels sur les bouchons ronds ; les flacons ronds en volume ont des facettes visibles de près ; le bouquet reste simple ; au-delà de 8,28 m les mêmes travées reviennent ; les deux flacons géants carrés ont la même forme.
 
+### Bijoux et montres (T780)
+
+`tools/lieux/commun/metier_bijoux.py`, métier `bijoux` : grands joailliers, horlogers, bijoutiers de quartier, montres à petit prix. Aucune adresse encore ; vu au banc seulement.
+
+- **Ce qui se lit** : à 8 m, niches éclairées ou rayons de montres, étal cerclé de laiton, lustre ou pendules ; à 3 m, bustes, plateaux, montres, comptoir éclairé.
+- **Deux styles** dans le même atlas, `salle(A, style=…)` : `feutre` (boiseries vertes à filets dorés, niches, acajou, velours nuit) et `clair` (mur pâle, rayons de montres, marbre, laque blanche). Le mur peint fait 4,14 m par style, lu en aller et retour depuis `depart`.
+- **`salle`** : `etals` [(s0, s1)], tables de vitrine, dessus à `ETAL` (0,86 m) ; `dossiers` [(s0, s1, z)], écran tendu derrière un étal ; `comptoirs` [(s0, s1)], vitrines-comptoirs garnies et éclairées, dessus à `COMPTOIR` (1,06 m) ; `cotes=False`, murs de côté unis, à garnir de pendules.
+- **Deux voisines différentes** : changer de style, puis `depart`, `cotes`, l'écran, et la marchandise de tête (bustes, gradins de montres ou bracelets).
+- **Contraste** : buste sombre devant l'écran clair, montres sur velours. Clair sur clair, la marchandise disparaît à 3 m (premier essai).
+- **L'éclat** : un bijou est plus petit que la maille de la lumière cuite ; `luit` impose la lumière de chaque facette. L'or, l'argent et l'or rose sont des couleurs passées en métal (`METAL`). Aucun programme nouveau.
+- **Façade au soleil (B1087)** : poser `pendule-*-soleil` ou `applique-soleil` à 180° au même endroit : mêmes points, normale vers le fond. Vérifié par le calcul, pas dans une rue au soleil.
+- **À part** : `Atelier(…, {**BI.MATIERES}, {**BI.COULEURS}, …, chaud=BI.CHAUD, **BI.ATLAS)`, puis `BI.peindre(A)`, `BI.salle`, `BI.poser`. Essayé hors ligne, sans paquet.
+
+| Pièces | Triangles | Largeur × hauteur × profondeur de la première (m) | Quoi |
+|---|---|---|---|
+| `buste-emeraude`, `buste-or`, `buste-perles`, `buste-rubis` | 322 à 431 | 0,22 × 0,31 × 0,19 | bustes parés : rivière et émeraude, sautoir d'or, deux rangs de perles, plastron de rubis |
+| `cones-1`, `cones-2` | 327 | 0,14 × 0,09 × 0,07 | trois cônes et leurs bagues |
+| `potence-1`, `potence-2` | 378 à 414 | 0,27 × 0,16 × 0,10 | boudin et ses bracelets |
+| `montre-cuir`, `montre-acier`, `montre-sport`, `montre-doree`, `montre-verte`, `montre-rose`, `montre-sobre`, `montre-claire` | 84 à 92 | 0,05 × 0,11 × 0,07 | une montre sur son C, huit cadrans, huit heures |
+| `plateau-bagues` | 90 | 0,29 × 0,13 × 0,17 | plateau penché, image et six pierres en relief |
+| `plateau-montres`, `plateau-pendentifs`, `plateau-joncs` | 12 | 0,29 × 0,13 × 0,17 | plateau penché, tout dans l'image |
+| `ecrin-bleu`, `ecrin-rouge` | 110 | 0,07 × 0,08 × 0,09 | écrin ouvert et sa bague |
+| `boucles` | 128 | 0,09 × 0,12 × 0,03 | pendants d'oreilles sur velours |
+| `socle-1`, `socle-2`, `socle-3` | 18 | 0,24 × 0,10 × 0,20 | cubes de velours de 10, 20 et 32 cm |
+| `socle-clair-1`, `socle-clair-2`, `socle-clair-3` | 18 | 0,30 × 0,09 × 0,20 | cubes blancs de 9, 19 et 30 cm |
+| `gradin-velours`, `gradin-suede` | 44 | 0,84 × 0,24 × 0,38 | trois marches de 8, 16 et 24 cm |
+| `colonne` | 377 | 0,52 × 1,92 × 0,42 | vitrine haute, se voit de tous les côtés |
+| `bureau` | 262 | 1,14 × 0,77 × 0,61 | table de vente |
+| `fauteuil` | 172 | 0,62 × 0,85 × 0,57 | le dossier vers la rue |
+| `miroir` | 132 | 0,20 × 0,38 × 0,14 | miroir de comptoir |
+| `orchidee` | 204 | 0,34 × 0,50 × 0,20 | fleurs |
+| `rideau` | 168 | 0,54 × 2,53 × 0,09 | pan de velours, fermé derrière |
+| `lustre` | 556 | 0,56 × 0,96 × 0,63 | à z = 2,0, plafond à 2,95 |
+| `suspension` | 83 | 0,24 × 0,85 × 0,24 | à z = 2,1, plafond à 2,95 |
+| `rampe` | 112 | 0,90 × 0,12 × 0,07 | trois spots, à z = 2,5 |
+| `pendule-1`, `pendule-2`, `pendule-3` | 88 | 0,35 × 0,34 × 0,05 | murales ; `-soleil` : voir plus bas |
+| `applique` | 74 | 0,15 × 0,26 × 0,17 | murale ; `-soleil` : voir plus bas |
+
+**Mesures** (`banc_metier.py`) : 48 pièces, 290 388 octets, atlas 704 × 640, 2,43 Mio. Démonstration de 4,6 m : 4 402 triangles dedans, 4 752 en tout ; de 10,6 m : 4 452 et 4 950 ; 3,41 Mio chacune. Il reste donc peu de place dedans : un buste coûte autant que quatre montres, un plateau peint presque rien.
+
+**Défauts** : les bouts du comptoir vitré sont pleins, gris bleu, et non transparents ; les bagues en relief ne se voient qu'à 1 m ; au-delà de 4,14 m, le mur du fond se répète en miroir ; les plateaux peints sont quatre, à alterner ; l'or en relief est plus pâle que l'or peint.
+
 ## Intérieurs à part
 Un intérieur demandé par le propriétaire pour une adresse précise, différent du standard de son métier. Il n'appartient qu'à cette adresse.
 - **Il ne dépend plus du métier** : tout est dans le paquet de l'adresse (pas de `metier`), comme Théma et Edenne. Tant qu'on ne la rebâtit pas, rien de ce qui change ailleurs ne l'atteint. La rebâtir, en revanche, relance sa recette avec le code du moment, métier compris : l'outil le dit et s'arrête (ci-dessous). Prix : son propre téléchargement et son propre atlas, comptés dans les mêmes bornes.
