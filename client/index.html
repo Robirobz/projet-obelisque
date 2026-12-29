@@ -690,6 +690,8 @@ body.passage #plan,body.ailleurs #plan{display:none}
 :lang(ar) *{unicode-bidi:plaintext}
 :lang(ar) *,:lang(hi) *{letter-spacing:0!important}
 :lang(ar) .pedal,:lang(hi) .pedal{line-height:1.35}
+:lang(ar) #carte p{direction:rtl;unicode-bidi:isolate}
+:lang(de) #batte{font-size:9px}:lang(ru) #souffle{font-size:8px}
 .pedal.appui::before,.pedal.on::before,#emote.appui::before,#emote.on::before,#plan.appui::before,#plan.on::before{background:var(--c);border-color:#fff;transform:scale(.92);transition:none}
 .pedal.cd svg,.pedal.cd b{opacity:.38}
 .pedal.cd::before{border-color:rgba(255,255,255,.12)}
@@ -758,7 +760,7 @@ body.trott .pedal:not(#enter){display:none!important}body.trott #enter{font-size
 <button class="pedal" id="balloon" data-i="ballon" data-ta="ballonAria" aria-label="Attraper le ballon"><b data-t="ballon">BALLON</b></button>
 <div id="emowheel"></div>
 <div id="carte" role="dialog" data-ta="carteDeParis" aria-label="Carte de Paris"><canvas></canvas><div id="pions"></div>
-<p><em data-t="carteOu">Là où tu peux aller</em><br><span data-t="carteFond">Fond :</span> © OpenStreetMap contributors ; Ville de Paris (ODbL)</p>
+<p><em data-t="carteOu">Là où tu peux aller</em><br><span data-t="carteFond">Fond :</span> <span>© OpenStreetMap contributors ; Ville de Paris (ODbL)</span></p>
 <button id="carteFin" data-i="croix" data-ta="carteFermerAria" aria-label="Fermer la carte"></button><button id="carteVille" data-t="toutParis">TOUT PARIS</button></div>
 <div id="hitfx"></div>
 <div id="lull"><span></span></div>
