@@ -1,11 +1,11 @@
 # Les Invalides (lieu `invalides`, T786, T787)
 
-L'Hôtel des Invalides, de la grille du fossé au pied du Dôme. Enfant d'`esplanade`, brouillon **fermé** (`horsJeu`). Mètres du jeu, relevé OpenStreetMap du 29 déc. Repère de la fiche : origine (−200 ; −965), y vers le Dôme (cap −68,6°), x vers l'ouest. Dessin : `tools/lieux/commun/invalides.py` (volumes, Dôme, sol), `invalides_facades.py` (façades), `invalides_atlas.py` (feuille des baies, assises) (le contour OSM de l'hôtel n'a pas de trous, ses cours seraient pleines).
+L'Hôtel des Invalides, de la grille du fossé au pied du Dôme. Enfant d'`esplanade`, brouillon **fermé** (`horsJeu`). Mètres du jeu, relevé OpenStreetMap du 29 déc. Repère de la fiche : origine (−200 ; −965), y vers le Dôme (cap −68,6°), x vers l'ouest. Dessin, dans `tools/lieux/commun/` : `invalides.py` (volumes, sol), `invalides_facades.py`, `invalides_dome.py`, `invalides_notables.py` (statues, relief, canons), `figures_invalides.py` (modèles des statues, réduits dans `figures/invalides-*.json`), `invalides_atlas.py` (feuille des baies et des sculptures plates, assises) (le contour OSM de l'hôtel n'a pas de trous, ses cours seraient pleines).
 
 ## Parcours (y du repère) et passages réels
 Porte (y 11) → pont et grille (25 à 33) → esplanade basse (42 à 149) → porche nord (145 à 172) → cour d'honneur (170 à 269) → angles sud, corridors de Metz et de Nîmes (x ±35, 264 à 344) → flancs du Dôme → pied de sa façade sud (413 à 445), où est sa vraie entrée. Tous existent dans OSM (les corridors en `access=yes`). La cour est `access=private` dans OSM ; elle se visite par la porte nord (musée de l'Armée). Les galeries du rez-de-chaussée de la cour se marchent (T787). Fossé, église et cours latérales : non praticables.
 
-Refait aux flèches le 29 déc. après les façades (joueur seul, sans foule qui gêne) : porte, pont, porche, cour, les deux corridors, pied du Dôme et retour, plus les deux galeries.
+Refait aux flèches le 29 déc. après les notables (foule du jeu au calme) : porte, pont, porche, cour, les deux corridors, pied du Dôme et retour, plus les deux galeries. @MARCHE@
 
 ## Cotes
 | Ouvrage | Dessiné | Source |
@@ -36,8 +36,16 @@ Refait aux flèches le 29 déc. après les façades (joueur seul, sans foule qui
 - **Trouvé à l'image** : au bout nord des corridors, l'aile de la cour n'avait pas de mur de revers (défaut de l'étape 1), on voyait le ciel au travers.
 - **Vu, laissé** : les murs du fond des galeries sont unis entre leurs portes ; ni garde-corps bas ni bornes aux portes.
 
+## Choix de l'étape 3 (T787, notables)
+- **Le Dôme se lit de loin par ses dorures** : douze côtes à âme de plomb en vrai relief ; entre elles, un champ peint (carreau `coupole`) à trophées dorés, pincé vers la lanterne, à lumière continue. Lanterne à huit colonnes et arcs ajourés, flèche. Tambour à baies creusées, festons, contreforts en volute, pots à feu, balustrade. Trophées tous pareils : le dessin est à l'estime.
+- **Statues** : fabrique commune `figures.py`, versées dans la maille de couleurs lisses, donc aucun appel de plus. `scans.charger` rend déjà la taille réelle : ne pas remultiplier par `scans.echelle` (le cavalier faisait 10 m et son buste, noyé dans l'arc, était ôté par `caches.py`). Tailles à l'estime : cavalier 5,4 m, Minerve 3,9, Mars 3,2, rois des niches 3,2, statue de la cour 3,7.
+- **Tout débord a son dessous** : sous les quatre corniches rondes du Dôme (stylobate, tambour, attique) on voyait le ciel au travers depuis le sol.
+- **Croupe de la nef** : en ardoise jusqu'au comble de l'aile sud ; avant, un mur beige bouchait la vue de la coupole depuis la cour.
+- **Canons** : dessinés sur affût, au bord du fossé (la batterie) et dans la cour, un solide chacun. Dans la cour, devant les piles : l'un d'eux, devant le milieu d'une arcade est, arrêtait 1,8 s celui qui entrait dans la galerie. Les vrais, plus serrés, sont sur des pieds.
+- **Cadrans solaires** de la cour : non dessinés, sur aucune photo regardée.
+
 ## Teintes (à l'œil sur les photos, non mesurées au pixel)
-Pierre (208, 196, 170), pâle (224, 214, 192), murs du fossé (181, 168, 143), ardoise (78, 84, 100), plomb de la coupole (92, 98, 108), dorures (206, 164, 70), canons en bronze (74, 92, 76), ifs (44, 62, 40).
+Pierre (208, 196, 170), pâle (224, 214, 192), murs du fossé (181, 168, 143), ardoise (88, 90, 95), plomb (98, 99, 101), dorures (206, 164, 70), bronze (74, 86, 70), ifs (44, 62, 40).
 
 ## Sources et photos
 - Musée de l'Armée : fiches « La façade nord » et « église royale », dossier pédagogique de l'Hôtel (PDF) ; Wikipédia (Hôtel et Dôme) ; Mérimée PA00088714 (non ouverte).
@@ -50,8 +58,8 @@ Pierre (208, 196, 170), pâle (224, 214, 192), murs du fossé (181, 168, 143), a
 
 ## Reste
 - **Étape 2, façades** : faite (choix ci-dessus).
-- **Étape 3, notables** : relief équestre du porche (silhouette propre aujourd'hui), statues et groupes, pots à feu, canons.
-- **Étape 4** : arbres et vie. Il reste 71 triangles sous le plafond de 40 000 (39 929 au pire) : les étapes 3 et 4 devront en reprendre ailleurs ou faire relever le plafond.
+- **Étape 3, notables** : faite (choix ci-dessus). Non fait : grille nord plus fine, cadrans solaires, ordre corinthien des chapiteaux.
+- **Étape 4** : arbres et vie. Il reste @RESTE@ (plafond de l'étape 4 : 55 000).
 - Toutes étapes : teintes mesurées au pixel, hauteurs marquées « à l'estime ».
 - **Raccord (T788)** : la feuille de sol d'`esplanade` va jusqu'à y ≈ 51 du repère, à plat : dans la vraie chaîne elle couvrirait le devant du fossé creusé tant que son `cadre` ne s'arrête pas à la porte. Son aire finit à 7 m de la porte. la porte est passée de (−205 ; −965) à (−196 ; −975,2) : l'aire d'`esplanade` descend 11 m plus loin au sud que prévu et ne doit pas dépasser la porte. Rebâtir `esplanade` avec `invalides` pour enfant (garder 2 400 triangles et 5 appels), ouvrir son bord sud sur le pont (x −6 à 6), ôter son bout sud (ses façades de fond sont dans l'aire d'ici : cas connu `esplanade > invalides` de `t715-murs.test.mjs`, à retirer). Ici, `sans_bout` "soe" évite l'inverse, et la carte lointaine du dôme (`dome-loin`) est dans `remplace`.
 - **Serveur** : `BORNE_M` 3 500 suffit ; `ZONES_PROTO` 16, redéploiement à la main avec la chaîne.

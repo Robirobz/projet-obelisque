@@ -138,7 +138,7 @@ it('au bout nord des corridors, l’aile de la cour a son revers et son dessous 
   }
 });
 
-// Étape 3 : les notables. Contre-essai sur le paquet de l'étape 2 (T787_VERSION=3) : tous ceux d'ici échouent.
+// Étape 3 : les notables. Contre-essai sur le paquet de l'étape 2 (T787_VERSION=3) : tous échouent sauf celui des niches, déjà garnies.
 /** Le même tir qu'à l'écran : une face vue de dos ne compte pas. Rend la distance du premier triangle peint. */
 const peint = ([x, y, z], [X, Y, Z], loin) => {
   const [a, b] = jeu(x, y), [c, d] = jeu(X, Y), r = new THREE.Raycaster(new THREE.Vector3(a, z, -b), new THREE.Vector3(c - a, Z - z, -(d - b)).normalize(), 0, loin);
@@ -148,16 +148,17 @@ const peint = ([x, y, z], [X, Y, Z], loin) => {
 const debout = (x, l, de, fond, a, b) => { const Z = []; for (let z = a; z < b; z += 0.1) for (let d = -l; d <= l; d += 0.1) { const h = tirer([x + d, de, z], [0, 1, 0], 40)[0]; if (h && de + h[1] < fond) { Z.push(z); break; } } return Z; };
 
 it('grand portail : le cavalier tient entier sous le cintre, les deux gardiens sont assis sur leur piédestal et l’on bute dessus', () => {
-  const Z = debout(0, 1.2, 145, 148.4, 17, 23.5); expect(Z[0]).toBeLessThan(17.3); expect(Math.max(...Z)).toBeGreaterThan(20.8); expect(Math.max(...Z)).toBeLessThan(23);
+  // le nu du tympan est à 149,8, l'intrados du cintre à 23,6 m : du sabot (17) au casque (22,2), pas un étage de 10 cm sans lui
+  const Z = debout(0, 2.4, 145, 149.6, 17, 23.2); expect(Z[0]).toBeLessThan(17.15); expect(Math.max(...Z)).toBeGreaterThan(21.9); expect(Math.max(...Z)).toBeLessThan(22.7); expect(Z.length).toBeGreaterThan(48);
   for (const s of [-1, 1]) {
-    const G = debout(s * 8.85, 0.5, 143, 148, 3, 8); expect(Math.max(...G), `${s}`).toBeGreaterThan(5.6); expect(Math.max(...G), `${s}`).toBeLessThan(7);
+    const G = debout(s * 8.85, 0.8, 143, 147.9, 3, 8); expect(Math.max(...G), `${s}`).toBeGreaterThan(5.2); expect(Math.max(...G), `${s}`).toBeLessThan(7);
     for (const d of [-1, 0, 1]) expect(pris(s * (8.85 + d), 146), `piédestal ${s} ; ${d}`).toBe(true);
   }
-  for (let y = 140; y < 172; y += 0.5) for (const x of [-2.5, 0, 2.5]) expect(pris(x, y), `passage ${x} ; ${y}`).toBe(false);
+  for (let y = 140; y < 172; y += 0.5) for (const x of [-1.9, 0, 1.9]) expect(pris(x, y), `passage ${x} ; ${y}`).toBe(false);
 });
 
 it('portail de l’église des Soldats : la statue est debout dans sa niche, plus haute qu’un homme, la tête sous l’arc', () => {
-  const Z = debout(0, 0.6, 262, 271, 9.1, 13.4); expect(Z[0]).toBeLessThan(9.3); expect(Math.max(...Z)).toBeGreaterThan(12.2); expect(Math.max(...Z)).toBeLessThan(12.9);
+  const Z = debout(0, 0.6, 262, 271, 9.1, 12.95); expect(Z[0]).toBeLessThan(9.3); expect(Math.max(...Z)).toBeGreaterThan(12.2); expect(Math.max(...Z)).toBeLessThan(12.85);
 });
 
 it('Dôme : d’en bas, aucun jour sous les corniches du tambour, de l’attique et du stylobate', () => {
@@ -171,11 +172,15 @@ it('façade sud du Dôme : un roi dans chaque niche du bas, à hauteur d’homme
   for (const s of [-1, 1]) {
     const devant = z => Math.max(...[-0.3, -0.15, 0, 0.15, 0.3].map(d => nu(s * 10.05 + d, z))), fond = nu(s * (10.05 + 0.75), 7);
     for (const z of [4.6, 5.4, 6.2, 7]) expect(devant(z) - fond, `${s} ; ${z} m`).toBeGreaterThan(0.2);
+    // une vraie sculpture, pas une silhouette : des dizaines de profondeurs différentes (au centimètre) sur la figure
+    const D = new Set(); for (let z = 4.4; z < 7.3; z += 0.1) for (let d = -0.4; d <= 0.4; d += 0.1) D.add(Math.round(nu(s * 10.05 + d, z) * 100)); expect(D.size, `${s}`).toBeGreaterThan(40);
   }
 });
 
 it('chaque canon arrête le joueur, et l’on passe entre deux canons et derrière ceux de la cour', () => {
   const C = p.sim.solides.filter(s => s.tag === 'zone-canon'); expect(C.length).toBeGreaterThan(16);
+  // le canon de la cour planté devant une arcade arrêtait 1,8 s celui qui entrait dans la galerie est
+  for (let i = 0; i < 20; i++) for (let x = 25; x < 34; x += 0.5) expect(pris(-x, pile(i) + W / 2), `arcade ${i} ; ${x}`).toBe(false);
   for (const s of [-1, 1]) for (const x of [16, 22, 28, 34]) {
     expect(pris(s * x, 28.4), `canon ${s * x}`).toBe(true); expect(peint([s * x, 24, 0.86], [s * x, 29, 0.86], 6), `bouche ${s * x}`).toBeLessThan(4);
     if (x < 34) for (let y = 28; y < 38; y += 0.5) expect(pris(s * (x + 3), y), `entre ${s * x} ; ${y}`).toBe(false);

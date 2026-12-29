@@ -13,7 +13,7 @@ import gare as GA
 import invalides_atlas as AT
 import zones_outils as ZO
 from invalides_dome import Dome
-from invalides_facades import ARDOISE, BOIS, BRONZE, COUR, FOND, HAUT, IF, NORD, OCRE, OR, PALE, PIERRE, PLOMB, QUAI, SALE, SUD, Facades, Feuille
+from invalides_facades import ARDOISE, COUR, FOND, HAUT, IF, NORD, OR, PALE, PIERRE, PLOMB, QUAI, SALE, SUD, Facades, Feuille
 from invalides_notables import Notables
 from repere import Repere, oreilles
 from zones_outils import ReliefRenvoi, lin

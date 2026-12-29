@@ -8,8 +8,7 @@ import math
 import numpy as np
 
 import figures as FI
-import scans
-from figures import APPUI, ASSIS, PENDANTS, boule, cheveux, drapee, ecu, homme, jambes_drapees, melange, pan, pate, plis, point, poser, robe, roche, tourner
+from figures import APPUI, ASSIS, PENDANTS, boule, drapee, ecu, homme, jambes_drapees, melange, pan, pate, plis, point, poser, robe, roche
 from figures_bourbon import perruque
 from figures_quais import c_, chapelet
 

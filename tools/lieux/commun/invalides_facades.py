@@ -1,4 +1,4 @@
-"""Façades d'`invalides` (T787, étape 2) : la façade nord, la cour d'honneur et ses portails, et ce qui sert à toutes, baies vraiment creusées,
+"""Façades d'`invalides` (T787, étapes 2 et 3) : la façade nord, la cour d'honneur et ses portails, et ce qui sert à toutes, baies vraiment creusées,
 encadrements en relief, lucarnes sculptées, arcades. Un mur est (origine `o`, direction `t`, normale `n`) ; `t` va vers la droite de qui le regarde.
 Proportions à l'estime d'après photo (docs/details-invalides.md). Les vitres, le bois et les sculptures plates sont des carreaux d'`invalides_atlas`, la pierre nue des
 murs (`PIERRE`) prend ses assises."""
@@ -17,7 +17,8 @@ NORD, FOND, EGOUT, PORCHE, PAVILLON = 150.0, 170.0, 16.0, 3.2, 10.3
 # cour d'honneur : demi-largeur, nu sud ; pavillon d'angle carré et sa pile ; demi-largeur des portails ; travée des longs côtés, travée des avant-corps
 COUR, SUD, ANGLE, PILE, PORTAIL = 31.8, 269.6, 4.8, 1.25, 7.6
 AVANT = 13.0; TRAVEE_COUR = (SUD - FOND - 2 * ANGLE - AVANT) / 20
-CANONS_COUR = [(-29.2, y) for y in (182.0, 191.0, 200.0, 209.0, 218.0, 227.0)]
+# devant les piles, jamais devant une arcade ni l'avant-corps : on entre dans la galerie sans buter
+CANONS_COUR = [(-29.2, y) for y in (182.5, 190.2, 197.9, 205.6, 230.15, 237.85)]
 # clarté du mur du fond des galeries, bas et haut
 GALERIE = [0.95, 0.95, 0.6, 0.6]
 # au-dessus : hors de portée, une pièce y perd les faces que personne ne voit d'en bas
