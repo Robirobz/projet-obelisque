@@ -50,6 +50,7 @@ Précisions du contrat, posées par le moteur :
 | Edenne | 4 346 | 166 012 | 3,88 Mio | 2 |
 | Paulo (v1, avant T741) | 5 968 | 197 624 | 3,88 Mio | 2 |
 | Paulo, bd Malesherbes (T742) | 5 987 | 78 184, plus le métier (131 132) | 3,34 Mio, dont métier 1,95 | 3 |
+| Land&Donkeys, rue d'Amsterdam (T745) | 5 601 | 86 200, plus le métier (131 132) | 3,34 Mio, dont métier 1,95 | 3 |
 
 `havre` v22 : 2 017 708 octets (v21 : 2 015 724). **Éteintes, 80 triangles de plus qu'avant** (59 867 au pire endroit, 59 787 en v21) : les murs et la toile qui passent d'une boutique à l'autre sont partagés au bord de chaque pièce. L'image éteinte est celle de `origin/main` aux cinq poses : seuls passants, voitures, ombres et personnage diffèrent, comme entre deux photos de `main`.
 
@@ -119,6 +120,11 @@ Page : 4 352 514 → 4 357 019 octets. Temps d'image non mesuré : la même surf
 - **La glace s'arrête au plafond de la pièce** (2,95 m) : une vitrine plus haute reçoit une imposte pleine.
 - **Refaire la même version** : le téléphone et le banc gardent l'ancien paquet en cache ; vider `caches` et `indexedDB` avant la photo.
 
+**Un autre nom, au soleil** (T745 : Land&Donkeys, `tools/lieux/amsterdam/pres.py`, essais `t745-land-donkeys.test.mjs`) : aucun code ajouté au métier.
+- **Ce qui la distingue des Paulo** : pas de store, bandeau bleu clair, porte au milieu, comptoir haut en lattes à droite et gradins à gauche, tartes et gâteaux au lieu du pain, plantes, tasses, ardoises « CAFÉS » et « TARTES », posées sur les ardoises vides du mur peint.
+- **Façade au soleil (B1087)** : le dedans, cuit pour l'ombre, blanchit. Trois gestes dans la recette, sans toucher au métier : la matière du dehors prend le gain du soleil (`SOLEIL`) ; la normale de la salle est retournée (`A.mailles`) ; les pièces rondes sont posées tournées de 115 à 250°, leur normale suit. **Limite** : gradins, baguettes et autres pièces sans dos ne peuvent pas être tournés, donc ne servent pas au soleil. Remède général, à faire dans le métier ou le moteur : une marque « au soleil » par adresse qui retourne la normale des pièces sans les tourner.
+- **Ce que le métier n'a pas** : gâteau à étages, second mur du fond (toutes les boulangeries montrent les mêmes étagères de pain), pièces avec un dos, comptoir haut, plantes, tasses, pains de formes irrégulières, corbeille lisible de côté.
+
 Changer une matière ou une pièce du métier, ou en ajouter une : nouvelle `version` dans `metiers.json`, et nouvelle `version` de **toutes** ses adresses, dans tous les lieux ; rebâtir chaque lieu avec `--pres` ; effacer (`git rm`) les paquets des anciennes versions. L'outil refuse, sans rien écrire (T749) :
 - une adresse restée à sa version alors que son paquet est fait pour une autre version du métier : il les nomme toutes ;
 - un métier **en ligne** qui change sous le même nom, même d'une seule adresse. En ligne veut dire que son paquet est sur `origin/main`, d'où le jeu est publié : rien à cocher, donc rien à oublier. `git fetch origin` d'abord ; sans Git, tout paquet présent compte comme en ligne ;
@@ -143,7 +149,7 @@ Un intérieur demandé par le propriétaire pour une adresse précise, différen
 - **Il ne dépend plus du métier** : tout est dans le paquet de l'adresse (pas de `metier`), comme Théma et Edenne. Un changement du métier ne peut donc pas l'atteindre. Prix : son propre téléchargement et son propre atlas, comptés dans les mêmes bornes.
 - **Il est figé** : seuls les mots du propriétaire sur cette boutique permettent d'y toucher. Ni nouvelle version du métier, ni reconstruction du lieu, ni économie, ni harmonisation.
 - **Verrou de l'outil** (T749). La marque, dans son entrée de `paquet.pres` : `"aPart": {"demande": "les mots du propriétaire", "date": "2026-12-29"}`, sans `metier` (l'outil le refuse). L'outil y écrit `sha256`.
-  - **Faire une boutique à part** d'une standard : ôter `metier`, monter `version`, poser la marque ; dans sa recette, ôter `metier=…`, `taille`, `y0`, `libres`, passer `{**BO.MATIERES, …}` et `{**BO.COULEURS, …}` à `Atelier`, puis `BO.peindre(A)` : salle et pièces vont dans son atlas. Bâtir avec la commande ci-dessous, puis effacer le paquet de l'ancienne version (`git rm client/public/zones/<lieu>-pres-<cle>-v<ancienne>.txt`, sinon `lieux.test` échoue). Aucun essai n'est à retoucher.
+  - **Faire une boutique à part** d'une standard : ôter `metier`, monter `version`, poser la marque ; dans sa recette, ôter `metier=…`, `taille`, `y0`, `libres`, passer `{**BO.MATIERES, …}` et `{**BO.COULEURS, …}` à `Atelier`, puis `BO.peindre(A)` : salle et pièces vont dans son atlas. Bâtir avec la commande ci-dessous, puis effacer le paquet de l'ancienne version (`git rm client/public/zones/<lieu>-pres-<cle>-v<ancienne>.txt`, sinon `lieux.test` échoue). Aucun essai n'est à retoucher : ils la cherchent par sa clé et passent ceux du métier (`client/test/apart-essai.mjs`).
   - **La bâtir, ou la changer à la demande du propriétaire** : `python3 tools/lieux/lieu.py <lieu> --pres --refaire-a-part <cle>` ; déjà en ligne, monter d'abord `version` (les téléphones gardent le paquet d'une version), et effacer de même l'ancien paquet.
   - **Tout autre passage** la saute et le dit ; il s'arrête si son paquet manque ou n'a plus l'empreinte : le reprendre dans Git. Elle reste coupée du lieu et publiée. La marque ne s'enlève que sur ses mots.
 
@@ -157,10 +163,10 @@ En ligne depuis la PR #322 (29 déc.). Relue à froid après la fusion : rien à
 
 | ID | Quoi | Quand |
 |---|---|---|
-| T745 | Une boulangerie d'un autre nom, sur le même métier, façade au soleil | en cours |
 | T750 | Deuxième métier partagé : le restaurant (`builder-interieur`) | en cours |
 | T743 | Matière sans éclairage pour l'intérieur (lumière déjà cuite), **à image égale**, puis refaire la mesure des deux vues (accord du propriétaire pour la mesure) | avant d'équiper des rues entières |
-| B1087 | Les pièces ont la normale de la façade : sur une façade au soleil, le dedans pourrait s'éclairer comme le mur. Non vu rue du Havre (trottoir à l'ombre) ni boulevard Malesherbes, dont ce côté tourne toujours le dos au soleil du jeu (T742) : à regarder sur la première boutique au soleil | avec T745, si sa façade est au soleil |
+| B1087 | Façade au soleil : vu et corrigé dans le paquet de l'adresse (T745) ; reste la marque « au soleil » pour les gradins et les baguettes | avant une seconde boulangerie au soleil |
+| B1102 | Land&Donkeys : d'après des vues de rue d'octobre 2026, le vrai commerce est la devanture noire voisine (s 362 à 371) ; la bleu clair (s 374 à 382) en est un autre. Dessin du jeu gardé | décision du propriétaire |
 | B1086 | Les murs de `havre-volumes2` passent devant la toile peinte des trois devantures simples : fond gris derrière la marchandise. Autres boutiques de la rue non regardées | gain visible même sans HD |
 
-Défauts vus sur les photos : marchandises lisses, un peu jouet ; ardoise « PAINS » en double chez Paulo, une suspension cache son titre ; lettres en relief d'Edenne dédoublées vues de biais ; drapeau de Théma, sac en simple et panier en HD ; voisins restés simples plus pauvres à côté. Paulo du boulevard Malesherbes : pas de terrasse et store qui ne tourne pas au coin, contrairement à la vraie boutique ; marchandise basse dans la vitrine ; à l'échange, l'intérieur change d'un coup (comptoir rouge en simple, étagères de pain en HD).
+Défauts vus sur les photos : marchandises lisses, un peu jouet ; ardoise « PAINS » en double chez Paulo, une suspension cache son titre ; lettres en relief d'Edenne dédoublées vues de biais ; drapeau de Théma, sac en simple et panier en HD ; voisins restés simples plus pauvres à côté. Paulo du boulevard Malesherbes : pas de terrasse et store qui ne tourne pas au coin, contrairement à la vraie boutique ; marchandise basse dans la vitrine ; à l'échange, l'intérieur change d'un coup (comptoir rouge en simple, étagères de pain en HD). Land&Donkeys : même changement à l'échange (gâteaux à étages en simple) ; un réverbère passe devant l'enseigne vue de face ; même mur de pain que les Paulo ; mur de droite nu.

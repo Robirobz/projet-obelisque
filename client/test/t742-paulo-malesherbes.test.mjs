@@ -5,11 +5,11 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { nomPaquet, paquetMetier, paquetPres, PRES, ZONES } from '@shared/zones';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
 import { refusPres } from '../src/zones/pres';
+import { aPart } from './apart-essai.mjs';
 
 const lire = async f => { const t = fs.readFileSync(new URL(`../public/zones/${nomPaquet(f)}`, import.meta.url), 'utf8'); return { q: lirePaquet(await decompresser(deBase64(t)), f, t.length), octets: t.length }; };
 const zone = nom => ZONES.find(z => z.nom === nom), adresse = nom => zone(nom).pres.find(p => p.cle === 'paulino');
-/** Sans la marque `aPart` dans sa fiche, elle doit être au métier. */
-const standard = nom => !('aPart' in JSON.parse(fs.readFileSync(new URL(`../../tools/lieux/${nom}/fiche.json`, import.meta.url), 'utf8')).paquet.pres.find(p => p.cle === 'paulino'));
+const standard = nom => !aPart(nom, 'paulino');
 /** Triangles d'une adresse une fois ses pièces posées. */
 const poses = (q, m) => q.mailles.reduce((n, x) => n + x.idx.length / 3, 0) + q.pieces.reduce((n, [nom]) => n + m.mailles.find(x => x.nom === nom).idx.length / 3, 0);
 
