@@ -56,7 +56,7 @@ Toujours **hors jeu**. Relevé et état des noms : `commerces.md`, « La Fayette
 **Mesuré** (`lieu.mjs`), v2, v3 (commerces) puis v4 (dessins communs) : 1 122 848, 1 324 676 puis 1 322 704 octets (+199 856 sur v2 ; 988 453 téléchargés) ; 26 621, 32 883 puis 33 421 triangles au pire (+6 800) ; 20, 24 puis 25 appels ; 15,5 puis 17,7 Mio de textures ; 16 matériaux dérivés, 0 écart. Douze vues à la caméra du jeu, les mêmes en v2 et en v4 ; les dix dans le lieu : 30 à 38 appels devenus 35 à 44, 51 802 à 68 448 triangles devenus 62 104 à 78 781 ; les deux vers la place : 97 et 85 appels devenus 102 et 90, 189 296 et 128 265 triangles devenus 199 873 et 139 035. Trois constructions de v3 et deux de v4 identiques à l'octet. Restent libres 26 579 triangles et 15 appels (réserves de `maubeuge1` et de l'église tenues).
 
 **Reste** :
-- Les retours sur les rues de côté gardent arcades et devantures peintes (B961, comme `fayette`).
+- Les retours sur les rues de côté gardent arcades et devantures peintes (`rdc_sobre` "retours" les remplace, fait pour `fayette` en B961 ; pas allumé ici, B1151).
 - B969 : rangée 19, troisième immeuble (26 à 45 m après le virage, côté G) : 23,0 m depuis `fronts_par_immeuble`, aucun étage au relevé ; hauteur de l'IGN non consultée.
 - Hors du cadre : Le Rocher Princier, Cuisine de Quartier, Serrurier (s 635 à 637, G), à poser par `maubeuge1`. L'administration de s 586 (G) n'a pas de plaque.
 
