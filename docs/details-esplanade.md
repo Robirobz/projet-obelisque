@@ -48,7 +48,6 @@ Dans le code, x = −v (positif vers l'ouest, côté Fabert). Tout est dans `too
 - **Reliefs fins** : six maillages `esplanade-fin-*` (`portee` 80 m) portent encadrements, appuis, soubassements, joints de refend, menuiseries et modillons ; murs, creux, balustrade, horloge et portails restent toujours dessinés. Aérogare coupée à u = 46, rues à u = 265 : d'un seul tenant, la boîte d'une rue, droite dans le repère du jeu, atteindrait l'autre rue. Entre 64 et 80 m le relief s'aplatit vers le sol (`partPortee`) : les éventails blancs de l'aérogare glissaient sur les vitres, corrigé à l'étape 3.
 - **Budget** (`lieu.mjs`, au pire) : 41 995 triangles, 28 appels, 1 711 280 octets, 17,6 Mio de textures. Étapes 3 et 4 : la place prise se rend d'abord dans les arbres (42 % du pire cas), les pires points sont près de Constantine (u ≈ 175) et de Fabert (u ≈ 260).
 - **Payé par** : appuis de fenêtre absents des murs à plus de 28 m de l'aire, volets sur deux étages, souches sans dos (`leger`), étages à plat (`perces: 0`).
-- **Limites** : vu de `bourbon`, son mur de bord x = −299,7 barre encore l'esplanade (T788).
 - Essai : `client/test/t785-facades.test.mjs` (3, tous rouges sur le paquet v2).
 
 ## Édifices notables (T785, étape 3, paquet v4)
@@ -104,9 +103,19 @@ Dans le code, x = −v (positif vers l'ouest, côté Fabert). Tout est dans `too
 ## Raccord (T788)
 
 - Porte vers `bourbon` (bout du quai de `bourbon` v3) : (−264,7 ; −451,3), normale (−0,885 ; −0,466). Sortie vers `invalides` (T786) : (−196 ; −975,2), normale (0,365 ; −0,931), soit u ≈ 500. Depuis l'étape 2 l'aire va jusqu'à u = 499,6 par un passage de 13,6 m de large, rien de fixe en travers sur 6 m : le maillage `porte-invalides`, sans solide, est la barrière que le jeu lève et couche à la porte d'un enfant. T715 et la règle « porte dans l'aire du parent » (`lieu/chaine.mjs`) passent tous les deux.
-- Il faudra rebâtir `bourbon` avec la porte de l'enfant. Son pan `murs-dos` à x = −299,7 (y −520 à −338) traverse le passage : `remplace` masque tout `zone-bourbon-bourbon-murs-dos` (effet à l'écran non vérifié) ; n'ôter plutôt que ce pan.
 - `ZONES_PROTO` à 16 et serveur à redéployer à la main. Porte à 3049 m pour une borne à 3500 m.
-- `--raccord bourbon` (v3) : POSSIBLE ; marges du parent 47 727 tri / 4 000, 21 appels / 6, 1 194 236 octets / 62 000 ; enfant à garder 2 400 tri et 5 appels ; atlas identique.
+
+### Ouverture depuis `bourbon` (T789, brief 1 : formes et budgets ; `bourbon` v11, `esplanade` v8)
+
+- `horsJeu` retiré ; `invalides` reste fermé.
+- **Une ligne départage les deux paquets** (`style.limite`, `limite.py`) : au-delà, `bourbon` range ce qu'il dessinait dans `loin-esplanade-*` (sol, bordure, peinture, murs, feuillages, volumes), que `remplace` cache ; `esplanade` range son côté quai dans `repli-*`. Ôter le seul pan x = −299,7 ne suffisait pas : la façade y = −519,7, l'aérogare de décor, des arbres, le sol et les bordures faisaient double emploi.
+- Les deux `ligne` diffèrent exprès : `bourbon` garde le ministère et les dix arbres de sa cour, `esplanade` son aérogare. Les `sol` doivent rester **identiques** (sinon trou ou sols superposés), et leur dernière marche doit dépasser le bout du lieu : `limite.py` jette sans rien dire le sol qui est après (le sud de l'esplanade, au-delà de 400 m, avait disparu ; `t785-volumes` l'a vu) ; à la porte, le changement de sol se fait 4 m avant elle, sur l'enrobé des deux.
+- `tronc` 8 (`bourbon`) : troncs de la vue lointaine allongés jusque sous les couronnes relevées, qui semblaient flotter porte fermée.
+- **Passage** : bacs du quai ouverts sur 15,2 m (`BAIE`) ; barrière `porte-esplanade`, sans solide, visible porte fermée. Couronnes non relevées : les basses étaient au-delà de la porte, donc remplacées.
+- **`caches.py`** : `vus_de` ajoute les yeux du voisin dans les deux fiches ; à toute retouche, refaire relevé puis `lieu.py` pour les deux, jusqu'à des paquets identiques d'un tour à l'autre.
+- `raccord` : BON sur 13, 0 défaut (avant : 4 bloquants). Au pire sur les vues regardées : 107 appels, 223 811 triangles (quai, cap 28°).
+- Coûts au pire, avant → après : `bourbon` 1 362 504 → 1 402 696 octets, 36 613 → 38 245 triangles, 27 → 35 appels, 19,3 Mio ; `esplanade` 1 897 136 → 1 931 064 octets, 53 280 → 54 512 triangles, 32 → 35 appels, 19,2 Mio.
+- Limites : revêtement qui change d'un trait à la porte ; `esplanade` ne garde que 88 triangles et aucun appel de plus que la réserve d'`invalides` (2 400 triangles, 5 appels). Non vérifié : iPhone, temps d'image, deux joueurs, traversées longues (briefs suivants).
 
 ## Commerces, œuvres
 

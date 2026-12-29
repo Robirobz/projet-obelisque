@@ -5,7 +5,7 @@ chez l'enfant), que le moteur cache quand l'autre lieu est montré : rien n'est 
 
 `style.limite` { `repere` [x, y, cap] : le repère où la ligne est dite ; `ligne` [[y, x], …] : la limite, x en fonction de y, y croissant ;
 `sol` [[y jusqu'où, x], …] : la même en marches droites, pour tailler le sol ; `cote` : "sud" (ce lieu est du côté des x plus grands) ou "nord" ;
-`pre` : le préfixe de la vue ; `entiers` : matériaux dont le maillage reste entier sous son nom (l'autre lieu le nomme dans `remplace`) ; `sans` : matériaux qui ne vont pas dans la vue (T710 : trois glaces de vitrine, un appel ; la vitrine peinte reste derrière) ; `rendre` (T854) : maillages d'une autre vue lointaine (`loin-<troisième lieu>-*`) dont les triangles du côté de l'enfant sont rangés à la fin des indices, sous la clé `<enfant>/voisin` (`coupes`) : le moteur ne les dessine plus quand l'enfant est montré, sans un appel de plus ; `barriere` [x0, x1] : celle de la porte de l'enfant, dans le repère de cette porte }. Les deux fiches disent la même ligne."""
+`pre` : le préfixe de la vue ; `entiers` : matériaux dont le maillage reste entier sous son nom (l'autre lieu le nomme dans `remplace`) ; `sans` : matériaux qui ne vont pas dans la vue (T710 : trois glaces de vitrine, un appel ; la vitrine peinte reste derrière) ; `rendre` (T854) : maillages d'une autre vue lointaine (`loin-<troisième lieu>-*`) dont les triangles du côté de l'enfant sont rangés à la fin des indices, sous la clé `<enfant>/voisin` (`coupes`) : le moteur ne les dessine plus quand l'enfant est montré, sans un appel de plus ; `tronc` (T789) : hauteur des troncs de la vue, en mètres, au moins (sous des couronnes relevées, ils s'arrêtaient en l'air) ; `barriere` [x0, x1] : celle de la porte de l'enfant, dans le repère de cette porte }. Les deux fiches disent la même ligne."""
 import math
 
 import numpy as np
@@ -73,7 +73,7 @@ def partager(l, mailles, copies, solides, relief, jeu=lambda x, y: (x, y), tronc
         else: vue[e['mat']] = dict(e, nom='%s-%s' % (pre, e['mat'][2:]), m=lui)
     for c in platanes:
         p = np.array(c['poses'], float).reshape(-1, 5); g = L.chez_moi(p[:, 0], -p[:, 2]); c['poses'] = [round(float(v), 4) for v in p[g].reshape(-1)]
-        for x, _, z, _, ech in p[~g]: F.prisme(x, -z, 0.24 * ech, 0.16 * ech, 0, 5.6 * ech, 4, (158, 150, 130))
+        for x, _, z, _, ech in p[~g]: F.prisme(x, -z, 0.24 * ech, 0.16 * ech, 0, max(5.6 * ech, l.get('tronc', 0.0)), 4, (158, 150, 130))
     vides = [c for c in platanes if not c['poses']]; copies[:] = [c for c in copies if c not in vides]; sert = {n for c in copies for n in (c.get('modele'), *(k[0] for k in c.get('niveaux') or []))}
     r = [e for e in r if not e.get('modele') or e['nom'] in sert or not vides]
     solides[:] = [s for s in solides if bool(L.chez_moi(*jeu(s['x'], s['y'])))]

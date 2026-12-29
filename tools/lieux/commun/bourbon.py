@@ -77,6 +77,7 @@ def rue(M, a, b, e):
     s = min(M.l, max(0.0, BOUT_RUE - a[1])); q = (a[0] + M.t[0] * s, a[1] + M.t[1] * s)
     if s > 3: BF.aile(M.mur(a, q, M.N), e, False, (1, 0))
     if M.l - s > 3 or s <= 3: BF.aile(M.mur(q if s > 3 else a, b, M.N), e, True, (0, 1))
+BAIE = 7.6                                                                       # m : demi-largeur du passage vers `esplanade`, entre les bacs du bout du quai
 
 
 class Bourbon(BR.Brouillon):
@@ -326,8 +327,19 @@ class Bourbon(BR.Brouillon):
         # B1199 : décroché de 1,35 m d'un immeuble du bout ouest, trop court pour recevoir un front : on voyait le ciel au travers
         a, b, h = (-261.65, -504.7), (-262.9, -505.2), FC.haut_maison(3); self.nu.plan([(*a, 0.0), (*b, 0.0), (*b, h), (*a, h)], PIERRE, (-0.37, 0.93, 0))
 
+    def _bacs(self, a, b, n):
+        """T789 : au bout ouest, les bacs laissent la porte d'`esplanade` libre ; la barrière `porte-esplanade` la ferme tant que ce lieu n'est pas ouvert."""
+        A, B = BD.sortie(*a), BD.sortie(*b); L = math.dist(a, b)
+        if max(abs(A[0]), abs(B[0])) > 2 or A[1] * B[1] > 0: return super()._bacs(a, b, n)
+        rot = math.atan2(b[1] - a[1], b[0] - a[0]) - math.pi / 2; axe = L * abs(A[1]) / abs(B[1] - A[1])
+        for sens, reste in ((-1, axe - BAIE), (1, L - axe - BAIE)):
+            for i in range(max(0, math.ceil((reste - 0.4) / 3.05))):
+                t = (axe + sens * (BAIE + min(1.5 + 3.05 * i, reste - 1.4))) / L; BR.rue(*self.boite(rot)(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)).jardiniere(0.0, 0.0)
+
     def _matieres(self, mailles, textures, mats, copies):
         super()._matieres(mailles, textures, mats, copies); nom = self.nom; BD.effacables(mailles, copies)
+        # la barrière que le jeu lève et couche à la porte d'`esplanade`, sans solide (T789)
+        P = BR.ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); (x, y), (nx, ny) = BD.OUEST, BD.SORTIE; BR.RA.barriere(BR.Repere(P, x + nx * 0.5, y + ny * 0.5, math.atan2(ny, nx) - math.pi / 2), -BAIE + 0.2, BAIE - 0.2, 0.0); mailles.append(dict(nom='porte-esplanade', mat='vcFlat', m=P))
         mailles += [dict(nom=nom + '-palais', mat='vcFlatP', m=self.nu), dict(nom=nom + '-pont', mat='z-monument-quai', m=self.Q), dict(nom=nom + '-seine', mat='t38-seine', m=self.eau), dict(nom=nom + '-fronts', mat='z-monument-fronts', m=self.M), dict(nom=nom + '-fers', mat='z-grille-bourbon', m=self.B, ordre=1)]
         mailles.append(dict(nom=nom + '-portique', mat='z-monument-portique', m=self.S)); pres, loin = BP.figures(self, self.piedestaux); mailles += [dict(nom='statues', mat='z-statue', m=pres, modele=True), dict(nom='statues-loin', mat='z-statue', m=loin, modele=True)]
         copies.append(dict(nom='i-statues', modele='statues', mat='z-statue', niveaux=[['statues-loin', BP.LOIN]], poses=[BP.CENTRE[0], 0.0, -BP.CENTRE[1], 0.0, BP.ECHELLE])); textures += AT.textures() + BS.textures() + [dict(nom='grain', l=256, h=256, c=1, data=ST.grain(), rep=1, aniso=2)]

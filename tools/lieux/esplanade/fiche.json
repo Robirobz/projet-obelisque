@@ -1,8 +1,8 @@
 {
-  "//": "T784 : brouillon de relevé de l'esplanade des Invalides (docs/details-esplanade.md), derrière `bourbon` (porte sur le quai d'Orsay). Fermé (`horsJeu`) tant que T785 n'a pas fini (étape 1 : volumes, lumière, sol). Cotes du `style` dans le repère du lieu (`repere` : origine à la tête sud du pont Alexandre III, y vers le dôme, x vers l'ouest). `aire`, `voile`, `coiffes`, `ecran` du catalogue sont réécrits à chaque construction. Sortie vers `invalides` prévue vers (−196 ; −975,2), y 500 du repère : l'aire s'arrête à 493, passage à garder dégagé.",
+  "//": "T784 : brouillon de relevé de l'esplanade des Invalides (docs/details-esplanade.md), derrière `bourbon` (porte sur le quai d'Orsay). Ouvert à pied depuis `bourbon` (T789). Cotes du `style` dans le repère du lieu (`repere` : origine à la tête sud du pont Alexandre III, y vers le dôme, x vers l'ouest). `aire`, `voile`, `coiffes`, `ecran` du catalogue sont réécrits à chaque construction. Sortie vers `invalides` prévue vers (−196 ; −975,2), y 500 du repère : l'aire s'arrête à 493, passage à garder dégagé.",
   "rang": 45,
   "paquet": {
-    "version": 7,
+    "version": 8,
     "constructeur": "esplanade",
     "releve": {
       "bbox": [
@@ -20,6 +20,84 @@
       "opencities": true
     },
     "style": {
+      "barriere": [
+        -7.4,
+        7.4
+      ],
+      "limite": {
+        "repere": [
+          -264.7,
+          -451.3,
+          -62.22
+        ],
+        "ligne": [
+          [
+            -400,
+            1.5
+          ],
+          [
+            15.2,
+            1.5
+          ],
+          [
+            15.21,
+            -36.5
+          ],
+          [
+            84,
+            -36.5
+          ],
+          [
+            84.01,
+            -42
+          ],
+          [
+            110,
+            -42
+          ],
+          [
+            110.01,
+            -150
+          ],
+          [
+            400,
+            -150
+          ]
+        ],
+        "sol": [
+          [
+            15.1,
+            -4
+          ],
+          [
+            44,
+            -37
+          ],
+          [
+            73,
+            -25.5
+          ],
+          [
+            86.5,
+            -31.5
+          ],
+          [
+            110,
+            -42
+          ],
+          [
+            2000,
+            -150
+          ]
+        ],
+        "cote": "sud",
+        "pre": "repli",
+        "sans": [
+          "z-bordure-11",
+          "z-peinture-11",
+          "z-mur-dos"
+        ]
+      },
       "genre": "rue",
       "repere": [
         -379,
@@ -211,7 +289,12 @@
           3.4,
           "sandwicherie"
         ]
-      ]
+      ],
+      "caches": {
+        "vus_de": [
+          "bourbon"
+        ]
+      }
     }
   },
   "catalogue": {
@@ -316,7 +399,13 @@
     "remplace": [
       "esplanade-loin",
       "esplanade-massifs",
-      "zone-bourbon-bourbon-murs-dos"
+      "zone-bourbon-loin-esplanade-sol",
+      "zone-bourbon-loin-esplanade-bordure-00",
+      "zone-bourbon-loin-esplanade-peinture-00",
+      "zone-bourbon-loin-esplanade-mur",
+      "zone-bourbon-loin-esplanade-mur-dos",
+      "zone-bourbon-loin-esplanade-feuilles",
+      "zone-bourbon-loin-esplanade-volumes"
     ],
     "voile": [
       {
@@ -355,8 +444,12 @@
         ]
       ]
     },
+    "repli": [
+      "repli-sol",
+      "repli-mur",
+      "repli-volumes"
+    ],
     "parent": "bourbon",
     "sansPlace": 0
-  },
-  "horsJeu": "T784 : brouillon de relevé, non dessiné (T785)"
+  }
 }
