@@ -266,6 +266,8 @@ def appliques(depart, l, sauf=()):
 
 
 # la boutique modèle, 8,4 m : toutes les pièces y sont, c'est là que leur lumière est cuite
+SIEGES = {'chaise': (0, 1)}  # la sonde : de quel côté on s'y assoit, à 0° ; None : sans dossier
+MURALES = ('applique', 'cadre-1', 'cadre-2', 'cadre-3')  # la sonde : le dos au mur
 MODELE = [
     *dresser(1.15, -0.6, 'table-vichy', 'couvert-1', 'couvert-2', (('carafe', 0.0, -0.12), ('pain', 0.0, 0.17))), *dresser(3.0, -0.6, 'table-nappe', 'couvert-3', 'couvert-4', (('bouteille', 0.0, -0.13), ('epices', 0.02, 0.06), ('bougie', -0.02, 0.2))),
     *dresser(4.85, -0.6, 'table-bois', 'couvert-2', 'couvert-3', (('bougie', 0.0, 0.05),)), ('table-ronde', 7.4, -0.6, SOL), ('epices', 7.4, -0.6, T), *dresser(1.5, -2.05, 'table-nappe', 'couvert-4', 'couvert-1', chaises=(0, 0)), *dresser(3.3, -2.05, 'table-vichy', chaises=(0, 0)),
