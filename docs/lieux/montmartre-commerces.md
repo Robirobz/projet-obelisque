@@ -107,3 +107,4 @@ Une clef = une devanture de `LISTE` (`tools/lieux/commun/boutiques_montmartre.py
 ## Restes des devantures faites (à reprendre à l'assemblage, s'il reste du budget)
 - 9 Montmartre (T882) : néons du wagon trop éteints, lueurs répétées d'une baie à l'autre, retour d'angle absent ; Mezzencore : store trop foncé et trop épais, lettres cernées de sombre, montant brun près de la porte ; plaque « 11 » sur l'immeuble du wagon ; indépendance de Mezzencore à vérifier.
 - 1 Italiens (T877) : cœur des lettres corail, « COCKTAILS » peu lisible de loin, terrasse absente.
+- 2 Haussmann (T886) : lettres un peu trop fines et étroites ; piliers trop blancs (pierre gris-brun sur la photo) ; angle arrondi rendu droit ; bas des vitrines supposé (échafaudage, février 2025) ; restauration rapide et kiosque à journaux du même numéro non dessinés.
