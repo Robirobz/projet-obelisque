@@ -9726,6 +9726,15 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - `colonnade` : sans `parent`, porte provisoire (1477 ; 54,66) ; raccord noté dans `details-colonnade.md`.
 - `t715-murs` passe sans ajout à `CONNUS` : `style.chez_voisin` (`commun/chez_voisin.py`) ôte les maisons dessinées dans l'aire d'un voisin ; aire d'`arts` réduite contre `galerie-mur` et derrière sa porte (`details-arts.md`). Paquets en v2.
 
+## T826 — `notredame`, étape 1 : volumes, lumière et sol (29 déc. 2026)
+
+- **Cathédrale** (`commun/cathedrale.py`) : un modèle posé une fois, cotes divisées par 5 et origine à 84 m du sol pour tenir dans la quantification ; pierre `pierre-nd` (512², un canal) sur la forme `bois-arbre`, donc aucun programme de plus. Plomb et ardoise en couleurs de sommet. Masses voisines dans le même maillage (`commun/ile_cite.py`).
+- **Moteur** (`zones/inst.ts`, `seul`) : la boîte d'un lot d'une seule copie prend sa vraie géométrie ; la cathédrale manquait dans cinq vues sur six.
+- **Contrôle** (`test/lieu/monde.mjs`) : une copie d'échelle supérieure à 2 est échantillonnée aux cotes du jeu. Avant, ni la cathédrale ni les masses ne comptaient comme dessinées ; une fois vues, le contrôle a trouvé 9 cases traversables au contrefort nord-ouest (aire reculée). Aucun des 35 lieux ouverts ne change de résultat.
+- **Aire** : l'escalier de boîtes de la rue de la Cité fermait quatre poches (1 099 m²) et entrait dans un mur d'`orfevres` (`t715-murs`) ; une boîte penchée de 4,7° les remplace. `mure` ramené de 1,15 à 0,85.
+- **Mur de fond** (`facades.fonds`) : 6,5 m de sol peint ressortaient en mouchetures devant les travées ; ôtés derrière les murs pleins (`mailler_sol`).
+- **Coût** : v2, 29 697 triangles, 19 appels, octets 50 %, textures 15,7 Mio ; v3, 35 616 triangles, 18 appels, octets 58 % (1 225 612), textures 16,8 Mio (70 %). Relevé des faces cachées : 1 648 triangles ôtés sur 33 036.
+- **Faible à l'image** : portails et contreforts plats en plein soleil, fenêtres noires, traits d'est en ouest flous au sol, bord sud en potelets nus, rue du Cloître générique. Temps d'image, iPhone, suites de rendu et vitest entier : pas mesurés.
 ## T823 : `colonnade`, étape 1, volumes, lumière et sol (29 décembre)
 
 - Constructeur `commun/colonnade.py` sur `Brouillon` : faces rangées en trois lumières (soleil, ombre, creux) d'après le soleil du lieu et les ombres portées ; façade est entièrement à l'ombre l'après-midi, d'où des gains chauds. Un dessus de pierre à l'ombre prend la normale du mur : sinon il vire au bleu du ciel.
@@ -9734,6 +9743,16 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Avant, après (`lieu.mjs`) : octets 846 380 puis 884 476 ; triangles 17 817 puis 20 110 ; appels 16 puis 19 ; textures 16,8 puis 16,9 Mio (488 rangs de façades vides ôtés). Temps par image non mesuré, iPhone non vérifié.
 
 - `t715-murs` : l'aire agrandie touche une maison d'`arts` v2 (44 points). `arts` rebâti ici l'ôte (essayé, 3/3 sans le cas, paquet non gardé : autre agent) ; cas connu en attendant.
+
+## T823 : `colonnade`, étape 2, la façade de la Colonnade du Louvre (29 décembre)
+
+- Mesures lues sur trois photos Panoramax redressées (regardées, jamais copiées) ; colonnes comptées : 14 par galerie, 8 à l'avant-corps, 2 par pavillon. Détail et sources : `docs/details-colonnade.md`.
+- Géométrie dans `commun/colonnade_palais.py`, peinture dans `commun/colonnade_pierre.py`. Feuille du lieu portée de 1024 × 512 à 1024 × 1024 plutôt qu'une seconde feuille : aucun appel de plus.
+- Piège : `Champ` rend ses images la rangée du haut en premier, la feuille veut celle du bas. Trois rondes de captures ont montré un disque noir au-dessus de l'arc et des portes doubles avant de le voir : tous les morceaux étaient à l'envers. `rendu()` les retourne.
+- Piège : `Brouillon` pose un attribut `profil` qui cachait la méthode du même nom ; elle s'appelle `moulure`.
+- `marche-mur-invisible` : 10 cases dans le creux de l'avant-corps, l'aire étant plus étroite que lui ; deux boîtes d'aire ajoutées, 0 case.
+- Pixels isolés clairs ou colorés sur les façades à deux pixels par point : une doublure de pierre derrière les murs n'y change rien (ôtée) ; la v3 en avait autant ou plus aux mêmes vues (15 et 39 contre 12 et 1). Cause non trouvée, B1227.
+- Avant, après (`lieu.mjs`) : octets 884 476 puis 1 128 820 ; triangles 20 110 puis 27 822 ; appels 19 et 19 ; textures 16,9 puis 19,7 Mio (70 puis 82 %). Vue entière de face : 73 appels avant et après. Temps par image non mesuré, iPhone non vérifié.
 
 ## T822 : `arts`, étape 1, volumes, lumière et sol (29 décembre)
 

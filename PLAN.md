@@ -26,10 +26,11 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T821 | Louvre to Notre-Dame (owner, 29 Dec: "mapper depuis le Louvre jusqu'à l'église Notre-Dame de Paris"): five chained places, by car along the quay, on foot from the cour Carrée. One PR per place, west to east | doing | orchestrator | Rows `rue:` below. Notre-Dame is 2,490 m from the obelisk (limit 3,500); `ZONES_PROTO` 16 needed, so closed online until the server is redeployed by hand ; raccord : `galerie-mur` à couper (arts rétrécie), porte et `carrefour` de `colonnade` à poser |
 | T822 | `arts`: quai François-Mitterrand, pont des Arts | review | builder | étapes 1 et 2 (façades) faites, hors jeu ; reste : notables, arbres, raccord ; état, limites : `details-arts.md` |
 | T823 | `colonnade`: survey and draft (Colonnade, place du Louvre) | review | builder | hors jeu ; étape 1 faite (volumes, fossé, sol), hauteurs supposées ; reste colonnes, façades, notables, fond sud, raccord |
+| T822 | `arts`: quai François-Mitterrand, pont des Arts | review | builder | étape 1 faite, hors jeu ; état, limites, reste : `details-arts.md` |
+| T823 | `colonnade`: survey and draft (Colonnade, place du Louvre) | review | builder | hors jeu ; étapes 1 (volumes, fossé, sol) et 2 faites : façade de la Colonnade (40 colonnes, fronton, baies en creux, balustrade), v4 à 54 % des octets, 82 % des textures ; reste église, mairie, beffroi, boutiques, arbres, fond sud, raccord ; temps par image non mesuré |
 | T824 | `pontneuf`: survey and draft (quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine) | doing | builder | relevé fait, brouillon hors jeu ; reste volumes, façades, notables, raccord  Square du Vert-Galant : option B (owner, 29 Dec), vu du parapet, non praticable |
 | T825 | `orfevres`: survey and draft (quai des Orfèvres, Palais, Sainte-Chapelle) | doing | builder | relevé fait, brouillon hors jeu ; reste volumes, façades, notables, raccord |
-| T826 | `notredame`: survey and draft (parvis et cathédrale) | doing | builder | relevé fait, brouillon hors jeu ; étape 1 (volumes, lumière, sol) en cours ; reste volumes, façades, notables, raccord |
-| T827 | `galerie`: free 3,675 triangles and 4 draw calls, no visible loss, so that `arts` can join | fait, à regarder | builder-visual | `node test/lieu.mjs --raccord galerie --porte 1108,-146,0.994,0.11` must return 0 on both ; fait : pire endroit 54 382 triangles, 34 appels, il reste juste 6 appels pour `arts` |
+| T826 | `notredame`: survey and draft (parvis et cathédrale) | review | builder | étape 1 faite (volumes, lumière, sol), v3, `horsJeu` ; reste portails, roses, statues, arbres, boutiques, quai sud, raccord |
 | T775 | Records top 3 on a paper taped to the back of the Grand Prix and Christmas cabins (owner, 29 Dec) | review | builder | `decor.md`, `jeu.md`. Real board, repainted when it changes, empty lines left blank. Behind the cabin, REGARDER (two eyes) glides the camera to the sheet, DÉZOOMER back; stick, blow, hug, car or passage end it. No frame-time measurement; marker font and reading move to see on his iPhone. |
 | T767 | HD shop fronts: cut their extra frame time without any visible loss (owner, 29 Dec: "je préfère assumer ce coût plutôt que de perdre en qualité visible") | review | builder-devanture | Room of Edenne and Théma baked in its own mesh; any future lone shop too. Same image by eye (mean ≤ 0.34, max 9 of 255). Extra time at 3 m, hidden pixels skipped: 25 → 5 %; 10 m: 23–29 → 19–23 %. Paulo's 36 % was the software renderer's draw order. No pack, program or draw call more. Not seen: iPhone, night. `devantures-hd.md` |
 | B1160 | Grand Prix, review of PR #349. Done: « ASPIRATION » sign above the DRS button, with hysteresis; slipstream and DRS in `gp-enligne` (limits unchanged, 250 ms: p99 5.29/6 m, worst step 1.14/1.2 m); wording fixed, value not smoothed. Limits: not seen on an iPhone; no rendering test. | review | builder | `PROGRESS.md` B1160 |
@@ -51,7 +52,7 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 
 | Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
 |---|---|---|---|---|
-| rue:arts (quai François-Mitterrand, pont des Arts) | `claude/brave-brown-jrwdkw` | relevé et brouillon, hors jeu | `galerie` → `arts` (1110,5 ; -145,7) n (0,994 ; 0,11), voitures ; `arts` → `pontneuf` (1500 ; -63) n (0,968 ; 0,250) ; `galerie` à alléger d'abord : 3 675 triangles, 4 appels (T827) | `galerie`, `louvre` |
+| rue:arts (quai François-Mitterrand, pont des Arts) | `claude/brave-brown-jrwdkw` | relevé et brouillon, hors jeu | `galerie` → `arts` (1110,5 ; -145,7) n (0,994 ; 0,11), voitures ; `arts` → `pontneuf` (1500 ; -63) n (0,968 ; 0,250) | `galerie`, `louvre` |
 | rue:colonnade (Colonnade, place du Louvre) | `claude/brave-brown-jrwdkw` | relevé et brouillon, hors jeu | `carree` → `colonnade` (1464,6 ; 53,19) n (0,99305 ; 0,11771), à pied ; `colonnade`, sud vers `pontneuf` (1549,1 ; -36,4) n (0,118 ; -0,993) | `carree` |
 | rue:pontneuf (quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine) | `claude/brave-brown-jrwdkw` | relevé et brouillon, hors jeu | `pontneuf` → `orfevres` (1850 ; -271) n (0,886 ; -0,463) |  |
 | rue:orfevres (quai des Orfèvres, Palais, Sainte-Chapelle) | `claude/brave-brown-jrwdkw` | relevé et brouillon, hors jeu | `orfevres` → `notredame` à aligner (2270 ; -360,4 d'un côté, 2262 ; -360,2 de l'autre) |  |
@@ -233,7 +234,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B870 | (T490) notables marked B870 (`notables.json`): Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
 | B1151 | (B961) `rdc_sobre` "retours" in `peletier` and `maubeuge1` to `4`: their side-street returns still paint arcades and shops | todo |
 | B1187 | (T821) `brouillon.py` plante avec `style.aire` sans `repere` (AttributeError `porte`) et avec `repere` sans `etages_max` (KeyError) | todo | — | — |
-| B1188 | (T821) le brouillon de `lieu.py` ne dessine ni eau, ni ponts, ni quais (`pontneuf`, `arts`) | todo | — | — |
 
 ## For later: multiplayer and server deployment
 
@@ -323,3 +323,4 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1156 | (T702) `georgev` seen from the Étoile (`repli-*`): add lamps and car silhouettes (`silhouettes`) | todo |
 | B1159 | (T702) Étoile: low arcaded building with a flat brown roof panel seen from (-2035; -34) heading 341°, left of the hôtel | todo |
 | B1221 | (T822) quais de `galerie`, `quai` sans joints (`aLocal`) | todo |
+| B1227 | (T823) `colonnade`: isolated bright, red or cyan pixels on façades at 2x, already in v3 (15 and 39 pixels in two views, 12 and 1 in v4); not cracks (a backing wall changed nothing), cause not found | todo |
