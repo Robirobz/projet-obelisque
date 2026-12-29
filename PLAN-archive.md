@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 29 Dec: T580 follow-ups, fourth batch (PR #319, reviewed: nothing blocking): trunks on the left bank (B878), quay gates and Horloge arches joined (`louvre` v10, B1066, B1041), Saint-Roch and two evocations in the Carrousel garden (B876), `raccord` reference (B1065). Left, low: rue Saint-Roch ground changes tint behind the barrier (y 223–236). Not run: rendering tests, frame time, iPhone, night.
 - 28 Dec: T580 follow-ups, third batch (PR #318, reviewed): left bank with boats (B878), Horloge passage with its gate closed (B1056), white line at the Tuileries east gate (B1055), hoops in the far view (B1054). The review found trees without trunks (B878), fixed in PR #319. Not run: rendering tests, frame time, iPhone.
 - 28 Dec: second batch of T580 and T710 follow-ups: `carrousel` v5, `carree` v5, `tuileries` v22, `louvre` v8 (B883, B909, B1052), trees near the camera whole or gone (B1051), Maubeuge furniture, racks and far view (B1047, B1049, B1050). PR #317, reviewed: no blocking or medium finding, B1065 left. Not run: rendering tests (`ab` on the Carrousel trees: owner said not needed), iPhone.
 - 28 Dec: T710 and T580 follow-ups (PR #314): rue de Maubeuge « suites », barriers (B882, B883), railings (B886, B1039), tree before the camera (B874), basin rims (B930). Rivoli `ab` under 5 %. T710 reviewed: no blocker, B1047, B1049, B1050 left; Louvre reviewed: no blocker, B1051, B1052 left; `carrousel` v5 in the batch above. Not run: other rendering tests, iPhone.
@@ -1626,4 +1627,8 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 |---|---|---|---|---|
 | B1056 | Passage de l'Horloge et guichets du quai, porte fermée, aux tons du vrai (`louvre` v9, en place). Reste : B1066 ; complet non rebâti (B1041) | done | builder-visual | T580 |
 | B1054 | `vue_lointaine.py` copie les arceaux ; paquet publié déjà bon, `carrousel` non rebâti | done |
-| B1055 | Ligne blanche au sol : bord du ciel reflété des bassins, descendu de 6 cm (`tuileries` v23, `carrousel` v6, `louvre` v9) | done |
+| B1055 | Ligne blanche au sol : bord du ciel reflété des bassins, descendu de 6 cm (`tuileries` v23, `carrousel` v6, `louvre` v9) | done || B876 | Saint-Roch in its street (`rohan` v7); column seen from Castiglione since T692; La Foule, Force et Tendresse as original evocations (`carrousel` v7). `louvre.md` | done | builder-visual | Owner: keep the evocations, closer copies, or none? Left: iPhone, frame time, B1072 |
+| B1065 | `raccord` : référence choisie avant de rebâtir, prise avant la fusion de la branche si elle y est déjà, nommée dans chaque message | done | builder-visual | |
+| B878 | Quays' left bank: stone wall, low quays, 22 boats, varied façades; trunks on its 149 trees (`quai` v6, `galerie` v7). Limit: `galerie` at 97 % of its triangles | done | builder-visual | T580 |
+| B1041 | (B930) `louvre` rebuild: same file twice, no drift (v10) | done |
+| B1066 | (B1056) `louvre` v10 : rive gauche de `galerie` v7 vue porte fermée, voûtes jointes ; 25 triangles libres. `louvre.md` | done |
