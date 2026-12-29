@@ -134,12 +134,22 @@ describe('T789 : de la place aux Invalides et retour, à pied', () => {
     for (const d of [-9.3, 9.3]) { Object.assign(w, makeWalker(...porte(-6, d), 0)); await pousser(w, 1, 3); expect(sd(w)[0], `bac à ${d}`).toBeLessThan(0); }
   }, 60_000);
 
-  // DÉFAUT (à corriger dans la fiche d'`esplanade`, pas ici) : sa boîte d'entrée est tournée de 21,4°, la porte de 27,8°. De 5,8 à 7,6 m du
-  // milieu, porte ouverte, on bute sur rien en s = -0,37, par exemple en (-267,5 ; -445,1). `it.fails` : à retirer quand ce sera corrigé.
-  it.fails('DÉFAUT : le côté droit du passage, de 5,8 à 7 m, bute sur un mur invisible', async () => {
+  // La boîte d'entrée d'`esplanade` était tournée de 21,4° pour une porte à 27,8° : de 5,8 à 7,6 m du milieu, on butait sur rien en s = -0,37.
+  it('le côté droit du passage, de 5,8 à 7 m, est libre', async () => {
     const w = await neuf(); await auQuai(w, -14);
     await attendre(w, () => ouverte('esplanade'));
     for (const d of [6, 6.8]) { Object.assign(w, makeWalker(...porte(-6, d), 0)); await pousser(w, 1, 2); expect(sd(w)[0], `à ${d}`).toBeGreaterThan(4); }
+  }, 60_000);
+
+  it('passé la porte, on ne sort pas de côté : ni vers l\'eau, ni dans les haies', async () => {
+    const w = await neuf(); await auQuai(w, -14);
+    await attendre(w, () => ouverte('esplanade'));
+    await pousser(w, 1, 4); expect(sd(w)[0]).toBeGreaterThan(0.5);
+    for (const cote of [-1, 1]) for (const s of [1.5, 2, 6, 12, 17]) {
+      Object.assign(w, makeWalker(...porte(s, 0), 0));
+      for (let i = 0; i < 60 * 5; i++) await un(w, -OUEST.ny * cote, OUEST.nx * cote, DEFAULT_WALKER.speed);
+      const d = Math.abs(sd(w)[1]); expect(d, `s ${s}, côté ${cote}`).toBeGreaterThan(6.9); expect(d, `s ${s}, côté ${cote}`).toBeLessThan(8.3);
+    }
   }, 60_000);
 });
 

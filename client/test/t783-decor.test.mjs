@@ -48,9 +48,23 @@ it('trois péniches au ras de l’eau, au nord du quai, leur timonerie plus haut
   for (const x of [-113, -158, -213]) { const b = m.filter(q => Math.abs(q[0] - x) < 16 && q[2] < -1.8 && q[2] > -3); expect(b.length, `coque ${x}`).toBeGreaterThan(8); const haut = Math.max(...m.filter(q => Math.abs(q[0] - x) < 19 && q[1] > Math.min(...b.map(v => v[1])) + 2.2 && b.some(v => Math.hypot(v[0] - q[0], v[1] - q[1]) < 3)).map(q => q[2])); expect(haut).toBeGreaterThan(1.4); }
 });
 
+const triangles = m => { const P = suite(m.att.position.a, 3); return suite(m.idx.a ?? m.idx, 3).map(t => t.map(i => P[i])); };
+
 it('B1199 : l’immeuble du bout ouest est fermé à son décroché (le ciel se voyait au travers)', () => {
-  const m = p.mailles.find(q => q.nom === 'bourbon-palais'), P = suite(m.att.position.a, 3), T = suite(m.idx.a ?? m.idx, 3);
-  const pres = T.map(t => t.map(i => P[i])).filter(t => t.every(([x, , z]) => x > -263.1 && x < -261.4 && -z > -505.4 && -z < -504.5)), dans = (k, f) => f(...pres.flat().map(q => q[k]));
+  // T789 : le mur est passé, avec tout l'immeuble, dans `loin-esplanade-volumes` : montré tant qu'`esplanade` est fermée
+  const pres = p.mailles.flatMap(triangles).filter(t => t.every(([x, , z]) => x > -263.1 && x < -261.4 && -z > -505.4 && -z < -504.5)), dans = (k, f) => f(...pres.flat().map(q => q[k]));
   expect(pres.length).toBe(2); expect(dans(1, Math.min)).toBeLessThan(0.05); expect(dans(1, Math.max)).toBeGreaterThan(9);
   expect(dans(0, Math.min)).toBeLessThan(-262.8); expect(dans(0, Math.max)).toBeGreaterThan(-261.75);
+});
+
+it('B1199, porte ouverte : l’immeuble d’`esplanade` ferme le même endroit, du sol à 9 m', async () => {
+  const e = (await charger('esplanade', true)).paquet;
+  const vus = [...p.mailles.filter(m => !m.nom.startsWith('loin-esplanade')), ...e.mailles.filter(m => !m.modele && !m.nom.startsWith('repli-'))].flatMap(triangles);
+  /** Un triangle coupe-t-il la ligne nord-sud (x, h), entre y = -500 et y = -510 ? */
+  const ferme = (x, h) => vus.some(([a, b, c]) => {
+    const n = (p, q) => (q[0] - p[0]) * (h - p[1]) - (q[1] - p[1]) * (x - p[0]), u = n(b, c), v = n(c, a), w = n(a, b), s = u + v + w;
+    if (Math.abs(s) < 1e-6 || Math.min(u / s, v / s, w / s) < 0) return false;
+    const y = -(u * a[2] + v * b[2] + w * c[2]) / s; return y < -500 && y > -510;
+  });
+  for (const x of [-262.8, -262.25, -261.75]) for (const h of [0.05, 1, 3, 5, 7, 9]) expect(ferme(x, h), `${x} à ${h} m`).toBe(true);
 });

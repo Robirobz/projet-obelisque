@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 8,
+  "version": 9,
   "constructeur": "esplanade",
   "releve": {
    "bbox": [
@@ -221,10 +221,11 @@
      -8
     ],
     [
-     -131,
-     -19,
-     -105,
-     -4
+     -131.4,
+     -20.09,
+     -105.4,
+     -3.69,
+     6.38
     ]
    ],
    "arbres_releve": [
@@ -292,8 +293,15 @@
     "vus_de": [
      "bourbon"
     ]
-   }
+   },
+   "accord": {
+    "clarte": 0.79,
+    "clarte_trottoir": 1.05
+   },
+   "paves_hors": [
+    "Quai d'Orsay"
+   ]
   }
  },
- "sha256": "8926620d394a215e0254aa0ba89ce8372b70b094b9ddfb82311a8622a92109ad"
+ "sha256": "2488491777f872ba8c50e7f69b8430ffed306cb51aeef70e01e09970ab59d47f"
 }

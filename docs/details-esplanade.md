@@ -105,7 +105,7 @@ Dans le code, x = −v (positif vers l'ouest, côté Fabert). Tout est dans `too
 - Porte vers `bourbon` (bout du quai de `bourbon` v3) : (−264,7 ; −451,3), normale (−0,885 ; −0,466). Sortie vers `invalides` (T786) : (−196 ; −975,2), normale (0,365 ; −0,931), soit u ≈ 500. Depuis l'étape 2 l'aire va jusqu'à u = 499,6 par un passage de 13,6 m de large, rien de fixe en travers sur 6 m : le maillage `porte-invalides`, sans solide, est la barrière que le jeu lève et couche à la porte d'un enfant. T715 et la règle « porte dans l'aire du parent » (`lieu/chaine.mjs`) passent tous les deux.
 - `ZONES_PROTO` à 16 et serveur à redéployer à la main. Porte à 3049 m pour une borne à 3500 m.
 
-### Ouverture depuis `bourbon` (T789, brief 1 : formes et budgets ; `bourbon` v11, `esplanade` v8)
+### Ouverture depuis `bourbon` (T789, brief 1 : formes et budgets ; `bourbon` v11, `esplanade` v9)
 
 - `horsJeu` retiré ; `invalides` reste fermé.
 - **Une ligne départage les deux paquets** (`style.limite`, `limite.py`) : au-delà, `bourbon` range ce qu'il dessinait dans `loin-esplanade-*` (sol, bordure, peinture, murs, feuillages, volumes), que `remplace` cache ; `esplanade` range son côté quai dans `repli-*`. Ôter le seul pan x = −299,7 ne suffisait pas : la façade y = −519,7, l'aérogare de décor, des arbres, le sol et les bordures faisaient double emploi.
@@ -113,10 +113,13 @@ Dans le code, x = −v (positif vers l'ouest, côté Fabert). Tout est dans `too
 - `tronc` 8 (`bourbon`) : troncs de la vue lointaine allongés jusque sous les couronnes relevées, qui semblaient flotter porte fermée.
 - **Passage** : bacs du quai ouverts sur 15,2 m (`BAIE`) ; barrière `porte-esplanade`, sans solide, visible porte fermée. Couronnes non relevées : les basses étaient au-delà de la porte, donc remplacées.
 - **`caches.py`** : `vus_de` ajoute les yeux du voisin dans les deux fiches ; à toute retouche, refaire relevé puis `lieu.py` pour les deux, jusqu'à des paquets identiques d'un tour à l'autre.
-- `raccord` : BON sur 13, 0 défaut (avant : 4 bloquants). Au pire sur les vues regardées : 107 appels, 223 811 triangles (quai, cap 28°).
-- Coûts au pire, avant → après : `bourbon` 1 362 504 → 1 402 696 octets, 36 613 → 38 245 triangles, 27 → 35 appels, 19,3 Mio ; `esplanade` 1 897 136 → 1 931 064 octets, 53 280 → 54 512 triangles, 32 → 35 appels, 19,2 Mio.
-- Limites : revêtement qui change d'un trait à la porte ; `esplanade` ne garde que 88 triangles et aucun appel de plus que la réserve d'`invalides` (2 400 triangles, 5 appels). Non vérifié : iPhone, temps d'image, deux joueurs, traversées longues (briefs suivants).
-- **Traversées** (brief 2 : `client/test/t789-traversee.test.mjs`, moteur, collisions et relais réels) : aller et retour marche, course, sprint ; porte fermée, paquet absent, muet, coupé ou lent ; serveur d'avant ; voitures retenues ; deux lieux au plus. **Défaut ouvert** (`it.fails`, à passer en `it` une fois corrigé) : porte ouverte, un mur invisible arrête le marcheur à 0,37 m devant la porte entre 5,8 et 7,6 m à droite de son milieu (point (-267,5 ; -445,1)), le bac n'étant qu'à 9,1 m ; la boîte d'entrée de l'aire `esplanade` est tournée de 21,4°, la porte de 27,8°.
+- `raccord` : BON sur 14, 0 défaut (avant : 4 bloquants). Au pire sur les vues regardées : 108 appels, 225 k triangles (quai, cap 28°).
+- Coûts au pire, avant → après : `bourbon` 1 362 504 → 1 402 696 octets, 36 613 → 38 245 triangles, 27 → 35 appels, 19,3 Mio ; `esplanade` 1 897 136 → 1 931 828 octets, 53 280 → 54 594 triangles, 32 → 35 appels, 19,2 Mio.
+- **Suite (v9)** : le trait vert au sol était le dessus des barrières de bord d'aire, à une seule face : vues de derrière, elles n'avaient plus ni poteaux ni flancs. À moins de 45 m de la porte (`PRES_PORTE`), celles de moins de 60 m sont des haies en bac de 1,05 m (sans équivalent réel : elles ferment l'aire) et la longue du quai a ses deux faces.
+- **Bout ouest de `bourbon`** : tout l'immeuble, mur du décroché B1199 compris, est dans `loin-esplanade-volumes` (`style.limite`) ; porte ouverte, l'immeuble d'`esplanade` ferme le même endroit. `t783-decor` le vérifie dans les deux états.
+- **Sol à la porte** : `style.accord` donne à la chaussée et au trottoir la teinte de `bourbon`, la leur 30 m plus loin ; `style.paves_hors` arrête les pavés de la rue Robert-Esnault-Pelterie au bord du quai.
+- Limites : `esplanade` ne garde que 6 triangles et aucun appel de plus que la réserve d'`invalides` (2 400 triangles, 5 appels). Non vérifié : iPhone, temps d'image, deux joueurs, traversées longues (briefs suivants).
+- **Traversées** (brief 2 : `client/test/t789-traversee.test.mjs`, moteur, collisions et relais réels) : aller et retour marche, course, sprint ; porte fermée, paquet absent, muet, coupé ou lent ; serveur d'avant ; voitures retenues ; deux lieux au plus. Le mur invisible trouvé de 5,8 à 7,6 m à droite du milieu est corrigé : la boîte d'entrée de l'aire est tournée comme la porte (27,8°, ±8,2 m), et les haies qui la bordent partent de la porte, contre les bacs de `bourbon`.
 
 ## Commerces, œuvres
 

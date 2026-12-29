@@ -2,7 +2,7 @@
   "//": "T784 : brouillon de relevé de l'esplanade des Invalides (docs/details-esplanade.md), derrière `bourbon` (porte sur le quai d'Orsay). Ouvert à pied depuis `bourbon` (T789). Cotes du `style` dans le repère du lieu (`repere` : origine à la tête sud du pont Alexandre III, y vers le dôme, x vers l'ouest). `aire`, `voile`, `coiffes`, `ecran` du catalogue sont réécrits à chaque construction. Sortie vers `invalides` prévue vers (−196 ; −975,2), y 500 du repère : l'aire s'arrête à 493, passage à garder dégagé.",
   "rang": 45,
   "paquet": {
-    "version": 8,
+    "version": 9,
     "constructeur": "esplanade",
     "releve": {
       "bbox": [
@@ -223,10 +223,11 @@
           -8
         ],
         [
-          -131,
-          -19,
-          -105,
-          -4
+          -131.4,
+          -20.09,
+          -105.4,
+          -3.69,
+          6.38
         ]
       ],
       "arbres_releve": [
@@ -294,7 +295,14 @@
         "vus_de": [
           "bourbon"
         ]
-      }
+      },
+      "accord": {
+        "clarte": 0.79,
+        "clarte_trottoir": 1.05
+      },
+      "paves_hors": [
+        "Quai d'Orsay"
+      ]
     }
   },
   "catalogue": {
@@ -379,11 +387,11 @@
         21.4
       ],
       [
-        -273.331,
-        -456.237,
+        -273.101,
+        -455.728,
         13.0,
-        7.5,
-        21.4
+        8.2,
+        27.78
       ]
     ],
     "carte": {
