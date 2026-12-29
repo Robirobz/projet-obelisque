@@ -26,7 +26,7 @@ def raccorder(B, mailles, textures, mats, nom, porte, pre, sens, r, copies):
         M, T, K = [], [], []; n = VL.poser(M, T, K, nom, pre, [(*p[:3], p[3] * px) for p in poses], k=u.get('k', 4), sans=tuple(u.get('sans', ())), zone=u.get('zone'), sol=(min(gx, fx), max(gx, fx)), k_sol=u.get('k_sol', 4),
                                            modeles=[tuple(m) for m in u.get('modeles', [])], en=u.get('en', ''), entiers=tuple(u.get('entiers', ())))
         for m in (e['m'] for e in M if u.get('sol_plat') and e['nom'] == pre + '-sol'):
-            P = np.asarray(m.a['position'], float).reshape(-1, 3); idx = np.asarray(m.idx).reshape(-1, 3); s, inv = np.unique(idx[P[idx][:, :, 1].max(1) < P[:, 1].min() + 0.01], return_inverse=True)
+            P = np.asarray(m.a['position'], float).reshape(-1, 3); idx = np.asarray(m.idx).reshape(-1, 3); s, inv = np.unique(idx[P[idx][:, :, 1].max(1) < max(0.0, P[:, 1].min()) + 0.01], return_inverse=True)
             m.a = {a: np.asarray(v, float).reshape(len(P), -1)[s].reshape(-1).tolist() for a, v in m.a.items()}; m.idx = [int(i) for i in inv.reshape(-1)]
         return M, T, K, n
     px = u.get('pixels', 12); M, T, K, n = poser(px)

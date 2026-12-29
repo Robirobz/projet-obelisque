@@ -287,10 +287,12 @@ class Champs(B.Brouillon):
         F = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); RA.barriere_large(Repere(F, x - 0.45, y, math.pi / 2), y, g, y0, y1); mailles.append(dict(nom='porte-rondpoint', mat='vcFlat', m=F, plans=1))
         poses = [(px, py, 180 + a, q) for px, q in ((x + 4, 4 * self.PIXELS), (x + 30, self.PIXELS), (x + 90, self.PIXELS), (x + 200, self.PIXELS)) for py in (y - 30, y - 8, y + 8, y + 30) for a in (-22, 0, 22)]
         n = VL.poser(mailles, textures, mats, 'rondpoint', 'loin-rondpoint', poses, k=4, sans=('rondpoint-peinture', 'rondpoint-eau', 'rondpoint-jet', 'rondpoint-boutiques-verre'), zone=(x - 870, -245, x + 6, 210), sol=(x - 410, x), k_sol=8,
-                     modeles=[('platane-loin', 'platanes')], en='z-mur', a_part=('z-mur-dos',), au_dela={'loin-elysees-mur': 'z-mur', 'loin-elysees-mur-dos': 'z-mur-dos'}, uni={'z-boutique-ombre': VL._point(VL.V.Paquet('rondpoint'), 'z-mur', (58, 54, 50))})
+                     modeles=[('platane-loin', 'platanes')], en='z-mur', a_part=('z-mur-dos',), au_dela={'loin-elysees-mur': 'z-mur', 'loin-elysees-mur-dos': 'z-mur-dos'}, uni={'z-boutique-ombre': VL._point(VL.V.Paquet('rondpoint'), 'z-mur', (58, 54, 50))},
+                     fins=[(-1006, -69, 14, 1)])                                 # T701b : au bout de l'avenue, le mur que les feuilles des rideaux font compter pour caché (T689)
         n += _fronts_lointains(mailles, x - 240)
         # le sol de là-bas sans ses bordures de pelouse (des bandes 2 cm plus haut, sur la feuille qui continue dessous) : à cette finesse elles ne montrent rien
-        m = next(e['m'] for e in mailles if e['nom'] == 'loin-rondpoint-sol'); P = np.asarray(m.a['position'], float).reshape(-1, 3); idx = np.asarray(m.idx).reshape(-1, 3); g = idx[P[idx][:, :, 1].max(1) < P[:, 1].min() + 0.01]
+        # T701b : la feuille est à 0 ; prise au point le plus bas, les bandes de T688 (3 cm dessous) la faisaient ôter : la porte fermée, on voyait le ciel à la place du sol
+        m = next(e['m'] for e in mailles if e['nom'] == 'loin-rondpoint-sol'); P = np.asarray(m.a['position'], float).reshape(-1, 3); idx = np.asarray(m.idx).reshape(-1, 3); g = idx[P[idx][:, :, 1].max(1) < max(0.0, P[:, 1].min()) + 0.01]
         s, inv = np.unique(g, return_inverse=True); nv = m.n(); m.a = {k: np.asarray(v, float).reshape(nv, -1)[s].reshape(-1).tolist() for k, v in m.a.items()}; m.idx = [int(i) for i in inv.reshape(-1)]
         for t in textures:                                                       # même pas de 4 niveaux que la feuille d'ici
             if t['nom'] in ('loin-rondpoint-sol', 'loin-rondpoint-sol-c'): t['data'] = t['data'].translate(bytes(min(255, (v + 2) // 4 * 4) for v in range(256)))
