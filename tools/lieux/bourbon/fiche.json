@@ -1,5 +1,5 @@
 {
-  "//": "T781 : brouillon de relevé (pont de la Concorde, palais Bourbon, quai d'Orsay ; docs/details-bourbon.md). Fermé (`horsJeu`) tant que T783 n'a pas dessiné ; porte ouest vers `esplanade` prévue vers (-262 ; -450), à garder dégagée. `aire`, `voile`, `coiffes`, `ecran` sont réécrits à chaque construction, sauf ceux que nomme `style.main`.",
+  "//": "T781 : brouillon de relevé (pont de la Concorde, palais Bourbon, quai d'Orsay ; docs/details-bourbon.md). Fermé (`horsJeu`) tant que T783 n'a pas dessiné ; `remplace` : les pièces du lointain de T782 ; porte ouest vers `esplanade` prévue vers (-262 ; -450), à garder dégagée. `aire`, `voile`, `coiffes`, `ecran` sont réécrits à chaque construction, sauf ceux que nomme `style.main`.",
   "rang": 37,
   "paquet": {
     "version": 1,
@@ -108,7 +108,12 @@
         ]
       ]
     },
-    "remplace": [],
+    "remplace": [
+      "pont-loin",
+      "bourbon-loin",
+      "bourbon-massifs",
+      "esplanade-loin"
+    ],
     "voile": [
       {
         "recul": 120,
@@ -148,5 +153,5 @@
     },
     "pietons": true
   },
-  "horsJeu": "T781 : brouillon non dessiné, pièces du lointain pas encore retirées (T782, T783)"
+  "horsJeu": "T781 : brouillon de relevé, non dessiné (T783)"
 }
