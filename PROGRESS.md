@@ -9856,6 +9856,19 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Branchement essayé avec deux devantures d'un autre lieu, puis ôtées : 1 024 108 octets, 11,8 Mio, 23 appels, 41 122 triangles au bilan du constructeur (38 215 sans elles).
 - Temps par image non mesuré, iPhone non vérifié.
 
+## T824 : `pontneuf`, étape 3, le pont et la statue de près (29 décembre)
+
+- Nouveaux : `commun/pont_atlas.py` (planche de 1024 x 416 : huit têtes, deux profils de console, deux bas-reliefs, la grille) et `commun/pont_sculpture.py` (consoles, bancs, candélabres, statue). `fleuve.py`, `pont_pierre.py` et `brouillon.py` les appellent ; clés facultatives dans `docs/lieux/fiche.md`.
+- Sans ces clés rien ne bouge : la fiche v4 rebâtie avec le nouveau code rend le v4 à l'octet près. Après fusion, `arts`, `notredame` et `colonnade` rebâtis rendent leur paquet à l'octet près. `orfevres` rebâti diffère de son paquet déposé (628 844 octets contre 627 260), et pareillement avec la branche sans ce travail : écart antérieur, paquet laissé tel quel.
+- Avant (v4), après (v5), `lieu.mjs` : triangles 39 986 puis 45 981 ; appels 20 puis 24 ; octets 946 924 puis 1 094 000 ; textures 10,1 puis 12,3 Mio.
+- Six vues fixes, avant puis après : 33 à 80 appels puis 36 à 87 ; 66 010 à 150 914 triangles puis 70 683 à 155 483 (la foule compte).
+- Premier jet à 48 427 triangles : sous-face de corniche ôtée (jamais vue), banc à une seule face, candélabre lointain à trois pans.
+- Banc : un solide sur chacun des six pans, sinon `marche-genou` tombe. Bancs, dés et candélabres sont solides.
+- Grille : effacée au loin par les niveaux de l'image ; barreaux élargis et fond à 0,12 d'opacité.
+- Bande flottante : quand le parapet s'ouvre devant la caméra, tout ce qui est sous 8 mm reste ; le dessus de la corniche rejoint le pavé.
+- `t824-pont` : six essais, qui tombent tous les six sur le paquet v4.
+- Temps par image non mesuré, iPhone non vérifié, aucune suite de rendu lancée.
+
 ## T825 : `orfevres`, étape 1, volumes, lumière et sol (29 décembre)
 
 - Nouveau : `commun/palais_cite.py` (`style.fleuve.cite` : Sainte-Chapelle, tourelle, perron, Notre-Dame lointaine). `fleuve.py` gagne `cite` et `masses[].toit`, facultatives. Pont par `ponts_pierre`, eau `z-seine`.
