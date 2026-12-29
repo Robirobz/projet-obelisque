@@ -8869,3 +8869,19 @@ Les gens qui bougent sont compris. **Limite** : si le paquet arrive tard (résea
 ## T746 : `qui_est_la.py`, qui est vraiment là (29 déc.)
 
 `tools/lieux/qui_est_la.py` (bibliothèque standard) applique « Qui est là » de `docs/lieux/devantures.md` ; `decider` est pure, testée par `client/test/t746-qui-est-la.test.mjs` (16 essais, sans réseau). `photo_devanture.py` ne fait plus que les photos. Essai réel, rue Godot-de-Mauroy : 8, Le Beckett gardé, Tonegawa écarté, La Toque Godot à confirmer ; 16, Grainette ; 19, Fenouil à la place de Popotes, à confirmer ; 36, Casablanca neutre (fermé le 31 août 2026 dans Sirene), Più Più et Genji Sushi ; 41, Majouja à la place de Chichisan, Batsha gardé ; 2, CIC ; 39, Franprix. Rania (26) non lancé sur le vrai outil.
+## T748 — planche « noms cachés » des devantures (29 déc.)
+
+`tools/lieux/planche_aveugle.py` (JSON et commandes en tête du script), test `client/test/t748-planche-aveugle.test.mjs` (6 cas, sauté sans python3 ou pillow ; 8 mutations de l'outil, chacune en rougit au moins un).
+
+- Masque : rempli de la teinte médiane du rectangle demandé. Premier essai avec la teinte du pourtour : le bandeau blanc de la vraie planche sortait brun, l'indice principal disparaissait.
+- Essai sur le 8, rue Godot-de-Mauroy : 2 boutiques, 5 leurres ; non montré à un témoin par le constructeur.
+- Images du jeu : `node test/lieu.mjs vignon --images --vue …` rend en 844 × 390, une devanture à 8 m y fait une centaine de pixels de large, floue une fois agrandie. La planche d'essai vient d'une capture à `deviceScaleFactor: 2` (retouche de `lieu/images.mjs` non gardée), pose (126, 694, 0) pour les deux boutiques.
+- `npm run check -- --lieu vignon --images` a rendu OK sans écrire de planche : la commande de `devantures.md` est à vérifier.
+## T747 (29 déc.) : un fichier par numéro pour les devantures
+
+- Déplacement sans redessin : `devantures_mauroy.py` devient `commun/devantures_outils.py` (outils) et `commun/numeros/godot_008.py` (le 8) ; `commun/numeros/__init__.py` trouve les fichiers d'un lieu dans l'ordre des noms et applique leurs `LIGNES` à `LISTE` après le tour des ambiances.
+- Preuve : `lieu.py vignon` avant et après, les quatre fichiers `vignon*` sont identiques entre eux et au dépôt (`vignon-v13.txt` sha256 d1e57e67…2a6) ; environ 22 s par construction.
+- Essai à la main, deux fichiers jetés (une ligne renommée, une ajoutée) : la construction passe, les autres clefs gardent boutique, enseigne et place à l'identique ; clef ou nom d'image en double et fichier incomplet arrêtent la construction avec leur message.
+- `construire` refuse une fiche dont `style.commerces` ne suit plus la liste : relancer `boutiques_vignon.py`.
+- Limite : `t715` (contraste des enseignes) lit la source de `LISTE`, pas les lignes des numéros.
+- Essai : `t747-numeros.test.mjs` (Python seul). Non lancés : vitest entier, tout test de rendu.

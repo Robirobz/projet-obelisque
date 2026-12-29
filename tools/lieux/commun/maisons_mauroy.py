@@ -78,7 +78,7 @@ def monter(face, P, p, N, G, D, sa, sb, h, toit):
     e0, e1 = d0 - JAMBES[0] + 0.02, d1 + JAMBES[1]
     for a, b in ((e0, d0), (d1, e1)): boite(a, b, 0.0, H_PORTE, 0.09, JAMBAGE); boite(a - 0.03, b + 0.03, H_PORTE, H_PORTE + 0.14, 0.14, JAMBAGE)
     boite(e0, e1, H_PORTE + 0.14, H_PORTE + 0.3, 0.12, JAMBAGE); pan(e0, e1, H_PORTE + 0.3, H_RDC - 0.1, 0.05, teinte(USE, 1.12))
-    # la plaque du numéro est peinte avec la devanture voisine (`devantures_mauroy.py`)
+    # la plaque du numéro est peinte avec la devanture voisine (`numeros/godot_008.py`)
     boite(sa, sb, H_RDC, H_RDC + 0.16, 0.22, USE); z = H_RDC + 0.16
 
     # --- trois étages percés de 22 cm, puis l'attique à plat au-dessus de la corniche
