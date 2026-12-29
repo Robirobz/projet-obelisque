@@ -112,3 +112,47 @@ export function* lumiereDedans(m: MailleZone, masque: { l: number; h: number; da
   }
   return { couleurs: sortie, voile: voile.map(v => v / (mates || 1)) as [number, number, number] };
 }
+/** T767 (docs/lieux/devantures-hd.md) : `aFen.w` d'un sommet dont la lumière est déjà cuite (`figerDedans`) : `aFen.xyz` est alors
+ *  le gain sur la carte, et le pixel sort avant tout le calcul d'éclairage. Un triangle l'est par ses trois sommets ou pas du tout. Ailleurs (0 ou 1,
+ *  un attribut absent rend 1), rien ne change. */
+export const FIGE = -9;
+/** T767 : ce qui se fige du dedans d'une devanture faite d'un seul maillage : à plus de `fond` m derrière la façade, et mat (métal du masque au plus
+ *  `metal`, rugosité d'au moins `rugosite`, sur 255) : ni la vitrerie, ni le laiton, ni un vernis, dont le reflet suit l'œil. À 128, les sacs satinés de
+ *  Théma perdaient en vue rasante un reflet qui se voyait (13 sur 255) ; à 160 ils restent éclairés. */
+export const FIGER = { fond: 0.3, metal: 5, rugosite: 160 };
+/** Les sommets des triangles de `m` à figer (1), les autres (0). Le pied de la devanture `c` est en repère du jeu, y vers le nord. Un triangle que touche
+ *  le soleil reste éclairé (les nuages y passent), comme celui qui partage un sommet avec un triangle éclairé : sinon une couture se verrait entre eux. */
+export function* aFiger(m: MailleZone, masque: { l: number; h: number; data: ArrayLike<number> }, c: { x: number; y: number; nx: number; ny: number }, vers: V3): Generator<void, Uint8Array, void> {
+  const p = m.att.position.a, no = m.att.normal.a, uv = m.att.uv.a, ix = m.idx, n = p.length / 3, nt = ix.length / 3, sommet = new Uint8Array(n), oui = new Uint8Array(nt), { l, h, data } = masque;
+  for (let i = 0; i < n; i++) sommet[i] = (p[3 * i] - c.x) * c.nx - (p[3 * i + 2] + c.y) * c.ny <= -FIGER.fond && no[3 * i] * vers[0] + no[3 * i + 1] * vers[1] + no[3 * i + 2] * vers[2] <= 0 ? 1 : 0;
+  yield; let lus = 0;
+  for (let t = 0; t < nt; t++) {
+    const s = [ix[3 * t], ix[3 * t + 1], ix[3 * t + 2]]; if (!s.every(i => sommet[i])) continue;
+    const U = s.map(i => uv[2 * i]), V = s.map(i => uv[2 * i + 1]), x0 = Math.floor(Math.min(...U) * l), x1 = Math.ceil(Math.max(...U) * l) - 1, y0 = Math.floor(Math.min(...V) * h), y1 = Math.ceil(Math.max(...V) * h) - 1;
+    if (x0 < 0 || y0 < 0 || x1 >= l || y1 >= h) continue;   // une carte répétée : rien à lire d'avance
+    let mat = 1; for (let y = y0; mat && y <= Math.max(y0, y1); y++) for (let x = x0; x <= Math.max(x0, x1); x++) { const e = 4 * (y * l + x); if (data[e + 2] > FIGER.metal || data[e + 1] < FIGER.rugosite) { mat = 0; break; } }
+    oui[t] = mat; lus += (Math.max(0, x1 - x0) + 1) * (Math.max(0, y1 - y0) + 1) + 16; if (lus > 20000) { lus = 0; yield; }
+  }
+  for (let change = true; change;) {
+    change = false; yield;
+    for (let t = 0; t < nt; t++) if (!oui[t]) for (let k = 0; k < 3; k++) sommet[ix[3 * t + k]] = 0;
+    for (let t = 0; t < nt; t++) if (oui[t] && !(sommet[ix[3 * t]] && sommet[ix[3 * t + 1]] && sommet[ix[3 * t + 2]])) { oui[t] = 0; change = true; }
+  }
+  sommet.fill(0); for (let t = 0; t < nt; t++) if (oui[t]) for (let k = 0; k < 3; k++) sommet[ix[3 * t + k]] = 1;
+  return sommet;
+}
+/** Fige la lumière du dedans de `m` dans son `aFen` (`FIGE`, lu par `fenetreShader`, decor/fenetres-nuit.ts) : même maillage, même matière, donc ni appel ni programme de plus.
+ *  Rend le voile à donner à sa matière (`uVoileFige`), ou `null` si rien n'est à figer. */
+export function* figerDedans(m: MailleZone, masque: { l: number; h: number; data: ArrayLike<number> }, c: { x: number; y: number; nx: number; ny: number }, ciel: CielBas, L: Lumiere, M: Metal): Generator<void, [number, number, number] | null, void> {
+  const F = yield* aFiger(m, masque, c, L.vers), rang = new Int32Array(F.length), garde: number[] = [], fen = m.att.aFen.a;
+  for (let i = 0; i < F.length; i++) if (F[i]) { rang[i] = garde.length; garde.push(i); }
+  if (!garde.length) return null;
+  const pris = (k: string, t: number) => { const a = new Float32Array(t * garde.length), de = m.att[k].a; garde.forEach((i, j) => { for (let q = 0; q < t; q++) a[t * j + q] = de[t * i + q]; }); return { a, t }; };
+  const idx: number[] = []; for (let t = 0; t < m.idx.length; t += 3) if (F[m.idx[t]] && F[m.idx[t + 1]] && F[m.idx[t + 2]]) idx.push(rang[m.idx[t]], rang[m.idx[t + 1]], rang[m.idx[t + 2]]);
+  yield;
+  const { couleurs, voile } = yield* lumiereDedans({ ...m, att: { position: pris('position', 3), normal: pris('normal', 3), uv: pris('uv', 2) }, idx: Uint32Array.from(idx) }, masque, ciel, L, M, oeilDe(c));
+  garde.forEach((i, j) => { fen.set([couleurs[3 * j], couleurs[3 * j + 1], couleurs[3 * j + 2], FIGE], 4 * i); });
+  return voile;
+}
+/** L'œil de `OEIL` devant la devanture `c`, en repère du rendu. */
+export const oeilDe = (c: { x: number; y: number; nx: number; ny: number }): V3 => [c.x + c.nx * OEIL.recul, OEIL.haut, -(c.y + c.ny * OEIL.recul)];

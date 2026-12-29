@@ -79,7 +79,7 @@ Précisions du contrat, posées par le moteur :
 L'atlas du métier porte déjà lampes et ombres ; la matière éclairée du jeu n'y ajoutait que le ciel, sur sept lectures de texture par pixel (compté dans le code, pas mesuré). `zones/pres-lumiere.ts` calcule ce gain une fois, par sommet, à l'arrivée ; la salle se dessine ensuite avec une lecture. Mêmes triangles, même atlas, mêmes paquets. **L'image n'est pas identique** : à la relecture, au plus 15 sur 255 et 1,7 en moyenne sur le gros plan de Land&Donkeys, et jusqu'à 80 sur les tiges en laiton, dont le reflet ne suit plus l'œil (mesures plus bas).
 
 - **Quand** : intérieur partagé d'un métier (son maillage est déjà à part) **et** salle que le soleil n'atteint pas (sa normale tourne le dos au soleil). Aujourd'hui : les deux Paulo et Land&Donkeys.
-- **Restent éclairés, image inchangée** : le Roi du Pot-au-Feu (soleil et ombres de nuages passent dans sa salle, cela ne se cuit pas) ; Théma et Edenne (dehors et salle en un seul maillage : les séparer coûterait un appel de plus). Une boutique à part, qui n'a plus qu'un maillage, reste éclairée aussi.
+- **Reste éclairé, image inchangée** : le Roi du Pot-au-Feu (soleil et ombres de nuages passent dans sa salle, cela ne se cuit pas). Théma, Edenne et toute boutique à part (dehors et salle en un seul maillage) l'étaient jusqu'à T767, qui fige leur salle sans les séparer (« Salle figée sans métier »).
 - **Aucun programme de plus** : la salle emprunte celui des façades du lointain, lié au chargement (`BASE_DEDANS`, `lointain-plat`). 123 programmes avant et après, devanture montrée (142 et 142 avec le paquet photo) ; 3 appels par devanture avant et après. Conditions du partage : `color` en trois flottants, carte, brouillard, opaque, une face ; en changer une crée un programme à l'arrivée (`t743-paquets-reels.test.mjs`, qui compare aux vraies matières du lointain, montées par `buildLointain`, sans carte graphique : il ne compte pas les programmes).
 - **Mémoire** : le masque de l'atlas (quatre canaux, environ 90 ko par métier) reste relu à chaque devanture qui arrive ; `peseMetier` le compte.
 - **Ce qui est cuit** : gain du ciel par normale ; reflet du ciel sur le laiton, pour un œil à 3 m de la vitrine et 1,7 m de haut ; voile du ciel sur la matière mate, une seule valeur par boutique (`uVoile`).
@@ -103,9 +103,87 @@ L'atlas du métier porte déjà lampes et ombres ; la matière éclairée du jeu
 | Trois boutiques à 10 m | 116 | 111 | **×0,958, ×0,958** |
 | Témoin, devantures éteintes, mêmes vues | 78 ; 99 | 77 ; 99 | ×1,003 à ×1,006 |
 
-- Le surcoût d'une devanture allumée sur la même vue éteinte passe d'environ ×1,57 à ×1,36 plein cadre et de ×1,17 à ×1,13 à 10 m. **Il reste donc au-dessus des 5 % de la règle 3b** : à compter avant d'équiper des rues entières. Machine et version du jeu différentes de T737 : comparer les rapports, pas les millisecondes.
+- Le surcoût d'une devanture allumée sur la même vue éteinte passe d'environ ×1,57 à ×1,36 plein cadre et de ×1,17 à ×1,13 à 10 m. **Démenti par T767 pour Paulo** : ce ×1,36 est l'ordre de dessin du rendu logiciel ; sans les pixels cachés, ×0,98 à ×1,00 plein cadre et ×1,13 à ×1,14 à 10 m. C'est ce second chiffre, à 10 m, qu'il faut compter avant d'équiper des rues entières. Machine et version du jeu différentes de T737 : comparer les rapports, pas les millisecondes.
 - `ab.mjs` ne sait pas aller devant une devanture : la mesure demande une sonde à part (hors dépôt).
 - **Pas vérifié** : iPhone, nuit, temps d'image de Land&Donkeys et de Paulo `malesherbes`.
+
+## Où part le temps, et ce qui se gagne sans rien montrer (T767, étape A, 29 déc.)
+Diagnostic seul, rien de livré : prototypes jetables dans la page, `havre`, rendu logiciel, 844 × 390 à x1, sans les paquets photo ni personnes, nuages arrêtés, modes alternés dans la même page, médiane des rapports. Deux mesures à chaque fois :
+
+- **logiciel** : l'image telle quelle, où tout ce qui est peint puis recouvert se paie ;
+- **tuiles** : une première image remplit la profondeur, seule la seconde est chronométrée, donc chaque pixel opaque visible n'est peint qu'une fois, comme sur une puce de téléphone qui écarte les pixels cachés. C'est une imitation : sommets et processeur y pèsent plus que sur une vraie puce. Aucun iPhone mesuré.
+
+| Surcoût d'une devanture allumée sur la même vue éteinte | plein cadre, 3 m | 10 m | 45° |
+|---|---|---|---|
+| Paulo, logiciel | ×1,36 à ×1,39 | ×1,14 à ×1,16 | ×1,35 à ×1,37 |
+| **Paulo, tuiles** | **×0,98 à ×1,00** | **×1,13 à ×1,14** | **×1,12 à ×1,13** |
+| Edenne, logiciel | ×1,29 à ×1,32 | ×1,23 à ×1,24 | ×1,22 à ×1,25 |
+| **Edenne, tuiles** | **×1,19 à ×1,21** | **×1,22 à ×1,23** | **×1,19 à ×1,22** |
+
+**Les 36 % de Paulo en plein cadre viennent de l'ordre de dessin du rendu logiciel** (Three.js trie par matière avant la distance : la rue derrière est peinte avant la vitrine). Ils disparaissent dès que les pixels cachés ne sont pas peints. Ce qui reste vrai partout : la salle encore éclairée d'Edenne et Théma, le dehors éclairé vu à 10 m, et ce que la façade cache mais qu'on dessine quand même (45 appels sur 49 et 110 000 triangles sur 117 000, Paulo plein cadre).
+
+| Part de l'image, devanture allumée (tuiles) | Paulo plein | Paulo 10 m | Edenne plein | Edenne 10 m |
+|---|---|---|---|---|
+| Salle | 16 % | 3 % | 21 % (son éclairage seul) | 4 % (idem) |
+| Dehors HD | 11 % (dont éclairage 6 %) | 14 % (dont éclairage 7 %) | voir la ligne suivante | |
+| Salle et dehors, un seul maillage | | | 41 % (dont éclairage 28 %) | 25 % (dont éclairage 15 %) |
+| Glace | 13 % | 2 % | 11 % | 3 % |
+| Objets dont aucun pixel ne reste | 33 % | 16 % | 29 % | 10 % |
+| Sommets et processeur (ciseau d'un pixel) | 31 % | 25 % | 27 % | 24 % |
+
+Les parts se recouvrent (un objet caché est aussi des sommets) : elles ne s'additionnent pas. Couches peintes par pixel, tout compris : plein cadre 3,1 (Paulo) et 3,3 (Edenne) allumée, 3,3 et 4,1 éteinte ; 1,9 et 2,0 la devanture dessinée d'abord.
+
+| Piste (rapport sur l'image d'aujourd'hui) | plein, tuiles | 10 m, tuiles | plein, logiciel | écart d'image | téléphone ? |
+|---|---|---|---|---|---|
+| **1. Salle d'Edenne et Théma figée, dans le même maillage** | **×0,78 à ×0,80** | **×0,96 à ×0,97** | ×0,87 à ×0,90 | moyenne 0,30 au plus ; max 5, sauf 13 sur 0,011 % des pixels (Théma, vue rasante) | oui : moins de calcul par pixel visible |
+| **2. Ne plus dessiner ce qui est hors champ ou derrière la façade, par objet entier** | ×0,89 à ×0,91 | ×0,96 | ×0,95 à ×0,96 | **0** sur 6 vues, deux boutiques | oui, moins d'appels et de sommets ; le poids exact n'y est pas mesurable d'ici |
+| 2 bis. La même, maillages de rue découpés en cases | ×0,79 à ×0,84 | ×0,87 à ×0,91 | ×0,87 à ×0,91 | 0, sauf 6 pixels à 45° chez Paulo (rectangle de façade trop large) | oui, mais indices renvoyés à la carte quand la vue tourne |
+| 3. Devanture dessinée d'abord | ×0,99 à ×1,00 | ×0,99 à ×1,00 | **×0,55 à ×0,69** | 0, sauf 1 et 10 pixels à égalité de profondeur | **non** : gain du rendu logiciel |
+| 4. Dehors figé, matières mates seulement | ≈ ×0,98 | ≈ ×0,97 | ≈ ×0,99 | 17 à 19, et 0,9 % des pixels au-delà de 8 de biais | oui, **mais se voit** : le reflet rasant suit l'œil |
+| 5. Tout figé, laiton et laque compris | ×0,74 | ×0,86 | ×0,84 | 81 ; 2,4 % des pixels au-delà de 8 | oui, **mais se voit** |
+| 6. Glace | rien | rien | rien | | elle couvre 86 % du plein cadre et change 99,6 % de ces pixels : son prix est celui de l'image |
+| 7. Dos et dessous des devantures | pas mesuré | | | | presque rien à prendre : 952 à 5 434 triangles par devanture regardent la rue ; 34 et 56 le sol chez Paulo et Théma |
+
+- **Piste 1, comment** : une branche au début de la matière `vitres` rend `atlas × gain + voile` et s'arrête là ; gain et drapeau tiennent dans `aFen` (nul dans toute zone, servi la nuit seulement), calculés à l'arrivée par `lumiereDedans`. **Aucun appel ni maillage de plus** ; aucun programme de plus si la branche entre dans la matière commune (le prototype, lui, en liait). Seuils retenus : sommet à plus de 0,3 m derrière la façade, rugosité d'au moins 0,5, aucun métal ; un triangle ne se fige que si aucun de ses sommets ne sert à un triangle resté éclairé, sinon le raccord se voit (écart de 35 à 75). La branche coûte 0 à 2 % là où rien n'est figé : remesuré à l'étape B sur les façades ordinaires, 1 % environ au pire. Réservée, comme T743, aux salles que le soleil n'atteint pas.
+- **Avec la piste 1**, Edenne plein cadre passe sous la vue éteinte (×0,78 contre ×0,84) ; à 10 m il reste ×1,16 à ×1,18 sur l'éteinte.
+- **Pistes 1 et 2 bis ensemble** : ×0,63 plein cadre et ×0,83 à ×0,86 à 10 m chez Edenne (tuiles), écart d'image de la piste 1 seule. Pistes 1 et 2 : ×0,70 et ×0,93.
+- **À x2** (trois fois plus de temps par image, les pixels y pèsent davantage ; Edenne, tuiles, un seul passage de 3 tours) : piste 1 ×0,73 plein cadre, ×0,96 à 10 m, ×0,90 à 45°, écart max 5 (13 en vue rasante) ; piste 2 ×0,96, ×0,97, ×0,98 ; piste 2 bis ×0,91, ×0,93, ×0,94 ; pistes 1 et 2 ×0,68, ×0,92, ×0,90. La piste 1 y gagne plein cadre, **la piste 2 y perd plus de la moitié de son gain** : c'était surtout le poids des sommets en logiciel.
+- **La piste 2 allège la vue éteinte autant que la vue allumée** : elle baisse l'image entière, pas le surcoût de la HD. Le rectangle opaque de la façade doit être prouvé par rue (les 6 pixels) ; `zones/ecran.ts` porte déjà ce genre de règle pour les places.
+- **Paquets** : aucune piste retenue ne demande d'en rebâtir un.
+- **Pas vérifié** : iPhone, nuit, paquets photo et personnes chargés, Théma en plein cadre, coût du test de visibilité par image, trafic d'indices de la piste 2 bis.
+
+## Salle figée sans métier (T767, étape B, 29 déc.)
+La piste 1, livrée. Une devanture sans métier (Edenne, Théma, une boutique à part, toute future boutique seule) garde un seul maillage ; à l'arrivée, `figerDedans` (`zones/pres-lumiere.ts`) calcule la lumière de sa salle par sommet, comme T743, et l'écrit dans `aFen` : gain en `xyz`, drapeau `FIGE` (−9) en `w`. Dans la matière commune (`decor/fenetres-nuit.ts`, `SORTIE_FIGEE`), un pixel figé rend `atlas × gain + voile` et sort avant masque, reflets et lumières. **Rien à régler, aucun paquet refait**, ni maillage, ni appel, ni programme, ni attribut de plus.
+
+- **Ce qui se fige** (`FIGER`, `aFiger`) : à plus de 0,3 m derrière la façade, dos au soleil, sans métal, **rugosité d'au moins 160/255** sur tout le rectangle d'atlas, sans carte répétée, et aucun sommet commun avec un triangle resté éclairé. Edenne 1 806 triangles sur 4 334, Théma 1 302 sur 5 828. Dehors, glace, laiton et salle au soleil restent éclairés. Les boutiques d'un métier (Paulo, Land&Donkeys, Roi) n'y passent pas.
+- **Pourquoi 160 et non 128** : les objets satinés pendus de Théma (rugosité 150 environ) montraient 13 sur 255 en vue rasante, un peu plus saturés à l'agrandissement ×4. Ils restent éclairés.
+- **Condition, comme T743** : la lumière est celle de l'arrivée ; un monde qui la change ferme les lieux. Le Grand Prix la change sans fermer : pas de devanture HD, avec ou sans métier, dans ses cinq lieux.
+
+Écart avant / après, même page, 844 × 390 à x2, nuages arrêtés, moyenne puis maximum sur 255. Avec les paquets photo et personnes (« actif » tous deux), passants cachés pour la mesure : ils bougent d'une image à l'autre et le témoin sans changement varie autant (jusqu'à 239) ; cachés, le témoin est à 0.
+
+| Boutique, paquets | Face, 3 m | 45° | Rasante, autre côté | Près, 1,2 m (deux poses) | 10 m |
+|---|---|---|---|---|---|
+| Edenne, sans | 0,29 ; 3 | 0,13 ; 3 | 0,13 ; 7 | 0,32 ; 3 | 0,07 ; 3 |
+| Edenne, avec | 0,34 ; 3 | 0,15 ; 3 | 0,13 ; 9 | 0,32 ; 3 | 0,09 ; 3 |
+| Théma, sans | 0,21 ; 3 | 0,09 ; 8 | 0,06 ; 4 | 0,28 ; 3 | 0,10 ; 3 |
+| Théma, avec | 0,25 ; 3 | 0,10 ; 8 | 0,08 ; 6 | 0,28 ; 3 | 0,12 ; 3 |
+
+Temps d'image (x1, sans les paquets, 12 tours, deux passages, modes alternés dans la même page ; témoin ×0,98 à ×1,01). « Éteint » : toutes les devantures HD coupées à la même vue.
+
+| Vue | Après / avant, tuiles | Après / avant, logiciel | Surcoût sur l'éteint, tuiles | Surcoût, logiciel |
+|---|---|---|---|---|
+| Edenne, 3 m | **×0,84** | ×0,88 | ×1,25 à ×1,26 → **×1,04 à ×1,05** | ×1,38 à ×1,40 → ×1,21 à ×1,24 |
+| Edenne, 45° | ×0,93 à ×0,94 | ×0,94 à ×0,95 | ×1,32 à ×1,33 → ×1,24 | ×1,39 à ×1,41 → ×1,32 à ×1,33 |
+| Edenne, 10 m | ×0,97 | ×0,95 à ×0,96 | ×1,23 à ×1,25 → ×1,19 à ×1,20 | ×1,25 à ×1,26 → ×1,19 à ×1,21 |
+| Théma, 3 m | **×0,87** | ×0,91 à ×0,92 | ×1,20 à ×1,23 → **×1,05 à ×1,07** | ×1,45 à ×1,46 → ×1,33 |
+| Théma, 45° | ×0,94 à ×0,95 | ×0,94 à ×0,95 | ×1,24 → ×1,17 à ×1,18 | ×1,28 à ×1,30 → ×1,21 à ×1,23 |
+| Théma, 10 m | ×0,96 | ×0,95 | ×1,28 à ×1,29 → ×1,22 à ×1,23 | ×1,32 → ×1,25 à ×1,26 |
+
+- **Moins que le prototype** (×0,78 à ×0,80 chez Edenne) : seuil relevé et version du jeu différente ; la part de chacun n'est pas isolée. **À 10 m et de biais il reste 17 à 24 % de surcoût** : c'est le dehors éclairé, qu'on ne fige pas parce que cela se voit.
+- **Façades ordinaires**, sans devanture HD, avec et sans la branche, deux passages (16 et 24 tours) : place ×0,991 à ×1,003 ; rue du Havre vue en rue ×0,998 à ×1,009 ; mur plein cadre ×1,000 à ×1,009 en logiciel et, le pire cas, **×1,006 à ×1,014 en tuiles** (quatre relevés, moyenne ×1,009) ; témoin ×0,990 à ×1,006 ; image identique (écart 0). Environ 1 % au pire, à peine au-dessus du bruit : pas de programme à part.
+- **Programmes** 124 avant et après (143 avec les paquets), appels identiques à chaque vue. Page 4 586,60 → 4 589,08 ko.
+- **Piste 2** (B1142, pas construite) : objets entiers hors de vue ou derrière la façade, écart d'image nul, petit gain.
+- **Pas vérifié** : iPhone, nuit et Noël en jeu, temps d'image avec les paquets.
 
 ## Décisions du propriétaire (29 déc.)
 - **En ligne** : les trois boutiques du pilote sont publiées telles quelles, malgré le coût mesuré ci-dessus (« Oui pour la mise en ligne de ces trois boutiques »).
@@ -237,7 +315,7 @@ Un intérieur demandé par le propriétaire pour une adresse précise, différen
 
 **Règle (propriétaire, 29 déc.) : « à chaque fois ».** Au-delà de 12 m, une boutique qui a une devanture HD montre une photo de cette HD, faite par l'outil. On ne la dessine ni ne la retouche plus à la main : on change la HD, puis on relance. L'enseigne, le relief et les affiches du dehors restent ceux du constructeur du lieu.
 
-**Quand ça ne tient pas (propriétaire, 29 déc.) : on baisse le détail de la photo, jamais le budget.** Ni octet, ni triangle, ni texture de plus pour le lieu ; les couleurs passent d'abord, le nom reste aussi net. L'outil garde la densité la plus fine qui tient. La HD, elle, ne perd rien.
+**Quand ça ne tient pas (propriétaire, 29 déc.) : on baisse le détail de la photo, jamais le budget.** Ni octet, ni triangle, ni texture de plus pour le lieu ; les couleurs passent d'abord, le nom reste aussi net. La HD, elle, ne perd rien.
 
 **Commande.** `python3 tools/lieux/lieu.py <lieu> --pres` (`git fetch origin` d'abord : la version monte toute seule si le paquet est en ligne) ; tout un métier : `--metier`, plus haut. Aucun chemin n'écrit une HD sans son image : rebâti entier, `--annexes` et `--refaire-a-part` passent par la même étape. L'outil (`tools/lieux/commun/simple_pres.py`, après la coupe) relit les paquets HD livrés, sans y toucher :
 
@@ -245,7 +323,14 @@ Un intérieur demandé par le propriétaire pour une adresse précise, différen
 2. rangée en morceaux dans les trous de la feuille `boutiques` du lieu ; les cartes dessinées à la main, leurs rampes et l'huisserie de porte s'en vont ; les joues des baies ont leur propre photo, prise de biais, là où on les voit ; les affiches collées sur la glace sont dans la photo (B1129) ; sol et plafond des baies prennent la teinte du bord de la photo, le relief peint du dehors celle de la HD, et sa normale regarde la rue comme elle ;
 3. l'enseigne peinte est refaite d'après la HD, aux mêmes texels, si elle ne sert qu'à cette boutique ;
 4. au soleil (B1087), les photos passent d'elles-mêmes dans la maille à l'ombre, dos tourné ;
-5. si le paquet pèse plus qu'avant, il recommence moins fin, de 42 à 28 texels par mètre, par pas de 5 %, puis écrit `ATTENTION`.
+5. si le lieu pèse plus que sans ses photos, il recommence moins fin, toujours depuis 42 texels par mètre, par pas de 5 % jusqu'à 28, puis trois fois à mi-chemin entre le dernier essai trop lourd et le premier qui tient ; à 28 et encore trop lourd, il écrit `ATTENTION`. Le poids ne baisse pas tout à fait régulièrement avec la densité : c'est la meilleure des densités essayées, pas la meilleure possible.
+
+**Refaire ne dépend que du lieu bâti et de la HD du moment (B1161, B1162)**, jamais du nombre de fois.
+
+- **Source** : `tools/lieux/<lieu>/avant-photos.zon` (à commiter, avec le paquet) garde le lieu d'avant ses photos : son document, et les seuls morceaux que les photos changent (`boutiques`, feuilles cédées, maillages touchés). Le reste est lu dans le paquet livré ; l'ensemble est vérifié par son empreinte. 290 633 octets pour `havre`, 277 356 pour `amsterdam`, 404 861 pour `vignon`, 322 497 pour `malesherbes`, soit 1,30 Mo contre 7,1 pour quatre paquets entiers. Rien n'en part vers le joueur.
+- **`--pres` et `--metier`** en repartent et ne la changent pas. **Un bâti entier et `--annexes`** écrivent un lieu sans photo, qui devient la source : rien à faire à la main. Si le paquet et sa source ne vont pas ensemble (l'un repris de Git sans l'autre, paquet retouché), l'outil s'arrête sans rien écrire et dit quoi faire.
+- **Référence** : le poids de ce lieu-là, coupé et sans photo (`avant` de `simple.json` : octets, triangles, texture décodée). Un immeuble ou une boutique de plus compte des deux côtés ; 32 octets sont laissés au numéro de version, qui change la taille du paquet sans rien changer au lieu.
+- **Essais** (`t758`) : l'état commité partout, GitHub compris ; l'outil relancé (deux fois la même HD ; une HD, une autre, la première) seulement où numpy est.
 
 `tools/lieux/<lieu>/simple.json` (à commiter) garde l'empreinte de chaque paquet HD photographié : `client/test/t758-devantures-simples.test.mjs` tombe dès qu'une HD change sans que sa devanture simple suive. `pres_coupe.cede` (facultatif) nomme une ou plusieurs feuilles à trous du même paquet, resserrées pour donner leurs rangées à `boutiques`, et dont les coins que rien ne lit sont aplatis pour gagner des octets : pas un texel de plus. Une feuille de sol du voisin (`repli-sol`, `loin-<lieu>-sol`) garde sa taille et chaque texel lu, à 8 texels près ; le reste répète son voisin et ne rend que des octets. **Refusé** si une annexe en place du lieu lit cette feuille (cas de `vignon`), ou si la fiche d'un autre lieu la prend ou la compare place par place (`facades`, `atlas_ici` : `fiches.prises`) : `facade` ne se cède ni à `amsterdam` ni à `havre`. `magasins`, `eglise` et `monuments` peuvent l'être : aucun autre lieu ne les lit avec d'autres places que les leurs.
 
@@ -253,16 +338,16 @@ Un intérieur demandé par le propriétaire pour une adresse précise, différen
 
 | Boutique | De face, avant → après | À 45°, avant → après | Densité | Paquet du lieu : octets, triangles |
 |---|---|---|---|---|
-| Théma | 22,7 → 12,6 | 14,9 → 12,8 | 38,9 texels/m | `havre` v24 : 2 014 172 (−3 536 sur la v22), 64 843 (−276) |
+| Théma | 22,7 → 12,6 | 14,9 → 12,8 | 38,9 texels/m | `havre` v25 : 2 014 092 (−3 616 sur le lieu bâti), 64 843 (−276) |
 | Edenne | 16,5 → 9,2 | 15,6 → 11,8 | 38,9 | même paquet |
 | Paulo, rue du Havre | 19,0 → 9,5 | 22,6 → 17,6 | 38,9 | même paquet |
-| Land&Donkeys | 21,8 → 11,2 | 13,5 → 12,4 | 39,9 | `amsterdam` v15 : 1 617 128 (−1 320), 46 680 (−32) |
-| Le Roi du Pot-au-Feu | 24,1 → 11,1 | 10,7 → 7,7 | 32,5 | `vignon` v16 : 1 639 376 (−1 532), 55 900 (−68) |
-| Paulo, bd Malesherbes | 11,3 → 6,5 | 12,1 → 9,4 | 37,6 | `malesherbes` v14 : 1 839 600 (−4 344), 43 524 (−13) |
+| Land&Donkeys | 21,8 → 11,2 | 13,5 → 12,4 | 40,4 | `amsterdam` v16 : 1 617 612 (−836), 46 680 (−32) |
+| Le Roi du Pot-au-Feu | 24,1 → 11,1 | 10,7 → 7,7 | 34,2 | `vignon` v17 : 1 640 328 (−580), 55 900 (−68) |
+| Paulo, bd Malesherbes | 11,3 → 6,5 | 12,1 → 9,4 | 37,6 | `malesherbes` v15 : 1 839 668 (−4 276), 43 524 (−13) |
 
-Land&Donkeys remesuré nuages arrêtés après la reprise de sa feuille (`facade` rendue) : à 42,0 texels/m, dans les mêmes conditions, 11,2 et 12,4 aussi. Textures décodées : 13 312 octets de moins (`havre`), 16 384 de moins (`malesherbes`), autant qu'avant ailleurs. Appels de la vue, devanture simple, mêmes poses au Roi du Pot-au-Feu : 14, 16, 16, 15 avant comme après. Voisins : leurs feuilles sont encodées une fois de plus, de 0,9 à 2,4 sur 255 d'écart moyen, 21 au pire.
+ΔE mesurés à la première livraison. Refaites depuis le lieu bâti, les six devantures donnent le même écart qu'elle, à 0,4 près au plus (mêmes poses, même cadre pour les deux, un peu plus large que celui du tableau). Textures décodées : 13 312 octets de moins (`havre`), 16 384 de moins (`malesherbes`), autant qu'avant ailleurs. Appels de la vue, devanture simple, mêmes poses au Roi du Pot-au-Feu : 14, 16, 16, 15 avant comme après. Voisins : la feuille `boutiques` est encodée une seule fois de plus que le lieu bâti, quel que soit le nombre de reprises : sur les texels que lisent les autres boutiques, 3,4 à 4,4 sur 255 d'écart moyen au canal le plus touché, 62 au pire.
 
-**Limites.** La photo est plate : de biais à 45°, étagères et lampes glissent encore à l'échange. La glace simple garde ses propres reflets. Sur l'enseigne, la moulure qui passe devant en vue de rue est ôtée et le reste du bandeau prend la teinte de sa toile : l'accent de THÉMA, qui déborde de la carte, y est rogné. « VIENNOISERIE » et « SALON DE THÉ » du store de Malesherbes n'existent qu'en HD. Une seule densité par lieu.
+**Limites.** La photo est plate : de biais à 45°, étagères et lampes glissent encore à l'échange. La glace simple garde ses propres reflets. Sur l'enseigne, la moulure qui passe devant en vue de rue est ôtée le fond du nom et le reste du bandeau prennent la même teinte, celle de sa toile (les nuances de la toile dessinaient un cadre clair autour de LAND&DONKEYS) : l'accent de THÉMA, qui déborde de la carte, y est rogné. « VIENNOISERIE » et « SALON DE THÉ » du store de Malesherbes n'existent qu'en HD. Une seule densité par lieu.
 
 **La nuit** : aucune boutique de ces lieux n'est dessinée, ni simple ni HD : tous les lieux sont fermés (`client/src/jeu/zones.ts`, `toutFermer`). Il n'y a donc pas d'échange de nuit.
 
@@ -275,7 +360,7 @@ En ligne depuis la PR #322 (29 déc.). Relue à froid après la fusion : rien à
 | T750 | Dehors du restaurant redessiné d'après photo (`builder-devanture`) ; relu, teintes et enseigne accordées à la devanture simple (B1108) | quand un second restaurant est fait |
 | B1107 | Intérieur à part pour un restaurant : `metier_restaurant.py` n'expose pas encore `MATIERES`, `COULEURS` et `peindre(A)`, les étapes ci-dessus ne valent que pour la boulangerie | à faire avant la première demande |
 | B1114 | Joue du store des deux Paulo : même entaille que celle fermée au Roi du Pot-au-Feu (B1108), lue dans la recette, pas photographiée | avec la prochaine reprise d'un Paulo |
-| B1141 | Une vue du voisin (`voisin.raccorder`) qui apporte une maille lisant une feuille du même nom que celle d'ici la dessine sur la feuille d'ici, sans comparer les places : juste tant que les deux feuilles sont pareilles. `fiches.prises` ne garde que `facade` ; aucun cas faux trouvé dans les feuilles cédées | si un lieu cède une feuille dont un voisin a l'homonyme |
+| B1164 | Une vue du voisin (`voisin.raccorder`) qui apporte une maille lisant une feuille du même nom que celle d'ici la dessine sur la feuille d'ici, sans comparer les places : juste tant que les deux feuilles sont pareilles. `fiches.prises` ne garde que `facade` ; aucun cas faux trouvé dans les feuilles cédées | si un lieu cède une feuille dont un voisin a l'homonyme |
 | B1087 | Façade au soleil : vu et corrigé dans le paquet de l'adresse (T745) ; reste la marque « au soleil » pour les gradins et les baguettes | avant une seconde boulangerie au soleil |
 | B1102 | Land&Donkeys : d'après des vues de rue d'octobre 2026, le vrai commerce est la devanture noire voisine (s 362 à 371) ; la bleu clair (s 374 à 382) en est un autre. Dessin du jeu gardé | décision du propriétaire |
 | B1086 | Les murs de `havre-volumes2` passent devant la toile peinte : réglé pour Théma, Edenne et Paulo (T758) ; autres boutiques de la rue non regardées | gain visible même sans HD |

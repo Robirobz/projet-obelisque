@@ -9441,6 +9441,16 @@ Demande du propriétaire : que l'échange à 12 m se voie moins, sans alourdir l
 - **Automatique** : `lieu.py --metier <métier>` ; une version en ligne dont le paquet change monte seule, en `--pres` aussi (ferme B1106). Essais `t749` (dernier) et `t758` : ce dernier tombe si seul le paquet du métier change, si le paquet du lieu est l'ancien, si une joue manque (les trois cassés exprès).
 - **Nuit** : tous les lieux sont fermés la nuit, aucune boutique n'est dessinée ; pas de photo possible.
 
+**Reprise après la relecture (B1161, B1162, B1163), 29 déc.** Règle et format : `devantures-hd.md`, même section.
+
+- **B1161** : refaire repartait du paquet livré, donc d'une feuille déjà encodée et de densités déjà baissées. `commun/avant_photos.py` garde le lieu d'avant ses photos (`avant-photos.zon`, 1,30 Mo pour les quatre), repris des paquets d'avant T758 dans l'historique (`havre` v22, `amsterdam` v14, `vignon` v15, `malesherbes` v13). Essai t758 : deux reprises à HD égale, et HD A, B, A, rendent les mêmes octets ; rouges sur les outils d'avant, verts sur ceux-ci.
+- **B1162** : la référence est ce lieu-là, coupé et sans photo ; la recherche part de 42 à chaque fois, et finit par trois essais à mi-chemin (`vignon` 32,5 → 34,2 texels/m, `amsterdam` 39,9 → 40,4). Le numéro de version, qui change la taille de 4 à 8 octets, est posé après coup.
+- **B1163** : t758 ne fige plus de poids. Il refait en Node le lieu sans photo et compare. Vu : un immeuble de 6 305 triangles ajouté à `amsterdam` le laisse vert (l'ancien tombait), 3 000 octets de plus dans la feuille le font tomber.
+- **Bâti entier** essayé sur une copie de `vignon` avec ses relevés : `--pres`, `--annexes`, bâti entier, `--pres` ; le bâti entier rend le paquet livré, au numéro de version près, et refait sa source. Les trois autres lieux : relevés absents, seule l'étape des photos a tourné depuis un lieu sans photo.
+- **Cadre clair autour de LAND&DONKEYS** : les nuances de la toile HD étaient dans la carte du nom, le reste du bandeau est uni ; la carte prend le ton de la toile, les lettres ne bougent pas.
+- **Piège du cache, vu sur la planche avant toute mise en ligne** : la vue gardée d'une boutique servait au nom d'une autre, et à `havre`, seul lieu à trois boutiques, THÉMA perdait son nom et EDENNE s'appelait « Paulo ». Aucun essai ne le voyait ; t758 compare maintenant chaque nom peint à celui de sa HD (rouge sur ce paquet, vert après).
+- **Temps** : les vues de la HD et les trous de la feuille sont gardés d'un essai à l'autre ; `vignon`, huit essais, 27 s au lieu de 98 pour six.
+
 Au passage sur `main` (29 déc.), l'essai t553 prenait pour un nom un morceau de la photo du dedans de Paulo (rue du Havre, 61 cm derrière la glace, large comme un bandeau) et le disait caché par le mobilier. `noms` ne garde que ce qui est sur la façade ou devant : un rectangle écarté sur 204 dans les cinq lieux, et un écran posé devant un vrai nom fait toujours tomber l'essai. Les agents de l'intérieur et de la devanture HD lancent désormais aussi les essais `commerces`.
 
 ## T761 — carte « Retour à Paris » (29 déc., branche `claude/epic-carson-ct45j9-t761`)
@@ -9633,6 +9643,43 @@ Paquet v17 ; détail et mesures : `docs/lieux/fayette.md`, dernière section.
 - **Essais :** `gp-b1144.test.ts` (B1141) : tour aspiré à la limite accepté, rouge sur l'ancienne borne (`vitesse`) ; forgé sous 59 s le long de la corde refusé.
 - **Déploiement :** le serveur doit être redéployé. **Non fait :** vitest entier, essais navigateur.
 
+## T767 : le surcoût des devantures HD, étape A, diagnostic (29 déc.)
+
+Propriétaire : « essayons de voir si on peut réduire ce coût de 36 %. Je préfère assumer ce coût plutôt que de perdre en qualité visible. » Aucun code du jeu changé ; tableaux dans `docs/lieux/devantures-hd.md`, « Où part le temps ».
+
+- **Méthode** : sonde jetable (hors dépôt), modes alternés dans la même page, 4 à 6 tours, deux ou trois passages selon le mode ; second mode « tuiles » (profondeur finale remplie d'avance) pour écarter les gains propres au rendu logiciel ; requêtes d'occlusion pour les objets dessinés sans un pixel visible ; écart d'image pixel à pixel sur 6 vues (3 m, 45° des deux côtés, 10 m, 11,5 m, caméra du jeu).
+- **Résultat** : les 36 % de Paulo sont l'ordre de dessin en logiciel (×0,98 à ×1,00 en mode tuiles). Restent la salle éclairée d'Edenne et Théma, et 90 % des appels dessinés pour rien en plein cadre.
+- **À garder** : salle figée dans le même maillage (×0,78 à ×0,80 plein cadre, ×0,73 à x2, écart max 5, 13 sur 0,011 % des pixels en vue rasante) ; ensuite, objets entiers hors champ ou derrière la façade (×0,89 à ×0,91, mais ×0,96 à x2, image identique).
+- **Écartés** : dehors figé (le reflet rasant se voit), glace (rien d'inutile), ordre de dessin (gain du logiciel seul).
+- **Pièges** : figer un triangle dont un sommet sert à un triangle éclairé montre un raccord (35 à 75 sur 255) ; trier les triangles d'une rue par case change les égalités de profondeur (288 pixels sur la vue en enfilade) : garder leur ordre d'origine ; un rectangle de façade trop large perce une rue (6 pixels).
+- **Pas vérifié** : iPhone, nuit, paquets photo et personnes, Théma en plein cadre, coût du test de visibilité par image.
+
+### T767, étape B : salle figée d'Edenne et Théma (29 déc.)
+
+- **Fait** : `aFiger` et `figerDedans` (`zones/pres-lumiere.ts`), appel dans `chantierPres` (`zones/zones.ts`), sortie anticipée `SORTIE_FIGEE` (`decor/fenetres-nuit.ts`). Automatique pour toute devanture sans métier. Tableaux : `docs/lieux/devantures-hd.md`, « Salle figée sans métier ».
+- **Choix** : branche dans la matière commune (environ 1 % au pire sur les façades ordinaires, un mur plein cadre, ×1,006 à ×1,014 ; image identique) et non un programme à part ; seuil de rugosité 160 après 13/255 vus sur les objets satinés de Théma en vue rasante.
+- **Piège de mesure** : avec le paquet personnes, les passants bougent d'une image à l'autre (jusqu'à 239 sur 255 sans rien changer) ; les cacher par `layers` et exiger un témoin à 0.
+- **Essai** `t767-salle-figee.test.mjs` (12 cas, vrais paquets par le vrai moteur) : rouge sans l'appel, sans la sortie, ou sans le seuil de profondeur.
+- **Non fait** : `ab`, `perf`, `regression`, `multi`, vitest entier, iPhone, nuit et Noël en jeu, temps d'image avec les paquets.
+## T768 : essais les plus longs découpés (29 déc.)
+
+**Où allait le temps** (profil V8, machine locale à 4 cœurs) : presque tout en simulation. Gaspillages dans les bancs :
+- `vi.mock` de `jeu/monde` rendait un `Proxy` autour du module, traversé à chaque lecture : `module-souple.ts` met l'attrape-tout au bout de la chaîne de prototypes. Local, sans découpage : `t401` 79,9 s puis 35,4, `t413` 52,8 puis 30,2, `t400` 26,3 puis 15,7, `camion-porte` 68,4 puis 44,6.
+- 33 fichiers rejouaient les 3 essais de `main-tenue.test.ts`, d'où ils importaient `chargerPaquet` : maintenant `banc-tenue.ts`.
+- `t573` cherchait les solides proches parmi tous (`solides-pres.mjs`) ; `t1084` et `b1091` recalculaient les mêmes places et bords (mémoire par lieu).
+
+**Découpage** (durées locales avant, puis par morceau, en s) : `la-haut` 107,4 : 5,9, 34,7, 20, 19,4 ; `t352` 139,6 : 35,7, 44 ; `t573` 133,3 : 49,8, 38,4 ; `t423` 103,4 : 59,8, 47,8 ; `t550-portes` 135,6 : 27,1, 49,6, 57,9 ; `t1084` 143,1 : 66,5, 23,5, 35,5 ; `b1091` 161,7 : 29,9, 34,2, 33,6 ; `lieu` 133,8 : 32,7, 28,4, 52,7, 45 ; `gp` 84,6 : 34,7, 51,9 ; `file-joueur` 59,8 : 40,1, 20,3 ; `t652` 62,1 : 38,2, 20,3 ; `alloc-nuit` 61,7 : 21,4, 42,3 ; `t245-corps` 70 : 36,9, 30,9 ; `t311` 74,2 : 57,7, 27,1. Coûtent plus en total qu'avant : `lieu` (158,8 : la préparation de quatre lieux est refaite), `t423`, `gp`, `t311`, `alloc-nuit`. Les 22 fichiers d'origine mesurés : 1846 s puis 1516.
+
+**Mêmes résultats.** Empreinte de chaque valeur reçue et attendue, et, pour les bancs à monde factice, de tout son état après chaque essai, avant et après, sur les fichiers touchés. Identiques, sauf explication vérifiée :
+- hasard ou mesure de mémoire, qui change aussi d'un passage à l'autre sans T768 : `camera.uuid`, `scene.uuid`, un essai de `t241-alloc`, `t398` et `t437-yeux` ;
+- état hérité des essais précédents du fichier (`t352` graine 1, `t550` T625, `t652` à 14 m/s, festival, groupes de `t311`, un essai de `t262`) : lancé seul sur l'ancien code, l'essai donne la même empreinte ;
+- `t423` et `file-joueur`, qui partagent une liste : avec une seule part, même empreinte que l'ancien.
+
+**Aucun essai perdu** (`vitest list --no-static-parse`, sur le même `main`) : 5013 noms distincts avant et après, 550 fichiers puis 571, 5113 exécutions puis 5016 (99 répétitions de `main-tenue` en moins, 2 noms en double pour les listes partagées).
+**Mutations** (essais rouges avant, puis par morceau) : sortie de bassin coupée (`walker.ts`) 10, puis 4 + 1 + 5 ; pilote sans gaz (`gp-pilote.ts`) 4, puis 3 + 1 ; la file n'expire jamais (`file-crepes.ts`) 2, puis 2 + 1 (l'essai partagé rougit dans ses deux parts) ; barrières sans frein (`portes.ts`) 2, puis 2 + 0 + 0 (les deux morceaux de traversée n'y étaient pas sensibles avant non plus).
+**Sélection** : 1379 fichiers changés un à un ; chaque morceau est retenu partout où l'original l'était, sauf `gp-tours` pour ce que la course ne lit pas (paquets des lieux) et `alloc-nuit` pour le décor du festival, que garde `alloc-festival`.
+**Prévu, non mesuré sur GitHub** : plus long lot d'un passage entier 215 s puis 199 ; sur les 40 dernières PR rejouées, 14 trient et leur plus long lot médian passe de 214 à 112 s (137 au plus), hors installation.
+**Mesuré sur GitHub** (passage 52537429702, 571 fichiers verts) : 5792 s, contre 6107 et 6260 sur deux passages de `main` (52522206645, 52532353771) où les fichiers non touchés allaient à la même vitesse (écart d'environ 1 %) ; les fichiers touchés passent de 2982 et 3068 s à 2635. Un troisième passage (52524678384) avait des machines 19 % plus rapides : comparer deux passages sans cette correction ne veut rien dire. Plus long lot, installation comprise : 270 s, contre 284 et 337 sur 52524678384 et 52532353771. La baisse de 5604 à 5163 s prévue plus haut mêlait des mesures de passages différents.
 ## B1160 — signe « ASPIRATION » et aspiration dans l'essai en ligne (29 déc)
 
 - Signe : `client/src/jeu/gp-aspi.ts` (hystérésis 0,3 / 0,1, attentes 0,25 s et 1,2 s). Simulation 8 voitures, 200 s : part brute 540 changements, signe 209, 553 s allumé. Réglages mesurés (changements, secondes allumé) : 0,15/0,8 : 280, 517 ; 0,25/0,8 : 267, 487 ; 0,25/1,2 : 209, 553 (retenu) ; 0,3/1,5 : 175, 594.
