@@ -1674,3 +1674,12 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 |---|---|---|---|---|
 | B1091 | (B1084) A body outside a basin can always leave: wedged between rim and hedge it slides along them, a hollow between basin boxes counts as water, a ride that bounced for ever stays down after 3 bounces. On foot, all rides, after a fall, a jump, leaving a car; six zones (`b1091-bassins`). Limits: passes 0.2 m from the water at the tightest, a ride's nose may enter the hedge there. Not verified: iPhone, rendering tests, `multi` | done |
 | B1082 | (B1081) `maubeuge3` v14: boulevard de Magenta open and planted from the City survey, four rows, about 110 m each way; north-bank signals, posts, blank panel, bollards, bike stands. 36 calls (same), 46,001 → 49,368 triangles. `maubeuge4` v11 follows. Left: generic fronts beyond the frame; posts placed within 1.5 m. Not checked: night, frame time, iPhone | done |
+
+## Lieux de la rue de Maubeuge, fermés le 29 déc. (fusionnés, relus avec T710)
+
+| T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | done | builder-visual | T710 |
+| T652 | `peletier` v10, in play, linked to `fayette` and `maubeuge1` (`peletier.md`) | done | builder-visual | T710 |
+| T653 | `maubeuge1` v8, in play; left: B1025 (`maubeuge1.md`) | done | builder-visual | T710 |
+| T654 | `maubeuge2` v8, in play, linked to `maubeuge1` and `maubeuge3` (`maubeuge2.md`) | done | builder-visual | T710 |
+| T655 | `maubeuge3` v8, in play, linked to `maubeuge2` and `maubeuge4` (`maubeuge3.md`) | done | builder-visual | T710 |
+| T656 | `maubeuge4` v5, in play, up to the viaduct (`maubeuge4.md`) | done | builder-visual | T710 |
