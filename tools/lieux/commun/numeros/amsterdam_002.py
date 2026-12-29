@@ -1,13 +1,13 @@
 """2, rue d'Amsterdam, angle 106, rue Saint-Lazare (lieux `havre` et `amsterdam`, T776). `qui_est_la.py` : l’enseigne reste (OpenStreetMap du 14 déc. 2026).
 Vu sur les photos Panoramax du 15 oct. 2026, regardées seulement. Jeu : « BURGER KINQ » (table des marques) ; lettres, emblème et affiches à nous.
-Deux faces d'une même enseigne : `marquis` rue Saint-Lazare (11 m, l'angle à gauche), `am-marquisam` rue d'Amsterdam (6,2 m, l'angle à droite).
+Une même enseigne : `marquis` rue Saint-Lazare (11 m, l'angle à gauche), `marquisangle` le pan coupé et `marquisretour` le bout de la rue d'Amsterdam (2,8 et 4 m, ajoutées), `am-marquisam` rue d'Amsterdam (6,2 m).
 
 Saint-Lazare (`marquis`)
   police : « BURGER KINQ. » capitales très grasses et rondes, blanc chaud, au milieu du panneau brun au-dessus de l'entrée
   couleurs : panneaux et menuiseries brun chocolat sourd, piles de pierre crème, pain orange, affiches rouges
   forme en gros : trois baies entre de larges piles de pierre : vitrine à affiche, entrée vitrée sous le nom, vitrine
   enseigne sur la rue : aucune sur cette face
-  signes distinctifs : le grand emblème en pain rond sur un panneau brun près de l'angle, l'affiche de burgers collée sur la glace
+  signes distinctifs : l'affiche de burgers collée sur la glace ; au pan coupé, la porte et le grand emblème en pain rond sur un panneau brun
 
 Amsterdam (`am-marquisam`)
   police : la même, « BURGER KINQ. » ; « Click & collect » et « Vente à emporter » en blanc à empattements
@@ -21,7 +21,10 @@ import boutiques as BO
 from devantures_outils import Panneau, aplat, uni
 from enseignes_rue import ecrire, glyphe, large
 
-LIEU = {'havre': ('marquis',), 'amsterdam': ('am-marquisam',)}
+LIEU = {'havre': ('marquis', 'marquisangle', 'marquisretour'), 'amsterdam': ('am-marquisam',)}
+# le pan coupé de l'angle (2,8 m) et les 4 m de la rue d'Amsterdam qui le suivent (un front de `havre`, au-delà du cadre d'`amsterdam`) : boutiques ajoutées, sans toucher à la fiche
+LIGNES = {'marquisangle': dict(place=[[27.63, 157.85], 2.8], metier='grill', rang='T'),
+          'marquisretour': dict(place=[[26.96, 160.95], 4.0], metier='grill', rang='T')}
 
 BRUN, PIERRE, CREME, BLANC = (62, 46, 44), (216, 202, 176), (246, 236, 216), (236, 234, 230)
 ORANGE, ROUGE, GRENAT, BOIS, TRAIT = (232, 142, 40), (190, 34, 36), (120, 38, 40), (162, 116, 72), (92, 60, 36)
@@ -65,37 +68,33 @@ def embleme(l, h, px, fond):
 
 
 def enseigne(l, h):
-    t = Panneau(l, h, 96, BRUN); cap = min(h * 0.54, l * 0.13)
-    gras(t, l / 2, h / 2 - cap / 2, cap, 'BURGER KINQ.', CREME, l * 0.86)
+    t = Panneau(l, h, 84, BRUN); cap = min(h * 0.54, l * 0.13)
+    gras(t, l / 2, h / 2 - cap / 2, cap, 'BURGER KINQ.', CREME, l * 0.9)
     return t.fini()
 
 
 def images():
     r = {'amsterdam002-' + n: uni(c) for n, c in (('brun', BRUN), ('pierre', PIERRE), ('ombre', (178, 164, 142)))}
-    r['amsterdam002-nom-sl'] = enseigne(4.0, 0.7); r['amsterdam002-nom-am'] = enseigne(3.0, 0.7)
-    r['amsterdam002-rond'] = embleme(1.0, 0.9, 110, BRUN)
-    r['amsterdam002-patte'] = embleme(0.5, 0.5, 110, GRENAT)
-    a = Panneau(1.5, 1.8, 62, (244, 208, 144))                                        # l'affiche collée sur la glace, à nous
+    r['amsterdam002-nom'] = enseigne(3.0, 0.7)                                        # une seule image pour les deux faces
+    r['amsterdam002-rond'] = embleme(1.0, 0.9, 64, BRUN)                              # et une pour le grand emblème de l'angle et le petit d'Amsterdam
+    a = Panneau(1.5, 1.8, 34, (244, 208, 144))                                        # l'affiche collée sur la glace, à nous
     a.rect(0, 1.26, 1.5, 1.8, ROUGE); gras(a, 0.75, 1.55, 0.18, 'DOUBLE', CREME, 1.2); gras(a, 0.75, 1.32, 0.18, 'FROMAGE', CREME, 1.3)
     pain(a, 0.45, 0.55, 0.72, 0.62); pain(a, 1.02, 0.14, 0.82, 0.7); r['amsterdam002-affiche'] = a.fini()
-    k = Panneau(0.62, 2.43, 100, ROUGE)                                               # « Click & collect »
-    serif(k, 0.31, 2.08, 0.18, 'Click &', BLANC, 0.25, l=0.54); gras(k, 0.31, 1.84, 0.13, 'COLLECT', BLANC, 0.54, 0.22)
-    k.rect(0.3, 1.14, 0.54, 1.4, BLANC)
-    for i in range(12): k.rect(0.33 + 0.05 * (i % 4), 1.17 + 0.06 * (i // 4) + 0.02 * (i % 3), 0.36 + 0.05 * (i % 4), 1.2 + 0.06 * (i // 4) + 0.02 * (i % 3), GRENAT)
+    k = Panneau(0.62, 2.43, 56, ROUGE)                                                # « Click & collect »
+    serif(k, 0.31, 2.08, 0.2, 'Click &', BLANC, 0.28, l=0.56); gras(k, 0.31, 1.82, 0.15, 'COLLECT', BLANC, 0.56, 0.25)
+    k.rect(0.19, 1.14, 0.43, 1.4, BLANC)
+    for i in range(12): k.rect(0.22 + 0.05 * (i % 4), 1.17 + 0.06 * (i // 4) + 0.02 * (i % 3), 0.25 + 0.05 * (i % 4), 1.2 + 0.06 * (i // 4) + 0.02 * (i % 3), GRENAT)
     pain(k, 0.31, 0.3, 0.5, 0.46); r['amsterdam002-click'] = k.fini()
-    v = Panneau(0.72, 2.43, 100, GRENAT)
-    serif(v, 0.36, 2.06, 0.18, 'Vente à', BLANC, 0.25, l=0.64); serif(v, 0.36, 1.8, 0.18, 'emporter', BLANC, 0.25, l=0.66)
+    v = Panneau(0.72, 2.43, 56, GRENAT)
+    serif(v, 0.36, 2.04, 0.2, 'Vente à', BLANC, 0.28, l=0.66); serif(v, 0.36, 1.76, 0.2, 'emporter', BLANC, 0.28, l=0.68)
     v.rect(0.14, 1.41, 0.44, 1.5, BLANC); v.d.polygon([v.P(0.4, 1.6), v.P(0.6, 1.455), v.P(0.4, 1.31)], fill=BLANC); r['amsterdam002-vente'] = v.fini()
-    g = Panneau(0.68, 0.93, 100, BRUN)
-    serif(g, 0.34, 0.55, 0.16, 'VENTE À', BLANC, 0.22, 0.6); serif(g, 0.34, 0.24, 0.16, 'EMPORTER', BLANC, 0.22, 0.63); r['amsterdam002-guichet'] = g.fini()
-    f = Panneau(3.0, 2.43, 38, BOIS)                                                   # la frise de bois gravée : cadres, pains, flammes
-    for i in range(1, 4): f.rect(0.75 * i - 0.015, 0, 0.75 * i + 0.015, 2.4, TRAIT)
+    f = Panneau(3.0, 2.43, 20, BOIS)                                                   # la frise de bois gravée : cadres, pains, flammes
+    for i in range(1, 4): f.rect(0.75 * i - 0.025, 0, 0.75 * i + 0.025, 2.4, TRAIT)
     for i in range(4):
         for j in range(4):
             x, z = 0.375 + 0.75 * i, 0.3 + 0.6 * j
-            if (i + j) % 3 == 0: f.d.polygon([f.P(x - 0.2, z - 0.18), f.P(x - 0.1, z + 0.12), f.P(x, z - 0.02), f.P(x + 0.07, z + 0.23), f.P(x + 0.22, z - 0.18)], fill=TRAIT)
-            elif (i + j) % 3 == 1: f.d.pieslice([*f.P(x - 0.25, z + 0.2), *f.P(x + 0.25, z - 0.14)], 180, 360, fill=TRAIT); f.rect(x - 0.25, z - 0.15, x + 0.25, z - 0.07, TRAIT)
-            else: gras(f, x, z - 0.04, 0.14, 'BRAISE', TRAIT, 0.6, 0.2)
+            if (i + j) % 2 == 0: f.d.polygon([f.P(x - 0.2, z - 0.18), f.P(x - 0.1, z + 0.12), f.P(x, z - 0.02), f.P(x + 0.07, z + 0.23), f.P(x + 0.22, z - 0.18)], fill=TRAIT)
+            else: f.d.pieslice([*f.P(x - 0.25, z + 0.2), *f.P(x + 0.25, z - 0.14)], 180, 360, fill=TRAIT); f.rect(x - 0.25, z - 0.15, x + 0.25, z - 0.07, TRAIT)
     r['amsterdam002-frise'] = f.fini()
     return r
 
@@ -147,8 +146,9 @@ def saint_lazare(F, s0, s1, H):
     piece(F, 'marquis', X(A[0]), X(C[1]), ((X(A[0]), X(A[1])), (X(C[0]), X(C[1]))), 0.45, ZH)
     for a, b in ((0, A[0]), (A[1], B[0]), (B[1], C[0]), (C[1], 11.0)): pile(F, X(a), X(b), H)
     vitre(F, X(A[0]), X(A[1])); F.mur(X(1.0), X(2.5), 0.5, 2.3, 0.02, 'amsterdam002-affiche')
-    baie(F, X(A[0]), X(A[1]), H, None); F.mur(X(1.22), X(2.22), ZH - 0.02, ZH + 0.88, 0.16, 'amsterdam002-rond')
-    porte(F, X(B[0] + 0.9), X(B[1] - 0.9)); vitre(F, X(B[0]), X(B[0] + 0.9)); vitre(F, X(B[1] - 0.9), X(B[1])); baie(F, X(B[0]), X(B[1]), H, 'amsterdam002-nom-sl')
+    baie(F, X(A[0]), X(A[1]), H, None)
+    porte(F, X(B[0] + 0.9), X(B[1] - 0.9)); vitre(F, X(B[0]), X(B[0] + 0.9)); vitre(F, X(B[1] - 0.9), X(B[1])); baie(F, X(B[0]), X(B[1]), H, None)
+    F.mur(X(B[0] + 0.5), X(B[1] - 0.5), ZH, ZF, 0.115, 'amsterdam002-nom')
     vitre(F, X(C[0]), X(C[1])); baie(F, X(C[0]), X(C[1]), H, None)
 
 
@@ -159,15 +159,32 @@ def amsterdam(F, s0, s1, H):
     for a, b in ((0, A[0]), (A[1], B[0]), (B[1], 6.2)): pile(F, X(a), X(b), H)
     F.mur(X(A[0]), X(A[1]), 0.12, ZH, 0.02, 'amsterdam002-frise'); brun(F, X(A[0]), X(A[1]), 0.0, 0.12, 0.06)
     for x in (A[0], A[1] - 0.09): brun(F, X(x), X(x + 0.09), 0.12, ZH, 0.05)
-    baie(F, X(A[0]), X(A[1]), H, 'amsterdam002-nom-am')
+    baie(F, X(A[0]), X(A[1]), H, 'amsterdam002-nom')
     b0 = B[0]; F.mur(X(b0), X(b0 + 0.62), 0.12, ZH, 0.03, 'amsterdam002-click'); F.mur(X(b0 + 0.66), X(b0 + 1.38), 0.12, ZH, 0.04, 'amsterdam002-vente')
-    brun(F, X(b0), X(B[1]), 0.0, 0.12, 0.06); F.mur(X(b0 + 1.42), X(B[1]), 1.62, ZH, 0.05, 'amsterdam002-guichet')
+    brun(F, X(b0), X(B[1]), 0.0, 0.12, 0.06); brun(F, X(b0 + 1.42), X(B[1]), 1.62, ZH, 0.05)
     F.verre(X(b0 + 1.42), X(B[1]), 0.9, 1.55, 0.02, False); brun(F, X(b0 + 1.42), X(B[1]), 0.12, 0.9, 0.04); brun(F, X(b0 + 1.42), X(B[1]), 1.55, 1.62, 0.05)
     baie(F, X(B[0]), X(B[1]), H, None)
-    F.mur(X(3.3), X(3.8), 2.62, 3.12, 0.14, 'amsterdam002-patte')                 # le petit emblème carré, à plat sur la pile : de la chaussée, une potence ne se voyait que de chant
+    F.mur(X(3.3), X(3.8), 2.65, 3.1, 0.14, 'amsterdam002-rond')                  # le petit emblème carré, à plat sur la pile : de la chaussée, une potence ne se voyait que de chant
 
 
-FACADES = {'marquis': saint_lazare, 'am-marquisam': amsterdam}
+def angle(F, s0, s1, H):
+    """Le pan coupé : la porte d'angle entre deux piles, le grand emblème au-dessus (photo ; rien de lui ne reste sur la face Saint-Lazare)."""
+    k = (s1 - s0) / 2.8; X = lambda m: s0 + m * k
+    A, B = 0.35, 2.45
+    piece(F, 'marquisangle', X(A), X(B), (), 0.45, ZH)
+    for a, b in ((0, A), (B, 2.8)): pile(F, X(a), X(b), H)
+    porte(F, X(A + 0.3), X(B - 0.3)); vitre(F, X(A), X(A + 0.3)); vitre(F, X(B - 0.3), X(B)); baie(F, X(A), X(B), H, None)
+    F.mur(X(0.9), X(1.9), ZH - 0.02, ZH + 0.88, 0.16, 'amsterdam002-rond')
+
+
+def retour(F, s0, s1, H):
+    """Entre le pan coupé et la face d'Amsterdam : panneaux bruns et l'affiche, sans glace ni pièce (le lieu n'a presque plus de triangles)."""
+    k = (s1 - s0) / 4.0; X = lambda m: s0 + m * k
+    for a, b in ((0, 0.25), (3.75, 4.0)): pile(F, X(a), X(b), H)
+    brun(F, X(0.25), X(3.75), 0.0, ZH, 0.04); F.mur(X(1.25), X(2.75), 0.5, 2.3, 0.05, 'amsterdam002-affiche'); baie(F, X(0.25), X(3.75), H, None)
+
+
+FACADES = {'marquis': saint_lazare, 'marquisretour': retour, 'marquisangle': angle, 'am-marquisam': amsterdam}
 # vue d'un lieu voisin : (bas, haut, saillie, teinte) ; haut `None` : l'entablement
 _loin = ((0.0, ZH, -0.02, (90, 74, 66)), (ZH, ZF, 0.05, BRUN), (ZF, None, 0.04, (170, 158, 140)))
-LOIN = {'marquis': _loin, 'am-marquisam': _loin}
+LOIN = {'marquis': _loin, 'marquisangle': _loin, 'marquisretour': _loin, 'am-marquisam': _loin}
