@@ -42,6 +42,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T777 | Intérieur partagé : vêtements | doing | builder-interieur | Propriétaire, 29 déc. : « faire les 4 premiers d'un coup. Comme ça plus tard, quand on s'occupera des devantures, on aura l'intérieur de prêt ». Environ 100 boutiques. Après T776. B1167, B1168 |
 | T778 | Intérieur partagé : café, salon de thé | review | builder-interieur | Environ 65 boutiques. `metier_cafe.py` : 38 pièces, trois genres (zinc, coffee shop, salon de thé), mur du fond au choix. Paquet 390 428 octets, atlas 2,19 Mio ; bancs 4 675 et 4 966 triangles. Aucune adresse, rien vu au soleil ni sur iPhone ; aucun essai de rendu. B1169, B1170 non utilisés |
 | T779 | Intérieur partagé : beauté, parfumerie | doing | builder-interieur | Environ 35 boutiques. Après T776. B1171, B1172 |
+| T779 | Intérieur partagé : beauté, parfumerie | review | builder-interieur | Métier `beaute`, sans adresse encore : 32 pièces, 246 932 octets, atlas 1,95 Mio, deux décors (`clair`, `ancien`), matières au choix. Banc : 4,5 m 4 407 triangles dedans, 11 m 4 470 (plafond 4 500). Reste : bouchons un peu pixelisés à 3 m, travées reprises au-delà de 8,28 m, `gradin-ancien` lourd (1 712). `devantures-hd.md`, « La beauté ». B1171, B1172 non utilisés |
 | T780 | Intérieur partagé : bijoux et montres | doing | builder-interieur | Environ 35 boutiques. Après T776. B1173, B1174 |
 
 ## Rues en cours
