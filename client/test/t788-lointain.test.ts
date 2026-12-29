@@ -7,7 +7,6 @@ import { OSM_REF } from '@shared/map-data';
 import { CARTE_N } from '../src/decor/arbres-loin';
 import { buildLointain, CARTES_MASSIFS, PALAIS_RIVE, RIVE_OUEST } from '../src/lointain';
 
-// @ts-expect-error fichier Python lu comme texte
 const py = (await import('../../tools/lieux/commun/bourbon_portique.py?raw')).default as string;
 /** Valeurs d'une ligne `A, B = 1, 2` ou `A = (1, 2)` du dessin du vrai palais. */
 const lire = (nom: string) => new RegExp(`^${nom} = \\(?([^)#\\n]+)`, 'm').exec(py)![1].split(',').map(Number);
