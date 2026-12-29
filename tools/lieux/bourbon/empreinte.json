@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 3,
+  "version": 4,
   "constructeur": "bourbon",
   "releve": {
    "bbox": [
@@ -116,8 +116,37 @@
    "main": [
     "voile"
    ],
-   "enrobe_lisse": true
+   "enrobe_lisse": true,
+   "caches": {
+    "creux": [
+     "z-grille"
+    ],
+    "epreuve": [
+     4000,
+     783
+    ]
+   },
+   "voisines_distinctes": "fronts",
+   "rdc_sobre": "retours",
+   "relief_plein": [
+    [
+     75,
+     -385,
+     97,
+     -366
+    ],
+    [
+     74,
+     -441,
+     80,
+     -409
+    ]
+   ],
+   "variantes": true,
+   "angles_arrondis": true,
+   "allege_hors_plein": true,
+   "creux_baies": 0.36
   }
  },
- "sha256": "43ba2c2816883afa6d73fe1801f5dcb564bda9c486190a24a5827fcc834182eb"
+ "sha256": "ce02e92df0cec6924db0d7f5eb452394b9893e16abf7a1af218656f68fab4185"
 }

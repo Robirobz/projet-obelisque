@@ -237,6 +237,7 @@ class Brouillon:
 
     def immeubles_pierre(self):
         FA, p, rue_ = self.FA, self.p, self.genre == 'rue'; ici_ = (lambda x, y: any(PLN.dans_boite(a, x, y) for a in self.st['aire'])) if 'aire' in self.st else (lambda x, y: p.lire(p.jouable, x, y))
+        FA.creux = self.st.get('creux_baies', 0.27)                                 # T783 : profondeur des baies percées (m)
         FA.variantes, FA.sobre, FA.recente = self.st.get('variantes', False), self.st.get('rdc_sobre', False), self.st.get('recente'); FA.rez_plat = FA.poser_rez_plat if FA.sobre == 'retours' else None; self.recents = {k for k, (c, _) in enumerate(p.immeubles) if any(dedans(c, *q) for q in self.st.get('recents', []))}      # T651 : hauts variés, rez-de-chaussée sans boutique inventée, immeubles récents
         axe = (self.s['nx'], self.s['ny']); G = []; plein = lambda x, y, cle='relief_plein': any(a <= x <= c and b <= y <= e for a, b, c, e in self.st.get(cle, []))
         self.cotes, self.fonds_e, self.fonds_p = set(), {}, {}
@@ -267,6 +268,7 @@ class Brouillon:
         if self.allege < 1:
             fond = max(p.profondeur((g[0] + g[2]) / 2, (g[1] + g[3]) / 2) for g in G)
             for g in G:
+                if self.st.get('allege_hors_plein') and plein((g[0] + g[2]) / 2, (g[1] + g[3]) / 2): continue      # T783 : un front longé au bout du lieu garde le relief demandé par `relief_plein`
                 if p.profondeur((g[0] + g[2]) / 2, (g[1] + g[3]) / 2) > fond * self.allege or (g[6] == 'N' and self.allege < 0.6): g[7] = max(0, g[7] - (1 if self.allege > 0.45 else 2))
         bouts = [(g[:2], g[2:4]) for g in G]; touche = lambda i, j: min(math.dist(a, b) for a in bouts[i] for b in bouts[j]) < 1.2
         for i, g in enumerate(G):                                                  # le retour d'un immeuble de la rue garde son ordonnance

@@ -9740,3 +9740,15 @@ Cotes et reste à faire : `docs/details-bourbon.md`, « Dessiné à l'étape 1 �
 - **Mesuré** (`lieu.mjs`), avant puis après : 1 117 304 puis 902 916 octets ; 21 749 puis 12 273 triangles au pire ; 20 puis 19 appels ; textures 16,5 puis 16,1 Mio. Image entière, sept vues : appels 50, 39, 91, 28, 38, 44, 44 puis 50, 42, 82, 32, 42, 42, 42 ; triangles 67, 56, 186, 48, 53, 64, 64 k puis 63, 49, 182, 46, 50, 59, 59 k.
 - **Essais** : `t783-volumes.test.mjs` (5), dont 3 rougissent sur le paquet v2 ; un essai de plus dans `t782.test.ts`.
 - **Non vérifié** : iPhone, temps d'image, nuit et Noël avec le lieu ouvert, voitures du trafic sur le pont ouvert. Aucune suite de rendu, vitest entier non lancé.
+
+## T783 : `bourbon`, étape 2, façades (29 déc.)
+
+Dessin, photos, décisions et limites : `docs/details-bourbon.md`, « Dessiné à l'étape 2 ».
+
+- **Fenêtres grises** : la masse du palais, à 0,25 m derrière ses façades, bouchait des creux de 0,38 ; elle est à 0,5 m.
+- **Budget de triangles** : premier jet à 28 495 au pire pour un plafond de 22 273. Doublons cachés ôtés, `caches.py` (4 284 triangles sur 23 579, 11 692 yeux) et piles d'un seul bloc au mur du palais (les trois bossages pâles se lisaient comme des taches) : 21 859.
+- **Boutiques inventées** : le brouillon posait des vitrines et des bannes sur les immeubles de l'est ; `rdc_sobre: "retours"`.
+- **Outils partagés** : `maisons.py` lit la profondeur des baies dans `self.creux` (0,27 comme avant), `brouillon.py` lit `style.creux_baies` et `style.allege_hors_plein`. Sans ces clés, mêmes valeurs qu'avant ; aucun autre lieu n'a été reconstruit pour le prouver (relevés absents de la copie).
+- **Mesuré** (`lieu.mjs`), avant puis après : 902 916 puis 1 093 708 octets ; 12 273 puis 21 859 triangles au pire ; 19 puis 21 appels ; textures 16,1 puis 17,9 Mio.
+- **Essais** : `t783-facades.test.mjs` (6), dont 5 rougissent sur le paquet v3 ; le sixième, aucune boutique, y passait déjà.
+- **Non vérifié** : iPhone, temps d'image, nuit et Noël avec le lieu ouvert. Aucune suite de rendu, vitest entier non lancé.
