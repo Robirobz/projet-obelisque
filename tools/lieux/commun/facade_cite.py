@@ -1,6 +1,6 @@
 """T826, étape 4 : les façades des masses du parvis de `notredame` (`ile_cite.Masse`), quand le lieu leur donne ses maisons (`FA`).
 
-Hôtel-Dieu, clef `dessin: "hotel-dieu"` : côté parvis, arcades en plein cintre creusées de 34 cm, archivolte claire, sommiers, refends aux piles,
+Hôtel-Dieu, clef `parvis` d'une masse : dans cette boîte, arcades en plein cintre creusées de 34 cm, archivolte claire, sommiers, refends aux piles,
 entresol, étage à frontons, corniche ; pavillons à trois baies cintrées ; corps d'entrée bas à sept arcades. Hauteurs mesurées sur des photos
 libres (docs/details-notredame.md, « Étape 4 »). Les autres murs percent leurs rangs de `niveaux` de la même façon, sans ornement.
 Fenêtres et grilles sont peintes dans la bande libre de l'atlas des maisons (tons 3 et 4) : ni texture ni appel de plus. L'ombre portée du bord

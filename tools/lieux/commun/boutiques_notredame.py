@@ -101,7 +101,8 @@ class Boutiques:
     def rendre(self, nom, fondu=True):
         """(mailles, textures, matières) : vides tant qu'aucun numéro n'est dessiné."""
         if not self.vraies: return [], [], []
-        M, T, m = self.vraies.rendre(nom, False); return [q for q in M if q['m'].tri()], T, m
+        # `True` : le relief est déjà dans les volumes du lieu (même `V`), le rendre à part le dessinerait deux fois
+        M, T, m = self.vraies.rendre(nom, True); return [q for q in M if q['m'].tri()], T, m
 
 
 class Front:
