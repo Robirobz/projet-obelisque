@@ -25,7 +25,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|---|---|
 | T766 | CI: a PR runs only the tests its change can break, build alongside (owner, 29 Dec) | review | builder | `tests.md`. Under 2 min: 8 of 40 past PRs; full run ≈ 4 min. |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
-| B961 | `fayette`: step 3b leftovers (`fayette.md`) | doing | builder-visual | T651. Owner's go, 29 Dec |
+| B961 | `fayette`: step 3b leftovers (`fayette.md`, last section) | review | builder-visual | Pack v17. Sober ground floors on side-street returns and cut corners, rooms and reflections in the recent building, `emploi` and new `jeux` trades, test `b961-fayette` counting façade tops. Roadway patches: already fixed in v6. +3,511 triangles at worst (47,698 of 60,000), same calls. Not verified: iPhone, frame time, night |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
@@ -214,6 +214,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B906 | (T573) `champs`: Petit Palais porch, (-481 ; -140) heading 225: the raised camera sees sky through missing faces of the pack | todo |
 | B1062 | (T581) `havre`: mansards with round windows south of it; free 1,500 triangles first | todo |
 | B870 | (T490) notables marked B870 (`notables.json`): Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
+| B1151 | (B961) `rdc_sobre` "retours" in `peletier` and `maubeuge1` to `4`: their side-street returns still paint arcades and shops | todo |
 
 ## For later: multiplayer and server deployment
 
