@@ -33,7 +33,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | |
 | T856–T860, T865–T872 | **Treize piétons mémorables** (propriétaire, 29 déc.) ; état, ordre, réserves : `docs/personnages-memorables.md` | doing | | |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
-| T900 | **Rue Tronchet en haute définition** (propriétaire, 29 déc.), lot 1 : Café Madeleine, Michel Croizel, Saint Jamais | review | builder-devanture | `tronchet` v26. Non faits : tests de rendu, temps d'image, iPhone. `devantures-hd.md`, « Rue Tronchet » |
+| T900 | **Rue Tronchet en haute définition** (propriétaire, 29 déc.), lot 1 : Café Madeleine, Michel Croizel, Saint Jamais | review | builder-devanture | `tronchet` v26. Non faits : rendu, temps d'image, iPhone. `devantures-hd.md` |
 | T901 | Rue Tronchet HD, lot 2 : Centrale d'Optique, Pierre Cuvex, Caramel | doing | builder-devanture | Après T900. Réserve B1324–B1327 ; puis lots suivants par trois |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
