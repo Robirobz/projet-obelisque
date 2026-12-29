@@ -9713,3 +9713,5 @@ toutes rouges. `check -- --lieu` : filtre gardé, les bassins protègent le lieu
 ## T783 — `colonnade`, relevé et brouillon (29 déc. 2026)
 
 Lieu hors jeu (`horsJeu`), parent `carree`, porte (1464,6 ; 53,19) ; relevé dans `docs/details-colonnade.md`. Paquet `colonnade-v1.txt` : 852 512 octets, 16 160 triangles, textures 16,8 Mo (feuille de sol ramenée à 768 × 1152). La façade de la Colonnade est posée en deux blocs (`batis`) qui laissent le passage du guichet ; le château d'OSM est exclu (`volumes`). `check --lieu colonnade` : une règle rouge, `catalogue` (porte à 146 m de celle de `carree`, en vue dans l'axe) ; au raccord, `carrefour` de `carree` sur `colonnade` et `louvre`. Aucun essai de rendu.
+## T784 : lieu `pontneuf`, relevé et brouillon (29 déc. 2026)
+Brouillon `horsJeu` (`tools/lieux/pontneuf/`), sans parent : relevé et dimensions dans `docs/details-pontneuf.md`, commerces dans `docs/lieux/commerces.md`. Aire posée à la main (`style.repere`), voitures permises. Ni eau, ni pont, ni statue dessinés ; porte est non posée dans la fiche. Aucun essai de rendu.

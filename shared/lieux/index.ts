@@ -29,6 +29,7 @@ import { lieu as opera } from './opera';
 import { lieu as paix } from './paix';
 import { lieu as peletier } from './peletier';
 import { lieu as pepiniere } from './pepiniere';
+import { lieu as pontneuf } from './pontneuf';
 import { lieu as quai } from './quai';
 import { lieu as rivoli } from './rivoli';
 import { lieu as rohan } from './rohan';
@@ -81,4 +82,5 @@ export const HORS_JEU: ZoneCat[] = [
   arts,
   colonnade,
   paix,
+  pontneuf,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);
