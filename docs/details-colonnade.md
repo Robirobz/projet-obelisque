@@ -101,7 +101,7 @@ Boutiques (le 6, rue de l'Amiral-de-Coligny est fait), trémie du parking (B1294
 - Fichier : `commun/colonnade_horizon.py` (`style.horizon_sud`), sur les outils de `fleuve.py` et `pont_pierre.py`, mêmes lignes et mêmes teintes que `arts` et `pontneuf`. Quai du Louvre et parapet, berges, eau `z-seine`, maisons de la rive gauche, coupole de l'Institut, Pont Neuf (deux bras, statue), terre-plein, pointe et maisons de l'île. Un fond : aucun solide, aire inchangée.
 - Coût : 2 485 triangles, 1 appel. Deux maillages neufs, `colonnade-quais` et `colonnade-seine` ; maisons et volumes sont versés dans ceux du lieu.
 - Du sol, l'eau se voit peu : le parapet (1,14 m) la cache, sauf vers la rive d'en face.
-- **`horizon_sud` reste après le raccord** : `arts` et `pontneuf` dessinent les mêmes quais, mais aucun des deux ne peut se montrer avec `colonnade` (`arts` n'est pas dans son carrefour, `pontneuf` est `horsJeu`). L'ôter le jour où l'un des deux devient son voisin.
+- **`horizon_sud` reste après le raccord** : `arts` et `pontneuf` dessinent les mêmes quais, mais aucun des deux ne peut se montrer avec `colonnade` (`arts`, en jeu depuis T822, n'est pas dans son carrefour ; `pontneuf` est `horsJeu`). L'ôter le jour où l'un des deux devient son voisin.
 - Feuilles allégées : une seule page de chaussée au lieu de deux (`une_page` ; la seconde servait douze triangles cachés) ; façades de 1560 à 1544 rangs, que rien ne lisait (`atlas_vide` [1072, 1576]).
 - Essais : `client/test/t823-horizon.test.mjs`, cinq (les deux de l'image échouent sur la v6).
 - Limites : loin, les maisons sont des façades plates ; liseré clair du ciel derrière elles, d'avant l'étape.
