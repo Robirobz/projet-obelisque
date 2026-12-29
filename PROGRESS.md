@@ -9425,6 +9425,24 @@ Fermés (relecture de T749). Ni l'un ni l'autre ne pouvait arriver sur une bouti
 
 Deux demandes de fusion portaient chacune un `vignon-v14.txt` différent : coupe du Roi du Pot-au-Feu (T750) et 41, rue Godot-de-Mauroy (T751). Réunies sous un numéro neuf, v15 : un téléphone qui garde l'une des deux v14 en cache redemande le paquet. Construction entière (`--releve`) et `--pres` posé sur la v14 du 41 : même fichier, à l'octet près. Paquets `vignon-pres-marmite-v1`, `metier-*` et annexes inchangés. Mesures : `docs/lieux/vignon.md`, « B1116 ».
 
+## T758 (29 déc.) : la devanture simple suit la HD
+
+Demande du propriétaire : que l'échange à 12 m se voie moins, sans alourdir la devanture simple, « à chaque fois ». `simple_pres.py` photographie le paquet HD livré et range la photo dans la feuille `boutiques` du lieu, à la fin de `lieu.py <lieu> --pres`. Règle, chiffres et limites : `docs/lieux/devantures-hd.md`, « La devanture simple suit la HD ».
+
+- **`havre` v23** : 2 004 568 octets (2 017 708), 64 829 triangles dans le paquet (65 119), textures décodées 13 312 octets de moins ; photos à 42 texels/m en 24 morceaux, 10,6 % de points trop clairs, écrêtés. Paquets HD inchangés à l'octet près. Relancé, l'outil répond « à jour ».
+- **Écart de couleur** (ΔE moyen à 12,5 m de face) : Théma 22,7 → 12,0 ; Edenne 16,5 → 8,3 ; Paulo 19,0 → 9,4. Flouté sur 8 pixels : 11,3 → 6,0 ; 8,6 → 4,3 ; 9,4 → 4,6.
+- **Essais ratés, pour ne pas les refaire** : reflets de la glace HD cuits comme des affiches (seuil d'opacité 0,75 aux vitrines, 0,5 aux portes) ; vantail absent de la photo de porte (plan à 0,06 m derrière lui) ; salle au soleil trop claire (normales retournées : ne pas compter celles des pièces posées en copies) ; `--pres` relit puis réécrit le paquet du lieu, ce qui faisait dire « à refaire » à `lieu.py` (corrigé : ce qu'il a écrit lui-même ne compte plus).
+- **B1086** : le mur gris qui passait devant la toile ne se voit plus dans ces trois boutiques, la photo est devant lui.
+- **Suite, les trois autres lieux (B1127)** : `amsterdam` v15, `vignon` v16, `malesherbes` v14, et `havre` v24. Chiffres et densités : même section. Propriétaire, 29 déc. : quand ça ne tient pas, baisser le détail de la photo, jamais le budget. Pas de densité ramené de 12 à 5 %.
+- **Place trouvée** : feuilles à trous `eglise` et `monuments` (`malesherbes`), `repli-sol` et `loin-clichy-sol` (`amsterdam`), leurs coins jamais lus aplatis. `vignon` n'en a pas : 32,5 texels/m.
+- **`facade` rendue (`amsterdam`)** : la première v15 l'avait cédée ; or `clichy` prend cette feuille dans son paquet (`facades`) et `havre` la compare à la sienne (`atlas_ici`) : t664 est tombé sur GitHub. Elle est revenue à l'octet près (303 594) ; sans place ailleurs il fallait descendre sous 28 texels/m (1 044 octets de trop à 28), avec les deux sols du voisin c'est 39,9. Sols avant et après, quatre vues, nuages arrêtés : 5 sur 255 au pire, sur 22 pixels. L'outil refuse maintenant (`fiches.prises`), t758 aussi ; vus rouges tous les deux.
+- **Joues** : photo de biais au lieu d'un aplat ; **B1129** : affiches de la glace dans la photo.
+- **Défauts trouvés en regardant** : store pris pour la menuiserie (elle virait au rouge) ; normales des faces du dehors tournées vers le mur, donc bandeau violet au Pot-au-Feu ; moulure cuite en trait sombre sous LAND&DONKEYS et au-dessus d'EDENNE ; bandeau d'un autre ton que la carte du nom, à cause des couleurs des voisins mêlées par le WebP au ras de la tuile (lire 2,5 texels plus loin).
+- **Automatique** : `lieu.py --metier <métier>` ; une version en ligne dont le paquet change monte seule, en `--pres` aussi (ferme B1106). Essais `t749` (dernier) et `t758` : ce dernier tombe si seul le paquet du métier change, si le paquet du lieu est l'ancien, si une joue manque (les trois cassés exprès).
+- **Nuit** : tous les lieux sont fermés la nuit, aucune boutique n'est dessinée ; pas de photo possible.
+
+Au passage sur `main` (29 déc.), l'essai t553 prenait pour un nom un morceau de la photo du dedans de Paulo (rue du Havre, 61 cm derrière la glace, large comme un bandeau) et le disait caché par le mobilier. `noms` ne garde que ce qui est sur la façade ou devant : un rectangle écarté sur 204 dans les cinq lieux, et un écran posé devant un vrai nom fait toujours tomber l'essai. Les agents de l'intérieur et de la devanture HD lancent désormais aussi les essais `commerces`.
+
 ## T761 — carte « Retour à Paris » (29 déc., branche `claude/epic-carson-ct45j9-t761`)
 
 - Cause : `jeu/passage.ts` écrivait au retour le titre et la classe du monde quitté (`TITRES[but === 'jour' ? monde : but]`, classes selon la cabine) : damier et feux du Grand Prix au retour. Le festival et Noël faisaient pareil avec leur nom (choix T64a, remplacé).
@@ -9543,3 +9561,27 @@ Propriétaire : « réduire le temps à moins de 2 minutes, si c'est possible »
 - Record : tour chronométré en secondes conduites (le saut d'horloge de `caler` faisait un `trou`) ; relecture bornée en latéral (156 m/s²) et en mètres au-dessus de 57,1 m/s (171 m par tour). Mesuré : un tracé forgé à 57 m/s au milieu (67,0 s) ou 60 m/s à la corde (62,9 s) passe encore.
 - Chaque correctif retiré à son tour fait rougir les tests (serveur 6, session 7, chrono 2, relecture 3).
 - Non fait : suite navigateur, `multi`, essai sur iPhone ; serveur à redéployer.
+
+## B1138 (29 déc.) : de gros dépassements dans les larges du Grand Prix (branche `claude/epic-carson-ct45j9-b1138`)
+
+- **Ce qui empêchait :** à voitures égales, sans écart de vitesse hors DRS, on ne revient pas sur celui qu'on suit ; la conduite seule retouchée donnait 1,5 passage par course dans les larges. La piste n'y est pour rien.
+- **Aspiration (`shared/drs.ts`, calculée dans `stepDrs`, qui reçoit désormais les voitures) :** 2 à 45 m derrière, à moins de 2,6 m de côté, les deux au-delà de 20 m/s : +8 % de pointe, +25 % de reprise, traînée ÷ 2, fondus à chaque borne. Vaut pour le joueur.
+- **Conduite (`shared/gp-pilote.ts`) :** rétrécissement anticipé sur 90 m ; côte à côte sans place, celui de derrière roule 4 m/s de moins que l'autre ; marge de côté de 2 cm par m/s. L'aspiration seule : 24 chocs par course contre 3,5 avec cette conduite.
+- **Mesures (24 grilles, simulation, marge de 3 m sur les changements de place), avant → après, par course :** larges et 90 m suivants 0,9 (0 à 3) → 6,2 (1 à 14) ; total 19,2 → 36,1 ; chocs > 3 m/s 6,5 → 3,5 ; > 8 m/s 0,2 → 0,2 ; murets 1,5 → 2,2 ; meilleurs tours 98,4–111,3 → 98,3–111,3 s ; personne bloqué.
+- **Réglage écarté :** lever de 6 m/s au lieu de 4 rendait l'estime en ligne saccadée (pas le plus irrégulier 1,68 m à 250 ms pour 1,2 permis) ; à 4 : 0,58 m.
+- **Essais :** `gp-depassements.test.ts`, rouge sans l'aspiration (2 passages sur 8 demandés) et avec l'ancienne conduite (73 chocs pour 20 permis).
+- **Non fait :** regard dans le jeu (« pas d'essai navigateur », orchestrateur), vitest entier, essais de rendu, iPhone.
+
+## B1140 (29 déc.) : les concurrents debout près de la cabine
+
+- **Non reproduit, d'après le code et un essai :** tant que je cours, `syncNet` (`jeu/reseau.ts`) vide la liste des autres joueurs (garde posée en T733) : ni silhouette, ni nom, ni point sur le plan. `etatAbsent` ne sert qu'à ceux restés à Paris. La limite écrite dans `jeu.md` était fausse ; aucun changement au jeu.
+- **Essai `gp-absents.test.ts`** (jeu chargé sans navigateur, trois joueurs donnés à la place du réseau) : en course aucun visuel ni nom ; de retour à Paris ils reviennent ; liaison coupée, plus personne. Rouge sans la garde. Deux vrais téléphones : non essayé.
+
+## B1141 (29 déc.) : la relecture du serveur et l'aspiration
+
+- **Le refus existait :** pilote à la limite des pneus (`courseGp`, audace 6), aspiré tout le tour, volet ouvert dans ses seules zones : 64,2 s, 226 m au-delà de 57,1 m/s pour 171 admis, refusé `vitesse`. Deux pilotes roue dans roue : 24 m au plus ; des allures de concurrent, moins encore.
+- **Borne (`shared/trace/verif.ts`) :** `EXCES_M` = tout un tour à 60,5 m/s, lignes du DRS (zones et 150 m) à 66,5, et 60 m de chocs, tirés de `ASPI` et `F1_DRS` : 378 m. Le plafond (1,15 × 61,6 = 70,8 m/s sur 4 s) et le plancher (56 s) ne changent pas, ni le nom de l'épreuve.
+- **Forgé le plus rapide le long de la corde :** 62,9 s avant, 59,2 s après. Relever plutôt le seuil de 57,1 à 61,7 m/s donnait 58,1 s : écarté.
+- **Autre choix possible (propriétaire) :** pointe d'aspiration à +4 % au lieu de +8 % (reprise et traînée inchangées) : forgé 61,4 s, mais passages dans les larges 6,2 → 3,8 par course (24 grilles) et au total 36 → 30.
+- **Essais :** `gp-b1144.test.ts` (B1141) : tour aspiré à la limite accepté, rouge sur l'ancienne borne (`vitesse`) ; forgé sous 59 s le long de la corde refusé.
+- **Déploiement :** le serveur doit être redéployé. **Non fait :** vitest entier, essais navigateur.

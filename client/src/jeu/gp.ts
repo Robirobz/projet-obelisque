@@ -58,7 +58,7 @@ const ici = (k: number): boolean => session.ou !== 'course' || session.mienne(k)
 function pasDrs(c: Course): void {
   const moi = readCarInput(); gaz[0] = moi.throttle; frein[0] = moi.brake;
   for (let k = 1; k <= PILOTES_IA; k++) { gaz[k] = ici(k) ? entrees[k - 1].throttle : 0; frein[k] = entrees[k - 1].brake; }
-  stepDrs(drs, c, gaz, frein, DT); reglerF1(reglageDrs(drs, 0));
+  stepDrs(drs, c, autos, gaz, frein, DT); reglerF1(reglageDrs(drs, 0));
   for (let k = 0; k <= PILOTES_IA; k++) {
     const but = (ici(k) ? drs.etat[k] === OUVERT : session.volets[k]) ? 1 : 0; if (volets[k] === but) continue;
     volets[k] = but ? Math.min(1, volets[k] + DT / VOLET_T) : Math.max(0, volets[k] - DT / VOLET_T); fleet.volet(place(k), volets[k]);

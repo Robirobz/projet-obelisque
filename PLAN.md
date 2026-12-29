@@ -23,12 +23,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T761 | Grand Prix: leaving it shows « back to Paris », not the chequered card (owner, 29 Dec) | review | builder-gameplay | `jeu.md`. Not seen in game or iPhone |
-| T762 | Grand Prix: 3 stretches twice as wide (owner, 29 Dec) | review | builder-visual | 26 m over 120, 131, 159 m. Left: frame time, iPhone |
-| T763 | Grand Prix: AI racers about 10 s a lap faster (owner, 29 Dec) | review | builder-gameplay | `jeu.md`. Best laps 98.6 to 111.3 s simulated. Not seen in game. Follow-up B1138 |
-| T764 | Grand Prix online: waiting room, 2 to 8 (owner, 29 Dec) | review | builder | Remains: redeploy server, two iPhones, `multi` |
-| B1144 | (T764, T765 review) Dead room, leaving during a cut, rate limits, honest online laps refused, forged traces, idle host | review | builder | Fixed, red-without-fix tests; `reseau.md`. Remains: redeploy server; browser suite and `multi` not run; a trace at 57-60 m/s still passes |
-| T765 | Grand Prix: absolute record of the best lap (owner, 29 Dec) | review | builder-gameplay | `reseau.md`. Remains: redeploy the server. Unseen on iPhone |
+| T758 | Simple front = photo of its HD front, always (owner, 29 Dec), made by `lieu.py <place> --pres`; shared inside: `lieu.py --metier <trade>`. All six done, no pack heavier (`devantures-hd.md`). Not run: rendering tests, iPhone | review | builder-devanture | T737 |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | B961 | `fayette`: step 3b leftovers (`fayette.md`) | todo | | T651 |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
@@ -298,7 +293,8 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1078 | (T710) `havre` v21 and `haussmann` v21: rebuilding them with unchanged tools gives another pack (neighbour views and some posts older than the tools; `haussmann` also has `opera` v14 to pick up): rebuild both with `--tours`, bump, compare | todo |
 | B1112 | (B1101) Loose leaf tufts, small trees: shared model, 19 packs | todo |
 | B1113 | (B1101) Façade piece drawn twice, 8 cm apart, `maubeuge3` (-58; 417) | todo |
-| B1138 | (T763) AI racers pass 0 to 2 times a race in the three wide stretches: too few | doing |
-| B1140 | (T764) Online: racers also stand, with their name, by the cabin | doing |
+| B1138 | (T763) AI racers pass 0 to 2 times a race in the three wide stretches: too few | review | Slipstream (new rule, player too) and AI driving. 24 grids, simulated: wide 0.9 → 6.2 passes a race, all 19 → 36, contacts 6.5 → 3.5. `jeu.md`. Not seen in game |
+| B1140 | (T764) Online: racers also stand, with their name, by the cabin | review | Not reproduced: a racer draws no other player (`syncNet`, since T733); the `jeu.md` limit was wrong. No game change; `gp-absents.test.ts` pins it. Not tried between two phones |
+| B1141 | (B1138) The server's trace check must not refuse honest Grand Prix laps driven in the slipstream | review | It did (64.2 s lap, 226 m for 171 allowed): bound now derived from `ASPI` and DRS, 378 m. Fastest forged lap 62.9 → 59.2 s. Server to redeploy. `reseau.md` |
 | B1085 | (T738) Ouvrir `paix` : raccord avec `vendome` (`docs/lieux/paix.md`), bras Capucines/Casanova et hôtels d'angle | todo |
 | B1064 | (T733) browser test of it | todo |
