@@ -25,6 +25,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|---|---|
 | T775 | Records top 3 on a paper taped to the back of the Grand Prix and Christmas cabins (owner, 29 Dec) | review | builder | `decor.md`, `jeu.md`. Real board, repainted when it changes, empty lines left blank. Behind the cabin, REGARDER (two eyes) glides the camera to the sheet, DÉZOOMER back; stick, blow, hug, car or passage end it. No frame-time measurement; marker font and reading move to see on his iPhone. |
 | T767 | HD shop fronts: cut their extra frame time without any visible loss (owner, 29 Dec: "je préfère assumer ce coût plutôt que de perdre en qualité visible") | review | builder-devanture | Room of Edenne and Théma baked in its own mesh; any future lone shop too. Same image by eye (mean ≤ 0.34, max 9 of 255). Extra time at 3 m, hidden pixels skipped: 25 → 5 %; 10 m: 23–29 → 19–23 %. Paulo's 36 % was the software renderer's draw order. No pack, program or draw call more. Not seen: iPhone, night. `devantures-hd.md` |
+| T781 | **De la Concorde aux Invalides** (propriétaire, 29 déc. : « mapper depuis place de la Concorde pour aller jusqu'aux Invalides »). Trois lieux chaînés, à pied, dans l'ordre : `bourbon` (pont de la Concorde, palais Bourbon, quai d'Orsay), `esplanade` (du quai à la place des Invalides, tête sud du pont Alexandre III), `invalides` (façade nord, cour d'honneur, dôme). T781 relevé de `bourbon` ; T782 lointain du sud découpé (B716) ; T783 dessin de `bourbon` ; T784 et T785 `esplanade` ; T786 et T787 `invalides` ; T788 raccords ; T789 relecture et correction | doing | orchestrator | Cadres et portes : « Rues en cours » |
 | B1160 | Grand Prix, review of PR #349. Done: « ASPIRATION » sign above the DRS button, with hysteresis; slipstream and DRS in `gp-enligne` (limits unchanged, 250 ms: p99 5.29/6 m, worst step 1.14/1.2 m); wording fixed, value not smoothed. Limits: not seen on an iPhone; no rendering test. | review | builder | `PROGRESS.md` B1160 |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | B961 | `fayette`: step 3b leftovers (`fayette.md`, last section) | review | builder-visual | Pack v17. Sober ground floors on side-street returns and cut corners, rooms and reflections in the recent building, `emploi` and new `jeux` trades, test `b961-fayette` counting façade tops. Roadway patches: already fixed in v6. +3,511 triangles at worst (47,698 of 60,000), same calls. Not verified: iPhone, frame time, night |
@@ -44,6 +45,9 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 
 | Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
 |---|---|---|---|---|
+| rue:bourbon | `claude/eloquent-hopper-iaxbkq` | 0 % | porte sud de la place, rang 1 (0 ; −170), puis (−262 ; −450) vers `esplanade` ; y −170 à −480 | `rive-loin`, `sud`, `notables-loin`, `lointain` |
+| rue:esplanade | `claude/eloquent-hopper-iaxbkq` | 0 % | (−262 ; −450) depuis `bourbon`, puis (−205 ; −965) vers `invalides` ; de Fabert à Constantine | vue de `champs` (pont Alexandre III) |
+| rue:invalides | `claude/eloquent-hopper-iaxbkq` | 0 % | (−205 ; −965) depuis `esplanade` ; jusqu'au dôme (−62 ; −1325) | `notables-loin` |
 
 ## Backlog (not ordered, not started)
 
