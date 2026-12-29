@@ -28,7 +28,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T761 | Grand Prix: leaving it shows « back to Paris », not the chequered card (owner, 29 Dec) | review | builder-gameplay | Card « RETOUR À PARIS » (ten languages, SVG of the Concorde at dusk) on every way back, also from the festival and Christmas (it replaces the world name shown since T64a). Way in unchanged. `t761.test.ts`. Page +1 880 B. Not verified: in the running game, iPhone; no rendering test. |
 | T762 | Grand Prix: 3 stretches twice as wide as now, for big overtakes (owner, 29 Dec) | doing | builder-visual | `shared/gp.ts` (track) |
 | T763 | Grand Prix: AI racers about 10 s a lap faster (owner, 29 Dec) | todo | builder-gameplay | After T762: `piloter` |
-| T764 | Grand Prix online: waiting room, the first in decides: wait up to 8, or start from 2 (owner, 29 Dec; B1063) | doing | builder (opus) | Empty seats: AI. Racing alone stays possible |
+| T764 | Grand Prix online: waiting room, 2 to 8 (owner, 29 Dec) | review | builder | Remains: redeploy server, two iPhones, `multi` |
 | T765 | Grand Prix: absolute record of the best lap, in Postgres like the biathlon (owner, 29 Dec) | review | builder-gameplay | `reseau.md`. Every lap traced, replayed, sent; board, announcement. Remains: redeploy the server. Not seen in game or iPhone |
 | T743 | HD fronts: unlit inside, same picture | todo | builder-devanture | T737 |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
@@ -333,3 +333,4 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1128 | (review of PR #336) Hop off the Louvre glass, follow-up: wiring tested through the game's step; the 0.6 s is continuous; 2 s of patience when steering would free the car; search spread over steps (4.8 to 1.8 ms at worst); unneeded hops 55 of 159 to 37 of 139; motorbike hop median 20 to 11 m. Cars still hop about 23 m: basins on all sides, no nearer place. Camera setback restarts when changing car. Left: post-merge review; not verified: iPhone, rendering tests | review |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
 | B1064 | (T733) browser test of it | todo |
+| B1133 | (T764) Online race: names, same car colours | todo |

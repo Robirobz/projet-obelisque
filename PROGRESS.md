@@ -9464,3 +9464,13 @@ Deux demandes de fusion portaient chacune un `vignon-v14.txt` différent : coupe
 - **Page** : 4 511 125 à 4 511 727 octets.
 - **Reste** : 37 sauts inutiles (même commande tenue 2 s, ou moto qui aurait glissé du verre) ; sommet maximal un peu plus haut qu'avant.
 - **Pas vérifié** : iPhone, tests de rendu, temps par image, plusieurs téléphones, toute la suite vitest (GitHub).
+
+## T764 (29 déc.) : Grand Prix à plusieurs, salle d'attente et course partagée (branche `claude/epic-carson-ct45j9-t764`)
+
+- **Découpe** : `shared/gp-salon.ts` (constantes, messages, codec 17 octets par voiture, horloge), `shared/gp-enligne.ts` (`SessionGp`, sans rendu), `server/gp.ts` (salons et courses), `client/src/jeu/gp-salon.ts` (salle, DOM bâti au chargement) ; `jeu/gp.ts` n'appelle que `session.pas` ou `pasSeul`. Le record de T765 passe par le même endroit : seul ou à plusieurs, mon tour part au tableau.
+- **Pourquoi au présent** : l'interpolation de la place montre 100 ms de retard, 8 m à 80 m/s, donc des chocs faux. Estime sur l'heure du serveur, erreur absorbée en 0,15 s ; chrono corrigé de 0,002 s par pas au plus, sauté au-delà de 0,25 s.
+- **Mesures (réseau simulé, 80 ms ± 30 / 250 ± 120)** : écart médian 0,55 / 1,42 m, 99e centile 1,28 / 3,92 m, pas le plus irrégulier 0,17 / 0,69 m ; relève des concurrents : 0,19 m, vitesse jamais sous 24,9 m/s. Choc : 2,71 m au plus près, la voiture touchée prend 12,4 m/s, témoin 0. Débit à trois humains : l'hôte envoie 5 061 o/s, reçoit 578 ; les autres 1 300 et 1 600.
+- **Vu dans le jeu** (deux téléphones émulés, serveur local, rendu logiciel, 568 × 320) : salle de 540 × 269 sans défilement, boutons de 46 px ; lancée à deux, même grille, feux verts communs, chronos à 0,1 s près sur 71 s, mêmes concurrents à 2 m près (lectures non simultanées), aucune erreur. Les deux joueurs n'ont pas roulé dans cet essai ; leurs voitures roulent dans `gp-enligne`.
+- **Mutations** : sans estime, 5 essais rouges ; sans chocs distants, 1 ; voiture muette figée, 1. Survit : retirer la relève immédiate au départ de l'hôte (celle des 1,5 s de silence la double).
+- **Page** : 4 558 850 → 4 575 100 octets (+16 250).
+- **Non fait** : vitest entier, `multi`, essais de rendu, iPhone, vrai réseau mobile. Une salle où l'on attend plus de dix minutes reste soumise à la règle d'absence du serveur.

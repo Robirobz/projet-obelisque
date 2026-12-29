@@ -109,7 +109,8 @@ describe('T764 : une course à plusieurs', () => {
     w.relie(b); w.avance(1500); expect(b.s.etat.s).toBe(1); expect(ecart(vue(a, 1), b.autos[0])).toBeLessThan(3); expect(Math.abs(a.c.pilotes[a.s.rangLocal(1)].couru - b.c.pilotes[0].couru)).toBeLessThan(5);
   });
   it('le serveur a redémarré : la course se finit seul, tous les concurrents conduits ici', () => {
-    const w = enCourse(2, 10), [a] = w.tel; a.s.recevoir({ t: 'gp', e: 'perdue', n: a.s.etat.n }); a.envoyes = 0; w.avance(3000); expect(a.envoyes).toBeLessThan(200);
+    const w = enCourse(2, 10), [a] = w.tel, tard = { ...a.s.etat, t: 'gp', e: 'course', cl: [1, 0] };
+    a.s.recevoir({ t: 'gp', e: 'perdue', n: a.s.etat.n }); a.s.recevoir(tard); expect(a.s.etat.cl).toBeFalsy(); a.envoyes = 0; w.avance(3000); expect(a.envoyes).toBeLessThan(200);
     for (let k = 1; k < SIEGES; k++) if (a.s.placeDe(k) !== 1) expect(a.s.mienne(k)).toBe(true); expect(vue(a, 1).x).toBeGreaterThan(5000);
   });
   /** B, arrêté en travers de la route ; A lui rentre dedans (ou passe à côté : témoin). */
