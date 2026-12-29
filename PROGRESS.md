@@ -9772,3 +9772,15 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Avant (v2), après (v3), `lieu.mjs` : octets 976 340 puis 690 044 ; téléchargés 724 480 puis 511 746 ; triangles 19 717 puis 31 909 ; appels 24 puis 21 ; textures 17,5 puis 5,1 Mio. Marge sous le plafond de l'étape (32 000 triangles) : 91.
 - `t715-murs` : cas « arts > colonnade » ôté. Une boîte de l'aire touchait `galerie-mur` de 2 points : reculée à 5 m.
 - Temps par image non mesuré, iPhone non vérifié.
+
+## T824 : `pontneuf`, étape 1, volumes, lumière et sol (29 décembre)
+
+- Nouveaux : `commun/pont_pierre.py` (`ponts_pierre`, fait pour resservir à `orfevres`) et `commun/cavalier.py` (`cavaliers`) ; `fleuve.py` gagne `terre.contour`, `sable`, `rez`, `dos` et l'eau `z-seine`.
+- L'eau en pré d'`arts` : `t38-seine` ne lit que la position du monde (olive passé x 110, houle éteinte au loin, berge olive renvoyée au ras). Aucune géométrie n'y peut ; `eau-bassin` recolorée, déjà liée, donc aucun programme.
+- `arts` rebâti avec le nouveau code, l'eau neutralisée et l'ancienne aire de `pontneuf` : mêmes octets que le dépôt (690 044). Avec l'eau et la nouvelle aire : 690 384 octets, règles vertes ; `chez_voisin` y déplace aussi un potelet. Paquet non gardé : un autre agent y travaille.
+- `marche-eau` prenait un tablier de pont pour de l'eau : `test/lieu/monde.mjs` regarde désormais ce qui porte au-dessus d'une eau à plus de 3 m sous le sol.
+- `t715-murs` : `orfevres-murs-dos` avançait de 6 points dans une boîte de l'aire, coin nord-est de la place Dauphine : boîte raccourcie de 1,85 m.
+- Avant (v2), après (v3), `lieu.mjs` : triangles 31 038 puis 31 822 ; appels 19 puis 16 ; textures 16,8 puis 4,3 Mio ; matières 13 puis 4 ; octets 1 317 724 puis 656 864.
+- Après fusion d'`arts` v4 : `arts-mur` lointain dans l'entrée de la place Dauphine (63 points à `t715-murs`). `arts` rebâti, l'essai passe sans exception (vérifié) ; son paquet n'est pas à cette tâche, donc cas connu provisoire, à ôter avec sa prochaine construction, qui lui donnera aussi l'eau.
+- `t824` : solides ôtés, 4 essais sur 15 tombent (les deux bras, la terrasse, la statue). L'aire seule tient déjà le joueur hors de l'eau : le solide est vérifié à moins de 1 m du bord praticable (1,4 m sur la terrasse).
+- Temps par image non mesuré, iPhone non vérifié.
