@@ -531,7 +531,7 @@ class Brouillon:
 
     def arbres_releve(self, x0, x1, y0, y1):
         """T382 : les arbres du relevé de la Ville dans [x0, x1, y0, y1], tous, à leur place et à leur grandeur (platanes)."""
-        self.troncs = []; jouable = self.p.elargir(self.p.jouable, 1.0); tailles = []
+        self.troncs = []; jouable = self.p.elargir(self.p.jouable, 1.0); tailles = []; bas = self.st.get('arbres_mini', 0.55)      # T702 : la plus petite échelle, 0,55 d'office
         # T389 : dans un ordre fixe (la Ville rend ses arbres dans un ordre qui change, et les houppiers suivent les tirages)
         # T455 : ceux de la construction d'avant d'abord, qu'ils gardent leurs tirages quand le lieu s'agrandit
         j = self.rl.jeu if self.rl else lambda x, y: (x, y); vieux = {(round(v[0]), round(v[1])) for v in self.avant['arbres']}; neuf = lambda p: not any((round(p[0]) + u, round(p[1]) + v) in vieux for u in (-1, 0, 1) for v in (-1, 0, 1))
@@ -541,9 +541,9 @@ class Brouillon:
             # T389 : un arbre de l'autre côté de la porte est au voisin ; ici, il ne fait que porter son ombre
             if self.passe(x, y, True) or any(math.dist(self.rl.jeu(x, y), c) < 2.0 for c in self.arbres_parent) or self.rl and (x - self.porte[0]) * self.porte[2] + (y - self.porte[1]) * self.porte[3] < 0: self.troncs_voisins.append((x, y, 'platane')); continue
             h = (int(x * 7.3) * 31 + int(y * 5.1) * 17) % 100 / 100; rot, ech = round(h * 6.283, 3), round(0.7 + (a.get('haut') or 14) / 36, 3); ess = None
-            if 'arbres_haut' in self.st: ech = round(min(1.2, max(0.55, (a.get('haut') or 12) / self.st['arbres_haut'])), 3)      # T616 : à la hauteur du relevé, `arbres_haut` étant celle du modèle
+            if 'arbres_haut' in self.st: ech = round(min(1.2, max(bas, (a.get('haut') or 12) / self.st['arbres_haut'])), 3)      # T616 : à la hauteur du relevé, `arbres_haut` étant celle du modèle
             n0 = len(self.H.a['position'])
-            if self.st.get('essences') and a.get('genre') != 'Platanus': ess = ESSENCES.get(a.get('genre'), ESSENCES['']); ech = round(min(1.2, max(0.55, (a.get('haut') or 6) / 14)), 3)      # T455 : un petit arbre reste petit
+            if self.st.get('essences') and a.get('genre') != 'Platanus': E = {**ESSENCES, **(self.st['essences'] if isinstance(self.st['essences'], dict) else {})}; ess = E.get(a.get('genre'), E['']); ech = round(min(1.2, max(bas, (a.get('haut') or 6) / 14)), 3)      # T455 : un petit arbre reste petit ; T702 : `essences` peut porter les siennes
             self.poses.setdefault('platane', []).extend([round(x, 2), 0.0, round(-y, 2), rot, ech])
             # T682, `style.arbres_tailles` : les platanes d'un rang sont taillés en rideau après la boucle (rideau_taille.py)
             if 'arbres_tailles' in self.st and not ess: tailles.append((round(x, 2), round(y, 2), len(self.poses['platane']) - 1))

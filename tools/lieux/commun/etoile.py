@@ -25,10 +25,10 @@ PELOUSE, GRAVIER, FER_NOIR, BAHUT, BORNE, BORNE_HAUT = (88, 102, 62), (194, 184,
 # de 3,5 m chacun, soit 20 à 25 pixels par mètre), un pour le dessus.
 HAIE, HAIE_FACE, HAIE_DESSUS = (0.5, 0.66, 0.56), ((99, 120, 187, 148), (300, 64, 370, 88), (48, 153, 123, 181)), (59, 184, 186, 192)
 # T683, la ceinture d'arbres (docs/details-etoile-photos.md §3). Le relevé de la Ville a 498 arbres, en rangs autour de l'anneau (85, 94 et
-# 103 m de l'Arc) et le long des avenues ; 82 étaient plantés, un sur cinq. La chaussée du plan est plus large que la vraie : le rang de
-# 85 m y tombe (53 arbres), il n'est pas planté. `CEINTURE` : jusqu'à ce rayon, tous ceux qui sont sur le trottoir (les rangs de 94 et de
-# 103 m) ; au-delà, un sur `RESTE`. `STABILISE` : la bande de sol stabilisé sous ces rangs (rayons), sa teinte sur les dalles.
-CEINTURE, RESTE, STABILISE, SABLE = 105.5, 5, (83.2, 106.5), (1.03, 0.975, 0.89)
+# 103 m de l'Arc) et le long des avenues. T702 : la chaussée ramenée à sa bordure (83 m), le rang de 85 m tient sur le trottoir.
+# `CEINTURE` : jusqu'à ce rayon, tous ; au-delà, un sur `RESTE`. `STABILISE` : la bande de sol stabilisé sous ces rangs (rayons), sa teinte
+# sur les dalles.
+CEINTURE, RESTE, STABILISE, SABLE = 105.5, 5, (86.2, 106.5), (1.03, 0.975, 0.89)
 # T683 : les barreaux des grilles en copies, par panneaux de `PANNEAU` barreaux, montrés à moins de `VUE_BARREAUX` mètres (2,6 cm de large :
 # moins d'un demi-pixel au-delà) ; le pas du mobilier le long des bordures, par pièce (son pas dans `Brouillon.meubler_rue`), 3 sinon
 PANNEAU, VUE_BARREAUX, H_GRILLE, PAS_MOBILIER = 7, 45, 1.8, {26.0: 1.5, 19.0: 0.75}
@@ -50,7 +50,11 @@ class Etoile(C.Croisee):
     def __init__(self, nom, fiche, d):
         """T620 : le plan refait pour un boulevard bâti (`Brouillon`) oublie les immeubles dessinés à part (`volumes`) : ils lui sont redits.
         Les quatre pelouses du relevé débordaient de 8 m devant les grilles, floues, sur le sol où l'on marche : ôtées, `v_marechal` pose la sienne."""
-        super().__init__(nom, fiche, d); self.barreaux = []; p = self.p; cx, cy = next((q['x'], q['y']) for q in self.st['pieces'] if q['genre'] == 'arc')
+        super().__init__(nom, fiche, d); self.barreaux = []; cx, cy = next((q['x'], q['y']) for q in self.st['pieces'] if q['genre'] == 'arc')
+        # T702 : ce plan refait portait aussi les deux hôtels de la place de la Concorde (`PLN.HUB`), posés ici en travers de l'anneau, et la
+        # chaussée du relevé de rues : 5 à 8 m trop large. Le voici sans eux, la chaussée aux bordures de la Ville.
+        self.p = p = C.B.PLN.Plan(self.d, self.p.cadre, self.s, 'rue', hub=[])
+        p.chaussee = p.chaussee_aux_bordures(*self.st['bordures_depuis'])
         p.herbe &= np.hypot(p.X[None, :] - cx, p.Y[:, None] - cy) > 140.0
         p.exclus = {q for q, (c, _) in enumerate(p.immeubles) if any(dedans(c, *v) for g in self.st.get('volumes', []) for v in g['dans'])}; self.rangs = p.rangees()
 
