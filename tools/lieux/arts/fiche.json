@@ -2,7 +2,7 @@
   "//": "T822, docs/details-arts.md. Étape 1 : volumes, lumière et sol ; la Seine, les quais et le pont sont dans style.fleuve (commun/fleuve.py). Étape 2 : façades (style.facade_seine). Étape 3 : palais de l'Institut (style.institut, commun/institut.py) et passerelle. Étape 4 : arbres et vie du quai (clés de style.fleuve lues par commun/quai_vie.py). Reste le raccord.",
   "rang": 60,
   "paquet": {
-    "version": 7,
+    "version": 8,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -2481,16 +2481,6 @@
           ]
         ],
         "lignes": {
-          "z-seine": [
-            [
-              1070.0,
-              -178.0
-            ],
-            [
-              1083.0,
-              -300.0
-            ]
-          ],
           "z-sol": [
             [
               1137,
@@ -2516,7 +2506,13 @@
           "z-peinture",
           "z-verre",
           "z-institut"
-        ]
+        ],
+        "colonnes": {
+          "z-seine": 1076.0
+        },
+        "eau": {
+          "z-seine": "t38-seine"
+        }
       },
       "barriere": [
         -18.4,
