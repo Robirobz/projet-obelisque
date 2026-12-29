@@ -58,6 +58,7 @@ Puis ce qui la rend unique : enseigne qui dépasse sur la rue, poteaux blancs, s
 **Avant de coder**
 - Regarde la vraie devanture : `python3 tools/lieux/photo_devanture.py "<adresse>" <scratchpad>/photos` (`--tourne` pour viser à côté, `--large 40` pour les lettres). Ni Street View ni Google Maps. Les photos se regardent : jamais dans le dépôt, ni copiées, ni décalquées.
 - Trie avec `qui_est_la.py`. Aucun dessin avant ce tri. Une orthographe voisine n'est pas un conflit : celle d'OpenStreetMap gagne. Les points sont souvent décalés : l'outil cherche à 40 m.
+- Compte les rayures (stores) et mesure sur la photo la largeur du nom rapportée à son panneau, avant de dessiner.
 - Écris pour chaque boutique cinq lignes, en tête de ton fichier : police / couleurs / forme en gros / enseigne sur la rue / signes distinctifs. C'est le cahier des charges. Illisible ou caché : dis-le, n'invente pas.
 - Capture l'avant à la caméra du jeu, de face et de biais à 8 m : `npm run check -- --lieu <lieu> --images --net --vue x,y,cap` (`--net` : en plus de la planche, chaque vue en 1688 × 780, `qa/lieu/<lieu>-net-01.jpg`…, la taille qu'il faut aux noms cachés). Note les poses.
 
@@ -95,3 +96,5 @@ Puis ce qui la rend unique : enseigne qui dépasse sur la rue, poteaux blancs, s
 - **Rebâtir un lieu** peut déplacer des bornes (T710) : regarder qu'aucune ne tombe sur une voiture garée ; sinon `sans_potelets` dans la fiche.
 - **Autre lieu que `vignon`** : `boutiques_vignon.py` montre où brancher `numeros/` (`numeros.charger('<lieu>')`, `appliquer`, `images`, `facades`, `loin`) ; à faire une fois par lieu, avant de lancer les dessinateurs. Essai : `t747-numeros.test.mjs`.
 - **Photos** : rues sans vue à 360° possibles ; l'outil le dit. Son numéro est celui de l'adresse : la boutique peut être un peu à côté.
+- **Premier numéro dessiné par Sonnet** (41, T751) : reconnu du premier coup parmi les leurres, une retouche.
+- Le premier jet avait les proportions fausses (nom à 90 % de sa planchette au lieu de 73 %, 8 bandes blanches de store au lieu de 17) : compter les rayures et mesurer nom contre panneau avant de dessiner.
