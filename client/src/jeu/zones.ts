@@ -13,7 +13,7 @@ import { droits, GEL, type Droits } from '../zones/cycle';
 import { decalageCiel, placeHorsDePortee, reculDe, VUE } from '../zones/recul';
 import { brancherZones, etatZones, imageZones, oublierEchecs, pasZones, portesFermees, presZones, viserZones } from '../zones/zones';
 import { camera, renderer, scene } from './monde';
-import { LIEU_MAX_MS, zonesDuLieu, type ZoneAttendue } from './attente-lieu';
+import { LIEU_MAX_MS, patience, zonesDuLieu, type ZoneAttendue } from './attente-lieu';
 import { imagePlaceLoin, inscrirePlaceLoin } from './place-loin';
 import { panneZone, type Panne } from './teleport-panne';
 
@@ -76,15 +76,20 @@ export function imageDesZones(paquets: boolean, finesseMin: boolean, envoi: bool
 }
 /** T481, avant le départ : ouvre la zone où est (x, y), et sa parente (ou une zone liée) si leur porte se voit de là. Rend la main quand elles sont
  *  ouvertes, quand la sienne a échoué ou n'a pas le droit de charger, ou au bout de LIEU_MAX_MS ; sans effet sur la place.
+ *  `saut` (T754) : la sienne est attendue tant qu'elle avance (`patience`), la parente toujours LIEU_MAX_MS au plus.
  *  `image` reçoit où en est chaque zone, et le débit de leurs paquets (T531 : le temps annoncé). */
 const TRANCHE_ECRAN_MS = 50;
-export async function chargerZonesDe(x: number, y: number, paquets: () => boolean, finesseMin: () => boolean, image: (l: readonly ZoneAttendue[], debit: number) => Promise<void>): Promise<void> {
+export async function chargerZonesDe(x: number, y: number, paquets: () => boolean, finesseMin: () => boolean, image: (l: readonly ZoneAttendue[], debit: number) => Promise<void>, saut = false): Promise<void> {
   const rangs = zonesDuLieu(x, y), [k, p = -1] = rangs; if (!rangs.length) return;
   const ou = { x, y, vx: 0, vy: 0 }, fin = performance.now() + LIEU_MAX_MS;
   const attendue = (j: number) => j >= 0 && !zoneOuverte(ZONES[j].nom) && etatZones()[j].etat !== 'echec';
+  const tient = saut ? patience(performance.now()) : null, dans = () => performance.now() < fin;
+  const signe = () => rangs.map(j => `${etatZones()[j].etat}${etatZones()[j].recu}`).join();
+  const encore = () => (attendue(k) ? (tient ? tient(performance.now(), signe(), typeof document !== 'undefined' && !!document.hidden) : dans())
+    : zoneOuverte(ZONES[k].nom) && attendue(p) && dans());
   viserZones(k, p);
   try {
-    while ((attendue(k) || (zoneOuverte(ZONES[k].nom) && attendue(p))) && performance.now() < fin) {
+    while (encore()) {
       imageDesZones(paquets(), finesseMin(), false, TRANCHE_ECRAN_MS);
       stepZones(ou, performance.now() / 1000, () => RIEN);
       if (!branchees || !droitsJeu().peutCharger) return;
@@ -101,7 +106,7 @@ export const lacherCible = (): void => { cible = null; toutFermer = saut = false
 /** T721, sous l'écran noir : ouvre les zones qu'il faut pour se tenir en (x, y) en venant de `de`. Si elles ne sont pas déjà toutes
  *  ouvertes, ou si le saut est long, tout ferme d'abord (une zone hors de la place à la fois). Rend null, ou pourquoi la sienne ne
  *  s'est pas ouverte. */
-export async function allerZones(x: number, y: number, de: { x: number; y: number }, attendre: () => Promise<void>): Promise<Panne | null> {
+export async function allerZones(x: number, y: number, de: { x: number; y: number }, attendre: () => Promise<void>, recu: (octets: number) => void = () => {}): Promise<Panne | null> {
   const rangs = zonesDuLieu(x, y);
   if (rangs.every(j => zoneOuverte(ZONES[j].nom)) && (rangs.length > 0 || hypot(x - de.x, y - de.y) < 150)) { cible = { x, y, vx: 0, vy: 0 }; return null; }
   // ce qui interdit de charger se sait d'avance : inutile de tout fermer puis d'attendre le délai
@@ -117,7 +122,7 @@ export async function allerZones(x: number, y: number, de: { x: number; y: numbe
   toutFermer = false; cible = { x, y, vx: 0, vy: 0 };
   if (!rangs.length) return null;
   oublierEchecs(rangs);
-  await chargerZonesDe(x, y, () => paquetsFinis, () => attente !== '', attendre);
+  await chargerZonesDe(x, y, () => paquetsFinis, () => attente !== '', () => { recu(rangs.reduce((n, j) => { const z = etatZones()[j]; return n + (z.etat === 'charge' || z.etat === 'chantier' ? z.recu : 0); }, 0)); return attendre(); }, true);
   if (!zoneOuverte(ZONES[k].nom)) return panneZone(etatZones()[k], typeof navigator !== 'undefined' && navigator.onLine === false);
   return dansAire(x, y) ? null : { quoi: 'sol', technique: `${ZONES[k].nom} : point hors de l'aire` };
 }
