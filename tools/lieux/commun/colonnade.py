@@ -1,6 +1,6 @@
 """T823, `colonnade` (étape 1) : la rue du brouillon, et dessus les grands volumes du lieu, dans son repère (u à droite, v au nord ; façade de la Colonnade
-vers u -61). Plan : le relevé ; hauteurs et profondeurs marquées [S] dans docs/details-colonnade.md. La Colonnade (`colonnade_palais.py`, étape 2), son fossé creusé sous le sol, le pont et ses parapets, le passage vers la Cour Carrée, le sable et le granit de la place, les masses de
-l'église, du beffroi et de la mairie. Façades fines et grilles : étapes suivantes. Atlas : `atlas_colonnade.py`."""
+vers u -61). Plan : le relevé ; hauteurs et profondeurs marquées [S] dans docs/details-colonnade.md. La Colonnade (`colonnade_palais.py`, étape 2), son fossé creusé sous le sol, le pont et ses parapets, le passage vers la Cour Carrée, le sable et le granit de la place, l'église,
+le beffroi et la mairie (`colonnade_eglise.py`, étape 3). Grilles : étape suivante. Atlas : `atlas_colonnade.py`."""
 import json, math, os
 
 import numpy as np
@@ -10,6 +10,7 @@ import brouillon as B
 import plan_lieu as PLN
 import sol_lieu as SL
 import zones_outils as ZO
+from colonnade_eglise import Eglise
 from colonnade_palais import BAL, CORN, CORPS, FOND, GAUCHE, Palais
 from repere import oreilles
 from sol_jardin import GRAIN_SABLE, sol_perce
@@ -32,11 +33,13 @@ class Masses:
         """`st` : place de chaque sommet dans le morceau, de 0 à 1."""
         S = ZO.VERS_SOLEIL; d = sum(a * b for a, b in zip(n, S)); m = [sum(p[i] for p in pts) / len(pts) + n[i] * 0.05 for i in range(3)]
         if ou is None: ou = '-creux' if n[2] < -0.5 else '-dos' if d < 0.05 or bool(self.O.a_l_ombre(*m)) else ''
+        dessus, dessous = n[2] > 0.5, n[2] < -0.5
         if ou: e = min(0.0, -0.02 - d); n = [a + e * b for a, b in zip(n, S)]; q = math.sqrt(sum(a * a for a in n)) or 1.0; n = [a / q for a in n]
         # un dessus de pierre à l'ombre ne prend pas le bleu du ciel : il s'éclaire comme le mur sous lui
-        if ou and n[2] > 0.5 and piece != 'toit': n = (0.9, 0.22, 0.37)
+        if ou and dessus and piece != 'toit': n = (0.9, 0.22, 0.37)
         # un dessous reçoit le renvoi de la place mêlé au ciel d'en face : tourné tout droit vers le sol, il virerait à l'or
-        if ou and n[2] < -0.5: n = (0.66, 0.16, -0.73)
+        # (jugé sur la vraie normale : un mur au couchant tourné hors du soleil penche aussi vers le bas, il passait pour un dessous et se dessinait à l'envers)
+        if ou and dessous: n = (0.66, 0.16, -0.73)
         x, y, w, h = AT.ZONES[piece]; self.m[ou].face(pts, n, uv=[((x + 0.5 + s * (w - 1)) / AT.L, (y + 0.5 + t * (h - 1)) / AT.H) for s, t in st])
 
     def mur(self, a, b, z0, z1, piece='mur', ou=None, nb=None, k=1.0):
@@ -80,18 +83,19 @@ class Masses:
     def prisme(self, cx, cy, r0, r1, z0, z1, n, piece, rot=0.0):
         P = lambda r, i, z: (cx + r * math.cos(rot + 2 * math.pi * i / n), cy + r * math.sin(rot + 2 * math.pi * i / n), z); p = math.atan2(r0 - r1, z1 - z0)
         for i in range(n):
-            a = rot + 2 * math.pi * (i + 0.5) / n; self.face([P(r0, i, z0), P(r0, i + 1, z0), P(r1, i + 1, z1), P(r1, i, z1)], (math.cos(a) * math.cos(p), math.sin(a) * math.cos(p), math.sin(p)), piece, [(0, 0), (1, 0), (1, 1), (0, 1)])
+            a = rot + 2 * math.pi * (i + 0.5) / n
+            # au fond de la place, le dos ne se voit jamais
+            if cx > 41 and math.cos(a) > 0.8: continue
+            self.face([P(r0, i, z0), P(r0, i + 1, z0), P(r1, i + 1, z1), P(r1, i, z1)], (math.cos(a) * math.cos(p), math.sin(a) * math.cos(p), math.sin(p)), piece, [(0, 0), (1, 0), (1, 1), (0, 1)])
 
 
-class Colonnade(Palais, B.Brouillon):
+class Colonnade(Palais, Eglise, B.Brouillon):
     def volume_nu(self, v):
         if v['genre'] != 'colonnade': return super().volume_nu(v)
         M = self.M = Masses(self.O); self.miens = []
         # ce qui fait de l'ombre, avant toute face
         for y0, y1, u, _ in CORPS: self.O.boite(GAUCHE, y0, u - 0.05, y1, 0, CORN); self.ombre_poly([(GAUCHE, y0), (u, y0), (u, y1), (GAUCHE, y1)], BAL)
-        self.masse(47.0, -32.5, 118.0, -0.5, 12.0); self.masse(47.0, -26.5, 118.0, -14.5, 26.0); self.masse(42.3, -31.9, 47.0, -9.6, 7.4)
-        self.masse(40.6, 3.7, 50.1, 15.3, 32.0); self.masse(41.6, 5.5, 49.1, 13.5, 46.5, sol=True)
-        self.masse(45.0, 18.7, 84.0, 66.0, 17.0); self.masse(42.6, 28.4, 45.0, 50.3, 10.0); self.masse(45.0, 33.2, 84.0, 45.5, 22.0)
+        self.ombres_eglise()
         self.palais(M); self.fosse(M); self.eglise(M); self.beffroi(M); self.mairie(M); self.cloture()
 
     def masse(self, x0, y0, x1, y1, h, sol=True):
@@ -120,38 +124,6 @@ class Colonnade(Palais, B.Brouillon):
                 for z in ((0.72, 0.86),): M.mur(P(p[0], o), P(p[1], o), *z); M.mur(*[P(v, -o) for v in ((C, A) if sens < 0 else (A, C))], *z)
                 q = [P(a, o), P(b, o), P(C, -o), P(A, -o)]; k = min(1.0, l / 8.0); M.face([(*v, 0.86) for v in q], (0, 0, 1), 'mur', [(0, 0), (k, 0), (k, 0.08), (0, 0.08)])
                 if l > 0.8 and a[0] > -59: self.arret(*[tuple((v[i] + w[i]) / 2 for i in (0, 1)) for v, w in ((a, A), (b, C))], 0.55, 0.86)
-
-    # ------------------------------------------------------------ l'église, le beffroi, la mairie
-    def eglise(self, M):
-        """Saint-Germain-l'Auxerrois en masses : porche, bas-côtés, nef et son pignon à rose ; hauteurs [S] sauf l'égout (20 m, relevé)."""
-        M.bloc(42.3, -31.9, 47.0, -9.6, 0, 7.4, 'mur-e', 'sno', nb={'o': (5, 'porche')}); M.plat(42.3, -31.9, 47.0, -9.6, 7.4, 'toit'); M.bloc(42.15, -31.9, 42.45, -9.6, 7.4, 8.5, 'mur-e', 'hoe')
-        M.bloc(47.0, -32.5, 118.0, -0.5, 0, 12.0, 'mur-e', 'sno', nb={'s': (12, 'ogive'), 'n': (12, 'ogive')}); M.plat(47.0, -32.5, 118.0, -0.5, 12.0, 'toit', pas=16.0)
-        M.bloc(47.0, -26.5, 118.0, -14.5, 12.0, 20.0, 'mur-e', 'sno', nb={'s': (12, 'ogive'), 'n': (12, 'ogive')}); M.toit(47.2, -27.0, 118.0, -14.0, 20.0, 9.0); M.pignon((47.0, -14.5), (47.0, -26.5), 20.0, 8.6, 'mur-e')
-        self.disque(M, 46.9, -20.5, 17.2, 3.1)
-        for y in (-27.4, -13.6): M.prisme(47.2, y, 1.35, 1.35, 7.4, 23.5, 8, 'mur-e'); M.prisme(47.2, y, 1.5, 0.02, 23.5, 28.0, 8, 'toit')
-        self.arret((82.0, -32.5), (82.0, -0.5), 70.0, 20.0); self.arret((44.6, -31.9), (44.6, -9.6), 4.7, 8.5)
-
-    def disque(self, M, x, y, z, r):
-        q = [(math.cos(i * math.pi / 8), math.sin(i * math.pi / 8)) for i in range(16)]; k = 0.45
-        for a, b, c in ((0, 5, 10), (0, 1, 5), (1, 3, 5), (1, 2, 3), (3, 4, 5), (5, 6, 10), (6, 8, 10), (6, 7, 8), (8, 9, 10), (10, 11, 0), (11, 13, 0), (11, 12, 13), (13, 14, 0), (14, 15, 0)): M.face([(x, y - r * q[i][0], z + r * q[i][1]) for i in (a, b, c)], (-1, 0, 0), 'rose', [(0.5 + k * q[i][0], 0.5 + k * q[i][1]) for i in (a, b, c)])
-
-    def beffroi(self, M):
-        """Tour carrée à contreforts, étage octogonal, couronne : 50 m [O], les étages [S]."""
-        M.bloc(40.9, 4.4, 49.8, 14.6, 0, 9.0, 'mur-m', 'sneo', nb={'o': (1, 'porche')}); M.bloc(41.2, 4.7, 49.5, 14.3, 9.0, 31.0, 'mur-m', 'sneo'); M.bloc(41.15, 7.4, 41.25, 11.6, 12.0, 20.0, 'mur-m', 'o', nb={'o': (1, 'ogive')}); M.bloc(41.15, 7.6, 41.25, 11.4, 21.5, 29.5, 'mur-m', 'o', nb={'o': (1, 'abat-son')})
-        for z, s in ((9.0, 0.25), (20.6, 0.25), (31.0, 0.45)): M.bloc(41.2 - s, 4.7 - s, 49.5 + s, 14.3 + s, z - 0.3, z + 0.35, 'mur-m', 'hbsneo')
-        for x in (41.2, 49.5):
-            for y in (4.7, 14.3): M.bloc(x - 0.75, y - 0.75, x + 0.75, y + 0.75, 0, 32.6, 'mur-m', 'hsneo'); M.prisme(x, y, 0.8, 0.02, 32.6, 36.6, 4, 'mur-m', math.pi / 4)
-        x, y, r = 45.35, 9.5, 4.1; a = math.pi / 8; M.prisme(x, y, r, r, 31.35, 45.6, 8, 'abat-son', a); M.prisme(x, y, r + 0.05, r + 0.45, 45.6, 46.1, 8, 'mur-m', a); M.prisme(x, y, r + 0.45, r + 0.45, 46.1, 47.4, 8, 'garde', a); M.prisme(x, y, r - 0.3, 0.02, 46.2, 50.0, 8, 'toit', a)
-        self.arret((45.35, 3.7), (45.35, 15.3), 9.5, 46.5)
-
-    def mairie(self, M):
-        """Ancienne mairie : le corps, l'avant-corps de trois arches et le pignon à rose qui répond à l'église ; hauteurs [S] sauf l'égout (17 m, relevé)."""
-        M.mur((45.0, 66.0), (45.0, 50.3), 0, 8.5, 'arcade-m', nb=4); M.mur((45.0, 28.4), (45.0, 18.7), 0, 8.5, 'arcade-m', nb=2); M.mur((45.0, 66.0), (45.0, 45.5), 8.5, 16.4, 'baie-m', nb=5); M.mur((45.0, 33.2), (45.0, 18.7), 8.5, 16.4, 'baie-m', nb=3)
-        for a, b in ((18.7, 33.2), (45.5, 66.0)): M.bloc(44.6, a, 45.2, b, 16.4, 17.2, 'mur-m', 'hbsno'); M.toit(45.0, a, 84.0, b, 17.0, 5.0); M.pignon((45.3, b), (45.3, a), 17.0, 4.9, 'mur-m')
-        M.mur((45.0, 18.7), (84.0, 18.7), 0, 17.0, 'baie-m', nb=8); M.mur((84.0, 66.0), (45.0, 66.0), 0, 17.0, 'baie-m', nb=8)
-        M.bloc(42.6, 28.4, 45.0, 50.3, 0, 8.6, 'mur-m', 'sno', nb={'o': (5, 'arcade-m')}); M.bloc(42.4, 28.2, 45.0, 50.5, 8.6, 9.8, 'mur-m', 'hbsno')
-        M.bloc(44.5, 33.2, 84.0, 45.5, 9.8, 20.5, 'mur-m', 'sno'); M.pignon((44.5, 45.5), (44.5, 33.2), 20.5, 8.0, 'mur-m'); M.toit(44.6, 32.9, 84.0, 45.8, 20.4, 8.6); self.disque(M, 44.4, 39.35, 17.6, 3.0)
-        self.arret((64.5, 18.7), (64.5, 66.0), 39.0, 17.0); self.arret((43.8, 28.4), (43.8, 50.3), 2.4, 9.8)
 
     def cloture(self):
         """Devant l'église et la mairie : muret et piles de pierre du relevé (u 38) ; les lisses de fer attendent la vraie grille."""
