@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { BALLOON_SPOTS, BINS, BUS_POLE_LIST, EDGE_LAMPS, lanePoint, laneS, LANES, MORRIS_COLS, PARKED, SHELTERS, surfaceAt as solVrai, surfaceSansSorties as surfaceAt, WORLD } from '@shared/world';
-import { FLIGHT, type Flock, makeFlocks, type Mover, stepFlocks } from '@shared/pigeons';
+import { FLIGHT, type Flock, makeFlocks, type Mover, stepFlocks, type Near } from '@shared/pigeons';
 export { fleeBonus } from '@shared/pigeons';
 import { CROSSINGS, surPassage } from './marks';
 import { hypot } from '@shared/maths';
@@ -120,11 +120,13 @@ export interface StreetLife {
   /** t : horloge (s) ; cam : caméra de l'image ; foc : le joueur (à pied ou en voiture) ; cars : voitures automatiques (elles font aussi fuir) ;
    *  near(x, y, r) : quelqu'un d'autre que le joueur (promeneur, personne d'ambiance, autre joueur) se tient-il à moins de r m du point ?
    *  avec vite, le rayon de chacun grandit de fleeBonus(sa vitesse) ; drive : le joueur est au volant (foc est sa voiture). */
-  update(t: number, cam: THREE.Camera, foc: Mover, cars: readonly { st: Mover }[], near?: (x: number, y: number, r: number, vite?: boolean) => boolean, drive?: boolean): void;
+  update(t: number, cam: THREE.Camera, foc: Mover, cars: readonly { st: Mover }[], near?: Near, drive?: boolean): void;
   /** Appelé à chaque envol d'une volée, avec sa distance au joueur (m) : le bruit d'ailes. */
   onTakeoff: ((dist: number) => void) | null;
   /** Tests : état des volées ([x, y] du point où elles sont posées ou vont se poser, en vol ou non, [ox, oy] leur autre point d'appui) et nombre de pigeons. */
   flocks(): { x: number; y: number; flying: boolean; ox: number; oy: number }[]; birds: number;
+  /** Les volées elles-mêmes, pour les personnages (jeu/caracteres-pas.ts). */
+  readonly vols: readonly Flock[];
 }
 export function buildStreetLife(scene: THREE.Scene): StreetLife {
   // Volées de pigeons (simulation dans shared/pigeons.ts) : un seul maillage instancié
@@ -152,7 +154,7 @@ export function buildStreetLife(scene: THREE.Scene): StreetLife {
   im.instanceMatrix.needsUpdate = true;
   const frustum = new THREE.Frustum(), PV = new THREE.Matrix4(), ball = new THREE.Sphere(new THREE.Vector3(), 9);
   const vie: StreetLife = {
-    birds: N, onTakeoff: null,
+    birds: N, onTakeoff: null, vols: flocks,
     flocks: () => flocks.map(f => { const q = f.at ? f.b : f.a, o = f.at ? f.a : f.b; return { x: q[0], y: q[1], flying: f.live, ox: o[0], oy: o[1] }; }),
     update(t, cam, foc, cars, near, drive = false) {
       stepFlocks(flocks, t, foc, cars, near, drive, vie.onTakeoff);

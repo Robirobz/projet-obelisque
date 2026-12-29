@@ -8,7 +8,7 @@ import * as det from '../../maths';
 import { dansAire, zoneOuverte } from '../../zones';
 import { free } from '../../actor';
 import { absenter, type Ped } from '../../peds';
-import { type Caractere, type Caracteres, type Entree, geste } from './etat';
+import { type Caractere, type Caracteres, type Entree, geste, PAS } from './etat';
 import { poser, RANGS } from './postes';
 import { G } from './textes';
 
@@ -112,6 +112,7 @@ function cede(s: Caracteres, peds: Ped[], e: Entree, deux: boolean, sauf: number
 /** Rend sa place, et le rang qu'il tenait. */
 function sort(s: Caracteres, de: Caractere): number {
   const r = de.rang; de.rang = -1; de.quitte = s.t; de.phrase = -1; de.pres = de.arrive = de.marche = false; de.loin = true; de.pris = de.reac = de.bloque = de.secours = de.essais = de.via.length = 0; geste(de, G.REPOS);
+  de.velo = de.assis = 0; de.veutAssis = false; de.allure = PAS;
   if (s.parleur === de.qui) s.parleur = -1;
   return r;
 }

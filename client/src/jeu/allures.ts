@@ -6,6 +6,7 @@ import { epingle, RANGS } from '@shared/comportements/caracteres/postes';
 import { hypot } from '@shared/maths';
 import { enNoel } from '../decor/noel';
 import type { Pose } from '../people';
+import { poseAsseoir } from '../personnages/assis';
 import { APPUI, type Autour } from '../personnages/caracteres/allure';
 import { buildBulle } from '../personnages/caracteres/bulle';
 import { aPortee, buildObjets, lecteur } from '../personnages/caracteres/objets';
@@ -24,6 +25,8 @@ const volume = (c: { x: number; y: number }): number => Math.max(0, 1 - hypot(c.
 export function poseCaractere(i: number, q: Pose): void {
   if (epingle(i) && !enNoel()) for (const c of caracteres.c) if (c.rang === i) {
     q.carac = c.qui; q.geste = c.geste; q.gesteT = c.tg; q.maintien = APPUI;
+    // assis (T865, caracteres/assis.ts) : debout devant son siège pour la simulation, le dessin l'y recule, sans appui debout
+    const s = c.siege; if (s && c.assis > 0) { poseAsseoir(q, c.assis, s.x - s.dx, s.y - s.dy, s.z); q.maintien = 0; }
     const A = ALLURES[c.qui]; if (!A?.vise) continue;
     q.viseCas = A.vise(c, peds[i], caracteres, but);
     const dx = but.x - q.x, dy = but.y - q.y, ch = Math.cos(q.h), sh = Math.sin(q.h); q.viseX = dx * ch + dy * sh; q.viseZ = dx * sh - dy * ch; q.viseY = but.z;

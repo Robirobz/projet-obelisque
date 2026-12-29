@@ -150,7 +150,7 @@ Le propriétaire les juge ensemble sur son iPhone. Numéros de réserve pour ce 
 
 ## 6. Les huit suivants (T865 à T872)
 
-Demandés par le propriétaire le 29 décembre : « Une fois que tu auras mis en place les 5 premiers, je veux bien que tu bosses sur les 8 suivants et que tu les mettes en place et que tu merges dans la foulée. » Mêmes règles (sections 2 et 4), même socle. Numéros de réserve : B1261 à B1276.
+Demandés par le propriétaire le 29 décembre : « Une fois que tu auras mis en place les 5 premiers, je veux bien que tu bosses sur les 8 suivants et que tu les mettes en place et que tu merges dans la foulée. » Mêmes règles (sections 2 et 4), même socle. Numéros de réserve : B1340 à B1355.
 
 Quatorze personnes en tout, mais **six au plus tenues à la fois** : les plus proches du joueur. Sinon la place perdrait ses passants. Quatre des huit vivent hors de la place, dans des lieux chargés à l'approche. Les emplacements viennent du code et n'ont pas été regardés dans le jeu.
 
@@ -237,6 +237,7 @@ Boulistes et serveur ne sont pas déplacés : leur conduite cite encore la place
 
 | Tâches | Livrable | État |
 |---|---|---|
+| T865 à T872, socle | Huit postes, conduites vides, numéros `G`, `P`, lignes, `Entree`, vélo, banc, volée qui suit | fait |
 | T866a, T869a, T870a, T872a | Conduite des quatre de la place : cycliste, agent, influenceur, pigeons | après les cinq |
 | T865a, T867a, T868a, T871a | Conduite des quatre d'ailleurs : gardienne, banc, bouquiniste, chaisière | après les cinq |
 | T866b, T869b, T870b, T872b | Allure des quatre de la place | après leur conduite |

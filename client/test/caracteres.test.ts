@@ -13,13 +13,15 @@ import { APRES, G, P, PHRASES } from '@shared/comportements/caracteres/textes';
 import { CAFE, FINI, INSISTE, REPOND, REVIENT, SALUE, VEXE } from '@shared/comportements/caracteres/serveur';
 import { makeProps } from '@shared/world';
 
+/** Les six du départ, ceux des rangs. */
+const SIX = POSTES.slice(0, 6);
 const DT = 1 / 60, N = 42, W = POSTES[SERVEUR];
 const dernier = <T>(l: T[]): T => l[l.length - 1];
 const ecart = (a: number, b: number) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
 
 /** Un monde avec le joueur là où on le met ; `dit` : chaque phrase commencée, avec son heure. */
 function banc(x = W.x, y = W.y - 60) {
-  const peds = makePeds(N), s = makeCaracteres(), e: Entree = { ...entreeVide(), x, y }, go: (PedGo | null)[] = new Array(N).fill(null), props = makeProps();
+  const peds = makePeds(N), s = makeCaracteres(SIX), e: Entree = { ...entreeVide(), x, y }, go: (PedGo | null)[] = new Array(N).fill(null), props = makeProps();
   const dit: { t: number; qui: number; id: number }[] = [], gestes: number[] = [];
   const c = s.c[SERVEUR], p = peds[RANGS[SERVEUR]], moi: Autre = { x, y, fast: false }, avant = s.c.map(() => -1);
   const b = {
@@ -53,7 +55,7 @@ describe('tables', () => {
   it('un rang ne tient qu\'un poste, et sous 12 : toujours affiché quand la foule se réduit', () => {
     expect(new Set(RANGS).size).toBe(6);
     for (const i of RANGS) expect(i).toBeLessThan(12);
-    expect(makeCaracteres().c.map(c => c.rang)).toEqual(RANGS); expect(epingle(8)).toBe(false);
+    expect(makeCaracteres().c.slice(0, 6).map(c => c.rang)).toEqual(RANGS); expect(epingle(8)).toBe(false);
   });
 });
 
@@ -61,7 +63,7 @@ describe('pas commun', () => {
   it('sans joueur, les six tiennent leur poste trois minutes ; rien n\'est joué au-delà de 30 m', () => {
     const b = banc(0, 0); b.va(0, -500);
     b.run(180, () => { for (const c of b.s.c) { expect(c.geste).toBe(G.REPOS); expect(c.phrase).toBe(-1); } });
-    for (const q of POSTES) expect(Math.hypot(b.peds[RANGS[POSTES.indexOf(q)]].st.x - q.x, b.peds[RANGS[POSTES.indexOf(q)]].st.y - q.y)).toBeLessThan(0.6);
+    for (const q of SIX) expect(Math.hypot(b.peds[RANGS[POSTES.indexOf(q)]].st.x - q.x, b.peds[RANGS[POSTES.indexOf(q)]].st.y - q.y)).toBeLessThan(0.6);
   });
   it('30 m : une marge, pas de bascule à ±0,2 m du seuil', () => {
     for (const seuil of [LOIN, LOIN_OUT]) {
@@ -77,7 +79,7 @@ describe('pas commun', () => {
     expect(joue()).toBe(joue());
   });
   it('projeté sur la chaussée, il revient à son poste de lui-même, en moins de 40 s', () => {
-    for (const q of POSTES) for (const [ox, oy] of [[2, 6], [2, -6], [-7, 0], [7, 0]]) {
+    for (const q of SIX) for (const [ox, oy] of [[2, 6], [2, -6], [-7, 0], [7, 0]]) {
       // le taxi, jeté derrière sa voiture garée, doit en faire le tour : c'est lui qui éprouve le détour
       const b = banc(0, -500), p = b.peds[RANGS[POSTES.indexOf(q)]]; Object.assign(p.st, { x: q.x + ox, y: q.y + oy });
       b.attend(() => Math.hypot(p.st.x - q.x, p.st.y - q.y) < 0.2, 40); b.run(5);

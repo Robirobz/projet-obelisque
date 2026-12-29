@@ -9935,3 +9935,11 @@ Reproduit : voiture prise, emmenée, abandonnée hors de vue et rentrée, la pla
 - Photo de loin de Vignon à 34,0 texels/m au lieu de 34,2 : l'ajustement de l'outil à son plafond d'octets.
 - Essais `B1231` de `t750` et `t745` : rouges avec les anciens paquets, verts avec les nouveaux.
 - Non fait : tests de rendu, vitest entier, iPhone.
+
+## T865 : socle des huit personnages suivants (T865 à T872), 29 décembre
+
+- Huit postes à la fin de `POSTES` (les six premiers inchangés), huit conduites vides, numéros `G` 46 à 103 et `P` 33 à 64, lignes ordinaires dans `APRES`.
+- `Entree` : `siege`, `batte`, `court`, `cycle`, `sol`, `vols`. Capacités : `velo.ts`, `assis.ts`, `suivre` et coupable d'envol (`shared/pigeons.ts`), `dame.ts`, `sol.ts`. `PED_ZONES` inchangé : un personnage donne toujours sa consigne, les rectangles ne le bornent pas.
+- Piste cyclable : un potelet du décor est posé dessus (-23,63 ; -22,57), la ligne de roulage passe à y = -21,9. La piste croise des voies de voitures vers x = -30 : le cycliste n'a pas été essayé dans la circulation.
+- Essais adaptés à une table de quatorze : `caracteres*` et `caractere-taxi-place` se réduisent aux six de la place quand ils suivent un rang.
+- Non fait : aucun essai de rendu (dessin de l'assise non vu), rien d'essayé sur iPhone.
