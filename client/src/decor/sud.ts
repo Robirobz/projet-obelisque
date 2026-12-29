@@ -7,6 +7,7 @@ import { box, canvasTex, colored, rng } from './outils';
 import { QUAI, stoneShader } from '../pierre';
 import { aoSol } from '../contact';
 import { hdMonu } from '../hd';
+import { ecrireBloc, VIDE } from './fusion';
 import type { Decor } from './contexte';
 import { TEINTE_T36 } from './ciel';
 
@@ -158,6 +159,12 @@ function pont(bw: number, l: number): [THREE.BufferGeometry, number][] {
 }
 /** Abscisse où la berge de la place laisse la suite au lieu `quai` (T503). */
 const QUAI_EST = 106;
+/** T782 : confie le pont au maillage du quai, et le replie sur un point tant que son témoin est caché (`rondpoint-chaussee`, bords.ts). */
+function pontLoin(d: Decor, m: THREE.Mesh): void {
+  const temoin = new THREE.Object3D(), plat = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry, prev = d.scene.onBeforeRender; let ecrire = (_m: THREE.Matrix4) => {}, vue = true;
+  temoin.name = 'pont-loin'; d.scene.add(temoin); d.fondre('t111-quai', m, { pose: (h, o) => { ecrire = k => ecrireBloc(h, o, plat, k); } });
+  d.scene.onBeforeRender = (...a) => { prev.apply(d.scene, a); if (temoin.visible !== vue) { vue = temoin.visible; ecrire(vue ? m.matrixWorld : VIDE); } };
+}
 /** Sud : quai, pont, Seine. */
 export function sud(d: Decor): void {
   const { add, sunDir, skyTex } = d;
@@ -181,7 +188,8 @@ export function sud(d: Decor): void {
   // des quais. Il était 10 cm plus haut : depuis T121 les voitures du trafic y roulaient les roues enfoncées de 10 cm, leur ombre
   // dessous, et une contremarche barrait la chaussée au bord de l'aire de jeu (`hauteur-sol.test.ts`).
   // T390 : le nom du groupe est celui de la matière, que les zones cherchent (`voile`)
-  d.fondre('t111-quai', add(colored([...pont(BW, BL), [box(0.8, 1.1, BL, BW - 0.4, 0.55, 0), QUAI.parapet], [box(0.8, 1.1, BL, -BW + 0.4, 0.55, 0), QUAI.parapet]]), quaiM, 0, 0, WORLD.halfH + BL / 2));
+  // T782 : `pont-loin`, témoin sans dessin que le lieu `bourbon` nomme dans `remplace` : le pont se replie alors dans le maillage du quai
+  const tablier = add(colored([...pont(BW, BL), [box(0.8, 1.1, BL, BW - 0.4, 0.55, 0), QUAI.parapet], [box(0.8, 1.1, BL, -BW + 0.4, 0.55, 0), QUAI.parapet]]), quaiM, 0, 0, WORLD.halfH + BL / 2); pontLoin(d, tablier);
   const berge = (x0: number, x1: number, pied = 5): THREE.Mesh => add(colored([[box(x1 - x0, pied, BANK - WORLD.halfH + 1, 0, -pied / 2, 0), QUAI.mur], [box(x1 - x0, 1.1, 0.8, 0, 0.55, (BANK - WORLD.halfH) / 2), QUAI.parapet]]), quaiM, (x0 + x1) / 2, 0, (BANK + WORLD.halfH) / 2);
   d.fondre('t111-quai', berge(-BW - 340, -BW)); d.fondre('t111-quai', berge(BW, QUAI_EST));
   // T503 : au-delà de la porte du quai, la berge est un maillage à part, que le lieu `quai` remplace (`remplace`) : son dessus est dans le plan de la chaussée

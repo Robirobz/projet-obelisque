@@ -1793,7 +1793,7 @@ Raison, puis ancien texte.
 | B163 | People pack (T74 review, point 5; hair and skin part done in T100): h3 still has no hair variant and f1 keeps light streaks at the temple under a dark tint; the frame-by-frame look at the level switches (13 m, 30 m), at the swap in view beyond 22 m and at car entry and exit with pack models is not done |
 | B530 | T250: west rows of the garden, alpha-tested layers reach 0.44; crowns between 3.3 and 5 m still turn with the camera. Detail: `PLAN-archive.md` |
 | B712 | Caméra à pied sans collision (T361) |
-| B716 | T363 : avant un lieu au sud, découper le lointain rive gauche (`lointain-ville`, `t210-massifs`) en pièces remplaçables |
+| B716 | T363 : avant un lieu au sud, découper le lointain rive gauche (`lointain-ville`, `t210-massifs`) en pièces remplaçables : fait par T782 (29 déc., `sud-loin.ts`) |
 | B748 | T402 : `haussmann` à 40 appels sur 40 et 97 % des triangles : réunir des feuilles de peinture avant tout ajout |
 | B857 | (T555) Then the rank 2 ones marked B857 in `tools/lieux/*/notables.json`: belfry, theatres, statues |
 | B248 | Climbing online (review of T56b): a relayed short step-over is cut (`client/src/jeu/escalade.ts`, `onGrimpe`), the server does not limit end messages (`server/index.ts`, `grimpe`), heights above 2.3 m are refused (night cube), a relayed run loses its speed (T246); `multi` never run with climbing. Detail: `PLAN-archive.md` |
