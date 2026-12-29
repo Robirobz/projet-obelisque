@@ -25,7 +25,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | doing | builder-visual | PR #319 merged and reviewed; left: `louvre.md` rows, B1070, B1072. B876: evocations kept unless the owner says otherwise. Merge once ready (owner) |
+| T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | review | builder-visual | PR #319 merged and reviewed. 29 Dec, on the branch: the one sphinx in place (`galerie` v8, 59,675 of 60,000 triangles), B1072, B818. Limits: the sphinx is not visible from the garden (terrace wall of `carrousel`); its pier is taller than the real one. Not seen on an iPhone, frame time not measured. Left: `louvre.md` rows, B1070. B876: evocations kept unless the owner says otherwise. Merge once ready (owner) |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
 | T730 | Clichy ground (`clichy.md`) | review | builder-visual | - |
 | T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | review | builder-visual | T710 |
@@ -243,7 +243,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B906 | (T573) `champs`: Petit Palais porch, (-481 ; -140) heading 225: the raised camera sees sky through missing faces of the pack | todo |
 | B1062 | (T581) `havre`: mansards with round windows south of it; free 1,500 triangles first | todo |
 | B870 | (T490) notables marked B870 (`notables.json`): Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
-| B818 | (T481) Tuileries, `carrousel`, `rondpoint` : on peut rester debout dans un bassin (bandes) | todo |
+| B818 | (T481) Tuileries, `carrousel`, `rondpoint` : on sort à pied d'un bassin, même règle pour tous (`jeu.md`) | review |
 
 ## For later: multiplayer and server deployment
 
@@ -320,5 +320,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1031 | T715: walls of a neighbour inside an open place, 28 pairs named in `t715-murs`; worst: `rohan`→`tuileries`, `royale`→`malesherbes`, `rivoli`→`carrousel`, `augustin`→`havre` | todo |
 | B1032 | T726: 151 draw calls at (58 ; 659), one pass for shop glass would save about 3; rebuild `havre` (18 old vertices, `t402`); bare horizon at the end of rue Saint-Lazare while `havre` is not loaded; a tight car turn out of rue Tronchet hits the lamp-post (8.1 ; 889) | todo |
 | B921 | (T714) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
-| B1072 | (B876) `tuileries`: no Vendôme column from the strip by the Castiglione gate ((404 ; 150), facing north); about 495 triangles left there | todo |
+| B1072 | (B876) `tuileries`: Vendôme column seen from the strip by the Castiglione gate; drawn in the far city, pack untouched | review |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
