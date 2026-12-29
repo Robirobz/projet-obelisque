@@ -53,7 +53,16 @@ Repère du jeu (m) : origine l'obélisque, x vers l'est, y vers le nord. Parent 
 - **Marches des bouts : non faites.** Le sol du moteur est plat ; le tablier reste au niveau du quai.
 - **Coût du paquet** (v4, v5) : 886 700 puis 1 036 556 octets ; 38 061 puis 42 162 triangles au pire ; 23 puis 26 appels ; textures 9,9 puis 14,7 Mio ; 7 puis 11 matières.
 - **Faible à l'image** : verre à peine visible ; du bout nord, l'Institut est à 200 m et ses détails se perdent ; combles plats derrière les ailes ; quai bas vu du pont en gris uni ; escaliers sous les ailes absents. Le lieu seul montre au nord des arbres nus et un bloc beige : ce sont ceux des voisins.
-- Reste : arbres, raccord.
+
+## État après l'étape 4 (29 déc. 2026) : arbres et vie du quai
+- **Arbres** (`style.fleuve.arbres`, `commun/quai_vie.py`, clés dans `lieux/fiche.md`) : 111 vrais arbres de la place en un seul lot, à la hauteur du relevé (échelles posées de 0,4 à 1,3 environ). 61 sur le trottoir sud de x 1122 à 1517, 42 sur les quais bas, 8 au jardin de l'Infante. Ils remplacent le kit de platanes. `galerie` v9 n'en dessine aucun sur la rive droite passé x 1031 : rien n'est doublé.
+- Écarts au relevé : les troncs de x 1122 à 1167 tombaient sur la chaussée du plan et reculent vers le parapet ; les grands arbres des quais bas avancent de 2,5 m au plus vers l'eau et sont plafonnés à 0,95, sinon leur houppier traversait le parapet. Même modèle pour toutes les essences (peupliers et aulnes compris).
+- **Quai bas** : pavé nuancé de x 1270 à 1530, bittes, deux péniches sans nom (x 1322 et 1375). **Bouquinistes** : cinq étals de quatre boîtes sur le parapet, de x 1461 à 1513, trois ouverts. **Bancs** : neuf, face au fleuve. **Passants** : 38 places fixes (clients, accoudés, promeneurs du pont) sur les 150. Candélabres : 37 déjà en place, aucun ajout.
+- **Supposé** : étendue et nombre des étals (vus « vers x 1490 »), péniches, bancs du trottoir, et tout le jardin de l'Infante (pelouses, haies, buissons, arbres : le relevé n'y a rien).
+- **Coût du paquet** (v5, v6) : 1 036 556 puis 986 064 octets ; 42 162 puis 43 827 triangles au pire ; 26 puis 26 appels ; textures 14,7 puis 14,0 Mio. Un lot d'arbres coûte six appels ; le kit ôté et deux blocs fondus les rendent.
+- **Faible à l'image** : houppiers taillés droit par-dessous vus de près ; près du pont, les arbres du quai bas cachent une bonne part du pavé ; mur de quai toujours uni ; livres et gravures en aplats ; trottoir peu peuplé entre x 1200 et 1260. Personne ne marche sur le quai bas.
+- **Au raccord** : les arbres et les étals vont jusqu'à x 1520, passé la porte est (1500 ; -63,6) : `pontneuf` ne doit pas les redessiner.
+- Reste : raccord.
 
 ## Sources
 - OpenStreetMap (© les contributeurs, ODbL) : pont `w176396893`, voie `454298362`, quai, escaliers ; données de la Ville de Paris (ODbL) : bordures, murs, arbres.

@@ -6,6 +6,7 @@ import json, math, os
 import numpy as np
 
 import atlas_colonnade as AT
+import boutiques_colonnade as BC
 import brouillon as B
 import plan_lieu as PLN
 import sol_lieu as SL
@@ -177,6 +178,7 @@ class Colonnade(Palais, Eglise, Place, B.Brouillon):
 def construire(nom, fiche):
     f = os.path.join(B.DONNEES, nom + '.json')
     if not os.path.exists(f): raise SystemExit('relevé absent : python3 tools/lieux/lieu.py %s --releve' % nom)
-    sim, vie, mailles, textures, *reste = Colonnade(nom, fiche, json.load(open(f, encoding='utf-8'))).rendre(); vide = fiche['paquet']['style'].get('atlas_vide')
+    lieu = Colonnade(nom, fiche, json.load(open(f, encoding='utf-8'))); BC.brancher(lieu); sim, vie, mailles, textures, *reste = lieu.rendre(); vide = fiche['paquet']['style'].get('atlas_vide')
+    if fiche['paquet']['style'].get('horizon_sud'): import colonnade_horizon as CH; CH.poser(lieu, mailles, reste[0])
     if vide: import atlas_serre as AS; textures = AS.serrer(mailles, textures, vide, 86)
     return (sim, vie, mailles, textures, *reste)

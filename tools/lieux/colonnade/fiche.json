@@ -1,8 +1,8 @@
 {
-  "//": "Colonnade du Louvre, place du Louvre (T823, docs/details-colonnade.md). Brouillon dans un repère tourné de 6,76°, origine sur l'axe de la rue de l'Amiral-de-Coligny : façade à x -61, bord du fossé à x -36, église à x +45. Constructeur `colonnade` (étape 1 : volumes, lumière, sol) ; colonnes, sculptures, façades fines, grilles et arbres restent à dessiner.",
+  "//": "Colonnade du Louvre, place du Louvre (T823, docs/details-colonnade.md). Brouillon dans un repère tourné de 6,76°, origine sur l'axe de la rue de l'Amiral-de-Coligny : façade à x -61, bord du fossé à x -36, église à x +45. Constructeur `colonnade`. `horizon_sud` : les quais, la Seine et le Pont Neuf en fond, à ôter au raccord avec `arts` et `pontneuf`.",
   "rang": 61,
   "paquet": {
-    "version": 6,
+    "version": 7,
     "constructeur": "colonnade",
     "releve": {
       "bbox": [
@@ -261,9 +261,11 @@
           107.9
         ]
       ],
+      "horizon_sud": true,
+      "une_page": true,
       "atlas_vide": [
-        1080,
-        1568
+        1072,
+        1576
       ],
       "bancs_releve": [
         [
