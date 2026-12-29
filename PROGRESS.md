@@ -9425,6 +9425,24 @@ Fermés (relecture de T749). Ni l'un ni l'autre ne pouvait arriver sur une bouti
 
 Deux demandes de fusion portaient chacune un `vignon-v14.txt` différent : coupe du Roi du Pot-au-Feu (T750) et 41, rue Godot-de-Mauroy (T751). Réunies sous un numéro neuf, v15 : un téléphone qui garde l'une des deux v14 en cache redemande le paquet. Construction entière (`--releve`) et `--pres` posé sur la v14 du 41 : même fichier, à l'octet près. Paquets `vignon-pres-marmite-v1`, `metier-*` et annexes inchangés. Mesures : `docs/lieux/vignon.md`, « B1116 ».
 
+## T758 (29 déc.) : la devanture simple suit la HD
+
+Demande du propriétaire : que l'échange à 12 m se voie moins, sans alourdir la devanture simple, « à chaque fois ». `simple_pres.py` photographie le paquet HD livré et range la photo dans la feuille `boutiques` du lieu, à la fin de `lieu.py <lieu> --pres`. Règle, chiffres et limites : `docs/lieux/devantures-hd.md`, « La devanture simple suit la HD ».
+
+- **`havre` v23** : 2 004 568 octets (2 017 708), 64 829 triangles dans le paquet (65 119), textures décodées 13 312 octets de moins ; photos à 42 texels/m en 24 morceaux, 10,6 % de points trop clairs, écrêtés. Paquets HD inchangés à l'octet près. Relancé, l'outil répond « à jour ».
+- **Écart de couleur** (ΔE moyen à 12,5 m de face) : Théma 22,7 → 12,0 ; Edenne 16,5 → 8,3 ; Paulo 19,0 → 9,4. Flouté sur 8 pixels : 11,3 → 6,0 ; 8,6 → 4,3 ; 9,4 → 4,6.
+- **Essais ratés, pour ne pas les refaire** : reflets de la glace HD cuits comme des affiches (seuil d'opacité 0,75 aux vitrines, 0,5 aux portes) ; vantail absent de la photo de porte (plan à 0,06 m derrière lui) ; salle au soleil trop claire (normales retournées : ne pas compter celles des pièces posées en copies) ; `--pres` relit puis réécrit le paquet du lieu, ce qui faisait dire « à refaire » à `lieu.py` (corrigé : ce qu'il a écrit lui-même ne compte plus).
+- **B1086** : le mur gris qui passait devant la toile ne se voit plus dans ces trois boutiques, la photo est devant lui.
+- **Suite, les trois autres lieux (B1127)** : `amsterdam` v15, `vignon` v16, `malesherbes` v14, et `havre` v24. Chiffres et densités : même section. Propriétaire, 29 déc. : quand ça ne tient pas, baisser le détail de la photo, jamais le budget. Pas de densité ramené de 12 à 5 %.
+- **Place trouvée** : feuilles à trous `eglise` et `monuments` (`malesherbes`), `repli-sol` et `loin-clichy-sol` (`amsterdam`), leurs coins jamais lus aplatis. `vignon` n'en a pas : 32,5 texels/m.
+- **`facade` rendue (`amsterdam`)** : la première v15 l'avait cédée ; or `clichy` prend cette feuille dans son paquet (`facades`) et `havre` la compare à la sienne (`atlas_ici`) : t664 est tombé sur GitHub. Elle est revenue à l'octet près (303 594) ; sans place ailleurs il fallait descendre sous 28 texels/m (1 044 octets de trop à 28), avec les deux sols du voisin c'est 39,9. Sols avant et après, quatre vues, nuages arrêtés : 5 sur 255 au pire, sur 22 pixels. L'outil refuse maintenant (`fiches.prises`), t758 aussi ; vus rouges tous les deux.
+- **Joues** : photo de biais au lieu d'un aplat ; **B1129** : affiches de la glace dans la photo.
+- **Défauts trouvés en regardant** : store pris pour la menuiserie (elle virait au rouge) ; normales des faces du dehors tournées vers le mur, donc bandeau violet au Pot-au-Feu ; moulure cuite en trait sombre sous LAND&DONKEYS et au-dessus d'EDENNE ; bandeau d'un autre ton que la carte du nom, à cause des couleurs des voisins mêlées par le WebP au ras de la tuile (lire 2,5 texels plus loin).
+- **Automatique** : `lieu.py --metier <métier>` ; une version en ligne dont le paquet change monte seule, en `--pres` aussi (ferme B1106). Essais `t749` (dernier) et `t758` : ce dernier tombe si seul le paquet du métier change, si le paquet du lieu est l'ancien, si une joue manque (les trois cassés exprès).
+- **Nuit** : tous les lieux sont fermés la nuit, aucune boutique n'est dessinée ; pas de photo possible.
+
+Au passage sur `main` (29 déc.), l'essai t553 prenait pour un nom un morceau de la photo du dedans de Paulo (rue du Havre, 61 cm derrière la glace, large comme un bandeau) et le disait caché par le mobilier. `noms` ne garde que ce qui est sur la façade ou devant : un rectangle écarté sur 204 dans les cinq lieux, et un écran posé devant un vrai nom fait toujours tomber l'essai. Les agents de l'intérieur et de la devanture HD lancent désormais aussi les essais `commerces`.
+
 ## T761 — carte « Retour à Paris » (29 déc., branche `claude/epic-carson-ct45j9-t761`)
 
 - Cause : `jeu/passage.ts` écrivait au retour le titre et la classe du monde quitté (`TITRES[but === 'jour' ? monde : but]`, classes selon la cabine) : damier et feux du Grand Prix au retour. Le festival et Noël faisaient pareil avec leur nom (choix T64a, remplacé).
@@ -9531,6 +9549,14 @@ Propriétaire : « réduire le temps à moins de 2 minutes, si c'est possible »
 - **Passages rouges** : 22 passages de PR en échec, 36 essais rouges, 35 auraient été retenus. Le 36e (`file-joueur`, passage 51900290997) est un dépassement de délai de 60 s sur une PR qui ne changeait que du décor.
 - **Restes** : la limite de 20 travaux simultanés du compte gratuit n'est pas vérifiée (documentation GitHub inaccessible d'ici). Piste si le propriétaire veut mieux : ne plus traiter comme une suppression un paquet de lieu renuméroté (16 PR sur 40), et couper `la-haut`, `t573`, `t550-portes`, `t352` (150 à 214 s).
 
+## T702 : l'anneau de l'Étoile, étape 1 (29 déc.)
+
+- Détail, chiffres et limites : `docs/lieux/etoile.md`, « T702 ». Cause de la chaussée trop large : plan refait avec `PLN.HUB` au lieu de `hub=[]`.
+- **Grand Prix** : neuf sommets de la boucle déplacés autour de l'Arc ; elle reste sur la chaussée sauf à la bouche des Champs. `gp.test.ts` 30 sur 30.
+- **Outils communs** : `rue_de_loin.py` et `silhouettes` ne servent qu'à la fiche qui les demande. `augustin` rebâti avec et sans : identique à l'octet. `elysees` aussi sur les mêmes données ; avec `georgev` v12, seules deux images de sa vue lointaine changent (76 octets sur 9,2 Mo décodés). Son paquet livré n'est pas remplacé.
+- **Rebâtir ici ne redonne pas les paquets livrés**, même avec les outils d'avant (`augustin`, `elysees`, `georgev` : potelets, bornes, dessins du sol, repli) : relevé retéléchargé et photo d'écorce injoignable d'ici sont les causes possibles, non démêlées.
+- `t702-anneau` : 7 sur 7, et 7 échecs sur 7 sur l'ancienne version.
+- **Pas vérifié** : temps d'image, iPhone, tests de rendu, toute la suite vitest (GitHub).
 ## T701 — Rond-Point : arbres en rideaux, haie du bord nord, baies du théâtre (29 déc.)
 
 - **Paquet v14** : 2 092 212 → 2 081 332 octets (1 563 687 → 1 555 375 téléchargés), 56 063 → 57 229 triangles au pire, 42 appels et 21,2 Mio de textures inchangés. Le premier jet dépassait (2 154 820 octets, 63 397 triangles) : feuilles de haie du seul côté du joueur, `caches.py` relancé (1 498 triangles jamais vus ôtés), un arbre de jardin tous les 17 m.

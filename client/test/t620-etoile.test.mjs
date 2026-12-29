@@ -53,7 +53,8 @@ describe("T620 : le raccord de la place de l'Étoile", () => {
     const { volumes } = await lu, P = volumes.flat().filter(q => Math.hypot(q.x - CX, q.y - CY) < 26 && q.z > 49.9);
     expect(new Set(P.map(q => `${q.x.toFixed(1)} ${q.y.toFixed(1)}`)).size).toBe(86); expect(Math.max(...P.map(q => q.z))).toBeCloseTo(50.04, 2);
   });
-  it('le paquet garde la place du raccord : 1 800 000 octets au plus', () => {
-    expect(statSync(new URL(`../public/zones/etoile-v${fiche.paquet.version}.txt`, import.meta.url)).size).toBeLessThanOrEqual(1800000);
+  // T702 : 1 800 000 avant les 92 arbres du bord de l'anneau ; le budget du lieu est de 2 097 152
+  it('le paquet garde la place du raccord : 1 820 000 octets au plus', () => {
+    expect(statSync(new URL(`../public/zones/etoile-v${fiche.paquet.version}.txt`, import.meta.url)).size).toBeLessThanOrEqual(1820000);
   });
 });

@@ -99,7 +99,7 @@ The five Champs lieux (owner, 27 Dec): 69,000 triangles, 46 calls, 2,400,000 byt
 
 ## How to add a zone
 
-A place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Notable buildings: `notables.md`; look-alike signs: `enseignes.md`.**
+A place is a file (`docs/lieux/`: `fiche.md`, `controle.md`). **Notables: `notables.md`; signs: `enseignes.md`; shops: `devantures.md`.**
 
 0. Facts first: a details document like `docs/details-royale-tuileries.md`; raw downloads never committed. Licences, credits: `CLAUDE.md` §3. No name, sign or poster.
 1. New place: `python3 tools/lieux/lieu.py <nom> --nouveau --cadre x0,x1,y0,y1 --porte x,y,nx,ny --releve` writes a draft `tools/lieux/<nom>/fiche.json` (survey; `opencities.md`). Then edit it (door, area, height, `vie.pelouses`).

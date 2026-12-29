@@ -23,6 +23,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
+| T758 | Simple front = photo of its HD front, always (owner, 29 Dec), made by `lieu.py <place> --pres`; shared inside: `lieu.py --metier <trade>`. All six done, no pack heavier (`devantures-hd.md`). Not run: rendering tests, iPhone | review | builder-devanture | T737 |
 | T761 | Grand Prix: leaving it shows « back to Paris », not the chequered card (owner, 29 Dec) | review | builder-gameplay | `jeu.md`. Not seen in game or iPhone |
 | T762 | Grand Prix: 3 stretches twice as wide (owner, 29 Dec) | review | builder-visual | 26 m over 120, 131, 159 m. Left: frame time, iPhone |
 | T763 | Grand Prix: AI racers about 10 s a lap faster (owner, 29 Dec) | review | builder-gameplay | `jeu.md`. Best laps 98.6 to 111.3 s simulated. Not seen in game. Follow-up B1138 |
@@ -35,7 +36,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T701 | Rond-Point: curtain-trimmed trees, sandy ground, floating hedge, theatre window frames (`champs-reste.md`) | review | builder-visual | Package v14: the 4 avenue rows are curtains, sand below, hedge rooted, theatre wing in two storeys from a photo. 2,081,332 bytes, 57,229 triangles, 42 calls. Remains: `champs` and `elysees` still show the old Rond-Point far view (rebuild). Limits: rotunda frames estimated; frame time and iPhone not measured |
-| T702 | Étoile, two steps: ring (roadway width, big trees, cars, lamps), then façades (nine bays, dormers, bare gable) (`champs-reste.md`) | doing | builder-visual | Owner's go, 29 Dec |
+| T702 | Étoile, two steps: ring, then façades (`champs-reste.md`) | doing | builder-visual | Owner's go, 29 Dec. **Step 1 done, step 2 to do** (nine bays, relief dormers, bare gable seen from (-2240; -3.5)). Step 1: kerb at 82.8–83.7 m from the Arc (was 89–91), 233 surveyed trees (141), 14 lamps and 24 car silhouettes in the view from `georgev`, Grand Prix barriers moved. Limits: ring cars absent from that view; planes 15–40 % too tall; frame time and iPhone not verified (`docs/lieux/etoile.md`) |
 | T703 | Grand Palais: west façade (`champs-reste.md`) | review | builder-visual | `champs` v13: real composition in relief at the north-west corner (the only part seen, from the `rondpoint` gardens), flat for the court and Palais d'Antin. +25,076 bytes, worst triangles unchanged (60,308), 40 calls (cap). Remains: `rondpoint` `repli-volumes`, leave out `champs-palais-ouest` (4,940 bytes free). Not verified: iPhone, frame time, night |
 | T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
@@ -307,3 +308,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1140 | (T764) Online: racers also stand, with their name, by the cabin | doing |
 | B1085 | (T738) Ouvrir `paix` : raccord avec `vendome` (`docs/lieux/paix.md`), bras Capucines/Casanova et hôtels d'angle | todo |
 | B1064 | (T733) browser test of it | todo |
+| B1155 | (T702) `Brouillon` rebuilds the plan with Concorde's two hôtels and drops the kerb-based roadway: check the other rotated boulevard places (augustin, elysees, georgev, haussmann, malesherbes, vignon), not verified | todo |
+| B1156 | (T702) `georgev` seen from the Étoile (`repli-*`): add lamps and car silhouettes (`silhouettes`) | todo |

@@ -134,8 +134,9 @@ function dessinerGarees(cx: number, cy: number, dt: number): void {
   const n0 = cars.length + AI_N + parked.length, ouvertes = enGp() ? [] : rangsGarees();
   for (let i = 0; i < ouvertes.length; i++) {
     const l = ouvertes[i]; if (rangs.some(r => r.l === l)) continue;
+    // T702 : la vue lointaine montrait déjà ces voitures, elles y sont dès cette image ;
     // la même rue rouverte pendant que ses voitures repartaient : elles reprennent où elles en étaient
-    const k = rangs.findIndex(r => r.l[0].cle === l[0].cle), r: Rang = { l, entree: k < 0 ? 0 : rangs[k].entree, ouverte: true };
+    const k = rangs.findIndex(r => r.l[0].cle === l[0].cle), r: Rang = { l, entree: l[0].vue ? ENTREE_ETALE + ENTREE_S : k < 0 ? 0 : rangs[k].entree, ouverte: true };
     if (k < 0) rangs.push(r); else rangs[k] = r;
     for (const g of l) rangDe.set(g, r);
   }
