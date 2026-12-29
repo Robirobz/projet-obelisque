@@ -21,8 +21,9 @@ export const POSTES: readonly Poste[] = [
   { nom: 'serveur', x: 24, y: 169.6, h: -Math.PI / 2, zone: 19 },
   // demi-place est, tourné au nord-est : la tour Eiffel et l'obélisque sont dans son dos
   { nom: 'touriste', x: 34, y: 20, h: 0.83, zone: 13 },
-  // entre le trottoir et la portière de la voiture garée TAXI_GAREE, dos à elle
-  { nom: 'taxi', x: 54.5, y: 164.45, h: Math.PI / 2, zone: 9 },
+  // entre le trottoir et la portière de la voiture garée TAXI_GAREE, dos à elle : dans le creux entre deux de ses ronds pleins, là où
+  // le dos touche la tôle (bassin à 0,5 m, il recule de 0,3, client/src/personnages/caracteres/taxi.ts)
+  { nom: 'taxi', x: 55.17, y: 164.31, h: Math.PI / 2, zone: 9 },
   // au pied du mur des Tuileries : le jardin est hors des zones de promeneurs
   { nom: 'tireur', x: 96, y: 30, h: Math.PI / 2, zone: 15, avec: POINTEUR },
   { nom: 'pointeur', x: 97.3, y: 30.3, h: Math.PI / 2, zone: 15, avec: TIREUR },

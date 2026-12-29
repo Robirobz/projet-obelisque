@@ -680,7 +680,8 @@ export function buildPeople(scene: THREE.Scene, n: number, crowdCap = 0): People
     places(t) { for (let i = 0; i < t.length && i < n; i++) { pl[i] = t[i]; eff[i] = cible(i); } },
     silhouette: i => propre(i),
     habiller(i, h) { if (habitVoulu[i] !== h) { habitVoulu[i] = h; essayage = true; } },
-    habille: i => habit[i] && habit[i] === habitVoulu[i] ? eff[i] : -1,
+    // sur le corps du paquet demandé seulement : un chapeau taillé pour lui flotterait sur le corps de secours
+    habille: i => { const h = habit[i]; return h && h === habitVoulu[i] && eff[i] === parRang[h.corps] ? eff[i] : -1; },
     reposDe: i => ({ ...geo(eff[i]), R: rest[eff[i]] }),
     modelesJoueurs: () => rangJ,
     maillage(i) { const g = meshes[eff[i]][0].im.geometry, n = Math.min(g.drawRange.count, g.index!.count); return { ...geo(eff[i]), idx: g.index!.array.slice(0, n), poing: poingsU[eff[i]] }; },

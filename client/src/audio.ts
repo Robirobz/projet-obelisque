@@ -330,5 +330,18 @@ export function plaque(volume = 1): void { if (ctx) cloche(1180, 0.22 * volume, 
 export function coeur(volume = 1): void { if (!ctx) return; bruit(0.09, u => Math.sin(Math.PI * u), 'lowpass', 90, 55, 1.6 * volume); bruit(0.08, u => Math.sin(Math.PI * u), 'lowpass', 75, 50, 1.1 * volume, 0.16); }
 /** Culasse : deux clics. */
 export function culasse(): void { if (!ctx) return; bruit(0.03, u => 1 - u, 'highpass', 2400, 1800, 0.35, 0.12); bruit(0.04, u => 1 - u, 'highpass', 1900, 1500, 0.4, 0.26); }
+/** Sifflet à bille du voiturier : deux coups, le second plus long, roulés par la bille. */
+export function coupDeSifflet(volume = 1): void {
+  if (!ctx || volume <= 0.04) return;
+  const c = ctx, t0 = c.currentTime + 0.25;
+  for (const [d, l] of [[0, 0.16], [0.24, 0.5]]) {
+    const o = c.createOscillator(), r = c.createOscillator(), rg = c.createGain(), g = c.createGain(), t = t0 + d;
+    o.type = 'triangle'; o.frequency.setValueAtTime(2250, t); o.frequency.linearRampToValueAtTime(2420, t + 0.05); o.frequency.linearRampToValueAtTime(2300, t + l);
+    r.frequency.value = 34; rg.gain.value = 130; r.connect(rg).connect(o.frequency);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.07 * volume, t + 0.02); g.gain.setValueAtTime(0.07 * volume, t + l - 0.05); g.gain.linearRampToValueAtTime(0, t + l);
+    o.connect(g).connect(c.destination); o.start(t); r.start(t); o.stop(t + l + 0.02); r.stop(t + l + 0.02);
+  }
+  bruit(0.7, u => (u < 0.24 || u > 0.35 ? 1 : 0) * 0.5, 'highpass', 2600, 2600, 0.02 * volume, 0.25);
+}
 /** Tasse posée sur le marbre (T856b) : soucoupe, puis cuillère. */
 export function tasse(volume = 1, retard = 0): void { if (!ctx || volume <= 0.04) return; cloche(1900, 0.05 * volume, 0.1, retard); cloche(3150, 0.03 * volume, 0.22, retard + 0.07); }

@@ -15,20 +15,24 @@ export interface Habit {
 
 /** Une posture : des nombres, fondus un à un vers ceux du geste. Par bras (droit à 0, gauche à BRAS) : poids, poignet devant, hauteur et
  *  écart (m, pour un corps de 1,75 m, écart positif de son côté), coude (-1 rentré, 1 en dehors), vrille et flexion de la main (rad). */
-export const BRAS = 7, BUSTE = 14, TETE = 17, POSTURE_N = 20;
+export const BRAS = 7, BUSTE = 14, TETE = 17, RECUL = 20, POSTURE_N = 21;
 export type Posture = Float32Array;
 function bras(p: Posture, o: number, x: number, y: number, z: number, coude: number, vrille: number, flex: number): void {
   p[o] = 1; p[o + 1] = x; p[o + 2] = y; p[o + 3] = z; p[o + 4] = coude; p[o + 5] = vrille; p[o + 6] = flex;
 }
 export const droite = (p: Posture, x: number, y: number, z: number, coude = 0, vrille = 0, flex = 0): void => bras(p, 0, x, y, z, coude, vrille, flex);
 export const gauche = (p: Posture, x: number, y: number, z: number, coude = 0, vrille = 0, flex = 0): void => bras(p, BRAS, x, y, z, coude, vrille, flex);
-/** Buste : penché en avant, tourné vers sa gauche, incliné vers sa droite (rad). Le bassin et les jambes restent à la marche. */
+/** Buste : penché en avant, tourné vers sa gauche, incliné vers sa droite (rad). Les jambes restent à la marche ; le bassin : `recul`. */
 export function buste(p: Posture, avant: number, tourne = 0, cote = 0): void { p[BUSTE] = avant; p[BUSTE + 1] = tourne; p[BUSTE + 2] = cote; }
 /** Tête, en plus du buste : baissée (négatif : menton levé), tournée vers sa gauche, inclinée vers sa droite (rad). */
 export function tete(p: Posture, bas: number, tourne = 0, cote = 0): void { p[TETE] = bas; p[TETE + 1] = tourne; p[TETE + 2] = cote; }
 
-/** Un geste : la posture voulue à l'âge `tg` (s) ; `p` arrive à zéro (bras à la marche). `t` : horloge (s), pour ce qui se répète. */
-export type Geste = (p: Posture, tg: number, t: number) => void;
+/** Bassin en retrait (m), pieds sur place : s'adosser, s'incliner. Les genoux et la hauteur suivent. */
+export function recul(p: Posture, m: number): void { p[RECUL] = m; }
+
+/** Un geste : la posture voulue à l'âge `tg` (s) ; `p` arrive à zéro (bras à la marche). `t` : horloge (s), pour ce qui se répète ;
+ *  `cap` : cap du corps tel qu'il est dessiné (rad), pour tendre la main vers un point du monde. */
+export type Geste = (p: Posture, tg: number, t: number, cap?: number) => void;
 
 /** Où sont les os du promeneur qui le joue, à l'image en cours. */
 export interface Corps {
