@@ -123,4 +123,48 @@ describe('rame voie 2 et trajet Saint-Lazare ↔ Pont-Cardinet (PR 2 & PR 3)', (
     const sTunnel = (COULOIR.tunnelY0 + COULOIR.tunnelY1) / 2 - (RAME_V2.y0 + RAME_V2.longueur / 2);
     expect(facteurTunnel(sTunnel)).toBeGreaterThan(0.8);
   });
+
+  it('permet de marcher du quai 1-2 jusque dans la rame voie 2 (portes ouvertes) puis de traverser les 3 voitures', async () => {
+    const { ouvrirZone, fermerZone, poserRonds } = await import('@shared/world');
+    const { makeWalker, stepWalker } = await import('@shared/walker');
+    const { LAZARE_O } = await import('@shared/train');
+    const { fixes, portes, quaiVide, aire } = solidesRame();
+    // Boîte exacte du quai 1-2 (lazare.py : x = -14,0, hw = 2,28 → bord est à -11,72)
+    const cQuai = lazareMonde(-14.0, 74.65);
+    const quai12: BoxShape = { kind: 'box', x: cQuai.x, y: cQuai.y, hw: 2.28, hh: 33.35, ca: LAZARE_O.ca, sa: LAZARE_O.sa, tag: 'zone-aire' };
+
+    const sim = {
+      nom: 'test-train-marche',
+      aire: [quai12, aire],
+      solides: [...fixes, ...portes, ...quaiVide],
+      trottoirs: [],
+    };
+    ouvrirZone(sim, -2);
+    try {
+      // Portes ouvertes et rame à quai
+      poserRonds(quaiVide, false);
+      poserRonds(portes, false);
+
+      const cfg = { speed: 4.5, accel: 30, turn: 10, radius: 0.35 };
+      const depart = lazareMonde(-13.2, PORTES_Y[0]);
+      const w = makeWalker(depart.x, depart.y, 0);
+      // Marcher tout droit vers +x local (du quai 1-2 vers le centre de la rame voie 2)
+      for (let i = 0; i < 60; i++) stepWalker(w, LAZARE_O.ca, LAZARE_O.sa, cfg, [], 1 / 60);
+      expect(dansRame(w.x, w.y, RAME_V2.zPlancher)).toBe(true);
+
+      // Continuer tout droit vers +y local à travers les 3 voitures jusqu'à la voiture 3
+      for (let i = 0; i < 600; i++) stepWalker(w, -LAZARE_O.sa, LAZARE_O.ca, cfg, [], 1 / 60);
+      expect(mondeLazare(w.x, w.y).ly).toBeGreaterThan(PORTES_Y[2] - 2);
+
+      // Portes fermées : impossible d'entrer depuis le quai
+      poserRonds(portes, true);
+      const w2 = makeWalker(depart.x, depart.y, 0);
+      for (let i = 0; i < 80; i++) stepWalker(w2, LAZARE_O.ca, LAZARE_O.sa, cfg, [], 1 / 60);
+      expect(dansRame(w2.x, w2.y, RAME_V2.zPlancher)).toBe(false);
+    } finally {
+      poserRonds(quaiVide, true);
+      poserRonds(portes, true);
+      fermerZone('test-train-marche', -2);
+    }
+  });
 });

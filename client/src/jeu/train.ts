@@ -16,6 +16,7 @@ import {
   type EtatCycleTrain,
 } from '@shared/train';
 import { poserRonds, type SolidShape } from '@shared/world';
+import { zoneOuverte } from '@shared/zones';
 import { ambianceRame, bipPortes, croisementTrain, glissePortes, tractionTrain } from '../audio-train';
 import { viserSujet } from '../decor/efface';
 import { expoBase } from '../decor/nuit';
@@ -34,6 +35,7 @@ const TOUS_SOLIDES: SolidShape[] = [...SOLIDES_FIXES, ...SOLIDES_PORTES, ...SOLI
 let decors: RameDecors | null = null;
 let couloir: CouloirDecors | null = null;
 let montree = false;
+let synchro = false;
 let portesBloquees = true;
 let rameAbsente = false;
 let dedans = false;
@@ -120,18 +122,20 @@ completerZone('lazare', {
     montree = on;
     if (on) {
       masquerStatique();
-      // À l'ouverture : la barrière de quai vide est retirée tant que la rame est à quai
-      poserRonds(SOLIDES_QUAI_VIDE, false);
+      // Les solides ne sont inscrits dans STATICS qu'au moment d'ouvrirZone() : synchro les règle au premier pas ouvert
+      synchro = false;
       rameAbsente = false;
       portesBloquees = true;
       dernierBip = -1;
       croiseJoue = false;
     } else {
       quitterTrajet();
-      // Remet tous les solides avant fermeture pour garder un état propre
-      poserRonds(SOLIDES_FIXES, true);
-      poserRonds(SOLIDES_PORTES, true);
-      poserRonds(SOLIDES_QUAI_VIDE, true);
+      if (synchro) {
+        poserRonds(SOLIDES_FIXES, true);
+        poserRonds(SOLIDES_PORTES, true);
+        poserRonds(SOLIDES_QUAI_VIDE, true);
+      }
+      synchro = false;
       portesBloquees = true;
       rameAbsente = false;
       dedans = false;
@@ -173,7 +177,7 @@ function degagerSeuil(): void {
 
 /** Un pas de simulation : cycle horaire, collisions des portes/quai vide, départ/retour trajet et audio. */
 export function pasTrain(): void {
-  if (!montree || !decors) {
+  if (!montree || !decors || !zoneOuverte('lazare')) {
     dedans = false;
     presQuai = false;
     return;
@@ -182,18 +186,24 @@ export function pasTrain(): void {
   const c = cycleTrain(tSec);
   dernierCycle = c;
 
-  // 1) Gestion des solides selon que la rame est à quai (s ≈ 0) ou en trajet (voie 2 vide)
+  // 0) Synchronisation initiale dès qu'ouvrirZone('lazare') a inscrit TOUS_SOLIDES dans STATICS
   const absente = !c.aQuai;
-  if (absente !== rameAbsente) {
+  if (!synchro) {
+    synchro = true;
+    rameAbsente = absente;
+    portesBloquees = c.aQuai && !c.passable;
+    poserRonds(SOLIDES_QUAI_VIDE, absente);
+    poserRonds(SOLIDES_FIXES, !absente);
+    poserRonds(SOLIDES_PORTES, portesBloquees);
+  } else if (absente !== rameAbsente) {
+    // 1) Transition à quai ↔ en trajet
     if (absente) {
-      // Le train quitte la gare : embarque le joueur s'il est dedans !
       if (dansRame(walker.x, walker.y, walker.z ?? 0)) demarrerTrajet();
       poserRonds(SOLIDES_FIXES, false);
       poserRonds(SOLIDES_PORTES, false);
       poserRonds(SOLIDES_QUAI_VIDE, true);
       portesBloquees = false;
     } else {
-      // Le train est de retour à Saint-Lazare : rétablit la rame à quai et libère le joueur
       poserRonds(SOLIDES_QUAI_VIDE, false);
       poserRonds(SOLIDES_FIXES, true);
       poserRonds(SOLIDES_PORTES, !c.passable);
