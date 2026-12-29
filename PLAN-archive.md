@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 29 Dec: T751, the interface in ten languages following the browser (PR #327), then the display and wording fixes of its review (fractions and units in Arabic, menu track names, cut titles, button labels, rules under the buttons). Left: native proofreading, his iPhone, rendering suites not run.
 - 29 Dec: T754, follow-ups of T752/T753's review: a slow but live network gets through a jump (15 s without progress, 90 s at most, KB shown), the forced reload no longer hangs on `version.txt`, truer reasons, reload card opened when reloading is the remedy; new texts in the ten languages (T751). Not run: rendering tests, iPhone, real slow network.
 - 29 Dec: T753 (called T751 on its branch), a failed teleport says why, loads even at minimum sharpness, can be retried at once; T752, twenty taps top right, a warning, then the latest version without the cache (settings and records kept). Merged with this branch, not reviewed. Not run: rendering tests, iPhone, two phones online.
 - 29 Dec: T738, T739 (PR #324): start of the rue de la Paix (`paix`, child of `vendome`), survey and façades of n° 1, 3 and 5, closed: nothing changes in the game until B1085 opens it. `builder-visual` moves to `opus`, `medium` effort (owner). Not run: rendering tests, frame time, night, iPhone.
@@ -1666,3 +1667,4 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | B1080 | Notre-Dame-de-Lorette rebuilt from photos and LiDAR, one drawing for `peletier` v15 and `maubeuge1` v13 (`peletier.md`) | done | builder-visual | T710. Seen whole only from the end of rue Laffitte. Not run: frame time (+9,900 triangles at worst). |
 | B1081 | Boulevard de Magenta crossing, `maubeuge3` v13 (`maubeuge4` v10 follows): islands, paint, signals from photos (`maubeuge3.md`) | done | builder-visual | T710. North bank furniture left. |
 | B1084 | Basins (review of PR #320): a body outside is never carried in, whatever it rides; no exit longer than 1.21 m in one step, all six zones (`jeu.md`) | done | builder-gameplay | `t1084-bassins`. Not run: rendering tests. A body wedged between rim and hedge can freeze there: B1091. Not seen on an iPhone |
+| T751 | Interface en 10 langues selon le navigateur (`jeu.md`, « Languages »). Reste : relecture par des natifs, iPhone, rendu non lancé | done | builder | |
