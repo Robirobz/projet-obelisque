@@ -647,6 +647,44 @@ Mesuré : paquet 371 364 octets, atlas 2,56 Mio ; vieille officine de 4,5 m, 4 6
 
 Défauts qui restent : les travées sont des images, un peu floues à 3 m et plates de biais ; sur les bas de meubles et comptoirs unis, le reflet de la vitre fait des taches ; `vase`, `alambic` et mortiers montrent leurs facettes à moins d'un mètre ; les pots en volume ne portent que deux noms de plantes.
 
+### Le chocolatier (T845)
+
+`tools/lieux/commun/metier_chocolatier.py`, métier `chocolatier` : chocolats, confiserie, macarons. Aucune adresse encore ; vu au banc seulement.
+
+- **Ce qui se lit** : à 8 m, le mur de coffrets ou de bocaux éclairé, la vitrine-comptoir, les pyramides ou la tablette géante ; à 3 m, bonbons décorés, tablettes, ballotins à ruban, sucettes.
+- **Deux styles** dans le même atlas, `salle(A, style=…)` : `maison` (brun profond, laiton, marbre, chêne) et `confiserie` (menthe, rose, crème, sol en damier). Le mur peint fait 8,28 m, lu depuis `depart`, puis repris du début.
+- **`salle`** : `vitrines` [(s0, s1)], podiums au ras des glaces, dessus à `VITRINE` (0,42 m) ; avec un troisième terme `True`, une marche arrière à `MARCHE` (0,62 m) ; `comptoir` (s0, s1), dessus à `COMPTOIR`, à poser à d = -1,85 ; `plateaux`, ses plateaux peints (0, 1 bonbons, 2 macarons, 3 pâtes de fruits) ; `sol`, `meuble` : autre sol, autre laque.
+- **Deux voisines différentes** : changer de style, puis `depart`, `meuble`, `sol`, et la marchandise de tête.
+- **Le chocolat se lit** par ses décors clairs, ses papiers dorés, et la lumière imposée à ses facettes (`luit`) ; le poser sur une nappe ou un plateau clair ; la cabosse sur `socle-haut`, brun sur brun, est la moins lisible de la démonstration.
+- **À part** : `MATIERES`, `COULEURS`, `ATLAS`, `peindre(A)`, comme les bijoux. Pas essayé.
+
+| Pièces | Triangles | Largeur × hauteur × profondeur (m) | Quoi |
+|---|---|---|---|
+| `bonbons-noirs`, `bonbons-couleurs` | 248 | 0,41 × 0,05 × 0,32 | plateau de bonbons en relief, quelques places vides |
+| `plateau-bonbons`, `plateau-ganaches`, `plateau-macarons`, `plateau-fruits` | 16 | 0,38 × 0,15 × 0,21 | plateau penché, tout dans l'image |
+| `coffret-ouvert-brun`, `coffret-ouvert-rouge` | 50 | 0,33 × 0,25 × 0,32 | coffret garni, couvercle relevé |
+| `coffrets-1`, `coffrets-2`, `coffrets-3` | 76 à 106 | 0,33 × 0,21 × 0,25 | coffrets fermés empilés, nœud |
+| `ballotins-bruns`, `ballotins-pastel` | 114 | 0,36 × 0,17 × 0,24 | trois ballotins à ruban |
+| `tablettes-1`, `tablettes-2` | 94 | 0,62 × 0,20 × 0,12 | sept tablettes sur un présentoir |
+| `tablette-geante`, `tablette-geante-lait` | 166 | 0,42 × 0,58 × 0,18 | noir ou lait, papier doré déchiré |
+| `cabosse` | 434 | 0,20 × 0,48 × 0,19 | cabosse de chocolat à demi dorée, sur pied |
+| `rochers` | 882 | 0,31 × 0,26 × 0,30 | coupe de rochers en papier doré |
+| `macarons-roses`, `macarons-verts` | 1 056 | 0,34 × 0,47 × 0,33 | pyramide, cinq rangs |
+| `bocaux-1`, `bocaux-2` | 426 | 0,42 × 0,31 × 0,16 | trois bocaux, six sortes de bonbons |
+| `sucettes` | 508 | 0,35 × 0,43 × 0,13 | pot de sucettes |
+| `balance` | 542 | 0,49 × 0,36 × 0,15 | balance de laiton, plateaux garnis |
+| `socle-bas`, `socle-menthe`, `socle-haut` | 18 | 0,37 × 0,12 × 0,37 | socles de 12, 20 et 30 cm |
+| `table-brune`, `table-menthe` | 110 | 1,20 × 0,80 × 0,56 | table de vente, paquets dessous |
+| `image-cacao`, `image-sucre` | 28 | 0,64 × 0,94 × 0,04 | cadre mural, sans texte ; le mur peint porte déjà le cacao (`maison`) ou les sucettes (`confiserie`) : y poser l'autre, ou aucun |
+| `caisse` | 22 | 0,28 × 0,29 × 0,16 | écran de caisse |
+| `sac-brun`, `sac-rose` | 26 | 0,22 × 0,31 × 0,11 | sac de la boutique, sans nom |
+| `suspension` | 50 | 0,20 × 0,65 × 0,20 | à z = 2,4, plafond à 2,95 |
+| `lustre` | 216 | 0,46 × 0,67 × 0,42 | à z = 2,3, plafond à 2,95 |
+
+**Mesures** (`banc_metier.py`) : 37 pièces, 7 666 triangles, 380 720 octets sur 400 000, atlas 704 × 640, 2,43 Mio. Démonstration de 4,5 m : 4 112 triangles dedans, 4 462 en tout ; de 11 m : 3 764 et 4 210 ; 3,41 Mio chacune. Une pyramide coûte autant que quatre plateaux de bonbons : deux au plus par boutique.
+
+**Défauts** : le globe des suspensions montre ses pans à 3 m ; la tablette géante pâlit sous le reflet de la glace, vue de face ; les sujets ronds (rochers, cabosse) restent à facettes à moins de 1 m ; les quatre plateaux peints sont à alterner ; il reste 19 280 octets au paquet pour d'autres pièces.
+
 ## Intérieurs à part
 Un intérieur demandé par le propriétaire pour une adresse précise, différent du standard de son métier. Il n'appartient qu'à cette adresse.
 - **Il ne dépend plus du métier** : tout est dans le paquet de l'adresse (pas de `metier`), comme Théma et Edenne. Tant qu'on ne la rebâtit pas, rien de ce qui change ailleurs ne l'atteint. La rebâtir, en revanche, relance sa recette avec le code du moment, métier compris : l'outil le dit et s'arrête (ci-dessous). Prix : son propre téléchargement et son propre atlas, comptés dans les mêmes bornes.

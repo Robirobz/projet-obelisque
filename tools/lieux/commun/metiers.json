@@ -9,6 +9,7 @@
  "hotel": {"version": 1, "sha256": "05915a0aa96cdeddf0effcf973d2f8b7b81595e788c79bb1f1dea38b3690c438"},
  "epicerie": {"version": 1, "sha256": "4d851ce68a63416927833ba73c5318785e9884f8c60fc6e86d6fa15400b3ea8c"},
  "pharmacie": {"version": 1, "sha256": "787c10f3c8603613dcfa7db1ba82522a7d1dd21a71cb094794b96fba8398d28f"},
+ "chocolatier": {"version": 1, "sha256": "cf7f80441b01faafb9bb46e06ebb8f4839165a5334d8921d04a57705f50b1f12"},
  "restaurant": {"version": 1, "sha256": "1ddf5de27061d0afaef9712dd4e0b3c72b3d9b1bf5c3d44b13c3f3fb54a46af2"},
  "vetements": {"version": 2, "sha256": "e92396d77c978db38816cf524e108ed53c51aed5c33787f9a03467c77d8d5b79"},
  "//": "une ligne par métier (lieu.py --metier)"

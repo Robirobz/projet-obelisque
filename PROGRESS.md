@@ -9797,3 +9797,9 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Corrigé après la première planche : suspensions devant « PHARMACIE » et « ORDONNANCES », mots plus clairs que leur bandeau, pot caché par un montant, travées d'ordonnances identiques côte à côte, pièces qui se touchaient dans la boutique modèle.
 - Chaque pièce regardée de près par un aperçu hors jeu de la boutique modèle (script non commité). Sonde de T850 : rien dans les deux démonstrations ni dans le modèle.
 - Non fait : aucune rue, aucune façade au soleil, aucun essai de rendu autre que le banc, vitest entier laissé à GitHub.
+## T845 : l'intérieur partagé du chocolatier (29 déc.)
+
+- `metier_chocolatier.py` : 37 pièces, 7 666 triangles en tout, deux styles de salle dans un atlas de 704 × 640 (2,43 Mio). Aucune adresse, donc aucune image à plat à refaire.
+- Premier passage au banc : maison trop pâle, plateaux du comptoir délavés, rochers sans contraste. Corrigé : bruns plus profonds, niches moins jaunes, fonds de plateau champagne.
+- Vues de près (démonstrations provisoires, 1,15 m puis 0,75 m de la façade). Refaits : macarons (crème et collerette au lieu d'un disque plat), sucettes (spirale entière), rochers (caissette et feuille froissée), cabosse (deux rangs de plus), couvercle du coffret ; ruban tombé devant le coffret retiré, il semblait flotter.
+- Sonde de T850 : démonstrations sans défaut ; dans le modèle, un coffret entrait dans un socle, écarté de 5 cm.
