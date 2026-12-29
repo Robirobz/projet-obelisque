@@ -7,7 +7,7 @@ vi.mock('../src/jeu/monde', async () => {
   const peds = makePeds(42);
   return { AI_N: 14, ai: Array.from({ length: 14 }, () => ({ gone: 1, st: { x: 0, y: 0 } })), cars: CAR_SLOTS.map(([x, y, h]) => ({ s: makeCar(x, y, h), px: x, py: y, ph: h, remote: false, touched: 0 })),
     carSrc: CAR_SLOTS.map(() => -1), fleetColors: [], fleetModels: [], DT: 1 / 60, TOUCH_MS: 1000, peds, pedSt: peds.map(p => p.st), pedGo: new Array(42).fill(null), PED_N: 42, pedVus: 42, shown: () => true,
-    walker: { x: 0, y: 0, h: 0, vx: 0, vy: 0 } };
+    walker: { x: 0, y: 0, h: 0, vx: 0, vy: 0 }, meBody: { lg: { t: 0, dur: 0 } }, allCarStates: [], world: { props: [] } };
 });
 vi.mock('../src/jeu/voiture', () => ({ get mode() { return jeu.mode; }, get driving() { return jeu.driving; } }));
 vi.mock('../src/jeu/trottinette', () => ({ enTrott: () => false }));
