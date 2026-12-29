@@ -32,10 +32,11 @@ describe('saut à la finesse au minimum', () => {
     expect(await allerZones(X, Y, DE, attendre)).toMatchObject({ quoi: 'absent' }); lacherCible(); peiner();
     rate = () => Promise.reject(new TypeError('Failed to fetch'));
     expect(await allerZones(X, Y, DE, attendre)).toMatchObject({ quoi: 'reseau' }); lacherCible(); peiner();
-    expect(demandes).toBe(2);
+    // une demande pour le 404 ; la coupure, elle, est redemandée (T755)
+    const avant = demandes; expect(avant).toBeGreaterThan(2);
     rate = () => new Response(bon);
     expect(await allerZones(X, Y, DE, attendre)).toBeNull(); lacherCible();
-    expect(zoneOuverte(R.nom)).toBe(true); expect(demandes).toBe(3);
+    expect(zoneOuverte(R.nom)).toBe(true); expect(demandes).toBe(avant + 1);
 
     // arrivé, la finesse toujours au minimum : la zone reste ouverte
     peiner(); expect(attenteZones()).toBe('finesse au minimum');
@@ -93,6 +94,70 @@ describe('saut à la finesse au minimum', () => {
   it('à la reprise au lancement, la limite reste 15 s', async () => {
     const r = await lent({ morceaux: 60, depart: true });
     expect(r.ouverte).toBe(false); expect(r.s).toBeLessThan(17);
+  }, 30000);
+  // T755 : des `fetch` qui échouent vraiment. `demande(n, bon)` répond au n-ième ; `cachee(image)` : la page est quittée
+  async function coupures({ demande, cachee = () => false, enLigne = true, cache = null, decodeur }) {
+    vi.resetModules();
+    let horloge = 1000, images = 0, ecoute, etait = false;
+    const page = { baseURI: 'http://essai/', hidden: false, addEventListener: (_, f) => { ecoute = f; } }, bon = paquet(R, []), demandes = [];
+    vi.spyOn(performance, 'now').mockImplementation(() => (horloge += 0.05));
+    vi.stubGlobal('location', { search: '?zonebase=http://essai/', protocol: 'http:' }); vi.stubGlobal('document', page); vi.stubGlobal('navigator', { onLine: enLigne });
+    if (cache) vi.stubGlobal('caches', { keys: async () => [], delete: async () => true, open: async () => ({ match: async () => new Response(bon), put: async () => {} }) });
+    if (decodeur) vi.stubGlobal('DecompressionStream', decodeur);
+    vi.stubGlobal('fetch', async u => {
+      if (!u.endsWith(nomPaquet(R))) return new Response('', { status: 404 });
+      demandes.push({ s: horloge / 1000, cachee: page.hidden });
+      return demande(demandes.length, () => new Response(bon), () => page.hidden);
+    });
+    const jeu = await import('../src/jeu/zones'), shared = await import('@shared/zones');
+    const attendre = async () => {
+      horloge += 500; images++;
+      page.hidden = cachee(images); if (page.hidden && !etait) ecoute?.(); etait = page.hidden;
+      await patienter();
+    };
+    jeu.imageDesZones(true, false, false);
+    const t0 = horloge, panne = await jeu.allerZones(X, Y, DE, attendre);
+    const res = { panne, s: (horloge - t0) / 1000, ouverte: shared.zoneOuverte(R.nom), demandes };
+    jeu.lacherCible(); vi.restoreAllMocks(); vi.unstubAllGlobals();
+    return res;
+  }
+  const coupe = () => { throw new TypeError('Failed to fetch'); };
+  it('une connexion coupée ne met pas fin au saut : redemandé après une pause', async () => {
+    const r = await coupures({ demande: (n, bon) => (n < 3 ? coupe() : bon()) });
+    expect(r.panne).toBeNull(); expect(r.ouverte).toBe(true); expect(r.demandes).toHaveLength(3);
+    const [a, b, c] = r.demandes.map(d => d.s);
+    expect(b - a).toBeGreaterThanOrEqual(1); expect(c - b).toBeGreaterThanOrEqual(2);
+  }, 30000);
+  it('réseau mort : la raison après 15 s, sans tempête de demandes', async () => {
+    const r = await coupures({ demande: coupe });
+    expect(r.panne).toMatchObject({ quoi: 'reseau' }); expect(r.s).toBeGreaterThan(14); expect(r.s).toBeLessThan(20);
+    expect(r.demandes.length).toBeGreaterThan(3); expect(r.demandes.length).toBeLessThan(8);
+  }, 30000);
+  it.each([
+    ['hors ligne', coupe, false, 'horsligne'],
+    ['paquet absent', () => new Response('', { status: 404 }), true, 'absent'],
+    ['paquet retiré', () => new Response('', { status: 410 }), true, 'absent'],
+    ['accès refusé', () => new Response('', { status: 403 }), true, 'refus'],
+    ['paquet illisible', () => new Response('AAAAAAAAAAAAAAAA'), true, 'autre'],
+  ])('%s : dit tout de suite, une seule demande', async (_, demande, enLigne, quoi) => {
+    const r = await coupures({ demande, enLigne });
+    expect(r.panne).toMatchObject({ quoi }); expect(r.demandes).toHaveLength(1); expect(r.s).toBeLessThan(3);
+  }, 30000);
+  it('app quittée : la demande en cours échoue, rien n\'est redemandé avant le retour', async () => {
+    // la première demande ne tombe qu'une fois la page cachée ; toute autre faite cachée tombe aussi
+    let tomber;
+    const r = await coupures({ cachee: n => n > 3 && n < 80, demande: (n, bon, cachee) => {
+      if (n === 1) return new Promise((_, non) => { const voir = () => (cachee() ? non(new TypeError('Load failed')) : (tomber = setTimeout(voir, 1))); voir(); });
+      return cachee() ? coupe() : bon();
+    } });
+    clearTimeout(tomber);
+    expect(r.panne).toBeNull(); expect(r.ouverte).toBe(true);
+    expect(r.demandes.map(d => d.cachee)).toEqual([false, false]);
+  }, 30000);
+  it('paquet du cache trop long à décoder : le téléphone, pas le réseau', async () => {
+    const muet = class { constructor() { return new TransformStream({ transform: () => new Promise(() => {}) }); } };
+    const r = await coupures({ demande: coupe, cache: true, decodeur: muet });
+    expect(r.panne).toMatchObject({ quoi: 'appareil' }); expect(r.demandes).toHaveLength(0);
   }, 30000);
   it('en ligne sans zones côté serveur : dit tout de suite, sans rien demander', async () => {
     const { allerZones } = await import('../src/jeu/zones');
