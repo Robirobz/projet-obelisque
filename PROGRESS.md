@@ -10070,3 +10070,14 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Photo de loin de Vignon à 34,0 texels/m au lieu de 34,2 : l'ajustement de l'outil à son plafond d'octets.
 - Essais `B1231` de `t750` et `t745` : rouges avec les anciens paquets, verts avec les nouveaux.
 - Non fait : tests de rendu, vitest entier, iPhone.
+
+## T825 : `orfevres`, étape 3, la Sainte-Chapelle et la grille (29 décembre)
+
+- Fichiers : `tools/lieux/commun/sainte_chapelle.py` (volumes) et `sainte_chapelle_atlas.py` (planche 1024 x 480), appelés par `palais_cite.py` ; clés facultatives `cite.piliers`, `masses[].sculpte`, `grilles[].or.rinceaux` et `or.pilastres` dans `fleuve.py`. Paquet v5.
+- Budgets au pire, avant puis après : triangles 40 334 / 43 967, appels 24 / 25, octets 990 016 / 1 120 828, textures 11,4 / 13,9 Mio. Vue la plus lourde, (2165, -359, 126) : 70 puis 72 appels, 150 377 puis 149 728 triangles.
+- Visibilité d'abord : des rayons depuis les cases praticables ont dit quoi dessiner. Du boulevard, le cadre coupe la flèche ; du trottoir est du pont Saint-Michel, bout sud, (2116, -410), cap 101, elle est entière, à 165 m.
+- Pièges : le matériau `ajoure` ne reçoit pas la lumière du jeu, tout est cuit dans la couleur des sommets (premier essai trop ocre et trop sombre) ; la souche de la flèche et les clochetons doivent descendre dans le comble, sinon ils flottent ; un chapiteau en pièces laisse voir le ciel, un seul profil continu non.
+- Défaut de l'étape 2 corrigé dans `facade_cite.py` : les souches de cheminée des petits côtés étaient posées au-delà du bout du mur, en l'air devant la flèche.
+- Paquets de `pontneuf`, `arts` et `notredame` reconstruits avec les outils modifiés : identiques à l'octet près.
+- `client/test/t825-chapelle.test.mjs` : 5 essais, tous rouges avec le paquet, la fiche partagée et l'empreinte de la v4.
+- Non fait : tests de rendu, temps d'image, vitest entier, iPhone.

@@ -51,7 +51,7 @@ Pierre #736a5c, pavillon gris #626157, toit de la chapelle #808483, flèche #5c6
 - Grille : piliers sculptés (socle, table, feuilles, denticules, urne à flamme dorée) autour du même solide, volutes dorées au-dessus des vantaux, montants à losanges.
 - **Ce qu'on voit** (rayons depuis les cases praticables) : le corps, du boulevard seulement (y -235 à -188), chevet et flanc nord, jamais sous 18 m ni à moins de 36 m environ. Sous 10,6 m, à l'ouest et au porche : murs nus, sans rose ni portail.
 - **Où voir la flèche** : trottoir est du pont Saint-Michel, bout sud, (2116, -410), cap 101 : de 47 m à la croix, entière dans l'image de jeu (sommet à 23,0° pour un bord haut à 23,8°). Du boulevard, le cadre la coupe.
-- Budgets au pire : @T triangles, @A appels, @O octets, @X Mio de textures (avant : 40 334, 24, 990 016, 11,4).
+- Budgets au pire : 43 967 triangles, 25 appels, 1 120 828 octets, 13,9 Mio de textures (avant : 40 334, 24, 990 016, 11,4).
 - Supposé (s) : largeur et saillie des contreforts, dessin des remplages et des verrières, taille des statues, tout le décor des piliers et des volutes de la grille (aucune cote).
 - Faible : verrières sombres (vues à l'ombre, sans reflet), statues et crochets en découpes plates, flèche fine de loin (165 m), pignons nus des ailes du Palais visibles à côté de la chapelle.
 - Corrigé au passage : les souches des petits côtés du Palais, posées au-delà du bout du mur, flottaient devant la flèche.
