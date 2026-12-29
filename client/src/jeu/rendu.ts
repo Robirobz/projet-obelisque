@@ -401,7 +401,8 @@ export function render(alpha: number, dt: number): void {
   renderAllures(dt); renderBattes(); renderNoel(mode === 'car'); mainsSelfie.length = 0; void top; renderEmotes(); people.commit(camera.position.x, camera.position.z, camera);   // bulles placées avec la caméra de cette image
   if (enNoel()) { imagePatinoire(nowMs / 1000); majNoel(nowMs / 1000, camera); }
   cadrerZones();   // T706 : après la caméra, avant le tracé
+  noteCamera(camera.matrixWorld.elements);
   // T263 : rien ne cache le joueur (decor/devant.ts) ; caméra posée et tournée, juste avant le tracé
   regarderDevant(camera, dt, renderer.domElement.width, renderer.domElement.height); jumeler(renderer, camera, scene);
-  renderer.render(scene, camera); noteCamera(camera.matrixWorld.elements);
+  renderer.render(scene, camera);
 }
