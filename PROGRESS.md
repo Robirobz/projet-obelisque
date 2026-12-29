@@ -9763,6 +9763,13 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Une façade éclairée de face reste plate malgré 0,5 à 0,95 m de saillie : un liseré d'ombre au nord de chaque contrefort et sous chaque corniche (deux triangles chacun) rend le relief lisible de loin.
 - Avant (v4), après (v5) : octets 1 128 820 puis 1 359 120 ; triangles 27 822 puis 37 797 ; appels 19 et 19 ; textures 19,7 puis 20,8 Mio (82 puis 87 %). Temps par image non mesuré, iPhone non vérifié.
 
+## T823 : `colonnade`, étape 4, les arbres et la vie de la place (29 décembre)
+
+- Décisions, mesures et limites : `docs/details-colonnade.md`, « Étape 4 ». Géométrie dans `commun/colonnade_place.py`.
+- Premier essai à 51 105 triangles pour 46 797 permis : tronc proche allégé (256 puis 90), franges hautes à une face, et 75 potelets que la clôture d'office rangeait devant la grille (aire à 95 cm du nu, `mure` vaut 80 cm : portée à u 37,3).
+- Trouvé en route : le volume du beffroi arrêtait le marcheur un mètre devant ses creux (son emprise du plan est plus large que le dessin) ; son solide commence maintenant au nu dessiné.
+- Avant (v5), après (v6) : octets 1 359 120 puis 1 413 260 ; triangles 37 797 puis 46 321 ; appels 19 puis 23 ; textures 20,8 puis 21,5 Mio (87 puis 89 %) ; caméra coupée 6,3 puis 32,3 pour mille (plafond 40). Temps par image non mesuré, iPhone non vérifié.
+
 ## T822 : `arts`, étape 1, volumes, lumière et sol (29 décembre)
 
 - `commun/fleuve.py` (nouveau) et des crochets dans `brouillon.py`, actifs seulement avec `style.fleuve`. Preuve : `colonnade` et `pontneuf` rebâtis avec l'ancien puis le nouveau `brouillon.py`, mêmes octets ; `orfevres` rebâti, identique au dépôt. Aucun lieu en jeu n'a été rebâti (relevés bruts absents).
