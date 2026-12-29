@@ -444,6 +444,44 @@ Parfumeries, cosmétiques, savons et soins (pas les pharmacies) : `metier-beaute
 
 **Défauts** : les bouts du comptoir vitré sont pleins, gris bleu, et non transparents ; les bagues en relief ne se voient qu'à 1 m ; au-delà de 4,14 m, le mur du fond se répète en miroir ; les plateaux peints sont quatre, à alterner ; l'or en relief est plus pâle que l'or peint. Toutes les pièces ont été vues de près au banc (29 déc.).
 
+### Opticiens (T841)
+
+`tools/lieux/commun/metier_opticien.py`, métier `opticien` : enseignes claires, lunetiers de quartier, créateurs. Aucune adresse encore ; vu au banc seulement.
+
+- **Ce qui se lit** : à 8 m, le mur de montures rétroéclairé, la monture géante pendue, l'échelle de lecture ; à 3 m, présentoirs, têtes à lunettes, gradins, table de vente et sa chaise ; à 1 m, chaque monture a deux cercles ouverts, un pont, deux branches et un éclat sur le verre.
+- **Deux styles** dans le même atlas, `salle(A, style=…)` : `clair` (rayons blancs et corail, miroirs, laque) et `lunetier` (noyer, bleu canard, petits tiroirs, échelle peinte). Le mur peint fait 3,45 m par style, repris du début au bout depuis `depart`, jamais à l'envers : il porte des lettres.
+- **`salle`** : `etals`, `dossiers`, `comptoirs` comme les bijoux (`ETAL` 0,86 m, `COMPTOIR` 1,06 m). Au fond, les tiroirs avancent de 32 cm sous `MEUBLE` (0,92 m) : on y pose une tête ou une plante ; `meuble=False` les retire.
+- **Garnir** : `rangee(noms, s, pas, d, z)`, une file de montures ; `portee(nom, 'bas' | 'moyen' | 'haut', s, d, z)`, une monture sur son pied ; `totem_garni('clair' | 'bois', s, d, z, noms)`, quatre montures au plus, les branches de part et d'autre de la planche. Une monture seule se pose à plat sur ses branches ; elle fait 14 cm de fond : sur un gradin centré à `d` = -0,42, les files vont à `d` = -0,175, -0,345 et -0,515. Le gradin des bijoux (marches de 12,5 cm) est trop court pour elle.
+- **Deux voisines différentes** : changer de style, puis `depart`, la monture géante, et la marchandise de tête (gradin, totem, têtes, affiche).
+- **Sièges** : dossier vers la rue, table ou bureau derrière, donc à un `d` plus petit : ils se regardent.
+- **Façade au soleil (B1087)** : `echelle-murale-soleil`, `affiche-soleil`, `applique-soleil`, posées à 180° au même endroit. Pas vues dans une rue au soleil.
+- **À part** : `MATIERES`, `COULEURS`, `ATLAS` et `peindre(A)`, comme les bijoux.
+
+| Pièces | Triangles | Largeur × hauteur × profondeur de la première (m) | Quoi |
+|---|---|---|---|
+| `vue-ronde-or`, `vue-ronde-ecaille`, `vue-panto-miel`, `vue-panto-verte`, `vue-carree-noire`, `vue-papillon-rouge`, `vue-fine-bleue`, `vue-hexa-argent`, `vue-large-cristal` | 52 à 112 | 0,12 × 0,05 × 0,14 | de vue, cercles vides |
+| `sol-aviateur-or`, `sol-aviateur-feu`, `sol-carree-noire`, `sol-papillon-ecaille`, `sol-ronde-bleue`, `sol-large-rouge`, `sol-large-blanche` | 92 à 128 | 0,14 × 0,05 × 0,14 | solaires, cinq teintes de verre |
+| `porte-bas`, `porte-moyen`, `porte-haut` | 44 | 0,08 × 0,10 × 0,07 | pied de laiton et son nez, monture à 7, 14 et 22 cm |
+| `totem-clair`, `totem-bois` | 100 | 0,20 × 0,68 × 0,14 | présentoir penché, quatre nez |
+| `tete-claire`, `tete-corail`, `tete-bleue`, `tete-ivoire` | 328 à 356 | 0,18 × 0,37 × 0,21 | têtes et leurs lunettes |
+| `etuis-1`, `etuis-2` | 84, 56 | 0,18 × 0,13 × 0,08 | piles d'étuis fermés |
+| `etui-ouvert-1`, `etui-ouvert-2` | 154, 146 | 0,17 × 0,10 × 0,11 | étui ouvert, monture pliée |
+| `echelle` | 110 | 0,38 × 0,84 × 0,24 | échelle de lecture sur pied |
+| `echelle-murale`, `affiche` | 14 | 0,38 × 0,57 × 0,05 | murales ; `-soleil` : voir plus haut |
+| `affiche-table` | 26 | 0,28 × 0,42 × 0,20 | portrait dessiné, à poser |
+| `boite-essais` | 40 | 0,36 × 0,22 × 0,31 | verres d'essai, couvercle relevé |
+| `geante-ecaille`, `geante-corail` | 164, 172 | 0,78 × 0,90 × 0,15 | à z = 2,05, plafond à 2,95 |
+| `socle-1`, `socle-2`, `socle-3`, `socle-bois-1`, `socle-bois-2` | 18 | 0,30 × 0,10 × 0,24 | cubes de 10, 22, 36, 10 et 24 cm |
+| `gradin-clair`, `gradin-velours` | 44 | 0,84 × 0,24 × 0,51 | trois marches de 8, 16 et 24 cm, 17 cm de fond |
+| `table` | 62 | 1,30 × 0,75 × 0,65 | table de vente |
+| `chaise-corail`, `chaise-bleue` | 169 | 0,45 × 0,83 × 0,49 | le dossier vers la rue |
+| `plante` | 128 | 0,34 × 0,50 × 0,33 | en pot blanc |
+| `bureau`, `fauteuil`, `miroir`, `orchidee`, `rampe`, `suspension`, `applique` | 74 à 262 | voir les bijoux | pièces du métier `bijoux` |
+
+**Mesures** (`banc_metier.py`) : 57 pièces, 245 008 octets, atlas 704 × 640, 2,43 Mio. Démonstration de 4,6 m : 4 079 triangles dedans, 4 429 en tout ; de 10,6 m : 4 483 et 4 979 ; 3,41 Mio chacune. Une tête coûte autant que trois montures ; le mur peint porte le nombre.
+
+**Défauts** : les montures des murs sont peintes, plates de biais et de près ; au-delà de 3,45 m le mur se répète, donc l'échelle peinte aussi : trois fois autour d'une boutique de 4,6 m, ne pas ajouter `echelle` devant l'une d'elles ; les fils de métal n'ont pas de tranche ; les bouts du comptoir vitré sont pleins, comme aux bijoux. Les pièces ont été vues de près au banc (29 déc.), sauf les `-soleil`, vérifiées par le calcul.
+
 ## Intérieurs à part
 Un intérieur demandé par le propriétaire pour une adresse précise, différent du standard de son métier. Il n'appartient qu'à cette adresse.
 - **Il ne dépend plus du métier** : tout est dans le paquet de l'adresse (pas de `metier`), comme Théma et Edenne. Tant qu'on ne la rebâtit pas, rien de ce qui change ailleurs ne l'atteint. La rebâtir, en revanche, relance sa recette avec le code du moment, métier compris : l'outil le dit et s'arrête (ci-dessous). Prix : son propre téléchargement et son propre atlas, comptés dans les mêmes bornes.
