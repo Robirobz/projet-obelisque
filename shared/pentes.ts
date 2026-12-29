@@ -98,9 +98,11 @@ export function gradientPente(x: number, y: number, out: Gradient): Gradient {
 
 /** La hauteur d'un corps ou d'un engin. `z` : ses pieds ou ses roues ; `air` : il vole ; `choc` : vitesse d'arrivée sur la surface à ce
  *  pas (m/s, perpendiculaire), 0 sinon. */
-export interface Relief { z: number; vz: number; air: boolean; choc: number; /** montée par mètre parcouru au pas précédent, sur la surface */ pente?: number; /** vitesse à plat d'un rebond hors d'un obstacle (rebondir) */ bx?: number; by?: number; /** rebonds de suite */ nb?: number; /** depuis combien de temps (s) un obstacle la tient sur la pente malgré les gaz (reliefAuto) */ tenu?: number }
+export interface Relief { z: number; vz: number; air: boolean; choc: number; /** montée par mètre parcouru au pas précédent, sur la surface */ pente?: number; /** vitesse à plat d'un rebond hors d'un obstacle (rebondir) */ bx?: number; by?: number; /** rebonds de suite */ nb?: number; /** depuis combien de temps (s) un obstacle la tient sur la pente malgré les gaz (reliefAuto) */ tenu?: number; /** combien (s) l'attendre avant de sauter */ delai?: number; /** recherche d'un saut étalée sur plusieurs pas : la distance (m) où reprendre, les caps fermés */ rang?: number; fermes?: number }
 export const relief = (): Relief => ({ z: 0, vz: 0, air: false, choc: 0 });
-export function razRelief(r: Relief): void { r.z = r.vz = r.choc = 0; r.air = false; r.pente = 0; r.nb = 0; r.tenu = 0; r.bx = r.by = undefined; }
+/** Plus rien ne la tient, ou plus de gaz : le compte et la recherche du saut repartent de zéro. */
+export function lacher(r: Relief): void { r.tenu = 0; r.delai = r.rang = undefined; }
+export function razRelief(r: Relief): void { r.z = r.vz = r.choc = 0; r.air = false; r.pente = 0; r.nb = 0; lacher(r); r.bx = r.by = undefined; }
 const gr: Gradient = { gx: 0, gy: 0 };
 export interface Mobile { x: number; y: number; vx: number; vy: number }
 
@@ -166,21 +168,25 @@ function volLibre(r: Relief, s: Mobile, x: number, y: number, t: number, vz: num
   }
   return 1;
 }
+/** Au-delà (m), plus de place cherchée. */
+export const LOIN = 36;
 /** Retombé sur un obstacle (un bassin, un mur) : un rebond le porte jusqu'à la place libre la plus proche, sans jamais sauter d'un endroit à
  *  l'autre. `libre(x, y)` : on peut s'y poser ; `entre(x, y, z)` : de combien (m) on y entre dans un obstacle, en vol à cette hauteur ; `ici` : là où il est suffit. Vrai s'il repart. Le vol est
  *  choisi pour arriver : au-dessus de la surface, loin des obstacles ; sinon il touchait la face au pas suivant, les rebonds se perdaient en trois pas et
  *  le sol jetait la voiture dehors d'un coup (B1100). Chaque rebond de suite monte plus haut (une voiture a pu l'arrêter) ; après REBONDS, il reste au
- *  sol, d'où les règles du sol le dégagent : sinon il rebondirait sans fin, sans pouvoir descendre (B1091). */
-export function rebondir(r: Relief, s: Mobile, ici: boolean, libre: (x: number, y: number) => boolean, entre: (x: number, y: number, z: number) => number): boolean {
+ *  sol, d'où les règles du sol le dégagent : sinon il rebondirait sans fin, sans pouvoir descendre (B1091). `de`, `a` : la part de la recherche faite à
+ *  ce pas (m) ; `allure` : vitesse à plat du vol (m/s), plus vite il passe plus bas (B1128). */
+export function rebondir(r: Relief, s: Mobile, ici: boolean, libre: (x: number, y: number) => boolean, entre: (x: number, y: number, z: number) => number,
+  de = 0.5, a = LOIN, allure = 10): boolean {
   const nb = r.nb ?? 0;
   if (ici || nb >= REBONDS) { r.nb = 0; return false; }
   // les caps qu'un obstacle ferme, un bit chacun
-  let fermes = 0;
-  for (let d = 0.5; d <= 36; d += 0.5) for (let k = 0; k < 24; k++) {
+  let fermes = de > 0.5 ? r.fermes ?? 0 : 0;
+  for (let d = de; d <= a; d += 0.5) for (let k = 0; k < 24; k++) {
     if (fermes >> k & 1) continue;
     const c = det.cos(k * Math.PI / 12), n = det.sin(k * Math.PI / 12), x = s.x + c * (d + 0.6), y = s.y + n * (d + 0.6);
     if (!libre(s.x + c * d, s.y + n * d) || !libre(x, y)) continue;
-    for (let q = 0, t = Math.max(0.45, d / 10) * (1 + nb / 2); q < 4; q++, t *= 1.3) {
+    for (let q = 0, t = Math.max(0.45, d / allure) * (1 + nb / 2); q < 4; q++, t *= 1.3) {
       const vz = (hauteurPente(x, y) - r.z) / t + G * t / 2, v = volLibre(r, s, x, y, t, vz, entre);
       if (v < 0) { fermes |= 1 << k; break; }
       if (v === 0) continue;
@@ -188,7 +194,7 @@ export function rebondir(r: Relief, s: Mobile, ici: boolean, libre: (x: number, 
       return true;
     }
   }
-  r.nb = 0;
+  r.nb = 0; r.fermes = fermes;
   return false;
 }
 /** Tangage visé en l'air (rad, nez en l'air) : le nez suit la trajectoire d'un envol, `v` à plat. Un rebond hors d'un obstacle part presque à la
