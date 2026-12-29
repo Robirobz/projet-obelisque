@@ -9725,3 +9725,12 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Porte `notredame` alignée sur celle d'`orfevres` (2270 ; -360,4), aire reculée d'autant.
 - `colonnade` : sans `parent`, porte provisoire (1477 ; 54,66) ; raccord noté dans `details-colonnade.md`.
 - `t715-murs` passe sans ajout à `CONNUS` : `style.chez_voisin` (`commun/chez_voisin.py`) ôte les maisons dessinées dans l'aire d'un voisin ; aire d'`arts` réduite contre `galerie-mur` et derrière sa porte (`details-arts.md`). Paquets en v2.
+
+## T823 : `colonnade`, étape 1, volumes, lumière et sol (29 décembre)
+
+- Constructeur `commun/colonnade.py` sur `Brouillon` : faces rangées en trois lumières (soleil, ombre, creux) d'après le soleil du lieu et les ombres portées ; façade est entièrement à l'ombre l'après-midi, d'où des gains chauds. Un dessus de pierre à l'ombre prend la normale du mur : sinon il vire au bleu du ciel.
+- Fossé : `sol_perce` et les dalles percés par les deux polygones du relevé, murs, fond et parapet. Le parapet arrête, l'aire le frôle à moins de 1,2 m (`marche-mur-invisible`, 205 cases au premier essai, 0 à la fin).
+- Bordures de granit dessinées en maillage : à 20 cm par point, la feuille du sol les noyait.
+- Avant, après (`lieu.mjs`) : octets 846 380 puis 884 476 ; triangles 17 817 puis 20 110 ; appels 16 puis 19 ; textures 16,8 puis 16,9 Mio (488 rangs de façades vides ôtés). Temps par image non mesuré, iPhone non vérifié.
+
+- `t715-murs` : l'aire agrandie touche une maison d'`arts` v2 (44 points). `arts` rebâti ici l'ôte (essayé, 3/3 sans le cas, paquet non gardé : autre agent) ; cas connu en attendant.
