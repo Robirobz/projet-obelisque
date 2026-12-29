@@ -1,6 +1,6 @@
 # `montmartre` : fin du bd des Italiens, carrefour Richelieu-Drouot, bd Montmartre (T801)
 
-Relevé du 29 déc. 2026. Coordonnées en mètres du jeu. Premier brouillon hors jeu.
+Relevé du 29 déc. 2026. Coordonnées en mètres du jeu. Brouillon hors jeu (`horsJeu`), paquet v2 depuis T847.
 
 ## Cadre et portes
 
@@ -23,7 +23,7 @@ Relevé du 29 déc. 2026. Coordonnées en mètres du jeu. Premier brouillon hors
 - Arbres : 113 au relevé de la Ville dans le cadre : platanes, micocouliers, ptérocaryers, de 5 à 18 m.
 - Métro : bouches relevées à (843 ; 1195), (901 ; 1212), (912 ; 1262), (1131 ; 1309).
 - Mobilier relevé : 2 bancs, 7 arrêts, 14 feux, 66 traversées ; kiosques : emprises de la Ville (en double), non comptés.
-- Hauteurs et travées des façades : **non mesurées** ; le brouillon prend celles de l'outil (étages du relevé, 7 au plus).
+- Hauteurs d'égout : mesurées (IGN BD TOPO), tableau plus bas. Travées et combles : estimés.
 
 ## Photos vues (Panoramax, 2024 à 2025 pour la plupart ; regardées, aucune commitée)
 
@@ -43,6 +43,26 @@ Relevé du 29 déc. 2026. Coordonnées en mètres du jeu. Premier brouillon hors
 
 ## Reste
 
-- Hauteurs, travées et teintes à relever photo par photo ; façades notables (`tools/lieux/montmartre/notables.json`).
+- Travées et teintes à relever photo par photo ; façades notables (`tools/lieux/montmartre/notables.json`).
 - Commerces à recouper (`qui_est_la.py`, photos).
 - Raccord sur `capucines` ; voisins `peletier` et `fayette` non modifiés.
+
+## Volumes, lumière et sol (T847, paquet v2)
+
+Égouts mesurés, en mètres, dans l'ordre de la marche (y : mètres depuis la porte) :
+
+| Front | Hauteurs |
+|---|---|
+| Italiens, gauche | 24,5 (y -3 à 47) ; 25,5 (70 à 113) ; angle Drouot 26,5 et 25 |
+| Italiens, droite | 28 (y -10 à 8) ; 25 (22 à 53) ; 25,5 (66 à 102) ; 22 (109 à 180) |
+| Montmartre, nord | 24 ; 21 ; 25,5 ; 20 ; 22 |
+| Montmartre, sud | 19,5 ; 21,5 ; 23, puis 25 ; 29 ; 28 après la rue Vivienne |
+
+- **Petites emprises** : terrasses vitrées et kiosques sans égout au relevé (18 à 53 m²) ne sont plus montés en immeuble (`sans_edicules` 60) ; vraies vérandas à faire avec les devantures.
+- **Pignons** : deux pans coupés ajoutés aux angles arrondis Drouot et Haussmann, où les deux fronts s'arrêtaient à 2,3 m l'un de l'autre.
+- **Rues latérales** : sept, remontées à pied sur 29 à 36 m depuis le nu des façades, 25 au moins par essai (`t847-montmartre.test.mjs`), fermées au fond par des façades lointaines et des barrières basses ; bornes au fond de la première à droite, car `_barrer` ne pose rien à moins de 4,5 m de la ligne de porte.
+- **Murs (B1203)** : les immeubles n'ont pas de solide ; l'aire seule arrête le joueur. Elle suit l'angle exact de chaque mur, on passe d'une boîte à l'autre sans mur invisible, et aucun mur dessiné n'y entre.
+- **Sol** : bordures et passages de la Ville ; trottoirs d'enrobé gris, arbres en pied de terre rond, mêmes teintes que `capucines`. Largeur des lignes, tirets, bandes cyclables et teintes : estimés à l'œil sur photos. Voitures garées du bd Montmartre ramenées hors des bandes cyclables.
+- **Coût** (contrôle du lieu, avant puis après) : 1 295 820 puis 1 158 492 octets ; 41 259 puis 23 079 triangles au pire ; 21 puis 22 appels ; textures 16,7 puis 17,9 Mio ; aucun programme nouveau.
+- **Reste à l'œil** : rez-de-chaussée répétés (façades, devantures) ; horizon pâle au bout du bd Montmartre et petit mur invisible sur la ligne de porte, tous deux à fermer au raccord ; une barrière basse devant une porte rue Vivienne.
+- **À ôter au raccord (B1224)** : une façade de fond de `capucines` (19 m, vers (807 à 815 ; 1091 à 1105)) coupe la première rue à droite ; `t715-murs` y compte 69 points et échoue tant que rien n'est décidé. Aucun joueur ne la voit : les deux lieux sont fermés.
