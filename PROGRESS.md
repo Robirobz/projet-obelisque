@@ -9735,6 +9735,16 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - **Mur de fond** (`facades.fonds`) : 6,5 m de sol peint ressortaient en mouchetures devant les travées ; ôtés derrière les murs pleins (`mailler_sol`).
 - **Coût** : v2, 29 697 triangles, 19 appels, octets 50 %, textures 15,7 Mio ; v3, 35 616 triangles, 18 appels, octets 58 % (1 225 612), textures 16,8 Mio (70 %). Relevé des faces cachées : 1 648 triangles ôtés sur 33 036.
 - **Faible à l'image** : portails et contreforts plats en plein soleil, fenêtres noires, traits d'est en ouest flous au sol, bord sud en potelets nus, rue du Cloître générique. Temps d'image, iPhone, suites de rendu et vitest entier : pas mesurés.
+
+### T826, étape 2 : la cathédrale sculptée (v4, 29 déc. 2026)
+
+- **Sculpture** (`commun/cathedrale_sculpture.py`) : maillages en relief (statues, tympans tirés d'une carte de saillie, voussures, crochets, chimères) sur une feuille de 1024 × 640 dessinée par `commun/cathedrale_atlas.py` ; lumière, creux et ombres cuits dans les couleurs de sommet, matériau de la forme `ajoure`. Vitraux : plomb et verre sur la forme `t38-vitres`, qui n'a pas de forme instanciée, d'où un maillage posé dans le repère du lieu.
+- **Ombres portées** (`Taille` dans `commun/cathedrale.py`) : les murs droits de l'ouest et du sud sont coupés le long de l'ombre de chaque contrefort et corniche ; l'épreuve au centre de la face n'en donnait aucune sur une grande face.
+- **Trouvé en regardant** : ciel visible entre tympan et voussure, derrière les statues d'ébrasement, et aux quatre angles du transept (fentes de 10 à 25 cm déjà là en v3) : fermés. Avec la caméra libre d'une sonde, le mur se dissout si le joueur est resté de l'autre côté (`decor/devant.ts`) : ce n'est pas un trou.
+- **Cotes** : façade, tours, rose ouest, roses du transept, faîte, flèche confrontées aux articles de Wikipédia ; gardées à 5 % près (`docs/details-notredame.md`).
+- **Coût**, v3 puis v4 (`lieu.mjs`) : triangles 35 616 puis 49 590 ; appels 18 puis 20 ; octets 1 225 612 puis 1 452 524 ; textures 16,8 puis 20,1 Mio (84 %). Faces cachées : 1 747 triangles ôtés sur 32 491.
+- **Pas mesuré** : temps par image, iPhone, suites de rendu, vitest entier.
+
 ## T823 : `colonnade`, étape 1, volumes, lumière et sol (29 décembre)
 
 - Constructeur `commun/colonnade.py` sur `Brouillon` : faces rangées en trois lumières (soleil, ombre, creux) d'après le soleil du lieu et les ombres portées ; façade est entièrement à l'ombre l'après-midi, d'où des gains chauds. Un dessus de pierre à l'ombre prend la normale du mur : sinon il vire au bleu du ciel.

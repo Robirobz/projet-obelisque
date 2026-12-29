@@ -1,20 +1,20 @@
 # `notredame` : relevé (T826)
 
-Repère du jeu (m, origine l'obélisque). « R » : relevé OpenStreetMap ; « W » : article Wikipédia « Cathédrale Notre-Dame de Paris » (lu le 29 déc. 2026) ; « P » : photo Panoramax ; « (supposé) » : de mémoire, à vérifier.
+Repère du jeu (m, origine l'obélisque). « R » : relevé OpenStreetMap ; « W » : article Wikipédia « Cathédrale Notre-Dame de Paris » (lu le 29 déc. 2026) ; « F » : article Wikipédia « Flèche de Notre-Dame de Paris » (même date) ; « P » : photo Panoramax ; « (supposé) » : de mémoire, à vérifier.
 
 ## Cathédrale, état rouvert (7-8 déc. 2024)
 | Pièce | Cotes (m) | Où (jeu) | Source |
 |---|---|---|---|
 | Ensemble | long. 127, larg. 48 ; emprise relevée 135,5 × 80 (sacristie) | x 2438 à 2573,5 ; axe y -328,6 | W, R |
 | Façade ouest | larg. 43,5 (relevé 42) ; 45 sans les tours | x 2438 ; y -350 à -308 | W, R |
-| Deux tours | haut. 69 ; fûts 14 × 14 (supposé) ; deux baies hautes par face (P) | x 2438-2452 | W, P |
-| Trois portails | Jugement (centre, le plus large), Vierge (nord), Sainte-Anne (sud) ; haut. 9 à 12 (supposé) ; voussures et statues (P 9f84e93c) | face ouest | P, (supposé) |
-| Galerie des rois | 28 statues de 3,5 (supposé), à 20-23 du sol | toute la façade | R, P |
-| Rose ouest | diam. 9,6 (supposé), centre vers 29 (supposé) ; galerie à colonnettes au-dessus, vers 45 | (2442 ; -330) | R, P |
-| Roses du transept | diam. 13 (supposé) | nord (2508 ; -304), sud (2509 ; -353) | R |
-| Nef | vaisseau 13, collatéraux doubles 5,9 ; voûte 33, faîte 43 ; chœur 38 × 12 | | W |
-| Flèche | 96, rebâtie à l'identique, plomb ; coq ; apôtres de cuivre vert au pied (supposé) | croisée (2507,5 ; -328,6) | W |
-| Arcs-boutants | deux niveaux (supposé), portée 15 autour du chevet (supposé) | nef et chevet | (supposé) |
+| Deux tours | haut. 69 ; nord 16 de large à la base (dessinée 15,2) ; deux baies hautes par face (P) | x 2438-2452 | W, P |
+| Trois portails | Jugement (centre, le plus large), Vierge (nord), Sainte-Anne (sud) ; haut. 9 à 12 (supposé) ; Jugement : 12 apôtres (2 × 6) ; Sainte-Anne : 8 statues (2 × 4), saint Marcel au trumeau ; statues de la Vierge et thèmes des voussures (supposé) ; P 9f84e93c | face ouest | W, P |
+| Galerie des rois | 28 statues de 3,5 (supposé), entre 16,5 et 20,6 (mesuré sur photo) | toute la façade | W, P |
+| Rose ouest | diam. 9,70 ; centre 27,5 (mesuré sur photo) ; galerie à colonnettes au-dessus, vers 45 | (2442 ; -330) | W, P |
+| Roses du transept | diam. 13,10 ; 19 de verrière avec la claire-voie | nord (2508 ; -304), sud (2509 ; -353) | W, R |
+| Nef | vaisseau 13, collatéraux doubles 5,9 ; voûte 33, faîte 43 (dessiné 45, à 5 % près) ; chœur 38 × 12 ; transept 48 × 14 dans œuvre (dessiné 51,8 hors œuvre) | | W |
+| Flèche | 96 (W) ; 93 dans F : on garde 96 ; plomb ; 16 statues de cuivre au pied ; coq doré de 2023, pas dessiné | croisée (2507,5 ; -328,6) | W, F |
+| Arcs-boutants | une seule volée, portée jusqu'à 15 ; 14 autour du chœur, dont 6 au chevet (4 dessinés, relevé) | nef et chevet | W, R |
 | Chevet | pans arrondis, déambulatoire et chapelles ; rayon 23,5 | x 2550 à 2573,5 | R |
 | Sacristie | basse, au sud du chœur | vers (2545 ; -380) | R |
 
@@ -38,8 +38,11 @@ Teintes : pierre nettoyée (214, 201, 176) (supposé ; médiane mesurée sur la 
 - **Étape 1 (volumes, lumière, sol), dessinée** : `commun/cathedrale.py` (genre `cathedrale` : tours, portails en ébrasement, balustrades, rose, nef, transept, arcs-boutants simples, chevet à pans, toits, flèche), `commun/ile_cite.py` (genre `masse` : Hôtel-Dieu, préfecture, presbytère), sol dans `commun/notredame.py`.
 - Niveaux de la façade ouest, mesurés sur une photo de 2025, à ±0,5 m : portails 16,5 ; galerie des rois 16,5-20,6 ; balustrade 22,6 ; rose, centre 27,5, diamètre 9,5 ; cordon 35,3-36,2 ; arcature 36,2-44,7 ; baies des tours jusqu'à 63,6 ; parapet 68,8.
 - Égout et faîte des masses (OpenCities, OSM) : Hôtel-Dieu 12 et 15, ailes 9 et 12, entrée 6 et 9 ; préfecture, pavillons 30 et 40, ailes 25 et 30, centre 15 et 20 ; presbytère 9,5 et 12,5.
-- (supposé) : roses du transept, égout des tribunes (19,5), fenêtres des masses, toutes les teintes, tracé droit et large de 7 m de l'ancienne rue Neuve-Notre-Dame (pavés), parcelles des maisons disparues (traits sombres).
-- Reste : portails, roses, galerie des rois, statues, fenêtres des masses, arbres, boutiques, Charlemagne, point zéro. **Bord sud** (y -397) : simple rangée de potelets, sans parapet, quai ni eau ; à faire avec l'outil commun des quais (`commun/fleuve.py`, T822). Les maisons de la rue du Cloître restent génériques. Au sol, les traits d'est en ouest sont flous (un point de la feuille y fait 0,5 m).
+- (supposé) : égout des tribunes (19,5), fenêtres des masses, toutes les teintes, tracé droit et large de 7 m de l'ancienne rue Neuve-Notre-Dame (pavés), parcelles des maisons disparues (traits sombres).
+- **Étape 2 (cathédrale sculptée, v4), dessinée** : `commun/cathedrale_atlas.py` (feuille de 1024 × 640 dessinée par le code : statues, tympans, voussures, frises, remplages, vitrail) et `commun/cathedrale_sculpture.py` (maillages en relief qui la portent, lumière et creux cuits). Portails, rois, galerie de la Vierge, roses, verrières, arcature, chimères, gargouilles, abat-son, statues et crochets de la flèche. Les ombres portées des contreforts et corniches sont découpées dans les murs de l'ouest et du sud (`Taille.porter`).
+- Faible : visages et mains stylisés ; thèmes des tympans simplifiés ; ombres du plomb en larges bandes ; bas du flanc du massif ouest peu orné ; portail Rouge absent ; coq absent.
+- Reste : fenêtres des masses, arbres, boutiques, Charlemagne, point zéro. **Bord sud** (y -397) : simple rangée de potelets, sans parapet, quai ni eau ; à faire avec l'outil commun des quais (`commun/fleuve.py`, T822). Les maisons de la rue du Cloître restent génériques. Au sol, les traits d'est en ouest sont flous (un point de la feuille y fait 0,5 m).
 
 ## Sources
 Panoramax (instance OpenStreetMap France, photos de 2025) : 0ca5d80e, 174b5861, 9f84e93c, 8cf17a79, 35db8e7c, 7e4a7e2c, dcab37ce, bc3059b1, aef7fa2b. © les contributeurs d'OpenStreetMap (ODbL), Ville de Paris (ODbL), OpenCities.
+Wikipédia (CC BY-SA, faits et cotes seulement, aucun texte repris) : « Cathédrale Notre-Dame de Paris », « Flèche de Notre-Dame de Paris », lus le 29 déc. 2026.

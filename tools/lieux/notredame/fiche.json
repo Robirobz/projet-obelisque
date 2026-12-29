@@ -1,6 +1,6 @@
 {
   "//": {
-    "etat": "T826, hors jeu : relevé, puis étape 1 (volumes, lumière, sol) ; restent portails, roses, galerie des rois, sculpture, boutiques, quai sud (docs/details-notredame.md)",
+    "etat": "T826, hors jeu : volumes, lumière et sol, puis cathédrale sculptée (v4) ; restent façades voisines, boutiques, arbres, quai sud (docs/details-notredame.md)",
     "porte": "bout est du quai du Marché-Neuf, au milieu de la chaussée : celle d'`orfevres`, (2270 ; -360,4), n (0,999 ; -0,034), 3 m de recouvrement. Sans `parent` tant qu'`orfevres` n'est pas en jeu",
     "cadre": "y0 -402 : la Seine et la rive gauche restent au lointain"
   },

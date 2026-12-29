@@ -267,7 +267,7 @@ class Cathedrale:
         A, Z = -20.9, 21.0; p = (Z - A - 0.6) / 28; F.bloc(A, Z, NU, 0.45, 15.95, 16.55, 'gdb'); S.suite(F, A, Z, 15.95, 16.55, 0.45, 'frise', 3.6); F.quad(A, Z, 16.55, 20.6, -1.35, PIERRE, 0.42, ps=7); F.plat(A, Z, -1.35, 0.25, 20.6, -1, k=0.6); F.plat(A, Z, -1.35, 0.4, 16.55, 1)
         for i in range(29): x = A + 0.3 + p * i; F.bloc(x - 0.12, x + 0.12, -0.2, 0.12, 16.55, 19.7, 'agd'); F.quad(x - 0.24, x + 0.24, 19.35, 19.7, 0.17)
         for i in range(28):
-            x = A + 0.3 + p * (i + 0.5); h = (3.5, 3.6, 3.42)[i % 3]; z = np.linspace(0, 1, 8)[:, None]; S.statue(F, x, -0.95, 16.5, h, ('roi-a', 'roi-b', 'roi-c', 'roi-b', 'roi-a')[i * 3 % 5], w=1.12, nz=7, relief=1.3, angle=(0.16, -0.12, 0, 0.1, -0.18)[i % 5], ao=0.95 - 0.3 * z ** 3, vis=np.clip((19.95 - 16.5 - h * z) / 0.4, 0, 1), ton=((1, 1, 1), (0.94, 0.94, 0.95), (1.05, 1.04, 1.02))[i * 7 % 3])
+            x = A + 0.3 + p * (i + 0.5); h = (3.5, 3.6, 3.42)[i % 3]; z = np.linspace(0, 1, 7)[:, None]; S.statue(F, x, -0.95, 16.5, h, ('roi-a', 'roi-b', 'roi-c', 'roi-b', 'roi-a')[i * 3 % 5], w=1.12, nz=6, relief=1.3, angle=(0.16, -0.12, 0, 0.1, -0.18)[i % 5], ao=0.95 - 0.3 * z ** 3, vis=np.clip((19.95 - 16.5 - h * z) / 0.4, 0, 1), ton=((1, 1, 1), (0.94, 0.94, 0.95), (1.05, 1.04, 1.02))[i * 7 % 3])
             S.quad(F, x - p / 2, x + p / 2, 19.5, 20.62, 0.2, 'arc-roi')
         F.bloc(A, Z, -1.35, 0.45, 20.6, 21.15, 'agdbh'); S.suite(F, A, Z, 21.15, 22.7, 0.25, 'claire-voie', 2.6)
         # galerie de la Vierge : elle entre deux anges devant la rose, Adam et Ève devant les baies
@@ -354,7 +354,7 @@ class Cathedrale:
     def vaisseau(self):
         """Nef et chœur : chapelles (10,5 m), tribunes (19,5 m), haut vaisseau (33 m), et leurs arcs-boutants."""
         for g, cote in ((-1, 0), (1, 1)):
-            for us, u0, u1, v1, zc, zp in ((self.NEF[cote], 21.2, 62.0, (24.35, 24.1)[cote], 25.0, 4.0), (self.CHOEUR[cote], 80.4, 111.0, (24.6, 23.6)[cote], 29.0, 5.5)):
+            for us, u0, u1, v1, zc, zp in ((self.NEF[cote], 21.2, 62.3, (24.35, 24.1)[cote], 25.0, 4.0), (self.CHOEUR[cote], 79.7, 111.0, (24.6, 23.6)[cote], 29.0, 5.5)):
                 F, S = Face(self.R, 0, 0, 1, 0, 0, g), self.S; T = [u0, *us, u1]; vt, vh = (14.1, 13.9)[cote], (8.55, 7.65)[cote]; trous = []
                 for a, b in zip(T, T[1:]):
                     if b - a < 3.0: continue
@@ -374,7 +374,7 @@ class Cathedrale:
             F.bloc(64.4, 77.6, 0, 0.35, 13.1, 13.6, 'ab'); F.plat(64.4, 77.6, -0.55, 0, 19.3, -1); [F.cote(64.4 if q > 0 else 77.6, -0.55, 0, 13.6, 19.3, q) for q in (-1, 1)]; S.verre(F, 64.4, 77.6, 13.6, 19.3, -0.5); [S.quad(F, 64.4 + 1.65 * i, 66.05 + 1.65 * i, 13.6, 19.3, -0.2, 'lancette') for i in range(8)]
             c = F.rose(m, 25.88, 6.13, 0, 0.9, 0.42, 32); F.mur_rose(64.4, 77.6, 19.3, 33.0, 0, c); S.rose(F, m, 25.88, 6.2, -0.5, -0.85, 'rose-t', 32); F.bloc(62.2, 80.0, 0, 0.45, 32.6, 33.3, 'ab'); S.suite(F, 64.4, 77.6, 33.3, 34.5, 0.3, 'claire-voie', 2.4)
             S.pignon(F, m, 4.2, 9.6, 14.6, 0.4); F.R.plan([F.P(63.4, -1.4, 33), F.P(78.7, -1.4, 33), F.P(m, -1.4, 45.6)], PIERRE, F._v(0, 1)); S.pignon(F, m, 7.7, 33.0, 45.6, -1.3); F.disque(m, 38.2, 1.9, -1.35, NOIR, 12); S.rose(F, m, 38.2, 2.1, -1.2, -1.3, n=12)
-            for s in (63.3, 78.7): F.contrefort(s, 2.2, -1.5, [(0.7, 14.0), (0.45, 24.0), (0.2, 33.5)]); u, w = s, v - g * 0.6; self.R.prisme(u, w, 1.5, 1.3, 33.3, 36.6, 8, PIERRE); self.R.prisme(u, w, 1.6, 0.0, 36.6, 42.5, 8, PIERRE)
+            for s in (63.3, 78.7): F.contrefort(s, 2.2, -2.2, [(0.7, 14.0), (0.45, 24.0), (0.2, 33.5)]); u, w = s, v - g * 0.6; self.R.prisme(u, w, 1.5, 1.3, 33.3, 36.6, 8, PIERRE); self.R.prisme(u, w, 1.6, 0.0, 36.6, 42.5, 8, PIERRE)
             for u, n in ((62.2, -1), (80.0, 1)):                                   # côtés du bras, au-dessus des chapelles
                 E = Face(self.R, u, 0, 0, 1, n, 0); a, b = sorted((g * 8.0, g * 25.6)); E.quad(a, b, 11, 33, 0, k=0.96, ps=9); S.suite(E, a, b, 33.2, 34.4, 0.2, 'claire-voie', 2.4); [S.baie(E, g * q, 2.8, 23.0, 28.6, 31.6, 0.2, 0.07, plat=True) for q in (11.4, 16.8)]; S.baie(E, g * 18.5, 2.1, 13.2, 16.0, 17.9, 0.16, 0.07, plat=True)
 
@@ -420,7 +420,7 @@ class Cathedrale:
         # les seize statues de cuivre, sur les quatre noues : trois apôtres et le symbole d'un évangéliste (article cité dans docs/details-notredame.md)
         for i in range(4):
             t = math.pi / 4 + math.pi / 2 * i; F = Face(L, x, y, -math.sin(t), math.cos(t), math.cos(t), math.sin(t))
-            for k, nom in zip((3.3, 4.6, 5.9, 7.2), ('livre', 'clef', 'epee', 'rouleau')): self.S.statue(F, 0, k * 1.414 - 0.1, 45.0 - 1.47 * k - 0.35, 3.4, nom, ton=CUIVRE); L.bloc(x + k * math.cos(t) * 1.414 - 0.5, y + k * math.sin(t) * 1.414 - 0.5, x + k * math.cos(t) * 1.414 + 0.5, y + k * math.sin(t) * 1.414 + 0.5, 45.0 - 1.47 * k - 1.2, 45.0 - 1.47 * k - 0.1, PLOMB)
+            for k, nom in zip((3.3, 4.6, 5.9, 7.2), ('livre', 'clef', 'epee', 'rouleau')): self.S.statue(F, 0, k * 1.414 - 0.1, 45.0 - 1.47 * k - 0.35, 3.4, nom, nx=2, nz=4, ton=CUIVRE); L.bloc(x + k * math.cos(t) * 1.414 - 0.5, y + k * math.sin(t) * 1.414 - 0.5, x + k * math.cos(t) * 1.414 + 0.5, y + k * math.sin(t) * 1.414 + 0.5, 45.0 - 1.47 * k - 1.2, 45.0 - 1.47 * k - 0.1, PLOMB)
         L.prisme(x, y, 0.16, 0.05, 90.5, 95.0, 4, FLECHE); L.bloc(x - 0.07, y - 0.75, x + 0.07, y + 0.75, 93.2, 93.4, FLECHE); L.prisme(x, y, 0.28, 0.0, 95.0, 96.0, 4, (176, 142, 62))
 
     # ------------------------------------------------------------------ sacristie, presbytère
