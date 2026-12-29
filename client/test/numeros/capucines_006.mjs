@@ -1,12 +1,6 @@
 // T874 : le 6, boulevard des Capucines (`numeros/capucines_006.py`). Les noms tiennent dans leur boutique, à l’endroit, non étirés et nets ; le vêtement a ses six
-// baies aux largeurs de la photo, ses deux portes ouvertes et sa propre pièce, close de tous côtés. Le fichier du numéro seul, sans paquet ; sauté sans python3, numpy ou Pillow.
-import { spawnSync } from 'node:child_process';
-import path from 'node:path';
-import { describe, expect, it } from 'vitest';
-
-const outils = path.resolve(import.meta.dirname, '../../tools/lieux');
-const present = spawnSync('python3', ['-c', 'import numpy, PIL']).status === 0;
-const code = `
+// baies aux largeurs de la photo, ses deux portes ouvertes et sa propre pièce, close de tous côtés.
+export const python = `
 import json, sys
 sys.path[:0] = [sys.argv[1] + '/commun', sys.argv[1] + '/../map']
 from unittest.mock import MagicMock
@@ -23,24 +17,17 @@ for cle, H, s in ((N.NOCI, 3.98, (10.0, 23.6)), (N.MANG, 3.73, (40.0, 52.6))):
     r[cle] = dict(s=s, H=H, murs=[[*c.args[:4], c.args[5], list(c.args[6:]), list(im[c.args[5]][0].shape[1::-1])] for c in F.mur.call_args_list],
                   porte=F.porte.call_args.args[:2] if F.porte.called else None, pieces=F.etaler.call_count, verres=[c.args[:2] for c in F.verre.call_args_list], joues=list(vus), loin=len(N.LOIN[cle]))
 print(json.dumps(r))`;
-const lancer = () => {
-  const r = spawnSync('python3', ['-c', code, outils], { encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
-  expect(r.stderr).toBe('');
-  return JSON.parse(r.stdout);
-};
 
-describe.skipIf(!present)('le 6, boulevard des Capucines (T874)', () => {
+export const essais = ({ it, expect, lancer, tenir }) => {
   it('chaque nom est entier sur sa boutique, à l’endroit, sans étirement, net', () => {
     const r = lancer();
     for (const [cle, plaque, fois] of [['cap6-parfumerie', 'cap006-nocibay', 1], ['cap6-parfumerie', 'cap006-institut', 1], ['cap6-vetements', 'cap006-mangue', 2]]) {
       const { s, murs } = r[cle], M = murs.filter(m => m[4] === plaque);
       expect(M.length).toBe(fois);
-      M.forEach(([a, b, z0, z1, , uv, [l, h]], i) => {
-        expect(a).toBeGreaterThan(s[0]); expect(b).toBeLessThan(s[1]); expect(b).toBeGreaterThan(a);
+      M.forEach(([a, b, z0, z1, , uv, px], i) => {
+        tenir([a, b, z0, z1], px, { densite: 39, ecart: 0.05, entre: s });
         if (i) expect(a).toBeGreaterThan(M[i - 1][1]);
         expect(uv).toEqual([]);                                   // toute la plaque, de gauche à droite
-        expect((l / (b - a)) / (h / (z1 - z0))).toBeCloseTo(1, 1);
-        expect(l / (b - a)).toBeGreaterThanOrEqual(39);
       });
     }
   });
@@ -70,4 +57,4 @@ describe.skipIf(!present)('le 6, boulevard des Capucines (T874)', () => {
       expect([Math.min(...d), Math.max(...d)]).toEqual([-0.6, 0.09]);
     }));
   });
-});
+};
