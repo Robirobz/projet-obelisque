@@ -9809,6 +9809,13 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - `t822` : trois essais, qui échouent sur le paquet v4. `t715-murs` : cas « arts > pontneuf » ôté ; il échoue aussi sur v4.
 - Temps par image non mesuré, iPhone non vérifié.
 
+### T822, étape 4 : arbres et vie du quai
+
+- `commun/quai_vie.py` (nouveau), appelé par `fleuve.py` : clés facultatives de `style.fleuve` et `style.gens`. Preuve : `pontneuf` et `orfevres`, les deux autres lieux à `style.fleuve`, rebâtis avec ce code : paquets et empreintes aux mêmes octets.
+- Arbres : le kit de platanes (feuillage, trois niveaux, deux textures) laisse la place au lot `arbre` du hub ; `blocs_mobilier` et `blocs_volumes` à 2 rendent deux appels. `rangees.json` garde les arbres du haut pour la vue lointaine du parent.
+- Essayé : échelle jusqu'à 1,35, troncs trop gros au pied des étals, ramenée à 1,2 ; peupliers à leur place exacte, houppier à hauteur de tête sur le trottoir ; pavé nuancé dans le gris d'origine, invisible du pont, d'où une pierre plus chaude et une mousse plus sombre ; livres larges, lus comme des cartons.
+- Temps par image non mesuré, iPhone non vérifié.
+
 ## T824 : `pontneuf`, étape 1, volumes, lumière et sol (29 décembre)
 
 - Nouveaux : `commun/pont_pierre.py` (`ponts_pierre`, fait pour resservir à `orfevres`) et `commun/cavalier.py` (`cavaliers`) ; `fleuve.py` gagne `terre.contour`, `sable`, `rez`, `dos` et l'eau `z-seine`.
