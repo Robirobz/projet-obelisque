@@ -739,3 +739,25 @@ OSM, relevé du 27 décembre 2026. **Façades et enseignes non relevées une à 
 | E | restauration rapide | Dunkin' | Dindin' |
 | E | tabac | La Havane | La Havane (réel) |
 | E | pharmacie | Pharmacie Européenne | Pharmacie |
+
+## notredame (T786, 29 déc.) : relevé seul, aucune devanture dessinée
+OpenStreetMap par OpenCities (dates du 13 mai 2025 au 6 novembre 2026, plusieurs sans date), non recoupé par photo : enseignes et teintes non relevées. Aucune marque reconnue : noms réels de petits indépendants (supposés tels). « L'anal Souvenirs » est à lire sur photo (faute de saisie probable) : nom inventé d'ici là.
+
+| Où | Métier | Nom réel | Nom du jeu |
+|---|---|---|---|
+| rue d'Arcole (2443 ; -282), n° 23 | café | Aux Tours de Notre-Dame | Aux Tours de Notre-Dame (réel) |
+| rue d'Arcole (2442 ; -274) | souvenirs | Galerie Notre Dame | Galerie Notre Dame (réel) |
+| rue d'Arcole (2441 ; -268) | souvenirs | L'anal Souvenirs | Souvenirs de la Cité |
+| rue d'Arcole (2441 ; -257) | souvenirs | Manal Souvenirs | Souvenirs de la Cité |
+| rue d'Arcole (2441 ; -252) | souvenirs | Notre-Dame Cadeaux | Notre-Dame Cadeaux (réel) |
+| rue d'Arcole (2440 ; -242) | souvenirs | Cadeaux Souvenirs | Cadeaux Souvenirs (réel) |
+| rue d'Arcole (2441 ; -237) | souvenirs | Paris Label | Paris Label (réel) |
+| rue d'Arcole (2441 ; -232) | souvenirs | Paris Touch | Paris Touch (réel) |
+| rue du Cloître (2460 ; -284) | café | L'ombre de Notre-Dame | L'ombre de Notre-Dame (réel) |
+| rue du Cloître (2466 ; -284) | souvenirs | Aux chimères de Notre-Dame | Aux chimères de Notre-Dame (réel) |
+| rue du Cloître (2480 ; -284) | restaurant | Crêperie du Cloître | Crêperie du Cloître (réel) |
+| rue du Cloître (2522 ; -283), n° 8 | restaurant | La Rosace | La Rosace (réel) |
+| rue du Cloître (2533 ; -283), n° 8 | souvenirs | Au Jongleur de Notre Dame | Au Jongleur de Notre Dame (réel) |
+| rue du Cloître (2599 ; -283) | souvenirs | AMR Souvenirs | AMR Souvenirs (réel) |
+| rue du Cloître (2623 ; -283) | souvenirs | Paris Forever | Paris Forever (réel) |
+| rue du Cloître (2632 ; -283) | pâtisserie | Flan de Notre-Dame | Flan de Notre-Dame (réel) |

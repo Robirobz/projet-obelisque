@@ -1,0 +1,41 @@
+# `notredame` : relevé (T786)
+
+Repère du jeu (m, origine l'obélisque). « R » : relevé OpenStreetMap ; « W » : article Wikipédia « Cathédrale Notre-Dame de Paris » (lu le 29 déc. 2026) ; « P » : photo Panoramax ; « (supposé) » : de mémoire, à vérifier.
+
+## Cathédrale, état rouvert (7-8 déc. 2024)
+| Pièce | Cotes (m) | Où (jeu) | Source |
+|---|---|---|---|
+| Ensemble | long. 127, larg. 48 ; emprise relevée 135,5 × 80 (sacristie) | x 2438 à 2573,5 ; axe y -328,6 | W, R |
+| Façade ouest | larg. 43,5 (relevé 42) ; 45 sans les tours | x 2438 ; y -350 à -308 | W, R |
+| Deux tours | haut. 69 ; fûts 14 × 14 (supposé) ; deux baies hautes par face (P) | x 2438-2452 | W, P |
+| Trois portails | Jugement (centre, le plus large), Vierge (nord), Sainte-Anne (sud) ; haut. 9 à 12 (supposé) ; voussures et statues (P 9f84e93c) | face ouest | P, (supposé) |
+| Galerie des rois | 28 statues de 3,5 (supposé), à 20-23 du sol | toute la façade | R, P |
+| Rose ouest | diam. 9,6 (supposé), centre vers 29 (supposé) ; galerie à colonnettes au-dessus, vers 45 | (2442 ; -330) | R, P |
+| Roses du transept | diam. 13 (supposé) | nord (2508 ; -304), sud (2509 ; -353) | R |
+| Nef | vaisseau 13, collatéraux doubles 5,9 ; voûte 33, faîte 43 ; chœur 38 × 12 | | W |
+| Flèche | 96, rebâtie à l'identique, plomb ; coq ; apôtres de cuivre vert au pied (supposé) | croisée (2507,5 ; -328,6) | W |
+| Arcs-boutants | deux niveaux (supposé), portée 15 autour du chevet (supposé) | nef et chevet | (supposé) |
+| Chevet | pans arrondis, déambulatoire et chapelles ; rayon 23,5 | x 2550 à 2573,5 | R |
+| Sacristie | basse, au sud du chœur | vers (2545 ; -380) | R |
+
+Teintes : pierre nettoyée (214, 201, 176) (supposé ; médiane mesurée sur la vignette de P 0ca5d80e, ombres comprises : 160, 162, 155) ; dalles mesurées 115, 117, 118 par temps gris (P 7e4a7e2c) ; plomb gris (126, 132, 137) (supposé) ; portes brun sombre (P 7e4a7e2c).
+
+## Parvis (photos de février à juillet 2025)
+- Dalles gris clair, plates, grande foule ; bancs de pierre en blocs côté Hôtel-Dieu (P bc3059b1) ; massifs de buis taillés à hauteur de banc (P 8cf17a79).
+- Charlemagne et ses leudes, au sud du parvis (2390 ; -374) : bronze vert des frères Rochet (supposé, vers 1882), socle de pierre claire d'environ 5 m, ensemble 10 m (supposé) (P 174b5861). Grands arbres derrière.
+- Point zéro des routes de France : médaillon de bronze au sol (2412 ; -325), R.
+- Travaux : grue au sud-est et palissades vers le square (P dcab37ce, 35db8e7c, 7e4a7e2c). Le réaménagement des abords (parvis planté, lame d'eau ; agence Bas Smets ; livraisons 2027-2030) est (supposé) : on dessine l'état de 2025, sans grue ni palissade.
+
+## Autour
+- Hôtel-Dieu, côté nord du parvis (x 2282-2418, au nord de y -287) : pierre claire, six niveaux au relevé, soubassement à refends, grandes arcades grillées (P aef7fa2b, bc3059b1).
+- Préfecture de police, au fond à l'ouest (x 2178-2283, y -353 à -234), cinq niveaux, pierre, haut comble d'ardoise (supposé).
+- Square Jean-XXIII : à l'est du chevet, fontaine de la Vierge (2624 ; -326), tilleuls en rangs (supposé) ; promenade le long du flanc sud (Maurice-Carême), monument à Jean-Paul II (2510 ; -391), buste de Goldoni (2590 ; -347).
+- Mobilier : réverbères, potelets, barrières de ville (P bc3059b1) ; rue du Cloître : boutiques de souvenirs et cafés (`commerces.md`).
+
+## Arrivée, voitures, limites du brouillon
+- Porte ouest : bout est du quai du Marché-Neuf, milieu de chaussée (2262 ; -360,2), normale (1 ; 0). Lieu `pietons` : **les voitures s'arrêtent à cette porte**, avant la rue de la Cité (le parent `orfevres` porte la chaussée).
+- Cadre x 2240 à 2640, y -402 à -230 : Seine et rive gauche au lointain (le style n'a ni quai ni pont).
+- Cathédrale en masses nues (`commun/notredame.py`, genre `masses` de la fiche) : tours, vaisseau, combles, chevet à pans, flèche, rose et portails en aplats sombres. Ni sculpture, ni arcs-boutants, ni roses du transept. Charlemagne, Hôtel-Dieu et préfecture : pas dessinés d'après photo.
+
+## Sources
+Panoramax (instance OpenStreetMap France, photos de 2025) : 0ca5d80e, 174b5861, 9f84e93c, 8cf17a79, 35db8e7c, 7e4a7e2c, dcab37ce, bc3059b1, aef7fa2b. © les contributeurs d'OpenStreetMap (ODbL), Ville de Paris (ODbL), OpenCities.
