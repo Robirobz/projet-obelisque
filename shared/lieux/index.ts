@@ -32,6 +32,7 @@ import { lieu as peletier } from './peletier';
 import { lieu as pepiniere } from './pepiniere';
 import { lieu as poissonniere } from './poissonniere';
 import { lieu as quai } from './quai';
+import { lieu as republique } from './republique';
 import { lieu as rivoli } from './rivoli';
 import { lieu as rohan } from './rohan';
 import { lieu as rondpoint } from './rondpoint';
@@ -89,4 +90,5 @@ export const HORS_JEU: ZoneCat[] = [
   poissonniere,
   saintdenis,
   saintmartin,
+  republique,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);

@@ -52,7 +52,7 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 | rue:bonnenouvelle (grand cinéma, bd de Bonne-Nouvelle) | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `poissonniere` → `bonnenouvelle` (1466 ; 1366), n (0,979 ; 0,203), voitures |  |
 | rue:saintdenis (portes Saint-Denis et Saint-Martin) | `claude/peaceful-carson-rl6lf8` | relevé, brouillon, deux arcs | `bonnenouvelle` → `saintdenis` (1797 ; 1416,5), n (0,996 ; 0,091), voitures |  |
 | rue:saintmartin (théâtres, bd Saint-Martin) | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `saintdenis` → `saintmartin` (2128,6 ; 1458), n (0,993 ; 0,121), voitures |  |
-| rue:republique (place de la République) | `claude/peaceful-carson-rl6lf8` | 0 % | `saintmartin` → `republique` (2550 ; 1553,5), n (0,977 ; 0,215), voitures |  |
+| rue:republique (place de la République) | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `saintmartin` → `republique` (2550 ; 1553,5), n (0,977 ; 0,215), voitures |  |
 
 ## Backlog (not ordered, not started)
 
@@ -65,6 +65,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B1203 | Buildings under 100 m² get no solid (people walk through), and two touching `aire` boxes leave a gap (T801, `montmartre`) |
 | B1207 | `bonnenouvelle`: draw the big cinema and the raised south pavement (wall, railing, steps) (T803) |
 | B1204 | `poissonniere` to `republique`, at each connection: write `parent`, `fermeture` barrier and `porte` -2 (T802–T806) |
+| B1212, B1213 | République (T806): draw the monument (15,000 triangles kept), water mirror, basin; cross-check its shops |
 | B1208 | `saintdenis`: traffic around the two arches not modelled; driving through the arch bollards never tried (T804) |
 | B1209 | `saintdenis`: shops marked "independent (real)" as a block, new names not searched: `qui_est_la.py` before the shop fronts (T804) |
 | B1211 | `saintmartin`: low walls and railings of the raised pavements, up to 3 m above the roadway (T805) |
