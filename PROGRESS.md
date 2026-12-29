@@ -9795,6 +9795,20 @@ Cotes, sources et reste à faire : `docs/details-esplanade.md`, « Dessiné à l
 - **Bout sud** : porte d'`invalides` (T786) en (−196 ; −975,2). `sans_bout` avait déjà ôté les façades de fond : 939 points du paquet v1 dans l'aire d'`invalides` (compte de T786), 0 avec le v2 ; cas connu retiré de `t715-murs.test.mjs`. La barrière du bout passait à 0,55 m de la porte : aire arrêtée à u = 493 au lieu de 500.
 - Aucun code commun touché ; `esplanade.py` réutilise `bourbon.py`. Paquet v1 retiré.
 - **Non vérifié** : iPhone, temps d'image, nuit et Noël, passage de la porte lieu ouvert. Aucune suite de rendu, vitest entier non lancé.
+
+## T785 : `esplanade`, étape 2, façades (29 déc.)
+
+Ce qui est dessiné, photos vues et estimes : `docs/details-esplanade.md`, « Façades ».
+
+- **Mesuré** (`lieu.mjs`), avant puis après : 1 532 368 puis 1 711 280 octets (1 277 623 téléchargés) ; 34 481 puis 41 995 triangles au pire ; 24 puis 28 appels ; textures 17,6 Mio les deux fois.
+- **Piège de mesure** : la somme des maillages (42 060) semblait dans le budget ; au pire, avec les instances d'arbres, c'était 46 452. Seul le chiffre de `lieu.mjs` compte.
+- **Ce qui a rendu 4 457 triangles** : reliefs fins à `portee` 80 m, coupés en six ; barrières dessinées sur place au lieu de `gare.barriere` ; volets sur deux étages. La coupe compte plus que la portée : une boîte droite autour d'une rue en biais de 450 m fait 160 m de large.
+- **Code commun** : `maisons.py` et `brouillon.py`, derrière `style.cadres_rdc` et `creux_baies` (défauts inchangés), et `Maisons.fin` (défaut `None`). `bourbon` rebâti : paquet identique à l'octet. Les autres lieux à `rdc_sobre` n'ont pas été rebâtis (relevés absents).
+- **Porte d'`invalides`** : l'aire finit à 0,4 m de la porte, `porte-invalides` dessine la barrière ; t715, `--lieu esplanade` et `lieu.mjs invalides` passent ensemble.
+- **`marche-mur-invisible`** : élargir toute l'aire à la façade de Fabert la faisait traverser ailleurs (`marche-corps`) ; une boîte de plus là où les fronts reculent, 0 case aux deux règles.
+- **Rang** : 45 (le 38 est à `montmartre`) ; plus aucun rang en double une fois `bourbon` (44) et `invalides` (46) fusionnés.
+- **Non vérifié** : iPhone, temps d'image, nuit et Noël, passage de la porte lieu ouvert, fondu des reliefs en mouvement. Aucune suite de rendu, vitest entier non lancé.
+
 ## T786 : relevé et brouillon fermé des Invalides (29 déc.)
 
 - `tools/lieux/invalides/` et `tools/lieux/commun/invalides.py` : fossé (parapets, canons), pavillons et grille, façade nord et porche, cour d'honneur à arcades, Saint-Louis et corridors, Dôme à 101 m. Cotes, parcours, photos, droits : `docs/details-invalides.md`.
