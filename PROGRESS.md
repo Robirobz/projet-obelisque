@@ -9817,3 +9817,9 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Premier passage au banc : maison trop pâle, plateaux du comptoir délavés, rochers sans contraste. Corrigé : bruns plus profonds, niches moins jaunes, fonds de plateau champagne.
 - Vues de près (démonstrations provisoires, 1,15 m puis 0,75 m de la façade). Refaits : macarons (crème et collerette au lieu d'un disque plat), sucettes (spirale entière), rochers (caissette et feuille froissée), cabosse (deux rangs de plus), couvercle du coffret ; ruban tombé devant le coffret retiré, il semblait flotter.
 - Sonde de T850 : démonstrations sans défaut ; dans le modèle, un coffret entrait dans un socle, écarté de 5 cm.
+
+## T880 : un seul essai pour les devantures numéro par numéro (29 déc.)
+
+CI de la PR 367 rouge : `selection.test.mjs` (essais retenus pour un document au-delà d'un dixième ; un essai qui lance un sous-processus l'est toujours), et `t864-capucines1` sans numpy. Les sept essais par numéro deviennent des cas `client/test/numeros/<module>.mjs`, lus par `devantures-numeros.test.mjs` (un seul lancement de Python). Mesuré : essais retenus pour `docs/domaines/tests.md` 63 sur 592 avant, 57 sur 586 après (plafond 58,6 : la marge est de 1) ; 23 cas verts avec numpy, 1 vert et 22 sautés sans numpy ou sans python3 ; les sept cas de netteté rougissent quand les plaques sont réduites de moitié en largeur, et la garde rougit sans un cas. Sur GitHub (ni numpy ni Pillow), seule cette garde tourne.
+
+Conversion d'un essai à l'ancienne forme : `export const python` (le Python tel quel, qui imprime du JSON), `export const essais = ({ it, expect, lancer, tenir }) => { … }` (le corps du `describe`, sans « s'exécute »).

@@ -1,10 +1,5 @@
 // T875 : les deux devantures du 30 boulevard des Italiens. Noms nets et non étirés, au-dessus des vitres, rien de la marque, plafonds par devanture tenus.
-import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
-
-const outils = fileURLToPath(new URL('../../../tools/lieux', import.meta.url));
-const PY = `
+export const python = `
 import json, sys
 sys.path[:0] = [sys.argv[1] + '/commun', sys.argv[1] + '/../map']
 from unittest.mock import MagicMock
@@ -25,24 +20,21 @@ for cle, l in (('ita30-restaurant1', 9.4), ('ita30-restaurant2', 7.6)):
     r[cle] = {'noms': noms, 'tri': tri, 'octets': sum(img[u][0].shape[0] * img[u][0].shape[1] * 4 for u in utilisees)}
 print(json.dumps({'cles': r, 'loin': sorted(n.LOIN), 'facades': sorted(n.FACADES)}))
 `;
-const r = spawnSync('python3', ['-c', PY, outils], { encoding: 'utf8' });
 
-describe('30 boulevard des Italiens', () => {
-  it('s’exécute', () => expect(r.status, r.stderr).toBe(0));
+export const essais = ({ it, expect, lancer, tenir }) => {
   it('donne les deux façades et leurs vues lointaines', () => {
-    const { loin, facades } = JSON.parse(r.stdout);
+    const { loin, facades } = lancer();
     expect(facades).toEqual(['ita30-restaurant1', 'ita30-restaurant2']);
     expect(loin).toEqual(facades);
   });
   it('écrit chaque nom une fois, net, non étiré, au-dessus des vitres, dans le plafond', () => {
-    for (const { noms, tri, octets } of Object.values(JSON.parse(r.stdout).cles)) {
+    for (const { noms, tri, octets } of Object.values(lancer().cles)) {
       expect(noms).toHaveLength(1);
       const [, l, h, px, py, z0] = noms[0];
-      expect(px / l).toBeGreaterThanOrEqual(79);
-      expect(Math.abs(px / l / (py / h) - 1)).toBeLessThan(0.03);
+      tenir([0, l, z0, z0 + h], [px, py], { densite: 79, ecart: 0.03 });
       expect(z0).toBeGreaterThan(2.6);
       expect(tri).toBeLessThanOrEqual(200);
       expect(octets).toBeLessThanOrEqual(0.1 * 1024 * 1024);
     }
   });
-});
+};
