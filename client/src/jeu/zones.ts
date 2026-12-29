@@ -11,7 +11,7 @@ import { animerGrille } from '../decor/portail';
 import { net } from '../net';
 import { droits, GEL, type Droits } from '../zones/cycle';
 import { decalageCiel, placeHorsDePortee, reculDe, VUE } from '../zones/recul';
-import { brancherZones, etatZones, imageZones, pasZones, zonesGardees, portesFermees, viserZones } from '../zones/zones';
+import { brancherZones, etatZones, imageZones, pasZones, portesFermees, presZones, viserZones, zonesGardees } from '../zones/zones';
 import { camera, renderer, scene } from './monde';
 import { LIEU_MAX_MS, zonesDuLieu, type ZoneAttendue } from './attente-lieu';
 import { imagePlaceLoin, inscrirePlaceLoin } from './place-loin';
@@ -115,4 +115,4 @@ export function ligneZones(): string {
     return `${z.nom} ${z.etat}${z.raison ? ` (${z.raison})` : ''}${m ? `, paquet ${(m.octets / 1024).toFixed(0)} Ko ${m.cache ? 'du cache' : 'du réseau'} en ${m.reseau.toFixed(0)} ms, décodage ${m.decodage.toFixed(0)} ms, chantier ${m.chantier.toFixed(0)} ms (plus longue tranche ${m.tranche.toFixed(1)} ms), ouverte ${m.total.toFixed(0)} ms après la demande` : ''}`;
   }).join(' ; ') + (a ? ` ; en attente : ${a}` : '');
 }
-export { etatZones };
+export { etatZones, presZones };

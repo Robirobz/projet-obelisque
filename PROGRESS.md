@@ -8869,6 +8869,42 @@ Les gens qui bougent sont compris. **Limite** : si le paquet arrive tard (résea
 
 **Essais** : deux de plus dans `t580-grilles`, en échec sur v21. `t287` (témoin des haies basses) comptait les arceaux dans le feuillage : il les ôte maintenant aussi ; `tuileries.test` connaît la feuille `fer`.
 
+## T736 : devantures en haute définition près du joueur, le moteur (28 déc.)
+
+Contrat, règle et mode d'emploi : `docs/lieux/devantures-hd.md`. Aucun lieu n'a encore de `paquet.pres` dans cette tâche : le catalogue généré est inchangé.
+
+**Choix.** La règle (`pres.ts`) est une fonction pure appelée à chaque image, après la tranche de chantier des lieux ; elle écrit ses ordres dans les objets, sans allocation. L'échange passe par `recouper`, commun avec les annexes : les clés cachées d'un lieu sont celles de ses annexes et des devantures montrées, réécrites ensemble. `desinscrire` (`devant.ts`) est nouveau : la liste des matériaux suivis n'en perdait jamais, et une devanture chargée et rendue dix fois y aurait laissé ses textures.
+
+**Sonde dans le jeu** (rendu logiciel, `havre` seul au catalogue, deux paquets fabriqués avec les triangles mêmes des boutiques, hors du dépôt) :
+
+| | avant | après |
+|---|---|---|
+| copie exacte de la devanture simple, à 8 m | 81 appels, 149 844 triangles | 84, 149 844 |
+| même géométrie, texture à elle, à 8 m | 77 appels, 143 954 triangles | 80, 143 954 |
+
+Programmes : 123 avant tout chargement, 123 après chaque échange. Copie exacte : 115 points d'écart de plus de 8 niveaux entre avant et après, tous sur le personnage, contre 240 entre deux photos « avant » : l'échange ne se voit pas. Trois appels et non deux : le verre à deux faces est dessiné deux fois. En s'éloignant, la devanture à 66 m est rendue (sa texture et ses deux géométries aussi), celle à 38,6 m gardée. Ni erreur de page ni erreur WebGL.
+
+**Page** : 4 345 201 à 4 349 794 octets (`dist/index.html`, sur la base 9e1999a1).
+
+**Essais** : `t736-devantures-hd.test.mjs` (20). À chaque image, chaque devanture est ou simple ou proche, jamais les deux ni aucune. Dix-sept comportements retirés un à un font chacun tomber au moins un essai ; un dix-huitième (rendre à la fermeture du lieu, en plus de la règle) n'en faisait tomber aucun : il était en double, il a été ôté.
+
+**Non mesuré** : temps d'image, iPhone, vrai réseau lent. **À voir ensuite** : borner les devantures en mémoire à moins de 45 m avant d'en équiper toute une rue.
+
+## T737 : trois devantures en haute définition au `havre` (28 déc., builder-visual)
+
+Mode d'emploi, chiffres et limites : `docs/lieux/devantures-hd.md`, section « Devantures ».
+
+**Coupe.** Première version : chaque triangle de mur recoupé par cinq plans, 168 triangles de plus éteint. `tailler` garde des faces convexes entières et partage les sommets, le haut du mur part d'un bloc, la toile cachée est coupée sur toute sa hauteur : 80 de plus. Zéro n'est pas atteint : trois murs et une toile sont percés au bord des boutiques. `havre.test.mjs` passe de 59 787 à 59 867.
+
+**Vitre.** `recto` (champ de matériau du paquet) : une face au lieu de deux, 142 programmes avec et sans devantures proches.
+
+**Même image éteinte que `origin/main`** (644caa1b), cinq poses : écart médian nul ; pixels à plus de 6 niveaux, 2,3 à 15,2 % contre 2,7 à 13,3 % entre deux photos de `main`, tous sur passants, voitures, ombres, bord du trottoir et personnage ; allumées, 15 à 35 %.
+
+**Temps d'image.** Les deux premières passes ne comparaient rien : `presZones` n'agit qu'à l'image suivante du jeu et la boucle n'en laissait passer aucune (mêmes 122 911 triangles des deux côtés, rapports 0,995 et 1,006 pour la première, qui donnent le bruit). Corrigé : la mesure attend l'échange et s'arrête s'il n'a pas eu lieu. Puis une passe avant le tri des triangles (×2,08 et ×1,14) et une après (×1,77 et ×1,11).
+
+**Appels et triangles, éteint puis allumé, dernière version** : Théma 70 / 131 131, 74 / 143 122 ; Edenne 75 / 143 976, 81 / 159 442 ; Paulo 85 / 154 463, 89 / 164 087 ; les trois 91 / 181 684, 97 / 197 150.
+
+**Non fait** : vitest entier, `regression`, `multi`, `perf`. **Non vérifié** : iPhone.
 ## T580 / B878 : rive gauche des quais, `quai` v5 et `galerie` v6 (28 déc., builder-visual)
 
 **Cause.** Le mur d'en face plongeait dans l'eau au ras des façades : le quai bas, large de 20 à 30 m, manquait. Les deux péniches étaient donc contre le mur, à 147 m du joueur, et le mur était un plan d'une couleur. Trois images de maison servaient à toute la rive.
@@ -8921,7 +8957,7 @@ Retour du propriétaire sur T734 : tout est blanc autour, et le parcours est mon
 - **Piste (`shared/gp.ts`) :** ligne médiane en lacets, chaque sens à 5,6 m d'elle, arcs de rayon choisi. 2 867 m, 40 virages de plus de 12° dans les deux sens, rayon le plus court 15 m (épingle de 222° autour du Rond-Point), plus longue droite 185 m, 53 % du tour en courbe ; l'ancienne, même calcul : 2 539 m, 8 virages, 363 m, 26 %. Meilleurs tours des pilotes simulés : 89,9 à 99,8 s.
 - **Dégagement (`zones/deblai.ts`) :** 227 solides sur 2 559 retirés des paquets lus, dont 116 arbres ; le reste est à 5,52 m de l'axe au moins (muret : 5,25 m). Chaque feuille part avec l'arbre le plus proche ; les rangs taillés coupés montraient leur dedans, une face de l'arbre retiré les referme.
 - **Défaut trouvé en regardant :** avec plusieurs pas de simulation par image, un lieu dégagé se refermait avant la première image de son chantier et se rechargeait sans fin. Le dégagement est choisi avant le chantier ; `zones-moteur.test.mjs` joue trois pas par image et échouait sans cela.
-- **Coût :** rendu logiciel 844 × 390, 42 à 76 appels et 58 263 à 125 151 triangles aux onze poses du tour regardées, 92 et 147 436 pendant le montage. PAGE. Un maillage de plus (`gp-ruban`) et une carte de 64 × 2048, aucun programme ajouté, aucune passe plein écran.
+- **Coût :** rendu logiciel 844 × 390, 42 à 76 appels et 58 263 à 125 151 triangles aux onze poses du tour regardées, 92 et 147 436 pendant le montage. Page : 4 358,5 → 4 366,2 ko au premier commit, puis 1,7 ko pour le feuillage ; 4 373,5 ko (gzip 2 277,1) après fusion de `main` (4 352,5 ko, sans aucun Grand Prix : T734 n'y est pas encore). Un maillage de plus (`gp-ruban`) et une carte de 64 × 2048, aucun programme ajouté, aucune passe plein écran.
 - **Non vérifié :** temps d'image ; `regression`, `multi`, `ab`, `perf`, vitest entier non lancés ; iPhone.
 
 ## T734 — Grand Prix sur les Champs-Élysées (28 déc.)

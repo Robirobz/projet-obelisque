@@ -273,3 +273,6 @@ v19 = v17 de `main` avec la porte, l'ouverture et l'annexe `pepiniere` (v6, 89 5
 - **Paquet greffé.** Reconstruire `havre` sans rien changer ne rend pas la v20 (`repli-sol`, `repli-mur`, `repli-mur-dos`, `loin-amsterdam-sol` diffèrent ; les deux `repli-mur` à cause de `haussmann` reconstruit depuis, les autres sans cause établie). La v21 est donc la v20 avec la seule maille `havre-verre` reconstruite. La prochaine reconstruction complète apportera ces écarts : les regarder.
 - **Le jumeau ouest reste tel quel** (B1033, fermé). Il dépasse de 14 m du flanc, vers (-352 ; 1150), mais derrière la façade qui ferme la rue de Rome, vers (-344 ; 1140), hors de toute aire marchable. Mesuré : sur 4 025 rayons passant le long du flanc, tirés tous les 8 m depuis les aires de `havre`, `pepiniere`, `augustin`, `haussmann` et `lazare`, aucun ne l'atteint. Si la rue de Rome s'ouvre un jour vers le nord, le replier comme l'est (`Vitrages.retour`).
 - Test : `t731-verre.test.mjs`, trois essais, tous rouges sur la v20.
+
+## T737 : paquet v22, trois devantures proches (28 déc.)
+Théma, Edenne et Paulo ont une version en haute définition à moins de 12 m : `devantures-hd.md`. La v22 est la v21 recoupée (`lieu.py havre --pres`), sans reconstruction : 59 867 triangles au pire, sur 60 000.

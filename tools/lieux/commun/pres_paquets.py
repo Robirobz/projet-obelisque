@@ -1,0 +1,112 @@
+"""T737 (docs/lieux/devantures-hd.md) : les paquets proches des devantures d'un lieu, et leur coupe dans le paquet du lieu.
+
+  python3 tools/lieux/lieu.py <nom> --pres         # les deux, sur le paquet déjà construit, en quelques secondes
+
+`paquet.pres` dit où est chaque devanture (contrat du moteur) et jusqu'à quelle hauteur elle remplace la simple (`haut`) ; sa recette est
+dans `tools/lieux/<nom>/pres.py` (`RECETTES`). `paquet.pres_coupe` nomme les maillages qui cèdent : `entiers`, triangle par triangle,
+seulement ceux qui tiennent dans la boîte de la devanture ; `tailles`, coupés net à ses côtés et à
+son plafond (les murs qui passent derrière la glace) ; `fonds`, à ses côtés sur toute leur hauteur (la toile cachée derrière ces murs). Rien ne change à l'image tant qu'aucune devanture proche n'est montrée : les bouts restent dessinés."""
+import importlib.util, math, os, sys
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [ICI, os.path.join(ICI, '..', '..', 'map')]
+import numpy as np
+
+import annexe as AN
+import fiches
+import zones as Z
+from zones_outils import Maille
+
+DEVANT, DERRIERE, JEU = 1.3, 2.6, 0.12                                            # la boîte d'une devanture : banne comprise, étal simple compris
+ROGNE = 0.05                                                                      # les murs taillés s'arrêtent dans l'épaisseur des murs de la pièce
+TRIANGLES, OCTETS, TEXTURES = 6000, 400_000, 4 * 1024 * 1024                      # bornes du moteur (shared/zones.ts, `PRES`)
+
+
+def coins(p):
+    """Pied de la façade à gauche puis à droite, vu de la rue."""
+    m, t = np.array((p['x'], p['y'])), np.array((-p['ny'], p['nx'])); return m - t * p['demi'], m + t * p['demi']
+
+
+def paquet(nom, p, recettes):
+    recette, plafond = recettes.RECETTES[p['cle']]; A = recette(*coins(p)); A.cuire(recettes.PROF, plafond); lus = A.mailles(); tex, mats = A.textures(); mailles = []
+    for k, q in enumerate(lus):
+        idx = q.pop('idx'); m = Maille({n: v.shape[1] for n, v in q.items()}); m.idx = idx
+        for n, v in q.items(): m.a[n] = v.reshape(-1).tolist()
+        mailles.append(dict(nom='pres-%s%s' % (p['cle'], '-voile' * k), mat=mats[k]['nom'], m=m, plans=1, ordre=k))
+    b64, _ = Z.paquet('%s-pres-%s' % (nom, p['cle']), p['version'], {'aire': [], 'solides': [], 'trottoirs': []}, {'gens': [], 'garees': [], 'mobilier': []}, mailles, tex, mats)
+    tri = sum(len(m['m'].idx) // 3 for m in mailles)
+    print('%s : %d triangles, %d octets, %.2f Mio de textures ; %s' % (p['cle'], tri, len(b64), A.octets_textures() / 1048576, A.compte))
+    if tri > TRIANGLES or len(b64) > min(OCTETS, p.get('octetsMax', OCTETS)) or A.octets_textures() > TEXTURES: raise SystemExit('%s : AU-DESSUS DES BORNES (%d triangles, %d octets)' % (p['cle'], TRIANGLES, OCTETS))
+    fiches.ecrire(os.path.join(fiches.SORTIE, '%s-pres-%s-v%d.txt' % (nom, p['cle'], p['version'])), b64); return A
+
+
+def tailler(A, faces, repere, plans):
+    """Coupe les faces convexes au bord de la pièce : (sommets, ce qui est dedans, ce qui reste). Une face que la pièce ne touche pas reste entière."""
+    A = {k: [v] for k, v in A.items()}; P = [tuple(q) for q in repere(A['position'][0])]; coupes, dedans, dehors = {}, [], []
+    def sommet(i, j, t):
+        cle = (min(i, j), max(i, j))
+        if cle not in coupes or abs(coupes[cle][1] - (t if i < j else 1 - t)) > 1e-6:
+            for v in A.values(): plat = np.concatenate(v); v[:] = [plat, (plat[i] + (plat[j] - plat[i]) * t)[None].astype(np.float32)]
+            P.append(tuple(np.array(P[i]) + (np.array(P[j]) - np.array(P[i])) * t)); coupes[cle] = (len(P) - 1, t if i < j else 1 - t)
+        return coupes[cle][0]
+    for f in faces:
+        q = np.array([P[i] for i in f]); d = plans(q); f = list(map(int, f))
+        if (d > -1e-3).all(0).any() or q[:, 2].max() < 0.3: dehors.append(f); continue      # tout entier d'un côté, ou le sol
+        ici, bords = f, []
+        for k in range(d.shape[1]):
+            v = plans(np.array([P[i] for i in ici]))[:, k]; dans, hors = [], []
+            for n, i in enumerate(ici):
+                j, a, b = ici[(n + 1) % len(ici)], v[n], v[(n + 1) % len(ici)]
+                if a < 1e-3: dans.append(i)
+                if a > -1e-3: hors.append(i)
+                if min(a, b) < -1e-3 and max(a, b) > 1e-3: x = sommet(i, j, a / (a - b)); dans.append(x); hors.append(x)
+            if len(hors) > 2 and v.max() > 1e-3: bords.append(hors)
+            ici = dans if v.min() < -1e-3 else []
+            if len(ici) < 3: break
+        if len(ici) > 2: dedans.append(ici); dehors += bords
+        else: dehors.append(f)
+    return {k: np.concatenate(v) for k, v in A.items()}, dedans, dehors
+
+
+def couper(nom, fiche):
+    """Range à la fin des maillages du lieu, sous `pres/<cle>`, ce que chaque devanture proche remplace. Garde les coupes des annexes ; relancer refait la même."""
+    regle = fiche['paquet']['pres_coupe']; chemin = os.path.join(fiches.SORTIE, fiches.nom_paquet(nom, fiche)); prof = charger(nom).PROF
+    if not os.path.exists(chemin):                                                # nouvelle version : le dernier paquet construit
+        v = next(v for v in range(fiche['paquet']['version'] - 1, 0, -1) if os.path.exists(os.path.join(fiches.SORTIE, '%s-v%d.txt' % (nom, v)))); os.rename(os.path.join(fiches.SORTIE, '%s-v%d.txt' % (nom, v)), chemin)
+    doc, binaire = AN.lire(chemin); neufs, avant = {}, sum(m['tri'] for m in doc['mailles'])
+    for m in doc['mailles']:
+        if m['nom'] not in regle['entiers'] + regle['tailles'] + regle['fonds']: continue
+        pl, size = bool(m.get('plans')), 4 if m['u32'] else 2
+        A = {k: AN.tableau(binaire, o, n, '<f4', 4 * c if pl else 0).reshape(-1, c) for k, (o, n, c) in m['att'].items()}; idx = AN.tableau(binaire, *m['idx'], '<u%d' % size, size if pl else 0).astype(int).reshape(-1, 3)
+        bouts, o = [], len(idx) - sum(n for _, n in m.get('coupes', [])); tete = [idx[:o]]
+        for c, n in m.get('coupes', []): (tete if c.startswith('pres/') else bouts).append(idx[o:o + n] if c.startswith('pres/') else (c, idx[o:o + n])); o += n
+        reste, neuves = [list(f) for f in np.concatenate(tete)], []                 # des faces convexes, remises en triangles à la fin
+        for p in fiche['paquet']['pres']:
+            a, b = coins(p); t = (b - a) / np.linalg.norm(b - a); n = np.array((p['nx'], p['ny']))
+            def repere(P): q = np.stack([P[:, 0], -P[:, 2]], 1) - a; return np.stack([q @ t, q @ n, P[:, 1]], 1)
+            if m['nom'] in regle['tailles'] + regle['fonds']:
+                L, haut = 2 * p['demi'], p['haut'] - 0.1 if m['nom'] in regle['tailles'] else 99
+                plans = lambda q: np.stack([q[..., 2] - haut, ROGNE - q[..., 0], q[..., 0] - L + ROGNE, q[..., 1] + 0.02, -prof - 0.02 - q[..., 1]], -1)      # > 0 : hors de la pièce ; la hauteur d'abord, le haut du mur n'est plus recoupé
+                A, pris, reste = tailler(A, reste, repere, plans)
+            else:
+                q = repere(A['position'])[np.array(reste)]; ici = ((q[..., 0] > -JEU) & (q[..., 0] < 2 * p['demi'] + JEU) & (q[..., 1] > -DERRIERE) & (q[..., 1] < DEVANT) & (q[..., 2] < p['haut'])).all(1); pris, reste = [[f for f, v in zip(reste, ici) if v == k] for k in (True, False)]
+            if len(pris): neuves.append(('pres/' + p['cle'], pris))
+        eventail = lambda l: np.array([(f[0], a, b) for f in l for a, b in zip(f[1:], f[2:])], int).reshape(-1, 3)
+        reste, neuves = eventail(reste), [(c, eventail(l)) for c, l in neuves]; bouts += neuves; m.pop('coupes', None); tout = np.concatenate([reste, *(s for _, s in bouts)])
+        sert, tout = np.unique(tout, return_inverse=True); neufs[m['nom']] = ({k: v[sert] for k, v in A.items()}, tout.reshape(-1, 3))      # sans les sommets d'essai des faces restées entières
+        if bouts: m['coupes'] = [[k, len(s)] for k, s in bouts]
+    doc['version'] = fiche['paquet']['version']; octets = AN.ecrire(doc, binaire, neufs, chemin)
+    print('%s : %d octets, %d triangles (%+d) ; cèdent %s' % (os.path.basename(chemin), octets, sum(m['tri'] for m in doc['mailles']), sum(m['tri'] for m in doc['mailles']) - avant, {p['cle']: {m['nom']: n for m in doc['mailles'] for c, n in m.get('coupes', []) if c == 'pres/' + p['cle']} for p in fiche['paquet']['pres']}))
+
+
+def charger(nom):
+    s = importlib.util.spec_from_file_location('pres_' + nom, os.path.join(ICI, '..', nom, 'pres.py')); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+
+
+def construire(nom, paquets=True):
+    fiche = fiches.fiches()[nom]
+    if paquets: recettes = charger(nom); [paquet(nom, p, recettes) for p in fiche['paquet']['pres']]
+    couper(nom, fiche); fiches.empreinte(nom, fiche)
+
+
+if __name__ == '__main__': construire(sys.argv[1], '--coupe' not in sys.argv)
