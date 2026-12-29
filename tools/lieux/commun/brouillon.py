@@ -231,9 +231,11 @@ class Brouillon:
         v = [w['metres'] for w in self.d.get('ville', {}).get('volumes', []) if w.get('m2', 0) > 40 and dedans(p, *w['p'])]
         return int(max(v)) if v else FC.etages_de(self.st.get('hauteur', 20.0))
 
+    pan_nu = None                                              # T702 : un lieu qui habille lui-même les murs nus de ses noyaux (`volumes.noyau`)
+
     def immeubles_pierre(self):
         FA, p, rue_ = self.FA, self.p, self.genre == 'rue'; ici_ = (lambda x, y: any(PLN.dans_boite(a, x, y) for a in self.st['aire'])) if 'aire' in self.st else (lambda x, y: p.lire(p.jouable, x, y))
-        FA.variantes, FA.sobre, FA.recente = self.st.get('variantes', False), self.st.get('rdc_sobre', False), self.st.get('recente'); self.recents = {k for k, (c, _) in enumerate(p.immeubles) if any(dedans(c, *q) for q in self.st.get('recents', []))}      # T651 : hauts variés, rez-de-chaussée sans boutique inventée, immeubles récents
+        FA.variantes, FA.sobre, FA.recente = self.st.get('variantes', False), self.st.get('rdc_sobre', False), self.st.get('recente'); FA.rez_plat = FA.poser_rez_plat if FA.sobre == 'retours' else None; self.recents = {k for k, (c, _) in enumerate(p.immeubles) if any(dedans(c, *q) for q in self.st.get('recents', []))}      # T651 : hauts variés, rez-de-chaussée sans boutique inventée, immeubles récents
         axe = (self.s['nx'], self.s['ny']); G = []; plein = lambda x, y, cle='relief_plein': any(a <= x <= c and b <= y <= e for a, b, c, e in self.st.get(cle, []))
         self.cotes, self.fonds_e, self.fonds_p = set(), {}, {}
         for r in self.couper_rangs(plein) if 'relief_plein' in self.st else self.couper_rangs(lambda x, y: plein(x, y, 'relief_rdc')) if 'relief_rdc' in self.st else self.couper_rangs(lambda x, y: plein(x, y, 'relief_cote')) if 'relief_cote' in self.st else self.rangs:      # T557 : `relief_rdc`, la rangée est coupée aux immeubles à commerces, eux seuls ont un rez-de-chaussée en volume
@@ -344,7 +346,7 @@ class Brouillon:
         for q in sorted({q for g in G for _, _, q in g[8]}) if self.rl else []:    # T385 : le noyau plein de chaque immeuble, 70 cm derrière ses façades : les angles arrondis du relevé n'en ont pas, et on voyait au travers
             c = p.immeubles[q][0]; vue = p.elargir(p.jouable, p.portee)
             if isinstance(self.st.get('repli'), dict) and all(au_voisin(g) for g in G if any(m[2] == q for m in g[8])): continue   # T402 : derrière la porte en biais, le parent dessine tout l'immeuble
-            if abs(aire_s(c)) > 100: VO.noyau(self.V, c, FC.haut_maison(max(2, min(self.st['etages_max'], self.etages(q)))) - 0.3, lambda x, y: p.lire(vue, x, y), couvert, bas, mitoyen if self.st.get('sans_mitoyens') else None)
+            if abs(aire_s(c)) > 100: VO.noyau(self.V, c, FC.haut_maison(max(2, min(self.st['etages_max'], self.etages(q)))) - 0.3, lambda x, y: p.lire(vue, x, y), couvert, bas, mitoyen if self.st.get('sans_mitoyens') else None, self.pan_nu)
         deco = AD.batir(self, G, graine) if 'angle_deco' in self.st else ()                # T631 : l'immeuble d'angle Art déco dessine lui-même ses fronts
         propres = FP.batir(self, G, N) if 'facades_propres' in self.st else {}              # T739 : {front: maisons} dessinées d'après leur relevé
         for i, (x0, y0, x1, y1, nx, ny, genre, relief, M) in enumerate(G):
@@ -529,9 +531,13 @@ class Brouillon:
             if p.lire(jouable, x, y): self.solide(x, y, 0.3, 0.3, 'zone-arbre', 3.0)
             self.prendre(x, y, 0.45)
 
+    def en_rang(self, x, y):
+        """T701 : un arbre du relevé passe-t-il à la taille en rideau (`style.arbres_tailles`) ? Tous, sauf si le constructeur du lieu choisit."""
+        return True
+
     def arbres_releve(self, x0, x1, y0, y1):
         """T382 : les arbres du relevé de la Ville dans [x0, x1, y0, y1], tous, à leur place et à leur grandeur (platanes)."""
-        self.troncs = []; jouable = self.p.elargir(self.p.jouable, 1.0); tailles = []
+        self.troncs = []; jouable = self.p.elargir(self.p.jouable, 1.0); tailles = []; bas = self.st.get('arbres_mini', 0.55)      # T702 : la plus petite échelle, 0,55 d'office
         # T389 : dans un ordre fixe (la Ville rend ses arbres dans un ordre qui change, et les houppiers suivent les tirages)
         # T455 : ceux de la construction d'avant d'abord, qu'ils gardent leurs tirages quand le lieu s'agrandit
         j = self.rl.jeu if self.rl else lambda x, y: (x, y); vieux = {(round(v[0]), round(v[1])) for v in self.avant['arbres']}; neuf = lambda p: not any((round(p[0]) + u, round(p[1]) + v) in vieux for u in (-1, 0, 1) for v in (-1, 0, 1))
@@ -541,12 +547,12 @@ class Brouillon:
             # T389 : un arbre de l'autre côté de la porte est au voisin ; ici, il ne fait que porter son ombre
             if self.passe(x, y, True) or any(math.dist(self.rl.jeu(x, y), c) < 2.0 for c in self.arbres_parent) or self.rl and (x - self.porte[0]) * self.porte[2] + (y - self.porte[1]) * self.porte[3] < 0: self.troncs_voisins.append((x, y, 'platane')); continue
             h = (int(x * 7.3) * 31 + int(y * 5.1) * 17) % 100 / 100; rot, ech = round(h * 6.283, 3), round(0.7 + (a.get('haut') or 14) / 36, 3); ess = None
-            if 'arbres_haut' in self.st: ech = round(min(1.2, max(0.55, (a.get('haut') or 12) / self.st['arbres_haut'])), 3)      # T616 : à la hauteur du relevé, `arbres_haut` étant celle du modèle
+            if 'arbres_haut' in self.st: ech = round(min(1.2, max(bas, (a.get('haut') or 12) / self.st['arbres_haut'])), 3)      # T616 : à la hauteur du relevé, `arbres_haut` étant celle du modèle
             n0 = len(self.H.a['position'])
-            if self.st.get('essences') and a.get('genre') != 'Platanus': ess = ESSENCES.get(a.get('genre'), ESSENCES['']); ech = round(min(1.2, max(0.55, (a.get('haut') or 6) / 14)), 3)      # T455 : un petit arbre reste petit
+            if self.st.get('essences') and a.get('genre') != 'Platanus': E = {**ESSENCES, **(self.st['essences'] if isinstance(self.st['essences'], dict) else {})}; ess = E.get(a.get('genre'), E['']); ech = round(min(1.2, max(bas, (a.get('haut') or 6) / 14)), 3)      # T455 : un petit arbre reste petit ; T702 : `essences` peut porter les siennes
             self.poses.setdefault('platane', []).extend([round(x, 2), 0.0, round(-y, 2), rot, ech])
             # T682, `style.arbres_tailles` : les platanes d'un rang sont taillés en rideau après la boucle (rideau_taille.py)
-            if 'arbres_tailles' in self.st and not ess: tailles.append((round(x, 2), round(y, 2), len(self.poses['platane']) - 1))
+            if 'arbres_tailles' in self.st and not ess and self.en_rang(x, y): tailles.append((round(x, 2), round(y, 2), len(self.poses['platane']) - 1))
             else: self.H.arbre(round(x, 2), round(y, 2), rot, ech, ess)
             if 'rideau' in self.st and len(self.H.a['position']) > n0: P = self.H.a['position']; f = min(1.0, self.st['rideau'] / (5.3 * ech)); P[n0::3] = [round(x + (v - x) * f, 3) for v in P[n0::3]]      # T616 : houppier resserré en travers de l'avenue (taille en rideau), `rideau` : demi-largeur
             self.troncs.append((x, y, 'platane')); self.prendre(x, y, 0.45)

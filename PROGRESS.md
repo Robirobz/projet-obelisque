@@ -9559,6 +9559,46 @@ Propriétaire : « réduire le temps à moins de 2 minutes, si c'est possible »
 - **Passages rouges** : 22 passages de PR en échec, 36 essais rouges, 35 auraient été retenus. Le 36e (`file-joueur`, passage 51900290997) est un dépassement de délai de 60 s sur une PR qui ne changeait que du décor.
 - **Restes** : la limite de 20 travaux simultanés du compte gratuit n'est pas vérifiée (documentation GitHub inaccessible d'ici). Piste si le propriétaire veut mieux : ne plus traiter comme une suppression un paquet de lieu renuméroté (16 PR sur 40), et couper `la-haut`, `t573`, `t550-portes`, `t352` (150 à 214 s).
 
+## T702 : l'anneau de l'Étoile, étape 1 (29 déc.)
+
+- Détail, chiffres et limites : `docs/lieux/etoile.md`, « T702 ». Cause de la chaussée trop large : plan refait avec `PLN.HUB` au lieu de `hub=[]`.
+- **Grand Prix** : neuf sommets de la boucle déplacés autour de l'Arc ; elle reste sur la chaussée sauf à la bouche des Champs. `gp.test.ts` 30 sur 30.
+- **Outils communs** : `rue_de_loin.py` et `silhouettes` ne servent qu'à la fiche qui les demande. `augustin` rebâti avec et sans : identique à l'octet. `elysees` aussi sur les mêmes données ; avec `georgev` v12, seules deux images de sa vue lointaine changent (76 octets sur 9,2 Mo décodés). Son paquet livré n'est pas remplacé.
+- **Rebâtir ici ne redonne pas les paquets livrés**, même avec les outils d'avant (`augustin`, `elysees`, `georgev` : potelets, bornes, dessins du sol, repli) : relevé retéléchargé et photo d'écorce injoignable d'ici sont les causes possibles, non démêlées.
+- `t702-anneau` : 7 sur 7, et 7 échecs sur 7 sur l'ancienne version.
+- **Pas vérifié** : temps d'image, iPhone, tests de rendu, toute la suite vitest (GitHub).
+
+## T702 : les façades de l'Étoile, étape 2 (29 déc.)
+
+- Détail, chiffres et limites : `docs/lieux/etoile.md`, « T702, étape 2 ».
+- **Où sont allés les triangles** (paquet, v11 à v12) : `etoile-pierre` 3 696 à 9 909, murs 6 216 à 9 032, `murs-ombre` 224 à 0, volumes 777 à 580.
+- **Outils communs** : `volumes.noyau(pan=)` et `Brouillon.pan_nu` (vide par défaut). `augustin` et `elysees` rebâtis avec et sans : identiques à l'octet. `havre`, `rondpoint` et `opera` non essayés (pas de relevé ici).
+- **Essais revus** : `t681` regarde l'avenue aux jardins jusqu'à 350 m (300) : un hôtel cache à toute l'aire les façades d'avant 273 m d'un côté, elles sont ôtées du paquet (vérifié par rayons : aucun œil à moins de 188 m de l'Arc ne les voit).
+- **Pas vérifié** : temps d'image, iPhone, nuit, tests de rendu, toute la suite vitest (GitHub).
+
+## T701 — Rond-Point : arbres en rideaux, haie du bord nord, baies du théâtre (29 déc.)
+
+- **Paquet v14** : 2 092 212 → 2 081 332 octets (1 563 687 → 1 555 375 téléchargés), 56 063 → 57 229 triangles au pire, 42 appels et 21,2 Mio de textures inchangés. Le premier jet dépassait (2 154 820 octets, 63 397 triangles) : feuilles de haie du seul côté du joueur, `caches.py` relancé (1 498 triangles jamais vus ôtés), un arbre de jardin tous les 17 m.
+- **Arbres** : `rondpoint_allees.py` trie les arbres du relevé en rangs de l'avenue (bande de 56 m) et en jardin ; `Brouillon.en_rang` (toujours vrai ailleurs) dit lesquels sont taillés. `georgev`, seul autre lieu essayé, rebâti avec et sans ce crochet : mêmes octets. Un arbre du seuil de `champs` était dessiné sans solide (`marche-corps` l'a trouvé) : ôté.
+- **Haie** : cause vue sur capture, un bac gris comme les dalles sous une bande verte. Trait noir au sol sous le bout effacé par la caméra : parti en ôtant le fond du cœur et en remontant ses faces intérieures, ensemble, cause non isolée.
+- **Théâtre** : aile d'après une photo Panoramax (non commise) ; rotonde et entrée par estimation.
+- **Essai** `t701-allees` : 4 sur 4 en échec sur la v13 (trou de 180 m dans les rangs, 45 troncs, haie absente, 0 vitrage), 4 sur 4 bons sur la v14.
+- **Reste** : l'image du Rond-Point dans `champs` et `elysees` est l'ancienne ; feuilles de la haie un peu grosses de près ; arbres du lointain en boules. Non mesurés : temps d'image, iPhone, nuit.
+## T703 : le côté ouest du Grand Palais (`champs` v13, 29 déc.)
+
+- **Fait** : `tools/lieux/commun/grand_palais_ouest.py`, appelé d'une ligne par `champs.py` (`_flancs`) ; maillage `champs-palais-ouest`, 2 567 triangles, portée 130 m. Seul `champs.py` importe ce fichier : aucun autre lieu ne peut changer.
+- **Composition** : regardée sur des photos Panoramax (CC BY-SA), aucune copiée ni gardée. Mesures, raisons et limites : `docs/lieux/champs.md`, « T703 ».
+- **Portée** : trois essais au point le plus chargé, avec les pans à l'est de x -636 (62 071 triangles à 150 m, 61 547 à 100 m), sans eux à 130 m (60 308, comme avant).
+- **Essai** : `champs.test.mjs`, « T703 », quatre cas ; les quatre rougissent sur le même paquet dont le maillage est renommé.
+- **Pas lancé** : suites de rendu, temps par image, toute la suite vitest (GitHub).
+## B961 : `fayette`, restes de l'étape 3 bis (29 déc., builder-visual)
+
+Paquet v17 ; détail et mesures : `docs/lieux/fayette.md`, dernière section.
+
+- `facades.py` : crochet `rez_plat` dans `Facades.rangee`. Posé, le quad de l'atlas d'une maison 'N' sans vitrine part de `H_PLAT` (3,56 m) et le crochet dessine le bas ; vide (tous les autres lieux), rien ne change. Ni applique ni store dans ce cas.
+- `maisons.py`, `poser_rez_plat` : refends par tranches de 1,25 m, morceaux de 9 m au plus (la bande de l'atlas en fait 23), porte et croisées de l'atlas.
+- `facade_recente.py`, `reflets` : hasard à part (`RandomState` par glace), la suite de tirages de l'immeuble reste celle d'avant sans la clef.
+- `rangees.json` arrondit les normales au millième : 5 cm d'écart au bout de 90 m de front. L'essai recalcule la normale depuis les deux bouts.
 **Suite : fichiers supprimés ou renumérotés (29 déc.), essayé puis retiré.** Règle essayée : un fichier supprimé retient les essais qui le lisaient dans l'arbre de la base (`git cat-file`) et ceux qui le nomment encore ; personne dans la base, tout. Essais écrits et verts (15). Rejeu des 40 dernières PR fusionnées, graphes construits sur les arbres réels de chaque PR, ancienne et nouvelle règle côte à côte : identiques, 24 « tout », 9 sous 2 min, médiane 244 s. Les PR à paquet renuméroté dépassent de toute façon 80 % des essais (moteur des lieux importé presque partout) ou changent un autre fichier qui lance tout. Code non gardé. Sur ces 40 PR, les essais de plus de 100 s sont retenus : `la-haut`, `lieu`, `t311`, `t352`, `t413`, `t423`, `t550-portes`, `t573` 31 fois, `file-joueur` 24, `t1084-bassins` 19.
 
 **Relecture (29 déc.) : un oubli réel.** `zones-moteur` lance `grep -r … src` ; un mot seul (`src`) n'était pris pour un dossier que si le fichier le parcourait lui-même : renommer `moto-bequille` dans `cars.ts` aurait choisi 278 essais sans celui qui rougit. Le tracé l'avait manqué parce que son script écartait tout chemin relatif (`if(!p.startsWith('/'))`), or `grep` ouvre `src/…` en relatif : 22 fichiers de `client/src` vus au lieu de 338. Corrigé : tout essai qui lance un sous-processus est toujours retenu (39 sur 539, 177 s ; 41 sur 545 et 183 s après la fusion de main) ; les essais suivent le motif de vitest (`*.test.*` et `*.spec.*` partout sous `client/`) ; `strace -f -y`, chemin lu dans le descripteur rendu. Rejeu des 40 PR : 24 « tout » (23 avant), 9 sous 2 min et médiane 244 s inchangés ; une PR de documents passe d'environ 8 à 39 essais. Passages rouges rejoués : 40 essais rouges retenus sur 41, le manquant est toujours le délai de `file-joueur`. Retracé : les 39 essais à sous-processus, puis les 457 autres de 30 s au plus (63 802 lectures, aucune absente du graphe) ; les 43 plus longs ne sont pas tracés, et un test d'existence sans ouverture ne se voit pas.
@@ -9572,6 +9612,13 @@ Propriétaire : « réduire le temps à moins de 2 minutes, si c'est possible »
 - Chaque correctif retiré à son tour fait rougir les tests (serveur 6, session 7, chrono 2, relecture 3).
 - Non fait : suite navigateur, `multi`, essai sur iPhone ; serveur à redéployer.
 
+## T701b : vues lointaines de `champs`, `rondpoint` et `elysees` d'accord (29 déc.)
+
+- Paquets : `rondpoint` v15, `champs` v14, `elysees` v14, bâtis jusqu'au point fixe depuis les relevés de T701, T703 et T702 (jamais des données fraîches).
+- `rondpoint` : arrondir et trier le relief laissait encore le paquet à 2 097 468 octets, 316 de trop. Réunir les sommets identiques, sans rien arrondir, donne 2 090 232.
+- À 316 octets au-dessus du plafond, `npm run raccord` disait seulement « jamais ouvert » : le jeu refuse un paquet trop lourd. Lire les budgets d'abord.
+- Sol absent derrière les portes fermées : les paquets publiés n'en portaient que 4 triangles, les bandes de T688. Aucun contrôle ne le voyait ; `t701-allees.test.mjs` mesure maintenant sa surface.
+- Portes : `npm run raccord` bon pour champs-rondpoint, rondpoint-elysees (17 contrôles chacun) et elysees-georgev (16, `--sans-bati`). Regardé porte fermée et ouverte aux mêmes poses, en rendu logiciel. Non mesuré : temps d'image, iPhone, nuit.
 ## B1138 (29 déc.) : de gros dépassements dans les larges du Grand Prix (branche `claude/epic-carson-ct45j9-b1138`)
 
 - **Ce qui empêchait :** à voitures égales, sans écart de vitesse hors DRS, on ne revient pas sur celui qu'on suit ; la conduite seule retouchée donnait 1,5 passage par course dans les larges. La piste n'y est pour rien.
@@ -9646,3 +9693,10 @@ toutes rouges. `check -- --lieu` : filtre gardé, les bassins protègent le lieu
 - `gp-enligne` avec aspiration et DRS : réseau courant médiane 0,61 m, p99 1,86 m, pire pas irrégulier 0,20 m ; 250 ms : médiane 1,69, p99 5,29 m (limite 6), pire 1,14 m (limite 1,2) : marge faible sur le pire pas. Les essais de gigue se jouent au premier tour, donc sans DRS ; le DRS est exercé dans l'essai à trois tours et celui de B1144.
 - Part non lissée : saut maximal mesuré 0,86 en un pas (le relecteur disait 0,92) ; la lisser changerait l'équilibre des courses. `shared/drs.ts` : commentaire seul, rien à redéployer.
 - Page : 4 586,60 → 4 587,34 ko (gzip 2 361,93 → 2 362,10). Regard : course forcée au départ sans les lieux (la sonde ne les monte pas), 844×390 en français, signe allumé de lui-même à 2,5 s ; 568×320 en allemand, signe forcé.
+
+## T702 : essai en ligne rouge après la fusion de main (29 déc.)
+
+- Cause : « réseau lent » ne jouait qu'une course (graine 11). Sur la nouvelle boucle (3 827 m au lieu de 3 831), la trajectoire change de quelques centimètres dès le départ ; à t = 10,8 s, A et B se touchent une seconde fois vers s = 297 m (demi-largeur 6,3 m, bien avant l'Étoile) puis frottent les barrières : la voiture montrée s'écarte jusqu'à 14 m un instant. Le même genre d'épisode a lieu sur main (jusqu'à 9 m dans la course de graine 11).
+- Mesure sur 100 graines, réseau lent, main → T702 : courses au-delà d'une limite 24 → 16 ; médiane des 99es centiles 5,20 → 5,10 m (max 6,92 → 7,62) ; pas le plus irrégulier médian 0,81 → 0,75 m (max 3,17 → 1,92). Réseau courant : 10 → 12 courses sur 100.
+- L'essai juge désormais la course médiane de neuf avec les mêmes limites, et la pire avec un plafond nouveau, plus large qu'une course isolée (1 / 3 / 1 m ; 3 / 10 / 4 m). Sans prolongement des états ou sans lissage, les deux cas échouent. Aucun code du jeu changé.
+- Pilotes, 24 grilles, piste de main → T702 (simulation) : passages dans les larges 5,13 → 4,88, en tout 34,3 → 35,1, chocs > 3 m/s 4,96 → 3,67, > 8 m/s 0,88 → 0,58, coups de barrière 5,96 → 3,54, marge d'asphalte 0,68 → 0,67 m (s = 787), personne coincé.
