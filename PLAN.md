@@ -38,8 +38,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
-| T855 | B1179: Marigny theatre, west walls missing from the Rond-Point | review | builder-visual | Merged (`champs` v15, `rondpoint` v16); not on iPhone. Full row: `PLAN-archive.md` |
-| T854 | B1177: `opera`'s far rue La Fayette across place Diaghilev | review | builder-visual | Merged (`opera` v15); not on iPhone. Full row: `PLAN-archive.md` |
 | T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
 | B1230 | Sonde des intérieurs partagés, suites de la relecture | review | builder-interieur | Fusionné. Texte entier : `PLAN-archive.md` |
 | B1231 | Poses intérieures de `vignon` et `amsterdam` | review | builder-devanture | Fusionné (v18, v17) ; iPhone non vérifié. Texte entier : `PLAN-archive.md` |
