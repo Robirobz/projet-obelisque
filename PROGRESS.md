@@ -8949,3 +8949,13 @@ Règles et chiffres : `docs/lieux/louvre.md`, « Rebâtir `louvre` ».
 - **Code partagé** : `havre` (constructeur `croisee`) bâti avec l'ancien et le nouveau code sort identique à l'octet. Mais le paquet commité de `havre` v21, comme celui de `haussmann` v21, ne se refait pas à l'identique, même avec l'ancien code : B1078.
 - **Essai** : `t710-maubeuge.test.mjs`, 12 cas ; 11 échouaient sur les anciens paquets.
 - **Pas vérifié** : iPhone, temps d'image, nuit, rendu (`regression`, `ab`, `perf`, `multi`).
+## T580 / sphinx, B1072, B818 : `galerie` v8, colonne vue du jardin, sortie des bassins (29 déc., builder-visual)
+
+- **Sphinx de Sébastopol** : un seul en place, (795,9 ; -160,3), vers l'est. `galerie` v7 à v8 : 57 928 à 59 675 triangles au pire (60 000), 38 appels sur 40, 1 561 884 à 1 611 584 octets. `louvre`, `carrousel`, `quai` et `tuileries` pas rebâtis. Le reste, avec les limites : `docs/lieux/louvre.md`.
+- **B1072** : la colonne est dans `lointain-ville` (`castiglione`, `decor/vendome-loin.ts`), pas dans le paquet du jardin. Vues (404 ; 150) et (409 ; 150) : 38 et 40 appels, 128 637 et 129 107 triangles. Piège : la rue ouverte montrait le pignon nu de `rivoli-loin` devant le ciel, d'où les façades sur rue. Les anciens îlots tirent toujours leurs hasards, sinon toute la ville lointaine change.
+- **B818** : après la poussée ordinaire, qui est encore dans l'eau marche vers le bord libre le plus proche. Au plus 164 pas (2,7 s) aux Tuileries, 102 à `carrousel`, 22 à `rondpoint`. Au bord du grand bassin, 1,53 µs par pas ; en en sortant, 0,77 ms (médianes, Node, sur la machine de travail). Au `rondpoint` et au `louvre`, de grandes boîtes rendent au bord d'un coup (4,7 m et 11,2 m) : c'est la poussée d'avant, inchangée.
+- **Engins** : `trottinette.ts` sondait les places avec `collideStatics` ; il prend `pousserHors`, la poussée seule. `t930-bassins` fait de même pour son essai « pleins », qui parle des boîtes et non de la sortie. Un engin retombé au milieu du grand bassin y restait : il rebondit dehors, recherche portée de 30 à 36 m (`rebondir`).
+- **Essais neufs** : `t580-sphinge`, `t580-castiglione`, `t580-bassins` (7 échecs sur 9 sans la sortie à pied).
+- **Page** : 4 345 223 à 4 347 321 octets.
+- **Pas vérifié** : iPhone, temps d'image, plusieurs téléphones, tests de rendu.
+- **Vu dans le jeu** (sonde courte) : posée en (246 ; 4), la joueuse court vers le nord et s'arrête en (246 ; 33,3), derrière la margelle. Elle court à la surface de l'eau : ni éclaboussure, ni enfoncement.
