@@ -521,7 +521,6 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 - T26 « camion » view stays ≈ +8 % frame time after the fixes: accepted. The truck itself costs ~0; the extra is 4–5 far-detail people gathered in that one view (same crowd size; the island view got 6 % cheaper). The perf guard still thins the crowd if needed.
 
 ## Tâches terminées
-| T760 | Loading screen: phrases never cut, the street of the drawing is the bar (owner, 29 Dec; `docs/domaines/performance.md`). Not seen on iPhone or WebKit | done | builder-visual | PR #338, #342 |
 | T733 | Grand Prix on the Champs-Élysées (owner, 28–29 Dec; with T734, T735, T736b, T737b, T756) | done | builder | PR #335. Left: B1063, B1064 |
 | T759 | Grand Prix: DRS button, 232 spectators, two waving flags, « Quitter » (owner, 29 Dec) | done | builder-gameplay | PR #335 |
 | T760 | Loading screen: phrases never cut, the street of the drawing is the bar (owner, 29 Dec) | done | builder-visual | PR #338 |

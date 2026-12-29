@@ -24,8 +24,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T766 | CI: a PR runs only the tests its change can break, build alongside (owner, 29 Dec) | review | builder | `tests.md`. Under 2 min: 8 of 40 past PRs; full run ≈ 4 min. |
-| T733 | Grand Prix on the Champs-Élysées (owner, 28–29 Dec; with T734, T735, T736b, T737b, T756) | review | builder | `jeu.md`. Left: online (B1063), render tests (B1064), frame time, which place fails on his phone |
-| T759 | Grand Prix: DRS button, 232 spectators, two waving flags, « Quitter » (owner, 29 Dec) | review | builder-gameplay | `jeu.md`. DRS within 1 s behind a rival, four zones, not on lap 1. Green flag waves 8 s from the green light, chequered from the leader's last 250 m on; at rest otherwise. Not seen on an iPhone; frame time, `passage.mjs`, `noel.mjs` not run |
 | T743 | HD fronts: unlit inside, same picture. Owner sees no difference (29 Dec). Frame time ×0.86 (one shop full screen), ×0.96 (10 m). Left: fresh-eyes review, iPhone | review | builder-devanture | T737; `devantures-hd.md` |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | B961 | `fayette`: step 3b leftovers (`fayette.md`) | todo | | T651 |
