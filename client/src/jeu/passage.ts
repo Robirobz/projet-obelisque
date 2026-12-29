@@ -32,7 +32,8 @@ const PORTES_ = [passageDe(SECRETE), passageDe(GIVREE), passageDe(COURSE)];
 let ici = PORTES_[0];
 /** Monde où mène la cabine empruntée : celui de sa porte, ou Paris de jour si l'on y est déjà. */
 const vers = (): Monde => { const m = ici.n === GIVREE ? 'noel' : ici.n === COURSE ? 'gp' : 'nuit'; return monde === m ? 'jour' : m; };
-const TITRES: Record<Monde, [string, string]> = { jour: ['PARIS', 'PLACE DE LA CONCORDE'], nuit: ['CONCORDE PLAYA', 'WELCOME TO THE PLAYA'], noel: ['CONCORDE ON ICE', texte('joyeuxNoel')], gp: ['GRAND PRIX', texte('gpSousTitre')] };
+// T761 : « jour » est la carte du retour, la même quel que soit le monde quitté
+const TITRES: Record<Monde, [string, string]> = { jour: [texte('retourParis'), 'PLACE DE LA CONCORDE'], nuit: ['CONCORDE PLAYA', 'WELCOME TO THE PLAYA'], noel: ['CONCORDE ON ICE', texte('joyeuxNoel')], gp: ['GRAND PRIX', texte('gpSousTitre')] };
 const rang = (e: Etape) => ETAPES.findIndex(s => s[0] === e);
 const ecran = el('passage');
 
@@ -58,8 +59,9 @@ function commencer(): void {
   t = attendu = 0; bascule = titre = sonne = false; pret = false;
   depart = { x: walker.x, y: walker.y, h: walker.h };
   body.classList.add('passage'); setVerrou(true);
-  // le titre n'est écrit dans la page qu'au passage : rien ne le trahit avant d'avoir franchi la porte ; celui du retour reste le nom du monde quitté
-  const but = vers(), [a, b] = TITRES[but === 'jour' ? monde : but]; ecran.firstElementChild!.textContent = a; ecran.lastElementChild!.textContent = b; ecran.classList.toggle('givre', ici.n === GIVREE); ecran.classList.toggle('gp', ici.n === COURSE);
+  // le titre n'est écrit dans la page qu'au passage : rien ne le trahit avant d'avoir franchi la porte
+  const but = vers(), [a, b] = TITRES[but]; ecran.firstElementChild!.textContent = a; ecran.lastElementChild!.textContent = b;
+  ecran.classList.toggle('givre', but === 'noel'); ecran.classList.toggle('gp', but === 'gp'); ecran.classList.toggle('retour', but === 'jour');
 }
 // T733 : « Quitter » touché pendant la course, à pied devant la cabine
 brancherGp(() => { ici = PORTES_[2]; commencer(); });
