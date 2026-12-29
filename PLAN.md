@@ -328,12 +328,10 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1032 | T726: 151 draw calls at (58 ; 659), one pass for shop glass would save about 3; rebuild `havre` (18 old vertices, `t402`); bare horizon at the end of rue Saint-Lazare while `havre` is not loaded; a tight car turn out of rue Tronchet hits the lamp-post (8.1 ; 889) | todo |
 | B921 | (T714) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
 | B1078 | (T710) `havre` v21 and `haussmann` v21: rebuilding them with unchanged tools gives another pack (neighbour views and some posts older than the tools; `haussmann` also has `opera` v14 to pick up): rebuild both with `--tours`, bump, compare | todo |
-| B1100 | (B1091) A car landing in a Louvre basin can jump 1 to 3.6 m in one frame (`rebondir`, `REBONDS`, `shared/pentes.ts`; F1 at (1247.97; 22.69), heading 9.0114, 18.67 m/s): a smooth exit, still no endless bounce | in progress |
 | B1101 | (B1081) Magenta corner: same façades, `maubeuge4` open or not (`maubeuge3` v15, `maubeuge4` v12; 36 calls, 49,671 triangles). iPhone, night, frame time not verified | review |
 | B1112 | (B1101) Loose leaf tufts, small trees: shared model, 19 packs | todo |
 | B1113 | (B1101) Façade piece drawn twice, 8 cm apart, `maubeuge3` (-58; 417) | todo |
 | B1085 | (T738) Ouvrir `paix` : raccord avec `vendome` (`docs/lieux/paix.md`), bras Capucines/Casanova et hôtels d'angle | todo |
 | B1100 | (B1091) A car landing in a Louvre basin jumped up to 3.6 m in one frame: the bounce now follows a flight checked to arrive, pushes in the air are spread over frames, cars and rides. Not seen on an iPhone | review |
 | B1111 | (B1100) Finding the free place of a bounce (`rebondir`) takes 40 to 65 ms in one step at the Louvre on the test machine, already so before: a hitch on landing in a basin. Keep only the solids within 40 m first | todo |
-| B1101 | (B1081) Magenta: façade strip above the corner roof from (1321.7; 2487.7) heading 40–60 when `maubeuge4` is open; blank gable and sliver of sky when it is not | in progress |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
