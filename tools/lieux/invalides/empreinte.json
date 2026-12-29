@@ -22,6 +22,7 @@
    "gorge": 5.0,
    "hauteur": 20.0,
    "etages_max": 5,
+   "sans_bout": "soe",
    "sol": [
     640,
     1024
@@ -120,5 +121,5 @@
    ]
   }
  },
- "sha256": "4c75ae36d521c7698e410d43d60eb740acf504d523811e19cac2e965ac9734be"
+ "sha256": "a7ab77b409e2a8ef088dd0b0a791e19424699e3785c846938e405f5b169846b6"
 }

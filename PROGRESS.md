@@ -9748,3 +9748,10 @@ Cotes et reste à faire : `docs/details-bourbon.md`, « Dessiné à l'étape 1 �
 - `catalogue.remplace` masque aussi `zone-bourbon-bourbon-murs-dos` (T715) : effet à l'écran non vérifié, à remplacer par une coupe au raccord (T788).
 - Photos : huit regardées (licences dans le relevé) ; rue de Constantine aucune (Commons en 429).
 - Non vérifié : rien vu en jeu ni sur iPhone ; aucun essai de rendu ni vitest entier.
+
+## T786 : relevé et brouillon fermé des Invalides (29 déc.)
+
+- `tools/lieux/invalides/` et `tools/lieux/commun/invalides.py` : fossé (parapets, canons), pavillons et grille, façade nord et porche, cour d'honneur à arcades, Saint-Louis et corridors, Dôme à 101 m. Cotes, parcours, photos, droits : `docs/details-invalides.md`.
+- Mesuré : 803 100 octets environ, 14 761 triangles au pire, 16 appels, 15,7 Mio de textures (`npm run check -- --lieu invalides`). Une sonde de quatre vues (`lieu.mjs --seul --vue`), faite avant le portique solide du Dôme et le retrait des arbres de l'esplanade basse : ces deux retouches n'ont pas été regardées.
+- Pièges : le contour OSM de l'hôtel n'a pas de trous ; le bord `s` du cadre et les côtés dressaient des façades de fond chez le parent (`sans_bout`) ; la porte doit être au bord de l'aire du parent ; `sol` [640, 1024] pour passer sous 75 % de textures.
+- Wikimedia Commons a répondu 429 pendant toute la tâche : photos tirées des PDF du musée de l'Armée.

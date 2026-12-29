@@ -25,6 +25,7 @@
       "gorge": 5.0,
       "hauteur": 20.0,
       "etages_max": 5,
+      "sans_bout": "soe",
       "sol": [
         640,
         1024
@@ -235,7 +236,9 @@
         ]
       ]
     },
-    "remplace": [],
+    "remplace": [
+      "dome-loin"
+    ],
     "voile": [
       {
         "recul": 120,

@@ -27,7 +27,8 @@ def hors_hotel(b):
     """Une emprise du relevé qui n'est pas redessinée ici."""
     for x, y in b['s']:
         u = (x - O[0]) * D[0] + (y - O[1]) * D[1]; v = -(x - O[0]) * D[1] + (y - O[1]) * D[0]
-        if 0 < u < 500 and abs(v) < 145: return False
+        # rien au nord de la porte non plus : le parent (`esplanade`) le dessine et on y marche (test t715-murs)
+        if u < 40 or (u < 500 and abs(v) < 145): return False
     return True
 
 
@@ -262,7 +263,7 @@ class Invalides(B.Brouillon):
         for a in sorted(self.d['ville']['arbres'], key=lambda a: (round(a['p'][1]), a['p'][0])):
             x, y = a['p']
             # pas de grands arbres devant la façade nord (photo de la fiche du musée) : seulement les ifs
-            if abs(x) < 101 and 24 < y < NORD: continue
+            if y < 14 or (abs(x) < 101 and 24 < y < NORD): continue
             if all(math.dist(a['p'], b['p']) >= 8.0 for b in gardes): gardes.append(a)
         self.d = {**self.d, 'ville': {**self.d['ville'], 'arbres': gardes}}
         super().arbres_releve(x0, x1, y0, y1)
