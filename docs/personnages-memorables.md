@@ -1,6 +1,6 @@
 # Des piétons avec du caractère : cinq têtes de Paris
 
-Fiche de conception, 29 décembre 2026. **Rien n'est codé.** Tâches T848 à T852 (`PLAN.md`), en attente du oui du propriétaire.
+Fiche de conception, 29 décembre 2026. Tâches T856 à T860 (`PLAN.md`), lancées le jour même : « Lance les cinq » (propriétaire).
 
 Demande (29 déc.) : « Mieux vaut 5 personnages mémorables que 36 un peu bavards : le serveur vexé, le touriste perdu, le chauffeur de taxi qui râle. […] des comportements spécifiques, des actions particulières, qui seraient rigolotes, mais propres à Paris. […] Ça doit rester léger. »
 
@@ -38,7 +38,7 @@ Ce qui les lasse, à éviter :
 
 Les phrases sont des propositions. Les emplacements restent à vérifier dans le jeu. Trois sont sur la place même : c'est là que tout le monde arrive.
 
-### Le serveur vexé (T848) : rue Royale, une terrasse de café
+### Le serveur vexé (T856) : rue Royale, une terrasse de café
 
 - **Obsession** : qu'on lui dise bonjour. **Objet** : plateau rond. **Silhouette** : gilet noir, long tablier blanc.
 - **Quand on ne fait rien** : il essuie une table déjà propre ; un client lève la main, il regarde ailleurs.
@@ -48,7 +48,7 @@ Les phrases sont des propositions. Les emplacements restent à vérifier dans le
 - **Geste signature** : vexé, il vous **tourne le dos**. Vous tournez autour de lui, il pivote : vous ne voyez jamais son visage.
 - **Chute** : trois 👋 dans son dos. « J'arrive. » (il part de l'autre côté), « J'arrive ! », puis il pose enfin le café. « Ça sera tout. » Ce n'est pas une question.
 
-### Le touriste perdu (T849) : place de la Concorde
+### Le touriste perdu (T857) : place de la Concorde
 
 - **Obsession** : la tour Eiffel, qui est **juste derrière lui**. **Objet** : un plan déplié trop grand. **Silhouette** : bob, valise à roulettes.
 - **Quand on ne fait rien** : il s'arrête net, tourne le plan d'un quart, puis encore, repart, revient.
@@ -56,7 +56,7 @@ Les phrases sont des propositions. Les emplacements restent à vérifier dans le
 - **Geste signature** : il la voit, les bras en l'air : « OH ! » Photo, avec le doigt devant l'objectif.
 - **Chute** : la prochaine fois, il est ailleurs (Tuileries, rue Royale, place Vendôme) et cherche… l'obélisque. Toujours ce qu'il a dans le dos.
 
-### Le taxi qui râle (T850) : bord de la place, garé
+### Le taxi qui râle (T858) : bord de la place, garé
 
 - **Obsession** : avoir le **dernier klaxon**. **Objet** : le lumineux sur son toit. **Silhouette** : adossé à la portière, bras croisés.
 - **Quand on ne fait rien** : il regarde sa montre, soupire, essuie son rétroviseur.
@@ -64,7 +64,7 @@ Les phrases sont des propositions. Les emplacements restent à vérifier dans le
 - **Geste signature** : le lumineux est vert. Vous approchez à pied : il passe au **rouge**. Vous partez : il repasse au vert. « C'est pas ma direction. » Vous n'avez rien dit.
 - **Chute** : si on cogne sa voiture, il en fait le tour, compte sur ses doigts et écrit dans sa paume : « Mille deux. » Au choc suivant, « Deux mille quatre. » La note monte toute la partie. Personne ne la paie.
 
-### Les deux boulistes (T851) : jardin des Tuileries, une allée de sable
+### Les deux boulistes (T859) : jardin des Tuileries, une allée de sable
 
 - **Obsession** : le millimètre. **Objet** : le mètre ruban. **Silhouette** : béret pour l'un, casquette pour l'autre, mains dans le dos.
 - **Quand on ne fait rien** : l'un tire, l'autre pointe, ils s'accroupissent, mesurent. « Elle est bonne. » « Elle est pas bonne. »
@@ -72,7 +72,7 @@ Les phrases sont des propositions. Les emplacements restent à vérifier dans le
 - **Geste signature** : l'accroupi au mètre, joue contre le sable.
 - **Chute** : à la troisième fois, les deux rivaux sont d'accord pour la première fois de leur vie. Épaule contre épaule, bras croisés, face à vous : « Là, elle était bonne. » Puis ils recommencent à se disputer.
 
-### Le voiturier du palace (T852) : façade nord de la place, côté ouest
+### Le voiturier du palace (T860) : façade nord de la place, côté ouest
 
 - **Obsession** : ce que vous conduisez. **Objet** : le sifflet. **Silhouette** : haut-de-forme, long manteau, gants blancs.
 - **Quand on ne fait rien** : il redresse un tapis invisible, se tient très droit, siffle une voiture qui ne s'arrête pas.
@@ -120,10 +120,20 @@ Les phrases sont des propositions. Les emplacements restent à vérifier dans le
 
 Le tirage des piétons change : les empreintes de `client/test/comportements.test.ts` seront refaites exprès. Comme les autres piétons, les cinq sont propres à chaque téléphone : deux joueurs peuvent voir le serveur vexé pour l'un et aimable pour l'autre.
 
-### Ordre
+### Ordre et état
 
-1. **T848** : le socle commun (poste, compteur, bulle, objet) et le serveur. **On s'arrête là et le propriétaire juge sur son iPhone** : si le serveur ne fait pas rire, les quatre autres ne le feront pas non plus.
-2. **T849** le touriste, **T850** le taxi, **T851** les boulistes, **T852** le voiturier.
+Chaque numéro a deux moitiés : la conduite (`shared/`, prouvée par des essais) et l'allure (gestes, objets, bulle, son : jugée à l'œil). Un agent met à jour sa ligne ici, pas dans `PLAN.md`.
+
+| Tâche | Livrable | État |
+|---|---|---|
+| T856a | Socle de conduite : six postes, mémoire, gestes et phrases numérotés ; conduite du serveur | en cours |
+| T856b | Socle d'allure : objets, bulle, sons ; allure du serveur | après T856a |
+| T857a, T859a | Conduite du touriste et des boulistes | après T856a |
+| T858a, T860a | Conduite du taxi et du voiturier | après T856a |
+| T857b, T859b | Allure du touriste et des boulistes | après T856b et leur conduite |
+| T858b, T860b | Allure du taxi et du voiturier | après T856b et leur conduite |
+
+Le propriétaire les juge ensemble sur son iPhone. Numéros de réserve pour ce qu'on trouve en route : B1228 à B1239, donnés dans les briefs.
 
 ## 6. Réserve
 
