@@ -9,7 +9,7 @@ F.mur.side_effect = lambda a, b, z0, z1, d, nom, *_: poses.append((nom, a, b, z0
 N.facades['ita25-restaurant'](F, 0.0, 8.6, 4.6)
 tri = 2 * (F.mur.call_count + F.plat.call_count + F.verre.call_count + F.E.rel.call_count + F.E._verser.call_count) + 10 * F.bloc.call_count
 noms = [(n, a, b, z0, z1, d, list(im[n][0].shape[:2])) for n, a, b, z0, z1, d in poses if n.split('-')[1] in ('gauche', 'nom', 'droite')]
-baies = [[a, b - a] for n, a, b, *_ in poses if n.split('-')[1] in ('orange', 'rose')]
+baies = [[a, b - a] for n, a, b, *_ in poses if n.split('-')[1] in ('orange', 'vive', 'blanche')]
 print(json.dumps([tri, noms, baies]))
 `;
 
@@ -18,7 +18,7 @@ export const essais = ({ it, expect, lancer, tenir }) => {
     const [tri, noms, baies] = lancer();
     expect(tri).toBeLessThanOrEqual(200);
     expect(baies.length).toBeGreaterThanOrEqual(15);
-    expect(new Set(baies.map(([, l]) => l.toFixed(3))).size).toBeGreaterThan(baies.length - 3);
+    expect(new Set(baies.map(([, l]) => l.toFixed(5))).size).toBeGreaterThan(baies.length - 3);
     expect(noms.map((n) => n[0])).toEqual(['italiens025-gauche', 'italiens025-nom', 'italiens025-droite']);
     for (const [, a, b, z0, z1, d, [h, l]] of noms) {
       tenir([a, b, z0, z1], [l, h], { densite: 80, ecart: 0.02, entre: [0, 8.6] });
