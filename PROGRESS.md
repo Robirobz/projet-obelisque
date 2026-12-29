@@ -9850,6 +9850,14 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Essayé : échelle jusqu'à 1,35, troncs trop gros au pied des étals, ramenée à 1,2 ; peupliers à leur place exacte, houppier à hauteur de tête sur le trottoir ; pavé nuancé dans le gris d'origine, invisible du pont, d'où une pierre plus chaude et une mousse plus sombre ; livres larges, lus comme des cartons.
 - Temps par image non mesuré, iPhone non vérifié.
 
+### T822, étape 5 : raccord à `galerie`
+
+- `npm run raccord -- galerie arts --images` : RACCORD BON sur 18, 1 avis (poches : cinq redans aux deux coins de la porte, aucun arrêt sans issue), au pire 85 appels et 154 373 triangles, 3 lieux chargés.
+- Barrière de la porte est, trois causes d'invisibilité à la suite : `chez_voisin` l'ôtait (elle est chez `pontneuf`), le moteur éteint tout `porte-*` sans lieu ouvrable derrière (d'où le nom `fermee-*`), et à cet endroit de `brouillon.py` les maillages sont déjà dans le repère du jeu (`remettre`). Essai ajouté dans `t822.test.mjs`.
+- Trois tours ratés, à ne pas refaire : barrière droite à x 1106 (la porte est en biais : l'aire finit par une boîte posée dans le repère de la porte) ; sol des deux lieux coupé à 3 m d'écart (bande blanche) ; recouvrement de deux boîtes d'aire de 0,7 m, sous le diamètre du joueur (arrêt à x 1099,6).
+- Agrandir l'aire déplace le coin de la grille des places (`peupler`) : des `style.gens` posés à 0,6 m d'un solide sautent sans rien dire. `t822.test.mjs` l'a vu.
+- Essais corrigés pour la nouvelle vérité : `t827` (95 % des plafonds au lieu de la place réservée), `t503` (coupole de l'Institut chez `arts` et dans `loin-arts*`), `t504-boucle` (trois lieux dessinés, seulement `louvre`, `galerie`, `arts`), `t822` (clôture absente jusqu'à x 1395), `b1066` (copie de `louvre` comparée aussi à `loin-arts*`), `t494` et `t695-niveau` (niveau 16).
+
 ## T824 : `pontneuf`, étape 1, volumes, lumière et sol (29 décembre)
 
 - Nouveaux : `commun/pont_pierre.py` (`ponts_pierre`, fait pour resservir à `orfevres`) et `commun/cavalier.py` (`cavaliers`) ; `fleuve.py` gagne `terre.contour`, `sable`, `rez`, `dos` et l'eau `z-seine`.
@@ -10078,3 +10086,6 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Triangles de `carree` 52 644, de `colonnade` 52 918. L'aire est la réunion de boîtes rétrécies : la deuxième boîte recouvre maintenant la première, sinon un mur invisible barrait la voûte.
 - Essais adaptés : `t498` (passage est ouvert, bornes 53 000 triangles et 36 maillages, 432 triangles de mur au lieu de 1 007 dans la vue de `louvre`, retirée de sa v11), `t499-chaine` (`colonnade`, voisine de la cour, ne compte pas parmi les lieux de la chaîne), `t695`, `t715-murs`.
 - `rangees.json` de `colonnade` : 49 → 30 rangées, il datait de T783.
+## T824 (essais) : un seul fichier d'essai pour les numéros de rue (29 déc.)
+
+- CI rouge sur 40ef09d2 (`selection.test.mjs`, essais toujours lancés : 61 pour un plafond de 60,3). `t747-numeros`, `t751-godot41`, `t823-coligny6`, `t824-dauphine19` et `t824-pontneuf-013` sont réunis dans `client/test/numeros-lieux.test.mjs` : 14 essais avant et après, assertions inchangées ; les essais du 8, rue du Cloître-Notre-Dame et du 15, place Dauphine, arrivés entre-temps dans ce fichier, partagent les mêmes aides (17 essais). Toujours lancés : 61 sur 603, puis 57 sur 599 (trois places).

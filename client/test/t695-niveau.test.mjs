@@ -26,7 +26,11 @@ async function devant(z, p, niveau) {
 describe('T695, le niveau du serveur', () => {
   beforeAll(() => brancher(vi)); afterAll(() => { H.niveau = Infinity; vi.unstubAllGlobals(); vi.restoreAllMocks(); });
   it('le catalogue : les lieux au-delà de 2 000 m demandent 11, Vendôme 10', () => {
+<<<<<<< HEAD
     expect([R.zone.proto, V.zone.proto, ZONES_PROTO]).toEqual([11, 10, 16]);   // 13 : les rues de liaison (T684) ; 14 : rue La Fayette (T650) ; 15 : tour de l'Opéra ouvert aux voitures ; 16 : la Colonnade du Louvre (T823)
+=======
+    expect([R.zone.proto, V.zone.proto, ZONES_PROTO]).toEqual([11, 10, 16]);   // 13 : les rues de liaison (T684) ; 14 : rue La Fayette (T650) ; 15 : tour de l'Opéra ouvert aux voitures ; 16 : `arts` (T822)
+>>>>>>> origin/claude/brave-brown-jrwdkw
   });
   it('serveur à 10 : Vendôme s\'ouvre, le Rond-Point reste fermé, barrière visible', async () => {
     await devant(V.zone, A.zone, 10);

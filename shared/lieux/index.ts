@@ -51,6 +51,7 @@ import { lieu as vignon } from './vignon';
 
 export const LIEUX: ZoneCat[] = [
   amsterdam,
+  arts,
   augustin,
   carree,
   carrousel,
@@ -89,7 +90,6 @@ export const LIEUX: ZoneCat[] = [
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);
 
 export const HORS_JEU: ZoneCat[] = [
-  arts,
   bonnenouvelle,
   capucines,
   montmartre,

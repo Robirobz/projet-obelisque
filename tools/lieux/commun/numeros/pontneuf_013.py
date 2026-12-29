@@ -25,6 +25,7 @@ LIEU = 'pontneuf'
 PIERRE, TRAIT = (198, 192, 168), (150, 143, 122)
 TOILE, ENCRE, BOIS, BOIS2, GLACE, CREME, BLANC = (190, 186, 170), (44, 40, 38), (52, 34, 26), (78, 54, 40), (32, 31, 28), (232, 222, 192), (236, 236, 230)
 NO_SO = (0.4, 10.7)                        # du coin sud-ouest au coin nord-ouest du pavillon (`masses[0].poly` de la fiche) : le côté ouest
+BOISERIE, GRIS = (104, 74, 50), (138, 138, 134)
 R_ARC, R_INT, FOND = 1.3, 0.93, -0.36      # arc de la fiche (demi-largeur 1,3), bord bas du lambrequin, retrait du fond (les baies ordinaires sont à -0,38 et -0,43)
 
 
@@ -63,6 +64,28 @@ ROMAINES = {
     'É': (0.68, [_p((0.12, 0.0), (0.12, 1.0)), _p((0.02, 1.0), (0.58, 1.0)), _p((0.12, 0.52), (0.44, 0.52)), _p((0.02, 0.0), (0.6, 0.0)), _p((0.58, 1.0), (0.6, 0.82)), _p((0.6, 0.0), (0.62, 0.2)), _p((0.26, 1.14), (0.46, 1.3))])}
 
 
+# romaines italiques au trait fin, empattements compris : le bandeau de la taverne
+FINES = {' ': (0.3, []),
+    'T': (0.72, [_p((0.0, 0.84), (0.03, 1.0), (0.66, 1.0), (0.69, 0.84)), _p((0.345, 1.0), (0.345, 0.0)), _p((0.23, 0.0), (0.46, 0.0))]),
+    'H': (0.86, [_p((0.12, 0.0), (0.12, 1.0)), _p((0.72, 0.0), (0.72, 1.0)), _p((0.12, 0.52), (0.72, 0.52)), _p((0.01, 1.0), (0.23, 1.0)), _p((0.61, 1.0), (0.83, 1.0)), _p((0.01, 0.0), (0.23, 0.0)), _p((0.61, 0.0), (0.83, 0.0))]),
+    'I': (0.34, [_p((0.17, 0.0), (0.17, 1.0)), _p((0.05, 1.0), (0.29, 1.0)), _p((0.05, 0.0), (0.29, 0.0))]),
+    'V': ROMAINES['V'],
+    'a': (0.5, [_p((0.07, 0.5), (0.2, 0.6), (0.36, 0.56), (0.39, 0.42), (0.39, 0.04), (0.5, 0.06)), _p((0.39, 0.34), (0.16, 0.3), (0.05, 0.16), (0.11, 0.02), (0.25, 0.01), (0.39, 0.13))]),
+    'v': (0.48, [_p((0.04, 0.6), (0.24, 0.0), (0.44, 0.6)), _p((0.0, 0.6), (0.13, 0.6)), _p((0.35, 0.6), (0.48, 0.6))]),
+    'e': (0.46, [_p((0.05, 0.32), (0.41, 0.32), (0.37, 0.53), (0.23, 0.61), (0.09, 0.51), (0.04, 0.29), (0.1, 0.08), (0.25, 0.0), (0.42, 0.1))]),
+    'r': (0.4, [_p((0.1, 0.0), (0.1, 0.6)), _p((0.1, 0.4), (0.24, 0.59), (0.37, 0.56)), _p((0.0, 0.6), (0.1, 0.6)), _p((0.0, 0.0), (0.22, 0.0))]),
+    'n': (0.56, [_p((0.1, 0.0), (0.1, 0.6)), _p((0.1, 0.42), (0.27, 0.6), (0.42, 0.55), (0.45, 0.38), (0.45, 0.0)), _p((0.0, 0.6), (0.1, 0.6)), _p((0.0, 0.0), (0.2, 0.0)), _p((0.36, 0.0), (0.55, 0.0))]),
+    'y': (0.48, [_p((0.04, 0.6), (0.25, 0.03)), _p((0.44, 0.6), (0.19, -0.19), (0.12, -0.27), (0.03, -0.23)), _p((0.0, 0.6), (0.13, 0.6)), _p((0.35, 0.6), (0.48, 0.6))])}
+
+
+def fin(t, x0, x1, z, h, texte, c, e, pente, alphabet=FINES):
+    """`texte` de `x0` à `x1` au trait fin et égal, penché : des lignes brisées, sans courbe de plume."""
+    k = (x1 - x0) / sum(alphabet[q][0] for q in texte); x = x0
+    for q in texte:
+        for Q in alphabet[q][1]: t.d.line([t.P(x + a * k + pente * b * h, z + b * h) for a, b in Q], fill=c, width=max(1, round(e * t.k)), joint='curve')
+        x += alphabet[q][0] * k
+
+
 def mot(t, m, z, h, texte, c, larg=None, e=0.12, alphabet=ANGLAISE, pente=0.13):
     """`texte` centré en `m`, sans étirement (sauf `larg` imposée)."""
     l = larg or sum(alphabet[q][0] for q in texte) * h; t.plume(m - l / 2, m + l / 2, z, h, texte, c, e, pente, alphabet)
@@ -74,7 +97,7 @@ def images():
     l = math.pi * 1.115; t = Panneau(l, R_ARC - R_INT, 150, TOILE); t.rect(0, 0.345, l, 0.37, (150, 146, 132))
     for k in range(17): x = (k + 0.5) * l / 17; t.d.ellipse([*t.P(x - l / 36, 0.02), *t.P(x + l / 36, -0.05)], fill=BOIS)
     for k in range(18): x = k * l / 17; t.d.ellipse([*t.P(x - 0.05, 0.045), *t.P(x + 0.05, -0.045)], fill=BOIS)
-    mot(t, l / 2, 0.085, 0.235, 'Taverne Henry IV', ENCRE, 2.5, 0.19); r['pontneuf013-arc'] = t.fini()
+    fin(t, l / 2 - 0.9, l / 2 + 0.86, 0.11, 0.2, 'Taverne Henry IV', ENCRE, 0.024, 0.24); r['pontneuf013-arc'] = t.fini()
     # la pierre autour de l'arc du sud (3,2 × 3,6 m), à refends
     p = Panneau(3.2, 3.6, 40, PIERRE)
     for k in range(1, 7): p.rect(0, k * 0.52, 3.2, k * 0.52 + 0.035, TRAIT)
@@ -84,7 +107,8 @@ def images():
     for a, b in ((0.1, 0.8), (0.92, 1.68), (1.8, 2.5)):
         d.rect(a, 0.62, b, 2.12, GLACE); d.rect(a + 0.05, 0.1, b - 0.05, 0.5, BOIS2); d.rect(a + 0.09, 0.14, b - 0.09, 0.46, BOIS); d.d.line([d.P(a + 0.06, 0.9), d.P(a + 0.3, 2.06)], fill=(52, 60, 66), width=round(0.07 * d.k))
     d.rect(0, 2.2, 2.6, 2.3, BOIS2); d.rect(1.74, 1.05, 1.78, 1.35, (196, 164, 92))
-    mot(d, 1.3, 1.7, 0.24, 'CAFÉ', CREME, None, 0.18, ROMAINES, 0.0); d.baton(1.02, 1.58, 1.42, 0.2, 'VINS', CREME, 0.19, 0.0, 0.3); d.baton(0.93, 1.67, 1.18, 0.15, 'COCKTAILS', CREME, 0.19, 0.0, 0.3)
+    mot(d, 2.15, 1.58, 0.12, 'CAFÉ', CREME, None, 0.16, ROMAINES, 0.0); d.baton(2.01, 2.29, 1.43, 0.1, 'VINS', CREME, 0.16, 0.0, 0.3); d.baton(1.9, 2.4, 1.31, 0.075, 'COCKTAILS', CREME, 0.16, 0.0, 0.3)
+    d.d.ellipse([*d.P(0.32, 1.67), *d.P(0.58, 1.41)], outline=CREME, width=round(0.022 * d.k)); d.rect(0.39, 1.52, 0.51, 1.56, CREME)
     r['pontneuf013-porte'] = d.fini()
     # côté sud : la grande glace « CAFÉ » sur son soubassement plein
     v = Panneau(2.6, 2.3, 110, BOIS); v.rect(0.16, 0.82, 2.44, 2.14, GLACE); v.rect(0.2, 0.12, 2.4, 0.66, BOIS2); v.rect(0.26, 0.17, 2.34, 0.61, BOIS); v.rect(0, 2.2, 2.6, 2.3, BOIS2)
@@ -92,9 +116,9 @@ def images():
     mot(v, 1.3, 1.45, 0.44, 'CAFÉ', CREME, 1.56, 0.16, ROMAINES, 0.0); mot(v, 1.3, 1.08, 0.2, 'Commerce équitable', CREME, 1.8, 0.15)
     r['pontneuf013-cafe'] = v.fini()
     # les impostes cintrées : petits bois, partagés par les deux arcades
-    i = Panneau(2.6, 1.3, 70, GLACE)
-    for x in (0.65, 1.3, 1.95): i.rect(x - 0.035, 0, x + 0.035, 1.3, BOIS2)
-    i.rect(0, 0.45, 2.6, 0.52, BOIS2); r['pontneuf013-imposte'] = i.fini()
+    i = Panneau(2.6, 1.3, 70, (44, 54, 60))
+    for x in (0.65, 1.3, 1.95): i.rect(x - 0.045, 0, x + 0.045, 1.3, BOISERIE)
+    i.rect(0, 0.44, 2.6, 0.53, BOISERIE); r['pontneuf013-imposte'] = i.fini()
     # la fenêtre étroite (0,85 × 2,0 m)
     f = Panneau(0.85, 2.0, 120, BOIS); f.rect(0.07, 0.75, 0.78, 1.93, GLACE); f.rect(0.1, 0.1, 0.75, 0.62, BOIS2)
     f.baton(0.12, 0.73, 1.52, 0.17, 'PETITE', CREME, 0.17, 0.0, 0.3); f.rect(0.2, 1.33, 0.65, 1.39, (150, 144, 126)); r['pontneuf013-petite'] = f.fini()
@@ -102,11 +126,11 @@ def images():
     w = Panneau(0.4, 1.0, 40, BLANC)
     for k in range(10): g = 196 + 4 * k; w.rect(0, k / 10, 0.4, (k + 1) / 10, (g, g, g - 5))
     r['pontneuf013-toile'] = w.fini()
-    b = Panneau(3.3, 0.3, 120, (228, 228, 221))
-    for k in range(20): b.d.ellipse([*b.P(k * 0.165 + 0.005, 0.07), *b.P(k * 0.165 + 0.16, -0.07)], fill=(198, 198, 192))
-    b.baton(0.45, 2.85, 0.09, 0.17, 'RAPHAEL BEDOS', ENCRE, 0.19, 0.0, 0.35); b.rect(1.44, 0.27, 1.47, 0.29, ENCRE); b.rect(1.53, 0.27, 1.56, 0.29, ENCRE)
+    b = Panneau(3.3, 0.3, 120, (198, 198, 193))
+    for k in range(20): b.d.ellipse([*b.P(k * 0.165 + 0.005, 0.07), *b.P(k * 0.165 + 0.16, -0.07)], fill=(186, 186, 181))
+    b.baton(0.5, 2.05, 0.11, 0.11, 'RAPHAEL BEDOS', GRIS, 0.13, 0.0, 0.45); b.rect(1.135, 0.235, 1.15, 0.25, GRIS); b.rect(1.17, 0.235, 1.185, 0.25, GRIS)
     r['pontneuf013-bedos'] = b.fini()
-    g = Panneau(2.6, 2.3, 48, BOIS); g.rect(0.22, 0.55, 1.62, 2.2, GLACE); g.rect(1.78, 0.12, 2.42, 2.2, GLACE); g.rect(0.22, 0.1, 1.62, 0.42, BOIS2)
+    g = Panneau(2.6, 2.3, 48, BOISERIE); g.rect(0.22, 0.55, 1.62, 2.2, GLACE); g.rect(1.78, 0.12, 2.42, 2.2, GLACE); g.rect(0.22, 0.1, 1.62, 0.44, (80, 54, 36)); g.rect(0.3, 0.16, 1.54, 0.38, (122, 88, 60))
     for a, z in ((0.3, 0.75), (1.82, 0.9)): g.d.line([g.P(a, z), g.P(a + 0.35, z + 1.2)], fill=(52, 60, 66), width=round(0.09 * g.k))
     r['pontneuf013-antiquaire'] = g.fini()
     return r
