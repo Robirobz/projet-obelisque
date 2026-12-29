@@ -1,8 +1,8 @@
 {
-  "//": "T784 : brouillon de relevé de l'esplanade des Invalides (docs/details-esplanade.md), derrière `bourbon` (porte sur le quai d'Orsay). Fermé (`horsJeu`) tant que T785 n'a pas dessiné. Cotes du `style` dans le repère du lieu (`repere` : origine à la tête sud du pont Alexandre III, y vers le dôme, x vers l'ouest). `aire`, `voile`, `coiffes`, `ecran` du catalogue sont réécrits à chaque construction. Sortie vers `invalides` prévue vers (-205 ; -965), y 487 du repère : à garder dégagée.",
+  "//": "T784 : brouillon de relevé de l'esplanade des Invalides (docs/details-esplanade.md), derrière `bourbon` (porte sur le quai d'Orsay). Fermé (`horsJeu`) tant que T785 n'a pas fini (étape 1 : volumes, lumière, sol). Cotes du `style` dans le repère du lieu (`repere` : origine à la tête sud du pont Alexandre III, y vers le dôme, x vers l'ouest). `aire`, `voile`, `coiffes`, `ecran` du catalogue sont réécrits à chaque construction. Sortie vers `invalides` prévue vers (-205 ; -965), y 487 du repère : à garder dégagée.",
   "rang": 38,
   "paquet": {
-    "version": 1,
+    "version": 2,
     "constructeur": "esplanade",
     "releve": {
       "bbox": [
@@ -124,6 +124,37 @@
       "sol": [
         640,
         1280
+      ],
+      "ombre_chaude": [
+        0.12,
+        0.04,
+        -0.08
+      ],
+      "pied": [
+        0.5,
+        1.2
+      ],
+      "route_neutre": 0.55,
+      "sans_axe": true,
+      "sans_bout": "sn",
+      "herbe": [
+        132,
+        152,
+        72
+      ],
+      "tonte": 0.045,
+      "bord_herbe": 0.4,
+      "blocs_mobilier": 1,
+      "enrobe_lisse": true,
+      "grain_route": [
+        0.2,
+        0.05
+      ],
+      "rdc_sobre": "retours",
+      "ombrage": [
+        0.6,
+        0.55,
+        6
       ]
     }
   },

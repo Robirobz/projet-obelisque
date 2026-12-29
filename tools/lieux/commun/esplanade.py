@@ -1,27 +1,125 @@
-"""Esplanade des Invalides (T784) : le brouillon commun, avec les emprises des bâtiments pris dans l'aire (aérogare, pavillons) pleines, un arbre du relevé sur deux (les quinconces en ont trop pour le budget) et les
-pelouses du relevé données à la vie (`vie.pelouses`), que le brouillon d'une rue de pierre ne remplit pas."""
+"""Esplanade des Invalides. T784 : le brouillon commun sur le relevé. T785, étape 1 : volumes, lumière, sol. Tout est dans le repère du lieu :
+x vers l'ouest (rue Fabert), y vers le dôme. Cotes et choix : docs/details-esplanade.md."""
 import json, math, os
 
+import numpy as np
+from PIL import Image, ImageFilter
+
+import bourbon as BB
 import brouillon as B
+import facades as FC
 import gare as GA
 import plan_lieu as PLN
-from repere import Repere
+import sol_lieu as SL
+import sol_rue as SR
+import volumes as VO
+from repere import Repere, aire_s, dedans, net, oreilles
+from sol_jardin import GRAIN_SABLE, sol_perce
+from zones_outils import Maille, ReliefRenvoi
 
 PAS_BARRIERE = 5.8                 # m
-# coin d'un pavillon bas du quai qui déborde dans le quai praticable de `bourbon` (T715) : à recouper au raccord (T788)
-PAVILLON_DU_QUAI = [-252.5, -460.1]
 ECART_ARBRES = 6.9                 # m : les quinconces sont à 5 m, leurs diagonales à 7 m restent
+# un point de chaque bâtiment dessiné ici : (point, dessin). Les hauteurs sans égout relevé sont des estimes
+EDIFICES = [((-98.0, 80.0), 'aerogare'), ((-85.0, 100.0), 7.0), ((-140.0, 20.0), 'pavillon'), ((-145.0, 100.0), 'ministere'), ((90.0, 68.0), 5.5), ((90.0, 99.0), 5.5),
+            ((-24.0, -27.0), None), ((24.0, -22.5), None), ((-9.5, 515.5), 5.0), ((9.5, 515.5), 5.0)]
+# deux petits corps accolés à l'aérogare, trop petits pour les immeubles du plan (relevé, égout 7 m)
+ANNEXE = [(-79.4, 122.9), (-66.6, 122.9), (-66.6, 126.5), (-68.3, 126.5), (-68.3, 129.7), (-79.4, 129.7)]
+QUAI = 2.0                         # y où s'arrête le pavillon bas : devant, c'est le quai praticable de `bourbon` (T715)
+# les deux descentes vers les sous-sols, de la rue Fabert (x = 117) à leur bouche (x = 91) : (axe, demi-largeur) ; fond estimé (16 % sur 26 m)
+RAMPES, HAUT_R, BOUCHE, FOND = [(86.0, 2.4), (117.0, 3.2)], 117.0, 91.0, -4.2
+# teintes finales du sol (la clarté du lieu est déjà dedans)
+GRAVIER, TERRE, BITUME, PARVIS = (232, 220, 188), (216, 196, 156), (184, 180, 168), (214, 206, 184)
+TON = (0.86, 0.84, 0.79)           # la pierre de l'aérogare est plus soutenue que celle du palais (photo : c0b997)
+BORDURE_H, BORDURE_L = 0.27, 0.34
+CENTRE = 472.0                     # y du refuge ovale du rond-point du Bleuet
+AXE = 14.6                         # bord des pelouses sur l'avenue
+
+
+def couper(c, k, v, cote):
+    """Le contour coupé à la coordonnée `k` = v ; `cote` 1 garde au-delà, -1 en deçà."""
+    r = []
+    for a, b in zip(c, c[1:] + c[:1]):
+        A, Z = (a[k] - v) * cote, (b[k] - v) * cote
+        if A >= 0: r.append(tuple(a))
+        if A * Z < 0: t = A / (A - Z); r.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+    return r
+
+
+class FeuilleDroite(SL.FeuilleLieu):
+    """Feuille d'un seul tenant : repliée en deux colonnes, elle peignait 2 222 m de long pour 596 utiles (1,1 m par texel, grain étiré)."""
+    def _droite(self, cadre, fond, taille):
+        x0, x1, y0, y1 = cadre; self.pliee = self.tourne = False; self.W, self.H = taille; self.pli = (y0 + y1) / 2
+        self.ech = max((x1 - x0 + 6) / SL.LX, (y1 - y0 + 6) / SL.LY); self.LX, self.LY, self.X0, self.Y0 = SL.LX * self.ech, SL.LY * self.ech, x0 - 3.0, y0 - 3.0
+        self.x, self.y = np.meshgrid(self.X0 + (np.arange(self.W) + 0.5) / self.W * self.LX, self.Y0 + (np.arange(self.H) + 0.5) / self.H * self.LY)
+        self.rgb = np.empty((self.H, self.W, 3)); self.rgb[:] = fond; self.masque = np.zeros((self.H, self.W, 4), np.uint8); self.masque[..., 1] = 255; self.ombre = np.zeros((self.H, self.W))
+        c = [self.monde(x, y) for x in (x0, x1) for y in (y0, y1)]; self.origine = (min(q[0] for q in c), min(q[1] for q in c))
+
+    def uv(self, x, y): return self.local(x, y)
+
+    def rendre(self): plein, demi, masque = self.plans(); self.plein, self.masq = plein, masque; return self._cartes(plein, demi, masque, self.W, self.H)
+
+
+class Bordures:
+    """Bordures de pierre basse des pelouses, dans la forme que `rendre_sol` lit d'un profil de rue."""
+    traits = ()
+
+    def __init__(self, polys):
+        self.bordurettes = []
+        for c in polys:
+            c = c if aire_s(c) > 0 else c[::-1]; d = VO.retrait(c, BORDURE_L); F, G = c + c[:1], d + d[:1]
+            for a, b, e, f in zip(F, F[1:], G, G[1:]):
+                L = math.dist(a, b); n = (b[1] - a[1]) / L, (a[0] - b[0]) / L
+                self.bordurettes += [(*a, *b, *n, BORDURE_H, BORDURE_L), (*f, *e, -n[0], -n[1], BORDURE_H, 0.01)]
 
 
 class Esplanade(B.Brouillon):
+    FEUILLE = FeuilleDroite
+    murer, dessus, bloc, cacher, masse = BB.Bourbon.murer, BB.Bourbon.dessus, BB.Bourbon.bloc, BB.Bourbon.cacher, BB.Bourbon.masse
+
+    def __init__(self, nom, fiche, d):
+        super().__init__(nom, fiche, d); p = self.p
+        self.pelouses = [self.simple(q) for q in (net(q['s']) for q in p.d['pelouses'] if len(q.get('s', ())) >= 3) if self.des_parterres(q)]
+        # rond-point du Bleuet : un anneau autour du refuge ovale (relevé), que les files du relevé laissaient en demi-lune
+        X, Y = p.X[None, :], p.Y[:, None]; tour = (np.abs(X) < 30) & (Y > 455) & (Y < 492); p.chaussee = (p.chaussee | tour) & ~self.ovale(X, Y, 23.5, 15.5)
+        self.pelouses.append([(18.5 * math.cos(a), CENTRE + 10.5 * math.sin(a)) for a in np.arange(24) * math.pi / 12])
+        p.bati |= p.masque([ANNEXE]); p.libre &= ~p.bati; p.herbe = p.masque(self.pelouses) & ~p.bati
+        self.tremies = [[(BOUCHE, y - e), (HAUT_R, y - e), (HAUT_R, y + e), (BOUCHE, y + e)] for y, e in RAMPES]
+        self.trou = p.masque(self.tremies); p.chaussee &= ~p.elargir(self.trou, 0.5)
+        self.edifices = [(i, c, k) for i, (c, _) in enumerate(p.immeubles) for q, k in EDIFICES if dedans(c, *q)]
+        if len(self.edifices) != len(EDIFICES): raise SystemExit('esplanade : édifices absents du relevé : %s' % [q for q, _ in EDIFICES if not any(dedans(c, *q) for _, c, _ in self.edifices)])
+        p.exclus |= {i for i, *_ in self.edifices}; self.rangs = p.rangees()
+        # pas de boutiques : les fronts gardent un rez-de-chaussée civil jusqu'à l'étape des façades
+        self.st['sans_boutique'] = [[(r[0] + r[2]) / 2, (r[1] + r[3]) / 2] for r in self.rangs]
+        self.Q, self.nu = (ReliefRenvoi(self.O, TON, FC.RENVOI, 0.4) for _ in range(2))
+
+    @staticmethod
+    def ovale(X, Y, a, b): return (X / a) ** 2 + ((Y - CENTRE) / b) ** 2 < 1
+
+    @staticmethod
+    def des_parterres(c):
+        x, y = (sum(q[k] for q in c) / len(c) for k in (0, 1)); return abs(x) < 70 and 40 < y < 500 and aire_s(c) ** 2 > 400 ** 2
+
+    @staticmethod
+    def simple(c):
+        """Le contour sans ses sommets à moins de 25 cm de la corde ni ses côtés de moins de 60 cm."""
+        c = [tuple(q) for q in c]; k = 0
+        while k < len(c) and len(c) > 4:
+            a, b, e = c[k - 1], c[k], c[(k + 1) % len(c)]
+            if B.dist(b, a, e) < 0.25 or math.dist(a, b) < 0.6: c.pop(k); k = max(0, k - 1)
+            else: k += 1
+        return c
+
+    # --------------------------------------------------------------- arrêts, arbres
     def fermer_rue(self, u, w):
-        """Barrières de ville à travées larges : le bord de l'aire fait plus d'un kilomètre."""
+        """Barrières de ville à travées larges, d'une seule face : le bord de l'aire fait plus d'un kilomètre."""
         GA.barriere(Repere(self.F, *u, math.atan2(w[1] - u[1], w[0] - u[0]), self.solide), math.dist(u, w), pas=PAS_BARRIERE)
+
+    def meubler_rue(self): pass                                                  # le mobilier de rue relevé vient à l'étape 4
 
     def arbres_releve(self, x0, x1, y0, y1):
         gardes = []
         for a in sorted(self.d['ville']['arbres'], key=lambda a: (round(a['p'][1]), a['p'][0])):
-            if all(math.dist(a['p'], b['p']) >= ECART_ARBRES for b in gardes): gardes.append(a)
+            if all(math.dist(a['p'], b['p']) >= ECART_ARBRES for b in gardes) and not self.p.lire(self.p.elargir(self.trou, 2.0), *a['p']): gardes.append(a)
         self.d = {**self.d, 'ville': {**self.d['ville'], 'arbres': gardes}}
         super().arbres_releve(x0, x1, y0, y1)
         self.vertes = [c for c, _ in self.p.contours(self.p.herbe, 0.5, 25.0)]
@@ -32,10 +130,103 @@ class Esplanade(B.Brouillon):
             # une boîte à la boîte englobante (les emprises sont dans l'axe), leurs murs débordent les bandes de `remplir`
             if any(PLN.dans_boite(b, x, y, -3) for b in self.aire): self.solide(x, y, (x1 - x0) / 2 + 0.2, (y1 - y0) / 2 + 0.2, 'zone-pavillon', 8.0)
 
+    # --------------------------------------------------------------- volumes
+    def acrotere(self, c, z, h=0.9):
+        """Garde-corps plein au bord d'un toit plat (la balustrade vient avec les façades)."""
+        c = c if aire_s(c) > 0 else c[::-1]; a, b = VO.retrait(c, 0.05), VO.retrait(c, 0.4); F, G = a + a[:1], b + b[:1]
+        for i in range(len(a)):
+            L = math.dist(F[i], F[i + 1])
+            if L < 0.05: continue
+            n = (F[i + 1][1] - F[i][1]) / L, (F[i][0] - F[i + 1][0]) / L
+            for u, w, s in ((F[i], F[i + 1], 1), (G[i], G[i + 1], -1)): self.nu.plan([(*u, z), (*w, z), (*w, z + h), (*u, z + h)], BB.PALE, (s * n[0], s * n[1], 0))
+            self.nu.plan([(*F[i], z + h), (*F[i + 1], z + h), (*G[i + 1], z + h), (*G[i], z + h)], BB.PALE, (0, 0, 1))
+
+    def aerogare(self, c):
+        """Long corps bas entre deux pavillons plus hauts, qui débordent de 1 à 2 m sur les côtés (emprise relevée, égout 12 m aux pavillons)."""
+        for y0, y1, z in ((-99.0, 51.0, 11.1), (51.0, 107.0, 9.9), (107.0, 999.0, 11.1)):
+            q = net(couper(couper(c, 1, y0, 1), 1, y1, -1)); self.masse(q, 0, z, socle=True, bandeau=(z - 2.1,)); self.acrotere(q, z)
+        for k in range(3): self.bloc(-95.8, 29.9 + 0.2 * k, 4.8 - 0.35 * k, 1.5 - 0.2 * k, 0.15 * k, 0.15 * (k + 1), BB.PALE)
+
+    def rampe(self, y, e):
+        """Descente entre deux murets bas de béton clair, jusqu'à une bouche sombre ; rien n'y passe : la barrière de la rue le montre."""
+        Q, c, f = self.nu, (196, 192, 182), (104, 100, 94)
+        Q.plan([(HAUT_R, y - e, 0), (HAUT_R, y + e, 0), (BOUCHE, y + e, FOND), (BOUCHE, y - e, FOND)], f, (FOND / (BOUCHE - HAUT_R) * -1, 0, 1))
+        for s in (-1, 1):
+            q = y + s * e; Q.plan([(BOUCHE, q, FOND), (HAUT_R, q, 0), (HAUT_R, q, 0.1), (BOUCHE, q, 0.1)], (150, 145, 134), (0, -s, 0))
+            self.murer([(BOUCHE, q + s * 0.15), (HAUT_R, q + s * 0.15)], 0.15, 0.1, 0.95, c); self.murer([(BOUCHE, q + s * 0.15), (HAUT_R, q + s * 0.15)], -0.15, 0.1, 0.95, c)
+            self.dessus([(BOUCHE, q + s * 0.15), (HAUT_R, q + s * 0.15)], -0.18, 0.18, 0.95, BB.PALE); self.bloc(HAUT_R + 0.25, q + s * 0.15, 0.25, 0.25, 0, 1.1, BB.PALE)
+        Q.plan([(BOUCHE, y - e, FOND), (BOUCHE, y + e, FOND), (BOUCHE, y + e, -0.7), (BOUCHE, y - e, -0.7)], (22, 22, 24), (1, 0, 0))
+        Q.plan([(BOUCHE, y - e, -0.7), (BOUCHE, y + e, -0.7), (BOUCHE, y + e, 0.1), (BOUCHE, y - e, 0.1)], c, (1, 0, 0)); self.bloc(BOUCHE - 0.15, y, 0.15, e + 0.3, 0.1, 0.95, c)
+        self.ombres_poly.append(([(BOUCHE - 0.3, y - e - 0.3), (HAUT_R + 0.5, y - e - 0.3), (HAUT_R + 0.5, y + e + 0.3), (BOUCHE - 0.3, y + e + 0.3)], 0.95))
+        # toute la trémie arrête, murets compris : on n'y tombe pas en les enjambant
+        self.solide((BOUCHE - 0.3 + HAUT_R + 0.5) / 2, y, (HAUT_R - BOUCHE + 0.8) / 2, e + 0.3, 'zone-pavillon', 3.0)
+        if y > 100: GA.barriere(Repere(self.F, HAUT_R + 0.35, y - e, math.pi / 2, lambda *a: None), 2 * e, pas=2.2)
+
+    def immeubles_pierre(self):
+        for i, c, k in self.edifices:
+            if k == 'aerogare': self.aerogare(c)
+            elif k == 'ministere': self.masse(c, 0, 14.2, 'mansard', 3.2, True, (5.4,))
+            elif k == 'pavillon': q = net(couper(c, 1, QUAI, 1)); self.masse(q, 0, 5.0, socle=True); self.acrotere(q, 5.0, 0.6)
+            elif k: self.masse(c, 0, k, socle=True); self.acrotere(c, k, 0.5)
+        self.masse(ANNEXE, 0, 7.0, socle=True); self.acrotere(ANNEXE, 7.0, 0.5); self.solide(-73.0, 126.3, 6.6, 3.6, 'zone-pavillon', 7.0)
+        for y, e in RAMPES: self.rampe(y, e)
+        super().immeubles_pierre()
+
+    # --------------------------------------------------------------- sol
+    def hors_chaussee(self): return ~self.p.chaussee & ~self.trou
+
+    def mailler_sol(self):
+        """Sol percé aux deux descentes, d'un seul tenant : la feuille n'est pas repliée."""
+        p, Fe = self.p, self.Fe; sol = Maille({'position': 3, 'normal': 3, 'uv': 2}); x0, x1, y0, y1 = p.cadre
+        m = sum(y for y, _ in RAMPES) / 2; sol_perce(sol, Fe.uv, [x0, x1], [(y0, m), (m, y1)], self.tremies)
+        for ext, trous in self.dalle: SL.dalles(sol, Fe, [PLN.ponter(ext, trous)], oreilles)
+        return sol
+
+    def peindre_sol(self):
+        super().peindre_sol(); p, Fe = self.p, self.Fe; L = lambda m: Fe.lire(p, m); ch, herbe = L(p.chaussee), L(p.herbe); sol = ~ch & ~herbe & ~L(p.bati); X, Y = Fe.x, Fe.y; ax = np.abs(X)
+        flou = lambda m, r: np.asarray(Image.fromarray((np.clip(m, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r)), float) / 255
+        g = np.random.RandomState(785); nap = lambda m: np.asarray(Image.fromarray((g.rand(int(Fe.LY / m), int(Fe.LX / m)) * 255).astype(np.uint8)).resize((Fe.W, Fe.H), Image.BICUBIC), float) / 255
+        gros, moyen, fin = nap(14.0), nap(4.5), nap(1.3); bord = L(p.elargir(p.chaussee, 3.0)); larges = L(p.elargir(p.chaussee, 1.0))
+        mail = sol & (ax > 65.5) & (ax < 119) & (Y > np.where(X < 0, 152, 134)) & (Y < 497) & ~bord
+        allee = sol & (ax <= 65.5) & (ax > AXE) & (Y > 57) & (Y < 492) & ~bord & ~((ax > 44) & (Y < 150))
+        allee |= sol & self.ovale(X, Y, 21.5, 13.5)
+        trottoir = sol & ((Y > 134) | (ax > 112) & (Y > 45) | bord) & ~mail & ~allee
+        parvis = sol & ~mail & ~allee & ~trottoir
+        asphalte = ch & (Fe.masque[..., 0] == 0); Fe.rgb[asphalte] *= 1.13
+        def poser(m, c, grain, k=1.0):
+            """La matière, son usure et la chaleur de l'ombre que `ombre_chaude` donnait à la dalle repeinte."""
+            chaud = 1 + (flou(Fe.ombre, 1.5) * self.seuil(Fe))[..., None] * np.array(self.st['ombre_chaude']); u = 1 + k * ((gros - 0.5) * 0.10 + (moyen - 0.5) * 0.10 + (fin - 0.5) * 0.045)
+            Fe.rgb[m] = (np.asarray(c, float) * u[..., None] * chaud)[m]; Fe.masque[m] = grain
+        poser(parvis, PARVIS, (0, 255, 0, 0), 0.4); poser(trottoir, BITUME, (0, 0, 255, 0)); poser(allee, GRAVIER, (0, 0, GRAIN_SABLE, 0)); poser(mail, TERRE, (0, 0, GRAIN_SABLE, 0))
+        # la rive de granit des trottoirs, plus claire que le bitume
+        rive = trottoir & larges; Fe.rgb[rive] = Fe.rgb[rive] * 0.45 + np.array(SR.DALLE) * 1.1 * 0.55
+        # terre tassée et foncée au pied des arbres, passages clairs entre les rangs, feuilles
+        pied = np.zeros((Fe.H, Fe.W))
+        for x, y, _ in self.troncs:
+            u, v = Fe.px(x, y); a, b = max(0, int(u) - 7), max(0, int(v) - 8); q = np.s_[b:int(v) + 9, a:int(u) + 8]; pied[q] = np.maximum(pied[q], np.clip(1.25 - np.hypot(X[q] - x, Y[q] - y) / 2.4, 0, 1))
+        libre = mail | allee; Fe.rgb *= 1 - (pied * libre * (0.6 + 0.6 * moyen))[..., None] * np.array([0.20, 0.25, 0.33])
+        Fe.rgb *= 1 + (np.clip(gros - 0.55, 0, 1) * mail)[..., None] * np.array([0.22, 0.2, 0.16]); Fe.rgb[mail & (g.rand(Fe.H, Fe.W) > 0.988)] *= (0.86, 0.80, 0.68)
+        # pelouse : bandes de tonte (déjà peintes), plaques jaunies, lisière fatiguée le long de l'avenue et aux angles
+        lisiere = np.clip(1 - np.abs(flou(herbe, 5.0) - 0.5) * 2, 0, 1) * herbe; use = np.clip((gros * 0.6 + moyen * 0.4 - 0.52) * 3.2, 0, 1) * herbe
+        Fe.rgb += (np.array((178, 172, 92)) - Fe.rgb) * (0.30 * use + 0.38 * lisiere * (0.4 + moyen))[..., None]
+        # sous les bâtiments et derrière les fronts, personne ne voit le grain : à plat, il ne pèse rien
+        cache = L(p.bati & ~p.elargir(~p.bati, 1.0)) | (ax > 146) & ~ch; Fe.rgb[cache] = PARVIS
+        # ombre de contact le long des bordures des pelouses
+        tour = flou(L(p.masque(self.pelouses)), 1.1); Fe.ombre = np.maximum(Fe.ombre, np.round(np.clip(tour * ~herbe * 0.55, 0, 0.3) * 24) / 24); self.profil = Bordures(self.pelouses)
+
+    def _matieres(self, mailles, textures, mats, copies):
+        super()._matieres(mailles, textures, mats, copies); mailles.append(dict(nom=self.nom + '-edifices', mat='vcFlatP', m=self.nu))
+        BB.BR.VS.joindre(self.nu, self.Q)
+
 
 def construire(nom, fiche):
     f = os.path.join(B.DONNEES, nom + '.json')
     if not os.path.exists(f): raise SystemExit('relevé absent : python3 tools/lieux/lieu.py %s --releve' % nom)
     d = json.load(open(f, encoding='utf-8'))
-    d['batiments'] = [b for b in d['batiments'] if PAVILLON_DU_QUAI not in b['s']]
-    return Esplanade(nom, fiche, d).rendre()
+    # largeurs entre bordures lues sur le relevé : le nombre de files les donnait trop étroites
+    for r in d['chaussees']:
+        if r.get('name') in LARGEURS: r['width'] = LARGEURS[r['name']]
+    sim, vie, mailles, *reste = Esplanade(nom, fiche, d).rendre(); return (sim, vie, B.CA.retirer(nom, mailles), *reste)
+
+
+LARGEURS = {'Avenue du Maréchal Gallieni': 20.0}
