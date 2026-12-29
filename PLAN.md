@@ -49,8 +49,6 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 | rue:capucines | `claude/peaceful-carson-rl6lf8` | façades faites | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
 | rue:montmartre | `claude/peaceful-carson-rl6lf8` | façades faites | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
 | rue:bourbon, esplanade, invalides | `claude/eloquent-hopper-iaxbkq` | T783 | sud | `rive-loin` |
-| rue:capucines | `claude/peaceful-carson-rl6lf8` | dessin 1 fait | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
-| rue:montmartre | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
 | rue:poissonniere | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211), voitures |  |
 | rue:bonnenouvelle | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `poissonniere` → `bonnenouvelle` (1466 ; 1366), n (0,979 ; 0,203), voitures |  |
 | rue:saintdenis | `claude/peaceful-carson-rl6lf8` | relevé, brouillon, deux arcs | `bonnenouvelle` → `saintdenis` (1797 ; 1416,5), n (0,996 ; 0,091), voitures |  |

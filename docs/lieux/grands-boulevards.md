@@ -1,6 +1,6 @@
 # Grands Boulevards, de l'Opéra à la place de la République
 
-Demande du propriétaire, 29 déc. 2026. Sept lieux chaînés après `garnier`, environ 2,3 km, tous fermés (`horsJeu`) jusqu'à leur raccord. Portes : tableau « Rues en cours » de `PLAN.md`. Une PR par lieu une fois raccordé ; `ZONES_PROTO` passera à 16 et le serveur sera redéployé à la main.
+Demande du propriétaire, 29 déc. 2026. Sept lieux chaînés après `garnier`, environ 2,3 km, tous fermés (`horsJeu`) jusqu'à leur raccord. Portes : tableau « Rues en cours » de `PLAN.md`. Une PR par lieu une fois raccordé ; `ZONES_PROTO` passera à 17 (le 16 est pris par les Invalides : les fiches, encore à 16, montent aussi au raccord) et le serveur sera redéployé à la main.
 
 | Tâche | Lieu | Tronçon | État |
 |---|---|---|---|
