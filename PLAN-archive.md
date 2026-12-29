@@ -377,7 +377,7 @@ Details of each finished task in `PLAN-archive.md` (`grep -n '^| T7 ' PLAN-archi
 
 ## Log (newest first; one line per finished task or decision: date, who, what)
 
-- 29 déc., builder-visual : T757 à relire, Grand Prix : DRS derrière un adversaire (quatre lignes droites, pas au premier tour), 231 spectateurs, deux porteurs de drapeau, bouton « Quitter » ; `main` fusionnée dans la branche (textes du Grand Prix en dix langues).
+- 29 déc., builder-visual : T759 (d'abord T757) à relire, Grand Prix : DRS derrière un adversaire (quatre lignes droites, pas au premier tour), 231 spectateurs, deux porteurs de drapeau, bouton « Quitter » ; `main` fusionnée dans la branche (textes du Grand Prix en dix langues).
 - 29 déc., builder-visual : T756 à relire, Grand Prix : cinq feux rouges puis verts au portique et en haut de l'écran, petite carte translucide du circuit.
 - 29 déc., builder-visual : T737b à relire, Grand Prix : piste élargie par endroits, tour par le Petit et le Grand Palais (3 835 m), 60 spectateurs, cabine sur le trottoir à la ligne de départ.
 - 29 déc., builder-gameplay : T736b (Grand Prix) à relire : attente des lieux bornée à 45 s, entrée directe au volant.
@@ -1703,6 +1703,10 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | T654 | `maubeuge2` v8, in play, linked to `maubeuge1` and `maubeuge3` (`maubeuge2.md`) | done | builder-visual | T710 |
 | T655 | `maubeuge3` v8, in play, linked to `maubeuge2` and `maubeuge4` (`maubeuge3.md`) | done | builder-visual | T710 |
 | T656 | `maubeuge4` v5, in play, up to the viaduct (`maubeuge4.md`) | done | builder-visual | T710 |
+
+## Backlog fermé le 29 déc. (T759, PR #335)
+
+| B1126 | (T759) les deux drapeaux du Grand Prix s'agitent (un maillage et un appel de dessin de plus, `decor/gp-drapeaux.ts`). iPhone et temps d'image non vérifiés | done |
 
 ## Backlog fermé le 29 déc. (PR #330, relue)
 

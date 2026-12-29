@@ -23,7 +23,7 @@ function courir(secondes: number) {
   const c = nouvelleCourse(), autos: CarState[] = c.grille.map(r => { const g = grille(r); return makeCar(g.x, g.y, g.h); });
   const inp: CarInput[] = autos.map(() => ({ steer: 0, throttle: 0, brake: 0, handbrake: false }));
   let horsPiste = -Infinity;
-  // T757 : tous avec le DRS, moi compris
+  // T759 : tous avec le DRS, moi compris
   const drs = nouveauDrs(), gaz = new Float32Array(PILOTES), frein = new Float32Array(PILOTES);
   // l'aire de course : sans elle, stepCar ramène les voitures sur la place
   inscrire(COULOIR);
@@ -253,7 +253,7 @@ describe('grand prix : les lieux', () => {
   });
   it('le décor de la course n\'est pas pris pour une pièce de la place (que les lieux cessent de dessiner)', () => {
     const scene = new THREE.Scene(), sol = new THREE.MeshStandardMaterial(); sol.name = 'sol'; scene.add(new THREE.Mesh(new THREE.PlaneGeometry(1, 1), sol)); decorGp(scene);
-    for (const nom of ['gp-circuit', 'gp-feux', 'gp-ruban', 'gp-public']) expect(scene.getObjectByName(nom)!.userData.mobile, nom).toBe(true);
+    for (const nom of ['gp-circuit', 'gp-feux', 'gp-ruban', 'gp-public', 'gp-drapeaux']) expect(scene.getObjectByName(nom)!.userData.mobile, nom).toBe(true);
   });
 });
 

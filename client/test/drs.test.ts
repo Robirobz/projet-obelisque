@@ -26,7 +26,7 @@ class Banc {
   ouvrir = () => ouvrirDrs(this.d, 0, this.gaz[0], this.frein[0]);
 }
 
-describe('T757 : le DRS', () => {
+describe('T759 : le DRS', () => {
   it('quatre lignes droites désignées, la détection avant chacune, dans l\'ordre du tour', () => {
     expect(ZONES_DRS.length).toBe(4); let fin = 0;
     for (const z of ZONES_DRS) {

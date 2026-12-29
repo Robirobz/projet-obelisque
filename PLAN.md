@@ -26,7 +26,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T733 | Grand Prix on the Champs-Élysées (owner, 28–29 Dec; with T734, T735, T736b, T737b, T756) | review | builder | `jeu.md`. Left: online (B1063), render tests (B1064), frame time, which place fails on his phone |
-| T757 | Grand Prix: DRS button, 231 spectators, two flag wavers, « Quitter » (owner, 29 Dec) | review | builder-gameplay | `jeu.md`. DRS within 1 s behind a rival, four zones, not on lap 1. Flags are still (B1126). Not seen on an iPhone; frame time, `passage.mjs`, `noel.mjs` not run |
+| T759 | Grand Prix: DRS button, 232 spectators, two waving flags, « Quitter » (owner, 29 Dec) | review | builder-gameplay | `jeu.md`. DRS within 1 s behind a rival, four zones, not on lap 1. Green flag waves 8 s from the green light, chequered from the leader's last 250 m on; at rest otherwise. Not seen on an iPhone; frame time, `passage.mjs`, `noel.mjs` not run |
 | T743 | HD fronts: unlit inside, same picture | todo | builder-devanture | T737 |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | T751 | Godot no. 41, Sonnet front agent (`devantures.md`); then assemble | doing | builder-devanture-simple | T746 |
@@ -333,4 +333,3 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
 | B1063 | (T733) Grand Prix online | todo |
 | B1064 | (T733) browser test of it | todo |
-| B1126 | (T757) make the two race flags wave (one more draw call) | todo |

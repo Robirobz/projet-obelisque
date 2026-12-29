@@ -44,7 +44,7 @@ function caisse(o: Out, lv: number): void {
   boite(T, 2.3, 2.2, 0.12, 0.23, 0.08, 0.012, CARBONE, true);
   // aileron arrière : lame, volet rouge, dérives, mât, lame basse
   boite(P, -2.0, -2.24, 0.83, 0.86, 0, 0.5, PAINT);
-  // le volet du DRS (T757) : marqué par `aPiece.y`, le shader de la voiture le couche autour de son bord arrière (`VOLET_SOMMET`, cars.ts)
+  // le volet du DRS (T759) : marqué par `aPiece.y`, le shader de la voiture le couche autour de son bord arrière (`VOLET_SOMMET`, cars.ts)
   T.bord = () => 1; skin(T, [ring4([-2.2, 0.89, 0], Z, Y, 0.5, 0.012), ring4([VOLET_AXE[0], VOLET_AXE[1], 0], Z, Y, 0.5, 0.012)], ROUGE, { cap0: true, cap1: true }); T.bord = null;
   boite(P, -1.93, -2.42, 0.5, 1.04, 0.51, 0.012, PAINT, true);
   boite(T, -2.04, -2.16, 0.4, 0.84, 0, 0.015, CARBONE); boite(T, -2.05, -2.25, 0.5, 0.52, 0, 0.5, CARBONE);

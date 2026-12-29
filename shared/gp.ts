@@ -255,6 +255,11 @@ export const feuxAllumes = (c: Course): number => c.ph === 'feux' ? Math.max(0, 
 /** T756 : au départ, les cinq feux passent au vert, assez longtemps pour que la queue de grille soit passée dessous (s). */
 export const DUREE_VERT = 2.5;
 export const feuxVerts = (c: Course): boolean => c.ph === 'course' && c.t < DUREE_VERT;
+/** T759 : le drapeau vert s'agite du vert des feux jusqu'à ce que toute la grille soit passée (s) ; le damier, dès que le premier est à
+ *  `APPROCHE` m de l'arrivée, et jusqu'à la course suivante. */
+export const AGITE_VERT = 8, APPROCHE = 250;
+export const agiteVert = (c: Course): boolean => c.ph === 'course' && c.t < AGITE_VERT;
+export const agiteDamier = (c: Course): boolean => c.pilotes.some(p => p.fini !== Infinity || p.couru > TOURS * LONGUEUR - APPROCHE);
 
 /** Les indices des pilotes, du premier au dernier : les arrivés par leur temps, puis les autres par mètres courus. */
 export function classement(c: Course): number[] {

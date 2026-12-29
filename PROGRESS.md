@@ -9145,7 +9145,7 @@ Détail dans `docs/lieux/peletier.md` (« B1080 ») et `docs/lieux/maubeuge3.md`
 - **Mesures :** page 4 379 524 → 4 382 046 octets (+2 522). Sonde en rendu logiciel, voiture arrêtée sur la grille : 71 à 74 appels, 135 000 à 153 000 triangles à 844 × 390 (39 à 76 appels en T737b).
 - **Essais :** quatre des nouveaux échouent quand on retire la réaction, le vert ou le saut des dessins inutiles.
 - **Non mesuré :** temps d'image, iPhone réel, sons. La course n'a pas été conduite dans la sonde : le joueur y reste sur la grille.
-## T757 — Grand Prix : DRS, public, drapeaux, « Quitter » (29 déc.)
+## T759 — Grand Prix : DRS, public, drapeaux, « Quitter » (29 déc.)
 
 Règle, chiffres et choix : `docs/domaines/jeu.md`, « Grand Prix ».
 
@@ -9168,6 +9168,16 @@ Règle, chiffres et choix : `docs/domaines/jeu.md`, « Grand Prix ».
 - Attentes changées : `passage.test.ts` recompte les cinq cabines de la place, comme sur `main` ; `gp.test.ts` cherche le solide dans le lieu et non plus dans la place.
 - **Le trajet à pied, jamais essayé avant** : `gp-cabine.test.mjs`, 519 m de la porte des Champs-Élysées à la cabine et retour, vrai moteur des lieux, aucun arrêt.
 - **Sonde Chrome** (rendu logiciel) : la même marche dans le jeu, touche avant tenue, bouton ENTRER affiché devant la porte, un toucher, au volant sur la grille.
+
+**Les drapeaux s'agitent (B1126, même jour).** La tâche s'appelait T757 dans les commits déjà poussés : numéro pris aussi sur `main` par la PR #334, donc T759.
+- **Geste** : épaule ± 0,34 rad, poignet ± 0,5 rad en léger retard, 4,3 rad/s ; tissu intégré en huit pas le long de sa longueur (la formule `DIRECTION` est lue telle quelle par le shader et par l'essai).
+- **Premier essai trop petit** : depuis la dernière case, le vert, 5 m après la ligne, était caché par le montant du portique, et les drapeaux de 1,2 × 0,9 m se perdaient. Passés à 1,6 × 1,2 m, le vert 14 m avant la ligne, le damier 9 m.
+- **Mesuré dans l'essai** : au plus 0,142 m par pas au bout du tissu et 0,123 m au bout de la hampe, arrêt et reprise en plein geste compris ; le tissu ne descend pas sous 2,77 m. 232 spectateurs (un de plus, place libérée).
+- **Les essais mordent** : hampe tournée autour de l'épaule, 2 échecs ; arrêt net, 1 ; drapeaux intervertis, 1.
+- **Page** : 4 550 739 à 4 554 762 octets (+ 4 023), après fusion de `main`.
+- **Sonde Chrome** (rendu logiciel, 844×390) : grille au repos, vert agité, damier agité au troisième tour, de la caméra du jeu ; aucune erreur de page.
+- **Pas lancé** : vitest entier, suites de rendu, temps d'image, iPhone.
+
 ## T741 : le dedans des devantures partagé par métier (29 déc., builder-devanture)
 
 Mode d'emploi, chiffres et limites : `docs/lieux/devantures-hd.md`, section « Intérieur partagé ».

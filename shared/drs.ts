@@ -1,4 +1,4 @@
-// Le DRS du Grand Prix (T757), comme dans le règlement de la Formule 1 : le volet de l'aileron arrière ne s'ouvre que derrière un
+// Le DRS du Grand Prix (T759), comme dans le règlement de la Formule 1 : le volet de l'aileron arrière ne s'ouvre que derrière un
 // adversaire. À un point de détection, avant chaque ligne droite désignée, il faut passer une seconde au plus après une autre
 // voiture ; le volet s'ouvre ensuite dans la ligne droite, sur ordre du pilote, et se referme s'il freine, s'il lève le pied, au
 // bout de la ligne droite, ou s'il laisse filer celui qu'il suit. Une seule règle pour le joueur et ses concurrents.

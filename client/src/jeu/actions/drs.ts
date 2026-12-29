@@ -1,4 +1,4 @@
-// DRS (T757) : le volet de l'aileron arrière, pendant le Grand Prix seulement. Le bouton est grisé et sans effet tant que je ne suis
+// DRS (T759) : le volet de l'aileron arrière, pendant le Grand Prix seulement. Le bouton est grisé et sans effet tant que je ne suis
 // pas une seconde au plus derrière un adversaire à un point de détection ; il dit « ARMÉ » avant la ligne droite, « APPUYEZ »
 // dedans, « OUVERT » ensuite (règle : shared/drs.ts, la même pour les concurrents). Touche R au clavier.
 import { ARME, INDISPONIBLE, OUVERT, PRET } from '@shared/drs';

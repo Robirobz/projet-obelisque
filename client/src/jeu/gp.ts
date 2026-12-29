@@ -5,7 +5,7 @@
 // cinq lieux sont chargés et gardés ouverts ; le décompte les attend, un temps borné (T736b, `peutPartir`).
 import { enGp, fixerGp } from './gp-etat';
 import { collideCars, F1_CAR, stepCar, type CarInput, type CarState } from '@shared/car';
-import { BARRIERES, classement, COULOIR, distanceCouloir, FEUX, feuxAllumes, feuxVerts, grille, LIEUX, nouvelleCourse, peutPartir, piloter, stepCourse, texteAttente, TOURS, type Course } from '@shared/gp';
+import { agiteDamier, agiteVert, BARRIERES, classement, COULOIR, distanceCouloir, FEUX, feuxAllumes, feuxVerts, grille, LIEUX, nouvelleCourse, peutPartir, piloter, stepCourse, texteAttente, TOURS, type Course } from '@shared/gp';
 import { INDISPONIBLE, nouveauDrs, ouvrirDrs, OUVERT, reglageDrs, stepDrs } from '@shared/drs';
 import { COURSE, devantPorte, ARRET, HOTE, TOUTES_CABINES } from '@shared/passage';
 import { poserRuban, STATICS } from '@shared/world';
@@ -42,7 +42,7 @@ let autosAvant: { x: number; y: number; h: number }[] = [], circuAvant: { x: num
 const modelesAvant: number[] = [], teintesAvant: number[] = [];
 const autos: CarState[] = [], entrees: CarInput[] = Array.from({ length: PILOTES_IA }, () => ({ steer: 0, throttle: 0, brake: 0, handbrake: false }));
 
-// T757 : le DRS de chacun, ses commandes du pas, et l'ouverture dessinée de son volet (0 fermé, 1 ouvert, en VOLET_T secondes)
+// T759 : le DRS de chacun, ses commandes du pas, et l'ouverture dessinée de son volet (0 fermé, 1 ouvert, en VOLET_T secondes)
 const VOLET_T = 0.15, gaz = new Float32Array(PILOTES_IA + 1), frein = new Float32Array(PILOTES_IA + 1), volets = new Float32Array(PILOTES_IA + 1);
 let drs = nouveauDrs();
 const place = (k: number): number => k === 0 ? F1_SLOT : cars.length + k - 1;
@@ -120,7 +120,7 @@ export function stepGp(): void {
   for (let a = 0; a < autos.length; a++) for (let b = a + 1; b < autos.length; b++) collideCars(autos[a], autos[b], F1_CAR);
   stepCourse(c, autos, DT, vert); pasDrs(c);
   if (feuxVerts(c)) decor.allumer(FEUX, true); else decor.allumer(feuxAllumes(c));
-  carte!.suivre(autos);
+  decor.agiter(DT, agiteVert(c), agiteDamier(c)); carte!.suivre(autos);
   afficher(c);
 }
 

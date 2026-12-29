@@ -9,6 +9,8 @@ import { BARRIERE_EP, BORD, bordure, courbure, demi, DEPART_S, FEUX, grille, LAR
 import { WORLD } from '@shared/world';
 import { materiau, variante } from '../zones/zones';
 import { box, colored, cyl, vcFlat, type Part } from './outils';
+import { geometriesFoule } from '../personnages/foule';
+import { drapeauxGp } from './gp-drapeaux';
 import { publicGp } from './gp-public';
 
 const ROUGE = 0xc8282c, BLANC = 0xf2f2ee, NOIR = 0x17181c, BETON = 0xb9b7b0, BETON2 = 0xa9a7a1;
@@ -95,7 +97,8 @@ function ruban(scene: THREE.Scene): THREE.Mesh | null {
   const o = new THREE.Mesh(g, mat); o.name = 'gp-ruban'; o.receiveShadow = true; return o;
 }
 
-export interface DecorGp { montrer(n: boolean): void; /** Nombre de feux allumés, de gauche à droite, rouges ou (T756, au départ) verts. */ allumer(n: number, vert?: boolean): void }
+export interface DecorGp { montrer(n: boolean): void; /** Nombre de feux allumés, de gauche à droite, rouges ou (T756, au départ) verts. */ allumer(n: number, vert?: boolean): void;
+  /** Un pas de `dt` s des deux drapeaux : agités ou au repos. */ agiter(dt: number, vert: boolean, damier: boolean): void }
 export function decorGp(scene: THREE.Scene): DecorGp {
   const p: Part[] = [];
   /** Un pavé posé sur le ruban en (x, y), tourné selon le cap h : longueur le long du cap, hauteur, largeur, base à z0. */
@@ -123,7 +126,8 @@ export function decorGp(scene: THREE.Scene): DecorGp {
   const m = new THREE.Mesh(mergeGeometries([colored(p), f.geometrie()])!, vcFlat); m.name = 'gp-circuit'; m.visible = false; scene.add(m);
   const enrobe = ruban(scene); if (enrobe) { enrobe.visible = false; enrobe.userData.mobile = true; scene.add(enrobe); }
   const feux = new THREE.Mesh(colored(lampes), vcFlat); feux.name = 'gp-feux'; feux.visible = false; scene.add(feux);
-  const foule = publicGp(); foule.visible = false; foule.userData.mobile = true; scene.add(foule);
+  const corps = geometriesFoule(), foule = publicGp(corps), drapeaux = drapeauxGp(corps); for (const l of corps) for (const g of l) g.dispose();
+  for (const o of [foule, drapeaux.maille]) { o.visible = false; o.userData.mobile = true; scene.add(o); }
   const teintes = feux.geometry.attributes.color as THREE.BufferAttribute, parLampe = teintes.count / FEUX;
   let allumes = -1, verts = false;
   const allumer = (n: number, vert = false): void => {
@@ -137,9 +141,9 @@ export function decorGp(scene: THREE.Scene): DecorGp {
 
   let jour: { s: THREE.Color; h: THREE.Color; b: THREE.Color } | null = null;
   return {
-    allumer,
+    allumer, agiter: drapeaux.agiter,
     montrer(n) {
-      m.visible = feux.visible = foule.visible = n; if (enrobe) enrobe.visible = n;
+      m.visible = feux.visible = foule.visible = drapeaux.maille.visible = n; drapeaux.reposer(); if (enrobe) enrobe.visible = n;
       const sun = scene.children.find(o => (o as THREE.DirectionalLight).isDirectionalLight) as THREE.DirectionalLight | undefined;
       const hemi = scene.children.find(o => (o as THREE.HemisphereLight).isHemisphereLight) as THREE.HemisphereLight | undefined;
       const fog = scene.fog as THREE.Fog | null;

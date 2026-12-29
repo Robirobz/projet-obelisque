@@ -742,7 +742,7 @@ export interface Fleet {
   /** ce qui est cassé sur la voiture (shared/dommages.ts, `visible`) ; 0 : neuve. roue (B140) : la roue qu'une épave a perdue, dans
    *  l'ordre de `APLAT_XY` (shared/dommages.ts, `rouePerdue`), −1 si elle a ses quatre roues */
   degats(i: number, m: number, roue?: number): void;
-  /** volet du DRS de la monoplace i (T757) : 0 fermé, 1 ouvert ; sans effet sur une voiture abîmée */
+  /** volet du DRS de la monoplace i (T759) : 0 fermé, 1 ouvert ; sans effet sur une voiture abîmée */
   volet(i: number, k: number): void;
   /** niveau de détail affiché à la dernière image : 3 détaillé (T47), 2 proche, 1 intermédiaire, 0 lointain, −1 coque (T112, voiture garée très loin) */
   lod(i: number): number;
@@ -842,7 +842,7 @@ const BOSSE_SOMMET = `
   bosseF = max( bFl, max( bAv, bAr ) );
   if ( aPiece.x > 0.5 && aPiece.x < 1.5 && ( aBosse2.z > 2.5 || abs( aBosse2.z - 2.0 + bL ) < 0.5 ) ) transformed = vec3( 0.0, 0.5, 0.0 );
  }`;
-// Volet du DRS (T757) : une monoplace qui l'ouvre porte −1 (ouvert) à 0 (fermé) à la place de ses rétroviseurs partis ; elle n'a pas de
+// Volet du DRS (T759) : une monoplace qui l'ouvre porte −1 (ouvert) à 0 (fermé) à la place de ses rétroviseurs partis ; elle n'a pas de
 // dégâts en course. Le volet se couche de 34° autour de son bord arrière, l'air passe dessous.
 export const VOLET_AXE = [-2.36, 1];
 const VOLET_SOMMET = `
