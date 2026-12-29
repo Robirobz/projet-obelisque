@@ -1,10 +1,21 @@
-// Sons synthétisés de la rame banlieue (gare Saint-Lazare, PR 2) : bip de fermeture des portes, souffle pneumatique
-// d'ouverture/fermeture et légère ventilation électrique à l'intérieur de la rame.
+// Sons synthétisés de la rame banlieue (gare Saint-Lazare ↔ Pont-Cardinet, PR 2 & PR 3) :
+// bip de fermeture des portes, souffle pneumatique, ventilation, traction électrique, roulement sur rails et croisement.
 import { coupures, sonCommun as sons } from './audio';
 
 let amb: { g: GainNode; f: BiquadFilterNode } | null = null;
+let trac: {
+  mOsc: OscillatorNode;
+  mGain: GainNode;
+  rGain: GainNode;
+  rFilt: BiquadFilterNode;
+} | null = null;
 let inscrit = false;
-const couper = (): void => { if (amb) amb.g.gain.value = 0; };
+
+const couper = (): void => {
+  if (amb) amb.g.gain.value = 0;
+  if (trac) { trac.mGain.gain.value = 0; trac.rGain.gain.value = 0; }
+};
+
 function sonCommun(): ReturnType<typeof sons> {
   if (!inscrit) { inscrit = true; coupures.push(couper); }
   return sons();
@@ -53,7 +64,6 @@ export function glissePortes(ferme: boolean, vol = 1): void {
   s.start(t, Math.random());
   s.stop(t + 0.92);
 
-  // Petit claquement sourd en fin de fermeture
   if (ferme) {
     const o = ctx.createOscillator();
     const go = ctx.createGain();
@@ -93,4 +103,75 @@ export function ambianceRame(vol: number): void {
     amb = { g, f };
   }
   amb.g.gain.setTargetAtTime(0.055 * vol, t, 0.25);
+}
+
+/** Traction électrique + roulement sur rails pendant le trajet (`v` en m/s, `tunnel` dans [0, 1], `vol` dans [0, 1]). */
+export function tractionTrain(v: number, tunnel: number, vol: number): void {
+  const c = sonCommun();
+  if (!c) return;
+  const { ctx, bruit } = c;
+  const t = ctx.currentTime;
+  const speed = Math.abs(v);
+  if (vol <= 0.005 || speed < 0.15) {
+    if (trac) {
+      trac.mGain.gain.setTargetAtTime(0, t, 0.15);
+      trac.rGain.gain.setTargetAtTime(0, t, 0.15);
+    }
+    return;
+  }
+  if (!trac) {
+    const mOsc = ctx.createOscillator();
+    const mFilt = ctx.createBiquadFilter();
+    const mGain = ctx.createGain();
+    mOsc.type = 'sawtooth';
+    mFilt.type = 'bandpass';
+    mFilt.frequency.value = 420;
+    mFilt.Q.value = 2.2;
+    mGain.gain.value = 0;
+    mOsc.connect(mFilt).connect(mGain).connect(ctx.destination);
+    mOsc.start();
+
+    const rSrc = ctx.createBufferSource();
+    const rFilt = ctx.createBiquadFilter();
+    const rGain = ctx.createGain();
+    rSrc.buffer = bruit;
+    rSrc.loop = true;
+    rFilt.type = 'lowpass';
+    rFilt.frequency.value = 220;
+    rGain.gain.value = 0;
+    rSrc.connect(rFilt).connect(rGain).connect(ctx.destination);
+    rSrc.start();
+
+    trac = { mOsc, mGain, rGain, rFilt };
+  }
+  const k = Math.min(1, speed / 24);
+  // Onduleur électrique : monte en fréquence à l'accélération comme une automotrice moderne
+  trac.mOsc.frequency.setTargetAtTime(110 + 360 * k, t, 0.12);
+  trac.mGain.gain.setTargetAtTime(0.055 * vol * Math.sin(Math.min(1, k * 1.2) * Math.PI * 0.75), t, 0.1);
+  // Roulement sur rails amplifié et plus grave dans le tunnel des Batignolles
+  trac.rFilt.frequency.setTargetAtTime(160 + 240 * k + 180 * tunnel, t, 0.12);
+  trac.rGain.gain.setTargetAtTime(0.24 * vol * k * (1 + 0.55 * tunnel), t, 0.1);
+}
+
+/** Souffle aérodynamique Doppler au croisement d'une rame en sens inverse sur la voie 3. */
+export function croisementTrain(vol = 1): void {
+  const c = sonCommun();
+  if (!c || vol < 0.01) return;
+  const { ctx, bruit } = c;
+  const t = ctx.currentTime;
+  const s = ctx.createBufferSource();
+  const f = ctx.createBiquadFilter();
+  const g = ctx.createGain();
+  s.buffer = bruit;
+  s.loop = true;
+  f.type = 'bandpass';
+  f.Q.value = 0.9;
+  f.frequency.setValueAtTime(980, t);
+  f.frequency.exponentialRampToValueAtTime(240, t + 1.15);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(0.32 * vol, t + 0.35);
+  g.gain.exponentialRampToValueAtTime(0.0008, t + 1.2);
+  s.connect(f).connect(g).connect(ctx.destination);
+  s.start(t, Math.random());
+  s.stop(t + 1.25);
 }
