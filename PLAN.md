@@ -28,6 +28,9 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T856–T860, T865–T872 | **Treize piétons mémorables** (propriétaire, 29 déc.) ; état, ordre, réserves : `docs/personnages-memorables.md` | doing | | |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
 | T874–T883, T886, T893–T899, T902–T904 | `capucines`, `montmartre` shop fronts | doing | builders | B1240–B1247, B1261–B1268, B1290–B1309, B1312–B1319, B1356–B1361 |
+| T900 | **Rue Tronchet en haute définition** (propriétaire, 29 déc. : « Oui lets go. Et ship toutes les 3 boutiques fini »), lot 1 : Café Madeleine, Michel Croizel, Saint Jamais | review | builder-devanture | Trois devantures HD et leurs simples refaites, `tronchet` v26, pas plus lourd. Côté ouest, largeurs du simple. Non faits : tests de rendu, temps d'image, iPhone. `devantures-hd.md`, « Rue Tronchet » |
+| T901 | Rue Tronchet HD, lot 2 : Centrale d'Optique, Pierre Cuvex, Caramel | doing | builder-devanture | Après T900. Réserve B1324–B1327 ; puis lots suivants par trois |
+| T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
@@ -37,8 +40,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T854 | B1177: `opera`'s far drawing of rue La Fayette stands across place Diaghilev when `garnier` is open; the player walks through it | review | builder-visual | Done: `opera` v15, 828 triangles go away while `garnier` is shown (`garnier/voisin`), the rest of the street stays; `t715-murs` line removed (221 to 0). No extra draw call. Not checked: iPhone, frame time. |
 | T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
-| B1230 | Suites de la relecture de T840–T845 et T850 : la sonde des intérieurs partagés | review | builder-interieur | Fait : sièges déclarés par métier, contact voulu borné, porte barrée, pièce murale à l'envers ou décollée, pièce qui flotte ; `--adresse` sonde une boutique en jeu ; doc d'usage ; casier du palace et jambons de l'épicerie déplacés au banc. Aucun paquet changé. `vignon` et `amsterdam` : corrigés par B1231 |
-| B1231 | Poses intérieures de `vignon` et `amsterdam` trouvées par la sonde | review | builder-devanture | Fait : bouteille et épices écartées des couverts, table nappée sortie de la banquette, miche devant sa marche ; rien d'autre ne change. `vignon` v18, `amsterdam` v17. Laissés : quatre fils de suspension au-dessus du plafond, invisibles (mesuré). Essais : `t750`, `t745`. Pas de test de rendu, iPhone non vérifié. Détail : `PROGRESS.md` |
 
 ## Rues en cours
 
@@ -318,5 +319,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1155 | (T702) `Brouillon` rebuilds the plan with Concorde's two hôtels and drops the kerb-based roadway: check the other rotated boulevard places (augustin, elysees, georgev, haussmann, malesherbes, vignon), not verified | todo |
 | B1156 | (T702) `georgev` seen from the Étoile (`repli-*`): add lamps and car silhouettes (`silhouettes`) | todo |
 | B1159 | (T702) Étoile: low arcaded building with a flat brown roof panel seen from (-2035; -34) heading 341°, left of the hôtel | todo |
+| B1320 | (T900) HD floors at z 0.10 can mix with the street ground that runs under the buildings: fixed in `tronchet` (floor raised 12 mm), not checked at the other HD addresses; also the varnished fascia under an awning mirrors the sky (matt in `tronchet`), other awning shops not looked at | todo |
 | B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
 | B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |
