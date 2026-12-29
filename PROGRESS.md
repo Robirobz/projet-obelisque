@@ -8959,3 +8959,13 @@ Règles et chiffres : `docs/lieux/louvre.md`, « Rebâtir `louvre` ».
 - **Page** : 4 345 223 à 4 347 321 octets.
 - **Pas vérifié** : iPhone, temps d'image, plusieurs téléphones, tests de rendu.
 - **Vu dans le jeu** (sonde courte) : posée en (246 ; 4), la joueuse court vers le nord et s'arrête en (246 ; 33,3), derrière la margelle. Elle court à la surface de l'eau : ni éclaboussure, ni enfoncement.
+
+## B1080, B1081 / T710 : Notre-Dame-de-Lorette, carrefour de Magenta (29 déc., builder-visual)
+
+Détail dans `docs/lieux/peletier.md` (« B1080 ») et `docs/lieux/maubeuge3.md` (« B1081 »).
+
+- **Église** : `commun/lorette.py`, volumes à couleurs de sommet, aucun appel ni image de plus. L'ombre propre de l'église s'ajoute à celle du lieu (`_Ombre`) ; un mur rasé par le soleil reçoit une part du rebond, sinon il sort plus gris que son voisin à l'ombre. Teintes moyennes égales dans les deux paquets (essai).
+- **Carrefour** : l'orthophoto redressée dans le repère du lieu a montré que la colonne d'affichage occupait la place du panneau.
+- **Piège** : une vue prise d'un endroit interdit montre des trous (la construction ôte les faces invisibles de l'aire) ; pour savoir d'où un édifice se voit, lancer des rayons depuis l'aire sur les triangles du paquet, puis regarder.
+- **Piège** : `lieu.py` sans relevé s'arrête (code 1) en laissant l'ancien paquet : une comparaison d'octets après coup dit « identique » pour rien. Lire le code de sortie.
+- **Essais** : `b1080.test.mjs` (5), rouges sur les anciens paquets ; `t653-etape2.test.mjs` suit les vraies mesures de la tour (rouge aussi).

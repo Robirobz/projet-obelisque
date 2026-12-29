@@ -42,6 +42,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B961 | `fayette`: step 3b leftovers (`fayette.md`) | todo | | T651 |
 | B1012 | `maubeuge2`: notables and plaques never seen in the game, plaque of no. 45 missing (rest done, T654) | review | v12: smooth brass plaque at no. 45 (no name written), notables looked at in the game (ordinary buildings; Cité Napoléon out of sight). iPhone not checked | T654 |
 | B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | review | List checked against the packs, settled lines removed. Fixed: « BUS » in the shared lane, plaques at no. 75 and 586 G, night-blue windows of the station. Left, listed there: Notre-Dame-de-Lorette, centre of the Magenta crossing, delivery crosses (no source), `fayette`/`opera` ground at a closed door. iPhone not checked | T710 |
+| B1080 | Notre-Dame-de-Lorette rebuilt from photos and LiDAR, one drawing for `peletier` v15 and `maubeuge1` v13 (`peletier.md`) | review | builder-visual | T710. Seen whole only from the end of rue Laffitte. Not run: frame time (+9,900 triangles at worst). |
+| B1081 | Boulevard de Magenta crossing, `maubeuge3` v13: islands, paint, signals from photos (`maubeuge3.md`) | review | builder-visual | T710. North bank furniture left. |
 | T616, T617 | `amsterdam.md` | doing | | |
 | T729 | Opéra : B934, B935 (`garnier.md`) | review | | `garnier` v10, `opera` v12, with PR #302. Left: iPhone, frame time |
 | B1035 | `fayette` v13 rebuilt differs (far views): v14 | todo | | |
