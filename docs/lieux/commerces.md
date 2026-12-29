@@ -248,6 +248,14 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 
 Même commerce, même nom partout. Noms déjà pris par un vrai commerce, à ne pas reprendre : Herbemont, Herbelune, Payotine, Bolinette, Morgane, Tempora, Maillon, Kenzou, La Malletterie, Damaris, Clerks, Burger Baron, Heima, Prêt à Goûter, Prêt à Croquer, Le Comptoir du Malt, Mariella, L'Échappée, L'Arceau, Le Mirador, Le Moussaillon.
 
+### Ajoutées pour montmartre (T801)
+
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Chipotle | Chipotla | Indiana Café | Indiano Café | Subway | Subwai |
+| Maisons du Monde | Maisons du Mondo | Kilo Shop | Kilo Chop | Victoria Station | Victoria Nation |
+| Café Oz | Café Os | Bistrot Romain | Bistrot Roman | Café Grévin | Café Grévan |
+
 ## Les enseignes
 `tools/lieux/commun/enseignes_rue.py` : un alphabet au trait, capitales et bas de casse, en trois genres (bâton, plume à empattements, penché), les enseignes (une ligne chacune : texte, fond, lettres, graisse, part du bandeau) et seize drapeaux à pictogramme de métier. `python3 enseignes_rue.py planche.png` les dessine ; la construction refuse des lettres sous 60 % du bandeau ou un trait sous 0,16.
 - **Emblèmes à nous** : petit gâteau (T722, à la place de la baleine, qui disait l'ancien nom), macaron, cadran, javelot, beignet, comète, lune, quartier de mandarine, grappe. Retirés à la relecture, trop près d'une forme déposée : voilier (T571), montagne, double chevron, carré orange. Interdits de même : couronne, losange, trois bandes, sirène, lettres croisées ou dos à dos, damier.
@@ -739,3 +747,46 @@ OSM, relevé du 27 décembre 2026. **Façades et enseignes non relevées une à 
 | E | restauration rapide | Dunkin' | Dindin' |
 | E | tabac | La Havane | La Havane (réel) |
 | E | pharmacie | Pharmacie Européenne | Pharmacie |
+
+## montmartre (T801, premier brouillon) : relevé seul, rien de dessiné
+
+Commerces en façade des deux boulevards (OpenCities/OSM, couloir de 26 m ; `s` : mètres depuis la porte sur l'axe, D/G en allant vers la porte de sortie). **Non recoupés** : `qui_est_la.py` et photos à passer avant toute devanture ; « (réel) » est provisoire tant que la chaîne n'est pas écartée. Les passages Jouffroy et des Panoramas (intérieurs) ne sont pas listés.
+
+| s | Métier | Réel | Jeu |
+|---|---|---|---|
+| 3 D, bd des Italiens | banque | Crédit Coopératif | Banque (métier) |
+| 24 D, bd des Italiens | bar | Café Le Marivaux | Café Le Marivaux (réel) |
+| 32 D, bd des Italiens | caviste | Nicolas | Vinicolas (repris) |
+| 49 D, bd des Italiens | boulangerie | Merci Jérôme ! | Merci Jérôme ! (réel) |
+| 68 D, bd des Italiens | banque | Crédit du Nord | Banque (métier) |
+| 80 D, bd des Italiens | restaurant | Bistrot Romain | Bistrot Roman ✓ |
+| 167 D, bd des Italiens | bar | Le Cardinal | Le Cardinal (réel) |
+| 197 G, bd des Italiens | bazar | HEMA | Théma (repris) |
+| 210 G, bd Montmartre | restauration rapide | McDonald's | McDonard's (repris) |
+| 219 G, bd Montmartre | restauration rapide | Chipotle | Chipotla ✓ |
+| 222 D, bd Montmartre | restaurant | Le Phénix | Le Phénix (réel) |
+| 229 G, bd Montmartre | restauration rapide | KFC | KFD (repris) |
+| 235 D, bd Montmartre | banque | Crédit Agricole | Banque (métier) |
+| 236 G, bd Montmartre | restauration rapide | Novettino Grands Boulevards | Novettino Grands Boulevards (réel) |
+| 241 D, bd Montmartre | restauration rapide | Taqueria Nomás | Taqueria Nomás (réel) |
+| 244 G, bd Montmartre | café | Starbucks | Starbocks (repris) |
+| 251 D, bd Montmartre | restauration rapide | Dunkin' | Dindin' (repris) |
+| 255 G, bd Montmartre | restaurant | Indiana Café | Indiano Café ✓ |
+| 260 D, bd Montmartre | restaurant | Au P'tit Paname | Au P'tit Paname (réel) |
+| 267 D, bd Montmartre | tabac | La Tabatière | La Tabatière (réel) |
+| 271 D, bd Montmartre | restaurant | Ohayō | Ohayō (réel) |
+| 286 D, bd Montmartre | restauration rapide | Subway | Subwai ✓ |
+| 290 D, bd Montmartre | restaurant | Mian Fan | Mian Fan (réel) |
+| 291 G, bd Montmartre | livres | L'Escarboucle | L'Escarboucle (réel) |
+| 297 D, bd Montmartre | banque | BRED | Banque (métier) |
+| 307 D, bd Montmartre | rachat d'or | Companie Générale de l'Or | Rachat d'or (métier) |
+| 330 G, bd Montmartre | restaurant | Le Café Zéphyr | Le Café Zéphyr (réel) |
+| 331 D, bd Montmartre | café | Bo & Mie | Bo & Mie (réel) |
+| 341 D, bd Montmartre | café | Bobo Paris Bubble Tea | Bobo Paris Bubble Tea (réel) |
+| 344 G, bd Montmartre | mode | Kilo Shop | Kilo Chop ✓ |
+| 347 D, bd Montmartre | restaurant | Victoria Station | Victoria Nation ✓ |
+| 354 D, bd Montmartre | restauration rapide | Mezzencore | Mezzencore (réel) |
+| 362 D, bd Montmartre | théâtre | Théâtre des Variétés | Théâtre des Variétés (réel) |
+| 363 G, bd Montmartre | café | Café Grévin | Café Grévan (repris) |
+| 376 G, bd Montmartre | bar | Café Oz | Café Os ✓ |
+| 377 D, bd Montmartre | maison | Maisons du Monde | Maisons du Mondo ✓ |
