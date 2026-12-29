@@ -25,6 +25,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
+| T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | T741 | HD shop fronts: inside shared by trade, downloaded once (owner, 29 Dec; `devantures-hd.md`) | todo | builder-devanture | T736 |
 | T742 | HD bakery base: Paulo of `malesherbes`, then another bakery; outside per address | todo | builder-devanture | T741 |
 | T743 | HD shop fronts: unlit inside at identical picture, then frame time | todo | builder-devanture | T737 |
@@ -325,6 +326,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1032 | T726: 151 draw calls at (58 ; 659), one pass for shop glass would save about 3; rebuild `havre` (18 old vertices, `t402`); bare horizon at the end of rue Saint-Lazare while `havre` is not loaded; a tight car turn out of rue Tronchet hits the lamp-post (8.1 ; 889) | todo |
 | B921 | (T714) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
 | B1078 | (T710) `havre` v21 and `haussmann` v21: rebuilding them with unchanged tools gives another pack (neighbour views and some posts older than the tools; `haussmann` also has `opera` v14 to pick up): rebuild both with `--tours`, bump, compare | todo |
+| B1085 | (T738) Ouvrir `paix` : raccord avec `vendome` (`docs/lieux/paix.md`), bras Capucines/Casanova et hôtels d'angle | todo |
 | B1091 | (B1084) A body outside a basin can always leave: wedged between rim and hedge it slides along them, a hollow between basin boxes counts as water, a ride that bounced for ever stays down after 3 bounces. On foot, all rides, after a fall, a jump, leaving a car; six zones (`b1091-bassins`). Limits: passes 0.2 m from the water at the tightest, a ride's nose may enter the hedge there. Not verified: iPhone, rendering tests, `multi` | review |
 | B1082 | (B1081) `maubeuge3` v14: boulevard de Magenta open and planted from the City survey, four rows, about 110 m each way; north-bank signals, posts, blank panel, bollards, bike stands. 36 calls (same), 46,001 → 49,368 triangles. `maubeuge4` v11 follows. Left: generic fronts beyond the frame; posts placed within 1.5 m. Not checked: night, frame time, iPhone | review |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
