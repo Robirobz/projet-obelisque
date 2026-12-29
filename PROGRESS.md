@@ -9756,3 +9756,11 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Corrigé, bijoux : pampilles de `buste-rubis` et saphirs de `boucles` détachés de leur chaîne. Vêtements : jours entre les plis et aux coins du linge des trois `etagere-*`, dessous manquant des tablettes hautes ; sur `portant-enfant` et `portant-couleurs`, la manche du vêtement de face dans son voisin, et la jupe d'enfant à travers le haut.
 - Paquets recuits en v1 (jamais publiés) : bijoux 290 372 octets, vêtements 370 396. Démonstrations dans les bornes.
 - Vu, non corrigé : `tennis` et `souliers` sans ouverture ; une pièce tournée de 180° sur une façade à l'ombre sort orangée.
+
+## T844 : intérieur partagé des pharmacies (29 déc.)
+
+- `metier_pharmacie.py` : deux styles dans un atlas de 704 × 672, le mur choisi travée par travée (douze images de 1,06 × 1,6 m), 41 pièces. Emprunts à `metier_beaute.py` : flacons, tubes et pots peints, images encadrées, objets tournés à image.
+- Premier jet hors bornes : 7 180 triangles et 422 096 octets. Profils simplifiés (anneaux qu'on ne voit pas, becs de pompe, couvercles), démonstrations mieux choisies : 4 841 triangles au plus, 371 364 octets.
+- Corrigé après la première planche : suspensions devant « PHARMACIE » et « ORDONNANCES », mots plus clairs que leur bandeau, pot caché par un montant, travées d'ordonnances identiques côte à côte, pièces qui se touchaient dans la boutique modèle.
+- Chaque pièce regardée de près par un aperçu hors jeu de la boutique modèle (script non commité). Sonde de T850 : rien dans les deux démonstrations ni dans le modèle.
+- Non fait : aucune rue, aucune façade au soleil, aucun essai de rendu autre que le banc, vitest entier laissé à GitHub.

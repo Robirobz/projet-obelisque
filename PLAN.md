@@ -45,7 +45,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T841 | Intérieur partagé : opticien | doing | builder-interieur | Métier `opticien`, environ 30 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
 | T842 | Intérieur partagé : hall d'hôtel | doing | builder-interieur | Métier `hotel`, environ 40 adresses, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
 | T843 | Intérieur partagé : épicerie, primeur, bio | doing | builder-interieur | Métier `epicerie`, environ 25 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
-| T844 | Intérieur partagé : pharmacie | doing | builder-interieur | Métier `pharmacie`, environ 15 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
+| T844 | Intérieur partagé : pharmacie | review | builder-interieur | Métier `pharmacie`, sans adresse : officine moderne blanche et verte, vieille officine à boiseries. 41 pièces, 12 travées de mur au choix. Bornes tenues : 4 841 triangles au plus (11 m), 3,53 Mio. Vu au banc, jamais dans une rue ni sur iPhone. Usage : `devantures-hd.md`, « La pharmacie » ; détail : `PROGRESS.md`. |
 | T845 | Intérieur partagé : chocolatier | doing | builder-interieur | Métier `chocolatier`, environ 15 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
 
 ## Rues en cours

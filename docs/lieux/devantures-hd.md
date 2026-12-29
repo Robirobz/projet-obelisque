@@ -444,6 +444,55 @@ Parfumeries, cosmétiques, savons et soins (pas les pharmacies) : `metier-beaute
 
 **Défauts** : les bouts du comptoir vitré sont pleins, gris bleu, et non transparents ; les bagues en relief ne se voient qu'à 1 m ; au-delà de 4,14 m, le mur du fond se répète en miroir ; les plateaux peints sont quatre, à alterner ; l'or en relief est plus pâle que l'or peint. Toutes les pièces ont été vues de près au banc (29 déc.).
 
+### La pharmacie (T844)
+
+`tools/lieux/commun/metier_pharmacie.py`, métier `pharmacie` : officines de quartier, parapharmacies, vieilles pharmacies à boiseries. Aucune adresse encore ; vu au banc seulement. La croix verte est dehors, elle appartient à la façade.
+
+- **Ce qui se lit** : à 8 m, le bandeau vert et les murs d'étuis de toutes les couleurs, ou les boiseries et la faïence ; à 3 m, les mots des rayons, les postes de vente, le tube géant, les pyramides ; dans l'ancienne, pots, bocaux, tiroirs, alambic.
+- **Deux styles** dans le même atlas, `salle(A, style=…)` : `moderne` (blanc et vert, postes de vente séparés) et `ancien` (noyer, laiton, comptoir à panneaux).
+- **Le mur va par travées** de 1,06 m environ, `travees=(…)` de gauche à droite. `moderne` : `visage`, `corps`, `bebe`, `solaire`, `sante`, `ordonnance`. `ancien` : `faience`, `bocaux`, `tiroirs`, `chevrettes`, `etuis`, `niche`. `None` : pan uni à garnir d'une affiche. `-nom` : la même sans son mot au bandeau ; un mot ne se met qu'une fois par boutique. Deux travées pareilles côte à côte : l'une est retournée d'elle-même.
+- **`gauche`, `droite`** : trois travées par mur de côté ; vide : mur uni. `vitrines` [(s0, s1)], podiums, dessus à `VITRINE` (0,42 m) ; `comptoirs` [(s0, s1)], dessus à `COMPTOIR` (1,08 m), à couper en postes de 1,25 m dans le style moderne ; `ton` : la matière des pans unis.
+- **Deux voisines différentes** : changer de style, sinon l'ordre des travées, la place des pans unis et la marchandise de tête (tube géant, pyramides, parasol, coin des bébés).
+- **Lampes** : jamais devant un mot du bandeau. De la rue, une suspension à d = -1,35 se projette plus loin du milieu de la vue : la poser entre deux mots.
+- **Façade au soleil (B1087)** : non essayé.
+- **À part** : `Atelier(…, {**PH.MATIERES}, {**PH.COULEURS}, …, chaud=PH.CHAUD, **PH.ATLAS)`, puis `PH.peindre(A)`, `PH.salle`, `PH.poser`. Essayé hors ligne, sans paquet.
+
+| Pièces | Triangles | Largeur × hauteur × profondeur de la première (m) | Quoi |
+|---|---|---|---|
+| `tube-geant` | 144 | 0,24 × 0,58 × 0,17 | tube de crème factice de 58 cm |
+| `flacon-geant` | 218 | 0,20 × 0,59 × 0,20 | flacon à pompe factice de 59 cm |
+| `etuis-vert`, `etuis-orange`, `etuis-bleu` | 60 à 100 | 0,45 × 0,58 × 0,08 | étuis en pyramide, un rang sur deux |
+| `gamme` | 696 | 0,80 × 0,41 × 0,38 | trois marches : étuis, tubes, pots, flacons |
+| `solaires` | 516 | 0,73 × 0,55 × 0,48 | plateau de sable, parasol, crèmes |
+| `bebe` | 851 | 0,68 × 0,33 × 0,27 | biberons, boîtes de lait, ours |
+| `tensiometre` | 138 | 0,39 × 0,12 × 0,12 | cadran et brassard ouvert |
+| `pese-bebe` | 102 | 0,58 × 0,17 × 0,37 | coque creuse sur son socle |
+| `cannes` | 404 | 0,26 × 1,03 × 0,33 | trois cannes, une béquille ; au sol |
+| `gondole-soins`, `gondole-sante` | 140 | 0,96 × 1,31 × 0,40 | meuble bas, garni devant et derrière ; au sol, dessus à `GONDOLE` |
+| `ecran` | 78 | 0,49 × 0,43 × 0,31 | poste de vente, dos vers le client |
+| `pastilles` | 520 | 0,30 × 0,30 × 0,19 | présentoir de comptoir |
+| `gel` | 210 | 0,30 × 1,25 × 0,29 | borne de gel ; au sol |
+| `sac` | 30 | 0,20 × 0,30 × 0,11 | sac de papier à feuille verte |
+| `aloes` | 324 | 0,29 × 0,40 × 0,35 | plante en pot |
+| `cube-bas`, `cube-vert`, `cube-haut`, `socle-noyer` | 18 | 0,32 × 0,12 × 0,32 | socles de 12, 20, 30 et 16 cm |
+| `affiche-soleil`, `affiche-feuille`, `cadre-plante` | 28 | 0,64 × 0,94 × 0,04 | images encadrées, à `AFFICHE` |
+| `disque` | 98 | 0,54 × 0,50 × 0,54 | suspension, à z = 2,45 |
+| `opaline` | 208 | 0,34 × 0,75 × 0,34 | suspension ancienne, à z = 2,2 |
+| `albarello-bleu`, `albarello-vert` | 268 | 0,17 × 0,33 × 0,17 | pots droits à couvercle |
+| `chevrette` | 360 | 0,32 × 0,28 × 0,21 | pot à sirop, bec et anse |
+| `vase` | 476 | 0,29 × 0,62 × 0,29 | grand vase de montre |
+| `bocal-herbes`, `bocal-fleurs`, `bocal-lavande` | 158 | 0,15 × 0,30 × 0,15 | bocaux d'herboriste |
+| `mortier-bronze`, `mortier-blanc` | 434 | 0,24 × 0,28 × 0,22 | mortier creux, pilon dedans |
+| `balance` | 564 | 0,46 × 0,46 × 0,19 | trébuchet et ses poids |
+| `alambic` | 778 | 0,68 × 0,55 × 0,30 | cuivre, col de cygne, réfrigérant, fiole |
+| `livre` | 58 | 0,36 × 0,18 × 0,20 | herbier ouvert sur son lutrin |
+| `meuble` | 34 | 0,63 × 0,43 × 0,29 | seize tiroirs étiquetés ; porte un pot |
+| `preparations` | 362 | 0,48 × 0,22 × 0,18 | flacons ambrés, étuis, pots |
+
+Mesuré : paquet 371 364 octets, atlas 2,56 Mio ; vieille officine de 4,5 m, 4 662 triangles dont 4 312 dedans ; officine moderne de 11 m, 4 841 dont 4 395.
+
+Défauts qui restent : les travées sont des images, un peu floues à 3 m et plates de biais ; sur les bas de meubles et comptoirs unis, le reflet de la vitre fait des taches ; `vase`, `alambic` et mortiers montrent leurs facettes à moins d'un mètre ; les pots en volume ne portent que deux noms de plantes.
+
 ## Intérieurs à part
 Un intérieur demandé par le propriétaire pour une adresse précise, différent du standard de son métier. Il n'appartient qu'à cette adresse.
 - **Il ne dépend plus du métier** : tout est dans le paquet de l'adresse (pas de `metier`), comme Théma et Edenne. Tant qu'on ne la rebâtit pas, rien de ce qui change ailleurs ne l'atteint. La rebâtir, en revanche, relance sa recette avec le code du moment, métier compris : l'outil le dit et s'arrête (ci-dessous). Prix : son propre téléchargement et son propre atlas, comptés dans les mêmes bornes.
