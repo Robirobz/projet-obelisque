@@ -9864,3 +9864,13 @@ Reproduit : voiture prise, emmenée, abandonnée hors de vue et rentrée, la pla
 - B1233 regardé : oui, cela se voit. En 13 s de conduite réelle un couple traverse la piste, chasse le cochonnet, et les boulistes se figent et le fixent. C'est drôle, mais cela compte comme un des trois incidents sans que le joueur ait rien fait. Conduite laissée telle quelle.
 - Appels et triangles à 3 m : 64 à 89 appels et 92 000 à 146 000 triangles devant les boulistes ; 99 et 100 appels à 12 m du touriste.
 - Pas fait : temps d'image, essais de rendu, vitest entier, iPhone, écoute des sons (roulettes, boules).
+
+## T858b, T860b : l'allure du chauffeur de taxi et du voiturier (29 déc.)
+
+- Taxi : casquette plate, écharpe rouge, gilet de blouson, TAXI vert ou rouge sur le toit de la voiture garée. Voiturier : haut-de-forme, manteau bordeaux à boutons, galons et épaulettes dorés, gants blancs, sifflet (`coupDeSifflet`), mouchoir, portière.
+- Outils ajoutés pour tous : `recul`, `fixes`, `coutures.ts`, `jambe-tenue.ts` (tiré de `freinage.ts`). La main à la vitre passe par `vise` (T857b).
+- Trouvé de profil seulement : le recul bougeait tous les os sauf le bassin ; ventre étiré vers l'avant et chemise au travers du gilet. Une ceinture ajoutée pour cacher ce trou est repartie avec sa cause.
+- Mesuré : dos à 3 cm environ de la tôle (caisse prise à 0,9 m, corps à 0,13 m), chevilles à moins de 1 cm de leur place, main du klaxon à 0,43 à 0,50 m du milieu de la voiture, 1,07 à 1,10 m de haut.
+- Main droite du voiturier : 13,6 cm en une image quand des gestes de 7 images se suivaient ; bras tenu au repos, sous 8 cm à 60 images/s et 4,5 cm à 120.
+- Vu en conduite réelle : arrivées en voiture de course, cabossée, en trottinette, à pied ; taxi de jour, de nuit, klaxon, voiture volée. Les vues du voiturier datent d'avant la fusion et le bras tenu au repos.
+- Pas fait : temps d'image, essais de rendu, vitest entier, iPhone, écoute du sifflet. Voiture volée : `GARDE_PLACE` et les mains en porte-voix vus en pose seulement, ou pas du tout pour les secondes.
