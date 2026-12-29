@@ -51,7 +51,7 @@ describe('passage secret : cabines', () => {
 });
 
 describe('passage secret : séquence', () => {
-  it('T736 : seule la cabine de la course mène droit au volant ; festival, Noël et tout retour à Paris ressortent à pied', () => {
+  it('T736b : seule la cabine de la course mène droit au volant ; festival, Noël et tout retour à Paris ressortent à pied', () => {
     const jouees = (n: number, arrive: boolean) => { const l = ETAPES.map(e => e[0]), i = l.findIndex(e => finDirecte(TOUTES_CABINES[n], arrive, e)); return i < 0 ? l : l.slice(0, i); };
     const tout = ETAPES.map(e => e[0]);
     expect(jouees(COURSE, true)).toEqual(['approche', 'ouvre', 'entre', 'ferme', 'noir', 'titre']);

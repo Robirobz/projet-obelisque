@@ -12,7 +12,7 @@ export const TOURS = 3, PILOTES = 8;
 /** Les lieux que court le circuit : chargés et gardés ouverts le temps de la course. */
 export const LIEUX = ['rondpoint', 'elysees', 'georgev', 'etoile'];
 /** Feux de départ : secondes de décompte avant le vert (les cinq feux s'allument un à un, un par seconde, puis s'éteignent). */
-/** T736 : attente des lieux (s de jeu) au bout de laquelle la course part sans ceux qui manquent, et combien il en faut alors au moins :
+/** T736b : attente des lieux (s de jeu) au bout de laquelle la course part sans ceux qui manquent, et combien il en faut alors au moins :
  *  avec moins de la moitié du décor, on roulerait dans le blanc (T735). */
 export const ATTENTE_LIEUX = 45, LIEUX_MIN = 2;
 /** La course peut partir : tous ses lieux sont là, ou l'attente est finie et il y en a assez. */

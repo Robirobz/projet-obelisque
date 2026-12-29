@@ -193,7 +193,7 @@ async function recuperer(a: Active, essai: number): Promise<void> {
   if (v) { avance = null; v.bruit = progres; a.recu = v.octets; } else if (avance && zones[avance.k] === a) oublier();
   // T600 : les annexes partent avec le paquet, et le lieu ne se montre qu'avec elles (ou sans, leur échec connu)
   const annexes = a.annexes.map(chargerAnnexe);
-  const coupe = a.coupe = v?.coupe ?? new AbortController(), r = await (v?.recu ?? telecharger(cat, url, coupe, progres, a.cycle.echecs ? 'reload' : 'default'));   // T736 : un nouvel essai ne relit pas la réponse ratée dans le cache du navigateur
+  const coupe = a.coupe = v?.coupe ?? new AbortController(), r = await (v?.recu ?? telecharger(cat, url, coupe, progres, a.cycle.echecs ? 'reload' : 'default'));   // T736b : un nouvel essai ne relit pas la réponse ratée dans le cache du navigateur
   if (perime() || !r) return;
   const { texte, duCache } = r;
   const images = new Map<string, ImageBitmap>();
@@ -684,16 +684,16 @@ export type Deblai = (p: PaquetZone) => void;
 let deblai: Deblai | null = null;
 const deblaiDe = (k: number): Deblai | null => (gardees.has(k) ? deblai : null);
 export function garderZones(noms: readonly string[], d: Deblai | null = null): void { gardees.clear(); deblai = d; for (const n of noms) gardees.add(ZONES.findIndex(z => z.nom === n)); }
-/** T736 : les zones gardées manquantes sont redemandées de près (avant le départ) ou à la cadence ordinaire (en course). */
+/** T736b : les zones gardées manquantes sont redemandées de près (avant le départ) ou à la cadence ordinaire (en course). */
 let insister = true;
 export function insisterGardees(on: boolean): void { insister = on; }
-/** T735 : combien de zones gardées sont montées, déblayées et praticables. T736 : l'échec de l'une n'efface pas le compte des autres. */
+/** T735 : combien de zones gardées sont montées, déblayées et praticables. T736b : l'échec de l'une n'efface pas le compte des autres. */
 export function gardeesPretes(): number {
   let n = 0;
   for (const k of gardees) { const a = zones[k]; if (a.inscrite && a.deblai === deblai) n++; }
   return n;
 }
-/** T736 : la première zone gardée en échec et pourquoi, '' si aucune ne l'est. */
+/** T736b : la première zone gardée en échec et pourquoi, '' si aucune ne l'est. */
 export function gardeeRatee(): string {
   for (const k of gardees) { const a = zones[k]; if (a.cycle.etat === 'echec') return `${a.cat.nom} : ${a.raison}`; }
   return '';

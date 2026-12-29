@@ -11,7 +11,7 @@ export const CABINE_DEMI = 0.56, CABINE_H = 2.32;
 export interface Cabine {
   x: number; y: number;
   /** Cap vers lequel la porte regarde (0 = est, sens trigonométrique). */ h: number;
-  /** T736 : le monde de cette cabine donne sa place au joueur dès l'écran noir levé (la course : au volant) ; à l'aller, il n'en ressort pas à pied. */ direct?: true;
+  /** T736b : le monde de cette cabine donne sa place au joueur dès l'écran noir levé (la course : au volant) ; à l'aller, il n'en ressort pas à pied. */ direct?: true;
 }
 
 // Bord sud-ouest du fossé, de (84,2 ; −101,4) vers (52,7 ; −84,8) : les cabines sont alignées à 2 m à l'intérieur, portes
@@ -58,7 +58,7 @@ export type Etape = typeof ETAPES[number][0];
 export const DUREE_PASSAGE = ETAPES.reduce((s, e) => s + e[1], 0);
 /** Avant cette étape, un coup ou une chute annule le passage ; ensuite on est dans la cabine. */
 export const ENGAGE: Etape = 'entre';
-/** T736 : le passage par `c` s'arrête à l'étape `e`, le monde changé (`arrive` : on va vers son monde ; le retour à Paris se joue en entier). */
+/** T736b : le passage par `c` s'arrête à l'étape `e`, le monde changé (`arrive` : on va vers son monde ; le retour à Paris se joue en entier). */
 export const finDirecte = (c: Cabine, arrive: boolean, e: Etape): boolean => !!c.direct && arrive && e === 'revele';
 /** Étape et avancement (0..1) au temps t (s) depuis le début ; null une fois fini. */
 export function etapeA(t: number): { e: Etape; k: number } | null {

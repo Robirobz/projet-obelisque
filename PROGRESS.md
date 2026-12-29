@@ -8948,6 +8948,18 @@ Paquets corrigés en place, sans rebâtir (B1041) : `louvre` v9, `tuileries` v23
 - **B1065, suite de la revue** : la référence se choisit avant de rebâtir (un paquet refait salissait le dossier et ramenait la référence à `origin/main`, le code jugé lui-même). Depuis une branche fusionnée de plusieurs commits, c'est le premier parent de la fusion qui l'a fait entrer dans la ligne principale, plus le parent de son dernier commit. `b1065-reference.test.mjs` passe de 4 à 7 cas ; les trois nouveaux échouent sur l'ancien code. Limite : une branche entrée par avance rapide n'a pas de fusion, seul son dernier commit compte.
 - Essais, tous en échec sur les anciens paquets remis à la version attendue (six échecs) ou sur `carrousel` privé de ses arceaux : `louvre.test.mjs` (deux), `t580-grilles.test.mjs` (quatre), `b1065-reference.test.mjs`. Aucun essai de rendu lancé ; temps d'image non mesuré ; rien vu sur un iPhone.
 
+## T736b — Grand Prix : départ bloqué, entrée directe au volant (29 déc.)
+
+(Commandée sous le numéro T736, déjà pris par les devantures HD, PR #322 : d'où le « b ».)
+
+- **Cause du blocage :** T735 avait retiré la borne de 45 s, et `gardeesPretes` rendait -1 dès qu'un seul des quatre lieux échouait : trois lieux montés, « NOUVEL ESSAI », aucun départ, sans fin. Reproduit : `etoile` en 404 pour toujours. Quel lieu échouait sur le téléphone du propriétaire, et pourquoi, n'est pas connu ; l'échec revenait sans doute vite (refus ou décodage), car un transfert lent montre « CIRCUIT n/4 » presque tout le temps (déduit, pas mesuré).
+- **Remède :** le compte et l'échec sont séparés (`gardeesPretes`, `gardeeRatee`) ; `peutPartir` (`shared/gp.ts`) : les quatre, ou 45 s de jeu et deux au moins. En dessous, « CIRCUIT INDISPONIBLE » ; « Retour à Paris » marche tout du long. Le lieu et la raison de l'échec sont à l'écran. Un nouvel essai demande le fichier sans la réponse gardée par le navigateur (`cache: 'reload'`) ; en course, il n'a plus lieu que toutes les 30 s.
+- **Entrée directe :** `direct` sur la cabine (`shared/passage.ts`), lu une fois par `stepPassage` (`finDirecte`) ; le passage finit avec l'écran titre, au volant au pas suivant.
+- **Sonde (un navigateur, rendu logiciel, 844 × 390) :** `etoile` refusé : départ sans lui, course avec trois lieux ; `etoile` retardé de 9 s : départ dès le quatrième ; « Retour à Paris » touché pendant l'attente : toute la séquence, à pied à Paris. Aucune erreur de page.
+- **Tests :** `gp`, `passage`, `zones-moteur` ; les deux essais ajoutés aux lieux et au passage échouent si l'on remet le -1, ou si l'on retire `reload`, la cadence de course ou le drapeau.
+- **Coût :** page 4 374,3 ko (gzip 2 277,5) ; aucun maillage, texture ni programme ajouté.
+- **Limites :** un lieu manquant laisse son tronçon nu ; s'il arrive en course, il se monte en roulant (temps d'image non mesuré). Non lancés : vitest entier, `regression`, `multi`, `ab`, `perf` ; iPhone.
+
 ## T735 — Grand Prix : décor présent, circuit sinueux (29 déc.)
 
 Retour du propriétaire sur T734 : tout est blanc autour, et le parcours est monotone, en ligne droite.

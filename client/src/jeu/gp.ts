@@ -2,7 +2,7 @@
 // en queue de grille. Tout le monde roule en monoplace : moi dans celle de la Concorde, les sept concurrents empruntent les
 // premières voitures de la circulation, repeintes en F1 le temps de la course (mêmes maillages instanciés) ; le reste de la
 // circulation et les voitures partagées sont mis de côté, puis rendus à la sortie. La course court les Champs-Élysées : leurs
-// quatre lieux sont chargés et gardés ouverts ; le décompte les attend, un temps borné (T736, `peutPartir`).
+// quatre lieux sont chargés et gardés ouverts ; le décompte les attend, un temps borné (T736b, `peutPartir`).
 import { enGp, fixerGp } from './gp-etat';
 import { collideCars, F1_CAR, stepCar, type CarInput, type CarState } from '@shared/car';
 import { BARRIERE, BARRIERE_EP, BARRIERES, classement, COULOIR, distancePiste, feuxAllumes, grille, LIEUX, nouvelleCourse, peutPartir, piloter, stepCourse, texteAttente, TOURS, type Course } from '@shared/gp';

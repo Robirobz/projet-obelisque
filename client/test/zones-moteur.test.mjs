@@ -257,7 +257,7 @@ describe('moteur', () => {
     garderZones([]); await jouer(3); expect(LIEUX.map(n => etatZones().find(z => z.nom === n).etat)).toEqual(['repos', 'repos', 'repos', 'repos']);
     vi.unstubAllGlobals();
   }, 20000);
-  it('T736 : un lieu refusé pour toujours ne cache pas les trois autres : la course part sans lui au bout de l’attente, et le redemande de loin', async () => {
+  it('T736b : un lieu refusé pour toujours ne cache pas les trois autres : la course part sans lui au bout de l’attente, et le redemande de loin', async () => {
     const L = LIEUX.map(n => ZONES.find(z => z.nom === n)), scene = place(), packs = Object.fromEntries(L.map(z => [nomPaquet(z), paquet(z, [])])), demandes = [];
     vi.stubGlobal('location', { search: '?zonebase=http://essai/', protocol: 'http:' }); vi.stubGlobal('document', { baseURI: 'http://essai/' });
     vi.stubGlobal('fetch', async (u, o) => { if (!u.includes('/etoile-')) return new Response(packs[u.split('/').pop()]); demandes.push({ t, cache: o.cache }); return new Response('', { status: 404 }); });

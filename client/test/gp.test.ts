@@ -141,7 +141,7 @@ describe('grand prix : la course', () => {
     for (let i = 0; i < (DECOMPTE - 0.1) / DT; i++) stepCourse(c, autos, DT, true); expect(c.ph).toBe('feux');
     for (let i = 0; i < 0.2 / DT; i++) stepCourse(c, autos, DT, true); expect(c.ph).toBe('course');
   });
-  it('T736 : l’attente des lieux est bornée : départ avec tous, sinon au bout du délai avec la moitié au moins, sinon un message', () => {
+  it('T736b : l’attente des lieux est bornée : départ avec tous, sinon au bout du délai avec la moitié au moins, sinon un message', () => {
     const n = LIEUX.length;
     expect(peutPartir(n, 0)).toBe(true); expect(peutPartir(n - 1, ATTENTE_LIEUX - DT)).toBe(false);
     expect(peutPartir(n - 1, ATTENTE_LIEUX)).toBe(true); expect(peutPartir(LIEUX_MIN, ATTENTE_LIEUX)).toBe(true); expect(peutPartir(LIEUX_MIN - 1, 1e6)).toBe(false);
