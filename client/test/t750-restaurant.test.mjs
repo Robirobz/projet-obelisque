@@ -5,27 +5,30 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { nomPaquet, paquetMetier, paquetPres, PRES, ZONES } from '@shared/zones';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
 import { refusPres } from '../src/zones/pres';
+import { aPart } from './apart-essai.mjs';
 
 const texte = f => fs.readFileSync(new URL(`../public/zones/${nomPaquet(f)}`, import.meta.url), 'utf8');
 const lire = async f => { const t = texte(f); return { q: lirePaquet(await decompresser(deBase64(t)), f, t.length), octets: t.length }; };
-const vignon = ZONES.find(z => z.nom === 'vignon');
+const vignon = ZONES.find(z => z.nom === 'vignon'), adresse = vignon.pres.find(p => p.cle === 'marmite');
+// T749 : un intérieur à part n'a plus ni métier ni pièces : les essais du métier le passent
+const special = aPart('vignon', 'marmite');
 
 describe('T750 : le restaurant, deuxième métier', () => {
   let ici, metier;
   const boite = nom => { const a = metier.q.mailles.find(m => m.nom === nom).att.position.a, r = [0, 1, 2].map(k => { let u = 1e9, v = -1e9; for (let i = k; i < a.length; i += 3) { u = Math.min(u, a[i]); v = Math.max(v, a[i]); } return [u, v]; }); return r; };
   const tri = m => m.idx.length / 3;
-  beforeAll(async () => { metier = await lire(paquetMetier('restaurant')); ici = await lire(paquetPres('vignon', vignon.pres.find(p => p.metier === 'restaurant'))); });
-  it('tient ses plafonds avec le métier, sans être vidée pour y tenir', () => {
-    expect(refusPres(ici.q, metier.q)).toBe('');
+  beforeAll(async () => { metier = await lire(paquetMetier('restaurant')); ici = await lire(paquetPres('vignon', adresse)); });
+  it('tient ses plafonds, avec son métier ou à part', () => { expect(adresse.metier).toBe(special ? undefined : 'restaurant'); expect(refusPres(ici.q, special ? undefined : metier.q)).toBe(''); });
+  it.skipIf(special)('pas vidée pour tenir ses plafonds', () => {
     const n = ici.q.mailles.reduce((s, m) => s + tri(m), 0) + ici.q.pieces.reduce((s, [nom]) => s + tri(metier.q.mailles.find(m => m.nom === nom)), 0);
     expect(n).toBeLessThanOrEqual(PRES.TRIANGLES); expect(n).toBeGreaterThan(5500); expect(ici.octets + metier.octets).toBeLessThan(400000);
   });
-  it('se lit comme un restaurant : tables mises, chaises, verres, bouteilles, lumières', () => {
+  it.skipIf(special)('se lit comme un restaurant : tables mises, chaises, verres, bouteilles, lumières', () => {
     const n = r => ici.q.pieces.filter(([nom]) => r.test(nom)).length;
     expect(n(/^table-/)).toBeGreaterThanOrEqual(4); expect(n(/^couvert-/)).toBeGreaterThanOrEqual(n(/^table-/)); expect(n(/^chaise$/)).toBeGreaterThanOrEqual(3);
     expect(n(/^(suspension|applique)$/)).toBeGreaterThanOrEqual(4); expect(n(/^bouteille/)).toBeGreaterThanOrEqual(2);
   });
-  it('chaque couvert est posé sur une table, à sa hauteur et sans en dépasser', () => {
+  it.skipIf(special)('chaque couvert est posé sur une table, à sa hauteur et sans en dépasser', () => {
     const tables = ici.q.pieces.filter(([nom]) => /^table-/.test(nom));
     for (const [nom, s, d, z] of ici.q.pieces.filter(([n]) => /^couvert-/.test(n))) {
       const t = tables.find(([n, u, v]) => { const b = boite(n); return Math.abs(s - u) < b[0][1] && Math.abs(d - v) < b[2][1]; });

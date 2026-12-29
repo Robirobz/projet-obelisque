@@ -27,10 +27,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|---|---|
 | T744 | HD fronts: retry, struggling phone, running player. Left: iPhone | review | builder-gameplay | T741 |
 | T745 | HD bakery 3: Land&Donkeys (amsterdam v14), sunlit side; B1102 | review | builder-devanture | T742 |
-| T750 | HD restaurant: second shared inside | doing | builder-interieur | T741 |
 | T749 | Special shop insides never overwritten (owner, 29 Dec; `devantures-hd.md`). Reviewed, findings fixed. Left: iPhone | review | builder-gameplay | T741 |
 | T750 | HD restaurant, worn in `vignon` v14. Left: review, iPhone | review | builder-interieur | T741 |
-| T749 | Special shop insides never overwritten (owner, 29 Dec; `devantures-hd.md`). Reviewed: the lock holds. Fixing the review findings | doing | builder-gameplay | T741 |
 | T743 | HD fronts: unlit inside, same picture | todo | builder-devanture | T737 |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | T751 | Godot no. 41, first try of the Sonnet front agent (`devantures.md`); then assemble | doing | builder-devanture-simple | T746 |
