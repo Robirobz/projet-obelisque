@@ -43,16 +43,17 @@ describe('louvre', () => {
   });
   it('quai vu porte fermée : la fonte des lampadaires et le tour des arches à l\'ombre ne sont plus à la teinte de la pierre (B1056)', async () => {
     const G = (await charger('galerie')).paquet, centres = (P, n, garder) => { const m = P.mailles.find(q => q.nom === n), p = m.att.position.a, r = []; for (let i = 0; i < m.idx.length; i += 3) { const t = [0, 1, 2].map(k => m.idx[i + k]); if (!garder || garder(m, t)) r.push([[0, 1, 2].map(a => t.reduce((q, j) => q + p[j * 3 + a], 0) / 3), t]); } return r; };
-    const cle = c => c.map(v => Math.round(v * 50)).join(' '), pas = (m, t) => { const c = m.att.color; return t.every(j => Math.max(...c.a.slice(j * c.t, j * c.t + 3)) < 0.2); };
-    const fonte = new Set(centres(G, 'galerie-pierre', pas).map(([c]) => cle(c))), ombre = new Set(centres(G, 'galerie-mur-ombre').map(([c]) => cle(c)));
+    const cle = c => c.map(v => Math.round(v * 50)).join(' '), ton = (m, j) => { const c = m.att.color; return Math.max(...c.a.slice(j * c.t, j * c.t + 3)); }, pas = (m, t) => t.every(j => ton(m, j) < 0.2), clair = (m, t) => t.every(j => ton(m, j) > 0.4);
+    const pale = new Set(centres(G, 'galerie-pierre', clair).map(([c]) => cle(c))), fonte = new Set(centres(G, 'galerie-pierre', pas).map(([c]) => cle(c))), ombre = new Set(centres(G, 'galerie-mur-ombre').map(([c]) => cle(c)));
     const m = paquet.mailles.find(q => q.nom === 'loin-galerie-rue-dos'), uv = m.att.uv.a, points = { fonte: new Set(), ombre: new Set(), pierre: {} }, nb = { fonte: 0, ombre: 0 };
     for (const [c, t] of centres(paquet, 'loin-galerie-rue-dos')) {
       const q = fonte.has(cle(c)) ? 'fonte' : ombre.has(cle(c)) ? 'ombre' : null, pt = t.map(j => `${uv[j * 2]} ${uv[j * 2 + 1]}`);
-      if (q) { nb[q]++; pt.forEach(k => points[q].add(k)); } else if (new Set(pt).size === 1) points.pierre[pt[0]] = (points.pierre[pt[0]] ?? 0) + 1;
+      if (q) { nb[q]++; pt.forEach(k => points[q].add(k)); } else if (pale.has(cle(c))) points.pierre[pt[0]] = (points.pierre[pt[0]] ?? 0) + 1;
     }
     const pierre = Object.entries(points.pierre).sort((a, b) => b[1] - a[1])[0][0];
+    expect(points.pierre[pierre]).toBeGreaterThan(20);
     expect(nb.fonte).toBeGreaterThan(20); expect(nb.ombre).toBeGreaterThan(60);
-    expect(points.ombre.size).toBe(1); expect(points.fonte.size).toBe(2); expect(points.ombre.has(pierre)).toBe(false); expect(points.fonte.has(pierre)).toBe(false);
+    expect(points.ombre.size).toBe(1); expect(points.fonte.size).toBe(1); expect(points.ombre.has(pierre)).toBe(false); expect(points.fonte.has(pierre)).toBe(false);
   });
   it('passage de l\'Horloge vu porte fermée : murs, voûte et façade du fond portent l\'image cuite depuis la cour Carrée (B1056 : pierre pâle et plafond noir)', () => {
     // les bandes de `CUIT` (tools/lieux/commun/atlas_louvre.py) dans l'image du palais, 2 048 par 1 280

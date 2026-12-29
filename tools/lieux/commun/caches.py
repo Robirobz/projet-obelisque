@@ -96,11 +96,13 @@ def main(nom):
         if e.get('modele') or e['mat'].startswith(creux) or e['nom'].startswith(creux[3:] or ('\n',)): continue      # ce qui laisse voir au travers ne cache rien
         A, i = P.maille(e['nom']); p = A['position'][i]; x, y = R.lieu(p[:, 0].astype(float), -p[:, 2].astype(float)); T.append(np.stack([x, y, p[:, 1]], 1).reshape(-1, 9)); K.append(clefs(A['position'], i) if bati(e) and not e['mat'].startswith(tuple(o.get('sauf', ()))) else np.zeros(len(T[-1]), '<u4'))
     T, K, E = np.concatenate(T).astype('<f4'), np.concatenate(K), yeux(aire, YEUX_PLUS.get(nom), o.get('pas', 3.0), o.get('hauteurs', (1.3, 3.0, 5.2, 7.5)), o.get('marge', 4.0))
+    c = T.reshape(-1, 3, 3).mean(1); tenus = np.zeros(len(T), bool)                                    # B1066 : `tenus` [[x0, y0, x1, y1]] : gardé, vu ou non (deux murs dans le même plan : le jeu montre l'autre)
+    for x0, y0, x1, y1 in o.get('tenus', ()): tenus |= (c[:, 0] > x0) & (c[:, 0] < x1) & (c[:, 1] > y0) & (c[:, 1] < y1)
     if o.get('sommets'): E = np.concatenate([E, np.array(o['sommets'], '<f4')])                    # T580 : yeux de plus [x, y, z], là où l'on grimpe
     if o.get('voisins'): E = np.concatenate([E, yeux_voisins(FF, o['voisins'], R)])                # T663
     reglages = ['-D%s=%s' % (k, v) for k, v in o.get('dessin', {}).items()]
     with tempfile.TemporaryDirectory() as d:
-        vu = dessiner(d, 'caches', T, E, K == 0, reglages)                                             # clef nulle : rien à décider
+        vu = dessiner(d, 'caches', T, E, (K == 0) | tenus, reglages)                                             # clef nulle : rien à décider
         if o.get('epreuve'): avant = vu; vu = dessiner(d, 'caches_epreuve', T, cameras(aire, *o['epreuve']), vu, [r for r in reglages if 'SEUIL' in r]); print('%s : la contre-épreuve garde %d triangles de plus' % (nom, int((vu & ~avant).sum())))
     r = np.setdiff1d(K[~vu], np.append(K[vu], 0)).astype('<u4'); open(fichier(nom), 'w').write(base64.b64encode(r.tobytes()).decode() + '\n'); print('%s : %d triangles jamais vus sur %d, de %d yeux' % (nom, len(r), len(T), len(E)))
 
