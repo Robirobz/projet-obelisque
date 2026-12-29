@@ -46,7 +46,7 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 | Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
 |---|---|---|---|---|
 | rue:capucines (bd des Capucines, début du bd des Italiens) | `claude/peaceful-carson-rl6lf8` | 0 % | `garnier` → `capucines` (520 ; 904), n (0,76 ; 0,65), voitures | `garnier` |
-| rue:montmartre (fin du bd des Italiens, carrefour Drouot, bd Montmartre) | `claude/peaceful-carson-rl6lf8` | 0 % | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
+| rue:montmartre (fin du bd des Italiens, carrefour Drouot, bd Montmartre) | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
 | rue:poissonniere (fin du bd Montmartre, bd Poissonnière) | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211), voitures |  |
 | rue:bonnenouvelle (grand cinéma, bd de Bonne-Nouvelle) | `claude/peaceful-carson-rl6lf8` | 0 % | `poissonniere` → `bonnenouvelle` (1466 ; 1366), n (0,979 ; 0,203), voitures |  |
 | rue:saintdenis (portes Saint-Denis et Saint-Martin) | `claude/peaceful-carson-rl6lf8` | 0 % | `bonnenouvelle` → `saintdenis` (1797 ; 1416,5), n (0,996 ; 0,091), voitures |  |
@@ -59,6 +59,8 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 
 | ID | Idea |
 |---|---|
+| B1202 | `genre: boulevard` with `repere` loses the hand-kept `aire` (`brouillon.py`); `montmartre` works around it with `genre: rue` (T801) |
+| B1203 | Buildings under 100 m² get no solid (people walk through), and two touching `aire` boxes leave a gap (T801, `montmartre`) |
 | B1204 | `poissonniere`, at its connection: write `parent` `montmartre`, `fermeture` barrier and `porte` -2, refused while the parent sheet was missing (T802) |
 | B1205 | `poissonniere` drafted, left to draw: own façades and shop fronts, cinema and theatre of no. 24, kiosks, Morris column, cycle lane; run `qui_est_la.py`; check the cobbles of the east end against a photo |
 | B1157 | (T703) Rond-Point: background buildings (front near y -118) stand over the real gardens and hide the Grand Palais court and Palais d'Antin; open them, then give Antin its relief |
