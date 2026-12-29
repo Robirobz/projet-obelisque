@@ -13,6 +13,7 @@ SOLEIL = (0.62, 0.61, 0.58)                                                     
 CHAUD = (1.14, 1.0, 0.8)
 Z, V = 0.34, 2.52                                                                   # le bas et le haut des glaces, ceux de la boutique simple
 PORTE = (3.42, 4.66)
+PIERRE = -0.1                                                                       # B1108 : ici la pierre est 6 à 7 cm derrière la façade (à zéro rue Vignon et rue du Havre) : les retours y entrent de 3 cm
 HT, M0, M1 = 0.86, 0.5, 0.82                                                        # le comptoir de la vitrine droite, les deux marches de la gauche
 SUSPENDUES = [(s, d, 2.36) for s, d in ((1.6, -1.15), (2.7, -1.15), (6.72, -0.6), (7.5, -0.6))]      # hautes et loin des ardoises : leur globe passe au-dessus des titres, de face comme de biais
 LAMPES = [(s, d, z + 0.12, 1.3) for s, d, z in SUSPENDUES] + [(s, -2.2, 2.7, 1.3) for s in (1.0, 3.2, 5.4, 7.2)] + [(s, -0.35, 2.42, 0.6) for s in (0.8, 1.8, 2.8, 5.2, 6.2, 7.2)]
@@ -75,13 +76,15 @@ def singes(a, b):
     A.part = 'menuiserie'
     for x0, x1 in ((0.2, PORTE[0] - 0.08), (PORTE[1] + 0.08, 7.8)): E.soubassement(A, x0, x1, Z, 'cadre', 0.08, use='use'); E.cadre(A, x0, x1, Z, V, 'cadre', 1, filet='acier')
     for x0, x1 in ((0.0, 0.2), (7.8, 8.0)):
-        A.bloc(x0, x1, -0.03, 0.1, SOL, 2.6, 'cadre', 'gd', 0.9); E.panneau(A, x0, x1, 0.3, 2.5, 0.1, 'cadre', 0.015, 0.04); A.pan(x0, x1, SOL, 0.3, 0.1, 'cadre'); A.pan(x0, x1, 2.5, 2.6, 0.1, 'cadre'); A.bloc(x0 - 0.01 * (x0 > 0), x1 + 0.01 * (x0 == 0), 0.1, 0.125, SOL - 0.02, 0.22, 'use', 'fgdh')
+        A.bloc(x0, x1, PIERRE, 0.1, SOL, 2.6, 'cadre', 'gd', 0.9); E.panneau(A, x0, x1, 0.3, 2.5, 0.1, 'cadre', 0.015, 0.04); A.pan(x0, x1, SOL, 0.3, 0.1, 'cadre'); A.pan(x0, x1, 2.5, 2.6, 0.1, 'cadre'); A.bloc(x0 - 0.01 * (x0 > 0), x1 + 0.01 * (x0 == 0), 0.1, 0.125, SOL - 0.02, 0.22, 'use', 'fgdh')
     for x0, x1 in ((PORTE[0] - 0.08, PORTE[0]), (PORTE[1], PORTE[1] + 0.08)): A.bloc(x0, x1, -0.06, 0.1, SOL, 2.6, 'cadre', 'fgd', 0.9)
     E.porte(A, *PORTE, 2.5, 'cadre', 'acier', imposte=2.14, soub=0.2)
     A.pan(PORTE[0], PORTE[1], 2.5, 2.6, 0.05, 'cadre'); [A.pan(x0, x1, V, 2.6, 0.05, 'cadre') for x0, x1 in ((0.2, PORTE[0] - 0.08), (PORTE[1] + 0.08, 7.8))]
     # --- le bandeau : une table nue entre deux moulures, d'un bout à l'autre
-    A.part = 'bandeau'; A.pan(0, 8.0, 2.62, 3.2, 0.13, 'bleu', 1.0); A.plat(0, 8.0, 0.0, 0.13, 2.6, 'cadre', False, 1.4); [A.joue(x, -0.03, 0.13, 2.6, 3.3, 'bleu', g) for x, g in ((0, -1), (8.0, 1))]
-    A.moulure(0, 8.0, [(0.13, 2.58), (0.155, 2.58), (0.165, 2.6), (0.155, 2.63), (0.13, 2.64)], 'cadre', fin=1.4); A.moulure(0, 8.0, [(0.13, 3.18), (0.16, 3.2), (0.2, 3.23), (0.2, 3.27), (0.0, 3.3)], 'bleu', fin=1.4)
+    A.part = 'bandeau'; A.pan(0, 8.0, 2.6, 3.2, 0.13, 'bleu', 1.0); A.plat(0, 8.0, 0.0, 0.13, 2.6, 'cadre', False, 1.4); [A.joue(x, PIERRE, 0.13, 2.6, 3.3, 'bleu', g) for x, g in ((0, -1), (8.0, 1))]
+    A.moulure(0, 8.0, [(0.13, 2.58), (0.155, 2.58), (0.165, 2.6), (0.155, 2.63), (0.13, 2.64)], 'cadre', fin=1.4); A.moulure(0, 8.0, [(0.13, 3.18), (0.16, 3.2), (0.2, 3.23), (0.2, 3.27), (PIERRE, 3.3)], 'bleu', fin=1.4)
+    for x, g in ((0, -1), (8.0, 1)):                                                # B1108 : le bout des deux moulures, ouvert, laissait voir la pierre
+        for m, P in (('bleu', ((0.13, 3.18), (0.2, 3.23), (0.2, 3.27), (0.13, 3.277))), ('cadre', ((0.13, 2.58), (0.155, 2.58), (0.165, 2.6), (0.13, 2.6))), ('cadre', ((0.13, 2.6), (0.165, 2.6), (0.155, 2.63), (0.13, 2.64)))): A.face([(x, d, z) for d, z in P], m, (g, 0, 0))
     A.part = 'nom'; A.lettres('LAND&DONKEYS', 4.0, 2.7, 0.133, 0.41, 'c-lettre', 'c-tranche', 0.17, 0.3, 'baton', 0.03)
     A.part = 'papiers'; E.affiche(A, 'ane', 2.82, 0.92, 0.44, 0.59, -0.03); E.pied(A, 0, 8.0)
     # --- B1087 : au soleil, le dehors prend le gain de la boutique simple de ce côté ; la salle, cuite comme à l'ombre, tourne ses normales vers le fond et ne reçoit pas le soleil de la rue
