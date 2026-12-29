@@ -24,6 +24,7 @@ export const P = {
   CONCERT: 11, DIRECTION: 12, MILLE: 13, QUATRE_MILLE: 14, MONTEZ: 15,
   BONNE: 16, PAS_BONNE: 17, ETAIT_BONNE: 18,
   MONSIEUR_DAME: 19, DERRIERE: 20, LIVRAISON: 21,
+  TOUR_OU: 22, OBELISQUE_OU: 23,
 } as const;
 export interface Phrase { qui: readonly number[]; texte: string }
 export const PHRASES: readonly Phrase[] = [
@@ -49,6 +50,8 @@ export const PHRASES: readonly Phrase[] = [
   { qui: [VOITURIER], texte: 'Monsieur dame.' },
   { qui: [VOITURIER], texte: 'Derrière. Tout au fond.' },
   { qui: [VOITURIER], texte: 'Livraison ?' },
+  { qui: [TOURISTE], texte: 'La tour Eiffel, c\'est par où ?' },
+  { qui: [TOURISTE], texte: 'Et l\'obélisque, c\'est où ?' },
 ];
 
 /** Ce qu'il fait une fois relevé, et après un câlin (phrase -1 : rien à dire). Dans l'ordre des personnages (postes.ts) ; sans ligne ici : APRES_ORDINAIRE. */

@@ -128,7 +128,7 @@ Chaque numéro a deux moitiés : la conduite (`shared/`, prouvée par des essais
 |---|---|---|
 | T856a | Socle de conduite : six places partagées entre les personnages, postes, mémoire, gestes et phrases numérotés ; conduite du serveur | fait, à relire |
 | T856b | Socle d'allure : objets, bulle, sons ; allure du serveur | après T856a |
-| T857a, T859a | Conduite du touriste et des boulistes | après T856a |
+| T857a, T859a | Conduite du touriste et des boulistes | fait, à relire |
 | T858a, T860a | Conduite du taxi et du voiturier | après T856a |
 | T857b, T859b | Allure du touriste et des boulistes | après T856b et leur conduite |
 | T858b, T860b | Allure du taxi et du voiturier | après T856b et leur conduite |
@@ -232,6 +232,8 @@ Trouvé en route :
 
 - **B1228** : un poste dans une zone (terrasse de la rue Royale, chaises des Tuileries, quai) : garder les six places éveillées quand la foule de la place dort (`fouleDort`), et un chemin de retour pour qui y est projeté.
 - **B1229** : deux essais dépendent du rang du promeneur choisi, déjà avant T856a : `camion-sortie` (« sans danser », rang 15 : 66 s) et `t413` (« qui cale passe la main » : 3 coups pour six départs sur huit).
+- **B1232** : le cochonnet et les boules ne sont poussés ni par les pigeons ni par les joueurs des autres téléphones.
+- **B1233** : les passants traversent l'allée des boulistes (0 à 4 incidents en 10 min sans le joueur, 5 graines) : à l'œil, décider s'ils doivent la contourner.
 
 ## 7. Sources sur Paris
 
