@@ -7,7 +7,7 @@
    "x": 2241,
    "y": -292,
    "rang": 1,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
     "longue façade de pierre",
     "haut comble d'ardoise (supposé)",
@@ -18,7 +18,8 @@
     "docs/details-notredame.md"
    ],
    "tache": "T826",
-   "cout": "2 k triangles"
+   "cout": "2 k triangles",
+   "piece": "tools/lieux/commun/facade_parvis.py"
   },
   {
    "osm": "w201611261",
@@ -104,18 +105,19 @@
    "x": 2348,
    "y": -195,
    "rang": 1,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
     "pierre claire à refends",
     "grandes arcades grillées",
-    "six niveaux"
+    "deux tours et une entrée basse à sept arcades"
    ],
    "sources": [
     "relevé OpenStreetMap",
     "docs/details-notredame.md"
    ],
    "tache": "T826",
-   "cout": "3 k triangles"
+   "cout": "3 k triangles",
+   "piece": "tools/lieux/commun/facade_parvis.py"
   },
   {
    "osm": "n13611512808",

@@ -24,24 +24,23 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T821 | Louvre to Notre-Dame (owner, 29 Dec: "mapper depuis le Louvre jusqu'à l'église Notre-Dame de Paris"): five chained places, by car along the quay, on foot from the cour Carrée. One PR per place, west to east | doing | orchestrator | Rows `rue:` below. Notre-Dame is 2,490 m from the obelisk (limit 3,500); `ZONES_PROTO` 16 needed, so closed online until the server is redeployed by hand ; raccord : `galerie-mur` à couper (arts rétrécie), porte et `carrefour` de `colonnade` à poser |
-| T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | étapes 1 à 4 faites (volumes, façades, pont et statue, arbres et vie), hors jeu ; square non praticable (option B, owner, 29 Dec) ; restent 58 devantures et les raccords : `details-pontneuf.md` |
+| T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | étapes 1 à 4 faites (volumes, façades, pont et statue, arbres et vie), hors jeu ; square non praticable (option B, owner, 29 Dec) ; eau refaite côté client (`lumiere.md`) ; restent 58 devantures et les raccords : `details-pontneuf.md` |
+| T826 | `notredame`: parvis, cathédrale | review | builder | étapes 1-4 faites, v6, `horsJeu` ; reste arbres, vraies boutiques, raccord |
 | T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | étapes 1 et 2 (façades) faites, hors jeu ; reste Sainte-Chapelle, boutiques, raccord |
 | T823 | `colonnade`: survey and draft (Colonnade, place du Louvre) | review | builder | hors jeu ; étapes 1 à 6 faites (volumes, Colonnade, église, arbres, horizon, arcs-boutants et pelouses), v8 à 74 % des octets, 94 % des textures ; reste les autres boutiques, raccord ; temps par image non mesuré |
 | T822 | `arts`: quai François-Mitterrand, pont des Arts | review | builder | étapes 1 à 4 (arbres, vie) faites, hors jeu ; reste : raccord ; état : `details-arts.md` |
-| T826 | `notredame`: survey and draft (parvis et cathédrale) | review | builder | étapes 1 à 3 (sol, cathédrale, bord sud) faites, v5, `horsJeu` ; reste façades des masses, arbres, boutiques, raccord |
 | T856–T860 | **Cinq piétons mémorables** (propriétaire, 29 déc. : « Lance les cinq ») ; état, ordre, réserve B1228–B1239 : `docs/personnages-memorables.md` | doing | | |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
-| T701–T703, T777–T780, B961 | Champs-Élysées, `fayette`, intérieurs partagés : fusionnés, à relire | review | builder | Texte entier : `PLAN-archive.md` |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
-| T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite, dans l'ordre : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
-| T840 | Intérieur partagé : chaussures | review | builder-interieur | Métier `chaussures`, 56 pièces, seize modèles à vraie ouverture, semelle, talon, lacets ou bride ; deux ambiances (bottier, baskets). Au plus 4 482 triangles dedans (démonstrations de 4,5 et 11 m), 2,56 Mio, 236 440 octets. Vu au banc, à l'ombre seulement. `devantures-hd.md`, « Les chaussures ». |
-| T850 | Corriger les quatre intérieurs partagés après la relecture à froid | review | builder-interieur | Sonde sans navigateur (`banc_metier.py --sonde`) : pièces qui se traversent, pied enfoncé, siège dos à sa table ; les démonstrations doivent la passer (`t776`). Café, vêtements, bijoux en v2 : chaises face aux tables, tabouret, plante, cabine accessible, chapeau hors du vase, linge lilas et rose, montre sur son socle, `colonne-claire`. Démonstrations du restaurant desserrées. Boulangerie, restaurant, beauté : paquets inchangés. Usage : `devantures-hd.md` |
+| T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
+| B1230 | Sonde des intérieurs partagés, suites de la relecture | review | builder-interieur | Fusionné. Texte entier : `PLAN-archive.md` |
+| B1231 | Poses intérieures de `vignon` et `amsterdam` | review | builder-devanture | Fusionné (v18, v17) ; iPhone non vérifié. Texte entier : `PLAN-archive.md` |
 
 ## Rues en cours
 
@@ -68,6 +67,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 
 | ID | Idea |
 |---|---|
+| B1178 | (T702) The Grand Prix board restarted empty: the track went from 3,831 to 3,827 m, so its name changed (`shared/records.ts`). Old times stay stored, not shown. The online server still lists `gp-3831-2741` only (29 Dec): new laps stay queued on the phone until it is redeployed. Owner (29 Dec): he will redeploy the server himself, later. |
 | B1157 | (T703) Rond-Point: background buildings (front near y -118) stand over the real gardens and hide the Grand Palais court and Palais d'Antin; open them, then give Antin its relief |
 | B1110 | `#recharge` (index.html) gives the whole page 60 s: a slow but live network can never reload; count time without bytes, as T754 did for jumps |
 | B1094 | `t715` (sign contrast) reads `LISTE` only, not the `LIGNES` of `numeros/*.py` (T747) |
@@ -327,5 +327,9 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1156 | (T702) `georgev` seen from the Étoile (`repli-*`): add lamps and car silhouettes (`silhouettes`) | todo |
 | B1159 | (T702) Étoile: low arcaded building with a flat brown roof panel seen from (-2035; -34) heading 341°, left of the hôtel | todo |
 | B1221 | (T822) quais de `galerie`, `quai` sans joints (`aLocal`) | todo |
+| B1296 | (T824) neighbouring river sheets overlap, banks differ: flicker? | todo |
 | B1294 | (T823) `colonnade`: the car-park ramp in the square and its black railing (1.3 m) are not drawn | todo |
 | B1227 | (T823) `colonnade`: isolated bright, red or cyan pixels on façades at 2x, already in v3 (15 and 39 pixels in two views, 12 and 1 in v4); not cracks (a backing wall changed nothing), cause not found | todo |
+| B1288 | (T826) `caches.py`: relever un modèle ajouré | todo |
+| B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
+| B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |

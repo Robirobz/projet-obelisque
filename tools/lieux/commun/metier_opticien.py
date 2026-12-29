@@ -311,6 +311,8 @@ VUE, SOLEIL = [n for n in PIECES if n.startswith('vue-')], [n for n in PIECES if
 
 
 # la boutique modèle, 8,4 m : toutes les pièces y sont, c'est là que leur lumière est cuite
+SIEGES = {'chaise-corail': (0, -1), 'chaise-bleue': (0, -1), 'fauteuil': (0, -1)}  # la sonde : de quel côté on s'y assoit, à 0° ; None : sans dossier
+EN_LAIR = ('rampe', 'vue-', 'sol-')  # la sonde : le rail tient au linteau, les lunettes à leur support, trop fin pour elle
 MODELE = [
     ('gradin-clair', 0.7, -0.42, ETAL), ('gradin-velours', 1.65, -0.42, ETAL), *rangee(VUE[:4], 0.42, 0.19, -0.175, ETAL + 0.08), *rangee(VUE[4:8], 1.37, 0.19, -0.175, ETAL + 0.08), *rangee(SOLEIL[:4], 0.42, 0.19, -0.515, ETAL + 0.24), *rangee(SOLEIL[4:], 1.45, 0.2, -0.515, ETAL + 0.24), (VUE[8], 2.0, -0.515, ETAL + 0.24),
     *[('porte-' + n, 2.3 + 0.2 * i, -0.3, ETAL) for i, n in enumerate(('bas', 'moyen', 'haut'))], ('totem-clair', 3.0, -0.4, ETAL), ('totem-bois', 3.3, -0.4, ETAL), ('socle-1', 3.7, -0.4, ETAL), ('socle-2', 4.05, -0.4, ETAL), ('socle-3', 4.4, -0.4, ETAL), ('socle-bois-1', 4.75, -0.4, ETAL), ('socle-bois-2', 5.1, -0.4, ETAL),

@@ -20,8 +20,8 @@ EAU, QUAI = FQ.EAU, FQ.BAS_QUAI
 PIERRE, PALE, SOMBRE, PAVE_BAS, MOUILLE = FQ.PIERRE, FQ.PALE, FQ.SOMBRE, (158, 149, 131), (112, 112, 92)
 BRONZE, ACIER, SOUS, ARDOISE, BAIE = (74, 72, 62), (104, 108, 104), (70, 66, 58), (116, 122, 130), (106, 104, 98)
 HAUT = 1.14
-# T824 : l'eau. `t38-seine` est réglée pour la Concorde : passé x = 110 elle verdit vers l'olive, sa houle s'éteint avec la distance et, au ras, elle renvoie une berge olive ; vue d'un parapet
-# à 8 m c'était un pré. `eau-bassin`, déjà liée par la place, renvoie le ciel et sa houle bouge : même programme, une couleur à elle. `HOULE` : mètres pour une unité de texture (trois vagues).
+# T824 : l'eau. Le jeu dessine `z-seine` avec la Seine de la place (`eauDuLieu`, client/src/zones/zones.ts) ; la base et la couleur écrites ici ne se voient plus et restent pour que les
+# paquets se rebâtissent à l'octet près. `HOULE` : mètres pour une unité de texture.
 SEINE, HOULE = (54, 72, 66), 30.0
 
 hasard = lambda x, y: (math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1

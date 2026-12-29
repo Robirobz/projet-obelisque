@@ -35,7 +35,7 @@ Choix par défaut de l'orchestrateur, non décisions du propriétaire : ne pas d
 ## État après l'étape 1 (29 déc., paquet v3)
 - **Dessiné** : la Seine, quais et parapets, les deux bras avec arches, avant-becs, voûtes et vingt demi-lunes où l'on entre (`commun/pont_pierre.py`), le terre-plein, la statue en volume sur son socle dans sa grille (`commun/cavalier.py`), les deux escaliers et le square en contrebas (ni bancs ni arbres), la place Dauphine sablée, ses maisons et leurs combles en volumes percés de baies plates, l'horizon.
 - **Praticable** : le quai, les deux bras (le petit jusqu'à y -302), le terre-plein, la place et sa rue d'entrée, en 52 boîtes. Le parapet arrête au-dessus du square, des escaliers et de l'eau ; la grille arrête devant la statue (`t824`).
-- **Eau** : `z-seine` (`docs/lieux/fiche.md`, « Fleuve »), pas `t38-seine`, qui verdit passé x 110.
+- **Eau** : `z-seine`, dessinée par le jeu avec la Seine de la place (`docs/lieux/fiche.md`, « L'eau »).
 - **Budget (v3)** : 31 822 triangles au pire, 16 appels, 4,3 Mio de textures.
 - **Faible à l'image** : quai nu et bout de l'île vide, repris à l'étape 4.
 - **Reste** : vraies devantures (58 clefs, ci-dessous), les deux raccords. Au raccord : l'horizon double celui d'`arts` (Louvre, Institut) ; la passerelle des Arts n'est pas dessinée d'ici ; la porte est s'écrit dans la fiche d'`orfevres`.
