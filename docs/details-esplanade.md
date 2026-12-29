@@ -11,28 +11,35 @@ Deuxième des trois lieux de la Concorde aux Invalides, derrière `bourbon`. Rep
 
 - Esplanade : 487 m sur 275 m (web) ; façade Fabert v −136, façade Constantine v +135 (OSM).
 - Pelouses : six parterres (web), de chaque côté de l'axe, v ±15 à 65 ; bandes u 59–189, 210–317, 327–482 ; la suivante (504–644) est à `invalides` (OSM). Bordure de pierre basse et allée de gravier (photo).
-- Avenue du Maréchal-Gallieni : |v| < 11 environ, chaussée et deux trottoirs, lampadaires en bordure (OSM, photo). Rue Saint-Dominique à u ≈ 200, rue de Grenelle à u ≈ 325, quai u −10 à 0, rond-point du Bleuet u ≈ 472 (OSM). Douves des Invalides dès u ≈ 505.
+- Avenue du Maréchal-Gallieni : |v| < 11 environ, chaussée et deux trottoirs, lampadaires en bordure (OSM, photo). Rue de l'Université à u ≈ 199, rue Saint-Dominique (en biais) à u ≈ 322, rue de Grenelle à u ≈ 494, quai u −10 à 0, rond-point du Bleuet u ≈ 472 (OSM). Douves des Invalides dès u ≈ 505.
 - Mails de tilleuls argentés (web) : quinconces |v| 65–120 sur u 200–480, et v −185 à −135, 150 à 185 (OSM). Sol stabilisé clair, pétanque (photo). 1203 arbres OSM et 1061 Ville dans le relevé ; hauteur des troncs sous la couronne environ 3 m (photo, estime).
 - Aérogare des Invalides : u 31–127, v 86–111, égout 12 m, plus une aile v 83–87 (7 m) (OSM, BD TOPO). Corps bas en pierre claire, hautes baies en plein cintre, pavillon à grand arc et horloge, balustrade (photo). Perrons et murets devant ; graffitis et enseigne de compagnie : à ne pas reproduire.
 - Ailes ouest : u 48–76 (v −114 à −67) et u 92–107 (v −112 à −71) (OSM). Bloc du ministère : u 52–188, v 136–231, égout 11 m (OSM).
 - Fabert : égouts 16 à 26 m ; Constantine : 13,5 à 21,5 m (BD TOPO). Fabert : haussmannien en pierre claire, balcons de fer noir, stores, persiennes gris clair, terrasses à jardinières (photo).
 - Mobilier relevé : 208 lampadaires, 18 bancs, 2 bassins, 67 kiosques (ponctuels, non vérifiés). Lampadaires de fonte sombre à lanterne, environ 5 à 6 m (photo, estime).
-- Tranchée : murs rouges relevés v −65 à −45, u 0–200 (nature non vérifiée).
+- « Tranchée » : la tranchée de la gare (1897–1900) est couverte depuis 1937, entièrement depuis les années 1970 (web, Wikipédia « Gare des Invalides ») ; il reste un volume sous dalle entre Fabert et l'aérogare, desservi par deux descentes depuis la rue Fabert, u ≈ 86 et 117, pente 16 %, murets de béton clair, bouche sombre (DRIEAT, dossier F01122P0189, 2022). Largeurs, profondeur et hauteur des murets : estime.
+- Bleuet : îlot ovale centré à u ≈ 472, environ 47 × 31 m, pelouse 37 × 21 m (OSM).
 
 ## Teintes (médianes de pixels, photo)
 
 Pelouse au soleil `#627d1c` (plus sombre, 2011 : `#3f5e10`) ; pierre de l'aérogare `#c0b997` ; chaussée par temps gris `#676a5e`. Gravier beige clair, toits de zinc gris, ors du pont : estime.
 
-## Ce que le brouillon fait (et ne fait pas)
+## Dessiné à l'étape 1 (T785, paquet v2)
 
-- Bâti OSM en volumes, barrières espacées de 5,8 m, arbres Ville un tous les 6,9 m au plus (budget). Aire découpée autour de l'aérogare et des ailes ouest : ces zones ne sont pas praticables.
-- Non dessiné : façades, pont, statues, mobilier fin, pelouses texturées (T785).
+Dans le code, x = −v (positif vers l'ouest, côté Fabert). Tout est dans `tools/lieux/commun/esplanade.py` et le `style` de la fiche.
+
+- **Sol** : six parterres et l'ovale du Bleuet, bordure de pierre de 27 cm ; allées de gravier, mails en terre stabilisée, parvis dallé, avenue en enrobé, rues traversantes. Sous les bâtiments et derrière les fronts la feuille est à plat : 127 Ko de moins avec un grain plus doux.
+- **Volumes** : aérogare (corps 9,9 m, pavillons 11,1 m, garde-corps plein de 0,9 m), ses marches, ailes ouest et petit bâtiment voisin, ministère à comble, les deux descentes creusées, pavillon bas du quai recoupé à u = 2 (le quai de `bourbon` le recouvre jusqu'à u ≈ 1,5). `elaguer` (T442) retire les toits hauts : d'en haut, l'aérogare paraîtrait ouverte.
+- **Axe** : plus de façade qui ferme les deux bouts (`sans_bout`). **Au sud**, le dôme doré du lointain est centré et lisible depuis l'avenue, net depuis le Bleuet, entre les deux pavillons d'entrée en volumes de 5 m. **Au nord**, on ne voit qu'une masse basse et pâle : ni l'arche ni les pylônes du pont Alexandre III (B1185).
+- **Triangles** (feuille de route des coupes) : au départ, mobilier 48 % et arbres 40 %. Lampadaires et bancs retirés jusqu'à l'étape 4, barrières à travées larges d'une seule face, un arbre par 6,9 m au plus.
+- **Limites** : l'aérogare est une pierre nue, sans baies ; le pavillon du quai une petite boîte ; deux rampes de service de parking (Constantine u 351–389, Fabert u 365–408) et les murets de bord de dalle (|v| ≈ 45, u 50–145) ne sont pas dessinés ; à la sortie, sol plat et bande pâle au-delà de la barrière (`invalides`) ; à la porte, les couronnes des arbres de `bourbon` pendent très bas.
+- **Attend** : étape 2, façades (baies de l'aérogare, rez-de-chaussée du quai, Constantine sans photo) ; 3, édifices notables ; 4, arbres et mobilier de rue (lampadaires, bancs). Marge du lieu : 24 appels et 17,6 Mio, contre 24 et 18 demandés.
+- Essai : `client/test/t785-volumes.test.mjs` (6, dont 5 rougissent sur le paquet v1).
 
 ## Raccord (T788)
 
 - Porte vers `bourbon` (bout du quai de `bourbon` v3) : (−264,7 ; −451,3), normale (−0,885 ; −0,466). Sortie vers `invalides` (−205 ; −965) : dégagée, non ouverte.
 - Il faudra rebâtir `bourbon` avec la porte de l'enfant. Son pan `murs-dos` à x = −299,7 (y −520 à −338) traverse le passage : `remplace` masque tout `zone-bourbon-bourbon-murs-dos` (effet à l'écran non vérifié) ; n'ôter plutôt que ce pan.
-- Le pavillon bas du quai (coin −252,5 ; −460,1) est retiré du brouillon : il débordait dans le quai de `bourbon` (T715). À recouper et remettre.
 - `ZONES_PROTO` à 16 et serveur à redéployer à la main. Porte à 3049 m pour une borne à 3500 m.
 - `--raccord bourbon` (v3) : POSSIBLE ; marges du parent 47 727 tri / 4 000, 21 appels / 6, 1 194 236 octets / 62 000 ; enfant à garder 2 400 tri et 5 appels ; atlas identique.
 

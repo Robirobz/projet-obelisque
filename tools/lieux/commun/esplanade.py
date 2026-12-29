@@ -168,7 +168,7 @@ class Esplanade(B.Brouillon):
             elif k == 'ministere': self.masse(c, 0, 14.2, 'mansard', 3.2, True, (5.4,))
             elif k == 'pavillon': q = net(couper(c, 1, QUAI, 1)); self.masse(q, 0, 5.0, socle=True); self.acrotere(q, 5.0, 0.6)
             elif k: self.masse(c, 0, k, socle=True); self.acrotere(c, k, 0.5)
-        self.masse(ANNEXE, 0, 7.0, socle=True); self.acrotere(ANNEXE, 7.0, 0.5); self.solide(-73.0, 126.3, 6.6, 3.6, 'zone-pavillon', 7.0)
+        self.masse(ANNEXE, 0, 7.0, socle=True); self.acrotere(ANNEXE, 7.0, 0.5); self.solide(-73.0, 124.7, 6.6, 2.0, 'zone-pavillon', 7.0); self.solide(-73.85, 128.2, 5.75, 1.7, 'zone-pavillon', 7.0)
         for y, e in RAMPES: self.rampe(y, e)
         super().immeubles_pierre()
 
