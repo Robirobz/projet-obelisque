@@ -9756,3 +9756,11 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Corrigé, bijoux : pampilles de `buste-rubis` et saphirs de `boucles` détachés de leur chaîne. Vêtements : jours entre les plis et aux coins du linge des trois `etagere-*`, dessous manquant des tablettes hautes ; sur `portant-enfant` et `portant-couleurs`, la manche du vêtement de face dans son voisin, et la jupe d'enfant à travers le haut.
 - Paquets recuits en v1 (jamais publiés) : bijoux 290 372 octets, vêtements 370 396. Démonstrations dans les bornes.
 - Vu, non corrigé : `tennis` et `souliers` sans ouverture ; une pièce tournée de 180° sur une façade à l'ombre sort orangée.
+
+## T842 : intérieur partagé des halls d'hôtel (29 déc.)
+
+- `metier_hotel.py` : 32 pièces, 7 389 triangles en tout, deux styles de salle dans un atlas de 704 × 640 (2,43 Mio). Aucune adresse, donc aucune image à plat à refaire. Dans l'axe de la porte : l'escalier peint en perspective, ou l'ascenseur.
+- Premier jet à 6 220 triangles dedans pour 10,8 m. Ramené à 4 410 : profils jamais vus sous le guéridon et le lustre, côtés en trop, puis moins de meubles (palmier, une bergère et une lampe retirés de la démonstration).
+- `salle` tournait sans fin quand un tour de mur tombait à 1e-16 près sur la fin du papier peint : corrigé, le reste nul passe à la reprise suivante.
+- Vu de près, corrigé : jour entre le plateau de la table basse et son chant, veine rayonnante du marbre (`disque`, en lames parallèles), arceaux du chariot anguleux, fleurs des rameaux toutes carrées, tableaux de côté cachés derrière le mur (il est à 6 cm du bord).
+- Sonde de T850 passée : rien ne se traverse, sièges tournés vers leur table, dans les deux démonstrations et la boutique modèle. Pièces `-soleil` pas vues sur une façade au soleil.
