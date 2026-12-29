@@ -9971,6 +9971,17 @@ Depuis le socle des huit (T865), les essais qui montent la boucle avec un monde 
 
 - Cycliste : casque blanc à fentes, gilet jaune fluo à bandes grises, pinces à pantalon, vélo orangé du parc (`jeu/velo-caractere.ts`). `selle.ts` sait poser le pied à terre et tenir un vélo poussé. PEINTURE : d'abord montrée à droite, la caisse et le guidon cachaient la main ; elle est passée à gauche, tronc penché.
 - Agent : képi blanc à bandeau, tunique bleu nuit, baudrier, gants et avant-bras blancs, bâton, sifflet, carnet. Tout en bleu, il se perdait dans les arbres à 15 m. Aucun insigne, mot ni drapeau.
-- Coût mesuré : maillage commun 6 852 -> 8 984 triangles (cycliste 660, agent 1 472, ramené de 2 356), toujours 1 appel ; vélo 1 appel et 760 triangles en vue, 0 hors de vue ; page 4 733 933 -> 4 745 493 octets, 2 407 356 -> 2 411 872 compressée (parent ae55c423).
+- Coût mesuré : maillage commun 6 852 -> 8 984 triangles, 12 078 avec les deux de T870b et T872b (cycliste 660, agent 1 472, ramené de 2 356), toujours 1 appel ; vélo 1 appel et 760 triangles en vue, 0 hors de vue ; page 4 733 933 -> 4 745 493 octets, 2 407 356 -> 2 411 872 compressée (parent ae55c423).
 - Regardé en rendu logiciel avec le paquet des personnes : gestes à 3 m et à 12 m, vraie conduite à la caméra du jeu, jour et nuit. L'essai rougit quand on retire le pied à terre, la main sur le vélo poussé ou le bras qui lâche le guidon (un à un).
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone, écoute de la sonnette et du sifflet.
+## T870b, T872b : l'allure de l'influenceur et de la dame aux pigeons (29 déc.)
+
+- Influenceur : veste crème ouverte, maillot noir, chapeau sombre à large bord, lunettes de soleil ; trépied à anneau lumineux et téléphone allumé, sans marque. Dame : manteau, col et chapeau prune, ruban, plume, perles, gants blancs, sac de papier.
+- **Défaut de conduite prouvé et corrigé** : il poussait le trépied à 0,87 m, hors de portée du bras. Il s'en approche d'abord (`aPortee`, 0,8 m au plus). Essai rouge avec l'ancienne conduite (0,869 pour une borne de 0,85). À 0,8 m, le buste se penche pour que le doigt touche.
+- Volée qui suit : chaque oiseau a sa place et sa course (`trotte`, `densite.ts`). Avant, la volée était posée d'un bloc sur le joueur. L'essai a trouvé un oiseau à 0,20 m du joueur en marche : tenu à 0,65 m au moins.
+- Trépied reposé : il partait du point où l'influenceur l'avait pris, saut de 0,62 m en une image trouvé par l'essai ; il part maintenant de sa main.
+- Mains entre deux gestes : moins de 8 cm par image à 60 images/s, 4,5 cm à 120. Rôle perdu d'un coup : 9,2 cm, la main tombe du chapeau (n'arrive pas en vue).
+- 1 310 et 1 784 triangles pour 1 000 visés, aucun appel de plus dans le maillage commun. Page : +15 787 octets, +6 261 compressés (parent 4 733 933).
+- Trouvé en mesurant : le maillage commun partait en entier dès qu'un personnage était à moins de 90 m, même dans le dos. Il ne part plus que si l'un d'eux, ou son poste, est dans le champ (obélisque, quatre directions sur huit : un appel et 9 946 triangles de moins).
+- Vus en émulation, avec le paquet : chaque geste posé à 3 m et à 12 m, et la conduite réelle à la caméra du jeu, de jour et de nuit, volée comprise.
+- Pas fait : temps d'image, essais de rendu, vitest entier, iPhone, écoute du papier et du déclencheur.

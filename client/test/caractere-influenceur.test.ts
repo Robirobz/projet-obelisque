@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { V_PIED } from '@shared/comportements/caracteres/etat';
 import { INFLUENCEUR, POSTES } from '@shared/comportements/caracteres/postes';
-import { COURT, MARCHE, PIED, RENTRE, RESTE, SUIT, SUIT_ECART, SUIT_MAX, VERIFIE, DEPART, FIN } from '@shared/comportements/caracteres/influenceur';
+import { COURT, MARCHE, PIED, PORTEE, RENTRE, RESTE, SUIT, SUIT_ECART, SUIT_MAX, VERIFIE, DEPART, FIN } from '@shared/comportements/caracteres/influenceur';
 import { G } from '@shared/comportements/caracteres/textes';
 import { staticGap, STATICS } from '@shared/world';
 import { banc } from './banc-caracteres';
@@ -42,6 +42,19 @@ describe('la même photo, encore', () => {
     const x = b.c.ax; passe(b); b.run(14);
     expect(b.textes()).toEqual(['On la refait.', 'Encore une.']); expect(b.gestes).toContain(G.TREPIED); expect(Math.abs(b.c.ax - x)).toBeGreaterThan(0.2); libre(b);
     expect(b.gestes).toContain(G.NATUREL);
+  });
+  it('il ne touche au trépied qu\'à portée de bras : le pousser, le prendre, le reposer', () => {
+    const b = neuf(); let pousse = 0, pris = 0, rendu = 0, cas = 0; const d = (x: number, y: number): number => Math.hypot(b.p.st.x - x, b.p.st.y - y);
+    let ax = PIED.x, ay = PIED.y; const suis = (): void => {
+      if (b.c.geste === G.TREPIED) { pousse++; expect(d(b.c.ax, b.c.ay)).toBeLessThan(PORTEE + 0.05); }
+      if (b.c.cas && !cas) { pris++; expect(d(ax, ay)).toBeLessThan(PORTEE + 0.05); }
+      if (!b.c.cas && cas) { rendu++; expect(d(b.c.ax, b.c.ay)).toBeLessThan(PORTEE + 0.05); }
+      cas = b.c.cas; ax = b.c.ax; ay = b.c.ay;
+    };
+    passe(b); b.run(8); passe(b); b.run(14, suis); b.attend(() => b.c.e === MARCHE && b.c.te > 0.5, 40);
+    b.e.x = (b.c.ax + b.p.st.x) / 2; b.e.y = (b.c.ay + b.p.st.y) / 2; b.attend(() => b.c.geste === G.RESTEZ, 8); b.run(0.5);
+    ax = b.c.ax; ay = b.c.ay; b.run(60, () => { b.e.x = Math.max(-8, b.e.x - 1.4 / 60); suis(); });
+    expect(pousse).toBeGreaterThan(30); expect(pris).toBe(1); expect(rendu).toBe(1);
   });
 });
 /** La troisième fois, vous restez dans le champ. */
