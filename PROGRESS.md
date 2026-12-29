@@ -9735,3 +9735,21 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - **Mur de fond** (`facades.fonds`) : 6,5 m de sol peint ressortaient en mouchetures devant les travées ; ôtés derrière les murs pleins (`mailler_sol`).
 - **Coût** : v2, 29 697 triangles, 19 appels, octets 50 %, textures 15,7 Mio ; v3, 35 616 triangles, 18 appels, octets 58 % (1 225 612), textures 16,8 Mio (70 %). Relevé des faces cachées : 1 648 triangles ôtés sur 33 036.
 - **Faible à l'image** : portails et contreforts plats en plein soleil, fenêtres noires, traits d'est en ouest flous au sol, bord sud en potelets nus, rue du Cloître générique. Temps d'image, iPhone, suites de rendu et vitest entier : pas mesurés.
+## T823 : `colonnade`, étape 1, volumes, lumière et sol (29 décembre)
+
+- Constructeur `commun/colonnade.py` sur `Brouillon` : faces rangées en trois lumières (soleil, ombre, creux) d'après le soleil du lieu et les ombres portées ; façade est entièrement à l'ombre l'après-midi, d'où des gains chauds. Un dessus de pierre à l'ombre prend la normale du mur : sinon il vire au bleu du ciel.
+- Fossé : `sol_perce` et les dalles percés par les deux polygones du relevé, murs, fond et parapet. Le parapet arrête, l'aire le frôle à moins de 1,2 m (`marche-mur-invisible`, 205 cases au premier essai, 0 à la fin).
+- Bordures de granit dessinées en maillage : à 20 cm par point, la feuille du sol les noyait.
+- Avant, après (`lieu.mjs`) : octets 846 380 puis 884 476 ; triangles 17 817 puis 20 110 ; appels 16 puis 19 ; textures 16,8 puis 16,9 Mio (488 rangs de façades vides ôtés). Temps par image non mesuré, iPhone non vérifié.
+
+- `t715-murs` : l'aire agrandie touche une maison d'`arts` v2 (44 points). `arts` rebâti ici l'ôte (essayé, 3/3 sans le cas, paquet non gardé : autre agent) ; cas connu en attendant.
+
+## T822 : `arts`, étape 1, volumes, lumière et sol (29 décembre)
+
+- `commun/fleuve.py` (nouveau) et des crochets dans `brouillon.py`, actifs seulement avec `style.fleuve`. Preuve : `colonnade` et `pontneuf` rebâtis avec l'ancien puis le nouveau `brouillon.py`, mêmes octets ; `orfevres` rebâti, identique au dépôt. Aucun lieu en jeu n'a été rebâti (relevés bruts absents).
+- Rebâtis aujourd'hui, les paquets de `colonnade` et `pontneuf` diffèrent du dépôt : `chez_voisin` lit l'aire des voisins. Pour `colonnade`, c'est la nouvelle aire d'`arts` (avec l'ancienne fiche d'`arts`, octets du dépôt) ; pour `pontneuf`, l'écart existe déjà sans `arts`. Paquets non gardés : autres agents.
+- La pierre `t111-quai` ne trace ses joints que si le maillage porte `aLocal` : `arts` le porte (admis dans `test/lieu/regles.mjs`), pas les quais des lieux en jeu (B1221).
+- 53 000 triangles au premier essai : grilles, lames et murs lointains allégés, mobilier en copies.
+- Avant (v2), après (v3), `lieu.mjs` : octets 976 340 puis 690 044 ; téléchargés 724 480 puis 511 746 ; triangles 19 717 puis 31 909 ; appels 24 puis 21 ; textures 17,5 puis 5,1 Mio. Marge sous le plafond de l'étape (32 000 triangles) : 91.
+- `t715-murs` : cas « arts > colonnade » ôté. Une boîte de l'aire touchait `galerie-mur` de 2 points : reculée à 5 m.
+- Temps par image non mesuré, iPhone non vérifié.

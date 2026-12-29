@@ -86,6 +86,8 @@ class Brouillon:
     FEUILLE = SL.FeuilleLieu
 
     FERMETURE_LEGERE = False
+    # T822 : les bords de Seine (`style.fleuve`), posés par `rendre`
+    FL = None
 
     def __init__(self, nom, fiche, d):
         self.nom, self.fiche, self.d = nom, fiche, d
@@ -142,6 +144,7 @@ class Brouillon:
     def ok(self, x, y, ray, m=None, bord=0.4):
         """Place libre : dans le cadre, hors des immeubles, de la chaussée, de l'eau et de ce qui est déjà posé."""
         p = self.p
+        if self.FL and not self.FL.libre(x, y): return False      # T822 : passé le parapet, c'est la Seine
         if isinstance(self.st.get('repli'), dict) and (x - self.porte[0]) * self.porte[2] + (y - self.porte[1]) * self.porte[3] < 0: return False     # T402 : avant la porte, le mobilier est celui du parent
         if not p.ici(x, y, bord) or any((x - a) ** 2 + (y - b) ** 2 < (ray + c) ** 2 for a, b, c in self.pris): return False
         for dx, dy in ((0, 0), (ray, 0), (-ray, 0), (0, ray), (0, -ray)):
@@ -681,8 +684,8 @@ class Brouillon:
         if self.rl:                                                               # deux moitiés, chacune sur sa colonne de la feuille repliée
             Y = p.Y[:, None] < Fe.pli
             for Fe.cote, a, b, m in ((0, y0, Fe.pli, Y), (1, Fe.pli, y1, ~Y)):
-                sol_perce(sol, Fe.uv, [x0, x1], [(a, b)], [])
-                for ext, trous in p.contours(~p.chaussee & m, 0.4, 6.0): SL.dalles(sol, Fe, [PLN.ponter(ext, trous)], oreilles)
+                self.FL.nappe(sol, Fe.uv, a, b) if self.FL else sol_perce(sol, Fe.uv, [x0, x1], [(a, b)], [])
+                for ext, trous in self.FL.dalles(~p.chaussee & m) if self.FL else p.contours(~p.chaussee & m, 0.4, 6.0): SL.dalles(sol, Fe, [PLN.ponter(ext, trous)], oreilles)
             Fe.cote = None
         else:
             sol_perce(sol, Fe.uv, [x0, x1], list(zip(bornes, bornes[1:])), eaux)
@@ -697,7 +700,7 @@ class Brouillon:
 
     # --------------------------------------------------------------- voirie : bordures, passages, axes
     def voirie(self):
-        p = self.p; self.dalle = p.contours(~p.chaussee, 0.4, 6.0) if p.chaussee.any() else []; self.aretes, self.traits = [], []
+        p = self.p; self.dalle = self.FL.dalles(~p.chaussee) if self.FL else p.contours(~p.chaussee, 0.4, 6.0) if p.chaussee.any() else []; self.aretes, self.traits = [], []
         for ext, trous in self.dalle:
             for c in [ext, *trous]:
                 for a, b in zip(c, c[1:] + c[:1]):
@@ -1034,12 +1037,12 @@ class Brouillon:
         porte = lambda x, y: self.rl and abs((x - self.porte[0]) * self.porte[2] + (y - self.porte[1]) * self.porte[3]) < 4.5 or self.passe(x, y) or any(abs(b) < 9 and abs(a) < 18 for v in self.voisins() if v.get('front_ici') for a, b in [self._porte_de(v['nom']).lieu(*self.rl.jeu(x, y))])      # T455 : ou le front que ce voisin dessine jusqu'à la porte
         ouverte = lambda x, y: any(a < x < c and b < y < e for a, b, c, e in self.st.get('sans_fermeture', []))      # T625 : la porte d'un enfant au bout d'un bras de l'aire, que sa barrière ferme
         loin = lambda x, y: self.rl or p.profondeur(x, y) > 6
-        mure = lambda x, y: any(dist((x, y), m[:2], m[2:4]) < (self.st.get('mure', 0.8) if self.rl else 0.75 if self.fronts else 0.5) for m in self.murs_sol) or any(u - 0.85 <= x <= w + 0.85 and v - 0.85 <= y <= z + 0.85 for u, v, w, z in p.hub)
+        mure = lambda x, y: any(dist((x, y), m[:2], m[2:4]) < (self.st.get('mure', 0.8) if self.rl else 0.75 if self.fronts else 0.5) for m in [*self.murs_sol, *(self.FL.bords if self.FL else ())]) or any(u - 0.85 <= x <= w + 0.85 and v - 0.85 <= y <= z + 0.85 for u, v, w, z in p.hub)
         for a, b in zip(c, c[1:] + c[:1]):
             L = math.dist(a, b); n = ((b[1] - a[1]) / L, -(b[0] - a[0]) / L); m = max(1, int(L / 0.25)); deb = der = None
             for i in range(m + 1):
                 q = (a[0] + (b[0] - a[0]) * (i + 0.5) / m, a[1] + (b[1] - a[1]) * (i + 0.5) / m); o = (q[0] + n[0] * 0.5, q[1] + n[1] * 0.5)
-                v = i < m and not dans(*o) and not mure(*q) and loin(*o) and not porte(*o) and not ouverte(*o) and not any(math.dist(o, k) < 0.9 for k in self.barres)
+                v = i < m and not dans(*o) and not mure(*q) and not (self.FL and self.FL.passe_mur(*q)) and loin(*o) and not porte(*o) and not ouverte(*o) and not any(math.dist(o, k) < 0.9 for k in self.barres)
                 if v and deb is None: deb = q
                 if not v and deb is not None:
                     if math.dist(deb, der) > 0.4:
@@ -1094,13 +1097,19 @@ class Brouillon:
         if self.BO and 'fronts_large' in self.st: self.BO.axe_max = self.st['fronts_large'] + 4      # T616 : sur une avenue, les fronts sont à plus de 32 m de l'axe      # T616 : glaces plus hautes sous un rez-de-chaussée haut
         self.BE = BE.Est(ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4), self.O, self.st['commerces_est'], self.EM) if 'commerces_est' in self.st else None; self.commerces = [b for b in (self.BO, self.BE) if b]      # T569
         self.EA = Bassins(self.T if self.jeu == 'parc' else self.F, self.solide)
-        self.faire_aire(); self.voirie()
+        self.faire_aire()
+        if 'fleuve' in self.st:                                                    # T822 : bords de Seine écrits dans la fiche (fleuve.py) ; ses volumes nus tiennent lieu de maisons
+            import fleuve
+            self.FL = fleuve.Fleuve(self, self.st['fleuve']); self.BO = None; self.commerces = []; self.fronts, self.G_ = {}, []
+        self.voirie()
+        if self.FL: self.FL.batir()
         if 'profil' in self.st:                                                    # T651 : files, piste et couloir à la place des tirets de l'axe
             self.profil = PR.Profil(self.p, self.st['profil'], self.passages); self.traits = [t for t in self.traits if t[3] or not self.profil.dans(*t[0])]
         if self.st.get('repli') == 'madeleine':
             import zones_royale_eglise as G                                        # T383 : l'église porte aussi son ombre sur le bout de la rue
             G.occulteurs(self.O)
-        if self.jeu == 'pierre': self.immeubles_pierre()
+        if self.FL: pass
+        elif self.jeu == 'pierre': self.immeubles_pierre()
         else: self.immeubles_parc()
         self.arbres(); self.clore()
         if self.st.get('couvert'): self.grilles()
@@ -1109,7 +1118,7 @@ class Brouillon:
         self.traits += [((x, y0), (x, y1), 2.0, True) for x, y0, y1 in self.st.get('passages_axe', [])]   # T383 : le long de la rue, vers un refuge
         if self.profil: self.traits += self.profil.traits
         self.peindre_sol(); sol = self.mailler_sol()
-        mailles, textures, mats = SL.rendre_sol(nom, self.Fe, sol, self.aretes, self.traits, [m for m in self.plaques()], self.profil.bordurettes if self.profil else ())
+        mailles, textures, mats = SL.rendre_sol(nom, self.Fe, sol, self.aretes, self.traits, [m for m in self.plaques()], self.profil.bordurettes if self.profil else (), bool(self.st.get('une_page')))
         mats[0]['sel'] = self.st.get('sel', 1)                                     # à changer quand le base64 du paquet écrit par hasard un nom refusé (zones.md)
         if eaux := (self.EA.plans if self.genre == 'jardin' else []):
             n0 = len(self.G.idx)
@@ -1241,7 +1250,8 @@ class Brouillon:
             axe, long = ('x', self.p.x1 - self.p.x0) if self.s['nx'] else ('y', self.p.y1 - self.p.y0); o = self.p.x0 if axe == 'x' else self.p.y0; reste = m; nb = nb or self.st.get('blocs', 3 if long > 300 else 2)
             for i in range(1, nb): a, reste = trancher(reste, axe, o + long * i / nb); mailles.append(dict(nom='%s-%s%d' % (nom, base, i), mat=mat, m=a, **k)) if a.tri() else None
             if reste.tri(): mailles.append(dict(nom='%s-%s%d' % (nom, base, nb), mat=mat, m=reste, **k))
-        if self.jeu == 'pierre': mailles += self.FA.mailles(nom, (self.p.y0 + self.st.get('rangees_jusqu', self.p.y1)) / 2) if self.fronts and self.st.get('blocs') != 1 else self.FA.mailles(nom); textures += self.FA.textures(); mats += self.FA.mats()
+        if self.FL: mailles += self.FL.mailles(nom)
+        elif self.jeu == 'pierre': mailles += self.FA.mailles(nom, (self.p.y0 + self.st.get('rangees_jusqu', self.p.y1)) / 2) if self.fronts and self.st.get('blocs') != 1 else self.FA.mailles(nom); textures += self.FA.textures(); mats += self.FA.mats()
         else:
             couper(self.T, 'pierre', 'vcFlatP'); couper(self.G, 'feuillage', 'z-ajoure')
             textures.append(dict(nom='atlas', l=1024, h=FE.H_AT, c=0, data=FE.atlas()[0], rep=1, aniso=4, srgb=1, type='image/webp')); mats.append(dict(nom='z-ajoure', base='ajoure', tex={'map': 'atlas'}))

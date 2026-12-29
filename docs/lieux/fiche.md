@@ -175,3 +175,18 @@ Restés dans leur lieu (propres à lui, ou mêlés à ses tirages) : église, se
 **Rue courte entre deux portes (T652, `fayette`).** Deux lieux chargés au plus : au retour, la parente (`retourA`) ne se redemande qu'une fois l'enfant rendu, à 150 m de sa porte. Quand la rue fait moins de 300 m environ, l'enfant porte `cedeA` au catalogue (m de sa porte, 120 pour `peletier`) : il cède plus tôt, sa vue lointaine le remplace. **Façade de fermeture sur sa propre rue** : passé la porte, le bord du cadre se ferme d'une façade (`bouts`) que l'on traverserait ; un point de `style.ouverts` à moins de 14 m d'elle l'ôte. Enfant d'un `partage` (`opera`) : `style.sans_fermeture`, des rectangles [x0, y0, x1, y1] vidés de leurs façades dans son seul paquet, sans toucher au sol (la feuille reste la même des deux côtés). Essai : `t652-raccord.test.mjs`.
 
 **Anneau et voitures vues de loin (T702, `etoile` et `georgev`).** `style.arbres_mini` : plus petite échelle d'un arbre du relevé (0,55 sinon). `style.essences` accepte un dictionnaire {essence du relevé : modèle}. `catalogue.gareesVues` 1 : les voitures garées du lieu sont entières dès l'image de son ouverture, à mettre quand la vue lointaine du voisin les montre déjà. `style.voisin.vue.silhouettes` {`zone` [x0, y0, x1, y1], `copies` [[modèle léger, lot de copies du voisin]], `autos` [x0, y0, x1, y1]} (repère du jeu) : réverbères et voitures du voisin versés dans le maillage `<pre>-volumes`, sans appel de plus ; prendre des boîtes telles que le vrai objet soit encore dessiné à l'ouverture (190 m pour une voiture, 220 m pour un candélabre). Sans ces champs, le paquet est identique à l'octet (`augustin`, `elysees` rebâtis).
+
+## Fleuve (T822) : quais, eau et ponts d'un brouillon
+
+`style.fleuve` (`commun/fleuve.py`, essayé sur `arts` seulement), en mètres du jeu ; sans la clé, `brouillon.py` ne change rien. Il remplace les maisons, fronts et commerces du brouillon. Aucun programme nouveau : eau `t38-seine`, pierre `t111-quai` avec ses joints (`aLocal`), le reste versé dans les blocs du brouillon.
+
+| Clé | Contenu |
+|---|---|
+| `terre` | `bord` : la ligne du parapet, où le sol s'arrête ; `fond` au besoin |
+| `eau` | [[x0, x1, y nord en x0, en x1, y sud en x0, en x1], …] |
+| `rives` | [{ `murs` [{ `ligne`, `solide`, `garde` }] : mur de quai et parapet ; `quai_bas` [{ `mur`, `bord` }] : quai bas entre ces deux lignes }] |
+| `escaliers`, `sols` | [haut, bas, largeur, marches] ; { `poly`, `z`, `teinte`, `pas`, `bordure` } |
+| `masses`, `rangees`, `domes`, `grilles` | volumes nus à comble et baies plates, files de maisons, coupole, grille |
+| `ponts`, `ponts_loin` | { `axe`, `large`, `arcs`, `travees`, `lampes` } : pont métallique praticable à garde-corps solide ; silhouette de pont de pierre |
+
+Avec elle : `une_page` (une seule page de textures de sol). L'aire doit frôler le parapet à moins de 1,2 m (`marche-mur-invisible`) ; des boîtes tournées se recouvrent d'au moins 1,5 m.
