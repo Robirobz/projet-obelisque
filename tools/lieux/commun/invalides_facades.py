@@ -10,7 +10,7 @@ from repere import oreilles
 from zones_outils import Maille
 
 PIERRE, PALE, SALE = (208, 196, 170), (224, 214, 192), (182, 169, 144)
-ARDOISE, PLOMB, OR, BRONZE, BOIS, IF = (88, 90, 95), (98, 99, 101), (226, 178, 66), (74, 86, 70), (86, 64, 46), (44, 62, 40)
+ARDOISE, PLOMB, OR, BRONZE, BOIS = (88, 90, 95), (98, 99, 101), (226, 178, 66), (74, 86, 70), (86, 64, 46)
 OCRE, QUAI = (208, 190, 156), (181, 168, 143)
 # aile nord : nu de la façade, fond, égout ; porche : demi-passage, demi-pavillon
 NORD, FOND, EGOUT, PORCHE, PAVILLON = 150.0, 170.0, 16.0, 3.2, 10.3
@@ -194,9 +194,6 @@ class Facades:
                 Q.plan([q(u, y0), q(u, y1), q(v, y1), q(v, y0)], PALE, (-math.cos(m), 0, -math.sin(m)), 0.9, ks=[ka, kb, kb, ka])
         for s in (-1, 1):
             for y0 in (154.0, 160.0, 165.0): Q.bloc(min(s * 2.98, s * PORCHE), y0, max(s * 2.98, s * PORCHE), y0 + 0.9, 0, 4.8, PALE, 'sn' + ('e' if s < 0 else 'o'), 0.6)
-        # les ifs taillés en cône devant la façade (photo de la fiche du musée)
-        for x in [s * (18.0 + 10.0 * i) for s in (-1, 1) for i in range(7)]:
-            self.rond(x, 143.0, 1.25, 0.1, 0.0, 3.4, 7, IF, ks=[0.7, 0.7, 1.1, 1.1]); self.solide(x, 143.0, 0.9, 0.9, 'zone-if', 3.0)
 
     # --------------------------------------------------------------- cour d'honneur
     def arcade(self, o, t, n, a, b, z0, z1, X, r, zn, d=0.0, prof=0.8, seg=6, fond=None):

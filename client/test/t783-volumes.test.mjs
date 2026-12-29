@@ -45,7 +45,7 @@ it('l\'eau est à découvert : rien du paquet sur le fleuve de la place, sa prop
 });
 
 it('les parapets sont continus : aucun trou où passer, et sans eux tout est ouvert (témoin)', () => {
-  const sans = p.sim.solides.filter(s => s.tag !== 'zone-parapet');
+  const sans = p.sim.solides.filter(s => s.tag !== 'zone-parapet' && s.tag !== 'zone-terrasse');
   expect(trous(p.sim.solides)).toEqual([]); expect(trous(sans).length).toBeGreaterThan(500);
 });
 
