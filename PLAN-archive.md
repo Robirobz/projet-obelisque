@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 29 Dec: T736, T737 (PR #PRNUM): high definition shop fronts when the player is close and slow, three shops of `havre` (`docs/lieux/devantures-hd.md`); owner's yes knowing the software frame time (×1.77 facing Paulo, ×1.11 for the three at 10 m). New agent `builder-devanture`. Not run: goldfish review, `regression`, `multi`, `perf`, iPhone.
 - 29 Dec: T580 follow-ups, fourth batch (PR #319, reviewed: nothing blocking): trunks on the left bank (B878), quay gates and Horloge arches joined (`louvre` v10, B1066, B1041), Saint-Roch and two evocations in the Carrousel garden (B876), `raccord` reference (B1065). Left, low: rue Saint-Roch ground changes tint behind the barrier (y 223–236). Not run: rendering tests, frame time, iPhone, night.
 - 28 Dec: T580 follow-ups, third batch (PR #318, reviewed): left bank with boats (B878), Horloge passage with its gate closed (B1056), white line at the Tuileries east gate (B1055), hoops in the far view (B1054). The review found trees without trunks (B878), fixed in PR #319. Not run: rendering tests, frame time, iPhone.
 - 28 Dec: second batch of T580 and T710 follow-ups: `carrousel` v5, `carree` v5, `tuileries` v22, `louvre` v8 (B883, B909, B1052), trees near the camera whole or gone (B1051), Maubeuge furniture, racks and far view (B1047, B1049, B1050). PR #317, reviewed: no blocking or medium finding, B1065 left. Not run: rendering tests (`ab` on the Carrousel trees: owner said not needed), iPhone.
@@ -494,6 +495,8 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 - T26 « camion » view stays ≈ +8 % frame time after the fixes: accepted. The truck itself costs ~0; the extra is 4–5 far-detail people gathered in that one view (same crowd size; the island view got 6 % cheaper). The perf guard still thins the crowd if needed.
 
 ## Tâches terminées
+| T736 | HD shop fronts near the player: engine (`docs/lieux/devantures-hd.md`) | done | builder | PR #PRNUM |
+| T737 | HD shop fronts: three shops of `havre`, before/after | done | builder-visual | PR #PRNUM |
 | T720b | `npm run raccord -- <parent> <child>`: builds, judges the join (`controle.md`) | done | builder | 15 to 31 s without building; blocks, or only advises |
 | T684 | `main` into the linking streets (`rues-liaison.md`) | done | builder | |
 | T721 | **Secret teleport from the map, and the two entrances on it** (owner, 28 Dec): long press, confirmation; « Concorde Playa » and « Concorde on Ice » badges. `jeu.md`, « Secret teleport » | done | builder-gameplay | PR #293. tsc, targeted vitest; looked at in software Chrome (667 × 375). Left: iPhone; two phones online; no rendering suite run. Pin of a not yet loaded zone is approximate |

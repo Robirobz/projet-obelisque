@@ -1,4 +1,4 @@
-# Devantures en haute définition (essai, T736 et T737)
+# Devantures en haute définition (T736, T737)
 
 Demande du propriétaire, 28 déc. : « autoriser chaque devanture de magasin / rez-de-chaussée à se charger en haute définition indépendamment si le joueur s'en approche », pour contourner le plafond par quartier (19 lieux sur 35 à 95 % ou plus d'au moins un plafond). Essai accepté le 28 déc. sur trois boutiques, avec photos avant et après.
 
@@ -49,7 +49,7 @@ Précisions du contrat, posées par le moteur :
 
 `havre` v22 : 2 017 708 octets (v21 : 2 015 724). **Éteintes, 80 triangles de plus qu'avant** (59 867 au pire endroit, 59 787 en v21) : les murs et la toile qui passent d'une boutique à l'autre sont partagés au bord de chaque pièce. L'image éteinte est celle de `origin/main` aux cinq poses : seuls passants, voitures, ombres et personnage diffèrent, comme entre deux photos de `main`.
 
-**Fluidité, à trancher avant d'étendre.** Rendu logiciel, 844 × 390 à x1, éteint puis allumé en alternance dans la même page, 12 ou 13 paires, médiane des rapports :
+**Fluidité.** Rendu logiciel, 844 × 390 à x1, éteint puis allumé en alternance dans la même page, 12 ou 13 paires, médiane des rapports :
 
 | Vue | Éteint | Allumé | Rapport |
 |---|---|---|---|
@@ -63,14 +63,31 @@ Précisions du contrat, posées par le moteur :
 
 **Limites** : à 12 m, contour, bandeau et enseigne ne bougent pas, mais **l'intérieur de la vitrine change d'un coup** (Edenne : rideau sombre, puis rayonnages éclairés) ; pas de store (ces trois devantures n'en ont pas), pas de version de nuit propre, intérieur sans vendeur ni client. Première arrivée devant les trois : 8 à 9 s avant que tout soit montré, en rendu logiciel.
 
-## Reste à faire (28 déc.)
+## Décisions du propriétaire (29 déc.)
+- **En ligne** : les trois boutiques du pilote sont publiées telles quelles, malgré le coût mesuré ci-dessus (« Oui pour la mise en ligne de ces trois boutiques »).
+- **La qualité ne paie pas la fluidité** : « Attention à l'allégement de l'intérieur car on perdrait probablement en qualité et rendu visuel ». Un allégement n'entre que si l'image reste la même, photos avant et après à l'appui.
+- **Partager par métier, l'intérieur seulement** : « l'extérieur de l'enseigne reste customisé par emplacement ». Menuiserie, largeur, porte, store, teintes, enseigne et affiches restent propres à chaque adresse, d'après ses photos, même dans une chaîne. Salle, rayonnages, comptoir, marchandises et lumière viennent d'une base du métier. Deux boutiques différentes d'un même métier ne se ressemblent pas. Premier essai : la boulangerie.
+- **Garder les plus courantes** : « garder en mémoire les vitrines les plus courantes pour éviter de les retélécharger ».
+- **Un agent dédié** : `.claude/agents/builder-devanture.md`.
 
-Rien n'est fusionné ni publié : le propriétaire a reçu les photos, il décide de la suite. Pas de relecture à froid, rien vu sur iPhone.
+**Ce qui est déjà gardé.** Un paquet téléchargé est rangé sur le téléphone (`ranger`, `caches`, `zones.ts`) jusqu'à sa version suivante, ou jusqu'à ce que le navigateur fasse de la place : revenir devant Paulo ne le retélécharge pas, il est seulement remonté. Ce qui manque : chaque adresse a son fichier entier, donc deux Paulo font deux téléchargements et deux fois 3,88 Mio de textures.
+
+## Intérieur partagé (T741, à faire)
+- Un paquet par métier, `metier-<metier>-v<n>.txt` : l'atlas de l'intérieur et des pièces à leur taille réelle, dans un repère local, lumière cuite. Le paquet d'une adresse garde l'extérieur, la vitre et la liste des pièces posées (pièce, place, rotation).
+- Au chantier, les pièces posées sont réunies en un seul maillage : une devanture passe à 3 appels au plus (extérieur, intérieur, vitre), sans programme nouveau.
+- Atlas et pièces d'un métier sont chargés une fois et partagés entre les devantures qui s'en servent ; rendus quand plus aucune ne s'en sert, sauf les derniers métiers vus, dans une limite de mémoire écrite dans `PRES` (ferme aussi B1085).
+- Preuve : Paulo de la rue du Havre refait en deux paquets, même photo qu'avant à la même pose.
+
+## Reste à faire
+
+Pas de relecture à froid, rien vu sur iPhone.
 
 | ID | Quoi | Quand |
 |---|---|---|
-| B1073 | Matière sans éclairage pour l'intérieur (lumière déjà cuite), puis refaire la mesure des deux vues | avant de fusionner ou d'étendre |
-| B1070 | Borner le nombre de devantures gardées en mémoire à moins de 45 m (jusqu'à 4 Mio chacune) | avant d'équiper une rue entière |
-| B1072 | Les murs de `havre-volumes2` passent devant la toile peinte des trois devantures simples : fond gris derrière la marchandise. Autres boutiques de la rue non regardées | gain visible même sans HD |
+| T741 | Intérieur partagé par métier : un seul téléchargement, une seule texture pour toutes les boulangeries (ci-dessus) | en premier |
+| T742 | Boulangerie : base, puis Paulo du boulevard Malesherbes (11 m, stores noirs, terrasse) et une boulangerie d'un autre nom | après T741 |
+| T743 | Matière sans éclairage pour l'intérieur (lumière déjà cuite), **à image égale**, puis refaire la mesure des deux vues (accord du propriétaire pour la mesure) | avant d'équiper des rues entières |
+| B1085 | Borner le nombre de devantures gardées en mémoire à moins de 45 m (jusqu'à 4 Mio chacune) | avant d'équiper une rue entière |
+| B1086 | Les murs de `havre-volumes2` passent devant la toile peinte des trois devantures simples : fond gris derrière la marchandise. Autres boutiques de la rue non regardées | gain visible même sans HD |
 
 Défauts vus sur les photos : marchandises lisses, un peu jouet ; ardoise « PAINS » en double chez Paulo, une suspension cache son titre ; lettres en relief d'Edenne dédoublées vues de biais ; drapeau de Théma, sac en simple et panier en HD ; voisins restés simples plus pauvres à côté.
