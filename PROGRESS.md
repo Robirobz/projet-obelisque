@@ -9043,3 +9043,9 @@ Détail dans `docs/lieux/maubeuge3.md` (« B1082 »).
 - **Piège** : le GPS d'une photo à 360° se trompe de 2 à 3 m. Recaler les objets lus sur la bordure du plan de voirie avant de les poser ; `p_feux` ne refuse pas la chaussée, un feu y était tombé.
 - **Piège** : deux lieux qui se montrent l'un l'autre (`maubeuge3`, `maubeuge4`) ne se bâtissent pas à une version neuve : copier l'ancien paquet sous le nouveau numéro, puis rebâtir en alternance jusqu'à ce que rien ne change.
 - **Essai** : `b1082.test.mjs` (4), rouges sur le paquet v13.
+
+## T752 (29 déc.) : vingt appuis en haut à droite, puis recharger sans le cache
+
+Script `#recharge` de `client/index.html`, carte `#frais`, coin `#coin` ; décisions et limites dans `docs/domaines/livraison.md`. `versionPubliee` remplace maintenant les deux `('__BUILD__')`. `input.ts` : un appui dans le coin ne compte plus dans `look.tapes`. Piège trouvé à la sonde : le script et la carte portaient le même id, `getElementById` rendait le script (un test refuse maintenant les ids en double dans la page).
+
+Mesuré : page 4 353 418 -> 4 358 074 octets (+4 656 ; gzip -9 +1 226), par rapport à b443b770. Essais : `test/recharger.test.mjs` et `test/maj.test.mjs`, 26 verts. Sonde Chrome (SwiftShader, 844×390, toucher) : accueil et partie, 19 appuis rien, 20 la carte ; ANNULER laisse la partie ; hors ligne « pas de réseau » ; RECHARGER donne `?graine=3&v=…&neuf=…#x`, réglage `localStorage` gardé ; carte et rechargement avec le script du jeu planté. Non mesuré : durée de trame (rien n'est fait par image), iPhone.
