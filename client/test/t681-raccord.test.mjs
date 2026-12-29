@@ -20,10 +20,10 @@ const boite = S => ({ haut: Math.max(...S.map(q => q.z)), est: Math.max(...S.map
 const lus = Promise.all([charger('georgev'), charger('etoile')]).then(([g, e]) => ({ g: g.paquet, e: e.paquet }));
 
 describe('T681, les deux paquets', () => {
-  it('vue lointaine de l\'Étoile dans `georgev` : 6 maillages et 3 000 triangles au plus, tous remplacés par `etoile`, qui replie aussi l\'Arc peint', async () => {
+  it('vue lointaine de l\'Étoile dans `georgev` : 6 maillages et 3 900 triangles (dont 1 190 de candélabres et de voitures, T702) au plus, tous remplacés par `etoile`, qui replie aussi l\'Arc peint', async () => {
     const { g, e } = await lus, loin = g.mailles.filter(m => m.nom.startsWith('loin-etoile')), repli = e.mailles.filter(m => m.nom.startsWith('repli'));
     expect(loin.length).toBeGreaterThanOrEqual(4); expect(loin.length).toBeLessThanOrEqual(6);
-    expect(loin.reduce((n, m) => n + m.idx.length / 3, 0)).toBeLessThanOrEqual(3000);
+    expect(loin.reduce((n, m) => n + m.idx.length / 3, 0)).toBeLessThanOrEqual(3900);
     expect(E.zone.remplace).toEqual(['arc-loin', ...loin.map(m => 'zone-georgev-' + m.nom)]); expect(G.zone.remplace).toContain('arc-loin');
     expect(repli.length).toBeGreaterThanOrEqual(4); expect(E.zone.repli).toEqual(repli.map(m => m.nom)); expect(E.zone.parent).toBe('georgev');
     for (const n of ['porte-etoile']) expect(g.mailles.some(m => m.nom === n), n).toBe(true);

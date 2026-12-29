@@ -300,7 +300,7 @@ function* chantier(a: Active): Generator<true | void, void, void> {
   // T280 puis T270 : gens assis et voitures garées (leurs solides rejoignent ceux du paquet avant l'ouverture) puis passants, par tranches
   a.sieges = siegesDe(p.sim, p.vie, p.inst);
   a.assis = asseoir(p.sim, p.vie, p.inst);
-  a.garees = garer(p.sim, p.vie, a.cat, passagesPeints(p.mailles)); yield;
+  a.garees = garer(p.sim, p.vie, a.cat, passagesPeints(p.mailles)); if (a.cat.gareesVues) for (const g of a.garees) g.vue = true; yield;
   a.peuple = yield* peuplerPas(p.sim, p.vie, a.cat);
   a.peuple.assis = a.assis;
   let lies = false; const groupe = new THREE.Group(); for (const o of a.mailles) groupe.add(o);

@@ -9485,3 +9485,12 @@ Propriétaire : « réduire le temps à moins de 2 minutes, si c'est possible »
 - **Vérité observée** : 342 essais lancés un à un sous `strace`, 46 826 lectures de fichiers suivis : après correction (motifs `**/` et `{a,b}`, dossier du fichier lui-même, fichiers nommés dans un JSON, `../nom.json`), aucune absente du graphe. Les essais de plus de 30 s n'ont pas été tracés.
 - **Passages rouges** : 22 passages de PR en échec, 36 essais rouges, 35 auraient été retenus. Le 36e (`file-joueur`, passage 51900290997) est un dépassement de délai de 60 s sur une PR qui ne changeait que du décor.
 - **Restes** : la limite de 20 travaux simultanés du compte gratuit n'est pas vérifiée (documentation GitHub inaccessible d'ici). Piste si le propriétaire veut mieux : ne plus traiter comme une suppression un paquet de lieu renuméroté (16 PR sur 40), et couper `la-haut`, `t573`, `t550-portes`, `t352` (150 à 214 s).
+
+## T702 : l'anneau de l'Étoile, étape 1 (29 déc.)
+
+- Détail, chiffres et limites : `docs/lieux/etoile.md`, « T702 ». Cause de la chaussée trop large : plan refait avec `PLN.HUB` au lieu de `hub=[]`.
+- **Grand Prix** : neuf sommets de la boucle déplacés autour de l'Arc ; elle reste sur la chaussée sauf à la bouche des Champs. `gp.test.ts` 30 sur 30.
+- **Outils communs** : `rue_de_loin.py` et `silhouettes` ne servent qu'à la fiche qui les demande. `augustin` rebâti avec et sans : identique à l'octet. `elysees` aussi sur les mêmes données ; avec `georgev` v12, seules deux images de sa vue lointaine changent (76 octets sur 9,2 Mo décodés). Son paquet livré n'est pas remplacé.
+- **Rebâtir ici ne redonne pas les paquets livrés**, même avec les outils d'avant (`augustin`, `elysees`, `georgev` : potelets, bornes, dessins du sol, repli) : relevé retéléchargé et photo d'écorce injoignable d'ici sont les causes possibles, non démêlées.
+- `t702-anneau` : 7 sur 7, et 7 échecs sur 7 sur l'ancienne version.
+- **Pas vérifié** : temps d'image, iPhone, tests de rendu, toute la suite vitest (GitHub).

@@ -30,7 +30,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T701 | Rond-Point: curtain-trimmed trees, sandy ground, floating hedge, theatre window frames (`champs-reste.md`) | doing | builder-visual | Owner's go, 29 Dec |
-| T702 | Étoile, two steps: ring (roadway width, big trees, cars, lamps), then façades (nine bays, dormers, bare gable) (`champs-reste.md`) | doing | builder-visual | Owner's go, 29 Dec |
+| T702 | Étoile, two steps: ring, then façades (`champs-reste.md`) | doing | builder-visual | Owner's go, 29 Dec. **Step 1 done, step 2 to do** (nine bays, relief dormers, bare gable seen from (-2240; -3.5)). Step 1: kerb at 82.8–83.7 m from the Arc (was 89–91), 233 surveyed trees (141), 14 lamps and 24 car silhouettes in the view from `georgev`, Grand Prix barriers moved. Limits: ring cars absent from that view; planes 15–40 % too tall; frame time and iPhone not verified (`docs/lieux/etoile.md`) |
 | T703 | Grand Palais: west façade, now a bare wall (`champs-reste.md`) | doing | builder-visual | Owner's go, 29 Dec |
 | T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
@@ -299,3 +299,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1085 | (T738) Ouvrir `paix` : raccord avec `vendome` (`docs/lieux/paix.md`), bras Capucines/Casanova et hôtels d'angle | todo |
 | B1063 | (T733) Grand Prix online | todo |
 | B1064 | (T733) browser test of it | todo |
+| B1155 | (T702) `Brouillon` rebuilds the plan with Concorde's two hôtels and drops the kerb-based roadway: check the other rotated boulevard places (augustin, elysees, georgev, haussmann, malesherbes, vignon), not verified | todo |
+| B1156 | (T702) `georgev` seen from the Étoile (`repli-*`): add lamps and car silhouettes (`silhouettes`) | todo |
