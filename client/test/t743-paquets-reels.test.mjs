@@ -13,6 +13,7 @@ import { OSM_REF } from '@shared/map-data';
 import { buildLointain } from '../src/lointain';
 import { ciel, HAZE } from '../src/decor/ciel';
 import { SH } from '../src/soleil';
+import { comparer } from './lumiere-attendue.mjs';
 
 vi.mock('three', async original => ({ ...await original(), PMREMGenerator: class { fromEquirectangular() { return { texture: {} }; } dispose() {} } }));
 vi.mock('../src/decor/ciel-photo', () => ({ cielPhotoInit() {} }));
@@ -79,6 +80,10 @@ it.each(CAS.map(c => [`${c.z.nom} ${c.p.cle}`, c]))('%s', async (_n, { k, z, p }
     const modeles = qm.mailles.reduce((s0, o) => s0 + Object.values(o.att).reduce((n0, a) => n0 + a.a.byteLength, o.idx.byteLength), 0);
     expect(P().metier.octets).toBeGreaterThanOrEqual(qm.gpu + modeles + P().metier.masque);
     expect(g.attributes.color.array.every(v => v > 0 && v < 12)).toBe(true); const sh = { uniforms: {}, fragmentShader: '', vertexShader: '' }; m.onBeforeCompile(sh, null); expect(Math.min(...sh.uniforms.uVoile.value)).toBeGreaterThan(0);
+    // la clarté de la salle, contre un calcul fait à part : la toile grise (180) fait un ciel uni
+    const L = { ciel: [0.27, 0.33, 0.46], sol: [0.32, 0.26, 0.18], soleil: [3.1, 2.5, 1.8], vers: VERS.toArray(), env: scene.environmentIntensity }, gris = ((180 / 255 + 0.055) / 1.055) ** 2.4; expect(L.env).toBeGreaterThan(0.1);
+    const A = comparer(q.mailles.find(b => dedans[0].name.endsWith(b.nom)), masque[0], p, L, [gris, gris, gris], () => true, (i, c0) => g.attributes.color.array[3 * i + c0]); expect(A.lus).toBeGreaterThan(300); expect(A.pire).toBeLessThan(0.02);
+    A.voile.forEach(([bas, haut], c0) => { expect(sh.uniforms.uVoile.value[c0]).toBeGreaterThan(bas * 0.95); expect(sh.uniforms.uVoile.value[c0]).toBeLessThan(haut * 1.05); });
   }
   for (const o of autres) expect(o.geometry.attributes.color, o.name).toBeUndefined();
   // au loin, la devanture est rendue, et sa matière avec elle (une de plus gardée à chaque arrivée, sinon)

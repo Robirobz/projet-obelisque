@@ -2,7 +2,7 @@
   "//": "T824, étape 1 (volumes, lumière, sol ; docs/details-pontneuf.md). Hors jeu : ni `parent` ni porte réelle (`porte` -1, `grille`) avant le raccord avec `arts`. Porte ouest provisoire (1500 ; -63), normale (0,968 ; 0,25) vers `pontneuf`. Porte est vers `orfevres` : (1850 ; -271), normale (0,886 ; -0,463), voitures ; le catalogue n'a que la porte d'entrée, elle s'écrira dans la fiche d'`orfevres`. `repere` à cap 90 : simple décalage de (1500 ; -63), pour tenir l'aire à la main (`style.aire`).",
   "rang": 62,
   "paquet": {
-    "version": 3,
+    "version": 4,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -1671,15 +1671,15 @@
                 -182.1
               ]
             ],
-            "egout": 16,
+            "egout": 14.2,
             "comble": [
-              4.5,
-              2.4
+              5.4,
+              3.6
             ],
             "teinte": [
-              205,
-              172,
-              150
+              201,
+              194,
+              177
             ],
             "socle": 3.6,
             "baies": [
@@ -1709,7 +1709,121 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": {
+                "m": "pavillon-nord",
+                "n": 4,
+                "rez": [
+                  [
+                    "v_vert",
+                    3.0,
+                    "dauphine-1"
+                  ],
+                  [
+                    "v_creme",
+                    3.0,
+                    "dauphine-2"
+                  ],
+                  [
+                    "h_bois",
+                    2.3
+                  ],
+                  [
+                    "garage",
+                    2.4
+                  ]
+                ],
+                "etages": [
+                  [
+                    4.1,
+                    "b_petits",
+                    ""
+                  ],
+                  [
+                    3.9,
+                    "b_petits",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "l_pierre",
+                  4,
+                  [
+                    8.89,
+                    2.6
+                  ]
+                ]
+              },
+              "1": {
+                "m": "pavillon-nord",
+                "n": 3,
+                "rez": [
+                  [
+                    "h_baie",
+                    2.6
+                  ],
+                  [
+                    "b_petits",
+                    0.85
+                  ],
+                  [
+                    "h_nuit",
+                    2.6
+                  ]
+                ],
+                "larg": [
+                  1.35,
+                  0.85,
+                  1.35
+                ],
+                "toit": [
+                  "l_pierre",
+                  2,
+                  [
+                    6.42,
+                    2.6
+                  ]
+                ]
+              },
+              "2": {
+                "m": "pavillon-nord",
+                "n": 5,
+                "rez": [
+                  [
+                    "v_creme",
+                    3.2,
+                    "dauphine-3"
+                  ],
+                  [
+                    "h_baie",
+                    2.4
+                  ],
+                  [
+                    "v_vert",
+                    3.0,
+                    "dauphine-4"
+                  ],
+                  [
+                    "b_petits",
+                    1.1
+                  ],
+                  [
+                    "h_bois",
+                    2.4
+                  ]
+                ],
+                "toit": [
+                  "l_pierre",
+                  4,
+                  [
+                    11.28,
+                    2.6
+                  ]
+                ]
+              },
+              "3": "pignon"
+            }
           },
           {
             "poly": [
@@ -1730,15 +1844,15 @@
                 -198.6
               ]
             ],
-            "egout": 17,
+            "egout": 16.2,
             "comble": [
-              4.5,
-              2.4
+              4.4,
+              2.5
             ],
             "teinte": [
-              205,
-              172,
-              150
+              208,
+              200,
+              182
             ],
             "socle": 3.6,
             "baies": [
@@ -1768,7 +1882,45 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": {
+                "m": "blanche",
+                "n": 4,
+                "rez": [
+                  [
+                    "v_vin",
+                    3.0,
+                    "dauphine-5",
+                    "toile_blanche"
+                  ],
+                  [
+                    "h_bois",
+                    2.4
+                  ],
+                  [
+                    "v_creme",
+                    3.0,
+                    "dauphine-6"
+                  ],
+                  [
+                    "garage",
+                    2.2
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  4,
+                  [
+                    0.55,
+                    1.35
+                  ]
+                ]
+              },
+              "1": "pignon",
+              "2": "loin",
+              "3": "pignon"
+            }
           },
           {
             "poly": [
@@ -1789,15 +1941,15 @@
                 -195.9
               ]
             ],
-            "egout": 17.5,
+            "egout": 18.0,
             "comble": [
-              4.5,
-              2.4
+              4.9,
+              2.8
             ],
             "teinte": [
-              205,
-              172,
-              150
+              214,
+              206,
+              188
             ],
             "socle": 3.6,
             "baies": [
@@ -1827,7 +1979,106 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": {
+                "m": "chaines",
+                "n": 5,
+                "rez": [
+                  [
+                    "h_baie",
+                    2.5
+                  ],
+                  [
+                    "v_vert",
+                    3.1,
+                    "dauphine-7"
+                  ],
+                  [
+                    "h_bois",
+                    2.6
+                  ],
+                  [
+                    "b_petits",
+                    1.3
+                  ],
+                  [
+                    "v_vin",
+                    3.1,
+                    "dauphine-8",
+                    "toile_vin"
+                  ]
+                ],
+                "toit": [
+                  "l_pierre",
+                  4,
+                  [
+                    17.22,
+                    1.6
+                  ]
+                ]
+              },
+              "1": {
+                "m": "chaines",
+                "n": 5,
+                "rez": [
+                  [
+                    "v_creme",
+                    3.0,
+                    "dauphine-9"
+                  ],
+                  [
+                    "h_bois",
+                    2.3
+                  ],
+                  [
+                    "garage",
+                    2.4
+                  ],
+                  [
+                    "b_grands",
+                    1.15
+                  ],
+                  [
+                    "v_vert",
+                    3.0,
+                    "dauphine-10"
+                  ]
+                ],
+                "etages": [
+                  [
+                    3.7,
+                    "b_petits",
+                    ""
+                  ],
+                  [
+                    3.4,
+                    "b_petits",
+                    ""
+                  ],
+                  [
+                    3.1,
+                    "b_grands",
+                    ""
+                  ],
+                  [
+                    2.6,
+                    "b_store",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "l_pierre",
+                  4,
+                  [
+                    0.55,
+                    1.6
+                  ]
+                ]
+              },
+              "2": "loin",
+              "3": "pignon"
+            }
           },
           {
             "poly": [
@@ -1848,15 +2099,15 @@
                 -181.8
               ]
             ],
-            "egout": 16,
+            "egout": 15.2,
             "comble": [
-              4.5,
-              2.4
+              4.0,
+              2.2
             ],
             "teinte": [
-              214,
-              202,
-              178
+              220,
+              212,
+              193
             ],
             "socle": 3.6,
             "baies": [
@@ -1886,7 +2137,91 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": {
+                "m": "taille",
+                "n": 5,
+                "rez": [
+                  [
+                    "v_nuit",
+                    3.1,
+                    "dauphine-11",
+                    "toile_blanche"
+                  ],
+                  [
+                    "b_gris",
+                    1.2
+                  ],
+                  [
+                    "h_bois",
+                    2.5
+                  ],
+                  [
+                    "v_vert",
+                    3.1,
+                    "dauphine-12"
+                  ],
+                  [
+                    "b_gris",
+                    1.2
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  4,
+                  [
+                    0.55,
+                    1.85
+                  ]
+                ]
+              },
+              "1": "pignon",
+              "2": "loin",
+              "3": {
+                "m": "taille",
+                "n": 3,
+                "rez": [
+                  [
+                    "garage",
+                    2.4
+                  ],
+                  [
+                    "b_petits",
+                    1.15
+                  ],
+                  [
+                    "porte",
+                    1.05
+                  ]
+                ],
+                "etages": [
+                  [
+                    3.6,
+                    "b_gris",
+                    "g"
+                  ],
+                  [
+                    3.4,
+                    "b_gris",
+                    ""
+                  ],
+                  [
+                    3.0,
+                    "b_gris",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  2,
+                  [
+                    8.84,
+                    1.85
+                  ]
+                ]
+              }
+            }
           },
           {
             "poly": [
@@ -1907,15 +2242,15 @@
                 -187.9
               ]
             ],
-            "egout": 19,
+            "egout": 19.0,
             "comble": [
-              4.5,
-              2.4
+              4.8,
+              2.0
             ],
             "teinte": [
-              205,
-              172,
-              150
+              201,
+              194,
+              177
             ],
             "socle": 3.6,
             "baies": [
@@ -1949,7 +2284,110 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": {
+                "m": "ocre",
+                "n": 3,
+                "rez": [
+                  [
+                    "garage",
+                    2.2
+                  ],
+                  [
+                    "porte",
+                    1.0
+                  ],
+                  [
+                    "v_vin",
+                    2.4,
+                    "dauphine-13"
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  2,
+                  [
+                    7.31,
+                    1.1
+                  ]
+                ]
+              },
+              "1": "pignon",
+              "2": "loin",
+              "3": {
+                "m": "ocre",
+                "n": 7,
+                "rez": [
+                  [
+                    "b_grands",
+                    1.15
+                  ],
+                  [
+                    "v_vert",
+                    3.0,
+                    "dauphine-14"
+                  ],
+                  [
+                    "v_creme",
+                    3.0,
+                    "dauphine-15"
+                  ],
+                  [
+                    "h_bois",
+                    2.3
+                  ],
+                  [
+                    "garage",
+                    2.4
+                  ],
+                  [
+                    "b_grands",
+                    1.15
+                  ],
+                  [
+                    "v_vert",
+                    3.0,
+                    "dauphine-16"
+                  ]
+                ],
+                "etages": [
+                  [
+                    3.5,
+                    "b_volets",
+                    "g"
+                  ],
+                  [
+                    3.4,
+                    "b_grands",
+                    "g"
+                  ],
+                  [
+                    3.1,
+                    "b_grands",
+                    "g"
+                  ],
+                  [
+                    2.8,
+                    "b_grands",
+                    "g"
+                  ],
+                  [
+                    2.4,
+                    "b_grands",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  5,
+                  [
+                    0.55,
+                    1.1
+                  ]
+                ]
+              }
+            }
           },
           {
             "poly": [
@@ -1970,15 +2408,15 @@
                 -186.3
               ]
             ],
-            "egout": 18.5,
+            "egout": 17.4,
             "comble": [
-              4.5,
-              2.4
+              4.2,
+              2.6
             ],
             "teinte": [
-              214,
-              202,
-              178
+              208,
+              200,
+              182
             ],
             "socle": 3.6,
             "baies": [
@@ -2008,7 +2446,40 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": {
+                "m": "brune",
+                "n": 3,
+                "rez": [
+                  [
+                    "v_creme",
+                    2.4,
+                    "dauphine-17",
+                    "toile_vin"
+                  ],
+                  [
+                    "porte",
+                    1.0
+                  ],
+                  [
+                    "b_grands",
+                    1.1
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  3,
+                  [
+                    0.55,
+                    1.35
+                  ]
+                ]
+              },
+              "1": "pignon",
+              "2": "loin",
+              "3": "pignon"
+            }
           },
           {
             "poly": [
@@ -2061,15 +2532,15 @@
                 -184.6
               ]
             ],
-            "egout": 18,
+            "egout": 18.6,
             "comble": [
-              4.5,
-              2.4
+              4.6,
+              2.3
             ],
             "teinte": [
-              205,
-              172,
-              150
+              214,
+              206,
+              188
             ],
             "socle": 3.6,
             "baies": [
@@ -2099,7 +2570,90 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": {
+                "m": "persiennes",
+                "n": 2,
+                "rez": [
+                  [
+                    "h_bois",
+                    2.5
+                  ],
+                  [
+                    "v_nuit",
+                    3.1,
+                    "dauphine-18"
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  2,
+                  [
+                    7.63,
+                    1.6
+                  ]
+                ]
+              },
+              "1": {
+                "m": "persiennes",
+                "n": 3,
+                "rez": [
+                  [
+                    "h_bois",
+                    2.3
+                  ],
+                  [
+                    "b_gris",
+                    1.15
+                  ],
+                  [
+                    "garage",
+                    2.4
+                  ]
+                ],
+                "etages": [
+                  [
+                    3.4,
+                    "b_grands",
+                    ""
+                  ],
+                  [
+                    3.2,
+                    "b_grands",
+                    ""
+                  ],
+                  [
+                    2.9,
+                    "b_grands",
+                    ""
+                  ],
+                  [
+                    2.5,
+                    "b_gris",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  2,
+                  [
+                    0.55,
+                    1.6
+                  ]
+                ]
+              },
+              "2": "pignon",
+              "3": "pignon",
+              "4": "loin",
+              "5": "pignon",
+              "6": "pignon",
+              "7": "pignon",
+              "8": "pignon",
+              "9": "pignon",
+              "10": "loin",
+              "11": "pignon"
+            }
           },
           {
             "poly": [
@@ -2120,15 +2674,15 @@
                 -178.4
               ]
             ],
-            "egout": 19,
+            "egout": 19.4,
             "comble": [
-              4.5,
+              4.9,
               2.4
             ],
             "teinte": [
-              214,
-              202,
-              178
+              220,
+              212,
+              193
             ],
             "socle": 3.6,
             "baies": [
@@ -2162,7 +2716,39 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": {
+                "m": "claire",
+                "n": 3,
+                "rez": [
+                  [
+                    "v_vert",
+                    2.6,
+                    "dauphine-19"
+                  ],
+                  [
+                    "h_baie",
+                    2.2
+                  ],
+                  [
+                    "porte",
+                    1.0
+                  ]
+                ],
+                "toit": [
+                  "l_pierre",
+                  2,
+                  [
+                    0.55,
+                    1.85
+                  ]
+                ]
+              },
+              "1": "pignon",
+              "2": "loin",
+              "3": "pignon"
+            }
           },
           {
             "poly": [
@@ -2199,15 +2785,15 @@
                 -178.3
               ]
             ],
-            "egout": 18.5,
+            "egout": 17.8,
             "comble": [
               4.5,
               2.4
             ],
             "teinte": [
-              214,
-              202,
-              178
+              201,
+              194,
+              177
             ],
             "socle": 3.6,
             "baies": [
@@ -2237,7 +2823,77 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": {
+                "m": "blonde",
+                "n": 1,
+                "rez": [
+                  [
+                    "b_petits",
+                    1.15
+                  ]
+                ],
+                "toit": [
+                  "l_pierre",
+                  1
+                ]
+              },
+              "1": {
+                "m": "blonde",
+                "n": 3,
+                "rez": [
+                  [
+                    "porte",
+                    1.05
+                  ],
+                  [
+                    "b_grands",
+                    1.15
+                  ],
+                  [
+                    "h_bois",
+                    2.3
+                  ]
+                ],
+                "etages": [
+                  [
+                    3.8,
+                    "b_gris",
+                    "g"
+                  ],
+                  [
+                    3.5,
+                    "b_gris",
+                    ""
+                  ],
+                  [
+                    3.2,
+                    "b_gris",
+                    ""
+                  ],
+                  [
+                    2.6,
+                    "b_gris",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "l_pierre",
+                  2,
+                  [
+                    0.55,
+                    1.1
+                  ]
+                ]
+              },
+              "2": "loin",
+              "3": "loin",
+              "4": "pignon",
+              "5": "loin",
+              "6": "loin",
+              "7": "pignon"
+            }
           },
           {
             "poly": [
@@ -2262,15 +2918,15 @@
                 -210.7
               ]
             ],
-            "egout": 19,
+            "egout": 14.5,
             "comble": [
-              4.5,
-              2.4
+              5.4,
+              3.4
             ],
             "teinte": [
-              205,
-              172,
-              150
+              208,
+              200,
+              182
             ],
             "socle": 3.6,
             "baies": [
@@ -2304,7 +2960,87 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": "pignon",
+              "1": {
+                "m": "pavillon-sud",
+                "n": 2,
+                "rez": [
+                  [
+                    "h_bois",
+                    2.5
+                  ],
+                  [
+                    "v_nuit",
+                    2.8,
+                    "dauphine-20"
+                  ]
+                ],
+                "toit": [
+                  "l_pierre",
+                  2,
+                  [
+                    3.54,
+                    2.6
+                  ]
+                ]
+              },
+              "2": {
+                "m": "pavillon-sud",
+                "n": 3,
+                "rez": [
+                  [
+                    "h_nuit",
+                    2.6
+                  ],
+                  [
+                    "b_petits",
+                    0.85
+                  ],
+                  [
+                    "h_baie",
+                    2.6
+                  ]
+                ],
+                "larg": [
+                  1.35,
+                  0.85,
+                  1.35
+                ],
+                "toit": [
+                  "l_pierre",
+                  2,
+                  [
+                    4.5,
+                    2.6
+                  ]
+                ]
+              },
+              "3": {
+                "m": "pavillon-sud",
+                "n": 2,
+                "rez": [
+                  [
+                    "garage",
+                    2.4
+                  ],
+                  [
+                    "b_petits",
+                    1.15
+                  ]
+                ],
+                "toit": [
+                  "l_pierre",
+                  2,
+                  [
+                    2.35,
+                    2.6
+                  ]
+                ]
+              },
+              "4": "pignon"
+            }
           },
           {
             "poly": [
@@ -2329,15 +3065,15 @@
                 -206.2
               ]
             ],
-            "egout": 21,
+            "egout": 18.6,
             "comble": [
-              4.5,
-              2.4
+              4.6,
+              2.2
             ],
             "teinte": [
-              205,
-              172,
-              150
+              214,
+              206,
+              188
             ],
             "socle": 3.6,
             "baies": [
@@ -2371,7 +3107,126 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": {
+                "m": "taille",
+                "n": 3,
+                "rez": [
+                  [
+                    "v_vert",
+                    2.8,
+                    "dauphine-21"
+                  ],
+                  [
+                    "h_bois",
+                    2.4
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  2,
+                  [
+                    8.49,
+                    1.6
+                  ]
+                ]
+              },
+              "1": "pignon",
+              "2": "pignon",
+              "3": {
+                "m": "taille",
+                "n": 2,
+                "rez": [
+                  [
+                    "porte",
+                    1.05
+                  ],
+                  [
+                    "b_grands",
+                    1.15
+                  ]
+                ],
+                "etages": [
+                  [
+                    3.6,
+                    "b_gris",
+                    "g"
+                  ],
+                  [
+                    3.4,
+                    "b_gris",
+                    ""
+                  ],
+                  [
+                    3.0,
+                    "b_gris",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  2,
+                  [
+                    0.55,
+                    1.6
+                  ]
+                ]
+              },
+              "4": {
+                "m": "taille",
+                "n": 5,
+                "rez": [
+                  [
+                    "garage",
+                    2.4
+                  ],
+                  [
+                    "b_grands",
+                    1.15
+                  ],
+                  [
+                    "v_vert",
+                    3.0,
+                    "orfevres-1"
+                  ],
+                  [
+                    "v_creme",
+                    3.0,
+                    "orfevres-2"
+                  ],
+                  [
+                    "h_bois",
+                    2.3
+                  ]
+                ],
+                "etages": [
+                  [
+                    3.6,
+                    "b_gris",
+                    "g"
+                  ],
+                  [
+                    3.4,
+                    "b_gris",
+                    ""
+                  ],
+                  [
+                    3.0,
+                    "b_gris",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  4,
+                  [
+                    15.95,
+                    1.6
+                  ]
+                ]
+              }
+            }
           },
           {
             "poly": [
@@ -2408,15 +3263,15 @@
                 -211.2
               ]
             ],
-            "egout": 21.5,
+            "egout": 19.8,
             "comble": [
-              4.5,
+              4.2,
               2.4
             ],
             "teinte": [
-              214,
-              202,
-              178
+              220,
+              212,
+              193
             ],
             "socle": 3.6,
             "baies": [
@@ -2450,7 +3305,124 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": "pignon",
+              "1": "pignon",
+              "2": "pignon",
+              "3": {
+                "m": "arcades",
+                "n": 2,
+                "rez": [
+                  [
+                    "h_bois",
+                    2.3
+                  ],
+                  [
+                    "b_gris",
+                    1.15
+                  ]
+                ],
+                "etages": [
+                  [
+                    2.6,
+                    "b_gris",
+                    ""
+                  ],
+                  [
+                    3.5,
+                    "b_grands",
+                    "g"
+                  ],
+                  [
+                    3.3,
+                    "b_grands",
+                    ""
+                  ],
+                  [
+                    2.9,
+                    "b_grands",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  2,
+                  [
+                    5.26,
+                    1.85
+                  ]
+                ]
+              },
+              "4": "pignon",
+              "5": {
+                "m": "arcades",
+                "n": 4,
+                "rez": [
+                  [
+                    "h_baie",
+                    2.3
+                  ],
+                  [
+                    "h_nuit",
+                    2.3
+                  ],
+                  [
+                    "h_baie",
+                    2.3
+                  ],
+                  [
+                    "h_bois",
+                    2.6
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  3,
+                  [
+                    10.95,
+                    1.85
+                  ]
+                ]
+              },
+              "6": {
+                "m": "arcades",
+                "n": 1,
+                "rez": [
+                  [
+                    "b_petits",
+                    1.15
+                  ]
+                ],
+                "etages": [
+                  [
+                    2.6,
+                    "b_gris",
+                    ""
+                  ],
+                  [
+                    3.5,
+                    "b_grands",
+                    "g"
+                  ],
+                  [
+                    3.3,
+                    "b_grands",
+                    ""
+                  ],
+                  [
+                    2.9,
+                    "b_grands",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  1
+                ]
+              },
+              "7": "pignon"
+            }
           },
           {
             "poly": [
@@ -2479,15 +3451,15 @@
                 -218.7
               ]
             ],
-            "egout": 22.5,
+            "egout": 21.2,
             "comble": [
-              4.5,
-              2.4
+              3.6,
+              2.6
             ],
             "teinte": [
-              205,
-              172,
-              150
+              201,
+              194,
+              177
             ],
             "socle": 3.6,
             "baies": [
@@ -2521,7 +3493,84 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": "pignon",
+              "1": {
+                "m": "ocre",
+                "n": 2,
+                "rez": [
+                  [
+                    "h_bois",
+                    2.3
+                  ],
+                  [
+                    "b_gris",
+                    1.15
+                  ]
+                ],
+                "etages": [
+                  [
+                    3.5,
+                    "b_volets",
+                    "g"
+                  ],
+                  [
+                    3.4,
+                    "b_grands",
+                    "g"
+                  ],
+                  [
+                    3.1,
+                    "b_grands",
+                    "g"
+                  ],
+                  [
+                    2.8,
+                    "b_grands",
+                    "g"
+                  ],
+                  [
+                    2.4,
+                    "b_grands",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  1
+                ]
+              },
+              "2": "pignon",
+              "3": "pignon",
+              "4": {
+                "m": "ocre",
+                "n": 3,
+                "rez": [
+                  [
+                    "garage",
+                    2.3
+                  ],
+                  [
+                    "porte",
+                    1.05
+                  ],
+                  [
+                    "garage",
+                    2.0
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  2,
+                  [
+                    7.46,
+                    1.1
+                  ]
+                ]
+              },
+              "5": "pignon"
+            }
           },
           {
             "poly": [
@@ -2542,15 +3591,15 @@
                 -219.3
               ]
             ],
-            "egout": 21.5,
+            "egout": 19.6,
             "comble": [
-              4.5,
-              2.4
+              5.0,
+              2.6
             ],
             "teinte": [
-              214,
-              202,
-              178
+              208,
+              200,
+              182
             ],
             "socle": 3.6,
             "baies": [
@@ -2584,7 +3633,138 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": {
+                "m": "chaines",
+                "n": 2,
+                "rez": [
+                  [
+                    "v_vin",
+                    3.1,
+                    "dauphine-22",
+                    "toile_blanche"
+                  ],
+                  [
+                    "v_vin",
+                    3.0,
+                    "dauphine-23",
+                    "toile_blanche"
+                  ]
+                ],
+                "toit": [
+                  "l_pierre",
+                  2,
+                  [
+                    0.55,
+                    1.35
+                  ]
+                ]
+              },
+              "1": {
+                "m": "chaines",
+                "n": 5,
+                "rez": [
+                  [
+                    "garage",
+                    2.4
+                  ],
+                  [
+                    "b_grands",
+                    1.15
+                  ],
+                  [
+                    "v_vert",
+                    3.0,
+                    "dauphine-24"
+                  ],
+                  [
+                    "v_creme",
+                    3.0,
+                    "dauphine-25"
+                  ],
+                  [
+                    "h_bois",
+                    2.3
+                  ]
+                ],
+                "etages": [
+                  [
+                    3.7,
+                    "b_petits",
+                    ""
+                  ],
+                  [
+                    3.4,
+                    "b_petits",
+                    ""
+                  ],
+                  [
+                    3.1,
+                    "b_grands",
+                    ""
+                  ],
+                  [
+                    2.6,
+                    "b_store",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "l_pierre",
+                  4,
+                  [
+                    16.98,
+                    1.35
+                  ]
+                ]
+              },
+              "2": {
+                "m": "chaines",
+                "n": 2,
+                "rez": [
+                  [
+                    "b_petits",
+                    1.15
+                  ],
+                  [
+                    "porte",
+                    1.05
+                  ]
+                ],
+                "etages": [
+                  [
+                    3.7,
+                    "b_petits",
+                    ""
+                  ],
+                  [
+                    3.4,
+                    "b_petits",
+                    ""
+                  ],
+                  [
+                    3.1,
+                    "b_grands",
+                    ""
+                  ],
+                  [
+                    2.6,
+                    "b_store",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "l_pierre",
+                  2,
+                  [
+                    0.55,
+                    1.35
+                  ]
+                ]
+              },
+              "3": "pignon"
+            }
           },
           {
             "poly": [
@@ -2605,15 +3785,15 @@
                 -227.2
               ]
             ],
-            "egout": 21.5,
+            "egout": 20.8,
             "comble": [
-              4.5,
-              2.4
+              4.4,
+              2.2
             ],
             "teinte": [
-              205,
-              172,
-              150
+              214,
+              206,
+              188
             ],
             "socle": 3.6,
             "baies": [
@@ -2647,7 +3827,39 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": "pignon",
+              "1": "pignon",
+              "2": {
+                "m": "claire",
+                "n": 3,
+                "rez": [
+                  [
+                    "h_bois",
+                    2.4
+                  ],
+                  [
+                    "b_petits",
+                    1.2
+                  ],
+                  [
+                    "v_nuit",
+                    2.4,
+                    "dauphine-26"
+                  ]
+                ],
+                "toit": [
+                  "l_pierre",
+                  2,
+                  [
+                    7.59,
+                    1.6
+                  ]
+                ]
+              },
+              "3": "pignon"
+            }
           },
           {
             "poly": [
@@ -2668,15 +3880,15 @@
                 -228.3
               ]
             ],
-            "egout": 21.5,
+            "egout": 19.2,
             "comble": [
-              4.5,
+              4.7,
               2.4
             ],
             "teinte": [
-              214,
-              202,
-              178
+              220,
+              212,
+              193
             ],
             "socle": 3.6,
             "baies": [
@@ -2710,7 +3922,41 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": "pignon",
+              "1": "pignon",
+              "2": {
+                "m": "brune",
+                "n": 4,
+                "rez": [
+                  [
+                    "v_creme",
+                    3.2,
+                    "dauphine-27",
+                    "toile_vin"
+                  ],
+                  [
+                    "porte",
+                    1.0
+                  ],
+                  [
+                    "v_vert",
+                    3.2,
+                    "dauphine-28"
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  4,
+                  [
+                    0.55,
+                    1.85
+                  ]
+                ]
+              },
+              "3": "pignon"
+            }
           },
           {
             "poly": [
@@ -2731,15 +3977,15 @@
                 -233.8
               ]
             ],
-            "egout": 21,
+            "egout": 20.6,
             "comble": [
-              4.5,
+              3.7,
               2.4
             ],
             "teinte": [
-              205,
-              172,
-              150
+              201,
+              194,
+              177
             ],
             "socle": 3.6,
             "baies": [
@@ -2773,7 +4019,44 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": "pignon",
+              "1": "pignon",
+              "2": {
+                "m": "haute",
+                "n": 5,
+                "rez": [
+                  [
+                    "b_grands",
+                    1.1
+                  ],
+                  [
+                    "h_bois",
+                    2.4
+                  ],
+                  [
+                    "v_nuit",
+                    3.1,
+                    "dauphine-29",
+                    "toile_blanche"
+                  ],
+                  [
+                    "b_grands",
+                    1.1
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  5,
+                  [
+                    11.53,
+                    1.1
+                  ]
+                ]
+              },
+              "3": "pignon"
+            }
           },
           {
             "poly": [
@@ -2794,15 +4077,15 @@
                 -241.5
               ]
             ],
-            "egout": 21.5,
+            "egout": 21.4,
             "comble": [
-              4.5,
-              2.4
+              4.8,
+              2.8
             ],
             "teinte": [
-              214,
-              202,
-              178
+              208,
+              200,
+              182
             ],
             "socle": 3.6,
             "baies": [
@@ -2836,7 +4119,159 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": {
+                "m": "blonde",
+                "n": 5,
+                "rez": [
+                  [
+                    "v_vert",
+                    3.1,
+                    "dauphine-30"
+                  ],
+                  [
+                    "h_baie",
+                    2.5
+                  ],
+                  [
+                    "h_nuit",
+                    2.5
+                  ],
+                  [
+                    "v_vin",
+                    3.1,
+                    "dauphine-31",
+                    "toile_vin"
+                  ]
+                ],
+                "toit": [
+                  "l_pierre",
+                  3,
+                  [
+                    0.55,
+                    1.35
+                  ]
+                ]
+              },
+              "1": "pignon",
+              "2": {
+                "m": "blonde",
+                "n": 5,
+                "rez": [
+                  [
+                    "garage",
+                    2.4
+                  ],
+                  [
+                    "b_grands",
+                    1.15
+                  ],
+                  [
+                    "v_vert",
+                    3.0,
+                    "orfevres-3"
+                  ],
+                  [
+                    "v_creme",
+                    3.0,
+                    "orfevres-4"
+                  ],
+                  [
+                    "h_bois",
+                    2.3
+                  ]
+                ],
+                "etages": [
+                  [
+                    3.8,
+                    "b_gris",
+                    "g"
+                  ],
+                  [
+                    3.5,
+                    "b_gris",
+                    ""
+                  ],
+                  [
+                    3.2,
+                    "b_gris",
+                    ""
+                  ],
+                  [
+                    2.6,
+                    "b_gris",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "l_pierre",
+                  3,
+                  [
+                    0.55,
+                    1.35
+                  ]
+                ]
+              },
+              "3": {
+                "m": "blonde",
+                "n": 5,
+                "rez": [
+                  [
+                    "v_vert",
+                    3.0,
+                    "orfevres-5"
+                  ],
+                  [
+                    "v_creme",
+                    3.0,
+                    "orfevres-6"
+                  ],
+                  [
+                    "h_bois",
+                    2.3
+                  ],
+                  [
+                    "garage",
+                    2.4
+                  ],
+                  [
+                    "b_grands",
+                    1.15
+                  ]
+                ],
+                "etages": [
+                  [
+                    3.8,
+                    "b_gris",
+                    "g"
+                  ],
+                  [
+                    3.5,
+                    "b_gris",
+                    ""
+                  ],
+                  [
+                    3.2,
+                    "b_gris",
+                    ""
+                  ],
+                  [
+                    2.6,
+                    "b_gris",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "l_pierre",
+                  3,
+                  [
+                    16.67,
+                    1.35
+                  ]
+                ]
+              }
+            }
           },
           {
             "poly": [
@@ -2863,9 +4298,9 @@
               2.4
             ],
             "teinte": [
-              205,
-              172,
-              150
+              214,
+              206,
+              188
             ],
             "socle": 3.6,
             "baies": [
@@ -2899,7 +4334,65 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": "pignon",
+              "1": "pignon",
+              "2": {
+                "m": "haute",
+                "n": 3,
+                "rez": [
+                  [
+                    "b_gris",
+                    1.15
+                  ],
+                  [
+                    "garage",
+                    2.4
+                  ],
+                  [
+                    "b_petits",
+                    1.15
+                  ]
+                ],
+                "etages": [
+                  [
+                    3.3,
+                    "b_grands",
+                    "g"
+                  ],
+                  [
+                    3.1,
+                    "b_volets",
+                    ""
+                  ],
+                  [
+                    3.0,
+                    "b_grands",
+                    "g"
+                  ],
+                  [
+                    2.8,
+                    "b_grands",
+                    ""
+                  ],
+                  [
+                    2.4,
+                    "b_store",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  3,
+                  [
+                    7.14,
+                    1.6
+                  ]
+                ]
+              },
+              "3": "pignon"
+            }
           },
           {
             "poly": [
@@ -2926,9 +4419,9 @@
               2.4
             ],
             "teinte": [
-              214,
-              202,
-              178
+              220,
+              212,
+              193
             ],
             "socle": 3.6,
             "baies": [
@@ -2962,7 +4455,56 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": "pignon",
+              "1": "pignon",
+              "2": {
+                "m": "blanche",
+                "n": 2,
+                "rez": [
+                  [
+                    "b_petits",
+                    1.15
+                  ],
+                  [
+                    "porte",
+                    1.05
+                  ]
+                ],
+                "etages": [
+                  [
+                    3.5,
+                    "b_grands",
+                    "g"
+                  ],
+                  [
+                    3.2,
+                    "b_grands",
+                    "g"
+                  ],
+                  [
+                    3.0,
+                    "b_volets",
+                    ""
+                  ],
+                  [
+                    2.6,
+                    "b_grands",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  2,
+                  [
+                    0.55,
+                    1.85
+                  ]
+                ]
+              },
+              "3": "pignon"
+            }
           },
           {
             "poly": [
@@ -2989,9 +4531,9 @@
               2.4
             ],
             "teinte": [
-              205,
-              172,
-              150
+              201,
+              194,
+              177
             ],
             "socle": 3.6,
             "baies": [
@@ -3025,7 +4567,55 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": "pignon",
+              "1": "pignon",
+              "2": {
+                "m": "taille",
+                "n": 3,
+                "rez": [
+                  [
+                    "b_grands",
+                    1.15
+                  ],
+                  [
+                    "h_bois",
+                    2.3
+                  ],
+                  [
+                    "b_gris",
+                    1.15
+                  ]
+                ],
+                "etages": [
+                  [
+                    3.6,
+                    "b_gris",
+                    "g"
+                  ],
+                  [
+                    3.4,
+                    "b_gris",
+                    ""
+                  ],
+                  [
+                    3.0,
+                    "b_gris",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  2,
+                  [
+                    7.59,
+                    1.1
+                  ]
+                ]
+              },
+              "3": "pignon"
+            }
           },
           {
             "poly": [
@@ -3052,9 +4642,9 @@
               2.4
             ],
             "teinte": [
-              214,
-              202,
-              178
+              208,
+              200,
+              182
             ],
             "socle": 3.6,
             "baies": [
@@ -3088,7 +4678,60 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": "pignon",
+              "1": "pignon",
+              "2": {
+                "m": "brune",
+                "n": 3,
+                "rez": [
+                  [
+                    "b_gris",
+                    1.15
+                  ],
+                  [
+                    "garage",
+                    2.4
+                  ],
+                  [
+                    "b_petits",
+                    1.15
+                  ]
+                ],
+                "etages": [
+                  [
+                    3.6,
+                    "b_grands",
+                    "g"
+                  ],
+                  [
+                    3.3,
+                    "b_store",
+                    ""
+                  ],
+                  [
+                    3.0,
+                    "b_grands",
+                    ""
+                  ],
+                  [
+                    2.7,
+                    "b_grands",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  3,
+                  [
+                    0.55,
+                    1.35
+                  ]
+                ]
+              },
+              "3": "pignon"
+            }
           },
           {
             "poly": [
@@ -3124,8 +4767,8 @@
             ],
             "teinte": [
               214,
-              202,
-              178
+              206,
+              188
             ],
             "socle": 3.6,
             "baies": [
@@ -3159,7 +4802,171 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": "pignon",
+              "1": {
+                "m": "persiennes",
+                "n": 2,
+                "rez": [
+                  [
+                    "garage",
+                    2.4
+                  ],
+                  [
+                    "b_petits",
+                    1.15
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  2,
+                  [
+                    0.55,
+                    1.6
+                  ]
+                ]
+              },
+              "2": {
+                "m": "persiennes",
+                "n": 2,
+                "rez": [
+                  [
+                    "b_petits",
+                    1.15
+                  ],
+                  [
+                    "porte",
+                    1.05
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  2,
+                  [
+                    7.9,
+                    1.6
+                  ]
+                ]
+              },
+              "3": {
+                "m": "persiennes",
+                "n": 5,
+                "rez": [
+                  [
+                    "v_vert",
+                    3.0,
+                    "dauphine-32"
+                  ],
+                  [
+                    "v_creme",
+                    3.0,
+                    "dauphine-33"
+                  ],
+                  [
+                    "h_bois",
+                    2.3
+                  ],
+                  [
+                    "garage",
+                    2.4
+                  ],
+                  [
+                    "b_grands",
+                    1.15
+                  ]
+                ],
+                "etages": [
+                  [
+                    3.4,
+                    "b_grands",
+                    ""
+                  ],
+                  [
+                    3.2,
+                    "b_grands",
+                    ""
+                  ],
+                  [
+                    2.9,
+                    "b_grands",
+                    ""
+                  ],
+                  [
+                    2.5,
+                    "b_gris",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  4,
+                  [
+                    0.55,
+                    1.6
+                  ]
+                ]
+              },
+              "4": {
+                "m": "persiennes",
+                "n": 5,
+                "rez": [
+                  [
+                    "h_bois",
+                    2.3
+                  ],
+                  [
+                    "garage",
+                    2.4
+                  ],
+                  [
+                    "b_grands",
+                    1.15
+                  ],
+                  [
+                    "v_vert",
+                    3.0,
+                    "orfevres-7"
+                  ],
+                  [
+                    "v_creme",
+                    3.0,
+                    "orfevres-8"
+                  ]
+                ],
+                "etages": [
+                  [
+                    3.4,
+                    "b_grands",
+                    ""
+                  ],
+                  [
+                    3.2,
+                    "b_grands",
+                    ""
+                  ],
+                  [
+                    2.9,
+                    "b_grands",
+                    ""
+                  ],
+                  [
+                    2.5,
+                    "b_gris",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  4,
+                  [
+                    16.09,
+                    1.6
+                  ]
+                ]
+              },
+              "5": "pignon"
+            }
           },
           {
             "poly": [
@@ -3194,9 +5001,9 @@
               2.4
             ],
             "teinte": [
-              214,
-              202,
-              178
+              220,
+              212,
+              193
             ],
             "socle": 3.6,
             "baies": [
@@ -3230,7 +5037,97 @@
               205,
               182
             ],
-            "solide": 1
+            "solide": 1,
+            "cotes": {
+              "0": "pignon",
+              "1": "pignon",
+              "2": {
+                "m": "blanche",
+                "n": 5,
+                "rez": [
+                  [
+                    "v_vert",
+                    3.0,
+                    "orfevres-9"
+                  ],
+                  [
+                    "v_creme",
+                    3.0,
+                    "orfevres-10"
+                  ],
+                  [
+                    "h_bois",
+                    2.3
+                  ],
+                  [
+                    "garage",
+                    2.4
+                  ],
+                  [
+                    "b_grands",
+                    1.15
+                  ]
+                ],
+                "etages": [
+                  [
+                    3.5,
+                    "b_grands",
+                    "g"
+                  ],
+                  [
+                    3.2,
+                    "b_grands",
+                    "g"
+                  ],
+                  [
+                    3.0,
+                    "b_volets",
+                    ""
+                  ],
+                  [
+                    2.6,
+                    "b_grands",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  5,
+                  [
+                    0.55,
+                    1.85
+                  ]
+                ]
+              },
+              "3": "pignon",
+              "4": "loin",
+              "5": {
+                "m": "blanche",
+                "n": 3,
+                "rez": [
+                  [
+                    "garage",
+                    2.4
+                  ],
+                  [
+                    "b_petits",
+                    1.15
+                  ],
+                  [
+                    "porte",
+                    1.05
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  3,
+                  [
+                    8.16,
+                    1.85
+                  ]
+                ]
+              }
+            }
           },
           {
             "poly": [
@@ -3262,32 +5159,6 @@
               178
             ],
             "socle": 4.2,
-            "baies": [
-              4.0,
-              1.5,
-              [
-                [
-                  0.8,
-                  3.6
-                ],
-                [
-                  5.0,
-                  7.6
-                ],
-                [
-                  9.0,
-                  11.4
-                ],
-                [
-                  12.7,
-                  14.9
-                ],
-                [
-                  16.2,
-                  18.2
-                ]
-              ]
-            ],
             "rez": [
               216,
               205,
@@ -3299,7 +5170,71 @@
                 0,
                 -1
               ]
-            ]
+            ],
+            "cotes": {
+              "1": "loin",
+              "2": {
+                "m": "quai-pierre",
+                "n": 11,
+                "rez": [
+                  [
+                    "v_vin",
+                    3.2,
+                    "quai-1",
+                    "toile_vin"
+                  ],
+                  [
+                    "v_nuit",
+                    3.1,
+                    "quai-2"
+                  ],
+                  [
+                    "h_bois",
+                    2.5
+                  ],
+                  [
+                    "v_vert",
+                    3.2,
+                    "quai-3"
+                  ],
+                  [
+                    "v_creme",
+                    3.2,
+                    "quai-4",
+                    "toile_blanche"
+                  ],
+                  [
+                    "v_vin",
+                    3.0,
+                    "quai-5"
+                  ],
+                  [
+                    "h_baie",
+                    2.4
+                  ],
+                  [
+                    "v_nuit",
+                    3.2,
+                    "quai-6",
+                    "toile_blanche"
+                  ],
+                  [
+                    "v_vert",
+                    3.1,
+                    "quai-7"
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  9,
+                  [
+                    33.29,
+                    1.1
+                  ]
+                ]
+              },
+              "3": "pignon"
+            }
           },
           {
             "poly": [
@@ -3355,32 +5290,6 @@
               178
             ],
             "socle": 4.2,
-            "baies": [
-              4.0,
-              1.5,
-              [
-                [
-                  0.8,
-                  3.6
-                ],
-                [
-                  5.0,
-                  7.6
-                ],
-                [
-                  9.0,
-                  11.4
-                ],
-                [
-                  12.7,
-                  14.9
-                ],
-                [
-                  16.2,
-                  18.2
-                ]
-              ]
-            ],
             "rez": [
               216,
               205,
@@ -3392,7 +5301,41 @@
                 0,
                 -1
               ]
-            ]
+            ],
+            "cotes": {
+              "1": "pignon",
+              "5": "pignon",
+              "7": "pignon",
+              "8": {
+                "m": "quai-creme",
+                "n": 4,
+                "rez": [
+                  [
+                    "v_creme",
+                    3.2,
+                    "quai-8"
+                  ],
+                  [
+                    "h_bois",
+                    2.4
+                  ],
+                  [
+                    "v_vert",
+                    3.2,
+                    "quai-9",
+                    "toile_blanche"
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  4,
+                  [
+                    0.55,
+                    1.35
+                  ]
+                ]
+              }
+            }
           },
           {
             "poly": [
@@ -3432,32 +5375,6 @@
               178
             ],
             "socle": 4.2,
-            "baies": [
-              4.0,
-              1.5,
-              [
-                [
-                  0.8,
-                  3.6
-                ],
-                [
-                  5.0,
-                  7.6
-                ],
-                [
-                  9.0,
-                  11.4
-                ],
-                [
-                  12.7,
-                  14.9
-                ],
-                [
-                  16.2,
-                  18.2
-                ]
-              ]
-            ],
             "rez": [
               216,
               205,
@@ -3469,7 +5386,105 @@
                 0,
                 -1
               ]
-            ]
+            ],
+            "cotes": {
+              "1": "pignon",
+              "3": {
+                "m": "quai-blond",
+                "n": 7,
+                "rez": [
+                  [
+                    "garage",
+                    2.4
+                  ],
+                  [
+                    "b_grands",
+                    1.15
+                  ],
+                  [
+                    "v_vert",
+                    3.0,
+                    "quai-10"
+                  ],
+                  [
+                    "v_creme",
+                    3.0,
+                    "quai-11"
+                  ],
+                  [
+                    "h_bois",
+                    2.3
+                  ],
+                  [
+                    "garage",
+                    2.4
+                  ],
+                  [
+                    "b_grands",
+                    1.15
+                  ]
+                ],
+                "etages": [
+                  [
+                    3.6,
+                    "b_petits",
+                    "g"
+                  ],
+                  [
+                    3.4,
+                    "b_petits",
+                    ""
+                  ],
+                  [
+                    3.1,
+                    "b_petits",
+                    ""
+                  ],
+                  [
+                    2.7,
+                    "b_petits",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "l_pierre",
+                  5,
+                  [
+                    0.55,
+                    1.6
+                  ]
+                ]
+              },
+              "4": {
+                "m": "quai-blond",
+                "n": 4,
+                "rez": [
+                  [
+                    "v_nuit",
+                    3.2,
+                    "quai-12"
+                  ],
+                  [
+                    "v_vin",
+                    3.1,
+                    "quai-13",
+                    "toile_vin"
+                  ],
+                  [
+                    "h_nuit",
+                    2.4
+                  ]
+                ],
+                "toit": [
+                  "l_pierre",
+                  3,
+                  [
+                    12.32,
+                    1.6
+                  ]
+                ]
+              }
+            }
           },
           {
             "poly": [
@@ -3521,32 +5536,6 @@
               178
             ],
             "socle": 4.2,
-            "baies": [
-              4.0,
-              1.5,
-              [
-                [
-                  0.8,
-                  3.6
-                ],
-                [
-                  5.0,
-                  7.6
-                ],
-                [
-                  9.0,
-                  11.4
-                ],
-                [
-                  12.7,
-                  14.9
-                ],
-                [
-                  16.2,
-                  18.2
-                ]
-              ]
-            ],
             "rez": [
               216,
               205,
@@ -3558,7 +5547,43 @@
                 0,
                 -1
               ]
-            ]
+            ],
+            "cotes": {
+              "0": "pignon",
+              "2": "pignon",
+              "3": "pignon",
+              "4": "pignon",
+              "6": "pignon",
+              "7": {
+                "m": "quai-gris",
+                "n": 3,
+                "rez": [
+                  [
+                    "v_vert",
+                    3.1,
+                    "quai-14"
+                  ],
+                  [
+                    "porte",
+                    1.1
+                  ],
+                  [
+                    "v_creme",
+                    3.1,
+                    "quai-15",
+                    "toile_blanche"
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  3,
+                  [
+                    9.88,
+                    1.85
+                  ]
+                ]
+              }
+            }
           },
           {
             "poly": [
@@ -3614,32 +5639,6 @@
               178
             ],
             "socle": 4.2,
-            "baies": [
-              4.0,
-              1.5,
-              [
-                [
-                  0.8,
-                  3.6
-                ],
-                [
-                  5.0,
-                  7.6
-                ],
-                [
-                  9.0,
-                  11.4
-                ],
-                [
-                  12.7,
-                  14.9
-                ],
-                [
-                  16.2,
-                  18.2
-                ]
-              ]
-            ],
             "rez": [
               216,
               205,
@@ -3651,7 +5650,35 @@
                 0,
                 -1
               ]
-            ]
+            ],
+            "cotes": {
+              "2": "pignon",
+              "4": "pignon",
+              "7": "pignon",
+              "8": {
+                "m": "quai-pierre",
+                "n": 3,
+                "rez": [
+                  [
+                    "h_bois",
+                    2.4
+                  ],
+                  [
+                    "v_vin",
+                    3.2,
+                    "quai-16"
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  2,
+                  [
+                    8.38,
+                    1.1
+                  ]
+                ]
+              }
+            }
           },
           {
             "poly": [
@@ -3683,32 +5710,6 @@
               178
             ],
             "socle": 4.2,
-            "baies": [
-              4.0,
-              1.5,
-              [
-                [
-                  0.8,
-                  3.6
-                ],
-                [
-                  5.0,
-                  7.6
-                ],
-                [
-                  9.0,
-                  11.4
-                ],
-                [
-                  12.7,
-                  14.9
-                ],
-                [
-                  16.2,
-                  18.2
-                ]
-              ]
-            ],
             "rez": [
               216,
               205,
@@ -3720,7 +5721,117 @@
                 0,
                 -1
               ]
-            ]
+            ],
+            "cotes": {
+              "0": {
+                "m": "quai-creme",
+                "n": 5,
+                "rez": [
+                  [
+                    "garage",
+                    2.4
+                  ],
+                  [
+                    "b_grands",
+                    1.15
+                  ],
+                  [
+                    "v_vert",
+                    3.0,
+                    "quai-17"
+                  ],
+                  [
+                    "v_creme",
+                    3.0,
+                    "quai-18"
+                  ],
+                  [
+                    "h_bois",
+                    2.3
+                  ]
+                ],
+                "etages": [
+                  [
+                    3.5,
+                    "b_gris",
+                    "g"
+                  ],
+                  [
+                    3.3,
+                    "b_gris",
+                    ""
+                  ],
+                  [
+                    3.1,
+                    "b_gris",
+                    ""
+                  ],
+                  [
+                    2.9,
+                    "b_store",
+                    ""
+                  ],
+                  [
+                    2.5,
+                    "b_gris",
+                    ""
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  5,
+                  [
+                    0.55,
+                    1.35
+                  ]
+                ]
+              },
+              "2": "pignon",
+              "3": {
+                "m": "quai-creme",
+                "n": 7,
+                "rez": [
+                  [
+                    "v_nuit",
+                    3.2,
+                    "quai-19",
+                    "toile_vin"
+                  ],
+                  [
+                    "b_grands",
+                    1.2
+                  ],
+                  [
+                    "v_creme",
+                    3.2,
+                    "quai-20"
+                  ],
+                  [
+                    "h_bois",
+                    2.4
+                  ],
+                  [
+                    "v_vert",
+                    3.2,
+                    "quai-21"
+                  ],
+                  [
+                    "v_vin",
+                    3.2,
+                    "quai-22",
+                    "toile_blanche"
+                  ]
+                ],
+                "toit": [
+                  "lucarne",
+                  7,
+                  [
+                    21.32,
+                    1.35
+                  ]
+                ]
+              }
+            }
           },
           {
             "poly": [
@@ -3751,30 +5862,15 @@
               205,
               182
             ],
-            "baies": [
-              7,
-              2.4,
-              [
-                [
-                  1.8,
-                  5.2
-                ],
-                [
-                  7.2,
-                  11.6
-                ],
-                [
-                  13.2,
-                  14.8
-                ]
-              ]
-            ],
             "vers": [
               [
                 0,
                 -1
               ]
-            ]
+            ],
+            "cotes": {
+              "*": "loin"
+            }
           },
           {
             "poly": [
@@ -3805,26 +5901,15 @@
               205,
               182
             ],
-            "baies": [
-              6,
-              2.2,
-              [
-                [
-                  1.8,
-                  5.2
-                ],
-                [
-                  7,
-                  11.4
-                ]
-              ]
-            ],
             "vers": [
               [
                 0,
                 1
               ]
-            ]
+            ],
+            "cotes": {
+              "*": "loin"
+            }
           }
         ],
         "rangees": [
@@ -3847,35 +5932,16 @@
               4.5,
               2.6
             ],
-            "baies": [
-              4.8,
-              1.8,
-              [
-                [
-                  0.8,
-                  3.6
-                ],
-                [
-                  5.2,
-                  7.8
-                ],
-                [
-                  9.2,
-                  11.6
-                ],
-                [
-                  13,
-                  15
-                ]
-              ]
-            ],
             "vers": [
               [
                 0,
                 -1
               ]
             ],
-            "large": 21
+            "large": 21,
+            "cotes": {
+              "*": "loin"
+            }
           },
           {
             "ligne": [
@@ -3896,35 +5962,16 @@
               4.5,
               2.6
             ],
-            "baies": [
-              4.8,
-              1.8,
-              [
-                [
-                  0.8,
-                  3.6
-                ],
-                [
-                  5.2,
-                  7.8
-                ],
-                [
-                  9.2,
-                  11.6
-                ],
-                [
-                  13,
-                  15
-                ]
-              ]
-            ],
             "vers": [
               [
                 0,
                 -1
               ]
             ],
-            "large": 21
+            "large": 21,
+            "cotes": {
+              "*": "loin"
+            }
           },
           {
             "ligne": [
@@ -3945,35 +5992,16 @@
               4.5,
               2.6
             ],
-            "baies": [
-              4.8,
-              1.8,
-              [
-                [
-                  0.8,
-                  3.6
-                ],
-                [
-                  5.2,
-                  7.8
-                ],
-                [
-                  9.2,
-                  11.6
-                ],
-                [
-                  13,
-                  15
-                ]
-              ]
-            ],
             "vers": [
               [
                 0,
                 -1
               ]
             ],
-            "large": 26
+            "large": 26,
+            "cotes": {
+              "*": "loin"
+            }
           },
           {
             "ligne": [
@@ -3998,35 +6026,16 @@
               4.5,
               2.6
             ],
-            "baies": [
-              4.8,
-              1.8,
-              [
-                [
-                  0.8,
-                  3.6
-                ],
-                [
-                  5.2,
-                  7.8
-                ],
-                [
-                  9.2,
-                  11.6
-                ],
-                [
-                  13,
-                  15
-                ]
-              ]
-            ],
             "vers": [
               [
                 0,
                 1
               ]
             ],
-            "large": 21
+            "large": 21,
+            "cotes": {
+              "*": "loin"
+            }
           },
           {
             "ligne": [
@@ -4051,35 +6060,16 @@
               4.5,
               2.6
             ],
-            "baies": [
-              4.8,
-              1.8,
-              [
-                [
-                  0.8,
-                  3.6
-                ],
-                [
-                  5.2,
-                  7.8
-                ],
-                [
-                  9.2,
-                  11.6
-                ],
-                [
-                  13,
-                  15
-                ]
-              ]
-            ],
             "vers": [
               [
                 0,
                 1
               ]
             ],
-            "large": 17
+            "large": 17,
+            "cotes": {
+              "*": "loin"
+            }
           },
           {
             "ligne": [
@@ -4105,20 +6095,6 @@
               218,
               200
             ],
-            "baies": [
-              5.6,
-              2.2,
-              [
-                [
-                  2,
-                  6
-                ],
-                [
-                  8,
-                  14.5
-                ]
-              ]
-            ],
             "vers": [
               [
                 -1,
@@ -4126,7 +6102,10 @@
               ]
             ],
             "large": 52,
-            "prof": 30
+            "prof": 30,
+            "cotes": {
+              "*": "justice"
+            }
           },
           {
             "ligne": [
@@ -4147,28 +6126,6 @@
               4.5,
               2.6
             ],
-            "baies": [
-              4.8,
-              1.8,
-              [
-                [
-                  0.8,
-                  3.6
-                ],
-                [
-                  5.2,
-                  7.8
-                ],
-                [
-                  9.2,
-                  11.6
-                ],
-                [
-                  13,
-                  15
-                ]
-              ]
-            ],
             "vers": [
               [
                 0,
@@ -4180,7 +6137,10 @@
               222,
               212,
               190
-            ]
+            ],
+            "cotes": {
+              "*": "loin"
+            }
           },
           {
             "ligne": [
@@ -4201,28 +6161,6 @@
               4.5,
               2.6
             ],
-            "baies": [
-              4.8,
-              1.8,
-              [
-                [
-                  0.8,
-                  3.6
-                ],
-                [
-                  5.2,
-                  7.8
-                ],
-                [
-                  9.2,
-                  11.6
-                ],
-                [
-                  13,
-                  15
-                ]
-              ]
-            ],
             "vers": [
               [
                 0,
@@ -4234,7 +6172,10 @@
               222,
               212,
               190
-            ]
+            ],
+            "cotes": {
+              "*": "loin"
+            }
           }
         ],
         "domes": [
@@ -4291,7 +6232,436 @@
           264,
           -154
         ]
-      ]
+      ],
+      "facade_dauphine": {
+        "coupe": 1720,
+        "maisons": {
+          "pavillon-nord": {
+            "famille": "pav",
+            "mur_rez": "z_refend",
+            "rez_h": 4.7,
+            "etages": [
+              [
+                4.1,
+                "b_petits",
+                "c"
+              ],
+              [
+                3.9,
+                "b_petits",
+                "c"
+              ]
+            ]
+          },
+          "pavillon-sud": {
+            "famille": "pav",
+            "mur_rez": "z_refend",
+            "rez_h": 4.8,
+            "etages": [
+              [
+                4.2,
+                "b_petits",
+                "cg"
+              ],
+              [
+                4.0,
+                "b_petits",
+                "c"
+              ]
+            ]
+          },
+          "blanche": {
+            "famille": "crep",
+            "mur_rez": "z_enduit",
+            "rez_h": 4.2,
+            "etages": [
+              [
+                3.5,
+                "b_grands",
+                "cg"
+              ],
+              [
+                3.2,
+                "b_grands",
+                "cg"
+              ],
+              [
+                3.0,
+                "b_volets",
+                "c"
+              ],
+              [
+                2.6,
+                "b_grands",
+                ""
+              ]
+            ]
+          },
+          "chaines": {
+            "famille": "bri",
+            "mur_rez": "z_refend",
+            "rez_h": 4.5,
+            "etages": [
+              [
+                3.7,
+                "b_petits",
+                "c"
+              ],
+              [
+                3.4,
+                "b_petits",
+                "c"
+              ],
+              [
+                3.1,
+                "b_grands",
+                "c"
+              ],
+              [
+                2.6,
+                "b_store",
+                ""
+              ]
+            ]
+          },
+          "taille": {
+            "famille": "pier",
+            "mur_rez": "z_refend",
+            "rez_h": 4.4,
+            "etages": [
+              [
+                3.6,
+                "b_gris",
+                "cg"
+              ],
+              [
+                3.4,
+                "b_gris",
+                "c"
+              ],
+              [
+                3.0,
+                "b_gris",
+                "c"
+              ]
+            ]
+          },
+          "ocre": {
+            "famille": "ocre",
+            "mur_rez": "z_enduit",
+            "rez_h": 4.3,
+            "etages": [
+              [
+                3.5,
+                "b_volets",
+                "cg"
+              ],
+              [
+                3.4,
+                "b_grands",
+                "cg"
+              ],
+              [
+                3.1,
+                "b_grands",
+                "cg"
+              ],
+              [
+                2.8,
+                "b_grands",
+                "g"
+              ],
+              [
+                2.4,
+                "b_grands",
+                ""
+              ]
+            ]
+          },
+          "brune": {
+            "famille": "bru",
+            "mur_rez": "z_enduit",
+            "rez_h": 4.1,
+            "etages": [
+              [
+                3.6,
+                "b_grands",
+                "cg"
+              ],
+              [
+                3.3,
+                "b_store",
+                "c"
+              ],
+              [
+                3.0,
+                "b_grands",
+                "c"
+              ],
+              [
+                2.7,
+                "b_grands",
+                ""
+              ]
+            ]
+          },
+          "persiennes": {
+            "famille": "gris",
+            "mur_rez": "z_enduit",
+            "rez_h": 4.0,
+            "etages": [
+              [
+                3.4,
+                "b_grands",
+                "cv"
+              ],
+              [
+                3.2,
+                "b_grands",
+                "cv"
+              ],
+              [
+                2.9,
+                "b_grands",
+                "cv"
+              ],
+              [
+                2.5,
+                "b_gris",
+                ""
+              ]
+            ]
+          },
+          "arcades": {
+            "famille": "bri",
+            "mur_rez": "z_refend",
+            "rez_h": 5.0,
+            "etages": [
+              [
+                2.6,
+                "b_gris",
+                "c"
+              ],
+              [
+                3.5,
+                "b_grands",
+                "cg"
+              ],
+              [
+                3.3,
+                "b_grands",
+                "c"
+              ],
+              [
+                2.9,
+                "b_grands",
+                ""
+              ]
+            ]
+          },
+          "claire": {
+            "famille": "crep",
+            "mur_rez": "z_refend",
+            "rez_h": 4.6,
+            "etages": [
+              [
+                3.7,
+                "b_petits",
+                "cg"
+              ],
+              [
+                3.4,
+                "b_petits",
+                "c"
+              ],
+              [
+                3.1,
+                "b_store",
+                "c"
+              ],
+              [
+                2.6,
+                "b_petits",
+                ""
+              ]
+            ]
+          },
+          "haute": {
+            "famille": "pier",
+            "mur_rez": "z_enduit",
+            "rez_h": 4.0,
+            "etages": [
+              [
+                3.3,
+                "b_grands",
+                "cg"
+              ],
+              [
+                3.1,
+                "b_volets",
+                "c"
+              ],
+              [
+                3.0,
+                "b_grands",
+                "cg"
+              ],
+              [
+                2.8,
+                "b_grands",
+                ""
+              ],
+              [
+                2.4,
+                "b_store",
+                ""
+              ]
+            ]
+          },
+          "blonde": {
+            "famille": "ocre",
+            "mur_rez": "z_refend",
+            "rez_h": 4.7,
+            "etages": [
+              [
+                3.8,
+                "b_gris",
+                "cg"
+              ],
+              [
+                3.5,
+                "b_gris",
+                "c"
+              ],
+              [
+                3.2,
+                "b_gris",
+                "c"
+              ],
+              [
+                2.6,
+                "b_gris",
+                ""
+              ]
+            ]
+          },
+          "quai-pierre": {
+            "famille": "pier",
+            "mur_rez": "z_refend",
+            "rez_h": 4.8,
+            "baie": 1.35,
+            "etages": [
+              [
+                3.7,
+                "b_grands",
+                "cg"
+              ],
+              [
+                3.4,
+                "b_grands",
+                "c"
+              ],
+              [
+                3.1,
+                "b_grands",
+                ""
+              ],
+              [
+                2.7,
+                "b_grands",
+                ""
+              ]
+            ]
+          },
+          "quai-creme": {
+            "famille": "crep",
+            "mur_rez": "z_enduit",
+            "rez_h": 4.3,
+            "etages": [
+              [
+                3.5,
+                "b_gris",
+                "cg"
+              ],
+              [
+                3.3,
+                "b_gris",
+                "c"
+              ],
+              [
+                3.1,
+                "b_gris",
+                ""
+              ],
+              [
+                2.9,
+                "b_store",
+                ""
+              ],
+              [
+                2.5,
+                "b_gris",
+                ""
+              ]
+            ]
+          },
+          "quai-blond": {
+            "famille": "ocre",
+            "mur_rez": "z_refend",
+            "rez_h": 4.6,
+            "etages": [
+              [
+                3.6,
+                "b_petits",
+                "cg"
+              ],
+              [
+                3.4,
+                "b_petits",
+                "c"
+              ],
+              [
+                3.1,
+                "b_petits",
+                ""
+              ],
+              [
+                2.7,
+                "b_petits",
+                ""
+              ]
+            ]
+          },
+          "quai-gris": {
+            "famille": "gris",
+            "mur_rez": "z_enduit",
+            "rez_h": 4.2,
+            "etages": [
+              [
+                3.6,
+                "b_grands",
+                "cv"
+              ],
+              [
+                3.3,
+                "b_grands",
+                "cv"
+              ],
+              [
+                3.0,
+                "b_grands",
+                ""
+              ],
+              [
+                2.7,
+                "b_grands",
+                ""
+              ]
+            ]
+          }
+        }
+      },
+      "grain_vrai": true
     }
   },
   "catalogue": {

@@ -1,4 +1,4 @@
-# Orfèvres : de la sortie du Pont Neuf au parvis (T825, relevé et brouillon)
+# Orfèvres : de la sortie du Pont Neuf au parvis (T825, étape 1 faite)
 
 29 déc. 2026. Lieu `orfevres`, `horsJeu` : ni `parent` (`pontneuf` sans fiche) ni barrière. Repère du jeu en mètres (obélisque, x est, y nord, tourné de 25,8°). « OSM » : OpenStreetMap ; « Ville » : données de la Ville de Paris ; « (s) » : supposé ; le reste mesuré sur ces données.
 
@@ -10,7 +10,7 @@
 - **Quai des Orfèvres** : sens unique, chaussée environ 9 m (bordures y -353,1 et -344,0 à x 2060), trottoirs environ 2 m. Parapet côté Seine (x ; y) : 1855 ; -281, 1900 ; -304, 1950 ; -333, 2000 ; -346, 2060 ; -355.
 - **Boulevard du Palais**, à y -260 : grille x 2107,7, trottoir ouest 9 m, chaussée 14,4 m (x 2116,8 à 2131,2), trottoir est 7,5 m, façades x 2138,7.
 - **Quai du Marché-Neuf** : chaussée 13 m, trottoirs 3,9 et 3,7 m, parapet y -367 (x 2160) à -373 (x 2265), façades nord y -347 à -352. Ligne axiale jaune, stationnement des deux côtés (photo).
-- **Pont Saint-Michel** : 30,8 m entre murs, chaussée 17,9 m, axe x 2107,7. Arches de pierre à médaillons (photo) ; N et couronne, nombre d'arches : trois (s).
+- **Pont Saint-Michel** : 30,8 m entre murs, chaussée 17,9 m, axe x 2107,7. Arches de pierre à médaillons (photo) ; N et couronne ; trois arches en plein cintre, 62 m sur 30 m, 1857 (Wikipédia, « Pont Saint-Michel (Paris) »). Le relevé donne environ 53 m entre les murs de quai : c'est la longueur bâtie dans le jeu.
 - **Seine** : niveau, hauteur du parapet (1 m) et du mur de quai, berge basse : (s), à reprendre du Louvre (`quais.py`).
 
 ## Palais de Justice et Sainte-Chapelle
@@ -27,7 +27,15 @@
 ## Teintes (photo au soir couvert, sombres : à éclaircir (s))
 Pierre #736a5c, pavillon gris #626157, toit de la chapelle #808483, flèche #5c626b, dôme #767e82, or #81653c (jeu : plus vif), fer #555650 ; Ville : toit chapelle #B3B2B8, flèche #4F4F4F.
 
-## À dessiner à la main (le brouillon n'a que des façades courantes, les arbres et le mobilier)
+## État après l'étape 1 (volumes, lumière, sol)
+- Bâti : Seine, quais, parapets solides, berge basse hors d'atteinte ; pont à trois arches où l'on marche et roule, son bout sud fermé ; Palais, place Dauphine, caserne et tribunal en masses à baies plates ; tourelle d'angle ; grille et piliers de la cour du Mai ; Sainte-Chapelle à ses cotes ; Notre-Dame en silhouette ; dalles, bordures, enrobé.
+- Budgets au pire : 30 851 triangles, 20 appels, 627 260 octets, 4,2 Mio de textures (brouillon : 33 170, 26, 1 227 576, 17,8).
+- Supposé : hauteur de la plupart des masses, bâtiment de la fontaine Saint-Michel (place et volume), rampe vers la berge à x 1943 à 1952, fermée par le parapet. « Dôme » du boulevard : fait en pavillon central à comble carré, sans coupole.
+- Vues : la chapelle se voit du boulevard par-dessus la grille, sa flèche sort du haut de l'image ; du quai des Orfèvres les façades du Palais la cachent (calcul). Notre-Dame se voit du pont et de la moitié est du Marché-Neuf, pas de son entrée ouest, où la caserne la cache.
+- Faible : baies plates et grises, façades nues, joints du sol sans usure marquée.
+- Notre-Dame touche l'aire de `notredame` : un relief de plus de 0,5 m sur sa façade serait ôté par `chez_voisin`. À ôter d'ici quand ce lieu montrera la sienne au loin.
+
+## À dessiner à la main (vu du brouillon ; 1, 2, 4 et 6 faits en volume, 3 sans l'or, 5 sans décor)
 1. Parapet, mur de quai, eau, berge : `tools/lieux/commun/quais.py` (matières `t111-quai`, `t38-seine`, candélabres, bouquinistes).
 2. Pont Saint-Michel.
 3. Grille dorée et cour du Mai.
