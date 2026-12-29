@@ -113,7 +113,7 @@ export function pasRelief(r: Relief, s: Mobile, x0: number, y0: number, envol: b
  *  endroit à l'autre. `libre(x, y)` : on peut s'y poser ; `ici` : là où il est suffit. Vrai s'il repart. */
 export function rebondir(r: Relief, s: Mobile, ici: boolean, libre: (x: number, y: number) => boolean): boolean {
   if (ici) return false;
-  for (let d = 0.5; d <= 30; d += 0.5) for (let k = 0; k < 24; k++) {
+  for (let d = 0.5; d <= 36; d += 0.5) for (let k = 0; k < 24; k++) {
     const c = det.cos(k * Math.PI / 12), n = det.sin(k * Math.PI / 12), x = s.x + c * (d + 0.6), y = s.y + n * (d + 0.6);
     if (!libre(s.x + c * d, s.y + n * d) || !libre(x, y)) continue;
     const t = Math.max(0.45, d / 10);

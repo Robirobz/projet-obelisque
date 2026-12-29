@@ -83,3 +83,7 @@ Paquet v12 (T729) : les travées à l’ombre du dos de la banque ne prennent pl
 ## T710, suites : rien n'accroche (28 déc., paquet v13)
 
 Quatre redans le long des façades (274 ; 1107), (329 ; 1091), (374 ; 1104) et (389 ; 1108) arrêtaient un joueur qui longe le mur : pans coupés dans `style.aire_pans` (le parent `haussmann` garde son aire et n'est pas rebâti), cinq bornes au pied des pans (`bornes_plus`) pour que l'arrêt se voie. 46 989 (v11) puis 47 113 triangles (v13, T729 compris). Essai : `t710-suites.test.mjs` ; détail : `maubeuge.md`, « Restes ».
+
+## T710, suites : `fayette` v16 vue de loin (29 déc., paquet v14)
+
+Rebâti pour montrer les nouveaux dessins de façade de `fayette` ; comparé maille par maille au v13, seule `loin-fayette-volumes` change (20 614 sommets avant et après).

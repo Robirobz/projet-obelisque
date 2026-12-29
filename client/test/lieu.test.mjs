@@ -86,6 +86,13 @@ describe('chaque règle échoue sur une copie abîmée', () => {
     echoue(paquet(K, { tex: K.paquet.tex.map((t, i) => (i ? t : { ...t, h: 0, data: t.data.subarray(0, 0) })) }), 'budget-textures');
     echoue(paquet(K, { annexes: [{ cle: 'x', x: 0, y: 0, portee: 150, octets: 400_001, gpu: 0 }] }), 'budget-annexes');
     echoue(paquet(K, { annexes: [{ cle: 'x', x: 0, y: 0, portee: 150, octets: 0, gpu: 5 * 1048576 }], gpu: K.paquet.gpu + 5 * 1048576 }), 'budget-annexes');
+    // T736 : une devanture en haute définition juste dans ses bornes passe ; chaque dépassement, un attribut de plus, une coupe absente échouent
+    const hote = [...K.paquet.mailles, { ...m, nom: 'coupe', coupes: [['pres/x', 1]] }], devanture = (o, q = {}, mailles = hote) => paquet(K, { mailles, pres: [{ cle: 'x', octets: 400_000, octetsMax: 400_000, ...o,
+      paquet: { inst: [], tex: [{ nom: 't' }], mats: [{ nom: 'v', base: 'vcFlat', tex: { map: 't' } }], gpu: 4 * 1048576, mailles: [{ ...m, mat: 'v', idx: { length: 18_000 } }], ...q } }] });
+    const jugee = k => controler(k, ['budget-pres'])['budget-pres'];
+    expect(jugee(devanture()).mesure).toContain('6000 triangles'); expect(jugee(devanture()).ok).toBe(true); expect(jugee(K).mesure).toMatch(/aucune|triangles/);
+    echoue(devanture({ octets: 400_001 }), 'budget-pres'); echoue(devanture({ absent: 'x.txt' }), 'budget-pres'); echoue(devanture({}, {}, K.paquet.mailles), 'budget-pres');
+    for (const q of [{ gpu: 4 * 1048576 + 1 }, { mailles: [{ ...m, idx: { length: 18_003 } }] }, { mailles: [m, m, m] }, { inst: [{}] }, { tex: [] }, { mats: [{ nom: 'v', base: 'inconnu', tex: {} }] }, { mailles: [{ ...m, att: {} }] }]) echoue(devanture({}, q), 'budget-pres');
     const { color, ...att } = m.att; expect(color).toBeTruthy();
     echoue(paquet(K, { mailles: [{ ...m, att }] }), 'budget-materiaux');
   });
@@ -114,7 +121,7 @@ describe('chaque règle échoue sur une copie abîmée', () => {
     echoue(monde({ solidesPaquet: [...K.monde.solidesPaquet, boite(q.x, q.y, 0.5, 0.5)] }), 'vie-solides');
   });
   it('toutes les règles ont leur copie abîmée', () => {
-    const essayees = ['budget-annexes', 'marche-mur-invisible', 'marche-corps', 'marche-genou', 'marche-poches', 'solide-sans-dessin', 'marche-eau', 'porte', 'budget-octets', 'budget-triangles', 'budget-appels', 'budget-textures', 'budget-materiaux', 'raccord', 'catalogue', 'camera-pres', 'camera-derriere', 'camera-coupe', 'camera-masse', 'vie-gens', 'vie-autos', 'vie-sieges', 'vie-solides'];
+    const essayees = ['budget-annexes', 'budget-pres', 'marche-mur-invisible', 'marche-corps', 'marche-genou', 'marche-poches', 'solide-sans-dessin', 'marche-eau', 'porte', 'budget-octets', 'budget-triangles', 'budget-appels', 'budget-textures', 'budget-materiaux', 'raccord', 'catalogue', 'camera-pres', 'camera-derriere', 'camera-coupe', 'camera-masse', 'vie-gens', 'vie-autos', 'vie-sieges', 'vie-solides'];
     expect(Object.keys({ ...R, ...resultats.get('madeleine') }).sort()).toEqual(essayees.sort());
   });
 });

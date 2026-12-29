@@ -12,8 +12,14 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 29 Dec: T732, Godot no. 8 (`vignon.md`, v13): look approved by the owner; still open: his iPhone. Merged with this branch.
 - 29 Dec: T746, T747, T748, the shop front method (`docs/lieux/devantures.md`): `qui_est_la.py` sorts who is there (OpenStreetMap, Sirene, City, names read on photos; run on nos. 2, 8, 16, 19, 26, 36, 39, 41), one file per number (`numeros/`, `vignon` pack identical to the byte), names-hidden board (`planche_aveugle.py`) with its witness agent, `check.mjs` now passes `--images` and `--vue` on (B1096, B1097). Not tried: the Sonnet drawing agent on a real number, another street, a source that is down. Not run: whole vitest, rendering tests.
 - 28 Dec: second batch of T580 and T710 follow-ups: `carrousel` v5, `carree` v5, `tuileries` v22, `louvre` v8 (B883, B909, B1052), trees near the camera whole or gone (B1051), Maubeuge furniture, racks and far view (B1047, B1049, B1050). To review. Not run: rendering tests (`ab` on the Carrousel trees: owner said not needed), iPhone.
+- 29 Dec: T736, T737 (PR #322): high definition shop fronts when the player is close and slow, three shops of `havre` (`docs/lieux/devantures-hd.md`); owner's yes knowing the software frame time (×1.77 facing Paulo, ×1.11 for the three at 10 m). New agent `builder-devanture`. Not run: goldfish review, `regression`, `multi`, `perf`, iPhone.
+- 29 Dec: Louvre and Maubeuge follow-ups (PR #320, reviewed: nothing blocking): sphinx of the waterside terrace (`galerie` v8), Vendôme column seen from the Tuileries (B1072), nobody stays in a basin (B818; scooter case and long jumps: B1084), façades, « BUS » and plaques of the rue de Maubeuge (B960, B1012, B950). Left, low: seven touching pairs across gates share a design, road tint changes near the `maubeuge2`/`maubeuge3` gate, sphinx pier missing from far views. Not run: rendering tests, frame time, iPhone, night.
+- 29 Dec: T580 follow-ups, fourth batch (PR #319, reviewed: nothing blocking): trunks on the left bank (B878), quay gates and Horloge arches joined (`louvre` v10, B1066, B1041), Saint-Roch and two evocations in the Carrousel garden (B876), `raccord` reference (B1065). Left, low: rue Saint-Roch ground changes tint behind the barrier (y 223–236). Not run: rendering tests, frame time, iPhone, night.
+- 28 Dec: T580 follow-ups, third batch (PR #318, reviewed): left bank with boats (B878), Horloge passage with its gate closed (B1056), white line at the Tuileries east gate (B1055), hoops in the far view (B1054). The review found trees without trunks (B878), fixed in PR #319. Not run: rendering tests, frame time, iPhone.
+- 28 Dec: second batch of T580 and T710 follow-ups: `carrousel` v5, `carree` v5, `tuileries` v22, `louvre` v8 (B883, B909, B1052), trees near the camera whole or gone (B1051), Maubeuge furniture, racks and far view (B1047, B1049, B1050). PR #317, reviewed: no blocking or medium finding, B1065 left. Not run: rendering tests (`ab` on the Carrousel trees: owner said not needed), iPhone.
 - 28 Dec: T710 and T580 follow-ups (PR #314): rue de Maubeuge « suites », barriers (B882, B883), railings (B886, B1039), tree before the camera (B874), basin rims (B930). Rivoli `ab` under 5 %. T710 reviewed: no blocker, B1047, B1049, B1050 left; Louvre reviewed: no blocker, B1051, B1052 left; `carrousel` v5 in the batch above. Not run: other rendering tests, iPhone.
 - 28 Dec: T728, the database structure changes only with the owner's approval (PR #312): tables alone in `server/schema.ts`, guard `garde-base.mjs` in CI, CODEOWNERS; the two boxes of "main protection" ticked by the owner and read back through GitHub's API (H9). Not seen yet: a contributor's PR actually held; no fresh-eyes review.
 - 28 Dec: T727, at most 100 leaderboard writes per address (IPv6 /64) per 24 h, no global cap; traces of times off the board erased, duplicates still refused by SHA-256; table upgraded by itself. Tried on a local Postgres 16, not on Neon; not run: whole vitest, `multi`, rendering tests
@@ -493,6 +499,9 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 - T26 « camion » view stays ≈ +8 % frame time after the fixes: accepted. The truck itself costs ~0; the extra is 4–5 far-detail people gathered in that one view (same crowd size; the island view got 6 % cheaper). The perf guard still thins the crowd if needed.
 
 ## Tâches terminées
+| T732 | Godot no. 8 (`vignon.md`, v13): look approved by the owner (28 Dec); still open: his iPhone | done | builder-visual | merged in PR #322 (29 Dec) |
+| T736 | HD shop fronts near the player: engine (`docs/lieux/devantures-hd.md`) | done | builder | PR #322 |
+| T737 | HD shop fronts: three shops of `havre`, before/after | done | builder-visual | PR #322 |
 | T720b | `npm run raccord -- <parent> <child>`: builds, judges the join (`controle.md`) | done | builder | 15 to 31 s without building; blocks, or only advises |
 | T684 | `main` into the linking streets (`rues-liaison.md`) | done | builder | |
 | T721 | **Secret teleport from the map, and the two entrances on it** (owner, 28 Dec): long press, confirmation; « Concorde Playa » and « Concorde on Ice » badges. `jeu.md`, « Secret teleport » | done | builder-gameplay | PR #293. tsc, targeted vitest; looked at in software Chrome (667 × 375). Left: iPhone; two phones online; no rendering suite run. Pin of a not yet loaded zone is approximate |
@@ -1612,3 +1621,33 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 ## Backlog fermé le 28 déc. (T731)
 
 - B1033 : reflet ouest de la gare, 14 m hors du flanc vers la rue de Rome. Invisible : derrière la façade qui ferme la rue, là où personne ne marche (`docs/lieux/havre.md`, T731).
+| B1051 | T580: on foot, young tree crown half open while he stands still (`ouvre.ts`) | done | | Now whole or gone (two thresholds, timed fade), trunk with it. Left: the shadow stays. iPhone not seen; `ab`: owner says no need |
+| B1052 | T580: closed `galerie` seen from the Louvre: white blocks | done | | `louvre` v8, not rebuilt; older than PR #314. Left: plain road up close, slow network only (`louvre.md`) |
+| B909 | (T593) `carrousel` v5, `tuileries` v22: garden hoops blended, no longer dashes. East gate: no jump where it opens, not rebuilt. Frame time not measured | done | | T580 |
+| B883 | `carree` v5 à relire : vue lointaine recoupée dans `louvre` v7 (dallage, pyramide, arbres, arcade) ; fermée ou ouverte, l'arche est la même (`louvre.md`, `PROGRESS.md`). Grilles sans tirets. `quai` à relire aussi (`quai-loin`). Limites : nuit, iPhone non vus | done | | T580 |
+| B1047 | `maubeuge4` far view: fronts cut at the party wall, swapped at 47 m or more, bound back to 35 (`maubeuge.md`) | done |
+| B1049 | Posts keep off future rack spots: `maubeuge4` has 8 racks, 3 bikes; racks in `t710-suites` | done |
+| B1050 | Maubeuge furniture back (1 light, 5 lamps, 9 bins); 10 bollards, 4 cars rightly out | done |
+
+## Backlog fermé le 29 déc. (T580, PR #318)
+
+| ID | Tâche | État | | |
+|---|---|---|---|---|
+| B1056 | Passage de l'Horloge et guichets du quai, porte fermée, aux tons du vrai (`louvre` v9, en place). Reste : B1066 ; complet non rebâti (B1041) | done | builder-visual | T580 |
+| B1054 | `vue_lointaine.py` copie les arceaux ; paquet publié déjà bon, `carrousel` non rebâti | done |
+| B1055 | Ligne blanche au sol : bord du ciel reflété des bassins, descendu de 6 cm (`tuileries` v23, `carrousel` v6, `louvre` v9) | done |
+| B876 | Saint-Roch in its street (`rohan` v7); column seen from Castiglione since T692; La Foule, Force et Tendresse as original evocations (`carrousel` v7). `louvre.md` | done | builder-visual | Owner: keep the evocations, closer copies, or none? Left: iPhone, frame time, B1072 |
+| B1065 | `raccord` : référence choisie avant de rebâtir, prise avant la fusion de la branche si elle y est déjà, nommée dans chaque message | done | builder-visual | |
+| B878 | Quays' left bank: stone wall, low quays, 22 boats, varied façades; trunks on its 149 trees (`quai` v6, `galerie` v7). Limit: `galerie` at 97 % of its triangles | done | builder-visual | T580 |
+| B1041 | (B930) `louvre` rebuild: same file twice, no drift (v10) | done |
+| B1066 | (B1056) `louvre` v10 : rive gauche de `galerie` v7 vue porte fermée, voûtes jointes ; 25 triangles libres. `louvre.md` | done |
+
+## Backlog fermé le 29 déc. (PR #320)
+
+| ID | Tâche | État | Notes | Source |
+|---|---|---|---|---|
+| B960 | Other Maubeuge fiches: turn on the T651 keys (`fiche.md`) | done | `voisines_distinctes` "fronts" on in `fayette`, `peletier`, `maubeuge1`, `3`, `4` and `variantes` in `maubeuge4`: no two touching houses share a design inside each of the six places (seven pairs across gates still do) (`t710-maubeuge.test.mjs`). `opera` rebuilt (v14) for its far view. Frame time and iPhone not checked | T651 |
+| B1012 | `maubeuge2`: notables and plaques never seen in the game, plaque of no. 45 missing (rest done, T654) | done | v12: smooth brass plaque at no. 45 (no name written), notables looked at in the game (ordinary buildings; Cité Napoléon out of sight). iPhone not checked | T654 |
+| B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | done | List checked against the packs, settled lines removed. Fixed: « BUS » in the shared lane, plaques at no. 75 and 586 G, night-blue windows of the station. Left, listed there: Notre-Dame-de-Lorette, centre of the Magenta crossing, delivery crosses (no source), `fayette`/`opera` ground at a closed door. iPhone not checked | T710 |
+| B818 | (T481) Tuileries, `carrousel`, `rondpoint` : on sort à pied d'un bassin, même règle pour tous (`jeu.md`) | done |
+| B1072 | (B876) `tuileries`: Vendôme column seen from the strip by the Castiglione gate; drawn in the far city, pack untouched | done |

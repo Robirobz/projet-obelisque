@@ -23,6 +23,7 @@ import { ambassade, orsay, peindreDome, poserArc, poserVrais, riveMontree, VRAIS
 import { arbresCarrousel, louvreLoin } from './decor/louvre-loin';
 import { quaiLoin, rueRivoli } from './decor/sorties-est';
 import { reunirLieux } from './decor/ville-lieux';
+import { castiglione } from './decor/vendome-loin';
 
 type G = CanvasRenderingContext2D;
 type V3 = [number, number, number];
@@ -786,9 +787,10 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   // T502 : îlots, rues de traverse et corniche (18 m) de ses deux lieux ; semés à part, les tirages d'avant sont rendus à la suite de la ville
   { const rr = rng(495), pente = -Math.tan(0.302 * Math.PI / 180);
     for (const [x0, x1] of [[115, 154], [164, 227], [236, 305], [317, 404], [427, 575], [585, 641], [651, 741], [752, 787], [830, 934], [956, 1056], [1076, 1180], [1192, 1370]]) {
-      const x = (x0 + x1) / 2; bloc(R, rr, x, 187.89 + (x - 584.2) * pente + 39, x1 - x0, 78, Math.atan(pente), 18, { souches: 3, croupe: false, pierre: PIERRES[0] }); } }
+      const x = (x0 + x1) / 2; bloc(R, rr, x, 187.89 + (x - 584.2) * pente + 39, x1 - x0, 78, Math.atan(pente), 18, { souches: 3, croupe: x0 === 317 || x0 === 427, pierre: PIERRES[0] }); } }   // B1072 : les deux îlots de la rue de Castiglione ont des façades sur elle, pas un pignon aveugle qui flotte devant le ciel
   for (let q = 0; q < 219; q++) r();                                                  // autant que les anciens îlots de la rue
-  for (const [x0, x1] of [[132, 330], [340, 530], [545, 760], [772, 1000]]) for (const [y0, y1] of [[272, 340], [350, 440], [450, 540], [550, 640]]) if (Math.hypot(x0, y0) < 900) fond(x0, y0, x1, y1, 22);
+  for (const [x0, x1] of [[132, 330], [340, 530], [545, 760], [772, 1000]]) for (const [y0, y1] of [[272, 340], [350, 440], [450, 540], [550, 640]]) if (Math.hypot(x0, y0) < 900) (x0 === 340 ? tire : fond)(x0, y0, x1, y1, 22);
+  castiglione(V);                                                                       // B1072 : à la place des quatre îlots de x 340 à 530, tirés sans être dessinés
   tire(-232, 180, -134, 262, 18, { souches: 3 });                                      // l'îlot que l'ambassade remplace (T558) : tiré sans être dessiné
   arbres(-600, 186, -430, 292); arbres(-420, 186, -245, 292);                          // jardins au nord de l'avenue Gabriel
   ambassade(V, cartes);

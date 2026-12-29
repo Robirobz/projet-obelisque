@@ -11,7 +11,7 @@ Troisième des six lieux (`maubeuge.md`) : fin de la rue Le Peletier, carrefour 
 - Ouvert aux voitures, `proto` 9, `sansPlace` 0, rue plate, 25 voitures garées à droite (est) sur quatre lignes hors carrefours, dans le sens du sud.
 - Hauteurs : niveaux du relevé ; les gouttières IGN ne sont pas reportées une à une.
 - Chaussée : `grain_route` [0,1 ; 0,09], pas de grandes taches sur les vues regardées.
-- Notre-Dame-de-Lorette : `eglise_loin` avec `chevet`. **Non reconnue** sur les vues prises (les immeubles la cachent) ; 3 000 triangles gardés pour son détail.
+- Notre-Dame-de-Lorette : `eglise_loin`, refaite en B1080 (`peletier.md`) : même dessin et même pierre que dans `peletier`.
 - Deux rangs de potelets ferment les coins du carrefour. Mosaïque : non reproduite.
 
 **Mesuré** (`lieu.mjs maubeuge1 --neuf`, tout OK, aucun ATTENTION) : 1 199 404 octets (57 %), 895 552 téléchargés, 32 282 triangles au pire (54 %), 23 appels (58 %), 16,5 Mio de textures (69 %). Vues : 25 à 90 appels, 50 000 à 154 000 triangles. Réservé à la vue lointaine de `maubeuge2` : 3 000 triangles, 11 appels (libres).
@@ -107,3 +107,11 @@ Redans de (844 ; 1829) et (728 ; 1645) en pan coupé ; poteaux à 0,95 m ; rang�
 ## Mobilier remis (B1050, 28 déc., paquet v11)
 
 Un réverbère et une corbeille revenus (22 et 10, comme avant T710), la corbeille à 5,2 m de sa place. Restent ôtées : deux bornes sans passage de 0,95 m. Causes et règle : `maubeuge.md`, « Restes ».
+
+## T710, suites : « BUS », maisons distinctes (B950, B960, 29 déc., paquet v12)
+
+« BUS » peint six fois dans le couloir. `voisines_distinctes` "fronts" : 13 couples de maisons voisines du même dessin avant, aucun après, sans appel de plus. Pas vérifié : iPhone, temps d'image.
+
+## B1080 : Notre-Dame-de-Lorette refaite (29 déc., paquet v13)
+
+Tout est dans `peletier.md`, « B1080 ». Ici : le `chevet` ôté de la fiche ; la tour vraie est plus mince (7 m) et plus haute (34,2 m) que celle décrite plus haut ; `t653-etape2.test.mjs` suit ces mesures. À la caméra du jeu on n'en voit qu'un angle du portique, depuis le carrefour de Châteaudun ; les arbres cachent la tour par la rue Lamartine sur la vue regardée ((787,9 ; 1755) cap -139).

@@ -26,6 +26,14 @@ export const ANNEXE = { OCTETS: 400_000, TEXTURES: 4 * 1024 * 1024, PORTEE: 150,
 export const cleAnnexe = (a: Pick<AnnexeCat, 'voisin' | 'porte'>): string => (a.porte ? `${a.voisin}-${a.porte}` : a.voisin);
 /** Le paquet d'une annexe du lieu `zone`, vu comme un paquet : nom, version, plafond. */
 export const paquetAnnexe = (zone: string, a: AnnexeCat) => ({ nom: `${zone}-${cleAnnexe(a)}`, version: a.version, octetsMax: a.octetsMax ?? ANNEXE.OCTETS });
+/** T736 (docs/lieux/devantures-hd.md) : une devanture en haute définition : milieu de son pied, normale vers la rue, demi-longueur (m). */
+export interface PresCat { cle: string; version: number; x: number; y: number; nx: number; ny: number; demi: number; octetsMax?: number }
+/** Chargée sous CHARGE m et VITESSE m/s, montrée sous MONTRE, retirée au-delà de CACHE, rendue au-delà de LIBERE ; MONTREES à la fois ;
+ *  ATTENTE : secondes de jeu laissées au téléchargement. Puis les plafonds d'une devanture. */
+export const PRES = { CHARGE: 30, VITESSE: 4.2, MONTRE: 12, CACHE: 15, LIBERE: 45, MONTREES: 3, ATTENTE: 20, TRIANGLES: 6000, APPELS: 2, TEXTURES: 4 * 1024 * 1024, OCTETS: 400_000 };
+/** La clé, dans `coupes` du paquet du lieu, des triangles de la devanture simple qu'elle remplace. */
+export const coupePres = (cle: string): string => `pres/${cle}`;
+export const paquetPres = (zone: string, p: PresCat) => ({ nom: `${zone}-pres-${p.cle}`, version: p.version, octetsMax: Math.min(p.octetsMax ?? PRES.OCTETS, PRES.OCTETS) });
 export interface ZoneCat {
   nom: string; version: number;
   /** T563 : vélos garés du paquet, [x, y, cap] (généré) : des engins que le jeu pose tant que la zone est ouverte. */
@@ -43,6 +51,8 @@ export interface ZoneCat {
   liens?: ({ avec: string; nom?: string } & Passage)[];
   /** T600 : les paquets annexes du lieu, un par passage qu'il dessine (généré d'après `paquet.annexes`), téléchargés et bâtis avec lui. */
   annexes?: AnnexeCat[];
+  /** T736 : ses devantures en haute définition (généré d'après `paquet.pres`), chacune chargée et rendue à part. */
+  pres?: PresCat[];
   /** T582, carrefour : noms des voisines de cette zone dont les portes, au même endroit, chargent ensemble (`CARREFOUR_MAX` au plus). Un nom
    *  absent du catalogue est ignoré (lieu pas encore construit). */
   carrefour?: string[];

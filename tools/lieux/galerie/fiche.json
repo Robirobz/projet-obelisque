@@ -2,7 +2,7 @@
   "//": "Quai du Louvre, du pavillon de Flore aux guichets du Carrousel (T503, docs/details-louvre-rues.md)",
   "rang": 14,
   "paquet": {
-    "version": 5,
+    "version": 8,
     "constructeur": "quais",
     "releve": {
       "bbox": [

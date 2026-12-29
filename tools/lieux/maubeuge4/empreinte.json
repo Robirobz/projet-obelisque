@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 8,
+  "version": 10,
   "constructeur": "chapelle",
   "releve": {
    "bbox": [
@@ -705,7 +705,8 @@
      "herisson"
     ]
    ],
-   "voisines_distinctes": true,
+   "voisines_distinctes": "fronts",
+   "variantes": true,
    "fronts_par_immeuble": true,
    "rdc_sobre": true,
    "terrasses": 0,
@@ -753,5 +754,5 @@
    ]
   }
  },
- "sha256": "47c6148484da619e82778ca96630f87a1fbac6883affe986cf80f5f26df9d817"
+ "sha256": "5fc0ea2add4572afec2926113e691c8e3760f07c7a2876db1a8f847c1ee0d0ca"
 }

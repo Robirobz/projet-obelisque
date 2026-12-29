@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 15,
+  "version": 16,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -821,7 +821,7 @@
      "loggia"
     ]
    ],
-   "voisines_distinctes": true,
+   "voisines_distinctes": "fronts",
    "angles_arrondis": true,
    "variantes": true,
    "rdc_sobre": true,
@@ -969,5 +969,5 @@
    ]
   }
  },
- "sha256": "42025ddbac1e155a8d22454f18a2f4703e89903070d29e685634605f69e6ae08"
+ "sha256": "696f6492dae0c7cd5179acd661c22f36b30a15b0797ea5e1939bc38e6b7a7247"
 }

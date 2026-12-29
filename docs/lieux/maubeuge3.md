@@ -118,3 +118,18 @@ Poteaux à 0,95 m ; rangées garées remises sur la chaussée (neuf voitures dé
 ## Mobilier remis, fronts au mitoyen (B1050, B1047, 28 déc., paquet v11)
 
 Revenus : le feu de (1272,2 ; 2420,1), six corbeilles, deux réverbères (9 feux, 13 corbeilles, 27 réverbères, comme avant T710). Ils tombaient à cause des chaînes de potelets posées 0,55 m au-delà de l'aire, où personne ne marche. Un arceau de plus (8). Restent ôtées : deux bornes, trois voitures en bout de rang. À l'ouest de la porte de `maubeuge4`, l'immeuble qui va jusqu'à 0,5 m après la porte est maintenant entier ici (`fronts_net`), et les six potelets de fermeture qu'il recouvre ont disparu. Causes et règle : `maubeuge.md`, « Restes ».
+
+## T710, suites : plaque, « BUS », maisons distinctes (B950, B960, 29 déc., paquet v12)
+
+- **N° 75, ManPro** : plaque de laiton lisse au bout du mur, comme au n° 45 de `maubeuge2` ; vue depuis la chaussée.
+- **« BUS »** peint six fois dans le couloir ; `voisines_distinctes` "fronts" : plus deux maisons de même dessin qui se touchent. Non regardé : la nuit, iPhone, temps d'image.
+
+## B1081 : le milieu du carrefour de Magenta (29 déc., paquet v13)
+
+- **Sources** : orthophoto de l'IGN, plan de voirie et mobilier de la Ville, six photos de rue de 2025. Rien d'autre n'est posé.
+- **Refuges** : bordure de granit clair et cœur d'enrobé, au lieu d'un pavage plein. **Peinture** : lignes d'arrêt nord et sud du terre-plein, axe pointillé du boulevard, lignes de rive, quatre traversées cyclables vertes, une flèche et un vélo.
+- **Mobilier** : trois feux tricolores sur les refuges (un à sens interdit), panneau vitré nu, corbeille verte ; la colonne d'affichage passe à sa vraie place, (10,4 ; 353,4) du repère : l'ancienne était celle du panneau. Le poteau à disque bleu où la photo montre un feu est ôté.
+- **Écart voulu** : le feu du terre-plein nord est à (-1,5 ; 374), au milieu du refuge, 1,5 m à l'est de sa vraie place : là, il arrêtait net une voiture qui file tout droit vers `maubeuge4` (`t652-portes`, `t655-portes`). La corbeille est à 0,88 m du mât : plus près, un corps s'y coinçait (`t710-suites`).
+- **Ce qui reste nu l'est aussi sur les photos** : le milieu est un grand enrobé. Un seul arceau de plus sur deux (le second tombait sur une bordure) ; mobilier de la rive nord non repris.
+- **Coût** (`lieu.mjs`) : 36 appels (inchangé), 45 379 puis 46 001 triangles, 19,8 Mio, paquet 1 635 068 puis 1 644 488 octets, 1 227 243 téléchargés. L'ancienne fiche passée au nouvel outil rend le paquet v12 à l'octet près.
+- **Pas vérifié** : les feux ne changent pas de couleur ; nuit, temps d'image, iPhone.
