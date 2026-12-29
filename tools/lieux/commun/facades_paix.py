@@ -1,5 +1,5 @@
 """Rue de la Paix, n° 1, 3 et 5 (T739) : trois façades dessinées d'après leur relevé (`docs/details-paix.md`), pièce de `style.facades_propres`
-{piece: 'facades_paix', front: [x, y] du milieu du front, repère du lieu}. Elles prennent les trois premières maisons de ce front ; la
+{front: [x, y] du milieu du front, repère du lieu}. Elles prennent les trois premières maisons de ce front ; la
 suivante et tout le reste gardent leur dessin. La couleur vient d'une travée peinte par immeuble (`facades_paix_atlas.py`) ; le creux des
 fenêtres, les encadrements, frontons, balcons, consoles, corniches, stores, la marquise et les cariatides sont en vraie géométrie.
 Deux appels de dessin : la pierre (`t38-vitres`) et le fer (`grille-fer`). Les façades tournent le dos au soleil de l'après-midi : toutes
@@ -50,6 +50,11 @@ class Pierre(Maille):
         for s, t in zip(couper(sa, sb, l), couper(sa, sb, l)[1:]):
             for y, w in zip(couper(za, zb, h), couper(za, zb, h)[1:]): ds, dz = math.floor((s + t) / 2 / l) * l, math.floor((y + w) / 2 / h) * h; self.pan([(s, a, y), (t, a, y), (t, a, w), (s, a, w)], (0, 1, 0), [AT.uv(nom, u - ds, v - dz) for u, v in ((s, y), (t, y), (t, w), (s, w))])
 
+    def trumeau(self, nom, m, sa, sb, za, zb):
+        """Mur plein pris dans une travée : ses deux bords, larges de `m`, à la suite ; les assises tombent en face de celles des voisines."""
+        l = PIECES[nom][2]; s, k = sa, 0
+        while s < sb - 1e-3: t = min(sb, s + m); self.rect(nom, s - (0 if k % 2 else l - m), s, t, za, zb); s = t; k += 1
+
     def boite(self, sa, sb, a0, a1, za, zb, mat, faces='dfgeb'):
         """Volume posé sur le mur : d dessus, f face, g flanc clair (sud), e flanc sombre, b dessous ."""
         if 'f' in faces: self.teinte([(sa, a1, za), (sb, a1, za), (sb, a1, zb), (sa, a1, zb)], mat, 'face')
@@ -84,8 +89,12 @@ class Fer(Maille):
 
     def pan(self, a, b, z0, z1, bande, motif=0.5):
         """De `a` à `b` (long du mur, avancée) ; le motif est resserré pour tomber juste au bout."""
-        j = AT.BANDES.index(bande); l = max(1, round(math.dist(a, b) / motif)) * motif / AT.PAS_FER; v = lambda t: 1 - (j + 0.03 + 0.94 * (1 - t)) / len(AT.BANDES); q, w = self.M.p(*a, z0), self.M.p(*b, z0)
+        j = AT.BANDES.index(bande); l = max(1, round(math.dist(a, b) / motif)) * motif / AT.PAS_FER; v = lambda t: 1 - (j + 0.03 + 0.94 * (1 - t)) * AT.HB / AT.HF; q, w = self.M.p(*a, z0), self.M.p(*b, z0)
         n = self.M.dir(0, 1, 0) if abs(b[0] - a[0]) > 0.01 else self.M.dir(-1 if a[0] < self.M.milieu else 1, 0, 0); self.face([q, w, (*w[:2], z1), (*q[:2], z1)], n, uv=[(0, v(0)), (l, v(0)), (l, v(1)), (0, v(1))])
+
+    def verre(self, Q):
+        """Une vitre nue, vue du dessus et du dessous."""
+        for k in (1, -1): self.face([self.M.p(*q) for q in Q], self.M.dir(0, 0.3 * k, k), uv=[(0.5, AT.HV / 2 / AT.HF)] * len(Q))
 
     def balcon(self, sa, sb, a, z0, z1, bande, motif=0.5, bouts=(1, 1)):
         self.M.milieu = (sa + sb) / 2; self.pan((sa, a), (sb, a), z0, z1, bande, motif)
@@ -131,11 +140,12 @@ def fronton(M, sc, w, z, h, mat, piece, x0, a=0.32):
         console(M, sc + s * (w + 0.16), 0.15, z - 0.42, z, 0.2, mat)
 
 
-def etages(M, s0, nb, pas, NIV, pieces, mat, z0, zmax, milieu=(), z_mil=None, sauf=()):
-    """Les travées d'un immeuble : la pièce de chacune, ses percées une à une. `milieu` : les travées à la deuxième pièce, `z_mil` : leur pied."""
+def etages(M, s0, nb, pas, NIV, pieces, mat, z0, zmax, milieu=(), z_mil=None, sauf=(), rogne={}):
+    """Les travées d'un immeuble : la pièce de chacune, ses percées une à une. `milieu` : les travées à la deuxième pièce, `z_mil` : leur pied ;
+    `rogne` {travée : où son mur commence au premier rang de fenêtres, une porte en prenant le bord}."""
     for k in range(nb):
         x0 = s0 + k * pas; nom = pieces[1] if k in milieu else pieces[0]; bas = z_mil if z_mil and k in sauf else z0; N = [n for n in NIV if n[0] > bas]; B = [bas, *[(a[1] + b[0]) / 2 + 0.15 for a, b in zip(N, N[1:])], zmax]
-        for i, (za, zb, w, arc) in enumerate(N): M_ = (k * 7 + i * 5) % 4; percee(M, nom, x0, x0 + pas / 2, w, za, zb, arc, mat, x0, x0 + pas, B[i], B[i + 1], fond=(pieces[M_ % 2], 0.0, M_ > 1), n=6)
+        for i, (za, zb, w, arc) in enumerate(N): M_ = (k * 7 + i * 5) % 4; percee(M, nom, x0, x0 + pas / 2, w, za, zb, arc, mat, x0 if i else rogne.get(k, x0), x0 + pas, B[i], B[i + 1], fond=(pieces[M_ % 2], 0.0, M_ > 1), n=6)
 
 
 def devanture(M, sa, sb, h, mat, vitrines, nom, l_nom, banne, zv, av=0.12, saillie=0.85):
@@ -164,6 +174,9 @@ def balustrade(M, sa, sb, a, z0, z1, mat):
     for k in range(n):
         u, v = sa + 0.26 + (sb - sa - 0.26) * k / n, sa + (sb - sa - 0.26) * (k + 1) / n; m = max(1, round((v - u) / 0.255))
         for i in range(m): M.rond(u + (v - u) * (i + 0.5) / m, a - 0.13, [(z0 + 0.12 + t * h, r) for t, r in H], mat, 4)
+    # un fond sombre juste derrière : sans lui les balustres ont le ton du mur et ne se lisent pas
+    b = a - 0.245; u, v = sa + 0.2, sb - 0.2; M.teinte([(sa, b, z0), (sb, b, z0), (sb, b, z1), (sa, b, z1)], 'bronze', 'sombre', (0, 1, 0))
+    for s, d in ((u, -1), (v, 1)): M.teinte([(s, 0, z0), (s, b, z0), (s, b, z1), (s, 0, z1)], 'bronze', 'sombre', (d, 0, 0))
     for s, d, f in ((sa, 1, 'clair'), (sb, -1, 'sombre')): u, v = sorted((s, s + d * 0.22)); M.boite(u, v, 0.0, a - 0.24, z1 - 0.14, z1, mat); [M.boite(u + 0.05, v - 0.05, 0.12 + 0.24 * i, 0.22 + 0.24 * i, z0, z1 - 0.14, mat, 'fge') for i in range(int((a - 0.3) / 0.24))]
 
 
@@ -187,14 +200,17 @@ def lanterne(M, s, a, z):
     M.boite(s - 0.03, s + 0.03, 0.0, a, z + 0.5, z + 0.55, 'bronze'); M.rond(s, a, [(z, 0.09), (z + 0.36, 0.14)], 'lampe', 4); M.rond(s, a, [(z + 0.36, 0.17), (z + 0.5, 0.05), (z + 0.6, 0.02)], 'bronze', 4); M.rond(s, a, [(z - 0.1, 0.02), (z, 0.11)], 'bronze', 4); [M.boite(s + d - 0.012, s + d + 0.012, a + 0.09, a + 0.12, z, z + 0.36, 'bronze', 'fge') for d in (-0.07, 0.07)]
 
 
-def marquise(M, sc, z, w, a):
-    """Marquise de verre : plan en anse, dix pans qui descendent vers la rue, bandeau de bronze à filet doré, deux tirants."""
+def marquise(M, F, sc, z, w, a):
+    """Marquise de verre transparent (dans la feuille du fer) : plan en anse, dix pans entre des fers de bronze qui descendent vers la rue, bandeau de bronze à filet doré, deux tirants."""
     n = 10; P = [(sc - w * math.cos(math.pi * k / n), a * (0.42 + 0.58 * math.sin(math.pi * k / n)) if 0 < k < n else a * 0.42) for k in range(n + 1)]; P = [(sc - w, 0.0), *P, (sc + w, 0.0)]; C_ = (sc, 0.0, z + 0.42)
     for (s, b), (t, c) in zip(P, P[1:]):
-        Q = [C_, (s, b, z + 0.12), (t, c, z + 0.12)]; U = [AT.uv('verre5', x, y) for x, y in ((0.5, 0.42), (0.02, 0.03), (0.98, 0.03))]; M.pan(Q, (0, 0.3, 1), U); M.pan(Q, (0, -0.3, -1), U); v = (c - b, 0) if s == t else (b - c, t - s); d = (v[0], v[1] if s != t else 0, 0)
+        F.verre([C_, (s, b, z + 0.12), (t, c, z + 0.12)]); v = (c - b, 0) if s == t else (b - c, t - s); d = (v[0], v[1] if s != t else 0, 0)
         if s == t: d = (-1 if s < sc else 1, 0, 0)
         for za, zb, e, mat in ((z, z + 0.24, 0.0, 'bronze'), (z + 0.09, z + 0.14, 0.012, 'or')): M.teinte([(s + d[0] * e, b + d[1] * e, za), (t + d[0] * e, c + d[1] * e, za), (t + d[0] * e, c + d[1] * e, zb), (s + d[0] * e, b + d[1] * e, zb)], mat, 'face' if abs(d[1]) > abs(d[0]) else 'clair' if d[0] < 0 else 'sombre', d)
         M.teinte([(s, b, z), (t, c, z), (t, c, z + 0.2), (s, b, z + 0.2)], 'bronze', 'dessous', (-d[0], -d[1], 0))
+    for s, b in P[1:-1]:                                                         # les fers, du mur au bandeau
+        d = math.hypot(s - sc, b); u, v = 0.018 * b / d, -0.018 * (s - sc) / d; Q = [(sc - u, -v, z + 0.42), (sc + u, v, z + 0.42), (s + u, b + v, z + 0.12), (s - u, b - v, z + 0.12)]
+        M.teinte([(x, y + 0.02, h + 0.01) for x, y, h in Q], 'bronze', 'dessus', (0, 0.3, 1)); M.teinte([(x, y + 0.02, h - 0.01) for x, y, h in Q], 'bronze', 'dessous', (0, -0.3, -1))
     for s in (-1, 1): M.boite(sc + s * w * 0.62 - 0.02, sc + s * w * 0.62 + 0.02, 0.0, 0.05, z + 0.3, z + 1.1, 'bronze', 'fge'); M.teinte([(sc + s * w * 0.62 - 0.018, 0.03, z + 1.1), (sc + s * w * 0.62 + 0.018, 0.03, z + 1.1), (sc + s * w * 0.62 + 0.018, a * 0.86, z + 0.2), (sc + s * w * 0.62 - 0.018, a * 0.86, z + 0.2)], 'bronze', 'face', (0, 1, 1))
 
 
@@ -206,21 +222,21 @@ def entablement(M, s0, nb, pas, mat, z0, zt, a, mod, bouts):
 
 
 def n1(M, F, s0):
-    pas, c = P1, s0 + 3.5 * P1; Z4 = lambda sa, sb, za, zb: M.nappe('pierre1', sa, sb, za, zb)
-    # le rez-de-chaussée : pierre lisse, devanture noire, deux fentes, la porte cochère bleue dans l'axe, trois petites arcades
+    pas, c, p = P1, s0 + 3.5 * P1, s0 + 11.77; pg, pd = p - 1.5, s0 + 13.2; Z4 = lambda sa, sb, za, zb: M.nappe('pierre1', sa, sb, za, zb)
+    # le rez-de-chaussée : pierre lisse, devanture noire, deux fentes, la porte cochère bleue (axe `p`, à 1 m au nord de celui des travées), trois petites arcades
     Z4(s0, s0 + 1.8, 0, 4); devanture(M, s0 + 1.8, s0 + 8.3, 3.8, 'noir', ['vit-l'] * 3, 'langue', 5.1, 'banne-g', 3.02, saillie=0.7); Z4(s0 + 1.8, s0 + 8.3, 3.8, 4)
-    for a, b, x in ((s0 + 8.3, c - 1.5, s0 + 8.77), (c + 1.5, s0 + 16.25, s0 + 14.8)): Z4(a, b, 0, 0.8); Z4(a, x - 0.3, 0.8, 3.2); Z4(x + 0.3, b, 0.8, 3.2); Z4(a, b, 3.2, 4); percee(M, 'fente1', x - 0.3, x, 0.16, 1.0, 3.0, 0, 'p1', x - 0.3, x + 0.3, 0.8, 3.2, cadre=0.08, avance=0.05)
-    percee(M, 'porte1', c - 1.5, c, 1.2, 0.0, 5.2, 1, 'p1', c - 1.5, c + 1.5, 0.0, 5.6, CREUX_BAS, cadre=0.26, avance=0.1, n=12); M.boite(c - 0.17, c + 0.17, 0.1, 0.26, 5.12, 5.56, 'p1')
+    for a, b, x in ((s0 + 8.3, pg, s0 + 9.27), (pd, s0 + 16.25, s0 + 14.77)): Z4(a, b, 0, 0.8); Z4(a, x - 0.3, 0.8, 3.2); Z4(x + 0.3, b, 0.8, 3.2); Z4(a, b, 3.2, 4); percee(M, 'fente1', x - 0.3, x, 0.16, 1.0, 3.0, 0, 'p1', x - 0.3, x + 0.3, 0.8, 3.2, cadre=0.08, avance=0.05)
+    percee(M, 'porte1', pg, p, 1.2, 0.0, 5.2, 1, 'p1', pg, pd, 0.0, 5.6, CREUX_BAS, cadre=0.26, avance=0.1, n=12); M.boite(p - 0.17, p + 0.17, 0.1, 0.26, 5.12, 5.56, 'p1')
     x = s0 + 16.25
     for k in range(3): percee(M, 'arcade1', x, x + 0.75, 0.55, 0.0, 3.15, 1, 'p1', x, x + 1.5, 0.0, 3.6, cadre=0.13, avance=0.07); Z4(x, x + 1.5, 3.6, 4); Z4(x + 1.5, x + 1.77, 0, 4); x += 1.77
     Z4(x, s0 + 7 * pas, 0, 4)
-    Z4(s0 + 3 * pas, c - 1.5, 4, 6.6); Z4(c + 1.5, s0 + 4 * pas, 4, 6.6); Z4(c - 1.5, c + 1.5, 5.6, 6.6)
-    etages(M, s0, 7, pas, NIV1, ('n1a', 'n1b'), 'p1', 4.0, 17.0, (2, 3, 4), 6.6, (3,)); l = 7 * pas
+    x = s0 + 4 * pas; M.trumeau('n1b', 0.68, s0 + 3 * pas, pg, 4, 6.6); M.trumeau('n1b', 0.68, pg, x, 5.6, 6.6); M.trumeau('n1b', 0.68, x, pd, 5.6, 6.85)
+    etages(M, s0, 7, pas, NIV1, ('n1a', 'n1b'), 'p1', 4.0, 17.0, (2, 3, 4), 6.6, (3,), {4: pd}); l = 7 * pas
     M.profil(s0, s0 + l, [(0.0, 6.5), (0.1, 6.56), (0.1, 6.74), (0.2, 6.8), (0.2, 6.9), (0, 6.94)], 'p1'); M.profil(s0, s0 + l, [(0.0, 11.05), (0.12, 11.1), (0.12, 11.2), (0, 11.22)], 'p1')
     M.profil(s0, s0 + l, [(0.0, 13.12), (0.17, 13.14), (0.17, 13.22), (0.3, 13.26), (0.3, 13.38), (0, 13.42)], 'p1'); [M.boite(s0 + (i + 0.5) * l / 77 - 0.06, s0 + (i + 0.5) * l / 77 + 0.06, 0.0, 0.13, 13.0, 13.12, 'p1', 'fb') for i in range(77)]      # la corniche à denticules
     entablement(M, s0, 7, pas, 'p1', 16.3, 17.0, 0.5, 0.62, (1, 1)); F.balcon(s0 + 0.1, s0 + l - 0.1, 0.32, 17.0, 18.0, 'croisillon')
     for k in (2, 3, 4): fronton(M, s0 + (k + 0.5) * pas, 0.66, 10.05, 0.6, 'p1', 'n1b', s0 + k * pas)
-    sa, sb = c - 4.0, c + 4.0; M.profil(sa, sb, [(0.0, 7.12), (0.9, 7.12), (0.98, 7.2), (0.98, 7.32), (0, 7.32)], 'p1'); [console(M, sa + 0.35 + (sb - sa - 0.7) * k / 5, 0.26, 6.42, 7.12, 0.78, 'p1') for k in range(6)]; balustrade(M, sa + 0.05, sb - 0.05, 0.93, 7.32, 8.5, 'p1')
+    sa, sb = c - 4.0, c + 4.0; M.teinte([(sa, 0.01, 6.94), (sb, 0.01, 6.94), (sb, 0.01, 7.12), (sa, 0.01, 7.12)], 'p1', 'sombre', (0, 1, 0)); M.profil(sa, sb, [(0.0, 7.12), (0.9, 7.12), (0.98, 7.2), (0.98, 7.32), (0, 7.32)], 'p1'); [console(M, sa + 0.35 + (sb - sa - 0.7) * k / 5, 0.26, 6.42, 7.12, 0.78, 'p1') for k in range(6)]; balustrade(M, sa + 0.05, sb - 0.05, 0.93, 7.32, 8.5, 'p1')
     for k in (0, 1, 5, 6): F.balcon(s0 + (k + 0.5) * pas - 0.7, s0 + (k + 0.5) * pas + 0.7, 0.16, 7.5, 8.45, 'croisillon')
     for k in range(7): F.balcon(s0 + (k + 0.5) * pas - 0.62, s0 + (k + 0.5) * pas + 0.62, 0.14, 14.05, 14.65, 'croisillon')
     # l'attique en retrait, le brisis d'ardoise et ses lucarnes cintrées, puis le terrasson jusqu'au faîte
@@ -256,9 +272,9 @@ def n3(M, F, s0):
 
 def n5(M, F, s0):
     pas, l = P5, 6 * P5; c = s0 + l / 2; Z = lambda sa, sb, za, zb: M.nappe('pierre5', sa, sb, za, zb); a, b, d, e = s0 + 0.1, s0 + 5.1, s0 + 11.1, s0 + l - 0.14
-    Z(s0, a, 0, 4.7); Z(b, c - 2.1, 0, 4.7); Z(c + 2.1, d, 0, 4.7); Z(e, s0 + l, 0, 4.7); u, v = s0 + 2 * pas, s0 + 4 * pas; Z(u, c - 2.1, 4.7, 7.1); Z(c + 2.1, v, 4.7, 7.1); Z(c - 2.1, c + 2.1, 6.8, 7.1)
+    Z(s0, a, 0, 4.7); Z(b, c - 2.1, 0, 4.7); Z(c + 2.1, d, 0, 4.7); Z(e, s0 + l, 0, 4.7); u, v = s0 + 2 * pas, s0 + 4 * pas; [M.trumeau('n5b', 0.46, *q) for q in ((u, c - 2.1, 4.7, 7.1), (c + 2.1, v, 4.7, 7.1), (c - 2.1, c + 2.1, 6.8, 7.1))]
     devanture(M, a, b, 4.5, 'noir', ['vit-b', 'vit-a'], 'ivc', 3.0, 'banne-n', 3.45, saillie=0.8); devanture(M, d, e, 4.5, 'taupe', ['vit-p', 'vit-p'], 'pan', 3.8, 'banne-b', 3.45, saillie=1.0); Z(a, b, 4.5, 4.7); Z(d, e, 4.5, 4.7)
-    percee(M, 'porte5', c - 2.1, c, 1.55, 0.0, 5.95, 1, 'p5', c - 2.1, c + 2.1, 0.0, 6.8, CREUX_BAS + 0.03, cadre=0.4, avance=0.16, n=14); M.boite(c - 0.24, c + 0.24, 0.1, 0.34, 5.98, 6.5, 'p5'); marquise(M, c, 4.5, 2.3, 1.5)
+    percee(M, 'porte5', c - 2.1, c, 1.55, 0.0, 5.95, 1, 'p5', c - 2.1, c + 2.1, 0.0, 6.8, CREUX_BAS + 0.03, cadre=0.4, avance=0.16, n=14); M.boite(c - 0.24, c + 0.24, 0.1, 0.34, 5.98, 6.5, 'p5'); marquise(M, F, c, 4.5, 2.3, 1.5)
     M.boite(c - 1.55, c + 1.55, -0.45, 0.28, 0.0, 0.17, 'p5', 'dfge')                 # la marche de pierre du seuil : c'est elle qu'on voit quand le bord de l'aire arrête, le vantail est à 1,3 m
     for s in (-1, 1): lanterne(M, c + s * 2.38, 0.3, 2.7)
     M.boite(c + 2.2, c + 2.96, 0.0, 0.05, 1.45, 1.8, 'or', 'dfgeb'); M.image('hotel', c + 2.22, c + 2.94, 1.47, 1.78, 0.056)

@@ -11,10 +11,12 @@ from enseignes_rue import ecrire, large
 from zones_outils import webp
 
 L, H, LM, HM = 1024, 1280, 128, 160                                              # la feuille, son masque de rugosité et de métal
-LF, HF, PAS_FER = 256, 512, 2.0                                                   # la feuille du fer : quatre bandes de 1 m, 2 m par tour
+LF, HB, HV, PAS_FER = 256, 128, 16, 2.0                                          # la feuille du fer : quatre bandes de 1 m, 2 m par tour, puis le verre de la marquise
+HF = 4 * HB + HV
+MAT = 185                                                                         # rugosité la plus forte (sur 255) : voir `feuille`
 PIERRE, VERRE, BOIS, PEINT, FER, GLACE = range(6)
-T1, T3, T5 = (224, 214, 191), (214, 197, 172), (200, 174, 139)                    # les trois pierres : presque blanche, blonde, plus dorée
-NOIR, TAUPE, BLEU, OR, BRONZE, ARDOISE = (35, 36, 35), (112, 105, 97), (29, 53, 82), (168, 134, 63), (72, 58, 44), (75, 80, 95)
+T1, T3, T5 = (232, 225, 205), (214, 197, 172), (200, 174, 139)                    # les trois pierres : presque blanche, blonde, plus dorée
+NOIR, TAUPE, BLEU, OR, BRONZE, ARDOISE = (35, 36, 35), (112, 105, 97), (29, 53, 82), (168, 134, 63), (72, 58, 44), (79, 81, 84)
 P1, P3, P5 = 21.571 / 7, 16.149 / 7, 16.241 / 6                                   # le pas des travées de chacun (m)
 # les percées de chaque travée : (bas, haut, demi-largeur, cintre), en mètres au-dessus du trottoir
 NIV1 = [(4.8, 5.85, 0.5, 0), (7.55, 9.8, 0.55, 0), (11.6, 12.55, 0.48, 0), (14.05, 15.95, 0.55, 1)]
@@ -26,7 +28,7 @@ PIECES = {'n1a': (4, 4, P1, 13.0, 48, 4.0), 'n1b': (160, 4, P1, 13.0, 48, 4.0), 
           'comble1': (832, 4, P1, 4.2, 40, 17.0), 'arcade1': (832, 262, 1.5, 3.6, 60, 0.0), 'fente1': (930, 262, 0.6, 2.4, 64, 0.8), 'pierre1': (930, 424, 2.0, 4.0, 45, 0.0),
           'statue': (832, 488, 1.0, 2.9, 76, 0.0), 'banne-n': (930, 612, 1.0, 0.3, 90, 0.0), 'banne-b': (930, 647, 1.0, 0.3, 90, 0.0), 'banne-g': (930, 682, 1.0, 0.3, 90, 0.0),
           'porte5': (4, 722, 4.2, 6.8, 72, 0.0), 'porte1': (314, 722, 3.0, 5.6, 70, 0.0), 'porte3': (532, 722, 2.0, 4.7, 70, 0.0),
-          'ivc': (4, 1218, 4.0, 0.74, 75, 0.0), 'langue': (314, 1122, 5.1, 0.6, 70, 0.0), 'pan': (314, 1172, 4.0, 0.56, 88, 0.0), 'hotel': (314, 1230, 1.0, 0.44, 100, 0.0), 'verre5': (420, 1230, 1.0, 0.44, 100, 0.0), 'haie': (528, 1230, 1.4, 0.44, 100, 0.0),
+          'ivc': (4, 1218, 4.0, 0.74, 75, 0.0), 'langue': (314, 1122, 5.1, 0.6, 70, 0.0), 'pan': (314, 1172, 4.0, 0.56, 88, 0.0), 'hotel': (314, 1230, 1.0, 0.44, 100, 0.0), 'haie': (528, 1230, 1.4, 0.44, 100, 0.0),
           'vit-a': (680, 722, 1.9, 3.3, 80, 0.0), 'vit-b': (842, 722, 1.9, 3.3, 80, 0.0), 'vit-l': (680, 998, 1.9, 3.3, 80, 0.0), 'vit-p': (842, 998, 1.9, 3.3, 80, 0.0)}
 FACES = ('dessus', 'face', 'clair', 'sombre', 'dessous')
 MATIERES = {'p1': T1, 'p3': T3, 'p5': T5, 'noir': NOIR, 'taupe': TAUPE, 'gris': (128, 128, 130), 'bleu': BLEU, 'or': OR, 'bronze': BRONZE, 'ardoise': ARDOISE, 'statue': (232, 226, 214), 'lampe': (250, 232, 196), 'haie': (70, 88, 52), 'bois': (112, 74, 46)}
@@ -41,7 +43,7 @@ def uv(nom, x, z):
 def case(mat, face): return ((NX + (FACES.index(face) + 0.5) * CASE) / L, 1 - (NY + (list(MATIERES).index(mat) + 0.5) * CASE) / H)
 
 
-def ebrasement(mat, t): return ((EB[0] + 3 + t * (EB[2] - 6)) / L, 1 - (EB[1] + (['p1', 'p3', 'p5'].index(mat) * 3 + 1.5) * EB[3]) / H)
+def ebrasement(mat, t): return ((EB[0] + 3 + t * (EB[2] - 6)) / L, 1 - (EB[1] + (['p1', 'p3', 'p5'].index(mat) * 3 + 0.5) * EB[3]) / H)
 
 
 class _Toile:
@@ -100,7 +102,7 @@ def _n1(M, milieu):
     l, x = P1, P1 / 2; M.assises(0, 4, l, 17, 0.42, (0.8, 1.3), 0.004, 0.012, 0.012)
     for k, (za, zb, w, arc) in enumerate(NIV1): _fenetre(M, x, w, za, zb, arc, T1, 2 if k in (0, 2) else 3)
     _bandeau(M, l, 6.45, 6.9); M.profil(0, 11.0, l, 11.2, [(0, 0.02), (0.3, 0.06), (0.5, 0.12), (1, 0.13)]); _corniche(M, l, 12.85, 13.4, 0.2, T1); _corniche(M, l, 16.3, 17.0, 0.44, T1)
-    if milieu: M.fronton(x, 0.66, 10.05, 0.6, False); M.ombre(0, 6.95, l, 7.3, 0.6, 0.45)
+    if milieu: M.fronton(x, 0.66, 10.05, 0.6, False)
     else: M.profil(x - 0.85, 10.0, x + 0.85, 10.16, [(0, 0.05), (0.4, 0.1), (0.5, 0.17), (1, 0.2)]); M.rect(x - 0.62, 10.24, x + 0.62, 10.8, -0.02)
     for s in (-1, 1): M.rect(x + s * 1.05 - 0.2, 7.7, x + s * 1.05 + 0.2, 10.6, -0.018); M.rect(x + s * 1.05 - 0.2, 14.2, x + s * 1.05 + 0.2, 15.6, -0.018)
     _coulures(M, l, 5, 16.5, 9)
@@ -154,13 +156,14 @@ def _panneaux(M, x0, x1, Z, c, m=PEINT):
 
 
 def _porte1(M):
-    x = 1.5; M.assises(0, 0, 3.0, 5.6, 0.42, (0.8, 1.3), 0.004, 0.012, 0.012); _porche(M, x, 1.2, 4.0, T1, [(0.28, 0.05), (0.22, 0.1), (0.1, 0.06)]); M.forme([(x + 1.2, 0), *_arc(x, 1.2, 4.0), (x - 1.2, 0)], -0.2, BLEU, PEINT, 'pose')
+    # ses assises sont celles du mur autour : `pierre1` jusqu'à 4 m, `n1b` au-dessus
+    x = 1.5; M.assises(0, 0, 3.0, 4.0, 0.5, (0.8, 1.3), 0.005, 0.014, 0.014); M.assises(0, 4.0, 3.0, 5.6, 0.42, (0.8, 1.3), 0.004, 0.012, 0.012); _porche(M, x, 1.2, 4.0, T1, [(0.28, 0.05), (0.22, 0.1), (0.1, 0.06)]); M.forme([(x + 1.2, 0), *_arc(x, 1.2, 4.0), (x - 1.2, 0)], -0.2, BLEU, PEINT, 'pose')
     for s in (-1, 1): a, b = (x - 1.2, x - 0.02) if s < 0 else (x + 0.02, x + 1.2); _panneaux(M, a, b, [0.1, 0.95, 1.35, 3.5], BLEU)
     M.rect(x - 0.02, 0.05, x + 0.02, 3.6, -0.26); M.rect(x - 1.2, 3.55, x + 1.2, 3.78, -0.1, np.array(BLEU) * 1.3, PEINT)
     for s in (-1, 1): M.bosse(x + s * 0.16, 1.2, 0.05, 0.05, 0.07, -0.18); M.c[M.s(x + s * 0.16 - 0.05, 1.15, x + s * 0.16 + 0.05, 1.25)] = OR
     M.forme([(x + 1.02, 3.86), *_arc(x, 1.02, 3.95), (x - 1.02, 3.86)], -0.24, (52, 62, 74), VERRE, 'pose')      # l'imposte vitrée, en éventail
     for t in np.linspace(0, math.pi, 8)[1:-1]: c, s = math.cos(t), math.sin(t); M.forme([(x - 0.02 * s, 3.86 + 0.02 * c), (x + 0.02 * s, 3.86 - 0.02 * c), (x + 1.05 * c + 0.02 * s, 3.9 + 1.02 * s - 0.02 * c), (x + 1.05 * c - 0.02 * s, 3.9 + 1.02 * s + 0.02 * c)], -0.18, np.array(BLEU) * 1.35, PEINT, 'pose')
-    M.clef(x, 5.12, 0.42, 0.34, 0.17); M.rect(0, 0, 0.3, 0.45, 0.04); M.rect(2.7, 0, 3.0, 0.45, 0.04); M.ombre(0, 0, 3.0, 0.8, 0.8, 1.0)
+    M.clef(x, 5.12, 0.42, 0.34, 0.17); M.ombre(0, 0, 3.0, 1.0, 0.8, 1.0)
 
 
 def _hall(M, x0, z0, x1, z1, bas, haut):
@@ -171,7 +174,8 @@ def _hall(M, x0, z0, x1, z1, bas, haut):
 
 
 def _porte5(M):
-    x, zs = 2.1, 4.4; M.assises(0, 0, 4.2, 6.8, 0.42, (0.7, 1.15), 0.007, 0.014, 0.026); M.refends(0, 0.5, 4.2, 6.8, 0.47, 0.045); _porche(M, x, 1.55, zs, T5, [(0.42, 0.06), (0.36, 0.15), (0.24, 0.1), (0.18, 0.16), (0.06, 0.08)])
+    # assises et refends du mur autour : `pierre5` jusqu'à 4,7 m, `n5b` au-dessus
+    x, zs = 2.1, 4.4; M.assises(0, 0, 4.2, 4.7, 0.5, (0.7, 1.1), 0.006, 0.014, 0.024); M.refends(0, 0, 4.2, 4.7, 0.5, 0.045); M.assises(0, 4.7, 4.2, 6.8, 0.4, (0.7, 1.15), 0.007, 0.014, 0.026); M.refends(0, 4.72, 4.2, 6.8, 0.47, 0.05); _porche(M, x, 1.55, zs, T5, [(0.42, 0.06), (0.36, 0.15), (0.24, 0.1), (0.18, 0.16), (0.06, 0.08)])
     M.forme([(x + 1.55, 0), *_arc(x, 1.55, zs), (x - 1.55, 0)], -0.2, BRONZE, PEINT, 'pose')
     for i in range(17):                                                          # l'archivolte : une feuille tous les dix degrés
         t = math.pi * (i + 0.5) / 17; M.bosse(x + 1.7 * math.cos(t), zs + 1.7 * math.sin(t), 0.075, 0.075, 0.05, 0.12)
@@ -185,7 +189,7 @@ def _porte5(M):
     R = lambda r: [(x + r * math.cos(t), 5.08 + r * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 29)]       # le médaillon rond vitré
     M.forme(R(0.62), -0.12, BRONZE, PEINT, 'pose'); M.forme(R(0.56), -0.08, OR, FER, 'pose'); M.forme(R(0.49), -0.2, (176, 160, 128), VERRE, 'pose')
     for t in (0, math.pi / 4, math.pi / 2, 3 * math.pi / 4): c, s = math.cos(t), math.sin(t); M.forme([(x - 0.5 * c - 0.016 * s, 5.08 - 0.5 * s + 0.016 * c), (x - 0.5 * c + 0.016 * s, 5.08 - 0.5 * s - 0.016 * c), (x + 0.5 * c + 0.016 * s, 5.08 + 0.5 * s - 0.016 * c), (x + 0.5 * c - 0.016 * s, 5.08 + 0.5 * s + 0.016 * c)], -0.14, BRONZE, PEINT, 'pose')
-    M.forme([(x + 0.13 * math.cos(t), 5.08 + 0.13 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 15)], -0.1, OR, FER, 'pose'); M.cartouche(x, 6.28, 0.2, 0.14); M.ombre(0, 0, 4.2, 0.7, 0.8, 1.0)
+    M.forme([(x + 0.13 * math.cos(t), 5.08 + 0.13 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 15)], -0.1, OR, FER, 'pose'); M.cartouche(x, 6.28, 0.2, 0.14); M.ombre(x - 1.55, 0, x + 1.55, 0.7, 0.8, 1.0)
 
 
 def _porte3(M):
@@ -258,7 +262,6 @@ def feuille():
     m = M('pierre1', T1, 17); m.assises(0, 0, 2.0, 4.0, 0.5, (0.8, 1.3), 0.005, 0.014, 0.014); m.ombre(0, 0, 2.0, 1.0, 0.8, 1.0); m.coller()
     for nom, ton, g, deb in (('pierre3', T3, 35, 1.0), ('pierre5', T5, 54, 0.0)): m = M(nom, ton, g); m.assises(0, 0, 3.0, 1.5, 0.5, (0.7, 1.1), 0.006, 0.014, 0.024); m.refends(0, 0, 3.0, 1.5, 0.5, 0.045, debout=deb); m.coller()
     m = M('haie', MATIERES['haie'], 55); q = FR._moyenne(FR._moyenne(m.r.rand(*m.z.shape).astype(np.float32), 2).T, 2).T; m.c *= np.clip(1 + 4.5 * (q - 0.5), 0.35, 1.7)[..., None]; _poser(m)
-    m = M('verre5', (150, 172, 172), 56); m.m[:] = VERRE; m.c *= (1.15 - 0.35 * m.Z / 0.44)[:, None, None]; m.rect(0, 0, 0.05, 0.44, 0.0, BRONZE, PEINT); m.rect(0, 0.2, 1.0, 0.215, 0.0, BRONZE, PEINT); _poser(m)
     _enseigne(img, 'langue', 'A. LANGUE & SÖHNE', NOIR, (226, 222, 212), 'plume', 0.5, 0.34, 0.13); _enseigne(img, 'ivc', 'IVC', NOIR, (238, 236, 230), 'plume', 0.74, 0.32, 0.16); _enseigne(img, 'pan', 'PANERAIL', TAUPE, (244, 238, 224), 'baton', 0.62, 0.3, 0.2); _enseigne(img, 'hotel', 'PARK HIATT', BRONZE, (226, 196, 130), 'plume', 0.34, 0.24, 0.14)
     d, dm = ImageDraw.Draw(img), ImageDraw.Draw(msk)
     for nom in ('langue', 'ivc', 'pan', 'hotel'): px, py, l, h, e, _ = PIECES[nom]; dm.rectangle([px, py, px + l * e, py + h * e], fill=FR.MASQUE[PEINT])
@@ -273,7 +276,10 @@ def feuille():
         x1, y1 = px + int(round(l * e)), py + int(round(h * e))
         for k in (1, 2): a[py:y1, px - k] = a[py:y1, px]; a[py:y1, min(L - 1, x1 - 1 + k)] = a[py:y1, x1 - 1]
         for k in (1, 2): a[max(0, py - k), px - 2:x1 + 2] = a[py, px - 2:x1 + 2]; a[min(H - 1, y1 - 1 + k), px - 2:x1 + 2] = a[y1 - 1, px - 2:x1 + 2]
-    mm = np.asarray(msk.resize((LM, HM), Image.BOX)); mm = np.dstack([mm, np.full(mm.shape[:2], 255, np.uint8)]); return np.ascontiguousarray(a[::-1]), np.ascontiguousarray(mm[::-1])
+    # Le masque est huit fois moins fin que la couleur : au bord d'une vitre, la pierre prend un peu de son métal. Le calcul du métal divise
+    # alors par 1 - E·(teinte × `RENVOI`), E étant la lumière perdue par une surface mate (0,6 à 235) : la pierre claire, à 2,3, y passait
+    # par zéro (pointillés blancs, roses et verts). À 185, E ne dépasse pas 0,36 et le diviseur reste positif pour toute teinte.
+    mm = np.asarray(msk.resize((LM, HM), Image.BOX)).copy(); mm[..., 1] = np.minimum(mm[..., 1], MAT); mm = np.dstack([mm, np.full(mm.shape[:2], 255, np.uint8)]); return np.ascontiguousarray(a[::-1]), np.ascontiguousarray(mm[::-1])
 
 
 # le fer : bande → rang (1 m de haut chacune, le garde-corps y est étiré à sa hauteur)
@@ -282,7 +288,7 @@ BANDES = ('croisillon', 'treillis', 'volutes', 'barreaux')
 
 def feuille_fer():
     """Garde-corps à croisillons (n° 1), treillis noir à rosaces dorées (n° 3), volutes (n° 5), barreaux d'appui ; opacité en octets nus."""
-    K, l, h = 4, LF * 4, HF // 4 * 4; a = np.zeros((HF, LF, 4), np.uint8); fer, dore = (42, 37, 36, 255), (190, 152, 74, 255)
+    K, l, h = 4, LF * 4, HB * 4; a = np.zeros((HF, LF, 4), np.uint8); fer, dore = (42, 37, 36, 255), (190, 152, 74, 255)
     for j, nom in enumerate(BANDES):
         im = Image.new('RGBA', (l, h), (42, 37, 36, 0)); d = ImageDraw.Draw(im); m = l / PAS_FER; e = 0.026 * m; T = lambda P, g=e, c=fer: d.line(P, fill=c, width=int(round(g)))
         haut, bas = 0.05 * h, 0.95 * h; [d.rectangle([0, y - 0.02 * m, l, y + 0.02 * m], fill=fer) for y in (haut, bas)]
@@ -306,7 +312,8 @@ def feuille_fer():
         else:
             for i in range(16): T([((i + 0.5) * l / 16, haut), ((i + 0.5) * l / 16, bas)], e * 0.85)
             T([(0, haut + 0.16 * h), (l, haut + 0.16 * h)], e * 0.8); [d.arc([(i + 0.5) * l / 8 - 0.07 * m, 0.4 * h, (i + 0.5) * l / 8 + 0.07 * m, 0.4 * h + 0.14 * m], 0, 360, fill=fer, width=int(e * 0.8)) for i in range(8)]
-        q = np.asarray(im, float); al = q[..., 3:]; q = np.concatenate([q[..., :3] * al / 255, al], 2).reshape(HF // 4, K, LF, K, 4).mean((1, 3)); c = np.where(q[..., 3:] > 1, q[..., :3] * 255 / np.maximum(q[..., 3:], 1), (42, 37, 36)); a[j * HF // 4:(j + 1) * HF // 4] = np.clip(np.round(np.concatenate([c, q[..., 3:]], 2)), 0, 255)
+        q = np.asarray(im, float); al = q[..., 3:]; q = np.concatenate([q[..., :3] * al / 255, al], 2).reshape(HB, K, LF, K, 4).mean((1, 3)); c = np.where(q[..., 3:] > 1, q[..., :3] * 255 / np.maximum(q[..., 3:], 1), (42, 37, 36)); a[j * HB:(j + 1) * HB] = np.clip(np.round(np.concatenate([c, q[..., 3:]], 2)), 0, 255)
+    a[4 * HB:] = (176, 200, 198, 62)
     return np.ascontiguousarray(a[::-1])
 
 

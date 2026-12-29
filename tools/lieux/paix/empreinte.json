@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 2,
+  "version": 3,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -50,7 +50,6 @@
     ]
    ],
    "facades_propres": {
-    "piece": "facades_paix",
     "front": [
      -12.4,
      68.5
@@ -77,5 +76,5 @@
    ]
   }
  },
- "sha256": "c3e6707326d8c5d31ffdc9cf970aa78eae744b9f84e503d3512577c3d33c03b7"
+ "sha256": "22ec91c61133edd2daedd32cfd8f2d1589838f8e588dcb5eea642ab7363945c0"
 }

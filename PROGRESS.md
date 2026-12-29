@@ -8975,6 +8975,14 @@ Règles et chiffres : `docs/lieux/louvre.md`, « Rebâtir `louvre` ».
 - **Pièges** : le mur n'est pas exactement à x = −12,4, il est de biais (0,8 m sur 71 m) ; ôter une maison de la liste changeait le dessin de la suivante (il dépend du rang), d'où `propres` ; la règle `marche-mur-invisible` ne compte que ce qui dépasse 0,15 m : un vantail creusé de 0,45 m derrière un bord d'aire à 0,9 m du mur la fait échouer.
 - **À corriger avec le raccord** : `t715-murs` refuse `vendome > paix` et `rivoli > paix` (le mur du fond de `vendome` à la porte du lieu, 93 points), déjà avant T739.
 - **Pas vérifié** : vitest entier, suites de rendu, temps d'image, iPhone.
+
+**Correction après relecture (paquet v3)**
+- **Points blancs et colorés sur les tableaux de fenêtre** : ni joint ouvert, ni débord d'image. Le masque (huit fois plus grossier) donne un peu du métal des vitres à la pierre voisine ; avec le gain de teinte 2,3 et une rugosité de 235/255, le diviseur du reflet de three passe par zéro. Rugosité bornée à 185/255. Autre faute : `ebrasement` lisait une ligne trop bas, d'où des linteaux pâles.
+- **Repris** : balustrade du n° 1 sur fond sombre, taches d'ombre ôtées ; porte bleue à y = 45 (44,02 avant) ; assises raccordées aux deux portes cochères ; marquise en verre transparent ; pierre du n° 1 plus claire, ardoise moins bleue.
+- **Mesuré** : 1 006 028 octets, 19 798 triangles, 13 appels, 23,8 Mio (aucune feuille de plus, celle des fers gagne 16 lignes).
+- **Essais** : deux de plus dans `t739-paix`, rouges sur le paquet v2 (diviseur -0,36 ; porte à 44,02) ; `t715-murs` : `vendome > paix` 93 et `rivoli > paix` 197, connus jusqu'à B1085.
+- **Pas vérifié** : vitest entier, suites de rendu, temps d'image, iPhone.
+
 ## B1080, B1081 / T710 : Notre-Dame-de-Lorette, carrefour de Magenta (29 déc., builder-visual)
 
 Détail dans `docs/lieux/peletier.md` (« B1080 ») et `docs/lieux/maubeuge3.md` (« B1081 »).

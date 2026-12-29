@@ -56,6 +56,25 @@ describe('T739 : façades des n° 1, 3 et 5', () => {
     for (const m of murs) expect(m.size).toBeGreaterThan(20);
     for (const [a, b] of [[0, 1], [1, 2], [0, 2]]) expect([...murs[a]].filter(q => murs[b].has(q))).toEqual([]);
   });
+  it('pas de pointillés : le métal des vitres qui déborde sur la pierre claire ne fait jamais passer le calcul du reflet par zéro', () => {
+    // three divise par 1 - E·F : F, la teinte (texel d'au plus 1, fois le gain de la matière), E, la part de lumière qu'une surface de cette rugosité perd
+    const masque = paquet.tex.find(x => x.nom === 'fronts-m'), gain = Math.max(...paquet.mats.find(m => m.nom === 'z-fronts').coul); let g = 0;
+    for (let i = 1; i < masque.data.length; i += 4) g = Math.max(g, masque.data[i]);
+    const perdue = (r, mu) => {
+      const a2 = r ** 4, n = 64, v = Math.sqrt(1 - mu * mu); let e = 0;
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+        const u = (i + 0.5) / n, c = Math.sqrt((1 - u) / (1 + (a2 - 1) * u)), vh = v * Math.sqrt(1 - c * c) * Math.cos(2 * Math.PI * (j + 0.5) / n) + mu * c, nl = 2 * vh * c - mu;
+        if (nl > 0 && vh > 0) e += 2 * nl * vh / (c * (nl * Math.sqrt(a2 + (1 - a2) * mu * mu) + mu * Math.sqrt(a2 + (1 - a2) * nl * nl)));
+      }
+      return 1 - e / n / n;
+    };
+    const E = Math.max(...[0.2, 0.4, 0.6, 0.8, 0.95, 1].map(mu => perdue(g / 255, mu)));
+    expect(perdue(235 / 255, 0.95)).toBeCloseTo(0.6, 1); expect(1 - E * (gain + (1 - gain) / 21)).toBeGreaterThan(0.1);
+  });
+  it('n° 1 : la porte bleue est à 45 m de la porte du lieu, large de 2,4 m (relevé : y 43,5 à 46,5)', () => {
+    const s = T.filter(t => t.every(q => Math.abs(q.a + 0.42) < 0.01 && q.s > 8.5 && q.s < 16)).flat().map(q => q.s), l = Math.min(...s), r = Math.max(...s);
+    expect((l + r) / 2 + COIN[1]).toBeCloseTo(45, 1); expect(r - l).toBeCloseTo(2.4, 1);
+  });
   it('l\'ancien dessin ne reste pas dessous, et le n° 7 garde le sien', () => {
     const y = triangles(maillage('-murs-dos')).filter(t => Math.abs(milieu(t, 'a')) < 1.2 && milieu(t, 'z') > 5).map(t => milieu(t, 's'));
     expect(y.filter(s => s > 0 && s < 53.9)).toEqual([]); expect(y.filter(s => s > 54 && s < 70.7).length).toBeGreaterThan(50);

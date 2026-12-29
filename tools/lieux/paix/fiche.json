@@ -2,7 +2,7 @@
   "//": "T738 : brouillon de la rue de la Paix, trois premiers numéros impairs (docs/details-paix.md). Fermé (`horsJeu`), sans raccord avec `vendome`. `style.aire` est tenue à la main, repère du lieu (origine à la porte, y vers l'Opéra, x à droite).",
   "rang": 36,
   "paquet": {
-    "version": 2,
+    "version": 3,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -52,7 +52,6 @@
         ]
       ],
       "facades_propres": {
-        "piece": "facades_paix",
         "front": [
           -12.4,
           68.5
