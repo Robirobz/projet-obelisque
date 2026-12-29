@@ -186,10 +186,11 @@ Restés dans leur lieu (propres à lui, ou mêlés à ses tirages) : église, se
 | `eau` | [[x0, x1, y nord en x0, en x1, y sud en x0, en x1], …] |
 | `rives` | [{ `murs` [{ `ligne`, `solide`, `garde` }] : mur de quai et parapet (`dos` : sa face côté terre aussi, au-dessus d'une trémie) ; `quai_bas` [{ `mur`, `bord` }] : quai bas entre ces deux lignes }] |
 | `escaliers`, `sols` | [haut, bas, largeur, marches] ; { `poly`, `z`, `teinte`, `pas`, `bordure` } |
-| `masses`, `rangees`, `domes`, `grilles` | volumes nus à comble et baies plates (`rez` : teinte d'un rez-de-chaussée de pierre percé), files de maisons, coupole, grille |
+| `masses`, `rangees`, `domes`, `grilles` | volumes nus à comble et baies plates (`rez` : teinte d'un rez-de-chaussée de pierre percé ; `toit` : teinte du comble, l'ardoise bleutée sans elle), files de maisons, coupole, grille |
 | `ponts`, `ponts_loin` | { `axe`, `large`, `arcs`, `travees`, `lampes` } : pont métallique praticable à garde-corps solide ; silhouette de pont de pierre |
 | `ponts_pierre` | { `axe`, `large`, `debut`, `fin`, `piles`, `pile`, `demi_lune`, `bec`, `naissance`, `clef`, `culee` } : pont de pierre où l'on marche et roule, clés en tête de `commun/pont_pierre.py` ; son tablier est le sol ordinaire du lieu |
 | `cavaliers` | { `centre`, `cap`, `emprise`, `socle`, `enclos` } : statue équestre en volume et son solide ; `enclos` [demi-côtés] quand une grille l'entoure (`commun/cavalier.py`) |
+| `cite` | { `chapelle` { `pose` }, `tourelles` [{ `centre`, `rayon`, `pied`, `haut`, `toit`, `teinte` }], `perrons` [{ `haut`, `bas`, `z`, `n` }], `notredame` { `pose` } } : Sainte-Chapelle à ses cotes, tourelle en encorbellement, perron, silhouette lointaine de Notre-Dame (`commun/palais_cite.py`, T825) |
 | `sable` | polygones de sol sablé dans une rue de pierre |
 
 **L'eau (T824).** `t38-seine` ne lit que la position : passé x 110 elle tourne à l'olive, sa houle s'éteint au loin et, au ras, elle renvoie une berge olive ; vue d'un parapet, un pré. Rien dans la géométrie n'y peut, et y toucher changerait la Concorde. `z-seine` recolore `eau-bassin`, déjà liée par la place. Un lieu déjà bâti la prend à sa prochaine reconstruction.

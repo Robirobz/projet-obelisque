@@ -9775,3 +9775,13 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Après fusion d'`arts` v4 : `arts-mur` lointain dans l'entrée de la place Dauphine (63 points à `t715-murs`). `arts` rebâti, l'essai passe sans exception (vérifié) ; son paquet n'est pas à cette tâche, donc cas connu provisoire, à ôter avec sa prochaine construction, qui lui donnera aussi l'eau.
 - `t824` : solides ôtés, 4 essais sur 15 tombent (les deux bras, la terrasse, la statue). L'aire seule tient déjà le joueur hors de l'eau : le solide est vérifié à moins de 1 m du bord praticable (1,4 m sur la terrasse).
 - Temps par image non mesuré, iPhone non vérifié.
+
+## T825 : `orfevres`, étape 1, volumes, lumière et sol (29 décembre)
+
+- Nouveau : `commun/palais_cite.py` (`style.fleuve.cite` : Sainte-Chapelle, tourelle, perron, Notre-Dame lointaine). `fleuve.py` gagne `cite` et `masses[].toit`, facultatives. Pont par `ponts_pierre`, eau `z-seine`.
+- Avant (v2), après (v3), `lieu.mjs` : triangles 33 170 puis 30 851 ; appels 26 puis 20 ; octets 1 227 576 puis 627 260 ; textures 17,8 puis 4,2 Mio. Les immeubles générés sont partis (`maisons` ôtée).
+- `Relief.plan(pts, c, vers)` ne règle que la normale : le sens des points décide de la face vue. La classe `Pose` retourne les points au besoin, sinon la moitié de la chapelle manquait.
+- Bandeaux de Notre-Dame absents du paquet : `chez_voisin` ôte ce qui entre de plus de 0,5 m dans l'aire de `notredame` ; reliefs ramenés à 0,42 m.
+- L'aire s'arrêtait avant le parapet et la grille : les solides n'y servaient à rien. Bords repoussés derrière eux (0,4 à 0,8 m) ; piliers du portail rendus solides, sinon traversables.
+- `t825` : 17 essais, dont un contrôle qui ôte les solides du parapet puis de la grille et vérifie qu'on passe alors.
+- Temps par image non mesuré, iPhone non vérifié, aucune suite de rendu lancée.

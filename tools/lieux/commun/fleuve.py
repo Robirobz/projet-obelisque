@@ -9,6 +9,7 @@ import numpy as np
 
 import cavalier as CV
 import facade_quais as FQ
+import palais_cite as PC
 import plan_lieu as PLN
 import pont_pierre as PP
 from repere import Repere, aire_s, dist_seg, oreilles
@@ -170,7 +171,7 @@ class Fleuve:
     # --------------------------------------------------------------- bâti nu
     def masse(self, g):
         """Volume plein : soubassement, mur, corniche, comble en retrait et baies sombres ; `rez` : teinte d'un rez-de-chaussée de pierre, percé comme les étages. `poly` tourne dans le sens direct."""
-        P = [self.l(p) for p in g['poly']]; P = P if aire_s(P) > 0 else P[::-1]; M = self.B.V; z0, e = g.get('pied', 0.0), g['egout']; t = tuple(g.get('teinte', (214, 203, 180))); bas = min(e, z0 + g.get('socle', 1.2)); n = len(P)
+        P = [self.l(p) for p in g['poly']]; P = P if aire_s(P) > 0 else P[::-1]; M = self.B.V; z0, e = g.get('pied', 0.0), g['egout']; t = tuple(g.get('teinte', (214, 203, 180))); bas = min(e, z0 + g.get('socle', 1.2)); n = len(P); toit = tuple(g.get('toit', ARDOISE))
         vers = [np.subtract(self.l(v), self.l((0, 0))) for v in g.get('vers', [])]; S = decale(P, 0.45, True); cs = z0 + e - (0.9 if e > 6 else 0.3); som = z0 + e
         for i in range(n):
             a, b = P[i], P[(i + 1) % n]; L = math.dist(a, b)
@@ -190,8 +191,8 @@ class Fleuve:
             if g.get('solide') and self.pres_aire(a, b, 1.0): q = (N[0] * 0.3, N[1] * 0.3); self.cloison((a[0] - q[0], a[1] - q[1]), (b[0] - q[0], b[1] - q[1]), 0.3, 'zone-facade', e)
         h, ret = g.get('comble', (0.0, 0.0)); T = decale(P, -ret, True) if h else P
         if h:
-            for i in range(n): a, b, c, d = P[i], P[(i + 1) % n], T[(i + 1) % n], T[i]; L = math.dist(a, b); M.plan([(*a, som), (*b, som), (*c, som + h), (*d, som + h)], ARDOISE, ((b[1] - a[1]) / L, -(b[0] - a[0]) / L, 0.5)) if L > 0.05 else None
-        self.surface(T, som + h, teinte(ARDOISE, 1.08), M); self.B.ombre_poly(P, z0 + e + h * 0.6)
+            for i in range(n): a, b, c, d = P[i], P[(i + 1) % n], T[(i + 1) % n], T[i]; L = math.dist(a, b); M.plan([(*a, som), (*b, som), (*c, som + h), (*d, som + h)], toit, ((b[1] - a[1]) / L, -(b[0] - a[0]) / L, 0.5)) if L > 0.05 else None
+        self.surface(T, som + h, teinte(toit, 1.08), M); self.B.ombre_poly(P, z0 + e + h * 0.6)
 
     def rangee(self, g):
         """Une rangée d'immeubles nus derrière la ligne `ligne` (bâti à sa droite) : largeurs et hauteurs tirées une fois pour toutes."""
@@ -312,6 +313,7 @@ class Fleuve:
         for g in c.get('domes', []): self.dome(g)
         for g in c.get('grilles', []): self.grille(g)
         for g in c.get('ponts', []): self.pont(g)
+        if 'cite' in c: PC.Cite(self).dessiner(c['cite'])                                 # T825
         for g in c.get('ponts_loin', []):
             (xa, ya), (xb, yb) = g['axe']; L = math.dist(g['axe'][0], g['axe'][1]); d = ((xb - xa) / L, (yb - ya) / L); axe = lambda t, u: l((xa + d[0] * t - d[1] * -u, ya + d[1] * t + d[0] * -u)); n = g['arches']; w = L / n
             FQ.pont(self.Q, axe, 0.0, L, g['large'], [(w * i + 1.4, w * (i + 1) - 1.4, EAU + 1.2, -1.3) for i in range(n)], 1.4, leger=True); self.surface([axe(0, -g['large'] / 2), axe(L, -g['large'] / 2), axe(L, g['large'] / 2), axe(0, g['large'] / 2)], 0.02, (150, 144, 130), self.B.V)
