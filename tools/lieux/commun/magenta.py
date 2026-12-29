@@ -11,9 +11,12 @@ import os
 
 import numpy as np
 
+import boulevard_loin as BD
 import brouillon as B
 import croisee as C
 import mobilier_rue as MR
+import poteaux as PO
+import rue_loin as RU
 from repere import Repere
 
 GRANIT, TERRE = (176, 172, 166), (74, 60, 46)
@@ -79,6 +82,8 @@ class Magenta(C.Croisee):
                 if self.p.lire(self.p.chaussee, a, b) or not self.ok(a, b, 0.4): print('arceau refusé', a, b); continue
                 D.arceau(a, b, bool(en_y)); self.solide(a, b, hw, hh, 'zone-potelet', 0.84); self.prendre(a, b, 0.45); self.ombre(a, b, hw, hh, 0.8, 0.4)
 
+    def p_poteaux(self, q): PO.poser(self, q)
+
     def p_feux(self, q):
         """Feu tricolore d'un îlot : `liste` [[x, y, degrés de la face, embase blanche ?, sens interdit dessous ?]] ; mât gris-vert, lanterne à trois feux, répétiteur bas."""
         for x, y, cap, embase, interdit in q['liste']:
@@ -107,6 +112,27 @@ class Magenta(C.Croisee):
         for x, y, cap in q['liste']:
             R = Repere(self.F, x, y, math.radians(cap), self.solide); R.bloc(-0.25, -0.27, 0.25, 0.27, 0.06, 0.95, (46, 128, 78), 'snoe'); R.bloc(-0.29, -0.3, 0.29, 0.3, 0.95, 1.03, (38, 108, 66), 'hbsnoe'); R.bloc(-0.2, -0.22, 0.2, 0.22, 1.03, 1.08, (38, 108, 66), 'hsnoe')
             R.solide(0, 0, 0.28, 0.3, 'zone-corbeille', 1.08); self.prendre(x, y, 0.4); self.ombre(x, y, 0.28, 0.28, 1.0, 0.6)
+
+    # --------------------------------------------------------------- le boulevard au loin (B1082)
+    def bouts(self):
+        """Une bouche de `style.fuites` ne finit pas sur une façade au bord du cadre : le boulevard y file."""
+        return [b for b in super().bouts() if not RU.ferme(self.st.get('fuites', []), b)]
+
+    def immeubles_pierre(self):
+        super().immeubles_pierre()
+        for q in self.st.get('fuites', []): RU.poser(self, q)
+
+    def arbres_releve(self, *cadre):
+        """Les arbres du boulevard d'abord mis de côté : les autres suivent la règle commune, eux viennent après, du plus proche au plus loin."""
+        q = self.st.get('boulevard_loin')
+        if not q: return super().arbres_releve(*cadre)
+        axe = BD.Axe(self.st['carrefour']['usure']['axe']); tous = self.d['ville']['arbres']; ici, self.d['ville']['arbres'] = BD.trier(tous, axe, q)
+        super().arbres_releve(*cadre); self.d['ville']['arbres'] = tous; plantes = BD.planter(self, ici, axe, q)
+        for x, y, _, _ in plantes:
+            if not self.p.x0 < x < self.p.x1: continue
+            self.troncs.append((x, y, 'platane')); self.prendre(x, y, 0.45)
+            if self.p.lire(self.p.elargir(self.p.jouable, 1.0), x, y): self.solide(x, y, 0.3, 0.3, 'zone-arbre', 3.0)
+        BD.sol(self, axe, q, plantes, (B.OMBRE_X, B.OMBRE_Y))
 
     # --------------------------------------------------------------- sol
     def marquer(self):
