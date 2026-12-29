@@ -279,8 +279,6 @@ html.loupe,html.loupe *{touch-action:pinch-zoom!important}
 </script>
 </head>
 <body class="foot">
-<div id="coin" aria-hidden="true"></div>
-<div id="frais" role="alertdialog" aria-labelledby="fraisTitre"><div><b id="fraisTitre">Recharger le jeu ?</b><p>La page va se recharger avec la dernière version. La partie en cours s’arrête.</p><p id="fraisEtat" role="status"></p><button type="button" id="fraisNon">ANNULER</button><button type="button" id="fraisOui">RECHARGER</button></div></div>
 <div id="charge" role="status" aria-label="Chargement de la place">
 <div id="tab" aria-hidden="true"><div class="soleil"></div></div>
 <div class="bas">
@@ -294,6 +292,8 @@ html.loupe,html.loupe *{touch-action:pinch-zoom!important}
 <noscript><style>#charge .dits,#charge .barre{display:none}</style>Ce jeu a besoin de JavaScript.</noscript>
 </div>
 </div>
+<div id="coin" aria-hidden="true"></div>
+<div id="frais" role="alertdialog" aria-labelledby="fraisTitre"><div><b id="fraisTitre">Recharger le jeu ?</b><p>La page va se recharger avec la dernière version. La partie en cours s’arrête.</p><p id="fraisEtat" role="status"></p><button type="button" id="fraisNon">ANNULER</button><button type="button" id="fraisOui">RECHARGER</button></div></div>
 <script id="place">
 // T458, T473 : dessin, construction, vie et phrases, sans attendre le jeu. jeu/ecran-charge.ts prend ensuite la main par batir et dire.
 (function (c) {
