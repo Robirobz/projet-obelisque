@@ -9,6 +9,7 @@ Read this first. With `docs/domaines/`, it records what we are building, why eac
 > 3. A rule you do not find here is in the domain file: look there (`grep -rn <word> docs/domaines/`) before assuming none.
 > 4. A new decision, limit, file or check is written in its domain file, in the same commit as the code. This file changes only for a rule that applies to everyone.
 5. Adding a place: skill `ajouter-un-lieu`. Building it: `zones.md` in full, the needed sections (grep) of `decor.md`, `lumiere.md` and `performance.md`.
+6. **Shop fronts of a street, redone or new: always `builder-devanture-simple`**, one per number (owner, 29 Dec): `docs/lieux/devantures.md`.
 
 | If you touch these paths | Read this file first, in full |
 |---|---|
@@ -16,7 +17,7 @@ Read this first. With `docs/domaines/`, it records what we are building, why eac
 | `client/src/soleil.ts`, `client/src/contact.ts`, `client/src/porteurs.ts`, `client/src/decor/ciel.ts`, `client/src/decor/sol.ts`, `client/src/decor/sol-texture.ts`, `client/src/sol-vie.ts`, `client/src/decor/sud.ts`, `client/src/decor/nuit.ts`, `shared/nuit.ts`, `client/src/ornements.ts`, and any light, shadow, reflection, material or colour, anywhere | `docs/domaines/lumiere.md` |
 | `client/src/people.ts`, `client/src/personnages/`, `client/src/humans-data.ts`, `client/src/far-data.ts`, `client/src/yeux-data.ts`, `client/src/anim-data.ts`, `tools/humans/`, `tools/anim/` | `docs/domaines/personnages.md` |
 | `shared/maths.ts`, `shared/comportements/`, `shared/peds.ts`, `shared/but.ts`, `shared/npc.ts`, `shared/friend.ts`, `shared/crepes.ts`, `shared/camion.ts`, `shared/concert.ts`, `shared/foule-humeur.ts`, `shared/ambiance.ts`, `shared/pigeons.ts`, `client/src/concert.ts`, `client/src/concert-*.ts`, `client/src/crepes.ts`, `client/src/crowd-data.ts`, `client/src/foule-fin-data.ts`, `client/src/densite.ts`, `client/src/jeu/foule.ts`, `client/src/jeu/pnj.ts`, `client/src/personnages/` (it also draws the concert and ambient crowds), `tools/humans/foule.mjs` | `docs/domaines/comportements.md` |
-| `client/src/main.ts`, `client/src/graine.ts`, `client/src/jeu/`, `shared/gp.ts`, `shared/drs.ts`, `shared/gisant.ts`, `shared/stade.ts`, `shared/vitesse.ts`, `client/index.html`, `client/src/input.ts`, `client/src/tuning.ts`, `client/src/audio*.ts`, `client/src/guet.ts`, `client/src/emotes.ts`, `client/src/balloons.ts`, `shared/actor.ts`, `shared/cibles.ts`, `shared/hug.ts`, `shared/punch.ts`, `shared/chute.ts`, `shared/kick.ts`, `shared/coups.ts`, `shared/takedown.ts`, `shared/duo.ts`, `shared/passage.ts`, `shared/noel.ts`, `shared/glisse.ts`, `shared/biathlon.ts`, `shared/mosaique.ts`, `shared/festival.ts`, `shared/playa.ts`, `shared/cube.ts`, `client/src/techno.ts`, `shared/drones.ts`, `shared/balloon.ts`, `shared/emote.ts`, `shared/names.ts`, `shared/lap.ts`, `shared/walker.ts`, `shared/escalade.ts`, `shared/trottinette.ts`, `shared/montures.ts`, `shared/contourne.ts`, `shared/siege.ts`, `shared/sprint.ts`, `shared/pentes.ts` | `docs/domaines/jeu.md` |
+| `client/src/main.ts`, `client/src/graine.ts`, `client/src/jeu/`, `shared/gp*.ts`, `shared/drs.ts`, `shared/gisant.ts`, `shared/stade.ts`, `shared/vitesse.ts`, `client/index.html`, `client/src/input.ts`, `client/src/tuning.ts`, `client/src/audio*.ts`, `client/src/guet.ts`, `client/src/emotes.ts`, `client/src/balloons.ts`, `shared/actor.ts`, `shared/cibles.ts`, `shared/hug.ts`, `shared/punch.ts`, `shared/chute.ts`, `shared/kick.ts`, `shared/coups.ts`, `shared/takedown.ts`, `shared/duo.ts`, `shared/passage.ts`, `shared/noel.ts`, `shared/glisse.ts`, `shared/biathlon.ts`, `shared/mosaique.ts`, `shared/festival.ts`, `shared/playa.ts`, `shared/cube.ts`, `client/src/techno.ts`, `shared/drones.ts`, `shared/balloon.ts`, `shared/emote.ts`, `shared/names.ts`, `shared/lap.ts`, `shared/walker.ts`, `shared/escalade.ts`, `shared/trottinette.ts`, `shared/montures.ts`, `shared/contourne.ts`, `shared/siege.ts`, `shared/sprint.ts`, `shared/pentes.ts` | `docs/domaines/jeu.md` |
 | `client/src/cars*.ts`, `shared/looping.ts`, `shared/drift.ts`, `shared/cabre.ts`, `shared/garees.ts`, `client/src/jeu/looping.ts`, `client/src/effects.ts`, `client/src/explosion.ts`, `client/src/debris.ts`, `client/src/jeu/explosions.ts`, `shared/explosion.ts`, `shared/dommages.ts`, `shared/contacts.ts`, `client/src/jeu/contacts.ts`, `client/src/battes.ts`, `client/src/jeu/batte.ts`, `client/src/jeu/voiture.ts`, `client/src/tuning.ts`, `shared/car.ts`, `shared/traffic.ts`, `shared/world.ts` (lanes, parked cars) | `docs/domaines/voitures.md` |
 | `server/`, `shared/proto.ts`, `shared/instantane.ts`, `shared/diffusion.ts`, `shared/records.ts`, `shared/trace/`, `client/src/net.ts`, `client/src/jeu/reseau.ts` | `docs/domaines/reseau.md` |
 | `client/src/prechauffe.ts`, `client/src/elague.ts`, `client/src/finesse.ts`, `client/src/jeu/boucle.ts`, `client/src/blob.ts`, `client/src/ycc.ts`, `tools/blob.py`, and any new mesh, texture, material or draw call, anywhere | `docs/domaines/performance.md` |
@@ -107,7 +108,7 @@ See each domain file's "Files".
 - `client/src/`: the game (`jeu/` loop, actions, interface; `personnages/`; `decor/`; one file per other subject). `client/test/`: tests.
 - `server/`: HTTP static, `ws` relay and checks. `tools/`: offline generators (`humans/`, `anim/`, `tex/`, `map/`, `blob.py`).
 - `docs/domaines/`: rules, map and checks by domain. `docs/design.md` (technical overview), `docs/details-concorde.md` (the square), `docs/details-royale-tuileries.md`, `docs/lieux/` (zones).
-- `PLAN.md` (open tasks, backlog), `PLAN-archive.md` (finished tasks, one-line Done list, log, closed backlog, ID map of the 18 Dec merge of `main`), `PROGRESS.md` (technical log), `.claude/agents/` (nine agents; HD shops: `builder-devanture`, `builder-interieur`), `deploy/`, `README.md`, `CONTRIBUTING.md` (what a contributor or their agent runs before a PR).
+- `PLAN.md` (open tasks, backlog), `PLAN-archive.md` (finished tasks, one-line Done list, log, closed backlog, ID map of 18 Dec), `PROGRESS.md` (technical log), `.claude/agents/` (nine agents; HD shops: `builder-devanture`, `builder-interieur`), `deploy/`, `README.md`, `CONTRIBUTING.md` (before a PR).
 
 ## 6. Commands
 
@@ -184,8 +185,4 @@ Rules for the orchestrator:
 
 Exception: a change of a few lines to a document, or a one-line answer to the owner, does not need a subagent.
 
-Starting a new session: read `CLAUDE.md`, read `PLAN.md`, check "Waiting on the owner", then take the first `todo` task in "Next" and delegate it.
-
-## 10. Open items
-
-See `PLAN.md`: "Waiting on the owner" and "Next".
+New session: read `CLAUDE.md`, `PLAN.md`, check "Waiting on the owner", then take the first `todo` task in "Next" and delegate it.

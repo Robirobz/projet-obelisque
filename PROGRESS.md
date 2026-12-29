@@ -9425,6 +9425,37 @@ Fermés (relecture de T749). Ni l'un ni l'autre ne pouvait arriver sur une bouti
 
 Deux demandes de fusion portaient chacune un `vignon-v14.txt` différent : coupe du Roi du Pot-au-Feu (T750) et 41, rue Godot-de-Mauroy (T751). Réunies sous un numéro neuf, v15 : un téléphone qui garde l'une des deux v14 en cache redemande le paquet. Construction entière (`--releve`) et `--pres` posé sur la v14 du 41 : même fichier, à l'octet près. Paquets `vignon-pres-marmite-v1`, `metier-*` et annexes inchangés. Mesures : `docs/lieux/vignon.md`, « B1116 ».
 
+## T758 (29 déc.) : la devanture simple suit la HD
+
+Demande du propriétaire : que l'échange à 12 m se voie moins, sans alourdir la devanture simple, « à chaque fois ». `simple_pres.py` photographie le paquet HD livré et range la photo dans la feuille `boutiques` du lieu, à la fin de `lieu.py <lieu> --pres`. Règle, chiffres et limites : `docs/lieux/devantures-hd.md`, « La devanture simple suit la HD ».
+
+- **`havre` v23** : 2 004 568 octets (2 017 708), 64 829 triangles dans le paquet (65 119), textures décodées 13 312 octets de moins ; photos à 42 texels/m en 24 morceaux, 10,6 % de points trop clairs, écrêtés. Paquets HD inchangés à l'octet près. Relancé, l'outil répond « à jour ».
+- **Écart de couleur** (ΔE moyen à 12,5 m de face) : Théma 22,7 → 12,0 ; Edenne 16,5 → 8,3 ; Paulo 19,0 → 9,4. Flouté sur 8 pixels : 11,3 → 6,0 ; 8,6 → 4,3 ; 9,4 → 4,6.
+- **Essais ratés, pour ne pas les refaire** : reflets de la glace HD cuits comme des affiches (seuil d'opacité 0,75 aux vitrines, 0,5 aux portes) ; vantail absent de la photo de porte (plan à 0,06 m derrière lui) ; salle au soleil trop claire (normales retournées : ne pas compter celles des pièces posées en copies) ; `--pres` relit puis réécrit le paquet du lieu, ce qui faisait dire « à refaire » à `lieu.py` (corrigé : ce qu'il a écrit lui-même ne compte plus).
+- **B1086** : le mur gris qui passait devant la toile ne se voit plus dans ces trois boutiques, la photo est devant lui.
+- **Suite, les trois autres lieux (B1127)** : `amsterdam` v15, `vignon` v16, `malesherbes` v14, et `havre` v24. Chiffres et densités : même section. Propriétaire, 29 déc. : quand ça ne tient pas, baisser le détail de la photo, jamais le budget. Pas de densité ramené de 12 à 5 %.
+- **Place trouvée** : feuilles à trous `eglise` et `monuments` (`malesherbes`), `repli-sol` et `loin-clichy-sol` (`amsterdam`), leurs coins jamais lus aplatis. `vignon` n'en a pas : 32,5 texels/m.
+- **`facade` rendue (`amsterdam`)** : la première v15 l'avait cédée ; or `clichy` prend cette feuille dans son paquet (`facades`) et `havre` la compare à la sienne (`atlas_ici`) : t664 est tombé sur GitHub. Elle est revenue à l'octet près (303 594) ; sans place ailleurs il fallait descendre sous 28 texels/m (1 044 octets de trop à 28), avec les deux sols du voisin c'est 39,9. Sols avant et après, quatre vues, nuages arrêtés : 5 sur 255 au pire, sur 22 pixels. L'outil refuse maintenant (`fiches.prises`), t758 aussi ; vus rouges tous les deux.
+- **Joues** : photo de biais au lieu d'un aplat ; **B1129** : affiches de la glace dans la photo.
+- **Défauts trouvés en regardant** : store pris pour la menuiserie (elle virait au rouge) ; normales des faces du dehors tournées vers le mur, donc bandeau violet au Pot-au-Feu ; moulure cuite en trait sombre sous LAND&DONKEYS et au-dessus d'EDENNE ; bandeau d'un autre ton que la carte du nom, à cause des couleurs des voisins mêlées par le WebP au ras de la tuile (lire 2,5 texels plus loin).
+- **Automatique** : `lieu.py --metier <métier>` ; une version en ligne dont le paquet change monte seule, en `--pres` aussi (ferme B1106). Essais `t749` (dernier) et `t758` : ce dernier tombe si seul le paquet du métier change, si le paquet du lieu est l'ancien, si une joue manque (les trois cassés exprès).
+- **Nuit** : tous les lieux sont fermés la nuit, aucune boutique n'est dessinée ; pas de photo possible.
+
+Au passage sur `main` (29 déc.), l'essai t553 prenait pour un nom un morceau de la photo du dedans de Paulo (rue du Havre, 61 cm derrière la glace, large comme un bandeau) et le disait caché par le mobilier. `noms` ne garde que ce qui est sur la façade ou devant : un rectangle écarté sur 204 dans les cinq lieux, et un écran posé devant un vrai nom fait toujours tomber l'essai. Les agents de l'intérieur et de la devanture HD lancent désormais aussi les essais `commerces`.
+
+## T761 — carte « Retour à Paris » (29 déc., branche `claude/epic-carson-ct45j9-t761`)
+
+- Cause : `jeu/passage.ts` écrivait au retour le titre et la classe du monde quitté (`TITRES[but === 'jour' ? monde : but]`, classes selon la cabine) : damier et feux du Grand Prix au retour. Le festival et Noël faisaient pareil avec leur nom (choix T64a, remplacé).
+- Fait : titre et classes suivent la destination ; `TITRES.jour` = « RETOUR À PARIS » (`retourParis`, dix langues) et « PLACE DE LA CONCORDE » ; classe `retour`, SVG en ligne dans `#passage`. `jeu/gp.ts` non touché : ses deux boutons passent déjà par `rentrer`.
+- Vérifié : `t761.test.ts` (4 verts ; 3 rouges avec l'ancien `passage.ts`), tsc, essais voisins (gp, passage, langue, noel-foule, t263, t258, carte, icones), `docs.mjs`. Page : 4 554 762 → 4 556 642 octets, gzip 2 337 553 → 2 338 313. Carte regardée en page statique Chromium.
+- Non fait : essais de rendu (`passage.mjs`, `noel.mjs`, `regression`, `multi`), jeu lancé, iPhone.
+
+## T765 (29 déc.) : record absolu du meilleur tour du Grand Prix
+
+- Septième épreuve du leaderboard de T706, sans changement de table. Nom et plancher tirés du tracé (`shared/records.ts`) : un changement de longueur ou de largeur ouvre un tableau neuf. Relecture `tourGp` (`shared/trace/verif.ts`) ; jeu `jeu/gp-record.ts`, cinq lignes de branchement dans `jeu/gp.ts`. Détails et limites : `docs/domaines/reseau.md`.
+- Serveur d'avant : il répondrait 422 et le téléphone jetterait le temps. Le serveur annonce donc ses épreuves (`ev`) et la page n'envoie une épreuve récente qu'à qui l'annonce.
+- Vérifié : tsc ; `gp-record`, `records`, `leaderboard`, `t727`, `verif`, `gp`, `drs`, `langue` (109 verts avant la fusion de la base, 6 sautés faute de Postgres) ; `gp-record` vert aussi sur la piste élargie de T762, non commitée ; serveur construit. Page : 4 556 607 → 4 558 283 octets (+1 676). Carte des résultats : copie statique à 844 × 390, sans défilement.
+- Non fait : essais de rendu (aucun accord), suite vitest complète, jeu lancé, iPhone, vrai Postgres pour cette épreuve.
 ## T743 (29 déc.) : intérieur des devantures proches sans éclairage
 
 - `zones/pres-lumiere.ts` (nouveau) : gain du ciel par sommet, reflet figé du laiton, voile du ciel par boutique. `zones.ts` (`dedansPlat`) remplace la matière du seul maillage du dedans ; le ciel en petit (`CIEL_BAS`) est rempli par `decor/ciel.ts`. Paquets inchangés. Tableau des écarts et limites : `docs/lieux/devantures-hd.md`, « Intérieur sans éclairage ».
@@ -9475,14 +9506,46 @@ Deux demandes de fusion portaient chacune un `vignon-v14.txt` différent : coupe
 - **Reste** : 37 sauts inutiles (même commande tenue 2 s, ou moto qui aurait glissé du verre) ; sommet maximal un peu plus haut qu'avant.
 - **Pas vérifié** : iPhone, tests de rendu, temps par image, plusieurs téléphones, toute la suite vitest (GitHub).
 
+## T764 (29 déc.) : Grand Prix à plusieurs, salle d'attente et course partagée (branche `claude/epic-carson-ct45j9-t764`)
+
+- **Découpe** : `shared/gp-salon.ts` (constantes, messages, codec 17 octets par voiture, horloge), `shared/gp-enligne.ts` (`SessionGp`, sans rendu), `server/gp.ts` (salons et courses), `client/src/jeu/gp-salon.ts` (salle, DOM bâti au chargement) ; `jeu/gp.ts` n'appelle que `session.pas` ou `pasSeul`. Le record de T765 passe par le même endroit : seul ou à plusieurs, mon tour part au tableau.
+- **Pourquoi au présent** : l'interpolation de la place montre 100 ms de retard, 8 m à 80 m/s, donc des chocs faux. Estime sur l'heure du serveur, erreur absorbée en 0,15 s ; chrono corrigé de 0,002 s par pas au plus, sauté au-delà de 0,25 s.
+- **Mesures (réseau simulé, 80 ms ± 30 / 250 ± 120)** : sur la piste élargie de T762 : écart médian 0,58 / 1,32 m, 99e centile 1,17 / 4,62 m, pas le plus irrégulier 0,17 / 0,84 m ; relève des concurrents : 0,12 m, vitesse jamais sous 22,0 m/s. Choc : 4,48 m au plus près, la voiture touchée prend 21,7 m/s, témoin 0. Débit à trois humains : l'hôte envoie 5 029 o/s, reçoit 536 ; les autres 1 290 et 1 580.
+- **Vu dans le jeu** (deux téléphones émulés, serveur local, rendu logiciel, 568 × 320) : salle de 540 × 269 sans défilement, boutons de 46 px ; lancée à deux (avant la fusion de T762), même grille, feux verts communs, chronos à 0,1 s près sur 71 s, mêmes concurrents à 2 m près (lectures non simultanées), aucune erreur. Les deux joueurs n'ont pas roulé dans cet essai ; leurs voitures roulent dans `gp-enligne`.
+- **Mutations** : sans estime, 5 essais rouges ; sans chocs distants, 1 ; voiture muette figée, 1. Survit : retirer la relève immédiate au départ de l'hôte (celle des 1,5 s de silence la double).
+- **Page** : 4 558 850 → 4 575 100 octets (+16 250).
+- **Non fait** : vitest entier, `multi`, essais de rendu, iPhone, vrai réseau mobile. Une salle où l'on attend plus de dix minutes reste soumise à la règle d'absence du serveur.
+## T762 — Grand Prix : trois passages deux fois plus larges (29 déc.)
+
+- **Piste (`shared/gp.ts`) :** `LARGE` 8 → 13 m de demi-largeur, atteinte à trois endroits, 26 m d'asphalte : 595–715 m du tour (120 m, x −982 à −1103, bas des Champs à l'aller), 2 300–2 431 m (131 m, x −1862 à −1732, haut de l'avenue au retour), 3 394–3 553 m (159 m, x −790 à −634, jardins au retour). Ailleurs 12,5 m en moyenne. Tour 3 835 → 3 831 m, plus longue droite 191 m, 45 % en courbe. La piste s'ouvre de 0,25 m par mètre au plus et se ferme de 0,21.
+- **Couloir :** la case retient le point de piste dont le bord est le plus proche, non l'axe ; `PROCHE` 14 → 20 m. Solides retirés 512 → 574, arbres 220 → 237 ; le plus proche restant à 0,28 m, comme avant.
+- **Décor :** ruban à quatre sommets par rangée (rives de 1,6 m à taille réelle), environ 7 600 triangles de plus ; public déplacé là où il se tenait sur la piste (232 personnes, 36 847 triangles, inchangé) ; larges plus épais sur la petite carte. DRS : 556–745, 1 102–1 223, 2 240–2 415, 3 401–3 536 m.
+- **Pilotes, allure inchangée (trois tours simulés, avant → après) :** meilleurs tours 111,9–124,4 → 110,0–122,2 s ; course 338,3–375,7 → 333,2–369,1 s. Aucun recul, aucun pas à l'arrêt, 1,57 m du bord au pire. Écart à l'axe −8,3 à +7,4 m dans les larges (5 % à 95 %), ±2,5 ailleurs. Changements de place comptés : 0 dans les larges, 6 ailleurs ; leur allure est l'affaire de T763.
+- **Essais :** trois larges, contraste, virage à la suite et étalement des pilotes dans `gp.test.ts` ; 334 voitures lancées contre les murets, toutes tenues.
+- **Vu en rendu logiciel** (six poses, voitures posées à la main, 844 × 390, à côté de la même place avant) : 59 à 117 appels et 148 319 à 292 219 triangles après, 58 à 121 et 139 958 à 285 876 avant ; une image chacune, paquets encore en route sur la dernière.
+- **Non vérifié :** temps d'image, gain du DRS sur le nouveau tour, iPhone ; `regression`, `multi`, `ab`, `perf` et vitest entier non lancés.
+
+## T763 Pilotes PNJ du Grand Prix (29 Dec)
+
+- New `shared/gp-pilote.ts`: minimum-curvature line (biharmonic relaxation, strides 32 to 1, computed once), speed from the line's curvature over 150 m, passing and one-move defence. `piloter` and `vitesseSure` left `shared/gp.ts`; `ADRESSE` reshuffled. `jeu-domaines.test.ts`: `gp-record` in layer 2 (imports the records and the world only).
+- Traps: a follow limit of `d - 6.5` kept the last grid slot from starting; a passer aiming 0.2 m past a car's width stopped dead behind a stationary car at 640 m (now 1 m, and the side is kept from the car's own offset or its target).
+- Simulation (seat 0 driven by the same driver unless said): best laps 98.6-111.3 s (old 110.0-122.2); position changes per race 26, 22, 16 for three grid orders (old 5, 13, 20), player absent 33, stopped 40, slow on the line 11; in the three wide stretches (+90 m) 0 to 2 (old 1 to 7); hard contacts 0-2, wall touches 2-5 steps, longest slow spell 2.0 s. Computer drive of the player's car at its limit: 68.4 s a lap.
+- The stopped-car test also passes with the old driver (it is a safety test); the lap-time and inside-line tests fail on it.
+## B1133 (29 déc.) — course à plusieurs : savoir contre qui l'on court
+
+- `client/src/jeu/gp-pilotes.ts` : livrées par place (`LIVREES`), étiquettes des autres humains (celles de `etiquette.ts`), créées au départ, libérées à la sortie ; `gp-carte.ts` gagne `peindre`. Aucun changement de protocole, `shared/` intact.
+- Mesures : page 4 575,03 → 4 576,27 kB (gzip 2 356,31 → 2 356,99), avant fusion de main. Essai `gp-pilotes.test.ts` : 4 cas.
+- Vu en jeu (rendu logiciel, session à plusieurs simulée dans la page, sur la grille) : livrée rouge en place 0, puis noms lisibles au-dessus des deux autres humains devant moi ; ceux de derrière sont cachés. Lieux du circuit non chargés dans cette sonde.
+- Non vérifié : course réelle entre deux téléphones, iPhone, appels de dessin et temps d'image (aucun essai de rendu), test « multi ».
+- Merge with the online race (T764, B1133): `gp-enligne.ts` and its test import `piloter` from `gp-pilote`; `gp-pilotes` added to layer 2 (it failed `jeu-domaines` on the base). `SILENCE_S` 0.45 to 0.6: on the slow-network test the faster driver runs near the barrier, the 0.46 s old packet triggered the takeover and the view jumped 2.14 m in one step (0.61 m after).
 ## T766 : essais d'une PR plus courts (29 déc.)
 
 Propriétaire : « réduire le temps à moins de 2 minutes, si c'est possible » ; étapes retenues : construction en même temps que les essais et lots mieux répartis, puis seuls les essais concernés sur une PR. Découper les longs fichiers : écarté.
 
 - **Fait** : sept lots ; travail « construction » à part ; « Vérifications » n'est plus qu'une barrière ; `client/test/selection.mjs` et `check --selection=HEAD^1` sur les PR ; `durees-essais.json` remesuré (passage 52503892040 : 5658 s, plus long fichier `la-haut` 214 s).
-- **Durées** : avant, 6 min 49 mesurées sur ce passage (lots de 218 à 355 s, puis 28 s). Après, prévu et non mesuré : ≈ 4 min 05 quand tout tourne (le plus long fichier, plus ≈ 30 s), ≈ 1 min pour des documents seuls. Sous 2 min n'est pas atteignable quand du code change presque partout.
+- **Durées mesurées** (premier travail jusqu'à la fin de la barrière) : avant, 6 min 49 (passage 52503892040, lots de 218 à 355 s, puis 28 s). Après : PR 344, tout, 5 min 30 ; PR (passage 52513075946), 279 fichiers, 4 min 13 ; `main` (passage 52512561772), 539 fichiers, 3 min 52, après 3 min d'attente du passage précédent. Sous 2 min n'est pas atteint quand du code change.
 - **Rejeu** des 40 dernières PR fusionnées : 25 « tout » (16 suppression ou renommage, 4 plus de 80 %, 5 fichiers de configuration), 7 documents seuls, 8 sous 2 min, médiane prévue 244 s.
-- **Vérité observée** : 342 essais lancés un à un sous `strace`, 46 826 lectures de fichiers suivis : après correction (motifs `**/` et `{a,b}`, dossier du fichier lui-même, fichiers nommés dans un JSON, `../nom.json`), aucune absente du graphe. Les essais de plus de 30 s n'ont pas été tracés.
+- **Vérité observée, première version (fautive)** : 342 essais sous `strace`, « aucune absente » ; faux, voir la relecture ci-dessous.
 - **Passages rouges** : 22 passages de PR en échec, 36 essais rouges, 35 auraient été retenus. Le 36e (`file-joueur`, passage 51900290997) est un dépassement de délai de 60 s sur une PR qui ne changeait que du décor.
 - **Restes** : la limite de 20 travaux simultanés du compte gratuit n'est pas vérifiée (documentation GitHub inaccessible d'ici). Piste si le propriétaire veut mieux : ne plus traiter comme une suppression un paquet de lieu renuméroté (16 PR sur 40), et couper `la-haut`, `t573`, `t550-portes`, `t352` (150 à 214 s).
 
@@ -9496,3 +9559,39 @@ Propriétaire : « essayons de voir si on peut réduire ce coût de 36 %. Je pr�
 - **Écartés** : dehors figé (le reflet rasant se voit), glace (rien d'inutile), ordre de dessin (gain du logiciel seul).
 - **Pièges** : figer un triangle dont un sommet sert à un triangle éclairé montre un raccord (35 à 75 sur 255) ; trier les triangles d'une rue par case change les égalités de profondeur (288 pixels sur la vue en enfilade) : garder leur ordre d'origine ; un rectangle de façade trop large perce une rue (6 pixels).
 - **Pas vérifié** : iPhone, nuit, paquets photo et personnes, Théma en plein cadre, coût du test de visibilité par image.
+**Suite : fichiers supprimés ou renumérotés (29 déc.), essayé puis retiré.** Règle essayée : un fichier supprimé retient les essais qui le lisaient dans l'arbre de la base (`git cat-file`) et ceux qui le nomment encore ; personne dans la base, tout. Essais écrits et verts (15). Rejeu des 40 dernières PR fusionnées, graphes construits sur les arbres réels de chaque PR, ancienne et nouvelle règle côte à côte : identiques, 24 « tout », 9 sous 2 min, médiane 244 s. Les PR à paquet renuméroté dépassent de toute façon 80 % des essais (moteur des lieux importé presque partout) ou changent un autre fichier qui lance tout. Code non gardé. Sur ces 40 PR, les essais de plus de 100 s sont retenus : `la-haut`, `lieu`, `t311`, `t352`, `t413`, `t423`, `t550-portes`, `t573` 31 fois, `file-joueur` 24, `t1084-bassins` 19.
+
+**Relecture (29 déc.) : un oubli réel.** `zones-moteur` lance `grep -r … src` ; un mot seul (`src`) n'était pris pour un dossier que si le fichier le parcourait lui-même : renommer `moto-bequille` dans `cars.ts` aurait choisi 278 essais sans celui qui rougit. Le tracé l'avait manqué parce que son script écartait tout chemin relatif (`if(!p.startsWith('/'))`), or `grep` ouvre `src/…` en relatif : 22 fichiers de `client/src` vus au lieu de 338. Corrigé : tout essai qui lance un sous-processus est toujours retenu (39 sur 539, 177 s ; 41 sur 545 et 183 s après la fusion de main) ; les essais suivent le motif de vitest (`*.test.*` et `*.spec.*` partout sous `client/`) ; `strace -f -y`, chemin lu dans le descripteur rendu. Rejeu des 40 PR : 24 « tout » (23 avant), 9 sous 2 min et médiane 244 s inchangés ; une PR de documents passe d'environ 8 à 39 essais. Passages rouges rejoués : 40 essais rouges retenus sur 41, le manquant est toujours le délai de `file-joueur`. Retracé : les 39 essais à sous-processus, puis les 457 autres de 30 s au plus (63 802 lectures, aucune absente du graphe) ; les 43 plus longs ne sont pas tracés, et un test d'existence sans ouverture ne se voit pas.
+
+**Écarté** : écouter `edited` pour une PR dont la base change (`livraison.md`).
+## B1144 (29 déc.) — retours de relecture du Grand Prix en ligne et du record au tour
+
+- Salon : le sorti pour silence reçoit un salon vide et redemande à entrer ; « Quitter » pendant une coupure est redit au retour (`revient` puis `sort`) ; après 45 s sans geste à deux ou plus, la main passe (`la`, `r`) ; qui attend n'est pas renvoyé pour absence.
+- Serveur : cadence sur `entre`, `revient`, `la` ; `choc` à plus de 80 m refusé ; arrivée sans les mètres refusée.
+- Record : tour chronométré en secondes conduites (le saut d'horloge de `caler` faisait un `trou`) ; relecture bornée en latéral (156 m/s²) et en mètres au-dessus de 57,1 m/s (171 m par tour). Mesuré : un tracé forgé à 57 m/s au milieu (67,0 s) ou 60 m/s à la corde (62,9 s) passe encore.
+- Chaque correctif retiré à son tour fait rougir les tests (serveur 6, session 7, chrono 2, relecture 3).
+- Non fait : suite navigateur, `multi`, essai sur iPhone ; serveur à redéployer.
+
+## B1138 (29 déc.) : de gros dépassements dans les larges du Grand Prix (branche `claude/epic-carson-ct45j9-b1138`)
+
+- **Ce qui empêchait :** à voitures égales, sans écart de vitesse hors DRS, on ne revient pas sur celui qu'on suit ; la conduite seule retouchée donnait 1,5 passage par course dans les larges. La piste n'y est pour rien.
+- **Aspiration (`shared/drs.ts`, calculée dans `stepDrs`, qui reçoit désormais les voitures) :** 2 à 45 m derrière, à moins de 2,6 m de côté, les deux au-delà de 20 m/s : +8 % de pointe, +25 % de reprise, traînée ÷ 2, fondus à chaque borne. Vaut pour le joueur.
+- **Conduite (`shared/gp-pilote.ts`) :** rétrécissement anticipé sur 90 m ; côte à côte sans place, celui de derrière roule 4 m/s de moins que l'autre ; marge de côté de 2 cm par m/s. L'aspiration seule : 24 chocs par course contre 3,5 avec cette conduite.
+- **Mesures (24 grilles, simulation, marge de 3 m sur les changements de place), avant → après, par course :** larges et 90 m suivants 0,9 (0 à 3) → 6,2 (1 à 14) ; total 19,2 → 36,1 ; chocs > 3 m/s 6,5 → 3,5 ; > 8 m/s 0,2 → 0,2 ; murets 1,5 → 2,2 ; meilleurs tours 98,4–111,3 → 98,3–111,3 s ; personne bloqué.
+- **Réglage écarté :** lever de 6 m/s au lieu de 4 rendait l'estime en ligne saccadée (pas le plus irrégulier 1,68 m à 250 ms pour 1,2 permis) ; à 4 : 0,58 m.
+- **Essais :** `gp-depassements.test.ts`, rouge sans l'aspiration (2 passages sur 8 demandés) et avec l'ancienne conduite (73 chocs pour 20 permis).
+- **Non fait :** regard dans le jeu (« pas d'essai navigateur », orchestrateur), vitest entier, essais de rendu, iPhone.
+
+## B1140 (29 déc.) : les concurrents debout près de la cabine
+
+- **Non reproduit, d'après le code et un essai :** tant que je cours, `syncNet` (`jeu/reseau.ts`) vide la liste des autres joueurs (garde posée en T733) : ni silhouette, ni nom, ni point sur le plan. `etatAbsent` ne sert qu'à ceux restés à Paris. La limite écrite dans `jeu.md` était fausse ; aucun changement au jeu.
+- **Essai `gp-absents.test.ts`** (jeu chargé sans navigateur, trois joueurs donnés à la place du réseau) : en course aucun visuel ni nom ; de retour à Paris ils reviennent ; liaison coupée, plus personne. Rouge sans la garde. Deux vrais téléphones : non essayé.
+
+## B1141 (29 déc.) : la relecture du serveur et l'aspiration
+
+- **Le refus existait :** pilote à la limite des pneus (`courseGp`, audace 6), aspiré tout le tour, volet ouvert dans ses seules zones : 64,2 s, 226 m au-delà de 57,1 m/s pour 171 admis, refusé `vitesse`. Deux pilotes roue dans roue : 24 m au plus ; des allures de concurrent, moins encore.
+- **Borne (`shared/trace/verif.ts`) :** `EXCES_M` = tout un tour à 60,5 m/s, lignes du DRS (zones et 150 m) à 66,5, et 60 m de chocs, tirés de `ASPI` et `F1_DRS` : 378 m. Le plafond (1,15 × 61,6 = 70,8 m/s sur 4 s) et le plancher (56 s) ne changent pas, ni le nom de l'épreuve.
+- **Forgé le plus rapide le long de la corde :** 62,9 s avant, 59,2 s après. Relever plutôt le seuil de 57,1 à 61,7 m/s donnait 58,1 s : écarté.
+- **Autre choix possible (propriétaire) :** pointe d'aspiration à +4 % au lieu de +8 % (reprise et traînée inchangées) : forgé 61,4 s, mais passages dans les larges 6,2 → 3,8 par course (24 grilles) et au total 36 → 30.
+- **Essais :** `gp-b1144.test.ts` (B1141) : tour aspiré à la limite accepté, rouge sur l'ancienne borne (`vitesse`) ; forgé sous 59 s le long de la corde refusé.
+- **Déploiement :** le serveur doit être redéployé. **Non fait :** vitest entier, essais navigateur.
