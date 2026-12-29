@@ -97,16 +97,28 @@ Demande du propriétaire (capture) : « léger bug au coin de la place intérieu
 - **Reconstruire `louvre`** rafraîchit aussi sa vue lointaine du quai (`loin-galerie-rue-dos`, 477 à 480 triangles : `galerie` avait changé depuis) ; le reste du paquet sort identique, et deux constructions de suite donnent le même fichier.
 - **Limites** : forme de la travée d'angle supposée (aucune photo de l'angle regardée) ; ses ombres suivent les faces entières ; rien vu sur un iPhone ; aucun essai de rendu lancé, temps d'image non mesuré (136 triangles, aucun matériau ni appel de plus).
 
+## Entrée du pont du Carrousel vue porte fermée (B1070, 29 déc., `louvre` v11)
+
+- **La porte** : celle de `louvre` vers `galerie` (guichets du quai), pas vers `carrousel`. Seul `louvre` est rebâti.
+- **Ce qu'on voit de plus** : la lanterne des quatre lampadaires, les deux statues sur leurs socles, les 35 traits du passage piéton, et la fonte est verte. Tout est copié de `galerie`, à sa place (`PONT_FINS`, `commun/louvre.py`).
+- **`fins`** (`poser`, `vue_lointaine.py`) : autour d'un point donné, un triangle est gardé dès le nombre de pixels donné. Une lanterne est faite de faces trop petites une à une, dont l'ensemble se voit.
+- **Teintes** : la fonte prenait la sienne sur une vitre de la feuille, d'où des mâts noirs et luisants. `mate` écarte verre et métal. Aucune façade n'a ce vert : `_peindre` met les teintes absentes dans la bande grise du haut de la feuille de la copie, 21 places au plus ; au-delà, la construction s'arrête.
+- **Payé par** 520 triangles des statues lointaines (`statues-loin`), jamais vus de plus d'un pixel : `style.caches.modeles` de la fiche fait passer un modèle posé une fois par le relevé de `caches.py`. Copie du quai : 632 → 975 triangles.
+- **Coût** : 59 798 triangles au pire sur 60 000 (59 975), 40 appels, textures 24,0 Mio, 1 918 952 octets (1 909 056), 1 431 518 téléchargés (1 423 462). Porte fermée, mêmes appels qu'avant à 5 m (23). **Il reste 202 triangles et aucun appel.**
+- **Piège** : ne rien mettre de haut dans `porte-galerie`. `enfoncer` descend tout le maillage selon sa hauteur : des mâts de 14 m y sauteraient pendant le chargement.
+- **Essai** : `b1070.test.mjs`, neuf cas ; huit échouent sur v10, celui du vert sur une v11 sans teintes peintes.
+- **Limites** : tout à gauche, au-delà des immeubles copiés, l'horizon reste plus pâle que le vrai ; ni passants, ni autre peinture au sol. Les mâts de `galerie` sont plus sombres que le vert-de-gris des photos (B1098). Temps d'image, nuit et iPhone non vérifiés.
+
 ## Rebâtir `louvre`, rive gauche à jour, voûtes jointes (B1041, B1066, 28 déc., `louvre` v10)
 
 - **`louvre` se rebâtit** : `python3 tools/lieux/lieu.py louvre --releve`, deux fois de suite, même fichier à l'octet. Les sols lointains n'avaient pas dérivé : depuis T706 la construction rogne le bord des trottoirs dans la feuille (écart de teinte moyen 0,03 sur 255), et les voisins avaient changé. Ce qui empêchait de rebâtir était un 41e appel, `carrousel-grille`, écarté du `repli`.
 - **Rive gauche par les guichets du quai** : copie de `galerie` v7 (`par_les_guichets`). **Chaque volume garde sa teinte** (`'propre'`, `_propres` dans `vue_lointaine.py`) au lieu d'une pierre pour tous : le tablier du pont n'est plus pâle. `pieds` garde les troncs des 17 arbres (68 triangles de `galerie-pierre`), même hors de la zone regardée. Une barrière rouge et blanche ferme le pont ; elle est dans `porte-galerie`, donc part quand `galerie` s'ouvre. `loin-galerie-rue-dos` 480 → 632 triangles, `porte-galerie` 468 → 518. (Le « 757 » de B1056 comptait les 201 triangles du sol, déjà là.)
 - **Voûtes jointes** : aux trois guichets du quai, la voûte était plus large que l'arche de `galerie`, à l'Horloge plus large que le passage : l'arche paraissait une bande détachée dans le ciel. `porche(serre=…)` et l'ébrasement de `horloge()` les resserrent jusqu'à l'arche voisine ; le plafond plat et noir de l'Horloge n'existe plus.
-- **Place reprise** : `tools/lieux/louvre/caches.txt`, 246 triangles retirés des façades et de l'Horloge. **À refaire (`python3 tools/lieux/commun/caches.py louvre`, 2 min 4) quand le bâti change** ; périmé, le lieu passe le plafond (60 221 par calcul), jamais un trou. `style.caches` de la fiche : `SEUIL` 1 (jamais vu = pas plus d'un pixel d'une image à la finesse d'un téléphone, depuis 113 533 yeux), `sommets` (yeux là où l'on grimpe : la pyramide), `creux` (ce qui ne cache rien), `tenus` (gardé quoi qu'il en soit : deux pans du passage de Rivoli, dans le même plan qu'un autre mur). Sans `SEUIL`, neuf triangles seulement.
+- **Place reprise** : `tools/lieux/louvre/caches.txt`, 246 triangles retirés des façades et de l'Horloge. **À refaire (`python3 tools/lieux/commun/caches.py louvre`, 2 min 4, environ 5 min depuis v11) quand le bâti change** ; périmé, le lieu passe le plafond (60 221 par calcul), jamais un trou. `style.caches` de la fiche : `SEUIL` 1 (jamais vu = pas plus d'un pixel d'une image à la finesse d'un téléphone, depuis 113 533 yeux), `sommets` (yeux là où l'on grimpe : la pyramide), `creux` (ce qui ne cache rien), `tenus` (gardé quoi qu'il en soit : deux pans du passage de Rivoli, dans le même plan qu'un autre mur). Sans `SEUIL`, neuf triangles seulement.
 - **Preuve** : même image dessinée avec puis sans ces triangles, 56 vues de la cour à 2,9 m et de la pyramide à 14 et 24 m  : 52 vues changent de 0 à 15 pixels sur 184 836. Les quatre autres (46 à 1 126) regardent le flanc du pavillon de l'Horloge, où deux murs étaient dans le même plan et se mêlaient en taches (un morceau de fenêtre dans la pierre) : il ne reste que la pierre.
-- **Coût** : 59 975 triangles au pire sur 60 000 (v9 : 59 986), 40 appels, textures 24,0 Mio, 1 909 056 octets (1 907 756), 1 423 462 téléchargés. **Il reste 25 triangles et aucun appel.**
+- **Coût** : 59 975 triangles au pire sur 60 000 (v9 : 59 986), 40 appels, textures 24,0 Mio, 1 909 056 octets (1 907 756), 1 423 462 téléchargés. Place restante : B1070, ci-dessus.
 - **Essai** : `b1066.test.mjs`, huit cas, tous en échec sur v9.
-- **Limites** : porte fermée, les deux lampadaires du pont sont presque noirs et sans lanterne, son socle n'a pas sa statue, les traits du passage piéton manquent (B1070). Temps d'image, nuit et iPhone non vérifiés.
+- **Limites** : lanternes, statues et passage piéton du pont, ajoutés en v11 (B1070). Temps d'image, nuit et iPhone non vérifiés.
 
 ## Passage de l'Horloge et guichets du quai, porte fermée (B1056, B1055, 28 déc., `louvre` v9)
 
@@ -122,7 +134,7 @@ Demande du propriétaire (capture) : « léger bug au coin de la place intérieu
 - **Qui le voit** : à travers les arches, tout joueur dans la cour, tant que `galerie` n'est pas ouvert (33 m de la barrière). De tout près, seulement si le paquet (1 437 780 octets) met plus de 10 s à arriver à pied (3,2 m/s), 5 s au sprint, 3 s en voiture à 10 m/s : moins de 1,1, 2,2 et 3,5 Mbit/s environ (calcul), ou s'il n'arrive pas.
 - **Cause** : ces volumes prennent la teinte d'un point de la feuille des façades, dont le matériau (`z-rue-dos`, au dos du soleil) a un gain de 3,2. Juste à l'ombre, il brûlait les faces au soleil.
 - **Correction** (`vue_lointaine.py`, `_teintes`, `au_soleil`) : deux points de feuille, celui des faces au soleil divisé par le gain. Dans le paquet, 71 sommets sur 1 012 changent de point, rien d'autre : ni triangle, ni appel, ni image de plus, 240 octets.
-- **Reste** : la chaussée sans marquage ni voiture. Sa peinture est hors de la vue (`galerie-peinture`) : `louvre` est plein. Elle ne se voit que de tout près, réseau lent.
+- **Reste** : la chaussée sans voiture ni marquage, sauf le passage piéton du pont (B1070). Sa peinture est hors de la vue (`galerie-peinture`) : `louvre` est plein. Elle ne se voit que de tout près, réseau lent.
 - Non vérifié : l'iPhone. Essai : `louvre.test.mjs`.
 
 ## Margelles des bassins : bassins pleins (B930, 28 déc., `louvre` v7)
