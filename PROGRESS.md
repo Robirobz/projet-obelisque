@@ -9425,6 +9425,19 @@ Fermés (relecture de T749). Ni l'un ni l'autre ne pouvait arriver sur une bouti
 
 Deux demandes de fusion portaient chacune un `vignon-v14.txt` différent : coupe du Roi du Pot-au-Feu (T750) et 41, rue Godot-de-Mauroy (T751). Réunies sous un numéro neuf, v15 : un téléphone qui garde l'une des deux v14 en cache redemande le paquet. Construction entière (`--releve`) et `--pres` posé sur la v14 du 41 : même fichier, à l'octet près. Paquets `vignon-pres-marmite-v1`, `metier-*` et annexes inchangés. Mesures : `docs/lieux/vignon.md`, « B1116 ».
 
+## T743 (29 déc.) : intérieur des devantures proches sans éclairage
+
+- `zones/pres-lumiere.ts` (nouveau) : gain du ciel par sommet, reflet figé du laiton, voile du ciel par boutique. `zones.ts` (`dedansPlat`) remplace la matière du seul maillage du dedans ; le ciel en petit (`CIEL_BAS`) est rempli par `decor/ciel.ts`. Paquets inchangés. Tableau des écarts et limites : `docs/lieux/devantures-hd.md`, « Intérieur sans éclairage ».
+- **Programme prêté** : façades et toits du lointain partageaient déjà un programme, par l'égalité fortuite de leurs clés (crochet des façades sur les toits). Accrocher les seuls toits donnait 125 programmes et changeait leur brume ; `voiler(mat, zinc)` rend le partage explicite : 123, comme avant.
+- **Piège des nuages** : deux pages côte à côte n'ont pas les nuages au même endroit ; au Roi du Pot-au-Feu, éclairé dans les deux, l'écart moyen allait de 4 à 21 sur 255. Comparer nuages arrêtés. C'est aussi pourquoi une salle au soleil garde la matière éclairée.
+- **Voile** : sans lui, Land&Donkeys perdait 7 à 8 de bleu. Pesé par sommet, les petits fruits le faussaient ; par aire, 2,06 de bleu de près ; par place prise dans la vue depuis l'œil, 1,55.
+- Calcul à l'arrivée, par tranches : 66 à 77 ms en tout, pire tranche 8 à 9 ms (Node, maillage fictif de 7 600 sommets, machine partagée ; mesuré avant deux coupes de plus). Pas mesuré en jeu.
+- Page : 4 507 074 à 4 511 942 octets (+4 868), contre 6aa7ff9b.
+- Essais : `t743-sans-eclairage`, `t743-paquets-reels` (11) ; ils tombent si la salle redevient éclairée, si la règle du soleil saute, si la clé partagée ou le format de `color` change. Ciblés : 164 passés ; `--lieu` havre, amsterdam, malesherbes, vignon verts.
+- Pas lancés : vitest entier (GitHub), `ab`, `perf`, `regression`, `multi`. Pas vérifié : iPhone.
+- **Temps d'image** (accord du propriétaire, sonde hors dépôt, deux passages) : ×0,86 plein cadre, ×0,96 à 10 m ; témoin éteint ×1,00. Geler l'autre page (SIGSTOP) pendant chaque mesure resserre les quartiles à 1 ou 2 %.
+- **CI rouge puis corrigée** : `zones.ts` lisait trois constantes dans `ciel.ts`, `palais.ts` et `materiaux.ts` et entraînait ainsi tout le décor ; `garde-boucle`, qui monte la boucle avec un faux `hd.ts`, tombait (8 essais). Elles sont maintenant dans `pres-lumiere.ts`, `vitrages.ts` et `personnages/lum.ts`, sans import du décor. Un import ajouté à `zones.ts` : lancer aussi `garde-boucle`.
+
 ## T760 : écran de chargement, une seule barre et des phrases entières (29 déc.)
 
 - **Phrases** : la bande de douze lignes glissait dans sa fenêtre, d'où deux phrases tranchées pendant 320 ms. Même animation unique, mais fondu : éteinte en 180 ms, changement de ligne pendant 40 ms à opacité 0, allumée en 180 ms. La treizième ligne (copie de la première) n'a plus lieu d'être. Fil principal bloqué 6 s, tout le reste figé : 43 images distinctes (Chrome), les fondus continuent. Les 63 phrases tiennent dans la fenêtre à 568, 667, 390 et 320 px de large (marge la plus faible 0,4 px).
