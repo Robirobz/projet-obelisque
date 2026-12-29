@@ -98,7 +98,7 @@ Puis ce qui la rend unique : enseigne qui dépasse sur la rue, poteaux blancs, s
 - Deux pièges de cette planche : un seul masque par panneau (mot à mot, la disposition des blocs désigne la paire), et des leurres du même genre que la boutique (façade sombre contre façade sombre, rideau contre rideau).
 
 **Rendre**
-- Pousse ton fichier et son essai (nom à l'endroit, non étiré, net ; enseigne lisible des deux sens), rien d'autre : ni paquet, ni fiche, ni version, ni PLAN, ni `docs/lieux/<lieu>.md`. Tu rebâtis chez toi pour voir, puis tu remets ces fichiers comme ils étaient. La branche a bougé : `git fetch`, fusionner, repousser.
+- Pousse ton fichier et son essai (nom à l'endroit, non étiré, net ; enseigne lisible des deux sens ; `capucines`, `montmartre` : jamais un `.test.` à part, mais `client/test/numeros/<nom_du_module>.mjs`, modèle `capucines_011.mjs`), rien d'autre : ni paquet, ni fiche, ni version, ni PLAN, ni `docs/lieux/<lieu>.md`. Tu rebâtis chez toi pour voir, puis tu remets ces fichiers comme ils étaient. La branche a bougé : `git fetch`, fusionner, repousser.
 - Rapport de 12 lignes au plus : dossier des planches d'abord, puis les décisions de `qui_est_la.py` avec les « à confirmer », les écarts qui restent avec la photo, le coût, ce qui n'est pas vérifié.
 
 ## Pourquoi : ce que l'essai a appris
