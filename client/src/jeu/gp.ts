@@ -25,6 +25,7 @@ import { ding } from '../audio';
 import { readCarInput } from '../input';
 import { reglerF1 } from '../tuning';
 import { neuve } from './explosions';
+import { arretRecordGp, brancherRecordGp, departRecordGp, pasRecordGp } from './gp-record';
 import { hypot } from '@shared/maths';
 
 // Rien ne s'exécute à l'import (cycle avec la voiture et le réseau) : tout se branche par `brancherGp`, depuis jeu/passage.ts
@@ -79,7 +80,7 @@ export function entrerGp(): void {
   decor.montrer(true); body.classList.add('gp');
 }
 export function sortirGp(): void {
-  if (!enGp()) return; fixerGp(false); course = null; sansDrs(); session.sortir();
+  if (!enGp()) return; fixerGp(false); course = null; sansDrs(); arretRecordGp(); session.sortir();
   for (const b of BARRIERES) { const i = STATICS.indexOf(b); if (i >= 0) STATICS.splice(i, 1); }
   // T737b : le lieu de la cabine se remonte avec ses arbres pendant l'écran noir du retour ; jeu/passage.ts le relâche ensuite
   desinscrire(COULOIR.nom); garderZones([HOTE]); poserRuban(0);
@@ -99,7 +100,7 @@ function partir(): void {
     else poser(ai[k - 1].st, g.x, g.y, g.h);
   });
   decor.allumer(0);
-  auVolant(F1_SLOT);
+  auVolant(F1_SLOT); departRecordGp(cars[F1_SLOT].s);
 }
 
 const reglage = (k: number) => reglageDrs(drs, k), voletOuvert = (k: number): boolean => drs.etat[k] === OUVERT;
@@ -132,7 +133,7 @@ export function stepGp(): void {
   }
   if (session.ou === 'course') session.pas(c, autos, entrees, reglage, voletOuvert, vert, DT); else pasSeul(c);
   for (let k = 1; k <= PILOTES_IA; k++) ai[k - 1].v = hypot(autos[k].vx, autos[k].vy);
-  pasDrs(c);
+  pasDrs(c); pasRecordGp(c, moi, DT);
   if (feuxVerts(c)) decor.allumer(FEUX, true); else decor.allumer(feuxAllumes(c));
   decor.agiter(DT, agiteVert(c), agiteDamier(c)); carte!.suivre(autos);
   afficher(c);
@@ -164,12 +165,12 @@ function afficher(c: Course): void {
 /** Au chargement : le décor (caché), l'écran et ses boutons. « Quitter » pose le joueur à pied devant la cabine, d'où le
  *  passage le ramène (`rentrer`, fourni par jeu/passage.ts). MONTER ne sert à rien en course. */
 export function brancherGp(rentrer: () => void): void {
-  decor = decorGp(scene);
+  decor = decorGp(scene); brancherRecordGp();
   hud = el('gp'); feux = el('gpFeux'); note = el('gpNote'); tour = el('gpTour'); rangEl = el('gpPlace'); temps = el('gpTemps'); liste = el('gpListe'); rampe = el('gpRampe');
   const quitter = (): void => {
     if (!enGp() || !course) return;
     const cab = TOUTES_CABINES[COURSE], p = devantPorte(cab, ARRET);
-    leaveCarTo(p.x, p.y, cab.h + Math.PI); meBody.down = meBody.stag = 0; walker.vx = walker.vy = 0; course = null; sansDrs(); session.sortir(); pasSalon(hud);
+    leaveCarTo(p.x, p.y, cab.h + Math.PI); meBody.down = meBody.stag = 0; walker.vx = walker.vy = 0; course = null; sansDrs(); arretRecordGp(); session.sortir(); pasSalon(hud);
     body.classList.remove('gp'); hud.classList.remove('fini', 'depart'); rentrer();
   };
   // ENCORE : à plusieurs, on se retrouve dans la salle d'attente
