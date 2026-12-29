@@ -4,37 +4,43 @@ Vu sur les photos Panoramax du 29 oct. 2026, regardées seulement (16 à 20 m ; 
 De gauche à droite vu de la rue : Shinko, la porte cochère (à l'immeuble, pas dessinée ici), Quik ; la brasserie du 29 (`italiens_029.py`) vient ensuite et n'est pas redessinée.
 
 Restauration rapide (`ita27-rapide`)
-  police : bâton grasse, blanche, en bas de casse à capitale : « Burger Restaurant » serré à gauche, le nom plus grand à droite au-dessus de la porte, sur la tête de la verrière
-  couleurs : bronze brun sombre (montants, bandeau), verre fumé bleu-noir, lettres blanches, rouge vif (enseigne et carré), affiches rouge et jaune ; cadre de pierre vert-noir au-dessus
+  police : bâton grasse, blanche, en bas de casse à capitale : « Burger Restaurant » serré à gauche, le nom plus grand et plus haut à droite au-dessus de la porte, Q ordinaire étroit, sur la tête de la verrière
+  couleurs : bronze brun sombre (montants, bandeau), verre fumé bleu-noir, lettres blanches, rouge vif (enseigne et carré), affiches rouge et jaune ; pierre sculptée gris-brun au-dessus
   forme en gros : marquise de verre inclinée sur toute la largeur, dessous une suite de grandes vitres à montants fins, porte double à droite
   enseigne sur la rue : un drapeau rouge au nom blanc, à l'étage, vers le milieu
-  signes distinctifs : le cadre de pierre sombre à deux fenêtres sur la moitié gauche, le burger et le cornet en néon blanc sur les vitres
+  signes distinctifs : le décor sculpté de vieille pierre gris-brun, à deux croisées, sur la moitié gauche, le burger et le cornet en néon blanc sur les vitres
   écart voulu : le premier mot de la petite ligne (un slogan de la marque) n'est pas repris ; son monogramme non plus, un burger à nous dans le carré rouge
 
 Restaurant (`ita27-restaurant`)
-  police : « SHINKO » en capitales bâton moyennes, blanches, petites (le quart de la largeur), sur la retombée du store, à droite, côté porte cochère
-  couleurs : tout noir (store, montants), porte à panneau gris bleuté clair, petites lampes orange
+  police : « SHINKO » en capitales bâton moyennes, blanches, petites (le quart de la largeur), centrées sur la retombée du store
+  couleurs : tout noir (store, montants), pierre claire autour, porte à grand panneau vitré gris bleuté, petites lampes orange, une rouge à gauche
   forme en gros : long store noir incliné à haute retombée ; devanture sombre dessous, porte claire à droite
   enseigne sur la rue : aucune
   signes distinctifs : le noir uni, le nom petit et blanc, le chapelet de lampes sous le store
 Les parasols gris de la terrasse et le second nom peint sur le store côté 25 ne sont pas dessinés. Vitrines : fond sombre à lueurs rondes, sans salle."""
+import numpy as np
+
 from devantures_outils import Panneau, aplat, drapeau, uni
 from enseignes_rue import glyphe
 
 LIEU = 'capucines'
 
-BRONZE, VERRE, SOMBRE, NOIR, TOILE, CLAIR, ORANGE, COEUR, ROUGE = (108, 88, 72), (54, 56, 56), (42, 32, 18), (42, 36, 18), (56, 48, 26), (150, 168, 184), (255, 144, 40), (255, 214, 140), (206, 30, 36)
-BLANC, PIERRE, MOULURE = (250, 248, 242), (50, 52, 36), (94, 96, 70)
+BRONZE, VERRE, SOMBRE, NOIR, TOILE, CLAIR, ORANGE, COEUR, ROUGE = (108, 88, 72), (70, 62, 46), (42, 32, 18), (42, 36, 18), (66, 58, 36), (150, 168, 184), (255, 144, 40), (255, 214, 140), (206, 30, 36)
+PALE, BLANC_PUR, HALO = (214, 200, 170), (255, 255, 255), (104, 76, 36)
+BLANC, PIERRE, MOULURE = (250, 248, 242), (92, 78, 58), (140, 122, 94)
 NOM, LIGNE = 'Quik', 'Burger Restaurant'
 
 
-def mot(l, z, fond, texte, w, h, e, pied=None, esp=0.17, px=52):
-    """Une plaque au fond uni (celui de ce qu'elle couvre) : `texte` de `w` de large, capitales de `h`."""
-    p = Panneau(l, z, px, fond); x = (l - w) / 2
-    p.baton(x, x + w, (z - h) / 2 if pied is None else pied, h, texte, BLANC, e=e, esp=esp)
-    if 'i' in texte:   # le point du i se collait à son fût : on rouvre le jour, au fond de la plaque
-        g = [glyphe(q)[0] + esp for q in texte]; kx = (w - e * h) / (sum(g) - esp); u = x + e * h / 2 + sum(g[:texte.index('i')]) * kx; y = (z - h) / 2 if pied is None else pied
-        p.rect(u - e * h * 0.6, y + 0.64 * h, u + e * h * 0.6, y + 0.76 * h, fond)
+def mot(l, z, fond, texte, w, h, e, pied=None, esp=0.17, px=90, q=0.0):
+    """Une plaque au fond uni (celui de ce qu'elle couvre) : `texte` de `w` de large, capitales de `h`, gras et serré.
+    `q` : la première lettre à part, de `q` de large (un Q ordinaire, étroit, à queue franche)."""
+    p = Panneau(l, z, px, fond); x = (l - w) / 2; y = (z - h) / 2 if pied is None else pied; reste = texte
+    if q:
+        p.baton(x, x + q, y, h, texte[0], BLANC_PUR, e=e); x += q + 0.3 * e * h + 0.03; w -= q + 0.3 * e * h + 0.03; reste = texte[1:]
+    p.baton(x, x + w, y, h, reste, BLANC_PUR, e=e, esp=esp)
+    if 'i' in reste:   # le point du i se collait à son fût : on rouvre le jour, au fond de la plaque
+        g = [glyphe(c)[0] + esp for c in reste]; kx = (w - e * h) / (sum(g) - esp); u = x + e * h / 2 + sum(g[:reste.index('i')]) * kx
+        p.rect(u - e * h * 0.6, y + 0.62 * h, u + e * h * 0.6, y + 0.72 * h, fond)
     return p.fini()
 
 
@@ -47,22 +53,30 @@ def burger(d, k, cx, cy, t, c, e):
 
 
 def images():
-    r = {'italiens027-' + n: uni(c) for n, c in (('bronze', BRONZE), ('sombre', SOMBRE), ('noir', NOIR), ('toile', TOILE), ('clair', CLAIR), ('orange', ORANGE), ('coeur', COEUR), ('rouge', ROUGE))}
-    r['italiens027-ligne'] = mot(4.3, 0.55, BRONZE, LIGNE, 4.15, 0.34, 0.2, pied=0.14)
-    r['italiens027-nom'] = mot(1.75, 0.62, BRONZE, NOM, 1.55, 0.44, 0.19, pied=0.09, esp=0.36, px=70)
-    r['italiens027-drapeau'] = mot(0.7, 0.8, ROUGE, NOM, 0.62, 0.25, 0.18, esp=0.34, px=64)
-    r['italiens027-shinko'] = mot(1.75, 0.46, NOIR, 'SHINKO', 1.6, 0.31, 0.13, esp=0.34, px=64)
+    r = {'italiens027-' + n: uni(c) for n, c in (('pale', PALE), ('bronze', BRONZE), ('sombre', SOMBRE), ('noir', NOIR), ('toile', TOILE), ('clair', CLAIR), ('orange', ORANGE), ('coeur', COEUR), ('rouge', ROUGE))}
+    r['italiens027-ligne'] = mot(3.2, 0.44, BRONZE, LIGNE, 3.05, 0.34, 0.19, pied=0.05, esp=0.34, px=60)
+    r['italiens027-nom'] = mot(1.45, 0.56, BRONZE, NOM, 1.35, 0.5, 0.24, pied=0.04, esp=0.3, px=64, q=0.4)
+    r['italiens027-drapeau'] = mot(0.7, 0.8, ROUGE, NOM, 0.62, 0.3, 0.22, esp=0.3, px=64)
+    r['italiens027-shinko'] = mot(1.75, 0.46, NOIR, 'SHINKO', 1.62, 0.34, 0.17, esp=0.3, px=64)
     # la verrière : verre fumé, reflet, chevrons clairs
-    p = Panneau(4.2, 0.6, 24, VERRE); p.rect(0, 0.36, 4.2, 0.5, (88, 92, 92))
-    for i in range(8): p.rect(i * 0.6, 0, i * 0.6 + 0.05, 0.6, (112, 112, 110))
+    p = Panneau(4.2, 0.6, 24, VERRE); p.rect(0, 0.36, 4.2, 0.5, (100, 90, 68))
+    for i in range(8): p.rect(i * 0.6, 0, i * 0.6 + 0.05, 0.6, (122, 112, 92))
     r['italiens027-verriere'] = p.fini()
-    # le cadre de pierre vert-noir de l'étage : corniches, deux fenêtres, médaillon
-    p = Panneau(3.0, 1.0, 26, PIERRE)
-    for z0, z1 in ((0.0, 0.09), (0.86, 0.93)): p.rect(0, z0, 3.0, z1, MOULURE)
-    for x in (0.55, 1.85):
-        p.rect(x - 0.06, 0.18, x + 0.66, 0.8, MOULURE); p.rect(x, 0.22, x + 0.6, 0.74, (30, 40, 54)); p.rect(x + 0.28, 0.22, x + 0.32, 0.74, (150, 150, 140))
-    p.d.ellipse([*p.P(1.32, 0.76), *p.P(1.68, 0.24)], outline=MOULURE, width=round(0.07 * p.k))
-    for x in (0.08, 2.6): p.rect(x, 0.18, x + 0.32, 0.8, (38, 46, 40))
+    # le halo sourd de la salle : un rond fondu dans le noir
+    d = np.hypot(*np.mgrid[-1:1:24j, -1:1:24j]); t = np.clip((1 - d) * 1.8, 0, 1)[..., None]
+    r['italiens027-halo'] = (np.uint8(np.array(SOMBRE) + t * (np.array(HALO) - np.array(SOMBRE))), 1, 1, None)
+    # le décor sculpté de l'étage, vieille pierre gris-brun : corniche, consoles, deux croisées, cartouche, panneaux creusés
+    CREUX, BOIS = (58, 48, 34), (112, 92, 62)
+    p = Panneau(3.0, 1.0, 34, PIERRE)
+    for z0, z1, c in ((0.0, 0.06, CREUX), (0.06, 0.13, MOULURE), (0.13, 0.18, CREUX), (0.83, 0.87, CREUX), (0.87, 0.95, MOULURE), (0.95, 1.0, CREUX)): p.rect(0, z0, 3.0, z1, c)
+    for x in (0.06, 0.46, 1.14, 1.76, 2.44, 2.84): p.rect(x, 0.03, x + 0.1, 0.2, MOULURE); p.rect(x + 0.06, 0.03, x + 0.1, 0.17, CREUX)
+    for x in (0.54, 1.86):
+        p.rect(x - 0.07, 0.2, x + 0.67, 0.81, MOULURE); p.rect(x, 0.24, x + 0.6, 0.76, CREUX); p.rect(x + 0.05, 0.27, x + 0.55, 0.73, BOIS)
+        for u in (0.09, 0.33): p.rect(x + u, 0.3, x + u + 0.18, 0.7, (70, 66, 54)); p.rect(x + u, 0.52, x + u + 0.1, 0.7, (150, 138, 112))
+    p.d.polygon([p.P(*c) for c in ((1.3, 0.72), (1.42, 0.8), (1.5, 0.75), (1.58, 0.8), (1.7, 0.72), (1.66, 0.36), (1.5, 0.2), (1.34, 0.36))], fill=MOULURE)
+    p.d.ellipse([*p.P(1.39, 0.68), *p.P(1.61, 0.36)], fill=(112, 98, 74), outline=CREUX, width=2)
+    for x in (0.1, 2.58): p.rect(x, 0.22, x + 0.32, 0.79, CREUX); p.rect(x + 0.04, 0.26, x + 0.28, 0.75, MOULURE); p.d.ellipse([*p.P(x + 0.07, 0.66), *p.P(x + 0.25, 0.36)], fill=PIERRE)
+    for i in range(60): u, v = (i * 0.737) % 2.95, (i * 0.381) % 0.96; p.d.ellipse([*p.P(u, v + 0.04), *p.P(u + 0.05, v)], fill=CREUX if i % 2 else (116, 100, 76)) if not (0.45 < u < 1.2 or 1.77 < u < 2.52) else None
     r['italiens027-pierre'] = p.fini()
     # les néons blancs collés aux vitres
     for n in ('neon', 'cornet'):
@@ -99,41 +113,50 @@ def rapide(F, s0, s1, H):
     L = s1 - s0; X = lambda f: s0 + f * L
     D, ZB, ZF = 0.95, 3.12, 2.55
     a(F, s0, s1, 0.0, H, -0.12, 'sombre')
-    for f, z, r in ((0.17, 2.1, 0.17), (0.29, 1.7, 0.09), (0.46, 2.15, 0.19), (0.63, 1.85, 0.11), (0.94, 2.0, 0.15)):
+    for f, z, r in ((0.06, 1.55, 0.22), (0.27, 1.05, 0.28), (0.52, 1.3, 0.2), (0.74, 1.5, 0.3), (0.86, 1.1, 0.18)):   # les halos sourds de la salle
+        F.mur(X(f) - r * 1.5, X(f) + r * 1.5, z - r * 1.2, z + r * 1.2, -0.113, 'italiens027-halo')
+    for f, z, r in ((0.17, 2.1, 0.17), (0.29, 1.7, 0.09), (0.31, 2.35, 0.06), (0.46, 2.15, 0.19), (0.63, 1.85, 0.11), (0.72, 2.3, 0.07), (0.87, 1.55, 0.06), (0.94, 2.0, 0.15)):
         lueur(F, X(f), z, r)
     F.verre(s0 + 0.1, s1 - 0.1, 0.3, ZB, 0.0, False)
     for f in (0.0, 0.11, 0.22, 0.34, 0.46, 0.57, 0.68, 0.80, 0.91, 1.0):
         u = min(max(X(f), s0 + 0.06), s1 - 0.06); a(F, u - 0.06, u + 0.06, 0.0, ZB, 0.06, 'bronze')
     a(F, s0, s1, 0.0, 0.3, 0.05, 'bronze'); a(F, s0, s1, ZF - 0.12, ZF, 0.055, 'bronze')
-    for f, g, z0, z1, n in ((0.015, 0.095, 0.55, 1.6, 'neon'), (0.125, 0.19, 0.8, 2.0, 'affiche'), (0.355, 0.43, 0.8, 1.75, 'carre'), (0.475, 0.555, 0.6, 1.7, 'cornet')):
+    for f, g, z0, z1, n in ((0.015, 0.095, 0.55, 1.6, 'neon'), (0.125, 0.19, 0.8, 2.0, 'affiche'), (0.355, 0.43, 0.8, 1.75, 'carre'), (0.462, 0.572, 0.4, 2.2, 'cornet')):
         F.mur(X(f), X(g), z0, z1, 0.075, 'italiens027-' + n)
     # la tête de la marquise, bandeau bronze où tiennent les lettres
     a(F, s0, s1, ZF, ZB, D, 'bronze')
     pente(F, s0, s1, D, H, ZB, 'verriere')
-    c = X(0.30); F.mur(c - 2.15, c + 2.15, ZF + 0.01, ZF + 0.56, D + 0.006, 'italiens027-ligne')
-    c = X(0.80); F.mur(c - 0.875, c + 0.875, ZF, ZF + 0.62, D + 0.008, 'italiens027-nom')
-    # à l'étage : la pierre vert-noir sur la moitié gauche, et le drapeau rouge
+    c = X(0.30); F.mur(c - 1.6, c + 1.6, ZF + 0.005, ZF + 0.445, D + 0.02, 'italiens027-ligne')
+    c = X(0.80); F.mur(c - 0.725, c + 0.725, ZB - 0.56, ZB, D + 0.024, 'italiens027-nom')
+    # à l'étage : la pierre sculptée sur la moitié gauche, et le drapeau rouge
     F.mur(X(0.03), X(0.5), H, H + 1.65, 0.2, 'italiens027-pierre')
     drapeau(F, X(0.555), H + 0.25, 'italiens027-drapeau', 0.7, 0.8, (150, 24, 30), d0=0.25)
 
 
 def noir(F, s0, s1, H):
-    """Tout noir : long store incliné à haute retombée, le nom à droite, des lampes ; porte à panneau clair à droite."""
+    """Tout noir dans la pierre claire : long store incliné à haute retombée, le nom centré, des lampes ; porte à grand panneau vitré à droite."""
     L = s1 - s0; X = lambda f: s0 + f * L
-    D, ZB, ZF = 1.05, 3.05, 2.48
+    D, ZB, ZF, ZM = 1.05, 3.05, 2.48, H - 0.14
     a(F, s0, s1, 0.0, H, -0.12, 'sombre')
-    for f, z, r in ((0.1, 1.9, 0.09), (0.27, 1.6, 0.06), (0.4, 2.05, 0.12), (0.93, 1.8, 0.07)):
+    for f, z, r in ((0.08, 1.3, 0.16), (0.33, 1.15, 0.2), (0.47, 1.5, 0.13)):
+        F.mur(X(f) - r * 1.6, X(f) + r * 1.6, z - r * 1.3, z + r * 1.3, -0.113, 'italiens027-halo')
+    for f, z, r in ((0.1, 1.9, 0.09), (0.2, 2.2, 0.05), (0.27, 1.6, 0.06), (0.4, 2.05, 0.12), (0.5, 1.75, 0.05), (0.93, 1.8, 0.07)):
         lueur(F, X(f), z, r)
-    F.verre(s0 + 0.1, X(0.55), 0.45, ZF, 0.0, False)
-    for f, g in ((0.0, 0.035), (0.27, 0.3), (0.55, 0.62), (0.84, 0.89), (0.96, 1.0)):
+    F.verre(s0 + 0.3, X(0.55), 0.45, ZF, 0.0, False)
+    for f, g in ((0.035, 0.07), (0.27, 0.3), (0.55, 0.62), (0.84, 0.89), (0.93, 0.965)):
         a(F, X(f), X(g), 0.0, ZF + 0.1, 0.06, 'noir')
-    a(F, s0, X(0.55), 0.0, 0.45, 0.05, 'noir'); a(F, X(0.89), X(0.96), 0.0, ZF, 0.04, 'noir')
-    a(F, X(0.64), X(0.82), 0.12, 2.3, 0.07, 'clair'); a(F, X(0.725), X(0.735), 0.12, 2.3, 0.075, 'noir')
-    a(F, s0, s1, ZF, ZB, D, 'noir')
-    pente(F, s0, s1, D, H - 0.04, ZB, 'toile', chant=NOIR)
-    c = X(0.70); F.mur(c - 0.875, c + 0.875, ZF + 0.05, ZF + 0.51, D + 0.006, 'italiens027-shinko')
-    for f, dz in ((0.07, 0.0), (0.19, 0.03), (0.3, 0.01), (0.43, 0.04), (0.52, 0.0)):
+    a(F, X(0.035), X(0.55), 0.0, 0.45, 0.05, 'noir'); a(F, X(0.89), X(0.965), 0.0, ZF, 0.04, 'noir')
+    # la porte : un grand panneau vitré dans son cadre
+    a(F, X(0.62), X(0.84), 0.0, 2.38, 0.065, 'noir'); a(F, X(0.645), X(0.815), 0.22, 2.26, 0.07, 'clair')
+    # la pierre claire autour : deux jambages et le dessus
+    a(F, s0, X(0.035), 0.0, H, 0.07, 'pale'); a(F, X(0.965), s1, 0.0, H, 0.07, 'pale'); a(F, X(0.035), X(0.965), ZM, H, 0.02, 'pale')
+    g, d = X(0.03), X(0.97)
+    a(F, g, d, ZF, ZB, D, 'noir')
+    pente(F, g, d, D, ZM, ZB, 'toile', chant=TOILE)
+    c = X(0.5); F.mur(c - 0.875, c + 0.875, ZF + 0.055, ZF + 0.515, D + 0.022, 'italiens027-shinko')
+    for f, dz in ((0.12, 0.0), (0.21, 0.03), (0.3, 0.01), (0.43, 0.04), (0.52, 0.0)):
         a(F, X(f) - 0.05, X(f) + 0.05, ZF - 0.12 - dz, ZF - 0.02 - dz, D - 0.04, 'orange')
+    a(F, X(0.045), X(0.075), ZF - 0.3, ZF - 0.08, D - 0.02, 'rouge')   # la lampe rouge à gauche
 
 
 FACADES = {'ita27-rapide': rapide, 'ita27-restaurant': noir}
