@@ -1,7 +1,7 @@
 // T580 (B818) : personne ne reste debout dans un bassin. Sur les vrais paquets, un corps posé n'importe où dans l'eau en sort seul, à pied, par un
 // bord, en un temps borné ; même règle pour le joueur qui pousse vers le milieu, un passant et un corps à terre. Le bord, lui, ne laisse toujours rien entrer.
 import { afterEach, describe, expect, it } from 'vitest';
-import { collideStatics, DEFAULT_WALKER, makeWalker, pousserHors, stepWalker, WALKER_R } from '@shared/walker';
+import { collideStatics, DEFAULT_WALKER, makeWalker, stepWalker, WALKER_R } from '@shared/walker';
 import { boxU, boxV, fermerZone, ouvrirZone, staticGap } from '@shared/world';
 import { dansAire, ZONES } from '@shared/zones';
 import { G_VELO } from '@shared/montures';
@@ -40,9 +40,7 @@ describe.each(LIEUX)('bassins de %s', nom => {
     const B = await ouvrir(nom), P = points(B, 2); expect(P.length).toBeGreaterThan(40);
     const R = P.map(([x, y]) => ({ x, y, ...sortir(B, x, y, s => stepWalker(s, 0, 0, DEFAULT_WALKER, [], DT)) }));
     expect(R.filter(r => r.n > 240).map(r => [r.x, r.y])).toEqual([]);
-    // de grandes boîtes remplissent le bassin long du Rond-Point et ceux du Louvre : la poussée ordinaire, seule, en sort d'un coup ; la sortie à pied n'y ajoute rien
-    const seule = P.map(([x, y]) => { const s = makeWalker(x, y, 0); pousserHors(s); return Math.hypot(s.x - x, s.y - y); });
-    expect(Math.max(...R.map(r => r.bond))).toBeLessThan(nom === 'rondpoint' || nom === 'louvre' ? Math.max(...seule) + 0.2 : 2);
+    expect(Math.max(...R.map(r => r.bond))).toBeLessThan(1.2);
     // dehors pour de bon : une seconde plus tard il n'a plus bougé
     for (const { s } of R) { const a = s.x, b = s.y; for (let i = 0; i < 60; i++) stepWalker(s, 0, 0, DEFAULT_WALKER, [], DT); expect(Math.hypot(s.x - a, s.y - b)).toBeLessThan(1.5); expect(profond(B, s.x, s.y)).toBeGreaterThan(WALKER_R - 0.02); }
   });

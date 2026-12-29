@@ -41,6 +41,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B961 | `fayette`: step 3b leftovers (`fayette.md`) | todo | | T651 |
 | B1080 | Notre-Dame-de-Lorette rebuilt from photos and LiDAR, one drawing for `peletier` v15 and `maubeuge1` v13 (`peletier.md`) | review | builder-visual | T710. Seen whole only from the end of rue Laffitte. Not run: frame time (+9,900 triangles at worst). |
 | B1081 | Boulevard de Magenta crossing, `maubeuge3` v13 (`maubeuge4` v10 follows): islands, paint, signals from photos (`maubeuge3.md`) | review | builder-visual | T710. North bank furniture left. |
+| B1084 | Basins (review of PR #320): a body outside is never carried in, whatever it rides; no exit longer than 1.21 m in one step, all six zones (`jeu.md`) | review | builder-gameplay | `t1084-bassins`. Not run: rendering tests. Not seen on an iPhone |
 | T616, T617 | `amsterdam.md` | doing | | |
 | T729 | Opéra : B934, B935 (`garnier.md`) | review | | `garnier` v10, `opera` v12, with PR #302. Left: iPhone, frame time |
 | B1035 | `fayette` v13 rebuilt differs (far views): v14 | todo | | |

@@ -10,7 +10,7 @@ export interface WalkerConfig { speed: number; accel: number; glisse?: Glisse | 
 export const DEFAULT_WALKER: WalkerConfig = { speed: 6.2, accel: 34 };
 
 /** `z` (T594) : sa hauteur ; sa présence dit qu'il monte sur les pentes (le joueur), les autres en font le tour. */
-export interface WalkerState { x: number; y: number; h: number; vx: number; vy: number; z?: number; /** en l'air : seul cas où les obstacles bas se survolent (T670) */ vol?: boolean }
+export interface WalkerState { x: number; y: number; h: number; vx: number; vy: number; z?: number; /** en l'air : seul cas où les obstacles bas se survolent (T670) */ vol?: boolean; /** il sort d'un bassin à pied, jusqu'à en être dégagé (B1084) */ eau?: boolean }
 export const WALKER_R = 0.42;
 
 export function makeWalker(x: number, y: number, h: number): WalkerState { return { x, y, h, vx: 0, vy: 0 }; }
@@ -41,8 +41,9 @@ export function avancer(s: WalkerState, mx: number, my: number, c: WalkerConfig,
   }
 }
 export function stepWalker(s: WalkerState, mx: number, my: number, c: WalkerConfig, cars: readonly CarState[], dt: number): void {
+  const x0 = s.x, y0 = s.y;
   avancer(s, mx, my, c, dt);
-  collideStatics(s);
+  collideStatics(s, x0, y0);
   horsVoitures(s, cars);
   borner(s, WALKER_R);   // T190 : la place, ou une zone ouverte
 }
@@ -58,17 +59,19 @@ export function horsVoitures(s: WalkerState, cars: readonly CarState[]): void {
     pushFromCircle(s, k.x, k.y, r);
     pushFromCircle(s, k.x - cx, k.y - cy, r);
   }
-  if (s.x !== x0 || s.y !== y0) collideStatics(s);                                // le décor l'emporte : une voiture n'enfonce personne dans un mur (B257)
+  if (s.x !== x0 || s.y !== y0) collideStatics(s, x0, y0);                                // le décor l'emporte : une voiture n'enfonce personne dans un mur (B257)
 }
 
 // Repousse un corps hors du décor fixe (monuments, bancs, kiosques…) et annule sa vitesse vers l'obstacle.
 // Utilisé aussi par les corps renversés ou plaqués qui glissent au sol : rien ne traverse le décor.
-export function collideStatics(s: WalkerState): void {
+// (ax, ay) : où il était avant le pas. Près d'un bassin, c'est ce qui dit s'il était dans l'eau (il en sort) ou dehors (il n'y entre pas).
+export function collideStatics(s: WalkerState, ax = s.x, ay = s.y): void {
   const x0 = s.x, y0 = s.y, vx = s.vx, vy = s.vy; bassin = false;
   pousserHors(s);
-  if (!bassin) return;
-  const e = ecartBassin(s.x, s.y);
-  if (e < COINCE || e < WALKER_R - 0.02 && ecartBassin(x0, y0) <= 0) sortirBassin(s, x0, y0, vx, vy);
+  if (!bassin) { if (s.eau) s.eau = false; return; }
+  const e = ecartBassin(s.x, s.y), loin = det.hypot(s.x - x0, s.y - y0) > SAUT;
+  if (s.eau || ecartBassin(ax, ay) <= 0) { s.eau = loin || e < WALKER_R - 0.02; if (s.eau) sortirBassin(s, x0, y0, vx, vy); }
+  else if ((loin || e <= 0) && place(ax, ay) >= 0) { s.x = ax; s.y = ay; s.vx = s.vy = 0; }
 }
 /** La seule poussée des boîtes, sans la sortie des bassins : pour sonder une place (les coins d'une caisse, un point de chute), pas pour un corps. */
 export function pousserHors(s: WalkerState): void {
@@ -80,14 +83,20 @@ export function pousserHors(s: WalkerState): void {
   pushStatics(s, list);
   if (Math.abs(s.x - x0) > GRID_M || Math.abs(s.y - y0) > GRID_M) { s.x = x0; s.y = y0; s.vx = vx0; s.vy = vy0; pushStatics(s, null); }
 }
+/** La même pour le coin d'une caisse : dans une grande boîte de bassin, il va d'un pas vers le bord au lieu d'être jeté à l'autre bout. */
+export function pousserCoin(s: WalkerState): void {
+  const x0 = s.x, y0 = s.y, vx = s.vx, vy = s.vy; bassin = false;
+  pousserHors(s);
+  if (bassin && det.hypot(s.x - x0, s.y - y0) > SAUT) { s.x = x0; s.y = y0; sortirBassin(s, x0, y0, vx, vy); }
+}
 // B818 : un bassin est rempli de boîtes qui se recouvrent, et la poussée de l'une ramène dans l'autre : un corps arrivé au milieu y restait debout.
 // Qui est encore dans un bassin après la poussée en sort à pied, par le bord le plus proche que rien d'autre ne ferme, quoi que fasse sa commande : la même
 // règle pour le joueur, les autres joueurs, les passants et les corps à terre, puisque tous passent par `collideStatics`.
 const BASSIN = 'zone-bassin';
 /** Pas de sortie (m) à chaque appel, et vitesse (m/s) donnée au corps ; plus loin que LOIN m, il reste où il est. */
 const SORTIE = 0.1, SORTIE_V = 6, LOIN = 40;
-/** Après la poussée : plus près d'une boîte de bassin (m), le corps est coincé dans l'eau. */
-const COINCE = 0.22;
+/** Une poussée plus longue (m) n'est pas un contact : une grande boîte de bassin jetterait le corps à l'autre bord en un pas (B1084). */
+const SAUT = 1;
 /** Une boîte de bassin est à portée de la poussée en cours : sans elle, rien de plus n'est calculé. */
 let bassin = false;
 /** Distance (m) à la boîte de bassin la plus proche, 0 dedans ; Infinity s'il n'y en a pas à moins de 2,42 m. */

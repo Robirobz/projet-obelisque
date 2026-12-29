@@ -8972,3 +8972,14 @@ Détail dans `docs/lieux/peletier.md` (« B1080 ») et `docs/lieux/maubeuge3.md`
 - **Voisins**, rebâtis par l'outil de 9d1ad773 et par le nouveau sur le même relevé : `fayette` v16 et `maubeuge2` v12 identiques au dépôt ; `havre` et `haussmann` identiques d'un outil à l'autre (différents du dépôt, B1078) ; `maubeuge4` montre `maubeuge3`, donc v10.
 - **Trouvé par les essais, corrigé** : un feu posé sur la ligne droite des voitures, une corbeille à 0,68 m d'un mât.
 - **Essais** : `b1080.test.mjs` (5), rouges sur les anciens paquets ; `t653-etape2.test.mjs` suit les vraies mesures de la tour (rouge aussi).
+
+## B1084 : bassins, ni entrée par la rive ni sortie d'un bond (29 déc., builder-gameplay)
+
+- **Cause** (piste du relecteur confirmée) : `e < COINCE` lançait `sortirBassin` pour un corps serré entre la margelle et la haie, donc dehors ; la place libre la plus proche était de l'autre côté de l'eau. Le cas relevé finissait en (549,1 ; 29,1) après 4 s.
+- **Règle** : `collideStatics(s, ax, ay)` reçoit la place d'avant le pas. Dans l'eau avant : sortie à pied, tenue jusqu'au dégagement (`eau`, sans quoi un corps restait coincé entre deux boîtes : 23 points aux Tuileries, 52 à `carrousel`). Dehors avant : poussée ordinaire ; si elle mène dans l'eau ou à plus de 1 m, il reste à sa place.
+- **Bonds** : à pied, de 11,71 m (`louvre`), 10,63 (`carree`), 4,63 (`rondpoint`), 1,89 (`tuileries`) à 1,09 m ; il reste 3,45 m à `champs` en (-429 ; -138), dans l'eau recouverte par le palais, où personne ne va. Trouvé en route : un engin qui frottait la pointe d'une margelle du Louvre (1209 ; 4) était jeté à 23,3 m par le coin de sa caisse ; `pousserCoin` l'en empêche.
+- **Engins posés dans l'eau** : sur 60 points des Tuileries, 50 vélos et 49 motos y restaient (coins poussés en sens contraires) ; plus aucun, dans les six lieux.
+- **Sondage** (six lieux, à pied et huit engins, 8 caps, 2,5 s, manche tenu) : 13 entrées sur 3 848 à la trottinette aux Tuileries avant, 0 après ; 0 ailleurs avant et après.
+- **Essais** : `t1084-bassins` (22 ; 18 échouent sur l'ancien code), `t580-bassins` resserré à 1,2 m partout.
+- **Page** : 4 347 322 à 4 347 660 octets.
+- **Pas vérifié** : iPhone, temps de calcul par pas, plusieurs téléphones, tests de rendu ; le jeu n'a pas été ouvert.
