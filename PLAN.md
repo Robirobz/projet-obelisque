@@ -23,8 +23,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T783 | **Dessin de `bourbon`**, 4 étapes : 1 volumes, lumière, sol ; 2 façades ; 3 colonnade et statues ; 4 arbres et mobilier | review | builder | Étapes 1 et 2 faites : ministère, Lassay, palais hors portique, immeubles de l'est, balustres, grilles. 1 093 708 octets, 21 859 triangles, 21 appels, 17,9 Mio. Restent 3 (silhouettes génériques pour les œuvres protégées) et 4. Limites : arches aplaties, ni marches ni sphinx à Lassay, iPhone non vérifié |
-| T785 | **Dessin de `esplanade`** : 1 volumes, lumière, sol ; 2 façades ; 3 édifices ; 4 arbres, mobilier | review | builder | Étape 1 faite : 1,53 Mo, 34 481 triangles, 24 appels, 17,6 Mio. Restent 2 à 4 ; iPhone non vérifié |
+| T783 | **`bourbon`** : 1 volumes, 2 façades, 3 colonnade, 4 arbres | doing | builder-visual | 1 et 2 faites, 3 en cours (`docs/details-bourbon.md`) |
+| T785 | **`esplanade`** : 1 volumes, 2 façades, 3 édifices, 4 arbres | doing | builder-visual | 1 faite, 2 en cours (`docs/details-esplanade.md`) |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
@@ -40,8 +40,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
 | T777 | Intérieur partagé : vêtements | review | builder-interieur | Métier `vetements` prêt, sans adresse (environ 100 boutiques) : 50 pièces, cinq panneaux de mur au choix, mur, sol et meubles au choix ; démonstrations tailleur (4,5 m) et décontracté-enfant (11 m, 4 481 triangles dedans sur 4 500). Vu au banc en huit tours. Reste : façade au soleil et boutique à part jamais photographiées ; rien sur iPhone. `devantures-hd.md`, « Les vêtements ». B1167, B1168 non utilisés |
 | T778 | Intérieur partagé : café, salon de thé | review | builder-interieur | Environ 65 boutiques. `metier_cafe.py` : 38 pièces, trois genres (zinc, coffee shop, salon de thé), mur du fond au choix. Paquet 390 428 octets, atlas 2,19 Mio ; bancs 4 675 et 4 966 triangles. Aucune adresse, rien vu au soleil ni sur iPhone ; aucun essai de rendu. B1169, B1170 non utilisés |
-| T779 | Intérieur partagé : beauté, parfumerie | review | builder-interieur | Métier `beaute`, sans adresse encore : 32 pièces, 246 932 octets, atlas 1,95 Mio, deux décors (`clair`, `ancien`), matières au choix. Banc : 4,5 m 4 407 triangles dedans, 11 m 4 470 (plafond 4 500). Reste : bouchons un peu pixelisés à 3 m, travées reprises au-delà de 8,28 m, `gradin-ancien` lourd (1 712). `devantures-hd.md`, « La beauté ». B1171, B1172 non utilisés |
-| T780 | Intérieur partagé : bijoux et montres | review | builder-interieur | Métier `bijoux`, 48 pièces, deux styles (joaillier feutré, boutique de montres claire), aucune adresse encore. 4 452 triangles dedans au plus (démonstrations de 4,6 et 10,6 m), 2,43 Mio, 290 372 octets. Vu au banc, à l'ombre seulement. `devantures-hd.md`, « Bijoux et montres ». B1173 et B1174 non utilisés |
 | T840 | Intérieur partagé : chaussures | doing | builder-interieur | Métier `chaussures`, environ 30 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
 | T841 | Intérieur partagé : opticien | doing | builder-interieur | Métier `opticien`, environ 30 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
 | T842 | Intérieur partagé : hall d'hôtel | doing | builder-interieur | Métier `hotel`, environ 40 adresses, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
@@ -222,10 +220,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B790 | (T432) Inside the concert audience, (72, −72) at 90° and 135°: 368,000 to 408,000 triangles, some 175,000 of them people. Idea: far shapes for `ornements` |
 | B748 | `haussmann` : 39 appels sur 40, textures 23,9 Mio sur 24 : réunir des feuilles de peinture avant tout ajout | todo |
 | B714 | Église, terrasses à massifs et semis de statues encore hors de la bibliothèque des lieux (T363) | todo |
-| B1175 | T781 : sur le pont, la file 0 saute à y ≈ −302 (`LANE_END`), au milieu de l'aire de `bourbon` : les voitures y apparaissent et disparaissent ; à traiter avant d'ouvrir le lieu (T783 ou T788) | todo |
-| B1185 | T785 : d'`esplanade`, le pont Alexandre III ne se lit pas : le dessiner au lointain ou au raccord | todo |
-| B1177 | T782 : halos et flaques de nuit des lampadaires du pont de la Concorde (`lampesPont`) ne se replient pas avec `pont-loin` : à faire si `bourbon` ouvre la nuit | todo |
-| B1181 | T784 : le brouillon genre `rue` ne rend pas solide un bâtiment compris dans l'aire (contourné dans `tools/lieux/commun/esplanade.py`, `arbres_releve`) : le faire dans `brouillon.py` | todo |
+| B1175, B1177, B1181, B1185 | Pont, halos de nuit, brouillon `rue`, pont Alexandre III : `docs/details-bourbon.md` et `docs/details-esplanade.md`, « Backlog » |
 | B717 | T363 : brouillon `rue` autour d'une place à monument : façades et voitures manquent derrière | todo |
 | B722 | T371: re-bake the 300-triangle crowd bodies: their switch shows (h4) | todo |
 | B816 | (T444) `hd.mjs` décrit encore l'ancien départ ; finesse au minimum, les photos lient 19 programmes en jeu | todo |

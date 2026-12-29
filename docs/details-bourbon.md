@@ -77,3 +77,8 @@ Décisions :
 Mesuré : 1 093 708 octets, 21 859 triangles au pire, 21 appels, textures 17,9 Mio.
 
 Limites : ni les marches ni les deux sphinx de Lassay ; sa grille est dessinée sans photo ; niches du ministère peintes, pas sculptées ; bas-reliefs des murs pleins évoqués, pas copiés ; iPhone et temps d'image non vérifiés.
+
+## Backlog
+
+- B1175 : T781 : sur le pont, la file 0 saute à y ≈ −302 (`LANE_END`), au milieu de l'aire de `bourbon` : les voitures y apparaissent et disparaissent ; à traiter avant d'ouvrir le lieu (T783 ou T788).
+- B1177 : T782 : halos et flaques de nuit des lampadaires du pont de la Concorde (`lampesPont`) ne se replient pas avec `pont-loin` : à faire si `bourbon` ouvre la nuit.
