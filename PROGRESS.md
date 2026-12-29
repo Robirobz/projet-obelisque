@@ -10070,3 +10070,7 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Photo de loin de Vignon à 34,0 texels/m au lieu de 34,2 : l'ajustement de l'outil à son plafond d'octets.
 - Essais `B1231` de `t750` et `t745` : rouges avec les anciens paquets, verts avec les nouveaux.
 - Non fait : tests de rendu, vitest entier, iPhone.
+
+## T824 (essais) : un seul fichier d'essai pour les numéros de rue (29 déc.)
+
+- CI rouge sur 40ef09d2 (`selection.test.mjs`, essais toujours lancés : 61 pour un plafond de 60,3). `t747-numeros`, `t751-godot41`, `t823-coligny6`, `t824-dauphine19` et `t824-pontneuf-013` sont réunis dans `client/test/numeros-lieux.test.mjs` : 14 essais avant et après, assertions inchangées ; les essais du 8, rue du Cloître-Notre-Dame et du 15, place Dauphine, arrivés entre-temps dans ce fichier, partagent les mêmes aides (17 essais). Toujours lancés : 61 sur 603, puis 57 sur 599 (trois places).
