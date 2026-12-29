@@ -886,8 +886,8 @@ OSM, Sirene et terrasses de la Ville (`qui_est_la.py`), 29 décembre 2026 ; faç
 
 Non retenus : la buvette du Palais (dans la cour), le bureau de tabac du 5 (fermé, Sirene 2026), l'accueil de jour du 1 (social, sans enseigne), les commerces de la rive gauche et de la place Dauphine (hors du lieu).
 
-## notredame (T826, 29 déc.) : relevé seul, aucune devanture dessinée
-OpenStreetMap par OpenCities (dates du 13 mai 2025 au 6 novembre 2026, plusieurs sans date), non recoupé par photo : enseignes et teintes non relevées. Aucune marque reconnue : noms réels de petits indépendants (supposés tels). « L'anal Souvenirs » est à lire sur photo (faute de saisie probable) : nom inventé d'ici là.
+## notredame (T826, 29 déc.) : devantures ordinaires posées, aucune vraie
+OpenStreetMap par OpenCities (dates du 13 mai 2025 au 6 novembre 2026, plusieurs sans date), places recoupées par photo rue d'Arcole seulement. Teintes des stores vues sur photo : les huit de la rue d'Arcole, La Rosace, Au Jongleur ; les six autres supposées ; enseignes non relevées. Clefs : `docs/details-notredame.md`. Aucune marque reconnue : noms réels de petits indépendants (supposés tels). « L'anal Souvenirs » est à lire sur photo (faute de saisie probable) : nom inventé d'ici là.
 
 | Où | Métier | Nom réel | Nom du jeu |
 |---|---|---|---|
