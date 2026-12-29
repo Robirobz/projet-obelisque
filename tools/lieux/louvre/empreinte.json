@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 10,
+  "version": 11,
   "constructeur": "louvre",
   "releve": {
    "bbox": [
@@ -28,6 +28,9 @@
     992
    ],
    "caches": {
+    "modeles": [
+     "statues-loin"
+    ],
     "marge": 1.0,
     "pas": 2.0,
     "hauteurs": [
@@ -218,5 +221,5 @@
    }
   }
  },
- "sha256": "4649024648378bf085348121166484e0195f3e8ab1d4087e3e9c0b0b3830fce4"
+ "sha256": "a43c03be7501e4d617b95141232695355d0ae06686b62b6e926d5e5e3c3a77d2"
 }

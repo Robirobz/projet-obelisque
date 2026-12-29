@@ -34,6 +34,9 @@ GRANIT, GRANIT_C, FONTE, PIERRE = (138, 131, 116), (178, 170, 152), (44, 50, 50)
 # passages : centre u, demi-largeur roulable, ouverture (demi-largeur)
 SUD, NORD = [(-149.8, 3.9, 4.3), (-137.7, 3.8, 4.2), (-125.8, 3.8, 4.2)], [(-117.3, 1.65, 1.95), (-109.1, 1.6, 1.85), (-99.2, 1.95, 2.25)]
 PONT = ((1053.6, -178.0), (1087.0, -175.4))                                 # la barrière de `quais.py` au bout du pont du Carrousel, repère du jeu
+# B1070 : ce que `galerie` pose à l'entrée du pont et que la vue porte fermée garde en petites pièces, [x, y, rayon, pixels], repère du jeu :
+# les deux lampadaires proches et les deux de la rive gauche, les statues des deux socles, le passage piéton (un point tous les 2 m)
+PONT_FINS = [(1084.9, -178.1, 1.5, 0.5), (1055.8, -180.9, 1.5, 0.5), (1095.7, -290.0, 1.5, 2), (1066.7, -292.9, 1.5, 2), (1050.6, -176.6, 3.0, 0.5), (1088.8, -173.0, 3.0, 0.5)] + [(1052.0 + 2 * i, -165.5 + 0.148 * i, 2.2, 0.5) for i in range(18)]
 V_SUD, V_NORD, FIN_S, FIN_N = -128.0, 126.6, -142.6, 146.4                    # nus des porches et bouts praticables des passages
 
 
@@ -376,7 +379,7 @@ class Louvre:
             e['plans'] = 1; pas = {'position': 1280 if e['nom'] == 'statues-loin' else 256, 'normal': 64, 'uv': 4096, 'color': 256}
             for n, v in e['m'].a.items():
                 if n in pas: e['m'].a[n] = (np.round(np.asarray(v) * pas[n]) / pas[n]).tolist()
-        VS.elaguer(nom, mailles, ('z-palais',), VOISINS); mailles = CA.retirer(nom, mailles, ('vcFlat',)); self.voisins(mailles, textures, mats, copies)
+        VS.elaguer(nom, mailles, ('z-palais',), VOISINS); mailles = CA.retirer(nom, mailles, ('vcFlat',), modeles={'statues-loin': LOIN_K}); self.voisins(mailles, textures, mats, copies)
         aire = [rl.boite([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2, (b[3] - b[1]) / 2, *b[4:]]) for b in aire]; j = rl.jeu
         trottoirs = [[[round(v, 2) for v in j(*p)] for p in d] for d in self.dalles]; vie = {'gens': self.gens(), 'garees': [[*rond(j(x, y)), round(h + rl.a, 4), *r] for x, y, h, *r in self.garees()], 'mobilier': [], 'pelouses': [[[round(v, 1) for v in j(*p)] for p in self.ilot]]}
         self.catalogue(aire); return {'aire': aire, 'solides': [rl.solide(s) for s in self.solides], 'trottoirs': trottoirs}, vie, mailles, textures, mats, {'lampadaires': len(self.lampes), 'statues': self.statues[0], 'dés': self.statues[1], 'solides': len(self.solides)}, copies
@@ -390,7 +393,7 @@ class Louvre:
         # T504 : la rue de Rivoli et le quai par les guichets, tant que ces lieux ne sont pas là
         VL.par_les_guichets(mailles, textures, mats, 'rohan', 'loin-rohan', self.baies(1), 20.0, 5.4, (-26, 0, 26, 36), 'z-rue', {'vcFlat': (196, 186, 164)}, 5, 36, sans=('rohan-boutiques', 'rohan-grille', 'rohan-verdure', 'rohan-pierre'), nez=0.3, fond=90.0)
         q = VL.arbres_loin('galerie', 'arbres-fond', 'loin-galerie-arbres'); P = np.array(q['poses']).reshape(-1, 5); q['poses'] = P[(P[:, 0] > 960) & (P[:, 0] < 1190) & (P[:, 2] > 270)].reshape(-1).tolist(); copies.append(q)
-        VL.par_les_guichets(mailles, textures, mats, 'galerie', 'loin-galerie', self.baies(-1), 14.6, 8.4, (-30, 0, 30, 46), 'z-rue-dos', {'vcFlat': 'propre', 't111-quai': 'propre', 't38-seine': (112, 120, 108)}, 5, 30, sans=('galerie-verdure',), fond=260.0, pieds=[(x, -z) for x, _, z, *_ in P[(P[:, 0] > 960) & (P[:, 0] < 1190) & (P[:, 2] > 270)]])
+        VL.par_les_guichets(mailles, textures, mats, 'galerie', 'loin-galerie', self.baies(-1), 14.6, 8.4, (-30, 0, 30, 46), 'z-rue-dos', {'vcFlat': 'propre', 't111-quai': 'propre', 't38-seine': (112, 120, 108)}, 5, 30, sans=('galerie-verdure',), fond=260.0, pieds=[(x, -z) for x, _, z, *_ in P[(P[:, 0] > 960) & (P[:, 0] < 1190) & (P[:, 2] > 270)]], modeles=[('petitot-loin', 'i-petitot')], fins=PONT_FINS)
 
     def baies(self, sens): return VL.Baies(self.rl, FIN_N if sens > 0 else FIN_S, [(u, r) for u, _, r in (NORD if sens > 0 else SUD)], sens)
 

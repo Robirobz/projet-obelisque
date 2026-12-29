@@ -9054,3 +9054,12 @@ Détail dans `docs/lieux/maubeuge3.md` (« B1082 »).
 - **Coût** : trouver la place libre prend 43 ms en médiane (39 avant) sur la machine d'essai, au pas de la retombée seulement (B1110). Page : 4 353 439 à 4 354 325 octets.
 - **Essai** : `b1100-retombees.test.mjs` (3), tous rouges sur l'ancien code.
 - **Pas vérifié** : iPhone, tests de rendu, plusieurs téléphones ; le nez des engins dans la haie des Tuileries n'est pas changé.
+## B1070 / T580 : entrée du pont du Carrousel vue du Louvre, porte fermée (29 déc., builder-visual)
+
+Détail dans `docs/lieux/louvre.md` (« B1070 »).
+
+- **Fait** : `louvre` v11, lanternes, deux statues, 35 traits du passage piéton, fonte verte, copiés de `galerie`. 59 975 → 59 798 triangles au pire, 40 appels, 1 909 056 → 1 918 952 octets. Deux constructions de suite : même fichier.
+- **Piège** : une teinte « au plus près » cherchée sur une feuille de façades rend une vitre pour un vert sombre, puis un brun une fois les vitres écartées. Une teinte absente se peint dans un coin libre, elle ne se cherche pas.
+- **Piège** : la clé de `caches.py` tombait pile entre deux pas d'arrondi pour un modèle posé (55 triangles reconnus sur 520) ; elle est deux fois plus fine pour les modèles.
+- **Essais** : `b1070.test.mjs` (9), `b1066`, `louvre` ; le cas B1052 de `louvre.test.mjs` est retiré, B1066 garde mieux la même chose (rouge avec une seule teinte : écart 28,1 pour 10 admis).
+- **Pas vérifié** : iPhone, nuit, temps d'image ; aucun essai de rendu lancé.
