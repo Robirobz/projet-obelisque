@@ -88,6 +88,20 @@ it('`pont-loin` : le pont se replie dans le maillage du quai, qui garde ses berg
   t.visible = true; rendre(); expect(Array.from(p.array as Float32Array)).toEqual(Array.from(avant)); expect(Array.from(f.geometry.attributes.normal.array)).toEqual(Array.from(n));
 });
 
+it('T783, `pont-loin` caché : le sol lointain et son mur découvrent la vraie Seine à l\'ouest, la rive de l\'eau suit, et tout revient', () => {
+  const sol = mesh('t38-sol-lointain') as THREE.Mesh, t = S.getObjectByName('pont-loin')!, u = ((mesh('t38-seine') as THREE.Mesh).material as THREE.ShaderMaterial).uniforms.uOuest;
+  S.updateMatrixWorld(true);
+  const couvert = (x: number, y: number) => new THREE.Raycaster(new THREE.Vector3(x, 30, -y), new THREE.Vector3(0, -1, 0)).intersectObject(sol).length > 0;
+  /** Le mur de la rive opposée, vu du nord, à mi-hauteur. */
+  const mur = (x: number) => new THREE.Raycaster(new THREE.Vector3(x, -1.5, 300), new THREE.Vector3(0, 0, 1), 0, 60).intersectObject(sol).length > 0;
+  const eau = [[-200, -370], [-300, -430], [-380, -380]], terre = [[-200, -420], [-60, -400], [0, -346], [200, -400], [-250, -480]];
+  const etat = () => [eau.map(q => couvert(q[0], q[1])), terre.map(q => couvert(q[0], q[1])), [mur(-300), mur(60)], u.value];
+  const T = [true, true, true], F = [false, false, false], G = terre.map(() => true);
+  rendre(); expect(etat()).toEqual([T, G, [true, true], 0]);
+  t.visible = false; rendre(); expect(etat()).toEqual([F, G, [false, true], 1]);
+  t.visible = true; rendre(); expect(etat()).toEqual([T, G, [true, true], 0]);
+});
+
 it('`dome-loin` : la carte du dôme se replie sans attendre que la caméra bouge, la tour reste, et elle revient', () => {
   const pano = mesh('lointain-panorama') as THREE.Mesh, g = pano.geometry, pos = g.attributes.position, t = S.getObjectByName('dome-loin')!, cam = new THREE.PerspectiveCamera(); cam.position.set(3, 2.4, 150);
   const V = g.userData.vrais as [unknown, number][], large = (s: number) => Math.hypot(pos.getX(s + 1) - pos.getX(s), pos.getZ(s + 1) - pos.getZ(s)), poser = () => (pano.onBeforeRender as unknown as (r: null, s: null, c: THREE.Camera) => void)(null, null, cam);

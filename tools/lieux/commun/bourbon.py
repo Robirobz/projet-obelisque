@@ -1,20 +1,247 @@
 """`bourbon` (T783) : pont de la Concorde, palais Bourbon, quai d'Orsay. Un brouillon (`brouillon.py`) dont le nord du cadre est la Seine :
-aucune façade de bout de rue n'y ferme le bord, la rive droite est celle des lieux voisins. Cotes : docs/details-bourbon.md."""
-import json, os
+le pont, ses arches, les murs de quai et le port sont dessinés ici dans la pierre des quais de la place (`t111-quai`), les masses du palais et
+des hôtels en pierre lisse (`vcFlatP`). Cotes et choix : docs/details-bourbon.md. Étape 1 : volumes, lumière, sol."""
+import json, math, os
+
+import numpy as np
 
 import brouillon as BR
+import facades as FC
+import sol_lieu as SL
+import sol_rue as SR
+import volumes as VO
+from repere import aire_s, bandes, dedans, net, oreilles
+from zones_outils import VERS_SOLEIL, Maille, ReliefRenvoi
 
-RIVE = -338.0                                                                  # parapet de la rive gauche
+# le pont : bords du tablier de la place (EDGE.halfH, EDGE.bridgeHalf), parapet de la rive gauche, demi-chaussée, nu intérieur du parapet
+NORD, DEMI, RIVE, ROUTE, NU = -172.0, 19.0, -338.0, 10.35, 18.2
+EAU, FOND, PORT = -2.6, -3.4, -1.9                                               # eau de la place, pied des murs dans l'eau, dessus du port
+EAU_SUD = -344.94                                                                # où s'arrête le plan d'eau de la place (decor/sud.ts)
+CULEES, TRAVEES, PILE = (-182.1, -337.9), (25.0, 28.0, 31.0, 28.0, 25.0), 4.0
+NAISSANCE, CLEF, PAS_ARC = -2.35, -0.55, 12
+# mur de la rue et arête du port, de l'est à l'ouest (relevé ; au-delà de x = -300, prolongés dans le même alignement)
+MUR_O = [(-19.0, -338.0), (-91.0, -338.0), (-113.1, -353.6), (-151.4, -373.8), (-186.4, -392.0), (-300.0, -452.05), (-420.0, -515.5)]
+MUR_E = [(108.0, -338.0), (19.0, -338.0)]
+ARETE = [(-91.0, -338.0), (-102.6, -338.9), (-110.3, -341.5), (-145.5, -360.1), (-179.3, -377.8), (-300.0, -441.6), (-420.0, -505.05)]
+GRILLES = [[(-227.7, -449.4), (-169.1, -424.3), (-149.8, -416.1), (-71.7, -382.7), (-65.8, -381.1), (-59.6, -380.4), (-31.7, -380.6)], [(-28.5, -379.8), (-21.1, -379.7)],
+           [(-18.0, -379.7), (19.1, -379.8)], [(22.2, -379.7), (29.6, -379.8)], [(32.7, -380.5), (39.6, -380.9), (46.1, -383.8), (50.6, -389.2), (52.4, -392.8), (54.7, -416.0)]]
+PIERRE, PALE, SALE, SOMBRE = (206, 198, 178), (216, 208, 190), (184, 175, 154), (150, 142, 124)
+SOUS = (96, 98, 100)                                                             # sous-face d'une corniche : le renvoi chaud des murs la dorait
+ZINC, ARDOISE, FONTE, LANTERNE, PAVE = (128, 134, 138), (84, 90, 98), (28, 42, 38), (244, 234, 208), (150, 143, 128)
+COLONNES = (-18.75, -15.2, -11.55, -8.05, -4.45, -0.9, 2.55, 6.15, 9.7, 13.25, 16.85, 20.45)
+# réverbères : là où la place garde leurs halos de nuit (`lampesPont`, decor/sud.ts)
+LAMPES = [(-16.1, NORD - z) for z in (17.0, 50.0, 83.0, 116.0, 149.0)] + [(16.1, NORD - z) for z in (33.5, 66.5, 99.5, 132.5)]
+# parties du palais qu'on ne voit de nulle part (derrière lui), dessinées à part (portique, perron) ou sous l'égout du socle
+CACHEES = {0, 1, 2, 15, 17, 19, 41, 45, 46, 47, 48, 50, 51}
+
+
+def piles():
+    """Les travées du pont du nord au sud : [(y de la naissance nord, y de la naissance sud)]."""
+    y = CULEES[0] - (CULEES[0] - CULEES[1] - sum(TRAVEES) - PILE * 4) / 2; r = []
+    for t in TRAVEES: r.append((y, y - t)); y -= t + PILE
+    return r
+
+
+def decale(P, d):
+    """Une ligne brisée décalée de `d` m vers sa gauche, angles en onglet."""
+    N = [((a[1] - b[1]) / math.dist(a, b), (b[0] - a[0]) / math.dist(a, b)) for a, b in zip(P, P[1:])]; r = []
+    for i, p in enumerate(P):
+        u, v = N[max(0, i - 1)], N[min(i, len(N) - 1)]; k = d / max(0.3, 1 + u[0] * v[0] + u[1] * v[1]); r.append((p[0] + (u[0] + v[0]) * k, p[1] + (u[1] + v[1]) * k))
+    return r
+
+
+def au_sud(c, y):
+    """Le contour coupé à l'ordonnée `y`, sa part sud."""
+    r = []
+    for a, b in zip(c, c[1:] + c[:1]):
+        if a[1] <= y: r.append(a)
+        if (a[1] <= y) != (b[1] <= y): r.append((a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]), y))
+    return r
 
 
 class Bourbon(BR.Brouillon):
-    def bouts(self):
-        """Les façades nues des bords du cadre, sur la rive gauche seulement : au-dessus du fleuve elles coupaient les rues de `quai` et de `champs` (T715)."""
-        r = []
-        for x0, y0, x1, y1, nx, ny in super().bouts():
-            if min(y0, y1) >= RIVE: continue
-            r.append((x0, min(y0, RIVE), x1, min(y1, RIVE), nx, ny))
-        return r
+    def __init__(self, nom, fiche, d):
+        super().__init__(nom, fiche, d); p = self.p; x0, x1, y0, _ = p.cadre
+        self.rive = [(x0, y0), (x1, y0), (x1, RIVE), *MUR_E[1:], *MUR_O[:-1]]      # la rive gauche, jusqu'au milieu du parapet
+        pont = lambda e: p.masque([[(-e, RIVE - 7), (e, RIVE - 7), (e, NORD), (-e, NORD)]])
+        self.terre = p.masque([self.rive]) | pont(NU + 0.4); p.chaussee = (p.chaussee & p.masque([self.rive])) | pont(ROUTE)
+        p.bati |= ~self.terre; p.libre &= self.terre
+        self.masses = [(p.immeubles[i][0], i) for i in range(len(p.immeubles)) if any(p.immeubles[i][1] is d['batiments'][k] for k in (16, 17, 21, 25))]
+        p.exclus |= {i for i, (_, b) in enumerate(p.immeubles) if any(b is d['batiments'][k] for k in (2, 4, 6, 7, 9, 16, 17, 18, 19, 20, 21, 25))}
+        self.rangs = p.rangees(); self.Q, self.nu = (ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4) for _ in range(2)); self.eau = Maille({'position': 3, 'normal': 3, 'uv': 2})
+
+    # --------------------------------------------------------------- sol
+    def hors_chaussee(self): return self.terre & ~self.p.chaussee
+
+    def nappe(self, sol, xs, rangs, eaux):
+        """Sous les trottoirs : le tablier et la rive gauche, rien au-dessus de la Seine."""
+        for c in ([(-DEMI + 0.4, RIVE), (DEMI - 0.4, RIVE), (DEMI - 0.4, NORD), (-DEMI + 0.4, NORD)], self.rive):
+            for t in oreilles(c): sol.face([(*c[i], 0) for i in t], (0, 0, 1), uv=[self.Fe.uv(*c[i]) for i in t])
+
+    def peindre_sol(self):
+        super().peindre_sol()
+        for P in [[(-NU, NORD), (-NU, RIVE - 0.4), *decale(MUR_O[1:6], 0.4)], [(108.0, RIVE - 0.4), (NU, RIVE - 0.4), (NU, NORD)], *[decale(g, 0.3) for g in GRILLES]]:
+            for a, b in zip(P, P[1:]): L = math.dist(a, b); SR.pied(self.Fe, *a, *b, (a[1] - b[1]) / L, (b[0] - a[0]) / L, 1.4, 0.78)
+
+    def meubler_rue(self): pass                                                  # le mobilier de rue relevé vient à l'étape 4 ; le brouillon posait des bacs et des bancs sur le pont
+
+    def passe(self, x, y, garde=False):
+        """Pas de clôture au bord de l'aire là où un parapet ou une grille arrête déjà, ni au-dessus de l'eau."""
+        return super().passe(x, y, garde) or not self.p.lire(self.terre, x, y) or any(BR.dist((x, y), a, b) < 2.5 for P in (MUR_O, MUR_E, *GRILLES, [(-NU, NORD), (-NU, RIVE)], [(NU, NORD), (NU, RIVE)]) for a, b in zip(P, P[1:]))
+
+    # --------------------------------------------------------------- pierre
+    def murer(self, P, d, z0, z1, c, dessous=False, k=1.0):
+        """Le pan vertical décalé de `d` à gauche de la ligne `P`, tourné vers la gauche si d >= 0, la droite sinon."""
+        R = decale(P, d); s = 1 if d >= 0 else -1
+        for a, b in zip(R, R[1:]): L = math.dist(a, b); self.Q.plan([(*a, z0), (*b, z0), (*b, z1), (*a, z1)], c, (s * (a[1] - b[1]) / L, s * (b[0] - a[0]) / L, 0), k)
+
+    def dessus(self, P, d0, d1, z, c, haut=1):
+        A, B = decale(P, d0), decale(P, d1)
+        for i in range(len(P) - 1): self.Q.plan([(*A[i], z), (*A[i + 1], z), (*B[i + 1], z), (*B[i], z)], c, (0, 0, haut))
+
+    def parapet(self, P, h=1.1, e=0.4, solide=True):
+        """Parapet plein (la balustrade vient à l'étape 2) : socle, mur en retrait, main courante débordante ; arrêt et ombre au sol."""
+        for s in (-1, 1):
+            dos = s * ((P[0][1] - P[1][1]) * VERS_SOLEIL[0] + (P[1][0] - P[0][0]) * VERS_SOLEIL[1]) < 0      # le ressaut du côté sans soleil est dans l'ombre du mur
+            self.murer(P, s * e, 0.0, 0.2, SALE); self.dessus(P, s * e, s * (e - 0.08), 0.2, SOUS if dos else PIERRE); self.murer(P, s * (e - 0.08), 0.2, h - 0.17, PIERRE)
+            self.dessus(P, s * (e - 0.08), s * (e + 0.04), h - 0.17, SOUS, -1); self.murer(P, s * (e + 0.04), h - 0.17, h, PALE)
+        self.dessus(P, -e - 0.04, e + 0.04, h, PALE); A, B = decale(P, -e), decale(P, e)
+        for i, (a, b) in enumerate(zip(P, P[1:])):
+            L = math.dist(a, b); self.ombres_poly.append(([A[i], A[i + 1], B[i + 1], B[i]], h))
+            if solide: self.solide((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, L / 2, e, 'zone-parapet', h, (b[0] - a[0]) / L, (b[1] - a[1]) / L)
+
+    def bloc(self, x, y, hx, hy, z0, z1, c, u=(1.0, 0.0), dessous=False):
+        """Pavé droit tourné vers `u`."""
+        q = lambda a, b, z: (x + u[0] * a - u[1] * b, y + u[1] * a + u[0] * b, z)
+        for a, b, n in ((1, 0, (u[0], u[1], 0)), (-1, 0, (-u[0], -u[1], 0)), (0, 1, (-u[1], u[0], 0)), (0, -1, (u[1], -u[0], 0))):
+            A, B = ((a * hx, -hy), (a * hx, hy)) if a else ((-hx, b * hy), (hx, b * hy)); self.Q.plan([q(*A, z0), q(*B, z0), q(*B, z1), q(*A, z1)], c, n)
+        for z, n in ((z1, 1), (z0, -1))[:2 if dessous else 1]: self.Q.plan([q(-hx, -hy, z), q(hx, -hy, z), q(hx, hy, z), q(-hx, hy, z)], c, (0, 0, n))
+
+    def pont(self):
+        Q = self.Q; T = piles(); k = CLEF - NAISSANCE
+        for s in (-1, 1):
+            X = s * DEMI; n = (s, 0, 0); pan = lambda ya, za, yb, zb, ha, hb, c, x=X: Q.plan([(x, ya, za), (x, yb, zb), (x, yb, hb), (x, ya, ha)], c, n)
+            pleins = [(CULEES[0], T[0][0])] + [(a[1], b[0]) for a, b in zip(T, T[1:])] + [(T[-1][1], CULEES[1])]
+            for i, (a, b) in enumerate(pleins):
+                pan(a, FOND, b, FOND, -2.1, -2.1, SOMBRE); pan(a, -2.1, b, -2.1, -0.3, -0.3, PIERRE)
+                if 0 < i < 5:                                                    # l'avant-bec : demi-colonne engagée, son dé au nu du parapet
+                    y = (a + b) / 2; P = lambda j, r, z: (X + s * r * math.sin(math.pi * j / 6), y + r * math.cos(math.pi * j / 6), z)
+                    for z0, z1, r0, c in ((FOND, -2.1, 1.75, SOMBRE), (-2.1, -0.62, 1.45, PIERRE), (-0.62, -0.3, 1.7, PALE)):
+                        for j in range(6): m = math.pi * (j + 0.5) / 6; Q.plan([P(j, r0, z0), P(j + 1, r0, z0), P(j + 1, r0, z1), P(j, r0, z1)], c, (s * math.sin(m), math.cos(m), 0))
+                        if z1 > -2: continue
+                        for j in range(1, 5): Q.plan([P(0, r0, z1), P(j, r0, z1), P(j + 1, r0, z1)], PALE, (0, 0, 1))
+            for a, b in T:                                                       # arc surbaissé : bandeau de claveaux clair, tympan, intrados
+                l = (a - b) / 2; R = (l * l + k * k) / (2 * k); ym = (a + b) / 2; arc = lambda y, d=0.0: CLEF - R + math.sqrt(max(0.0, (R + d) ** 2 - (y - ym) ** 2))
+                Y = [a + (b - a) * j / PAS_ARC for j in range(PAS_ARC + 1)]
+                for u, v in zip(Y, Y[1:]):
+                    hu, hv = min(-0.3, arc(u, 0.38)), min(-0.3, arc(v, 0.38)); pan(u, arc(u), v, arc(v), hu, hv, PALE)
+                    if min(hu, hv) < -0.301: pan(u, hu, v, hv, -0.3, -0.3, PIERRE)
+                    if s < 0: Q.plan([(-DEMI, u, arc(u)), (DEMI, u, arc(u)), (DEMI, v, arc(v)), (-DEMI, v, arc(v))], SOMBRE, (0, ym - (u + v) / 2, -R), 0.62)
+            L = [(X, CULEES[0] + 0.1), (X, CULEES[1])]; L = L if s < 0 else L[::-1]                # corniche sous le trottoir ; la gauche de la ligne est vers la chaussée
+            self.murer(L, -0.3, -0.3, 0.02, PALE); self.dessus(L, 0.0, -0.3, -0.3, SOUS, -1); self.dessus(L, 0.0, -0.3, 0.02, PALE)
+            self.murer([(X, NORD), (X, CULEES[0])] if s < 0 else [(X, CULEES[0]), (X, NORD)], -0.001, -0.3, 0.0, PIERRE)
+            # le parapet et ses dés, un par pile et un à chaque bout
+            C = [(X - s * 0.4, y) for y in (NORD, CULEES[0], *[(a[1] + b[0]) / 2 for a, b in zip(T, T[1:])], RIVE)]; self.parapet(C if s < 0 else C[::-1])
+            for y in (NORD - 0.75, *[c[1] for c in C[1:-1]], RIVE): self.bloc(X - s * 0.4, y, 0.55, 0.85, 0.0, 1.35, PALE)
+        for a, b in [(CULEES[0], T[0][0])] + [(a[1], b[0]) for a, b in zip(T, T[1:])] + [(T[-1][1], CULEES[1])]:      # joues des piles sous les arches
+            for y, n in ((a, 1), (b, -1)): Q.plan([(-DEMI, y, FOND), (DEMI, y, FOND), (DEMI, y, NAISSANCE), (-DEMI, y, NAISSANCE)], SOMBRE, (0, n, 0), 0.62)
+        for x, y in LAMPES:
+            for z0, z1, r0, r1 in ((SL.SLAB_H, 0.9, 0.24, 0.16), (0.9, 6.1, 0.1, 0.07)): Q.prisme(x, y, r0, r1, z0, z1, 6, FONTE)
+            Q.prisme(x, y, 0.2, 0.31, 6.1, 6.82, 4, LANTERNE, rot=math.pi / 4); Q.prisme(x, y, 0.42, 0.0, 6.82, 7.2, 4, FONTE, rot=math.pi / 4); self.solide(x, y, 0.2, 0.2, 'zone-reverbere', 6.5)
+
+    def quais(self):
+        for P in (MUR_O, MUR_E):                                                 # la rive est à gauche, l'eau à droite
+            self.parapet(P); self.murer(P, -0.44, -0.22, 0.0, PALE); self.dessus(P, -0.4, -0.44, -0.22, SOUS, -1); self.murer(P, -0.42, FOND, -0.22, PIERRE)
+        c = MUR_O[1:] + ARETE[::-1]
+        for t in oreilles(net(c)): self.Q.plan([(*net(c)[i], PORT) for i in t], PAVE, (0, 0, 1))
+        self.dessus(ARETE, 0.0, 0.7, PORT + 0.01, PALE); self.murer(ARETE, -0.001, FOND, PORT + 0.01, SALE)
+        # la Seine au sud du plan d'eau de la place : bord commun à EAU_SUD, l'autre sous l'arête du port
+        A = [(a[0] + (b[0] - a[0]) * (EAU_SUD - a[1]) / (b[1] - a[1]), EAU_SUD) for a, b in zip(ARETE, ARETE[1:]) if a[1] > EAU_SUD >= b[1]] + [q for q in ARETE if q[1] < EAU_SUD] + [(-700.0, -653.1), (-700.0, EAU_SUD)]
+        for t in oreilles(A): self.eau.face([(*A[i], EAU) for i in t], (0, 0, 1), uv=[(0, 0)] * 3)
+        for G in GRILLES:                                                        # grilles du palais et des hôtels : bahut et piles, les barreaux à l'étape 2
+            self.murer(G, 0.25, 0, 0.9, PIERRE); self.murer(G, -0.25, 0, 0.9, PIERRE); self.dessus(G, -0.25, 0.25, 0.9, PALE)
+            for a, b in zip(G, G[1:]):
+                L = math.dist(a, b); u = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); n = max(1, round(L / 6)); self.solide((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, L / 2 + 0.42, 0.42, 'zone-parapet', 3.0, *u)
+                for i in range(n + (b == G[-1])): x, y = a[0] + u[0] * L * i / n, a[1] + u[1] * L * i / n; self.bloc(x, y, 0.32, 0.32, 0, 2.7, PIERRE, u); self.bloc(x, y, 0.42, 0.42, 2.7, 2.95, PALE, u)
+
+        for g, h in zip(GRILLES, GRILLES[1:]):                                   # entre deux grilles, le socle nu d'une statue assise (la statue : étape 3)
+            x, y = (g[-1][0] + h[0][0]) / 2, (g[-1][1] + h[0][1]) / 2; w = (h[0][0] - g[-1][0]) / 2 - 0.45
+            self.bloc(x, y, w, 0.9, 0, 0.35, SALE); self.bloc(x, y, w - 0.1, 0.8, 0.35, 2.0, PIERRE); self.bloc(x, y, w, 0.9, 2.0, 2.25, PALE); self.solide(x, y, w, 0.9, 'zone-parapet', 2.3)
+
+    # --------------------------------------------------------------- palais et hôtels
+    def cacher(self, c, z0, z1):
+        for xm, a, b in bandes(c, 4.0, min(v[0] for v in c), max(v[0] for v in c)): self.O.boite(xm - 2, a + 0.3, xm + 2, b - 0.3, z0, z1)
+        self.ombres_poly.append((c, z1))
+
+    def masse(self, c, z0, z, toit='flat', hr=0.0, socle=False, bandeau=()):
+        """Une emprise en pierre nue : murs jusqu'à l'égout, corniche, bandeaux d'étage, et son vrai comble."""
+        c = VO.contour(net(c)); c = c if aire_s(c) > 0 else c[::-1]; Q = self.nu; e = z - (hr if toit != 'skillion' else hr / 2); F = c + c[:1]
+        if toit == 'dome': return self.dome(c, z0, z, hr)
+        R = VO.retrait(c, -0.4); B = R + R[:1]
+        for i, (a, b) in enumerate(zip(F, F[1:])):
+            L = math.dist(a, b)
+            if L < 0.05: continue
+            n = ((b[1] - a[1]) / L, -(b[0] - a[0]) / L); v = lambda p, q, za, zb, col, d=0.0: Q.plan([(p[0] + n[0] * d, p[1] + n[1] * d, za), (q[0] + n[0] * d, q[1] + n[1] * d, za), (q[0] + n[0] * d, q[1] + n[1] * d, zb), (p[0] + n[0] * d, p[1] + n[1] * d, zb)], col, (*n, 0))
+            v(a, b, z0, e - 0.5, PIERRE); v(B[i], B[i + 1], e - 0.5, e, PALE)
+            Q.plan([(*a, e - 0.5), (*b, e - 0.5), (*B[i + 1], e - 0.5), (*B[i], e - 0.5)], SOUS, (0, 0, -1))
+            if L < 1.5: continue
+            if socle: v(a, b, 0.0, 1.1, SALE, 0.08)
+            for h in bandeau: v(a, b, h, h + 0.35, PALE, 0.07)
+        if toit in ('mansard', 'gambrel', 'hipped') and hr:
+            H = VO.retrait(c, 1.5 if toit != 'hipped' else 3.0); H2 = H + H[:1]
+            for i, (a, b) in enumerate(zip(B, B[1:])):
+                if math.dist(a, b) > 0.05: Q.plan([(*a, e), (*b, e), (*H2[i + 1], z), (*H2[i], z)], ARDOISE, (b[1] - a[1], a[0] - b[0], 5))
+            for t in oreilles(H): Q.plan([(*H[i], z) for i in t], ZINC, (0, 0, 1))
+        elif toit == 'gabled' and len(R) == 4:
+            k = 0 if math.dist(R[0], R[1]) >= math.dist(R[1], R[2]) else 1; q = R[k:] + R[:k]; m = lambda a, b: ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, z); u, w = m(q[1], q[2]), m(q[3], q[0])
+            for a, b, f, g in ((q[0], q[1], u, w), (q[2], q[3], w, u)): Q.plan([(*a, e), (*b, e), f, g], ZINC, (b[1] - a[1], a[0] - b[0], 5))
+            for a, b, f in ((q[1], q[2], u), (q[3], q[0], w)): Q.plan([(*a, e), (*b, e), f], PIERRE, (b[1] - a[1], a[0] - b[0], 0))
+        else:
+            for t in oreilles(R): Q.plan([(*R[i], e) for i in t], ZINC, (0, 0, 1))
+        self.cacher(c, z0, z)
+
+    def dome(self, c, z0, z, hr):
+        cx, cy = sum(v[0] for v in c) / len(c), sum(v[1] for v in c) / len(c); r = sum(math.dist(v, (cx, cy)) for v in c) / len(c); e = z - hr
+        self.nu.prisme(cx, cy, r, r, z0, e, 12, PIERRE)
+        for i in range(3): a, b = math.pi / 6 * i, math.pi / 6 * (i + 1); self.nu.prisme(cx, cy, r * math.cos(a), r * math.cos(b) if i < 2 else 0.0, e + hr * math.sin(a), e + hr * math.sin(b), 12, ZINC)
+
+    def portique(self):
+        """Perron de 30 marches entre ses joues, podium, douze fûts nus, entablement et fronton (le décor sculpté : étape 3)."""
+        Q = self.nu; x0, x1, X0, X1 = -18.4, 20.0, -20.4, 21.7; H = 4.6; y0, y1, yp = -389.9, -400.9, -406.3
+        for i in range(30):
+            a, b = y0 + (y1 - y0) * i / 30, y0 + (y1 - y0) * (i + 1) / 30; h0, h1 = H * i / 30, H * (i + 1) / 30
+            Q.plan([(x0, a, h0), (x1, a, h0), (x1, a, h1), (x0, a, h1)], SALE, (0, 1, 0)); Q.plan([(x0, a, h1), (x1, a, h1), (x1, b, h1), (x0, b, h1)], PALE, (0, 0, 1))
+        for a, b in ((X0, x0), (x1, X1)): Q.bloc(a, yp, b, y0 + 0.4, 0, H, PIERRE, 'hsnoe'); Q.bloc(a - 0.12, yp, b + 0.12, y0 + 0.52, H, H + 0.3, PALE)
+        Q.bloc(x0, yp, x1, y1, 0, H, PALE, 'h'); self.cacher([(X0, yp), (X1, yp), (X1, y1), (X0, y1)], 0, H)
+        for x in COLONNES:
+            Q.prisme(x, -402.1, 1.05, 0.95, H, H + 0.5, 8, PALE); Q.prisme(x, -402.1, 0.85, 0.72, H + 0.5, 16.8, 8, PALE); Q.prisme(x, -402.1, 0.74, 1.1, 16.8, 18.4, 8, PALE)
+            self.O.boite(x - 0.7, -402.8, x + 0.7, -401.4, H, 18.4)
+        a, b, s, n = -19.9, 21.5, -416.0, -400.5; m = (a + b) / 2; e, z = 20.6, 27.4
+        Q.bloc(a, s, b, yp + 0.2, 0, 18.4, SALE); Q.bloc(a, s, b, n, 18.4, e - 0.6, PIERRE, 'snoe'); Q.bloc(a, yp, b, n, 18.4, 18.4, SOUS, 'b'); Q.bloc(a - 0.7, s, b + 0.7, n + 0.7, e - 0.6, e, PALE)
+        for d, y, c, ze in ((0.7, n + 0.7, PALE, 0.0), (-1.3, n + 0.72, SALE, 0.65)):                # tympan en creux dans le bandeau du fronton
+            Q.plan([(a - d, y, e + ze), (b + d, y, e + ze), (m, y, z - ze * 1.4)], c, (0, 1, 0))
+        Q.plan([(a - 0.7, s, e), (b + 0.7, s, e), (m, s, z)], PIERRE, (0, -1, 0))
+        for u, v in ((a - 0.7, m), (b + 0.7, m)): Q.plan([(u, s, e), (u, n + 0.7, e), (v, n + 0.7, z), (v, s, z)], ZINC, (u - m, 0, 40))
+        self.cacher([(a, s), (b, s), (b, yp), (a, yp)], 0, z - 2); self.O.boite(a, yp, b, n, 18.4, z - 3)
+
+    def monuments(self):
+        d = self.d; self.portique()
+        for c, i in self.masses:
+            b = self.p.immeubles[i][1]; k = next(k for k in (16, 17, 21, 25) if b is d['batiments'][k]); h = b.get('egout', 7.5)
+            if k == 25: self.masse(VO.retrait(au_sud(c, -414.4), 0.25), 0, 11.3)     # socle commun du palais, 25 cm derrière ses parties ; l'emprise relevée comprend le perron, dessiné à part
+            elif k == 16: self.masse(c, 0, h + 2.6, 'hipped', 2.6, True, (6.4,))
+            elif k == 17: self.masse(c, 0, h + 3.6, 'mansard', 3.6, True, (6.2, 15.2))
+            else: self.masse(c, 0, h, socle=True)
+        for i, q in enumerate(d['parties']):
+            if i in CACHEES or 18 <= i <= 30: continue
+            f = lambda k, v=0.0: float(q.get(k, v)); self.masse(q['s'], f('min_height'), f('height'), q.get('roof:shape', 'flat'), f('roof:height'), i in (3, 49, 32, 44))
+
+    def immeubles_pierre(self):
+        self.monuments(); self.pont(); self.quais(); super().immeubles_pierre()
+
+    def _matieres(self, mailles, textures, mats, copies):
+        super()._matieres(mailles, textures, mats, copies); nom = self.nom
+        mailles += [dict(nom=nom + '-palais', mat='vcFlatP', m=self.nu), dict(nom=nom + '-pont', mat='t111-quai', m=self.Q), dict(nom=nom + '-seine', mat='t38-seine', m=self.eau)]
 
 
 def construire(nom, fiche):

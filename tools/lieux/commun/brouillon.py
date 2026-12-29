@@ -670,6 +670,8 @@ class Brouillon:
             for d, h, c in ((0.86, 0.015, (138, 133, 123)), (0.77, 0.03, (66, 63, 58))): F.plan([(x - d, y - d, z + h), (x + d, y - d, z + h), (x + d, y + d, z + h), (x - d, y + d, z + h)], c, (0, 0, 1))
             for k in (-0.5, 0.5): F.plan([(x + k - 0.06, y - 0.66, z + 0.045), (x + k + 0.06, y - 0.66, z + 0.045), (x + k + 0.06, y + 0.66, z + 0.045), (x + k - 0.06, y + 0.66, z + 0.045)], (92, 87, 78), (0, 0, 1))
 
+    def nappe(self, sol, xs, rangs, eaux): sol_perce(sol, self.Fe.uv, xs, rangs, eaux)
+
     def mailler_sol(self):
         """Sol à plat, dalles surélevées de part et d'autre des chaussées, fonds des façades."""
         p, Fe = self.p, self.Fe; sol = Maille({'position': 3, 'normal': 3, 'uv': 2}); x0, x1, y0, y1 = p.cadre
@@ -686,7 +688,7 @@ class Brouillon:
                 for ext, trous in p.contours(~p.chaussee & m, 0.4, 6.0): SL.dalles(sol, Fe, [PLN.ponter(ext, trous)], oreilles)
             Fe.cote = None
         else:
-            sol_perce(sol, Fe.uv, [x0, x1], list(zip(bornes, bornes[1:])), eaux)
+            self.nappe(sol, [x0, x1], list(zip(bornes, bornes[1:])), eaux)
             for ext, trous in self.dalle: SL.dalles(sol, Fe, [PLN.ponter(ext, trous)], oreilles)
         if self.jeu == 'pierre':
             uv = Fe.uv(*next(((x, y) for x, y in ((p.X[i], p.Y[j]) for j in range(40, p.h, 37) for i in range(40, p.l, 37)) if p.lire(p.jouable & ~p.chaussee, x, y)), (x0 + 1, y0 + 1)))
@@ -697,8 +699,10 @@ class Brouillon:
         return sol
 
     # --------------------------------------------------------------- voirie : bordures, passages, axes
+    def hors_chaussee(self): return ~self.p.chaussee                             # T783 : un lieu au bord de l'eau en retire ce qui n'est pas du sol
+
     def voirie(self):
-        p = self.p; self.dalle = p.contours(~p.chaussee, 0.4, 6.0) if p.chaussee.any() else []; self.aretes, self.traits = [], []
+        p = self.p; self.dalle = p.contours(self.hors_chaussee(), 0.4, 6.0) if p.chaussee.any() else []; self.aretes, self.traits = [], []
         for ext, trous in self.dalle:
             for c in [ext, *trous]:
                 for a, b in zip(c, c[1:] + c[:1]):

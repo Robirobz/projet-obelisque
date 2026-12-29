@@ -9728,3 +9728,15 @@ B716 : avant `bourbon`, `esplanade` et `invalides`, il fallait pouvoir éteindre
 - `tools/lieux/commun/brouillon.py` : `dehors` plantait pour un lieu à `style.aire` sans `repere` (`self.porte` absent).
 - Trafic : lieu fermé, rien à la porte aujourd'hui. Ouvert : la porte 1 est celle du pont, les files IA (x = ±5) traversent l'aire piétonne et un joueur sur la chaussée se ferait renverser ; saut à y ≈ −302 (B1175). Lu dans le code.
 - Non vérifié : rien n'a été vu en jeu (lieu fermé), ni sur iPhone ; aucun essai de rendu ni vitest entier.
+
+## T783 : `bourbon`, étape 1, volumes, lumière et sol (29 déc.)
+
+Cotes et reste à faire : `docs/details-bourbon.md`, « Dessiné à l'étape 1 ».
+
+- **CI rouge de T715** (b42f7e4) : le brouillon fermait les rues au bord du cadre par des façades, même au-dessus du fleuve, donc dans `quai` et `champs`. Le fleuve compte maintenant comme bâti.
+- **Seine grise à l'ouest** : vue du quai, l'eau ajoutée était couverte par la calotte sud de `t38-sol-lointain` (−0,06 m), et son reflet butait sur une rive supposée droite à y = −344,94. Corriger le reflet seul ne changeait rien à l'image ; il fallait les deux.
+- **Appareil de la pierre** : `t111-quai` lit ses joints dans `aLocal`, que seul `fusion.ts` posait. `zones.ts` donne ce nom aux positions du paquet, le même tampon, donc aucun octet. Le lieu `quai` y gagne aussi ses joints : une vue regardée, pas de comparaison pixel à pixel. Le palais, essayé dans cette matière, prenait un air de mur de briques : `vcFlatP`.
+- **Bords de l'aire** : la règle `marche-mur-invisible` trouvait 306 cases d'arrêt sans dessin et `marche-poches` une poche de 19,3 m² au-dessus du port ; 0 et 0 après 11 boîtes ajustées.
+- **Mesuré** (`lieu.mjs`), avant puis après : 1 117 304 puis 902 916 octets ; 21 749 puis 12 273 triangles au pire ; 20 puis 19 appels ; textures 16,5 puis 16,1 Mio. Image entière, sept vues : appels 50, 39, 91, 28, 38, 44, 44 puis 50, 42, 82, 32, 42, 42, 42 ; triangles 67, 56, 186, 48, 53, 64, 64 k puis 63, 49, 182, 46, 50, 59, 59 k.
+- **Essais** : `t783-volumes.test.mjs` (5), dont 3 rougissent sur le paquet v2 ; un essai de plus dans `t782.test.ts`.
+- **Non vérifié** : iPhone, temps d'image, nuit et Noël avec le lieu ouvert, voitures du trafic sur le pont ouvert. Aucune suite de rendu, vitest entier non lancé.
