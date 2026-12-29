@@ -68,7 +68,7 @@ def script(p, x0, x1, z, h, texte, c, e=0.14, pente=0.12, accent=None):
 
     for i, q in enumerate(texte):
         for Q in SCRIPT[q][1]: trait(souple(Q) if len(Q) > 2 else Q)
-        if i == accent: trait([(0.22, 0.77), (0.38, 0.96)])
+        if i == accent: trait([(0.28, 0.9), (0.44, 1.02)])
         x += (SCRIPT[q][0] + 0.06) * kx
 
 
@@ -107,25 +107,25 @@ def images():
     r = {'stl101-teintes': t.fini()}
     # « Flan's » : blanc sur ocre (le store), blanc sur noir (la marquise)
     for nom, fond in (('stl101-store', OCRE), ('stl101-marquise', NOIR)):
-        p = Panneau(1.7, 0.5, 40, fond); script(p, 0.16, 1.5, 0.07, 0.36, "Flan's", BLANC, 0.15); r[nom] = p.fini()
+        p = Panneau(1.7, 0.5, 30, fond); script(p, 0.16, 1.5, 0.07, 0.36, "Flan's", BLANC, 0.15); r[nom] = p.fini()
     # « 5 CAUMARTIN » : une case blanche par lettre
-    p = Panneau(2.0, 0.6, 40, NOIR)
+    p = Panneau(2.0, 0.6, 30, NOIR)
     for x, z, q in [(0.91, 0.32, '5'), *((0.1 + 0.2 * k, 0.04, q) for k, q in enumerate('CAUMARTIN'))]:
         p.rect(x, z, x + 0.18, z + 0.24, BLANC); mot(p, x + (0.06 if q == 'I' else 0.03), x + (0.12 if q == 'I' else 0.15), z + 0.04, 0.16, q, NOIR, 0.2)
     r['stl101-caumartin'] = p.fini()
     # le néon orange, cursif, sur sa marquise de verre sombre
-    p = Panneau(2.2, 0.66, 32, (44, 40, 42)); script(p, 0.08, 2.08, 0.14, 0.4, '5 Caumartin', NEON, 0.13, 0.16)
+    p = Panneau(2.2, 0.66, 25, (44, 40, 42)); script(p, 0.08, 2.08, 0.14, 0.4, '5 Caumartin', NEON, 0.13, 0.16)
     r['stl101-neon'] = p.fini()
-    p = Panneau(2.7, 1.45, 24, BLANC); lisere(p, 0.12, 2.58, 0.13, 1.19, 'CINEMA', VIF, BLEU, 0.26, 0.17, 0.09); r['stl101-cinema'] = p.fini()
+    p = Panneau(2.7, 1.45, 23, BLANC); lisere(p, 0.12, 2.58, 0.13, 1.19, 'CINEMA', VIF, BLEU, 0.26, 0.17, 0.09); r['stl101-cinema'] = p.fini()
     # quatre affiches sans un mot : fonds sombres et colorés, cadres noirs
-    p = Panneau(4.3, 1.2, 12, NOIR)
+    p = Panneau(4.3, 1.2, 8, NOIR)
     for k, (fond, a, b) in enumerate((((44, 96, 124), (214, 150, 70), (200, 212, 214)), ((112, 36, 44), (226, 176, 60), (40, 26, 30)), ((28, 62, 52), (196, 84, 50), (216, 200, 160)), ((178, 104, 36), (60, 34, 70), (228, 196, 120)))):
         x = 0.1 + 1.06 * k; p.rect(x, 0.08, x + 0.9, 1.12, fond); p.d.ellipse([*p.P(x + 0.16, 0.92), *p.P(x + 0.72, 0.36)], fill=a); p.rect(x + 0.1, 0.18, x + 0.8, 0.28, b)
     r['stl101-affiches'] = p.fini()
-    # « frée » à même la pierre : la plaque a la teinte du bandeau de pierre qui l'entoure
-    p = Panneau(2.45, 1.05, 28, PIERRE); script(p, 0.2, 2.17, 0.29, 0.66, 'free', ORANGE, 0.2, 0.3, accent=2); r['stl101-free'] = p.fini()
+    # « frée » à même la pierre : la plaque est plus claire et moins rouge que la pierre, pour compenser le halo orange de la réduction
+    p = Panneau(2.6, 0.95, 28, (212, 204, 176)); script(p, 0.15, 2.45, 0.27, 0.6, 'free', (232, 74, 0), 0.2, 0.3, accent=2); r['stl101-free'] = p.fini()
     # l'affiche de la glace : un téléphone pliant ouvert (sa pliure) et un autre, plié, ses deux objectifs ; aucune marque
-    p = Panneau(2.6, 2.4, 10, (26, 30, 40))
+    p = Panneau(2.6, 2.4, 7, (26, 30, 40))
     p.d.polygon([p.P(*q) for q in ((0.25, 1.1), (0.95, 2.2), (1.85, 1.7), (1.15, 0.6))], fill=(70, 96, 134))
     p.d.polygon([p.P(*q) for q in ((0.4, 1.13), (0.99, 2.05), (1.7, 1.66), (1.11, 0.74))], fill=(150, 190, 214))
     p.d.line([p.P(0.69, 1.59), p.P(1.4, 1.2)], fill=(40, 56, 84), width=round(0.09 * p.k))
@@ -134,7 +134,7 @@ def images():
     p.rect(1.8, 2.08, 2.4, 2.28, (80, 140, 220))
     r['stl101-telephone'] = p.fini()
     # la vitre sombre de Flan's et ses mots collés de travers
-    p = Panneau(1.6, 1.4, 30, SOMBRE); penche(p, 0.66, 1.08, 1.0, 0.36, 9, "Flan's", True); penche(p, 0.94, 0.66, 1.0, 0.26, -8, 'Happy'); penche(p, 0.86, 0.36, 0.8, 0.26, -8, 'Hour')
+    p = Panneau(1.6, 1.4, 22, SOMBRE); penche(p, 0.66, 1.08, 1.0, 0.36, 9, "Flan's", True); penche(p, 0.94, 0.66, 1.0, 0.26, -8, 'Happy'); penche(p, 0.86, 0.36, 0.8, 0.26, -8, 'Hour')
     r['stl101-mots'] = p.fini()
     return r
 
@@ -159,7 +159,7 @@ def cinema_flans(F, s0, s1, H):
     q = BO.BOUTIQUES['flambelle']; pieces = BO.garnir(q)[3]; prof = BO.PROF[q['rang']]
     # Flan's : la salle sombre derrière la porte vitrée, puis la vitre à mots collés
     a, b = X(0.12), X(2.2)
-    creux(F, a, b, SLAB_H, 2.5, 0.6, CADRE, (54, 30, 24)); F.etaler(a, b, SLAB_H, prof, pieces, q['rang'], 0); F.verre(a, b, SLAB_H, 2.5, 0.0, False, prof)
+    creux(F, a, b, SLAB_H, 2.5, 0.6, CADRE, (54, 30, 24)); F.mur(a, b, SLAB_H, 2.5, -0.58, 'stl101-affiches', (0.0, 0.01), (0.0, 0.05)); F.etaler(a, b, SLAB_H, prof, pieces, q['rang'], 0); F.verre(a, b, SLAB_H, 2.5, 0.0, False, prof)
     F.mur(X(2.32), X(3.92), 0.8, 2.2, 0.03, 'stl101-mots'); P(F, X(2.32), X(3.92), 0.0, 0.8, 0.03, 'sombre'); P(F, X(2.32), X(3.92), 2.2, 2.5, 0.03, 'sombre')
     for x in (0.0, 1.09, 2.17, 3.89): P(F, X(x), X(x) + 0.16, 0.0, 2.5, 0.05)
     P(F, s0, X(4.1), 2.5, 3.6, 0.02)
@@ -188,15 +188,14 @@ def telephone(F, s0, s1, H):
     """La pierre claire au-dessus et son mot orange ; une grande glace à affiche, puis le bloc noir de l'entrée, plus haut."""
     X = lambda m: s0 + m * (s1 - s0) / 6.4
     a, m, b = X(0.3), X(3.3), X(6.1)
-    P(F, s0, a, 0.0, 3.35, 0.08, 'pierre'); P(F, a, m, 3.0, 3.35, 0.08, 'pierre')
-    P(F, a, m, 0.0, 3.0, 0.02)
-    F.mur(X(0.42), X(3.18), 0.3, 2.9, 0.03, 'stl101-telephone'); F.verre(X(0.42), X(3.18), 0.3, 2.9, 0.05, False)
+    P(F, s0, a, 0.0, 2.65, 0.08, 'pierre'); P(F, s0, m, 2.65, 3.0, 0.08, 'pierre')
+    P(F, a, m, 0.0, 2.65, 0.02)
+    F.mur(X(0.42), X(3.18), 0.3, 2.55, 0.03, 'stl101-telephone'); F.verre(X(0.42), X(3.18), 0.3, 2.55, 0.05, False)
     creux(F, m + 0.1, b - 0.1, SLAB_H, 2.5, 0.5, CADRE, (40, 34, 34)); F.verre(m + 0.1, b - 0.1, SLAB_H, 2.5, -0.06, False)
     for x in (m, (m + b) / 2 - 0.04): P(F, x, x + 0.1, 0.0, 2.5, 0.04)
     P(F, b - 0.1, s1, 0.0, 2.5, 0.04)
-    P(F, m, s1, 2.5, 3.35, 0.05, 'sombre')                                                # le bandeau mat
-    P(F, s0, X(3.5), 3.35, 4.45, 0.08, 'pierre'); P(F, X(5.95), s1, 3.35, 4.45, 0.08, 'pierre')
-    F.mur(X(3.5), X(5.95), 3.38, 4.43, 0.08, 'stl101-free'); P(F, X(3.5), X(5.95), 3.35, 3.38, 0.08, 'pierre'); P(F, X(3.5), X(5.95), 4.43, 4.45, 0.08, 'pierre')
+    P(F, m, s1, 2.5, 3.0, 0.05, 'sombre')                                                  # le bandeau mat
+    P(F, s0, s1, 3.0, 4.45, 0.07, 'pierre'); F.mur(X(3.35), X(5.95), 2.98, 3.93, 0.1, 'stl101-free')
 
 
 FACADES = {'flambelle': cinema_flans, 'libre': telephone}
