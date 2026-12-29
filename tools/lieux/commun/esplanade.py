@@ -88,8 +88,6 @@ class Esplanade(B.Brouillon):
         self.edifices = [(i, c, k) for i, (c, _) in enumerate(p.immeubles) for q, k in EDIFICES if dedans(c, *q)]
         if len(self.edifices) != len(EDIFICES): raise SystemExit('esplanade : édifices absents du relevé : %s' % [q for q, _ in EDIFICES if not any(dedans(c, *q) for _, c, _ in self.edifices)])
         p.exclus |= {i for i, *_ in self.edifices}; self.rangs = p.rangees()
-        # pas de boutiques : les fronts gardent un rez-de-chaussée civil jusqu'à l'étape des façades
-        self.st['sans_boutique'] = [[(r[0] + r[2]) / 2, (r[1] + r[3]) / 2] for r in self.rangs]
         self.Q, self.nu = (ReliefRenvoi(self.O, TON, FC.RENVOI, 0.4) for _ in range(2))
 
     @staticmethod
