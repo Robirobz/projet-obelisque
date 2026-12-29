@@ -142,18 +142,18 @@ export const APRES: readonly { releve: number; calin: number; phrase: number }[]
   // gardienne
   { releve: G.EPOUSSETE, calin: G.REPOS, phrase: -1 },
   // cycliste
-  { releve: G.EPOUSSETE, calin: G.REPOS, phrase: -1 },
+  { releve: G.SONNE, calin: G.RAIDE, phrase: -1 },
   // dame du banc
   { releve: G.EPOUSSETE, calin: G.REPOS, phrase: -1 },
   // bouquiniste
   { releve: G.EPOUSSETE, calin: G.REPOS, phrase: -1 },
   // agent
-  { releve: G.EPOUSSETE, calin: G.REPOS, phrase: -1 },
+  { releve: G.PROCES, calin: G.STOP, phrase: P.CIRCULEZ },
   // influenceur
-  { releve: G.EPOUSSETE, calin: G.REPOS, phrase: -1 },
+  { releve: G.ECRAN, calin: G.RESTEZ, phrase: P.RESTEZ },
   // chaisière
   { releve: G.EPOUSSETE, calin: G.REPOS, phrase: -1 },
   // dame aux pigeons
-  { releve: G.EPOUSSETE, calin: G.REPOS, phrase: -1 },
+  { releve: G.COMPTE_VOL, calin: G.SEME, phrase: P.GERARD },
 ];
 export const APRES_ORDINAIRE = { releve: G.EPOUSSETE, calin: G.REPOS, phrase: -1 };

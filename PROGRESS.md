@@ -9943,3 +9943,11 @@ Reproduit : voiture prise, emmenée, abandonnée hors de vue et rentrée, la pla
 - Piste cyclable : un potelet du décor est posé dessus (-23,63 ; -22,57), la ligne de roulage passe à y = -21,9. La piste croise des voies de voitures vers x = -30 : le cycliste n'a pas été essayé dans la circulation.
 - Essais adaptés à une table de quatorze : `caracteres*` et `caractere-taxi-place` se réduisent aux six de la place quand ils suivent un rang.
 - Non fait : aucun essai de rendu (dessin de l'assise non vu), rien d'essayé sur iPhone.
+
+## T866a, T869a, T870a, T872a : conduite du cycliste, de l'agent, de l'influenceur et de la dame aux pigeons, 29 décembre
+
+- `shared/comportements/caracteres/{cycliste,agent,influenceur,pigeons}.ts`, leurs lignes `APRES`, cycliste et influenceur itinérants, `tous` (les promeneurs) passé aux conduites. Détail des scènes : `docs/domaines/comportements.md`, « Caractères ».
+- Cycliste, 240 s par graine (77, 3, 1234) avec la vraie circulation : 19, 19, 18 demi-tours tous aux bouts, 1, 1, 3 arrêts, auto la plus proche 9,4, 9,4, 10,8 m, immobile 1,7 s au plus. Piste entière vers l'ouest (x = -50), graine 77 : auto à 2,5 m et borne à 0,36 m, l'essai rougit.
+- Agent pendant sa contravention, avec la circulation : auto la plus proche à 5,7 m.
+- Essais `caractere-{cycliste,agent,influenceur,pigeons}.test.ts` ; les protections principales retirées une à une les font rougir.
+- Non fait : essais de rendu, vitest entier, iPhone, dessin des quatre.
