@@ -9720,6 +9720,31 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - L'essai juge désormais la course médiane de neuf avec les mêmes limites, et la pire avec un plafond nouveau, plus large qu'une course isolée (1 / 3 / 1 m ; 3 / 10 / 4 m). Sans prolongement des états ou sans lissage, les deux cas échouent. Aucun code du jeu changé.
 - Pilotes, 24 grilles, piste de main → T702 (simulation) : passages dans les larges 5,13 → 4,88, en tout 34,3 → 35,1, chocs > 3 m/s 4,96 → 3,67, > 8 m/s 0,88 → 0,58, coups de barrière 5,96 → 3,54, marge d'asphalte 0,68 → 0,67 m (s = 787), personne coincé.
 
+## T781 : temps d'image avant et après la PR #354 (29 déc. 2026), à titre indicatif
+
+**Rendu logiciel (SwiftShader) sur un ordinateur à 4 cœurs : coût relatif seulement, pas la cadence d'un téléphone.** A = 88bf3021, B = 5a816081. Outil : `client/test/ab-zones.mjs` (neuf), 844 × 390, finesse 1, sans paquets photo ni personnes, 16 paires, médiane des rapports B/A, deux passes, `flock` de mesure. Bruit : B contre B -2,5 et -0,7 % ; témoins de la place +1,1 à +2,4 % ; quartiles des paires larges (environ -5 à +12 %). Une image coûte 150 à 260 ms.
+
+| Vue (x, y, cap) | B/A passe 1 | B/A passe 2 | appels A > B | triangles A > B |
+|---|---|---|---|---|
+| Étoile (-2036 ; 33 ; 350) | +5,7 % | +3,7 % | 39-40 > 39 | 66 000 > 78 100 |
+| Étoile (-2100 ; 88 ; 75) | +1,4 % | +2,4 % | 31-32 > 34 | 63 900 > 77 700 |
+| Étoile (-2193 ; -62 ; 224), faussée | +5,7 % | +3,6 % | 40 > 26 | 86 900 > 70 000 |
+| Étoile (-2240 ; -3,5 ; 180) | **+7,2 %** | **+6,3 %** | 24 > 25 | 54 900 > 68 700 |
+| Rond-Point vers l'est (-700 ; -3 ; 0) | -1,1 % | -1,0 % | 117 > 117 | 253 400 > 253 000 |
+| Rond-Point vers l'ouest (-800 ; -3 ; 180) | +3,5 % | +1,6 % | 61 > 61 | 106 900 > 108 300 |
+| Grand Palais de face (-678 ; -80 ; 307) | +2,6 % | +5,9 % | 56 > 60 | 113 700 > 115 600 |
+| Grand Palais de biais (-690 ; -90 ; 340) | +1,6 % | +3,7 % | 77 > 80 | 159 200 > 161 200 |
+| La Fayette (436 ; 1152 ; 47) | +1,5 % | -1,6 % | 53 > 53 | 84 600 > 88 100 |
+| La Fayette (470 ; 1190 ; 227) | +1,6 % | -2,0 % | 74 > 74 | 113 000 > 115 900 |
+| Témoin place, œil île | +1,5 % | +2,1 % | 97 > 97 | 230 100 > 230 100 |
+| Témoin place, départ | +1,1 % | +2,4 % | 116 > 116 | 203 900 > 203 900 |
+
+- **Verdict** : rien à faire au Rond-Point, au Grand Palais et rue La Fayette. À l'Étoile, une vue dépasse la règle des 5 % sur les deux passes (vers l'ouest, environ +5 % une fois le témoin ôté) : à accepter ou à compenser, au propriétaire de dire.
+- **Ce qui coûte, sur cette vue** (B avec le maillage masqué contre B) : tous les platanes +5,5 puis +4,7 % (quartiles 0 à 12 puis 1 à 8, 11 000 triangles, 3 appels) ; `etoile-pierre`, 9 909 triangles, -1,3 % : rien de mesurable. Les murs n'ont pas été isolés. Économie nommée : B1175 (arbres lointains de l'anneau allégés). Pas de seconde économie chiffrée.
+- **La vue (-2193 ; -62)** n'est pas comparable : avant, une voiture garée est entre la caméra et le joueur, après non.
+- **Écartée** : le Grand Palais vu avec `champs` seul chargé (sans `rondpoint`, pose que le jeu ne montre pas ainsi) donnait +16,5 et +11,6 % ; le sol y manquait avant et s'y dessine après.
+- Page : `index.html` 4 589 827 > 4 589 902 octets. Planches A/B (dossier de session) : `planches/T781/`.
+- **Non fait** : iPhone, nuit, voiture, paquets photo et personnes, autres poses ; aucun autre essai de rendu.
 ## T777 : l'intérieur partagé des vêtements (29 déc.)
 
 - Fichiers : `tools/lieux/commun/metier_vetements.py`, `client/public/zones/metier-vetements-v1.txt`, une ligne dans `metiers.json` et `shared/lieux/metiers.ts`. Aucun outil partagé touché ; paquets de la boulangerie et du restaurant inchangés. Aucune adresse, donc aucune image de devanture simple à refaire.
@@ -9771,6 +9796,25 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - T865 : le brouillon de `capucines` fermait la rue de Marivaux par deux pans au bord du cadre ; ôtés, remplacés par le front est de la rue. `t715-murs` : 135 points puis 0, sans exception ajoutée. Reste B1248.
 - T866 : commerces numéro par numéro ; plusieurs connus du seul OpenStreetMap, à confirmer.
 - Non vérifié : iPhone, temps d'image, les deux lieux ensemble.
+## T855 — Le théâtre Marigny entier vu du Rond-Point (29 déc.)
+
+- **Cause prouvée** en comptant les murs autour du théâtre avant et après `CA.retirer`, par secteur de 30° : à 120°, 150° et 180°, 283, 186 et 185 m² avant, 4, 0 et 4 après ; 128 triangles sur 605 ôtés par `champs/caches.txt`. L'image `repli-volumes` de `rondpoint`, prise dans le paquet, avait le même trou.
+- **`caches.py`** : `vus_de` (yeux et murs des voisins), contre-épreuve depuis leurs aires, son seuil en pixels, `fines`. Les murs des voisins comptent : sans eux 372 triangles ôtés se voyaient de `rondpoint`, dont ceux de la cour du Grand Palais que ses immeubles cachent.
+- **Écarté** : `SEUIL` seul. 3 547 triangles ôtés dans `champs`, mais un quadrige y perdait des faces (essai T562) ; d'où `fines`. Écarté aussi : trier `repli-volumes` (6 triangles sur 4 510) ; des poses de plus dans les jardins du nord (+9 416 octets, au-dessus du plafond).
+- **Relevé qui se trompe sur ce qui s'efface** : `champs-palais-ouest` (portée 130 m) cachait le mur nu qu'on voit au-delà ; il est `creux`.
+- **Contre-épreuve à part** (40 000 caméras par aire, autre graine, avant la dernière retouche `tenus`) : des faces perdues depuis les anciens paquets, 6 passent 20 pixels depuis `champs`, 7 depuis `rondpoint` ; pour `rondpoint` 30 et 2 depuis `elysees`. Celles détaillées sont des pieds de mur sous 50 cm (une de 72 cm) et deux faces du Grand Palais à 450 m ; la flèche du théâtre, redessinée à quatre pans, y compte aussi.
+- **Mesures** : `champs` 2 069 144 → 2 071 068 octets, 60 308 → 60 033 triangles au pire ; `rondpoint` 2 090 232 → 2 093 908 octets, 59 755 → 59 912.
+- **Non lancé** : essais de rendu, vitest entier. Non vérifié : iPhone, temps d'image.
+## T854 : la place Diaghilev dégagée du pan de `loin-fayette-volumes` (29 déc.)
+
+- Cause : `voisin.py` copie cuite la façade inventée au bout de `fayette` ; elle passe sur la place Diaghilev, dessinée depuis par `garnier`. `garnier.remplace` ne la nommait pas.
+- Remède : `Limite.rendre` (`limite.py`) range à la fin des indices les 828 triangles du côté de `garnier`, clé `garnier/voisin` ; `zones.ts` recoupe les lieux montrés à chaque ouverture ou fermeture (`boutsCaches`, noms des lieux montrés). Rien à la porte, aucun appel, aucun maillage de plus.
+- Mesuré, mêmes vues à la caméra de jeu, `opera` et `garnier` montrés, avant puis après : (428 ; 1076) cap -45, 49 appels puis 49, 110 250 triangles puis 109 462 ; autres vues, appels égaux et 788 triangles de moins. Les triangles dessinés de la maille passent de 6 986 à 6 158.
+- Paquet `opera` v15 : 1 772 884 octets (v14 : 1 772 764) ; un seul maillage diffère du v14, par l'ordre de ses indices.
+- Pas rebâti du relevé : essayé, la vue suivait aussi `fayette` v17 (B1260). Le v14 est réécrit par `annexe.lire`, `Limite.rendre`, `annexe.ecrire`.
+- Piège de photo : `lieu.mjs garnier --vue` saute de la porte au point demandé et photographie 20 images plus tard ; à la place Diaghilev, `garnier` n'était pas montré et le défaut non plus. Ouvrir la page avec le lieu retenu (`obelisque.lieu`) dans la place, puis attendre `garnier` et `opera` montrés.
+- Essai `t854-diaghilev` : rouge sans la recoupe de `zones.ts` (deux cas sur trois). `t715-murs` : `opera > garnier` de 221 points à 0.
+- Non fait : essais de rendu, vitest entier, temps d'image, iPhone.
 ## T850 : corrections des intérieurs partagés après la relecture à froid (29 déc.)
 
 - **Sonde** (`tools/lieux/commun/banc_metier.py --sonde`) : intersection arête contre triangle entre pièces proches, puis un pas de 2 mm de côté et 1 cm en hauteur dans six directions ; si aucun ne les sépare, elles se traversent. Une base sous un dessus de 6 mm à 5 cm est un pied enfoncé (la montre, toute dans son socle, ne croisait rien). Le dossier est lu dans la géométrie (le cinquième le plus haut du siège), pas dans l'angle.
