@@ -32,8 +32,9 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T788 | Raccord 1, place et `bourbon` : ouvert et relu ; corrections faites (caméra aux grilles, bassin, haie ouest), paquet v10 | review | builder-visual | Reste : `esplanade`, `invalides`. iPhone et rendu non vérifiés. `docs/lieux/bourbon.md` |
 | T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | |
 | T856–T860, T865–T872 | **Treize piétons mémorables** (propriétaire, 29 déc.) ; état, ordre, réserves : `docs/personnages-memorables.md` | doing | | |
-| T856–T860 | **Cinq piétons mémorables** (propriétaire, 29 déc. : « Lance les cinq ») ; état, ordre, réserve B1228–B1239 : `docs/personnages-memorables.md` | doing | | |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
+| T900 | **Rue Tronchet en haute définition** (propriétaire, 29 déc.), lot 1 : Café Madeleine, Michel Croizel, Saint Jamais | review | builder-devanture | `tronchet` v26. Non faits : tests de rendu, temps d'image, iPhone. `devantures-hd.md`, « Rue Tronchet » |
+| T901 | Rue Tronchet HD, lot 2 : Centrale d'Optique, Pierre Cuvex, Caramel | doing | builder-devanture | Après T900. Réserve B1324–B1327 ; puis lots suivants par trois |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
@@ -42,8 +43,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
-| B1230 | Sonde des intérieurs partagés, suites de la relecture | review | builder-interieur | Fusionné. Texte entier : `PLAN-archive.md` |
-| B1231 | Poses intérieures de `vignon` et `amsterdam` | review | builder-devanture | Fusionné (v18, v17) ; iPhone non vérifié. Texte entier : `PLAN-archive.md` |
 
 ## Rues en cours
 
@@ -52,7 +51,7 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 | Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
 |---|---|---|---|---|
 | rue:arts (quai François-Mitterrand, pont des Arts) | `claude/brave-brown-jrwdkw` | en jeu (v7) | `galerie` → `arts` (1110,5 ; -145,7) n (0,994 ; 0,11), voitures ; `arts` → `pontneuf` (1500 ; -63,6) n (0,967 ; 0,254) | `galerie`, `louvre` |
-| rue:colonnade (Colonnade, place du Louvre) | `claude/brave-brown-jrwdkw` | relevé et brouillon, hors jeu | `carree` → `colonnade` (1464,6 ; 53,19) n (0,99305 ; 0,11771), à pied ; `colonnade`, sud vers `pontneuf` (1549,1 ; -36,4) n (0,118 ; -0,993) | `carree` |
+| rue:colonnade (Colonnade, place du Louvre) | `claude/brave-brown-jrwdkw` | en jeu (v9) | `carree` → `colonnade` (1464,6 ; 53,19) n (0,99305 ; 0,11771), à pied ; `colonnade`, sud vers `pontneuf` (1549,1 ; -36,4) n (0,118 ; -0,993) | `carree` |
 | rue:pontneuf (quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine) | `claude/brave-brown-jrwdkw` | relevé et brouillon, hors jeu | `pontneuf` → `orfevres` (1850 ; -271) n (0,886 ; -0,463) |  |
 | rue:orfevres (quai des Orfèvres, Palais, Sainte-Chapelle) | `claude/brave-brown-jrwdkw` | relevé et brouillon, hors jeu | `orfevres` → `notredame` à aligner (2270 ; -360,4 d'un côté, 2262 ; -360,2 de l'autre) |  |
 | rue:notredame (parvis et cathédrale) | `claude/brave-brown-jrwdkw` | relevé et brouillon, hors jeu | `orfevres` → `notredame` : voir `rue:orfevres` |  |
@@ -335,7 +334,8 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1296 | (T824) neighbouring river sheets overlap, banks differ: flicker? | todo |
 | B1300 | (T823) `carree`: black sliver above the right side of the east passage, seen from the court (older than T823) | todo |
 | B1294 | (T823) `colonnade`: the car-park ramp in the square and its black railing (1.3 m) are not drawn | todo |
-| B1227 | (T823) `colonnade`: isolated bright, red or cyan pixels on façades at 2x, already in v3 (15 and 39 pixels in two views, 12 and 1 in v4); not cracks (a backing wall changed nothing), cause not found | todo |
+| B1227 | (T823) `colonnade`: isolated bright, red or cyan pixels on façades at 2x, cause not found (full text: `PLAN-archive.md`) | todo |
 | B1288 | (T826) `caches.py`: relever un modèle ajouré | todo |
+| B1320 | (T900) HD floors at z 0.10 can mix with the street ground, fascias under awnings mirror the sky: `tronchet` fixed, other HD addresses to check (full text: `PLAN-archive.md`) | todo |
 | B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
 | B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |

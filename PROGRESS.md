@@ -10367,3 +10367,12 @@ Essais : `client/test/t788-traversee.test.mjs` (échoue avec le paquet v7 pour l
 - **Catalogue** : `arts` était déjà au catalogue, sur la carte (deux noms) et au niveau 16. Ajouté : liste des lieux ouverts de `zones.md`, `README.md` (36 lieux en jeu : 48 fiches moins les 12 de `HORS_JEU`), ligne `rue:arts` de « Rues en cours », `docs/lieux/arts.md`.
 - **À accorder avec `pontneuf`** : sa fiche garde la porte provisoire (1500 ; -63), normale (0,968 ; 0,25) ; `arts` a tranché (1500 ; -63,6), normale (0,967 ; 0,254).
 - Non vérifié : iPhone, temps d'image, nuit, neige, jeu en ligne ; aucune suite de rendu, pas de vitest entier.
+## T900 : rue Tronchet en HD, Café Madeleine, Michel Croizel, Saint Jamais (29 déc.)
+
+- `tools/lieux/tronchet/pres.py` : trois recettes, aides communes prêtes pour T901. Le relevé et la fiche mettent les trois à l'ouest (le brief disait est) ; largeurs de la devanture simple, 12, 8,8 et 9 m.
+- 5 963, 5 502 et 5 713 triangles ; 134 628, 64 580 et 64 420 octets. Lieu v26 : 55 521 triangles au pire (55 813 en v25), 39 appels, 23,8 Mio, 1 823 768 octets.
+- Outils : champ `devant` d'une adresse (`pres_paquets.py`, terrasse du café) ; densité arrondie qui débordait d'un texel (`simple_pres.py`).
+- Corrigé sur photos : dalles de la rue mêlées au parquet (sol à +12 mm, meubles avec lui), bandeau violet ou bleu sous le store (bois mat, par une couleur : une matière de plus décalait l'atlas), jour de ciel au-dessus du plafond du café, ourlet coupé sous le nom, deux affiches « CARTE », dessous de store.
+- Faux ami : après `__game.shot`, la boucle s'arrête et l'échange simple / HD ne se fait plus ; appeler `imageDesZones` avant la photo, sinon les deux images sont les mêmes.
+- Sonde `--adresse` : rien aux trois. Essai `t900` : rouge avec le catalogue d'avant.
+- Non faits : tests de rendu, temps d'image, ΔE simple / HD, vitest entier (GitHub), iPhone.
