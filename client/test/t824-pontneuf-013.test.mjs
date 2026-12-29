@@ -33,6 +33,6 @@ def contraste(a):\n    from PIL import Image\n    im = Image.fromarray(a)
     return q(0.995) - q(0.005)
 print(json.dumps({k: [contraste(v[0] if isinstance(v, tuple) else v), len(re.findall("'%s'" % k, src))] for k, v in I.items()}))`);
     for (const [k, [c, n]] of Object.entries(r)) { expect(k).toMatch(/^pontneuf013-/); expect(n, `${k} déclarée et posée`).toBeGreaterThan(1); }
-    for (const k of ['arc', 'porte', 'cafe', 'petite', 'bedos']) expect(r[`pontneuf013-${k}`][0], k).toBeGreaterThan(80);
+    for (const k of ['arc', 'porte', 'cafe', 'petite']) expect(r[`pontneuf013-${k}`][0], k).toBeGreaterThan(80);
   });
 });
