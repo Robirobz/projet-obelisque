@@ -135,7 +135,7 @@ describe.skipIf(!outils)('l\'outil entier, sur une copie du dépôt et des bouti
     };
     return C;
   }
-  const mie = C => C.changer(BO, /'c-mie': \([^)]*\)/, "'c-mie': (90, 60, 40)");
+  const mie = C => C.changer(BO, /'c-mie': \((\d+)/, (_, n) => `'c-mie': (${255 - n}`);
 
   it('métier en nouvelle version et recette retouchée : la marquée reste à l\'octet près, jusqu\'à l\'ordre nommé ; altérée ou effacée, tout s\'arrête', () => {
     const C = copie('fige'), f = C.paquet('temoin'), avant = fs.readFileSync(f);

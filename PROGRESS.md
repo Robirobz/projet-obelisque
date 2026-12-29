@@ -9082,6 +9082,8 @@ Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.
 - **`PRES.PEINE` 10 → 20 s** : simulation de `seconde()` avec le vrai minimum (0,75) : creux de 11 s au plus de 26 à 49 images par seconde, constantes ou à ± 5 % (départ un cran au-dessus, photos en place). Vers 24, ou si alléger relève la cadence de 5 %, un creux peut dépasser 20 s.
 - **« à refaire » après une marque** : `tournee.etat` ne compte plus l'empreinte que la construction note elle-même dans la fiche.
 - Chaque correction ôtée une à une (moteur, 10 s, versions, métier en ligne, empreinte) : au moins un essai tombe à chaque fois.
+- Exemple du propriétaire joué en entier sur une copie : Paulo du Havre à part et retouché, lieu rebâti, métier en v2 (refusé tant que `amsterdam` et `malesherbes` n'ont pas changé de version, les deux nommées), tous les essais verts, paquet à part identique à l'octet. Puis les trois boulangeries à part à la fois : verts aussi, les essais du métier passés. `t745` suit la même règle (`client/test/apart-essai.mjs`).
+- Rebâtir plusieurs lieux à la fois après un métier en v2 dit encore « à refaire » (des paquets sont apparus pendant ce temps) : prudence voulue de T717, `--tours` la lève.
 - Limite : une adresse en ligne dont la recette change sans nouvelle version est toujours réécrite sous le même nom, sans un mot.
 ## T742 : Paulo du boulevard Malesherbes en haute définition (29 déc., builder-devanture)
 
