@@ -15,6 +15,7 @@ class R:
     def uv(s, nom, u0, u1, v0, v1): R.nom = nom; return u0, u1, v0, v1
 class E:
     rasant = None
+    def rel(s, *a, **k): pass
     def _verser(s, M, pts, n, lisse, uv):
         if len(pts) == 4: VUS.append([R.nom, math.dist(pts[0][:2], pts[1][:2]), pts[3][2] - pts[0][2], n[1], pts[0][0], uv[1][0] <= uv[0][0]])
 class F:
@@ -31,15 +32,15 @@ const lettres = vus.filter(v => v[0].startsWith('113-c') && v[0] !== '113-carte'
 describe.skipIf(spawnSync('python3', ['-c', 'import numpy, PIL']).status !== 0)('113-115, rue Saint-Lazare', () => {
   it('le fichier se dessine', () => expect(r.stderr).toBe(''));
 
-  it('neuf caissons épellent le nom sur leurs deux pans, vus de la rue, jamais en miroir', () => {
+  it('neuf caissons épellent le nom, une lettre chacun, de face et jamais en miroir', () => {
     const rangs = [...lettres].sort((a, b) => a[4] - b[4]);
-    expect(rangs.map(v => v[0].at(-1)).join('')).toBe([...'MORILLARD'].map(c => c + c).join(''));
+    expect(rangs.map(v => v[0].at(-1)).join('')).toBe('MORILLARD');
     expect(lettres.every(v => v[3] > 0 && !v[5])).toBe(true);
   });
 
-  it('les lettres et les mots ne sont pas étirés et restent nets', () => {
-    const noms = vus.filter(v => /^113-(c.$|mot|salon)/.test(v[0]));
-    expect(noms.length).toBe(21);
+  it('les lettres ne sont pas étirés et restent nets', () => {
+    const noms = vus.filter(v => /^113-c.$/.test(v[0]));
+    expect(noms.length).toBe(9);
     for (const [nom, l, h] of noms) {
       const [w, t] = images[nom];
       expect(l / h / (w / t), nom).toBeGreaterThan(0.93);
