@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 8,
+  "version": 9,
   "constructeur": "colonnade",
   "releve": {
    "bbox": [
@@ -18,6 +18,10 @@
    "opencities": true
   },
   "style": {
+   "barriere": [
+    -2.3,
+    2.3
+   ],
    "genre": "rue",
    "gorge": 3.0,
    "hauteur": 20.0,
@@ -65,13 +69,13 @@
    "portee": 75.0,
    "aire": [
     [
-     -67.0,
-     7.2,
+     -79.5,
+     7.11,
      -58.0,
-     11.2
+     11.31
     ],
     [
-     -59.0,
+     -61.3,
      5.6,
      -31.0,
      14.0
@@ -253,7 +257,7 @@
    ],
    "sans_fermeture": [
     [
-     -68.0,
+     -91.0,
      -88.4,
      -34.0,
      107.9
@@ -284,5 +288,5 @@
    "mats": []
   }
  },
- "sha256": "3aaa6cfc2a051c11a93cbe1a2e089f322c2c98fc2bafbd909290a09c8846a69f"
+ "sha256": "841f70014c009c77e08890b158aab6c59743d192d36fc8edcf52dfcb5ba22ce4"
 }

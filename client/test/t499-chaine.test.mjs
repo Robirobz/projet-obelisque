@@ -21,6 +21,8 @@ import { aller, B, dessine, DT, E, jardin, paquetDe, pas, rang, rester, souffler
 const CHAINE = ['tuileries', 'carrousel', 'louvre', 'carree'], [T, C, L, K] = CHAINE.map(rang);
 // l'axe : grande allée, tour du bassin rond, rampe de la terrasse, sous l’arc, tour du rond-point, au sud de la pyramide, passage de l'Horloge, cour
 const TRAJET = [[560, 0], [620, 0], [642, 26], [690, 26], [706, 0], [778, 0], [800, 0], [930, 0.8], [975, 0.8], [1008, 3], [1016, -20], [1072, -20], [1100, 0], [1140, -10], [1160, -31.6], [1205, -31], [1250, -8], [1296, 33.2], [1322, 36.3], [1345, 39], [1385, 58]];
+// T823 : `colonnade`, voisine de carrefour de la cour, s'ouvre avec elle derrière la voûte de l'est : hors du trajet, elle ne compte pas ici
+const deLaChaine = () => vues().filter(n => n !== 'colonnade');
 /** À chaque image, une seule vue de chaque chose, la vraie zone ou son image : ce qui manque ou se double, à l'aller et au retour. */
 async function doublons(s) {
   const faux = new Set(); let vu = 0;
@@ -38,8 +40,8 @@ async function doublons(s) {
 }
 
 describe('du jardin à la cour Carrée', () => {
-  for (const [nom, v] of [['en marchant', DEFAULT_WALKER.speed], ['en sprint', SPRINT.v]]) it(`${nom}, aller et retour : jamais arrêté, jamais déplacé, deux lieux dessinés au plus, rien ne part en vue`, async () => {
-    const s = await jardin(), rangs = new Set(); let max = 0; B.retraits = []; B.voir = () => { rangs.add(B.ici); max = Math.max(max, vues().length); };
+  for (const [nom, v] of [['en marchant', DEFAULT_WALKER.speed], ['en sprint', SPRINT.v]]) it(`${nom}, aller et retour : jamais arrêté, jamais déplacé, deux lieux de la chaîne dessinés au plus, rien ne part en vue`, async () => {
+    const s = await jardin(), rangs = new Set(); let max = 0; B.retraits = []; B.voir = () => { rangs.add(B.ici); max = Math.max(max, deLaChaine().length); };
     for (const P of [TRAJET, [...TRAJET].reverse()]) { rangs.clear(); const r = await aller(s, P, v); expect(r.saut).toBeLessThan(v * DT * 1.05 + 0.01); expect(r.retenu, r.ou).toBeLessThan(5); expect([...rangs].sort((a, b) => a - b)).toEqual([T, C, L, K].sort((a, b) => a - b)); }
     expect(max).toBe(2); expect(B.retraits).toEqual([]);
   }, 60000);
@@ -60,7 +62,7 @@ describe('du jardin à la cour Carrée', () => {
     const s = await jardin(); let k = 0;
     for (const [fin, a, b, deux] of [[1, [598, 0], [582, 0], ['tuileries', 'carrousel']], [10, [1008, 3], [992, 3], ['carrousel', 'louvre']], [15, [1326, 36.8], [1314, 35.4], ['louvre', 'carree']]]) {
       await aller(s, [...TRAJET.slice(k, fin).filter(p => p[0] < a[0] - 12), b, a], 9); k = fin; await rester(s, 2);
-      let n = 0; const etats = () => deux.map(z => E(rang(z)).etat).join(); B.voir = () => { if (vues().join() !== deux.join() || /repos|charge|chantier/.test(etats())) n++; };
+      let n = 0; const etats = () => deux.map(z => E(rang(z)).etat).join(); B.voir = () => { if (deLaChaine().join() !== deux.join() || /repos|charge|chantier/.test(etats())) n++; };
       for (let i = 0; i < 3; i++) await aller(s, [b, a], 7); B.voir = null; expect(n, deux.join()).toBe(0);
     }
   }, 60000);
