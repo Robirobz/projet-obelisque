@@ -23,9 +23,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T785 | **`esplanade`** | review | builder-visual | 1-3 (`docs/details-esplanade.md`) |
-| T787 | **`invalides`** | review | builder-visual | 1, 2 (`docs/details-invalides.md`) |
-| T783 | **`bourbon`** | review | builder-visual | 1-4 (`docs/details-bourbon.md`) |
+| T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | |
 | T856–T860 | **Cinq piétons mémorables** (propriétaire, 29 déc. : « Lance les cinq ») ; état, ordre, réserve B1228–B1239 : `docs/personnages-memorables.md` | doing | | |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
@@ -40,14 +38,13 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T703 | Grand Palais: west façade (`champs-reste.md`) | review | builder-visual | `champs` v13: real composition in relief at the north-west corner (the only part seen, from the `rondpoint` gardens), flat for the court and Palais d'Antin. +25,076 bytes, worst triangles unchanged (60,308), 40 calls (cap). T701b: the same relief is in the `rondpoint` far view (v15), no jump at the gate. Not verified: iPhone, frame time, night |
 | T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite, dans l'ordre : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
-| T777 | Intérieur partagé : vêtements | review | builder-interieur | Métier `vetements` prêt, sans adresse (environ 100 boutiques) : 50 pièces, cinq panneaux de mur au choix, mur, sol et meubles au choix ; démonstrations tailleur (4,5 m) et décontracté-enfant (11 m, 4 481 triangles dedans sur 4 500). Vu au banc en huit tours. Reste : façade au soleil et boutique à part jamais photographiées ; rien sur iPhone. `devantures-hd.md`, « Les vêtements ». B1167, B1168 non utilisés |
-| T778 | Intérieur partagé : café, salon de thé | review | builder-interieur | Environ 65 boutiques. `metier_cafe.py` : 38 pièces, trois genres (zinc, coffee shop, salon de thé), mur du fond au choix. Paquet 390 428 octets, atlas 2,19 Mio ; bancs 4 675 et 4 966 triangles. Aucune adresse, rien vu au soleil ni sur iPhone ; aucun essai de rendu. B1169, B1170 non utilisés |
-| T840 | Intérieur partagé : chaussures | doing | builder-interieur | Métier `chaussures`, environ 30 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
-| T841 | Intérieur partagé : opticien | doing | builder-interieur | Métier `opticien`, environ 30 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
-| T842 | Intérieur partagé : hall d'hôtel | doing | builder-interieur | Métier `hotel`, environ 40 adresses, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
-| T843 | Intérieur partagé : épicerie, primeur, bio | doing | builder-interieur | Métier `epicerie`, environ 25 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
-| T844 | Intérieur partagé : pharmacie | doing | builder-interieur | Métier `pharmacie`, environ 15 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
-| T845 | Intérieur partagé : chocolatier | doing | builder-interieur | Métier `chocolatier`, environ 15 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
+| T840 | Intérieur partagé : chaussures | review | builder-interieur | Métier `chaussures`, 56 pièces, seize modèles à vraie ouverture, semelle, talon, lacets ou bride ; deux ambiances (bottier, baskets). Au plus 4 482 triangles dedans (démonstrations de 4,5 et 11 m), 2,56 Mio, 236 440 octets. Vu au banc, à l'ombre seulement. `devantures-hd.md`, « Les chaussures ». |
+| T841 | Intérieur partagé : opticien | review | builder-interieur | Métier `opticien`, 57 pièces, deux styles (opticien clair rétroéclairé, lunetier en noyer et bleu canard). 4 483 triangles dedans au plus (démonstrations de 4,6 et 10,6 m), 2,43 Mio, 245 008 octets. Vu au banc, à l'ombre seulement. `devantures-hd.md`, « Opticiens ». |
+| T842 | Intérieur partagé : hall d'hôtel | review | builder-interieur | Métier `hotel`, 32 pièces, deux styles (palace au grand escalier, hôtel de charme à l'ascenseur de laiton). 4 410 triangles dedans au plus (démonstrations de 4,8 et 10,8 m), 2,43 Mio, 273 924 octets. Vu au banc, à l'ombre seulement. `devantures-hd.md`, « Les halls d'hôtel ». |
+| T843 | Intérieur partagé : épicerie, primeur, bio | review | builder-interieur | Métier `epicerie` prêt, sans adresse (environ 25 boutiques) : 37 pièces dont quinze cageots de fruits et légumes, trois morceaux de mur peint ; démonstrations primeur (4,7 m, 4 498 triangles dedans sur 4 500) et épicerie fine (10,6 m, 4 484). Vu au banc, pièces vues de près ; sonde T850 sans défaut. Reste : façade au soleil jamais photographiée, rien sur iPhone. `devantures-hd.md`, « L'épicerie, le primeur et le bio ». |
+| T844 | Intérieur partagé : pharmacie | review | builder-interieur | Métier `pharmacie`, sans adresse : officine moderne blanche et verte, vieille officine à boiseries. 41 pièces, 12 travées de mur au choix. Bornes tenues : 4 841 triangles au plus (11 m), 3,53 Mio. Vu au banc, jamais dans une rue ni sur iPhone. Usage : `devantures-hd.md`, « La pharmacie » ; détail : `PROGRESS.md`. |
+| T850 | Corriger les quatre intérieurs partagés après la relecture à froid | review | builder-interieur | Sonde sans navigateur (`banc_metier.py --sonde`) : pièces qui se traversent, pied enfoncé, siège dos à sa table ; les démonstrations doivent la passer (`t776`). Café, vêtements, bijoux en v2 : chaises face aux tables, tabouret, plante, cabine accessible, chapeau hors du vase, linge lilas et rose, montre sur son socle, `colonne-claire`. Démonstrations du restaurant desserrées. Boulangerie, restaurant, beauté : paquets inchangés. Usage : `devantures-hd.md` |
+| T845 | Intérieur partagé : chocolatier | review | builder-interieur | Métier `chocolatier`, 37 pièces, deux styles (maison de chocolat brune et laiton, confiserie pastel). 4 112 triangles dedans au plus (démonstrations de 4,5 et 11 m), 2,43 Mio, 380 720 octets. Vu au banc, à l'ombre seulement ; sonde de T850 passée. `devantures-hd.md`, « Le chocolatier ». |
 
 ## Rues en cours
 
@@ -55,9 +52,7 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 
 | Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
 |---|---|---|---|---|
-| rue:esplanade | `claude/eloquent-hopper-iaxbkq` | 50 % (T785, étape 2 faite) | (−262 ; −450) depuis `bourbon`, puis (−196 ; −975) vers `invalides` ; de Fabert à Constantine | vue de `champs` (pont Alexandre III) |
-| rue:bourbon | `claude/eloquent-hopper-iaxbkq` | ouvert, `review` (T783, T788) | porte sud de la place, rang 1 (0 ; −170), puis (−262 ; −450) vers `esplanade` ; y −170 à −480 | `rive-loin`, `sud`, `notables-loin`, `lointain` |
-| rue:invalides | `claude/eloquent-hopper-iaxbkq` | 35 % (T787, étape 1 faite) | (−196 ; −975), jusqu'au dôme | `dome-loin` |
+| rue:bourbon, esplanade, invalides | `claude/eloquent-hopper-iaxbkq` | T783 | sud | `rive-loin` |
 | rue:capucines | `claude/peaceful-carson-rl6lf8` | dessin 1 fait | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
 | rue:montmartre | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
 | rue:poissonniere | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211), voitures |  |
@@ -222,7 +217,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B790 | (T432) Inside the concert audience, (72, −72) at 90° and 135°: 368,000 to 408,000 triangles, some 175,000 of them people. Idea: far shapes for `ornements` |
 | B748 | `haussmann` : 39 appels sur 40, textures 23,9 Mio sur 24 : réunir des feuilles de peinture avant tout ajout | todo |
 | B714 | Église, terrasses à massifs et semis de statues encore hors de la bibliothèque des lieux (T363) | todo |
-| B1177, B1181, B1185, B1240, B1241 | Halos de nuit, brouillon `rue`, pont Alexandre III : `docs/details-bourbon.md` et `docs/details-esplanade.md`, « Backlog » |
 | B717 | T363 : brouillon `rue` autour d'une place à monument : façades et voitures manquent derrière | todo |
 | B722 | T371: re-bake the 300-triangle crowd bodies: their switch shows (h4) | todo |
 | B816 | (T444) `hd.mjs` décrit encore l'ancien départ ; finesse au minimum, les photos lient 19 programmes en jeu | todo |

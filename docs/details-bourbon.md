@@ -112,6 +112,7 @@ Fichier : `commun/bourbon_decor.py`. Essai : `client/test/t783-decor.test.mjs`.
 - **Circulation** : demi-tour au milieu du pont, porte ouverte (B1175 close, `docs/domaines/voitures.md`).
 - **Vues** (sans passants proches ni photos) : au plus 114 appels et 281 570 triangles, au retour vers la porte. Marge restante pour `esplanade` (paquet v7) : 24 360 triangles et 14 appels.
 - **Fente du bout ouest bouchée** (B1199, paquet v7, 2 triangles et 60 octets de plus) : un décroché de 1,35 m d'un immeuble, à (−262 ; −505), trop court pour recevoir un front, laissait voir le ciel. Un mur nu de trois étages le ferme (`bourbon.py`). Écarté : `style.fonds`, dont le toit dépassait en pointe.
+- **Avancement de T788** : premier brief sur trois fini (géométrie, budgets, voitures, porte). Reste au deuxième : les traversées à pied dans les deux sens et leurs essais. `esplanade` et `invalides` restent fermés ; leur `proto` 2 est à monter à l'ouverture.
 - **`--raccord` refuse la place comme parent** (« parent inconnu ») : raccord vérifié à l'image seulement.
 - **Limite, bout ouest** (−262 ; −450) : aucune barrière dessinée, une haie basse et un immeuble ferment la vue (B1241).
 - **Limite, à l'ouverture** : le palais du lointain (`palaisRive`), 62 m de large et 33 m plus près, paraît 1,5 fois plus grand que le vrai (42 m), et plus pâle ; il change donc d'un coup (B1240).

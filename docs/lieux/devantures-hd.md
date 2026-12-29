@@ -299,7 +299,7 @@ Les autres sont neutres. Trattoria : `table-vichy`, `bougie`, `carafe`. Brasseri
 **Défauts** : nappes blanches du fond presque nues ; reflets des miroirs peints, donc fixes ; l'ardoise cache un peu le comptoir ; comptoir et banquette clairs, unis ; chaises aux tubes anguleux de très près ; `table-ronde`, `table-bois`, `bouteilles-1`, `tireuse` vues dans le jeu au seul essai de 11 m ; `verres`, `bougie`, `cadre-3` jamais vues dans le jeu telles que publiées. À l'échange, le dedans change d'un coup ; le dehors garde ses teintes (B1108), à un peu près : le store HD fonce sous un nuage, le simple non.
 
 ### Les vêtements (T777)
-Métier prêt, sans adresse (29 déc.) : `metier-vetements-v1.txt`, 50 pièces, 10 384 triangles, 370 396 octets, atlas 704 × 608 de 2,31 Mio (`tools/lieux/commun/metier_vetements.py`). Environ 100 boutiques le porteront : il se décline par les panneaux, les couleurs de la salle et les pièces.
+Métier prêt, sans adresse (29 déc.) : `metier-vetements-v2.txt`, 50 pièces, 10 384 triangles, 370 892 octets, atlas 704 × 608 de 2,31 Mio (`tools/lieux/commun/metier_vetements.py`). Environ 100 boutiques le porteront : il se décline par les panneaux, les couleurs de la salle et les pièces.
 - **Se lit de loin** par les mannequins habillés, les portants, le linge plié en couleurs, les casiers éclairés, la cabine à rideau, le comptoir, les spots.
 - **Salle** : `VE.salle(A, panneaux=(…), estrades=((s0, s1),), comptoir=(s0, s1), mur=…, meuble=…, sol=…, estrade=…, tapis=(s0, s1, d0, d1, couleur))`, toujours avant les pièces. Pas de `depart` ici : le mur du fond est fait de **panneaux** de 1,66 m choisis par leur nom, de gauche à droite ; `None` laisse un mur nu (place d'une cabine, d'une glace), un `~` au bout retourne le panneau. Au plus `(largeur − 0,12) / 1,656`. **Ne pas répéter un panneau dans une boutique**, même retourné : l'ourson des `couleurs` se reconnaît.
 - **Hauteurs** : `VE.VITRINE` sur l'estrade, `VE.TABLE` sur les tables, `VE.COMPTOIR` ; 2,15 pour une suspension, `VE.HAUT − 0.01` pour les `spots`. Étagère contre un mur de côté : 90° à gauche, −90° à droite. Un angle positif tourne la pièce vers la droite.
@@ -332,7 +332,9 @@ Métier prêt, sans adresse (29 déc.) : `metier-vetements-v1.txt`, 50 pièces, 
 | `etagere-claire`, `-noyer`, `-vive` | 250, 302, 306 | 1,00 × 2,05 × 0,34 |
 | `pouf-terre`, `-vert` ; `spots` ; `suspension-*` | 104 ; 86 ; 74 | 0,49 × 0,39 ; rail de 1,30 ; 0,34 à 0,40 de large |
 
-**Budget** : une boutique de 11 m tient deux mannequins, quatre bustes, un portant, une table, une cabine et une glace (4 481 triangles dedans, sur 4 500) ; compter un second portant à la place d'un mannequin. Étroite : 2 774.
+**Budget** : une boutique de 11 m tient deux mannequins, quatre bustes, un portant, une table, une cabine et une glace (4 483 triangles dedans, sur 4 500) ; compter un second portant à la place d'un mannequin. Étroite : 2 778.
+
+**Une cabine s'ouvre sur un passage (T850)** : 0,8 m libres devant son rideau, jamais derrière le comptoir (il occupe `d` = -1,66 à -2,23). Le `None` des panneaux va à la cabine ou à la glace ; derrière le comptoir, un panneau. `caisse` tient 0,43 m du côté de son vase et 0,33 m de l'autre : rien de posé là.
 
 **À part** : `MATIERES` (9 bandes) et `COULEURS` (2 bandes) prennent 11 des 12 bandes d'un atlas d'adresse. Ôter les tissus que ses pièces ne portent pas ; `VE.peindre(A)` saute les motifs absents. Essai de bâti (sans photo) : 3,88 Mio de textures sur 4.
 
@@ -341,11 +343,11 @@ Métier prêt, sans adresse (29 déc.) : `metier-vetements-v1.txt`, 50 pièces, 
 **Défauts** : bras et manches à cinq pans, mains en fuseau sans doigts, visibles de très près ; reflet de la glace peint, donc fixe ; estrade `chene` sur sol `chene` : son bord ne se voit pas ; panneaux un peu flous à 3 m de biais ; les rayures d'une bande ne courent que dans un sens (la hauteur est la lumière), donc pas de tissu à fleurs. `tennis`, `souliers` : blocs fermés, sans ouverture pour le pied ni semelle d'une autre couleur, visible à moins de 1 m.
 
 ### Le café et le salon de thé (T778)
-Pas encore d'adresse : `metier-cafe-v1.txt`, 38 pièces, 10 341 triangles, 390 428 octets, atlas de 2,19 Mio (`tools/lieux/commun/metier_cafe.py`). Le paquet est près des 400 000 octets : une pièce de plus se paie d'une autre, ou va dans la recette de l'adresse.
+Pas encore d'adresse : `metier-cafe-v2.txt`, 38 pièces, 10 341 triangles, 390 904 octets, atlas de 2,19 Mio (`tools/lieux/commun/metier_cafe.py`). Le paquet est près des 400 000 octets : une pièce de plus se paie d'une autre, ou va dans la recette de l'adresse.
 - **Trois genres, un atlas.** Café au zinc : damier, lambris vert, miroir et sirops, percolateur, guéridons, rotin tressé vert et crème. Coffee shop : lames et tasseaux de chêne, zelliges, machine et moulin, ardoise. Salon de thé : papier sauge, niches à théières, fauteuils, gâteaux.
 - **Mur du fond choisi morceau par morceau** : `murs=((s0, s1, 'zinc' | 'coffee' | 'salon', départ),)`, large de 2,84, 2,76 et 2,68 m ; plus long, il repart en miroir. Le reste est un mur nu (`ton`), à garnir de `carte`, `horloge`, `cadre`, `journaux`, `etagere-*`, posés à `d` = `CA.FOND`. Deux cafés voisins : ni le même morceau, ni le même comptoir.
 - **Salle** : `CA.salle(A, comptoir=(s0, s1), facade='zinc' | 'chene' | 'metro', dessus='zinc' | 'c-marbre', murs=…, ton='c-creme', lambris=('vert', 1.05) ou None, sol='carreau' | 'chene', banquettes=((s0, s1),), coussins=(…))`, avant les pièces.
-- **Tables** : `CA.dresser(s, d, table, gauche, droite, milieu, jeu)` rend la table, ses chaises et ce qui est dessus. Hauteurs : `CA.T` sur la table, `CA.C` sur le comptoir, 1,95 pour une lampe. Le comptoir tient de `d` = -2,2 à -1,55 : pièces vers -1,85.
+- **Tables** : `CA.dresser(s, d, table, gauche, droite, milieu, jeu)` rend la table, ses chaises face à elle et ce qui est dessus (T850 : elles lui tournaient le dos). **Une chaise posée à la main a son dossier vers le fond à 0° : à gauche d'une table, +90 ; à droite, -90.** Un dossier va jusqu'à 0,8 m du milieu de la table (0,93 pour `fauteuil`) : deux tables à 1,65 m au moins si leurs chaises se tournent le dos. `tabouret` à `d` = -1,20, sinon son repose-pied entre dans la barre du comptoir ; `plante-tombante` au ras du bord (`d` = le bord − 0,085), ses tiges passent devant. Hauteurs : `CA.T` sur la table, `CA.C` sur le comptoir, 1,95 pour une lampe. Le comptoir tient de `d` = -2,2 à -1,55 : pièces vers -1,85.
 
 | Pièce | Triangles | Largeur × hauteur × profondeur (m) |
 |---|---|---|
@@ -404,7 +406,7 @@ Parfumeries, cosmétiques, savons et soins (pas les pharmacies) : `metier-beaute
 
 ### Bijoux et montres (T780)
 
-`tools/lieux/commun/metier_bijoux.py`, métier `bijoux` : grands joailliers, horlogers, bijoutiers de quartier, montres à petit prix. Aucune adresse encore ; vu au banc seulement.
+`tools/lieux/commun/metier_bijoux.py`, métier `bijoux` : grands joailliers, horlogers, bijoutiers de quartier, montres à petit prix. Aucune adresse encore ; vu au banc seulement. `metier-bijoux-v2.txt`, 49 pièces, 7 415 triangles, 300 576 octets.
 
 - **Ce qui se lit** : à 8 m, niches éclairées ou rayons de montres, étal cerclé de laiton, lustre ou pendules ; à 3 m, bustes, plateaux, montres, comptoir éclairé.
 - **Deux styles** dans le même atlas, `salle(A, style=…)` : `feutre` (boiseries vertes à filets dorés, niches, acajou, velours nuit) et `clair` (mur pâle, rayons de montres, marbre, laque blanche). Le mur peint fait 4,14 m par style, lu en aller et retour depuis `depart`.
@@ -425,10 +427,10 @@ Parfumeries, cosmétiques, savons et soins (pas les pharmacies) : `metier-beaute
 | `plateau-montres`, `plateau-pendentifs`, `plateau-joncs` | 12 | 0,29 × 0,13 × 0,17 | plateau penché, tout dans l'image |
 | `ecrin-bleu`, `ecrin-rouge` | 110 | 0,07 × 0,08 × 0,09 | écrin ouvert et sa bague |
 | `boucles` | 128 | 0,09 × 0,12 × 0,03 | pendants d'oreilles sur velours |
-| `socle-1`, `socle-2`, `socle-3` | 18 | 0,24 × 0,10 × 0,20 | cubes de velours de 10, 20 et 32 cm |
+| `socle-1`, `socle-2`, `socle-3` | 18 | 0,24 × 0,10 × 0,20 | cubes de velours de 10, 20 et 32 cm : `ETAL + 0.32` sur le troisième, pas 0,30 (T850) |
 | `socle-clair-1`, `socle-clair-2`, `socle-clair-3` | 18 | 0,30 × 0,09 × 0,20 | cubes blancs de 9, 19 et 30 cm |
 | `gradin-velours`, `gradin-suede` | 44 | 0,84 × 0,24 × 0,38 | trois marches de 8, 16 et 24 cm |
-| `colonne` | 377 | 0,52 × 1,92 × 0,42 | vitrine haute, se voit de tous les côtés |
+| `colonne`, `colonne-claire` | 377 | 0,52 × 1,92 × 0,42 | vitrine haute, se voit de tous les côtés ; acajou pour `feutre`, laque blanche pour `clair` |
 | `bureau` | 262 | 1,14 × 0,77 × 0,61 | table de vente |
 | `fauteuil` | 172 | 0,62 × 0,85 × 0,57 | le dossier vers la rue |
 | `miroir` | 132 | 0,20 × 0,38 × 0,14 | miroir de comptoir |
@@ -443,6 +445,245 @@ Parfumeries, cosmétiques, savons et soins (pas les pharmacies) : `metier-beaute
 **Mesures** (`banc_metier.py`) : 48 pièces, 290 372 octets, atlas 704 × 640, 2,43 Mio. Démonstration de 4,6 m : 4 402 triangles dedans, 4 752 en tout ; de 10,6 m : 4 452 et 4 950 ; 3,41 Mio chacune. Il reste donc peu de place dedans : un buste coûte autant que quatre montres, un plateau peint presque rien.
 
 **Défauts** : les bouts du comptoir vitré sont pleins, gris bleu, et non transparents ; les bagues en relief ne se voient qu'à 1 m ; au-delà de 4,14 m, le mur du fond se répète en miroir ; les plateaux peints sont quatre, à alterner ; l'or en relief est plus pâle que l'or peint. Toutes les pièces ont été vues de près au banc (29 déc.).
+
+### Les chaussures (T840)
+
+`tools/lieux/commun/metier_chaussures.py`, métier `chaussures` : bottiers, chausseurs, boutiques de baskets. Aucune adresse encore ; vu au banc seulement.
+
+- **Ce qui se lit** : à 8 m, les rayons du sol au plafond et leurs filets de lumière ; à 3 m, les souliers de la vitrine, le fauteuil ou le banc d'essayage, la glace basse, les boîtes.
+- **La chaussure** : `forme` bâtit une coque ouverte (semelle, talon, doublure jusqu'au fond, languette, nœud ou bride) sur huit formes (`FORMES`). Sa peau est une image dépliée de 96 × 40 texels (`peau`) : du talon à la pointe en abscisse, de la semelle au col en ordonnée, la doublure et les petites couleurs au-dessus. Un modèle de plus : une ligne dans `MODELES`, une place dans l'atlas.
+- **La peau porte sa lumière** : une image ne reçoit pas la lumière cuite. Un soulier noir y est peint gris, ses reflets avec.
+- **Le mur du fond** : les mêmes chaussures, photographiées hors ligne par `cliche`. Panneaux `souliers`, `bottes`, `baskets`, `courses` (1,24 m) et `cartons` (0,50 m) ; `None` laisse 1,24 m de mur, un `~` au bout retourne l'image. `salle` ajoute en volume tiroirs, montants et bandeau : le plafond est à 2,95 m au plus, 2,57 m au moins.
+- **`salle`** : `mur`, `meuble`, `sol`, `estrade`, `tapis` en changent l'ambiance ; dessus de l'estrade à `VITRINE` (0,36 m), marches des gradins à +0,12, +0,27 et +0,42.
+- **Deux voisines différentes** : cuir et noyer contre toile et laque, autres panneaux, gradins contre podiums et cubes, autre modèle en tête.
+- **Sens des sièges** : le fauteuil et le banc regardent la rue à 0° ; le repose-pied du tabouret pointe vers le client, la glace basse vers le siège.
+- **Rayons de côté** : `etagere-bottier` et les `mur-*` se posent contre un mur (90° à gauche, -90° à droite). Le bas de l'autre flanc et le dos des languettes n'y sont pas bâtis : jamais de dos.
+- **À part** : `Atelier(…, {**CH.MATIERES}, {**CH.COULEURS}, …, chaud=CH.CHAUD, **CH.ATLAS)`, puis `CH.peindre(A)`, `CH.salle`, `CH.poser`. Non essayé.
+
+| Pièces | Triangles | Largeur × hauteur × profondeur de la première (m) | Quoi |
+|---|---|---|---|
+| `richelieu`, `derby`, `mocassin`, `boucle` | 122 à 134 | 0,29 × 0,11 × 0,08 | souliers de ville, une chaussure par pièce |
+| `bottine`, `chelsea` | 122 à 134 | 0,29 × 0,22 × 0,08 | bottines à lacets, à élastiques |
+| `escarpin`, `babies` | 126 à 138 | 0,26 × 0,14 × 0,07 | talon aiguille ; bride et boucle |
+| `course-corail`, `course-bleue`, `course-menthe`, `ville-blanche`, `ville-rose`, `toile` | 124 | 0,29 × 0,13 × 0,09 | baskets basses |
+| `montante-rouge`, `montante-noire` | 124 | 0,28 × 0,18 × 0,08 | baskets montantes |
+| `presentoir-course`, `presentoir-escarpin` | 196 à 198 | 0,30 × 0,35 × 0,14 | tablette inclinée et sa chaussure |
+| `fauteuil-cuir`, `fauteuil-vert` | 356 | 0,76 × 0,84 × 0,75 | fauteuil club |
+| `tabouret-noyer`, `tabouret-clair` | 146 | 0,39 × 0,43 × 0,70 | tabouret du chausseur, repose-pied incliné |
+| `banc-toile`, `banc-cuir` | 214 | 1,30 × 0,47 × 0,44 | banc d'essayage |
+| `miroir-bas`, `miroir-clair`, `miroir-pied` | 40 | 0,52 × 0,57 × 0,29 | glaces penchées, reflet peint ; 1,61 m pour la troisième |
+| `gradins-noyer`, `gradins-blancs`, `gradins-bouleau` | 24 à 70 | 0,90 × 0,42 × 0,61 | trois marches, deux pour le bouleau |
+| `podium-noyer`, `podium-blanc`, `podium-haut` | 90 à 126 | 0,57 × 0,16 × 0,56 | ronds de 16, 10 et 34 cm de haut |
+| `cube-corail`, `cube-canard`, `cube-noyer` | 20 | 0,36 × 0,30 × 0,36 | cubes de 30, 20 et 28 cm |
+| `table-basse`, `table-bouleau` | 48 | 0,90 × 0,42 × 0,50 | dessus à `TABLE` |
+| `boites-maison`, `boites-crues`, `boites-vives` | 60 à 100 | 0,36 × 0,46 × 0,23 | piles de quatre, trois et cinq boîtes |
+| `boite-maison`, `boite-vive` | 214 à 216 | 0,37 × 0,22 × 0,34 | boîte ouverte, papier de soie, une chaussure |
+| `cirage`, `embauchoirs`, `chausse-pieds` | 186 à 316 | 0,42 × 0,12 × 0,12 | le nécessaire du bottier |
+| `cadre-patron`, `affiche-course` | 12 | 0,50 × 0,66 × 0,02 | au mur, le dos à `d` = 0 |
+| `etagere-bottier` | 1 024 | 1,30 × 2,20 × 0,32 | rayonnage de mur, seize souliers |
+| `mur-corail`, `mur-canard` | 814 | 1,50 × 1,80 × 0,17 | seize baskets sur tablettes, à 0,30 m du sol |
+| `caisse`, `sacs-papier`, `spots`, `suspension-laiton`, `suspension-jaune` | 74 à 196 | 0,74 × 0,44 × 0,22 | repris des vêtements ; suspensions à z = 2,15, spots à 2,94 |
+
+Défauts laissés : les reflets de la vitre tachent les murs de côté unis et le devant du comptoir blanc ; pointes et lacets à facettes, visibles à moins de 50 cm ; deux pans `cartons` voisins se ressemblent, même retournés ; vu à l'ombre seulement, jamais sur une façade au soleil.
+
+### Opticiens (T841)
+
+`tools/lieux/commun/metier_opticien.py`, métier `opticien` : enseignes claires, lunetiers de quartier, créateurs. Aucune adresse encore ; vu au banc seulement.
+
+- **Ce qui se lit** : à 8 m, le mur de montures rétroéclairé, la monture géante pendue, l'échelle de lecture ; à 3 m, présentoirs, têtes à lunettes, gradins, table de vente et sa chaise ; à 1 m, chaque monture a deux cercles ouverts, un pont, deux branches et un éclat sur le verre.
+- **Deux styles** dans le même atlas, `salle(A, style=…)` : `clair` (rayons blancs et corail, miroirs, laque) et `lunetier` (noyer, bleu canard, petits tiroirs, échelle peinte). Le mur peint fait 3,45 m par style, repris du début au bout depuis `depart`, jamais à l'envers : il porte des lettres.
+- **`salle`** : `etals`, `dossiers`, `comptoirs` comme les bijoux (`ETAL` 0,86 m, `COMPTOIR` 1,06 m). Au fond, les tiroirs avancent de 32 cm sous `MEUBLE` (0,92 m) : on y pose une tête ou une plante ; `meuble=False` les retire.
+- **Garnir** : `rangee(noms, s, pas, d, z)`, une file de montures ; `portee(nom, 'bas' | 'moyen' | 'haut', s, d, z)`, une monture sur son pied ; `totem_garni('clair' | 'bois', s, d, z, noms)`, quatre montures au plus, les branches de part et d'autre de la planche. Une monture seule se pose à plat sur ses branches ; elle fait 14 cm de fond : sur un gradin centré à `d` = -0,42, les files vont à `d` = -0,175, -0,345 et -0,515. Le gradin des bijoux (marches de 12,5 cm) est trop court pour elle.
+- **Deux voisines différentes** : changer de style, puis `depart`, la monture géante, et la marchandise de tête (gradin, totem, têtes, affiche).
+- **Sièges** : dossier vers la rue, table ou bureau derrière, donc à un `d` plus petit : ils se regardent.
+- **Façade au soleil (B1087)** : `echelle-murale-soleil`, `affiche-soleil`, `applique-soleil`, posées à 180° au même endroit. Pas vues dans une rue au soleil.
+- **À part** : `MATIERES`, `COULEURS`, `ATLAS` et `peindre(A)`, comme les bijoux.
+
+| Pièces | Triangles | Largeur × hauteur × profondeur de la première (m) | Quoi |
+|---|---|---|---|
+| `vue-ronde-or`, `vue-ronde-ecaille`, `vue-panto-miel`, `vue-panto-verte`, `vue-carree-noire`, `vue-papillon-rouge`, `vue-fine-bleue`, `vue-hexa-argent`, `vue-large-cristal` | 52 à 112 | 0,12 × 0,05 × 0,14 | de vue, cercles vides |
+| `sol-aviateur-or`, `sol-aviateur-feu`, `sol-carree-noire`, `sol-papillon-ecaille`, `sol-ronde-bleue`, `sol-large-rouge`, `sol-large-blanche` | 92 à 128 | 0,14 × 0,05 × 0,14 | solaires, cinq teintes de verre |
+| `porte-bas`, `porte-moyen`, `porte-haut` | 44 | 0,08 × 0,10 × 0,07 | pied de laiton et son nez, monture à 7, 14 et 22 cm |
+| `totem-clair`, `totem-bois` | 100 | 0,20 × 0,68 × 0,14 | présentoir penché, quatre nez |
+| `tete-claire`, `tete-corail`, `tete-bleue`, `tete-ivoire` | 328 à 356 | 0,18 × 0,37 × 0,21 | têtes et leurs lunettes |
+| `etuis-1`, `etuis-2` | 84, 56 | 0,18 × 0,13 × 0,08 | piles d'étuis fermés |
+| `etui-ouvert-1`, `etui-ouvert-2` | 154, 146 | 0,17 × 0,10 × 0,11 | étui ouvert, monture pliée |
+| `echelle` | 110 | 0,38 × 0,84 × 0,24 | échelle de lecture sur pied |
+| `echelle-murale`, `affiche` | 14 | 0,38 × 0,57 × 0,05 | murales ; `-soleil` : voir plus haut |
+| `affiche-table` | 26 | 0,28 × 0,42 × 0,20 | portrait dessiné, à poser |
+| `boite-essais` | 40 | 0,36 × 0,22 × 0,31 | verres d'essai, couvercle relevé |
+| `geante-ecaille`, `geante-corail` | 164, 172 | 0,78 × 0,90 × 0,15 | à z = 2,05, plafond à 2,95 |
+| `socle-1`, `socle-2`, `socle-3`, `socle-bois-1`, `socle-bois-2` | 18 | 0,30 × 0,10 × 0,24 | cubes de 10, 22, 36, 10 et 24 cm |
+| `gradin-clair`, `gradin-velours` | 44 | 0,84 × 0,24 × 0,51 | trois marches de 8, 16 et 24 cm, 17 cm de fond |
+| `table` | 62 | 1,30 × 0,75 × 0,65 | table de vente |
+| `chaise-corail`, `chaise-bleue` | 169 | 0,45 × 0,83 × 0,49 | le dossier vers la rue |
+| `plante` | 128 | 0,34 × 0,50 × 0,33 | en pot blanc |
+| `bureau`, `fauteuil`, `miroir`, `orchidee`, `rampe`, `suspension`, `applique` | 74 à 262 | voir les bijoux | pièces du métier `bijoux` |
+
+**Mesures** (`banc_metier.py`) : 57 pièces, 245 008 octets, atlas 704 × 640, 2,43 Mio. Démonstration de 4,6 m : 4 079 triangles dedans, 4 429 en tout ; de 10,6 m : 4 483 et 4 979 ; 3,41 Mio chacune. Une tête coûte autant que trois montures ; le mur peint porte le nombre.
+
+**Défauts** : les montures des murs sont peintes, plates de biais et de près ; au-delà de 3,45 m le mur se répète, donc l'échelle peinte aussi : trois fois autour d'une boutique de 4,6 m, ne pas ajouter `echelle` devant l'une d'elles ; les fils de métal n'ont pas de tranche ; les bouts du comptoir vitré sont pleins, comme aux bijoux. Les pièces ont été vues de près au banc (29 déc.), sauf `rampe`, `suspension` et `applique`, reprises des bijoux et vues ici de loin, et les `-soleil`, vues nulle part.
+
+### Les halls d'hôtel (T842)
+
+`tools/lieux/commun/metier_hotel.py`, métier `hotel` : grands hôtels et petits hôtels de charme. Aucune adresse encore ; vu au banc seulement. C'est un salon vu à travers la vitre, pas un étalage.
+
+- **Ce qui se lit** : à 8 m, l'escalier rouge entre deux rideaux ou la porte d'ascenseur en laiton, le lustre, le casier à clés ; à 3 m, comptoir, sièges, bouquet, lampes, damier ou parquet.
+- **Deux styles** dans le même atlas, `salle(A, style=…)` : `palace` (damier de marbre, boiseries crème et or, comptoir d'acajou) et `charme` (parquet, papier peint bleu-vert, bibliothèque, comptoir à tasseaux). Le mur peint fait 4,14 m par style, lu en aller et retour depuis `depart`.
+- **`salle`** : `comptoirs` [(s0, s1)], dessus à `COMPTOIR` (1,18 m), de d −2,45 à −1,95, le réceptionniste derrière ; `tapis` [(s0, s1, d0, d1)] : ce qui est dessus se pose à `TAPIS`, et non à `SOL`.
+- **L'axe de la porte** : `baie` (l'escalier peint en perspective) avec guéridon, bouquet et lustre devant, ou `ascenseur`. Laisser 0,7 m libre jusqu'à lui et jusqu'au comptoir.
+- **Sièges** : ouverts vers la rue à 0° ; un angle positif les tourne vers la droite, négatif vers la gauche. Ils regardent leur table.
+- **Deux voisins différents** : changer de style, puis `depart`, ce qui est dans l'axe, et les sièges.
+- **Façade au soleil (B1087)** : poser les pièces murales en `-soleil`, à 180° au même endroit. Non essayé dans une rue au soleil.
+
+| Pièces | Triangles | Largeur × hauteur × profondeur (m) | Quoi |
+|---|---|---|---|
+| `lustre` | 550 | 0,88 × 0,87 × 0,92 | cristal et dix bougies, à z = 2,2, plafond à 2,95 |
+| `grand-bouquet` | 632 | 0,64 × 1,02 × 0,61 | pivoines en vase, à `TABLE` sur le guéridon |
+| `gueridon` | 289 | 1,00 × 0,76 × 1,00 | marbre et acajou |
+| `baie` | 164 | 1,85 × 2,47 × 0,17 | murale ; escalier et rideaux |
+| `ascenseur` | 167 | 1,26 × 2,27 × 0,12 | murale ; laiton, cadran d'étages |
+| `casier` | 210 | 1,36 × 0,96 × 0,16 | mural, à z = 1,45 |
+| `colonne` | 202 | 0,40 × 2,85 × 0,40 | marbre, du sol au plafond |
+| `canape-rouge`, `canape` | 412, 532 | 1,60 et 1,90 × 0,84 × 0,85 | deux et trois places |
+| `bergere`, `club` | 318, 191 | 0,65 × 1,06 × 0,67 ; 0,65 × 0,78 × 0,63 | fauteuils |
+| `table-basse` | 424 | 0,78 × 0,67 × 0,78 | garnie : livres, tasses, fleurs |
+| `chariot`, `bagages` | 404, 186 | 1,04 × 1,77 × 0,54 ; 0,79 × 0,60 × 0,35 | les bagages à z + 0,2 sur le chariot, même angle |
+| `reception` | 217 | 0,79 × 0,07 × 0,27 | sonnette, registre, clés, à `COMPTOIR` |
+| `lampe-or`, `lampe-terre` | 212 | 0,34 × 0,54 × 0,33 | lampes de comptoir |
+| `lampadaire`, `suspension` | 180, 150 | 0,46 × 1,63 × 0,47 ; 0,43 × 0,85 × 0,43 | la suspension à z = 2,1 |
+| `palmier`, `plante` | 348, 272 | 0,83 × 1,68 × 0,88 ; 0,60 × 1,27 × 0,42 | en pot |
+| `pendules` | 234 | 1,10 × 0,30 × 0,04 | murales, trois fuseaux, sans nom de ville |
+| `tableau-jardin`, `tableau-formes`, `tableau-mer` | 18 | 0,72 × 0,92 ; 0,66 × 0,84 ; 1,10 × 0,84 | muraux ; sur un mur de côté, à 90° et s = 0,062 (gauche) ou -90° et s = largeur - 0,062 (droite) : plus près du bord, le mur les cache |
+
+**Mesures** (`banc_metier.py`) : 32 pièces, 273 924 octets, atlas 704 × 640, 2,43 Mio. Démonstration de 4,8 m : 2 993 triangles dedans, 3 343 en tout ; de 10,8 m : 4 410 et 4 904 ; 3,41 Mio chacune.
+
+**Défauts** : au-delà de 4,14 m, le mur du fond se répète en miroir ; l'escalier et le miroir sont peints, sans parallaxe ; les corolles du bouquet et les deux tons des coussins montrent leurs facettes à moins de 1 m ; un grand mur uni près de la vitre prend les reflets de la rue en taches : y mettre un tableau ou une plante.
+
+### L'épicerie, le primeur et le bio (T843)
+Pas encore d'adresse : `metier-epicerie-v1.txt`, 37 pièces, 10 182 triangles, 380 280 octets, atlas de 2,56 Mio (`tools/lieux/commun/metier_epicerie.py` ; les fruits : `fruits_peints.py`, quinze espèces). Le paquet est près des 400 000 octets : une pièce de plus se paie par une pièce de moins.
+- **Se lit de loin** par l'étal penché et ses taches de couleur, les rayons pleins, les jambons pendus ; à 3 m par les ardoises de prix, le vrac en silos, la vitrine à la coupe, les pyramides de conserves.
+- **Un tas de fruits** : une nappe peinte qui bombe, et des fruits en volume serrés dessus, le bord d'abord (`GARNI` : combien par espèce). Ne pas baisser `GARNI` pour gagner des triangles : retirer un cageot.
+- **L'étal** : `etals=((s0, s1, d, z, gradins),)` dans `salle`, garni par `*EP.ranger(s0 + 0.02, d, z, (rang de devant…), (rang de derrière…))`, un cageot tous les 41 cm, `None` laisse une place. Alterner les couleurs, jamais deux espèces voisines du même ton.
+- **Mur peint** : `murs=((s0, s1, 'primeur' | 'fine' | 'frais', départ),)`, 6,4 m en tout ; `cotes=(('g' | 'd', d0, d1, morceau, départ),)` met les mêmes rayons sur un mur de côté, qui sinon reste nu et clair.
+- **Hauteurs** : `EP.T` sur une table (`tables`), `EP.C` sur le comptoir, 1,95 pour ce qui pend (`cone`, `abat-jour`, `jambons`, `balance-pendue`), `EP.FOND` en profondeur pour `carte`. Rien devant la carte : les jambons la cachent si elle est à leur hauteur.
+- **Primeur, bio** : chêne, carreaux de terre cuite, étal à deux gradins, vrac et balance. **Épicerie fine** : `facade='zinc'`, `sol='noyer'`, `lambris=('noyer', 0.95)`, vitrine, jambons, tables.
+- **Supérette de quartier** : murs `frais` sur la moitié du fond et `fine` sur le reste, `cotes` des deux côtés, sol `carreau`, deux `gondole` en travers à 1,7 m de la vitre, un étal d'un seul gradin (six cageots) d'un côté de la porte, comptoir de chêne court et sa `balance` de l'autre, deux `cone`. Ni vitrine à la coupe ni jambons. Recette non photographiée.
+- **Intérieur à part** : `MATIERES`, `COULEURS`, `ATLAS` et `peindre(A)`, comme la boulangerie.
+
+| Pièce | Triangles | Largeur × hauteur × profondeur (m) |
+|---|---|---|
+| `cageot-orange` | 188 | 0,40 × 0,22 à 0,26 × 0,34 |
+| `cageot-pomme-rouge`, `cageot-pomme-verte`, `cageot-tomate` | 216 | 0,40 × 0,22 à 0,26 × 0,34 |
+| `cageot-citron`, `cageot-avocat`, `cageot-carotte`, `cageot-banane` | 224 ; 228 ; 248 ; 236 | 0,40 × 0,22 à 0,26 × 0,34 |
+| `cageot-fraise`, `cageot-champignon` | 320 ; 256 | 0,40 × 0,22 à 0,26 × 0,34 |
+| `cageot-salade`, `cageot-aubergine`, `cageot-courgette` | 66 ; 168 ; 188 | 0,40 × 0,22 à 0,26 × 0,34 |
+| `cageot-raisin-noir`, `cageot-raisin-blanc` | 152 ; 158 | 0,40 × 0,22 à 0,26 × 0,34 |
+| `corbeille-pommes`, `corbeille-citrons` | 276 ; 342 | 0,42 × 0,20 × 0,41 ; 0,42 × 0,19 × 0,41 |
+| `sac-lentilles`, `sac-haricots`, `sac-riz` | 284 | 0,44 × 0,54 × 0,43 |
+| `vrac` | 296 | 0,98 × 0,90 × 0,31 |
+| `balance`, `balance-pendue` | 88 ; 226 | 0,36 × 0,50 × 0,33 ; 0,34 × 1,50 × 0,33 |
+| `herbes` | 476 | 0,51 × 0,26 × 0,23 |
+| `conserves-tomates`, `conserves-sardines` | 300 | 0,32 × 0,35 × 0,10 ; 0,32 × 0,35 × 0,11 |
+| `confitures`, `huiles` | 488 ; 304 | 0,47 × 0,19 × 0,22 ; 0,50 × 0,31 × 0,10 |
+| `caisse-vin` | 340 | 0,33 × 0,35 × 0,24 |
+| `vitrine-coupe` | 902 | 1,73 × 1,25 × 0,70 |
+| `jambons` | 680 | 1,30 × 1,18 × 0,17 |
+| `trancheuse` | 296 | 0,54 × 0,40 × 0,30 |
+| `gondole` | 408 | 1,26 × 1,30 × 0,40 |
+| `chevalet`, `carte` | 40 ; 36 | 0,53 × 1,13 × 0,04 ; 1,16 × 0,82 × 0,04 |
+| `cone`, `abat-jour` | 142 ; 310 | 0,38 × 1,00 × 0,38 ; 0,47 × 1,01 × 0,46 |
+
+**Mesuré au banc** (dedans / total avec la devanture neutre) : 4,7 m primeur 4 498 / 4 848 triangles, 40 848 octets ; 10,6 m épicerie fine 4 484 / 4 950, 52 796 octets ; 3,53 Mio. Il ne reste presque rien sous le plafond de 4 500 : retirer une pièce avant d'en ajouter une.
+
+**Défauts restants** : vus de près, les jambons finissent en pointe et leur couenne est un pan net ; les herbes sont pâles sur le noyer ; la tablette de verre de la vitrine est peinte, donc opaque ; le mur peint se répète au-delà de 2,3 m d'un même morceau (retourné). La sonde de T850 croit les cageots enfoncés dans leur tablette penchée : `VOULUS` le lui dit.
+
+### La pharmacie (T844)
+
+`tools/lieux/commun/metier_pharmacie.py`, métier `pharmacie` : officines de quartier, parapharmacies, vieilles pharmacies à boiseries. Aucune adresse encore ; vu au banc seulement. La croix verte est dehors, elle appartient à la façade.
+
+- **Ce qui se lit** : à 8 m, le bandeau vert et les murs d'étuis de toutes les couleurs, ou les boiseries et la faïence ; à 3 m, les mots des rayons, les postes de vente, le tube géant, les pyramides ; dans l'ancienne, pots, bocaux, tiroirs, alambic.
+- **Deux styles** dans le même atlas, `salle(A, style=…)` : `moderne` (blanc et vert, postes de vente séparés) et `ancien` (noyer, laiton, comptoir à panneaux).
+- **Le mur va par travées** de 1,06 m environ, `travees=(…)` de gauche à droite. `moderne` : `visage`, `corps`, `bebe`, `solaire`, `sante`, `ordonnance`. `ancien` : `faience`, `bocaux`, `tiroirs`, `chevrettes`, `etuis`, `niche`. `None` : pan uni à garnir d'une affiche. `-nom` : la même sans son mot au bandeau ; un mot ne se met qu'une fois par boutique. Deux travées pareilles côte à côte : l'une est retournée d'elle-même.
+- **`gauche`, `droite`** : trois travées par mur de côté ; vide : mur uni. `vitrines` [(s0, s1)], podiums, dessus à `VITRINE` (0,42 m) ; `comptoirs` [(s0, s1)], dessus à `COMPTOIR` (1,08 m), à couper en postes de 1,25 m dans le style moderne ; `ton` : la matière des pans unis.
+- **Deux voisines différentes** : changer de style, sinon l'ordre des travées, la place des pans unis et la marchandise de tête (tube géant, pyramides, parasol, coin des bébés).
+- **Lampes** : jamais devant un mot du bandeau. De la rue, une suspension à d = -1,35 se projette plus loin du milieu de la vue : la poser entre deux mots.
+- **Façade au soleil (B1087)** : non essayé.
+- **À part** : `Atelier(…, {**PH.MATIERES}, {**PH.COULEURS}, …, chaud=PH.CHAUD, **PH.ATLAS)`, puis `PH.peindre(A)`, `PH.salle`, `PH.poser`. Essayé hors ligne, sans paquet.
+
+| Pièces | Triangles | Largeur × hauteur × profondeur de la première (m) | Quoi |
+|---|---|---|---|
+| `tube-geant` | 144 | 0,24 × 0,58 × 0,17 | tube de crème factice de 58 cm |
+| `flacon-geant` | 218 | 0,20 × 0,59 × 0,20 | flacon à pompe factice de 59 cm |
+| `etuis-vert`, `etuis-orange`, `etuis-bleu` | 60 à 100 | 0,45 × 0,58 × 0,08 | étuis en pyramide, un rang sur deux |
+| `gamme` | 696 | 0,80 × 0,41 × 0,38 | trois marches : étuis, tubes, pots, flacons |
+| `solaires` | 516 | 0,73 × 0,55 × 0,48 | plateau de sable, parasol, crèmes |
+| `bebe` | 851 | 0,68 × 0,33 × 0,27 | biberons, boîtes de lait, ours |
+| `tensiometre` | 138 | 0,39 × 0,12 × 0,12 | cadran et brassard ouvert |
+| `pese-bebe` | 102 | 0,58 × 0,17 × 0,37 | coque creuse sur son socle |
+| `cannes` | 404 | 0,26 × 1,03 × 0,33 | trois cannes, une béquille ; au sol |
+| `gondole-soins`, `gondole-sante` | 140 | 0,96 × 1,31 × 0,40 | meuble bas, garni devant et derrière ; au sol, dessus à `GONDOLE` |
+| `ecran` | 78 | 0,49 × 0,43 × 0,31 | poste de vente, dos vers le client |
+| `pastilles` | 520 | 0,30 × 0,30 × 0,19 | présentoir de comptoir |
+| `gel` | 210 | 0,30 × 1,25 × 0,29 | borne de gel ; au sol |
+| `sac` | 30 | 0,20 × 0,30 × 0,11 | sac de papier à feuille verte |
+| `aloes` | 324 | 0,29 × 0,40 × 0,35 | plante en pot |
+| `cube-bas`, `cube-vert`, `cube-haut`, `socle-noyer` | 18 | 0,32 × 0,12 × 0,32 | socles de 12, 20, 30 et 16 cm |
+| `affiche-soleil`, `affiche-feuille`, `cadre-plante` | 28 | 0,64 × 0,94 × 0,04 | images encadrées, à `AFFICHE` |
+| `disque` | 98 | 0,54 × 0,50 × 0,54 | suspension, à z = 2,45 |
+| `opaline` | 208 | 0,34 × 0,75 × 0,34 | suspension ancienne, à z = 2,2 |
+| `albarello-bleu`, `albarello-vert` | 268 | 0,17 × 0,33 × 0,17 | pots droits à couvercle |
+| `chevrette` | 360 | 0,32 × 0,28 × 0,21 | pot à sirop, bec et anse |
+| `vase` | 476 | 0,29 × 0,62 × 0,29 | grand vase de montre |
+| `bocal-herbes`, `bocal-fleurs`, `bocal-lavande` | 158 | 0,15 × 0,30 × 0,15 | bocaux d'herboriste |
+| `mortier-bronze`, `mortier-blanc` | 434 | 0,24 × 0,28 × 0,22 | mortier creux, pilon dedans |
+| `balance` | 564 | 0,46 × 0,46 × 0,19 | trébuchet et ses poids |
+| `alambic` | 778 | 0,68 × 0,55 × 0,30 | cuivre, col de cygne, réfrigérant, fiole |
+| `livre` | 58 | 0,36 × 0,18 × 0,20 | herbier ouvert sur son lutrin |
+| `meuble` | 34 | 0,63 × 0,43 × 0,29 | seize tiroirs étiquetés ; porte un pot |
+| `preparations` | 362 | 0,48 × 0,22 × 0,18 | flacons ambrés, étuis, pots |
+
+Mesuré : paquet 371 364 octets, atlas 2,56 Mio ; vieille officine de 4,5 m, 4 662 triangles dont 4 312 dedans ; officine moderne de 11 m, 4 841 dont 4 395.
+
+Défauts qui restent : les travées sont des images, un peu floues à 3 m et plates de biais ; sur les bas de meubles et comptoirs unis, le reflet de la vitre fait des taches ; `vase`, `alambic` et mortiers montrent leurs facettes à moins d'un mètre ; les pots en volume ne portent que deux noms de plantes.
+
+### Le chocolatier (T845)
+
+`tools/lieux/commun/metier_chocolatier.py`, métier `chocolatier` : chocolats, confiserie, macarons. Aucune adresse encore ; vu au banc seulement.
+
+- **Ce qui se lit** : à 8 m, le mur de coffrets ou de bocaux éclairé, la vitrine-comptoir, les pyramides ou la tablette géante ; à 3 m, bonbons décorés, tablettes, ballotins à ruban, sucettes.
+- **Deux styles** dans le même atlas, `salle(A, style=…)` : `maison` (brun profond, laiton, marbre, chêne) et `confiserie` (menthe, rose, crème, sol en damier). Le mur peint fait 8,28 m, lu depuis `depart`, puis repris du début.
+- **`salle`** : `vitrines` [(s0, s1)], podiums au ras des glaces, dessus à `VITRINE` (0,42 m) ; avec un troisième terme `True`, une marche arrière à `MARCHE` (0,62 m) ; `comptoir` (s0, s1), dessus à `COMPTOIR`, à poser à d = -1,85 ; `plateaux`, ses plateaux peints (0, 1 bonbons, 2 macarons, 3 pâtes de fruits) ; `sol`, `meuble` : autre sol, autre laque.
+- **Deux voisines différentes** : changer de style, puis `depart`, `meuble`, `sol`, et la marchandise de tête.
+- **Le chocolat se lit** par ses décors clairs, ses papiers dorés, et la lumière imposée à ses facettes (`luit`) ; le poser sur une nappe ou un plateau clair ; la cabosse sur `socle-haut`, brun sur brun, est la moins lisible de la démonstration.
+- **À part** : `MATIERES`, `COULEURS`, `ATLAS`, `peindre(A)`, comme les bijoux. Pas essayé.
+
+| Pièces | Triangles | Largeur × hauteur × profondeur (m) | Quoi |
+|---|---|---|---|
+| `bonbons-noirs`, `bonbons-couleurs` | 248 | 0,41 × 0,05 × 0,32 | plateau de bonbons en relief, quelques places vides |
+| `plateau-bonbons`, `plateau-ganaches`, `plateau-macarons`, `plateau-fruits` | 16 | 0,38 × 0,15 × 0,21 | plateau penché, tout dans l'image |
+| `coffret-ouvert-brun`, `coffret-ouvert-rouge` | 50 | 0,33 × 0,25 × 0,32 | coffret garni, couvercle relevé |
+| `coffrets-1`, `coffrets-2`, `coffrets-3` | 76 à 106 | 0,33 × 0,21 × 0,25 | coffrets fermés empilés, nœud |
+| `ballotins-bruns`, `ballotins-pastel` | 114 | 0,36 × 0,17 × 0,24 | trois ballotins à ruban |
+| `tablettes-1`, `tablettes-2` | 94 | 0,62 × 0,20 × 0,12 | sept tablettes sur un présentoir |
+| `tablette-geante`, `tablette-geante-lait` | 166 | 0,42 × 0,58 × 0,18 | noir ou lait, papier doré déchiré |
+| `cabosse` | 434 | 0,20 × 0,48 × 0,19 | cabosse de chocolat à demi dorée, sur pied |
+| `rochers` | 882 | 0,31 × 0,26 × 0,30 | coupe de rochers en papier doré |
+| `macarons-roses`, `macarons-verts` | 1 056 | 0,34 × 0,47 × 0,33 | pyramide, cinq rangs |
+| `bocaux-1`, `bocaux-2` | 426 | 0,42 × 0,31 × 0,16 | trois bocaux, six sortes de bonbons |
+| `sucettes` | 508 | 0,35 × 0,43 × 0,13 | pot de sucettes |
+| `balance` | 542 | 0,49 × 0,36 × 0,15 | balance de laiton, plateaux garnis |
+| `socle-bas`, `socle-menthe`, `socle-haut` | 18 | 0,37 × 0,12 × 0,37 | socles de 12, 20 et 30 cm |
+| `table-brune`, `table-menthe` | 110 | 1,20 × 0,80 × 0,56 | table de vente, paquets dessous |
+| `image-cacao`, `image-sucre` | 28 | 0,64 × 0,94 × 0,04 | cadre mural, sans texte ; le mur peint porte déjà le cacao (`maison`) ou les sucettes (`confiserie`) : y poser l'autre, ou aucun |
+| `caisse` | 22 | 0,28 × 0,29 × 0,16 | écran de caisse |
+| `sac-brun`, `sac-rose` | 26 | 0,22 × 0,31 × 0,11 | sac de la boutique, sans nom |
+| `suspension` | 50 | 0,20 × 0,65 × 0,20 | à z = 2,4, plafond à 2,95 |
+| `lustre` | 216 | 0,46 × 0,67 × 0,42 | à z = 2,3, plafond à 2,95 |
+
+**Mesures** (`banc_metier.py`) : 37 pièces, 7 666 triangles, 380 720 octets sur 400 000, atlas 704 × 640, 2,43 Mio. Démonstration de 4,5 m : 4 112 triangles dedans, 4 462 en tout ; de 11 m : 3 764 et 4 210 ; 3,41 Mio chacune. Une pyramide coûte autant que quatre plateaux de bonbons : deux au plus par boutique.
+
+**Défauts** : le globe des suspensions montre ses pans à 3 m ; la tablette géante pâlit sous le reflet de la glace, vue de face ; les sujets ronds (rochers, cabosse) restent à facettes à moins de 1 m ; les quatre plateaux peints sont à alterner ; il reste 19 280 octets au paquet pour d'autres pièces.
 
 ## Intérieurs à part
 Un intérieur demandé par le propriétaire pour une adresse précise, différent du standard de son métier. Il n'appartient qu'à cette adresse.
@@ -466,8 +707,9 @@ Un intérieur partagé se fait avant qu'une boutique le porte. Il coûte au joue
 1. `tools/lieux/commun/metier_<nom>.py`, sur le modèle de la boulangerie (`NOM`, `PIECES`, `MODELE`, `salle`, `poser`, `palette`, `LAMPES`…), plus `DEMOS` : `'etroite'` (4 à 5 m) et `'large'` (9 à 11 m), deux agencements différents, chacune `largeur`, `salle`, `pieces`, au besoin `porte` et `lampes`.
 2. `python3 tools/lieux/lieu.py --metier <nom>` : paquet, ligne de `metiers.json` et de `metiers.ts` (inscrit seul au premier passage) ; refait librement tant qu'il n'est pas sur `origin/main`.
 3. `cd client && node test/banc-metier.mjs <nom> [--sortie <dossier>]` : les chiffres, puis les deux boutiques dans le jeu (3 m de face, 3 m à 45°, 8 m, 11,5 m), planche `banc-<nom>.jpg`. Sans navigateur : `python3 tools/lieux/commun/banc_metier.py <nom>`.
+4. `python3 tools/lieux/commun/banc_metier.py --sonde <nom>` (T850, sans navigateur) : les pièces qui se traversent, un pied enfoncé dans son support, une chaise ou un fauteuil dos à sa table, dans les deux démonstrations et la boutique modèle. Ce qu'elle trouve dans `DEMOS` est un défaut du banc (`t776` tombe) ; `MODELE`, jamais vu, n'est dit que par `--sonde`, mais une pièce dans une autre y prend une lumière fausse. Un contact voulu se déclare dans le module, par débuts de noms : `VOULUS = (('totem-', 'vue-'),)`. **Elle ne voit pas** une cabine ou une porte inaccessible, une pièce qui flotte, deux morceaux d'une même pièce : à l'œil. Restent dits, sans être vus en jeu : 4 contacts du modèle du restaurant, 1 de la beauté (les corriger change leur paquet).
 
-Bornes du banc : 6 000 triangles dont 4 500 au plus dedans, 4 Mio dont 1,4 laissé au dehors, 400 000 octets par paquet. Les démonstrations de la boulangerie ont 2 226 et 4 600 triangles, celles du restaurant 3 518 et 4 145 (dehors neutre : 350 à 418 ; une vraie devanture en demande environ 1 500).
+Bornes du banc : 6 000 triangles dont 4 500 au plus dedans, 4 Mio dont 1,4 laissé au dehors, 400 000 octets par paquet. Les démonstrations de la boulangerie ont 2 226 et 4 600 triangles, celles du restaurant 3 262 et 4 145 (dehors neutre : 350 à 418 ; une vraie devanture en demande environ 1 500).
 
 - Le banc habille `paulino` de malesherbes (11 m, à l'ombre) dans une copie temporaire du dépôt, port à part : plusieurs bancs à la fois, rien d'écrit dans le jeu. Il lui faut numpy, pillow et Chrome.
 - Fichiers : `tools/lieux/commun/banc_metier.py` (devanture neutre et mesures), `client/test/banc-metier.mjs` (photos).
