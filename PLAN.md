@@ -31,6 +31,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
+| T781 | Frame time after PR #354, for information (owner, 29 Dec) | review | builder | Software rendering, relative only. OK everywhere except one Étoile ring view, heading west: +7.2 / +6.3 % (noise ±2.5; 5 % rule), other ring views +1 to +6. Trees cost about 5 % of that view, relief stone nothing measurable. Owner: accept, or B1175. `PROGRESS.md` T781. |
 | T702 | Étoile, two steps: ring, then façades (`champs-reste.md`) | review | builder-visual | Owner's go, 29 Dec. **Both steps done.** Step 2 (`etoile` v12, `georgev` v13): fronts with their real 7 or 14 bays, arcades, balcony, pediments, dormers in relief, gables dressed. Owner raised this place's caps by 20 % (72,000 triangles, 48 calls): 67,585 and 29. Online GP test red after main's merge: a chaotic race, not a bug (PROGRESS). Limits: flanks flat; planes 15–40 % too tall; night, frame time and iPhone not verified (`docs/lieux/etoile.md`) |
 | T701 | Rond-Point: curtain-trimmed trees, sandy ground, floating hedge, theatre window frames (`champs-reste.md`) | review | builder-visual | Package v14: the 4 avenue rows are curtains, sand below, hedge rooted, theatre wing in two storeys from a photo. 2,081,332 bytes, 57,229 triangles, 42 calls. T701b: v15 (2,090,232 bytes), dark patches by the hedges removed; far views rebuilt in `champs` v14 and `elysees` v14, missing ground behind both closed gates fixed. Limits: rotunda frames estimated; frame time and iPhone not measured |
 | T703 | Grand Palais: west façade (`champs-reste.md`) | review | builder-visual | `champs` v13: real composition in relief at the north-west corner (the only part seen, from the `rondpoint` gardens), flat for the court and Palais d'Antin. +25,076 bytes, worst triangles unchanged (60,308), 40 calls (cap). T701b: the same relief is in the `rondpoint` far view (v15), no jump at the gate. Not verified: iPhone, frame time, night |
@@ -51,6 +52,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 
 | ID | Idea |
 |---|---|
+| B1175 | (T781) Étoile ring trees: draw the farther ones of the ring row in a lighter form (beyond about 60 m, with a margin). Estimate 2 to 3 points of frame time on the west ring view (all trees there cost about 5 %; the added ones alone about 1.5 by triangle share), not measured. Only if the owner does not accept +6 to +7 % on that view. |
 | B1157 | (T703) Rond-Point: background buildings (front near y -118) stand over the real gardens and hide the Grand Palais court and Palais d'Antin; open them, then give Antin its relief |
 | B1110 | `#recharge` (index.html) gives the whole page 60 s: a slow but live network can never reload; count time without bytes, as T754 did for jumps |
 | B1094 | `t715` (sign contrast) reads `LISTE` only, not the `LIGNES` of `numeros/*.py` (T747) |

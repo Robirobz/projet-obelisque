@@ -9709,3 +9709,29 @@ toutes rouges. `check -- --lieu` : filtre gardé, les bassins protègent le lieu
 - Mesure sur 100 graines, réseau lent, main → T702 : courses au-delà d'une limite 24 → 16 ; médiane des 99es centiles 5,20 → 5,10 m (max 6,92 → 7,62) ; pas le plus irrégulier médian 0,81 → 0,75 m (max 3,17 → 1,92). Réseau courant : 10 → 12 courses sur 100.
 - L'essai juge désormais la course médiane de neuf avec les mêmes limites, et la pire avec un plafond nouveau, plus large qu'une course isolée (1 / 3 / 1 m ; 3 / 10 / 4 m). Sans prolongement des états ou sans lissage, les deux cas échouent. Aucun code du jeu changé.
 - Pilotes, 24 grilles, piste de main → T702 (simulation) : passages dans les larges 5,13 → 4,88, en tout 34,3 → 35,1, chocs > 3 m/s 4,96 → 3,67, > 8 m/s 0,88 → 0,58, coups de barrière 5,96 → 3,54, marge d'asphalte 0,68 → 0,67 m (s = 787), personne coincé.
+
+## T781 : temps d'image avant et après la PR #354 (29 déc. 2026), à titre indicatif
+
+**Rendu logiciel (SwiftShader) sur un ordinateur à 4 cœurs : coût relatif seulement, pas la cadence d'un téléphone.** A = 88bf3021, B = 5a816081. Outil : `client/test/ab-zones.mjs` (neuf), 844 × 390, finesse 1, sans paquets photo ni personnes, 16 paires, médiane des rapports B/A, deux passes, `flock` de mesure. Bruit : B contre B -2,5 et -0,7 % ; témoins de la place +1,1 à +2,4 % ; quartiles des paires larges (environ -5 à +12 %). Une image coûte 150 à 260 ms.
+
+| Vue (x, y, cap) | B/A passe 1 | B/A passe 2 | appels A > B | triangles A > B |
+|---|---|---|---|---|
+| Étoile (-2036 ; 33 ; 350) | +5,7 % | +3,7 % | 39-40 > 39 | 66 000 > 78 100 |
+| Étoile (-2100 ; 88 ; 75) | +1,4 % | +2,4 % | 31-32 > 34 | 63 900 > 77 700 |
+| Étoile (-2193 ; -62 ; 224), faussée | +5,7 % | +3,6 % | 40 > 26 | 86 900 > 70 000 |
+| Étoile (-2240 ; -3,5 ; 180) | **+7,2 %** | **+6,3 %** | 24 > 25 | 54 900 > 68 700 |
+| Rond-Point vers l'est (-700 ; -3 ; 0) | -1,1 % | -1,0 % | 117 > 117 | 253 400 > 253 000 |
+| Rond-Point vers l'ouest (-800 ; -3 ; 180) | +3,5 % | +1,6 % | 61 > 61 | 106 900 > 108 300 |
+| Grand Palais de face (-678 ; -80 ; 307) | +2,6 % | +5,9 % | 56 > 60 | 113 700 > 115 600 |
+| Grand Palais de biais (-690 ; -90 ; 340) | +1,6 % | +3,7 % | 77 > 80 | 159 200 > 161 200 |
+| La Fayette (436 ; 1152 ; 47) | +1,5 % | -1,6 % | 53 > 53 | 84 600 > 88 100 |
+| La Fayette (470 ; 1190 ; 227) | +1,6 % | -2,0 % | 74 > 74 | 113 000 > 115 900 |
+| Témoin place, œil île | +1,5 % | +2,1 % | 97 > 97 | 230 100 > 230 100 |
+| Témoin place, départ | +1,1 % | +2,4 % | 116 > 116 | 203 900 > 203 900 |
+
+- **Verdict** : rien à faire au Rond-Point, au Grand Palais et rue La Fayette. À l'Étoile, une vue dépasse la règle des 5 % sur les deux passes (vers l'ouest, environ +5 % une fois le témoin ôté) : à accepter ou à compenser, au propriétaire de dire.
+- **Ce qui coûte, sur cette vue** (B avec le maillage masqué contre B) : tous les platanes +5,5 puis +4,7 % (quartiles 0 à 12 puis 1 à 8, 11 000 triangles, 3 appels) ; `etoile-pierre`, 9 909 triangles, -1,3 % : rien de mesurable. Les murs n'ont pas été isolés. Économie nommée : B1175 (arbres lointains de l'anneau allégés). Pas de seconde économie chiffrée.
+- **La vue (-2193 ; -62)** n'est pas comparable : avant, une voiture garée est entre la caméra et le joueur, après non.
+- **Écartée** : le Grand Palais vu avec `champs` seul chargé (sans `rondpoint`, pose que le jeu ne montre pas ainsi) donnait +16,5 et +11,6 % ; le sol y manquait avant et s'y dessine après.
+- Page : `index.html` 4 589 827 > 4 589 902 octets. Planches A/B (dossier de session) : `planches/T781/`.
+- **Non fait** : iPhone, nuit, voiture, paquets photo et personnes, autres poses ; aucun autre essai de rendu.

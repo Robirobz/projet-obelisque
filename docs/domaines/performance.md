@@ -10,6 +10,7 @@ T302 (25 Dec): the bark tile of the trees is embedded in the page (`decor/ecorce
 
 ## Decisions
 
+- **Étoile, Rond-Point, Grand Palais, La Fayette after PR #354, measured (T781, 29 Dec; `test/ab-zones.mjs`; software rendering on a computer, relative cost only, not a phone's frame rate):** B/A on two runs, noise about ±2.5 % (A/A), square control +1 to +2 %. Over 5 % on one view only, the Étoile ring heading west (+7.2 and +6.3 %); the rest of the ring +1 to +6 %, Rond-Point -1 to +6 %, La Fayette -2 to +2 %. Table in `PROGRESS.md`; waiting for the owner's choice (saving or acceptance).
 - **Car varnish computed, not read (T439, 26 Dec; `voitures.md`).** About 150 scalar operations by a rough count of the lines, six sines among them, per paint pixel nearer than 30 m, no texture by day, one read at night; one comparison and one multiplication beyond. Draw calls and triangles equal on 19 views; page + 4.6 kB. Frame time not measured.
 
 - **Moving light for one small read (T436, 26 Dec; `decor/nuages.ts`).** Cloud shadows cost one read of a 128 × 128 one-channel image per ground pixel and one per vertex elsewhere, no draw call, no triangle, nothing per frame but two numbers in a shared array. Page 3,952,207 → 3,956,040 bytes. Frame time not measured: worth an `ab.mjs` on the obelisk, river and driving views once the owner agrees (vertex reads on the trees' and cars' vertices are the unknown).
@@ -210,6 +211,7 @@ Night of 24 to 25 Dec, page online with the second part of the night festival (P
 
 ## Checks
 
+- `test/ab-zones.mjs` (T781, rendering test, only after the owner's yes): paired A/B frame time beyond the square. Serves two `dist/` over HTTP with their `zones/`, walks door to door to the place, stops the game loop, then draws the same view on A and B in turn (ratio pinned at 1, as in `ab.mjs`); refuses a view where the place draws nothing; `--vues`, `--images`, `--liste` (meshes drawn), `--masque <regex>` (cost of a mesh: B with it hidden against B). Usage and views at the top of the file. One place takes 3 to 10 minutes, mostly loading the chain twice.
 - `test/banc.test.ts` (vitest, T60: five views of about 31 s, leaf cards in range on the garden view, written path without any random draw, path clear of statics, road and coins, mean, median and 1 % low)
 - `test/banc-course.test.ts` (vitest, T60: `banc.ts` with the game mocked: settling excluded, ratio and pack waits, maximum wait, background restart, place, controls and guard given back, sound unlocked; T113: progress shown, ARRÊTER during the wait, cuts named on the view lines; refused outside the day square, night never loaded or named)
 - `test/garde-boucle.test.ts` (vitest, T113: the real loop `jeu/boucle.ts` with the game mocked and simulated frame durations: the places given to the concert follow the pixel ratio down the same second, and a start climb that is undone does not move them; the bench settles them before freezing the guard)
