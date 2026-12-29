@@ -9949,3 +9949,12 @@ Reproduit : voiture prise, emmenée, abandonnée hors de vue et rentrée, la pla
 - Vu à la caméra du jeu, `fayette` refusé par le serveur (porte fermée) : cinq poses avant / après, sans trou de ciel ni mur en travers.
 - L'essai du coin est rouge avec le paquet v15, vert avec le v16.
 - Voisins non rebâtis. Non fait : tests de rendu, vitest entier, temps d'image, nuit, iPhone.
+
+## T892 : `pepiniere` v17, les murs et toits que seuls les voisins voient (29 déc.)
+
+- Réponse à B1261 : oui, le défaut de Marigny existait, en petit. Mesuré avec le paquet v16, 8 000 caméras de jeu par état, 844 x 390 : 268 faces ôtées laissaient un vrai trou de plus de 5 pixels dans au moins une vue (110 de plus de 25, 37 de plus de 100). À l'image, deux endroits : la caserne vue d'`augustin`, les toits vus de `havre`.
+- **Compter les vrais trous, pas les faces ôtées** : une première mesure donnait 221 faces de plus de 100 pixels, presque toutes doublées à 1 à 3 cm par un mur du voisin (`havre-volumes2`, `haussmann` et ses `loin-havre-*`). Ne compter que les pixels où, sans la face, rien n'est dessiné à moins de 5 cm derrière.
+- `vus_de` ne suffit pas ici : `caches.py` juge avec les bouts fermés du lieu (`coupes`), que l'ouverture d'une porte retire. Avec lui, depuis `havre`, encore 126 faces (70, 35) ; depuis `augustin` 8 (6, 3). Le budget permettant de tout dessiner, la liste est réduite par `tenus` à 4 triangles.
+- Sans aucune liste, `t715-murs` est rouge (`pepiniere > haussmann` : 181 points, 167 admis) : d'où les 4 triangles, un dos de mur dessiné porte d'`augustin` fermée.
+- Le jeu refuse un paquet dont la version n'est pas celle de son catalogue et rend le joueur à la place : pour une image « après », construire la page de la branche, ne pas substituer le fichier.
+- Fait : tsc, `docs.mjs`, `check --lieu pepiniere`, dix fichiers d'essais visés. Non fait : tests de rendu, vitest entier, temps d'image, nuit, iPhone.
