@@ -1,7 +1,7 @@
 // Crochets de test (window.__game) et lancement.
 import { avecTrame, etatDevant, inscrire } from '../decor/devant';
 import { elephantsEtat } from './elephants';
-import { attenteZones, etatZones, placeLoin, zoneVeille, paquetsArrives } from './zones';
+import { attenteZones, etatZones, placeLoin, presZones, zoneVeille, paquetsArrives } from './zones';
 import { ecranZones } from '../zones/zones';
 import { inscrits } from './place-loin';
 import { VUE } from '../zones/recul';
@@ -134,6 +134,8 @@ if (TEST || BOUCLE) {
     // T190 : état des zones au-delà de la place (cycle, mesures du dernier chargement), ce qui les retient, veille
     zones: () => ({ zones: etatZones(), attente: attenteZones(), paquets: paquetsArrives(), veille: zoneVeille(), lisses: Array.from(GATE_LIFT), recul: VUE.recul, loin: inscrits() }),
     placeLoin,
+    // T736 : `presZones(false)` retire les devantures en haute définition sans les rendre ; leur état : `zones().zones[k].pres`
+    presZones,
     ecranZones,
     // Concert (T24) : foule, places de réserve (spectateur porté, -1), sortie forcée d'un spectateur, spectateurs affichés (garde-fou)
     concertCrowd: crowd,

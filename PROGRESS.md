@@ -8886,3 +8886,191 @@ Les gens qui bougent sont compris. **Limite** : si le paquet arrive tard (résea
 - `construire` refuse une fiche dont `style.commerces` ne suit plus la liste : relancer `boutiques_vignon.py`.
 - Limite : `t715` (contraste des enseignes) lit la source de `LISTE`, pas les lignes des numéros.
 - Essai : `t747-numeros.test.mjs` (Python seul). Non lancés : vitest entier, tout test de rendu.
+## T736 : devantures en haute définition près du joueur, le moteur (28 déc.)
+
+Contrat, règle et mode d'emploi : `docs/lieux/devantures-hd.md`. Aucun lieu n'a encore de `paquet.pres` dans cette tâche : le catalogue généré est inchangé.
+
+**Choix.** La règle (`pres.ts`) est une fonction pure appelée à chaque image, après la tranche de chantier des lieux ; elle écrit ses ordres dans les objets, sans allocation. L'échange passe par `recouper`, commun avec les annexes : les clés cachées d'un lieu sont celles de ses annexes et des devantures montrées, réécrites ensemble. `desinscrire` (`devant.ts`) est nouveau : la liste des matériaux suivis n'en perdait jamais, et une devanture chargée et rendue dix fois y aurait laissé ses textures.
+
+**Sonde dans le jeu** (rendu logiciel, `havre` seul au catalogue, deux paquets fabriqués avec les triangles mêmes des boutiques, hors du dépôt) :
+
+| | avant | après |
+|---|---|---|
+| copie exacte de la devanture simple, à 8 m | 81 appels, 149 844 triangles | 84, 149 844 |
+| même géométrie, texture à elle, à 8 m | 77 appels, 143 954 triangles | 80, 143 954 |
+
+Programmes : 123 avant tout chargement, 123 après chaque échange. Copie exacte : 115 points d'écart de plus de 8 niveaux entre avant et après, tous sur le personnage, contre 240 entre deux photos « avant » : l'échange ne se voit pas. Trois appels et non deux : le verre à deux faces est dessiné deux fois. En s'éloignant, la devanture à 66 m est rendue (sa texture et ses deux géométries aussi), celle à 38,6 m gardée. Ni erreur de page ni erreur WebGL.
+
+**Page** : 4 345 201 à 4 349 794 octets (`dist/index.html`, sur la base 9e1999a1).
+
+**Essais** : `t736-devantures-hd.test.mjs` (20). À chaque image, chaque devanture est ou simple ou proche, jamais les deux ni aucune. Dix-sept comportements retirés un à un font chacun tomber au moins un essai ; un dix-huitième (rendre à la fermeture du lieu, en plus de la règle) n'en faisait tomber aucun : il était en double, il a été ôté.
+
+**Non mesuré** : temps d'image, iPhone, vrai réseau lent. **À voir ensuite** : borner les devantures en mémoire à moins de 45 m avant d'en équiper toute une rue.
+
+## T737 : trois devantures en haute définition au `havre` (28 déc., builder-visual)
+
+Mode d'emploi, chiffres et limites : `docs/lieux/devantures-hd.md`, section « Devantures ».
+
+**Coupe.** Première version : chaque triangle de mur recoupé par cinq plans, 168 triangles de plus éteint. `tailler` garde des faces convexes entières et partage les sommets, le haut du mur part d'un bloc, la toile cachée est coupée sur toute sa hauteur : 80 de plus. Zéro n'est pas atteint : trois murs et une toile sont percés au bord des boutiques. `havre.test.mjs` passe de 59 787 à 59 867.
+
+**Vitre.** `recto` (champ de matériau du paquet) : une face au lieu de deux, 142 programmes avec et sans devantures proches.
+
+**Même image éteinte que `origin/main`** (644caa1b), cinq poses : écart médian nul ; pixels à plus de 6 niveaux, 2,3 à 15,2 % contre 2,7 à 13,3 % entre deux photos de `main`, tous sur passants, voitures, ombres, bord du trottoir et personnage ; allumées, 15 à 35 %.
+
+**Temps d'image.** Les deux premières passes ne comparaient rien : `presZones` n'agit qu'à l'image suivante du jeu et la boucle n'en laissait passer aucune (mêmes 122 911 triangles des deux côtés, rapports 0,995 et 1,006 pour la première, qui donnent le bruit). Corrigé : la mesure attend l'échange et s'arrête s'il n'a pas eu lieu. Puis une passe avant le tri des triangles (×2,08 et ×1,14) et une après (×1,77 et ×1,11).
+
+**Appels et triangles, éteint puis allumé, dernière version** : Théma 70 / 131 131, 74 / 143 122 ; Edenne 75 / 143 976, 81 / 159 442 ; Paulo 85 / 154 463, 89 / 164 087 ; les trois 91 / 181 684, 97 / 197 150.
+
+**Non fait** : vitest entier, `regression`, `multi`, `perf`. **Non vérifié** : iPhone.
+## T580 / B878 : rive gauche des quais, `quai` v5 et `galerie` v6 (28 déc., builder-visual)
+
+**Cause.** Le mur d'en face plongeait dans l'eau au ras des façades : le quai bas, large de 20 à 30 m, manquait. Les deux péniches étaient donc contre le mur, à 147 m du joueur, et le mur était un plan d'une couleur. Trois images de maison servaient à toute la rive.
+
+**Fait.** `tools/lieux/commun/berge_gauche.py` : mur en deux images de 16 × 8 m (contreforts et gargouilles ; baies cintrées à grille), coupées par le bas ; quais bas, bordures, volées, boîtes de bouquinistes, promeneurs en prismes, 22 bateaux, arbres de la Ville à leur hauteur. `rive_gauche.py` : six modèles de maison, Tessé, Beaux-Arts, bouts de rue percés. Les images de la rive passent de 17-19 à 12-14 px/m : l'échelle de l'atlas monte de 0,878 à 1,005 (`quai`) et de 0,754 à 0,766 (`galerie`), donc rien de proche ne perd en netteté.
+
+| | `quai` v4 → v5 | `galerie` v5 → v6 |
+|---|---|---|
+| Octets | 843 764 → 975 136 | 1 437 780 → 1 553 940 |
+| Téléchargés | 624 410 → 722 533 | 1 070 086 → 1 156 691 |
+| Triangles | 17 510 → 27 076 | 46 076 → 57 398 |
+| Appels du lieu | 29 → 29 | 36 → 36 |
+
+À l'écran, mêmes poses (rendu logiciel) : appels égaux ou +1 (gens compris), triangles +6 800 à +15 900 (le plus : x 700, 77 534 → 93 412). Temps d'image non mesuré.
+
+**Pièges.** Un arbre du voisin hors de `loin-<voisin>-arbres` serait dessiné deux fois une fois l'autre lieu ouvert (`t506-lieux-louvre`, 7). La pente de l'eau casse à x 110 et 330 : le quai bas a un sommet à ces deux abscisses, sinon il s'écarte de 25 cm.
+
+**Essai.** `t580-rive-gauche.test.mjs` : quai bas présent en onze points, bateaux (nombre, longueur, hauteur, distance, mêmes des deux côtés), maisons voisines différentes. Ses trois cas échouent sur les paquets d'avant.
+
+**Porte.** Le quai fermé vu de la place (x 20) montre encore la rive de la page ; à l'ouverture, arbres et bateaux d'en face apparaissent à 190 m environ. `quai-loin` ne dessine que la rive droite, inchangée : pas de retouche.
+
+### B878, suite de la revue : troncs de la rive gauche, `quai` v6 et `galerie` v7 (28 déc., builder-visual)
+
+- **Cause** : `arbre-loin` ne dessine que l'image de la couronne ; le vrai bois ne vient qu'avec `arbre`, à moins de 150 m. Les 149 arbres d'en face flottaient, 76 devant le mur pâle.
+- **Troncs** : deux pans en V, l'arête vers la Seine, 0,43 m de rayon au pied et 0,22 à la fourche (à l'échelle 1), trois teintes d'écorce, haut assombri à 40 %. Quatre triangles par arbre dans le maillage coloré du lieu : aucun appel, aucun matériau.
+- **Places** : arbres (547 ; -316) et (892 ; -318) sortis des volées (-314,6 et -316,2). L'essai a trouvé d'autres croisements : quatre troncs dans un bac, un dans un parasol, un dans un passant ; le mobilier s'écarte (`pres`).
+- **Coût** : `quai` 975 136 → 980 696 octets, 27 076 → 27 592 triangles au pire, 29 appels ; `galerie` 1 553 940 → 1 561 884 octets, 57 398 → 57 928 (97 % du plafond), 36 appels. Temps d'image non mesuré.
+- `galerie` v7 reprend aussi l'image du palais de `louvre` v9, corrigée après la construction de v6.
+- **Essai** : `t580-rive-gauche.test.mjs`, quatrième cas : sur les paquets d'avant, 149 troncs absents, deux arbres dans une volée et quatre dans un bac, au seul `quai`.
+- **Reste** : `louvre` v9 garde 17 de ces arbres sans tronc (`loin-galerie-arbres`) ; sa prochaine construction prendra ceux de `galerie-pierre`.
+
+## T580 / B1056, B1055, B1054, B1065 : passage de l'Horloge, ligne blanche, arceaux, `raccord` (28 déc., builder-visual)
+
+Paquets corrigés en place, sans rebâtir (B1041) : `louvre` v9, `tuileries` v23, `carrousel` v6. Règles : `docs/lieux/louvre.md`, `tuileries.md`, `controle.md`.
+
+- **B1056** : écart moyen dans l'arche, porte fermée contre ouverte, avant puis après : 60 m 25,1 → 19,2 niveaux, 30 m 42,3 → 19,7, 14 m 29,0 → 8,3, 6 m 28,9 → 6,7, 4 m à gauche 40,8 → 11,1, à droite 39,3 → 9,0 (mesuré avant la dernière retouche de la lanterne). Triangles 58 634 → 58 653 dans le paquet (hors modèles posés) ; image du palais 192 996 → 220 562 octets, même taille en mémoire.
+- **Copie du quai (`loin-galerie`)** : 79 triangles à l'ombre et 25 de fonte changent de point de feuille ; écart 25 m 1,3 → 1,0 % des pixels, 12 m 2,5 → 1,9, 12 m en biais 4,0 → 2,9, 5 m 4,9 → 3,4, 5 m en biais 5,6 → 4,2. Le reste est la rive gauche de `galerie` v6 : B1066.
+- **B1055** : cause, le cylindre de ciel que reflètent les bassins (rayon + 12 m, enterré), dont le bord haut était à zéro tout rond, au plan du sol. Bord descendu à -6 cm : 104 sommets dans `tuileries`, 154 dans `carrousel`, 45 dans `louvre`. Pixels clairs isolés du sol devant (583 ; 60) : 52 → 0, 74 → 0, 54 → 1, 10 → 6 aux quatre caps regardés.
+- **B1054** : sur le jardin d'aujourd'hui, l'ancien générateur donnait 1 086 triangles et aucun arceau, le nouveau 1 141 et 62, comme le paquet publié : pas de reconstruction.
+- **B1065** : `test/lieu/reference.mjs` prend le parent quand la référence contient déjà la branche, et chaque message nomme la référence et son commit.
+- **B1065, suite de la revue** : la référence se choisit avant de rebâtir (un paquet refait salissait le dossier et ramenait la référence à `origin/main`, le code jugé lui-même). Depuis une branche fusionnée de plusieurs commits, c'est le premier parent de la fusion qui l'a fait entrer dans la ligne principale, plus le parent de son dernier commit. `b1065-reference.test.mjs` passe de 4 à 7 cas ; les trois nouveaux échouent sur l'ancien code. Limite : une branche entrée par avance rapide n'a pas de fusion, seul son dernier commit compte.
+- Essais, tous en échec sur les anciens paquets remis à la version attendue (six échecs) ou sur `carrousel` privé de ses arceaux : `louvre.test.mjs` (deux), `t580-grilles.test.mjs` (quatre), `b1065-reference.test.mjs`. Aucun essai de rendu lancé ; temps d'image non mesuré ; rien vu sur un iPhone.
+
+## B876 : Saint-Roch, colonne Vendôme, La Foule, Force et Tendresse (28 déc., builder-visual)
+
+Paquets `rohan` v7 et `carrousel` v7. Règles et décision sur les œuvres : `docs/lieux/louvre.md`.
+
+**Ce qui se voit.** Saint-Roch : de Rivoli, seul le coin ouest de la façade, au bout de la rue Saint-Roch. Colonne : au bout de Castiglione, déjà là depuis T692, regardée de (404 ; 182) et (404 ; 200) ; du jardin, les arbres la cachent sauf sur la bande nord près de la porte de Castiglione, où elle manque (B1072). La Foule : sa vraie place (665,0 ; -133,1) est derrière le mur de la terrasse, qui n'a pas d'escalier chez nous ; posée en (665,0 ; -128,55). Pierres : (783,2 ; 121,3), leur vraie place.
+
+| | `rohan` v6 → v7 | `carrousel` v6 → v7 |
+|---|---|---|
+| Octets | 1 321 600 → 1 341 864 | 2 090 756 → 2 096 624 (plafond 2 097 152) |
+| Téléchargés | 989 540 en v7 | 1 559 474 → 1 563 560 |
+| Triangles au pire | 57 901 → 59 044 | 59 991 → 59 223 |
+| Appels au pire | 39 → 39 | 40 → 40 |
+
+**Payer la place dans `carrousel`.** Louvre lointain : triangles d'au moins dix pixels au lieu de huit, 7 355 → 6 359 triangles de palais ; statues au pas de 8 mm au lieu de 4 : 14,6 Ko. Neuf pixels ne suffisaient pas (2 106 840 octets). Rien ne reste pour une pièce de plus sans enlever ailleurs.
+
+**Pièges.** Une foule d'une pièce réduite à 330 triangles tombe en éclats : un groupe de trois répété quatre fois tient à 210 triangles par copie. Une dalle de 9 cm fait échouer `marche-mur-invisible` (8 cases) : 16 cm. La reconstruction reprend le Louvre v9 : quatre points de `loin-louvre-palais-dos` tombent dans l'aire de `carree`, cas ajouté à `t715-murs` (`louvre` est entre les deux et les remplace).
+
+**Essai.** `b876.test.mjs`, huit cas ; sept échouent sur les anciens paquets, le huitième garde la colonne de `rivoli`, inchangé.
+
+**Pas vérifié.** iPhone, temps d'image, tests de rendu, nuit. Aucune photo des deux œuvres du jardin trouvée sur les hôtes permis.
+
+## T580 / B1041, B1066 : `louvre` v10, rebâti en entier, rive gauche et voûtes (28 déc., builder-visual)
+
+Règles et chiffres : `docs/lieux/louvre.md`, « Rebâtir `louvre` ».
+
+| | v9 | v10 |
+|---|---|---|
+| Triangles au pire (60 000) | 59 986 | 59 975 |
+| Appels, textures | 40, 24,0 Mio | 40, 24,0 Mio |
+| Octets (téléchargés) | 1 907 756 | 1 909 056 (1 423 462) |
+| `loin-galerie-rue-dos`, `porte-galerie` | 480, 468 | 632, 518 |
+
+- **La « dérive » de B1041 n'en était pas une** : T706 rogne le bord des trottoirs dans la feuille, et les voisins avaient changé. Deux constructions de suite : même fichier.
+- **Teintes** : écart moyen de couleur entre volumes au même point de feuille, pesé par l'aire : 14,3 sur v9, 5,4 sur v10 (sur 255).
+- **Ciel autour des arches** : rayons qui s'échappent, 10, 18 et 13 aux trois guichets et 35 à l'Horloge sur v9 ; aucun sur v10.
+- **Triangles jamais vus.** `caches.py` n'en trouvait que neuf : des éclats d'un pixel vus de très loin gardaient tout. Seuil d'un pixel à la finesse d'un téléphone : 250 (246 retirés). Piège : deux murs dans le même plan. L'outil garde l'un, le jeu montrait l'autre ; une baie du passage de Rivoli perdait sa vitre, d'où `tenus`.
+- **`t715-murs`** : cas connu `louvre > galerie` porté de 244 à 245 points, la voûte allant 0,5 m plus loin pour toucher l'arche du quai ; `raccord` ne voit aucun maillage en travers.
+- **Mesurer un retrait** : comparer deux chargements du jeu ne prouve rien (le témoin, même paquet deux fois, change jusqu'à 46 317 pixels). Il faut la même image, dessinée avec puis sans les triangles dans la même page.
+- **Code partagé** (`palais_louvre.py`, `vue_lointaine.py`, `caches.py`) : `carrousel`, `carree`, `galerie`, `rohan`, `rivoli` et `havre` bâtis avec l'ancien et le nouveau code sortent identiques à l'octet ; `caches.txt` de `havre` aussi.
+- **Pas vérifié** : iPhone, temps d'image, nuit, tests de rendu.
+
+## T710, suites / B1012, B960, B950 : plaques, « BUS », maisons distinctes, vitres de la gare (29 déc., builder-visual)
+
+- **B1012** : plaque lisse du n° 45 posée (`commun/plaque_mur.py`, pièce `plaques`), comme au n° 75 (`maubeuge3`) et au 586 G (`peletier`). Notables de `maubeuge2` regardés à la caméra du jeu : immeubles courants, raisons réécrites dans `notables.json`.
+- **B960** : `voisines_distinctes` "fronts" dans `fayette`, `peletier`, `maubeuge1`, `maubeuge3`, `maubeuge4` ; `variantes` dans `maubeuge4`. Couples de voisines du même dessin avant : 4, 7, 13, environ 7 ; `maubeuge4` n'avait pas de variantes. Après : aucun dans les six lieux.
+- **B950** : liste relue ligne par ligne ; clos ôtés, reste classé par ce qui se voit (`docs/lieux/maubeuge.md`). Corrigés : « BUS » (`profil.mot_bus`, six mots dans `maubeuge1`, deux dans `maubeuge2`, six dans `maubeuge3`) et les vitres bleu nuit de la gare (`gare_nord.py`, première teinte trop proche de la pierre à l'ombre, refroidie et foncée après capture).
+- **Paquets, avant → après** (octets ; téléchargés ; triangles au pire ; appels et textures inchangés) : `fayette` v16 1 547 296 → 1 547 272 ; 1 150 367 → 1 150 346 ; 44 189 → 44 187. `peletier` v14 1 493 568 → 1 494 136 ; 1 114 641 → 1 115 064 ; 41 177 → 41 205. `maubeuge1` v12 1 740 924 → 1 741 060 ; 1 300 418 → 1 300 414 ; 45 582 → 45 756. `maubeuge2` v12 1 512 424 → 1 519 820 ; 1 130 193 → 1 135 291 ; 38 691 → 39 135. `maubeuge3` v12 1 627 940 → 1 635 068 ; 1 214 511 → 1 220 401 ; 44 914 → 45 379. `maubeuge4` v9 1 669 812 → 1 677 612 ; 1 246 445 → 1 252 303 ; 48 741 → 49 637.
+- **`opera` v14** : montre `fayette` de loin ; seule `loin-fayette-volumes` change. Rebâtis en chaîne (`--tours`), les sept paquets sont stables en un tour.
+- **Code partagé** : `havre` (constructeur `croisee`) bâti avec l'ancien et le nouveau code sort identique à l'octet. Mais le paquet commité de `havre` v21, comme celui de `haussmann` v21, ne se refait pas à l'identique, même avec l'ancien code : B1078.
+- **Essai** : `t710-maubeuge.test.mjs`, 12 cas ; 11 échouaient sur les anciens paquets.
+- **Pas vérifié** : iPhone, temps d'image, nuit, rendu (`regression`, `ab`, `perf`, `multi`).
+
+## T580 / sphinx, B1072, B818 : `galerie` v8, colonne vue du jardin, sortie des bassins (29 déc., builder-visual)
+
+- **Sphinx de Sébastopol** : un seul en place, (795,9 ; -160,3), vers l'est. `galerie` v7 à v8 : 57 928 à 59 675 triangles au pire (60 000), 38 appels sur 40, 1 561 884 à 1 611 584 octets. `louvre`, `carrousel`, `quai` et `tuileries` pas rebâtis. Le reste, avec les limites : `docs/lieux/louvre.md`.
+- **B1072** : la colonne est dans `lointain-ville` (`castiglione`, `decor/vendome-loin.ts`), pas dans le paquet du jardin. Vues (404 ; 150) et (409 ; 150) : 38 et 40 appels, 128 637 et 129 107 triangles. Piège : la rue ouverte montrait le pignon nu de `rivoli-loin` devant le ciel, d'où les façades sur rue. Les anciens îlots tirent toujours leurs hasards, sinon toute la ville lointaine change.
+- **B818** : après la poussée ordinaire, qui est encore dans l'eau marche vers le bord libre le plus proche. Au plus 164 pas (2,7 s) aux Tuileries, 102 à `carrousel`, 22 à `rondpoint`. Au bord du grand bassin, 1,53 µs par pas ; en en sortant, 0,77 ms (médianes, Node, sur la machine de travail). Au `rondpoint` et au `louvre`, de grandes boîtes rendent au bord d'un coup (4,7 m et 11,2 m) : c'est la poussée d'avant, inchangée.
+- **Engins** : `trottinette.ts` sondait les places avec `collideStatics` ; il prend `pousserHors`, la poussée seule. `t930-bassins` fait de même pour son essai « pleins », qui parle des boîtes et non de la sortie. Un engin retombé au milieu du grand bassin y restait : il rebondit dehors, recherche portée de 30 à 36 m (`rebondir`).
+- **Essais neufs** : `t580-sphinge`, `t580-castiglione`, `t580-bassins` (7 échecs sur 9 sans la sortie à pied).
+- **Page** : 4 345 223 à 4 347 321 octets.
+- **Pas vérifié** : iPhone, temps d'image, plusieurs téléphones, tests de rendu.
+- **Vu dans le jeu** (sonde courte) : posée en (246 ; 4), la joueuse court vers le nord et s'arrête en (246 ; 33,3), derrière la margelle. Elle court à la surface de l'eau : ni éclaboussure, ni enfoncement.
+
+## B1080, B1081 / T710 : Notre-Dame-de-Lorette, carrefour de Magenta (29 déc., builder-visual)
+
+Détail dans `docs/lieux/peletier.md` (« B1080 ») et `docs/lieux/maubeuge3.md` (« B1081 »).
+
+- **Église** : `commun/lorette.py`, volumes à couleurs de sommet, aucun appel ni image de plus. L'ombre propre de l'église s'ajoute à celle du lieu (`_Ombre`) ; un mur rasé par le soleil reçoit une part du rebond, sinon il sort plus gris que son voisin à l'ombre. Teintes moyennes égales dans les deux paquets (essai).
+- **Carrefour** : l'orthophoto redressée dans le repère du lieu a montré que la colonne d'affichage occupait la place du panneau.
+- **Piège** : une vue prise d'un endroit interdit montre des trous (la construction ôte les faces invisibles de l'aire) ; pour savoir d'où un édifice se voit, lancer des rayons depuis l'aire sur les triangles du paquet, puis regarder.
+- **Piège** : `lieu.py` sans relevé s'arrête (code 1) en laissant l'ancien paquet : une comparaison d'octets après coup dit « identique » pour rien. Lire le code de sortie.
+- **Voisins**, rebâtis par l'outil de 9d1ad773 et par le nouveau sur le même relevé : `fayette` v16 et `maubeuge2` v12 identiques au dépôt ; `havre` et `haussmann` identiques d'un outil à l'autre (différents du dépôt, B1078) ; `maubeuge4` montre `maubeuge3`, donc v10.
+- **Trouvé par les essais, corrigé** : un feu posé sur la ligne droite des voitures, une corbeille à 0,68 m d'un mât.
+- **Essais** : `b1080.test.mjs` (5), rouges sur les anciens paquets ; `t653-etape2.test.mjs` suit les vraies mesures de la tour (rouge aussi).
+
+## B1084 : bassins, ni entrée par la rive ni sortie d'un bond (29 déc., builder-gameplay)
+
+- **Cause** (piste du relecteur confirmée) : `e < COINCE` lançait `sortirBassin` pour un corps serré entre la margelle et la haie, donc dehors ; la place libre la plus proche était de l'autre côté de l'eau. Le cas relevé finissait en (549,1 ; 29,1) après 4 s.
+- **Règle** : `collideStatics(s, ax, ay)` reçoit la place d'avant le pas. Dans l'eau avant : sortie à pied, tenue jusqu'au dégagement (`eau`, sans quoi un corps restait coincé entre deux boîtes : 23 points aux Tuileries, 52 à `carrousel`). Dehors avant : poussée ordinaire ; si elle mène dans l'eau ou à plus de 1 m, il reste à sa place.
+- **Bonds** : à pied, de 11,71 m (`louvre`), 10,63 (`carree`), 4,63 (`rondpoint`), 1,89 (`tuileries`) à 1,09 m ; il reste 3,45 m à `champs` en (-429 ; -138), dans l'eau recouverte par le palais, où personne ne va. Trouvé en route : un engin qui frottait la pointe d'une margelle du Louvre (1209 ; 4) était jeté à 23,3 m par le coin de sa caisse ; `pousserCoin` l'en empêche.
+- **Engins posés dans l'eau** : sur 60 points des Tuileries, 50 vélos et 49 motos y restaient (coins poussés en sens contraires) ; plus aucun, dans les six lieux.
+- **Sondage** (six lieux, à pied et huit engins, 8 caps, 2,5 s, manche tenu) : 13 entrées sur 3 848 à la trottinette aux Tuileries avant, 0 après ; 0 ailleurs avant et après.
+- **Essais** : `t1084-bassins` (22 ; 18 échouent sur l'ancien code), `t580-bassins` resserré à 1,2 m partout.
+- **Page** : 4 347 322 à 4 347 660 octets.
+- **Pas vérifié** : iPhone, temps de calcul par pas, plusieurs téléphones, tests de rendu ; le jeu n'a pas été ouvert.
+
+## B1091 : près d'un bassin, un corps au sec peut toujours repartir (29 déc.)
+
+- **Cause** : dehors, une poussée qui menait vers l'eau remettait le corps à sa place, vitesse nulle, à chaque pas. Entre la margelle et la haie des Tuileries (col de 0,38 m pour un corps de 0,84 m), toutes les directions finissaient ainsi. Même chose dans les creux entre les boîtes d'un bassin (`carrousel`, `champs`, Tuileries), entourés d'eau.
+- **Règle** (`shared/walker.ts`) : `longer` essaie sept caps, de 0 à 67,5° de part et d'autre, et garde l'élan ; jamais plus serré que 0,2 m (`SERRE`), sauf si le corps l'était déjà. `creux` : de l'eau à moins de 5 m dans seize caps compte comme l'eau, on en sort à pied.
+- **SERRE** : à 0,15 un engin passait à 0,11 m du dessin de la margelle au Louvre (`t930-bassins` le refuse) ; à 0,3, deux corps à pied restaient bloqués aux Tuileries dans chacun des deux essais du bord ; 0,2 passe les deux.
+- **Engins** : au sol, les poussées des coins de la caisse qui mènent vers l'eau ne comptent plus, elles les ramenaient au même équilibre.
+- **Saut** (trouvé en route) : retombé contre des chaises, une haie ou entre des boîtes de bassin, un engin rebondissait sans fin, en l'air, donc sans pouvoir descendre (6 cas relevés aux Tuileries sur les sauts de l'essai). Après 3 rebonds de suite il reste au sol (`REBONDS`, `shared/pentes.ts`) ; les voitures partagent `rebondir`.
+- **Appelants** : `peds.ts` (l'élan d'un coup) et la marche à blanc de `voie.ts` passent maintenant la place d'avant le pas ; les autres ne font que sonder une place, le texte de `jeu.md` le dit.
+- **Coût** : `ecartBassin` rend la main tout de suite si la case de la grille ne tient aucun bassin (`mouillees`). Temps par pas non mesuré.
+- **Essais** : `b1091-bassins` (13 ; 4 échouent sur l'ancien code : le cas relevé, les Tuileries, `champs`, `carrousel`). Une passe trois fois plus dense, une fois : 13 sur 13. 26 fichiers voisins : 445 sur 445.
+- **Vu dans le jeu** (rendu logiciel, stick au doigt, depuis (557,13 ; 36,53), 2 s) : six caps sur huit éloignent de 3,8 à 9,3 m ; droit dans la haie 0,31 m, droit vers l'eau 0.
+- **Page** : 4 352 514 à 4 353 439 octets.
+- **Pas vérifié** : iPhone, plusieurs téléphones, tests de rendu ; la descente de voiture est essayée aux places que donne la portière, pas dans le jeu.
+
+## B1082 : maubeuge3, arbres du boulevard de Magenta et rive nord (29 déc., builder-visual)
+
+Détail dans `docs/lieux/maubeuge3.md` (« B1082 »).
+
+- **Cause** : la fiche coupait les arbres à 40 m et deux murs fermaient le boulevard à 60 et 48 m ; le relevé avait les arbres.
+- **Fluidité** : aucun appel de plus, 3 367 triangles de plus au pire. Le vrai coût d'un arbre est la surface de ses cartes à trous : ordre du plus près au plus loin, trois cartes d'une face au-delà de 62 m ; surface comptée hors du jeu sur les triangles du paquet, pas mesurée en temps d'image.
+- **Piège** : le GPS d'une photo à 360° se trompe de 2 à 3 m. Recaler les objets lus sur la bordure du plan de voirie avant de les poser ; `p_feux` ne refuse pas la chaussée, un feu y était tombé.
+- **Piège** : deux lieux qui se montrent l'un l'autre (`maubeuge3`, `maubeuge4`) ne se bâtissent pas à une version neuve : copier l'ancien paquet sous le nouveau numéro, puis rebâtir en alternance jusqu'à ce que rien ne change.
+- **Essai** : `b1082.test.mjs` (4), rouges sur le paquet v13.

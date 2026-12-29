@@ -84,3 +84,16 @@ Poteaux à 0,95 m ; rangées garées remises sur la chaussée (jusqu'à 0,42 m d
 ## Arceaux remis, fronts au mitoyen (B1049, B1047, 28 déc., paquet v8)
 
 Huit arceaux (six avant T710, cinq après) et trois vélos à prendre. À l'ouest, les fronts commencent au mitoyen du relevé, 0,5 m après la porte : la vue lointaine s'efface à 47 m de la voiture à 8 m/s, 54 m à 14 m/s, 47 m à 4 m/s (33,9 m avant), et `borneLoin` a disparu des essais. L'immeuble passé chez `maubeuge3` garde son ombre ici (`ombre_voisin`), sinon la chaussée était au soleil de 7 à 11 m après la porte. Restent ôtées : deux bornes. Causes et règle : `maubeuge.md`, « Restes ».
+
+## T710, suites : vitres de la gare, maisons distinctes (B1024, B960, 29 déc., paquet v9)
+
+- **Vitres** : les baies de l'annexe et du flanc est étaient d'un seul bleu nuit à l'ombre. Chaque baie montre maintenant une salle sombre en bas et un ciel pâle renvoyé en haut, carreau par carreau ; un store baissé sur sept aux étages (`gare_nord.py`). La grande verrière du pignon n'a pas changé.
+- `variantes` et `voisines_distinctes` "fronts" allumés : ils manquaient. Pas vérifié : iPhone, temps d'image.
+
+## B1081 (29 déc., paquet v10)
+
+Rebâti parce qu'il montre le sol de `maubeuge3` v13 à sa porte ; rien d'autre ne change.
+
+## B1082 (29 déc., paquet v11)
+
+Rebâti parce qu'il montre le carrefour, les arbres et la rive nord de `maubeuge3` v14 à sa porte ; rien d'autre ne change. Seuls les maillages et images `repli-*` ont changé d'octets.

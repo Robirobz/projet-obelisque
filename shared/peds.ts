@@ -78,9 +78,10 @@ export function stepKnocked(p: Ped, dt: number, sol = true): boolean {
   if (auRepos(p)) { p.amp = 0; p.down -= dt; }                                    // immobile tant que rien ne le touche (gisant.ts)
   else {
     depart(p);
+    const x0 = s.x, y0 = s.y;
     p.vz -= 16 * dt; p.z += p.vz * dt; s.x += s.vx * dt; s.y += s.vy * dt;
     if (p.z <= 0) { p.z = 0; if (p.vz < -3) p.vz = -p.vz * 0.25; else p.vz = 0; const f = Math.max(0, 1 - 6 * dt); s.vx *= f; s.vy *= f; }
-    if (sol) { collideStatics(s); bornerCorps(s, 1); }                              // glisse au sol sans traverser le décor
+    if (sol) { collideStatics(s, x0, y0); bornerCorps(s, 1); }                              // glisse au sol sans traverser le décor
     s.h = p.spin; p.tilt = Math.min(Math.PI / 2, p.tilt + TILT_CHUTE * dt); p.amp = 0;
     if (p.z === 0 && (p.tk || p.roue || det.hypot(s.vx, s.vy) < 0.3)) p.down -= dt;   // plaqué, ou emporté par une voiture : le temps court même en glissant
   }
@@ -176,7 +177,8 @@ function stepPedsInner(peds: Ped[], avoid: readonly Autre[], dt: number, go: rea
       continue;
     }
     if (p.stag > 0) { stepStagger(p, cars, dt); continue; }                         // titube après un coup : contre une carrosserie, il s'arrête (B494)
-    if (stepLunge(p, dt)) { collideStatics(s); horsVoitures(s, cars); continue; }   // son propre geste : pas vers la cible, ou bloqué après un plaquage
+    const lx = s.x, ly = s.y;
+    if (stepLunge(p, dt)) { collideStatics(s, lx, ly); horsVoitures(s, cars); continue; }   // son propre geste : pas vers la cible, ou bloqué après un plaquage
     if (p.tilt > 0) { depart(p); p.tilt = Math.max(0, p.tilt - RISE_RATE * dt); }                     // se relève
     const outside = s.x < z[0] - 0.5 || s.x > z[1] + 0.5 || s.y < z[2] - 0.5 || s.y > z[3] + 0.5;   // projeté sur la chaussée : il regagne sa zone
     let dx = p.tx - s.x, dy = p.ty - s.y; const d = det.hypot(dx, dy);

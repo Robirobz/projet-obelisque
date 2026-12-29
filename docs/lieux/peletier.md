@@ -8,7 +8,7 @@ Deuxième des six lieux de la rue de Maubeuge (`maubeuge.md`) : La Fayette de la
 
 - Constructeur `croisee` (deux tronçons, le second à 52°) : `repere` [622,574 ; 1355,63 ; 47,45°], deux boîtes, la seconde tournée. Largeurs du relevé : 19 m à La Fayette, 14 m à Le Peletier (façades à 14,6 m).
 - Ouvert aux voitures, `proto` 9, `parent` `fayette`, `sansPlace` 0, porte reculée de 3 m. 20 voitures garées sur deux lignes (`garees_lignes`), dans le sens réel.
-- Notre-Dame-de-Lorette ferme la rue Laffitte (vue depuis le carrefour) : volume simple `eglise_loin` (nef, portique, fronton), et `ouverts` pour que le cadre ne bouche pas la rue. Détail à faire : budget réservé 3 000 triangles.
+- Notre-Dame-de-Lorette ferme la rue Laffitte (vue depuis le carrefour) : `eglise_loin`, refaite en B1080 (fin de cette fiche) ; `ouverts` pour que le cadre ne bouche pas la rue.
 - Chaussée : `grain_route` [0,1 ; 0,09] au lieu de [0,32 ; 0,09] : pas de grandes taches sur les vues regardées.
 - Des potelets ferment un coin du virage qui arrêtait sans rien de dessiné.
 
@@ -111,3 +111,16 @@ Redan du carrefour (766 ; 1498) en pan coupé ; poteaux à 0,95 m ; rangées gar
 ## Mobilier remis (B1050, 28 déc., paquet v13)
 
 Un réverbère et une corbeille revenus (21 et 7, comme avant T710). Restent ôtées : une borne sans passage de 0,95 m et la voiture à 0,90 m sur le trottoir. Causes et règle : `maubeuge.md`, « Restes ».
+
+## T710, suites : plaque et maisons distinctes (B950, B960, 29 déc., paquet v14)
+
+Au « 586 G » (736,9 ; 1581,4), plaque blanche lisse de l'administration à côté de la porte. `voisines_distinctes` "fronts" : 7 couples de maisons voisines du même dessin avant, aucun après. Notre-Dame-de-Lorette ne se voit pas de (685 ; 1424), cap 99,5. Pas vérifié : iPhone, temps d'image.
+
+## B1080 : Notre-Dame-de-Lorette refaite (29 déc., paquet v15, `maubeuge1` v13)
+
+- **Un seul dessin**, `tools/lieux/commun/lorette.py` (`poser`), pour les deux lieux : mêmes volumes, même pierre, même place (portail en (651,17 ; 1637,56), axe à 102,4°). `eglise_loin` ne fait plus que l'appeler ; l'ancien volume et son `chevet` sont ôtés.
+- **Mesures** : emprise d'OpenStreetMap, hauteurs du LiDAR HD de l'IGN : égout du portique 17,6 m, faîte 20,7, bas-côtés 12,1, tour de 7 m de côté centrée à 52,5 m du portail, haute de 34,2 m. L'ancienne tour (9 m, 31 m) était fausse.
+- **Dessin**, d'après photos de Wikimedia Commons et Panoramax (la pierre est celle d'après le ravalement ; en 2021 elle était noire) : quatre colonnes corinthiennes détachées du mur, dédicace BEATAE·MARIAE·VIRGINI·LAVRETANAE, fronton sculpté, trois statues, bas-côtés en retrait, abside, baies cintrées à claustra, grille, bacs plantés.
+- **D'où on la voit** (calcul sur les triangles du paquet, œil à 2,7 m, puis captures) : tout entière au bout de la rue Laffitte, du passage clouté du carrefour La Fayette ((691,4 ; 1443,9) cap 102) ; elle y est petite, à 200 m. Du carrefour de Châteaudun dans `maubeuge1`, un angle du portique seulement ((736,4 ; 1625,6) cap 172). Les rues de Châteaudun et Fléchier qui la bordent sont hors de l'aire : ces deux vues ont été prises en caméra libre.
+- **Coût** (`lieu.mjs`) : 33 appels (inchangé) ; pire vue 40 448 puis 50 349 triangles ; 18 Mio ; paquet 1 494 136 puis 1 590 552 octets, 1 187 199 téléchargés. `maubeuge1` : 38 appels (inchangé), 45 756 puis 54 976 triangles, 1 381 698 octets téléchargés.
+- **Pas vérifié** : temps d'image, iPhone, nuit. Essai : `client/test/b1080.test.mjs`.

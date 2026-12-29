@@ -1,6 +1,6 @@
 # Refaire les devantures d'une rue, un numéro à la fois
 
-Méthode gardée de l'essai T732 (8, rue Godot-de-Mauroy, 28 déc. 2026) : passe 1 refusée par le propriétaire, passe 2 approuvée (« ça va exactement dans le bon sens »). Il décide quand et quels numéros. Il s'agit de la devanture simple, vue de la chaussée ; l'intérieur et le gros plan sont le rôle d'un autre agent.
+Méthode gardée de l'essai T732 (8, rue Godot-de-Mauroy, 28 déc. 2026) : passe 1 refusée par le propriétaire, passe 2 approuvée (« ça va exactement dans le bon sens »). Il décide quand et quels numéros. Il s'agit de la devanture simple, vue de la chaussée ; l'intérieur et le gros plan sont le rôle d'un autre agent (`builder-devanture`, `devantures-hd.md`).
 
 ## Déroulé (orchestrateur)
 

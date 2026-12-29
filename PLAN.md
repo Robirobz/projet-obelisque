@@ -25,8 +25,11 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | doing | builder-visual | Owner's go 28 Dec; merge once ready (owner) |
-| T732 | Godot no. 8 (`vignon.md`, v13): look approved; left: iPhone | review | builder-visual | - |
+| T741 | HD shop fronts: inside shared by trade, downloaded once (owner, 29 Dec; `devantures-hd.md`) | todo | builder-devanture | T736 |
+| T742 | HD bakery base: Paulo of `malesherbes`, then another bakery; outside per address | todo | builder-devanture | T741 |
+| T743 | HD shop fronts: unlit inside at identical picture, then frame time | todo | builder-devanture | T737 |
+| T751 | Godot no. 41, first try of the Sonnet front agent (`devantures.md`); then assemble | doing | builder-devanture-simple | T746 |
+| T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | review | builder-visual | PR #319 merged and reviewed. 29 Dec, PR #320 merged and reviewed: the one sphinx in place (`galerie` v8, 59,675 of 60,000 triangles), B1072, B818. Limits: the sphinx is not visible from the garden (terrace wall of `carrousel`); its pier is taller than the real one. Not seen on an iPhone, frame time not measured. Left: `louvre.md` rows, B1070. B876: evocations kept unless the owner says otherwise. Merge once ready (owner) |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
 | T730 | Clichy ground (`clichy.md`) | review | builder-visual | - |
 | T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | review | builder-visual | T710 |
@@ -39,21 +42,11 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B1010 | `fayette`: bare corner wall (`angles_arrondis`) | review | | T651 |
 | B1011 | Shop names of the Maubeuge places: search homonyms, replace the common ones | review | builder | T710. `fayette` v4: names searched, 12 changed; 135 of sud and `peletier` unsearched (B962). INPI not reachable. |
 | B949 | Glazed office façade, plain ground floors | review | builder-visual | T651 |
-| B960 | Other Maubeuge fiches: turn on the T651 keys (`fiche.md`) | todo | | T651 |
 | B961 | `fayette`: step 3b leftovers (`fayette.md`) | todo | | T651 |
-| B1012 | `maubeuge2`: notables and plaques never seen in the game, plaque of no. 45 missing (rest done, T654) | todo | | T654 |
-| B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | todo | | T710 |
 | T616, T617 | `amsterdam.md` | doing | | |
-| B1051 | T580: on foot, young tree crown half open while he stands still (`ouvre.ts`) | review | | Now whole or gone (two thresholds, timed fade), trunk with it. Left: the shadow stays. iPhone not seen; `ab`: owner says no need |
-| B1052 | T580: closed `galerie` seen from the Louvre: white blocks | review | | `louvre` v8, not rebuilt; older than PR #314. Left: plain road up close, slow network only (`louvre.md`) |
-| B909 | (T593) `carrousel` v5, `tuileries` v22: garden hoops blended, no longer dashes. East gate: no jump where it opens, not rebuilt. Frame time not measured | review | | T580 |
 | T729 | Opéra : B934, B935 (`garnier.md`) | review | | `garnier` v10, `opera` v12, with PR #302. Left: iPhone, frame time |
 | B1035 | `fayette` v13 rebuilt differs (far views): v14 | todo | | |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
-| B883 | `carree` v5 à relire : vue lointaine recoupée dans `louvre` v7 (dallage, pyramide, arbres, arcade) ; fermée ou ouverte, l'arche est la même (`louvre.md`, `PROGRESS.md`). Grilles sans tirets. `quai` à relire aussi (`quai-loin`). Limites : nuit, iPhone non vus | review | | T580 |
-| B1056 | Passage de l'Horloge vu de la cour Napoléon, `carree` fermée : pierre plus pâle et plafond noir (copie dans `louvre`) ; visible de près si le paquet tarde | todo | | T580 |
-| B878 | Quays: flat left-bank wall, repeated façades, small barges | todo | | T580 |
-| B876 | Saint-Roch and the Vendôme column; garden works « La Foule », « Force et Tendresse », from photos | todo | | T580 |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T611–T695 (not T650–T656), T700–T705 | **Champs-Élysées jusqu'à l'Étoile** : en jeu, serveur redéployé le 28 déc. La suite, dans l'ordre : `docs/lieux/champs-reste.md` ; à faire : T612, T615 | todo | | |
@@ -84,7 +77,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B741 | After T392: give the zones' trees a chosen look (`poserAllure`) and redraw the baked tree shadows on the new outlines |
 | B531 | Found in T250: the railing of the east garden gate (by the Tuileries terrace wall, another mesh than the west fence of `bords.ts`) still has fat matte-yellow pyramid tips; give it the slender gilded spearheads of T250 (`GRILLE`) |
 | B283 | After T111: the loggia glass mask (1024 × 512) could be stored at half width (about −1.4 MB of GPU memory) if soft glass edges on the pavilions hold up close; each pavilion flank repeats one bay variant three times. |
-| B249 | Climbing (T56c): relay the path length and the edge's normal with a gesture (the pose assumes 1.1 m). Also the post's centre and radius (`px`, `py`, `pr`, `b`): a relayed leapfrog is drawn as a one-hand vault. |
+| B249 | Climbing (T56c): relay the path length and the edge's normal with a gesture (the pose assumes 1.1 m; hands sit off the edge line on oblique approaches). Since 23 Dec also the post's centre and radius and the edge share of a jump down (`px`, `py`, `pr`, `b`): a relayed bollard move is drawn as the one-hand vault, not the leapfrog. |
 | B492 | Server (T221, B247): gestures between two people on top. `server/index.ts`: feet within 0.35 m of each other (`memeNiveau`) instead of `low`, height carried in `take`, `npc`, `guard`; then lift the online limits (`niveauDistant`, `findTake`, `npcTarget`) and send the friend message from a top. Detail: `PLAN-archive.md` |
 | B362 | After T146: within 0.3 m of a kerb the standing height is a ramp (`groundSmooth`), so soles float or sink by 2.5 to 7 cm there; seen in close-up only. Fix: a step up in time or a height per foot. Detail: `PLAN-archive.md` |
 | B2 | Battle-royale style mode, the owner's second gameplay option after free roam |
@@ -243,7 +236,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B840 | (T531) Open the sound before JOUER's tap | todo |
 | B856 | (T555) Notables to draw first: Assumption (`royale`) | todo |
 | B857 | (T555) Then the rank 2 ones marked B857 in `tools/lieux/*/notables.json`: belfry, theatres, statues | todo |
-| B1041 | (B930) `louvre` rebuild drifts its far ground | todo |
 | B896 | (T568) Ferns round the bronze tree | todo |
 | B864 | (T561) `champs`, first: Grand Palais porch, gilded bridge, Coq gate, Marigny (false block there), Clemenceau, de Gaulle | todo |
 | B866 | (T563) Parent and child packs read each other: a new version needs a copy first | todo |
@@ -253,7 +245,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B906 | (T573) `champs`: Petit Palais porch, (-481 ; -140) heading 225: the raised camera sees sky through missing faces of the pack | todo |
 | B1062 | (T581) `havre`: mansards with round windows south of it; free 1,500 triangles first | todo |
 | B870 | (T490) notables marked B870 (`notables.json`): Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
-| B818 | (T481) Tuileries, `carrousel`, `rondpoint` : on peut rester debout dans un bassin (bandes) | todo |
 
 ## For later: multiplayer and server deployment
 
@@ -328,13 +319,12 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1057 | Godot south of Sèze: nos. 1–4 out of reach, bare corner (`vignon.md`) | todo |
 | B1058 | Godot shops misplaced, Grainette (`vignon.md`) | todo |
 | B1059 | Beside Godot no. 8: nos. 6, 10 and its door unlike the photo (`vignon.md`) | todo |
-| B1047 | `maubeuge4` far view: fronts cut at the party wall, swapped at 47 m or more, bound back to 35 (`maubeuge.md`) | review |
-| B1049 | Posts keep off future rack spots: `maubeuge4` has 8 racks, 3 bikes; racks in `t710-suites` | review |
-| B1050 | Maubeuge furniture back (1 light, 5 lamps, 9 bins); 10 bollards, 4 cars rightly out | review |
-| B1054 | B909: next `carrousel` build must also copy `tuileries-arceaux` (`vue_lointaine.py`), or its view of the garden loses the hoops | todo |
-| B1055 | B909: thin dotted white line on the ground by the garden's east gate, seen from (583 ; 60); cause unknown | todo |
+| B1070 | (B1066) même vue : lanternes et statue du pont, passage piéton | todo |
 | B1028 | `havre`→`amsterdam`: far façades at 7–14 m; `pepiniere-sol` (-154 ; 1162): not seen | todo |
-| B1031 | T715: walls of a neighbour inside an open place, 27 pairs named in `t715-murs`; worst: `rohan`→`tuileries`, `royale`→`malesherbes`, `rivoli`→`carrousel`, `augustin`→`havre` | todo |
+| B1031 | T715: walls of a neighbour inside an open place, 28 pairs named in `t715-murs`; worst: `rohan`→`tuileries`, `royale`→`malesherbes`, `rivoli`→`carrousel`, `augustin`→`havre` | todo |
 | B1032 | T726: 151 draw calls at (58 ; 659), one pass for shop glass would save about 3; rebuild `havre` (18 old vertices, `t402`); bare horizon at the end of rue Saint-Lazare while `havre` is not loaded; a tight car turn out of rue Tronchet hits the lamp-post (8.1 ; 889) | todo |
 | B921 | (T714) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
+| B1078 | (T710) `havre` v21 and `haussmann` v21: rebuilding them with unchanged tools gives another pack (neighbour views and some posts older than the tools; `haussmann` also has `opera` v14 to pick up): rebuild both with `--tours`, bump, compare | todo |
+| B1091 | (B1084) A body outside a basin can always leave: wedged between rim and hedge it slides along them, a hollow between basin boxes counts as water, a ride that bounced for ever stays down after 3 bounces. On foot, all rides, after a fall, a jump, leaving a car; six zones (`b1091-bassins`). Limits: passes 0.2 m from the water at the tightest, a ride's nose may enter the hedge there. Not verified: iPhone, rendering tests, `multi` | review |
+| B1082 | (B1081) `maubeuge3` v14: boulevard de Magenta open and planted from the City survey, four rows, about 110 m each way; north-bank signals, posts, blank panel, bollards, bike stands. 36 calls (same), 46,001 → 49,368 triangles. `maubeuge4` v11 follows. Left: generic fronts beyond the frame; posts placed within 1.5 m. Not checked: night, frame time, iPhone | review |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |

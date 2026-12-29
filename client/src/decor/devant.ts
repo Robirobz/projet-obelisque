@@ -421,6 +421,14 @@ export function inscrire(racine: THREE.Object3D): number {
   voir(racine);
   return n;
 }
+/** T736 : retire de la règle un matériau qu'on libère en cours de partie (devanture proche) : la liste le garderait, et ses textures avec lui. */
+export function desinscrire(m: THREE.Material): void {
+  let i = inscrits.indexOf(m); if (i < 0) return;
+  // les `rang` premiers restent les tramés
+  if (i < rang) { inscrits[i] = inscrits[--rang]; i = rang; }
+  inscrits[i] = inscrits[inscrits.length - 1]; inscrits.pop(); connus.delete(m); parMat.delete(m);
+  for (let k = file.length - 1; k >= 0; k--) if (file[k].m === m) file.splice(k, 1);
+}
 /** Une copie d'un matériau inscrit, posée en cours de route (photos HD), suit la même règle. */
 export function suivre(m: THREE.Material): void { if (!connus.has(m) && admis(m) && m.customProgramCacheKey().includes('|devant')) accrocher(m); }
 /** Le matériau suit-il la règle ? */

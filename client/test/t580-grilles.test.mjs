@@ -98,3 +98,19 @@ describe('arceaux des pelouses des Tuileries', () => {
     for (const m of P.mailles.filter(m => m.mat === 'z-ajoure')) { let k = 0; for (let i = 1; i < m.att.uv.a.length; i += 2) { const y = m.att.uv.a[i] * 1536; if (y > 994 && y < 1022) k++; } expect(k, m.nom).toBe(0); }
   });
 });
+
+// B1055 : le ciel que reflètent les bassins est un cylindre enterré autour d'eux ; son bord haut, à zéro tout rond, perçait le sol en pointillé blanc.
+it.each(['tuileries', 'carrousel', 'louvre'])('%s : aucun reflet enterré ne monte au ras du sol', async nom => {
+  const { mailles } = (await charger(nom)).paquet, fautes = []; let enterres = 0;
+  for (const m of mailles.filter(q => q.att.color && q.att.uv)) for (let i = 0, p = m.att.position.a; m.idx && i < m.idx.length; i += 3) {
+    const y = [0, 1, 2].map(k => p[m.idx[i + k] * 3 + 1]), haut = Math.max(...y); if (Math.min(...y) > -5 || haut > 0.05) continue;
+    enterres++; if (haut > -0.05) fautes.push(m.nom);
+  }
+  expect(enterres).toBeGreaterThan(20); expect(fautes).toEqual([]);
+});
+// B1054 : les arceaux ont quitté le feuillage du jardin (B909) ; la copie que porte `carrousel` doit les garder, sur la bande `arceaux` de sa feuille.
+it('carrousel : le jardin vu porte fermée garde ses arceaux', async () => {
+  const P = (await charger('carrousel')).paquet, m = P.mailles.find(q => q.nom === 'repli-feuillage'), p = m.att.position.a, uv = m.att.uv.a; let n = 0;
+  for (let i = 0; i < m.idx.length; i += 3) { const t = [0, 1, 2].map(k => m.idx[i + k]), Y = t.map(j => p[j * 3 + 1]); if (t.every(j => { const v = uv[j * 2 + 1] * 1216; return v >= 927 && v <= 961; }) && Math.max(...Y) < 0.5) n++; }
+  expect(n).toBeGreaterThan(40);
+});

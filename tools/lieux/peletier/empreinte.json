@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 13,
+  "version": 15,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -100,13 +100,14 @@
      "genre": "eglise_loin",
      "dans": [],
      "axe": [
-      649.5,
-      1637.5,
-      99.5
+      651.17,
+      1637.56,
+      102.4
      ],
      "rue": [
       10,
-      82
+      82,
+      99.5
      ]
     }
    ],
@@ -131,6 +132,17 @@
     ]
    ],
    "pieces": [
+    {
+     "genre": "plaques",
+     "liste": [
+      [
+       -68.47,
+       243.58,
+       -37.8,
+       "blanc"
+      ]
+     ]
+    },
     {
      "genre": "potelets",
      "a": [
@@ -803,7 +815,7 @@
      "tarif"
     ]
    ],
-   "voisines_distinctes": true,
+   "voisines_distinctes": "fronts",
    "fronts_par_immeuble": true,
    "terrasses": 0,
    "angles_arrondis": true,
@@ -890,5 +902,5 @@
    }
   }
  },
- "sha256": "074e00c0af901f5ee5103a70a1f44e2a7ffbef1f45a27cb534435410ee96670f"
+ "sha256": "c124f741da5414268749ccab6456ab5004678aa1187eb2ebe2495c4be2f325c6"
 }

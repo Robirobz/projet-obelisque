@@ -10,13 +10,13 @@ const ENTRE = l => `ne se touchent pas, le mur part quand ${l}, entre les deux, 
 const CONNUS = {
   // voisins directs : à corriger, un lieu à la fois
   'opera > garnier': [221, 'à corriger : loin-fayette-volumes dans la rue'], 'opera > fayette': [18, 'à corriger : murs de l\'angle, trois mètres'],
-  'fayette > garnier': [161, 'à corriger : murs de fayette au bord de la place Diaghilev'], 'louvre > galerie': [244, 'à corriger : mur de fond du guichet'],
+  'fayette > garnier': [161, 'à corriger : murs de fayette au bord de la place Diaghilev'], 'louvre > galerie': [245, 'à corriger : mur de fond du guichet (244 avant B1066 : la voûte va 0,5 m plus loin, jusqu\'à l\'arche du quai)'],
   'pepiniere > malesherbes': [127, 'à corriger : murs au croisement'], 'haussmann > havre': [24, 'loin-augustin-mur, vu du boulevard à 611 pixels au plus : gardé'],
   'havre > augustin': [206, 'fond de la rue vu de havre à environ 1 000 pixels : gardé'], 'augustin > havre': [728, 'à corriger : murs d\'augustin rue de la Pépinière'],
   // lieux qui ne se touchent pas
   'vignon > haussmann': [118, ENTRE('tronchet')], 'royale > malesherbes': [1634, ENTRE('madeleine')], 'madeleine > haussmann': [2, ENTRE('tronchet')], 'tronchet > malesherbes': [291, ENTRE('madeleine')],
   'haussmann > garnier': [582, ENTRE('opera')], 'haussmann > fayette': [137, ENTRE('opera')], 'havre > clichy': [40, ENTRE('amsterdam')],
-  'carrousel > galerie': [488, ENTRE('louvre')], 'rivoli > carrousel': [1592, ENTRE('rohan')], 'rohan > tuileries': [2504, ENTRE('rivoli')], 'rohan > galerie': [122, ENTRE('louvre')],
+  'carrousel > galerie': [488, ENTRE('louvre')], 'carrousel > carree': [4, ENTRE('louvre')], 'rivoli > carrousel': [1592, ENTRE('rohan')], 'rohan > tuileries': [2504, ENTRE('rivoli')], 'rohan > galerie': [122, ENTRE('louvre')],
   'garnier > fayette': [208, ENTRE('opera')], 'vendome > tuileries': [278, ENTRE('rivoli')], 'pepiniere > haussmann': [167, ENTRE('augustin')],
   'havre > mathurins': [132, ENTRE('pepiniere')], 'pepiniere > mathurins': [44, ENTRE('augustin')], 'vignon > mathurins': [32, ENTRE('tronchet')], 'mathurins > vignon': [31, ENTRE('tronchet')]
 };
