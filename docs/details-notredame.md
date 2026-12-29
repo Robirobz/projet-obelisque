@@ -39,7 +39,7 @@ Teintes : pierre nettoyée (214, 201, 176) (supposé ; médiane mesurée sur la 
 - Niveaux de la façade ouest, mesurés sur une photo de 2025, à ±0,5 m : portails 16,5 ; galerie des rois 16,5-20,6 ; balustrade 22,6 ; rose, centre 27,5, diamètre 9,5 ; cordon 35,3-36,2 ; arcature 36,2-44,7 ; baies des tours jusqu'à 63,6 ; parapet 68,8.
 - Égout et faîte des masses (OpenCities, OSM) : Hôtel-Dieu 12 et 15, ailes 9 et 12, entrée 6 et 9 ; préfecture, pavillons 30 et 40, ailes 25 et 30, centre 15 et 20 ; presbytère 9,5 et 12,5.
 - (supposé) : roses du transept, égout des tribunes (19,5), fenêtres des masses, toutes les teintes, tracé droit et large de 7 m de l'ancienne rue Neuve-Notre-Dame (pavés), parcelles des maisons disparues (traits sombres).
-- Reste : portails, roses, galerie des rois, statues, fenêtres des masses, arbres, boutiques, Charlemagne, point zéro. **Bord sud** (y -397) : simple rangée de potelets, sans parapet, quai ni eau ; il attend l'outil commun des quais (`arts`). Les maisons de la rue du Cloître restent génériques. Au sol, les traits d'est en ouest sont flous (un point de la feuille y fait 0,5 m).
+- Reste : portails, roses, galerie des rois, statues, fenêtres des masses, arbres, boutiques, Charlemagne, point zéro. **Bord sud** (y -397) : simple rangée de potelets, sans parapet, quai ni eau ; à faire avec l'outil commun des quais (`commun/fleuve.py`, T822). Les maisons de la rue du Cloître restent génériques. Au sol, les traits d'est en ouest sont flous (un point de la feuille y fait 0,5 m).
 
 ## Sources
 Panoramax (instance OpenStreetMap France, photos de 2025) : 0ca5d80e, 174b5861, 9f84e93c, 8cf17a79, 35db8e7c, 7e4a7e2c, dcab37ce, bc3059b1, aef7fa2b. © les contributeurs d'OpenStreetMap (ODbL), Ville de Paris (ODbL), OpenCities.
