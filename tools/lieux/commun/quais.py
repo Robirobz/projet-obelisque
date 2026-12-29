@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFilter
 import atlas_quais as AQ
 import atlas_rivoli as AR
 import berge_gauche as BG
+import caches as CA
 import facade_quais as FQ
 import raccord as RA
 import rive_gauche as RG
@@ -434,7 +435,7 @@ class Quais:
     # --------------------------------------------------------------- écriture
     def rendre(self):
         nom, P, L, F, rl = self.nom, self.P, self.L, self.F, self.rl; self.boites, self.oeuvres = [], []; aire = self.aires(); portes, l = self.lieu_quai() if self.quai else self.lieu_galerie(); self.plan(); self.separateurs(); self.peinture(); self.reverberes()
-        self.peindre(); sol = self.sol(); mailles, textures, mats = SL.rendre_sol(nom, self.Fe, sol, self.aretes, self.traits); mats[0]['sel'] = self.st.get('sel', 1)
+        self.peindre(); sol = self.sol(); mailles, textures, mats = SL.rendre_sol(nom, self.Fe, sol, self.aretes, self.traits, une_page=not self.quai); mats[0]['sel'] = self.st.get('sel', 1)
         for base, mat, m in (('mur', 'z-rue', P.soleil), ('mur-dos', 'z-rue-dos', P.dos), ('mur-ombre', 'z-rue-ombre', P.ombre)):
             for q, e in (('', m),): mailles.append(dict(nom='%s-%s%s' % (nom, base, q), mat=mat, m=e))
         mailles += [dict(nom=l, mat='z-rue', m=L.soleil), dict(nom=l + '-dos', mat='z-rue-dos', m=RI.souder(L.dos, L.ombre)), dict(nom=l + '-sol', mat='vcFlat', m=self.LF)] + ([dict(nom=l + '-fer', mat='z-ajoure', m=self.LG)] if self.quai else [])
@@ -451,6 +452,7 @@ class Quais:
             e['plans'] = 1; pas = {'position': 256, 'normal': 64, 'uv': 4096, 'color': 256}
             for k, v in e['m'].a.items():
                 if k in pas: e['m'].a[k] = (np.round(np.asarray(v) * pas[k]) / pas[k]).tolist()
+        if 'caches' in self.st: mailles = CA.retirer(nom, mailles, aussi=self.st['caches'].get('aussi', ()))      # T827 : sans les faces qu'on ne voit de nulle part (`caches.py`), après l'arrondi : les clefs sont celles du paquet
         if not self.quai:                                                      # T504 : le Louvre par ses guichets du sud ; son sol commence au bout des passages
             q = VL.Baies(LOUVRE, BOUT, [(u, r + 0.4) for u, r in PASSAGES], 1); mailles[0]['m'] = q.percer(mailles[0]['m'], 24.0, -0.1)
             VL.par_les_guichets(mailles, textures, mats, 'louvre', 'loin-louvre', q, 5.0, 8.9, (-34, -0.1, 34, 75), 'z-palais', {'vcFlat': (196, 186, 164)}, 5, 30, sans=('louvre-eau', 'louvre-verre', 'louvre-chassis', 'louvre-ossature', 'louvre-jets', 'louvre-haies'), fond=300.0)
