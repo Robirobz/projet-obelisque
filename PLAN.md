@@ -27,7 +27,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|---|---|
 | T741 | HD shop fronts: inside shared by trade, downloaded once (owner, 29 Dec; `devantures-hd.md`). Paulo as bakery pack plus own outside, same photos. On the branch. Left: fresh-eyes review, iPhone, frame time | review | builder-devanture | T736 |
 | T744 | HD shop fronts: network and slow-phone recovery, load while running (B1089, B1090; `devantures-hd.md`) | todo | builder-gameplay | T741 |
-| T742 | HD bakery 2: Paulo of `malesherbes`, own outside, trade pack as is | todo | builder-devanture | T741 |
+| T742 | HD bakery 2: Paulo of `malesherbes` (11 m, two black awnings, pastry in the large window), trade pack unchanged, no new code in it. 5,987 triangles, 78,184 bytes of its own, 3.34 MiB of textures (1.95 shared), 3 calls. B1087 stays open: this side never faces the game's sun. Not like the real shop: no terrace, awning stops at the corner. Left: fresh-eyes review, iPhone, night, frame time | review | builder-devanture | T741 |
 | T745 | HD bakery 3: another name, own outside, trade pack as is | todo | builder-devanture | T742 |
 | T749 | Special shop insides are never overwritten (owner, 29 Dec): lock in the tool and test (`devantures-hd.md`) | doing | builder-gameplay | T741 |
 | T743 | HD shop fronts: unlit inside at identical picture, then frame time | todo | builder-devanture | T737 |
