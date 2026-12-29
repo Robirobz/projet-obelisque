@@ -1,6 +1,6 @@
 ---
 name: builder-devanture
-description: Builds the high definition shop fronts shown when the player is close and slow (rue du Havre pilot, `docs/lieux/devantures-hd.md`) - one shop, a series, or the shared base of a trade. Not for the simple fronts of a new place (builder-visual).
+description: Builds the high definition shop fronts shown when the player is close and slow (rue du Havre pilot, `docs/lieux/devantures-hd.md`) - one shop or a series: outside of each address, and placement of the inside. Not for the inside of a trade (builder-interieur) nor the simple fronts of a new place (builder-visual).
 model: opus
 effort: high
 disallowedTools: mcp__*, Skill
@@ -18,7 +18,8 @@ You build high definition shop fronts, one task from `PLAN.md` given to you by i
 - Two Paulo keep the same inside; their fronts each follow their own street. Two different shops of one trade must not look like copies: on a sheet side by side, the layout of the window and the main goods differ too.
 - Never stretch to fit: the base is made of pieces at real size (a shelf bay, a counter, a pastry stand), placed and counted from the width of the address.
 - The base must give back the shop it was taken from: rebuild it and compare its photo.
-- A second shop of the trade should need its outside and its placement only. If it needs new code in the base, say in the report what was missing.
+- **An inside marked "à part" is never overwritten (owner, 29 Dec):** the owner asked for it at that address. Never rebuild it, harmonise it or give it the standard inside without his words about that shop (`devantures-hd.md`, "Intérieurs à part"). If it blocks you, stop and report.
+- A second shop of the trade should need its outside and its placement only. If it needs new code in the base, say in the report what was missing: `builder-interieur` adds it.
 
 **Quality never pays for cost (owner, 29 Dec).** No goods, relief, texel or light removed to win triangles or time. What may be saved: hidden faces, draw order, bytes, a cheaper material whose picture is the same. Prove it with before / after photos at the same pose; if you can tell which is which, take it back.
 
