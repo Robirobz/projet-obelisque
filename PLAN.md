@@ -23,6 +23,12 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
+| T781 | Louvre to Notre-Dame (owner, 29 Dec: "mapper depuis le Louvre jusqu'à l'église Notre-Dame de Paris"): five chained places, by car along the quay, on foot from the cour Carrée. One PR per place, west to east | doing | orchestrator | Rows `rue:` below. Notre-Dame is 2,490 m from the obelisk (limit 3,500); `ZONES_PROTO` 16 needed, so closed online until the server is redeployed by hand |
+| T782 | `arts`: survey and draft (quai François-Mitterrand, pont des Arts) | doing | builder | Out of the game (`horsJeu`) until joined |
+| T783 | `colonnade`: survey and draft (Colonnade, place du Louvre) | doing | builder | Out of the game (`horsJeu`) until joined |
+| T784 | `pontneuf`: survey and draft (quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine) | doing | builder | Out of the game (`horsJeu`) until joined |
+| T785 | `orfevres`: survey and draft (quai des Orfèvres, Palais, Sainte-Chapelle) | doing | builder | Out of the game (`horsJeu`) until joined |
+| T786 | `notredame`: survey and draft (parvis et cathédrale) | doing | builder | Out of the game (`horsJeu`) until joined |
 | T775 | Records top 3 on a paper taped to the back of the Grand Prix and Christmas cabins (owner, 29 Dec) | review | builder | `decor.md`, `jeu.md`. Real board, repainted when it changes, empty lines left blank. Behind the cabin, REGARDER (two eyes) glides the camera to the sheet, DÉZOOMER back; stick, blow, hug, car or passage end it. No frame-time measurement; marker font and reading move to see on his iPhone. |
 | T767 | HD shop fronts: cut their extra frame time without any visible loss (owner, 29 Dec: "je préfère assumer ce coût plutôt que de perdre en qualité visible") | review | builder-devanture | Room of Edenne and Théma baked in its own mesh; any future lone shop too. Same image by eye (mean ≤ 0.34, max 9 of 255). Extra time at 3 m, hidden pixels skipped: 25 → 5 %; 10 m: 23–29 → 19–23 %. Paulo's 36 % was the software renderer's draw order. No pack, program or draw call more. Not seen: iPhone, night. `devantures-hd.md` |
 | B1160 | Grand Prix, review of PR #349. Done: « ASPIRATION » sign above the DRS button, with hysteresis; slipstream and DRS in `gp-enligne` (limits unchanged, 250 ms: p99 5.29/6 m, worst step 1.14/1.2 m); wording fixed, value not smoothed. Limits: not seen on an iPhone; no rendering test. | review | builder | `PROGRESS.md` B1160 |
@@ -44,6 +50,11 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 
 | Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
 |---|---|---|---|---|
+| rue:arts (quai François-Mitterrand, pont des Arts) | `claude/brave-brown-jrwdkw` | relevé en cours | `galerie` → `arts` (1108 ; -146), n (0,994 ; 0,11), voitures ; `galerie` à alléger d'abord : 3 675 triangles, 4 appels | `galerie`, `louvre` |
+| rue:colonnade (Colonnade, place du Louvre) | `claude/brave-brown-jrwdkw` | relevé en cours | `carree` → `colonnade` (1463 ; 53), à pied, possible sans alléger ; puis `arts` ou `pontneuf` | `carree` |
+| rue:pontneuf (quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine) | `claude/brave-brown-jrwdkw` | relevé en cours | `arts` → `pontneuf` (vers x 1500, à fixer au relevé) |  |
+| rue:orfevres (quai des Orfèvres, Palais, Sainte-Chapelle) | `claude/brave-brown-jrwdkw` | relevé en cours | `pontneuf` → `orfevres` (vers x 1850, à fixer) |  |
+| rue:notredame (parvis et cathédrale) | `claude/brave-brown-jrwdkw` | relevé en cours | `orfevres` → `notredame` (vers x 2200, à fixer) |  |
 
 ## Backlog (not ordered, not started)
 
