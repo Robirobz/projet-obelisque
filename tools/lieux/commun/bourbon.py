@@ -6,6 +6,7 @@ import json, math, os
 import numpy as np
 
 import bourbon_atlas as AT
+import bourbon_decor as BD
 import bourbon_facades as BF
 import bourbon_portique as BP
 import bourbon_sculpture as BS
@@ -101,7 +102,9 @@ class Bourbon(BR.Brouillon):
         for P in [[(-NU, NORD), (-NU, RIVE - 0.4), *decale(MUR_O[1:6], 0.4)], [(108.0, RIVE - 0.4), (NU, RIVE - 0.4), (NU, NORD)], *[decale(g, 0.3) for g in GRILLES]]:
             for a, b in zip(P, P[1:]): L = math.dist(a, b); SR.pied(self.Fe, *a, *b, (a[1] - b[1]) / L, (b[0] - a[0]) / L, 1.4, 0.78)
 
-    def meubler_rue(self): pass                                                  # le mobilier de rue relevé vient à l'étape 4 ; le brouillon posait des bacs et des bancs sur le pont
+    def arbres(self): BD.arbres(self)
+
+    def meubler_rue(self): BD.meubler(self, (MUR_O[:6], MUR_E), (GRILLES[0][::-1], GRILLES[4])); BD.bateaux(self, ARETE, EAU, PORT)
 
     def passe(self, x, y, garde=False):
         """Pas de clôture au bord de l'aire là où un parapet ou une grille arrête déjà, ni au-dessus de l'eau."""
@@ -301,7 +304,7 @@ class Bourbon(BR.Brouillon):
         self.monuments(); self.pont(); self.quais(); super().immeubles_pierre()
 
     def _matieres(self, mailles, textures, mats, copies):
-        super()._matieres(mailles, textures, mats, copies); nom = self.nom
+        super()._matieres(mailles, textures, mats, copies); nom = self.nom; BD.effacables(mailles, copies)
         mailles += [dict(nom=nom + '-palais', mat='vcFlatP', m=self.nu), dict(nom=nom + '-pont', mat='z-monument-quai', m=self.Q), dict(nom=nom + '-seine', mat='t38-seine', m=self.eau), dict(nom=nom + '-fronts', mat='z-monument-fronts', m=self.M), dict(nom=nom + '-fers', mat='z-grille-bourbon', m=self.B, ordre=1)]
         mailles.append(dict(nom=nom + '-portique', mat='z-monument-portique', m=self.S)); pres, loin = BP.figures(self, self.piedestaux); mailles += [dict(nom='statues', mat='z-statue', m=pres, modele=True), dict(nom='statues-loin', mat='z-statue', m=loin, modele=True)]
         copies.append(dict(nom='i-statues', modele='statues', mat='z-statue', niveaux=[['statues-loin', BP.LOIN]], poses=[BP.CENTRE[0], 0.0, -BP.CENTRE[1], 0.0, BP.ECHELLE])); textures += AT.textures() + BS.textures() + [dict(nom='grain', l=256, h=256, c=1, data=ST.grain(), rep=1, aniso=2)]

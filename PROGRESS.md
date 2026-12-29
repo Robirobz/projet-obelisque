@@ -9775,6 +9775,17 @@ Dessin, sources, décisions et limites : `docs/details-bourbon.md`, « Dessiné 
 - **Doublon de rang** `esplanade`/`montmartre` (38) au moment du push : `lieu.py` écrit le paquet puis s'arrête avant `shared/lieux/` ; ces fichiers ont été générés avec le rang 45 prévu, en mémoire. À relancer (`lieu.py bourbon`) quand T785 l'aura poussé ; d'ici là deux essais de `zones` restent rouges.
 - **Non vérifié** : iPhone, temps d'image, nuit et Noël avec le lieu ouvert. Aucune suite de rendu, vitest entier non lancé.
 
+## T783 : `bourbon`, étape 4, arbres, mobilier et bateaux (29 déc.)
+
+Dessin, mesures et limites : `docs/details-bourbon.md`, « Dessiné à l'étape 4 ». Paquet v6.
+
+- **Arbres clairsemés** : `arbres()` commun garde un arbre sur deux au-delà de 90 ; le lieu a sa propre fonction, le code commun n'a pas bougé.
+- **Couronnes plus basses qu'avant à la porte** au premier jet (5,66 m contre 6,36) alors que la hauteur visée était 6,2 : les cartes penchées pendaient dessous. Trouvé en mesurant les sommets, pas à l'image. Chaque carte est remontée ; plus bas sommet 6,98 m, l'essai le garde.
+- **Fût noir en travers de l'écran** quand la caméra touchait un réverbère : matière `vcFlat-efface`, déjà en jeu.
+- **Marche aux flèches** (sonde jetable) : du pont à la porte ouest et retour par le quai, le palais et le pont, tous les points atteints ; contre banc, bac, réverbère, arbre, borne, corbeille, deux parapets et haie de la porte, avec un témoin sans obstacle, le recul reste possible partout. Les sommets des couronnes ont bougé après cette marche, pas les solides.
+- **Essais** : `t783-decor.test.mjs` (6), tous rouges sur le paquet v5.
+- **Non vérifié** : iPhone, temps d'image, nuit et Noël avec le lieu ouvert. Aucune suite de rendu, vitest entier non lancé.
+
 ## T784 : relevé et brouillon de `esplanade` (29 déc.)
 
 - `tools/lieux/esplanade/` (fiche, candidats, notables), `tools/lieux/commun/esplanade.py` (barrières à 5,8 m, arbres à 6,9 m, bâtiments dans l'aire rendus solides, un pavillon du quai retiré), `client/public/zones/esplanade-v1.txt`, `shared/lieux/esplanade.ts` ; `docs/details-esplanade.md`, section dans `docs/lieux/commerces.md` (et « Relay | Relai » dans la table des marques). Fermé par `horsJeu`.

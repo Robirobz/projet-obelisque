@@ -39,7 +39,7 @@ Pierre du pont et des colonnes `#d8d2c2`, pierre salie en pied `#9a907c`, mur de
 - **Sol et tablier à fournir par le lieu** : `remplace` éteint `pont-loin`, `bourbon-loin`, `bourbon-massifs`, `esplanade-loin` ; derrière, il n'y a que le socle nu. Le tablier doit rester **exactement à la hauteur actuelle** : les voitures du trafic y roulent encore.
 - Trafic : la file 0 passe sur le pont en x = ±5 et saute à y ≈ −302 (`LANE_END`), soit au milieu du pont, dans l'aire (B1175). Lu dans `shared/world.ts`, pas vu en jeu.
 - Porte ouest vers `esplanade` : vers (−262 ; −450), à garder dégagée ; rien d'ouvert. L'aire du quai va jusqu'à x ≈ −272.
-- Réserve pour ce raccord : 4 000 triangles, 6 appels, 62 Ko. Après l'étape 3 : 1 276 804 octets (61 %), 29 550 triangles au pire, 24 appels, textures 19,3 Mio (80 %).
+- Réserve pour ce raccord : 4 000 triangles, 6 appels, 62 Ko. Après l'étape 3 : 1 276 804 octets (61 %), 29 550 triangles au pire, 24 appels, textures 19,3 Mio (80 %). Après l'étape 4 : « Dessiné à l'étape 4 ».
 - Commerces : aucun sur les fronts de l'aire. Le bar flottant Rosa Bonheur (−266 ; −395), indépendant, se verra du quai.
 - Droits, « Silhouettes génériques » (propriétaire, 29 déc.) : Albert Ier (Armand Martial, † 1960), monument Briand (Landowski † 1961, Bouchard † 1960), « La sphère des droits de l'homme » (Walter De Maria † 2013), « Promesse de Bonheur » (M. Papa Rostkowska † 2008). Un volume simple à leur place, sans copier l'œuvre : ni pose, ni visage, ni détail reconnaissable. Dessinées à l'étape 3 (`notables.json`, champ `droits`).
 - Bords du cadre (T783) : aucune façade de bout de rue au-dessus du fleuve, qui compte comme bâti (`p.bati`) ; elles barraient `quai` et `champs` (T715).
@@ -54,7 +54,6 @@ Tout est dans `tools/lieux/commun/bourbon.py` ; l'aire est écrite à la main da
 - **Palais et hôtels** : volumes, toits, perron de 30 marches, douze fûts lisses, entablement et fronton nus, en pierre lisse (`vcFlatP`) ; pont, quais et grilles en pierre appareillée (`t111-quai`).
 - **Socles** des quatre statues assises entre les grilles, aux places OSM.
 - **Photos** : aucune nouvelle vue. Commons a répondu 429 à chaque essai du 29 déc. ; les cotes « estime » restent donc des estimations.
-- **Reste** : étape 4, arbres (ceux du brouillon sont restés), mobilier, bateaux et drapeaux du port.
 
 ## Dessiné à l'étape 2 : les façades (T783, 29 déc.)
 
@@ -93,8 +92,22 @@ Vu : French Moments (cinq photos, dont deux du fronton nord) ; site de l'Assembl
 - **Drapeaux** : faîte, et cinq mâts à l'est, tricolore et bleu uni en alternance (estime ; pas d'étoiles).
 - Aucun programme de shader nouveau. Limites : pas de personnages en relief au fronton, angles du fronton peu remplis ; drapeaux immobiles ; iPhone et temps d'image non vérifiés.
 
+## Dessiné à l'étape 4 : arbres, mobilier, bateaux (T783, 29 déc.)
+
+Fichier : `commun/bourbon_decor.py`. Essai : `client/test/t783-decor.test.mjs`.
+
+- **Arbres** : 96 au lieu de 48 (la fonction commune en ôtait un sur deux au-delà de 90), chacun à la hauteur du relevé de la Ville. Couronne en coque de 10 à 14 touffes tournées vers le dehors, autour de trois cartes sombres : pleine vue d'en dessous.
+- **Bas des couronnes** : 4,3 m au moins ; 6,98 m au moins à moins de 40 m de la porte ouest (6,36 avant). Les fourches y paraissent nues : c'est le prix du dégagement.
+- **Porte ouest** : aucun mobilier ni tronc à moins de 7 m de l'axe, de 1,5 à 28 m avant la porte ; bacs de pierre bas et fleuris des deux côtés. Au-delà, seuls les trois arbres que `esplanade` connaît.
+- **Mobilier** : 23 réverbères (`vcFlat-efface` : ils s'effacent devant la caméra), 14 bancs tournés vers le fleuve, 5 corbeilles, 13 bornes devant le perron. Emplacements à l'estime.
+- **Seine** : trois péniches sans nom, à quai, avec passerelle et ducs-d'Albe ; vues du quai et du pont.
+- **Voitures garées** : aucune ; vie en `pietons`, donc aucune sortie à prévoir.
+- **Mesuré** (`lieu.mjs`), avant puis après : 1 276 804 puis 1 354 108 octets ; 29 550 puis 35 638 triangles au pire ; 24 puis 26 appels ; textures 19,3 Mio, inchangées. Aucun programme de shader nouveau.
+- **Limites** : statues lourdes de près, visages sans traits, draperies raides ; angles du fronton toujours peu remplis (marge de triangles gardée pour le raccord) ; fente claire entre deux immeubles au-delà de la porte, vue de (−262 ; −450) vers l'ouest, déjà là avant, côté `esplanade` ; peu de passants entre le pont et le quai (8 sur 150 dans ce cinquième).
+
 ## Backlog
 
 - B1175 : T781 : sur le pont, la file 0 saute à y ≈ −302 (`LANE_END`), au milieu de l'aire de `bourbon` : les voitures y apparaissent et disparaissent ; à traiter avant d'ouvrir le lieu (T783 ou T788).
 - B1177 : T782 : halos et flaques de nuit des lampadaires du pont de la Concorde (`lampesPont`) ne se replient pas avec `pont-loin` : à faire si `bourbon` ouvre la nuit.
 - B1183 : à l'ouverture d'`esplanade`, relancer `caches.py bourbon` puis `lieu.py bourbon`, sinon des trous se voient.
+- B1197 : T783 : statues de `bourbon` à reprendre de près (visages, plis des draperies) ; elles tiennent à la distance de jeu, pas à 4 m.
