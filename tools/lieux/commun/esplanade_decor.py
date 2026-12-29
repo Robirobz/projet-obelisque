@@ -18,6 +18,7 @@ NIVEAUX = [['tilleul-loin', 20.0], ['', 260.0]]
 TERRAINS = ((95.0, 244.0), (95.0, 380.0), (-90.0, 237.0))      # milieu des clairières où l'on joue à la pétanque
 JEU = 6.6                            # m : du rond au cochonnet
 ACIER, BUIS = (168, 172, 176), (206, 120, 44)
+KIOSQUE = (-83.8, 213.8, 3.0, 1.25)  # le comptoir ambulant du relevé : milieu, demi-longueur, demi-profondeur (estimées)
 
 
 def du_mail(a): x, y = a['p']; return a.get('genre') == 'Tilia' and MAIL[0] < abs(x) < MAIL[1] and MAIL[2] < y < MAIL[3]
@@ -77,6 +78,35 @@ def rive(B, x, y, dy, loin=12.0):
     return next((y + dy * k * 0.1 for k in range(int(loin * 10)) if B.p.lire(B.p.chaussee, x, y + dy * k * 0.1)), None)
 
 
+def kiosque(B):
+    """Une roulotte de bois brun, au bord du mail, le comptoir ouvert sur la rue de Grenelle ; sans nom peint."""
+    x, y, a, b = KIOSQUE; F, s, _ = B.boite(0.0)(x, y); bois, sombre, clair, toile, creme = (84, 60, 46), (44, 33, 28), (122, 92, 68), (150, 108, 76), (226, 214, 188)
+    u, v, z0, z1 = -2.35, 1.15, 1.08, 2.1; n = -b
+    # caisse, sur un soubassement en retrait ; le comptoir est un vrai creux de 60 cm
+    F.bloc(-a + 0.12, n + 0.12, a - 0.12, b - 0.12, 0.0, 0.32, sombre, 'snoe'); F.bloc(-a, n, a, b, 0.32, 2.5, bois, 'noeb')
+    for x0, x1, c, d in ((-a, u, 0.32, 2.5), (v, a, 0.32, 2.5), (u, v, 0.32, z0), (u, v, z1, 2.5)): F.plan([(x0, n, c), (x1, n, c), (x1, n, d), (x0, n, d)], bois, (0, -1, 0))
+    f = n + 0.6; F.plan([(u, f, z0), (v, f, z0), (v, f, z1), (u, f, z1)], (150, 112, 76), (0, -1, 0)); F.plan([(u, n, z1), (v, n, z1), (v, f, z1), (u, f, z1)], sombre, (0, 0, -1))
+    for q, g in ((u, 1), (v, -1)): F.plan([(q, n, z0), (q, f, z0), (q, f, z1), (q, n, z1)], sombre, (g, 0, 0))
+    F.bloc(u + 0.1, f - 0.16, v - 0.1, f, 1.62, 1.66, clair, 'sbh')
+    for i in range(7): q = u + 0.36 + i * 0.46; F.prisme(q, f - 0.09, 0.07, 0.06, 1.66, 1.84 + 0.05 * (i % 2), 5, ((206, 150, 70), (170, 60, 44), (232, 220, 190))[i % 3], True)
+    F.bloc(u - 0.08, n - 0.26, v + 0.08, f, z0 - 0.07, z0, clair, 'hsoeb')
+    F.bloc(u + 0.35, n + 0.12, u + 1.0, n + 0.5, z0, z0 + 0.34, (176, 180, 182), 'hsoe'); F.bloc(v - 0.95, n + 0.05, v - 0.4, n + 0.35, z0, z0 + 0.2, creme, 'hsoe')
+    # montants et traverses : la caisse se lit en panneaux
+    for q in (-a, u - 0.09, v, a - 0.09): F.bloc(q, n - 0.035, q + 0.09, n, 0.32, 2.5, clair, 'soe')
+    for c in (0.36, 2.36): F.bloc(-a, n - 0.03, a, n, c, c + 0.08, clair, 'shb'); F.bloc(-a, b, a, b + 0.03, c, c + 0.08, clair, 'nhb')
+    for q in (-a, -1.05, 0.96, a - 0.09): F.bloc(q, b, q + 0.09, b + 0.035, 0.32, 2.5, clair, 'noe')
+    F.bloc(a, -0.45, a + 0.03, 0.4, 0.36, 2.25, sombre, 'enhs'); F.bloc(-a - 0.03, -0.8, -a, 0.8, 1.2, 2.0, sombre, 'onhs')
+    # banne brune à lambrequin, toit bas à rive claire
+    e, h, l = n - 0.95, 2.46, 2.27
+    for k, w in ((1, 0.0), (-1, 0.02)): F.plan([(u - 0.15, n, h - w), (v + 0.15, n, h - w), (v + 0.15, e, l + 0.06 - w), (u - 0.15, e, l + 0.06 - w)], toile if k > 0 else sombre, (0, 0, k))
+    for c, d, w, t in ((l - 0.16, l + 0.06, 0.0, toile), (l - 0.2, l - 0.16, 0.0, creme), (l + 0.02, l + 0.06, 0.005, creme)): F.plan([(u - 0.15, e - w, c), (v + 0.15, e - w, c), (v + 0.15, e - w, d), (u - 0.15, e - w, d)], t, (0, -1, 0))
+    for q, g in ((u - 0.15, -1), (v + 0.15, 1)): F.plan([(q, n, h), (q, e, l + 0.06), (q, e, l - 0.2)], toile, (g, 0, 0))
+    F.bloc(-a - 0.16, n - 0.16, a + 0.16, b + 0.16, 2.5, 2.62, creme, 'snoeb')
+    for k in (1, -1): F.plan([(-a - 0.16, k * (b + 0.16), 2.62), (a + 0.16, k * (b + 0.16), 2.62), (a + 0.16, 0.0, 2.86), (-a - 0.16, 0.0, 2.86)], (188, 176, 152), (0, k * 0.17, 1))
+    for g in (1, -1): F.plan([(g * (a + 0.16), n - 0.16, 2.62), (g * (a + 0.16), b + 0.16, 2.62), (g * (a + 0.16), 0.0, 2.86)], creme, (g, 0, 0))
+    s(0.0, -0.13, a, b + 0.13, 'zone-kiosque', 2.8); B.prendre(x, y, a + 0.4); B.ombre(x, y, a, b, 2.7, 0.7)
+
+
 def meubler(B):
     """Candélabres, corbeilles, potelets et arceaux du relevé ; bancs entre deux troncs, face à la pelouse ou à la clairière ; bornes aux bouts des mails."""
     p = B.p; points = lambda k: [tuple(round(v, 2) for v in B.points(a)) for a in B.d.get(k, [])]
@@ -84,6 +114,7 @@ def meubler(B):
     def piece(nom, x, y): F, s, m = B.boite(0.0)(x, y); getattr(rue(F, s, m), nom)(0.0, 0.0); B.prendre(x, y, 0.35)
     pas = [(0.0, 0.0)] + [(a * d, b * d) for d in (0.4, 0.8, 1.2, 1.6) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))]
     pres = lambda x, y, ray: next(((x + a, y + b) for a, b in pas if libre(x + a, y + b, ray)), None)
+    kiosque(B)
     for q in sorted(points('lampes')):
         c = pres(*q, 0.35)
         if not c: continue

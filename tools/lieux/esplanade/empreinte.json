@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 5,
+  "version": 6,
   "constructeur": "esplanade",
   "releve": {
    "bbox": [
@@ -190,8 +190,27 @@
     0.78,
     0.55,
     6
+   ],
+   "boutiques": "boutiques_esplanade",
+   "commerces": [
+    [
+     [
+      135.4,
+      369.9
+     ],
+     9.0,
+     "nusa"
+    ],
+    [
+     [
+      135.4,
+      424.5
+     ],
+     3.4,
+     "sandwicherie"
+    ]
    ]
   }
  },
- "sha256": "a8ebb0353bbfe16057a12a827c2b820a9ac0e3f4fd5c80e8f6a24fa88772f237"
+ "sha256": "94e4408f14759395afa9c917dd06aa5dce57fc67f3c4d47012f3f96940a75f2b"
 }

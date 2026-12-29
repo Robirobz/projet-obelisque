@@ -83,6 +83,17 @@ Dans le code, x = −v (positif vers l'ouest, côté Fabert). Tout est dans `too
 - **Limites** : pelouses et bords inchangés, faute de marge ; ombre du joueur nette sous la voûte ; grille devant l'aérogare non dessinée. La rue latérale de Constantine se voit mais ne se parcourt pas : l'aire s'arrête à sa barrière (x = −134,2).
 - Essai : `client/test/t785-decor.test.mjs` (5, tous rouges sur le paquet v4).
 
+## Devantures ordinaires (T785, étape 5, paquet v6)
+
+`tools/lieux/commun/boutiques_esplanade.py` (`LISTE`, `numeros/` branché), `kiosque` dans `esplanade_decor.py`. Aucun code commun modifié, aucun programme de shader nouveau.
+
+- **Posées** : Le Nusa (36, rue Fabert ; 9 m, piles de pierre, menuiseries brun foncé, longue banne rouge) ; la sandwicherie (**40 bis, rue Fabert**, trouvée par `qui_est_la.py` ; 3,4 m, bois gris, cadres noirs, banne rouge) ; le kiosque de bois brun (6 × 2,5 m, comptoir et banne vers la rue de Grenelle, solide). Largeurs et orientation du kiosque à l'estime, d'après Panoramax. **Aucun nom peint.** Divellec (18) reste un mur.
+- **Portée** : décor des vitrines, verre et relief (versé dans `fin-fabert`) jusqu'à 80 m ; au-delà, des bandes de teinte ferment le trou, 1 m derrière la façade. Une façade de `numeros/` ne creuse donc pas plus de 0,95 m.
+- **Feuille** : 512 texels de large (1024 ailleurs) ; plaque de 500 texels au plus, le constructeur s'arrête sinon. Elle fait 256 de haut, presque vide ; chaque 256 de plus coûte 0,67 Mio.
+- **Dessiner un numéro** : un fichier `numeros/fabert_036.py` avec `LIEU = 'esplanade'`, `FACADES = {'nusa': …}`, `LOIN`, `images()` ; puis `python3 tools/lieux/commun/boutiques_esplanade.py` et `python3 tools/lieux/lieu.py esplanade`. Clef du 40 bis : `sandwicherie`. Le kiosque n'est pas un numéro.
+- **Budget** (`lieu.mjs`, au pire) : 53 262 triangles sur 54 400, 32 appels sur 33, 1 860 948 octets sur 1 900 000, 18,6 Mio de textures sur 20. Reste pour les deux numéros : 1 138 triangles, 1 appel, 39 052 octets, 1,4 Mio.
+- Essai : `client/test/t785-devantures.test.mjs` (7, tous rouges sur le paquet v5).
+
 ## Raccord (T788)
 
 - Porte vers `bourbon` (bout du quai de `bourbon` v3) : (−264,7 ; −451,3), normale (−0,885 ; −0,466). Sortie vers `invalides` (T786) : (−196 ; −975,2), normale (0,365 ; −0,931), soit u ≈ 500. Depuis l'étape 2 l'aire va jusqu'à u = 499,6 par un passage de 13,6 m de large, rien de fixe en travers sur 6 m : le maillage `porte-invalides`, sans solide, est la barrière que le jeu lève et couche à la porte d'un enfant. T715 et la règle « porte dans l'aire du parent » (`lieu/chaine.mjs`) passent tous les deux.
