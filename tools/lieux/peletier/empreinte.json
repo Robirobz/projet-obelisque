@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 13,
+  "version": 14,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -131,6 +131,17 @@
     ]
    ],
    "pieces": [
+    {
+     "genre": "plaques",
+     "liste": [
+      [
+       -68.47,
+       243.58,
+       -37.8,
+       "blanc"
+      ]
+     ]
+    },
     {
      "genre": "potelets",
      "a": [
@@ -803,7 +814,7 @@
      "tarif"
     ]
    ],
-   "voisines_distinctes": true,
+   "voisines_distinctes": "fronts",
    "fronts_par_immeuble": true,
    "terrasses": 0,
    "angles_arrondis": true,
@@ -890,5 +901,5 @@
    }
   }
  },
- "sha256": "074e00c0af901f5ee5103a70a1f44e2a7ffbef1f45a27cb534435410ee96670f"
+ "sha256": "a717ef3d040aaded48577ca2af7101ece3101f3522a0c2ee0a73c195b18cf46e"
 }

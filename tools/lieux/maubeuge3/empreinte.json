@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 11,
+  "version": 12,
   "constructeur": "magenta",
   "releve": {
    "bbox": [
@@ -532,6 +532,7 @@
     ]
    ],
    "profil": {
+    "mot_bus": true,
     "de": 8,
     "a": 350,
     "piste": [
@@ -819,6 +820,17 @@
     ]
    },
    "pieces": [
+    {
+     "genre": "plaques",
+     "liste": [
+      [
+       -7.97,
+       252.05,
+       -90.0,
+       "laiton"
+      ]
+     ]
+    },
     {
      "genre": "balises",
      "liste": [
@@ -1956,7 +1968,7 @@
      "interim"
     ]
    ],
-   "voisines_distinctes": true,
+   "voisines_distinctes": "fronts",
    "fronts_par_immeuble": true,
    "angles_arrondis": true,
    "variantes": true,
@@ -2045,5 +2057,5 @@
    ]
   }
  },
- "sha256": "ddffacee634667a6c0c9f196c4a52fc72b86f1264ef9440a0e07433f0677697c"
+ "sha256": "9fee3408d265e081ca1a886a852dd9aa83e09271a052cf0a94cc20fb7474c573"
 }
