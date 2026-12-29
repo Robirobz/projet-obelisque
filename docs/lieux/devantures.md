@@ -5,7 +5,7 @@ Méthode gardée de l'essai T732 (8, rue Godot-de-Mauroy, 28 déc. 2026) : passe
 ## Déroulé (orchestrateur)
 
 1. **Dessiner.** Un agent `builder-devanture-simple` (Sonnet, effort moyen : propriétaire, 29 déc.) par numéro, trois ou quatre à la fois : chacun n'écrit que le fichier de son numéro. Brief : « Tâche T…, backlog B…, B…. <Numéro, rue, code postal>, lieu `<lieu>`. Base et branche à pousser : <branche>. » Rien d'autre.
-2. **Reconnaître, noms cachés.** Un agent `temoin-devantures` par planche. Son brief ne donne que le chemin de `manche_a.jpg` ; ni rue, ni noms, ni rapport du dessinateur. Corriger avec `planche_aveugle.py --corrige`, puis lui envoyer `manche_b.jpg` pour la police.
+2. **Reconnaître, noms cachés.** Un agent `temoin-devantures` par planche. Son brief ne donne que le chemin de `manche_a.jpg` ; ni rue, ni noms, ni rapport du dessinateur. Corriger avec `planche_aveugle.py --corrige "A=3 B=aucun" --cle <réponses>/corrige.json`, puis lui envoyer `manche_b.jpg` pour la police.
 3. **Reprendre.** Une boutique non reconnue, ou une police jugée fausse, retourne au dessinateur avec les mots du témoin. Ratée deux fois : `builder-visual` la reprend.
 4. **Assembler.** Quand les numéros du lot sont reconnus, un seul agent rebâtit le lieu une fois, mesure les budgets, met à jour fiche, version, `docs/lieux/<lieu>.md` et PLAN.
 5. **Montrer** au propriétaire la planche photo | avant | après, et la liste « à confirmer ».
@@ -59,7 +59,7 @@ Puis ce qui la rend unique : enseigne qui dépasse sur la rue, poteaux blancs, s
 
 **Juger, puis reprendre**
 - Capture l'après aux mêmes poses. Compare tes cinq lignes une à une, en partant de la police ; une ligne ne va pas : corrige et recommence. Mesure les couleurs dans l'image du jeu, pas dans le code.
-- Prépare la planche noms cachés : `tools/lieux/planche_aveugle.py`, avec au moins quatre leurres (photos d'autres boutiques de la rue, si possible du même métier ou des mêmes couleurs). Ne juge pas toi-même : tu connais la réponse.
+- Prépare la planche noms cachés : `tools/lieux/planche_aveugle.py`, avec au moins quatre leurres (photos d'autres boutiques de la rue, si possible du même métier ou des mêmes couleurs). La clé va dans un dossier à part, loin des planches (la commande et le JSON : en tête du script) ; rends les deux chemins. Ne juge pas toi-même : tu connais la réponse.
 
 **Rendre**
 - Pousse ton fichier et son essai (nom à l'endroit, non étiré, net ; enseigne lisible des deux sens), rien d'autre : ni paquet, ni fiche, ni version, ni PLAN, ni `docs/lieux/<lieu>.md`. Tu rebâtis chez toi pour voir, puis tu remets ces fichiers comme ils étaient. La branche a bougé : `git fetch`, fusionner, repousser.
