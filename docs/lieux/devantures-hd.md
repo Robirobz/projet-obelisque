@@ -46,6 +46,7 @@ Précisions du contrat, posées par le moteur :
 | Théma | 5 842 | 223 948 | 3,88 Mio | 2 |
 | Edenne | 4 346 | 166 012 | 3,88 Mio | 2 |
 | Paulo (v1, avant T741) | 5 968 | 197 624 | 3,88 Mio | 2 |
+| Paulo, bd Malesherbes (T742) | 5 987 | 78 184, plus le métier (131 132) | 3,34 Mio, dont métier 1,95 | 3 |
 
 `havre` v22 : 2 017 708 octets (v21 : 2 015 724). **Éteintes, 80 triangles de plus qu'avant** (59 867 au pire endroit, 59 787 en v21) : les murs et la toile qui passent d'une boutique à l'autre sont partagés au bord de chaque pièce. L'image éteinte est celle de `origin/main` aux cinq poses : seuls passants, voitures, ombres et personnage diffèrent, comme entre deux photos de `main`.
 
@@ -107,6 +108,13 @@ Page : 4 352 514 → 4 357 019 octets. Temps d'image non mesuré : la même surf
 3. Ses pièces : `BO.poser(A, [('gradin-miches', s, d, z, angle), …])` ; `d` négatif derrière la glace, `z` : 0,42 sur l'étal (`ETAL`), 1,03 sur le comptoir (`COMPTOIR`), 2,2 pour une suspension. Une liste à elle : deux boutiques ne se ressemblent pas.
 4. Sa ligne de `paquet.pres` avec `"metier": "boulangerie"`, ses `pres_coupe`, puis `lieu.py <lieu> --pres`.
 
+**Ce que la première a montré** (Paulo, boulevard Malesherbes, `tools/lieux/malesherbes/pres.py`, essais `t742-paulo-malesherbes.test.mjs`) : aucun code ajouté au métier.
+- **11 m tiennent sous 6 000 triangles** : 21 pièces, la pâtisserie dans la grande vitrine, le pain dans celle du coin, un seul panier de baguettes (468 triangles). Rien n'est aminci ; il reste 13 triangles.
+- **Une ardoise peinte sur le mur est vide** : elle revient à chaque tour du mur du fond. Si une glace la montre, poser dessus une feuille de l'adresse (ici « THÉS »), jamais un second « PAINS ».
+- **Une suspension à gauche d'une ardoise** la cache au joueur placé plus à gauche encore. La reculer d'un mètre du bord de l'ardoise dégage le titre de face et à 8 m ; de biais, à hauteur d'œil, il en reste un point de vue.
+- **La glace s'arrête au plafond de la pièce** (2,95 m) : une vitrine plus haute reçoit une imposte pleine.
+- **Refaire la même version** : le téléphone et le banc gardent l'ancien paquet en cache ; vider `caches` et `indexedDB` avant la photo.
+
 Changer une matière ou une pièce du métier : nouvelle `version` dans `metiers.json`, et toutes ses adresses refaites avec une nouvelle version ; l'outil refuse de changer un métier déjà partagé sans cela. Une pièce ajoutée suit la même règle.
 
 | Pièce | Triangles | Largeur × hauteur × profondeur (m) |
@@ -131,10 +139,9 @@ En ligne depuis la PR #322 (29 déc.). Relue à froid après la fusion : rien à
 |---|---|---|
 | T744 (B1089) | Un échec réseau est définitif jusqu'à 45 m : réessayer après un délai, et au retour au premier plan, comme les lieux (`absente`, T441). Un téléphone qui peine garde la vitrine affichée (`presPermis` ne bloque que le chargement) : la retirer s'il peine de façon prolongée, sans clignotement | avant toute autre boutique |
 | T744 (B1090) | Un joueur qui court (6 m/s) ne lance aucun chargement : l'échange se fait à 4 m, sous ses yeux, quand il s'arrête. À pied, charger quelle que soit la vitesse ; la limite de 15 km/h reste pour les véhicules | avant toute autre boutique |
-| T742 | Paulo du boulevard Malesherbes (11 m, stores noirs, terrasse), sur le métier de T741 tel quel | en parallèle de T744 |
 | T745 | Une boulangerie d'un autre nom, sur le même métier | après T742 |
 | T743 | Matière sans éclairage pour l'intérieur (lumière déjà cuite), **à image égale**, puis refaire la mesure des deux vues (accord du propriétaire pour la mesure) | avant d'équiper des rues entières |
-| B1087 | Les pièces ont la normale de la façade : sur une façade au soleil, le dedans pourrait s'éclairer comme le mur. Non vu ici (trottoir à l'ombre) : à regarder sur la première boutique au soleil | avec T742 |
+| B1087 | Les pièces ont la normale de la façade : sur une façade au soleil, le dedans pourrait s'éclairer comme le mur. Non vu rue du Havre (trottoir à l'ombre) ni boulevard Malesherbes, dont ce côté tourne toujours le dos au soleil du jeu (T742) : à regarder sur la première boutique au soleil | avec T745, si sa façade est au soleil |
 | B1086 | Les murs de `havre-volumes2` passent devant la toile peinte des trois devantures simples : fond gris derrière la marchandise. Autres boutiques de la rue non regardées | gain visible même sans HD |
 
-Défauts vus sur les photos : marchandises lisses, un peu jouet ; ardoise « PAINS » en double chez Paulo, une suspension cache son titre ; lettres en relief d'Edenne dédoublées vues de biais ; drapeau de Théma, sac en simple et panier en HD ; voisins restés simples plus pauvres à côté.
+Défauts vus sur les photos : marchandises lisses, un peu jouet ; ardoise « PAINS » en double chez Paulo, une suspension cache son titre ; lettres en relief d'Edenne dédoublées vues de biais ; drapeau de Théma, sac en simple et panier en HD ; voisins restés simples plus pauvres à côté. Paulo du boulevard Malesherbes : pas de terrasse et store qui ne tourne pas au coin, contrairement à la vraie boutique ; marchandise basse dans la vitrine ; à l'échange, l'intérieur change d'un coup (comptoir rouge en simple, étagères de pain en HD).
